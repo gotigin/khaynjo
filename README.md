@@ -22,3 +22,5 @@ Website preview: `./sites/khaynjo/scripts/run-web.sh`
 
 One concrete product. No shared product crate with other Gotigin apps.
 Copy-then-diverge if you need code from a sibling product.
+
+App (desktop live-dev): `cargo khaynjo-dev`
