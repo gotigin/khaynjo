@@ -1,0 +1,838 @@
+--- a/tools/cargo_makepad/src/android/compile.rs
++++ b/tools/cargo_makepad/src/android/compile.rs
+@@ -1118,6 +1118,10 @@
+         makepad_java_classes_dir.join("MakepadShaderCompileScreen.java"),
+         // OS-document page layout for the print dialog (plain arithmetic).
+         makepad_java_classes_dir.join("KumkajSlipLayout.java"),
++        // API 26–29 soft-keyboard height probe (adjustNothing hides the IME).
++        makepad_java_classes_dir.join("MakepadImeProbe.java"),
++        // Separate from MakepadActivity so API 26–29 never load WindowInsetsAnimation.
++        makepad_java_classes_dir.join("ImeInsetsAnimationHelper.java"),
+         makepad_java_classes_dir.join("MakepadInputConnection.java"),
+         makepad_java_classes_dir.join("MakepadNetwork.java"),
+         makepad_java_classes_dir.join("MakepadSocketStream.java"),
+@@ -1728,6 +1732,27 @@
+         config,
+     )?;
+ 
++    // Menu shelf + named templates (parity with desktop package staging).
++    // Skip when assets/CATALOGUE_REMOTE — remote catalogue (Khaynjo).
++    if !build_crate_dir.join("assets/CATALOGUE_REMOTE").is_file() {
++        add_assets_dir_to_apk(
++            &build_paths.out_dir,
++            &mut assets_to_add,
++            build_crate,
++            &build_crate_dir.join("assets/items"),
++            "assets/items",
++            config,
++        )?;
++        add_assets_dir_to_apk(
++            &build_paths.out_dir,
++            &mut assets_to_add,
++            build_crate,
++            &build_crate_dir.join("assets/templates"),
++            "assets/templates",
++            config,
++        )?;
++    }
++
+     let deps = get_crate_dep_dirs(build_crate, &build_dir, &android_targets[0].toolchain());
+     for (name, dep_dir) in deps.iter() {
+         add_assets_dir_to_apk(
+@@ -1783,6 +1808,79 @@
+     Ok(())
+ }
+ 
++
++/// Drop files that belong on disk for desktop packaging but are never loaded
++/// from Android assets (launcher uses res/mipmap; in-app mark is WebP /
++/// include_bytes). Also drop makepad_widgets NotoSans* script fonts the stock
++/// theme does not reference — apps ship their own WorldFonts copy.
++fn prune_android_runtime_assets(dst_dir: &Path, crate_name: &str) -> Result<(), String> {
++    let packaging = [
++        "icon.ico",
++        "icon_32.png",
++        "icon_64.png",
++        "icon_128.png",
++        "icon_256.png",
++        "icon_512.png",
++        "icon_1024.png",
++        "kumkaj-mark.png",
++        "kumkaj-mark-128.png",
++        "kumkaj-mark-128.webp",
++        "kumkaj-mark-512.webp",
++        "kumkaj-mark.avif",
++        "kumkaj-mark-128.avif",
++        "kumkaj-mark-512.avif",
++        "gotigin-mark.webp",
++    ];
++    for name in packaging {
++        let p = dst_dir.join(name);
++        if p.is_file() {
++            rm(&p)?;
++        }
++    }
++    // Any leftover AVIF companions under resources/
++    if let Ok(entries) = ls(dst_dir) {
++        for path in entries {
++            let is_avif = path
++                .extension()
++                .and_then(|e| e.to_str())
++                .map(|e| e.eq_ignore_ascii_case("avif"))
++                .unwrap_or(false);
++            if is_avif {
++                rm(&dst_dir.join(&path))?;
++            }
++        }
++    }
++    if crate_name == "makepad_widgets" {
++        if let Ok(entries) = ls(dst_dir) {
++            for path in entries {
++                let name = path
++                    .file_name()
++                    .and_then(|n| n.to_str())
++                    .unwrap_or("");
++                // Theme uses IBMPlex / LXGW / emoji / fa-solid / LiberationMono.
++                // App WorldFonts owns the NotoSans* script set under the app crate.
++                // jetbrains_mono is studio/editor-only — not referenced by app UI.
++                if (name.starts_with("NotoSans") && name.ends_with(".ttf"))
++                    || name == "jetbrains_mono_variable.ttf"
++                    || name == "NewCMMath-Regular.otf"
++                {
++                    rm(&dst_dir.join(&path))?;
++                }
++            }
++        }
++    }
++    // latex_math only exists for MathView; apps do not use it. Drop its fonts
++    // (NewCMMath is also under widgets if ever needed).
++    if crate_name == "makepad_latex_math" {
++        if let Ok(entries) = ls(dst_dir) {
++            for path in entries {
++                rm(&dst_dir.join(&path))?;
++            }
++        }
++    }
++    Ok(())
++}
++
+ // resources/ios is iOS-only; resources/android ships as runtime assets minus
+ // the packaging inputs (manifest template, res/) already compiled into the package
+ fn cp_android_runtime_assets(source_dir: &Path, dst_dir: &Path) -> Result<(), String> {
+@@ -1815,6 +1913,7 @@
+     let dst_dir = out_dir.join(format!("assets/makepad/{crate_name}/{asset_subdir}"));
+     mkdir(&dst_dir)?;
+     cp_android_runtime_assets(source_dir, &dst_dir)?;
++    prune_android_runtime_assets(&dst_dir, &crate_name)?;
+     if config.small_fonts && asset_subdir == "resources" {
+         for (target_name, replacement_name) in SMALL_FONT_REPLACEMENTS {
+             let replacement = source_dir.join(replacement_name);
+@@ -1846,6 +1945,11 @@
+     }
+ 
+     let crate_name = crate_name.replace('-', "_");
++    // MathView / latex fonts are unused by Kumkaj apps (and NewCMMath already
++    // lives under makepad_widgets/resources if ever needed).
++    if crate_name == "makepad_latex_math" {
++        return Ok(());
++    }
+     let dst_dir = out_dir.join(format!("assets/makepad/{crate_name}/fonts"));
+     let assets = ls(source_dir)?;
+     for path in &assets {
+@@ -2012,6 +2116,7 @@
+     let dst_dir = assets_root.join(format!("makepad/{crate_name}/{asset_subdir}"));
+     mkdir(&dst_dir)?;
+     cp_android_runtime_assets(source_dir, &dst_dir)?;
++    prune_android_runtime_assets(&dst_dir, &crate_name)?;
+     if config.small_fonts && asset_subdir == "resources" {
+         for (target_name, replacement_name) in SMALL_FONT_REPLACEMENTS {
+             let replacement = source_dir.join(replacement_name);
+@@ -2036,6 +2141,9 @@
+         return Ok(());
+     }
+     let crate_name = crate_name.replace('-', "_");
++    if crate_name == "makepad_latex_math" {
++        return Ok(());
++    }
+     let dst_dir = assets_root.join(format!("makepad/{crate_name}/fonts"));
+     let assets = ls(source_dir)?;
+     for path in &assets {
+@@ -2045,8 +2153,7 @@
+             .map(|ext| ext.to_ascii_lowercase());
+         if !matches!(
+             ext.as_deref(),
+-            Some("ttf" | "otf" | "ttc" | "woff" | "woff2")
+-        ) {
++            Some("ttf" | "otf" | "ttc" | "woff" | "woff2")        ) {
+             continue;
+         }
+         if resource_dir.join(path).is_file() {
+@@ -2101,6 +2208,25 @@
+         config,
+     )?;
+ 
++    // Menu shelf + named templates (parity with desktop package staging).
++    // Skip when assets/CATALOGUE_REMOTE — remote catalogue (Khaynjo).
++    if !build_crate_dir.join("assets/CATALOGUE_REMOTE").is_file() {
++        stage_makepad_assets_subdir(
++            assets_root,
++            build_crate,
++            &build_crate_dir.join("assets/items"),
++            "assets/items",
++            config,
++        )?;
++        stage_makepad_assets_subdir(
++            assets_root,
++            build_crate,
++            &build_crate_dir.join("assets/templates"),
++            "assets/templates",
++            config,
++        )?;
++    }
++
+     let deps = get_crate_dep_dirs(build_crate, build_dir, &android_targets[0].toolchain());
+     for (name, dep_dir) in deps.iter() {
+         stage_makepad_assets_subdir(
+--- a/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
++++ b/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
+@@ -114,6 +114,17 @@
+     // mix of target and stale insets mid-animation, so they defer to it.
+     static boolean imeAnimationInProgress = false;
+ 
++    // Last non-zero bottom overlap while the IME was open. adjustNothing +
++    // landscape OEMs often follow a good onProgress height with a final
++    // onGlobalLayout/onEnd sample of 0; without this, native KeyboardView
++    // never lifts the focused field (or collapses a shift it already applied).
++    static int lastNonZeroOverlapPx = 0;
++
++    // API 26–29: keyboard overlap with the surface, measured by
++    // MakepadImeProbe. adjustNothing keeps the IME out of this window's
++    // own visible frame below API 30, so that frame always reads 0.
++    static int probeOverlapPx = 0;
++
+     private static int keyboardThresholdPx(View view) {
+         return Math.max(1, (int) (view.getResources().getDisplayMetrics().density * MIN_KEYBOARD_HEIGHT_DP));
+     }
+@@ -193,7 +204,7 @@
+         // Fallback for Android/OEM paths where Type.ime().bottom reports 0,
+         // most commonly landscape keyboards. Using only the bottom edge avoids
+         // counting status-bar differences at the top of the window.
+-        int fallback = visibleFrameBottomOverlapPx(view);
++        int fallback = Math.max(visibleFrameBottomOverlapPx(view), probeOverlapPx);
+         if (fallback <= keyboardThresholdPx(view)) {
+             return 0;
+         }
+@@ -245,6 +256,15 @@
+         }
+         int bottomOverlap = bottomOverlapPx(view, insets);
+         boolean visible = isVisible(view, bottomOverlap);
++        if (bottomOverlap > keyboardThresholdPx(view)) {
++            lastNonZeroOverlapPx = bottomOverlap;
++        } else if (visible && lastNonZeroOverlapPx > keyboardThresholdPx(view)) {
++            // Keep the last good height while the IME is still open.
++            bottomOverlap = lastNonZeroOverlapPx;
++        }
++        if (!visible) {
++            lastNonZeroOverlapPx = 0;
++        }
+         MakepadNative.surfaceOnResizeTextIME(bottomOverlap, visible);
+     }
+ }
+@@ -927,6 +947,42 @@
+     }
+ }
+ 
++/**
++ * Launch / surface backdrop. Look up the drawable by name at runtime.
++ *
++ * AAB packaging links resources with aapt2 --proto-format (and bundletool may
++ * inject split XML), which assigns different type/entry IDs than the legacy
++ * `aapt package` R.java used to compile classes.dex. Baking
++ * {@code R.drawable.makepad_launch_background} into dex then crashes onCreate
++ * on API 26+ when that constant lands on an {@code id/} entry (Play:
++ * "keeps stopping"). Name lookup always matches the installed resource table.
++ */
++final class MakepadLaunchBg {
++    static final int FALLBACK_COLOR = 0xFFF5F7FA;
++
++    static void apply(View view) {
++        try {
++            Context ctx = view.getContext();
++            int id = ctx.getResources().getIdentifier(
++                "makepad_launch_background", "drawable", ctx.getPackageName());
++            if (id != 0) {
++                view.setBackgroundResource(id);
++                return;
++            }
++        } catch (RuntimeException ignored) {
++        }
++        view.setBackgroundColor(FALLBACK_COLOR);
++    }
++
++    static int styleId(Context ctx, String name) {
++        try {
++            return ctx.getResources().getIdentifier(name, "style", ctx.getPackageName());
++        } catch (RuntimeException ignored) {
++            return 0;
++        }
++    }
++}
++
+ class ResizingLayout
+     extends
+         LinearLayout
+@@ -937,54 +993,19 @@
+         super(context);
+         // Keep a stable non-black fallback behind the SurfaceView for task snapshots
+         // and system transition frames that cannot capture the separate surface layer.
+-        setBackgroundResource(R.drawable.makepad_launch_background);
++        MakepadLaunchBg.apply(this);
+         setOnApplyWindowInsetsListener(this);
+ 
+-        // The IME animation API (API 30+) gives us an authoritative per-frame
+-        // dispatch of the IME inset that does NOT depend on softInputMode or
+-        // on the listener returning the right thing. `onApplyWindowInsets`
+-        // alone is unreliable across Android versions and orientations
+-        // (we've observed it firing in landscape but not portrait, and on
+-        // some OEMs not at all). With this callback attached we are
+-        // guaranteed to hear about every IME show / hide / animation
+-        // progress event.
++        // IME animation API is API 30+. Load the helper by name so API 26–29
++        // never verify/load WindowInsetsAnimation$Callback (a direct class
++        // reference still ClassNotFound's on old ART and left a black SurfaceView).
+         if (android.os.Build.VERSION.SDK_INT >= 30) {
+-            setWindowInsetsAnimationCallback(
+-                new android.view.WindowInsetsAnimation.Callback(
+-                    android.view.WindowInsetsAnimation.Callback.DISPATCH_MODE_CONTINUE_ON_SUBTREE
+-                ) {
+-                    @Override
+-                    public void onPrepare(android.view.WindowInsetsAnimation animation) {
+-                        if ((animation.getTypeMask() & WindowInsets.Type.ime()) != 0) {
+-                            MakepadImeInsets.imeAnimationInProgress = true;
+-                        }
+-                    }
+-
+-                    @Override
+-                    public android.view.WindowInsets onProgress(
+-                        android.view.WindowInsets insets,
+-                        java.util.List<android.view.WindowInsetsAnimation> runningAnimations
+-                    ) {
+-                        MakepadImeInsets.report(ResizingLayout.this, insets, "onProgress");
+-                        return insets;
+-                    }
+-
+-                    @Override
+-                    public void onEnd(android.view.WindowInsetsAnimation animation) {
+-                        if ((animation.getTypeMask() & WindowInsets.Type.ime()) != 0) {
+-                            MakepadImeInsets.imeAnimationInProgress = false;
+-                        }
+-                        // The framework usually delivers a final-state inset
+-                        // through onProgress just before onEnd, but on some
+-                        // OEM devices it skips that last frame. Fetch the
+-                        // current insets directly to make sure native code
+-                        // sees the settled state.
+-                        android.view.WindowInsets insets = getRootWindowInsets();
+-                        if (insets == null) return;
+-                        MakepadImeInsets.report(ResizingLayout.this, insets, "onEnd");
+-                    }
+-                }
+-            );
++            try {
++                Class.forName("dev.makepad.android.ImeInsetsAnimationHelper")
++                    .getMethod("attachIfSupported", View.class)
++                    .invoke(null, this);
++            } catch (Throwable ignored) {
++            }
+         }
+     }
+ 
+@@ -1022,6 +1043,8 @@
+     //% MAIN_ACTIVITY_BODY
+ 
+     private MakepadSurface view;
++    // API 26–29 keyboard height probe; null on API 30+.
++    private MakepadImeProbe mImeProbe;
+     private final Handler mHandler = new Handler(Looper.getMainLooper());
+     private InputManager mInputManager;
+     private InputManager.InputDeviceListener mInputDeviceListener;
+@@ -1042,7 +1065,9 @@
+ 
+     // Desired system-bar (status/navigation bar) icon tint, set from Rust via
+     // setSystemBarAppearance(). true = dark icons (for light app backgrounds).
+-    private boolean mSystemBarDarkIcons = false;
++    // Default true: Khaynjo/Moklanjo chrome is light cream; black bars + dark
++    // icons made the soft keys invisible until Rust's first appearance sync.
++    private boolean mSystemBarDarkIcons = true;
+ 
+     // File/folder dialogs (Storage Access Framework). Request codes we handed
+     // out and are still waiting on; anything else arriving in onActivityResult
+@@ -1052,6 +1077,8 @@
+     // clipboard actions (ActionMode for copy/paste/cut)
+     private ActionMode mActionMode;
+     private boolean mHasSelection = false;
++    // KUMKAJ_CLIP_BAR_READ_ONLY: selection in copy that cannot be edited.
++    private boolean mClipReadOnly = false;
+     private int[] mSelectionBounds = new int[4]; // left, top, right, bottom
+     private int mKeyboardShift = 0; // keyboard shift amount from Rust
+ 
+@@ -1066,6 +1093,12 @@
+     private int mLatestSurfaceSnapshotOrientation = android.content.res.Configuration.ORIENTATION_UNDEFINED;
+     private boolean mSurfaceSnapshotCopyInFlight = false;
+     private boolean mSurfaceRecoveryOverlayVisible = false;
++    // Kumkaj bridge of Makepad PR #1432: cream cover until first GL present;
++    // optional "Compiling shaders" child when Rust reports a cold program cache.
++    // Drop with MakepadShaderCompileScreen.java when MAKEPAD_REV includes #1432.
++    private boolean mIsCoverWaitingForFirstFrame = false;
++    private MakepadShaderCompileScreen mShaderCompileScreen;
++    private int mAppBackgroundColor = MakepadLaunchBg.FALLBACK_COLOR;
+ 
+     // selection handles overlay
+     private static final int SELECTION_HANDLE_START = 0;
+@@ -1083,10 +1116,15 @@
+     }
+ 
+     private boolean isPhysicalTextKeyboard(InputDevice device) {
+-        return device != null
+-            && device.isEnabled()
+-            && !device.isVirtual()
+-            && device.supportsSource(InputDevice.SOURCE_KEYBOARD)
++        // InputDevice.isEnabled() is API 27+. Our shops still run API 26
++        // (Android 8.0); calling it there is a NoSuchMethodError crash at boot.
++        if (device == null || device.isVirtual()) {
++            return false;
++        }
++        if (android.os.Build.VERSION.SDK_INT >= 27 && !device.isEnabled()) {
++            return false;
++        }
++        return device.supportsSource(InputDevice.SOURCE_KEYBOARD)
+             && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+     }
+ 
+@@ -1239,7 +1277,10 @@
+         // the window below the status bar, conflicting with the modern WindowInsetsController.
+         // Switch from the launch theme to the app theme and handle fullscreen programmatically.
+         if (Build.VERSION.SDK_INT >= 30) {
+-            setTheme(R.style.MakepadAppTheme);
++            int themeId = MakepadLaunchBg.styleId(this, "MakepadAppTheme");
++            if (themeId != 0) {
++                setTheme(themeId);
++            }
+         }
+         
+         super.onCreate(savedInstanceState);
+@@ -1250,9 +1291,10 @@
+                 | LayoutParams.SOFT_INPUT_STATE_UNCHANGED
+         );
+ 
+-        // Default state: content below system bars (status bar visible).
+-        // Apps that want fullscreen can request CxOsOp::FullscreenWindow which
+-        // calls applyFullScreen(true) to hide bars and extend content behind them.
++        // Default state: content below system bars (status + nav keys visible).
++        // applySystemBarAppearance paints light bar backgrounds so soft keys
++        // stay readable (black default bars hid them on Huawei AGS2).
++        applySystemBarAppearance();
+ 
+         view = new MakepadSurface(this);
+         // Put it inside a parent layout which can resize it using padding
+@@ -1262,14 +1304,14 @@
+             ViewGroup.LayoutParams.MATCH_PARENT,
+             ViewGroup.LayoutParams.MATCH_PARENT
+         ));
+-        surfaceContentLayout.setBackgroundResource(R.drawable.makepad_launch_background);
++        MakepadLaunchBg.apply(surfaceContentLayout);
+ 
+         mSurfaceSnapshotBackdrop = new ImageView(this);
+         mSurfaceSnapshotBackdrop.setLayoutParams(new FrameLayout.LayoutParams(
+             ViewGroup.LayoutParams.MATCH_PARENT,
+             ViewGroup.LayoutParams.MATCH_PARENT
+         ));
+-        mSurfaceSnapshotBackdrop.setBackgroundResource(R.drawable.makepad_launch_background);
++        MakepadLaunchBg.apply(mSurfaceSnapshotBackdrop);
+         mSurfaceSnapshotBackdrop.setScaleType(ImageView.ScaleType.FIT_CENTER);
+         mSurfaceSnapshotBackdrop.setClickable(false);
+         mSurfaceSnapshotBackdrop.setFocusable(false);
+@@ -1291,19 +1333,33 @@
+             ViewGroup.LayoutParams.MATCH_PARENT,
+             ViewGroup.LayoutParams.MATCH_PARENT
+         ));
+-        mSurfaceCoverOverlay.setBackgroundResource(R.drawable.makepad_launch_background);
++        MakepadLaunchBg.apply(mSurfaceCoverOverlay);
+         mSurfaceCoverOverlay.setClickable(false);
+         mSurfaceCoverOverlay.setFocusable(false);
+         mSurfaceCoverOverlay.setAlpha(1.0f);
+-        mSurfaceCoverOverlay.setVisibility(View.GONE);
++        // A new SurfaceView is black until Rust's first frame (Makepad PR #1432).
++        // Stay covered until then; Rust may add the compile-screen child if cold.
++        mSurfaceCoverOverlay.setVisibility(View.VISIBLE);
++        mIsCoverWaitingForFirstFrame = true;
+         mRootLayout.addView(mSurfaceCoverOverlay);
++        // Last-resort safety only (do not race the first GL present). Hiding
++        // early reveals a black SurfaceView while programs are still compiling.
++        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
++            @Override
++            public void run() {
++                if (mIsCoverWaitingForFirstFrame || mShaderCompileScreen != null) {
++                    Log.i(LOG_TAG, "surface cover safety hide after 90s");
++                    applySurfaceCoverVisibility(false);
++                }
++            }
++        }, 90000);
+ 
+         mSurfaceSnapshotOverlay = new ImageView(this);
+         mSurfaceSnapshotOverlay.setLayoutParams(new FrameLayout.LayoutParams(
+             ViewGroup.LayoutParams.MATCH_PARENT,
+             ViewGroup.LayoutParams.MATCH_PARENT
+         ));
+-        mSurfaceSnapshotOverlay.setBackgroundResource(R.drawable.makepad_launch_background);
++        MakepadLaunchBg.apply(mSurfaceSnapshotOverlay);
+         mSurfaceSnapshotOverlay.setScaleType(ImageView.ScaleType.FIT_CENTER);
+         mSurfaceSnapshotOverlay.setClickable(false);
+         mSurfaceSnapshotOverlay.setFocusable(false);
+@@ -1337,6 +1393,10 @@
+         updateTaskDescription();
+ 
+         MakepadNative.activityOnCreate(this);
++        if (Build.VERSION.SDK_INT < 30) {
++            mImeProbe = new MakepadImeProbe(this, view);
++            mImeProbe.attach();
++        }
+         registerPhysicalKeyboardListener();
+ 
+         mVideoPlaybackThread = new HandlerThread("VideoPlayerThread");
+@@ -1400,6 +1460,10 @@
+ 
+     @Override
+     protected void onDestroy() {
++        if (mImeProbe != null) {
++            mImeProbe.detach();
++            mImeProbe = null;
++        }
+         unregisterPhysicalKeyboardListener();
+         if (mCameraPreviewOverlay != null) {
+             for (Long videoId : mCameraPreviewViews.keySet()) {
+@@ -1465,10 +1529,24 @@
+     @Override
+     @SuppressWarnings("deprecation")
+     public void onBackPressed() {
+-        super.onBackPressed();
++        // Do NOT call super first — that finishes the Activity / leaves the
++        // app and destroyed in-app Back/Forward history (browser-like stack).
++        // Rust handles Event::BackPressed → navigate_back; when the stack is
++        // empty it asks moveTaskToBackFromNative() so the soft key still
++        // leaves the shop like every other Android app.
+         MakepadNative.onBackPressed();
+     }
+ 
++    /** Soft Back with nothing left to pop: background the task (Home), don't kill books. */
++    public void moveTaskToBackFromNative() {
++        runOnUiThread(new Runnable() {
++            @Override
++            public void run() {
++                moveTaskToBack(true);
++            }
++        });
++    }
++
+     @Override
+     public void onWindowFocusChanged(boolean hasFocus) {
+         super.onWindowFocusChanged(hasFocus);
+@@ -1685,15 +1763,30 @@
+     // applyFullScreen(), because the legacy (pre-API-30) fullscreen path
+     // rewrites the whole systemUiVisibility bitmask and would otherwise drop
+     // the light-status/navigation-bar bits.
++    //
++    // Also paints the bar *backgrounds*. Leaving them at the platform default
++    // black (#ff000000) while requesting dark icons made Back/Home/Recents
++    // invisible on Huawei tablets (AGS2) — looked like our app "hid" the
++    // nav keys. Other apps keep a light bar; match that for light chrome.
+     @SuppressWarnings("deprecation")
+     private void applySystemBarAppearance() {
+         Window window = getWindow();
+         if (window == null) {
+             return;
+         }
++        // Light app chrome → light bars + dark icons. Dark chrome → dark bars + light icons.
++        int barColor = mSystemBarDarkIcons ? 0xFFF5F7FA : 0xFF000000;
++        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
++        window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
++            | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
++        window.setStatusBarColor(barColor);
++        window.setNavigationBarColor(barColor);
+         if (Build.VERSION.SDK_INT >= 30) {
++            // Force system bars visible (never sticky-immersive hide).
++            window.setDecorFitsSystemWindows(true);
+             WindowInsetsController controller = window.getInsetsController();
+             if (controller != null) {
++                controller.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                 int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                     | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                 controller.setSystemBarsAppearance(mSystemBarDarkIcons ? mask : 0, mask);
+@@ -1702,11 +1795,11 @@
+             View decorView = window.getDecorView();
+             int lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                 | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+-            int flags = decorView.getSystemUiVisibility();
++            // Never LAYOUT_HIDE_NAVIGATION / HIDE_NAVIGATION / IMMERSIVE_STICKY —
++            // those swallow the soft keys on API 26 Huawei tablets.
++            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+             if (mSystemBarDarkIcons) {
+                 flags |= lightBars;
+-            } else {
+-                flags &= ~lightBars;
+             }
+             decorView.setSystemUiVisibility(flags);
+         }
+@@ -1880,6 +1973,12 @@
+         if (mSurfaceCoverOverlay == null || mSurfaceSnapshotOverlay == null) {
+             return;
+         }
++        // Only clearing on hide keeps showShaderCompileScreen's latch alive if
++        // something re-shows the cover before the first frame (Makepad PR #1432
++        // clears always; on our pin that skipped the snapshot-refresh hide).
++        if (!visible) {
++            mIsCoverWaitingForFirstFrame = false;
++        }
+ 
+         boolean wasRecoveryOverlayVisible = mSurfaceRecoveryOverlayVisible;
+         if (visible && !hasRecoverySnapshotAvailable()) {
+@@ -1920,6 +2019,7 @@
+             return;
+         }
+ 
++        removeShaderCompileScreen();
+         if (mSurfaceCoverOverlay.getVisibility() != View.VISIBLE
+             && mSurfaceSnapshotOverlay.getVisibility() != View.VISIBLE) {
+             mSurfaceCoverOverlay.setAlpha(1.0f);
+@@ -1991,68 +2091,81 @@
+ 
+     public void requestSurfaceSnapshotRefresh() {
+         if (Looper.myLooper() == Looper.getMainLooper()) {
+-            refreshSurfaceSnapshotCache();
++            handleSurfaceSnapshotRefreshRequest();
+             return;
+         }
+         runOnUiThread(new Runnable() {
+             @Override
+             public void run() {
+-                refreshSurfaceSnapshotCache();
++                handleSurfaceSnapshotRefreshRequest();
+             }
+         });
+     }
+ 
+-    @SuppressWarnings("deprecation")
+-    private void applyFullScreen(boolean fullscreen) {
+-        View decorView = getWindow().getDecorView();
++    // Rust asks for this right after its first frame — hide the cold-start
++    // cover even if hide-on-present was not armed (Makepad PR #1432).
++    private void handleSurfaceSnapshotRefreshRequest() {
++        boolean coverUp = mSurfaceCoverOverlay != null
++            && mSurfaceCoverOverlay.getVisibility() == View.VISIBLE;
++        if (mIsCoverWaitingForFirstFrame || mShaderCompileScreen != null || coverUp) {
++            applySurfaceCoverVisibility(false);
++        }
++        refreshSurfaceSnapshotCache();
++    }
+ 
+-        if (fullscreen) {
+-            // WindowManager.LayoutParams.layoutInDisplayCutoutMode is API 28+
+-            // (display cutouts didn't exist before Android 9). Touching the
+-            // field at all on API 26-27 throws NoSuchFieldError, so guard it.
+-            // LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS = 3 is API 30+; on 28-29 we
+-            // fall back to SHORT_EDGES.
+-            if (Build.VERSION.SDK_INT >= 28) {
+-                getWindow().getAttributes().layoutInDisplayCutoutMode =
+-                    Build.VERSION.SDK_INT >= 30 ? 3 : LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+-            }
+-            if (Build.VERSION.SDK_INT >= 30) {
+-                getWindow().setDecorFitsSystemWindows(false);
+-                android.view.WindowInsetsController controller = getWindow().getInsetsController();
+-                if (controller != null) {
+-                    controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+-                    // BEHAVIOR_SHOW_TRANSIENT_BARS_BY_GESTURE = 2
+-                    controller.setSystemBarsBehavior(2);
++    // Rust: cold GL program cache → show the compile note on the cream cover.
++    public void showShaderCompileScreen() {
++        runOnUiThread(new Runnable() {
++            @Override
++            public void run() {
++                if (!mIsCoverWaitingForFirstFrame || mSurfaceCoverOverlay == null
++                    || mShaderCompileScreen != null) {
++                    return;
+                 }
+-            } else {
+-                int uiOptions = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+-                    | View.SYSTEM_UI_FLAG_FULLSCREEN
+-                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+-                decorView.setSystemUiVisibility(uiOptions);
++                mShaderCompileScreen = new MakepadShaderCompileScreen(MakepadActivity.this);
++                mShaderCompileScreen.applyColors(mAppBackgroundColor);
++                mSurfaceCoverOverlay.addView(mShaderCompileScreen, new FrameLayout.LayoutParams(
++                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
++                mShaderCompileScreen.announceForAccessibility(
++                    mShaderCompileScreen.accessibilityAnnouncement(MakepadActivity.this));
+             }
++        });
++    }
++
++    private void removeShaderCompileScreen() {
++        final MakepadShaderCompileScreen compileScreen = mShaderCompileScreen;
++        if (compileScreen == null) {
++            return;
+         }
+-        else {
+-            if (Build.VERSION.SDK_INT >= 30) {
+-                getWindow().setDecorFitsSystemWindows(true);
+-                android.view.WindowInsetsController controller = getWindow().getInsetsController();
+-                if (controller != null) {
+-                    controller.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
++        mShaderCompileScreen = null;
++        compileScreen.animate()
++            .alpha(0.0f)
++            .setDuration(SURFACE_COVER_FADE_OUT_MS)
++            .withEndAction(new Runnable() {
++                @Override
++                public void run() {
++                    ViewGroup parent = (ViewGroup) compileScreen.getParent();
++                    if (parent != null) {
++                        parent.removeView(compileScreen);
++                    }
+                 }
+-            } else {
+-                decorView.setSystemUiVisibility(0);
+-            }
++            });
++    }
++
++    @SuppressWarnings("deprecation")
++    private void applyFullScreen(boolean fullscreen) {
++        // Shop tills always keep status + navigation keys visible — same as
++        // Chrome/Settings on the device. Immersive sticky hide made Back/Home
++        // disappear on Huawei AGS2 and looked broken next to every other app.
++        // `fullscreen` only opts into cutout layout; bar visibility is fixed.
++        if (fullscreen && Build.VERSION.SDK_INT >= 28) {
++            // layoutInDisplayCutoutMode is API 28+ (NoSuchFieldError on 26-27).
++            getWindow().getAttributes().layoutInDisplayCutoutMode =
++                Build.VERSION.SDK_INT >= 30 ? 3 : LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+         }
+ 
+-        // The legacy (pre-API-30) branches above replace the entire
+-        // systemUiVisibility bitmask, so re-assert the system-bar icon tint
+-        // on top of the new flags. On API 30+ this is an independent,
+-        // idempotent re-apply.
+         applySystemBarAppearance();
+ 
+-        // Force a layout pass so the SurfaceView gets the new dimensions
+         if (view != null) {
+             view.requestLayout();
+         }
+@@ -2170,7 +2283,20 @@
+                     // constructor, which is not guaranteed.
+                     view.requestFocus();
+                     InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
+-                    imm.showSoftInput(view, 0);
++                    // API 26–29: SHOW_IMPLICIT (0) is ignored after the user
++                    // dismissed the IME — retaps never brought the keyboard
++                    // back on tablets (Huawei AGS2 / API 26). SHOW_FORCED
++                    // re-opens it. API 30+ prefers WindowInsetsController.
++                    if (Build.VERSION.SDK_INT >= 30) {
++                        android.view.WindowInsetsController controller = getWindow().getInsetsController();
++                        if (controller != null) {
++                            controller.show(WindowInsets.Type.ime());
++                        } else if (imm != null) {
++                            imm.showSoftInput(view, InputMethodManager.SHOW_FORCED);
++                        }
++                    } else if (imm != null) {
++                        imm.showSoftInput(view, InputMethodManager.SHOW_FORCED);
++                    }
+                 } else {
+                     // Hiding the IME via the legacy InputMethodManager
+                     // .hideSoftInputFromWindow() is unreliable on modern Android:
+@@ -2217,7 +2343,7 @@
+         });
+     }
+ 
+-    // Kumkaj: receipt share sheet and Storage Access Framework reads.
++    // Khaynjo: receipt share sheet and Storage Access Framework reads.
+     // Inserted before copyToClipboard by scripts/apply-android-activity-bridge.sh.
+     public void shareText(final String text) {
+         final String body = text == null ? "" : text;
+@@ -3007,21 +3133,27 @@
+         return applicationInfo.icon;
+     }
+ 
+-    public void showClipboardActions(final boolean hasSelection, final int left, final int top, final int right, final int bottom, final int keyboardShift) {
++    public void showClipboardActions(final boolean hasSelection, final int left, final int top, final int right, final int bottom, final int keyboardShift, final boolean readOnly) {
+         runOnUiThread(new Runnable() {
+             @Override
+             public void run() {
++                // KUMKAJ_CLIP_BAR_RACE: finish the bar already up BEFORE
++                // storing the new state. finish() runs onDestroyActionMode;
++                // it used to clear mHasSelection, so a second show in a row
++                // (block + selection root after a finger hold) opened
++                // Paste / Select all without Copy (AGS2, 2026-11-14).
++                if (mActionMode != null) {
++                    ActionMode old = mActionMode;
++                    mActionMode = null;
++                    old.finish();
++                }
+                 mHasSelection = hasSelection;
+                 mSelectionBounds[0] = left;
+                 mSelectionBounds[1] = top;
+                 mSelectionBounds[2] = right;
+                 mSelectionBounds[3] = bottom;
+                 mKeyboardShift = keyboardShift;
+-
+-                // If ActionMode is already showing, finish it first
+-                if (mActionMode != null) {
+-                    mActionMode.finish();
+-                }
++                mClipReadOnly = readOnly;
+ 
+                 // Start ActionMode with our callback
+                 // Use TYPE_FLOATING (API 23+) to show near finger, falls back to primary for older versions
+@@ -3130,8 +3262,8 @@
+         MenuItem pasteItem = menu.findItem(android.R.id.paste);
+ 
+         if (copyItem != null) copyItem.setVisible(hasSelection);
+-        if (cutItem != null) cutItem.setVisible(hasSelection);
+-        if (pasteItem != null) pasteItem.setVisible(hasClipboard);
++        if (cutItem != null) cutItem.setVisible(hasSelection && !mClipReadOnly);
++        if (pasteItem != null) pasteItem.setVisible(hasClipboard && !mClipReadOnly);
+ 
+         return true;
+     }
+@@ -3164,8 +3296,12 @@
+     }
+ 
+     private void onDestroyActionModeInternal(ActionMode mode) {
+-        mActionMode = null;
+-        mHasSelection = false;
++        // Only the bar on screen resets the state: one replaced by a newer
++        // show must not clear the newer bar's selection.
++        if (mode == mActionMode) {
++            mActionMode = null;
++            mHasSelection = false;
++        }
+     }
+ 
+     private View.OnTouchListener createSelectionHandleDragListener(final int handleKind) {
+@@ -3475,12 +3611,14 @@
+                     MakepadNative.onLocationError(2, "no location service");
+                     return;
+                 }
++                // onStatusChanged was removed from the required surface in API 29
++                // (default empty); do not override it — that emits a deprecation
++                // warning against current compileSdk and does nothing useful.
+                 LocationListener listener = new LocationListener() {
+                     @Override
+                     public void onLocationChanged(Location loc) {
+                         sendLocationUpdate(loc);
+                     }
+-                    @Override public void onStatusChanged(String provider, int status, Bundle extras) {}
+                     @Override public void onProviderEnabled(String provider) {}
+                     @Override public void onProviderDisabled(String provider) {}
+                 };

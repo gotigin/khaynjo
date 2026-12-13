@@ -1,0 +1,359 @@
+//! Paddle Billing (sandbox-api) transaction checkout.
+//! Sandbox account / keys: Chrome profile **MEARAJ (Gotigin)**.
+
+use hmac::{Hmac, Mac};
+use sha2::Sha256;
+use uuid::Uuid;
+
+use crate::api::code;
+use crate::db::{Account, PlanRow};
+use crate::pricing;
+
+use super::config::BillingConfig;
+use super::{BillingError, CreatedCheckout};
+
+type HmacSha256 = Hmac<Sha256>;
+
+// (PADDLE_API_KEY, or PADDLE_PRODUCT_ID for an ad-hoc amount, is missing.)
+const MSG_NOT_SET_UP: &str = "Paddle is not set up on this API";
+
+pub async fn create_checkout(
+    cfg: &BillingConfig,
+    checkout_id: Uuid,
+    account: &Account,
+    plan: &PlanRow,
+    price_inr_paise: i64,
+    quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
+    support_credit_paise: i64,
+    books_id: Option<Uuid>,
+) -> Result<CreatedCheckout, BillingError> {
+    let api_key = cfg
+        .paddle_api_key
+        .as_deref()
+        .ok_or(BillingError::Unavailable(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
+
+    let custom_data = serde_json::json!({
+        "account_id": account.account_id.to_string(),
+        "plan_id": plan.plan_id,
+        "checkout_id": checkout_id.to_string(),
+        "product": "khaynjo",
+        "quota_gb": quota_gb,
+        "speed_mbps": speed_mbps,
+        "price_inr_paise": price_inr_paise,
+        "support_credit_paise": support_credit_paise,
+        "books_id": books_id.map(|id| id.to_string()),
+    });
+
+    let items = checkout_items(
+        cfg.paddle_product_id.as_deref(),
+        plan,
+        price_inr_paise,
+        quota_gb,
+        speed_mbps,
+    )?;
+
+    let body = serde_json::json!({
+        "items": items,
+        "custom_data": custom_data,
+        "collection_mode": "automatic",
+    });
+
+    let client = reqwest::Client::new();
+    let res = client
+        .post(format!("{}/transactions", cfg.paddle_api_base))
+        .bearer_auth(api_key)
+        .header("Paddle-Version", "1")
+        .json(&body)
+        .send()
+        .await
+        .map_err(|e| BillingError::Upstream(format!("paddle request failed: {e}")))?;
+    let status = res.status();
+    let body: serde_json::Value = res
+        .json()
+        .await
+        .map_err(|e| BillingError::Upstream(format!("paddle decode failed: {e}")))?;
+    if !status.is_success() {
+        return Err(BillingError::Upstream(format!(
+            "paddle transaction error {}: {}",
+            status, body
+        )));
+    }
+    let data = body.get("data").unwrap_or(&body);
+    let id = data
+        .get("id")
+        .and_then(|v| v.as_str())
+        .ok_or_else(|| BillingError::Upstream("paddle response missing data.id".into()))?
+        .to_string();
+    let url = data
+        .pointer("/checkout/url")
+        .and_then(|v| v.as_str())
+        .map(str::to_string)
+        .ok_or_else(|| {
+            BillingError::Upstream(
+                "paddle response missing checkout.url — refusing to fabricate a success URL".into(),
+            )
+        })?;
+    Ok(CreatedCheckout {
+        external_id: id,
+        url,
+    })
+}
+
+/// The transaction's `items` for Paddle. Live cloud is always an ad-hoc
+/// yearly INR amount — the price this service worked out for the ordered
+/// configuration — against PADDLE_PRODUCT_ID; a `paddle_price_id` on its
+/// row is ignored (a catalog price is one fixed amount for every size).
+/// Support only is its fixed price id when the row has one, else an amount
+/// against the product.
+pub(crate) fn checkout_items(
+    product_id: Option<&str>,
+    plan: &PlanRow,
+    price_inr_paise: i64,
+    quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
+) -> Result<serde_json::Value, BillingError> {
+    if plan.plan_id != pricing::OFFER_LIVE_CLOUD {
+        if let Some(price_id) = plan.paddle_price_id.as_deref().filter(|s| !s.is_empty()) {
+            return Ok(serde_json::json!([{ "price_id": price_id, "quantity": 1 }]));
+        }
+    }
+    let product_id = product_id
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| BillingError::refused(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
+    let name = match plan.plan_id.as_str() {
+        pricing::OFFER_LIVE_CLOUD => format!(
+            "Live cloud · {} GB · {} Mbps",
+            quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
+            speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS)
+        ),
+        pricing::OFFER_SUPPORT_ONLY => "Dedicated support only".into(),
+        other => other.to_string(),
+    };
+    Ok(serde_json::json!([{
+        "quantity": 1,
+        "price": {
+            "name": name,
+            "description": "Khaynjo Cloud yearly (tax exclusive list; gateway adds tax)",
+            "product_id": product_id,
+            "unit_price": {
+                "amount": price_inr_paise.to_string(),
+                "currency_code": "INR"
+            },
+            "billing_cycle": { "interval": "year", "frequency": 1 },
+            "tax_mode": "account_setting"
+        }
+    }]))
+}
+
+/// A Paddle transaction id as Paddle writes them: `txn_` and then letters and
+/// digits only. The id comes from the client and goes into a Paddle API URL
+/// that carries the API key, so nothing that could change the path or add a
+/// query (`/`, `.`, `?`, `#`, `%`, spaces) may pass.
+pub fn is_transaction_id(id: &str) -> bool {
+    match id.strip_prefix("txn_") {
+        Some(rest) => {
+            !rest.is_empty() && rest.len() <= 64 && rest.bytes().all(|b| b.is_ascii_alphanumeric())
+        }
+        None => false,
+    }
+}
+
+/// Fetch a transaction from Paddle (used after overlay `checkout.completed`
+/// so local/LAN does not need an inbound webhook tunnel).
+pub async fn fetch_transaction(
+    cfg: &BillingConfig,
+    transaction_id: &str,
+) -> Result<serde_json::Value, BillingError> {
+    let api_key = cfg
+        .paddle_api_key
+        .as_deref()
+        .ok_or(BillingError::Unavailable(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
+    if !is_transaction_id(transaction_id) {
+        return Err(BillingError::refused(
+            code::INVALID_TRANSACTION_ID,
+            "transaction_id is not a Paddle transaction id",
+        ));
+    }
+    let client = reqwest::Client::new();
+    let res = client
+        .get(format!(
+            "{}/transactions/{}",
+            cfg.paddle_api_base, transaction_id
+        ))
+        .bearer_auth(api_key)
+        .header("Paddle-Version", "1")
+        .send()
+        .await
+        .map_err(|e| BillingError::Upstream(format!("paddle request failed: {e}")))?;
+    let status = res.status();
+    let body: serde_json::Value = res
+        .json()
+        .await
+        .map_err(|e| BillingError::Upstream(format!("paddle decode failed: {e}")))?;
+    if !status.is_success() {
+        return Err(BillingError::Upstream(format!(
+            "paddle transaction get {}: {}",
+            status, body
+        )));
+    }
+    Ok(body.get("data").cloned().unwrap_or(body))
+}
+
+/// Paddle Billing notification signature (ts;h1=…).
+pub fn verify_signature(secret: &str, signature_header: &str, body: &[u8]) -> Result<(), String> {
+    let mut ts = None;
+    let mut h1 = None;
+    for part in signature_header.split(';') {
+        let mut kv = part.trim().splitn(2, '=');
+        let k = kv.next().unwrap_or("");
+        let v = kv.next().unwrap_or("");
+        match k {
+            "ts" => ts = Some(v),
+            "h1" => h1 = Some(v),
+            _ => {}
+        }
+    }
+    let ts = ts.ok_or("missing ts in Paddle-Signature")?;
+    let h1 = h1.ok_or("missing h1 in Paddle-Signature")?;
+    let ts_i: i64 = ts
+        .parse()
+        .map_err(|_| "invalid Paddle-Signature timestamp")?;
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|_| "system clock before epoch")?
+        .as_secs() as i64;
+    if (now - ts_i).abs() > 300 {
+        return Err("Paddle-Signature timestamp outside tolerance".into());
+    }
+    let signed = format!("{ts}:{}", String::from_utf8_lossy(body));
+    let mut mac = HmacSha256::new_from_slice(secret.as_bytes())
+        .map_err(|_| "invalid paddle webhook secret")?;
+    mac.update(signed.as_bytes());
+    let expected = hex::encode(mac.finalize().into_bytes());
+    if !constant_time_eq(expected.as_bytes(), h1.as_bytes()) {
+        return Err("Paddle-Signature mismatch".into());
+    }
+    Ok(())
+}
+
+fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut diff = 0u8;
+    for (x, y) in a.iter().zip(b.iter()) {
+        diff |= x ^ y;
+    }
+    diff == 0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_plain_transaction_id_reaches_the_paddle_url() {
+        assert!(is_transaction_id("txn_01hv8gq3318ktkfengj2r75gfx"));
+        for bad in [
+            "",
+            "txn_",
+            "01hv8gq3318ktkfengj2r75gfx",
+            "txn_x/../../customers/ctm_1",
+            "txn_x?include=customer",
+            "txn_x#y",
+            "txn_x%2F..",
+            "txn_x y",
+            "txn_x.y",
+        ] {
+            assert!(!is_transaction_id(bad), "{bad:?} would reach the Paddle URL");
+        }
+        assert!(!is_transaction_id(&format!("txn_{}", "a".repeat(65))));
+    }
+
+    /// A crafted id is refused with its code before anything is sent (the
+    /// key here is not a key; a request would fail, not be refused).
+    #[tokio::test]
+    async fn a_crafted_transaction_id_is_refused_with_its_code() {
+        let cfg = BillingConfig::from_env_map([("PADDLE_API_KEY", "not-a-key")]);
+        let err = fetch_transaction(&cfg, "txn_x/../../customers/ctm_1")
+            .await
+            .expect_err("a crafted id reached the request");
+        assert_eq!(err.code(), "invalid_transaction_id");
+        assert_eq!(err.status().as_u16(), 400);
+
+        let no_key = BillingConfig::from_env_map([("BILLING_ENABLED", "1")]);
+        let err = fetch_transaction(&no_key, "txn_01hv8gq3318ktkfengj2r75gfx")
+            .await
+            .expect_err("no key, yet a request was made");
+        assert_eq!((err.status().as_u16(), err.code()), (503, "provider_unavailable"));
+    }
+
+    fn offer(plan_id: &str, paddle_price_id: Option<&str>) -> PlanRow {
+        PlanRow {
+            plan_id: plan_id.into(),
+            sort_order: 2,
+            title: plan_id.into(),
+            quota_gb: None,
+            bandwidth_band: "configure".into(),
+            price_inr_paise: None,
+            includes_live_cloud: plan_id == pricing::OFFER_LIVE_CLOUD,
+            paddle_price_id: paddle_price_id.map(str::to_string),
+        }
+    }
+
+    /// Live cloud is charged what its configuration costs: an ad-hoc yearly
+    /// amount against the product. A catalog price id on its row used to be
+    /// charged instead — the same fixed amount for 10 GB or 1,000 GB, the
+    /// computed price only in custom_data.
+    #[test]
+    fn live_cloud_is_always_priced_from_its_configuration() {
+        let live = offer(pricing::OFFER_LIVE_CLOUD, Some("pri_01catalog"));
+        let items = checkout_items(Some("pro_01khaynjo"), &live, 1_234_500, Some(40), Some(7.5))
+            .expect("live cloud with a product id");
+        assert!(
+            items[0].get("price_id").is_none(),
+            "a catalog price was charged for a configured order: {items}"
+        );
+        let price = &items[0]["price"];
+        assert_eq!(price["product_id"], "pro_01khaynjo");
+        assert_eq!(price["unit_price"], serde_json::json!({ "amount": "1234500", "currency_code": "INR" }));
+        assert_eq!(price["billing_cycle"], serde_json::json!({ "interval": "year", "frequency": 1 }));
+        assert_eq!(price["name"], "Live cloud · 40 GB · 7.5 Mbps");
+
+        // Without the product it is not sold — never at the catalog price.
+        let err = checkout_items(None, &live, 1_234_500, Some(40), Some(7.5))
+            .expect_err("live cloud was sold without PADDLE_PRODUCT_ID");
+        assert_eq!((err.status().as_u16(), err.code()), (400, "provider_unavailable"));
+
+        // Support only keeps its fixed price id, or is an amount against the product.
+        let support = offer(pricing::OFFER_SUPPORT_ONLY, Some("pri_01support"));
+        assert_eq!(
+            checkout_items(None, &support, 300_000, None, None).unwrap(),
+            serde_json::json!([{ "price_id": "pri_01support", "quantity": 1 }])
+        );
+        let support = offer(pricing::OFFER_SUPPORT_ONLY, None);
+        let items = checkout_items(Some("pro_01khaynjo"), &support, 300_000, None, None).unwrap();
+        assert_eq!(items[0]["price"]["unit_price"]["amount"], "300000");
+    }
+
+    #[test]
+    fn paddle_signature_roundtrip() {
+        let secret = "pdl_ntfsec_test";
+        let body = br#"{"event_id":"evt_1"}"#;
+        let ts = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs()
+            .to_string();
+        let signed = format!("{ts}:{}", String::from_utf8_lossy(body));
+        let mut mac = HmacSha256::new_from_slice(secret.as_bytes()).unwrap();
+        mac.update(signed.as_bytes());
+        let h1 = hex::encode(mac.finalize().into_bytes());
+        let header = format!("ts={ts};h1={h1}");
+        assert!(verify_signature(secret, &header, body).is_ok());
+        assert!(verify_signature(secret, &header, br#"{"event_id":"x"}"#).is_err());
+        let stale = format!("ts=1700000000;h1={h1}");
+        assert!(verify_signature(secret, &stale, body).is_err());
+    }
+}

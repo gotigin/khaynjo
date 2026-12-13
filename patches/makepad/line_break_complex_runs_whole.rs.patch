@@ -1,0 +1,81 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -883,33 +883,20 @@
+ ///   (`₹ 240`, `50 %`);
+ /// - Korean keeps its words whole and breaks at spaces only (as with word
+ ///   boundaries before), also where Hangul touches Latin letters or digits;
+-/// - text in a script written without spaces between words (Thai, Lao,
+-///   Khmer, Burmese) that carries no zero-width space breaks between its
+-///   grapheme clusters, as it did before: UAX #14 has no word dictionary,
+-///   so such a run would otherwise be one unbreakable word.
++/// - a run of a script written without spaces between words (Thai, Lao,
++///   Khmer, Burmese) stays whole between its spaces and zero-width spaces,
++///   like any word: UAX #14 has no word dictionary, and breaking such a run
++///   between any two grapheme clusters split short words (`0.5 kg แรก`
++///   wrapped as `แร` / `ก`). A run wider than a whole row still breaks
++///   between grapheme clusters (`layout_by_word` falls back to
++///   `layout_by_grapheme` for any segment an empty row cannot hold).
+ fn line_break_segments(text: &str) -> Vec<usize> {
+-    use unicode_linebreak::{break_property, linebreaks, BreakClass};
++    use unicode_linebreak::linebreaks;
+ 
+-    let class = |c: char| break_property(c as u32);
+-    let mut breaks: Vec<usize> = linebreaks(text)
++    let breaks: Vec<usize> = linebreaks(text)
+         .map(|(index, _)| index)
+         .filter(|&index| index < text.len() && keeps_break(text, index))
+         .collect();
+-    if !text.contains('\u{200B}') {
+-        let mut previous_is_complex = false;
+-        for (index, grapheme) in text.grapheme_indices(true) {
+-            let is_complex = grapheme
+-                .chars()
+-                .next()
+-                .is_some_and(|c| class(c) == BreakClass::ComplexContext);
+-            if is_complex && previous_is_complex {
+-                breaks.push(index);
+-            }
+-            previous_is_complex = is_complex;
+-        }
+-        breaks.sort_unstable();
+-        breaks.dedup();
+-    }
+     let mut lens = Vec::with_capacity(breaks.len() * 2 + 1);
+     let mut start = 0;
+     for end in breaks.into_iter().chain(std::iter::once(text.len())) {
+@@ -1691,8 +1678,33 @@
+             segments("ສະບາຍດີ\u{200B}ເຈົ້າ"),
+             vec!["ສະບາຍດີ\u{200B}", "ເຈົ້າ"]
+         );
+-        // Unmarked: between grapheme clusters, as before.
+-        assert_eq!(segments("สวัสดี"), vec!["ส", "วั", "ส", "ดี"]);
++        // Unmarked: a run stays whole between spaces, like a word.
++        assert_eq!(segments("สวัสดี"), vec!["สวัสดี"]);
++        assert_eq!(segments("0.5 kg แรก"), vec!["0.5", " ", "kg", " ", "แรก"]);
++    }
++
++    #[test]
++    fn a_thai_word_wraps_whole_and_an_overlong_run_still_breaks() {
++        let mut layouter = real_font_layouter();
++        // The Latin test font draws Thai as .notdef boxes; their advances are
++        // all the wrapping needs. Room for "0.5 kg แร", not for "0.5 kg แรก".
++        let width_of = |layouter: &mut Layouter, text: &str| {
++            wrapped_layout(layouter, LATIN_FAMILY, text, 10_000.0, None, false).rows[0].width_in_lpxs
++        };
++        let max_width = width_of(&mut layouter, "0.5 kg แร") + 0.5;
++        assert!(max_width < width_of(&mut layouter, "0.5 kg แรก"));
++        let laidout = wrapped_layout(&mut layouter, LATIN_FAMILY, "0.5 kg แรก", max_width, None, false);
++        let rows: Vec<&str> = laidout.rows.iter().map(|row| &*row.text).collect();
++        assert_eq!(rows, vec!["0.5 kg ", "แรก"]);
++        // A run wider than a row still wraps, between grapheme clusters, and
++        // no row is wider than the bound.
++        let run = "สวัสดีครับสวัสดีครับสวัสดีครับ";
++        let narrow = width_of(&mut layouter, "สวัสดี");
++        let laidout = wrapped_layout(&mut layouter, LATIN_FAMILY, run, narrow, None, false);
++        assert!(laidout.rows.len() > 2);
++        assert!(laidout.rows.iter().all(|row| row.width_in_lpxs <= narrow + 0.01));
++        let joined: String = laidout.rows.iter().map(|row| &*row.text).collect();
++        assert_eq!(joined, run);
+     }
+ 
+     fn cache_test_params(text: &str) -> OwnedLayoutParams {

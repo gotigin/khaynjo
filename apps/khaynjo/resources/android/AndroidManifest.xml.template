@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="{url}"
+    android:versionCode="{version_code}"
+    android:versionName="{version_name}">
+    <application
+        android:label="{label}"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/MakepadAppTheme"
+        android:allowBackup="true"
+        android:supportsRtl="true"
+        android:debuggable="{debuggable}"
+        android:largeHeap="true"
+        android:resizeableActivity="true"
+        tools:targetApi="{target_sdk_version}">
+        <!-- Any shape of screen. This said 2.1 with nothing declaring the app
+             resizeable, and Android obeyed: on a 20:9 phone (most of them) the
+             app sat in a rounded box with black bands above and below
+             (first capture on Android, 2026-11-21). resizeableActivity lifts
+             the limit; the number stays for phone makers' own full-screen
+             lists, which read it. docs/DEV.md, Android manifest. -->
+        <meta-data android:name="android.max_aspect" android:value="3.0" />
+        <activity
+            android:name=".{class_name}"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustNothing|stateUnchanged"
+            android:theme="@style/MakepadLaunchTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+        </activity>
+    </application>
+    <uses-sdk android:minSdkVersion="{sdk_version}" android:targetSdkVersion="{target_sdk_version}" />
+    <uses-feature android:glEsVersion="0x00020000" android:required="true"/>
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
+    <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+    <!-- Dish/logo/backup picks use ACTION_OPEN_DOCUMENT (SAF) + content:// —
+         no broad gallery read. Declaring READ_MEDIA_IMAGES on targetSdk 36
+         invites Play's Photo and Video Permissions policy review for nothing. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+        </intent>
+    </queries>
+</manifest>

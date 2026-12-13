@@ -1,0 +1,15 @@
+[package]
+name = "khaynjo-site"
+version = "0.1.0"
+edition = "2024"
+description = "khaynjo.com — Khaynjo's Makepad 2 website (fullpage wasm / native)"
+license = "MIT OR Apache-2.0"
+
+# A site depends on vendor/makepad only — never on an app crate
+# (docs/WEBSITES.md §3). Copied from sites/kumkaj, then diverged.
+[dependencies]
+makepad-widgets = { path = "../../vendor/makepad/widgets" }
+
+# Font coverage test for the language packs (locale.rs tests) — not in the wasm.
+[dev-dependencies]
+rustybuzz = { version = "0.18.0", path = "../../vendor/makepad/libs/rustybuzz" }

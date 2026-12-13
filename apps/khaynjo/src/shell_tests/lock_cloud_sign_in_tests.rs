@@ -1,0 +1,301 @@
+#[cfg(test)]
+mod lock_cloud_sign_in_tests {
+    //! The lock screen's cloud sign-in (review 2026-12-06, items 42–44, 52):
+    //! what an answer may still do when it arrives, what a held sign-in
+    //! needs, and when the typed password goes. State transitions only —
+    //! no sign-in is ever made.
+    use super::*;
+
+    /// A Server shop on a temp file, locked, with its Owner and a cashier.
+    struct LockedShop {
+        st: AppState,
+        path: PathBuf,
+        owner: StaffMember,
+        cashier: StaffMember,
+    }
+
+    impl Drop for LockedShop {
+        fn drop(&mut self) {
+            self.st.store = None;
+            let _ = std::fs::remove_file(&self.path);
+        }
+    }
+
+    impl LockedShop {
+        fn new() -> Self {
+            let path = books_path("shop");
+            let store = Store::open_path(&path).unwrap();
+            let owner = store.list_staff().unwrap().into_iter().find(|m| m.is_owner()).unwrap();
+            let cashier = StaffMember {
+                id: new_id(),
+                role: StaffRole::Cashier,
+                role_title: "Cashier".into(),
+                ..owner.clone()
+            };
+            let mut st = AppState::boot();
+            st.store = Some(store);
+            st.device_role = DeviceRole::Server;
+            LockedShop { st, path, owner, cashier }
+        }
+
+        /// Some account signed in at the locked till, for `books`, at
+        /// `made`: held for the Owner's PIN.
+        fn hold_sign_in(&mut self, books: PathBuf, made: std::time::Instant) {
+            self.st.pending_cloud_link = Some(PendingCloudLink {
+                books,
+                bootstrap: bootstrap("stranger-uid"),
+                status_msg: String::new(),
+                at: made,
+            });
+        }
+    }
+
+    fn books_path(tag: &str) -> PathBuf {
+        kumkaj_khaynjo::test_dirs::run_root().join(format!("khaynjo-lock-sign-in-{tag}-{}.sqlite3", new_id()))
+    }
+
+    fn bootstrap(uid: &str) -> cloud_api::CloudBootstrap {
+        cloud_api::CloudBootstrap {
+            session: cloud_auth::AuthSession {
+                local_id: uid.into(),
+                email: None,
+                display_name: None,
+                id_token: String::new(),
+                refresh_token: String::new(),
+                expires_at: 0,
+                origin: String::new(),
+            },
+            me: cloud_api::MeResponse {
+                account_id: String::new(),
+                username: String::new(),
+                email: None,
+                phone: None,
+                display_name: None,
+                product_code: String::new(),
+                email_verified_hint: None,
+            },
+            subscription: None,
+            plans: Vec::new(),
+            billing: None,
+            created_auth: false,
+        }
+    }
+
+    /// The password was marked to be emptied since the last look.
+    fn password_emptied(st: &mut AppState) -> bool {
+        std::mem::take(&mut st.lock_cloud_password_stale)
+    }
+
+    /// Item 43. A sign-in made at the locked till is answered seconds later.
+    /// Anyone let in meanwhile — by their PIN, a login, the emergency PIN —
+    /// a lock, or another shop opened, and the answer is dropped: it was made
+    /// while nobody was let in and is judged so, or not at all.
+    #[test]
+    fn an_unlock_a_lock_or_a_shop_switch_drops_a_sign_in_on_its_way() {
+        let mut shop = LockedShop::new();
+        let unlocks = [
+            (shop.owner.clone(), true),
+            (shop.cashier.clone(), true),
+            (shop.owner.clone(), false),
+            (shop.cashier.clone(), false),
+        ];
+        for (seq, (who, by_own_pin)) in (1u64..).zip(unlocks) {
+            shop.st.set_session(None);
+            let ticket = shop.st.start_cloud_sign_in(seq).unwrap();
+            let _ = shop.st.unlock(who, by_own_pin);
+            assert!(!shop.st.take_cloud_sign_in(&ticket), "decided after an unlock (case {seq})");
+        }
+        let ticket = shop.st.start_cloud_sign_in(10).unwrap();
+        shop.st.set_session(None);
+        assert!(!shop.st.take_cloud_sign_in(&ticket), "decided after a lock");
+        let ticket = shop.st.start_cloud_sign_in(11).unwrap();
+        shop.st.reset_for_other_books();
+        assert!(!shop.st.take_cloud_sign_in(&ticket), "decided after a shop switch");
+        // Nothing in between: the answer is decided.
+        let ticket = shop.st.start_cloud_sign_in(12).unwrap();
+        assert!(shop.st.take_cloud_sign_in(&ticket));
+    }
+
+    /// Item 52. Continue, Cancel, Continue with another account: only the
+    /// latest sign-in's answer counts, and only once; a cancelled one counts
+    /// for nothing whenever its answer comes.
+    #[test]
+    fn only_the_latest_sign_in_counts_and_a_cancelled_one_never() {
+        let mut shop = LockedShop::new();
+        let first = shop.st.start_cloud_sign_in(1).unwrap();
+        shop.st.cancel_cloud_sign_in();
+        let second = shop.st.start_cloud_sign_in(2).unwrap();
+        assert!(!shop.st.take_cloud_sign_in(&first), "the cancelled sign-in was decided");
+        assert!(shop.st.take_cloud_sign_in(&second), "the latest sign-in was lost");
+        assert!(!shop.st.take_cloud_sign_in(&second), "an answer counts once");
+        let third = shop.st.start_cloud_sign_in(3).unwrap();
+        shop.st.cancel_cloud_sign_in();
+        assert!(!shop.st.take_cloud_sign_in(&third), "decided after Cancel");
+        let older = shop.st.start_cloud_sign_in(4).unwrap();
+        let newer = shop.st.start_cloud_sign_in(5).unwrap();
+        assert!(!shop.st.take_cloud_sign_in(&older), "an older sign-in was decided");
+        assert!(shop.st.take_cloud_sign_in(&newer));
+    }
+
+    /// Review N1. The answer has arrived (the wait is already 0) but the UI
+    /// has not handled it yet, so Cancel still shows. Cancel then has the
+    /// ticket to drop: afterwards the answer is not decided.
+    #[test]
+    fn a_cancel_just_after_the_answer_arrived_drops_the_ticket() {
+        let mut shop = LockedShop::new();
+        assert!(!shop.st.cloud_cancel_has_work(false), "work with nothing outstanding");
+        assert!(shop.st.cloud_cancel_has_work(true), "no work while a request is waited for");
+        let ticket = shop.st.start_cloud_sign_in(1).unwrap();
+        // The wait is 0 (answer delivered): `waiting` is false.
+        assert!(
+            shop.st.cloud_cancel_has_work(false),
+            "Cancel returned at once with the ticket outstanding"
+        );
+        shop.st.cancel_cloud_sign_in();
+        assert!(shop.st.cloud_sign_in.is_none(), "the ticket was kept");
+        assert!(!shop.st.cloud_cancel_has_work(false), "work after the ticket was dropped");
+        assert!(!shop.st.take_cloud_sign_in(&ticket), "the answer was decided after Cancel");
+    }
+
+    /// Item 52, the worker's side. Only the request the screen waits for
+    /// hands its answer over: a cancelled or older request's answer never
+    /// takes the place of the newer one's (which was lost before), nor ends
+    /// the newer one's wait; a catch-up's line has a slot of its own and
+    /// never takes the place of a sign-in answer.
+    #[test]
+    fn a_cancelled_or_older_request_never_reaches_the_screen() {
+        let forgot = |text: &str| CloudOnce::Forgot(Err(text.to_string()));
+        let taken = || match cloud_once().lock().unwrap().take() {
+            Some(CloudOnce::Forgot(Err(text))) => Some(text),
+            _ => None,
+        };
+        let cancelled = begin_cloud_auth_request();
+        cloud_auth_waiting().store(0, std::sync::atomic::Ordering::SeqCst);
+        let older = begin_cloud_auth_request();
+        let latest = begin_cloud_auth_request();
+        deliver_cloud_auth_answer(latest, forgot("latest"));
+        assert!(!cloud_auth_busy(), "still waiting after the answer");
+        deliver_cloud_auth_answer(cancelled, forgot("cancelled"));
+        deliver_cloud_auth_answer(older, forgot("older"));
+        post_cloud_sync_note(Ok("Cloud sync: sent 1".into()));
+        assert_eq!(taken().as_deref(), Some("latest"));
+        assert!(cloud_sync_note().lock().unwrap().take().is_some());
+        // An older answer that comes while a newer request still waits.
+        let older = begin_cloud_auth_request();
+        let newer = begin_cloud_auth_request();
+        deliver_cloud_auth_answer(older, forgot("older"));
+        assert!(cloud_auth_busy(), "an older answer ended the newer one's wait");
+        assert_eq!(taken(), None);
+        deliver_cloud_auth_answer(newer, forgot("newer"));
+        assert_eq!(taken().as_deref(), Some("newer"));
+    }
+
+    /// An answer belongs to the books it was asked for.
+    #[test]
+    fn an_answer_for_other_books_counts_for_nothing() {
+        let mut shop = LockedShop::new();
+        let ticket = shop.st.start_cloud_sign_in(1).unwrap();
+        let other = books_path("other");
+        shop.st.store = Some(Store::open_path(&other).unwrap());
+        assert!(!shop.st.take_cloud_sign_in(&ticket));
+        shop.st.store = None;
+        let _ = std::fs::remove_file(&other);
+    }
+
+    /// Item 42. The lock screen's cloud password goes whenever a sign-in
+    /// ends — answered (decided or dropped) or cancelled — and whenever
+    /// anyone is let in or the till locks. The e-mail stays.
+    #[test]
+    fn the_cloud_password_goes_when_a_sign_in_ends_or_anyone_unlocks_or_locks() {
+        let mut shop = LockedShop::new();
+        password_emptied(&mut shop.st); // the lock at start
+        let answered = shop.st.start_cloud_sign_in(1).unwrap();
+        assert!(!password_emptied(&mut shop.st), "emptied while the sign-in was on its way");
+        shop.st.take_cloud_sign_in(&answered);
+        assert!(password_emptied(&mut shop.st), "kept after an answer");
+        let cancelled = shop.st.start_cloud_sign_in(2).unwrap();
+        shop.st.cancel_cloud_sign_in();
+        assert!(password_emptied(&mut shop.st), "kept after Cancel");
+        shop.st.take_cloud_sign_in(&cancelled);
+        assert!(password_emptied(&mut shop.st), "kept after a dropped answer");
+        let _ = shop.st.unlock(shop.cashier.clone(), true);
+        assert!(password_emptied(&mut shop.st), "kept after an unlock");
+        let _ = shop.st.unlock(shop.owner.clone(), false);
+        assert!(password_emptied(&mut shop.st), "kept after a login / emergency unlock");
+        shop.st.set_session(None);
+        assert!(password_emptied(&mut shop.st), "kept after a lock");
+        assert!(!shop.st.lock_cloud_fields_stale, "the e-mail went too");
+    }
+
+    /// Item 44. A sign-in held for the Owner's PIN is linked by the Owner's
+    /// own PIN only — on the shop device, for the shop it was made for,
+    /// within ten minutes. Every other unlock (a cashier, a login, an
+    /// emergency PIN or login, the cloud's own account) and every lock drops
+    /// it.
+    #[test]
+    fn a_held_sign_in_is_linked_by_the_owners_own_pin_only() {
+        let mut shop = LockedShop::new();
+        let now = std::time::Instant::now();
+        let here = shop.path.clone();
+        shop.hold_sign_in(here.clone(), now);
+        assert!(shop.st.unlock(shop.owner.clone(), true).is_some(), "the Owner's PIN did not link it");
+        assert!(shop.st.pending_cloud_link.is_none());
+        for (who, by_own_pin) in [(shop.cashier.clone(), true), (shop.owner.clone(), false)] {
+            shop.st.set_session(None);
+            shop.hold_sign_in(here.clone(), now);
+            assert!(shop.st.unlock(who, by_own_pin).is_none(), "linked by another unlock");
+            assert!(shop.st.pending_cloud_link.is_none(), "kept after an unlock that does not link it");
+        }
+        shop.st.set_session(None);
+        shop.hold_sign_in(books_path("elsewhere"), now);
+        assert!(shop.st.unlock(shop.owner.clone(), true).is_none(), "linked for another shop");
+        if let Some(old) = now.checked_sub(std::time::Duration::from_secs(601)) {
+            shop.st.set_session(None);
+            shop.hold_sign_in(here.clone(), old);
+            assert!(shop.st.unlock(shop.owner.clone(), true).is_none(), "linked after ten minutes");
+        }
+        shop.st.set_session(None);
+        shop.st.device_role = DeviceRole::Client;
+        shop.hold_sign_in(here.clone(), now);
+        assert!(shop.st.unlock(shop.owner.clone(), true).is_none(), "linked on a Client");
+        shop.st.device_role = DeviceRole::Server;
+        shop.st.set_session(None);
+        shop.hold_sign_in(here, now);
+        shop.st.set_session(None);
+        assert!(shop.st.pending_cloud_link.is_none(), "a lock kept the held sign-in");
+    }
+
+    /// The rules above hold for every unlock, lock and shop switch only if
+    /// all of them pass through `AppState::set_session` — the one place
+    /// `session` changes — and every unlock through `AppState::unlock`,
+    /// which links or drops a held sign-in. Every file `include!`d into the
+    /// app is read (tests may set a session directly).
+    #[test]
+    fn the_session_changes_only_through_set_session_and_unlock() {
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let main = std::fs::read_to_string(src.join("main.rs")).unwrap();
+        let mut files = vec!["main.rs".to_string()];
+        files.extend(main.lines().filter_map(|line| {
+            let file = line.trim().strip_prefix("include!(\"")?.strip_suffix("\");")?;
+            (!file.starts_with("shell_tests/")).then(|| file.to_string())
+        }));
+        assert!(files.len() > 30, "include! list not found in main.rs");
+        let mut wrong = Vec::new();
+        for file in &files {
+            let text = std::fs::read_to_string(src.join(file)).unwrap();
+            for (n, line) in text.lines().enumerate() {
+                let code = line.trim();
+                let sets = code.contains(".session = ")
+                    || code.contains(".session.take(")
+                    || code.contains(".session.replace(")
+                    || code.contains("mut st.session")
+                    || code.contains("mut self.session");
+                let lets_in = code.contains("set_session(Some(");
+                if (sets && code != "self.session = who;") || (lets_in && code != "self.set_session(Some(who));") {
+                    wrong.push(format!("{file}:{}: {code}", n + 1));
+                }
+            }
+        }
+        assert!(wrong.is_empty(), "session changed outside set_session / unlock: {wrong:#?}");
+    }
+}

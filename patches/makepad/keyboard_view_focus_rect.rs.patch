@@ -1,0 +1,131 @@
+--- a/widgets/src/keyboard_view.rs
++++ b/widgets/src/keyboard_view.rs
+@@ -83,12 +83,6 @@
+         to_shift: f64,
+     },
+     Open,
+-    Closing {
+-        duration: f64,
+-        start_time: f64,
+-        ease: Ease,
+-        from_shift: f64,
+-    },
+ }
+ 
+ impl KeyboardView {
+@@ -130,6 +124,19 @@
+         needed.max(0.0).min(keyboard_height)
+     }
+ 
++    /// Drop the shift to 0 at once and forget the keyboard. Kumkaj: every
++    /// hide path snaps instead of easing through `NextFrame`. On Android
++    /// (Huawei AGS2 / API 26) the eased close stalled mid-shift and left the
++    /// window clear colour as a beige strip with clipped fields. The keyboard
++    /// is already gone when the hide arrives, so there is nothing to track.
++    fn snap_closed(&mut self, cx: &mut Cx) {
++        self.set_keyboard_shift(cx, 0.0);
++        self.anim_state = AnimState::Closed;
++        self.keyboard_height = 0.0;
++        self.last_reconciled_keyboard_height = 0.0;
++        self.redraw(cx);
++    }
++
+     fn set_keyboard_shift(&mut self, cx: &mut Cx, shift: f64) {
+         self.keyboard_shift = shift.max(0.0);
+         cx.keyboard_shift = self.keyboard_shift;
+@@ -160,23 +167,6 @@
+         self.redraw(cx);
+     }
+ 
+-    fn animate_to_zero(&mut self, cx: &mut Cx, start_time: f64, duration: f64, ease: Ease) {
+-        if duration <= 0.0 || self.keyboard_shift <= KEYBOARD_SHIFT_EPSILON {
+-            self.set_keyboard_shift(cx, 0.0);
+-            self.anim_state = AnimState::Closed;
+-            self.keyboard_height = 0.0;
+-        } else {
+-            self.anim_state = AnimState::Closing {
+-                from_shift: self.keyboard_shift,
+-                duration,
+-                start_time,
+-                ease,
+-            };
+-            self.next_frame = cx.new_next_frame();
+-        }
+-        self.redraw(cx);
+-    }
+-
+     fn begin(&mut self, cx: &mut Cx2d, walk: Walk) {
+         cx.begin_turtle(
+             walk,
+@@ -214,26 +204,6 @@
+                     }
+                     self.redraw(cx);
+                 }
+-                AnimState::Closing {
+-                    duration,
+-                    start_time,
+-                    ease,
+-                    from_shift,
+-                } => {
+-                    let dt = e.time - start_time;
+-                    if dt < duration && duration > 0.0 {
+-                        let t = ease.map(dt / duration);
+-                        self.keyboard_shift = from_shift * (1.0 - t);
+-                        cx.keyboard_shift = self.keyboard_shift;
+-                        self.next_frame = cx.new_next_frame();
+-                    } else {
+-                        self.keyboard_shift = 0.0;
+-                        cx.keyboard_shift = self.keyboard_shift;
+-                        self.anim_state = AnimState::Closed;
+-                        self.keyboard_height = 0.0;
+-                    }
+-                    self.redraw(cx);
+-                }
+                 _ => (),
+             }
+         }
+@@ -255,24 +225,12 @@
+                     let target = self.compute_target_shift(*height, cx);
+                     self.animate_to_shift(cx, *time, target, *duration, *ease);
+                 }
+-                VirtualKeyboardEvent::WillHide {
+-                    time,
+-                    height: _,
+-                    ease,
+-                    duration,
+-                } => {
+-                    self.animate_to_zero(cx, *time, *duration, *ease);
++                VirtualKeyboardEvent::WillHide { .. } => {
++                    self.snap_closed(cx);
+                 }
+-                VirtualKeyboardEvent::DidShow { time, height } => {
++                VirtualKeyboardEvent::DidShow { height, .. } => {
+                     if *height <= 0.0 {
+-                        self.keyboard_height = 0.0;
+-                        self.animate_to_shift(
+-                            cx,
+-                            *time,
+-                            0.0,
+-                            KEYBOARD_RECONCILE_DURATION,
+-                            KEYBOARD_RECONCILE_EASE,
+-                        );
++                        self.snap_closed(cx);
+                         self.view.handle_event(cx, event, scope);
+                         return;
+                     }
+@@ -296,13 +254,8 @@
+                     }
+                     self.redraw(cx);
+                 }
+-                VirtualKeyboardEvent::DidHide { time } => {
+-                    self.animate_to_zero(
+-                        cx,
+-                        *time,
+-                        KEYBOARD_RECONCILE_DURATION,
+-                        KEYBOARD_RECONCILE_EASE,
+-                    );
++                VirtualKeyboardEvent::DidHide { .. } => {
++                    self.snap_closed(cx);
+                 }
+             }
+         }

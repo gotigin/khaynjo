@@ -1,0 +1,13 @@
+[package]
+name = "font-tools"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Cut a font down to the characters a site or app draws, and pin a variable font to one weight"
+
+[[bin]]
+name = "font-tools"
+path = "main.rs"
+
+[dependencies]
+fontoxide = { version = "=0.1.0", default-features = false, features = ["subset", "varlib", "woff", "repacker"] }

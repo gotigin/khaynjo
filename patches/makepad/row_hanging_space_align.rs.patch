@@ -1,0 +1,143 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -584,8 +584,31 @@
+             }
+         });
+         let max_width_in_lpxs = self.options.max_width_in_lpxs.unwrap_or(row.width_in_lpxs);
+-        let remaining_width_in_lpxs = max_width_in_lpxs - row.width_in_lpxs;
+-        row.origin_in_lpxs.x = self.options.align * remaining_width_in_lpxs;
++        // The spaces at which a row wrapped hang at its end (past the wrap
++        // width when they no longer fit: `layout_by_word` places them anyway).
++        // They are not part of what the row shows, so they are left out when
++        // it is aligned: counted, a right-aligned or centred row ended a space
++        // short of its edge, and one they overflowed started left of its
++        // column and lost its first glyphs. A row ends on its right in a
++        // left-to-right paragraph and on its left in a right-to-left one
++        // (`append_text`), so there the row also moves left by their width:
++        // what it shows is centred, or starts at a left edge, exactly. The
++        // last row of a paragraph keeps its trailing spaces (a caret after a
++        // typed space stays in view).
++        let wrapped = self.options.wrap && !newline && self.current_row_end < self.text.len();
++        let hanging_width_in_lpxs = if wrapped {
++            hanging_space_width_in_lpxs(&row, self.direction)
++        } else {
++            0.0
++        };
++        let remaining_width_in_lpxs =
++            max_width_in_lpxs - (row.width_in_lpxs - hanging_width_in_lpxs);
++        let hanging_on_left_in_lpxs = match self.direction {
++            shaper::Direction::Ltr => 0.0,
++            shaper::Direction::Rtl => hanging_width_in_lpxs,
++        };
++        row.origin_in_lpxs.x =
++            self.options.align * remaining_width_in_lpxs - hanging_on_left_in_lpxs;
+         row.origin_in_lpxs.y = self.current_point_in_lpxs.y;
+         self.current_row_start = self.current_row_end;
+         if newline {
+@@ -922,6 +945,20 @@
+     c.is_whitespace() && !matches!(c, '\u{00A0}' | '\u{2007}' | '\u{202F}')
+ }
+ 
++/// Width of the trailing hanging spaces of `row`: the glyphs at the end where
++/// a row of a `direction` paragraph ends, its right end left to right and its
++/// left end right to left (the bidi pass puts a run's trailing spaces there,
++/// and `append_text` puts each later piece of the row on that side).
++fn hanging_space_width_in_lpxs(row: &LaidoutRow, direction: shaper::Direction) -> f32 {
++    let hang_start = row.text.trim_end_matches(is_hanging_space).len();
++    let is_hanging = |glyph: &&LaidoutGlyph| glyph.cluster >= hang_start;
++    let width = |glyph: &LaidoutGlyph| glyph.advance_in_lpxs();
++    match direction {
++        shaper::Direction::Ltr => row.glyphs.iter().rev().take_while(is_hanging).map(width).sum(),
++        shaper::Direction::Rtl => row.glyphs.iter().take_while(is_hanging).map(width).sum(),
++    }
++}
++
+ /// Whether the UAX #14 break opportunity before byte `index` of `text`
+ /// survives the tailorings listed on `line_break_segments`.
+ fn keeps_break(text: &str, index: usize) -> bool {
+@@ -2205,4 +2242,85 @@
+         let clusters: Vec<usize> = shaped.glyphs.iter().map(|glyph| glyph.cluster).collect();
+         assert_eq!(clusters, vec![3, 0, 1, 2]);
+     }
++
++    // -----------------------------------------------------------------------
++    // Hanging spaces: the space a row wrapped at is left out when the row is
++    // aligned, also when it did not fit and hangs past the wrap width. Left
++    // to right it hangs on the row's right, right to left on its left.
++    // -----------------------------------------------------------------------
++
++    fn aligned_layout(layouter: &mut Layouter, text: &str, max_width: f32, align: f32) -> Rc<LaidoutText> {
++        layouter.get_or_layout(BorrowedLayoutParams {
++            text,
++            style: super::Style {
++                font_family_id: LATIN_FAMILY.into(),
++                font_size_in_pts: 12.0,
++                color: None,
++            },
++            options: LayoutOptions {
++                max_width_in_lpxs: max_width.is_finite().then_some(max_width),
++                wrap: max_width.is_finite(),
++                align,
++                ..LayoutOptions::default()
++            },
++        })
++    }
++
++    /// Left and right end of the glyphs of `row` that are not the space at
++    /// `space_index` (the row's leftmost or rightmost glyph).
++    fn shown_span(row: &super::LaidoutRow, space_index: usize) -> (f32, f32) {
++        let mut ink: Vec<&super::LaidoutGlyph> = row.glyphs.iter().collect();
++        assert_eq!(&row.text[ink[space_index].cluster..], " ", "row {:?}", &*row.text);
++        ink.remove(space_index);
++        let left = row.origin_in_lpxs.x + ink[0].origin_in_lpxs.x;
++        let last = ink.last().unwrap();
++        (left, row.origin_in_lpxs.x + last.origin_in_lpxs.x + last.advance_in_lpxs())
++    }
++
++    /// Lays out `words` + one space + `next` so the row wraps after the
++    /// space, once with no room for it and once with room, at every
++    /// alignment, and checks what row 1 shows starts at
++    /// `align * (max_width - words_width)` and is exactly `words_width` wide.
++    fn check_wrapped_row_alignment(words: &str, next: &str, space_on_left: bool) {
++        let mut layouter = real_font_layouter();
++        let words_width = aligned_layout(&mut layouter, words, f32::INFINITY, 0.0).size_in_lpxs.width;
++        let spaced = format!("{words} ");
++        let space_width = aligned_layout(&mut layouter, &spaced, f32::INFINITY, 0.0).size_in_lpxs.width - words_width;
++        let text = format!("{words} {next}");
++        for (max_width, space_fits) in [
++            (words_width + 0.5, false),
++            (words_width + space_width + 0.5, true),
++        ] {
++            for align in [1.0, 0.5, 0.0] {
++                let laidout = aligned_layout(&mut layouter, &text, max_width, align);
++                assert!(laidout.rows.len() >= 2, "align {align}, width {max_width}");
++                let row = &laidout.rows[0];
++                assert_eq!(&*row.text, spaced, "the space stays on row 1");
++                assert_eq!(row.width_in_lpxs <= max_width, space_fits, "width {max_width}");
++                let space_index = if space_on_left { 0 } else { row.glyphs.len() - 1 };
++                let (left, right) = shown_span(row, space_index);
++                let expected = align * (max_width - words_width);
++                assert!(
++                    (left - expected).abs() < 0.01 && (right - (expected + words_width)).abs() < 0.01,
++                    "align {align}, width {max_width}: row 1 shows {left}..{right}, expected {expected}..{}",
++                    expected + words_width
++                );
++            }
++        }
++        // The last row of a paragraph keeps its trailing space inside the
++        // column, on the side where a caret after it is drawn.
++        let laidout = aligned_layout(&mut layouter, &spaced, 500.0, 1.0);
++        let row = &laidout.rows[0];
++        assert!((row.origin_in_lpxs.x - (500.0 - words_width - space_width)).abs() < 0.01);
++    }
++
++    #[test]
++    fn a_wrapped_ltr_row_aligns_without_its_hanging_space() {
++        check_wrapped_row_alignment("Wadhu", "more", false);
++    }
++
++    #[test]
++    fn a_wrapped_rtl_row_aligns_without_its_hanging_space() {
++        check_wrapped_row_alignment("\u{200F}אבג דהו", "זחט", true);
++    }
+ }

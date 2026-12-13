@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# One command for Khaynjo development. You should not need anything else day-to-day.
+#
+#   ./khaynjo-dev              # build + serve the site with its whole local stack (mock billing)
+#   ./khaynjo-dev fast         # same, re-serving the last built site (no wasm build)
+#   ./khaynjo-dev paddle       # opt-in Paddle sandbox (see WARNING below)
+#   ./khaynjo-dev stop         # stop a stack left running (Ctrl+C on the above already stops it)
+#
+# Dev = complete local: Auth Emulator :9112, khaynjo-cloud API :18080, your dev database
+# (services/khaynjo-cloud docker compose, khaynjo-cloud-db) and Mailpit http://127.0.0.1:8025.
+# This command never starts, stops, or pauses the live API.
+# Billing default is mock (fully local). DEV_BILLING=paddle / ./khaynjo-dev paddle is an
+# explicit opt-in: Paddle sandbox shares the seller account with the deployed sandbox APIs,
+# so those checkouts can also write purchases into production RDS.
+# Open http://127.0.0.1:8012 or http://<LAN-IP>:8012 (the page picks the local stack by itself).
+# Details: scripts/dev-stack.sh, sites/khaynjo/scripts/preview-web.sh.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PREVIEW="$ROOT/sites/khaynjo/scripts/preview-web.sh"
+
+cmd="${1:-up}"
+case "$cmd" in
+  up|"")
+    echo "== Khaynjo dev (local stack, mock billing) =="
+    DEV_BILLING=mock exec "$PREVIEW"
+    ;;
+  fast|--no-build)
+    echo "== Khaynjo dev (local stack, mock billing, last built site) =="
+    DEV_BILLING=mock exec "$PREVIEW" --no-build
+    ;;
+  paddle|--paddle)
+    echo "== Khaynjo dev (local stack, Paddle sandbox — OPT-IN) =="
+    echo "WARNING: Paddle sandbox shares the seller account with deployed APIs; purchases may land in production RDS. Prefer ./khaynjo-dev (mock)." >&2
+    DEV_BILLING=paddle exec "$PREVIEW"
+    ;;
+  mock|--mock)
+    # Kept as an alias; mock is already the default.
+    echo "== Khaynjo dev (local stack, mock / unpaid) =="
+    DEV_BILLING=mock exec "$PREVIEW"
+    ;;
+  stop|down)
+    exec "$ROOT/scripts/dev-stack.sh" khaynjo down
+    ;;
+  status)
+    exec "$ROOT/scripts/dev-stack.sh" khaynjo status
+    ;;
+  -h|--help|help)
+    sed -n '2,18p' "$0"
+    ;;
+  *)
+    echo "Unknown: $cmd (try: up | fast | paddle | mock | stop | status)" >&2
+    exit 1
+    ;;
+esac

@@ -1,0 +1,257 @@
+use axum::body::Bytes;
+use axum::extract::rejection::BytesRejection;
+use axum::extract::State;
+use axum::http::{HeaderMap, StatusCode};
+use axum::response::{IntoResponse, Response};
+use axum::Json;
+use serde_json::Value;
+use std::sync::Arc;
+use uuid::Uuid;
+
+use crate::api::{self, code};
+use crate::db;
+use crate::mail;
+use crate::AppState;
+
+use super::config::Provider;
+use super::{activate_subscription, paddle, Activation};
+
+/// The product a Khaynjo checkout names in its Paddle custom_data
+/// (`paddle::create_checkout`). The four apps sell through one Paddle seller
+/// account, so a webhook destination may receive every app's events.
+const PRODUCT: &str = "khaynjo";
+
+async fn send_activation_mail(
+    state: &AppState,
+    account_id: Uuid,
+    plan_id: &str,
+) -> Result<(), String> {
+    let account = db::account_by_id(&state.pool, account_id)
+        .await
+        .map_err(|e| e.to_string())?
+        .ok_or_else(|| "account not found for mail".to_string())?;
+    let email = account.email.unwrap_or_default();
+    let plan = db::plan_by_id(&state.pool, plan_id)
+        .await
+        .map_err(|e| e.to_string())?;
+    let title = plan.map(|p| p.title).unwrap_or_else(|| plan_id.to_string());
+    let ends = (chrono::Utc::now() + chrono::Duration::days(365)).to_rfc3339();
+    mail::send_plan_activated(&state.mail, &email, &title, &ends).await
+}
+
+/// `POST /v1/billing/webhooks/paddle`.
+///
+/// Only `transaction.completed` pays for anything, and only for the checkout
+/// this service made with that transaction (`data.id`): that checkout is
+/// activated as it was made. Nothing in the event's custom_data is trusted —
+/// a buyer can write it. Every other signed event is answered 200 and
+/// changes nothing: `subscription.*`, another app's event, and a completed
+/// payment no checkout of this service carries (kept as handled, and logged
+/// for a person).
+pub async fn handle_paddle_webhook(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    body: Result<Bytes, BytesRejection>,
+) -> Response {
+    let disabled = || {
+        api::refuse(
+            StatusCode::SERVICE_UNAVAILABLE,
+            code::BILLING_DISABLED,
+            super::MSG_BILLING_DISABLED,
+        )
+    };
+    let Some(cfg) = state.billing.as_ref() else {
+        return disabled();
+    };
+    if !cfg.enabled {
+        return disabled();
+    }
+    let secret = match cfg.paddle_webhook_secret.as_deref() {
+        Some(s) => s,
+        None => {
+            return api::refuse(
+                StatusCode::SERVICE_UNAVAILABLE,
+                code::PROVIDER_UNAVAILABLE,
+                "the Paddle webhook is not set up on this API",
+            )
+        }
+    };
+    let body = match body {
+        Ok(body) => body,
+        Err(rejection) => {
+            return api::refuse(
+                rejection.status(),
+                code::BAD_REQUEST,
+                "the webhook body could not be read",
+            )
+        }
+    };
+    let sig = match headers
+        .get("Paddle-Signature")
+        .and_then(|v| v.to_str().ok())
+    {
+        Some(s) => s,
+        None => {
+            return api::refuse(
+                StatusCode::BAD_REQUEST,
+                code::BAD_REQUEST,
+                "the Paddle-Signature header is missing",
+            )
+        }
+    };
+    if let Err(why) = paddle::verify_signature(secret, sig, &body) {
+        // Why it failed is not told to whoever sent it.
+        tracing::warn!(%why, "paddle webhook: signature refused");
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::BAD_REQUEST,
+            "the Paddle-Signature was not accepted",
+        );
+    }
+    let payload: Value = match serde_json::from_slice(&body) {
+        Ok(v) => v,
+        Err(_) => {
+            return api::refuse(
+                StatusCode::BAD_REQUEST,
+                code::BAD_REQUEST,
+                "the webhook body is not JSON",
+            )
+        }
+    };
+    let event_id = payload
+        .get("event_id")
+        .and_then(|v| v.as_str())
+        .or_else(|| payload.get("notification_id").and_then(|v| v.as_str()))
+        .unwrap_or("paddle_unknown");
+    let event_type = payload
+        .get("event_type")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    let data = payload.get("data").cloned().unwrap_or(Value::Null);
+
+    if let Some(product) = other_product(&data) {
+        tracing::info!(event_id, event_type, %product, "paddle webhook: another product's event, nothing to do");
+        return received();
+    }
+    // subscription.* (created, activated, updated, …) carry no payment of
+    // their own: the transaction that paid has its own event.
+    if event_type != "transaction.completed" {
+        return received();
+    }
+
+    let subscription_id = data.get("subscription_id").and_then(Value::as_str);
+    let checkout = match data
+        .get("id")
+        .and_then(Value::as_str)
+        .filter(|id| paddle::is_transaction_id(id))
+    {
+        Some(transaction_id) => {
+            match db::paddle_checkout_by_transaction(&state.pool, transaction_id).await {
+                Ok(found) => found,
+                Err(e) => return api::internal("find the checkout of a Paddle payment", e),
+            }
+        }
+        None => None,
+    };
+    let Some(checkout) = checkout else {
+        return payment_no_checkout_carries(&state, event_id, &payload, &data).await;
+    };
+    let outcome = match activate_subscription(
+        &state.pool,
+        Provider::Paddle,
+        checkout.checkout_id,
+        subscription_id,
+        event_id,
+        payload.clone(),
+    )
+    .await
+    {
+        Ok(outcome) => outcome,
+        Err(e) => return e.into_response(),
+    };
+    // Best-effort Khaynjo confirmation (SES), once per purchase: only the call
+    // that activated it mails — not a replay, not the confirm call, not a
+    // superseded payment. Never fail the webhook on a mail error.
+    if outcome == Activation::Activated {
+        if let Err(e) = send_activation_mail(state.as_ref(), checkout.account_id, &checkout.plan_id).await {
+            tracing::warn!(account_id = %checkout.account_id, error = %e, "plan confirmation email failed");
+        }
+    }
+    received()
+}
+
+fn received() -> Response {
+    Json(serde_json::json!({ "received": true })).into_response()
+}
+
+/// The product an event's custom_data names when it is not this one. `None`:
+/// this product, or no product named.
+fn other_product(data: &Value) -> Option<String> {
+    let custom = data
+        .get("custom_data")
+        .or_else(|| data.pointer("/transaction/custom_data"))?;
+    match custom.get("product")? {
+        Value::Null => None,
+        Value::String(product) if product == PRODUCT => None,
+        Value::String(product) => Some(product.clone()),
+        other => Some(other.to_string()),
+    }
+}
+
+/// A completed payment no checkout of this service carries: a renewal
+/// Paddle charged on its own, another app's payment, or a checkout this
+/// service did not make. It activates nothing. It is kept as handled — a
+/// replay is a no-op — and logged once for a person to look at; when it
+/// renews the subscription of one of this service's paid checkouts the line
+/// says it is a renewal that was charged and not applied (whether a renewal
+/// extends the shop is the owner's decision, not made yet).
+async fn payment_no_checkout_carries(
+    state: &AppState,
+    event_id: &str,
+    payload: &Value,
+    data: &Value,
+) -> Response {
+    if event_id.is_empty() || event_id.ends_with("_unknown") {
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::BAD_REQUEST,
+            "the billing event has no id",
+        );
+    }
+    let transaction_id = data.get("id").and_then(Value::as_str);
+    let subscription_id = data.get("subscription_id").and_then(Value::as_str);
+    let product = data.pointer("/custom_data/product").and_then(Value::as_str);
+    let renewal = match subscription_id {
+        Some(subscription) => {
+            match db::paddle_subscription_is_ours(&state.pool, subscription).await {
+                Ok(ours) => ours,
+                Err(e) => return api::internal("look up the subscription of a Paddle payment", e),
+            }
+        }
+        None => false,
+    };
+    match db::record_handled_billing_event(&state.pool, Provider::Paddle.as_str(), event_id, payload).await {
+        Ok(true) => {}
+        // Seen before: logged then.
+        Ok(false) => return received(),
+        Err(e) => return api::internal("record a Paddle payment no checkout carries", e),
+    }
+    if renewal {
+        tracing::warn!(
+            transaction_id = ?transaction_id,
+            subscription_id = ?subscription_id,
+            product = ?product,
+            event_id,
+            "paddle: renewal charged and NOT applied — Paddle renewed the subscription of one of our paid checkouts by itself and the shop's term was not extended (auto-renewal is the owner's decision, not made yet): extend or refund it by hand"
+        );
+    } else {
+        tracing::warn!(
+            transaction_id = ?transaction_id,
+            subscription_id = ?subscription_id,
+            product = ?product,
+            event_id,
+            "paddle: a completed payment that no checkout of this service carries — nothing activated (a renewal Paddle charged on its own, another app's payment, or a checkout this service did not make)"
+        );
+    }
+    received()
+}

@@ -1,0 +1,1577 @@
+//! The wire contract, asked over HTTP: the whole router on a loopback port,
+//! a real Postgres behind it, mock billing, no provider and no mail.
+//!
+//! Not part of a plain `cargo test` (they need an empty local database):
+//!
+//! ```text
+//! KHAYNJO_TEST_DATABASE_URL=postgres://… cargo test -- --ignored pg_ --test-threads=1
+//! ```
+
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex, Once, OnceLock};
+
+use chrono::{DateTime, Duration, Utc};
+use hmac::{Hmac, Mac};
+use serde_json::{json, Value};
+use sha2::Sha256;
+use sqlx::PgPool;
+use uuid::Uuid;
+
+use crate::billing::BillingConfig;
+use crate::mail::MailConfig;
+use crate::{db, AppState};
+
+const MOCK_BILLING: &[(&str, &str)] = &[
+    ("BILLING_ENABLED", "1"),
+    ("BILLING_MODE", "sandbox"),
+    ("BILLING_ALLOW_MOCK", "1"),
+];
+
+struct Api {
+    base: String,
+    pool: PgPool,
+    http: reqwest::Client,
+}
+
+/// What came back: the status and the body as sent.
+type Got = (u16, String);
+
+impl Api {
+    /// Serve the router on a free loopback port. `billing` is the service's
+    /// billing configuration, given as pairs so nothing is read from (or
+    /// written to) the environment.
+    async fn start(billing: &[(&str, &str)]) -> Api {
+        // Sign-in for these tests is the debug-build dev token
+        // (`Bearer dev:<uid>:<email>`); no Firebase, no network.
+        static DEV_TOKENS: Once = Once::new();
+        DEV_TOKENS.call_once(|| std::env::set_var("DEV_AUTH_BYPASS", "1"));
+
+        let url = std::env::var("KHAYNJO_TEST_DATABASE_URL")
+            .expect("set KHAYNJO_TEST_DATABASE_URL to an empty local Postgres database");
+        let pool = db::connect_and_migrate(&url).await.expect("connect + migrate");
+        let state = Arc::new(AppState {
+            pool: pool.clone(),
+            product_code: "khaynjo",
+            firebase_project_id: "test-project".into(),
+            verifier: crate::auth::FirebaseVerifier::new("test-project".into()),
+            billing: Some(BillingConfig::from_env_map(billing.iter().copied())),
+            mail: MailConfig {
+                enabled: false,
+                from: "noreply@example.test".into(),
+                company_name: "Company".into(),
+                brand_name: "Brand".into(),
+                product_name: "Product".into(),
+                account_url: "http://127.0.0.1/account".into(),
+                smtp_url: None,
+            },
+        });
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        tokio::spawn(async move {
+            axum::serve(listener, crate::app(state)).await.unwrap();
+        });
+        Api {
+            base,
+            pool,
+            http: reqwest::Client::builder().no_proxy().build().unwrap(),
+        }
+    }
+
+    async fn send(&self, method: &str, path: &str, who: Option<&str>, body: Option<Value>) -> Got {
+        let mut req = self
+            .http
+            .request(method.parse().unwrap(), format!("{}{path}", self.base));
+        if let Some(who) = who {
+            req = req.header("Authorization", format!("Bearer dev:{who}:{who}@example.test"));
+        }
+        if let Some(body) = body {
+            req = req.json(&body);
+        }
+        let res = req.send().await.unwrap();
+        (res.status().as_u16(), res.text().await.unwrap())
+    }
+
+    /// A request whose headers and body are given as they go on the wire.
+    async fn send_raw(&self, method: &str, path: &str, headers: &[(&str, &str)], body: &str) -> Got {
+        let mut req = self
+            .http
+            .request(method.parse().unwrap(), format!("{}{path}", self.base))
+            .body(body.to_string());
+        for (name, value) in headers {
+            req = req.header(*name, *value);
+        }
+        let res = req.send().await.unwrap();
+        (res.status().as_u16(), res.text().await.unwrap())
+    }
+
+    /// A 2xx answer, as JSON.
+    async fn ok(&self, method: &str, path: &str, who: &str, body: Option<Value>) -> Value {
+        let (status, text) = self.send(method, path, Some(who), body).await;
+        assert!((200..300).contains(&status), "{method} {path}: {status} {text}");
+        serde_json::from_str(&text).unwrap_or_else(|_| panic!("{method} {path}: not JSON: {text}"))
+    }
+
+    async fn account_id(&self, who: &str) -> Uuid {
+        let me = self.ok("GET", "/v1/me", who, None).await;
+        Uuid::parse_str(me["account_id"].as_str().unwrap()).unwrap()
+    }
+
+    /// `POST /v1/sync/books` for `shop`, with a name or `null`.
+    async fn ensure(&self, who: &str, shop: Uuid, name: Value) -> Got {
+        let body = json!({ "books_id": shop, "display_name": name });
+        self.send("POST", "/v1/sync/books", Some(who), Some(body)).await
+    }
+
+    /// Register a new shop for `who`.
+    async fn shop(&self, who: &str, name: Option<&str>) -> Uuid {
+        let id = Uuid::new_v4();
+        let (status, text) = self.ensure(who, id, json!(name)).await;
+        assert_eq!(status, 201, "{text}");
+        id
+    }
+
+    /// A shop's stored name and when its row last changed.
+    async fn shop_row(&self, shop: Uuid) -> (Option<String>, DateTime<Utc>) {
+        sqlx::query_as("SELECT display_name, updated_at FROM books WHERE books_id = $1")
+            .bind(shop)
+            .fetch_one(&self.pool)
+            .await
+            .unwrap()
+    }
+
+    async fn device(&self, who: &str, shop: Uuid) -> Uuid {
+        let id = Uuid::new_v4();
+        self.ok("POST", &format!("/v1/sync/books/{shop}/devices"), who, Some(json!({ "device_id": id })))
+            .await;
+        id
+    }
+
+    /// Give `shop` an entitlement row that ends at `ends_at`.
+    async fn entitle(&self, who: &str, shop: Uuid, plan: &str, ends_at: DateTime<Utc>) {
+        let account = self.account_id(who).await;
+        let mut conn = self.pool.acquire().await.unwrap();
+        db::upsert_shop_entitlement(
+            &mut conn,
+            shop,
+            account,
+            plan,
+            "mock",
+            None,
+            None,
+            Utc::now() - Duration::days(400),
+            ends_at,
+            (plan == "live_cloud").then_some(10),
+            (plan == "live_cloud").then_some(2.5),
+            true,
+            None,
+        )
+        .await
+        .unwrap();
+    }
+
+    /// Buy through the API itself: mock checkout, then sandbox complete.
+    async fn buy(&self, who: &str, body: Value) -> Value {
+        let checkout = self.ok("POST", "/v1/billing/checkout", who, Some(body)).await;
+        self.ok(
+            "POST",
+            "/v1/billing/sandbox/complete",
+            who,
+            Some(json!({ "checkout_id": checkout["checkout_id"] })),
+        )
+        .await
+    }
+
+    /// A Paddle webhook call, signed with `secret`.
+    async fn webhook(&self, secret: &str, body: &str) -> Got {
+        let ts = Utc::now().timestamp();
+        let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes()).unwrap();
+        mac.update(format!("{ts}:{body}").as_bytes());
+        let signature = format!("ts={ts};h1={}", hex::encode(mac.finalize().into_bytes()));
+        self.send_raw("POST", "/v1/billing/webhooks/paddle", &[("Paddle-Signature", signature.as_str())], body)
+            .await
+    }
+
+    async fn sql(&self, statement: &str) {
+        sqlx::query(statement).execute(&self.pool).await.unwrap();
+    }
+
+    /// A Paddle checkout for 10 GB / 2.5 Mbps (₹9,000) as `start_checkout`
+    /// leaves it once Paddle answered with transaction `txn` — written
+    /// through the service's own functions; Paddle is never asked.
+    async fn paddle_checkout(&self, account: Uuid, shop: Uuid, txn: &str) -> Uuid {
+        let id = Uuid::new_v4();
+        let got = db::reserve_checkout(&self.pool, id, account, "live_cloud", "paddle", Some(10), Some(2.5), 900_000, Some(shop))
+            .await
+            .unwrap();
+        assert_eq!(got, (900_000, 0), "a checkout with no support year to credit");
+        db::finish_checkout_start(&self.pool, id, txn, "https://sandbox-checkout.example/none")
+            .await
+            .unwrap();
+        id
+    }
+
+    /// A shop's entitlement as its owner reads it (`null`: none).
+    async fn entitlement(&self, who: &str, shop: Uuid) -> Value {
+        self.ok("GET", &format!("/v1/sync/books/{shop}/status"), who, None).await["entitlement"].clone()
+    }
+
+    async fn checkout_status(&self, checkout: Uuid) -> String {
+        sqlx::query_scalar("SELECT status FROM billing_checkouts WHERE checkout_id = $1")
+            .bind(checkout)
+            .fetch_one(&self.pool)
+            .await
+            .unwrap()
+    }
+
+    /// How many payment events with this id are on record.
+    async fn events_recorded(&self, event_id: &str) -> (i64, Option<bool>) {
+        sqlx::query_as("SELECT count(*), bool_and(processed) FROM billing_events WHERE event_id = $1")
+            .bind(event_id)
+            .fetch_one(&self.pool)
+            .await
+            .unwrap()
+    }
+}
+
+/// Billing with the Paddle webhook's signing secret only: no API key, so
+/// nothing here can ask Paddle anything.
+fn paddle_webhook_only(secret: &str) -> Vec<(&str, &str)> {
+    vec![("BILLING_ENABLED", "1"), ("BILLING_MODE", "sandbox"), ("PADDLE_WEBHOOK_SECRET", secret)]
+}
+
+/// Paddle set up with dummy keys, its API answered by `paddle` (a loopback
+/// stand-in): whatever the service asks Paddle reaches that, never the
+/// network.
+fn paddle_with_dummy_keys(paddle: &str) -> Vec<(&str, &str)> {
+    vec![
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "sandbox"),
+        ("PADDLE_API_KEY", "pdl_sdbx_apikey_dummy"),
+        ("PADDLE_WEBHOOK_SECRET", "pdl_ntfsec_dummy"),
+        ("PADDLE_CLIENT_TOKEN", "test_dummy"),
+        ("PADDLE_API_BASE", paddle),
+    ]
+}
+
+/// A stand-in for Paddle's API on a loopback port. Every request is counted;
+/// each is answered with `transaction` (its `id` set to the last part of the
+/// path asked for), as `GET /transactions/{id}` would be.
+async fn fake_paddle(transaction: Value) -> (String, Arc<AtomicUsize>) {
+    let asked = Arc::new(AtomicUsize::new(0));
+    let counter = asked.clone();
+    let app = axum::Router::new().fallback(move |uri: axum::http::Uri| {
+        let counter = counter.clone();
+        let mut data = transaction.clone();
+        async move {
+            counter.fetch_add(1, Ordering::SeqCst);
+            data["id"] = json!(uri.path().rsplit('/').next().unwrap_or(""));
+            axum::Json(json!({ "data": data }))
+        }
+    });
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        axum::serve(listener, app).await.unwrap();
+    });
+    (base, asked)
+}
+
+/// What the service logs at warning level and above, from every thread of
+/// this test binary: one global subscriber, set by the first test that asks.
+/// A test finds its own lines by an id no other test uses. (A subscriber for
+/// the test's own thread missed lines when tests ran side by side: with it
+/// the only subscriber, tracing settles whether a log line is on by asking
+/// the thread that reaches the line first — another test's thread, which has
+/// none, so the line stayed off for good.)
+struct Logs(Arc<Mutex<Vec<u8>>>);
+
+struct LogsWriter(Arc<Mutex<Vec<u8>>>);
+
+impl std::io::Write for LogsWriter {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        self.0.lock().unwrap().extend_from_slice(bytes);
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+impl Logs {
+    fn capture() -> Logs {
+        static KEPT: OnceLock<Arc<Mutex<Vec<u8>>>> = OnceLock::new();
+        let kept = KEPT.get_or_init(|| {
+            let kept = Arc::new(Mutex::new(Vec::new()));
+            let writer = kept.clone();
+            let subscriber = tracing_subscriber::fmt()
+                .with_ansi(false)
+                .with_max_level(tracing::Level::WARN)
+                .with_writer(move || LogsWriter(writer.clone()))
+                .finish();
+            tracing::subscriber::set_global_default(subscriber).expect("no other global subscriber in these tests");
+            kept
+        });
+        Logs(kept.clone())
+    }
+
+    /// The line that mentions `needle`.
+    fn line_with(&self, needle: &str) -> Option<String> {
+        let text = String::from_utf8_lossy(&self.0.lock().unwrap()).into_owned();
+        text.lines().find(|line| line.contains(needle)).map(str::to_string)
+    }
+}
+
+/// A Paddle event as its webhook sends it.
+fn paddle_event(event_id: &str, event_type: &str, data: Value) -> String {
+    json!({ "event_id": event_id, "event_type": event_type, "data": data }).to_string()
+}
+
+fn new_event_id() -> String {
+    format!("evt_{}", Uuid::new_v4().simple())
+}
+
+fn new_transaction_id() -> String {
+    format!("txn_01{}", Uuid::new_v4().simple())
+}
+
+fn someone(role: &str) -> String {
+    format!("{role}-{}", Uuid::new_v4().simple())
+}
+
+fn days_ago(days: i64) -> DateTime<Utc> {
+    Utc::now() - Duration::days(days)
+}
+
+/// The contract for every refusal: a JSON object of exactly `error` (a
+/// sentence) and `code` (stable, snake_case). Gives back the code.
+fn refusal_code(what: &str, got: &Got) -> String {
+    let (status, text) = got;
+    assert!(!(200..300).contains(status), "{what}: was not refused ({status} {text})");
+    let body: Value = serde_json::from_str(text)
+        .unwrap_or_else(|_| panic!("{what}: {status} with a body that is not JSON: {text:?}"));
+    let object = body
+        .as_object()
+        .unwrap_or_else(|| panic!("{what}: {status} body is not an object: {text}"));
+    let error = object.get("error").and_then(Value::as_str).unwrap_or("");
+    let code = object.get("code").and_then(Value::as_str).unwrap_or("");
+    assert!(!error.trim().is_empty(), "{what}: {status} without an \"error\" sentence: {text}");
+    assert!(!code.is_empty(), "{what}: {status} without a \"code\": {text}");
+    assert!(
+        code.bytes().all(|b| b.is_ascii_lowercase() || b == b'_'),
+        "{what}: code {code:?} is not snake_case"
+    );
+    assert_eq!(object.len(), 2, "{what}: the refusal carries more than error + code: {text}");
+    code.to_string()
+}
+
+#[track_caller]
+fn refused(what: &str, got: Got, status: u16, code: &str) {
+    let got_code = refusal_code(what, &got);
+    assert_eq!((got.0, got_code.as_str()), (status, code), "{what}: {}", got.1);
+}
+
+/// Every refusal of every route is `{"error", "code"}`. The sync routes used
+/// to answer plain text (the app could only show "Cloud HTTP 402"), billing
+/// answered without a code, and a database failure sent the database's own
+/// words to the client.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_every_refusal_is_json_with_a_code() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let (owner, stranger) = (someone("owner"), someone("stranger"));
+    let (owner, stranger) = (owner.as_str(), stranger.as_str());
+    let unpaid = api.shop(owner, Some("Unpaid")).await;
+    let theirs = api.shop(stranger, Some("Theirs")).await;
+    let nowhere = Uuid::new_v4();
+    let any_device = json!({ "device_id": Uuid::new_v4() });
+    let push_nothing = json!({ "device_id": Uuid::new_v4(), "events": [] });
+
+    // --- Not signed in: every route but /healthz.
+    let b = format!("/v1/sync/books/{unpaid}");
+    let routes: Vec<(&str, String, Option<Value>)> = vec![
+        ("GET", "/v1/me".into(), None),
+        ("GET", "/v1/plans".into(), None),
+        ("GET", "/v1/pricing".into(), None),
+        ("GET", "/v1/me/subscription".into(), None),
+        ("GET", "/v1/billing/config".into(), None),
+        ("POST", "/v1/billing/checkout".into(), Some(json!({ "plan_id": "live_cloud" }))),
+        ("POST", "/v1/billing/confirm".into(), Some(json!({ "transaction_id": "txn_x" }))),
+        ("POST", "/v1/billing/sandbox/complete".into(), Some(json!({ "checkout_id": nowhere }))),
+        ("GET", "/v1/sync/books".into(), None),
+        ("POST", "/v1/sync/books".into(), Some(json!({}))),
+        ("GET", format!("{b}/fingerprint"), None),
+        ("POST", format!("{b}/devices"), Some(any_device.clone())),
+        ("POST", format!("{b}/lease"), Some(any_device.clone())),
+        ("POST", format!("{b}/push"), Some(push_nothing.clone())),
+        ("GET", format!("{b}/pull"), None),
+        ("GET", format!("{b}/status"), None),
+        ("DELETE", b.clone(), None),
+    ];
+    let as_json = ("Content-Type", "application/json");
+    for (method, path, body) in &routes {
+        let what = format!("{method} {path} without a token");
+        refused(&what, api.send(method, path, None, body.clone()).await, 401, "unauthorized");
+        let raw = body.clone().unwrap_or(Value::Null).to_string();
+        let got = api
+            .send_raw(method, path, &[("Authorization", "Bearer nonsense"), as_json], &raw)
+            .await;
+        assert!(
+            !got.1.contains("header"),
+            "{method} {path}: the token library's words reached the client: {}",
+            got.1
+        );
+        refused(&format!("{method} {path} with a bad token"), got, 401, "unauthorized");
+    }
+    assert_eq!(api.send("GET", "/healthz", None, None).await.0, 200);
+
+    // --- No such route, wrong method.
+    refused("unknown route", api.send("GET", "/v1/nothing", Some(owner), None).await, 404, "not_found");
+    refused("wrong method", api.send("DELETE", "/v1/me", Some(owner), None).await, 405, "method_not_allowed");
+
+    // --- A body or query the route cannot read (statuses as axum gives them).
+    let devices = format!("{b}/devices");
+    let token = format!("Bearer dev:{owner}:{owner}@example.test");
+    let auth = ("Authorization", token.as_str());
+    refused("broken JSON", api.send_raw("POST", &devices, &[auth, as_json], "{not json").await, 400, "bad_request");
+    refused("a field missing", api.send_raw("POST", &devices, &[auth, as_json], "{}").await, 422, "bad_request");
+    refused("no content type", api.send_raw("POST", &devices, &[auth], "{}").await, 415, "bad_request");
+    refused(
+        "a query that is not a number",
+        api.send("GET", &format!("{b}/pull?after_seq=abc"), Some(owner), None).await,
+        400,
+        "bad_request",
+    );
+
+    refused(
+        "a path that is not text",
+        api.send("GET", "/v1/sync/books/%FF/status", Some(owner), None).await,
+        400,
+        "bad_request",
+    );
+
+    // --- Sync: ids, ownership.
+    for (method, tail, body) in [
+        ("GET", "/fingerprint", None),
+        ("POST", "/devices", Some(any_device.clone())),
+        ("POST", "/lease", Some(any_device.clone())),
+        ("POST", "/push", Some(push_nothing.clone())),
+        ("GET", "/pull", None),
+        ("GET", "/status", None),
+        ("DELETE", "", None),
+    ] {
+        for (shop, status, code) in [
+            ("not-an-id".to_string(), 400, "bad_request"),
+            (nowhere.to_string(), 404, "books_not_found"),
+            // another account's shop is "not found", never "exists, not yours"
+            (theirs.to_string(), 404, "books_not_found"),
+        ] {
+            let got = api
+                .send(method, &format!("/v1/sync/books/{shop}{tail}"), Some(owner), body.clone())
+                .await;
+            refused(&format!("{method} …{tail} for {shop}"), got, status, code);
+        }
+    }
+    let ensure = |body: Value| api.send("POST", "/v1/sync/books", Some(owner), Some(body));
+    refused("ensure: not an id", ensure(json!({ "books_id": "not-an-id" })).await, 400, "bad_request");
+    refused("ensure: another account's shop", ensure(json!({ "books_id": theirs })).await, 409, "books_other_account");
+    let post = |path: String, body: Value| async move { api.send("POST", &path, Some(owner), Some(body)).await };
+    refused(
+        "register: not a device id",
+        post(devices.clone(), json!({ "device_id": "till-1" })).await,
+        400,
+        "bad_request",
+    );
+
+    // --- Sync: the entitlement gate.
+    refused("unpaid lease", post(format!("{b}/lease"), any_device.clone()).await, 402, "no_entitlement");
+    refused("unpaid push", post(format!("{b}/push"), push_nothing.clone()).await, 402, "no_entitlement");
+    refused("unpaid pull", api.send("GET", &format!("{b}/pull"), Some(owner), None).await, 402, "no_entitlement");
+    let support = api.shop(owner, Some("Support only")).await;
+    api.entitle(owner, support, "support_only", Utc::now() + Duration::days(200)).await;
+    refused(
+        "support-only pull",
+        api.send("GET", &format!("/v1/sync/books/{support}/pull"), Some(owner), None).await,
+        403,
+        "no_live_sync",
+    );
+    let lapsing = api.shop(owner, Some("Lapsing")).await;
+    let l = format!("/v1/sync/books/{lapsing}");
+    api.entitle(owner, lapsing, "live_cloud", days_ago(45)).await;
+    refused("retrieve-only push", post(format!("{l}/push"), push_nothing.clone()).await, 402, "retrieve_only");
+    refused("retrieve-only lease", post(format!("{l}/lease"), any_device.clone()).await, 402, "retrieve_only");
+    assert_eq!(
+        api.send("GET", &format!("{l}/pull"), Some(owner), None).await.0,
+        200,
+        "retrieve-only: pull stays open"
+    );
+    api.entitle(owner, lapsing, "live_cloud", days_ago(70)).await;
+    refused("ended pull", api.send("GET", &format!("{l}/pull"), Some(owner), None).await, 402, "ended");
+    refused("ended push", post(format!("{l}/push"), push_nothing.clone()).await, 402, "ended");
+
+    // --- Sync: devices, lease, batch — on a paid shop.
+    let live = api.shop(owner, Some("Live")).await;
+    let v = format!("/v1/sync/books/{live}");
+    api.entitle(owner, live, "live_cloud", Utc::now() + Duration::days(300)).await;
+    refused(
+        "lease for a device never registered",
+        post(format!("{v}/lease"), any_device.clone()).await,
+        400,
+        "device_not_registered",
+    );
+    refused("lease: not a device id", post(format!("{v}/lease"), json!({ "device_id": "till-1" })).await, 400, "bad_request");
+    refused(
+        "push: not a device id",
+        post(format!("{v}/push"), json!({ "device_id": "till-1", "events": [] })).await,
+        400,
+        "bad_request",
+    );
+    let till = api.device(owner, live).await;
+    let other = api.device(owner, live).await;
+    let gone = api.device(owner, live).await;
+    let held = api.ok("POST", &format!("{v}/lease"), owner, Some(json!({ "device_id": till }))).await;
+    assert_eq!(held["ok"], json!(true));
+    refused(
+        "push while another device holds the lease",
+        post(format!("{v}/push"), json!({ "device_id": other, "events": [] })).await,
+        409,
+        "lease_held",
+    );
+    let too_many: Vec<Value> = (0..201)
+        .map(|n| json!({ "event_id": Uuid::new_v4(), "event_type": "sale.finalize", "payload": { "n": n } }))
+        .collect();
+    refused(
+        "201 events in one push",
+        post(format!("{v}/push"), json!({ "device_id": till, "events": too_many })).await,
+        400,
+        "batch_too_large",
+    );
+    api.sql(&format!("UPDATE devices SET revoked_at = now() WHERE books_id = '{live}' AND device_id = '{gone}'"))
+        .await;
+    refused("register a revoked device", post(format!("{v}/devices"), json!({ "device_id": gone })).await, 403, "device_revoked");
+    refused(
+        "push from a revoked device",
+        post(format!("{v}/push"), json!({ "device_id": gone, "events": [] })).await,
+        403,
+        "device_revoked",
+    );
+    refused(
+        "the lease for a revoked device, even stealing",
+        post(format!("{v}/lease"), json!({ "device_id": gone, "steal": true })).await,
+        403,
+        "device_revoked",
+    );
+
+    // --- A database failure: logged, never sent.
+    let tag = live.simple().to_string();
+    api.sql(&format!(
+        "CREATE FUNCTION fail_{tag}() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'disk full'; END $$ LANGUAGE plpgsql"
+    ))
+    .await;
+    api.sql(&format!(
+        "CREATE TRIGGER fail_{tag} BEFORE INSERT ON devices FOR EACH ROW WHEN (NEW.books_id = '{live}') EXECUTE FUNCTION fail_{tag}()"
+    ))
+    .await;
+    let got = post(format!("{v}/devices"), any_device.clone()).await;
+    api.sql(&format!("DROP TRIGGER fail_{tag} ON devices")).await;
+    assert!(!got.1.contains("disk full"), "the database's words reached the client: {}", got.1);
+    refused("a database failure in a sync route", got, 500, "internal");
+
+    // --- Billing: checkout.
+    let checkout = |body: Value| api.send("POST", "/v1/billing/checkout", Some(owner), Some(body));
+    refused("an offer that is not sold", checkout(json!({ "plan_id": "steady" })).await, 400, "unknown_offer");
+    refused("free through checkout", checkout(json!({ "plan_id": "free" })).await, 400, "unknown_offer");
+    refused(
+        "a provider that does not exist",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": unpaid, "provider": "stripe" })).await,
+        400,
+        "bad_request",
+    );
+    refused(
+        "a provider that is not set up",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": unpaid, "provider": "paddle" })).await,
+        400,
+        "provider_unavailable",
+    );
+    refused("live cloud without a shop", checkout(json!({ "plan_id": "live_cloud" })).await, 400, "books_id_required");
+    refused(
+        "a shop id that is not an id",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": "my shop" })).await,
+        400,
+        "invalid_books_id",
+    );
+    refused(
+        "a shop the cloud has never seen",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": nowhere })).await,
+        400,
+        "books_not_registered",
+    );
+    refused(
+        "another account's shop",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": theirs })).await,
+        400,
+        "books_other_account",
+    );
+    refused(
+        "an absurd speed",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": unpaid, "speed_mbps": 1e19 })).await,
+        400,
+        "price_out_of_range",
+    );
+    refused(
+        "a quota under the minimum",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": unpaid, "quota_gb": 1 })).await,
+        400,
+        "price_out_of_range",
+    );
+    refused(
+        "support for a shop whose live cloud includes it",
+        checkout(json!({ "plan_id": "support_only", "books_id": live })).await,
+        400,
+        "support_included",
+    );
+    refused(
+        "support for a shop that has it",
+        checkout(json!({ "plan_id": "support_only", "books_id": support })).await,
+        400,
+        "support_already_active",
+    );
+
+    // --- Billing: sandbox complete, confirm, webhook.
+    let complete = |who: &'static str, id: Value| {
+        let who = if who == "owner" { owner } else { stranger };
+        api.send("POST", "/v1/billing/sandbox/complete", Some(who), Some(json!({ "checkout_id": id })))
+    };
+    refused("complete: not an id", complete("owner", json!("c1")).await, 400, "bad_request");
+    refused("complete: unknown checkout", complete("owner", json!(nowhere)).await, 400, "checkout_not_found");
+    let pending = api
+        .ok("POST", "/v1/billing/checkout", owner, Some(json!({ "plan_id": "live_cloud", "books_id": unpaid })))
+        .await["checkout_id"]
+        .clone();
+    refused(
+        "complete: another account's checkout",
+        complete("stranger", pending.clone()).await,
+        400,
+        "checkout_other_account",
+    );
+    refused(
+        "confirm without Paddle",
+        post("/v1/billing/confirm".into(), json!({ "transaction_id": "txn_01hv8gq3318ktkfengj2r75gfx" })).await,
+        503,
+        "provider_unavailable",
+    );
+    refused(
+        "the Paddle webhook without Paddle",
+        api.send("POST", "/v1/billing/webhooks/paddle", None, Some(json!({}))).await,
+        503,
+        "provider_unavailable",
+    );
+
+    // --- A database failure while a payment is activated (502 as before).
+    api.sql(&format!(
+        "CREATE TRIGGER fail_{tag} BEFORE INSERT ON shop_entitlements FOR EACH ROW WHEN (NEW.books_id = '{unpaid}') EXECUTE FUNCTION fail_{tag}()"
+    ))
+    .await;
+    let got = complete("owner", pending.clone()).await;
+    api.sql(&format!("DROP TRIGGER fail_{tag} ON shop_entitlements")).await;
+    api.sql(&format!("DROP FUNCTION fail_{tag}()")).await;
+    assert!(!got.1.contains("disk full"), "the database's words reached the client: {}", got.1);
+    refused("a database failure while activating", got, 502, "gateway");
+    // Nothing was left behind: the same call now activates.
+    let done = complete("owner", pending.clone()).await;
+    assert_eq!(done.0, 200, "{}", done.1);
+    assert_eq!(serde_json::from_str::<Value>(&done.1).unwrap()["plan_id"], json!("live_cloud"));
+
+    // --- Billing switched off.
+    let off = Api::start(&[("BILLING_ENABLED", "0")]).await;
+    let off_post = |path: &'static str, who: Option<&'static str>, body: Value| {
+        let who = who.map(|_| owner);
+        off.send("POST", path, who, Some(body))
+    };
+    refused(
+        "checkout, billing off",
+        off_post("/v1/billing/checkout", Some("owner"), json!({ "plan_id": "live_cloud", "books_id": unpaid })).await,
+        503,
+        "billing_disabled",
+    );
+    refused(
+        "confirm, billing off",
+        off_post("/v1/billing/confirm", Some("owner"), json!({ "transaction_id": "txn_x" })).await,
+        503,
+        "billing_disabled",
+    );
+    refused(
+        "complete, billing off",
+        off_post("/v1/billing/sandbox/complete", Some("owner"), json!({ "checkout_id": nowhere })).await,
+        503,
+        "billing_disabled",
+    );
+    refused("webhook, billing off", off_post("/v1/billing/webhooks/paddle", None, json!({})).await, 503, "billing_disabled");
+
+    // --- The Paddle webhook, with a signing secret only (no API key: nothing
+    // here can reach Paddle).
+    let secret = "pdl_ntfsec_test";
+    let hooked = Api::start(&[
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "sandbox"),
+        ("PADDLE_WEBHOOK_SECRET", secret),
+    ])
+    .await;
+    let hook = "/v1/billing/webhooks/paddle";
+    refused("webhook without a signature", hooked.send_raw("POST", hook, &[], "{}").await, 400, "bad_request");
+    let got = hooked
+        .send_raw("POST", hook, &[("Paddle-Signature", "ts=1700000000;h1=00")], "{}")
+        .await;
+    assert!(!got.1.contains("tolerance"), "why a signature failed is for the log: {}", got.1);
+    refused("webhook with a stale signature", got, 400, "bad_request");
+    refused("a signed body that is not JSON", hooked.webhook(secret, "not json").await, 400, "bad_request");
+    let no_id = json!({ "event_type": "transaction.completed", "data": { "id": new_transaction_id() } }).to_string();
+    refused("a signed payment event without an id", hooked.webhook(secret, &no_id).await, 400, "bad_request");
+    // A signed payment event is not refused for what its custom_data names
+    // (an offer that is not sold, a shop never seen): custom_data is not
+    // read. Without a checkout of this service it is answered 200 and
+    // changes nothing (pg_a_payment_no_checkout_carries_activates_nothing);
+    // confirm's refusals are in pg_confirm_asks_paddle_only_about_its_own_checkouts.
+    for (plan, shop) in [("custom", unpaid), ("live_cloud", nowhere)] {
+        let body = paddle_event(
+            &new_event_id(),
+            "transaction.completed",
+            json!({ "id": new_transaction_id(), "custom_data": { "account_id": Uuid::new_v4(), "plan_id": plan, "books_id": shop } }),
+        );
+        let got = hooked.webhook(secret, &body).await;
+        assert_eq!(got.0, 200, "a payment no checkout carries ({plan}): {}", got.1);
+    }
+}
+
+/// A shop's entitlement is readable — by its owner, whatever its state, and
+/// by no one else. Nothing returned it before: `/v1/me/subscription` is the
+/// account's last checkout, not a shop.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_shop_reads_its_own_entitlement() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let (owner, stranger) = (someone("owner"), someone("stranger"));
+    let (owner, stranger) = (owner.as_str(), stranger.as_str());
+    let paid = api.shop(owner, Some("Paid")).await;
+    let unpaid = api.shop(owner, Some("Unpaid")).await;
+    api.buy(owner, json!({ "plan_id": "live_cloud", "books_id": paid, "quota_gb": 20, "speed_mbps": 3.0 }))
+        .await;
+
+    let find = |list: &Value, shop: Uuid| -> Value {
+        list["books"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|b| b["books_id"] == json!(shop))
+            .cloned()
+            .unwrap_or(Value::Null)
+    };
+    let list = api.ok("GET", "/v1/sync/books", owner, None).await;
+    assert_eq!(list["books"].as_array().unwrap().len(), 2);
+    let book = find(&list, paid);
+    assert_eq!(book["display_name"], json!("Paid"));
+    let ent = &book["entitlement"];
+    assert_eq!(ent["plan_id"], json!("live_cloud"), "the list does not carry the shop's entitlement: {book}");
+    assert_eq!(ent["includes_live_cloud"], json!(true));
+    assert_eq!(ent["includes_support"], json!(true));
+    assert_eq!(ent["state"], json!("live"));
+    assert_eq!(ent["quota_gb"], json!(20));
+    assert_eq!(ent["speed_mbps"], json!(3.0));
+    let ends = DateTime::parse_from_rfc3339(ent["ends_at"].as_str().expect("ends_at")).unwrap();
+    assert!(ends.with_timezone(&Utc) > Utc::now() + Duration::days(360));
+    assert_eq!(ent.as_object().unwrap().len(), 7, "{ent}");
+    assert_eq!(book["messaging_allowed"], json!(true));
+    // The shop nothing was bought for: null, and it says so.
+    let book = find(&list, unpaid);
+    assert!(book.as_object().unwrap().contains_key("entitlement"), "{book}");
+    assert_eq!(book["entitlement"], Value::Null);
+    assert_eq!(book["messaging_allowed"], json!(false));
+
+    // Status carries the same, and the shop's name.
+    let status = api.ok("GET", &format!("/v1/sync/books/{paid}/status"), owner, None).await;
+    assert_eq!(status["entitlement"], find(&list, paid)["entitlement"]);
+    assert_eq!(status["messaging_allowed"], json!(true));
+    assert_eq!(status["display_name"], json!("Paid"));
+    assert_eq!(status["books_id"], json!(paid));
+    for kept in ["event_count", "head_seq", "has_data", "quarantine_count", "lease"] {
+        assert!(status.as_object().unwrap().contains_key(kept), "status lost {kept}: {status}");
+    }
+    let status = api.ok("GET", &format!("/v1/sync/books/{unpaid}/status"), owner, None).await;
+    assert_eq!(status["entitlement"], Value::Null);
+    assert_eq!(status["messaging_allowed"], json!(false));
+    assert_eq!(status["display_name"], json!("Unpaid"));
+
+    // Another account sees neither shop, and cannot ask about one.
+    let theirs = api.ok("GET", "/v1/sync/books", stranger, None).await;
+    assert_eq!(theirs["books"], json!([]));
+    for shop in [paid, unpaid] {
+        refused(
+            "status of another account's shop",
+            api.send("GET", &format!("/v1/sync/books/{shop}/status"), Some(stranger), None).await,
+            404,
+            "books_not_found",
+        );
+    }
+
+    // After the term: each window is named, and reading stays open.
+    for (ended_days_ago, state, messaging) in [(20, "grace", true), (45, "retrieve_only", false), (70, "ended", false)] {
+        api.entitle(owner, paid, "live_cloud", days_ago(ended_days_ago)).await;
+        let book = find(&api.ok("GET", "/v1/sync/books", owner, None).await, paid);
+        assert_eq!(book["entitlement"]["state"], json!(state), "{ended_days_ago} days after the end");
+        assert_eq!(book["messaging_allowed"], json!(messaging), "{state}");
+        let status = api.ok("GET", &format!("/v1/sync/books/{paid}/status"), owner, None).await;
+        assert_eq!(status["entitlement"]["state"], json!(state));
+        assert_eq!(status["messaging_allowed"], json!(messaging));
+    }
+
+    // Support only: a live term, no live cloud, no messaging.
+    api.buy(owner, json!({ "plan_id": "support_only", "books_id": unpaid })).await;
+    let book = find(&api.ok("GET", "/v1/sync/books", owner, None).await, unpaid);
+    let ent = &book["entitlement"];
+    assert_eq!(
+        (&ent["plan_id"], &ent["includes_live_cloud"], &ent["includes_support"], &ent["state"]),
+        (&json!("support_only"), &json!(false), &json!(true), &json!("live"))
+    );
+    assert_eq!((&ent["quota_gb"], &ent["speed_mbps"]), (&Value::Null, &Value::Null));
+    assert_eq!(book["messaging_allowed"], json!(false));
+}
+
+/// `POST /v1/sync/books` keeps the shop's name: stored when given, real and
+/// different; never blanked, never longer than 120 characters, never by
+/// another account.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_ensure_stores_a_changed_shop_name() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let (owner, stranger) = (someone("owner"), someone("stranger"));
+    let (owner, stranger) = (owner.as_str(), stranger.as_str());
+
+    // A new shop: the name as a person would read it.
+    let shop = api.shop(owner, Some("  Tea Stall  ")).await;
+    assert_eq!(api.shop_row(shop).await.0.as_deref(), Some("Tea Stall"));
+    // A new shop with no real name has none.
+    let blank = api.shop(owner, Some("   ")).await;
+    assert_eq!(api.shop_row(blank).await.0, None);
+
+    // No name, an empty one, spaces, the same one: nothing changes.
+    let before = api.shop_row(shop).await;
+    for name in [Value::Null, json!(""), json!("   "), json!("Tea Stall"), json!(" Tea Stall ")] {
+        let got = api.ensure(owner, shop, name.clone()).await;
+        assert_eq!(got.0, 200, "{}", got.1);
+        assert_eq!(serde_json::from_str::<Value>(&got.1).unwrap()["created"], json!(false));
+        assert_eq!(api.shop_row(shop).await, before, "ensure with name {name} changed the shop's row");
+    }
+
+    // A different name is stored.
+    assert_eq!(api.ensure(owner, shop, json!("Tea Stall & Snacks")).await.0, 200);
+    let after = api.shop_row(shop).await;
+    assert_eq!(after.0.as_deref(), Some("Tea Stall & Snacks"));
+    assert!(after.1 > before.1);
+    let list = api.ok("GET", "/v1/sync/books", owner, None).await;
+    let names: Vec<&Value> = list["books"].as_array().unwrap().iter().map(|b| &b["display_name"]).collect();
+    assert!(names.contains(&&json!("Tea Stall & Snacks")), "{names:?}");
+
+    // 120 characters at most — characters, not bytes.
+    assert_eq!(api.ensure(owner, shop, json!("x".repeat(200))).await.0, 200);
+    assert_eq!(api.shop_row(shop).await.0.unwrap(), "x".repeat(120));
+    assert_eq!(api.ensure(owner, shop, json!("ચ".repeat(130))).await.0, 200);
+    assert_eq!(api.shop_row(shop).await.0.unwrap(), "ચ".repeat(120));
+
+    // Another account changes nothing.
+    refused(
+        "ensure by another account",
+        api.ensure(stranger, shop, json!("Mine now")).await,
+        409,
+        "books_other_account",
+    );
+    assert_eq!(api.shop_row(shop).await.0.unwrap(), "ચ".repeat(120));
+}
+
+/// Orientation is gated on the shop's entitlement: `fingerprint` like pull.
+/// Registering (ensure, device) and reading the state (list, status) stay
+/// open — a shop registers before it can buy, and has to learn it is unpaid.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_fingerprint_is_gated_like_pull() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let shop = api.shop(owner, Some("Shop")).await;
+    let b = format!("/v1/sync/books/{shop}");
+    let path = format!("{b}/fingerprint");
+    let fingerprint = || api.send("GET", &path, Some(owner), None);
+
+    // Unpaid: registering and reading are open, orientation is not.
+    api.device(owner, shop).await;
+    api.ok("GET", "/v1/sync/books", owner, None).await;
+    api.ok("GET", &format!("{b}/status"), owner, None).await;
+    refused("fingerprint of an unpaid shop", fingerprint().await, 402, "no_entitlement");
+
+    api.entitle(owner, shop, "support_only", Utc::now() + Duration::days(100)).await;
+    refused("fingerprint of a support-only shop", fingerprint().await, 403, "no_live_sync");
+
+    api.entitle(owner, shop, "live_cloud", Utc::now() + Duration::days(100)).await;
+    let got = fingerprint().await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    assert_eq!(serde_json::from_str::<Value>(&got.1).unwrap()["has_data"], json!(false));
+    api.entitle(owner, shop, "live_cloud", days_ago(20)).await;
+    assert_eq!(fingerprint().await.0, 200, "grace");
+    // Retrieve-only: the shop may still orient (and pull).
+    api.entitle(owner, shop, "live_cloud", days_ago(45)).await;
+    assert_eq!(fingerprint().await.0, 200, "retrieve-only");
+    api.entitle(owner, shop, "live_cloud", days_ago(70)).await;
+    refused("fingerprint after the end", fingerprint().await, 402, "ended");
+    // Still open after the end.
+    api.ok("GET", &format!("{b}/status"), owner, None).await;
+    api.device(owner, shop).await;
+}
+
+/// A push is the device's work, so the device must be registered for **this**
+/// shop (the lease already asks that). A push from a device id the shop has
+/// never seen used to be stored, and its lease renewal then failed silently
+/// on the (shop, device) key.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_push_from_an_unregistered_device_is_refused() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let shop = api.shop(owner, Some("Shop")).await;
+    let other_shop = api.shop(owner, Some("Other shop")).await;
+    api.entitle(owner, shop, "live_cloud", Utc::now() + Duration::days(300)).await;
+    api.entitle(owner, other_shop, "live_cloud", Utc::now() + Duration::days(300)).await;
+    let push = format!("/v1/sync/books/{shop}/push");
+    let one_event = |device: Uuid| {
+        json!({ "device_id": device, "events": [
+            { "event_id": Uuid::new_v4(), "event_type": "sale.finalize", "payload": { "n": 1 } }
+        ] })
+    };
+    let events_held = || async {
+        let fp = api.ok("GET", &format!("/v1/sync/books/{shop}/fingerprint"), owner, None).await;
+        fp["event_count"].as_i64().unwrap()
+    };
+
+    // Never registered anywhere.
+    let stranger = Uuid::new_v4();
+    refused(
+        "push from a device never registered",
+        api.send("POST", &push, Some(owner), Some(one_event(stranger))).await,
+        400,
+        "device_not_registered",
+    );
+    // Registered for another shop of the same account only.
+    let elsewhere = api.device(owner, other_shop).await;
+    refused(
+        "push from a device registered for another shop",
+        api.send("POST", &push, Some(owner), Some(one_event(elsewhere))).await,
+        400,
+        "device_not_registered",
+    );
+    assert_eq!(events_held().await, 0, "a refused push stored nothing");
+
+    // Registered here: stored, and the push renews this device's lease.
+    let till = api.device(owner, shop).await;
+    let pushed = api.ok("POST", &push, owner, Some(one_event(till))).await;
+    assert_eq!(pushed["accepted"], json!(1));
+    assert_eq!(events_held().await, 1);
+    let holder: Uuid = sqlx::query_scalar("SELECT device_id FROM writer_leases WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(holder, till, "the push renewed the lease for the device that pushed");
+}
+
+/// A shop live for 300 days, its path, and `n` devices registered for it.
+async fn live_shop(api: &Api, owner: &str, devices: usize) -> (Uuid, String, Vec<Uuid>) {
+    let shop = api.shop(owner, Some("Shop")).await;
+    api.entitle(owner, shop, "live_cloud", Utc::now() + Duration::days(300)).await;
+    let mut ids = Vec::new();
+    for _ in 0..devices {
+        ids.push(api.device(owner, shop).await);
+    }
+    (shop, format!("/v1/sync/books/{shop}"), ids)
+}
+
+/// A new event as a till pushes it.
+fn sale(n: i64) -> Value {
+    json!({ "event_id": Uuid::new_v4(), "event_type": "sale.finalize", "payload": { "n": n } })
+}
+
+/// A push's answer: accepted, duplicates, quarantined.
+fn counts(answer: &Value) -> (i64, i64, i64) {
+    let n = |key: &str| answer[key].as_i64().unwrap_or_else(|| panic!("no {key} in {answer}"));
+    (n("accepted"), n("duplicates"), n("quarantined"))
+}
+
+/// The shop's diary: how many events, and its highest seq.
+async fn diary(api: &Api, shop: Uuid) -> (i64, i64) {
+    sqlx::query_as("SELECT count(*), COALESCE(max(seq), 0) FROM book_events WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap()
+}
+
+/// Another writer of a shop's diary — a long push, or a destroy — holding
+/// the shop's diary lock, on a connection of its own (not one of the API's,
+/// as a psql session would).
+struct DiaryHolder {
+    tx: sqlx::Transaction<'static, sqlx::Postgres>,
+    /// Its session, for `pg_blocking_pids`.
+    pid: i32,
+}
+
+impl DiaryHolder {
+    async fn take(shop: Uuid) -> DiaryHolder {
+        let url = std::env::var("KHAYNJO_TEST_DATABASE_URL").unwrap();
+        let own = sqlx::postgres::PgPoolOptions::new()
+            .max_connections(1)
+            .connect(&url)
+            .await
+            .unwrap();
+        let mut tx = own.begin().await.unwrap();
+        sqlx::query("SELECT pg_advisory_xact_lock($1)")
+            .bind(db::shop_diary_lock_key(shop))
+            .execute(&mut *tx)
+            .await
+            .unwrap();
+        let pid = sqlx::query_scalar("SELECT pg_backend_pid()").fetch_one(&mut *tx).await.unwrap();
+        DiaryHolder { tx, pid }
+    }
+
+    /// How many sessions wait inside the database for a lock this holder
+    /// holds (another test's waits are not counted).
+    async fn waiting_on_it(&self, pool: &PgPool) -> i64 {
+        sqlx::query_scalar("SELECT count(*) FROM pg_stat_activity WHERE $1 = ANY(pg_blocking_pids(pid))")
+            .bind(self.pid)
+            .fetch_one(pool)
+            .await
+            .unwrap()
+    }
+
+    async fn release(self) {
+        self.tx.rollback().await.unwrap();
+    }
+}
+
+/// A revoked device's lease stops no one. Revocation is done by hand; the
+/// revoked device used to keep the lease (asking again with `steal`), and
+/// every other device's push was refused 409 `lease_held`.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_revoked_devices_lease_stops_no_one() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 2).await;
+    let (gone, till) = (ids[0], ids[1]);
+    let lease = |device: Uuid| json!({ "device_id": device });
+    assert_eq!(api.ok("POST", &format!("{b}/lease"), owner, Some(lease(gone))).await["ok"], json!(true));
+    api.sql(&format!("UPDATE devices SET revoked_at = now() WHERE books_id = '{shop}' AND device_id = '{gone}'"))
+        .await;
+
+    let got = api
+        .send("POST", &format!("{b}/push"), Some(owner), Some(json!({ "device_id": till, "events": [sale(1)] })))
+        .await;
+    assert_eq!(got.0, 200, "a revoked device's lease refused another device's push: {}", got.1);
+    let holder: Uuid = sqlx::query_scalar("SELECT device_id FROM writer_leases WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(holder, till, "the push took the revoked device's lease");
+
+    // Asking for it is not a steal either.
+    api.sql(&format!(
+        "UPDATE writer_leases SET device_id = '{gone}', expires_at = now() + interval '60 seconds' WHERE books_id = '{shop}'"
+    ))
+    .await;
+    let taken = api.ok("POST", &format!("{b}/lease"), owner, Some(lease(till))).await;
+    assert_eq!((&taken["ok"], &taken["stolen"]), (&json!(true), &json!(false)), "{taken}");
+}
+
+/// One shop's pushes take turns: a push waits for the shop's diary lock and
+/// stores its batch in one transaction, so a pull never skips an event. Each
+/// event used to be an insert of its own: two pushes for one shop at once
+/// could commit seq 101 before seq 100, and a device that pulled in between
+/// moved its cursor past 100 for good.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_one_shops_pushes_take_turns() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let body = json!({ "device_id": ids[0], "events": [sale(1), sale(2), sale(3)] });
+
+    // Another writer holds the shop's diary lock, as a push of the shop would.
+    let other_push = DiaryHolder::take(shop).await;
+
+    let path = format!("{b}/push");
+    let mut push = std::pin::pin!(api.send("POST", &path, Some(owner), Some(body)));
+    let early = tokio::time::timeout(std::time::Duration::from_millis(300), &mut push).await;
+    assert!(early.is_err(), "the push did not wait for the shop's diary lock: {early:?}");
+    assert_eq!(diary(api, shop).await.0, 0, "the waiting push stored something");
+
+    other_push.release().await;
+    let (status, text) = tokio::time::timeout(std::time::Duration::from_secs(10), push)
+        .await
+        .expect("the push did not finish once the lock was free");
+    assert_eq!(status, 200, "{text}");
+    let answer: Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(counts(&answer), (3, 0, 0), "{answer}");
+    let (events, head) = diary(api, shop).await;
+    assert_eq!(events, 3, "the push's events are not in the diary");
+    assert_eq!(answer["head_seq"], json!(head));
+}
+
+/// A push the shop would refuse is refused at once, not in its turn: a
+/// device never registered, a revoked one, one without the lease while
+/// another device holds it. Those refusals came only once the push held the
+/// shop's diary lock — a push to be refused queued with the others, holding
+/// a connection while it waited.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_push_to_be_refused_does_not_wait_for_the_shops_turn() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 3).await;
+    let (till, other, gone) = (ids[0], ids[1], ids[2]);
+    let leased = api.ok("POST", &format!("{b}/lease"), owner, Some(json!({ "device_id": till }))).await;
+    assert_eq!(leased["ok"], json!(true), "{leased}");
+    api.sql(&format!("UPDATE devices SET revoked_at = now() WHERE books_id = '{shop}' AND device_id = '{gone}'"))
+        .await;
+
+    let holder = DiaryHolder::take(shop).await;
+    let path = format!("{b}/push");
+    for (what, device, status, code) in [
+        ("a device never registered", Uuid::new_v4(), 400, "device_not_registered"),
+        ("a revoked device", gone, 403, "device_revoked"),
+        ("a device without the lease", other, 409, "lease_held"),
+    ] {
+        let body = json!({ "device_id": device, "events": [sale(1)] });
+        let got = tokio::time::timeout(std::time::Duration::from_secs(2), api.send("POST", &path, Some(owner), Some(body)))
+            .await
+            .unwrap_or_else(|_| panic!("{what}: the push waited for the shop's turn only to be refused"));
+        refused(what, got, status, code);
+    }
+    holder.release().await;
+    assert_eq!(diary(api, shop).await.0, 0);
+}
+
+/// Pushes waiting for their shop's turn hold none of the pool's
+/// connections, so the rest of the service goes on. Each waiting push used
+/// to hold one for as long as the wait took: ten pushes of one shop held
+/// all ten, and every other request of every account failed after 30 s
+/// (500 `internal`, the pool timed out).
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_pushes_waiting_for_their_turn_leave_the_service_free() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let holder = DiaryHolder::take(shop).await;
+
+    // Twelve pushes of the shop arrive while another writer holds its diary
+    // — more than the pool's ten connections.
+    let mut pushes = tokio::task::JoinSet::new();
+    for n in 0..12i64 {
+        let request = api
+            .http
+            .post(format!("{}{b}/push", api.base))
+            .header("Authorization", format!("Bearer dev:{owner}:{owner}@example.test"))
+            .json(&json!({ "device_id": ids[0], "events": [sale(n)] }));
+        pushes.spawn(async move {
+            let res = request.send().await.unwrap();
+            (res.status().as_u16(), res.text().await.unwrap())
+        });
+    }
+    tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+
+    // Another account is served meanwhile, and no push waits inside the database.
+    let stranger = someone("stranger");
+    let me = tokio::time::timeout(std::time::Duration::from_secs(3), api.send("GET", "/v1/me", Some(&stranger), None))
+        .await
+        .expect("another account's request waited 3 s while one shop's pushes waited for their turn");
+    assert_eq!(me.0, 200, "{}", me.1);
+    assert_eq!(
+        holder.waiting_on_it(&api.pool).await,
+        0,
+        "a push waits for the shop's turn inside the database, holding a connection"
+    );
+
+    // Once the diary is free, each push has its turn.
+    holder.release().await;
+    while let Some(done) = pushes.join_next().await {
+        let (status, text) = done.unwrap();
+        assert_eq!(status, 200, "{text}");
+        assert_eq!(counts(&serde_json::from_str(&text).unwrap()), (1, 0, 0), "{text}");
+    }
+    assert_eq!(diary(api, shop).await.0, 12);
+}
+
+/// A push or a destroy that does not get its shop's turn within the wait
+/// (5 s) is told the shop is busy — 503 `shop_busy`, with Retry-After — and
+/// changes nothing; it tries again later. Both used to wait for as long as
+/// the other writer took.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_writer_that_does_not_get_its_turn_is_told_the_shop_is_busy() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let push = |n: i64| {
+        api.http
+            .post(format!("{}{b}/push", api.base))
+            .header("Authorization", format!("Bearer dev:{owner}:{owner}@example.test"))
+            .json(&json!({ "device_id": ids[0], "events": [sale(n)] }))
+            .send()
+    };
+    assert_eq!(push(1).await.unwrap().status().as_u16(), 200);
+
+    let holder = DiaryHolder::take(shop).await;
+    let started = std::time::Instant::now();
+    let (pushed, destroyed) = tokio::time::timeout(std::time::Duration::from_secs(10), async {
+        tokio::join!(push(2), api.send("DELETE", &b, Some(owner), None))
+    })
+    .await
+    .expect("a writer kept waiting for the shop's turn");
+    let pushed = pushed.unwrap();
+    assert!(started.elapsed() >= std::time::Duration::from_secs(4), "gave up after {:?}", started.elapsed());
+    let retry_after = pushed.headers().get("retry-after").map(|v| v.to_str().unwrap().to_string());
+    let pushed = (pushed.status().as_u16(), pushed.text().await.unwrap());
+    refused("a push that did not get its turn", pushed, 503, "shop_busy");
+    assert!(retry_after.as_deref().is_some_and(|s| s.parse::<u32>().is_ok()), "no Retry-After: {retry_after:?}");
+    refused("a destroy that did not get its turn", destroyed, 503, "shop_busy");
+    holder.release().await;
+    assert_eq!(diary(api, shop).await.0, 1, "a writer that was told the shop is busy changed the diary");
+
+    // The shop is free again: both go through.
+    assert_eq!(push(3).await.unwrap().status().as_u16(), 200);
+    assert_eq!(api.ok("DELETE", &b, owner, None).await["destroyed"], json!(true));
+    assert_eq!(diary(api, shop).await.0, 0);
+}
+
+/// A push stores its batch in one transaction, and an event the database
+/// will not take is quarantined in a savepoint: the rest of the batch is
+/// stored all the same. A text with a NUL is one (Postgres keeps no NUL in
+/// text, nor `\u0000` in jsonb); a payload that jsonb refuses cannot even be
+/// kept in quarantine, and the push goes on.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_an_event_that_cannot_be_stored_is_quarantined_and_the_batch_goes_on() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let (path, till) = (format!("{b}/push"), ids[0]);
+    let path = path.as_str();
+    let push = |events: Vec<Value>| async move {
+        api.ok("POST", path, owner, Some(json!({ "device_id": till, "events": events }))).await
+    };
+    let nul_text = json!({ "event_id": Uuid::new_v4(), "event_type": "sale.finalize", "hlc": "12\u{0}34", "payload": { "n": 2 } });
+    let nul_payload = json!({ "event_id": Uuid::new_v4(), "event_type": "sale.finalize", "payload": { "note": "a\u{0}b" } });
+    let first = sale(1);
+    let batch = vec![first.clone(), nul_text, sale(3), nul_payload, sale(5)];
+
+    let answer = push(batch.clone()).await;
+    assert_eq!(counts(&answer), (3, 0, 2), "{answer}");
+    let (events, head) = diary(api, shop).await;
+    assert_eq!(events, 3, "the events around the ones that failed were not stored");
+    assert_eq!(answer["head_seq"], json!(head));
+    let reasons = || async {
+        sqlx::query_scalar::<_, String>("SELECT reason FROM event_quarantine WHERE books_id = $1 ORDER BY created_at, reason")
+            .bind(shop)
+            .fetch_all(&api.pool)
+            .await
+            .unwrap()
+    };
+    assert_eq!(reasons().await, vec!["insert_failed".to_string()], "the copy that can be kept is in quarantine");
+
+    // The same batch again: three duplicates, the same two quarantined.
+    assert_eq!(counts(&push(batch).await), (0, 3, 2));
+    // An event id the diary holds, with another payload: quarantined, the first write kept.
+    let mut changed = first.clone();
+    changed["payload"] = json!({ "n": 99 });
+    assert_eq!(counts(&push(vec![changed, sale(6)]).await), (1, 0, 1));
+    let kept: Value = sqlx::query_scalar("SELECT payload_json FROM book_events WHERE books_id = $1 AND event_id = $2")
+        .bind(shop)
+        .bind(Uuid::parse_str(first["event_id"].as_str().unwrap()).unwrap())
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(kept, json!({ "n": 1 }));
+    assert!(reasons().await.contains(&"payload_mismatch".to_string()));
+    assert_eq!(diary(api, shop).await.0, 4);
+}
+
+/// Paddle's word that a payment completed activates nothing by itself: only
+/// the payment of a checkout this service made does. A payment's
+/// custom_data used to be enough — any completed payment of the seller
+/// account (a buyer writes custom_data in Paddle.js) bought live cloud, of
+/// any size, for the shop it named.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_payment_no_checkout_carries_activates_nothing() {
+    let secret = "pdl_ntfsec_test";
+    let api = &Api::start(&paddle_webhook_only(secret)).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let account = api.account_id(owner).await;
+    let shop = api.shop(owner, Some("Shop")).await;
+    let named = json!({
+        "account_id": account, "plan_id": "live_cloud", "books_id": shop,
+        "quota_gb": 1_000_000, "speed_mbps": 100_000.0, "price_inr_paise": 600_000, "product": "khaynjo"
+    });
+    let event_id = new_event_id();
+    let body = paddle_event(
+        &event_id,
+        "transaction.completed",
+        json!({ "id": new_transaction_id(), "status": "completed", "subscription_id": "sub_01nocheckout", "custom_data": named }),
+    );
+    for attempt in ["first", "replay"] {
+        let got = api.webhook(secret, &body).await;
+        assert_eq!(got.0, 200, "{attempt}: {}", got.1);
+        let ent = api.entitlement(owner, shop).await;
+        assert_eq!(ent, Value::Null, "{attempt}: a payment no checkout carries entitled the shop it named: {ent}");
+    }
+    // Kept once, as handled: a replay is a no-op.
+    assert_eq!(api.events_recorded(&event_id).await, (1, Some(true)));
+}
+
+/// `subscription.*` events change nothing; `transaction.completed` is the
+/// one payment event. `subscription.created` used to activate by its
+/// custom_data as well — a second time for one payment, or on its own.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_subscription_events_activate_nothing() {
+    let secret = "pdl_ntfsec_test";
+    let api = &Api::start(&paddle_webhook_only(secret)).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let account = api.account_id(owner).await;
+    let shop = api.shop(owner, Some("Shop")).await;
+    let named = json!({ "account_id": account, "plan_id": "live_cloud", "books_id": shop, "product": "khaynjo" });
+    for kind in ["subscription.created", "subscription.activated", "subscription.updated"] {
+        let body = paddle_event(
+            &new_event_id(),
+            kind,
+            json!({ "id": "sub_01someone", "status": "active", "transaction_id": new_transaction_id(), "custom_data": named }),
+        );
+        let got = api.webhook(secret, &body).await;
+        assert_eq!(got.0, 200, "{kind}: {}", got.1);
+        assert_eq!(api.entitlement(owner, shop).await, Value::Null, "{kind} entitled the shop");
+    }
+}
+
+/// The payment of a checkout this service made activates that checkout as it
+/// was made — its shop, plan, size and price — whatever custom_data says.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_paddle_payment_activates_its_checkout_as_made() {
+    let secret = "pdl_ntfsec_test";
+    let api = &Api::start(&paddle_webhook_only(secret)).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let account = api.account_id(owner).await;
+    let shop = api.shop(owner, Some("Shop")).await;
+    let other = api.shop(owner, Some("Other")).await;
+    let txn = new_transaction_id();
+    let made = api.paddle_checkout(account, shop, &txn).await;
+    let says_otherwise = json!({
+        "account_id": account, "plan_id": "support_only", "checkout_id": Uuid::new_v4(), "books_id": other,
+        "quota_gb": 1_000_000, "speed_mbps": 100_000.0, "price_inr_paise": 100, "product": "khaynjo"
+    });
+    let paid = |event_id: &str| {
+        paddle_event(
+            event_id,
+            "transaction.completed",
+            json!({ "id": txn, "status": "completed", "subscription_id": "sub_01made", "custom_data": says_otherwise }),
+        )
+    };
+    let got = api.webhook(secret, &paid(&new_event_id())).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    let ent = api.entitlement(owner, shop).await;
+    assert_eq!(
+        (&ent["plan_id"], &ent["quota_gb"], &ent["speed_mbps"], &ent["state"]),
+        (&json!("live_cloud"), &json!(10), &json!(2.5), &json!("live")),
+        "not what the checkout ordered: {ent}"
+    );
+    let price: Option<i64> = sqlx::query_scalar("SELECT configured_price_inr_paise FROM shop_entitlements WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(price, Some(900_000));
+    assert_eq!(api.entitlement(owner, other).await, Value::Null, "custom_data chose the shop");
+    assert_eq!(api.checkout_status(made).await, "completed");
+
+    // Another event for the same payment changes nothing.
+    let got = api.webhook(secret, &paid(&new_event_id())).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    assert_eq!(api.entitlement(owner, shop).await["ends_at"], ent["ends_at"]);
+}
+
+/// Confirm looks up this service's own checkout for the transaction first;
+/// Paddle is asked only about a checkout of the caller's. It used to ask
+/// Paddle about any id and then trust what the transaction's custom_data
+/// said.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_confirm_asks_paddle_only_about_its_own_checkouts() {
+    let (owner, stranger) = (someone("owner"), someone("stranger"));
+    let (owner, stranger) = (owner.as_str(), stranger.as_str());
+    let (paddle, asked) = fake_paddle(json!({
+        "status": "completed",
+        "subscription_id": "sub_01confirmed",
+        "custom_data": { "plan_id": "support_only", "quota_gb": 1_000_000, "product": "khaynjo" }
+    }))
+    .await;
+    let api = &Api::start(&paddle_with_dummy_keys(&paddle)).await;
+    let account = api.account_id(owner).await;
+    api.account_id(stranger).await;
+    let shop = api.shop(owner, Some("Shop")).await;
+    let confirm = |who: &str, txn: &str| {
+        let (who, body) = (who.to_string(), json!({ "transaction_id": txn }));
+        async move { api.send("POST", "/v1/billing/confirm", Some(&who), Some(body)).await }
+    };
+    let paddle_asked = || asked.load(Ordering::SeqCst);
+
+    refused("confirm: not a transaction id", confirm(owner, "txn_x/../y").await, 400, "invalid_transaction_id");
+    refused(
+        "confirm: a transaction this service never started",
+        confirm(owner, "txn_01neverstartedhere").await,
+        404,
+        "checkout_not_found",
+    );
+    assert_eq!(paddle_asked(), 0, "Paddle was asked about a transaction this service never started");
+
+    let txn = new_transaction_id();
+    let made = api.paddle_checkout(account, shop, &txn).await;
+    refused("confirm: another account's transaction", confirm(stranger, &txn).await, 403, "transaction_other_account");
+    assert_eq!(paddle_asked(), 0, "Paddle was asked about another account's transaction");
+
+    // Its own: Paddle is asked once, the shop gets what was ordered.
+    let done = api.ok("POST", "/v1/billing/confirm", owner, Some(json!({ "transaction_id": txn }))).await;
+    assert_eq!(paddle_asked(), 1);
+    assert_eq!(
+        (&done["ok"], &done["plan_id"], &done["outcome"]),
+        (&json!(true), &json!("live_cloud"), &json!("activated")),
+        "{done}"
+    );
+    let ent = api.entitlement(owner, shop).await;
+    assert_eq!((&ent["plan_id"], &ent["quota_gb"]), (&json!("live_cloud"), &json!(10)), "{ent}");
+    assert_eq!(done["ends_at"], ent["ends_at"]);
+    assert_eq!(api.checkout_status(made).await, "completed");
+
+    // Asked again (the webhook may have been first): already active.
+    let again = api.ok("POST", "/v1/billing/confirm", owner, Some(json!({ "transaction_id": txn }))).await;
+    assert_eq!((&again["outcome"], &again["ends_at"]), (&json!("already_active"), &ent["ends_at"]), "{again}");
+}
+
+/// The seller account sells all four apps, and a webhook destination gets
+/// every product's payments. Another app's payment was refused here (400
+/// `unknown_offer`, which Paddle retries for days) — or, once a sibling
+/// sells support only, failed with a 500.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_another_apps_payment_is_not_ours() {
+    let secret = "pdl_ntfsec_test";
+    let api = &Api::start(&paddle_webhook_only(secret)).await;
+    for (kind, plan) in [
+        ("transaction.completed", "steady"),
+        ("transaction.completed", "support_only"),
+        ("subscription.created", "live_cloud"),
+    ] {
+        let event_id = new_event_id();
+        let custom = json!({ "product": "kirano", "plan_id": plan, "account_id": Uuid::new_v4() });
+        let body = paddle_event(&event_id, kind, json!({ "id": new_transaction_id(), "custom_data": custom }));
+        let got = api.webhook(secret, &body).await;
+        assert_eq!(got.0, 200, "{kind} {plan} of another app: {}", got.1);
+        assert_eq!(api.events_recorded(&event_id).await, (0, None), "{kind} {plan}: another app's event was kept");
+    }
+}
+
+/// Paddle renews a yearly item by itself. Whether a renewal extends the
+/// shop is the owner's decision, not made yet: until then a renewal is
+/// charged and NOT applied, and the log says so. It used to pass in silence
+/// as "already active".
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_renewal_is_logged_and_not_applied() {
+    let logs = Logs::capture();
+    let secret = "pdl_ntfsec_test";
+    let api = &Api::start(&paddle_webhook_only(secret)).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let account = api.account_id(owner).await;
+    let shop = api.shop(owner, Some("Shop")).await;
+    let first = new_transaction_id();
+    let made = api.paddle_checkout(account, shop, &first).await;
+    // Paddle copies the subscription's custom_data onto its renewals.
+    let custom = json!({ "account_id": account, "plan_id": "live_cloud", "checkout_id": made, "books_id": shop, "product": "khaynjo" });
+    let paid = |txn: &str, subscription: &str| {
+        paddle_event(
+            &new_event_id(),
+            "transaction.completed",
+            json!({ "id": txn, "status": "completed", "subscription_id": subscription, "custom_data": custom }),
+        )
+    };
+    assert_eq!(api.webhook(secret, &paid(&first, "sub_01yearly")).await.0, 200);
+    let ends = api.entitlement(owner, shop).await["ends_at"].clone();
+    assert!(ends.is_string(), "the first payment did not activate the shop");
+
+    let renewal = new_transaction_id();
+    let got = api.webhook(secret, &paid(&renewal, "sub_01yearly")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    assert_eq!(api.entitlement(owner, shop).await["ends_at"], ends, "a renewal moved the shop's end");
+    let line = logs
+        .line_with(&renewal)
+        .unwrap_or_else(|| panic!("the renewal {renewal} was not logged"));
+    for needed in ["WARN", "renewal", "NOT applied", "sub_01yearly"] {
+        assert!(line.contains(needed), "the renewal's line lacks {needed:?}: {line}");
+    }
+
+    // A payment of another subscription that no checkout carries: the other warning.
+    let stray = new_transaction_id();
+    let got = api.webhook(secret, &paid(&stray, "sub_01elsewhere")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    let line = logs.line_with(&stray).unwrap_or_else(|| panic!("the payment {stray} was not logged"));
+    assert!(line.contains("WARN") && line.contains("no checkout") && !line.contains("NOT applied"), "{line}");
+}
+
+/// Paying says what the payment did (`outcome`). A superseded payment used
+/// to answer like an applied one — `ok` and the unchanged end date — and the
+/// site took the line out of the cart as paid.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_the_answer_says_what_a_payment_did() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let shop = api.shop(owner, Some("Shop")).await;
+    let checkout = |body: Value| async move { api.ok("POST", "/v1/billing/checkout", owner, Some(body)).await["checkout_id"].clone() };
+    let complete = |id: Value| api.ok("POST", "/v1/billing/sandbox/complete", owner, Some(json!({ "checkout_id": id })));
+    // Made first, paid last.
+    let older = checkout(json!({ "plan_id": "support_only", "books_id": shop })).await;
+    let live = checkout(json!({ "plan_id": "live_cloud", "books_id": shop })).await;
+
+    let paid = complete(live.clone()).await;
+    assert_eq!(paid["outcome"], json!("activated"), "{paid}");
+    for kept in ["ok", "plan_id", "status", "ends_at"] {
+        assert!(paid.as_object().unwrap().contains_key(kept), "the answer lost {kept}: {paid}");
+    }
+    let again = complete(live.clone()).await;
+    assert_eq!(again["outcome"], json!("already_active"), "{again}");
+    for attempt in ["first", "again"] {
+        let late = complete(older.clone()).await;
+        assert_eq!((&late["ok"], &late["outcome"]), (&json!(true), &json!("superseded")), "{attempt}: {late}");
+    }
+    let older = Uuid::parse_str(older.as_str().unwrap()).unwrap();
+    assert_eq!(api.checkout_status(older).await, "superseded");
+    assert_eq!(api.entitlement(owner, shop).await["plan_id"], json!("live_cloud"));
+}

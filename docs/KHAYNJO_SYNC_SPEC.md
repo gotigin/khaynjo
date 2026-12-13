@@ -1,0 +1,169 @@
+# Khaynjo Sync Spec
+
+**Promise:** Customers must feel their books are safe even when they mess up.
+Recovery, corruption resistance, and honest sync status are product
+responsibilities — not optional polish.
+
+Canonical architecture discussion: [`CLOUD_AND_SYNC_DISCUSSION.md`](CLOUD_AND_SYNC_DISCUSSION.md),
+plans/commercial: [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
+Offline vs cloud wipe / duress: [`KHAYNJO_CLOUD_VS_OFFLINE.md`](KHAYNJO_CLOUD_VS_OFFLINE.md).
+
+## Non‑negotiables
+
+1. Offline till + LAN always work; cloud never hostages the till.
+2. Sync is a **diary of events**, not whole-file replace.
+3. **Mutual incompleteness is normal** — device and cloud can each miss
+   pages. Default fix is **bilateral catch-up** (push *and* pull) until
+   both share the same append-only facts.
+4. Empty local **never** uploads over non-empty cloud.
+5. Unsent local work is never discarded without an explicit typed confirm.
+6. True forks (two live histories) require a human pick-live; archive
+   imports stay **labeled** so day/Z reports stay honest.
+7. UI never claims “fully up to date” while unsent or unpulled &gt; 0.
+8. Freshness always shows: last upload device/time + unsent + unpulled.
+
+## Incomplete vs conflict
+
+| Situation | Meaning | Action |
+| --- | --- | --- |
+| Missing pages | Each side has unique `event_id`s | Bilateral union |
+| Disagreeing page | Same `event_id`, different payload | Quarantine |
+| Parallel live tills | Same `books_id`, divergent heads after dual write | Fork → pick live |
+
+## Identity
+
+| Id | Meaning |
+| --- | --- |
+| `account_id` | Cloud person (Firebase) |
+| `books_id` | Permanent shop-file lineage |
+| `branch_id` | Outlet inside one books file |
+| `device_id` | This install (revocable) |
+| `event_id` | Idempotent diary line |
+
+**Clone as new shop** assigns a new `books_id`. USB copy keeps the old one
+(fork risk on connect).
+
+## Event envelope
+
+```json
+{
+  "event_id": "uuid",
+  "books_id": "uuid",
+  "device_id": "uuid",
+  "branch_id": "",
+  "event_type": "sale.finalize",
+  "schema_ver": 1,
+  "hlc": "…",
+  "payload": { }
+}
+```
+
+Unknown `schema_ver` → quarantine; do not skip the cursor past it.
+
+## Money
+
+- Finalize is immutable.
+- Void / refund / adjust = **new** compensating events.
+- Stock on hand = sum of movements (never sync absolute qty as truth).
+- Every movement travels: a sale's rows inside its `sale.finalize`
+  (`stock_moves`), every other row (goods received, count, waste, transfer,
+  and a bill undone, voided, refunded or amended, with what its recipes put
+  back) as `stock.move`. A device that pulls them writes the same rows (same
+  ids) once; an item not counted there keeps no count; a count stops at 0.
+  Starting to count an item travels with its `product.upsert`.
+- **Not yet:** undo, void, refund and amend do not travel as money (new
+  compensating event types are needed; their import must not move stock, the
+  rows already travel); recipes, reorder levels and the part of a unit
+  already used (`stock_carry`) do not travel.
+
+## Orientation matrix
+
+| Local | Cloud | Default |
+| --- | --- | --- |
+| Empty | Has data | Restore (never upload empty) |
+| Has data | Empty | Seed after confirm |
+| Both have unique events | — | Bilateral catch-up |
+| Destructive replace requested | — | Confirm + discard rules |
+
+## Writer lease
+
+One device uploads at a time. Steal requires warn: previous writer may
+still have unsent work. Pull-only devices may restore/report without the lease.
+
+How the cloud keeps it (details:
+[`services/khaynjo-cloud/README.md`](../services/khaynjo-cloud/README.md)
+§ The writer lease, pushes and destroy):
+
+- A lease counts until it runs out (90 s), and not at all once its device is
+  revoked. `POST …/lease` gives it to the device that holds it, to any device
+  when none counts, or with `steal`. A revoked device is refused with 403
+  `device_revoked`, even with `steal`, as its push is.
+- A push ends by renewing the lease on that same condition, without steal.
+  A device that was given the lease, or stole it, while the push ran keeps
+  it.
+- One shop's pushes take turns: each is one transaction holding a per-shop
+  lock. A pull by `seq` therefore never skips an event that was still being
+  written. An event the cloud cannot store is quarantined, and the rest of
+  its batch is stored. A push waiting for its turn holds no database
+  connection; after 5 s it is answered 503 `shop_busy` (nothing stored) and
+  the till pushes again later. A push the cloud would refuse (device, lease)
+  is refused at once.
+- Destroying the cloud copy keeps the rows of revoked devices, so a revoked
+  device stays revoked and cannot come back as new.
+
+## Entitlement gate
+
+The cloud syncs a shop by **that shop's** entitlement (one row per
+`books_id`; an account may own many shops) —
+[`CLOUD_PLANS.md`](CLOUD_PLANS.md) §5. The till never waits on any of this.
+
+| Call | Gated |
+| --- | --- |
+| `GET …/fingerprint` (orientation), `GET …/pull` | yes — as pull |
+| `POST …/lease`, `POST …/push` | yes — as push |
+| `POST /v1/sync/books` (ensure), `POST …/devices` (register) | no: a shop registers before it can be bought for |
+| `GET /v1/sync/books` (list), `GET …/status` | no: this is how a shop reads its state |
+
+The refusals — JSON `{"error": "<sentence>", "code": "<code>"}`, like every
+refusal of the API; a client branches on the status and `code`:
+
+| Status | `code` | When | For the client |
+| --- | --- | --- | --- |
+| 402 | `no_entitlement` | nothing was bought for this shop | stop asking; say the shop has no live cloud |
+| 403 | `no_live_sync` | the shop's plan is support only | stop asking |
+| 402 | `retrieve_only` | second month after the term ended; on lease and push only | pull without the lease; do not push |
+| 402 | `ended` | later than that, or the row is not active | stop asking |
+
+Paid term and the month of grace after it: everything is allowed. A refusal
+is a state, not a fault — retrying every round does not change it; the list
+or the status says when it has (`entitlement.state`: `live`, `grace`,
+`retrieve_only`, `ended`; `entitlement: null` = nothing bought).
+
+All codes: [`services/khaynjo-cloud/README.md`](../services/khaynjo-cloud/README.md)
+§ Error codes.
+
+## Invariants (must stay green)
+
+See plan `khaynjo_cloud_sync` invariants 1–17 (empty-wipe, idempotency,
+compensating money, stock ledger, quarantine, revoke, lease, labeled
+archive, clone, offline sell, freshness honesty, mutual-incompleteness
+union, no auto-P5-on-both-data).
+
+## Implementation map (this tree)
+
+| Layer | Location |
+| --- | --- |
+| Spec (this doc) | `docs/KHAYNJO_SYNC_SPEC.md` |
+| Cloud schema | `services/khaynjo-cloud/migrations/0007_sync_books.sql` |
+| Cloud HTTP | `services/khaynjo-cloud/src/sync.rs` — `/v1/sync/books…` |
+| Lease, diary lock, destroy | `services/khaynjo-cloud/src/db.rs` — `take_lease`, `renew_lease_after_push`, `begin_shop_diary`, `destroy_book_copy` |
+| Entitlement gate | `services/khaynjo-cloud/src/entitlement.rs` — `gate_sync`, `term_state` |
+| Local identity + inbox | `apps/khaynjo/src/store.rs` — `books_id`, `device_id`, `sync_inbox` (schema 2) |
+| Client API | `apps/khaynjo/src/cloud_api.rs` — `sync_*` |
+| Bilateral catch-up | `apps/khaynjo/src/cloud_sync.rs` — `orient` + `bilateral_catch_up` |
+| Continuous sync | `ensure_cloud_sync_loop` — ~20s push/pull + lease heartbeat while session exists |
+| After sign-in | Lock cloud continue → start loop + immediate catch-up + honest status |
+
+Money events (`sale.finalize`) already enqueue on finalize. Catalog / stock /
+blob event types apply next; unknown types stay in the inbox until a build
+understands them (cursor does not skip unknown `schema_ver`).

@@ -1,0 +1,229 @@
+# Kumkaj — what is pending for every product to be production ready
+
+Written **2026-12-07**, after the multi-server messaging wave landed on `main`
+(PRs #7 and #8). This is the one place that lists, across **all four apps, the
+cloud services, the five websites, messaging, translations and distribution**:
+what is done, what is pending right now, and what is pending as per the plan
+for each product to be called production ready. It does not restate product
+doctrine — each row links to the document that owns the idea.
+
+**Who** column: **Agent** = an agent can do it now, no owner input. **Words** =
+an agent can do it once the owner settles the words (a new UI text goes into
+`en()` and all 110 packs, translated once). **Decide** = the owner chooses
+first. **Owner** = only the owner can do it (hardware, accounts, signing,
+deploys). **Ext** = waits on something outside this repo (Wadhu, Meta, a
+store).
+
+**How sure each line is.** Lines marked ✔ were checked against the code or
+the tests on 2026-12-07. Lines marked ◇ come from an older document (named in
+the line) and were **not** re-checked today; re-check before relying on them.
+
+**Rules that still hold** (owner, locked): no deploy without being approved by
+name (AWS, Firebase Hosting, live billing — `BILLING_MODE=live`); no shared
+product or core crate between apps (copy, then diverge); several shops on one
+install, one open at a time, never merged into one books file; Docs are the
+source of truth, no invented product shape. See
+[`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md) § Rules.
+
+---
+
+## 1. Where each product stands
+
+| | Khaynjo (restaurant) | Moklanjo (courier) | Kirano (grocery) | Tabiyat (pharmacy) |
+|---|---|---|---|---|
+| **App version** ✔ | 1.0.10 (Play code 8) | 0.1.0 (code 1) | 0.1.0 (code 1) | 0.1.0 (code 1) |
+| **Several shops per install** ✔ | Built, desktop-checked, full suite green | same | same | same |
+| **Local SMS** ✔ | Built; seen against the lab gateway, no SIM | same | same | same |
+| **Lock-screen cloud sign-in safe** ✔ | Fixed, suites green | Fixed | Fixed | Fixed |
+| **Cloud service** | Per-shop entitlements, hardened, proven on an isolated stack; **not deployed, live billing off** ✔ | Milestone 1 only (account + `/v1/me`) ◇ `services/moklanjo-cloud/README.md` | same ◇ | same ◇ |
+| **Cloud client in the app** | Khaynjo sync round passes against the isolated API ✔ | None with a shop id ◇ tracker decision 9 | None ◇ | None ◇ |
+| **Play Store** | Published (per `WEBSITES.md` § 8 ◇); next release not cut | Listing not created; upload key exists ◇ | Listing not created; **no upload key** ◇ `STORE.md` | Listing not created; **no upload key** ◇ `STORE.md` |
+| **Microsoft Store / Windows** | MSIX; signing is an owner step ◇ | MSIX built unsigned, Store re-signs ◇ | MSIX script ready ◇ | MSIX script ready ◇ |
+| **Other channels** | Arch AUR (`PUBLISH_AUR.md`) ◇ | — | — | — |
+| **Website** | khaynjo.com, `DOWNLOADS_LIVE = true` ✔ | moklanjo.com, `DOWNLOADS_LIVE = false` ✔ | kirano.shop, `false` ✔ | tabiyat.shop, `false` ✔ |
+
+Also: **kumkaj.com** (the brand site; no downloads switch) ✔. All five sites
+ship `LAN_PILOT_PASSED = false`, and the four product sites ship
+`WHATSAPP_NUMBER = None` ✔.
+
+---
+
+## 2. Pending right now — the finish of the wave
+
+Everything an agent could do on the wave is merged. What is left:
+
+### 2.1 Agent work, small
+
+| # | Item | Who | Notes |
+|---|---|---|---|
+| W1 | The sent-SMS lot query parses JSON for every sent row, every pass (grows with sent rows; 50,000 rows ≈ 0.03 s vs 0.01 s). Limit that lot to the report window | Agent | Low. All four apps. Tracker § In progress, siblings N2 |
+| W2 | Khaynjo `cargo test -p khaynjo-site`: 3 known failures (duplicate English "Live cloud"; one `ui.rs` line with no key; 19 site texts that are English stand-ins in 110 packs, 8 changed ones keep old words, five still say Steady / Swift / Priority) | Words | Tracker item 20. Settle the site words, translate once |
+| W3 | The site's `real-api.mjs` check against an isolated API was not run after the last site changes | Agent | Needs a throwaway Postgres and a copy of the API binary (tracker § How to continue) |
+| W4 | Khaynjo's two eight-letter tags for one shop (the header shows the LAN id, the cloud line and the website show the first letters of the cloud id) | Decide | Tracker item 10 note |
+| W5 | The older Khaynjo Settings → WhatsApp panel (the shop's own Meta token): Test and Send block the UI thread up to 45 s; the bill PDF shows `?` for ₹ and non-Latin text; a send that ended "Unknown" can never be repeated; the consent toggle never turns on at a Client; "Share WhatsApp" on Android only copies the link | Decide | Tracker decision 4 first (keep both, replace or hide) |
+| W6 | Per-shop cloud state on screen: whether the open shop is paid, and when it last synced | Words | Tracker item 10 |
+| W7 | Site: pick a shop from the account's list, one plan per shop on the account page, the cloud's reason instead of "Checkout failed", slider maxima, support-only line tags | Words | Tracker item 19 |
+| W8 | Cloud: undo, void, refund and amend do not travel as money (new compensating event types); recipes, reorder levels and `stock_carry` do not travel | Agent | `KHAYNJO_SYNC_SPEC.md` § Money. Needs the spec first, then the types |
+| W9 | The Cancel test in the four apps covers `cloud_cancel_has_work` and `cancel_cloud_sign_in`, not `abandon_cloud_auth` itself (needs a UI context) | Agent | Low |
+
+### 2.2 Owner decisions that block work
+
+Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
+§ Left — needs the owner; this is the index.
+
+| Decision | Blocks |
+|---|---|
+| 1 Moklanjo's `Track:` link in its booking alert is LAN-only | The Moklanjo SMS text |
+| 2 "Share WhatsApp" also sends the bill by SMS | Bill SMS in three apps |
+| 3 Failed and waiting SMS are not visible (Moklanjo has no outbox screen) | An SMS screen |
+| 4 Khaynjo's own-token WhatsApp panel vs Connect | W5; Phase 3a |
+| 5 WhatsApp through Connect: per shop or per account; included or priced; where sign-up happens | Phase 3a |
+| 6 Cloud SMS: provider, pricing model, DLT sender ids and templates, when local vs cloud, CRM campaigns by cloud | Phase 3c |
+| 7 Buying again before the year ends; yearly auto-renewal or a prepaid year | Cloud billing, live flip |
+| 8 A paid year when the shop's cloud copy is destroyed or the shop starts fresh | Cloud billing |
+| 9 The three sibling clouds: now, or after Khaynjo is proven | Section 3.3 |
+| 10 Khaynjo copies the install's old shared printers into a shop that has none | Printers |
+| 11 The error bar covers the bottom button (worst in Moklanjo) | A UI fix |
+| 12 The Local SMS and WhatsApp settings icons are copies of the Alerts bell | New icons |
+| 13 Cloud items 23 and the 24-hour part of 24, the credit-hold rule, comparing the paid amount and currency | Cloud billing, live flip |
+| 14 Relinking a shop to another account (47); item 51 (queued messages brought back by a restore) | Khaynjo sync; SMS |
+| 15 Site duplicate tabs (N5) | Site |
+| 16 A new site message while the Paddle overlay is open in another tab | Site |
+| 17 Native-speaker review of the 20 new Khaynjo cloud texts | Translation quality |
+| 18 Should the Owner's own login (not only the Owner's PIN) link a held cloud sign-in? Today it does not (the fix shape names the PIN and the setup/reset paths only) | Lock-screen policy |
+
+---
+
+## 3. Pending as per the plan — to production ready
+
+### 3.1 The apps
+
+| # | Item | Who | Source / note |
+|---|---|---|---|
+| A1 | **Real-hardware LAN pilot**: any mix of supported devices as Server and Clients (Windows, Linux, Android on the machines we have; macOS and iOS when a Mac is here), lunch-service and extra-device acceptance, the realtime checklist (same build everywhere). Before a release of the platforms we can run, each of those has been the Server once with a Client of another platform | Owner | ✔ `PRODUCTION_STATE_FOR_OFFLINE_USAGE.md` § 3; `LAN_QUICK_START.md` |
+| A2 | **Several shops on every supported platform**: two shops, open one, switch to the other, remove, wipe, per app. Run it on Windows, Linux, and Android now; macOS and iOS when a Mac is here. Only a desktop screen was seen so far | Owner | ✔ Tracker § Owner's test round 2 |
+| A3 | **Rebuild `dist/` and install on clean machines** (Windows MSI/MSIX, Linux package, Android APK/AAB) — nothing in `dist/` was rebuilt this wave; the last clean-machine install is not on record | Owner | ✔ Tracker; ◇ production-state doc |
+| A4 | **WACK on a real Windows machine** (`scripts/windows/run-wack.ps1`); only the Linux pre-check passed | Owner | ◇ `APP_MATURITY.md` row 8 |
+| A5 | **Store cert** (`./scripts/product-cert.sh <app> --tier=store`) re-run for all four on the release tree, with a real Android device attached (the last pass skipped Android for some apps) | Owner + Agent | ◇ `MOKLANJO_RELEASE.md` § Cert runs |
+| A6 | **Khaynjo release gate (published app, forever data contract).** Schema went from 1 to 2 since 1.0.10 (`migrate_1_to_2`); open a **real 1.0.10 books file** with the next build, confirm the pre-migrate snapshot and that old sales remain; cut the version, Play release notes, MSIX/AUR | Owner + Agent | ✔ schema; `apps/khaynjo/docs/DATA_COMPAT.md` |
+| A7 | **First public versions for Moklanjo, Kirano, Tabiyat** (0.1.0, code 1): owner picks the version | Decide | ◇ `MOKLANJO_RELEASE.md` A7 |
+| A8 | **Export template** in Moklanjo, Kirano, Tabiyat (Khaynjo has it; "Khaynjo first, then the other three") | Decide, then Agent | ◇ `APP_MATURITY.md` owner queue |
+| A9 | **A real SIM**: pair a phone, send one SMS, watch it arrive, in each of the four apps. Sent messages stay "submitted" (the gateway does not report delivery) | Owner | Tracker § Owner's test round 1 |
+| A10 | **Cloud client in Moklanjo, Kirano, Tabiyat** with a shop id, per-shop sign-in state and entitlement, after their clouds are ported (3.3) | Decide, then Agent | Tracker decision 9 |
+| A11 | **Clippy** was not run this wave; run `cargo clippy` per app and fix what is real | Agent | ✔ not run |
+| A12 | **Apple (iOS/macOS)**: stay in the product and keep writing the code (`./scripts/package-apple-scaffold.sh`). Signed packages and the on-device check wait until a Mac is here — lack of that hardware is why the store listing is later, not a reason to leave Apple out | Ext + Agent | ✔ `DEV.md` § Publish checklist 7 |
+| A13 | Deliberately not done: encrypted backups / DB at rest, mDNS / IPv6 / other subnets, hash-chained audit, zero-downtime migration, GSTR/e-invoice, FIFO valuation | — | ◇ `PRODUCTION_STATE_FOR_OFFLINE_USAGE.md` § 4 "Deliberately not done" — a lost USB stick exposes the books; say so to the owner |
+
+### 3.2 Distribution (stores and signing)
+
+| # | Item | Who | Source / note |
+|---|---|---|---|
+| D1 | Play listing for Moklanjo, Kirano, Tabiyat (text, screenshots, privacy URL) and the Play developer account | Owner | ◇ each app's `STORE.md` / `MOKLANJO_RELEASE.md` |
+| D2 | **Upload keys**: Kirano and Tabiyat have none (`$HOME/<app>-release.jks` + `.password`; back them up outside the repo; a lost key means no more updates). Khaynjo and Moklanjo keys exist on the owner's machine | Owner | ◇ `STORE.md`; ✔ key files present |
+| D3 | Microsoft Store: Partner Center reservation, Publisher CN and `signtool` signing per app; identities `MearajBhagad.Khaynjo/Moklanjo/Kirano/Tabiyat` must not be renamed after publish | Owner | ◇ |
+| D4 | Next Khaynjo release on all its channels (Play, Microsoft Store, AUR), with the multi-shop and Local SMS changes called out in release notes | Owner + Agent | ◇ `PUBLISH_*.md`, `PLAY_RELEASE_NOTES_*.md` |
+| D5 | Tell shops never to uninstall to "update" (it wipes the books) | Agent (copy) | ◇ `PUBLISH_PLAY_STORE.md` |
+
+### 3.3 Cloud services (`services/*-cloud`)
+
+| # | Item | Who | Source / note |
+|---|---|---|---|
+| C1 | **Live billing flip**: only after local/LAN is green and the owner approves `BILLING_MODE=live`; live Paddle catalog (floor + quota/speed + obligatory support, min ₹9,000/yr ex-tax), live API key, client token, notification URL to `/v1/billing/webhooks/paddle`, live `paddle_price_id`s, SSM secrets, `BILLING_ALLOW_MOCK=0`, SES production sending for `noreply@khaynjo.com` | Owner | ◇ `CLOUD_NEXT_OWNER.md` |
+| C2 | One real card end to end on `khaynjo.com` / `api.khaynjo.com` after the flip | Owner | ◇ |
+| C3 | Compare the paid amount and currency with the checkout's price (not compared on purpose until the owner decides) | Decide | Tracker item 21, decision 13 |
+| C4 | Cloud items 23 and 24 (retrieve-only month; credit hold) | Decide | Tracker decision 13 |
+| C5 | **Port per-shop entitlements, sync hardening and the error shape to Moklanjo, Kirano, Tabiyat clouds** (they still sell Steady / Swift / Priority per account); copy, then diverge | Decide, then Agent | Tracker decision 9 |
+| C6 | Hosted bring-up of the four clouds (AWS ECS, Postgres) and the dev stack after copying the owner's dev database | Owner | Tracker § Owner's test round 3; this wave never touched AWS |
+| C7 | The cloud's **Postgres suite, unit tests and shop smoke** stay green (unit 30, Postgres 41, smoke 97/97 on 2026-12-07): rerun before any deploy | Agent | ✔ |
+| C8 | No documentation was found for cloud monitoring, backups of the hosted Postgres, alerting, or an on-call routine. Decide whether production needs them before the flip | Decide | ✔ searched `docs/` and `services/*/docs/` |
+
+### 3.4 Messaging
+
+| # | Item | Who | Source / note |
+|---|---|---|---|
+| M1 | **Local SMS with a real SIM**, and how a shop gets the SMS Gateway Android app (the app is built outside this repo; its key is `smsgateway-release.jks`) | Owner | A9 |
+| M2 | **WhatsApp through Wadhu Connect (Job 1)** — not started on the Kumkaj side. Wadhu has not written onboarding, status, template or relay; only the send request shape exists, and today's open route would send a shop's bill from Gotigin's own number | Ext, Decide | Tracker decisions 4, 5 |
+| M3 | **Cloud SMS** — not started; no provider, no price, no rule for local vs cloud; gate is "live cloud or Custom" | Decide | Tracker decision 6 |
+| M4 | SMS outbox visible in every app (Moklanjo has none) | Decide, then Words | Tracker decision 3 |
+| M5 | USB modem / Bluetooth send is still open for Local SMS | Agent after decision | ◇ `SMS_MESSAGING.md` |
+
+### 3.5 Websites
+
+Five sites, each its own Makepad crate and its own Firebase project.
+
+| Site | Project | `DOWNLOADS_LIVE` | `WHATSAPP_NUMBER` | Pending |
+|---|---|---|---|---|
+| khaynjo.com | `khaynjo-2b2a2` | true | None | Shop and account pages (items 19, 20); Phase 2+ |
+| kumkaj.com | `kumkaj-b32abc` | — | — | The Kumkaj mark (a wordmark today); legal and contact details |
+| moklanjo.com | `moklanjo-com` | false | None | Attach the custom domain in Console; downloads after its listing/installers |
+| kirano.shop | `kirano-shop` | false | None | Downloads after a listing/installer |
+| tabiyat.shop | `tabiyat-shop` | false | None | Downloads after a listing/installer |
+
+| # | Item | Who | Source / note |
+|---|---|---|---|
+| S1 | Gotigin legal, contact and **grievance** details for footers and the privacy pages | Owner | ◇ `WEBSITES.md` § 8 #2 |
+| S2 | WhatsApp Business number per product | Owner | ◇ § 8 #4 |
+| S3 | Flip `LAN_PILOT_PASSED` only after the real-hardware pilot (A1); flip `DOWNLOADS_LIVE` only after a clean-machine install passes | Owner | ◇ § 7 launch gates |
+| S4 | Roadmap Phase 2 (3D chapters, real app captures on device screens, size budgets), Phase 4 (offline presenter, Hindi / Gujarati copy with a native review), Phase 5 (tools pages, case studies, Cloud pages when Cloud exists) | Agent, Owner | ◇ `WEBSITES.md` § 7 |
+| S5 | Hindi / Gujarati native-speaker review | Owner | ◇ § 8 #8 |
+| S6 | Real shop photos / testimonials with consent — or none; never invented | Owner | ◇ § 8 #9 |
+| S7 | Windows code-signing certificate and the Play developer account | Owner | ◇ § 8 #7 |
+| S8 | **Any site deploy** (Firebase Hosting) is approved by name; follow `WEBSITES.md` § Firebase deploy policy (quota / cost) | Owner | ◇ |
+| S9 | Shop and account pages for Moklanjo, Kirano, Tabiyat once their clouds are per shop (C5) | Agent after C5 | — |
+
+### 3.6 Languages and words
+
+| # | Item | Who | Source / note |
+|---|---|---|---|
+| L1 | Native-speaker read of the 20 new Khaynjo cloud texts. Weakest first: brx, bo, dv, doi, awa, bho, as, kha, gn, ks, mni, lus, qu, trp, sat, tcy, and the Burmese "cloud" word in `my`. `DELETE CLOUD` stays literal | Owner | ✔ tracker decision 17 |
+| L2 | Site stand-ins (W2) and the Steady / Swift / Priority words in five translated site texts | Words | ✔ tracker item 20 |
+| L3 | Texts that are still unread by a native reader in the app packs | Owner | ◇ `DEV.md` § Languages |
+| L4 | Every new text for the rest of this plan (SMS outbox screen, per-shop cloud state, site messages) goes in all 110 packs, in all four apps | Words | Rule |
+
+### 3.7 Quality and security
+
+| # | Item | Who | Source / note |
+|---|---|---|---|
+| Q1 | Full suites of all four apps, the cloud and the site, re-run on the release tree: `env -u KUMKAJ_PRINT_SINK ./scripts/check-tests-never-print.sh <app> -- --no-fail-fast`; lock-guard scan; `./scripts/check-ui-translations.sh --app <app>` | Agent | ✔ last green 2026-12-07 |
+| Q2 | An independent review of the cloud + site + lock-screen boundary again after C3, C4, C5 land. Two reviews so far produced 52 numbered findings (tracker); every one is repaired except the owner's choices (decisions 13, 14) | Agent | ✔ tracker |
+| Q3 | The lock screen: a cloud sign-in never opens a shop it is not linked to; an Owner PIN is required to link (rule in `.cursor/rules/multi-server-isolated-books.mdc`) | Agent | ✔ fixed, tested |
+| Q4 | A lost USB stick exposes the books (backups are plain copies): the owner should tell shops | Owner | ◇ deliberate |
+
+---
+
+## 4. The way to production — in order
+
+| Gate | What must be true | Who does it |
+|---|---|---|
+| **G0 — wave closed** (now) | The wave is on `main`; suites green; this document and the tracker are current | Done |
+| **G1 — owner test round** | A9 (real SIM), A2 (several shops on every supported platform we can run), A3 (rebuild `dist/`, clean install), tracker test round 3 (dev stack after a database copy) | Owner |
+| **G2 — decisions** | Section 2.2 answered (at least 1–9, 13, 14, 18); words settled for W2, W6, W7 | Owner |
+| **G3 — Khaynjo ready** | A6 (real 1.0.10 upgrade), A4 (WACK), A5 (cert), W2 closed, C3/C4 decided; then D4 (release on all Khaynjo channels) | Agent + Owner |
+| **G4 — Khaynjo cloud live** | C1, C2, C6, C8, S8; billing flip approved by name | Owner |
+| **G5 — siblings ready** | A7, A8, A10, C5 done; A4, A5, A1 per app; D1–D3 (keys, listings, signing) | Agent + Owner |
+| **G6 — sites ready** | S1–S3, S5, S9; site deploys approved by name; downloads and WhatsApp switches flipped | Owner + Agent |
+| **G7 — messaging complete** | M2 and M3 decided and built (WhatsApp through Connect; Cloud SMS) — each depends on decisions 4–6 and on Wadhu | Decide, Ext, Agent |
+
+## 5. "Production ready" means, per product
+
+A product is production ready when every line is true for it:
+
+1. Full suites, lock-guard scan, translation check and store cert pass on the release tree (A5, Q1).
+2. The real-hardware LAN pilot passed and the clean-machine install passed on every supported platform we can run (Windows, Linux, Android now; macOS and iOS when a Mac is here) (A1, A3, A12).
+3. Several shops, Local SMS and the lock-screen sign-in were seen working on a real device with data (A2, A9).
+4. A published app's books open under the new build, forward only (A6 for Khaynjo; the others have no published books yet).
+5. Its store listing, upload key and signing are in place (D1–D3), and its website's download link is live (S3).
+6. Its cloud service is per shop and its live billing is on, if it sells cloud (C1, C5).
+7. Every UI text it shows is in all 110 packs and has had a native read for the weakest languages (L1, L2).
+8. The owner's decisions in section 2.2 that touch it are answered.
+
+## 6. Sources
+
+- [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md) — the wave tracker, the numbered findings, test verdicts, the resume prompt
+- [`APP_MATURITY.md`](APP_MATURITY.md) — the four apps' maturity rows
+- [`PRODUCTION_STATE_FOR_OFFLINE_USAGE.md`](PRODUCTION_STATE_FOR_OFFLINE_USAGE.md) — the LAN pilot checklist and what was deliberately not done (dated 2026-10-31)
+- [`CLOUD_NEXT_OWNER.md`](CLOUD_NEXT_OWNER.md), [`CLOUD_PLANS.md`](CLOUD_PLANS.md) — the live flip and the commercial model
+- [`WEBSITES.md`](WEBSITES.md) — site roadmap, owner inputs, deploy policy
+- [`SMS_MESSAGING.md`](SMS_MESSAGING.md) — Local SMS, Cloud SMS
+- [`DEV.md`](DEV.md) § Publish checklist; `apps/<app>/docs/STORE.md`, `PUBLISH_*.md`, `MOKLANJO_RELEASE.md`
+- `apps/khaynjo/docs/DATA_COMPAT.md` — the forever contract on published books

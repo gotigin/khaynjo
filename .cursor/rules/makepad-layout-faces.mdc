@@ -1,0 +1,87 @@
+---
+description: Makepad 2 selection, CTA wrap/center, and wrap+Fill hang — cause, approach, do/don't
+globs: apps/**/*.{rs,md}
+alwaysApply: false
+---
+
+# Makepad 2 faces (selection + truncation + wrap/Fill hang)
+
+Canonical docs: `docs/DEV.md` § **Makepad 2 UI faces (agent guide)** · `docs/DESIGN.md` § Makepad 2 faces · § **Always responsive** · § **Text selection & copy**.
+
+**Help text:** explanations go in the heading's `InfoHelp` tip (ℹ beside the label), never an inline paragraph under a heading or a line restating what a control already shows (DESIGN "Explanations live in ℹ" — its list names the forms that came back on 2026-11-14: status restating a selection, a copy of the tip, instruction bars after a state change, empty-state instructions, advice on the till, bracketed explanations in headings / reports). Status lines carry state / results only, short. Checks: `layout_labels_carry_no_explanations` (layout) and `scripts/ui-text-inventory.sh` (what code paints).
+
+**Responsive:** size grids from the widget turtle/walk width, not a shell estimate that ignores padding. **Graceful growth is mandatory** (DESIGN § Always responsive): phone-safe stacking must unlock to one `Right` row on wide content columns — never leave Fit chip toolbars (Pause / − / Speed / +) forever Down with empty desk space beside them. Verify 320–390 **and** 1280 / 1920. **Text:** one selection model in **apps and Makepad sites** (DESIGN § Text selection & copy, DEV § Text selection): display copy is a selectable block (`WrapLabel` / `Markdown` / `ReportText`, never a plain `Label`); each block keeps its own press; one `View { selection_root: true }` per window / page / open sheet carries a drag across blocks (wheel + edge auto-scroll), Ctrl/Cmd+A, Copy of what is highlighted and the Copy / Select all menu. `selectable: false` only for tap-target text, button faces and chrome marks — with a comment. Never take a block's press away (`selection_gestures: false` made blocks dead), no per-widget exceptions; vendor change = regenerate `text_selection.rs.patch`, never hand-edit hunks.
+
+The same app's UI ships to Linux / Windows / Android — change that app's faces in its own copy, not per OS and not in another app. Faces are duplicated per app (no Kumkaj core); fix each app's copy separately if it needs the same fix.
+
+## Cause (regressions we already paid for)
+
+Makepad 2 `Button` has **no selected bit** — only `hover` / `down` / `focus` / `disabled` animators.
+
+| Failure | Cause |
+|---|---|
+| Several bottom tabs look active | Idle `TabBtn` used the **same navy fill** on hover/focus as `TabBtnActive`; focus also stuck after click |
+| Sell lit while Buy/More shows | Selection inferred from focus/hover instead of `Screen` via `paint_nav_tabs` |
+| Label clipped on the right | Full-width CTA with `max_lines: 1` + `Ellipsis`, or multi-word text in `ChipBtn` (Fit max 160) |
+| Button shows `record_purchase` | Missing English `locale::en` entry; `t()` returned the key |
+| **UI freezes on Settings CTAs (wrap)** | `flow: Right{wrap: true}` + **Fill** child → turtle error spam / draw thrash. High CPU. See DEV.md bug **7**. |
+| **Settings “Not Responding” on Bill/place tap** | **Not wrap.** Same-thread `app_state` deadlock: `set_status(cx, app_state().lock()…)`. Low CPU + `futex_do_wait`. See DEV.md bug **7a** / `app-state-lock.mdc`. |
+| **Large row / check only a thin strip works** | Fit accordion alone, or check-box-only hits. Prefer Fill face, or Fit caption+ℹ+Fill `_ext` as **`AccordionHdrHitBtn`** (invisible face — one header, not painted segments); whole label row for checks. Exceptions OK (sidebar pill, ↑↓). DEV.md bug **7c**. |
+
+## Approach (required)
+
+### Selection
+
+1. Overlay **idle + active** faces (not one Button whose hover means selected).
+2. Idle face must **not** reuse the active fill on hover/down/focus (nav idle = transparent).
+3. Paint from app state: `paint_nav_tabs` / `paint_choice_pair` (+ `clear_button_animators` every time).
+4. Bottom nav: exactly one peer from `nav_tab_for(screen)`; More children → **More**.
+5. Nav tabs: `grab_key_focus: false`, `reset_hover_on_click: true`.
+
+### Labels (keep design — do not strip wrap/center)
+
+| Labels | Face |
+|---|---|
+| Short strip chip | `ChipBtn` / `ChipBtnActive` (ellipsis OK) |
+| Ultra-short side-by-side | `ActionRow` + `Row*` |
+| Multi-word / translated | `ActionStack` + `Stack*`, or `NavBtn` / `PayBtn` / `MoreRow` (**centered**, **wrap**, **no** ellipsis) |
+| Side-by-side fields only | `FormFieldRow` (equal `Fill` inputs — **no** CTAs) |
+
+Full-width CTAs: `width: Fill`, `height: Fit`, `flow: Right{wrap: true}`, `align: Align{x: 0.5 y: 0.5}`, label walk **`width: Fit`**, always `padding` **and** `label_walk.margin`.
+
+**Hang fix (required):** patch `patches/makepad/button_label_center.rs.patch` — when the face wraps, `draw_face` must **not** force a Fill label. Never “fix” a hang by removing wrap or setting `align.x: 0` (that reintroduces cropped/left-aligned CTAs).
+
+**Parent Views:** never `flow: Right{wrap: true}` with `width: Fill` children. Use `ActionStack` / `flow: Down`, or Fit chips in a wrap strip.
+
+Always `padding` **and** `label_walk.margin`. Never invent `LangSourceBtn`-style one-offs.
+
+### Form rows (Makepad has no flex-shrink)
+
+A **Fit** CTA beside **Fill** `FieldInput`s in one `Right` row is given a tiny width → wrap stacks letters vertically (`A d d r a t e`) and overlaps the field. That is not a theme bug.
+
+```text
+❌ FormFieldRow / Right row: FieldInput + FieldInput + NavBtn{width: Fit}
+❌ “Just this screen” one-off Fit primary beside fills
+❌ Strip wrap / left-align CTAs to dodge a hang
+❌ View{ flow: Right{wrap: true}; NavBtn/Stack*/SegBtn{width: Fill} }
+
+✅ FormFieldRow{ FieldInput; FieldInput }
+✅ ActionStack{ StackSecondaryBtn; StackPrimaryBtn } under the fields
+✅ Centered wrap CTAs + Fit label (button_label_center patch)
+✅ ActionStack / flow Down for full-width button stacks
+```
+
+```text
+❌ Idle TabBtn color_hover = #072058 (same as TabBtnActive)
+❌ Focus/hover as the selected look
+❌ Ellipsis on NavBtn/MoreRow; ChipBtn for “Tax invoice” / language source
+❌ Fix one call site only — edit that app's face definition
+❌ AccordionHdrBtn{width: Fit} alone in a Fill card (dead zone)
+❌ Parking ℹ at the far end of an accordion just to make the button Fill
+
+✅ Overlay + paint_nav_tabs / paint_choice_pair + animator clear
+✅ Wrap + center on full-width CTAs; ChipBtn only for short chips
+✅ Fields in FormFieldRow; multi-word CTAs in ActionStack below
+✅ Most toggles: generous hit (Fill / label row); tip rows: Fit caption + ℹ + Fill `_ext` as AccordionHdrHitBtn (no hover slab)
+✅ Exceptions when full-row hit would break drag / ↑↓ / other UX — comment why
+```

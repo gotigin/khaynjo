@@ -1,0 +1,54 @@
+# Busy actions — Progress + Cancel (every app)
+
+Canonical: `docs/DEV.md` bug **7b**; face table: `docs/DESIGN.md` § Makepad 2 faces.
+
+## Rule
+
+Any CTA that starts work that can freeze the UI or take noticeable time
+(pair, find server, open books / role switch, find printers, firewall,
+template import, create backup, LAN snapshot apply, Order cart −/+, …) must:
+
+1. Run the heavy work **off the UI thread** (worker + `SignalToUI`).
+2. **Replace** the start button, for the whole busy life, with **two**
+   controls:
+   - **Progress / state** — what is happening now (`Looking…`,
+     `Pairing…`, `Opening…`, `Importing… n/m`). Prefer `WrapLabel` or a
+     Fit progress face — never Fill+wrap Stack\* busy chrome (bug **7**).
+   - **Cancel** — `QuietFitBtn` (or quiet secondary) that aborts /
+     abandons the job and restores the idle CTA.
+
+Busy life includes time **after** the worker returns while the UI still
+finishes (drop previous SQLite off-thread, `reload_all`, `sync_chrome`).
+Gate heavy paint with the same `*_busy` flag (see DeviceSetup
+`role_open_busy`).
+
+## Do not
+
+- Leave the original CTA visible while the main thread blocks.
+- Run HTTP, SQLite replace, `VACUUM INTO`, printer discovery, or
+  firewall prompts on the UI thread.
+- Invent a third busy style when DeviceSetup / Client pair / Find
+  printers already show Progress + Cancel.
+- Call full `reload_all` + `load_table_cart` after light till writes
+  (`BumpPending`, `HoldLine`, `SetLinePricing`, `SetLineStation`) —
+  that froze −/+ for seconds. Use `running_action_skips_full_reload`,
+  mirror the cart locally, `refresh_live_lists`, publish books off-thread.
+- Patch Progress + Cancel or skip-reload in **one** screen/app only —
+  apply the same contract in every restaurant app that owns a cart
+  (Khaynjo, Kirano, Tabiyat) and every CTA that can stall.
+
+## Apps
+
+Duplicate the pattern per app (`apps/moklanjo`, `apps/khaynjo`,
+`apps/kirano`, `apps/tabiyat`, future) — no shared Kumkaj core. Same UX
+contract in every product. Cart −/+ uses row `stepper_busy`
+(Removing…/Updating… + Cancel) deferred so Progress can paint.
+
+## Progress text and the stall meter (2026-11-10)
+
+- Worker progress goes on the status line with `show_work_status` (no
+  snack); `clear_stale_work_status` takes it down when the job ends without
+  a result line. Never `set_status(books_work_status…)` — "Preparing desk…"
+  stayed on DeviceSetup / Lock after the desk opened.
+- Find what still blocks: every app logs `Kumkaj stall:` for any event
+  ≥ 250 ms with a `stall_span` breakdown (`.cursor/rules/press-touch.mdc`).

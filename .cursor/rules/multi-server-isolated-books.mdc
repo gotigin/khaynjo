@@ -1,0 +1,67 @@
+---
+description: Several local Servers on one install — each shop its own isolated books, one open at a time; never "one server per install" again
+globs: apps/**/{local_servers,uninstall_wipe,ui_script,app_state}*, apps/**/app/impl_*.rs, docs/**/*.md, apps/**/docs/**/*.md
+alwaysApply: false
+---
+
+# Several shops on one install, each its own books (do not regress)
+
+Owner decision **2026-12-05**. It **reverses** the 2026-11-04 rule "offline LAN = one local Server per install; multi-server is cloud-only later". Do not re-enforce that rule in code, comments, tests or docs.
+
+Canonical: vision §5 · `docs/DESIGN.md` § DeviceSetup — Server Mode · `docs/DEV.md` § Branches.
+
+Same contract in Khaynjo, Moklanjo, Kirano and Tabiyat (restaurant / courier desk / shop / pharmacy), duplicated per app in the working tree. Function names below are `apps/khaynjo/src`; the siblings mirror them. Port forward from the hardened copy; never copy the old single-server refusal back.
+
+## Do
+
+- **Registry:** `servers.json` (the list + `active_id` = the one opened last) and `servers/{id}/<app>.sqlite3` — one books file per shop. Fully offline; not a cloud feature.
+- **Server Mode, 0 / 1 / several:** no server → create the first (then Lock / set Owner PIN). Exactly one → open it straight away, no list. Several → the server list: **Open** / **Remove** per row, a name field, **Create new server**.
+- Once a server exists, DeviceSetup also shows a quiet **Create new server** that opens the same list. First-run **Restore backup** only while no server exists.
+- **One open at a time.** Opening another shop stops the LAN and closes the previous books first; only the open shop answers Clients. To switch: back to DeviceSetup → Server → pick the other shop.
+- On a books switch, drop what lived only in memory for the previous shop (`reset_for_other_books`: who was signed in, the cart, the picked table / customer / bill).
+- **Remove** from the list: **that** shop's Owner PIN (`assert_owner_may_delete`, vision §17). A shop whose first-run Owner PIN was never set needs none.
+- When the **open** shop is removed, or its setup wiped, nothing of it stays in memory or on screen (`forget_open_shop`): the header shows the app's own name and **no id** until another shop is opened — never the gone shop's name over the next shop's id. Point the backup / cloud / SMS workers away before the files are deleted.
+- The server list layer (`paint_server_pick_layer`) hides the banner, the brand block and the language card only — never the card that holds the list. Check it on screen in each app: Kirano's list was a blank page because the hidden id sat on the outer card (2026-12-06).
+- A refused Open / Remove / wipe (missing or wrong PIN, not the Owner) is shown as an **error** whatever its wording (`show_refusal`), and a success clears an earlier refusal — the snack kind is otherwise guessed from English words.
+- A row's id tag is the id that shop's own header shows. Khaynjo's header shows the shop's LAN id, so its registry keeps that id per row (`shop_id`).
+- **Printers per shop:** `servers/{id}/printers.json` (a Client: `client/printers.json`), loaded when the books open (`use_books_printers`) and saved through `AppState::printers_base()` — never `data_base`. The install folder's file is only what is in force while no books are open. Moklanjo was the last to move (2026-12-06): there a new desk starts with none and only a desk from before the move takes the old shared file.
+- **The SMS phone is per shop too:** `sms_gateway.json` beside that shop's books (all four apps since 2026-12-06). The drain follows the open books (`sms_gateway::watch` from `retarget_auto_backups` / `start_auto_backups`; Khaynjo `retarget_background_workers_for_books`) and is pointed away before a shop's files are deleted — never a removed shop's outbox, never another shop's phone.
+- The SMS worker opens the books only for two short looks a pass, under a gate that `sms_gateway::watch` also takes: once `watch` has returned, the shop it was aimed at is not opened again (its files can be deleted, and nothing can bring its folder back). `poke` never re-aims the worker; a pairing answer for a shop that is no longer open is dropped and never written.
+- **Client Mode points every books-following worker away** (`retarget_background_workers_for_books(None)` in Khaynjo, `retarget_auto_backups(None)` in the others) and drops what was in memory for the shop (`reset_for_other_books`) — a Server shop that was open is not backed up, synced or drained while the device is an extra till.
+- **A cloud sign-in on the lock screen proves who the person is, not that the shop is theirs** (`cloud_auth::lock_sign_in`, 2026-12-06). Only the account a shop is already linked to opens it. Any other sign-in is held in memory until the Owner's PIN — which links the shop to it — and is dropped by any unlock but the Owner's own PIN (a staff PIN, a login, an emergency PIN or login, the shop's own account), a lock, a shop switch or ten minutes. An answer that arrives after anyone was let in, the till locked, another shop was opened, a newer sign-in started or Cancel was tapped is dropped unseen. A Client links nothing. The typed password is emptied when a sign-in ends and at every unlock and lock; the lock screen's cloud fields are one set for the install and are emptied when another shop is opened.
+- **Owner wipe** (Settings → Backup → Delete local data: business records / shop setup / screen preferences + Owner PIN — the same three categories as Windows uninstall): the **open shop only**, `uninstall_wipe::run_for_books`. Shop setup removes that shop's registry row + `servers/{id}/` and returns to DeviceSetup, where the other shops are still listed.
+- Install-level files that carry no shop id (the data dir's own `backups/`, app language, window size, last Server/Client hint, diagnostics): the in-app wipe clears them only when that shop is the only one on the install.
+- **Windows uninstall** (`--uninstall-wipe`, `delete-books-data.ps1`) stays install-wide, `uninstall_wipe::run` — the app itself is going away.
+- **Backup / Restore per shop:** **Back up now** and automatic backups go beside that shop's books (`servers/{id}/backups/`); Restore replaces the books that are open.
+- **Emergency unlock PIN (duress)** is unchanged and must keep working: offline (not a cloud-account feature), off by default, checked first at unlock. `try_duress_unlock` → `wipe_trading_data_keep_structure` — wipe sales/ledgers/history of the shop being unlocked only; **keep** menu, prices, tables, staff, settings, schema; open as Owner looking normal. Do not remove Team UI, unlock check order, or that wipe helper when changing Backup wipe.
+- A new shop may start from a copy (export template → import); after that the copies diverge.
+- A separate device or OS user per outlet stays a valid setup — and is what two outlets trading at the same hour need.
+
+## Do not
+
+- Put two outlets in one books file, or add in-book branch switching (vision §5 — unchanged).
+- Share, merge or inherit anything between servers: menu / catalogue, prices, tables, staff, rights, Owner PIN, printers, invoice series, day close, backups.
+- Keep two Servers open at once on one install.
+- Let a wipe, restore or backup reach a shop that is not open — a PIN proves ownership of one shop.
+- Pick the target of a wipe or restore from the registry's `active_id`; use the open store's own path (`db_path`, `server_id_for_db`).
+- Make several shops on one install depend on a cloud account, plan or sign-in.
+- Describe per-shop cloud as built. **Planned** (later phases of the same wave): one cloud account may own many shops; entitlement, sync and messaging attach to each shop's `books_id`, not to one subscription row per account.
+- Extract the registry, DeviceSetup shell or wipe into a shared crate (`generic-concrete.mdc`).
+
+```text
+❌ create_local_server refusing a second server ("offline LAN allows only one")
+❌ show_pick = false / never setting picking_server — no server list on DeviceSetup
+❌ An in-app wipe or restore that reaches a shop that is not open (uninstall_wipe::run from Settings; "whichever server the registry calls active")
+❌ Two outlets in one books file / in-book branch switch
+❌ Two Servers open at once on one install
+❌ A shared crate for the registry / DeviceSetup / wipe
+❌ "Multi-server is cloud-only" or "one Server install per outlet" as the rule, anywhere
+❌ `st.session = Some(owner)` after a cloud sign-in without `LockSignIn::OpenAsOwner` (any account opened any locked shop)
+❌ Saving a cloud session / SMS pairing for a shop from an answer that arrived after another shop was opened
+
+✅ begin_server_mode: none → create the first · one → open it · several → open_server_list
+✅ run_for_books for the Owner wipe · run for Windows uninstall
+✅ Remove behind that shop's Owner PIN (assert_owner_may_delete → delete_local_server)
+✅ Duress PIN unchanged (try_duress_unlock → wipe_trading_data_keep_structure)
+✅ Duplicate the same contract in Khaynjo, Moklanjo, Kirano and Tabiyat (no shared core)
+```

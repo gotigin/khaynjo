@@ -1,0 +1,77 @@
+[package]
+name = "kumkaj-khaynjo"
+version = "1.0.10"
+edition = "2024"
+description = "Khaynjo — local-first restaurant operating system (tables, KOT, billing, books)"
+license = "MIT OR Apache-2.0"
+
+# Packager metadata is the production id. Dev installs use this crate's
+# env/development.env (com.khaynjo.debug) via scripts — see docs/DEV.md.
+[package.metadata.packager]
+identifier = "com.khaynjo"
+product_name = "Khaynjo"
+
+[package.metadata.makepad.android]
+# Play integer: start at 1; bump +1 per Play upload (manual; never YYYYMMDDHH auto).
+# See docs/DEV.md / .cursor/rules/play-version-code.mdc.
+version_code = 8
+version_name = "1.0.10"
+min_sdk_version = 26
+
+[dependencies]
+makepad-widgets = { path = "../../vendor/makepad/widgets" }
+rusqlite = { version = "0.37", features = ["bundled", "backup"] }
+dirs = "6"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+ureq = { version = "2", features = ["json", "gzip"] }
+# WhatsApp Cloud API token at rest on the Server (AES-256-GCM).
+aes-gcm = "0.10"
+# LAN realtime duplex on the same TCP port as HTTP (`/ws`). No TLS — shop
+# Wi‑Fi trust model (docs/DEV.md § LAN). Handshake-only feature set.
+tungstenite = { version = "0.24", default-features = false, features = ["handshake"] }
+# The LAN server gzips a big sync for devices that ask (already in the
+# tree via png; ureq's gzip feature reads it on the device).
+flate2 = "1"
+sys-locale = "0.3"
+# Exact decimal maths (no native f32/f64) for money, weight, slabs, tax %.
+rust_decimal = { version = "1.37", default-features = false, features = ["std", "serde", "serde-str", "maths"] }
+# Decode JPG/PNG/WebP; always re-encode attachments as lossless WebP.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+# Customer-facing UPI QR on the order desk (amount baked into the URI).
+qrcode = { version = "0.14", default-features = false, features = ["image"] }
+# Shop SIM on Wi-Fi: Wadhu SMS Gateway (discover + Allow code + /v1/messages).
+# Plain Rust — no Makepad patch. Queue stays local when the phone is unpaired.
+wadhu-sms-client = { path = "../../../../Wadhu/wadhu-workspace/crates/wadhu-sms-client" }
+
+# Tickets in Gujarati, Hindi, Arabic… go to network receipt printers as a
+# picture (receipt_raster.rs): Makepad's own shaper, bidi and rasterizer.
+rustybuzz = { version = "0.18.0", path = "../../vendor/makepad/libs/rustybuzz" }
+unicode-bidi = { version = "0.3", path = "../../vendor/makepad/libs/unicode/unicode-bidi" }
+ab_glyph_rasterizer = { version = "0.1.8", path = "../../vendor/makepad/libs/ab_glyph_rasterizer" }
+
+# build.rs deflates translations/<code>.tsv into the binary (bake_translations).
+[build-dependencies]
+flate2 = "1"
+
+# Free disk space for the owner's backup warning (statvfs).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# Desktop-only: neither crate builds for Android. There the clipboard goes
+# through `Cx::copy_to_clipboard` and files through Makepad's own picker.
+[target.'cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))'.dependencies]
+rfd = "0.15"
+arboard = "3"
+
+# The Windows API, called directly (print_win.rs): the standard way to
+# print an OS document, to send a raw job, to list the printers, to read
+# what a printer's driver is set to, and to find and write to USB and
+# Bluetooth printers — no helper process.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Devices_Communication", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Printing", "Win32_Security", "Win32_Storage_FileSystem", "Win32_Storage_Xps", "Win32_System_IO", "Win32_System_Registry"] }

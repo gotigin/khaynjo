@@ -1,0 +1,19 @@
+---
+description: Windows install/uninstall and Store packaging order for Kumkaj apps (Moklanjo, Khaynjo)
+alwaysApply: true
+---
+
+# Windows packaging (install / Store)
+
+**Goal:** Microsoft Store distribution for the Windows app (real goal, not optional).
+
+**Order of work:**
+
+1. **MSI (sideload / USB):** Per-user **MSI** per app (`apps/<app>/scripts/msi.sh` → `dist/<Label>-*.msi`; all call shared `scripts/build-msi.sh`) — single file, Start Menu + Desktop shortcuts, best-effort taskbar pin, Finish-page **Launch** checkbox (never start before Finish), Settings → Apps uninstall, no admin, MajorUpgrade replaces old versions, books data kept. Uninstall wipe = **one** checkbox dialog (records / shop setup / screen prefs) in `msi-uninstall-data.js` via mshta — same InstallExecuteSequence Before=RemoveFiles path as the old three `shell.Popup` prompts. Never change an app's upgrade codes. Package folder (`<bin>.exe` + `<crate>/resources/` underscores + the app's own `Setup.bat`) is the fallback (same shortcuts + launch). Do not tell people to open `.ps1` in Explorer (Notepad).
+2. **MSIX (Microsoft Store):** `apps/<app>/scripts/msix.sh` → `dist/<Label>-<ver>.msix` via shared `scripts/build-msix.sh` + bash `scripts/msix/pack_msix.sh` + Microsoft **`makemsix`** on Linux (`ensure-makemsix.sh`; valid BlockMap — do not use the retired Python zip packer). Rebuilds the Windows folder package first. Identity Names are Partner Center `Package/Identity/Name` values (`MearajBhagad.Khaynjo`, `MearajBhagad.Moklanjo`, `MearajBhagad.Kirano`, `MearajBhagad.Tabiyat`) — never rename after Store publish. Publisher defaults to that account’s CN / `Mearaj Bhagad` in `scripts/build-msix.sh`; override with `KUMKAJ_MSIX_PUBLISHER` / `KUMKAJ_MSIX_PUBLISHER_DISPLAY` if needed. Store upload may be unsigned (Store re-signs); optional sideload `.pfx` via `KUMKAJ_MSIX_PFX` + `signtool`. Manifest uses `packagedClassicApp` / `mediumIL` so books stay in real `%APPDATA%\com.<app>\` like MSI.
+
+**Fonts / icons (do not regress):** Desktop packages ship **only** `<crate>/resources/` (no `makepad_widgets/resources/` tree). `WorldFonts` must load FA / CJK / emoji from `self:resources/fonts/…`. **`fa-solid-900.ttf` is required** — without it Floor/header glyph buttons show empty boxes on Windows while WebP sidebar icons still look fine. Staging via `makepad_copy_desktop_resources`; fetch with `./scripts/fetch-ui-fonts.sh apps/<app>`. Details: `docs/DEV.md` § WorldFonts / packaged icon fonts.
+
+Do not treat “website zip only / portable forever” as the long-term Windows product shape.
+
+Canonical notes: `docs/DEV.md` § Desktop install / uninstall and Windows.

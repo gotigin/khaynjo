@@ -1,0 +1,51 @@
+# Khaynjo workspace — one concrete product.
+# Owns its app, site, and cloud. No shared product crate with siblings.
+# Vendored Makepad is fetched by scripts/setup-makepad.sh (not committed).
+[workspace]
+members = [
+    "apps/khaynjo",
+    "sites/khaynjo",
+    "tools/khaynjo-dev",
+    "tools/khaynjo-android-dev",
+    "tools/khaynjo-windows-dev",
+    "tools/serve-dir",
+    "tools/font-tools",
+]
+default-members = [
+    "apps/khaynjo",
+]
+exclude = [
+    "vendor/makepad",
+    "services/khaynjo-cloud",
+]
+resolver = "2"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.image]
+opt-level = 3
+[profile.dev.package.image-webp]
+opt-level = 3
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+[profile.dev.package.zune-core]
+opt-level = 3
+[profile.dev.package.png]
+opt-level = 3
+[profile.dev.package.fdeflate]
+opt-level = 3
+[profile.dev.package.makepad-webp]
+opt-level = 3
+[profile.dev.package.makepad-zune-jpeg]
+opt-level = 3
+[profile.dev.package.makepad-zune-png]
+opt-level = 3
+[profile.dev.package.makepad-zune-inflate]
+opt-level = 3
+
+[profile.android-dev]
+inherits = "release"
+debug = "line-tables-only"
+lto = false
+codegen-units = 16
