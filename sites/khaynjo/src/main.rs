@@ -35,6 +35,9 @@ mod locale;
 mod site_i18n;
 use site_i18n::{FitSizes, ScriptGroup, SiteLang};
 
+mod auth_face;
+use auth_face::AuthFace;
+
 app_main!(App);
 
 include!("ui.rs");
@@ -580,9 +583,14 @@ pub struct App {
     /// previews only (`SITE_SHELF_QUERY`); always None on the web.
     #[rust]
     pending_shelf_query: Option<String>,
-    /// Topbar Login chip label from Firebase session (`khaynjo.auth.chip` in localStorage).
+    /// Who is signed in (`#auth=`, firebase-init.js) and their profile photo
+    /// (`#ap=`, auth-nav.js): the top bar's account control shows one face of
+    /// it — Login, the initials or the photo (`auth_face`).
     #[rust]
-    auth_chip_label: Option<String>,
+    auth: AuthFace,
+    /// The fetch of the profile photo's PNG that is under way.
+    #[rust]
+    auth_photo_request: Option<LiveId>,
     /// Frames left to re-read the auth chip while firebase-init settles.
     #[rust]
     auth_chip_poll: u8,
@@ -860,13 +868,9 @@ impl App {
         if let Some(key) = self.cta_note_key.clone() {
             self.show_cta_note(cx, &key);
         }
-        // Login while signed out; initials while signed in (click → #authmenu).
-        let label = self
-            .auth_chip_label
-            .clone()
-            .unwrap_or_else(|| self.tr("login"));
-        self.ui.button(cx, ids!(go_login)).set_visible(cx, true);
-        self.ui.button(cx, ids!(go_login)).set_text(cx, &label);
+        // "Login" is a word of the language; the walk above put the button's
+        // own text back, so the account control's face is painted again.
+        self.paint_auth_face(cx);
         self.paint_lang_chip(cx);
         self.fit_top_bar(cx);
         self.fit_frames = FIT_FRAMES;
@@ -1195,7 +1199,12 @@ impl App {
                 None => 0.0,
             }
         };
-        let login_w = button_w(cx, &ui, ids!(go_login), 20.0);
+        // The account control is as wide as the face it shows.
+        let login_w = if self.auth.face().photo_place() {
+            AUTH_PHOTO_PLACE_W
+        } else {
+            button_w(cx, &ui, ids!(go_login), 20.0)
+        };
         let lang_w = button_w(cx, &ui, ids!(go_lang), 20.0);
         let cta_w = button_w(cx, &ui, ids!(bar_cta), 32.0);
         let mut links_w = 0.0;
@@ -1240,8 +1249,33 @@ impl App {
         self.ui.widget(cx, ids!(nav_links)).set_visible(cx, show[0]);
         self.ui.widget(cx, ids!(brand_name)).set_visible(cx, show[1]);
         self.ui.widget(cx, ids!(bar_cta)).set_visible(cx, show[2]);
-        self.ui.widget(cx, ids!(go_login)).set_visible(cx, show[3]);
+        self.paint_auth_face(cx); // show[3]: whether the account control has room
         self.ui.redraw(cx);
+    }
+
+    /// The top bar's account control shows exactly one face (`auth_face`):
+    /// the `go_login` chip with "Login" or the visitor's initials, or — in
+    /// its stead, in the same place in the bar — the profile photo
+    /// (`go_face`). Never both, and the photo is never laid over the chip:
+    /// the one not shown is hidden. Neither is shown where the bar has no
+    /// room for the control (`fit_top_bar`).
+    fn paint_auth_face(&mut self, cx: &mut Cx) {
+        let face = self.auth.face();
+        let room = self.bar_fit.is_none_or(|show| show[3]);
+        let login = self.tr("login");
+        let text = face.text(&login);
+        if let Some(text) = text {
+            self.ui.button(cx, ids!(go_login)).set_text(cx, text);
+        }
+        self.ui
+            .button(cx, ids!(go_login))
+            .set_visible(cx, room && text.is_some());
+        self.ui
+            .view(cx, ids!(go_face))
+            .set_visible(cx, room && face.photo_place());
+        self.ui
+            .widget(cx, ids!(go_face_photo))
+            .set_visible(cx, face.photo());
     }
 
     /// Shrink translated copy that is wider than its place in the language in
@@ -1524,20 +1558,73 @@ impl App {
         self.ui.redraw(cx);
     }
 
-    /// Login → initials when firebase-init writes `#auth=XX` (click → menu).
+    /// Follow what the page scripts say in the hash — who is signed in
+    /// (`auth=XX`, firebase-init.js) and their profile photo (`ap=`,
+    /// auth-nav.js; see `auth_face`) — and repaint the account control when
+    /// its face changes. A click on either face opens the Account / Sign out
+    /// menu (`#authmenu`).
     fn sync_auth_chip(&mut self, cx: &mut Cx) {
-        let next = read_auth_chip_label(cx);
-        if next != self.auth_chip_label {
-            self.auth_chip_label = next.clone();
-            let text = next.clone().unwrap_or_else(|| self.tr("login"));
-            self.ui.button(cx, ids!(go_login)).set_visible(cx, true);
-            self.ui.button(cx, ids!(go_login)).set_text(cx, &text);
+        let initials = read_auth_chip_label(cx);
+        let photo = match cx.os_type() {
+            OsType::Web(page) => auth_face::photo_signal(&page.hash),
+            _ => auth_face::PhotoSignal::Unchanged,
+        };
+        let before = self.auth.face();
+        match self.auth.take(initials, photo) {
+            auth_face::Next::Fetch(png_url) => {
+                let id = LiveId::unique();
+                cx.http_request(id, HttpRequest::new(png_url, HttpMethod::GET));
+                self.auth_photo_request = Some(id);
+            }
+            auth_face::Next::Forget => {
+                self.auth_photo_request = None;
+                self.ui.image(cx, ids!(go_face_photo)).set_texture(cx, None);
+            }
+            auth_face::Next::Nothing => {}
+        }
+        forget_photo_segment(cx);
+        if self.auth.face() != before {
+            self.paint_auth_face(cx);
             self.fit_top_bar(cx);
             self.ui.redraw(cx);
         }
         if self.auth_chip_poll > 0 {
             self.auth_chip_poll = self.auth_chip_poll.saturating_sub(1);
             let _ = cx.new_next_frame();
+        }
+    }
+
+    /// The profile photo's PNG is here (or could not be fetched): it goes
+    /// into the account control's photo place, or the control falls back to
+    /// the initials.
+    fn handle_auth_photo_response(&mut self, cx: &mut Cx, responses: &NetworkResponsesEvent) {
+        let Some(wanted) = self.auth_photo_request else {
+            return;
+        };
+        for response in responses {
+            let (request_id, body) = match response {
+                NetworkResponse::HttpResponse { request_id, response } => (
+                    *request_id,
+                    (200..300)
+                        .contains(&response.status_code)
+                        .then(|| response.body.clone())
+                        .flatten(),
+                ),
+                NetworkResponse::HttpError { request_id, .. } => (*request_id, None),
+                _ => continue,
+            };
+            if request_id != wanted {
+                continue;
+            }
+            self.auth_photo_request = None;
+            let photo = self.ui.image(cx, ids!(go_face_photo));
+            let drawn = body.is_some_and(|png| photo.load_png_from_data(cx, &png).is_ok())
+                && photo.has_texture();
+            self.auth.photo_fetched(drawn);
+            self.paint_auth_face(cx);
+            self.fit_top_bar(cx);
+            self.ui.redraw(cx);
+            return;
         }
     }
 
@@ -2438,6 +2525,23 @@ fn read_auth_chip_label(cx: &Cx) -> Option<String> {
     auth_label_from_hash(&page.hash)
 }
 
+/// `go_face` in ui.rs: the place of the profile photo in the top bar (as
+/// wide as the GitHub mark's).
+const AUTH_PHOTO_PLACE_W: f64 = 44.0;
+
+/// Take the `ap=` segment (the profile photo's PNG, `auth_face`) out of the
+/// address once it is read: it is not kept, shared or reloaded.
+fn forget_photo_segment(cx: &mut Cx) {
+    let OsType::Web(page) = cx.os_type() else {
+        return;
+    };
+    let Some(hash) = auth_face::hash_without_photo(&page.hash) else {
+        return;
+    };
+    let address = format!("{}{}{}", page.pathname, page.search, hash);
+    cx.browser_update_url(&address, true);
+}
+
 impl MatchEvent for App {
     fn handle_startup(&mut self, cx: &mut Cx) {
         // Script #[rust] bools/u8 default to false/0 — set parade defaults here.
@@ -2572,9 +2676,12 @@ impl MatchEvent for App {
             let url = self.site_url(cx, ACCOUNT_PATH);
             open_same_site(cx, &url);
         }
-        // Topbar Login → account; signed-in initials → Logout/Account menu.
-        if self.ui.button(cx, ids!(go_login)).clicked(actions) {
-            if self.auth_chip_label.is_some() {
+        // Topbar Login → account; the signed-in face (initials or the profile
+        // photo) → Logout/Account menu.
+        if self.ui.button(cx, ids!(go_login)).clicked(actions)
+            || self.ui.button(cx, ids!(open_auth_face)).clicked(actions)
+        {
+            if self.auth.signed_in() {
                 open_auth_menu(cx);
             } else {
                 let url = self.site_url(cx, "/account?next=/");
@@ -2614,6 +2721,7 @@ impl AppMain for App {
         if let Event::NetworkResponses(responses) = event {
             self.handle_photo_responses(cx, responses);
             self.handle_lang_responses(cx, responses);
+            self.handle_auth_photo_response(cx, responses);
         }
         // The visitor scrolls, touches, clicks or types: the page is theirs.
         if matches!(

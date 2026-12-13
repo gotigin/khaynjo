@@ -1170,6 +1170,29 @@ script_mod! {
                         }
                         // Same NavLink chrome as Menus/FAQ — not an HTML overlay.
                         go_login := NavLink{text: "Login"}
+                        // The account control's other face: the signed-in visitor's
+                        // profile photo. main.rs `paint_auth_face` shows this in
+                        // go_login's stead — one of the two is always hidden, so the
+                        // photo is never over the initials (src/auth_face.rs). A plain
+                        // Image: the round shape is in the PNG auth-nav.js prepares
+                        // (no custom shader — see the note at `photo` above).
+                        go_face := View{
+                            visible: false
+                            width: 44 height: 44
+                            flow: Overlay
+                            align: Align{x: 0.5 y: 0.5}
+                            View{
+                                width: Fill height: Fill
+                                flow: Down
+                                align: Align{x: 0.5 y: 0.5}
+                                go_face_photo := Image{
+                                    visible: false
+                                    width: 28 height: 28
+                                    fit: ImageFit.Stretch
+                                }
+                            }
+                            open_auth_face := HitBtn{}
+                        }
                         go_github := View{
                             width: 44 height: 44
                             flow: Overlay

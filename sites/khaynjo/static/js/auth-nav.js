@@ -8,8 +8,12 @@
  * signed in and the avatar button sits in their place, in the document flow.
  *
  * Makepad homes (canvas, no HTML nav): nothing is drawn over the canvas. The
- * wasm chip itself reads Login / Account or the initials (`#auth=XX`, written
- * by firebase-init.js); a click on the initials sets `#authmenu`, and this
+ * canvas draws the control itself, with the same rule: Login / Account, or
+ * the visitor's profile photo, or — only when there is no photo to draw —
+ * the initials (`#auth=XX`, written by firebase-init.js). The photo is the
+ * canvas's own image, shown in the initials' stead (each site's
+ * src/auth_face.rs); this script only hands it the picture ("the visitor's
+ * profile photo" below). A click on the control sets `#authmenu`, and this
  * script opens a temporary Account / Sign out menu at that click. The menu
  * closes on the next press outside it, Escape, scroll or resize.
  */
@@ -21,6 +25,20 @@
   if (ACCOUNT === "#") ACCOUNT = "/account";
 
   var MENU_ONLY_ID = "site-auth-session-menu";
+  // The visitor's profile photo, cut for the canvas (this browser only).
+  var FACE_KEY = "site.auth.face";
+  // CSS px the canvas draws the photo at (ui.rs, the Image in the control).
+  var FACE_SIZE = 28;
+  var FACE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+  // Firebase has said who is signed in — not: is still finding out.
+  var authKnown = false;
+  // The `ap=` value this page last wrote for the canvas (a blob: URL or "0").
+  var faceSent = null;
+  // { png, url }: the blob: URL this page made for that PNG.
+  var faceBlob = null;
+  // The newest cut wins.
+  var faceJob = 0;
+  var canvasReads = null;
   var bound = false;
   var docCloserBound = false;
   // Last press anywhere (capture phase): where the Makepad chip was clicked.
@@ -310,6 +328,262 @@
       });
   }
 
+  // ---- Makepad home: the visitor's profile photo, for the canvas to draw ----
+  //
+  // The canvas draws the photo itself, in the account control's own place and
+  // in the initials' stead. This script never puts an element over the
+  // canvas: the fixed avatar float that sat on the initials and covered "Get
+  // it free" and the GitHub mark was removed on 2026-12-10 and stays gone.
+  //
+  // What this script does: cut the photo to a small round PNG, keep it as a
+  // blob: URL of this page, and tell the canvas in one hash segment —
+  // `ap=<blob URL>`, or `ap=0` when there is no photo to draw after all. The
+  // canvas reads the segment, takes it out of the address again and fetches
+  // the PNG. The PNG is also kept in localStorage (this browser only, dropped
+  // at sign-out), so the next visit shows the photo at once and not the
+  // initials first.
+
+  function hashSegments() {
+    return (location.hash || "")
+      .replace(/^#/, "")
+      .split("&")
+      .map(function (p) {
+        return p.trim();
+      })
+      .filter(Boolean);
+  }
+
+  /** Write the `ap=` segment, or take it out (""); every other segment stays. */
+  function writeFaceSegment(value) {
+    var parts = hashSegments().filter(function (p) {
+      return !/^ap=/i.test(p);
+    });
+    if (value) parts.push("ap=" + encodeURIComponent(value));
+    var next = location.pathname + location.search + (parts.length ? "#" + parts.join("&") : "");
+    if (next === location.pathname + location.search + (location.hash || "")) return;
+    try {
+      // In place: no history entry. replaceState fires no hashchange, so it is
+      // fired by hand for the canvas, as firebase-init.js and lang-nav.js do.
+      history.replaceState(history.state, "", next);
+      try {
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      } catch (_) {
+        try {
+          window.dispatchEvent(new Event("hashchange"));
+        } catch (__) {}
+      }
+    } catch (_) {}
+  }
+
+  /** Tell the canvas: a blob: URL of the PNG, or "0" (no photo). Once each. */
+  function tellFace(value) {
+    if (faceSent === value) return;
+    faceSent = value;
+    writeFaceSegment(value);
+  }
+
+  /** No photo: only said when the canvas was told of one (it then shows the initials). */
+  function tellNoFace() {
+    if (faceSent && faceSent !== "0") tellFace("0");
+  }
+
+  function readFace() {
+    try {
+      var kept = JSON.parse(localStorage.getItem(FACE_KEY) || "null");
+      var whole = kept && kept.uid && kept.src && /^data:image\/png;base64,/.test(kept.png || "");
+      return whole ? kept : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function keepFace(face) {
+    try {
+      localStorage.setItem(FACE_KEY, JSON.stringify(face));
+    } catch (_) {}
+  }
+
+  function dropFace() {
+    try {
+      localStorage.removeItem(FACE_KEY);
+    } catch (_) {}
+  }
+
+  /** Who was signed in here last: firebase-init.js keeps it in `<site>.auth.chip`. */
+  function lastUid() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i) || "";
+        if (!/\.auth\.chip$/.test(key)) continue;
+        var chip = JSON.parse(localStorage.getItem(key) || "null");
+        if (chip && chip.uid) return String(chip.uid);
+      }
+    } catch (_) {}
+    return "";
+  }
+
+  /** The blob: URL of a kept PNG (made once per page). */
+  function faceUrl(png) {
+    if (faceBlob && faceBlob.png === png) return faceBlob.url;
+    try {
+      var binary = atob(png.slice(png.indexOf(",") + 1));
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([bytes], { type: "image/png" }));
+      faceBlob = { png: png, url: url };
+      return url;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  /** Device pixels across the photo on this screen. */
+  function facePixels() {
+    var ratio = window.devicePixelRatio || 1;
+    return Math.max(FACE_SIZE, Math.min(4 * FACE_SIZE, Math.round(FACE_SIZE * ratio)));
+  }
+
+  /** False where the browser hands back made-up pixels (a privacy setting):
+   *  the cut would be a blank or noisy disc, so the initials stay. */
+  function canvasReadsBack() {
+    if (canvasReads !== null) return canvasReads;
+    canvasReads = false;
+    try {
+      var probe = document.createElement("canvas");
+      probe.width = probe.height = 2;
+      var g = probe.getContext("2d");
+      g.fillStyle = "rgb(13,200,77)";
+      g.fillRect(0, 0, 2, 2);
+      var d = g.getImageData(0, 0, 1, 1).data;
+      canvasReads =
+        Math.abs(d[0] - 13) <= 4 && Math.abs(d[1] - 200) <= 4 && Math.abs(d[2] - 77) <= 4 && d[3] >= 250;
+    } catch (_) {}
+    return canvasReads;
+  }
+
+  /** Cut the photo at `src` to a round PNG `px` across: `done(dataUrl)`, or
+   *  `done("")` when it cannot be read (no such picture, a host that does not
+   *  allow reading it, a browser that does not let a page read its canvas). */
+  function cutFace(src, px, done) {
+    if (!canvasReadsBack()) {
+      done("");
+      return;
+    }
+    var over = false;
+    function end(png) {
+      if (over) return;
+      over = true;
+      clearTimeout(timer);
+      done(/^data:image\/png;base64,/.test(png || "") ? png : "");
+    }
+    var timer = setTimeout(function () {
+      end("");
+    }, 12000);
+    var img = new Image();
+    img.crossOrigin = "anonymous"; // its pixels are read back below
+    img.referrerPolicy = "no-referrer";
+    img.onerror = function () {
+      end("");
+    };
+    img.onload = function () {
+      try {
+        var side = Math.min(img.naturalWidth, img.naturalHeight);
+        if (!(side > 0)) {
+          end("");
+          return;
+        }
+        // The middle square, halved until one more step reaches `px` (one big
+        // step skips pixels in some browsers).
+        var from = img;
+        var fx = (img.naturalWidth - side) / 2;
+        var fy = (img.naturalHeight - side) / 2;
+        var fs = side;
+        while (fs > px * 2) {
+          var half = Math.max(px, Math.ceil(fs / 2));
+          var step = document.createElement("canvas");
+          step.width = step.height = half;
+          var sg = step.getContext("2d");
+          sg.imageSmoothingEnabled = true;
+          sg.imageSmoothingQuality = "high";
+          sg.drawImage(from, fx, fy, fs, fs, 0, 0, half, half);
+          from = step;
+          fx = 0;
+          fy = 0;
+          fs = half;
+        }
+        var cut = document.createElement("canvas");
+        cut.width = cut.height = px;
+        var g = cut.getContext("2d");
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = "high";
+        g.beginPath();
+        g.arc(px / 2, px / 2, px / 2, 0, 2 * Math.PI);
+        g.closePath();
+        g.clip();
+        g.drawImage(from, fx, fy, fs, fs, 0, 0, px, px);
+        // Outside the circle is clear, or these are not this canvas's pixels.
+        if (g.getImageData(0, 0, 1, 1).data[3] > 8) {
+          end("");
+          return;
+        }
+        end(cut.toDataURL("image/png"));
+      } catch (_) {
+        end("");
+      }
+    };
+    img.src = src;
+  }
+
+  /** As the page loads, before Firebase answers: last visit's photo, at once. */
+  function sendKeptFace() {
+    // A segment an earlier page left in the address is dead: a blob: URL
+    // lives as long as the page that made it.
+    writeFaceSegment("");
+    var kept = readFace();
+    if (!kept) return;
+    if (kept.uid !== lastUid()) {
+      dropFace(); // signed out since, or someone else signed in
+      return;
+    }
+    var url = faceUrl(kept.png);
+    if (url) tellFace(url);
+  }
+
+  /** Firebase has said who is signed in: their photo for the canvas, or none. */
+  function publishFace(user) {
+    var job = ++faceJob;
+    var src = user ? String(user.photoURL || "").trim() : "";
+    if (!src) {
+      dropFace();
+      tellNoFace();
+      return;
+    }
+    var px = facePixels();
+    var kept = readFace();
+    var same = !!(kept && kept.uid === user.uid && kept.src === src);
+    if (same) {
+      var url = faceUrl(kept.png);
+      if (url) tellFace(url);
+      // Good as it is — unless cut for another screen, or a week old.
+      if (url && kept.px === px && Date.now() - (kept.at || 0) < FACE_MAX_AGE) return;
+    }
+    cutFace(src, px, function (png) {
+      if (job !== faceJob) return; // a later sign-in or sign-out decided
+      if (!png) {
+        // The kept cut of this very photo stays good; otherwise: initials.
+        if (!same) {
+          dropFace();
+          tellNoFace();
+        }
+        return;
+      }
+      keepFace({ uid: user.uid, src: src, px: px, at: Date.now(), png: png });
+      var fresh = faceUrl(png);
+      if (fresh) tellFace(fresh);
+      else tellNoFace();
+    });
+  }
+
   function paint(user, auth) {
     try {
       var nav = htmlNav();
@@ -317,6 +591,7 @@
         var host = ensureHtmlHost();
         if (!host) return;
         if (!user) {
+          if (authKnown) dropFace(); // signed out: no photo of theirs stays here
           host.textContent = "";
           host.className = "site-auth-chrome";
           setAuthEntriesVisible(true);
@@ -326,13 +601,16 @@
         buildAvatarMenu(user, auth, host);
         return;
       }
-      // Makepad home: the wasm chip shows Login / initials; only the open
-      // menu belongs to this script, and a session change closes it.
+      // Makepad home: the canvas draws the control (Login / photo / initials).
+      // This script owns the open menu — a session change closes it — and
+      // hands the canvas the photo, once Firebase has said who is signed in
+      // (while it is still finding out, `user` is null for everybody).
       closeMenuOnly();
+      if (authKnown) publishFace(user);
     } catch (_) {}
   }
 
-  /** Drop `authmenu` from the hash; keep `l=` and `auth=`. */
+  /** Drop `authmenu` from the hash; keep `l=`, `auth=` and `ap=`. */
   function clearAuthMenuHash() {
     var keep = (location.hash || "")
       .replace(/^#/, "")
@@ -341,7 +619,7 @@
         return p.trim();
       })
       .filter(function (p) {
-        return p && p.toLowerCase() !== "authmenu" && /^(auth|l)=/i.test(p);
+        return p && p.toLowerCase() !== "authmenu" && /^(auth|l|ap)=/i.test(p);
       });
     var next = location.pathname + location.search + (keep.length ? "#" + keep.join("&") : "");
     try {
@@ -396,11 +674,13 @@
       if (typeof auth.onAuthStateChanged === "function") {
         auth.onAuthStateChanged(
           function (user) {
+            authKnown = true;
             try {
               paint(user, auth);
             } catch (_) {}
           },
           function () {
+            authKnown = true;
             try {
               paint(null, auth);
             } catch (_) {}
@@ -428,6 +708,13 @@
       },
       true
     );
+    // Makepad home: last visit's photo goes to the canvas right now, before
+    // the canvas starts and before Firebase answers.
+    if (!htmlNav()) {
+      try {
+        sendKeptFace();
+      } catch (_) {}
+    }
     var n = 0;
     var t = setInterval(function () {
       n += 1;
