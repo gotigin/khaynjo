@@ -5,6 +5,12 @@ alwaysApply: true
 
 # Concrete products, common workspace — no Kumkaj core
 
+> **Since 2026-12-13 each product is its own repository** (`gotigin/khaynjo`,
+> `gotigin/moklanjo`, `gotigin/kirano`, `gotigin/tabiyat`; brand site `gotigin/kumkaj`).
+> This checkout holds **Khaynjo** only. "Common workspace" below now means the same
+> vendored Makepad 2, patches and root tooling, copied into every repository. The
+> sibling apps this rule names are not in this checkout; the doctrine is unchanged.
+
 **Kumkaj** is the **brand** for a family of **concrete business operating system apps** (Moklanjo, Khaynjo, future products). The only shared thing is the **common workspace**: every app is built on the same **Makepad 2** (`vendor/makepad`) with similar libraries, because BOS apps have similar requirements (money in/out, parties, day/period books, receipts, reports). That is platform/workspace sharing — **not** shared product code.
 
 Canonical product text: `docs/KUMKAJ_PRODUCT_VISION_AND_REQUIREMENTS.md` §1–2 and §31–33; courier brief: `apps/moklanjo/docs/MOKLANJO.md`.

@@ -1,5 +1,12 @@
 # Kumkaj
 
+> **Split note (2026-12-13).** This repository holds **Khaynjo** only (`gotigin/khaynjo`).
+> The documents in this folder were written when Khaynjo, Moklanjo, Kirano, Tabiyat and
+> the Kumkaj brand site shared one workspace, and they are kept here unchanged. Where
+> they name a sibling product or a path such as `apps/moklanjo/…`, that code now lives in the
+> sibling's own repository (`gotigin/moklanjo`, `gotigin/kirano`, `gotigin/tabiyat`, `gotigin/kumkaj`).
+> The scripts in this repository act on Khaynjo only.
+
 Kumkaj (kumkaj.com) — brand for a **family of concrete business operating system apps**. Local-first on Makepad 2. **Current focus: [Moklanjo](../apps/moklanjo/docs/MOKLANJO.md)** — full courier-agency BOS (books + booking desk, AWB/barcode, tracking as the app can own them); Khaynjo (restaurant OS) is the second concrete product. **The only shared thing is the common workspace** — same Makepad 2 and similar libraries, because BOS apps have similar requirements. There is **no Kumkaj core / shared product code**: each app owns duplicated, independently-evolving code, so a change in one app never impacts another (vision §1–2). **Software should adapt to users — not the other way around.**
 
 **Workspace layout:** this `docs/` folder holds only **global** doctrine (vision, business-books concepts checklist, DEV, DESIGN). Each app owns its product code, docs and launch scripts: `apps/<app>/` (e.g. [`apps/moklanjo/docs/`](../apps/moklanjo/docs/MOKLANJO.md)). Root `scripts/` are build/packaging tooling only, parameterised per app (KUMKAJ_APP_DIR / app env files) — never product logic; fork a script per app rather than let one app's tooling change break another.
