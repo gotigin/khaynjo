@@ -6,11 +6,9 @@
 # per step, then stops. Your session on :0 / wayland-0 is left alone.
 #
 # Usage (workspace root):
-#   ./scripts/run-ui-smoke-isolated.sh                 # both apps, full script
-#   ./scripts/run-ui-smoke-isolated.sh khaynjo
-#   ./scripts/run-ui-smoke-isolated.sh moklanjo
-#   SMOKE_SCRIPT=peers ./scripts/run-ui-smoke-isolated.sh khaynjo
-#   SMOKE_SCRIPT=soak KUMKAJ_SMOKE_SOAK_SECS=3600 ./scripts/run-ui-smoke-isolated.sh khaynjo
+#   ./scripts/run-ui-smoke-isolated.sh                 # Khaynjo, full script
+#   SMOKE_SCRIPT=peers ./scripts/run-ui-smoke-isolated.sh
+#   SMOKE_SCRIPT=soak KUMKAJ_SMOKE_SOAK_SECS=3600 ./scripts/run-ui-smoke-isolated.sh
 #
 # Env:
 #   SMOKE_SCRIPT      peers | full (default) | soak | off (legacy timed shots only)
@@ -32,9 +30,9 @@ cd "$ROOT"
 
 APP="${1:-all}"
 case "$APP" in
-  khaynjo | moklanjo | kirano | tabiyat | all) ;;
+  khaynjo | all) ;;
   *)
-    echo "usage: $0 [khaynjo|moklanjo|kirano|tabiyat|all]" >&2
+    echo "usage: $0 [khaynjo]" >&2
     exit 2
     ;;
 esac
@@ -179,23 +177,9 @@ watch_shots() {
 smoke_one() {
   local kind="$1"
   local crate bin label
-  if [[ "$kind" == "khaynjo" ]]; then
-    crate=kumkaj-khaynjo
-    bin=kumkaj-khaynjo
-    label=Khaynjo
-  elif [[ "$kind" == "kirano" ]]; then
-    crate=kumkaj-kirano
-    bin=kumkaj-kirano
-    label=Kirano
-  elif [[ "$kind" == "tabiyat" ]]; then
-    crate=kumkaj-tabiyat
-    bin=kumkaj-tabiyat
-    label=Tabiyat
-  else
-    crate=kumkaj-moklanjo
-    bin=kumkaj-moklanjo
-    label=Moklanjo
-  fi
+  crate=kumkaj-khaynjo
+  bin=kumkaj-khaynjo
+  label=Khaynjo
 
   local data="${KUMKAJ_DATA_DIR:-$OUT/data-$kind}"
   local shot_dir="$OUT/$kind"
@@ -336,14 +320,8 @@ smoke_one() {
 RC=0
 case "$APP" in
   khaynjo) smoke_one khaynjo || RC=1 ;;
-  moklanjo) smoke_one moklanjo || RC=1 ;;
-  kirano) smoke_one kirano || RC=1 ;;
-  tabiyat) smoke_one tabiyat || RC=1 ;;
   all)
     smoke_one khaynjo || RC=1
-    smoke_one moklanjo || RC=1
-    smoke_one kirano || RC=1
-    smoke_one tabiyat || RC=1
     ;;
 esac
 

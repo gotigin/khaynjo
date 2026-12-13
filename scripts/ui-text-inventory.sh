@@ -72,7 +72,7 @@ dump() { long; }
 wid=""
 for _ in $(seq 1 60); do
   wid=$(DISPLAY=$disp xdotool search --onlyvisible --pid "$app" 2>/dev/null | head -1)
-  [[ -z "$wid" ]] && wid=$(DISPLAY=$disp xdotool search --onlyvisible --name "Khaynjo|Kumkaj|Moklanjo|Kirano|Tabiyat" 2>/dev/null | head -1)
+  [[ -z "$wid" ]] && wid=$(DISPLAY=$disp xdotool search --onlyvisible --name "Khaynjo|Kumkaj" 2>/dev/null | head -1)
   [[ -n "$wid" ]] && break; sleep 0.25
 done
 [[ -n "$wid" ]] && DISPLAY=$disp xdotool windowsize "$wid" 1600 2900

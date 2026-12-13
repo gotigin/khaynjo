@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
-# Run an app's tests (default: all four) with fake `lp` / `lpr` / `xdg-open`
+# Run Khaynjo's tests with fake `lp` / `lpr` / `xdg-open`
 # first on PATH and fail if any test reached the OS printer or opener. Tests
 # capture print jobs (print_share::PrintSink::Capture), use `__sim_*` queues
 # and loopback sockets, and assert on their text/bytes instead — paper is
 # never the test oracle (2026-10-23: a LAN test printed on every run; 2026-11-28:
 # a KOT printer that keeps throwing paper until its roll is empty).
 #
-#   ./scripts/check-tests-never-print.sh              # khaynjo kirano tabiyat moklanjo
-#   ./scripts/check-tests-never-print.sh khaynjo      # one app
-#   ./scripts/check-tests-never-print.sh kirano -- --lib print_share   # + cargo test args
+#   ./scripts/check-tests-never-print.sh              # khaynjo
+#   ./scripts/check-tests-never-print.sh khaynjo -- --lib print_share   # + cargo test args
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APPS=(khaynjo kirano tabiyat moklanjo)
+APPS=(khaynjo)
 if [[ $# -gt 0 && "$1" != -* ]]; then
   APPS=("$1")
   shift

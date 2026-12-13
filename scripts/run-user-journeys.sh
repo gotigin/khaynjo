@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
-# Comprehensive books-level user journeys for Khaynjo, Moklanjo, Kirano, Tabiyat.
+# Comprehensive books-level user journeys for Khaynjo.
 # Never reaches the OS printer/opener (fake lp/lpr/xdg-open + Capture sink).
 #
 # Usage (workspace root):
 #   ./scripts/run-user-journeys.sh
 #   ./scripts/run-user-journeys.sh khaynjo
-#   ./scripts/run-user-journeys.sh moklanjo
 # Extra libtest filters after -- :
-#   ./scripts/run-user-journeys.sh -- journey_cod_dispatch
-#   ./scripts/run-user-journeys.sh khaynjo -- journey_dine_in
+#   ./scripts/run-user-journeys.sh -- <test name filter>
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -17,7 +15,7 @@ APP=all
 FILTERS=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    khaynjo | moklanjo | kirano | tabiyat | all) APP=$1; shift ;;
+    khaynjo | all) APP=$1; shift ;;
     --) shift; FILTERS+=("$@"); break ;;
     *) FILTERS+=("$1"); shift ;;
   esac
@@ -49,17 +47,11 @@ run_pkg() {
 
 case "$APP" in
   khaynjo) run_pkg kumkaj-khaynjo ;;
-  moklanjo) run_pkg kumkaj-moklanjo ;;
-  kirano) run_pkg kumkaj-kirano ;;
-  tabiyat) run_pkg kumkaj-tabiyat ;;
   all)
     run_pkg kumkaj-khaynjo
-    run_pkg kumkaj-moklanjo
-    run_pkg kumkaj-kirano
-    run_pkg kumkaj-tabiyat
     ;;
   *)
-    echo "usage: $0 [khaynjo|moklanjo|kirano|tabiyat|all] [-- test_filter…]" >&2
+    echo "usage: $0 [khaynjo] [-- test_filter…]" >&2
     exit 2
     ;;
 esac

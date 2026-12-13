@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Keep a Kumkaj site's language packs in step with its English (locale.rs EN).
 #
-#   ./scripts/scaffold-site-translations.sh <site>      # khaynjo | moklanjo | kirano | tabiyat | kumkaj
+#   ./scripts/scaffold-site-translations.sh <site>      # khaynjo
 #   (same as ./scripts/scaffold-ui-translations.sh --site <site>)
 #
 # For every table language of the shared catalogue (sites/_shared/i18n/languages.rs,
@@ -12,7 +12,7 @@
 # so a stand-in can never ship. Removed keys are dropped.
 #
 # Then translate the marked rows for real (docs/DEV.md § Languages) and run
-#   cargo test -p <site>-site     (kumkaj.com: kumkaj-site)
+#   cargo test -p khaynjo-site
 # Bash + gawk only 
 set -euo pipefail
 

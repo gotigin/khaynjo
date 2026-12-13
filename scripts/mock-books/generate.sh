@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Generate Gotigin-internal demo books (plain .sqlite3 backups) for all four apps.
+# Generate Gotigin-internal demo books (plain .sqlite3 backups) for Khaynjo.
 # Output: local/mock-books/<app>/<app>.sqlite3
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="${MOCK_BOOKS_OUT:-$ROOT/local/mock-books}"
-mkdir -p "$OUT"/{khaynjo,moklanjo,kirano,tabiyat,.work}
+mkdir -p "$OUT"/{khaynjo,.work}
 
 export MOCK_BOOKS_OUT="$OUT"
 export KUMKAJ_PRINT_SINK="${KUMKAJ_PRINT_SINK:-off}"
 
-apps=(khaynjo moklanjo kirano tabiyat)
+apps=(khaynjo)
 if [[ $# -gt 0 ]]; then
   apps=("$@")
 fi

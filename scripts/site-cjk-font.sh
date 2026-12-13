@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cut the CJK faces a Kumkaj site needs for its own language packs.
 #
-#   ./scripts/site-cjk-font.sh <site>      # khaynjo | moklanjo | kirano | tabiyat | kumkaj
+#   ./scripts/site-cjk-font.sh <site>      # khaynjo
 #   ./scripts/site-cjk-font.sh apps/<app>  # AppCJK-{SC,TC,JP,KR}.otf for a native app (see below)
 #
 # Writes sites/<site>/resources/fonts/SiteCJK-{SC,TC,JP,KR}.otf: Noto Sans CJK

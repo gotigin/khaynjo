@@ -12,8 +12,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APPS=(khaynjo moklanjo kirano tabiyat)
-SITES=(khaynjo moklanjo kirano tabiyat kumkaj)
+APPS=(khaynjo)
+SITES=(khaynjo)
 
 # Short shop labels that must match across apps and sites (exact English).
 HEADWORDS=(

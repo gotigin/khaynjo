@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Owner rule (2026-12-10): dev = complete local, deploy = complete production — for every site and
-# app. Static checks that the five Kumkaj sites and the four cloud APIs keep the two apart.
+# app. Static checks that Khaynjo's site, cloud API and app keep the two apart (one product per repo).
 # No network, no servers, nothing started.
 #
 #   scripts/check-dev-prod-split.sh
@@ -19,7 +19,7 @@ stack_port() { # <site> <VAR>: the port scripts/dev-stack.sh gives that site
 
 # 2. Each site: one switch (client/site-env.js), its ports match the dev stack, firebase-init uses
 #    it, Analytics never on a local page, no endpoint hard-coded anywhere else, bundles rebuilt.
-for site in kumkaj khaynjo moklanjo kirano tabiyat; do
+for site in khaynjo; do
   env="$ROOT/sites/$site/client/site-env.js"
   init="$ROOT/sites/$site/client/firebase-init.js"
   if [[ ! -f "$env" ]]; then bad "$site: client/site-env.js missing"; continue; fi
@@ -71,7 +71,7 @@ done
 
 # 3. Cloud APIs: emulator sign-ins and the smoke-test bypass only in debug builds; a debug build
 #    never sends mail through SES.
-for p in khaynjo moklanjo kirano tabiyat; do
+for p in khaynjo; do
   src="$ROOT/services/$p-cloud/src"
   grep -A2 'if cfg!(debug_assertions)' "$src/auth.rs" | grep -q 'FIREBASE_AUTH_EMULATOR_HOST' \
     || bad "$p-cloud: emulator tokens are not limited to debug builds (src/auth.rs)"
@@ -93,20 +93,10 @@ grep -qE '^[^#]*khaynjo_aws_idle_(stop|start)' <(sed -n '/^  up|/,/;;/p' "$ROOT/
 # 5. Apps: a development build talks only to the local stack, a release build only to production.
 #    Every address is in apps/<app>/src/endpoints.rs, picked by cfg(kumkaj_dev) (build.rs sets it
 #    for env/development.env only) — never the Cargo debug flag: Android/Windows dev are optimised.
-app_endpoints_norm() { # endpoints.rs without Khaynjo-only blocks, product names made generic
-  sed -e '/BEGIN khaynjo-only/,/END khaynjo-only/d' "$1" | sed -E \
-    -e 's/khaynjo\.com|moklanjo\.com|kirano\.shop|tabiyat\.shop/DOMAIN/g' \
-    -e 's/KHAYNJO|MOKLANJO|KIRANO|TABIYAT/PRODUCT/g' \
-    -e 's/Khaynjo|Moklanjo|Kirano|Tabiyat/Product/g' \
-    -e 's/khaynjo|moklanjo|kirano|tabiyat/product/g'
-}
-for app in khaynjo moklanjo kirano tabiyat; do
+for app in khaynjo; do
   dir="$ROOT/apps/$app"
   ep="$dir/src/endpoints.rs"
-  case "$app" in
-    khaynjo) dom='khaynjo\.com' ;; moklanjo) dom='moklanjo\.com' ;;
-    kirano) dom='kirano\.shop' ;; tabiyat) dom='tabiyat\.shop' ;;
-  esac
+  dom='khaynjo\.com'
   if [[ ! -f "$ep" ]]; then bad "$app: src/endpoints.rs missing"; continue; fi
   # Production / Meta addresses only in endpoints.rs. Not counted: comment lines and user-facing
   # text (locale.rs `"key" => "…"` rows, layout tip/text/body/empty_text) — translated, not dialled.
@@ -139,16 +129,11 @@ for app in khaynjo moklanjo kirano tabiyat; do
   hits="$(grep -nE '^[^#]*(pkill -f|killall|fuser -k)' "$dir/scripts/"*.sh 2>/dev/null || true)"
   [[ -z "$hits" ]] || bad "$app: scripts kill by name/port: $hits"
 done
-ref="$ROOT/apps/khaynjo/src/endpoints.rs"
-for app in moklanjo kirano tabiyat; do
-  ep="$ROOT/apps/$app/src/endpoints.rs"
-  [[ -f "$ep" && -f "$ref" ]] || continue
-  cmp -s <(app_endpoints_norm "$ref") <(app_endpoints_norm "$ep") \
-    || bad "$app: src/endpoints.rs differs from apps/khaynjo/src/endpoints.rs beyond the product name: $(diff <(app_endpoints_norm "$ref") <(app_endpoints_norm "$ep") | head -4 | tr '\n' ' ')"
-done
+# The old shared workspace also compared every app's endpoints.rs with Khaynjo's. Each product
+# is its own repository since 2026-12-13, so that cross-product comparison cannot run here.
 
 # 6. authDomain in each firebase-init.js must be listed in SITE.productionHosts (site-env.js).
-for site in kumkaj khaynjo moklanjo kirano tabiyat; do
+for site in khaynjo; do
   init="$ROOT/sites/$site/client/firebase-init.js"
   env="$ROOT/sites/$site/client/site-env.js"
   [[ -f "$init" && -f "$env" ]] || continue
@@ -169,14 +154,14 @@ for f in "$ROOT/services/"*-cloud/scripts/local-smoke.sh \
 done
 
 # 8. Previews that start the stack must stop only what they recorded (stop-recorded).
-for site in kumkaj khaynjo moklanjo kirano tabiyat; do
+for site in khaynjo; do
   f="$ROOT/sites/$site/scripts/preview-web.sh"
   grep -q 'dev-stack.sh" '"$site"' up' "$f" || continue
   grep -q 'stop-recorded' "$f" || bad "$site: preview-web.sh starts the stack but does not use stop-recorded"
 done
 
 # 9. Static HTML with absolute production site URLs must load local-links.js (rewrites on local pages).
-for site in kumkaj khaynjo moklanjo kirano tabiyat; do
+for site in khaynjo; do
   while IFS= read -r -d '' f; do
     if grep -qE 'https://(kumkaj\.com|moklanjo\.com|khaynjo\.com|kirano\.shop|tabiyat\.shop|wadhu\.com|gotigin\.com|ghalbol\.com)' "$f" \
       && ! grep -q 'local-links\.js' "$f"; then
@@ -189,4 +174,4 @@ if [[ "$fail" -ne 0 ]]; then
   echo "check-dev-prod-split: FAILED"
   exit 1
 fi
-echo "check-dev-prod-split: ok (5 sites, 4 cloud APIs, 4 apps, dev scripts)"
+echo "check-dev-prod-split: ok (1 site, 1 cloud API, 1 app, dev scripts)"

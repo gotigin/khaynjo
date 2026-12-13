@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 fail=0
-for product in khaynjo moklanjo kirano tabiyat; do
+for product in khaynjo; do
   for f in \
     "sites/$product/static/shop/index.html" \
     "sites/$product/static/js/shop.js" \

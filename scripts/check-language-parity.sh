@@ -1,18 +1,24 @@
 #!/usr/bin/env bash
-# Hard rule: every Kumkaj app ships the same language catalogue.
-# No app may miss a language another app has. Websites that claim or draw
-# catalogue languages must use this same set (see docs/WEBSITES.md).
+# Hard rule: Khaynjo ships the full language catalogue, and its website uses that
+# same set (docs/WEBSITES.md; .cursor/rules/languages-countries-floor.mdc).
 #
 #   ./scripts/check-language-parity.sh
 #
-# Compares apps/{khaynjo,moklanjo,kirano,tabiyat}:
-#   - LANGUAGES codes in src/locale.rs (must be identical, same order)
-#   - translations/*.tsv stems (must be identical sets)
+# Checks apps/khaynjo and sites/khaynjo:
+#   - LANGUAGES in apps/khaynjo/src/locale.rs holds every language of the catalogue
+#     floor (scripts/language-floor.txt)
 #   - Core WorldFonts Regular Noto faces under resources/fonts/
+#   - the site's catalogue, language picker and translation tables match the app's
+#
+# One product per repository since 2026-12-13. The old shared workspace kept the
+# four apps equal by comparing them with each other ("no app may miss a language
+# another app has"). That comparison cannot run inside one repository, so every
+# repository holds the same floor list instead: languages may be added, none of
+# the listed ones may be dropped.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APPS=(khaynjo moklanjo kirano tabiyat)
+APPS=(khaynjo)
 REF=khaynjo
 
 extract_codes() {
@@ -38,23 +44,21 @@ if [[ "$ref_n" -lt 100 ]]; then
   exit 1
 fi
 
+# The catalogue floor: every language listed there must be in LANGUAGES.
+FLOOR_FILE="$ROOT/scripts/language-floor.txt"
+floor_codes="$(grep -vE '^[[:space:]]*(#|$)' "$FLOOR_FILE" | LC_ALL=C sort)"
+floor_n="$(printf '%s\n' "$floor_codes" | grep -c . || true)"
+if [[ "$floor_n" -lt 115 ]]; then
+  echo "error: scripts/language-floor.txt lists $floor_n languages — the floor is 115+ (.cursor/rules/languages-countries-floor.mdc)" >&2
+  exit 1
+fi
+missing="$(LC_ALL=C comm -23 <(printf '%s\n' "$floor_codes") <(printf '%s\n' "$ref_codes" | LC_ALL=C sort))"
+if [[ -n "$missing" ]]; then
+  echo "error: apps/$REF/src/locale.rs LANGUAGES is below the catalogue floor — missing: $(printf '%s ' $missing)" >&2
+  exit 1
+fi
+
 fail=0
-for app in "${APPS[@]}"; do
-  codes="$(extract_codes "$ROOT/apps/$app/src/locale.rs")"
-  if [[ "$codes" != "$ref_codes" ]]; then
-    echo "error: apps/$app/src/locale.rs LANGUAGES differs from apps/$REF (codes or order)" >&2
-    fail=1
-  fi
-  tsv="$(tsv_stems "$ROOT/apps/$app/translations")"
-  if [[ "$tsv" != "$ref_tsv" ]]; then
-    echo "error: apps/$app/translations set differs from apps/$REF" >&2
-    only_ref="$(comm -23 <(printf '%s\n' "$ref_tsv") <(printf '%s\n' "$tsv") || true)"
-    only_app="$(comm -13 <(printf '%s\n' "$ref_tsv") <(printf '%s\n' "$tsv") || true)"
-    [[ -n "$only_ref" ]] && echo "  missing in $app: $only_ref" >&2
-    [[ -n "$only_app" ]] && echo "  only in $app: $only_app" >&2
-    fail=1
-  fi
-done
 
 # Core script faces every app WorldFonts must keep (names relative to resources/fonts).
 CORE_FONTS=(
@@ -101,25 +105,15 @@ for app in "${APPS[@]}"; do
 done
 
 if [[ "$fail" -ne 0 ]]; then
-  echo "language parity FAILED — every app must ship the union catalogue; copy from $REF" >&2
+  echo "language check FAILED — apps/$REF must ship the full catalogue and its core fonts" >&2
   exit 1
-fi
-
-# kumkaj.com §06 chips must list every catalogue language (native_name).
-KUMKAJ_UI="$ROOT/sites/kumkaj/src/ui.rs"
-if [[ -f "$KUMKAJ_UI" ]]; then
-  chips="$(grep -c 'WordChip{' "$KUMKAJ_UI" || true)"
-  if [[ "$chips" != "$ref_n" ]]; then
-    echo "error: sites/kumkaj WordChip count is $chips, LANGUAGES has $ref_n — run ./scripts/sync-kumkaj-lang-chips.sh" >&2
-    fail=1
-  fi
 fi
 
 # Websites translate their own copy into the same catalogue (site i18n):
 # sites/_shared/i18n/languages.rs and lang-nav.js LANGS = the apps' LANGUAGES,
 # every site's static/js carries the shared lang-nav.js / site-i18n.js, and
 # every site ships the apps' set of translation tables.
-SITES=(khaynjo moklanjo kirano tabiyat kumkaj)
+SITES=(khaynjo)
 site_codes="$(extract_codes "$ROOT/sites/_shared/i18n/languages.rs")"
 if [[ "$site_codes" != "$ref_codes" ]]; then
   echo "error: sites/_shared/i18n/languages.rs differs from apps/$REF LANGUAGES — run ./scripts/sync-site-i18n.sh" >&2
@@ -153,4 +147,4 @@ if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
-echo "language parity OK: ${#APPS[@]} apps × $ref_n LANGUAGES codes, $(printf '%s\n' "$ref_tsv" | grep -c .) translation tables, core WorldFonts present, kumkaj chips=$ref_n, ${#SITES[@]} sites on the same catalogue and tables"
+echo "language check OK: apps/$REF has $ref_n LANGUAGES codes (floor: $floor_n), $(printf '%s\n' "$ref_tsv" | grep -c .) translation tables, core WorldFonts present; sites/$REF is on the same catalogue and tables"

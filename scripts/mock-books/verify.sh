@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="${MOCK_BOOKS_OUT:-$ROOT/local/mock-books}"
 
-apps=(khaynjo moklanjo kirano tabiyat)
+apps=(khaynjo)
 if [[ $# -gt 0 ]]; then
   apps=("$@")
 fi
@@ -36,12 +36,8 @@ UNION ALL SELECT 'expenses', COUNT(*) FROM expenses
 UNION ALL SELECT 'sale_days', COUNT(DISTINCT substr(created_at,1,10)) FROM sales WHERE status='completed';
 SQL
 
-  # Piece/menu apps: unit × qty_milli/1000 ≈ line_total (1 paise slack).
-  # Moklanjo courier lines are slab-priced (first kg + extra/kg); the charged
-  # amount is the slab total, not unit_price × weight — skip that check.
-  if [[ "$app" == "moklanjo" ]]; then
-    echo "line unit×qty check: skipped (weight/slab bookings)"
-  elif sqlite3 "$db" "SELECT discount_paise FROM sales LIMIT 1;" &>/dev/null; then
+  # unit × qty_milli/1000 ≈ line_total (1 paise slack).
+  if sqlite3 "$db" "SELECT discount_paise FROM sales LIMIT 1;" &>/dev/null; then
     bad="$(sqlite3 "$db" "
 SELECT COUNT(*) FROM sale_lines
 WHERE ABS(

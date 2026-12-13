@@ -57,7 +57,7 @@ if ! grep -q 'Math.min.apply(null, ws)' "$ROOT/patches/makepad/web_mobile_layout
   fail=1
 fi
 
-SITES=(khaynjo moklanjo tabiyat kirano kumkaj)
+SITES=(khaynjo)
 echo "== each Makepad site injects mobile-viewport-guard + hardened viewport =="
 for site in "${SITES[@]}"; do
   guard="$ROOT/sites/$site/static/js/mobile-viewport-guard.js"
