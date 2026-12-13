@@ -22,7 +22,7 @@ or `MAKEPAD_ROOT` — see root [`docs/DEV.md`](../../../docs/DEV.md)).
 ## Production package + local install
 
 ```bash
-cd /path/to/kumkaj-workspace
+cd /path/to/khaynjo
 ./apps/khaynjo/scripts/package-linux.sh
 # → dist/khaynjo-linux/
 

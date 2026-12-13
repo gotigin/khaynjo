@@ -19,32 +19,32 @@ conflicts=('khaynjo-bin')
 replaces=('khaynjo-bin')
 options=('!lto')
 # Tag v${pkgver} on the commit whose Cargo version is this pkgver.
-source=("git+https://github.com/gotigin/kumkaj.git#tag=v${pkgver}")
+source=("git+https://github.com/gotigin/khaynjo.git#tag=v${pkgver}")
 sha256sums=('SKIP')
 
 prepare() {
-  cd kumkaj
+  cd khaynjo
   ./scripts/setup-makepad.sh
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')" -p kumkaj-khaynjo
 }
 
 build() {
-  cd kumkaj
+  cd khaynjo
   export KUMKAJ_ENV=production
   export MAKEPAD_PACKAGE_DIR=.
   local size
   for size in 32 64 128 256 512 1024; do
-    export "MAKEPAD_APP_ICON_${size}=${srcdir}/kumkaj/apps/khaynjo/resources/icon_${size}.png"
+    export "MAKEPAD_APP_ICON_${size}=${srcdir}/khaynjo/apps/khaynjo/resources/icon_${size}.png"
   done
-  export "MAKEPAD_APP_ICON_ICO=${srcdir}/kumkaj/apps/khaynjo/resources/icon.ico"
+  export "MAKEPAD_APP_ICON_ICO=${srcdir}/khaynjo/apps/khaynjo/resources/icon.ico"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release -p kumkaj-khaynjo
 }
 
 package() {
-  cd kumkaj
+  cd khaynjo
   local root="${pkgdir}/usr/lib/khaynjo"
   local res="$root/kumkaj_khaynjo/resources"
 

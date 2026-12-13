@@ -46,7 +46,7 @@ The tag name is `v` plus `pkgver`. The AUR `source=` line clones that tag.
 
 ```bash
 mkdir -p /tmp/khaynjo-aur && cd /tmp/khaynjo-aur
-cp /path/to/kumkaj-workspace/apps/khaynjo/packaging/aur/PKGBUILD .
+cp /path/to/khaynjo/apps/khaynjo/packaging/aur/PKGBUILD .
 makepkg -si
 ```
 
@@ -59,7 +59,7 @@ ssh-keyscan aur.archlinux.org >> ~/.ssh/known_hosts   # once per machine
 
 git clone ssh://aur@aur.archlinux.org/khaynjo.git
 cd khaynjo
-cp /path/to/kumkaj-workspace/apps/khaynjo/packaging/aur/PKGBUILD .
+cp /path/to/khaynjo/apps/khaynjo/packaging/aur/PKGBUILD .
 makepkg --printsrcinfo > .SRCINFO
 git add PKGBUILD .SRCINFO
 git commit -m "khaynjo <pkgver>-<pkgrel>"

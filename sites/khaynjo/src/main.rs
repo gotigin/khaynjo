@@ -2583,7 +2583,7 @@ impl MatchEvent for App {
         }
         // EN is a real topbar NavLink; opens the HTML 115-lang picker (hash bridge).
         if self.ui.button(cx, ids!(open_nav_github)).clicked(actions) {
-            open_link(cx, "https://github.com/gotigin/kumkaj/tree/main/apps/khaynjo");
+            open_link(cx, "https://github.com/gotigin/khaynjo/tree/main/apps/khaynjo");
         }
         if self.ui.button(cx, ids!(go_lang)).clicked(actions) {
             open_lang_picker(cx);

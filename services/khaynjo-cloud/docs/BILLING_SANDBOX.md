@@ -43,7 +43,7 @@ Never open the production account site against the Auth Emulator, and never poin
 ## Prove before production (local/LAN first)
 
 ```bash
-# From kumkaj-workspace root
+# From the repo root
 ./khaynjo-dev              # Paddle sandbox checkout — pay / cancel / decline
 ./khaynjo-dev stop
 ```
