@@ -13,18 +13,15 @@
 *.apk
 *.aab
 
-# Makepad: fetched via scripts/setup-makepad.sh (do not commit the tree)
-/vendor/makepad/
-/vendor/makepad-full/
+# Makepad: fetched via scripts/setup-makepad.sh (do not commit the tree).
+# No trailing slash: a symlinked tree is ignored as well.
+/vendor/makepad
+/vendor/makepad-full
 **/.makepad/
 
 # Microsoft MSIX SDK build (scripts/msix/ensure-makemsix.sh) + installed tool
 /vendor/msix-packaging/
 /tools/makemsix/
-
-# Large CJK / emoji fonts — copied from vendor by fetch-ui-fonts / package scripts
-/apps/moklanjo/resources/fonts/LXGWWenKai*.ttf
-/apps/moklanjo/resources/fonts/NotoColorEmoji.ttf
 
 # Local runtime / screenshots (not source)
 /local/
