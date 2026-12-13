@@ -25,9 +25,6 @@ Checks before a push: `./scripts/product-cert.sh --tier=fast`.
 
 None of these is committed, and `setup-makepad.sh` creates none of them:
 
-- **`Wadhu/wadhu-workspace`, two folders up.** The app takes `wadhu-sms-client` by
-  path (`apps/khaynjo/Cargo.toml`: `../../../../Wadhu/…`), so this repository must
-  sit at `<base>/<folder>/khaynjo` with `<base>/Wadhu/wadhu-workspace` present.
 - **`vendor/makepad-full`** — a full Makepad checkout for `cargo-makepad`. The
   website scripts (run / preview / deploy) and the Android scripts build with it.
   `scripts/android-env.sh` clones one when it finds none; the website scripts

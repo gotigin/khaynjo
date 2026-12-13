@@ -47,7 +47,7 @@ image = { version = "0.25", default-features = false, features = ["jpeg", "png",
 qrcode = { version = "0.14", default-features = false, features = ["image"] }
 # Shop SIM on Wi-Fi: Wadhu SMS Gateway (discover + Allow code + /v1/messages).
 # Plain Rust — no Makepad patch. Queue stays local when the phone is unpaired.
-wadhu-sms-client = { path = "../../../../Wadhu/wadhu-workspace/crates/wadhu-sms-client" }
+wadhu-sms-client = { git = "https://github.com/gotigin/wadhu.git" }
 
 # Tickets in Gujarati, Hindi, Arabic… go to network receipt printers as a
 # picture (receipt_raster.rs): Makepad's own shaper, bidi and rasterizer.
