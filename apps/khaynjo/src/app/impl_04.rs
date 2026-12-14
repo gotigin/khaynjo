@@ -1323,11 +1323,10 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 icon_bytes,
             })?;
             if let Some(path) = draft_path {
-                if let Some(store) = st.store.as_ref() {
-                    if let Ok(dir) = store.brand_images_dir() {
+                if let Some(store) = st.store.as_ref()
+                    && let Ok(dir) = store.brand_images_dir() {
                         invalidate_image_loads_for_path(&dir.join("venue_icon.webp"));
                     }
-                }
                 invalidate_image_loads_for_path(&path);
                 st.venue_icon_key = Some("custom:venue_icon.webp".into());
                 st.draft_venue_icon_path = None;
@@ -1540,11 +1539,10 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             }
             // Left Floor mid-pick via nav (not Back to order): restore the
             // previous table so Order and Floor stay on the same ticket.
-            if was_picking && screen != Screen::Floor && screen != Screen::Pos {
-                if let Some(from) = pick_from {
+            if was_picking && screen != Screen::Floor && screen != Screen::Pos
+                && let Some(from) = pick_from {
                     let _ = st.load_table_cart(&from);
                 }
-            }
             st.suggest_open = None;
             if st.must_confirm_device_role && screen != Screen::DeviceSetup {
                 st.status = st.t("device_use_q");
@@ -1984,11 +1982,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         if panel == Some("brand") {
             if app_state().lock().unwrap().catalogue_public.is_empty()
                 && app_state().lock().unwrap().catalogue_public_error.is_empty()
-            {
-                if let Ok(base) = store::data_dir() {
+                && let Ok(base) = store::data_dir() {
                     catalogue_fetch_job(CatalogueFetchKind::PublicIndex, base);
                 }
-            }
             self.paint_settings_app_templates(cx);
         }
         if panel == Some("privacy") {
@@ -1997,11 +1993,10 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         if panel == Some("whatsapp") {
             {
                 let mut st = app_state().lock().unwrap();
-                if let Some(store) = st.store.as_ref() {
-                    if let Ok(p) = store.whatsapp_cloud_public() {
+                if let Some(store) = st.store.as_ref()
+                    && let Ok(p) = store.whatsapp_cloud_public() {
                         st.wa_cloud_enabled = p.enabled;
                     }
-                }
             }
             self.paint_whatsapp_panel(cx);
         }
@@ -2353,14 +2348,13 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 .store
                 .as_ref()
                 .and_then(|s| s.bill_slip_format().ok())
-                .unwrap_or_else(|| {
-                    let mut fmt = print_share::BillSlipFormat::default();
-                    fmt.header = header.clone();
-                    fmt.fssai = fssai.clone();
-                    fmt.footer = footer.clone();
-                    fmt.upi_vpa = upi_vpa.clone();
-                    fmt.upi_payee = upi_payee.clone();
-                    fmt
+                .unwrap_or_else(|| print_share::BillSlipFormat {
+                    header: header.clone(),
+                    fssai: fssai.clone(),
+                    footer: footer.clone(),
+                    upi_vpa: upi_vpa.clone(),
+                    upi_payee: upi_payee.clone(),
+                    ..Default::default()
                 });
         }
         self.sync_bill_format_ui(cx);
@@ -2861,7 +2855,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             }
         }
         let format = st.kot_slip_draft.clone();
-        st.books_op_light(BooksOp::SetKotFormat { format })?;
+        st.books_op_light(BooksOp::SetKotFormat {
+            format: Box::new(format),
+        })?;
         Ok(())
     }
 
@@ -3141,8 +3137,8 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         // While a box is being typed, the draft must already hold that text
         // so the picture and a save in the same moment agree.
         let size_in = self.ui.text_input(cx, ids!(bill_field_size_input));
-        if cx.has_key_focus(size_in.area()) {
-            if let Ok(raw) = size_in.text().trim().parse::<u32>() {
+        if cx.has_key_focus(size_in.area())
+            && let Ok(raw) = size_in.text().trim().parse::<u32>() {
                 let em = raw.clamp(print_share::KOT_EM_MIN, print_share::KOT_EM_MAX);
                 let mut st = app_state().lock().unwrap();
                 if let Some(id) = st.bill_custom_id.clone() {
@@ -3154,7 +3150,6 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                     st.bill_slip_draft.style_mut(field).size_em = em;
                 }
             }
-        }
         let value_in = self.ui.text_input(cx, ids!(bill_field_value));
         if cx.has_key_focus(value_in.area()) {
             self.commit_bill_field_value(cx);
@@ -3977,8 +3972,8 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
 
     fn sync_kot_format_ui(&mut self, cx: &mut Cx) {
         let size_in = self.ui.text_input(cx, ids!(kot_field_size_input));
-        if cx.has_key_focus(size_in.area()) {
-            if let Ok(raw) = size_in.text().trim().parse::<u32>() {
+        if cx.has_key_focus(size_in.area())
+            && let Ok(raw) = size_in.text().trim().parse::<u32>() {
                 let em = raw.clamp(print_share::KOT_EM_MIN, print_share::KOT_EM_MAX);
                 let mut st = app_state().lock().unwrap();
                 if let Some(id) = st.kot_custom_id.clone() {
@@ -3998,7 +3993,6 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                     }
                 }
             }
-        }
         let (draft, shop, lang, edit_kind, style_field, custom_id, preview_source) = {
             let st = app_state().lock().unwrap();
             let shop = st
@@ -4370,10 +4364,10 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             }
             Some(NavTab::Drafts) => {
                 cx.set_key_focus(Area::Empty);
-                let result = (|| -> Result<(), String> {
+                let result = {
                     let mut st = app_state().lock().unwrap();
                     st.refresh_counter_drafts()
-                })();
+                };
                 if let Err(e) = result {
                     self.set_status(cx, e);
                 } else {

@@ -141,8 +141,10 @@ fn seed_visual() {
     s.print_running_bill(&t("D4"), &owner, None).unwrap();
     kot(&s, "D5", &["Masala Dosa"]);
     let order = s.running_order(&t("D5")).unwrap().unwrap();
-    let mut c = Cart::default();
-    c.lines = order.to_cart_lines();
+    let c = Cart {
+        lines: order.to_cart_lines(),
+        ..Default::default()
+    };
     s.finalize_sale(
         &c.to_sale_draft().unwrap(),
         PayMethod::Cash,

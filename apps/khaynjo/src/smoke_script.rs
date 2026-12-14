@@ -618,7 +618,7 @@ impl App {
                 self.sync_chrome(cx);
                 // Attempt pay with nothing — UI should refuse cleanly.
                 let before = app_state().lock().unwrap().screen;
-                let _ = self.try_pay_cash_smoke(cx);
+                self.try_pay_cash_smoke(cx);
                 self.sync_chrome(cx);
                 let after = app_state().lock().unwrap().screen;
                 if after != before && after != Screen::Pos {

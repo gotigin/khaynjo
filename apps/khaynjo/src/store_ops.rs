@@ -1293,7 +1293,7 @@ impl Store {
             let mins = clock_minutes(&cin, &cout);
             out.push_str(&format!(
                 "- {name}: {} → {} · {mins} min\n",
-                &cin[..cin.len().min(16)].replace('T', " "),
+                cin[..cin.len().min(16)].replace('T', " "),
                 if cout.is_empty() {
                     "open".into()
                 } else {
@@ -1314,7 +1314,7 @@ impl Store {
     ) -> Result<(), String> {
         self.assert_server_writer("Allergens")?;
         let tags = allergens
-            .split(|c: char| c == ',' || c == ';' || c == '/')
+            .split([',', ';', '/'])
             .map(|s| s.trim())
             .filter(|s| !s.is_empty())
             .collect::<Vec<_>>()
@@ -1652,7 +1652,7 @@ impl Store {
             let (score, note, table, at) = row.map_err(|e| e.to_string())?;
             out.push_str(&format!(
                 "- {score}/5 · {table} · {} · {note}\n",
-                &at[..at.len().min(16)].replace('T', " ")
+                at[..at.len().min(16)].replace('T', " ")
             ));
         }
         Ok(out)
@@ -1794,21 +1794,16 @@ impl Store {
         // bake the bill amount into a dynamic UPI QR when VPA is set.
         let brand = self.print_brand_kit_html().unwrap_or_default();
         let mut qr = String::new();
-        if self.payment_qr_path().ok().flatten().is_none() && upi > 0 {
-            if let Ok(vpa) = self.upi_vpa() {
-                if !vpa.trim().is_empty() {
-                    if let Ok(uri) = crate::upi_qr::upi_pay_uri(&vpa, &self.upi_payee().unwrap_or_default(), upi)
-                    {
-                        if let Ok(png) = crate::upi_qr::upi_qr_png(&uri, 6) {
+        if self.payment_qr_path().ok().flatten().is_none() && upi > 0
+            && let Ok(vpa) = self.upi_vpa()
+                && !vpa.trim().is_empty()
+                    && let Ok(uri) = crate::upi_qr::upi_pay_uri(&vpa, &self.upi_payee().unwrap_or_default(), upi)
+                        && let Ok(png) = crate::upi_qr::upi_qr_png(&uri, 6) {
                             qr = format!(
                                 "<p>Pay UPI</p><img alt=\"UPI QR\" src=\"data:image/png;base64,{}\"/>",
                                 base64_encode(&png)
                             );
                         }
-                    }
-                }
-            }
-        }
         let currency = self.locale_settings()?.currency;
         let fiscal = self.fiscal_settings()?;
         let amount = Money(total).format_localized(&currency, &fiscal);
@@ -2168,7 +2163,7 @@ document.getElementById('add').onclick = async () => {{
                         scored.push((c, spent));
                     }
                 }
-                scored.sort_by(|a, b| b.1.cmp(&a.1));
+                scored.sort_by_key(|(_, spent)| std::cmp::Reverse(*spent));
                 scored.into_iter().take(n).map(|(c, _)| c).collect()
             }
         })
@@ -2570,13 +2565,15 @@ mod tests {
                 .bump_pending_product(&t.id, p, 1000, "", &shop.owner)
                 .unwrap();
         }
-        let mut cart = Cart::default();
-        cart.lines = shop
-            .store
-            .running_order(&t.id)
-            .unwrap()
-            .unwrap()
-            .to_cart_lines();
+        let cart = Cart {
+            lines: shop
+                .store
+                .running_order(&t.id)
+                .unwrap()
+                .unwrap()
+                .to_cart_lines(),
+            ..Default::default()
+        };
         shop.store
             .send_kot(&cart.to_sale_draft().unwrap(), Some(&t.id), &shop.owner)
             .unwrap();
@@ -2750,7 +2747,7 @@ mod tests {
             .public_add_to_table(&t.id, &[gas.id.clone(), off.id.clone(), tea.id.clone()])
             .is_err());
         shop.store
-            .public_add_to_table(&t.id, &[tea.id.clone()])
+            .public_add_to_table(&t.id, std::slice::from_ref(&tea.id))
             .unwrap();
         let order = shop.store.running_order(&t.id).unwrap().unwrap();
         let names: Vec<_> = order.live_lines().map(|l| l.name.clone()).collect();

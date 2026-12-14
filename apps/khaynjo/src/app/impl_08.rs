@@ -78,30 +78,32 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
                 .map_err(|e| e.replace("Modifier", "Area"))?;
             let schedule = domain::ScheduleWindow::parse_human_list(&schedule_text, &currency)?;
             let resale = st.form_resale;
-            let msg = st.books_op(BooksOp::SaveMenuItem {
-                updating,
-                product_id,
-                name: name.to_string(),
-                price_paise: price_minor,
-                unit_label: unit_text.trim().to_string(),
-                resale,
-                aliases: typed_aliases(&aliases_text),
-                tax_text: tax_text.trim().to_string(),
-                category_id,
-                category_name: typed.to_string(),
-                category_photo_bytes,
-                category_photo_filename,
-                station_name: station_text.trim().to_string(),
-                modifier_groups,
-                variations,
-                area_prices,
-                schedule,
-                group_name: group_text.trim().to_string(),
-                recipe_text,
-                image_bytes,
-                image_filename,
-                existing_image_key,
-            })?;
+            let msg = st.books_op(BooksOp::SaveMenuItem(Box::new(
+                crate::books_op::SaveMenuItemFields {
+                    updating,
+                    product_id,
+                    name: name.to_string(),
+                    price_paise: price_minor,
+                    unit_label: unit_text.trim().to_string(),
+                    resale,
+                    aliases: typed_aliases(&aliases_text),
+                    tax_text: tax_text.trim().to_string(),
+                    category_id,
+                    category_name: typed.to_string(),
+                    category_photo_bytes,
+                    category_photo_filename,
+                    station_name: station_text.trim().to_string(),
+                    modifier_groups,
+                    variations,
+                    area_prices,
+                    schedule,
+                    group_name: group_text.trim().to_string(),
+                    recipe_text,
+                    image_bytes,
+                    image_filename,
+                    existing_image_key,
+                },
+            )))?;
             st.draft_image_key = None;
             st.editing_product_id = None;
             st.status = msg;
@@ -512,10 +514,10 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
     /// VACUUM runs on a worker; the save dialog opens when Signal fires.
     fn save_backup_copy(&mut self, cx: &mut Cx) {
         if app_state().lock().unwrap().device_role == DeviceRole::Client {
-            let result = (|| -> Result<String, String> {
+            let result = {
                 let mut st = app_state().lock().unwrap();
                 st.books_op(BooksOp::SaveBackupCopy)
-            })();
+            };
             match result {
                 Ok(msg) => self.set_status(cx, msg),
                 Err(e) => self.set_status(cx, e),

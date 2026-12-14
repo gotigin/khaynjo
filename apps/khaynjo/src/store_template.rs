@@ -33,6 +33,14 @@ use crate::menu_templates::{
 };
 use crate::print_share::{BillSlipFormat, KotSlipFormat, PrintFormat};
 
+/// In-memory pack build: menu, shop defaults, photo bytes, and the summary.
+type AppTemplateBuild = (
+    MenuTemplate,
+    ShopDefaultsFile,
+    BTreeMap<String, Vec<u8>>,
+    TemplateSummary,
+);
+
 /// Books settings a pack carries, copied as stored. Every setting the
 /// Server shares with its devices ([`super::SHOP_PREF_KEYS`]) plus the shop's
 /// country and tax wording, document names and the Floor's look. Nothing
@@ -396,19 +404,17 @@ fn map_product_refs(
         serde_json::Value::Object(obj) => {
             for (key, v) in obj.iter_mut() {
                 if key.ends_with("product_id") {
-                    if let serde_json::Value::String(s) = v {
-                        if !s.trim().is_empty() {
+                    if let serde_json::Value::String(s) = v
+                        && !s.trim().is_empty() {
                             *s = map(s)?;
                         }
-                    }
                 } else if key.ends_with("product_ids") {
                     if let serde_json::Value::Array(arr) = v {
                         for e in arr.iter_mut() {
-                            if let serde_json::Value::String(s) = e {
-                                if !s.trim().is_empty() {
+                            if let serde_json::Value::String(s) = e
+                                && !s.trim().is_empty() {
                                     *s = map(s)?;
                                 }
-                            }
                         }
                     }
                 } else {
@@ -515,13 +521,11 @@ impl Store {
 
     /// Build both pack files in memory. `with_photos` reads photo bytes
     /// (the export); the summary only counts them.
-    #[allow(clippy::type_complexity)]
     fn build_app_template(
         &self,
         export: &TemplateExport,
         with_photos: bool,
-    ) -> Result<(MenuTemplate, ShopDefaultsFile, BTreeMap<String, Vec<u8>>, TemplateSummary), String>
-    {
+    ) -> Result<AppTemplateBuild, String> {
         let sec = export.sections;
         let mut summary = TemplateSummary::default();
         let shop = self.venue_title()?;

@@ -136,8 +136,8 @@ mod kitchen_dropdown_tests {
         shop.st.apply_remembered_kot_to_unassigned();
         assert_eq!(shop.kitchen_of("Chaas"), "");
         let none = shop.st.t("kot_unassigned");
-        assert_eq!(shop.send_names(), [none.clone()]);
-        assert_eq!(shop.ticked(), [none], "only Kitchen (no station) is ticked");
+        assert_eq!(shop.send_names(), [none.as_str()]);
+        assert_eq!(shop.ticked(), [none.as_str()], "only Kitchen (no station) is ticked");
     }
 
     /// The kitchen new dishes go to is the one last ticked — print priority
@@ -220,7 +220,7 @@ mod kitchen_dropdown_tests {
         shop.st.remember_line_station(&shop.st.cart.lines[0].running_line_id.clone(), "");
         shop.st.deselect_kot_station(&shop.station("Tandoor"));
         let none = shop.st.t("kot_unassigned");
-        assert_eq!(shop.send_names(), [none.clone()]);
+        assert_eq!(shop.send_names(), [none.as_str()]);
         assert!(!shop.st.cart.lines[0].hold_send, "Don't use is clear, not Hold");
         let owner = shop.st.session.clone().unwrap();
         let draft = shop.st.cart.to_kot_draft().unwrap();
@@ -289,8 +289,8 @@ mod kitchen_dropdown_tests {
         shop.st.deselect_kot_station(&shop.station("Grill"));
         shop.st.apply_remembered_kot_to_unassigned();
         let none = shop.st.t("kot_unassigned");
-        assert_eq!(shop.send_names(), [none.clone()]);
-        assert_eq!(shop.ticked(), [none]);
+        assert_eq!(shop.send_names(), [none.as_str()]);
+        assert_eq!(shop.ticked(), [none.as_str()]);
         assert!(shop.st.kot_station_default.is_empty());
     }
 }

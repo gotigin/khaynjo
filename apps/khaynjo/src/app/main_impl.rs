@@ -154,22 +154,20 @@ impl App {
         }
 
         if let Event::Actions(actions) = event {
-            if role_busy {
-                if self.ui.button(cx, ids!(device_role_cancel)).clicked(actions)
-                    || self.ui.button(cx, ids!(header_back)).clicked(actions)
+            if role_busy
+                && (self.ui.button(cx, ids!(device_role_cancel)).clicked(actions)
+                    || self.ui.button(cx, ids!(header_back)).clicked(actions))
                 {
                     request_role_open_cancel();
                     self.set_status(cx, app_t("cancelled"));
                     self.paint_role_open_busy_chrome(cx);
                 }
-            }
-            if pair_busy {
-                if self.ui.button(cx, ids!(client_pair_cancel)).clicked(actions)
-                    || self.ui.button(cx, ids!(header_back)).clicked(actions)
+            if pair_busy
+                && (self.ui.button(cx, ids!(client_pair_cancel)).clicked(actions)
+                    || self.ui.button(cx, ids!(header_back)).clicked(actions))
                 {
                     self.abandon_client_pair(cx);
                 }
-            }
             self.ui.handle_event(cx, event, &mut Scope::empty());
             if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
                 self.paint_role_open_busy_chrome(cx);
@@ -297,18 +295,18 @@ impl App {
                 self.bootstrap_store_and_server(cx);
             }
             // Photo thumbs are made on worker threads; wake the UI when one lands.
-            thumbs::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
-            lan_images::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
+            thumbs::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
+            lan_images::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
             // Windows answers "start with this computer" on a worker (reg.exe).
-            startup::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
-            phone::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
+            startup::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
+            phone::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
             sms_gateway::set_notify(|| {
                 makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal()
             });
-            print_share::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
+            print_share::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
             // What a printer's driver is set to is read on a worker (CUPS /
             // the Windows print API).
-            os_paper::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
+            os_paper::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
             // Printer Find is Settings → Find printers only (never at startup).
             net::set_books_changed_hook(|| {
                 BOOKS_CHANGED.store(true, std::sync::atomic::Ordering::SeqCst);

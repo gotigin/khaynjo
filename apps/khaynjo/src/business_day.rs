@@ -28,11 +28,10 @@ impl BusinessDayMode {
         if s == "calendar_midnight" || s == "midnight" || s == "calendar" {
             return Self::CalendarMidnight;
         }
-        if let Some(rest) = s.strip_prefix("at_hour:") {
-            if let Ok(h) = rest.trim().parse::<u32>() {
+        if let Some(rest) = s.strip_prefix("at_hour:")
+            && let Ok(h) = rest.trim().parse::<u32>() {
                 return Self::AtHour(h.min(23));
             }
-        }
         if let Some(rest) = s.strip_prefix("at_hour") {
             let h = rest.trim().trim_start_matches(':').parse::<u32>().unwrap_or(4);
             return Self::AtHour(h.min(23));
@@ -62,7 +61,7 @@ impl HistoryRetention {
     pub fn parse(mode: &str, hours: u32) -> Self {
         match mode.trim().to_ascii_lowercase().as_str() {
             "on_day_close" | "day_close" => Self::OnDayClose,
-            "after_hours" | "hours" => Self::AfterHours(hours.max(1).min(168)),
+            "after_hours" | "hours" => Self::AfterHours(hours.clamp(1, 168)),
             _ => Self::Off,
         }
     }

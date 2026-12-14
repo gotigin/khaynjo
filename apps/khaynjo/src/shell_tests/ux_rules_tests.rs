@@ -91,11 +91,13 @@ mod ux_rules_tests {
     /// Kitchen, and the closed max stays below the open seed.
     #[test]
     fn cart_open_extra_not_reserved_when_closed_or_stale() {
-        assert!(CART_CLOSED_ROW_SEED <= CART_CLOSED_ROW_MAX);
-        assert!(
-            CART_CLOSED_ROW_MAX < 320.0,
-            "closed max must stay below the open-details seed"
-        );
+        const {
+            assert!(CART_CLOSED_ROW_SEED <= CART_CLOSED_ROW_MAX);
+            assert!(
+                CART_CLOSED_ROW_MAX < 320.0,
+                "closed max must stay below the open-details seed"
+            );
+        }
         assert_eq!(cart_open_extra_reserved(None, 3, 320.0), 0.0);
         assert_eq!(cart_open_extra_reserved(Some(0), 3, 320.0), 320.0);
         assert_eq!(

@@ -385,10 +385,9 @@ fn pwg_size_mm(name: &str) -> Option<(f64, f64)> {
     let last = name.rsplit('_').next()?;
     let (nums, unit) = if let Some(n) = last.strip_suffix("mm") {
         (n, 1.0)
-    } else if let Some(n) = last.strip_suffix("in") {
-        (n, 25.4)
     } else {
-        return None;
+        let n = last.strip_suffix("in")?;
+        (n, 25.4)
     };
     let (w, h) = nums.split_once('x')?;
     Some((w.parse::<f64>().ok()? * unit, h.parse::<f64>().ok()? * unit))
@@ -483,11 +482,10 @@ pub fn query_cups(queue: Option<&str>) -> Result<(String, PrinterPapers), String
     }
     if let Ok(out) = std::process::Command::new("lpoptions").args(["-p", &queue]).output() {
         let line = String::from_utf8_lossy(&out.stdout);
-        if let Some(name) = lpoptions_media(&line) {
-            if let Some(id) = resolve_media_name(&papers, &name) {
+        if let Some(name) = lpoptions_media(&line)
+            && let Some(id) = resolve_media_name(&papers, &name) {
                 papers.default_id = id;
             }
-        }
     }
     Ok((queue, papers))
 }
@@ -561,11 +559,10 @@ pub fn papers_for(target: &str) -> Option<Result<PrinterPapers, String>> {
                 hook();
             }
         });
-    if spawned.is_err() {
-        if let Some(map) = CACHE.lock().unwrap().as_mut() {
+    if spawned.is_err()
+        && let Some(map) = CACHE.lock().unwrap().as_mut() {
             map.remove(target.trim());
         }
-    }
     None
 }
 

@@ -4,16 +4,20 @@ use super::*;
 use chrono::Local;
 use rusqlite::{OptionalExtension, params};
 
+type CounterDraftRow = (
+    String,
+    String,
+    String,
+    String,
+    String,
+    String,
+    String,
+    String,
+);
+
 impl Store {
     fn counter_draft_from_row(
-        id: String,
-        status: String,
-        opened_at: String,
-        updated_at: String,
-        opened_by: String,
-        title: String,
-        payload_json: String,
-        sale_id: String,
+        (id, status, opened_at, updated_at, opened_by, title, payload_json, sale_id): CounterDraftRow,
     ) -> Result<CounterDraft, String> {
         let snapshot: CounterDeskSnapshot =
             serde_json::from_str(&payload_json).map_err(|e| format!("Bad counter draft: {e}"))?;
@@ -85,20 +89,7 @@ impl Store {
             )
             .optional()
             .map_err(|e| e.to_string())?
-            .map(
-                |(id, status, opened_at, updated_at, opened_by, title, payload_json, sale_id)| {
-                    Self::counter_draft_from_row(
-                        id,
-                        status,
-                        opened_at,
-                        updated_at,
-                        opened_by,
-                        title,
-                        payload_json,
-                        sale_id,
-                    )
-                },
-            )
+            .map(Self::counter_draft_from_row)
             .transpose()
     }
 
@@ -126,18 +117,7 @@ impl Store {
             .map_err(|e| e.to_string())?;
         let mut out = Vec::new();
         for row in rows {
-            let (id, status, opened_at, updated_at, opened_by, title, payload_json, sale_id) =
-                row.map_err(|e| e.to_string())?;
-            out.push(Self::counter_draft_from_row(
-                id,
-                status,
-                opened_at,
-                updated_at,
-                opened_by,
-                title,
-                payload_json,
-                sale_id,
-            )?);
+            out.push(Self::counter_draft_from_row(row.map_err(|e| e.to_string())?)?);
         }
         Ok(out)
     }
@@ -251,10 +231,12 @@ mod tests {
             customer_label: String::new(),
         };
         assert!(store.park_counter_draft_from_snapshot(None, snap.clone(), &owner).is_err());
-        let mut p = Product::default();
-        p.name = "Chai".into();
-        p.price = Money(2_000);
-        p.available = true;
+        let p = Product {
+            name: "Chai".into(),
+            price: Money(2_000),
+            available: true,
+            ..Default::default()
+        };
         store.upsert_product(&p).unwrap();
         let rate = store.list_products(false).unwrap().into_iter().next().unwrap();
         snap.cart.add_or_bump(&rate);

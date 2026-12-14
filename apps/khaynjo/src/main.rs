@@ -37,7 +37,7 @@ use books_op::BooksOp;
 use store::{manual_backup_file_name, Store};
 use makepad_widgets::makepad_platform::event::finger::TouchState;
 use makepad_widgets::*;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 /// The shell's `Mutex`: std's, except a lock is never reported poisoned.

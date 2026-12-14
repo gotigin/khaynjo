@@ -214,11 +214,10 @@ fn books_db_paths(base: &Path) -> Vec<PathBuf> {
     if let Ok(entries) = fs::read_dir(base) {
         for e in entries.flatten() {
             let p = e.path();
-            if p.extension().and_then(|x| x.to_str()) == Some("sqlite3") && p.is_file() {
-                if !out.iter().any(|x| x == &p) {
+            if p.extension().and_then(|x| x.to_str()) == Some("sqlite3") && p.is_file()
+                && !out.iter().any(|x| x == &p) {
                     out.push(p);
                 }
-            }
         }
     }
     out

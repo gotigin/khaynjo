@@ -336,11 +336,10 @@ impl Store {
             return Err("WhatsApp Cloud is not configured on the Server".into());
         }
 
-        if !force_retry {
-            if let Some(msg) = self.whatsapp_bill_send_blocks_duplicate(sale_id, phone)? {
+        if !force_retry
+            && let Some(msg) = self.whatsapp_bill_send_blocks_duplicate(sale_id, phone)? {
                 return Err(msg);
             }
-        }
 
         // The words of the bill, as the receipt file has them: no line
         // marks, column directive or picture data (those are for printers).

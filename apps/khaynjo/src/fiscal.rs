@@ -1599,10 +1599,9 @@ fn timestamp_clock_hm(timestamp: &str) -> Option<(u32, u32)> {
     let bytes = timestamp.as_bytes();
     let start = if bytes.len() >= 16 && (bytes[10] == b'T' || bytes[10] == b' ') {
         11
-    } else if let Some(i) = timestamp.find('T').or_else(|| timestamp.find(' ')) {
-        i + 1
     } else {
-        return None;
+        let i = timestamp.find('T').or_else(|| timestamp.find(' '))?;
+        i + 1
     };
     let slice = timestamp.get(start..)?;
     let hh = slice.get(0..2)?.parse::<u32>().ok()?;

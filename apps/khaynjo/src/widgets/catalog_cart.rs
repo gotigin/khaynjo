@@ -622,12 +622,11 @@ impl Widget for CartList {
                             } else {
                                 None
                             };
-                            if let Some(next) = next {
-                                if (next - open_extra).abs() > 8.0 {
+                            if let Some(next) = next
+                                && (next - open_extra).abs() > 8.0 {
                                     *cart_open_extra().lock().unwrap() = next;
                                     self.settle = cx.new_next_frame();
                                 }
-                            }
                         } else {
                             // Closed: pin the list height to what was drawn.
                             // Pitch-only shrink often left a cream band when

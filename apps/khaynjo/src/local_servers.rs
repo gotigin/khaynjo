@@ -378,11 +378,10 @@ pub fn open_client_store_cancellable(
 /// `None` when this install has no server yet.
 pub fn active_or_first_server_id(base: &Path) -> Result<Option<String>, String> {
     let reg = load_registry(base)?;
-    if let Some(id) = reg.active_id.clone() {
-        if reg.servers.iter().any(|s| s.id == id) {
+    if let Some(id) = reg.active_id.clone()
+        && reg.servers.iter().any(|s| s.id == id) {
             return Ok(Some(id));
         }
-    }
     Ok(reg.servers.first().map(|s| s.id.clone()))
 }
 

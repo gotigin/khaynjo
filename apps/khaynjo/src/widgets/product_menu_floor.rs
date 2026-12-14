@@ -130,7 +130,7 @@ impl Widget for ProductList {
                     }
                     let item = list.item(cx, item_id, id!(Item));
                     for (col, path) in slots.iter().enumerate() {
-                        let slot = item.widget(cx, *path);
+                        let slot = item.widget(cx, path);
                         // Slots past the column count take no room; an empty
                         // slot in the last row keeps its share so the last
                         // tiles stay the same width as the rows above.
@@ -345,8 +345,8 @@ impl Widget for MenuPickPager {
         if let Some(mut strip_v) = strip.borrow_mut() {
             strip_v.walk.width = Size::Fixed(vp_w * n as f64);
         }
-        for i in 0..MENU_PICK_PAGE_MAX {
-            let grid = strip.widget(cx, MENU_PICK_GRIDS[i]);
+        for (i, grid_path) in MENU_PICK_GRIDS.iter().enumerate() {
+            let grid = strip.widget(cx, grid_path);
             let show = i < n;
             grid.set_visible(cx, show);
             if let Some(mut pl) = grid.borrow_mut::<ProductList>() {
@@ -404,12 +404,11 @@ impl Widget for MenuPickPager {
                 queue_menu_pick_tab_from_scroll(idx);
             }
         }
-        if let Event::Actions(actions) = event {
-            if scroll.finger_up(actions).is_some() {
+        if let Event::Actions(actions) = event
+            && scroll.finger_up(actions).is_some() {
                 self.last_scroll_x = after;
                 self.snap_scroll_and_sync_tab(cx);
             }
-        }
     }
 }
 
@@ -469,7 +468,7 @@ impl Widget for MenuList {
                     }
                     let item = list.item(cx, item_id, id!(Item));
                     for (col, path) in slots.iter().enumerate() {
-                        let slot = item.widget(cx, *path);
+                        let slot = item.widget(cx, path);
                         slot.set_visible(cx, col < cols);
                         if col >= cols {
                             continue;
@@ -586,7 +585,7 @@ impl Widget for RemovedList {
                     }
                     let item = list.item(cx, item_id, id!(Item));
                     for (col, path) in slots.iter().enumerate() {
-                        let slot = item.widget(cx, *path);
+                        let slot = item.widget(cx, path);
                         slot.set_visible(cx, col < cols);
                         if col >= cols {
                             continue;
@@ -707,17 +706,17 @@ fn floor_filtered_tables(st: &AppState) -> Vec<DiningTable> {
         .collect()
 }
 
-fn paint_floor_tile(
-    cx: &mut Cx2d,
-    tile: &WidgetRef,
-    name: &str,
-    words: &str,
-    meta: &str,
-    action: Option<&str>,
+struct FloorTileFace<'a> {
+    name: &'a str,
+    words: &'a str,
+    meta: &'a str,
+    action: Option<&'a str>,
     state: domain::FloorState,
     bill_tools: bool,
     focused: bool,
-) {
+}
+
+fn paint_floor_tile(cx: &mut Cx2d, tile: &WidgetRef, face: FloorTileFace<'_>) {
     use domain::FloorState as F;
     let backgrounds = [
         (F::Free, ids!(bg_free)),
@@ -729,21 +728,21 @@ fn paint_floor_tile(
         (F::Paid, ids!(bg_paid)),
     ];
     for (s, bg) in &backgrounds {
-        tile.view(cx, *bg).set_visible(cx, state == *s);
+        tile.view(cx, *bg).set_visible(cx, face.state == *s);
     }
-    tile.view(cx, ids!(bg_focus)).set_visible(cx, focused);
-    tile.label(cx, ids!(name)).set_text(cx, name);
-    tile.label(cx, ids!(state)).set_text(cx, words);
+    tile.view(cx, ids!(bg_focus)).set_visible(cx, face.focused);
+    tile.label(cx, ids!(name)).set_text(cx, face.name);
+    tile.label(cx, ids!(state)).set_text(cx, face.words);
     let meta_label = tile.label(cx, ids!(meta));
-    meta_label.set_text(cx, meta);
-    meta_label.set_visible(cx, !meta.is_empty());
+    meta_label.set_text(cx, face.meta);
+    meta_label.set_visible(cx, !face.meta.is_empty());
     let act = tile.button(cx, ids!(act));
-    act.set_visible(cx, action.is_some());
-    if let Some(icon) = action {
+    act.set_visible(cx, face.action.is_some());
+    if let Some(icon) = face.action {
         act.set_text(cx, icon);
     }
-    tile.button(cx, ids!(print_ico)).set_visible(cx, bill_tools);
-    tile.button(cx, ids!(view_ico)).set_visible(cx, bill_tools);
+    tile.button(cx, ids!(print_ico)).set_visible(cx, face.bill_tools);
+    tile.button(cx, ids!(view_ico)).set_visible(cx, face.bill_tools);
 }
 
 /// Tables grouped by area (name, indices into the filtered tables list).
@@ -939,7 +938,7 @@ impl Widget for FloorList {
                                 }
                                 let chunk_start = row_id * cols.max(1);
                                 for (slot, path) in FLOOR_SLOT_IDS.iter().enumerate() {
-                                    let tile = row_item.view(cx, *path);
+                                    let tile = row_item.view(cx, path);
                                     let col = first_col + slot;
                                     let shown = (col < last_col)
                                         .then(|| idxs.get(chunk_start + col))
@@ -955,13 +954,18 @@ impl Widget for FloorList {
                                             paint_floor_tile(
                                                 cx,
                                                 &tile,
-                                                t.0.as_str(),
-                                                t.1.as_str(),
-                                                t.2.as_str(),
-                                                t.3,
-                                                t.4,
-                                                t.5,
-                                                focused.get(ti).copied().unwrap_or(false),
+                                                FloorTileFace {
+                                                    name: t.0.as_str(),
+                                                    words: t.1.as_str(),
+                                                    meta: t.2.as_str(),
+                                                    action: t.3,
+                                                    state: t.4,
+                                                    bill_tools: t.5,
+                                                    focused: focused
+                                                        .get(ti)
+                                                        .copied()
+                                                        .unwrap_or(false),
+                                                },
                                             );
                                         }
                                         None => tile.set_visible(cx, false),
@@ -1065,13 +1069,15 @@ impl Widget for FloorLayoutList {
             paint_floor_tile(
                 cx,
                 &tile,
-                &mark,
-                words,
-                meta,
-                *action,
-                *state,
-                *bill_tools,
-                selected.as_deref() == Some(id.as_str()),
+                FloorTileFace {
+                    name: &mark,
+                    words,
+                    meta,
+                    action: *action,
+                    state: *state,
+                    bill_tools: *bill_tools,
+                    focused: selected.as_deref() == Some(id.as_str()),
+                },
             );
         }
         let walk = Walk {

@@ -34,7 +34,7 @@ pub fn list_printers() -> Vec<String> {
     }
     #[cfg(target_os = "linux")]
     {
-        return list_linux();
+        list_linux()
     }
     #[cfg(target_os = "windows")]
     {
@@ -64,7 +64,7 @@ pub fn write_bytes(mac_or_target: &str, bytes: &[u8]) -> Result<(), String> {
     }
     #[cfg(target_os = "linux")]
     {
-        return write_linux(&mac, bytes);
+        write_linux(&mac, bytes)
     }
     #[cfg(target_os = "windows")]
     {

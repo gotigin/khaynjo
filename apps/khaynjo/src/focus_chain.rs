@@ -32,7 +32,7 @@ fn tab_focus_chain(
 ) -> bool {
     let mut eligible: Vec<(usize, LiveId)> = Vec::new();
     for (i, path) in chain.iter().enumerate() {
-        let field = ui.text_input(cx, *path);
+        let field = ui.text_input(cx, path);
         if !field_tab_eligible(cx, &field) {
             continue;
         }
@@ -87,7 +87,7 @@ fn advance_focus_after_returned(
 ) -> bool {
     let mut eligible: Vec<usize> = Vec::new();
     for (i, path) in chain.iter().enumerate() {
-        if field_tab_eligible(cx, &ui.text_input(cx, *path)) {
+        if field_tab_eligible(cx, &ui.text_input(cx, path)) {
             eligible.push(i);
         }
     }
@@ -143,12 +143,11 @@ impl App {
         for path in paths {
             let field = self.ui.text_input(cx, path);
             let area = field.area();
-            if !area.is_empty() && cx.has_key_focus(area) {
-                if let Some(id) = field_live_id(path) {
+            if !area.is_empty() && cx.has_key_focus(area)
+                && let Some(id) = field_live_id(path) {
                     app_state().lock().unwrap().form_tab_anchor = Some(id);
                     return;
                 }
-            }
         }
         // Focus left the form (button / empty) — drop anchor so Tab does not yank back.
         app_state().lock().unwrap().form_tab_anchor = None;

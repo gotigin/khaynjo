@@ -602,6 +602,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
     /// - No table yet: seat the desk's unsent punches onto the tapped table.
     /// - Already on a table (Change table): open that table's ticket only —
     ///   previous table's lines stay put (use Move / merge to relocate).
+    ///
     /// Floor from the nav bar only browses/opens tickets (same open path).
     fn pick_table_for_order(&mut self, cx: &mut Cx) {
         {
@@ -1605,9 +1606,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
         st.deselect_kot_station(&station_id);
         drop(st);
         for rid in &cleared {
-            if let Err(e) = self.persist_line_station(cx, rid, "") {
-                return Err(e);
-            }
+            self.persist_line_station(cx, rid, "")?;
         }
         let msg = {
             let st = app_state().lock().unwrap();
@@ -1697,13 +1696,12 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
                 }
             }
         };
-        if let Some(session) = st.session.as_ref() {
-            if !session.effective_features().allows_kot_station(&station_id) {
+        if let Some(session) = st.session.as_ref()
+            && !session.effective_features().allows_kot_station(&station_id) {
                 return Err(st
                     .t("kot_station_not_allowed")
                     .replace("{station}", &station_name));
             }
-        }
         // Multi-check: only assign dishes that still have no kitchen. Never
         // overwrite another station (that felt like exclusive radios).
         let products = st.products.clone();
@@ -1732,9 +1730,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
             .replace("{station}", &station_name);
         drop(st);
         for rid in &seated {
-            if let Err(e) = self.persist_line_station(cx, rid, &station_id) {
-                return Err(e);
-            }
+            self.persist_line_station(cx, rid, &station_id)?;
         }
         let _ = cx;
         Ok(msg)

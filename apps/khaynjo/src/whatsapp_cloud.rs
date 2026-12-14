@@ -145,8 +145,8 @@ fn classify_meta_error(status: u16, body: &str) -> GraphError {
 }
 
 fn human_meta_error(body: &str) -> String {
-    if let Ok(v) = serde_json::from_str::<Value>(body) {
-        if let Some(msg) = v
+    if let Ok(v) = serde_json::from_str::<Value>(body)
+        && let Some(msg) = v
             .pointer("/error/message")
             .and_then(|m| m.as_str())
             .map(str::trim)
@@ -154,7 +154,6 @@ fn human_meta_error(body: &str) -> String {
         {
             return msg.to_string();
         }
-    }
     let t = body.trim();
     if t.is_empty() {
         return "Meta rejected the request".into();
@@ -247,7 +246,7 @@ pub fn upload_document_pdf(
             &format!("multipart/form-data; boundary={boundary}"),
         )
         .send_bytes(&body)
-        .map_err(|e| map_ureq_uncertain(e))?;
+        .map_err(map_ureq_uncertain)?;
 
     let text = resp
         .into_string()
@@ -470,7 +469,7 @@ pub fn digits_only(phone: &str) -> String {
 pub fn receipt_text_to_pdf(text: &str) -> Vec<u8> {
     let lines: Vec<String> = text
         .lines()
-        .map(|l| pdf_safe_line(l))
+        .map(pdf_safe_line)
         .take(60)
         .collect();
     let mut content = String::from("BT /F1 10 Tf 40 800 Td 12 TL\n");

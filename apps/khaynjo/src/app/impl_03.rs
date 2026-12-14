@@ -193,10 +193,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.ui.button(cx, active).set_visible(cx, selected);
     }
 
-    /// Expense tender parts from the form: the whole amount by the
-    /// first tender, or split when a "second way" part is typed (the
-    /// first tender takes the remainder).
-
+    /// Whether either face of a choice chip was clicked.
     fn choice_chip_clicked(
         &self,
         cx: &Cx,
@@ -484,10 +481,9 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         }
     }
 
-    /// Every static label and button. List rows set their own text while drawing.
-
     /// Static label / placeholder pass: every fixed caption in the DSL
     /// gets its localized text here (user-typed data is never touched).
+    /// List rows set their own text while drawing.
     /// Right-align static text while a right-to-left language is active;
     /// restores each label's designed alignment for left-to-right ones.
     /// Makepad shapes and bidi-orders the glyphs itself — this is the

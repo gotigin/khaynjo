@@ -36,6 +36,35 @@ pub fn hired_staff_parts(message: &str) -> (&str, Option<&str>) {
     }
 }
 
+/// Fields for [`BooksOp::SaveMenuItem`] — boxed on the wire so the op enum
+/// stays small (image bytes + modifier lists would otherwise dominate every
+/// `BooksOp` move).
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SaveMenuItemFields {
+    pub updating: bool,
+    pub product_id: String,
+    pub name: String,
+    pub price_paise: i64,
+    pub unit_label: String,
+    pub resale: bool,
+    pub aliases: Vec<String>,
+    pub tax_text: String,
+    pub category_id: String,
+    pub category_name: String,
+    pub category_photo_bytes: Vec<u8>,
+    pub category_photo_filename: String,
+    pub station_name: String,
+    pub modifier_groups: Vec<ModifierGroup>,
+    pub variations: Vec<ModifierOption>,
+    pub area_prices: Vec<ModifierOption>,
+    pub schedule: Vec<ScheduleWindow>,
+    pub group_name: String,
+    pub recipe_text: String,
+    pub image_bytes: Vec<u8>,
+    pub image_filename: String,
+    pub existing_image_key: Option<String>,
+}
+
 /// One person-level change to the shop's books.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "op")]
@@ -121,30 +150,7 @@ pub enum BooksOp {
         unit_cost_paise: i64,
         note: String,
     },
-    SaveMenuItem {
-        updating: bool,
-        product_id: String,
-        name: String,
-        price_paise: i64,
-        unit_label: String,
-        resale: bool,
-        aliases: Vec<String>,
-        tax_text: String,
-        category_id: String,
-        category_name: String,
-        category_photo_bytes: Vec<u8>,
-        category_photo_filename: String,
-        station_name: String,
-        modifier_groups: Vec<ModifierGroup>,
-        variations: Vec<ModifierOption>,
-        area_prices: Vec<ModifierOption>,
-        schedule: Vec<ScheduleWindow>,
-        group_name: String,
-        recipe_text: String,
-        image_bytes: Vec<u8>,
-        image_filename: String,
-        existing_image_key: Option<String>,
-    },
+    SaveMenuItem(Box<SaveMenuItemFields>),
     ArchiveProduct {
         id: String,
         name: String,
@@ -304,7 +310,7 @@ pub enum BooksOp {
     },
     ClearBillLogo,
     SetKotFormat {
-        format: KotSlipFormat,
+        format: Box<KotSlipFormat>,
     },
     SetKotStationPrefs {
         priority_csv: String,
@@ -514,8 +520,8 @@ impl BooksOp {
             Self::WalletTopUp { .. } => "Wallet top-up",
             Self::IssueVoucher { .. } => "Issue voucher",
             Self::RecordPurchase { .. } => "Record purchases",
-            Self::SaveMenuItem { updating: true, .. } => "Change items",
-            Self::SaveMenuItem { .. } => "Add items",
+            Self::SaveMenuItem(f) if f.updating => "Change items",
+            Self::SaveMenuItem(_) => "Add items",
             Self::ArchiveProduct { .. } => "Remove items",
             Self::RestoreProduct { .. } => "Restore items",
             Self::SetProductAvailable { .. } => "Mark items sold out",
@@ -617,11 +623,11 @@ impl BooksOp {
             Self::WalletTopUp { .. } => "Wallet topped up".into(),
             Self::IssueVoucher { code, .. } => format!("Voucher {} issued", code.trim()),
             Self::RecordPurchase { .. } => "Purchase recorded".into(),
-            Self::SaveMenuItem { name, updating, .. } => {
-                if *updating {
-                    format!("Updated {}", name.trim())
+            Self::SaveMenuItem(f) => {
+                if f.updating {
+                    format!("Updated {}", f.name.trim())
                 } else {
-                    format!("Added {}", name.trim())
+                    format!("Added {}", f.name.trim())
                 }
             }
             Self::ArchiveProduct { name, .. } => format!("Removed {name}"),
@@ -1007,54 +1013,7 @@ impl Store {
                     if on_account { " · on account" } else { "" }
                 ))
             }
-            BooksOp::SaveMenuItem {
-                updating,
-                product_id,
-                name,
-                price_paise,
-                unit_label,
-                resale,
-                aliases,
-                tax_text,
-                category_id,
-                category_name,
-                category_photo_bytes,
-                category_photo_filename,
-                station_name,
-                modifier_groups,
-                variations,
-                area_prices,
-                schedule,
-                group_name,
-                recipe_text,
-                image_bytes,
-                image_filename,
-                existing_image_key,
-            } => self.save_menu_item(
-                actor,
-                updating,
-                &product_id,
-                &name,
-                price_paise,
-                &unit_label,
-                resale,
-                &aliases,
-                &tax_text,
-                &category_id,
-                &category_name,
-                &category_photo_bytes,
-                &category_photo_filename,
-                &station_name,
-                &modifier_groups,
-                &variations,
-                &area_prices,
-                &schedule,
-                &group_name,
-                &recipe_text,
-                &image_bytes,
-                &image_filename,
-                existing_image_key.as_deref(),
-            ),
+            BooksOp::SaveMenuItem(fields) => self.save_menu_item(actor, &fields),
             BooksOp::ArchiveProduct { id, name } => {
                 if !actor.is_owner() && !actor.can_access_items() {
                     return Err("Not allowed to manage items".into());
@@ -1412,7 +1371,7 @@ impl Store {
                 if !actor.is_owner() && !actor.can_access_settings() {
                     return Err("Not allowed to change KOT format".into());
                 }
-                let _ = self.set_kot_slip_format(&format)?;
+                let _ = self.set_kot_slip_format(format.as_ref())?;
                 Ok("KOT format saved".into())
             }
             BooksOp::SetKotStationPrefs { priority_csv, selected_csv, default_id } => {
@@ -1779,53 +1738,34 @@ impl Store {
     fn save_menu_item(
         &self,
         actor: &StaffMember,
-        updating: bool,
-        product_id: &str,
-        name: &str,
-        price_paise: i64,
-        unit_label: &str,
-        resale: bool,
-        aliases: &[String],
-        tax_text: &str,
-        category_id: &str,
-        category_name: &str,
-        category_photo_bytes: &[u8],
-        category_photo_filename: &str,
-        station_name: &str,
-        modifier_groups: &[ModifierGroup],
-        variations: &[ModifierOption],
-        area_prices: &[ModifierOption],
-        schedule: &[ScheduleWindow],
-        group_name: &str,
-        recipe_text: &str,
-        image_bytes: &[u8],
-        image_filename: &str,
-        existing_image_key: Option<&str>,
+        fields: &SaveMenuItemFields,
     ) -> Result<String, String> {
         if !actor.is_owner() && !actor.can_access_items() {
             return Err("Not allowed to manage items".into());
         }
-        let name = name.trim();
+        let name = fields.name.trim();
         if name.is_empty() {
             return Err("Name required".into());
         }
-        let sizes_only = !variations.is_empty() && !updating;
-        let product_id = if updating {
-            product_id.to_string()
+        let sizes_only = !fields.variations.is_empty() && !fields.updating;
+        let product_id = if fields.updating {
+            fields.product_id.clone()
         } else {
             domain::new_id()
         };
-        let was = if updating {
+        let was = if fields.updating {
             self.get_product(&product_id)?.map(|p| p.price)
         } else {
             None
         };
-        let photo = if image_bytes.is_empty() {
+        let photo = if fields.image_bytes.is_empty() {
             None
         } else {
-            Some(write_upload(image_filename, image_bytes)?)
+            Some(write_upload(&fields.image_filename, &fields.image_bytes)?)
         };
-        let mut image_key = existing_image_key
+        let mut image_key = fields
+            .existing_image_key
+            .as_deref()
             .filter(|k| !k.starts_with("pending_custom:"))
             .map(|k| k.to_string());
         if let Some(src) = photo.as_ref()
@@ -1833,33 +1773,37 @@ impl Store {
         {
             image_key = Some(self.import_item_image(&product_id, src.path())?);
         }
-        let tax_rate = self.resolve_tax_rate(tax_text)?;
-        let category_id = self.resolve_category_id(category_id, category_name)?;
-        if !category_photo_bytes.is_empty() && !category_id.is_empty() {
-            let photo = write_upload(category_photo_filename, category_photo_bytes)?;
+        let tax_rate = self.resolve_tax_rate(&fields.tax_text)?;
+        let category_id =
+            self.resolve_category_id(&fields.category_id, &fields.category_name)?;
+        if !fields.category_photo_bytes.is_empty() && !category_id.is_empty() {
+            let photo = write_upload(
+                &fields.category_photo_filename,
+                &fields.category_photo_bytes,
+            )?;
             self.set_category_photo_if_missing(&category_id, photo.path())?;
         }
-        let station_id = self.resolve_station_id(station_name)?;
-        let mut product = if updating {
+        let station_id = self.resolve_station_id(&fields.station_name)?;
+        let mut product = if fields.updating {
             self.get_product(&product_id)?
                 .ok_or_else(|| "That item is no longer in Items".to_string())?
         } else {
-            Product::new_basic(product_id, name, Money(price_paise))
+            Product::new_basic(product_id, name, Money(fields.price_paise))
         };
         product.name = name.to_string();
-        product.price = Money(price_paise);
-        product.unit_label = unit_label.trim().to_string();
-        product.kind = if resale {
+        product.price = Money(fields.price_paise);
+        product.unit_label = fields.unit_label.trim().to_string();
+        product.kind = if fields.resale {
             domain::ITEM_KIND_RESALE
         } else {
             domain::ITEM_KIND_DISH
         }
         .into();
-        if resale && !product.tracks_stock() {
+        if fields.resale && !product.tracks_stock() {
             product.stock_qty = 0;
         }
         product.image_key = image_key;
-        product.set_aliases(aliases);
+        product.set_aliases(&fields.aliases);
         if let Some(rate) = &tax_rate {
             product.tax_rate_id = rate.id.clone();
             product.tax_bps = rate.bps;
@@ -1869,13 +1813,17 @@ impl Store {
         }
         product.category_id = category_id;
         product.station_id = station_id;
-        product.set_modifier_groups(modifier_groups);
-        product.set_area_prices(area_prices);
-        product.set_schedule(schedule);
-        product.group_name = group_name.trim().to_string();
+        product.set_modifier_groups(&fields.modifier_groups);
+        product.set_area_prices(&fields.area_prices);
+        product.set_schedule(&fields.schedule);
+        product.group_name = fields.group_name.trim().to_string();
         if !sizes_only {
             self.upsert_product(&product)?;
-            let verb = if updating { "menu.update" } else { "menu.add" };
+            let verb = if fields.updating {
+                "menu.update"
+            } else {
+                "menu.add"
+            };
             let detail = match was {
                 Some(old) if old != product.price => {
                     let currency = self.locale_settings()?.currency;
@@ -1890,22 +1838,29 @@ impl Store {
                 _ => product.name.clone(),
             };
             self.audit(actor, verb, &detail)?;
-            if !recipe_text.trim().is_empty() || !self.recipe(&product.id)?.is_empty() {
-                self.set_recipe_from_text(&product.id, recipe_text, actor)?;
+            if !fields.recipe_text.trim().is_empty() || !self.recipe(&product.id)?.is_empty() {
+                self.set_recipe_from_text(&product.id, &fields.recipe_text, actor)?;
             }
         }
         let photo_path = photo.as_ref().map(|f| f.path().to_path_buf()).or_else(|| {
-            existing_image_key
+            fields
+                .existing_image_key
+                .as_deref()
                 .and_then(|k| k.strip_prefix("custom:"))
                 .and_then(|file| self.item_images_dir().ok().map(|d| d.join(file)))
         });
-        let sizes = if variations.is_empty() {
+        let sizes = if fields.variations.is_empty() {
             Vec::new()
         } else {
-            self.add_variant_items(&product, variations, photo_path.as_deref(), actor)?
+            self.add_variant_items(
+                &product,
+                &fields.variations,
+                photo_path.as_deref(),
+                actor,
+            )?
         };
         let size_names = sizes.iter().map(|p| p.name.as_str()).collect::<Vec<_>>().join(", ");
-        Ok(match (updating, sizes.is_empty()) {
+        Ok(match (fields.updating, sizes.is_empty()) {
             (true, true) => format!("Updated {}", product.name),
             (false, true) => format!("Added {}", product.name),
             (true, false) => format!("Updated {} · added {size_names}", product.name),

@@ -110,7 +110,7 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 | A8 | **Export template** in Moklanjo, Kirano, Tabiyat (Khaynjo has it; "Khaynjo first, then the other three") | Decide, then Agent | ◇ `APP_MATURITY.md` owner queue |
 | A9 | **A real SIM**: pair a phone, send one SMS, watch it arrive, in each of the four apps. Sent messages stay "submitted" (the gateway does not report delivery) | Owner | Tracker § Owner's test round 1 |
 | A10 | **Cloud client in Moklanjo, Kirano, Tabiyat** with a shop id, per-shop sign-in state and entitlement, after their clouds are ported (3.3) | Decide, then Agent | Tracker decision 9 |
-| A11 | **Clippy** was not run this wave; run `cargo clippy` per app and fix what is real | Agent | ✔ not run |
+| A11 | **Clippy** on Khaynjo: `cargo clippy -p kumkaj-khaynjo --all-targets` clean; no `#[allow(clippy::…)]` — large enums boxed, fat arg lists folded into param structs | Agent | ✔ done |
 | A12 | **Apple (iOS/macOS)**: stay in the product and keep writing the code (`./scripts/package-apple-scaffold.sh`). Signed packages and the on-device check wait until a Mac is here — lack of that hardware is why the store listing is later, not a reason to leave Apple out | Ext + Agent | ✔ `DEV.md` § Publish checklist 7 |
 | A13 | Deliberately not done: encrypted backups / DB at rest, mDNS / IPv6 / other subnets, hash-chained audit, zero-downtime migration, GSTR/e-invoice, FIFO valuation | — | ◇ `PRODUCTION_STATE_FOR_OFFLINE_USAGE.md` § 4 "Deliberately not done" — a lost USB stick exposes the books; say so to the owner |
 

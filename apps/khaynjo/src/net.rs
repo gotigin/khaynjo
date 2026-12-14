@@ -857,7 +857,7 @@ pub fn serve(listener: TcpListener, db_path: PathBuf, keep_going: &dyn Fn() -> b
             }
             Err(e) => {
                 eprintln!("Kumkaj LAN accept: {e}");
-                diag::warn(Cat::Lan, "lan_accept", &e.to_string());
+                diag::warn(Cat::Lan, "lan_accept", e.to_string());
                 thread::sleep(Duration::from_millis(80));
             }
         }
@@ -2892,11 +2892,10 @@ fn public_lan_page(store: &Store, req: &Request) -> Result<Option<Reply>, String
 }
 
 fn form_or_json_str(body: &str, key: &str) -> String {
-    if let Ok(v) = serde_json::from_str::<serde_json::Value>(body) {
-        if let Some(s) = v.get(key).and_then(|x| x.as_str()) {
+    if let Ok(v) = serde_json::from_str::<serde_json::Value>(body)
+        && let Some(s) = v.get(key).and_then(|x| x.as_str()) {
             return s.to_string();
         }
-    }
     body.split('&')
         .filter_map(|p| p.split_once('='))
         .find(|(k, _)| *k == key)
@@ -2905,11 +2904,10 @@ fn form_or_json_str(body: &str, key: &str) -> String {
 }
 
 fn form_or_json_i64(body: &str, key: &str) -> Option<i64> {
-    if let Ok(v) = serde_json::from_str::<serde_json::Value>(body) {
-        if let Some(n) = v.get(key).and_then(|x| x.as_i64()) {
+    if let Ok(v) = serde_json::from_str::<serde_json::Value>(body)
+        && let Some(n) = v.get(key).and_then(|x| x.as_i64()) {
             return Some(n);
         }
-    }
     form_or_json_str(body, key).parse().ok()
 }
 
@@ -3147,8 +3145,8 @@ pub fn client_pair(
             code: "wrong_shop".into(),
         });
     }
-    if let Some(expect) = expect_server_id.map(str::trim).filter(|s| !s.is_empty()) {
-        if hello.server_id != expect {
+    if let Some(expect) = expect_server_id.map(str::trim).filter(|s| !s.is_empty())
+        && hello.server_id != expect {
             let venue = hello.venue.trim();
             let message = if venue.is_empty() {
                 "That address answered as a different shop than the one you picked — Find again and tap Use on the right row".to_string()
@@ -3162,7 +3160,6 @@ pub fn client_pair(
                 code: "wrong_shop".into(),
             });
         }
-    }
     let code = normalize_pair_code(code);
     if code.is_empty() {
         return Err(LanError::Refused {
@@ -3527,8 +3524,8 @@ fn scan_for_servers(addrs: Vec<SocketAddr>) -> Vec<FoundServer> {
     for w in workers {
         let _ = w.join();
     }
-    let out = found.lock().unwrap().clone();
-    out
+    
+    found.lock().unwrap().clone()
 }
 
 #[cfg(test)]

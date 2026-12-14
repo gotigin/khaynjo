@@ -53,8 +53,8 @@ impl Widget for InfoHelp {
         }
 
         let uid = self.widget_uid();
-        if let Event::Actions(actions) = event {
-            if self.view.button(cx, ids!(tip_btn)).clicked(actions) {
+        if let Event::Actions(actions) = event
+            && self.view.button(cx, ids!(tip_btn)).clicked(actions) {
                 let rect = self.view.button(cx, ids!(tip_btn)).area().rect(cx);
                 cx.widget_action(
                     uid,
@@ -65,7 +65,6 @@ impl Widget for InfoHelp {
                     },
                 );
             }
-        }
 
         match event {
             Event::MouseMove(_) => {
@@ -88,12 +87,11 @@ impl Widget for InfoHelp {
                     }
                 }
             }
-            Event::MouseLeave(_) | Event::ClearHover => {
-                if self.hovered {
+            Event::MouseLeave(_) | Event::ClearHover
+                if self.hovered => {
                     self.hovered = false;
                     cx.widget_action(uid, TooltipAction::HoverOut);
                 }
-            }
             _ => {}
         }
     }

@@ -660,7 +660,7 @@ impl AppState {
         if self.device_role == DeviceRole::Client {
             let op = BooksOp::SetNavLayout { hidden, order };
             let label = op.label();
-            self.lan_job("/books", &op, label.into(), done, phone::Follow::Refresh, false)?;
+            self.lan_job("/books", &op, label, done, phone::Follow::Refresh, false)?;
             return Ok(());
         }
         let store = self.store.as_ref().ok_or("No store")?;
@@ -1036,11 +1036,10 @@ impl AppState {
             // running_lines never stored station_id — restore from the ticket
             // so Print selected again hits the same printer as Send KOT.
             for line in &mut self.cart.lines {
-                if line.station_id.trim().is_empty() {
-                    if let Some(sid) = station_by_kot.get(&line.kot_id) {
+                if line.station_id.trim().is_empty()
+                    && let Some(sid) = station_by_kot.get(&line.kot_id) {
                         line.station_id = sid.clone();
                     }
-                }
             }
         }
         // Session picks (Client before Server ack, or mid-action): overlay the
@@ -1225,11 +1224,10 @@ impl AppState {
                 })
                 .ok();
             self.refresh_live_lists();
-            if let Some(tid) = bill_table {
-                if self.selected_table_id.as_deref() == Some(tid.as_str()) {
+            if let Some(tid) = bill_table
+                && self.selected_table_id.as_deref() == Some(tid.as_str()) {
                     let _ = self.load_table_cart(&tid);
                 }
-            }
             return Ok(Acted::Here(text));
         }
         // Other devices on `/wait` see the bump / seat / cancel at once.
@@ -1335,12 +1333,11 @@ impl AppState {
                     .collect();
                 let mut areas: Vec<String> = Vec::new();
                 for t in &self.tables {
-                    if !t.area.is_empty() && !areas.contains(&t.area) {
-                        if enabled.is_empty() || enabled.iter().any(|e| e.eq_ignore_ascii_case(&t.area))
+                    if !t.area.is_empty() && !areas.contains(&t.area)
+                        && (enabled.is_empty() || enabled.iter().any(|e| e.eq_ignore_ascii_case(&t.area)))
                         {
                             areas.push(t.area.clone());
                         }
-                    }
                 }
                 for a in enabled {
                     if !areas.iter().any(|x| x.eq_ignore_ascii_case(&a)) {
@@ -1612,13 +1609,12 @@ impl AppState {
                     self.t("kot_preview_sample"),
                     "sample".to_string(),
                 )];
-                if let Some(store) = self.store.as_ref() {
-                    if let Ok(tickets) = store.list_recent_kot_tickets(16) {
+                if let Some(store) = self.store.as_ref()
+                    && let Ok(tickets) = store.list_recent_kot_tickets(16) {
                         for (id, label) in tickets {
                             rows.push(SuggestRow::new(label, format!("kot:{id}")));
                         }
                     }
-                }
                 rows
             }
             // Who took deliveries before, then the active staff.
@@ -1769,11 +1765,10 @@ impl AppState {
         if default.is_empty() || !self.stations.iter().any(|s| s.id == default) {
             return;
         }
-        if let Some(session) = self.session.as_ref() {
-            if !session.effective_features().allows_kot_station(&default) {
+        if let Some(session) = self.session.as_ref()
+            && !session.effective_features().allows_kot_station(&default) {
                 return;
             }
-        }
         let products = self.products.clone();
         let picked = &self.kot_line_station;
         for line in self
@@ -2000,7 +1995,7 @@ impl AppState {
             return out;
         }
         let in_category = |p: &&Product| match category {
-            Some(cat) => &p.category_id == cat,
+            Some(cat) => p.category_id == cat,
             None => true,
         };
         // Schedule visibility (breakfast windows…); sold-out still dims.

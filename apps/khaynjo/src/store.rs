@@ -210,6 +210,21 @@ pub struct SyncFreshness {
     pub paused: bool,
 }
 
+/// One pulled cloud event to park in `sync_inbox` (idempotent on `event_id`).
+#[derive(Clone, Copy, Debug)]
+pub struct SyncInboxEvent<'a> {
+    pub event_id: &'a str,
+    pub seq: i64,
+    pub books_id: &'a str,
+    pub device_id: &'a str,
+    pub branch_id: &'a str,
+    pub event_type: &'a str,
+    pub schema_ver: i32,
+    pub hlc: &'a str,
+    pub payload_json: &'a str,
+    pub received_at: &'a str,
+}
+
 /// Owner Settings: what intentional Backup wipe does with cloud.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CloudWipePolicy {
@@ -245,6 +260,46 @@ pub enum BackupWipeFollowUp {
     PausedAskRestore,
     WillAutoRestore,
     NeedsCloudDestroy { books_id: String },
+}
+
+/// One template item import — menu row + shared catalogue scratch.
+struct ImportTemplateItem<'a, 't> {
+    item: &'t crate::menu_templates::TemplateItem,
+    category_id: &'a str,
+    stations: &'a [KitchenStation],
+    rates: &'a [TaxRate],
+    resolve: &'a dyn Fn(&str) -> Option<PathBuf>,
+    seen: &'a mut std::collections::HashSet<String>,
+    exported: bool,
+    added: &'a mut Vec<(String, &'t crate::menu_templates::TemplateItem)>,
+    summary: &'a mut CatalogueImport,
+}
+
+/// One attachment row insert — photo or file — kept as a bundle so the
+/// helper stays under clippy's argument budget without packing tricks.
+struct AttachmentInsert<'a> {
+    id: &'a str,
+    entity: AttachmentEntity,
+    entity_id: &'a str,
+    times: &'a EventTimes,
+    kind: AttachmentKind,
+    label: &'a str,
+    body: &'a str,
+    stored_name: &'a str,
+    mime: &'a str,
+    bytes: i64,
+    actor: &'a StaffMember,
+}
+
+/// Sale write inputs shared by finalize paths (tenders, redeem, plain pay).
+struct SaleWrite<'a> {
+    draft: &'a SaleDraft,
+    pay: PayMethod,
+    table_id: Option<&'a str>,
+    customer_id: Option<&'a str>,
+    actor: &'a StaffMember,
+    parts: &'a [(PayMethod, i64)],
+    redeem: &'a SaleRedeem,
 }
 
 /// Everything needed to create one staff member. Kept together so the hire
@@ -2070,7 +2125,7 @@ impl Store {
         );
         crate::print_share::append_bill_field(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Header,
             &self.bill_header()?,
             rtl,
@@ -2085,7 +2140,7 @@ impl Store {
             };
             crate::print_share::append_bill_styled(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Title,
                 &title,
                 rtl,
@@ -2098,7 +2153,7 @@ impl Store {
             };
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Title,
                 &title,
                 rtl,
@@ -2107,7 +2162,7 @@ impl Store {
         if !fmt.fssai.trim().is_empty() {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Fssai,
                 &format!("FSSAI Lic. No: {}", fmt.fssai.trim()),
                 rtl,
@@ -2117,7 +2172,7 @@ impl Store {
         if !business_id.is_empty() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Fssai,
                 &format!("{} {business_id}", fiscal_settings.business_id_label),
                 rtl,
@@ -2126,7 +2181,7 @@ impl Store {
         if !sale.invoice_no.trim().is_empty() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::BillNo,
                 &format!("Invoice no: {}", sale.invoice_no.trim()),
                 rtl,
@@ -2138,7 +2193,7 @@ impl Store {
         ) {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::BillNo,
                 &line,
                 rtl,
@@ -2150,7 +2205,7 @@ impl Store {
         ) {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Time,
                 &line,
                 rtl,
@@ -2174,7 +2229,7 @@ impl Store {
             {
                 crate::print_share::append_bill_field(
                     &mut out,
-                    &fmt,
+                    fmt,
                     crate::print_share::BillStyleField::Customer,
                     &line,
                     rtl,
@@ -2183,7 +2238,7 @@ impl Store {
             if !phone.is_empty() {
                 crate::print_share::append_bill_like(
                     &mut out,
-                    &fmt,
+                    fmt,
                     crate::print_share::BillStyleField::Customer,
                     &format!("Phone: {phone}"),
                     rtl,
@@ -2194,7 +2249,7 @@ impl Store {
         {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Customer,
                 &line,
                 rtl,
@@ -2206,7 +2261,7 @@ impl Store {
         };
         crate::print_share::append_bill_like(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Title,
             &format!("Bill type: {lane_label}"),
             rtl,
@@ -2215,7 +2270,7 @@ impl Store {
             let order_kind = crate::domain::OrderType::parse(&sale.order_type);
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Table,
                 &format!("Order: {}", order_kind.label()),
                 rtl,
@@ -2242,7 +2297,7 @@ impl Store {
                     {
                         crate::print_share::append_bill_field(
                             &mut out,
-                            &fmt,
+                            fmt,
                             crate::print_share::BillStyleField::Table,
                             &line,
                             rtl,
@@ -2253,7 +2308,7 @@ impl Store {
         }
         crate::print_share::append_bill_like(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Items,
             "--------------------",
             rtl,
@@ -2285,11 +2340,11 @@ impl Store {
                 printed.push(line.clone());
             }
         }
-        let item_header = crate::print_share::format_bill_item_header(&fmt);
+        let item_header = crate::print_share::format_bill_item_header(fmt);
         if !item_header.is_empty() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Items,
                 &item_header,
                 rtl,
@@ -2310,7 +2365,7 @@ impl Store {
             // Names stay as stored (incl. Gujarati/Hindi). Standard print
             // rasterizes with bundled Noto — never depends on the printer font.
             let row = crate::print_share::format_bill_item_block(
-                &fmt,
+                fmt,
                 crate::print_share::BillItemPieces {
                     name: &line.name,
                     qty,
@@ -2322,7 +2377,7 @@ impl Store {
             if !row.is_empty() {
                 crate::print_share::append_bill_field(
                     &mut out,
-                    &fmt,
+                    fmt,
                     crate::print_share::BillStyleField::Items,
                     &row,
                     rtl,
@@ -2331,7 +2386,7 @@ impl Store {
         }
         crate::print_share::append_bill_like(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Items,
             "--------------------",
             rtl,
@@ -2340,7 +2395,7 @@ impl Store {
         // item columns; the other amounts follow Sub total's place
         // (print_share::BillTotalRows).
         use crate::print_share::BillTotalKind;
-        let mut totals = crate::print_share::BillTotalRows::new(&fmt);
+        let mut totals = crate::print_share::BillTotalRows::new(fmt);
         // A caption and its amount, as the line reads on its own.
         let amount_line = |caption: &str, paise: i64| {
             let amount = Money(paise).format_localized(&currency, &fiscal_settings);
@@ -2377,8 +2432,8 @@ impl Store {
                 let (joined, amount) = amount_line(name, *amount);
                 totals.amount(name, &amount, &joined);
             }
-            let (joined, amount) = amount_line(&tax_label, sale.tax_paise);
-            totals.amount(&tax_label, &amount, &joined);
+            let (joined, amount) = amount_line(tax_label, sale.tax_paise);
+            totals.amount(tax_label, &amount, &joined);
         }
         if sale.service_paise > 0 {
             let (joined, amount) = amount_line("Service", sale.service_paise);
@@ -2412,7 +2467,7 @@ impl Store {
         for line in totals.finish() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Total,
                 &line,
                 rtl,
@@ -2421,7 +2476,7 @@ impl Store {
         if sale.order_type() != OrderType::Counter {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Table,
                 sale.order_type().label(),
                 rtl,
@@ -2435,7 +2490,7 @@ impl Store {
         ) {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Cashier,
                 &line,
                 rtl,
@@ -2464,7 +2519,7 @@ impl Store {
         if discount > 0 {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Total,
                 &format!("Discount −{} ({discount_reason})", m(discount)),
                 rtl,
@@ -2473,7 +2528,7 @@ impl Store {
         if tendered > 0 {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Total,
                 &format!("Paid {} · Change {}", m(tendered), m(change)),
                 rtl,
@@ -2482,7 +2537,7 @@ impl Store {
         if tip > 0 {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Total,
                 &format!("Tip {} (thank you)", m(tip)),
                 rtl,
@@ -2490,7 +2545,7 @@ impl Store {
         }
         crate::print_share::append_bill_field(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Footer,
             &fmt.footer,
             rtl,
@@ -2498,7 +2553,7 @@ impl Store {
         if self.print_stamp_path()?.is_some() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Footer,
                 "[Stamp]",
                 rtl,
@@ -2507,7 +2562,7 @@ impl Store {
         if self.payment_qr_path()?.is_some() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Upi,
                 "[Payment QR]",
                 rtl,
@@ -2515,14 +2570,14 @@ impl Store {
         } else if !fmt.upi_vpa.trim().is_empty() {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Upi,
                 &format!("UPI: {}", fmt.upi_vpa.trim()),
                 rtl,
             );
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Upi,
                 &fmt.upi_payee,
                 rtl,
@@ -2531,13 +2586,13 @@ impl Store {
         if is_invoice {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Footer,
                 "— End of invoice —",
                 rtl,
             );
         }
-        out.push_str(&crate::print_share::bill_stage_finish(&fmt, rtl));
+        out.push_str(&crate::print_share::bill_stage_finish(fmt, rtl));
         let attach = self.attachments_summary_text(AttachmentEntity::Sale, sale_id)?;
         if !attach.is_empty() {
             out.push_str(&attach);
@@ -3948,9 +4003,7 @@ impl Store {
             .unwrap_or_else(|| "printer".into());
         let place = match key {
             crate::print_share::RouteKey::Bill => "Bill".to_string(),
-            crate::print_share::RouteKey::Kot { station_id } if station_id.is_empty() => {
-                "Kitchen".to_string()
-            }
+            crate::print_share::RouteKey::Kot { station_id: "" } => "Kitchen".to_string(),
             crate::print_share::RouteKey::Kot { station_id } => self
                 .list_stations()
                 .ok()
@@ -4279,7 +4332,15 @@ impl Store {
             // Legacy row label; receipt lists each tender from sale_payments.
             PayMethod::Split
         };
-        self.write_sale(draft, pay, table_id, customer_id, actor, parts, redeem)
+        self.write_sale(SaleWrite {
+            draft,
+            pay,
+            table_id,
+            customer_id,
+            actor,
+            parts,
+            redeem,
+        })
     }
 
     /// Old name — prefer `finalize_sale_tenders`.
@@ -6504,10 +6565,10 @@ impl Store {
     /// allowed. Default **on** — complimentary / owner-wish free covers, and
     /// free menu items, still write a completed sale so Frequent can rank them.
     pub fn allow_zero_sales(&self) -> Result<bool, String> {
-        Ok(match self.meta_get("allow_zero_sales")?.as_deref() {
-            Some("0") | Some("false") | Some("off") => false,
-            _ => true,
-        })
+        Ok(!matches!(
+            self.meta_get("allow_zero_sales")?.as_deref(),
+            Some("0") | Some("false") | Some("off")
+        ))
     }
 
     pub fn set_allow_zero_sales(
@@ -6763,22 +6824,20 @@ impl Store {
     /// guest display / HTML bill faces). Empty string when neither is set.
     pub fn print_brand_kit_html(&self) -> Result<String, String> {
         let mut parts = String::new();
-        if let Some(path) = self.print_stamp_path()? {
-            if let Ok(bytes) = fs::read(&path) {
+        if let Some(path) = self.print_stamp_path()?
+            && let Ok(bytes) = fs::read(&path) {
                 parts.push_str(&format!(
                     "<p class=\"brand-stamp\"><img alt=\"Stamp\" src=\"data:image/webp;base64,{}\"/></p>",
                     ops::base64_encode(&bytes)
                 ));
             }
-        }
-        if let Some(path) = self.payment_qr_path()? {
-            if let Ok(bytes) = fs::read(&path) {
+        if let Some(path) = self.payment_qr_path()?
+            && let Ok(bytes) = fs::read(&path) {
                 parts.push_str(&format!(
                     "<p class=\"brand-pay-qr\"><img alt=\"Payment QR\" src=\"data:image/webp;base64,{}\"/></p>",
                     ops::base64_encode(&bytes)
                 ));
             }
-        }
         Ok(parts)
     }
 
@@ -7043,12 +7102,11 @@ impl Store {
                 }
                 None => {
                     let mut c = self.add_category(&dish.folder)?;
-                    if dish.path.is_file() {
-                        if let Ok(key) = self.import_category_image(&c.id, &dish.path) {
+                    if dish.path.is_file()
+                        && let Ok(key) = self.import_category_image(&c.id, &dish.path) {
                             self.set_category_image(&c.id, &key)?;
                             c.image_key = key;
                         }
-                    }
                     summary.categories_added += 1;
                     let id = c.id.clone();
                     categories.push(c);
@@ -7064,11 +7122,10 @@ impl Store {
             p.category_id = cat_id;
             // Encode the photo before the upsert so we never sit in a write txn
             // across image codecs.
-            if dish.path.is_file() {
-                if let Ok(key) = self.import_item_image(&p.id, &dish.path) {
+            if dish.path.is_file()
+                && let Ok(key) = self.import_item_image(&p.id, &dish.path) {
                     p.image_key.replace(key);
                 }
-            }
             self.upsert_product(&p)?;
             summary.items_added += 1;
             report_import_progress(i + 1, total)?;
@@ -7137,22 +7194,20 @@ impl Store {
             {
                 Some(c) => {
                     let _ = self.set_category_aliases_if_empty(&c.id, &cat_spec.aliases);
-                    if c.image_key.is_empty() {
-                        if let Some(path) = resolve(&cat_spec.image) {
+                    if c.image_key.is_empty()
+                        && let Some(path) = resolve(&cat_spec.image) {
                             let _ = self.set_category_photo_if_missing(&c.id, &path);
                         }
-                    }
                     c.id.clone()
                 }
                 None => {
                     let mut c = self.add_category(cat_name)?;
                     let _ = self.set_category_aliases_if_empty(&c.id, &cat_spec.aliases);
-                    if let Some(path) = resolve(&cat_spec.image) {
-                        if let Ok(key) = self.import_category_image(&c.id, &path) {
+                    if let Some(path) = resolve(&cat_spec.image)
+                        && let Ok(key) = self.import_category_image(&c.id, &path) {
                             self.set_category_image(&c.id, &key)?;
                             c.image_key = key;
                         }
-                    }
                     summary.categories_added += 1;
                     let id = c.id.clone();
                     categories.push(c);
@@ -7162,19 +7217,33 @@ impl Store {
             step += 1;
             report_import_progress(step.min(total), total)?;
             for item in &cat_spec.items {
-                self.import_template_item(
-                    item, &cat_id, &stations, &rates, &resolve, &mut seen, exported, &mut added,
-                    &mut summary,
-                )?;
+                self.import_template_item(ImportTemplateItem {
+                    item,
+                    category_id: &cat_id,
+                    stations: &stations,
+                    rates: &rates,
+                    resolve: &resolve,
+                    seen: &mut seen,
+                    exported,
+                    added: &mut added,
+                    summary: &mut summary,
+                })?;
                 step += 1;
                 report_import_progress(step.min(total), total)?;
             }
         }
         for item in &tmpl.items {
-            self.import_template_item(
-                item, "", &stations, &rates, &resolve, &mut seen, exported, &mut added,
-                &mut summary,
-            )?;
+            self.import_template_item(ImportTemplateItem {
+                item,
+                category_id: "",
+                stations: &stations,
+                rates: &rates,
+                resolve: &resolve,
+                seen: &mut seen,
+                exported,
+                added: &mut added,
+                summary: &mut summary,
+            })?;
             step += 1;
             report_import_progress(step.min(total), total)?;
         }
@@ -7184,19 +7253,21 @@ impl Store {
     }
 
     /// One template item into the menu (see [`Self::import_menu_template_in`]).
-    #[allow(clippy::too_many_arguments)]
     fn import_template_item<'t>(
         &self,
-        item: &'t crate::menu_templates::TemplateItem,
-        category_id: &str,
-        stations: &[KitchenStation],
-        rates: &[TaxRate],
-        resolve: &dyn Fn(&str) -> Option<PathBuf>,
-        seen: &mut std::collections::HashSet<String>,
-        exported: bool,
-        added: &mut Vec<(String, &'t crate::menu_templates::TemplateItem)>,
-        summary: &mut CatalogueImport,
+        job: ImportTemplateItem<'_, 't>,
     ) -> Result<(), String> {
+        let ImportTemplateItem {
+            item,
+            category_id,
+            stations,
+            rates,
+            resolve,
+            seen,
+            exported,
+            added,
+            summary,
+        } = job;
         let name = item.name.trim();
         if name.is_empty() {
             return Ok(());
@@ -7208,11 +7279,10 @@ impl Store {
             return Ok(());
         }
         let mut p = self.product_from_template_item(item, category_id, stations, rates);
-        if let Some(path) = resolve(&item.image) {
-            if let Ok(key) = self.import_item_image(&p.id, &path) {
+        if let Some(path) = resolve(&item.image)
+            && let Ok(key) = self.import_item_image(&p.id, &path) {
                 p.image_key = Some(key);
             }
-        }
         self.upsert_product(&p)?;
         added.push((p.id.clone(), item));
         summary.items_added += 1;
@@ -7273,15 +7343,13 @@ impl Store {
     /// picked as the category brings its photo (the owner's own photo is
     /// never replaced). Returns whether a photo was set.
     pub fn set_category_photo_if_missing(&self, category_id: &str, source: &Path) -> Result<bool, String> {
-        let has_photo = self
+        let has_photo = !self
             .list_categories()?
             .into_iter()
             .find(|c| c.id == category_id)
             .ok_or_else(|| "Category not found".to_string())?
             .image_key
-            .trim()
-            .len()
-            > 0;
+            .trim().is_empty();
         if has_photo {
             return Ok(false);
         }
@@ -7438,11 +7506,10 @@ impl Store {
         if n == 0 {
             return Err("Product not found".into());
         }
-        if let Some(product) = self.get_product(product_id)? {
-            if let Ok(json) = serde_json::to_string(&product) {
+        if let Some(product) = self.get_product(product_id)?
+            && let Ok(json) = serde_json::to_string(&product) {
                 let _ = self.enqueue_outbox("product.upsert", &json);
             }
-        }
         Ok(())
     }
 
@@ -8010,8 +8077,8 @@ impl Store {
                 params![server_at, id],
             )
             .map_err(|e| e.to_string())?;
-        if let Some((event_type, payload)) = row {
-            if event_type == "sale.finalize" {
+        if let Some((event_type, payload)) = row
+            && event_type == "sale.finalize" {
                 let sale_id = serde_json::from_str::<Sale>(&payload)
                     .ok()
                     .map(|s| s.id)
@@ -8030,24 +8097,11 @@ impl Store {
                         .map_err(|e| e.to_string())?;
                 }
             }
-        }
         Ok(())
     }
 
     /// Persist a pulled cloud event (idempotent on event_id).
-    pub fn upsert_sync_inbox(
-        &self,
-        event_id: &str,
-        seq: i64,
-        books_id: &str,
-        device_id: &str,
-        branch_id: &str,
-        event_type: &str,
-        schema_ver: i32,
-        hlc: &str,
-        payload_json: &str,
-        received_at: &str,
-    ) -> Result<(), String> {
+    pub fn upsert_sync_inbox(&self, ev: SyncInboxEvent<'_>) -> Result<(), String> {
         self.conn
             .execute(
                 "INSERT INTO sync_inbox(
@@ -8059,16 +8113,16 @@ impl Store {
                     payload_json = excluded.payload_json,
                     received_at = excluded.received_at",
                 params![
-                    event_id,
-                    seq,
-                    books_id,
-                    device_id,
-                    branch_id,
-                    event_type,
-                    schema_ver,
-                    hlc,
-                    payload_json,
-                    received_at
+                    ev.event_id,
+                    ev.seq,
+                    ev.books_id,
+                    ev.device_id,
+                    ev.branch_id,
+                    ev.event_type,
+                    ev.schema_ver,
+                    ev.hlc,
+                    ev.payload_json,
+                    ev.received_at
                 ],
             )
             .map_err(|e| e.to_string())?;
@@ -8877,19 +8931,19 @@ impl Store {
         } else {
             label.trim().to_string()
         };
-        self.insert_attachment_row(
-            &id,
+        self.insert_attachment_row(AttachmentInsert {
+            id: &id,
             entity,
             entity_id,
-            &times,
-            AttachmentKind::Image,
-            &label,
-            "",
-            &stored_name,
-            "image/webp",
+            times: &times,
+            kind: AttachmentKind::Image,
+            label: &label,
+            body: "",
+            stored_name: &stored_name,
+            mime: "image/webp",
             bytes,
             actor,
-        )?;
+        })?;
         self.get_attachment(&id)?
             .ok_or_else(|| "Photo missing after insert".into())
     }
@@ -8936,37 +8990,24 @@ impl Store {
         } else {
             label.trim().to_string()
         };
-        self.insert_attachment_row(
-            &id,
+        self.insert_attachment_row(AttachmentInsert {
+            id: &id,
             entity,
             entity_id,
-            &times,
-            AttachmentKind::File,
-            &label,
-            "",
-            &stored_name,
+            times: &times,
+            kind: AttachmentKind::File,
+            label: &label,
+            body: "",
+            stored_name: &stored_name,
             mime,
             bytes,
             actor,
-        )?;
+        })?;
         self.get_attachment(&id)?
             .ok_or_else(|| "File missing after insert".into())
     }
 
-    fn insert_attachment_row(
-        &self,
-        id: &str,
-        entity: AttachmentEntity,
-        entity_id: &str,
-        times: &EventTimes,
-        kind: AttachmentKind,
-        label: &str,
-        body: &str,
-        stored_name: &str,
-        mime: &str,
-        bytes: i64,
-        actor: &StaffMember,
-    ) -> Result<(), String> {
+    fn insert_attachment_row(&self, row: AttachmentInsert<'_>) -> Result<(), String> {
         self.conn
             .execute(
                 "INSERT INTO entry_attachments(
@@ -8974,20 +9015,20 @@ impl Store {
                     kind, label, body, stored_name, mime, bytes, actor_id, actor_name
                  ) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14)",
                 params![
-                    id,
-                    entity.as_str(),
-                    entity_id,
-                    times.user_at,
-                    times.user_at,
-                    times.device_at,
-                    kind.as_str(),
-                    label,
-                    body,
-                    stored_name,
-                    mime,
-                    bytes,
-                    actor.id,
-                    actor.name
+                    row.id,
+                    row.entity.as_str(),
+                    row.entity_id,
+                    row.times.user_at,
+                    row.times.user_at,
+                    row.times.device_at,
+                    row.kind.as_str(),
+                    row.label,
+                    row.body,
+                    row.stored_name,
+                    row.mime,
+                    row.bytes,
+                    row.actor.id,
+                    row.actor.name
                 ],
             )
             .map_err(|e| e.to_string())?;
@@ -9034,16 +9075,14 @@ impl Store {
 
     pub fn delete_attachment(&self, id: &str) -> Result<(), String> {
         self.assert_server_writer("Delete attachment")?;
-        if let Some(att) = self.get_attachment(id)? {
-            if !att.stored_name.is_empty() {
-                if let Some(entity) = AttachmentEntity::parse(&att.entity_kind) {
+        if let Some(att) = self.get_attachment(id)?
+            && !att.stored_name.is_empty()
+                && let Some(entity) = AttachmentEntity::parse(&att.entity_kind) {
                     let path = self
                         .attachment_entity_dir(entity, &att.entity_id)?
                         .join(&att.stored_name);
                     let _ = fs::remove_file(path);
                 }
-            }
-        }
         self.conn
             .execute("DELETE FROM entry_attachments WHERE id = ?1", params![id])
             .map_err(|e| e.to_string())?;
@@ -9093,15 +9132,16 @@ impl Store {
         customer_id: Option<&str>,
         actor: &StaffMember,
     ) -> Result<Sale, String> {
-        self.write_sale(
+        let redeem = SaleRedeem::default();
+        self.write_sale(SaleWrite {
             draft,
             pay,
             table_id,
             customer_id,
             actor,
-            &[],
-            &SaleRedeem::default(),
-        )
+            parts: &[],
+            redeem: &redeem,
+        })
     }
 
     /// Like [`Self::finalize_sale`], with loyalty / wallet / voucher debits
@@ -9115,7 +9155,15 @@ impl Store {
         actor: &StaffMember,
         redeem: &SaleRedeem,
     ) -> Result<Sale, String> {
-        self.write_sale(draft, pay, table_id, customer_id, actor, &[], redeem)
+        self.write_sale(SaleWrite {
+            draft,
+            pay,
+            table_id,
+            customer_id,
+            actor,
+            parts: &[],
+            redeem,
+        })
     }
 
     /// One sale, whole: every check (rights, stock, the table's order) is
@@ -9124,31 +9172,20 @@ impl Store {
     /// them should (the last plate of stock, the same table twice).
     /// Loyalty / wallet / voucher debits (when `redeem` is set) land in the
     /// same transaction — never before it.
-    fn write_sale(
-        &self,
-        draft: &SaleDraft,
-        pay: PayMethod,
-        table_id: Option<&str>,
-        customer_id: Option<&str>,
-        actor: &StaffMember,
-        parts: &[(PayMethod, i64)],
-        redeem: &SaleRedeem,
-    ) -> Result<Sale, String> {
-        self.in_transaction(|| {
-            self.write_sale_unit(draft, pay, table_id, customer_id, actor, parts, redeem)
-        })
+    fn write_sale(&self, sale: SaleWrite<'_>) -> Result<Sale, String> {
+        self.in_transaction(|| self.write_sale_unit(sale))
     }
 
-    fn write_sale_unit(
-        &self,
-        draft: &SaleDraft,
-        pay: PayMethod,
-        table_id: Option<&str>,
-        customer_id: Option<&str>,
-        actor: &StaffMember,
-        parts: &[(PayMethod, i64)],
-        redeem: &SaleRedeem,
-    ) -> Result<Sale, String> {
+    fn write_sale_unit(&self, sale: SaleWrite<'_>) -> Result<Sale, String> {
+        let SaleWrite {
+            draft,
+            pay,
+            table_id,
+            customer_id,
+            actor,
+            parts,
+            redeem,
+        } = sale;
         if !self.can_finalize_on_device()? {
             return Err("Client is not paired to a Server — connect first".into());
         }
@@ -9970,13 +10007,15 @@ impl Store {
         sync_money::enqueue_sale_amend(
             &tx,
             &branch_id,
-            &sale,
-            reason,
-            &actor.id,
-            &actor.name,
-            &revised_at,
-            &revision_id,
-            &previous,
+            sync_money::SaleAmendComp {
+                sale: sale.clone(),
+                reason: reason.into(),
+                actor_id: actor.id.clone(),
+                actor_name: actor.name.clone(),
+                at: revised_at.clone(),
+                revision_id: revision_id.clone(),
+                previous: Some(previous),
+            },
         )?;
 
         tx.commit().map_err(|e| e.to_string())?;
@@ -10085,13 +10124,15 @@ impl Store {
             &tx,
             &branch_id,
             sync_money::SALE_VOID,
-            sale_id,
-            "voided",
-            reason,
-            &actor.id,
-            &actor.name,
-            &now,
-            credit,
+            sync_money::SaleMoneyComp {
+                sale_id: sale_id.into(),
+                status: "voided".into(),
+                reason: reason.into(),
+                actor_id: actor.id.clone(),
+                actor_name: actor.name.clone(),
+                at: now.clone(),
+                credit,
+            },
         )?;
         tx.commit().map_err(|e| e.to_string())?;
         Ok(())
@@ -10181,13 +10222,15 @@ impl Store {
             &tx,
             &branch_id,
             sync_money::SALE_UNDO,
-            sale_id,
-            "voided",
-            reason,
-            &actor.id,
-            &actor.name,
-            &now,
-            credit,
+            sync_money::SaleMoneyComp {
+                sale_id: sale_id.into(),
+                status: "voided".into(),
+                reason: reason.into(),
+                actor_id: actor.id.clone(),
+                actor_name: actor.name.clone(),
+                at: now.clone(),
+                credit,
+            },
         )?;
         tx.commit().map_err(|e| e.to_string())?;
         Ok(sale)
@@ -10243,13 +10286,15 @@ impl Store {
             &tx,
             &branch_id,
             sync_money::SALE_REFUND,
-            sale_id,
-            "refunded",
-            reason,
-            &actor.id,
-            &actor.name,
-            &now,
-            credit,
+            sync_money::SaleMoneyComp {
+                sale_id: sale_id.into(),
+                status: "refunded".into(),
+                reason: reason.into(),
+                actor_id: actor.id.clone(),
+                actor_name: actor.name.clone(),
+                at: now.clone(),
+                credit,
+            },
         )?;
         tx.commit().map_err(|e| e.to_string())?;
         Ok(())
@@ -10557,7 +10602,6 @@ impl Store {
             .collect())
     }
 
-    /// Unlock as Owner — PIN must match an active owner account.
     // ------------------------------------------------------------ LAN: Server
 
     /// Pair a phone: a fresh token (only its hash is kept here).
@@ -11100,11 +11144,10 @@ impl Store {
                 return Err("Choose a username that is not anyone's staff login".into());
             }
         }
-        if let Some(email) = self.meta_get("cloud_email")?.filter(|s| !s.trim().is_empty()) {
-            if email.eq_ignore_ascii_case(user) {
+        if let Some(email) = self.meta_get("cloud_email")?.filter(|s| !s.trim().is_empty())
+            && email.eq_ignore_ascii_case(user) {
                 return Err("Choose a username that is not your normal cloud email".into());
             }
-        }
         let hash = hash_pin(password)?;
         self.meta_set("duress_cloud_user", &user.to_ascii_lowercase())?;
         self.meta_set("duress_cloud_password_hash", &hash)?;
@@ -11589,26 +11632,23 @@ impl Store {
         if !actor.can_manage_team() {
             return Err("Not allowed to manage team".into());
         }
-        if let Some(tid) = target_id {
-            if tid == actor.id && !actor.is_owner() {
+        if let Some(tid) = target_id
+            && tid == actor.id && !actor.is_owner() {
                 return Err(
                     "You cannot change your own screens or rights — ask the Owner".into(),
                 );
             }
-        }
-        if let Some(role) = new_role {
-            if role.is_owner() {
+        if let Some(role) = new_role
+            && role.is_owner() {
                 return Err("Cannot create or assign Owner this way".into());
             }
-        }
         if actor.is_owner() {
             return Ok(());
         }
-        if let Some(role) = new_role {
-            if !role.is_at_most(actor.role) {
+        if let Some(role) = new_role
+            && !role.is_at_most(actor.role) {
                 return Err("Cannot give a job above your own".into());
             }
-        }
         let ceiling = actor.effective_features();
         if !new_features.screens_within(&ceiling) || !new_features.stations_within(&ceiling) {
             return Err("Cannot grant screens you do not have".into());
@@ -13004,7 +13044,6 @@ impl Store {
     /// one chosen open bill (bill-wise): the settle row carries the
     /// bill's sale id, capped at that bill's open amount; any remainder
     /// stays unlinked (FIFO) exactly as a plain settlement would.
-    #[allow(clippy::too_many_arguments)]
     pub fn settle_credit_against(
         &self,
         customer_id: &str,
@@ -13029,7 +13068,7 @@ impl Store {
         let bal = self.customer_balance(customer_id)?;
         let times = EventTimes::capture(None);
         let detail = if detail.trim().is_empty() {
-            format!("{}", pay.as_str())
+            pay.as_str().to_string()
         } else {
             detail.trim().to_string()
         };
@@ -13286,7 +13325,6 @@ impl Store {
 
     /// Like [`Self::settle_payable`], allocated to one chosen open
     /// purchase bill (capped at its open amount; remainder unlinked).
-    #[allow(clippy::too_many_arguments)]
     pub fn settle_payable_against(
         &self,
         party_id: &str,
@@ -13623,13 +13661,12 @@ impl Store {
         }
         let from_family = self.resolve_unit(&from_code).map(|(family, _)| family);
         let to_family = self.resolve_unit(&to_code).map(|(family, _)| family);
-        if let (Some(a), Some(b)) = (&from_family, &to_family) {
-            if a != b {
+        if let (Some(a), Some(b)) = (&from_family, &to_family)
+            && a != b {
                 return Err(format!(
                     "Cannot link {from_code} ({a}) to {to_code} ({b}) — different kinds of measure"
                 ));
             }
-        }
         if self.unit_reaches(&to_code, &from_code) {
             return Err(format!(
                 "That would make a loop — '{to_code}' already leads back to '{from_code}'"
@@ -13751,13 +13788,12 @@ impl Store {
             }
             if let Ok(mut stmt) = self.conn.prepare(
                 "SELECT to_code FROM unit_conversions WHERE from_code = ?1",
-            ) {
-                if let Ok(rows) = stmt.query_map(params![code], |row| row.get::<_, String>(0)) {
+            )
+                && let Ok(rows) = stmt.query_map(params![code], |row| row.get::<_, String>(0)) {
                     for to in rows.flatten() {
                         stack.push(to);
                     }
                 }
-            }
         }
         false
     }
@@ -14431,9 +14467,10 @@ pub struct CatalogueImport {
     pub items_kept: usize,
 }
 
+type ImportProgressNotify = crate::locks::Mutex<Option<fn(usize, usize)>>;
+
 /// Optional progress wake for long menu imports (UI sets this from a worker).
-static IMPORT_PROGRESS_NOTIFY: crate::locks::Mutex<Option<fn(usize, usize)>> =
-    crate::locks::Mutex::new(None);
+static IMPORT_PROGRESS_NOTIFY: ImportProgressNotify = crate::locks::Mutex::new(None);
 
 /// Optional cancel poll for long imports / shelf photo materialise.
 static IMPORT_CANCEL_CHECK: crate::locks::Mutex<Option<fn() -> bool>> =
@@ -14451,11 +14488,10 @@ pub fn set_import_cancel_check(f: Option<fn() -> bool>) {
 }
 
 fn import_cancelled() -> Result<(), String> {
-    if let Some(f) = *IMPORT_CANCEL_CHECK.lock().unwrap() {
-        if f() {
+    if let Some(f) = *IMPORT_CANCEL_CHECK.lock().unwrap()
+        && f() {
             return Err("Cancelled".into());
         }
-    }
     Ok(())
 }
 
@@ -14548,7 +14584,14 @@ fn restore_stock_for_sale(
         if moved == 0 {
             continue;
         }
-        let mv = stock_sync::StockMove::here(&product_id, qty, reason, "", who, sale_id, &branch_id, at);
+        let mv = stock_sync::StockMove::here(
+            &product_id,
+            qty,
+            reason,
+            "",
+            who,
+            (sale_id, &branch_id, at),
+        );
         stock_sync::write_stock_move(tx, &mv, "")?;
         moves.push(mv);
     }
@@ -14623,7 +14666,14 @@ fn apply_amend_stock(
             params![after, product_id],
         )
         .map_err(|e| e.to_string())?;
-        let mv = stock_sync::StockMove::here(&product_id, delta, "amend", "", who, sale_id, &branch_id, at);
+        let mv = stock_sync::StockMove::here(
+            &product_id,
+            delta,
+            "amend",
+            "",
+            who,
+            (sale_id, &branch_id, at),
+        );
         stock_sync::write_stock_move(tx, &mv, "")?;
         moves.push(mv);
     }
@@ -14984,16 +15034,14 @@ pub fn check_backup_file(path: &Path) -> Result<(), String> {
         return Err(format!("{} is another app's backup, not these books", path.display()));
     }
     let ver_raw = meta("schema_version");
-    if !ver_raw.is_empty() {
-        if let Ok(n) = ver_raw.trim().parse::<i64>() {
-            if n > SCHEMA_VERSION {
+    if !ver_raw.is_empty()
+        && let Ok(n) = ver_raw.trim().parse::<i64>()
+            && n > SCHEMA_VERSION {
                 return Err(format!(
                     "{} was made by a newer Khaynjo (schema {n}); this build opens up to schema {SCHEMA_VERSION}",
                     path.display()
                 ));
             }
-        }
-    }
     Ok(())
 }
 
@@ -15037,8 +15085,7 @@ pub fn free_space_bytes(path: &Path) -> Option<u64> {
         if unsafe { libc::statvfs(c_path.as_ptr(), &mut stat) } != 0 {
             return None;
         }
-        #[allow(clippy::unnecessary_cast)]
-        Some(stat.f_bavail as u64 * stat.f_frsize as u64)
+        Some(stat.f_bavail.saturating_mul(stat.f_frsize))
     }
     #[cfg(windows)]
     {
@@ -15695,17 +15742,17 @@ mod tests {
         // One expense, settled part bank + part cash (ground truth §18).
         let exp = store
             .add_expense_tenders(
-                150_00,
+                150 * 100,
                 "rent",
                 "office rent",
                 &owner,
-                &[(PayMethod::Bank, 75_00), (PayMethod::Cash, 75_00)],
+                &[(PayMethod::Bank, 75 * 100), (PayMethod::Cash, 75 * 100)],
             )
             .unwrap();
         let parts = store.expense_payments_for(&exp).unwrap();
         assert_eq!(parts.len(), 2);
         assert!(store
-            .add_expense_tenders(100_00, "rent", "", &owner, &[(PayMethod::Cash, 90_00)])
+            .add_expense_tenders(100 * 100, "rent", "", &owner, &[(PayMethod::Cash, 90 * 100)])
             .is_err());
 
         // Till: cash sale in, cash expense part out, till→bank out.
@@ -15717,11 +15764,11 @@ mod tests {
         store
             .finalize_sale(&draft, PayMethod::Cash, None, None, &owner)
             .unwrap();
-        assert_eq!(store.till_balance_paise().unwrap(), 25_00);
+        assert_eq!(store.till_balance_paise().unwrap(), 25 * 100);
         store
-            .post_money_movement(MoneyMoveKind::TillToBank, 10_00, "", &owner)
+            .post_money_movement(MoneyMoveKind::TillToBank, 10 * 100, "", &owner)
             .unwrap();
-        assert_eq!(store.till_balance_paise().unwrap(), 15_00);
+        assert_eq!(store.till_balance_paise().unwrap(), 15 * 100);
 
         // Bill-wise: two credit bills; unlinked settle washes FIFO,
         // linked settle closes against the chosen bill only.
@@ -15740,9 +15787,9 @@ mod tests {
         }
         let open = store.open_credit_bills(&party.id).unwrap();
         assert_eq!(open.len(), 2);
-        assert!(open.iter().all(|b| b.open_paise == 100_00));
+        assert!(open.iter().all(|b| b.open_paise == 100 * 100));
         store
-            .settle_credit(&party.id, 100_00, PayMethod::Cash, &owner, "")
+            .settle_credit(&party.id, 100 * 100, PayMethod::Cash, &owner, "")
             .unwrap();
         let open = store.open_credit_bills(&party.id).unwrap();
         assert_eq!(open.len(), 1);
@@ -15750,7 +15797,7 @@ mod tests {
         store
             .settle_credit_against(
                 &party.id,
-                40_00,
+                40 * 100,
                 PayMethod::Bank,
                 &owner,
                 "",
@@ -15759,13 +15806,13 @@ mod tests {
             .unwrap();
         let open = store.open_credit_bills(&party.id).unwrap();
         assert_eq!(open.len(), 1);
-        assert_eq!(open[0].open_paise, 60_00);
-        assert_eq!(open[0].paid_paise, 40_00);
+        assert_eq!(open[0].open_paise, 60 * 100);
+        assert_eq!(open[0].paid_paise, 40 * 100);
 
         // BRS: tick the bank-in against the statement; the till→bank
         // move stays uncleared, explaining book vs bank.
         store
-            .post_money_movement(MoneyMoveKind::BankIn, 500_00, "deposit", &owner)
+            .post_money_movement(MoneyMoveKind::BankIn, 500 * 100, "deposit", &owner)
             .unwrap();
         let moves = store.list_money_movements(10).unwrap();
         let bank_in = moves.iter().find(|m| m.kind == "bank_in").unwrap();
@@ -15774,10 +15821,10 @@ mod tests {
             .set_money_movement_cleared(&bank_in.id, true, &owner)
             .unwrap();
         let (book, cleared, uncleared_n, uncleared_net) = store.bank_reconciliation().unwrap();
-        assert_eq!(book, 510_00);
-        assert_eq!(cleared, 500_00);
+        assert_eq!(book, 510 * 100);
+        assert_eq!(cleared, 500 * 100);
         assert_eq!(uncleared_n, 1);
-        assert_eq!(uncleared_net, 10_00);
+        assert_eq!(uncleared_net, 10 * 100);
 
         // CSV: spreadsheet in, spreadsheet out; duplicates skipped.
         let (added, skipped, _) = store
@@ -16826,18 +16873,18 @@ mod tests {
         let this_device = store.device_id().unwrap();
         let inbox = |event: &str, seq: i64, device: &str, product: &Product| {
             store
-                .upsert_sync_inbox(
-                    event,
+                .upsert_sync_inbox(SyncInboxEvent {
+                    event_id: event,
                     seq,
-                    "books",
-                    device,
-                    "",
-                    "product.upsert",
-                    1,
-                    "",
-                    &serde_json::to_string(product).unwrap(),
-                    "2026-12-06T10:00:00Z",
-                )
+                    books_id: "books",
+                    device_id: device,
+                    branch_id: "",
+                    event_type: "product.upsert",
+                    schema_ver: 1,
+                    hlc: "",
+                    payload_json: &serde_json::to_string(product).unwrap(),
+                    received_at: "2026-12-06T10:00:00Z",
+                })
                 .unwrap();
             store.apply_pending_sync_inbox(10).unwrap()
         };

@@ -109,8 +109,8 @@ pub(crate) fn packaged_assets_dir(rel: &str, env_key: &str) -> Option<PathBuf> {
     if manifest.is_dir() {
         return Some(manifest);
     }
-    if let Ok(exe) = std::env::current_exe() {
-        if let Some(parent) = exe.parent() {
+    if let Ok(exe) = std::env::current_exe()
+        && let Some(parent) = exe.parent() {
             let beside = parent.join(rel);
             if beside.is_dir() {
                 return Some(beside);
@@ -122,7 +122,6 @@ pub(crate) fn packaged_assets_dir(rel: &str, env_key: &str) -> Option<PathBuf> {
                 }
             }
         }
-    }
     if let Ok(pkg) = std::env::var("MAKEPAD_PACKAGE_DIR") {
         let p = PathBuf::from(pkg).join(rel);
         if p.is_dir() {
@@ -148,6 +147,7 @@ pub(crate) fn packaged_assets_dir(rel: &str, env_key: &str) -> Option<PathBuf> {
 /// - `KHAYNJO_CATALOGUE_DIR/public/items` — CDN mirror layout
 /// - `{data}/catalogue/public/items` — after a DeviceSetup shelf download
 /// - else packaged / cargo `assets/items`
+///
 /// Install packages with `assets/CATALOGUE_REMOTE` ship no bundled menu shelf;
 /// dishes download from `https://khaynjo.com/v1/catalogue/` after onboard.
 pub fn install_expects_remote_catalogue() -> bool {

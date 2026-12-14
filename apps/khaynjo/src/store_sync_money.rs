@@ -146,23 +146,8 @@ pub(super) fn enqueue_sale_money_comp(
     conn: &Connection,
     branch_id: &str,
     event_type: &str,
-    sale_id: &str,
-    status: &str,
-    reason: &str,
-    actor_id: &str,
-    actor_name: &str,
-    at: &str,
-    credit: Vec<CreditReversal>,
+    payload: SaleMoneyComp,
 ) -> Result<(), String> {
-    let payload = SaleMoneyComp {
-        sale_id: sale_id.into(),
-        status: status.into(),
-        reason: reason.into(),
-        actor_id: actor_id.into(),
-        actor_name: actor_name.into(),
-        at: at.into(),
-        credit,
-    };
     let json = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
     enqueue_outbox_on(conn, branch_id, event_type, &json)
 }
@@ -170,23 +155,8 @@ pub(super) fn enqueue_sale_money_comp(
 pub(super) fn enqueue_sale_amend(
     conn: &Connection,
     branch_id: &str,
-    sale: &Sale,
-    reason: &str,
-    actor_id: &str,
-    actor_name: &str,
-    at: &str,
-    revision_id: &str,
-    previous: &Sale,
+    payload: SaleAmendComp,
 ) -> Result<(), String> {
-    let payload = SaleAmendComp {
-        sale: sale.clone(),
-        reason: reason.into(),
-        actor_id: actor_id.into(),
-        actor_name: actor_name.into(),
-        at: at.into(),
-        revision_id: revision_id.into(),
-        previous: Some(previous.clone()),
-    };
     let json = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
     enqueue_outbox_on(conn, branch_id, SALE_AMEND, &json)
 }
@@ -296,8 +266,8 @@ pub(super) fn import_sale_amend(conn: &Connection, payload_json: &str) -> Result
                 |r| r.get(0),
             )
             .map_err(|e| e.to_string())?;
-        if !rev_here {
-            if let Some(prev) = &comp.previous {
+        if !rev_here
+            && let Some(prev) = &comp.previous {
                 let previous_json = serde_json::to_string(prev).map_err(|e| e.to_string())?;
                 conn.execute(
                     "INSERT INTO sale_revisions(
@@ -315,7 +285,6 @@ pub(super) fn import_sale_amend(conn: &Connection, payload_json: &str) -> Result
                 )
                 .map_err(|e| e.to_string())?;
             }
-        }
     }
     conn.execute(
         "UPDATE sales SET

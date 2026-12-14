@@ -13,7 +13,7 @@
 use std::collections::HashMap;
 use std::env;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 fn defaults(profile: &str) -> HashMap<&'static str, &'static str> {
     match profile {
@@ -165,7 +165,7 @@ fn local_dev_host(host: &str) -> Option<String> {
 /// OUT_DIR plus `translations.rs`, the `PACKS` table `locale.rs` includes.
 /// A language's table is inflated the first time it is shown, so the
 /// binary carries ~110 languages without ~8 MB of raw text.
-fn bake_translations(manifest_dir: &PathBuf) {
+fn bake_translations(manifest_dir: &Path) {
     use std::io::Write;
     let dir = manifest_dir.join("translations");
     println!("cargo:rerun-if-changed={}", dir.display());
@@ -201,7 +201,7 @@ fn bake_translations(manifest_dir: &PathBuf) {
 /// Paths under `assets/items` + `assets/templates` for Android first-run extract
 /// from the APK (desktop already stages those folders beside the exe).
 /// Empty when `assets/CATALOGUE_REMOTE` is present (downloadable catalogue).
-fn write_android_menu_assets_file_list(manifest_dir: &PathBuf) {
+fn write_android_menu_assets_file_list(manifest_dir: &Path) {
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
     let list_path = out_dir.join("menu_assets_file_list.txt");
     let remote = manifest_dir.join("assets").join("CATALOGUE_REMOTE");

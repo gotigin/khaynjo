@@ -674,9 +674,27 @@ pub fn draw_lines(lines: &[StyledLine], page: &RasterMetrics) -> (Vec<u8>, usize
                 RasterWeight::Bold => 0.38,
             };
             for g in &run.glyphs {
-                stamp_clipped(&faces[g.face], g, baseline, &m, &mut dots, ink, 0.0, run.clip);
+                stamp_clipped(StampIn {
+                    face: &faces[g.face],
+                    g,
+                    baseline,
+                    m: &m,
+                    dots: &mut dots,
+                    ink,
+                    x_shift: 0.0,
+                    clip: run.clip,
+                });
                 if run.weight == RasterWeight::Bold {
-                    stamp_clipped(&faces[g.face], g, baseline, &m, &mut dots, ink, 0.85, run.clip);
+                    stamp_clipped(StampIn {
+                        face: &faces[g.face],
+                        g,
+                        baseline,
+                        m: &m,
+                        dots: &mut dots,
+                        ink,
+                        x_shift: 0.85,
+                        clip: run.clip,
+                    });
                 }
             }
         }
@@ -1565,22 +1583,43 @@ fn stamp(
     ink: f32,
     x_shift: f32,
 ) {
-    stamp_clipped(face, g, baseline, m, dots, ink, x_shift, (f32::MIN, f32::MAX));
+    stamp_clipped(StampIn {
+        face,
+        g,
+        baseline,
+        m,
+        dots,
+        ink,
+        x_shift,
+        clip: (f32::MIN, f32::MAX),
+    });
+}
+
+/// Inputs for [`stamp_clipped`] — face, glyph, page metrics and clip box.
+struct StampIn<'a, 'face> {
+    face: &'a Face<'face>,
+    g: &'a Placed,
+    baseline: f32,
+    m: &'a RasterMetrics,
+    dots: &'a mut [bool],
+    ink: f32,
+    x_shift: f32,
+    clip: (f32, f32),
 }
 
 /// [`stamp`], keeping only dots whose page-x is inside `clip` — a column's
 /// border box, cut at the content edge.
-#[allow(clippy::too_many_arguments)]
-fn stamp_clipped(
-    face: &Face,
-    g: &Placed,
-    baseline: f32,
-    m: &RasterMetrics,
-    dots: &mut [bool],
-    ink: f32,
-    x_shift: f32,
-    clip: (f32, f32),
-) {
+fn stamp_clipped(job: StampIn<'_, '_>) {
+    let StampIn {
+        face,
+        g,
+        baseline,
+        m,
+        dots,
+        ink,
+        x_shift,
+        clip,
+    } = job;
     let mut outline = Outline {
         scale: m.em / face.units_per_em() as f32,
         x: m.side + g.x + x_shift,

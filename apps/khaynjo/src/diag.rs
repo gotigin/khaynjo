@@ -361,10 +361,7 @@ pub fn init(data_dir: &Path, app_id: &str, app_version: &str) {
     let mut ring = VecDeque::with_capacity(config.max_ring.min(RING_CAP));
     // Warm ring from tail of current file (best-effort).
     if let Ok(f) = File::open(events_path(&dir)) {
-        let lines: Vec<String> = BufReader::new(f)
-            .lines()
-            .filter_map(|l| l.ok())
-            .collect();
+        let lines: Vec<String> = BufReader::new(f).lines().map_while(Result::ok).collect();
         let start = lines.len().saturating_sub(config.max_ring.min(RING_CAP));
         for line in &lines[start..] {
             if let Ok(ev) = serde_json::from_str::<Event>(line) {
@@ -438,8 +435,8 @@ fn install_panic_hook() {
             let backtrace = redact_text(&std::backtrace::Backtrace::force_capture().to_string());
             // Best-effort write even if mutex is poisoned.
             let mut panic_file: Option<PathBuf> = None;
-            if let Ok(mut g) = global().lock() {
-                if let Some(st) = g.as_mut() {
+            if let Ok(mut g) = global().lock()
+                && let Some(st) = g.as_mut() {
                     let ev = Event {
                         ts: now_rfc3339_pretty(),
                         level: Level::Error,
@@ -456,7 +453,6 @@ fn install_panic_hook() {
                     );
                     panic_file = Some(panic_path);
                 }
-            }
             // Production Windows is a GUI subsystem PE — panics otherwise vanish.
             // Surface one modal so a shop / VM isn't stuck on a dead icon.
             // Shown after the diag lock above is released.
@@ -516,7 +512,7 @@ fn write_event(st: &mut State, ev: Event) {
         }
     }
     st.ring.push_back(ev);
-    let cap = st.config.max_ring.min(RING_CAP).max(64);
+    let cap = st.config.max_ring.clamp(64, RING_CAP);
     while st.ring.len() > cap {
         st.ring.pop_front();
     }
@@ -729,25 +725,23 @@ pub fn clear_logs() -> Result<(), String> {
 fn collect_events_json(st: &State) -> Result<Vec<serde_json::Value>, String> {
     let mut out = Vec::new();
     let src = events_path(&st.dir);
-    if src.is_file() {
-        if let Ok(f) = File::open(&src) {
-            for line in BufReader::new(f).lines().flatten() {
+    if src.is_file()
+        && let Ok(f) = File::open(&src) {
+            for line in BufReader::new(f).lines().map_while(Result::ok) {
                 if let Ok(v) = serde_json::from_str::<serde_json::Value>(&line) {
                     out.push(v);
                 }
             }
         }
-    }
     let bak = st.dir.join("events.jsonl.1");
-    if bak.is_file() {
-        if let Ok(f) = File::open(&bak) {
-            for line in BufReader::new(f).lines().flatten() {
+    if bak.is_file()
+        && let Ok(f) = File::open(&bak) {
+            for line in BufReader::new(f).lines().map_while(Result::ok) {
                 if let Ok(v) = serde_json::from_str::<serde_json::Value>(&line) {
                     out.push(v);
                 }
             }
         }
-    }
     if out.is_empty() {
         for ev in &st.ring {
             out.push(serde_json::to_value(ev).map_err(|e| e.to_string())?);

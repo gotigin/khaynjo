@@ -2290,7 +2290,7 @@ fn parse_hhmm(s: &str) -> Option<i32> {
 
 fn parse_days(text: &str) -> Result<Vec<u8>, String> {
     let mut out = Vec::new();
-    for bit in text.split(|c| c == ',' || c == '/' || c == '&') {
+    for bit in text.split([',', '/', '&']) {
         let bit = bit.trim();
         if bit.is_empty() {
             continue;
@@ -2831,16 +2831,15 @@ impl Cart {
                 }
             }
             let mut applied = modifier.clone();
-            if applied.group.is_empty() {
-                if let Some(g) = group {
+            if applied.group.is_empty()
+                && let Some(g) = group {
                     applied.group = g.name.clone();
                 }
-            }
             line.applied_modifiers.push(applied);
         } else {
             // Required variation: tapping the only pick again does not clear it.
-            if let Some(g) = group {
-                if g.is_variation() && g.min_required() > 0 {
+            if let Some(g) = group
+                && g.is_variation() && g.min_required() > 0 {
                     let gname = g.name.as_str();
                     let others = line
                         .applied_modifiers
@@ -2851,7 +2850,6 @@ impl Cart {
                         return Ok(true);
                     }
                 }
-            }
             line.applied_modifiers.retain(|m| !same(m));
         }
         line.reprice_from_modifiers();
@@ -2864,7 +2862,7 @@ impl Cart {
     }
 
     /// Lines that still need a required variation (e.g. Size) before pay / KOT.
-    pub fn missing_required_modifiers<'a>(
+    pub fn missing_required_modifiers(
         &self,
         product_groups: impl Fn(&str) -> Vec<ModifierGroup>,
     ) -> Vec<String> {
@@ -3621,7 +3619,7 @@ pub fn party_has_role(kind_label: &str, role: &str) -> bool {
 
 fn party_role_tokens(kind_label: &str) -> Vec<String> {
     kind_label
-        .split(|c: char| c == ',' || c == '+' || c == '/' || c == ';' || c == '|')
+        .split([',', '+', '/', ';', '|'])
         .map(|s| s.trim())
         .filter(|s| !s.is_empty())
         .map(|s| s.to_string())
@@ -4568,11 +4566,10 @@ impl CounterDeskSnapshot {
         if !label.is_empty() {
             return label.to_string();
         }
-        if let Some(id) = self.selected_customer_id.as_deref() {
-            if !id.trim().is_empty() {
+        if let Some(id) = self.selected_customer_id.as_deref()
+            && !id.trim().is_empty() {
                 return id.to_string();
             }
-        }
         if let Some(line) = self.cart.lines.first() {
             let name = line.name.trim();
             if !name.is_empty() {

@@ -7,7 +7,9 @@ pub(crate) enum AppTemplateImportPending {
 
 /// Bill format side preview / Test bill content source.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Default)]
 pub(crate) enum BillPreviewSource {
+    #[default]
     Sample,
     /// Running order id.
     Running(String),
@@ -15,25 +17,17 @@ pub(crate) enum BillPreviewSource {
     Sale(String),
 }
 
-impl Default for BillPreviewSource {
-    fn default() -> Self {
-        Self::Sample
-    }
-}
 
 /// KOT format side preview / Test KOT content source.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Default)]
 pub(crate) enum KotPreviewSource {
+    #[default]
     Sample,
     /// Kitchen ticket id.
     Ticket(String),
 }
 
-impl Default for KotPreviewSource {
-    fn default() -> Self {
-        Self::Sample
-    }
-}
 
 /// A cloud sign-in made on the lock screen by an account this shop is not
 /// linked to. Kept in memory only: the Owner's own PIN turns it into the

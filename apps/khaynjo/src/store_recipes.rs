@@ -428,7 +428,14 @@ pub(super) fn apply_recipe_usage(
         } else {
             String::new()
         };
-        let mv = StockMove::here(&item_id, after - on_hand, reason, &note, who, ref_id, branch_id, at);
+        let mv = StockMove::here(
+            &item_id,
+            after - on_hand,
+            reason,
+            &note,
+            who,
+            (ref_id, branch_id, at),
+        );
         write_stock_move(tx, &mv, "")?;
         written.push(mv);
     }

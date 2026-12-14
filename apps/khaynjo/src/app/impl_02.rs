@@ -332,8 +332,6 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     }
                 }
                 (text, code, true)
-            } else if is_shop {
-                (String::new(), String::new(), false)
             } else {
                 (String::new(), String::new(), false)
             };
@@ -1007,11 +1005,10 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                             let _ = st.refresh_reports_facet();
                         }
                     }
-                    Screen::Floor => {
-                        if facet_dirty || st.floor_ops_text.is_empty() {
+                    Screen::Floor
+                        if (facet_dirty || st.floor_ops_text.is_empty()) => {
                             let _ = st.refresh_floor_ops_text();
                         }
-                    }
                     _ => {}
                 }
             }
@@ -2175,9 +2172,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     st.selected_table_id.as_ref(),
                     st.store.as_ref(),
                     st.screen == Screen::Pos,
-                ) {
-                    if let Ok(Some(order)) = store.running_order(tid) {
-                        if let Ok(lines) = store.cancelled_kot_lines(&order.id) {
+                )
+                    && let Ok(Some(order)) = store.running_order(tid)
+                        && let Ok(lines) = store.cancelled_kot_lines(&order.id) {
                             n = lines.len();
                             show = n > 0
                                 && st.session.as_ref().map(|s| {
@@ -2188,8 +2185,6 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                                     })
                                 }).unwrap_or(false);
                         }
-                    }
-                }
                 let base = st.t("print_cancelled_kot");
                 let label = if n > 0 {
                     format!("{base} ({n})")
@@ -3623,7 +3618,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                         st.pair_note.clone()
                     } else if st.client_paired {
                         let updated = phone::link_state().updated_at;
-                        let base = if updated.is_empty() {
+                        
+                        if updated.is_empty() {
                             st.t("pair_resume_hint")
                         } else {
                             format!(
@@ -3631,8 +3627,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                                 st.t("pair_resume_hint"),
                                 st.t("last_update_at").replace("{time}", &updated)
                             )
-                        };
-                        base
+                        }
                     } else {
                         // The heading's ℹ says how (pair_intro) — no copy here.
                         String::new()

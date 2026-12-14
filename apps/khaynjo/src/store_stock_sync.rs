@@ -57,11 +57,11 @@ impl StockMove {
         delta_qty: i64,
         reason: &str,
         note: &str,
-        (actor_id, actor_name): (&str, &str),
-        ref_id: &str,
-        branch_id: &str,
-        at: &str,
+        who: (&str, &str),
+        refs: (&str, &str, &str),
     ) -> Self {
+        let (ref_id, branch_id, at) = refs;
+        let (actor_id, actor_name) = who;
         Self {
             id: new_id(),
             branch_id: branch_id.to_string(),
@@ -232,7 +232,14 @@ pub(super) fn take_sale_stock(
                 after - on_hand
             }
         };
-        let mut mv = StockMove::here(product_id, delta, "sale", "", who, sale_id, branch_id, &times.user_at);
+        let mut mv = StockMove::here(
+            product_id,
+            delta,
+            "sale",
+            "",
+            who,
+            (sale_id, branch_id, &times.user_at),
+        );
         mv.device_at = times.device_at.clone();
         write_stock_move(tx, &mv, &times.server_at)?;
         moves.push(mv);
@@ -332,7 +339,18 @@ mod tests {
             let books = store.books_id().unwrap();
             for (seq, id, device, ty, payload) in self.events.iter().filter(|e| e.0 > after) {
                 store
-                    .upsert_sync_inbox(id, *seq, &books, device, "", ty, 1, "", payload, "2026-12-06T10:00:00Z")
+                    .upsert_sync_inbox(crate::store::SyncInboxEvent {
+                        event_id: id,
+                        seq: *seq,
+                        books_id: &books,
+                        device_id: device,
+                        branch_id: "",
+                        event_type: ty,
+                        schema_ver: 1,
+                        hlc: "",
+                        payload_json: payload,
+                        received_at: "2026-12-06T10:00:00Z",
+                    })
                     .unwrap();
                 store.set_cloud_pull_cursor(*seq).unwrap();
             }

@@ -494,12 +494,11 @@ fn kitchen_card_body(summary: &str) -> String {
         lines.push(st);
     }
     let mut start = 0usize;
-    if let Some(first) = parts.first() {
-        if !kitchen_part_is_item(first) {
+    if let Some(first) = parts.first()
+        && !kitchen_part_is_item(first) {
             lines.push((*first).to_string());
             start = 1;
         }
-    }
     if parts
         .get(start)
         .is_some_and(|p| p.eq_ignore_ascii_case("CANCEL"))

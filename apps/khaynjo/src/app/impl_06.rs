@@ -400,7 +400,7 @@ impl App {
     /// Whether `opened` is a different books file from the one loaded so far
     /// (another shop on this install, or the first books of this run).
     fn is_other_books(loaded: Option<&Store>, opened: &Store) -> bool {
-        loaded.map_or(true, |old| old.db_path() != opened.db_path())
+        loaded.is_none_or(|old| old.db_path() != opened.db_path())
     }
 
     /// The `sync_chrome` inside a finished open still runs with the open
@@ -875,11 +875,10 @@ impl App {
         // Prove Owner while the books file is still open / unlockable.
         {
             let st = app_state().lock().unwrap();
-            if let Some(actor) = st.session.as_ref() {
-                if !actor.is_owner() {
+            if let Some(actor) = st.session.as_ref()
+                && !actor.is_owner() {
                     return Err(st.t("only_owner_remove_server"));
                 }
-            }
             let open_is_target = st
                 .store
                 .as_ref()
@@ -1175,13 +1174,11 @@ impl App {
                 None
             }
         };
-        if let Some(base) = pick_from {
-            if let Ok(Some(id)) = local_servers::active_or_first_server_id(&base) {
-                if let Err(e) = self.activate_existing_server(cx, &id) {
+        if let Some(base) = pick_from
+            && let Ok(Some(id)) = local_servers::active_or_first_server_id(&base)
+                && let Err(e) = self.activate_existing_server(cx, &id) {
                     self.set_status(cx, e);
                 }
-            }
-        }
     }
 
     /// Isolated UI smoke: `KUMKAJ_SMOKE_AUTO_UNLOCK=<pin>` fills the Owner
@@ -1460,7 +1457,7 @@ impl App {
                 if abandon {
                     publish_pair(attempt, LanOnce::PairCancelled(attempt));
                 } else {
-                    publish_pair(attempt, LanOnce::Paired(attempt, reply));
+                    publish_pair(attempt, LanOnce::Paired(attempt, Box::new(reply)));
                 }
             });
     }
@@ -1470,17 +1467,19 @@ impl App {
     fn take_lan_answers(&mut self, cx: &mut Cx) {
         let once = lan_once().lock().unwrap().take();
         match once {
-            Some(LanOnce::SignIn { staff_id, pin, reply }) => self.finish_lan_sign_in(cx, staff_id, pin, reply),
+            Some(LanOnce::SignIn { staff_id, pin, reply }) => {
+                self.finish_lan_sign_in(cx, staff_id, pin, *reply)
+            }
             Some(LanOnce::Paired(attempt, reply)) => {
                 let cancelled = !client_pair_current(attempt)
-                    || matches!(&reply, Err(e) if e.code() == "cancelled");
+                    || matches!(reply.as_ref(), Err(e) if e.code() == "cancelled");
                 if client_pair_gen().load(std::sync::atomic::Ordering::SeqCst) != attempt {
                     // Stale attempt — a newer Pair now owns the screen.
                 } else if cancelled {
                     self.finish_pair_cancelled(cx, attempt);
                 } else if let Err(e) = reply.as_ref() {
                     self.finish_pair_failed(cx, attempt, e.to_string());
-                } else if let Ok((link, snap)) = reply {
+                } else if let Ok((link, snap)) = *reply {
                     // apply_snapshot is SQLite on a busy shop — never on the UI
                     // thread (Android freezes for seconds; DEV.md bug 7b).
                     let db = {
@@ -1976,8 +1975,11 @@ impl App {
                     .name("khaynjo-sign-in".into())
                     .spawn(move || {
                         let reply = net::client_login(&link, staff_id.as_deref(), &pin);
-                        *lan_once().lock().unwrap() =
-                            Some(LanOnce::SignIn { staff_id, pin, reply });
+                        *lan_once().lock().unwrap() = Some(LanOnce::SignIn {
+                            staff_id,
+                            pin,
+                            reply: Box::new(reply),
+                        });
                         makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
                     });
                 self.sync_chrome(cx);
@@ -2284,15 +2286,14 @@ impl App {
         self.ui
             .button(cx, ids!(lock_cloud_shop))
             .set_visible(cx, !busy);
-        if busy {
-            if let Ok(st) = app_state().try_lock() {
+        if busy
+            && let Ok(st) = app_state().try_lock() {
                 let cancel = st.t("cloud_cancel");
                 drop(st);
                 self.ui
                     .button(cx, ids!(lock_cloud_cancel))
                     .set_text(cx, &cancel);
             }
-        }
     }
 
     /// Cancel: the request on its way is waited for no more (its answer is
@@ -2330,7 +2331,7 @@ impl App {
                 .flatten()
         };
         if let Some(owner) = duress_owner {
-            let result = (|| -> Result<(), String> {
+            let result: Result<(), String> = {
                 let mut st = app_state().lock().unwrap();
                 if let Some(store) = st.store.as_ref() {
                     let _ = store.set_active_session_staff_id(Some(&owner.id));
@@ -2347,7 +2348,7 @@ impl App {
                 st.status = format!("Welcome, {}", owner.lock_label());
                 let _ = st.reload_all();
                 Ok(())
-            })();
+            };
             match result {
                 Ok(()) => self.sync_chrome(cx),
                 Err(e) => self.set_status(cx, e),
@@ -2375,7 +2376,7 @@ impl App {
                 &password,
                 Some(name.as_str()).filter(|s| !s.trim().is_empty()),
             );
-            deliver_cloud_auth_answer(request, CloudOnce::Continue(ticket, result));
+            deliver_cloud_auth_answer(request, CloudOnce::Continue(ticket, Box::new(result)));
         });
     }
 
@@ -2408,7 +2409,9 @@ impl App {
         }
         let once = cloud_once().lock().unwrap().take();
         match once {
-            Some(CloudOnce::Continue(ticket, reply)) => self.finish_cloud_continue(cx, ticket, reply),
+            Some(CloudOnce::Continue(ticket, reply)) => {
+                self.finish_cloud_continue(cx, ticket, *reply)
+            }
             Some(CloudOnce::Forgot(reply)) => {
                 self.paint_cloud_auth_busy_chrome(cx);
                 self.clear_stale_work_status(cx);
@@ -2858,7 +2861,7 @@ impl App {
         let last = menu_pick_last_scroll_x().lock().unwrap().replace(x);
         let n = {
             let st = app_state().lock().unwrap();
-            menu_pick_tab_keys(&st).len().min(MENU_PICK_PAGE_MAX).max(1)
+            menu_pick_tab_keys(&st).len().clamp(1, MENU_PICK_PAGE_MAX)
         };
         let idx = ((x / vp_w).round() as usize).min(n - 1);
         let snap_x = idx as f64 * vp_w;
@@ -3238,13 +3241,13 @@ impl App {
             Minus(usize),
         }
         let mut tapped: Option<(usize, CardTap)> = None;
-        'pages: for pi in 0..page_count {
-            let widget = self.ui.widget(cx, MENU_PICK_GRIDS[pi]);
+        'pages: for (pi, grid_path) in MENU_PICK_GRIDS.iter().enumerate().take(page_count) {
+            let widget = self.ui.widget(cx, grid_path);
             let list = widget.portal_list(cx, ids!(list));
             for (row_id, item) in list.items_with_actions(actions) {
                 for (col, path) in slots.iter().enumerate().take(cols) {
                     let index = row_id * cols + col;
-                    let tile = item.widget(cx, *path).view(cx, ids!(tile));
+                    let tile = item.widget(cx, path).view(cx, ids!(tile));
                     if tile.button(cx, ids!(minus)).clicked(actions) {
                         tapped = Some((pi, CardTap::Minus(index)));
                         break 'pages;
@@ -3429,11 +3432,10 @@ impl App {
         if !typing {
             if clear_host {
                 field.set_text(cx, "");
-            } else if let Some(host) = fill_host {
-                if field.text().trim().is_empty() || !cx.has_key_focus(field.area()) {
+            } else if let Some(host) = fill_host
+                && (field.text().trim().is_empty() || !cx.has_key_focus(field.area())) {
                     field.set_text(cx, &host);
                 }
-            }
         }
         self.ui
             .widget(cx, ids!(client_found_label))

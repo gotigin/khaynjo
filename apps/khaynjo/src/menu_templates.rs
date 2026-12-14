@@ -341,7 +341,7 @@ mod tests {
         assert!(!first.name.is_empty());
         assert!(!first.aliases.is_empty(), "English alias expected");
         assert!(
-            first.name.chars().any(|c| !c.is_ascii()),
+            !first.name.is_ascii(),
             "primary name should be Gujarati: {}",
             first.name
         );

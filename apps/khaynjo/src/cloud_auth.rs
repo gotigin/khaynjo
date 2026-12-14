@@ -99,11 +99,10 @@ fn session_from_sign_in(r: SignInResponse) -> AuthSession {
 }
 
 fn parse_error_message(body: &str) -> String {
-    if let Ok(parsed) = serde_json::from_str::<FirebaseErrorBody>(body) {
-        if let Some(msg) = parsed.error.and_then(|e| e.message) {
+    if let Ok(parsed) = serde_json::from_str::<FirebaseErrorBody>(body)
+        && let Some(msg) = parsed.error.and_then(|e| e.message) {
             return friendly_firebase_message(&msg);
         }
-    }
     if body.trim().is_empty() {
         "Something went wrong.".into()
     } else {

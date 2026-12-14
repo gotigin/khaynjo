@@ -199,11 +199,10 @@ fn split_qty_name(part: &str) -> Option<(i64, String)> {
     let mut bits = part.splitn(2, char::is_whitespace);
     let first = bits.next()?.trim();
     let rest = bits.next().unwrap_or("").trim();
-    if let Ok(n) = first.parse::<i64>() {
-        if n > 0 && !rest.is_empty() {
+    if let Ok(n) = first.parse::<i64>()
+        && n > 0 && !rest.is_empty() {
             return Some((n, rest.to_string()));
         }
-    }
     // "Thali" alone → qty 1
     if !part.is_empty() {
         return Some((1, part.to_string()));
@@ -373,7 +372,7 @@ fn apply_bogo(cart: &mut Cart, scheme: &Scheme, group_of: &dyn Fn(&str) -> Strin
                 any = true;
             }
         } else if reward.percent > 0 {
-            let pct = reward.percent.min(100).max(0);
+            let pct = reward.percent.clamp(0, 100);
             let take = q.min(free_left);
             let full = line.actual_total().paise();
             let per = if q > 0 { full / q } else { 0 };
@@ -390,7 +389,7 @@ fn apply_bogo(cart: &mut Cart, scheme: &Scheme, group_of: &dyn Fn(&str) -> Strin
 fn apply_percent(cart: &mut Cart, scheme: &Scheme, group_of: &dyn Fn(&str) -> String) -> bool {
     let trigger: PercentTrigger = serde_json::from_str(&scheme.trigger_json).unwrap_or_default();
     let reward: PercentReward = serde_json::from_str(&scheme.reward_json).unwrap_or_default();
-    let pct = reward.percent.min(100).max(0);
+    let pct = reward.percent.clamp(0, 100);
     if pct <= 0 {
         return false;
     }

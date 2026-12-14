@@ -201,11 +201,10 @@ pub fn set_notify(hook: fn()) {
 
 /// Start the worker for this phone's books (once; later calls only wake it).
 pub fn start(db_path: PathBuf) {
-    if let Ok(store) = Store::open_path(&db_path) {
-        if store.ensure_staff_cache_replaced().unwrap_or(false) {
+    if let Ok(store) = Store::open_path(&db_path)
+        && store.ensure_staff_cache_replaced().unwrap_or(false) {
             forget_revision();
         }
-    }
     let (lock, cvar) = shared();
     let mut sh = lock.lock().unwrap();
     sh.db_path = Some(db_path);
@@ -435,8 +434,8 @@ fn watcher(transport: &dyn Transport) {
                 }
                 let icon_changed = patch.venue_icon_key.is_some() || patch.full;
                 crate::lan_ws::apply_patch(&store, &patch)?;
-                if icon_changed {
-                    if let Some(link) = link_of(&store, "") {
+                if icon_changed
+                    && let Some(link) = link_of(&store, "") {
                         let key = store
                             .venue_icon_key()
                             .ok()
@@ -444,7 +443,6 @@ fn watcher(transport: &dyn Transport) {
                             .unwrap_or_default();
                         let _ = net::client_pull_venue_icon(&store, &link, &key);
                     }
-                }
                 let now = chrono::Local::now();
                 let _ = store.note_lan_synced(&now);
                 let mut sh = shared().0.lock().unwrap();
@@ -705,8 +703,8 @@ pub fn pass(store: &Store, transport: &dyn Transport) -> bool {
     let was_offline = state.online == Some(false);
     let want = std::mem::take(&mut shared().0.lock().unwrap().want_sync);
     let mut sync_pending = want;
-    if !offline && (want || wrote) {
-        if let Some(link) = link_of(store, "") {
+    if !offline && (want || wrote)
+        && let Some(link) = link_of(store, "") {
             let have = shared().0.lock().unwrap().applied_rev.clone();
             match transport.sync(&link, &have) {
                 Ok(fresh) => {
@@ -753,7 +751,6 @@ pub fn pass(store: &Store, transport: &dyn Transport) -> bool {
                 }
             }
         }
-    }
     if sync_pending {
         shared().0.lock().unwrap().want_sync = true;
     }

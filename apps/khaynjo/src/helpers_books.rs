@@ -37,11 +37,10 @@ fn printer_route_display_name(
     if key == "kot:" || key.is_empty() {
         return t("route_default_kitchen");
     }
-    if let Some(id) = key.strip_prefix("kot:") {
-        if let Some(s) = stations.iter().find(|s| s.id == id) {
+    if let Some(id) = key.strip_prefix("kot:")
+        && let Some(s) = stations.iter().find(|s| s.id == id) {
             return s.name.clone();
         }
-    }
     key.to_string()
 }
 
@@ -124,12 +123,11 @@ fn select_real_printer_for_virtual(st: &mut AppState, printer_id: &str) -> bool 
         return false;
     }
     st.printer_selected_id = Some(pid.to_string());
-    if let Some(id) = st.virtual_printer_sel.clone() {
-        if let Some(v) = st.printer_draft.virtual_printers.iter_mut().find(|v| v.id == id) {
+    if let Some(id) = st.virtual_printer_sel.clone()
+        && let Some(v) = st.printer_draft.virtual_printers.iter_mut().find(|v| v.id == id) {
             v.printer_id = pid.to_string();
             let _ = st.save_printer_draft();
         }
-    }
     true
 }
 
@@ -320,7 +318,7 @@ fn kot_info_order_ids(fmt: &print_share::KotSlipFormat) -> Vec<String> {
             if fmt.custom_line(&id).is_some() && !out.iter().any(|have| have == &id) {
                 out.push(id);
             }
-        } else if KOT_INFO_IDS.iter().any(|k| *k == id.as_str())
+        } else if KOT_INFO_IDS.contains(&id.as_str())
             && !out.iter().any(|have| have == &id)
         {
             out.push(id);
@@ -800,7 +798,7 @@ fn units_report_rows(store: &Store, t: impl Fn(&str) -> String) -> Vec<ReportRow
         if members.is_empty() {
             continue;
         }
-        members.sort_by(|a, b| a.0.cmp(&b.0));
+        members.sort_by_key(|a| a.0);
         let mut title = family.to_string();
         title[..1].make_ascii_uppercase();
         rows.push(ReportRow::Head(format!("{title} ({anchor})")));

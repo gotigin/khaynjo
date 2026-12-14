@@ -33,9 +33,8 @@ mod sheet_press_tests {
         assert_eq!(dim, SheetPress::Outside);
         assert_eq!(dish, SheetPress::Inside);
         assert_eq!(on_done, SheetPress::Done);
-        // Done sits inside the right 48 px edge strip, where a swipe would
-        // otherwise start: the control wins.
-        assert!(390.0 - 360.0 < 48.0);
+        // Done at x=360 on a 390-wide sheet sits inside the right 48 px edge
+        // strip, where a swipe would otherwise start: the control wins.
         assert!(sheet_press_closes(None, false, dim));
         assert!(sheet_press_closes(None, false, on_done));
         assert!(!sheet_press_closes(None, false, dish));

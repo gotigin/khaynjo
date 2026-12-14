@@ -260,11 +260,10 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
                 if let Some(db) = shelf_job {
                     shelf_materialize_job(db);
                 }
-                if let Some(db) = db_path {
-                    if cloud_auth::load_session(&db).is_some() {
+                if let Some(db) = db_path
+                    && cloud_auth::load_session(&db).is_some() {
                         ensure_cloud_sync_loop(db);
                     }
-                }
             }
             Err(e) => {
                 if e.contains("No local server") {

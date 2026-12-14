@@ -56,30 +56,24 @@ const FETCH_RETRIES: usize = 2;
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[derive(Default)]
 pub enum CatalogueKind {
+    #[default]
     AppTemplate,
     MenuTemplate,
     Shelf,
 }
 
-impl Default for CatalogueKind {
-    fn default() -> Self {
-        Self::AppTemplate
-    }
-}
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[derive(Default)]
 pub enum CatalogueVisibility {
+    #[default]
     Public,
     Private,
 }
 
-impl Default for CatalogueVisibility {
-    fn default() -> Self {
-        Self::Public
-    }
-}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct PublicIndex {
@@ -595,11 +589,10 @@ fn finished_matches(dir: &Path, source: &str, listing_sha: Option<&str>) -> bool
     if state.schema != DOWNLOAD_STATE_SCHEMA || state.source != source || !state.complete {
         return false;
     }
-    if let Some(sha) = listing_sha {
-        if state.listing_sha256 != sha {
+    if let Some(sha) = listing_sha
+        && state.listing_sha256 != sha {
             return false;
         }
-    }
     state.done.iter().all(|(rel, d)| {
         fs::metadata(dir.join(rel))
             .map(|m| m.is_file() && (d.bytes == 0 || m.len() == d.bytes))
@@ -607,19 +600,31 @@ fn finished_matches(dir: &Path, source: &str, listing_sha: Option<&str>) -> bool
     })
 }
 
+/// Paths and callbacks for [`sync_files`].
+struct SyncFiles<'a> {
+    src: &'a dyn CatalogueSource,
+    remote_prefix: &'a str,
+    part: &'a Path,
+    final_dir: &'a Path,
+    state: &'a mut DownloadState,
+    files: &'a [CatalogueFile],
+    cancel: &'a dyn Fn() -> bool,
+    progress: &'a dyn Fn(DownloadProgress),
+}
+
 /// Bring every listed file into `part`, resuming from what is already there.
 /// Never deletes `final_dir`; may copy hash-proven files out of it.
-#[allow(clippy::too_many_arguments)]
-fn sync_files(
-    src: &dyn CatalogueSource,
-    remote_prefix: &str,
-    part: &Path,
-    final_dir: &Path,
-    state: &mut DownloadState,
-    files: &[CatalogueFile],
-    cancel: &dyn Fn() -> bool,
-    progress: &dyn Fn(DownloadProgress),
-) -> Result<(), String> {
+fn sync_files(job: SyncFiles<'_>) -> Result<(), String> {
+    let SyncFiles {
+        src,
+        remote_prefix,
+        part,
+        final_dir,
+        state,
+        files,
+        cancel,
+        progress,
+    } = job;
     fs::create_dir_all(part).map_err(|e| format!("mkdir {}: {e}", part.display()))?;
     let mut p = DownloadProgress {
         files_total: files.len(),
@@ -864,16 +869,16 @@ pub fn download_public_shelf_from(
     let files = index.listing();
     let part = staging_dir(&dest);
     let mut state = open_staging(&part, SHELF_SOURCE, &listing_sha, &files)?;
-    sync_files(
+    sync_files(SyncFiles {
         src,
-        SHELF_SOURCE,
-        &part,
-        &dest,
-        &mut state,
-        &files,
+        remote_prefix: SHELF_SOURCE,
+        part: &part,
+        final_dir: &dest,
+        state: &mut state,
+        files: &files,
         cancel,
         progress,
-    )?;
+    })?;
     prune_unlisted(&part, &files, &[DOWNLOAD_STATE_FILE])?;
     write_atomic(&part.join("index.json"), index_raw.as_bytes())?;
     state.complete = true;
@@ -1067,7 +1072,16 @@ pub fn download_pack_from(
             .filter(|f| f.path == template_rel)
             .cloned()
             .collect();
-        sync_files(src, &source, &part, &dest, &mut state, &tmpl_entry, cancel, &|_| {})?;
+        sync_files(SyncFiles {
+            src,
+            remote_prefix: &source,
+            part: &part,
+            final_dir: &dest,
+            state: &mut state,
+            files: &tmpl_entry,
+            cancel,
+            progress: &|_| {},
+        })?;
         let template_bytes = fs::read(part.join(&template_rel))
             .map_err(|e| format!("template.json: {e}"))?;
         verify_template_sha(&manifest, &template_bytes)?;
@@ -1083,7 +1097,16 @@ pub fn download_pack_from(
                 });
             }
         }
-        sync_files(src, &source, &part, &dest, &mut state, &files, cancel, progress)?;
+        sync_files(SyncFiles {
+            src,
+            remote_prefix: &source,
+            part: &part,
+            final_dir: &dest,
+            state: &mut state,
+            files: &files,
+            cancel,
+            progress,
+        })?;
         prune_unlisted(&part, &files, &[DOWNLOAD_STATE_FILE])?;
         write_atomic(&part.join("manifest.json"), manifest_raw.as_bytes())?;
         state.complete = true;
@@ -1186,11 +1209,10 @@ mod tests {
     impl CatalogueSource for TestSource {
         fn get(&self, rel: &str) -> Result<Vec<u8>, String> {
             let is_listing = rel.ends_with("index.json") || rel.ends_with("manifest.json");
-            if let Some(n) = self.fail_after {
-                if !is_listing && self.file_fetches() >= n {
+            if let Some(n) = self.fail_after
+                && !is_listing && self.file_fetches() >= n {
                     return Err(self.fail_with.clone());
                 }
-            }
             let out = self.inner.get(rel);
             if out.is_ok() {
                 self.fetched.borrow_mut().push(rel.to_string());

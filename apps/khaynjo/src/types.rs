@@ -110,9 +110,6 @@ impl Default for PayPart {
 /// Methods an expense can be paid by, in chip order.
 const PART_METHODS: [PayMethod; 4] = [PayMethod::Cash, PayMethod::Upi, PayMethod::Card, PayMethod::Bank];
 
-/// The parts as (method, paise), adding up to `total`. One part may be
-/// blank: it takes what is left. Parts by the same way are merged.
-
 /// Paise covered by pending loyalty / wallet / voucher on the till.
 fn pending_till_redeem_paise(st: &AppState) -> i64 {
     st.pending_loyalty_points.saturating_mul(100)
@@ -157,6 +154,8 @@ fn apply_pending_till_discount(st: &mut AppState) {
     });
 }
 
+/// The parts as (method, paise), adding up to `total`. One part may be
+/// blank: it takes what is left. Parts by the same way are merged.
 fn settle_pay_parts(total: i64, parts: &[PayPart], currency: &str) -> Result<Vec<(PayMethod, i64)>, String> {
     if total <= 0 {
         return Err("Type the amount first".into());
@@ -653,7 +652,8 @@ const KOT_AFTER_BTNS: [(&[LiveId], &[LiveId]); 14] = [
 
 /// Bill / KOT format, form beside preview: (split, form column, open-line
 /// editor, preview column, the spacer that moves the preview down).
-const SLIP_PREVIEW_ALIGN: [(&[LiveId], &[LiveId], &[LiveId], &[LiveId], &[LiveId]); 2] = [
+type SlipPreviewAlignIds = (&'static [LiveId], &'static [LiveId], &'static [LiveId], &'static [LiveId], &'static [LiveId]);
+const SLIP_PREVIEW_ALIGN: [SlipPreviewAlignIds; 2] = [
     (
         ids!(bill_split),
         ids!(bill_form_col),

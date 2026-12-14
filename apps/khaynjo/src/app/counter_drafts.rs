@@ -31,12 +31,9 @@ impl App {
                 let mut st = app_state().lock().unwrap();
                 st.park_counter_desk().map(|_| st.t("drafts_parked"))
             };
-            match &result {
-                Ok(_) => {
-                    let mut st = app_state().lock().unwrap();
-                    st.clear_order_desk();
-                }
-                Err(_) => {}
+            if result.is_ok() {
+                let mut st = app_state().lock().unwrap();
+                st.clear_order_desk();
             }
             match &result {
                 Ok(m) => self.set_status(cx, m.clone()),

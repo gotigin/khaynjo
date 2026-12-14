@@ -40,7 +40,7 @@ impl App {
             let seen = tabs.get_scroll_view_visible().x;
             let max_x = (total - seen).max(0.0);
             let clear = Self::TAB_CHEVRON_W + 4.0;
-            let x = if scroller == ids!(bottom_nav_scroll) {
+            let x = if std::ptr::eq(scroller, ids!(bottom_nav_scroll)) {
                 self.nav_bar_chevron_snap_x(cx, left, pos.x, seen, max_x, clear)
             } else {
                 // Chip strips: step about half the clear viewport — never ≥70%.

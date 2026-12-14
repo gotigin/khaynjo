@@ -60,7 +60,7 @@ pub fn encode_bytes_as_webp_fit(bytes: &[u8], dest_webp: &Path, max_edge: u32) -
 /// HTML data URIs, a slip's picture line.
 pub fn encode_base64(data: &[u8]) -> String {
     const T: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut out = String::with_capacity((data.len() + 2) / 3 * 4);
+    let mut out = String::with_capacity(data.len().div_ceil(3) * 4);
     for chunk in data.chunks(3) {
         let mut n = (chunk[0] as u32) << 16;
         if chunk.len() > 1 {

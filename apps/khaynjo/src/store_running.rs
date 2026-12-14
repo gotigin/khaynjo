@@ -694,13 +694,12 @@ impl Store {
     fn insert_kot(
         &self,
         summary: &str,
-        station_id: &str,
-        table_id: &str,
-        order_id: &str,
+        place: (&str, &str, &str),
         total_paise: i64,
         kind: &str,
         actor: &StaffMember,
     ) -> Result<String, String> {
+        let (station_id, table_id, order_id) = place;
         let kot_id = new_id();
         self.conn
             .execute(
@@ -905,9 +904,7 @@ impl Store {
             let total: i64 = items.iter().map(|l| l.line_total_paise).sum();
             let kot_id = self.insert_kot(
                 &format!("{head}{summary}"),
-                station_id,
-                "",
-                "",
+                (station_id, "", ""),
                 total,
                 "kot",
                 actor,
@@ -1122,9 +1119,7 @@ impl Store {
             let total: i64 = items.iter().map(|l| l.billed_paise()).sum();
             let kot_id = self.insert_kot(
                 &format!("{table_prefix}{head}{summary}"),
-                station_id,
-                tid,
-                &order_id,
+                (station_id, tid, &order_id),
                 total,
                 "kot",
                 actor,
@@ -1257,9 +1252,7 @@ impl Store {
                     self.table_label(&table_id)?,
                     line.name
                 ),
-                &station_id,
-                &table_id,
-                &line.order_id,
+                (&station_id, &table_id, &line.order_id),
                 0,
                 "cancel",
                 actor,
@@ -1422,9 +1415,7 @@ impl Store {
                 );
                 let _ = self.insert_kot(
                     &summary,
-                    station_id,
-                    &table_id,
-                    &order_id,
+                    (station_id, &table_id, &order_id),
                     0,
                     "cancel",
                     actor,
@@ -1625,8 +1616,8 @@ impl Store {
             return Err("Pick a different table".into());
         }
         let to_order = self.ensure_running_order(to_table_id, actor)?;
-        let mut seq = self.next_line_seq(&to_order)?;
-        for id in line_ids {
+        let start_seq = self.next_line_seq(&to_order)?;
+        for (offset, id) in line_ids.iter().enumerate() {
             let line = self.running_line(id)?;
             if line.order_id != first.order_id {
                 return Err("Move items from one table at a time".into());
@@ -1634,10 +1625,9 @@ impl Store {
             self.conn
                 .execute(
                     "UPDATE running_lines SET order_id = ?2, seq = ?3 WHERE id = ?1",
-                    params![id, to_order, seq],
+                    params![id, to_order, start_seq + offset as i64],
                 )
                 .map_err(|e| e.to_string())?;
-            seq += 1;
         }
         self.release_if_empty(&from_table, actor)?;
         self.audit(
@@ -1827,15 +1817,14 @@ impl Store {
         let into = self
             .running_order(into_table_id)?
             .ok_or_else(|| "Merge into a running table — or Move to a free one".to_string())?;
-        let mut seq = self.next_line_seq(&into.id)?;
-        for line in &from.lines {
+        let start_seq = self.next_line_seq(&into.id)?;
+        for (offset, line) in from.lines.iter().enumerate() {
             self.conn
                 .execute(
                     "UPDATE running_lines SET order_id = ?2, seq = ?3 WHERE id = ?1",
-                    params![line.id, into.id, seq],
+                    params![line.id, into.id, start_seq + offset as i64],
                 )
                 .map_err(|e| e.to_string())?;
-            seq += 1;
         }
         self.conn
             .execute(
@@ -2161,10 +2150,10 @@ impl Store {
         let _bill_stage = crate::print_share::BillStage::begin();
         let mut out = String::new();
         let venue = self.venue_title()?;
-        crate::print_share::append_bill_field(&mut out, &fmt, crate::print_share::BillStyleField::Shop, venue.trim(), rtl);
+        crate::print_share::append_bill_field(&mut out, fmt, crate::print_share::BillStyleField::Shop, venue.trim(), rtl);
         crate::print_share::append_bill_field(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Header,
             &self.bill_header()?,
             rtl,
@@ -2172,20 +2161,20 @@ impl Store {
         if !fmt.fssai.trim().is_empty() {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Fssai,
                 &format!("FSSAI Lic. No: {}", fmt.fssai.trim()),
                 rtl,
             );
         }
         let title = if fmt.title.trim().is_empty() { "CASH MEMO" } else { fmt.title.trim() };
-        crate::print_share::append_bill_field(&mut out, &fmt, crate::print_share::BillStyleField::Title, title, rtl);
+        crate::print_share::append_bill_field(&mut out, fmt, crate::print_share::BillStyleField::Title, title, rtl);
         if let Some(line) =
             fmt.format_meta_line(crate::print_share::BillStyleField::Customer, "")
         {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Customer,
                 &line,
                 rtl,
@@ -2200,7 +2189,7 @@ impl Store {
         {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Time,
                 &line,
                 rtl,
@@ -2228,7 +2217,7 @@ impl Store {
         {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Table,
                 &line,
                 rtl,
@@ -2240,7 +2229,7 @@ impl Store {
         ) {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Cashier,
                 &line,
                 rtl,
@@ -2252,7 +2241,7 @@ impl Store {
         {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::BillNo,
                 &line,
                 rtl,
@@ -2260,16 +2249,16 @@ impl Store {
         }
         crate::print_share::append_bill_like(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Items,
             "--------------------------------",
             rtl,
         );
-        let item_header = crate::print_share::format_bill_item_header(&fmt);
+        let item_header = crate::print_share::format_bill_item_header(fmt);
         if !item_header.is_empty() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Items,
                 &item_header,
                 rtl,
@@ -2293,7 +2282,7 @@ impl Store {
                 money(line.billed_paise())
             };
             let row = crate::print_share::format_bill_item_block(
-                &fmt,
+                fmt,
                 crate::print_share::BillItemPieces {
                     name: &line.name,
                     qty,
@@ -2305,7 +2294,7 @@ impl Store {
             if !row.is_empty() {
                 crate::print_share::append_bill_field(
                     &mut out,
-                    &fmt,
+                    fmt,
                     crate::print_share::BillStyleField::Items,
                     &row,
                     rtl,
@@ -2314,7 +2303,7 @@ impl Store {
         }
         crate::print_share::append_bill_like(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Items,
             "--------------------------------",
             rtl,
@@ -2323,7 +2312,7 @@ impl Store {
         // Each total where the owner placed it: its own line, or under the
         // item columns (print_share::BillTotalRows).
         use crate::print_share::BillTotalKind;
-        let mut totals = crate::print_share::BillTotalRows::new(&fmt);
+        let mut totals = crate::print_share::BillTotalRows::new(fmt);
         if fmt.total_show_qty {
             let qty_label = crate::domain::format_qty_display(total_qty_milli, 0, "");
             let qty_n = qty_label.strip_prefix('x').unwrap_or(qty_label.as_str());
@@ -2364,7 +2353,7 @@ impl Store {
         for line in totals.finish() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Total,
                 &line,
                 rtl,
@@ -2372,7 +2361,7 @@ impl Store {
         }
         crate::print_share::append_bill_field(
             &mut out,
-            &fmt,
+            fmt,
             crate::print_share::BillStyleField::Footer,
             &fmt.footer,
             rtl,
@@ -2380,7 +2369,7 @@ impl Store {
         if self.print_stamp_path()?.is_some() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Footer,
                 "[Stamp]",
                 rtl,
@@ -2389,7 +2378,7 @@ impl Store {
         if self.payment_qr_path()?.is_some() {
             crate::print_share::append_bill_like(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Upi,
                 "[Payment QR]",
                 rtl,
@@ -2397,20 +2386,20 @@ impl Store {
         } else if !fmt.upi_vpa.trim().is_empty() {
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Upi,
                 &format!("UPI: {}", fmt.upi_vpa.trim()),
                 rtl,
             );
             crate::print_share::append_bill_field(
                 &mut out,
-                &fmt,
+                fmt,
                 crate::print_share::BillStyleField::Upi,
                 &fmt.upi_payee,
                 rtl,
             );
         }
-        out.push_str(&crate::print_share::bill_stage_finish(&fmt, rtl));
+        out.push_str(&crate::print_share::bill_stage_finish(fmt, rtl));
         Ok(out)
     }
 
@@ -2762,8 +2751,10 @@ impl Store {
         &self,
         order: &RunningOrder,
     ) -> (Option<SaleDraft>, Vec<String>) {
-        let mut cart = crate::domain::Cart::default();
-        cart.lines = order.to_cart_lines();
+        let mut cart = crate::domain::Cart {
+            lines: order.to_cart_lines(),
+            ..Default::default()
+        };
         let notes = self.apply_schemes_to_cart(&mut cart).unwrap_or_default();
         (cart.to_sale_draft().ok(), notes)
     }
@@ -2870,9 +2861,10 @@ mod tests {
         /// The counter opens the table: its running order as a cart.
         fn bill_cart(&self, table: &str) -> Cart {
             let order = self.store.running_order(&self.table(table).id).unwrap().unwrap();
-            let mut cart = Cart::default();
-            cart.lines = order.to_cart_lines();
-            cart
+            Cart {
+                lines: order.to_cart_lines(),
+                ..Default::default()
+            }
         }
     }
 
@@ -3023,8 +3015,10 @@ mod tests {
         );
 
         // Send KOT promotes pending → kot_id set; no duplicate unsent rows.
-        let mut cart = Cart::default();
-        cart.lines = order.to_cart_lines();
+        let cart = Cart {
+            lines: order.to_cart_lines(),
+            ..Default::default()
+        };
         let draft = cart.to_kot_draft().unwrap();
         shop.store.send_kot(&draft, Some(&d1.id), &waiter).unwrap();
         let order = shop.store.running_order(&d1.id).unwrap().unwrap();
@@ -3652,10 +3646,9 @@ mod tests {
         // Bounce: look at D2, then D1 again — pending still there.
         assert!(shop.store.running_order(&shop.table("D2").id).unwrap().is_none());
         let order = shop.store.running_order(&d1.id).unwrap().unwrap();
-        let cart = {
-            let mut c = Cart::default();
-            c.lines = order.to_cart_lines();
-            c
+        let cart = Cart {
+            lines: order.to_cart_lines(),
+            ..Default::default()
         };
         assert_eq!(cart.lines.len(), 2);
         assert!(cart.lines.iter().all(|l| !l.is_sent()));
@@ -3664,10 +3657,9 @@ mod tests {
         shop.store.send_kot(&draft, Some(&d1.id), &waiter).unwrap();
         let order = shop.store.running_order(&d1.id).unwrap().unwrap();
         assert!(order.live_lines().all(|l| !l.kot_id.is_empty()));
-        let cart2 = {
-            let mut c = Cart::default();
-            c.lines = order.to_cart_lines();
-            c
+        let cart2 = Cart {
+            lines: order.to_cart_lines(),
+            ..Default::default()
         };
         assert!(cart2.lines.iter().all(|l| l.is_sent()));
 

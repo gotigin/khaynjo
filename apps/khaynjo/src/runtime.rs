@@ -102,7 +102,10 @@ enum LanOnce {
     /// HTTP pair reply — books apply continues on a worker (`PairApplied`).
     /// The `u64` is this Pair now attempt so a late reply cannot apply over Cancel
     /// or a newer tap.
-    Paired(u64, Result<(net::Link, net::SyncSnapshot), net::LanError>),
+    Paired(
+        u64,
+        Box<Result<(net::Link, net::SyncSnapshot), net::LanError>>,
+    ),
     /// Snapshot written off the UI thread (venue label for the status line).
     PairApplied(u64, Result<String, String>),
     /// Books reloaded off the UI thread; the screen may paint Lock.
@@ -112,7 +115,7 @@ enum LanOnce {
     SignIn {
         staff_id: Option<String>,
         pin: String,
-        reply: Result<net::LoginOk, net::LanError>,
+        reply: Box<Result<net::LoginOk, net::LanError>>,
     },
 }
 
@@ -127,7 +130,10 @@ fn lan_once() -> &'static Mutex<Option<LanOnce>> {
 /// take the place of a sign-in answer not yet taken.
 enum CloudOnce {
     /// A sign-in, with the ticket it was started with.
-    Continue(CloudSignInTicket, Result<cloud_api::CloudBootstrap, String>),
+    Continue(
+        CloudSignInTicket,
+        Box<Result<cloud_api::CloudBootstrap, String>>,
+    ),
     Forgot(Result<(), String>),
 }
 
@@ -230,11 +236,10 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
         .spawn(|| loop {
             let path = cloud_sync_loop_target().lock().unwrap().0.clone();
             let mut wait = CLOUD_SYNC_INTERVAL_SECS;
-            if let Some(path) = path {
-                if run_cloud_sync_round(&path) == Ok(true) {
+            if let Some(path) = path
+                && run_cloud_sync_round(&path) == Ok(true) {
                     wait = CLOUD_SYNC_NOT_ENTITLED_SECS;
                 }
-            }
             // Sleep in 1s slices so `force` / wake can shorten the wait.
             for _ in 0..wait {
                 if cloud_sync_wake_now().swap(false, std::sync::atomic::Ordering::SeqCst) {
@@ -293,18 +298,15 @@ fn drop_store_before_delete(old: Option<Store>) {
     let handle = std::thread::Builder::new()
         .name("khaynjo-drop-store-join".into())
         .spawn(move || drop(store));
-    match handle {
-        Ok(h) => {
-            let _ = h.join();
-        }
-        Err(_) => {}
+    if let Ok(h) = handle {
+        let _ = h.join();
     }
 }
 
 /// One sync round for the shop at `path`. `Ok(true)`: the cloud will not
 /// sync this shop (`cloud_sync::CatchUpReport::ask_again_later`) — ask again
 /// much later.
-fn run_cloud_sync_round(path: &PathBuf) -> Result<bool, String> {
+fn run_cloud_sync_round(path: &Path) -> Result<bool, String> {
     let Some(session) = cloud_auth::load_session(path) else {
         return Ok(false);
     };
@@ -515,9 +517,11 @@ fn restore_cancel() -> &'static std::sync::atomic::AtomicBool {
     &CANCEL
 }
 
-fn restore_once() -> &'static Mutex<Option<Result<(PathBuf, PathBuf), String>>> {
+type RestoreOnceSlot = Mutex<Option<Result<(PathBuf, PathBuf), String>>>;
+
+fn restore_once() -> &'static RestoreOnceSlot {
     // Ok((backup_path, before_restore_path))
-    static SLOT: OnceLock<Mutex<Option<Result<(PathBuf, PathBuf), String>>>> = OnceLock::new();
+    static SLOT: OnceLock<RestoreOnceSlot> = OnceLock::new();
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
@@ -573,9 +577,11 @@ fn backup_copy_cancel() -> &'static std::sync::atomic::AtomicBool {
     &CANCEL
 }
 
-fn backup_copy_once() -> &'static Mutex<Option<Result<(PathBuf, String), String>>> {
+type BackupCopyOnceSlot = Mutex<Option<Result<(PathBuf, String), String>>>;
+
+fn backup_copy_once() -> &'static BackupCopyOnceSlot {
     // Ok((file, suggested save name))
-    static SLOT: OnceLock<Mutex<Option<Result<(PathBuf, String), String>>>> = OnceLock::new();
+    static SLOT: OnceLock<BackupCopyOnceSlot> = OnceLock::new();
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
@@ -986,13 +992,18 @@ fn format_download_progress(
     } else {
         (p.files_done.to_string(), p.files_total.to_string())
     };
-    let pct = if p.bytes_total > 0 {
-        (p.bytes_done.saturating_mul(100) / p.bytes_total).min(100)
-    } else if p.files_total > 0 {
-        (p.files_done as u64 * 100 / p.files_total as u64).min(100)
-    } else {
-        0
-    };
+    let pct = p
+        .bytes_done
+        .saturating_mul(100)
+        .checked_div(p.bytes_total)
+        .map(|n| n.min(100))
+        .or_else(|| {
+            (p.files_done as u64)
+                .checked_mul(100)?
+                .checked_div(p.files_total as u64)
+                .map(|n| n.min(100))
+        })
+        .unwrap_or(0);
     tmpl.replace("{p}", &pct.to_string())
         .replace("{d}", &done)
         .replace("{t}", &total)
@@ -1043,11 +1054,13 @@ fn catalogue_fetch_job(kind: CatalogueFetchKind, data_base: PathBuf) {
                 *books_work_status().lock().unwrap() = Some(text);
                 // Wake the UI on each new percent (or every 16 files) — a
                 // 1,459-photo shelf must not flood the event queue.
-                let pct = if p.bytes_total > 0 {
-                    p.bytes_done.saturating_mul(100) / p.bytes_total
-                } else {
-                    p.files_done as u64 * 100 / p.files_total.max(1) as u64
-                };
+                let pct = p
+                    .bytes_done
+                    .saturating_mul(100)
+                    .checked_div(p.bytes_total)
+                    .unwrap_or_else(|| {
+                        p.files_done as u64 * 100 / p.files_total.max(1) as u64
+                    });
                 let prev_files = last_files.load(std::sync::atomic::Ordering::Relaxed);
                 if last_pct.swap(pct, std::sync::atomic::Ordering::Relaxed) != pct
                     || p.files_done.saturating_sub(prev_files) >= 16
@@ -1579,8 +1592,10 @@ fn diag_export_for_send() -> &'static std::sync::atomic::AtomicBool {
     &FOR_SEND
 }
 
-fn diag_export_once() -> &'static Mutex<Option<Result<(diag::ExportPaths, bool), String>>> {
-    static SLOT: OnceLock<Mutex<Option<Result<(diag::ExportPaths, bool), String>>>> = OnceLock::new();
+type DiagExportOnceSlot = Mutex<Option<Result<(diag::ExportPaths, bool), String>>>;
+
+fn diag_export_once() -> &'static DiagExportOnceSlot {
+    static SLOT: OnceLock<DiagExportOnceSlot> = OnceLock::new();
     SLOT.get_or_init(|| Mutex::new(None))
 }
 

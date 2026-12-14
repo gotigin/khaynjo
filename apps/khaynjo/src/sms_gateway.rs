@@ -151,7 +151,7 @@ impl LanGateway {
                 pair_first_accepting(&bases, |base| Client::pair(base, code, APP_LABEL))
             })
             .map_err(|e| {
-                crate::diag::warn(crate::diag::Cat::Lan, "sms_pair", &e.user_message());
+                crate::diag::warn(crate::diag::Cat::Lan, "sms_pair", e.user_message());
                 pair_error_key(&e).to_string()
             })?;
         Ok(Self { client })

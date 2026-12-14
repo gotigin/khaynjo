@@ -513,20 +513,19 @@ pub fn handle_upgrade(
         "seq": tip.as_ref().map(|t| t.seq).unwrap_or(0),
         "rev": tip.as_ref().map(|t| t.rev.as_str()).unwrap_or(""),
     });
-    ws.send(Message::Text(welcome.to_string().into()))
+    ws.send(Message::Text(welcome.to_string()))
         .map_err(|e| e.to_string())?;
 
     let have_seq = req
         .query("seq")
         .and_then(|s| s.parse::<u64>().ok())
         .unwrap_or(0);
-    if let Some(tip) = tip_of(db_path) {
-        if have_seq == 0 || have_seq != tip.seq {
+    if let Some(tip) = tip_of(db_path)
+        && (have_seq == 0 || have_seq != tip.seq) {
             // Cold start or gap: Client HTTP `/sync` then resumes deltas.
             let need = serde_json::json!({"t":"need_sync","seq": tip.seq, "rev": tip.rev});
-            let _ = ws.send(Message::Text(need.to_string().into()));
+            let _ = ws.send(Message::Text(need.to_string()));
         }
-    }
 
     let mut last_ping = Instant::now();
     let mut last_heard = Instant::now();
@@ -535,7 +534,7 @@ pub fn handle_upgrade(
         loop {
             match rx.try_recv() {
                 Ok(text) => {
-                    if ws.send(Message::Text(text.into())).is_err() {
+                    if ws.send(Message::Text(text)).is_err() {
                         return Ok(());
                     }
                 }
@@ -544,7 +543,7 @@ pub fn handle_upgrade(
             }
         }
         if last_ping.elapsed() >= PING_EVERY {
-            if ws.send(Message::Ping(vec![].into())).is_err() {
+            if ws.send(Message::Ping(vec![])).is_err() {
                 return Ok(());
             }
             last_ping = Instant::now();
@@ -566,7 +565,7 @@ pub fn handle_upgrade(
                     req.header(HEADER_SESSION).unwrap_or_default(),
                 ) {
                     let err = serde_json::json!({"t":"outbox_reply","ok":false,"error": e});
-                    let _ = ws.send(Message::Text(err.to_string().into()));
+                    let _ = ws.send(Message::Text(err.to_string()));
                 }
             }
             Ok(Message::Ping(p)) => {
@@ -632,7 +631,7 @@ fn handle_client_frame(
                 "status": reply.status,
                 "body": serde_json::from_str::<serde_json::Value>(&reply.body).unwrap_or(serde_json::json!({ "raw": reply.body })),
             });
-            ws.send(Message::Text(msg.to_string().into()))
+            ws.send(Message::Text(msg.to_string()))
                 .map_err(|e| e.to_string())?;
             Ok(())
         }
@@ -647,7 +646,7 @@ fn handle_client_frame(
                     "status": 400,
                     "body": { "error": format!("Unknown message type \"{t}\"") },
                 });
-                ws.send(Message::Text(msg.to_string().into()))
+                ws.send(Message::Text(msg.to_string()))
                     .map_err(|e| e.to_string())?;
             }
             Ok(())
@@ -717,7 +716,7 @@ pub fn client_watch_loop(
     let mut last_heard = Instant::now();
     loop {
         while let Ok(frame) = outbox_rx.try_recv() {
-            if ws.send(Message::Text(frame.into())).is_err() {
+            if ws.send(Message::Text(frame)).is_err() {
                 return Err("ws send failed".into());
             }
         }

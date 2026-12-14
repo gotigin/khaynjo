@@ -310,18 +310,18 @@ fn pull_and_apply(
         }
         for ev in &page.events {
             let payload = serde_json::to_string(&ev.payload).unwrap_or_else(|_| "{}".into());
-            store.upsert_sync_inbox(
-                &ev.event_id,
-                ev.seq,
+            store.upsert_sync_inbox(crate::store::SyncInboxEvent {
+                event_id: &ev.event_id,
+                seq: ev.seq,
                 books_id,
-                &ev.device_id,
-                &ev.branch_id,
-                &ev.event_type,
-                ev.schema_ver,
-                &ev.hlc,
-                &payload,
-                &ev.received_at,
-            )?;
+                device_id: &ev.device_id,
+                branch_id: &ev.branch_id,
+                event_type: &ev.event_type,
+                schema_ver: ev.schema_ver,
+                hlc: &ev.hlc,
+                payload_json: &payload,
+                received_at: &ev.received_at,
+            })?;
             after = after.max(ev.seq);
             report.pulled += 1;
         }

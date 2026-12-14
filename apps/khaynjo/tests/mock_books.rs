@@ -182,11 +182,11 @@ fn generate_mock_books() {
         }
 
         let parties = [
-            ("Mehta family", "98250 11111", 200_000_00),
-            ("Shah Traders", "98250 22222", 200_000_00),
-            ("Neha Patel", "98250 33333", 200_000_00),
-            ("Walk-in Club", "98250 44444", 200_000_00),
-            ("Office Lunch Co", "98250 55555", 200_000_00),
+            ("Mehta family", "98250 11111", 200_000 * 100),
+            ("Shah Traders", "98250 22222", 200_000 * 100),
+            ("Neha Patel", "98250 33333", 200_000 * 100),
+            ("Walk-in Club", "98250 44444", 200_000 * 100),
+            ("Office Lunch Co", "98250 55555", 200_000 * 100),
         ];
         let mut customers = Vec::new();
         for (name, phone, limit) in parties {
@@ -226,9 +226,9 @@ fn generate_mock_books() {
                         cart.add_or_bump(p);
                     }
                 }
-                if next() % 11 == 0 && cart.lines_applied_paise() > 100_00 {
+                if next() % 11 == 0 && cart.lines_applied_paise() > 100 * 100 {
                     cart.discount = Some(BillDiscount {
-                        kind: DiscountKind::Amount(50_00),
+                        kind: DiscountKind::Amount(50 * 100),
                         reason: "Demo goodwill".into(),
                         approval_pin: String::new(),
                     });
@@ -261,7 +261,7 @@ fn generate_mock_books() {
                 sale_n += 1;
 
                 if b == 0 && days_ago % 2 == 0 {
-                    let amt = 200_00 + ((next() % 8) as i64) * 50_00;
+                    let amt = (200 + ((next() % 8) as i64) * 50) * 100;
                     let note = format!("DAY:{key}|Gas / veg vendor");
                     s.add_expense(amt, "Supplies", &note, &owner).unwrap();
                 }
@@ -272,8 +272,8 @@ fn generate_mock_books() {
                     s.record_purchase(
                         "Wholesale Mart",
                         &[
-                            (rice.id.clone(), 10_000, 45_00),
-                            (oil.id.clone(), 5_000, 130_00),
+                            (rice.id.clone(), 10_000, 45 * 100),
+                            (oil.id.clone(), 5_000, 130 * 100),
                         ],
                         &note,
                         &owner,
@@ -283,7 +283,7 @@ fn generate_mock_books() {
             }
             if !customers.is_empty() {
                 let c = &customers[(next() as usize) % customers.len()];
-                let _ = s.settle_credit(&c.id, 2_000_00, PayMethod::Cash, &owner, "Partial settle");
+                let _ = s.settle_credit(&c.id, 2_000 * 100, PayMethod::Cash, &owner, "Partial settle");
             }
         }
 
@@ -316,7 +316,7 @@ fn generate_mock_books() {
     assert!(dest.exists());
     {
         let s = Store::open_path(&dest).unwrap();
-        assert!(s.recent_sales(1).unwrap().len() >= 1);
+        assert!(!s.recent_sales(1).unwrap().is_empty());
     }
     println!("wrote {}", dest.display());
     summarize(&dest);

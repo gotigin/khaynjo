@@ -287,11 +287,10 @@ fn encode_route_slot(printer_id: &str, format_id: &str) -> String {
 
 fn decode_route_slot(slot: &str) -> (String, String) {
     let s = slot.trim();
-    if let Some((p, f)) = s.rsplit_once('@') {
-        if !p.is_empty() && !f.is_empty() {
+    if let Some((p, f)) = s.rsplit_once('@')
+        && !p.is_empty() && !f.is_empty() {
             return (p.to_string(), f.to_string());
         }
-    }
     (s.to_string(), String::new())
 }
 
@@ -1148,22 +1147,28 @@ pub struct KotKindStyleSet {
 
 impl Default for KotKindStyleSet {
     fn default() -> Self {
-        let mut duplicate = KotKindStyles::default();
-        duplicate.title = KotFieldStyle::bold_center(KOT_EM_XLARGE);
-        duplicate.banner = KOT_BANNER_DUPLICATE.into();
-        let mut modified = KotKindStyles::default();
-        modified.title = KotFieldStyle::bold_center(KOT_EM_XLARGE);
-        modified.item_qty = KotFieldStyle::bold(KOT_EM_XLARGE);
-        modified.banner = KOT_BANNER_MODIFIED.into();
-        modified.item_prefix = KOT_PREFIX_MODIFIED.into();
-        let mut cancelled = KotKindStyles::default();
-        cancelled.title = KotFieldStyle::bold_center(KOT_EM_XLARGE);
-        cancelled.item_qty = KotFieldStyle::light(KOT_EM_LARGE);
-        cancelled.banner = KOT_BANNER_CANCELLED.into();
-        cancelled.item_prefix = KOT_PREFIX_CANCELLED.into();
-        cancelled.strike_item_name = true;
-        cancelled.strike_item_note = false;
-        cancelled.strike_items = true;
+        let duplicate = KotKindStyles {
+            title: KotFieldStyle::bold_center(KOT_EM_XLARGE),
+            banner: KOT_BANNER_DUPLICATE.into(),
+            ..Default::default()
+        };
+        let modified = KotKindStyles {
+            title: KotFieldStyle::bold_center(KOT_EM_XLARGE),
+            item_qty: KotFieldStyle::bold(KOT_EM_XLARGE),
+            banner: KOT_BANNER_MODIFIED.into(),
+            item_prefix: KOT_PREFIX_MODIFIED.into(),
+            ..Default::default()
+        };
+        let cancelled = KotKindStyles {
+            title: KotFieldStyle::bold_center(KOT_EM_XLARGE),
+            item_qty: KotFieldStyle::light(KOT_EM_LARGE),
+            banner: KOT_BANNER_CANCELLED.into(),
+            item_prefix: KOT_PREFIX_CANCELLED.into(),
+            strike_item_name: true,
+            strike_item_note: false,
+            strike_items: true,
+            ..Default::default()
+        };
         Self {
             original: KotKindStyles::default(),
             duplicate,
@@ -1810,7 +1815,7 @@ impl KotSlipFormat {
             emit_field(&mut out, id);
         }
         for id in ["time", "kot_no", "area", "table", "shop", "waiter", "station"] {
-            if !order.iter().any(|x| *x == id) {
+            if !order.contains(&id) {
                 emit_field(&mut out, id);
             }
         }
@@ -3048,13 +3053,12 @@ impl<'a> BillTotalRows<'a> {
         };
         let flat = |text: &str| text.replace(['\n', '\t', '|'], " ").trim().to_string();
         // Span: merge caption columns through the cell before the number.
-        if place.caption_span {
-            if let Some(start) = caption_at.filter(|i| *i < at) {
+        if place.caption_span
+            && let Some(start) = caption_at.filter(|i| *i < at) {
                 self.close_row();
                 self.push_spanned_caption_row(start, at, &flat(caption), &flat(number));
                 return;
             }
-        }
         let with_number = caption_at.is_none() && (keep_caption || place.caption_place() != BillTotalCaption::Hidden);
         let taken = |row: &[String], i: usize| row.get(i).is_some_and(|cell| !cell.is_empty());
         if taken(&self.row, at) || caption_at.is_some_and(|i| taken(&self.row, i)) {
@@ -3089,8 +3093,8 @@ impl<'a> BillTotalRows<'a> {
         while i < full.len() {
             if i == start {
                 let mut wide = full[i];
-                for j in (start + 1)..at {
-                    wide.width_mm += full[j].width_mm;
+                for col in &full[start + 1..at] {
+                    wide.width_mm += col.width_mm;
                 }
                 wide = wide.clamped();
                 merged.push(wide);
@@ -3177,11 +3181,10 @@ impl BillSlipFormat {
             let mut seen = std::collections::HashSet::new();
             let mut order = Vec::new();
             for id in &self.item_col_order {
-                if let Some(col) = BillItemCol::from_id(id) {
-                    if seen.insert(col) {
+                if let Some(col) = BillItemCol::from_id(id)
+                    && seen.insert(col) {
                         order.push(col.id().to_string());
                     }
-                }
             }
             for col in BillItemCol::ALL {
                 if seen.insert(col) {
@@ -3247,14 +3250,13 @@ impl BillSlipFormat {
         for pair in &self.meta_pairs {
             let a = BillStyleField::from_id(pair[0].trim());
             let b = BillStyleField::from_id(pair[1].trim());
-            if let (Some(a), Some(b)) = (a, b) {
-                if a.is_pairable() && b.is_pairable() && a != b {
+            if let (Some(a), Some(b)) = (a, b)
+                && a.is_pairable() && b.is_pairable() && a != b {
                     let ids = [a.id().to_string(), b.id().to_string()];
                     if !pairs.iter().any(|have: &[String; 2]| have == &ids) {
                         pairs.push(ids);
                     }
                 }
-            }
         }
         self.meta_pairs = pairs;
         // The owner's columns; saves from before columns start filling the
@@ -3351,14 +3353,13 @@ impl BillSlipFormat {
         }
         self.meta_pairs
             .retain(|pair| pair[0] != field.id() && pair[1] != field.id());
-        if let Some(other) = partner {
-            if other.is_pairable() && other != field {
+        if let Some(other) = partner
+            && other.is_pairable() && other != field {
                 self.meta_pairs
                     .retain(|pair| pair[0] != other.id() && pair[1] != other.id());
                 self.meta_pairs
                     .push([field.id().to_string(), other.id().to_string()]);
             }
-        }
     }
 
     /// Partner field when `field` is configured to share a meta line.
@@ -3794,9 +3795,9 @@ pub fn bill_stage_finish(fmt: &BillSlipFormat, rtl: bool) -> String {
         }
         // Pairable meta: one left\tright line when both partners have a
         // single shown text (Date | Table, Cashier | Bill no).
-        if field.is_pairable() {
-            if let Some(other) = fmt.meta_pair_of(field) {
-                if !consumed.contains(&other)
+        if field.is_pairable()
+            && let Some(other) = fmt.meta_pair_of(field)
+                && !consumed.contains(&other)
                     && order.contains(&other)
                     && fmt.style(field).show
                     && fmt.style(other).show
@@ -3839,8 +3840,6 @@ pub fn bill_stage_finish(fmt: &BillSlipFormat, rtl: bool) -> String {
                         continue;
                     }
                 }
-            }
-        }
         for (got, text, respect_show) in &rows {
             if *got != field {
                 continue;
@@ -4531,18 +4530,22 @@ mod kot_slip_format_tests {
 
     #[test]
     fn bill_and_kot_column_headers_are_editable() {
-        let mut bill = BillSlipFormat::default();
-        bill.item_header_item = "Particulars".into();
-        bill.item_header_qty = "Qty".into();
-        bill.item_header_price = "Rate".into();
-        bill.item_header_amount = "Amt".into();
+        let bill = BillSlipFormat {
+            item_header_item: "Particulars".into(),
+            item_header_qty: "Qty".into(),
+            item_header_price: "Rate".into(),
+            item_header_amount: "Amt".into(),
+            ..Default::default()
+        };
         assert_eq!(
             format_bill_item_header(&bill),
             "Particulars\tQty\tRate\tAmt"
         );
-        let mut kot = KotSlipFormat::default();
-        kot.item_header_item = "Dish".into();
-        kot.item_header_qty = "Nos".into();
+        let kot = KotSlipFormat {
+            item_header_item: "Dish".into(),
+            item_header_qty: "Nos".into(),
+            ..Default::default()
+        };
         let raw = kot.render_sample("Shop");
         let text = strip_kot_style_marks(&raw);
         assert!(
@@ -4553,13 +4556,15 @@ mod kot_slip_format_tests {
 
     #[test]
     fn bill_column_order_sep_labels_and_meta_pair_are_owned() {
-        let mut fmt = BillSlipFormat::default();
-        fmt.item_col_order = vec![
-            "name".into(),
-            "amount".into(),
-            "qty".into(),
-            "price".into(),
-        ];
+        let mut fmt = BillSlipFormat {
+            item_col_order: vec![
+                "name".into(),
+                "amount".into(),
+                "qty".into(),
+                "price".into(),
+            ],
+            ..Default::default()
+        };
         let row = format_bill_item_block(
             &fmt,
             BillItemPieces {
@@ -4932,10 +4937,9 @@ mod kot_slip_format_tests {
     fn pre_foh_type_is_lifted_to_large_centered_defaults() {
         let mut old = KotSlipFormat {
             em: KOT_EM_SMALL,
-            kind_styles: {
-                let mut s = KotKindStyleSet::default();
+            kind_styles: KotKindStyleSet {
                 // Simulate the old stock (small, left, regular items).
-                s.original = KotKindStyles {
+                original: KotKindStyles {
                     title: KotFieldStyle::bold(KOT_EM_NORMAL),
                     shop: KotFieldStyle::regular(KOT_EM_NORMAL),
                     time: KotFieldStyle::regular(KOT_EM_SMALL),
@@ -4951,8 +4955,8 @@ mod kot_slip_format_tests {
                     strike_item_name: false,
                     strike_item_note: false,
                     item_columns: None,
-                };
-                s
+                },
+                ..Default::default()
             },
             ..KotSlipFormat::default()
         };
@@ -5048,10 +5052,12 @@ mod kot_slip_format_tests {
     /// Total in the Amount column, in a single row.
     #[test]
     fn totals_under_their_columns_share_one_row() {
-        let mut fmt = BillSlipFormat::default();
-        fmt.total_show_subtotal = false;
-        fmt.total_qty_place = place("qty", "none");
-        fmt.total_grand_place = place("amount", "name");
+        let mut fmt = BillSlipFormat {
+            total_show_subtotal: false,
+            total_qty_place: place("qty", "none"),
+            total_grand_place: place("amount", "name"),
+            ..Default::default()
+        };
         let mut totals = BillTotalRows::new(&fmt);
         totals.total(BillTotalKind::Qty, "Total Qty", "3", "Total Qty: 3");
         totals.total(BillTotalKind::Grand, "Grand Total", "100.00", "Grand Total: 100.00");
@@ -5072,10 +5078,12 @@ mod kot_slip_format_tests {
     /// A box holds one total: the next one for it starts the next row.
     #[test]
     fn two_totals_for_one_column_take_two_rows() {
-        let mut fmt = BillSlipFormat::default();
-        fmt.total_qty_place = place("qty", "none");
-        fmt.total_subtotal_place = place("amount", "price");
-        fmt.total_grand_place = place("amount", "price");
+        let mut fmt = BillSlipFormat {
+            total_qty_place: place("qty", "none"),
+            total_subtotal_place: place("amount", "price"),
+            total_grand_place: place("amount", "price"),
+            ..Default::default()
+        };
         assert_eq!(sample_total_lines(&fmt), ["\t3\tSub Total\t100.00", "\t\tGrand Total\t100.00"]);
         // A caption with its number is one cell, as the line reads alone.
         fmt.total_grand_place = place("amount", "");
@@ -5095,11 +5103,13 @@ mod kot_slip_format_tests {
     #[test]
     fn a_total_with_no_column_to_sit_under_has_its_own_line() {
         let own = ["Total Qty: 3", "Sub Total: 100.00", "Grand Total: 100.00"];
-        let mut fmt = BillSlipFormat::default();
-        fmt.total_qty_place = place("qty", "none");
-        fmt.total_subtotal_place = place("price", "");
-        fmt.total_grand_place = place("amount", "name");
-        fmt.item_layout = BillItemLayout::Stacked;
+        let mut fmt = BillSlipFormat {
+            total_qty_place: place("qty", "none"),
+            total_subtotal_place: place("price", ""),
+            total_grand_place: place("amount", "name"),
+            item_layout: BillItemLayout::Stacked,
+            ..Default::default()
+        };
         assert_eq!(sample_total_lines(&fmt), own);
         fmt.item_layout = BillItemLayout::Columns;
         fmt.item_show_qty = false;
@@ -5200,10 +5210,12 @@ mod kot_slip_format_tests {
     /// is laid out in its column and not as a plain line.
     #[test]
     fn a_lone_column_line_keeps_its_tab_through_the_bill() {
-        let mut fmt = BillSlipFormat::default();
-        fmt.item_show_qty = false;
-        fmt.item_show_price = false;
-        fmt.item_show_amount = false;
+        let fmt = BillSlipFormat {
+            item_show_qty: false,
+            item_show_price: false,
+            item_show_amount: false,
+            ..Default::default()
+        };
         let text = strip_kot_style_marks(&fmt.render_sample("Shop", "01/01/26 12:00"));
         assert!(text.lines().any(|l| l == "Tea\t"), "{text}");
     }
@@ -5346,9 +5358,11 @@ mod kot_slip_format_tests {
             center > center_narrow + 40,
             "a wider content width moves center right ({center} vs {center_narrow})"
         );
-        let mut fmt = KotSlipFormat::default();
-        fmt.content_width_mm = 80;
-        fmt.chars_per_line = wrap_cols_for_paper_mm(80);
+        let mut fmt = KotSlipFormat {
+            content_width_mm: 80,
+            chars_per_line: wrap_cols_for_paper_mm(80),
+            ..Default::default()
+        };
         let styles = fmt.kind_styles.get_mut(KotSlipKind::Original);
         styles.time.align = KotAlign::Center;
         let text = fmt.render_sample_kind("Shop", KotSlipKind::Original);
@@ -5484,8 +5498,10 @@ mod kot_slip_format_tests {
             paper_dots_for_wrap_cols(wrap_cols_for_paper_mm(80)),
             576
         );
-        let mut fmt = KotSlipFormat::default();
-        fmt.chars_per_line = wrap_cols_for_paper_mm(80);
+        let fmt = KotSlipFormat {
+            chars_per_line: wrap_cols_for_paper_mm(80),
+            ..Default::default()
+        };
         let text = strip_kot_style_marks(&fmt.render(KotSlipContent {
             kind: KotSlipKind::Cancelled,
             cancel: true,
@@ -5822,15 +5838,13 @@ fn peel_leading_kot_qty(s: &str) -> Option<(String, String)> {
                 format!("{glued} {tail}")
             };
             (unit, name)
-        } else if let Some(name) = tail
+        } else {
+            let name = tail
             .strip_prefix('×')
             .or_else(|| tail.strip_prefix('✕'))
             .or_else(|| tail.strip_prefix('x'))
-            .or_else(|| tail.strip_prefix('X'))
-        {
+            .or_else(|| tail.strip_prefix('X'))?;
             (token.to_string(), name.trim().to_string())
-        } else {
-            return None;
         }
     };
     if name.is_empty() || number.is_empty() {
@@ -6162,7 +6176,7 @@ pub struct NamedPrinter {
 }
 
 fn mm_unset(v: &f64) -> bool {
-    !(*v > 0.0)
+    !matches!(v.partial_cmp(&0.0), Some(std::cmp::Ordering::Greater))
 }
 
 fn head_unset(v: &u32) -> bool {
@@ -6175,7 +6189,7 @@ pub const HEAD_DOTS_MIN: u32 = 64;
 pub const HEAD_DOTS_MAX: u32 = 2560;
 
 fn no_edges(v: &[f64; 4]) -> bool {
-    v.iter().all(|m| !(*m > 0.0))
+    v.iter().all(mm_unset)
 }
 
 /// The default when a printer cannot say what paper it holds: the common
@@ -6198,7 +6212,7 @@ impl NamedPrinter {
     /// nonsense is ignored, never turned into a different number).
     pub fn head_dots(&self) -> Option<usize> {
         let d = self.print_head_dots;
-        (HEAD_DOTS_MIN..=HEAD_DOTS_MAX).contains(&d).then(|| (d & !7) as usize)
+        (HEAD_DOTS_MIN..=HEAD_DOTS_MAX).contains(&d).then_some((d & !7) as usize)
     }
 
     /// A system print queue (or the system default) — the only printers
@@ -6707,11 +6721,10 @@ impl DevicePrinters {
                 }
                 // Default kitchen `""` (Order "Kitchen (no station)"): only its
                 // own Outputs — never a named station's printers.
-                if let Some(own) = self.routes.kot.get("") {
-                    if !own.is_empty() {
+                if let Some(own) = self.routes.kot.get("")
+                    && !own.is_empty() {
                         return own.as_slice();
                     }
-                }
                 // Bill fallback only for single-kitchen shops (no named routes
                 // yet). Once stations exist, unassigned with an empty `""`
                 // list prints nowhere — do not wander onto the counter printer
@@ -6735,7 +6748,7 @@ impl DevicePrinters {
             self.routes
                 .kot
                 .entry(id.as_ref().to_string())
-                .or_insert_with(Vec::new);
+                .or_default();
         }
     }
 
@@ -6798,14 +6811,13 @@ impl DevicePrinters {
                         return f.to_string();
                     }
                 }
-                if !station_id.is_empty() {
-                    if let Some(f) = self.routes.kot_format.get("") {
+                if !station_id.is_empty()
+                    && let Some(f) = self.routes.kot_format.get("") {
                         let f = f.trim();
                         if !f.is_empty() {
                             return f.to_string();
                         }
                     }
-                }
                 FORMAT_KOT.into()
             }
         }
@@ -7876,14 +7888,13 @@ pub fn parse_target(typed: &str) -> PrinterTarget {
         return PrinterTarget::Network(addr.to_string());
     }
     // host:port where host is not a bare IPv4 SocketAddrV4 (hostname)
-    if let Some((host, port)) = t.rsplit_once(':') {
-        if !host.is_empty()
+    if let Some((host, port)) = t.rsplit_once(':')
+        && !host.is_empty()
             && port.parse::<u16>().is_ok()
             && host.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-')
         {
             return PrinterTarget::Network(t.to_string());
         }
-    }
     PrinterTarget::Named(t.to_string())
 }
 
@@ -9951,7 +9962,7 @@ mod tests {
         // uses Bill (single-printer counter shops).
         assert_eq!(
             cfg.route_for(RouteKey::Kot { station_id: "" }),
-            &[p.clone()]
+            std::slice::from_ref(&p)
         );
         // Named kitchen with no route entry: don't print — never Bill.
         assert!(cfg

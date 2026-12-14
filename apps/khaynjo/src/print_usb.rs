@@ -44,7 +44,7 @@ pub fn list_printers() -> Vec<String> {
     }
     #[cfg(target_os = "linux")]
     {
-        return list_linux();
+        list_linux()
     }
     #[cfg(target_os = "windows")]
     {
@@ -73,7 +73,7 @@ pub fn write_bytes(target: &str, bytes: &[u8]) -> Result<(), String> {
     }
     #[cfg(target_os = "linux")]
     {
-        return write_linux(&id, bytes);
+        write_linux(&id, bytes)
     }
     #[cfg(target_os = "windows")]
     {
@@ -102,25 +102,20 @@ fn list_linux() -> Vec<String> {
     if let Ok(rd) = std::fs::read_dir("/dev/usb") {
         for e in rd.flatten() {
             let name = e.file_name().to_string_lossy().to_string();
-            if name.starts_with("lp") {
-                if let Some(id) = sysfs_usb_id_for_usblp(&name) {
+            if name.starts_with("lp")
+                && let Some(id) = sysfs_usb_id_for_usblp(&name) {
                     let t = format_id(&id);
                     if !out.contains(&t) {
                         out.push(t);
                     }
                 }
-            }
         }
     }
     // Also walk /sys/bus/usb/devices for printer class (7).
     if let Ok(rd) = std::fs::read_dir("/sys/bus/usb/devices") {
         for e in rd.flatten() {
             let path = e.path();
-            let class = std::fs::read_to_string(path.join("bInterfaceClass"))
-                .or_else(|_| {
-                    // device dir — check interfaces
-                    Err(std::io::Error::other("skip"))
-                })
+            let class = std::fs::read_to_string(path.join("bInterfaceClass")).map_err(|_| std::io::Error::other("skip"))
                 .unwrap_or_default();
             let _ = class;
             let vid = read_hex_u16(&path.join("idVendor"));
@@ -164,11 +159,10 @@ fn has_iface_class(dev: &std::path::Path, class: u8) -> bool {
         if !name.contains(':') {
             continue;
         }
-        if let Ok(c) = std::fs::read_to_string(e.path().join("bInterfaceClass")) {
-            if u8::from_str_radix(c.trim(), 16).ok() == Some(class) {
+        if let Ok(c) = std::fs::read_to_string(e.path().join("bInterfaceClass"))
+            && u8::from_str_radix(c.trim(), 16).ok() == Some(class) {
                 return true;
             }
-        }
     }
     false
 }
@@ -262,13 +256,11 @@ fn find_usblp_path(id: &UsbId) -> Option<std::path::PathBuf> {
         if !name.starts_with("lp") {
             continue;
         }
-        if let Some(found) = sysfs_usb_id_for_usblp(&name) {
-            if found.vid == id.vid && found.pid == id.pid {
-                if id.serial.is_none() || id.serial == found.serial {
+        if let Some(found) = sysfs_usb_id_for_usblp(&name)
+            && found.vid == id.vid && found.pid == id.pid
+                && (id.serial.is_none() || id.serial == found.serial) {
                     return Some(e.path());
                 }
-            }
-        }
     }
     None
 }

@@ -100,11 +100,9 @@ impl MatchEvent for App {
             && !e.modifiers.alt
             && !e.modifiers.logo
             && !e.is_repeat
-        {
-            if self.handle_form_field_tab(cx, e.modifiers.shift) {
+            && self.handle_form_field_tab(cx, e.modifiers.shift) {
                 return;
             }
-        }
 
         // Page ScrollYView: ↑/↓ a line, PgUp/PgDn a screenful, Home/End the ends.
         // Skip when a TextInput (or other widget) holds key focus.
@@ -539,7 +537,7 @@ impl MatchEvent for App {
             let template = self.ui.text_input(cx, ids!(wa_template_input)).text();
             let lang = self.ui.text_input(cx, ids!(wa_template_lang_input)).text();
             let enabled = app_state().lock().unwrap().wa_cloud_enabled;
-            let result = (|| -> Result<String, String> {
+            let result = {
                 let mut st = app_state().lock().unwrap();
                 st.books_op(BooksOp::SetWhatsappCloud {
                     enabled,
@@ -548,7 +546,7 @@ impl MatchEvent for App {
                     template_name: template,
                     template_lang: lang,
                 })
-            })();
+            };
             match result {
                 Ok(msg) => {
                     self.ui.text_input(cx, ids!(wa_token_input)).set_text(cx, "");
@@ -560,20 +558,20 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(wa_test_btn)).clicked(actions) {
             self.show_work_status(cx, "Checking WhatsApp…");
-            let result = (|| -> Result<String, String> {
+            let result = {
                 let mut st = app_state().lock().unwrap();
                 st.books_op(BooksOp::TestWhatsappCloud)
-            })();
+            };
             match result {
                 Ok(msg) => self.set_status(cx, msg),
                 Err(e) => self.set_status(cx, e),
             }
         }
         if self.ui.button(cx, ids!(wa_disconnect_btn)).clicked(actions) {
-            let result = (|| -> Result<String, String> {
+            let result = {
                 let mut st = app_state().lock().unwrap();
                 st.books_op(BooksOp::DisconnectWhatsappCloud)
-            })();
+            };
             match result {
                 Ok(msg) => {
                     app_state().lock().unwrap().wa_cloud_enabled = false;
@@ -1269,15 +1267,14 @@ impl MatchEvent for App {
                 }
             }
         }
-        if self.ui.button(cx, ids!(app_template_cancel)).clicked(actions) {
-            if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
+        if self.ui.button(cx, ids!(app_template_cancel)).clicked(actions)
+            && (menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
+                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst))
             {
                 request_books_job_cancel();
                 self.paint_import_progress_chrome(cx);
                 self.paint_app_template_chrome(cx, true);
             }
-        }
         if self.ui.button(cx, ids!(app_template_skip)).clicked(actions) {
             if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
                 || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
@@ -1362,20 +1359,16 @@ impl MatchEvent for App {
                     .local_servers
                     .get(item_id)
                     .map(|s| s.id.clone());
-                if item.button(cx, ids!(pick)).clicked(actions) {
-                    if let Some(id) = id.clone() {
-                        if let Err(e) = self.activate_existing_server(cx, &id) {
+                if item.button(cx, ids!(pick)).clicked(actions)
+                    && let Some(id) = id.clone()
+                        && let Err(e) = self.activate_existing_server(cx, &id) {
                             self.show_refusal(cx, e);
                         }
-                    }
-                }
-                if item.button(cx, ids!(remove)).clicked(actions) {
-                    if let Some(id) = id {
-                        if let Err(e) = self.delete_existing_server(cx, &id) {
+                if item.button(cx, ids!(remove)).clicked(actions)
+                    && let Some(id) = id
+                        && let Err(e) = self.delete_existing_server(cx, &id) {
                             self.show_refusal(cx, e);
                         }
-                    }
-                }
             }
         }
         if self.ui.button(cx, ids!(allow_extra_tills)).clicked(actions) {
@@ -1980,11 +1973,10 @@ impl MatchEvent for App {
                     let change = (tendered - cash - tip).max(0);
                     store.record_settlement(&sale.id, tendered, change, tip, "cash", &actor)?;
                 }
-                if let Some(did) = counter_draft_id {
-                    if let Some(store) = st.store.as_ref() {
+                if let Some(did) = counter_draft_id
+                    && let Some(store) = st.store.as_ref() {
                         let _ = store.close_counter_draft_as_sale(&did, &sale.id);
                     }
-                }
                 let amount = st.money(Money(sale.total_paise));
                 let full = st
                     .store
@@ -2489,11 +2481,10 @@ impl MatchEvent for App {
                         body,
                         channel: channel.to_string(),
                     })?;
-                    if channel == "sms" {
-                        if let Some(path) = st.store.as_ref().map(|s| s.db_path().to_path_buf()) {
+                    if channel == "sms"
+                        && let Some(path) = st.store.as_ref().map(|s| s.db_path().to_path_buf()) {
                             sms_gateway::poke(&path);
                         }
-                    }
                     Ok(msg)
                 })();
                 match result {
@@ -2913,14 +2904,13 @@ impl MatchEvent for App {
                 }
             }
         }
-        if self.ui.button(cx, ids!(template_no)).clicked(actions) {
-            if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
+        if self.ui.button(cx, ids!(template_no)).clicked(actions)
+            && (menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
+                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst))
             {
                 request_books_job_cancel();
                 self.paint_import_progress_chrome(cx);
             }
-        }
         if self.ui.button(cx, ids!(template_import)).clicked(actions) {
             if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
                 || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
@@ -3589,10 +3579,8 @@ impl MatchEvent for App {
             // the table's running order. A waiter's tablet sends to the
             // Server (it used to write the ticket into its own cache, which
             // the next sync erased — the kitchen never saw it).
-            let kot_send = (|| -> Result<
-                (SnackKind, String, Option<(Vec<String>, String, bool, bool)>),
-                String,
-            > {
+            type KotSendExtra = Option<(Vec<String>, String, bool, bool)>;
+            let kot_send = (|| -> Result<(SnackKind, String, KotSendExtra), String> {
                 let mut st = app_state().lock().unwrap();
                 // Send exactly what the button names. The remembered kitchen
                 // goes on a dish when it is added (and when the table loads),
@@ -3705,7 +3693,7 @@ impl MatchEvent for App {
                             st.refresh_after_running_order(None)?;
                         }
                     }
-                    return Ok((SnackKind::Success, String::new(), Some(pending)));
+                    Ok((SnackKind::Success, String::new(), Some(pending)))
             })();
             // Kitchen paper formats and spools off the `app_state` lock so the
             // UI can paint while the print worker connects.
@@ -3776,8 +3764,8 @@ impl MatchEvent for App {
                         tapped = Some((slot, false));
                     }
                 }
-                if let Some((slot, action)) = tapped {
-                    if let Some(tid) = filtered_ids.get(slot).cloned() {
+                if let Some((slot, action)) = tapped
+                    && let Some(tid) = filtered_ids.get(slot).cloned() {
                         let idx = {
                             let st = app_state().lock().unwrap();
                             st.tables.iter().position(|t| t.id == tid)
@@ -3816,7 +3804,6 @@ impl MatchEvent for App {
                             }
                         }
                     }
-                }
             }
         }
         // Layout editor: save / nudge / open.
@@ -3913,7 +3900,7 @@ impl MatchEvent for App {
                         let Some(&table_idx) = idxs.get(chunk_start + first_col + slot) else {
                             break;
                         };
-                        let tile = row_item.view(cx, *path);
+                        let tile = row_item.view(cx, path);
                         if tile.button(cx, ids!(act)).clicked(actions) {
                             tapped = Some((table_idx, "act"));
                         } else if tile.button(cx, ids!(print_ico)).clicked(actions) {
@@ -4001,21 +3988,18 @@ impl MatchEvent for App {
             self.set_floor_zoom_auto(cx, on);
         }
         // Floor toolbar: Print / View / Open for the focused table.
-        if self.ui.button(cx, ids!(floor_tb_print)).clicked(actions) {
-            if let Some(idx) = self.floor_focus_index() {
+        if self.ui.button(cx, ids!(floor_tb_print)).clicked(actions)
+            && let Some(idx) = self.floor_focus_index() {
                 self.print_floor_table_bill(cx, idx);
             }
-        }
-        if self.ui.button(cx, ids!(floor_tb_view)).clicked(actions) {
-            if let Some(idx) = self.floor_focus_index() {
+        if self.ui.button(cx, ids!(floor_tb_view)).clicked(actions)
+            && let Some(idx) = self.floor_focus_index() {
                 self.view_floor_table_bill(cx, idx);
             }
-        }
-        if self.ui.button(cx, ids!(floor_tb_open)).clicked(actions) {
-            if let Some(idx) = self.floor_focus_index() {
+        if self.ui.button(cx, ids!(floor_tb_open)).clicked(actions)
+            && let Some(idx) = self.floor_focus_index() {
                 self.open_table(cx, idx);
             }
-        }
         if self.ui.button(cx, ids!(floor_bill_close)).clicked(actions) {
             self.ui.view(cx, ids!(floor_bill_view)).set_visible(cx, false);
         }
@@ -4122,10 +4106,10 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(table_add)).clicked(actions) {
             let name = self.ui.text_input(cx, ids!(table_name_input)).text();
             let area = self.ui.text_input(cx, ids!(table_area_input)).text();
-            let result = (|| -> Result<String, String> {
+            let result = {
                 let mut st = app_state().lock().unwrap();
                 st.books_op(BooksOp::AddTable { name, area })
-            })();
+            };
             match result {
                 Ok(msg) => {
                     self.ui.text_input(cx, ids!(table_name_input)).set_text(cx, "");
@@ -4895,7 +4879,7 @@ impl MatchEvent for App {
                 for (col, path) in slots.iter().enumerate().take(cols) {
                     let index = grid_row * cols + col;
                     let tapped = item
-                        .widget(cx, *path)
+                        .widget(cx, path)
                         .view(cx, ids!(tile))
                         .finger_up(actions)
                         .is_some_and(finger_up_is_tap);
@@ -5001,7 +4985,7 @@ impl MatchEvent for App {
                     let Some(&item_id) = rows.get(grid_row * cols + col) else {
                         continue;
                     };
-                    let card = item.widget(cx, *path);
+                    let card = item.widget(cx, path);
                     let marked = card.button(cx, ids!(sold_out)).clicked(actions);
                     let removed = card.button(cx, ids!(remove)).clicked(actions);
                     if marked {
@@ -5047,7 +5031,7 @@ impl MatchEvent for App {
             for (grid_row, item) in list.items_with_actions(actions) {
                 for (col, path) in slots.iter().enumerate().take(cols) {
                     let index = grid_row * cols + col;
-                    if item.widget(cx, *path).button(cx, ids!(restore)).clicked(actions) {
+                    if item.widget(cx, path).button(cx, ids!(restore)).clicked(actions) {
                         self.restore_menu_item(cx, index);
                     }
                 }
@@ -5089,7 +5073,7 @@ impl MatchEvent for App {
                 for (col, path) in slots.iter().enumerate().take(cols) {
                     let index = grid_row * cols + col;
                     let tapped = item
-                        .widget(cx, *path)
+                        .widget(cx, path)
                         .view(cx, ids!(tile))
                         .finger_up(actions)
                         .is_some_and(finger_up_is_tap);
@@ -5301,11 +5285,10 @@ impl MatchEvent for App {
             } else if reprint {
                 {
                     let mut st = app_state().lock().unwrap();
-                    if let Some(line) = st.cart.lines.get_mut(item_id) {
-                        if line.is_sent() {
+                    if let Some(line) = st.cart.lines.get_mut(item_id)
+                        && line.is_sent() {
                             line.reprint_skip = !line.reprint_skip;
                         }
-                    }
                 }
                 self.sync_chrome(cx);
                 true
@@ -6250,11 +6233,10 @@ impl MatchEvent for App {
                 let result = (|| -> Result<String, String> {
                     let mut st = app_state().lock().unwrap();
                     st.books_op(BooksOp::SetZeroSales { allow })?;
-                    if st.device_role == DeviceRole::Client {
-                        if let Some(store) = st.store.as_ref() {
+                    if st.device_role == DeviceRole::Client
+                        && let Some(store) = st.store.as_ref() {
                             store.set_allow_zero_sales_from_sync(allow)?;
                         }
-                    }
                     let allow_now = st
                         .store
                         .as_ref()
@@ -6594,12 +6576,14 @@ impl MatchEvent for App {
                 let keep_fssai = st.bill_slip_draft.fssai.clone();
                 let keep_upi_vpa = st.bill_slip_draft.upi_vpa.clone();
                 let keep_upi_payee = st.bill_slip_draft.upi_payee.clone();
-                let mut fmt = print_share::BillSlipFormat::default();
-                fmt.header = keep_header;
-                fmt.fssai = keep_fssai;
-                fmt.upi_vpa = keep_upi_vpa;
-                fmt.upi_payee = keep_upi_payee;
-                let fmt = fmt.clamped();
+                let fmt = print_share::BillSlipFormat {
+                    header: keep_header,
+                    fssai: keep_fssai,
+                    upi_vpa: keep_upi_vpa,
+                    upi_payee: keep_upi_payee,
+                    ..Default::default()
+                }
+                .clamped();
                 let em = fmt.style(print_share::BillStyleField::Items).size_em as f32;
                 st.bill_slip_draft = fmt.clone();
                 st.printer_draft.set_standard_em(em);
@@ -6706,17 +6690,15 @@ impl MatchEvent for App {
                 .ui
                 .text_input(cx, ids!(kot_field_size_input))
                 .changed(actions)
-            {
-                if let Ok(raw) = size_now.trim().parse::<u32>() {
+                && let Ok(raw) = size_now.trim().parse::<u32>() {
                     let em = raw.clamp(print_share::KOT_EM_MIN, print_share::KOT_EM_MAX);
                     let mut st = app_state().lock().unwrap();
                     if let Some(id) = st.kot_custom_id.clone() {
-                        if let Some(line) = st.kot_slip_draft.custom_line_mut(&id) {
-                            if line.style.size_em != em {
+                        if let Some(line) = st.kot_slip_draft.custom_line_mut(&id)
+                            && line.style.size_em != em {
                                 line.style.size_em = em;
                                 style_changed = true;
                             }
-                        }
                     } else {
                         let kind = st.kot_edit_kind;
                         let field = st.kot_style_field;
@@ -6733,7 +6715,6 @@ impl MatchEvent for App {
                         }
                     }
                 }
-            }
             for (idle, on, kind) in [
                 (
                     ids!(kot_kind_original),
@@ -6834,12 +6815,11 @@ impl MatchEvent for App {
             }
             if let Some(text) = self.ui.text_input(cx, ids!(kot_custom_value)).changed(actions) {
                 let mut st = app_state().lock().unwrap();
-                if let Some(id) = st.kot_custom_id.clone() {
-                    if let Some(line) = st.kot_slip_draft.custom_line_mut(&id) {
+                if let Some(id) = st.kot_custom_id.clone()
+                    && let Some(line) = st.kot_slip_draft.custom_line_mut(&id) {
                         line.text = text;
                         slip_changed = true;
                     }
-                }
             }
             if self.choice_chip_clicked(cx, actions, ids!(kot_field_show), ids!(kot_field_show_on))
             {
@@ -7133,7 +7113,9 @@ impl MatchEvent for App {
                 let mut st = app_state().lock().unwrap();
                 let format = print_share::KotSlipFormat::default();
                 st.kot_slip_draft = format.clone();
-                st.books_op(BooksOp::SetKotFormat { format })?;
+                st.books_op(BooksOp::SetKotFormat {
+                    format: Box::new(format),
+                })?;
                 if st.device_role != DeviceRole::Client
                     && let Some(store) = st.store.as_ref()
                     && let Ok(saved) = store.kot_slip_format()
@@ -7188,17 +7170,15 @@ impl MatchEvent for App {
                 .ui
                 .text_input(cx, ids!(bill_field_size_input))
                 .changed(actions)
-            {
-                if let Ok(raw) = size_now.trim().parse::<u32>() {
+                && let Ok(raw) = size_now.trim().parse::<u32>() {
                     let em = raw.clamp(print_share::KOT_EM_MIN, print_share::KOT_EM_MAX);
                     let mut st = app_state().lock().unwrap();
                     if let Some(id) = st.bill_custom_id.clone() {
-                        if let Some(line) = st.bill_slip_draft.custom_line_mut(&id) {
-                            if line.style.size_em != em {
+                        if let Some(line) = st.bill_slip_draft.custom_line_mut(&id)
+                            && line.style.size_em != em {
                                 line.style.size_em = em;
                                 bill_changed = true;
                             }
-                        }
                     } else {
                         let field = st.bill_style_field;
                         if st.bill_slip_draft.style(field).size_em != em {
@@ -7207,7 +7187,6 @@ impl MatchEvent for App {
                         }
                     }
                 }
-            }
             // Rows before and after the open line: slot i is the i-th line of
             // the print order. The open line is the one fact; its place is
             // always found in the order (a stored index went stale).
@@ -7785,9 +7764,8 @@ impl MatchEvent for App {
             .ui
             .text_input(cx, ids!(content_width_input))
             .changed(actions)
-        {
-            if let Ok(mm) = text.trim().parse::<u32>() {
-                if (40..=210).contains(&mm) {
+            && let Ok(mm) = text.trim().parse::<u32>()
+                && (40..=210).contains(&mm) {
                     let current = {
                         let st = app_state().lock().unwrap();
                         if st.bill_kot_tab_kot {
@@ -7800,8 +7778,6 @@ impl MatchEvent for App {
                         self.apply_content_width(cx, mm);
                     }
                 }
-            }
-        }
         for (idle, on, mode) in [
             (ids!(bill_print_first), ids!(bill_print_first_on), print_share::RoutePrintMode::First),
             (ids!(bill_print_all), ids!(bill_print_all_on), print_share::RoutePrintMode::All),
@@ -8129,10 +8105,10 @@ impl MatchEvent for App {
                 let is_client =
                     app_state().lock().unwrap().device_role == DeviceRole::Client;
                 if is_client {
-                    let sent = (|| -> Result<String, String> {
+                    let sent = {
                         let mut st = app_state().lock().unwrap();
                         st.books_op(BooksOp::ImportAggregator)
-                    })();
+                    };
                     match sent {
                         Ok(msg) => self.set_status(cx, msg),
                         Err(e) => self.set_status(cx, e),
@@ -8422,9 +8398,7 @@ impl MatchEvent for App {
                 let from_label = source.lock_label();
                 let to_label = target.lock_label();
                 let role = store::Store::hire_role_from(&source);
-                let title = if source.is_owner() {
-                    role.default_title().to_string()
-                } else if source.role_title.trim().is_empty() {
+                let title = if source.is_owner() || source.role_title.trim().is_empty() {
                     role.default_title().to_string()
                 } else {
                     source.role_title.clone()
@@ -8800,13 +8774,13 @@ impl MatchEvent for App {
             let sale_id = app_state().lock().unwrap().selected_sale_id.clone();
             if let Some(sale_id) = sale_id {
                 self.show_work_status(cx, "Sending bill on WhatsApp…");
-                let result = (|| -> Result<String, String> {
+                let result = {
                     let mut st = app_state().lock().unwrap();
                     st.books_op(BooksOp::SendWhatsappBill {
                         sale_id,
                         force_retry: false,
                     })
-                })();
+                };
                 match result {
                     Ok(msg) => self.set_status(cx, msg),
                     Err(e) => self.set_status(cx, e),
@@ -9990,8 +9964,8 @@ impl MatchEvent for App {
                 let mut st = app_state().lock().unwrap();
                 if st.printer_vp_paper_width_mm != mm && (40..=210).contains(&mm) {
                     st.printer_vp_paper_width_mm = mm;
-                    if st.device_role != DeviceRole::Client {
-                        if let Some(id) = st.virtual_printer_sel.clone() {
+                    if st.device_role != DeviceRole::Client
+                        && let Some(id) = st.virtual_printer_sel.clone() {
                             let values = print_share::VirtualPrinterValues {
                                 landscape: st.printer_vp_landscape,
                                 em: st.printer_vp_em,
@@ -10003,7 +9977,6 @@ impl MatchEvent for App {
                             st.printer_draft.update_virtual_printer_values(&id, values);
                             let _ = st.save_printer_draft();
                         }
-                    }
                 }
             }
         }
@@ -10070,8 +10043,8 @@ impl MatchEvent for App {
                         return Ok(st.t("virtual_printer_updated_named").replace("{name}", &label));
                     }
                     let t = name.trim();
-                    if !t.is_empty() {
-                        if let Some(existing) = st
+                    if !t.is_empty()
+                        && let Some(existing) = st
                             .printer_draft
                             .virtual_printers
                             .iter()
@@ -10098,7 +10071,6 @@ impl MatchEvent for App {
                                 st.t("virtual_printer_updated_named").replace("{name}", &label)
                             );
                         }
-                    }
                     let id = st.printer_draft.add_virtual_printer(&name, &pid, values)?;
                     st.virtual_printer_sel = Some(id);
                     st.save_printer_draft()?;
@@ -10172,11 +10144,11 @@ impl MatchEvent for App {
             // Host: every checked test printer. Client: Server prints the place.
             let is_client = app_state().lock().unwrap().device_role == DeviceRole::Client;
             let result = if is_client {
-                (|| -> Result<String, String> {
+                {
                     let mut st = app_state().lock().unwrap();
                     let route_key = st.printer_route_key.clone();
                     st.books_op(BooksOp::PrintTestPage { route_key })
-                })()
+                }
             } else {
                 let mut st = app_state().lock().unwrap();
                 let pids = if st.test_printer_ids.is_empty() {
@@ -10265,11 +10237,10 @@ impl MatchEvent for App {
                     !store.kot_auto_print()
                 };
                 st.books_op(BooksOp::SetKotAutoPrint { on: want_on })?;
-                if st.device_role == DeviceRole::Client {
-                    if let Some(store) = st.store.as_ref() {
+                if st.device_role == DeviceRole::Client
+                    && let Some(store) = st.store.as_ref() {
                         store.set_kot_auto_print_from_sync(want_on)?;
                     }
-                }
                 Ok(if want_on {
                     st.t("kot_print_on")
                 } else {
@@ -10370,14 +10341,14 @@ impl MatchEvent for App {
         ] {
             if self.choice_chip_clicked(cx, actions, chip, chip_on) {
                 let hours_text = self.ui.text_input(cx, ids!(history_hours_input)).text();
-                let hours = hours_text.trim().parse::<u32>().unwrap_or(4).max(1).min(168);
-                let result = (|| -> Result<String, String> {
+                let hours = hours_text.trim().parse::<u32>().unwrap_or(4).clamp(1, 168);
+                let result = {
                     let mut st = app_state().lock().unwrap();
                     st.books_op(BooksOp::SetHistoryRetention {
                         mode: mode.into(),
                         hours,
                     })
-                })();
+                };
                 match result {
                     Ok(msg) => {
                         self.set_status(cx, msg);
@@ -10389,14 +10360,14 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(history_hours_save)).clicked(actions) {
             let hours_text = self.ui.text_input(cx, ids!(history_hours_input)).text();
-            let hours = hours_text.trim().parse::<u32>().unwrap_or(4).max(1).min(168);
-            let result = (|| -> Result<String, String> {
+            let hours = hours_text.trim().parse::<u32>().unwrap_or(4).clamp(1, 168);
+            let result = {
                 let mut st = app_state().lock().unwrap();
                 st.books_op(BooksOp::SetHistoryRetention {
                     mode: "after_hours".into(),
                     hours,
                 })
-            })();
+            };
             match result {
                 Ok(_) => {
                     let msg = app_t("history_hours_saved");
@@ -10423,12 +10394,12 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(history_clear_now)).clicked(actions) {
             let confirm = self.ui.text_input(cx, ids!(cloud_wipe_confirm)).text();
-            let result = (|| -> Result<String, String> {
+            let result = {
                 let mut st = app_state().lock().unwrap();
                 st.books_op(BooksOp::ClearTradingHistory {
                     cloud_confirm: confirm,
                 })
-            })();
+            };
             match result {
                 Ok(msg) if msg.contains("DESTROY_CLOUD_PENDING") => {
                     self.finish_cloud_diary_destroy_after_wipe(cx, msg);

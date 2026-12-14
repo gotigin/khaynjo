@@ -155,9 +155,10 @@ impl Shop {
             .running_order(&self.table(table).id)
             .unwrap()
             .unwrap();
-        let mut cart = Cart::default();
-        cart.lines = order.to_cart_lines();
-        cart
+        Cart {
+            lines: order.to_cart_lines(),
+            ..Default::default()
+        }
     }
 
     fn pay_cash(&self, table: &str) -> Sale {
@@ -215,7 +216,7 @@ fn journey_dine_in_full_service_cycle() {
 
     let sale = shop.pay_cash("D1");
     assert_eq!(sale.status, "completed");
-    assert_eq!(sale.total_paise, 2 * 250_00 + 30_00);
+    assert_eq!(sale.total_paise, (2 * 250 + 30) * 100);
     assert_eq!(
         shop.table_state("D1"),
         FloorState::Free,
@@ -268,7 +269,7 @@ fn journey_second_kot_then_aggregate_bill() {
         .print_running_bill(&shop.table("D2").id, &shop.cashier, None)
         .unwrap();
     let sale = shop.pay_cash("D2");
-    assert_eq!(sale.total_paise, 3 * 250_00 + 120_00);
+    assert_eq!(sale.total_paise, (3 * 250 + 120) * 100);
 }
 
 /// Cancel a sent dish mid-service; bill and floor stay coherent.
@@ -320,7 +321,7 @@ fn journey_cancel_sent_item_then_pay_remainder() {
         .print_running_bill(&shop.table("D3").id, &shop.cashier, None)
         .unwrap();
     let sale = shop.pay_cash("D3");
-    assert_eq!(sale.total_paise, 250_00, "only thali remains payable");
+    assert_eq!(sale.total_paise, 250 * 100, "only thali remains payable");
 }
 
 /// Credit (khata) bill, settle part cash, then refund another credit clears balance.
@@ -329,7 +330,7 @@ fn journey_credit_settle_and_refund_clears_khata() {
     let shop = open_shop();
     let party = shop.store.add_customer("Mehta family", "98250 00001").unwrap();
     shop.store
-        .set_customer_credit_limit(&party.id, 10_000_00)
+        .set_customer_credit_limit(&party.id, 10_000 * 100)
         .unwrap();
 
     // Counter credit without a table (walk-in on account).
@@ -354,7 +355,7 @@ fn journey_credit_settle_and_refund_clears_khata() {
     shop.store
         .settle_credit(
             &party.id,
-            100_00,
+            100 * 100,
             PayMethod::Cash,
             &shop.owner,
             "part payment",
@@ -362,7 +363,7 @@ fn journey_credit_settle_and_refund_clears_khata() {
         .unwrap();
     assert_eq!(
         shop.store.customer_balance(&party.id).unwrap(),
-        owed - 100_00
+        owed - 100 * 100
     );
 
     // Second credit bill, then full refund → khata reverses that sale.
@@ -429,8 +430,10 @@ fn journey_parcel_resale_stock_and_day_book() {
         .print_running_bill(&parcel.id, &shop.cashier, None)
         .unwrap();
     let order = shop.store.running_order(&parcel.id).unwrap().unwrap();
-    let mut pay = Cart::default();
-    pay.lines = order.to_cart_lines();
+    let pay = Cart {
+        lines: order.to_cart_lines(),
+        ..Default::default()
+    };
     let sale = shop
         .store
         .finalize_sale(
@@ -441,7 +444,7 @@ fn journey_parcel_resale_stock_and_day_book() {
             &shop.cashier,
         )
         .unwrap();
-    assert_eq!(sale.total_paise, 50_00);
+    assert_eq!(sale.total_paise, 50 * 100);
 
     let after = shop
         .store
@@ -481,7 +484,7 @@ fn journey_split_tender_cash_and_upi() {
     let cart = shop.bill_cart("D4");
     let draft = cart.to_sale_draft().unwrap();
     let total = draft.total_paise;
-    let cash = 100_00;
+    let cash = 100 * 100;
     let upi = total - cash;
     let sale = shop
         .store
@@ -542,9 +545,9 @@ fn journey_parallel_tables_isolated_bills() {
     let s1 = shop.pay_cash("D1");
     let s2 = shop.pay_cash("D2");
     let s3 = shop.pay_cash("D3");
-    assert_eq!(s1.total_paise, 250_00);
-    assert_eq!(s2.total_paise, 240_00);
-    assert_eq!(s3.total_paise, 90_00);
+    assert_eq!(s1.total_paise, 250 * 100);
+    assert_eq!(s2.total_paise, 240 * 100);
+    assert_eq!(s3.total_paise, 90 * 100);
     for name in ["D1", "D2", "D3"] {
         assert_eq!(shop.table_state(name), FloorState::Free);
     }

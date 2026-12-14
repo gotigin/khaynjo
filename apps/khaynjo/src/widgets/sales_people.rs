@@ -301,7 +301,7 @@ impl Widget for ServerList {
         // measure (`server_row_height`), never another list's shorter rows.
         let row = *server_row_height().lock().unwrap();
         let n = servers.len().max(1);
-        let want = list_content_height(n.min(3).max(1), row, 0.0).max(row + 16.0);
+        let want = list_content_height(n.clamp(1, 3), row, 0.0).max(row + 16.0);
         let walk = Walk {
             height: Size::Fixed(want.min(360.0)),
             ..walk

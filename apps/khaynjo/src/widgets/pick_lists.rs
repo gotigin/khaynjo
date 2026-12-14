@@ -450,7 +450,7 @@ impl Widget for CategoryPickList {
                     }
                     let item = list.item(cx, item_id, id!(Item));
                     for (col, path) in slots.iter().enumerate() {
-                        let slot = item.widget(cx, *path);
+                        let slot = item.widget(cx, path);
                         slot.set_visible(cx, col < cols);
                         if col >= cols {
                             continue;
@@ -629,7 +629,7 @@ impl Widget for DishPickList {
                     }
                     let item = list.item(cx, item_id, id!(Item));
                     for (col, path) in slots.iter().enumerate() {
-                        let slot = item.widget(cx, *path);
+                        let slot = item.widget(cx, path);
                         slot.set_visible(cx, col < cols);
                         if col >= cols {
                             continue;

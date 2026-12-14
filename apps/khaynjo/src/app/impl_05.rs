@@ -60,7 +60,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
     /// soft-keyboard `sync_chrome` early-return cannot latch a closed panel.
     fn dismiss_if_fields_focused(&mut self, cx: &mut Cx, fields: &[&[LiveId]]) {
         for id in fields {
-            let field = self.ui.text_input(cx, *id);
+            let field = self.ui.text_input(cx, id);
             let area = field.area();
             if !area.is_empty() && cx.has_key_focus(area) {
                 self.dismiss_soft_keyboard(cx);
@@ -1085,12 +1085,11 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
                             self.apply_shell_layout(cx, true);
                             handled = true;
                         }
-                        TouchState::Stop => {
-                            if rail_resize_drag().lock().unwrap().take().is_some() {
+                        TouchState::Stop
+                            if rail_resize_drag().lock().unwrap().take().is_some() => {
                                 self.apply_shell_layout(cx, true);
                                 handled = true;
                             }
-                        }
                         _ => {}
                     }
                 }
