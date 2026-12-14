@@ -66,8 +66,8 @@ TEAM & DEVICES
 • Bill & KOT printers on the shop devices you choose
 • UI in many Indian languages (and more), including right-to-left where needed
 
-BACKUP
-Save a backup copy from Settings before you change phones or uninstall. On Android, uninstalling removes on-device books. A backup is a full shop file — keep it somewhere only the owner trusts.
+BACKUP & UPDATES
+To update Khaynjo, use Google Play’s Update (or auto-update) — never uninstall and reinstall to get a new version. Uninstalling removes the on-device books. Save a backup copy from Settings before you change phones or uninstall on purpose. A backup is a full shop file — keep it somewhere only the owner trusts.
 
 START
 Install → choose Server on the main till (or Client to join an existing shop) → set the Owner PIN → add your menu and start service.

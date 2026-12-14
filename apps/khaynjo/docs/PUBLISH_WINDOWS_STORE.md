@@ -8,6 +8,14 @@ Product version: Cargo `version` in [`../Cargo.toml`](../Cargo.toml) → MSIX `a
 Books data: `%APPDATA%\com.khaynjo\` (packaged classic / mediumIL — same idea as MSI).  
 Compat: [`DATA_COMPAT.md`](DATA_COMPAT.md). Release index: [`RELEASE_1_0_0.md`](RELEASE_1_0_0.md).
 
+## Shop copy — updates
+
+Tell shops to update from the **Microsoft Store** (or run the newer MSI/MSIX,
+which replaces the previous install). Do **not** uninstall then reinstall just
+to get a new version unless the owner means to wipe — MSI uninstall’s wipe
+dialog is optional and easy to tick by mistake. Same rule as Android: see
+[`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md) § Shop copy.
+
 ## Prerequisites
 
 - **Product cert green** before upload (launch / sidebar / package asserts):

@@ -156,7 +156,7 @@ pub const EN: &[(&str, &str)] = &[
     ("do_i_need_the_internet", "Do I need the internet?"),
     ("no_orders_kots_bills_and", "No. Orders, KOTs, bills and the day book work with no internet. You need it once to download the app and, if you want one, a starter menu."),
     ("where_are_my_bills_kept", "Where are my bills kept?"),
-    ("on_your_own_device_in", "On your own device, in your shop — not on our servers. Make backup copies from Settings and keep them wherever you like."),
+    ("on_your_own_device_in", "On your own device, in your shop — not on our servers. To update, use Google Play or Microsoft Store Update — never uninstall and reinstall (that wipes the books). Make backup copies from Settings and keep them wherever you like."),
     ("which_devices_does_it_run", "Which devices does it run on?"),
     ("android_phones_and_tablets_today", "Android from Google Play, Windows from Microsoft Store. Linux packages are on their way."),
     ("does_it_print_kots_and", "Does it print KOTs and bills?"),

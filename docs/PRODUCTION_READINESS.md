@@ -122,7 +122,7 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 | D2 | **Upload keys**: Kirano and Tabiyat have none (`$HOME/<app>-release.jks` + `.password`; back them up outside the repo; a lost key means no more updates). Khaynjo and Moklanjo keys exist on the owner's machine | Owner | ◇ `STORE.md`; ✔ key files present |
 | D3 | Microsoft Store: Partner Center reservation, Publisher CN and `signtool` signing per app; identities `MearajBhagad.Khaynjo/Moklanjo/Kirano/Tabiyat` must not be renamed after publish | Owner | ◇ |
 | D4 | Next Khaynjo release on all its channels (Play, Microsoft Store, AUR), with the multi-shop and Local SMS changes called out in release notes | Owner + Agent | ◇ `PUBLISH_*.md`, `PLAY_RELEASE_NOTES_*.md` |
-| D5 | Tell shops never to uninstall to "update" (it wipes the books) | Agent (copy) | ◇ `PUBLISH_PLAY_STORE.md` |
+| D5 | Tell shops never to uninstall to "update" (it wipes the books) | Agent (copy) | ✔ Play / Windows / AUR publish notes + Play listing BACKUP + privacy + site FAQ (`on_your_own_device_in`) |
 
 ### 3.3 Cloud services (`services/*-cloud`)
 

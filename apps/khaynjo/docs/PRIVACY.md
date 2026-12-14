@@ -29,8 +29,10 @@ Typical data on the device includes:
 - Staff names, roles, and **PIN / password hashes** (not plaintext PINs)
 - Local backup copies under the app’s data folder
 
-Uninstalling the Android app usually **deletes** this on-device data. Save a
-backup before you uninstall or change phones.
+Uninstalling the Android app usually **deletes** this on-device data. To
+**update**, use Google Play’s Update (or auto-update) — do **not** uninstall
+and reinstall just to get a new version. Save a backup before you uninstall
+on purpose or change phones.
 
 ## Backups you export
 

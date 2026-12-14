@@ -5,6 +5,23 @@ Product version: Cargo `version` / `version_name` in [`../Cargo.toml`](../Cargo.
 Books data: app-scoped files; never tell shops to uninstall to “update” (that wipes books).  
 Compat: [`DATA_COMPAT.md`](DATA_COMPAT.md). Release index: [`RELEASE_1_0_0.md`](RELEASE_1_0_0.md).
 
+## Shop copy — updates (say this, every channel)
+
+Uninstalling Khaynjo on Android **deletes the on-device books**. Shops must
+**never** uninstall to “get the new version.” Paste or speak this:
+
+> To update Khaynjo, open **Google Play → Khaynjo → Update** (or let Play
+> auto-update). Do **not** uninstall and reinstall — that wipes the till’s
+> books on that phone or tablet. If you are changing phones, save a backup
+> from **Settings → Backup** first and restore it on the new device.
+
+Same idea for Windows: use **Microsoft Store → Update**, or the MSI/MSIX
+upgrade path — not “uninstall then install again” unless the owner has
+already chosen the uninstall wipe checkboxes on purpose.
+
+Listing paste text: [`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md) § BACKUP.
+Privacy: [`PRIVACY.md`](PRIVACY.md).
+
 ## Keystore defaults (Arch / Linux)
 
 Same layout as Ghalbol (`$HOME/ghalbol-release.jks`). Packaging uses these **without env vars** when the files exist:

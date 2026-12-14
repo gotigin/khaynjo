@@ -1811,7 +1811,7 @@ script_mod! {
                                         flow: Right
                                         spacing: 16
                                         FaqItem{q.body: "Do I need the internet?" a.body: "No. Orders, KOTs, bills and the day book work with no internet. You need it once to download the app and, if you want one, a starter menu."}
-                                        FaqItem{q.body: "Where are my bills kept?" a.body: "On your own device, in your shop — not on our servers. Make backup copies from Settings and keep them wherever you like."}
+                                        FaqItem{q.body: "Where are my bills kept?" a.body: "On your own device, in your shop — not on our servers. To update, use Google Play or Microsoft Store Update — never uninstall and reinstall (that wipes the books). Make backup copies from Settings and keep them wherever you like."}
                                     }
                                     faq_r1 := View{
                                         width: Fill height: Fit

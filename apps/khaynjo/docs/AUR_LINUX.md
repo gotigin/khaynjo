@@ -31,6 +31,12 @@ cd /path/to/khaynjo
 # Uninstall: app menu "Uninstall Khaynjo" or that tree's uninstall.sh
 ```
 
+**Updates:** install the newer package over the old one (or pull the AUR
+update). Do not uninstall first “to clean up” unless the owner intends to wipe
+books — local shop data is under the app’s data dir and goes with a full remove.
+Same shop message as Play: [`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md) § Shop copy.
+
+
 Portable (no install):
 
 ```bash
