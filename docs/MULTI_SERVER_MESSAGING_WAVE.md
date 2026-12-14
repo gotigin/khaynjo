@@ -539,9 +539,9 @@ copies the link.
     isolated API started this round). **Owner decision:** N5 (a duplicated tab
     is the same tab) is left as decided. Reports:
     `target/ms-wave/repair/site-verify.md`, `target/ms-wave/repair/site-final/`.
-  - **Test-harness notes for the next agent:** the N1 Cancel test in the four
-    apps tests the new helper `cloud_cancel_has_work` and `cancel_cloud_sign_in`,
-    not `abandon_cloud_auth` itself (that needs a UI context). The site's
+  - **Test-harness notes for the next agent:** N1 Cancel state path is covered
+    in Khaynjo via `abandon_cloud_auth_work` (W9, 2026-12-14); UI Cancel only
+    paints after that helper. The site's
     `repair.mjs`, `verify.mjs` and `final.mjs` harnesses were adjusted for the
     new lease, and the stand-in transaction id was made to follow the real
     `txn_` rule; originals are kept beside them in `target/ms-wave/repair/site-final/`.

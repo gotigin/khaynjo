@@ -2539,6 +2539,20 @@ impl AppState {
         waiting || self.cloud_sign_in.is_some()
     }
 
+    /// What Cancel does before the UI paints (`abandon_cloud_auth`): stop
+    /// waiting for the in-flight request, clear its progress line, and drop
+    /// the ticket / typed password. True when Cancel had work; false is a
+    /// no-op. Tested without a Makepad `Cx` (W9).
+    fn abandon_cloud_auth_work(&mut self) -> bool {
+        if !self.cloud_cancel_has_work(cloud_auth_busy()) {
+            return false;
+        }
+        cloud_auth_waiting().store(0, std::sync::atomic::Ordering::SeqCst);
+        cloud_auth_progress().lock().unwrap().clear();
+        self.cancel_cloud_sign_in();
+        true
+    }
+
     /// Sign-in `ticket` was answered. Whatever the answer, the typed password
     /// goes. True only when the answer may still be decided: it is the
     /// sign-in the screen waits for (the latest, not cancelled, not decided

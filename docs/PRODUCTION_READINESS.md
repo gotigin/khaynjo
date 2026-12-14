@@ -64,7 +64,7 @@ Everything an agent could do on the wave is merged. What is left:
 | W6 | Per-shop cloud state on screen: whether the open shop is paid, and when it last synced | Words | Tracker item 10 |
 | W7 | Site: pick a shop from the account's list, one plan per shop on the account page, the cloud's reason instead of "Checkout failed", slider maxima, support-only line tags | Words | Tracker item 19 |
 | W8 | Cloud: undo, void, refund and amend do not travel as money (new compensating event types); recipes, reorder levels and `stock_carry` do not travel | Agent | **Done 2026-12-14** — `sale.void` / `sale.refund` / `sale.undo` / `sale.amend` + `recipe.set` / `stock.reorder_level` / `stock.carry` (`store_sync_money.rs`, `store_recipes.rs`). Import does not move stock. |
-| W9 | The Cancel test in the four apps covers `cloud_cancel_has_work` and `cancel_cloud_sign_in`, not `abandon_cloud_auth` itself (needs a UI context) | Agent | Low |
+| W9 | The Cancel test in the four apps covers `cloud_cancel_has_work` and `cancel_cloud_sign_in`, not `abandon_cloud_auth` itself (needs a UI context) | Agent | **Done 2026-12-14 (Khaynjo):** `abandon_cloud_auth_work` is the Cancel state path; UI `abandon_cloud_auth` only paints after it. Tests cover waiting/ticket/progress/late answer + a source guard that Cancel still calls the helper. |
 
 ### 2.2 Owner decisions that block work
 

@@ -157,6 +157,75 @@ mod lock_cloud_sign_in_tests {
         assert!(!shop.st.take_cloud_sign_in(&ticket), "the answer was decided after Cancel");
     }
 
+    /// W9. Cancel's full state path (`abandon_cloud_auth_work` — what
+    /// `abandon_cloud_auth` runs before it paints): stop waiting, clear
+    /// progress, drop the ticket and password. A late answer for that
+    /// request never reaches the screen.
+    #[test]
+    fn abandon_cloud_auth_work_stops_waiting_and_drops_the_ticket() {
+        let mut shop = LockedShop::new();
+        password_emptied(&mut shop.st);
+        *cloud_auth_progress().lock().unwrap() = "Signing in…".into();
+        assert!(
+            !shop.st.abandon_cloud_auth_work(),
+            "Cancel with nothing outstanding still did work"
+        );
+        assert_eq!(
+            cloud_auth_progress().lock().unwrap().as_str(),
+            "Signing in…",
+            "progress cleared on a no-op Cancel"
+        );
+
+        let seq = begin_cloud_auth_request();
+        let ticket = shop.st.start_cloud_sign_in(seq).unwrap();
+        assert!(cloud_auth_busy());
+        assert!(shop.st.abandon_cloud_auth_work(), "Cancel with a live request had no work");
+        assert!(!cloud_auth_busy(), "still waiting after Cancel");
+        assert!(
+            cloud_auth_progress().lock().unwrap().is_empty(),
+            "progress kept after Cancel"
+        );
+        assert!(shop.st.cloud_sign_in.is_none(), "the ticket was kept");
+        assert!(password_emptied(&mut shop.st), "password kept after Cancel");
+        assert!(!shop.st.take_cloud_sign_in(&ticket), "answer decided after Cancel");
+
+        // A late worker answer for the cancelled request must not land.
+        deliver_cloud_auth_answer(seq, CloudOnce::Forgot(Err("late".into())));
+        assert!(
+            cloud_once().lock().unwrap().is_none(),
+            "a cancelled request's answer reached the screen"
+        );
+
+        // Same N1 case through abandon: wait already 0, ticket outstanding.
+        let ticket = shop.st.start_cloud_sign_in(99).unwrap();
+        cloud_auth_waiting().store(0, std::sync::atomic::Ordering::SeqCst);
+        assert!(shop.st.abandon_cloud_auth_work());
+        assert!(!shop.st.take_cloud_sign_in(&ticket));
+        assert!(!shop.st.abandon_cloud_auth_work(), "second Cancel still had work");
+    }
+
+    /// W9. The lock-screen Cancel handler must keep calling the tested
+    /// state path — paint-only drift would leave Cancel untested again.
+    #[test]
+    fn abandon_cloud_auth_calls_the_tested_state_path() {
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/app/impl_06.rs");
+        let text = std::fs::read_to_string(&src).unwrap();
+        let start = text
+            .find("fn abandon_cloud_auth(")
+            .expect("abandon_cloud_auth missing");
+        let body = &text[start..];
+        let end = body.find("\n    fn ").unwrap_or(body.len());
+        let fn_body = &body[..end];
+        assert!(
+            fn_body.contains("abandon_cloud_auth_work"),
+            "abandon_cloud_auth no longer calls abandon_cloud_auth_work"
+        );
+        assert!(
+            !fn_body.contains("cancel_cloud_sign_in()"),
+            "abandon_cloud_auth bypasses abandon_cloud_auth_work and calls cancel_cloud_sign_in directly"
+        );
+    }
+
     /// Item 52, the worker's side. Only the request the screen waits for
     /// hands its answer over: a cancelled or older request's answer never
     /// takes the place of the newer one's (which was lost before), nor ends

@@ -2300,14 +2300,15 @@ impl App {
     /// here), and the typed password goes.
     fn abandon_cloud_auth(&mut self, cx: &mut Cx) {
         // The answer may already be here (the wait is 0) with Cancel still
-        // showing: the ticket is dropped all the same.
-        let has_work = app_state().lock().unwrap().cloud_cancel_has_work(cloud_auth_busy());
-        if !has_work {
+        // showing: the ticket is dropped all the same. State work is
+        // `abandon_cloud_auth_work` so Cancel is tested without a `Cx` (W9).
+        let did = {
+            let mut st = app_state().lock().unwrap();
+            st.abandon_cloud_auth_work()
+        };
+        if !did {
             return;
         }
-        cloud_auth_waiting().store(0, std::sync::atomic::Ordering::SeqCst);
-        cloud_auth_progress().lock().unwrap().clear();
-        app_state().lock().unwrap().cancel_cloud_sign_in();
         self.empty_stale_lock_cloud_fields(cx);
         self.paint_cloud_auth_busy_chrome(cx);
         self.clear_stale_work_status(cx);
