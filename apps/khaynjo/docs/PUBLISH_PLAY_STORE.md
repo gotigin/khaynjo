@@ -22,6 +22,10 @@ already chosen the uninstall wipe checkboxes on purpose.
 Listing paste text: [`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md) § BACKUP.
 Privacy: [`PRIVACY.md`](PRIVACY.md).
 
+Also tell shops: a Settings backup is a **plain** full copy (not encrypted). A
+lost USB stick or shared Drive with that file exposes the books — same care as
+the cash box ([`PRIVACY.md`](PRIVACY.md); readiness A13 / Q4).
+
 ## Keystore defaults (Arch / Linux)
 
 Same layout as Ghalbol (`$HOME/ghalbol-release.jks`). Packaging uses these **without env vars** when the files exist:

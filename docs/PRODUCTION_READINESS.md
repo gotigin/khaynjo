@@ -57,7 +57,7 @@ Everything an agent could do on the wave is merged. What is left:
 | # | Item | Who | Notes |
 |---|---|---|---|
 | W1 | The sent-SMS lot query parses JSON for every sent row, every pass (grows with sent rows; 50,000 rows ≈ 0.03 s vs 0.01 s). Limit that lot to the report window | Agent | **Done 2026-12-14 (Khaynjo):** `list_sms_work(now)` loads only `submitted` rows with `sms_handed_at` inside `REPORT_WINDOW_SECS`. Test `sent_lot_query_stops_at_the_report_window`. Sibling apps are separate repos now. |
-| W2 | Khaynjo `cargo test -p khaynjo-site`: 3 known failures (duplicate English "Live cloud"; one `ui.rs` line with no key; 19 site texts that are English stand-ins in 110 packs, 8 changed ones keep old words, five still say Steady / Swift / Priority) | Words | Tracker item 20. Settle the site words, translate once |
+| W2 | Khaynjo `cargo test -p khaynjo-site`: 3 known failures (duplicate English "Live cloud"; one `ui.rs` line with no key; 19 site texts that are English stand-ins in 110 packs, 8 changed ones keep old words, five still say Steady / Swift / Priority) | Words | **Done 2026-12-14:** site suite green (38). Five Steady/Swift/Priority keys rewritten to live-cloud / dedicated-support copy across all packs; SiteCJK recut; th/lo/km/my word marks. Native-speaker review still Words (decision 17). |
 | W3 | The site's `real-api.mjs` check against an isolated API was not run after the last site changes | Agent | **Done 2026-12-14:** `sites/khaynjo/scripts/real-api-smoke.sh` + `real-api.mjs` — throwaway Postgres, Auth Emulator, mock API, headless Chromium. `REAL-API SITE RUN OK (19 checks)`. |
 | W4 | Khaynjo's two eight-letter tags for one shop (the header shows the LAN id, the cloud line and the website show the first letters of the cloud id) | Decide | Tracker item 10 note |
 | W5 | The older Khaynjo Settings → WhatsApp panel (the shop's own Meta token): Test and Send block the UI thread up to 45 s; the bill PDF shows `?` for ₹ and non-Latin text; a send that ended "Unknown" can never be repeated; the consent toggle never turns on at a Client; "Share WhatsApp" on Android only copies the link | Decide | Tracker decision 4 first (keep both, replace or hide) |
@@ -134,7 +134,7 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 | C4 | Cloud items 23 and 24 (retrieve-only month; credit hold) | Decide | Tracker decision 13 |
 | C5 | **Port per-shop entitlements, sync hardening and the error shape to Moklanjo, Kirano, Tabiyat clouds** (they still sell Steady / Swift / Priority per account); copy, then diverge | Decide, then Agent | Tracker decision 9 |
 | C6 | Hosted bring-up of the four clouds (AWS ECS, Postgres) and the dev stack after copying the owner's dev database | Owner | Tracker § Owner's test round 3; this wave never touched AWS |
-| C7 | The cloud's **Postgres suite, unit tests and shop smoke** stay green (unit 30, Postgres 41, smoke 97/97 on 2026-12-07): rerun before any deploy | Agent | ✔ |
+| C7 | The cloud's **Postgres suite, unit tests and shop smoke** stay green (unit 30, Postgres 41, smoke 97/97 on 2026-12-07): rerun before any deploy | Agent | **Re-run 2026-12-14:** unit 30 pass / 41 `#[ignore]` (Postgres needs Docker — not available on this host). Shop smoke not re-run (needs hosted stack). Re-run Postgres + smoke before any deploy. |
 | C8 | No documentation was found for cloud monitoring, backups of the hosted Postgres, alerting, or an on-call routine. Decide whether production needs them before the flip | Decide | ✔ searched `docs/` and `services/*/docs/` |
 
 ### 3.4 Messaging
@@ -176,7 +176,7 @@ Five sites, each its own Makepad crate and its own Firebase project.
 | # | Item | Who | Source / note |
 |---|---|---|---|
 | L1 | Native-speaker read of the 20 new Khaynjo cloud texts. Weakest first: brx, bo, dv, doi, awa, bho, as, kha, gn, ks, mni, lus, qu, trp, sat, tcy, and the Burmese "cloud" word in `my`. `DELETE CLOUD` stays literal | Owner | ✔ tracker decision 17 |
-| L2 | Site stand-ins (W2) and the Steady / Swift / Priority words in five translated site texts | Words | ✔ tracker item 20 |
+| L2 | Site stand-ins (W2) and the Steady / Swift / Priority words in five translated site texts | Words | **Done 2026-12-14** with W2 — no Steady/Swift/Priority left in site packs for those five keys |
 | L3 | Texts that are still unread by a native reader in the app packs | Owner | ◇ `DEV.md` § Languages |
 | L4 | Every new text for the rest of this plan (SMS outbox screen, per-shop cloud state, site messages) goes in all 110 packs, in all four apps | Words | Rule |
 
@@ -184,7 +184,7 @@ Five sites, each its own Makepad crate and its own Firebase project.
 
 | # | Item | Who | Source / note |
 |---|---|---|---|
-| Q1 | Full suites of all four apps, the cloud and the site, re-run on the release tree: `env -u KUMKAJ_PRINT_SINK ./scripts/check-tests-never-print.sh <app> -- --no-fail-fast`; lock-guard scan; `./scripts/check-ui-translations.sh --app <app>` | Agent | ✔ last green 2026-12-07 |
+| Q1 | Full suites of all four apps, the cloud and the site, re-run on the release tree: `env -u KUMKAJ_PRINT_SINK ./scripts/check-tests-never-print.sh <app> -- --no-fail-fast`; lock-guard scan; `./scripts/check-ui-translations.sh --app <app>` | Agent | **Re-run 2026-12-14 (Khaynjo):** app no-print suite green (577+95+9); lock-guard clean; UI translations OK; `khaynjo-site` 38 pass. Sibling apps are separate repos. |
 | Q2 | An independent review of the cloud + site + lock-screen boundary again after C3, C4, C5 land. Two reviews so far produced 52 numbered findings (tracker); every one is repaired except the owner's choices (decisions 13, 14) | Agent | ✔ tracker |
 | Q3 | The lock screen: a cloud sign-in never opens a shop it is not linked to; an Owner PIN is required to link (rule in `.cursor/rules/multi-server-isolated-books.mdc`) | Agent | ✔ fixed, tested |
 | Q4 | A lost USB stick exposes the books (backups are plain copies): the owner should tell shops | Owner | ◇ deliberate |
