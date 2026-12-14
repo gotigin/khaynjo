@@ -16,8 +16,123 @@
 
 use super::stock_sync::{write_stock_move, StockMove};
 use super::Store;
-use crate::domain::{Product, StaffMember, QTY_MILLI_UNIT};
+use crate::domain::{new_id, Product, StaffMember, QTY_MILLI_UNIT};
+use chrono::Local;
 use rusqlite::{params, Connection, OptionalExtension};
+use serde::{Deserialize, Serialize};
+
+/// Cloud diary types for recipes / reorder / fractional carry (W8).
+pub(super) const RECIPE_SET: &str = "recipe.set";
+pub(super) const STOCK_REORDER_LEVEL: &str = "stock.reorder_level";
+pub(super) const STOCK_CARRY: &str = "stock.carry";
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub(super) struct RecipeSetPayload {
+    pub dish_id: String,
+    /// `(item_id, qty_milli)` — empty clears the recipe.
+    pub lines: Vec<(String, i64)>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub(super) struct ReorderLevelPayload {
+    pub product_id: String,
+    pub reorder_at: i64,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub(super) struct StockCarryPayload {
+    pub product_id: String,
+    pub used_milli: i64,
+    #[serde(default)]
+    pub branch_id: String,
+}
+
+fn enqueue_outbox(
+    conn: &Connection,
+    branch_id: &str,
+    event_type: &str,
+    payload_json: &str,
+) -> Result<(), String> {
+    conn.execute(
+        "INSERT INTO sync_outbox(
+            id, branch_id, created_at, event_type, payload_json, synced_at
+         ) VALUES(?1, ?2, ?3, ?4, ?5, '')",
+        params![
+            new_id(),
+            branch_id,
+            Local::now().to_rfc3339(),
+            event_type,
+            payload_json
+        ],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+pub(super) fn import_recipe_set(conn: &Connection, payload_json: &str) -> Result<bool, String> {
+    let p: RecipeSetPayload =
+        serde_json::from_str(payload_json).map_err(|e| format!("recipe.set payload: {e}"))?;
+    conn.execute("DELETE FROM recipe_lines WHERE dish_id = ?1", params![p.dish_id])
+        .map_err(|e| e.to_string())?;
+    for (item_id, milli) in &p.lines {
+        conn.execute(
+            "INSERT INTO recipe_lines(dish_id, item_id, qty_milli) VALUES(?1, ?2, ?3)",
+            params![p.dish_id, item_id, milli],
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    Ok(true)
+}
+
+pub(super) fn import_reorder_level(conn: &Connection, payload_json: &str) -> Result<bool, String> {
+    let p: ReorderLevelPayload = serde_json::from_str(payload_json)
+        .map_err(|e| format!("stock.reorder_level payload: {e}"))?;
+    if p.reorder_at < 0 {
+        return Ok(true);
+    }
+    conn.execute(
+        "INSERT INTO stock_levels(product_id, reorder_at) VALUES(?1, ?2)
+         ON CONFLICT(product_id) DO UPDATE SET reorder_at = excluded.reorder_at",
+        params![p.product_id, p.reorder_at],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
+pub(super) fn import_stock_carry(conn: &Connection, payload_json: &str) -> Result<bool, String> {
+    let p: StockCarryPayload =
+        serde_json::from_str(payload_json).map_err(|e| format!("stock.carry payload: {e}"))?;
+    conn.execute(
+        "INSERT INTO stock_carry(product_id, used_milli) VALUES(?1, ?2)
+         ON CONFLICT(product_id) DO UPDATE SET used_milli = excluded.used_milli",
+        params![p.product_id, p.used_milli],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
+/// Write carry and queue a diary row so every device keeps the same
+/// fractional usage (`docs/KHAYNJO_SYNC_SPEC.md` § Money).
+pub(super) fn write_stock_carry(
+    conn: &Connection,
+    product_id: &str,
+    used_milli: i64,
+    branch_id: &str,
+) -> Result<(), String> {
+    conn.execute(
+        "INSERT INTO stock_carry(product_id, used_milli) VALUES(?1, ?2)
+         ON CONFLICT(product_id) DO UPDATE SET used_milli = excluded.used_milli",
+        params![product_id, used_milli],
+    )
+    .map_err(|e| e.to_string())?;
+    let payload = StockCarryPayload {
+        product_id: product_id.into(),
+        used_milli,
+        branch_id: branch_id.into(),
+    };
+    let json = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
+    enqueue_outbox(conn, branch_id, STOCK_CARRY, &json)
+}
 
 /// Low-stock line for items with no reorder level of their own.
 pub const DEFAULT_REORDER_AT: i64 = 5;
@@ -127,6 +242,7 @@ impl Store {
                 None => rows.push((item.id.clone(), milli)),
             }
         }
+        let branch_id = self.active_branch_id()?;
         let tx = self.begin()?;
         tx.execute("DELETE FROM recipe_lines WHERE dish_id = ?1", params![dish_id])
             .map_err(|e| e.to_string())?;
@@ -137,6 +253,12 @@ impl Store {
             )
             .map_err(|e| e.to_string())?;
         }
+        let payload = RecipeSetPayload {
+            dish_id: dish_id.into(),
+            lines: rows.clone(),
+        };
+        let json = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
+        enqueue_outbox(&tx, &branch_id, RECIPE_SET, &json)?;
         tx.commit().map_err(|e| e.to_string())?;
         self.audit(actor, "recipe.set", &format!("{dish_id} {}", text.trim()))?;
         self.recipe(dish_id)
@@ -153,13 +275,21 @@ impl Store {
         if reorder_at < 0 {
             return Err("Reorder level can't be negative".into());
         }
-        self.conn
-            .execute(
-                "INSERT INTO stock_levels(product_id, reorder_at) VALUES(?1, ?2)
-                 ON CONFLICT(product_id) DO UPDATE SET reorder_at = excluded.reorder_at",
-                params![product_id, reorder_at],
-            )
-            .map_err(|e| e.to_string())?;
+        let branch_id = self.active_branch_id()?;
+        let tx = self.begin()?;
+        tx.execute(
+            "INSERT INTO stock_levels(product_id, reorder_at) VALUES(?1, ?2)
+             ON CONFLICT(product_id) DO UPDATE SET reorder_at = excluded.reorder_at",
+            params![product_id, reorder_at],
+        )
+        .map_err(|e| e.to_string())?;
+        let payload = ReorderLevelPayload {
+            product_id: product_id.into(),
+            reorder_at,
+        };
+        let json = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
+        enqueue_outbox(&tx, &branch_id, STOCK_REORDER_LEVEL, &json)?;
+        tx.commit().map_err(|e| e.to_string())?;
         self.audit(actor, "stock.reorder_level", &format!("{product_id} {reorder_at}"))?;
         Ok(())
     }
@@ -284,12 +414,7 @@ pub(super) fn apply_recipe_usage(
         let carry = total.rem_euclid(QTY_MILLI_UNIT);
         let after = (on_hand - whole).max(0);
         let short = (whole - on_hand).max(0);
-        tx.execute(
-            "INSERT INTO stock_carry(product_id, used_milli) VALUES(?1, ?2)
-             ON CONFLICT(product_id) DO UPDATE SET used_milli = excluded.used_milli",
-            params![item_id, carry],
-        )
-        .map_err(|e| e.to_string())?;
+        write_stock_carry(tx, &item_id, carry, branch_id)?;
         if after == on_hand {
             continue;
         }

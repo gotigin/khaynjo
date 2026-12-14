@@ -56,14 +56,14 @@ Everything an agent could do on the wave is merged. What is left:
 
 | # | Item | Who | Notes |
 |---|---|---|---|
-| W1 | The sent-SMS lot query parses JSON for every sent row, every pass (grows with sent rows; 50,000 rows ≈ 0.03 s vs 0.01 s). Limit that lot to the report window | Agent | Low. All four apps. Tracker § In progress, siblings N2 |
+| W1 | The sent-SMS lot query parses JSON for every sent row, every pass (grows with sent rows; 50,000 rows ≈ 0.03 s vs 0.01 s). Limit that lot to the report window | Agent | **Done 2026-12-14 (Khaynjo):** `list_sms_work(now)` loads only `submitted` rows with `sms_handed_at` inside `REPORT_WINDOW_SECS`. Test `sent_lot_query_stops_at_the_report_window`. Sibling apps are separate repos now. |
 | W2 | Khaynjo `cargo test -p khaynjo-site`: 3 known failures (duplicate English "Live cloud"; one `ui.rs` line with no key; 19 site texts that are English stand-ins in 110 packs, 8 changed ones keep old words, five still say Steady / Swift / Priority) | Words | Tracker item 20. Settle the site words, translate once |
-| W3 | The site's `real-api.mjs` check against an isolated API was not run after the last site changes | Agent | Needs a throwaway Postgres and a copy of the API binary (tracker § How to continue) |
+| W3 | The site's `real-api.mjs` check against an isolated API was not run after the last site changes | Agent | **Done 2026-12-14:** `sites/khaynjo/scripts/real-api-smoke.sh` + `real-api.mjs` — throwaway Postgres, Auth Emulator, mock API, headless Chromium. `REAL-API SITE RUN OK (19 checks)`. |
 | W4 | Khaynjo's two eight-letter tags for one shop (the header shows the LAN id, the cloud line and the website show the first letters of the cloud id) | Decide | Tracker item 10 note |
 | W5 | The older Khaynjo Settings → WhatsApp panel (the shop's own Meta token): Test and Send block the UI thread up to 45 s; the bill PDF shows `?` for ₹ and non-Latin text; a send that ended "Unknown" can never be repeated; the consent toggle never turns on at a Client; "Share WhatsApp" on Android only copies the link | Decide | Tracker decision 4 first (keep both, replace or hide) |
 | W6 | Per-shop cloud state on screen: whether the open shop is paid, and when it last synced | Words | Tracker item 10 |
 | W7 | Site: pick a shop from the account's list, one plan per shop on the account page, the cloud's reason instead of "Checkout failed", slider maxima, support-only line tags | Words | Tracker item 19 |
-| W8 | Cloud: undo, void, refund and amend do not travel as money (new compensating event types); recipes, reorder levels and `stock_carry` do not travel | Agent | `KHAYNJO_SYNC_SPEC.md` § Money. Needs the spec first, then the types |
+| W8 | Cloud: undo, void, refund and amend do not travel as money (new compensating event types); recipes, reorder levels and `stock_carry` do not travel | Agent | **Done 2026-12-14** — `sale.void` / `sale.refund` / `sale.undo` / `sale.amend` + `recipe.set` / `stock.reorder_level` / `stock.carry` (`store_sync_money.rs`, `store_recipes.rs`). Import does not move stock. |
 | W9 | The Cancel test in the four apps covers `cloud_cancel_has_work` and `cancel_cloud_sign_in`, not `abandon_cloud_auth` itself (needs a UI context) | Agent | Low |
 
 ### 2.2 Owner decisions that block work

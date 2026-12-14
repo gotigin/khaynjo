@@ -489,7 +489,9 @@ mod tests {
     }
 
     /// What a dish used from the shelf (its recipe) comes off on every
-    /// device — also one that has no recipe for it: recipes do not travel.
+    /// device — the sale's stock moves carry the usage even before the
+    /// recipe itself arrives; once `recipe.set` travels, the recipe is here
+    /// too (W8).
     #[test]
     fn what_a_dish_used_comes_off_on_every_device() {
         let shop = device();
@@ -506,11 +508,91 @@ mod tests {
 
         let new_device = device();
         diary.pull(&new_device.store);
-        assert!(new_device.store.recipe(&pulao.id).unwrap().is_empty());
-        assert_eq!(new_device.on_hand(&rice), 3, "a device without the recipe");
+        assert_eq!(
+            new_device.store.recipe(&pulao.id).unwrap().len(),
+            1,
+            "recipe.set travelled"
+        );
+        assert_eq!(new_device.on_hand(&rice), 3, "stock moves took the usage");
         shop.clear_history_keep_cloud();
         diary.pull(&shop.store);
         assert_eq!(shop.on_hand(&rice), 3, "the rebuilt book");
+        assert_eq!(shop.store.recipe(&pulao.id).unwrap().len(), 1);
+    }
+
+    /// Void / refund / undo / amend status (and credit) land on every device;
+    /// stock still moves only via `stock.move` (W8).
+    #[test]
+    fn void_refund_undo_amend_status_travels_everywhere() {
+        let shop = device();
+        let mut diary = Diary::default();
+        let tea = shop.counted("Tea");
+        shop.receive(&tea, 50);
+        let amended = shop.sell(&tea, 10);
+        let voided = shop.sell(&tea, 5);
+        let refunded = shop.sell(&tea, 15);
+        let undone = shop.sell(&tea, 2);
+        shop.store.quick_undo_sale(&undone.id, &shop.owner).unwrap();
+        shop.store.void_sale(&voided.id, "wrong table", &shop.owner).unwrap();
+        shop.store
+            .refund_sale(&refunded.id, "guest returned it", &shop.owner)
+            .unwrap();
+        shop.store
+            .amend_sale(&amended.id, &draft(&tea, 4), PayMethod::Cash, "fewer", &shop.owner)
+            .unwrap();
+        diary.push(&shop.store);
+
+        let new_device = device();
+        diary.pull(&new_device.store);
+        assert_eq!(
+            new_device.store.get_sale(&voided.id).unwrap().unwrap().status,
+            "voided"
+        );
+        assert_eq!(
+            new_device.store.get_sale(&refunded.id).unwrap().unwrap().status,
+            "refunded"
+        );
+        assert_eq!(
+            new_device.store.get_sale(&undone.id).unwrap().unwrap().status,
+            "voided"
+        );
+        assert_eq!(
+            new_device.store.get_sale(&amended.id).unwrap().unwrap().lines[0].qty,
+            4
+        );
+        assert_eq!(new_device.on_hand(&tea), 46);
+    }
+
+    /// Reorder level and fractional stock_carry travel with the diary (W8).
+    #[test]
+    fn reorder_level_and_stock_carry_travel() {
+        let shop = device();
+        let mut diary = Diary::default();
+        let rice = Product::new_raw_material("Rice", "kg");
+        shop.store.upsert_product(&rice).unwrap();
+        shop.store.adjust_stock(&rice.id, 5, "count", "", &shop.owner).unwrap();
+        shop.store.set_reorder_level(&rice.id, 2, &shop.owner).unwrap();
+        let pulao = Product::new_basic(new_id(), "Pulao", Money::from_rupees(120));
+        shop.store.upsert_product(&pulao).unwrap();
+        shop.store.set_recipe_from_text(&pulao.id, "Rice=0.4", &shop.owner).unwrap();
+        // 0.4 × 2 = 0.8 → carry 800 milli, no whole unit yet.
+        shop.sell(&pulao, 2);
+        assert_eq!(shop.on_hand(&rice), 5);
+        diary.push(&shop.store);
+
+        let new_device = device();
+        diary.pull(&new_device.store);
+        assert_eq!(new_device.store.reorder_level(&rice.id).unwrap(), 2);
+        let carry: i64 = new_device
+            .store
+            .conn
+            .query_row(
+                "SELECT used_milli FROM stock_carry WHERE product_id = ?1",
+                params![rice.id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(carry, 800);
     }
 
     /// A bill undone, voided, refunded or amended puts back (or takes) the

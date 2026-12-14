@@ -6,7 +6,9 @@
 
 use super::Store;
 use crate::notify::NotifyOutboxRow;
-use crate::sms_gateway::{self, DrainSummary, Handoff, OutboxWrite, SmsTransport, PASS_LIMIT};
+use crate::sms_gateway::{
+    self, DrainSummary, Handoff, OutboxWrite, SmsTransport, PASS_LIMIT, REPORT_WINDOW_SECS,
+};
 use rusqlite::{params, OptionalExtension};
 
 /// How a handed-over row is told apart in SQL: the worker writes the phone's
@@ -50,10 +52,11 @@ impl Store {
     /// phone still holds in its own queue (oldest first), and the rows handed
     /// over last that are sent and may still get a delivery report — a sent
     /// row is followed for two minutes from its handoff, whenever it was
-    /// written. Each lot has its own limit — twenty sent rows must not hide
-    /// the twenty-first to send. `sms_gateway::plan` decides what, if
-    /// anything, is done with each.
-    pub(crate) fn list_sms_work(&self) -> Result<Vec<NotifyOutboxRow>, String> {
+    /// written. The sent lot is limited in SQL to that window so old
+    /// `submitted` history is not loaded or parsed every pass. Each lot has
+    /// its own limit — twenty sent rows must not hide the twenty-first to
+    /// send. `sms_gateway::plan` decides what, if anything, is done with each.
+    pub(crate) fn list_sms_work(&self, now: i64) -> Result<Vec<NotifyOutboxRow>, String> {
         let mut rows = self.sms_rows(
             "lower(status) IN ('', 'queued') AND payload_json NOT LIKE ?1",
             "created_at ASC",
@@ -62,11 +65,42 @@ impl Store {
             "lower(status) IN ('', 'queued', 'submitting') AND payload_json LIKE ?1",
             "created_at ASC",
         )?);
-        rows.extend(self.sms_rows(
-            "lower(status) = 'submitted' AND payload_json LIKE ?1",
-            &format!("{HANDED_AT} DESC, created_at DESC"),
-        )?);
+        rows.extend(self.sms_submitted_in_report_window(now)?);
         Ok(rows)
+    }
+
+    /// `submitted` rows still inside [`REPORT_WINDOW_SECS`] of their handoff.
+    /// Older sent rows are left in the outbox but never read again here.
+    fn sms_submitted_in_report_window(&self, now: i64) -> Result<Vec<NotifyOutboxRow>, String> {
+        let earliest = now.saturating_sub(REPORT_WINDOW_SECS);
+        let sql = format!(
+            "SELECT id, created_at, channel, to_addr, template_key, payload_json, status, last_error
+             FROM notify_outbox
+             WHERE channel IN ('sms', 'whatsapp_or_sms')
+               AND lower(status) = 'submitted'
+               AND payload_json LIKE ?1
+               AND {HANDED_AT} IS NOT NULL
+               AND CAST({HANDED_AT} AS INTEGER) >= ?2
+               AND CAST({HANDED_AT} AS INTEGER) <= ?3
+             ORDER BY {HANDED_AT} DESC, created_at DESC
+             LIMIT ?4"
+        );
+        let mut stmt = self.conn.prepare(&sql).map_err(|e| e.to_string())?;
+        let rows = stmt
+            .query_map(params![HANDED, earliest, now, PASS_LIMIT], |r| {
+                Ok(NotifyOutboxRow {
+                    id: r.get(0)?,
+                    created_at: r.get(1)?,
+                    channel: r.get(2)?,
+                    to_addr: r.get(3)?,
+                    template_key: r.get(4)?,
+                    payload_json: r.get(5)?,
+                    status: r.get(6)?,
+                    last_error: r.get(7)?,
+                })
+            })
+            .map_err(|e| e.to_string())?;
+        rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())
     }
 
     /// The row still waits to be handed to the phone: there, queued, and
@@ -126,7 +160,7 @@ impl Store {
     /// books open while the phone is asked.
     pub fn drain_sms_outbox(&self, transport: &dyn SmsTransport, now: i64) -> Result<DrainSummary, String> {
         sms_gateway::drain_rows(
-            self.list_sms_work()?,
+            self.list_sms_work(now)?,
             transport,
             now,
             |row| {
@@ -366,6 +400,34 @@ mod tests {
         let phone = Script::phone();
         store.drain_sms_outbox(&phone, NOW).unwrap();
         assert_eq!(phone.polls.lock().unwrap().as_slice(), ["gw-1"]);
+    }
+
+    /// Old `submitted` rows stay in the outbox but the work list never loads
+    /// them once their report window has closed (no JSON parse of history).
+    #[test]
+    fn sent_lot_query_stops_at_the_report_window() {
+        let store = Store::open_path(&temp_db()).unwrap();
+        let sent = |n: u32, handed: i64| NotifyOutboxRow {
+            status: "submitted".into(),
+            payload_json: sms_gateway::with_handoff(
+                &serde_json::json!({ "message": format!("Bill {n}") }).to_string(),
+                &format!("gw-{n}"),
+                handed,
+            ),
+            ..queued(n, "sms", "919800000000", "")
+        };
+        for n in 1..=40 {
+            store.queue_notify(&sent(n, NOW - REPORT_WINDOW_SECS - 1)).unwrap();
+        }
+        store.queue_notify(&sent(99, NOW - 3)).unwrap();
+        let work = store.list_sms_work(NOW).unwrap();
+        assert_eq!(work.len(), 1, "only the in-window submitted row");
+        assert_eq!(work[0].id, "row-0099");
+        // Boundary: handed exactly REPORT_WINDOW_SECS ago is still in.
+        store.queue_notify(&sent(98, NOW - REPORT_WINDOW_SECS)).unwrap();
+        let work = store.list_sms_work(NOW).unwrap();
+        let ids: Vec<_> = work.iter().map(|r| r.id.as_str()).collect();
+        assert_eq!(ids, ["row-0099", "row-0098"]);
     }
 
     /// A pass looks at each row again just before handing it over. While the

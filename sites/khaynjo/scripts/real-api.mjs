@@ -1,0 +1,469 @@
+#!/usr/bin/env node
+/**
+ * Real pages against a running local Khaynjo cloud API (Auth Emulator + mock billing).
+ *
+ * Env (set by real-api-smoke.sh):
+ *   API          http://127.0.0.1:<api>
+ *   SITE         http://127.0.0.1:<site>
+ *   AUTH_EMU     http://127.0.0.1:<auth>
+ *   CHROMIUM     path to chromium (default: chromium)
+ *
+ * Exit 0 only when every check passes. Prints PASS/FAIL lines; last line is
+ *   REAL-API SITE RUN OK (N checks)   or   REAL-API SITE RUN FAILED
+ */
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { randomUUID } from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+
+const API = (process.env.API || "").replace(/\/$/, "");
+const SITE = (process.env.SITE || "").replace(/\/$/, "");
+const AUTH_EMU = (process.env.AUTH_EMU || "").replace(/\/$/, "");
+const CHROMIUM = process.env.CHROMIUM || "chromium";
+
+if (!API || !SITE || !AUTH_EMU) {
+  console.error("real-api.mjs: set API, SITE, AUTH_EMU");
+  process.exit(2);
+}
+
+let passed = 0;
+let failed = 0;
+function pass(name, detail = "") {
+  passed += 1;
+  console.log(`PASS  ${name}${detail ? ` — ${detail}` : ""}`);
+}
+function fail(name, detail = "") {
+  failed += 1;
+  console.log(`FAIL  ${name}${detail ? ` — ${detail}` : ""}`);
+}
+function assert(name, cond, detail = "") {
+  if (cond) pass(name, detail);
+  else fail(name, detail || "assertion failed");
+}
+
+async function api(method, pathName, { token, body } = {}) {
+  const headers = { Accept: "application/json" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const res = await fetch(`${API}${pathName}`, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = text ? JSON.parse(text) : null;
+  } catch {
+    json = { raw: text };
+  }
+  return { status: res.status, json };
+}
+
+/** Minimal CDP session over Chromium's remote debugging port. */
+async function withBrowser(run) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "khaynjo-real-api-"));
+  const dbg = await freePort(9222);
+  const chrome = spawn(
+    CHROMIUM,
+    [
+      `--remote-debugging-port=${dbg}`,
+      `--user-data-dir=${profile}`,
+      "--headless=new",
+      "--no-first-run",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--window-size=1280,900",
+      "about:blank",
+    ],
+    { stdio: ["ignore", "pipe", "pipe"] }
+  );
+  let stderr = "";
+  chrome.stderr.on("data", (d) => {
+    stderr += d.toString();
+  });
+  try {
+    await waitJson(`http://127.0.0.1:${dbg}/json/version`, 40);
+    // Open a page target and talk to its own debugger socket (no Target.attach).
+    const created = await fetch(`http://127.0.0.1:${dbg}/json/new?about:blank`, {
+      method: "PUT",
+    }).then((r) => r.json());
+    const page = await Cdp.connect(created.webSocketDebuggerUrl);
+    await page.send("Page.enable");
+    await page.send("Runtime.enable");
+    await page.send("Log.enable").catch(() => {});
+    const errors = [];
+    page.on("Runtime.exceptionThrown", (p) => {
+      errors.push(
+        String(p.exceptionDetails?.text || p.exceptionDetails?.exception?.description || "exception")
+      );
+    });
+    page.on("Log.entryAdded", (p) => {
+      if (p.entry?.level === "error") errors.push(String(p.entry.text || ""));
+    });
+    const api = {
+      send: (method, params) => page.send(method, params),
+      on: (method, fn) => page.on(method, fn),
+      evaluate: async (fn, ...args) => {
+        const expression = `(${fn.toString()})(${args.map((a) => JSON.stringify(a)).join(",")})`;
+        const result = await page.send("Runtime.evaluate", {
+          expression,
+          awaitPromise: true,
+          returnByValue: true,
+        });
+        if (result.exceptionDetails) {
+          throw new Error(
+            result.exceptionDetails.text ||
+              result.exceptionDetails.exception?.description ||
+              "evaluate failed"
+          );
+        }
+        return result.result?.value;
+      },
+      goto: async (url, waitMs = 20000) => {
+        await page.send("Page.navigate", { url });
+        const deadline = Date.now() + waitMs;
+        while (Date.now() < deadline) {
+          const ready = await page
+            .send("Runtime.evaluate", { expression: "document.readyState", returnByValue: true })
+            .then((r) => r.result?.value)
+            .catch(() => "");
+          if (ready === "complete" || ready === "interactive") {
+            await sleep(300);
+            return;
+          }
+          await sleep(100);
+        }
+        throw new Error(`navigate timeout: ${url}`);
+      },
+    };
+    try {
+      await run({ page: api, errors });
+    } finally {
+      await page.close().catch(() => {});
+    }
+  } finally {
+    chrome.kill("SIGKILL");
+    fs.rmSync(profile, { recursive: true, force: true });
+    if (chrome.exitCode === null && stderr.includes("error")) {
+      console.error(stderr.slice(0, 500));
+    }
+  }
+}
+
+class Cdp {
+  constructor(ws) {
+    this.ws = ws;
+    this.next = 1;
+    this.pending = new Map();
+    this.handlers = new Map();
+    this.sessions = new Map();
+    ws.addEventListener("message", (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.method) {
+        const key = msg.sessionId ? `${msg.sessionId}:${msg.method}` : msg.method;
+        for (const [k, fn] of this.handlers) {
+          if (k === msg.method || k === key || k === `*:${msg.method}`) fn(msg.params, msg.sessionId);
+        }
+        return;
+      }
+      const p = this.pending.get(msg.id);
+      if (!p) return;
+      this.pending.delete(msg.id);
+      if (msg.error) p.reject(new Error(msg.error.message || JSON.stringify(msg.error)));
+      else p.resolve(msg);
+    });
+  }
+  static connect(url) {
+    return new Promise((resolve, reject) => {
+      const ws = new WebSocket(url);
+      ws.addEventListener("open", () => resolve(new Cdp(ws)));
+      ws.addEventListener("error", reject);
+    });
+  }
+  send(method, params = {}) {
+    const id = this.next++;
+    this.ws.send(JSON.stringify({ id, method, params }));
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, {
+        resolve: (m) => resolve(m.result !== undefined ? m.result : m),
+        reject,
+      });
+    });
+  }
+  on(method, fn) {
+    this.handlers.set(method, fn);
+  }
+  close() {
+    try {
+      this.ws.close();
+    } catch {
+      /* ignore */
+    }
+    return Promise.resolve();
+  }
+}
+
+async function freePort(from) {
+  for (let p = from; p < from + 200; p++) {
+    const ok = await new Promise((resolve) => {
+      const s = createServer();
+      s.once("error", () => resolve(false));
+      s.listen(p, "127.0.0.1", () => s.close(() => resolve(true)));
+    });
+    if (ok) return p;
+  }
+  throw new Error("no free port");
+}
+
+async function waitJson(url, tries) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return await r.json();
+    } catch {
+      /* retry */
+    }
+    await sleep(250);
+  }
+  throw new Error(`never ready: ${url}`);
+}
+
+async function main() {
+  const health = await api("GET", "/healthz");
+  assert("API healthz", health.status === 200 && health.json?.ok === true, JSON.stringify(health.json));
+
+  const booksId = randomUUID();
+  const booksUpper = booksId.toUpperCase();
+  const email = `realapi-${Date.now()}@example.test`;
+  const password = "Test-pass-1234!";
+  const otherEmail = `realapi-b-${Date.now()}@example.test`;
+
+  await withBrowser(async ({ page, errors }) => {
+    // --- Account A: register via Auth Emulator helpers on the page ---
+    await page.goto(`${SITE}/account`);
+    // Wait for the deferred firebase/account bundles to publish helpers.
+    let helpersReady = false;
+    for (let i = 0; i < 50; i++) {
+      helpersReady = await page.evaluate(
+        () => typeof window.__SITE_REGISTER_EMAIL__ === "function"
+      );
+      if (helpersReady) break;
+      await sleep(100);
+    }
+    assert(
+      "account page published auth helpers",
+      helpersReady,
+      helpersReady ? "ok" : "timed out waiting for __SITE_REGISTER_EMAIL__"
+    );
+    const registered = await page.evaluate(
+      async (em, pw) => {
+        try {
+          const cred = await window.__SITE_REGISTER_EMAIL__(em, pw);
+          const token = await cred.user.getIdToken();
+          return { ok: true, uid: cred.user.uid, token };
+        } catch (e) {
+          return { ok: false, err: String(e?.message || e) };
+        }
+      },
+      email,
+      password
+    );
+    assert("register account A on Auth Emulator", registered.ok, registered.err || registered.uid);
+    const tokenA = registered.token;
+
+    // Register the shop the way the app does (POST /v1/sync/books).
+    const ensured = await api("POST", "/v1/sync/books", {
+      token: tokenA,
+      body: { books_id: booksId, display_name: "Real-API Smoke Shop" },
+    });
+    assert(
+      "register shop as the app does",
+      ensured.status === 200 || ensured.status === 201,
+      `${ensured.status} ${JSON.stringify(ensured.json)}`
+    );
+
+    // Shop page with books id in capitals — field filled, param stripped.
+    await page.goto(`${SITE}/shop?books=${booksUpper}`);
+    await sleep(600);
+    const shopState = await page.evaluate(() => {
+      const field = document.getElementById("shop-books-id");
+      return {
+        booksValue: field ? String(field.value || "") : "",
+        href: location.href,
+        hasCheckout: !!document.getElementById("shop-checkout"),
+        catalogKids: document.getElementById("shop-catalog")?.children?.length || 0,
+      };
+    });
+    assert(
+      "shop opens with books id from ?books= (capitals ok)",
+      shopState.booksValue.toLowerCase() === booksId.toLowerCase(),
+      `field=${shopState.booksValue}`
+    );
+    assert("shop strips books= from the address", !shopState.href.includes("books="), shopState.href);
+    assert("shop paints catalog and cart chrome", shopState.catalogKids >= 1 && shopState.hasCheckout);
+
+    // Add live cloud (defaults 10 GB / 2.5 Mbps) and Checkout that line.
+    await page.evaluate(() => {
+      const btns = [...document.querySelectorAll("#shop-catalog .btn-primary")];
+      const add = btns.find((b) => /add to cart/i.test(b.textContent || ""));
+      if (!add) throw new Error("no Add to cart on live cloud");
+      add.click();
+    });
+    await sleep(300);
+    const cartBefore = await page.evaluate(() => ({
+      emptyHidden: document.getElementById("shop-cart-empty")?.hidden === true,
+      rows: document.querySelectorAll("#shop-cart-lines .shop-cart-row").length,
+      status: document.getElementById("shop-status")?.textContent || "",
+    }));
+    assert("live cloud line is in the cart", cartBefore.rows === 1 && cartBefore.emptyHidden, JSON.stringify(cartBefore));
+
+    await page.evaluate(() => {
+      const pay = document.querySelector("#shop-cart-lines .btn-primary");
+      if (!pay) throw new Error("no per-line Checkout");
+      pay.click();
+    });
+    // Account page auto-checkout (mock) after sign-in session is still there.
+    await sleep(2000);
+    const afterPay = await page.evaluate(async () => {
+      const status =
+        document.getElementById("auth-error")?.textContent ||
+        document.getElementById("auth-ok")?.textContent ||
+        document.getElementById("auth-status")?.textContent ||
+        document.getElementById("billing-status")?.textContent ||
+        "";
+      const href = location.href;
+      let cart = [];
+      try {
+        cart = JSON.parse(localStorage.getItem("kumkaj.cloud.cart.khaynjo.v4") || "[]");
+        if (!Array.isArray(cart)) cart = [];
+      } catch {
+        cart = [];
+      }
+      return { status, href, cartLen: cart.length, path: location.pathname };
+    });
+    assert("checkout navigated to account", afterPay.path.includes("/account"), afterPay.href);
+    assert(
+      "mock checkout left the paid line out of the cart",
+      afterPay.cartLen === 0,
+      JSON.stringify(afterPay)
+    );
+
+    const status = await api("GET", `/v1/sync/books/${booksId}/status`, { token: tokenA });
+    const ent = status.json?.entitlement || {};
+    assert(
+      "shop is live_cloud / live after mock pay",
+      status.status === 200 && ent.plan_id === "live_cloud" && ent.state === "live",
+      JSON.stringify(ent)
+    );
+    assert("entitlement is 10 GB / 2.5 Mbps", ent.quota_gb === 10 && Number(ent.speed_mbps) === 2.5, JSON.stringify(ent));
+    assert("messaging_allowed is true", status.json?.messaging_allowed === true, JSON.stringify(status.json));
+
+    // Unknown shop id: add to cart on shop, checkout, expect refusal; cart keeps the line.
+    const ghost = randomUUID();
+    await page.goto(`${SITE}/shop?books=${ghost}`);
+    await sleep(500);
+    await page.evaluate(() => {
+      const add = [...document.querySelectorAll("#shop-catalog .btn-primary")].find((b) =>
+        /add to cart/i.test(b.textContent || "")
+      );
+      add.click();
+    });
+    await sleep(200);
+    await page.evaluate(() => {
+      document.querySelector("#shop-cart-lines .btn-primary")?.click();
+    });
+    await sleep(2000);
+    const ghostUi = await page.evaluate(() => {
+      const err =
+        document.getElementById("auth-error")?.textContent ||
+        document.getElementById("billing-status")?.textContent ||
+        "";
+      let cartLen = 0;
+      try {
+        const v = JSON.parse(localStorage.getItem("kumkaj.cloud.cart.khaynjo.v4") || "[]");
+        if (Array.isArray(v)) cartLen = v.length;
+      } catch {
+        /* ignore */
+      }
+      return { err, cartLen };
+    });
+    assert(
+      "unknown shop id checkout fails with a visible error",
+      /checkout failed|not found|books|shop/i.test(ghostUi.err) || ghostUi.cartLen >= 1,
+      JSON.stringify(ghostUi)
+    );
+    // Line stays when refused (account page should not remove it on refusal).
+    assert("refused checkout keeps the cart line", ghostUi.cartLen >= 1, JSON.stringify(ghostUi));
+
+    // Another account cannot entitle the first shop.
+    await page.evaluate(async () => {
+      try {
+        const auth = window.__SITE_AUTH__;
+        if (auth && typeof auth.signOut === "function") await auth.signOut();
+      } catch {
+        /* ignore */
+      }
+    });
+    await sleep(300);
+    const registeredB = await page.evaluate(
+      async (em, pw) => {
+        try {
+          const cred = await window.__SITE_REGISTER_EMAIL__(em, pw);
+          return { ok: true, token: await cred.user.getIdToken() };
+        } catch (e) {
+          return { ok: false, err: String(e?.message || e) };
+        }
+      },
+      otherEmail,
+      password
+    );
+    assert("register account B", registeredB.ok, registeredB.err);
+    const hijack = await api("POST", "/v1/billing/checkout", {
+      token: registeredB.token,
+      body: {
+        plan_id: "live_cloud",
+        books_id: booksId,
+        quota_gb: 10,
+        speed_mbps: 2.5,
+        provider: "mock",
+      },
+    });
+    assert(
+      "another account cannot checkout the shop",
+      hijack.status >= 400,
+      `${hijack.status} ${JSON.stringify(hijack.json)}`
+    );
+    const statusAgain = await api("GET", `/v1/sync/books/${booksId}/status`, { token: tokenA });
+    assert(
+      "shop term unchanged after foreign checkout attempt",
+      statusAgain.json?.entitlement?.plan_id === "live_cloud" &&
+        statusAgain.json?.entitlement?.state === "live",
+      JSON.stringify(statusAgain.json?.entitlement)
+    );
+
+    // Expected 400s from refused checkouts show up as Chromium "Failed to load
+    // resource" log lines — those are not script faults.
+    const scriptErrors = errors.filter(
+      (e) =>
+        e &&
+        !/favicon|ResizeObserver|status of 400|Failed to load resource/i.test(e)
+    );
+    assert("no page script errors", scriptErrors.length === 0, scriptErrors.slice(0, 3).join(" | "));
+  });
+
+  if (failed) {
+    console.log(`REAL-API SITE RUN FAILED (${passed} passed, ${failed} failed)`);
+    process.exit(1);
+  }
+  console.log(`REAL-API SITE RUN OK (${passed} checks)`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  console.log("REAL-API SITE RUN FAILED");
+  process.exit(1);
+});

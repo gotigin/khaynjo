@@ -614,7 +614,7 @@ pub fn drain_open_shop(
     transport: &dyn SmsTransport,
     now: i64,
 ) -> Result<DrainSummary, String> {
-    let Some(rows) = with_open_shop(path, |store| store.list_sms_work())? else {
+    let Some(rows) = with_open_shop(path, |store| store.list_sms_work(now))? else {
         return Ok(DrainSummary::default());
     };
     drain_rows(

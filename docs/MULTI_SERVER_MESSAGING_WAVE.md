@@ -341,9 +341,10 @@ in git). Severity as reported; "→ repair" items were handed to a repair run
 **23** and the 24-hour / credit-hold part of **24**, the paid-amount and
 currency comparison in **21**, **47** (what relinking a shop to another
 account means), **51** (queued messages brought back by a restore), and site
-N5. **45** (Khaynjo stock moves) is repaired for what travels; undo / void /
-refund / amend still do not travel as money (see `KHAYNJO_SYNC_SPEC.md`
-§ Money). Everything that remains pending across all products is in
+N5. **45** (Khaynjo stock moves) is repaired for what travels; compensating
+money + recipes / reorder / carry landed later as **W8** (2026-12-14 —
+see `KHAYNJO_SYNC_SPEC.md` § Money). Everything that remains pending
+across all products is in
 [`PRODUCTION_READINESS.md`](PRODUCTION_READINESS.md).
 
 *Cloud service*

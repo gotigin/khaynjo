@@ -71,10 +71,13 @@ Unknown `schema_ver` → quarantine; do not skip the cursor past it.
   back) as `stock.move`. A device that pulls them writes the same rows (same
   ids) once; an item not counted there keeps no count; a count stops at 0.
   Starting to count an item travels with its `product.upsert`.
-- **Not yet:** undo, void, refund and amend do not travel as money (new
-  compensating event types are needed; their import must not move stock, the
-  rows already travel); recipes, reorder levels and the part of a unit
-  already used (`stock_carry`) do not travel.
+- Compensating money: `sale.void` / `sale.refund` / `sale.undo` / `sale.amend`
+  travel as new diary events (status, credit reversals, amend lines /
+  revision). Import must **not** move stock — those rows already travel as
+  `stock.move`.
+- Recipes / reorder / carry: `recipe.set`, `stock.reorder_level`, and
+  `stock.carry` (fractional unit already used) travel so every device keeps
+  the same recipe book and low-stock thresholds.
 
 ## Orientation matrix
 

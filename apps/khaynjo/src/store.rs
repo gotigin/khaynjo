@@ -145,6 +145,8 @@ mod service;
 mod recipes;
 #[path = "store_stock_sync.rs"]
 mod stock_sync;
+#[path = "store_sync_money.rs"]
+mod sync_money;
 #[path = "store_ops.rs"]
 mod ops;
 #[path = "store_whatsapp.rs"]
@@ -8107,31 +8109,53 @@ impl Store {
                 // Unknown schema: leave unapplied so we never skip past it.
                 break;
             }
-            self.in_transaction(|| {
-                match event_type.as_str() {
+            let landed = self.in_transaction(|| {
+                // Compensating money / recipe / carry may return false when a
+                // prerequisite sale is not here yet — leave the inbox row.
+                let landed = match event_type.as_str() {
                     "sale.finalize" => {
                         self.import_sale_finalize_if_absent(&payload)?;
+                        true
                     }
                     "product.upsert" => {
                         self.import_product_upsert(&payload, device_id == this_device)?;
+                        true
                     }
                     "stock.move" => {
                         self.import_stock_move_if_absent(&payload)?;
+                        true
                     }
+                    sync_money::SALE_VOID
+                    | sync_money::SALE_REFUND
+                    | sync_money::SALE_UNDO => {
+                        sync_money::import_sale_money_comp(&self.conn, &event_type, &payload)?
+                    }
+                    sync_money::SALE_AMEND => {
+                        sync_money::import_sale_amend(&self.conn, &payload)?
+                    }
+                    recipes::RECIPE_SET => recipes::import_recipe_set(&self.conn, &payload)?,
+                    recipes::STOCK_REORDER_LEVEL => {
+                        recipes::import_reorder_level(&self.conn, &payload)?
+                    }
+                    recipes::STOCK_CARRY => recipes::import_stock_carry(&self.conn, &payload)?,
                     // Unknown types: mark applied so catch-up continues; payload
                     // remains in inbox for a future build that understands them.
-                    _ => {}
+                    _ => true,
+                };
+                if landed {
+                    let at = Local::now().to_rfc3339();
+                    self.conn
+                        .execute(
+                            "UPDATE sync_inbox SET applied_at = ?1 WHERE event_id = ?2",
+                            params![at, event_id],
+                        )
+                        .map_err(|e| e.to_string())?;
                 }
-                let at = Local::now().to_rfc3339();
-                self.conn
-                    .execute(
-                        "UPDATE sync_inbox SET applied_at = ?1 WHERE event_id = ?2",
-                        params![at, event_id],
-                    )
-                    .map_err(|e| e.to_string())?;
-                Ok(())
+                Ok(landed)
             })?;
-            applied += 1;
+            if landed {
+                applied += 1;
+            }
         }
         Ok(applied)
     }
@@ -9909,37 +9933,55 @@ impl Store {
         )
         .map_err(|e| e.to_string())?;
 
-        tx.commit().map_err(|e| e.to_string())?;
-
-        Ok(Sale {
+        let sale = Sale {
             id: sale_id.to_string(),
             // Amending corrects a bill, it does not issue a new one.
-            invoice_no: previous.invoice_no,
-            created_at: previous.created_at,
-            user_at: previous.user_at,
-            device_at: previous.device_at,
-            server_at: previous.server_at,
+            invoice_no: previous.invoice_no.clone(),
+            created_at: previous.created_at.clone(),
+            user_at: previous.user_at.clone(),
+            device_at: previous.device_at.clone(),
+            server_at: previous.server_at.clone(),
             lines_total_paise: draft.lines_total_paise,
             rounding_paise: draft.rounding_paise,
             total_paise,
             pay_method: pay.as_str().into(),
             status: "completed".into(),
-            table_id: previous.table_id,
-            customer_id: previous.customer_id,
+            table_id: previous.table_id.clone(),
+            customer_id: previous.customer_id.clone(),
             // Authorship is immutable — amend never rewrites who created the sale.
-            created_by_id: previous.created_by_id,
-            created_by_name: previous.created_by_name,
-            branch_id: previous.branch_id,
-            order_type: previous.order_type,
+            created_by_id: previous.created_by_id.clone(),
+            created_by_name: previous.created_by_name.clone(),
+            branch_id: previous.branch_id.clone(),
+            order_type: previous.order_type.clone(),
             tax_paise,
             tax_pricing: pricing.as_str().into(),
-            tax_label,
+            tax_label: tax_label.clone(),
             net_paise,
             service_paise,
             money_lane: draft.money_lane.as_str().into(),
-            extras_json: previous.extras_json,
+            extras_json: previous.extras_json.clone(),
             lines: draft.lines.clone(),
-        })
+        };
+        let branch_id = if sale.branch_id.trim().is_empty() {
+            self.active_branch_id()?
+        } else {
+            sale.branch_id.clone()
+        };
+        sync_money::enqueue_sale_amend(
+            &tx,
+            &branch_id,
+            &sale,
+            reason,
+            &actor.id,
+            &actor.name,
+            &revised_at,
+            &revision_id,
+            &previous,
+        )?;
+
+        tx.commit().map_err(|e| e.to_string())?;
+
+        Ok(sale)
     }
 
     pub fn list_sale_revisions(&self, sale_id: &str) -> Result<Vec<SaleRevision>, String> {
@@ -10010,46 +10052,15 @@ impl Store {
             return Err("Sale not found or already voided".into());
         }
         let now = Local::now().to_rfc3339();
-        // Reverse credit sale debt and any prepaid that was applied.
-        {
-            let mut stmt = tx
-                .prepare(
-                    "SELECT customer_id, kind, amount_paise FROM credit_ledger
-                     WHERE sale_id = ?1 AND kind IN ('sale', 'apply')",
-                )
-                .map_err(|e| e.to_string())?;
-            let rows = stmt
-                .query_map(params![sale_id], |row| {
-                    Ok((
-                        row.get::<_, String>(0)?,
-                        row.get::<_, String>(1)?,
-                        row.get::<_, i64>(2)?,
-                    ))
-                })
-                .map_err(|e| e.to_string())?
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|e| e.to_string())?;
-            drop(stmt);
-            for (cid, kind, amount) in rows {
-                tx.execute(
-                    "INSERT INTO credit_ledger(
-                        id, customer_id, created_at, kind, amount_paise,
-                        sale_id, pay_method, actor_id, actor_name, detail
-                     ) VALUES(?1, ?2, ?3, 'void', ?4, ?5, NULL, ?6, ?7, ?8)",
-                    params![
-                        new_id(),
-                        cid,
-                        now,
-                        -amount,
-                        sale_id,
-                        actor.id,
-                        actor.name,
-                        format!("Void {kind} {sale_id}: {reason}")
-                    ],
-                )
-                .map_err(|e| e.to_string())?;
-            }
-        }
+        let branch_id = self.active_branch_id()?;
+        // Reverse credit sale debt and any prepaid that was applied. Same
+        // row ids ride in the diary (W8) so every device reverses once.
+        let credit_src = sync_money::credit_to_reverse(&tx, sale_id)?;
+        let credit =
+            sync_money::build_credit_reversals(sale_id, reason, &credit_src, "Void");
+        sync_money::insert_credit_reversals(
+            &tx, sale_id, &actor.id, &actor.name, &now, &credit,
+        )?;
         // Same as quick undo: open kitchen tickets for this sale leave the list.
         tx.execute(
             "UPDATE kot_tickets SET status = 'cancelled'
@@ -10070,6 +10081,18 @@ impl Store {
             ],
         )
         .map_err(|e| e.to_string())?;
+        sync_money::enqueue_sale_money_comp(
+            &tx,
+            &branch_id,
+            sync_money::SALE_VOID,
+            sale_id,
+            "voided",
+            reason,
+            &actor.id,
+            &actor.name,
+            &now,
+            credit,
+        )?;
         tx.commit().map_err(|e| e.to_string())?;
         Ok(())
     }
@@ -10126,45 +10149,14 @@ impl Store {
             return Err("Sale not found or already voided".into());
         }
         let now = Local::now().to_rfc3339();
-        {
-            let mut stmt = tx
-                .prepare(
-                    "SELECT customer_id, kind, amount_paise FROM credit_ledger
-                     WHERE sale_id = ?1 AND kind IN ('sale', 'apply')",
-                )
-                .map_err(|e| e.to_string())?;
-            let rows = stmt
-                .query_map(params![sale_id], |row| {
-                    Ok((
-                        row.get::<_, String>(0)?,
-                        row.get::<_, String>(1)?,
-                        row.get::<_, i64>(2)?,
-                    ))
-                })
-                .map_err(|e| e.to_string())?
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|e| e.to_string())?;
-            drop(stmt);
-            for (cid, kind, amount) in rows {
-                tx.execute(
-                    "INSERT INTO credit_ledger(
-                        id, customer_id, created_at, kind, amount_paise,
-                        sale_id, pay_method, actor_id, actor_name, detail
-                     ) VALUES(?1, ?2, ?3, 'void', ?4, ?5, NULL, ?6, ?7, ?8)",
-                    params![
-                        new_id(),
-                        cid,
-                        now,
-                        -amount,
-                        sale_id,
-                        actor.id,
-                        actor.name,
-                        format!("Quick undo {kind} {sale_id}")
-                    ],
-                )
-                .map_err(|e| e.to_string())?;
-            }
-        }
+        let branch_id = self.active_branch_id()?;
+        let credit_src = sync_money::credit_to_reverse(&tx, sale_id)?;
+        let credit = sync_money::build_credit_reversals(
+            sale_id, reason, &credit_src, "Quick undo",
+        );
+        sync_money::insert_credit_reversals(
+            &tx, sale_id, &actor.id, &actor.name, &now, &credit,
+        )?;
         // Drop open kitchen tickets for this mistaken charge.
         tx.execute(
             "UPDATE kot_tickets SET status = 'cancelled'
@@ -10185,6 +10177,18 @@ impl Store {
             ],
         )
         .map_err(|e| e.to_string())?;
+        sync_money::enqueue_sale_money_comp(
+            &tx,
+            &branch_id,
+            sync_money::SALE_UNDO,
+            sale_id,
+            "voided",
+            reason,
+            &actor.id,
+            &actor.name,
+            &now,
+            credit,
+        )?;
         tx.commit().map_err(|e| e.to_string())?;
         Ok(sale)
     }
@@ -10213,47 +10217,15 @@ impl Store {
             return Err("Sale not found or not refundable".into());
         }
         let now = Local::now().to_rfc3339();
+        let branch_id = self.active_branch_id()?;
         // Same khata reverse as void — a refunded credit bill must clear the
         // party balance, not only leave the day book.
-        {
-            let mut stmt = tx
-                .prepare(
-                    "SELECT customer_id, kind, amount_paise FROM credit_ledger
-                     WHERE sale_id = ?1 AND kind IN ('sale', 'apply')",
-                )
-                .map_err(|e| e.to_string())?;
-            let rows = stmt
-                .query_map(params![sale_id], |row| {
-                    Ok((
-                        row.get::<_, String>(0)?,
-                        row.get::<_, String>(1)?,
-                        row.get::<_, i64>(2)?,
-                    ))
-                })
-                .map_err(|e| e.to_string())?
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|e| e.to_string())?;
-            drop(stmt);
-            for (cid, kind, amount) in rows {
-                tx.execute(
-                    "INSERT INTO credit_ledger(
-                        id, customer_id, created_at, kind, amount_paise,
-                        sale_id, pay_method, actor_id, actor_name, detail
-                     ) VALUES(?1, ?2, ?3, 'void', ?4, ?5, NULL, ?6, ?7, ?8)",
-                    params![
-                        new_id(),
-                        cid,
-                        now,
-                        -amount,
-                        sale_id,
-                        actor.id,
-                        actor.name,
-                        format!("Refund {kind} {sale_id}: {reason}")
-                    ],
-                )
-                .map_err(|e| e.to_string())?;
-            }
-        }
+        let credit_src = sync_money::credit_to_reverse(&tx, sale_id)?;
+        let credit =
+            sync_money::build_credit_reversals(sale_id, reason, &credit_src, "Refund");
+        sync_money::insert_credit_reversals(
+            &tx, sale_id, &actor.id, &actor.name, &now, &credit,
+        )?;
         restore_stock_for_sale(&tx, sale_id, "refund", actor, &now)?;
         tx.execute(
             "INSERT INTO audit_events(id, created_at, actor_id, actor_name, action, detail)
@@ -10267,6 +10239,18 @@ impl Store {
             ],
         )
         .map_err(|e| e.to_string())?;
+        sync_money::enqueue_sale_money_comp(
+            &tx,
+            &branch_id,
+            sync_money::SALE_REFUND,
+            sale_id,
+            "refunded",
+            reason,
+            &actor.id,
+            &actor.name,
+            &now,
+            credit,
+        )?;
         tx.commit().map_err(|e| e.to_string())?;
         Ok(())
     }
