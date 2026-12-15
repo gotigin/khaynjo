@@ -200,10 +200,10 @@ impl Api {
     /// through the service's own functions; Paddle is never asked.
     async fn paddle_checkout(&self, account: Uuid, shop: Uuid, txn: &str) -> Uuid {
         let id = Uuid::new_v4();
-        let got = db::reserve_checkout(&self.pool, id, account, "live_cloud", "paddle", Some(10), Some(2.5), 900_000, Some(shop))
+        let got = db::reserve_checkout(&self.pool, id, account, "live_cloud", "paddle", Some(10), Some(2.5), 1_000_005, Some(shop))
             .await
             .unwrap();
-        assert_eq!(got, (900_000, 0), "a checkout with no support year to credit");
+        assert_eq!(got, (1_000_005, 0), "a checkout with no support year to credit");
         db::finish_checkout_start(&self.pool, id, txn, "https://sandbox-checkout.example/none")
             .await
             .unwrap();
@@ -625,16 +625,16 @@ async fn pg_every_refusal_is_json_with_a_code() {
         "price_out_of_range",
     );
     refused(
-        "support for a shop whose live cloud includes it",
+        "support_only is not sold on self-serve",
         checkout(json!({ "plan_id": "support_only", "books_id": live })).await,
         400,
-        "support_included",
+        "unknown_offer",
     );
     refused(
-        "support for a shop that has it",
+        "support_only still refused when a shop already has support",
         checkout(json!({ "plan_id": "support_only", "books_id": support })).await,
         400,
-        "support_already_active",
+        "unknown_offer",
     );
 
     // --- Billing: sandbox complete, confirm, webhook.
@@ -824,8 +824,8 @@ async fn pg_a_shop_reads_its_own_entitlement() {
         assert_eq!(status["messaging_allowed"], json!(messaging));
     }
 
-    // Support only: a live term, no live cloud, no messaging.
-    api.buy(owner, json!({ "plan_id": "support_only", "books_id": unpaid })).await;
+    // Legacy support_only entitlement (no longer sold): live term, no sync, no messaging.
+    api.entitle(owner, unpaid, "support_only", Utc::now() + Duration::days(200)).await;
     let book = find(&api.ok("GET", "/v1/sync/books", owner, None).await, unpaid);
     let ent = &book["entitlement"];
     assert_eq!(
@@ -1406,7 +1406,7 @@ async fn pg_a_paddle_payment_activates_its_checkout_as_made() {
         .fetch_one(&api.pool)
         .await
         .unwrap();
-    assert_eq!(price, Some(900_000));
+    assert_eq!(price, Some(1_000_005));
     assert_eq!(api.entitlement(owner, other).await, Value::Null, "custom_data chose the shop");
     assert_eq!(api.checkout_status(made).await, "completed");
 

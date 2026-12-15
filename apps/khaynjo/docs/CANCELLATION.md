@@ -29,9 +29,9 @@ Support: [support@gotigin.com](mailto:support@gotigin.com)
 
 ## What the current paid cloud plan means
 
-Paid Khaynjo cloud (configured live cloud with quota + speed + included
-dedicated support), support-only, Custom, and similar prepaid Khaynjo
-cloud purchases are **prepaid for the stated term**. Commercial shape:
+Paid Khaynjo cloud (configured live cloud with quota + speed), Custom, and
+similar prepaid Khaynjo cloud purchases are **prepaid for the stated term**.
+Commercial shape:
 [`CLOUD.md`](CLOUD.md) / [`docs/CLOUD_PLANS.md`](../../../docs/CLOUD_PLANS.md).
 Unless mandatory law requires otherwise, that purchase is not unwound
 mid-term by a self-serve cancel or automatic refund. You keep the

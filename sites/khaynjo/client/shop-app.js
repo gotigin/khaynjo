@@ -1,4 +1,4 @@
-// Khaynjo Cloud shop — configure quota + speed, or support-only / Custom.
+// Khaynjo Cloud shop — configure quota + speed, or Custom.
 import {
   CLOUD_CATALOG,
   PRICING,
@@ -199,7 +199,7 @@ function paintCatalog() {
           <p class="shop-price" id="shop-live-price">${priceText(liveCloudPaise(liveGb, liveMbps))}</p>
           <p class="shop-hint">${T(
             "shop_configure_hint",
-            "Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout."
+            "₹666.67/GB + ₹1,333.34/Mbps (ex-tax); min ₹10,000/yr at 10 GB · 2.5 Mbps. Tax at checkout."
           )}</p>
         </div>
       `;
@@ -309,7 +309,7 @@ function addToCart(line) {
         $("shop-status"),
         T(
           "shop_support_tied",
-          "Live cloud already includes dedicated support — not added as a separate line."
+          "Support-only is no longer sold on self-serve — choose live cloud or a Custom quote."
         ),
         "error"
       );

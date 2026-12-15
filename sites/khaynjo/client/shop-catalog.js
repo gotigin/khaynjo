@@ -1,8 +1,10 @@
 /**
- * Khaynjo Cloud shop catalog — docs/CLOUD_PLANS.md (2026-12-03).
- * Configure: floor + quota + speed + obligatory support. Tax exclusive INR.
+ * Khaynjo Cloud shop catalog — docs/CLOUD_PLANS.md (2026-12-15).
+ * Configure: quota + speed only (floor/support folded into unit rates).
+ * Tax exclusive INR. Standalone support_only is not sold on self-serve.
  */
 import {
+  UNIT_PAISE,
   cartStorageKey,
   checkoutMarkStorageKey,
   pendingConfirmStorageKey,
@@ -38,10 +40,11 @@ export function pendingConfirmsKey() {
 }
 
 export const PRICING = {
-  floorPaise: 150_000,
-  quotaPaisePerGb: 30_000,
-  speedPaisePerMbps: 60_000,
-  supportPaise: 300_000,
+  unitPaise: UNIT_PAISE,
+  floorPaise: 0,
+  quotaPaisePerGb: UNIT_PAISE,
+  speedPaisePerMbps: UNIT_PAISE * 2,
+  supportPaise: 0,
   minQuotaGb: 10,
   stepQuotaGb: 1,
   minSpeedMbps: 2.5,
@@ -54,12 +57,8 @@ export function liveCloudPaise(quotaGb, speedMbps) {
   const gb = Math.max(PRICING.minQuotaGb, Math.round(quotaGb));
   const half = Math.round(speedMbps / PRICING.stepSpeedMbps);
   const mbps = Math.max(PRICING.minSpeedMbps, half * PRICING.stepSpeedMbps);
-  return (
-    PRICING.floorPaise +
-    gb * PRICING.quotaPaisePerGb +
-    Math.round(mbps * PRICING.speedPaisePerMbps) +
-    PRICING.supportPaise
-  );
+  const halfSteps = Math.round(mbps / PRICING.stepSpeedMbps);
+  return gb * PRICING.unitPaise + halfSteps * PRICING.unitPaise;
 }
 
 export function minLivePaise() {
@@ -80,7 +79,7 @@ export const CLOUD_CATALOG = [
   {
     id: "live_cloud",
     title: "Live cloud",
-    blurb: "Configure quota and sync speed for one shop. Dedicated support included. Add another line for each extra shop.",
+    blurb: "Configure quota and sync speed for one shop. Add another line for each extra shop.",
     priceInrPaise: minLivePaise(),
     quotaGb: PRICING.minQuotaGb,
     speedMbps: PRICING.minSpeedMbps,
@@ -93,17 +92,17 @@ export const CLOUD_CATALOG = [
   {
     id: "support_only",
     title: "Dedicated support only",
-    blurb: "Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.",
-    priceInrPaise: PRICING.supportPaise,
+    blurb: "No longer sold on self-serve — choose live cloud or ask for a Custom quote.",
+    priceInrPaise: 0,
     quotaGb: null,
-    sellable: true,
+    sellable: false,
     quoteOnly: false,
     configure: false,
   },
   {
     id: "custom",
     title: "Custom",
-    blurb: "Agreed quota, speed, and support. Quote may be below the self-serve minimum or above.",
+    blurb: "Agreed quota and speed. Quote may be below the self-serve minimum or above.",
     priceInrPaise: null,
     quotaGb: null,
     sellable: false,

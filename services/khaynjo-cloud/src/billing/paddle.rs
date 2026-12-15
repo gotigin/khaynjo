@@ -326,15 +326,9 @@ mod tests {
             .expect_err("live cloud was sold without PADDLE_PRODUCT_ID");
         assert_eq!((err.status().as_u16(), err.code()), (400, "provider_unavailable"));
 
-        // Support only keeps its fixed price id, or is an amount against the product.
-        let support = offer(pricing::OFFER_SUPPORT_ONLY, Some("pri_01support"));
-        assert_eq!(
-            checkout_items(None, &support, 300_000, None, None).unwrap(),
-            serde_json::json!([{ "price_id": "pri_01support", "quantity": 1 }])
-        );
-        let support = offer(pricing::OFFER_SUPPORT_ONLY, None);
-        let items = checkout_items(Some("pro_01khaynjo"), &support, 300_000, None, None).unwrap();
-        assert_eq!(items[0]["price"]["unit_price"]["amount"], "300000");
+        // Support-only is no longer a self-serve offer; checkout must not
+        // invent a catalog amount for it here either — callers refuse first.
+        assert!(!pricing::is_self_serve_offer(pricing::OFFER_SUPPORT_ONLY));
     }
 
     #[test]

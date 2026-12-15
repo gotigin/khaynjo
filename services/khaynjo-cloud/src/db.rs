@@ -1708,7 +1708,7 @@ mod pg_tests {
             &CheckoutConfig {
                 quota_gb: live.then_some(10),
                 speed_mbps: live.then_some(2.5),
-                price_inr_paise: if live { 900_000 } else { 300_000 },
+                price_inr_paise: if live { 1_000_005 } else { 300_000 },
                 support_credit_paise: 0,
             },
             books_id,
@@ -2150,7 +2150,7 @@ mod pg_tests {
             let pool = pool.clone();
             async move {
                 let id = Uuid::new_v4();
-                let got = reserve_checkout(&pool, id, owner, "live_cloud", "mock", Some(10), Some(2.5), 900_000, Some(shop))
+                let got = reserve_checkout(&pool, id, owner, "live_cloud", "mock", Some(10), Some(2.5), 1_000_005, Some(shop))
                     .await
                     .unwrap();
                 (id, got)
@@ -2160,7 +2160,7 @@ mod pg_tests {
         let shop_a = book(&pool, owner).await;
         let shop_b = book(&pool, owner).await;
         let (first_a, got_a) = reserve(owner, shop_a).await;
-        assert!(got_a.1 > 0 && got_a.0 == 900_000 - got_a.1, "the first checkout carries the credit: {got_a:?}");
+        assert!(got_a.1 > 0 && got_a.0 == 1_000_005 - got_a.1, "the first checkout carries the credit: {got_a:?}");
         let source: Option<String> =
             sqlx::query_scalar("SELECT support_credit_source FROM billing_checkouts WHERE checkout_id = $1")
                 .bind(first_a)
@@ -2169,7 +2169,7 @@ mod pg_tests {
                 .unwrap();
         assert_eq!(source, Some(format!("account:{owner}")));
         let (_, got_b) = reserve(owner, shop_b).await;
-        assert_eq!(got_b, (900_000, 0), "a second pending checkout took the same credit again");
+        assert_eq!(got_b, (1_000_005, 0), "a second pending checkout took the same credit again");
 
         // Asking again for the same shop is a retry: the older attempt is
         // closed and the new one carries the credit.
@@ -2202,7 +2202,7 @@ mod pg_tests {
             .await
             .unwrap();
         let (_, got) = reserve(third, new_shop).await;
-        assert_eq!(got, (900_000, 0));
+        assert_eq!(got, (1_000_005, 0));
     }
 
     /// An account as the service makes it: its template row comes with it.
@@ -2255,10 +2255,10 @@ mod pg_tests {
     /// through the service's own functions; Paddle is never asked.
     async fn paddle_checkout(pool: &PgPool, account_id: Uuid, books_id: Uuid, txn: &str) -> Uuid {
         let id = Uuid::new_v4();
-        let got = reserve_checkout(pool, id, account_id, "live_cloud", "paddle", Some(10), Some(2.5), 900_000, Some(books_id))
+        let got = reserve_checkout(pool, id, account_id, "live_cloud", "paddle", Some(10), Some(2.5), 1_000_005, Some(books_id))
             .await
             .unwrap();
-        assert_eq!(got, (900_000, 0), "a checkout with no support year to credit");
+        assert_eq!(got, (1_000_005, 0), "a checkout with no support year to credit");
         finish_checkout_start(pool, id, txn, "https://sandbox-checkout.example/none").await.unwrap();
         id
     }
@@ -2332,7 +2332,7 @@ mod pg_tests {
                 .fetch_one(&pool)
                 .await
                 .unwrap();
-        assert_eq!(price, Some(900_000), "the price is the checkout's");
+        assert_eq!(price, Some(1_000_005), "the price is the checkout's");
         assert!(shop_entitlement_for(&pool, other).await.unwrap().is_none(), "custom_data chose the shop");
         assert_eq!(checkout_by_id(&pool, made).await.unwrap().unwrap().status, "completed");
 

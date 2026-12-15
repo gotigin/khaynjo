@@ -20,8 +20,10 @@ billing must never hostage the till —
 [`CLOUD_AND_SYNC_DISCUSSION.md`](CLOUD_AND_SYNC_DISCUSSION.md).
 
 **Supersedes** the fixed Steady / Swift / Priority list (₹6k / ₹14k / ₹28k
-with locked GB+Mbps ladders). Self-serve cloud is now **floor + quota slider
-+ speed slider + obligatory dedicated support**.
+with locked GB+Mbps ladders) and the later **floor + support-only SKU**
+shape. Self-serve cloud is now **quota slider + speed slider** only, with
+**₹10,000**/yr ex-tax minimum at 10 GB + 2.5 Mbps. How Gotigin pays
+**remote agents** (internal commission, never a shop line) is §2.4.
 
 ---
 
@@ -30,9 +32,11 @@ with locked GB+Mbps ladders). Self-serve cloud is now **floor + quota slider
 | # | Offer | What they get |
 | --- | --- | --- |
 | 1 | **Free forever** | Full local product + LAN Server/Client. No cloud fee. |
-| 2 | **Live cloud (configure)** | Free forever **+** live sync. Customer picks **quota (GB)** and **speed (Mbps)** independently at purchase. **Dedicated online support is included** (obligatory). |
-| 3 | **Dedicated support only** | Online support **without** live sync. For Free forever shops that want a human. |
-| 4 | **Custom** | Free forever **+** cloud/support terms agreed with that client (sales quote). |
+| 2 | **Live cloud (configure)** | Free forever **+** live sync. Customer picks **quota (GB)** and **speed (Mbps)** independently at purchase. Min **₹10,000**/yr ex-tax. |
+| 3 | **Custom** | Free forever **+** cloud/support terms agreed with that client (sales quote). |
+
+~~Dedicated support only (₹3,000/yr, no live sync)~~ — **removed** from
+self-serve (2026-12-15).
 
 ### What live cloud configures (separately)
 
@@ -63,69 +67,72 @@ All amounts below are **raw** list (what Kumkaj charges). GST/VAT/etc. are
 added by the **billing gateway** (Paddle) for the buyer’s country — never
 hard-coded into the product. See [TESTING.md](TESTING.md).
 
-### 2.1 Live cloud formula
+### 2.1 Live cloud formula (2026-12-15)
+
+Anchor: at **10 GB + 2.5 Mbps**, keep the previous **speed∶data** money
+ratio **₹1,500∶₹3,000 = 1∶2**, and set that package to **₹10,000**/yr
+ex-tax. Floor and support lines are **folded into** these rates (not sold
+alone).
 
 | Component | Customer list | Rule |
 | --- | --- | --- |
-| **Floor** (live cloud seat) | **₹1,500**/yr | Required for any live cloud. Not sold alone. |
-| **Quota** | **₹300 / GB-yr** | Minimum **10 GB** → **₹3,000** at the floor. Slider may go above 10 GB; price = `GB × 300` with `GB ≥ 10`. |
-| **Speed** | **₹600 / Mbps-yr** | Minimum **2.5 Mbps** → **₹1,500** at the floor. Slider may go above 2.5; price = `Mbps × 600` with `Mbps ≥ 2.5`. |
-| **Dedicated support** | **₹3,000**/yr | **Obligatory** on every live cloud subscription (bundled; not optional at cloud checkout). |
+| **Quota** | **₹666.67 / GB-yr** | Minimum **10 GB** → **₹6,666.70** at the floor. `GB ≥ 10`, step 1 GB. |
+| **Speed** | **₹1,333.34 / Mbps-yr** | Minimum **2.5 Mbps** → **₹3,333.35** at the floor. Step **0.5 Mbps**. |
+
+Same ratio another way: **1 GB** and **0.5 Mbps** each cost one **unit**
+(₹666.67). So 2.5 Mbps = 5 units, 10 GB = 10 units → 15 units → **₹10,000.05**
+(paise rounding; treat as **₹10,000**).
 
 **Yearly raw total (ex-tax):**
 
 ```text
-total = 1500 + (GB × 300) + (Mbps × 600) + 3000
-      = 4500 + 300·GB + 600·Mbps
+total ≈ (GB + Mbps / 0.5) × ₹666.67
+      = GB × 666.67 + Mbps × 1,333.34
 ```
 
 with **GB ≥ 10**, **Mbps ≥ 2.5**.
 
-**Minimum live cloud cart:** 10 GB + 2.5 Mbps →
+**Minimum live cloud cart:** 10 GB + 2.5 Mbps → **₹10,000**/yr ex-tax.
 
-`₹1,500 + ₹3,000 + ₹1,500 + ₹3,000 =` **₹9,000**/yr ex-tax.
+### 2.2 Worked examples (ex-tax, rounded to nearest rupee)
 
-### 2.2 Support only
+| Configuration | Quota | Speed | **Customer total** |
+| --- | --- | --- | --- |
+| 10 GB · 2.5 Mbps | 6,667 | 3,333 | **₹10,000** |
+| 20 GB · 2.5 Mbps | 13,333 | 3,333 | **₹16,667** |
+| 20 GB · 5 Mbps | 13,333 | 6,667 | **₹20,000** |
+| 25 GB · 5 Mbps | 16,667 | 6,667 | **₹23,333** |
+| 40 GB · 5 Mbps | 26,667 | 6,667 | **₹33,333** |
+| 50 GB · 5 Mbps | 33,333 | 6,667 | **₹40,000** |
+| 40 GB · 10 Mbps | 26,667 | 13,333 | **₹40,000** |
 
-| Offer | Customer list |
-| --- | --- |
-| Dedicated online support (no live sync) | **₹3,000**/yr |
+**India GST 18% example (not a second price list):** min live ₹10,000 raw →
+₹11,800 if GST applies.
 
-### 2.3 Support-only → live cloud (credit)
-
-If the shop already paid for support-only and then buys live cloud (which
-includes support), credit the **unused** portion of the support year so they
-are not charged twice:
-
-```text
-credit = 3000 × (days_left / 365)
-```
-
-Clamp **0 ≤ credit ≤ 3,000**. Apply as a checkout discount/credit against the
-live cloud total. Prefer **days left until support term end** as the source of
-truth. After upgrade, run **one** support entitlement inside cloud — do not
-keep a second support-only sub.
-
-Equivalent form: `3000 − (3000 / 365) × days_consumed` when `days_consumed`
-is measured on the same term.
-
-### 2.4 Custom
+### 2.3 Custom
 
 Sales-led yearly amount, quota, speed, and support terms. May sit below the
 self-serve minimum or above any slider point. Still tax-exclusive raw + tax at
 the gateway. Never a self-serve fixed SKU.
 
-### 2.5 Worked customer examples (ex-tax)
+### 2.4 Remote-agent pay (Gotigin → agent only — **not** customer-facing)
 
-| Configuration | Floor | Quota | Speed | Support | **Customer total** |
-| --- | --- | --- | --- | --- | --- |
-| Min live | 1,500 | 10 GB → 3,000 | 2.5 → 1,500 | 3,000 | **₹9,000** |
-| Speed-heavy | 1,500 | 10 GB → 3,000 | 12.5 → 7,500 | 3,000 | **₹15,000** |
-| Quota-heavy | 1,500 | 50 GB → 15,000 | 2.5 → 1,500 | 3,000 | **₹21,000** |
-| High both | 1,500 | 50 GB → 15,000 | 12.5 → 7,500 | 3,000 | **₹27,000** |
+Decided **2026-12-15**. This is **how Gotigin compensates remote agents**.
+Shops never see designations, never buy “support commission,” and never get
+a separate line for it. A remote agent may cover **sales**, **support**, or
+**both**; Gotigin pays them a % of that order’s **selling price**:
 
-**India GST 18% example (not a second price list):** min live ₹9,000 raw →
-₹10,620 if GST applies.
+| Responsibilities | Designation (internal) | Commission of selling price |
+| --- | --- | --- |
+| Sales + support | **Regional Onsite Support Executive** | **20%** (10% + 10%) |
+| Sales only | **Regional Sales Executive** | **10%** |
+| Support only | **Regional Support Executive** | **10%** |
+
+Pay = that % of the order’s selling price (ex-tax list). Comes out of
+Gotigin’s margin after the shop has already paid list (+ tax at the
+gateway). Keep **percent only** in plans — do not hard-code rupee
+examples that drift when list prices move. Do not put this table on
+shop, account, or marketing copy.
 
 ---
 
@@ -134,7 +141,7 @@ the gateway. Never a self-serve fixed SKU.
 Planning figures for **ap-south-1**-class infra (AWS egress ~$0.1093/GB,
 managed storage ~$0.127/GB-mo, ~₹83/$). **Revisit from real bills after
 metering ships.** Support COGS is **human time**, not egress — track
-separately; list ₹3,000 is the commercial cover, not an infra line.
+separately; agent support is §2.4 commission, not an infra line.
 
 ### 3.1 Cost pieces (Gotigin)
 
@@ -143,39 +150,36 @@ separately; list ₹3,000 is the commercial cover, not an infra line.
 | **Platform / floor** | Attributed API + Postgres + ops share per live shop | **~₹2,900**/yr |
 | **Quota (variable)** | Egress (if burned) + storage year-round + DB I/O/backup adder | **~₹220 / GB-yr** → **~₹2,200 / 10 GB** |
 | **Speed (capacity)** | Fairness / peak headroom — **not** a clean AWS “per Mbps” invoice; same yearly GB ≈ same egress ₹ | **~₹500 / Mbps-yr** → **~₹1,250 / 2.5 Mbps** |
-| **Support** | Dedicated online support labour | **Human** (not in infra table); covered by **₹3,000** list |
+| **Support / sales labour** | Remote-agent commission (§2.4) | **Human** — % of selling price; not a shop SKU |
 
 Notes:
 
-- Floor list **₹1,500** is **below** platform COGS ~₹2,900 on purpose — margin is taken on the **bundle** (quota + speed + support), not on the seat alone. **Do not sell floor alone.**
+- Platform COGS ~₹2,900 sits inside the **₹10,000** min bundle (quota + speed unit rates). There is no separate floor or support line for the shop.
 - Higher Mbps with the **same** GB does **not** multiply egress; it empties quota faster. Quota is the main volume cost driver.
 
 ### 3.2 Side-by-side: customer pays vs we spend (infra only)
 
-Infra COGS below = platform + quota variable + speed capacity tax. **Support
-labour is extra** on both sides of the business (customer pays ₹3,000; we
-spend agent time).
+Infra COGS below = platform + quota variable + speed capacity tax. Remote-agent
+pay (§2.4) is extra for Gotigin, never a customer line.
 
-| Configuration | **Customer list** | **Gotigin infra COGS** | **Infra margin** (before support labour) |
+| Configuration | **Customer list** | **Gotigin infra COGS** | After infra, before agent commission |
 | --- | --- | --- | --- |
-| Min: 10 GB + 2.5 Mbps | **₹9,000** (incl. ₹3k support) | ~₹2,900 + ₹2,200 + ₹1,250 = **~₹6,350** | **~₹2,650** toward support labour + profit |
-| 10 GB + 12.5 Mbps | **₹15,000** | ~₹2,900 + ₹2,200 + ₹6,250 = **~₹11,350** | **~₹3,650** |
-| 50 GB + 2.5 Mbps | **₹21,000** | ~₹2,900 + ₹11,000 + ₹1,250 = **~₹15,150** | **~₹5,850** |
-| 50 GB + 12.5 Mbps | **₹27,000** | ~₹2,900 + ₹11,000 + ₹6,250 = **~₹20,150** | **~₹6,850** |
+| Min: 10 GB + 2.5 Mbps | **₹10,000** | ~₹2,900 + ₹2,200 + ₹1,250 = **~₹6,350** | **~₹3,650** |
+| 20 GB + 5 Mbps | **₹20,000** | scale with GB + Mbps capacity | — |
+| 50 GB + 5 Mbps | **₹40,000** | scale with GB + Mbps capacity | — |
 
-Rough stand at **minimum**: customer **₹9,000** vs infra **~₹6,350** → about
-**₹2,650/yr** left before counting how much of the included support is
-actually used. If support delivery is light, that residual is profit; if
-support is heavy, it can consume most of that gap.
+Rough stand at **minimum**: customer **₹10,000** vs infra **~₹6,350** → about
+**₹3,650/yr** before remote-agent commission (§2.4: **10%** / **10%** /
+**20%** of selling price). Revisit §3 from real AWS bills after metering.
 
 ### 3.3 Unit rates (quick reference)
 
 | | Customer list | Gotigin planning COGS |
 | --- | --- | --- |
-| Floor / seat | ₹1,500/yr | ~₹2,900/yr |
-| Per GB-yr | ₹300 | ~₹220 |
-| Per Mbps-yr | ₹600 | ~₹500 |
-| Support | ₹3,000/yr | human |
+| Per GB-yr | ₹666.67 | ~₹220 (egress + storage + I/O adder) |
+| Per Mbps-yr | ₹1,333.34 | ~₹500 (capacity / peak headroom share) |
+| Min package | ₹10,000 | ~₹6,350 |
+| Remote-agent pay (§2.4) | — (not a customer charge) | Gotigin pays agent 10% / 10% / 20% of list |
 
 ---
 
@@ -195,7 +199,7 @@ Clock starts from **subscription end** (renewal moves the end date).
 
 | Phase | Timing | Behaviour |
 | --- | --- | --- |
-| Paid year | **12 months** | Live cloud within configured quota + bandwidth; support included |
+| Paid year | **12 months** | Live cloud within configured quota + bandwidth |
 | Grace | **1 month after** subscription ends | Internally still treat as covered cloud (**13 months** total run for a 12‑month sale) |
 | Retrieve window | Through **2 months after** subscription ends | Local app unchanged; cloud may **reject new uploads**; existing cloud data remains **retrievable** |
 | Delete eligible | **2 months after** subscription ends | Cloud data may be deleted |

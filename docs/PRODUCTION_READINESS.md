@@ -128,7 +128,7 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 
 | # | Item | Who | Source / note |
 |---|---|---|---|
-| C1 | **Live billing flip**: only after local/LAN is green and the owner approves `BILLING_MODE=live`; live Paddle catalog (floor + quota/speed + obligatory support, min ₹9,000/yr ex-tax), live API key, client token, notification URL to `/v1/billing/webhooks/paddle`, live `paddle_price_id`s, SSM secrets, `BILLING_ALLOW_MOCK=0`, SES production sending for `noreply@khaynjo.com` | Owner | ◇ `CLOUD_NEXT_OWNER.md` |
+| C1 | **Live billing flip**: only after local/LAN is green and the owner approves `BILLING_MODE=live`; live Paddle catalog (quota/speed, min ₹10,000/yr ex-tax; speed∶data 1∶2 at that floor), live API key, client token, notification URL to `/v1/billing/webhooks/paddle`, live `paddle_price_id`s, SSM secrets, `BILLING_ALLOW_MOCK=0`, SES production sending for `noreply@khaynjo.com` | Owner | ◇ `CLOUD_NEXT_OWNER.md` |
 | C2 | One real card end to end on `khaynjo.com` / `api.khaynjo.com` after the flip | Owner | ◇ |
 | C3 | Compare the paid amount and currency with the checkout's price (not compared on purpose until the owner decides) | Decide | Tracker item 21, decision 13 |
 | C4 | Cloud items 23 and 24 (retrieve-only month; credit hold) | Decide | Tracker decision 13 |
@@ -175,7 +175,7 @@ Five sites, each its own Makepad crate and its own Firebase project.
 
 | # | Item | Who | Source / note |
 |---|---|---|---|
-| L1 | Native-speaker read of the 20 new Khaynjo cloud texts. Weakest first: brx, bo, dv, doi, awa, bho, as, kha, gn, ks, mni, lus, qu, trp, sat, tcy, and the Burmese "cloud" word in `my`. `DELETE CLOUD` stays literal | Owner | ✔ tracker decision 17 |
+| L1 | Native-speaker read of Khaynjo cloud texts — including the **2026-12-15** ₹10k / no-support_only / no customer-facing agent-commission revise (14 keys currently correct English in packs until retranslated). Weakest first: brx, bo, dv, doi, awa, bho, as, kha, gn, ks, mni, lus, qu, trp, sat, tcy, and the Burmese "cloud" word in `my`. `DELETE CLOUD` stays literal | Owner | ✔ tracker decision 17; ◇ 2026-12-15 commercial EN pending native packs |
 | L2 | Site stand-ins (W2) and the Steady / Swift / Priority words in five translated site texts | Words | **Done 2026-12-14** with W2 — no Steady/Swift/Priority left in site packs for those five keys |
 | L3 | Texts that are still unread by a native reader in the app packs | Owner | ◇ `DEV.md` § Languages |
 | L4 | Every new text for the rest of this plan (SMS outbox screen, per-shop cloud state, site messages) goes in all 110 packs, in all four apps | Words | Rule |

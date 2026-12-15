@@ -233,7 +233,7 @@ struct SandboxCompleteBody<'a> {
     checkout_id: &'a str,
 }
 
-/// Start checkout for a self-serve offer (`live_cloud` / `support_only`).
+/// Start checkout for a self-serve offer (`live_cloud` only).
 pub fn start_checkout(
     id_token: &str,
     plan_id: &str,

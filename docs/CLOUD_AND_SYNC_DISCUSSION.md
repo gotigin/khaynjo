@@ -121,9 +121,9 @@ that (quotas, usage lines, fair scheduling) so one heavy user does not
 trample others — without inventing multi-shop product chrome.
 
 Commercial frame (vision §21 + [`CLOUD_PLANS.md`](CLOUD_PLANS.md)): free
-local forever; yearly **live cloud** configured by floor + independent
-**quota** and **speed** sliders + obligatory dedicated support (min
-₹9,000/yr ex-tax); support-only without sync; Custom quote. Tax at the
+local forever; yearly **live cloud** configured by independent **quota**
+and **speed** sliders (min **₹10,000**/yr ex-tax at 10 GB + 2.5 Mbps;
+speed∶data 1∶2); Custom quote. Self-serve support-only removed. Tax at the
 billing gateway by country (**Paddle**; Stripe Tax not used for India
 business location). Other paid sync add-ons require live cloud or Custom.
 Do not lock geography.
@@ -194,18 +194,16 @@ loyalty. Auth can stay on Firebase either way.
 
 Canonical commercial grid: [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 
-Summary: **Free forever** + **live cloud (configure)** + **support-only**
-+ **Custom**. Live cloud is **floor ₹1,500** + **quota slider** (min 10 GB
-@ ₹300/GB) + **speed slider** (min 2.5 Mbps @ ₹600/Mbps) + **obligatory
-dedicated support ₹3,000**. Minimum live cart **₹9,000**/yr ex-tax. Quota
-and speed are independent so buyers are not forced to buy both up together.
-Support-only → cloud credits unused support:
-`3000 × (days_left / 365)`. Doc also tables **customer list vs Gotigin
-planning COGS**. Tax at the **billing gateway** (Paddle). After subscription
-ends: 1 month grace, retrieve until +2 months, then delete eligible.
+Summary: **Free forever** + **live cloud (configure)** + **Custom**. Live
+cloud is **quota** (₹666.67/GB-yr, min 10 GB) + **speed** (₹1,333.34/Mbps-yr,
+min 2.5 Mbps); floor and support folded into those rates. Minimum live cart
+**₹10,000**/yr ex-tax. Remote-agent commission is internal (§2.4). Doc also
+tables **customer list vs Gotigin planning COGS**. Tax at the **billing
+gateway** (Paddle). After subscription ends: 1 month grace, retrieve until
++2 months, then delete eligible.
 
-Supersedes fixed Steady / Swift / Priority ₹6k / ₹14k / ₹28k SKUs — replace
-DB/API/shop catalog when billing configure UI ships.
+Supersedes fixed Steady / Swift / Priority and the later floor +
+support-only SKU shape.
 
 Purchase / subscribe mutations come after billing is wired.
 

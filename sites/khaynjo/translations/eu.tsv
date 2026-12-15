@@ -127,7 +127,7 @@ no_account_with_us	Gurekin konturik ez
 day_to_day_service_needs	Eguneroko zerbitzuak ez du izen-ematerik ez internetik behar.
 kumkaj_cloud_optional	Kumkaj Cloud · aukerakoa
 yearly_cloud_if_you_want	Urteko hodeia, nahi baduzu
-steady_6_000_swift_12	Hodei zuzena ₹9.000/urte zergarik gabe — ezarri kuota (GB) eta abiadura (Mbps); laguntza eskainia barne. Laguntza soilik ₹3.000/urte (zuzeneko sinkronizaziorik gabe). Pertsonalizatua aurrekontua da. Tokiko Khaynjo beti doakoa.
+steady_6_000_swift_12	Live cloud from ₹10,000/yr ex-tax — configure quota (GB) and speed (Mbps). Custom is a quote. Local Khaynjo stays free forever either way.
 shop_plans_at_shop_sign	Planak: /shop · saioa hasi: /account
 open_cloud_shop	Ireki hodeiko denda
 questions	GALDERAK
@@ -143,7 +143,7 @@ yes_on_thermal_printers_you	Bai — Ezarpenak → Inprimagailuak atalean konfigu
 can_my_staff_use_their	Langileek beren hizkuntza erabil dezakete?
 yes_the_screens_come_in	Bai. Pantailak 115 hizkuntzatan daude, arabiera eta urdua eskuinetik ezkerrera, eta plateren izenek beste idazkera bateko ezizenak izan ditzakete.
 what_does_it_cost	Zenbat balio du?
-nothing_on_your_own_devices	Ezer ez zure gailuetan — ezaugarri guztiak, betiko. Aukerako Kumkaj Cloud: hodei zuzena (kuota + abiadura, laguntza barne) ₹9.000/urte zergarik gabe, edo laguntza soilik / pertsonalizatua; ireki /shop.
+nothing_on_your_own_devices	Nothing on your own devices — every feature, forever. Optional Kumkaj Cloud: live cloud (quota + speed) from ₹10,000/yr ex-tax, or Custom; open /shop to buy.
 ready_for_lunch	BAZKARIRAKO PREST?
 run_your_next_service_on	Egin zure hurrengo zerbitzua Khaynjorekin.
 free_on_google_play_want	Doan Google Play-n. Lehenik erakustaldi bat nahi duzu? Idatzi iezaguzu WhatsApp bidez.
@@ -199,26 +199,26 @@ acct_link_phone	Lotu telefonoa
 acct_send_sms_link	Bidali lotzeko SMSa
 acct_confirm_link_phone	Berretsi eta lotu telefonoa
 shop_page_title	Denda — Khaynjo
-shop_lede	Hodeiko urteko planak — zergak ordaintzean gehitzen dira. Khaynjo aplikazio osoa zure gailuetan doan geratzen da betiko, iragarkirik gabe.
+shop_lede	Live cloud — configure quota + speed (from ₹10,000/yr ex-tax). Tax at checkout. Local Khaynjo stays free forever.
 shop_cart	Saskia
-shop_cart_empty_hint	Zure saskia hutsik dago. Konfiguratu hodei zuzena (laguntza barne) edo aukeratu laguntza eskainia soilik.
+shop_cart_empty_hint	Your cart is empty. Configure live cloud (quota + speed).
 shop_checkout	Ordaindu
 shop_clear	Hustu
 shop_checkout_hint	Ordaintzean, lehenik Kontua atalean hasten duzu saioa, eta gero ordainketa hasten da.
-acct_billing_hint	Bi erosketa bereizi: hodei zuzena (kuota + abiadura /shop-en — laguntza dagoeneko prezioan) edo laguntza soilik (bereizita, zuzeneko sinkronizaziorik gabe). Pertsonalizatua aurrekontua da. Tokiko erabilera beti doakoa.
+acct_billing_hint	Live cloud on /shop (quota + speed). Custom is a quote. Local use stays free forever.
 shop_cloud_plans	Hodeiko planak
 shop_quota_label	Kuota (GB)
 shop_speed_label	Abiadura (Mbps)
 shop_books_id	Liburuen id
-shop_configure_hint	Solairua 1.500 ₹ + 300 ₹/GB + 600 ₹/Mbps + laguntza 3.000 ₹ barne (zergetatik kanpo). Zerga ordainketan.
+shop_configure_hint	₹666.67/GB + ₹1,333.34/Mbps (ex-tax); min ₹10,000/yr at 10 GB · 2.5 Mbps. Tax at checkout.
 shop_live_line	Zuzeneko hodeia · {gb} GB · {mbps} Mbps
-acct_configure_hint	Zuzeneko hodeiak laguntza dedikatua dauka. Konfiguratu /shop-n (9.000 ₹/urteko zergak kanpo). Laguntza dedikatua soilik zuzeneko sinkronizaziorik gabe dago.
-acct_live_min	{price}-tik · laguntza dedikatua barne · konfiguratu dendan
-acct_support_only_detail	{price} · autonomoa — zuzeneko sinkronizaziorik ez (ez da zuzeneko hodeiko plana)
+acct_configure_hint	Configure live cloud on /shop (from ₹10,000/yr ex-tax).
+acct_live_min	from {price} · configure on Shop
+acct_support_only_detail	{price} · legacy standalone — no longer sold on self-serve
 acct_buy_support_only	Erosi laguntza soilik
-acct_remaining_after_support	Zuzeneko hodeian ordaintzeko falta dena: {amount} (erabiltzen ez den laguntza dedikatua dagoeneko ordainduta dago).
+acct_remaining_after_support	Remaining to pay for live cloud: {amount}.
 acct_open_shop	Ireki denda konfiguratzeko
-shop_support_tied	Zuzeneko hodeiak laguntza dedikatua dauka dagoeneko, ez da lerro bereizi gisa gehitu.
+shop_support_tied	Support-only is no longer sold on self-serve — choose live cloud or a Custom quote.
 acct_federated	Saio-hasiera federatua
 acct_err_invalid_email	Idatzi baliozko helbide elektroniko bat.
 acct_err_weak_password	Erabili gutxienez 6 karaktereko pasahitz bat.
@@ -288,11 +288,11 @@ shop_cart_cleared	Saskia hustu da.
 plan_free_title	Doan betiko
 plan_free_blurb	Tokiko produktu osoa zure gailuetan. Hodei-kuotarik ez.
 plan_live_cloud_title	Zuzeneko hodeia
-plan_live_cloud_blurb	Konfiguratu kuota eta sinkronizazio abiadura. Laguntza dedikatua barne.
+plan_live_cloud_blurb	Configure quota and sync speed for one shop.
 plan_support_only_title	Laguntza dedikatua soilik
-plan_support_only_blurb	Lineako laguntza zuzeneko sinkronizaziorik gabe, ez zuzeneko hodeirako gehigarri bat. Erabili gabeko eguneko saldoa geroago hodeia gehitzen baduzu.
+plan_support_only_blurb	No longer sold on self-serve — choose live cloud or ask for a Custom quote.
 plan_custom_title	Pertsonalizatua
-plan_custom_blurb	Adostutako kuota, abiadura eta laguntza. Aurrekontua self-serve gutxienekoaren azpitik edo gainetik egon daiteke.
+plan_custom_blurb	Agreed quota and speed. Quote may be below the self-serve minimum or above.
 lang_search_placeholder	Bilatu {n} hizkuntzen artean…
 lang_search_label	Bilatu hizkuntzak
 lang_no_match	Ez dago bat datorrenik

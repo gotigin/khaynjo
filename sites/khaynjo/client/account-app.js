@@ -969,7 +969,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
       showOk(
         T(
           "acct_remaining_after_support",
-          "Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in)."
+          "Remaining to pay for live cloud: {amount}."
         ).replace("{amount}", formatInrPaise(Number(body.price_inr_paise)))
       );
     }
@@ -1065,18 +1065,10 @@ async function paintBillingPlans(user, idToken, currentPlanId) {
       els.billingStatus.textContent = "";
       els.billingStatus.hidden = true;
     }
-    // Standalone support: at most one, and only when no live cloud / custom.
-    // If support_only is already active, do not offer a second buy.
-    const canBuyStandaloneSupport =
-      currentPlanId !== "live_cloud" &&
-      currentPlanId !== "custom" &&
-      currentPlanId !== "support_only";
-    const sellable = (plans || []).filter((p) => {
-      if (!p.checkout_ready) return false;
-      if (p.plan_id === "live_cloud") return true;
-      if (p.plan_id === "support_only") return canBuyStandaloneSupport;
-      return false;
-    });
+    // Self-serve is live_cloud only (support_only removed 2026-12-15).
+    const sellable = (plans || []).filter(
+      (p) => p.checkout_ready && p.plan_id === "live_cloud"
+    );
     els.planList.innerHTML = "";
     if (!sellable.length) {
       planListHint(
@@ -1106,30 +1098,17 @@ async function paintBillingPlans(user, idToken, currentPlanId) {
         title = T("plan_live_cloud_title", "Live cloud");
         detail = T(
           "acct_live_min",
-          "from {price} · dedicated support included · configure on Shop"
-        ).replace("{price}", formatInrPaise(plan.price_inr_paise));
-      } else if (plan.plan_id === "support_only") {
-        title = T("plan_support_only_title", "Dedicated support only");
-        detail = T(
-          "acct_support_only_detail",
-          "{price} · standalone — no live sync (not the live cloud plan)"
+          "from {price} · configure on Shop"
         ).replace("{price}", formatInrPaise(plan.price_inr_paise));
       }
       meta.innerHTML = `<strong>${title}</strong><span>${detail}</span>`;
       const btn = document.createElement("button");
       btn.type = "button";
-      if (plan.plan_id === "live_cloud") {
-        btn.className = "btn btn-primary";
-        btn.textContent = T("acct_open_shop", "Open shop to configure");
-        btn.addEventListener("click", () => {
-          window.location.href = "/shop";
-        });
-      } else {
-        // Ghost so it does not read as the main cloud checkout next to Live cloud.
-        btn.className = "btn btn-ghost";
-        btn.textContent = T("acct_buy_support_only", "Buy support only");
-        btn.addEventListener("click", () => void startCheckout(user, plan.plan_id, provider));
-      }
+      btn.className = "btn btn-primary";
+      btn.textContent = T("acct_open_shop", "Open shop to configure");
+      btn.addEventListener("click", () => {
+        window.location.href = "/shop";
+      });
       row.appendChild(meta);
       row.appendChild(btn);
       els.planList.appendChild(row);

@@ -1026,7 +1026,8 @@ live cloud — see [`CLOUD_PLANS.md`](CLOUD_PLANS.md). Customer-facing knobs
 
 -   **Storage quota** (from 10 GB up, or Custom);
 -   **Live sync speed / bandwidth** (from 2.5 Mbps up, or Custom);
--   **Dedicated support** (obligatory on live cloud; also sold alone).
+-   **Remote-agent sales/support** (Gotigin → agent commission on selling
+    price; not a shop SKU — see `CLOUD_PLANS.md` §2.4).
 
 Cloud means **live** replication of the shop’s logical database (local
 SQLite remains source of day-to-day truth; cloud is the hosted replica).

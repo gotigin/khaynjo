@@ -308,57 +308,18 @@ async fn require_owned_book(
 /// What is ordered and its list price, before any support credit (that is
 /// decided when the checkout row is written, `db::reserve_checkout`).
 async fn resolve_checkout_price(
-    pool: &PgPool,
-    account_id: Uuid,
-    books_id: Option<Uuid>,
+    _pool: &PgPool,
+    _account_id: Uuid,
+    _books_id: Option<Uuid>,
     req: &CheckoutRequest,
 ) -> Result<(Option<i32>, Option<f64>, i64), BillingError> {
     match req.plan_id.as_str() {
-        pricing::OFFER_SUPPORT_ONLY => {
-            // Standalone support is per shop when books_id is set. Another
-            // shop's live cloud does not block this shop, and this shop's
-            // live cloud already includes support.
-            if let Some(bid) = books_id {
-                if let Some(ent) = db::shop_entitlement_for(pool, bid).await? {
-                    if ent.account_id == account_id
-                        && ent.status == "active"
-                        && ent_still_covering(ent.ends_at, ent.includes_live_cloud)
-                    {
-                        if ent.plan_id == pricing::OFFER_SUPPORT_ONLY {
-                            return Err(BillingError::refused(
-                                code::SUPPORT_ALREADY_ACTIVE,
-                                "dedicated support is already active for this shop",
-                            ));
-                        }
-                        if ent.includes_live_cloud {
-                            return Err(BillingError::refused(
-                                code::SUPPORT_INCLUDED,
-                                "dedicated support is already included in this shop's live cloud",
-                            ));
-                        }
-                    }
-                }
-            } else if let Some(sub) = db::subscription_for(pool, account_id).await? {
-                // Unscoped support stays an account template. It does not
-                // rewrite a sibling shop row (no books_id → no shop write).
-                match account_support_blocked(Utc::now(), &sub) {
-                    Some(AccountSupportBlocked::AlreadyActive) => {
-                        return Err(BillingError::refused(
-                            code::SUPPORT_ALREADY_ACTIVE,
-                            "dedicated support is already active — only one standalone support at a time",
-                        ))
-                    }
-                    Some(AccountSupportBlocked::Included) => {
-                        return Err(BillingError::refused(
-                            code::SUPPORT_INCLUDED,
-                            "dedicated support is already included in your live cloud plan",
-                        ))
-                    }
-                    None => {}
-                }
-            }
-            Ok((None, None, pricing::support_only_paise()))
-        }
+        // Standalone support was removed from self-serve (2026-12-15).
+        // Existing `support_only` entitlements may still exist in the DB.
+        pricing::OFFER_SUPPORT_ONLY => Err(BillingError::refused(
+            code::UNKNOWN_OFFER,
+            MSG_UNKNOWN_OFFER,
+        )),
         pricing::OFFER_LIVE_CLOUD => {
             let live = pricing::normalize_live_config(
                 req.quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),

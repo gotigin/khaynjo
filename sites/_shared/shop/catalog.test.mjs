@@ -70,15 +70,19 @@ assert.ok(
   CLOUD_CATALOG.find((p) => p.id === "live_cloud").multiShop,
   "live_cloud allows several shops per account"
 );
-assert.ok(CLOUD_CATALOG.find((p) => p.id === "support_only").sellable);
+assert.ok(
+  !CLOUD_CATALOG.find((p) => p.id === "support_only").sellable,
+  "support_only is not sold on self-serve"
+);
 assert.ok(CLOUD_CATALOG.find((p) => p.id === "custom").quoteOnly);
 assert.ok(!CLOUD_CATALOG.find((p) => p.id === "free").sellable);
-assert.equal(minLivePaise(), 900_000);
-assert.equal(liveCloudPaise(10, 2.5), 900_000);
-assert.equal(liveCloudPaise(11, 3.0), 900_000 + 30_000 + 30_000);
+// 15 units × 66_667 = 1_000_005 (₹10,000.05); speed∶data 1∶2 at the floor.
+assert.equal(minLivePaise(), 1_000_005);
+assert.equal(liveCloudPaise(10, 2.5), 1_000_005);
+assert.equal(liveCloudPaise(11, 3.0), 17 * 66_667);
 assert.equal(PRICING.stepQuotaGb, 1);
 assert.equal(PRICING.stepSpeedMbps, 0.5);
-assert.equal(formatInrPaise(900_000), "₹9,000/yr ex-tax");
+assert.equal(formatInrPaise(1_000_005), "₹10,000.05/yr ex-tax");
 assert.equal(formatInrPaise(null), "Quote");
 assert.ok(
   !/\bLAN\b/i.test(CLOUD_CATALOG.find((p) => p.id === "free").blurb),
@@ -103,7 +107,7 @@ let cart = mergeShopCartLine([], {
   booksId: shopA,
   quotaGb: 10,
   speedMbps: 2.5,
-  priceInrPaise: 900_000,
+  priceInrPaise: 1_000_005,
 });
 assert.equal(cart.ok, true);
 cart = mergeShopCartLine(cart.lines, {
@@ -160,7 +164,7 @@ assert.equal(validBooksId(shopA.replace(/-/g, "")), "", "only the hyphenated for
     booksId: shopA,
     quotaGb: 10,
     speedMbps: 2.5,
-    priceInrPaise: 900_000,
+    priceInrPaise: 1_000_005,
   });
   c = mergeShopCartLine(c.lines, {
     offer: "live_cloud",
@@ -185,7 +189,7 @@ assert.equal(validBooksId(shopA.replace(/-/g, "")), "", "only the hyphenated for
     booksId: shopA,
     quotaGb: 10,
     speedMbps: 2.5,
-    priceInrPaise: 900_000,
+    priceInrPaise: 1_000_005,
   });
   assert.deepEqual(live.lines.map((l) => l.offer), ["live_cloud"]);
 }
@@ -204,7 +208,7 @@ assert.equal(validBooksId(shopA.replace(/-/g, "")), "", "only the hyphenated for
     booksId: shopA,
     quotaGb: 10,
     speedMbps: 2.5,
-    priceInrPaise: 900_000,
+    priceInrPaise: 1_000_005,
   });
   assert.deepEqual(withLive.lines.map((l) => l.offer), ["live_cloud"]);
 }
@@ -256,7 +260,7 @@ assert.notEqual(cartStorageKey("khaynjo"), shopBooksStorageKey("khaynjo"));
 
 // --- The stored cart is validated when read (W-5) -------------------------
 const liveA = { offer: "live_cloud", booksId: shopA, quotaGb: 20, speedMbps: 3, priceInrPaise: 1_230_000 };
-const liveB = { offer: "live_cloud", booksId: shopB, quotaGb: 10, speedMbps: 2.5, priceInrPaise: 900_000 };
+const liveB = { offer: "live_cloud", booksId: shopB, quotaGb: 10, speedMbps: 2.5, priceInrPaise: 1_000_005 };
 const supportC = { offer: "support_only", booksId: shopC, priceInrPaise: 300_000 };
 const supportAny = { offer: "support_only", priceInrPaise: 300_000 };
 assert.deepEqual(parseStoredCart(null), []);
@@ -281,7 +285,7 @@ assert.deepEqual(
       { ...liveA, priceInrPaise: -1 },
       { ...liveA, booksId: "x" },
       { ...liveA, booksId: 12 },
-      { offer: "live_cloud", quotaGb: 10, speedMbps: 2.5, priceInrPaise: 900_000 },
+      { offer: "live_cloud", quotaGb: 10, speedMbps: 2.5, priceInrPaise: 1_000_005 },
       { offer: "support_only", booksId: "half-an-id", priceInrPaise: 300_000 },
       { offer: "support_only" },
     ])

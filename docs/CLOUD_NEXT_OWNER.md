@@ -22,7 +22,7 @@
 ## Next — live flip (only after local/LAN green)
 
 1. Owner explicitly approves `BILLING_MODE=live`.
-2. Live catalog: floor + quota/speed configure + obligatory support — min ₹9k/yr ex-tax; see [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
+2. Live catalog: quota/speed configure — min ₹10k/yr ex-tax (speed∶data 1∶2 at that floor); see [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 3. Live API key + client token + live notification URL → `/v1/billing/webhooks/paddle`.
 4. Live `paddle_price_id`s on plans; SSM secrets; keep `BILLING_ALLOW_MOCK=0`.
 5. One real card E2E on `khaynjo.com` / `api.khaynjo.com` (the live API stays running).

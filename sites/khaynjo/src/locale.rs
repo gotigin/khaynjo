@@ -148,7 +148,7 @@ pub const EN: &[(&str, &str)] = &[
     ("day_to_day_service_needs", "Day-to-day service needs no sign-up and no internet."),
     ("kumkaj_cloud_optional", "Kumkaj Cloud · optional"),
     ("yearly_cloud_if_you_want", "Yearly cloud if you want it"),
-    ("steady_6_000_swift_12", "Live cloud from ₹9,000/yr ex-tax — configure quota (GB) and speed (Mbps); dedicated support included. Dedicated support only ₹3,000/yr (no live sync). Custom is a quote. Local Khaynjo stays free forever either way."),
+    ("steady_6_000_swift_12", "Live cloud from ₹10,000/yr ex-tax — configure quota (GB) and speed (Mbps). Custom is a quote. Local Khaynjo stays free forever either way."),
     ("shop_plans_at_shop_sign", "Configure cloud at /shop · sign in at /account"),
     ("open_cloud_shop", "Open cloud shop"),
     ("questions", "QUESTIONS"),
@@ -164,7 +164,7 @@ pub const EN: &[(&str, &str)] = &[
     ("can_my_staff_use_their", "Can my staff use their own language?"),
     ("yes_the_screens_come_in", "Yes. The screens come in 115+ languages, Arabic and Urdu right-to-left, and dish names can carry aliases in another script."),
     ("what_does_it_cost", "What does it cost?"),
-    ("nothing_on_your_own_devices", "Nothing on your own devices — every feature, forever. Optional Kumkaj Cloud: live cloud (quota + speed, dedicated support included) from ₹9,000/yr ex-tax, or dedicated support only / Custom; open /shop to buy."),
+    ("nothing_on_your_own_devices", "Nothing on your own devices — every feature, forever. Optional Kumkaj Cloud: live cloud (quota + speed) from ₹10,000/yr ex-tax, or Custom; open /shop to buy."),
     ("ready_for_lunch", "READY FOR LUNCH?"),
     ("run_your_next_service_on", "Run your next service on Khaynjo."),
     ("free_on_google_play_want", "Free on Google Play and Microsoft Store. Want a walk-through first? Message us on WhatsApp."),
@@ -221,26 +221,26 @@ pub const EN: &[(&str, &str)] = &[
     ("acct_send_sms_link", "Send SMS to link"),
     ("acct_confirm_link_phone", "Confirm & link phone"),
     ("shop_page_title", "Shop — Khaynjo"),
-    ("shop_lede", "Live cloud includes dedicated support — configure quota + speed (from ₹9,000/yr ex-tax). Dedicated support only is for shops that want a human without live sync. Tax at checkout. Local Khaynjo stays free forever."),
+    ("shop_lede", "Live cloud — configure quota + speed (from ₹10,000/yr ex-tax). Tax at checkout. Local Khaynjo stays free forever."),
     ("shop_cart", "Cart"),
-    ("shop_cart_empty_hint", "Your cart is empty. Configure live cloud (support included) or choose dedicated support only."),
+    ("shop_cart_empty_hint", "Your cart is empty. Configure live cloud (quota + speed)."),
     ("shop_checkout", "Checkout"),
     ("shop_clear", "Clear"),
     ("shop_checkout_hint", "Checkout signs you in on Account, then starts payment."),
-    ("acct_billing_hint", "Two separate buys: live cloud (quota + speed on /shop — dedicated support already included in that price) or dedicated support only (standalone, no live sync; buy or renew). Custom is a quote. Local use stays free forever."),
+    ("acct_billing_hint", "Live cloud on /shop (quota + speed). Custom is a quote. Local use stays free forever."),
     ("shop_cloud_plans", "Cloud offers"),
     ("shop_quota_label", "Quota (GB)"),
     ("shop_speed_label", "Speed (Mbps)"),
     ("shop_books_id", "Books id"),
-    ("shop_configure_hint", "Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout."),
+    ("shop_configure_hint", "₹666.67/GB + ₹1,333.34/Mbps (ex-tax); min ₹10,000/yr at 10 GB · 2.5 Mbps. Tax at checkout."),
     ("shop_live_line", "Live cloud · {gb} GB · {mbps} Mbps"),
-    ("acct_configure_hint", "Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync."),
-    ("acct_live_min", "from {price} · dedicated support included · configure on Shop"),
-    ("acct_support_only_detail", "{price} · standalone — no live sync (not the live cloud plan)"),
+    ("acct_configure_hint", "Configure live cloud on /shop (from ₹10,000/yr ex-tax)."),
+    ("acct_live_min", "from {price} · configure on Shop"),
+    ("acct_support_only_detail", "{price} · legacy standalone — no longer sold on self-serve"),
     ("acct_buy_support_only", "Buy support only"),
-    ("acct_remaining_after_support", "Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in)."),
+    ("acct_remaining_after_support", "Remaining to pay for live cloud: {amount}."),
     ("acct_open_shop", "Open shop to configure"),
-    ("shop_support_tied", "Live cloud already includes dedicated support — not added as a separate line."),
+    ("shop_support_tied", "Support-only is no longer sold on self-serve — choose live cloud or a Custom quote."),
     ("acct_federated", "Federated sign-in"),
     ("acct_err_invalid_email", "Enter a valid email address."),
     ("acct_err_weak_password", "Use a password with at least 6 characters."),
@@ -310,11 +310,11 @@ pub const EN: &[(&str, &str)] = &[
     ("plan_free_title", "Free forever"),
     ("plan_free_blurb", "Full local product on your devices. No cloud fee."),
     ("plan_live_cloud_title", "Live cloud"),
-    ("plan_live_cloud_blurb", "Configure quota and sync speed. Dedicated support included."),
+    ("plan_live_cloud_blurb", "Configure quota and sync speed for one shop."),
     ("plan_support_only_title", "Dedicated support only"),
-    ("plan_support_only_blurb", "Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later."),
+    ("plan_support_only_blurb", "No longer sold on self-serve — choose live cloud or ask for a Custom quote."),
     ("plan_custom_title", "Custom"),
-    ("plan_custom_blurb", "Agreed quota, speed, and support. Quote may be below the self-serve minimum or above."),
+    ("plan_custom_blurb", "Agreed quota and speed. Quote may be below the self-serve minimum or above."),
     ("lang_search_placeholder", "Search {n} languages…"),
     ("lang_search_label", "Search languages"),
     ("lang_no_match", "No match"),
@@ -417,7 +417,27 @@ mod tests {
 
     #[test]
     fn no_text_is_left_in_english_in_most_packs() {
-        checks::no_text_is_left_in_english(DIR, &keys(), &en, &[]);
+        // 2026-12-15 commercial revise (₹10k min; no self-serve support_only;
+        // strip customer-facing agent/support commission wording). Packs hold
+        // correct English for these keys until Owner L1 native re-translation
+        // (PRODUCTION_READINESS L1). Wrong local prices must not ship.
+        const PENDING_L1: &[&str] = &[
+            "steady_6_000_swift_12",
+            "nothing_on_your_own_devices",
+            "shop_lede",
+            "shop_cart_empty_hint",
+            "acct_billing_hint",
+            "shop_configure_hint",
+            "acct_configure_hint",
+            "acct_live_min",
+            "acct_support_only_detail",
+            "acct_remaining_after_support",
+            "shop_support_tied",
+            "plan_live_cloud_blurb",
+            "plan_support_only_blurb",
+            "plan_custom_blurb",
+        ];
+        checks::no_text_is_left_in_english(DIR, &keys(), &en, PENDING_L1);
     }
 
     #[test]

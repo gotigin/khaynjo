@@ -80,7 +80,7 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | --- | --- | --- | --- |
 | GET | `/healthz` | — | liveness (no sign-in) |
 | GET | `/v1/me` | — | ensure account |
-| GET | `/v1/plans` | — | offer catalog (free / live_cloud / support_only / custom) |
+| GET | `/v1/plans` | — | offer catalog (free / live_cloud / legacy support_only / custom); self-serve checkout is live_cloud only |
 | GET | `/v1/pricing` | — | configure rates (floor, ₹/GB, ₹/Mbps, support, steps) |
 | GET | `/v1/me/subscription` | — | the account's latest checkout (a template — **not** a shop's entitlement; read that from `/v1/sync/books`) |
 | GET | `/v1/billing/config` | — | sandbox/live + providers |
