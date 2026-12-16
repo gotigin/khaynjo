@@ -4355,6 +4355,16 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 } else {
                     // Drop leftover focus so the old Sell face cannot look selected.
                     cx.set_key_focus(Area::Empty);
+                    // Same as Reports: always reload today’s cards on open.
+                    // One shared books_cards cache feeds Money in, purchases,
+                    // expenses, gross/net, lanes, cash/UPI/card, AR/AP, bank —
+                    // leaving it after a sale kept every row at the old figure.
+                    {
+                        let mut st = app_state().lock().unwrap();
+                        st.books_cards = None;
+                        st.till_balance_label.clear();
+                    }
+                    self.schedule_deferred_books_overview(cx);
                     self.go_peer(cx, Screen::Books);
                 }
             }

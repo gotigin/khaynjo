@@ -1098,6 +1098,28 @@ enum Screen {
     Branches,
 }
 
+/// Day book / Reports / Ops / Floor facet bodies are cached so Signal spam does
+/// not re-run SQL. When `FACET_DIRTY` is consumed on another screen, that cache
+/// must be dropped — otherwise Sales can show a fresh bill while Day book still
+/// paints yesterday's ₹0 (2026-12-16).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum FacetCache {
+    BooksCards,
+    OpsPanel,
+    DayCloseText,
+    FloorOps,
+}
+
+/// `true` = drop this cache when dirty is cleared while `screen` is showing.
+fn drop_facet_cache_on_dirty(screen: Screen, cache: FacetCache) -> bool {
+    match cache {
+        FacetCache::BooksCards => !matches!(screen, Screen::Books),
+        FacetCache::OpsPanel => !matches!(screen, Screen::Inventory),
+        FacetCache::DayCloseText => !matches!(screen, Screen::Reports | Screen::Books),
+        FacetCache::FloorOps => !matches!(screen, Screen::Floor),
+    }
+}
+
 /// Which chrome peer is selected. Former More hub items are first-class peers.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum NavTab {

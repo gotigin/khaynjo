@@ -984,11 +984,31 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         }
         // Facet bodies stay live via navigate + BOOKS_CHANGED (`FACET_DIRTY`).
         // Re-running period_books / inventory SQL on every Signal froze phones.
+        // When dirty lands on a *different* screen, drop that facet's cache so
+        // the next visit reloads — never clear FACET_DIRTY and leave Money in
+        // (sales) / Reports / Ops showing the pre-sale totals (Sales list was
+        // already fresh from reload_all).
         let facet_dirty = FACET_DIRTY.swap(false, std::sync::atomic::Ordering::SeqCst);
         let mut defer_books_overview = false;
         {
             let mut st = app_state().lock().unwrap();
             if st.session.is_some() {
+                if facet_dirty {
+                    let screen = st.screen;
+                    if drop_facet_cache_on_dirty(screen, FacetCache::BooksCards) {
+                        st.books_cards = None;
+                        st.till_balance_label.clear();
+                    }
+                    if drop_facet_cache_on_dirty(screen, FacetCache::OpsPanel) {
+                        st.ops_panel_text.clear();
+                    }
+                    if drop_facet_cache_on_dirty(screen, FacetCache::DayCloseText) {
+                        st.day_close_text.clear();
+                    }
+                    if drop_facet_cache_on_dirty(screen, FacetCache::FloorOps) {
+                        st.floor_ops_text.clear();
+                    }
+                }
                 match st.screen {
                     Screen::Books => {
                         if facet_dirty || st.books_cards.is_none() {
@@ -3471,124 +3491,149 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     let st = app_state().lock().unwrap();
                     (st.books_cards.clone(), st.till_balance_label.clone())
                 };
-                if let Some(o) = overview {
+                // When the cache was dropped after a sale, do not leave the
+                // previous visit’s amounts on every card until SQL returns.
+                let placeholder = domain::BooksOverview {
+                    money_in: "—".into(),
+                    purchases: "—".into(),
+                    expenses: "—".into(),
+                    gross: "—".into(),
+                    net: "—".into(),
+                    lane_declared_label: String::new(),
+                    lane_declared: "—".into(),
+                    lane_owner_label: String::new(),
+                    lane_owner: "—".into(),
+                    cash: "—".into(),
+                    digital_label: String::new(),
+                    digital: "—".into(),
+                    card: "—".into(),
+                    they_owe: "—".into(),
+                    we_owe: "—".into(),
+                    bank_balance: "—".into(),
+                    bank_net_today: "—".into(),
+                };
+                let o = overview.as_ref().unwrap_or(&placeholder);
+                if !o.lane_declared_label.is_empty() {
                     self.ui
                         .widget(cx, ids!(books_declared_name))
                         .set_text(cx, &plain_display_text(&o.lane_declared_label));
+                }
+                if !o.lane_owner_label.is_empty() {
                     self.ui
                         .widget(cx, ids!(books_owner_name))
                         .set_text(cx, &plain_display_text(&o.lane_owner_label));
+                }
+                if !o.digital_label.is_empty() {
                     self.ui
                         .widget(cx, ids!(books_digital_name))
                         .set_text(cx, &plain_display_text(&o.digital_label));
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_in_value),
-                        ids!(books_in_eye),
-                        "books_in",
-                        &o.money_in,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_purchases_value),
-                        ids!(books_purchases_eye),
-                        "books_purchases",
-                        &o.purchases,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_expenses_value),
-                        ids!(books_expenses_eye),
-                        "books_expenses",
-                        &o.expenses,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_gross_value),
-                        ids!(books_gross_eye),
-                        "books_gross",
-                        &o.gross,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_net_value),
-                        ids!(books_net_eye),
-                        "books_net",
-                        &o.net,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_declared_value),
-                        ids!(books_declared_eye),
-                        "books_declared",
-                        &o.lane_declared,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_owner_value),
-                        ids!(books_owner_eye),
-                        "books_owner",
-                        &o.lane_owner,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_cash_value),
-                        ids!(books_cash_eye),
-                        "books_cash",
-                        &o.cash,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_digital_value),
-                        ids!(books_digital_eye),
-                        "books_digital",
-                        &o.digital,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_card_value),
-                        ids!(books_card_eye),
-                        "books_card",
-                        &o.card,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_they_owe_value),
-                        ids!(books_they_owe_eye),
-                        "books_they_owe",
-                        &o.they_owe,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_we_owe_value),
-                        ids!(books_we_owe_eye),
-                        "books_we_owe",
-                        &o.we_owe,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_bank_balance_value),
-                        ids!(books_bank_balance_eye),
-                        "books_bank_balance",
-                        &o.bank_balance,
-                    );
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_bank_net_value),
-                        ids!(books_bank_net_eye),
-                        "books_bank_net",
-                        &o.bank_net_today,
-                    );
                 }
-                if !till.is_empty() {
-                    self.paint_amount_value(
-                        cx,
-                        ids!(books_till_value),
-                        ids!(books_till_eye),
-                        "books_till",
-                        &till,
-                    );
-                }
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_in_value),
+                    ids!(books_in_eye),
+                    "books_in",
+                    &o.money_in,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_purchases_value),
+                    ids!(books_purchases_eye),
+                    "books_purchases",
+                    &o.purchases,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_expenses_value),
+                    ids!(books_expenses_eye),
+                    "books_expenses",
+                    &o.expenses,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_gross_value),
+                    ids!(books_gross_eye),
+                    "books_gross",
+                    &o.gross,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_net_value),
+                    ids!(books_net_eye),
+                    "books_net",
+                    &o.net,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_declared_value),
+                    ids!(books_declared_eye),
+                    "books_declared",
+                    &o.lane_declared,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_owner_value),
+                    ids!(books_owner_eye),
+                    "books_owner",
+                    &o.lane_owner,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_cash_value),
+                    ids!(books_cash_eye),
+                    "books_cash",
+                    &o.cash,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_digital_value),
+                    ids!(books_digital_eye),
+                    "books_digital",
+                    &o.digital,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_card_value),
+                    ids!(books_card_eye),
+                    "books_card",
+                    &o.card,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_they_owe_value),
+                    ids!(books_they_owe_eye),
+                    "books_they_owe",
+                    &o.they_owe,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_we_owe_value),
+                    ids!(books_we_owe_eye),
+                    "books_we_owe",
+                    &o.we_owe,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_bank_balance_value),
+                    ids!(books_bank_balance_eye),
+                    "books_bank_balance",
+                    &o.bank_balance,
+                );
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_bank_net_value),
+                    ids!(books_bank_net_eye),
+                    "books_bank_net",
+                    &o.bank_net_today,
+                );
+                let till_show = if till.is_empty() { "—" } else { till.as_str() };
+                self.paint_amount_value(
+                    cx,
+                    ids!(books_till_value),
+                    ids!(books_till_eye),
+                    "books_till",
+                    till_show,
+                );
             }
             self.sync_books_sections(cx);
             {

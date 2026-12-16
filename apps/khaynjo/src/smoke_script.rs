@@ -546,15 +546,32 @@ impl App {
                 false
             }
             6 => {
-                self.go_peer(cx, Screen::Books);
+                // Same path as the sidebar Day book tap (must reload cards).
+                self.open_nav_tab(cx, NavTab::Books);
                 self.sync_chrome(cx);
+                // Deferred overview SQL — run now so the assert is not a flake.
+                self.paint_books_overview_sql(cx);
                 let ok = (|| -> Result<(), String> {
-                    let mut st = app_state().lock().unwrap();
-                    let _ = st.refresh_books_overview();
+                    let st = app_state().lock().unwrap();
                     let store = st.store.as_ref().ok_or("no store")?;
-                    let text = store.books_report_text("today")?;
-                    if text.trim().is_empty() {
-                        return Err("empty day books".into());
+                    let recent = store.recent_sales(1)?;
+                    let sale = recent.first().ok_or("no sale after cash step")?;
+                    let cards = st
+                        .books_cards
+                        .as_ref()
+                        .ok_or("Day book cards still empty after open")?;
+                    let want = st.money(Money(sale.total_paise));
+                    if cards.money_in != want {
+                        return Err(format!(
+                            "Day book Money in {} != Sales {} (stale facet cache?)",
+                            cards.money_in, want
+                        ));
+                    }
+                    if sale.pay_method == "cash" && cards.cash != want {
+                        return Err(format!(
+                            "Day book Cash {} != Sales cash {}",
+                            cards.cash, want
+                        ));
                     }
                     Ok(())
                 })();

@@ -319,6 +319,14 @@ impl AppState {
             return Err("No store".into());
         }
         self.today_cache.replace(None);
+        // Sales list refreshes below; Day book / Reports / Ops cards must not
+        // keep pre-sale totals until the next FACET_DIRTY happens to land on
+        // that screen (Money in stayed ₹0 while Sales already showed the bill).
+        self.books_cards = None;
+        self.till_balance_label.clear();
+        self.ops_panel_text.clear();
+        self.floor_ops_text.clear();
+        self.day_close_text.clear();
         // Each local Server / Client cache has its own printers — never the
         // shared install-root file (that mixed shops' routes).
         self.sync_printer_draft_from_books();

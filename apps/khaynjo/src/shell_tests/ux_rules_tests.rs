@@ -443,4 +443,29 @@ mod ux_rules_tests {
         assert!(!cols_stack(1100.0), "a desk");
         assert!(!cols_stack(0.0), "a card not measured yet");
     }
+
+    /// FACET_DIRTY consumed on Sales/Floor/etc must drop Day book cards — not
+    /// leave Money in / cash / bank at the pre-sale figure (2026-12-16).
+    #[test]
+    fn facet_dirty_off_books_drops_day_book_cache() {
+        assert!(
+            drop_facet_cache_on_dirty(Screen::Sales, FacetCache::BooksCards),
+            "sale on Sales must invalidate Day book cards"
+        );
+        assert!(
+            drop_facet_cache_on_dirty(Screen::Floor, FacetCache::BooksCards),
+            "sale from Floor must invalidate Day book cards"
+        );
+        assert!(
+            !drop_facet_cache_on_dirty(Screen::Books, FacetCache::BooksCards),
+            "while on Day book, keep cards for the in-place refresh"
+        );
+        assert!(drop_facet_cache_on_dirty(Screen::Sales, FacetCache::OpsPanel));
+        assert!(drop_facet_cache_on_dirty(Screen::Sales, FacetCache::DayCloseText));
+        assert!(drop_facet_cache_on_dirty(Screen::Sales, FacetCache::FloorOps));
+        assert!(!drop_facet_cache_on_dirty(Screen::Inventory, FacetCache::OpsPanel));
+        assert!(!drop_facet_cache_on_dirty(Screen::Reports, FacetCache::DayCloseText));
+        assert!(!drop_facet_cache_on_dirty(Screen::Books, FacetCache::DayCloseText));
+        assert!(!drop_facet_cache_on_dirty(Screen::Floor, FacetCache::FloorOps));
+    }
 }

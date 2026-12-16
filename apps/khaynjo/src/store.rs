@@ -16191,6 +16191,53 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
 
+    /// Day book Money in / cash / sale count must match Sales after a cash
+    /// bill — Sales uses `recent_sales`, Day book uses `books_overview` →
+    /// `period_books`. A gap here shipped as “sale in Sales, Day book ₹0”
+    /// (2026-12-16).
+    #[test]
+    fn day_book_overview_matches_cash_sale_and_sales_list() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store.upsert_product(&test_product("Day book chai", 100)).unwrap();
+        let p = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&p);
+        let draft = cart.to_sale_draft().unwrap();
+        let sale = store
+            .finalize_sale(&draft, PayMethod::Cash, None, None, &owner)
+            .unwrap();
+        assert_eq!(sale.total_paise, 10_000);
+        assert_eq!(sale.status, "completed");
+
+        let recent = store.recent_sales(5).unwrap();
+        assert!(
+            recent.iter().any(|s| s.id == sale.id && s.total_paise == 10_000),
+            "Sales list must show the cash bill"
+        );
+
+        let today = chrono::Local::now().format("%Y-%m-%d").to_string();
+        let books = store.period_books(&today, &today).unwrap();
+        assert_eq!(books.sale_count, 1, "calendar Day book sale_count");
+        assert_eq!(books.revenue_paise, 10_000, "calendar Day book revenue");
+        assert_eq!(books.cash_paise, 10_000, "calendar Day book cash");
+
+        let overview = store.books_overview().unwrap();
+        let currency = store.locale_settings().unwrap().currency;
+        let fiscal = store.fiscal_settings().unwrap();
+        let want = Money(10_000).format_localized(&currency, &fiscal);
+        assert_eq!(overview.money_in, want, "Day book Money in (sales)");
+        assert_eq!(overview.cash, want, "Day book Cash");
+        assert_eq!(overview.gross, want, "Day book Gross (no COGS)");
+
+        let totals = store.today_totals().unwrap();
+        assert_eq!(totals.sale_count, 1);
+        assert_eq!(totals.revenue_paise, 10_000);
+        assert_eq!(totals.cash_paise, 10_000);
+        let _ = std::fs::remove_file(path);
+    }
+
     #[test]
     fn rounded_sale_keeps_line_amounts_and_rounding() {
         let path = temp_db();
