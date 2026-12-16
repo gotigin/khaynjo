@@ -134,7 +134,7 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 | C4 | Cloud items 23 and 24 (retrieve-only month; credit hold) | Decide | Tracker decision 13 |
 | C5 | **Port per-shop entitlements, sync hardening and the error shape to Moklanjo, Kirano, Tabiyat clouds** (they still sell Steady / Swift / Priority per account); copy, then diverge | Decide, then Agent | Tracker decision 9 |
 | C6 | Hosted bring-up of the four clouds (AWS ECS, Postgres) and the dev stack after copying the owner's dev database | Owner | Tracker § Owner's test round 3; this wave never touched AWS |
-| C7 | The cloud's **Postgres suite, unit tests and shop smoke** stay green (unit 30, Postgres 41, smoke 97/97 on 2026-12-07): rerun before any deploy | Agent | **Re-run 2026-12-14:** unit 30 pass / 41 `#[ignore]` (Postgres needs Docker — not available on this host). Shop smoke not re-run (needs hosted stack). Re-run Postgres + smoke before any deploy. |
+| C7 | The cloud's **Postgres suite, unit tests and shop smoke** stay green (unit 30, Postgres 41, smoke 97/97 on 2026-12-07): rerun before any deploy | Agent | **Re-run 2026-12-14:** unit 30 pass / 41 `#[ignore]` (Postgres needs Docker — not available on this host). Shop smoke not re-run (needs hosted stack). Re-run Postgres + smoke before any deploy. Agent attribution pg tests: `pg_agent_attribution_and_commission`, `pg_ops_disabled_without_token` (2026-12-16). |
 | C8 | No documentation was found for cloud monitoring, backups of the hosted Postgres, alerting, or an on-call routine. Decide whether production needs them before the flip | Decide | ✔ searched `docs/` and `services/*/docs/` |
 
 ### 3.4 Messaging

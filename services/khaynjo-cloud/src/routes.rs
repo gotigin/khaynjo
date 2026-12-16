@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use axum::extract::State;
+use axum::extract::{Path, Query, State};
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
@@ -22,6 +22,9 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/plans", get(plans))
         .route("/v1/pricing", get(pricing_rules))
         .route("/v1/me/subscription", get(subscription))
+        .route("/v1/agents/{agent_id}", get(agent_lookup))
+        .route("/v1/ops/agents", post(ops_create_agent))
+        .route("/v1/ops/commissions", get(ops_list_commissions))
         .route("/v1/billing/config", get(billing_config))
         .route("/v1/billing/checkout", post(billing_checkout))
         .route("/v1/billing/confirm", post(billing_confirm))
@@ -103,6 +106,12 @@ struct CheckoutBody {
     books_id: Option<String>,
     #[serde(default)]
     provider: Option<String>,
+    /// Public agent id (optional). With purchase_role, attributes commission.
+    #[serde(default)]
+    agent_id: Option<String>,
+    /// sales | support | sales_and_support
+    #[serde(default)]
+    purchase_role: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -113,6 +122,232 @@ struct SandboxCompleteBody {
 #[derive(Deserialize)]
 struct ConfirmBody {
     transaction_id: String,
+}
+
+#[derive(Deserialize)]
+struct AgentLookupQuery {
+    /// When set with a bearer that owns the shop, filters roles for already-purchased.
+    #[serde(default)]
+    books_id: Option<String>,
+}
+
+#[derive(Serialize)]
+struct AgentLookupResponse {
+    agent_id: String,
+    display_name: String,
+    agent_type: String,
+    allowed_roles: Vec<&'static str>,
+    already_purchased: bool,
+}
+
+async fn agent_lookup(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path(agent_id): Path<String>,
+    Query(q): Query<AgentLookupQuery>,
+) -> Response {
+    // Same gate as pricing — signed-in customers only.
+    if let Err(resp) = require_bearer(&state, &headers).await {
+        return resp;
+    }
+    let Some(agent) = (match db::active_agent_by_public_id(&state.pool, &agent_id).await {
+        Ok(a) => a,
+        Err(e) => return api::internal("agent lookup", e),
+    }) else {
+        return api::refuse(
+            StatusCode::NOT_FOUND,
+            code::AGENT_NOT_FOUND,
+            "no active agent with that agent id",
+        );
+    };
+    let Some(agent_type) = crate::agents::AgentType::parse(&agent.agent_type) else {
+        return api::refuse(
+            StatusCode::NOT_FOUND,
+            code::AGENT_NOT_FOUND,
+            "agent record is misconfigured",
+        );
+    };
+    let mut already = false;
+    if let Some(raw) = q.books_id.as_deref() {
+        if let Ok(account) = authed_account(&state, &headers).await {
+            if let Ok(bid) = Uuid::parse_str(raw.trim()) {
+                if db::book_owned_by(&state.pool, account.account_id, bid)
+                    .await
+                    .unwrap_or(false)
+                {
+                    if let Ok(Some(ent)) = db::shop_entitlement_for(&state.pool, bid).await {
+                        already = ent.includes_live_cloud
+                            && ent.status == "active"
+                            && crate::entitlement::coverage(chrono::Utc::now(), ent.ends_at)
+                                .is_covered();
+                    }
+                }
+            }
+        }
+    }
+    let allowed_roles: Vec<&'static str> =
+        crate::agents::allowed_purchase_roles(agent_type, already)
+            .into_iter()
+            .map(|r| r.as_str())
+            .collect();
+    Json(AgentLookupResponse {
+        agent_id: agent.agent_id,
+        display_name: agent.display_name,
+        agent_type: agent.agent_type,
+        allowed_roles,
+        already_purchased: already,
+    })
+    .into_response()
+}
+
+#[derive(Deserialize)]
+struct OpsCreateAgentBody {
+    agent_id: String,
+    login_email: String,
+    #[serde(default)]
+    display_name: Option<String>,
+    /// sales | support | sales_and_support
+    agent_type: String,
+}
+
+#[derive(Deserialize)]
+struct OpsCommissionsQuery {
+    #[serde(default)]
+    limit: Option<i64>,
+}
+
+fn require_ops(state: &AppState, headers: &HeaderMap) -> Result<(), Response> {
+    let Some(expected) = state.ops_token.as_deref().filter(|s| !s.is_empty()) else {
+        return Err(api::refuse(
+            StatusCode::SERVICE_UNAVAILABLE,
+            code::OPS_DISABLED,
+            "ops routes are not configured (set KHAYNJO_OPS_TOKEN)",
+        ));
+    };
+    let got = headers
+        .get("X-Ops-Token")
+        .and_then(|v| v.to_str().ok())
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(str::to_string)
+        .or_else(|| {
+            bearer_token(headers).and_then(|t| {
+                t.strip_prefix("ops:")
+                    .map(|s| s.trim().to_string())
+                    .filter(|s| !s.is_empty())
+            })
+        });
+    match got.as_deref() {
+        Some(token) if token == expected => Ok(()),
+        _ => Err(api::unauthorized("ops token required")),
+    }
+}
+
+async fn ops_create_agent(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    ApiJson(body): ApiJson<OpsCreateAgentBody>,
+) -> Response {
+    if let Err(resp) = require_ops(&state, &headers) {
+        return resp;
+    }
+    let agent_id = body.agent_id.trim();
+    let email = body.login_email.trim();
+    if agent_id.is_empty() || agent_id.len() > 64 {
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::BAD_REQUEST,
+            "agent_id is required (max 64 characters)",
+        );
+    }
+    if email.is_empty() || !email.contains('@') {
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::BAD_REQUEST,
+            "login_email is required",
+        );
+    }
+    let Some(agent_type) = crate::agents::AgentType::parse(&body.agent_type) else {
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::BAD_REQUEST,
+            "agent_type must be sales, support, or sales_and_support",
+        );
+    };
+    let display = body
+        .display_name
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or(agent_id);
+    match db::insert_internal_agent(
+        &state.pool,
+        agent_id,
+        email,
+        display,
+        agent_type.as_str(),
+    )
+    .await
+    {
+        Ok(agent) => Json(serde_json::json!({
+            "ok": true,
+            "person_id": agent.person_id.to_string(),
+            "agent_id": agent.agent_id,
+            "agent_type": agent.agent_type,
+            "display_name": agent.display_name,
+            "login_email": email.to_ascii_lowercase(),
+        }))
+        .into_response(),
+        Err(e) => {
+            if e.as_database_error()
+                .and_then(|d| d.code())
+                .as_deref()
+                == Some("23505")
+            {
+                api::refuse(
+                    StatusCode::CONFLICT,
+                    code::BAD_REQUEST,
+                    "agent_id or login_email already exists",
+                )
+            } else {
+                api::internal("create agent", e)
+            }
+        }
+    }
+}
+
+async fn ops_list_commissions(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Query(q): Query<OpsCommissionsQuery>,
+) -> Response {
+    if let Err(resp) = require_ops(&state, &headers) {
+        return resp;
+    }
+    let limit = q.limit.unwrap_or(100);
+    let rows = match db::list_commission_owed(&state.pool, limit).await {
+        Ok(r) => r,
+        Err(e) => return api::internal("list commissions", e),
+    };
+    let entries: Vec<_> = rows
+        .into_iter()
+        .map(|r| {
+            serde_json::json!({
+                "entry_id": r.entry_id.to_string(),
+                "person_id": r.person_id.to_string(),
+                "agent_id": r.agent_id,
+                "checkout_id": r.checkout_id.to_string(),
+                "books_id": r.books_id.map(|b| b.to_string()),
+                "purchase_role": r.purchase_role,
+                "rate_bps": r.rate_bps,
+                "selling_price_paise": r.selling_price_paise,
+                "owed_paise": r.owed_paise,
+                "status": r.status,
+                "created_at": r.created_at.to_rfc3339(),
+            })
+        })
+        .collect();
+    Json(serde_json::json!({ "ok": true, "entries": entries })).into_response()
 }
 
 async fn me(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
@@ -257,6 +492,8 @@ async fn billing_checkout(
         quota_gb: body.quota_gb,
         speed_mbps: body.speed_mbps,
         books_id: body.books_id,
+        agent_id: body.agent_id,
+        purchase_role: body.purchase_role,
     };
     match billing::start_checkout(&state.pool, cfg, &account, &req, provider).await {
         Ok(out) => Json(out).into_response(),

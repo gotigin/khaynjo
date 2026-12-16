@@ -51,6 +51,9 @@ pub struct CheckoutRow {
     pub support_credit_paise: i64,
     /// Shop this live_cloud checkout attaches to (optional for support_only).
     pub books_id: Option<Uuid>,
+    pub agent_person_id: Option<Uuid>,
+    pub purchase_role: Option<String>,
+    pub commission_rate_bps: Option<i32>,
 }
 
 #[derive(Debug, Clone)]
@@ -530,7 +533,8 @@ pub async fn fail_checkout(pool: &PgPool, checkout_id: Uuid) -> Result<(), sqlx:
 }
 
 const CHECKOUT_COLUMNS: &str = "checkout_id, account_id, plan_id, provider, status, external_id, \
-     quota_gb, speed_mbps, price_inr_paise, support_credit_paise, books_id";
+     quota_gb, speed_mbps, price_inr_paise, support_credit_paise, books_id, \
+     agent_person_id, purchase_role, commission_rate_bps";
 
 fn checkout_from_row(r: &PgRow) -> CheckoutRow {
     CheckoutRow {
@@ -545,7 +549,193 @@ fn checkout_from_row(r: &PgRow) -> CheckoutRow {
         price_inr_paise: r.try_get("price_inr_paise").ok().flatten(),
         support_credit_paise: r.try_get("support_credit_paise").unwrap_or(0),
         books_id: r.try_get("books_id").ok().flatten(),
+        agent_person_id: r.try_get("agent_person_id").ok().flatten(),
+        purchase_role: r.try_get("purchase_role").ok().flatten(),
+        commission_rate_bps: r.try_get("commission_rate_bps").ok().flatten(),
     }
+}
+
+/// Active agent looked up by the public agent id the customer types.
+#[derive(Debug, Clone)]
+pub struct InternalAgent {
+    pub person_id: Uuid,
+    pub agent_id: String,
+    pub agent_type: String,
+    pub display_name: String,
+}
+
+pub async fn active_agent_by_public_id(
+    pool: &PgPool,
+    agent_id: &str,
+) -> Result<Option<InternalAgent>, sqlx::Error> {
+    let id = agent_id.trim();
+    if id.is_empty() {
+        return Ok(None);
+    }
+    let row = sqlx::query(
+        r#"
+        SELECT person_id, agent_id, agent_type, display_name
+        FROM internal_people
+        WHERE kind = 'agent' AND status = 'active'
+          AND lower(agent_id) = lower($1)
+        "#,
+    )
+    .bind(id)
+    .fetch_optional(pool)
+    .await?;
+    Ok(row.map(|r| InternalAgent {
+        person_id: r.get("person_id"),
+        agent_id: r.get("agent_id"),
+        agent_type: r.get("agent_type"),
+        display_name: r.get("display_name"),
+    }))
+}
+
+/// Insert an active agent (ops / local seed). Fails if agent_id or login_email collide.
+pub async fn insert_internal_agent(
+    pool: &PgPool,
+    agent_id: &str,
+    login_email: &str,
+    display_name: &str,
+    agent_type: &str,
+) -> Result<InternalAgent, sqlx::Error> {
+    let person_id = Uuid::new_v4();
+    let agent_id = agent_id.trim();
+    let login_email = login_email.trim().to_ascii_lowercase();
+    let display_name = display_name.trim();
+    sqlx::query(
+        r#"
+        INSERT INTO internal_people (
+            person_id, agent_id, login_email, display_name, kind, agent_type, status
+        ) VALUES ($1, $2, $3, $4, 'agent', $5, 'active')
+        "#,
+    )
+    .bind(person_id)
+    .bind(agent_id)
+    .bind(&login_email)
+    .bind(display_name)
+    .bind(agent_type)
+    .execute(pool)
+    .await?;
+    Ok(InternalAgent {
+        person_id,
+        agent_id: agent_id.to_string(),
+        agent_type: agent_type.to_string(),
+        display_name: display_name.to_string(),
+    })
+}
+
+#[derive(Debug, Clone)]
+pub struct CommissionOwedRow {
+    pub entry_id: Uuid,
+    pub person_id: Uuid,
+    pub agent_id: String,
+    pub checkout_id: Uuid,
+    pub books_id: Option<Uuid>,
+    pub purchase_role: String,
+    pub rate_bps: i32,
+    pub selling_price_paise: i64,
+    pub owed_paise: i64,
+    pub status: String,
+    pub created_at: DateTime<Utc>,
+}
+
+/// Pending / owed commission rows (append-only ledger; payouts later).
+pub async fn list_commission_owed(
+    pool: &PgPool,
+    limit: i64,
+) -> Result<Vec<CommissionOwedRow>, sqlx::Error> {
+    let limit = limit.clamp(1, 500);
+    let rows = sqlx::query(
+        r#"
+        SELECT e.entry_id, e.person_id, p.agent_id, e.checkout_id, e.books_id,
+               e.purchase_role, e.rate_bps, e.selling_price_paise, e.owed_paise,
+               e.status, e.created_at
+        FROM agent_commission_entries e
+        JOIN internal_people p ON p.person_id = e.person_id
+        WHERE e.status IN ('pending', 'owed')
+        ORDER BY e.created_at DESC
+        LIMIT $1
+        "#,
+    )
+    .bind(limit)
+    .fetch_all(pool)
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| CommissionOwedRow {
+            entry_id: r.get("entry_id"),
+            person_id: r.get("person_id"),
+            agent_id: r.get("agent_id"),
+            checkout_id: r.get("checkout_id"),
+            books_id: r.get("books_id"),
+            purchase_role: r.get("purchase_role"),
+            rate_bps: r.get("rate_bps"),
+            selling_price_paise: r.get("selling_price_paise"),
+            owed_paise: r.get("owed_paise"),
+            status: r.get("status"),
+            created_at: r.get("created_at"),
+        })
+        .collect())
+}
+
+pub async fn set_checkout_agent(
+    pool: &PgPool,
+    checkout_id: Uuid,
+    person_id: Uuid,
+    purchase_role: &str,
+    rate_bps: i32,
+) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        r#"
+        UPDATE billing_checkouts
+        SET agent_person_id = $2, purchase_role = $3, commission_rate_bps = $4
+        WHERE checkout_id = $1 AND status = 'pending'
+        "#,
+    )
+    .bind(checkout_id)
+    .bind(person_id)
+    .bind(purchase_role)
+    .bind(rate_bps)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+/// Append-only commission row for a completed checkout (idempotent on checkout_id).
+pub async fn insert_commission_for_checkout(
+    conn: &mut sqlx::PgConnection,
+    checkout: &CheckoutRow,
+) -> Result<(), sqlx::Error> {
+    let (Some(person_id), Some(role), Some(rate_bps)) = (
+        checkout.agent_person_id,
+        checkout.purchase_role.as_deref(),
+        checkout.commission_rate_bps,
+    ) else {
+        return Ok(());
+    };
+    let selling = checkout.price_inr_paise.unwrap_or(0);
+    let owed = selling.saturating_mul(i64::from(rate_bps)) / 10_000;
+    sqlx::query(
+        r#"
+        INSERT INTO agent_commission_entries (
+            entry_id, person_id, checkout_id, books_id, purchase_role, rate_bps,
+            selling_price_paise, owed_paise, status
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'pending')
+        ON CONFLICT (checkout_id) DO NOTHING
+        "#,
+    )
+    .bind(Uuid::new_v4())
+    .bind(person_id)
+    .bind(checkout.checkout_id)
+    .bind(checkout.books_id)
+    .bind(role)
+    .bind(rate_bps)
+    .bind(selling)
+    .bind(owed)
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
 }
 
 pub async fn checkout_by_id(
@@ -1200,6 +1390,16 @@ pub async fn book_owner(pool: &PgPool, books_id: Uuid) -> Result<Option<Uuid>, s
         .bind(books_id)
         .fetch_optional(pool)
         .await
+}
+
+/// Whether `account_id` owns the shop `books_id`.
+pub async fn book_owned_by(
+    pool: &PgPool,
+    account_id: Uuid,
+    books_id: Uuid,
+) -> Result<bool, sqlx::Error> {
+    let owner = book_owner(pool, books_id).await?;
+    Ok(owner == Some(account_id))
 }
 
 /// Attach or refresh entitlement for one shop. The write set is that
@@ -2244,6 +2444,8 @@ mod pg_tests {
             quota_gb: None,
             speed_mbps: None,
             books_id: books_id.map(|b| b.to_string()),
+            agent_id: None,
+            purchase_role: None,
         };
         crate::billing::start_checkout(pool, &cfg, &signed_in(account_id), &req, crate::billing::Provider::Mock)
             .await
@@ -2472,6 +2674,8 @@ mod pg_tests {
             quota_gb: None,
             speed_mbps: None,
             books_id: None,
+            agent_id: None,
+            purchase_role: None,
         };
         let no = crate::billing::start_checkout(&pool, &cfg, &signed_in(owner), &req, crate::billing::Provider::Mock)
             .await

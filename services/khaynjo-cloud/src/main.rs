@@ -2,6 +2,7 @@
 //! Own Postgres; clients never talk to the DB. Firebase Auth: `khaynjo-2b2a2`.
 //! Paddle ops: Chrome profile **MEARAJ (Gotigin)**.
 
+mod agents;
 mod api;
 mod auth;
 mod billing;
@@ -33,6 +34,8 @@ pub struct AppState {
     pub verifier: auth::FirebaseVerifier,
     pub billing: Option<BillingConfig>,
     pub mail: MailConfig,
+    /// Shared secret for interim ops routes (`KHAYNJO_OPS_TOKEN`). Plane B Auth later.
+    pub ops_token: Option<String>,
 }
 
 #[tokio::main]
@@ -90,6 +93,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
+    let ops_token = std::env::var("KHAYNJO_OPS_TOKEN")
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
+    if ops_token.is_some() {
+        tracing::info!("ops routes enabled (KHAYNJO_OPS_TOKEN set)");
+    }
+
     let state = Arc::new(AppState {
         pool,
         product_code: "khaynjo",
@@ -97,6 +108,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         verifier,
         billing: Some(billing_cfg),
         mail,
+        ops_token,
     });
 
     let app = app(state);

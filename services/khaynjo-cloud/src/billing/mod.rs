@@ -34,6 +34,10 @@ pub struct CheckoutRequest {
     /// Live cloud attaches to this shop. Required for `live_cloud` so one
     /// account can buy several shops without overwriting a sibling.
     pub books_id: Option<String>,
+    /// Public agent id (optional). With `purchase_role`, attributes commission.
+    pub agent_id: Option<String>,
+    /// sales | support | sales_and_support — required when agent_id is set.
+    pub purchase_role: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -199,6 +203,8 @@ pub async fn start_checkout(
     let (quota_gb, speed_mbps, list_paise) =
         resolve_checkout_price(pool, account.account_id, books_id, req).await?;
 
+    let agent_attr = resolve_agent_attribution(pool, books_id, req).await?;
+
     if matches!(provider, Provider::Paddle)
         && plan_id == pricing::OFFER_LIVE_CLOUD
         && !paddle_can_sell(cfg, &plan)
@@ -254,6 +260,9 @@ pub async fn start_checkout(
         }
     };
     db::finish_checkout_start(pool, checkout_id, &created.external_id, &created.url).await?;
+    if let Some((person_id, role, rate_bps)) = agent_attr {
+        db::set_checkout_agent(pool, checkout_id, person_id, role.as_str(), rate_bps).await?;
+    }
 
     let transaction_id = match provider {
         Provider::Paddle => Some(created.external_id.clone()),
@@ -802,9 +811,81 @@ pub async fn activate_subscription(
         .await?;
     }
     db::mark_checkout_completed(&mut tx, checkout_id).await?;
+    db::insert_commission_for_checkout(&mut tx, &checkout).await?;
     db::mark_billing_event_processed(&mut tx, provider.as_str(), event_id).await?;
     tx.commit().await?;
     Ok(Activation::Activated)
+}
+
+/// Resolve optional agent id + purchase role against agent type and shop state.
+async fn resolve_agent_attribution(
+    pool: &PgPool,
+    books_id: Option<Uuid>,
+    req: &CheckoutRequest,
+) -> Result<Option<(Uuid, crate::agents::PurchaseRole, i32)>, BillingError> {
+    let agent_raw = req.agent_id.as_deref().map(str::trim).filter(|s| !s.is_empty());
+    let role_raw = req
+        .purchase_role
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+    match (agent_raw, role_raw) {
+        (None, None) => Ok(None),
+        (None, Some(_)) => Err(BillingError::refused(
+            code::AGENT_NOT_FOUND,
+            "purchase_role needs an agent_id",
+        )),
+        (Some(_), None) => Err(BillingError::refused(
+            code::AGENT_ROLE_NOT_ALLOWED,
+            "agent_id needs a purchase_role (sales, support, or sales_and_support)",
+        )),
+        (Some(agent_id), Some(role_s)) => {
+            let role = crate::agents::PurchaseRole::parse(role_s).ok_or_else(|| {
+                BillingError::refused(
+                    code::AGENT_ROLE_NOT_ALLOWED,
+                    "purchase_role must be sales, support, or sales_and_support",
+                )
+            })?;
+            let agent = db::active_agent_by_public_id(pool, agent_id)
+                .await?
+                .ok_or_else(|| {
+                    BillingError::refused(
+                        code::AGENT_NOT_FOUND,
+                        "no active agent with that agent id",
+                    )
+                })?;
+            let agent_type = crate::agents::AgentType::parse(&agent.agent_type).ok_or_else(|| {
+                BillingError::refused(code::AGENT_NOT_FOUND, "agent record is misconfigured")
+            })?;
+            let already = match books_id {
+                Some(bid) => shop_already_purchased_live(pool, bid).await?,
+                None => false,
+            };
+            if !crate::agents::role_allowed(agent_type, already, role) {
+                return Err(BillingError::refused(
+                    code::AGENT_ROLE_NOT_ALLOWED,
+                    if already {
+                        "this shop already has live cloud: only Support may be chosen (when the agent allows it)"
+                    } else {
+                        "that purchase role is not offered by this agent"
+                    },
+                ));
+            }
+            Ok(Some((agent.person_id, role, role.rate_bps())))
+        }
+    }
+}
+
+async fn shop_already_purchased_live(
+    pool: &PgPool,
+    books_id: Uuid,
+) -> Result<bool, BillingError> {
+    let Some(ent) = db::shop_entitlement_for(pool, books_id).await? else {
+        return Ok(false);
+    };
+    Ok(ent.includes_live_cloud
+        && ent.status == "active"
+        && crate::entitlement::coverage(Utc::now(), ent.ends_at).is_covered())
 }
 
 /// What a checkout row says was bought: quota, speed, whether support is in

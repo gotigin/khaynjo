@@ -371,6 +371,7 @@ export function checkoutRequestFromSearch(search, pricing = PRICING) {
  * (a cloud that knows nothing of shops ignores it). Null when the request
  * names its shop in a spelling that is not a whole id: the cloud would read
  * `aaaa…` without hyphens as a shop, the cart as no shop — nothing is sent.
+ * Optional `agent_id` + `purchase_role` attribute commission (both or neither).
  */
 export function checkoutPayload(request, provider, pricing = PRICING) {
   const typed = normalizeBooksId(request.booksId);
@@ -382,6 +383,14 @@ export function checkoutPayload(request, provider, pricing = PRICING) {
     payload.speed_mbps = snapSpeedMbps(request.speedMbps, pricing);
   }
   if (booksId) payload.books_id = booksId;
+  const agentId =
+    typeof request.agentId === "string" ? request.agentId.trim() : "";
+  const purchaseRole =
+    typeof request.purchaseRole === "string" ? request.purchaseRole.trim() : "";
+  if (agentId && purchaseRole) {
+    payload.agent_id = agentId;
+    payload.purchase_role = purchaseRole;
+  }
   return payload;
 }
 

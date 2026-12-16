@@ -59,6 +59,10 @@ pub mod code {
     pub const TRANSACTION_OTHER_ACCOUNT: &str = "transaction_other_account";
     pub const INVALID_TRANSACTION_ID: &str = "invalid_transaction_id";
     pub const NO_SUBSCRIPTION: &str = "no_subscription";
+    pub const AGENT_NOT_FOUND: &str = "agent_not_found";
+    pub const AGENT_ROLE_NOT_ALLOWED: &str = "agent_role_not_allowed";
+    /// Ops routes need `KHAYNJO_OPS_TOKEN`; unset means not configured.
+    pub const OPS_DISABLED: &str = "ops_disabled";
 
     /// Every code there is (the README lists the same set; a test compares).
     #[cfg(test)]
@@ -95,6 +99,9 @@ pub mod code {
         TRANSACTION_OTHER_ACCOUNT,
         INVALID_TRANSACTION_ID,
         NO_SUBSCRIPTION,
+        AGENT_NOT_FOUND,
+        AGENT_ROLE_NOT_ALLOWED,
+        OPS_DISABLED,
     ];
 }
 

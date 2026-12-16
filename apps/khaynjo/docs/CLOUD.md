@@ -15,10 +15,16 @@ Khaynjo uses the **same** yearly model as Moklanjo, Kirano, and Tabiyat
 
 Standalone **dedicated support only** is **not** sold on self-serve anymore.
 
-**Remote agents (internal only):** Gotigin pays Regional Sales Executive
-**10%**, Regional Support Executive **10%**, or Regional Onsite Support
-Executive **20%** of selling price — see `CLOUD_PLANS.md` §2.4. Never a
-shop SKU or customer-facing line.
+**Agents (internal plane only):** customer enters **agent id** + **purchase
+role** (Sales / Support / Sales & Support → 10% / 10% / 20%). Agent
+**type** only limits which roles appear; already-purchased shops get
+**Support** only. See `CLOUD_PLANS.md` §2.4–2.5. Never a shop SKU.
+Customer Auth/DB stays separate from internal people.
+
+Ops (interim, until Plane B Auth): `KHAYNJO_OPS_TOKEN` → `POST /v1/ops/agents`,
+`GET /v1/ops/commissions`; local helper `services/khaynjo-cloud/scripts/create-agent.sh`.
+Customer lookup: `GET /v1/agents/{agent_id}`. Account checkout gate collects
+attribution before payment.
 
 Gotigin planning COGS vs customer list: see **§3** of `CLOUD_PLANS.md`.
 

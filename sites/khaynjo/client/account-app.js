@@ -96,6 +96,14 @@ const els = {
   planList: $("plan-list"),
   billingHint: $("billing-hint"),
   billingStatus: $("billing-status"),
+  cardAgent: $("card-agent"),
+  agentId: $("acct-agent-id"),
+  agentLookupStatus: $("agent-lookup-status"),
+  agentRoleWrap: $("agent-role-wrap"),
+  agentRoleChips: $("agent-role-chips"),
+  btnAgentLookup: $("btn-agent-lookup"),
+  btnAgentContinue: $("btn-agent-continue"),
+  btnAgentSkip: $("btn-agent-skip"),
   passwordHint: $("password-hint"),
   passwordCurrentWrap: $("password-current-wrap"),
   passwordEmailWrap: $("password-email-wrap"),
@@ -223,6 +231,11 @@ let autoCheckoutTried = false;
  * quota and speed sent) and the account that started it — the one paying. */
 let checkoutLine = null;
 let checkoutPayer = "";
+/** Pending auto-checkout waiting on the optional agent attribution card. */
+let agentGate = null;
+/** Last successful agent lookup for the gate (roles + display). */
+let agentLookup = null;
+let agentSelectedRole = "";
 
 /** A path of this site only, as the browser will read it — never an open
  * redirect (`returnPathAfterSignIn`: `/\evil…`, a tab or newline, another
@@ -722,10 +735,173 @@ function judgeAutoCheckout(accountRead) {
   return step;
 }
 
+const AGENT_ROLE_LABEL = {
+  sales: () => T("acct_agent_role_sales", "Sales"),
+  support: () => T("acct_agent_role_support", "Support"),
+  sales_and_support: () => T("acct_agent_role_sales_and_support", "Sales & Support"),
+};
+
+function hideAgentGate() {
+  if (els.cardAgent) els.cardAgent.hidden = true;
+  agentGate = null;
+  agentLookup = null;
+  agentSelectedRole = "";
+  if (els.agentId) els.agentId.value = "";
+  if (els.agentLookupStatus) {
+    els.agentLookupStatus.hidden = true;
+    els.agentLookupStatus.textContent = "";
+  }
+  if (els.agentRoleWrap) els.agentRoleWrap.hidden = true;
+  if (els.agentRoleChips) els.agentRoleChips.innerHTML = "";
+}
+
+function paintAgentRoles(roles) {
+  if (!els.agentRoleChips || !els.agentRoleWrap) return;
+  els.agentRoleChips.innerHTML = "";
+  agentSelectedRole = "";
+  if (!roles.length) {
+    els.agentRoleWrap.hidden = true;
+    return;
+  }
+  els.agentRoleWrap.hidden = false;
+  for (const role of roles) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "agent-role-chip";
+    chip.setAttribute("aria-pressed", "false");
+    chip.dataset.role = role;
+    chip.textContent = (AGENT_ROLE_LABEL[role] || (() => role))();
+    chip.addEventListener("click", () => {
+      agentSelectedRole = role;
+      for (const c of els.agentRoleChips.querySelectorAll(".agent-role-chip")) {
+        c.setAttribute("aria-pressed", c.dataset.role === role ? "true" : "false");
+      }
+    });
+    els.agentRoleChips.appendChild(chip);
+  }
+  if (roles.length === 1) {
+    agentSelectedRole = roles[0];
+    els.agentRoleChips
+      .querySelector(".agent-role-chip")
+      ?.setAttribute("aria-pressed", "true");
+  }
+}
+
+function setAgentLookupStatus(text, isError) {
+  if (!els.agentLookupStatus) return;
+  if (!text) {
+    els.agentLookupStatus.hidden = true;
+    els.agentLookupStatus.textContent = "";
+    return;
+  }
+  els.agentLookupStatus.hidden = false;
+  els.agentLookupStatus.textContent = text;
+  els.agentLookupStatus.classList.toggle("auth-error", !!isError);
+}
+
+async function lookupAgentForGate(user) {
+  if (!agentGate || !els.agentId) return;
+  const id = els.agentId.value.trim();
+  agentLookup = null;
+  agentSelectedRole = "";
+  paintAgentRoles([]);
+  if (!id) {
+    setAgentLookupStatus("");
+    return;
+  }
+  setBusy(true);
+  try {
+    const token = await user.getIdToken();
+    const q = new URLSearchParams();
+    if (agentGate.line.booksId) q.set("books_id", agentGate.line.booksId);
+    const res = await fetch(
+      `${CLOUD_API_BASE}/v1/agents/${encodeURIComponent(id)}${q.toString() ? `?${q}` : ""}`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setAgentLookupStatus(
+        body.error || T("acct_agent_not_found", "No active agent with that id."),
+        true
+      );
+      return;
+    }
+    const roles = Array.isArray(body.allowed_roles) ? body.allowed_roles : [];
+    agentLookup = {
+      agentId: body.agent_id || id,
+      displayName: body.display_name || "",
+      roles,
+    };
+    if (!roles.length) {
+      setAgentLookupStatus(
+        T(
+          "acct_agent_no_roles",
+          "This agent has no purchase role available for this shop."
+        ),
+        true
+      );
+      paintAgentRoles([]);
+      return;
+    }
+    const name = agentLookup.displayName || agentLookup.agentId;
+    setAgentLookupStatus(T("acct_agent_found", "{name}").replace("{name}", name), false);
+    paintAgentRoles(roles);
+  } catch (err) {
+    console.warn("agent lookup:", err?.message || err);
+    setAgentLookupStatus(T("acct_agent_not_found", "No active agent with that id."), true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function finishAgentGate(user, withAgent) {
+  if (!agentGate) return;
+  const { line, provider, markedLine } = agentGate;
+  let agentId;
+  let purchaseRole;
+  if (withAgent) {
+    const typed = (els.agentId?.value || "").trim();
+    if (!typed) {
+      setAgentLookupStatus(T("acct_agent_not_found", "No active agent with that id."), true);
+      return;
+    }
+    if (!agentLookup || agentLookup.agentId.toLowerCase() !== typed.toLowerCase()) {
+      await lookupAgentForGate(user);
+      if (!agentLookup || !agentLookup.roles.length) return;
+    }
+    if (!agentSelectedRole || !agentLookup.roles.includes(agentSelectedRole)) {
+      setAgentLookupStatus(
+        T("acct_agent_pick_role", "Choose how the agent helped."),
+        true
+      );
+      return;
+    }
+    agentId = agentLookup.agentId;
+    purchaseRole = agentSelectedRole;
+  }
+  hideAgentGate();
+  try {
+    await startCheckout(user, line.offer, provider, {
+      quotaGb: line.quotaGb,
+      speedMbps: line.speedMbps,
+      booksId: line.booksId,
+      agentId,
+      purchaseRole,
+      onAnswered: clearCheckoutAddress,
+    });
+  } catch (err) {
+    console.warn("auto checkout:", err?.message || err);
+    giveUpCheckoutMark(markedLine || line);
+    showError(T("acct_checkout_failed", "Checkout failed"));
+    setBusy(false);
+  }
+}
+
 /** Start the checkout the address asks for: judged once more right before
  * (the cart or another tab may have changed while the account was read).
  * Until the cloud has answered the checkout call the request stays in the
- * address, so a reload asks again. */
+ * address, so a reload asks again. Optional agent id + role are collected
+ * on the account page before payment starts. */
 async function autoCheckout(user, markedLine) {
   const step = judgeAutoCheckout(true);
   if (step.action !== "start") {
@@ -756,12 +932,19 @@ async function autoCheckout(user, markedLine) {
       showError(T("acct_billing_off", "Billing is not enabled on the cloud API yet."));
       return;
     }
-    await startCheckout(user, line.offer, provider, {
-      quotaGb: line.quotaGb,
-      speedMbps: line.speedMbps,
-      booksId: line.booksId,
-      onAnswered: clearCheckoutAddress,
-    });
+    if (!els.cardAgent) {
+      await startCheckout(user, line.offer, provider, {
+        quotaGb: line.quotaGb,
+        speedMbps: line.speedMbps,
+        booksId: line.booksId,
+        onAnswered: clearCheckoutAddress,
+      });
+      return;
+    }
+    hideAgentGate();
+    agentGate = { user, line, provider, markedLine: line };
+    els.cardAgent.hidden = false;
+    els.cardAgent.scrollIntoView({ block: "nearest", behavior: "smooth" });
   } catch (err) {
     // The raw error is for developers (console); the customer reads it in
     // their language.
@@ -925,6 +1108,8 @@ async function startCheckout(user, planId, provider, opts = {}) {
         quotaGb: opts.quotaGb,
         speedMbps: opts.speedMbps,
         booksId: opts.booksId,
+        agentId: opts.agentId,
+        purchaseRole: opts.purchaseRole,
       },
       provider
     );
@@ -1224,6 +1409,8 @@ function renderSession(user) {
     paintSessionText(user);
     void syncCloudAccount(user);
   } else {
+    if (agentGate?.line) giveUpCheckoutMark(agentGate.line);
+    hideAgentGate();
     els.gate.hidden = false;
     els.session.hidden = true;
     paintSessionText(null);
@@ -1574,6 +1761,30 @@ function wire() {
   $("form-sms")?.addEventListener("submit", (e) => void confirmSms(e));
   $("btn-signout")?.addEventListener("click", () => voidAsync(doSignOut()));
   $("form-password")?.addEventListener("submit", (e) => void handlePasswordSave(e));
+  els.btnAgentLookup?.addEventListener("click", () => {
+    const u = auth.currentUser;
+    if (u) voidAsync(lookupAgentForGate(u));
+  });
+  els.agentId?.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const u = auth.currentUser;
+    if (u) voidAsync(lookupAgentForGate(u));
+  });
+  els.agentId?.addEventListener("input", () => {
+    agentLookup = null;
+    agentSelectedRole = "";
+    paintAgentRoles([]);
+    setAgentLookupStatus("");
+  });
+  els.btnAgentContinue?.addEventListener("click", () => {
+    const u = auth.currentUser;
+    if (u) voidAsync(finishAgentGate(u, true));
+  });
+  els.btnAgentSkip?.addEventListener("click", () => {
+    const u = auth.currentUser;
+    if (u) voidAsync(finishAgentGate(u, false));
+  });
   wireSoftHomeLinks();
 
   els.btnLinkGoogle?.addEventListener("click", () => voidAsync(linkProvider(googleProvider())));

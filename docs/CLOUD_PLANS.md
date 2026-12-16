@@ -115,24 +115,82 @@ Sales-led yearly amount, quota, speed, and support terms. May sit below the
 self-serve minimum or above any slider point. Still tax-exclusive raw + tax at
 the gateway. Never a self-serve fixed SKU.
 
-### 2.4 Remote-agent pay (Gotigin → agent only — **not** customer-facing)
+### 2.4 Agent commission (Gotigin → agent — **not** customer-facing)
 
-Decided **2026-12-15**. This is **how Gotigin compensates remote agents**.
-Shops never see designations, never buy “support commission,” and never get
-a separate line for it. A remote agent may cover **sales**, **support**, or
-**both**; Gotigin pays them a % of that order’s **selling price**:
+Decided **2026-12-15**; naming and purchase-role model locked **2026-12-16**.
+Shops never buy commission and never see these labels on marketing copy.
 
-| Responsibilities | Designation (internal) | Commission of selling price |
+**Agent** = an internal person (capability type on their profile — rarely
+changes). **Purchase role** = what the **customer selects** on that payment
+(drives the %). One agent can serve many shops with different mixes without
+changing their type.
+
+| Purchase role (on the payment) | Commission of selling price |
+| --- | --- |
+| **Sales** | **10%** |
+| **Support** | **10%** |
+| **Sales & Support** | **20%** (10% + 10%) |
+
+Keep **percent only** in plans. Pay comes from Gotigin’s margin after the
+shop has paid list (+ tax at the gateway). Snapshot role + rate at pay
+time — never rewrite old rows when an agent’s type later changes.
+
+### 2.5 Two planes + checkout attribution (implement this)
+
+**Hard rule:** anyone who signs in on the **public product website**
+(`/account`, `/shop`) is a **customer** only. Internal people (location
+staff, agents, salaried remote, franchise) live in a **separate** Auth and
+account pool — never rows in customer `accounts`.
+
+#### Plane A — Customers (exists)
+
+Firebase Auth + `khaynjo-cloud` customer tables. At checkout the customer
+may enter the agent’s public **agent id** and choose a **purchase role**.
+
+#### Plane B — Internal people
+
+Stable `person_id` (accounting key; not email). Login email assigned by
+Gotigin (`username@khaynjo.com` for Khaynjo). Kind includes `agent` (also
+`location_staff`, `salaried_remote`, `franchise`). Agents also have:
+
+- **Agent type** (capability — what options they may offer):
+  - `sales` — Sales only
+  - `support` — Support only
+  - `sales_and_support` — Sales, Support, or Sales & Support
+- Public **agent id** (what the customer types — same identity the agent
+  shares; not a second vanity “code”).
+
+#### Options the customer may pick
+
+Intersect **agent type** with **shop state**:
+
+| Agent type | First live-cloud buy | Already purchased (active / renewing) |
 | --- | --- | --- |
-| Sales + support | **Regional Onsite Support Executive** | **20%** (10% + 10%) |
-| Sales only | **Regional Sales Executive** | **10%** |
-| Support only | **Regional Support Executive** | **10%** |
+| Sales | **Sales** only | *(no agent role — sales not offered)* |
+| Support | **Support** only | **Support** only |
+| Sales & Support | **Sales** · **Support** · **Sales & Support** | **Support** only |
 
-Pay = that % of the order’s selling price (ex-tax list). Comes out of
-Gotigin’s margin after the shop has already paid list (+ tax at the
-gateway). Keep **percent only** in plans — do not hard-code rupee
-examples that drift when list prices move. Do not put this table on
-shop, account, or marketing copy.
+“Already purchased” = the shop already has live cloud in term or grace.
+Sales and Sales & Support are hidden then — only Support remains (when the
+agent type allows it).
+
+- No agent id → no commission row.
+- Unknown / suspended / non-agent id → refuse checkout.
+- Role not allowed for that agent + shop state → refuse checkout.
+
+On paid activation: append-only commission ledger row (`pending`/`owed`;
+hold period before payable is fine). Idempotent per checkout. Reversals =
+new rows, never edits.
+
+#### Build order
+
+1. ~~Internal people + agent fields + public agent id (ops-created).~~ **Done** — migration `0013`, `POST /v1/ops/agents` (`KHAYNJO_OPS_TOKEN` / `scripts/create-agent.sh`). Plane B Auth still later.
+2. ~~Checkout: `agent_id` + `purchase_role`; validate; store on checkout.~~ **Done**
+3. ~~On pay: ledger row with snapshotted role + rate.~~ **Done**
+4. ~~Shop/account UI: agent id + role chips (filtered as above).~~ **Done** (khaynjo.com account gate)
+5. ~~Internal owed list~~ **Done** (read-only `GET /v1/ops/commissions`). **Payouts later** (needs owner process).
+
+Do not put agent types, ids, or owed amounts on public marketing pages.
 
 ---
 

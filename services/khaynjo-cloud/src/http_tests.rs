@@ -39,8 +39,12 @@ type Got = (u16, String);
 impl Api {
     /// Serve the router on a free loopback port. `billing` is the service's
     /// billing configuration, given as pairs so nothing is read from (or
-    /// written to) the environment.
+    /// written to) the environment. Ops routes use `test-ops-token`.
     async fn start(billing: &[(&str, &str)]) -> Api {
+        Self::start_ops(billing, Some("test-ops-token")).await
+    }
+
+    async fn start_ops(billing: &[(&str, &str)], ops_token: Option<&str>) -> Api {
         // Sign-in for these tests is the debug-build dev token
         // (`Bearer dev:<uid>:<email>`); no Firebase, no network.
         static DEV_TOKENS: Once = Once::new();
@@ -64,6 +68,7 @@ impl Api {
                 account_url: "http://127.0.0.1/account".into(),
                 smtp_url: None,
             },
+            ops_token: ops_token.map(str::to_string).filter(|s| !s.is_empty()),
         });
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
@@ -89,6 +94,25 @@ impl Api {
         }
         let res = req.send().await.unwrap();
         (res.status().as_u16(), res.text().await.unwrap())
+    }
+
+    /// Ops routes: `X-Ops-Token: test-ops-token` (or whatever `start_ops` set).
+    async fn ops(&self, method: &str, path: &str, body: Option<Value>) -> Got {
+        let mut req = self
+            .http
+            .request(method.parse().unwrap(), format!("{}{path}", self.base))
+            .header("X-Ops-Token", "test-ops-token");
+        if let Some(body) = body {
+            req = req.json(&body);
+        }
+        let res = req.send().await.unwrap();
+        (res.status().as_u16(), res.text().await.unwrap())
+    }
+
+    async fn ops_ok(&self, method: &str, path: &str, body: Option<Value>) -> Value {
+        let (status, text) = self.ops(method, path, body).await;
+        assert!((200..300).contains(&status), "ops {method} {path}: {status} {text}");
+        serde_json::from_str(&text).unwrap_or_else(|_| panic!("ops {method} {path}: not JSON: {text}"))
     }
 
     /// A request whose headers and body are given as they go on the wire.
@@ -395,6 +419,7 @@ async fn pg_every_refusal_is_json_with_a_code() {
         ("GET", "/v1/pricing".into(), None),
         ("GET", "/v1/me/subscription".into(), None),
         ("GET", "/v1/billing/config".into(), None),
+        ("GET", "/v1/agents/ag_x".into(), None),
         ("POST", "/v1/billing/checkout".into(), Some(json!({ "plan_id": "live_cloud" }))),
         ("POST", "/v1/billing/confirm".into(), Some(json!({ "transaction_id": "txn_x" }))),
         ("POST", "/v1/billing/sandbox/complete".into(), Some(json!({ "checkout_id": nowhere }))),
@@ -1574,4 +1599,189 @@ async fn pg_the_answer_says_what_a_payment_did() {
     let older = Uuid::parse_str(older.as_str().unwrap()).unwrap();
     assert_eq!(api.checkout_status(older).await, "superseded");
     assert_eq!(api.entitlement(owner, shop).await["plan_id"], json!("live_cloud"));
+}
+
+/// Agent attribution: lookup roles, checkout validation, commission on pay.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_agent_attribution_and_commission() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let shop = api.shop(owner, Some("Agent shop")).await;
+
+    refused(
+        "ops without token",
+        api.send(
+            "POST",
+            "/v1/ops/agents",
+            Some(owner),
+            Some(json!({
+                "agent_id": "ag_nope",
+                "login_email": "nope@khaynjo.com",
+                "agent_type": "sales",
+            })),
+        )
+        .await,
+        401,
+        "unauthorized",
+    );
+
+    let created = api
+        .ops_ok(
+            "POST",
+            "/v1/ops/agents",
+            Some(json!({
+                "agent_id": "ag_Demo",
+                "login_email": "demo@khaynjo.com",
+                "display_name": "Demo Agent",
+                "agent_type": "sales_and_support",
+            })),
+        )
+        .await;
+    assert_eq!(created["agent_id"], json!("ag_Demo"));
+    assert_eq!(created["agent_type"], json!("sales_and_support"));
+
+    let look = api
+        .ok(
+            "GET",
+            &format!("/v1/agents/ag_demo?books_id={shop}"),
+            owner,
+            None,
+        )
+        .await;
+    assert_eq!(look["already_purchased"], json!(false));
+    assert_eq!(
+        look["allowed_roles"],
+        json!(["sales", "support", "sales_and_support"])
+    );
+
+    refused(
+        "unknown agent at checkout",
+        api.send(
+            "POST",
+            "/v1/billing/checkout",
+            Some(owner),
+            Some(json!({
+                "plan_id": "live_cloud",
+                "books_id": shop,
+                "agent_id": "ag_missing",
+                "purchase_role": "sales",
+            })),
+        )
+        .await,
+        400,
+        "agent_not_found",
+    );
+    refused(
+        "role not offered",
+        api.send(
+            "POST",
+            "/v1/billing/checkout",
+            Some(owner),
+            Some(json!({
+                "plan_id": "live_cloud",
+                "books_id": shop,
+                "agent_id": "ag_demo",
+                "purchase_role": "not_a_role",
+            })),
+        )
+        .await,
+        400,
+        "agent_role_not_allowed",
+    );
+
+    let paid = api
+        .buy(
+            owner,
+            json!({
+                "plan_id": "live_cloud",
+                "books_id": shop,
+                "agent_id": "ag_demo",
+                "purchase_role": "sales",
+            }),
+        )
+        .await;
+    assert_eq!(paid["outcome"], json!("activated"), "{paid}");
+
+    let owed: i64 = sqlx::query_scalar(
+        r#"
+        SELECT owed_paise FROM agent_commission_entries
+        WHERE checkout_id = (
+            SELECT checkout_id FROM billing_checkouts
+            WHERE books_id = $1 AND status = 'completed'
+            ORDER BY created_at DESC LIMIT 1
+        )
+        "#,
+    )
+    .bind(shop)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap();
+    // Min live ₹10,000.05 → 10% sales = 100_000 paise (integer trunc).
+    assert_eq!(owed, 100_000, "10% of min live list");
+
+    let list = api.ops_ok("GET", "/v1/ops/commissions?limit=10", None).await;
+    let entries = list["entries"].as_array().unwrap();
+    assert!(!entries.is_empty(), "{list}");
+    assert_eq!(entries[0]["agent_id"], json!("ag_Demo"));
+    assert_eq!(entries[0]["purchase_role"], json!("sales"));
+    assert_eq!(entries[0]["owed_paise"], json!(100_000));
+
+    // Already purchased → only Support for sales_and_support agents.
+    let look2 = api
+        .ok(
+            "GET",
+            &format!("/v1/agents/ag_demo?books_id={shop}"),
+            owner,
+            None,
+        )
+        .await;
+    assert_eq!(look2["already_purchased"], json!(true));
+    assert_eq!(look2["allowed_roles"], json!(["support"]));
+    refused(
+        "sales hidden after purchase",
+        api.send(
+            "POST",
+            "/v1/billing/checkout",
+            Some(owner),
+            Some(json!({
+                "plan_id": "live_cloud",
+                "books_id": shop,
+                "agent_id": "ag_demo",
+                "purchase_role": "sales",
+            })),
+        )
+        .await,
+        400,
+        "agent_role_not_allowed",
+    );
+}
+
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_ops_disabled_without_token() {
+    let api = &Api::start_ops(MOCK_BILLING, None).await;
+    refused(
+        "ops create when unset",
+        api.send(
+            "POST",
+            "/v1/ops/agents",
+            None,
+            Some(json!({
+                "agent_id": "ag_x",
+                "login_email": "x@khaynjo.com",
+                "agent_type": "sales",
+            })),
+        )
+        .await,
+        503,
+        "ops_disabled",
+    );
+    refused(
+        "ops list when unset",
+        api.send("GET", "/v1/ops/commissions", None, None).await,
+        503,
+        "ops_disabled",
+    );
 }

@@ -132,6 +132,25 @@
         <div id="plan-list" class="plan-list"></div>
       </section>
 
+      <section class="auth-card" id="card-agent" aria-labelledby="agent-heading" hidden>
+        <h2 id="agent-heading" data-i18n="acct_agent_heading">Agent (optional)</h2>
+        <p class="auth-hint" data-i18n="acct_agent_hint">If an agent helped you, enter their agent id. That pays them from Gotigin — nothing extra on your bill.</p>
+        <label for="acct-agent-id" data-i18n="acct_agent_id">Agent id</label>
+        <div class="agent-id-row">
+          <input id="acct-agent-id" type="text" autocomplete="off" maxlength="64" spellcheck="false" />
+          <button type="button" class="btn btn-ghost" id="btn-agent-lookup" data-i18n="acct_agent_look_up">Look up</button>
+        </div>
+        <p class="auth-hint" id="agent-lookup-status" hidden></p>
+        <div id="agent-role-wrap" hidden>
+          <p class="auth-hint" data-i18n="acct_agent_role">How they helped</p>
+          <div id="agent-role-chips" class="agent-role-chips" role="group" aria-label="Purchase role"></div>
+        </div>
+        <div class="auth-actions agent-actions">
+          <button type="button" class="btn btn-primary" id="btn-agent-continue" data-i18n="acct_agent_continue">Continue to payment</button>
+          <button type="button" class="btn btn-ghost" id="btn-agent-skip" data-i18n="acct_agent_skip">Continue without an agent</button>
+        </div>
+      </section>
+
       <section class="auth-card" id="card-password" aria-labelledby="password-heading">
         <h2 id="password-heading" data-i18n="acct_password">Password</h2>
         <p class="auth-hint" id="password-hint"></p>

@@ -83,8 +83,11 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/plans` | — | offer catalog (free / live_cloud / legacy support_only / custom); self-serve checkout is live_cloud only |
 | GET | `/v1/pricing` | — | configure rates (floor, ₹/GB, ₹/Mbps, support, steps) |
 | GET | `/v1/me/subscription` | — | the account's latest checkout (a template — **not** a shop's entitlement; read that from `/v1/sync/books`) |
+| GET | `/v1/agents/{agent_id}` | — | signed-in lookup: agent type + `allowed_roles` (optional `?books_id=` for already-purchased filter) |
+| POST | `/v1/ops/agents` | — | **ops** (`X-Ops-Token` / `Bearer ops:…` = `KHAYNJO_OPS_TOKEN`): create an internal agent |
+| GET | `/v1/ops/commissions` | — | **ops**: pending/owed commission ledger (read-only; payouts later) |
 | GET | `/v1/billing/config` | — | sandbox/live + providers |
-| POST | `/v1/billing/checkout` | — | start Paddle (or mock): `plan_id`, and for `live_cloud` the shop's `books_id` (+ `quota_gb`, `speed_mbps`) |
+| POST | `/v1/billing/checkout` | — | start Paddle (or mock): `plan_id`, and for `live_cloud` the shop's `books_id` (+ `quota_gb`, `speed_mbps`); optional `agent_id` + `purchase_role` |
 | POST | `/v1/billing/confirm` | — | activate after overlay pay: `transaction_id` of a checkout this account started here, then asked of Paddle's API; answers `ok`, `plan_id`, `ends_at`, `outcome` |
 | POST | `/v1/billing/sandbox/complete` | — | complete a mock checkout: `checkout_id` (sandbox + `BILLING_ALLOW_MOCK=1` only); answers `ok`, `plan_id`, `status`, `ends_at`, `outcome` |
 | POST | `/v1/billing/webhooks/paddle` | — | hosted/webhook activation (`Paddle-Signature`, no sign-in): `transaction.completed` of a checkout this service made; any other signed event is answered 200 and changes nothing |
@@ -285,7 +288,10 @@ the client gets `internal` or `gateway`.
 | `shop_busy` | 503 (with `Retry-After`) | push or destroy: another change to the shop's cloud copy held it for 5 s; nothing was changed — try again |
 | `billing_disabled` | 503 | billing is switched off on this API |
 | `provider_unavailable` | 503 or 400 | the payment provider (or the sandbox mock) is not set up on this API for what was asked |
-| `unknown_offer` | 400 | not an offer sold through checkout (only `live_cloud` and `support_only` are) |
+| `unknown_offer` | 400 | not an offer sold through self-serve checkout (`live_cloud` only) |
+| `agent_not_found` | 400 / 404 | checkout named an agent id that is unknown, suspended, or not an agent; lookup 404 when no active agent |
+| `agent_role_not_allowed` | 400 | purchase role not allowed for that agent type and shop state |
+| `ops_disabled` | 503 | ops routes need `KHAYNJO_OPS_TOKEN` (unset) |
 | `books_id_required` | 400 | `live_cloud` is bought for one shop: send its `books_id` |
 | `books_not_registered` | 400 | the shop is not registered yet (`POST /v1/sync/books` comes first) |
 | `invalid_books_id` | 400 | checkout: `books_id` is not a shop id |

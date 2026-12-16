@@ -434,6 +434,37 @@ assert.deepEqual(checkoutPayload({ offer: "support_only", booksId: shopC }, "pad
   provider: "paddle",
   books_id: shopC,
 });
+// Agent attribution: both fields or neither (partial is ignored here; API refuses).
+assert.deepEqual(
+  checkoutPayload(
+    {
+      offer: "live_cloud",
+      quotaGb: 10,
+      speedMbps: 2.5,
+      booksId: shopA,
+      agentId: "  ag_demo  ",
+      purchaseRole: "sales",
+    },
+    "paddle"
+  ),
+  {
+    plan_id: "live_cloud",
+    provider: "paddle",
+    quota_gb: 10,
+    speed_mbps: 2.5,
+    books_id: shopA,
+    agent_id: "ag_demo",
+    purchase_role: "sales",
+  }
+);
+assert.deepEqual(
+  checkoutPayload(
+    { offer: "support_only", booksId: shopC, agentId: "ag_demo" },
+    "paddle"
+  ),
+  { plan_id: "support_only", provider: "paddle", books_id: shopC },
+  "agent id alone is not sent"
+);
 
 // --- The account page starts only a line the cart still holds (F1) --------
 {
