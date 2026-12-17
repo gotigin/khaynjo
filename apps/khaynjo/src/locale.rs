@@ -2422,6 +2422,34 @@ mod tests {
         assert_ne!(t("hi", "cash"), t("en", "cash"));
     }
 
+    /// UTF-8 read back as Latin-1 or Windows-1252 and saved again: the bytes
+    /// of "—" (E2 80 94) turn into U+00E2 and two C1 controls, or into
+    /// U+00E2 U+20AC U+201D; "·" into U+00C2 U+00B7; "é" into U+00C3 U+00A9.
+    /// The C1 controls draw as empty boxes. Nobody types a C1 control, nor
+    /// U+00C2 or U+00C3 right before a Latin-1 sign, nor U+00E2 right before
+    /// the euro sign. The picker tiles drew “name” and "On the menu · ₹"
+    /// this way from the first commit until 2026-12-17
+    /// (`widgets/pick_lists.rs`). Same rule as
+    /// `sites/_shared/i18n/site_i18n.rs` `checks::mojibake_flaw`.
+    fn mojibake_flaw(text: &str) -> Option<&'static str> {
+        let mut prev: Option<char> = None;
+        for c in text.chars() {
+            if ('\u{80}'..='\u{9F}').contains(&c) {
+                return Some("a C1 control character (UTF-8 read back as Latin-1)");
+            }
+            let read_back = match prev {
+                Some('\u{C2}') | Some('\u{C3}') => ('\u{A0}'..='\u{BF}').contains(&c),
+                Some('\u{E2}') => c == '\u{20AC}',
+                _ => false,
+            };
+            if read_back {
+                return Some("UTF-8 read back as Latin-1 or Windows-1252 (mojibake)");
+            }
+            prev = Some(c);
+        }
+        None
+    }
+
     /// Why `text` is not stored the way a person types it, if it is not.
     /// Same rules as `sites/_shared/i18n/site_i18n.rs` `checks::stored_text_flaw`.
     ///
@@ -2438,7 +2466,8 @@ mod tests {
     ///   Thaana letter starts a reversed word.
     ///
     /// An escape spelled out as text (`u200d` in place of the joiner) shows
-    /// as those letters.
+    /// as those letters, and text read back in the wrong encoding shows as
+    /// junk (`mojibake_flaw`).
     fn stored_text_flaw(text: &str) -> Option<&'static str> {
         let lower = text.to_ascii_lowercase();
         if lower.contains("\\u")
@@ -2447,6 +2476,9 @@ mod tests {
                 .any(|e| lower.contains(e))
         {
             return Some("an escape spelled out as text");
+        }
+        if let Some(why) = mojibake_flaw(text) {
+            return Some(why);
         }
         let hebrew_letter = |c: char| ('\u{05D0}'..='\u{05EA}').contains(&c);
         let thaana_letter = |c: char| ('\u{0780}'..='\u{07A5}').contains(&c) || c == '\u{07B1}';
@@ -2481,9 +2513,12 @@ mod tests {
             "ޚައިންޖޯ އެކައުންޓް",
             "ނަން (އިޚްތިޔާރީ)",
             "Signed in as {user} · {plan}",
+            "“Masala Chai” · Café ₹20 — Crème brûlée…",
+            "SÃO PAULO · ÂME · Ângulo · Âu Cơ",
         ] {
             assert_eq!(stored_text_flaw(typed), None, "{typed}");
         }
+        // Written with escapes so the source scan below does not trip on them.
         for broken in [
             "ﺔﻴﺣ ﺔﺑﺎﺤﺳ",
             "יח ןנע",
@@ -2491,9 +2526,50 @@ mod tests {
             "(ީރާޔިތްޚިއ) ްނަނ",
             "සක්u200dරිය",
             "ప్లాన్U200Cని",
+            "\u{E2}\u{80}\u{9C}Masala Chai\u{E2}\u{80}\u{9D}",
+            "On the menu \u{C2}\u{B7} \u{20B9}20",
+            "Done \u{C2}\u{B7} \u{E2}\u{20AC}\u{A6}",
+            "Caf\u{C3}\u{A9}",
         ] {
             assert!(stored_text_flaw(broken).is_some(), "{broken}");
         }
+    }
+
+    /// The crate's own sources and docs are stored as typed too: strings in
+    /// code (a `format!` title, a status line) are not in any pack, so the
+    /// pack test never saw `widgets/pick_lists.rs` drawing “name” as
+    /// mojibake. Every `.rs` and `.md` file under `src/`, `tests/` and
+    /// `docs/` is checked line by line.
+    #[test]
+    fn every_source_file_is_stored_as_typed() {
+        fn walk(dir: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
+            let Ok(entries) = std::fs::read_dir(dir) else { return };
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    walk(&path, out);
+                } else if path.extension().is_some_and(|e| e == "rs" || e == "md") {
+                    out.push(path);
+                }
+            }
+        }
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let mut files = Vec::new();
+        for sub in ["src", "tests", "docs"] {
+            walk(&root.join(sub), &mut files);
+        }
+        assert!(files.len() > 50, "source scan found only {} files", files.len());
+        let mut problems = Vec::new();
+        for file in &files {
+            let text = std::fs::read_to_string(file).unwrap();
+            for (n, line) in text.lines().enumerate() {
+                if let Some(why) = mojibake_flaw(line) {
+                    let shown = file.strip_prefix(root).unwrap_or(file).display();
+                    problems.push(format!("{shown}:{}: {why}", n + 1));
+                }
+            }
+        }
+        assert!(problems.is_empty(), "{} lines not stored as typed:\n{}", problems.len(), problems.join("\n"));
     }
 
     #[test]
@@ -2512,6 +2588,97 @@ mod tests {
             }
         }
         assert!(problems.is_empty(), "{} rows not stored as typed:\n{}", problems.len(), problems.join("\n"));
+    }
+
+    /// The writing system of a letter, for `every_pack_is_written_in_its_own_script`
+    /// (call it on alphabetic characters only: digits, dandas and Arabic
+    /// punctuation are shared between scripts).
+    fn letter_script(c: char) -> Option<&'static str> {
+        Some(match c as u32 {
+            0x41..=0x5A | 0x61..=0x7A | 0xC0..=0x24F | 0x1E00..=0x1EFF => "Latin",
+            0x370..=0x3FF | 0x1F00..=0x1FFF => "Greek",
+            0x400..=0x52F => "Cyrillic",
+            0x530..=0x58F => "Armenian",
+            0x590..=0x5FF => "Hebrew",
+            0x600..=0x6FF | 0x750..=0x77F | 0x8A0..=0x8FF => "Arabic",
+            0x780..=0x7BF => "Thaana",
+            0x900..=0x97F => "Devanagari",
+            0x980..=0x9FF => "Bengali",
+            0xA00..=0xA7F => "Gurmukhi",
+            0xA80..=0xAFF => "Gujarati",
+            0xB00..=0xB7F => "Odia",
+            0xB80..=0xBFF => "Tamil",
+            0xC00..=0xC7F => "Telugu",
+            0xC80..=0xCFF => "Kannada",
+            0xD00..=0xD7F => "Malayalam",
+            0xD80..=0xDFF => "Sinhala",
+            0xE00..=0xE7F => "Thai",
+            0xE80..=0xEFF => "Lao",
+            0xF00..=0xFFF => "Tibetan",
+            0x1000..=0x109F => "Myanmar",
+            0x10A0..=0x10FF => "Georgian",
+            0x1100..=0x11FF | 0x3130..=0x318F | 0xAC00..=0xD7AF => "Hangul",
+            0x1200..=0x139F => "Ethiopic",
+            0x1780..=0x17FF => "Khmer",
+            0x1C50..=0x1C7F => "Ol Chiki",
+            0xAAE0..=0xAAFF | 0xABC0..=0xABFF => "Meetei Mayek",
+            0x3040..=0x30FF | 0x3400..=0x4DBF | 0x4E00..=0x9FFF => "CJK",
+            _ => return None,
+        })
+    }
+
+    /// A pack is read in its own script: no row may hold a letter of another
+    /// one (Latin is always fine — brand names, UPI, GST). A pack's script is
+    /// the one most of its letters use. Found 2026-12-17: Khasi and Mizo
+    /// (Latin) showed the Lock-screen cloud sign-in in Hindi Devanagari, the
+    /// Kokborok bill preview was Devanagari, Lao spelt "unlock" with a Thai
+    /// syllable and a Khmer bill tip held a Lao one. Single look-alike letters
+    /// too: a Bengali ল in Marathi "अनলॉक" (its vowel sign cannot join it), a
+    /// Cyrillic К opening Armenian "Կանչել", Gujarati letters in Assamese and
+    /// Punjabi words and a Gurmukhi ਣ in Dogri.
+    #[test]
+    fn every_pack_is_written_in_its_own_script() {
+        let letters = |text: &str| {
+            let mut out = Vec::new();
+            let mut in_placeholder = false;
+            for c in text.chars() {
+                match c {
+                    '{' => in_placeholder = true,
+                    '}' => in_placeholder = false,
+                    c if !in_placeholder && c.is_alphabetic() => out.extend(letter_script(c)),
+                    _ => {}
+                }
+            }
+            out
+        };
+        let mut problems = Vec::new();
+        for code in needed_tables() {
+            let Some((text, table)) = loaded_table(code) else { continue };
+            let mut counts = std::collections::BTreeMap::<&str, usize>::new();
+            for value in table.values() {
+                for s in letters(value) {
+                    *counts.entry(s).or_default() += 1;
+                }
+            }
+            let latin = counts.get("Latin").copied().unwrap_or(0);
+            let own = counts
+                .iter()
+                .filter(|(s, _)| **s != "Latin")
+                .max_by_key(|(_, n)| **n)
+                .filter(|(_, n)| **n * 2 > latin)
+                .map_or("Latin", |(s, _)| *s);
+            for key in text
+                .lines()
+                .filter(|l| !l.is_empty() && !l.starts_with('#'))
+                .filter_map(|l| l.split_once('\t').map(|(k, _)| k))
+            {
+                let foreign: Vec<&str> = letters(table[key]).into_iter().filter(|s| *s != own && *s != "Latin").collect();
+                if let Some(first) = foreign.first() {
+                    problems.push(format!("{code} ({own})/{key}: {} letter(s) in {first}", foreign.len()));
+                }
+            }
+        }
+        assert!(problems.is_empty(), "{} rows in another script:\n{}", problems.len(), problems.join("\n"));
     }
 
     /// Every character of every translation has a glyph in the WorldFonts

@@ -1118,6 +1118,31 @@ pub mod checks {
         assert!(problems.is_empty(), "site packs:\n{}", problems.join("\n"));
     }
 
+    /// UTF-8 read back as Latin-1 or Windows-1252 and saved again: the bytes
+    /// of "—" (E2 80 94) turn into U+00E2 and two C1 controls, or into
+    /// U+00E2 U+20AC U+201D; "·" into U+00C2 U+00B7; "é" into U+00C3 U+00A9.
+    /// Nobody types a C1 control, nor U+00C2 or U+00C3 right before a
+    /// Latin-1 sign, nor U+00E2 right before the euro sign. Same rule as the
+    /// app's `locale.rs` `mojibake_flaw` (the app's picker tiles had it).
+    pub fn mojibake_flaw(text: &str) -> Option<&'static str> {
+        let mut prev: Option<char> = None;
+        for c in text.chars() {
+            if ('\u{80}'..='\u{9F}').contains(&c) {
+                return Some("a C1 control character (UTF-8 read back as Latin-1)");
+            }
+            let read_back = match prev {
+                Some('\u{C2}') | Some('\u{C3}') => ('\u{A0}'..='\u{BF}').contains(&c),
+                Some('\u{E2}') => c == '\u{20AC}',
+                _ => false,
+            };
+            if read_back {
+                return Some("UTF-8 read back as Latin-1 or Windows-1252 (mojibake)");
+            }
+            prev = Some(c);
+        }
+        None
+    }
+
     /// Why `text` is not stored the way a person types it, if it is not.
     ///
     /// The browser shapes and bidi-orders text itself (and `rtl_marks` only
@@ -1132,7 +1157,8 @@ pub mod checks {
     ///   Thaana letter starts a reversed word.
     ///
     /// An escape spelled out as text (`u200d` in place of the joiner) shows
-    /// on the page as those letters.
+    /// on the page as those letters, and text read back in the wrong
+    /// encoding shows as junk (`mojibake_flaw`).
     pub fn stored_text_flaw(text: &str) -> Option<&'static str> {
         let lower = text.to_ascii_lowercase();
         if lower.contains("\\u")
@@ -1141,6 +1167,9 @@ pub mod checks {
                 .any(|e| lower.contains(e))
         {
             return Some("an escape spelled out as text");
+        }
+        if let Some(why) = mojibake_flaw(text) {
+            return Some(why);
         }
         let hebrew_letter = |c: char| ('\u{05D0}'..='\u{05EA}').contains(&c);
         let thaana_letter = |c: char| ('\u{0780}'..='\u{07A5}').contains(&c) || c == '\u{07B1}';
@@ -1189,9 +1218,12 @@ pub mod checks {
             "ލައިވް ކްލައުޑް",
             "වින්\u{200d}යාස කිරීමට සාප්පුව විවෘත කරන්න",
             "Live cloud",
+            "“Masala Chai” · Café ₹20 — Crème brûlée…",
+            "SÃO PAULO · ÂME · Ângulo · Âu Cơ",
         ] {
             assert_eq!(stored_text_flaw(typed), None, "{typed}");
         }
+        // Mojibake written with escapes so no source holds it as text.
         for broken in [
             "ﺔﻴﺣ ﺔﺑﺎﺤﺳ",
             "יח ןנע",
@@ -1200,6 +1232,10 @@ pub mod checks {
             "(ީބީޖ) ާޓޯކ",
             "වින්u200dයාස කිරීමට",
             "പേയ്U200Cമെൻ്റ്",
+            "\u{E2}\u{80}\u{9C}Masala Chai\u{E2}\u{80}\u{9D}",
+            "On the menu \u{C2}\u{B7} \u{20B9}20",
+            "Done \u{C2}\u{B7} \u{E2}\u{20AC}\u{A6}",
+            "Caf\u{C3}\u{A9}",
         ] {
             assert!(stored_text_flaw(broken).is_some(), "{broken}");
         }
