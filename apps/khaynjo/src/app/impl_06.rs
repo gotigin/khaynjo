@@ -1853,7 +1853,7 @@ impl App {
             return;
         }
         if pin.len() < 4 {
-            self.set_status(cx, "Enter at least 4 digits, then OK");
+            self.set_status(cx, "Enter at least 4 digits, then Unlock");
             return;
         }
 

@@ -2158,7 +2158,7 @@ fn en(key: &str) -> String {
         "msg_the_shop" => "the shop",
         "msg_paired_with" => "Paired with {name} — sign in with your shop PIN",
         "msg_pin_wait" => "Too many wrong PINs — wait {secs}s, then try again",
-        "msg_pin_min_digits" => "Enter at least 4 digits, then OK",
+        "msg_pin_min_digits" => "Enter at least 4 digits, then Unlock",
         "msg_new_owner_pin_welcome" => "New Owner PIN set — welcome back, {name}",
         "msg_checking_pin" => "Checking your PIN with the shop…",
         "msg_offline_orders_wait" => "Offline — orders wait on this device until the Wi‑Fi is back",

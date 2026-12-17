@@ -137,7 +137,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(lock_staff_sheet_done))
             .set_text(cx, &s("pick_done"));
-        self.ui.button(cx, ids!(pin_ok)).set_text(cx, &s("ok"));
+        self.ui.button(cx, ids!(pin_ok)).set_text(cx, &s("unlock"));
         for path in [ids!(device_role_server), ids!(device_role_server_on)] {
             self.ui.button(cx, path).set_text(cx, &s("this_shop"));
         }
