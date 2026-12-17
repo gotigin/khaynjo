@@ -1517,3 +1517,277 @@ shop_ready	ร้าน​พร้อม​แล้ว — บัญชี​�
 cloud_sign_out_shop_device	ออก​จาก​ระบบ​ร้าน​บน​เครื่อง​ของ​ร้าน
 cloud_sign_out_owner_only	มี​แค่​เจ้าของ​ที่​นำ​ร้าน​นี้​ออก​จาก​คลาวด์ Khaynjo ได้
 cloud_sign_out_nothing	ร้าน​นี้​ยัง​ไม่​ได้​ลงชื่อ​เข้า​ใช้​คลาวด์ Khaynjo
+msg_storage_not_ready	ที่​เก็บ​ข้อมูล​ยัง​ไม่​พร้อม
+msg_storage_restart	ที่​เก็บ​ข้อมูล​ยัง​ไม่​พร้อม — ปิด​แล้ว​เปิด​แอป​ใหม่
+msg_staff_name_needed	พิมพ์​ชื่อ​พนักงาน​หรือ​ชื่อ​ผู้​ใช้ หรือ​เลือก​จาก​ราย​ชื่อ
+msg_username_shared	มี​หลาย​คนใช้​ชื่อ​ผู้​ใช้​นี้​ร่วม​กัน — แก้​การ​เข้า​สู่​ระบบ​ใน «ทีม»
+msg_several_named	มี​หลาย​คน​ชื่อ “{name}” — เลือก​จาก​ราย​ชื่อ หรือ​ใช้​ชื่อ​ผู้​ใช้​ของ​คน​นั้น
+msg_several_matches	มี​หลาย​คน​ที่​ตรง​กับ “{name}” — เลือก​จาก​ราย​ชื่อ หรือ​พิมพ์​ชื่อ​ผู้​ใช้​ของ​คน​นั้น
+msg_no_staff_matching	ไม่​พบ​พนักงาน​ที่​ตรง​กับ “{name}”
+msg_extra_tills_lan_failed	เปิด​เคาน์เตอร์​เสริม​แล้ว แต่​รอ​รับ​การ​เชื่อม​ต่อ​ทาง LAN ไม่​สำเร็จ: {error}
+msg_extra_tills_on	เปิด​เคาน์เตอร์​เสริม​แล้ว · รหัส​จับ​คู่ {code}
+msg_extra_tills_off	ปิด​เคาน์เตอร์​เสริม​แล้ว — อุปกรณ์​นี้​ยัง​เก็บ​บัญชี​ของ​ร้าน​อยู่
+msg_pair_type_address	พิมพ์​ที่​อยู่​และ​รหัส​จับ​คู่​ของ​เครื่อง​ของ​ร้าน
+msg_the_shop	ร้าน
+msg_paired_with	จับ​คู่​กับ {name} แล้ว — ลงชื่อ​เข้า​ใช้​ด้วย PIN ร้าน​ของ​คุณ
+msg_pin_wait	ใส่ PIN ผิด​หลาย​ครั้ง​เกิน​ไป — รอ {secs} วินาที แล้ว​ลอง​อีก​ครั้ง
+msg_pin_min_digits	ใส่​อย่าง​น้อย 4 หลัก แล้ว​กด «ตกลง»
+msg_new_owner_pin_welcome	ตั้ง PIN เจ้าของ​ใหม่​แล้ว — ยินดี​ต้อนรับ​กลับ {name}
+msg_checking_pin	กำลัง​ตรวจ​สอบ PIN ของ​คุณ​กับ​เครื่อง​ของ​ร้าน…
+msg_offline_orders_wait	ออฟ​ไลน์ — ออ​เด​อร์​จะ​รอ​อยู่​ใน​อุปกรณ์​นี้​จนกว่า Wi‑Fi จะ​กลับ​มา
+msg_cant_reach_server	ติดต่อ​เซิร์ฟเวอร์​ของ​ร้าน​ไม่​ได้ — ตรวจ​สอบ Wi‑Fi (หรือ​ปลด​ล็อก​หนึ่ง​ครั้ง​ขณะ​ออนไลน์ เพื่อ​ให้​อุปกรณ์​นี้​จำ PIN ของ​คุณ)
+msg_not_signed_in_here	{error} — และ​คน​นี้​ยัง​ไม่​เคย​ลงชื่อ​เข้า​ใช้บน​อุปกรณ์​นี้
+msg_pair_before_selling	จับ​คู่​กับ​เครื่อง​ของ​ร้าน​ก่อน​ขาย
+msg_welcome_finish_setup	ยินดี​ต้อนรับ {name} — ตั้ง​ค่า​ร้าน​ให้​เสร็จ
+msg_welcome_note	ยินดี​ต้อนรับ {name} · {note}
+msg_welcome	ยินดี​ต้อนรับ {name}
+msg_pins_locked_for	ใส่ PIN ผิด​หลาย​ครั้ง​เกิน​ไป — ล็อก {secs} วินาที
+msg_wrong_owner_pin	PIN เจ้าของ​ไม่​ถูก​ต้อง — เหลือ​อีก {left} ครั้ง
+msg_add_staff_first	เพิ่ม​พนักงาน​ใน «ทีม» ก่อน หรือ​ปลด​ล็อก​ใน​ฐานะ​เจ้าของ
+msg_selected_staff	พนักงาน​ที่​เลือก
+msg_wrong_pin_for	PIN ของ {who} ไม่​ถูก​ต้อง — เหลือ​อีก {left} ครั้ง
+msg_owner_new_pin_first	เจ้าของ​ต้อง​ตั้ง PIN ใหม่​ก่อน
+msg_wrong_login	ชื่อ​ผู้​ใช้​หรือ​รหัส​ผ่าน​ไม่​ถูก​ต้อง
+msg_pair_this_device_first	จับ​คู่​อุปกรณ์​นี้​กับ​ร้าน​ก่อน
+msg_unlock_with_pin_first	ปลด​ล็อก​ด้วย PIN ก่อน
+msg_unlock_first	ปลด​ล็อก​ก่อน
+msg_extra_till_refused	{what} ต้อง​ทำ​ที่​เครื่อง​ของ​ร้าน — เครื่อง​นี้​เป็น​เคาน์เตอร์​เสริม
+msg_forgot_server	เครื่อง​นี้​ลืม​เซิร์ฟเวอร์​แล้ว — จับ​คู่​ใหม่​เพื่อ​ขาย
+msg_pair_first	จับ​คู่​ก่อน
+msg_client_not_paired	ไคล​เอน​ต์​ยัง​ไม่​ได้​จับ​คู่​กับ​เซิร์ฟเวอร์ — เชื่อม​ต่อ​ก่อน
+msg_cloud_something_wrong	เกิด​ข้อ​ผิด​พลาด
+msg_cloud_weak_password	ใช้​รหัส​ผ่าน​อย่าง​น้อย 6 ตัว​อักษร
+msg_cloud_email_used	อีเมล​นี้​ถูก​ใช้​กับ​บัญชี​อื่น​แล้ว
+msg_cloud_no_account	ไม่มี​บัญชี​ที่​ใช้​อีเมล​นี้ กด «ดำเนิน​การ​ต่อ» เพื่อ​สร้าง​บัญชี หรือ​ใช้​วิธี​อื่น
+msg_cloud_wrong_password	อีเมล​หรือ​รหัส​ผ่าน​ไม่​ถูก​ต้อง
+msg_cloud_too_many	ลอง​หลาย​ครั้ง​เกิน​ไป โปรด​ลอง​ใหม่​ภาย​หลัง
+msg_cloud_disabled	บัญชี​นี้​ถูก​ปิด​ใช้​งาน
+msg_cloud_method_off	วิธี​ลงชื่อ​เข้า​ใช้​นี้​ยัง​ไม่​ได้​เปิด​ใช้​งาน
+msg_cloud_enter_email	ใส่​อีเมล
+msg_cloud_enter_password	ใส่​รหัส​ผ่าน​ของ​คุณ
+msg_cloud_link_copied	คัด​ลอก​ลิงก์​แล้ว — วาง​ใน​เบราว์เซอร์​ของ​คุณ: {link}
+msg_cloud_no_browser_yet	อุปกรณ์​นี้​ยัง​เปิด​เบราว์เซอร์​ไม่​ได้
+msg_cloud_no_browser	เปิด​เบราว์เซอร์​บน​อุปกรณ์​นี้​ไม่​ได้
+msg_cloud_phone_format	ใส่​หมายเลข​โทรศัพท์​พร้อม​รหัส​ประเทศ เช่น +91 98765 43210
+msg_cloud_code_wrong	รหัส​ไม่​ถูก​ต้อง ตรวจ​สอบ SMS แล้ว​ลอง​อีก​ครั้ง
+msg_cloud_code_expired	รหัส​หมด​อายุ​แล้ว ขอ​รหัส​ใหม่
+msg_cloud_codes_quota	ส่ง​รหัส​หลาย​ครั้ง​เกิน​ไป โปรด​ลอง​ใหม่​ภาย​หลัง
+msg_cloud_email_other_method	อีเมล​นี้​มี​บัญชี Khaynjo ที่​ใช้​วิธี​ลงชื่อ​เข้า​ใช้​อื่น​อยู่​แล้ว ลงชื่อ​เข้า​ใช้​ด้วย​วิธี​นั้น
+msg_cloud_provider_rejected	ไม่​ยอมรับ​คำ​ตอบ​จาก​ผู้​ให้​บริการ ลอง​อีก​ครั้ง
+msg_cloud_not_finished	การ​ลงชื่อ​เข้า​ใช้​ไม่​เสร็จ​สมบูรณ์ ลอง​อีก​ครั้ง
+msg_cloud_phone_unavailable	เวอร์ชัน​นี้​ยัง​ไม่​รองรับ​การ​ลงชื่อ​เข้า​ใช้​ด้วย​โทรศัพท์
+msg_cloud_code_not_sent	ส่ง​รหัส​ไม่​ได้
+msg_cloud_cancelled	ยกเลิก​การ​ลงชื่อ​เข้า​ใช้​แล้ว
+msg_cloud_timed_out	การ​ลงชื่อ​เข้า​ใช้​หมด​เวลา ลอง​อีก​ครั้ง
+msg_cloud_answer_mismatch	คำ​ตอบ​การ​ลงชื่อ​เข้า​ใช้​ไม่​ตรง​กัน ลอง​อีก​ครั้ง
+msg_cloud_provider_refused	ผู้​ให้​บริการ​ปฏิเสธ: {why}
+msg_cloud_provider_not_set_up	ยัง​ไม่​ได้​ตั้ง​ค่า​การ​ลงชื่อ​เข้า​ใช้​ด้วย {provider} ใน​เวอร์ชัน​นี้
+msg_cloud_provider_unavailable	เวอร์ชัน​นี้​ไม่​รองรับ​การ​ลงชื่อ​เข้า​ใช้​ด้วย {provider}
+msg_cloud_provider_not_allowed	ไม่​อนุญาต​ให้​ลงชื่อ​เข้า​ใช้​ด้วย {provider}: {why}
+msg_not_allowed_order	ไม่มี​สิทธิ์​รับ​ออ​เด​อร์
+msg_one_taken_off	ลด {item} ลง 1
+msg_taken_off_order	นำ {item} ออก​จา​กอ​อเด​อร์​แล้ว
+msg_item_added	เพิ่ม {item} แล้ว
+msg_item_added_no_price	เพิ่ม {item} แล้ว · ยัง​ไม่มี​ราคา — ตั้ง​ราคา​ใน «เมนู»
+msg_missing_item	ไม่มี​รายการ​นี้​ใน​เมนู​แล้ว
+msg_table_add_items	{table} — เพิ่ม​รายการ​แล้ว «ส่ง​ครัว» หรือ «พิมพ์​บิล» / «รับ​ชำระ​เงิน»
+msg_table_tap_items	{table} — แตะ​รายการ แล้ว «ส่ง​ครัว»
+msg_table_gone	โต๊ะ​นี้​ถูก​ลบ​แล้ว
+msg_payment_pending	{table} — รอ​ชำระ​เงิน เก็บ​เงิน​ที่​เคาน์เตอร์ โต๊ะ​จะ​ว่าง​เมื่อ​บันทึก​การ​ชำระ​เงิน​แล้ว
+msg_bill_request_for	{table} ขอ​เช็ค​บิล
+msg_asking_for_bill	{table} — กำลัง​ขอ​บิล​จาก​เคาน์เตอร์…
+msg_reprint_not_allowed	ไม่มี​สิทธิ์​พิมพ์​บิล​ซ้ำ — ถาม​เจ้าของ
+msg_print_bills_not_allowed	ไม่มี​สิทธิ์​พิมพ์​บิล — ถาม​เจ้าของ
+msg_bill_printed_guests	พิมพ์​บิล​แล้ว — รับ​ชำระ​เงิน​เมื่อ​แขก​จ่าย
+msg_printing_at_counter	กำลัง​พิมพ์​บิล​ที่​เคาน์เตอร์…
+msg_bill_not_printed	พิมพ์​บิล​ไม่​ได้ ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — ยัง​ไม่มี​บิล​ที่​เปิด​อยู่
+msg_bill_on_screen	บิล​แสดง​บน​หน้า​จอ​แล้ว — พิมพ์​จาก​แถบ​เครื่อง​มือ​เมื่อ​พร้อม
+msg_table_occupied	{table} มี​ลูกค้า​แล้ว — แขก​นั่ง​แล้ว
+msg_sending	{name} — กำลัง​ส่ง…
+msg_table_free	{table} ว่าง​แล้ว
+msg_undo_printed_not_allowed	ไม่มี​สิทธิ์​ยกเลิก​บิล​ที่​พิมพ์​แล้ว — ถาม​เจ้าของ
+msg_bill_undone_open	{table} — ยกเลิก​บิล​แล้ว โต๊ะ​เปิด​อีก​ครั้ง
+msg_waiting_to_send	{item} กำลัง​รอ​ส่ง — แก้ไข​ได้​เมื่อ​ครัว​ได้​รับ​แล้ว
+msg_not_allowed_sell	ไม่มี​สิทธิ์​ขาย
+msg_cart_empty	ตะกร้า​ว่าง
+msg_send_kot_then_pay	ส่ง​รายการ​ใหม่​ไป​ครัว​ก่อน («ส่ง​ครัว») แล้ว «รับ​ชำระ​เงิน»
+msg_nothing_to_charge_price	ไม่มี​อะไร​ให้​เก็บ​เงิน — ตั้ง​ราคา​รายการ​เหล่า​นี้​ใน «เมนู» หรือ​อนุญาต​การ​ขาย ₹0 ใน «การ​ตั้ง​ค่า»
+msg_nothing_to_charge_kot	ไม่มี​อะไร​ให้​เก็บ​เงิน — ส่ง KOT แล้ว «รับ​ชำระ​เงิน» จะ​ปิด​โต๊ะ
+msg_closed_nothing_to_charge	ปิด {table} แล้ว — ไม่มี​อะไร​ให้​เก็บ​เงิน โต๊ะ​ว่าง​แล้ว
+msg_pay_negative	ยอด​ชำระ​ติดลบ​ไม่​ได้
+msg_paid_tip_negative	ยอด​ที่​ลูกค้า​จ่าย​และ​ทิป​ติดลบ​ไม่​ได้
+msg_paid_short	ลูกค้า​จ่าย {paid} แต่​ส่วน​เงินสด​และ​ทิป​ต้อง​ใช้ {need}
+msg_type_pay_amounts	ใส่​ยอด​ใน เงินสด / UPI / บัตร / เครดิต แล้ว «รับ​ชำระ​เงิน»
+msg_parts_mismatch	ยอด​แต่ละ​ส่วน​รวม​ได้ {parts} แต่​บิล​คือ {bill} — ปรับ​ยอด​ให้​ตรง
+msg_redeem_needs_customer	เลือก​ลูกค้า​เพื่อ​ใช้​แต้ม​สะสม วอลเล็ต หรือ​บัตร​กำนัล
+msg_credit_needs_customer	ส่วน​เครดิต​ต้อง​มี​ลูกค้า — พิมพ์​ชื่อ​หรือ «เลือก»
+msg_payment_place	ชำระ​เงิน {amount} · {place}
+msg_saved_sending_counter	บันทึก {amount} · {summary} แล้ว — กำลัง​ส่ง​ไป​เคาน์เตอร์
+msg_billed	เก็บ​เงิน {amount} · {summary}
+msg_customer_name_required	ต้อง​ใส่​ชื่อ​ลูกค้า
+msg_credit_customer	ลูกค้า​เครดิต: {name}
+msg_added	เพิ่ม {name} แล้ว
+msg_pick_party_first	เลือก​คู่​ค้า​ก่อน
+msg_pick_party_or_name	เลือก​คู่​ค้า​หรือ​พิมพ์​ชื่อ
+msg_bill_number_from_list	เลข​ที่​บิล​ต้อง​เป็น​เลข​จาก​รายการ
+msg_no_such_open_bill	ไม่​พบ​บิล​ที่​เปิด​อยู่​นี้
+msg_pick_customer_first	เลือก​ลูกค้า​ก่อน
+msg_customer_not_found	ไม่​พบ​ลูกค้า
+msg_points_whole	แต้ม​ต้อง​เป็น​จำนวนเต็ม
+msg_points_negative	แต้ม​ติดลบ​ไม่​ได้
+msg_points_available	มี​แต้ม​เพียง {points} แต้ม
+msg_wallet_only_has	วอลเล็​ตมี​เพียง {amount}
+msg_voucher_empty	บัตร​กำนัล​นี้​ไม่มี​ยอด​เหลือ​แล้ว
+msg_voucher_above_zero	ยอด​บัตร​กำนัล​ต้อง​มากกว่า​ศูนย์
+msg_nothing_to_redeem	ไม่มี​อะไร​ให้​ใช้​แลก
+msg_till_redeem_cleared	ล้าง​การ​ใช้​แลก​ที่​เคาน์เตอร์​แล้ว
+msg_not_allowed_wallets	ไม่มี​สิทธิ์​เติม​วอลเล็ต
+msg_not_allowed_vouchers	ไม่มี​สิทธิ์​ออก​บัตร​กำนัล
+msg_who_paid	{who} จ่าย {amount} แล้ว
+msg_who_settled_via	{who}: ชำระ {amount} ด้วย {method}
+msg_who_saved_sending	{who}: บันทึก {amount} แล้ว — กำลัง​ส่ง​ไป​เคาน์เตอร์
+msg_advance_held	รับ​เงิน​ล่วง​หน้า {amount} ด้วย {method} · ยอด​คง​เหลือ {held}
+msg_paid_debt_cleared	จ่าย {amount} ด้วย {method} · หนี้​หมด​แล้ว · เงิน​ล่วง​หน้า {advance}
+msg_settled_via	ชำระ {amount} ด้วย {method}
+msg_paid_still_owes	จ่าย {amount} ด้วย {method} · ยัง​ค้าง {owes}
+msg_discount_removed	นำ​ส่วนลด​ออก​แล้ว
+msg_add_items_first	เพิ่ม​รายการ​ก่อน
+msg_discount_reason	ระบุ​เหตุผล​ที่​ให้​ส่วนลด​บิล​นี้
+msg_discount_applied	ใช้​ส่วนลด {amount} แล้ว
+msg_open_table_first	เปิด​โต๊ะ​ก่อน
+msg_split_companion	แยก​เป็น​บิล​ย่อย {n} ใบ
+msg_fired_course	ส่ง​คอร์ส 1 ไป​ครัว​แล้ว
+msg_firing_course	กำลัง​ส่ง​คอร์ส 1 ไป​ครัว…
+msg_tap_line_first	แตะ​รายการ​ใน​ใบสั่ง​ก่อน
+msg_line_not_on_order	รายการ​นี้​ยัง​ไม่​อยู่​ใน​ออ​เด​อร์​ของ​โต๊ะ — «ส่ง​ครัว» ก่อน หรือ​เปิด​โต๊ะ
+msg_line_held	พัก​รายการ​แล้ว
+msg_holding_line	กำลัง​พัก​รายการ…
+msg_line_held_fire	พัก​รายการ​แล้ว — «ส่ง​ครัว» จะ​ข้าม​รายการ​นี้​จนกว่า​จะ​กด «ส่ง​คอร์ส»
+msg_waiter_call_queued	บันทึก​การ​เรียก​พนักงาน​แล้ว
+msg_calling_waiter	กำลัง​เรียก​พนักงาน…
+msg_waiter_call_clear	บันทึก​การ​เรียก​พนักงาน​แล้ว — ล้าง​ได้ที่ «งาน​ใน​ร้าน» ใน​หน้า «ห้อง​อาหาร»
+msg_ticket_gone	ไม่มี​ใบสั่ง​นี้​แล้ว
+msg_ticket_moved_on	ใบสั่ง​ไป​ขั้น​ตอน​ถัด​ไป​แล้ว
+msg_only_unsent_held	พัก​ได้​เฉพาะ​รายการ​ที่​ยัง​ไม่​ส่ง
+msg_missing_sale	ไม่มี​รายการ​ขาย​นี้​แล้ว
+msg_sale_not_found	ไม่​พบ​รายการ​ขาย
+msg_selected_sale	เลือก​รายการ​ขาย {short} แล้ว — แก้​รายการ/ยอด​รวม แล้ว​กด «แก้ไข»
+msg_not_allowed_amend	ไม่มี​สิทธิ์​แก้ไข​รายการ​ขาย
+msg_select_sale_first	เลือก​รายการ​ขาย​ก่อน
+msg_amended_on_books	แก้ไข​ใน​บัญชี​ของ​ร้าน​แล้ว · เก็บ​ประวัติ​ไว้
+msg_amending	กำลัง​แก้ไข…
+msg_amended_sale	แก้ไข​รายการ​ขาย​แล้ว · ยอด​ปัดเศษ {total} · เก็บ​ประวัติ​ไว้
+msg_sale_voided_books	ยกเลิก​รายการ​ขาย​ใน​บัญชี​ของ​ร้าน​แล้ว
+msg_voiding	กำลัง​ยกเลิก…
+msg_sale_voided	ยกเลิก​รายการ​ขาย​แล้ว
+msg_sale_voided_by	ยกเลิก​รายการ​ขาย​แล้ว · อนุมัติ​โดย {who}
+msg_sale_refunded_books	คืน​เงิน​รายการ​ขาย​ใน​บัญชี​ของ​ร้าน​แล้ว
+msg_refunding	กำลัง​คืน​เงิน…
+msg_sale_refunded	คืน​เงิน​รายการ​ขาย​แล้ว
+msg_sale_refunded_by	คืน​เงิน​รายการ​ขาย​แล้ว · อนุมัติ​โดย {who}
+msg_no_finished_kot	วัน​นี้​ไม่มี KOT #{n} ที่​เสร็จ​แล้ว
+msg_no_ticket_to_recall	ไม่มี​ใบสั่ง​ที่​เสร็จ​แล้ว​ให้​เรียก​คืน
+msg_ticket_recalled	เรียก​คืน​ใบสั่ง​แล้ว
+msg_whatsapp_opened	เปิด​การ​แชร์ WhatsApp แล้ว (อุปกรณ์​ไม่​จำเป็น​ต้อง​มี​เน็ต)
+msg_sending_whatsapp	กำลัง​ส่ง​บิล​ทาง WhatsApp…
+msg_open_day_close_first	เปิด «ปิด​วัน» ก่อน
+msg_missing_cart_line	ไม่มี​รายการ​นี้​ใน​ตะกร้า​แล้ว
+msg_type_or_pick_item	พิมพ์​หรือ​เลือก​รายการ​ก่อน
+msg_several_items_called	มี​เมนู​ชื่อ “{name}” มากกว่า​หนึ่ง​รายการ — เลือก​จาก​รายการ
+msg_pick_item_first	เลือก​รายการ​ก่อน
+msg_item_no_longer_on_order	รายการ​นั้น​ไม่​อยู่​ใน​ออ​เด​อร์​แล้ว
+msg_no_table_named	ไม่มี​โต๊ะ​ชื่อ “{name}”
+msg_cancelled_no_slip	ยกเลิก {item} แล้ว — แสดง​บน​หน้า​จอ​ครัว แต่​พิมพ์ KOT อัตโนมัติ​ปิด​อยู่ จึง​ไม่มี​ใบ​ยกเลิก
+msg_cancelled_slip	ยกเลิก {item} แล้ว — ครัว​จะ​ได้​รับ​ใบ​ยกเลิก
+msg_charged_again	คิด​เงิน {item} อีก​ครั้ง​แล้ว
+msg_complimentary	{item} ให้​ฟรี (NC)
+msg_moved_to	ย้าย {item} ไป {table} แล้ว
+msg_print_cancelled_for	พิมพ์​ใบ​ยกเลิก​สำหรับ {place} แล้ว
+msg_print_again_for	พิมพ์​ใบสั่ง​ครัว​ซ้ำ​สำหรับ {place} แล้ว
+msg_send_kot_then_print	ส่ง​รายการ​ใหม่​ไป​ครัว​ก่อน («ส่ง​ครัว») แล้ว «พิมพ์​บิล»
+msg_kot_on_its_way	ใบสั่ง​ครัว​ยัง​ส่ง​ไป​ไม่​ถึง​เครื่อง​ของ​ร้าน — «พิมพ์​บิล» เมื่อ​ถึง​แล้ว
+msg_bill_printed_customer	พิมพ์​บิล​แล้ว — รับ​ชำระ​เงิน​เมื่อ​ลูกค้า​จ่าย
+msg_merged_into	รวม​เข้า​กับ {table} แล้ว
+msg_moved_to_table	ย้าย​ไป {table} แล้ว
+msg_no_modifier_there	ไม่มี​ตัว​เลือก​เสริม​ตรง​นั้น
+msg_modifier_removed	นำ {label} ออก​แล้ว
+msg_only_in_stock	{item} เห​ลือ​ใน​สต็​อก​เพียง {left}
+msg_charging	กำลัง​เก็บ​เงิน — รอ​สัก​ครู่
+msg_nothing_to_undo	ไม่มี​อะไร​ให้​เลิก​ทำ
+msg_sale_undone_books	เลิก​ทำ​รายการ​ขาย​ใน​บัญชี​ของ​ร้าน​แล้ว
+msg_undoing	กำลัง​เลิก​ทำ…
+msg_undone	เลิก​ทำ {id} แล้ว
+msg_sale_undone_cart	เลิก​ทำ​รายการ​ขาย​แล้ว — คืน​รายการ​กลับ​ลง​ตะกร้า
+msg_rounded_negative	ยอด​ปัดเศษ​ติดลบ​ไม่​ได้
+msg_zero_sales_off	การ​ขาย​มูลค่า​ศูนย์​ถูก​ปิด​ไว้​ใน «การ​ตั้ง​ค่า»
+msg_rounded_equals_applied	ยอด​ปัดเศษ​เท่ากับ​ยอด​ที่​ใช้
+msg_totals_line	จริง {actual} · ที่​ใช้ {applied} · ปัดเศษ {rounded} · ส่วน​ที่​ปัด {round}
+msg_unit_price_set	ตั้ง​ราคา​ต่อ​หน่วย​แล้ว · รายการ {total}
+msg_line_applied	รายการ: ที่​ใช้ {applied} · จริง {actual} · ราคา @ คง​เดิม {unit}
+msg_discount_range	ส่วนลด​ต้อง​อยู่​ระหว่าง 0 ถึง 100 %
+msg_discount_format	พิมพ์​ส่วนลด เช่น 10% หรือ 50
+msg_discount_positive	ส่วนลด​ต้อง​มากกว่า 0
+msg_not_on_menu_now	{item} ไม่มี​ใน​เมนู​ช่วง​นี้
+msg_sold_out	{item} ถูก​ทำ​เครื่องหมาย​ว่า​หมด
+msg_negative_price	{item} มี​ราคา​ติดลบ — แก้​ใน «เมนู​และ​รายการ»
+msg_out_of_stock	{item} หมด​สต็​อก
+msg_already_sent_cancel	ส่ง​ไป​ครัว​แล้ว — ยกเลิก​จาก​ใบสั่ง
+msg_unit_price_negative	ราคา​ต่อ​หน่วย​ติดลบ​ไม่​ได้
+msg_modifier_name_required	ต้อง​ใส่​ชื่อ​ตัว​เลือก​เสริม
+msg_pick_at_most	{group}: เลือก​ได้​ไม่​เกิน {n}
+msg_pick_n	{group}: เลือก {n}
+msg_line_applied_negative	ยอด​ที่​ใช้​ของ​รายการ​ติดลบ​ไม่​ได้
+msg_quantity_positive	จำนวน​ต้อง > 0
+msg_total_negative	ยอด​รวม​ติดลบ​ไม่​ได้
+msg_sale_total_negative	ยอด​รวม​ของ​รายการ​ขาย​ติดลบ​ไม่​ได้
+msg_needs_approval	{action} ต้อง​ได้​รับ​อนุมัติ​จาก​ผู้​จัดการ — ใส่ PIN เจ้าของ​หรือ​ผู้​จัดการ
+msg_not_allowed_for	{action} ไม่​อนุญาต​สำหรับ {who} — ถาม​เจ้าของ​หรือ​ผู้​จัดการ
+msg_right_settle	การ​รับ​ชำระ​เงิน
+msg_right_cancel_sent	การ​ยกเลิก​รายการ​ที่​ครัว​ได้​รับ​แล้ว
+msg_right_complimentary	การ​ให้​รายการ​ฟรี (NC)
+msg_right_move_table	การ​ย้าย​หรือ​รวม​โต๊ะ
+msg_right_reprint	การ​พิมพ์​บิล​ซ้ำ
+msg_right_discount	การ​ให้​ส่วนลด
+msg_table_not_found	ไม่​พบ​โต๊ะ
+msg_kitchen_not_allowed	ไม่​อนุญาต​ให้​ใช้​ครัว: {name}
+msg_tables_kitchen_off	เปิด «โต๊ะ​และ​ครัว» ใน «การ​ตั้ง​ค่า» เพื่อ​ส่ง​ใบสั่ง​ครัว
+msg_nothing_new_to_send	ไม่มี​รายการ​ใหม่​ให้​ส่ง — แตะ​รายการ​ก่อน
+msg_no_combo_scheme	รายการ​นี้​ไม่มี​ชุด​คอมโบ​แบบ​ตายตัว
+msg_combo_item_not_found	ไม่​พบ​รายการ​ใน​คอมโบ
+msg_cancel_reason	ระบุ​เหตุผล​ที่​ยกเลิก (เช่น ลูกค้า​เปลี่ยน​ใจ, ของ​หมด)
+msg_already_cancelled	ยกเลิก​ไป​แล้ว
+msg_cancel_qty_range	ยกเลิก​ได้​ตั้งแต่ 1 ถึง​จำนวน​ที่​ส่ง​ไป​แล้ว
+msg_mark_sent_first	ทำ​เครื่องหมาย​รายการ​ที่​ส่ง​แล้ว​อย่าง​น้อยห​นึ่ง​รายการ​ก่อน
+msg_item_already_cancelled	{item} ถูก​ยกเลิก​ไป​แล้ว
+msg_marked_same_order	รายการ​ที่​ทำ​เครื่องหมาย​ต้อง​อยู่​ใน​ออ​เด​อร์​ที่​เปิด​อยู่​เดียวกัน
+msg_invalid_line_total	ยอด​รวม​ของ​รายการ​ไม่​ถูก​ต้อง
+msg_cancelled_not_on_bill	รายการ​ที่​ยกเลิก​แล้ว​ไม่​อยู่​ใน​บิล
+msg_nc_reason	ระบุ​เหตุผล​ที่​ให้​ฟรี (เช่น แขก​ของ​เจ้าของ, อาหาร​ช้า)
+msg_pick_items_move	เลือก​รายการ​ที่​จะ​ย้าย
+msg_pick_different_table	เลือก​โต๊ะ​อื่น
+msg_move_one_table	ย้าย​รายการ​ได้ที​ละ​โต๊ะ
+msg_pick_items_split	เลือก​รายการ​สำหรับ​บิล​แยก
+msg_table_no_open_bill	โต๊ะ​นั้น​ไม่มี​บิล​ที่​เปิด​อยู่
+msg_leave_one_item	เหลือ​รายการ​ไว้​ใน​บิล​นี้​อย่าง​น้อยห​นึ่ง​รายการ
+msg_table_no_running	โต๊ะ​นั้น​ไม่​มี​ออ​เด​อร์​ที่​กำลัง​ดำเนิน​การ
+msg_table_running_merge	โต๊ะ​นั้น​มี​ออ​เด​อร์​อยู่ — ใช้ «รวม​เข้า​โต๊ะ​นั้น» เพื่อ​รวม​สอง​โต๊ะ
+msg_merge_into_running	รวม​เข้า​กับ​โต๊ะ​ที่​มี​ออ​เด​อร์​อยู่ — หรือ «ย้าย» ไป​โต๊ะ​ว่าง
+msg_table_open_bill_settle	โต๊ะ​นี้​มี​บิล​ที่​เปิด​อยู่ — ชำระ​เงิน​ก่อน
+msg_nothing_on_table_bill	บิล​ของ​โต๊ะ​นี้​ไม่มี​รายการ
+msg_unsent_table	อาหาร {unsent} รายการ​ของ​โต๊ะ​นี้​ยัง​ไม่​ถึง​ครัว — «ส่ง​ครัว» (หรือ «ส่ง​คอร์ส» หรือ​นำ​ออก) แล้ว «พิมพ์​บิล»
+msg_nothing_on_bill	บิล​นี้​ไม่มี​รายการ
+msg_unsent_order	อาหาร {unsent} รายการ​ใน​ออ​เด​อร์​นี้​ยัง​ไม่​ถึง​ครัว — «ส่ง​ครัว» (หรือ​นำ​ออก) แล้ว «พิมพ์​บิล»
+msg_no_running_order_number	ไม่​มี​ออ​เด​อร์​ที่​เปิด​อยู่​ให้​ใส่​หมายเลข
+msg_amounts_negative	ยอด​เงิน​ติดลบ​ไม่​ได้
+msg_not_allowed_opening_cash	ไม่มี​สิทธิ์​ตั้ง​เงิน​ทอน​ตั้ง​ต้น
+msg_opening_cash_saved	บันทึก​เงิน​ทอน​ตั้ง​ต้น {amount} แล้ว
+msg_shift_closed_matches	ปิด​กะ​แล้ว — เงิน​ใน​ลิ้น​ชัก​ตรง
+msg_shift_closed_short	ปิด​กะ​แล้ว — ขาด {amount}
+msg_shift_closed_over	ปิด​กะ​แล้ว — เกิน {amount}
+msg_not_allowed_close_day	ไม่มี​สิทธิ์​ปิด​วัน
+msg_day_close_recorded	บันทึก​การ​ปิด​วัน​แล้ว เมื่อ {time}
+msg_owner_business_day	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน​วัน​ทำการ​ได้
+msg_item_not_found	ไม่​พบ​รายการ
+msg_open_report_first	เปิด​รายงาน​ก่อน
+msg_csv_copied	คัด​ลอก CSV แล้ว — วาง​ใน​สเปรดชีต​ของ​คุณ

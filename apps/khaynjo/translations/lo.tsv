@@ -1517,3 +1517,277 @@ shop_ready	ຮ້ານ​ຄ້າ​ພ້ອມແລ້ວ — ປຶ້ມ�
 cloud_sign_out_shop_device	ອອກຈາກ​ລະບົບ​ຮ້ານ​ຄ້າ​ບົນ​ອຸປະກອນ​ຮ້ານ
 cloud_sign_out_owner_only	ພຽງແຕ່​ເຈົ້າຂອງ​ສາມາດ​ນຳ​ຮ້ານ​ນີ້​ອອກຈາກ​ຄລາວ Khaynjo ໄດ້
 cloud_sign_out_nothing	ຮ້ານ​ນີ້​ບໍ່​ໄດ້​ເຂົ້າສູ່​ລະບົບ​ຄລາວ Khaynjo
+msg_storage_not_ready	ບ່ອນ​ເກັບ​ຂໍ້ມູນ​ຍັງ​ບໍ່​ພ້ອມ
+msg_storage_restart	ບ່ອນ​ເກັບ​ຂໍ້ມູນ​ຍັງ​ບໍ່​ພ້ອມ — ປິດ​ແລ້ວ​ເປີດ​ແອັບ​ຄືນ​ໃໝ່
+msg_staff_name_needed	ພິມ​ຊື່​ພະນັກງານ ຫຼື ຊື່​ຜູ້​ໃຊ້, ຫຼື ເລືອກ​ຈາກ​ລາຍຊື່
+msg_username_shared	ມີ​ຫຼາຍ​ຄົນໃຊ້​ຊື່​ຜູ້​ໃຊ້​ນີ້​ຮ່ວມກັນ — ແກ້ໄຂ​ການເຂົ້າ​ສູ່​ລະບົບ​ໃນ «ທີມ​ງານ»
+msg_several_named	ມີ​ຫຼາຍ​ຄົນຊື່ “{name}” — ເລືອກ​ຈາກ​ລາຍຊື່ ຫຼື ໃຊ້​ຊື່​ຜູ້​ໃຊ້​ຂອງ​ເຂົາເຈົ້າ
+msg_several_matches	ມີ​ຫຼາຍ​ຄົນທີ່​ກົງ​ກັບ “{name}” — ເລືອກ​ຈາກ​ລາຍຊື່ ຫຼື ພິມ​ຊື່​ຜູ້​ໃຊ້​ຂອງ​ເຂົາເຈົ້າ
+msg_no_staff_matching	ບໍ່​ພົບ​ພະນັກງານ​ທີ່​ກົງ​ກັບ “{name}”
+msg_extra_tills_lan_failed	ເປີດ​ເຄົາ​ເຕີ​ເສີມ​ແລ້ວ, ແຕ່​ການຮັບ​ການເຊື່ອມ​ຕໍ່​ຜ່ານ LAN ລົ້ມເຫຼວ: {error}
+msg_extra_tills_on	ເປີດ​ເຄົາ​ເຕີ​ເສີມ​ແລ້ວ · ລະຫັດ​ຈັບ​ຄູ່ {code}
+msg_extra_tills_off	ປິດ​ເຄົາ​ເຕີ​ເສີມ​ແລ້ວ — ອຸປະກອນ​ນີ້​ຍັງ​ເກັບ​ບັນຊີ​ຂອງ​ຮ້ານ​ຢູ່
+msg_pair_type_address	ພິມ​ທີ່ຢູ່ ແລະ ລະຫັດ​ຈັບ​ຄູ່​ຂອງ​ເຄື່ອງຂອງ​ຮ້ານ
+msg_the_shop	ຮ້ານ
+msg_paired_with	ຈັບ​ຄູ່​ກັບ {name} ແລ້ວ — ເຂົ້າສູ່​ລະບົບ​ດ້ວຍ PIN ຮ້ານ​ຂອງ​ທ່ານ
+msg_pin_wait	ໃສ່ PIN ຜິດ​ຫຼາຍເທື່ອ​ເກີນໄປ — ລໍຖ້າ {secs} ວິນາທີ ແລ້ວ​ລອງ​ໃໝ່
+msg_pin_min_digits	ໃສ່​ຢ່າງ​ໜ້ອຍ 4 ຕົວ​ເລກ ແລ້ວ​ກົດ «ຕົກລົງ»
+msg_new_owner_pin_welcome	ຕັ້ງ PIN ເຈົ້າຂອງ​ໃໝ່​ແລ້ວ — ຍິນດີ​ຕ້ອນຮັບ​ກັບຄືນ, {name}
+msg_checking_pin	ກຳລັງ​ກວດ PIN ຂອງ​ທ່ານ​ກັບ​ເຄື່ອງຂອງ​ຮ້ານ…
+msg_offline_orders_wait	ອອບ​ໄລນ໌ — ອໍ​ເດີ​ຈະ​ລໍຖ້າ​ຢູ່ໃນ​ອຸປະກອນ​ນີ້​ຈົນກວ່າ Wi‑Fi ຈະ​ກັບມາ
+msg_cant_reach_server	ຕິດ​ຕໍ່​ເຊີບເວີ​ຂອງ​ຮ້ານ​ບໍ່ໄດ້ — ກວດ Wi‑Fi (ຫຼື ປົດ​ລັອກ​ໜຶ່ງ​ເທື່ອ​ຕອນ​ອອນ​ໄລນ໌ ເພື່ອ​ໃຫ້​ອຸປະກອນ​ນີ້​ຈື່ PIN ຂອງ​ທ່ານ)
+msg_not_signed_in_here	{error} — ແລະ ຄົນນີ້​ບໍ່ເຄີຍ​ເຂົ້າສູ່​ລະບົບ​ໃນ​ອຸປະກອນ​ນີ້​ມາກ່ອນ
+msg_pair_before_selling	ຈັບ​ຄູ່​ກັບ​ເຄື່ອງຂອງ​ຮ້ານ​ກ່ອນ​ຂາຍ
+msg_welcome_finish_setup	ຍິນດີ​ຕ້ອນຮັບ, {name} — ຕັ້ງ​ຄ່າ​ຮ້ານ​ໃຫ້​ສຳເລັດ
+msg_welcome_note	ຍິນດີ​ຕ້ອນຮັບ, {name} · {note}
+msg_welcome	ຍິນດີ​ຕ້ອນຮັບ, {name}
+msg_pins_locked_for	ໃສ່ PIN ຜິດ​ຫຼາຍເທື່ອ​ເກີນໄປ — ລັອກ​ໄວ້ {secs} ວິນາທີ
+msg_wrong_owner_pin	PIN ເຈົ້າຂອງ​ບໍ່​ຖືກຕ້ອງ — ເຫຼືອ​ອີກ {left} ເທື່ອ
+msg_add_staff_first	ເພີ່ມ​ພະນັກງານ​ໃນ «ທີມ​ງານ» ກ່ອນ, ຫຼື ປົດ​ລັອກ​ໃນນາມ​ເຈົ້າຂອງ
+msg_selected_staff	ພະນັກງານ​ທີ່​ເລືອກ
+msg_wrong_pin_for	PIN ຂອງ {who} ບໍ່​ຖືກຕ້ອງ — ເຫຼືອ​ອີກ {left} ເທື່ອ
+msg_owner_new_pin_first	ເຈົ້າຂອງ​ຕ້ອງ​ຕັ້ງ PIN ໃໝ່​ກ່ອນ
+msg_wrong_login	ຊື່​ຜູ້​ໃຊ້ ຫຼື ລະຫັດ​ຜ່ານ​ບໍ່​ຖືກຕ້ອງ
+msg_pair_this_device_first	ຈັບ​ຄູ່​ອຸປະກອນ​ນີ້​ກັບ​ຮ້ານ​ກ່ອນ
+msg_unlock_with_pin_first	ປົດ​ລັອກ​ດ້ວຍ PIN ກ່ອນ
+msg_unlock_first	ປົດ​ລັອກ​ກ່ອນ
+msg_extra_till_refused	{what} ຕ້ອງ​ເຮັດ​ຢູ່​ເຄື່ອງຂອງ​ຮ້ານ — ເຄື່ອງ​ນີ້ແມ່ນ​ເຄົາ​ເຕີ​ເສີມ
+msg_forgot_server	ເຄື່ອງ​ນີ້​ລືມ​ເຊີບເວີ​ແລ້ວ — ຈັບ​ຄູ່​ໃໝ່​ເພື່ອ​ຂາຍ
+msg_pair_first	ຈັບ​ຄູ່​ກ່ອນ
+msg_client_not_paired	ເຄື່ອງ​ລູກ​ຂ່າຍ​ຍັງ​ບໍ່ໄດ້​ຈັບ​ຄູ່​ກັບ​ເຊີບເວີ — ເຊື່ອມ​ຕໍ່​ກ່ອນ
+msg_cloud_something_wrong	ມີ​ບາງຢ່າງ​ຜິດພາດ.
+msg_cloud_weak_password	ໃຊ້​ລະຫັດ​ຜ່ານ​ຢ່າງ​ໜ້ອຍ 6 ຕົວ​ອັກສອນ.
+msg_cloud_email_used	ອີ​ເມວ​ນີ້​ຖືກ​ໃຊ້​ກັບ​ບັນຊີ​ອື່ນ​ແລ້ວ.
+msg_cloud_no_account	ບໍ່ມີ​ບັນຊີ​ທີ່​ໃຊ້​ອີ​ເມວ​ນີ້. ກົດ «ສືບຕໍ່» ເພື່ອ​ສ້າງ​ບັນຊີ, ຫຼື ໃຊ້​ວິທີ​ອື່ນ.
+msg_cloud_wrong_password	ອີ​ເມວ ຫຼື ລະຫັດ​ຜ່ານ​ບໍ່​ຖືກຕ້ອງ.
+msg_cloud_too_many	ລອງ​ຫຼາຍເທື່ອ​ເກີນໄປ. ກະລຸນາ​ລອງ​ໃໝ່​ພາຍຫຼັງ.
+msg_cloud_disabled	ບັນຊີ​ນີ້​ຖືກ​ປິດ​ການ​ນຳ​ໃຊ້.
+msg_cloud_method_off	ວິທີ​ເຂົ້າສູ່​ລະບົບ​ນີ້​ຍັງ​ບໍ່ໄດ້​ເປີດ​ໃຊ້.
+msg_cloud_enter_email	ໃສ່​ອີ​ເມວ.
+msg_cloud_enter_password	ໃສ່​ລະຫັດ​ຜ່ານ​ຂອງ​ທ່ານ.
+msg_cloud_link_copied	ສຳເນົາ​ລິ້ງ​ແລ້ວ — ວາງ​ໃນ​ບຣາວ​ເຊີ​ຂອງ​ທ່ານ: {link}
+msg_cloud_no_browser_yet	ອຸປະກອນ​ນີ້​ຍັງ​ເປີດ​ບຣາວ​ເຊີ​ບໍ່ໄດ້.
+msg_cloud_no_browser	ເປີດ​ບຣາວ​ເຊີ​ໃນ​ອຸປະກອນ​ນີ້​ບໍ່ໄດ້.
+msg_cloud_phone_format	ໃສ່​ເບີ​ໂທ​ພ້ອມ​ລະຫັດ​ປະເທດ, ເຊັ່ນ +91 98765 43210.
+msg_cloud_code_wrong	ລະຫັດ​ບໍ່​ຖືກຕ້ອງ. ກວດ SMS ແລ້ວ​ລອງ​ໃໝ່.
+msg_cloud_code_expired	ລະຫັດ​ໝົດ​ອາຍຸ​ແລ້ວ. ຂໍ​ລະຫັດ​ໃໝ່.
+msg_cloud_codes_quota	ສົ່ງ​ລະຫັດ​ຫຼາຍເທື່ອ​ເກີນໄປ. ກະລຸນາ​ລອງ​ໃໝ່​ພາຍຫຼັງ.
+msg_cloud_email_other_method	ອີ​ເມວ​ນີ້​ມີ​ບັນຊີ Khaynjo ທີ່​ໃຊ້​ວິທີ​ເຂົ້າສູ່​ລະບົບ​ອື່ນ​ແລ້ວ. ເຂົ້າສູ່​ລະບົບ​ດ້ວຍ​ວິທີ​ນັ້ນ.
+msg_cloud_provider_rejected	ຄຳ​ຕອບ​ຈາກ​ຜູ້​ໃຫ້​ບໍລິການ​ບໍ່​ຖືກ​ຍອມຮັບ. ລອງ​ໃໝ່.
+msg_cloud_not_finished	ການເຂົ້າ​ສູ່​ລະບົບ​ບໍ່​ສຳເລັດ. ລອງ​ໃໝ່.
+msg_cloud_phone_unavailable	ເວີ​ຊັນ​ນີ້​ຍັງ​ບໍ່​ຮອງຮັບ​ການເຂົ້າ​ສູ່​ລະບົບ​ດ້ວຍ​ເບີ​ໂທ.
+msg_cloud_code_not_sent	ສົ່ງ​ລະຫັດ​ບໍ່ໄດ້.
+msg_cloud_cancelled	ຍົກເລີກ​ການເຂົ້າ​ສູ່​ລະບົບ​ແລ້ວ.
+msg_cloud_timed_out	ການເຂົ້າ​ສູ່​ລະບົບ​ໝົດ​ເວລາ. ລອງ​ໃໝ່.
+msg_cloud_answer_mismatch	ຄຳ​ຕອບ​ການເຂົ້າ​ສູ່​ລະບົບ​ບໍ່​ກົງກັນ. ລອງ​ໃໝ່.
+msg_cloud_provider_refused	ຜູ້​ໃຫ້​ບໍລິການ​ປະຕິເສດ: {why}
+msg_cloud_provider_not_set_up	ຍັງ​ບໍ່ໄດ້​ຕັ້ງ​ຄ່າ​ການເຂົ້າ​ສູ່​ລະບົບ​ດ້ວຍ {provider} ໃນ​ເວີ​ຊັນ​ນີ້.
+msg_cloud_provider_unavailable	ເວີ​ຊັນ​ນີ້​ບໍ່​ຮອງຮັບ​ການເຂົ້າ​ສູ່​ລະບົບ​ດ້ວຍ {provider}.
+msg_cloud_provider_not_allowed	ບໍ່​ອະນຸຍາດ​ໃຫ້​ເຂົ້າສູ່​ລະບົບ​ດ້ວຍ {provider}: {why}
+msg_not_allowed_order	ບໍ່ມີ​ສິດ​ຮັບ​ອໍ​ເດີ
+msg_one_taken_off	ຫຼຸດ {item} ລົງ 1
+msg_taken_off_order	ເອົາ {item} ອອກຈາກ​ອໍ​ເດີ​ແລ້ວ
+msg_item_added	ເພີ່ມ {item} ແລ້ວ
+msg_item_added_no_price	ເພີ່ມ {item} ແລ້ວ · ຍັງ​ບໍ່ມີ​ລາຄາ — ຕັ້ງ​ລາຄາ​ໃນ «ເມນູ»
+msg_missing_item	ລາຍການ​ນີ້​ບໍ່ມີ​ໃນ​ເມ​ນູ​ແລ້ວ
+msg_table_add_items	{table} — ເພີ່ມ​ລາຍການ​ແລ້ວ «ສົ່ງ KOT», ຫຼື «ພິມ​ໃບ​ບິນ» / «ເອົາ​ການ​ຈ່າຍເງິນ»
+msg_table_tap_items	{table} — ແຕະ​ລາຍການ ແລ້ວ «ສົ່ງ KOT»
+msg_table_gone	ໂຕະ​ນີ້​ຖືກ​ລຶບ​ແລ້ວ
+msg_payment_pending	{table} — ລໍຖ້າ​ການ​ຈ່າຍເງິນ. ເກັບ​ເງິນ​ທີ່​ເຄົາ​ເຕີ; ໂຕະ​ຈະ​ຫວ່າງ​ເມື່ອ​ບັນທຶກ​ການ​ຈ່າຍເງິນ​ແລ້ວ
+msg_bill_request_for	{table} ຂໍ​ໃບ​ບິນ
+msg_asking_for_bill	{table} — ກຳລັງ​ຂໍ​ໃບ​ບິນ​ຈາກ​ເຄົາ​ເຕີ…
+msg_reprint_not_allowed	ບໍ່ມີ​ສິດ​ພິມ​ໃບ​ບິນ​ຄືນ — ຖາມ​ເຈົ້າຂອງ
+msg_print_bills_not_allowed	ບໍ່ມີ​ສິດ​ພິມ​ໃບ​ບິນ — ຖາມ​ເຈົ້າຂອງ
+msg_bill_printed_guests	ພິມ​ໃບ​ບິນ​ແລ້ວ — ຮັບ​ເງິນ​ເມື່ອ​ແຂກ​ຈ່າຍ
+msg_printing_at_counter	ກຳລັງ​ພິມ​ໃບ​ບິນ​ທີ່​ເຄົາ​ເຕີ…
+msg_bill_not_printed	ພິມ​ໃບ​ບິນ​ບໍ່ໄດ້ ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — ຍັງ​ບໍ່ມີ​ໃບ​ບິນ​ທີ່​ເປີດ​ຢູ່
+msg_bill_on_screen	ໃບ​ບິນ​ສະແດງ​ຢູ່ໜ້າ​ຈໍ​ແລ້ວ — ພິມ​ຈາກ​ແຖບ​ເຄື່ອງມື​ເມື່ອ​ພ້ອມ
+msg_table_occupied	{table} ມີ​ລູກຄ້າ​ແລ້ວ — ແຂກ​ນັ່ງ​ແລ້ວ
+msg_sending	{name} — ກຳລັງ​ສົ່ງ…
+msg_table_free	{table} ຫວ່າງ​ແລ້ວ
+msg_undo_printed_not_allowed	ບໍ່ມີ​ສິດ​ຍ້ອນ​ກັບ​ໃບ​ບິນ​ທີ່​ພິມ​ແລ້ວ — ຖາມ​ເຈົ້າຂອງ
+msg_bill_undone_open	{table} — ຍ້ອນ​ກັບ​ໃບ​ບິນ​ແລ້ວ, ໂຕະ​ເປີດ​ຄືນ
+msg_waiting_to_send	{item} ກຳລັງ​ລໍຖ້າ​ສົ່ງ — ແກ້ໄຂ​ໄດ້​ເມື່ອ​ເຮືອນຄົວ​ໄດ້ຮັບ​ແລ້ວ
+msg_not_allowed_sell	ບໍ່ມີ​ສິດ​ຂາຍ
+msg_cart_empty	ກະຕ່າ​ຫວ່າງເປົ່າ
+msg_send_kot_then_pay	ສົ່ງ​ລາຍການ​ໃໝ່​ໄປ​ເຮືອນຄົວ​ກ່ອນ («ສົ່ງ KOT»), ແລ້ວ «ເອົາ​ການ​ຈ່າຍເງິນ»
+msg_nothing_to_charge_price	ບໍ່ມີ​ຫຍັງ​ໃຫ້​ເກັບ​ເງິນ — ຕັ້ງ​ລາຄາ​ໃຫ້​ລາຍການ​ເຫຼົ່ານີ້​ໃນ «ເມນູ», ຫຼື ອະນຸຍາດ​ການຂາຍ ₹0 ໃນ «ການຕັ້ງ​ຄ່າ»
+msg_nothing_to_charge_kot	ບໍ່ມີ​ຫຍັງ​ໃຫ້​ເກັບ​ເງິນ — ສົ່ງ KOT ແລ້ວ «ເອົາ​ການ​ຈ່າຍເງິນ» ຈະ​ປິດ​ໂຕະ
+msg_closed_nothing_to_charge	ປິດ {table} ແລ້ວ — ບໍ່ມີ​ຫຍັງ​ໃຫ້​ເກັບ​ເງິນ, ໂຕະ​ຫວ່າງ​ແລ້ວ
+msg_pay_negative	ຈຳນວນ​ເງິນ​ທີ່​ຈ່າຍ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_paid_tip_negative	ເງິນ​ທີ່​ລູກຄ້າ​ຈ່າຍ ແລະ ທິບ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_paid_short	ລູກຄ້າ​ຈ່າຍ {paid} ແຕ່​ສ່ວນ​ເງິນສົດ ແລະ ທິບ​ຕ້ອງການ {need}
+msg_type_pay_amounts	ໃສ່​ຈຳນວນ​ໃນ ເງິນສົດ / UPI / ບັດ / ໃນ​ບັນຊີ, ແລ້ວ «ເອົາ​ການ​ຈ່າຍເງິນ»
+msg_parts_mismatch	ແຕ່ລະ​ສ່ວນ​ລວມ​ໄດ້ {parts} ແຕ່​ໃບ​ບິນ​ແມ່ນ {bill} — ປັບ​ຈຳນວນ​ໃຫ້​ກົງ
+msg_redeem_needs_customer	ເລືອກ​ລູກຄ້າ​ເພື່ອ​ໃຊ້​ຄະແນນ​ສະສົມ, ກະເປົາ​ເງິນ ຫຼື ຄູປອງ
+msg_credit_needs_customer	ສ່ວນ «ໃນ​ບັນຊີ» ຕ້ອງ​ມີ​ລູກຄ້າ — ພິມ​ຊື່ ຫຼື «ເລືອກ»
+msg_payment_place	ການ​ຈ່າຍເງິນ {amount} · {place}
+msg_saved_sending_counter	ບັນທຶກ {amount} · {summary} ແລ້ວ — ກຳລັງ​ສົ່ງໄປ​ເຄົາ​ເຕີ
+msg_billed	ເກັບ​ເງິນ {amount} · {summary}
+msg_customer_name_required	ຕ້ອງ​ໃສ່​ຊື່​ລູກຄ້າ
+msg_credit_customer	ລູກຄ້າ​ຕິດ​ໜີ້: {name}
+msg_added	ເພີ່ມ {name} ແລ້ວ
+msg_pick_party_first	ເລືອກ​ຄູ່​ຄ້າ​ກ່ອນ
+msg_pick_party_or_name	ເລືອກ​ຄູ່​ຄ້າ ຫຼື ພິມ​ຊື່
+msg_bill_number_from_list	ເລກ​ໃບ​ບິນ​ຕ້ອງ​ເປັນ​ເລກ​ຈາກ​ລາຍການ
+msg_no_such_open_bill	ບໍ່​ພົບ​ໃບ​ບິນ​ທີ່​ເປີດ​ຢູ່​ນີ້
+msg_pick_customer_first	ເລືອກ​ລູກຄ້າ​ກ່ອນ
+msg_customer_not_found	ບໍ່​ພົບ​ລູກຄ້າ
+msg_points_whole	ຄະແນນ​ຕ້ອງ​ເປັນ​ຈຳນວນ​ເຕັມ
+msg_points_negative	ຄະແນນ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_points_available	ມີ​ພຽງ {points} ຄະແນນ
+msg_wallet_only_has	ກະເປົາ​ເງິນ​ມີ​ພຽງ {amount}
+msg_voucher_empty	ຄູປອງ​ນີ້​ບໍ່ມີ​ຍອດ​ເຫຼືອ​ແລ້ວ
+msg_voucher_above_zero	ມູນຄ່າ​ຄູປອງ​ຕ້ອງ​ຫຼາຍກວ່າ​ສູນ
+msg_nothing_to_redeem	ບໍ່ມີ​ຫຍັງ​ໃຫ້​ແລກ
+msg_till_redeem_cleared	ລ້າງ​ການ​ແລກ​ທີ່​ເຄົາ​ເຕີ​ແລ້ວ
+msg_not_allowed_wallets	ບໍ່ມີ​ສິດ​ເຕີມ​ເງິນ​ໃສ່​ກະເປົາ​ເງິນ
+msg_not_allowed_vouchers	ບໍ່ມີ​ສິດ​ອອກ​ຄູປອງ
+msg_who_paid	{who} ຈ່າຍ {amount} ແລ້ວ
+msg_who_settled_via	{who}: ຊຳລະ {amount} ດ້ວຍ {method}
+msg_who_saved_sending	{who}: ບັນທຶກ {amount} ແລ້ວ — ກຳລັງ​ສົ່ງໄປ​ເຄົາ​ເຕີ
+msg_advance_held	ເງິນ​ລ່ວງໜ້າ {amount} ດ້ວຍ {method} · ຍອດ​ຄົງເຫຼືອ {held}
+msg_paid_debt_cleared	ຈ່າຍ {amount} ດ້ວຍ {method} · ໝົດ​ໜີ້​ແລ້ວ · ເງິນ​ລ່ວງໜ້າ {advance}
+msg_settled_via	ຊຳລະ {amount} ດ້ວຍ {method}
+msg_paid_still_owes	ຈ່າຍ {amount} ດ້ວຍ {method} · ຍັງ​ຄ້າງ {owes}
+msg_discount_removed	ເອົາ​ສ່ວນ​ຫຼຸດ​ອອກ​ແລ້ວ
+msg_add_items_first	ເພີ່ມ​ລາຍການ​ກ່ອນ
+msg_discount_reason	ບອກ​ເຫດຜົນ​ທີ່​ໃຫ້​ສ່ວນ​ຫຼຸດ​ໃບ​ບິນ​ນີ້
+msg_discount_applied	ໃຊ້​ສ່ວນ​ຫຼຸດ {amount} ແລ້ວ
+msg_open_table_first	ເປີດ​ໂຕະ​ກ່ອນ
+msg_split_companion	ແຍກ​ເປັນ​ໃບ​ບິນ​ຍ່ອຍ {n} ໃບ
+msg_fired_course	ສົ່ງ​ອາຫານ​ຮອບ​ທີ 1 ໄປ​ເຮືອນຄົວ​ແລ້ວ
+msg_firing_course	ກຳລັງ​ສົ່ງ​ອາຫານ​ຮອບ​ທີ 1 ໄປ​ເຮືອນຄົວ…
+msg_tap_line_first	ແຕະ​ລາຍການ​ໃນ​ປີ້​ກ່ອນ
+msg_line_not_on_order	ລາຍການ​ນີ້​ຍັງ​ບໍ່​ຢູ່ໃນ​ອໍ​ເດີ​ຂອງ​ໂຕະ — «ສົ່ງ KOT» ກ່ອນ ຫຼື ເປີດ​ໂຕະ
+msg_line_held	ພັກ​ລາຍການ​ໄວ້​ແລ້ວ
+msg_holding_line	ກຳລັງ​ພັກ​ລາຍການ…
+msg_line_held_fire	ພັກ​ລາຍການ​ໄວ້​ແລ້ວ — «ສົ່ງ KOT» ຈະ​ຂ້າມ​ລາຍການ​ນີ້​ຈົນກວ່າ​ຈະ​ກົດ «ສົ່ງ​ຫຼັກສູດ​ໄປ​ເຮືອນຄົວ»
+msg_waiter_call_queued	ບັນທຶກ​ການເອີ້ນ​ພະນັກງານ​ແລ້ວ
+msg_calling_waiter	ກຳລັງ​ເອີ້ນ​ພະນັກງານ…
+msg_waiter_call_clear	ບັນທຶກ​ການເອີ້ນ​ພະນັກງານ​ແລ້ວ — ລ້າງ​ໄດ້​ໃນ​ໜ້າ «ຫ້ອງ​ຮັບປະທານ​ອາຫານ»
+msg_ticket_gone	ບໍ່ມີ​ປີ້​ນີ້​ແລ້ວ
+msg_ticket_moved_on	ປີ້​ໄປ​ຂັ້ນ​ຕອນ​ຕໍ່ໄປ​ແລ້ວ
+msg_only_unsent_held	ພັກ​ໄດ້​ສະເພາະ​ລາຍການ​ທີ່​ຍັງ​ບໍ່​ສົ່ງ
+msg_missing_sale	ບໍ່ມີ​ລາຍການ​ຂາຍ​ນີ້​ແລ້ວ
+msg_sale_not_found	ບໍ່​ພົບ​ລາຍການ​ຂາຍ
+msg_selected_sale	ເລືອກ​ລາຍການ​ຂາຍ {short} ແລ້ວ — ແກ້​ລາຍການ/ຍອດ​ລວມ, ແລ້ວ​ກົດ «ແກ້ໄຂ»
+msg_not_allowed_amend	ບໍ່ມີ​ສິດ​ແກ້ໄຂ​ລາຍການ​ຂາຍ
+msg_select_sale_first	ເລືອກ​ລາຍການ​ຂາຍ​ກ່ອນ
+msg_amended_on_books	ແກ້ໄຂ​ໃນ​ບັນຊີ​ຂອງ​ຮ້ານ​ແລ້ວ · ເກັບ​ປະຫວັດ​ໄວ້
+msg_amending	ກຳລັງ​ແກ້ໄຂ…
+msg_amended_sale	ແກ້ໄຂ​ລາຍການ​ຂາຍ​ແລ້ວ · ລວມ​ທັງໝົດ {total} · ເກັບ​ປະຫວັດ​ໄວ້
+msg_sale_voided_books	ຍົກເລີກ​ລາຍການ​ຂາຍ​ໃນ​ບັນຊີ​ຂອງ​ຮ້ານ​ແລ້ວ
+msg_voiding	ກຳລັງ​ຍົກເລີກ…
+msg_sale_voided	ຍົກເລີກ​ລາຍການ​ຂາຍ​ແລ້ວ
+msg_sale_voided_by	ຍົກເລີກ​ລາຍການ​ຂາຍ​ແລ້ວ · ອະນຸມັດ​ໂດຍ {who}
+msg_sale_refunded_books	ຄືນ​ເງິນ​ລາຍການ​ຂາຍ​ໃນ​ບັນຊີ​ຂອງ​ຮ້ານ​ແລ້ວ
+msg_refunding	ກຳລັງ​ຄືນ​ເງິນ…
+msg_sale_refunded	ຄືນ​ເງິນ​ລາຍການ​ຂາຍ​ແລ້ວ
+msg_sale_refunded_by	ຄືນ​ເງິນ​ລາຍການ​ຂາຍ​ແລ້ວ · ອະນຸມັດ​ໂດຍ {who}
+msg_no_finished_kot	ມື້ນີ້​ບໍ່ມີ KOT #{n} ທີ່​ສຳເລັດ​ແລ້ວ
+msg_no_ticket_to_recall	ບໍ່ມີ​ປີ້​ທີ່​ສຳເລັດ​ແລ້ວ​ໃຫ້​ເອີ້ນ​ຄືນ
+msg_ticket_recalled	ເອີ້ນ​ປີ້​ຄືນ​ແລ້ວ
+msg_whatsapp_opened	ເປີດ​ການແບ່ງປັນ WhatsApp ແລ້ວ (ອຸປະກອນ​ບໍ່​ຈຳເປັນ​ຕ້ອງ​ມີ​ອິນ​ເຕີ​ເນັດ)
+msg_sending_whatsapp	ກຳລັງ​ສົ່ງ​ໃບ​ບິນ​ທາງ WhatsApp…
+msg_open_day_close_first	ເປີດ «ປິດ​ມື້» ກ່ອນ
+msg_missing_cart_line	ລາຍການ​ນີ້​ບໍ່ມີ​ໃນ​ກະຕ່າ​ແລ້ວ
+msg_type_or_pick_item	ພິມ ຫຼື ເລືອກ​ລາຍການ​ກ່ອນ
+msg_several_items_called	ມີ​ເມ​ນູ​ຊື່ “{name}” ຫຼາຍກວ່າ​ໜຶ່ງ​ລາຍການ — ເລືອກ​ຈາກ​ລາຍການ.
+msg_pick_item_first	ເລືອກ​ລາຍການ​ກ່ອນ
+msg_item_no_longer_on_order	ລາຍການ​ນັ້ນ​ບໍ່​ຢູ່ໃນ​ອໍ​ເດີ​ແລ້ວ
+msg_no_table_named	ບໍ່ມີ​ໂຕະ​ຊື່ “{name}”
+msg_cancelled_no_slip	ຍົກເລີກ {item} ແລ້ວ — ສະແດງ​ຢູ່ໜ້າ​ຈໍ​ເຮືອນຄົວ; ການ​ພິມ KOT ອັດຕະໂນມັດ​ປິດ​ຢູ່, ຈຶ່ງ​ບໍ່ມີ​ໃບ​ຍົກເລີກ
+msg_cancelled_slip	ຍົກເລີກ {item} ແລ້ວ — ເຮືອນຄົວ​ຈະ​ໄດ້ຮັບ​ໃບ​ຍົກເລີກ
+msg_charged_again	ຄິດ​ເງິນ {item} ອີກ​ຄັ້ງ​ແລ້ວ
+msg_complimentary	{item} ໃຫ້​ຟຣີ (NC)
+msg_moved_to	ຍ້າຍ {item} ໄປ {table} ແລ້ວ
+msg_print_cancelled_for	ພິມ​ໃບ​ຍົກເລີກ​ສຳລັບ {place} ແລ້ວ
+msg_print_again_for	ພິມ​ປີ້​ເຮືອນຄົວ​ຄືນ​ສຳລັບ {place} ແລ້ວ
+msg_send_kot_then_print	ສົ່ງ​ລາຍການ​ໃໝ່​ໄປ​ເຮືອນຄົວ​ກ່ອນ («ສົ່ງ KOT»), ແລ້ວ «ພິມ​ໃບ​ບິນ»
+msg_kot_on_its_way	ປີ້​ເຮືອນຄົວ​ຍັງ​ສົ່ງໄປ​ບໍ່​ເຖິງ​ເຄື່ອງຂອງ​ຮ້ານ — «ພິມ​ໃບ​ບິນ» ເມື່ອ​ເຖິງ​ແລ້ວ
+msg_bill_printed_customer	ພິມ​ໃບ​ບິນ​ແລ້ວ — ຮັບ​ເງິນ​ເມື່ອ​ລູກຄ້າ​ຈ່າຍ
+msg_merged_into	ລວມ​ເຂົ້າ​ກັບ {table} ແລ້ວ
+msg_moved_to_table	ຍ້າຍໄປ {table} ແລ້ວ
+msg_no_modifier_there	ບໍ່ມີ​ຕົວ​ເລືອກ​ເສີມ​ຢູ່​ບ່ອນນັ້ນ
+msg_modifier_removed	ເອົາ {label} ອອກ​ແລ້ວ
+msg_only_in_stock	{item} ເຫຼືອ​ໃນ​ສະ​ຕັອກ​ພຽງ {left}
+msg_charging	ກຳລັງ​ເກັບ​ເງິນ — ລໍຖ້າ​ບຶດໜຶ່ງ
+msg_nothing_to_undo	ບໍ່ມີ​ຫຍັງ​ໃຫ້​ຍ້ອນ​ກັບ
+msg_sale_undone_books	ຍ້ອນ​ກັບ​ລາຍການ​ຂາຍ​ໃນ​ບັນຊີ​ຂອງ​ຮ້ານ​ແລ້ວ
+msg_undoing	ກຳລັງ​ຍ້ອນ​ກັບ…
+msg_undone	ຍ້ອນ​ກັບ {id} ແລ້ວ
+msg_sale_undone_cart	ຍ້ອນ​ກັບ​ລາຍການ​ຂາຍ​ແລ້ວ — ລາຍການ​ກັບຄືນ​ໃສ່​ກະຕ່າ​ແລ້ວ
+msg_rounded_negative	«ລວມ​ທັງໝົດ» ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_zero_sales_off	ການຂາຍ​ມູນຄ່າ​ສູນ​ຖືກ​ປິດ​ໄວ້​ໃນ «ການຕັ້ງ​ຄ່າ»
+msg_rounded_equals_applied	«ລວມ​ທັງໝົດ» ເທົ່າກັບ​ຍອດ «ນຳ​ໃຊ້​ແລ້ວ»
+msg_totals_line	ຕົວ​ຈິງ {actual} · ນຳ​ໃຊ້​ແລ້ວ {applied} · ປັດ​ເສດ {rounded} · ສ່ວນ​ທີ່​ປັດ {round}
+msg_unit_price_set	ຕັ້ງ​ລາຄາ​ຕໍ່​ໜ່ວຍ​ແລ້ວ · ລາຍການ {total}
+msg_line_applied	ລາຍການ: ນຳ​ໃຊ້​ແລ້ວ {applied} · ຕົວ​ຈິງ {actual} · ລາຄາ @ ຄື​ເດີມ {unit}
+msg_discount_range	ສ່ວນ​ຫຼຸດ​ຕ້ອງ​ຢູ່​ລະຫວ່າງ 0 ຫາ 100 %
+msg_discount_format	ພິມ​ສ່ວນ​ຫຼຸດ ເຊັ່ນ 10% ຫຼື 50
+msg_discount_positive	ສ່ວນ​ຫຼຸດ​ຕ້ອງ​ຫຼາຍກວ່າ 0
+msg_not_on_menu_now	{item} ບໍ່ມີ​ໃນ​ເມ​ນູ​ຕອນນີ້
+msg_sold_out	{item} ຖືກ​ໝາຍ​ວ່າ​ໝົດ​ແລ້ວ
+msg_negative_price	{item} ມີ​ລາຄາ​ຕິດ​ລົບ — ແກ້ໄຂ​ໃນ «ເມນູ & ລາຍການ»
+msg_out_of_stock	{item} ໝົດ​ສະ​ຕັອກ
+msg_already_sent_cancel	ສົ່ງໄປ​ເຮືອນຄົວ​ແລ້ວ — ຍົກເລີກ​ຈາກ​ປີ້
+msg_unit_price_negative	ລາຄາ​ຕໍ່​ໜ່ວຍ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_modifier_name_required	ຕ້ອງ​ໃສ່​ຊື່​ຕົວ​ເລືອກ​ເສີມ
+msg_pick_at_most	{group}: ເລືອກ​ໄດ້​ບໍ່​ເກີນ {n}
+msg_pick_n	{group}: ເລືອກ {n}
+msg_line_applied_negative	ຍອດ «ນຳ​ໃຊ້​ແລ້ວ» ຂອງ​ລາຍການ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_quantity_positive	ຈຳນວນ​ຕ້ອງ > 0
+msg_total_negative	ຍອດ​ລວມ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_sale_total_negative	ຍອດ​ລວມ​ຂອງ​ລາຍການ​ຂາຍ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_needs_approval	{action} ຕ້ອງ​ໄດ້ຮັບ​ອະນຸມັດ​ຈາກ​ຜູ້ຈັດການ — ໃສ່ PIN ເຈົ້າຂອງ ຫຼື ຜູ້ຈັດການ
+msg_not_allowed_for	{action} ບໍ່​ອະນຸຍາດ​ສຳລັບ {who} — ຖາມ​ເຈົ້າຂອງ ຫຼື ຜູ້ຈັດການ
+msg_right_settle	ການຮັບ​ເງິນ
+msg_right_cancel_sent	ການຍົກ​ເລີກ​ລາຍການ​ທີ່​ເຮືອນຄົວ​ໄດ້ຮັບ​ແລ້ວ
+msg_right_complimentary	ການ​ໃຫ້​ລາຍ​ການ​ຟຣີ (NC)
+msg_right_move_table	ການ​ຍ້າຍ ຫຼື ລວມ​ໂຕະ
+msg_right_reprint	ການ​ພິມ​ໃບ​ບິນ​ຄືນ
+msg_right_discount	ການ​ໃຫ້​ສ່ວນ​ຫຼຸດ
+msg_table_not_found	ບໍ່​ພົບ​ໂຕະ
+msg_kitchen_not_allowed	ບໍ່​ອະນຸຍາດ​ໃຫ້​ໃຊ້​ເຮືອນຄົວ: {name}
+msg_tables_kitchen_off	ເປີດ «ໂຕະ​ກິນເຂົ້າ ແລະ ເຮືອນຄົວ» ໃນ «ການຕັ້ງ​ຄ່າ» ເພື່ອ​ສົ່ງ​ປີ້​ເຮືອນຄົວ
+msg_nothing_new_to_send	ບໍ່ມີ​ລາຍການ​ໃໝ່​ໃຫ້​ສົ່ງ — ແຕະ​ລາຍການ​ກ່ອນ
+msg_no_combo_scheme	ລາຍການ​ນີ້​ບໍ່ມີ​ຊຸດ​ຄອມ​ໂບ​ແບບ​ຄົງທີ່
+msg_combo_item_not_found	ບໍ່​ພົບ​ລາຍການ​ໃນ​ຄອມ​ໂບ
+msg_cancel_reason	ບອກ​ເຫດຜົນ​ທີ່​ຍົກເລີກ (ເຊັ່ນ: ແຂກ​ປ່ຽນໃຈ, ໝົດ​ສະ​ຕັອກ)
+msg_already_cancelled	ຍົກເລີກ​ໄປ​ແລ້ວ
+msg_cancel_qty_range	ຍົກເລີກ​ໄດ້​ແຕ່ 1 ເຖິງ​ຈຳນວນ​ທີ່​ສົ່ງໄປ​ແລ້ວ
+msg_mark_sent_first	ໝາຍ​ລາຍການ​ທີ່​ສົ່ງ​ແລ້ວ​ຢ່າງ​ໜ້ອຍໜຶ່ງ​ລາຍການ​ກ່ອນ
+msg_item_already_cancelled	{item} ຖືກ​ຍົກເລີກ​ໄປ​ແລ້ວ
+msg_marked_same_order	ລາຍການ​ທີ່​ໝາຍ​ໄວ້​ຕ້ອງ​ຢູ່ໃນ​ອໍ​ເດີ​ທີ່​ເປີດ​ຢູ່​ອັນດຽວກັນ
+msg_invalid_line_total	ຍອດ​ລວມ​ຂອງ​ລາຍການ​ບໍ່​ຖືກຕ້ອງ
+msg_cancelled_not_on_bill	ລາຍການ​ທີ່​ຍົກເລີກ​ແລ້ວ​ບໍ່​ຢູ່ໃນ​ໃບ​ບິນ
+msg_nc_reason	ບອກ​ເຫດຜົນ​ທີ່​ໃຫ້​ຟຣີ (ເຊັ່ນ: ແຂກ​ຂອງ​ເຈົ້າຂອງ, ອາຫານ​ຊ້າ)
+msg_pick_items_move	ເລືອກ​ລາຍການ​ທີ່​ຈະ​ຍ້າຍ
+msg_pick_different_table	ເລືອກ​ໂຕະ​ອື່ນ
+msg_move_one_table	ຍ້າຍ​ລາຍການ​ໄດ້​ເທື່ອລະ​ໂຕະ
+msg_pick_items_split	ເລືອກ​ລາຍການ​ສຳລັບ​ໃບ​ບິນ​ແຍກ
+msg_table_no_open_bill	ໂຕະ​ນັ້ນ​ບໍ່ມີ​ໃບ​ບິນ​ທີ່​ເປີດ​ຢູ່
+msg_leave_one_item	ເຫຼືອ​ລາຍການ​ໄວ້​ໃນ​ໃບ​ບິນ​ນີ້​ຢ່າງ​ໜ້ອຍໜຶ່ງ​ລາຍການ
+msg_table_no_running	ໂຕະ​ນັ້ນ​ບໍ່ມີ​ອໍ​ເດີ​ທີ່​ກຳລັງ​ດຳເນີນ​ຢູ່
+msg_table_running_merge	ໂຕະ​ນັ້ນ​ມີ​ອໍ​ເດີ​ຢູ່ — ໃຊ້ «ຮວມ​ເຂົ້າໄປ​ໃນ​ມັນ» ເພື່ອ​ລວມ​ສອງ​ໂຕະ
+msg_merge_into_running	ລວມ​ເຂົ້າ​ກັບ​ໂຕະ​ທີ່ມີ​ອໍ​ເດີ​ຢູ່ — ຫຼື «ຍ້າຍ» ໄປ​ໂຕະ​ຫວ່າງ
+msg_table_open_bill_settle	ໂຕະ​ນີ້​ມີ​ໃບ​ບິນ​ທີ່​ເປີດ​ຢູ່ — ຊຳລະ​ເງິນ​ກ່ອນ
+msg_nothing_on_table_bill	ໃບ​ບິນ​ຂອງ​ໂຕະ​ນີ້​ບໍ່ມີ​ລາຍການ
+msg_unsent_table	ອາຫານ {unsent} ລາຍການ​ຂອງ​ໂຕະ​ນີ້​ຍັງ​ບໍ່​ເຖິງ​ເຮືອນຄົວ — «ສົ່ງ KOT» (ຫຼື «ສົ່ງ​ຫຼັກສູດ​ໄປ​ເຮືອນຄົວ», ຫຼື ເອົາ​ອອກ), ແລ້ວ «ພິມ​ໃບ​ບິນ»
+msg_nothing_on_bill	ໃບ​ບິນ​ນີ້​ບໍ່ມີ​ລາຍການ
+msg_unsent_order	ອາຫານ {unsent} ລາຍການ​ໃນ​ອໍ​ເດີ​ນີ້​ຍັງ​ບໍ່​ເຖິງ​ເຮືອນຄົວ — «ສົ່ງ KOT» (ຫຼື ເອົາ​ອອກ), ແລ້ວ «ພິມ​ໃບ​ບິນ»
+msg_no_running_order_number	ບໍ່ມີ​ອໍ​ເດີ​ທີ່​ເປີດ​ຢູ່​ໃຫ້​ໃສ່​ເລກ
+msg_amounts_negative	ຈຳນວນ​ເງິນ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_not_allowed_opening_cash	ບໍ່ມີ​ສິດ​ຕັ້ງ​ເງິນສົດ​ເລີ່ມຕົ້ນ
+msg_opening_cash_saved	ບັນທຶກ​ເງິນສົດ​ເລີ່ມຕົ້ນ {amount} ແລ້ວ
+msg_shift_closed_matches	ປິດ​ກະ​ແລ້ວ — ເງິນ​ໃນ​ລິ້ນ​ຊັກ​ກົງກັນ
+msg_shift_closed_short	ປິດ​ກະ​ແລ້ວ — ຂາດ {amount}
+msg_shift_closed_over	ປິດ​ກະ​ແລ້ວ — ເກີນ {amount}
+msg_not_allowed_close_day	ບໍ່ມີ​ສິດ​ປິດ​ມື້
+msg_day_close_recorded	ບັນທຶກ​ການ​ປິດ​ມື້​ແລ້ວ ເວລາ {time}
+msg_owner_business_day	ສະເພາະ​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ປ່ຽນ​ມື້​ເຮັດວຽກ​ໄດ້
+msg_item_not_found	ບໍ່​ພົບ​ລາຍການ
+msg_open_report_first	ເປີດ​ລາຍງານ​ກ່ອນ
+msg_csv_copied	ສຳເນົາ CSV ແລ້ວ — ວາງ​ໃນ​ສະ​ເປຣດ​ຊີດ​ຂອງ​ທ່ານ

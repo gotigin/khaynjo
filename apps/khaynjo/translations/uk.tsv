@@ -1517,3 +1517,277 @@ shop_ready	Крамниця готова — ваші книги відкрит�
 cloud_sign_out_shop_device	Вийдіть з облікового запису крамниці на пристрої крамниці
 cloud_sign_out_owner_only	Лише Власник може вийти з хмари Khaynjo для цієї крамниці
 cloud_sign_out_nothing	Ця крамниця не увійшла в хмару Khaynjo
+msg_storage_not_ready	Сховище не готове
+msg_storage_restart	Сховище не готове — перезапустіть застосунок
+msg_staff_name_needed	Введіть ім'я працівника або логін чи оберіть зі списку
+msg_username_shared	Цей логін мають кілька людей — виправте логіни в розділі «Команда»
+msg_several_named	Кілька людей з ім'ям «{name}» — оберіть зі списку або введіть логін
+msg_several_matches	Кілька збігів для «{name}» — оберіть зі списку або введіть логін
+msg_no_staff_matching	Немає працівників за запитом «{name}»
+msg_extra_tills_lan_failed	Додаткові каси ввімкнено, але приймання через LAN не запустилося: {error}
+msg_extra_tills_on	Додаткові каси ввімкнено · код з'єднання {code}
+msg_extra_tills_off	Додаткові каси вимкнено — книги крамниці й далі на цьому пристрої
+msg_pair_type_address	Введіть адресу пристрою крамниці та його код з'єднання
+msg_the_shop	крамницею
+msg_paired_with	З'єднано з {name} — увійдіть зі своїм PIN
+msg_pin_wait	Забагато неправильних PIN — зачекайте {secs} с і спробуйте знову
+msg_pin_min_digits	Введіть щонайменше 4 цифри, потім натисніть OK
+msg_new_owner_pin_welcome	Новий PIN Власника встановлено — з поверненням, {name}
+msg_checking_pin	Перевіряємо ваш PIN на пристрої крамниці…
+msg_offline_orders_wait	Немає мережі — замовлення чекають на цьому пристрої, доки не з'явиться Wi‑Fi
+msg_cant_reach_server	Немає зв'язку з сервером крамниці — перевірте Wi‑Fi (або розблокуйте один раз, коли є мережа, щоб пристрій запам'ятав ваш PIN)
+msg_not_signed_in_here	{error} — і ця людина ще не входила на цьому пристрої
+msg_pair_before_selling	Перед продажем з'єднайтеся з пристроєм крамниці
+msg_welcome_finish_setup	Ласкаво просимо, {name} — завершіть налаштування крамниці
+msg_welcome_note	Ласкаво просимо, {name} · {note}
+msg_welcome	Ласкаво просимо, {name}
+msg_pins_locked_for	Забагато неправильних PIN — блокування на {secs} с
+msg_wrong_owner_pin	Неправильний PIN Власника — залишилося спроб: {left}
+msg_add_staff_first	Спочатку додайте персонал у розділі «Команда» або розблокуйте як Власник
+msg_selected_staff	вибраного працівника
+msg_wrong_pin_for	Неправильний PIN для {who} — залишилося спроб: {left}
+msg_owner_new_pin_first	Спершу Власник має встановити новий PIN
+msg_wrong_login	Неправильний логін або пароль
+msg_pair_this_device_first	Спочатку з'єднайте цей пристрій із крамницею
+msg_unlock_with_pin_first	Спочатку розблокуйте за допомогою PIN
+msg_unlock_first	Спочатку розблокуйте
+msg_extra_till_refused	{what} — лише на пристрої крамниці, а це додаткова каса
+msg_forgot_server	Сервер забуто — з'єднайтеся знову, щоб продавати
+msg_pair_first	Спочатку з'єднайтеся
+msg_client_not_paired	Клієнт не з'єднаний із Сервером — спочатку підключіться
+msg_cloud_something_wrong	Щось пішло не так.
+msg_cloud_weak_password	Використайте пароль щонайменше з 6 символів.
+msg_cloud_email_used	Ця ел. пошта вже використовується іншим обліковим записом.
+msg_cloud_no_account	Немає облікового запису з цією ел. поштою. Натисніть «Продовжити», щоб створити його, або виберіть інший спосіб.
+msg_cloud_wrong_password	Неправильна ел. пошта або пароль.
+msg_cloud_too_many	Забагато спроб. Спробуйте пізніше.
+msg_cloud_disabled	Цей обліковий запис вимкнено.
+msg_cloud_method_off	Цей спосіб входу ще не ввімкнено.
+msg_cloud_enter_email	Введіть адресу ел. пошти.
+msg_cloud_enter_password	Введіть пароль.
+msg_cloud_link_copied	Посилання скопійовано — вставте його в браузер: {link}
+msg_cloud_no_browser_yet	На цьому пристрої поки не можна відкрити браузер.
+msg_cloud_no_browser	Не вдається відкрити браузер на цьому пристрої.
+msg_cloud_phone_format	Введіть номер телефону з кодом країни, наприклад +91 98765 43210.
+msg_cloud_code_wrong	Код неправильний. Перевірте SMS і спробуйте знову.
+msg_cloud_code_expired	Термін дії коду минув. Запросіть новий.
+msg_cloud_codes_quota	Надіслано забагато кодів. Спробуйте пізніше.
+msg_cloud_email_other_method	Для цієї ел. пошти вже є обліковий запис Khaynjo з іншим способом входу. Увійдіть цим способом.
+msg_cloud_provider_rejected	Відповідь провайдера не прийнято. Спробуйте знову.
+msg_cloud_not_finished	Вхід не завершено. Спробуйте знову.
+msg_cloud_phone_unavailable	Вхід за номером телефону в цій збірці поки недоступний.
+msg_cloud_code_not_sent	Не вдалося надіслати код.
+msg_cloud_cancelled	Вхід скасовано.
+msg_cloud_timed_out	Час на вхід вичерпано. Спробуйте знову.
+msg_cloud_answer_mismatch	Відповідь під час входу не збіглася. Спробуйте знову.
+msg_cloud_provider_refused	Провайдер відмовив: {why}
+msg_cloud_provider_not_set_up	Вхід через {provider} не налаштовано в цій збірці.
+msg_cloud_provider_unavailable	Вхід через {provider} недоступний у цій збірці.
+msg_cloud_provider_not_allowed	Вхід через {provider} не дозволено: {why}
+msg_not_allowed_order	Немає дозволу приймати замовлення
+msg_one_taken_off	Прибрано одну порцію: {item}
+msg_taken_off_order	Прибрано із замовлення: {item}
+msg_item_added	Додано: {item}
+msg_item_added_no_price	Додано: {item} · ціни ще немає — задайте її в розділі «Меню»
+msg_missing_item	Позиції більше немає
+msg_table_add_items	{table} — додайте позиції й натисніть «Надіслати KOT» або «Друкувати рахунок» / «Прийняти оплату»
+msg_table_tap_items	{table} — торкніться позицій, потім «Надіслати KOT»
+msg_table_gone	Стіл видалено
+msg_payment_pending	{table} — очікується оплата. Прийміть її на стійці; стіл звільниться, коли оплату буде записано
+msg_bill_request_for	Запит рахунку: {table}
+msg_asking_for_bill	{table} — запитуємо рахунок на стійці…
+msg_reprint_not_allowed	Немає дозволу друкувати рахунок повторно — зверніться до власника
+msg_print_bills_not_allowed	Немає дозволу друкувати рахунки — зверніться до власника
+msg_bill_printed_guests	Рахунок надруковано — прийміть оплату, коли гості платитимуть
+msg_printing_at_counter	Рахунок друкується на стійці…
+msg_bill_not_printed	Рахунок не надруковано ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — відкритого рахунку ще немає
+msg_bill_on_screen	Рахунок на екрані — надрукуйте його з панелі інструментів, коли будете готові
+msg_table_occupied	{table}: стіл зайнятий, гостей розсаджено
+msg_sending	{name} — надсилання…
+msg_table_free	{table}: стіл вільний
+msg_undo_printed_not_allowed	Немає дозволу скасовувати надрукований рахунок — зверніться до власника
+msg_bill_undone_open	{table} — рахунок скасовано, стіл знову відкритий
+msg_waiting_to_send	{item} чекає на надсилання — змінити можна, коли позиція дійде до кухні
+msg_not_allowed_sell	Немає дозволу продавати
+msg_cart_empty	Кошик порожній
+msg_send_kot_then_pay	Спочатку надішліть нові позиції на кухню («Надіслати KOT»), потім «Прийняти оплату»
+msg_nothing_to_charge_price	Нічого оплачувати — задайте цим позиціям ціну в розділі «Меню» або дозвольте продажі за ₹0 у «Налаштуваннях»
+msg_nothing_to_charge_kot	Нічого оплачувати — надішліть KOT, потім «Прийняти оплату» закриє стіл
+msg_closed_nothing_to_charge	{table}: закрито, оплачувати нічого — стіл вільний
+msg_pay_negative	Суми оплати не можуть бути від'ємними
+msg_paid_tip_negative	«Клієнт сплатив» і чайові не можуть бути від'ємними
+msg_paid_short	Клієнт сплатив {paid}, але для готівкової частини й чайових потрібно {need}
+msg_type_pay_amounts	Введіть суми: Готівка / UPI / Картка / Кредит, потім натисніть «Прийняти оплату»
+msg_parts_mismatch	Сума частин {parts}, а рахунок {bill} — виправте суми
+msg_redeem_needs_customer	Щоб списати бали, гаманець або ваучер, оберіть клієнта
+msg_credit_needs_customer	Для частини «Кредит» потрібен клієнт — введіть ім'я або натисніть «Обрати»
+msg_payment_place	Оплата {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} збережено — надсилається на стійку
+msg_billed	Оплачено {amount} · {summary}
+msg_customer_name_required	Потрібне ім'я клієнта
+msg_credit_customer	Клієнт у кредит: {name}
+msg_added	Додано: {name}
+msg_pick_party_first	Спочатку оберіть сторону
+msg_pick_party_or_name	Оберіть сторону або введіть назву
+msg_bill_number_from_list	Номер рахунку треба вибрати зі списку
+msg_no_such_open_bill	Такого відкритого рахунку немає
+msg_pick_customer_first	Спочатку оберіть клієнта
+msg_customer_not_found	Клієнта не знайдено
+msg_points_whole	Бали мають бути цілим числом
+msg_points_negative	Бали не можуть бути від'ємними
+msg_points_available	Доступно балів: лише {points}
+msg_wallet_only_has	У гаманці лише {amount}
+msg_voucher_empty	На цьому ваучері нічого не лишилося
+msg_voucher_above_zero	Сума ваучера має бути більшою за нуль
+msg_nothing_to_redeem	Нічого списувати
+msg_till_redeem_cleared	Списання на касі скинуто
+msg_not_allowed_wallets	Немає дозволу поповнювати гаманці
+msg_not_allowed_vouchers	Немає дозволу видавати ваучери
+msg_who_paid	{who}: сплачено {amount}
+msg_who_settled_via	{who}: погашено {amount} ({method})
+msg_who_saved_sending	{who}: {amount} збережено — надсилається на стійку
+msg_advance_held	Аванс {amount} ({method}) · на балансі {held}
+msg_paid_debt_cleared	Сплачено {amount} ({method}) · борг погашено · аванс {advance}
+msg_settled_via	Погашено {amount} ({method})
+msg_paid_still_owes	Сплачено {amount} ({method}) · залишок боргу {owes}
+msg_discount_removed	Знижку прибрано
+msg_add_items_first	Спочатку додайте позиції
+msg_discount_reason	Вкажіть причину знижки
+msg_discount_applied	Знижку {amount} застосовано
+msg_open_table_first	Спочатку відкрийте стіл
+msg_split_companion	Розділено на окремі рахунки: {n}
+msg_fired_course	Подачу 1 відправлено на кухню
+msg_firing_course	Відправляємо подачу 1 на кухню…
+msg_tap_line_first	Спочатку торкніться рядка замовлення
+msg_line_not_on_order	Цього рядка ще немає в замовленні столу — спочатку натисніть «Надіслати KOT» або відкрийте стіл
+msg_line_held	Рядок утримано
+msg_holding_line	Утримуємо рядок…
+msg_line_held_fire	Рядок утримано — «Надіслати KOT» пропускатиме його до «Відправити подачу»
+msg_waiter_call_queued	Виклик офіціанта в черзі
+msg_calling_waiter	Викликаємо офіціанта…
+msg_waiter_call_clear	Виклик офіціанта в черзі — зніміть його в операціях на екрані «Зал»
+msg_ticket_gone	Талона більше немає
+msg_ticket_moved_on	Талон уже перейшов на наступний етап
+msg_only_unsent_held	Утримувати можна лише ненадіслані рядки
+msg_missing_sale	Продаж відсутній
+msg_sale_not_found	Продаж не знайдено
+msg_selected_sale	Вибрано продаж {short} — змініть рядки/суму, потім «Виправити»
+msg_not_allowed_amend	Немає дозволу виправляти продажі
+msg_select_sale_first	Спочатку виберіть продаж
+msg_amended_on_books	Виправлено в книгах крамниці · історію збережено
+msg_amending	Виправлення…
+msg_amended_sale	Продаж виправлено · Округлена сума {total} · історію збережено
+msg_sale_voided_books	Продаж анульовано в книгах крамниці
+msg_voiding	Анулювання…
+msg_sale_voided	Продаж анульовано
+msg_sale_voided_by	Продаж анульовано · схвалення: {who}
+msg_sale_refunded_books	Повернення за продажем проведено в книгах крамниці
+msg_refunding	Повернення…
+msg_sale_refunded	Повернення за продажем проведено
+msg_sale_refunded_by	Повернення за продажем проведено · схвалення: {who}
+msg_no_finished_kot	Сьогодні немає завершеного KOT №{n}
+msg_no_ticket_to_recall	Немає завершеного талона, який можна відновити
+msg_ticket_recalled	Талон відновлено
+msg_whatsapp_opened	Відкрито надсилання у WhatsApp (інтернет на пристрої не обов'язковий)
+msg_sending_whatsapp	Надсилаємо рахунок у WhatsApp…
+msg_open_day_close_first	Спочатку відкрийте «Закриття дня»
+msg_missing_cart_line	Рядка кошика більше немає
+msg_type_or_pick_item	Спочатку введіть або оберіть позицію
+msg_several_items_called	Кілька позицій називаються «{name}» — оберіть потрібну зі списку.
+msg_pick_item_first	Спочатку оберіть позицію
+msg_item_no_longer_on_order	Цієї позиції більше немає в замовленні
+msg_no_table_named	Немає столу з назвою «{name}»
+msg_cancelled_no_slip	Скасовано: {item} — видно на екрані «Кухня»; автодрук KOT вимкнено, тож талона скасування не буде
+msg_cancelled_slip	Скасовано: {item} — кухня отримає талон скасування
+msg_charged_again	Знову стягнуто: {item}
+msg_complimentary	Комплімент (NC): {item}
+msg_moved_to	Переміщено на {table}: {item}
+msg_print_cancelled_for	Друк скасувань для {place}
+msg_print_again_for	Повторний друк для {place}
+msg_send_kot_then_print	Спочатку надішліть нові позиції на кухню («Надіслати KOT»), потім «Друкувати рахунок»
+msg_kot_on_its_way	Кухонний талон ще в дорозі до пристрою крамниці — натисніть «Друкувати рахунок», коли він дійде
+msg_bill_printed_customer	Рахунок надруковано — прийміть оплату, коли клієнт платитиме
+msg_merged_into	Об'єднано з {table}
+msg_moved_to_table	Переміщено на {table}
+msg_no_modifier_there	Тут немає модифікатора
+msg_modifier_removed	Прибрано: {label}
+msg_only_in_stock	{item}: у запасі лише {left}
+msg_charging	Проводимо оплату — хвилинку
+msg_nothing_to_undo	Нічого скасовувати
+msg_sale_undone_books	Продаж скасовано в книгах крамниці
+msg_undoing	Скасування…
+msg_undone	Скасовано: {id}
+msg_sale_undone_cart	Продаж скасовано — кошик відновлено
+msg_rounded_negative	«Округлена сума» не може бути від'ємною
+msg_zero_sales_off	Продажі з нульовою сумою вимкнено в «Налаштуваннях»
+msg_rounded_equals_applied	«Округлена сума» дорівнює сумі «Застосовано»
+msg_totals_line	Факт {actual} · Застосовано {applied} · Округлено {rounded} · округлення {round}
+msg_unit_price_set	Ціну за одиницю задано · рядок {total}
+msg_line_applied	Рядок: застосовано {applied} · факт {actual} · ціна @ {unit} без змін
+msg_discount_range	Знижка має бути від 0 до 100 %
+msg_discount_format	Введіть знижку, наприклад 10% або 50
+msg_discount_positive	Знижка має бути більшою за 0
+msg_not_on_menu_now	{item}: зараз немає в меню
+msg_sold_out	{item}: позначено як розпродано
+msg_negative_price	{item}: від'ємна ціна — виправте в розділі «Меню й позиції»
+msg_out_of_stock	{item}: немає в запасі
+msg_already_sent_cancel	Уже надіслано на кухню — скасуйте в рядку замовлення
+msg_unit_price_negative	Ціна за одиницю не може бути від'ємною
+msg_modifier_name_required	Потрібна назва модифікатора
+msg_pick_at_most	{group}: оберіть не більше {n}
+msg_pick_n	{group}: оберіть {n}
+msg_line_applied_negative	Сума рядка «Застосовано» не може бути від'ємною
+msg_quantity_positive	Кількість має бути > 0
+msg_total_negative	Сума не може бути від'ємною
+msg_sale_total_negative	Сума продажу не може бути від'ємною
+msg_needs_approval	{action}: потрібне схвалення менеджера — введіть PIN Власника або Менеджера
+msg_not_allowed_for	{action}: не дозволено для {who} — зверніться до власника або менеджера
+msg_right_settle	Приймання оплати
+msg_right_cancel_sent	Скасування страви, яка вже на кухні
+msg_right_complimentary	Страва як комплімент (NC)
+msg_right_move_table	Переміщення або об'єднання столів
+msg_right_reprint	Повторний друк рахунку
+msg_right_discount	Надання знижки
+msg_table_not_found	Стіл не знайдено
+msg_kitchen_not_allowed	Немає дозволу працювати з кухнею: {name}
+msg_tables_kitchen_off	Увімкніть «Столи й кухня» в «Налаштуваннях», щоб надсилати кухонні талони
+msg_nothing_new_to_send	Нічого нового надсилати — спочатку торкніться позицій
+msg_no_combo_scheme	Для цієї позиції немає фіксованого комбо
+msg_combo_item_not_found	Позицію комбо не знайдено
+msg_cancel_reason	Вкажіть причину скасування (напр. гість передумав, немає в запасі)
+msg_already_cancelled	Уже скасовано
+msg_cancel_qty_range	Скасувати можна від 1 до надісланої кількості
+msg_mark_sent_first	Спочатку позначте одну або кілька надісланих страв
+msg_item_already_cancelled	{item}: уже скасовано
+msg_marked_same_order	Позначені страви мають бути в одному відкритому замовленні
+msg_invalid_line_total	Неправильна сума рядка
+msg_cancelled_not_on_bill	Скасованої страви в рахунку немає
+msg_nc_reason	Вкажіть, чому безкоштовно (напр. гість власника, страву подали пізно)
+msg_pick_items_move	Оберіть позиції для переміщення
+msg_pick_different_table	Оберіть інший стіл
+msg_move_one_table	Переміщуйте позиції лише з одного столу за раз
+msg_pick_items_split	Оберіть позиції для окремого рахунку
+msg_table_no_open_bill	У цього столу немає відкритого рахунку
+msg_leave_one_item	Залиште в цьому рахунку хоча б одну позицію
+msg_table_no_running	У цього столу немає поточного замовлення
+msg_table_running_merge	Цей стіл зайнятий — щоб з'єднати два столи, натисніть «Об'єднати в нього»
+msg_merge_into_running	Об'єднайте із зайнятим столом — або перемістіть на вільний
+msg_table_open_bill_settle	У цього столу відкритий рахунок — спочатку прийміть за ним оплату
+msg_nothing_on_table_bill	У рахунку цього столу нічого немає
+msg_unsent_table	Страв на цьому столі, ще не переданих на кухню: {unsent} — натисніть «Надіслати KOT» (або «Відправити подачу», або приберіть їх), потім «Друкувати рахунок»
+msg_nothing_on_bill	У цьому рахунку нічого немає
+msg_unsent_order	Страв у цьому замовленні, ще не переданих на кухню: {unsent} — натисніть «Надіслати KOT» (або приберіть їх), потім «Друкувати рахунок»
+msg_no_running_order_number	Немає поточного замовлення, якому можна дати номер
+msg_amounts_negative	Суми не можуть бути від'ємними
+msg_not_allowed_opening_cash	Немає дозволу задавати початкову готівку
+msg_opening_cash_saved	Початкову готівку {amount} збережено
+msg_shift_closed_matches	Зміну закрито — у шухляді все сходиться
+msg_shift_closed_short	Зміну закрито — нестача {amount}
+msg_shift_closed_over	Зміну закрито — надлишок {amount}
+msg_not_allowed_close_day	Немає дозволу закривати день
+msg_day_close_recorded	Закриття дня записано: {time}
+msg_owner_business_day	Лише Власник може змінювати робочий день
+msg_item_not_found	Позицію не знайдено
+msg_open_report_first	Спочатку відкрийте звіт
+msg_csv_copied	CSV скопійовано — вставте його в таблицю

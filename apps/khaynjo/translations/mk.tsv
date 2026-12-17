@@ -1517,3 +1517,277 @@ shop_ready	Продавницата е подготвена — вашите к�
 cloud_sign_out_shop_device	Одјавете ја продавницата на уредот на продавницата
 cloud_sign_out_owner_only	Само сопственикот може да ја одјави оваа продавница од облакот на Khaynjo
 cloud_sign_out_nothing	Оваа продавница не е најавена во облакот на Khaynjo
+msg_storage_not_ready	Складиштето не е подготвено
+msg_storage_restart	Складиштето не е подготвено — рестартирајте ја апликацијата
+msg_staff_name_needed	Внесете име на вработен или корисничко име, или изберете од листата
+msg_username_shared	Неколку луѓе го делат ова корисничко име — поправете ги најавите во „Тим“
+msg_several_named	Неколку луѓе се викаат „{name}“ — изберете од листата или користете го нивното корисничко име
+msg_several_matches	Неколку совпаѓања за „{name}“ — изберете од листата или внесете го нивното корисничко име
+msg_no_staff_matching	Нема вработени што одговараат на „{name}“
+msg_extra_tills_lan_failed	Дополнителните каси се вклучени, но примањето врски во LAN не успеа: {error}
+msg_extra_tills_on	Дополнителните каси се вклучени · код за спарување {code}
+msg_extra_tills_off	Дополнителните каси се исклучени — книгите на продавницата сè уште се на овој уред
+msg_pair_type_address	Внесете ја адресата на уредот на продавницата и неговиот код за спарување
+msg_the_shop	продавницата
+msg_paired_with	Спарено со {name} — најавете се со својот PIN
+msg_pin_wait	Премногу погрешни PIN — почекајте {secs} сек. и обидете се повторно
+msg_pin_min_digits	Внесете најмалку 4 цифри, па притиснете OK
+msg_new_owner_pin_welcome	Новиот PIN на сопственикот е поставен — добредојдовте назад, {name}
+msg_checking_pin	Уредот на продавницата го проверува вашиот PIN…
+msg_offline_orders_wait	Нема мрежа — нарачките чекаат на овој уред додека не се врати Wi‑Fi
+msg_cant_reach_server	Серверот на продавницата е недостапен — проверете го Wi‑Fi (или отклучете еднаш додека сте на мрежа, за уредот да го запомни вашиот PIN)
+msg_not_signed_in_here	{error} — и ова лице досега не се најавило на овој уред
+msg_pair_before_selling	Спарете се со уредот на продавницата пред да продавате
+msg_welcome_finish_setup	Добредојдовте, {name} — завршете го поставувањето на продавницата
+msg_welcome_note	Добредојдовте, {name} · {note}
+msg_welcome	Добредојдовте, {name}
+msg_pins_locked_for	Премногу погрешни PIN — заклучено {secs} сек.
+msg_wrong_owner_pin	Погрешен PIN на сопственикот — преостанати обиди: {left}
+msg_add_staff_first	Прво додајте персонал во „Тим“ или отклучете како сопственик
+msg_selected_staff	избраниот вработен
+msg_wrong_pin_for	Погрешен PIN за {who} — преостанати обиди: {left}
+msg_owner_new_pin_first	Сопственикот прво мора да постави нов PIN
+msg_wrong_login	Погрешно корисничко име или лозинка
+msg_pair_this_device_first	Прво спарете го овој уред со продавницата
+msg_unlock_with_pin_first	Прво отклучете со PIN
+msg_unlock_first	Прво отклучете
+msg_extra_till_refused	{what} — само на уредот на продавницата, а ова е дополнителна каса
+msg_forgot_server	Серверот е заборавен — спарете повторно за да продавате
+msg_pair_first	Прво спарете
+msg_client_not_paired	Клиентот не е спарен со Сервер — прво поврзете се
+msg_cloud_something_wrong	Нешто тргна наопаку.
+msg_cloud_weak_password	Користете лозинка со најмалку 6 знаци.
+msg_cloud_email_used	Таа е-пошта веќе ја користи друга сметка.
+msg_cloud_no_account	Нема сметка со таа е-пошта. Притиснете „Продолжи“ за да создадете сметка, или користете друг начин.
+msg_cloud_wrong_password	Погрешна е-пошта или лозинка.
+msg_cloud_too_many	Премногу обиди. Обидете се подоцна.
+msg_cloud_disabled	Оваа сметка е оневозможена.
+msg_cloud_method_off	Тој начин на најава сè уште не е овозможен.
+msg_cloud_enter_email	Внесете адреса на е-пошта.
+msg_cloud_enter_password	Внесете ја лозинката.
+msg_cloud_link_copied	Врската е копирана — залепете ја во прелистувачот: {link}
+msg_cloud_no_browser_yet	Отворањето прелистувач сè уште не е достапно на овој уред.
+msg_cloud_no_browser	Не може да се отвори прелистувач на овој уред.
+msg_cloud_phone_format	Внесете го телефонскиот број со кодот на земјата, на пр. +91 98765 43210.
+msg_cloud_code_wrong	Кодот не е точен. Проверете го SMS-от и обидете се повторно.
+msg_cloud_code_expired	Кодот истече. Побарајте нов.
+msg_cloud_codes_quota	Испратени се премногу кодови. Обидете се подоцна.
+msg_cloud_email_other_method	Таа е-пошта веќе има сметка во Khaynjo со друг начин на најава. Најавете се на тој начин.
+msg_cloud_provider_rejected	Одговорот од давателот не беше прифатен. Обидете се повторно.
+msg_cloud_not_finished	Најавата не заврши. Обидете се повторно.
+msg_cloud_phone_unavailable	Најавата со телефон сè уште не е достапна во оваа верзија.
+msg_cloud_code_not_sent	Кодот не можеше да се испрати.
+msg_cloud_cancelled	Најавата е откажана.
+msg_cloud_timed_out	Времето за најава истече. Обидете се повторно.
+msg_cloud_answer_mismatch	Одговорот при најавата не се совпадна. Обидете се повторно.
+msg_cloud_provider_refused	Давателот одби: {why}
+msg_cloud_provider_not_set_up	Најавата со {provider} не е поставена во оваа верзија.
+msg_cloud_provider_unavailable	Најавата со {provider} не е достапна во оваа верзија.
+msg_cloud_provider_not_allowed	Најавата со {provider} не беше дозволена: {why}
+msg_not_allowed_order	Немате дозвола да примате нарачки
+msg_one_taken_off	Отстранета е една порција: {item}
+msg_taken_off_order	Отстрането од нарачката: {item}
+msg_item_added	Додадено: {item}
+msg_item_added_no_price	Додадено: {item} · сè уште нема цена — поставете ја во „Мени“
+msg_missing_item	Ставката веќе ја нема
+msg_table_add_items	{table} — додајте ставки и притиснете „Испрати KOT“ или „Печатете сметка за гости“ / „Земете плаќање“
+msg_table_tap_items	{table} — допрете ставки, па „Испрати KOT“
+msg_table_gone	Масата е отстранета
+msg_payment_pending	{table} — се чека плаќање. Наплатете на касата; масата се ослободува кога плаќањето ќе се запише
+msg_bill_request_for	Барање за сметка: {table}
+msg_asking_for_bill	{table} — ја бараме сметката од касата…
+msg_reprint_not_allowed	Немате дозвола повторно да ја печатите сметката — прашајте го сопственикот
+msg_print_bills_not_allowed	Немате дозвола да печатите сметки — прашајте го сопственикот
+msg_bill_printed_guests	Сметката е испечатена — наплатете кога гостите ќе плаќаат
+msg_printing_at_counter	Сметката се печати на касата…
+msg_bill_not_printed	Сметката не е испечатена ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — сè уште нема отворена сметка
+msg_bill_on_screen	Сметката е на екранот — испечатете ја од лентата со алатки кога ќе бидете подготвени
+msg_table_occupied	{table}: масата е зафатена, гостите се седнати
+msg_sending	{name} — се испраќа…
+msg_table_free	{table}: масата е слободна
+msg_undo_printed_not_allowed	Немате дозвола да поништите испечатена сметка — прашајте го сопственикот
+msg_bill_undone_open	{table} — сметката е поништена, масата е повторно отворена
+msg_waiting_to_send	{item} чека испраќање — ќе може да се смени откако ќе стигне до кујната
+msg_not_allowed_sell	Немате дозвола да продавате
+msg_cart_empty	Кошничката е празна
+msg_send_kot_then_pay	Прво испратете ги новите ставки во кујната („Испрати KOT“), па „Земете плаќање“
+msg_nothing_to_charge_price	Нема што да се наплати — дајте им цена на овие ставки во „Мени“ или дозволете продажби од ₹0 во „Поставки“
+msg_nothing_to_charge_kot	Нема што да се наплати — испратете го KOT, па „Земете плаќање“ ќе ја затвори масата
+msg_closed_nothing_to_charge	{table}: затворено без наплата — масата е слободна
+msg_pay_negative	Износите за плаќање не можат да бидат негативни
+msg_paid_tip_negative	„Клиентот платил“ и бакшишот не можат да бидат негативни
+msg_paid_short	Клиентот платил {paid}, но за готовинскиот дел и бакшишот се потребни {need}
+msg_type_pay_amounts	Внесете износи: Готовина / UPI / Картичка / На сметка, па притиснете „Земете плаќање“
+msg_parts_mismatch	Деловите изнесуваат {parts}, а сметката е {bill} — поправете ги износите
+msg_redeem_needs_customer	Изберете клиент за да искористите поени, паричник или ваучер
+msg_credit_needs_customer	Делот „На сметка“ бара клиент — внесете име или притиснете „Изберете“
+msg_payment_place	Плаќање {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} е зачувано — се испраќа до касата
+msg_billed	Наплатено {amount} · {summary}
+msg_customer_name_required	Потребно е име на клиентот
+msg_credit_customer	Клиент на кредит: {name}
+msg_added	Додадено: {name}
+msg_pick_party_first	Прво изберете клиент или добавувач
+msg_pick_party_or_name	Изберете клиент или добавувач, или внесете име
+msg_bill_number_from_list	Бројот на сметката мора да биде од листата
+msg_no_such_open_bill	Нема таква отворена сметка
+msg_pick_customer_first	Прво изберете клиент
+msg_customer_not_found	Клиентот не е пронајден
+msg_points_whole	Поените мора да бидат цел број
+msg_points_negative	Поените не можат да бидат негативни
+msg_points_available	Достапни поени: само {points}
+msg_wallet_only_has	Во паричникот има само {amount}
+msg_voucher_empty	На овој ваучер не остана ништо
+msg_voucher_above_zero	Износот на ваучерот мора да биде над нула
+msg_nothing_to_redeem	Нема што да се искористи
+msg_till_redeem_cleared	Искористувањето на касата е исчистено
+msg_not_allowed_wallets	Немате дозвола да дополнувате паричници
+msg_not_allowed_vouchers	Немате дозвола да издавате ваучери
+msg_who_paid	{who}: платено {amount}
+msg_who_settled_via	{who}: подмирено {amount} ({method})
+msg_who_saved_sending	{who}: {amount} е зачувано — се испраќа до касата
+msg_advance_held	Аванс {amount} ({method}) · вкупно аванс {held}
+msg_paid_debt_cleared	Платено {amount} ({method}) · долгот е подмирен · аванс {advance}
+msg_settled_via	Подмирено {amount} ({method})
+msg_paid_still_owes	Платено {amount} ({method}) · уште должи {owes}
+msg_discount_removed	Попустот е отстранет
+msg_add_items_first	Прво додајте ставки
+msg_discount_reason	Наведете зошто сметката има попуст
+msg_discount_applied	Применет е попуст {amount}
+msg_open_table_first	Прво отворете маса
+msg_split_companion	Поделено на посебни сметки: {n}
+msg_fired_course	Курс 1 е испратен во кујна
+msg_firing_course	Се испраќа курс 1 во кујна…
+msg_tap_line_first	Прво допрете ред од нарачката
+msg_line_not_on_order	Овој ред сè уште не е во нарачката на масата — прво притиснете „Испрати KOT“ или отворете ја масата
+msg_line_held	Редот е задржан
+msg_holding_line	Се задржува редот…
+msg_line_held_fire	Редот е задржан — „Испрати KOT“ го прескокнува до „Испрати курс во кујна“
+msg_waiter_call_queued	Повикот за келнер е во редица
+msg_calling_waiter	Се повикува келнер…
+msg_waiter_call_clear	Повикот за келнер е во редица — исчистете го од операциите во „Трпезарија“
+msg_ticket_gone	Билетот веќе го нема
+msg_ticket_moved_on	Билетот веќе премина во следната фаза
+msg_only_unsent_held	Може да се задржат само неиспратени редови
+msg_missing_sale	Продажбата недостасува
+msg_sale_not_found	Продажбата не е пронајдена
+msg_selected_sale	Избрана е продажба {short} — изменете ги редовите/вкупниот износ, па „Измени“
+msg_not_allowed_amend	Немате дозвола да ги менувате продажбите
+msg_select_sale_first	Прво изберете продажба
+msg_amended_on_books	Изменето во книгите на продавницата · историјата е зачувана
+msg_amending	Се изменува…
+msg_amended_sale	Продажбата е изменета · „Заокружен Вкупно“ {total} · историјата е зачувана
+msg_sale_voided_books	Продажбата е сторнирана во книгите на продавницата
+msg_voiding	Се сторнира…
+msg_sale_voided	Продажбата е сторнирана
+msg_sale_voided_by	Продажбата е сторнирана · одобрение: {who}
+msg_sale_refunded_books	Продажбата е рефундирана во книгите на продавницата
+msg_refunding	Се рефундира…
+msg_sale_refunded	Продажбата е рефундирана
+msg_sale_refunded_by	Продажбата е рефундирана · одобрение: {who}
+msg_no_finished_kot	Денес нема завршен KOT бр. {n}
+msg_no_ticket_to_recall	Нема завршен билет што може да се врати
+msg_ticket_recalled	Билетот е вратен
+msg_whatsapp_opened	Отворено е споделување преку WhatsApp (интернетот на уредот не е задолжителен)
+msg_sending_whatsapp	Се испраќа сметката преку WhatsApp…
+msg_open_day_close_first	Прво отворете „Затворање на денот“
+msg_missing_cart_line	Редот од кошничката недостасува
+msg_type_or_pick_item	Прво внесете или изберете ставка
+msg_several_items_called	Повеќе од една ставка се вика „{name}“ — изберете ја од листата.
+msg_pick_item_first	Прво изберете ставка
+msg_item_no_longer_on_order	Таа ставка веќе не е во нарачката
+msg_no_table_named	Нема маса со име „{name}“
+msg_cancelled_no_slip	Откажано: {item} — се гледа на екранот „Кујна“; автоматското печатење KOT е исклучено, па нема ливче за откажување
+msg_cancelled_slip	Откажано: {item} — кујната добива ливче за откажување
+msg_charged_again	Повторно се наплаќа: {item}
+msg_complimentary	Бесплатно (NC): {item}
+msg_moved_to	Преместено на {table}: {item}
+msg_print_cancelled_for	Печатење на откажаните за {place}
+msg_print_again_for	Повторно печатење за {place}
+msg_send_kot_then_print	Прво испратете ги новите ставки во кујната („Испрати KOT“), па „Печатете сметка за гости“
+msg_kot_on_its_way	Кујнскиот билет сè уште патува до уредот на продавницата — притиснете „Печатете сметка за гости“ кога ќе стигне
+msg_bill_printed_customer	Сметката е испечатена — наплатете кога клиентот ќе плаќа
+msg_merged_into	Споено со {table}
+msg_moved_to_table	Преместено на {table}
+msg_no_modifier_there	Тука нема модификатор
+msg_modifier_removed	Отстрането: {label}
+msg_only_in_stock	{item}: на залиха само {left}
+msg_charging	Се наплаќа — момент
+msg_nothing_to_undo	Нема што да се поништи
+msg_sale_undone_books	Продажбата е поништена во книгите на продавницата
+msg_undoing	Се поништува…
+msg_undone	Поништено: {id}
+msg_sale_undone_cart	Продажбата е поништена — кошничката е вратена
+msg_rounded_negative	Износот „Заокружен Вкупно“ не може да биде негативен
+msg_zero_sales_off	Продажбите со нулта вредност се исклучени во „Поставки“
+msg_rounded_equals_applied	Износот „Заокружен Вкупно“ е ист со „Применета“
+msg_totals_line	Вистински {actual} · Применета {applied} · Заокружено {rounded} · заокружување {round}
+msg_unit_price_set	Единечната цена е поставена · ред {total}
+msg_line_applied	Ред: применета {applied} · вистински {actual} · единечна цена @ {unit} без промена
+msg_discount_range	Попустот мора да биде меѓу 0 и 100 %
+msg_discount_format	Внесете попуст, на пр. 10% или 50
+msg_discount_positive	Попустот мора да биде поголем од 0
+msg_not_on_menu_now	{item}: моментално не е во менито
+msg_sold_out	{item}: означено како распродадено
+msg_negative_price	{item}: негативна цена — поправете ја во „Мени и ставки од менито“
+msg_out_of_stock	{item}: нема на залиха
+msg_already_sent_cancel	Веќе е испратено во кујната — откажете го од редот во нарачката
+msg_unit_price_negative	Единечната цена не може да биде негативна
+msg_modifier_name_required	Потребно е име на модификаторот
+msg_pick_at_most	{group}: изберете најмногу {n}
+msg_pick_n	{group}: изберете {n}
+msg_line_applied_negative	Износот „Применета“ за редот не може да биде негативен
+msg_quantity_positive	Количината мора да биде > 0
+msg_total_negative	Вкупниот износ не може да биде негативен
+msg_sale_total_negative	Вкупниот износ на продажбата не може да биде негативен
+msg_needs_approval	{action}: потребно е одобрение од менаџер — внесете PIN на сопственик или менаџер
+msg_not_allowed_for	{action}: не е дозволено за {who} — прашајте го сопственикот или менаџер
+msg_right_settle	Примање плаќање
+msg_right_cancel_sent	Откажување јадење што веќе е во кујната
+msg_right_complimentary	Бесплатно јадење (NC)
+msg_right_move_table	Преместување или спојување маси
+msg_right_reprint	Повторно печатење на сметката
+msg_right_discount	Давање попуст
+msg_table_not_found	Масата не е пронајдена
+msg_kitchen_not_allowed	Немате дозвола да ја користите кујната: {name}
+msg_tables_kitchen_off	Вклучете „Трпезариски маси и кујна“ во „Поставки“ за да испраќате кујнски билети
+msg_nothing_new_to_send	Нема ништо ново за испраќање — прво допрете ставки
+msg_no_combo_scheme	Нема фиксно комбо за таа ставка
+msg_combo_item_not_found	Ставката од комбото не е пронајдена
+msg_cancel_reason	Наведете зошто е откажано (на пр. гостинот се предомислил, нема залиха)
+msg_already_cancelled	Веќе е откажано
+msg_cancel_qty_range	Откажете меѓу 1 и испратената количина
+msg_mark_sent_first	Прво означете едно или повеќе испратени јадења
+msg_item_already_cancelled	{item}: веќе е откажано
+msg_marked_same_order	Означените јадења мора да се во истата отворена нарачка
+msg_invalid_line_total	Неважечки износ на редот
+msg_cancelled_not_on_bill	Откажаното јадење не е на сметката
+msg_nc_reason	Наведете зошто е бесплатно (на пр. гостин на сопственикот, јадењето доцнеше)
+msg_pick_items_move	Изберете ставки за преместување
+msg_pick_different_table	Изберете друга маса
+msg_move_one_table	Преместувајте ставки само од една маса одеднаш
+msg_pick_items_split	Изберете ставки за посебната сметка
+msg_table_no_open_bill	Таа маса нема отворена сметка
+msg_leave_one_item	Оставете барем една ставка на оваа сметка
+msg_table_no_running	Таа маса нема тековна нарачка
+msg_table_running_merge	Таа маса е зафатена — за да споите две маси, користете го копчето за спојување
+msg_merge_into_running	Спојте со зафатена маса — или преместете на слободна
+msg_table_open_bill_settle	Оваа маса има отворена сметка — прво наплатете ја
+msg_nothing_on_table_bill	На сметката на оваа маса нема ништо
+msg_unsent_table	Јадења на оваа маса што сè уште не се во кујната: {unsent} — притиснете „Испрати KOT“ (или „Испрати курс во кујна“, или отстранете ги), па „Печатете сметка за гости“
+msg_nothing_on_bill	На оваа сметка нема ништо
+msg_unsent_order	Јадења во оваа нарачка што сè уште не се во кујната: {unsent} — притиснете „Испрати KOT“ (или отстранете ги), па „Печатете сметка за гости“
+msg_no_running_order_number	Нема тековна нарачка на која може да се даде број
+msg_amounts_negative	Износите не можат да бидат негативни
+msg_not_allowed_opening_cash	Немате дозвола да ја поставите почетната готовина
+msg_opening_cash_saved	Почетната готовина {amount} е зачувана
+msg_shift_closed_matches	Смената е затворена — готовината во фиоката се совпаѓа
+msg_shift_closed_short	Смената е затворена — недостасуваат {amount}
+msg_shift_closed_over	Смената е затворена — вишок {amount}
+msg_not_allowed_close_day	Немате дозвола да го затворите денот
+msg_day_close_recorded	Затворањето на денот е запишано: {time}
+msg_owner_business_day	Само сопственикот може да го менува работниот ден
+msg_item_not_found	Ставката не е пронајдена
+msg_open_report_first	Прво отворете извештај
+msg_csv_copied	CSV е копиран — залепете го во табелата

@@ -1517,3 +1517,277 @@ shop_ready	Sklep gotowy — Twoje księgi są otwarte
 cloud_sign_out_shop_device	Wyloguj sklep na urządzeniu sklepu
 cloud_sign_out_owner_only	Tylko Właściciel może wylogować ten sklep z chmury Khaynjo
 cloud_sign_out_nothing	Ten sklep nie jest zalogowany do chmury Khaynjo
+msg_storage_not_ready	Baza danych nie jest gotowa
+msg_storage_restart	Baza danych nie jest gotowa — uruchom aplikację ponownie
+msg_staff_name_needed	Wpisz imię lub nazwę użytkownika albo wybierz osobę z listy
+msg_username_shared	Kilka osób ma tę samą nazwę użytkownika — popraw loginy w «Zespół»
+msg_several_named	Kilka osób o imieniu „{name}” — wybierz z listy lub użyj nazwy użytkownika
+msg_several_matches	Kilka wyników dla „{name}” — wybierz z listy lub wpisz nazwę użytkownika
+msg_no_staff_matching	Nikt z zespołu nie pasuje do „{name}”
+msg_extra_tills_lan_failed	Dodatkowe kasy włączone, ale nasłuch w sieci LAN nie działa: {error}
+msg_extra_tills_on	Dodatkowe kasy włączone · kod parowania {code}
+msg_extra_tills_off	Dodatkowe kasy wyłączone — to urządzenie nadal przechowuje księgi sklepu
+msg_pair_type_address	Wpisz adres urządzenia sklepu i jego kod parowania
+msg_the_shop	urządzeniem sklepu
+msg_paired_with	Sparowano z {name} — zaloguj się swoim PIN-em
+msg_pin_wait	Zbyt wiele błędnych PIN-ów — odczekaj {secs} s i spróbuj ponownie
+msg_pin_min_digits	Wpisz co najmniej 4 cyfry, potem dotknij OK
+msg_new_owner_pin_welcome	Ustawiono nowy PIN właściciela — witaj ponownie, {name}
+msg_checking_pin	Sklep sprawdza twój PIN…
+msg_offline_orders_wait	Brak połączenia — zamówienia czekają na tym urządzeniu, aż wróci Wi‑Fi
+msg_cant_reach_server	Brak połączenia z serwerem sklepu — sprawdź Wi‑Fi (albo odblokuj raz, gdy jest połączenie, aby to urządzenie zapamiętało twój PIN)
+msg_not_signed_in_here	{error} — a ta osoba nie logowała się jeszcze na tym urządzeniu
+msg_pair_before_selling	Przed sprzedażą sparuj z urządzeniem sklepu
+msg_welcome_finish_setup	Witaj, {name} — dokończ konfigurację sklepu
+msg_welcome_note	Witaj, {name} · {note}
+msg_welcome	Witaj, {name}
+msg_pins_locked_for	Zbyt wiele błędnych PIN-ów — blokada na {secs} s
+msg_wrong_owner_pin	Błędny PIN właściciela — pozostało prób: {left}
+msg_add_staff_first	Najpierw dodaj personel w «Zespół» albo odblokuj jako Właściciel
+msg_selected_staff	wybrana osoba
+msg_wrong_pin_for	Błędny PIN ({who}) — pozostało prób: {left}
+msg_owner_new_pin_first	Właściciel musi najpierw ustawić nowy PIN
+msg_wrong_login	Błędny login lub hasło
+msg_pair_this_device_first	Najpierw sparuj to urządzenie ze sklepem
+msg_unlock_with_pin_first	Najpierw odblokuj PIN-em
+msg_unlock_first	Najpierw odblokuj
+msg_extra_till_refused	{what}: tylko na urządzeniu sklepu — to jest dodatkowa kasa
+msg_forgot_server	To urządzenie zapomniało serwer — sparuj ponownie, aby sprzedawać
+msg_pair_first	Najpierw sparuj
+msg_client_not_paired	Klient nie jest sparowany z serwerem — najpierw się połącz
+msg_cloud_something_wrong	Coś poszło nie tak.
+msg_cloud_weak_password	Użyj hasła o długości co najmniej 6 znaków.
+msg_cloud_email_used	Ten e-mail jest już używany przez inne konto.
+msg_cloud_no_account	Brak konta z tym e-mailem. Dotknij «Kontynuuj», aby je utworzyć, albo użyj innej metody.
+msg_cloud_wrong_password	Błędny e-mail lub hasło.
+msg_cloud_too_many	Zbyt wiele prób. Spróbuj ponownie później.
+msg_cloud_disabled	To konto jest wyłączone.
+msg_cloud_method_off	Ta metoda logowania nie jest jeszcze włączona.
+msg_cloud_enter_email	Wpisz adres e-mail.
+msg_cloud_enter_password	Wpisz hasło.
+msg_cloud_link_copied	Link skopiowany — wklej go w przeglądarce: {link}
+msg_cloud_no_browser_yet	Otwieranie przeglądarki nie jest jeszcze dostępne na tym urządzeniu.
+msg_cloud_no_browser	Nie można otworzyć przeglądarki na tym urządzeniu.
+msg_cloud_phone_format	Wpisz numer telefonu z kodem kraju, np. +91 98765 43210.
+msg_cloud_code_wrong	Ten kod jest nieprawidłowy. Sprawdź SMS i spróbuj ponownie.
+msg_cloud_code_expired	Ten kod wygasł. Wyślij nowy.
+msg_cloud_codes_quota	Wysłano zbyt wiele kodów. Spróbuj ponownie później.
+msg_cloud_email_other_method	Ten e-mail ma już konto Khaynjo z inną metodą logowania. Zaloguj się w ten sposób.
+msg_cloud_provider_rejected	Odpowiedź dostawcy logowania nie została przyjęta. Spróbuj ponownie.
+msg_cloud_not_finished	Logowanie nie zostało dokończone. Spróbuj ponownie.
+msg_cloud_phone_unavailable	Logowanie telefonem nie jest jeszcze dostępne w tej wersji.
+msg_cloud_code_not_sent	Nie udało się wysłać kodu.
+msg_cloud_cancelled	Logowanie anulowane.
+msg_cloud_timed_out	Upłynął limit czasu logowania. Spróbuj ponownie.
+msg_cloud_answer_mismatch	Odpowiedź logowania się nie zgadza. Spróbuj ponownie.
+msg_cloud_provider_refused	Dostawca odmówił: {why}
+msg_cloud_provider_not_set_up	Logowanie przez {provider} nie jest skonfigurowane w tej wersji.
+msg_cloud_provider_unavailable	Logowanie przez {provider} nie jest dostępne w tej wersji.
+msg_cloud_provider_not_allowed	Odmowa logowania przez {provider}: {why}
+msg_not_allowed_order	Brak uprawnień do przyjmowania zamówień
+msg_one_taken_off	Usunięto jedną sztukę: {item}
+msg_taken_off_order	Usunięto z zamówienia: {item}
+msg_item_added	Dodano: {item}
+msg_item_added_no_price	Dodano: {item} · nie ma jeszcze ceny — ustaw ją w «Menu»
+msg_missing_item	Brak tej pozycji
+msg_table_add_items	{table} — dodaj pozycje i «Wyślij KOT» albo «Wydrukuj rachunek» / «Przyjmij płatność»
+msg_table_tap_items	{table} — dotknij pozycji, potem «Wyślij KOT»
+msg_table_gone	Stolik został usunięty
+msg_payment_pending	{table} — płatność oczekuje. Pobierz ją przy ladzie; stolik zwolni się po zapisaniu płatności
+msg_bill_request_for	Prośba o rachunek: {table}
+msg_asking_for_bill	{table} — wysyłanie prośby o rachunek do lady…
+msg_reprint_not_allowed	Brak uprawnień do ponownego drukowania rachunku — poproś właściciela
+msg_print_bills_not_allowed	Brak uprawnień do drukowania rachunków — poproś właściciela
+msg_bill_printed_guests	Rachunek wydrukowany — przyjmij płatność, gdy goście zapłacą
+msg_printing_at_counter	Drukowanie rachunku przy ladzie…
+msg_bill_not_printed	Nie wydrukowano rachunku ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — nie ma jeszcze otwartego rachunku
+msg_bill_on_screen	Rachunek na ekranie — wydrukuj go z paska narzędzi, kiedy zechcesz
+msg_table_occupied	{table}: stolik zajęty — goście przy stoliku
+msg_sending	{name} — wysyłanie…
+msg_table_free	{table}: stolik wolny
+msg_undo_printed_not_allowed	Brak uprawnień do cofnięcia wydrukowanego rachunku — poproś właściciela
+msg_bill_undone_open	{table} — rachunek cofnięty, stolik znów otwarty
+msg_waiting_to_send	{item} czeka na wysłanie — będzie można to zmienić, gdy trafi do kuchni
+msg_not_allowed_sell	Brak uprawnień do sprzedaży
+msg_cart_empty	Koszyk jest pusty
+msg_send_kot_then_pay	Najpierw wyślij nowe pozycje do kuchni («Wyślij KOT»), potem «Przyjmij płatność»
+msg_nothing_to_charge_price	Nic do zapłaty — ustaw ceny tych pozycji w «Menu» albo zezwól na sprzedaż za ₹0 w «Ustawienia»
+msg_nothing_to_charge_kot	Nic do zapłaty — wyślij KOT, a potem «Przyjmij płatność» zamknie stolik
+msg_closed_nothing_to_charge	{table} — zamknięto, nic do zapłaty, stolik jest wolny
+msg_pay_negative	Kwoty płatności nie mogą być ujemne
+msg_paid_tip_negative	Kwota wpłacona przez klienta i napiwek nie mogą być ujemne
+msg_paid_short	Wpłacono {paid}, ale część gotówkowa i napiwek wymagają {need}
+msg_type_pay_amounts	Wpisz kwoty w polach Gotówka / UPI / Karta / Na konto, potem «Przyjmij płatność»
+msg_parts_mismatch	Części sumują się do {parts}, a rachunek wynosi {bill} — popraw kwoty
+msg_redeem_needs_customer	Wybierz klienta, aby wykorzystać punkty, portfel lub kupon
+msg_credit_needs_customer	Część «Na konto» wymaga klienta — wpisz imię lub dotknij «Wybierz»
+msg_payment_place	Płatność {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} zapisano — wysyłanie do lady
+msg_billed	Rozliczono {amount} · {summary}
+msg_customer_name_required	Wymagana nazwa klienta
+msg_credit_customer	Na konto klienta: {name}
+msg_added	Dodano: {name}
+msg_pick_party_first	Najpierw wybierz klienta lub dostawcę
+msg_pick_party_or_name	Wybierz klienta lub dostawcę albo wpisz nazwę
+msg_bill_number_from_list	Nr rachunku musi być numerem z listy
+msg_no_such_open_bill	Nie ma takiego otwartego rachunku
+msg_pick_customer_first	Najpierw wybierz klienta
+msg_customer_not_found	Nie znaleziono klienta
+msg_points_whole	Punkty muszą być liczbą całkowitą
+msg_points_negative	Punkty nie mogą być ujemne
+msg_points_available	Dostępnych punktów: tylko {points}
+msg_wallet_only_has	W portfelu jest tylko {amount}
+msg_voucher_empty	Na tym kuponie nic nie zostało
+msg_voucher_above_zero	Kwota kuponu musi być większa od zera
+msg_nothing_to_redeem	Nie ma czego wykorzystać
+msg_till_redeem_cleared	Wyczyszczono wykorzystanie przy kasie
+msg_not_allowed_wallets	Brak uprawnień do doładowywania portfeli
+msg_not_allowed_vouchers	Brak uprawnień do wydawania kuponów
+msg_who_paid	{who}: wpłata {amount}
+msg_who_settled_via	{who}: rozliczono {amount} ({method})
+msg_who_saved_sending	{who}: zapisano {amount} — wysyłanie do lady
+msg_advance_held	Zaliczka {amount} ({method}) · stan zaliczki {held}
+msg_paid_debt_cleared	Wpłacono {amount} ({method}) · dług spłacony · zaliczka {advance}
+msg_settled_via	Rozliczono {amount} ({method})
+msg_paid_still_owes	Wpłacono {amount} ({method}) · pozostało do zapłaty {owes}
+msg_discount_removed	Rabat usunięty
+msg_add_items_first	Najpierw dodaj pozycje
+msg_discount_reason	Podaj powód rabatu
+msg_discount_applied	Zastosowano rabat {amount}
+msg_open_table_first	Najpierw otwórz stolik
+msg_split_companion	Podzielono na osobne rachunki: {n}
+msg_fired_course	Danie 1 wysłane do kuchni
+msg_firing_course	Wysyłanie dania 1 do kuchni…
+msg_tap_line_first	Najpierw dotknij pozycji w zamówieniu
+msg_line_not_on_order	Tej pozycji nie ma jeszcze w zamówieniu stolika — najpierw «Wyślij KOT» albo otwórz stolik
+msg_line_held	Pozycja wstrzymana
+msg_holding_line	Wstrzymywanie pozycji…
+msg_line_held_fire	Pozycja wstrzymana — «Wyślij KOT» pomija ją aż do «Wyślij danie do kuchni»
+msg_waiter_call_queued	Wezwanie kelnera dodane do kolejki
+msg_calling_waiter	Wzywanie kelnera…
+msg_waiter_call_clear	Wezwanie kelnera w kolejce — usuń je w «Lokalne operacje» na Sali
+msg_ticket_gone	Tego bonu już nie ma
+msg_ticket_moved_on	Bon przeszedł już dalej
+msg_only_unsent_held	Wstrzymać można tylko niewysłane pozycje
+msg_missing_sale	Brak tej sprzedaży
+msg_sale_not_found	Nie znaleziono sprzedaży
+msg_selected_sale	Wybrano sprzedaż {short} — zmień pozycje/sumę, potem «Popraw»
+msg_not_allowed_amend	Brak uprawnień do poprawiania sprzedaży
+msg_select_sale_first	Najpierw wybierz sprzedaż
+msg_amended_on_books	Poprawiono w księgach sklepu · historia zachowana
+msg_amending	Poprawianie…
+msg_amended_sale	Sprzedaż poprawiona · Zaokrąglona suma {total} · historia zachowana
+msg_sale_voided_books	Sprzedaż anulowana w księgach sklepu
+msg_voiding	Anulowanie…
+msg_sale_voided	Sprzedaż anulowana
+msg_sale_voided_by	Sprzedaż anulowana · zatwierdzenie: {who}
+msg_sale_refunded_books	Zwrot zapisany w księgach sklepu
+msg_refunding	Wykonywanie zwrotu…
+msg_sale_refunded	Zwrot wykonany
+msg_sale_refunded_by	Zwrot wykonany · zatwierdzenie: {who}
+msg_no_finished_kot	Dziś nie ma zakończonego KOT nr {n}
+msg_no_ticket_to_recall	Brak zakończonego bonu do przywrócenia
+msg_ticket_recalled	Bon przywrócony
+msg_whatsapp_opened	Otwarto udostępnianie w WhatsApp (internet na urządzeniu jest opcjonalny)
+msg_sending_whatsapp	Wysyłanie rachunku przez WhatsApp…
+msg_open_day_close_first	Najpierw otwórz «Zamknięcie dnia»
+msg_missing_cart_line	Brak tej pozycji w koszyku
+msg_type_or_pick_item	Najpierw wpisz lub wybierz pozycję
+msg_several_items_called	Więcej niż jedna pozycja nazywa się „{name}” — wybierz ją z listy.
+msg_pick_item_first	Najpierw wybierz pozycję
+msg_item_no_longer_on_order	Tej pozycji nie ma już w zamówieniu
+msg_no_table_named	Nie ma stolika o nazwie „{name}”
+msg_cancelled_no_slip	Anulowano: {item} — widać to na ekranie «Kuchnia»; automatyczny wydruk KOT jest wyłączony, więc bez bonu anulowania
+msg_cancelled_slip	Anulowano: {item} — kuchnia dostanie bon anulowania
+msg_charged_again	Ponownie naliczono: {item}
+msg_complimentary	Gratis (NC): {item}
+msg_moved_to	{item} przeniesiono do {table}
+msg_print_cancelled_for	Wydrukowano bon anulowania: {place}
+msg_print_again_for	Ponowny wydruk do kuchni: {place}
+msg_send_kot_then_print	Najpierw wyślij nowe pozycje do kuchni («Wyślij KOT»), potem «Wydrukuj rachunek»
+msg_kot_on_its_way	Bon kuchenny jest jeszcze w drodze do urządzenia sklepu — «Wydrukuj rachunek», gdy tam dotrze
+msg_bill_printed_customer	Rachunek wydrukowany — przyjmij płatność, gdy klient zapłaci
+msg_merged_into	Połączono z {table}
+msg_moved_to_table	Przeniesiono do {table}
+msg_no_modifier_there	Tu nie ma dodatku
+msg_modifier_removed	Usunięto: {label}
+msg_only_in_stock	{item}: w magazynie tylko {left}
+msg_charging	Zapisywanie płatności — chwileczkę
+msg_nothing_to_undo	Nie ma czego cofnąć
+msg_sale_undone_books	Sprzedaż cofnięta w księgach sklepu
+msg_undoing	Cofanie…
+msg_undone	Cofnięto {id}
+msg_sale_undone_cart	Sprzedaż cofnięta — koszyk przywrócony
+msg_rounded_negative	Zaokrąglona suma nie może być ujemna
+msg_zero_sales_off	Sprzedaż o wartości zero jest wyłączona w «Ustawienia»
+msg_rounded_equals_applied	Zaokrąglona suma jest równa sumie «Zastosowano»
+msg_totals_line	Rzeczywisty {actual} · Zastosowano {applied} · Zaokrąglona {rounded} · zaokrąglenie {round}
+msg_unit_price_set	Ustawiono cenę jednostkową · pozycja {total}
+msg_line_applied	Pozycja: Zastosowano {applied} · Rzeczywisty {actual} · @ bez zmian {unit}
+msg_discount_range	Rabat musi wynosić od 0 do 100 %
+msg_discount_format	Wpisz rabat, np. 10% lub 50
+msg_discount_positive	Rabat musi być większy od 0
+msg_not_on_menu_now	{item}: teraz poza menu
+msg_sold_out	{item}: oznaczono jako wyprzedane
+msg_negative_price	{item}: ujemna cena — popraw ją w «Menu i pozycje»
+msg_out_of_stock	{item}: brak w magazynie
+msg_already_sent_cancel	Już wysłano do kuchni — anuluj to w zamówieniu
+msg_unit_price_negative	Cena jednostkowa nie może być ujemna
+msg_modifier_name_required	Wymagana nazwa dodatku
+msg_pick_at_most	{group}: wybierz najwyżej {n}
+msg_pick_n	{group}: wybierz {n}
+msg_line_applied_negative	Suma «Zastosowano» pozycji nie może być ujemna
+msg_quantity_positive	Ilość musi być > 0
+msg_total_negative	Suma nie może być ujemna
+msg_sale_total_negative	Suma sprzedaży nie może być ujemna
+msg_needs_approval	{action} wymaga zgody menedżera — wpisz PIN właściciela lub menedżera
+msg_not_allowed_for	{who} nie ma uprawnienia: {action} — poproś właściciela lub menedżera
+msg_right_settle	Przyjmowanie płatności
+msg_right_cancel_sent	Anulowanie pozycji, którą ma już kuchnia
+msg_right_complimentary	Wydawanie pozycji gratis (NC)
+msg_right_move_table	Przenoszenie lub łączenie stolików
+msg_right_reprint	Ponowne drukowanie rachunku
+msg_right_discount	Udzielanie rabatu
+msg_table_not_found	Nie znaleziono stolika
+msg_kitchen_not_allowed	Brak dostępu do kuchni: {name}
+msg_tables_kitchen_off	Włącz «Stoły do jadalni i kuchni» w «Ustawienia», aby wysyłać bony do kuchni
+msg_nothing_new_to_send	Nie ma nic nowego do wysłania — najpierw dotknij pozycji
+msg_no_combo_scheme	Brak stałego zestawu dla tej pozycji
+msg_combo_item_not_found	Nie znaleziono pozycji zestawu
+msg_cancel_reason	Podaj powód anulowania (np. gość zmienił zdanie, brak w magazynie)
+msg_already_cancelled	Już anulowano
+msg_cancel_qty_range	Anuluj od 1 do wysłanej ilości
+msg_mark_sent_first	Najpierw zaznacz jedno lub więcej wysłanych dań
+msg_item_already_cancelled	{item}: już anulowano
+msg_marked_same_order	Zaznaczone dania muszą być w tym samym otwartym zamówieniu
+msg_invalid_line_total	Nieprawidłowa suma pozycji
+msg_cancelled_not_on_bill	Anulowanej pozycji nie ma na rachunku
+msg_nc_reason	Podaj powód gratisu (np. gość właściciela, opóźnione danie)
+msg_pick_items_move	Wybierz pozycje do przeniesienia
+msg_pick_different_table	Wybierz inny stolik
+msg_move_one_table	Przenoś pozycje tylko z jednego stolika naraz
+msg_pick_items_split	Wybierz pozycje na osobny rachunek
+msg_table_no_open_bill	Ten stolik nie ma otwartego rachunku
+msg_leave_one_item	Zostaw na tym rachunku co najmniej jedną pozycję
+msg_table_no_running	Ten stolik nie ma otwartego zamówienia
+msg_table_running_merge	Ten stolik jest zajęty — połącz stoliki zamiast przenosić
+msg_merge_into_running	Połącz z zajętym stolikiem — albo przenieś na wolny
+msg_table_open_bill_settle	Ten stolik ma otwarty rachunek — najpierw go rozlicz
+msg_nothing_on_table_bill	Rachunek tego stolika jest pusty
+msg_unsent_table	Niewysłane do kuchni dania przy tym stoliku: {unsent} — «Wyślij KOT» (albo «Wyślij danie do kuchni» lub je usuń), potem «Wydrukuj rachunek»
+msg_nothing_on_bill	Ten rachunek jest pusty
+msg_unsent_order	Niewysłane do kuchni dania w tym zamówieniu: {unsent} — «Wyślij KOT» (albo je usuń), potem «Wydrukuj rachunek»
+msg_no_running_order_number	Brak otwartego zamówienia do ponumerowania
+msg_amounts_negative	Kwoty nie mogą być ujemne
+msg_not_allowed_opening_cash	Brak uprawnień do ustawienia gotówki początkowej
+msg_opening_cash_saved	Zapisano gotówkę początkową {amount}
+msg_shift_closed_matches	Zmiana zamknięta — stan szuflady się zgadza
+msg_shift_closed_short	Zmiana zamknięta — brakuje {amount}
+msg_shift_closed_over	Zmiana zamknięta — nadwyżka {amount}
+msg_not_allowed_close_day	Brak uprawnień do zamknięcia dnia
+msg_day_close_recorded	Zamknięcie dnia zapisane: {time}
+msg_owner_business_day	Tylko właściciel może zmienić dzień roboczy
+msg_item_not_found	Nie znaleziono pozycji
+msg_open_report_first	Najpierw otwórz raport
+msg_csv_copied	Skopiowano CSV — wklej do arkusza kalkulacyjnego
