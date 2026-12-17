@@ -66,18 +66,42 @@ public CDN. Authoring: `apps/khaynjo/catalogue/private-src/rajdhani/`. The
 install binary has no prestored Rajdhani menu or staff names.
 
 Menu photos for Rajdhani: `apps/khaynjo/scripts/fix-rajdhani-images.sh`
-(bash + jq). After a menu edit, run the script (`--check` only reports) —
-do **not** publish the pack to public.
+(bash + jq) is the assign table: one row per category and dish, each decided
+by looking at the picture. After a menu edit, add the rows, run the script,
+then `--check` (product-cert `--tier=fast` runs it) and
+`cargo test -p kumkaj-khaynjo menu_templates` — do **not** publish the pack
+to public.
 
-State on 2026-11-26: 121 dishes, all with a photo (0 blanks). Pack
-`images/` holds the Rajdhani-only shots (see that folder’s `SOURCES.md`);
-`fix-rajdhani-images.sh` is the assign table. Same-family sharing stays
-intentional (tandoor lines, cream gravies, …). Wrong shelf filename matches
-(soup on tandoori, khakhra on roasted papad, continental lamb+mash on chaap)
-are avoided by looking at the picture. Twelve earlier shelf files whose
-pictures lied (empty pans as kadai chicken, a raw egg as egg curry, …) were
-replaced in place — see `assets/items/SOURCES.md`. The rest of the shelf has
-not been checked picture by picture.
+State on 2026-12-17: 9 categories + 121 dishes = 130 rows; 112 with a photo,
+18 empty on purpose (their tiles show initials). The rule, written at the top
+of the script: a row gets a photo only when a customer who orders it gets the
+food in the picture: the same main ingredient and preparation, or a named
+variant (B.B.Q. / Schezwan tikka share the tikka photo). A dish that only
+looks a bit alike does not count, and a dish nobody here can picture stays
+empty. The empty ones are Surti egg kali (three), mixture, gotalo, moglai,
+hangama, schezwan, tawa tikka, tawa fry cheese, B.B.Q. and boil fry sada;
+chicken pathani and dana; mutton choki (dry and gravy); chicken and mutton
+tawa rice. That pass changed 36 photos. Among them: shakshuka on egg kali, an
+omelette on egg tawa tikka, naan beside paneer on butter roti, lollipops on
+tangdi, a thali on fish live masala, continental fillets on pomfret, and
+biryanis whose meat cannot be seen on the chicken biryanis.
+
+`menu_templates::rajdhani_photos_match_the_dish` pins those rows and every
+empty one. It also checks two rules on every row: the meat in the name
+matches the photo (egg keema never gets mutton keema), and so does the kind
+of dish (a roti shows a roti, a tawa rice shows rice).
+
+A shop that imported Rajdhani earlier keeps the photos it has: Import never
+replaces a dish's photo. To take a corrected one, open the dish, **Clear
+photo**, save, and import the pack again. Import fills a photo only for a
+dish that has none (2026-12-17; before that, a dish the shop already had was
+skipped whole).
+
+Pack `images/` holds the Rajdhani-only shots (see that folder’s
+`SOURCES.md`). Twelve earlier shelf files whose pictures lied (empty pans as
+kadai chicken, a raw egg as egg curry, …) were replaced in place — see
+`assets/items/SOURCES.md`, which also lists the shelf files this pass found
+doubtful. The rest of the shelf has not been checked picture by picture.
 
 ## Layout
 

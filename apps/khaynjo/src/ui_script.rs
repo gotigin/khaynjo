@@ -6724,7 +6724,7 @@ script_mod! {
                                     lock_cloud_google := QuietFitBtn{text: "Continue with Google" visible: false}
                                     lock_cloud_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
                                     lock_cloud_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
-                                    lock_cloud_shop := QuietFitBtn{text: "Cloud plans / shop"}
+                                    lock_cloud_shop := QuietFitBtn{text: "Cloud shop"}
                                     // Same tip-row contract as pin_prompt (Fit + tip-only).
                                     View{
                                         width: Fill height: Fit
@@ -12789,7 +12789,7 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         settings_cloud_google := QuietFitBtn{text: "Continue with Google" visible: false}
                                         settings_cloud_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
                                         settings_cloud_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
-                                        settings_cloud_shop := QuietFitBtn{text: "Cloud plans / shop"}
+                                        settings_cloud_shop := QuietFitBtn{text: "Cloud shop"}
                                     }
                                 }
                                 settings_panel_backup := View{

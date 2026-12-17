@@ -51,8 +51,6 @@ pub mod code {
     pub const BOOKS_NOT_REGISTERED: &str = "books_not_registered";
     pub const INVALID_BOOKS_ID: &str = "invalid_books_id";
     pub const PRICE_OUT_OF_RANGE: &str = "price_out_of_range";
-    pub const SUPPORT_ALREADY_ACTIVE: &str = "support_already_active";
-    pub const SUPPORT_INCLUDED: &str = "support_included";
     pub const CHECKOUT_NOT_FOUND: &str = "checkout_not_found";
     pub const CHECKOUT_OTHER_ACCOUNT: &str = "checkout_other_account";
     pub const PAYMENT_NOT_COMPLETED: &str = "payment_not_completed";
@@ -91,8 +89,6 @@ pub mod code {
         BOOKS_NOT_REGISTERED,
         INVALID_BOOKS_ID,
         PRICE_OUT_OF_RANGE,
-        SUPPORT_ALREADY_ACTIVE,
-        SUPPORT_INCLUDED,
         CHECKOUT_NOT_FOUND,
         CHECKOUT_OTHER_ACCOUNT,
         PAYMENT_NOT_COMPLETED,

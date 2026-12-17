@@ -1,4 +1,4 @@
-//! Kumkaj Cloud configure pricing — docs/CLOUD_PLANS.md.
+//! Khaynjo Cloud configure pricing — docs/CLOUD_PLANS.md.
 //! Same formulas for all four products; Khaynjo enforces them first.
 //!
 //! Commercial revise 2026-12-15:
@@ -152,6 +152,16 @@ pub fn is_self_serve_offer(plan_id: &str) -> bool {
     matches!(plan_id, OFFER_LIVE_CLOUD)
 }
 
+/// Offers a checkout row of this service may name, so a payment for it is
+/// recorded: what self-serve sells today, and `support_only`, sold until
+/// 2026-12-15. A support-only checkout made before then can still be paid
+/// (an open gateway page, a late or repeated webhook); its payment must be
+/// activated or kept as superseded, never refused — a refusal left money
+/// taken with nothing on record. New checkouts ask `is_self_serve_offer`.
+pub fn is_checkout_offer(plan_id: &str) -> bool {
+    is_self_serve_offer(plan_id) || plan_id == OFFER_SUPPORT_ONLY
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -209,6 +219,18 @@ mod tests {
         assert_eq!(support_only_paise(), 0);
         assert!(is_self_serve_offer(OFFER_LIVE_CLOUD));
         assert!(!is_self_serve_offer(OFFER_SUPPORT_ONLY));
+    }
+
+    /// Support only is not sold, but a checkout of it made before 2026-12-15
+    /// is still paid for: activation knows the offer, checkout does not.
+    #[test]
+    fn a_legacy_support_checkout_is_still_an_offer_a_payment_may_name() {
+        assert!(is_checkout_offer(OFFER_LIVE_CLOUD));
+        assert!(is_checkout_offer(OFFER_SUPPORT_ONLY));
+        assert!(!is_self_serve_offer(OFFER_SUPPORT_ONLY));
+        for never in [OFFER_FREE, OFFER_CUSTOM, "", "Live_Cloud", "support"] {
+            assert!(!is_checkout_offer(never), "{never}");
+        }
     }
 
     /// A speed no shop could mean must be refused, not priced. Without a

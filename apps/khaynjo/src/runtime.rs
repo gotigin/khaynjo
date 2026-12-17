@@ -252,10 +252,19 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
         .spawn(|| loop {
             let path = cloud_sync_loop_target().lock().unwrap().0.clone();
             let mut wait = CLOUD_SYNC_INTERVAL_SECS;
-            if let Some(path) = path
-                && run_cloud_sync_round(&path) == Ok(true) {
-                    wait = CLOUD_SYNC_NOT_ENTITLED_SECS;
+            let later = path.is_some_and(|path| match run_cloud_sync_round(&path) {
+                Ok(later) => later,
+                Err(e) => {
+                    // Offline is normal for a till; the line says the last
+                    // round did not get through, and the loop tries again.
+                    remember_cloud_sync_line(&path, e);
+                    false
                 }
+            });
+            cloud_sync_asks_later().store(later, std::sync::atomic::Ordering::SeqCst);
+            if later {
+                wait = CLOUD_SYNC_NOT_ENTITLED_SECS;
+            }
             // Sleep in 1s slices so `force` / wake can shorten the wait.
             for _ in 0..wait {
                 if cloud_sync_wake_now().swap(false, std::sync::atomic::Ordering::SeqCst) {
@@ -264,6 +273,80 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
                 std::thread::sleep(Duration::from_secs(1));
             }
         });
+}
+
+/// What the last sync round found for one shop's books, with its clock time:
+/// Settings → Khaynjo account keeps it under the account line. The status
+/// toast goes away; this stays until the next round. Kept with the books
+/// path, so another shop opened on this device never shows it.
+fn cloud_sync_line() -> &'static Mutex<Option<(PathBuf, String)>> {
+    static LINE: OnceLock<Mutex<Option<(PathBuf, String)>>> = OnceLock::new();
+    LINE.get_or_init(|| Mutex::new(None))
+}
+
+/// Bumped each time the loop writes the line; the UI repaints an open
+/// Settings → Khaynjo account when it moved (`cloud_sync_line_moved`).
+static CLOUD_SYNC_LINE_GEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+fn remember_cloud_sync_line(path: &Path, what: String) {
+    let at = chrono::Local::now().format("%H:%M");
+    *cloud_sync_line().lock().unwrap() = Some((path.to_path_buf(), format!("{at} · {what}")));
+    CLOUD_SYNC_LINE_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+}
+
+/// Did the loop write a new line since the UI last asked? UI thread only.
+fn cloud_sync_line_moved() -> bool {
+    static SEEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let now = CLOUD_SYNC_LINE_GEN.load(std::sync::atomic::Ordering::SeqCst);
+    SEEN.swap(now, std::sync::atomic::Ordering::SeqCst) != now
+}
+
+/// The last round's line for the books at `path`, if the last round was theirs.
+fn cloud_sync_line_for(path: &Path) -> Option<String> {
+    cloud_sync_line()
+        .lock()
+        .unwrap()
+        .as_ref()
+        .filter(|(p, _)| p == path)
+        .map(|(_, line)| line.clone())
+}
+
+/// The last round ended "ask again later" (no live cloud for this shop, or
+/// it is kept under another account), so the loop is in its quarter-hour
+/// wait.
+fn cloud_sync_asks_later() -> &'static std::sync::atomic::AtomicBool {
+    static LATER: OnceLock<std::sync::atomic::AtomicBool> = OnceLock::new();
+    LATER.get_or_init(|| std::sync::atomic::AtomicBool::new(false))
+}
+
+/// Ask again now? Only while the loop waits a quarter of an hour, and at most
+/// once a minute however often the window comes back.
+fn should_wake_on_return(
+    asks_later: bool,
+    last: Option<std::time::Instant>,
+    now: std::time::Instant,
+) -> bool {
+    asks_later && last.is_none_or(|t| now.saturating_duration_since(t) >= Duration::from_secs(60))
+}
+
+/// The window is in front again (desktop focus, Android resume). The owner
+/// may have just bought live cloud for this shop on khaynjo.com/shop: a shop
+/// the cloud would not sync is asked again now, not at the end of its
+/// quarter-hour wait. Takes `app_state()` briefly — never call it holding it.
+fn wake_cloud_sync_on_return() {
+    static LAST: OnceLock<Mutex<Option<std::time::Instant>>> = OnceLock::new();
+    let now = std::time::Instant::now();
+    let later = cloud_sync_asks_later().load(std::sync::atomic::Ordering::SeqCst);
+    {
+        let mut last = LAST.get_or_init(|| Mutex::new(None)).lock().unwrap();
+        if !should_wake_on_return(later, *last, now) {
+            return;
+        }
+        *last = Some(now);
+    }
+    makepad_widgets::log!("Khaynjo Cloud: window back — asking the cloud about this shop again");
+    maybe_kick_cloud_catchup(true);
 }
 
 /// Point the cloud sync loop at the open books, or stop it from opening any
@@ -347,13 +430,20 @@ fn run_cloud_sync_round(path: &Path) -> Result<bool, String> {
     // account: ask again in a quarter of an hour, not every 20 seconds. (The
     // second has no line of its own: `blocked_reason` stays empty.)
     let ask_again_later = report.ask_again_later();
+    // The lasting line: the cloud's refusal when there is one (the other
+    // account's has no toast of its own, so it is said here), else where
+    // the books stand with the cloud.
+    let state = match report.other_account.as_ref().or(report.blocked_reason.as_ref()) {
+        Some(why) => why.clone(),
+        None => cloud_sync::SyncStatusView::from_store(&store)?.note,
+    };
+    remember_cloud_sync_line(path, state.clone());
     let msg = if let Some(reason) = report.blocked_reason {
         Some(reason)
     } else if report.pushed > 0 || report.pulled > 0 || report.applied > 0 {
-        let fresh = cloud_sync::SyncStatusView::from_store(&store)?;
         Some(format!(
             "Cloud sync: sent {} · received {} · {}",
-            report.pushed, report.pulled, fresh.note
+            report.pushed, report.pulled, state
         ))
     } else {
         None
@@ -391,7 +481,7 @@ fn cloud_loop_books(st: &AppState) -> Option<PathBuf> {
     open_shop_books(st)
 }
 
-/// "Cloud plans / shop" on the lock screen: the page names the open shop, a
+/// "Cloud shop" on the lock screen: the page names the open shop, a
 /// plan is bought for one shop. On a Client it names none — the cache's id
 /// is no shop the cloud knows.
 fn lock_cloud_shop_link(st: &AppState) -> String {

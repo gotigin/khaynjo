@@ -335,7 +335,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .set_text(cx, &s("cloud_forgot"));
         self.ui
             .button(cx, ids!(lock_cloud_shop))
-            .set_text(cx, "Cloud plans / shop");
+            .set_text(cx, &s("cloud_shop"));
         self.ui
             .button(cx, ids!(lock_cloud_cancel))
             .set_text(cx, &s("cloud_cancel"));
@@ -1785,7 +1785,16 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             let linked = st
                 .store
                 .as_ref()
-                .map(|s| s.cloud_link_line())
+                .map(|s| {
+                    // The account line, then what the last sync round of
+                    // these books found (a toast goes; this stays).
+                    let line = s.cloud_link_line();
+                    match cloud_sync_line_for(s.db_path()) {
+                        // `\n\n`: a lone `\n` is a space in a WrapLabel (DEV.md §18).
+                        Some(sync) if !line.is_empty() => format!("{line}\n\n{sync}"),
+                        _ => line,
+                    }
+                })
                 .unwrap_or_default();
             (
                 st.t("settings_sec_cloud"),
@@ -1796,7 +1805,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 st.t("cloud_password_ph"),
                 st.t("cloud_continue"),
                 st.t("cloud_forgot"),
-                "Cloud plans / shop".to_string(),
+                st.t("cloud_shop"),
                 st.t("cloud_cancel"),
                 st.t("cloud_signing_in"),
             )

@@ -69,7 +69,12 @@ if [[ "$DO_BUILD" -eq 1 ]]; then
     exit 1
   fi
 
-  echo "2/3 Stage $OUT (= wasm + static shell, same as deploy minus catalogue publish)"
+  echo "2/3 Stage $OUT (= wasm + static shell + public catalogue, same as deploy)"
+  # The Full Template's photo shelf (static/v1/catalogue/public/items) is
+  # gitignored and synced from apps/khaynjo/assets/items. Without it a dev
+  # app pointed at this preview gets a 404 behind the template and says
+  # "Template not found". Deploy runs the same staging.
+  "$ROOT/apps/khaynjo/scripts/publish-catalogue.sh"
   rm -rf "$OUT"
   mkdir -p "$OUT"
   # cargo-makepad writes a .br twin beside every file; Firebase Hosting

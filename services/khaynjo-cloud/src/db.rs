@@ -2338,58 +2338,62 @@ mod pg_tests {
         owner
     }
 
-    /// The unused part of a support-only year is taken off a live-cloud
-    /// price. The credit was worked out when a checkout was made and nothing
-    /// held it: two checkouts made before either was paid — two shops of one
-    /// account — both carried it, up to ₹3,000 off each.
+    /// A support-only year takes nothing off a live-cloud price since
+    /// 2026-12-15: `pricing::support_credit_paise` is 0 (floor and support
+    /// are folded into the unit rates — docs/CLOUD_PLANS.md). Until then the
+    /// unused part was credited, and this test held that the credit was
+    /// promised to one pending checkout only. Whatever support year the
+    /// account or the shop still has, every checkout is the list price and
+    /// names no credit source: the first, a second shop's, a retry, one after
+    /// a failed checkout, and one beside a credited checkout an older build
+    /// left pending.
     #[tokio::test]
     #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
-    async fn pg_a_support_credit_is_promised_to_one_pending_checkout() {
+    async fn pg_a_support_year_takes_nothing_off_live_cloud() {
         let pool = pool().await;
+        let list = crate::pricing::min_live_total_paise();
         let reserve = |owner: Uuid, shop: Uuid| {
             let pool = pool.clone();
             async move {
                 let id = Uuid::new_v4();
-                let got = reserve_checkout(&pool, id, owner, "live_cloud", "mock", Some(10), Some(2.5), 1_000_005, Some(shop))
+                let got = reserve_checkout(&pool, id, owner, "live_cloud", "mock", Some(10), Some(2.5), list, Some(shop))
                     .await
                     .unwrap();
+                let source: Option<String> =
+                    sqlx::query_scalar("SELECT support_credit_source FROM billing_checkouts WHERE checkout_id = $1")
+                        .bind(id)
+                        .fetch_one(&pool)
+                        .await
+                        .unwrap();
+                assert_eq!(source, None, "the checkout names a credit source: {got:?}");
                 (id, got)
             }
         };
+        // The account's unattached support year (its template row).
         let owner = account_with_support_year(&pool).await;
-        let shop_a = book(&pool, owner).await;
-        let shop_b = book(&pool, owner).await;
+        let (shop_a, shop_b) = (book(&pool, owner).await, book(&pool, owner).await);
         let (first_a, got_a) = reserve(owner, shop_a).await;
-        assert!(got_a.1 > 0 && got_a.0 == 1_000_005 - got_a.1, "the first checkout carries the credit: {got_a:?}");
-        let source: Option<String> =
-            sqlx::query_scalar("SELECT support_credit_source FROM billing_checkouts WHERE checkout_id = $1")
-                .bind(first_a)
-                .fetch_one(&pool)
-                .await
-                .unwrap();
-        assert_eq!(source, Some(format!("account:{owner}")));
+        assert_eq!(got_a, (list, 0), "the account's support year was credited");
         let (_, got_b) = reserve(owner, shop_b).await;
-        assert_eq!(got_b, (1_000_005, 0), "a second pending checkout took the same credit again");
-
+        assert_eq!(got_b, (list, 0), "a second shop's checkout was credited");
         // Asking again for the same shop is a retry: the older attempt is
-        // closed and the new one carries the credit.
+        // closed and the new one is the list price too.
         let (_, again_a) = reserve(owner, shop_a).await;
-        assert_eq!(again_a, got_a);
+        assert_eq!(again_a, (list, 0));
         assert_eq!(checkout_by_id(&pool, first_a).await.unwrap().unwrap().status, "expired");
 
-        // A checkout the gateway could not start frees the credit.
-        let other = account_with_support_year(&pool).await;
+        // A shop's own support year, and a checkout after a failed one.
+        let other = signed_up(&pool).await;
         let theirs = book(&pool, other).await;
+        entitle(&pool, theirs, other, "support_only", Utc::now() + Duration::days(200)).await.unwrap();
         let (failed, got) = reserve(other, theirs).await;
-        assert!(got.1 > 0, "{got:?}");
+        assert_eq!(got, (list, 0), "the shop's own support year was credited");
         fail_checkout(&pool, failed).await.unwrap();
-        let next = book(&pool, other).await;
-        let (_, got) = reserve(other, next).await;
-        assert!(got.1 > 0, "the failed checkout still held the credit: {got:?}");
+        let (_, got) = reserve(other, theirs).await;
+        assert_eq!(got, (list, 0), "after a failed checkout: {got:?}");
 
-        // A pending credited checkout made before the credit's source was
-        // kept (migration 0011) holds the account's credit whatever its
-        // source, as it did then.
+        // Beside a credited checkout an older build left pending (made before
+        // migration 0011 kept the credit's source).
         let third = account_with_support_year(&pool).await;
         let (old_shop, new_shop) = (book(&pool, third).await, book(&pool, third).await);
         let before_0011 = CheckoutConfig {
@@ -2402,7 +2406,7 @@ mod pg_tests {
             .await
             .unwrap();
         let (_, got) = reserve(third, new_shop).await;
-        assert_eq!(got, (1_000_005, 0));
+        assert_eq!(got, (list, 0));
     }
 
     /// An account as the service makes it: its template row comes with it.
@@ -2548,7 +2552,11 @@ mod pg_tests {
 
     /// Support only bought for a shop after live cloud, both unpaid, both
     /// paid in that order: the support-only payment was "newer" and replaced
-    /// the live-cloud year (sync refused, the year paid for).
+    /// the live-cloud year (sync refused, the year paid for). Support only
+    /// is not sold since 2026-12-15; a checkout of it made before then can
+    /// still be paid, and its payment must be recorded — activated or
+    /// superseded — not refused (it was refused as an unknown offer from
+    /// 2026-12-15 to 2026-12-17: money taken, nothing on record).
     #[tokio::test]
     #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
     async fn pg_a_support_payment_never_replaces_live_cloud_in_force() {
@@ -2623,10 +2631,10 @@ mod pg_tests {
         assert_eq!(checkout_by_id(&pool, support).await.unwrap().unwrap().status, "superseded");
     }
 
-    /// Support only for the account (no shop) is refused at checkout while
-    /// the account's plan has support in force — live cloud in its term or
-    /// grace, or support only — and the payment of one made before that
-    /// changes nothing either. It answered "activated": the account's
+    /// Support only for the account (no shop) is refused at checkout — not
+    /// sold since 2026-12-15 (before then: while the account's plan had
+    /// support in force) — and the payment of one made before that changes
+    /// nothing while live cloud or support only is in force. It answered "activated": the account's
     /// live-cloud template became support only and the plan mail went out,
     /// with no line saying a refund was owed.
     #[tokio::test]
@@ -2663,7 +2671,7 @@ mod pg_tests {
             }
         };
 
-        // A new one is refused now…
+        // A new one is refused now: support only is not sold any more…
         let cfg = crate::billing::BillingConfig::from_env_map([
             ("BILLING_ENABLED", "1"),
             ("BILLING_MODE", "sandbox"),
@@ -2679,8 +2687,8 @@ mod pg_tests {
         };
         let no = crate::billing::start_checkout(&pool, &cfg, &signed_in(owner), &req, crate::billing::Provider::Mock)
             .await
-            .expect_err("account-wide support was sold over live cloud");
-        assert_eq!(no.code(), "support_included");
+            .expect_err("account-wide support was sold");
+        assert_eq!(no.code(), "unknown_offer");
         // …and the payment of the one made before changes nothing.
         let late = activate(&pool, owner, "support_only", support, &format!("pay.{support}")).await.unwrap();
         assert_eq!(late, Superseded, "account-wide support replaced the account's live cloud");
@@ -2754,7 +2762,10 @@ mod pg_tests {
     /// The credit is decided under the account's lock. It was read before
     /// that: a checkout that read "the account's support year is unused"
     /// just before another shop's credited payment was activated kept the
-    /// credit — one support year credited twice.
+    /// credit — one support year credited twice. Since 2026-12-15 a support
+    /// year is credited nothing (`pricing::support_credit_paise`), so both
+    /// checkouts are the list price; B's checkout still waits for A's
+    /// activation, the order any credit would be decided in.
     #[tokio::test]
     #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
     async fn pg_the_credit_is_decided_under_the_accounts_lock() {
@@ -2770,7 +2781,11 @@ mod pg_tests {
         .unwrap();
         let (shop_a, shop_b) = (book(&pool, owner).await, book(&pool, owner).await);
         let a = start(&pool, owner, "live_cloud", Some(shop_a)).await;
-        assert!(a.support_credit_paise > 0, "the first checkout carries the template's credit: {a:?}");
+        assert_eq!(
+            (a.support_credit_paise, a.price_inr_paise),
+            (0, crate::pricing::min_live_total_paise()),
+            "the template's support year was credited: {a:?}"
+        );
         let a_id = Uuid::parse_str(&a.checkout_id).unwrap();
 
         // A's payment is being activated: the account's row is locked, A's
@@ -2813,13 +2828,14 @@ mod pg_tests {
         assert_eq!(b.price_inr_paise, crate::pricing::min_live_total_paise());
     }
 
-    /// Each shop's own support year is its own credit. The promise was kept
-    /// per account: while one shop's credited checkout was pending, another
-    /// shop's checkout lost that shop's own credit (it paid up to ₹3,000
-    /// more, and its unused support year was gone once it was paid).
+    /// Each shop's own support year was its own credit, and the promise was
+    /// kept per account: while one shop's credited checkout was pending,
+    /// another shop's checkout lost that shop's own credit. Since 2026-12-15
+    /// no support year is credited: two shops, each with its own support
+    /// year, both pay the list price, whichever checkout is pending.
     #[tokio::test]
     #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
-    async fn pg_each_support_year_is_credited_to_its_own_shop() {
+    async fn pg_each_shops_support_year_leaves_its_price_alone() {
         let pool = pool().await;
         let owner = signed_up(&pool).await;
         let (shop_a, shop_b) = (book(&pool, owner).await, book(&pool, owner).await);
@@ -2827,13 +2843,14 @@ mod pg_tests {
         for shop in [shop_a, shop_b] {
             entitle(&pool, shop, owner, "support_only", support_ends).await.unwrap();
         }
+        let list = crate::pricing::min_live_total_paise();
         let a = start(&pool, owner, "live_cloud", Some(shop_a)).await;
-        assert!(a.support_credit_paise > 0, "A's own support year: {a:?}");
+        assert_eq!((a.support_credit_paise, a.price_inr_paise), (0, list), "A's own support year: {a:?}");
         let b = start(&pool, owner, "live_cloud", Some(shop_b)).await;
         assert_eq!(
             (b.support_credit_paise, b.price_inr_paise),
-            (a.support_credit_paise, a.price_inr_paise),
-            "B's own support year was not credited while A's checkout was pending: {b:?}"
+            (0, list),
+            "B's price moved while A's checkout was pending: {b:?}"
         );
     }
 

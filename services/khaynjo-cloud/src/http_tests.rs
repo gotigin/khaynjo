@@ -1581,8 +1581,24 @@ async fn pg_the_answer_says_what_a_payment_did() {
     let shop = api.shop(owner, Some("Shop")).await;
     let checkout = |body: Value| async move { api.ok("POST", "/v1/billing/checkout", owner, Some(body)).await["checkout_id"].clone() };
     let complete = |id: Value| api.ok("POST", "/v1/billing/sandbox/complete", owner, Some(json!({ "checkout_id": id })));
-    // Made first, paid last.
-    let older = checkout(json!({ "plan_id": "support_only", "books_id": shop })).await;
+    // Made first, paid last: a support-only checkout an older build wrote.
+    // Support only is not sold since 2026-12-15 (checkout refuses it), but
+    // one made before then can still be paid.
+    let older_id = Uuid::new_v4();
+    db::insert_checkout(
+        &api.pool,
+        older_id,
+        api.account_id(owner).await,
+        "support_only",
+        "mock",
+        &format!("mock_cs_{older_id}"),
+        "",
+        &db::CheckoutConfig { quota_gb: None, speed_mbps: None, price_inr_paise: 300_000, support_credit_paise: 0 },
+        Some(shop),
+    )
+    .await
+    .unwrap();
+    let older = json!(older_id.to_string());
     let live = checkout(json!({ "plan_id": "live_cloud", "books_id": shop })).await;
 
     let paid = complete(live.clone()).await;
@@ -1756,6 +1772,109 @@ async fn pg_agent_attribution_and_commission() {
         400,
         "agent_role_not_allowed",
     );
+}
+
+/// The agent role matrix of CLOUD_PLANS.md §2.5 end to end: which roles the
+/// lookup offers and which checkouts are refused, by agent type × whether the
+/// shop already has live cloud — and a suspended agent, a role without an
+/// agent, an agent without a role. (The Sales & Support agent is
+/// `pg_agent_attribution_and_commission`.)
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_agent_role_matrix_by_agent_type_and_shop_state() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let shop = api.shop(owner, Some("Matrix shop")).await;
+    // Fresh ids each run: agent ids are unique across the database.
+    let tag = Uuid::new_v4().simple().to_string()[..8].to_string();
+    let sales = format!("ag_sales_{tag}");
+    let support = format!("ag_support_{tag}");
+    let gone = format!("ag_gone_{tag}");
+    for (id, typ) in [(&sales, "sales"), (&support, "support"), (&gone, "sales")] {
+        api.ops_ok(
+            "POST",
+            "/v1/ops/agents",
+            Some(json!({
+                "agent_id": id,
+                "login_email": format!("{id}@khaynjo.com"),
+                "agent_type": typ,
+            })),
+        )
+        .await;
+    }
+    api.sql(&format!(
+        "UPDATE internal_people SET status = 'suspended' WHERE agent_id = '{gone}'"
+    ))
+    .await;
+    let roles = |agent: String| async move {
+        let look = api
+            .ok("GET", &format!("/v1/agents/{agent}?books_id={shop}"), owner, None)
+            .await;
+        (look["already_purchased"].clone(), look["allowed_roles"].clone())
+    };
+    let checkout = |agent: Option<&str>, role: Option<&str>| {
+        let mut body = json!({ "plan_id": "live_cloud", "books_id": shop });
+        if let Some(agent) = agent {
+            body["agent_id"] = json!(agent);
+        }
+        if let Some(role) = role {
+            body["purchase_role"] = json!(role);
+        }
+        api.send("POST", "/v1/billing/checkout", Some(owner), Some(body))
+    };
+
+    // First live cloud for this shop.
+    assert_eq!(roles(sales.clone()).await, (json!(false), json!(["sales"])));
+    assert_eq!(roles(support.clone()).await, (json!(false), json!(["support"])));
+    refused(
+        "a suspended agent is not looked up",
+        api.send("GET", &format!("/v1/agents/{gone}?books_id={shop}"), Some(owner), None).await,
+        404,
+        "agent_not_found",
+    );
+    refused("sales agent, support role", checkout(Some(&sales), Some("support")).await, 400, "agent_role_not_allowed");
+    refused(
+        "sales agent, sales & support role",
+        checkout(Some(&sales), Some("sales_and_support")).await,
+        400,
+        "agent_role_not_allowed",
+    );
+    refused("support agent, sales role", checkout(Some(&support), Some("sales")).await, 400, "agent_role_not_allowed");
+    refused("suspended agent", checkout(Some(&gone), Some("sales")).await, 400, "agent_not_found");
+    refused("a role with no agent", checkout(None, Some("sales")).await, 400, "agent_not_found");
+    refused("an agent with no role", checkout(Some(&sales), None).await, 400, "agent_role_not_allowed");
+
+    let paid = api
+        .buy(owner, json!({
+            "plan_id": "live_cloud",
+            "books_id": shop,
+            "agent_id": sales.to_uppercase(),
+            "purchase_role": "sales",
+        }))
+        .await;
+    assert_eq!(paid["outcome"], json!("activated"), "{paid}");
+
+    // The shop has live cloud now: a sales agent has nothing left to
+    // offer; a support agent still offers support.
+    assert_eq!(roles(sales.clone()).await, (json!(true), json!([])));
+    assert_eq!(roles(support.clone()).await, (json!(true), json!(["support"])));
+    refused("sales after the first buy", checkout(Some(&sales), Some("sales")).await, 400, "agent_role_not_allowed");
+
+    let owed: Vec<(String, String, i64)> = sqlx::query_as(
+        r#"
+        SELECT p.agent_id, e.purchase_role, e.owed_paise
+        FROM agent_commission_entries e JOIN internal_people p USING (person_id)
+        WHERE e.books_id = $1
+        "#,
+    )
+    .bind(shop)
+    .fetch_all(&api.pool)
+    .await
+    .unwrap();
+    // One entry: the refused checkouts wrote nothing. 10% of the minimum
+    // live list (₹10,000.05), truncated to whole paise.
+    assert_eq!(owed, vec![(sales.clone(), "sales".to_string(), 100_000)]);
 }
 
 #[tokio::test]

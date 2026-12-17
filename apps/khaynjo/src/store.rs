@@ -270,6 +270,8 @@ struct ImportTemplateItem<'a, 't> {
     rates: &'a [TaxRate],
     resolve: &'a dyn Fn(&str) -> Option<PathBuf>,
     seen: &'a mut std::collections::HashSet<String>,
+    /// Lower-case name → id of dishes the shop had before with no photo.
+    photo_missing: &'a std::collections::HashMap<String, String>,
     exported: bool,
     added: &'a mut Vec<(String, &'t crate::menu_templates::TemplateItem)>,
     summary: &'a mut CatalogueImport,
@@ -7169,10 +7171,16 @@ impl Store {
         report_import_progress(0, total)?;
         // Commit per row — never hold BEGIN across WebP encode (that froze the UI).
         let mut categories = self.list_categories()?;
-        let existing: std::collections::HashSet<String> = self
-            .list_products(true)?
-            .into_iter()
-            .map(|p| p.name.trim().to_lowercase())
+        let before = self.list_products(true)?;
+        let existing: std::collections::HashSet<String> =
+            before.iter().map(|p| p.name.trim().to_lowercase()).collect();
+        // Dishes the shop already has with no photo, by name. Importing again
+        // gives them the template's photo (never replaces one), as categories
+        // do — so a wrong photo the owner cleared can be refilled.
+        let photo_missing: std::collections::HashMap<String, String> = before
+            .iter()
+            .filter(|p| p.image_key.as_deref().is_none_or(|k| k.trim().is_empty()))
+            .map(|p| (p.name.trim().to_lowercase(), p.id.clone()))
             .collect();
         let mut seen = existing;
         // An exported pack is one shop's menu: two items may share a name
@@ -7224,6 +7232,7 @@ impl Store {
                     rates: &rates,
                     resolve: &resolve,
                     seen: &mut seen,
+                    photo_missing: &photo_missing,
                     exported,
                     added: &mut added,
                     summary: &mut summary,
@@ -7240,6 +7249,7 @@ impl Store {
                 rates: &rates,
                 resolve: &resolve,
                 seen: &mut seen,
+                photo_missing: &photo_missing,
                 exported,
                 added: &mut added,
                 summary: &mut summary,
@@ -7264,6 +7274,7 @@ impl Store {
             rates,
             resolve,
             seen,
+            photo_missing,
             exported,
             added,
             summary,
@@ -7275,6 +7286,13 @@ impl Store {
         let key = name.to_lowercase();
         let had = if exported { seen.contains(&key) } else { !seen.insert(key.clone()) };
         if had {
+            // Kept as it is — except a dish with no photo takes the
+            // template's one. A bad photo file must not stop the import.
+            if let Some(id) = photo_missing.get(&key)
+                && let Some(path) = resolve(&item.image)
+            {
+                let _ = self.set_product_photo_if_missing(id, &path);
+            }
             summary.items_kept += 1;
             return Ok(());
         }
@@ -7336,9 +7354,24 @@ impl Store {
         Ok(())
     }
 
-    /// Import an owner-picked category photo (stored as WebP next to the
-    /// item photos, keyed by the category's UUID — categories are
-    /// identified by id everywhere, never by name).
+    /// Give a dish `source` as its photo only when it has none. Returns
+    /// whether it was set; a photo the owner (or an earlier import) chose
+    /// is never replaced.
+    pub fn set_product_photo_if_missing(&self, product_id: &str, source: &Path) -> Result<bool, String> {
+        let mut product = self
+            .get_product(product_id)?
+            .ok_or_else(|| "Item not found".to_string())?;
+        if product.image_key.as_deref().is_some_and(|k| !k.trim().is_empty()) {
+            return Ok(false);
+        }
+        // Encode first, outside any write: never hold a transaction across
+        // a WebP encode.
+        let key = self.import_item_image(product_id, source)?;
+        product.image_key = Some(key);
+        self.upsert_product(&product)?;
+        Ok(true)
+    }
+
     /// Give a category a photo only if it has none — how a shelf folder
     /// picked as the category brings its photo (the owner's own photo is
     /// never replaced). Returns whether a photo was set.
@@ -7358,6 +7391,9 @@ impl Store {
         Ok(true)
     }
 
+    /// Import an owner-picked category photo (stored as WebP next to the
+    /// item photos, keyed by the category's UUID — categories are
+    /// identified by id everywhere, never by name).
     pub fn import_category_image(
         &self,
         category_id: &str,
@@ -16084,6 +16120,49 @@ mod tests {
             roast.aliases()
         );
         assert!(!roast.aliases().iter().any(|a| a.contains("આઈટમ")));
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// A shop that imported a pack with a wrong photo can clear it and import
+    /// again to take the corrected one; a dish the pack leaves without a photo
+    /// shows initials; the owner's own photo is never replaced.
+    #[test]
+    fn importing_again_refills_a_cleared_dish_photo_and_keeps_the_owners() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let pack = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("catalogue/private-src/rajdhani");
+        let tmpl = crate::menu_templates::load_from_dir(&pack).expect("rajdhani authoring pack");
+        store.import_menu_template_in(&tmpl, Some(&pack)).unwrap();
+        let by_alias = |alias: &str| {
+            store
+                .list_products(false)
+                .unwrap()
+                .into_iter()
+                .find(|p| p.aliases().iter().any(|a| a == alias))
+                .unwrap_or_else(|| panic!("{alias} imported"))
+        };
+        // Empty on purpose in the pack: no wrong food, initials instead.
+        assert_eq!(by_alias("Inda Kali").image_key, None);
+        // The owner clears one photo and puts their own on another.
+        let mut cleared = by_alias("Butter Roti");
+        assert!(cleared.image_key.is_some());
+        cleared.image_key = None;
+        store.upsert_product(&cleared).unwrap();
+        let mut own = by_alias("Chicken Tandoori");
+        own.image_key = Some("custom:owners-own.webp".into());
+        store.upsert_product(&own).unwrap();
+
+        let again = store.import_menu_template_in(&tmpl, Some(&pack)).unwrap();
+        assert_eq!(again.items_added, 0);
+        let refilled = by_alias("Butter Roti").image_key.expect("photo refilled");
+        assert!(refilled.starts_with("custom:"), "{refilled}");
+        assert!(store.item_images_dir().unwrap().join(&refilled["custom:".len()..]).is_file());
+        assert_eq!(
+            by_alias("Chicken Tandoori").image_key.as_deref(),
+            Some("custom:owners-own.webp")
+        );
+        assert_eq!(by_alias("Inda Kali").image_key, None);
         let _ = std::fs::remove_file(path);
     }
 

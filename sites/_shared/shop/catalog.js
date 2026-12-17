@@ -69,7 +69,7 @@ export const CLOUD_CATALOG = [
 export function formatInrPaise(paise) {
   if (paise == null) return "Quote";
   if (paise === 0) return "₹0";
-  return `₹${(paise / 100).toLocaleString("en-IN")}/yr ex-tax`;
+  return `₹${Math.round(paise / 100).toLocaleString("en-IN")}/yr ex-tax`;
 }
 
 /**

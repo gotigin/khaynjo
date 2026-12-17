@@ -1,4 +1,4 @@
-// Kumkaj Cloud shop + cart (product sites). Checkout requires /account sign-in.
+// Khaynjo Cloud shop + cart (product sites). Checkout requires /account sign-in.
 import { CLOUD_CATALOG } from "./catalog.js";
 
 const $ = (id) => document.getElementById(id);
@@ -15,7 +15,7 @@ const T = (key, english) =>
 function priceText(paise) {
   if (paise == null) return T("price_quote", "Quote");
   if (paise === 0) return "₹0";
-  return T("price_per_year", "₹{amount}/yr ex-tax").replace("{amount}", (paise / 100).toLocaleString("en-IN"));
+  return T("price_per_year", "₹{amount}/yr ex-tax").replace("{amount}", Math.round(paise / 100).toLocaleString("en-IN"));
 }
 
 /** Titles/blurbs: prefer site i18n keys; fall back to catalog English. */

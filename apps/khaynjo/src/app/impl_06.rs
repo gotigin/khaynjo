@@ -2588,6 +2588,17 @@ impl App {
     }
 
     fn take_cloud_answers(&mut self, cx: &mut Cx) {
+        // The lasting sync line under the account: an open Settings →
+        // Khaynjo account shows a round that ended while it was open.
+        if cloud_sync_line_moved() {
+            let cloud_open = {
+                let st = app_state().lock().unwrap();
+                st.screen == Screen::Settings && st.settings_panel == Some("cloud")
+            };
+            if cloud_open {
+                self.paint_settings_cloud_panel(cx);
+            }
+        }
         // A catch-up's line first: a sign-in answer taken in the same wake
         // has the last word on the status line.
         let note = cloud_sync_note().lock().unwrap().take();
@@ -2672,9 +2683,9 @@ impl App {
         let catalog = bootstrap
             .plans
             .iter()
-            .filter(|p| {
-                matches!(p.plan_id.as_str(), "live_cloud" | "support_only") || p.configure
-            })
+            // What the shop sells today: Live cloud (Custom is a quote on the
+            // page). Support only is no longer an offer.
+            .filter(|p| p.plan_id == "live_cloud" || p.configure)
             .map(|p| {
                 format!(
                     "{} {}",
@@ -2684,14 +2695,15 @@ impl App {
             })
             .collect::<Vec<_>>()
             .join(" · ");
-        let billing_note = match bootstrap.billing.as_ref() {
-            Some(b) if b.enabled => format!(
-                " Cloud billing: {} ({})",
+        // Which payment provider and mode the cloud runs is for developers
+        // (the log), never the owner's status line — as on /account.
+        if let Some(b) = bootstrap.billing.as_ref().filter(|b| b.enabled) {
+            log!(
+                "Khaynjo Cloud billing: {} ({})",
                 b.default_provider.as_deref().unwrap_or("—"),
                 b.providers.join(",")
-            ),
-            _ => String::new(),
-        };
+            );
+        }
         let (welcome_line, status_msg) = {
             let st = app_state().lock().unwrap();
             let base = st
@@ -2707,9 +2719,6 @@ impl App {
             let welcome = msg.clone();
             if !catalog.is_empty() {
                 msg.push_str(&format!(" | Plans: {catalog}"));
-            }
-            if !billing_note.is_empty() {
-                msg.push_str(&billing_note);
             }
             (welcome, msg)
         };

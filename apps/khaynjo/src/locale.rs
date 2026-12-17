@@ -1568,6 +1568,7 @@ fn en(key: &str) -> String {
         "cloud_code_sent" => "Code sent to {phone}. Enter it below.",
         "cloud_continue_with" => "Continue with {provider}",
         "cloud_finish_in_browser" => "Finish signing in with {provider} in your browser…",
+        "cloud_shop" => "Cloud shop",
         "unmark" => "Unmark",
         "update_my_password" => "Update my password",
         "update_my_pin" => "Update my sign-in",

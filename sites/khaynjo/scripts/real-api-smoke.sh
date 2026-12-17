@@ -107,6 +107,7 @@ env \
   BILLING_CANCEL_URL="http://127.0.0.1:$SITE_PORT/account?billing=cancel" \
   PUBLIC_API_BASE="http://127.0.0.1:$API_PORT" \
   MAIL_ENABLED=0 \
+  KHAYNJO_OPS_TOKEN=real-api-smoke-ops \
   RUST_LOG=info \
   "$WORK/khaynjo-cloud" >"$WORK/api.log" 2>&1 &
 API_PID=$!
@@ -200,6 +201,7 @@ export API="http://127.0.0.1:$API_PORT"
 export SITE="http://127.0.0.1:$SITE_PORT"
 export AUTH_EMU="http://127.0.0.1:$AUTH_PORT"
 export CHROMIUM="$CHROMIUM_BIN"
+export OPS_TOKEN=real-api-smoke-ops
 
 echo "=== running real-api.mjs ==="
 node "$SITE_ROOT/scripts/real-api.mjs"

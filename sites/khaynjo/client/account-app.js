@@ -829,8 +829,13 @@ async function lookupAgentForGate(user) {
     );
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
+      // The customer reads it in their language; the cloud's English
+      // sentence is for developers (console).
+      console.warn("agent lookup:", res.status, body.code || "", body.error || "");
       setAgentLookupStatus(
-        body.error || T("acct_agent_not_found", "No active agent with that id."),
+        res.status === 404 || body.code === "agent_not_found"
+          ? T("acct_agent_not_found", "No active agent with that id.")
+          : T("acct_err_generic", "Something went wrong."),
         true
       );
       return;
@@ -967,7 +972,7 @@ async function autoCheckout(user, markedLine) {
 function formatInrPaise(paise) {
   if (paise == null) return T("price_quote", "Quote");
   if (paise === 0) return "₹0";
-  return T("price_per_year", "₹{amount}/yr ex-tax").replace("{amount}", (paise / 100).toLocaleString("en-IN"));
+  return T("price_per_year", "₹{amount}/yr ex-tax").replace("{amount}", Math.round(paise / 100).toLocaleString("en-IN"));
 }
 
 function loadScriptOnce(src) {

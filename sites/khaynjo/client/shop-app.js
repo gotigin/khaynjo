@@ -39,7 +39,7 @@ function priceText(paise) {
   if (paise === 0) return "₹0";
   return T("price_per_year", "₹{amount}/yr ex-tax").replace(
     "{amount}",
-    (paise / 100).toLocaleString("en-IN")
+    Math.round(paise / 100).toLocaleString("en-IN")
   );
 }
 

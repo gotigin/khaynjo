@@ -325,4 +325,60 @@ mod nav_order_tests {
             assert!(modals.contains(name), "INSET_SHEETS lists `{name}`, which is not a Modal");
         }
     }
+
+    /// Every nav slot the shell paints, and the panel of every Settings
+    /// section a nav item opens, is a widget of the UI script. `ids!` does
+    /// not check names: a slot or panel id the script lacks paints nothing,
+    /// and the item it stands for cannot be reached — the Khaynjo account
+    /// (cloud) section among them, where the owner signs in and links the
+    /// shop.
+    #[test]
+    fn every_nav_slot_and_settings_panel_is_in_the_ui() {
+        let ui = include_str!("../ui_script.rs");
+        let shell = include_str!("../app/impl_04.rs");
+        let declared = |name: &str| ui.contains(&format!("{name} :="));
+        for f in [
+            "fn bottom_nav_pairs",
+            "fn rail_nav_pairs",
+            "fn bottom_nav_icon_ids",
+            "fn rail_nav_icon_ids",
+            "fn nav_slot_wrappers",
+        ] {
+            let start = shell.find(f).unwrap_or_else(|| panic!("{f} is not in app/impl_04.rs"));
+            let body = &shell[start..];
+            let body = &body[..body.find("\n    }\n").expect("the end of the fn")];
+            let ids: Vec<&str> = body
+                .match_indices("ids!(")
+                .map(|(i, _)| {
+                    let rest = &body[i + "ids!(".len()..];
+                    &rest[..rest.find(')').expect("ids!( closes")]
+                })
+                .collect();
+            assert!(ids.len() >= NAV_TABS.len(), "{f}: {} ids for {} nav items", ids.len(), NAV_TABS.len());
+            for id in ids {
+                assert!(declared(id), "{f} names `{id}`, which ui_script.rs does not declare");
+            }
+        }
+        for tab in NAV_TABS {
+            let Some(panel) = nav_tab_settings_panel(tab) else { continue };
+            let id = format!("settings_panel_{panel}");
+            assert!(declared(&id), "{tab:?} opens `{panel}`, but ui_script.rs has no `{id}`");
+            assert!(
+                shell.contains(&format!("(ids!({id}), \"{panel}\")")),
+                "{tab:?}: `{id}` is not in the settings panel table, so it never shows"
+            );
+            assert_eq!(nav_tab_for_settings_panel(panel), Some(tab), "{panel}");
+        }
+        assert_eq!(nav_tab_settings_panel(NavTab::SetCloud), Some("cloud"));
+        for id in [
+            "settings_cloud_linked",
+            "settings_cloud_email",
+            "settings_cloud_password",
+            "settings_cloud_ok",
+            "settings_cloud_forgot",
+            "settings_cloud_shop",
+        ] {
+            assert!(declared(id), "the Khaynjo account panel lost `{id}`");
+        }
+    }
 }

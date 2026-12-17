@@ -367,12 +367,36 @@ pub fn purchase_plan_configure_agent(
     )
 }
 
+/// A cloud plan price as the pages and docs quote it: whole rupees with
+/// Indian digit grouping (CLOUD_PLANS.md § 2.2, "rounded to nearest rupee").
+/// The 10 GB + 2.5 Mbps minimum is 1,000,005 paise by the unit formula and
+/// reads ₹10,000 — the same as khaynjo.com/shop, not ₹10000 or ₹10,000.05.
 pub fn format_plan_price_inr(paise: Option<i64>) -> String {
     match paise {
         None => "Quote".into(),
         Some(0) => "₹0".into(),
-        Some(p) => format!("₹{}/yr ex-tax", p / 100),
+        Some(p) => format!("₹{}/yr ex-tax", group_indian((p + 50).div_euclid(100))),
     }
+}
+
+/// `1234567` → `12,34,567`: the last three digits, then pairs.
+fn group_indian(n: i64) -> String {
+    let digits = n.unsigned_abs().to_string();
+    let (head, tail) = digits.split_at(digits.len().saturating_sub(3));
+    let mut groups: Vec<&str> = Vec::new();
+    let mut rest = head;
+    while rest.len() > 2 {
+        let (more, pair) = rest.split_at(rest.len() - 2);
+        groups.push(pair);
+        rest = more;
+    }
+    if !rest.is_empty() {
+        groups.push(rest);
+    }
+    groups.reverse();
+    groups.push(tail);
+    let sign = if n < 0 { "-" } else { "" };
+    format!("{sign}{}", groups.join(","))
 }
 
 /// Sign in / register, ensure cloud account, load plan catalogue + billing config.
@@ -611,6 +635,23 @@ mod tests {
         assert!(p.checkout_ready);
         assert!(p.configure);
         assert!(p.includes_support);
-        assert_eq!(format_plan_price_inr(p.price_inr_paise), "₹9000/yr ex-tax");
+        assert_eq!(format_plan_price_inr(p.price_inr_paise), "₹9,000/yr ex-tax");
+    }
+
+    /// The app quotes the price the way khaynjo.com/shop and CLOUD_PLANS.md
+    /// do: whole rupees, Indian grouping. The formula is untouched — the
+    /// minimum still costs 1,000,005 paise.
+    #[test]
+    fn plan_price_reads_whole_rupees_like_the_shop() {
+        assert_eq!(format_plan_price_inr(Some(1_000_005)), "₹10,000/yr ex-tax");
+        assert_eq!(format_plan_price_inr(Some(2_000_010)), "₹20,000/yr ex-tax");
+        assert_eq!(format_plan_price_inr(Some(1_666_675)), "₹16,667/yr ex-tax");
+        assert_eq!(format_plan_price_inr(Some(12_345_678_900)), "₹12,34,56,789/yr ex-tax");
+        assert_eq!(format_plan_price_inr(Some(99_900)), "₹999/yr ex-tax");
+        assert_eq!(format_plan_price_inr(Some(0)), "₹0");
+        assert_eq!(format_plan_price_inr(None), "Quote");
+        assert_eq!(group_indian(100_000), "1,00,000");
+        assert_eq!(group_indian(1_000), "1,000");
+        assert_eq!(group_indian(7), "7");
     }
 }

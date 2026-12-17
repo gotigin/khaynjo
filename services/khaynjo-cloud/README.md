@@ -234,15 +234,20 @@ credit already taken off) — and nothing else. A Paddle transaction's
   whose live cloud is in its term or grace; or it is support only for the
   account (no shop), older than the account's latest checkout or paid while
   the account's plan has support in force (live cloud in its term or grace,
-  or a support-only year) — the refusal checkout makes for it
-  (`support_included`, `support_already_active`), made again when the
-  payment of a checkout made before then arrives. Its row says
+  or a support-only year). Support only is not sold since 2026-12-15 —
+  checkout refuses it as `unknown_offer` — so these rules are for the
+  payment of a support-only checkout made before then, which is recorded
+  (activated or superseded), never refused. Its row says
   `superseded`, a warning is logged, no mail is sent; a person credits or
   refunds it. It answers `superseded` again, and writes nothing, every time
   it arrives.
-- **Support credit**: a live-cloud checkout takes the unused part of a
-  support-only year off its price — the shop's own year, or the account's
-  unattached one while no shop has an entitlement. It is decided when the
+- **Support credit**: since 2026-12-15 a support-only year takes nothing
+  off a live-cloud price (`pricing::support_credit_paise` is 0; floor and
+  support are folded into the unit rates, docs/CLOUD_PLANS.md), so every
+  live-cloud checkout is the list price. The rule the code still keeps, for
+  whatever the credit is: a live-cloud checkout may take the unused part of
+  a support-only year — the shop's own year, or the account's unattached
+  one while no shop has an entitlement. It is decided when the
   checkout row is written, with the account locked (an activation locks the
   account first too), and held by one pending checkout of that source at a
   time for 24 hours: another shop's checkout never takes a shop's own year,
@@ -296,8 +301,6 @@ the client gets `internal` or `gateway`.
 | `books_not_registered` | 400 | the shop is not registered yet (`POST /v1/sync/books` comes first) |
 | `invalid_books_id` | 400 | checkout: `books_id` is not a shop id |
 | `price_out_of_range` | 400 | quota or speed below the minimum, off its step, or absurdly large |
-| `support_already_active` | 400 | support-only is already active for this shop (or account) |
-| `support_included` | 400 | the shop's live cloud (for support without a shop: the account's plan) already includes support |
 | `checkout_not_found` | 400 on sandbox complete, 404 on confirm | sandbox complete: no such checkout; confirm: no checkout of this service carries that transaction (Paddle is not asked) |
 | `checkout_other_account` | 400 | sandbox complete: the checkout belongs to another account |
 | `payment_not_completed` | 400 | confirm: the gateway says the payment is not completed yet |

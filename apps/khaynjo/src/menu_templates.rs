@@ -421,62 +421,218 @@ mod tests {
             // chicken-tikka-masala.webp was once banned as prawns; it was
             // looked at again (assets/items/SOURCES.md, L10): a curry with
             // chicken pieces, so Chicken Tikka Masala may use it.
+            //
+            // Looked at on 2026-12-17 (see the script's comments):
+            "shakshuka",          // not Surti egg kali, moglai or bhurji gravy
+            "goan-fish-curry",    // a whole thali: rice, roti, fried fish, small bowls
+            "prawn-curry",        // the prawns are hidden under rice and another curry
+            "grilled-fish",       // continental fillets, not a pomfret or Surti fish
+            "hyderabadi-biryani", // the meat cannot be told
+            "dindigul-biryani",   // the meat cannot be told
+            "chicken-fried-rice", // a whole fried drumstick on top of the rice
+            "egg-schezwan",       // was an anda curry; removed from the pack
+            "egg-tawa-tikka",     // was an omelette; now indian-omelette.webp
+            "grilled-eggs",       // eggs in the shell beside meat skewers; removed
+            "mutton-fried-rice",  // noodles with lamb chops; removed
         ];
-        let mut by_alias = std::collections::HashMap::new();
+        // (category alias, row alias, photo) for every row of the menu.
+        let mut rows: Vec<(String, String, String)> = Vec::new();
         for cat in &tmpl.categories {
-            let key = cat.aliases.first().map(String::as_str).unwrap_or("");
-            by_alias.insert(key.to_string(), cat.image.clone());
+            let cat_key = cat.aliases.first().cloned().unwrap_or_default();
+            rows.push((cat_key.clone(), cat_key.clone(), cat.image.clone()));
             for item in &cat.items {
-                let key = item.aliases.first().map(String::as_str).unwrap_or("");
-                let image = item.image.clone();
-                for bad in banned {
-                    assert!(
-                        !image.contains(bad),
-                        "{} still uses unrelated photo {}",
-                        key,
-                        image
-                    );
-                }
-                by_alias.insert(key.to_string(), image);
+                let key = item.aliases.first().cloned().unwrap_or_default();
+                rows.push((cat_key.clone(), key, item.image.clone()));
             }
         }
+        let by_alias: std::collections::HashMap<&str, &str> = rows
+            .iter()
+            .map(|(_, alias, image)| (alias.as_str(), image.as_str()))
+            .collect();
+        for (_, alias, image) in &rows {
+            for bad in banned {
+                assert!(!image.contains(bad), "{alias} still uses unrelated photo {image}");
+            }
+        }
+
+        // The meat must agree. Filename matching once put keema-matar on
+        // egg keema and chicken photos on mutton; any row whose name says
+        // what is in it must not show something else.
+        fn meat_of_row(category: &str, alias: &str) -> Option<&'static str> {
+            let named = |s: &str| {
+                let s = s.to_ascii_lowercase();
+                let fish = s.contains("fish") || s.contains("paplet");
+                let prawn = s.contains("jinga") || s.contains("prawn");
+                if s.contains("inda") || s.contains("egg") || s.contains("omlet") {
+                    Some("egg")
+                } else if fish && prawn {
+                    Some("fish or prawn")
+                } else if prawn {
+                    Some("prawn")
+                } else if fish {
+                    Some("fish")
+                } else if s.contains("chicken") {
+                    Some("chicken")
+                } else if s.contains("mutton") {
+                    Some("mutton")
+                } else {
+                    None
+                }
+            };
+            // A dish named for its meat wins over its category ("Inda
+            // Biryani" is egg under Rice); else the category says it ("Live
+            // Keema" is egg keema because it is under Eggs).
+            named(alias).or_else(|| named(category))
+        }
+        fn meat_of_photo(image: &str) -> Option<&'static str> {
+            let name = image.rsplit('/').next().unwrap_or(image);
+            let has = |words: &[&str]| words.iter().any(|w| name.contains(w));
+            if has(&["egg", "omelette", "anda"]) {
+                Some("egg")
+            } else if has(&["prawn", "chingri", "jinga", "shrimp"]) {
+                Some("prawn")
+            } else if has(&["fish", "pomfret", "macher"]) {
+                Some("fish")
+            } else if has(&["chicken"]) {
+                Some("chicken")
+            } else if has(&["mutton", "lamb", "keema", "mangsho", "rogan-josh", "raan", "chaap"]) {
+                Some("mutton")
+            } else {
+                None
+            }
+        }
+        for (category, alias, image) in &rows {
+            if image.is_empty() {
+                continue;
+            }
+            let (Some(want), Some(shown)) = (meat_of_row(category, alias), meat_of_photo(image))
+            else {
+                continue;
+            };
+            let ok = want == shown || (want == "fish or prawn" && (shown == "fish" || shown == "prawn"));
+            assert!(ok, "{alias} ({want}) shows {shown}: {image}");
+        }
+
+        // The kind of dish must agree too: a roti is not naan, a tawa rice
+        // is rice, a biryani is a biryani. (Dishes only: the Rice category
+        // may show a biryani.)
+        for (category, alias, image) in &rows {
+            if image.is_empty() || alias == category {
+                continue;
+            }
+            let a = alias.to_ascii_lowercase();
+            let shown = image.rsplit('/').next().unwrap_or(image);
+            let needs: &[&str] = if a.contains("biryani") {
+                &["biryani"]
+            } else if a.contains("rice") {
+                &["rice"]
+            } else if a.contains("roti") {
+                &["roti", "chapati"]
+            } else if a.contains("pav") {
+                &["pav"]
+            } else if a.contains("papad") {
+                &["papad"]
+            } else if a.contains("omlet") {
+                &["omelette"]
+            } else if a.contains("bhurji") {
+                &["bhurji"]
+            } else if a.contains("half fry") {
+                &["fried-egg"]
+            } else if a.contains("lollipop") {
+                &["lollipop"]
+            } else if a.contains("raan") {
+                &["raan"]
+            } else if a.contains("tangdi") && !a.contains("masala") {
+                &["tandoori"]
+            } else if a.contains("chaas") {
+                &["chaas"]
+            } else {
+                &[]
+            };
+            assert!(
+                needs.is_empty() || needs.iter().any(|w| shown.contains(w)),
+                "{alias} shows {image}, which is not a {}",
+                needs.join(" / ")
+            );
+        }
+
         let expect = [
             ("Chicken Tandoori", "shelf:indian-mains/tandoori-chicken.webp"),
             ("Chicken Lollipop", "shelf:indo-chinese/chicken-lollipop.webp"),
             ("Chicken 65", "shelf:indo-chinese/chicken-65.webp"),
+            // Tangdi is the drumstick off the tandoor, not a lollipop.
+            ("Spe. Chicken Tangdi Red 3 Piece", "shelf:indian-mains/tandoori-chicken.webp"),
             // Raan is the leg, chaap is chops — each with a photo of its own
             // (the chaap one is Mughlai mutton chop kababs, in SOURCES.md).
             ("Mutton Raan Roasted", "images/mutton-raan.webp"),
+            ("Mutton Raan Korma Masala", "images/mutton-raan.webp"),
             ("Mutton Chaap Roasted", "images/mutton-chaap.webp"),
             ("Mutton Bhuna Masala", "shelf:indian-mains/kosha-mangsho.webp"),
             ("Mutton Keema Fry", "shelf:indian-mains/keema-matar.webp"),
             ("Mutton Bheja Fry", "images/mutton-bheja-fry.webp"),
-            // A fried pomfret, not a fish-curry thali.
+            // A fried pomfret, not a fish-curry thali or continental fillets.
+            ("Fish & Prawns", "images/pomfret-fry.webp"),
             ("Paplet Fry", "images/pomfret-fry.webp"),
+            ("Paplet Roasted", "images/pomfret-fry.webp"),
+            ("Fish Masala", "shelf:south-indian/kerala-fish-curry.webp"),
+            ("Fish Live Masala", "shelf:south-indian/kerala-fish-curry.webp"),
+            ("Jinga Masala", "shelf:indian-mains/chingri-malai-curry.webp"),
+            ("Roasted Fish", "shelf:indian-mains/fish-tikka.webp"),
             ("Fry Jinga", "images/prawns-fry.webp"),
             ("Jinga Roasted", "shelf:indian-mains/tandoori-prawns.webp"),
             ("Plain Roti", "shelf:indian-breads/chapati.webp"),
+            // Not naan beside a paneer curry.
+            ("Butter Roti", "shelf:indian-breads/chapati.webp"),
             ("Inda Bhurji 2 Number", "shelf:indian-mains/egg-bhurji.webp"),
+            ("Inda Masala Boil Fry 4 Number", "images/egg-masala.webp"),
+            ("Lasaniya Boil 4 Number", "images/egg-masala.webp"),
+            ("Special Omlet 2 Number", "images/indian-omelette.webp"),
             ("Jeera Rice", "shelf:indian-rice/jeera-rice.webp"),
             ("Mutton Biryani", "shelf:indian-rice/mutton-biryani.webp"),
+            // The Lucknowi photo is the one where the chicken is in view.
+            ("Chicken Tikka Biryani", "shelf:indian-rice/lucknowi-biryani.webp"),
+            ("Chicken Tandoori Biryani", "shelf:indian-rice/lucknowi-biryani.webp"),
             ("Fish Biryani", "images/fish-biryani.webp"),
             ("Jinga Biryani", "shelf:indian-rice/prawn-biryani.webp"),
-        ];
-        for (alias, image) in expect {
-            assert_eq!(by_alias.get(alias).map(String::as_str), Some(image), "{alias}");
-        }
-        // Photos of their own, each looked at against its dish and named in
-        // images/SOURCES.md: egg curry, an omelette, fried rice with chilli
-        // gravy, egg curry with roti and rice. A row with no honest photo
-        // would show initials instead (""), never a wrong picture.
-        for (alias, image) in [
-            ("Inda Schezwan 5 Number", "images/egg-schezwan.webp"),
-            ("Inda Tawa Tikka 5 Number", "images/egg-tawa-tikka.webp"),
             ("Fry Rice Gravy", "images/fry-rice-gravy.webp"),
             ("Inda Gravy Rice", "images/egg-gravy-rice.webp"),
-        ] {
-            assert_eq!(by_alias.get(alias).map(String::as_str), Some(image), "{alias}");
+        ];
+        for (alias, image) in expect {
+            assert_eq!(by_alias.get(alias).copied(), Some(image), "{alias}");
         }
+        // No honest photo of these dishes exists in the pack or on the
+        // shelf, so their tiles show initials. Giving one a photo means
+        // someone has looked at a real picture of that dish: then take it
+        // off this list on purpose.
+        let empty_on_purpose = [
+            "Chicken Pathani",
+            "Chicken Dana",
+            "Mutton Dry Choki",
+            "Mutton Choki",
+            "Inda Kali",
+            "Live Kali",
+            "Surati Kali",
+            "Inda Mixture 5 Number",
+            "Inda Gotalo 10 Number",
+            "Inda Moglai 8 Number",
+            "Inda Moti Hangama 10 Number",
+            "Inda Schezwan 5 Number",
+            "Inda Tawa Tikka 5 Number",
+            "Inda Tawa Fry Cheese 5 Number",
+            "Inda B.B.Q. 5 Number",
+            "Inda Boil Fry Sada 3 Number",
+            "Chicken Tawa Rice",
+            "Mutton Tawa Rice",
+        ];
+        for alias in empty_on_purpose {
+            assert_eq!(by_alias.get(alias).copied(), Some(""), "{alias} should have no photo");
+        }
+        let empty: Vec<&str> = rows
+            .iter()
+            .filter(|(_, _, image)| image.is_empty())
+            .map(|(_, alias, _)| alias.as_str())
+            .collect();
+        assert_eq!(empty.len(), empty_on_purpose.len(), "rows without a photo: {empty:?}");
     }
 
     /// A photo that ships with the pack must say whose it is: CC BY and

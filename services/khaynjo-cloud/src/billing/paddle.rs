@@ -127,7 +127,6 @@ pub(crate) fn checkout_items(
             quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
             speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS)
         ),
-        pricing::OFFER_SUPPORT_ONLY => "Dedicated support only".into(),
         other => other.to_string(),
     };
     Ok(serde_json::json!([{
