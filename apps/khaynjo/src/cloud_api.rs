@@ -226,12 +226,8 @@ struct CheckoutBody<'a> {
     /// Which shop this purchase is for (the server requires it for live cloud).
     #[serde(skip_serializing_if = "Option::is_none")]
     books_id: Option<&'a str>,
-    /// Optional public agent id (with `purchase_role`) for commission attribution.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    agent_id: Option<&'a str>,
-    /// sales | support | sales_and_support — required when agent_id is set.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    purchase_role: Option<&'a str>,
+    // No agent id / purchase role: an agent is named at checkout on
+    // khaynjo.com/account, never in the app (it does not sell).
 }
 
 #[derive(Serialize)]
@@ -239,16 +235,11 @@ struct SandboxCompleteBody<'a> {
     checkout_id: &'a str,
 }
 
-/// Start checkout for a self-serve offer (`live_cloud` only).
-pub fn start_checkout(
-    id_token: &str,
-    plan_id: &str,
-    provider: &str,
-) -> Result<CheckoutResponse, CloudError> {
-    start_checkout_configure(id_token, plan_id, provider, None, None, None)
-}
-
-/// Configure live cloud (GB + Mbps) or support-only at the cloud API.
+/// Start a live-cloud checkout (GB + Mbps for one shop) at the cloud API.
+///
+/// The app itself never sells: owners buy on khaynjo.com/shop → /account
+/// (the Cloud shop button opens it with `?books=`). This and
+/// [`sandbox_complete`] stand in for that page in the local-cloud test.
 pub fn start_checkout_configure(
     id_token: &str,
     plan_id: &str,
@@ -256,29 +247,6 @@ pub fn start_checkout_configure(
     quota_gb: Option<i32>,
     speed_mbps: Option<f64>,
     books_id: Option<&str>,
-) -> Result<CheckoutResponse, CloudError> {
-    start_checkout_configure_agent(
-        id_token,
-        plan_id,
-        provider,
-        quota_gb,
-        speed_mbps,
-        books_id,
-        None,
-        None,
-    )
-}
-
-/// Same as `start_checkout_configure`, with optional agent attribution.
-pub fn start_checkout_configure_agent(
-    id_token: &str,
-    plan_id: &str,
-    provider: &str,
-    quota_gb: Option<i32>,
-    speed_mbps: Option<f64>,
-    books_id: Option<&str>,
-    agent_id: Option<&str>,
-    purchase_role: Option<&str>,
 ) -> Result<CheckoutResponse, CloudError> {
     bearer_post_json(
         "/v1/billing/checkout",
@@ -289,8 +257,6 @@ pub fn start_checkout_configure_agent(
             quota_gb,
             speed_mbps,
             books_id,
-            agent_id,
-            purchase_role,
         },
     )
 }
@@ -304,66 +270,6 @@ pub fn sandbox_complete(
         "/v1/billing/sandbox/complete",
         id_token,
         &SandboxCompleteBody { checkout_id },
-    )
-}
-
-/// Checkout then open the gateway URL (or complete mock sandbox in-process).
-pub fn purchase_plan(
-    id_token: &str,
-    plan_id: &str,
-    provider: &str,
-) -> Result<SubscriptionResponse, String> {
-    purchase_plan_configure(id_token, plan_id, provider, None, None, None)
-}
-
-pub fn purchase_plan_configure(
-    id_token: &str,
-    plan_id: &str,
-    provider: &str,
-    quota_gb: Option<i32>,
-    speed_mbps: Option<f64>,
-    books_id: Option<&str>,
-) -> Result<SubscriptionResponse, String> {
-    purchase_plan_configure_agent(
-        id_token,
-        plan_id,
-        provider,
-        quota_gb,
-        speed_mbps,
-        books_id,
-        None,
-        None,
-    )
-}
-
-pub fn purchase_plan_configure_agent(
-    id_token: &str,
-    plan_id: &str,
-    provider: &str,
-    quota_gb: Option<i32>,
-    speed_mbps: Option<f64>,
-    books_id: Option<&str>,
-    agent_id: Option<&str>,
-    purchase_role: Option<&str>,
-) -> Result<SubscriptionResponse, String> {
-    let co = start_checkout_configure_agent(
-        id_token,
-        plan_id,
-        provider,
-        quota_gb,
-        speed_mbps,
-        books_id,
-        agent_id,
-        purchase_role,
-    )?;
-    if provider == "mock" {
-        let _ = sandbox_complete(id_token, &co.checkout_id)?;
-        return Ok(fetch_subscription(id_token)?);
-    }
-    cloud_auth::open_url(&co.url)?;
-    Err(
-        "Browser opened for payment. When finished, sign in again to refresh your plan."
-            .into(),
     )
 }
 

@@ -433,6 +433,20 @@ pub fn shop_url_for_books(books_id: &str) -> String {
     }
 }
 
+/// True where [`open_url`] can open the system browser. Makepad has no
+/// browser bridge on Android yet (`Cx::open_url` is a stub there): the Cloud
+/// shop button copies its link instead, and no provider sign-in (it needs
+/// the browser) is offered.
+pub const fn can_open_browser() -> bool {
+    !cfg!(target_os = "android")
+}
+
+/// What the Cloud shop button says when it copied `link` because this
+/// device cannot open a browser.
+pub fn shop_link_copied_status(link: &str) -> String {
+    format!("Link copied — paste it into your browser: {link}")
+}
+
 pub fn open_url(url: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {
@@ -515,6 +529,16 @@ pub fn lock_sign_in(
     } else {
         LockSignIn::WaitForOwnerPin
     }
+}
+
+/// May Settings → Khaynjo account offer **Sign out** here? Only to the
+/// Owner, on the shop device, for a shop that has something to sign out of:
+/// a session kept beside its books (`signed_in`) or a link to an account
+/// (`linked`). The same rule as linking ([`lock_sign_in`]: only the Owner
+/// links a shop), the other way round. A Client till keeps no shop's
+/// session: its books are a cache, and the shop device signs out.
+pub fn may_sign_out(is_client: bool, owner_unlocked: bool, signed_in: bool, linked: bool) -> bool {
+    !is_client && owner_unlocked && (signed_in || linked)
 }
 
 
@@ -619,6 +643,19 @@ mod lock_sign_in_tests {
     fn an_unlocked_owner_may_link_or_relink_at_once() {
         assert_eq!(lock_sign_in(false, "", "new-uid", true), LockSignIn::LinkNow);
         assert_eq!(lock_sign_in(false, "old-uid", "new-uid", true), LockSignIn::LinkNow);
+    }
+
+    /// Sign out is the Owner's, like linking: staff cannot stop the shop's
+    /// sync, a Client till has no shop session to drop, and a shop with
+    /// neither a session nor a link has nothing to sign out of.
+    #[test]
+    fn only_the_owner_signs_a_shop_out_on_the_shop_device() {
+        assert!(may_sign_out(false, true, true, true));
+        assert!(may_sign_out(false, true, true, false), "a session without a link");
+        assert!(may_sign_out(false, true, false, true), "a link without a session (expired or other build)");
+        assert!(!may_sign_out(false, true, false, false), "nothing to sign out of");
+        assert!(!may_sign_out(false, false, true, true), "staff stopped the shop's sync");
+        assert!(!may_sign_out(true, true, true, true), "a Client till signed the shop out");
     }
 
     #[test]

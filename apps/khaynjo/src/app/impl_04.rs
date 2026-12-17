@@ -1780,6 +1780,27 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
 
     /// Settings → Khaynjo account: sign in / link while the till is unlocked.
     fn paint_settings_cloud_panel(&mut self, cx: &mut Cx) {
+        let (sign_out, can_sign_out) = {
+            let st = app_state().lock().unwrap();
+            // Sign out: the Owner, on the shop device, when this shop is
+            // signed in or linked here — the rule the action itself keeps.
+            let can = st.store.as_ref().is_some_and(|s| {
+                let books = s.db_path();
+                cloud_auth::may_sign_out(
+                    st.device_role == DeviceRole::Client || local_servers::is_client_books(books),
+                    st.session.as_ref().is_some_and(StaffMember::is_owner),
+                    cloud_auth::load_session(books).is_some(),
+                    s.cloud_firebase_uid()
+                        .ok()
+                        .flatten()
+                        .is_some_and(|uid| !uid.trim().is_empty()),
+                )
+            });
+            (st.t("cloud_sign_out"), can)
+        };
+        let sign_out_btn = self.ui.button(cx, ids!(settings_cloud_sign_out));
+        sign_out_btn.set_text(cx, &sign_out);
+        sign_out_btn.set_visible(cx, can_sign_out);
         let (title, help, linked, name_ph, email_ph, pass_ph, cont, forgot, shop, cancel, progress) = {
             let st = app_state().lock().unwrap();
             let linked = st

@@ -19,9 +19,11 @@
 //!   offer phone until that exists.
 //! - Federated: a provider is offered only when its native OAuth client is set
 //!   in `env/<env>.env` (`KHAYNJO_OAUTH_<PROVIDER>_CLIENT_ID`, and
-//!   `_CLIENT_SECRET` where the provider demands one even of installed apps)
-//!   and this build's side has its endpoints (`endpoints::idp_endpoints`:
-//!   production only — the local stack has no identity provider).
+//!   `_CLIENT_SECRET` where the provider demands one even of installed apps),
+//!   this build's side has its endpoints (`endpoints::idp_endpoints`:
+//!   production only — the local stack has no identity provider) and the
+//!   device can open the system browser (`cloud_auth::can_open_browser`: not
+//!   Android yet).
 
 use crate::cloud_auth::{AuthSession, FIREBASE_API_KEY, friendly_firebase_message};
 use crate::endpoints;
@@ -91,7 +93,9 @@ impl Provider {
 
     /// True when this build can sign in with this provider in the app.
     pub fn available(self) -> bool {
-        self.client().is_some() && endpoints::idp_endpoints(self.provider_id()).is_some()
+        crate::cloud_auth::can_open_browser()
+            && self.client().is_some()
+            && endpoints::idp_endpoints(self.provider_id()).is_some()
     }
 }
 

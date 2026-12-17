@@ -51,6 +51,13 @@ mod cloud_client_tests {
         books.st.store.as_ref().unwrap().db_path().to_path_buf()
     }
 
+    /// The loop's target and its sync line are one each per process: the
+    /// tests that aim them take turns, or one sees the other's shop.
+    fn loop_turn() -> std::sync::MutexGuard<'static, ()> {
+        static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        TURN.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
     #[test]
     fn the_cloud_loop_follows_no_books_on_a_client() {
         let client = books("client", DeviceRole::Client);
@@ -64,6 +71,7 @@ mod cloud_client_tests {
 
     #[test]
     fn the_cloud_loop_is_never_aimed_at_a_clients_cache() {
+        let _turn = loop_turn();
         // As if the loop ran: no thread is started by this test.
         cloud_sync_loop_target().lock().unwrap().1 = true;
         let target = || cloud_sync_loop_target().lock().unwrap().0.clone();
@@ -88,6 +96,98 @@ mod cloud_client_tests {
         assert!(!should_wake_on_return(false, None, t0), "a syncing shop needs no wake");
     }
 
+    /// Settings → Khaynjo account → Sign out (privacy policy: "Sign out and
+    /// unlink stop new sync"). By the Owner on the shop device: the session
+    /// beside the books goes, so no round sends or fetches again; the shop's
+    /// link to the account goes, so that account no longer opens the shop
+    /// from the Lock screen; a sign-in on its way counts for nothing; the
+    /// loop stops following the shop and its sync line goes. A cashier and
+    /// a Client till change nothing. No cloud is reached: the loop is
+    /// marked running, so none starts.
+    #[test]
+    fn the_owner_signs_a_shop_out_and_its_sync_stops_here() {
+        let _turn = loop_turn();
+        cloud_sync_loop_target().lock().unwrap().1 = true;
+        let target = || cloud_sync_loop_target().lock().unwrap().0.clone();
+        let mut shop = books(&format!("servers/{}", new_id()), DeviceRole::Server);
+        let path = open_path(&shop);
+        let (owner, cashier) = {
+            let store = shop.st.store.as_ref().unwrap();
+            store
+                .save_cloud_account_meta("acct-1", "asha42", "uid", Some("asha@example.test"))
+                .unwrap();
+            let owner = store.list_staff().unwrap().into_iter().find(|m| m.is_owner()).unwrap();
+            let cashier = StaffMember {
+                id: new_id(),
+                role: StaffRole::Cashier,
+                role_title: "Cashier".into(),
+                ..owner.clone()
+            };
+            (owner, cashier)
+        };
+        ensure_cloud_sync_loop(path.clone());
+        remember_cloud_sync_line(&path, "Up to date".into());
+        let untouched = |st: &AppState, who: &str| {
+            assert!(cloud_auth::load_session(&path).is_some(), "{who} dropped the session");
+            let store = st.store.as_ref().unwrap();
+            assert_eq!(store.cloud_firebase_uid().unwrap().as_deref(), Some("uid"), "{who} unlinked the shop");
+            assert_eq!(target(), Some(path.clone()), "{who} stopped the shop's sync");
+            assert!(cloud_sync_line_for(&path).is_some(), "{who} dropped the sync line");
+        };
+
+        // Each refusal says why, in the shop's language (from the packs).
+        shop.st.set_session(Some(cashier));
+        let refused = shop.st.sign_out_cloud_on_this_device().unwrap_err();
+        assert_eq!(refused, shop.st.t("cloud_sign_out_owner_only"));
+        untouched(&shop.st, "a cashier");
+        shop.st.set_session(Some(owner.clone()));
+        shop.st.device_role = DeviceRole::Client;
+        let refused = shop.st.sign_out_cloud_on_this_device().unwrap_err();
+        assert_eq!(refused, shop.st.t("cloud_sign_out_shop_device"));
+        untouched(&shop.st, "a Client till");
+
+        shop.st.device_role = DeviceRole::Server;
+        let ticket = shop.st.start_cloud_sign_in(7).unwrap();
+        shop.st.sign_out_cloud_on_this_device().unwrap();
+        assert!(cloud_auth::load_session(&path).is_none(), "the session stayed: sync goes on");
+        assert!(!shop.st.take_cloud_sign_in(&ticket), "a sign-in on its way still counts");
+        let store = shop.st.store.as_ref().unwrap();
+        assert!(store.cloud_firebase_uid().unwrap().is_none(), "the shop is still linked");
+        assert!(store.cloud_link_line().is_empty(), "the account line still shows");
+        assert_eq!(target(), None, "the loop still follows the shop");
+        assert_eq!(cloud_sync_line_for(&path), None, "the old sync line still shows");
+        assert_eq!(
+            cloud_auth::lock_sign_in(false, &store.cloud_firebase_uid().unwrap().unwrap_or_default(), "uid", false),
+            cloud_auth::LockSignIn::WaitForOwnerPin,
+            "the account still opens the shop from the Lock screen"
+        );
+        // Signed out already: nothing left to sign out of.
+        let refused = shop.st.sign_out_cloud_on_this_device().unwrap_err();
+        assert_eq!(refused, shop.st.t("cloud_sign_out_nothing"));
+        assert_ne!(refused, "cloud_sign_out_nothing", "the key has English text");
+    }
+
+    /// The button is wired to that work, and shows by the same rule.
+    #[test]
+    fn settings_offers_sign_out_by_the_rule_the_action_keeps() {
+        let handler = include_str!("../app/match_event.rs");
+        let at = handler.find("ids!(settings_cloud_sign_out)").expect("Sign out handler");
+        assert!(handler[at..at + 160].contains("self.sign_out_cloud(cx)"), "{}", &handler[at..at + 160]);
+        let ui = include_str!("../app/impl_06.rs");
+        let at = ui.find("fn sign_out_cloud(").expect("sign_out_cloud");
+        let body = &ui[at..at + 900];
+        assert!(body.contains("st.sign_out_cloud_on_this_device()"), "{body}");
+        assert!(body.contains("app_t(\"cloud_signed_out\")"), "{body}");
+        let painter = include_str!("../app/impl_04.rs");
+        let at = painter.find("fn paint_settings_cloud_panel(").expect("cloud panel painter");
+        let body = &painter[at..at + 1600];
+        assert!(body.contains("cloud_auth::may_sign_out("), "{body}");
+        assert!(body.contains("sign_out_btn.set_visible(cx, can_sign_out)"), "{body}");
+        let state = include_str!("../app_state_impl.rs");
+        let at = state.find("fn sign_out_cloud_on_this_device(").expect("state work");
+        assert!(state[at..at + 1400].contains("cloud_auth::may_sign_out("), "the action keeps another rule");
+    }
+
     #[test]
     fn cloud_plans_on_a_client_names_no_shop() {
         let client = books("client", DeviceRole::Client);
@@ -96,5 +196,27 @@ mod cloud_client_tests {
         let books_id = shop.st.store.as_ref().unwrap().books_id().unwrap();
         assert_eq!(lock_cloud_shop_link(&shop.st), cloud_auth::shop_url_for_books(&books_id));
         assert!(lock_cloud_shop_link(&shop.st).contains("?books="));
+    }
+
+    /// Android has no browser bridge yet: the Cloud shop button must hand the
+    /// owner the shop's link (copied, and on screen) instead of a dead end,
+    /// and no provider sign-in may be offered there (it needs the browser).
+    #[test]
+    fn a_device_without_a_browser_gets_the_shop_link_copied() {
+        let link = cloud_auth::shop_url_for_books("3f2c9a10-1111-4222-8333-abcdefabcdef");
+        let status = cloud_auth::shop_link_copied_status(&link);
+        assert!(status.ends_with(&link), "the whole link is on screen: {status}");
+        let handler = include_str!("../app/match_event.rs");
+        let at = handler.find("ids!(lock_cloud_shop)").expect("Cloud shop handler");
+        let branch = &handler[at..at + 900];
+        assert!(branch.contains("!cloud_auth::can_open_browser()"), "{branch}");
+        assert!(branch.contains("cx.copy_to_clipboard(&link)"), "{branch}");
+        assert!(branch.contains("shop_link_copied_status(&link)"), "{branch}");
+        let providers = include_str!("../cloud_auth_inapp.rs");
+        assert!(
+            providers.contains("crate::cloud_auth::can_open_browser()\n            && self.client().is_some()"),
+            "Provider::available must require a browser"
+        );
+        assert_eq!(cloud_auth::can_open_browser(), !cfg!(target_os = "android"));
     }
 }

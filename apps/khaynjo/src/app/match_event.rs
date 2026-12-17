@@ -1538,6 +1538,9 @@ impl MatchEvent for App {
         {
             self.abandon_cloud_auth(cx);
         }
+        if self.ui.button(cx, ids!(settings_cloud_sign_out)).clicked(actions) {
+            self.sign_out_cloud(cx);
+        }
         // Phone (SMS code) and Google / Microsoft / GitHub, in the app.
         if self.ui.button(cx, ids!(lock_cloud_phone_send)).clicked(actions)
             || self.ui.button(cx, ids!(settings_cloud_phone_send)).clicked(actions)
@@ -1573,9 +1576,15 @@ impl MatchEvent for App {
             // The link names the open shop: a plan is bought for one shop
             // (on a Client, none: its books are a cache, not a shop).
             let link = lock_cloud_shop_link(&app_state().lock().unwrap());
-            match cloud_auth::open_url(&link) {
-                Ok(()) => self.set_status(cx, "Opening cloud shop…"),
-                Err(e) => self.set_status(cx, e),
+            if !cloud_auth::can_open_browser() {
+                // Android: no browser bridge yet — hand the owner the link.
+                cx.copy_to_clipboard(&link);
+                self.set_status(cx, cloud_auth::shop_link_copied_status(&link));
+            } else {
+                match cloud_auth::open_url(&link) {
+                    Ok(()) => self.set_status(cx, "Opening cloud shop…"),
+                    Err(e) => self.set_status(cx, e),
+                }
             }
         }
         if self.choice_chip_clicked(cx, actions, ids!(role_owner), ids!(role_owner_on)) {
@@ -6461,7 +6470,7 @@ impl MatchEvent for App {
                 let mut st = app_state().lock().unwrap();
                 Self::ensure_default_template(&mut st)?;
                 st.onboard_step = 1;
-                st.status = "Fresh selected — empty catalogue; tap Done — open books when ready".into();
+                st.status = st.t("fresh_selected");
                 Ok(())
             })();
             if let Err(e) = result {
@@ -6557,7 +6566,7 @@ impl MatchEvent for App {
                 st.nav_back.clear();
                 st.nav_forward.clear();
                 st.screen = unlocked_home_from(&mut st);
-                st.status = "Shop ready — your books are open".into();
+                st.status = st.t("shop_ready");
                 Ok(())
             })();
             if let Err(e) = result {

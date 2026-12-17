@@ -1877,7 +1877,7 @@ impl App {
                 st.nav_forward.clear();
                 st.nav_back.push(Screen::DeviceSetup);
                 st.screen = Screen::Onboard;
-                st.status = "Owner ready — set up your shop".into();
+                st.status = st.t("owner_ready");
                 Ok(held)
             })();
             match result {
@@ -2369,12 +2369,7 @@ impl App {
 
     /// True when Settings → Khaynjo account is the open panel (sign-in fields there).
     fn cloud_auth_from_settings(&self) -> bool {
-        app_state()
-            .lock()
-            .unwrap()
-            .settings_panel
-            .as_deref()
-            == Some("cloud")
+        app_state().lock().unwrap().settings_panel == Some("cloud")
     }
 
     /// Cancel: the request on its way is waited for no more (its answer is
@@ -2396,6 +2391,27 @@ impl App {
         self.paint_cloud_auth_busy_chrome(cx);
         self.clear_stale_work_status(cx);
         self.set_status(cx, app_t("cancelled"));
+    }
+
+    /// Settings → Khaynjo account → Sign out. The work is
+    /// `AppState::sign_out_cloud_on_this_device` (tested without a `Cx`):
+    /// here a provider sign-in waiting in the browser is stopped too, and
+    /// the panel repaints signed out.
+    fn sign_out_cloud(&mut self, cx: &mut Cx) {
+        let done = {
+            let mut st = app_state().lock().unwrap();
+            st.sign_out_cloud_on_this_device()
+        };
+        match done {
+            Ok(()) => {
+                cloud_idp_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+                self.empty_stale_lock_cloud_fields(cx);
+                self.paint_cloud_auth_busy_chrome(cx);
+                self.paint_settings_cloud_panel(cx);
+                self.set_status(cx, app_t("cloud_signed_out"));
+            }
+            Err(e) => self.set_status(cx, e),
+        }
     }
 
     /// Register-or-sign-in with Firebase, then ensure cloud account via `/v1/me`.

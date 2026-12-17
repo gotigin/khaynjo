@@ -207,15 +207,15 @@ shop_clear	پاک کردن
 shop_checkout_hint	پرداخت ابتدا شما را در حساب وارد می‌کند، سپس پرداخت را آغاز می‌کند.
 acct_billing_hint	Live cloud on /shop (quota + speed). Custom is a quote. Local use stays free forever.
 shop_cloud_plans	طرح‌های ابری
-shop_quota_label	(ﺖﯾﺎﺑﺎﮕﯿﮔ) ﻪﯿﻤﻬﺳ
-shop_speed_label	(Mbps) ﺖﻋﺮﺳ
-shop_books_id	ﺎﻫ ﺏﺎﺘﮐ ﻪﺳﺎﻨﺷ
+shop_quota_label	سهمیه (گیگابایت)
+shop_speed_label	سرعت (Mbps)
+shop_books_id	شناسه دفترها
 shop_configure_hint	₹666.67/GB + ₹1,333.34/Mbps (ex-tax); min ₹10,000/yr at 10 GB · 2.5 Mbps. Tax at checkout.
 shop_live_line	ابر زنده · {gb} GB · {mbps} Mbps
 acct_configure_hint	Configure live cloud on /shop (from ₹10,000/yr ex-tax).
 acct_live_min	from {price} · configure on Shop
 acct_remaining_after_support	Remaining to pay for live cloud: {amount}.
-acct_open_shop	ﺪﯿﻨﮐ ﺯﺎﺑ ﺍﺭ ﻩﺎﮕﺷﻭﺮﻓ ،ﯼﺪﻨﺑﺮﮑﯿﭘ ﯼﺍﺮﺑ
+acct_open_shop	برای پیکربندی، فروشگاه را باز کنید
 acct_federated	ورود فدرال
 acct_err_invalid_email	یک نشانی ایمیل معتبر وارد کنید.
 acct_err_weak_password	گذرواژه‌ای با دست‌کم 6 نویسه به کار ببرید.
@@ -244,25 +244,25 @@ acct_billing_off	صورتحساب‌دهی هنوز روی API ابری فعال
 price_quote	پیش‌فاکتور
 price_per_year	₹{amount}/سال بدون مالیات
 acct_pay_received	پرداخت دریافت شد — در حال به‌روزرسانی طرح شما…
-acct_pay_confirm_failed	.ﺪﯿﻨﮐ ﻥﺎﺤﺘﻣﺍ ﻩﺭﺎﺑﻭﺩ ﺎﯾ ﺪﯿﻨﮐ ﯽﻧﺍﻮﺧﺯﺎﺑ ﻪﻈﺤﻟ ﮏﯾ ﺭﺩ .ﺩﻮﺑ ﻖﻓﻮﻣﺎﻧ ﺡﺮﻃ ﻥﺩﺮﮐ ﻝﺎﻌﻓ ﺎﻣﺍ
+acct_pay_confirm_failed	پرداخت انجام شد، اما فعال کردن طرح ناموفق بود. کمی بعد صفحه را بازخوانی کنید یا دوباره امتحان کنید.
 acct_pay_declined	پرداخت رد شد یا ناموفق بود
 acct_pay_failed_detail	{detail}. طرح شما تغییر نکرد.
 acct_checkout_closed	صفحه پرداخت بسته شد — هیچ پرداختی انجام نشد. طرح شما بدون تغییر است.
 acct_checkout_failed	پرداخت ناموفق بود
-acct_agent_heading	@@EN@@ Agent (optional)
-acct_agent_hint	@@EN@@ If an agent helped you, enter their agent id. That pays them from Gotigin — nothing extra on your bill.
-acct_agent_id	@@EN@@ Agent id
-acct_agent_look_up	@@EN@@ Look up
-acct_agent_role	@@EN@@ How they helped
-acct_agent_role_sales	@@EN@@ Sales
-acct_agent_role_support	@@EN@@ Support
-acct_agent_role_sales_and_support	@@EN@@ Sales & Support
-acct_agent_continue	@@EN@@ Continue to payment
-acct_agent_skip	@@EN@@ Continue without an agent
-acct_agent_not_found	@@EN@@ No active agent with that id.
-acct_agent_no_roles	@@EN@@ This agent has no purchase role available for this shop.
-acct_agent_pick_role	@@EN@@ Choose how the agent helped.
-acct_agent_found	@@EN@@ {name}
+acct_agent_heading	نماینده (اختیاری)
+acct_agent_hint	اگر نماینده‌ای به شما کمک کرده است، شناسه نماینده‌اش را وارد کنید. با این کار Gotigin به او پرداخت می‌کند — هیچ مبلغ اضافه‌ای به صورتحساب شما افزوده نمی‌شود.
+acct_agent_id	شناسه نماینده
+acct_agent_look_up	جستجو
+acct_agent_role	نحوه کمک
+acct_agent_role_sales	فروش
+acct_agent_role_support	پشتیبانی
+acct_agent_role_sales_and_support	فروش و پشتیبانی
+acct_agent_continue	ادامه و پرداخت
+acct_agent_skip	ادامه بدون نماینده
+acct_agent_not_found	نماینده فعالی با این شناسه نیست.
+acct_agent_no_roles	این نماینده در خرید این فروشگاه نقشی ندارد.
+acct_agent_pick_role	انتخاب کنید نماینده چگونه کمک کرده است.
+acct_agent_found	{name}
 acct_pay_with	پرداخت با {provider}
 acct_plan_until	{plan} · تا {date}
 acct_unavailable	در دسترس نیست
@@ -298,7 +298,7 @@ shop_prices_unpublished	قیمت‌های خرید مستقیم این محصو�
 shop_cart_cleared	سبد خرید پاک شد.
 plan_free_title	رایگان برای همیشه
 plan_free_blurb	محصول کامل محلی روی دستگاه‌های شما. بدون هزینه ابری.
-plan_live_cloud_title	ﻩﺪﻧﺯ ﺮﺑﺍ
+plan_live_cloud_title	ابر زنده
 plan_live_cloud_blurb	Configure quota and sync speed for one shop.
 plan_custom_title	سفارشی
 plan_custom_blurb	Agreed quota and speed. Quote may be below the self-serve minimum or above.
