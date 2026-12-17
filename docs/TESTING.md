@@ -101,7 +101,40 @@ Prefer one strict failing test over ten green lies.
 
 ---
 
-## 8. Short pledge
+## 8. Khaynjo: every suite and how to run it
+
+What each check proves, as run on **2026-12-17** (results in the PR that
+added this section). Run them from the repository root unless a line says
+otherwise. A green run of one line proves that line's contract only.
+
+| Check | Command | Proves |
+| --- | --- | --- |
+| App suite | `cargo test -p kumkaj-khaynjo --no-fail-fast` | Library tests, the shell tests (`--bins`: nav slots and Settings panels exist in the UI, cloud client rules, lock-screen sign-in, the Owner's Settings sign-out, the window named after the app, first-run statuses from the packs) and `tests/user_journeys.rs`. The library tests include the text guards: every pack row in its pack's own script, nothing stored as mojibake in a pack or in the app's own `.rs` / `.md` files |
+| No-print suite | `env -u KUMKAJ_PRINT_SINK ./scripts/check-tests-never-print.sh khaynjo -- --no-fail-fast` | The same suite never reaches `lp` / `lpr` / `xdg-open` |
+| User journeys | `./scripts/run-user-journeys.sh khaynjo` | Nine books-level journeys through the store (`tests/user_journeys.rs`): a dine-in cycle, a second KOT, a cancel after send, khata settle and refund, a parcel counter sale (stock down, cash in the Day book), split tender, a void, parallel tables, staff PINs and the books report. No printer or browser call. There is no window in it, so DeviceSetup and the template step are not covered here |
+| UI smoke (desktop) | `./scripts/run-ui-smoke-isolated.sh` | The real window on Xvfb, on seeded books unlocked with a test PIN. It goes through the side rail and every screen, a table ticket, and a cash sale whose Day book cards must match the store's own totals. It also opens each Settings panel and checks that an empty-cart Pay is refused. It starts a private PulseAudio null sink, so a machine without sound does not log an audio error that the log scan would count. DeviceSetup and the template step are skipped (the books are seeded) |
+| First start (by hand) | Install a package into an empty `HOME` and drive the window | DeviceSetup → template → Lock → sale → Day book, the way a new shop meets it (offline, the template step offers Skip for now). No script drives these first screens yet: do it once per release on each platform you ship |
+| Lock guard | `./scripts/check-lock-guards.sh` | No `set_status` / `paint_*` / `go` while holding `app_state()` |
+| App words | `./scripts/check-ui-translations.sh --app khaynjo`; `./scripts/check-language-parity.sh` | Every UI text keyed and in all 110 packs |
+| Site words | `./scripts/check-ui-translations.sh --site all`; `./scripts/check-app-site-glossary.sh` | No scaffold stand-ins; app and site use the same shop headwords |
+| Site crate | `cargo test -p khaynjo-site` | Every pack has every key and placeholder; no English left in most packs (except the owner's `PENDING_L1` list); every row stored as typed (no display-order right-to-left text, no `u200d` spelled out, no UTF-8 read back as Latin-1); every character drawn by the site fonts; word marks in th/lo/km/my |
+| Site pages | `cd sites/khaynjo && npm run build`; `./scripts/check-shop-static.sh` | The /shop and /account bundles rebuild; `catalog.test.mjs` (prices in whole rupees, cart and Books id rules) |
+| Dev/prod split | `./scripts/check-dev-prod-split.sh` | Development builds and local pages talk only to the local stack |
+| Cloud API | `cd services/khaynjo-cloud && cargo test --bins` | Unit tests (the crate is outside the workspace and has no lib target) |
+| Cloud API + Postgres | `KHAYNJO_TEST_DATABASE_URL=postgres://…/khaynjo_test cargo test --bins -- --include-ignored --test-threads=1` (from `services/khaynjo-cloud`, on a fresh database) | Checkout, activation, per-shop entitlements, agent role matrix and commission against a real Postgres. Any local Postgres works; Docker is not needed |
+| App ↔ local cloud | `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<api> cargo test -p kumkaj-khaynjo --lib the_sync_round_against_a_local_cloud -- --ignored` | Unpaid → checkout → mock payment → sync → rename echo → another account refused (409) |
+| Site ↔ real API | `sites/khaynjo/scripts/real-api-smoke.sh` (throwaway Postgres in Docker), or `node sites/khaynjo/scripts/real-api.mjs` against a running stack with `API`, `SITE`, `AUTH_EMU`, `CHROMIUM` and `OPS_TOKEN` set | Real pages in Chromium: `?books=` taken once, both sign-outs clear the Books id and cart across a reload, the agent step (unknown agent refused, role chips per agent type, renewal = Support only, commission) and a mock payment. **mock-only**: no Paddle, no tax |
+| Product cert | `./scripts/product-cert.sh khaynjo --tier=fast` | The fast ship gate; the store tiers need devices and signing |
+
+Running these in a container as root: Chromium needs `--no-sandbox`, so
+point `CHROMIUM` at a two-line wrapper
+(`exec /path/to/chromium --no-sandbox "$@"`) rather than changing the
+script. `./sites/khaynjo/scripts/preview-web.sh` always stages the menu
+catalogue, so the local site shows the same shelf as production.
+
+---
+
+## 9. Short pledge
 
 > We write tests so the product stays honest.  
 > We do not rewrite the product so the tests look honest.
