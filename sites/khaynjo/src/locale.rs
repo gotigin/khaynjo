@@ -442,23 +442,16 @@ mod tests {
             "acct_remaining_after_support",
             "plan_live_cloud_blurb",
             "plan_custom_blurb",
-            // Agent attribution UI (account checkout gate) — L1 native later.
-            "acct_agent_heading",
-            "acct_agent_hint",
-            "acct_agent_id",
-            "acct_agent_look_up",
-            "acct_agent_role",
-            "acct_agent_role_sales",
-            "acct_agent_role_support",
-            "acct_agent_role_sales_and_support",
-            "acct_agent_continue",
-            "acct_agent_skip",
-            "acct_agent_not_found",
-            "acct_agent_no_roles",
-            "acct_agent_pick_role",
-            "acct_agent_found",
+            // The agent step's acct_agent_* keys are translated in every pack
+            // since 2026-12-17 (native review still wanted, L1) and are
+            // guarded here like every other key.
         ];
         checks::no_text_is_left_in_english(DIR, &keys(), &en, PENDING_L1);
+    }
+
+    #[test]
+    fn every_row_is_stored_as_typed() {
+        checks::every_row_is_stored_as_typed(DIR);
     }
 
     #[test]

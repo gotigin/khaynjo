@@ -2415,6 +2415,98 @@ mod tests {
         assert_ne!(t("hi", "cash"), t("en", "cash"));
     }
 
+    /// Why `text` is not stored the way a person types it, if it is not.
+    /// Same rules as `sites/_shared/i18n/site_i18n.rs` `checks::stored_text_flaw`.
+    ///
+    /// Makepad shapes and bidi-orders text itself (`rtl_marks` only adds
+    /// marks), so a pack holds right-to-left text in reading order with plain
+    /// letters. Text copied from a rendered screen comes out in display order
+    /// and draws backwards — the dv Cloud sign-in panel did (found
+    /// 2026-12-17):
+    /// - Arabic presentation forms are shaped glyphs (the rial sign, the
+    ///   ornate parentheses and the word ligatures U+FDF2..U+FDFD are fine);
+    /// - a Hebrew final letter (ך ם ן ף ץ) never comes right before another
+    ///   letter: in reading order it ends its word;
+    /// - a Thaana vowel sign follows its letter, so one that follows no
+    ///   Thaana letter starts a reversed word.
+    ///
+    /// An escape spelled out as text (`u200d` in place of the joiner) shows
+    /// as those letters.
+    fn stored_text_flaw(text: &str) -> Option<&'static str> {
+        let lower = text.to_ascii_lowercase();
+        if lower.contains("\\u")
+            || ["u200b", "u200c", "u200d", "u200e", "u200f", "u2060", "u2011", "ufeff"]
+                .iter()
+                .any(|e| lower.contains(e))
+        {
+            return Some("an escape spelled out as text");
+        }
+        let hebrew_letter = |c: char| ('\u{05D0}'..='\u{05EA}').contains(&c);
+        let thaana_letter = |c: char| ('\u{0780}'..='\u{07A5}').contains(&c) || c == '\u{07B1}';
+        let mut prev: Option<char> = None;
+        for c in text.chars() {
+            match c {
+                '\u{FB50}'..='\u{FD3D}' | '\u{FD40}'..='\u{FDF1}' | '\u{FE70}'..='\u{FEFC}' => {
+                    return Some("Arabic presentation forms (shaped, display order)");
+                }
+                '\u{07A6}'..='\u{07B0}' if !prev.is_some_and(thaana_letter) => {
+                    return Some("a Thaana vowel sign with no letter before it (reversed)");
+                }
+                c if hebrew_letter(c)
+                    && prev.is_some_and(|p| matches!(p, 'ך' | 'ם' | 'ן' | 'ף' | 'ץ')) =>
+                {
+                    return Some("a Hebrew final letter inside a word (reversed)");
+                }
+                _ => {}
+            }
+            prev = Some(c);
+        }
+        None
+    }
+
+    #[test]
+    fn text_in_display_order_or_with_spelled_out_escapes_is_caught() {
+        for typed in [
+            "حساب Khaynjo",
+            "سعر الصرف ﷼ 10",
+            "חשבון Khaynjo",
+            "טיפ (של הצוות, לא מכירה)",
+            "ޚައިންޖޯ އެކައުންޓް",
+            "ނަން (އިޚްތިޔާރީ)",
+            "Signed in as {user} · {plan}",
+        ] {
+            assert_eq!(stored_text_flaw(typed), None, "{typed}");
+        }
+        for broken in [
+            "ﺔﻴﺣ ﺔﺑﺎﺤﺳ",
+            "יח ןנע",
+            "ެވެޓްނުއަކެއ ޯޖްނިއަޚ",
+            "(ީރާޔިތްޚިއ) ްނަނ",
+            "සක්u200dරිය",
+            "ప్లాన్U200Cని",
+        ] {
+            assert!(stored_text_flaw(broken).is_some(), "{broken}");
+        }
+    }
+
+    #[test]
+    fn every_translation_is_stored_as_typed() {
+        let mut problems = Vec::new();
+        for code in needed_tables() {
+            let Some((text, table)) = loaded_table(code) else { continue };
+            for key in text
+                .lines()
+                .filter(|l| !l.is_empty() && !l.starts_with('#'))
+                .filter_map(|l| l.split_once('\t').map(|(k, _)| k))
+            {
+                if let Some(why) = stored_text_flaw(table[key]) {
+                    problems.push(format!("{code}/{key}: {why}: {}", table[key]));
+                }
+            }
+        }
+        assert!(problems.is_empty(), "{} rows not stored as typed:\n{}", problems.len(), problems.join("\n"));
+    }
+
     /// Every character of every translation has a glyph in the WorldFonts
     /// chain (ui_script.rs) — a missing script would draw as empty boxes.
     #[test]

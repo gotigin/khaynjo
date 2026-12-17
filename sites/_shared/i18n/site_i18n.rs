@@ -1118,6 +1118,93 @@ pub mod checks {
         assert!(problems.is_empty(), "site packs:\n{}", problems.join("\n"));
     }
 
+    /// Why `text` is not stored the way a person types it, if it is not.
+    ///
+    /// The browser shapes and bidi-orders text itself (and `rtl_marks` only
+    /// adds marks), so a pack holds right-to-left text in reading order with
+    /// plain letters. Text pasted from a rendered page comes out in display
+    /// order and draws backwards:
+    /// - Arabic presentation forms are shaped glyphs (the rial sign, the
+    ///   ornate parentheses and the word ligatures U+FDF2..U+FDFD are fine);
+    /// - a Hebrew final letter (ך ם ן ף ץ) never comes right before another
+    ///   letter: in reading order it ends its word;
+    /// - a Thaana vowel sign follows its letter, so one that follows no
+    ///   Thaana letter starts a reversed word.
+    ///
+    /// An escape spelled out as text (`u200d` in place of the joiner) shows
+    /// on the page as those letters.
+    pub fn stored_text_flaw(text: &str) -> Option<&'static str> {
+        let lower = text.to_ascii_lowercase();
+        if lower.contains("\\u")
+            || ["u200b", "u200c", "u200d", "u200e", "u200f", "u2060", "u2011", "ufeff"]
+                .iter()
+                .any(|e| lower.contains(e))
+        {
+            return Some("an escape spelled out as text");
+        }
+        let hebrew_letter = |c: char| ('\u{05D0}'..='\u{05EA}').contains(&c);
+        let thaana_letter = |c: char| ('\u{0780}'..='\u{07A5}').contains(&c) || c == '\u{07B1}';
+        let mut prev: Option<char> = None;
+        for c in text.chars() {
+            match c {
+                '\u{FB50}'..='\u{FD3D}' | '\u{FD40}'..='\u{FDF1}' | '\u{FE70}'..='\u{FEFC}' => {
+                    return Some("Arabic presentation forms (shaped, display order)");
+                }
+                '\u{07A6}'..='\u{07B0}' if !prev.is_some_and(thaana_letter) => {
+                    return Some("a Thaana vowel sign with no letter before it (reversed)");
+                }
+                c if hebrew_letter(c)
+                    && prev.is_some_and(|p| matches!(p, 'ך' | 'ם' | 'ן' | 'ף' | 'ץ')) =>
+                {
+                    return Some("a Hebrew final letter inside a word (reversed)");
+                }
+                _ => {}
+            }
+            prev = Some(c);
+        }
+        None
+    }
+
+    /// Every row of every pack is stored as typed (see `stored_text_flaw`).
+    pub fn every_row_is_stored_as_typed(manifest_dir: &str) {
+        let mut problems = Vec::new();
+        for code in table_languages() {
+            let Some(pack) = read_pack(manifest_dir, code) else { continue };
+            for key in pack_keys(manifest_dir, code) {
+                if let Some(why) = stored_text_flaw(&pack[&key]) {
+                    problems.push(format!("{code}/{key}: {why}: {}", pack[&key]));
+                }
+            }
+        }
+        assert!(problems.is_empty(), "{} rows not stored as typed:\n{}", problems.len(), problems.join("\n"));
+    }
+
+    #[test]
+    fn text_in_display_order_or_with_spelled_out_escapes_is_caught() {
+        for typed in [
+            "السحابة المباشرة · {gb} GB · {mbps} Mbps",
+            "سعر الصرف ﷼ 10",
+            "ענן חי · {gb} GB · {mbps} Mbps",
+            "טיפ (של הצוות, לא מכירה)",
+            "ލައިވް ކްލައުޑް",
+            "වින්\u{200d}යාස කිරීමට සාප්පුව විවෘත කරන්න",
+            "Live cloud",
+        ] {
+            assert_eq!(stored_text_flaw(typed), None, "{typed}");
+        }
+        for broken in [
+            "ﺔﻴﺣ ﺔﺑﺎﺤﺳ",
+            "יח ןנע",
+            ".בוש הסנ וא עגר דועב ןנער",
+            "ްޑުއަލްކ ްވިއަލ",
+            "(ީބީޖ) ާޓޯކ",
+            "වින්u200dයාස කිරීමට",
+            "പേയ്U200Cമെൻ്റ്",
+        ] {
+            assert!(stored_text_flaw(broken).is_some(), "{broken}");
+        }
+    }
+
     /// A text with real words must not be the same English in more than a
     /// quarter of the packs (a stand-in left by the scaffold).
     pub fn no_text_is_left_in_english(
