@@ -387,7 +387,7 @@ async fn plans(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Respon
                     let configure = p.plan_id == pricing::OFFER_LIVE_CLOUD;
                     let includes_support = matches!(
                         p.plan_id.as_str(),
-                        pricing::OFFER_LIVE_CLOUD | pricing::OFFER_SUPPORT_ONLY | "custom"
+                        pricing::OFFER_LIVE_CLOUD | pricing::OFFER_SUPPORT_ONLY | pricing::OFFER_CUSTOM
                     ) || (p.includes_live_cloud
                         && p.plan_id != pricing::OFFER_FREE);
                     let checkout_ready = billing.is_some_and(|b| {

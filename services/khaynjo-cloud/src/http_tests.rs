@@ -1581,8 +1581,24 @@ async fn pg_the_answer_says_what_a_payment_did() {
     let shop = api.shop(owner, Some("Shop")).await;
     let checkout = |body: Value| async move { api.ok("POST", "/v1/billing/checkout", owner, Some(body)).await["checkout_id"].clone() };
     let complete = |id: Value| api.ok("POST", "/v1/billing/sandbox/complete", owner, Some(json!({ "checkout_id": id })));
-    // Made first, paid last.
-    let older = checkout(json!({ "plan_id": "support_only", "books_id": shop })).await;
+    // Made first, paid last: a support-only checkout an older build wrote.
+    // Support only is not sold since 2026-12-15 (checkout refuses it), but
+    // one made before then can still be paid.
+    let older_id = Uuid::new_v4();
+    db::insert_checkout(
+        &api.pool,
+        older_id,
+        api.account_id(owner).await,
+        "support_only",
+        "mock",
+        &format!("mock_cs_{older_id}"),
+        "",
+        &db::CheckoutConfig { quota_gb: None, speed_mbps: None, price_inr_paise: 300_000, support_credit_paise: 0 },
+        Some(shop),
+    )
+    .await
+    .unwrap();
+    let older = json!(older_id.to_string());
     let live = checkout(json!({ "plan_id": "live_cloud", "books_id": shop })).await;
 
     let paid = complete(live.clone()).await;

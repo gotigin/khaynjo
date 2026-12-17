@@ -352,10 +352,6 @@ fn out_of_range(rule: String) -> BillingError {
     BillingError::refused(code::PRICE_OUT_OF_RANGE, rule)
 }
 
-fn ent_still_covering(ends_at: Option<chrono::DateTime<Utc>>, includes_live_cloud: bool) -> bool {
-    still_covering(Utc::now(), ends_at, includes_live_cloud)
-}
-
 /// Whether a paid row still covers what it was bought for: live cloud
 /// through its grace month, support until its end.
 fn still_covering(
@@ -374,9 +370,9 @@ fn still_covering(
 }
 
 /// Why support only for the account (no shop) cannot be added now to the
-/// account's template row. Checkout refuses with it (`resolve_checkout_price`);
-/// the payment of a checkout made before then is superseded by it
-/// (`activate_subscription`) — one rule, asked at both moments.
+/// account's template row. Support only is not sold since 2026-12-15
+/// (checkout refuses it as an unknown offer); the payment of a checkout of it
+/// made before then is superseded by this rule (`activate_subscription`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum AccountSupportBlocked {
     /// Support only for the account is in force already.
@@ -678,7 +674,10 @@ pub async fn activate_subscription(
     }
     let account_id = checkout.account_id;
     let plan_id = checkout.plan_id.as_str();
-    if !pricing::is_self_serve_offer(plan_id) {
+    // A checkout this service wrote — a support-only one too, made before
+    // support only left self-serve: its payment is recorded below
+    // (activated or superseded), never refused.
+    if !pricing::is_checkout_offer(plan_id) {
         return Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER));
     }
     // The write, when there is one, names this books_id only.
