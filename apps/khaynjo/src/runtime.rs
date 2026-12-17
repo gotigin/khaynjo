@@ -1111,34 +1111,64 @@ fn catalogue_fetch_job(kind: CatalogueFetchKind, data_base: PathBuf) {
         });
 }
 
+/// True after Cancel was tapped on a busy books / catalogue / import job,
+/// until that worker exits. Paint uses this so Progress flips to Cancelling…
+/// immediately — not only after the next HTTP timeout.
+pub(crate) fn books_job_cancel_requested() -> bool {
+    catalogue_fetch_cancel().load(std::sync::atomic::Ordering::SeqCst)
+        || menu_import_cancel().load(std::sync::atomic::Ordering::SeqCst)
+        || shelf_mat_cancel().load(std::sync::atomic::Ordering::SeqCst)
+        || csv_import_cancel().load(std::sync::atomic::Ordering::SeqCst)
+        || backup_cancel().load(std::sync::atomic::Ordering::SeqCst)
+        || restore_cancel().load(std::sync::atomic::Ordering::SeqCst)
+        || backup_copy_cancel().load(std::sync::atomic::Ordering::SeqCst)
+        || aggregator_import_cancel().load(std::sync::atomic::Ordering::SeqCst)
+        || diag_export_cancel().load(std::sync::atomic::Ordering::SeqCst)
+}
+
 /// Cancel whichever books / import job is currently busy (best-effort for VACUUM).
 fn request_books_job_cancel() {
+    let mut any = false;
     if catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst) {
         catalogue_fetch_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
     }
     if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst) {
         menu_import_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
     }
     if shelf_mat_busy().load(std::sync::atomic::Ordering::SeqCst) {
         shelf_mat_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
     }
     if csv_import_busy().load(std::sync::atomic::Ordering::SeqCst) {
         csv_import_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
     }
     if backup_busy().load(std::sync::atomic::Ordering::SeqCst) {
         backup_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
     }
     if restore_busy().load(std::sync::atomic::Ordering::SeqCst) {
         restore_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
     }
     if backup_copy_busy().load(std::sync::atomic::Ordering::SeqCst) {
         backup_copy_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
     }
     if aggregator_import_busy().load(std::sync::atomic::Ordering::SeqCst) {
         aggregator_import_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
     }
     if diag_export_busy().load(std::sync::atomic::Ordering::SeqCst) {
         diag_export_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+        any = true;
+    }
+    if any {
+        // UI thread only — show Cancelling… before the worker notices.
+        set_books_work_status(&app_t("cancelling"));
+        makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
     }
 }
 

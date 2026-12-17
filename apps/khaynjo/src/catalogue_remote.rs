@@ -21,7 +21,12 @@
 //!
 //! - Cancel, a dropped connection, a crash or an app restart leave the
 //!   staging dir; the next attempt skips every file already on disk that
-//!   matches the listed size / sha256 and fetches only the rest.
+//!   matches the listed size / sha256 and fetches only the rest. HTTP
+//!   transfers poll Cancel between body chunks (short read timeouts); a
+//!   brief Network: outage retries the same file in-job so progress can
+//!   continue when the link returns without starting over. Missing files
+//!   are fetched several at a time over HTTP so a fast link is not stuck
+//!   on one small WebP RTT after another.
 //! - A new publish (different listing sha) keeps files it can prove by
 //!   sha256 and drops the rest; a different schema or source wipes staging.
 //! - When every file is in, staging is renamed over the final dir in one
@@ -51,8 +56,22 @@ pub const DOWNLOAD_STATE_FILE: &str = "download.state.json";
 /// Persist the state file at least this often while files stream in.
 const STATE_SAVE_EVERY_FILES: usize = 24;
 const STATE_SAVE_EVERY_BYTES: u64 = 4 * 1024 * 1024;
-/// Extra tries per file on a transport error (flaky shop Wi-Fi / mobile data).
+/// Extra tries per file on HTTP 5xx (not Network: — those keep going until Cancel).
 const FETCH_RETRIES: usize = 2;
+/// Cap on Network: retries per file so a permanently dead host still fails
+/// (tests + offline). Short read timeouts + Cancel make this interruptible;
+/// backoff stays under ~2 s so a brief outage can heal in the same job.
+const NETWORK_FETCH_RETRIES: usize = 8;
+/// Per-read / connect ceilings — Cancel is polled between chunks; a dead
+/// socket must not sit for the old 45 s `timeout_read` with the flag ignored.
+const HTTP_CONNECT_SECS: u64 = 10;
+const HTTP_READ_SECS: u64 = 5;
+const HTTP_BODY_CHUNK: usize = 64 * 1024;
+const HTTP_BODY_MAX: u64 = 64 * 1024 * 1024;
+/// Concurrent HTTP file fetches. The shelf is ~1,400 small WebPs — one
+/// request at a time wastes a fast link on RTT. Fs / test sources stay at 1
+/// (see [`CatalogueSource::fetch_parallelism`]).
+const HTTP_FETCH_PARALLEL: usize = 12;
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -252,12 +271,38 @@ fn join_url(base: &str, rel: &str) -> String {
 // ---------------------------------------------------------------------------
 
 /// Where catalogue bytes come from. Tests inject counting / failing sources.
-pub trait CatalogueSource {
+pub trait CatalogueSource: Send + Sync {
     fn get(&self, rel: &str) -> Result<Vec<u8>, String>;
+
+    /// Like [`get`], but return `"Cancelled"` as soon as `cancel` is true —
+    /// including mid-body for HTTP (chunked read). Default polls once, then
+    /// delegates to [`get`] (instant Fs / test sources).
+    fn get_cancel(&self, rel: &str, cancel: &(dyn Fn() -> bool + Send + Sync)) -> Result<Vec<u8>, String> {
+        if cancel() {
+            return Err("Cancelled".into());
+        }
+        self.get(rel)
+    }
 
     fn get_text(&self, rel: &str) -> Result<String, String> {
         let bytes = self.get(rel)?;
         String::from_utf8(bytes).map_err(|e| format!("UTF-8: {e}"))
+    }
+
+    fn get_text_cancel(
+        &self,
+        rel: &str,
+        cancel: &(dyn Fn() -> bool + Send + Sync),
+    ) -> Result<String, String> {
+        let bytes = self.get_cancel(rel, cancel)?;
+        String::from_utf8(bytes).map_err(|e| format!("UTF-8: {e}"))
+    }
+
+    /// How many file bodies to fetch at once. Default 1 keeps Fs / test
+    /// sources deterministic; [`HttpSource`] raises this so a 128 MB shelf
+    /// of small photos is not RTT-bound on a fast link.
+    fn fetch_parallelism(&self) -> usize {
+        1
     }
 }
 
@@ -270,29 +315,73 @@ pub struct HttpSource {
 impl HttpSource {
     pub fn new(base: &str) -> Self {
         let agent = ureq::AgentBuilder::new()
-            .timeout_connect(std::time::Duration::from_secs(15))
-            .timeout_read(std::time::Duration::from_secs(45))
+            .timeout_connect(std::time::Duration::from_secs(HTTP_CONNECT_SECS))
+            .timeout_read(std::time::Duration::from_secs(HTTP_READ_SECS))
             .build();
         Self {
             base: base.trim_end_matches('/').to_string(),
             agent,
         }
     }
+
+    fn map_ureq(e: ureq::Error) -> String {
+        match e {
+            ureq::Error::Status(404, _) => "Not found".to_string(),
+            ureq::Error::Status(status, _) => format!("HTTP {status}"),
+            ureq::Error::Transport(t) => format!("Network: {t}"),
+        }
+    }
 }
 
 impl CatalogueSource for HttpSource {
     fn get(&self, rel: &str) -> Result<Vec<u8>, String> {
+        self.get_cancel(rel, &|| false)
+    }
+
+    fn fetch_parallelism(&self) -> usize {
+        HTTP_FETCH_PARALLEL
+    }
+
+    fn get_cancel(
+        &self,
+        rel: &str,
+        cancel: &(dyn Fn() -> bool + Send + Sync),
+    ) -> Result<Vec<u8>, String> {
+        if cancel() {
+            return Err("Cancelled".into());
+        }
         let url = join_url(&self.base, rel);
-        let resp = self.agent.get(&url).call().map_err(|e| match e {
-            ureq::Error::Status(404, _) => "Not found".to_string(),
-            ureq::Error::Status(status, _) => format!("HTTP {status}"),
-            ureq::Error::Transport(t) => format!("Network: {t}"),
-        })?;
+        let resp = match self.agent.get(&url).call() {
+            Ok(r) => r,
+            Err(e) => {
+                // Prefer Cancelled when the tap landed during connect / TLS.
+                if cancel() {
+                    return Err("Cancelled".into());
+                }
+                return Err(Self::map_ureq(e));
+            }
+        };
+        if cancel() {
+            return Err("Cancelled".into());
+        }
+        let mut reader = resp.into_reader().take(HTTP_BODY_MAX);
         let mut buf = Vec::new();
-        resp.into_reader()
-            .take(64 * 1024 * 1024)
-            .read_to_end(&mut buf)
-            .map_err(|e| format!("Network: read body: {e}"))?;
+        let mut chunk = vec![0u8; HTTP_BODY_CHUNK];
+        loop {
+            if cancel() {
+                return Err("Cancelled".into());
+            }
+            match reader.read(&mut chunk) {
+                Ok(0) => break,
+                Ok(n) => buf.extend_from_slice(&chunk[..n]),
+                Err(e) => {
+                    if cancel() {
+                        return Err("Cancelled".into());
+                    }
+                    return Err(format!("Network: read body: {e}"));
+                }
+            }
+        }
         Ok(buf)
     }
 }
@@ -325,8 +414,21 @@ impl FsSource {
 
 impl CatalogueSource for FsSource {
     fn get(&self, rel: &str) -> Result<Vec<u8>, String> {
+        self.get_cancel(rel, &|| false)
+    }
+
+    fn get_cancel(
+        &self,
+        rel: &str,
+        cancel: &(dyn Fn() -> bool + Send + Sync),
+    ) -> Result<Vec<u8>, String> {
         if let Some(d) = self.delay {
-            std::thread::sleep(d);
+            // Slow mirror (`KHAYNJO_CATALOGUE_DELAY_MS`) must still honour Cancel.
+            if sleep_while_cancel(d, cancel) {
+                return Err("Cancelled".into());
+            }
+        } else if cancel() {
+            return Err("Cancelled".into());
         }
         let path = self.root.join(rel.trim_start_matches('/'));
         fs::read(&path).map_err(|e| {
@@ -337,6 +439,29 @@ impl CatalogueSource for FsSource {
             }
         })
     }
+}
+
+/// Sleep up to `dur`, returning `true` if `cancel` fired first.
+fn sleep_while_cancel(
+    dur: std::time::Duration,
+    cancel: &(dyn Fn() -> bool + Send + Sync),
+) -> bool {
+    let step = std::time::Duration::from_millis(50);
+    let mut left = dur;
+    while !left.is_zero() {
+        if cancel() {
+            return true;
+        }
+        let slice = if left < step { left } else { step };
+        std::thread::sleep(slice);
+        left = left.saturating_sub(slice);
+    }
+    cancel()
+}
+
+fn fetch_backoff(attempt: usize) -> std::time::Duration {
+    let ms = (400u64 * attempt as u64).min(2_000);
+    std::time::Duration::from_millis(ms)
 }
 
 /// The source every platform uses: `KHAYNJO_CATALOGUE_DIR` when set, else
@@ -608,12 +733,49 @@ struct SyncFiles<'a> {
     final_dir: &'a Path,
     state: &'a mut DownloadState,
     files: &'a [CatalogueFile],
-    cancel: &'a dyn Fn() -> bool,
-    progress: &'a dyn Fn(DownloadProgress),
+    cancel: &'a (dyn Fn() -> bool + Send + Sync),
+    progress: &'a (dyn Fn(DownloadProgress) + Send + Sync),
+}
+
+/// Fetch one remote path with Network: / 5xx retries (Cancel between tries).
+fn fetch_bytes_with_retries(
+    src: &dyn CatalogueSource,
+    remote: &str,
+    cancel: &(dyn Fn() -> bool + Send + Sync),
+) -> Result<Vec<u8>, String> {
+    let mut attempt = 0usize;
+    loop {
+        match src.get_cancel(remote, cancel) {
+            Ok(b) => return Ok(b),
+            Err(e) if e == "Cancelled" => return Err(e),
+            Err(e)
+                if e.starts_with("Network:")
+                    && attempt < NETWORK_FETCH_RETRIES
+                    && !cancel() =>
+            {
+                // Keep the same job alive across brief outages so progress
+                // continues when the link returns — Cancel still aborts
+                // inside the sleep / next get_cancel.
+                attempt += 1;
+                if sleep_while_cancel(fetch_backoff(attempt), cancel) {
+                    return Err("Cancelled".into());
+                }
+            }
+            Err(e) if attempt < FETCH_RETRIES && is_retryable(&e) && !cancel() => {
+                attempt += 1;
+                if sleep_while_cancel(fetch_backoff(attempt), cancel) {
+                    return Err("Cancelled".into());
+                }
+            }
+            Err(e) => return Err(e),
+        }
+    }
 }
 
 /// Bring every listed file into `part`, resuming from what is already there.
 /// Never deletes `final_dir`; may copy hash-proven files out of it.
+/// HTTP sources fetch several missing files at once — the shelf is thousands
+/// of small photos; serial GETs leave a fast link idle on RTT.
 fn sync_files(job: SyncFiles<'_>) -> Result<(), String> {
     let SyncFiles {
         src,
@@ -631,10 +793,9 @@ fn sync_files(job: SyncFiles<'_>) -> Result<(), String> {
         bytes_total: files.iter().map(|f| f.bytes).sum(),
         ..Default::default()
     };
-    let mut unsaved_files = 0usize;
-    let mut unsaved_bytes = 0u64;
     progress(p);
 
+    let mut pending: Vec<&CatalogueFile> = Vec::new();
     for f in files {
         let rel = safe_rel(&f.path)?;
         let target = part.join(rel);
@@ -658,66 +819,190 @@ fn sync_files(job: SyncFiles<'_>) -> Result<(), String> {
 
         if here || copied {
             p.resumed_files += 1;
+            state.done.insert(
+                rel.to_string(),
+                DoneFile {
+                    bytes: f.bytes,
+                    sha256: f.sha256.to_ascii_lowercase(),
+                },
+            );
+            p.files_done += 1;
+            p.bytes_done += if f.bytes > 0 {
+                f.bytes
+            } else {
+                fs::metadata(&target).map(|m| m.len()).unwrap_or(0)
+            };
         } else {
+            pending.push(f);
+        }
+    }
+    progress(p);
+    if pending.is_empty() {
+        return save_state(part, state);
+    }
+    if cancel() {
+        save_state(part, state)?;
+        return Err("Cancelled".into());
+    }
+
+    let prefix = remote_prefix.trim_end_matches('/');
+    let workers = src.fetch_parallelism().clamp(1, pending.len());
+    if workers == 1 {
+        let mut unsaved_files = 0usize;
+        let mut unsaved_bytes = 0u64;
+        for f in pending {
             if cancel() {
                 save_state(part, state)?;
                 return Err("Cancelled".into());
             }
-            let remote = format!("{}/{rel}", remote_prefix.trim_end_matches('/'));
-            let mut attempt = 0usize;
-            let bytes = loop {
-                match src.get(&remote) {
-                    Ok(b) => break b,
-                    Err(e) if attempt < FETCH_RETRIES && is_retryable(&e) && !cancel() => {
-                        attempt += 1;
-                        std::thread::sleep(std::time::Duration::from_millis(
-                            400 * attempt as u64,
-                        ));
-                    }
-                    Err(e) => {
-                        let _ = save_state(part, state);
-                        // A listed file missing is a publish fault, not a bad code.
-                        return Err(if e == "Not found" {
-                            format!("Missing on server: {rel}")
-                        } else {
-                            e
-                        });
-                    }
+            let rel = safe_rel(&f.path)?;
+            let remote = format!("{prefix}/{rel}");
+            let bytes = fetch_bytes_with_retries(src, &remote, cancel).map_err(|e| {
+                let _ = save_state(part, state);
+                if e == "Not found" {
+                    format!("Missing on server: {rel}")
+                } else {
+                    e
                 }
-            };
+            })?;
             if !bytes_match(&bytes, f) {
                 let _ = save_state(part, state);
                 return Err(format!("Checksum mismatch: {rel}"));
             }
+            let target = part.join(rel);
             if let Err(e) = write_atomic(&target, &bytes) {
                 let _ = save_state(part, state);
                 return Err(e);
             }
+            state.done.insert(
+                rel.to_string(),
+                DoneFile {
+                    bytes: f.bytes,
+                    sha256: f.sha256.to_ascii_lowercase(),
+                },
+            );
+            p.files_done += 1;
+            p.bytes_done += if f.bytes > 0 {
+                f.bytes
+            } else {
+                bytes.len() as u64
+            };
             unsaved_files += 1;
             unsaved_bytes += bytes.len() as u64;
+            if unsaved_files >= STATE_SAVE_EVERY_FILES || unsaved_bytes >= STATE_SAVE_EVERY_BYTES {
+                save_state(part, state)?;
+                unsaved_files = 0;
+                unsaved_bytes = 0;
+            }
+            progress(p);
         }
-
-        state.done.insert(
-            rel.to_string(),
-            DoneFile {
-                bytes: f.bytes,
-                sha256: f.sha256.to_ascii_lowercase(),
-            },
-        );
-        p.files_done += 1;
-        p.bytes_done += if f.bytes > 0 {
-            f.bytes
-        } else {
-            fs::metadata(&target).map(|m| m.len()).unwrap_or(0)
-        };
-        if unsaved_files >= STATE_SAVE_EVERY_FILES || unsaved_bytes >= STATE_SAVE_EVERY_BYTES {
-            save_state(part, state)?;
-            unsaved_files = 0;
-            unsaved_bytes = 0;
-        }
-        progress(p);
+        return save_state(part, state);
     }
-    save_state(part, state)
+
+    // Parallel HTTP: workers pull from a shared queue; first error wins.
+    let queue = std::sync::Mutex::new(pending);
+    let shared_state = std::sync::Mutex::new(std::mem::take(state));
+    let shared_progress = std::sync::Mutex::new(p);
+    let unsaved = std::sync::Mutex::new((0usize, 0u64));
+    let first_err: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+
+    std::thread::scope(|scope| {
+        for _ in 0..workers {
+            scope.spawn(|| {
+                loop {
+                    if cancel() {
+                        let mut slot = first_err.lock().unwrap();
+                        if slot.is_none() {
+                            *slot = Some("Cancelled".into());
+                        }
+                        return;
+                    }
+                    if first_err.lock().unwrap().is_some() {
+                        return;
+                    }
+                    let Some(f) = queue.lock().unwrap().pop() else {
+                        return;
+                    };
+                    let rel = match safe_rel(&f.path) {
+                        Ok(r) => r,
+                        Err(e) => {
+                            let mut slot = first_err.lock().unwrap();
+                            if slot.is_none() {
+                                *slot = Some(e);
+                            }
+                            return;
+                        }
+                    };
+                    let remote = format!("{prefix}/{rel}");
+                    let bytes = match fetch_bytes_with_retries(src, &remote, cancel) {
+                        Ok(b) => b,
+                        Err(e) => {
+                            let msg = if e == "Not found" {
+                                format!("Missing on server: {rel}")
+                            } else {
+                                e
+                            };
+                            let mut slot = first_err.lock().unwrap();
+                            if slot.is_none() {
+                                *slot = Some(msg);
+                            }
+                            return;
+                        }
+                    };
+                    if !bytes_match(&bytes, f) {
+                        let mut slot = first_err.lock().unwrap();
+                        if slot.is_none() {
+                            *slot = Some(format!("Checksum mismatch: {rel}"));
+                        }
+                        return;
+                    }
+                    let target = part.join(rel);
+                    if let Err(e) = write_atomic(&target, &bytes) {
+                        let mut slot = first_err.lock().unwrap();
+                        if slot.is_none() {
+                            *slot = Some(e);
+                        }
+                        return;
+                    }
+                    {
+                        let mut st = shared_state.lock().unwrap();
+                        st.done.insert(
+                            rel.to_string(),
+                            DoneFile {
+                                bytes: f.bytes,
+                                sha256: f.sha256.to_ascii_lowercase(),
+                            },
+                        );
+                        let mut prog = shared_progress.lock().unwrap();
+                        prog.files_done += 1;
+                        prog.bytes_done += if f.bytes > 0 {
+                            f.bytes
+                        } else {
+                            bytes.len() as u64
+                        };
+                        let snap = *prog;
+                        let mut u = unsaved.lock().unwrap();
+                        u.0 += 1;
+                        u.1 += bytes.len() as u64;
+                        if u.0 >= STATE_SAVE_EVERY_FILES || u.1 >= STATE_SAVE_EVERY_BYTES {
+                            let _ = save_state(part, &st);
+                            *u = (0, 0);
+                        }
+                        drop(u);
+                        drop(st);
+                        progress(snap);
+                    }
+                }
+            });
+        }
+    });
+
+    *state = shared_state.into_inner().unwrap();
+    let _ = save_state(part, state);
+    if let Some(e) = first_err.into_inner().unwrap() {
+        return Err(e);
+    }
+    Ok(())
 }
 
 /// Drop files a new listing no longer names (a dish removed from the shelf
@@ -828,7 +1113,7 @@ const SHELF_SOURCE: &str = "public/items";
 /// Mirror `public/items/` into `{data}/catalogue/public/items/` (resumable).
 pub fn download_public_shelf(
     data_base: &Path,
-    cancel: &dyn Fn() -> bool,
+    cancel: &(dyn Fn() -> bool + Send + Sync),
 ) -> Result<PathBuf, String> {
     download_public_shelf_from(&*default_source(), data_base, cancel, &|_| {})
 }
@@ -837,12 +1122,16 @@ pub fn download_public_shelf(
 pub fn download_public_shelf_from(
     src: &dyn CatalogueSource,
     data_base: &Path,
-    cancel: &dyn Fn() -> bool,
-    progress: &dyn Fn(DownloadProgress),
+    cancel: &(dyn Fn() -> bool + Send + Sync),
+    progress: &(dyn Fn(DownloadProgress) + Send + Sync),
 ) -> Result<PathBuf, String> {
     let dest = cached_shelf_dir(data_base);
-    let index_raw = match src.get_text(&format!("{SHELF_SOURCE}/index.json")) {
+    if cancel() {
+        return Err("Cancelled".into());
+    }
+    let index_raw = match src.get_text_cancel(&format!("{SHELF_SOURCE}/index.json"), cancel) {
         Ok(raw) => raw,
+        Err(e) if e == "Cancelled" => return Err(e),
         // Offline: a finished shelf is still a shelf.
         Err(e) if e.starts_with("Network:") && finished_matches(&dest, SHELF_SOURCE, None) => {
             return Ok(dest);
@@ -936,7 +1225,7 @@ pub fn download_pack(
     data_base: &Path,
     visibility: CatalogueVisibility,
     key: &str,
-    cancel: &dyn Fn() -> bool,
+    cancel: &(dyn Fn() -> bool + Send + Sync),
 ) -> Result<(PathBuf, CatalogueManifest, MenuTemplate), String> {
     download_pack_from(&*default_source(), data_base, visibility, key, cancel, &|_| {})
 }
@@ -947,8 +1236,8 @@ pub fn download_pack_from(
     data_base: &Path,
     visibility: CatalogueVisibility,
     key: &str,
-    cancel: &dyn Fn() -> bool,
-    progress: &dyn Fn(DownloadProgress),
+    cancel: &(dyn Fn() -> bool + Send + Sync),
+    progress: &(dyn Fn(DownloadProgress) + Send + Sync),
 ) -> Result<(PathBuf, CatalogueManifest, MenuTemplate), String> {
     if cancel() {
         return Err("Cancelled".into());
@@ -969,8 +1258,9 @@ pub fn download_pack_from(
     let source = pack_source(&visibility, &cache_key);
     let dest = cache_pack_dir(data_base, &visibility, &cache_key);
 
-    let manifest_raw = match src.get_text(&format!("{source}/manifest.json")) {
+    let manifest_raw = match src.get_text_cancel(&format!("{source}/manifest.json"), cancel) {
         Ok(raw) => raw,
+        Err(e) if e == "Cancelled" => return Err(e),
         Err(e) if e.starts_with("Network:") && finished_matches(&dest, &source, None) => {
             // Offline retry of a pack that already finished (e.g. import was
             // cancelled after the download) — use the cache.
@@ -1030,7 +1320,7 @@ pub fn download_pack_from(
 
     // Listing: published `files`, else derived from template.json.
     let (listing_sha, mut files) = if manifest.files.is_empty() {
-        let template_raw = src.get_text(&format!("{source}/{template_rel}"))?;
+        let template_raw = src.get_text_cancel(&format!("{source}/{template_rel}"), cancel)?;
         verify_template_sha(&manifest, template_raw.as_bytes())?;
         let tmpl: MenuTemplate =
             serde_json::from_str(&template_raw).map_err(|e| format!("template.json: {e}"))?;
@@ -1148,7 +1438,6 @@ pub fn load_pack_dir(dir: &Path) -> Result<(CatalogueManifest, MenuTemplate), St
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::cell::RefCell;
     use std::sync::Mutex;
 
     /// The catalogue tests share fixtures; one at a time.
@@ -1175,7 +1464,7 @@ mod tests {
     /// Fs mirror that counts fetches and can fail like a dropped connection.
     struct TestSource {
         inner: FsSource,
-        fetched: RefCell<Vec<String>>,
+        fetched: std::sync::Mutex<Vec<String>>,
         /// After this many *photo* fetches, every further fetch fails.
         fail_after: Option<usize>,
         fail_with: String,
@@ -1185,7 +1474,7 @@ mod tests {
         fn new(root: &Path) -> Self {
             Self {
                 inner: FsSource::new(root),
-                fetched: RefCell::new(Vec::new()),
+                fetched: std::sync::Mutex::new(Vec::new()),
                 fail_after: None,
                 fail_with: "Network: connection reset".into(),
             }
@@ -1199,7 +1488,8 @@ mod tests {
         /// Photo / pack file fetches (not manifests or the items index).
         fn file_fetches(&self) -> usize {
             self.fetched
-                .borrow()
+                .lock()
+                .unwrap()
                 .iter()
                 .filter(|r| !r.ends_with("index.json") && !r.ends_with("manifest.json"))
                 .count()
@@ -1215,7 +1505,7 @@ mod tests {
                 }
             let out = self.inner.get(rel);
             if out.is_ok() {
-                self.fetched.borrow_mut().push(rel.to_string());
+                self.fetched.lock().unwrap().push(rel.to_string());
             }
             out
         }
@@ -1519,13 +1809,13 @@ mod tests {
 
         // Attempt 2 = fresh process: only reads disk + a new source.
         let src2 = TestSource::new(&cdn);
-        let seen = RefCell::new(DownloadProgress::default());
-        let dest = download_public_shelf_from(&src2, &data, &|| false, &|p| *seen.borrow_mut() = p)
+        let seen = std::sync::Mutex::new(DownloadProgress::default());
+        let dest = download_public_shelf_from(&src2, &data, &|| false, &|p| *seen.lock().unwrap() = p)
             .unwrap();
         assert_eq!(src2.file_fetches(), 6, "4 resumed, 6 fetched");
         assert_eq!(dest, shelf);
         assert!(!part.exists());
-        let last = *seen.borrow();
+        let last = *seen.lock().unwrap();
         assert_eq!(last.files_done, 10);
         assert_eq!(last.files_total, 10);
         assert_eq!(last.resumed_files, 4);
@@ -1890,6 +2180,81 @@ mod tests {
         fs::remove_dir_all(cached_shelf_dir(&data)).unwrap();
         let err = download_public_shelf_from(&src, &data, &|| false, &|_| {}).unwrap_err();
         assert_eq!(err, "Missing on server: snacks/dish-9.webp");
+        let _ = fs::remove_dir_all(cdn);
+    }
+
+    /// Accepts the request, writes headers, then never sends the body — like
+    /// Wi-Fi that dies mid-file. Cancel must win without waiting on a long
+    /// `timeout_read` wall clock (the old 45 s hang).
+    fn serve_stall_after_headers() -> String {
+        use std::io::{BufRead, BufReader, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        std::thread::spawn(move || {
+            for stream in listener.incoming() {
+                let Ok(mut stream) = stream else { continue };
+                let mut reader = BufReader::new(stream.try_clone().unwrap());
+                let mut line = String::new();
+                if reader.read_line(&mut line).is_err() {
+                    continue;
+                }
+                loop {
+                    let mut h = String::new();
+                    if reader.read_line(&mut h).is_err() || h == "\r\n" || h.is_empty() {
+                        break;
+                    }
+                }
+                let _ = write!(
+                    stream,
+                    "HTTP/1.1 200 OK\r\nContent-Length: 1048576\r\nConnection: close\r\n\r\n"
+                );
+                // Hold the socket open so the client blocks on body read.
+                std::thread::sleep(std::time::Duration::from_secs(60));
+            }
+        });
+        base
+    }
+
+    #[test]
+    fn http_get_cancel_aborts_hung_body_promptly() {
+        let base = serve_stall_after_headers();
+        let src = HttpSource::new(&base);
+        let started = std::time::Instant::now();
+        let cancel_at = started + std::time::Duration::from_millis(200);
+        let err = src
+            .get_cancel("anything.bin", &|| std::time::Instant::now() >= cancel_at)
+            .unwrap_err();
+        assert_eq!(err, "Cancelled");
+        // Must be far under the old 45 s read timeout — one HTTP_READ_SECS
+        // ceiling after Cancel is the worst case while a chunk is in flight.
+        assert!(
+            started.elapsed() < std::time::Duration::from_secs(HTTP_READ_SECS + 3),
+            "cancel took {:?}",
+            started.elapsed()
+        );
+    }
+
+    #[test]
+    fn sync_cancel_during_network_retry_sleep() {
+        let cdn = tempfile_fixture();
+        write_ten(&cdn);
+        let data = cdn.join("data");
+        let (base, _) = serve_dir(cdn.clone(), Some(2)); // index + 1 photo, then drops
+        let started = std::time::Instant::now();
+        let cancel_at = started + std::time::Duration::from_millis(300);
+        let err = download_public_shelf_from(
+            &HttpSource::new(&base),
+            &data,
+            &|| std::time::Instant::now() >= cancel_at,
+            &|_| {},
+        )
+        .unwrap_err();
+        assert_eq!(err, "Cancelled");
+        assert!(
+            started.elapsed() < std::time::Duration::from_secs(8),
+            "cancel during retry took {:?}",
+            started.elapsed()
+        );
         let _ = fs::remove_dir_all(cdn);
     }
 

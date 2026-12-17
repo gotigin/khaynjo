@@ -3,6 +3,7 @@ impl App {
 fn paint_import_progress_chrome(&mut self, cx: &mut Cx) {
         let (done, total) = *menu_import_progress().lock().unwrap();
         let cancel_label = app_state().lock().unwrap().t("cancel");
+        let cancelling = books_job_cancel_requested();
         // Menu screen template (download, then shelf or items-only pack import).
         if app_state().lock().unwrap().template_confirm
             && (catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
@@ -14,7 +15,9 @@ fn paint_import_progress_chrome(&mut self, cx: &mut Cx) {
             self.paint_submit_busy_chrome(cx);
             return;
         }
-        let progress = if total > 0 {
+        let progress = if cancelling {
+            app_state().lock().unwrap().t("cancelling")
+        } else if total > 0 {
             app_state()
                 .lock()
                 .unwrap()

@@ -146,6 +146,14 @@ apps/khaynjo/catalogue/private-src/rajdhani/
 {data}/catalogue/public/items/
 ```
 
+Downloads stage under `{dir}.part/` and resume on the next attempt (Cancel,
+drop, crash, or re-Import). HTTP body reads poll Cancel between chunks with
+short timeouts — a dead socket must not ignore Cancel for tens of seconds.
+Brief `Network:` outages retry the current file in the same job so progress
+can continue when the link returns; Import again still resumes from disk.
+Missing shelf files are fetched several at a time (not one WebP RTT after
+another) so a fast link is not idle on serial requests.
+
 ## Publish
 
 ```text

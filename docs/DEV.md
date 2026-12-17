@@ -1392,7 +1392,7 @@ If app files are already gone but data remains, re-running uninstall still offer
 | Android | `./apps/moklanjo/scripts/uninstall-android-dev.sh` | `./apps/moklanjo/scripts/uninstall-android-prod.sh` |
 | Android (Khaynjo) | `./apps/khaynjo/scripts/uninstall-android-dev.sh` | `./apps/khaynjo/scripts/uninstall-android-prod.sh` |
 
-(Linux install wrappers call `install-linux.sh --dev`. That rebuilds the dev package on every run, then installs it, so a leftover `dist/` folder cannot leave an old binary in place. Linux/Windows uninstall wrappers call the shared uninstaller with `--dev` / `-Dev` or `--prod` / `-Prod`. Android uses `adb uninstall` of that package id.)
+(From the repo, `install-linux.sh` and `install-linux-dev.sh` each rebuild their package then install — no prior `package-linux*.sh` step, and no `--dev` / `--prod` flag for the caller to remember. The `*-dev.sh` / `*-prod.sh` wrappers are the API; flags stay internal for the shared install/uninstall bodies. A leftover `dist/` cannot leave an old binary in place. Android uses `adb uninstall` of that package id.)
 
 Each app's installers are its own (`apps/<app>/scripts/`: `install-*.{sh,ps1}`, `uninstall-*`, `Setup.bat`, `Uninstall.bat`, `desktop-ids.sh`, `License.rtf`) — they name that app's exe, folders and labels. `scripts/stage-desktop-package.sh` copies the calling app's set into a package. (Khaynjo's Windows folder package used to stage Moklanjo's, which looked for `kumkaj-moklanjo.exe`; its MSI licence page said "Moklanjo" — fixed 2026-10-26.)
 

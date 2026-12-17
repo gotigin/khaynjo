@@ -688,7 +688,10 @@ impl App {
             menu_import_running().lock().unwrap().as_ref(),
             Some(MenuImportKind::AppTemplate { .. } | MenuImportKind::ShelfFromDir { .. })
         ) || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst);
-        let download_text = if catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst) {
+        let cancelling = books_job_cancel_requested();
+        let download_text = if catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
+            && !cancelling
+        {
             catalogue_download_progress_text(&app_t("app_template_download_progress"))
         } else {
             None
@@ -706,17 +709,21 @@ impl App {
             let st = app_state().lock().unwrap();
             let downloading = catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst);
             let progress = if app_busy {
-                let (done, total) = *menu_import_progress().lock().unwrap();
-                if total > 0 && menu_import_busy().load(std::sync::atomic::Ordering::SeqCst) {
-                    st.t("template_import_progress")
-                        .replace("{d}", &done.to_string())
-                        .replace("{t}", &total.to_string())
-                } else if downloading {
-                    download_text
-                        .clone()
-                        .unwrap_or_else(|| st.t("app_template_downloading"))
+                if cancelling {
+                    st.t("cancelling")
                 } else {
-                    st.t("app_template_importing").replace("{title}", "…")
+                    let (done, total) = *menu_import_progress().lock().unwrap();
+                    if total > 0 && menu_import_busy().load(std::sync::atomic::Ordering::SeqCst) {
+                        st.t("template_import_progress")
+                            .replace("{d}", &done.to_string())
+                            .replace("{t}", &total.to_string())
+                    } else if downloading {
+                        download_text
+                            .clone()
+                            .unwrap_or_else(|| st.t("app_template_downloading"))
+                    } else {
+                        st.t("app_template_importing").replace("{title}", "…")
+                    }
                 }
             } else {
                 String::new()
@@ -4572,6 +4579,7 @@ impl App {
         let fetch_busy = catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
             && app_state().lock().unwrap().app_template_settings_import;
         let busy = import_busy || fetch_busy;
+        let cancelling = busy && books_job_cancel_requested();
         let (
             heading,
             help,
@@ -4591,7 +4599,9 @@ impl App {
             let st = app_state().lock().unwrap();
             let entries = Self::filter_public_app_templates(&st.catalogue_public);
             let progress = if busy {
-                if fetch_busy {
+                if cancelling {
+                    st.t("cancelling")
+                } else if fetch_busy {
                     catalogue_download_progress_text(&st.t("app_template_download_progress"))
                         .unwrap_or_else(|| st.t("app_template_downloading"))
                 } else {

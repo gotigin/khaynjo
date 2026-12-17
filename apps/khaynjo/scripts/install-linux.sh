@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 # Install Khaynjo for the current user (Linux).
-# Run from a package folder (dist/linux or dist/linux-dev) that contains:
-#   kumkaj-khaynjo                 (binary under bin/)
-#   kumkaj_khaynjo/resources/      (fonts + icons; underscores = Makepad crate name)
+#
+# From the repo (preferred entry points — no flags to remember):
+#   ./apps/khaynjo/scripts/install-linux.sh       → rebuild prod package, install
+#   ./apps/khaynjo/scripts/install-linux-dev.sh   → rebuild dev package, install
+#
+# From a staged package folder (dist/…/install.sh copy): installs that folder.
+# Optional: install-linux.sh /path/to/package
+#
+# Package layout:
+#   bin/kumkaj-khaynjo
+#   kumkaj_khaynjo/resources/   (fonts + icons; underscores = Makepad crate name)
 #   install-manifest.env
 #   uninstall.sh
 #   desktop-ids.sh
-#
-# Usage:
-#   ./install.sh
-#   ./apps/khaynjo/scripts/install-linux.sh /path/to/package
-#   ./apps/khaynjo/scripts/install-linux.sh --dev
-#     (from the repo: rebuilds dist/khaynjo-linux-dev/, then installs it)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -19,6 +21,7 @@ MODE=""
 PKG=""
 for arg in "$@"; do
   case "$arg" in
+    # Kept for install-linux-dev.sh / uninstall wrappers — not the user-facing API.
     --dev|--debug|--development) MODE=development ;;
     --prod|--production) MODE=production ;;
     *)
@@ -30,8 +33,12 @@ for arg in "$@"; do
       ;;
   esac
 done
-if [[ -z "$PKG" && "$MODE" == "development" && -f "$SCRIPT_DIR/package-linux-dev.sh" ]]; then
-  # Always rebuild. A package left in dist/ would install yesterday's binary.
+
+# Always rebuild from the repo so a leftover dist/ cannot install yesterday's binary.
+# Staged package copies (install.sh next to install-manifest.env) skip this.
+if [[ -z "$PKG" && -f "$SCRIPT_DIR/install-manifest.env" ]]; then
+  PKG="$SCRIPT_DIR"
+elif [[ -z "$PKG" && "$MODE" == "development" && -f "$SCRIPT_DIR/package-linux-dev.sh" ]]; then
   echo "Building the development package, then installing it."
   "$SCRIPT_DIR/package-linux-dev.sh"
   DEV_PKG="$SCRIPT_DIR/../../../dist/khaynjo-linux-dev"
@@ -40,16 +47,17 @@ if [[ -z "$PKG" && "$MODE" == "development" && -f "$SCRIPT_DIR/package-linux-dev
     exit 1
   fi
   PKG="$(cd "$DEV_PKG" && pwd)"
-fi
-if [[ -z "$PKG" ]]; then
-  if [[ -f "$SCRIPT_DIR/install-manifest.env" ]]; then
-    # Staged copy inside a package folder. That folder is the package.
-    PKG="$SCRIPT_DIR"
-  elif [[ -f "$SCRIPT_DIR/../../../dist/khaynjo-linux/install-manifest.env" ]]; then
-    PKG="$(cd "$SCRIPT_DIR/../../../dist/khaynjo-linux" && pwd)"
-  else
-    PKG="$SCRIPT_DIR"
+elif [[ -z "$PKG" && -f "$SCRIPT_DIR/package-linux.sh" ]]; then
+  echo "Building the production package, then installing it."
+  "$SCRIPT_DIR/package-linux.sh"
+  PROD_PKG="$SCRIPT_DIR/../../../dist/khaynjo-linux"
+  if [[ ! -f "$PROD_PKG/install-manifest.env" ]]; then
+    echo "No production package at dist/khaynjo-linux/" >&2
+    exit 1
   fi
+  PKG="$(cd "$PROD_PKG" && pwd)"
+elif [[ -z "$PKG" ]]; then
+  PKG="$SCRIPT_DIR"
 fi
 PKG="$(cd "$PKG" && pwd)"
 
@@ -61,7 +69,7 @@ source "$IDS"
 MANIFEST="$PKG/install-manifest.env"
 if [[ ! -f "$MANIFEST" ]]; then
   echo "Missing install-manifest.env in $PKG" >&2
-  echo "Build with ./apps/khaynjo/scripts/package-linux.sh (or package-linux-dev.sh)." >&2
+  echo "From the repo use ./apps/khaynjo/scripts/install-linux.sh or install-linux-dev.sh." >&2
   exit 1
 fi
 desktop_load_manifest "$MANIFEST"
