@@ -106,3 +106,18 @@ export function formatInrPaise(paise) {
   if (paise === 0) return "₹0";
   return `₹${(paise / 100).toLocaleString("en-IN")}/yr ex-tax`;
 }
+
+/** Offers this site sells on self-serve: the catalogue's sellable ids. */
+export const SELLABLE_OFFERS = CLOUD_CATALOG.filter((p) => p.sellable).map((p) => p.id);
+
+/** Cart lines this site still sells. A cart an older page left (e.g. a
+ * standalone support line from before 2026-12-15) never reaches the cart UI
+ * or a checkout. */
+export function sellableCartLines(lines) {
+  return (Array.isArray(lines) ? lines : []).filter((l) => l && SELLABLE_OFFERS.includes(l.offer));
+}
+
+/** A `?checkout=` request only when it names an offer this site sells. */
+export function sellableCheckoutRequest(request) {
+  return request && SELLABLE_OFFERS.includes(request.offer) ? request : null;
+}

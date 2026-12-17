@@ -21,6 +21,7 @@ pub mod media;
 pub mod catalogue_remote;
 pub mod cloud_api;
 pub mod cloud_auth;
+pub mod cloud_auth_inapp;
 pub mod cloud_sync;
 pub mod menu_images;
 pub mod menu_templates;

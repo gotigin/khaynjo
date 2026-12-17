@@ -7,6 +7,7 @@ import {
   cartKey,
   siteProduct,
   formatInrPaise as formatInrPaiseEn,
+  sellableCartLines,
 } from "./shop-catalog.js";
 // Every rule of the cart and of the Books id is a pure function there
 // (catalog.test.mjs); this file only paints and stores.
@@ -74,9 +75,9 @@ function storageRefused(err) {
 
 /** The cart as lines the page can trust (whatever the store holds). */
 function loadCart() {
-  if (memoryCart) return cleanCartLines(memoryCart);
+  if (memoryCart) return sellableCartLines(cleanCartLines(memoryCart));
   try {
-    return parseStoredCart(localStorage.getItem(CART_KEY));
+    return sellableCartLines(parseStoredCart(localStorage.getItem(CART_KEY)));
   } catch (err) {
     storageRefused(err);
     return [];
@@ -313,16 +314,6 @@ function addToCart(line) {
       booksInput.reportValidity();
       booksInput.setCustomValidity("");
     }
-    if (merged.reason === "support_included") {
-      showMsg(
-        $("shop-status"),
-        T(
-          "shop_support_tied",
-          "Support-only is no longer sold on self-serve — choose live cloud or a Custom quote."
-        ),
-        "error"
-      );
-    }
     return;
   }
   saveCart(merged.lines);
@@ -437,6 +428,8 @@ function boot() {
     } catch {
       /* field + memory already empty */
     }
+    // "… is in your cart." would name a line (and shop) that just left.
+    showMsg($("shop-status"), "", "");
     paintCatalog();
     paintCart();
   });

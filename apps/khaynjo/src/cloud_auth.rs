@@ -1,8 +1,9 @@
 //! Firebase Auth for the Khaynjo app via Identity Toolkit REST.
 //!
 //! Same project as the site's /account page (`sites/khaynjo/client/firebase-init.js`).
-//! Email register / sign-in / forgot / refresh. Federated providers open the
-//! website (no in-app OAuth popup in Makepad). Where it all goes — production,
+//! Email register / sign-in / forgot / refresh. Phone and Google / Microsoft /
+//! GitHub are `crate::cloud_auth_inapp` (in the app, never via the website).
+//! Where it all goes — production,
 //! or the local Auth Emulator in a development build — is `crate::endpoints`.
 
 use crate::endpoints;
@@ -459,11 +460,10 @@ pub fn open_url(url: &str) -> Result<(), String> {
     }
     #[cfg(target_os = "android")]
     {
+        // Makepad has no browser bridge on Android yet (`Cx::open_url` is a
+        // stub there): say so plainly rather than point at the website.
         let _ = url;
-        return Err(format!(
-            "Open {} in a browser for Google and other methods.",
-            endpoints::account_url()
-        ));
+        return Err("Opening a browser is not available on this device yet.".into());
     }
     #[allow(unreachable_code)]
     Err("Cannot open a browser on this device.".into())

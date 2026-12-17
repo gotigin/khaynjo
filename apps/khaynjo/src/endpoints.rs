@@ -68,6 +68,16 @@ mod side {
     pub const CLOUD_API_BASE: &str = "https://api.khaynjo.com";
     pub const ACCOUNT_URL: &str = "https://khaynjo.com/account";
     pub const SHOP_URL: &str = "https://khaynjo.com/shop";
+    /// Sign-in providers' OAuth endpoints (authorize, token) for the app's
+    /// own browser + loopback sign-in (`cloud_auth_inapp`).
+    pub const IDP_GOOGLE: Option<(&str, &str)> =
+        Some(("https://accounts.google.com/o/oauth2/v2/auth", "https://oauth2.googleapis.com/token"));
+    pub const IDP_MICROSOFT: Option<(&str, &str)> = Some((
+        "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+    ));
+    pub const IDP_GITHUB: Option<(&str, &str)> =
+        Some(("https://github.com/login/oauth/authorize", "https://github.com/login/oauth/access_token"));
     // BEGIN khaynjo-only
     pub const CATALOGUE_BASE: &str = "https://khaynjo.com/v1/catalogue";
     pub const GRAPH_HOST: &str = "https://graph.facebook.com";
@@ -111,6 +121,12 @@ mod side {
         env!("KUMKAJ_DEV_SITE_PORT"),
         "/shop"
     );
+    /// No identity provider on the local stack (the Auth Emulator has no
+    /// redirect sign-in for native apps): federated sign-in is off in
+    /// development builds; phone sign-in uses the emulator.
+    pub const IDP_GOOGLE: Option<(&str, &str)> = None;
+    pub const IDP_MICROSOFT: Option<(&str, &str)> = None;
+    pub const IDP_GITHUB: Option<(&str, &str)> = None;
     // BEGIN khaynjo-only
     pub const CATALOGUE_BASE: &str = concat!(
         "http://",
@@ -128,6 +144,17 @@ mod side {
 /// Firebase Auth REST (Identity Toolkit): production, or the Auth Emulator.
 pub fn identity_base() -> &'static str {
     side::IDENTITY_BASE
+}
+
+/// A sign-in provider's OAuth (authorize, token) endpoints on this build's
+/// side; None where this build has none (development).
+pub fn idp_endpoints(provider_id: &str) -> Option<(&'static str, &'static str)> {
+    match provider_id {
+        "google.com" => side::IDP_GOOGLE,
+        "microsoft.com" => side::IDP_MICROSOFT,
+        "github.com" => side::IDP_GITHUB,
+        _ => None,
+    }
 }
 
 /// Firebase token refresh (Secure Token): production, or the Auth Emulator.

@@ -66,6 +66,8 @@ import {
   cartKey,
   checkoutMarksKey,
   pendingConfirmsKey,
+  sellableCartLines,
+  sellableCheckoutRequest,
 } from "./shop-catalog.js";
 // Local page → this machine's khaynjo-cloud API; the real domain → production.
 import { CLOUD_API_BASE } from "./site-env.js";
@@ -220,7 +222,9 @@ const NEXT_KEY = "khaynjo.auth.next";
  * opens it), or null. */
 function pendingCheckout() {
   try {
-    return checkoutRequestFromSearch(window.location.search);
+    // Only an offer this site sells: an old `?checkout=support_only` link
+    // never starts a checkout for a product that is not for sale.
+    return sellableCheckoutRequest(checkoutRequestFromSearch(window.location.search));
   } catch {
     return null;
   }
@@ -532,7 +536,7 @@ function clearCheckoutAddress() {
  * store refused the read. */
 function readCart() {
   try {
-    return parseStoredCart(localStorage.getItem(cartKey()));
+    return sellableCartLines(parseStoredCart(localStorage.getItem(cartKey())));
   } catch {
     return null;
   }

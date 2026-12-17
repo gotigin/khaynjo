@@ -2300,6 +2300,7 @@ impl App {
             self.ui.button(cx, forgot).set_visible(cx, !busy);
             self.ui.button(cx, shop).set_visible(cx, !busy);
         }
+        self.paint_inapp_sign_in(cx, busy);
         if busy
             && let Ok(st) = app_state().try_lock() {
                 let cancel = st.t("cloud_cancel");
@@ -2311,6 +2312,59 @@ impl App {
                     .button(cx, ids!(settings_cloud_cancel))
                     .set_text(cx, &cancel);
             }
+    }
+
+    /// Phone and provider sign-in rows on Lock and Settings: shown only where
+    /// this build can use them (`cloud_auth_inapp`), hidden while a request
+    /// is on its way; the code row only once a code was sent.
+    fn paint_inapp_sign_in(&mut self, cx: &mut Cx, busy: bool) {
+        use cloud_auth_inapp::Provider;
+        let phone = cloud_auth_inapp::phone_available() && !busy;
+        let code_sent = phone && cloud_phone_session().lock().unwrap().is_some();
+        let words = app_state().try_lock().ok().map(|st| {
+            (
+                st.t("cloud_phone_ph"),
+                st.t("cloud_send_code"),
+                st.t("cloud_code_ph"),
+                st.t("cloud_verify_code"),
+                st.t("cloud_continue_with"),
+            )
+        });
+        let rows = [
+            (
+                ids!(lock_cloud_phone),
+                ids!(lock_cloud_phone_send),
+                ids!(lock_cloud_phone_code),
+                ids!(lock_cloud_phone_verify),
+                [ids!(lock_cloud_google), ids!(lock_cloud_microsoft), ids!(lock_cloud_github)],
+            ),
+            (
+                ids!(settings_cloud_phone),
+                ids!(settings_cloud_phone_send),
+                ids!(settings_cloud_phone_code),
+                ids!(settings_cloud_phone_verify),
+                [ids!(settings_cloud_google), ids!(settings_cloud_microsoft), ids!(settings_cloud_github)],
+            ),
+        ];
+        for ((field, send, code, verify, providers), (phone_row, code_row)) in rows.into_iter().zip([
+            (ids!(lock_cloud_phone_row), ids!(lock_cloud_code_row)),
+            (ids!(settings_cloud_phone_row), ids!(settings_cloud_code_row)),
+        ]) {
+            if let Some((phone_ph, send_t, code_ph, verify_t, with)) = &words {
+                self.ui.text_input(cx, field).set_empty_text(cx, phone_ph.clone());
+                self.ui.button(cx, send).set_text(cx, send_t);
+                self.ui.text_input(cx, code).set_empty_text(cx, code_ph.clone());
+                self.ui.button(cx, verify).set_text(cx, verify_t);
+                for (id, p) in providers.iter().zip(Provider::ALL) {
+                    self.ui.button(cx, *id).set_text(cx, &with.replace("{provider}", p.name()));
+                }
+            }
+            self.ui.widget(cx, phone_row).set_visible(cx, phone);
+            self.ui.widget(cx, code_row).set_visible(cx, code_sent);
+            for (id, p) in providers.iter().zip(Provider::ALL) {
+                self.ui.button(cx, *id).set_visible(cx, !busy && p.available());
+            }
+        }
     }
 
     /// True when Settings → Khaynjo account is the open panel (sign-in fields there).
@@ -2337,6 +2391,7 @@ impl App {
         if !did {
             return;
         }
+        cloud_idp_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
         self.empty_stale_lock_cloud_fields(cx);
         self.paint_cloud_auth_busy_chrome(cx);
         self.clear_stale_work_status(cx);
@@ -2418,6 +2473,100 @@ impl App {
         });
     }
 
+    /// The Lock or the Settings copy of a sign-in field, whichever is open.
+    fn cloud_field(&mut self, cx: &mut Cx, lock: &[LiveId], settings: &[LiveId]) -> String {
+        if self.cloud_auth_from_settings() {
+            self.ui.text_input(cx, settings).text()
+        } else {
+            self.ui.text_input(cx, lock).text()
+        }
+    }
+
+    /// Phone sign-in, step 1: text a code (in the app; `cloud_auth_inapp`).
+    fn start_cloud_phone_send(&mut self, cx: &mut Cx) {
+        if cloud_auth_busy() || !cloud_auth_inapp::phone_available() {
+            return;
+        }
+        let typed = self.cloud_field(cx, ids!(lock_cloud_phone), ids!(settings_cloud_phone));
+        let phone = match cloud_auth_inapp::normalize_phone(&typed) {
+            Ok(p) => p,
+            Err(e) => {
+                self.set_status(cx, e);
+                return;
+            }
+        };
+        *cloud_phone_session().lock().unwrap() = None;
+        let request = begin_cloud_auth_request();
+        let progress = app_t("cloud_sending_code");
+        *cloud_auth_progress().lock().unwrap() = progress.clone();
+        self.show_work_status(cx, progress);
+        self.paint_cloud_auth_busy_chrome(cx);
+        std::thread::spawn(move || {
+            let result = cloud_auth_inapp::send_phone_code(&phone);
+            deliver_cloud_auth_answer(request, CloudOnce::PhoneCode(phone, result));
+        });
+    }
+
+    /// Phone sign-in, step 2: the code signs in, then the same `/v1/me` →
+    /// Owner PIN link → sync path as email (`finish_cloud_continue`).
+    fn start_cloud_phone_verify(&mut self, cx: &mut Cx) {
+        if cloud_auth_busy() {
+            return;
+        }
+        let code = self.cloud_field(cx, ids!(lock_cloud_phone_code), ids!(settings_cloud_phone_code));
+        let Some(session_info) = cloud_phone_session().lock().unwrap().clone() else {
+            self.set_status(cx, cloud_auth_inapp::friendly_sign_in_message("SESSION_EXPIRED"));
+            return;
+        };
+        self.start_cloud_sign_in_with(cx, app_t("cloud_signing_in"), move |_| {
+            let (session, created) = cloud_auth_inapp::sign_in_with_phone_code(&session_info, &code)?;
+            *cloud_phone_session().lock().unwrap() = None;
+            cloud_api::ensure_with_session(session, created)
+        });
+    }
+
+    /// Google / Microsoft / GitHub: the provider's own page in the system
+    /// browser, its answer back to the app on a loopback address — never
+    /// the website.
+    fn start_cloud_provider(&mut self, cx: &mut Cx, provider: cloud_auth_inapp::Provider) {
+        if cloud_auth_busy() || !provider.available() {
+            return;
+        }
+        let progress = app_t("cloud_finish_in_browser").replace("{provider}", provider.name());
+        cloud_idp_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
+        self.start_cloud_sign_in_with(cx, progress, move |_| {
+            let (session, created) = cloud_auth_inapp::sign_in_with_provider(
+                provider,
+                cloud_auth::open_url,
+                cloud_idp_cancel(),
+            )?;
+            cloud_api::ensure_with_session(session, created)
+        });
+    }
+
+    /// Start a sign-in whose answer `finish_cloud_continue` decides, like
+    /// the email Continue: one ticket, one wait, Cancel stops it.
+    fn start_cloud_sign_in_with(
+        &mut self,
+        cx: &mut Cx,
+        progress: String,
+        work: impl FnOnce(()) -> Result<cloud_api::CloudBootstrap, String> + Send + 'static,
+    ) {
+        let request = begin_cloud_auth_request();
+        let ticket = app_state().lock().unwrap().start_cloud_sign_in(request);
+        let Some(ticket) = ticket else {
+            cloud_auth_waiting().store(0, std::sync::atomic::Ordering::SeqCst);
+            return;
+        };
+        *cloud_auth_progress().lock().unwrap() = progress.clone();
+        self.show_work_status(cx, progress);
+        self.paint_cloud_auth_busy_chrome(cx);
+        std::thread::spawn(move || {
+            let result = work(());
+            deliver_cloud_auth_answer(request, CloudOnce::Continue(ticket, Box::new(result)));
+        });
+    }
+
     fn start_cloud_forgot(&mut self, cx: &mut Cx) {
         if cloud_auth_busy() {
             return;
@@ -2453,6 +2602,18 @@ impl App {
         match once {
             Some(CloudOnce::Continue(ticket, reply)) => {
                 self.finish_cloud_continue(cx, ticket, *reply)
+            }
+            Some(CloudOnce::PhoneCode(phone, reply)) => {
+                self.paint_cloud_auth_busy_chrome(cx);
+                self.clear_stale_work_status(cx);
+                match reply {
+                    Ok(session_info) => {
+                        *cloud_phone_session().lock().unwrap() = Some(session_info);
+                        self.paint_cloud_auth_busy_chrome(cx);
+                        self.set_status(cx, app_t("cloud_code_sent").replace("{phone}", &phone));
+                    }
+                    Err(e) => self.set_status(cx, e),
+                }
             }
             Some(CloudOnce::Forgot(reply)) => {
                 self.paint_cloud_auth_busy_chrome(cx);
