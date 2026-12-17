@@ -1573,9 +1573,15 @@ impl MatchEvent for App {
             // The link names the open shop: a plan is bought for one shop
             // (on a Client, none: its books are a cache, not a shop).
             let link = lock_cloud_shop_link(&app_state().lock().unwrap());
-            match cloud_auth::open_url(&link) {
-                Ok(()) => self.set_status(cx, "Opening cloud shop…"),
-                Err(e) => self.set_status(cx, e),
+            if !cloud_auth::can_open_browser() {
+                // Android: no browser bridge yet — hand the owner the link.
+                cx.copy_to_clipboard(&link);
+                self.set_status(cx, cloud_auth::shop_link_copied_status(&link));
+            } else {
+                match cloud_auth::open_url(&link) {
+                    Ok(()) => self.set_status(cx, "Opening cloud shop…"),
+                    Err(e) => self.set_status(cx, e),
+                }
             }
         }
         if self.choice_chip_clicked(cx, actions, ids!(role_owner), ids!(role_owner_on)) {

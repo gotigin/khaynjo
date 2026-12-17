@@ -433,6 +433,20 @@ pub fn shop_url_for_books(books_id: &str) -> String {
     }
 }
 
+/// True where [`open_url`] can open the system browser. Makepad has no
+/// browser bridge on Android yet (`Cx::open_url` is a stub there): the Cloud
+/// shop button copies its link instead, and no provider sign-in (it needs
+/// the browser) is offered.
+pub const fn can_open_browser() -> bool {
+    !cfg!(target_os = "android")
+}
+
+/// What the Cloud shop button says when it copied `link` because this
+/// device cannot open a browser.
+pub fn shop_link_copied_status(link: &str) -> String {
+    format!("Link copied — paste it into your browser: {link}")
+}
+
 pub fn open_url(url: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {

@@ -97,4 +97,26 @@ mod cloud_client_tests {
         assert_eq!(lock_cloud_shop_link(&shop.st), cloud_auth::shop_url_for_books(&books_id));
         assert!(lock_cloud_shop_link(&shop.st).contains("?books="));
     }
+
+    /// Android has no browser bridge yet: the Cloud shop button must hand the
+    /// owner the shop's link (copied, and on screen) instead of a dead end,
+    /// and no provider sign-in may be offered there (it needs the browser).
+    #[test]
+    fn a_device_without_a_browser_gets_the_shop_link_copied() {
+        let link = cloud_auth::shop_url_for_books("3f2c9a10-1111-4222-8333-abcdefabcdef");
+        let status = cloud_auth::shop_link_copied_status(&link);
+        assert!(status.ends_with(&link), "the whole link is on screen: {status}");
+        let handler = include_str!("../app/match_event.rs");
+        let at = handler.find("ids!(lock_cloud_shop)").expect("Cloud shop handler");
+        let branch = &handler[at..at + 900];
+        assert!(branch.contains("!cloud_auth::can_open_browser()"), "{branch}");
+        assert!(branch.contains("cx.copy_to_clipboard(&link)"), "{branch}");
+        assert!(branch.contains("shop_link_copied_status(&link)"), "{branch}");
+        let providers = include_str!("../cloud_auth_inapp.rs");
+        assert!(
+            providers.contains("crate::cloud_auth::can_open_browser()\n            && self.client().is_some()"),
+            "Provider::available must require a browser"
+        );
+        assert_eq!(cloud_auth::can_open_browser(), !cfg!(target_os = "android"));
+    }
 }
