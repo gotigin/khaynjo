@@ -61,7 +61,12 @@ import {
   serializePendingConfirms,
   withoutPendingConfirm,
 } from "../../_shared/shop/catalog.js";
-import { cartKey, checkoutMarksKey, pendingConfirmsKey } from "./shop-catalog.js";
+import {
+  booksFieldKey,
+  cartKey,
+  checkoutMarksKey,
+  pendingConfirmsKey,
+} from "./shop-catalog.js";
 // Local page → this machine's khaynjo-cloud API; the real domain → production.
 import { CLOUD_API_BASE } from "./site-env.js";
 
@@ -1584,6 +1589,18 @@ async function doSignOut() {
     if (els.formLinkSms) els.formLinkSms.hidden = true;
     if (els.password) els.password.value = "";
     if (els.smsCode) els.smsCode.value = "";
+    // firebase-init also clears on auth null; do it here so Account Sign out
+    // never leaves a Books id / cart for the next visit to /shop.
+    try {
+      sessionStorage.removeItem(booksFieldKey());
+    } catch {
+      /* ignore */
+    }
+    try {
+      localStorage.removeItem(cartKey());
+    } catch {
+      /* ignore */
+    }
   } catch (err) {
     showError(friendlyError(err));
   } finally {

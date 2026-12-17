@@ -60,19 +60,20 @@ import {
   withoutPendingConfirm,
 } from "./catalog.js";
 
-assert.equal(CLOUD_CATALOG.length, 4);
+assert.equal(CLOUD_CATALOG.length, 3);
 assert.deepEqual(
   CLOUD_CATALOG.map((p) => p.id),
-  ["free", "live_cloud", "support_only", "custom"]
+  ["free", "live_cloud", "custom"]
 );
 assert.ok(CLOUD_CATALOG.find((p) => p.id === "live_cloud").sellable);
 assert.ok(
   CLOUD_CATALOG.find((p) => p.id === "live_cloud").multiShop,
   "live_cloud allows several shops per account"
 );
-assert.ok(
-  !CLOUD_CATALOG.find((p) => p.id === "support_only").sellable,
-  "support_only is not sold on self-serve"
+assert.equal(
+  CLOUD_CATALOG.find((p) => p.id === "support_only"),
+  undefined,
+  "support_only must not appear on the shop (removed from self-serve)"
 );
 assert.ok(CLOUD_CATALOG.find((p) => p.id === "custom").quoteOnly);
 assert.ok(!CLOUD_CATALOG.find((p) => p.id === "free").sellable);

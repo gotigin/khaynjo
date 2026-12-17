@@ -412,11 +412,6 @@ pub fn save_renewed_session(
     Ok(true)
 }
 
-/// Open the product `/account` page for Google / Microsoft / GitHub / phone.
-pub fn open_account_in_browser() -> Result<(), String> {
-    open_url(endpoints::account_url())
-}
-
 /// Cloud plan shop (cart + checkout via /account).
 pub fn open_shop_in_browser() -> Result<(), String> {
     open_url(endpoints::shop_url())

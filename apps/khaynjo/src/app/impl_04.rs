@@ -334,9 +334,6 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .button(cx, ids!(lock_cloud_forgot))
             .set_text(cx, &s("cloud_forgot"));
         self.ui
-            .button(cx, ids!(lock_cloud_web))
-            .set_text(cx, &s("cloud_web_methods"));
-        self.ui
             .button(cx, ids!(lock_cloud_shop))
             .set_text(cx, "Cloud plans / shop");
         self.ui
@@ -855,6 +852,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(nav_x28), ids!(nav_x28_on)),
             (ids!(nav_x29), ids!(nav_x29_on)),
             (ids!(nav_x30), ids!(nav_x30_on)),
+            (ids!(nav_x31), ids!(nav_x31_on)),
         ]
     }
 
@@ -891,6 +889,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(rail_x28), ids!(rail_x28_on)),
             (ids!(rail_x29), ids!(rail_x29_on)),
             (ids!(rail_x30), ids!(rail_x30_on)),
+            (ids!(rail_x31), ids!(rail_x31_on)),
         ]
     }
 
@@ -927,6 +926,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(nav_x28_icon),
             ids!(nav_x29_icon),
             ids!(nav_x30_icon),
+            ids!(nav_x31_icon),
         ]
     }
 
@@ -963,6 +963,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(rail_x28_icon),
             ids!(rail_x29_icon),
             ids!(rail_x30_icon),
+            ids!(rail_x31_icon),
         ]
     }
 
@@ -1040,6 +1041,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(rail_x28_slot),
                 ids!(rail_x29_slot),
                 ids!(rail_x30_slot),
+                ids!(rail_x31_slot),
             ]
         } else {
             [
@@ -1074,6 +1076,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(nav_x28_slot),
                 ids!(nav_x29_slot),
                 ids!(nav_x30_slot),
+                ids!(nav_x31_slot),
             ]
         }
     }
@@ -1665,6 +1668,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(settings_panel_alerts), "alerts"),
             (ids!(settings_panel_whatsapp), "whatsapp"),
             (ids!(settings_panel_sms), "sms"),
+            (ids!(settings_panel_cloud), "cloud"),
             (ids!(settings_panel_backup), "backup"),
             (ids!(settings_panel_diag), "diag"),
             (ids!(settings_panel_privacy), "privacy"),
@@ -1761,6 +1765,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         if panel == Some("sms") {
             self.paint_sms_panel(cx);
         }
+        if panel == Some("cloud") {
+            self.paint_settings_cloud_panel(cx);
+        }
         if panel == Some("diag") {
             self.sync_diag_panel(cx);
         }
@@ -1769,6 +1776,66 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         // Hub ↔ section: always refresh ‹ (do not rely on a later full sync_chrome).
         self.paint_header_back_chrome(cx);
+    }
+
+    /// Settings → Khaynjo account: sign in / link while the till is unlocked.
+    fn paint_settings_cloud_panel(&mut self, cx: &mut Cx) {
+        let (title, help, linked, name_ph, email_ph, pass_ph, cont, forgot, shop, cancel, progress) = {
+            let st = app_state().lock().unwrap();
+            let linked = st
+                .store
+                .as_ref()
+                .map(|s| s.cloud_link_line())
+                .unwrap_or_default();
+            (
+                st.t("settings_sec_cloud"),
+                st.t("settings_cloud_help"),
+                linked,
+                st.t("cloud_name_ph"),
+                st.t("cloud_email_ph"),
+                st.t("cloud_password_ph"),
+                st.t("cloud_continue"),
+                st.t("cloud_forgot"),
+                "Cloud plans / shop".to_string(),
+                st.t("cloud_cancel"),
+                st.t("cloud_signing_in"),
+            )
+        };
+        self.ui
+            .widget(cx, ids!(h_cloud))
+            .set_text(cx, &plain_display_text(&title));
+        self.ui
+            .widget(cx, ids!(h_cloud_help))
+            .as_info_help()
+            .set_tip(&plain_display_text(&help));
+        let linked_w = self.ui.widget(cx, ids!(settings_cloud_linked));
+        linked_w.set_text(cx, &plain_display_text(&linked));
+        linked_w.set_visible(cx, !linked.is_empty());
+        self.ui
+            .text_input(cx, ids!(settings_cloud_name))
+            .set_empty_text(cx, name_ph);
+        self.ui
+            .text_input(cx, ids!(settings_cloud_email))
+            .set_empty_text(cx, email_ph);
+        self.ui
+            .text_input(cx, ids!(settings_cloud_password))
+            .set_empty_text(cx, pass_ph);
+        self.ui
+            .button(cx, ids!(settings_cloud_ok))
+            .set_text(cx, &cont);
+        self.ui
+            .button(cx, ids!(settings_cloud_forgot))
+            .set_text(cx, &forgot);
+        self.ui
+            .button(cx, ids!(settings_cloud_shop))
+            .set_text(cx, &shop);
+        self.ui
+            .button(cx, ids!(settings_cloud_cancel))
+            .set_text(cx, &cancel);
+        self.ui
+            .widget(cx, ids!(settings_cloud_progress))
+            .set_text(cx, &plain_display_text(&progress));
+        self.paint_cloud_auth_busy_chrome(cx);
     }
 
     /// Settings → WhatsApp Cloud API (Server credentials).
@@ -2002,6 +2069,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         if panel == Some("sms") {
             self.paint_sms_panel(cx);
+        }
+        if panel == Some("cloud") {
+            self.paint_settings_cloud_panel(cx);
         }
         if panel == Some("units") {
             let units_rows = {

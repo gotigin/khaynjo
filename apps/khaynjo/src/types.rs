@@ -1153,6 +1153,8 @@ enum NavTab {
     SetAlerts,
     SetWhatsapp,
     SetSms,
+    /// Khaynjo cloud account (sign in / link) — not only on Lock.
+    SetCloud,
     SetBackup,
     SetDiag,
     SetPrivacy,
@@ -1231,7 +1233,7 @@ fn counter_drafts_drawn_cols() -> &'static Mutex<usize> {
     COLS.get_or_init(|| Mutex::new(3))
 }
 
-const NAV_TABS: [NavTab; 31] = [
+const NAV_TABS: [NavTab; 32] = [
     NavTab::SetLanguage,
     NavTab::SetCountry,
     NavTab::SetTills,
@@ -1245,6 +1247,7 @@ const NAV_TABS: [NavTab; 31] = [
     NavTab::SetAlerts,
     NavTab::SetWhatsapp,
     NavTab::SetSms,
+    NavTab::SetCloud,
     NavTab::SetBackup,
     NavTab::SetDiag,
     NavTab::SetPrivacy,
@@ -1280,6 +1283,7 @@ fn nav_tab_settings_panel(tab: NavTab) -> Option<&'static str> {
         NavTab::SetAlerts => "alerts",
         NavTab::SetWhatsapp => "whatsapp",
         NavTab::SetSms => "sms",
+        NavTab::SetCloud => "cloud",
         NavTab::SetBackup => "backup",
         NavTab::SetDiag => "diag",
         NavTab::SetPrivacy => "privacy",
@@ -1334,6 +1338,7 @@ fn nav_tab_label_key(tab: NavTab, my_pin_only: bool) -> &'static str {
         NavTab::SetAlerts => "settings_sec_alerts",
         NavTab::SetWhatsapp => "settings_sec_whatsapp",
         NavTab::SetSms => "settings_sec_sms",
+        NavTab::SetCloud => "settings_sec_cloud",
         NavTab::SetBackup => "settings_sec_backup",
         NavTab::SetDiag => "settings_sec_diag",
         NavTab::SetPrivacy => "settings_sec_privacy",
@@ -1370,6 +1375,7 @@ fn nav_tab_key(tab: NavTab) -> &'static str {
         NavTab::SetAlerts => "set_alerts",
         NavTab::SetWhatsapp => "set_whatsapp",
         NavTab::SetSms => "set_sms",
+        NavTab::SetCloud => "set_cloud",
         NavTab::SetBackup => "set_backup",
         NavTab::SetDiag => "set_diag",
         NavTab::SetPrivacy => "set_privacy",
@@ -1408,6 +1414,7 @@ fn nav_tab_icon_bytes(tab: NavTab) -> &'static [u8] {
         NavTab::SetAlerts => include_bytes!("../resources/settings/alerts.webp").as_slice(),
         NavTab::SetWhatsapp => include_bytes!("../resources/settings/whatsapp.webp").as_slice(),
         NavTab::SetSms => include_bytes!("../resources/settings/sms.webp").as_slice(),
+        NavTab::SetCloud => include_bytes!("../resources/settings/cloud.webp").as_slice(),
         NavTab::SetBackup => include_bytes!("../resources/settings/backup.webp").as_slice(),
         NavTab::SetDiag => include_bytes!("../resources/settings/diag.webp").as_slice(),
         NavTab::SetPrivacy => include_bytes!("../resources/settings/privacy.webp").as_slice(),

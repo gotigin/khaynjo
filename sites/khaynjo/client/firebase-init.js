@@ -97,10 +97,29 @@ function syncAuthHash(label) {
   } catch (_) {}
 }
 
+/** Drop the shop Books id (and cart) when the session ends — never leave a
+ * shop's id on the page after Sign out / refresh while signed out. */
+function clearShopBindingOnSignOut() {
+  const product =
+    (typeof window !== "undefined" && window.__KUMKAJ_PRODUCT__) || "khaynjo";
+  try {
+    sessionStorage.removeItem(`kumkaj.cloud.shop.books.${product}`);
+  } catch (_) {}
+  try {
+    localStorage.removeItem(`kumkaj.cloud.cart.${product}.v4`);
+  } catch (_) {}
+}
+
+/** True only after we have seen a signed-in user this page load — so a
+ * first-paint signed-out Auth callback does not wipe `/shop?books=` from the app. */
+let shopBindingHadUser = false;
+
 function publishAuthChip(user) {
   const label = user ? chipLabel(user) : "";
+  let signedOutJustNow = false;
   try {
     if (user) {
+      shopBindingHadUser = true;
       localStorage.setItem(
         "khaynjo.auth.chip",
         JSON.stringify({
@@ -110,12 +129,17 @@ function publishAuthChip(user) {
       );
     } else {
       localStorage.removeItem("khaynjo.auth.chip");
+      signedOutJustNow = shopBindingHadUser;
+      if (signedOutJustNow) clearShopBindingOnSignOut();
+      shopBindingHadUser = false;
     }
   } catch (_) {}
   syncAuthHash(label);
   try {
     window.dispatchEvent(
-      new CustomEvent("khaynjo:auth", { detail: { signedIn: !!user } })
+      new CustomEvent("khaynjo:auth", {
+        detail: { signedIn: !!user, signedOut: signedOutJustNow },
+      })
     );
   } catch (_) {}
 }

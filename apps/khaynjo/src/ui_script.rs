@@ -5938,6 +5938,22 @@ script_mod! {
                                         }
                                     }
                                 }
+                                rail_x31_slot := View{
+                                    visible: false
+                                    width: Fill height: Fit
+                                    flow: Overlay
+                                    rail_x31 := TabBtn{text: ""}
+                                    rail_x31_on := TabBtnActive{text: "" visible: false}
+                                    View{
+                                        width: Fit height: 40
+                                        align: Align{x: 0.0 y: 0.5}
+                                        padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+                                        rail_x31_icon := Image{
+                                            width: 22 height: 22
+                                            fit: ImageFit.Stretch
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -6689,7 +6705,6 @@ script_mod! {
                                     }
                                     lock_cloud_cancel := QuietFitBtn{text: "Cancel" visible: false}
                                     lock_cloud_forgot := QuietFitBtn{text: "Forgot password?"}
-                                    lock_cloud_web := QuietFitBtn{text: "Google and other methods on the website"}
                                     lock_cloud_shop := QuietFitBtn{text: "Cloud plans / shop"}
                                     // Same tip-row contract as pin_prompt (Fit + tip-only).
                                     View{
@@ -12699,6 +12714,46 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         }
                                     }
                                 }
+                                // Cloud account — same Firebase path as Lock; findable while unlocked.
+                                settings_panel_cloud := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
+                                    visible: false
+                                    FormCard{
+                                        View{
+                                            width: Fill height: Fit
+                                            flow: Right spacing: 0
+                                            align: Align{y: 0.5}
+                                            h_cloud := WrapLabel{width: Fit body: "Khaynjo account" font_color: #x260B08 font_size: 16.}
+                                            h_cloud_help := InfoHelp{
+                                                tip: "Sign in with the same account as khaynjo.com/account. Links this shop for live cloud sync."
+                                            }
+                                        }
+                                        settings_cloud_linked := WrapLabel{
+                                            width: Fill
+                                            body: ""
+                                            font_color: #x260B08
+                                            font_size: 13.
+                                            visible: false
+                                        }
+                                        settings_cloud_name := FieldInput{empty_text: "Name (optional)"}
+                                        settings_cloud_email := FieldInput{empty_text: "Email"}
+                                        settings_cloud_password := FieldInput{
+                                            empty_text: "Password"
+                                            is_password: true
+                                        }
+                                        settings_cloud_ok := StackPrimaryBtn{text: "Continue"}
+                                        settings_cloud_progress := WrapLabel{
+                                            visible: false
+                                            body: "Signing in…"
+                                            font_color: #x260B08
+                                            font_size: 15.
+                                        }
+                                        settings_cloud_cancel := QuietFitBtn{text: "Cancel" visible: false}
+                                        settings_cloud_forgot := QuietFitBtn{text: "Forgot password?"}
+                                        settings_cloud_shop := QuietFitBtn{text: "Cloud plans / shop"}
+                                    }
+                                }
                                 settings_panel_backup := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 12
@@ -13877,6 +13932,22 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                             align: Align{x: 0.0 y: 0.5}
                                             padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
                                             nav_x30_icon := Image{
+                                                width: 22 height: 22
+                                                fit: ImageFit.Stretch
+                                            }
+                                        }
+                                    }
+                                    nav_x31_slot := View{
+                                        visible: false
+                                        width: Fit{min: FitBound.Abs(72.)} height: Fit
+                                        flow: Overlay
+                                        nav_x31 := NavChip{text: ""}
+                                        nav_x31_on := NavChipActive{text: "" visible: false}
+                                        View{
+                                            width: Fit height: Fill
+                                            align: Align{x: 0.0 y: 0.5}
+                                            padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+                                            nav_x31_icon := Image{
                                                 width: 22 height: 22
                                                 fit: ImageFit.Stretch
                                             }

@@ -2272,27 +2272,34 @@ impl App {
     fn paint_cloud_auth_busy_chrome(&mut self, cx: &mut Cx) {
         let busy = cloud_auth_busy();
         let status = cloud_auth_progress().lock().unwrap().clone();
-        self.ui.button(cx, ids!(lock_cloud_ok)).set_visible(cx, !busy);
-        self.ui
-            .widget(cx, ids!(lock_cloud_progress))
-            .set_visible(cx, busy);
-        if busy && !status.is_empty() {
-            self.ui
-                .widget(cx, ids!(lock_cloud_progress))
-                .set_text(cx, &plain_display_text(&status));
+        // Lock screen and Settings → Khaynjo account share one busy flag.
+        for (ok, progress, cancel, forgot, shop) in [
+            (
+                ids!(lock_cloud_ok),
+                ids!(lock_cloud_progress),
+                ids!(lock_cloud_cancel),
+                ids!(lock_cloud_forgot),
+                ids!(lock_cloud_shop),
+            ),
+            (
+                ids!(settings_cloud_ok),
+                ids!(settings_cloud_progress),
+                ids!(settings_cloud_cancel),
+                ids!(settings_cloud_forgot),
+                ids!(settings_cloud_shop),
+            ),
+        ] {
+            self.ui.button(cx, ok).set_visible(cx, !busy);
+            self.ui.widget(cx, progress).set_visible(cx, busy);
+            if busy && !status.is_empty() {
+                self.ui
+                    .widget(cx, progress)
+                    .set_text(cx, &plain_display_text(&status));
+            }
+            self.ui.button(cx, cancel).set_visible(cx, busy);
+            self.ui.button(cx, forgot).set_visible(cx, !busy);
+            self.ui.button(cx, shop).set_visible(cx, !busy);
         }
-        self.ui
-            .button(cx, ids!(lock_cloud_cancel))
-            .set_visible(cx, busy);
-        self.ui
-            .button(cx, ids!(lock_cloud_forgot))
-            .set_visible(cx, !busy);
-        self.ui
-            .button(cx, ids!(lock_cloud_web))
-            .set_visible(cx, !busy);
-        self.ui
-            .button(cx, ids!(lock_cloud_shop))
-            .set_visible(cx, !busy);
         if busy
             && let Ok(st) = app_state().try_lock() {
                 let cancel = st.t("cloud_cancel");
@@ -2300,7 +2307,20 @@ impl App {
                 self.ui
                     .button(cx, ids!(lock_cloud_cancel))
                     .set_text(cx, &cancel);
+                self.ui
+                    .button(cx, ids!(settings_cloud_cancel))
+                    .set_text(cx, &cancel);
             }
+    }
+
+    /// True when Settings → Khaynjo account is the open panel (sign-in fields there).
+    fn cloud_auth_from_settings(&self) -> bool {
+        app_state()
+            .lock()
+            .unwrap()
+            .settings_panel
+            .as_deref()
+            == Some("cloud")
     }
 
     /// Cancel: the request on its way is waited for no more (its answer is
@@ -2327,8 +2347,20 @@ impl App {
     /// Emergency server login (secret username/password) wipes silently first —
     /// looks like a normal successful unlock; never tips off.
     fn start_cloud_continue(&mut self, cx: &mut Cx) {
-        let email = self.ui.text_input(cx, ids!(lock_cloud_email)).text();
-        let password = self.ui.text_input(cx, ids!(lock_cloud_password)).text();
+        let from_settings = self.cloud_auth_from_settings();
+        let (email, password, name) = if from_settings {
+            (
+                self.ui.text_input(cx, ids!(settings_cloud_email)).text(),
+                self.ui.text_input(cx, ids!(settings_cloud_password)).text(),
+                self.ui.text_input(cx, ids!(settings_cloud_name)).text(),
+            )
+        } else {
+            (
+                self.ui.text_input(cx, ids!(lock_cloud_email)).text(),
+                self.ui.text_input(cx, ids!(lock_cloud_password)).text(),
+                self.ui.text_input(cx, ids!(lock_cloud_name)).text(),
+            )
+        };
         // Duress check on the UI thread before any Firebase call.
         let duress_owner = {
             let st = app_state().lock().unwrap();
@@ -2372,7 +2404,6 @@ impl App {
             cloud_auth_waiting().store(0, std::sync::atomic::Ordering::SeqCst);
             return;
         };
-        let name = self.ui.text_input(cx, ids!(lock_cloud_name)).text();
         let progress = app_t("cloud_signing_in");
         *cloud_auth_progress().lock().unwrap() = progress.clone();
         self.show_work_status(cx, progress);
@@ -2392,7 +2423,11 @@ impl App {
             return;
         }
         let request = begin_cloud_auth_request();
-        let email = self.ui.text_input(cx, ids!(lock_cloud_email)).text();
+        let email = if self.cloud_auth_from_settings() {
+            self.ui.text_input(cx, ids!(settings_cloud_email)).text()
+        } else {
+            self.ui.text_input(cx, ids!(lock_cloud_email)).text()
+        };
         let progress = app_t("cloud_sending_reset");
         *cloud_auth_progress().lock().unwrap() = progress.clone();
         self.show_work_status(cx, progress);

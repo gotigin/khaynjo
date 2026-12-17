@@ -114,6 +114,15 @@ function keepBooksId(typed) {
   }
 }
 
+/** Sign-out (or a refresh while signed out after sign-out): empty the Books
+ * id field and drop tab memory — do not keep a shop id on the page. */
+function forgetBooksId() {
+  shopBooksId = "";
+  keepBooksId("");
+  const input = $("shop-books-id");
+  if (input) input.value = "";
+}
+
 /**
  * The app opens the shop as `/shop?books=<id>`: the id goes into the Books id
  * field and is kept for the tab; the parameter leaves the address, so a
@@ -414,6 +423,20 @@ function boot() {
   paintCatalog();
   paintCart();
   window.addEventListener("site:i18n", () => {
+    paintCatalog();
+    paintCart();
+  });
+  // Only after a real Sign out (not the first signed-out Auth paint): wipe
+  // the painted Books id / cart so a leftover UUID is not still shown.
+  window.addEventListener("khaynjo:auth", (ev) => {
+    if (!ev?.detail?.signedOut) return;
+    forgetBooksId();
+    memoryCart = null;
+    try {
+      localStorage.removeItem(CART_KEY);
+    } catch {
+      /* field + memory already empty */
+    }
     paintCatalog();
     paintCart();
   });

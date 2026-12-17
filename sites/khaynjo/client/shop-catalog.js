@@ -90,16 +90,6 @@ export const CLOUD_CATALOG = [
     multiShop: true,
   },
   {
-    id: "support_only",
-    title: "Dedicated support only",
-    blurb: "No longer sold on self-serve — choose live cloud or ask for a Custom quote.",
-    priceInrPaise: 0,
-    quotaGb: null,
-    sellable: false,
-    quoteOnly: false,
-    configure: false,
-  },
-  {
     id: "custom",
     title: "Custom",
     blurb: "Agreed quota and speed. Quote may be below the self-serve minimum or above.",

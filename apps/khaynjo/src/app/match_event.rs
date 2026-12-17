@@ -1519,25 +1519,33 @@ impl MatchEvent for App {
         if self.ui.text_input(cx, ids!(lock_login_password)).returned(actions).is_some() {
             self.try_unlock_with_login(cx);
         }
-        if self.ui.text_input(cx, ids!(lock_cloud_password)).returned(actions).is_some() {
+        if self.ui.text_input(cx, ids!(lock_cloud_password)).returned(actions).is_some()
+            || self
+                .ui
+                .text_input(cx, ids!(settings_cloud_password))
+                .returned(actions)
+                .is_some()
+        {
             self.start_cloud_continue(cx);
         }
-        if self.ui.button(cx, ids!(lock_cloud_ok)).clicked(actions) {
+        if self.ui.button(cx, ids!(lock_cloud_ok)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_cloud_ok)).clicked(actions)
+        {
             self.start_cloud_continue(cx);
         }
-        if self.ui.button(cx, ids!(lock_cloud_cancel)).clicked(actions) {
+        if self.ui.button(cx, ids!(lock_cloud_cancel)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_cloud_cancel)).clicked(actions)
+        {
             self.abandon_cloud_auth(cx);
         }
-        if self.ui.button(cx, ids!(lock_cloud_forgot)).clicked(actions) {
+        if self.ui.button(cx, ids!(lock_cloud_forgot)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_cloud_forgot)).clicked(actions)
+        {
             self.start_cloud_forgot(cx);
         }
-        if self.ui.button(cx, ids!(lock_cloud_web)).clicked(actions) {
-            match cloud_auth::open_account_in_browser() {
-                Ok(()) => self.set_status(cx, app_t("cloud_web_methods")),
-                Err(e) => self.set_status(cx, e),
-            }
-        }
-        if self.ui.button(cx, ids!(lock_cloud_shop)).clicked(actions) {
+        if self.ui.button(cx, ids!(lock_cloud_shop)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_cloud_shop)).clicked(actions)
+        {
             // The link names the open shop: a plan is bought for one shop
             // (on a Client, none: its books are a cache, not a shop).
             let link = lock_cloud_shop_link(&app_state().lock().unwrap());

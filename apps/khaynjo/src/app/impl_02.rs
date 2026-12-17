@@ -802,11 +802,19 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 ids!(lock_cloud_name),
                 ids!(lock_cloud_email),
                 ids!(lock_cloud_password),
+                ids!(settings_cloud_name),
+                ids!(settings_cloud_email),
+                ids!(settings_cloud_password),
             ] {
                 self.ui.text_input(cx, field).set_text(cx, "");
             }
         } else if password {
-            self.ui.text_input(cx, ids!(lock_cloud_password)).set_text(cx, "");
+            self.ui
+                .text_input(cx, ids!(lock_cloud_password))
+                .set_text(cx, "");
+            self.ui
+                .text_input(cx, ids!(settings_cloud_password))
+                .set_text(cx, "");
         }
     }
 

@@ -297,6 +297,7 @@ fn nav_tab_permitted(tab: NavTab, caps: NavCaps) -> bool {
         | NavTab::SetAlerts
         | NavTab::SetWhatsapp
         | NavTab::SetSms
+        | NavTab::SetCloud
         | NavTab::SetBackup
         | NavTab::SetDiag
         | NavTab::SetPrivacy => caps.shop_settings,
