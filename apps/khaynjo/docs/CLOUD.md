@@ -28,6 +28,12 @@ attribution before payment.
 
 Gotigin planning COGS vs customer list: see **§3** of `CLOUD_PLANS.md`.
 
+**Sign-in (app):** Lock screen and **Settings → Khaynjo account** — email /
+password always; phone SMS and Google / Microsoft / GitHub in-app when the
+build and `env/<env>.env` OAuth clients allow (`cloud_auth_inapp.rs`). No
+“open the website for other methods” CTA. Website `/account` keeps the same
+provider set for checkout.
+
 **Implementation:** `services/khaynjo-cloud/src/pricing.rs`; API `/v1/pricing`
 + checkout `quota_gb`/`speed_mbps`; shop dual sliders (1 GB / 0.5 Mbps).
 Paddle configure amounts need `PADDLE_PRODUCT_ID`. See

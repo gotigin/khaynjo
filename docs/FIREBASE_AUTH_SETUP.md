@@ -83,8 +83,11 @@ as that product’s site. Lock screen:
   - on a **Client** till the account is checked and nothing is linked (a
     shop is linked on the shop device).
 - **Forgot password?** — `sendOobCode` PASSWORD_RESET (soft success).
-- **Google and other methods on the website** — opens
-  `https://<domain>/account` in the system browser (no in-app OAuth popup).
+- **Phone (SMS)** and **Google / Microsoft / GitHub** — in-app on Lock and
+  Settings → Khaynjo account (`cloud_auth_inapp.rs`: SMS via Auth Emulator in
+  development; providers via PKCE + loopback once native OAuth clients are
+  set in `env/<env>.env`). There is no “open the website for other methods”
+  button in the app.
 - Tokens in sidecar `cloud_auth.secret` next to the books DB (wiped with
   uninstall); non-secret `cloud_*` meta in SQLite. The file records the Auth
   the session came from (`origin`: `<env>|<identity base>`); a session from

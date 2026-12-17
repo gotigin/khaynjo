@@ -35,8 +35,9 @@ source of truth, no invented product shape. See
 | **Several shops per install** ✔ | Built, desktop-checked, full suite green | same | same | same |
 | **Local SMS** ✔ | Built; seen against the lab gateway, no SIM | same | same | same |
 | **Lock-screen cloud sign-in safe** ✔ | Fixed, suites green | Fixed | Fixed | Fixed |
+| **Settings → Khaynjo account** ✔ | In-app email/password + phone/providers scaffolding (`cloud_auth_inapp.rs`); no website dump CTA | — | — | — |
 | **Cloud service** | Per-shop entitlements, hardened, proven on an isolated stack; **not deployed, live billing off** ✔ | Milestone 1 only (account + `/v1/me`) ◇ `services/moklanjo-cloud/README.md` | same ◇ | same ◇ |
-| **Cloud client in the app** | Khaynjo sync round passes against the isolated API ✔ | None with a shop id ◇ tracker decision 9 | None ◇ | None ◇ |
+| **Cloud client in the app** | Sync round vs isolated API ✔; wakes on return; agent checkout on site ✔ | None with a shop id ◇ tracker decision 9 | None ◇ | None ◇ |
 | **Play Store** | Published (per `WEBSITES.md` § 8 ◇); next release not cut | Listing not created; upload key exists ◇ | Listing not created; **no upload key** ◇ `STORE.md` | Listing not created; **no upload key** ◇ `STORE.md` |
 | **Microsoft Store / Windows** | MSIX; signing is an owner step ◇ | MSIX built unsigned, Store re-signs ◇ | MSIX script ready ◇ | MSIX script ready ◇ |
 | **Other channels** | Arch AUR (`PUBLISH_AUR.md`) ◇ | — | — | — |
@@ -62,7 +63,7 @@ Everything an agent could do on the wave is merged. What is left:
 | W4 | Khaynjo's two eight-letter tags for one shop (the header shows the LAN id, the cloud line and the website show the first letters of the cloud id) | Decide | Tracker item 10 note |
 | W5 | The older Khaynjo Settings → WhatsApp panel (the shop's own Meta token): Test and Send block the UI thread up to 45 s; the bill PDF shows `?` for ₹ and non-Latin text; a send that ended "Unknown" can never be repeated; the consent toggle never turns on at a Client; "Share WhatsApp" on Android only copies the link | Decide | Tracker decision 4 first (keep both, replace or hide) |
 | W6 | Per-shop cloud state on screen: whether the open shop is paid, and when it last synced | Words | Tracker item 10 |
-| W7 | Site: pick a shop from the account's list, one plan per shop on the account page, the cloud's reason instead of "Checkout failed", slider maxima, support-only line tags | Words | Tracker item 19 |
+| W7 | Site: pick a shop from the account's list, one plan per shop on the account page, the cloud's reason instead of "Checkout failed", slider maxima (support-only self-serve card removed 2026-12-17) | Words | Tracker item 19 |
 | W8 | Cloud: undo, void, refund and amend do not travel as money (new compensating event types); recipes, reorder levels and `stock_carry` do not travel | Agent | **Done 2026-12-14** — `sale.void` / `sale.refund` / `sale.undo` / `sale.amend` + `recipe.set` / `stock.reorder_level` / `stock.carry` (`store_sync_money.rs`, `store_recipes.rs`). Import does not move stock. |
 | W9 | The Cancel test in the four apps covers `cloud_cancel_has_work` and `cancel_cloud_sign_in`, not `abandon_cloud_auth` itself (needs a UI context) | Agent | **Done 2026-12-14 (Khaynjo):** `abandon_cloud_auth_work` is the Cancel state path; UI `abandon_cloud_auth` only paints after it. Tests cover waiting/ticket/progress/late answer + a source guard that Cancel still calls the helper. |
 

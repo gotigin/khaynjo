@@ -33,7 +33,7 @@ Sell + credit + day totals
   → tables & kitchen (floor, KOT/KDS, stations)
   → team, permissions, audit, backup
   → extra tills / clients on the shop LAN
-  → optional Kumkaj Cloud (later, usage-billed)
+  → optional Khaynjo Cloud (live sync, yearly quota + speed; see CLOUD.md)
 ```
 
 A counter with no tables never sees the floor. A waiter never has to

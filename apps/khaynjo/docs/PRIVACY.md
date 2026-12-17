@@ -1,6 +1,6 @@
 # Khaynjo privacy policy
 
-_Last updated: 9 November 2026_
+_Last updated: 17 December 2026_
 
 ## Who we are
 
@@ -14,10 +14,11 @@ Khaynjo is built for **offline / local use**. Shop books — menu, tables, order
 kitchen tickets, day book, sales, credit, staff, settings — are stored **on the
 devices where you install Khaynjo**.
 
-- You do **not** need a Kumkaj account to use the app locally.
+- You do **not** need a Khaynjo Cloud account to use the app locally.
 - We do **not** require cloud sync for billing or day-to-day till use.
-- Optional Khaynjo Cloud (configure quota + speed + support, or support-only /
-  Custom — see [`CLOUD.md`](CLOUD.md)) is separate and opt-in.
+- Optional **Khaynjo Cloud** (live sync with a yearly quota + speed you
+  configure, or a Custom quote — see [`CLOUD.md`](CLOUD.md) and
+  [khaynjo.com/shop](https://khaynjo.com/shop)) is separate and opt-in.
 
 ## What the app stores
 
@@ -49,8 +50,15 @@ Data leaves the device only when **you** choose to, for example:
 - **Save a backup copy…** / restore from a file you pick
 - Share or print a bill / receipt (system share sheet or a printer you configure)
 - Pair **extra tills on your shop LAN** (Server ↔ Client on your Wi‑Fi) — traffic
-  stays on your network, not a Kumkaj cloud by default
-- Optional features you turn on later (e.g. cloud) — described when available
+  stays on your network, not Khaynjo Cloud by default
+- **Khaynjo Cloud** (opt-in): if you sign in (Settings → Khaynjo account or the
+  Lock screen) and link this shop, encrypted sync traffic goes to Khaynjo’s
+  cloud API for the books you chose to sync, under the plan you bought. Sign
+  out and unlink stop new sync. Account email / phone / OAuth identity for that
+  login are processed by Firebase Auth for Khaynjo (project for khaynjo.com).
+- Checkout on [khaynjo.com/account](https://khaynjo.com/account) (plan purchase)
+  uses the billing provider you complete payment with; Gotigin does not store
+  full card numbers in the Khaynjo books file.
 
 We do not sell shop data or use it for advertising.
 
