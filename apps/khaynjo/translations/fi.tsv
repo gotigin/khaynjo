@@ -1517,3 +1517,278 @@ shop_ready	Liike valmis — kirjasi ovat auki
 cloud_sign_out_shop_device	Kirjaa liike ulos liikkeen laitteella
 cloud_sign_out_owner_only	Vain omistaja voi kirjata tämän liikkeen ulos Khaynjo-pilvestä
 cloud_sign_out_nothing	Tämä liike ei ole kirjautunut Khaynjo-pilveen
+msg_storage_not_ready	Tallennustila ei ole valmis
+msg_storage_restart	Tallennustila ei ole valmis — käynnistä sovellus uudelleen
+msg_staff_name_needed	Kirjoita työntekijän nimi tai käyttäjänimi tai valitse luettelosta
+msg_username_shared	Usealla henkilöllä on sama käyttäjänimi — korjaa kirjautumistiedot kohdassa «Tiimi»
+msg_several_named	Useita henkilöitä nimeltä ”{name}” — valitse luettelosta tai käytä käyttäjänimeä
+msg_several_matches	Useita osumia haulle ”{name}” — valitse luettelosta tai kirjoita käyttäjänimi
+msg_no_staff_matching	Yksikään työntekijä ei vastaa hakua ”{name}”
+msg_extra_tills_lan_failed	Lisäkassat päällä, LAN-kuuntelu epäonnistui: {error}
+msg_extra_tills_on	Lisäkassat päällä · parituskoodi {code}
+msg_extra_tills_off	Lisäkassat pois päältä — liikkeen kirjanpito on edelleen tällä laitteella
+msg_pair_type_address	Kirjoita liikkeen laitteen osoite ja sen parituskoodi
+msg_the_shop	liike
+msg_paired_with	Paritettu: {name} — kirjaudu sisään liikkeen PIN-koodillasi
+msg_pin_wait	Liian monta väärää PIN-koodia — odota {secs} s ja yritä uudelleen
+msg_pin_min_digits	Syötä vähintään 4 numeroa ja paina OK
+msg_new_owner_pin_welcome	Uusi omistajan PIN asetettu — tervetuloa takaisin, {name}
+msg_checking_pin	Tarkistetaan PIN-koodiasi liikkeen laitteelta…
+msg_offline_orders_wait	Offline — tilaukset odottavat tällä laitteella, kunnes Wi‑Fi palaa
+msg_cant_reach_server	Liikkeen palvelimeen ei saada yhteyttä — tarkista Wi‑Fi (tai avaa lukitus kerran verkossa ollessasi, jotta tämä laite muistaa PIN-koodisi)
+msg_not_signed_in_here	{error} — eikä tämä henkilö ole aiemmin kirjautunut tällä laitteella
+msg_pair_before_selling	Parita liikkeen laitteeseen ennen myymistä
+msg_welcome_finish_setup	Tervetuloa, {name} — viimeistele liikkeen käyttöönotto
+msg_welcome_note	Tervetuloa, {name} · {note}
+msg_welcome	Tervetuloa, {name}
+msg_pins_locked_for	Liian monta väärää PIN-koodia — lukittu {secs} s
+msg_wrong_owner_pin	Väärä omistajan PIN — yrityksiä jäljellä: {left}
+msg_add_staff_first	Lisää ensin henkilöstöä kohdassa «Tiimi» tai avaa lukitus omistajana
+msg_selected_staff	valittu työntekijä
+msg_wrong_pin_for	Väärä PIN: {who} — yrityksiä jäljellä: {left}
+msg_owner_new_pin_first	Omistajan on ensin asetettava uusi PIN
+msg_wrong_login	Väärä käyttäjänimi tai salasana
+msg_pair_this_device_first	Parita ensin tämä laite liikkeeseen
+msg_unlock_with_pin_first	Avaa ensin lukitus PIN-koodilla
+msg_unlock_first	Avaa ensin lukitus
+msg_extra_till_refused	{what}: vain liikkeen laitteella — tämä on lisäkassa
+msg_forgot_server	Palvelin unohdettu — parita uudelleen, jotta voit myydä
+msg_pair_first	Parita ensin
+msg_client_not_paired	Asiakaslaitetta ei ole paritettu palvelimeen — yhdistä ensin
+msg_cloud_something_wrong	Jokin meni vikaan.
+msg_cloud_weak_password	Käytä vähintään 6 merkin salasanaa.
+msg_cloud_email_used	Sähköpostiosoite on jo toisen tilin käytössä.
+msg_cloud_no_account	Tällä sähköpostiosoitteella ei ole tiliä. Luo tili painamalla «Jatkaa» tai käytä toista tapaa.
+msg_cloud_wrong_password	Sähköposti tai salasana on väärin.
+msg_cloud_too_many	Liian monta yritystä. Yritä myöhemmin uudelleen.
+msg_cloud_disabled	Tämä tili on poistettu käytöstä.
+msg_cloud_method_off	Tätä kirjautumistapaa ei ole vielä otettu käyttöön.
+msg_cloud_enter_email	Anna sähköpostiosoite.
+msg_cloud_enter_password	Anna salasanasi.
+msg_cloud_link_copied	Linkki kopioitu — liitä se selaimeen: {link}
+msg_cloud_no_browser_yet	Selaimen avaaminen ei ole vielä mahdollista tällä laitteella.
+msg_cloud_no_browser	Selainta ei voi avata tällä laitteella.
+msg_cloud_phone_format	Anna puhelinnumero maatunnuksen kanssa, esim. +91 98765 43210.
+msg_cloud_code_wrong	Koodi ei ole oikein. Tarkista tekstiviesti ja yritä uudelleen.
+msg_cloud_code_expired	Koodi on vanhentunut. Lähetä uusi.
+msg_cloud_codes_quota	Koodeja on lähetetty liian monta. Yritä myöhemmin uudelleen.
+msg_cloud_email_other_method	Tällä sähköpostiosoitteella on jo Khaynjo-tili, jolla kirjaudutaan toisella tavalla. Kirjaudu sillä tavalla.
+msg_cloud_provider_rejected	Palveluntarjoajan vastausta ei hyväksytty. Yritä uudelleen.
+msg_cloud_not_finished	Kirjautuminen ei valmistunut. Yritä uudelleen.
+msg_cloud_phone_unavailable	Puhelimella kirjautuminen ei ole vielä käytettävissä tässä versiossa.
+msg_cloud_code_not_sent	Koodia ei voitu lähettää.
+msg_cloud_cancelled	Kirjautuminen peruttu.
+msg_cloud_timed_out	Kirjautuminen aikakatkaistiin. Yritä uudelleen.
+msg_cloud_answer_mismatch	Kirjautumisvastaus ei täsmännyt. Yritä uudelleen.
+msg_cloud_provider_refused	Palveluntarjoaja kieltäytyi: {why}
+msg_cloud_provider_not_set_up	{provider}-kirjautumista ei ole määritetty tässä versiossa.
+msg_cloud_provider_unavailable	{provider}-kirjautuminen ei ole käytettävissä tässä versiossa.
+msg_cloud_provider_not_allowed	{provider}-kirjautumista ei sallittu: {why}
+msg_not_allowed_order	Ei oikeutta ottaa tilauksia
+msg_one_taken_off	Yksi {item} poistettu
+msg_taken_off_order	{item} poistettu tilauksesta
+msg_item_added	{item} lisätty
+msg_item_added_no_price	{item} lisätty · sillä ei ole vielä hintaa — aseta se kohdassa «Ruokalista»
+msg_missing_item	Tuote puuttuu
+msg_table_add_items	{table} — lisää tuotteita ja «Lähetä KOT», tai «Tulosta lasku» / «Ota maksu»
+msg_table_tap_items	{table} — napauta tuotteita ja sitten «Lähetä KOT»
+msg_table_gone	Pöytää ei enää ole
+msg_payment_pending	{table} — maksu odottaa. Peri maksu tiskillä; pöytä vapautuu, kun maksu on kirjattu
+msg_bill_request_for	Laskupyyntö: {table}
+msg_asking_for_bill	{table} — pyydetään laskua tiskiltä…
+msg_reprint_not_allowed	Laskun uudelleentulostus ei ole sallittu — kysy omistajalta
+msg_print_bills_not_allowed	Laskujen tulostus ei ole sallittu — kysy omistajalta
+msg_bill_printed_guests	Lasku tulostettu — ota maksu, kun vieraat maksavat
+msg_printing_at_counter	Tulostetaan laskua tiskillä…
+msg_bill_not_printed	Laskua ei tulostettu ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — ei vielä avointa laskua
+msg_bill_on_screen	Lasku on näytöllä — tulosta työkalupalkista, kun olet valmis
+msg_table_occupied	{table} varattu — vieraat istuvat pöydässä
+msg_sending	{name} — lähetetään…
+msg_table_free	{table} on vapaa
+msg_undo_printed_not_allowed	Tulostetun laskun kumoaminen ei ole sallittu — kysy omistajalta
+msg_bill_undone_open	{table} — lasku kumottu, pöytä on taas auki
+msg_waiting_to_send	{item} odottaa lähetystä — sitä voi muuttaa, kun keittiö on saanut sen
+msg_not_allowed_sell	Ei oikeutta myydä
+msg_cart_empty	Ostoskori on tyhjä
+msg_send_kot_then_pay	Lähetä uudet tuotteet ensin keittiöön («Lähetä KOT»), sitten «Ota maksu»
+msg_nothing_to_charge_price	Ei veloitettavaa — anna näille tuotteille hinta kohdassa «Ruokalista» tai salli ₹0-myynnit kohdassa «Asetukset»
+msg_nothing_to_charge_kot	Ei veloitettavaa — lähetä KOT, niin «Ota maksu» sulkee pöydän
+msg_closed_nothing_to_charge	{table} suljettu — ei veloitettavaa, pöytä on vapaa
+msg_pay_negative	Maksusummat eivät voi olla negatiivisia
+msg_paid_tip_negative	Asiakkaan maksama summa ja juomaraha eivät voi olla negatiivisia
+msg_paid_short	Asiakas maksoi {paid}, mutta käteisosuus ja juomaraha vaativat {need}
+msg_type_pay_amounts	Kirjoita summat kenttiin Käteinen / UPI / Kortti / Luotto ja valitse sitten «Ota maksu»
+msg_parts_mismatch	Osat ovat yhteensä {parts}, mutta lasku on {bill} — korjaa summat
+msg_redeem_needs_customer	Valitse asiakas, jotta voit käyttää kanta-asiakaspisteitä, lompakkoa tai kuponkia
+msg_credit_needs_customer	Luotto-osuus vaatii asiakkaan — kirjoita nimi tai napauta «Valitse»
+msg_payment_place	Maksu {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} tallennettu — lähetetään tiskille
+msg_billed	Laskutettu {amount} · {summary}
+msg_customer_name_required	Asiakkaan nimi vaaditaan
+msg_credit_customer	Luottoasiakas: {name}
+msg_added	Lisätty: {name}
+msg_pick_party_first	Valitse ensin osapuoli
+msg_pick_party_or_name	Valitse osapuoli tai kirjoita nimi
+msg_bill_number_from_list	Laskun numeron on oltava luettelosta
+msg_no_such_open_bill	Tällaista avointa laskua ei ole
+msg_pick_customer_first	Valitse ensin asiakas
+msg_customer_not_found	Asiakasta ei löytynyt
+msg_points_whole	Pisteiden on oltava kokonaisluku
+msg_points_negative	Pisteet eivät voi olla negatiivisia
+msg_points_available	Pisteitä käytettävissä vain {points}
+msg_wallet_only_has	Lompakossa on vain {amount}
+msg_voucher_empty	Tässä kupongissa ei ole enää saldoa
+msg_voucher_above_zero	Kupongin summan on oltava yli nollan
+msg_nothing_to_redeem	Ei lunastettavaa
+msg_till_redeem_cleared	Kassalla valittu lunastus tyhjennetty
+msg_not_allowed_wallets	Ei oikeutta ladata lompakoita
+msg_not_allowed_vouchers	Ei oikeutta antaa kuponkeja
+msg_who_paid	{who} maksoi {amount}
+msg_who_settled_via	{who}: maksettu {amount} ({method})
+msg_who_saved_sending	{who}: {amount} tallennettu — lähetetään tiskille
+msg_advance_held	Ennakko {amount} ({method}) · ennakkosaldo {held}
+msg_paid_debt_cleared	Maksettu {amount} ({method}) · velka kuitattu · ennakko {advance}
+msg_settled_via	Kuitattu {amount} ({method})
+msg_paid_still_owes	Maksettu {amount} ({method}) · velkaa vielä {owes}
+msg_discount_removed	Alennus poistettu
+msg_add_items_first	Lisää ensin tuotteita
+msg_discount_reason	Kerro, miksi laskusta annetaan alennus
+msg_discount_applied	Alennus {amount} myönnetty
+msg_open_table_first	Avaa ensin pöytä
+msg_split_companion	Jaettu erillisiin laskuihin: {n}
+msg_fired_course	Ruokalaji 1 lähetetty keittiöön
+msg_firing_course	Lähetetään ruokalaji 1…
+msg_tap_line_first	Napauta ensin riviä lipukkeella
+msg_line_not_on_order	Rivi ei ole vielä pöydän tilauksessa — «Lähetä KOT» ensin tai istuuta vieraat
+msg_line_held	Rivi pidätetty
+msg_holding_line	Pidätetään riviä…
+msg_line_held_fire	Rivi pidätetty — «Lähetä KOT» ohittaa sen, kunnes valitset «Lähetä ruokalaji»
+msg_waiter_call_queued	Tarjoilijakutsu jonossa
+msg_calling_waiter	Kutsutaan tarjoilijaa…
+msg_waiter_call_clear	Tarjoilijakutsu jonossa — kuittaa se «Sali»-näkymän toimintopaneelista
+msg_ticket_gone	Lipuketta ei enää ole
+msg_ticket_moved_on	Lipuke on jo siirtynyt eteenpäin
+msg_only_unsent_held	Vain lähettämättömiä rivejä voi pidättää
+msg_missing_sale	Myynti puuttuu
+msg_sale_not_found	Myyntiä ei löytynyt
+msg_selected_sale	Valittu myynti {short} — muokkaa rivejä/summaa ja valitse sitten «Oikaise»
+msg_not_allowed_amend	Ei oikeutta oikaista myyntejä
+msg_select_sale_first	Valitse ensin myynti
+msg_amended_on_books	Oikaistu liikkeen kirjanpidossa · historia säilyy
+msg_amending	Oikaistaan…
+msg_amended_sale	Myynti oikaistu · Pyöristetty summa {total} · historia säilyy
+msg_sale_voided_books	Myynti mitätöity liikkeen kirjanpidossa
+msg_voiding	Mitätöidään…
+msg_sale_voided	Myynti mitätöity
+msg_sale_voided_by	Myynti mitätöity · hyväksyjä: {who}
+msg_sale_refunded_books	Myynti hyvitetty liikkeen kirjanpidossa
+msg_refunding	Hyvitetään…
+msg_sale_refunded	Myynti hyvitetty
+msg_sale_refunded_by	Myynti hyvitetty · hyväksyjä: {who}
+msg_no_finished_kot	Tänään ei ole valmista KOT:ta #{n}
+msg_no_ticket_to_recall	Ei valmista lipuketta palautettavaksi
+msg_ticket_recalled	Lipuke palautettu
+msg_whatsapp_opened	WhatsApp-jako avattu (internetyhteys laitteella ei ole pakollinen)
+msg_sending_whatsapp	Lähetetään laskua WhatsAppissa…
+msg_open_day_close_first	Avaa ensin «Päivän sulku»
+msg_missing_cart_line	Ostoskorin rivi puuttuu
+msg_type_or_pick_item	Kirjoita tai valitse ensin tuote
+msg_several_items_called	Useamman tuotteen nimi on ”{name}” — valitse se luettelosta.
+msg_pick_item_first	Valitse ensin tuote
+msg_item_no_longer_on_order	Tuote ei ole enää tilauksessa
+msg_no_table_named	Ei pöytää nimeltä ”{name}”
+msg_cancelled_no_slip	{item} peruttu — näkyy «Keittiö»-näytöllä; KOT:n automaattitulostus on pois päältä, joten peruutuslipuketta ei tulosteta
+msg_cancelled_slip	{item} peruttu — keittiö saa peruutuslipukkeen
+msg_charged_again	{item} veloitetaan taas
+msg_complimentary	{item} on talon tarjoama (NC)
+msg_moved_to	{item} siirretty pöytään {table}
+msg_print_cancelled_for	Peruutuslipuke tulostettu: {place}
+msg_print_again_for	Tulostettu uudelleen: {place}
+msg_send_kot_then_print	Lähetä uudet tuotteet ensin keittiöön («Lähetä KOT»), sitten «Tulosta lasku»
+msg_kot_on_its_way	Keittiölipuke on vielä matkalla liikkeen laitteelle — «Tulosta lasku», kun se on perillä
+msg_bill_printed_customer	Lasku tulostettu — ota maksu, kun asiakas maksaa
+msg_merged_into	Yhdistetty pöytään {table}
+msg_moved_to_table	Siirretty pöytään {table}
+msg_no_modifier_there	Siinä ei ole lisävalintaa
+msg_modifier_removed	{label} poistettu
+msg_only_in_stock	{item}: varastossa vain {left}
+msg_charging	Kirjataan maksua — hetki
+msg_nothing_to_undo	Ei kumottavaa
+msg_sale_undone_books	Myynti kumottu liikkeen kirjanpidossa
+msg_undoing	Kumotaan…
+msg_undone	Kumottu: {id}
+msg_sale_undone_cart	Myynti kumottu — ostoskori palautettu
+msg_rounded_negative	Pyöristetty summa ei voi olla negatiivinen
+msg_zero_sales_off	Nollahintaiset myynnit on poistettu käytöstä kohdassa «Asetukset»
+msg_rounded_equals_applied	Pyöristetty summa on sama kuin käytetty summa
+msg_totals_line	Todellinen {actual} · Käytetty {applied} · Pyöristetty {rounded} · pyöristys {round}
+msg_unit_price_set	Yksikköhinta asetettu · rivi {total}
+msg_line_applied	Rivi: käytetty {applied} · todellinen {actual} · @ ennallaan {unit}
+msg_discount_range	Alennuksen on oltava 0–100 %
+msg_discount_format	Kirjoita alennus muodossa 10% tai 50
+msg_discount_positive	Alennuksen on oltava yli 0
+msg_not_on_menu_now	{item} ei ole nyt ruokalistalla
+msg_sold_out	{item} on merkitty loppuunmyydyksi
+msg_negative_price	{item}: hinta on negatiivinen — korjaa se kohdassa «Ruokalista ja tuotteet»
+msg_out_of_stock	{item} on loppu varastosta
+msg_already_sent_cancel	Jo lähetetty keittiöön — peru se lipukkeelta
+msg_unit_price_negative	Yksikköhinta ei voi olla negatiivinen
+msg_modifier_name_required	Lisävalinnan nimi vaaditaan
+msg_pick_at_most	{group}: valitse enintään {n}
+msg_pick_n	{group}: valitse {n}
+msg_line_applied_negative	Rivin käytetty summa ei voi olla negatiivinen
+msg_quantity_positive	Määrän on oltava > 0
+msg_total_negative	Summa ei voi olla negatiivinen
+msg_sale_total_negative	Myynnin summa ei voi olla negatiivinen
+msg_needs_approval	{action} vaatii päällikön hyväksynnän — syötä omistajan tai päällikön PIN
+msg_not_allowed_for	{action} ei ole sallittu käyttäjälle {who} — kysy omistajalta tai päälliköltä
+msg_right_settle	Maksun vastaanottaminen
+msg_right_cancel_sent	Keittiöön jo lähetetyn tuotteen peruminen
+msg_right_complimentary	Tuotteen antaminen veloituksetta (NC)
+msg_right_move_table	Pöytien siirtäminen tai yhdistäminen
+msg_right_reprint	Laskun tulostaminen uudelleen
+msg_right_discount	Alennuksen antaminen
+msg_table_not_found	Pöytää ei löytynyt
+msg_kitchen_not_allowed	Keittiön käyttö ei ole sallittu: {name}
+msg_tables_kitchen_off	Ota «Pöydät ja keittiö» käyttöön kohdassa «Asetukset», jotta voit lähettää keittiölipukkeita
+msg_nothing_new_to_send	Ei mitään uutta lähetettävää — napauta ensin tuotteita
+msg_no_combo_scheme	Tuotteelle ei ole kiinteää yhdistelmätarjousta
+msg_combo_item_not_found	Yhdistelmän tuotetta ei löytynyt
+msg_cancel_reason	Kerro, miksi se perutaan (esim. vieras muutti mieltään, loppu varastosta)
+msg_already_cancelled	Jo peruttu
+msg_cancel_qty_range	Peru vähintään 1 ja enintään lähetetty määrä
+msg_mark_sent_first	Merkitse ensin yksi tai useampi lähetetty annos
+msg_item_already_cancelled	{item} on jo peruttu
+msg_marked_same_order	Merkittyjen annosten on oltava samassa avoimessa tilauksessa
+msg_invalid_line_total	Virheellinen rivin summa
+msg_cancelled_not_on_bill	Peruttu tuote ei näy laskulla
+msg_nc_reason	Kerro, miksi se on veloituksetta (esim. omistajan vieras, myöhästynyt ruoka)
+msg_pick_items_move	Valitse siirrettävät tuotteet
+msg_pick_different_table	Valitse eri pöytä
+msg_move_one_table	Siirrä tuotteita yhdestä pöydästä kerrallaan
+msg_pick_items_split	Valitse tuotteet erilliselle laskulle
+msg_table_no_open_bill	Pöydällä ei ole avointa laskua
+msg_leave_one_item	Jätä tälle laskulle vähintään yksi tuote
+msg_table_no_running	Pöydällä ei ole käynnissä olevaa tilausta
+msg_table_running_merge	Pöydällä on tilaus käynnissä — yhdistä kaksi pöytää valinnalla «Yhdistä siihen»
+msg_merge_into_running	Yhdistä käynnissä olevaan pöytään — tai «Siirrä» vapaaseen
+msg_table_open_bill_settle	Tällä pöydällä on avoin lasku — kuittaa se ensin
+msg_nothing_on_table_bill	Tämän pöydän laskulla ei ole mitään
+msg_unsent_table	Tämän pöydän annoksia, joita ei ole vielä lähetetty keittiöön: {unsent} — «Lähetä KOT» (tai «Lähetä ruokalaji», tai poista ne), sitten «Tulosta lasku»
+msg_nothing_on_bill	Tällä laskulla ei ole mitään
+msg_unsent_order	Tämän tilauksen annoksia, joita ei ole vielä lähetetty keittiöön: {unsent} — «Lähetä KOT» (tai poista ne), sitten «Tulosta lasku»
+msg_no_running_order_number	Ei käynnissä olevaa tilausta numeroitavaksi
+msg_amounts_negative	Summat eivät voi olla negatiivisia
+msg_not_allowed_opening_cash	Ei oikeutta asettaa alkukäteistä
+msg_opening_cash_saved	Alkukäteinen {amount} tallennettu
+msg_shift_closed_matches	Vuoro suljettu — kassalaatikko täsmää
+msg_shift_closed_short	Vuoro suljettu — vajaus {amount}
+msg_shift_closed_over	Vuoro suljettu — ylijäämä {amount}
+msg_not_allowed_close_day	Ei oikeutta sulkea päivää
+msg_day_close_recorded	Päivän sulku kirjattu {time}
+msg_owner_business_day	Vain omistaja voi muuttaa liiketoimintapäivää
+msg_item_not_found	Tuotetta ei löytynyt
+msg_open_report_first	Avaa ensin raportti
+msg_csv_copied	CSV kopioitu — liitä se taulukkolaskentaan
+msg_cloud_unreachable	Khaynjo-pilveen ei saada yhteyttä — tarkista internetyhteys

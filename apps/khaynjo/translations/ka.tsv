@@ -1517,3 +1517,278 @@ shop_ready	მაღაზია მზადაა — თქვენი წ�
 cloud_sign_out_shop_device	მაღაზიის გასვლა შეასრულეთ მაღაზიის მოწყობილობაზე
 cloud_sign_out_owner_only	მხოლოდ მფლობელს შეუძლია ამ მაღაზიის გამოყვანა Khaynjo ღრუბლიდან
 cloud_sign_out_nothing	ეს მაღაზია არ არის შესული Khaynjo ღრუბელში
+msg_storage_not_ready	მონაცემთა ბაზა მზად არ არის
+msg_storage_restart	მონაცემთა ბაზა მზად არ არის — გადატვირთეთ აპი
+msg_staff_name_needed	ჩაწერეთ თანამშრომლის სახელი ან მომხმარებლის სახელი, ან აირჩიეთ სიიდან
+msg_username_shared	ეს მომხმარებლის სახელი რამდენიმე ადამიანს აქვს — შეასწორეთ შესვლის მონაცემები „გუნდი“ განყოფილებაში
+msg_several_named	„{name}“ სახელით რამდენიმე ადამიანია — აირჩიეთ სიიდან ან გამოიყენეთ მათი მომხმარებლის სახელი
+msg_several_matches	მოთხოვნას „{name}“ რამდენიმე დამთხვევა აქვს — აირჩიეთ სიიდან ან ჩაწერეთ მათი მომხმარებლის სახელი
+msg_no_staff_matching	მოთხოვნით „{name}“ თანამშრომელი ვერ მოიძებნა
+msg_extra_tills_lan_failed	დამატებითი სალარო აპარატები ჩართულია, მაგრამ LAN-ზე მოსმენა ვერ მოხერხდა: {error}
+msg_extra_tills_on	დამატებითი სალარო აპარატები ჩართულია · დაწყვილების კოდი {code}
+msg_extra_tills_off	დამატებითი სალარო აპარატები გამორთულია — მაღაზიის წიგნები კვლავ ამ მოწყობილობაზეა
+msg_pair_type_address	ჩაწერეთ მაღაზიის მოწყობილობის მისამართი და დაწყვილების კოდი
+msg_the_shop	მაღაზიის მოწყობილობა
+msg_paired_with	დაწყვილდა: {name} — შედით თქვენი მაღაზიის PIN-ით
+msg_pin_wait	ძალიან ბევრი არასწორი PIN — დაელოდეთ {secs} წმ და ისევ სცადეთ
+msg_pin_min_digits	შეიყვანეთ მინიმუმ 4 ციფრი, შემდეგ OK
+msg_new_owner_pin_welcome	მფლობელის ახალი PIN დაყენებულია — კეთილი იყოს თქვენი დაბრუნება, {name}
+msg_checking_pin	თქვენი PIN მოწმდება მაღაზიაში…
+msg_offline_orders_wait	ოფლაინ — შეკვეთები ამ მოწყობილობაზე დაელოდება Wi‑Fi-ის დაბრუნებას
+msg_cant_reach_server	მაღაზიის სერვერი მიუწვდომელია — შეამოწმეთ Wi‑Fi (ან ერთხელ განბლოკეთ ონლაინ ყოფნისას, რომ ამ მოწყობილობამ დაიმახსოვროს თქვენი PIN)
+msg_not_signed_in_here	{error} — და ეს პირი ადრე ამ მოწყობილობაზე არ შესულა
+msg_pair_before_selling	გაყიდვამდე დააწყვილეთ მაღაზიის მოწყობილობასთან
+msg_welcome_finish_setup	მოგესალმებით, {name} — დაასრულეთ მაღაზიის დაყენება
+msg_welcome_note	მოგესალმებით, {name} · {note}
+msg_welcome	მოგესალმებით, {name}
+msg_pins_locked_for	ძალიან ბევრი არასწორი PIN — დაბლოკილია {secs} წამით
+msg_wrong_owner_pin	მფლობელის PIN არასწორია — დარჩა {left} ცდა
+msg_add_staff_first	ჯერ დაამატეთ თანამშრომელი „გუნდი“ განყოფილებაში ან განბლოკეთ როგორც მფლობელმა
+msg_selected_staff	არჩეული თანამშრომელი
+msg_wrong_pin_for	არასწორი PIN: {who} — დარჩა {left} ცდა
+msg_owner_new_pin_first	ჯერ მფლობელმა უნდა დააყენოს ახალი PIN
+msg_wrong_login	არასწორი მომხმარებლის სახელი ან პაროლი
+msg_pair_this_device_first	ჯერ დააწყვილეთ ეს მოწყობილობა მაღაზიასთან
+msg_unlock_with_pin_first	ჯერ განბლოკეთ PIN-ით
+msg_unlock_first	ჯერ განბლოკეთ
+msg_extra_till_refused	{what} — მხოლოდ მაღაზიის მოწყობილობაზე; ეს დამატებითი სალაროა
+msg_forgot_server	სერვერი დავიწყებულია — გასაყიდად ხელახლა დააწყვილეთ
+msg_pair_first	ჯერ დააწყვილეთ
+msg_client_not_paired	კლიენტი არ არის დაწყვილებული სერვერთან — ჯერ დაუკავშირდით
+msg_cloud_something_wrong	რაღაც შეცდომა მოხდა.
+msg_cloud_weak_password	გამოიყენეთ პაროლი მინიმუმ 6 სიმბოლოთი.
+msg_cloud_email_used	ეს ელფოსტა უკვე გამოიყენება სხვა ანგარიშში.
+msg_cloud_no_account	ამ ელფოსტით ანგარიში არ არსებობს. ანგარიშის შესაქმნელად შეეხეთ ღილაკს „გაგრძელება“, ან გამოიყენეთ სხვა მეთოდი.
+msg_cloud_wrong_password	ელფოსტა ან პაროლი არასწორია.
+msg_cloud_too_many	ძალიან ბევრი მცდელობა. სცადეთ მოგვიანებით.
+msg_cloud_disabled	ეს ანგარიში გათიშულია.
+msg_cloud_method_off	შესვლის ეს მეთოდი ჯერ ჩართული არ არის.
+msg_cloud_enter_email	შეიყვანეთ ელფოსტის მისამართი.
+msg_cloud_enter_password	შეიყვანეთ თქვენი პაროლი.
+msg_cloud_link_copied	ბმული დაკოპირდა — ჩასვით ბრაუზერში: {link}
+msg_cloud_no_browser_yet	ამ მოწყობილობაზე ბრაუზერის გახსნა ჯერ ხელმისაწვდომი არ არის.
+msg_cloud_no_browser	ამ მოწყობილობაზე ბრაუზერის გახსნა ვერ ხერხდება.
+msg_cloud_phone_format	შეიყვანეთ ტელეფონის ნომერი ქვეყნის კოდით, მაგალითად +91 98765 43210.
+msg_cloud_code_wrong	კოდი არასწორია. შეამოწმეთ SMS და ისევ სცადეთ.
+msg_cloud_code_expired	კოდს ვადა გაუვიდა. მოითხოვეთ ახალი.
+msg_cloud_codes_quota	გაიგზავნა ძალიან ბევრი კოდი. სცადეთ მოგვიანებით.
+msg_cloud_email_other_method	ამ ელფოსტას უკვე აქვს Khaynjo ანგარიში შესვლის სხვა მეთოდით. შედით იმ გზით.
+msg_cloud_provider_rejected	პროვაიდერის პასუხი ვერ იქნა მიღებული. ისევ სცადეთ.
+msg_cloud_not_finished	შესვლა ვერ დასრულდა. ისევ სცადეთ.
+msg_cloud_phone_unavailable	ტელეფონით შესვლა ამ ვერსიაში ჯერ ხელმისაწვდომი არ არის.
+msg_cloud_code_not_sent	კოდის გაგზავნა ვერ მოხერხდა.
+msg_cloud_cancelled	შესვლა გაუქმდა.
+msg_cloud_timed_out	შესვლის დრო ამოიწურა. ისევ სცადეთ.
+msg_cloud_answer_mismatch	შესვლის პასუხი არ დაემთხვა. ისევ სცადეთ.
+msg_cloud_provider_refused	პროვაიდერმა უარი თქვა: {why}
+msg_cloud_provider_not_set_up	{provider}-ით შესვლა ამ ვერსიაში არ არის დაყენებული.
+msg_cloud_provider_unavailable	{provider}-ით შესვლა ამ ვერსიაში ხელმისაწვდომი არ არის.
+msg_cloud_provider_not_allowed	{provider}-ით შესვლა არ დაიშვა: {why}
+msg_not_allowed_order	შეკვეთის მიღების უფლება არ გაქვთ
+msg_one_taken_off	ამოღებულია ერთი {item}
+msg_taken_off_order	შეკვეთიდან ამოღებულია: {item}
+msg_item_added	დაემატა: {item}
+msg_item_added_no_price	დაემატა: {item} · ჯერ ფასი არ აქვს — დააყენეთ „მენიუ“ განყოფილებაში
+msg_missing_item	კერძი მენიუში აღარ არის
+msg_table_add_items	{table} — დაამატეთ პოზიციები და დააჭირეთ „KOT-ის გაგზავნა“, ან „დაბეჭდეთ ანგარიში“ / „მიიღეთ გადახდა“
+msg_table_tap_items	{table} — შეეხეთ პოზიციებს, შემდეგ „KOT-ის გაგზავნა“
+msg_table_gone	მაგიდა აღარ არსებობს
+msg_payment_pending	{table} — გადახდა მოლოდინშია. მიიღეთ ის დახლთან; მაგიდა გათავისუფლდება, როცა გადახდა აღირიცხება
+msg_bill_request_for	ანგარიშის მოთხოვნა: {table}
+msg_asking_for_bill	{table} — ანგარიში ითხოვება დახლიდან…
+msg_reprint_not_allowed	ანგარიშის ხელახლა დაბეჭდვის უფლება არ გაქვთ — მიმართეთ მფლობელს
+msg_print_bills_not_allowed	ანგარიშების დაბეჭდვის უფლება არ გაქვთ — მიმართეთ მფლობელს
+msg_bill_printed_guests	ანგარიში დაიბეჭდა — მიიღეთ გადახდა, როცა სტუმრები გადაიხდიან
+msg_printing_at_counter	ანგარიში იბეჭდება დახლთან…
+msg_bill_not_printed	ანგარიში ვერ დაიბეჭდა ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — ღია ანგარიში ჯერ არ არის
+msg_bill_on_screen	ანგარიში ეკრანზეა — დაბეჭდეთ ხელსაწყოთა ზოლიდან, როცა მზად იქნებით
+msg_table_occupied	{table} დაკავებულია — სტუმრები სხედან
+msg_sending	{name} — იგზავნება…
+msg_table_free	{table} თავისუფალია
+msg_undo_printed_not_allowed	დაბეჭდილი ანგარიშის გაუქმების უფლება არ გაქვთ — მიმართეთ მფლობელს
+msg_bill_undone_open	{table} — ანგარიში გაუქმდა, მაგიდა ისევ ღიაა
+msg_waiting_to_send	{item} გაგზავნას ელოდება — შეცვლა შესაძლებელი იქნება, როცა სამზარეულო მიიღებს
+msg_not_allowed_sell	გაყიდვის უფლება არ გაქვთ
+msg_cart_empty	კალათა ცარიელია
+msg_send_kot_then_pay	ჯერ გაგზავნეთ ახალი პოზიციები სამზარეულოში („KOT-ის გაგზავნა“), შემდეგ „მიიღეთ გადახდა“
+msg_nothing_to_charge_price	გადასახდელი არაფერია — მიანიჭეთ ამ პოზიციებს ფასი „მენიუ“ განყოფილებაში, ან დაუშვით ₹0 გაყიდვები „პარამეტრები“ განყოფილებაში
+msg_nothing_to_charge_kot	გადასახდელი არაფერია — გაგზავნეთ KOT, შემდეგ ღილაკი „გადახდა“ დახურავს მაგიდას
+msg_closed_nothing_to_charge	{table} დაიხურა — გადასახდელი არაფერია, მაგიდა თავისუფალია
+msg_pay_negative	გადახდის თანხები არ შეიძლება იყოს უარყოფითი
+msg_paid_tip_negative	„მომხმარებელმა გადაიხადა“ და ჩაის ფული არ შეიძლება იყოს უარყოფითი
+msg_paid_short	მომხმარებელმა გადაიხადა {paid}, მაგრამ ნაღდი ნაწილისა და ჩაის ფულისთვის საჭიროა {need}
+msg_type_pay_amounts	ჩაწერეთ თანხები ველებში ნაღდი / UPI / ბარათი / ანგარიშზე, შემდეგ „მიიღეთ გადახდა“
+msg_parts_mismatch	ნაწილების ჯამია {parts}, ანგარიში კი {bill} — შეასწორეთ თანხები
+msg_redeem_needs_customer	აირჩიეთ მომხმარებელი ქულების, საფულის ან ვაუჩერის გამოსაყენებლად
+msg_credit_needs_customer	ანგარიშზე ნაწილს მომხმარებელი სჭირდება — ჩაწერეთ სახელი ან დააჭირეთ „აირჩიე“
+msg_payment_place	გადახდა {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} შენახულია — იგზავნება დახლზე
+msg_billed	გაფორმდა {amount} · {summary}
+msg_customer_name_required	მომხმარებლის სახელი სავალდებულოა
+msg_credit_customer	მომხმარებელი (ანგარიშზე): {name}
+msg_added	დაემატა: {name}
+msg_pick_party_first	ჯერ აირჩიეთ მხარე
+msg_pick_party_or_name	აირჩიეთ მხარე ან ჩაწერეთ სახელი
+msg_bill_number_from_list	ანგარიში # უნდა იყოს ნომერი სიიდან
+msg_no_such_open_bill	ასეთი ღია ანგარიში არ არსებობს
+msg_pick_customer_first	ჯერ აირჩიეთ მომხმარებელი
+msg_customer_not_found	მომხმარებელი ვერ მოიძებნა
+msg_points_whole	ქულები მთელი რიცხვი უნდა იყოს
+msg_points_negative	ქულები არ შეიძლება იყოს უარყოფითი
+msg_points_available	ხელმისაწვდომია მხოლოდ {points} ქულა
+msg_wallet_only_has	საფულეში არის მხოლოდ {amount}
+msg_voucher_empty	ამ ვაუჩერზე აღარაფერი დარჩა
+msg_voucher_above_zero	ვაუჩერის თანხა ნულზე მეტი უნდა იყოს
+msg_nothing_to_redeem	გამოსაყენებელი არაფერია
+msg_till_redeem_cleared	სალაროში არჩეული გამოყენება გასუფთავდა
+msg_not_allowed_wallets	საფულეების შევსების უფლება არ გაქვთ
+msg_not_allowed_vouchers	ვაუჩერების გაცემის უფლება არ გაქვთ
+msg_who_paid	{who}: გადახდილია {amount}
+msg_who_settled_via	{who}: დაიფარა {amount} ({method})
+msg_who_saved_sending	{who}: {amount} შენახულია — იგზავნება დახლზე
+msg_advance_held	ავანსი {amount} ({method}) · ინახება {held}
+msg_paid_debt_cleared	გადახდილია {amount} ({method}) · ვალი დაიფარა · ავანსი {advance}
+msg_settled_via	დაიფარა {amount} ({method})
+msg_paid_still_owes	გადახდილია {amount} ({method}) · დარჩენილი ვალი {owes}
+msg_discount_removed	ფასდაკლება მოიხსნა
+msg_add_items_first	ჯერ დაამატეთ პოზიციები
+msg_discount_reason	მიუთითეთ, რატომ კეთდება ფასდაკლება ანგარიშზე
+msg_discount_applied	გამოყენებულია ფასდაკლება {amount}
+msg_open_table_first	ჯერ გახსენით მაგიდა
+msg_split_companion	გაიყო {n} ცალკე ანგარიშად
+msg_fired_course	კურსი 1 გაიგზავნა სამზარეულოში
+msg_firing_course	კურსი 1 იგზავნება სამზარეულოში…
+msg_tap_line_first	ჯერ შეეხეთ ბილეთის სტრიქონს
+msg_line_not_on_order	ეს სტრიქონი ჯერ არ არის მაგიდის შეკვეთაში — ჯერ დააჭირეთ „KOT-ის გაგზავნა“ ან გახსენით მაგიდა
+msg_line_held	სტრიქონი შეკავებულია
+msg_holding_line	სტრიქონის შეკავება…
+msg_line_held_fire	სტრიქონი შეკავებულია — „KOT-ის გაგზავნა“ მას გამოტოვებს, სანამ არ დააჭერთ „კურსის გაგზავნა სამზარეულოში“
+msg_waiter_call_queued	მიმტანის გამოძახება რიგშია
+msg_calling_waiter	მიმტანის გამოძახება…
+msg_waiter_call_clear	მიმტანის გამოძახება რიგშია — გაასუფთავეთ „სასადილო დარბაზი“ ეკრანზე
+msg_ticket_gone	ბილეთი აღარ არსებობს
+msg_ticket_moved_on	ბილეთი უკვე შემდეგ ეტაპზე გადავიდა
+msg_only_unsent_held	მხოლოდ გაუგზავნელი სტრიქონების შეკავება შეიძლება
+msg_missing_sale	გაყიდვა არ არსებობს
+msg_sale_not_found	გაყიდვა ვერ მოიძებნა
+msg_selected_sale	არჩეულია გაყიდვა {short} — შეცვალეთ სტრიქონები/ჯამი, შემდეგ „შესწორება“
+msg_not_allowed_amend	გაყიდვების შესწორების უფლება არ გაქვთ
+msg_select_sale_first	ჯერ აირჩიეთ გაყიდვა
+msg_amended_on_books	შესწორდა მაღაზიის წიგნებში · ისტორია შენახულია
+msg_amending	სწორდება…
+msg_amended_sale	გაყიდვა შესწორდა · დამრგვალებული სულ {total} · ისტორია შენახულია
+msg_sale_voided_books	გაყიდვა ანულირდა მაღაზიის წიგნებში
+msg_voiding	ანულირება…
+msg_sale_voided	გაყიდვა ანულირდა
+msg_sale_voided_by	გაყიდვა ანულირდა · დაამტკიცა: {who}
+msg_sale_refunded_books	გაყიდვის თანხა დაბრუნდა მაღაზიის წიგნებში
+msg_refunding	თანხის დაბრუნება…
+msg_sale_refunded	გაყიდვის თანხა დაბრუნდა
+msg_sale_refunded_by	გაყიდვის თანხა დაბრუნდა · დაამტკიცა: {who}
+msg_no_finished_kot	დღეს დასრულებული KOT #{n} არ არის
+msg_no_ticket_to_recall	დასაბრუნებელი დასრულებული ბილეთი არ არის
+msg_ticket_recalled	ბილეთი დაბრუნდა
+msg_whatsapp_opened	WhatsApp-ით გაზიარება გაიხსნა (ინტერნეტი მოწყობილობაზე არასავალდებულოა)
+msg_sending_whatsapp	ანგარიში იგზავნება WhatsApp-ით…
+msg_open_day_close_first	ჯერ გახსენით „დღის დახურვა“
+msg_missing_cart_line	კალათის სტრიქონი არ არსებობს
+msg_type_or_pick_item	ჯერ ჩაწერეთ ან აირჩიეთ პოზიცია
+msg_several_items_called	„{name}“ სახელით ერთზე მეტი პოზიციაა — აირჩიეთ სიიდან.
+msg_pick_item_first	ჯერ აირჩიეთ პოზიცია
+msg_item_no_longer_on_order	ეს პოზიცია შეკვეთაში აღარ არის
+msg_no_table_named	„{name}“ სახელით მაგიდა არ არსებობს
+msg_cancelled_no_slip	{item} გაუქმდა — ჩანს „სამზარეულო“ ეკრანზე; KOT-ის ავტომატური ბეჭდვა გამორთულია, ამიტომ გაუქმების ქვითარი არ დაიბეჭდება
+msg_cancelled_slip	{item} გაუქმდა — სამზარეულო მიიღებს გაუქმების ქვითარს
+msg_charged_again	{item} ხელახლა დაემატა ანგარიშს
+msg_complimentary	{item} უფასოა (NC)
+msg_moved_to	{item} გადატანილია: {table}
+msg_print_cancelled_for	გაუქმების ქვითარი დაიბეჭდა: {place}
+msg_print_again_for	სამზარეულოს ბილეთი ხელახლა დაიბეჭდა: {place}
+msg_send_kot_then_print	ჯერ გაგზავნეთ ახალი პოზიციები სამზარეულოში („KOT-ის გაგზავნა“), შემდეგ „დაბეჭდეთ ანგარიში“
+msg_kot_on_its_way	სამზარეულოს ბილეთი ჯერ კიდევ გზაშია მაღაზიის მოწყობილობისკენ — დააჭირეთ „დაბეჭდეთ ანგარიში“, როცა მივა
+msg_bill_printed_customer	ანგარიში დაიბეჭდა — მიიღეთ გადახდა, როცა მომხმარებელი გადაიხდის
+msg_merged_into	გაერთიანდა: {table}
+msg_moved_to_table	გადატანილია: {table}
+msg_no_modifier_there	იქ დანამატი არ არის
+msg_modifier_removed	მოიხსნა: {label}
+msg_only_in_stock	{item}: მარაგში დარჩა მხოლოდ {left}
+msg_charging	გადახდა ფორმდება — ერთი წამით
+msg_nothing_to_undo	გასაუქმებელი არაფერია
+msg_sale_undone_books	გაყიდვა გაუქმდა მაღაზიის წიგნებში
+msg_undoing	უქმდება…
+msg_undone	გაუქმდა: {id}
+msg_sale_undone_cart	გაყიდვა გაუქმდა — კალათა აღდგა
+msg_rounded_negative	„დამრგვალებული სულ“ არ შეიძლება იყოს უარყოფითი
+msg_zero_sales_off	ნულოვანი ღირებულების გაყიდვები გამორთულია „პარამეტრები“ განყოფილებაში
+msg_rounded_equals_applied	„დამრგვალებული სულ“ უდრის გამოყენებულ ჯამს
+msg_totals_line	ფაქტი {actual} · გამოყენებული {applied} · დამრგვალებული {rounded} · დამრგვალება {round}
+msg_unit_price_set	ერთეულის ფასი დაყენდა · სტრიქონი {total}
+msg_line_applied	სტრიქონი: გამოყენებული {applied} · ფაქტი {actual} · @ უცვლელი {unit}
+msg_discount_range	ფასდაკლება უნდა იყოს 0-დან 100 %-მდე
+msg_discount_format	ჩაწერეთ ფასდაკლება, მაგალითად 10% ან 50
+msg_discount_positive	ფასდაკლება 0-ზე მეტი უნდა იყოს
+msg_not_on_menu_now	{item} ახლა მენიუში არ არის
+msg_sold_out	{item} მონიშნულია როგორც ამოწურული
+msg_negative_price	{item}: ფასი უარყოფითია — შეასწორეთ „მენიუ და პოზიციები“ განყოფილებაში
+msg_out_of_stock	{item} მარაგში აღარ არის
+msg_already_sent_cancel	უკვე გაიგზავნა სამზარეულოში — გააუქმეთ ბილეთიდან
+msg_unit_price_negative	ერთეულის ფასი არ შეიძლება იყოს უარყოფითი
+msg_modifier_name_required	დანამატის სახელი სავალდებულოა
+msg_pick_at_most	{group}: აირჩიეთ არაუმეტეს {n}
+msg_pick_n	{group}: აირჩიეთ {n}
+msg_line_applied_negative	სტრიქონის გამოყენებული ჯამი არ შეიძლება იყოს უარყოფითი
+msg_quantity_positive	რაოდენობა უნდა იყოს > 0
+msg_total_negative	ჯამი არ შეიძლება იყოს უარყოფითი
+msg_sale_total_negative	გაყიდვის ჯამი არ შეიძლება იყოს უარყოფითი
+msg_needs_approval	{action}: საჭიროა მენეჯერის თანხმობა — შეიყვანეთ მფლობელის ან მენეჯერის PIN
+msg_not_allowed_for	{action}: არ არის ნებადართული თანამშრომლისთვის {who} — მიმართეთ მფლობელს ან მენეჯერს
+msg_right_settle	გადახდის მიღება
+msg_right_cancel_sent	სამზარეულოში გაგზავნილი პოზიციის გაუქმება
+msg_right_complimentary	პოზიციის უფასოდ გაცემა (NC)
+msg_right_move_table	მაგიდების გადატანა ან გაერთიანება
+msg_right_reprint	ანგარიშის ხელახლა დაბეჭდვა
+msg_right_discount	ფასდაკლების გაკეთება
+msg_table_not_found	მაგიდა ვერ მოიძებნა
+msg_kitchen_not_allowed	ამ სამზარეულოს გამოყენების უფლება არ გაქვთ: {name}
+msg_tables_kitchen_off	სამზარეულოს ბილეთების გასაგზავნად ჩართეთ „სასადილო მაგიდები და სამზარეულო“ „პარამეტრები“ განყოფილებაში
+msg_nothing_new_to_send	გასაგზავნი ახალი არაფერია — ჯერ შეეხეთ პოზიციებს
+msg_no_combo_scheme	ამ პოზიციისთვის ფიქსირებული კომბო არ არსებობს
+msg_combo_item_not_found	კომბოს პოზიცია ვერ მოიძებნა
+msg_cancel_reason	მიუთითეთ გაუქმების მიზეზი (მაგ. სტუმარმა გადაიფიქრა, მარაგში არ არის)
+msg_already_cancelled	უკვე გაუქმებულია
+msg_cancel_qty_range	გააუქმეთ 1-დან გაგზავნილ რაოდენობამდე
+msg_mark_sent_first	ჯერ მონიშნეთ ერთი ან მეტი გაგზავნილი კერძი
+msg_item_already_cancelled	{item} უკვე გაუქმებულია
+msg_marked_same_order	მონიშნული კერძები ერთსა და იმავე ღია შეკვეთაში უნდა იყოს
+msg_invalid_line_total	სტრიქონის ჯამი არასწორია
+msg_cancelled_not_on_bill	გაუქმებული პოზიცია ანგარიშში არ არის
+msg_nc_reason	მიუთითეთ, რატომ არის უფასო (მაგ. მფლობელის სტუმარი, საჭმელი დაგვიანდა)
+msg_pick_items_move	აირჩიეთ გადასატანი პოზიციები
+msg_pick_different_table	აირჩიეთ სხვა მაგიდა
+msg_move_one_table	გადაიტანეთ პოზიციები ერთდროულად მხოლოდ ერთი მაგიდიდან
+msg_pick_items_split	აირჩიეთ პოზიციები ცალკე ანგარიშისთვის
+msg_table_no_open_bill	ამ მაგიდას ღია ანგარიში არ აქვს
+msg_leave_one_item	დატოვეთ ამ ანგარიშში მინიმუმ ერთი პოზიცია
+msg_table_no_running	ამ მაგიდას მიმდინარე შეკვეთა არ აქვს
+msg_table_running_merge	ეს მაგიდა დაკავებულია — ორი მაგიდის გასაერთიანებლად გამოიყენეთ „შერწყმა მასში“
+msg_merge_into_running	გააერთიანეთ დაკავებულ მაგიდასთან — ან „გადაადგილება“ თავისუფალ მაგიდაზე
+msg_table_open_bill_settle	ამ მაგიდას ღია ანგარიში აქვს — ჯერ მიიღეთ გადახდა
+msg_nothing_on_table_bill	ამ მაგიდის ანგარიშზე არაფერია
+msg_unsent_table	ამ მაგიდის {unsent} კერძი ჯერ არ არის სამზარეულოში — დააჭირეთ „KOT-ის გაგზავნა“ (ან „კურსის გაგზავნა სამზარეულოში“, ან წაშალეთ ისინი), შემდეგ „დაბეჭდეთ ანგარიში“
+msg_nothing_on_bill	ამ ანგარიშზე არაფერია
+msg_unsent_order	ამ შეკვეთის {unsent} კერძი ჯერ არ არის სამზარეულოში — დააჭირეთ „KOT-ის გაგზავნა“ (ან წაშალეთ ისინი), შემდეგ „დაბეჭდეთ ანგარიში“
+msg_no_running_order_number	დასანომრი მიმდინარე შეკვეთა არ არის
+msg_amounts_negative	თანხები არ შეიძლება იყოს უარყოფითი
+msg_not_allowed_opening_cash	საწყისი ნაღდი ფულის დაყენების უფლება არ გაქვთ
+msg_opening_cash_saved	საწყისი ნაღდი ფული {amount} შენახულია
+msg_shift_closed_matches	ცვლა დაიხურა — უჯრაში თანხა ემთხვევა
+msg_shift_closed_short	ცვლა დაიხურა — დანაკლისი {amount}
+msg_shift_closed_over	ცვლა დაიხურა — ზედმეტი {amount}
+msg_not_allowed_close_day	დღის დახურვის უფლება არ გაქვთ
+msg_day_close_recorded	დღის დახურვა აღირიცხა: {time}
+msg_owner_business_day	სამუშაო დღის შეცვლა მხოლოდ მფლობელს შეუძლია
+msg_item_not_found	პოზიცია ვერ მოიძებნა
+msg_open_report_first	ჯერ გახსენით ანგარიშგება
+msg_csv_copied	CSV დაკოპირდა — ჩასვით თქვენს ელცხრილში
+msg_cloud_unreachable	Khaynjo ღრუბელი მიუწვდომელია — შეამოწმეთ ინტერნეტ-კავშირი
