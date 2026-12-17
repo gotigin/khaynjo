@@ -2369,12 +2369,7 @@ impl App {
 
     /// True when Settings → Khaynjo account is the open panel (sign-in fields there).
     fn cloud_auth_from_settings(&self) -> bool {
-        app_state()
-            .lock()
-            .unwrap()
-            .settings_panel
-            .as_deref()
-            == Some("cloud")
+        app_state().lock().unwrap().settings_panel == Some("cloud")
     }
 
     /// Cancel: the request on its way is waited for no more (its answer is

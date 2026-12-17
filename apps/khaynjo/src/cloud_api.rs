@@ -226,12 +226,8 @@ struct CheckoutBody<'a> {
     /// Which shop this purchase is for (the server requires it for live cloud).
     #[serde(skip_serializing_if = "Option::is_none")]
     books_id: Option<&'a str>,
-    /// Optional public agent id (with `purchase_role`) for commission attribution.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    agent_id: Option<&'a str>,
-    /// sales | support | sales_and_support — required when agent_id is set.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    purchase_role: Option<&'a str>,
+    // No agent id / purchase role: an agent is named at checkout on
+    // khaynjo.com/account, never in the app (it does not sell).
 }
 
 #[derive(Serialize)]
@@ -252,29 +248,6 @@ pub fn start_checkout_configure(
     speed_mbps: Option<f64>,
     books_id: Option<&str>,
 ) -> Result<CheckoutResponse, CloudError> {
-    start_checkout_configure_agent(
-        id_token,
-        plan_id,
-        provider,
-        quota_gb,
-        speed_mbps,
-        books_id,
-        None,
-        None,
-    )
-}
-
-/// Same as `start_checkout_configure`, with optional agent attribution.
-pub fn start_checkout_configure_agent(
-    id_token: &str,
-    plan_id: &str,
-    provider: &str,
-    quota_gb: Option<i32>,
-    speed_mbps: Option<f64>,
-    books_id: Option<&str>,
-    agent_id: Option<&str>,
-    purchase_role: Option<&str>,
-) -> Result<CheckoutResponse, CloudError> {
     bearer_post_json(
         "/v1/billing/checkout",
         id_token,
@@ -284,8 +257,6 @@ pub fn start_checkout_configure_agent(
             quota_gb,
             speed_mbps,
             books_id,
-            agent_id,
-            purchase_role,
         },
     )
 }
