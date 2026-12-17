@@ -1642,6 +1642,8 @@ fn en(key: &str) -> String {
         "footer_local" => "Local SQLite · Free Forever · Zero Cloud",
         "fresh_book_khaynjo" => "Fresh = empty menu (add dishes later in Menu). Book = type opening items and who owes you below.",
         "fresh_selected" => "Fresh selected — catalogue stays empty. Tap Done when ready.",
+        "owner_ready" => "Owner ready — set up your shop",
+        "shop_ready" => "Shop ready — your books are open",
         "gross_word" => "Gross",
         "how_start" => "How do you want to start?",
         "kot_print_help_khaynjo" => "When On, each kitchen prints its own KOT paper as soon as you Send.",

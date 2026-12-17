@@ -5369,7 +5369,8 @@ script_mod! {
     startup() do #(App::script_component(vm)){
         ui: Root{
             main_window := Window{
-                window.title: "Kumkaj"
+                // Startup renames it to `store::APP_LABEL` (restore_window_geom).
+                window.title: "Khaynjo"
                 // First-run desktop default (not a phone frame). Later launches
                 // restore last size/position from window_geom.json in App code.
                 // Layout content still never goes below 360 css px (app_shell).
@@ -5377,7 +5378,7 @@ script_mod! {
                 pass.clear_color: #xF9F4F0
                 caption_bar +: {
                     draw_bg.color: #x9A0E10
-                    // Left cluster in the title bar: size · Kumkaj (not over content).
+                    // Left cluster in the title bar: size · app name (not over content).
                     caption_label: View{
                         width: Fill height: Fill
                         flow: Right
@@ -5395,7 +5396,7 @@ script_mod! {
                             }
                         }
                         label := Label{
-                            text: "Kumkaj"
+                            text: "Khaynjo"
                             draw_text.color: #xffffff
                         }
                     }

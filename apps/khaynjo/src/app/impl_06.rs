@@ -1877,7 +1877,7 @@ impl App {
                 st.nav_forward.clear();
                 st.nav_back.push(Screen::DeviceSetup);
                 st.screen = Screen::Onboard;
-                st.status = "Owner ready — set up your shop".into();
+                st.status = st.t("owner_ready");
                 Ok(held)
             })();
             match result {

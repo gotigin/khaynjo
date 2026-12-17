@@ -846,7 +846,12 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
     }
 
     /// Desktop only: stash last size/position and apply it before CreateWindow.
+    /// Every start, first run included, names the window after the app
+    /// (`APP_LABEL`): the task bar, Alt-Tab and the drawn caption bar. Only
+    /// the saved-size path set it before, so a fresh install's window was
+    /// titled after the old monorepo ("Kumkaj").
     fn restore_window_geom(&self, cx: &mut Cx) {
+        self.ui.window(cx, ids!(main_window)).set_title(cx, store::APP_LABEL);
         if cfg!(target_os = "android") {
             return;
         }

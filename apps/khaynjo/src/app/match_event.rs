@@ -6470,7 +6470,7 @@ impl MatchEvent for App {
                 let mut st = app_state().lock().unwrap();
                 Self::ensure_default_template(&mut st)?;
                 st.onboard_step = 1;
-                st.status = "Fresh selected — empty catalogue; tap Done — open books when ready".into();
+                st.status = st.t("fresh_selected");
                 Ok(())
             })();
             if let Err(e) = result {
@@ -6566,7 +6566,7 @@ impl MatchEvent for App {
                 st.nav_back.clear();
                 st.nav_forward.clear();
                 st.screen = unlocked_home_from(&mut st);
-                st.status = "Shop ready — your books are open".into();
+                st.status = st.t("shop_ready");
                 Ok(())
             })();
             if let Err(e) = result {

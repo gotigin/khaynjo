@@ -277,6 +277,55 @@ mod ux_rules_tests {
         assert!(tap.contains("advance_kot_from"), "the tap only leaves the state it showed");
     }
 
+    /// A new shop's first minutes speak its language: the statuses after
+    /// the Owner PIN, on Start fresh and on Done come from the packs. They
+    /// were English literals until 2026-12-17 ("fresh_selected" was even
+    /// translated in every pack and never shown).
+    #[test]
+    fn first_run_statuses_come_from_the_packs() {
+        let events = include_str!("../app/match_event.rs");
+        let owner = include_str!("../app/impl_06.rs");
+        let st = AppState::boot();
+        for (src, key) in [(events, "fresh_selected"), (events, "shop_ready"), (owner, "owner_ready")] {
+            assert!(src.contains(&format!("st.status = st.t(\"{key}\");")), "{key} is not shown from the packs");
+            assert_ne!(st.t(key), key, "{key} has no English text");
+        }
+        for literal in ["\"Fresh selected —", "\"Shop ready —", "\"Owner ready —"] {
+            assert!(!events.contains(literal) && !owner.contains(literal), "{literal} is English-only");
+        }
+    }
+
+    /// The window is the app's own from the first start: the task bar,
+    /// Alt-Tab and the drawn caption read `APP_LABEL`. A fresh Linux install
+    /// (2026-12-17) showed the old monorepo's "Kumkaj", because only the
+    /// saved-size path of `restore_window_geom` renamed the window.
+    #[test]
+    fn the_window_is_named_after_the_app_from_the_first_start() {
+        assert!(store::APP_LABEL.starts_with("Khaynjo"), "label {}", store::APP_LABEL);
+        let ui = include_str!("../ui_script.rs");
+        let window = ui
+            .split("main_window := Window{")
+            .nth(1)
+            .and_then(|s| s.split("body +: {").next())
+            .unwrap_or("");
+        assert!(window.contains("window.title: \"Khaynjo\""), "the DSL default is the app's name");
+        assert!(!window.contains("\"Kumkaj\""), "no Kumkaj title or caption");
+        let geom = include_str!("../app/impl_05.rs");
+        let restore = geom
+            .split("fn restore_window_geom")
+            .nth(1)
+            .and_then(|s| s.split("fn apply_pending_window_geom_after_create").next())
+            .unwrap_or("");
+        let named = restore
+            .find("set_title(cx, store::APP_LABEL)")
+            .expect("startup names the window after the app");
+        let first_return = restore.find("return;").unwrap_or(usize::MAX);
+        assert!(named < first_return, "named before any early return: a first start has no saved size");
+        let startup = include_str!("../app/main_impl.rs");
+        let on_start = startup.split("if matches!(event, Event::Startup)").nth(1).unwrap_or("");
+        assert!(on_start.contains("self.restore_window_geom(cx)"), "runs at Startup");
+    }
+
     /// Send KOT on the shop device: the line names the kitchens (no
     /// programmer "KOT(s)"), and a paper failure stays red in every language —
     /// the kind is set in code, not guessed from English words.
