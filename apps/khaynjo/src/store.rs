@@ -19641,6 +19641,16 @@ mod staged_catalogue_tests {
             shelf.title
         );
         assert!(index.templates.iter().all(|e| !e.id.is_empty() && !e.title.is_empty()));
+        // Client packs (Rajdhani) stay in catalogue/private-src — never on the
+        // public CDN index (2026-12-17).
+        assert!(
+            index.templates.iter().all(|e| e.id != "rajdhani"),
+            "Rajdhani must not be a public catalogue row"
+        );
+        assert!(
+            !cdn.join("public/templates/rajdhani").is_dir(),
+            "public/templates/rajdhani/ must not be staged"
+        );
     }
 
     #[test]

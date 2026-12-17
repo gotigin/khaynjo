@@ -21,7 +21,7 @@
 # assets/items/SOURCES.md (shelf files replaced because their names lied).
 #
 # After a menu edit: add the new rows here, run this script, then
-#   ./apps/khaynjo/scripts/publish-catalogue.sh --public-rajdhani
+# Do NOT publish Rajdhani to the public catalogue (client pack — Import from device).
 # bash + jq only.
 set -euo pipefail
 

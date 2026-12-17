@@ -4,7 +4,7 @@
 //! restaurant menus — primary `name` plus optional aliases (e.g. English),
 //! listed prices, and photos (`shelf:…` or a file under the template).
 //! Demo folders under `assets/templates/`. Authored packs (Rajdhani) live
-//! under `catalogue/private-src/` and are published onto the public catalogue
+//! under `catalogue/private-src/` (Import from this device — never the public CDN)
 //! list — they are not discovered here.
 
 use std::path::{Path, PathBuf};

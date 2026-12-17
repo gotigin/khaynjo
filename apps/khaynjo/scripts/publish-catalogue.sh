@@ -1,48 +1,43 @@
 #!/usr/bin/env bash
-# Stage Khaynjo catalogue packs into the Makepad site static tree
+# Stage Khaynjo catalogue into the Makepad site static tree
 # (sites/khaynjo/static/v1/catalogue/) — same Firebase deploy as the wasm site.
 #
 # Usage:
 #   ./apps/khaynjo/scripts/publish-catalogue.sh
-#       # sync public/items + stage Khaynjo Full Template
-#   ./apps/khaynjo/scripts/publish-catalogue.sh --public-rajdhani
-#   ./apps/khaynjo/scripts/publish-catalogue.sh --public=<folder>
-#       # a pack under catalogue/private-src/<folder>/, published on the public
-#       # list (public/templates/<id>/). --public-rajdhani is --public=rajdhani.
-#       # "Export template" (`kumkaj-khaynjo --export-template`) writes that tree.
+#       # sync public/items + stage Khaynjo Full Template only
 #
-# One public list (no private codes):
-#   • Khaynjo Full Template (`khaynjo-items`, kind: shelf → all items)
-#   • Optional authored packs (Rajdhani today) — menu + shop_defaults.json
-#
-# Neither is forced: DeviceSetup Skip leaves an empty shop. Café / Khaynjo
-# starter folders are not DeviceSetup chips.
+# Public list is the photo shelf only (`khaynjo-items`).
+# Client packs (e.g. Rajdhani under catalogue/private-src/) are NOT public —
+# they stay on the device via Settings → Import from this device. Publishing
+# them to /v1/catalogue/public was a product bug (2026-12-17).
 #
 # Every pack/items listing carries size + sha256 so devices resume file by file.
-# bash + jq only 
+# bash + jq only
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 APP="$ROOT/apps/khaynjo"
 CDN="$ROOT/sites/khaynjo/static/v1/catalogue"
 SHELF="$APP/assets/items"
-# Authoring only — not scanned by menu_templates / not shipped in the APK.
-# Published packs land on the public list, not under private/{code}/.
+# Authoring only — not scanned by menu_templates / not shipped in the APK /
+# never copied onto the public catalogue index.
 PACK_SRC="$APP/catalogue/private-src"
 
-DO_PUBLIC=0
-PUBLIC_NAME=""
+refuse_client_pack_public() {
+  echo "error: client packs under catalogue/private-src/ are private." >&2
+  echo "  Do not publish them to /v1/catalogue/public (Rajdhani and other shops)." >&2
+  echo "  Hand the pack folder to the shop: Settings → Import from this device." >&2
+  echo "  Authoring tree: $PACK_SRC" >&2
+  exit 1
+}
 
 for arg in "$@"; do
   case "$arg" in
-    --public-rajdhani) DO_PUBLIC=1; PUBLIC_NAME="rajdhani" ;;
-    --public=*) DO_PUBLIC=1; PUBLIC_NAME="${arg#--public=}" ;;
-    --private-rajdhani|--private=*|--code=*)
-      echo "error: private catalogue codes are retired. Use --public-rajdhani or --public=<folder>." >&2
-      exit 1
+    --public-rajdhani|--public=*|--private-rajdhani|--private=*|--code=*)
+      refuse_client_pack_public
       ;;
     -h|--help)
-      sed -n '2,22p' "$0"
+      sed -n '2,18p' "$0"
       exit 0
       ;;
     *)
@@ -57,10 +52,6 @@ for tool in jq rsync sha256sum stat; do
 done
 if [[ ! -d "$SHELF" ]]; then
   echo "Missing shelf $SHELF" >&2
-  exit 1
-fi
-if [[ "$DO_PUBLIC" -eq 1 && ! "$PUBLIC_NAME" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-  echo "--public= takes a folder name under catalogue/private-src/ (a-z, 0-9, -)" >&2
   exit 1
 fi
 
@@ -259,46 +250,26 @@ jq -n --indent 2 '
   }' > "$ITEMS_PACK/template.json"
 echo "  khaynjo-items: shelf (${ITEMS_COUNT} files, ${ITEMS_BYTES} bytes)"
 
-echo "4/4 Public authored pack (optional) + public/index.json …"
-if [[ "$DO_PUBLIC" -eq 1 ]]; then
-  SRC="$PACK_SRC/$PUBLIC_NAME"
-  if [[ ! -f "$SRC/template.json" ]]; then
-    echo "Missing $SRC/template.json (authoring tree; not shipped in the app)" >&2
-    exit 1
-  fi
-  if [[ ! -f "$SRC/shop_defaults.json" ]]; then
-    echo "Missing $SRC/shop_defaults.json — a shop template's defaults must live in the pack" >&2
-    exit 1
-  fi
-  PACK_ID="$(jq -r '.id' "$SRC/template.json")"
-  if [[ ! "$PACK_ID" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-    echo "error: $SRC/template.json id must be a public template id (a-z, 0-9, -)" >&2
-    exit 1
-  fi
-  if [[ "$PACK_ID" == "khaynjo-items" ]]; then
-    echo "error: $PACK_ID is the photo shelf, not an authored pack" >&2
-    exit 1
-  fi
-  DEST="$CDN/public/templates/$PACK_ID"
-  build_pack "$SRC" "$DEST" public
-  echo "Public $PUBLIC_NAME pack → $DEST"
-else
-  echo "  no authored pack (pass --public-rajdhani or --public=<folder> to stage one)"
+echo "4/4 Public index = shelf only; strip leftover client packs …"
+# Never re-list private-src client packs. A prior --public-rajdhani left
+# public/templates/rajdhani/ in the tree and every plain publish re-indexed it.
+while IFS= read -r extra; do
+  [[ -n "$extra" ]] || continue
+  echo "  removing non-shelf public pack: $extra"
+  rm -rf "$extra"
+done < <(find "$CDN/public/templates" -mindepth 1 -maxdepth 1 -type d \
+  ! -name 'khaynjo-items' | LC_ALL=C sort)
+
+jq -s --indent 2 '{schema: 1, templates: map({id, title, blurb, kind, bytes})}' \
+  "$ITEMS_PACK/manifest.json" > "$CDN/public/index.json.tmp"
+mv "$CDN/public/index.json.tmp" "$CDN/public/index.json"
+echo "  index.json: $(jq '.templates | length' "$CDN/public/index.json") public template(s) (shelf only)"
+if jq -e '.templates[] | select(.id == "rajdhani")' "$CDN/public/index.json" >/dev/null 2>&1; then
+  echo "error: rajdhani must not appear on the public catalogue index" >&2
+  exit 1
 fi
 
-# khaynjo-items first, then any other public packs, so the shelf stays a chip
-# beside Rajdhani (and later packs) on the one public list.
-index_files=("$ITEMS_PACK/manifest.json")
-while IFS= read -r man; do
-  [[ -n "$man" ]] || continue
-  index_files+=("$man")
-done < <(find "$CDN/public/templates" -mindepth 2 -maxdepth 2 -name manifest.json \
-  ! -path '*/khaynjo-items/manifest.json' | LC_ALL=C sort)
-jq -s --indent 2 '{schema: 1, templates: map({id, title, blurb, kind, bytes})}' \
-  "${index_files[@]}" > "$CDN/public/index.json.tmp"
-mv "$CDN/public/index.json.tmp" "$CDN/public/index.json"
-echo "  index.json: $(jq '.templates | length' "$CDN/public/index.json") public template(s)"
-
 echo "Done. Site static tree: $CDN"
-echo "Deploy: ./sites/khaynjo/scripts/deploy-firebase.sh"
+echo "Client packs stay in $PACK_SRC — Import from this device only."
+echo "Deploy: ./sites/khaynjo/scripts/deploy-firebase.sh  (needs owner --i-approve-firebase-deploy)"
 echo "Local app test: KHAYNJO_CATALOGUE_DIR=$CDN"

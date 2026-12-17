@@ -39,33 +39,35 @@ Config: `sites/khaynjo/firebase.json`.
 Offline / staging tests: `KHAYNJO_CATALOGUE_DIR` may point at that folder (or
 any mirror with the same layout) so the app reads files without HTTP.
 
-## One public list
+## Public vs client packs (do not mix)
 
-Nothing is forced — DeviceSetup **Skip for now** leaves an empty shop.
-After the shop exists, **Settings → Brand → Shop templates** re-import asks
-**Continue/Cancel** (wipe trading + apply defaults). **Import from this device**
-expects a pack folder with `template.json` (optional `shop_defaults.json`).
-Cloud account login to download private packs is **not** in the app yet.
+**Public** (`/v1/catalogue/public/`) is only the **Khaynjo Full Template** photo
+shelf. Anyone with the app can download it. Skip leaves an empty shop.
+
+**Client packs** (Rajdhani and every other shop under
+`catalogue/private-src/<client>/`) are **private**. They must never appear on
+the public index or under `public/templates/<id>/`. Hand the folder to the
+shop: **Settings → Brand → Shop templates → Import from this device**
+(`template.json` + optional `shop_defaults.json`). Cloud login for private
+packs is **not** in the app yet.
+
+A 2026-11 design that retired “private catalogue codes” and used
+`--public-rajdhani` put Rajdhani on the live public CDN by mistake — that
+path is **forbidden** in `publish-catalogue.sh` (2026-12-17). Staging or
+deploying a client pack to public is a product bug.
 
 | Template | What | Where |
 |---|---|---|
-| **Khaynjo Full Template** | Full dish photo shelf (`kind: shelf`) | `public/index.json` → `khaynjo-items` |
-| **Authored pack** | A shop's menu + `shop_defaults.json` (shop name + logo, staff, tax chrome, KOT, …). **Rajdhani** today. Onboarding applies the whole pack ("{name} App Template"). Menu imports **items only** ("{name} Template"). | `public/templates/<id>/` and a row in `public/index.json` |
+| **Khaynjo Full Template** | Full dish photo shelf (`kind: shelf`) | `public/index.json` → `khaynjo-items` only |
+| **Client pack (e.g. Rajdhani)** | That shop’s menu + `shop_defaults.json` | `catalogue/private-src/<client>/` → **Import from this device** only |
 
-Rajdhani is **not** shipped under `assets/templates/`. Authoring lives in
-`apps/khaynjo/catalogue/private-src/rajdhani/` and is published with
-`publish-catalogue.sh --public-rajdhani`. The install binary has no prestored
-Rajdhani menu or Zahir/Asif/Nawaz names — those come from the downloaded
-pack's `template.json` + `shop_defaults.json`.
+Rajdhani is **not** shipped under `assets/templates/` and **not** on the
+public CDN. Authoring: `apps/khaynjo/catalogue/private-src/rajdhani/`. The
+install binary has no prestored Rajdhani menu or staff names.
 
-Menu photos are chosen by looking at the picture, not by a shared word in
-the filename. The decisions are one table in
-`apps/khaynjo/scripts/fix-rajdhani-images.sh` (bash + jq): English alias →
-a shelf photo (`shelf:folder/file.webp`), a photo that ships with the pack
-(`images/file.webp`, kept in `catalogue/private-src/rajdhani/images/`), or
-nothing. A dish with no honest photo keeps an empty `image` so the tile shows
-initials instead of the wrong food. After a menu edit: add the rows to the
-table, run the script (`--check` only reports), then `--public-rajdhani`.
+Menu photos for Rajdhani: `apps/khaynjo/scripts/fix-rajdhani-images.sh`
+(bash + jq). After a menu edit, run the script (`--check` only reports) —
+do **not** publish the pack to public.
 
 State on 2026-11-26: 121 dishes, all with a photo (0 blanks). Pack
 `images/` holds the Rajdhani-only shots (see that folder’s `SOURCES.md`);
@@ -82,19 +84,20 @@ not been checked picture by picture.
 ```text
 {base}/
   public/
-    index.json
+    index.json                   # shelf only — never client packs
     templates/
       khaynjo-items/             # Full Template pointer (shelf)
         manifest.json
         template.json            # stub
-      rajdhani/                  # authored pack (when published)
-        manifest.json
-        template.json
-        shop_defaults.json       # required when applies_shop_defaults
-        images/{file}.webp
     items/
       index.json
       {folder}/{file}.webp
+
+# Not on the CDN — hand to the shop offline:
+apps/khaynjo/catalogue/private-src/rajdhani/
+  template.json
+  shop_defaults.json
+  images/{file}.webp
 ```
 
 ## `public/index.json` (schema 1)
@@ -109,21 +112,12 @@ not been checked picture by picture.
       "blurb": "Full public dish photo shelf (~1459 dishes). Optional — Skip leaves an empty shop.",
       "kind": "shelf",
       "bytes": 134542458
-    },
-    {
-      "id": "rajdhani",
-      "title": "Rajdhani Menu Template",
-      "blurb": "Non-veg caterers menu — Gujarati names, English aliases, listed prices, photos.",
-      "kind": "app_template",
-      "bytes": 0
     }
   ]
 }
 ```
 
-`bytes` on an authored pack is the pack size from its manifest. The shelf row
-is always listed; authored packs are added by `--public-rajdhani` /
-`--public=<folder>`.
+`bytes` is the shelf size from its manifest. Client packs are **not** rows here.
 
 ## `manifest.json` (schema 1)
 
@@ -156,31 +150,21 @@ is always listed; authored packs are added by `--public-rajdhani` /
 
 ```text
 ./apps/khaynjo/scripts/publish-catalogue.sh
-./apps/khaynjo/scripts/publish-catalogue.sh --public-rajdhani
-./apps/khaynjo/scripts/publish-catalogue.sh --public=<folder>
 ```
 
-Stages the Full Template + items shelf, and optionally builds an authored
-pack from `catalogue/private-src/<folder>/` into `public/templates/<id>/`
-(`id` is the pack's `template.json` id; `--public-rajdhani` =
-`--public=rajdhani`). The pack is merged into `public/index.json` beside
-`khaynjo-items`. The script refuses a pack whose `app` is not `khaynjo`,
-whose staff carry a `pin`, or whose id is `khaynjo-items`. Deploy:
-`./sites/khaynjo/scripts/deploy-firebase.sh`.
+Stages the Full Template + items shelf only. Strips leftover client packs under
+`public/templates/`. `--public-rajdhani` / `--public=<folder>` are **refused**.
+Deploy (owner approval): `./sites/khaynjo/scripts/deploy-firebase.sh --i-approve-firebase-deploy`.
 
 Checks: `cargo test -p kumkaj-khaynjo --lib catalogue_remote` and
 `cargo test -p kumkaj-khaynjo --lib staged_ -- --include-ignored`.
 
-### Shop name and logo in an authored pack (2026-11-14)
+### Shop name and logo in a client pack (2026-11-14)
 
 `shop_defaults.json` may carry `"shop_name"` (the venue title) and
-`"logo_base64"` (the shop mark: a WebP / PNG / JPEG, base64). Applying the App
-Template writes both — the Owner PIN screen and Set up Khaynjo show them, and
-the Owner can change the name there or replace the logo with Choose logo. The
-logo rides **inside** `shop_defaults.json` because a pack ships only
-`template.json`, `shop_defaults.json` and the menu photos `template.json`
-names — the publish script and the downloader stay as they are. The app stores
-it at most 512 px (`Store::VENUE_ICON_MAX_EDGE`), so encode it at 512 px:
+`"logo_base64"` (the shop mark: a WebP / PNG / JPEG, base64). Applying via
+**Import from this device** writes both — the Owner PIN screen and Set up
+Khaynjo show them. Encode logos at most 512 px (`Store::VENUE_ICON_MAX_EDGE`):
 
 ```bash
 # from the client's square logo (local/khaynjo/clients/<client>/…)
@@ -188,38 +172,29 @@ magick logo.jpeg -resize 512x512 -quality 88 logo.webp
 # then set "logo_base64" in catalogue/private-src/<client>/shop_defaults.json to: base64 -w0 logo.webp
 ```
 
-Then publish with `--public-rajdhani` (or `--public=<client>`) and deploy. A
-Menu → Templates re-import (items only) never touches the shop's name or logo.
+Do **not** publish that folder to the public catalogue.
 
 ## Export template — a client's own setup as a pack (2026-11-14)
 
 We can't ask a client for every font size, KOT field and setting. They set the
 shop up on their own device; the shop is then exported as a pack — the same
-three things `catalogue/private-src/<client>/` holds — and we publish it on
-the public list. A new device, branch or reinstall that applies it comes up
-the same. Khaynjo only so far; how the client sends the file to us is still
-open (owner, 2026-11-14), so today the export runs on our side from their books
-(e.g. a backup copy):
+tree `catalogue/private-src/<client>/` holds — and that folder is handed to
+new devices via **Import from this device** (never the public CDN). Khaynjo
+only so far; how the client sends the file to us is still open (owner,
+2026-11-14), so today the export runs on our side from their books:
 
 ```bash
 # a copy is made first — opening books can upgrade them; theirs never change
 ./target/debug/kumkaj-khaynjo --export-template <books.sqlite3 | books folder> \
   apps/khaynjo/catalogue/private-src/<client>
-# what is wrong with a pack, and what changed since the published one
 ./target/debug/kumkaj-khaynjo --check-template apps/khaynjo/catalogue/private-src/<client> \
-  [sites/khaynjo/static/v1/catalogue/public/templates/<id>]
-./apps/khaynjo/scripts/publish-catalogue.sh --public=<client>
-# before deploying: download → apply → export must give back the same pack
-# (absolute paths: cargo runs the test from apps/khaynjo)
-PACK_CDN="$PWD/sites/khaynjo/static/v1/catalogue" PACK_ID=<id> \
-PACK_SOURCE="$PWD/apps/khaynjo/catalogue/private-src/<client>" \
-  cargo test -p kumkaj-khaynjo --lib published_pack -- --ignored
+  [path/to/another/pack]
 ```
 
-That last check is for **exported** packs (format 2). The hand-written
-Rajdhani pack cannot pass it: its rows name shelf photos (`shelf:…`), which
-an export renames by content, and its `shop_defaults.json` is the older
-shape — every row with a photo and most settings read as changed.
+Round-trip checks for **exported** packs (format 2) compare two private-src
+trees — not `public/templates/`. The hand-written Rajdhani pack cannot pass a
+content-hash photo round-trip: its rows name shelf photos (`shelf:…`), which
+an export renames by content, and its `shop_defaults.json` is the older shape.
 
 **Format 2.** Exported packs carry `"format": 2, "app": "khaynjo"` in both
 files (`menu_templates::PACK_FORMAT`). Every new field is optional, so a
