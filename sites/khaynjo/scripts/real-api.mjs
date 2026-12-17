@@ -7,6 +7,9 @@
  *   SITE         http://127.0.0.1:<site>
  *   AUTH_EMU     http://127.0.0.1:<auth>
  *   CHROMIUM     path to chromium (default: chromium)
+ *   OPS_TOKEN    the API's KHAYNJO_OPS_TOKEN (optional): agents are made and
+ *                the agent roles / commission are checked; without it only
+ *                the unknown-agent refusal and "Continue without an agent"
  *
  * Exit 0 only when every check passes. Prints PASS/FAIL lines; last line is
  *   REAL-API SITE RUN OK (N checks)   or   REAL-API SITE RUN FAILED
@@ -23,6 +26,7 @@ const API = (process.env.API || "").replace(/\/$/, "");
 const SITE = (process.env.SITE || "").replace(/\/$/, "");
 const AUTH_EMU = (process.env.AUTH_EMU || "").replace(/\/$/, "");
 const CHROMIUM = process.env.CHROMIUM || "chromium";
+const OPS_TOKEN = process.env.OPS_TOKEN || "";
 
 if (!API || !SITE || !AUTH_EMU) {
   console.error("real-api.mjs: set API, SITE, AUTH_EMU");
@@ -61,6 +65,107 @@ async function api(method, pathName, { token, body } = {}) {
     json = { raw: text };
   }
   return { status: res.status, json };
+}
+
+/** An ops route (agents, commissions) with the API's ops token. */
+async function opsCall(method, pathName, body) {
+  const res = await fetch(`${API}${pathName}`, {
+    method,
+    headers: { "Content-Type": "application/json", "X-Ops-Token": OPS_TOKEN },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = text ? JSON.parse(text) : null;
+  } catch {
+    json = { raw: text };
+  }
+  return { status: res.status, json };
+}
+
+/** Ask `fn` in the page every 100 ms until it is true (false after `tries`). */
+async function waitIn(page, fn, tries = 50) {
+  for (let i = 0; i < tries; i++) {
+    if (await page.evaluate(fn).catch(() => false)) return true;
+    await sleep(100);
+  }
+  return false;
+}
+
+async function click(page, selector) {
+  await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    if (!el) throw new Error(`nothing to click: ${sel}`);
+    el.click();
+  }, selector);
+}
+
+/** The optional agent step of /account as the owner sees it. */
+async function agentUi(page) {
+  return page.evaluate(() => {
+    const status = document.getElementById("agent-lookup-status");
+    return {
+      shown: document.getElementById("card-agent")?.hidden === false,
+      status: status && !status.hidden ? status.textContent || "" : "",
+      chips: [...document.querySelectorAll("#agent-role-chips .agent-role-chip")].map((c) =>
+        (c.textContent || "").trim()
+      ),
+      rolesShown: document.getElementById("agent-role-wrap")?.hidden === false,
+    };
+  });
+}
+
+async function lookUpAgent(page, agentId) {
+  await page.evaluate((id) => {
+    const input = document.getElementById("acct-agent-id");
+    input.value = id;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("btn-agent-lookup").click();
+  }, agentId);
+  for (let i = 0; i < 30; i++) {
+    await sleep(100);
+    const ui = await agentUi(page);
+    if (ui.status || ui.chips.length) return ui;
+  }
+  return agentUi(page);
+}
+
+/** /shop: the Books id field, the painted cart and what the tab keeps. */
+async function shopFieldAndCart(page) {
+  return page.evaluate(() => {
+    let stored = 0;
+    try {
+      const v = JSON.parse(localStorage.getItem("kumkaj.cloud.cart.khaynjo.v4") || "[]");
+      stored = Array.isArray(v) ? v.length : 0;
+    } catch {
+      stored = -1;
+    }
+    let kept = "";
+    try {
+      kept = sessionStorage.getItem("kumkaj.cloud.shop.books.khaynjo") || "";
+    } catch {
+      kept = "?";
+    }
+    return {
+      books: String(document.getElementById("shop-books-id")?.value || ""),
+      rows: document.querySelectorAll("#shop-cart-lines .shop-cart-row").length,
+      kept,
+      stored,
+    };
+  });
+}
+
+/** /shop: put live cloud (10 GB / 2.5 Mbps) in the cart for the field's shop. */
+async function addLiveCloud(page) {
+  await page.evaluate(() => {
+    const add = [...document.querySelectorAll("#shop-catalog .btn-primary")].find((b) =>
+      /add to cart/i.test(b.textContent || "")
+    );
+    if (!add) throw new Error("no Add to cart on live cloud");
+    add.click();
+  });
+  await sleep(300);
 }
 
 /** Minimal CDP session over Chromium's remote debugging port. */
@@ -305,6 +410,23 @@ async function main() {
     );
     assert("shop strips books= from the address", !shopState.href.includes("books="), shopState.href);
     assert("shop paints catalog and cart chrome", shopState.catalogKids >= 1 && shopState.hasCheckout);
+    // The id is kept for the tab, not read again from an address: a reload
+    // keeps it; a field the owner emptied stays empty after a reload.
+    await page.goto(`${SITE}/shop`);
+    await sleep(500);
+    const reloaded = await shopFieldAndCart(page);
+    assert("a reload keeps the tab's Books id", reloaded.books.toLowerCase() === booksId, JSON.stringify(reloaded));
+    await page.evaluate(() => {
+      const field = document.getElementById("shop-books-id");
+      field.value = "";
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await page.goto(`${SITE}/shop`);
+    await sleep(500);
+    const emptied = await shopFieldAndCart(page);
+    assert("an emptied Books id stays empty after a reload", emptied.books === "" && emptied.kept === "", JSON.stringify(emptied));
+    await page.goto(`${SITE}/shop?books=${booksId}`);
+    await sleep(500);
 
     // Add live cloud (defaults 10 GB / 2.5 Mbps) and Checkout that line.
     await page.evaluate(() => {
@@ -326,6 +448,55 @@ async function main() {
       if (!pay) throw new Error("no per-line Checkout");
       pay.click();
     });
+    // The account page asks for an optional agent before payment
+    // (docs/CLOUD_PLANS.md § agents): nothing starts until the owner goes on,
+    // with an agent or without one.
+    const gateShown = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
+    assert("checkout stops at the optional agent step", gateShown);
+    const nobody = await lookUpAgent(page, `ag_nobody_${Date.now()}`);
+    assert(
+      "an unknown agent id is refused, no role offered",
+      /no active agent/i.test(nobody.status) && nobody.chips.length === 0 && !nobody.rolesShown,
+      JSON.stringify(nobody)
+    );
+    const tag = Date.now().toString(36);
+    const agents = { sales: `ag_s_${tag}`, support: `ag_sup_${tag}`, sales_and_support: `ag_ss_${tag}` };
+    if (OPS_TOKEN) {
+      for (const [agentType, agentId] of Object.entries(agents)) {
+        const made = await opsCall("POST", "/v1/ops/agents", {
+          agent_id: agentId,
+          agent_type: agentType,
+          login_email: `${agentId}@example.test`,
+          display_name: `Smoke ${agentType}`,
+        });
+        assert(`ops makes a ${agentType} agent`, made.status === 200 || made.status === 201, `${made.status} ${JSON.stringify(made.json)}`);
+      }
+      // A shop's first purchase: the roles follow the agent's type.
+      for (const [agentType, want] of [
+        ["sales", ["Sales"]],
+        ["support", ["Support"]],
+        ["sales_and_support", ["Sales", "Support", "Sales & Support"]],
+      ]) {
+        const ui = await lookUpAgent(page, agents[agentType]);
+        assert(`first purchase: a ${agentType} agent offers ${want.join(" / ")}`, JSON.stringify(ui.chips) === JSON.stringify(want), JSON.stringify(ui));
+      }
+      // Several roles: none is picked for the owner.
+      await click(page, "#btn-agent-continue");
+      await sleep(500);
+      const unpicked = await agentUi(page);
+      assert("going on without picking a role is refused", unpicked.shown && /choose how/i.test(unpicked.status), JSON.stringify(unpicked));
+      await page.evaluate(() => {
+        const chip = [...document.querySelectorAll("#agent-role-chips .agent-role-chip")].find(
+          (c) => (c.textContent || "").trim() === "Sales & Support"
+        );
+        if (!chip) throw new Error("no Sales & Support chip");
+        chip.click();
+      });
+      await click(page, "#btn-agent-continue");
+    } else {
+      console.log("SKIP agent roles and commission (OPS_TOKEN not set)");
+      await click(page, "#btn-agent-skip");
+    }
     // Account page auto-checkout (mock) after sign-in session is still there.
     await sleep(2000);
     const afterPay = await page.evaluate(async () => {
@@ -362,6 +533,67 @@ async function main() {
     assert("entitlement is 10 GB / 2.5 Mbps", ent.quota_gb === 10 && Number(ent.speed_mbps) === 2.5, JSON.stringify(ent));
     assert("messaging_allowed is true", status.json?.messaging_allowed === true, JSON.stringify(status.json));
 
+    if (OPS_TOKEN) {
+      // Gotigin owes the agent 20 % of the price for sales & support.
+      const owed = await opsCall("GET", "/v1/ops/commissions?limit=500");
+      const entry = (owed.json?.entries || []).find((e) => e.books_id === booksId);
+      assert(
+        "commission: the sales & support agent is owed 20 % of ₹10,000.05",
+        entry &&
+          entry.agent_id === agents.sales_and_support &&
+          entry.purchase_role === "sales_and_support" &&
+          entry.rate_bps === 2000 &&
+          entry.selling_price_paise === 1000005 &&
+          entry.owed_paise === 200001,
+        JSON.stringify(entry || owed.json)
+      );
+
+      // The same shop again (a renewal): a sales agent has no role left, a
+      // sales & support agent only Support — and the API refuses the rest.
+      await page.goto(`${SITE}/shop?books=${booksId}`);
+      await sleep(600);
+      await addLiveCloud(page);
+      await page.evaluate(() => document.querySelector("#shop-cart-lines .btn-primary")?.click());
+      const again = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
+      assert("a renewal stops at the agent step too", again);
+      const sales = await lookUpAgent(page, agents.sales);
+      assert(
+        "renewal: a sales agent has no role for this shop",
+        sales.chips.length === 0 && /no purchase role/i.test(sales.status),
+        JSON.stringify(sales)
+      );
+      const both = await lookUpAgent(page, agents.sales_and_support);
+      assert("renewal: a sales & support agent offers Support only", JSON.stringify(both.chips) === JSON.stringify(["Support"]), JSON.stringify(both));
+      const forced = await api("POST", "/v1/billing/checkout", {
+        token: tokenA,
+        body: {
+          plan_id: "live_cloud",
+          books_id: booksId,
+          quota_gb: 10,
+          speed_mbps: 2.5,
+          provider: "mock",
+          agent_id: agents.sales_and_support,
+          purchase_role: "sales",
+        },
+      });
+      assert(
+        "renewal: the API refuses a role the agent no longer has",
+        forced.status === 400 && forced.json?.code === "agent_role_not_allowed",
+        `${forced.status} ${JSON.stringify(forced.json)}`
+      );
+      await click(page, "#btn-agent-skip");
+      await sleep(2000);
+      const renewed = await page.evaluate(() => {
+        try {
+          const v = JSON.parse(localStorage.getItem("kumkaj.cloud.cart.khaynjo.v4") || "[]");
+          return Array.isArray(v) ? v.length : -1;
+        } catch {
+          return -1;
+        }
+      });
+      assert("a renewal without an agent is paid and leaves the cart", renewed === 0, String(renewed));
+    }
+
     // Unknown shop id: add to cart on shop, checkout, expect refusal; cart keeps the line.
     const ghost = randomUUID();
     await page.goto(`${SITE}/shop?books=${ghost}`);
@@ -376,6 +608,9 @@ async function main() {
     await page.evaluate(() => {
       document.querySelector("#shop-cart-lines .btn-primary")?.click();
     });
+    const ghostGate = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
+    assert("unknown shop: the agent step comes first", ghostGate);
+    await click(page, "#btn-agent-skip");
     await sleep(2000);
     const ghostUi = await page.evaluate(() => {
       const err =
@@ -393,22 +628,46 @@ async function main() {
     });
     assert(
       "unknown shop id checkout fails with a visible error",
-      /checkout failed|not found|books|shop/i.test(ghostUi.err) || ghostUi.cartLen >= 1,
+      ghostUi.err.trim().length > 0,
       JSON.stringify(ghostUi)
     );
     // Line stays when refused (account page should not remove it on refusal).
     assert("refused checkout keeps the cart line", ghostUi.cartLen >= 1, JSON.stringify(ghostUi));
 
+    // Sign out from the shop page's own menu: the Books id and the cart go,
+    // and a reload does not bring them back.
+    await page.goto(`${SITE}/shop`);
+    await sleep(800);
+    const beforeOut = await shopFieldAndCart(page);
+    assert(
+      "before sign-out the shop shows the tab's Books id and the cart",
+      beforeOut.books === ghost && beforeOut.rows >= 1,
+      JSON.stringify(beforeOut)
+    );
+    const avatar = await waitIn(page, () => !!document.querySelector(".site-auth-avatar"), 80);
+    assert("the shop page shows the signed-in menu", avatar);
+    await click(page, ".site-auth-avatar");
+    await sleep(200);
+    await click(page, ".site-auth-logout");
+    await sleep(1000);
+    const afterOut = await shopFieldAndCart(page);
+    assert(
+      "shop sign-out empties the Books id and the cart",
+      afterOut.books === "" && afterOut.rows === 0 && afterOut.kept === "" && afterOut.stored === 0,
+      JSON.stringify(afterOut)
+    );
+    await page.goto(`${SITE}/shop`);
+    await sleep(800);
+    const afterOutReload = await shopFieldAndCart(page);
+    assert(
+      "after a reload they stay empty",
+      afterOutReload.books === "" && afterOutReload.rows === 0,
+      JSON.stringify(afterOutReload)
+    );
+
     // Another account cannot entitle the first shop.
-    await page.evaluate(async () => {
-      try {
-        const auth = window.__SITE_AUTH__;
-        if (auth && typeof auth.signOut === "function") await auth.signOut();
-      } catch {
-        /* ignore */
-      }
-    });
-    await sleep(300);
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => typeof window.__SITE_REGISTER_EMAIL__ === "function", 50);
     const registeredB = await page.evaluate(
       async (em, pw) => {
         try {
@@ -443,6 +702,46 @@ async function main() {
       statusAgain.json?.entitlement?.plan_id === "live_cloud" &&
         statusAgain.json?.entitlement?.state === "live",
       JSON.stringify(statusAgain.json?.entitlement)
+    );
+
+    // Sign out on the account page: the shop page shows no Books id and no
+    // cart afterwards, also after a reload.
+    await page.goto(`${SITE}/shop?books=${booksId}`);
+    await sleep(600);
+    await addLiveCloud(page);
+    const beforeAcctOut = await shopFieldAndCart(page);
+    assert(
+      "account B has a Books id and a cart line on the shop",
+      beforeAcctOut.books.toLowerCase() === booksId && beforeAcctOut.rows === 1,
+      JSON.stringify(beforeAcctOut)
+    );
+    await page.goto(`${SITE}/account`);
+    const outButton = await waitIn(
+      page,
+      () => {
+        const b = document.getElementById("btn-signout");
+        return !!b && b.offsetParent !== null;
+      },
+      80
+    );
+    assert("the account page shows Sign out", outButton);
+    await click(page, "#btn-signout");
+    await sleep(1000);
+    await page.goto(`${SITE}/shop`);
+    await sleep(800);
+    const afterAcctOut = await shopFieldAndCart(page);
+    assert(
+      "account sign-out empties the shop's Books id and cart",
+      afterAcctOut.books === "" && afterAcctOut.rows === 0 && afterAcctOut.kept === "" && afterAcctOut.stored === 0,
+      JSON.stringify(afterAcctOut)
+    );
+    await page.goto(`${SITE}/shop`);
+    await sleep(800);
+    const afterAcctReload = await shopFieldAndCart(page);
+    assert(
+      "and they stay empty after a reload",
+      afterAcctReload.books === "" && afterAcctReload.rows === 0,
+      JSON.stringify(afterAcctReload)
     );
 
     // Expected 400s from refused checkouts show up as Chromium "Failed to load
