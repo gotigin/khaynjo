@@ -106,6 +106,10 @@ cleanup() {
     kill "$XVFB_PID" 2>/dev/null || true
     wait "$XVFB_PID" 2>/dev/null || true
   fi
+  if [[ -n "${PULSE_PID:-}" ]] && kill -0 "$PULSE_PID" 2>/dev/null; then
+    kill "$PULSE_PID" 2>/dev/null || true
+    wait "$PULSE_PID" 2>/dev/null || true
+  fi
 }
 trap cleanup EXIT
 
@@ -130,6 +134,38 @@ done
 if [[ ! -S "/tmp/.X11-unix/X${DISP_NUM}" ]]; then
   echo "Xvfb failed to create $DISP" >&2
   exit 1
+fi
+
+# Private sound server, like the private display. Makepad asks PulseAudio for
+# audio devices at start; on a box with no sound server (headless CI, a
+# container) it logs "[E] PulseAudio: pa_context_connect failed … using ALSA
+# only", which the log scan below counts as a runtime error. With pulseaudio
+# installed the run gets its own null sink: no sound on the desktop's
+# speakers, and the same audio path a shop PC with sound has.
+PULSE_PID=""
+PULSE_DIR="$OUT/pulse"
+AUDIO_ENV=()
+if command -v pulseaudio >/dev/null 2>&1; then
+  rm -rf "$PULSE_DIR"
+  mkdir -p "$PULSE_DIR"
+  PULSE_RUNTIME_PATH="$PULSE_DIR" HOME="$PULSE_DIR" \
+    pulseaudio -n --daemonize=no --exit-idle-time=-1 --use-pid-file=no \
+    -L "module-native-protocol-unix socket=$PULSE_DIR/native auth-anonymous=1" \
+    -L module-null-sink >"$PULSE_DIR/log" 2>&1 &
+  PULSE_PID=$!
+  for _ in $(seq 1 50); do
+    [[ -S "$PULSE_DIR/native" ]] && break
+    sleep 0.1
+  done
+  if [[ -S "$PULSE_DIR/native" ]]; then
+    AUDIO_ENV=(PULSE_SERVER="unix:$PULSE_DIR/native")
+    echo "private sound server: $PULSE_DIR/native"
+  else
+    echo "note: private PulseAudio did not start — see $PULSE_DIR/log" >&2
+  fi
+else
+  echo "note: pulseaudio is not installed; with no sound server running the" \
+    "app logs a PulseAudio [E] line and this smoke fails (apt install pulseaudio)" >&2
 fi
 
 take_shot() {
@@ -231,6 +267,7 @@ smoke_one() {
     KUMKAJ_SMOKE_AUTO_SERVER=1 \
     KUMKAJ_SMOKE_AUTO_UNLOCK=1234 \
     "${script_env[@]}" \
+    "${AUDIO_ENV[@]}" \
     RUST_BACKTRACE=1 \
     "$exe" >"$log" 2>&1 &
   APP_PID=$!

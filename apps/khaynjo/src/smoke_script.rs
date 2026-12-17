@@ -560,17 +560,30 @@ impl App {
                         .books_cards
                         .as_ref()
                         .ok_or("Day book cards still empty after open")?;
-                    let want = st.money(Money(sale.total_paise));
-                    if cards.money_in != want {
+                    // Compare with every bill the Sales side counts today, not
+                    // only the last one: the seeded books already hold a paid
+                    // table bill, so Money in is that bill plus this one. A
+                    // stale card still shows the figure from before the sale.
+                    let today = store.today_totals()?;
+                    if today.revenue_paise < sale.total_paise {
                         return Err(format!(
-                            "Day book Money in {} != Sales {} (stale facet cache?)",
-                            cards.money_in, want
+                            "Sales today {} leaves out the bill just paid ({})",
+                            st.money(Money(today.revenue_paise)),
+                            st.money(Money(sale.total_paise))
                         ));
                     }
-                    if sale.pay_method == "cash" && cards.cash != want {
+                    let want = st.money(Money(today.revenue_paise));
+                    if cards.money_in != want {
                         return Err(format!(
-                            "Day book Cash {} != Sales cash {}",
-                            cards.cash, want
+                            "Day book Money in {} != Sales today {} over {} bills (stale facet cache?)",
+                            cards.money_in, want, today.sale_count
+                        ));
+                    }
+                    let want_cash = st.money(Money(today.cash_paise));
+                    if cards.cash != want_cash {
+                        return Err(format!(
+                            "Day book Cash {} != Sales cash today {}",
+                            cards.cash, want_cash
                         ));
                     }
                     Ok(())

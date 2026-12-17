@@ -1018,6 +1018,12 @@ impl App {
             self.maybe_smoke_auto_unlock(cx);
             self.tick_smoke_script(cx);
         }
+        if matches!(event, Event::WindowGotFocus(_) | Event::Resume) {
+            // Back from khaynjo.com/shop (or anywhere): a shop with no live
+            // cloud is asked again now, so a plan just bought starts syncing
+            // without the quarter-hour wait. No app_state() lock held here.
+            wake_cloud_sync_on_return();
+        }
         if matches!(event, Event::WindowGeomChange(_)) {
             let restoring = self.apply_pending_window_geom_after_create(cx);
             self.enforce_min_desktop_window_size(cx);

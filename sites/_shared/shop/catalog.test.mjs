@@ -83,7 +83,14 @@ assert.equal(liveCloudPaise(10, 2.5), 1_000_005);
 assert.equal(liveCloudPaise(11, 3.0), 17 * 66_667);
 assert.equal(PRICING.stepQuotaGb, 1);
 assert.equal(PRICING.stepSpeedMbps, 0.5);
-assert.equal(formatInrPaise(1_000_005), "₹10,000.05/yr ex-tax");
+// Shown in whole rupees, as CLOUD_PLANS.md § 2.2 quotes them and the app
+// does (cloud_api::format_plan_price_inr): the minimum reads ₹10,000 beside
+// "from ₹10,000/yr" on the same page, never ₹10,000.05. The charge itself
+// still follows the unit formula above.
+assert.equal(formatInrPaise(1_000_005), "₹10,000/yr ex-tax");
+assert.equal(formatInrPaise(liveCloudPaise(25, 2.5)), "₹20,000/yr ex-tax");
+assert.equal(formatInrPaise(1_666_675), "₹16,667/yr ex-tax");
+assert.equal(formatInrPaise(123_456_789_00), "₹12,34,56,789/yr ex-tax");
 assert.equal(formatInrPaise(null), "Quote");
 assert.ok(
   !/\bLAN\b/i.test(CLOUD_CATALOG.find((p) => p.id === "free").blurb),

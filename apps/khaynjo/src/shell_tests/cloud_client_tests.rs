@@ -4,7 +4,7 @@ mod cloud_client_tests {
     //! Client's books are its cache of the shop's (`…/client/`), not a shop:
     //! the shop device syncs the shop. A till that kept a cloud session from
     //! an older build had the loop pointed back at that cache on the next UI
-    //! signal, and "Cloud plans / shop" named the cache as the shop to buy
+    //! signal, and "Cloud shop" (then "Cloud plans / shop") named the cache as the shop to buy
     //! for. No cloud is reached here: the loop is marked running, so none
     //! starts.
     use super::*;
@@ -73,6 +73,19 @@ mod cloud_client_tests {
         assert_eq!(target(), Some(open_path(&shop)));
         ensure_cloud_sync_loop(open_path(&client));
         assert_eq!(target(), None, "the loop was pointed at a Client's cache");
+    }
+
+    /// Back from buying live cloud on the website: the loop's quarter-hour
+    /// wait is cut short when the window returns, at most once a minute, and
+    /// never for a shop that is syncing anyway (it asks every 20 seconds).
+    #[test]
+    fn coming_back_to_the_window_asks_a_waiting_shop_again() {
+        let t0 = std::time::Instant::now();
+        let later = |s| t0 + Duration::from_secs(s);
+        assert!(should_wake_on_return(true, None, t0), "first return after a refusal");
+        assert!(!should_wake_on_return(true, Some(t0), later(30)), "twice in a minute");
+        assert!(should_wake_on_return(true, Some(t0), later(60)));
+        assert!(!should_wake_on_return(false, None, t0), "a syncing shop needs no wake");
     }
 
     #[test]

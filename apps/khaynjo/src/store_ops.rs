@@ -1977,7 +1977,7 @@ document.getElementById('send').onclick = async () => {{
 <style>body{{font-family:sans-serif;padding:1rem}}button{{display:block;width:100%;margin:.35rem 0;padding:.75rem;font-size:1.05rem}}
 .note{{opacity:.7;font-size:.9rem}}</style></head>
 <body><h1>Table {label}</h1>
-<p class="note">LAN / restaurant Wi‑Fi only. Guests on mobile data need Kumkaj Cloud later.</p>
+<p class="note">LAN / restaurant Wi‑Fi only. Guests on mobile data cannot reach it.</p>
 <div id="menu"></div><ul id="cart"></ul>
 <button id="add">Add to order</button><pre id="out"></pre>
 <script>

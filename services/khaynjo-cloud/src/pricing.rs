@@ -1,4 +1,4 @@
-//! Kumkaj Cloud configure pricing — docs/CLOUD_PLANS.md.
+//! Khaynjo Cloud configure pricing — docs/CLOUD_PLANS.md.
 //! Same formulas for all four products; Khaynjo enforces them first.
 //!
 //! Commercial revise 2026-12-15:
