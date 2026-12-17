@@ -114,6 +114,53 @@ fn a_message_that_came_translated_finds_its_english() {
     assert_eq!(shown_message("ur", "Cart is empty").text, text);
 }
 
+/// A hole that holds an amount or a count only takes a value with a digit
+/// in it: "…, paid by cash, bank…" is not "{who} paid {amount}". The shop
+/// paying its suppliers ("AP paid …") has words of its own, so no language
+/// reads it as a customer named "AP" paying the shop.
+#[test]
+fn an_amount_hole_takes_only_a_number() {
+    let reason = "Each part must be > 0, paid by cash, bank, UPI/rail, or card";
+    for lang in ["de", "ha", "ko", "hi", "ur"] {
+        let shown = shown_message(lang, reason);
+        assert_eq!((shown.english.as_str(), shown.text.as_str()), (reason, reason), "{lang}");
+        assert_eq!(
+            shown_message(lang, "AP paid ₹500").text,
+            t(lang, "msg_ap_paid").replace("{amount}", "₹500"),
+            "{lang}"
+        );
+        assert_eq!(
+            shown_message(lang, "Ravi paid ₹500").text,
+            t(lang, "msg_who_paid").replace("{who}", "Ravi").replace("{amount}", "₹500"),
+            "{lang}"
+        );
+    }
+}
+
+/// An extra till's request that the shop refused reads as the request's
+/// name, then the reason, each in the person's language. Read as one line,
+/// a name that ends in a value ("Bill request for {table}") would take the
+/// reason into that value, and a language that puts the value mid-sentence
+/// would bury the reason inside a sentence that says the opposite.
+#[test]
+fn a_refused_request_reads_its_name_then_the_reason() {
+    let reason = "Not allowed to use kitchen: Tandoor";
+    for lang in ["de", "fr", "ja", "hi", "ur", "he"] {
+        let why = shown_message(lang, reason).text;
+        assert_ne!(why, reason, "{lang}: the reason is translated");
+        for label in ["Bill request for T4", "Print cancelled for T4", "Print again for T4", "Ravi paid ₹500"] {
+            let name = shown_message(lang, label).text;
+            assert_ne!(name, label, "{lang}: the request's name is translated");
+            for sep in [": ", " — "] {
+                let shown = shown_failure(lang, label, sep, reason);
+                assert_eq!(shown.text, format!("{name}{sep}{why}"), "{lang}");
+                assert_eq!(shown.english, format!("{label}{sep}{reason}"));
+                assert_eq!(classify(&shown.english), SnackKind::Error, "a refusal stays red");
+            }
+        }
+    }
+}
+
 /// Every `msg_*` key can be read back from the code's words: named holes
 /// (a translator sees what goes in), never two side by side, and enough
 /// fixed words around them that `best_match` takes them.

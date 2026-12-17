@@ -376,7 +376,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
         let result = (|| -> Result<String, String> {
             let mut st = app_state().lock().unwrap();
             if st.cart.lines.iter().any(|l| !l.is_sent()) {
-                return Err("Send the new items to the kitchen first (Send KOT), then Print bill".into());
+                return Err("Send the new items to the kitchen first, then Print bill".into());
             }
             let table_id = st.selected_table_id.clone();
             let (action, done, no_paper) = match table_id {

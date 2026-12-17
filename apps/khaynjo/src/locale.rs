@@ -2219,8 +2219,8 @@ fn en(key: &str) -> String {
         "msg_item_added" => "{item} added",
         "msg_item_added_no_price" => "{item} added · it has no price yet — set it on Menu",
         "msg_missing_item" => "Missing item",
-        "msg_table_add_items" => "{table} — add items and Send KOT, or Print bill / Take payment",
-        "msg_table_tap_items" => "{table} — tap items, then Send KOT",
+        "msg_table_add_items" => "{table} — add items and send them to the kitchen, or Print bill / Take payment",
+        "msg_table_tap_items" => "{table} — tap items, then send them to the kitchen",
         "msg_table_gone" => "Table gone",
         "msg_payment_pending" => "{table} — payment pending. Collect at the counter; the table releases when the payment is recorded",
         "msg_bill_request_for" => "Bill request for {table}",
@@ -2231,7 +2231,7 @@ fn en(key: &str) -> String {
         "msg_printing_at_counter" => "Printing the bill at the counter…",
         "msg_bill_not_printed" => "Bill not printed ({error}) · {no_paper}",
         "msg_no_open_bill_yet" => "{table} — no open bill yet",
-        "msg_bill_on_screen" => "Bill on screen — Print from the toolbar when ready",
+        "msg_bill_on_screen" => "Bill on screen — print it from the printer icon on the table card when ready",
         "msg_table_occupied" => "{table} occupied — guests seated",
         "msg_sending" => "{name} — sending…",
         "msg_table_free" => "{table} is free",
@@ -2240,7 +2240,7 @@ fn en(key: &str) -> String {
         "msg_waiting_to_send" => "{item} is waiting to send — it can be changed once the kitchen has it",
         "msg_not_allowed_sell" => "Not allowed to sell",
         "msg_cart_empty" => "Cart is empty",
-        "msg_send_kot_then_pay" => "Send the new items to the kitchen first (Send KOT), then Take payment",
+        "msg_send_kot_then_pay" => "Send the new items to the kitchen first, then Take payment",
         "msg_nothing_to_charge_price" => "Nothing to charge — give these items a price on Menu, or allow ₹0 sales in Settings",
         "msg_nothing_to_charge_kot" => "Nothing to charge — send the KOT, then Pay closes the table",
         "msg_closed_nothing_to_charge" => "{table} closed — nothing to charge, table is free",
@@ -2253,7 +2253,7 @@ fn en(key: &str) -> String {
         "msg_credit_needs_customer" => "Credit part needs a customer — type a name or Pick one",
         "msg_payment_place" => "Payment {amount} · {place}",
         "msg_saved_sending_counter" => "{amount} · {summary} saved — sending to the counter",
-        "msg_billed" => "Billed {amount} · {summary}",
+        "msg_billed" => "Billed {bill_no} · {summary}",
         "msg_customer_name_required" => "Customer name required",
         "msg_credit_customer" => "Credit customer: {name}",
         "msg_added" => "Added {name}",
@@ -2289,13 +2289,13 @@ fn en(key: &str) -> String {
         "msg_fired_course" => "Fired course 1",
         "msg_firing_course" => "Firing course 1…",
         "msg_tap_line_first" => "Tap a line on the ticket first",
-        "msg_line_not_on_order" => "That line is not on the table order yet — Send KOT first or seat the table",
+        "msg_line_not_on_order" => "That line is not on the table order yet — send it to the kitchen first, or seat the table",
         "msg_line_held" => "Line held",
         "msg_holding_line" => "Holding line…",
-        "msg_line_held_fire" => "Line held — Send KOT skips it until Fire course",
+        "msg_line_held_fire" => "Line held — it stays off the kitchen ticket until Fire course",
         "msg_waiter_call_queued" => "Waiter call queued",
         "msg_calling_waiter" => "Calling waiter…",
-        "msg_waiter_call_clear" => "Waiter call queued — clear from Floor ops",
+        "msg_waiter_call_clear" => "Waiter call queued — open calls show under Local ops on the Floor",
         "msg_ticket_gone" => "Ticket gone",
         "msg_ticket_moved_on" => "Ticket moved on",
         "msg_only_unsent_held" => "Only unsent lines can be held",
@@ -2334,7 +2334,7 @@ fn en(key: &str) -> String {
         "msg_moved_to" => "{item} moved to {table}",
         "msg_print_cancelled_for" => "Print cancelled for {place}",
         "msg_print_again_for" => "Print again for {place}",
-        "msg_send_kot_then_print" => "Send the new items to the kitchen first (Send KOT), then Print bill",
+        "msg_send_kot_then_print" => "Send the new items to the kitchen first, then Print bill",
         "msg_kot_on_its_way" => "The kitchen ticket is still on its way to the shop device — Print bill once it is there",
         "msg_bill_printed_customer" => "Bill printed — take payment when the customer pays",
         "msg_merged_into" => "Merged into {table}",
@@ -2365,7 +2365,7 @@ fn en(key: &str) -> String {
         "msg_unit_price_negative" => "Unit price cannot be negative",
         "msg_modifier_name_required" => "Modifier name required",
         "msg_pick_at_most" => "{group}: pick at most {n}",
-        "msg_pick_n" => "{group}: pick {n}",
+        "msg_pick_n" => "{dish}: pick {group}",
         "msg_line_applied_negative" => "Line Applied Total cannot be negative",
         "msg_quantity_positive" => "Quantity must be > 0",
         "msg_total_negative" => "Total cannot be negative",
@@ -2402,13 +2402,13 @@ fn en(key: &str) -> String {
         "msg_table_no_open_bill" => "That table has no open bill",
         "msg_leave_one_item" => "Leave at least one item on this bill",
         "msg_table_no_running" => "That table has no running order",
-        "msg_table_running_merge" => "That table is running — use Merge to join two tables",
-        "msg_merge_into_running" => "Merge into a running table — or Move to a free one",
+        "msg_table_running_merge" => "That table is running — use Merge into it to join two tables",
+        "msg_merge_into_running" => "That table is free — use Move here, or Merge into it on a running table",
         "msg_table_open_bill_settle" => "This table has an open bill — settle it first",
         "msg_nothing_on_table_bill" => "Nothing on this table's bill",
-        "msg_unsent_table" => "{unsent} dish(es) on this table are not with the kitchen yet — Send KOT (or Fire course, or remove them), then Print bill",
+        "msg_unsent_table" => "{unsent} dish(es) on this table are not with the kitchen yet — send them (or Fire course, or remove them), then Print bill",
         "msg_nothing_on_bill" => "Nothing on this bill",
-        "msg_unsent_order" => "{unsent} dish(es) on this order are not with the kitchen yet — Send KOT (or remove them), then Print bill",
+        "msg_unsent_order" => "{unsent} dish(es) on this order are not with the kitchen yet — send them (or remove them), then Print bill",
         "msg_no_running_order_number" => "No running order to number",
         "msg_amounts_negative" => "Amounts cannot be negative",
         // Day book.
@@ -2426,6 +2426,9 @@ fn en(key: &str) -> String {
         // Khaynjo Cloud out of reach: sign-in, token refresh, the sync line
         // (`cloud_api::CLOUD_UNREACHABLE`).
         "msg_cloud_unreachable" => "Can't reach Khaynjo Cloud — check the internet connection",
+        // The shop paid a supplier what it owed (Parties → Pay AP). Its own
+        // key: "{who} paid {amount}" would make the supplier the payer.
+        "msg_ap_paid" => "AP paid {amount}",
         _ => key,
     }
     .into()
@@ -2550,6 +2553,20 @@ pub fn shown_message(lang: &str, msg: &str) -> Shown {
         recent.push((ask, shown.clone()));
     }
     shown
+}
+
+/// What an extra till asked the shop device for (`label`, "Bill request for
+/// T4") and why it was not done (`error`), joined by `sep` (": ", or " — "
+/// when the shop could not be reached). Each part is read on its own: read
+/// as one line, the last hole of the label would take the reason too, and a
+/// language that puts that hole mid-sentence would bury the reason inside it.
+pub fn shown_failure(lang: &str, label: &str, sep: &str, error: &str) -> Shown {
+    let label = shown_message(lang, label);
+    let error = shown_message(lang, error);
+    Shown {
+        english: format!("{}{sep}{}", label.english, error.english),
+        text: format!("{}{sep}{}", label.text, error.text),
+    }
 }
 
 fn read_message(lang: &str, msg: &str) -> Shown {
@@ -2723,11 +2740,42 @@ fn best_match<'p, 'm>(
         if best.as_ref().is_some_and(|(b, _)| b.fixed >= p.fixed) {
             continue;
         }
-        if let Some(values) = hole_values(&p.parts, msg) {
+        if let Some(values) = hole_values(&p.parts, msg)
+            && hole_names(&p.parts)
+                .zip(&values)
+                .all(|(name, value)| !holds_a_number(name) || value.chars().any(char::is_numeric))
+        {
             best = Some((p, values));
         }
     }
     best
+}
+
+/// Holes that always hold an amount or a count. A value with no digit in it
+/// means the words around it only looked alike: "Each part must be > 0, paid
+/// by cash, bank…" is not "{who} paid {amount}".
+fn holds_a_number(hole: &str) -> bool {
+    matches!(
+        hole,
+        "amount"
+            | "n"
+            | "left"
+            | "secs"
+            | "points"
+            | "parts"
+            | "bill"
+            | "paid"
+            | "need"
+            | "owes"
+            | "advance"
+            | "held"
+            | "total"
+            | "applied"
+            | "actual"
+            | "rounded"
+            | "round"
+            | "unsent"
+    )
 }
 
 fn hole_names(parts: &[Part]) -> impl Iterator<Item = &str> {

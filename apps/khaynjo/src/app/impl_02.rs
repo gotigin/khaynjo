@@ -3707,15 +3707,17 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                                 &st.t("queue_waiting").replace("{n}", &waiting.len().to_string()),
                             ));
                             for item in &waiting {
-                                // Why it is still here, in the words the last try got.
+                                // Why it is still here, in the words the last
+                                // try got — each in the person's language.
+                                let label = st.shown(&item.label).text;
                                 let line = if item.attempts > 0 {
                                     let tries = st
                                         .t("queue_tries")
                                         .replace("{n}", &item.attempts.to_string())
-                                        .replace("{e}", item.last_error.trim());
-                                    format!("{} — {tries}", item.label)
+                                        .replace("{e}", &st.shown(item.last_error.trim()).text);
+                                    format!("{label} — {tries}")
                                 } else {
-                                    item.label.clone()
+                                    label
                                 };
                                 rows.push(ReportRow::Line(line));
                             }
@@ -3727,9 +3729,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                             for item in &refused {
                                 rows.push(ReportRow::Line(format!(
                                     "{} ({}) — {}",
-                                    item.label,
+                                    st.shown(&item.label).text,
                                     short_when(&item.created_at),
-                                    item.error
+                                    st.shown(&item.error).text
                                 )));
                             }
                         }

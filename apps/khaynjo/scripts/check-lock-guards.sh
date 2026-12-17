@@ -20,7 +20,7 @@ FNR == 1 { depth=0; guard=0; guarddepth=0; guardline=0 }
   # sync_* / paint_* / show_* repaint helpers lock app_state() too (Settings
   # Standard size and Moklanjo Settings hub hung this way, 2026-11-07).
   # paint_choice_pair only flips two faces and never locks.
-  if (guard && line ~ /self\.(sync_[a-z_]+|paint_[a-z_]+|set_status|show_(warn|ok|snack|error|kind|work_status)|put_(status_line|snack)|go|go_peer)\(cx/ && line !~ /self\.paint_choice_pair\(/ && depth >= guarddepth) {
+  if (guard && line ~ /self\.(sync_[a-z_]+|paint_[a-z_]+|set_status|show_(warn|ok|snack|error|kind|work_status|shown)|put_(status_line|snack)|go|go_peer)\(cx/ && line !~ /self\.paint_choice_pair\(/ && depth >= guarddepth) {
     printf "FLAG %s:%d (guard from %d): %s\n", FILENAME, FNR, guardline, line; flags++
   }
   # app_t() locks app_state() for the language: under a live guard it

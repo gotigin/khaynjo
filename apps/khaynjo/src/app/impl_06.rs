@@ -1696,12 +1696,15 @@ impl App {
             for answer in answers {
                 match answer.reply {
                     Err(e) => {
-                        // The Server's own words, said about what it was.
-                        said = Some(if e.is_offline() {
-                            format!("{} — {e}", answer.label)
-                        } else {
-                            format!("{}: {e}", answer.label)
-                        });
+                        // The Server's own words, said about what it was: the
+                        // request's name and the reason, each read on its own.
+                        let sep = if e.is_offline() { " — " } else { ": " };
+                        said = Some(locale::shown_failure(
+                            &st.locale.language,
+                            &answer.label,
+                            sep,
+                            &e.to_string(),
+                        ));
                         if e.code() == "pair_again" {
                             st.client_paired = false;
                         }
@@ -1720,7 +1723,7 @@ impl App {
                         // table to Bill, the paper did not come out.
                         if !mine.is_empty() && answer.follow == phone::Follow::BillText {
                             receipt = reply["text"].as_str().map(str::to_string);
-                            said = Some(format!("{} · {BILL_ON_TABLE_NO_PAPER}", mine.join("; ")));
+                            said = Some(st.shown(&format!("{} · {BILL_ON_TABLE_NO_PAPER}", mine.join("; "))));
                             continue;
                         }
                         for problem in mine {
@@ -1749,7 +1752,7 @@ impl App {
                             }
                             st.last_receipt = slip.to_string();
                         }
-                        said = Some(status);
+                        said = Some(st.shown(&status));
                         match answer.follow {
                             phone::Follow::Refresh => {}
                             phone::Follow::Quiet => said = None,
@@ -1761,7 +1764,7 @@ impl App {
                             }
                             phone::Follow::Sale => {
                                 if let Ok(sale) = serde_json::from_value::<Sale>(reply) {
-                                    said = Some(format!("Billed {} · {}", sale.invoice_no, answer.done));
+                                    said = Some(st.shown(&format!("Billed {} · {}", sale.invoice_no, answer.done)));
                                     snack = Some((sale.id, answer.done));
                                 }
                             }
@@ -1772,8 +1775,16 @@ impl App {
             st.lan_shown = phone::link_state();
         }
         if !paper.is_empty() {
-            let base = said.take().unwrap_or_default();
-            said = Some(format!("{base} · paper: {}", paper.join("; ")));
+            // The printer's own words stay as they came.
+            let paper = format!("paper: {}", paper.join("; "));
+            let base = said.take().unwrap_or(locale::Shown {
+                english: String::new(),
+                text: String::new(),
+            });
+            said = Some(locale::Shown {
+                english: format!("{} · {paper}", base.english),
+                text: format!("{} · {paper}", base.text),
+            });
         }
         // Reload outside the answer loop so a long SQL pass does not nest
         // under other UI work holding `app_state` (felt like a Client freeze).
@@ -1798,8 +1809,8 @@ impl App {
             st.selected_table_id = Some(tid.clone());
             let _ = st.load_table_cart(&tid);
         }
-        if let Some(msg) = said {
-            self.set_status(cx, msg);
+        if let Some(shown) = said {
+            self.show_shown(cx, shown);
         }
         {
             // A bill's own text beats the status on the receipt line.
@@ -3809,15 +3820,15 @@ impl App {
                 st.picking_table = false;
                 st.picking_from_table_id = None;
                 st.load_table_cart(&t.id)?;
-                st.status = format!("{} — add items and Send KOT, or Print bill / Take payment", t.name);
+                st.status = format!("{} — add items and send them to the kitchen, or Print bill / Take payment", t.name);
             } else {
                 // Floor from nav: open that table's Server ticket as-is.
                 st.picking_from_table_id = None;
                 st.load_table_cart(&t.id)?;
                 st.status = if st.cart.is_empty() {
-                    format!("{} — tap items, then Send KOT", t.name)
+                    format!("{} — tap items, then send them to the kitchen", t.name)
                 } else {
-                    format!("{} — add items and Send KOT, or Print bill / Take payment", t.name)
+                    format!("{} — add items and send them to the kitchen, or Print bill / Take payment", t.name)
                 };
             }
             Ok(Some(picking))
@@ -4225,7 +4236,7 @@ impl App {
                 // (name / qty×rate / totals) — not one WrapLabel paragraph.
                 self.ui.widget(cx, ids!(floor_bill_text)).set_text(cx, &text);
                 self.ui.view(cx, ids!(floor_bill_view)).set_visible(cx, true);
-                self.set_status(cx, "Bill on screen — Print from the toolbar when ready");
+                self.set_status(cx, "Bill on screen — print it from the printer icon on the table card when ready");
             }
             Err(e) => self.set_status(cx, e),
         }

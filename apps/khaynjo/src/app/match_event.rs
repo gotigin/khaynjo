@@ -1743,7 +1743,7 @@ impl MatchEvent for App {
                     && st.cart.lines.iter().any(|l| !l.is_sent())
                 {
                     return Err(
-                        "Send the new items to the kitchen first (Send KOT), then Take payment"
+                        "Send the new items to the kitchen first, then Take payment"
                             .into(),
                     );
                 }
@@ -3343,7 +3343,7 @@ impl MatchEvent for App {
                     .get(idx)
                     .map(|l| l.running_line_id.clone())
                     .filter(|id| !id.is_empty())
-                    .ok_or_else(|| "That line is not on the table order yet — Send KOT first or seat the table".to_string())?;
+                    .ok_or_else(|| "That line is not on the table order yet — send it to the kitchen first, or seat the table".to_string())?;
                 match st.table_action(
                     net::RunningAction::HoldLine {
                         line_id,
@@ -3355,7 +3355,7 @@ impl MatchEvent for App {
                 )? {
                     Acted::Sent => Ok("Holding line…".into()),
                     Acted::Here(_) => {
-                        Ok("Line held — Send KOT skips it until Fire course".into())
+                        Ok("Line held — it stays off the kitchen ticket until Fire course".into())
                     }
                 }
             })();
@@ -3382,7 +3382,7 @@ impl MatchEvent for App {
                     phone::Follow::Refresh,
                 )? {
                     Acted::Sent => Ok("Calling waiter…".into()),
-                    Acted::Here(_) => Ok("Waiter call queued — clear from Floor ops".into()),
+                    Acted::Here(_) => Ok("Waiter call queued — open calls show under Local ops on the Floor".into()),
                 }
             })();
             match result {

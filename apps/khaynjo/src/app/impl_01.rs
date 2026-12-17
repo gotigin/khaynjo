@@ -7,6 +7,12 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
         // In the person's language; the colour comes from what it says in
         // English (a translated "wrong PIN" stays red and shows while locked).
         let shown = app_shown(&msg);
+        self.show_shown(cx, shown);
+    }
+
+    /// A status already read into the person's language (`locale::Shown`):
+    /// the status line, and a toast coloured by its English.
+    fn show_shown(&mut self, cx: &mut Cx, shown: locale::Shown) {
         let kind = snack::classify(&shown.english);
         self.put_status_line(cx, &shown.text);
         if !shown.text.trim().is_empty() {
