@@ -34,6 +34,19 @@ build and `env/<env>.env` OAuth clients allow (`cloud_auth_inapp.rs`). No
 “open the website for other methods” CTA. Website `/account` keeps the same
 provider set for checkout.
 
+**Sign out (app):** **Settings → Khaynjo account → Sign out** — the Owner, on
+the shop device (`cloud_auth::may_sign_out`). On this device it removes the
+session kept beside the shop's books (`cloud_auth.secret`) and the shop's link
+to the account (`cloud_*` meta), stops the sync loop for that shop and
+cancels a sign-in still on its way, so no new sync is sent or fetched. The
+shop's copy in the cloud is kept; the Owner signing in again links it again.
+Staff and Client tills do not see the button (`AppState::sign_out_cloud_on_this_device`).
+
+**Android (app):** Makepad cannot open a browser there yet (`Cx::open_url` is
+a stub), so **Cloud shop** copies the shop's link (`/shop?books=…`) and shows
+it for the owner to paste into a browser, and Google / Microsoft / GitHub
+sign-in is not offered (`cloud_auth::can_open_browser`). Email / password works.
+
 **Implementation:** `services/khaynjo-cloud/src/pricing.rs`; API `/v1/pricing`
 + checkout `quota_gb`/`speed_mbps`; shop dual sliders (1 GB / 0.5 Mbps).
 Paddle configure amounts need `PADDLE_PRODUCT_ID`. See

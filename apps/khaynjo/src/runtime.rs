@@ -257,7 +257,10 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
                 Err(e) => {
                     // Offline is normal for a till; the line says the last
                     // round did not get through, and the loop tries again.
-                    remember_cloud_sync_line(&path, e);
+                    // (Not for a shop signed out while the round ran.)
+                    if cloud_auth::load_session(&path).is_some() {
+                        remember_cloud_sync_line(&path, e);
+                    }
                     false
                 }
             });
@@ -368,6 +371,23 @@ fn retarget_auto_backups(db_path: Option<PathBuf>) {
     auto_backup_target().lock().unwrap().0 = db_path;
 }
 
+/// The shop at `books` was signed out of the cloud on this device
+/// (`AppState::sign_out_cloud_on_this_device`): the loop stops following it
+/// and its last sync line goes, so neither speaks for a shop that no longer
+/// syncs. A round already on its way says nothing when it ends
+/// (`run_cloud_sync_round` finds no session).
+fn stop_cloud_sync_for(books: &Path) {
+    let followed = cloud_sync_loop_target().lock().unwrap().0.clone();
+    if followed.as_deref() == Some(books) {
+        retarget_cloud_sync_loop(None);
+        cloud_sync_asks_later().store(false, std::sync::atomic::Ordering::SeqCst);
+    }
+    let mut line = cloud_sync_line().lock().unwrap();
+    if line.as_ref().is_some_and(|(path, _)| path == books) {
+        *line = None;
+    }
+}
+
 /// After a books switch / Remove: workers must not keep opening the previous
 /// shop. Cloud sync only runs when this path still has a session.
 fn retarget_background_workers_for_books(db_path: Option<PathBuf>) {
@@ -426,6 +446,10 @@ fn run_cloud_sync_round(path: &Path) -> Result<bool, String> {
         return Ok(false);
     }
     let report = cloud_sync::bilateral_catch_up(&store, &session.id_token, true, false)?;
+    if cloud_auth::load_session(path).is_none() {
+        // Signed out on this device while the round ran: no line, no toast.
+        return Ok(false);
+    }
     // No live cloud for this shop, or the cloud keeps it under another
     // account: ask again in a quarter of an hour, not every 20 seconds. (The
     // second has no line of its own: `blocked_reason` stays empty.)

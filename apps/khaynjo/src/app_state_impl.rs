@@ -2556,6 +2556,47 @@ impl AppState {
         true
     }
 
+    /// Settings → Khaynjo account → **Sign out**, by the Owner on the shop
+    /// device (`cloud_auth::may_sign_out`). On this device, for the open
+    /// shop: the session kept beside its books goes, so no sync round sends
+    /// or fetches again; the shop's link to the account goes, so that
+    /// account no longer opens the shop from the Lock screen; a sign-in
+    /// still on its way counts for nothing (Cancel's work) and the typed
+    /// fields empty; the loop stops following the shop and its sync line
+    /// goes. Nothing in the cloud changes: the shop's copy stays under the
+    /// account, and the Owner signing in again links it again. Tested
+    /// without a Makepad `Cx`.
+    fn sign_out_cloud_on_this_device(&mut self) -> Result<(), String> {
+        let store = self.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let books = store.db_path().to_path_buf();
+        let signed_in = cloud_auth::load_session(&books).is_some();
+        let linked = store
+            .cloud_firebase_uid()
+            .ok()
+            .flatten()
+            .is_some_and(|uid| !uid.trim().is_empty());
+        let owner = self.session.as_ref().is_some_and(StaffMember::is_owner);
+        let client =
+            self.device_role == DeviceRole::Client || local_servers::is_client_books(&books);
+        if !cloud_auth::may_sign_out(client, owner, signed_in, linked) {
+            return Err(self.t(if client {
+                "cloud_sign_out_shop_device"
+            } else if !owner {
+                "cloud_sign_out_owner_only"
+            } else {
+                "cloud_sign_out_nothing"
+            }));
+        }
+        // The session first: from here no round can send or fetch.
+        cloud_auth::clear_session(&books);
+        store.clear_cloud_account_meta()?;
+        self.abandon_cloud_auth_work();
+        self.pending_cloud_link = None;
+        self.lock_cloud_fields_stale = true;
+        stop_cloud_sync_for(&books);
+        Ok(())
+    }
+
     /// Sign-in `ticket` was answered. Whatever the answer, the typed password
     /// goes. True only when the answer may still be decided: it is the
     /// sign-in the screen waits for (the latest, not cancelled, not decided

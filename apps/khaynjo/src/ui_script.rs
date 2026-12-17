@@ -12755,6 +12755,9 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             font_size: 13.
                                             visible: false
                                         }
+                                        // The Owner, on the shop device, when signed in or linked
+                                        // (cloud_auth::may_sign_out): drops the session and the link here.
+                                        settings_cloud_sign_out := QuietFitBtn{text: "Sign out" visible: false}
                                         settings_cloud_name := FieldInput{empty_text: "Name (optional)"}
                                         settings_cloud_email := FieldInput{empty_text: "Email"}
                                         settings_cloud_password := FieldInput{

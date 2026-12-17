@@ -1538,6 +1538,9 @@ impl MatchEvent for App {
         {
             self.abandon_cloud_auth(cx);
         }
+        if self.ui.button(cx, ids!(settings_cloud_sign_out)).clicked(actions) {
+            self.sign_out_cloud(cx);
+        }
         // Phone (SMS code) and Google / Microsoft / GitHub, in the app.
         if self.ui.button(cx, ids!(lock_cloud_phone_send)).clicked(actions)
             || self.ui.button(cx, ids!(settings_cloud_phone_send)).clicked(actions)

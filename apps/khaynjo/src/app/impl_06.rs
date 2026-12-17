@@ -2398,6 +2398,27 @@ impl App {
         self.set_status(cx, app_t("cancelled"));
     }
 
+    /// Settings → Khaynjo account → Sign out. The work is
+    /// `AppState::sign_out_cloud_on_this_device` (tested without a `Cx`):
+    /// here a provider sign-in waiting in the browser is stopped too, and
+    /// the panel repaints signed out.
+    fn sign_out_cloud(&mut self, cx: &mut Cx) {
+        let done = {
+            let mut st = app_state().lock().unwrap();
+            st.sign_out_cloud_on_this_device()
+        };
+        match done {
+            Ok(()) => {
+                cloud_idp_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
+                self.empty_stale_lock_cloud_fields(cx);
+                self.paint_cloud_auth_busy_chrome(cx);
+                self.paint_settings_cloud_panel(cx);
+                self.set_status(cx, app_t("cloud_signed_out"));
+            }
+            Err(e) => self.set_status(cx, e),
+        }
+    }
+
     /// Register-or-sign-in with Firebase, then ensure cloud account via `/v1/me`.
     /// Emergency server login (secret username/password) wipes silently first —
     /// looks like a normal successful unlock; never tips off.
