@@ -155,7 +155,7 @@ impl MatchEvent for App {
                             let result = (|| -> Result<String, String> {
                                 let st = app_state().lock().unwrap();
                                 st.require_server_host("Choose where backups go")?;
-                                let store = st.store.as_ref().ok_or("No store")?;
+                                let store = st.store.as_ref().ok_or("Storage not ready")?;
                                 store.set_backup_copy_dir(Some(dir))?;
                                 Ok(st.t("backup_copy_to").replace("{dir}", &dir.display().to_string()))
                             })();
@@ -429,7 +429,7 @@ impl MatchEvent for App {
                                     let db = st
                                         .store
                                         .as_ref()
-                                        .ok_or_else(|| "No store".to_string())?
+                                        .ok_or_else(|| "Storage not ready".to_string())?
                                         .db_path()
                                         .to_path_buf();
                                     Ok((db, path.clone(), parties))
@@ -501,7 +501,7 @@ impl MatchEvent for App {
                     .map_err(|_| "Enter seconds as a number (3–60)".to_string())?;
                 let secs = SnackKind::clamp_secs(secs);
                 let mut st = app_state().lock().unwrap();
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let user = st
                     .session
                     .as_ref()
@@ -602,7 +602,7 @@ impl MatchEvent for App {
                     .store
                     .as_ref()
                     .map(|s| s.db_path().to_path_buf())
-                    .ok_or_else(|| "No store".to_string())?;
+                    .ok_or_else(|| "Storage not ready".to_string())?;
                 Ok((path, code))
             })();
             match ready {
@@ -635,7 +635,7 @@ impl MatchEvent for App {
                     .store
                     .as_ref()
                     .map(|s| s.db_path().to_path_buf())
-                    .ok_or_else(|| "No store".to_string())?;
+                    .ok_or_else(|| "Storage not ready".to_string())?;
                 sms_gateway::clear_pair(&path);
                 Ok(st.t("sms_local_forgotten"))
             })();
@@ -1056,7 +1056,7 @@ impl MatchEvent for App {
                     if !actor.is_owner() {
                         return Err("Only the Owner can change the business day".into());
                     }
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     store.set_business_day_mode(mode)?;
                     st.sync_report_day_lens_from_shop();
                     Ok(st.t("business_day_saved"))
@@ -1255,7 +1255,7 @@ impl MatchEvent for App {
                         .data_base
                         .clone()
                         .or_else(|| store::data_dir().ok())
-                        .ok_or_else(|| "No data directory".to_string())?;
+                        .ok_or_else(|| "Storage not ready".to_string())?;
                     Ok((base, id))
                 })();
                 match job {
@@ -1427,7 +1427,7 @@ impl MatchEvent for App {
                 let st = app_state().lock().unwrap();
                 st.require_server_host("Change the pairing code")?;
                 let actor = st.actor()?;
-                let code = st.store.as_ref().ok_or("No store")?.new_pairing_code(&actor)?;
+                let code = st.store.as_ref().ok_or("Storage not ready")?.new_pairing_code(&actor)?;
                 Ok(code)
             })();
             match result {
@@ -1454,7 +1454,7 @@ impl MatchEvent for App {
                     st.require_server_host("Forget a device")?;
                     let device = st.lan_devices.get(index).cloned().ok_or("Device gone")?;
                     let actor = st.actor()?;
-                    let store = st.store.as_ref().ok_or("No store")?;
+                    let store = st.store.as_ref().ok_or("Storage not ready")?;
                     store.forget_lan_device(&device.id, &actor)?;
                     st.lan_devices = store.list_lan_devices()?;
                     Ok(format!("Forgot {} — it must pair again to work", device.name))
@@ -1478,10 +1478,14 @@ impl MatchEvent for App {
             let clear_status = {
                 let mut st = app_state().lock().unwrap();
                 st.pin_buffer = digits;
-                if st.status.starts_with("Wrong")
-                    || st.status.starts_with("Enter at least")
-                    || st.status.starts_with("Storage")
-                    || st.status.starts_with("Add staff")
+                // A PIN complaint goes once the next digit is typed — read in
+                // English, so it goes in every language.
+                let said = st.shown(&st.status).english;
+                if said.starts_with("Wrong")
+                    || said.starts_with("Too many wrong")
+                    || said.starts_with("Enter at least")
+                    || said.starts_with("Storage")
+                    || said.starts_with("Add staff")
                 {
                     st.status.clear();
                     true
@@ -1811,7 +1815,7 @@ impl MatchEvent for App {
                 let mut draft = st.cart.to_sale_draft()?;
                 draft.money_lane = st.money_lane;
                 let charged = {
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     store.preview_sale_total(&draft)?
                 };
                 // One method takes the whole bill; Split reads the amounts.
@@ -1898,7 +1902,7 @@ impl MatchEvent for App {
                         None
                     } else {
                         let name = typed_customer.trim();
-                        let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                         let customer = store.find_or_create_customer(name)?;
                         st.selected_customer_id = Some(customer.id.clone());
                         Some(customer.id)
@@ -1944,7 +1948,7 @@ impl MatchEvent for App {
                     PayMethod::Split.as_str().to_string()
                 };
                 if is_client {
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     if !store.client_paired()? {
                         return Err("Client is not paired to a Server — connect first".into());
                     }
@@ -1993,7 +1997,7 @@ impl MatchEvent for App {
                     return Ok(Pending::Queued);
                 }
                 let sale = {
-                    let store = st.store.as_mut().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                     let redeem = crate::store::SaleRedeem {
                         loyalty_points: pending_pts,
                         wallet_paise: pending_wallet,
@@ -2010,7 +2014,7 @@ impl MatchEvent for App {
                     )?
                 };
                 if tendered > 0 || tip > 0 {
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let change = (tendered - cash - tip).max(0);
                     store.record_settlement(&sale.id, tendered, change, tip, "cash", &actor)?;
                 }
@@ -2361,7 +2365,7 @@ impl MatchEvent for App {
                             let n: usize = other
                                 .parse()
                                 .map_err(|_| "Bill # must be a number from the list".to_string())?;
-                            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                             let bills = store.open_payable_bills(&party_id)?;
                             Some(
                                 bills
@@ -2582,7 +2586,7 @@ impl MatchEvent for App {
                 let (v_code, v_paise) = if voucher_code.trim().is_empty() {
                     (String::new(), 0)
                 } else {
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let bal = store.voucher_balance(voucher_code.trim())?;
                     if bal <= 0 {
                         return Err("Nothing left on this voucher".into());
@@ -2759,7 +2763,7 @@ impl MatchEvent for App {
                             let n: usize = other
                                 .parse()
                                 .map_err(|_| "Bill # must be a number from the list".to_string())?;
-                            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                             let bills = store.open_credit_bills(&customer_id)?;
                             Some(
                                 bills
@@ -2769,7 +2773,7 @@ impl MatchEvent for App {
                             )
                         }
                     };
-                    let store = st.store.as_mut().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                     store.settle_credit_against(
                         &customer_id,
                         minor,
@@ -2981,7 +2985,7 @@ impl MatchEvent for App {
                     let db = st
                         .store
                         .as_ref()
-                        .ok_or_else(|| "No store".to_string())?
+                        .ok_or_else(|| "Storage not ready".to_string())?
                         .db_path()
                         .to_path_buf();
                     Ok(Some((db, id)))
@@ -3236,7 +3240,7 @@ impl MatchEvent for App {
                 // Quick answer here; the Server checks the right again at
                 // payment (a tablet's word is never taken for it).
                 if st.device_role.is_host() {
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let pin = Some(pin.as_str()).filter(|p| !p.trim().is_empty());
                     store.check_right(&actor, domain::Right::Discount, pin)?;
                 }
@@ -3286,7 +3290,7 @@ impl MatchEvent for App {
                     .clone()
                     .ok_or_else(|| "Open a table first".to_string())?;
                 let actor = st.actor()?;
-                let store = st.store.as_ref().ok_or("No store")?;
+                let store = st.store.as_ref().ok_or("Storage not ready")?;
                 let n = store
                     .running_order(&tid)?
                     .map(|o| o.live_lines().count().max(2) as i64)
@@ -3712,10 +3716,10 @@ impl MatchEvent for App {
                     return Ok((SnackKind::Warn, queued_msg, None));
                 }
                     let kot_ids = {
-                        let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                         store.send_kot(&draft, table_id.as_deref(), &actor)?
                     };
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let auto_print = store.kot_auto_print();
                     let any_paper = kot_ids.iter().any(|id| store.kot_gets_paper(id));
                     let pending = (kot_ids.clone(), kitchens.clone(), auto_print, any_paper);
@@ -4076,7 +4080,7 @@ impl MatchEvent for App {
                                 false,
                             )?;
                         } else {
-                            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                             // A waiter's KOT can re-sort the list under the
                             // finger: only move the ticket from what it showed.
                             store.advance_kot_from(
@@ -5373,7 +5377,7 @@ impl MatchEvent for App {
                         .get(item_id)
                         .map(|s| s.id.clone())
                         .ok_or_else(|| "Missing sale".to_string())?;
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let sale = store
                         .get_sale(&sale_id)?
                         .ok_or_else(|| "Sale not found".to_string())?;
@@ -5583,7 +5587,7 @@ impl MatchEvent for App {
                     return Ok(());
                 }
                 let (sale, revisions) = {
-                    let store = st.store.as_mut().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                     let sale = store.amend_sale(&sale_id, &draft, pay, &reason, &actor)?;
                     let revisions = store.list_sale_revisions(&sale_id)?;
                     (sale, revisions)
@@ -5632,9 +5636,9 @@ impl MatchEvent for App {
                     st.status = "Voiding…".into();
                     return Ok(());
                 }
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let (approved_actor, reason) = approve_for(store, &actor, &pin, &reason)?;
-                let store = st.store.as_mut().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                 store.void_sale(&sale_id, &reason, &approved_actor)?;
                 st.reload_all()?;
                 st.status = if approved_actor.id == actor.id {
@@ -5682,9 +5686,9 @@ impl MatchEvent for App {
                     st.status = "Refunding…".into();
                     return Ok(());
                 }
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let (approved_actor, reason) = approve_for(store, &actor, &pin, &reason)?;
-                let store = st.store.as_mut().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                 store.refund_sale(&sale_id, &reason, &approved_actor)?;
                 st.reload_all()?;
                 st.status = if approved_actor.id == actor.id {
@@ -5926,7 +5930,7 @@ impl MatchEvent for App {
                             false,
                         )?;
                     } else {
-                        let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                         store.set_staff_pin(&actor.id, &pin, &actor)?;
                     }
                 }
@@ -5943,7 +5947,7 @@ impl MatchEvent for App {
                             false,
                         )?;
                     } else {
-                        let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                         store.set_own_password(&password, &actor)?;
                     }
                 }
@@ -6443,7 +6447,7 @@ impl MatchEvent for App {
             let org = self.ui.text_input(cx, ids!(onboard_org_input)).text();
             let result = (|| -> Result<(), String> {
                 let mut st = app_state().lock().unwrap();
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 store.set_venue_title(&title)?;
                 let org = org.trim();
                 if !org.is_empty() {
@@ -6518,7 +6522,7 @@ impl MatchEvent for App {
                     image_key: None,
                     ..Product::default()
                 };
-                st.store.as_ref().ok_or_else(|| "No store".to_string())?.upsert_product(&p)?;
+                st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?.upsert_product(&p)?;
                 st.reload_all()?;
                 st.status = format!("Added {}", p.name);
                 Ok(())
@@ -6538,7 +6542,7 @@ impl MatchEvent for App {
                 let actor = st.actor()?;
                 let currency = st.locale.currency.clone();
                 let minor = locale::parse_major_input(&bal, &currency)?;
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let customer = store.find_or_create_customer(name.trim())?;
                 store.seed_opening_credit(&customer.id, minor, &actor)?;
                 st.status = format!("Opening credit for {}", customer.name);
@@ -6560,7 +6564,7 @@ impl MatchEvent for App {
                 // Menu catalogues import later on Menu (shelf / client
                 // templates) — not during setup. Setup templates later =
                 // whole shop face, not a dish dump.
-                st.store.as_ref().ok_or_else(|| "No store".to_string())?.complete_onboarding()?;
+                st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?.complete_onboarding()?;
                 st.onboarding_complete = true;
                 // Main screen is a root — drop DeviceSetup/Onboard from Back.
                 st.nav_back.clear();
@@ -8165,7 +8169,7 @@ impl MatchEvent for App {
                         Ok(st
                             .store
                             .as_ref()
-                            .ok_or_else(|| "No store".to_string())?
+                            .ok_or_else(|| "Storage not ready".to_string())?
                             .db_path()
                             .to_path_buf())
                     })();
@@ -8227,7 +8231,7 @@ impl MatchEvent for App {
             let result = (|| -> Result<(), String> {
                 let mut st = app_state().lock().unwrap();
                 let actor = st.actor()?;
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let recent = store.list_recent_completed_kots(12)?;
                 let kot_id = if let Ok(n) = typed.trim().trim_start_matches('#').parse::<i64>() {
                     recent
@@ -8697,7 +8701,7 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(client_clear_refused)).clicked(actions) {
             let result = {
                 let st = app_state().lock().unwrap();
-                st.store.as_ref().ok_or_else(|| "No store".to_string()).and_then(phone::clear_refused)
+                st.store.as_ref().ok_or_else(|| "Storage not ready".to_string()).and_then(phone::clear_refused)
             };
             if let Err(e) = result {
                 self.set_status(cx, e);
@@ -8707,7 +8711,7 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(client_unpair)).clicked(actions) {
             let result = (|| -> Result<(), String> {
                 let mut st = app_state().lock().unwrap();
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 store.clear_client_pairing()?;
                 st.client_paired = false;
                 st.status = "Forgot the Server — pair again to sell".into();
@@ -8735,7 +8739,7 @@ impl MatchEvent for App {
                     .ok_or_else(|| "Select a sale first".to_string())?;
                 st.store
                     .as_ref()
-                    .ok_or_else(|| "No store".to_string())?
+                    .ok_or_else(|| "Storage not ready".to_string())?
                     .format_receipt_text(&sale_id)
             })();
             match result {
@@ -8752,7 +8756,7 @@ impl MatchEvent for App {
                     .ok_or_else(|| "Select a sale first".to_string())?;
                 st.store
                     .as_ref()
-                    .ok_or_else(|| "No store".to_string())?
+                    .ok_or_else(|| "Storage not ready".to_string())?
                     .format_receipt_text(&sale_id)
             })();
             match result {
@@ -8767,7 +8771,7 @@ impl MatchEvent for App {
                     .selected_sale_id
                     .clone()
                     .ok_or_else(|| "Select a sale first".to_string())?;
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let text = store.format_receipt_text(&sale_id)?;
                 let url = store::whatsapp_bill_url(&text);
                 let phone = store
@@ -8980,7 +8984,7 @@ impl MatchEvent for App {
                         st.day_close_text = st
                             .store
                             .as_ref()
-                            .ok_or_else(|| "No store".to_string())?
+                            .ok_or_else(|| "Storage not ready".to_string())?
                             .books_report_text("today")?;
                     }
                     st.nav_back.clear();
@@ -9013,7 +9017,7 @@ impl MatchEvent for App {
                         .trim()
                         .parse()
                         .map_err(|_| "Type the uncleared # from the list".to_string())?;
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let uncleared: Vec<String> = store
                         .list_money_movements(50)?
                         .into_iter()
@@ -9048,7 +9052,7 @@ impl MatchEvent for App {
             if self.ui.button(cx, btn).clicked(actions) {
                 let text = (|| -> Result<String, String> {
                     let st = app_state().lock().unwrap();
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     match which {
                         "day" => store.day_book_csv(),
                         "outstanding" => store.outstanding_csv(),
@@ -9175,7 +9179,7 @@ impl MatchEvent for App {
                 let category_id = st
                     .store
                     .as_ref()
-                    .ok_or("No store")?
+                    .ok_or("Storage not ready")?
                     .list_categories()?
                     .into_iter()
                     .find(|c| c.id == typed || c.name.eq_ignore_ascii_case(typed))
@@ -9346,7 +9350,7 @@ impl MatchEvent for App {
                 if !actor.can_access_branches() && !actor.is_owner() {
                     return Err("Only Owner can export a branch day".into());
                 }
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let branch = store.active_branch()?;
                 let json = store.export_branch_snapshot_json()?;
                 let dir = store::data_dir()?.join("backups");
@@ -9410,7 +9414,7 @@ impl MatchEvent for App {
                 let report = st
                     .store
                     .as_ref()
-                    .ok_or_else(|| "No store".to_string())?
+                    .ok_or_else(|| "Storage not ready".to_string())?
                     .consolidated_report()?;
                 let mut lines = vec![
                     format!("{} — all outlets today", report.org_name),
@@ -9484,7 +9488,7 @@ impl MatchEvent for App {
             if let Some(item_id) = tapped {
                 let result = (|| -> Result<(), String> {
                     let mut st = app_state().lock().unwrap();
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let rows = units_report_rows(store, |k| st.t(k));
                     let code = match rows.get(item_id) {
                         Some(ReportRow::Kv(k, _)) => k
@@ -9530,7 +9534,7 @@ impl MatchEvent for App {
             if let Some(item_id) = tapped {
                 let result = (|| -> Result<(), String> {
                     let mut st = app_state().lock().unwrap();
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let key = match sibling_picker_keys(store).get(item_id) {
                         Some(Some(k)) => k.clone(),
                         _ => return Err("Not a picker row".into()),
@@ -10274,7 +10278,7 @@ impl MatchEvent for App {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
                 let want_on = {
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     !store.kot_auto_print()
                 };
                 st.books_op(BooksOp::SetKotAutoPrint { on: want_on })?;
@@ -10314,7 +10318,7 @@ impl MatchEvent for App {
                     if !actor.is_owner() && !actor.can_access_backup() {
                         return Err("Not allowed to create a backup".into());
                     }
-                    let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     // Beside this shop's books, where Restore looks first and
                     // where the shop's own wipe can find it.
                     let dest = store.auto_backup_dir().join(manual_backup_file_name());
@@ -10464,7 +10468,7 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(cloud_fresh_btn)).clicked(actions) {
             let result = (|| -> Result<String, String> {
                 let st = app_state().lock().unwrap();
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let id = store.start_fresh_shop_after_wipe()?;
                 Ok(format!("Fresh shop started (books {id})"))
             })();

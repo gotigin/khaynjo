@@ -427,7 +427,7 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
             } else if let Some(base) = st.data_base.as_ref() {
                 base.join("backups")
             } else {
-                return Err("No data directory".into());
+                return Err("Storage not ready".into());
             }
         };
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
@@ -529,7 +529,7 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
             if let Some(old) = st.pending_backup_copy.take() {
                 let _ = std::fs::remove_file(old);
             }
-            let store = st.store.as_ref().ok_or("No store")?;
+            let store = st.store.as_ref().ok_or("Storage not ready")?;
             let stamp = chrono::Local::now().format("%Y%m%d-%H%M").to_string();
             let file = store.auto_backup_dir().join(format!("copy-{stamp}.sqlite3"));
             let db = store.db_path().to_path_buf();
@@ -593,8 +593,8 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
             let base = st
                 .data_base
                 .clone()
-                .ok_or_else(|| "No data directory".to_string())?;
-            let store = st.store.as_ref().ok_or("No store")?;
+                .ok_or_else(|| "Storage not ready".to_string())?;
+            let store = st.store.as_ref().ok_or("Storage not ready")?;
             let db = store.db_path().to_path_buf();
             let before = store.auto_backup_dir().join(format!(
                 "before-restore-{}.sqlite3",

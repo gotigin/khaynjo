@@ -4,19 +4,33 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
         // `set_status(cx, app_state().lock().unwrap().t(...))` — that keeps the
         // MutexGuard alive across this call and deadlocks here (DEV.md).
         let msg = msg.into();
-        let kind = snack::classify(&msg);
-        self.set_status_line_only(cx, &msg);
-        if !msg.trim().is_empty() {
+        // In the person's language; the colour comes from what it says in
+        // English (a translated "wrong PIN" stays red and shows while locked).
+        let shown = app_shown(&msg);
+        let kind = snack::classify(&shown.english);
+        self.put_status_line(cx, &shown.text);
+        if !shown.text.trim().is_empty() {
             // Locked / pairing: still show Error, Warn, and Success (Wrong PIN,
             // Wrong pairing code, Paired…). Only suppress idle Info noise.
             let unlocked = app_state().lock().unwrap().session.is_some();
             if unlocked || !matches!(kind, SnackKind::Info) {
-                self.show_snack(cx, kind, msg);
+                self.put_snack(cx, kind, shown.text);
             }
         }
     }
 
+    /// The status line alone (no toast), in the person's language.
     fn set_status_line_only(&mut self, cx: &mut Cx, msg: &str) {
+        let text = if msg.trim().is_empty() {
+            msg.to_string()
+        } else {
+            app_shown(msg).text
+        };
+        self.put_status_line(cx, &text);
+    }
+
+    /// The status line, `msg` already in the person's language.
+    fn put_status_line(&mut self, cx: &mut Cx, msg: &str) {
         {
             let mut st = app_state().lock().unwrap();
             st.status = msg.to_string();
@@ -45,9 +59,9 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
     /// text is remembered so `clear_stale_work_status` takes it down when the
     /// job ends without a result message of its own.
     fn show_work_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
-        let msg = msg.into();
-        *work_status_shown().lock().unwrap() = Some(msg.clone());
-        self.set_status_line_only(cx, &msg);
+        let text = app_shown(&msg.into()).text;
+        *work_status_shown().lock().unwrap() = Some(text.clone());
+        self.put_status_line(cx, &text);
     }
 
     /// The job is over (no work status any more) but the status line still
@@ -73,9 +87,19 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
         }
     }
 
-    /// Ephemeral chrome snack (info / success / warn / error). Undo snack stays separate.
+    /// Ephemeral chrome snack (info / success / warn / error), in the
+    /// person's language. Undo snack stays separate.
     fn show_snack(&mut self, cx: &mut Cx, kind: SnackKind, msg: impl Into<String>) {
         let msg = msg.into();
+        if msg.trim().is_empty() {
+            return;
+        }
+        let text = app_shown(&msg).text;
+        self.put_snack(cx, kind, text);
+    }
+
+    /// The snack, `msg` already in the person's language.
+    fn put_snack(&mut self, cx: &mut Cx, kind: SnackKind, msg: String) {
         let msg = msg.trim().to_string();
         if msg.is_empty() {
             return;
@@ -97,21 +121,22 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
     }
 
     fn show_error(&mut self, cx: &mut Cx, msg: impl Into<String>) {
-        let msg = msg.into();
-        self.set_status_line_only(cx, &msg);
-        self.show_snack(cx, SnackKind::Error, msg);
+        self.show_kind(cx, SnackKind::Error, msg.into());
     }
 
     fn show_warn(&mut self, cx: &mut Cx, msg: impl Into<String>) {
-        let msg = msg.into();
-        self.set_status_line_only(cx, &msg);
-        self.show_snack(cx, SnackKind::Warn, msg);
+        self.show_kind(cx, SnackKind::Warn, msg.into());
     }
 
     fn show_ok(&mut self, cx: &mut Cx, msg: impl Into<String>) {
-        let msg = msg.into();
-        self.set_status_line_only(cx, &msg);
-        self.show_snack(cx, SnackKind::Success, msg);
+        self.show_kind(cx, SnackKind::Success, msg.into());
+    }
+
+    /// Status line and snack of a kind the caller knows, in the person's language.
+    fn show_kind(&mut self, cx: &mut Cx, kind: SnackKind, msg: String) {
+        let text = app_shown(&msg).text;
+        self.put_status_line(cx, &text);
+        self.put_snack(cx, kind, text);
     }
 
     fn clear_snack(&mut self, cx: &mut Cx) {
@@ -151,9 +176,11 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
         ];
         // "No printer" warning on a device with none saved: Find printers
         // right on the warning (the Printers sheet) — not "go to Settings".
-        let find_printers = visible && kind == SnackKind::Warn && snack::wants_find_printers(&text) && {
+        let find_printers = visible && kind == SnackKind::Warn && {
             let st = app_state().lock().unwrap();
-            st.device_role != DeviceRole::Client && st.printer_draft.printers.is_empty()
+            st.device_role != DeviceRole::Client
+                && st.printer_draft.printers.is_empty()
+                && snack::wants_find_printers(&st.shown(&text).english)
         };
         let find_btn = self.ui.button(cx, ids!(snack_find_printers));
         if find_printers {

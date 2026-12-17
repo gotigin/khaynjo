@@ -149,7 +149,7 @@ fn post(url: &str, body: &serde_json::Value) -> Result<IdpResponse, String> {
                     None => format!("Auth HTTP {code}"),
                 }
             }
-            other => other.to_string(),
+            ureq::Error::Transport(t) => crate::cloud_api::unreachable("sign-in", &t),
         })?;
     resp.into_json::<IdpResponse>().map_err(|e| format!("Auth response: {e}"))
 }
@@ -240,7 +240,7 @@ pub fn send_phone_code(phone: &str) -> Result<String, String> {
                     .and_then(|v| v["error"]["message"].as_str().map(friendly_sign_in_message))
                     .unwrap_or_else(|| "Could not send the code.".into())
             }
-            other => other.to_string(),
+            ureq::Error::Transport(t) => crate::cloud_api::unreachable("phone code", &t),
         })?;
     let v: serde_json::Value = resp.into_json().map_err(|e| format!("Auth response: {e}"))?;
     v["sessionInfo"]

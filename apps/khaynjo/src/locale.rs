@@ -2136,6 +2136,296 @@ fn en(key: &str) -> String {
         "items_tmpl_help" => "Dishes, categories and photos for your menu. Shop settings and staff stay as they are.",
         "public_tmpl_help" => "Starter menus anyone can download. Needs internet once.",
         "private_tmpl_help" => "A menu made for this shop.",
+        // Messages written in English where they happen (`Err("…")`, a status
+        // line), most deep in the books code, which knows no language. A
+        // `msg_*` text is the code's exact words, `{name}` where the code puts
+        // a value in; `shown_message` translates it on its way to the screen.
+        // Change the words here and in the code together:
+        // `every_message_key_is_written_in_code` holds them to each other.
+        // Lock screen (2026-12-17, L6 wave 1).
+        "msg_storage_not_ready" => "Storage not ready",
+        "msg_storage_restart" => "Storage not ready — restart the app",
+        "msg_staff_name_needed" => "Type a staff name or username, or pick from the list",
+        "msg_username_shared" => "Several people share that username — fix Team logins",
+        "msg_several_named" => "Several people named \"{name}\" — pick from the list or use their username",
+        "msg_several_matches" => "Several matches for \"{name}\" — pick from the list or type their username",
+        "msg_no_staff_matching" => "No staff matching \"{name}\"",
+        // Lock screen: pairing an extra till.
+        "msg_extra_tills_lan_failed" => "Extra tills on, LAN listen failed: {error}",
+        "msg_extra_tills_on" => "Extra tills on · pairing code {code}",
+        "msg_extra_tills_off" => "Extra tills off — this device still holds the shop books",
+        "msg_pair_type_address" => "Type the shop device's address and its pairing code",
+        "msg_the_shop" => "the shop",
+        "msg_paired_with" => "Paired with {name} — sign in with your shop PIN",
+        "msg_pin_wait" => "Too many wrong PINs — wait {secs}s, then try again",
+        "msg_pin_min_digits" => "Enter at least 4 digits, then OK",
+        "msg_new_owner_pin_welcome" => "New Owner PIN set — welcome back, {name}",
+        "msg_checking_pin" => "Checking your PIN with the shop…",
+        "msg_offline_orders_wait" => "Offline — orders wait on this device until the Wi‑Fi is back",
+        "msg_cant_reach_server" => "Can't reach the shop's server — check the Wi‑Fi (or unlock once while online so this device remembers your PIN)",
+        "msg_not_signed_in_here" => "{error} — and this person has not signed in on this device before",
+        "msg_pair_before_selling" => "Pair to the shop device before selling",
+        "msg_welcome_finish_setup" => "Welcome, {name} — finish shop setup",
+        "msg_welcome_note" => "Welcome, {name} · {note}",
+        "msg_welcome" => "Welcome, {name}",
+        "msg_pins_locked_for" => "Too many wrong PINs — locked for {secs}s",
+        "msg_wrong_owner_pin" => "Wrong Owner PIN — {left} tries left",
+        "msg_add_staff_first" => "Add staff in Team first, or unlock as Owner",
+        "msg_selected_staff" => "selected staff",
+        "msg_wrong_pin_for" => "Wrong PIN for {who} — {left} tries left",
+        "msg_owner_new_pin_first" => "Owner must set a new PIN first",
+        "msg_wrong_login" => "Wrong login or password",
+        "msg_pair_this_device_first" => "Pair this device with the shop first",
+        "msg_unlock_with_pin_first" => "Unlock with PIN first",
+        "msg_unlock_first" => "Unlock first",
+        "msg_extra_till_refused" => "{what} on the shop device — this is an extra till",
+        "msg_forgot_server" => "Forgot the Server — pair again to sell",
+        "msg_pair_first" => "Pair first",
+        "msg_client_not_paired" => "Client is not paired to a Server — connect first",
+        // Khaynjo account sign-in (Lock screen and Settings).
+        "msg_cloud_something_wrong" => "Something went wrong.",
+        "msg_cloud_weak_password" => "Use a password with at least 6 characters.",
+        "msg_cloud_email_used" => "That email is already used by another account.",
+        "msg_cloud_no_account" => "No account with that email. Continue to create one, or use another method.",
+        "msg_cloud_wrong_password" => "Email or password is wrong.",
+        "msg_cloud_too_many" => "Too many attempts. Try again later.",
+        "msg_cloud_disabled" => "This account is disabled.",
+        "msg_cloud_method_off" => "That sign-in method is not enabled yet.",
+        "msg_cloud_enter_email" => "Enter an email address.",
+        "msg_cloud_enter_password" => "Enter your password.",
+        "msg_cloud_link_copied" => "Link copied — paste it into your browser: {link}",
+        "msg_cloud_no_browser_yet" => "Opening a browser is not available on this device yet.",
+        "msg_cloud_no_browser" => "Cannot open a browser on this device.",
+        "msg_cloud_phone_format" => "Enter the phone number with its country code, like +91 98765 43210.",
+        "msg_cloud_code_wrong" => "That code is not right. Check the SMS and try again.",
+        "msg_cloud_code_expired" => "That code has expired. Send a new one.",
+        "msg_cloud_codes_quota" => "Too many codes sent. Try again later.",
+        "msg_cloud_email_other_method" => "That email already has a Khaynjo account with another sign-in method. Sign in that way.",
+        "msg_cloud_provider_rejected" => "The provider's answer was not accepted. Try again.",
+        "msg_cloud_not_finished" => "Sign-in did not finish. Try again.",
+        "msg_cloud_phone_unavailable" => "Phone sign-in is not available in this build yet.",
+        "msg_cloud_code_not_sent" => "Could not send the code.",
+        "msg_cloud_cancelled" => "Sign-in cancelled.",
+        "msg_cloud_timed_out" => "Sign-in timed out. Try again.",
+        "msg_cloud_answer_mismatch" => "Sign-in answer did not match. Try again.",
+        "msg_cloud_provider_refused" => "The provider refused: {why}",
+        "msg_cloud_provider_not_set_up" => "{provider} sign-in is not set up in this build.",
+        "msg_cloud_provider_unavailable" => "{provider} sign-in is not available in this build.",
+        "msg_cloud_provider_not_allowed" => "{provider} sign-in was not allowed: {why}",
+        // Order screen, Floor and the ticket.
+        "msg_not_allowed_order" => "Not allowed to order",
+        "msg_one_taken_off" => "One {item} taken off",
+        "msg_taken_off_order" => "{item} taken off the order",
+        "msg_item_added" => "{item} added",
+        "msg_item_added_no_price" => "{item} added · it has no price yet — set it on Menu",
+        "msg_missing_item" => "Missing item",
+        "msg_table_add_items" => "{table} — add items and Send KOT, or Print bill / Take payment",
+        "msg_table_tap_items" => "{table} — tap items, then Send KOT",
+        "msg_table_gone" => "Table gone",
+        "msg_payment_pending" => "{table} — payment pending. Collect at the counter; the table releases when the payment is recorded",
+        "msg_bill_request_for" => "Bill request for {table}",
+        "msg_asking_for_bill" => "{table} — asking the counter for the bill…",
+        "msg_reprint_not_allowed" => "Not allowed to print the bill again — ask the owner",
+        "msg_print_bills_not_allowed" => "Not allowed to print bills — ask the owner",
+        "msg_bill_printed_guests" => "Bill printed — take payment when the guests pay",
+        "msg_printing_at_counter" => "Printing the bill at the counter…",
+        "msg_bill_not_printed" => "Bill not printed ({error}) · {no_paper}",
+        "msg_no_open_bill_yet" => "{table} — no open bill yet",
+        "msg_bill_on_screen" => "Bill on screen — Print from the toolbar when ready",
+        "msg_table_occupied" => "{table} occupied — guests seated",
+        "msg_sending" => "{name} — sending…",
+        "msg_table_free" => "{table} is free",
+        "msg_undo_printed_not_allowed" => "Not allowed to undo a printed bill — ask the owner",
+        "msg_bill_undone_open" => "{table} — bill undone, table open again",
+        "msg_waiting_to_send" => "{item} is waiting to send — it can be changed once the kitchen has it",
+        "msg_not_allowed_sell" => "Not allowed to sell",
+        "msg_cart_empty" => "Cart is empty",
+        "msg_send_kot_then_pay" => "Send the new items to the kitchen first (Send KOT), then Take payment",
+        "msg_nothing_to_charge_price" => "Nothing to charge — give these items a price on Menu, or allow ₹0 sales in Settings",
+        "msg_nothing_to_charge_kot" => "Nothing to charge — send the KOT, then Pay closes the table",
+        "msg_closed_nothing_to_charge" => "{table} closed — nothing to charge, table is free",
+        "msg_pay_negative" => "Payment amounts cannot be negative",
+        "msg_paid_tip_negative" => "Customer paid and tip cannot be negative",
+        "msg_paid_short" => "Customer paid {paid} but the cash part and tip need {need}",
+        "msg_type_pay_amounts" => "Type amounts in Cash / UPI / Card / Credit, then Take payment",
+        "msg_parts_mismatch" => "Parts add to {parts} but bill is {bill} — adjust the amounts",
+        "msg_redeem_needs_customer" => "Pick a customer to redeem loyalty, wallet or voucher",
+        "msg_credit_needs_customer" => "Credit part needs a customer — type a name or Pick one",
+        "msg_payment_place" => "Payment {amount} · {place}",
+        "msg_saved_sending_counter" => "{amount} · {summary} saved — sending to the counter",
+        "msg_billed" => "Billed {amount} · {summary}",
+        "msg_customer_name_required" => "Customer name required",
+        "msg_credit_customer" => "Credit customer: {name}",
+        "msg_added" => "Added {name}",
+        "msg_pick_party_first" => "Pick a party first",
+        "msg_pick_party_or_name" => "Pick a party or type a name",
+        "msg_bill_number_from_list" => "Bill # must be a number from the list",
+        "msg_no_such_open_bill" => "No such open bill",
+        "msg_pick_customer_first" => "Pick a customer first",
+        "msg_customer_not_found" => "Customer not found",
+        "msg_points_whole" => "Points must be a whole number",
+        "msg_points_negative" => "Points cannot be negative",
+        "msg_points_available" => "Only {points} points available",
+        "msg_wallet_only_has" => "Wallet only has {amount}",
+        "msg_voucher_empty" => "Nothing left on this voucher",
+        "msg_voucher_above_zero" => "Voucher amount must be above zero",
+        "msg_nothing_to_redeem" => "Nothing to redeem",
+        "msg_till_redeem_cleared" => "Till redeem cleared",
+        "msg_not_allowed_wallets" => "Not allowed to top up wallets",
+        "msg_not_allowed_vouchers" => "Not allowed to issue vouchers",
+        "msg_who_paid" => "{who} paid {amount}",
+        "msg_who_settled_via" => "{who}: settled {amount} via {method}",
+        "msg_who_saved_sending" => "{who}: {amount} saved — sending to the counter",
+        "msg_advance_held" => "Advance {amount} via {method} · held {held}",
+        "msg_paid_debt_cleared" => "Paid {amount} via {method} · debt cleared · advance {advance}",
+        "msg_settled_via" => "Settled {amount} via {method}",
+        "msg_paid_still_owes" => "Paid {amount} via {method} · still owes {owes}",
+        "msg_discount_removed" => "Discount removed",
+        "msg_add_items_first" => "Add items first",
+        "msg_discount_reason" => "Say why the bill is discounted",
+        "msg_discount_applied" => "Discount {amount} applied",
+        "msg_open_table_first" => "Open a table first",
+        "msg_split_companion" => "Split into {n} companion bill(s)",
+        "msg_fired_course" => "Fired course 1",
+        "msg_firing_course" => "Firing course 1…",
+        "msg_tap_line_first" => "Tap a line on the ticket first",
+        "msg_line_not_on_order" => "That line is not on the table order yet — Send KOT first or seat the table",
+        "msg_line_held" => "Line held",
+        "msg_holding_line" => "Holding line…",
+        "msg_line_held_fire" => "Line held — Send KOT skips it until Fire course",
+        "msg_waiter_call_queued" => "Waiter call queued",
+        "msg_calling_waiter" => "Calling waiter…",
+        "msg_waiter_call_clear" => "Waiter call queued — clear from Floor ops",
+        "msg_ticket_gone" => "Ticket gone",
+        "msg_ticket_moved_on" => "Ticket moved on",
+        "msg_only_unsent_held" => "Only unsent lines can be held",
+        "msg_missing_sale" => "Missing sale",
+        "msg_sale_not_found" => "Sale not found",
+        "msg_selected_sale" => "Selected sale {short} — edit lines/total, then Amend",
+        "msg_not_allowed_amend" => "Not allowed to amend sales",
+        "msg_select_sale_first" => "Select a sale first",
+        "msg_amended_on_books" => "Amended on the shop's books · history kept",
+        "msg_amending" => "Amending…",
+        "msg_amended_sale" => "Amended sale · Rounded Total {total} · history kept",
+        "msg_sale_voided_books" => "Sale voided on the shop's books",
+        "msg_voiding" => "Voiding…",
+        "msg_sale_voided" => "Sale voided",
+        "msg_sale_voided_by" => "Sale voided · approved by {who}",
+        "msg_sale_refunded_books" => "Sale refunded on the shop's books",
+        "msg_refunding" => "Refunding…",
+        "msg_sale_refunded" => "Sale refunded",
+        "msg_sale_refunded_by" => "Sale refunded · approved by {who}",
+        "msg_no_finished_kot" => "No finished KOT #{n} today",
+        "msg_no_ticket_to_recall" => "No finished ticket to recall",
+        "msg_ticket_recalled" => "Ticket recalled",
+        "msg_whatsapp_opened" => "WhatsApp share opened (Net optional on device)",
+        "msg_sending_whatsapp" => "Sending bill on WhatsApp…",
+        "msg_open_day_close_first" => "Open Day close first",
+        "msg_missing_cart_line" => "Missing cart line",
+        "msg_type_or_pick_item" => "Type or pick the item first",
+        "msg_several_items_called" => "More than one item is called \"{name}\" — pick it from the list.",
+        "msg_pick_item_first" => "Pick an item first",
+        "msg_item_no_longer_on_order" => "That item is no longer on the order",
+        "msg_no_table_named" => "No table named \"{name}\"",
+        "msg_cancelled_no_slip" => "{item} cancelled — on the Kitchen screen; KOT auto-print is off, so no cancel slip",
+        "msg_cancelled_slip" => "{item} cancelled — the kitchen gets a cancel slip",
+        "msg_charged_again" => "{item} charged again",
+        "msg_complimentary" => "{item} is complimentary (NC)",
+        "msg_moved_to" => "{item} moved to {table}",
+        "msg_print_cancelled_for" => "Print cancelled for {place}",
+        "msg_print_again_for" => "Print again for {place}",
+        "msg_send_kot_then_print" => "Send the new items to the kitchen first (Send KOT), then Print bill",
+        "msg_kot_on_its_way" => "The kitchen ticket is still on its way to the shop device — Print bill once it is there",
+        "msg_bill_printed_customer" => "Bill printed — take payment when the customer pays",
+        "msg_merged_into" => "Merged into {table}",
+        "msg_moved_to_table" => "Moved to {table}",
+        "msg_no_modifier_there" => "No modifier there",
+        "msg_modifier_removed" => "{label} removed",
+        "msg_only_in_stock" => "Only {left} of {item} in stock",
+        "msg_charging" => "Charging — one moment",
+        "msg_nothing_to_undo" => "Nothing to undo",
+        "msg_sale_undone_books" => "Sale undone on the shop's books",
+        "msg_undoing" => "Undoing…",
+        "msg_undone" => "Undone {id}",
+        "msg_sale_undone_cart" => "Sale undone — cart restored",
+        "msg_rounded_negative" => "Rounded Total cannot be negative",
+        "msg_zero_sales_off" => "Zero-value sales are turned off in Settings",
+        "msg_rounded_equals_applied" => "Rounded Total equals Applied Total",
+        "msg_totals_line" => "Actual {actual} · Applied {applied} · Rounded {rounded} · round {round}",
+        "msg_unit_price_set" => "Unit price set · line {total}",
+        "msg_line_applied" => "Line Applied {applied} · Actual {actual} · @ unchanged {unit}",
+        "msg_discount_range" => "Discount must be between 0 and 100 %",
+        "msg_discount_format" => "Type a discount like 10% or 50",
+        "msg_discount_positive" => "Discount must be more than 0",
+        "msg_not_on_menu_now" => "{item} is not on the menu right now",
+        "msg_sold_out" => "{item} is marked sold out",
+        "msg_negative_price" => "{item} has a negative price — fix it in Menu & items",
+        "msg_out_of_stock" => "{item} is out of stock",
+        "msg_already_sent_cancel" => "Already sent to the kitchen — cancel it from the ticket",
+        "msg_unit_price_negative" => "Unit price cannot be negative",
+        "msg_modifier_name_required" => "Modifier name required",
+        "msg_pick_at_most" => "{group}: pick at most {n}",
+        "msg_pick_n" => "{group}: pick {n}",
+        "msg_line_applied_negative" => "Line Applied Total cannot be negative",
+        "msg_quantity_positive" => "Quantity must be > 0",
+        "msg_total_negative" => "Total cannot be negative",
+        "msg_sale_total_negative" => "Sale total cannot be negative",
+        // Rights a till asks a manager for.
+        "msg_needs_approval" => "{action} needs a manager's approval — enter an Owner or Manager PIN",
+        "msg_not_allowed_for" => "{action} is not allowed for {who} — ask the owner or a manager",
+        "msg_right_settle" => "Taking payment",
+        "msg_right_cancel_sent" => "Cancelling an item the kitchen has",
+        "msg_right_complimentary" => "Giving an item free (NC)",
+        "msg_right_move_table" => "Moving or merging tables",
+        "msg_right_reprint" => "Printing the bill again",
+        "msg_right_discount" => "Giving a discount",
+        // Tables and kitchen tickets.
+        "msg_table_not_found" => "Table not found",
+        "msg_kitchen_not_allowed" => "Not allowed to use kitchen: {name}",
+        "msg_tables_kitchen_off" => "Turn on Tables & kitchen in Settings to send kitchen tickets",
+        "msg_nothing_new_to_send" => "Nothing new to send — tap items first",
+        "msg_no_combo_scheme" => "No fixed combo scheme for that item",
+        "msg_combo_item_not_found" => "Combo item not found",
+        "msg_cancel_reason" => "Say why it is cancelled (e.g. guest changed mind, out of stock)",
+        "msg_already_cancelled" => "Already cancelled",
+        "msg_cancel_qty_range" => "Cancel between 1 and the quantity sent",
+        "msg_mark_sent_first" => "Mark one or more sent dishes first",
+        "msg_item_already_cancelled" => "{item} is already cancelled",
+        "msg_marked_same_order" => "Marked dishes must be on the same open order",
+        "msg_invalid_line_total" => "Invalid line total",
+        "msg_cancelled_not_on_bill" => "A cancelled item is not on the bill",
+        "msg_nc_reason" => "Say why it is complimentary (e.g. owner's guest, late food)",
+        "msg_pick_items_move" => "Pick the items to move",
+        "msg_pick_different_table" => "Pick a different table",
+        "msg_move_one_table" => "Move items from one table at a time",
+        "msg_pick_items_split" => "Pick the items for the separate bill",
+        "msg_table_no_open_bill" => "That table has no open bill",
+        "msg_leave_one_item" => "Leave at least one item on this bill",
+        "msg_table_no_running" => "That table has no running order",
+        "msg_table_running_merge" => "That table is running — use Merge to join two tables",
+        "msg_merge_into_running" => "Merge into a running table — or Move to a free one",
+        "msg_table_open_bill_settle" => "This table has an open bill — settle it first",
+        "msg_nothing_on_table_bill" => "Nothing on this table's bill",
+        "msg_unsent_table" => "{unsent} dish(es) on this table are not with the kitchen yet — Send KOT (or Fire course, or remove them), then Print bill",
+        "msg_nothing_on_bill" => "Nothing on this bill",
+        "msg_unsent_order" => "{unsent} dish(es) on this order are not with the kitchen yet — Send KOT (or remove them), then Print bill",
+        "msg_no_running_order_number" => "No running order to number",
+        "msg_amounts_negative" => "Amounts cannot be negative",
+        // Day book.
+        "msg_not_allowed_opening_cash" => "Not allowed to set opening cash",
+        "msg_opening_cash_saved" => "Opening cash {amount} saved",
+        "msg_shift_closed_matches" => "Shift closed — drawer matches",
+        "msg_shift_closed_short" => "Shift closed — short {amount}",
+        "msg_shift_closed_over" => "Shift closed — over {amount}",
+        "msg_not_allowed_close_day" => "Not allowed to close the day",
+        "msg_day_close_recorded" => "Day close recorded at {time}",
+        "msg_owner_business_day" => "Only the Owner can change the business day",
+        "msg_item_not_found" => "Item not found",
+        "msg_open_report_first" => "Open a report first",
+        "msg_csv_copied" => "CSV copied — paste into your spreadsheet",
+        // Khaynjo Cloud out of reach: sign-in, token refresh, the sync line
+        // (`cloud_api::CLOUD_UNREACHABLE`).
+        "msg_cloud_unreachable" => "Can't reach Khaynjo Cloud — check the internet connection",
         _ => key,
     }
     .into()
@@ -2222,6 +2512,283 @@ fn inflate(bytes: &[u8]) -> &'static str {
     Box::leak(text.into_boxed_str())
 }
 
+/// What a status line or toast shows, and the English it was written in.
+/// A toast's colour and the few checks on what a status says ("Wrong…")
+/// read `english`; `text` is what the person reads.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Shown {
+    pub english: String,
+    pub text: String,
+}
+
+/// A message on its way to the screen in `lang`.
+///
+/// Status lines and errors are written in English where they happen
+/// (`Err("…")`, `format!("…")`), most of them deep in the books code, which
+/// knows no language. A `msg_*` key holds a message's exact words, with
+/// `{name}` where the code puts a value in, and its translations live in
+/// the packs like any other key. Shown in another language, a message that
+/// reads as a `msg_*` text becomes that key's translation with the values
+/// carried over (a value that is itself such a message is translated too).
+/// A message that arrives translated already (`t(…)`) is kept as it is,
+/// and its English is found in the language's own table, so its toast is
+/// still coloured by what it says — a Gujarati "wrong PIN" stays red.
+/// Anything else is shown as it came.
+pub fn shown_message(lang: &str, msg: &str) -> Shown {
+    // Every repaint asks again for the status it shows: keep the last few.
+    type Recent = Vec<((String, String), Shown)>;
+    static RECENT: std::sync::Mutex<Recent> = std::sync::Mutex::new(Vec::new());
+    let ask = (lang.to_string(), msg.to_string());
+    if let Some((_, shown)) = RECENT.lock().ok().and_then(|r| r.iter().find(|(k, _)| *k == ask).cloned()) {
+        return shown;
+    }
+    let shown = read_message(lang, msg);
+    if let Ok(mut recent) = RECENT.lock() {
+        if recent.len() >= 16 {
+            recent.remove(0);
+        }
+        recent.push((ask, shown.clone()));
+    }
+    shown
+}
+
+fn read_message(lang: &str, msg: &str) -> Shown {
+    // Right-to-left paragraph marks are for the screen, not for reading.
+    let bare: String = msg.chars().filter(|c| *c != RLM).collect();
+    let code = table_language(lang);
+    let index = match code {
+        "en" => None,
+        _ if bare.trim().is_empty() => None,
+        _ => message_index(code),
+    };
+    let Some(index) = index else {
+        return Shown {
+            english: bare,
+            text: msg.to_string(),
+        };
+    };
+    if let Some(text) = translate_message(lang, index, &bare, 2) {
+        return Shown { english: bare, text };
+    }
+    let english = english_of(index, &bare).unwrap_or(bare);
+    Shown {
+        english,
+        text: msg.to_string(),
+    }
+}
+
+/// A text cut at its `{name}` holes.
+#[derive(Debug)]
+enum Part {
+    Text(String),
+    Hole(String),
+}
+
+/// A key's text ready to be matched against a whole message.
+#[derive(Debug)]
+struct Pattern {
+    key: &'static str,
+    parts: Vec<Part>,
+    /// Characters outside the holes: the more, the surer a match.
+    fixed: usize,
+}
+
+struct MessageIndex {
+    /// `msg_*` keys by their English words (what the code writes).
+    english: Vec<Pattern>,
+    /// Every key by this language's words, to find the English of a
+    /// message that arrives translated.
+    native: Vec<Pattern>,
+}
+
+static MESSAGE_INDEXES: [std::sync::OnceLock<MessageIndex>; packs::PACKS.len()] =
+    [const { std::sync::OnceLock::new() }; packs::PACKS.len()];
+
+fn message_index(code: &str) -> Option<&'static MessageIndex> {
+    let i = packs::PACKS.iter().position(|(c, _)| *c == code)?;
+    let (_, table) = loaded_table(code)?;
+    Some(MESSAGE_INDEXES[i].get_or_init(|| {
+        let mut keys: Vec<&'static str> = table.keys().copied().collect();
+        keys.sort_unstable();
+        let english = keys
+            .iter()
+            .filter(|key| key.starts_with("msg_"))
+            .map(|key| pattern(key, &en(key)))
+            .collect();
+        let native = keys
+            .iter()
+            .map(|key| {
+                let text: String = table[key].chars().filter(|c| *c != RLM).collect();
+                pattern(key, &text)
+            })
+            .collect();
+        MessageIndex { english, native }
+    }))
+}
+
+fn pattern(key: &'static str, text: &str) -> Pattern {
+    let parts = parts_of(text);
+    let fixed = parts
+        .iter()
+        .map(|p| match p {
+            Part::Text(s) => s.chars().count(),
+            Part::Hole(_) => 0,
+        })
+        .sum();
+    Pattern { key, parts, fixed }
+}
+
+/// `"Wrong PIN for {who} — {left} tries left"` → text, hole, text, hole, text.
+/// A brace that does not close a plain name stays text.
+fn parts_of(text: &str) -> Vec<Part> {
+    let mut parts = Vec::new();
+    let mut words = String::new();
+    let mut rest = text;
+    while let Some(open) = rest.find('{') {
+        let after = &rest[open + 1..];
+        match after.find('}') {
+            Some(close)
+                if after[..close]
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '_') =>
+            {
+                words.push_str(&rest[..open]);
+                if !words.is_empty() {
+                    parts.push(Part::Text(std::mem::take(&mut words)));
+                }
+                parts.push(Part::Hole(after[..close].to_string()));
+                rest = &after[close + 1..];
+            }
+            _ => {
+                words.push_str(&rest[..=open]);
+                rest = after;
+            }
+        }
+    }
+    words.push_str(rest);
+    if !words.is_empty() {
+        parts.push(Part::Text(words));
+    }
+    parts
+}
+
+/// The values in `msg`'s holes when `msg` reads as `parts` from end to end.
+/// A hole takes the shortest run up to the next fixed words; the last fixed
+/// words must end the message. Two holes side by side cannot be told apart,
+/// so such a text matches nothing.
+fn hole_values<'m>(parts: &[Part], msg: &'m str) -> Option<Vec<&'m str>> {
+    let mut at = 0;
+    let mut values = Vec::new();
+    for (i, part) in parts.iter().enumerate() {
+        match part {
+            Part::Text(words) => {
+                if !msg[at..].starts_with(words.as_str()) {
+                    return None;
+                }
+                at += words.len();
+            }
+            Part::Hole(_) => {
+                let end = match parts.get(i + 1) {
+                    None => msg.len(),
+                    Some(Part::Text(next)) if i + 2 == parts.len() => {
+                        if !msg.ends_with(next.as_str()) || msg.len() - next.len() < at {
+                            return None;
+                        }
+                        msg.len() - next.len()
+                    }
+                    Some(Part::Text(next)) => at + msg[at..].find(next.as_str())?,
+                    Some(Part::Hole(_)) => return None,
+                };
+                values.push(&msg[at..end]);
+                at = end;
+            }
+        }
+    }
+    (at == msg.len()).then_some(values)
+}
+
+/// The pattern that reads `msg` with the most fixed words. A pattern with
+/// holes needs a few fixed letters of its own, or "{name}" would read as
+/// every message there is.
+fn best_match<'p, 'm>(
+    patterns: &'p [Pattern],
+    msg: &'m str,
+) -> Option<(&'p Pattern, Vec<&'m str>)> {
+    let mut best: Option<(&Pattern, Vec<&str>)> = None;
+    for p in patterns {
+        let has_holes = p.parts.iter().any(|part| matches!(part, Part::Hole(_)));
+        if p.fixed == 0 || (has_holes && p.fixed < 4) {
+            continue;
+        }
+        if best.as_ref().is_some_and(|(b, _)| b.fixed >= p.fixed) {
+            continue;
+        }
+        if let Some(values) = hole_values(&p.parts, msg) {
+            best = Some((p, values));
+        }
+    }
+    best
+}
+
+fn hole_names(parts: &[Part]) -> impl Iterator<Item = &str> {
+    parts.iter().filter_map(|p| match p {
+        Part::Hole(name) => Some(name.as_str()),
+        Part::Text(_) => None,
+    })
+}
+
+/// `text` with each `{name}` that `values` names put in, in one pass (a
+/// value that holds braces is never read as a hole itself).
+fn fill(text: &str, values: &[(&str, String)]) -> String {
+    let mut out = String::with_capacity(text.len());
+    for part in parts_of(text) {
+        match part {
+            Part::Text(words) => out.push_str(&words),
+            Part::Hole(name) => match values.iter().find(|(n, _)| *n == name) {
+                Some((_, value)) => out.push_str(value),
+                None => {
+                    out.push('{');
+                    out.push_str(&name);
+                    out.push('}');
+                }
+            },
+        }
+    }
+    out
+}
+
+/// `msg` in `lang` when it reads as a `msg_*` text; `depth` more levels of
+/// values are translated the same way ("{error} — and this person…").
+fn translate_message(lang: &str, index: &MessageIndex, msg: &str, depth: u8) -> Option<String> {
+    let (pattern, values) = best_match(&index.english, msg)?;
+    let values: Vec<(&str, String)> = hole_names(&pattern.parts)
+        .zip(values)
+        .map(|(name, value)| {
+            let value = match depth {
+                0 => None,
+                _ => translate_message(lang, index, value, depth - 1),
+            }
+            .unwrap_or_else(|| value.to_string());
+            (name, value)
+        })
+        .collect();
+    Some(fill(&t(lang, pattern.key), &values))
+}
+
+/// The English of a message that arrives in the language of `index`.
+fn english_of(index: &MessageIndex, msg: &str) -> Option<String> {
+    let (pattern, values) = best_match(&index.native, msg)?;
+    let values: Vec<(&str, String)> = hole_names(&pattern.parts)
+        .zip(values)
+        .map(|(name, value)| (name, value.to_string()))
+        .collect();
+    Some(fill(&en(pattern.key), &values))
+}
+
+
+#[cfg(test)]
+#[path = "locale_messages_tests.rs"]
+mod messages_tests;
 
 #[cfg(test)]
 mod tests {

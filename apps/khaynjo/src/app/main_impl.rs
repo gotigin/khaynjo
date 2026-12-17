@@ -628,7 +628,7 @@ impl App {
                             let db = st
                                 .store
                                 .as_ref()
-                                .ok_or_else(|| "No store".to_string())?
+                                .ok_or_else(|| "Storage not ready".to_string())?
                                 .db_path()
                                 .to_path_buf();
                             if matches!(

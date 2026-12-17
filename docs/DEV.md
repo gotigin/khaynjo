@@ -902,6 +902,30 @@ the same wordy string, whatever `en()` says. What was learned:
 4. `./scripts/check-ui-translations.sh --app <app>`
    and/or `cargo test -p <crate> --lib every_catalogue_language_translates_every_key`
 
+**Adding a status line or error message (Khaynjo, L6, 2026-12-17)**
+
+A message is written in English where it happens — `Err("Cart is empty".into())`,
+`format!("Wrong PIN for {who} — {left} tries left")`, `set_status(cx, …)` —
+even deep in the books code, which knows no language. Give it a `msg_*` key in
+`en()` whose text is the code's exact words, with a named `{hole}` wherever the
+code formats a value in (`{}` in the code is fine: holes are compared by
+position), and translate the key in every pack like any other. On its way to
+the status line or a toast, `locale::shown_message` turns the English into
+the person's language, values carried over, and the toast keeps the colour
+its English words give it (`snack::classify`). Rules the tests hold:
+
+- change the words in the code and in `en()` together
+  (`every_message_key_is_written_in_code`);
+- never two holes side by side, and some fixed words around them
+  (`every_message_key_can_be_matched`);
+- a new English-only message written straight into `Err(…)`, `ok_or(…)`,
+  `map_err(|e| format!(…))`, `.status =` or a `set_status` / `show_*` call fails
+  `english_only_messages_only_go_down` (a message built further away, say in an
+  `if` inside `Err(…)`, is not counted: key it all the same); when a file's count
+  goes down, lower its number in that table;
+- code that tests what a status says (`starts_with("Wrong")`) reads
+  `st.shown(&st.status).english`, never the shown text.
+
 `load_kumkaj_env` runs the bash check on every dev run and package. While a
 bulk fill is still running, `KUMKAJ_ALLOW_TRANSLATION_GAPS=1` skips the
 stop — never for a Store / AUR release. Aliases `pt-BR`→`pt`,

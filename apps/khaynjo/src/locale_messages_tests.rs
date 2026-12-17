@@ -1,0 +1,498 @@
+//! Messages written in English in code and shown in the person's language
+//! (`shown_message`, the `msg_*` keys), and the guard that keeps new
+//! English-only messages out (L6 in docs/PRODUCTION_READINESS.md).
+
+use super::*;
+use crate::snack::{classify, SnackKind};
+
+/// `msg_*` keys of `en()`, read from locale.rs, with their English.
+fn message_keys() -> Vec<(&'static str, String)> {
+    let src = include_str!("locale.rs");
+    let start = src.find("fn en(key: &str) -> String {").expect("en() in locale.rs");
+    let end = start + src[start..].find("        _ => key,").expect("en() fallback arm");
+    src[start..end]
+        .lines()
+        .filter_map(|line| {
+            let rest = line.trim_start().strip_prefix("\"msg_")?;
+            let (tail, after) = rest.split_once('"')?;
+            after.trim_start().starts_with("=>").then_some(())?;
+            let key: &'static str = &line.trim_start()[1..1 + 4 + tail.len()];
+            Some((key, en(key)))
+        })
+        .collect()
+}
+
+#[test]
+fn a_message_reads_as_its_template_with_values_carried_over() {
+    let parts = parts_of("Wrong PIN for {who} — {left} tries left");
+    assert_eq!(
+        hole_values(&parts, "Wrong PIN for Ahmed · Cashier · #ab12 — 4 tries left"),
+        Some(vec!["Ahmed · Cashier · #ab12", "4"])
+    );
+    assert_eq!(hole_values(&parts, "Wrong PIN for Ahmed — 4 tries"), None);
+    // A leading hole takes everything up to the fixed words that end it.
+    let parts = parts_of("{error} — and this person has not signed in on this device before");
+    assert_eq!(
+        hole_values(&parts, "Offline — try later — and this person has not signed in on this device before"),
+        Some(vec!["Offline — try later"])
+    );
+    // Two holes side by side cannot be told apart: never a match.
+    assert_eq!(hole_values(&parts_of("{a}{b} left"), "12 left"), None);
+    // A brace that is not a plain name stays text.
+    assert_eq!(hole_values(&parts_of("Use {x:?} now"), "Use {x:?} now"), Some(vec![]));
+    // Filling is one pass: a value that looks like a hole stays as typed.
+    assert_eq!(
+        fill("{who}: {left}", &[("who", "{left}".into()), ("left", "3".into())]),
+        "{left}: 3"
+    );
+    assert_eq!(fill("{who} — {other}", &[("who", "A".into())]), "A — {other}");
+}
+
+#[test]
+fn english_is_shown_as_it_was_written() {
+    for msg in ["Cart is empty", "Wrong Owner PIN — 2 tries left", "", "anything at all"] {
+        let shown = shown_message("en", msg);
+        assert_eq!((shown.english.as_str(), shown.text.as_str()), (msg, msg));
+    }
+}
+
+/// The point of it all: in Hindi the Lock screen's wrong-PIN line reads in
+/// Hindi and is still an error (red, and shown while the screen is locked —
+/// an Info toast is not).
+#[test]
+fn a_wrong_pin_reads_in_the_persons_language_and_stays_an_error() {
+    let msg = "Wrong Owner PIN — 2 tries left";
+    let shown = shown_message("hi", msg);
+    assert_eq!(shown.english, msg);
+    assert_eq!(shown.text, t("hi", "msg_wrong_owner_pin").replace("{left}", "2"));
+    assert_ne!(shown.text, msg, "not left in English");
+    assert_eq!(classify(&shown.english), SnackKind::Error);
+    // Shown twice (status line, then a repaint) it stays the same.
+    assert_eq!(shown_message("hi", &shown.text).text, shown.text);
+    assert_eq!(shown_message("hi", &shown.text).english, msg);
+
+    // A staff name in the hole is the person's own and is never translated.
+    let shown = shown_message("gu", "Wrong PIN for Unlock — 3 tries left");
+    assert!(shown.text.contains("Unlock") && shown.text.contains('3'), "{}", shown.text);
+    assert_eq!(classify(&shown.english), SnackKind::Error);
+}
+
+/// A message inside a message is translated too ("{error} — and this
+/// person…"), and a fallback word put in a hole ("selected staff").
+#[test]
+fn values_that_are_messages_are_translated_as_well() {
+    let inner = "Can't reach the shop's server — check the Wi‑Fi (or unlock once while online so this device remembers your PIN)";
+    let msg = format!("{inner} — and this person has not signed in on this device before");
+    let shown = shown_message("ta", &msg);
+    let expected = t("ta", "msg_not_signed_in_here").replace("{error}", &t("ta", "msg_cant_reach_server"));
+    assert_eq!(shown.text, expected);
+    assert_eq!(shown.english, msg);
+
+    let shown = shown_message("bn", "Wrong PIN for selected staff — 4 tries left");
+    let expected = t("bn", "msg_wrong_pin_for")
+        .replace("{who}", &t("bn", "msg_selected_staff"))
+        .replace("{left}", "4");
+    assert_eq!(shown.text, expected);
+}
+
+/// A message translated where it was made (`t(…)`) keeps its colour: its
+/// English is found from the language's own words.
+#[test]
+fn a_message_that_came_translated_finds_its_english() {
+    for lang in ["gu", "hi", "ta", "de", "ja"] {
+        let text = t(lang, "cloud_sign_out_owner_only");
+        let shown = shown_message(lang, &text);
+        assert_eq!(shown.text, text);
+        assert_eq!(shown.english, en("cloud_sign_out_owner_only"), "{lang}");
+        let text = t(lang, "items_tmpl_named").replace("{name}", "Rajdhani");
+        assert_eq!(shown_message(lang, &text).english, "Rajdhani Template", "{lang}");
+    }
+    // Right to left: the paragraph marks the screen needs are no obstacle.
+    let text = t("ur", "msg_cart_empty");
+    assert!(text.starts_with('\u{200F}'));
+    assert_eq!(shown_message("ur", &text).english, "Cart is empty");
+    assert_eq!(shown_message("ur", "Cart is empty").text, text);
+}
+
+/// Every `msg_*` key can be read back from the code's words: named holes
+/// (a translator sees what goes in), never two side by side, and enough
+/// fixed words around them that `best_match` takes them.
+#[test]
+fn every_message_key_can_be_matched() {
+    let keys = message_keys();
+    assert!(keys.len() > 200, "only {} msg_ keys", keys.len());
+    let mut problems = Vec::new();
+    for (key, english) in &keys {
+        let p = pattern(key, english);
+        let names: Vec<&str> = hole_names(&p.parts).collect();
+        if names.iter().any(|n| n.is_empty() || n.chars().all(|c| c.is_ascii_digit())) {
+            problems.push(format!("{key}: name every hole ({english})"));
+        }
+        if p.parts.windows(2).any(|w| matches!(w, [Part::Hole(_), Part::Hole(_)])) {
+            problems.push(format!("{key}: two holes side by side ({english})"));
+        }
+        if !names.is_empty() && p.fixed < 4 {
+            problems.push(format!("{key}: too few fixed words to match ({english})"));
+        }
+        if english.contains('\t') || english.contains('\n') {
+            problems.push(format!("{key}: a tab or line break"));
+        }
+    }
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}
+
+// ---------------------------------------------------------------------------
+// The code's own words: every msg_ key is still written somewhere, and the
+// English-only messages left only go down.
+
+/// Each non-test source file of the app, as (path under src/, text) with any
+/// trailing `#[cfg(test)] mod …tests` cut off.
+fn app_sources() -> Vec<(String, String)> {
+    fn walk(dir: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
+        let Ok(entries) = std::fs::read_dir(dir) else { return };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                if path.file_name().is_some_and(|n| n != "shell_tests") {
+                    walk(&path, out);
+                }
+            } else if path.extension().is_some_and(|e| e == "rs") {
+                out.push(path);
+            }
+        }
+    }
+    let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let mut files = Vec::new();
+    walk(&src, &mut files);
+    files.sort();
+    files
+        .into_iter()
+        .filter_map(|path| {
+            let rel = path.strip_prefix(&src).ok()?.to_string_lossy().replace('\\', "/");
+            if rel.ends_with("_tests.rs") || rel == "test_dirs.rs" {
+                return None;
+            }
+            let mut text = std::fs::read_to_string(&path).ok()?;
+            if let Some(cut) = text.find("#[cfg(test)]\nmod tests").or_else(|| text.find("#[cfg(test)]\nmod ")) {
+                text.truncate(cut);
+            }
+            if rel == "locale.rs" {
+                // en() holds every key's words: they are not the code writing them.
+                let start = text.find("fn en(key: &str) -> String {")?;
+                let end = start + text[start..].find("        _ => key,")?;
+                let blank: String = text[start..end].chars().filter(|c| *c == '\n').collect();
+                text.replace_range(start..end, &blank);
+            }
+            Some((rel, text))
+        })
+        .collect()
+}
+
+/// A string literal in Rust source: its line, its text (escapes read, a
+/// line continuation joined) and the code just before it, blanks removed.
+struct Literal {
+    line: usize,
+    text: String,
+    before: String,
+}
+
+fn string_literals(src: &str) -> Vec<Literal> {
+    let s: Vec<char> = src.chars().collect();
+    let mut out = Vec::new();
+    let mut code = String::new();
+    let (mut i, mut line) = (0, 1);
+    let ident = |c: char| c.is_alphanumeric() || c == '_';
+    while i < s.len() {
+        let c = s[i];
+        if c == '\n' {
+            line += 1;
+            i += 1;
+            continue;
+        }
+        if c == '/' && s.get(i + 1) == Some(&'/') {
+            while i < s.len() && s[i] != '\n' {
+                i += 1;
+            }
+            continue;
+        }
+        if c == '/' && s.get(i + 1) == Some(&'*') {
+            i += 2;
+            while i + 1 < s.len() && !(s[i] == '*' && s[i + 1] == '/') {
+                line += usize::from(s[i] == '\n');
+                i += 1;
+            }
+            i += 2;
+            continue;
+        }
+        let after_ident = i > 0 && ident(s[i - 1]);
+        if c == 'r' && !after_ident && matches!(s.get(i + 1), Some('"') | Some('#')) {
+            let mut j = i + 1;
+            let mut hashes = 0;
+            while s.get(j) == Some(&'#') {
+                hashes += 1;
+                j += 1;
+            }
+            if s.get(j) == Some(&'"') {
+                j += 1;
+                let start = j;
+                let close = |k: usize| s.get(k) == Some(&'"') && (1..=hashes).all(|h| s.get(k + h) == Some(&'#'));
+                while j < s.len() && !close(j) {
+                    j += 1;
+                }
+                let text: String = s[start..j.min(s.len())].iter().collect();
+                line += text.matches('\n').count();
+                code.push_str("\"\"");
+                i = j + 1 + hashes;
+                continue;
+            }
+        }
+        if c == '\'' {
+            // A char literal ('x', '\n', '\u{200F}') or a lifetime ('a).
+            if s.get(i + 1) == Some(&'\\') {
+                let mut j = i + 2;
+                while j < s.len() && s[j] != '\'' && j < i + 12 {
+                    j += 1;
+                }
+                i = j + 1;
+                continue;
+            }
+            if s.get(i + 2) == Some(&'\'') {
+                i += 3;
+                continue;
+            }
+            code.push(c);
+            i += 1;
+            continue;
+        }
+        if c == '"' {
+            let start_line = line;
+            let mut text = String::new();
+            let mut j = i + 1;
+            while j < s.len() && s[j] != '"' {
+                if s[j] == '\\' {
+                    match s.get(j + 1) {
+                        Some('\n') => {
+                            line += 1;
+                            j += 2;
+                            while j < s.len() && s[j].is_whitespace() {
+                                line += usize::from(s[j] == '\n');
+                                j += 1;
+                            }
+                            continue;
+                        }
+                        Some('n') => text.push('\n'),
+                        Some('t') => text.push('\t'),
+                        Some('u') => {
+                            let close = (j..s.len()).find(|&k| s[k] == '}').unwrap_or(j);
+                            let hex: String = s[j + 3..close].iter().collect();
+                            text.extend(u32::from_str_radix(&hex, 16).ok().and_then(char::from_u32));
+                            j = close + 1;
+                            continue;
+                        }
+                        Some(other) => text.push(*other),
+                        None => {}
+                    }
+                    j += 2;
+                    continue;
+                }
+                line += usize::from(s[j] == '\n');
+                text.push(s[j]);
+                j += 1;
+            }
+            let before: String = code.chars().filter(|c| !c.is_whitespace()).collect();
+            let keep = before.chars().count().saturating_sub(60);
+            out.push(Literal {
+                line: start_line,
+                text,
+                before: before.chars().skip(keep).collect(),
+            });
+            code.push_str("\"\"");
+            i = j + 1;
+            continue;
+        }
+        code.push(c);
+        if code.len() > 400 {
+            code.drain(..200);
+        }
+        i += 1;
+    }
+    out
+}
+
+/// `{who}`, `{}`, `{:?}`, `{left:>2}` all read as one hole.
+fn holes_blanked(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(open) = rest.find('{') {
+        out.push_str(&rest[..open]);
+        let after = &rest[open + 1..];
+        match after.find('}') {
+            Some(close) if !after[..close].contains('{') && !after[..close].contains(' ') => {
+                out.push_str("{}");
+                rest = &after[close + 1..];
+            }
+            _ => {
+                out.push('{');
+                rest = after;
+            }
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+/// A `msg_*` text that no code writes any more never shows translated: the
+/// code's words changed and the key went stale, or it was never used.
+#[test]
+fn every_message_key_is_written_in_code() {
+    let written: std::collections::HashSet<String> = app_sources()
+        .iter()
+        .flat_map(|(_, text)| string_literals(text))
+        .map(|lit| holes_blanked(&lit.text))
+        .collect();
+    assert!(written.len() > 3000, "the scan read only {} literals", written.len());
+    let stale: Vec<String> = message_keys()
+        .into_iter()
+        .filter(|(_, english)| !written.contains(&holes_blanked(english)))
+        .map(|(key, english)| format!("{key}: {english}"))
+        .collect();
+    assert!(
+        stale.is_empty(),
+        "{} msg_ keys whose words no code writes (change the key with the code):\n{}",
+        stale.len(),
+        stale.join("\n")
+    );
+}
+
+/// The places a message starts: an error, a status line, a toast.
+fn is_message_start(before: &str) -> bool {
+    let before = before.strip_suffix("format!(").unwrap_or(before);
+    const STARTS: &[&str] = &[
+        "Err(",
+        "ok_or(",
+        "ok_or_else(||",
+        ".status=",
+        "set_status(cx,",
+        "set_status_line_only(cx,",
+        "show_error(cx,",
+        "show_warn(cx,",
+        "show_ok(cx,",
+        "show_work_status(cx,",
+    ];
+    if STARTS.iter().any(|s| before.ends_with(s)) {
+        return true;
+    }
+    // map_err(|e| format!("…"))
+    before.ends_with('|')
+        && before
+            .rfind("map_err(|")
+            .is_some_and(|at| before[at + 9..before.len() - 1].chars().all(|c| c.is_alphanumeric() || c == '_'))
+}
+
+fn reads_as_english(text: &str) -> bool {
+    let letters = text
+        .as_bytes()
+        .windows(2)
+        .any(|w| w[0].is_ascii_alphabetic() && w[1].is_ascii_alphabetic());
+    letters && (text.contains(' ') || text.starts_with(|c: char| c.is_ascii_uppercase()))
+}
+
+/// Messages still written in English only, per file. A file may only go
+/// down: a new message gets a `msg_*` key (its English exactly as the code
+/// writes it, translated in every pack) — or a new message key is not
+/// needed at all when an existing one says it. When a file goes down, lower
+/// its number here.
+const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
+    ("app/impl_01.rs", 1),
+    ("app/impl_04.rs", 23),
+    ("app/impl_05.rs", 2),
+    ("app/impl_06.rs", 10),
+    ("app/impl_07.rs", 7),
+    ("app/impl_08.rs", 23),
+    ("app/main_impl.rs", 3),
+    ("app/match_event.rs", 81),
+    ("app_state_impl.rs", 2),
+    ("books_op.rs", 71),
+    ("catalogue_remote.rs", 54),
+    ("cloud_auth.rs", 2),
+    ("cloud_auth_inapp.rs", 3),
+    ("diag.rs", 5),
+    ("domain.rs", 21),
+    ("endpoints.rs", 4),
+    ("helpers.rs", 5),
+    ("lan_ws.rs", 8),
+    ("local_servers.rs", 9),
+    ("locale.rs", 8),
+    ("media.rs", 10),
+    ("menu_images.rs", 1),
+    ("menu_templates.rs", 4),
+    ("net.rs", 49),
+    ("os_paper.rs", 5),
+    ("precise.rs", 4),
+    ("print_android.rs", 4),
+    ("print_bt.rs", 8),
+    ("print_share.rs", 19),
+    ("print_usb.rs", 8),
+    ("print_win.rs", 22),
+    ("receipt_raster.rs", 2),
+    ("runtime.rs", 27),
+    ("smoke_script.rs", 13),
+    ("sms_gateway.rs", 1),
+    ("startup.rs", 3),
+    ("store.rs", 250),
+    ("store_counter_drafts.rs", 7),
+    ("store_ops.rs", 38),
+    ("store_recipes.rs", 7),
+    ("store_running.rs", 4),
+    ("store_service.rs", 6),
+    ("store_stock_sync.rs", 4),
+    ("store_sync_money.rs", 2),
+    ("store_template.rs", 18),
+    ("store_whatsapp.rs", 12),
+    ("template_cli.rs", 4),
+    ("thumbs.rs", 5),
+    ("types.rs", 5),
+    ("upi_qr.rs", 4),
+    ("whatsapp_cloud.rs", 3),
+];
+
+#[test]
+fn english_only_messages_only_go_down() {
+    let keyed: std::collections::HashSet<String> =
+        message_keys().iter().map(|(_, english)| holes_blanked(english)).collect();
+    let mut over = Vec::new();
+    let mut under = Vec::new();
+    let mut table = Vec::new();
+    for (file, text) in app_sources() {
+        let left: Vec<Literal> = string_literals(&text)
+            .into_iter()
+            .filter(|lit| is_message_start(&lit.before) && reads_as_english(&lit.text))
+            .filter(|lit| !keyed.contains(&holes_blanked(&lit.text)))
+            .collect();
+        let allowed = ENGLISH_ONLY_MESSAGES
+            .iter()
+            .find(|(f, _)| *f == file)
+            .map_or(0, |(_, n)| *n);
+        if !left.is_empty() {
+            table.push(format!("    (\"{file}\", {}),", left.len()));
+        }
+        if left.len() > allowed {
+            let lines: Vec<String> = left.iter().map(|l| format!("  {file}:{}: {}", l.line, l.text)).collect();
+            over.push(format!("{file}: {} English-only messages, {allowed} allowed:\n{}", left.len(), lines.join("\n")));
+        } else if left.len() < allowed {
+            under.push(format!("{file}: {} now, lower its number from {allowed}", left.len()));
+        }
+    }
+    for (file, _) in ENGLISH_ONLY_MESSAGES {
+        if !table.iter().any(|row| row.contains(&format!("\"{file}\""))) && !under.iter().any(|u| u.starts_with(file)) {
+            under.push(format!("{file}: none left — remove its row"));
+        }
+    }
+    assert!(
+        over.is_empty() && under.is_empty(),
+        "English-only messages (L6): a new message needs a msg_ key with its translations.\n{}\n{}\nWhole table:\n{}",
+        over.join("\n"),
+        under.join("\n"),
+        table.join("\n")
+    );
+}

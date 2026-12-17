@@ -370,7 +370,7 @@ impl App {
             let st = app_state().lock().unwrap();
             st.data_base
                 .clone()
-                .ok_or_else(|| "No data directory".to_string())?
+                .ok_or_else(|| "Storage not ready".to_string())?
         };
         server_new_job(base, name.to_string());
         self.paint_role_open_busy_chrome(cx);
@@ -388,7 +388,7 @@ impl App {
             (
                 st.data_base
                     .clone()
-                    .ok_or_else(|| "No data directory".to_string())?,
+                    .ok_or_else(|| "Storage not ready".to_string())?,
                 st.device_role != DeviceRole::Server,
             )
         };
@@ -576,7 +576,7 @@ impl App {
             }
             st.data_base
                 .clone()
-                .ok_or_else(|| "No data directory".to_string())
+                .ok_or_else(|| "Storage not ready".to_string())
         })();
         match job {
             Ok(base) => {
@@ -876,7 +876,7 @@ impl App {
             let st = app_state().lock().unwrap();
             st.data_base
                 .clone()
-                .ok_or_else(|| "No data directory".to_string())?
+                .ok_or_else(|| "Storage not ready".to_string())?
         };
         let target = local_servers::server_db_path(&base, server_id);
         // Prove Owner while the books file is still open / unlockable.
@@ -1018,7 +1018,7 @@ impl App {
         };
         let Some(base) = base else {
             // Never call set_status while holding app_state (deadlock).
-            self.set_status(cx, "No data directory");
+            self.set_status(cx, "Storage not ready");
             return;
         };
         client_mode_job(base);
@@ -1544,7 +1544,7 @@ impl App {
                                 }
                             });
                     } else {
-                        self.finish_pair_failed(cx, attempt, "No store".into());
+                        self.finish_pair_failed(cx, attempt, "Storage not ready".into());
                     }
                 }
             }
@@ -1861,7 +1861,7 @@ impl App {
         if !owner_setup_complete {
             let result = (|| -> Result<Option<PendingCloudLink>, String> {
                 let mut st = app_state().lock().unwrap();
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let member = store.complete_owner_setup(&pin)?;
                 let _ = store.set_active_session_staff_id(Some(&member.id));
                 st.owner_setup_complete = true;
@@ -1905,7 +1905,7 @@ impl App {
         if pin_reset {
             let result = (|| -> Result<Option<PendingCloudLink>, String> {
                 let mut st = app_state().lock().unwrap();
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let member = store.complete_pin_reset(&pin)?;
                 let _ = store.set_active_session_staff_id(Some(&member.id));
                 let held = st.unlock(member.clone(), true);
@@ -2014,7 +2014,7 @@ impl App {
                         ),
                         Err(e) => (Err(e), None),
                     },
-                    None => (Err("No store".into()), None),
+                    None => (Err("Storage not ready".into()), None),
                 }
             };
             self.finish_unlock(cx, auth, lock_as_owner, note, true);
@@ -2040,7 +2040,7 @@ impl App {
                         }
                     }
                 }
-                None => Err("No store".into()),
+                None => Err("Storage not ready".into()),
             }
         };
         // An emergency unlock links nothing: a cloud sign-in that was waiting
@@ -2238,7 +2238,7 @@ impl App {
             if st.pin_reset_required {
                 return Err("Owner must set a new PIN first".into());
             }
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             // Emergency PIN may be typed in the password field (same digits).
             let member = match store.try_duress_unlock(&password)? {
                 Some(owner) => owner,
@@ -2747,7 +2747,7 @@ impl App {
             if st.pin_reset_required {
                 return Err("Owner must set a new PIN first".into());
             }
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             let books = store.db_path().to_path_buf();
             let linked = store.cloud_firebase_uid().ok().flatten().unwrap_or_default();
             let owner_unlocked = st.session.as_ref().is_some_and(|m| m.is_owner());
@@ -2825,7 +2825,7 @@ impl App {
                 .store
                 .as_ref()
                 .map(|s| s.db_path().to_path_buf())
-                .ok_or_else(|| "No store".to_string())?;
+                .ok_or_else(|| "Storage not ready".to_string())?;
             cloud_auth::save_session(&db_path, &bootstrap.session)?;
             // Continuous sync loop (lease heartbeat + push/pull) while signed in.
             ensure_cloud_sync_loop(db_path.clone());
@@ -2960,7 +2960,7 @@ impl App {
     fn open_upi_qr_modal(&mut self, cx: &mut Cx) {
         let result = (|| -> Result<(String, String, Vec<u8>), String> {
             let st = app_state().lock().unwrap();
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             let vpa = store.upi_vpa()?;
             let payee = store.upi_payee()?;
             let amount = {
@@ -3734,7 +3734,7 @@ impl App {
                 .clone()
                 .ok_or_else(|| st.t("floor_layout_pick"))?;
             let actor = st.actor()?;
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             store.set_table_layout(&tid, x, y, w, h, &actor)?;
             st.tables = store.list_tables()?;
             Ok(())
@@ -3773,7 +3773,7 @@ impl App {
                 .clone()
                 .ok_or_else(|| st.t("floor_layout_pick"))?;
             let actor = st.actor()?;
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             store.set_table_layout(&tid, x.max(0.0), y, w, h, &actor)?;
             st.tables = store.list_tables()?;
             Ok(())
@@ -3869,7 +3869,7 @@ impl App {
                 )?;
                 return Ok(format!("{} — asking the counter for the bill…", table.name));
             }
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             store.request_billing(&table.id, &actor)?;
             st.tables = store.list_tables().unwrap_or_default();
             Ok(done)
@@ -4207,7 +4207,7 @@ impl App {
                 .get(item_id)
                 .cloned()
                 .ok_or_else(|| "Table gone".to_string())?;
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             let order = store
                 .running_order(&table.id)?
                 .ok_or_else(|| format!("{} — no open bill yet", table.name))?;
@@ -4616,7 +4616,7 @@ impl App {
                 .data_base
                 .clone()
                 .or_else(|| store::data_dir().ok())
-                .ok_or_else(|| "No data directory".to_string())?;
+                .ok_or_else(|| "Storage not ready".to_string())?;
             (base, store.db_path().to_path_buf())
         };
         net::stop_server();
@@ -4743,7 +4743,7 @@ impl App {
                 let store = st
                     .store
                     .as_ref()
-                    .ok_or_else(|| "No store".to_string())?;
+                    .ok_or_else(|| "Storage not ready".to_string())?;
                 let db = store.db_path().to_path_buf();
                 return Ok(Some((db, title)));
             }
@@ -4990,7 +4990,7 @@ impl App {
                 };
                 let Some(db) = db else {
                     app_state().lock().unwrap().app_template_settings_import = false;
-                    self.set_status(cx, "No store");
+                    self.set_status(cx, "Storage not ready");
                     self.paint_settings_app_templates(cx);
                     return;
                 };

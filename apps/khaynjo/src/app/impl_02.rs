@@ -543,11 +543,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     base
                 }
                 None => {
-                    if st.status.starts_with("Type a customer")
-                        || st.status.starts_with("Pick a customer")
-                        || st.status.starts_with("Customer name")
+                    let said = st.shown(&st.status);
+                    if said.english.starts_with("Type a customer")
+                        || said.english.starts_with("Pick a customer")
+                        || said.english.starts_with("Customer name")
                     {
-                        st.status.clone()
+                        said.text
                     } else {
                         st.t("chip_no_customer")
                     }
@@ -1291,13 +1292,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             (
                 st.today_label(today_visible),
                 session_line,
-                st.status.clone(),
+                // What the status says, in this person's language.
+                st.shown(&st.status),
                 // The ticket's status line: one short line (a whole invoice
                 // was dumped here after every payment); nothing when idle.
                 if st.last_receipt == "No sale yet" {
                     String::new()
                 } else {
-                    ticket_status_line(&st.last_receipt)
+                    ticket_status_line(&st.shown(&st.last_receipt).text)
                 },
                 pin_field_text,
                 pin_visible,
@@ -1375,10 +1377,11 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         let menu_status_text = {
             let st = app_state().lock().unwrap();
             // Only news about the menu — not the unlock greeting or boot line.
-            if st.status.starts_with("Local DB:") || st.status.starts_with("Welcome") {
+            let said = st.shown(&st.status);
+            if said.english.starts_with("Local DB:") || said.english.starts_with("Welcome") {
                 " ".to_string()
             } else {
-                st.status.clone()
+                said.text
             }
         };
         self.ui
@@ -1420,19 +1423,19 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         }
         // On the lock screen, surface status (wrong PIN / no store) under the dots.
         let pin_status_text = if screen == Screen::Lock {
-            if status.is_empty() || status.starts_with("Local DB:") {
+            if status.text.is_empty() || status.english.starts_with("Local DB:") {
                 " ".to_string()
             } else {
-                status.clone()
+                status.text.clone()
             }
         } else {
             " ".to_string()
         };
         let setup_status_text = if screen == Screen::DeviceSetup {
-            if status.is_empty() || status.starts_with("Local DB:") {
+            if status.text.is_empty() || status.english.starts_with("Local DB:") {
                 " ".to_string()
             } else {
-                status.clone()
+                status.text.clone()
             }
         } else {
             " ".to_string()
@@ -2341,11 +2344,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 None => {
                     // A Credit tap with no name used to land only on the lock
                     // screen's status line, so the button looked dead.
-                    if st.status.starts_with("Type a customer")
-                        || st.status.starts_with("Pick a customer")
-                        || st.status.starts_with("Customer name")
+                    let said = st.shown(&st.status);
+                    if said.english.starts_with("Type a customer")
+                        || said.english.starts_with("Pick a customer")
+                        || said.english.starts_with("Customer name")
                     {
-                        st.status.clone()
+                        said.text
                     } else {
                         st.t("chip_no_customer")
                     }

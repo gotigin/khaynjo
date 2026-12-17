@@ -147,7 +147,7 @@ fn post_json<T: for<'de> Deserialize<'de>>(url: &str, body: &serde_json::Value) 
                     format!("Auth HTTP {code}")
                 }
             }
-            other => other.to_string(),
+            ureq::Error::Transport(t) => crate::cloud_api::unreachable("sign-in", &t),
         })?;
     resp.into_json::<T>()
         .map_err(|e| format!("Auth response: {e}"))
@@ -282,7 +282,7 @@ pub fn refresh_id_token(refresh_token: &str) -> Result<AuthSession, String> {
             ureq::Error::Status(_, r) => {
                 parse_error_message(&r.into_string().unwrap_or_default())
             }
-            other => other.to_string(),
+            ureq::Error::Transport(t) => crate::cloud_api::unreachable("token refresh", &t),
         })?;
     let r: RefreshResponse = resp
         .into_json()
@@ -551,6 +551,20 @@ mod tests {
         assert!(friendly_firebase_message("EMAIL_EXISTS").contains("already"));
         assert!(friendly_firebase_message("INVALID_PASSWORD").contains("wrong"));
         assert!(friendly_firebase_message("WEAK_PASSWORD").contains("6"));
+    }
+
+    /// Signing in with no internet reads as plain words, not as the request
+    /// URL with the key in it (what a refused connection used to show).
+    #[test]
+    fn sign_in_with_no_answer_reads_as_plain_words() {
+        let port = {
+            let gone = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            gone.local_addr().unwrap().port()
+        };
+        let url = format!("http://127.0.0.1:{port}/v1/accounts:signInWithPassword?key=AIzaTEST");
+        let err = post_json::<serde_json::Value>(&url, &serde_json::json!({})).unwrap_err();
+        assert_eq!(err, crate::cloud_api::CLOUD_UNREACHABLE);
+        assert!(!err.contains("127.0.0.1") && !err.contains("key="), "{err}");
     }
 
     #[test]
