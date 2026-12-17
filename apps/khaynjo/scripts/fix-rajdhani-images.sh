@@ -7,7 +7,17 @@
 # Earlier token-overlap matching put chicken soup on tandoori, masala dosa on
 # mutton, and pizza on tikka. This script does not search the network and does
 # not reuse a photo just because the filename shares a word. Every row below
-# was decided by looking at the picture (2026-11-20 / 21).
+# was decided by looking at the picture: first on 2026-11-20 / 21, then again
+# on 2026-12-17, when each photo in use was checked against every row using it.
+#
+# The rule: a row gets a photo only when a customer who orders it gets the
+# food in the picture: the same main ingredient and the same preparation, or
+# a named variant of it (B.B.Q. / Schezwan / Peri Peri tikka share the tikka
+# photo), with no other dish filling the frame. A sauce or garnish difference
+# is fine (Gravy Lollipop shows lollipops). A different dish that looks a bit
+# alike is not (shakshuka is not Surti egg kali; an omelette is not egg tawa
+# tikka; naan with paneer is not butter roti). When nobody here knows what the
+# dish looks like (Kali, Choki, Pathani, Dana), the row stays empty.
 #
 # A photo is one of:
 #   folder/file.webp   the public shelf, apps/khaynjo/assets/items/…  → "shelf:…"
@@ -15,12 +25,13 @@
 #                      catalogue/private-src/rajdhani/images/…        → "images/…"
 #   (empty)            no honest photo — the tile shows initials, not wrong food
 #
-# Same-family reuse is intentional: several tandoori lines share the tandoor
-# photo, several chicken gravies share butter chicken. Sources and licences of
-# the photos added for this menu: images/SOURCES.md (pack) and
-# assets/items/SOURCES.md (shelf files replaced because their names lied).
+# Sources and licences of the photos added for this menu: images/SOURCES.md
+# (pack) and assets/items/SOURCES.md (shelf files replaced because their names
+# lied). menu_templates::rajdhani_photos_match_the_dish (cargo test) pins the
+# rows that went wrong before and every row that is empty on purpose.
 #
-# After a menu edit: add the new rows here, run this script, then
+# After a menu edit: add the new rows here, run this script, then run it with
+# --check and `cargo test -p kumkaj-khaynjo menu_templates`.
 # Do NOT publish Rajdhani to the public catalogue (client pack — Import from device).
 # bash + jq only.
 set -euo pipefail
@@ -35,7 +46,7 @@ CHECK=0
 for arg in "$@"; do
   case "$arg" in
     --check) CHECK=1 ;;
-    -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
+    -h|--help) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 0 ;;
     *) echo "Unknown arg: $arg" >&2; exit 1 ;;
   esac
 done
@@ -51,11 +62,12 @@ Chicken Gravy|indian-mains/butter-chicken.webp
 Chicken Fry|fast-food/fried-chicken.webp
 Mutton Roasted|images/mutton-chaap.webp
 Mutton Gravy|indian-mains/mutton-curry.webp
-Fish & Prawns|indian-mains/macher-jhol.webp
+Fish & Prawns|images/pomfret-fry.webp
 Roti-Pav-Papad|indian-breads/chapati.webp
 Eggs|indian-mains/egg-curry.webp
 Rice|indian-rice/chicken-biryani.webp
-# Chicken roasted — tandoor / tikka / lollipop, not satay, soup, or pizza
+# Chicken roasted — tandoor / tikka / lollipop, not satay, soup, or pizza.
+# Tangdi is the drumstick off the tandoor (the tandoori photo is legs on skewers), not a lollipop.
 Chicken Tandoori Seena|indian-mains/tandoori-chicken.webp
 Chicken Tandoori|indian-mains/tandoori-chicken.webp
 Chicken Winter Tandoori|indian-mains/tandoori-chicken.webp
@@ -68,11 +80,11 @@ Chicken Jafrani Tikka|indian-mains/chicken-tikka.webp
 Chicken Schezwan Tikka|indian-mains/chicken-tikka.webp
 Chicken B.B.Q. Tikka|indian-mains/chicken-tikka.webp
 Chicken Sizzler Tikka|continental/chicken-sizzler.webp
-Spe. Chicken Tangdi Red 3 Piece|indo-chinese/chicken-lollipop.webp
+Spe. Chicken Tangdi Red 3 Piece|indian-mains/tandoori-chicken.webp
 Chicken Winter Tangdi 3 Piece|indian-mains/tandoori-chicken.webp
 Chicken B.B.Q. Tangdi 3 Piece|indian-mains/tandoori-chicken.webp
 Chicken Schezwan Tangdi 3 Piece|indian-mains/tandoori-chicken.webp
-Chicken Pathani|indian-mains/chicken-malai-tikka.webp
+Chicken Pathani|
 Chicken Lollipop|indo-chinese/chicken-lollipop.webp
 Chicken Chilli Fry|indo-chinese/chilli-chicken.webp
 Chicken Peri Peri Tikka|indian-mains/chicken-tikka.webp
@@ -85,17 +97,18 @@ Chicken Boneless|indian-mains/butter-chicken.webp
 Chicken Tikka Masala|indian-mains/chicken-tikka-masala.webp
 Chicken Tawa Masala|indian-mains/kadai-chicken.webp
 Chicken Angara|indian-mains/kolhapuri-chicken.webp
-Chicken Tangdi Masala|indian-mains/butter-chicken.webp
+Chicken Tangdi Masala|indian-mains/chicken-do-pyaza.webp
 Chicken Tandoori Masala|indian-mains/butter-chicken.webp
 Chicken Live Masala|indian-mains/chicken-curry.webp
 Chicken Moglai Masala|indian-mains/butter-chicken.webp
 Chicken Tawa Chilli|indo-chinese/chilli-chicken.webp
 Chicken Gravy Lollipop|indo-chinese/chicken-lollipop.webp
-# Chicken fry
-Chicken Dana|indo-chinese/chicken-65.webp
+# Chicken fry. Chicken Dana: nobody here knows what it looks like, so no photo.
+Chicken Dana|
 Chicken 65|indo-chinese/chicken-65.webp
 Chicken Crunchy|fast-food/fried-chicken.webp
-# Mutton roasted — raan is the leg; chaap / B.B.Q. / tawa use pack chaap or grill-fry
+# Mutton roasted — raan is the leg; chaap / B.B.Q. / tawa use pack chaap or grill-fry.
+# Choki (dry and gravy): not known what it looks like, so no photo.
 Mutton Raan Roasted|images/mutton-raan.webp
 Mutton B.B.Q. Raan|images/mutton-raan.webp
 Mutton Tawa Raan|images/mutton-raan.webp
@@ -104,10 +117,10 @@ Mutton B.B.Q. Roasted|images/mutton-fry.webp
 Mutton Fry Roasted|images/mutton-roast.webp
 Mutton Schezwan|images/mutton-schezwan.webp
 Mutton Tawa Roasted|images/mutton-fry.webp
-Mutton Dry Choki|images/mutton-roast.webp
-# Mutton gravy
-Mutton Raan Korma Masala|indian-mains/mutton-rogan-josh.webp
-Mutton Tawa Raan Masala|indian-mains/mutton-curry.webp
+Mutton Dry Choki|
+# Mutton gravy. The two raan masalas are the whole leg in gravy: the raan photo, not a bowl of curry pieces.
+Mutton Raan Korma Masala|images/mutton-raan.webp
+Mutton Tawa Raan Masala|images/mutton-raan.webp
 Mutton Tawa Fry Masala|indian-mains/kosha-mangsho.webp
 Mutton Tawa Korma|indian-mains/mutton-rogan-josh.webp
 Mutton Tikka Masala Bota|indian-mains/mutton-curry.webp
@@ -119,60 +132,68 @@ Mutton Green Masala|images/mutton-green-masala.webp
 Mutton Kaleji Fry|images/mutton-kaleji-fry.webp
 Mutton Bheja Fry|images/mutton-bheja-fry.webp
 Mutton Keema Fry|indian-mains/keema-matar.webp
-Mutton Choki|indian-mains/mutton-curry.webp
-# Fish and prawns
+Mutton Choki|
+# Fish and prawns. Paplet Roasted is the whole pomfret (not continental fillets); fish gravies use the
+# Kerala fish curry (goan-fish-curry.webp is a whole thali; prawn-curry.webp hides the prawns under rice).
 Paplet Fry|images/pomfret-fry.webp
-Paplet Roasted|continental/grilled-fish.webp
-Fish Masala|indian-mains/macher-jhol.webp
-Jinga Masala|indian-mains/prawn-curry.webp
+Paplet Roasted|images/pomfret-fry.webp
+Fish Masala|south-indian/kerala-fish-curry.webp
+Jinga Masala|indian-mains/chingri-malai-curry.webp
 Fish Fry Gravy|indian-mains/amritsari-fish.webp
 Jinga Fry Gravy|indian-mains/chingri-malai-curry.webp
-Fish Live Masala|indian-mains/goan-fish-curry.webp
-Jinga Live Masala|indo-chinese/chilli-prawns.webp
-Roasted Fish|continental/grilled-fish.webp
+Fish Live Masala|south-indian/kerala-fish-curry.webp
+Jinga Live Masala|indian-mains/chingri-malai-curry.webp
+Roasted Fish|indian-mains/fish-tikka.webp
 Jinga Roasted|indian-mains/tandoori-prawns.webp
 Fry Fish|indian-mains/amritsari-fish.webp
 Fry Jinga|images/prawns-fry.webp
-# Breads
+# Breads. Butter roti is a roti with butter (butter-naan.webp is naan beside a paneer curry).
 Plain Roti|indian-breads/chapati.webp
-Butter Roti|indian-breads/butter-naan.webp
+Butter Roti|indian-breads/chapati.webp
 Plain Pav|bakery-cafe/pav-bun.webp
 Butter Pav|bakery-cafe/pav-bun.webp
 # masala-papad.webp is plain roasted papad (no toppings); khakhra is a different snack — do not use it here
 Fry Papad|images/fry-papad.webp
 Roasted Papad|snacks/masala-papad.webp
 Chaas|cold-beverages/masala-chaas.webp
-# Eggs — shakshuka is eggs in a tomato masala
-Inda Kali|breakfast/shakshuka.webp
+# Eggs. Shakshuka is not Surti egg kali, an omelette is not tawa tikka, a cheese omelette is not tawa
+# fry cheese, and a soft-boiled egg in a cup is not boil fry or lasaniya. Kali, mixture, gotalo, moglai,
+# hangama, schezwan, tawa tikka, tawa fry cheese, B.B.Q. and boil fry sada stay empty until a real
+# photo of that dish exists.
+Inda Kali|
 Inda Keema|indian-mains/egg-bhurji.webp
-Live Kali|breakfast/shakshuka.webp
+Live Kali|
 Live Keema|indian-mains/egg-bhurji.webp
-Inda Mixture 5 Number|indian-mains/egg-bhurji.webp
+Inda Mixture 5 Number|
 Inda Masala Boil Fry 4 Number|images/egg-masala.webp
-Inda Gotalo 10 Number|indian-mains/egg-curry.webp
-Inda Moglai 8 Number|breakfast/shakshuka.webp
-Inda Moti Hangama 10 Number|indian-mains/egg-bhurji.webp
+Inda Gotalo 10 Number|
+Inda Moglai 8 Number|
+Inda Moti Hangama 10 Number|
 Masala Half Fry 2 Number|breakfast/fried-egg.webp
 Half Fry Simple 2 Number|breakfast/fried-egg.webp
-Surati Kali|breakfast/shakshuka.webp
+Surati Kali|
 Inda Bhurji 2 Number|indian-mains/egg-bhurji.webp
-Inda Bhurji Gravy 2 Number|breakfast/shakshuka.webp
+Inda Bhurji Gravy 2 Number|indian-mains/egg-bhurji.webp
 Omlet 2 Number|breakfast/masala-omelette.webp
-Special Omlet 2 Number|breakfast/masala-omelette.webp
+Special Omlet 2 Number|images/indian-omelette.webp
 Inda Boil 1 Number|breakfast/boiled-eggs.webp
-Inda Schezwan 5 Number|images/egg-schezwan.webp
-Inda Tawa Tikka 5 Number|images/egg-tawa-tikka.webp
-Inda Tawa Fry Cheese 5 Number|breakfast/cheese-omelette.webp
-Inda B.B.Q. 5 Number|images/grilled-eggs.webp
-Lasaniya Boil 4 Number|breakfast/boiled-eggs.webp
-Inda Boil Fry Sada 3 Number|breakfast/boiled-eggs.webp
-# Rice
-Chicken Bombay Biryani|indian-rice/chicken-biryani.webp
+Inda Schezwan 5 Number|
+Inda Tawa Tikka 5 Number|
+Inda Tawa Fry Cheese 5 Number|
+Inda B.B.Q. 5 Number|
+Lasaniya Boil 4 Number|images/egg-masala.webp
+Inda Boil Fry Sada 3 Number|
+# Rice. The chicken-fried-rice photo is a whole fried drumstick on rice and the mutton one looked like
+# noodles with lamb chops, so chicken and mutton tawa rice stay empty. The hyderabadi, dindigul and
+# chicken-biryani photos do not show chicken (the last has carrot cubes), so every chicken biryani
+# uses the Lucknowi one, where the chicken piece is in view. chicken-biryani.webp stays on the Rice
+# category, which any rice dish fits.
+Chicken Bombay Biryani|indian-rice/lucknowi-biryani.webp
 Chicken Dum Biryani|indian-rice/lucknowi-biryani.webp
-Chicken Tikka Biryani|indian-rice/hyderabadi-biryani.webp
-Chicken Tandoori Biryani|indian-rice/dindigul-biryani.webp
-Chicken Tawa Rice|indo-chinese/chicken-fried-rice.webp
-Mutton Tawa Rice|images/mutton-fried-rice.webp
+Chicken Tikka Biryani|indian-rice/lucknowi-biryani.webp
+Chicken Tandoori Biryani|indian-rice/lucknowi-biryani.webp
+Chicken Tawa Rice|
+Mutton Tawa Rice|
 Mutton Tikka Biryani|indian-rice/kolkata-biryani.webp
 Mutton Biryani|indian-rice/mutton-biryani.webp
 Fish Biryani|images/fish-biryani.webp

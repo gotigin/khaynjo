@@ -109,6 +109,22 @@ folders not yet replaced above.
 When a folder is reviewed, add its sources here: CC BY and CC BY-SA photos
 need the author and licence named.
 
+Doubts found 2026-12-17 (Rajdhani photo pass), not yet replaced (no new
+photos could be fetched from that session). The Rajdhani pack no longer uses
+any of these:
+
+- `indian-mains/goan-fish-curry.webp` is a whole thali: rice, roti, a fried
+  fish and small bowls; the curry is one small bowl.
+- `indian-mains/prawn-curry.webp` is a long plate of rice between two
+  curries; no prawn can be seen.
+- `indian-rice/chicken-biryani.webp` shows carrot cubes and no chicken: it
+  may be a vegetable biryani.
+- `indian-rice/hyderabadi-biryani.webp` and `indian-rice/dindigul-biryani.webp`
+  do not show which meat is in them.
+- `indo-chinese/chicken-fried-rice.webp` is a whole fried drumstick on top of
+  fried rice.
+- `indian-breads/butter-naan.webp` is naan beside a paneer curry on a leaf.
+
 ## Replaced 2026-11-22 (L15 japanese)
 
 | File | The old photo showed | Original title | Author | Licence | Source | Changes |
