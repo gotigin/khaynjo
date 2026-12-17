@@ -6705,6 +6705,25 @@ script_mod! {
                                     }
                                     lock_cloud_cancel := QuietFitBtn{text: "Cancel" visible: false}
                                     lock_cloud_forgot := QuietFitBtn{text: "Forgot password?"}
+                                    // Phone (SMS code) and Google / Microsoft / GitHub, in the app
+                                    // (cloud_auth_inapp). Shown only where this build can use them.
+                                    lock_cloud_phone_row := View{
+                                        visible: false
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 8
+                                        lock_cloud_phone := FieldInput{empty_text: "Phone with country code (+91…)"}
+                                        lock_cloud_phone_send := QuietFitBtn{text: "Text me a code"}
+                                    }
+                                    lock_cloud_code_row := View{
+                                        visible: false
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 8
+                                        lock_cloud_phone_code := FieldInput{empty_text: "6-digit code"}
+                                        lock_cloud_phone_verify := StackPrimaryBtn{text: "Verify code"}
+                                    }
+                                    lock_cloud_google := QuietFitBtn{text: "Continue with Google" visible: false}
+                                    lock_cloud_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
+                                    lock_cloud_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
                                     lock_cloud_shop := QuietFitBtn{text: "Cloud plans / shop"}
                                     // Same tip-row contract as pin_prompt (Fit + tip-only).
                                     View{
@@ -12751,6 +12770,25 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         }
                                         settings_cloud_cancel := QuietFitBtn{text: "Cancel" visible: false}
                                         settings_cloud_forgot := QuietFitBtn{text: "Forgot password?"}
+                                        // Phone (SMS code) and Google / Microsoft / GitHub, in the app
+                                        // (cloud_auth_inapp). Shown only where this build can use them.
+                                        settings_cloud_phone_row := View{
+                                            visible: false
+                                            width: Fill height: Fit
+                                            flow: Down spacing: 8
+                                            settings_cloud_phone := FieldInput{empty_text: "Phone with country code (+91…)"}
+                                            settings_cloud_phone_send := QuietFitBtn{text: "Text me a code"}
+                                        }
+                                        settings_cloud_code_row := View{
+                                            visible: false
+                                            width: Fill height: Fit
+                                            flow: Down spacing: 8
+                                            settings_cloud_phone_code := FieldInput{empty_text: "6-digit code"}
+                                            settings_cloud_phone_verify := StackPrimaryBtn{text: "Verify code"}
+                                        }
+                                        settings_cloud_google := QuietFitBtn{text: "Continue with Google" visible: false}
+                                        settings_cloud_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
+                                        settings_cloud_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
                                         settings_cloud_shop := QuietFitBtn{text: "Cloud plans / shop"}
                                     }
                                 }

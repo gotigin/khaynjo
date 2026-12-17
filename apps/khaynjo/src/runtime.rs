@@ -135,6 +135,22 @@ enum CloudOnce {
         Box<Result<cloud_api::CloudBootstrap, String>>,
     ),
     Forgot(Result<(), String>),
+    /// An SMS code was asked for this phone: the session it belongs to.
+    PhoneCode(String, Result<String, String>),
+}
+
+/// The SMS code session the phone sign-in waits on (`cloud_auth_inapp`):
+/// set when a code is sent, taken when it is verified.
+fn cloud_phone_session() -> &'static Mutex<Option<String>> {
+    static SLOT: Mutex<Option<String>> = Mutex::new(None);
+    &SLOT
+}
+
+/// Set by Cancel: a browser sign-in (Google / Microsoft / GitHub) stops
+/// waiting for the provider's answer.
+fn cloud_idp_cancel() -> &'static std::sync::atomic::AtomicBool {
+    static FLAG: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    &FLAG
 }
 
 fn cloud_once() -> &'static Mutex<Option<CloudOnce>> {

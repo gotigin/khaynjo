@@ -236,11 +236,8 @@ pub const EN: &[(&str, &str)] = &[
     ("shop_live_line", "Live cloud · {gb} GB · {mbps} Mbps"),
     ("acct_configure_hint", "Configure live cloud on /shop (from ₹10,000/yr ex-tax)."),
     ("acct_live_min", "from {price} · configure on Shop"),
-    ("acct_support_only_detail", "{price} · legacy standalone — no longer sold on self-serve"),
-    ("acct_buy_support_only", "Buy support only"),
     ("acct_remaining_after_support", "Remaining to pay for live cloud: {amount}."),
     ("acct_open_shop", "Open shop to configure"),
-    ("shop_support_tied", "Support-only is no longer sold on self-serve — choose live cloud or a Custom quote."),
     ("acct_federated", "Federated sign-in"),
     ("acct_err_invalid_email", "Enter a valid email address."),
     ("acct_err_weak_password", "Use a password with at least 6 characters."),
@@ -325,8 +322,6 @@ pub const EN: &[(&str, &str)] = &[
     ("plan_free_blurb", "Full local product on your devices. No cloud fee."),
     ("plan_live_cloud_title", "Live cloud"),
     ("plan_live_cloud_blurb", "Configure quota and sync speed for one shop."),
-    ("plan_support_only_title", "Dedicated support only"),
-    ("plan_support_only_blurb", "No longer sold on self-serve — choose live cloud or ask for a Custom quote."),
     ("plan_custom_title", "Custom"),
     ("plan_custom_blurb", "Agreed quota and speed. Quote may be below the self-serve minimum or above."),
     ("lang_search_placeholder", "Search {n} languages…"),
@@ -444,11 +439,8 @@ mod tests {
             "shop_configure_hint",
             "acct_configure_hint",
             "acct_live_min",
-            "acct_support_only_detail",
             "acct_remaining_after_support",
-            "shop_support_tied",
             "plan_live_cloud_blurb",
-            "plan_support_only_blurb",
             "plan_custom_blurb",
             // Agent attribution UI (account checkout gate) — L1 native later.
             "acct_agent_heading",
@@ -491,11 +483,11 @@ mod tests {
             &en,
         );
         // shop-app.js builds these keys from the catalogue ids.
-        for id in ["free", "live_cloud", "support_only", "custom"] {
+        for id in ["free", "live_cloud", "custom"] {
             assert!(!en(&format!("plan_{id}_blurb")).is_empty(), "plan_{id}_blurb missing");
         }
         assert!(!en("plan_free_title").is_empty() && !en("plan_custom_title").is_empty());
-        assert!(!en("plan_live_cloud_title").is_empty() && !en("plan_support_only_title").is_empty());
+        assert!(!en("plan_live_cloud_title").is_empty());
     }
 
     #[test]

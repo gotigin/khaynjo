@@ -1538,6 +1538,30 @@ impl MatchEvent for App {
         {
             self.abandon_cloud_auth(cx);
         }
+        // Phone (SMS code) and Google / Microsoft / GitHub, in the app.
+        if self.ui.button(cx, ids!(lock_cloud_phone_send)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_cloud_phone_send)).clicked(actions)
+            || self.ui.text_input(cx, ids!(lock_cloud_phone)).returned(actions).is_some()
+            || self.ui.text_input(cx, ids!(settings_cloud_phone)).returned(actions).is_some()
+        {
+            self.start_cloud_phone_send(cx);
+        }
+        if self.ui.button(cx, ids!(lock_cloud_phone_verify)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_cloud_phone_verify)).clicked(actions)
+            || self.ui.text_input(cx, ids!(lock_cloud_phone_code)).returned(actions).is_some()
+            || self.ui.text_input(cx, ids!(settings_cloud_phone_code)).returned(actions).is_some()
+        {
+            self.start_cloud_phone_verify(cx);
+        }
+        for (lock, settings, provider) in [
+            (ids!(lock_cloud_google), ids!(settings_cloud_google), cloud_auth_inapp::Provider::Google),
+            (ids!(lock_cloud_microsoft), ids!(settings_cloud_microsoft), cloud_auth_inapp::Provider::Microsoft),
+            (ids!(lock_cloud_github), ids!(settings_cloud_github), cloud_auth_inapp::Provider::GitHub),
+        ] {
+            if self.ui.button(cx, lock).clicked(actions) || self.ui.button(cx, settings).clicked(actions) {
+                self.start_cloud_provider(cx, provider);
+            }
+        }
         if self.ui.button(cx, ids!(lock_cloud_forgot)).clicked(actions)
             || self.ui.button(cx, ids!(settings_cloud_forgot)).clicked(actions)
         {
