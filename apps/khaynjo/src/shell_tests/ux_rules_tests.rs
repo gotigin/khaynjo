@@ -339,8 +339,18 @@ mod ux_rules_tests {
             .and_then(|rest| rest.split("\n    fn ").next())
             .expect("set_status");
         assert!(set_status.contains("let shown = app_shown(&msg);"), "translated on its way to the screen");
-        assert!(set_status.contains("snack::classify(&shown.english)"), "coloured by its English");
+        assert!(set_status.contains("self.show_shown(cx, shown);"), "shown by show_shown");
         assert!(!set_status.contains("classify(&msg)"));
+        // A message already read into the person's language (a refused
+        // extra-till request) goes straight to show_shown: the colour is
+        // set there, for both ways in.
+        let show_shown = shell
+            .split("fn show_shown(")
+            .nth(1)
+            .and_then(|rest| rest.split("\n    fn ").next())
+            .expect("show_shown");
+        assert!(show_shown.contains("snack::classify(&shown.english)"), "coloured by its English");
+        assert!(!show_shown.contains("classify(&shown.text)"), "never by the translated words");
         let snackbar = shell.split("fn paint_app_snackbar(").nth(1).expect("paint_app_snackbar");
         assert!(
             snackbar.contains("snack::wants_find_printers(&st.shown(&text).english)"),
