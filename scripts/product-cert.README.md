@@ -10,7 +10,7 @@
 | Tier | Covers |
 |------|--------|
 | **fast** | lock-guards, UI translations, never-print, cargo lib/bins, user-journeys, Play crash mitigations in source |
-| **ui** | Xvfb peers (launch + sidebar collapse/expand + chrome) + full action smoke |
+| **ui** | Xvfb peers (launch + sidebar collapse/expand + chrome) + full action smoke + `check-pointer-hover.sh` (real X11 wheel and pointer-leave: only the row under the pointer is lit; needs xdotool) |
 | **visual** | optional multi-size (`CERT_MULTI_SIZE=1`); golden PNGs in `apps/<app>/cert/baselines/` when present |
 | **resilience** | soak peer thrash; fail on panic / `[E]` |
 | **xcomp** | Play `version_code` rules; package scripts present |

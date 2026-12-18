@@ -289,6 +289,17 @@ run_ui() {
       return 1
     fi
   fi
+  # The highlight follows the real pointer (X11 wheel + leaving the window).
+  # Real X11 input needs xdotool; the in-app smoke cannot reach that path.
+  if have_cmd xdotool && have_cmd convert; then
+    if ! TMPDIR="$out" bash "$ROOT/scripts/check-pointer-hover.sh" \
+        >"$out/pointer-hover.log" 2>&1; then
+      fail_tier "$app" ui "a row stayed lit off the pointer — $out/pointer-hover.log"
+      return 1
+    fi
+  else
+    echo "CERT SKIP [$app/ui pointer hover]: xdotool or ImageMagick not installed" | tee -a "$SUMMARY"
+  fi
   pass_tier "$app" ui
 }
 
