@@ -394,4 +394,59 @@ mod ticket_reload_tests {
         );
         assert_eq!(shop.total(), Money::from_rupees(250));
     }
+
+    /// The shop device has D5 open when the till sends D5's dishes. Its
+    /// ticket does not reload on another device's write, so it still shows
+    /// them not sent, and its Send seated each again: the kitchen cooked
+    /// them twice and the bill came to ₹500 for ₹250. That Send now finds
+    /// them sent, and the shop's ticket shows each once, sent.
+    #[test]
+    fn the_shop_device_does_not_send_again_what_the_till_sent() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        let d5 = shop.d5.clone();
+        shop.picked_on(&d5, &dal);
+        shop.picked_on(&d5, &chaas);
+        shop.counter.load_table_cart(&d5).unwrap();
+        shop.send_from_till();
+        shop.send_from_counter();
+        assert_eq!(
+            shop.order(),
+            [line("Chaas", "", 1000, true), line("Dal Makhani", "", 1000, true)]
+        );
+        assert_eq!(shop.total(), Money::from_rupees(250));
+        assert_eq!(shop.counter.cart.lines.len(), 2);
+        assert!(shop.counter.cart.lines.iter().all(|l| l.is_sent()));
+    }
+
+    /// The till's Send waits in its outbox while the shop device is out of
+    /// reach, and meanwhile the shop device sends D5 (its Send takes every
+    /// dish on the table). When the waiting KOT arrives, its dishes are in
+    /// the kitchen: it seated them again, cooked and billed twice. It is
+    /// now taken with nothing new to send (refused, it would tell the
+    /// waiter the dishes did not go), and the till shows each once, sent.
+    #[test]
+    fn a_kot_that_waited_finds_its_dishes_sent() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        let d5 = shop.d5.clone();
+        shop.picked_on(&d5, &dal);
+        shop.picked_on(&d5, &chaas);
+        let job = shop.queue_send_from_till();
+        shop.counter.load_table_cart(&d5).unwrap();
+        shop.send_from_counter();
+        shop.sync();
+        shop.deliver(&job);
+        shop.till.store.as_ref().unwrap().lan_outbox_done(&job).unwrap();
+        shop.sync();
+        assert_eq!(
+            shop.ticket(),
+            [("Chaas".to_string(), "sent"), ("Dal Makhani".to_string(), "sent")]
+        );
+        assert_eq!(
+            shop.order(),
+            [line("Chaas", "", 1000, true), line("Dal Makhani", "", 1000, true)]
+        );
+        assert_eq!(shop.total(), Money::from_rupees(250));
+    }
 }

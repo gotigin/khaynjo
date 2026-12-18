@@ -199,6 +199,14 @@ impl Store {
     }
 
     fn running_line(&self, line_id: &str) -> Result<RunningLine, String> {
+        self.find_running_line(line_id)?
+            .ok_or_else(|| "That item is no longer on the order".to_string())
+    }
+
+    /// The order line `line_id` names, wherever it is now: on any table's
+    /// order, open or paid, sent or not, cancelled or not. None once it is
+    /// off the books (a dish taken off with − before it was sent).
+    fn find_running_line(&self, line_id: &str) -> Result<Option<RunningLine>, String> {
         self.conn
             .query_row(
                 &format!("SELECT {LINE_COLUMNS} FROM running_lines WHERE id = ?1"),
@@ -206,8 +214,7 @@ impl Store {
                 row_to_line,
             )
             .optional()
-            .map_err(|e| e.to_string())?
-            .ok_or_else(|| "That item is no longer on the order".to_string())
+            .map_err(|e| e.to_string())
     }
 
     /// Every open order (for a waiter's tablet: it shows what each table has).
@@ -809,7 +816,33 @@ impl Store {
         }
         self.in_transaction(|| {
             if let Some(tid) = table_id {
-                self.seat_draft_unsent(tid, draft, actor)?;
+                let elsewhere = self.seat_draft_unsent(tid, draft, actor)?;
+                // Dishes this ticket shows not sent that the books have
+                // already, and nothing else on the table to send: answer
+                // without a KOT, and without opening an order on the table.
+                if !elsewhere.is_empty() {
+                    let open = self.running_order(tid)?;
+                    let waiting = match &open {
+                        Some(order) => {
+                            !self.pending_live_lines_filtered(&order.id, None, true)?.is_empty()
+                        }
+                        None => false,
+                    };
+                    if !waiting {
+                        // Sent onto this order from another till: the kitchen
+                        // has them, which is what this Send was for.
+                        let in_kitchen = |l: &RunningLine| {
+                            open.as_ref().is_some_and(|o| o.id == l.order_id)
+                                && l.is_live()
+                                && !l.kot_id.is_empty()
+                        };
+                        return if elsewhere.iter().all(in_kitchen) {
+                            Ok(Vec::new())
+                        } else {
+                            Err("That item is no longer on the order".into())
+                        };
+                    }
+                }
                 // Key by product+note+comp — not product alone (two same dishes
                 // to different kitchens must not collapse to the last pick).
                 // Always record the cart's station — including "" when the
@@ -854,13 +887,20 @@ impl Store {
     /// The ticket's note, options and price go onto the line found (see
     /// [`Store::write_ticket_onto`]). A ticket line found by none of these
     /// is seated as a new line.
+    ///
+    /// A line the ticket names that no longer waits on this table is not
+    /// seated again: the books have it, sent first from another till (or
+    /// the shop device), moved to another table, cancelled, or paid for.
+    /// Seated as a new line, it was cooked and billed twice. Those lines
+    /// come back as the books have them now. Only a named line that is off
+    /// the books (taken off with − on another till) is looked for as one
+    /// the ticket does not name: a dish is never left off a KOT for its id.
     fn seat_draft_unsent(
         &self,
         tid: &str,
         draft: &SaleDraft,
         actor: &StaffMember,
-    ) -> Result<(), String> {
-        let order_id = self.ensure_running_order(tid, actor)?;
+    ) -> Result<Vec<RunningLine>, String> {
         let unsent: Vec<(&str, crate::domain::CartLine)> = draft
             .lines
             .iter()
@@ -888,22 +928,30 @@ impl Store {
             })
             .collect();
         if unsent.is_empty() {
-            return Ok(());
+            return Ok(Vec::new());
         }
-        let pending = self.pending_live_lines_filtered(&order_id, None, false)?;
+        // The table's open order, if it has one. Only a dish to seat opens
+        // one (`seat_unsent_lines`): a ticket whose dishes all went another
+        // way leaves a paid table free.
+        let pending = match self.running_order(tid)? {
+            Some(order) => self.pending_live_lines_filtered(&order.id, None, false)?,
+            None => Vec::new(),
+        };
         let mut claimed = std::collections::HashSet::<&str>::new();
         let mut to_seat = Vec::new();
-        // 1. By id. A named line that is no longer pending (sent, moved or
-        //    taken off on another till) is looked for as an unnamed one, as
-        //    before: a dish is never left off a KOT for its id.
+        let mut elsewhere = Vec::new();
+        // 1. By id.
         let mut unnamed = Vec::new();
         for (line_id, line) in unsent {
-            match pending.iter().find(|p| !line_id.is_empty() && p.id == line_id) {
-                Some(p) => {
-                    claimed.insert(p.id.as_str());
-                    self.write_ticket_onto(p, line, &mut to_seat)?;
-                }
-                None => unnamed.push(line),
+            if line_id.is_empty() {
+                unnamed.push(line);
+            } else if let Some(p) = pending.iter().find(|p| p.id == line_id) {
+                claimed.insert(p.id.as_str());
+                self.write_ticket_onto(p, line, &mut to_seat)?;
+            } else if let Some(there) = self.find_running_line(line_id)? {
+                elsewhere.push(there);
+            } else {
+                unnamed.push(line);
             }
         }
         // 2. By dish and note.
@@ -941,7 +989,7 @@ impl Store {
         if !to_seat.is_empty() {
             self.seat_unsent_lines(tid, &to_seat, actor)?;
         }
-        Ok(())
+        Ok(elsewhere)
     }
 
     /// The ticket's note (with its options) and unit price onto `pending`,
@@ -4026,6 +4074,130 @@ mod tests {
         shop.store.send_kot(&cart.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
         assert_eq!(sent_lines(&shop, "D1"), [("Thali".into(), "no oil".into(), 1000)]);
         assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(200).paise());
+    }
+
+    /// How many kitchen tickets `table` has open.
+    fn kots_on(shop: &Shop, table: &str) -> usize {
+        let tid = shop.table(table).id;
+        shop.store.list_open_kots().unwrap().iter().filter(|k| k.table_id == tid).count()
+    }
+
+    /// Two tills show a table's dishes not sent yet, and both press Send,
+    /// one a moment after the other. The later ticket names the order's
+    /// lines, which the first Send has just sent: the shop device seated
+    /// each again as a new dish, so the kitchen cooked it twice and the
+    /// bill charged it twice (₹460 for ₹230). The later Send now finds them
+    /// sent and sends nothing new. Over the wifi (an extra till's KOT, or
+    /// one that waited in its outbox) the same.
+    #[test]
+    fn a_dish_another_till_sent_first_is_not_sent_again() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        for (table, over_the_wifi) in [("D1", false), ("D2", true)] {
+            let tid = shop.table(table).id;
+            shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+            shop.store.bump_pending_product(&tid, &shop.chaas, 1000, "", &waiter).unwrap();
+            let late = shop.bill_cart(table);
+            let first = shop.bill_cart(table).to_kot_draft().unwrap();
+            assert_eq!(shop.store.send_kot(&first, Some(&tid), &waiter).unwrap().len(), 1);
+            let mut draft = late.to_kot_draft().unwrap();
+            if over_the_wifi {
+                draft = serde_json::from_str(&serde_json::to_string(&draft).unwrap()).unwrap();
+            }
+            let sent = shop.store.send_kot(&draft, Some(&tid), &waiter).unwrap();
+            assert_eq!(sent, Vec::<String>::new(), "{table}");
+            assert_eq!(
+                sent_lines(&shop, table),
+                [("Chaas".into(), "".into(), 1000), ("Thali".into(), "".into(), 1000)],
+                "{table}"
+            );
+            assert_eq!(
+                shop.table(table).running_total_paise,
+                Money::from_rupees(230).paise(),
+                "{table}"
+            );
+            assert_eq!(kots_on(&shop, table), 1, "{table}");
+        }
+    }
+
+    /// The later ticket also has a dish of its own, picked after the first
+    /// Send: that dish goes, and the one already sent does not go again.
+    #[test]
+    fn a_late_ticket_sends_only_its_new_dishes() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let tid = shop.table("D1").id;
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        let mut late = shop.bill_cart("D1");
+        let first = shop.bill_cart("D1").to_kot_draft().unwrap();
+        shop.store.send_kot(&first, Some(&tid), &waiter).unwrap();
+        // This till's own pick, on a ticket that has not caught up.
+        shop.store.bump_pending_product(&tid, &shop.chaas, 1000, "", &waiter).unwrap();
+        late.add_or_bump(&shop.chaas);
+        let sent = shop.store.send_kot(&late.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
+        assert_eq!(sent.len(), 1);
+        assert_eq!(
+            sent_lines(&shop, "D1"),
+            [("Chaas".into(), "".into(), 1000), ("Thali".into(), "".into(), 1000)]
+        );
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(230).paise());
+        assert_eq!(kots_on(&shop, "D1"), 2);
+    }
+
+    /// A later Send whose dish left the table meanwhile: moved to another
+    /// table, cancelled, or paid for. The shop device seated it again as a
+    /// new dish: a second Thali for the kitchen, and on a table just paid
+    /// a new order nobody asked for. It now says the item is no longer on
+    /// the order, and the books stay as they were.
+    #[test]
+    fn a_late_send_of_a_dish_moved_cancelled_or_paid_changes_nothing() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let owner = shop.owner.clone();
+        let gone = Err("That item is no longer on the order".to_string());
+        // A Thali picked on `table`, and a ticket showing it not sent.
+        let late_ticket = |table: &str| {
+            let tid = shop.table(table).id;
+            shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+            (tid, shop.bill_cart(table))
+        };
+        let send_now = |table: &str| {
+            let draft = shop.bill_cart(table).to_kot_draft().unwrap();
+            shop.store.send_kot(&draft, Some(&shop.table(table).id), &waiter).unwrap();
+        };
+
+        // Moved to D2 before anyone sent it: it waits for D2's own Send.
+        let (d1, late) = late_ticket("D1");
+        let d2 = shop.table("D2").id;
+        let thali = late.lines[0].running_line_id.clone();
+        shop.store.move_running_lines(&[thali], &d2, &owner, None).unwrap();
+        assert_eq!(shop.store.send_kot(&late.to_kot_draft().unwrap(), Some(&d1), &waiter), gone);
+        assert!(shop.store.running_order(&d1).unwrap().is_none());
+        assert_eq!(shop.table("D1").status, TableStatus::Available);
+        let on_d2 = shop.store.running_order(&d2).unwrap().unwrap();
+        assert!(on_d2.live_lines().all(|l| l.kot_id.is_empty()));
+        assert_eq!(shop.table("D2").running_total_paise, Money::from_rupees(200).paise());
+
+        // Sent with a Chaas, then cancelled: the Chaas stays, sent once.
+        let (d3, _) = late_ticket("D3");
+        shop.store.bump_pending_product(&d3, &shop.chaas, 1000, "", &waiter).unwrap();
+        let late = shop.bill_cart("D3");
+        send_now("D3");
+        let thali = late.lines.iter().find(|l| l.product_id == shop.thali.id).unwrap();
+        let thali = thali.running_line_id.clone();
+        shop.store.cancel_running_line(&thali, None, "guest left", false, &owner, None).unwrap();
+        assert_eq!(shop.store.send_kot(&late.to_kot_draft().unwrap(), Some(&d3), &waiter), gone);
+        assert_eq!(sent_lines(&shop, "D3"), [("Chaas".into(), "".into(), 1000)]);
+        assert_eq!(shop.table("D3").running_total_paise, Money::from_rupees(30).paise());
+
+        // Sent, then paid: the table is free, and stays free.
+        let (p1, late) = late_ticket("P1");
+        send_now("P1");
+        let bill = shop.bill_cart("P1").to_sale_draft().unwrap();
+        shop.store.finalize_sale(&bill, PayMethod::Cash, Some(&p1), None, &owner).unwrap();
+        assert_eq!(shop.store.send_kot(&late.to_kot_draft().unwrap(), Some(&p1), &waiter), gone);
+        assert!(shop.store.running_order(&p1).unwrap().is_none());
+        assert_eq!(shop.table("P1").status, TableStatus::Available);
     }
 
     /// An Applied total is for the quantity it was typed for. A pick of one
