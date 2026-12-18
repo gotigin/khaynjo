@@ -1531,7 +1531,7 @@ msg_pair_type_address	Taip alamat peranti kedai dan kod berpasangannya
 msg_the_shop	kedai
 msg_paired_with	Dipasangkan dengan {name} — log masuk dengan PIN kedai anda
 msg_pin_wait	Terlalu banyak PIN salah — tunggu {secs} saat, kemudian cuba lagi
-msg_pin_min_digits	Masukkan sekurang-kurangnya 4 digit, kemudian OK
+msg_pin_min_digits	Masukkan sekurang-kurangnya 4 digit, kemudian «Buka kunci»
 msg_new_owner_pin_welcome	PIN Pemilik baharu ditetapkan — selamat kembali, {name}
 msg_checking_pin	Menyemak PIN anda dengan kedai…
 msg_offline_orders_wait	Luar talian — pesanan menunggu pada peranti ini sehingga Wi‑Fi kembali
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	Log masuk {provider} tidak dibenarkan: {why}
 msg_not_allowed_order	Tidak dibenarkan mengambil pesanan
 msg_one_taken_off	Satu {item} dikeluarkan
 msg_taken_off_order	{item} dikeluarkan daripada pesanan
-msg_item_added	{item} ditambah
+msg_item_added	Ditambah: {item}
 msg_item_added_no_price	{item} ditambah · belum ada harga — tetapkan dalam «Menu»
 msg_missing_item	Item tiada lagi
-msg_table_add_items	{table} — tambah item dan «Hantar KOT», atau «Cetak bil» / «Ambil bayaran»
-msg_table_tap_items	{table} — ketik item, kemudian «Hantar KOT»
+msg_table_add_items	{table} — tambah item dan hantar ke dapur, atau «Cetak bil» / «Ambil bayaran»
+msg_table_tap_items	{table} — ketik item, kemudian hantar ke dapur
 msg_table_gone	Meja tiada lagi
 msg_payment_pending	{table} — bayaran belum selesai. Kutip di kaunter; meja akan kosong apabila bayaran direkodkan
 msg_bill_request_for	Permintaan bil untuk {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Bil dicetak — ambil bayaran apabila tetamu membayar
 msg_printing_at_counter	Mencetak bil di kaunter…
 msg_bill_not_printed	Bil tidak dicetak ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — belum ada bil terbuka
-msg_bill_on_screen	Bil dipaparkan pada skrin — cetak dari bar alat apabila sedia
+msg_bill_on_screen	Bil dipaparkan pada skrin — apabila sedia, cetak melalui ikon pencetak pada kad meja
 msg_table_occupied	{table} diduduki — tetamu sudah duduk
 msg_sending	{name} — menghantar…
 msg_table_free	{table} kosong
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — bil dibatalkan, meja dibuka semula
 msg_waiting_to_send	{item} menunggu untuk dihantar — boleh diubah setelah dapur menerimanya
 msg_not_allowed_sell	Tidak dibenarkan menjual
 msg_cart_empty	Troli kosong
-msg_send_kot_then_pay	Hantar item baharu ke dapur dahulu («Hantar KOT»), kemudian «Ambil bayaran»
+msg_send_kot_then_pay	Hantar item baharu ke dapur dahulu, kemudian «Ambil bayaran»
 msg_nothing_to_charge_price	Tiada apa untuk dicaj — letakkan harga pada item ini dalam «Menu», atau benarkan jualan ₹0 dalam «Tetapan»
 msg_nothing_to_charge_kot	Tiada apa untuk dicaj — hantar KOT, kemudian «Ambil bayaran» akan menutup meja
 msg_closed_nothing_to_charge	{table} ditutup — tiada apa untuk dicaj, meja kosong
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Pilih pelanggan untuk menebus mata kesetiaan, dompet a
 msg_credit_needs_customer	Bahagian «Pada akaun» memerlukan pelanggan — taip nama atau «Pilih» satu
 msg_payment_place	Bayaran {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} disimpan — dihantar ke kaunter
-msg_billed	Dibilkan {bill_no} · {summary}
+msg_billed	Bil {bill_no} selesai · {summary}
 msg_customer_name_required	Nama pelanggan diperlukan
 msg_credit_customer	Pelanggan kredit: {name}
 msg_added	{name} ditambah
@@ -1660,15 +1660,15 @@ msg_split_companion	Bil dipisahkan kepada {n} bil
 msg_fired_course	Kursus 1 dihantar ke dapur
 msg_firing_course	Menghantar kursus 1 ke dapur…
 msg_tap_line_first	Ketik satu baris pada tiket dahulu
-msg_line_not_on_order	Baris itu belum ada dalam pesanan meja — «Hantar KOT» dahulu atau dudukkan tetamu di meja
+msg_line_not_on_order	Baris itu belum ada dalam pesanan meja — hantar ke dapur dahulu, atau buka meja
 msg_line_held	Baris ditahan
 msg_holding_line	Menahan baris…
-msg_line_held_fire	Baris ditahan — «Hantar KOT» melangkauinya sehingga «Hantar kursus ke dapur»
+msg_line_held_fire	Baris ditahan — ia tidak masuk ke tiket dapur sehingga «Hantar kursus ke dapur» diketik
 msg_waiter_call_queued	Panggilan pelayan dalam baris gilir
 msg_calling_waiter	Memanggil pelayan…
-msg_waiter_call_clear	Panggilan pelayan dalam baris gilir — kosongkan dari panel ops «Dewan makan»
+msg_waiter_call_clear	Panggilan pelayan dalam baris gilir — panggilan yang belum dilayan dipaparkan di «Ops tempatan» dalam «Dewan makan»
 msg_ticket_gone	Tiket tiada lagi
-msg_ticket_moved_on	Tiket sudah ke peringkat seterusnya
+msg_ticket_moved_on	Tiket dialihkan ke peringkat seterusnya
 msg_only_unsent_held	Hanya baris yang belum dihantar boleh ditahan
 msg_missing_sale	Jualan tiada
 msg_sale_not_found	Jualan tidak ditemui
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} dibatalkan — dapur menerima slip pembatalan
 msg_charged_again	{item} dicaj semula
 msg_complimentary	{item} percuma (NC)
 msg_moved_to	{item} dipindahkan ke {table}
-msg_print_cancelled_for	Slip pembatalan untuk {place} dicetak
-msg_print_again_for	Tiket dapur untuk {place} dicetak semula
-msg_send_kot_then_print	Hantar item baharu ke dapur dahulu («Hantar KOT»), kemudian «Cetak bil»
+msg_print_cancelled_for	Cetak slip pembatalan untuk {place}
+msg_print_again_for	Cetak semula tiket dapur untuk {place}
+msg_send_kot_then_print	Hantar item baharu ke dapur dahulu, kemudian «Cetak bil»
 msg_kot_on_its_way	Tiket dapur masih dalam perjalanan ke peranti kedai — «Cetak bil» setelah ia sampai
 msg_bill_printed_customer	Bil dicetak — ambil bayaran apabila pelanggan membayar
 msg_merged_into	Digabungkan ke {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Meja itu tiada bil terbuka
 msg_leave_one_item	Tinggalkan sekurang-kurangnya satu item dalam bil ini
 msg_table_no_running	Meja itu tiada pesanan berjalan
 msg_table_running_merge	Meja itu sedang berjalan — guna «Bercantum ke dalamnya» untuk menggabungkan dua meja
-msg_merge_into_running	Gabungkan ke meja yang sedang berjalan — atau «Bergerak» ke meja kosong
+msg_merge_into_running	Meja itu kosong — guna «Pindah ke sini», atau «Bercantum ke dalamnya» pada meja yang sedang berjalan
 msg_table_open_bill_settle	Meja ini ada bil terbuka — jelaskan dahulu
 msg_nothing_on_table_bill	Tiada apa-apa dalam bil meja ini
-msg_unsent_table	{unsent} hidangan di meja ini belum sampai ke dapur — «Hantar KOT» (atau «Hantar kursus ke dapur», atau alih keluar), kemudian «Cetak bil»
+msg_unsent_table	{unsent} hidangan di meja ini belum sampai ke dapur — hantar hidangan itu (atau «Hantar kursus ke dapur», atau alih keluar), kemudian «Cetak bil»
 msg_nothing_on_bill	Tiada apa-apa dalam bil ini
-msg_unsent_order	{unsent} hidangan dalam pesanan ini belum sampai ke dapur — «Hantar KOT» (atau alih keluar), kemudian «Cetak bil»
+msg_unsent_order	{unsent} hidangan dalam pesanan ini belum sampai ke dapur — hantar hidangan itu (atau alih keluar), kemudian «Cetak bil»
 msg_no_running_order_number	Tiada pesanan berjalan untuk diberi nombor
 msg_amounts_negative	Jumlah tidak boleh negatif
 msg_not_allowed_opening_cash	Tidak dibenarkan menetapkan tunai pembukaan
@@ -1792,3 +1792,4 @@ msg_item_not_found	Item tidak ditemui
 msg_open_report_first	Buka laporan dahulu
 msg_csv_copied	CSV disalin — tampal ke dalam hamparan anda
 msg_cloud_unreachable	Tidak dapat menghubungi awan Khaynjo — semak sambungan internet
+msg_ap_paid	AP dibayar {amount}

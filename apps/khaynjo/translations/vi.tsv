@@ -1531,7 +1531,7 @@ msg_pair_type_address	Nhập địa chỉ của máy cửa hàng và mã ghép n
 msg_the_shop	cửa hàng
 msg_paired_with	Đã ghép nối với {name} — đăng nhập bằng PIN cửa hàng của bạn
 msg_pin_wait	Sai PIN quá nhiều lần — đợi {secs} giây rồi thử lại
-msg_pin_min_digits	Nhập ít nhất 4 chữ số, rồi bấm OK
+msg_pin_min_digits	Nhập ít nhất 4 chữ số, rồi bấm «Mở khóa»
 msg_new_owner_pin_welcome	Đã đặt PIN Chủ mới — chào mừng trở lại, {name}
 msg_checking_pin	Đang kiểm tra PIN của bạn với cửa hàng…
 msg_offline_orders_wait	Mất mạng — đơn được giữ trên thiết bị này cho đến khi có lại Wi‑Fi
@@ -1587,22 +1587,22 @@ msg_cloud_provider_not_allowed	Đăng nhập bằng {provider} không được c
 msg_not_allowed_order	Không được phép nhận đơn
 msg_one_taken_off	Đã bớt một {item}
 msg_taken_off_order	Đã bỏ {item} khỏi đơn
-msg_item_added	Đã thêm {item}
+msg_item_added	{item} đã được thêm
 msg_item_added_no_price	Đã thêm {item} · món này chưa có giá — đặt giá trong «Thực đơn»
 msg_missing_item	Món không còn trong thực đơn
-msg_table_add_items	{table} — thêm món rồi «Gửi bếp», hoặc «In hóa đơn» / «Nhận thanh toán»
-msg_table_tap_items	{table} — chạm vào món, rồi «Gửi bếp»
+msg_table_add_items	{table} — thêm món rồi gửi xuống bếp, hoặc «In hóa đơn» / «Nhận thanh toán»
+msg_table_tap_items	{table} — chạm vào món, rồi gửi xuống bếp
 msg_table_gone	Bàn đã bị xóa
 msg_payment_pending	{table} — chờ thanh toán. Thu tiền tại quầy; bàn sẽ được trả khi thanh toán được ghi nhận
 msg_bill_request_for	Yêu cầu hóa đơn cho {table}
-msg_asking_for_bill	{table} — đang yêu cầu quầy in hóa đơn…
+msg_asking_for_bill	{table} — đang yêu cầu quầy tính tiền…
 msg_reprint_not_allowed	Không được phép in lại hóa đơn — hãy hỏi chủ
 msg_print_bills_not_allowed	Không được phép in hóa đơn — hãy hỏi chủ
 msg_bill_printed_guests	Đã in hóa đơn — nhận thanh toán khi khách trả tiền
 msg_printing_at_counter	Đang in hóa đơn tại quầy…
 msg_bill_not_printed	Chưa in được hóa đơn ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — chưa có hóa đơn mở
-msg_bill_on_screen	Hóa đơn đang hiện trên màn hình — in từ thanh công cụ khi sẵn sàng
+msg_bill_on_screen	Hóa đơn đang hiện trên màn hình — khi sẵn sàng, bấm biểu tượng máy in trên thẻ bàn để in
 msg_table_occupied	{table} có khách — khách đã vào bàn
 msg_sending	{name} — đang gửi…
 msg_table_free	{table} đã trống
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — đã hoàn tác hóa đơn, bàn mở lại
 msg_waiting_to_send	{item} đang chờ gửi — có thể thay đổi khi bếp đã nhận
 msg_not_allowed_sell	Không được phép bán
 msg_cart_empty	Giỏ đang trống
-msg_send_kot_then_pay	Gửi món mới xuống bếp trước («Gửi bếp»), rồi «Nhận thanh toán»
+msg_send_kot_then_pay	Gửi món mới xuống bếp trước, rồi «Nhận thanh toán»
 msg_nothing_to_charge_price	Không có gì để thu — đặt giá cho các món này trong «Thực đơn», hoặc cho phép bán ₹0 trong «Cài đặt»
 msg_nothing_to_charge_kot	Không có gì để thu — gửi KOT, rồi «Nhận thanh toán» sẽ đóng bàn
 msg_closed_nothing_to_charge	Đã đóng {table} — không có gì để thu, bàn đã trống
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Chọn khách hàng để dùng điểm thưởng, ví
 msg_credit_needs_customer	Phần ghi nợ cần một khách hàng — nhập tên hoặc «Chọn»
 msg_payment_place	Thanh toán {amount} · {place}
 msg_saved_sending_counter	Đã lưu {amount} · {summary} — đang gửi tới quầy
-msg_billed	Đã tính tiền {bill_no} · {summary}
+msg_billed	Hóa đơn {bill_no} hoàn tất · {summary}
 msg_customer_name_required	Cần nhập tên khách hàng
 msg_credit_customer	Khách ghi nợ: {name}
 msg_added	Đã thêm {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Không có gì để đổi
 msg_till_redeem_cleared	Đã xóa đổi thưởng tại quầy
 msg_not_allowed_wallets	Không được phép nạp ví
 msg_not_allowed_vouchers	Không được phép phát voucher
-msg_who_paid	{who} đã trả {amount}
+msg_who_paid	{who} trả {amount}
 msg_who_settled_via	{who}: đã thanh toán {amount} qua {method}
 msg_who_saved_sending	{who}: đã lưu {amount} — đang gửi tới quầy
 msg_advance_held	Tạm ứng {amount} qua {method} · số dư tạm ứng {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	Đã tách thành {n} hóa đơn riêng
 msg_fired_course	Đã gửi đợt món 1 xuống bếp
 msg_firing_course	Đang gửi đợt món 1 xuống bếp…
 msg_tap_line_first	Hãy chạm vào một dòng trên phiếu trước
-msg_line_not_on_order	Dòng này chưa có trong đơn của bàn — «Gửi bếp» trước hoặc mở bàn
+msg_line_not_on_order	Dòng này chưa có trong đơn của bàn — gửi xuống bếp trước, hoặc mở bàn
 msg_line_held	Đã giữ dòng
 msg_holding_line	Đang giữ dòng…
-msg_line_held_fire	Đã giữ dòng — «Gửi bếp» sẽ bỏ qua dòng này cho đến khi bấm «Gửi món»
+msg_line_held_fire	Đã giữ dòng — dòng này không vào phiếu bếp cho đến khi bấm «Gửi món»
 msg_waiter_call_queued	Đã ghi nhận yêu cầu gọi phục vụ
 msg_calling_waiter	Đang gọi phục vụ…
-msg_waiter_call_clear	Đã ghi nhận yêu cầu gọi phục vụ — xóa trong «Vận hành cục bộ» ở «Sảnh»
+msg_waiter_call_clear	Đã ghi nhận yêu cầu gọi phục vụ — các lượt gọi chưa xử lý hiện trong «Vận hành cục bộ» ở «Sảnh»
 msg_ticket_gone	Phiếu không còn nữa
 msg_ticket_moved_on	Phiếu đã chuyển sang bước tiếp theo
 msg_only_unsent_held	Chỉ giữ được các dòng chưa gửi
@@ -1694,7 +1694,7 @@ msg_sending_whatsapp	Đang gửi hóa đơn qua WhatsApp…
 msg_open_day_close_first	Hãy mở «Chốt ngày» trước
 msg_missing_cart_line	Dòng này không còn trong giỏ
 msg_type_or_pick_item	Hãy nhập hoặc chọn món trước
-msg_several_items_called	Có nhiều món tên “{name}” — hãy chọn trong danh sách.
+msg_several_items_called	Có nhiều mặt hàng tên “{name}” — hãy chọn trong danh sách.
 msg_pick_item_first	Hãy chọn một món trước
 msg_item_no_longer_on_order	Món đó không còn trong đơn
 msg_no_table_named	Không có bàn nào tên “{name}”
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Đã hủy {item} — bếp sẽ nhận phiếu hủy
 msg_charged_again	Đã tính tiền lại {item}
 msg_complimentary	{item} được tặng miễn phí (NC)
 msg_moved_to	Đã chuyển {item} sang {table}
-msg_print_cancelled_for	Đã in phiếu hủy cho {place}
-msg_print_again_for	Đã in lại phiếu bếp cho {place}
-msg_send_kot_then_print	Gửi món mới xuống bếp trước («Gửi bếp»), rồi «In hóa đơn»
+msg_print_cancelled_for	In phiếu hủy cho {place}
+msg_print_again_for	In lại phiếu bếp cho {place}
+msg_send_kot_then_print	Gửi món mới xuống bếp trước, rồi «In hóa đơn»
 msg_kot_on_its_way	Phiếu bếp vẫn đang trên đường tới máy cửa hàng — «In hóa đơn» khi phiếu đã tới
 msg_bill_printed_customer	Đã in hóa đơn — nhận thanh toán khi khách trả tiền
 msg_merged_into	Đã gộp vào {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Bàn đó không có hóa đơn mở
 msg_leave_one_item	Để lại ít nhất một món trên hóa đơn này
 msg_table_no_running	Bàn đó không có đơn đang phục vụ
 msg_table_running_merge	Bàn đó đang có đơn — dùng «Gộp vào bàn đó» để gộp hai bàn
-msg_merge_into_running	Gộp vào bàn đang có đơn — hoặc «Chuyển» sang bàn trống
+msg_merge_into_running	Bàn đó đang trống — dùng «Chuyển sang đây», hoặc dùng «Gộp vào bàn đó» với bàn đang có đơn
 msg_table_open_bill_settle	Bàn này có hóa đơn đang mở — hãy thanh toán trước
 msg_nothing_on_table_bill	Hóa đơn của bàn này chưa có gì
-msg_unsent_table	{unsent} món của bàn này chưa gửi xuống bếp — «Gửi bếp» (hoặc «Gửi món», hoặc bỏ chúng), rồi «In hóa đơn»
+msg_unsent_table	{unsent} món của bàn này chưa gửi xuống bếp — gửi chúng đi (hoặc «Gửi món», hoặc bỏ chúng), rồi «In hóa đơn»
 msg_nothing_on_bill	Hóa đơn này chưa có gì
-msg_unsent_order	{unsent} món của đơn này chưa gửi xuống bếp — «Gửi bếp» (hoặc bỏ chúng), rồi «In hóa đơn»
+msg_unsent_order	{unsent} món của đơn này chưa gửi xuống bếp — gửi chúng đi (hoặc bỏ chúng), rồi «In hóa đơn»
 msg_no_running_order_number	Không có đơn đang mở để đánh số
 msg_amounts_negative	Số tiền không được âm
 msg_not_allowed_opening_cash	Không được phép đặt tiền đầu ca
@@ -1792,3 +1792,4 @@ msg_item_not_found	Không tìm thấy món
 msg_open_report_first	Hãy mở một báo cáo trước
 msg_csv_copied	Đã sao chép CSV — dán vào bảng tính của bạn
 msg_cloud_unreachable	Không kết nối được tới đám mây Khaynjo — kiểm tra kết nối internet
+msg_ap_paid	Đã trả AP {amount}

@@ -1531,7 +1531,7 @@ msg_pair_type_address	Ketik alamat perangkat toko dan kode pasangannya
 msg_the_shop	toko
 msg_paired_with	Terpasang dengan {name} — masuk dengan PIN toko Anda
 msg_pin_wait	Terlalu banyak PIN salah — tunggu {secs} detik, lalu coba lagi
-msg_pin_min_digits	Masukkan minimal 4 digit, lalu OK
+msg_pin_min_digits	Masukkan minimal 4 digit, lalu «Buka kunci»
 msg_new_owner_pin_welcome	PIN Pemilik baru sudah diatur — selamat datang kembali, {name}
 msg_checking_pin	Memeriksa PIN Anda ke toko…
 msg_offline_orders_wait	Offline — pesanan menunggu di perangkat ini sampai Wi‑Fi tersambung lagi
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	Masuk dengan {provider} tidak diizinkan: {why}
 msg_not_allowed_order	Tidak diizinkan menerima pesanan
 msg_one_taken_off	Satu {item} dikurangi
 msg_taken_off_order	{item} dihapus dari pesanan
-msg_item_added	{item} ditambahkan
+msg_item_added	Ditambahkan: {item}
 msg_item_added_no_price	{item} ditambahkan · belum ada harganya — atur di «Menu»
 msg_missing_item	Item sudah tidak ada
-msg_table_add_items	{table} — tambah item lalu «Kirim dapur», atau «Cetak tagihan» / «Terima pembayaran»
-msg_table_tap_items	{table} — ketuk item, lalu «Kirim dapur»
+msg_table_add_items	{table} — tambah item lalu kirim ke dapur, atau «Cetak tagihan» / «Terima pembayaran»
+msg_table_tap_items	{table} — ketuk item, lalu kirim ke dapur
 msg_table_gone	Meja sudah tidak ada
 msg_payment_pending	{table} — pembayaran tertunda. Tagih di kasir; meja kosong lagi setelah pembayaran dicatat
 msg_bill_request_for	Permintaan tagihan untuk {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Tagihan dicetak — terima pembayaran saat tamu membayar
 msg_printing_at_counter	Mencetak tagihan di kasir…
 msg_bill_not_printed	Tagihan tidak tercetak ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — belum ada tagihan terbuka
-msg_bill_on_screen	Tagihan tampil di layar — cetak dari bilah alat jika sudah siap
+msg_bill_on_screen	Tagihan tampil di layar — jika sudah siap, cetak lewat ikon printer di kartu meja
 msg_table_occupied	{table} terisi — tamu sudah duduk
 msg_sending	{name} — mengirim…
 msg_table_free	{table} kosong
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — tagihan dibatalkan, meja terbuka lagi
 msg_waiting_to_send	{item} menunggu dikirim — bisa diubah setelah sampai di dapur
 msg_not_allowed_sell	Tidak diizinkan berjualan
 msg_cart_empty	Keranjang kosong
-msg_send_kot_then_pay	Kirim item baru ke dapur dulu («Kirim dapur»), lalu «Terima pembayaran»
+msg_send_kot_then_pay	Kirim item baru ke dapur dulu, lalu «Terima pembayaran»
 msg_nothing_to_charge_price	Tidak ada yang ditagih — beri harga item ini di «Menu», atau izinkan penjualan ₹0 di «Pengaturan»
 msg_nothing_to_charge_kot	Tidak ada yang ditagih — kirim KOT, lalu «Terima pembayaran» akan menutup meja
 msg_closed_nothing_to_charge	{table} ditutup — tidak ada yang ditagih, meja kosong
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Pilih pelanggan untuk menebus poin loyalitas, dompet, 
 msg_credit_needs_customer	Bagian kredit perlu pelanggan — ketik nama atau «Pilih»
 msg_payment_place	Pembayaran {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} disimpan — dikirim ke kasir
-msg_billed	Ditagih {bill_no} · {summary}
+msg_billed	Tagihan {bill_no} selesai · {summary}
 msg_customer_name_required	Nama pelanggan wajib diisi
 msg_credit_customer	Pelanggan kredit: {name}
 msg_added	{name} ditambahkan
@@ -1660,15 +1660,15 @@ msg_split_companion	Tagihan dipisah menjadi {n} tagihan
 msg_fired_course	Course 1 dikirim ke dapur
 msg_firing_course	Mengirim course 1 ke dapur…
 msg_tap_line_first	Ketuk baris di tiket dulu
-msg_line_not_on_order	Baris itu belum masuk pesanan meja — «Kirim dapur» dulu atau dudukkan tamu
+msg_line_not_on_order	Baris itu belum masuk pesanan meja — kirim ke dapur dulu, atau buka meja
 msg_line_held	Baris ditahan
 msg_holding_line	Menahan baris…
-msg_line_held_fire	Baris ditahan — «Kirim dapur» melewatinya sampai «Kirim course»
+msg_line_held_fire	Baris ditahan — tidak ikut tiket dapur sampai «Kirim course» diketuk
 msg_waiter_call_queued	Panggilan pelayan diantrekan
 msg_calling_waiter	Memanggil pelayan…
-msg_waiter_call_clear	Panggilan pelayan diantrekan — hapus dari panel ops di «Ruang makan»
+msg_waiter_call_clear	Panggilan pelayan diantrekan — panggilan yang belum ditangani tampil di «Ops lokal» pada «Ruang makan»
 msg_ticket_gone	Tiket sudah tidak ada
-msg_ticket_moved_on	Tiket sudah pindah ke tahap berikutnya
+msg_ticket_moved_on	Tiket dipindah ke tahap berikutnya
 msg_only_unsent_held	Hanya baris yang belum dikirim yang bisa ditahan
 msg_missing_sale	Penjualan tidak ada
 msg_sale_not_found	Penjualan tidak ditemukan
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} dibatalkan — dapur menerima slip pembatalan
 msg_charged_again	{item} ditagih lagi
 msg_complimentary	{item} gratis (NC)
 msg_moved_to	{item} dipindah ke {table}
-msg_print_cancelled_for	Slip pembatalan untuk {place} dicetak
-msg_print_again_for	Tiket dapur untuk {place} dicetak ulang
-msg_send_kot_then_print	Kirim item baru ke dapur dulu («Kirim dapur»), lalu «Cetak tagihan»
+msg_print_cancelled_for	Cetak slip pembatalan untuk {place}
+msg_print_again_for	Cetak ulang tiket dapur untuk {place}
+msg_send_kot_then_print	Kirim item baru ke dapur dulu, lalu «Cetak tagihan»
 msg_kot_on_its_way	Tiket dapur masih dalam perjalanan ke perangkat toko — «Cetak tagihan» setelah tiba
 msg_bill_printed_customer	Tagihan dicetak — terima pembayaran saat pelanggan membayar
 msg_merged_into	Digabung ke {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Meja itu tidak punya tagihan terbuka
 msg_leave_one_item	Sisakan minimal satu item di tagihan ini
 msg_table_no_running	Meja itu tidak punya pesanan berjalan
 msg_table_running_merge	Meja itu sedang berjalan — pakai «Gabung ke sana» untuk menyatukan dua meja
-msg_merge_into_running	Gabungkan ke meja yang sedang berjalan — atau «Pindah» ke meja kosong
+msg_merge_into_running	Meja itu kosong — pakai «Pindah ke sini», atau «Gabung ke sana» pada meja yang sedang berjalan
 msg_table_open_bill_settle	Meja ini punya tagihan terbuka — lunasi dulu
 msg_nothing_on_table_bill	Tagihan meja ini kosong
-msg_unsent_table	{unsent} hidangan di meja ini belum sampai ke dapur — «Kirim dapur» (atau «Kirim course», atau hapus), lalu «Cetak tagihan»
+msg_unsent_table	{unsent} hidangan di meja ini belum sampai ke dapur — kirim hidangan itu (atau «Kirim course», atau hapus), lalu «Cetak tagihan»
 msg_nothing_on_bill	Tagihan ini kosong
-msg_unsent_order	{unsent} hidangan di pesanan ini belum sampai ke dapur — «Kirim dapur» (atau hapus), lalu «Cetak tagihan»
+msg_unsent_order	{unsent} hidangan di pesanan ini belum sampai ke dapur — kirim hidangan itu (atau hapus), lalu «Cetak tagihan»
 msg_no_running_order_number	Tidak ada pesanan berjalan untuk diberi nomor
 msg_amounts_negative	Jumlah tidak boleh negatif
 msg_not_allowed_opening_cash	Tidak diizinkan mengatur kas awal
@@ -1792,3 +1792,4 @@ msg_item_not_found	Item tidak ditemukan
 msg_open_report_first	Buka laporan dulu
 msg_csv_copied	CSV disalin — tempel ke lembar sebar Anda
 msg_cloud_unreachable	Cloud Khaynjo tidak terjangkau — periksa koneksi internet
+msg_ap_paid	AP dibayar {amount}

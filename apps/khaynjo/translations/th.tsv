@@ -1531,7 +1531,7 @@ msg_pair_type_address	พิมพ์​ที่​อยู่​และ​�
 msg_the_shop	ร้าน
 msg_paired_with	จับ​คู่​กับ {name} แล้ว — ลงชื่อ​เข้า​ใช้​ด้วย PIN ร้าน​ของ​คุณ
 msg_pin_wait	ใส่ PIN ผิด​หลาย​ครั้ง​เกิน​ไป — รอ {secs} วินาที แล้ว​ลอง​อีก​ครั้ง
-msg_pin_min_digits	ใส่​อย่าง​น้อย 4 หลัก แล้ว​กด «ตกลง»
+msg_pin_min_digits	ใส่​อย่าง​น้อย 4 หลัก แล้ว​กด «ปลด​ล็อก»
 msg_new_owner_pin_welcome	ตั้ง PIN เจ้าของ​ใหม่​แล้ว — ยินดี​ต้อนรับ​กลับ {name}
 msg_checking_pin	กำลัง​ตรวจ​สอบ PIN ของ​คุณ​กับ​เครื่อง​ของ​ร้าน…
 msg_offline_orders_wait	ออฟ​ไลน์ — ออ​เด​อร์​จะ​รอ​อยู่​ใน​อุปกรณ์​นี้​จนกว่า Wi‑Fi จะ​กลับ​มา
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	ไม่​อนุญาต​ให้​ล�
 msg_not_allowed_order	ไม่มี​สิทธิ์​รับ​ออ​เด​อร์
 msg_one_taken_off	ลด {item} ลง 1
 msg_taken_off_order	นำ {item} ออก​จา​กอ​อเด​อร์​แล้ว
-msg_item_added	เพิ่ม {item} แล้ว
+msg_item_added	เพิ่ม​แล้ว: {item}
 msg_item_added_no_price	เพิ่ม {item} แล้ว · ยัง​ไม่มี​ราคา — ตั้ง​ราคา​ใน «เมนู»
 msg_missing_item	ไม่มี​รายการ​นี้​ใน​เมนู​แล้ว
-msg_table_add_items	{table} — เพิ่ม​รายการ​แล้ว «ส่ง​ครัว» หรือ «พิมพ์​บิล» / «รับ​ชำระ​เงิน»
-msg_table_tap_items	{table} — แตะ​รายการ แล้ว «ส่ง​ครัว»
+msg_table_add_items	{table} — เพิ่ม​รายการ​แล้ว​ส่ง​ไป​ครัว หรือ «พิมพ์​บิล» / «รับ​ชำระ​เงิน»
+msg_table_tap_items	{table} — แตะ​รายการ แล้ว​ส่ง​ไป​ครัว
 msg_table_gone	โต๊ะ​นี้​ถูก​ลบ​แล้ว
 msg_payment_pending	{table} — รอ​ชำระ​เงิน เก็บ​เงิน​ที่​เคาน์เตอร์ โต๊ะ​จะ​ว่าง​เมื่อ​บันทึก​การ​ชำระ​เงิน​แล้ว
-msg_bill_request_for	{table} ขอ​เช็ค​บิล
+msg_bill_request_for	คำขอ​บิล​สำหรับ {table}
 msg_asking_for_bill	{table} — กำลัง​ขอ​บิล​จาก​เคาน์เตอร์…
 msg_reprint_not_allowed	ไม่มี​สิทธิ์​พิมพ์​บิล​ซ้ำ — ถาม​เจ้าของ
 msg_print_bills_not_allowed	ไม่มี​สิทธิ์​พิมพ์​บิล — ถาม​เจ้าของ
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	พิมพ์​บิล​แล้ว — รับ
 msg_printing_at_counter	กำลัง​พิมพ์​บิล​ที่​เคาน์เตอร์…
 msg_bill_not_printed	พิมพ์​บิล​ไม่​ได้ ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — ยัง​ไม่มี​บิล​ที่​เปิด​อยู่
-msg_bill_on_screen	บิล​แสดง​บน​หน้า​จอ​แล้ว — พิมพ์​จาก​แถบ​เครื่อง​มือ​เมื่อ​พร้อม
+msg_bill_on_screen	บิล​แสดง​บน​หน้า​จอ​แล้ว — เมื่อ​พร้อม พิมพ์​ได้​จาก​ไอคอน​เครื่องพิมพ์​บน​การ์ด​โต๊ะ
 msg_table_occupied	{table} มี​ลูกค้า​แล้ว — แขก​นั่ง​แล้ว
 msg_sending	{name} — กำลัง​ส่ง…
 msg_table_free	{table} ว่าง​แล้ว
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — ยกเลิก​บิล​แล้ว �
 msg_waiting_to_send	{item} กำลัง​รอ​ส่ง — แก้ไข​ได้​เมื่อ​ครัว​ได้​รับ​แล้ว
 msg_not_allowed_sell	ไม่มี​สิทธิ์​ขาย
 msg_cart_empty	ตะกร้า​ว่าง
-msg_send_kot_then_pay	ส่ง​รายการ​ใหม่​ไป​ครัว​ก่อน («ส่ง​ครัว») แล้ว «รับ​ชำระ​เงิน»
+msg_send_kot_then_pay	ส่ง​รายการ​ใหม่​ไป​ครัว​ก่อน แล้ว «รับ​ชำระ​เงิน»
 msg_nothing_to_charge_price	ไม่มี​อะไร​ให้​เก็บ​เงิน — ตั้ง​ราคา​รายการ​เหล่า​นี้​ใน «เมนู» หรือ​อนุญาต​การ​ขาย ₹0 ใน «การ​ตั้ง​ค่า»
 msg_nothing_to_charge_kot	ไม่มี​อะไร​ให้​เก็บ​เงิน — ส่ง KOT แล้ว «รับ​ชำระ​เงิน» จะ​ปิด​โต๊ะ
 msg_closed_nothing_to_charge	ปิด {table} แล้ว — ไม่มี​อะไร​ให้​เก็บ​เงิน โต๊ะ​ว่าง​แล้ว
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	เลือก​ลูกค้า​เพื่อ
 msg_credit_needs_customer	ส่วน​เครดิต​ต้อง​มี​ลูกค้า — พิมพ์​ชื่อ​หรือ «เลือก»
 msg_payment_place	ชำระ​เงิน {amount} · {place}
 msg_saved_sending_counter	บันทึก {amount} · {summary} แล้ว — กำลัง​ส่ง​ไป​เคาน์เตอร์
-msg_billed	เก็บ​เงิน {bill_no} · {summary}
+msg_billed	บิล {bill_no} เรียบร้อย · {summary}
 msg_customer_name_required	ต้อง​ใส่​ชื่อ​ลูกค้า
 msg_credit_customer	ลูกค้า​เครดิต: {name}
 msg_added	เพิ่ม {name} แล้ว
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	ไม่มี​อะไร​ให้​ใช้​�
 msg_till_redeem_cleared	ล้าง​การ​ใช้​แลก​ที่​เคาน์เตอร์​แล้ว
 msg_not_allowed_wallets	ไม่มี​สิทธิ์​เติม​วอลเล็ต
 msg_not_allowed_vouchers	ไม่มี​สิทธิ์​ออก​บัตร​กำนัล
-msg_who_paid	{who} จ่าย {amount} แล้ว
+msg_who_paid	{who} จ่าย {amount}
 msg_who_settled_via	{who}: ชำระ {amount} ด้วย {method}
 msg_who_saved_sending	{who}: บันทึก {amount} แล้ว — กำลัง​ส่ง​ไป​เคาน์เตอร์
 msg_advance_held	รับ​เงิน​ล่วง​หน้า {amount} ด้วย {method} · ยอด​คง​เหลือ {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	แยก​เป็น​บิล​ย่อย {n} ใ�
 msg_fired_course	ส่ง​คอร์ส 1 ไป​ครัว​แล้ว
 msg_firing_course	กำลัง​ส่ง​คอร์ส 1 ไป​ครัว…
 msg_tap_line_first	แตะ​รายการ​ใน​ใบสั่ง​ก่อน
-msg_line_not_on_order	รายการ​นี้​ยัง​ไม่​อยู่​ใน​ออ​เด​อร์​ของ​โต๊ะ — «ส่ง​ครัว» ก่อน หรือ​เปิด​โต๊ะ
+msg_line_not_on_order	รายการ​นี้​ยัง​ไม่​อยู่​ใน​ออ​เด​อร์​ของ​โต๊ะ — ส่ง​ไป​ครัว​ก่อน หรือ​เปิด​โต๊ะ
 msg_line_held	พัก​รายการ​แล้ว
 msg_holding_line	กำลัง​พัก​รายการ…
-msg_line_held_fire	พัก​รายการ​แล้ว — «ส่ง​ครัว» จะ​ข้าม​รายการ​นี้​จนกว่า​จะ​กด «ส่ง​คอร์ส»
+msg_line_held_fire	พัก​รายการ​แล้ว — รายการ​นี้​จะ​ไม่​อยู่​ใน​ใบสั่ง​ครัว​จนกว่า​จะ​กด «ส่ง​คอร์ส»
 msg_waiter_call_queued	บันทึก​การ​เรียก​พนักงาน​แล้ว
 msg_calling_waiter	กำลัง​เรียก​พนักงาน…
-msg_waiter_call_clear	บันทึก​การ​เรียก​พนักงาน​แล้ว — ล้าง​ได้ที่ «งาน​ใน​ร้าน» ใน​หน้า «ห้อง​อาหาร»
+msg_waiter_call_clear	บันทึก​การ​เรียก​พนักงาน​แล้ว — การ​เรียก​ที่​ยัง​ค้าง​อยู่​จะ​แสดง​ใน «งาน​ใน​ร้าน» ใน​หน้า «ห้อง​อาหาร»
 msg_ticket_gone	ไม่มี​ใบสั่ง​นี้​แล้ว
 msg_ticket_moved_on	ใบสั่ง​ไป​ขั้น​ตอน​ถัด​ไป​แล้ว
 msg_only_unsent_held	พัก​ได้​เฉพาะ​รายการ​ที่​ยัง​ไม่​ส่ง
@@ -1694,7 +1694,7 @@ msg_sending_whatsapp	กำลัง​ส่ง​บิล​ทาง WhatsAp
 msg_open_day_close_first	เปิด «ปิด​วัน» ก่อน
 msg_missing_cart_line	ไม่มี​รายการ​นี้​ใน​ตะกร้า​แล้ว
 msg_type_or_pick_item	พิมพ์​หรือ​เลือก​รายการ​ก่อน
-msg_several_items_called	มี​เมนู​ชื่อ “{name}” มากกว่า​หนึ่ง​รายการ — เลือก​จาก​รายการ
+msg_several_items_called	มี​ราย​การ​ใน​สต็​อก​ชื่อ “{name}” มากกว่า​หนึ่ง​รายการ — เลือก​จาก​รายการ
 msg_pick_item_first	เลือก​รายการ​ก่อน
 msg_item_no_longer_on_order	รายการ​นั้น​ไม่​อยู่​ใน​ออ​เด​อร์​แล้ว
 msg_no_table_named	ไม่มี​โต๊ะ​ชื่อ “{name}”
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	ยกเลิก {item} แล้ว — ครัว​จ
 msg_charged_again	คิด​เงิน {item} อีก​ครั้ง​แล้ว
 msg_complimentary	{item} ให้​ฟรี (NC)
 msg_moved_to	ย้าย {item} ไป {table} แล้ว
-msg_print_cancelled_for	พิมพ์​ใบ​ยกเลิก​สำหรับ {place} แล้ว
-msg_print_again_for	พิมพ์​ใบสั่ง​ครัว​ซ้ำ​สำหรับ {place} แล้ว
-msg_send_kot_then_print	ส่ง​รายการ​ใหม่​ไป​ครัว​ก่อน («ส่ง​ครัว») แล้ว «พิมพ์​บิล»
+msg_print_cancelled_for	พิมพ์​ใบ​ยกเลิก​สำหรับ {place}
+msg_print_again_for	พิมพ์​ใบสั่ง​ครัว​ซ้ำ​สำหรับ {place}
+msg_send_kot_then_print	ส่ง​รายการ​ใหม่​ไป​ครัว​ก่อน แล้ว «พิมพ์​บิล»
 msg_kot_on_its_way	ใบสั่ง​ครัว​ยัง​ส่ง​ไป​ไม่​ถึง​เครื่อง​ของ​ร้าน — «พิมพ์​บิล» เมื่อ​ถึง​แล้ว
 msg_bill_printed_customer	พิมพ์​บิล​แล้ว — รับ​ชำระ​เงิน​เมื่อ​ลูกค้า​จ่าย
 msg_merged_into	รวม​เข้า​กับ {table} แล้ว
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	โต๊ะ​นั้น​ไม่มี​บิล
 msg_leave_one_item	เหลือ​รายการ​ไว้​ใน​บิล​นี้​อย่าง​น้อยห​นึ่ง​รายการ
 msg_table_no_running	โต๊ะ​นั้น​ไม่​มี​ออ​เด​อร์​ที่​กำลัง​ดำเนิน​การ
 msg_table_running_merge	โต๊ะ​นั้น​มี​ออ​เด​อร์​อยู่ — ใช้ «รวม​เข้า​โต๊ะ​นั้น» เพื่อ​รวม​สอง​โต๊ะ
-msg_merge_into_running	รวม​เข้า​กับ​โต๊ะ​ที่​มี​ออ​เด​อร์​อยู่ — หรือ «ย้าย» ไป​โต๊ะ​ว่าง
+msg_merge_into_running	โต๊ะ​นั้น​ว่าง​อยู่ — ใช้ «ย้าย​มา​ที่​นี่» หรือ​ใช้ «รวม​เข้า​โต๊ะ​นั้น» กับ​โต๊ะ​ที่​มี​ออ​เด​อร์​อยู่
 msg_table_open_bill_settle	โต๊ะ​นี้​มี​บิล​ที่​เปิด​อยู่ — ชำระ​เงิน​ก่อน
 msg_nothing_on_table_bill	บิล​ของ​โต๊ะ​นี้​ไม่มี​รายการ
-msg_unsent_table	อาหาร {unsent} รายการ​ของ​โต๊ะ​นี้​ยัง​ไม่​ถึง​ครัว — «ส่ง​ครัว» (หรือ «ส่ง​คอร์ส» หรือ​นำ​ออก) แล้ว «พิมพ์​บิล»
+msg_unsent_table	อาหาร {unsent} รายการ​ของ​โต๊ะ​นี้​ยัง​ไม่​ถึง​ครัว — ส่ง​ไป​ครัว (หรือ «ส่ง​คอร์ส» หรือ​นำ​ออก) แล้ว «พิมพ์​บิล»
 msg_nothing_on_bill	บิล​นี้​ไม่มี​รายการ
-msg_unsent_order	อาหาร {unsent} รายการ​ใน​ออ​เด​อร์​นี้​ยัง​ไม่​ถึง​ครัว — «ส่ง​ครัว» (หรือ​นำ​ออก) แล้ว «พิมพ์​บิล»
+msg_unsent_order	อาหาร {unsent} รายการ​ใน​ออ​เด​อร์​นี้​ยัง​ไม่​ถึง​ครัว — ส่ง​ไป​ครัว (หรือ​นำ​ออก) แล้ว «พิมพ์​บิล»
 msg_no_running_order_number	ไม่​มี​ออ​เด​อร์​ที่​เปิด​อยู่​ให้​ใส่​หมายเลข
 msg_amounts_negative	ยอด​เงิน​ติดลบ​ไม่​ได้
 msg_not_allowed_opening_cash	ไม่มี​สิทธิ์​ตั้ง​เงิน​ทอน​ตั้ง​ต้น
@@ -1792,3 +1792,4 @@ msg_item_not_found	ไม่​พบ​รายการ
 msg_open_report_first	เปิด​รายงาน​ก่อน
 msg_csv_copied	คัด​ลอก CSV แล้ว — วาง​ใน​สเปรดชีต​ของ​คุณ
 msg_cloud_unreachable	ติด​ต่อ​คลา​วด์ Khaynjo ไม่​ได้ — ตรวจ​สอบ​การ​เชื่อม​ต่อ​อินเทอร์เน็ต
+msg_ap_paid	จ่าย AP {amount} แล้ว
