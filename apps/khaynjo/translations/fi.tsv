@@ -1531,7 +1531,7 @@ msg_pair_type_address	Kirjoita liikkeen laitteen osoite ja sen parituskoodi
 msg_the_shop	liike
 msg_paired_with	Paritettu: {name} — kirjaudu sisään liikkeen PIN-koodillasi
 msg_pin_wait	Liian monta väärää PIN-koodia — odota {secs} s ja yritä uudelleen
-msg_pin_min_digits	Syötä vähintään 4 numeroa ja paina OK
+msg_pin_min_digits	Syötä vähintään 4 numeroa ja napauta sitten «Avaa lukitus»
 msg_new_owner_pin_welcome	Uusi omistajan PIN asetettu — tervetuloa takaisin, {name}
 msg_checking_pin	Tarkistetaan PIN-koodiasi liikkeen laitteelta…
 msg_offline_orders_wait	Offline — tilaukset odottavat tällä laitteella, kunnes Wi‑Fi palaa
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} poistettu tilauksesta
 msg_item_added	{item} lisätty
 msg_item_added_no_price	{item} lisätty · sillä ei ole vielä hintaa — aseta se kohdassa «Ruokalista»
 msg_missing_item	Tuote puuttuu
-msg_table_add_items	{table} — lisää tuotteita ja «Lähetä KOT», tai «Tulosta lasku» / «Ota maksu»
-msg_table_tap_items	{table} — napauta tuotteita ja sitten «Lähetä KOT»
+msg_table_add_items	{table} — lisää tuotteita ja lähetä ne keittiöön, tai «Tulosta lasku» / «Ota maksu»
+msg_table_tap_items	{table} — napauta tuotteita ja lähetä ne sitten keittiöön
 msg_table_gone	Pöytää ei enää ole
 msg_payment_pending	{table} — maksu odottaa. Peri maksu tiskillä; pöytä vapautuu, kun maksu on kirjattu
-msg_bill_request_for	Laskupyyntö: {table}
+msg_bill_request_for	Laskupyyntö pöydälle {table}
 msg_asking_for_bill	{table} — pyydetään laskua tiskiltä…
 msg_reprint_not_allowed	Laskun uudelleentulostus ei ole sallittu — kysy omistajalta
 msg_print_bills_not_allowed	Laskujen tulostus ei ole sallittu — kysy omistajalta
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Lasku tulostettu — ota maksu, kun vieraat maksavat
 msg_printing_at_counter	Tulostetaan laskua tiskillä…
 msg_bill_not_printed	Laskua ei tulostettu ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — ei vielä avointa laskua
-msg_bill_on_screen	Lasku on näytöllä — tulosta työkalupalkista, kun olet valmis
+msg_bill_on_screen	Lasku on näytöllä — tulosta se pöytäkortin tulostinkuvakkeesta, kun olet valmis
 msg_table_occupied	{table} varattu — vieraat istuvat pöydässä
 msg_sending	{name} — lähetetään…
 msg_table_free	{table} on vapaa
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — lasku kumottu, pöytä on taas auki
 msg_waiting_to_send	{item} odottaa lähetystä — sitä voi muuttaa, kun keittiö on saanut sen
 msg_not_allowed_sell	Ei oikeutta myydä
 msg_cart_empty	Ostoskori on tyhjä
-msg_send_kot_then_pay	Lähetä uudet tuotteet ensin keittiöön («Lähetä KOT»), sitten «Ota maksu»
+msg_send_kot_then_pay	Lähetä uudet tuotteet ensin keittiöön, sitten «Ota maksu»
 msg_nothing_to_charge_price	Ei veloitettavaa — anna näille tuotteille hinta kohdassa «Ruokalista» tai salli ₹0-myynnit kohdassa «Asetukset»
 msg_nothing_to_charge_kot	Ei veloitettavaa — lähetä KOT, niin «Ota maksu» sulkee pöydän
 msg_closed_nothing_to_charge	{table} suljettu — ei veloitettavaa, pöytä on vapaa
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Valitse asiakas, jotta voit käyttää kanta-asiakaspi
 msg_credit_needs_customer	Luotto-osuus vaatii asiakkaan — kirjoita nimi tai napauta «Valitse»
 msg_payment_place	Maksu {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} tallennettu — lähetetään tiskille
-msg_billed	Laskutettu {bill_no} · {summary}
+msg_billed	Lasku {bill_no} valmis · {summary}
 msg_customer_name_required	Asiakkaan nimi vaaditaan
 msg_credit_customer	Luottoasiakas: {name}
 msg_added	Lisätty: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Ei lunastettavaa
 msg_till_redeem_cleared	Kassalla valittu lunastus tyhjennetty
 msg_not_allowed_wallets	Ei oikeutta ladata lompakoita
 msg_not_allowed_vouchers	Ei oikeutta antaa kuponkeja
-msg_who_paid	{who} maksoi {amount}
+msg_who_paid	Maksu {amount} asiakkaalta {who}
 msg_who_settled_via	{who}: maksettu {amount} ({method})
 msg_who_saved_sending	{who}: {amount} tallennettu — lähetetään tiskille
 msg_advance_held	Ennakko {amount} ({method}) · ennakkosaldo {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Jaettu erillisiin laskuihin: {n}
 msg_fired_course	Ruokalaji 1 lähetetty keittiöön
 msg_firing_course	Lähetetään ruokalaji 1…
 msg_tap_line_first	Napauta ensin riviä lipukkeella
-msg_line_not_on_order	Rivi ei ole vielä pöydän tilauksessa — «Lähetä KOT» ensin tai istuuta vieraat
+msg_line_not_on_order	Rivi ei ole vielä pöydän tilauksessa — lähetä se ensin keittiöön tai istuuta vieraat
 msg_line_held	Rivi pidätetty
 msg_holding_line	Pidätetään riviä…
-msg_line_held_fire	Rivi pidätetty — «Lähetä KOT» ohittaa sen, kunnes valitset «Lähetä ruokalaji»
+msg_line_held_fire	Rivi pidätetty — se jää pois keittiölipukkeelta, kunnes valitset «Lähetä ruokalaji»
 msg_waiter_call_queued	Tarjoilijakutsu jonossa
 msg_calling_waiter	Kutsutaan tarjoilijaa…
-msg_waiter_call_clear	Tarjoilijakutsu jonossa — kuittaa se «Sali»-näkymän toimintopaneelista
+msg_waiter_call_clear	Tarjoilijakutsu jonossa — avoimet kutsut näkyvät «Sali»-näkymässä kohdassa «Paikallinen käyttö»
 msg_ticket_gone	Lipuketta ei enää ole
-msg_ticket_moved_on	Lipuke on jo siirtynyt eteenpäin
+msg_ticket_moved_on	Lipuke siirretty eteenpäin
 msg_only_unsent_held	Vain lähettämättömiä rivejä voi pidättää
 msg_missing_sale	Myynti puuttuu
 msg_sale_not_found	Myyntiä ei löytynyt
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} peruttu — keittiö saa peruutuslipukkeen
 msg_charged_again	{item} veloitetaan taas
 msg_complimentary	{item} on talon tarjoama (NC)
 msg_moved_to	{item} siirretty pöytään {table}
-msg_print_cancelled_for	Peruutuslipuke tulostettu: {place}
-msg_print_again_for	Tulostettu uudelleen: {place}
-msg_send_kot_then_print	Lähetä uudet tuotteet ensin keittiöön («Lähetä KOT»), sitten «Tulosta lasku»
+msg_print_cancelled_for	Peruutuslipukkeen tulostus ({place})
+msg_print_again_for	Keittiölipukkeen uudelleentulostus ({place})
+msg_send_kot_then_print	Lähetä uudet tuotteet ensin keittiöön, sitten «Tulosta lasku»
 msg_kot_on_its_way	Keittiölipuke on vielä matkalla liikkeen laitteelle — «Tulosta lasku», kun se on perillä
 msg_bill_printed_customer	Lasku tulostettu — ota maksu, kun asiakas maksaa
 msg_merged_into	Yhdistetty pöytään {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Pöydällä ei ole avointa laskua
 msg_leave_one_item	Jätä tälle laskulle vähintään yksi tuote
 msg_table_no_running	Pöydällä ei ole käynnissä olevaa tilausta
 msg_table_running_merge	Pöydällä on tilaus käynnissä — yhdistä kaksi pöytää valinnalla «Yhdistä siihen»
-msg_merge_into_running	Yhdistä käynnissä olevaan pöytään — tai «Siirrä» vapaaseen
+msg_merge_into_running	Pöytä on vapaa — valitse «Siirrä tähän», tai «Yhdistä siihen» pöydälle, jolla on tilaus käynnissä
 msg_table_open_bill_settle	Tällä pöydällä on avoin lasku — kuittaa se ensin
 msg_nothing_on_table_bill	Tämän pöydän laskulla ei ole mitään
-msg_unsent_table	Tämän pöydän annoksia, joita ei ole vielä lähetetty keittiöön: {unsent} — «Lähetä KOT» (tai «Lähetä ruokalaji», tai poista ne), sitten «Tulosta lasku»
+msg_unsent_table	Tämän pöydän annoksia, joita ei ole vielä lähetetty keittiöön: {unsent} — lähetä ne (tai «Lähetä ruokalaji», tai poista ne), sitten «Tulosta lasku»
 msg_nothing_on_bill	Tällä laskulla ei ole mitään
-msg_unsent_order	Tämän tilauksen annoksia, joita ei ole vielä lähetetty keittiöön: {unsent} — «Lähetä KOT» (tai poista ne), sitten «Tulosta lasku»
+msg_unsent_order	Tämän tilauksen annoksia, joita ei ole vielä lähetetty keittiöön: {unsent} — lähetä ne (tai poista ne), sitten «Tulosta lasku»
 msg_no_running_order_number	Ei käynnissä olevaa tilausta numeroitavaksi
 msg_amounts_negative	Summat eivät voi olla negatiivisia
 msg_not_allowed_opening_cash	Ei oikeutta asettaa alkukäteistä
@@ -1792,3 +1792,4 @@ msg_item_not_found	Tuotetta ei löytynyt
 msg_open_report_first	Avaa ensin raportti
 msg_csv_copied	CSV kopioitu — liitä se taulukkolaskentaan
 msg_cloud_unreachable	Khaynjo-pilveen ei saada yhteyttä — tarkista internetyhteys
+msg_ap_paid	AP maksettu: {amount}

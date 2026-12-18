@@ -1531,7 +1531,7 @@ msg_pair_type_address	Írja be a bolt eszközének címét és párosítási kó
 msg_the_shop	a bolt
 msg_paired_with	Párosítva: {name} — jelentkezzen be a bolti PIN-kódjával
 msg_pin_wait	Túl sok hibás PIN-kód — várjon {secs} másodpercet, majd próbálja újra
-msg_pin_min_digits	Adjon meg legalább 4 számjegyet, majd nyomja meg az OK gombot
+msg_pin_min_digits	Adjon meg legalább 4 számjegyet, majd nyomja meg az «Oldja fel» gombot
 msg_new_owner_pin_welcome	Új tulajdonosi PIN-kód beállítva — üdvözöljük újra, {name}
 msg_checking_pin	PIN-kód ellenőrzése a boltnál…
 msg_offline_orders_wait	Offline — a rendelések ezen az eszközön várnak, amíg vissza nem jön a Wi‑Fi
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} levéve a rendelésről
 msg_item_added	{item} hozzáadva
 msg_item_added_no_price	{item} hozzáadva · még nincs ára — állítsa be itt: «Menü»
 msg_missing_item	Hiányzó tétel
-msg_table_add_items	{table} — vegyen fel tételeket, majd «KOT küldése», vagy «Számla nyomtatása» / «Fogadja el a fizetést»
-msg_table_tap_items	{table} — koppintson a tételekre, majd «KOT küldése»
+msg_table_add_items	{table} — vegyen fel tételeket, és küldje el őket a konyhára, vagy «Számla nyomtatása» / «Fogadja el a fizetést»
+msg_table_tap_items	{table} — koppintson a tételekre, majd küldje el őket a konyhára
 msg_table_gone	Az asztal már nem létezik
 msg_payment_pending	{table} — fizetés függőben. A pultnál vegye fel a fizetést; az asztal a fizetés rögzítésekor felszabadul
-msg_bill_request_for	Számlakérés: {table}
+msg_bill_request_for	{table} számlájának kérése
 msg_asking_for_bill	{table} — számla kérése a pulttól…
 msg_reprint_not_allowed	A számla újranyomtatása nem engedélyezett — kérdezze meg a tulajdonost
 msg_print_bills_not_allowed	A számlanyomtatás nem engedélyezett — kérdezze meg a tulajdonost
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Számla kinyomtatva — fogadja a fizetést, amikor a ve
 msg_printing_at_counter	Számla nyomtatása a pultnál…
 msg_bill_not_printed	A számla nem lett kinyomtatva ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — még nincs nyitott számla
-msg_bill_on_screen	A számla a képernyőn — ha kész, nyomtassa ki az eszköztárról
+msg_bill_on_screen	A számla a képernyőn — ha kész, nyomtassa ki az asztalkártya nyomtató ikonjával
 msg_table_occupied	{table} foglalt — a vendégek leültek
 msg_sending	{name} — küldés…
 msg_table_free	{table} szabad
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — számla visszavonva, az asztal újra nyitva
 msg_waiting_to_send	{item} küldésre vár — módosítható, amint a konyha megkapta
 msg_not_allowed_sell	Nincs jogosultsága eladni
 msg_cart_empty	A kosár üres
-msg_send_kot_then_pay	Először küldje el az új tételeket a konyhára («KOT küldése»), majd «Fogadja el a fizetést»
+msg_send_kot_then_pay	Először küldje el az új tételeket a konyhára, majd «Fogadja el a fizetést»
 msg_nothing_to_charge_price	Nincs mit kifizetni — adjon árat ezeknek a tételeknek itt: «Menü», vagy engedélyezze a ₹0 értékű eladást itt: «Beállítások»
 msg_nothing_to_charge_kot	Nincs mit kifizetni — küldje el a KOT-t, és utána a «Fogadja el a fizetést» lezárja az asztalt
 msg_closed_nothing_to_charge	{table} lezárva — nincs mit kifizetni, az asztal szabad
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Válasszon ügyfelet a hűségpontok, a pénztárca va
 msg_credit_needs_customer	A számlára írt részhez ügyfél kell — írjon be egy nevet, vagy válasszon egyet
 msg_payment_place	Fizetés {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} mentve — küldés a pultra
-msg_billed	Számlázva {bill_no} · {summary}
+msg_billed	Számla {bill_no} lezárva · {summary}
 msg_customer_name_required	Az ügyfél neve kötelező
 msg_credit_customer	Hitelügyfél: {name}
 msg_added	Hozzáadva: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Nincs mit beváltani
 msg_till_redeem_cleared	A kasszánál megadott beváltás törölve
 msg_not_allowed_wallets	Nincs jogosultsága pénztárcát feltölteni
 msg_not_allowed_vouchers	Nincs jogosultsága utalványt kiadni
-msg_who_paid	{who} fizetett: {amount}
+msg_who_paid	{who} befizetése {amount} értékben
 msg_who_settled_via	{who}: {amount} kiegyenlítve ({method})
 msg_who_saved_sending	{who}: {amount} mentve — küldés a pultra
 msg_advance_held	Előleg {amount} ({method}) · előlegegyenleg: {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Felosztva {n} külön számlára
 msg_fired_course	1. fogás elküldve a konyhára
 msg_firing_course	1. fogás küldése a konyhára…
 msg_tap_line_first	Először koppintson egy tételre a jegyen
-msg_line_not_on_order	Ez a tétel még nincs az asztal rendelésén — előbb «KOT küldése», vagy ültesse le a vendégeket
+msg_line_not_on_order	Ez a tétel még nincs az asztal rendelésén — előbb küldje el a konyhára, vagy ültesse le a vendégeket
 msg_line_held	Tétel visszatartva
 msg_holding_line	Tétel visszatartása…
-msg_line_held_fire	Tétel visszatartva — a «KOT küldése» kihagyja, amíg nem küldi a fogást a konyhába
+msg_line_held_fire	Tétel visszatartva — kimarad a konyhai jegyről, amíg nem választja ezt: «Tanfolyam küldése a konyhába»
 msg_waiter_call_queued	Pincérhívás sorba állítva
 msg_calling_waiter	Pincér hívása…
-msg_waiter_call_clear	Pincérhívás sorba állítva — az «Ebédlő» műveleti paneljén törölhető
+msg_waiter_call_clear	Pincérhívás sorba állítva — a nyitott hívások az «Ebédlő» képernyőn, a «Helyi műveletek» panelen láthatók
 msg_ticket_gone	A jegy már nem létezik
-msg_ticket_moved_on	A jegy már továbblépett
+msg_ticket_moved_on	A jegy továbblépett
 msg_only_unsent_held	Csak a még el nem küldött tételek tarthatók vissza
 msg_missing_sale	Hiányzó eladás
 msg_sale_not_found	Az eladás nem található
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} lemondva — a konyha lemondási cédulát kap
 msg_charged_again	{item} ismét felszámítva
 msg_complimentary	{item} ingyenes (NC)
 msg_moved_to	{item} áthelyezve ide: {table}
-msg_print_cancelled_for	Lemondási cédula nyomtatva: {place}
-msg_print_again_for	Újranyomtatva: {place}
-msg_send_kot_then_print	Először küldje el az új tételeket a konyhára («KOT küldése»), majd «Számla nyomtatása»
+msg_print_cancelled_for	Lemondási cédula nyomtatása ({place})
+msg_print_again_for	Konyhai jegy újranyomtatása ({place})
+msg_send_kot_then_print	Először küldje el az új tételeket a konyhára, majd «Számla nyomtatása»
 msg_kot_on_its_way	A konyhai jegy még úton van a bolt eszközéhez — ha megérkezett: «Számla nyomtatása»
 msg_bill_printed_customer	Számla kinyomtatva — fogadja a fizetést, amikor a vendég fizet
 msg_merged_into	Egyesítve ezzel: {table}
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	Már elküldve a konyhára — mondja le a jegyről
 msg_unit_price_negative	Az egységár nem lehet negatív
 msg_modifier_name_required	Az opció neve kötelező
 msg_pick_at_most	{group}: legfeljebb {n} választható
-msg_pick_n	{dish}: válasszon {group} darabot
+msg_pick_n	{dish}: {group} választása kötelező
 msg_line_applied_negative	A sor alkalmazott összege nem lehet negatív
 msg_quantity_positive	A mennyiségnek > 0 kell lennie
 msg_total_negative	A végösszeg nem lehet negatív
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Válassza ki a külön számla tételeit
 msg_table_no_open_bill	Annak az asztalnak nincs nyitott számlája
 msg_leave_one_item	Legalább egy tételt hagyjon ezen a számlán
 msg_table_no_running	Annál az asztalnál nincs folyamatban lévő rendelés
-msg_table_running_merge	Annál az asztalnál folyamatban van egy rendelés — két asztalt az egyesítéssel vonhat össze
-msg_merge_into_running	Egyesítse egy folyamatban lévő asztallal — vagy helyezze át egy szabadra
+msg_table_running_merge	Annál az asztalnál folyamatban van egy rendelés — két asztal összevonásához használja az «Egyesülj bele» gombot
+msg_merge_into_running	Az az asztal szabad — használja a «Költözz ide» gombot, vagy foglalt asztalon az «Egyesülj bele» gombot
 msg_table_open_bill_settle	Ennek az asztalnak nyitott számlája van — előbb egyenlítse ki
 msg_nothing_on_table_bill	Ennek az asztalnak a számláján nincs semmi
-msg_unsent_table	Ennél az asztalnál {unsent} étel még nincs a konyhán — «KOT küldése» (vagy küldje a fogást a konyhába, vagy távolítsa el őket), majd «Számla nyomtatása»
+msg_unsent_table	Ennél az asztalnál {unsent} étel még nincs a konyhán — küldje el őket (vagy «Tanfolyam küldése a konyhába», vagy távolítsa el őket), majd «Számla nyomtatása»
 msg_nothing_on_bill	Ezen a számlán nincs semmi
-msg_unsent_order	Ebben a rendelésben {unsent} étel még nincs a konyhán — «KOT küldése» (vagy távolítsa el őket), majd «Számla nyomtatása»
+msg_unsent_order	Ebben a rendelésben {unsent} étel még nincs a konyhán — küldje el őket (vagy távolítsa el őket), majd «Számla nyomtatása»
 msg_no_running_order_number	Nincs folyamatban lévő rendelés, amely számot kaphatna
 msg_amounts_negative	Az összegek nem lehetnek negatívak
 msg_not_allowed_opening_cash	Nincs jogosultsága a nyitó készpénzt beállítani
@@ -1792,3 +1792,4 @@ msg_item_not_found	A tétel nem található
 msg_open_report_first	Először nyisson meg egy jelentést
 msg_csv_copied	CSV másolva — illessze be a táblázatkezelőbe
 msg_cloud_unreachable	A Khaynjo-felhő nem érhető el — ellenőrizze az internetkapcsolatot
+msg_ap_paid	AP kifizetve: {amount}

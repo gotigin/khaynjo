@@ -1531,7 +1531,7 @@ msg_pair_type_address	Sisestage poe seadme aadress ja selle sidumiskood
 msg_the_shop	pood
 msg_paired_with	Seotud: {name} — logige sisse oma poe PIN-iga
 msg_pin_wait	Liiga palju valesid PIN-koode — oodake {secs} s ja proovige uuesti
-msg_pin_min_digits	Sisestage vähemalt 4 numbrit ja vajutage OK
+msg_pin_min_digits	Sisestage vähemalt 4 numbrit ja vajutage seejärel «Avage lukustus»
 msg_new_owner_pin_welcome	Uus omaniku PIN on määratud — tere tulemast tagasi, {name}
 msg_checking_pin	PIN-i kontrollitakse poe seadmes…
 msg_offline_orders_wait	Võrguühenduseta — tellimused ootavad selles seadmes, kuni Wi‑Fi taastub
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} eemaldati tellimusest
 msg_item_added	{item} lisatud
 msg_item_added_no_price	{item} lisatud · sel pole veel hinda — määrake see vaates «Menüü»
 msg_missing_item	Toode puudub
-msg_table_add_items	{table} — lisage tooteid ja «Saada KOT» või «Prindi arve» / «Võtke makse»
-msg_table_tap_items	{table} — puudutage tooteid, seejärel «Saada KOT»
+msg_table_add_items	{table} — lisage tooteid ja saatke need kööki, või «Prindi arve» / «Võtke makse»
+msg_table_tap_items	{table} — puudutage tooteid, seejärel saatke need kööki
 msg_table_gone	Lauda enam pole
 msg_payment_pending	{table} — makse ootel. Võtke makse letis vastu; laud vabaneb, kui makse on registreeritud
-msg_bill_request_for	Arvesoov: {table}
+msg_bill_request_for	Arvepäring lauale {table}
 msg_asking_for_bill	{table} — küsitakse letist arvet…
 msg_reprint_not_allowed	Arve uuesti printimine pole lubatud — küsige omanikult
 msg_print_bills_not_allowed	Arvete printimine pole lubatud — küsige omanikult
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Arve prinditud — võtke makse vastu, kui külalised ma
 msg_printing_at_counter	Arve prinditakse letis…
 msg_bill_not_printed	Arvet ei prinditud ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — avatud arvet veel pole
-msg_bill_on_screen	Arve on ekraanil — printige see tööriistaribalt, kui olete valmis
+msg_bill_on_screen	Arve on ekraanil — kui olete valmis, printige see laua kaardi printeriikoonilt
 msg_table_occupied	{table} hõivatud — külalised istuvad
 msg_sending	{name} — saatmine…
 msg_table_free	{table} on vaba
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — arve võeti tagasi, laud on taas avatud
 msg_waiting_to_send	{item} ootab saatmist — seda saab muuta, kui köök on selle kätte saanud
 msg_not_allowed_sell	Müümine pole lubatud
 msg_cart_empty	Ostukorv on tühi
-msg_send_kot_then_pay	Saatke uued tooted esmalt kööki («Saada KOT»), seejärel «Võtke makse»
+msg_send_kot_then_pay	Saatke uued tooted esmalt kööki, seejärel «Võtke makse»
 msg_nothing_to_charge_price	Pole midagi tasuda — andke neile toodetele hind vaates «Menüü» või lubage ₹0 müük vaates «Seaded»
 msg_nothing_to_charge_kot	Pole midagi tasuda — saatke KOT, siis «Võtke makse» sulgeb laua
 msg_closed_nothing_to_charge	{table} suletud — pole midagi tasuda, laud on vaba
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Lojaalsuspunktide, rahakoti või vautšeri kasutamisek
 msg_credit_needs_customer	Arvel tasumiseks on vaja klienti — sisestage nimi või vajutage «Vali»
 msg_payment_place	Makse {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} salvestatud — saadetakse letti
-msg_billed	Arveldatud {bill_no} · {summary}
+msg_billed	Arve {bill_no} lõpetatud · {summary}
 msg_customer_name_required	Kliendi nimi on kohustuslik
 msg_credit_customer	Krediidiklient: {name}
 msg_added	Lisatud: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Pole midagi lunastada
 msg_till_redeem_cleared	Kassas valitud lunastus tühistati
 msg_not_allowed_wallets	Rahakottide täitmine pole lubatud
 msg_not_allowed_vouchers	Vautšerite väljastamine pole lubatud
-msg_who_paid	{who} maksis {amount}
+msg_who_paid	Kliendi {who} makse {amount}
 msg_who_settled_via	{who}: tasutud {amount} ({method})
 msg_who_saved_sending	{who}: {amount} salvestatud — saadetakse letti
 msg_advance_held	Ettemaks {amount} ({method}) · ettemaksu jääk {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Jagatud eraldi arveteks: {n}
 msg_fired_course	Käik 1 saadetud kööki
 msg_firing_course	Käik 1 saadetakse kööki…
 msg_tap_line_first	Puudutage esmalt piletil rida
-msg_line_not_on_order	Seda rida pole veel laua tellimuses — esmalt «Saada KOT» või avage laud
+msg_line_not_on_order	Seda rida pole veel laua tellimuses — saatke see esmalt kööki või avage laud
 msg_line_held	Rida on kinni peetud
 msg_holding_line	Rida peetakse kinni…
-msg_line_held_fire	Rida on kinni peetud — «Saada KOT» jätab selle vahele, kuni valite «Saada käik kööki»
+msg_line_held_fire	Rida on kinni peetud — see jääb köögipiletilt välja, kuni valite «Saada kursus kööki»
 msg_waiter_call_queued	Kelneri kutse on järjekorras
 msg_calling_waiter	Kelnerit kutsutakse…
-msg_waiter_call_clear	Kelneri kutse on järjekorras — eemaldage see vaate «Söögisaal» toimingute paneelilt
+msg_waiter_call_clear	Kelneri kutse on järjekorras — avatud kutsed on näha vaates «Söögisaal» paneelil «Kohalikud operatsioonid»
 msg_ticket_gone	Piletit enam pole
-msg_ticket_moved_on	Pilet on juba edasi liikunud
+msg_ticket_moved_on	Pilet liikus edasi
 msg_only_unsent_held	Kinni saab pidada ainult saatmata ridu
 msg_missing_sale	Müük puudub
 msg_sale_not_found	Müüki ei leitud
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} tühistatud — köök saab tühistamislehe
 msg_charged_again	{item} on taas tasuline
 msg_complimentary	{item} on tasuta (NC)
 msg_moved_to	{item} teisaldati lauale {table}
-msg_print_cancelled_for	Tühistamisleht prinditud: {place}
-msg_print_again_for	Uuesti prinditud: {place}
-msg_send_kot_then_print	Saatke uued tooted esmalt kööki («Saada KOT»), seejärel «Prindi arve»
+msg_print_cancelled_for	Tühistamislehe printimine ({place})
+msg_print_again_for	Köögipileti uuesti printimine ({place})
+msg_send_kot_then_print	Saatke uued tooted esmalt kööki, seejärel «Prindi arve»
 msg_kot_on_its_way	Köögipilet on veel teel poe seadmesse — «Prindi arve», kui see on kohale jõudnud
 msg_bill_printed_customer	Arve prinditud — võtke makse vastu, kui klient maksab
 msg_merged_into	Ühendatud lauaga {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Valige tooted eraldi arve jaoks
 msg_table_no_open_bill	Sellel laual pole avatud arvet
 msg_leave_one_item	Jätke sellele arvele vähemalt üks toode
 msg_table_no_running	Sellel laual pole pooleliolevat tellimust
-msg_table_running_merge	Sellel laual on tellimus pooleli — kahe laua kokkupanekuks kasutage ühendamist
-msg_merge_into_running	Ühendage pooleli oleva lauaga — või «Liiguta» vabale lauale
+msg_table_running_merge	Sellel laual on tellimus pooleli — kahe laua ühendamiseks kasutage «Sulanduge sellesse»
+msg_merge_into_running	See laud on vaba — kasutage «Liigu siia» või pooleli oleva tellimusega laual «Sulanduge sellesse»
 msg_table_open_bill_settle	Sellel laual on avatud arve — tasuge see esmalt
 msg_nothing_on_table_bill	Selle laua arvel pole midagi
-msg_unsent_table	Selle laua roogi, mis pole veel köögis: {unsent} — «Saada KOT» (või «Saada käik kööki» või eemaldage need), seejärel «Prindi arve»
+msg_unsent_table	Selle laua road, mis pole veel köögis: {unsent} — saatke need (või «Saada kursus kööki» või eemaldage need), seejärel «Prindi arve»
 msg_nothing_on_bill	Sellel arvel pole midagi
-msg_unsent_order	Selle tellimuse roogi, mis pole veel köögis: {unsent} — «Saada KOT» (või eemaldage need), seejärel «Prindi arve»
+msg_unsent_order	Selle tellimuse road, mis pole veel köögis: {unsent} — saatke need (või eemaldage need), seejärel «Prindi arve»
 msg_no_running_order_number	Pole pooleliolevat tellimust, millele numbrit anda
 msg_amounts_negative	Summad ei saa olla negatiivsed
 msg_not_allowed_opening_cash	Algsularaha määramine pole lubatud
@@ -1792,3 +1792,4 @@ msg_item_not_found	Toodet ei leitud
 msg_open_report_first	Avage esmalt aruanne
 msg_csv_copied	CSV kopeeritud — kleepige see arvutustabelisse
 msg_cloud_unreachable	Khaynjo pilv pole kättesaadav — kontrollige internetiühendust
+msg_ap_paid	AP makstud: {amount}

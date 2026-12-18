@@ -1531,7 +1531,7 @@ msg_pair_type_address	ჩაწერეთ მაღაზიის მოწ�
 msg_the_shop	მაღაზიის მოწყობილობა
 msg_paired_with	დაწყვილდა: {name} — შედით თქვენი მაღაზიის PIN-ით
 msg_pin_wait	ძალიან ბევრი არასწორი PIN — დაელოდეთ {secs} წმ და ისევ სცადეთ
-msg_pin_min_digits	შეიყვანეთ მინიმუმ 4 ციფრი, შემდეგ OK
+msg_pin_min_digits	შეიყვანეთ მინიმუმ 4 ციფრი, შემდეგ დააჭირეთ „განბლოკვა“
 msg_new_owner_pin_welcome	მფლობელის ახალი PIN დაყენებულია — კეთილი იყოს თქვენი დაბრუნება, {name}
 msg_checking_pin	თქვენი PIN მოწმდება მაღაზიაში…
 msg_offline_orders_wait	ოფლაინ — შეკვეთები ამ მოწყობილობაზე დაელოდება Wi‑Fi-ის დაბრუნებას
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	{provider}-ით შესვლა არ დ�
 msg_not_allowed_order	შეკვეთის მიღების უფლება არ გაქვთ
 msg_one_taken_off	ამოღებულია ერთი {item}
 msg_taken_off_order	შეკვეთიდან ამოღებულია: {item}
-msg_item_added	დაემატა: {item}
+msg_item_added	{item} დაემატა
 msg_item_added_no_price	დაემატა: {item} · ჯერ ფასი არ აქვს — დააყენეთ „მენიუ“ განყოფილებაში
 msg_missing_item	კერძი მენიუში აღარ არის
-msg_table_add_items	{table} — დაამატეთ პოზიციები და დააჭირეთ „KOT-ის გაგზავნა“, ან „დაბეჭდეთ ანგარიში“ / „მიიღეთ გადახდა“
-msg_table_tap_items	{table} — შეეხეთ პოზიციებს, შემდეგ „KOT-ის გაგზავნა“
+msg_table_add_items	{table} — დაამატეთ პოზიციები და გაგზავნეთ ისინი სამზარეულოში, ან დააჭირეთ „დაბეჭდეთ ანგარიში“ / „მიიღეთ გადახდა“
+msg_table_tap_items	{table} — შეეხეთ პოზიციებს, შემდეგ გაგზავნეთ ისინი სამზარეულოში
 msg_table_gone	მაგიდა აღარ არსებობს
 msg_payment_pending	{table} — გადახდა მოლოდინშია. მიიღეთ ის დახლთან; მაგიდა გათავისუფლდება, როცა გადახდა აღირიცხება
-msg_bill_request_for	ანგარიშის მოთხოვნა: {table}
+msg_bill_request_for	{table}-ის ანგარიშის მოთხოვნა
 msg_asking_for_bill	{table} — ანგარიში ითხოვება დახლიდან…
 msg_reprint_not_allowed	ანგარიშის ხელახლა დაბეჭდვის უფლება არ გაქვთ — მიმართეთ მფლობელს
 msg_print_bills_not_allowed	ანგარიშების დაბეჭდვის უფლება არ გაქვთ — მიმართეთ მფლობელს
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	ანგარიში დაიბეჭდა — �
 msg_printing_at_counter	ანგარიში იბეჭდება დახლთან…
 msg_bill_not_printed	ანგარიში ვერ დაიბეჭდა ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — ღია ანგარიში ჯერ არ არის
-msg_bill_on_screen	ანგარიში ეკრანზეა — დაბეჭდეთ ხელსაწყოთა ზოლიდან, როცა მზად იქნებით
+msg_bill_on_screen	ანგარიში ეკრანზეა — როცა მზად იქნებით, დაბეჭდეთ მაგიდის ბარათზე პრინტერის ხატულით
 msg_table_occupied	{table} დაკავებულია — სტუმრები სხედან
 msg_sending	{name} — იგზავნება…
 msg_table_free	{table} თავისუფალია
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — ანგარიში გაუქმდა,
 msg_waiting_to_send	{item} გაგზავნას ელოდება — შეცვლა შესაძლებელი იქნება, როცა სამზარეულო მიიღებს
 msg_not_allowed_sell	გაყიდვის უფლება არ გაქვთ
 msg_cart_empty	კალათა ცარიელია
-msg_send_kot_then_pay	ჯერ გაგზავნეთ ახალი პოზიციები სამზარეულოში („KOT-ის გაგზავნა“), შემდეგ „მიიღეთ გადახდა“
+msg_send_kot_then_pay	ჯერ გაგზავნეთ ახალი პოზიციები სამზარეულოში, შემდეგ დააჭირეთ „მიიღეთ გადახდა“
 msg_nothing_to_charge_price	გადასახდელი არაფერია — მიანიჭეთ ამ პოზიციებს ფასი „მენიუ“ განყოფილებაში, ან დაუშვით ₹0 გაყიდვები „პარამეტრები“ განყოფილებაში
 msg_nothing_to_charge_kot	გადასახდელი არაფერია — გაგზავნეთ KOT, შემდეგ ღილაკი „გადახდა“ დახურავს მაგიდას
 msg_closed_nothing_to_charge	{table} დაიხურა — გადასახდელი არაფერია, მაგიდა თავისუფალია
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	აირჩიეთ მომხმარებე�
 msg_credit_needs_customer	ანგარიშზე ნაწილს მომხმარებელი სჭირდება — ჩაწერეთ სახელი ან დააჭირეთ „აირჩიე“
 msg_payment_place	გადახდა {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} შენახულია — იგზავნება დახლზე
-msg_billed	გაფორმდა {bill_no} · {summary}
+msg_billed	ანგარიში {bill_no} დასრულდა · {summary}
 msg_customer_name_required	მომხმარებლის სახელი სავალდებულოა
 msg_credit_customer	მომხმარებელი (ანგარიშზე): {name}
 msg_added	დაემატა: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	გამოსაყენებელი არაფე
 msg_till_redeem_cleared	სალაროში არჩეული გამოყენება გასუფთავდა
 msg_not_allowed_wallets	საფულეების შევსების უფლება არ გაქვთ
 msg_not_allowed_vouchers	ვაუჩერების გაცემის უფლება არ გაქვთ
-msg_who_paid	{who}: გადახდილია {amount}
+msg_who_paid	{who}-ის მიერ გადახდილი {amount}
 msg_who_settled_via	{who}: დაიფარა {amount} ({method})
 msg_who_saved_sending	{who}: {amount} შენახულია — იგზავნება დახლზე
 msg_advance_held	ავანსი {amount} ({method}) · ინახება {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	გაიყო {n} ცალკე ანგარიშა
 msg_fired_course	კურსი 1 გაიგზავნა სამზარეულოში
 msg_firing_course	კურსი 1 იგზავნება სამზარეულოში…
 msg_tap_line_first	ჯერ შეეხეთ ბილეთის სტრიქონს
-msg_line_not_on_order	ეს სტრიქონი ჯერ არ არის მაგიდის შეკვეთაში — ჯერ დააჭირეთ „KOT-ის გაგზავნა“ ან გახსენით მაგიდა
+msg_line_not_on_order	ეს სტრიქონი ჯერ არ არის მაგიდის შეკვეთაში — ჯერ გაგზავნეთ ის სამზარეულოში ან გახსენით მაგიდა
 msg_line_held	სტრიქონი შეკავებულია
 msg_holding_line	სტრიქონის შეკავება…
-msg_line_held_fire	სტრიქონი შეკავებულია — „KOT-ის გაგზავნა“ მას გამოტოვებს, სანამ არ დააჭერთ „კურსის გაგზავნა სამზარეულოში“
+msg_line_held_fire	სტრიქონი შეკავებულია — ის სამზარეულოს ბილეთზე არ მოხვდება, სანამ არ დააჭერთ „კურსის გაგზავნა სამზარეულოში“
 msg_waiter_call_queued	მიმტანის გამოძახება რიგშია
 msg_calling_waiter	მიმტანის გამოძახება…
-msg_waiter_call_clear	მიმტანის გამოძახება რიგშია — გაასუფთავეთ „სასადილო დარბაზი“ ეკრანზე
+msg_waiter_call_clear	მიმტანის გამოძახება რიგშია — ღია გამოძახებები ჩანს „ადგილობრივი ოპერაციები“ პანელში, „სასადილო დარბაზი“ ეკრანზე
 msg_ticket_gone	ბილეთი აღარ არსებობს
-msg_ticket_moved_on	ბილეთი უკვე შემდეგ ეტაპზე გადავიდა
+msg_ticket_moved_on	ბილეთი შემდეგ ეტაპზე გადავიდა
 msg_only_unsent_held	მხოლოდ გაუგზავნელი სტრიქონების შეკავება შეიძლება
 msg_missing_sale	გაყიდვა არ არსებობს
 msg_sale_not_found	გაყიდვა ვერ მოიძებნა
@@ -1700,12 +1700,12 @@ msg_item_no_longer_on_order	ეს პოზიცია შეკვეთა�
 msg_no_table_named	„{name}“ სახელით მაგიდა არ არსებობს
 msg_cancelled_no_slip	{item} გაუქმდა — ჩანს „სამზარეულო“ ეკრანზე; KOT-ის ავტომატური ბეჭდვა გამორთულია, ამიტომ გაუქმების ქვითარი არ დაიბეჭდება
 msg_cancelled_slip	{item} გაუქმდა — სამზარეულო მიიღებს გაუქმების ქვითარს
-msg_charged_again	{item} ხელახლა დაემატა ანგარიშს
+msg_charged_again	{item} ისევ ფასიანია
 msg_complimentary	{item} უფასოა (NC)
 msg_moved_to	{item} გადატანილია: {table}
-msg_print_cancelled_for	გაუქმების ქვითარი დაიბეჭდა: {place}
-msg_print_again_for	სამზარეულოს ბილეთი ხელახლა დაიბეჭდა: {place}
-msg_send_kot_then_print	ჯერ გაგზავნეთ ახალი პოზიციები სამზარეულოში („KOT-ის გაგზავნა“), შემდეგ „დაბეჭდეთ ანგარიში“
+msg_print_cancelled_for	{place}-ის გაუქმების ქვითრის ბეჭდვა
+msg_print_again_for	{place}-ის სამზარეულოს ბილეთის ხელახლა ბეჭდვა
+msg_send_kot_then_print	ჯერ გაგზავნეთ ახალი პოზიციები სამზარეულოში, შემდეგ დააჭირეთ „დაბეჭდეთ ანგარიში“
 msg_kot_on_its_way	სამზარეულოს ბილეთი ჯერ კიდევ გზაშია მაღაზიის მოწყობილობისკენ — დააჭირეთ „დაბეჭდეთ ანგარიში“, როცა მივა
 msg_bill_printed_customer	ანგარიში დაიბეჭდა — მიიღეთ გადახდა, როცა მომხმარებელი გადაიხდის
 msg_merged_into	გაერთიანდა: {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	ამ მაგიდას ღია ანგარი
 msg_leave_one_item	დატოვეთ ამ ანგარიშში მინიმუმ ერთი პოზიცია
 msg_table_no_running	ამ მაგიდას მიმდინარე შეკვეთა არ აქვს
 msg_table_running_merge	ეს მაგიდა დაკავებულია — ორი მაგიდის გასაერთიანებლად გამოიყენეთ „შერწყმა მასში“
-msg_merge_into_running	გააერთიანეთ დაკავებულ მაგიდასთან — ან „გადაადგილება“ თავისუფალ მაგიდაზე
+msg_merge_into_running	ეს მაგიდა თავისუფალია — გამოიყენეთ „გადადი აქ“, ან „შერწყმა მასში“ დაკავებულ მაგიდაზე
 msg_table_open_bill_settle	ამ მაგიდას ღია ანგარიში აქვს — ჯერ მიიღეთ გადახდა
 msg_nothing_on_table_bill	ამ მაგიდის ანგარიშზე არაფერია
-msg_unsent_table	ამ მაგიდის {unsent} კერძი ჯერ არ არის სამზარეულოში — დააჭირეთ „KOT-ის გაგზავნა“ (ან „კურსის გაგზავნა სამზარეულოში“, ან წაშალეთ ისინი), შემდეგ „დაბეჭდეთ ანგარიში“
+msg_unsent_table	ამ მაგიდის {unsent} კერძი ჯერ არ არის სამზარეულოში — გაგზავნეთ ისინი (ან დააჭირეთ „კურსის გაგზავნა სამზარეულოში“, ან წაშალეთ ისინი), შემდეგ დააჭირეთ „დაბეჭდეთ ანგარიში“
 msg_nothing_on_bill	ამ ანგარიშზე არაფერია
-msg_unsent_order	ამ შეკვეთის {unsent} კერძი ჯერ არ არის სამზარეულოში — დააჭირეთ „KOT-ის გაგზავნა“ (ან წაშალეთ ისინი), შემდეგ „დაბეჭდეთ ანგარიში“
+msg_unsent_order	ამ შეკვეთის {unsent} კერძი ჯერ არ არის სამზარეულოში — გაგზავნეთ ისინი (ან წაშალეთ ისინი), შემდეგ დააჭირეთ „დაბეჭდეთ ანგარიში“
 msg_no_running_order_number	დასანომრი მიმდინარე შეკვეთა არ არის
 msg_amounts_negative	თანხები არ შეიძლება იყოს უარყოფითი
 msg_not_allowed_opening_cash	საწყისი ნაღდი ფულის დაყენების უფლება არ გაქვთ
@@ -1792,3 +1792,4 @@ msg_item_not_found	პოზიცია ვერ მოიძებნა
 msg_open_report_first	ჯერ გახსენით ანგარიშგება
 msg_csv_copied	CSV დაკოპირდა — ჩასვით თქვენს ელცხრილში
 msg_cloud_unreachable	Khaynjo ღრუბელი მიუწვდომელია — შეამოწმეთ ინტერნეტ-კავშირი
+msg_ap_paid	AP გადახდილია: {amount}

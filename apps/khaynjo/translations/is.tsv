@@ -1531,7 +1531,7 @@ msg_pair_type_address	Sláðu inn heimilisfang tækis verslunarinnar og pörunar
 msg_the_shop	verslunina
 msg_paired_with	Parað við {name} — skráðu þig inn með PIN verslunarinnar
 msg_pin_wait	Of oft slegið inn rangt PIN — bíddu í {secs} sek. og reyndu svo aftur
-msg_pin_min_digits	Sláðu inn minnst 4 tölustafi og ýttu svo á «Allt í lagi»
+msg_pin_min_digits	Sláðu inn minnst 4 tölustafi og ýttu svo á «Opnaðu»
 msg_new_owner_pin_welcome	Nýtt eiganda-PIN vistað — gaman að sjá þig aftur, {name}
 msg_checking_pin	Staðfesti PIN-ið þitt hjá versluninni…
 msg_offline_orders_wait	Ótengt — pantanir bíða á þessu tæki þar til Wi‑Fi kemst aftur á
@@ -1590,8 +1590,8 @@ msg_taken_off_order	{item} eytt úr pöntuninni
 msg_item_added	{item} bætt við
 msg_item_added_no_price	{item} bætt við · ekkert verð enn — settu verð undir «Matseðill»
 msg_missing_item	Rétt vantar
-msg_table_add_items	{table} — bættu við réttum og ýttu á «Senda KOT», eða «Prenta reikning» / «Taktu við greiðslu»
-msg_table_tap_items	{table} — ýttu á rétti og svo á «Senda KOT»
+msg_table_add_items	{table} — bættu við réttum og sendu þá í eldhúsið, eða «Prenta reikning» / «Taktu við greiðslu»
+msg_table_tap_items	{table} — ýttu á rétti og sendu þá svo í eldhúsið
 msg_table_gone	Borðið er ekki lengur til
 msg_payment_pending	{table} — greiðsla í bið. Innheimtu í afgreiðslunni; borðið losnar þegar greiðslan hefur verið skráð
 msg_bill_request_for	Beiðni um reikning fyrir {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Reikningur prentaður — ýttu á «Taktu við greiðsl
 msg_printing_at_counter	Prenta reikninginn í afgreiðslunni…
 msg_bill_not_printed	Reikningur ekki prentaður ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — enginn opinn reikningur enn
-msg_bill_on_screen	Reikningurinn er á skjánum — prentaðu hann af tækjastikunni þegar hentar
+msg_bill_on_screen	Reikningurinn er á skjánum — prentaðu hann með prentaratákninu á borðspjaldinu þegar hentar
 msg_table_occupied	{table} upptekið — gestir sestir
 msg_sending	{name} — sendi…
 msg_table_free	{table} er laust
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — reikningur afturkallaður, borðið er opið af
 msg_waiting_to_send	{item} bíður sendingar — hægt er að breyta þegar eldhúsið hefur fengið miðann
 msg_not_allowed_sell	Þú hefur ekki heimild til að selja
 msg_cart_empty	Karfan er tóm
-msg_send_kot_then_pay	Sendu fyrst nýju réttina í eldhúsið («Senda KOT») og ýttu svo á «Taktu við greiðslu»
+msg_send_kot_then_pay	Sendu fyrst nýju réttina í eldhúsið og ýttu svo á «Taktu við greiðslu»
 msg_nothing_to_charge_price	Ekkert að innheimta — gefðu þessum réttum verð undir «Matseðill», eða leyfðu sölu á ₹0 undir «Stillingar»
 msg_nothing_to_charge_kot	Ekkert að innheimta — sendu KOT og þá lokar «Taktu við greiðslu» borðinu
 msg_closed_nothing_to_charge	{table} lokað — ekkert að innheimta, borðið er laust
@@ -1624,9 +1624,9 @@ msg_redeem_needs_customer	Veldu viðskiptavin til að nota vildarstig, veski eð
 msg_credit_needs_customer	Hluti á reikning þarf viðskiptavin — sláðu inn nafn eða ýttu á «Veldu»
 msg_payment_place	Greiðsla {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} vistað — sendi í afgreiðsluna
-msg_billed	Gjaldfært {bill_no} · {summary}
+msg_billed	Reikningur {bill_no} gerður upp · {summary}
 msg_customer_name_required	Nafn viðskiptavinar vantar
-msg_credit_customer	Á reikning: {name}
+msg_credit_customer	Reikningsviðskiptavinur: {name}
 msg_added	Bætt við: {name}
 msg_pick_party_first	Veldu fyrst viðskiptavin eða birgi
 msg_pick_party_or_name	Veldu viðskiptavin eða birgi, eða sláðu inn nafn
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Ekkert til að innleysa
 msg_till_redeem_cleared	Innlausn á kassanum hreinsuð
 msg_not_allowed_wallets	Þú hefur ekki heimild til að fylla á veski
 msg_not_allowed_vouchers	Þú hefur ekki heimild til að gefa út skírteini
-msg_who_paid	{who} greiddi {amount}
+msg_who_paid	Greiðsla frá {who} upp á {amount}
 msg_who_settled_via	{who}: {amount} gert upp með {method}
 msg_who_saved_sending	{who}: {amount} vistað — sendi í afgreiðsluna
 msg_advance_held	Fyrirframgreiðsla {amount} með {method} · inneign {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	Skipt í aðskilda reikninga: {n}
 msg_fired_course	1. réttur sendur í eldhúsið
 msg_firing_course	Sendi 1. rétt í eldhúsið…
 msg_tap_line_first	Ýttu fyrst á línu á miðanum
-msg_line_not_on_order	Þessi lína er ekki enn á pöntun borðsins — ýttu fyrst á «Senda KOT» eða vísaðu gestum til sætis
+msg_line_not_on_order	Þessi lína er ekki enn á pöntun borðsins — sendu hana fyrst í eldhúsið, eða vísaðu gestum til sætis
 msg_line_held	Línu haldið frá eldhúsinu
 msg_holding_line	Held línu frá eldhúsinu…
-msg_line_held_fire	Línu haldið frá eldhúsinu — «Senda KOT» sleppir henni þar til ýtt er á «Sendu námskeið í eldhús»
+msg_line_held_fire	Línu haldið frá eldhúsinu — hún fer ekki á eldhúsmiðann fyrr en ýtt er á «Sendu námskeið í eldhús»
 msg_waiter_call_queued	Þjónakall í biðröð
 msg_calling_waiter	Kalla á þjón…
-msg_waiter_call_clear	Þjónakall í biðröð — hreinsaðu það undir «Staðbundin ops» í «Matsalur»
+msg_waiter_call_clear	Þjónakall í biðröð — opin köll birtast undir «Staðbundin ops» í «Matsalur»
 msg_ticket_gone	Miðinn er ekki lengur til
 msg_ticket_moved_on	Miðinn færður áfram
 msg_only_unsent_held	Aðeins er hægt að halda ósendum línum frá eldhúsinu
@@ -1694,7 +1694,7 @@ msg_sending_whatsapp	Sendi reikninginn með WhatsApp…
 msg_open_day_close_first	Opnaðu fyrst «Dagslok»
 msg_missing_cart_line	Línu í körfunni vantar
 msg_type_or_pick_item	Sláðu fyrst inn eða veldu réttinn
-msg_several_items_called	Nokkrir réttir heita „{name}“ — veldu þann rétta af listanum.
+msg_several_items_called	Fleiri en ein vara heitir „{name}“ — veldu þá réttu af listanum.
 msg_pick_item_first	Veldu fyrst rétt
 msg_item_no_longer_on_order	Þessi réttur er ekki lengur á pöntuninni
 msg_no_table_named	Ekkert borð heitir „{name}“
@@ -1703,15 +1703,15 @@ msg_cancelled_slip	Hætt við {item} — eldhúsið fær afpöntunarseðil
 msg_charged_again	{item} er ekki lengur ókeypis
 msg_complimentary	{item} er ókeypis (NC)
 msg_moved_to	{item} er nú á {table}
-msg_print_cancelled_for	Afpöntunarseðill prentaður fyrir {place}
-msg_print_again_for	Eldhúsmiði prentaður aftur fyrir {place}
-msg_send_kot_then_print	Sendu fyrst nýju réttina í eldhúsið («Senda KOT») og ýttu svo á «Prenta reikning»
+msg_print_cancelled_for	Prentun afpöntunarseðils fyrir {place}
+msg_print_again_for	Endurprentun eldhúsmiða fyrir {place}
+msg_send_kot_then_print	Sendu fyrst nýju réttina í eldhúsið og ýttu svo á «Prenta reikning»
 msg_kot_on_its_way	Eldhúsmiðinn er enn á leið í tæki verslunarinnar — ýttu á «Prenta reikning» þegar hann er kominn
 msg_bill_printed_customer	Reikningur prentaður — ýttu á «Taktu við greiðslu» þegar viðskiptavinurinn greiðir
 msg_merged_into	Sameinað við {table}
 msg_moved_to_table	Fært á {table}
 msg_no_modifier_there	Enginn valkostur þar
-msg_modifier_removed	Valkostur fjarlægður: {label}
+msg_modifier_removed	Fjarlægt: {label}
 msg_only_in_stock	Aðeins {left} stk. af {item} til á lager
 msg_charging	Skrái greiðslu — augnablik
 msg_nothing_to_undo	Ekkert til að afturkalla
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Þetta borð er ekki með opinn reikning
 msg_leave_one_item	Skildu að minnsta kosti einn rétt eftir á þessum reikningi
 msg_table_no_running	Þetta borð er ekki með pöntun í gangi
 msg_table_running_merge	Þetta borð er með pöntun í gangi — notaðu «Sameinast í það» til að sameina tvö borð
-msg_merge_into_running	Sameinaðu við borð með pöntun í gangi — eða notaðu «Færa» fyrir laust borð
+msg_merge_into_running	Þetta borð er laust — notaðu «Flyttu hingað», eða «Sameinast í það» á borð með pöntun í gangi
 msg_table_open_bill_settle	Þetta borð er með opinn reikning — gerðu hann upp fyrst
 msg_nothing_on_table_bill	Ekkert á reikningi þessa borðs
-msg_unsent_table	Ósendir réttir á þessu borði: {unsent} — «Senda KOT» (eða «Sendu námskeið í eldhús», eða fjarlægðu þá) og svo «Prenta reikning»
+msg_unsent_table	Ósendir réttir á þessu borði: {unsent} — sendu þá (eða «Sendu námskeið í eldhús», eða fjarlægðu þá) og svo «Prenta reikning»
 msg_nothing_on_bill	Ekkert á þessum reikningi
-msg_unsent_order	Ósendir réttir í þessari pöntun: {unsent} — «Senda KOT» (eða fjarlægðu þá) og svo «Prenta reikning»
+msg_unsent_order	Ósendir réttir í þessari pöntun: {unsent} — sendu þá (eða fjarlægðu þá) og svo «Prenta reikning»
 msg_no_running_order_number	Engin pöntun í gangi til að númera
 msg_amounts_negative	Upphæðir mega ekki vera neikvæðar
 msg_not_allowed_opening_cash	Þú hefur ekki heimild til að skrá opnunarfé
@@ -1792,3 +1792,4 @@ msg_item_not_found	Réttur fannst ekki
 msg_open_report_first	Opnaðu fyrst skýrslu
 msg_csv_copied	CSV afritað — límdu það í töflureikninn þinn
 msg_cloud_unreachable	Ekki er hægt að ná í Khaynjo-skýið — athugaðu nettenginguna
+msg_ap_paid	AP greitt: {amount}

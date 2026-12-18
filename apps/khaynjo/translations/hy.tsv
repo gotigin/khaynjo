@@ -1531,7 +1531,7 @@ msg_pair_type_address	Մուտքագրեք խանութի սարքի հասցե�
 msg_the_shop	խանութի սարք
 msg_paired_with	Զուգակցված է՝ {name} — մուտք գործեք ձեր խանութի PIN-ով
 msg_pin_wait	Չափազանց շատ սխալ PIN — սպասեք {secs} վ, ապա նորից փորձեք
-msg_pin_min_digits	Մուտքագրեք առնվազն 4 թվանշան, ապա OK
+msg_pin_min_digits	Մուտքագրեք առնվազն 4 թվանշան, ապա սեղմեք «Ապակողպել»
 msg_new_owner_pin_welcome	Սեփականատիրոջ նոր PIN-ը սահմանված է — բարի վերադարձ, {name}
 msg_checking_pin	Ձեր PIN-ը ստուգվում է խանութում…
 msg_offline_orders_wait	Օֆլայն — պատվերները սպասում են այս սարքում, մինչև Wi‑Fi-ը վերադառնա
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	{provider}-ով մուտքը չթույլատրվ
 msg_not_allowed_order	Պատվեր ընդունելու իրավունք չունեք
 msg_one_taken_off	Մեկ {item} հանվեց
 msg_taken_off_order	Պատվերից հանվեց՝ {item}
-msg_item_added	Ավելացվեց՝ {item}
+msg_item_added	{item} — ավելացվեց
 msg_item_added_no_price	Ավելացվեց՝ {item} · դեռ գին չունի — սահմանեք այն «Մենյու» բաժնում
 msg_missing_item	Ուտեստն այլևս մենյուում չկա
-msg_table_add_items	{table} — ավելացրեք ուտեստներ և սեղմեք «Ուղարկել KOT», կամ «Տպել հաշիվ» / «Ընդունել վճարում»
-msg_table_tap_items	{table} — հպեք ուտեստներին, ապա «Ուղարկել KOT»
+msg_table_add_items	{table} — ավելացրեք ուտեստներ և ուղարկեք դրանք խոհանոց, կամ «Տպել հաշիվ» / «Ընդունել վճարում»
+msg_table_tap_items	{table} — հպեք ուտեստներին, ապա ուղարկեք դրանք խոհանոց
 msg_table_gone	Սեղանն այլևս չկա
 msg_payment_pending	{table} — վճարումը սպասվում է։ Ընդունեք այն վաճառասեղանին, և սեղանը կազատվի, երբ վճարումը գրանցվի
-msg_bill_request_for	Հաշվի հարցում՝ {table}
+msg_bill_request_for	Հաշվի հարցում {table}-ի համար
 msg_asking_for_bill	{table} — հաշիվը խնդրվում է վաճառասեղանից…
 msg_reprint_not_allowed	Հաշիվը նորից տպելու իրավունք չունեք — դիմեք սեփականատիրոջը
 msg_print_bills_not_allowed	Հաշիվներ տպելու իրավունք չունեք — դիմեք սեփականատիրոջը
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Հաշիվը տպվեց — ընդունեք վճարո�
 msg_printing_at_counter	Հաշիվը տպվում է վաճառասեղանին…
 msg_bill_not_printed	Հաշիվը չտպվեց ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — բաց հաշիվ դեռ չկա
-msg_bill_on_screen	Հաշիվն էկրանին է — տպեք գործիքագոտուց, երբ պատրաստ լինեք
+msg_bill_on_screen	Հաշիվն էկրանին է — երբ պատրաստ լինեք, տպեք սեղանի քարտի տպիչի պատկերակից
 msg_table_occupied	{table} զբաղված է — հյուրերը նստած են
 msg_sending	{name} — ուղարկվում է…
 msg_table_free	{table} ազատ է
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — հաշիվը հետարկվեց, սեղանը �
 msg_waiting_to_send	{item} — սպասում է ուղարկման, փոփոխել հնարավոր կլինի, երբ խոհանոցն ստանա այն
 msg_not_allowed_sell	Վաճառելու իրավունք չունեք
 msg_cart_empty	Զամբյուղը դատարկ է
-msg_send_kot_then_pay	Նախ ուղարկեք նոր ուտեստները խոհանոց («Ուղարկել KOT»), ապա «Ընդունել վճարում»
+msg_send_kot_then_pay	Նախ ուղարկեք նոր ուտեստները խոհանոց, ապա սեղմեք «Ընդունել վճարում»
 msg_nothing_to_charge_price	Վճարելու բան չկա — սահմանեք այս ուտեստների գինը «Մենյու» բաժնում կամ թույլատրեք ₹0 վաճառքը «Կարգավորումներ» բաժնում
 msg_nothing_to_charge_kot	Վճարելու բան չկա — ուղարկեք KOT-ը, ապա «Վճարել» կոճակը կփակի սեղանը
 msg_closed_nothing_to_charge	{table} փակվեց — վճարելու բան չկա, սեղանն ազատ է
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Ընտրեք հաճախորդ՝ միավորներ, դ
 msg_credit_needs_customer	Կրեդիտ մասի համար հաճախորդ է պետք — գրեք անուն կամ սեղմեք «Ընտրել»
 msg_payment_place	Վճարում {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} պահվեց — ուղարկվում է վաճառասեղանին
-msg_billed	Հաշվարկվեց {bill_no} · {summary}
+msg_billed	Հաշիվ {bill_no}՝ փակված · {summary}
 msg_customer_name_required	Հաճախորդի անունը պարտադիր է
 msg_credit_customer	Կրեդիտով հաճախորդ՝ {name}
 msg_added	Ավելացվեց՝ {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Օգտագործելու բան չկա
 msg_till_redeem_cleared	Դրամարկղում ընտրված օգտագործումը մաքրվեց
 msg_not_allowed_wallets	Դրամապանակները լիցքավորելու իրավունք չունեք
 msg_not_allowed_vouchers	Վաուչերներ տալու իրավունք չունեք
-msg_who_paid	{who}՝ վճարվեց {amount}
+msg_who_paid	{who}-ի վճարած {amount}
 msg_who_settled_via	{who}՝ մարվեց {amount} ({method})
 msg_who_saved_sending	{who}՝ {amount} պահվեց — ուղարկվում է վաճառասեղանին
 msg_advance_held	Կանխավճար {amount} ({method}) · կանխավճարի մնացորդը՝ {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Բաժանվեց {n} առանձին հաշվի
 msg_fired_course	1-ին ուտեստն ուղարկվեց խոհանոց
 msg_firing_course	1-ին ուտեստն ուղարկվում է խոհանոց…
 msg_tap_line_first	Նախ հպեք թերթիկի որևէ տողի
-msg_line_not_on_order	Այդ տողը դեռ սեղանի պատվերում չէ — նախ սեղմեք «Ուղարկել KOT» կամ բացեք սեղանը
+msg_line_not_on_order	Այդ տողը դեռ սեղանի պատվերում չէ — նախ ուղարկեք այն խոհանոց կամ բացեք սեղանը
 msg_line_held	Տողը պահված է
 msg_holding_line	Տողը պահվում է…
-msg_line_held_fire	Տողը պահված է — «Ուղարկել KOT» կոճակն այն բաց կթողնի մինչև «Ուղարկել ուտեստը» սեղմելը
+msg_line_held_fire	Տողը պահված է — այն չի մտնի խոհանոցի թերթիկի մեջ մինչև «Ուղարկել ուտեստը» սեղմելը
 msg_waiter_call_queued	Մատուցողի կանչը հերթում է
 msg_calling_waiter	Մատուցողը կանչվում է…
-msg_waiter_call_clear	Մատուցողի կանչը հերթում է — մաքրեք այն «Սրահ» էկրանից
+msg_waiter_call_clear	Մատուցողի կանչը հերթում է — բաց կանչերը երևում են «Տեղական գործողություններ» բաժնում՝ «Սրահ» էկրանին
 msg_ticket_gone	Թերթիկն այլևս չկա
-msg_ticket_moved_on	Թերթիկն արդեն անցել է հաջորդ փուլ
+msg_ticket_moved_on	Թերթիկն անցավ հաջորդ փուլ
 msg_only_unsent_held	Միայն չուղարկված տողերը կարելի է պահել
 msg_missing_sale	Վաճառքը բացակայում է
 msg_sale_not_found	Վաճառքը չի գտնվել
@@ -1700,12 +1700,12 @@ msg_item_no_longer_on_order	Այդ ապրանքն այլևս պատվերում 
 msg_no_table_named	«{name}» անունով սեղան չկա
 msg_cancelled_no_slip	{item} — չեղարկվեց (ցուցադրվում է «Խոհանոց» էկրանին)։ KOT-ի ավտոտպումն անջատված է, ուստի չեղարկման թերթիկ չկա
 msg_cancelled_slip	{item} — չեղարկվեց, խոհանոցը կստանա չեղարկման թերթիկ
-msg_charged_again	{item} — կրկին հաշվարկվեց
+msg_charged_again	{item} — կրկին վճարովի է
 msg_complimentary	{item} — անվճար է (NC)
 msg_moved_to	{item} — տեղափոխվեց այլ սեղան՝ {table}
-msg_print_cancelled_for	Չեղարկման թերթիկը տպվեց՝ {place}
-msg_print_again_for	Խոհանոցի թերթիկը կրկին տպվեց՝ {place}
-msg_send_kot_then_print	Նախ ուղարկեք նոր ուտեստները խոհանոց («Ուղարկել KOT»), ապա «Տպել հաշիվ»
+msg_print_cancelled_for	Չեղարկման թերթիկի տպում {place}-ի համար
+msg_print_again_for	Խոհանոցի թերթիկի կրկնակի տպում {place}-ի համար
+msg_send_kot_then_print	Նախ ուղարկեք նոր ուտեստները խոհանոց, ապա սեղմեք «Տպել հաշիվ»
 msg_kot_on_its_way	Խոհանոցի թերթիկը դեռ ճանապարհին է դեպի խանութի սարք — սեղմեք «Տպել հաշիվ», երբ այն հասնի
 msg_bill_printed_customer	Հաշիվը տպվեց — ընդունեք վճարումը, երբ հաճախորդը վճարի
 msg_merged_into	Միավորվեց՝ {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Այդ սեղանը բաց հաշիվ չունի
 msg_leave_one_item	Թողեք առնվազն մեկ ուտեստ այս հաշվում
 msg_table_no_running	Այդ սեղանն ընթացիկ պատվեր չունի
 msg_table_running_merge	Այդ սեղանը զբաղված է — երկու սեղան միացնելու համար օգտագործեք «Միավորել դրա մեջ»
-msg_merge_into_running	Միավորեք զբաղված սեղանի հետ — կամ «Տեղափոխել» ազատ սեղան
+msg_merge_into_running	Այդ սեղանն ազատ է — օգտագործեք «Տեղափոխել այստեղ», կամ «Միավորել դրա մեջ» զբաղված սեղանի վրա
 msg_table_open_bill_settle	Այս սեղանն ունի բաց հաշիվ — նախ ընդունեք վճարումը
 msg_nothing_on_table_bill	Այս սեղանի հաշվում ոչինչ չկա
-msg_unsent_table	Այս սեղանի {unsent} ուտեստ դեռ խոհանոցում չէ — սեղմեք «Ուղարկել KOT» (կամ «Ուղարկել ուտեստը», կամ հեռացրեք դրանք), ապա «Տպել հաշիվ»
+msg_unsent_table	Այս սեղանի {unsent} ուտեստ դեռ խոհանոցում չէ — ուղարկեք դրանք (կամ սեղմեք «Ուղարկել ուտեստը», կամ հեռացրեք դրանք), ապա սեղմեք «Տպել հաշիվ»
 msg_nothing_on_bill	Այս հաշվում ոչինչ չկա
-msg_unsent_order	Այս պատվերի {unsent} ուտեստ դեռ խոհանոցում չէ — սեղմեք «Ուղարկել KOT» (կամ հեռացրեք դրանք), ապա «Տպել հաշիվ»
+msg_unsent_order	Այս պատվերի {unsent} ուտեստ դեռ խոհանոցում չէ — ուղարկեք դրանք (կամ հեռացրեք դրանք), ապա սեղմեք «Տպել հաշիվ»
 msg_no_running_order_number	Համարակալելու ընթացիկ պատվեր չկա
 msg_amounts_negative	Գումարները չեն կարող բացասական լինել
 msg_not_allowed_opening_cash	Սկզբնական կանխիկը սահմանելու իրավունք չունեք
@@ -1792,3 +1792,4 @@ msg_item_not_found	Ապրանքը չի գտնվել
 msg_open_report_first	Նախ բացեք հաշվետվություն
 msg_csv_copied	CSV-ն պատճենվեց — տեղադրեք այն ձեր աղյուսակում
 msg_cloud_unreachable	Khaynjo ամպն անհասանելի է — ստուգեք ինտերնետ կապը
+msg_ap_paid	AP վճարվեց՝ {amount}
