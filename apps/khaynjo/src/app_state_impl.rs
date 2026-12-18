@@ -80,6 +80,7 @@ impl AppState {
             money_lane: MoneyLane::Declared,
             buy_on_account: false,
             day_close_text: String::new(),
+            reports_text: String::new(),
             books_cards: None,
             till_balance_label: String::new(),
             ops_panel_text: String::new(),
@@ -161,6 +162,7 @@ impl AppState {
             menu_pick_rev: 0,
             line_action: None,
             open_cart_line: None,
+            row_typed: RowTyped::default(),
             cart_qty_busy: None,
             pending_cart_bump: None,
             cart_qty_timer: Timer::empty(),
@@ -327,6 +329,7 @@ impl AppState {
         self.ops_panel_text.clear();
         self.floor_ops_text.clear();
         self.day_close_text.clear();
+        self.reports_text.clear();
         // Each local Server / Client cache has its own printers — never the
         // shared install-root file (that mixed shops' routes).
         self.sync_printer_draft_from_books();
@@ -1005,6 +1008,77 @@ impl AppState {
         )
     }
 
+    /// One more `product` on the open table: onto the order (where the books
+    /// are) and onto its ticket.
+    fn pick_onto_open_table(&mut self, product: &Product, area: &str) -> Result<(), String> {
+        self.cart.check_can_add(product, product.price_in_area(area))?;
+        let step = if product.is_weight_unit() { 100 } else { 1000 };
+        let acted = self.bump_table_pending(&product.id, step, &format!("{} added", product.name))?;
+        // skip_reload: the books already have the line; keep the ticket in step.
+        let _ = self.cart.add_in_area_in_stock(product, area);
+        if matches!(acted, Acted::Here(_)) {
+            self.name_pick_line(&product.id);
+        }
+        Ok(())
+    }
+
+    /// After a pick on this till's own books, the ticket line it went onto
+    /// names the order's line, as a reload would. Without the id, what was
+    /// written on that line before Send had no line on the order to go to:
+    /// a note or options seated the dish a second time (sent to the kitchen
+    /// and billed twice), and a Hold stayed on this screen while the dish
+    /// went to the kitchen with the next KOT. An extra till's ticket gets
+    /// its ids when the shop device's answer comes back and it reloads.
+    fn name_pick_line(&mut self, product_id: &str) {
+        let (Some(tid), Some(store)) = (self.selected_table_id.as_deref(), self.store.as_ref()) else {
+            return;
+        };
+        let Ok(Some(id)) = store.pick_line_id(tid, product_id) else {
+            return;
+        };
+        if self.cart.lines.iter().any(|l| l.running_line_id == id) {
+            return;
+        }
+        if let Some(line) = self.cart.pick_line(product_id).and_then(|i| self.cart.lines.get_mut(i))
+            && line.running_line_id.is_empty()
+        {
+            line.running_line_id = id;
+        }
+    }
+
+    /// Hold / Unhold ticket line `index`: it skips the next Send KOT. A line
+    /// on the table's order is held there (`HoldLine`), so a reload keeps it
+    /// and the Send leaves it in the books. What to say, or "" for nothing.
+    fn toggle_line_hold(&mut self, index: usize) -> Result<String, String> {
+        let Some(line) = self.cart.lines.get_mut(index) else {
+            return Ok(String::new());
+        };
+        if line.is_sent() {
+            return Err("Only unsent lines can be held".into());
+        }
+        let new_held = !line.hold_send;
+        let rid = line.running_line_id.clone();
+        let on_table = !rid.is_empty() && rid != "counter" && !rid.starts_with(QUEUED_LINE);
+        if !on_table {
+            line.hold_send = new_held;
+            return Ok(if new_held { self.t("hold_send_meta") } else { self.t("hold_send") });
+        }
+        match self.table_action(
+            net::RunningAction::HoldLine { line_id: rid, held: new_held },
+            "",
+            if new_held { "Line held" } else { "Line unheld" },
+            phone::Follow::Refresh,
+        )? {
+            Acted::Sent => Ok(if new_held { "Holding…".into() } else { "Unholding…".into() }),
+            Acted::Here(_) => {
+                if let Some(l) = self.cart.lines.get_mut(index) {
+                    l.hold_send = new_held;
+                }
+                Ok(if new_held { self.t("hold_send_meta") } else { self.t("hold_send") })
+            }
+        }
+    }
+
     /// Open a table on the Order desk from the Server running order (pending +
     /// sent). First-seat / Change-table side-effects live in `open_table`.
     fn load_table_cart(&mut self, table_id: &str) -> Result<(), String> {
@@ -1012,18 +1086,41 @@ impl AppState {
             self.split_mode = false;
             self.split_pick.clear();
         }
-        let lines = self
+        let mut lines = self
             .store
             .as_ref()
             .ok_or("Storage not ready")?
             .running_order(table_id)?
             .map(|o| o.to_cart_lines())
             .unwrap_or_default();
+        // A dish in a KOT on its way from this till to the shop device shows
+        // once: waiting to send until the order has the KOT, then sent under
+        // it. Shown as not sent yet as well, it looked unsent, and a second
+        // Send ordered it twice.
+        let mut waiting = self.queued_kot_lines(table_id);
+        let on_its_way: std::collections::HashSet<String> =
+            waiting.iter().map(|(id, _)| id.clone()).filter(|id| !id.is_empty()).collect();
+        let sent: std::collections::HashSet<String> =
+            lines.iter().filter(|l| l.is_sent()).map(|l| l.running_line_id.clone()).collect();
+        lines.retain(|l| l.is_sent() || !on_its_way.contains(&l.running_line_id));
+        waiting.retain(|(id, _)| !sent.contains(id));
+        // The ticket shows what the kitchen has first, KOT by KOT, and what
+        // is not sent yet last. A dish on Hold keeps its place on the order
+        // across a Send; shown there, it split "Not sent yet" in two around
+        // the new KOT. (Stable: each part keeps the order's own order.)
+        lines.sort_by_key(|l| !l.is_sent());
+        // A note or options written on a dish not sent yet stay on it, and
+        // an open line stays open (`domain::keep_ticket_writing`). An extra
+        // till reloads on every change in the shop: that took a waiter's
+        // note off the dish before Send and closed the line being written.
+        let placed = domain::keep_ticket_writing(&mut lines, &self.cart.lines);
+        let open = self.open_cart_line.and_then(|i| placed.get(i).copied().flatten());
+        self.row_typed.follow(self.open_cart_line, open);
         self.cart.clear();
-        self.open_cart_line = None;
+        self.open_cart_line = open;
         self.cart.set_order_type(OrderType::DineIn);
         self.cart.lines = lines;
-        self.cart.lines.extend(self.queued_kot_lines(table_id));
+        self.cart.lines.extend(waiting.into_iter().map(|(_, line)| line));
         self.selected_table_id = Some(table_id.to_string());
         let mut ids: Vec<String> = Vec::new();
         for l in &self.cart.lines {
@@ -1105,8 +1202,9 @@ impl AppState {
 
     /// A device's KOTs for this table still waiting to reach the Server,
     /// as ticket lines under "Waiting to send" (rebuilt from the saved
-    /// order, so they show again after a restart).
-    fn queued_kot_lines(&self, table_id: &str) -> Vec<CartLine> {
+    /// order, so they show again after a restart), each with the line on
+    /// the order it is ("" for a dish the order had not named).
+    fn queued_kot_lines(&self, table_id: &str) -> Vec<(String, CartLine)> {
         if self.device_role != DeviceRole::Client {
             return Vec::new();
         }
@@ -1122,7 +1220,7 @@ impl AppState {
                 continue;
             };
             for l in req.draft.lines.into_iter().filter(|l| !l.kot_sent) {
-                lines.push(CartLine {
+                lines.push((l.running_line_id.clone(), CartLine {
                     product_id: l.product_id,
                     name: l.name,
                     unit_price: Money(l.unit_price_paise),
@@ -1134,10 +1232,58 @@ impl AppState {
                     running_line_id: format!("{QUEUED_LINE}{}", item.id),
                     kot_id: QUEUED_KOT.into(),
                     ..CartLine::default()
-                });
+                }));
             }
         }
         lines
+    }
+
+    /// Unit @ / Applied / note as typed on ticket row `index`, into the cart
+    /// (with `amend`, into the sale being amended on Sales, which shares the
+    /// open row with Order). Two rules keep a dish's price:
+    /// - Only the open row shows its fields. A closed row's fields hold
+    ///   whatever they last showed, and a row never opened still holds the
+    ///   "0" it is built with. Reading those on a tap of a line's + or its
+    ///   name sold the dish at ₹0, and a sent table line also sent that ₹0
+    ///   to the shop's books.
+    /// - Only a field the person typed in is applied (`RowTyped`). The
+    ///   Applied total under a new Unit @ still shows the old total.
+    ///
+    /// Returns whether anything was applied.
+    fn commit_row_texts(
+        &mut self,
+        amend: bool,
+        index: usize,
+        unit: &str,
+        total: &str,
+        note: &str,
+    ) -> Result<bool, String> {
+        let len = if amend { self.amend_cart.lines.len() } else { self.cart.lines.len() };
+        if self.open_cart_line != Some(index) || index >= len {
+            return Ok(false);
+        }
+        let currency = self.locale.currency.clone();
+        let cart = if amend { &mut self.amend_cart } else { &mut self.cart };
+        let mut priced = false;
+        let mut applied = false;
+        // One mark at a time: a Unit @ that does not parse leaves the
+        // Applied and the note it was typed with for the next commit.
+        if self.row_typed.take(index, RowField::Unit) {
+            cart.set_unit_price(index, Money(locale::parse_major_input(unit, &currency)?))?;
+            priced = true;
+        }
+        if self.row_typed.take(index, RowField::Total) {
+            cart.set_line_total(index, Money(locale::parse_major_input(total, &currency)?))?;
+            priced = true;
+        }
+        if self.row_typed.take(index, RowField::Note) {
+            cart.set_note(index, note)?;
+            applied = true;
+        }
+        if priced && !amend {
+            self.persist_cart_line_pricing(index)?;
+        }
+        Ok(priced || applied)
     }
 
     /// Push Unit @ / Applied from the open cart row onto the running line
@@ -1179,7 +1325,8 @@ impl AppState {
     /// Run a table action where the books are: on the Server directly, or
     /// over the LAN from a paired device. Rights are checked by the Server
     /// either way. `done` is what to say once it is done; a device says it
-    /// when the Server's answer comes back.
+    /// when the Server's answer comes back. A refusal is said with the
+    /// request's own name, never with `done` ("Merged into T5: …").
     fn table_action(
         &mut self,
         action: net::RunningAction,
@@ -1189,13 +1336,14 @@ impl AppState {
     ) -> Result<Acted, String> {
         let actor = self.actor()?;
         if self.device_role == DeviceRole::Client {
+            let asked = action.request_name().to_string();
             self.lan_job(
                 "/running",
                 &net::RemoteRunningRequest {
                     approval_pin: approval_pin.trim().to_string(),
                     request: action,
                 },
-                done.to_string(),
+                asked,
                 done.to_string(),
                 follow,
                 false,
@@ -2109,10 +2257,11 @@ impl AppState {
     }
 
     /// Books home: money in/out, AR/AP, cash vs bank (not sales-only day close).
+    /// Its cards only: it once also wrote its text over Close day's report,
+    /// which then showed "Today — books at a glance" (and Copy copied it).
     fn refresh_books_overview(&mut self) -> Result<(), String> {
         let store = self.store.as_ref().ok_or("Storage not ready")?;
         let o = store.books_overview()?;
-        self.day_close_text = Store::books_overview_text_from(&o);
         self.till_balance_label = store
             .till_balance_paise()
             .map(|v| self.money(Money(v)))
@@ -2138,11 +2287,11 @@ impl AppState {
         self.report_day_lens = ReportDayLens::from_shop_mode(mode);
     }
 
-    /// Load the bank-books body for [`Self::books_report_kind`] into `day_close_text`.
+    /// Load the bank-books body for [`Self::books_report_kind`] into `reports_text`.
     fn load_books_report(&mut self) -> Result<(), String> {
         let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let lens = self.report_day_lens;
-        self.day_close_text = match self.books_report_kind {
+        self.reports_text = match self.books_report_kind {
             BooksReportKind::Today => store.books_report_today_for_mode(lens.as_mode())?,
             BooksReportKind::Month => store.books_report_text("month")?,
             BooksReportKind::Aging => store.outstanding_pack_text()?,
@@ -2365,6 +2514,24 @@ impl AppState {
         if store.set_last_nav_key(&user, nav_tab_key(tab)).is_ok() {
             self.last_nav_saved = Some((user, tab));
         }
+    }
+
+    /// The Language & currency card: the language and currency in use now,
+    /// labelled in that language (`Language: हिन्दी (Hindi)` …).
+    fn locale_card_line(&self) -> String {
+        let lang = locale::language_by_code(&self.locale.language)
+            .map(|l| format!("{} ({})", l.native_name, l.name_en))
+            .unwrap_or_else(|| self.locale.language.clone());
+        let cur = locale::currency_by_code(&self.locale.currency)
+            .map(|c| format!("{} {} — {}", c.symbol, c.code, c.name_en))
+            .unwrap_or_else(|| self.locale.currency.clone());
+        format!(
+            "{}: {}\n{}: {}",
+            self.t("language"),
+            lang,
+            self.t("currency"),
+            cur
+        )
     }
 
     fn money(&self, m: Money) -> String {
@@ -2696,6 +2863,7 @@ impl AppState {
         self.suggest_open = None;
         self.suggest_rows.clear();
         self.day_close_text.clear();
+        self.reports_text.clear();
         self.books_cards = None;
         self.till_balance_label.clear();
         self.ops_panel_text.clear();

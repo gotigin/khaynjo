@@ -2627,6 +2627,24 @@ script_mod! {
                 draw_text.color: #x3A2C26
                 draw_text.text_style.font_size: 12.
             }
+            // An open waiter call: who is waiting and for how long, with
+            // the ✓ that answers it on every device.
+            call_row := View{
+                width: Fill height: Fit
+                visible: false
+                flow: Right spacing: 6
+                align: Align{y: 0.5}
+                call := Label{
+                    width: Fill
+                    text: ""
+                    flow: Right{wrap: false}
+                    max_lines: 1
+                    text_overflow: Ellipsis
+                    draw_text.color: #x9A0E10
+                    draw_text.text_style.font_size: 13.
+                }
+                call_done := FloorTileIconBtn{text: "\u{f00c}"}
+            }
         }
     }
 
@@ -13062,7 +13080,7 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         biz_day_midnight_on := SegBtnOn{width: Fit text: "Calendar midnight" visible: false}
                                     }
                                 }
-                                day_close_label := mod.widgets.ReportText{}
+                                day_close_label := mod.widgets.ReportText{translate_rows: true}
                                 // Morning float, then drawer handovers between billers
                                 // (BUSINESS_BOOKS.md § Shift and day-end cash).
                                 h_opening_float := WrapLabel{body: "Opening cash (float)" font_color: #x260B08 font_size: 15.}

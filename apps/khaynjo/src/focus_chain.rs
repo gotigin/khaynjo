@@ -47,7 +47,7 @@ fn tab_focus_chain(
 
     let focused_pos = eligible
         .iter()
-        .position(|(i, _)| cx.has_key_focus(ui.text_input(cx, chain[*i]).area()));
+        .position(|(i, _)| cx.field_has_focus(ui.text_input(cx, chain[*i]).area()));
     let from_pos = focused_pos.or_else(|| {
         let a = anchor?;
         eligible.iter().position(|(_, id)| *id == a)
@@ -143,7 +143,7 @@ impl App {
         for path in paths {
             let field = self.ui.text_input(cx, path);
             let area = field.area();
-            if !area.is_empty() && cx.has_key_focus(area)
+            if cx.field_has_focus(area)
                 && let Some(id) = field_live_id(path) {
                     app_state().lock().unwrap().form_tab_anchor = Some(id);
                     return;

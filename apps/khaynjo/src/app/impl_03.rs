@@ -116,7 +116,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         for path in top_level {
             let field = self.ui.text_input(cx, path);
             let area = field.area();
-            if !area.is_empty() && cx.has_key_focus(area) {
+            if cx.field_has_focus(area) {
                 field.take_key_focus(cx);
             }
         }
@@ -136,7 +136,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 for field_id in [ids!(unit_price), ids!(line_total), ids!(note)] {
                     let field = item.text_input(cx, field_id);
                     let area = field.area();
-                    if !area.is_empty() && cx.has_key_focus(area) {
+                    if cx.field_has_focus(area) {
                         field.take_key_focus(cx);
                     }
                 }
@@ -789,7 +789,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
             ] {
                 let input = self.ui.text_input(cx, id);
                 // Never under the owner's typing.
-                if !cx.has_key_focus(input.area()) && input.text() != *v {
+                if !cx.field_has_focus(input.area()) && input.text() != *v {
                     input.set_text(cx, v);
                 }
             }
@@ -929,7 +929,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         {
             let field = self.ui.text_input(cx, ids!(vp_paper_width_input));
             field.set_empty_text(cx, app_t("vp_paper_width_ph"));
-            if !cx.has_key_focus(field.area()) {
+            if !cx.field_has_focus(field.area()) {
                 field.set_text(cx, &paper_mm.to_string());
             }
         }
@@ -1966,7 +1966,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         {
             // Offer this device's own name; the person may type a better one.
             let field = self.ui.text_input(cx, ids!(client_name_input));
-            if field.text().is_empty() && !cx.has_key_focus(field.area()) {
+            if field.text().is_empty() && !cx.field_has_focus(field.area()) {
                 field.set_text(cx, &device_name());
             }
         }
@@ -1988,7 +1988,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 .trim_start_matches("https://")
                 .trim_end_matches('/');
             let field = self.ui.text_input(cx, ids!(client_host_input));
-            if !host.is_empty() && !cx.has_key_focus(field.area()) && field.text().is_empty() {
+            if !host.is_empty() && !cx.field_has_focus(field.area()) && field.text().is_empty() {
                 field.set_text(cx, host);
             }
         }

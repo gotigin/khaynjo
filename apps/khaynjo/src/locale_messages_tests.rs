@@ -451,7 +451,7 @@ fn reads_as_english(text: &str) -> bool {
 /// its number here.
 const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
     ("app/impl_01.rs", 1),
-    ("app/impl_04.rs", 23),
+    ("app/impl_04.rs", 22),
     ("app/impl_05.rs", 2),
     ("app/impl_06.rs", 10),
     ("app/impl_07.rs", 7),
@@ -571,4 +571,131 @@ fn a_list_of_like_messages_reads_one_part_at_a_time() {
     // Parts that are not all one message are left to the whole-line reading.
     let mixed = "Burger: pick Size · Cart is empty";
     assert_eq!(shown_message("hi", mixed).english, mixed);
+}
+
+/// Every name on the Close day card is one the packs translate. The books
+/// write the report in English on the shop device, for every till; a new
+/// row needs its key in `REPORT_LABEL_KEYS`, or it shows in English only.
+#[test]
+fn every_close_day_row_name_reads_in_the_persons_language() {
+    use crate::domain::{new_id, Cart, Money, PayMethod, Product};
+    let path = crate::test_dirs::run_root().join(format!("khaynjo-day-close-{}.sqlite3", new_id()));
+    let store = crate::store::Store::open_path(&path).unwrap();
+    let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+    store
+        .upsert_product(&Product::new_basic(new_id(), "Thali", Money::from_rupees(200)))
+        .unwrap();
+    let thali = store.list_products(false).unwrap().into_iter().find(|p| p.name == "Thali").unwrap();
+    let mut cart = Cart::default();
+    cart.add_or_bump(&thali);
+    store
+        .finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner)
+        .unwrap();
+    let text = store.day_close_summary().unwrap();
+    // The shop's own word for its pay rail ("UPI", "Raast") is its own.
+    let digital = store.fiscal_settings().unwrap().digital_pay_label().to_string();
+    let patterns: Vec<Pattern> = REPORT_LABEL_KEYS.iter().map(|key| pattern(key, &en(key))).collect();
+    // Under a section, each row's words are the shop's own names (here the
+    // owner and "Thali"), its bill count, or an order type.
+    let counts: Vec<Pattern> = ["dc_bills", "dc_one_bill"].iter().map(|key| pattern(key, &en(key))).collect();
+    let order_types = ["Counter", "Dine-in", "Takeaway", "Delivery"];
+    let (mut section, mut typed) = ("", 0);
+    for line in text.lines() {
+        let Some(row) = line.strip_prefix("  ") else {
+            section = line.trim();
+            continue;
+        };
+        for (i, part) in row.split(" · ").enumerate() {
+            let words = part.chars().any(char::is_alphabetic);
+            // Who sold is as the books recorded it, "Name (Role)" — the role
+            // in that label is still English (L6: `Staff::lock_label`).
+            let own = part == "Thali" || part == owner.lock_label();
+            let order_type = i == 0 && section == "By order type" && order_types.contains(&part);
+            typed += usize::from(order_type);
+            assert!(
+                !words || own || order_type || best_match(&counts, part).is_some(),
+                "\"{part}\" under {section} reads in English only:\n{text}"
+            );
+        }
+    }
+    assert_eq!(typed, 1, "one order type sold:\n{text}");
+    let mut names = Vec::new();
+    for line in text.lines().filter(|l| !l.trim().is_empty() && !l.starts_with("  ")) {
+        let name = line.split_once(": ").map_or(line, |(name, _)| name).trim();
+        if name == digital {
+            continue;
+        }
+        assert!(
+            best_match(&patterns, name).is_some(),
+            "Close day row \"{name}\" reads in English only:\n{text}"
+        );
+        names.push(name.to_string());
+    }
+    assert!(names.len() >= 15 && names.iter().any(|n| n == "By staff"), "{names:?}");
+    // The lines the screen puts under it.
+    for name in ["Last recorded close", "No day close recorded yet."] {
+        assert!(best_match(&patterns, name).is_some(), "{name}");
+    }
+    let _ = std::fs::remove_file(path);
+}
+
+/// A row's name in the person's language keeps the shop's own words (its
+/// word for credit, its tax, its name, the day); anything that is not a
+/// Close day row's name stays as written — a dish called "Cash" is a dish.
+#[test]
+fn a_close_day_row_name_keeps_the_shops_own_words() {
+    assert_eq!(report_label("en", "Udhaar still owed"), "Udhaar still owed");
+    let owed = report_label("hi", "Udhaar still owed");
+    assert_eq!(owed, fill(&t("hi", "dc_credit_owed"), &[("credit", "Udhaar".into())]));
+    assert!(owed.contains("Udhaar") && !owed.contains("still owed"), "{owed}");
+    assert_eq!(report_label("hi", "Sales"), t("hi", "sales"));
+    assert_eq!(report_label("hi", "GST inclusive in sales"), fill(&t("hi", "dc_tax_inclusive"), &[("tax", "GST".into())]));
+    let title = report_label("hi", "Rajdhani — day close (18 Dec 2026)");
+    assert!(title.contains("Rajdhani") && title.contains("18 Dec 2026"), "{title}");
+    assert!(!title.contains("day close"), "{title}");
+    for other in ["Cash paid out", "Thali", "Sales by hour", "By staff today"] {
+        assert_eq!(report_label("hi", other), other);
+    }
+}
+
+/// The rows under a Close day section read their bill count and, under
+/// "By order type", the order type in the person's language; the names the
+/// shop gave (a staff login called "Counter", a dish) stay as written.
+#[test]
+fn a_close_day_section_row_reads_its_count_and_order_type() {
+    let row = "Dine-in · 3 bills · ₹1,200.00";
+    assert_eq!(report_sub_row("en", "By order type", row), row);
+    let bills = fill(&t("hi", "dc_bills"), &[("n", "3".into())]);
+    assert_eq!(
+        report_sub_row("hi", "By order type", row),
+        format!("{} · {bills} · ₹1,200.00", t("hi", "dine_in"))
+    );
+    assert_eq!(
+        report_sub_row("hi", "By staff", "Counter · 1 bill · ₹200.00"),
+        format!("Counter · {} · ₹200.00", t("hi", "dc_one_bill"))
+    );
+    for row in ["Thali · ×5 · ₹1,000.00", "13:00 · ₹50.00", "Size · Large · ×2 · ₹40.00"] {
+        assert_eq!(report_sub_row("hi", "Top items", row), row);
+    }
+    assert!(!bills.contains("bills") && !t("hi", "dc_one_bill").contains("bill"), "{bills}");
+}
+
+/// An extra till's notes about the shop device: out of reach, what did not
+/// print there — in the person's language, each sentence on its own.
+#[test]
+fn an_extra_tills_notes_about_the_shop_read_in_the_persons_language() {
+    let offline = crate::net::LanError::Offline("timed out".into()).to_string();
+    let shown = shown_failure("hi", "Merge tables", " — ", &offline);
+    assert_eq!(shown.english, format!("Merge tables — {offline}"));
+    assert_eq!(shown.text, format!("{} — {}", t("hi", "msg_req_merge_tables"), t("hi", "msg_shop_server_offline")));
+    assert!(!shown.text.contains("Can't reach"), "{}", shown.text);
+    let on_bill = "the table is on Bill now; printing it again counts as a reprint";
+    let both = format!("{} · {on_bill}", crate::net::NO_BILL_PRINTER);
+    assert_eq!(
+        shown_message("hi", &both).text,
+        format!("{} · {}", t("hi", "msg_no_bill_printer"), t("hi", "msg_bill_on_table_no_paper"))
+    );
+    let refused = shown_message("hi", &format!("Bill not printed (cannot reach it) · {on_bill}"));
+    assert!(refused.text.contains(&t("hi", "msg_bill_on_table_no_paper")), "{}", refused.text);
+    assert!(!refused.text.contains("Bill now"), "{}", refused.text);
 }

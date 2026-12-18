@@ -1666,7 +1666,7 @@ msg_holding_line	ލައިން ހިފަހައްޓަނީ…
 msg_line_held_fire	ލައިން ހިފެހެއްޓި — «ފަޔަރ ކޯހެއް» ފިތާލަންދެން އެ ލައިން ބަދިގޭ ޓިކެޓުގައި ނުހިމެނޭނެ
 msg_waiter_call_queued	ވެއިޓަރު ގޮވާލުން ގޮނޑީގައި
 msg_calling_waiter	ވެއިޓަރަށް ގޮވާލަނީ…
-msg_waiter_call_clear	ވެއިޓަރު ގޮވާލުން ގޮނޑީގައި — ހުޅުވިފައިވާ ގޮވާލުންތައް «ފްލޯރ» ގެ «ލޯކަލް އޮޕްސް» ގައި ފެންނާނެ
+msg_waiter_call_clear	ވެއިޓަރު ގޮވާލުން ކިއުގައި — މީހަކު ސާފުކުރަންދެން «ފްލޯރ» ގައި އެ މޭޒުގެ ކާޑުގައި އެ ފެންނާނެ
 msg_ticket_gone	ޓިކެޓް މިހާރު ނެތް
 msg_ticket_moved_on	ޓިކެޓް ދެން އޮތް މަރުހަލާއަށް ގޮސްފި
 msg_only_unsent_held	ހިފެހެއްޓޭނީ ހަމައެކަނި ނުފޮނުވާ ލައިންތަކެވެ
@@ -1793,3 +1793,60 @@ msg_open_report_first	ފުރަތަމަ ރިޕޯޓެއް ހުޅުވާށެވެ
 msg_csv_copied	CSV ކޮޕީ ކުރެވިއްޖެ — ސްޕްރެޑްޝީޓަށް ޕޭސްޓް ކުރާށެވެ
 msg_cloud_unreachable	ޚައިންޖޯ ކްލައުޑަށް ވާސިލް ނުވެވޭ — އިންޓަނެޓް ގުޅުން ޗެކްކުރޭ
 msg_ap_paid	އޭޕީ ފައިސާ ދެއްކިއްޖެ: {amount}
+waiter_call_clear	ވެއިޓަރު ގޮވާލުން ސާފުކުރުން
+tile_waiter_called	ވެއިޓަރު ގޮވާލި · {n} މިނިޓް
+minutes_short	{n} މިނިޓް
+msg_waiter_call_cleared	ވެއިޓަރު ގޮވާލުން ސާފުކުރެވިއްޖެ
+msg_clearing_waiter_call	ވެއިޓަރު ގޮވާލުން ސާފުކުރަނީ…
+msg_req_cancel_item	އައިޓަމް ކެންސަލްކުރުން
+msg_req_cancel_marked	ކެންސަލް ފާހަގަކޮށްފައި
+msg_req_complimentary	އައިޓަމް ހިލޭ ދިނުން
+msg_req_charge_again	އަލުން ޗާޖުކުރުން
+msg_req_move_item	އައިޓަމް އެހެން މޭޒަކަށް ބަދަލުކުރުން
+msg_req_split_bill	ބިލް ބައިކުރޭ
+msg_req_move_table	އެހެން މޭޒަކަށް ބަދަލުކުރުން
+msg_req_merge_tables	މޭޒުތައް އެއްކޮށްލުން
+msg_req_print_bill	ޕްރިންޓް ބިލް
+msg_req_free_table	މޭޒު ހުސްކުރުން
+msg_req_seat_guests	މެހެމާނުން އިށީނދުވުން
+msg_req_undo_bill	ބިލް އަންޑޯ
+msg_req_change_qty	ޢަދަދު ބަދަލުކުރުން
+msg_req_order_to_table	އޯޑަރު މޭޒަކަށް ބަދަލުކުރުން
+msg_req_change_table	މޭޒު ބަދަލުކުރުން
+msg_req_fire_course	ފަޔަރ ކޯހެއް
+msg_req_hold_item	އައިޓަމް ހިފަހެއްޓުން
+msg_req_unhold_item	އައިޓަމް ދޫކޮށްލުން
+msg_req_call_waiter	ވެއިޓަރަށް ގުޅާށެވެ
+msg_req_clear_waiter_call	ވެއިޓަރު ގޮވާލުން ސާފުކުރުން
+msg_req_change_price	އަގު ބަދަލުކުރުން
+msg_req_choose_kitchen	ބަދިގެ ހޮވުން
+dc_title	{venue} — ދުވަސް ބަންދު ({day})
+dc_items_total	ތަކެތީގެ ޖުމްލަ
+dc_credit_sales	މިއަދުގެ {credit} ސޭލްސް
+dc_credit_owed	އަދިވެސް ލިބެންޖެހޭ {credit}
+dc_tax_inclusive	ސޭލްސްގައި ހިމެނޭ {tax}
+dc_tax_exclusive	ވަކިން ނެގި {tax}
+dc_till	އަތުގައި ފައިސާ (ޓިލް، ރެކޯޑްކުރި ހުރިހާ އެއްޗެއް)
+dc_rounding	ރައުންޑިންގ
+dc_tips	ޓިޕް (ސްޓާފްގެ، ސޭލްސް ނޫން)
+dc_last_close	އެންމެ ފަހުން ރެކޯޑްކުރި ދުވަސް ބަންދު
+dc_no_close	އަދި އެއްވެސް ދުވަސް ބަންދެއް ރެކޯޑްކޮށްފައެއް ނުވެއެވެ.
+dc_cancelled_after_kot	ކޭއޯޓީއަށް ފަހު ކެންސަލްކުރި
+dc_complimentary	ހިލޭ ދިން (އެންސީ)
+dc_by_staff	މުވައްޒަފުންގެ ގޮތުން
+dc_by_order_type	އޯޑަރުގެ ބާވަތުގެ ގޮތުން
+dc_by_hour	ގަޑިއިރުގެ ގޮތުން
+dc_deliveries_by	ޑެލިވަރީ ކުރި މީހުން
+dc_top_items	އެންމެ ގިނައިން ވިކުނު ތަކެތި
+dc_by_dish_group	ޑިޝް ގްރޫޕްގެ ގޮތުން
+dc_discounts	ޑިސްކައުންޓްތައް
+dc_schemes	ސްކީމްތައް
+dc_options_sold	ވިކުނު އިޚްތިޔާރުތައް (ސައިޒުތައް އަދި ޓޮޕިންގްސް)
+msg_shop_server_offline	ފިހާރައިގެ ސަރވަރަށް ވާސިލް ނުވެވޭ — ވައިފައި ޗެކްކުރާށެވެ، އަދި ފިހާރައިގެ ޑިވައިސް އޮންކޮށްފައި ހުރިތޯ ބަލާށެވެ
+msg_reached_the_shop	{label} — ފިހާރައަށް ވާސިލްވެއްޖެ
+msg_paper_note	ޕްރިންޓް: {problem}
+msg_bill_on_table_no_paper	މޭޒު މިހާރު އޮތީ «ބިލް» ގައި؛ އަލުން ޕްރިންޓްކޮށްފިނަމަ، އެއީ ރީޕްރިންޓެއްގެ ގޮތުގައި ގުނޭނެ
+msg_bill_order_no_paper	އޯޑަރު މިހާރު އޮތީ «ބިލް» ގައި؛ އަލުން ޕްރިންޓްކޮށްފިނަމަ، އެއީ ރީޕްރިންޓެއްގެ ގޮތުގައި ގުނޭނެ
+msg_no_bill_printer	ބިލް ޕްރިންޓް ނުކުރެވުނު — ބިލް ޕްރިންޓަރެއް ނެތް. ސެޓިންގސް → ބިލް އަދި ކޭއޯޓީ ފޯމެޓް → ބިލް → ބިލަށް ޕްރިންޓަރުން
+dc_bills	{n} ބިލް
+dc_one_bill	1 ބިލް

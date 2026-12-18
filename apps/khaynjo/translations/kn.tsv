@@ -1666,7 +1666,7 @@ msg_holding_line	ಸಾಲನ್ನು ತಡೆಹಿಡಿಯಲಾಗುತ�
 msg_line_held_fire	ಸಾಲನ್ನು ತಡೆಹಿಡಿಯಲಾಗಿದೆ — «ಕೋರ್ಸ್ ಕಳುಹಿಸಿ» ಒತ್ತುವವರೆಗೆ ಇದು ಅಡುಗೆಮನೆ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಸೇರುವುದಿಲ್ಲ
 msg_waiter_call_queued	ವೇಟರ್ ಕರೆ ಸರದಿಯಲ್ಲಿದೆ
 msg_calling_waiter	ವೇಟರ್ ಅನ್ನು ಕರೆಯಲಾಗುತ್ತಿದೆ…
-msg_waiter_call_clear	ವೇಟರ್ ಕರೆ ಸರದಿಯಲ್ಲಿದೆ — ಬಾಕಿ ಇರುವ ಕರೆಗಳು «ಫ್ಲೋರ್» ಪರದೆಯ «ಸ್ಥಳೀಯ ಕೆಲಸ» ವಿಭಾಗದಲ್ಲಿ ಕಾಣುತ್ತವೆ
+msg_waiter_call_clear	ವೇಟರ್ ಕರೆ ಸರದಿಯಲ್ಲಿದೆ — ಯಾರಾದರೂ ತೆರವುಗೊಳಿಸುವವರೆಗೆ ಅದು «ಫ್ಲೋರ್» ಪರದೆಯಲ್ಲಿ ಆ ಟೇಬಲ್‌ನ ಮೇಲೆ ಕಾಣುತ್ತದೆ
 msg_ticket_gone	ಟಿಕೆಟ್ ಇನ್ನು ಇಲ್ಲ
 msg_ticket_moved_on	ಟಿಕೆಟ್ ಮುಂದಿನ ಹಂತಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ
 msg_only_unsent_held	ಕಳುಹಿಸದ ಸಾಲುಗಳನ್ನು ಮಾತ್ರ ತಡೆಹಿಡಿಯಬಹುದು
@@ -1793,3 +1793,60 @@ msg_open_report_first	ಮೊದಲು ಒಂದು ವರದಿಯನ್ನು �
 msg_csv_copied	CSV ನಕಲಿಸಲಾಗಿದೆ — ನಿಮ್ಮ ಸ್ಪ್ರೆಡ್‌ಶೀಟ್‌ನಲ್ಲಿ ಅಂಟಿಸಿ
 msg_cloud_unreachable	ಖಾಯಂಜೋ ಕ್ಲೌಡ್ ತಲುಪಲು ಆಗುತ್ತಿಲ್ಲ — ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ
 msg_ap_paid	AP {amount} ಪಾವತಿಸಲಾಗಿದೆ
+waiter_call_clear	ವೇಟರ್ ಕರೆ ತೆರವುಗೊಳಿಸಿ
+tile_waiter_called	ವೇಟರ್ ಕರೆ · {n} ನಿಮಿ.
+minutes_short	{n} ನಿಮಿ.
+msg_waiter_call_cleared	ವೇಟರ್ ಕರೆ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ
+msg_clearing_waiter_call	ವೇಟರ್ ಕರೆ ತೆರವುಗೊಳಿಸಲಾಗುತ್ತಿದೆ…
+msg_req_cancel_item	ಐಟಮ್ ರದ್ದುಮಾಡಿ
+msg_req_cancel_marked	ಗುರುತಿನವು ರದ್ದು
+msg_req_complimentary	ಐಟಮ್ ಉಚಿತ ಮಾಡಿ
+msg_req_charge_again	ಮತ್ತೆ ಶುಲ್ಕ ವಿಧಿಸಿ
+msg_req_move_item	ಐಟಮ್ ಸರಿಸಿ
+msg_req_split_bill	ಬಿಲ್ ಹಂಚು
+msg_req_move_table	ಟೇಬಲ್ ಸರಿಸಿ
+msg_req_merge_tables	ಟೇಬಲ್‌ಗಳನ್ನು ಒಂದುಗೂಡಿಸಿ
+msg_req_print_bill	ಬಿಲ್ ಮುದ್ರಿಸಿ
+msg_req_free_table	ಟೇಬಲ್ ಖಾಲಿ ಮಾಡಿ
+msg_req_seat_guests	ಅತಿಥಿಗಳನ್ನು ಕುಳ್ಳಿರಿಸಿ
+msg_req_undo_bill	ಬಿಲ್ ರದ್ದು
+msg_req_change_qty	ಪ್ರಮಾಣ ಬದಲಿಸಿ
+msg_req_order_to_table	ಆರ್ಡರ್ ಅನ್ನು ಟೇಬಲ್‌ಗೆ ಸರಿಸಿ
+msg_req_change_table	ಟೇಬಲ್ ಬದಲಿಸಿ
+msg_req_fire_course	ಕೋರ್ಸ್ ಕಳುಹಿಸಿ
+msg_req_hold_item	ಐಟಮ್ ತಡೆಹಿಡಿಯಿರಿ
+msg_req_unhold_item	ಐಟಮ್ ಹಿಡಿತ ತೆಗೆಯಿರಿ
+msg_req_call_waiter	ವೇಟರ್ ಕರೆ
+msg_req_clear_waiter_call	ವೇಟರ್ ಕರೆ ತೆರವುಗೊಳಿಸಿ
+msg_req_change_price	ಬೆಲೆ ಬದಲಿಸಿ
+msg_req_choose_kitchen	ಅಡುಗೆಮನೆ ಆಯ್ಕೆಮಾಡಿ
+dc_title	{venue} — ದಿನ ಮುಗಿಸುವಿಕೆ ({day})
+dc_items_total	ವಸ್ತುಗಳ ಒಟ್ಟು
+dc_credit_sales	ಇಂದಿನ {credit} ಮಾರಾಟ
+dc_credit_owed	ಇನ್ನೂ ಬರಬೇಕಾದ {credit}
+dc_tax_inclusive	ಮಾರಾಟದಲ್ಲಿ ಒಳಗೊಂಡ {tax}
+dc_tax_exclusive	ಪ್ರತ್ಯೇಕವಾಗಿ ಸಂಗ್ರಹಿಸಿದ {tax}
+dc_till	ಕೈಯಲ್ಲಿ ನಗದು (ಟಿಲ್, ದಾಖಲಾದ ಎಲ್ಲವೂ)
+dc_rounding	ರೌಂಡಿಂಗ್
+dc_tips	ಟಿಪ್‌ಗಳು (ಸಿಬ್ಬಂದಿಯದು, ಮಾರಾಟವಲ್ಲ)
+dc_last_close	ಕೊನೆಯದಾಗಿ ದಾಖಲಾದ ದಿನ ಮುಗಿಸುವಿಕೆ
+dc_no_close	ಇನ್ನೂ ಯಾವುದೇ ದಿನ ಮುಗಿಸುವಿಕೆ ದಾಖಲಾಗಿಲ್ಲ.
+dc_cancelled_after_kot	KOT ಕಳುಹಿಸಿದ ನಂತರ ರದ್ದಾದವು
+dc_complimentary	ಉಚಿತವಾಗಿ ಕೊಟ್ಟವು (NC)
+dc_by_staff	ಸಿಬ್ಬಂದಿವಾರು
+dc_by_order_type	ಆರ್ಡರ್ ಪ್ರಕಾರವಾರು
+dc_by_hour	ಗಂಟೆವಾರು
+dc_deliveries_by	ಡೆಲಿವರಿ ಮಾಡಿದವರು
+dc_top_items	ಹೆಚ್ಚು ಮಾರಾಟವಾದ ಐಟಮ್‌ಗಳು
+dc_by_dish_group	ಖಾದ್ಯ ಗುಂಪುವಾರು
+dc_discounts	ರಿಯಾಯಿತಿಗಳು
+dc_schemes	ಸ್ಕೀಮ್‌ಗಳು
+dc_options_sold	ಮಾರಾಟವಾದ ಆಯ್ಕೆಗಳು (ಗಾತ್ರಗಳು & ಟಾಪಿಂಗ್‌ಗಳು)
+msg_shop_server_offline	ಅಂಗಡಿಯ ಸರ್ವರ್ ತಲುಪಲು ಆಗುತ್ತಿಲ್ಲ — Wi‑Fi ಮತ್ತು ಅಂಗಡಿ ಸಾಧನ ಆನ್ ಆಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ
+msg_reached_the_shop	{label} — ಅಂಗಡಿ ತಲುಪಿತು
+msg_paper_note	ಮುದ್ರಣ: {problem}
+msg_bill_on_table_no_paper	ಟೇಬಲ್ ಈಗ «ಬಿಲ್» ಸ್ಥಿತಿಯಲ್ಲಿದೆ; ಮತ್ತೆ ಮುದ್ರಿಸಿದರೆ ಅದು ಮರುಮುದ್ರಣವೆಂದು ಎಣಿಕೆಯಾಗುತ್ತದೆ
+msg_bill_order_no_paper	ಆರ್ಡರ್ ಈಗ «ಬಿಲ್» ಸ್ಥಿತಿಯಲ್ಲಿದೆ; ಮತ್ತೆ ಮುದ್ರಿಸಿದರೆ ಅದು ಮರುಮುದ್ರಣವೆಂದು ಎಣಿಕೆಯಾಗುತ್ತದೆ
+msg_no_bill_printer	ಬಿಲ್ ಮುದ್ರಣವಾಗಲಿಲ್ಲ — ಬಿಲ್ ಮುದ್ರಕವಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಬಿಲ್ & KOT ಸ್ವರೂಪ → ಬಿಲ್ → ಬಿಲ್ ಮುದ್ರಕಗಳು
+dc_bills	{n} ಬಿಲ್‌ಗಳು
+dc_one_bill	1 ಬಿಲ್

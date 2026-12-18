@@ -211,8 +211,13 @@ struct AppState {
     money_lane: MoneyLane,
     /// Buy tab: purchase posts to AP when true.
     buy_on_account: bool,
+    /// The Close day screen's report (`refresh_day_close_text`), and what its
+    /// Copy copies. Nothing else writes it: shared with Reports, Back showed
+    /// one screen's report on the other.
     day_close_text: String,
-    /// Books home stat cards (filled with `day_close_text` in `refresh_books_overview`).
+    /// The Reports screen's body (`load_books_report`), and what its Copy copies.
+    reports_text: String,
+    /// Books home stat cards (`refresh_books_overview`).
     books_cards: Option<domain::BooksOverview>,
     /// Till figure for the Books home card (same refresh as `books_cards`).
     till_balance_label: String,
@@ -366,6 +371,9 @@ struct AppState {
     /// The ticket line whose details (price, note, Cancel / NC / Move) are
     /// open. One at a time; every other line stays a single compact row.
     open_cart_line: Option<usize>,
+    /// Which of the open line's fields the person typed in: only those are
+    /// applied (see `RowTyped`).
+    row_typed: RowTyped,
     /// Order −/+ busy chrome: `(line_index, removing)`. Progress + Cancel
     /// replace the stepper until the deferred bump finishes or Cancel.
     cart_qty_busy: Option<(usize, bool)>,
@@ -513,7 +521,7 @@ struct AppState {
     rail_width: f64,
     /// Tablet/desktop: side rail hidden (zero width). Bottom nav unchanged.
     rail_collapsed: bool,
-    /// Which bank-books report chip is selected (must match `day_close_text` body).
+    /// Which bank-books report chip is selected (must match `reports_text` body).
     books_report_kind: BooksReportKind,
     /// Reports “Today” view lens (day-close vs midnight) — not shop meta.
     report_day_lens: ReportDayLens,

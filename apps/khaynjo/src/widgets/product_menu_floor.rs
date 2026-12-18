@@ -652,7 +652,21 @@ fn floor_act_icon(state: domain::FloorState, total_paise: i64) -> Option<&'stati
     }
 }
 
-fn floor_tile_labels(st: &AppState, t: &DiningTable) -> (String, String, String, Option<&'static str>, domain::FloorState, bool) {
+/// What one Floor tile says, worked out once per table.
+struct FloorTileText {
+    name: String,
+    /// The visit's state and how long it has run ("Eating · 12 min").
+    words: String,
+    /// The open bill's amount (empty when nothing is billed yet).
+    meta: String,
+    action: Option<&'static str>,
+    state: domain::FloorState,
+    bill_tools: bool,
+    /// "Waiter called · 3 min" — empty when nobody is waiting.
+    call: String,
+}
+
+fn floor_tile_labels(st: &AppState, t: &DiningTable) -> FloorTileText {
     use domain::FloorState as F;
     let now = chrono::Local::now();
     let minutes_since = |at: &str| {
@@ -664,11 +678,22 @@ fn floor_tile_labels(st: &AppState, t: &DiningTable) -> (String, String, String,
             })
             .unwrap_or(0)
     };
+    let minutes = |at: &str| st.t("minutes_short").replace("{n}", &minutes_since(at).to_string());
     let state = t.floor_state;
     let words = match state {
         F::Free => st.t(state.tile_key()),
-        F::Paid => format!("{} · {} min", st.t(state.tile_key()), minutes_since(&t.paid_at)),
-        _ => format!("{} · {} min", st.t(state.tile_key()), minutes_since(&t.occupied_at)),
+        F::Paid => format!("{} · {}", st.t(state.tile_key()), minutes(&t.paid_at)),
+        _ => format!("{} · {}", st.t(state.tile_key()), minutes(&t.occupied_at)),
+    };
+    let call = if t.waiter_called_at.is_empty() {
+        String::new()
+    } else {
+        // Bell, then the words in the person's language.
+        format!(
+            "\u{f0f3} {}",
+            st.t("tile_waiter_called")
+                .replace("{n}", &minutes_since(&t.waiter_called_at).to_string())
+        )
     };
     let meta = if t.running_total_paise > 0 {
         st.money(Money(t.running_total_paise))
@@ -682,7 +707,15 @@ fn floor_tile_labels(st: &AppState, t: &DiningTable) -> (String, String, String,
             state,
             F::InKitchen | F::FoodReady | F::Eating | F::BillPrinted | F::Seated
         );
-    (t.name.clone(), words, meta, action, state, bill_tools)
+    FloorTileText {
+        name: t.name.clone(),
+        words,
+        meta,
+        action,
+        state,
+        bill_tools,
+        call,
+    }
 }
 
 fn floor_filtered_tables(st: &AppState) -> Vec<DiningTable> {
@@ -714,6 +747,8 @@ struct FloorTileFace<'a> {
     state: domain::FloorState,
     bill_tools: bool,
     focused: bool,
+    /// The open waiter call, with its ✓ to clear it ("" hides the row).
+    call: &'a str,
 }
 
 fn paint_floor_tile(cx: &mut Cx2d, tile: &WidgetRef, face: FloorTileFace<'_>) {
@@ -743,6 +778,8 @@ fn paint_floor_tile(cx: &mut Cx2d, tile: &WidgetRef, face: FloorTileFace<'_>) {
     }
     tile.button(cx, ids!(print_ico)).set_visible(cx, face.bill_tools);
     tile.button(cx, ids!(view_ico)).set_visible(cx, face.bill_tools);
+    tile.view(cx, ids!(call_row)).set_visible(cx, !face.call.is_empty());
+    tile.label(cx, ids!(call)).set_text(cx, face.call);
 }
 
 /// Tables grouped by area (name, indices into the filtered tables list).
@@ -777,12 +814,10 @@ fn floor_area_block_height(n_tables: usize, cols: usize, scale: f64) -> f64 {
 
 impl Widget for FloorList {
     fn draw_walk(&mut self, cx: &mut Cx2d, scope: &mut Scope, walk: Walk) -> DrawStep {
-        use domain::FloorState as F;
-        type Tile = (String, String, String, Option<&'static str>, F, bool);
         // One selected area tab at a time — that tab's Columns + tables.
         let (tables, tiles, focused, chosen, area_tab, zoom, zoom_auto): (
             Vec<DiningTable>,
-            Vec<Tile>,
+            Vec<FloorTileText>,
             Vec<bool>,
             usize,
             String,
@@ -955,16 +990,17 @@ impl Widget for FloorList {
                                                 cx,
                                                 &tile,
                                                 FloorTileFace {
-                                                    name: t.0.as_str(),
-                                                    words: t.1.as_str(),
-                                                    meta: t.2.as_str(),
-                                                    action: t.3,
-                                                    state: t.4,
-                                                    bill_tools: t.5,
+                                                    name: t.name.as_str(),
+                                                    words: t.words.as_str(),
+                                                    meta: t.meta.as_str(),
+                                                    action: t.action,
+                                                    state: t.state,
+                                                    bill_tools: t.bill_tools,
                                                     focused: focused
                                                         .get(ti)
                                                         .copied()
                                                         .unwrap_or(false),
+                                                    call: t.call.as_str(),
                                                 },
                                             );
                                         }
@@ -1043,9 +1079,7 @@ impl Widget for FloorLayoutList {
         }
         for (slot, path) in slots.iter().enumerate() {
             let tile = canvas.view(cx, *path);
-            let Some((id, x, y, w, h, (name, words, meta, action, state, bill_tools))) =
-                tiles.get(slot)
-            else {
+            let Some((id, x, y, w, h, text)) = tiles.get(slot) else {
                 tile.set_visible(cx, false);
                 continue;
             };
@@ -1062,21 +1096,23 @@ impl Widget for FloorLayoutList {
                 v.walk.abs_pos = None;
             }
             let mark = if selected.as_deref() == Some(id.as_str()) {
-                format!("● {name}")
+                format!("● {}", text.name)
             } else {
-                name.clone()
+                text.name.clone()
             };
             paint_floor_tile(
                 cx,
                 &tile,
                 FloorTileFace {
                     name: &mark,
-                    words,
-                    meta,
-                    action: *action,
-                    state: *state,
-                    bill_tools: *bill_tools,
+                    words: &text.words,
+                    meta: &text.meta,
+                    action: text.action,
+                    state: text.state,
+                    bill_tools: text.bill_tools,
                     focused: selected.as_deref() == Some(id.as_str()),
+                    // A drawn tile (120×90) has no room for the call row.
+                    call: "",
                 },
             );
         }

@@ -1,0 +1,174 @@
+--- a/platform/src/os/linux/wayland/linux_wayland.rs
++++ b/platform/src/os/linux/wayland/linux_wayland.rs
+@@ -413,6 +413,16 @@
+                 cx.fingers.cycle_hover_area(live_id!(mouse).into());
+                 REHOVER_AFTER_DRAW.store(true, std::sync::atomic::Ordering::Relaxed);
+             }
++            XlibEvent::MouseLeave(mut e) => {
++                let mut cx = self.cx.borrow_mut();
++                // A held button keeps its press until its release.
++                if cx.fingers.first_mouse_button.is_none() {
++                    cx.dpi_override_scale(&mut e.abs, e.window_id);
++                    cx.call_event_handler(&Event::MouseLeave(e));
++                    cx.fingers.cycle_hover_area(live_id!(mouse).into());
++                    cx.fingers.switch_captures();
++                }
++            }
+             XlibEvent::Scroll(mut e) => {
+                 let mut cx = self.cx.borrow_mut();
+                 cx.dpi_override_scale(&mut e.abs, e.window_id);
+--- a/platform/src/os/linux/wayland/wayland_state.rs
++++ b/platform/src/os/linux/wayland/wayland_state.rs
+@@ -7,7 +7,7 @@
+     MouseDownEvent, MouseMoveEvent, MouseUpEvent, TextClipboardEvent, TextInputEvent,
+     WindowClosedEvent, WindowDragQueryEvent, WindowDragQueryResponse,
+ };
+-use crate::event::{TouchPoint, TouchState, TouchUpdateEvent};
++use crate::event::{MouseLeaveEvent, TouchPoint, TouchState, TouchUpdateEvent};
+ use std::{
+     cell::{Cell, RefCell},
+     os::fd::{AsFd, AsRawFd, FromRawFd},
+@@ -1478,6 +1478,17 @@
+                 // Dispatch any buffered motion before the pointer leaves, so the final hover
+                 // position is delivered to the right window first.
+                 state.flush_pending_motion();
++                // Then the leave: what the pointer hovered gets its HoverOut
++                // (as on Windows), not a highlight kept until it comes back.
++                if let Some(window_id) = state.pointer_window {
++                    state.do_callback(XlibEvent::MouseLeave(MouseLeaveEvent {
++                        abs: state.last_mouse_pos,
++                        window_id,
++                        modifiers: state.modifiers,
++                        time: state.time_now(),
++                        handled: Cell::new(Area::Empty),
++                    }));
++                }
+                 state.pointer_serial = Some(serial);
+                 state.flush_pending_clipboard_copy(qhandle, serial);
+                 state.pointer_window = None;
+--- a/platform/src/os/linux/x11/linux_x11.rs
++++ b/platform/src/os/linux/x11/linux_x11.rs
+@@ -312,6 +312,19 @@
+                     }
+                 }
+             }
++            XlibEvent::MouseLeave(mut e) => {
++                // No re-hover at a spot the pointer has left.
++                *REHOVER_AFTER_DRAW.lock().unwrap() = None;
++                let mut cx = self.cx.borrow_mut();
++                // A held button keeps its press: the grab still reports
++                // motion outside, and the release ends it.
++                if cx.fingers.first_mouse_button.is_none() {
++                    cx.dpi_override_scale(&mut e.abs, e.window_id);
++                    cx.call_event_handler(&Event::MouseLeave(e));
++                    cx.fingers.cycle_hover_area(live_id!(mouse).into());
++                    cx.fingers.switch_captures();
++                }
++            }
+             XlibEvent::Scroll(mut e) => {
+                 let mut cx = self.cx.borrow_mut();
+                 cx.dpi_override_scale(&mut e.abs, e.window_id);
+--- a/platform/src/os/linux/x11/x11_sys.rs
++++ b/platform/src/os/linux/x11/x11_sys.rs
+@@ -176,6 +176,8 @@
+ pub const NotifyUngrab: c_int = 2;
+ pub const NotifyWhileGrabbed: c_int = 3;
+ pub const NotifyPointer: c_int = 5;
++// Crossing `detail`: the pointer went into a child of the window it left.
++pub const NotifyInferior: c_int = 2;
+ 
+ pub const XK_A: u32 = 65;
+ pub const XK_B: u32 = 66;
+--- a/platform/src/os/linux/x11/xlib_app.rs
++++ b/platform/src/os/linux/x11/xlib_app.rs
+@@ -780,25 +780,18 @@
+                 }
+                 x11_sys::EnterNotify => {}
+                 x11_sys::LeaveNotify => {
++                    // The pointer left the window. What it hovered gets its
++                    // HoverOut, as on Windows: nothing else said so, and the
++                    // last row or button stayed lit until the pointer came
++                    // back. Not a leave: a move into a child window, and the
++                    // crossings a grab (a popup, a window move) makes.
+                     let crossing = event.xcrossing;
+-                    if crossing.detail == 4 {
+-                        if let Some(_window_ptr) = self.window_map.get(&crossing.window) {
+-                            //TODO figure this out
+-                            /*
++                    if crossing.mode == x11_sys::NotifyNormal
++                        && crossing.detail != x11_sys::NotifyInferior
++                    {
++                        if let Some(window_ptr) = self.window_map.get(&crossing.window) {
+                             let window = &mut (**window_ptr);
+-                            window.do_callback(Event::FingerHover(FingerHoverEvent {
+-                                digit: 0,
+-                                window_id: window.window_id,
+-                                any_down: false,
+-                                abs: window.last_mouse_pos,
+-                                rel: window.last_mouse_pos,
+-                                rect: Rect::default(),
+-                                handled: false,
+-                                hover_state: HoverState::Out,
+-                                modifiers: KeyModifiers::default(),
+-                                time: window.time_now()
+-                            }));
+-                            */
++                            window.send_mouse_leave(self.xkeystate_to_modifiers(crossing.state));
+                         }
+                     }
+                 }
+@@ -1016,7 +1009,14 @@
+                 x11_sys::ButtonRelease => {
+                     // mouse up
+                     let button = event.xbutton;
+-                    if let Some(window_ptr) = self.window_map.get(&button.window) {
++                    // Buttons 4-7 are the wheel: the press was the Scroll. Sent
++                    // on as a mouse-up (with no button), the release emptied
++                    // the hover record with no HoverOut, so a row that slid
++                    // away from a still pointer stayed lit.
++                    let is_wheel = (4..=7).contains(&button.button);
++                    if let (false, Some(window_ptr)) =
++                        (is_wheel, self.window_map.get(&button.window))
++                    {
+                         let window = &mut (**window_ptr);
+                         window.send_mouse_up(
+                             self.xbutton_to_mouse_button(button.button),
+--- a/platform/src/os/linux/x11/xlib_event.rs
++++ b/platform/src/os/linux/x11/xlib_event.rs
+@@ -1,6 +1,7 @@
+ use crate::{
+     event::{
+-        DragEvent, DropEvent, KeyEvent, MouseDownEvent, MouseMoveEvent, MouseUpEvent,
++        DragEvent, DropEvent, KeyEvent, MouseDownEvent, MouseLeaveEvent, MouseMoveEvent,
++        MouseUpEvent,
+         PopupDismissedEvent, ScrollEvent, TextClipboardEvent, TextInputEvent, TimerEvent,
+         TouchUpdateEvent,
+         WindowCloseRequestedEvent, WindowClosedEvent, WindowDragQueryEvent, WindowGeomChangeEvent,
+@@ -20,6 +21,8 @@
+     MouseDown(MouseDownEvent),
+     MouseUp(MouseUpEvent),
+     MouseMove(MouseMoveEvent),
++    /// The pointer left the window (not into a child of it).
++    MouseLeave(MouseLeaveEvent),
+     Scroll(ScrollEvent),
+     /// A finger on the glass. Desktop compositors used to turn this into a
+     /// mouse click, which made text selection and 2px scroll-capture steal
+--- a/platform/src/os/linux/x11/xlib_window.rs
++++ b/platform/src/os/linux/x11/xlib_window.rs
+@@ -998,6 +998,16 @@
+         }));
+     }
+ 
++    pub fn send_mouse_leave(&mut self, modifiers: KeyModifiers) {
++        self.do_callback(XlibEvent::MouseLeave(MouseLeaveEvent {
++            window_id: self.window_id,
++            abs: self.last_mouse_pos,
++            modifiers,
++            time: self.time_now(),
++            handled: Cell::new(Area::Empty),
++        }));
++    }
++
+     pub fn send_mouse_move(&mut self, pos: Vec2d, modifiers: KeyModifiers) {
+         self.last_mouse_pos = pos;
+         self.do_callback(XlibEvent::MouseMove(MouseMoveEvent {

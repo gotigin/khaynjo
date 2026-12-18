@@ -1666,7 +1666,7 @@ msg_holding_line	لائن روکی جا رہی ہے…
 msg_line_held_fire	لائن روک دی گئی — «کورس بھیجیں» دبانے تک یہ کچن کے ٹکٹ میں نہیں جائے گی
 msg_waiter_call_queued	ویٹر کی کال قطار میں
 msg_calling_waiter	ویٹر کو بلایا جا رہا ہے…
-msg_waiter_call_clear	ویٹر کی کال قطار میں — کھلی کالیں «فلور» پر «مقامی کام» میں نظر آتی ہیں
+msg_waiter_call_clear	ویٹر کی کال قطار میں — جب تک کوئی اسے ختم نہ کرے، یہ «فلور» پر اس میز کے خانے میں نظر آئے گی
 msg_ticket_gone	ٹکٹ موجود نہیں رہا
 msg_ticket_moved_on	ٹکٹ اگلے مرحلے میں چلا گیا
 msg_only_unsent_held	صرف وہی لائنیں روکی جا سکتی ہیں جو ابھی نہیں بھیجی گئیں
@@ -1793,3 +1793,60 @@ msg_open_report_first	پہلے کوئی رپورٹ کھولیں
 msg_csv_copied	CSV کاپی ہو گیا — اپنی اسپریڈشیٹ میں پیسٹ کریں
 msg_cloud_unreachable	کھائن جو کلاؤڈ تک نہیں پہنچ پا رہے — انٹرنیٹ کنکشن جانچیں
 msg_ap_paid	AP ادا کر دیا گیا: {amount}
+waiter_call_clear	ویٹر کی کال ختم کریں
+tile_waiter_called	ویٹر کی کال · {n} منٹ
+minutes_short	{n} منٹ
+msg_waiter_call_cleared	ویٹر کی کال ختم کر دی گئی
+msg_clearing_waiter_call	ویٹر کی کال ختم کی جا رہی ہے…
+msg_req_cancel_item	آئٹم منسوخ کریں
+msg_req_cancel_marked	نشان شدہ منسوخ
+msg_req_complimentary	آئٹم مفت کریں
+msg_req_charge_again	دوبارہ چارج کریں
+msg_req_move_item	آئٹم منتقل کریں
+msg_req_split_bill	بل تقسیم کریں
+msg_req_move_table	میز منتقل کریں
+msg_req_merge_tables	میزیں یکجا کریں
+msg_req_print_bill	بل پرنٹ کریں
+msg_req_free_table	میز خالی کریں
+msg_req_seat_guests	مہمان بٹھائیں
+msg_req_undo_bill	بل واپس
+msg_req_change_qty	مقدار بدلیں
+msg_req_order_to_table	آرڈر میز پر منتقل کریں
+msg_req_change_table	ٹیبل بدلیں
+msg_req_fire_course	کورس بھیجیں
+msg_req_hold_item	آئٹم روکیں
+msg_req_unhold_item	آئٹم کی روک ہٹائیں
+msg_req_call_waiter	ویٹر بلائیں
+msg_req_clear_waiter_call	ویٹر کی کال ختم کریں
+msg_req_change_price	قیمت بدلیں
+msg_req_choose_kitchen	باورچی خانہ منتخب کریں
+dc_title	{venue} — دن بند ({day})
+dc_items_total	آئٹمز کا جوڑ
+dc_credit_sales	آج کی {credit} فروخت
+dc_credit_owed	ابھی باقی {credit}
+dc_tax_inclusive	فروخت میں شامل {tax}
+dc_tax_exclusive	الگ سے وصول شدہ {tax}
+dc_till	ہاتھ میں نقدی (ٹل، تمام درج شدہ)
+dc_rounding	راؤنڈنگ
+dc_tips	ٹپس (عملے کی، فروخت نہیں)
+dc_last_close	آخری درج شدہ دن بند
+dc_no_close	ابھی تک کوئی دن بند درج نہیں ہوا۔
+dc_cancelled_after_kot	KOT کے بعد منسوخ
+dc_complimentary	مفت دیے گئے (NC)
+dc_by_staff	عملے کے لحاظ سے
+dc_by_order_type	آرڈر کی قسم کے لحاظ سے
+dc_by_hour	گھنٹے کے لحاظ سے
+dc_deliveries_by	ڈیلیوری کرنے والے
+dc_top_items	سب سے زیادہ بکنے والے آئٹم
+dc_by_dish_group	پکوان گروپ کے لحاظ سے
+dc_discounts	رعایتیں
+dc_schemes	اسکیمیں
+dc_options_sold	فروخت شدہ اختیارات (سائز اور ٹاپنگز)
+msg_shop_server_offline	دکان کے سرور سے رابطہ نہیں ہو رہا — Wi‑Fi چیک کریں اور دیکھیں کہ دکان والی ڈیوائس آن ہے
+msg_reached_the_shop	{label} — دکان تک پہنچ گیا
+msg_paper_note	پرنٹ: {problem}
+msg_bill_on_table_no_paper	میز اب «بل» پر ہے؛ اسے دوبارہ پرنٹ کرنا ری پرنٹ میں شمار ہوگا
+msg_bill_order_no_paper	آرڈر اب «بل» پر ہے؛ اسے دوبارہ پرنٹ کرنا ری پرنٹ میں شمار ہوگا
+msg_no_bill_printer	بل پرنٹ نہیں ہوا — بل پرنٹر نہیں ہے۔ سیٹنگز → بل اور KOT فارمیٹ → بل → بل کے پرنٹر
+dc_bills	{n} بل
+dc_one_bill	1 بل

@@ -142,3 +142,7 @@ include!("shell_tests/sheet_press_tests.rs");
 include!("shell_tests/popup_tests.rs");
 include!("shell_tests/lock_cloud_sign_in_tests.rs");
 include!("shell_tests/cloud_client_tests.rs");
+include!("shell_tests/extra_till_tests.rs");
+include!("shell_tests/cart_row_fields_tests.rs");
+include!("shell_tests/picked_dish_tests.rs");
+include!("shell_tests/ticket_reload_tests.rs");

@@ -1666,7 +1666,7 @@ msg_holding_line	កំពុង​ពន្យារ​បន្ទាត់…
 msg_line_held_fire	បាន​ពន្យារ​បន្ទាត់ — វា​នឹង​មិន​ចូលក្នុង​សន្លឹក​ផ្ទះបាយ​ទេ រហូតដល់​ចុច «ផ្ញើ​វគ្គ»
 msg_waiter_call_queued	បាន​កត់​ការ​ហៅ​អ្នកបម្រើ
 msg_calling_waiter	កំពុង​ហៅ​អ្នកបម្រើ…
-msg_waiter_call_clear	បាន​កត់​ការ​ហៅ​អ្នកបម្រើ — ការ​ហៅ​ដែល​មិនទាន់​ដោះស្រាយ​បង្ហាញ​នៅក្នុង «ការងារ​ក្នុង» នៅ​លើ «សាល»
+msg_waiter_call_clear	បាន​កត់​ការ​ហៅ​អ្នកបម្រើ — វា​នឹង​បង្ហាញ​លើ​តុ​នោះ​នៅ «សាល» រហូតដល់​មាន​នរណា​ម្នាក់​បិទ​វា
 msg_ticket_gone	សន្លឹក​នេះ​លែង​មាន​ហើយ
 msg_ticket_moved_on	បាន​បញ្ជូន​សន្លឹក​ទៅ​ដំណាក់កាល​បន្ទាប់
 msg_only_unsent_held	អាច​ពន្យារ​បានតែ​បន្ទាត់​ដែល​មិនទាន់​ផ្ញើ​ប៉ុណ្ណោះ
@@ -1793,3 +1793,60 @@ msg_open_report_first	បើក​របាយការណ៍​ជាមុន�
 msg_csv_copied	បាន​ចម្លង CSV — បិទភ្ជាប់​ទៅ​ក្នុង​សៀវភៅបញ្ជី​របស់​អ្នក
 msg_cloud_unreachable	មិន​អាច​ទៅដល់​ពពក Khaynjo បាន — ពិនិត្យ​ការ​ភ្ជាប់​អ៊ីនធឺណិត
 msg_ap_paid	បាន​បង់ AP {amount}
+waiter_call_clear	បិទ​ការ​ហៅ​អ្នកបម្រើ
+tile_waiter_called	បាន​ហៅ​អ្នកបម្រើ · {n} នាទី
+minutes_short	{n} នាទី
+msg_waiter_call_cleared	បាន​បិទ​ការ​ហៅ​អ្នកបម្រើ
+msg_clearing_waiter_call	កំពុង​បិទ​ការ​ហៅ​អ្នកបម្រើ…
+msg_req_cancel_item	លុបចោល​ទំនិញ
+msg_req_cancel_marked	លុបចោល​អ្វី​ដែល​បាន​សម្គាល់
+msg_req_complimentary	ធ្វើ​ទំនិញ​ឱ្យ​ឥតគិតថ្លៃ
+msg_req_charge_again	គិតថ្លៃ​ម្ដងទៀត
+msg_req_move_item	ផ្លាស់​ទំនិញ
+msg_req_split_bill	បែង​វិក្កយបត្រ
+msg_req_move_table	ផ្លាស់​តុ
+msg_req_merge_tables	បញ្ចូល​តុ
+msg_req_print_bill	បោះពុម្ព​វិក្កយបត្រ
+msg_req_free_table	ដោះ​តុ
+msg_req_seat_guests	អង្គុយ​ភ្ញៀវ
+msg_req_undo_bill	មិន​ធ្វើ​វិក្កយបត្រ​វិញ
+msg_req_change_qty	ប្ដូរ​បរិមាណ
+msg_req_order_to_table	ដាក់​ការ​កុម្ម៉ង់​ទៅ​តុ
+msg_req_change_table	ប្ដូរ​តុ
+msg_req_fire_course	ផ្ញើ​វគ្គ
+msg_req_hold_item	ពន្យារ​ទំនិញ
+msg_req_unhold_item	ដោះ​ការ​ពន្យារ​ទំនិញ
+msg_req_call_waiter	ហៅ​អ្នកបម្រើ
+msg_req_clear_waiter_call	បិទ​ការ​ហៅ​អ្នកបម្រើ
+msg_req_change_price	ប្ដូរ​តម្លៃ
+msg_req_choose_kitchen	ជ្រើស​ផ្ទះបាយ
+dc_title	{venue} — បិទ​ថ្ងៃ ({day})
+dc_items_total	តម្លៃ​ទំនិញ​សរុប
+dc_credit_sales	ការ​លក់ {credit} ថ្ងៃនេះ
+dc_credit_owed	{credit} មិនទាន់​សង
+dc_tax_inclusive	{tax} រួម​ក្នុង​ការ​លក់
+dc_tax_exclusive	{tax} ក្រៅ​តម្លៃ​ដែល​បាន​ប្រមូល
+dc_till	សាច់ប្រាក់​ក្នុង​ដៃ (បញ្ជរ តាម​កំណត់ត្រា​ទាំងអស់)
+dc_rounding	ការ​បង្គត់
+dc_tips	ធីប (របស់​បុគ្គលិក មិនមែន​ការ​លក់)
+dc_last_close	ការ​បិទ​ថ្ងៃ​ចុងក្រោយ​ដែល​បាន​កត់ត្រា
+dc_no_close	មិនទាន់​មានការ​កត់ត្រា​បិទ​ថ្ងៃ​នៅឡើយ​ទេ។
+dc_cancelled_after_kot	បាន​លុបចោល​ក្រោយ​ផ្ញើ KOT
+dc_complimentary	ឥតគិតថ្លៃ (NC)
+dc_by_staff	តាម​បុគ្គលិក
+dc_by_order_type	តាម​ប្រភេទ​ការ​កុម្ម៉ង់
+dc_by_hour	តាម​ម៉ោង
+dc_deliveries_by	ការ​ដឹក​ដោយ
+dc_top_items	ទំនិញ​លក់ដាច់​ជាងគេ
+dc_by_dish_group	តាម​ក្រុម​ម្ហូប
+dc_discounts	បញ្ចុះតម្លៃ
+dc_schemes	គម្រោង / ការ​ផ្ដល់​ជូន
+dc_options_sold	ជម្រើស​ដែល​បាន​លក់ (ទំហំ និង​គ្រឿង​បន្ថែម)
+msg_shop_server_offline	មិន​អាច​ភ្ជាប់​ទៅ server ហាង​បានទេ — ពិនិត្យ Wi‑Fi និង​មើល​ថា​ឧបករណ៍​ហាង​បាន​បើក
+msg_reached_the_shop	{label} — បាន​ទៅដល់​ហាង
+msg_paper_note	ការ​បោះពុម្ព៖ {problem}
+msg_bill_on_table_no_paper	តុ​នេះ​ស្ថិតនៅ «វិក្កយបត្រ» ឥឡូវនេះ បើ​បោះពុម្ព​ម្ដងទៀត​នឹង​រាប់​ជា​ការ​បោះពុម្ព​ឡើងវិញ
+msg_bill_order_no_paper	ការ​កុម្ម៉ង់​នេះ​ស្ថិតនៅ «វិក្កយបត្រ» ឥឡូវនេះ បើ​បោះពុម្ព​ម្ដងទៀត​នឹង​រាប់​ជា​ការ​បោះពុម្ព​ឡើងវិញ
+msg_no_bill_printer	មិនបាន​បោះពុម្ព​វិក្កយបត្រ — គ្មាន​ម៉ាស៊ីនបោះពុម្ព​វិក្កយបត្រ។ ការកំណត់ → ទម្រង់​វិក្កយបត្រ និង KOT → វិក្កយបត្រ → ម៉ាស៊ីន​សម្រាប់​វិក្កយបត្រ
+dc_bills	វិក្កយបត្រ {n}
+dc_one_bill	វិក្កយបត្រ 1

@@ -671,11 +671,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             st.refresh_books_overview().err()
         };
         if let Some(e) = err {
-            {
-                let mut st = app_state().lock().unwrap();
-                st.books_cards = Some(domain::BooksOverview::default());
-                st.day_close_text = e.clone();
-            }
+            app_state().lock().unwrap().books_cards = Some(domain::BooksOverview::default());
             self.set_status(cx, e);
         }
         self.sync_chrome(cx);
@@ -1017,6 +1013,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     if drop_facet_cache_on_dirty(screen, FacetCache::DayCloseText) {
                         st.day_close_text.clear();
                     }
+                    if drop_facet_cache_on_dirty(screen, FacetCache::ReportsText) {
+                        st.reports_text.clear();
+                    }
                     if drop_facet_cache_on_dirty(screen, FacetCache::FloorOps) {
                         st.floor_ops_text.clear();
                     }
@@ -1033,8 +1032,15 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                         }
                     }
                     Screen::Reports => {
-                        if facet_dirty || st.day_close_text.is_empty() {
+                        if facet_dirty || st.reports_text.is_empty() {
                             let _ = st.refresh_reports_facet();
+                        }
+                    }
+                    // A sale while Close day is open: its figures follow
+                    // (they were cleared and stayed blank until a tap).
+                    Screen::DayClose => {
+                        if facet_dirty || st.day_close_text.is_empty() {
+                            let _ = st.refresh_day_close_text();
                         }
                     }
                     Screen::Floor
@@ -1157,19 +1163,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 .iter()
                 .map(|s| ReportRow::Line(s.lock_label()))
                 .collect::<Vec<_>>();
-            let lang = locale::language_by_code(&st.locale.language)
-                .map(|l| format!("{} ({})", l.native_name, l.name_en))
-                .unwrap_or_else(|| st.locale.language.clone());
-            let cur = locale::currency_by_code(&st.locale.currency)
-                .map(|c| format!("{} {} — {}", c.symbol, c.code, c.name_en))
-                .unwrap_or_else(|| st.locale.currency.clone());
-            let locale_line = format!(
-                "{}: {}\n{}: {}",
-                st.t("language"),
-                lang,
-                st.t("currency"),
-                cur
-            );
+            let locale_line = st.locale_card_line();
             // Short state only; the button beside it opens Menu (the English-only
             // "No items yet. Open Menu to add…" was cluster text, 2026-11-14).
             let empty_msg = st.t("empty_catalog");
@@ -1397,7 +1391,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         }
         {
             let pin_field = self.ui.text_input(cx, ids!(lock_pin_input));
-            if !cx.has_key_focus(pin_field.area()) && pin_field.text() != pin_field_text {
+            if !cx.field_has_focus(pin_field.area()) && pin_field.text() != pin_field_text {
                 pin_field.set_text(cx, &pin_field_text);
             }
             pin_field.set_is_password(cx, !pin_visible);
@@ -1907,7 +1901,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 (ids!(service_bps_input), service_pct),
             ] {
                 let field = self.ui.text_input(cx, path);
-                if !cx.has_key_focus(field.area()) && field.text() != value {
+                if !cx.field_has_focus(field.area()) && field.text() != value {
                     field.set_text(cx, &value);
                 }
             }
@@ -2294,7 +2288,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 // Never rewrite while focused — same rule as Unit @ / Applied.
                 // Stealing focus when Rounded still tracked Applied used to
                 // yank mid-keystroke and look like a revert.
-                if !cx.has_key_focus(total_field.area()) {
+                if !cx.field_has_focus(total_field.area()) {
                     total_field.set_text(cx, &total_input);
                 }
             }
@@ -2764,7 +2758,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             .widget(cx, ids!(amend_round_hint)).set_text(cx, &plain_display_text(&amend_round));
         {
             let field = self.ui.text_input(cx, ids!(amend_total_input));
-            if !cx.has_key_focus(field.area()) {
+            if !cx.field_has_focus(field.area()) {
                 let shown = field.text();
                 if shown != amend_total_text {
                     field.set_text(cx, &amend_total_text);
@@ -2900,7 +2894,15 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 self.ui.button(cx, ids!(split_evenly_btn)).set_text(cx, &st.t("split_evenly"));
                 self.ui.button(cx, ids!(fire_course_btn)).set_text(cx, &st.t("fire_course"));
                 self.ui.button(cx, ids!(hold_item_btn)).set_text(cx, &st.t("hold_item"));
-                self.ui.button(cx, ids!(waiter_call_btn)).set_text(cx, &st.t("waiter_call"));
+                let called = st
+                    .selected_table_id
+                    .as_ref()
+                    .and_then(|tid| st.tables.iter().find(|t| &t.id == tid))
+                    .is_some_and(|t| !t.waiter_called_at.is_empty());
+                self.ui.button(cx, ids!(waiter_call_btn)).set_text(
+                    cx,
+                    &st.t(if called { "waiter_call_clear" } else { "waiter_call" }),
+                );
                 self.ui.button(cx, ids!(split_go)).set_text(cx, &st.t("split_go"));
                 self.ui.button(cx, ids!(split_cancel)).set_text(cx, &st.t("cancel"));
                 let help = st.t("split_help").replace("{n}", &st.split_pick.len().to_string());
@@ -3380,6 +3382,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 (st.t("choose_device_use"), String::new(), false)
             };
             let day_close = st.day_close_text.clone();
+            let reports_body = st.reports_text.clone();
             let inventory_text = st.ops_panel_text.clone();
             let branches_body = st.branches_text.clone();
             let org_name = st
@@ -3653,7 +3656,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             self.sync_books_sections(cx);
             {
                 // Raw rows — ReportText paints per-Kv eyes + masks at draw time.
-                self.set_report_rows(cx, ids!(reports_label), parse_report(&day_close));
+                self.set_report_rows(cx, ids!(reports_label), parse_report(&reports_body));
             }
             self.ui
                 .widget(cx, ids!(inventory_label)).set_text(cx, &plain_display_text(&inventory_text));
@@ -3661,7 +3664,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 .widget(cx, ids!(branches_label)).set_text(cx, &plain_display_text(&branches_body));
             {
                 let field = self.ui.text_input(cx, ids!(org_name_input));
-                if !cx.has_key_focus(field.area()) && field.text() != org_name {
+                if !cx.field_has_focus(field.area()) && field.text() != org_name {
                     field.set_text(cx, &org_name);
                 }
             }

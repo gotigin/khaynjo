@@ -192,6 +192,24 @@ fn set_view_flow(cx: &mut Cx, view: &ViewRef, flow: Flow) {
     view.redraw(cx);
 }
 
+/// Whether the person is typing in the field drawn at `area`. Ask this,
+/// never Makepad's `has_key_focus`, which only compares areas. A field
+/// that was never drawn (on a hidden view, or a screen not shown yet) has
+/// an empty area, and so does the focus when nothing holds it. So with
+/// nothing focused every undrawn field read as focused: a ticket line's
+/// hidden Unit @ and Applied were never filled and kept the "0" they are
+/// built with, and the next tap on the line's + or its name sold the dish
+/// at ₹0.
+trait FieldFocus {
+    fn field_has_focus(&self, area: Area) -> bool;
+}
+
+impl FieldFocus for Cx {
+    fn field_has_focus(&self, area: Area) -> bool {
+        !area.is_empty() && self.has_key_focus(area)
+    }
+}
+
 /// First line of a status / receipt message, kept short for the ticket.
 fn ticket_status_line(msg: &str) -> String {
     let msg = print_share::strip_kot_style_marks(msg);
@@ -458,71 +476,63 @@ fn cart_closed_pitch_from_sample(sample: f64, current: f64) -> f64 {
 }
 
 /// Kitchen Live card body: one dish per line (easy to scan), not a single
-/// `·`-joined run that truncates mid-name. Store summaries stay compact for
-/// print/sync; the card reformats for the cook.
+/// run-on that truncates mid-name. Store summaries stay compact for
+/// print/sync; the card reformats for the cook. A table's ticket reads
+/// `D1 · [Kitchen] 2× Dal (less spicy, no onion), 1× Chaas`: the place, the
+/// station, then the dishes joined with `, ` (a note can hold a comma of its
+/// own, so `domain::kot_summary_dishes` splits them). A cancel slip lists
+/// its dishes with ` · ` after `CANCEL`, and ends with ` — reason`.
 fn kitchen_card_body(summary: &str) -> String {
     let s = summary.trim();
     if s.is_empty() {
         return String::new();
     }
-    let (main, reason) = match s.rsplit_once(" — ") {
+    let (mut main, reason) = match s.rsplit_once(" — ") {
         Some((a, b)) if !b.trim().is_empty() => (a.trim(), Some(b.trim())),
         _ => (s, None),
     };
-    // Cook summaries often start with `[Station] ` (store send path).
-    let (station, main) = if main.starts_with('[') {
-        if let Some((tag, rest)) = main.split_once(']') {
-            (Some(format!("{tag}]")), rest.trim())
-        } else {
-            (None, main)
-        }
+    let mut lines: Vec<String> = Vec::new();
+    if let Some((place, rest)) = main.split_once(" · ")
+        && kitchen_part_is_place(place)
+    {
+        lines.push(place.trim().to_string());
+        main = rest.trim();
+    }
+    if main.starts_with('[')
+        && let Some((tag, rest)) = main.split_once(']')
+    {
+        lines.push(format!("{tag}]"));
+        main = rest.trim();
+    }
+    let parts: Vec<String> = if main.contains(" · ") {
+        main.split(" · ")
+            .map(str::trim)
+            .filter(|p| !p.is_empty() && !p.eq_ignore_ascii_case("CANCEL"))
+            .map(str::to_string)
+            .collect()
     } else {
-        (None, main)
+        domain::kot_summary_dishes(main)
     };
-    let sep = if main.contains(" · ") { " · " } else { ", " };
-    let parts: Vec<&str> = main
-        .split(sep)
-        .map(str::trim)
-        .filter(|p| !p.is_empty())
-        .collect();
-    if parts.len() <= 1 && reason.is_none() && station.is_none() {
-        // Already a single blob (or one item) — still normalize qty display.
+    if lines.is_empty() && reason.is_none() && parts.len() <= 1 {
+        // A single dish (or a blob with no dish in it): still show its count.
         return kitchen_format_item_part(main);
     }
-    let mut lines: Vec<String> = Vec::new();
-    if let Some(st) = station {
-        lines.push(st);
-    }
-    let mut start = 0usize;
-    if let Some(first) = parts.first()
-        && !kitchen_part_is_item(first) {
-            lines.push((*first).to_string());
-            start = 1;
-        }
-    if parts
-        .get(start)
-        .is_some_and(|p| p.eq_ignore_ascii_case("CANCEL"))
-    {
-        start += 1;
-    }
-    for p in &parts[start..] {
-        lines.push(kitchen_format_item_part(p));
-    }
+    lines.extend(parts.iter().map(|p| kitchen_format_item_part(p)));
     if let Some(r) = reason {
         lines.push(r.to_string());
     }
     lines.join("\n")
 }
 
-fn kitchen_part_is_item(p: &str) -> bool {
-    let t = p.trim();
-    if t.is_empty() || t.eq_ignore_ascii_case("CANCEL") {
-        return false;
-    }
-    if t.contains('|') || t.starts_with("CANCEL ") {
-        return true;
-    }
-    kitchen_split_qty(t).is_some()
+/// The first ` · ` part of a ticket is its place (a table's name) unless it
+/// is the station tag, the cancel mark or already a dish.
+fn kitchen_part_is_place(part: &str) -> bool {
+    let t = part.trim();
+    !t.is_empty()
+        && !t.starts_with('[')
+        && !t.starts_with("CANCEL")
+        && !t.contains('|')
+        && domain::kot_dish_count(t).is_none()
 }
 
 fn kitchen_format_item_part(p: &str) -> String {
@@ -533,87 +543,21 @@ fn kitchen_format_item_part(p: &str) -> String {
     } else {
         false
     };
-    let body = if let Some((name, qty)) = t.rsplit_once('|') {
-        let qty = qty
-            .trim()
-            .trim_start_matches(['x', 'X', '×', '✕'])
-            .trim();
-        format!("×{qty}  {}", name.trim())
-    } else if let Some((name, qty)) = kitchen_split_qty(t) {
-        format!("×{qty}  {name}")
-    } else {
-        t.to_string()
+    // A cancel slip's dish is `name|qty`, so the slip can print the count
+    // in its own column.
+    let piped = t.rsplit_once('|').and_then(|(name, qty)| {
+        let qty = qty.trim().trim_start_matches(['x', 'X', '×', '✕']).trim();
+        qty.starts_with(|c: char| c.is_ascii_digit())
+            .then(|| (name.trim().to_string(), qty.to_string()))
+    });
+    let body = match piped.or_else(|| domain::kot_dish_count(t)) {
+        Some((name, qty)) => format!("×{qty}  {name}"),
+        None => t.to_string(),
     };
     if cancel {
         format!("CANCEL  {body}")
     } else {
         body
-    }
-}
-
-/// Leading qty on a summary fragment: `x1 Name`, `2×Name`, `1.5 kg×Rice`.
-fn kitchen_split_qty(line: &str) -> Option<(String, String)> {
-    let s = line.trim();
-    let mut rest = s;
-    for mark in ['x', 'X', '×', '✕'] {
-        if let Some(stripped) = rest.strip_prefix(mark) {
-            if stripped.starts_with(|c: char| c.is_ascii_digit()) {
-                rest = stripped;
-            }
-            break;
-        }
-    }
-    if !rest.starts_with(|c: char| c.is_ascii_digit()) {
-        return None;
-    }
-    let mut end = 0usize;
-    let mut seen_digit = false;
-    let mut seen_sep = false;
-    for (i, ch) in rest.char_indices() {
-        if ch.is_ascii_digit() {
-            seen_digit = true;
-            end = i + ch.len_utf8();
-        } else if (ch == '.' || ch == ',') && seen_digit && !seen_sep {
-            seen_sep = true;
-            end = i + ch.len_utf8();
-        } else {
-            break;
-        }
-    }
-    if !seen_digit {
-        return None;
-    }
-    let qty_num = rest[..end].to_string();
-    let after = rest[end..].trim_start();
-    // Optional unit before ×: `kg× Rice` / `kg x Rice`
-    let x_at = after
-        .char_indices()
-        .find(|(_, ch)| matches!(ch, '×' | 'x' | 'X' | '✕'))
-        .map(|(i, _)| i);
-    let (qty, name) = if let Some(x_at) = x_at {
-        let unit = after[..x_at].trim();
-        let mark_len = after[x_at..].chars().next().map(|c| c.len_utf8()).unwrap_or(1);
-        let name = after[x_at + mark_len..]
-            .trim()
-            .trim_start_matches(['×', 'x', 'X', '✕', ' '])
-            .trim()
-            .to_string();
-        let qty = if unit.is_empty() {
-            qty_num
-        } else {
-            format!("{qty_num} {unit}")
-        };
-        (qty, name)
-    } else if after.is_empty() {
-        return None;
-    } else {
-        // `2 Name` / `x1 Name` after the leading mark was stripped
-        (qty_num, after.to_string())
-    };
-    if name.is_empty() {
-        None
-    } else {
-        Some((name, qty))
     }
 }
 

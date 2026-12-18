@@ -1098,6 +1098,65 @@ enum Screen {
     Branches,
 }
 
+/// A field of a ticket row's editor.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum RowField {
+    /// Unit @.
+    Unit,
+    /// Applied (the line's total).
+    Total,
+    Note,
+}
+
+/// The open ticket row's fields that the person has typed in since each was
+/// last applied. Only these are applied. A field nobody typed in can still
+/// show the line as it was before another field changed it: the Applied
+/// total under a new Unit @. Applying that put the old total back as an
+/// override, so 2 × ₹200 charged ₹440. Marks come from the field's
+/// `changed` action, which only typing sends (`set_text` never does).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct RowTyped {
+    row: Option<usize>,
+    unit: bool,
+    total: bool,
+    note: bool,
+}
+
+impl RowTyped {
+    fn slot(&mut self, field: RowField) -> &mut bool {
+        match field {
+            RowField::Unit => &mut self.unit,
+            RowField::Total => &mut self.total,
+            RowField::Note => &mut self.note,
+        }
+    }
+
+    /// The person typed in `field` of `row`. Marks of another row are
+    /// dropped: one row is open at a time.
+    fn mark(&mut self, row: usize, field: RowField) {
+        if self.row != Some(row) {
+            *self = RowTyped { row: Some(row), ..RowTyped::default() };
+        }
+        *self.slot(field) = true;
+    }
+
+    /// The open row moved from `from` to `to` (the ticket reloaded and its
+    /// line is there now): the marks go with it. `None`: it closed.
+    fn follow(&mut self, from: Option<usize>, to: Option<usize>) {
+        match to {
+            Some(_) if self.row == from => self.row = to,
+            Some(_) => {}
+            None => *self = RowTyped::default(),
+        }
+    }
+
+    /// Whether `field` of `row` was typed in since it was last applied; the
+    /// mark is spent either way.
+    fn take(&mut self, row: usize, field: RowField) -> bool {
+        self.row == Some(row) && std::mem::take(self.slot(field))
+    }
+}
+
 /// Day book / Reports / Ops / Floor facet bodies are cached so Signal spam does
 /// not re-run SQL. When `FACET_DIRTY` is consumed on another screen, that cache
 /// must be dropped — otherwise Sales can show a fresh bill while Day book still
@@ -1107,6 +1166,7 @@ enum FacetCache {
     BooksCards,
     OpsPanel,
     DayCloseText,
+    ReportsText,
     FloorOps,
 }
 
@@ -1115,7 +1175,10 @@ fn drop_facet_cache_on_dirty(screen: Screen, cache: FacetCache) -> bool {
     match cache {
         FacetCache::BooksCards => !matches!(screen, Screen::Books),
         FacetCache::OpsPanel => !matches!(screen, Screen::Inventory),
-        FacetCache::DayCloseText => !matches!(screen, Screen::Reports | Screen::Books),
+        // Each report is its own screen's: Close day and Reports once shared
+        // one text, so Back showed one's report on the other.
+        FacetCache::DayCloseText => !matches!(screen, Screen::DayClose),
+        FacetCache::ReportsText => !matches!(screen, Screen::Reports),
         FacetCache::FloorOps => !matches!(screen, Screen::Floor),
     }
 }
