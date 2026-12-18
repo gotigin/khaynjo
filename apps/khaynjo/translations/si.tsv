@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} ඇණවුමෙන් ඉවත් කළා
 msg_item_added	{item} එක් කළා
 msg_item_added_no_price	{item} එක් කළා · එයට තවම මිලක් නැත — «මෙනුව» තිරයේ මිල සකසන්න
 msg_missing_item	අයිතමය නැති වී ඇත
-msg_table_add_items	{table} — අයිතම එක් කර «යවන්න KOT» ඔබන්න, නැතහොත් «බිල්පත මුද්‍රණය කරන්න» / «ගෙවීමක් ගන්න»
-msg_table_tap_items	{table} — අයිතම තට්ටු කර, පසුව «යවන්න KOT» ඔබන්න
+msg_table_add_items	{table} — අයිතම එක් කර කුස්සියට «යවන්න», නැතහොත් «බිල්පත මුද්‍රණය කරන්න» / «ගෙවීමක් ගන්න»
+msg_table_tap_items	{table} — අයිතම තට්ටු කර, පසුව කුස්සියට «යවන්න»
 msg_table_gone	මේසය ඉවත් කර ඇත
 msg_payment_pending	{table} — ගෙවීම පොරොත්තුවෙන්. කවුන්ටරයේදී අය කරගන්න; ගෙවීම සටහන් වූ විට මේසය නිදහස් වේ
-msg_bill_request_for	{table} — බිල්පත් ඉල්ලීම
+msg_bill_request_for	{table} සඳහා බිල්පත් ඉල්ලීම
 msg_asking_for_bill	{table} — කවුන්ටරයෙන් බිල්පත ඉල්ලමින්…
 msg_reprint_not_allowed	බිල්පත නැවත මුද්‍රණය කිරීමට අවසර නැත — හිමිකරුගෙන් අසන්න
 msg_print_bills_not_allowed	බිල්පත් මුද්‍රණය කිරීමට අවසර නැත — හිමිකරුගෙන් අසන්න
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	බිල්පත මුද්‍රණය කළා �
 msg_printing_at_counter	කවුන්ටරයේ බිල්පත මුද්‍රණය කරමින්…
 msg_bill_not_printed	බිල්පත මුද්‍රණය නොවීය ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — තවම විවෘත බිල්පතක් නැත
-msg_bill_on_screen	බිල්පත තිරයේ ඇත — සූදානම් වූ විට මෙවලම් තීරුවෙන් මුද්‍රණය කරන්න
+msg_bill_on_screen	බිල්පත තිරයේ ඇත — සූදානම් වූ විට මේස කාඩ්පතේ ඇති මුද්‍රණ යන්ත්‍ර අයිකනයෙන් මුද්‍රණය කරන්න
 msg_table_occupied	{table} භාවිතයේ — අමුත්තන් වාඩි වී සිටිති
 msg_sending	{name} — යවමින්…
 msg_table_free	{table} නිදහස්
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — බිල්පත අහෝසි කළා, �
 msg_waiting_to_send	{item} යැවීමට රැඳී සිටී — කුස්සියට ලැබුණු පසු පමණක් එය වෙනස් කළ හැක
 msg_not_allowed_sell	විකිණීමට අවසර නැත
 msg_cart_empty	කරත්තය හිස්
-msg_send_kot_then_pay	පළමුව නව අයිතම කුස්සියට යවන්න («යවන්න KOT»), පසුව «ගෙවීමක් ගන්න»
+msg_send_kot_then_pay	පළමුව නව අයිතම කුස්සියට «යවන්න», පසුව «ගෙවීමක් ගන්න»
 msg_nothing_to_charge_price	අය කිරීමට කිසිවක් නැත — «මෙනුව» තිරයේ මෙම අයිතමවලට මිලක් දෙන්න, නැතහොත් «සැකසීම්» හි ₹0 විකුණුම්වලට ඉඩ දෙන්න
 msg_nothing_to_charge_kot	අය කිරීමට කිසිවක් නැත — KOT යවන්න, පසුව «ගෙවීමක් ගන්න» මේසය වසයි
 msg_closed_nothing_to_charge	{table} වැසුවා — අය කිරීමට කිසිවක් නැත, මේසය නිදහස්
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	පක්ෂපාතීත්ව ලකුණු, ම
 msg_credit_needs_customer	«ගිණුමේ» කොටසට පාරිභෝගිකයෙකු අවශ්‍යයි — නමක් ටයිප් කරන්න හෝ «තෝරාගන්න» ඔබන්න
 msg_payment_place	ගෙවීම {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} සුරැකිණි — කවුන්ටරයට යවමින්
-msg_billed	බිල්පත නිකුත් කළා: {bill_no} · {summary}
+msg_billed	බිල්පත {bill_no} සම්පූර්ණයි · {summary}
 msg_customer_name_required	පාරිභෝගිකයාගේ නම අවශ්‍යයි
 msg_credit_customer	ණය ගිණුමේ පාරිභෝගිකයා: {name}
 msg_added	එක් කළා: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	මුදවා ගැනීමට කිසිවක් �
 msg_till_redeem_cleared	කවුන්ටරයේ තෝරාගත් මුදවා ගැනීම ඉවත් කළා
 msg_not_allowed_wallets	මුදල් පසුම්බිවලට මුදල් එක් කිරීමට අවසර නැත
 msg_not_allowed_vouchers	වවුචර නිකුත් කිරීමට අවසර නැත
-msg_who_paid	{who}: {amount} ගෙව්වා
+msg_who_paid	{who} ගෙවූ {amount}
 msg_who_settled_via	{who}: {method} මගින් {amount} පියවූවා
 msg_who_saved_sending	{who}: {amount} සුරැකිණි — කවුන්ටරයට යවමින්
 msg_advance_held	{method} මගින් අත්තිකාරම් {amount} · රඳවා ඇති අත්තිකාරම් {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	බිල්පත බෙදුවා — වෙනම බ�
 msg_fired_course	කෝස් 1 කුස්සියට යැව්වා
 msg_firing_course	කෝස් 1 කුස්සියට යවමින්…
 msg_tap_line_first	පළමුව ටිකට්පතේ පේළියක් තට්ටු කරන්න
-msg_line_not_on_order	එම පේළිය තවම මේසයේ ඇණවුමේ නැත — පළමුව «යවන්න KOT» ඔබන්න හෝ මේසය විවෘත කරන්න
+msg_line_not_on_order	එම පේළිය තවම මේසයේ ඇණවුමේ නැත — පළමුව එය කුස්සියට «යවන්න», නැතහොත් මේසය විවෘත කරන්න
 msg_line_held	පේළිය රඳවා ඇත
 msg_holding_line	පේළිය රඳවමින්…
-msg_line_held_fire	පේළිය රඳවා ඇත — «පාඨමාලාව කුස්සියට යවන්න» ඔබන තුරු «යවන්න KOT» එය මඟ හරියි
+msg_line_held_fire	පේළිය රඳවා ඇත — «පාඨමාලාව කුස්සියට යවන්න» ඔබන තුරු එය මුළුතැන්ගෙයි ටිකට්පතට එක් නොවේ
 msg_waiter_call_queued	වේටර් ඇමතුම පෝලිමට එක් කළා
 msg_calling_waiter	වේටර් අමතමින්…
-msg_waiter_call_clear	වේටර් ඇමතුම පෝලිමට එක් කළා — «කෑම ශාලාව» තිරයේ මෙහෙයුම් කොටසෙන් ඉවත් කරන්න
+msg_waiter_call_clear	වේටර් ඇමතුම පෝලිමට එක් කළා — පොරොත්තු ඇමතුම් «කෑම ශාලාව» තිරයේ «දේශීය මෙහෙයුම්» කොටසේ පෙනේ
 msg_ticket_gone	ටිකට්පත තවදුරටත් නැත
 msg_ticket_moved_on	ටිකට්පත ඊළඟ අදියරට ගෙන ගියා
 msg_only_unsent_held	රඳවා තැබිය හැක්කේ නොයැවූ පේළි පමණි
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} අවලංගු කළා — කුස්සිය
 msg_charged_again	{item} නැවත බිල්පතට එක් කළා
 msg_complimentary	{item} නොමිලේ (NC)
 msg_moved_to	{item}, {table} වෙත ගෙන ගියා
-msg_print_cancelled_for	{place} — අවලංගු ස්ලිප් එක මුද්‍රණය කළා
-msg_print_again_for	{place} — මුළුතැන්ගෙයි ටිකට්පත නැවත මුද්‍රණය කළා
-msg_send_kot_then_print	පළමුව නව අයිතම කුස්සියට යවන්න («යවන්න KOT»), පසුව «බිල්පත මුද්‍රණය කරන්න»
+msg_print_cancelled_for	{place} සඳහා අවලංගු ස්ලිප් මුද්‍රණ ඉල්ලීම
+msg_print_again_for	{place} සඳහා KOT නැවත මුද්‍රණ ඉල්ලීම
+msg_send_kot_then_print	පළමුව නව අයිතම කුස්සියට «යවන්න», පසුව «බිල්පත මුද්‍රණය කරන්න»
 msg_kot_on_its_way	මුළුතැන්ගෙයි ටිකට්පත තවමත් සාප්පු උපාංගය වෙත යමින් පවතී — එය ළඟා වූ පසු «බිල්පත මුද්‍රණය කරන්න» ඔබන්න
 msg_bill_printed_customer	බිල්පත මුද්‍රණය කළා — පාරිභෝගිකයා ගෙවන විට ගෙවීම ගන්න
 msg_merged_into	{table} සමඟ ඒකාබද්ධ කළා
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	දැනටමත් කුස්සියට යවා
 msg_unit_price_negative	ඒකක මිල සෘණ විය නොහැක
 msg_modifier_name_required	අමතර විකල්පයේ නම අවශ්‍යයි
 msg_pick_at_most	{group}: උපරිම {n}ක් තෝරන්න
-msg_pick_n	{dish}: {group}ක් තෝරන්න
+msg_pick_n	{dish}: {group} තෝරන්න
 msg_line_applied_negative	පේළියේ අයදුම් කළ එකතුව සෘණ විය නොහැක
 msg_quantity_positive	ප්‍රමාණය > 0 විය යුතුය
 msg_total_negative	එකතුව සෘණ විය නොහැක
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	එම මේසයට විවෘත බිල්පත
 msg_leave_one_item	මෙම බිල්පතේ අවම වශයෙන් එක් අයිතමයක්වත් තබන්න
 msg_table_no_running	එම මේසයේ දැනට පවතින ඇණවුමක් නැත
 msg_table_running_merge	එම මේසය දැනට භාවිතයේ ඇත — මේස දෙකක් එක් කිරීමට «එයට ඒකාබද්ධ කරන්න» භාවිත කරන්න
-msg_merge_into_running	භාවිතයේ ඇති මේසයක් සමඟ ඒකාබද්ධ කරන්න («එයට ඒකාබද්ධ කරන්න») — නැතහොත් හිස් මේසයකට ගෙන යන්න («චලනය කරන්න»)
+msg_merge_into_running	එම මේසය හිස් — «මෙතනින් යන්න» භාවිත කරන්න, නැතහොත් භාවිතයේ ඇති මේසයක «එයට ඒකාබද්ධ කරන්න» භාවිත කරන්න
 msg_table_open_bill_settle	මෙම මේසයට විවෘත බිල්පතක් ඇත — පළමුව එහි ගෙවීම ලබා ගන්න
 msg_nothing_on_table_bill	මෙම මේසයේ බිල්පතේ කිසිවක් නැත
-msg_unsent_table	මෙම මේසයේ කෑම {unsent}ක් තවම කුස්සියට ගොස් නැත — «යවන්න KOT» ඔබන්න (නැතහොත් «පාඨමාලාව කුස්සියට යවන්න», නැතහොත් ඒවා ඉවත් කරන්න), පසුව «බිල්පත මුද්‍රණය කරන්න»
+msg_unsent_table	මෙම මේසයේ කෑම {unsent}ක් තවම කුස්සියට ගොස් නැත — ඒවා «යවන්න» (නැතහොත් «පාඨමාලාව කුස්සියට යවන්න» ඔබන්න, නැතහොත් ඒවා ඉවත් කරන්න), පසුව «බිල්පත මුද්‍රණය කරන්න»
 msg_nothing_on_bill	මෙම බිල්පතේ කිසිවක් නැත
-msg_unsent_order	මෙම ඇණවුමේ කෑම {unsent}ක් තවම කුස්සියට ගොස් නැත — «යවන්න KOT» ඔබන්න (නැතහොත් ඒවා ඉවත් කරන්න), පසුව «බිල්පත මුද්‍රණය කරන්න»
+msg_unsent_order	මෙම ඇණවුමේ කෑම {unsent}ක් තවම කුස්සියට ගොස් නැත — ඒවා «යවන්න» (නැතහොත් ඉවත් කරන්න), පසුව «බිල්පත මුද්‍රණය කරන්න»
 msg_no_running_order_number	අංකයක් දීමට දැනට පවතින ඇණවුමක් නැත
 msg_amounts_negative	මුදල් ගණන් සෘණ විය නොහැක
 msg_not_allowed_opening_cash	ආරම්භක මුදල් සැකසීමට අවසර නැත
@@ -1792,3 +1792,4 @@ msg_item_not_found	අයිතමය හමු නොවීය
 msg_open_report_first	පළමුව වාර්තාවක් විවෘත කරන්න
 msg_csv_copied	CSV පිටපත් කළා — ඔබේ පැතුරුම්පතේ අලවන්න
 msg_cloud_unreachable	ඛයින්ජෝ වලාකුළට ළඟා විය නොහැක — අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න
+msg_ap_paid	AP {amount} ගෙව්වා

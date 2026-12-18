@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	{provider}ৰে ছাইন ইনৰ অনু
 msg_not_allowed_order	অৰ্ডাৰ লোৱাৰ অনুমতি নাই
 msg_one_taken_off	এটা {item} আঁতৰোৱা হ'ল
 msg_taken_off_order	{item} অৰ্ডাৰৰ পৰা আঁতৰোৱা হ'ল
-msg_item_added	{item} যোগ কৰা হ'ল
+msg_item_added	যোগ কৰা হ'ল: {item}
 msg_item_added_no_price	{item} যোগ কৰা হ'ল · এতিয়াও দাম নাই — «মেনু»ত দাম দিয়ক
 msg_missing_item	বস্তুটো এতিয়া নাই
-msg_table_add_items	{table} — বস্তু যোগ কৰি «ৰন্ধনশালালৈ পঠিয়াওক», নহয় «বিল ছপা কৰক» / «পৰিশোধ লওক»
-msg_table_tap_items	{table} — বস্তুত টিপক, তাৰপিছত «ৰন্ধনশালালৈ পঠিয়াওক»
+msg_table_add_items	{table} — বস্তু যোগ কৰি পাকঘৰলৈ «পঠিয়াওক», নহয় «বিল ছপা কৰক» / «পৰিশোধ লওক»
+msg_table_tap_items	{table} — বস্তুত টিপক, তাৰপিছত পাকঘৰলৈ «পঠিয়াওক»
 msg_table_gone	টেবুলখন এতিয়া নাই
 msg_payment_pending	{table} — পৰিশোধ বাকী। কাউণ্টাৰত পইচা লওক; পৰিশোধ লিখা হ'লে টেবুল খালী হ'ব
-msg_bill_request_for	বিল খোজা হৈছে: {table}
+msg_bill_request_for	{table}ৰ বিলৰ অনুৰোধ
 msg_asking_for_bill	{table} — কাউণ্টাৰত বিল খোজা হৈছে…
 msg_reprint_not_allowed	বিল পুনৰ ছপা কৰাৰ অনুমতি নাই — মালিকক কওক
 msg_print_bills_not_allowed	বিল ছপা কৰাৰ অনুমতি নাই — মালিকক কওক
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	বিল ছপা হ'ল — অতিথিয়ে
 msg_printing_at_counter	কাউণ্টাৰত বিল ছপা হৈছে…
 msg_bill_not_printed	বিল ছপা নহ'ল ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — এতিয়াও কোনো খোলা বিল নাই
-msg_bill_on_screen	বিল স্ক্ৰীণত আছে — সাজু হ'লে টুলবাৰৰ পৰা ছপা কৰক
+msg_bill_on_screen	বিল স্ক্ৰীণত দেখুওৱা হৈছে — সাজু হ'লে টেবুল কাৰ্ডৰ প্ৰিণ্টাৰ আইকনৰ পৰা ছপা কৰক
 msg_table_occupied	{table} ব্যস্ত — অতিথি বহিছে
 msg_sending	{name} — পঠিওৱা হৈছে…
 msg_table_free	{table} খালী
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — বিল ঘূৰাই লোৱা হ'ল,
 msg_waiting_to_send	{item} পঠিওৱাৰ অপেক্ষাত — পাকঘৰে পোৱাৰ পিছত সলনি কৰিব পাৰিব
 msg_not_allowed_sell	বিক্ৰী কৰাৰ অনুমতি নাই
 msg_cart_empty	কাৰ্ট খালী
-msg_send_kot_then_pay	প্ৰথমে নতুন বস্তুবোৰ «ৰন্ধনশালালৈ পঠিয়াওক», তাৰপিছত «পৰিশোধ লওক»
+msg_send_kot_then_pay	প্ৰথমে নতুন বস্তুবোৰ পাকঘৰলৈ «পঠিয়াওক», তাৰপিছত «পৰিশোধ লওক»
 msg_nothing_to_charge_price	ল'বলগীয়া একো নাই — «মেনু»ত এই বস্তুবোৰৰ দাম দিয়ক, নহয় «ছেটিংছ»ত ₹0 বিক্ৰী অন কৰক
 msg_nothing_to_charge_kot	ল'বলগীয়া একো নাই — KOT পঠিয়াওক, তাৰপিছত «পৰিশোধ লওক» টিপিলে টেবুল বন্ধ হ'ব
 msg_closed_nothing_to_charge	{table} বন্ধ — ল'বলগীয়া একো নাই, টেবুল খালী
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	লয়ালটি, ৱালেট বা ভা�
 msg_credit_needs_customer	বাকী অংশৰ বাবে গ্ৰাহক লাগিব — নাম লিখক বা «বাছক» টিপক
 msg_payment_place	পৰিশোধ {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} সাঁচি থোৱা হ'ল — কাউণ্টাৰলৈ পঠিওৱা হৈছে
-msg_billed	বিল কৰা হ'ল {bill_no} · {summary}
+msg_billed	বিল {bill_no} সম্পূৰ্ণ · {summary}
 msg_customer_name_required	গ্ৰাহকৰ নাম লাগিব
 msg_credit_customer	বাকীৰ গ্ৰাহক: {name}
 msg_added	{name} যোগ কৰা হ'ল
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	ৰিডিম কৰিবলৈ একো নাই
 msg_till_redeem_cleared	টিলৰ ৰিডিম মচা হ'ল
 msg_not_allowed_wallets	ৱালেট টপ-আপ কৰাৰ অনুমতি নাই
 msg_not_allowed_vouchers	ভাউচাৰ ইছ্যু কৰাৰ অনুমতি নাই
-msg_who_paid	{who}: {amount} দিলে
+msg_who_paid	{who}ৰ {amount} পৰিশোধ
 msg_who_settled_via	{who}: {amount} পৰিশোধ হ'ল ({method})
 msg_who_saved_sending	{who}: {amount} সাঁচি থোৱা হ'ল — কাউণ্টাৰলৈ পঠিওৱা হৈছে
 msg_advance_held	অগ্ৰিম {amount} ({method}) · মুঠ অগ্ৰিম জমা {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	{n}খন বেলেগ বিলত ভাগ কৰা �
 msg_fired_course	ক'ৰ্ছ 1 পঠিওৱা হ'ল
 msg_firing_course	ক'ৰ্ছ 1 পঠিওৱা হৈছে…
 msg_tap_line_first	প্ৰথমে টিকটৰ এটা শাৰীত টিপক
-msg_line_not_on_order	এই শাৰীটো এতিয়াও টেবুলৰ অৰ্ডাৰত নাই — প্ৰথমে «ৰন্ধনশালালৈ পঠিয়াওক» বা টেবুলত «অতিথি বহুৱাওক»
+msg_line_not_on_order	এই শাৰীটো এতিয়াও টেবুলৰ অৰ্ডাৰত নাই — প্ৰথমে পাকঘৰলৈ «পঠিয়াওক», নহয় টেবুলখন খোলক
 msg_line_held	শাৰী ৰখোৱা হ'ল
 msg_holding_line	শাৰী ৰখোৱা হৈছে…
-msg_line_held_fire	শাৰী ৰখোৱা হ'ল — «ক'ৰ্ছ পঠিয়াওক» নিটিপালৈকে «ৰন্ধনশালালৈ পঠিয়াওক»এ ইয়াক বাদ দিব
+msg_line_held_fire	শাৰীটো ৰখা হ'ল — «ক'ৰ্ছ পঠিয়াওক» নিটিপালৈকে ই পাকঘৰৰ টিকটত নাযায়
 msg_waiter_call_queued	ৱেইটাৰক মতাটো শাৰীত ৰখা হ'ল
 msg_calling_waiter	ৱেইটাৰক মতা হৈছে…
-msg_waiter_call_clear	ৱেইটাৰক মতাটো শাৰীত আছে — «ফ্ল'ৰ»ৰ «স্থানীয় কাম»ৰ পৰা মচক
+msg_waiter_call_clear	ৱেইটাৰক মতাটো শাৰীত ৰখা হ'ল — বাকী থকা মতাবোৰ «ফ্ল'ৰ» স্ক্ৰীণৰ «স্থানীয় কাম»ত দেখা যায়
 msg_ticket_gone	টিকটখন এতিয়া নাই
 msg_ticket_moved_on	টিকটখন পিছৰ স্তৰলৈ গ'ল
 msg_only_unsent_held	কেৱল নপঠোৱা শাৰীহে ৰখাব পাৰি
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} বাতিল — পাকঘৰলৈ বাতি
 msg_charged_again	{item}: পুনৰ দাম ধৰা হ'ল
 msg_complimentary	{item} বিনামূলীয়া (NC)
 msg_moved_to	{item} {table}লৈ স্থানান্তৰ কৰা হ'ল
-msg_print_cancelled_for	{place}: বাতিলৰ চিলিপ ছপা হ'ল
-msg_print_again_for	{place}: KOT পুনৰ ছপা হ'ল
-msg_send_kot_then_print	প্ৰথমে নতুন বস্তুবোৰ «ৰন্ধনশালালৈ পঠিয়াওক», তাৰপিছত «বিল ছপা কৰক»
+msg_print_cancelled_for	{place}ৰ বাতিলৰ চিলিপ ছপাৰ অনুৰোধ
+msg_print_again_for	{place}ৰ KOT পুনৰ ছপাৰ অনুৰোধ
+msg_send_kot_then_print	প্ৰথমে নতুন বস্তুবোৰ পাকঘৰলৈ «পঠিয়াওক», তাৰপিছত «বিল ছপা কৰক»
 msg_kot_on_its_way	পাকঘৰৰ টিকট এতিয়াও দোকানৰ ডিভাইচত পোৱা নাই — পোৱাৰ পিছত «বিল ছপা কৰক» টিপক
 msg_bill_printed_customer	বিল ছপা হ'ল — গ্ৰাহকে পইচা দিলে পৰিশোধ লওক
 msg_merged_into	{table}ত একত্ৰ কৰা হ'ল
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	ইতিমধ্যে পাকঘৰলৈ পঠি
 msg_unit_price_negative	একক দাম ঋণাত্মক হ'ব নোৱাৰে
 msg_modifier_name_required	বিকল্পৰ নাম লাগিব
 msg_pick_at_most	{group}: বেছিতকৈ বেছি {n}টা বাছক
-msg_pick_n	{dish}: {group}টা বাছক
+msg_pick_n	{dish}: {group} বাছক
 msg_line_applied_negative	শাৰীৰ প্ৰয়োগ মুঠ ঋণাত্মক হ'ব নোৱাৰে
 msg_quantity_positive	পৰিমাণ > 0 হ'ব লাগিব
 msg_total_negative	মুঠ ঋণাত্মক হ'ব নোৱাৰে
@@ -1771,13 +1771,13 @@ msg_pick_items_split	বেলেগ বিলৰ বাবে বস্তু �
 msg_table_no_open_bill	সেই টেবুলত কোনো খোলা বিল নাই
 msg_leave_one_item	এই বিলত কমেও এটা বস্তু ৰাখক
 msg_table_no_running	সেই টেবুলত কোনো চলি থকা অৰ্ডাৰ নাই
-msg_table_running_merge	সেই টেবুলত অৰ্ডাৰ চলি আছে — দুখন টেবুল একেলগ কৰিবলৈ «একত্ৰ কৰক» ব্যৱহাৰ কৰক
-msg_merge_into_running	চলি থকা টেবুলত একত্ৰ কৰক — নহয় খালী টেবুললৈ «স্থানান্তৰ» কৰক
+msg_table_running_merge	সেই টেবুলত অৰ্ডাৰ চলি আছে — দুখন টেবুল একেলগ কৰিবলৈ «ইয়াত একত্ৰ কৰক» ব্যৱহাৰ কৰক
+msg_merge_into_running	সেই টেবুলখন খালী — «ইয়ালৈ নিয়ক» ব্যৱহাৰ কৰক, নহয় চলি থকা টেবুলত «ইয়াত একত্ৰ কৰক» ব্যৱহাৰ কৰক
 msg_table_open_bill_settle	এই টেবুলত এখন খোলা বিল আছে — প্ৰথমে পৰিশোধ লওক
 msg_nothing_on_table_bill	এই টেবুলৰ বিলত একো নাই
-msg_unsent_table	এই টেবুলৰ {unsent}টা খাদ্য এতিয়াও পাকঘৰলৈ যোৱা নাই — «ৰন্ধনশালালৈ পঠিয়াওক» (বা «ক'ৰ্ছ পঠিয়াওক», বা সেইবোৰ আঁতৰাওক), তাৰপিছত «বিল ছপা কৰক»
+msg_unsent_table	এই টেবুলৰ {unsent}টা খাদ্য এতিয়াও পাকঘৰলৈ যোৱা নাই — সেইবোৰ «পঠিয়াওক» (বা «ক'ৰ্ছ পঠিয়াওক», বা সেইবোৰ আঁতৰাওক), তাৰপিছত «বিল ছপা কৰক»
 msg_nothing_on_bill	এই বিলত একো নাই
-msg_unsent_order	এই অৰ্ডাৰৰ {unsent}টা খাদ্য এতিয়াও পাকঘৰলৈ যোৱা নাই — «ৰন্ধনশালালৈ পঠিয়াওক» (বা সেইবোৰ আঁতৰাওক), তাৰপিছত «বিল ছপা কৰক»
+msg_unsent_order	এই অৰ্ডাৰৰ {unsent}টা খাদ্য এতিয়াও পাকঘৰলৈ যোৱা নাই — সেইবোৰ «পঠিয়াওক» (বা আঁতৰাওক), তাৰপিছত «বিল ছপা কৰক»
 msg_no_running_order_number	নম্বৰ দিবলৈ কোনো চলি থকা অৰ্ডাৰ নাই
 msg_amounts_negative	পৰিমাণ ঋণাত্মক হ'ব নোৱাৰে
 msg_not_allowed_opening_cash	আৰম্ভণিৰ নগদ ছেট কৰাৰ অনুমতি নাই
@@ -1792,3 +1792,4 @@ msg_item_not_found	বস্তু পোৱা নগ'ল
 msg_open_report_first	প্ৰথমে এটা প্ৰতিবেদন খোলক
 msg_csv_copied	CSV কপি হ'ল — আপোনাৰ স্প্ৰেডশ্বীটত পেষ্ট কৰক
 msg_cloud_unreachable	খায়নজো ক্লাউডলৈ সংযোগ হোৱা নাই — ইণ্টাৰনেট সংযোগ চাওক
+msg_ap_paid	AP {amount} পৰিশোধ কৰা হ'ল

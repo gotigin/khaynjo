@@ -1531,7 +1531,7 @@ msg_pair_type_address	Dawr device address leh a pair code ziak rawh
 msg_the_shop	dawr
 msg_paired_with	{name} nen pair a ni — i dawr PIN hmangin lut rawh
 msg_pin_wait	PIN dik lo vawi tam lutuk — second {secs} nghak la, ti leh rawh
-msg_pin_min_digits	A tlem berah digit 4 ziak la, OK khawih rawh
+msg_pin_min_digits	A tlem berah digit 4 ziak la, «Hawng» khawih rawh
 msg_new_owner_pin_welcome	Neitu PIN thar dah a ni — kan lo lawm leh a che, {name}
 msg_checking_pin	I PIN dawr nen enfiah mek…
 msg_offline_orders_wait	Zawm a ni lo — Wi‑Fi a lo awm leh hma chu order te he device-ah a nghak ang
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	{provider} hmanga lutna phal a ni lo: {why}
 msg_not_allowed_order	Order lak phalna i nei lo
 msg_one_taken_off	{item} pakhat paih a ni
 msg_taken_off_order	{item} chu order atangin paih a ni
-msg_item_added	{item} telh a ni
+msg_item_added	Telh a ni: {item}
 msg_item_added_no_price	{item} telh a ni · man a la nei lo — «Menu»-ah man dah rawh
 msg_missing_item	Chu thil chu a awm tawh lo
-msg_table_add_items	{table} — thil telh la, «KOT thawn» rawh, a nih loh leh «Bill print» / «Pek la»
-msg_table_tap_items	{table} — thil khawih la, chuan «KOT thawn» rawh
+msg_table_add_items	{table} — thil telh la, buh chhumna-ah «Thawn» rawh, a nih loh leh «Bill print» / «Pek la»
+msg_table_tap_items	{table} — thil khawih la, chuan buh chhumna-ah «Thawn» rawh
 msg_table_gone	Dawhkan a awm tawh lo
 msg_payment_pending	{table} — pek nghak mek. Zuar dawhkan-ah sum la rawh; pek ziah a nih hunah dawhkan a ruak ang
-msg_bill_request_for	{table} hian bill a dil
+msg_bill_request_for	{table} bill dilna
 msg_asking_for_bill	{table} — zuar dawhkan-ah bill dil mek…
 msg_reprint_not_allowed	Bill print leh phalna i nei lo — neitu zawt rawh
 msg_print_bills_not_allowed	Bill print phalna i nei lo — neitu zawt rawh
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Bill print a ni — khualten an pek hunah sum la rawh
 msg_printing_at_counter	Zuar dawhkan-ah bill print mek…
 msg_bill_not_printed	Bill print a ni lo ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — bill hawng a la awm lo
-msg_bill_on_screen	Bill screen-ah a lang — i inpeih hunah toolbar atangin print rawh
+msg_bill_on_screen	Bill screen-ah a lang — i inpeih hunah dawhkan card-a printer icon atangin print rawh
 msg_table_occupied	{table} luah a ni — khual an thu tawh
 msg_sending	{name} — thawn mek…
 msg_table_free	{table} a ruak
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — bill tih lo leh a ni, dawhkan a hawng leh
 msg_waiting_to_send	{item} hi thawn nghak mek a ni — buh chhumna hian a dawn hnuah thlak theih a ni ang
 msg_not_allowed_sell	Zawrh phalna i nei lo
 msg_cart_empty	Cart a ruak
-msg_send_kot_then_pay	Thil thar buh chhumna-ah thawn hmasa rawh («KOT thawn»), chuan «Pek la»
+msg_send_kot_then_pay	Thil thar buh chhumna-ah «Thawn» hmasa rawh, chuan «Pek la»
 msg_nothing_to_charge_price	Man lak tur a awm lo — «Menu»-ah heng thil te man dah rawh, a nih loh leh «Remkhawh»-ah ₹0 zuar phal rawh
 msg_nothing_to_charge_kot	Man lak tur a awm lo — KOT thawn la, chuan «Pek la» hian dawhkan a khar ang
 msg_closed_nothing_to_charge	{table} khar a ni — man lak tur a awm lo, dawhkan a ruak
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Point, wallet emaw voucher hman turin customer thlang 
 msg_credit_needs_customer	Ba ṭhen hian customer a ngai — hming ziak rawh, a nih loh leh «La» khawih rawh
 msg_payment_place	Pek {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} dah ṭha a ni — zuar dawhkan-ah thawn mek
-msg_billed	Zawrh a ni: {bill_no} · {summary}
+msg_billed	Bill {bill_no} a zo · {summary}
 msg_customer_name_required	Customer hming a ngai
 msg_credit_customer	Ba customer: {name}
 msg_added	{name} telh a ni
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Hman tur engmah a awm lo
 msg_till_redeem_cleared	Point/wallet/voucher hman tur thianghlim a ni
 msg_not_allowed_wallets	Wallet khat phalna i nei lo
 msg_not_allowed_vouchers	Voucher pek phalna i nei lo
-msg_who_paid	{who} hian {amount} a pe
+msg_who_paid	{who} pekna {amount}
 msg_who_settled_via	{who}: {method} hmangin {amount} a pe fel
 msg_who_saved_sending	{who}: {amount} dah ṭha a ni — zuar dawhkan-ah thawn mek
 msg_advance_held	{method} hmangin hma sum {amount} lak a ni · vawn zat {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Bill hrang {n}-ah ṭhen a ni
 msg_fired_course	Course 1 buh chhumna-ah thawn a ni
 msg_firing_course	Course 1 buh chhumna-ah thawn mek…
 msg_tap_line_first	Lehkha-a ri pakhat khawih hmasa rawh
-msg_line_not_on_order	Chu ri chu dawhkan order-ah a la awm lo — «KOT thawn» hmasa rawh, a nih loh leh dawhkan-ah khual thu rawh
+msg_line_not_on_order	Chu ri chu dawhkan order-ah a la awm lo — buh chhumna-ah «Thawn» hmasa rawh, a nih loh leh dawhkan hawng rawh
 msg_line_held	Ri vawn a ni
 msg_holding_line	Ri vawng mek…
-msg_line_held_fire	Ri vawn a ni — «Course thawn» hma chu «KOT thawn» hian a kal pel ang
+msg_line_held_fire	Ri vawn a ni — «Course thawn» i khawih hma chuan buh chhumna lehkha-ah a tel lo ang
 msg_waiter_call_queued	Rawih tu kohna queue-ah dah a ni
 msg_calling_waiter	Rawih tu koh mek…
-msg_waiter_call_clear	Rawih tu kohna queue-ah dah a ni — «Dawr chhung» hna atangin paih rawh
+msg_waiter_call_clear	Rawih tu kohna queue-ah dah a ni — kohna la chhan loh te chu «Dawr chhung»-a «Chhung hna»-ah a lang
 msg_ticket_gone	Lehkha a awm tawh lo
-msg_ticket_moved_on	Lehkha chu a kal zel tawh
+msg_ticket_moved_on	Lehkha chu a pen dawtah a kal ta
 msg_only_unsent_held	Ri thawn loh chauh vawn theih a ni
 msg_missing_sale	Zuar a awm lo
 msg_sale_not_found	Zuar hmuh a ni lo
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} tihbo a ni — buh chhumna hian tihbo lehkha a dawng a
 msg_charged_again	{item} man lak leh a ni
 msg_complimentary	{item} hi sawm (NC) a ni
 msg_moved_to	{item} chu {table}-ah thawn a ni
-msg_print_cancelled_for	{place} atan tihbo lehkha print a ni
-msg_print_again_for	{place} atan buh chhumna lehkha print leh a ni
-msg_send_kot_then_print	Thil thar buh chhumna-ah thawn hmasa rawh («KOT thawn»), chuan «Bill print» rawh
+msg_print_cancelled_for	{place} tihbo lehkha print dilna
+msg_print_again_for	{place} KOT print leh dilna
+msg_send_kot_then_print	Thil thar buh chhumna-ah «Thawn» hmasa rawh, chuan «Bill print» rawh
 msg_kot_on_its_way	Buh chhumna lehkha chu dawr device lamah a la kal mek — a thlen hnuah «Bill print» rawh
 msg_bill_printed_customer	Bill print a ni — customer hian a pek hunah sum la rawh
 msg_merged_into	{table}-ah khawm a ni
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Chu dawhkan hian bill hawng a nei lo
 msg_leave_one_item	He bill-ah a tlem berah thil pakhat hnutchhiah rawh
 msg_table_no_running	Chu dawhkan hian order kal mek a nei lo
 msg_table_running_merge	Chu dawhkan chu a kal mek — dawhkan pahnih khawm turin «A chhungah khawm» hmang rawh
-msg_merge_into_running	Dawhkan kal mek-ah khawm rawh («A chhungah khawm») — a nih loh leh dawhkan ruak-ah «Thawn» rawh
+msg_merge_into_running	Chu dawhkan chu a ruak — «Hetah thawn» hmang rawh, a nih loh leh dawhkan kal mek-ah «A chhungah khawm» hmang rawh
 msg_table_open_bill_settle	He dawhkan hian bill hawng a nei — pe fel hmasa rawh
 msg_nothing_on_table_bill	He dawhkan bill-ah engmah a awm lo
-msg_unsent_table	He dawhkan-a chaw {unsent} buh chhumna-ah a la thleng lo — «KOT thawn» rawh (emaw «Course thawn», emaw paih), chuan «Bill print» rawh
+msg_unsent_table	He dawhkan-a chaw {unsent} buh chhumna-ah a la thleng lo — «Thawn» rawh (emaw «Course thawn», emaw paih), chuan «Bill print» rawh
 msg_nothing_on_bill	He bill-ah engmah a awm lo
-msg_unsent_order	He order-a chaw {unsent} buh chhumna-ah a la thleng lo — «KOT thawn» rawh (emaw paih), chuan «Bill print» rawh
+msg_unsent_order	He order-a chaw {unsent} buh chhumna-ah a la thleng lo — «Thawn» rawh (emaw paih), chuan «Bill print» rawh
 msg_no_running_order_number	Number pek tur order kal mek a awm lo
 msg_amounts_negative	Sum zat chu zero aia tlem a ni thei lo
 msg_not_allowed_opening_cash	Tan sum dah phalna i nei lo
@@ -1792,3 +1792,4 @@ msg_item_not_found	Thil hmuh a ni lo
 msg_open_report_first	Report hawng hmasa rawh
 msg_csv_copied	CSV copy a ni — i spreadsheet-ah paste rawh
 msg_cloud_unreachable	Khaynjo cloud thlen theih loh — internet zawmna enfiah rawh
+msg_ap_paid	AP {amount} pek a ni

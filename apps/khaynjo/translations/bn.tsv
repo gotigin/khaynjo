@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	{provider} দিয়ে সাইন ইনে
 msg_not_allowed_order	অর্ডার নেওয়ার অনুমতি নেই
 msg_one_taken_off	একটি {item} সরানো হয়েছে
 msg_taken_off_order	{item} অর্ডার থেকে সরানো হয়েছে
-msg_item_added	{item} যোগ হয়েছে
+msg_item_added	যোগ করা হয়েছে: {item}
 msg_item_added_no_price	{item} যোগ হয়েছে · এখনো দাম নেই — «মেনু»-তে দাম দিন
 msg_missing_item	আইটেমটি আর নেই
-msg_table_add_items	{table} — আইটেম যোগ করে «রান্নাঘরে পাঠান», অথবা «বিল প্রিন্ট» / «পেমেন্ট নিন»
-msg_table_tap_items	{table} — আইটেমে ট্যাপ করুন, তারপর «রান্নাঘরে পাঠান»
+msg_table_add_items	{table} — আইটেম যোগ করে রান্নাঘরে «পাঠান», অথবা «বিল প্রিন্ট» / «পেমেন্ট নিন»
+msg_table_tap_items	{table} — আইটেমে ট্যাপ করুন, তারপর রান্নাঘরে «পাঠান»
 msg_table_gone	টেবিলটি আর নেই
 msg_payment_pending	{table} — পেমেন্ট বাকি। কাউন্টারে টাকা নিন; পেমেন্ট লেখা হলে টেবিল খালি হবে
-msg_bill_request_for	বিল চাওয়া হয়েছে: {table}
+msg_bill_request_for	{table}-এর বিলের অনুরোধ
 msg_asking_for_bill	{table} — কাউন্টারে বিল চাওয়া হচ্ছে…
 msg_reprint_not_allowed	আবার বিল প্রিন্ট করার অনুমতি নেই — মালিককে বলুন
 msg_print_bills_not_allowed	বিল প্রিন্ট করার অনুমতি নেই — মালিককে বলুন
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	বিল প্রিন্ট হয়েছে — �
 msg_printing_at_counter	কাউন্টারে বিল প্রিন্ট হচ্ছে…
 msg_bill_not_printed	বিল প্রিন্ট হয়নি ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — এখনো কোনো খোলা বিল নেই
-msg_bill_on_screen	বিল স্ক্রিনে আছে — প্রস্তুত হলে টুলবার থেকে প্রিন্ট করুন
+msg_bill_on_screen	বিল স্ক্রিনে দেখা যাচ্ছে — প্রস্তুত হলে টেবিল কার্ডের প্রিন্টার আইকন থেকে প্রিন্ট করুন
 msg_table_occupied	{table} ব্যস্ত — অতিথিরা বসেছেন
 msg_sending	{name} — পাঠানো হচ্ছে…
 msg_table_free	{table} খালি
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — বিল ফিরিয়ে নেওয়
 msg_waiting_to_send	{item} পাঠানোর অপেক্ষায় — রান্নাঘরে পৌঁছালে বদলানো যাবে
 msg_not_allowed_sell	বিক্রির অনুমতি নেই
 msg_cart_empty	কার্ট খালি
-msg_send_kot_then_pay	আগে নতুন আইটেমগুলো «রান্নাঘরে পাঠান», তারপর «পেমেন্ট নিন»
+msg_send_kot_then_pay	আগে নতুন আইটেমগুলো রান্নাঘরে «পাঠান», তারপর «পেমেন্ট নিন»
 msg_nothing_to_charge_price	চার্জ করার কিছু নেই — «মেনু»-তে এই আইটেমগুলোর দাম দিন, অথবা «সেটিংস»-এ ₹0 বিক্রি চালু করুন
 msg_nothing_to_charge_kot	চার্জ করার কিছু নেই — KOT পাঠান, তারপর «পেমেন্ট নিন» চাপলে টেবিল বন্ধ হবে
 msg_closed_nothing_to_charge	{table} বন্ধ — চার্জ করার কিছু নেই, টেবিল খালি
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	লয়্যালটি, ওয়ালেট ব
 msg_credit_needs_customer	বাকি অংশের জন্য গ্রাহক লাগবে — নাম লিখুন বা «বাছুন» চাপুন
 msg_payment_place	পেমেন্ট {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} সংরক্ষিত — কাউন্টারে পাঠানো হচ্ছে
-msg_billed	বিল হয়েছে {bill_no} · {summary}
+msg_billed	বিল {bill_no} সম্পন্ন · {summary}
 msg_customer_name_required	গ্রাহকের নাম দরকার
 msg_credit_customer	বাকির গ্রাহক: {name}
 msg_added	{name} যোগ হয়েছে
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	রিডিম করার কিছু নেই
 msg_till_redeem_cleared	টিলের রিডিম মুছে ফেলা হয়েছে
 msg_not_allowed_wallets	ওয়ালেট টপ-আপের অনুমতি নেই
 msg_not_allowed_vouchers	ভাউচার ইস্যুর অনুমতি নেই
-msg_who_paid	{who} দিয়েছেন {amount}
+msg_who_paid	{who}-এর {amount} পেমেন্ট
 msg_who_settled_via	{who}: {amount} শোধ হয়েছে ({method})
 msg_who_saved_sending	{who}: {amount} সংরক্ষিত — কাউন্টারে পাঠানো হচ্ছে
 msg_advance_held	অগ্রিম {amount} ({method}) · মোট অগ্রিম জমা {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	{n}টি আলাদা বিলে ভাগ করা �
 msg_fired_course	কোর্স 1 পাঠানো হয়েছে
 msg_firing_course	কোর্স 1 পাঠানো হচ্ছে…
 msg_tap_line_first	আগে টিকিটের একটি লাইনে ট্যাপ করুন
-msg_line_not_on_order	এই লাইনটি এখনো টেবিলের অর্ডারে নেই — আগে «রান্নাঘরে পাঠান» বা টেবিলে «অতিথি বসান»
+msg_line_not_on_order	এই লাইনটি এখনো টেবিলের অর্ডারে নেই — আগে রান্নাঘরে «পাঠান», অথবা টেবিলটি খুলুন
 msg_line_held	লাইন আটকানো হয়েছে
 msg_holding_line	লাইন আটকানো হচ্ছে…
-msg_line_held_fire	লাইন আটকানো — «কোর্স পাঠান» না চাপা পর্যন্ত «রান্নাঘরে পাঠান» এটি বাদ দেবে
+msg_line_held_fire	লাইনটি আটকে রাখা হয়েছে — «কোর্স পাঠান» না চাপা পর্যন্ত এটি রান্নাঘরের টিকিটে যাবে না
 msg_waiter_call_queued	ওয়েটারের ডাক সারিতে রাখা হয়েছে
 msg_calling_waiter	ওয়েটার ডাকা হচ্ছে…
-msg_waiter_call_clear	ওয়েটারের ডাক সারিতে — «ফ্লোর»-এর «স্থানীয় কাজ» থেকে মুছুন
+msg_waiter_call_clear	ওয়েটারের ডাক সারিতে রাখা হয়েছে — বাকি ডাকগুলো «ফ্লোর» স্ক্রিনের «স্থানীয় কাজ»-এ দেখা যায়
 msg_ticket_gone	টিকিটটি আর নেই
 msg_ticket_moved_on	টিকিট পরের ধাপে চলে গেছে
 msg_only_unsent_held	শুধু না-পাঠানো লাইনই আটকানো যায়
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} বাতিল — রান্নাঘর বাত
 msg_charged_again	{item}: আবার দাম ধরা হয়েছে
 msg_complimentary	{item} বিনামূল্যে (NC)
 msg_moved_to	{item} {table}-এ সরানো হয়েছে
-msg_print_cancelled_for	{place}: বাতিলের স্লিপ প্রিন্ট হয়েছে
-msg_print_again_for	{place}: KOT আবার প্রিন্ট হয়েছে
-msg_send_kot_then_print	আগে নতুন আইটেমগুলো «রান্নাঘরে পাঠান», তারপর «বিল প্রিন্ট»
+msg_print_cancelled_for	{place}-এর বাতিলের স্লিপ প্রিন্টের অনুরোধ
+msg_print_again_for	{place}-এর KOT আবার প্রিন্টের অনুরোধ
+msg_send_kot_then_print	আগে নতুন আইটেমগুলো রান্নাঘরে «পাঠান», তারপর «বিল প্রিন্ট» চাপুন
 msg_kot_on_its_way	রান্নাঘরের টিকিট এখনো দোকানের ডিভাইসে পৌঁছায়নি — পৌঁছালে «বিল প্রিন্ট» চাপুন
 msg_bill_printed_customer	বিল প্রিন্ট হয়েছে — গ্রাহক টাকা দিলে পেমেন্ট নিন
 msg_merged_into	{table}-এর সাথে যুক্ত করা হয়েছে
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	ইতিমধ্যে রান্নাঘরে প
 msg_unit_price_negative	একক দাম ঋণাত্মক হতে পারে না
 msg_modifier_name_required	বিকল্পের নাম দরকার
 msg_pick_at_most	{group}: সর্বোচ্চ {n}টি বাছুন
-msg_pick_n	{dish}: {group}টি বাছুন
+msg_pick_n	{dish}: {group} বাছুন
 msg_line_applied_negative	লাইনের প্রয়োগ মোট ঋণাত্মক হতে পারে না
 msg_quantity_positive	পরিমাণ > 0 হতে হবে
 msg_total_negative	মোট ঋণাত্মক হতে পারে না
@@ -1771,13 +1771,13 @@ msg_pick_items_split	আলাদা বিলের জন্য আইটে�
 msg_table_no_open_bill	ওই টেবিলে কোনো খোলা বিল নেই
 msg_leave_one_item	এই বিলে অন্তত একটি আইটেম রাখুন
 msg_table_no_running	ওই টেবিলে কোনো চলমান অর্ডার নেই
-msg_table_running_merge	ওই টেবিলে অর্ডার চলছে — দুটি টেবিল একসাথে করতে «যুক্ত করুন» ব্যবহার করুন
-msg_merge_into_running	চলমান টেবিলের সাথে যুক্ত করুন — অথবা খালি টেবিলে «সরান»
+msg_table_running_merge	ওই টেবিলে অর্ডার চলছে — দুটি টেবিল একসাথে করতে «এর সাথে যুক্ত করুন» ব্যবহার করুন
+msg_merge_into_running	ওই টেবিলটি খালি — «এখানে সরান» ব্যবহার করুন, অথবা চলমান টেবিলে «এর সাথে যুক্ত করুন» ব্যবহার করুন
 msg_table_open_bill_settle	এই টেবিলে একটি খোলা বিল আছে — আগে পেমেন্ট নিন
 msg_nothing_on_table_bill	এই টেবিলের বিলে কিছু নেই
-msg_unsent_table	এই টেবিলের {unsent}টি খাবার এখনো রান্নাঘরে যায়নি — «রান্নাঘরে পাঠান» (বা «কোর্স পাঠান», বা সেগুলো সরান), তারপর «বিল প্রিন্ট»
+msg_unsent_table	এই টেবিলের {unsent}টি খাবার এখনো রান্নাঘরে যায়নি — সেগুলো «পাঠান» (বা «কোর্স পাঠান», বা সেগুলো বাদ দিন), তারপর «বিল প্রিন্ট» চাপুন
 msg_nothing_on_bill	এই বিলে কিছু নেই
-msg_unsent_order	এই অর্ডারের {unsent}টি খাবার এখনো রান্নাঘরে যায়নি — «রান্নাঘরে পাঠান» (বা সেগুলো সরান), তারপর «বিল প্রিন্ট»
+msg_unsent_order	এই অর্ডারের {unsent}টি খাবার এখনো রান্নাঘরে যায়নি — সেগুলো «পাঠান» (বা বাদ দিন), তারপর «বিল প্রিন্ট» চাপুন
 msg_no_running_order_number	নম্বর দেওয়ার মতো কোনো চলমান অর্ডার নেই
 msg_amounts_negative	পরিমাণ ঋণাত্মক হতে পারে না
 msg_not_allowed_opening_cash	শুরুর নগদ সেট করার অনুমতি নেই
@@ -1792,3 +1792,4 @@ msg_item_not_found	আইটেম পাওয়া যায়নি
 msg_open_report_first	আগে একটি রিপোর্ট খুলুন
 msg_csv_copied	CSV কপি হয়েছে — আপনার স্প্রেডশিটে পেস্ট করুন
 msg_cloud_unreachable	খায়ঞ্জো ক্লাউডে পৌঁছানো যাচ্ছে না — ইন্টারনেট সংযোগ দেখুন
+msg_ap_paid	AP {amount} দেওয়া হয়েছে
