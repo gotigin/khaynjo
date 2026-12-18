@@ -3599,31 +3599,20 @@ impl App {
                 Some("Not allowed to order".into())
             } else if let Some(product) = st.products.iter().find(|p| p.id == product_id).cloned() {
                 let area = st.current_area();
-                let step = if product.is_weight_unit() { 100 } else { 1000 };
                 let result = if st.selected_table_id.is_some() {
-                    match st.cart.check_can_add(&product, product.price_in_area(&area)) {
+                    match st.pick_onto_open_table(&product, &area) {
                         Err(e) => Some(e),
-                        Ok(()) => match st.bump_table_pending(
-                            &product.id,
-                            step,
-                            &format!("{} added", product.name),
-                        ) {
-                            Err(e) => Some(e),
-                            Ok(Acted::Sent) | Ok(Acted::Here(_)) => {
-                                // skip_reload: books already have the line —
-                                // keep the desk cart in step (same as Sent).
-                                let _ = st.cart.add_in_area_in_stock(&product, &area);
-                                st.status = if product.price_in_area(&area).0 == 0 {
-                                    format!(
-                                        "{} added · it has no price yet — set it on Menu",
-                                        product.name
-                                    )
-                                } else {
-                                    format!("{} added", product.name)
-                                };
-                                None
-                            }
-                        },
+                        Ok(()) => {
+                            st.status = if product.price_in_area(&area).0 == 0 {
+                                format!(
+                                    "{} added · it has no price yet — set it on Menu",
+                                    product.name
+                                )
+                            } else {
+                                format!("{} added", product.name)
+                            };
+                            None
+                        }
                     }
                 } else {
                     match st.cart.add_in_area_in_stock(&product, &area) {

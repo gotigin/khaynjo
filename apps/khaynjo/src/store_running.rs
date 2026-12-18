@@ -42,6 +42,14 @@ pub(crate) fn natural_key(name: &str) -> Vec<(String, u64)> {
 
 /// Match a draft kitchen override to a seated running line (product alone is
 /// wrong when two identical dishes go to different stations).
+/// A pending line that a pick of `product_id` adds to: the dish with no
+/// note, not complimentary. (`bump_pending_product` looks only at lines
+/// not on Hold.) A note or options come onto the line from the ticket
+/// at Send.
+fn is_pick_line(line: &RunningLine, product_id: &str) -> bool {
+    line.product_id == product_id && line.note.is_empty() && !line.complimentary
+}
+
 fn kot_station_override_key(product_id: &str, note: &str, complimentary: bool) -> String {
     format!("{product_id}\n{note}\n{}", complimentary as u8)
 }
@@ -345,9 +353,7 @@ impl Store {
         }
         let order_id = self.ensure_running_order(table_id, actor)?;
         let pending = self.pending_live_lines(&order_id)?;
-        let existing = pending.iter().find(|l| {
-            l.product_id == product.id && l.note.is_empty() && !l.complimentary
-        });
+        let existing = pending.iter().find(|l| is_pick_line(l, &product.id));
         if let Some(line) = existing {
             let new_qty = line.qty_milli + delta_milli;
             if new_qty <= 0 {
@@ -383,6 +389,20 @@ impl Store {
             )?;
         }
         Ok(())
+    }
+
+    /// The pending line a pick of `product_id` on this table goes onto (see
+    /// [`Store::bump_pending_product`]), if there is one. After a pick, the
+    /// till's ticket line takes this id, as a reload would give it.
+    pub fn pick_line_id(&self, table_id: &str, product_id: &str) -> Result<Option<String>, String> {
+        let Some(order) = self.running_order(table_id)? else {
+            return Ok(None);
+        };
+        Ok(self
+            .pending_live_lines(&order.id)?
+            .into_iter()
+            .find(|l| is_pick_line(l, product_id))
+            .map(|l| l.id))
     }
 
     /// Move not-yet-KOT'd lines from one table to another. Sent lines stay.
@@ -808,6 +828,26 @@ impl Store {
         })
     }
 
+    /// Before a table's KOT, put each dish on the ticket onto the order once.
+    ///
+    /// A pick puts the dish on the order straight away, with no note. Its
+    /// note and options are written on the ticket afterwards, and reach the
+    /// order only here. The ticket's lines were matched to the order's by
+    /// dish and note alone, so a dish with a note matched nothing and was
+    /// seated again: both went to the kitchen and onto the bill.
+    ///
+    /// Each ticket line now goes onto the line it already is, in three passes:
+    /// 1. By id: the line the ticket names (loaded from the books, or named
+    ///    after a pick on the shop device).
+    /// 2. By dish and note: a line the ticket does not name, unchanged since
+    ///    it was seated.
+    /// 3. By its pick: the order's line of that dish with no note, which a
+    ///    ticket that has not caught up does not name yet (an extra till
+    ///    whose pick is still on its way back).
+    ///
+    /// The ticket's note, options and price go onto the line found (see
+    /// [`Store::write_ticket_onto`]). A ticket line found by none of these
+    /// is seated as a new line.
     fn seat_draft_unsent(
         &self,
         tid: &str,
@@ -815,7 +855,7 @@ impl Store {
         actor: &StaffMember,
     ) -> Result<(), String> {
         let order_id = self.ensure_running_order(tid, actor)?;
-        let unsent: Vec<crate::domain::CartLine> = draft
+        let unsent: Vec<(&str, crate::domain::CartLine)> = draft
             .lines
             .iter()
             .filter(|l| !l.kot_sent)
@@ -825,7 +865,7 @@ impl Store {
                 } else {
                     l.qty * 1000
                 };
-                crate::domain::CartLine {
+                let line = crate::domain::CartLine {
                     product_id: l.product_id.clone(),
                     name: l.name.clone(),
                     unit_price: Money(l.unit_price_paise),
@@ -837,26 +877,101 @@ impl Store {
                     complimentary: l.line_total_paise == 0 && l.unit_price_paise > 0,
                     station_id: l.station_id.clone(),
                     ..Default::default()
-                }
+                };
+                (l.running_line_id.as_str(), line)
             })
             .collect();
         if unsent.is_empty() {
             return Ok(());
         }
         let pending = self.pending_live_lines_filtered(&order_id, None, false)?;
-        let to_seat: Vec<_> = unsent
-            .into_iter()
-            .filter(|l| {
-                !pending.iter().any(|p| {
-                    p.product_id == l.product_id
-                        && p.note == l.note
-                        && p.complimentary == l.complimentary
-                })
-            })
-            .collect();
+        let mut claimed = std::collections::HashSet::<&str>::new();
+        let mut to_seat = Vec::new();
+        // 1. By id. A named line that is no longer pending (sent, moved or
+        //    taken off on another till) is looked for as an unnamed one, as
+        //    before: a dish is never left off a KOT for its id.
+        let mut unnamed = Vec::new();
+        for (line_id, line) in unsent {
+            match pending.iter().find(|p| !line_id.is_empty() && p.id == line_id) {
+                Some(p) => {
+                    claimed.insert(p.id.as_str());
+                    self.write_ticket_onto(p, line, &mut to_seat)?;
+                }
+                None => unnamed.push(line),
+            }
+        }
+        // 2. By dish and note.
+        let mut unmatched = Vec::new();
+        for line in unnamed {
+            let same = pending.iter().find(|p| {
+                !claimed.contains(p.id.as_str())
+                    && p.product_id == line.product_id
+                    && p.note == line.note
+                    && p.complimentary == line.complimentary
+            });
+            match same {
+                Some(p) => {
+                    claimed.insert(p.id.as_str());
+                }
+                None => unmatched.push(line),
+            }
+        }
+        // 3. By its pick.
+        for line in unmatched {
+            let picked = pending.iter().find(|p| {
+                !claimed.contains(p.id.as_str())
+                    && !p.held
+                    && !line.complimentary
+                    && is_pick_line(p, &line.product_id)
+            });
+            match picked {
+                Some(p) => {
+                    claimed.insert(p.id.as_str());
+                    self.write_ticket_onto(p, line, &mut to_seat)?;
+                }
+                None => to_seat.push(line),
+            }
+        }
         if !to_seat.is_empty() {
             self.seat_unsent_lines(tid, &to_seat, actor)?;
         }
+        Ok(())
+    }
+
+    /// The ticket's note (with its options) and unit price onto `pending`,
+    /// the order's line that ticket line is. The quantity stays as the books
+    /// have it: every + and − on a table's ticket went onto the order as it
+    /// was pressed. If the order's line holds more than the ticket line
+    /// (another till picked the same dish too), only the ticket line's
+    /// quantity takes the new note and price: it goes to `to_seat` as a line
+    /// of its own, and the rest stays as it was picked.
+    fn write_ticket_onto(
+        &self,
+        pending: &RunningLine,
+        ticket: crate::domain::CartLine,
+        to_seat: &mut Vec<crate::domain::CartLine>,
+    ) -> Result<(), String> {
+        if pending.note == ticket.note && pending.unit_price_paise == ticket.unit_price.paise() {
+            return Ok(());
+        }
+        if pending.qty_milli > ticket.qty_milli {
+            self.conn
+                .execute(
+                    "UPDATE running_lines SET qty_milli = qty_milli - ?2
+                      WHERE id = ?1 AND kot_id = ''",
+                    params![pending.id, ticket.qty_milli],
+                )
+                .map_err(|e| e.to_string())?;
+            to_seat.push(ticket);
+            return Ok(());
+        }
+        self.conn
+            .execute(
+                "UPDATE running_lines SET note = ?2, unit_price_paise = ?3
+                  WHERE id = ?1 AND kot_id = ''",
+                params![pending.id, ticket.note, ticket.unit_price.paise()],
+            )
+            .map_err(|e| e.to_string())?;
         Ok(())
     }
 
@@ -2777,7 +2892,7 @@ fn right_words(right: Right) -> &'static str {
 mod tests {
     use super::natural_key;
     use crate::domain::{
-        new_id, Cart, Money, PayMethod, Product, RightLevel, RunningOrderStatus, StaffMember,
+        new_id, Cart, ModifierOption, Money, PayMethod, Product, RightLevel, RunningOrderStatus, StaffMember,
         StaffRole, TableStatus,
     };
     use crate::store::Store;
@@ -3736,6 +3851,195 @@ mod tests {
             .unwrap();
         assert_eq!(shop.table("D2").status, TableStatus::Available);
         assert!(shop.store.running_order(&d2.id).unwrap().is_none());
+    }
+
+    /// The table's live lines as (dish, note, qty) once its KOT is sent,
+    /// with a check that every one of them did go to the kitchen.
+    fn sent_lines(shop: &Shop, table: &str) -> Vec<(String, String, i64)> {
+        let tid = shop.table(table).id;
+        let order = shop.store.running_order(&tid).unwrap().unwrap();
+        let mut lines: Vec<_> = order
+            .live_lines()
+            .map(|l| {
+                assert!(!l.kot_id.is_empty(), "{table}: {} {:?} was not sent", l.name, l.note);
+                (l.name.clone(), l.note.clone(), l.qty_milli)
+            })
+            .collect();
+        lines.sort();
+        lines
+    }
+
+    fn raita() -> ModifierOption {
+        ModifierOption {
+            name: "Extra raita".into(),
+            price_paise: Money::from_rupees(40).paise(),
+            group: String::new(),
+        }
+    }
+
+    /// A note written on a picked dish goes to the kitchen with the dish,
+    /// once. A pick puts the dish on the order (pending, no note); the note
+    /// is written on the ticket afterwards. Send matched the ticket's lines
+    /// to the order's by dish and note, so the noted line found none and
+    /// was seated again: both went to the kitchen and onto the bill, a
+    /// second dish nobody ordered. The ticket names its line (loaded from
+    /// the books); from an extra till it reaches the shop device as JSON.
+    #[test]
+    fn a_note_on_a_picked_dish_sends_it_once_with_its_note() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        for (table, over_the_wifi) in [("D1", false), ("D2", true)] {
+            let tid = shop.table(table).id;
+            shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+            shop.store.bump_pending_product(&tid, &shop.chaas, 1000, "", &waiter).unwrap();
+            let order = shop.store.running_order(&tid).unwrap().unwrap();
+            let mut cart = Cart { lines: order.to_cart_lines(), ..Default::default() };
+            let thali = cart.lines.iter().position(|l| l.product_id == shop.thali.id).unwrap();
+            cart.set_note(thali, "less oil, no onion").unwrap();
+            let mut draft = cart.to_kot_draft().unwrap();
+            if over_the_wifi {
+                draft = serde_json::from_str(&serde_json::to_string(&draft).unwrap()).unwrap();
+            }
+            shop.store.send_kot(&draft, Some(&tid), &waiter).unwrap();
+            assert_eq!(
+                sent_lines(&shop, table),
+                [
+                    ("Chaas".into(), "".into(), 1000),
+                    ("Thali".into(), "less oil, no onion".into(), 1000),
+                ],
+                "{table}"
+            );
+            assert_eq!(
+                shop.table(table).running_total_paise,
+                Money::from_rupees(230).paise(),
+                "{table}"
+            );
+        }
+    }
+
+    /// Options chosen on a picked dish go with it, once: the kitchen reads
+    /// them in its note and the bill charges them in its price. The dish
+    /// used to go twice, once bare at the menu price.
+    #[test]
+    fn options_on_a_picked_dish_send_it_once_at_its_price() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let tid = shop.table("D1").id;
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        let order = shop.store.running_order(&tid).unwrap().unwrap();
+        let mut cart = Cart { lines: order.to_cart_lines(), ..Default::default() };
+        assert!(cart.toggle_modifier(0, &raita()).unwrap());
+        assert_eq!(cart.lines[0].unit_price, Money::from_rupees(240));
+        shop.store.send_kot(&cart.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
+        assert_eq!(sent_lines(&shop, "D1"), [("Thali".into(), "Extra raita".into(), 1000)]);
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(240).paise());
+    }
+
+    /// A ticket that has not caught up with its picks names no line on the
+    /// order: an extra till whose pick is still on its way back (or a
+    /// ticket from before tickets named their lines). Send finds each dish
+    /// by its pick, and a dish with a note and options still goes once, at
+    /// its price with options.
+    #[test]
+    fn a_ticket_that_has_not_caught_up_still_sends_each_dish_once() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let tid = shop.table("D1").id;
+        let mut cart = Cart::default();
+        for dish in [&shop.thali, &shop.chaas] {
+            shop.store.bump_pending_product(&tid, dish, 1000, "", &waiter).unwrap();
+            cart.add_or_bump(dish);
+        }
+        assert!(cart.lines.iter().all(|l| l.running_line_id.is_empty()));
+        cart.set_note(0, "less oil").unwrap();
+        assert!(cart.toggle_modifier(0, &raita()).unwrap());
+        shop.store.send_kot(&cart.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
+        assert_eq!(
+            sent_lines(&shop, "D1"),
+            [
+                ("Chaas".into(), "".into(), 1000),
+                ("Thali".into(), "Extra raita, less oil".into(), 1000),
+            ]
+        );
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(270).paise());
+    }
+
+    /// Two tills pick the same dish for one table before either sends: the
+    /// order holds both on one line. A note written on one till's ticket
+    /// goes on that till's dish only, whether its ticket names the line or
+    /// not; the other dish goes as it was picked. Both go, once each.
+    #[test]
+    fn a_note_on_one_tills_pick_leaves_the_other_tills_pick_alone() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        for (table, named) in [("D1", true), ("D2", false)] {
+            let tid = shop.table(table).id;
+            shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+            let mut cart = Cart::default();
+            cart.add_or_bump(&shop.thali);
+            if named {
+                cart.lines[0].running_line_id =
+                    shop.store.pick_line_id(&tid, &shop.thali.id).unwrap().unwrap();
+            }
+            // The other till's pick, before this one sends.
+            shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+            cart.set_note(0, "less oil").unwrap();
+            shop.store.send_kot(&cart.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
+            assert_eq!(
+                sent_lines(&shop, table),
+                [("Thali".into(), "".into(), 1000), ("Thali".into(), "less oil".into(), 1000)],
+                "{table}"
+            );
+            assert_eq!(
+                shop.table(table).running_total_paise,
+                Money::from_rupees(400).paise(),
+                "{table}"
+            );
+        }
+    }
+
+    /// A dish rung up on the counter with a note, then given a table, is on
+    /// the order with that note. Its note changed on the table's ticket
+    /// goes onto that line: found by dish and note, the changed note found
+    /// nothing and the dish was seated a second time.
+    #[test]
+    fn a_changed_note_on_a_seated_dish_sends_it_once() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let tid = shop.table("D1").id;
+        let mut counter = Cart::default();
+        counter.add_or_bump(&shop.thali);
+        counter.set_note(0, "less oil").unwrap();
+        shop.store.seat_unsent_lines(&tid, &counter.lines, &waiter).unwrap();
+        let order = shop.store.running_order(&tid).unwrap().unwrap();
+        let mut cart = Cart { lines: order.to_cart_lines(), ..Default::default() };
+        cart.set_note(0, "no oil").unwrap();
+        shop.store.send_kot(&cart.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
+        assert_eq!(sent_lines(&shop, "D1"), [("Thali".into(), "no oil".into(), 1000)]);
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(200).paise());
+    }
+
+    /// A pick goes onto the dish's line with no note, not on Hold; the till
+    /// asks for that line by the same rule, so its ticket line names the
+    /// line the pick went onto.
+    #[test]
+    fn a_pick_line_is_the_line_the_pick_went_onto() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let tid = shop.table("D1").id;
+        assert_eq!(shop.store.pick_line_id(&tid, &shop.thali.id).unwrap(), None);
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        let first = shop.store.pick_line_id(&tid, &shop.thali.id).unwrap().unwrap();
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        assert_eq!(shop.store.pick_line_id(&tid, &shop.thali.id).unwrap().as_ref(), Some(&first));
+        // Held, it waits for a later Send: the next pick starts a line.
+        shop.store.set_line_held(&first, true, &waiter).unwrap();
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        let next = shop.store.pick_line_id(&tid, &shop.thali.id).unwrap().unwrap();
+        assert_ne!(next, first);
+        let order = shop.store.running_order(&tid).unwrap().unwrap();
+        let qty = |id: &str| order.lines.iter().find(|l| l.id == id).unwrap().qty_milli;
+        assert_eq!((qty(&first), qty(&next)), (2000, 1000));
     }
 
     /// Switching tickets without reseat leaves each table's lines alone

@@ -2706,11 +2706,10 @@ impl Cart {
             return;
         }
         self.charge_total = None;
-        // A line already sent to the kitchen is history: another tap starts
-        // (or bumps) a new line that goes on the next KOT.
-        if let Some(line) = self.lines.iter_mut().find(|l| {
-            l.product_id == product.id && !l.is_sent() && !l.complimentary
-        }) {
+        // A line already sent to the kitchen is history, and a held one waits
+        // for a later Send: another tap starts (or bumps) a new line that goes
+        // on the next KOT.
+        if let Some(line) = self.pick_line(&product.id).and_then(|i| self.lines.get_mut(i)) {
             line.line_total_override = None;
             let step = line.bump_step_milli();
             line.qty_milli = line.qty_milli.saturating_add(step);
@@ -2743,6 +2742,15 @@ impl Cart {
             line.sync_qty_from_milli();
             self.lines.push(line);
         }
+    }
+
+    /// The line another pick of `product_id` goes onto: the first one not
+    /// yet sent, not held and not complimentary, as on a table's order
+    /// (`Store::bump_pending_product`). None: the pick starts a new line.
+    pub fn pick_line(&self, product_id: &str) -> Option<usize> {
+        self.lines.iter().position(|l| {
+            l.product_id == product_id && !l.is_sent() && !l.hold_send && !l.complimentary
+        })
     }
 
     /// How many of `product_id` this cart already holds.
@@ -3209,7 +3217,12 @@ impl Cart {
             .lines
             .iter()
             .filter(|l| !l.is_sent() && !l.hold_send && l.qty_milli > 0)
-            .map(|l| sale_line_from_cart(l, false))
+            // A dish already on the table's order names that line, so Send
+            // finds it there (see `SaleLine::running_line_id`).
+            .map(|l| SaleLine {
+                running_line_id: l.running_line_id.clone(),
+                ..sale_line_from_cart(l, false)
+            })
             .collect();
         if lines.is_empty() {
             let held = self.lines.iter().any(|l| !l.is_sent() && l.hold_send);
@@ -3361,6 +3374,14 @@ pub struct SaleLine {
     /// never fall back to the menu (that reprinted after Don't use).
     #[serde(default)]
     pub station_id: String,
+    /// On a table's KOT: the order's pending line this dish already is (a
+    /// pick puts the dish on the order before Send). Send writes the
+    /// ticket's note and options onto that line rather than seating the
+    /// dish a second time. Empty for a dish not on a table's order yet, and
+    /// on a ticket that has not caught up with its picks (an extra till
+    /// whose pick is still on its way back): Send finds those by their dish.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub running_line_id: String,
 }
 
 impl SaleLine {
@@ -3399,6 +3420,7 @@ fn sale_line_from_cart(l: &CartLine, kot_sent: bool) -> SaleLine {
         kot_sent,
         modifiers_json: "[]".into(),
         station_id: l.station_id.clone(),
+        running_line_id: String::new(),
     };
     line.set_modifiers_from(&l.applied_modifiers);
     line
@@ -4788,6 +4810,27 @@ mod tests {
         let refused = cart.remove_one_of("tea").unwrap_err();
         assert!(refused.contains("kitchen"), "{refused}");
         assert_eq!(cart.qty_of("tea"), 2);
+    }
+
+    /// A held dish waits for a later Send. Another pick of it is a new dish
+    /// for the next KOT, so it starts a line of its own, as on a table's
+    /// order; bumping the held line held the new dish too, and on a table
+    /// the ticket showed two held while the kitchen got one.
+    #[test]
+    fn a_pick_after_a_hold_starts_a_new_line() {
+        let mut cart = Cart::default();
+        cart.add_or_bump(&tea());
+        cart.lines[0].hold_send = true;
+        cart.add_or_bump(&tea());
+        assert_eq!(cart.lines.len(), 2);
+        assert!(cart.lines[0].hold_send && cart.lines[0].qty_milli == 1000);
+        assert!(!cart.lines[1].hold_send && cart.lines[1].qty_milli == 1000);
+        assert_eq!(cart.pick_line("tea"), Some(1));
+        cart.add_or_bump(&tea());
+        assert_eq!(cart.lines[1].qty_milli, 2000);
+        let draft = cart.to_kot_draft().unwrap();
+        assert_eq!(draft.lines.len(), 1);
+        assert_eq!(draft.lines[0].qty_milli, 2000);
     }
 
     #[test]

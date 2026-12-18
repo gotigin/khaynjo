@@ -1008,6 +1008,77 @@ impl AppState {
         )
     }
 
+    /// One more `product` on the open table: onto the order (where the books
+    /// are) and onto its ticket.
+    fn pick_onto_open_table(&mut self, product: &Product, area: &str) -> Result<(), String> {
+        self.cart.check_can_add(product, product.price_in_area(area))?;
+        let step = if product.is_weight_unit() { 100 } else { 1000 };
+        let acted = self.bump_table_pending(&product.id, step, &format!("{} added", product.name))?;
+        // skip_reload: the books already have the line; keep the ticket in step.
+        let _ = self.cart.add_in_area_in_stock(product, area);
+        if matches!(acted, Acted::Here(_)) {
+            self.name_pick_line(&product.id);
+        }
+        Ok(())
+    }
+
+    /// After a pick on this till's own books, the ticket line it went onto
+    /// names the order's line, as a reload would. Without the id, what was
+    /// written on that line before Send had no line on the order to go to:
+    /// a note or options seated the dish a second time (sent to the kitchen
+    /// and billed twice), and a Hold stayed on this screen while the dish
+    /// went to the kitchen with the next KOT. An extra till's ticket gets
+    /// its ids when the shop device's answer comes back and it reloads.
+    fn name_pick_line(&mut self, product_id: &str) {
+        let (Some(tid), Some(store)) = (self.selected_table_id.as_deref(), self.store.as_ref()) else {
+            return;
+        };
+        let Ok(Some(id)) = store.pick_line_id(tid, product_id) else {
+            return;
+        };
+        if self.cart.lines.iter().any(|l| l.running_line_id == id) {
+            return;
+        }
+        if let Some(line) = self.cart.pick_line(product_id).and_then(|i| self.cart.lines.get_mut(i))
+            && line.running_line_id.is_empty()
+        {
+            line.running_line_id = id;
+        }
+    }
+
+    /// Hold / Unhold ticket line `index`: it skips the next Send KOT. A line
+    /// on the table's order is held there (`HoldLine`), so a reload keeps it
+    /// and the Send leaves it in the books. What to say, or "" for nothing.
+    fn toggle_line_hold(&mut self, index: usize) -> Result<String, String> {
+        let Some(line) = self.cart.lines.get_mut(index) else {
+            return Ok(String::new());
+        };
+        if line.is_sent() {
+            return Err("Only unsent lines can be held".into());
+        }
+        let new_held = !line.hold_send;
+        let rid = line.running_line_id.clone();
+        let on_table = !rid.is_empty() && rid != "counter" && !rid.starts_with(QUEUED_LINE);
+        if !on_table {
+            line.hold_send = new_held;
+            return Ok(if new_held { self.t("hold_send_meta") } else { self.t("hold_send") });
+        }
+        match self.table_action(
+            net::RunningAction::HoldLine { line_id: rid, held: new_held },
+            "",
+            if new_held { "Line held" } else { "Line unheld" },
+            phone::Follow::Refresh,
+        )? {
+            Acted::Sent => Ok(if new_held { "Holding…".into() } else { "Unholding…".into() }),
+            Acted::Here(_) => {
+                if let Some(l) = self.cart.lines.get_mut(index) {
+                    l.hold_send = new_held;
+                }
+                Ok(if new_held { self.t("hold_send_meta") } else { self.t("hold_send") })
+            }
+        }
+    }
+
     /// Open a table on the Order desk from the Server running order (pending +
     /// sent). First-seat / Change-table side-effects live in `open_table`.
     fn load_table_cart(&mut self, table_id: &str) -> Result<(), String> {
@@ -1015,13 +1086,18 @@ impl AppState {
             self.split_mode = false;
             self.split_pick.clear();
         }
-        let lines = self
+        let mut lines = self
             .store
             .as_ref()
             .ok_or("Storage not ready")?
             .running_order(table_id)?
             .map(|o| o.to_cart_lines())
             .unwrap_or_default();
+        // The ticket shows what the kitchen has first, KOT by KOT, and what
+        // is not sent yet last. A dish on Hold keeps its place on the order
+        // across a Send; shown there, it split "Not sent yet" in two around
+        // the new KOT. (Stable: each part keeps the order's own order.)
+        lines.sort_by_key(|l| !l.is_sent());
         self.cart.clear();
         self.open_cart_line = None;
         self.cart.set_order_type(OrderType::DineIn);

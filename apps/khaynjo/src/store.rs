@@ -10605,6 +10605,7 @@ impl Store {
                     kot_sent: false,
                     modifiers_json: row.get(8)?,
                     station_id: String::new(),
+                    running_line_id: String::new(),
                 })
             })
             .map_err(|e| e.to_string())?;
