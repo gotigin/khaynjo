@@ -660,10 +660,47 @@ mod ux_rules_tests {
         );
         assert!(drop_facet_cache_on_dirty(Screen::Sales, FacetCache::OpsPanel));
         assert!(drop_facet_cache_on_dirty(Screen::Sales, FacetCache::DayCloseText));
+        assert!(drop_facet_cache_on_dirty(Screen::Sales, FacetCache::ReportsText));
         assert!(drop_facet_cache_on_dirty(Screen::Sales, FacetCache::FloorOps));
         assert!(!drop_facet_cache_on_dirty(Screen::Inventory, FacetCache::OpsPanel));
-        assert!(!drop_facet_cache_on_dirty(Screen::Reports, FacetCache::DayCloseText));
-        assert!(!drop_facet_cache_on_dirty(Screen::Books, FacetCache::DayCloseText));
+        // Close day and Reports each keep only their own report: one text
+        // shared by both showed Close day's report under Reports after Back.
+        assert!(!drop_facet_cache_on_dirty(Screen::DayClose, FacetCache::DayCloseText));
+        assert!(!drop_facet_cache_on_dirty(Screen::Reports, FacetCache::ReportsText));
+        assert!(drop_facet_cache_on_dirty(Screen::Reports, FacetCache::DayCloseText));
+        assert!(drop_facet_cache_on_dirty(Screen::DayClose, FacetCache::ReportsText));
+        assert!(drop_facet_cache_on_dirty(Screen::Books, FacetCache::DayCloseText));
         assert!(!drop_facet_cache_on_dirty(Screen::Floor, FacetCache::FloorOps));
+    }
+
+    /// Close day, Reports and the Day book each fill their own figures. The
+    /// Day book's overview once wrote over Close day's report: after a
+    /// restart Close day showed "Today — books at a glance", and its Copy
+    /// copied that.
+    #[test]
+    fn each_report_screen_keeps_its_own_report() {
+        let dir = kumkaj_khaynjo::test_dirs::run_root().join(format!("khaynjo-report-texts-{}", new_id()));
+        let path = dir.join("server").join(local_servers::DB_FILENAME);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        let mut st = AppState::boot();
+        st.store = Some(store);
+        st.set_session(Some(owner));
+
+        st.refresh_day_close_text().unwrap();
+        let close_day = st.day_close_text.clone();
+        assert!(close_day.contains(" — day close ("), "{close_day}");
+        st.refresh_books_overview().unwrap();
+        assert!(st.books_cards.is_some(), "the Day book has its cards");
+        st.books_report_kind = BooksReportKind::Today;
+        st.load_books_report().unwrap();
+        assert_eq!(st.day_close_text, close_day, "the Day book and Reports leave Close day's report");
+        let reports = st.reports_text.clone();
+        assert!(reports.starts_with("=== Today"), "{reports}");
+        st.refresh_day_close_text().unwrap();
+        assert_eq!(st.reports_text, reports, "Close day leaves the Reports body");
+        st.store = None;
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

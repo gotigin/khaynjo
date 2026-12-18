@@ -1474,6 +1474,14 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         st.suggest_open = None;
         st.dish_picker_open = false;
         st.category_picker_open = false;
+        // A report screen reads its figures afresh when shown again (Back,
+        // Forward, the rail): kept from the last visit, it showed totals
+        // from before a sale or a day close.
+        match st.screen {
+            Screen::DayClose => st.day_close_text.clear(),
+            Screen::Reports => st.reports_text.clear(),
+            _ => {}
+        }
         st.screen = next;
     }
 
@@ -1677,6 +1685,14 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             self.ui
                 .view(cx, id)
                 .set_visible(cx, panel == Some(*key));
+        }
+        if panel == Some("language") {
+            // A Settings repaint skips the full chrome, which wrote this card:
+            // after a pick here it kept the old language and currency.
+            let line = app_state().lock().unwrap().locale_card_line();
+            self.ui
+                .widget(cx, ids!(locale_label))
+                .set_text(cx, &plain_display_text(&line));
         }
         if panel == Some("selling") {
             self.sync_selling_panel(cx);
@@ -4616,7 +4632,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                         st.suggest_open = None;
                     }
                     st.pin_buffer.clear();
-                    st.status = "Locked".into();
+                    // In the person's language: the message table only reads
+                    // `msg_*` keys, so the bare English stayed English.
+                    st.status = st.t("locked_word");
                     if st.must_confirm_device_role {
                         Screen::DeviceSetup
                     } else {

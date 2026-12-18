@@ -80,6 +80,7 @@ impl AppState {
             money_lane: MoneyLane::Declared,
             buy_on_account: false,
             day_close_text: String::new(),
+            reports_text: String::new(),
             books_cards: None,
             till_balance_label: String::new(),
             ops_panel_text: String::new(),
@@ -327,6 +328,7 @@ impl AppState {
         self.ops_panel_text.clear();
         self.floor_ops_text.clear();
         self.day_close_text.clear();
+        self.reports_text.clear();
         // Each local Server / Client cache has its own printers — never the
         // shared install-root file (that mixed shops' routes).
         self.sync_printer_draft_from_books();
@@ -2111,10 +2113,11 @@ impl AppState {
     }
 
     /// Books home: money in/out, AR/AP, cash vs bank (not sales-only day close).
+    /// Its cards only: it once also wrote its text over Close day's report,
+    /// which then showed "Today — books at a glance" (and Copy copied it).
     fn refresh_books_overview(&mut self) -> Result<(), String> {
         let store = self.store.as_ref().ok_or("Storage not ready")?;
         let o = store.books_overview()?;
-        self.day_close_text = Store::books_overview_text_from(&o);
         self.till_balance_label = store
             .till_balance_paise()
             .map(|v| self.money(Money(v)))
@@ -2140,11 +2143,11 @@ impl AppState {
         self.report_day_lens = ReportDayLens::from_shop_mode(mode);
     }
 
-    /// Load the bank-books body for [`Self::books_report_kind`] into `day_close_text`.
+    /// Load the bank-books body for [`Self::books_report_kind`] into `reports_text`.
     fn load_books_report(&mut self) -> Result<(), String> {
         let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let lens = self.report_day_lens;
-        self.day_close_text = match self.books_report_kind {
+        self.reports_text = match self.books_report_kind {
             BooksReportKind::Today => store.books_report_today_for_mode(lens.as_mode())?,
             BooksReportKind::Month => store.books_report_text("month")?,
             BooksReportKind::Aging => store.outstanding_pack_text()?,
@@ -2367,6 +2370,24 @@ impl AppState {
         if store.set_last_nav_key(&user, nav_tab_key(tab)).is_ok() {
             self.last_nav_saved = Some((user, tab));
         }
+    }
+
+    /// The Language & currency card: the language and currency in use now,
+    /// labelled in that language (`Language: हिन्दी (Hindi)` …).
+    fn locale_card_line(&self) -> String {
+        let lang = locale::language_by_code(&self.locale.language)
+            .map(|l| format!("{} ({})", l.native_name, l.name_en))
+            .unwrap_or_else(|| self.locale.language.clone());
+        let cur = locale::currency_by_code(&self.locale.currency)
+            .map(|c| format!("{} {} — {}", c.symbol, c.code, c.name_en))
+            .unwrap_or_else(|| self.locale.currency.clone());
+        format!(
+            "{}: {}\n{}: {}",
+            self.t("language"),
+            lang,
+            self.t("currency"),
+            cur
+        )
     }
 
     fn money(&self, m: Money) -> String {
@@ -2698,6 +2719,7 @@ impl AppState {
         self.suggest_open = None;
         self.suggest_rows.clear();
         self.day_close_text.clear();
+        self.reports_text.clear();
         self.books_cards = None;
         self.till_balance_label.clear();
         self.ops_panel_text.clear();

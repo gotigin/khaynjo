@@ -451,7 +451,7 @@ fn reads_as_english(text: &str) -> bool {
 /// its number here.
 const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
     ("app/impl_01.rs", 1),
-    ("app/impl_04.rs", 23),
+    ("app/impl_04.rs", 22),
     ("app/impl_05.rs", 2),
     ("app/impl_06.rs", 10),
     ("app/impl_07.rs", 7),

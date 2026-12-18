@@ -1107,6 +1107,7 @@ enum FacetCache {
     BooksCards,
     OpsPanel,
     DayCloseText,
+    ReportsText,
     FloorOps,
 }
 
@@ -1115,7 +1116,10 @@ fn drop_facet_cache_on_dirty(screen: Screen, cache: FacetCache) -> bool {
     match cache {
         FacetCache::BooksCards => !matches!(screen, Screen::Books),
         FacetCache::OpsPanel => !matches!(screen, Screen::Inventory),
-        FacetCache::DayCloseText => !matches!(screen, Screen::Reports | Screen::Books),
+        // Each report is its own screen's: Close day and Reports once shared
+        // one text, so Back showed one's report on the other.
+        FacetCache::DayCloseText => !matches!(screen, Screen::DayClose),
+        FacetCache::ReportsText => !matches!(screen, Screen::Reports),
         FacetCache::FloorOps => !matches!(screen, Screen::Floor),
     }
 }

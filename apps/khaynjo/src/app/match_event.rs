@@ -8952,7 +8952,7 @@ impl MatchEvent for App {
         }
 
         if self.ui.button(cx, ids!(reports_copy)).clicked(actions) {
-            let text = app_state().lock().unwrap().day_close_text.clone();
+            let text = app_state().lock().unwrap().reports_text.clone();
             if text.trim().is_empty() {
                 self.set_status(cx, "Open a report first");
             } else {
@@ -9002,11 +9002,9 @@ impl MatchEvent for App {
                         note,
                     })?;
                     if st.device_role != DeviceRole::Client {
-                        st.day_close_text = st
-                            .store
-                            .as_ref()
-                            .ok_or_else(|| "Storage not ready".to_string())?
-                            .books_report_text("today")?;
+                        // Reports opens on Today, its chip and its body alike.
+                        st.books_report_kind = BooksReportKind::Today;
+                        st.load_books_report()?;
                     }
                     st.nav_back.clear();
                     st.nav_forward.clear();

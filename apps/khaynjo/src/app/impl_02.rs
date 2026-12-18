@@ -671,11 +671,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             st.refresh_books_overview().err()
         };
         if let Some(e) = err {
-            {
-                let mut st = app_state().lock().unwrap();
-                st.books_cards = Some(domain::BooksOverview::default());
-                st.day_close_text = e.clone();
-            }
+            app_state().lock().unwrap().books_cards = Some(domain::BooksOverview::default());
             self.set_status(cx, e);
         }
         self.sync_chrome(cx);
@@ -1017,6 +1013,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     if drop_facet_cache_on_dirty(screen, FacetCache::DayCloseText) {
                         st.day_close_text.clear();
                     }
+                    if drop_facet_cache_on_dirty(screen, FacetCache::ReportsText) {
+                        st.reports_text.clear();
+                    }
                     if drop_facet_cache_on_dirty(screen, FacetCache::FloorOps) {
                         st.floor_ops_text.clear();
                     }
@@ -1033,8 +1032,15 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                         }
                     }
                     Screen::Reports => {
-                        if facet_dirty || st.day_close_text.is_empty() {
+                        if facet_dirty || st.reports_text.is_empty() {
                             let _ = st.refresh_reports_facet();
+                        }
+                    }
+                    // A sale while Close day is open: its figures follow
+                    // (they were cleared and stayed blank until a tap).
+                    Screen::DayClose => {
+                        if facet_dirty || st.day_close_text.is_empty() {
+                            let _ = st.refresh_day_close_text();
                         }
                     }
                     Screen::Floor
@@ -1157,19 +1163,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 .iter()
                 .map(|s| ReportRow::Line(s.lock_label()))
                 .collect::<Vec<_>>();
-            let lang = locale::language_by_code(&st.locale.language)
-                .map(|l| format!("{} ({})", l.native_name, l.name_en))
-                .unwrap_or_else(|| st.locale.language.clone());
-            let cur = locale::currency_by_code(&st.locale.currency)
-                .map(|c| format!("{} {} — {}", c.symbol, c.code, c.name_en))
-                .unwrap_or_else(|| st.locale.currency.clone());
-            let locale_line = format!(
-                "{}: {}\n{}: {}",
-                st.t("language"),
-                lang,
-                st.t("currency"),
-                cur
-            );
+            let locale_line = st.locale_card_line();
             // Short state only; the button beside it opens Menu (the English-only
             // "No items yet. Open Menu to add…" was cluster text, 2026-11-14).
             let empty_msg = st.t("empty_catalog");
@@ -3388,6 +3382,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 (st.t("choose_device_use"), String::new(), false)
             };
             let day_close = st.day_close_text.clone();
+            let reports_body = st.reports_text.clone();
             let inventory_text = st.ops_panel_text.clone();
             let branches_body = st.branches_text.clone();
             let org_name = st
@@ -3661,7 +3656,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             self.sync_books_sections(cx);
             {
                 // Raw rows — ReportText paints per-Kv eyes + masks at draw time.
-                self.set_report_rows(cx, ids!(reports_label), parse_report(&day_close));
+                self.set_report_rows(cx, ids!(reports_label), parse_report(&reports_body));
             }
             self.ui
                 .widget(cx, ids!(inventory_label)).set_text(cx, &plain_display_text(&inventory_text));
