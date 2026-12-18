@@ -1590,8 +1590,8 @@ msg_taken_off_order	{item} از سفارش برداشته شد
 msg_item_added	{item} افزوده شد
 msg_item_added_no_price	{item} افزوده شد · هنوز قیمت ندارد — در «منو» قیمت بگذارید
 msg_missing_item	کالا دیگر در منو نیست
-msg_table_add_items	{table} — کالا اضافه کنید و «فرستادن KOT» را بزنید، یا «چاپ صورتحساب» / «گرفتن پرداخت»
-msg_table_tap_items	{table} — روی کالاها بزنید، سپس «فرستادن KOT»
+msg_table_add_items	{table} — کالا اضافه کنید و به آشپزخانه بفرستید، یا «چاپ صورتحساب» / «گرفتن پرداخت»
+msg_table_tap_items	{table} — روی کالاها بزنید، سپس آن‌ها را به آشپزخانه بفرستید
 msg_table_gone	میز دیگر وجود ندارد
 msg_payment_pending	{table} — پرداخت در انتظار است. در پیشخوان دریافت کنید؛ با ثبت پرداخت، میز آزاد می‌شود
 msg_bill_request_for	درخواست صورتحساب برای {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	صورتحساب چاپ شد — وقتی مهمان‌�
 msg_printing_at_counter	در حال چاپ صورتحساب در پیشخوان…
 msg_bill_not_printed	صورتحساب چاپ نشد ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — هنوز صورتحساب بازی نیست
-msg_bill_on_screen	صورتحساب روی صفحه است — هر وقت آماده بودید از نوار ابزار چاپ کنید
+msg_bill_on_screen	صورتحساب روی صفحه است — هر وقت آماده بودید، از نماد چاپگر روی کارت میز چاپش کنید
 msg_table_occupied	{table} اشغال شد — مهمان‌ها نشستند
 msg_sending	{name} — در حال فرستادن…
 msg_table_free	{table} آزاد است
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — صورتحساب واگرد شد، میز دو�
 msg_waiting_to_send	{item} در انتظار فرستادن است — وقتی به آشپزخانه رسید، می‌توان آن را تغییر داد
 msg_not_allowed_sell	فروش مجاز نیست
 msg_cart_empty	سبد خالی است
-msg_send_kot_then_pay	اول کالاهای تازه را به آشپزخانه بفرستید («فرستادن KOT»)، سپس «گرفتن پرداخت»
+msg_send_kot_then_pay	اول کالاهای جدید را به آشپزخانه بفرستید، سپس «گرفتن پرداخت»
 msg_nothing_to_charge_price	چیزی برای دریافت نیست — در «منو» به این کالاها قیمت بدهید، یا در «تنظیمات» فروش ₹0 را مجاز کنید
 msg_nothing_to_charge_kot	چیزی برای دریافت نیست — KOT را بفرستید، سپس «گرفتن پرداخت» میز را می‌بندد
 msg_closed_nothing_to_charge	{table} بسته شد — چیزی برای دریافت نیست، میز آزاد است
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	چیزی برای بازخرید نیست
 msg_till_redeem_cleared	بازخرید صندوق پاک شد
 msg_not_allowed_wallets	شارژ کیف پول مجاز نیست
 msg_not_allowed_vouchers	صدور بن مجاز نیست
-msg_who_paid	{who} مبلغ {amount} را پرداخت کرد
+msg_who_paid	پرداخت {amount} از سوی {who}
 msg_who_settled_via	{who}: {amount} با {method} تسویه شد
 msg_who_saved_sending	{who}: {amount} ذخیره شد — در حال فرستادن به پیشخوان
 msg_advance_held	پیش‌پرداخت {amount} با {method} · نگه‌داشته {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	به {n} صورتحساب جدا تقسیم شد
 msg_fired_course	پرس ۱ فرستاده شد
 msg_firing_course	در حال فرستادن پرس ۱…
 msg_tap_line_first	اول روی یک ردیف برگه بزنید
-msg_line_not_on_order	این ردیف هنوز در سفارش میز نیست — اول «فرستادن KOT» را بزنید یا میز را باز کنید
+msg_line_not_on_order	این ردیف هنوز در سفارش میز نیست — اول آن را به آشپزخانه بفرستید، یا میز را باز کنید
 msg_line_held	ردیف نگه داشته شد
 msg_holding_line	در حال نگه داشتن ردیف…
-msg_line_held_fire	ردیف نگه داشته شد — «فرستادن KOT» تا «فرستادن پرس» از آن می‌گذرد
+msg_line_held_fire	ردیف نگه داشته شد — تا «فرستادن پرس» را نزنید، به برگه آشپزخانه نمی‌رود
 msg_waiter_call_queued	صدازدن پیشخدمت در صف است
 msg_calling_waiter	در حال صدازدن پیشخدمت…
-msg_waiter_call_clear	صدازدن پیشخدمت در صف است — از «کار محلی» در «سالن» پاک کنید
+msg_waiter_call_clear	صدازدن پیشخدمت در صف است — درخواست‌های باز در بخش «کار محلی» در صفحه «سالن» دیده می‌شوند
 msg_ticket_gone	برگه دیگر وجود ندارد
 msg_ticket_moved_on	برگه به مرحله بعد رفت
 msg_only_unsent_held	فقط ردیف‌های فرستاده‌نشده را می‌توان نگه داشت
@@ -1704,8 +1704,8 @@ msg_charged_again	{item} دوباره حساب شد
 msg_complimentary	{item} پذیرایی است (NC)
 msg_moved_to	{item} به {table} منتقل شد
 msg_print_cancelled_for	چاپ برگه لغو برای {place}
-msg_print_again_for	چاپ دوباره برای {place}
-msg_send_kot_then_print	اول کالاهای تازه را به آشپزخانه بفرستید («فرستادن KOT»)، سپس «چاپ صورتحساب»
+msg_print_again_for	چاپ دوباره KOT برای {place}
+msg_send_kot_then_print	اول کالاهای جدید را به آشپزخانه بفرستید، سپس «چاپ صورتحساب»
 msg_kot_on_its_way	برگه آشپزخانه هنوز در راه دستگاه فروشگاه است — وقتی رسید، «چاپ صورتحساب» را بزنید
 msg_bill_printed_customer	صورتحساب چاپ شد — وقتی مشتری پرداخت کرد، پرداخت را بگیرید
 msg_merged_into	در {table} ادغام شد
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	پیش‌تر به آشپزخانه فرستاده شد�
 msg_unit_price_negative	قیمت واحد نمی‌تواند منفی باشد
 msg_modifier_name_required	نام گزینه لازم است
 msg_pick_at_most	{group}: حداکثر {n} انتخاب کنید
-msg_pick_n	{dish}: {group} انتخاب کنید
+msg_pick_n	{dish}: {group} را انتخاب کنید
 msg_line_applied_negative	«جمع اعمال‌شده» ردیف نمی‌تواند منفی باشد
 msg_quantity_positive	مقدار باید > 0 باشد
 msg_total_negative	جمع نمی‌تواند منفی باشد
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	آن میز صورتحساب بازی ندارد
 msg_leave_one_item	دست‌کم یک کالا روی این صورتحساب بگذارید
 msg_table_no_running	آن میز سفارش در جریانی ندارد
 msg_table_running_merge	آن میز در جریان است — برای یکی کردن دو میز «ادغام در آن» را به کار ببرید
-msg_merge_into_running	با «ادغام در آن» در میزی که در جریان است ادغام کنید — یا با «انتقال» به میز آزاد ببرید
+msg_merge_into_running	آن میز آزاد است — از «انتقال به اینجا» استفاده کنید، یا «ادغام در آن» را روی میزی در جریان بزنید
 msg_table_open_bill_settle	این میز صورتحساب باز دارد — اول آن را تسویه کنید
 msg_nothing_on_table_bill	چیزی در صورتحساب این میز نیست
-msg_unsent_table	{unsent} غذا از این میز هنوز به آشپزخانه نرسیده — «فرستادن KOT» (یا «فرستادن پرس»، یا آن‌ها را بردارید)، سپس «چاپ صورتحساب»
+msg_unsent_table	{unsent} غذا از این میز هنوز به آشپزخانه نرسیده — آن‌ها را بفرستید (یا «فرستادن پرس»، یا آن‌ها را بردارید)، سپس «چاپ صورتحساب»
 msg_nothing_on_bill	چیزی در این صورتحساب نیست
-msg_unsent_order	{unsent} غذا از این سفارش هنوز به آشپزخانه نرسیده — «فرستادن KOT» (یا آن‌ها را بردارید)، سپس «چاپ صورتحساب»
+msg_unsent_order	{unsent} غذا از این سفارش هنوز به آشپزخانه نرسیده — آن‌ها را بفرستید (یا آن‌ها را بردارید)، سپس «چاپ صورتحساب»
 msg_no_running_order_number	سفارش در جریانی برای شماره دادن نیست
 msg_amounts_negative	مبلغ‌ها نمی‌توانند منفی باشند
 msg_not_allowed_opening_cash	گذاشتن نقد آغازین مجاز نیست
@@ -1792,3 +1792,4 @@ msg_item_not_found	کالا پیدا نشد
 msg_open_report_first	اول یک گزارش باز کنید
 msg_csv_copied	CSV رونوشت شد — در صفحه‌گسترده خود بچسبانید
 msg_cloud_unreachable	ابر Khaynjo در دسترس نیست — اتصال اینترنت را بررسی کنید
+msg_ap_paid	AP پرداخت شد: {amount}

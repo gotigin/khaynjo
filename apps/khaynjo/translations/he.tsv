@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	התחברות עם {provider} לא הותרה: {
 msg_not_allowed_order	אין הרשאה לקחת הזמנות
 msg_one_taken_off	הוסרה יחידה אחת של {item}
 msg_taken_off_order	הוסר מההזמנה: {item}
-msg_item_added	נוסף להזמנה: {item}
+msg_item_added	התווסף: {item}
 msg_item_added_no_price	נוסף להזמנה: {item} · עדיין אין לו מחיר — קבעו מחיר במסך «תפריט»
 msg_missing_item	הפריט כבר לא בתפריט
-msg_table_add_items	{table} — הוסיפו פריטים והקישו «שלח KOT», או «הדפס חשבון» / «גבה תשלום»
-msg_table_tap_items	{table} — הקישו על פריטים, ואז «שלח KOT»
+msg_table_add_items	{table} — הוסיפו פריטים ושלחו אותם למטבח, או «הדפס חשבון» / «גבה תשלום»
+msg_table_tap_items	{table} — הקישו על פריטים, ואז שלחו אותם למטבח
 msg_table_gone	השולחן כבר לא קיים
 msg_payment_pending	{table} — ממתין לתשלום. גבו בדלפק; השולחן יתפנה כשהתשלום יירשם
-msg_bill_request_for	{table} ביקש את החשבון
+msg_bill_request_for	בקשת חשבון עבור {table}
 msg_asking_for_bill	{table} — מבקשים את החשבון מהדלפק…
 msg_reprint_not_allowed	אין הרשאה להדפיס את החשבון שוב — פנו לבעלים
 msg_print_bills_not_allowed	אין הרשאה להדפיס חשבונות — פנו לבעלים
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	החשבון הודפס — גבו תשלום כשהאו
 msg_printing_at_counter	מדפיסים את החשבון בדלפק…
 msg_bill_not_printed	החשבון לא הודפס ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — עדיין אין חשבון פתוח
-msg_bill_on_screen	החשבון על המסך — הדפיסו מסרגל הכלים כשתהיו מוכנים
+msg_bill_on_screen	החשבון על המסך — כשתהיו מוכנים, הדפיסו אותו מסמל המדפסת שבכרטיס השולחן
 msg_table_occupied	{table} תפוס — האורחים הושבו
 msg_sending	{name} — שולחים…
 msg_table_free	{table} פנוי
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — החשבון בוטל, השולחן פתוח ש
 msg_waiting_to_send	הפריט {item} ממתין לשליחה — אפשר לשנות אותו אחרי שיגיע למטבח
 msg_not_allowed_sell	אין הרשאה למכור
 msg_cart_empty	העגלה ריקה
-msg_send_kot_then_pay	שלחו קודם את הפריטים החדשים למטבח («שלח KOT»), ואז «גבה תשלום»
+msg_send_kot_then_pay	שלחו קודם את הפריטים החדשים למטבח, ואז «גבה תשלום»
 msg_nothing_to_charge_price	אין מה לחייב — קבעו מחיר לפריטים האלה במסך «תפריט», או אפשרו מכירות של ₹0 במסך «הגדרות»
 msg_nothing_to_charge_kot	אין מה לחייב — שלחו את ה־KOT, ואז «גבה תשלום» יסגור את השולחן
 msg_closed_nothing_to_charge	{table} נסגר — אין מה לחייב, השולחן פנוי
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	בחרו לקוח כדי לממש נקודות נאמ�
 msg_credit_needs_customer	חלק האשראי דורש לקוח — הקלידו שם או הקישו «בחר»
 msg_payment_place	תשלום {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} נשמר — שולחים לדלפק
-msg_billed	חויב {bill_no} · {summary}
+msg_billed	חשבון {bill_no} הופק · {summary}
 msg_customer_name_required	נדרש שם לקוח
 msg_credit_customer	לקוח אשראי: {name}
 msg_added	נוסף: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	אין מה לממש
 msg_till_redeem_cleared	המימוש בקופה נוקה
 msg_not_allowed_wallets	אין הרשאה לטעון ארנקים
 msg_not_allowed_vouchers	אין הרשאה להנפיק שוברים
-msg_who_paid	{who}: שולם {amount}
+msg_who_paid	תשלום של {who} בסך {amount}
 msg_who_settled_via	{who}: נסגר {amount} דרך {method}
 msg_who_saved_sending	{who}: {amount} נשמר — שולחים לדלפק
 msg_advance_held	מקדמה {amount} דרך {method} · מוחזק {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	פוצל לחשבונות נפרדים: {n}
 msg_fired_course	מנה 1 נשלחה למטבח
 msg_firing_course	שולחים את מנה 1 למטבח…
 msg_tap_line_first	הקישו קודם על שורה בפתק
-msg_line_not_on_order	השורה הזו עדיין לא בהזמנת השולחן — הקישו קודם «שלח KOT» או פתחו את השולחן
+msg_line_not_on_order	השורה הזו עדיין לא בהזמנת השולחן — שלחו אותה קודם למטבח, או פתחו את השולחן
 msg_line_held	השורה מוחזקת
 msg_holding_line	מחזיקים את השורה…
-msg_line_held_fire	השורה מוחזקת — «שלח KOT» ידלג עליה עד «שלח מנה»
+msg_line_held_fire	השורה מוחזקת — היא לא תיכנס לפתק המטבח עד שתקישו «שלח מנה»
 msg_waiter_call_queued	הקריאה למלצר בתור
 msg_calling_waiter	קוראים למלצר…
-msg_waiter_call_clear	הקריאה למלצר בתור — נקו אותה ב«פעולות מקומיות» במסך «אולם»
+msg_waiter_call_clear	הקריאה למלצר בתור — קריאות פתוחות מופיעות תחת «פעולות מקומיות» במסך «אולם»
 msg_ticket_gone	הפתק כבר לא קיים
 msg_ticket_moved_on	הפתק עבר לשלב הבא
 msg_only_unsent_held	אפשר להחזיק רק שורות שעוד לא נשלחו
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	בוטל: {item} — המטבח יקבל פתק ביטול
 msg_charged_again	חויב שוב: {item}
 msg_complimentary	כיבוד (NC): {item}
 msg_moved_to	הועבר אל {table}: {item}
-msg_print_cancelled_for	הדפסת ביטול עבור {place}
-msg_print_again_for	הדפסה חוזרת עבור {place}
-msg_send_kot_then_print	שלחו קודם את הפריטים החדשים למטבח («שלח KOT»), ואז «הדפס חשבון»
+msg_print_cancelled_for	הדפסת פתק ביטול עבור {place}
+msg_print_again_for	הדפסה חוזרת של KOT עבור {place}
+msg_send_kot_then_print	שלחו קודם את הפריטים החדשים למטבח, ואז «הדפס חשבון»
 msg_kot_on_its_way	פתק המטבח עדיין בדרך למכשיר החנות — הקישו «הדפס חשבון» כשיגיע
 msg_bill_printed_customer	החשבון הודפס — גבו תשלום כשהלקוח משלם
 msg_merged_into	מוזג לתוך {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	לשולחן הזה אין חשבון פתוח
 msg_leave_one_item	השאירו לפחות פריט אחד בחשבון הזה
 msg_table_no_running	לשולחן הזה אין הזמנה פעילה
 msg_table_running_merge	השולחן הזה פעיל — השתמשו ב«מזג לתוכו» כדי לאחד שני שולחנות
-msg_merge_into_running	מזגו לשולחן פעיל עם «מזג לתוכו» — או העבירו לשולחן פנוי עם «העבר»
+msg_merge_into_running	השולחן הזה פנוי — השתמשו ב«העבר לכאן», או ב«מזג לתוכו» על שולחן פעיל
 msg_table_open_bill_settle	לשולחן הזה יש חשבון פתוח — גבו אותו קודם
 msg_nothing_on_table_bill	אין כלום בחשבון של השולחן הזה
-msg_unsent_table	מנות שעוד לא הגיעו למטבח בשולחן הזה: {unsent} — «שלח KOT» (או «שלח מנה», או הסירו אותן), ואז «הדפס חשבון»
+msg_unsent_table	מנות בשולחן הזה שעוד לא הגיעו למטבח: {unsent} — שלחו אותן (או «שלח מנה», או הסירו אותן), ואז «הדפס חשבון»
 msg_nothing_on_bill	אין כלום בחשבון הזה
-msg_unsent_order	מנות שעוד לא הגיעו למטבח בהזמנה הזו: {unsent} — «שלח KOT» (או הסירו אותן), ואז «הדפס חשבון»
+msg_unsent_order	מנות בהזמנה הזו שעוד לא הגיעו למטבח: {unsent} — שלחו אותן (או הסירו אותן), ואז «הדפס חשבון»
 msg_no_running_order_number	אין הזמנה פעילה למספור
 msg_amounts_negative	סכומים לא יכולים להיות שליליים
 msg_not_allowed_opening_cash	אין הרשאה לקבוע מזומן פתיחה
@@ -1792,3 +1792,4 @@ msg_item_not_found	הפריט לא נמצא
 msg_open_report_first	פתחו דוח קודם
 msg_csv_copied	ה־CSV הועתק — הדביקו בגיליון האלקטרוני שלכם
 msg_cloud_unreachable	ענן Khaynjo לא נגיש — בדקו את החיבור לאינטרנט
+msg_ap_paid	שולם AP בסך {amount}

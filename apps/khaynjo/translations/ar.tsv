@@ -1590,11 +1590,11 @@ msg_taken_off_order	أُزيل {item} من الطلب
 msg_item_added	أُضيف {item}
 msg_item_added_no_price	أُضيف {item} · لا سعر له بعد — حدّد سعره في «القائمة»
 msg_missing_item	الصنف لم يعد في القائمة
-msg_table_add_items	{table} — أضف أصنافاً واضغط «أرسل للمطبخ»، أو «طباعة الفاتورة» / «خذ الدفع»
-msg_table_tap_items	{table} — انقر على الأصناف، ثم «أرسل للمطبخ»
+msg_table_add_items	{table} — أضف أصنافاً وأرسلها إلى المطبخ، أو «طباعة الفاتورة» / «خذ الدفع»
+msg_table_tap_items	{table} — انقر على الأصناف، ثم أرسلها إلى المطبخ
 msg_table_gone	الطاولة لم تعد موجودة
 msg_payment_pending	{table} — الدفع معلّق. حصّله عند الكاونتر؛ تتحرّر الطاولة عند تسجيل الدفع
-msg_bill_request_for	طلب فاتورة من {table}
+msg_bill_request_for	طلب فاتورة {table}
 msg_asking_for_bill	{table} — جارٍ طلب الفاتورة من الكاونتر…
 msg_reprint_not_allowed	غير مسموح بإعادة طباعة الفاتورة — اسأل المالك
 msg_print_bills_not_allowed	غير مسموح بطباعة الفواتير — اسأل المالك
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	طُبعت الفاتورة — خذ الدفع عندم
 msg_printing_at_counter	جارٍ طباعة الفاتورة عند الكاونتر…
 msg_bill_not_printed	لم تُطبع الفاتورة ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — لا توجد فاتورة مفتوحة بعد
-msg_bill_on_screen	الفاتورة على الشاشة — اطبعها من شريط الأدوات عندما تكون جاهزاً
+msg_bill_on_screen	الفاتورة على الشاشة — اطبعها من أيقونة الطابعة على بطاقة الطاولة عندما تكون جاهزاً
 msg_table_occupied	{table} مشغولة — جلس الضيوف
 msg_sending	{name} — جارٍ الإرسال…
 msg_table_free	{table} متاحة
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — تم التراجع عن الفاتورة، و�
 msg_waiting_to_send	{item} بانتظار الإرسال — يمكن تغييره بعد وصوله إلى المطبخ
 msg_not_allowed_sell	غير مسموح بالبيع
 msg_cart_empty	السلة فارغة
-msg_send_kot_then_pay	أرسل الأصناف الجديدة إلى المطبخ أولاً («أرسل للمطبخ»)، ثم «خذ الدفع»
+msg_send_kot_then_pay	أرسل الأصناف الجديدة إلى المطبخ أولاً، ثم «خذ الدفع»
 msg_nothing_to_charge_price	لا شيء للتحصيل — حدّد سعراً لهذه الأصناف في «القائمة»، أو اسمح بمبيعات ₹0 في «الإعدادات»
 msg_nothing_to_charge_kot	لا شيء للتحصيل — أرسل KOT، ثم يغلق «خذ الدفع» الطاولة
 msg_closed_nothing_to_charge	أُغلقت {table} — لا شيء للتحصيل، والطاولة متاحة
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	لا شيء للاستبدال
 msg_till_redeem_cleared	مُسح الاستبدال على الكاونتر
 msg_not_allowed_wallets	غير مسموح بشحن المحافظ
 msg_not_allowed_vouchers	غير مسموح بإصدار القسائم
-msg_who_paid	دفع {who} مبلغ {amount}
+msg_who_paid	دفعة من {who} بمبلغ {amount}
 msg_who_settled_via	{who}: سُدّد {amount} عبر {method}
 msg_who_saved_sending	{who}: حُفظ {amount} — جارٍ الإرسال إلى الكاونتر
 msg_advance_held	دفعة مقدمة {amount} عبر {method} · المحتجز {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	قُسّمت إلى فواتير منفصلة: {n}
 msg_fired_course	أُرسل الطبق الأول إلى المطبخ
 msg_firing_course	جارٍ إرسال الطبق الأول إلى المطبخ…
 msg_tap_line_first	انقر على سطر في التذكرة أولاً
-msg_line_not_on_order	هذا السطر ليس في طلب الطاولة بعد — اضغط «أرسل للمطبخ» أولاً أو افتح الطاولة
+msg_line_not_on_order	هذا السطر ليس في طلب الطاولة بعد — أرسله إلى المطبخ أولاً، أو افتح الطاولة
 msg_line_held	أُوقف السطر
 msg_holding_line	جارٍ إيقاف السطر…
-msg_line_held_fire	أُوقف السطر — يتخطاه «أرسل للمطبخ» حتى «أرسل الطبق»
+msg_line_held_fire	أُوقف السطر — يبقى خارج تذكرة المطبخ حتى تضغط «أرسل الطبق»
 msg_waiter_call_queued	استدعاء النادل في قائمة الانتظار
 msg_calling_waiter	جارٍ استدعاء النادل…
-msg_waiter_call_clear	استدعاء النادل في قائمة الانتظار — امسحه من «العمليات المحلية» في «الصالة»
+msg_waiter_call_clear	استدعاء النادل في قائمة الانتظار — تظهر الاستدعاءات المفتوحة في «العمليات المحلية» على شاشة «الصالة»
 msg_ticket_gone	التذكرة لم تعد موجودة
 msg_ticket_moved_on	انتقلت التذكرة إلى المرحلة التالية
 msg_only_unsent_held	يمكن إيقاف الأسطر غير المرسلة فقط
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	أُلغي {item} — سيتلقى المطبخ إشعار إ
 msg_charged_again	احتُسب {item} مجدداً
 msg_complimentary	{item} مجاني (NC)
 msg_moved_to	نُقل {item} إلى {table}
-msg_print_cancelled_for	طباعة إشعار إلغاء {place}
+msg_print_cancelled_for	طباعة إشعار إلغاء أطباق {place}
 msg_print_again_for	إعادة طباعة تذكرة {place}
-msg_send_kot_then_print	أرسل الأصناف الجديدة إلى المطبخ أولاً («أرسل للمطبخ»)، ثم «طباعة الفاتورة»
+msg_send_kot_then_print	أرسل الأصناف الجديدة إلى المطبخ أولاً، ثم «طباعة الفاتورة»
 msg_kot_on_its_way	تذكرة المطبخ ما زالت في طريقها إلى جهاز المتجر — اضغط «طباعة الفاتورة» عند وصولها
 msg_bill_printed_customer	طُبعت الفاتورة — خذ الدفع عندما يدفع العميل
 msg_merged_into	دُمجت في {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	ليس لتلك الطاولة فاتورة مفتوحة
 msg_leave_one_item	اترك صنفاً واحداً على الأقل في هذه الفاتورة
 msg_table_no_running	ليس لتلك الطاولة طلب جارٍ
 msg_table_running_merge	تلك الطاولة جارية — استخدم «ادمج معها» لضم طاولتين
-msg_merge_into_running	استخدم «ادمج معها» للدمج في طاولة جارية — أو «نقل» إلى طاولة شاغرة
+msg_merge_into_running	تلك الطاولة شاغرة — استخدم «انقل هنا»، أو «ادمج معها» على طاولة جارية
 msg_table_open_bill_settle	لهذه الطاولة فاتورة مفتوحة — سدّدها أولاً
 msg_nothing_on_table_bill	لا شيء في فاتورة هذه الطاولة
-msg_unsent_table	على هذه الطاولة {unsent} من الأطباق لم تصل إلى المطبخ بعد — اضغط «أرسل للمطبخ» (أو «أرسل الطبق»، أو أزلها)، ثم «طباعة الفاتورة»
+msg_unsent_table	على هذه الطاولة {unsent} من الأطباق لم تصل إلى المطبخ بعد — أرسلها (أو «أرسل الطبق»، أو أزلها)، ثم «طباعة الفاتورة»
 msg_nothing_on_bill	لا شيء في هذه الفاتورة
-msg_unsent_order	في هذا الطلب {unsent} من الأطباق لم تصل إلى المطبخ بعد — اضغط «أرسل للمطبخ» (أو أزلها)، ثم «طباعة الفاتورة»
+msg_unsent_order	في هذا الطلب {unsent} من الأطباق لم تصل إلى المطبخ بعد — أرسلها (أو أزلها)، ثم «طباعة الفاتورة»
 msg_no_running_order_number	لا يوجد طلب جارٍ لترقيمه
 msg_amounts_negative	لا يمكن أن تكون المبالغ سالبة
 msg_not_allowed_opening_cash	غير مسموح بتحديد النقد الافتتاحي
@@ -1792,3 +1792,4 @@ msg_item_not_found	الصنف غير موجود
 msg_open_report_first	افتح تقريراً أولاً
 msg_csv_copied	تم نسخ CSV — الصقه في جدول البيانات
 msg_cloud_unreachable	تعذّر الوصول إلى سحابة Khaynjo — تحقق من الاتصال بالإنترنت
+msg_ap_paid	تم دفع AP بمبلغ {amount}

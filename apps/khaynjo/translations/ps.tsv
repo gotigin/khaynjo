@@ -1590,8 +1590,8 @@ msg_taken_off_order	{item} له فرمایش څخه لرې شو
 msg_item_added	{item} اضافه شو
 msg_item_added_no_price	{item} اضافه شو · لا قیمت نه لري — په «مینو» کې یې قیمت وټاکئ
 msg_missing_item	دا توکی نور په مینو کې نشته
-msg_table_add_items	{table} — توکي اضافه کړئ او «ولېږئ KOT» کېکاږئ، یا «بل چاپ کړئ» / «تادیه واخلئ»
-msg_table_tap_items	{table} — توکي کېکاږئ، بیا «ولېږئ KOT»
+msg_table_add_items	{table} — توکي اضافه کړئ او پخلنځي ته یې ولېږئ، یا «بل چاپ کړئ» / «تادیه واخلئ»
+msg_table_tap_items	{table} — توکي کېکاږئ، بیا یې پخلنځي ته ولېږئ
 msg_table_gone	میز نور نشته
 msg_payment_pending	{table} — تادیه پاتې ده. په کاونټر کې یې واخلئ؛ کله چې تادیه ثبت شي، میز خالي کېږي
 msg_bill_request_for	د {table} لپاره د بل غوښتنه
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	بل چاپ شو — کله چې مېلمانه تادی
 msg_printing_at_counter	بل په کاونټر کې چاپېږي…
 msg_bill_not_printed	بل چاپ نه شو ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — لا کوم خلاص بل نشته
-msg_bill_on_screen	بل په سکرین دی — کله چې چمتو شئ، له اوزار پټې یې چاپ کړئ
+msg_bill_on_screen	بل په سکرین دی — کله چې چمتو شئ، د میز په کارت کې د چاپګر له آیکون څخه یې چاپ کړئ
 msg_table_occupied	{table} نیول شوی — مېلمانه ناست دي
 msg_sending	{name} — لېږل کېږي…
 msg_table_free	{table} خالي دی
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — بل بېرته وګرځول شو، میز بی
 msg_waiting_to_send	{item} د لېږلو په تمه دی — کله چې پخلنځي ته ورسېږي، بدلېدای شي
 msg_not_allowed_sell	د پلور اجازه نشته
 msg_cart_empty	ټوکرۍ خالي ده
-msg_send_kot_then_pay	لومړی نوي توکي پخلنځي ته ولېږئ («ولېږئ KOT»)، بیا «تادیه واخلئ»
+msg_send_kot_then_pay	لومړی نوي توکي پخلنځي ته ولېږئ، بیا «تادیه واخلئ»
 msg_nothing_to_charge_price	د اخیستلو لپاره هېڅ نشته — په «مینو» کې دې توکو ته قیمت ورکړئ، یا په «ترتیبات» کې د ₹0 پلور ته اجازه ورکړئ
 msg_nothing_to_charge_kot	د اخیستلو لپاره هېڅ نشته — KOT ولېږئ، بیا «تادیه واخلئ» میز بندوي
 msg_closed_nothing_to_charge	{table} بند شو — د اخیستلو لپاره هېڅ نشته، میز خالي دی
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	د کارولو لپاره هېڅ نشته
 msg_till_redeem_cleared	په ټیل کې د ټکو، بټوې یا واؤچر کارونه لرې شوه
 msg_not_allowed_wallets	بټوو ته د پیسو اچولو اجازه نشته
 msg_not_allowed_vouchers	د واؤچرونو صادرولو اجازه نشته
-msg_who_paid	{who}: {amount} ورکړل شول
+msg_who_paid	د {who} له خوا د {amount} تادیه
 msg_who_settled_via	{who}: {amount} په {method} تصفیه شول
 msg_who_saved_sending	{who}: {amount} خوندي شول — کاونټر ته لېږل کېږي
 msg_advance_held	پېشکي {amount} په {method} · ساتل شوې {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	په {n} جلا بلونو ووېشل شو
 msg_fired_course	کورس 1 ولېږل شو
 msg_firing_course	کورس 1 لېږل کېږي…
 msg_tap_line_first	لومړی په ټکټ کې یوه کرښه کېکاږئ
-msg_line_not_on_order	دا کرښه لا د میز په فرمایش کې نشته — لومړی «ولېږئ KOT» کېکاږئ یا میز خلاص کړئ
+msg_line_not_on_order	دا کرښه لا د میز په فرمایش کې نشته — لومړی یې پخلنځي ته ولېږئ، یا میز خلاص کړئ
 msg_line_held	کرښه ونیول شوه
 msg_holding_line	کرښه نیول کېږي…
-msg_line_held_fire	کرښه ونیول شوه — «ولېږئ KOT» یې تر «د اور وژنې کورس» پورې پرېږدي
+msg_line_held_fire	کرښه ونیول شوه — تر «د اور وژنې کورس» پورې د پخلنځي له ټکټ څخه بهر پاتې کېږي
 msg_waiter_call_queued	ویټر ته زنګ په کتار کې دی
 msg_calling_waiter	ویټر ته زنګ وهل کېږي…
-msg_waiter_call_clear	ویټر ته زنګ په کتار کې دی — په «تالار» کې یې له «محلي عملیات» څخه پاک کړئ
+msg_waiter_call_clear	ویټر ته زنګ په کتار کې دی — خلاص زنګونه په «تالار» کې د «محلي عملیات» لاندې ښکاري
 msg_ticket_gone	ټکټ نور نشته
 msg_ticket_moved_on	ټکټ بل پړاو ته ولاړ
 msg_only_unsent_held	یوازې نه لېږل شوې کرښې نیول کېدای شي
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} لغوه شو — پخلنځی د لغوې پرچه ت
 msg_charged_again	{item} بیا حساب شو
 msg_complimentary	{item} وړیا دی (NC)
 msg_moved_to	{table} ته ولېږدول شو: {item}
-msg_print_cancelled_for	د {place} لپاره د لغوه شویو خوړو چاپ
-msg_print_again_for	د {place} لپاره بیا چاپ
-msg_send_kot_then_print	لومړی نوي توکي پخلنځي ته ولېږئ («ولېږئ KOT»)، بیا «بل چاپ کړئ»
+msg_print_cancelled_for	د {place} لپاره د لغوې پرچې چاپ
+msg_print_again_for	د {place} لپاره د KOT بیا چاپ
+msg_send_kot_then_print	لومړی نوي توکي پخلنځي ته ولېږئ، بیا «بل چاپ کړئ»
 msg_kot_on_its_way	د پخلنځي ټکټ لا د هټۍ وسیلې ته په لاره دی — کله چې ورسېږي، «بل چاپ کړئ»
 msg_bill_printed_customer	بل چاپ شو — کله چې پېرودونکی تادیه وکړي، تادیه واخلئ
 msg_merged_into	له {table} سره یوځای شو
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	په دې میز خلاص بل نشته
 msg_leave_one_item	په دې بل کې لږ تر لږه یو توکی پرېږدئ
 msg_table_no_running	په دې میز روان فرمایش نشته
 msg_table_running_merge	دا میز روان دی — د دوو میزونو د یوځای کولو لپاره «په هغې کې ګډ کړئ» وکاروئ
-msg_merge_into_running	له «په هغې کې ګډ کړئ» سره یې په روان میز کې یوځای کړئ — یا له «حرکت» سره یې خالي میز ته یوسئ
+msg_merge_into_running	هغه میز خالي دی — «دلته حرکت وکړئ» وکاروئ، یا «په هغې کې ګډ کړئ» په یوه روان میز وکاروئ
 msg_table_open_bill_settle	دا میز خلاص بل لري — لومړی یې تادیه واخلئ
 msg_nothing_on_table_bill	د دې میز په بل کې هېڅ نشته
-msg_unsent_table	په دې میز {unsent} خواړه لا پخلنځي ته نه دي رسېدلي — «ولېږئ KOT» (یا «د اور وژنې کورس»، یا یې لرې کړئ)، بیا «بل چاپ کړئ»
+msg_unsent_table	د دې میز {unsent} خواړه لا پخلنځي ته نه دي رسېدلي — ویې لېږئ (یا «د اور وژنې کورس»، یا یې لرې کړئ)، بیا «بل چاپ کړئ»
 msg_nothing_on_bill	په دې بل کې هېڅ نشته
-msg_unsent_order	په دې فرمایش کې {unsent} خواړه لا پخلنځي ته نه دي رسېدلي — «ولېږئ KOT» (یا یې لرې کړئ)، بیا «بل چاپ کړئ»
+msg_unsent_order	په دې فرمایش کې {unsent} خواړه لا پخلنځي ته نه دي رسېدلي — ویې لېږئ (یا یې لرې کړئ)، بیا «بل چاپ کړئ»
 msg_no_running_order_number	د شمېرې ورکولو لپاره روان فرمایش نشته
 msg_amounts_negative	مقدارونه منفي کېدای نه شي
 msg_not_allowed_opening_cash	د پیل نغدو پیسو د ټاکلو اجازه نشته
@@ -1792,3 +1792,4 @@ msg_item_not_found	توکی ونه موندل شو
 msg_open_report_first	لومړی یو راپور خلاص کړئ
 msg_csv_copied	CSV کاپي شو — په خپله سپریډشیټ کې یې پیسټ کړئ
 msg_cloud_unreachable	د Khaynjo کلاوډ د لاسرسي وړ نه دی — د انټرنېټ اړیکه وګورئ
+msg_ap_paid	د AP تادیه وشوه: {amount}
