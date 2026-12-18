@@ -212,6 +212,20 @@ snack_secs_ph	সেকনদ (3-60, সুকাংনি 10)
 snack_secs_save	আলেরত জরা মুথাংদি
 snack_secs_saved	আলেরত জরা মুথাংজাক খা — {n} সেকন
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	লকাল SMS
+sms_local_help	ফোনও: SMS Gateway খুল, নোয়া এপ নু অনুমতি দি, ৬ টা সংখ্যা নু কোড লিখ. একই Wi-Fi. ফোন জুড়া নাইলে SMS সারিত থাকি, কাউন্টার চালতি থাকি.
+sms_local_code_ph	৬ টা সংখ্যা নু অনুমতি কোড
+sms_local_pair	ফোন জুড়া
+sms_local_forget	ফোন বাংলাই
+sms_local_unpaired	ফোন জুড়া নাই — SMS সারিত
+sms_local_paired	জুড়া হই: {url}
+sms_local_server_only	দোকান নু ডিভাইসও SMS ফোন জুড়া
+sms_local_pairing	Wi-Fi ও ফোন নাগাই...
+sms_local_paired_ok	ফোন জুড়া হই. সারি নু SMS যাই.
+sms_local_forgotten	SMS ফোন বাংলাই. খবর সারিত থাকি.
+sms_local_bad_code	SMS Gateway নু ৬ টা সংখ্যা নু কোড লিখ
+sms_local_busy	ফোন আগে থেং নাগাই
+sms_local_not_allowed	SMS জুড়া সলাই নু অনুমতি নাই
 whatsapp_cloud_help	নিনি সাকনি Meta WhatsApp Cloud API ব্যবহার খ্লাইদি। whatsapp_business_messaging তঙনাই System User টোকেন সিনি খ্লাইদি (ড্যাশবোর্ডনি অস্থায়ী টোকেনরগ পাইথাকগ)। ও খবররগ ও Server অ সে তঙগ — কুবাংমা তিলসঅ বুফুরুবো নয়া। “নাজাকখা” হিনখে Meta আরজ নাখা, ফাইনাই ককতুমা মানখা হিন্নাই নয়া।
 whatsapp_phone_id_ph	ফোন নম্বর ID
 whatsapp_token_ph	এক্সেস টোকেন (অবন তনানি বাগুই খালি তনদি)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp বাই রহরদি
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	ফাইনাই WhatsApp ককতুমা মাননানি বাগুই চাজাকখা। ফোন নম্বর সে তঙমানি চাজাকমা নয়া।
 whatsapp_server_only	দুকাননি Server মানুইঅ WhatsApp সেট খ্লাইদি
+settings_sec_cloud	খায়ঞ্জো খাতা
 settings_sec_backup	বাচকুপ তেই কিফিলুই তুবুদি
+settings_cloud_help	ওনো ইমেইল আরো পাসওয়ার্ড বাই সাইন ইন খালাইদি। লাইভ ক্লাউড সিংক নি বাগই বো দুকানি খৗ জরা খালাইও। দুকানি তাবুকসা জরা খালাইয়া খাইলে মালিক নি PIN সিঙো।
 settings_sec_diag	বেমার সাইমানমানি
 settings_sec_privacy	গোপনীয়তা
 diag_privacy_help	লগস রক ও দেভিচে ও তংনাই. সিরিজাক ককরক (PIN, ককথাইরক) উঙুই তংনাই. দেভিচে নি ফাতারনি পাচকাগে শারে খলাইনানি বাগুই নিনি সুকাংনি সুমাই তাংমানি নাংনাই জরা জরা — তেই কাইসা ফান ফালজাকয়া এবা খরকসা সুকন রুজাকয়া.
@@ -932,8 +948,6 @@ cloud_forgot_sent	যদি সেই ইমেলের একটি অ্য�
 cloud_welcome	{user} · {plan} হিসাবে সাইন ইন করেছেন৷
 cloud_created	অ্যাকাউন্ট তৈরি করা হয়েছে। আপনি কখন পারেন তা যাচাই করতে আপনার ইমেল চেক করুন।
 cloud_cancel	বাতিল খাইদি
-settings_sec_cloud	খায়ঞ্জো খাতা
-settings_cloud_help	ওনো ইমেইল আরো পাসওয়ার্ড বাই সাইন ইন খালাইদি। লাইভ ক্লাউড সিংক নি বাগই বো দুকানি খৗ জরা খালাইও। দুকানি তাবুকসা জরা খালাইয়া খাইলে মালিক নি PIN সিঙো।
 cloud_phone_ph	হা নি কোড বাই ফোন (+91…)
 cloud_send_code	আংনি SMS বাই কোড থানদি
 cloud_code_ph	6 নম্বর নি কোড
@@ -942,6 +956,12 @@ cloud_sending_code	কোড থানগো…
 cloud_code_sent	কোড {phone} আ থানখা। সিং আ সোদি।
 cloud_continue_with	{provider} বাই খালাই থাংদি
 cloud_finish_in_browser	নিনি ব্রাউজার আ {provider} বাই সাইন ইন মাথাংদি…
+cloud_shop	ক্লাউড দোকান
+cloud_sign_out	সাইন আউট
+cloud_signed_out	সাইন আউট খাইজাক। তাবুক ও দুকানি ও দেভিচেনি সিংক উংয়া; ক্লাউডও বিনি কপি নারুকজাক।
+cloud_sign_out_shop_device	দুকানি মানুইঅ দুকান ন সাইন আউট খাইদি
+cloud_sign_out_owner_only	মালিক সিমি সে ও দুকান ন খায়ঞ্জো ক্লাউডনি সাইন আউট খলাইউই মান
+cloud_sign_out_nothing	ও দুকান খায়ঞ্জো ক্লাউডও সাইন ইন উংয়া
 unmark	মারক খিবি দি
 update_my_password	আনি পাসুওরদ কুতাল খাইদি
 update_my_pin	আনি সিগন-ইন কুতাল খলাই দি
@@ -1010,6 +1030,8 @@ feature_access_help	বহরক তাম উঙুই মান — উঙু�
 footer_local	থানি SQLite · মল বরুম বরুম কুরুই · চুমুই কুরুই
 fresh_book_khaynjo	কুতাল = মেনু খালি (মেনু নি উল দিশেস রুদি). বওক = তয়পে খাইমানি মানুইরক তেই সাব নুংন দেবত খলাইখা.
 fresh_selected	কুতাল খে চংজাক — কাতালগ কুরুই খে তংনাই. তিয়ার উং খে দনে ন তাপ খাই দি.
+owner_ready	মালিক তিয়ার — নিনি দুকান সেত খাইদি
+shop_ready	দুকান তিয়ার — নিনি বিজাপরক ফুআরজাক
 gross_word	কুপলাইসা
 how_start	নুং বাহাই খে চেংনা মুচুং?
 kot_print_help_khaynjo	ওন উংফুরু, নুং সেনদ খলাইমা জরাও খরকসা খরকসা খে বিনি KOT পাপের ন পরিনত খলাইও.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Item template rog
 items_tmpl_help	Nini menu bai chakhwi, category tei photo rog. Dokan ni setting tei staff rog jesa tongo osa tongnai.
 public_tmpl_help	Sabo bo download khlainai pha phaiwi menu rog. Kaisa internet nangnai.
 private_tmpl_help	Nini Khaynjo contact ni bisingo mani 12 digit code bai rakha khlaiwi customer menu rog.
-settings_sec_sms	লকাল SMS
-sms_local_help	ফোনও: SMS Gateway খুল, নোয়া এপ নু অনুমতি দি, ৬ টা সংখ্যা নু কোড লিখ. একই Wi-Fi. ফোন জুড়া নাইলে SMS সারিত থাকি, কাউন্টার চালতি থাকি.
-sms_local_code_ph	৬ টা সংখ্যা নু অনুমতি কোড
-sms_local_pair	ফোন জুড়া
-sms_local_forget	ফোন বাংলাই
-sms_local_unpaired	ফোন জুড়া নাই — SMS সারিত
-sms_local_paired	জুড়া হই: {url}
-sms_local_server_only	দোকান নু ডিভাইসও SMS ফোন জুড়া
-sms_local_pairing	Wi-Fi ও ফোন নাগাই...
-sms_local_paired_ok	ফোন জুড়া হই. সারি নু SMS যাই.
-sms_local_forgotten	SMS ফোন বাংলাই. খবর সারিত থাকি.
-sms_local_bad_code	SMS Gateway নু ৬ টা সংখ্যা নু কোড লিখ
-sms_local_busy	ফোন আগে থেং নাগাই
-sms_local_not_allowed	SMS জুড়া সলাই নু অনুমতি নাই
-cloud_shop	ক্লাউড দোকান
-cloud_sign_out	সাইন আউট
-cloud_signed_out	সাইন আউট খাইজাক। তাবুক ও দুকানি ও দেভিচেনি সিংক উংয়া; ক্লাউডও বিনি কপি নারুকজাক।
-owner_ready	মালিক তিয়ার — নিনি দুকান সেত খাইদি
-shop_ready	দুকান তিয়ার — নিনি বিজাপরক ফুআরজাক
-cloud_sign_out_shop_device	দুকানি মানুইঅ দুকান ন সাইন আউট খাইদি
-cloud_sign_out_owner_only	মালিক সিমি সে ও দুকান ন খায়ঞ্জো ক্লাউডনি সাইন আউট খলাইউই মান
-cloud_sign_out_nothing	ও দুকান খায়ঞ্জো ক্লাউডও সাইন ইন উংয়া
 msg_storage_not_ready	স্টোরেজ তিয়ার উংয়া
 msg_storage_restart	স্টোরেজ তিয়ার উংয়া — আপ ন তেইসা চালু খাইদি
 msg_staff_name_needed	সামুং তাংনাইনি মুং এবা সুনামনাই মুং সুইদি, এবা লিস্টনি চংদি
@@ -1749,7 +1749,6 @@ msg_right_reprint	বিল তেইসা চাপমানি
 msg_right_discount	ডিসকাউন্ট রুমানি
 msg_table_not_found	মেজা মানয়া
 msg_kitchen_not_allowed	চানানোক সুনামনানি অনুমতি কুরুই: {name}
-msg_tables_kitchen_off	চানানোকও টিকিট রহরনা বাগুই «সেটিং»ও «মেজলা তেই চামুং নক» ওন খাইদি
 msg_nothing_new_to_send	রহরনা বাগুই কুতাল মুংসা ফান কুরুই — পুইলা আইটেম তাপ খাইদি
 msg_no_combo_scheme	আব আইটেমনি বাগুই থিক খাইজাক কম্বো স্কিম কুরুই
 msg_combo_item_not_found	কম্বোনি আইটেম মানয়া
@@ -1789,6 +1788,49 @@ msg_owner_business_day	মালিক সিমি সে বেপারনি
 msg_item_not_found	আইটেম মানয়া
 msg_open_report_first	পুইলা রিপোর্ট কাইসা খুলকদি
 msg_csv_copied	CSV কপি খাইজাক — নিনি স্প্রেডশিটও পেস্ট খাইদি
+msg_not_allowed_add_parties	পারতয় সেৰখানানি অনুমতি কুরুই
+msg_not_allowed_edit_parties	পারতয় সিমায়খানানি অনুমতি কুরুই
+msg_not_allowed_delete_parties	পারতয় মুচ্খানানি অনুমতি কুরুই
+msg_not_allowed_credit_limits	ক্রেডিট সীমা সেট খলাইনানি অনুমতি কুরুই
+msg_not_allowed_settle_payables	চেকলাইনি টাকা বনখলাইনানি অনুমতি কুরুই
+msg_not_allowed_crm	CRM ক্যাম্পেইন চলাইনানি অনুমতি কুরুই
+msg_not_allowed_manage_items	আইটেম মেনেজ খলাইনানি অনুমতি কুরুই
+msg_not_allowed_import_parties	পারতয় CSV তুবুদিনানি অনুমতি কুরুই
+msg_not_allowed_import_menu	মেনু CSV তুবুদিনানি অনুমতি কুরুই
+msg_not_allowed_import_aggregator	অ্যাগ্রিগেটর অর্ডার তুবুদিনানি অনুমতি কুরুই
+msg_not_allowed_change_stock	স্টক সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_record_purchases	কেনাকাটা রেকর্ড খলাইনানি অনুমতি কুরুই
+msg_not_allowed_bill_format	বিল ফরম্যাট সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_kot_format	KOT ফরম্যাট সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_datetime_appearance	তারিখ আর সময় দেখানো সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_manage_schemes	স্কিম মেনেজ খলাইনানি অনুমতি কুরুই
+msg_not_allowed_manage_tables	টেবিল মেনেজ খলাইনানি অনুমতি কুরুই
+msg_not_allowed_manage_stations	রান্নাঘৰ স্টেশন মেনেজ খলাইনানি অনুমতি কুরুই
+msg_not_allowed_manage_waitlist	ওয়েটলিস্ট মেনেজ খলাইনানি অনুমতি কুরুই
+msg_not_allowed_reconcile_bank	বেংক চলাচল মিলাইনানি অনুমতি কুরুই
+msg_not_allowed_manage_units	ইউনিট মেনেজ খলাইনানি অনুমতি কুরুই
+msg_not_allowed_kot_autoprint	KOT অটো-প্রিন্ট সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_sidebar	সাইডবার সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_bill_print_size	বিল প্রিন্ট সাইজ সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_content_width	কন্টেন্ট প্রস্থ সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_test_page	টেস্ট পেজ প্রিন্ট খলাইনানি অনুমতি কুরুই
+msg_not_allowed_history_clearing	ইতিহাস ক্লিয়ারিং সুলাইনানি অনুমতি কুরুই
+msg_not_allowed_save_backup	ব্যাকআপ কপি সেভ খলাইনানি অনুমতি কুরুই
+msg_not_allowed_create_backup	ব্যাকআপ বানাইনানি অনুমতি কুরুই
+msg_owner_currency	কারেন্সি মালিক সিমি সুলাইউই মান
+msg_owner_cloud_wipe	ক্লাউড ওয়াইপ পলিসি মালিক সিমি সেট খলাইউই মান
+msg_owner_country_pack	হাসতেনি পাচক মালিক সিমি সুলাইউই মান
+msg_owner_tax_pricing	ট্যাক্স প্রাইসিং মালিক সিমি সুলাইউই মান
+msg_owner_tax_labels	টিলত ট্যাক্স লেবেল মালিক সিমি সুলাইউই মান
+msg_owner_tax_invoice	টিলত ট্যাক্স ইনভইচ মালিক সিমি সুলাইউই মান
+msg_owner_payment_methods	পেমেন্ট পদ্ধতি মালিক সিমি সুলাইউই মান
+msg_owner_business_id	বেপারনি আইডি মালিক সিমি সেট খলাইউই মান
+msg_owner_upi	UPI বিবরণ মালিক সিমি সুলাইউই মান
+msg_owner_payment_qr	পেমেন্ট QR মালিক সিমি সুলাইউই মান
+msg_owner_emergency_unlock_set	জরুরি আনলক PIN মালিক সিমি সেট খলাইউই মান
+msg_owner_emergency_unlock_clear	জরুরি আনলক PIN মালিক সিমি ক্লিয়ার খলাইউই মান
+msg_owner_emergency_server_set	জরুরি সার্ভার লগইন মালিক সিমি সেট খলাইউই মান
+msg_owner_emergency_server_clear	জরুরি সার্ভার লগইন মালিক সিমি ক্লিয়ার খলাইউই মান
 msg_cloud_unreachable	খায়ঞ্জো ক্লাউড সোক ফাই য়া — ইন্টারনেট কুরুংজাক নাইদি
 msg_ap_paid	আপ: চুং {amount} রুখা
 waiter_call_clear	ওয়েটারন রিংমানি সুকাকদি

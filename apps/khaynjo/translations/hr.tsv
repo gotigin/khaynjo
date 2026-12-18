@@ -212,6 +212,20 @@ snack_secs_ph	Sekunde (3–60, zadano 10)
 snack_secs_save	Spremi trajanje upozorenja
 snack_secs_saved	Trajanje upozorenja spremljeno — {n} sekundi
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Lokalni SMS
+sms_local_help	Na telefonu: otvorite SMS Gateway, dopustite novu aplikaciju, upišite 6-znamenkasti kod. Isti Wi-Fi. Bez telefona SMS ostaje u redu, a pult radi dalje.
+sms_local_code_ph	6-znamenkasti kod dopuštenja
+sms_local_pair	Upari telefon
+sms_local_forget	Zaboravi telefon
+sms_local_unpaired	Nema uparenog telefona — SMS ostaje u redu
+sms_local_paired	Upareno: {url}
+sms_local_server_only	Uparite SMS telefon na uređaju trgovine
+sms_local_pairing	Tražim telefon na Wi-Fi mreži...
+sms_local_paired_ok	Telefon je uparen. SMS iz reda će otići.
+sms_local_forgotten	SMS telefon je zaboravljen. Poruke ostaju u redu.
+sms_local_bad_code	Upišite 6-znamenkasti kod iz SMS Gateway
+sms_local_busy	Telefon se već traži
+sms_local_not_allowed	Nije dopušteno mijenjati SMS uparivanje
 whatsapp_cloud_help	Koristite vlastiti Meta WhatsApp Cloud API. Izradite System User token s whatsapp_business_messaging (privremeni tokeni s nadzorne ploče istječu). Podaci ostaju samo na ovom Serveru — nikad na dodatnim blagajnama. „Prihvaćeno” znači da je Meta preuzela zahtjev, a ne da ga je gost primio.
 whatsapp_phone_id_ph	ID telefonskog broja
 whatsapp_token_ph	Pristupni token (ostavite prazno da ostane isti)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Pošalji putem WhatsAppa
 whatsapp_consent	WhatsApp U redu
 whatsapp_consent_help	Gost je pristao primati WhatsApp poruke. Sam broj telefona nije pristanak.
 whatsapp_server_only	Postavite WhatsApp na uređaju Server lokala
+settings_sec_cloud	Khaynjo račun
 settings_sec_backup	Sigurnosna kopija i povrat
+settings_cloud_help	Ovdje se prijavite e-poštom i lozinkom. Povezuje ovu trgovinu za sinkronizaciju s oblakom uživo. PIN vlasnika traži se ako trgovina još nije povezana.
 settings_sec_diag	Dijagnostika
 settings_sec_privacy	Privatnost
 diag_privacy_help	Zapisnici ostaju na ovom uređaju. Tajne (PIN, lozinke) se nikad ne spremaju. Dijeljenje paketa izvan uređaja svaki put treba vaše izričito odobrenje — nikad se ne prodaje ni ne daje trećima.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Ako ta e-pošta ima račun, veza za poništavanje je na putu.
 cloud_welcome	Prijavljeni kao {user} · {plan}
 cloud_created	Račun kreiran. Provjerite svoju e-poštu da potvrdite kada budete mogli.
 cloud_cancel	Otkazati
-settings_sec_cloud	Khaynjo račun
-settings_cloud_help	Ovdje se prijavite e-poštom i lozinkom. Povezuje ovu trgovinu za sinkronizaciju s oblakom uživo. PIN vlasnika traži se ako trgovina još nije povezana.
 cloud_phone_ph	Telefon s pozivnim brojem (+91…)
 cloud_send_code	Pošalji mi kod SMS-om
 cloud_code_ph	6-znamenkasti kod
@@ -942,6 +956,12 @@ cloud_sending_code	Slanje koda...
 cloud_code_sent	Kod je poslan na {phone}. Unesite ga ispod.
 cloud_continue_with	Nastavi s {provider}
 cloud_finish_in_browser	Dovršite prijavu s {provider} u pregledniku...
+cloud_shop	Trgovina u oblaku
+cloud_sign_out	Odjava
+cloud_signed_out	Odjavljeni ste. Ova se trgovina više ne sinkronizira s ovog uređaja; njezina kopija u oblaku ostaje sačuvana.
+cloud_sign_out_shop_device	Odjavite lokal na uređaju lokala
+cloud_sign_out_owner_only	Samo Vlasnik može odjaviti ovaj lokal iz Khaynjo oblaka
+cloud_sign_out_nothing	Ovaj lokal nije prijavljen u Khaynjo oblak
 unmark	Makni oznaku
 update_my_password	Ažuriraj moju lozinku
 update_my_pin	Ažuriraj moju prijavu
@@ -1010,6 +1030,8 @@ feature_access_help	Što mogu otvoriti — nije obavezno; posao iznad već posta
 footer_local	Lokalni SQLite · Zauvijek besplatno · Bez oblaka
 fresh_book_khaynjo	Ispočetka = prazan jelovnik (jela dodajte kasnije u Jelovniku). Knjiga = ispod upišite početne stavke i tko vam duguje.
 fresh_selected	Odabrano ispočetka — katalog ostaje prazan. Dodirnite Gotovo kad ste spremni.
+owner_ready	Vlasnik spreman — postavite svoj lokal
+shop_ready	Lokal spreman — vaše knjige su otvorene
 gross_word	Bruto
 how_start	Kako želite početi?
 kot_print_help_khaynjo	Kad je uključeno, svaka kuhinja ispisuje svoj KOT čim dodirnete Pošalji.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Predlošci stavki
 items_tmpl_help	Jela, kategorije i fotografije za vaš jelovnik. Postavke trgovine i osoblje ostaju nepromijenjeni.
 public_tmpl_help	Početni jelovnici koje svatko može preuzeti. Internet je potreban jednom.
 private_tmpl_help	Klijentski jelovnici zaključani 12-znamenkastim kodom od vašeg Khaynjo kontakta.
-settings_sec_sms	Lokalni SMS
-sms_local_help	Na telefonu: otvorite SMS Gateway, dopustite novu aplikaciju, upišite 6-znamenkasti kod. Isti Wi-Fi. Bez telefona SMS ostaje u redu, a pult radi dalje.
-sms_local_code_ph	6-znamenkasti kod dopuštenja
-sms_local_pair	Upari telefon
-sms_local_forget	Zaboravi telefon
-sms_local_unpaired	Nema uparenog telefona — SMS ostaje u redu
-sms_local_paired	Upareno: {url}
-sms_local_server_only	Uparite SMS telefon na uređaju trgovine
-sms_local_pairing	Tražim telefon na Wi-Fi mreži...
-sms_local_paired_ok	Telefon je uparen. SMS iz reda će otići.
-sms_local_forgotten	SMS telefon je zaboravljen. Poruke ostaju u redu.
-sms_local_bad_code	Upišite 6-znamenkasti kod iz SMS Gateway
-sms_local_busy	Telefon se već traži
-sms_local_not_allowed	Nije dopušteno mijenjati SMS uparivanje
-cloud_shop	Trgovina u oblaku
-cloud_sign_out	Odjava
-cloud_signed_out	Odjavljeni ste. Ova se trgovina više ne sinkronizira s ovog uređaja; njezina kopija u oblaku ostaje sačuvana.
-owner_ready	Vlasnik spreman — postavite svoj lokal
-shop_ready	Lokal spreman — vaše knjige su otvorene
-cloud_sign_out_shop_device	Odjavite lokal na uređaju lokala
-cloud_sign_out_owner_only	Samo Vlasnik može odjaviti ovaj lokal iz Khaynjo oblaka
-cloud_sign_out_nothing	Ovaj lokal nije prijavljen u Khaynjo oblak
 msg_storage_not_ready	Baza podataka nije spremna
 msg_storage_restart	Baza podataka nije spremna — ponovno pokrenite aplikaciju
 msg_staff_name_needed	Upišite ime ili korisničko ime ili odaberite osobu s popisa
@@ -1749,7 +1749,6 @@ msg_right_reprint	Ponovni ispis računa
 msg_right_discount	Davanje popusta
 msg_table_not_found	Stol nije pronađen
 msg_kitchen_not_allowed	Nije dopušteno koristiti kuhinju: {name}
-msg_tables_kitchen_off	Za slanje kuhinjskih listića uključite «Stolovi i kuhinja» u «Postavke»
 msg_nothing_new_to_send	Nema ničeg novog za slanje — prvo dodirnite stavke
 msg_no_combo_scheme	Za tu stavku nema fiksne kombinacije
 msg_combo_item_not_found	Stavka kombinacije nije pronađena
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Poslovni dan može promijeniti samo Vlasnik
 msg_item_not_found	Stavka nije pronađena
 msg_open_report_first	Prvo otvorite izvješće
 msg_csv_copied	CSV kopiran — zalijepite ga u proračunsku tablicu
+msg_not_allowed_add_parties	Nemate ovlasti za dodavanje stranaka
+msg_not_allowed_edit_parties	Nemate ovlasti za uređivanje stranaka
+msg_not_allowed_delete_parties	Nemate ovlasti za brisanje stranaka
+msg_not_allowed_credit_limits	Nemate ovlasti za postavljanje kreditnih limita
+msg_not_allowed_settle_payables	Nemate ovlasti za podmirenje obveza
+msg_not_allowed_crm	Nemate ovlasti za pokretanje CRM kampanja
+msg_not_allowed_manage_items	Nemate ovlasti za upravljanje artiklima
+msg_not_allowed_import_parties	Nemate ovlasti za uvoz stranaka
+msg_not_allowed_import_menu	Nemate ovlasti za uvoz CSV izbornika
+msg_not_allowed_import_aggregator	Nemate ovlasti za uvoz narudžbi agregatora
+msg_not_allowed_change_stock	Nemate ovlasti za promjenu zaliha
+msg_not_allowed_record_purchases	Nemate ovlasti za evidentiranje nabave
+msg_not_allowed_bill_format	Nemate ovlasti za promjenu formata računa
+msg_not_allowed_kot_format	Nemate ovlasti za promjenu KOT formata
+msg_not_allowed_datetime_appearance	Nemate ovlasti za promjenu prikaza datuma i vremena
+msg_not_allowed_manage_schemes	Nemate ovlasti za upravljanje shemama
+msg_not_allowed_manage_tables	Nemate ovlasti za upravljanje stolovima
+msg_not_allowed_manage_stations	Nemate ovlasti za upravljanje kuhinjskim postajama
+msg_not_allowed_manage_waitlist	Nemate ovlasti za upravljanje listom čekanja
+msg_not_allowed_reconcile_bank	Nemate ovlasti za usklađivanje bankovnih prometa
+msg_not_allowed_manage_units	Nemate ovlasti za upravljanje jedinicama
+msg_not_allowed_kot_autoprint	Nemate ovlasti za promjenu automatskog ispisa KOT-a
+msg_not_allowed_sidebar	Nemate ovlasti za promjenu bočne trake
+msg_not_allowed_bill_print_size	Nemate ovlasti za promjenu veličine ispisa računa
+msg_not_allowed_content_width	Nemate ovlasti za promjenu širine sadržaja
+msg_not_allowed_test_page	Nemate ovlasti za ispis testne stranice
+msg_not_allowed_history_clearing	Nemate ovlasti za promjenu brisanja povijesti
+msg_not_allowed_save_backup	Nemate ovlasti za spremanje sigurnosne kopije
+msg_not_allowed_create_backup	Nemate ovlasti za stvaranje sigurnosne kopije
+msg_owner_currency	Valutu može promijeniti samo Vlasnik
+msg_owner_cloud_wipe	Pravila brisanja u oblaku može postaviti samo Vlasnik
+msg_owner_country_pack	Paket zemlje može promijeniti samo Vlasnik
+msg_owner_tax_pricing	Porezno određivanje cijena može promijeniti samo Vlasnik
+msg_owner_tax_labels	Oznake poreza na blagajni može promijeniti samo Vlasnik
+msg_owner_tax_invoice	Porezni račun na blagajni može promijeniti samo Vlasnik
+msg_owner_payment_methods	Načine plaćanja može promijeniti samo Vlasnik
+msg_owner_business_id	ID poslovanja može postaviti samo Vlasnik
+msg_owner_upi	UPI podatke može promijeniti samo Vlasnik
+msg_owner_payment_qr	QR za plaćanje može promijeniti samo Vlasnik
+msg_owner_emergency_unlock_set	PIN za hitno otključavanje može postaviti samo Vlasnik
+msg_owner_emergency_unlock_clear	PIN za hitno otključavanje može obrisati samo Vlasnik
+msg_owner_emergency_server_set	Hitnu prijavu na poslužitelj može postaviti samo Vlasnik
+msg_owner_emergency_server_clear	Hitnu prijavu na poslužitelj može obrisati samo Vlasnik
 msg_cloud_unreachable	Khaynjo oblak nije dostupan — provjerite internetsku vezu
 msg_ap_paid	Plaćeno AP: {amount}
 waiter_call_clear	Ukloni poziv konobara

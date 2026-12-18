@@ -212,6 +212,20 @@ snack_secs_ph	ثوانٍ (3–60، الافتراضي 10)
 snack_secs_save	حفظ مدة التنبيه
 snack_secs_saved	حُفظت مدة التنبيه — {n} ثانية
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	رسائل SMS المحلية
+sms_local_help	على الهاتف: افتح SMS Gateway، اسمح لتطبيق جديد، ثم اكتب الرمز من 6 أرقام هنا. نفس شبكة Wi-Fi. بلا هاتف مقترن تبقى الرسائل في الانتظار ويستمر الصندوق.
+sms_local_code_ph	رمز السماح من 6 أرقام
+sms_local_pair	إقران الهاتف
+sms_local_forget	نسيان الهاتف
+sms_local_unpaired	لا هاتف مقترن — تبقى الرسائل في الانتظار
+sms_local_paired	مقترن: {url}
+sms_local_server_only	أقرن هاتف الرسائل على جهاز المتجر
+sms_local_pairing	جارٍ البحث عن الهاتف على Wi-Fi...
+sms_local_paired_ok	تم إقران الهاتف. ستُرسل الرسائل المنتظرة.
+sms_local_forgotten	نُسي هاتف الرسائل. تبقى الرسائل في الانتظار.
+sms_local_bad_code	أدخل الرمز من 6 أرقام من SMS Gateway
+sms_local_busy	البحث عن الهاتف جارٍ بالفعل
+sms_local_not_allowed	غير مسموح بتغيير إقران الرسائل
 whatsapp_cloud_help	استخدم واجهة Meta WhatsApp Cloud API الخاصة بك. أنشئ رمز System User يتضمن whatsapp_business_messaging (رموز لوحة التحكم المؤقتة تنتهي صلاحيتها). تبقى هذه البيانات على هذا الخادم فقط — وليس على الكاونترات الإضافية أبداً. “مقبول” يعني أن Meta استلمت الطلب، لا أن الضيف استلم الرسالة.
 whatsapp_phone_id_ph	معرّف رقم الهاتف
 whatsapp_token_ph	رمز الوصول (اتركه فارغاً للإبقاء عليه)
@@ -226,7 +240,9 @@ whatsapp_send_bill	إرسال عبر WhatsApp
 whatsapp_consent	WhatsApp حسناً
 whatsapp_consent_help	وافق الضيف على استلام رسائل WhatsApp. رقم الهاتف وحده ليس موافقة.
 whatsapp_server_only	اضبط WhatsApp على جهاز خادم المتجر
+settings_sec_cloud	حساب Khaynjo
 settings_sec_backup	النسخ الاحتياطي واستعادة البيانات
+settings_cloud_help	سجّل الدخول هنا بالبريد الإلكتروني وكلمة المرور. يربط هذا المتجر بالمزامنة السحابية المباشرة. يُطلب PIN المالك إذا لم يكن المتجر مربوطًا بعد.
 settings_sec_diag	التشخيص
 settings_sec_privacy	الخصوصية
 diag_privacy_help	تظل السجلات على هذا الجهاز. لا يتم تخزين الأسرار (كلمة المرور، كلمات المرور). يتطلب مشاركة حزمة خارج الجهاز موافقتك الصريحة في كل مرة — ولا تُباع أو تُعطى لأطراف ثالثة.
@@ -932,8 +948,6 @@ cloud_forgot_sent	إذا كان لهذا البريد حساب، فرابط إع
 cloud_welcome	تم تسجيل الدخول باسم {user} · {plan}
 cloud_created	تم إنشاء الحساب. تحقق من بريدك للتحقق عندما تستطيع.
 cloud_cancel	إلغاء
-settings_sec_cloud	حساب Khaynjo
-settings_cloud_help	سجّل الدخول هنا بالبريد الإلكتروني وكلمة المرور. يربط هذا المتجر بالمزامنة السحابية المباشرة. يُطلب PIN المالك إذا لم يكن المتجر مربوطًا بعد.
 cloud_phone_ph	الهاتف مع رمز الدولة (+91…)
 cloud_send_code	أرسل لي رمزًا برسالة نصية
 cloud_code_ph	رمز من 6 أرقام
@@ -942,6 +956,12 @@ cloud_sending_code	جارٍ إرسال الرمز…
 cloud_code_sent	أُرسل الرمز إلى {phone}. أدخله أدناه.
 cloud_continue_with	المتابعة باستخدام {provider}
 cloud_finish_in_browser	أكمل تسجيل الدخول باستخدام {provider} في متصفحك…
+cloud_shop	المتجر السحابي
+cloud_sign_out	تسجيل الخروج
+cloud_signed_out	تم تسجيل الخروج. لم يعد هذا المتجر يتزامن من هذا الجهاز؛ ونسخته في السحابة محفوظة.
+cloud_sign_out_shop_device	سجّل خروج المتجر على جهاز المتجر
+cloud_sign_out_owner_only	المالك وحده يستطيع تسجيل خروج هذا المتجر من سحابة Khaynjo
+cloud_sign_out_nothing	هذا المتجر لم يسجّل الدخول إلى سحابة Khaynjo
 unmark	إلغاء التعليم
 update_my_password	غيّر كلمة مروري
 update_my_pin	غيّر رمزي
@@ -1010,6 +1030,8 @@ feature_access_help	وصول ميزات الموظف المحدد (اضغط بع
 footer_local	SQLite محلي · مجاني للأبد · بلا سحابة
 fresh_book_khaynjo	جديد = قائمة فارغة (أضف الأصناف لاحقًا في القائمة). دفتر = اكتب الأصناف الافتتاحية ومن يَدين لك أدناه.
 fresh_selected	تم اختيار «جديد» — يبقى الكتالوج فارغاً. اضغط «تم» عندما تكون جاهزاً.
+owner_ready	المالك جاهز — قم بإعداد متجرك
+shop_ready	المتجر جاهز — دفاترك مفتوحة
 gross_word	الإجمالي
 how_start	كيف تريد أن تبدأ؟
 kot_print_help_khaynjo	عندما يُرسل KOT — عند الكاونتر أو من جهاز النادل — تُطبع ورقة المطبخ هنا بنفسها.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	قوالب الأصناف
 items_tmpl_help	أطباق وفئات وصور لقائمتك. تبقى إعدادات المتجر والموظفون كما هم.
 public_tmpl_help	قوائم بداية يمكن لأي شخص تنزيلها. تحتاج إلى الإنترنت مرة واحدة.
 private_tmpl_help	قوائم عملاء محمية برمز من 12 رقمًا من جهة اتصالك في Khaynjo.
-settings_sec_sms	رسائل SMS المحلية
-sms_local_help	على الهاتف: افتح SMS Gateway، اسمح لتطبيق جديد، ثم اكتب الرمز من 6 أرقام هنا. نفس شبكة Wi-Fi. بلا هاتف مقترن تبقى الرسائل في الانتظار ويستمر الصندوق.
-sms_local_code_ph	رمز السماح من 6 أرقام
-sms_local_pair	إقران الهاتف
-sms_local_forget	نسيان الهاتف
-sms_local_unpaired	لا هاتف مقترن — تبقى الرسائل في الانتظار
-sms_local_paired	مقترن: {url}
-sms_local_server_only	أقرن هاتف الرسائل على جهاز المتجر
-sms_local_pairing	جارٍ البحث عن الهاتف على Wi-Fi...
-sms_local_paired_ok	تم إقران الهاتف. ستُرسل الرسائل المنتظرة.
-sms_local_forgotten	نُسي هاتف الرسائل. تبقى الرسائل في الانتظار.
-sms_local_bad_code	أدخل الرمز من 6 أرقام من SMS Gateway
-sms_local_busy	البحث عن الهاتف جارٍ بالفعل
-sms_local_not_allowed	غير مسموح بتغيير إقران الرسائل
-cloud_shop	المتجر السحابي
-cloud_sign_out	تسجيل الخروج
-cloud_signed_out	تم تسجيل الخروج. لم يعد هذا المتجر يتزامن من هذا الجهاز؛ ونسخته في السحابة محفوظة.
-owner_ready	المالك جاهز — قم بإعداد متجرك
-shop_ready	المتجر جاهز — دفاترك مفتوحة
-cloud_sign_out_shop_device	سجّل خروج المتجر على جهاز المتجر
-cloud_sign_out_owner_only	المالك وحده يستطيع تسجيل خروج هذا المتجر من سحابة Khaynjo
-cloud_sign_out_nothing	هذا المتجر لم يسجّل الدخول إلى سحابة Khaynjo
 msg_storage_not_ready	قاعدة البيانات غير جاهزة
 msg_storage_restart	قاعدة البيانات غير جاهزة — أعد تشغيل التطبيق
 msg_staff_name_needed	اكتب اسم الموظف أو معرف الدخول، أو اختر من القائمة
@@ -1749,7 +1749,6 @@ msg_right_reprint	طباعة الفاتورة مرة أخرى
 msg_right_discount	إعطاء خصم
 msg_table_not_found	الطاولة غير موجودة
 msg_kitchen_not_allowed	غير مسموح باستخدام المطبخ: {name}
-msg_tables_kitchen_off	فعّل «الطاولات والمطبخ» في «الإعدادات» لإرسال تذاكر المطبخ
 msg_nothing_new_to_send	لا جديد للإرسال — انقر على الأصناف أولاً
 msg_no_combo_scheme	لا يوجد عرض كومبو ثابت لهذا الصنف
 msg_combo_item_not_found	صنف الكومبو غير موجود
@@ -1789,6 +1788,49 @@ msg_owner_business_day	المالك وحده يمكنه تغيير يوم الع
 msg_item_not_found	الصنف غير موجود
 msg_open_report_first	افتح تقريراً أولاً
 msg_csv_copied	تم نسخ CSV — الصقه في جدول البيانات
+msg_not_allowed_add_parties	غير مسموح بإضافة الأطراف
+msg_not_allowed_edit_parties	غير مسموح بتعديل الأطراف
+msg_not_allowed_delete_parties	غير مسموح بحذف الأطراف
+msg_not_allowed_credit_limits	غير مسموح بتحديد حدود الائتمان
+msg_not_allowed_settle_payables	غير مسموح بتسوية المستحقات
+msg_not_allowed_crm	غير مسموح بتشغيل حملات CRM
+msg_not_allowed_manage_items	غير مسموح بإدارة الأصناف
+msg_not_allowed_import_parties	غير مسموح باستيراد الأطراف
+msg_not_allowed_import_menu	غير مسموح باستيراد قائمة CSV
+msg_not_allowed_import_aggregator	غير مسموح باستيراد طلبات المجمّع
+msg_not_allowed_change_stock	غير مسموح بتغيير المخزون
+msg_not_allowed_record_purchases	غير مسموح بتسجيل المشتريات
+msg_not_allowed_bill_format	غير مسموح بتغيير تنسيق الفاتورة
+msg_not_allowed_kot_format	غير مسموح بتغيير تنسيق KOT
+msg_not_allowed_datetime_appearance	غير مسموح بتغيير مظهر التاريخ والوقت
+msg_not_allowed_manage_schemes	غير مسموح بإدارة الخطط
+msg_not_allowed_manage_tables	غير مسموح بإدارة الطاولات
+msg_not_allowed_manage_stations	غير مسموح بإدارة محطات المطبخ
+msg_not_allowed_manage_waitlist	غير مسموح بإدارة قائمة الانتظار
+msg_not_allowed_reconcile_bank	غير مسموح بتسوية حركات البنك
+msg_not_allowed_manage_units	غير مسموح بإدارة الوحدات
+msg_not_allowed_kot_autoprint	غير مسموح بتغيير الطباعة التلقائية لـ KOT
+msg_not_allowed_sidebar	غير مسموح بتغيير الشريط الجانبي
+msg_not_allowed_bill_print_size	غير مسموح بتغيير حجم طباعة الفاتورة
+msg_not_allowed_content_width	غير مسموح بتغيير عرض المحتوى
+msg_not_allowed_test_page	غير مسموح بطباعة صفحة اختبار
+msg_not_allowed_history_clearing	غير مسموح بتغيير مسح السجل
+msg_not_allowed_save_backup	غير مسموح بحفظ نسخة احتياطية
+msg_not_allowed_create_backup	غير مسموح بإنشاء نسخة احتياطية
+msg_owner_currency	المالك وحده يمكنه تغيير العملة
+msg_owner_cloud_wipe	المالك وحده يمكنه ضبط سياسة مسح السحابة
+msg_owner_country_pack	المالك وحده يمكنه تغيير حزمة البلد
+msg_owner_tax_pricing	المالك وحده يمكنه تغيير تسعير الضريبة
+msg_owner_tax_labels	المالك وحده يمكنه تغيير تسميات الضريبة على الصندوق
+msg_owner_tax_invoice	المالك وحده يمكنه تغيير فاتورة الضريبة على الصندوق
+msg_owner_payment_methods	المالك وحده يمكنه تغيير طرق الدفع
+msg_owner_business_id	المالك وحده يمكنه تعيين معرّف النشاط
+msg_owner_upi	المالك وحده يمكنه تغيير تفاصيل UPI
+msg_owner_payment_qr	المالك وحده يمكنه تغيير رمز QR للدفع
+msg_owner_emergency_unlock_set	المالك وحده يمكنه تعيين رقم PIN لفتح الطوارئ
+msg_owner_emergency_unlock_clear	المالك وحده يمكنه مسح رقم PIN لفتح الطوارئ
+msg_owner_emergency_server_set	المالك وحده يمكنه تعيين تسجيل دخول خادم الطوارئ
+msg_owner_emergency_server_clear	المالك وحده يمكنه مسح تسجيل دخول خادم الطوارئ
 msg_cloud_unreachable	تعذّر الوصول إلى سحابة Khaynjo — تحقق من الاتصال بالإنترنت
 msg_ap_paid	تم دفع AP بمبلغ {amount}
 waiter_call_clear	مسح استدعاء النادل

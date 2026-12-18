@@ -212,6 +212,20 @@ snack_secs_ph	Imizuzwana (3–60, esisiseko 10)
 snack_secs_save	Gcina ixesha lesilumkiso
 snack_secs_saved	Ixesha lesilumkiso ligciniwe — imizuzwana {n}
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	I-SMS yendawo
+sms_local_help	Kwifowuni: vula i-SMS Gateway, vumela i-app entsha, bhala ikhowudi yamanani ama-6. I-Wi-Fi enye. Ngaphandle kwefowuni i-SMS ihlala emgceni, ikhawuntara iqhubeka.
+sms_local_code_ph	Ikhowudi yemvume yamanani ama-6
+sms_local_pair	Dibanisa ifowuni
+sms_local_forget	Libala ifowuni
+sms_local_unpaired	Akukho fowuni idityanisiweyo — i-SMS isemgceni
+sms_local_paired	Idityanisiwe: {url}
+sms_local_server_only	Dibanisa ifowuni ye-SMS kwisixhobo sevenkile
+sms_local_pairing	Kukhangelwa ifowuni kwi-Wi-Fi...
+sms_local_paired_ok	Ifowuni idityanisiwe. I-SMS esemgceni iya kuhamba.
+sms_local_forgotten	Ifowuni ye-SMS ilityelwe. Imiyalezo ihlala emgceni.
+sms_local_bad_code	Bhala ikhowudi yamanani ama-6 evela kwi-SMS Gateway
+sms_local_busy	Ifowuni sele ikhangelwa
+sms_local_not_allowed	Akuvumelekanga ukutshintsha ukudibanisa kwe-SMS
 whatsapp_cloud_help	Sebenzisa eyakho i-Meta WhatsApp Cloud API. Yenza ithokheni ye-System User ene-whatsapp_business_messaging (iithokheni zexeshana zedeshibhodi ziyaphelelwa). Iinkcukacha zihlala kule seva kuphela — azize zibe kwezinye iikhawuntara. “Yamkelwe” kuthetha ukuba i-Meta isithathile isicelo, hayi ukuba undwendwe lusifumene.
 whatsapp_phone_id_ph	I-ID yenombolo yefowuni
 whatsapp_token_ph	Ithokheni yofikelelo (shiya ingenanto ukuze uyigcine)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Thumela nge-WhatsApp
 whatsapp_consent	WhatsApp Kulungile
 whatsapp_consent_help	Undwendwe luvumile ukufumana imiyalezo ye-WhatsApp. Inombolo yefowuni yodwa ayiyomvume.
 whatsapp_server_only	Seta i-WhatsApp kwisixhobo seseva sevenkile
+settings_sec_cloud	Iakhawunti ye-Khaynjo
 settings_sec_backup	Ugcino lwasemva nokubuyisela
+settings_cloud_help	Ngena apha nge-imeyile negama lokugqitha. Idibanisa le venkile ukuze ivumelane namafu ngoku. I-PIN yomnini iyacelwa ukuba ivenkile ayikadityaniswa.
 settings_sec_diag	Uvavanyo
 settings_sec_privacy	Ubumfihlo
 diag_privacy_help	Iilogi zihlala kwesi sixhobo. Iimfihlo (i-PIN, amagama okugqitha) azigcinwa. Ukwabelana ngephakheji ngaphandle kwesixhobo kufuna imvume yakho ecacileyo ngexesha ngalinye — azithengiswa okanye zinikwe abanye.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Ukuba leyo imeyile ineakhawunti, ikhonkco lokuseta kwakhona li
 cloud_welcome	Ungene njengo-{user} · {plan}
 cloud_created	Iakhawunti yenziwe. Jonga i-imeyile ukuze uqinisekise xa unako.
 cloud_cancel	Rhoxisa
-settings_sec_cloud	Iakhawunti ye-Khaynjo
-settings_cloud_help	Ngena apha nge-imeyile negama lokugqitha. Idibanisa le venkile ukuze ivumelane namafu ngoku. I-PIN yomnini iyacelwa ukuba ivenkile ayikadityaniswa.
 cloud_phone_ph	Ifowuni enekhowudi yelizwe (+91…)
 cloud_send_code	Ndithumelele ikhowudi nge-SMS
 cloud_code_ph	Ikhowudi yamanani ama-6
@@ -942,6 +956,12 @@ cloud_sending_code	Ithumela ikhowudi…
 cloud_code_sent	Ikhowudi ithunyelwe ku-{phone}. Yifake ngezantsi.
 cloud_continue_with	Qhubeka nge-{provider}
 cloud_finish_in_browser	Gqiba ukungena nge-{provider} kwibhrawuza yakho…
+cloud_shop	Ivenkile yelifu
+cloud_sign_out	Phuma
+cloud_signed_out	Uphumile. Le venkile ayisavumelaniswa kwesi sixhobo; ikopi yayo efini igciniwe.
+cloud_sign_out_shop_device	Khupha ivenkile kwisixhobo sevenkile
+cloud_sign_out_owner_only	Umnini kuphela onokukhupha le venkile kwilifu le-Khaynjo
+cloud_sign_out_nothing	Le venkile ayingenanga kwilifu le-Khaynjo
 unmark	Susa uphawu
 update_my_password	Hlaziya igama lam lokugqitha
 update_my_pin	Hlaziya ungeno lwam
@@ -1010,6 +1030,8 @@ feature_access_help	Into abanokuyivula — akuyomfuneko; umsebenzi ongentla sele
 footer_local	I-SQLite yalapha · Simahla ngonaphakade · Akukho Cloud
 fresh_book_khaynjo	Entsha = uluhlu olungenanto (yongeza ukutya kamva kuLuhlu). Incwadi = chwetheza izinto zokuqala nokuba ngubani okutyala ngezantsi.
 fresh_selected	Entsha ikhethiwe — ikhathalogu ihlala ingenanto. Cofa Igqityiwe xa ulungile.
+owner_ready	Umnini ulungile — seta ivenkile yakho
+shop_ready	Ivenkile ilungile — iincwadi zakho zivuliwe
 gross_word	Epheleleyo
 how_start	Ufuna ukuqala njani?
 kot_print_help_khaynjo	Xa Ivuliwe, ikhitshi nganye ishicilela iphepha layo le-KOT ngoko nangoko uthumele.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Iitemplate zezinto
 items_tmpl_help	Izitya, iindidi neefoto zemenyu yakho. Iisetingi zevenkile nabasebenzi bahlala benjalo.
 public_tmpl_help	Iimenyu zokuqala nabani na anokuzikhuphela. Kufuneka i-intanethi kanye.
 private_tmpl_help	Iimenyu zabathengi ezitshixwe ngekhowudi yamanani ali-12 evela kumnxibelelanisi wakho weKhaynjo.
-settings_sec_sms	I-SMS yendawo
-sms_local_help	Kwifowuni: vula i-SMS Gateway, vumela i-app entsha, bhala ikhowudi yamanani ama-6. I-Wi-Fi enye. Ngaphandle kwefowuni i-SMS ihlala emgceni, ikhawuntara iqhubeka.
-sms_local_code_ph	Ikhowudi yemvume yamanani ama-6
-sms_local_pair	Dibanisa ifowuni
-sms_local_forget	Libala ifowuni
-sms_local_unpaired	Akukho fowuni idityanisiweyo — i-SMS isemgceni
-sms_local_paired	Idityanisiwe: {url}
-sms_local_server_only	Dibanisa ifowuni ye-SMS kwisixhobo sevenkile
-sms_local_pairing	Kukhangelwa ifowuni kwi-Wi-Fi...
-sms_local_paired_ok	Ifowuni idityanisiwe. I-SMS esemgceni iya kuhamba.
-sms_local_forgotten	Ifowuni ye-SMS ilityelwe. Imiyalezo ihlala emgceni.
-sms_local_bad_code	Bhala ikhowudi yamanani ama-6 evela kwi-SMS Gateway
-sms_local_busy	Ifowuni sele ikhangelwa
-sms_local_not_allowed	Akuvumelekanga ukutshintsha ukudibanisa kwe-SMS
-cloud_shop	Ivenkile yelifu
-cloud_sign_out	Phuma
-cloud_signed_out	Uphumile. Le venkile ayisavumelaniswa kwesi sixhobo; ikopi yayo efini igciniwe.
-owner_ready	Umnini ulungile — seta ivenkile yakho
-shop_ready	Ivenkile ilungile — iincwadi zakho zivuliwe
-cloud_sign_out_shop_device	Khupha ivenkile kwisixhobo sevenkile
-cloud_sign_out_owner_only	Umnini kuphela onokukhupha le venkile kwilifu le-Khaynjo
-cloud_sign_out_nothing	Le venkile ayingenanga kwilifu le-Khaynjo
 msg_storage_not_ready	Ugcino alukalungi
 msg_storage_restart	Ugcino alukalungi — qalisa i-app kwakhona
 msg_staff_name_needed	Chwetheza igama lomsebenzi okanye igama lomsebenzisi, okanye ukhethe kuluhlu
@@ -1749,7 +1749,6 @@ msg_right_reprint	Ukushicilela ityala kwakhona
 msg_right_discount	Ukunika isaphulelo
 msg_table_not_found	Itafile ayifunyanwanga
 msg_kitchen_not_allowed	Awuvumelekanga ukusebenzisa ikhitshi: {name}
-msg_tables_kitchen_off	Vula «Iitafile nekhitshi» ku-«Useto» ukuze uthumele iitikiti zekhitshi
 msg_nothing_new_to_send	Akukho nto intsha yokuthumela — cofa izinto kuqala
 msg_no_combo_scheme	Akukho nkqubo yekhombo emileyo yaloo nto
 msg_combo_item_not_found	Into yekhombo ayifunyanwanga
@@ -1789,6 +1788,49 @@ msg_owner_business_day	NguMnini kuphela onokutshintsha usuku lomsebenzi
 msg_item_not_found	Into ayifunyanwanga
 msg_open_report_first	Vula ingxelo kuqala
 msg_csv_copied	I-CSV ikopishiwe — yincamathisele kwiphepha lakho lamanani
+msg_not_allowed_add_parties	Awuvumelekanga ukongeza amaqela
+msg_not_allowed_edit_parties	Awuvumelekanga ukuhlela amaqela
+msg_not_allowed_delete_parties	Awuvumelekanga ukucima amaqela
+msg_not_allowed_credit_limits	Awuvumelekanga ukuseta imida yetyala
+msg_not_allowed_settle_payables	Awuvumelekanga ukusombulula izikweleti ezizakukhokhelwa
+msg_not_allowed_crm	Awuvumelekanga ukusebenzisa imikhankaso ye-CRM
+msg_not_allowed_manage_items	Awuvumelekanga ukulawula izinto
+msg_not_allowed_import_parties	Awuvumelekanga ukungenisa i-CSV yamaqela
+msg_not_allowed_import_menu	Awuvumelekanga ukungenisa i-CSV yemenyu
+msg_not_allowed_import_aggregator	Awuvumelekanga ukungenisa ii-odolo zeqela
+msg_not_allowed_change_stock	Awuvumelekanga ukutshintsha isitokhwe
+msg_not_allowed_record_purchases	Awuvumelekanga ukurekhoda ukuthenga
+msg_not_allowed_bill_format	Awuvumelekanga ukutshintsha ifomathi ye-bhili
+msg_not_allowed_kot_format	Awuvumelekanga ukutshintsha ifomathi ye-KOT
+msg_not_allowed_datetime_appearance	Awuvumelekanga ukutshintsha indlela umhla nexesha ezibonakala ngayo
+msg_not_allowed_manage_schemes	Awuvumelekanga ukulawula izicwangciso
+msg_not_allowed_manage_tables	Awuvumelekanga ukulawula iitheyibhile
+msg_not_allowed_manage_stations	Awuvumelekanga ukulawula izindawo zekhishi
+msg_not_allowed_manage_waitlist	Awuvumelekanga ukulawula uluhlu lokulinda
+msg_not_allowed_reconcile_bank	Awuvumelekanga ukuhambisa iintshukumo zebhanki
+msg_not_allowed_manage_units	Awuvumelekanga ukulawula iiyunithi
+msg_not_allowed_kot_autoprint	Awuvumelekanga ukutshintsha ukuprinta okuzenzekelayo kwe-KOT
+msg_not_allowed_sidebar	Awuvumelekanga ukutshintsha ibar esecaleni
+msg_not_allowed_bill_print_size	Awuvumelekanga ukutshintsha ubungakanani bokuprinta i-bhili
+msg_not_allowed_content_width	Awuvumelekanga ukutshintsha ububanzi bomxholo
+msg_not_allowed_test_page	Awuvumelekanga ukuprinta iphepha lovavanyo
+msg_not_allowed_history_clearing	Awuvumelekanga ukutshintsha ukucoca imbali
+msg_not_allowed_save_backup	Awuvumelekanga ukugcina ikopi yengxelo yokubuyisela
+msg_not_allowed_create_backup	Awuvumelekanga ukwenza ingxelo yokubuyisela
+msg_owner_currency	NguMnini kuphela onokutshintsha imali
+msg_owner_cloud_wipe	NguMnini kuphela onokuseta ngokuphathekayo lokucoca ilifu
+msg_owner_country_pack	NguMnini kuphela onokutshintsha iphakheji yelizwe
+msg_owner_tax_pricing	NguMnini kuphela onokutshintsha amanani entlawulo yerhafu
+msg_owner_tax_labels	NguMnini kuphela onokutshintsha iilebhile zerhafu kwikhawuntela
+msg_owner_tax_invoice	NguMnini kuphela onokutshintsha i-invoyisi yerhafu kwikhawuntela
+msg_owner_payment_methods	NguMnini kuphela onokutshintsha iindlela zokuhlawula
+msg_owner_business_id	NguMnini kuphela onokuseta i-id yeshishini
+msg_owner_upi	NguMnini kuphela onokutshintsha iinkcukacha ze-UPI
+msg_owner_payment_qr	NguMnini kuphela onokutshintsha i-QR yokuhlawula
+msg_owner_emergency_unlock_set	NguMnini kuphela onokuseta i-PIN yokuvula esiminyanweni
+msg_owner_emergency_unlock_clear	NguMnini kuphela onokucima i-PIN yokuvula esiminyanweni
+msg_owner_emergency_server_set	NguMnini kuphela onokuseta ukungena kweseva esiminyanweni
+msg_owner_emergency_server_clear	NguMnini kuphela onokucima ukungena kweseva esiminyanweni
 msg_cloud_unreachable	Ilifu le-Khaynjo alifikeleleki — jonga uqhagamshelo lwe-intanethi
 msg_ap_paid	Kuhlawulwe i-AP {amount}
 waiter_call_clear	Cima ukubizwa komphakeli

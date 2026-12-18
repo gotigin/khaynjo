@@ -212,6 +212,20 @@ snack_secs_ph	Sekunder (3–60, standard 10)
 snack_secs_save	Lagre varseltid
 snack_secs_saved	Varseltid lagret — {n} sekunder
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Lokal SMS
+sms_local_help	På telefonen: åpne SMS Gateway, tillat en ny app, skriv den 6-sifrede koden. Samme Wi-Fi. Uten telefon blir SMS i køen, og disken fortsetter.
+sms_local_code_ph	6-sifret tillatelseskode
+sms_local_pair	Koble telefon
+sms_local_forget	Glem telefon
+sms_local_unpaired	Ingen telefon koblet — SMS blir i køen
+sms_local_paired	Koblet: {url}
+sms_local_server_only	Koble SMS-telefonen på butikkens enhet
+sms_local_pairing	Leter etter telefonen på Wi-Fi...
+sms_local_paired_ok	Telefon koblet. SMS i køen sendes.
+sms_local_forgotten	SMS-telefon glemt. Meldinger blir i køen.
+sms_local_bad_code	Skriv den 6-sifrede koden fra SMS Gateway
+sms_local_busy	Telefonen letes allerede etter
+sms_local_not_allowed	Du kan ikke endre SMS-koblingen
 whatsapp_cloud_help	Bruk ditt eget Meta WhatsApp Cloud API. Lag et System User-token med whatsapp_business_messaging (midlertidige tokener fra dashbordet utløper). Opplysningene blir bare på denne Serveren — aldri på ekstra kasser. «Akseptert» betyr at Meta tok imot forespørselen, ikke at gjesten mottok den.
 whatsapp_phone_id_ph	Telefonnummer-ID
 whatsapp_token_ph	Tilgangstoken (la stå tomt for å beholde)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Send via WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Gjesten har samtykket til å motta WhatsApp-meldinger. Et telefonnummer alene er ikke samtykke.
 whatsapp_server_only	Sett opp WhatsApp på butikkens Server-enhet
+settings_sec_cloud	Khaynjo-konto
 settings_sec_backup	Sikkerhetskopi og gjenoppretting
+settings_cloud_help	Logg inn her med e-post og passord. Kobler denne butikken til direkte skysynkronisering. Eier-PIN spørres om hvis butikken ikke er koblet ennå.
 settings_sec_diag	Diagnostikk
 settings_sec_privacy	Personvern
 diag_privacy_help	Logger blir på denne enheten. Hemmeligheter (PIN, passord) lagres aldri. Deling av en pakke bort fra enheten krever ditt uttrykkelige samtykke hver gang — aldri solgt eller gitt til tredjeparter.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Hvis den e-posten har en konto, er tilbakestillingslenken på 
 cloud_welcome	Logget inn som {user} · {plan}
 cloud_created	Konto opprettet. Sjekk e-posten for å bekrefte når du kan.
 cloud_cancel	Avbryt
-settings_sec_cloud	Khaynjo-konto
-settings_cloud_help	Logg inn her med e-post og passord. Kobler denne butikken til direkte skysynkronisering. Eier-PIN spørres om hvis butikken ikke er koblet ennå.
 cloud_phone_ph	Telefon med landskode (+91…)
 cloud_send_code	Send meg en kode på SMS
 cloud_code_ph	6-sifret kode
@@ -942,6 +956,12 @@ cloud_sending_code	Sender kode…
 cloud_code_sent	Kode sendt til {phone}. Skriv den inn nedenfor.
 cloud_continue_with	Fortsett med {provider}
 cloud_finish_in_browser	Fullfør innloggingen med {provider} i nettleseren…
+cloud_shop	Skybutikk
+cloud_sign_out	Logg ut
+cloud_signed_out	Logget ut. Denne butikken synkroniseres ikke lenger fra denne enheten; kopien i skyen beholdes.
+cloud_sign_out_shop_device	Logg ut butikken på butikkens enhet
+cloud_sign_out_owner_only	Bare Eieren kan logge denne butikken ut av Khaynjo-skyen
+cloud_sign_out_nothing	Denne butikken er ikke logget inn på Khaynjo-skyen
 unmark	Fjern merke
 update_my_password	Oppdater passordet mitt
 update_my_pin	Oppdater innloggingen min
@@ -1010,6 +1030,8 @@ feature_access_help	Hva de kan åpne — valgfritt; jobben over setter allerede 
 footer_local	Lokal SQLite · Gratis for alltid · Ingen sky
 fresh_book_khaynjo	Ny = tom meny (legg til retter senere i Meny). Bøker = skriv åpningsvarer og hvem som skylder deg under.
 fresh_selected	“Ny” valgt — katalogen forblir tom. Trykk Ferdig når du er klar.
+owner_ready	Eier klar — sett opp butikken din
+shop_ready	Butikk klar — bøkene dine er åpne
 gross_word	Brutto
 how_start	Hvordan vil du starte?
 kot_print_help_khaynjo	Når På, skriver hvert kjøkken ut sin egen KOT med en gang du trykker Send.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Varemaler
 items_tmpl_help	Retter, kategorier og bilder til menyen din. Butikkinnstillinger og ansatte forblir som de er.
 public_tmpl_help	Startmenyer som alle kan laste ned. Krever internett én gang.
 private_tmpl_help	Kundemenyer låst med en 12-sifret kode fra Khaynjo-kontakten din.
-settings_sec_sms	Lokal SMS
-sms_local_help	På telefonen: åpne SMS Gateway, tillat en ny app, skriv den 6-sifrede koden. Samme Wi-Fi. Uten telefon blir SMS i køen, og disken fortsetter.
-sms_local_code_ph	6-sifret tillatelseskode
-sms_local_pair	Koble telefon
-sms_local_forget	Glem telefon
-sms_local_unpaired	Ingen telefon koblet — SMS blir i køen
-sms_local_paired	Koblet: {url}
-sms_local_server_only	Koble SMS-telefonen på butikkens enhet
-sms_local_pairing	Leter etter telefonen på Wi-Fi...
-sms_local_paired_ok	Telefon koblet. SMS i køen sendes.
-sms_local_forgotten	SMS-telefon glemt. Meldinger blir i køen.
-sms_local_bad_code	Skriv den 6-sifrede koden fra SMS Gateway
-sms_local_busy	Telefonen letes allerede etter
-sms_local_not_allowed	Du kan ikke endre SMS-koblingen
-cloud_shop	Skybutikk
-cloud_sign_out	Logg ut
-cloud_signed_out	Logget ut. Denne butikken synkroniseres ikke lenger fra denne enheten; kopien i skyen beholdes.
-owner_ready	Eier klar — sett opp butikken din
-shop_ready	Butikk klar — bøkene dine er åpne
-cloud_sign_out_shop_device	Logg ut butikken på butikkens enhet
-cloud_sign_out_owner_only	Bare Eieren kan logge denne butikken ut av Khaynjo-skyen
-cloud_sign_out_nothing	Denne butikken er ikke logget inn på Khaynjo-skyen
 msg_storage_not_ready	Lagringen er ikke klar
 msg_storage_restart	Lagringen er ikke klar — start appen på nytt
 msg_staff_name_needed	Skriv navnet eller brukernavnet til en ansatt, eller velg fra listen
@@ -1749,7 +1749,6 @@ msg_right_reprint	Å skrive ut regningen på nytt
 msg_right_discount	Å gi rabatt
 msg_table_not_found	Fant ikke bordet
 msg_kitchen_not_allowed	Ingen tilgang til kjøkkenet: {name}
-msg_tables_kitchen_off	Slå på «Bord og kjøkken» under «Innstillinger» for å sende kjøkkenlapper
 msg_nothing_new_to_send	Ingenting nytt å sende — trykk på varer først
 msg_no_combo_scheme	Ikke noe fast kombotilbud for den varen
 msg_combo_item_not_found	Fant ikke kombovaren
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Bare Eieren kan endre forretningsdagen
 msg_item_not_found	Fant ikke varen
 msg_open_report_first	Åpne en rapport først
 msg_csv_copied	CSV kopiert — lim inn i regnearket ditt
+msg_not_allowed_add_parties	Du har ikke lov til å legge til parter
+msg_not_allowed_edit_parties	Du har ikke lov til å redigere parter
+msg_not_allowed_delete_parties	Du har ikke lov til å slette parter
+msg_not_allowed_credit_limits	Du har ikke lov til å angi kredittgrenser
+msg_not_allowed_settle_payables	Du har ikke lov til å gjøre opp leverandørgjeld
+msg_not_allowed_crm	Du har ikke lov til å kjøre CRM-kampanjer
+msg_not_allowed_manage_items	Du har ikke lov til å administrere varer
+msg_not_allowed_import_parties	Du har ikke lov til å importere parter
+msg_not_allowed_import_menu	Du har ikke lov til å importere meny-CSV
+msg_not_allowed_import_aggregator	Du har ikke lov til å importere aggregatorbestillinger
+msg_not_allowed_change_stock	Du har ikke lov til å endre lager
+msg_not_allowed_record_purchases	Du har ikke lov til å registrere innkjøp
+msg_not_allowed_bill_format	Du har ikke lov til å endre regningsformat
+msg_not_allowed_kot_format	Du har ikke lov til å endre KOT-format
+msg_not_allowed_datetime_appearance	Du har ikke lov til å endre visning av dato og klokkeslett
+msg_not_allowed_manage_schemes	Du har ikke lov til å administrere tilbud
+msg_not_allowed_manage_tables	Du har ikke lov til å administrere bord
+msg_not_allowed_manage_stations	Du har ikke lov til å administrere kjøkkenstasjoner
+msg_not_allowed_manage_waitlist	Du har ikke lov til å administrere ventelisten
+msg_not_allowed_reconcile_bank	Du har ikke lov til å avstemme bankbevegelser
+msg_not_allowed_manage_units	Du har ikke lov til å administrere enheter
+msg_not_allowed_kot_autoprint	Du har ikke lov til å endre KOT-autoutskrift
+msg_not_allowed_sidebar	Du har ikke lov til å endre sidefeltet
+msg_not_allowed_bill_print_size	Du har ikke lov til å endre utskriftsstørrelse for regning
+msg_not_allowed_content_width	Du har ikke lov til å endre innholdsbredde
+msg_not_allowed_test_page	Du har ikke lov til å skrive ut en testside
+msg_not_allowed_history_clearing	Du har ikke lov til å endre tømming av historikk
+msg_not_allowed_save_backup	Du har ikke lov til å lagre en sikkerhetskopikopi
+msg_not_allowed_create_backup	Du har ikke lov til å opprette sikkerhetskopi
+msg_owner_currency	Bare Eieren kan endre valuta
+msg_owner_cloud_wipe	Bare Eieren kan angi sky-slettepolicy
+msg_owner_country_pack	Bare Eieren kan endre landpakken
+msg_owner_tax_pricing	Bare Eieren kan endre avgiftsprising
+msg_owner_tax_labels	Bare Eieren kan endre avgiftsetiketter i kassen
+msg_owner_tax_invoice	Bare Eieren kan endre avgiftsfaktura i kassen
+msg_owner_payment_methods	Bare Eieren kan endre betalingsmåter
+msg_owner_business_id	Bare Eieren kan angi bedrifts-id
+msg_owner_upi	Bare Eieren kan endre UPI-detaljer
+msg_owner_payment_qr	Bare Eieren kan endre betalings-QR
+msg_owner_emergency_unlock_set	Bare Eieren kan angi nødopplåsings-PIN
+msg_owner_emergency_unlock_clear	Bare Eieren kan fjerne nødopplåsings-PIN
+msg_owner_emergency_server_set	Bare Eieren kan angi nødserverpålogging
+msg_owner_emergency_server_clear	Bare Eieren kan fjerne nødserverpålogging
 msg_cloud_unreachable	Khaynjo-skyen er utilgjengelig — sjekk internettilkoblingen
 msg_ap_paid	AP betalt: {amount}
 waiter_call_clear	Avslutt servitøranrop

@@ -212,6 +212,20 @@ snack_secs_ph	Soicindí (3 -60, réamhshocrú 10)
 snack_secs_save	Sábháil am foláirimh
 snack_secs_saved	Sábháladh an t — am foláirimh — {n} soicind
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS áitiúil
+sms_local_help	Ar an bhfón: oscail SMS Gateway, ceadaigh aip nua, clóscríobh an cód 6 dhigit. An Wi-Fi céanna. Gan fón, fanann an SMS sa scuaine agus leanann an cuntair.
+sms_local_code_ph	Cód ceada 6 dhigit
+sms_local_pair	Péireáil an fón
+sms_local_forget	Déan dearmad ar an bhfón
+sms_local_unpaired	Níl fón péireáilte — fanann an SMS sa scuaine
+sms_local_paired	Péireáilte: {url}
+sms_local_server_only	Péireáil fón SMS ar ghléas na siopa
+sms_local_pairing	Ag lorg an fhóin ar Wi-Fi...
+sms_local_paired_ok	Fón péireáilte. Rachaidh an SMS sa scuaine.
+sms_local_forgotten	Fón SMS dearmadta. Fanann teachtaireachtaí sa scuaine.
+sms_local_bad_code	Cuir isteach an cód 6 dhigit ó SMS Gateway
+sms_local_busy	Tá an fón á lorg cheana
+sms_local_not_allowed	Níl cead an phéireáil SMS a athrú
 whatsapp_cloud_help	Úsáid do Meta WhatsApp Cloud API féin. Cruthaigh comhartha System User le whatsapp_business_messaging (téann comharthaí sealadacha na deaise in éag). Fanann na sonraí ar an Server seo amháin — ní ar na scipéid bhreise riamh. Ciallaíonn “Glactha” gur ghlac Meta leis an iarratas, ní go bhfuair an t-aoi é.
 whatsapp_phone_id_ph	ID na huimhreach fóin
 whatsapp_token_ph	Comhartha rochtana (fág bán é chun é a choinneáil)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Seol trí WhatsApp
 whatsapp_consent	WhatsApp Ceart go leor
 whatsapp_consent_help	D'aontaigh an t-aoi teachtaireachtaí WhatsApp a fháil. Ní toiliú é uimhir fóin amháin.
 whatsapp_server_only	Socraigh WhatsApp ar ghléas Server an tsiopa
+settings_sec_cloud	Cuntas Khaynjo
 settings_sec_backup	Déan cúltaca agus athchóirigh
+settings_cloud_help	Sínigh isteach anseo le ríomhphost agus pasfhocal. Nascann sé an siopa seo le haghaidh sioncrónú beo néil. Iarrtar PIN an úinéara mura bhfuil an siopa nasctha fós.
 settings_sec_diag	Diagnóisic
 settings_sec_privacy	Príobháideacht
 diag_privacy_help	Fanann na loganna ar an bhfeiste seo. Ní stóráiltear rúnachtaí (PIN, pasfhocail) riamh. Éilíonn páipéar a roinnt as an bhfeiste do chead soiléir gach uair — ní dhíoltar ná ní thugtar dóibh tríú páirtí riamh.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Má tá cuntas ag an ríomhphost sin, tá nasc athshocraithe a
 cloud_welcome	Sínithe isteach mar {user} · {plan}
 cloud_created	Cuntas cruthaithe. Seiceáil do ríomhphost chun a fhíorú nuair is féidir leat.
 cloud_cancel	Cealaigh
-settings_sec_cloud	Cuntas Khaynjo
-settings_cloud_help	Sínigh isteach anseo le ríomhphost agus pasfhocal. Nascann sé an siopa seo le haghaidh sioncrónú beo néil. Iarrtar PIN an úinéara mura bhfuil an siopa nasctha fós.
 cloud_phone_ph	Fón le cód tíre (+91…)
 cloud_send_code	Seol cód chugam i dtéacs
 cloud_code_ph	Cód 6 dhigit
@@ -942,6 +956,12 @@ cloud_sending_code	Cód á sheoladh…
 cloud_code_sent	Seoladh an cód chuig {phone}. Cuir isteach thíos é.
 cloud_continue_with	Lean ar aghaidh le {provider}
 cloud_finish_in_browser	Críochnaigh síniú isteach le {provider} i do bhrabhsálaí…
+cloud_shop	Siopa néil
+cloud_sign_out	Logáil amach
+cloud_signed_out	Logáilte amach. Ní shioncrónaítear an siopa seo ón ngléas seo a thuilleadh; coinnítear a chóip sa scamall.
+cloud_sign_out_shop_device	Logáil an siopa amach ar an ngléas siopa
+cloud_sign_out_owner_only	Ní féidir ach leis an Úinéir an siopa seo a logáil amach as scamall Khaynjo
+cloud_sign_out_nothing	Níl an siopa seo sínithe isteach i scamall Khaynjo
 unmark	Bain an marc
 update_my_password	Nuashonraigh mo phasfhocal
 update_my_pin	Nuashonraigh mo shíniú isteach
@@ -1010,6 +1030,8 @@ feature_access_help	Cad is féidir leo a oscailt — roghnach; socraíonn an pos
 footer_local	Áitiúil SQLite · Saor Go Deo · Neamhlánúnach ar Cloud
 fresh_book_khaynjo	Nua = roghchlár folamh (cuir miasa leis níos déanaí sa Roghchlár). Leabhar = clóscríobh míreanna oscailte agus cé atá i do dhiaidh thíos.
 fresh_selected	Nua roghnaithe — fanann an catalóg folamh. Brúigh Déanta nuair atá tú réidh.
+owner_ready	Úinéir réidh — socraigh do shiopa
+shop_ready	Siopa réidh — tá do leabhair oscailte
 gross_word	An-olc
 how_start	Conas ar mhaith leat tosú?
 kot_print_help_khaynjo	When On, every kitchen prints its own KOT paper as soon as you Send.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Teimpléid earraí
 items_tmpl_help	Miasa, catagóirí agus grianghraif do do bhiachlár. Fanann socruithe an tsiopa agus an fhoireann mar atá.
 public_tmpl_help	Biachláir tosaigh is féidir le duine ar bith a íoslódáil. Teastaíonn an t-idirlíon uair amháin.
 private_tmpl_help	Biachláir cliant faoi ghlas le cód 12 dhigit ó do theagmhálaí Khaynjo.
-settings_sec_sms	SMS áitiúil
-sms_local_help	Ar an bhfón: oscail SMS Gateway, ceadaigh aip nua, clóscríobh an cód 6 dhigit. An Wi-Fi céanna. Gan fón, fanann an SMS sa scuaine agus leanann an cuntair.
-sms_local_code_ph	Cód ceada 6 dhigit
-sms_local_pair	Péireáil an fón
-sms_local_forget	Déan dearmad ar an bhfón
-sms_local_unpaired	Níl fón péireáilte — fanann an SMS sa scuaine
-sms_local_paired	Péireáilte: {url}
-sms_local_server_only	Péireáil fón SMS ar ghléas na siopa
-sms_local_pairing	Ag lorg an fhóin ar Wi-Fi...
-sms_local_paired_ok	Fón péireáilte. Rachaidh an SMS sa scuaine.
-sms_local_forgotten	Fón SMS dearmadta. Fanann teachtaireachtaí sa scuaine.
-sms_local_bad_code	Cuir isteach an cód 6 dhigit ó SMS Gateway
-sms_local_busy	Tá an fón á lorg cheana
-sms_local_not_allowed	Níl cead an phéireáil SMS a athrú
-cloud_shop	Siopa néil
-cloud_sign_out	Logáil amach
-cloud_signed_out	Logáilte amach. Ní shioncrónaítear an siopa seo ón ngléas seo a thuilleadh; coinnítear a chóip sa scamall.
-owner_ready	Úinéir réidh — socraigh do shiopa
-shop_ready	Siopa réidh — tá do leabhair oscailte
-cloud_sign_out_shop_device	Logáil an siopa amach ar an ngléas siopa
-cloud_sign_out_owner_only	Ní féidir ach leis an Úinéir an siopa seo a logáil amach as scamall Khaynjo
-cloud_sign_out_nothing	Níl an siopa seo sínithe isteach i scamall Khaynjo
 msg_storage_not_ready	Níl an bunachar sonraí réidh
 msg_storage_restart	Níl an bunachar sonraí réidh — atosaigh an aip
 msg_staff_name_needed	Clóscríobh ainm nó ainm úsáideora an bhaill foirne, nó roghnaigh ón liosta
@@ -1749,7 +1749,6 @@ msg_right_reprint	An bille a phriontáil arís
 msg_right_discount	Lascaine a thabhairt
 msg_table_not_found	Níor aimsíodh an bord
 msg_kitchen_not_allowed	Níl cead agat an chistin seo a úsáid: {name}
-msg_tables_kitchen_off	Cas air «Táblaí & cistine» in «Socruithe» chun ticéid chistine a sheoladh
 msg_nothing_new_to_send	Níl aon rud nua le seoladh — tapáil míreanna ar dtús
 msg_no_combo_scheme	Níl aon scéim teaglama seasta don mhír sin
 msg_combo_item_not_found	Níor aimsíodh mír an teaglama
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Ní féidir ach leis an Úinéir an lá gnó a athrú
 msg_item_not_found	Níor aimsíodh an mhír
 msg_open_report_first	Oscail tuairisc ar dtús
 msg_csv_copied	CSV cóipeáilte — greamaigh i do scarbhileog é
+msg_not_allowed_add_parties	Níl cead agat páirtithe a chur leis
+msg_not_allowed_edit_parties	Níl cead agat páirtithe a chur in eagar
+msg_not_allowed_delete_parties	Níl cead agat páirtithe a scriosadh
+msg_not_allowed_credit_limits	Níl cead agat teorainneacha creidmheasa a shocrú
+msg_not_allowed_settle_payables	Níl cead agat fiacha iníoctha a réiteach
+msg_not_allowed_crm	Níl cead agat feachtais CRM a reáchtáil
+msg_not_allowed_manage_items	Níl cead agat míreanna a bhainistiú
+msg_not_allowed_import_parties	Níl cead agat páirtithe a iompórtáil
+msg_not_allowed_import_menu	Níl cead agat CSV an mhieniú a iompórtáil
+msg_not_allowed_import_aggregator	Níl cead agat orduithe comhiomlánóra a iompórtáil
+msg_not_allowed_change_stock	Níl cead agat stoc a athrú
+msg_not_allowed_record_purchases	Níl cead agat ceannacháin a thaifeadadh
+msg_not_allowed_bill_format	Níl cead agat formáid na bille a athrú
+msg_not_allowed_kot_format	Níl cead agat formáid KOT a athrú
+msg_not_allowed_datetime_appearance	Níl cead agat cuma dáta agus ama a athrú
+msg_not_allowed_manage_schemes	Níl cead agat scéimeanna a bhainistiú
+msg_not_allowed_manage_tables	Níl cead agat táblaí a bhainistiú
+msg_not_allowed_manage_stations	Níl cead agat stáisiúin cistine a bhainistiú
+msg_not_allowed_manage_waitlist	Níl cead agat an liosta feithimh a bhainistiú
+msg_not_allowed_reconcile_bank	Níl cead agat gluaiseachtaí bainc a chomhoiriúnú
+msg_not_allowed_manage_units	Níl cead agat aonaid a bhainistiú
+msg_not_allowed_kot_autoprint	Níl cead agat priontáil uathoibríoch KOT a athrú
+msg_not_allowed_sidebar	Níl cead agat an taobhbharra a athrú
+msg_not_allowed_bill_print_size	Níl cead agat méid priontála na bille a athrú
+msg_not_allowed_content_width	Níl cead agat leithead an ábhair a athrú
+msg_not_allowed_test_page	Níl cead agat leathanach tástála a phriontáil
+msg_not_allowed_history_clearing	Níl cead agat glantach staire a athrú
+msg_not_allowed_save_backup	Níl cead agat cóip chúltaca a shábháil
+msg_not_allowed_create_backup	Níl cead agat cúltaca a chruthú
+msg_owner_currency	Ní féidir ach leis an Úinéir an t-airgeadra a athrú
+msg_owner_cloud_wipe	Ní féidir ach leis an Úinéir polasaí scriosadh scamall a shocrú
+msg_owner_country_pack	Ní féidir ach leis an Úinéir an pacáiste tíre a athrú
+msg_owner_tax_pricing	Ní féidir ach leis an Úinéir praghsáil cánach a athrú
+msg_owner_tax_labels	Ní féidir ach leis an Úinéir lipéid chánach ar an gcuntar a athrú
+msg_owner_tax_invoice	Ní féidir ach leis an Úinéir sonrasc cánach ar an gcuntar a athrú
+msg_owner_payment_methods	Ní féidir ach leis an Úinéir modhanna íocaíochta a athrú
+msg_owner_business_id	Ní féidir ach leis an Úinéir aitheantas an ghnó a shocrú
+msg_owner_upi	Ní féidir ach leis an Úinéir sonraí UPI a athrú
+msg_owner_payment_qr	Ní féidir ach leis an Úinéir an QR íocaíochta a athrú
+msg_owner_emergency_unlock_set	Ní féidir ach leis an Úinéir PIN díghlasála éigeandála a shocrú
+msg_owner_emergency_unlock_clear	Ní féidir ach leis an Úinéir PIN díghlasála éigeandála a ghlanadh
+msg_owner_emergency_server_set	Ní féidir ach leis an Úinéir logáil isteach freastalaí éigeandála a shocrú
+msg_owner_emergency_server_clear	Ní féidir ach leis an Úinéir logáil isteach freastalaí éigeandála a ghlanadh
 msg_cloud_unreachable	Ní féidir scamall Khaynjo a bhaint amach — seiceáil an ceangal idirlín
 msg_ap_paid	AP íoctha: {amount}
 waiter_call_clear	Glan an glao ar fhreastalaí

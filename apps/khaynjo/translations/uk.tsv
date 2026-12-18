@@ -212,6 +212,20 @@ snack_secs_ph	Секунди (3–60, типово 10)
 snack_secs_save	Зберегти час сповіщення
 snack_secs_saved	Час сповіщення збережено — {n} секунд
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Місцева SMS
+sms_local_help	На телефоні: відкрийте SMS Gateway, дозвольте новий застосунок, введіть 6-значний код. Та сама Wi-Fi. Без телефона SMS лишається в черзі, каса працює далі.
+sms_local_code_ph	6-значний код дозволу
+sms_local_pair	Зв'язати телефон
+sms_local_forget	Забути телефон
+sms_local_unpaired	Телефон не зв'язано — SMS у черзі
+sms_local_paired	Зв'язано: {url}
+sms_local_server_only	Зв'яжіть SMS-телефон на пристрої крамниці
+sms_local_pairing	Шукаємо телефон у Wi-Fi...
+sms_local_paired_ok	Телефон зв'язано. SMS з черги піде.
+sms_local_forgotten	SMS-телефон забуто. Повідомлення лишаються в черзі.
+sms_local_bad_code	Введіть 6-значний код із SMS Gateway
+sms_local_busy	Телефон уже шукають
+sms_local_not_allowed	Змінювати зв'язок SMS не можна
 whatsapp_cloud_help	Використовуйте власний Meta WhatsApp Cloud API. Створіть токен System User із whatsapp_business_messaging (тимчасові токени з панелі спливають). Дані залишаються лише на цьому Сервері — ніколи на додаткових касах. «Прийнято» означає, що Meta прийняла запит, а не що гість його отримав.
 whatsapp_phone_id_ph	ID номера телефону
 whatsapp_token_ph	Токен доступу (залиште порожнім, щоб зберегти)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Надіслати через WhatsApp
 whatsapp_consent	Згода WhatsApp
 whatsapp_consent_help	Гість погодився отримувати повідомлення WhatsApp. Сам лише номер телефону — не згода.
 whatsapp_server_only	Налаштуйте WhatsApp на пристрої Сервер крамниці
+settings_sec_cloud	Обліковий запис Khaynjo
 settings_sec_backup	Резервна копія й відновлення
+settings_cloud_help	Увійдіть тут через ел. пошту та пароль. Пов’язує цю крамницю для живої синхронізації з хмарою. PIN власника запитується, якщо крамницю ще не пов’язано.
 settings_sec_diag	Діагностика
 settings_sec_privacy	Конфіденційність
 diag_privacy_help	Журнали лишаються на цьому пристрої. Таємниці (PIN, паролі) ніколи не зберігаються. Передати пакет за межі пристрою можна лише з вашого явного дозволу щоразу — ніколи не продається і не віддається третім сторонам.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Якщо ця пошта має обліковий запис,
 cloud_welcome	Увійшли як {user} · {plan}
 cloud_created	Обліковий запис створено. Перевірте пошту для підтвердження, коли зможете.
 cloud_cancel	Скасувати
-settings_sec_cloud	Обліковий запис Khaynjo
-settings_cloud_help	Увійдіть тут через ел. пошту та пароль. Пов’язує цю крамницю для живої синхронізації з хмарою. PIN власника запитується, якщо крамницю ще не пов’язано.
 cloud_phone_ph	Телефон з кодом країни (+91…)
 cloud_send_code	Надіслати код SMS
 cloud_code_ph	6-значний код
@@ -942,6 +956,12 @@ cloud_sending_code	Надсилання коду…
 cloud_code_sent	Код надіслано на {phone}. Введіть його нижче.
 cloud_continue_with	Продовжити через {provider}
 cloud_finish_in_browser	Завершіть вхід через {provider} у браузері…
+cloud_shop	Хмарна крамниця
+cloud_sign_out	Вийти
+cloud_signed_out	Ви вийшли. Ця крамниця більше не синхронізується з цього пристрою; її копія в хмарі зберігається.
+cloud_sign_out_shop_device	Вийдіть з облікового запису крамниці на пристрої крамниці
+cloud_sign_out_owner_only	Лише Власник може вийти з хмари Khaynjo для цієї крамниці
+cloud_sign_out_nothing	Ця крамниця не увійшла в хмару Khaynjo
 unmark	Зняти позначку
 update_my_password	Оновити мій пароль
 update_my_pin	Оновити мій вхід
@@ -1010,6 +1030,8 @@ feature_access_help	Що вони можуть відкрити — необов
 footer_local	Локальний SQLite · Безкоштовно назавжди · Нуль Cloud
 fresh_book_khaynjo	З нуля = порожнє меню (страви додасте пізніше в Меню). Книга = впишіть нижче початкові позиції й хто вам винен.
 fresh_selected	Вибрано З нуля — каталог лишається порожнім. Торкніться Готово, коли будете готові.
+owner_ready	Власник готовий — налаштуйте свою крамницю
+shop_ready	Крамниця готова — ваші книги відкриті
 gross_word	Брутто
 how_start	Як ви хочете почати?
 kot_print_help_khaynjo	Коли Увімк., кожна кухня друкує свій папір KOT щойно ви натиснете Надіслати.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Шаблони позицій
 items_tmpl_help	Страви, категорії та фото для вашого меню. Налаштування магазину й персонал залишаються без змін.
 public_tmpl_help	Стартові меню, які може завантажити будь-хто. Інтернет потрібен один раз.
 private_tmpl_help	Меню клієнтів, закриті 12-значним кодом від вашого контакту Khaynjo.
-settings_sec_sms	Місцева SMS
-sms_local_help	На телефоні: відкрийте SMS Gateway, дозвольте новий застосунок, введіть 6-значний код. Та сама Wi-Fi. Без телефона SMS лишається в черзі, каса працює далі.
-sms_local_code_ph	6-значний код дозволу
-sms_local_pair	Зв'язати телефон
-sms_local_forget	Забути телефон
-sms_local_unpaired	Телефон не зв'язано — SMS у черзі
-sms_local_paired	Зв'язано: {url}
-sms_local_server_only	Зв'яжіть SMS-телефон на пристрої крамниці
-sms_local_pairing	Шукаємо телефон у Wi-Fi...
-sms_local_paired_ok	Телефон зв'язано. SMS з черги піде.
-sms_local_forgotten	SMS-телефон забуто. Повідомлення лишаються в черзі.
-sms_local_bad_code	Введіть 6-значний код із SMS Gateway
-sms_local_busy	Телефон уже шукають
-sms_local_not_allowed	Змінювати зв'язок SMS не можна
-cloud_shop	Хмарна крамниця
-cloud_sign_out	Вийти
-cloud_signed_out	Ви вийшли. Ця крамниця більше не синхронізується з цього пристрою; її копія в хмарі зберігається.
-owner_ready	Власник готовий — налаштуйте свою крамницю
-shop_ready	Крамниця готова — ваші книги відкриті
-cloud_sign_out_shop_device	Вийдіть з облікового запису крамниці на пристрої крамниці
-cloud_sign_out_owner_only	Лише Власник може вийти з хмари Khaynjo для цієї крамниці
-cloud_sign_out_nothing	Ця крамниця не увійшла в хмару Khaynjo
 msg_storage_not_ready	Сховище не готове
 msg_storage_restart	Сховище не готове — перезапустіть застосунок
 msg_staff_name_needed	Введіть ім'я працівника або логін чи оберіть зі списку
@@ -1749,7 +1749,6 @@ msg_right_reprint	Повторний друк рахунку
 msg_right_discount	Надання знижки
 msg_table_not_found	Стіл не знайдено
 msg_kitchen_not_allowed	Немає дозволу працювати з кухнею: {name}
-msg_tables_kitchen_off	Увімкніть «Столи й кухня» в «Налаштуваннях», щоб надсилати кухонні талони
 msg_nothing_new_to_send	Нічого нового надсилати — спочатку торкніться позицій
 msg_no_combo_scheme	Для цієї позиції немає фіксованого комбо
 msg_combo_item_not_found	Позицію комбо не знайдено
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Лише Власник може змінювати ро�
 msg_item_not_found	Позицію не знайдено
 msg_open_report_first	Спочатку відкрийте звіт
 msg_csv_copied	CSV скопійовано — вставте його в таблицю
+msg_not_allowed_add_parties	Немає дозволу додавати сторони
+msg_not_allowed_edit_parties	Немає дозволу редагувати сторони
+msg_not_allowed_delete_parties	Немає дозволу видаляти сторони
+msg_not_allowed_credit_limits	Немає дозволу встановлювати кредитні ліміти
+msg_not_allowed_settle_payables	Немає дозволу погашати кредиторську заборгованість
+msg_not_allowed_crm	Немає дозволу запускати CRM-кампанії
+msg_not_allowed_manage_items	Немає дозволу керувати позиціями
+msg_not_allowed_import_parties	Немає дозволу імпортувати CSV сторін
+msg_not_allowed_import_menu	Немає дозволу імпортувати CSV меню
+msg_not_allowed_import_aggregator	Немає дозволу імпортувати замовлення агрегаторів
+msg_not_allowed_change_stock	Немає дозволу змінювати залишки
+msg_not_allowed_record_purchases	Немає дозволу записувати закупівлі
+msg_not_allowed_bill_format	Немає дозволу змінювати формат рахунку
+msg_not_allowed_kot_format	Немає дозволу змінювати формат KOT
+msg_not_allowed_datetime_appearance	Немає дозволу змінювати вигляд дати й часу
+msg_not_allowed_manage_schemes	Немає дозволу керувати схемами
+msg_not_allowed_manage_tables	Немає дозволу керувати столами
+msg_not_allowed_manage_stations	Немає дозволу керувати кухонними станціями
+msg_not_allowed_manage_waitlist	Немає дозволу керувати списком очікування
+msg_not_allowed_reconcile_bank	Немає дозволу звіряти банківські рухи
+msg_not_allowed_manage_units	Немає дозволу керувати одиницями
+msg_not_allowed_kot_autoprint	Немає дозволу змінювати автодрук KOT
+msg_not_allowed_sidebar	Немає дозволу змінювати бічну панель
+msg_not_allowed_bill_print_size	Немає дозволу змінювати розмір друку рахунку
+msg_not_allowed_content_width	Немає дозволу змінювати ширину вмісту
+msg_not_allowed_test_page	Немає дозволу друкувати тестову сторінку
+msg_not_allowed_history_clearing	Немає дозволу змінювати очищення історії
+msg_not_allowed_save_backup	Немає дозволу зберігати копію резервної копії
+msg_not_allowed_create_backup	Немає дозволу створювати резервну копію
+msg_owner_currency	Лише Власник може змінювати валюту
+msg_owner_cloud_wipe	Лише Власник може встановлювати політику очищення хмари
+msg_owner_country_pack	Лише Власник може змінювати країновий пакет
+msg_owner_tax_pricing	Лише Власник може змінювати податкове ціноутворення
+msg_owner_tax_labels	Лише Власник може змінювати податкові мітки на касі
+msg_owner_tax_invoice	Лише Власник може змінювати податковий рахунок на касі
+msg_owner_payment_methods	Лише Власник може змінювати способи оплати
+msg_owner_business_id	Лише Власник може встановлювати ідентифікатор бізнесу
+msg_owner_upi	Лише Власник може змінювати дані UPI
+msg_owner_payment_qr	Лише Власник може змінювати QR для оплати
+msg_owner_emergency_unlock_set	Лише Власник може встановлювати PIN аварійного розблокування
+msg_owner_emergency_unlock_clear	Лише Власник може скасувати PIN аварійного розблокування
+msg_owner_emergency_server_set	Лише Власник може встановлювати аварійний вхід на сервер
+msg_owner_emergency_server_clear	Лише Власник може скасувати аварійний вхід на сервер
 msg_cloud_unreachable	Немає зв'язку з хмарою Khaynjo — перевірте підключення до інтернету
 msg_ap_paid	Сплачено AP: {amount}
 waiter_call_clear	Зняти виклик офіціанта

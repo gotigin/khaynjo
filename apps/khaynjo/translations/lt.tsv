@@ -212,6 +212,20 @@ snack_secs_ph	Sekundės (3–60, numatyta 10)
 snack_secs_save	Išsaugoti įspėjimo laiką
 snack_secs_saved	Įspėjimo laikas išsaugotas — {n} sekundės
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Vietinis SMS
+sms_local_help	Telefone: atidarykite SMS Gateway, leiskite naują programą, įrašykite 6 skaitmenų kodą. Tas pats Wi-Fi. Be telefono SMS lieka eilėje, o kasos darbas tęsiasi.
+sms_local_code_ph	6 skaitmenų leidimo kodas
+sms_local_pair	Susieti telefoną
+sms_local_forget	Pamiršti telefoną
+sms_local_unpaired	Telefonas nesusietas — SMS lieka eilėje
+sms_local_paired	Susieta: {url}
+sms_local_server_only	Susiekite SMS telefoną parduotuvės įrenginyje
+sms_local_pairing	Ieškoma telefono per Wi-Fi...
+sms_local_paired_ok	Telefonas susietas. Eilėje esanti SMS išeis.
+sms_local_forgotten	SMS telefonas pamirštas. Žinutės lieka eilėje.
+sms_local_bad_code	Įrašykite 6 skaitmenų kodą iš SMS Gateway
+sms_local_busy	Telefonas jau ieškomas
+sms_local_not_allowed	SMS susiejimo keisti negalima
 whatsapp_cloud_help	Naudokite savo Meta WhatsApp Cloud API. Sukurkite System User raktą su whatsapp_business_messaging (laikini skydelio raktai nustoja galioti). Duomenys lieka tik šiame Serveryje — niekada papildomose kasose. „Priimta“ reiškia, kad Meta priėmė užklausą, o ne kad svečias ją gavo.
 whatsapp_phone_id_ph	Telefono numerio ID
 whatsapp_token_ph	Prieigos raktas (palikite tuščią, kad išliktų)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Siųsti per WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Svečias sutiko gauti WhatsApp žinutes. Vien telefono numeris nėra sutikimas.
 whatsapp_server_only	Nustatykite WhatsApp parduotuvės Serverio įrenginyje
+settings_sec_cloud	Khaynjo paskyra
 settings_sec_backup	Atsarginė kopija ir atkūrimas
+settings_cloud_help	Prisijunkite čia el. paštu ir slaptažodžiu. Susieja šią parduotuvę gyvam debesies sinchronizavimui. Savininko PIN klausiamas, jei parduotuvė dar nesusieta.
 settings_sec_diag	Diagnostika
 settings_sec_privacy	Privatumas
 diag_privacy_help	Žurnalai lieka šiame įrenginyje. Paslaptys (PIN, slaptažodžiai) niekada nesaugomos. Paketo bendrinimas už įrenginio ribų kiekvieną kartą reikalauja jūsų aiškaus sutikimo — niekada neparduodama ir neteikiama trečiosioms šalims.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Jei tas el. paštas turi paskyrą, atstatymo nuoroda jau pakel
 cloud_welcome	Prisijungta kaip {user} · {plan}
 cloud_created	Paskyra sukurta. Patikrinkite el. paštą patvirtinimui, kai galėsite.
 cloud_cancel	Atšaukti
-settings_sec_cloud	Khaynjo paskyra
-settings_cloud_help	Prisijunkite čia el. paštu ir slaptažodžiu. Susieja šią parduotuvę gyvam debesies sinchronizavimui. Savininko PIN klausiamas, jei parduotuvė dar nesusieta.
 cloud_phone_ph	Telefonas su šalies kodu (+91…)
 cloud_send_code	Atsiųsti man kodą SMS žinute
 cloud_code_ph	6 skaitmenų kodas
@@ -942,6 +956,12 @@ cloud_sending_code	Siunčiamas kodas…
 cloud_code_sent	Kodas išsiųstas į {phone}. Įveskite jį žemiau.
 cloud_continue_with	Tęsti su {provider}
 cloud_finish_in_browser	Baikite prisijungimą su {provider} naršyklėje…
+cloud_shop	Debesies parduotuvė
+cloud_sign_out	Atsijungti
+cloud_signed_out	Atsijungta. Ši parduotuvė nebesinchronizuojama iš šio įrenginio; jos kopija debesyje išlieka.
+cloud_sign_out_shop_device	Atjunkite parduotuvę parduotuvės įrenginyje
+cloud_sign_out_owner_only	Tik Savininkas gali atjungti šią parduotuvę nuo Khaynjo debesies
+cloud_sign_out_nothing	Ši parduotuvė neprisijungusi prie Khaynjo debesies
 unmark	Nuimti žymą
 update_my_password	Atnaujinti mano slaptažodį
 update_my_pin	Atnaujinti mano prisijungimą
@@ -1010,6 +1030,8 @@ feature_access_help	Ką gali atidaryti — nebūtina; darbas aukščiau jau nust
 footer_local	Vietinis SQLite · Nemokamai visam laikui · Be debesies
 fresh_book_khaynjo	Naujas = tuščias meniu (patiekalus vėliau pridėkite Meniu). Knygos = žemiau įrašykite pradines prekes ir kas jums skolingas.
 fresh_selected	Pasirinkta “Naujas” — katalogas lieka tuščias. Kai būsite pasiruošę, bakstelėkite Atlikta.
+owner_ready	Savininkas paruoštas — nustatykite savo parduotuvę
+shop_ready	Parduotuvė paruošta — jūsų knygos atidarytos
 gross_word	Bendras
 how_start	Kaip norite pradėti?
 kot_print_help_khaynjo	Kai įjungta, kiekviena virtuvė atspausdina savo KOT lapą vos paspaudus Siųsti.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Prekių šablonai
 items_tmpl_help	Patiekalai, kategorijos ir nuotraukos jūsų meniu. Parduotuvės nustatymai ir darbuotojai lieka tokie patys.
 public_tmpl_help	Pradiniai meniu, kuriuos gali atsisiųsti bet kas. Internetas reikalingas kartą.
 private_tmpl_help	Klientų meniu, užrakinti 12 skaitmenų kodu iš jūsų Khaynjo kontakto.
-settings_sec_sms	Vietinis SMS
-sms_local_help	Telefone: atidarykite SMS Gateway, leiskite naują programą, įrašykite 6 skaitmenų kodą. Tas pats Wi-Fi. Be telefono SMS lieka eilėje, o kasos darbas tęsiasi.
-sms_local_code_ph	6 skaitmenų leidimo kodas
-sms_local_pair	Susieti telefoną
-sms_local_forget	Pamiršti telefoną
-sms_local_unpaired	Telefonas nesusietas — SMS lieka eilėje
-sms_local_paired	Susieta: {url}
-sms_local_server_only	Susiekite SMS telefoną parduotuvės įrenginyje
-sms_local_pairing	Ieškoma telefono per Wi-Fi...
-sms_local_paired_ok	Telefonas susietas. Eilėje esanti SMS išeis.
-sms_local_forgotten	SMS telefonas pamirštas. Žinutės lieka eilėje.
-sms_local_bad_code	Įrašykite 6 skaitmenų kodą iš SMS Gateway
-sms_local_busy	Telefonas jau ieškomas
-sms_local_not_allowed	SMS susiejimo keisti negalima
-cloud_shop	Debesies parduotuvė
-cloud_sign_out	Atsijungti
-cloud_signed_out	Atsijungta. Ši parduotuvė nebesinchronizuojama iš šio įrenginio; jos kopija debesyje išlieka.
-owner_ready	Savininkas paruoštas — nustatykite savo parduotuvę
-shop_ready	Parduotuvė paruošta — jūsų knygos atidarytos
-cloud_sign_out_shop_device	Atjunkite parduotuvę parduotuvės įrenginyje
-cloud_sign_out_owner_only	Tik Savininkas gali atjungti šią parduotuvę nuo Khaynjo debesies
-cloud_sign_out_nothing	Ši parduotuvė neprisijungusi prie Khaynjo debesies
 msg_storage_not_ready	Saugykla neparengta
 msg_storage_restart	Saugykla neparengta — paleiskite programą iš naujo
 msg_staff_name_needed	Įveskite darbuotojo vardą arba naudotojo vardą, arba pasirinkite iš sąrašo
@@ -1749,7 +1749,6 @@ msg_right_reprint	Pakartotinis sąskaitos spausdinimas
 msg_right_discount	Nuolaidos suteikimas
 msg_table_not_found	Stalas nerastas
 msg_kitchen_not_allowed	Neleidžiama naudoti virtuvės: {name}
-msg_tables_kitchen_off	Norėdami siųsti virtuvės lapelius, įjunkite «Stalai ir virtuvė» skiltyje «Nustatymai»
 msg_nothing_new_to_send	Nėra nieko naujo siųsti — pirmiausia bakstelėkite prekes
 msg_no_combo_scheme	Šiai prekei nėra fiksuoto rinkinio pasiūlymo
 msg_combo_item_not_found	Rinkinio prekė nerasta
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Tik Savininkas gali keisti darbo dieną
 msg_item_not_found	Prekė nerasta
 msg_open_report_first	Pirmiausia atidarykite ataskaitą
 msg_csv_copied	CSV nukopijuotas — įklijuokite jį į skaičiuoklę
+msg_not_allowed_add_parties	Neleidžiama pridėti šalių
+msg_not_allowed_edit_parties	Neleidžiama redaguoti šalių
+msg_not_allowed_delete_parties	Neleidžiama ištrinti šalių
+msg_not_allowed_credit_limits	Neleidžiama nustatyti kredito limitų
+msg_not_allowed_settle_payables	Neleidžiama atsiskaityti su mokėtinosiomis skolomis
+msg_not_allowed_crm	Neleidžiama vykdyti CRM kampanijų
+msg_not_allowed_manage_items	Neleidžiama tvarkyti prekių
+msg_not_allowed_import_parties	Neleidžiama importuoti šalių
+msg_not_allowed_import_menu	Neleidžiama importuoti meniu CSV
+msg_not_allowed_import_aggregator	Neleidžiama importuoti agregatorių užsakymų
+msg_not_allowed_change_stock	Neleidžiama keisti atsargų
+msg_not_allowed_record_purchases	Neleidžiama registruoti pirkimų
+msg_not_allowed_bill_format	Neleidžiama keisti sąskaitos formato
+msg_not_allowed_kot_format	Neleidžiama keisti KOT formato
+msg_not_allowed_datetime_appearance	Neleidžiama keisti datos ir laiko išvaizdos
+msg_not_allowed_manage_schemes	Neleidžiama tvarkyti schemų
+msg_not_allowed_manage_tables	Neleidžiama tvarkyti stalų
+msg_not_allowed_manage_stations	Neleidžiama tvarkyti virtuvės stočių
+msg_not_allowed_manage_waitlist	Neleidžiama tvarkyti laukimo sąrašo
+msg_not_allowed_reconcile_bank	Neleidžiama suderinti banko operacijų
+msg_not_allowed_manage_units	Neleidžiama tvarkyti matavimo vienetų
+msg_not_allowed_kot_autoprint	Neleidžiama keisti KOT automatinio spausdinimo
+msg_not_allowed_sidebar	Neleidžiama keisti šoninės juostos
+msg_not_allowed_bill_print_size	Neleidžiama keisti sąskaitos spausdinimo dydžio
+msg_not_allowed_content_width	Neleidžiama keisti turinio plotio
+msg_not_allowed_test_page	Neleidžiama spausdinti bandomąjį puslapį
+msg_not_allowed_history_clearing	Neleidžiama keisti istorijos valymo
+msg_not_allowed_save_backup	Neleidžiama išsaugoti atsarginę kopiją
+msg_not_allowed_create_backup	Neleidžiama sukurti atsarginę kopiją
+msg_owner_currency	Tik Savininkas gali keisti valiutą
+msg_owner_cloud_wipe	Tik Savininkas gali nustatyti debesų šalinimo politiką
+msg_owner_country_pack	Tik Savininkas gali keisti šalies paketą
+msg_owner_tax_pricing	Tik Savininkas gali keisti mokesčių kainodarą
+msg_owner_tax_labels	Tik Savininkas gali keisti mokesčių etiketes kasoje
+msg_owner_tax_invoice	Tik Savininkas gali keisti PVM sąskaitą kasoje
+msg_owner_payment_methods	Tik Savininkas gali keisti mokėjimo būdus
+msg_owner_business_id	Tik Savininkas gali nustatyti įmonės id
+msg_owner_upi	Tik Savininkas gali keisti UPI duomenis
+msg_owner_payment_qr	Tik Savininkas gali keisti mokėjimo QR
+msg_owner_emergency_unlock_set	Tik Savininkas gali nustatyti skubaus atrakinimo PIN
+msg_owner_emergency_unlock_clear	Tik Savininkas gali išvalyti skubaus atrakinimo PIN
+msg_owner_emergency_server_set	Tik Savininkas gali nustatyti skubų serverio prisijungimą
+msg_owner_emergency_server_clear	Tik Savininkas gali išvalyti skubų serverio prisijungimą
 msg_cloud_unreachable	Khaynjo debesis nepasiekiamas — patikrinkite interneto ryšį
 msg_ap_paid	Sumokėta AP: {amount}
 waiter_call_clear	Pašalinti padavėjo iškvietimą

@@ -578,13 +578,26 @@ impl Store {
 
     pub fn set_line_held(&self, line_id: &str, held: bool, actor: &StaffMember) -> Result<(), String> {
         self.assert_server_writer("Hold course")?;
-        let n = self
-            .conn
-            .execute(
-                "UPDATE running_lines SET held = ?2 WHERE id = ?1 AND kot_id = '' AND cancelled = 0",
-                params![line_id, held as i64],
-            )
-            .map_err(|e| e.to_string())?;
+        // Hold with no course yet gets course 1 so the Order desk's Fire
+        // course (course 1) sends that line. An explicit course stays.
+        let n = if held {
+            self.conn
+                .execute(
+                    "UPDATE running_lines SET held = 1,
+                        course_no = CASE WHEN course_no = 0 THEN 1 ELSE course_no END
+                      WHERE id = ?1 AND kot_id = '' AND cancelled = 0",
+                    params![line_id],
+                )
+                .map_err(|e| e.to_string())?
+        } else {
+            self.conn
+                .execute(
+                    "UPDATE running_lines SET held = 0
+                      WHERE id = ?1 AND kot_id = '' AND cancelled = 0",
+                    params![line_id],
+                )
+                .map_err(|e| e.to_string())?
+        };
         if n == 0 {
             return Err("Only unsent lines can be held".into());
         }
@@ -2758,6 +2771,41 @@ mod tests {
                 .any(|l| l.id == grill && l.kot_id.is_empty() && l.held),
             "course 2 stayed held"
         );
+    }
+
+    /// Hold with no course yet gets course 1, so Fire course sends it.
+    #[test]
+    fn hold_without_course_fires_as_course_1() {
+        let shop = shop();
+        let a = Product::new_basic(new_id(), "Soup", Money::from_rupees(80));
+        shop.store.upsert_product(&a).unwrap();
+        let t = shop.store.add_table_in_area("H1", "Dine In").unwrap();
+        shop.store
+            .bump_pending_product(&t.id, &a, 1000, "", &shop.owner)
+            .unwrap();
+        let soup = shop
+            .store
+            .running_order(&t.id)
+            .unwrap()
+            .unwrap()
+            .lines
+            .into_iter()
+            .find(|l| l.product_id == a.id)
+            .unwrap()
+            .id;
+        shop.store.set_line_held(&soup, true, &shop.owner).unwrap();
+        let held = shop.store.running_order(&t.id).unwrap().unwrap();
+        let line = held.lines.iter().find(|l| l.id == soup).unwrap();
+        assert!(line.held);
+        assert_eq!(line.course_no, 1);
+        let ids = shop.store.fire_course(&t.id, 1, &shop.owner).unwrap();
+        assert!(!ids.is_empty());
+        let text = shop.store.format_kot_text(&ids[0]).unwrap();
+        assert!(text.contains("Soup"), "{text}");
+        let after = shop.store.running_order(&t.id).unwrap().unwrap();
+        let line = after.lines.iter().find(|l| l.id == soup).unwrap();
+        assert!(!line.held);
+        assert!(!line.kot_id.is_empty());
     }
 
     /// A guest's phone adds only what the guest menu offers — never a raw

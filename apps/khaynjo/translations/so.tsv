@@ -212,6 +212,20 @@ snack_secs_ph	Ilbiriqsiyo (3–60, caadiga 10)
 snack_secs_save	Kaydi waqtiga digniinta
 snack_secs_saved	Waqtiga digniinta waa la kaydiyay — ilbiriqsiyo {n}
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS deegaanka
+sms_local_help	Telefoonka: fur SMS Gateway, oggolow app cusub, qor koodhka 6 lambar. Wi-Fi isku mid ah. Haddii aan telefoon la isku xirin, SMS safka ayuu ku sii jiraa, miiska ayaana socda.
+sms_local_code_ph	Koodhka oggolaanshaha 6 lambar
+sms_local_pair	Isku xir telefoonka
+sms_local_forget	Ilaawi telefoonka
+sms_local_unpaired	Telefoon lama xirin — SMS safka ayuu ku jiraa
+sms_local_paired	Waa la xiray: {url}
+sms_local_server_only	Ku xir telefoonka SMS qalabka dukaanka
+sms_local_pairing	Telefoonka ayaa laga raadinayaa Wi-Fi...
+sms_local_paired_ok	Telefoonka waa la xiray. SMS safka ku jira ayaa baxaysa.
+sms_local_forgotten	Telefoonka SMS waa la illaaway. Farriimuhu safka ayay ku sii jiraan.
+sms_local_bad_code	Qor koodhka 6 lambar ee SMS Gateway
+sms_local_busy	Telefoonka horay ayaa loo raadinayaa
+sms_local_not_allowed	Lama oggola in la beddelo isku xirka SMS
 whatsapp_cloud_help	Isticmaal Meta WhatsApp Cloud API-gaaga. Samee token System User ah oo leh whatsapp_business_messaging (token-nada ku-meelgaarka ah ee dashboard-ka way dhacaan). Xogtu waxay ku jirtaa Server-kan oo keliya — weligeed kuma jirto sanduuqyada dheeraadka ah. “La aqbalay” waxay ka dhigan tahay in Meta ay codsiga qaadatay, ee ma aha in martidu heshay.
 whatsapp_phone_id_ph	Aqoonsiga lambarka taleefanka
 whatsapp_token_ph	Token-ka gelitaanka (ka tag isagoo maran si aad u haysato)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Ku dir WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Martidu waxay oggolaatay inay hesho fariimaha WhatsApp. Lambarka taleefanka oo keliya ma aha oggolaansho.
 whatsapp_server_only	Ku deji WhatsApp qalabka Server-ka ee dukaanka
+settings_sec_cloud	Akoonka Khaynjo
 settings_sec_backup	Kaydka iyo soo celinta
+settings_cloud_help	Halkan ku gal iimayl iyo erayga sirta. Wuxuu dukaankan ku xiraa isku-dubbaridka daruurta ee tooska ah. PIN-ka milkiilaha waa la weydiiyaa haddii dukaanka aan weli la xirin.
 settings_sec_diag	Baaritaanka ciladda
 settings_sec_privacy	Asturnaanta
 diag_privacy_help	Diiwaannadu waxay ku sii jiraan qalabkan. Sirta (PIN, furaha sirta) waligeed lama kaydiyo. In xirmo laga saaro qalabka waxay u baahan tahay oggolaanshahaaga cad mar kasta — waligeed lama iibiyo ama lama siiyo cid kale.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Haddii iimaylkaas uu leeyahay akoon, xiriirka dib-u-dejinta wu
 cloud_welcome	Waxaad u gashay sidii {user} · {plan}
 cloud_created	Akoonka waa la sameeyay. Hubi iimaylka si aad u xaqiijiso markaad awooddo.
 cloud_cancel	Jooji
-settings_sec_cloud	Akoonka Khaynjo
-settings_cloud_help	Halkan ku gal iimayl iyo erayga sirta. Wuxuu dukaankan ku xiraa isku-dubbaridka daruurta ee tooska ah. PIN-ka milkiilaha waa la weydiiyaa haddii dukaanka aan weli la xirin.
 cloud_phone_ph	Telefoon leh koodhka dalka (+91…)
 cloud_send_code	Ii soo dir koodh SMS ah
 cloud_code_ph	Koodh 6 god ah
@@ -942,6 +956,12 @@ cloud_sending_code	Koodhka waa la dirayaa…
 cloud_code_sent	Koodhka waxaa loo diray {phone}. Hoos ku geli.
 cloud_continue_with	Ku sii wad {provider}
 cloud_finish_in_browser	Ku dhammee galitaanka {provider} biraawsarkaaga…
+cloud_shop	Dukaanka daruurta
+cloud_sign_out	Ka bax
+cloud_signed_out	Waad ka baxday. Dukaankan mar dambe lagama isku-dubbarido qalabkan; nuqulkiisa daruurta ku jira waa la hayaa.
+cloud_sign_out_shop_device	Ka bixinta dukaanka ku samee qalabka dukaanka
+cloud_sign_out_owner_only	Milkiilaha kaliya ayaa dukaankan ka saari kara daruurta Khaynjo
+cloud_sign_out_nothing	Dukaankan ma galin daruurta Khaynjo
 unmark	Ka saar calaamadda
 update_my_password	Cusbooneysii furahayga sirta
 update_my_pin	Cusbooneysii gelitaankayga
@@ -1010,6 +1030,8 @@ feature_access_help	Waxa ay furi karaan — ikhtiyaari; shaqada kor horey u deji
 footer_local	SQLite gudaha ah · Had iyo jeer bilaash · Daruur la'aan
 fresh_book_khaynjo	Nadiif = menu madhan (cuntooyinka hadhow ku dar Menu). Buug = hoos qor alaabta bilowga iyo cidda ku leedahay.
 fresh_selected	Nadiif ayaa la doortay — liisku wuu madhan yahay. Taabo Dhamaaday markaad diyaar tahay.
+owner_ready	Milkiiluhu waa diyaar — deji dukaankaaga
+shop_ready	Dukaanku waa diyaar — buugaagtaadu way furan yihiin
 gross_word	Wadarta guud
 how_start	Sidee baad u rabtaa inaad bilowdo?
 kot_print_help_khaynjo	Marka la shido, jiko kasta waxay daabacdaa warqaddeeda KOT isla marka aad Dirto.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Qaababka alaabta
 items_tmpl_help	Cuntooyin, qaybo iyo sawirro loogu talagalay menu-gaaga. Dejinta dukaanka iyo shaqaaluhu sidooda ayay ahaanayaan.
 public_tmpl_help	Menu bilow ah oo qof walba soo dejin karo. Internet ayaa loo baahan yahay hal mar.
 private_tmpl_help	Menu macaamiil oo lagu xiray koodh 12 god ah oo ka yimid xiriirkaaga Khaynjo.
-settings_sec_sms	SMS deegaanka
-sms_local_help	Telefoonka: fur SMS Gateway, oggolow app cusub, qor koodhka 6 lambar. Wi-Fi isku mid ah. Haddii aan telefoon la isku xirin, SMS safka ayuu ku sii jiraa, miiska ayaana socda.
-sms_local_code_ph	Koodhka oggolaanshaha 6 lambar
-sms_local_pair	Isku xir telefoonka
-sms_local_forget	Ilaawi telefoonka
-sms_local_unpaired	Telefoon lama xirin — SMS safka ayuu ku jiraa
-sms_local_paired	Waa la xiray: {url}
-sms_local_server_only	Ku xir telefoonka SMS qalabka dukaanka
-sms_local_pairing	Telefoonka ayaa laga raadinayaa Wi-Fi...
-sms_local_paired_ok	Telefoonka waa la xiray. SMS safka ku jira ayaa baxaysa.
-sms_local_forgotten	Telefoonka SMS waa la illaaway. Farriimuhu safka ayay ku sii jiraan.
-sms_local_bad_code	Qor koodhka 6 lambar ee SMS Gateway
-sms_local_busy	Telefoonka horay ayaa loo raadinayaa
-sms_local_not_allowed	Lama oggola in la beddelo isku xirka SMS
-cloud_shop	Dukaanka daruurta
-cloud_sign_out	Ka bax
-cloud_signed_out	Waad ka baxday. Dukaankan mar dambe lagama isku-dubbarido qalabkan; nuqulkiisa daruurta ku jira waa la hayaa.
-owner_ready	Milkiiluhu waa diyaar — deji dukaankaaga
-shop_ready	Dukaanku waa diyaar — buugaagtaadu way furan yihiin
-cloud_sign_out_shop_device	Ka bixinta dukaanka ku samee qalabka dukaanka
-cloud_sign_out_owner_only	Milkiilaha kaliya ayaa dukaankan ka saari kara daruurta Khaynjo
-cloud_sign_out_nothing	Dukaankan ma galin daruurta Khaynjo
 msg_storage_not_ready	Kaydku diyaar ma aha
 msg_storage_restart	Kaydku diyaar ma aha — dib u bilow app-ka
 msg_staff_name_needed	Qor magaca shaqaalaha ama magaca isticmaalaha, ama ka dooro liiska
@@ -1749,7 +1749,6 @@ msg_right_reprint	Dib u daabacidda biilka
 msg_right_discount	Bixinta dhimis
 msg_table_not_found	Miiska lama helin
 msg_kitchen_not_allowed	Laguuma oggola inaad isticmaasho jikada: {name}
-msg_tables_kitchen_off	Shid «Miisas iyo jiko» gudaha «Dejinta» si aad u dirto warqadaha jikada
 msg_nothing_new_to_send	Wax cusub oo la diro ma jiro — marka hore taabo alaab
 msg_no_combo_scheme	Alaabtaas ma laha qorshe isku-dar go'an
 msg_combo_item_not_found	Alaabta isku-darka lama helin
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Milkiilaha oo keliya ayaa beddeli kara maalinta ganacsiga
 msg_item_not_found	Alaabta lama helin
 msg_open_report_first	Marka hore fur warbixin
 msg_csv_copied	CSV waa la nuqulay — ku dheji xaashidaada xisaabta
+msg_not_allowed_add_parties	Laguuma oggola inaad ku darto dhinacyada
+msg_not_allowed_edit_parties	Laguuma oggola inaad wax ka beddesho dhinacyada
+msg_not_allowed_delete_parties	Laguuma oggola inaad tirtirto dhinacyada
+msg_not_allowed_credit_limits	Laguuma oggola inaad dejiso xadka amaahda
+msg_not_allowed_settle_payables	Laguuma oggola inaad bixiso deymaha alaab-qeybiyeyaasha
+msg_not_allowed_crm	Laguuma oggola inaad waddo ololeyaal CRM
+msg_not_allowed_manage_items	Laguuma oggola inaad maamusho alaabta menu-ga
+msg_not_allowed_import_parties	Laguuma oggola inaad soo dejiso dhinacyada
+msg_not_allowed_import_menu	Laguuma oggola inaad soo dejiso CSV menu
+msg_not_allowed_import_aggregator	Laguuma oggola inaad soo dejiso dalabaadka aggregators
+msg_not_allowed_change_stock	Laguuma oggola inaad beddesho kaydka
+msg_not_allowed_record_purchases	Laguuma oggola inaad diiwaangeliso iibsashada
+msg_not_allowed_bill_format	Laguuma oggola inaad beddesho qaabka biilka
+msg_not_allowed_kot_format	Laguuma oggola inaad beddesho qaabka KOT
+msg_not_allowed_datetime_appearance	Laguuma oggola inaad beddesho muuqaalka taariikhda iyo wakhtiga
+msg_not_allowed_manage_schemes	Laguuma oggola inaad maamusho dalabyada
+msg_not_allowed_manage_tables	Laguuma oggola inaad maamusho miisaska
+msg_not_allowed_manage_stations	Laguuma oggola inaad maamusho saldhigyada jikada
+msg_not_allowed_manage_waitlist	Laguuma oggola inaad maamusho liiska sugitaanka
+msg_not_allowed_reconcile_bank	Laguuma oggola inaad isku habayso dhaqdhaqaaqa bangiga
+msg_not_allowed_manage_units	Laguuma oggola inaad maamusho cutubyada
+msg_not_allowed_kot_autoprint	Laguuma oggola inaad beddesho daabacaadda KOT ee tooska ah
+msg_not_allowed_sidebar	Laguuma oggola inaad beddesho dhinaca dhinaca
+msg_not_allowed_bill_print_size	Laguuma oggola inaad beddesho cabbirka daabacaadda biilka
+msg_not_allowed_content_width	Laguuma oggola inaad beddesho ballaca nuxurka
+msg_not_allowed_test_page	Laguuma oggola inaad daabacdo bog tijaabo ah
+msg_not_allowed_history_clearing	Laguuma oggola inaad beddesho nadiifinta taariikhda
+msg_not_allowed_save_backup	Laguuma oggola inaad kaydiso nuqul kayd ah
+msg_not_allowed_create_backup	Laguuma oggola inaad abuurto kayd
+msg_owner_currency	Milkiilaha oo keliya ayaa beddeli kara lacagta
+msg_owner_cloud_wipe	Milkiilaha oo keliya ayaa dejin kara siyaasadda tirtirka cloud-ka
+msg_owner_country_pack	Milkiilaha oo keliya ayaa beddeli kara xirmada waddanka
+msg_owner_tax_pricing	Milkiilaha oo keliya ayaa beddeli kara qiimaynta canshuurta
+msg_owner_tax_labels	Milkiilaha oo keliya ayaa beddeli kara sumadaha canshuurta ee kaunta
+msg_owner_tax_invoice	Milkiilaha oo keliya ayaa beddeli kara qaansheegta canshuurta ee kaunta
+msg_owner_payment_methods	Milkiilaha oo keliya ayaa beddeli kara hababka lacag bixinta
+msg_owner_business_id	Milkiilaha oo keliya ayaa dejin kara aqoonsiga ganacsiga
+msg_owner_upi	Milkiilaha oo keliya ayaa beddeli kara faahfaahinta UPI
+msg_owner_payment_qr	Milkiilaha oo keliya ayaa beddeli kara QR-ka lacag bixinta
+msg_owner_emergency_unlock_set	Milkiilaha oo keliya ayaa dejin kara PIN furitaanka degdegga
+msg_owner_emergency_unlock_clear	Milkiilaha oo keliya ayaa tirtiri kara PIN furitaanka degdegga
+msg_owner_emergency_server_set	Milkiilaha oo keliya ayaa dejin kara gelitaanka degdegga ee serverka
+msg_owner_emergency_server_clear	Milkiilaha oo keliya ayaa tirtiri kara gelitaanka degdegga ee serverka
 msg_cloud_unreachable	Daruurta Khaynjo lama gaari karo — hubi xiriirka internetka
 msg_ap_paid	AP {amount} ayaa la bixiyay
 waiter_call_clear	Nadiifi yeerista adeegaha

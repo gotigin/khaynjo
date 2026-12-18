@@ -212,6 +212,20 @@ snack_secs_ph	វិនាទី (3–60 លំនាំដើម 10)
 snack_secs_save	រក្សាទុក​រយៈពេល​ជូនដំណឹង
 snack_secs_saved	រយៈពេល​ជូនដំណឹង​បាន​រក្សាទុក — {n} វិនាទី
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS ក្នុង​ហាង
+sms_local_help	លើ​ទូរស័ព្ទ៖ បើក SMS Gateway អនុញ្ញាត​កម្មវិធី​ថ្មី វាយ​កូដ 6 ខ្ទង់។ Wi-Fi ដូចគ្នា។ បើ​គ្មាន​ទូរស័ព្ទ SMS នៅ​ជួរ ហើយ​បញ្ជរ​នៅ​ដំណើរការ។
+sms_local_code_ph	កូដ​អនុញ្ញាត 6 ខ្ទង់
+sms_local_pair	ភ្ជាប់​ទូរស័ព្ទ
+sms_local_forget	ភ្លេច​ទូរស័ព្ទ
+sms_local_unpaired	មិនទាន់​ភ្ជាប់​ទូរស័ព្ទ — SMS នៅ​ជួរ
+sms_local_paired	បាន​ភ្ជាប់៖ {url}
+sms_local_server_only	ភ្ជាប់​ទូរស័ព្ទ SMS លើ​ឧបករណ៍​ហាង
+sms_local_pairing	កំពុង​រក​ទូរស័ព្ទ​លើ Wi-Fi...
+sms_local_paired_ok	បាន​ភ្ជាប់​ទូរស័ព្ទ។ SMS ក្នុង​ជួរ​នឹង​ផ្ញើ។
+sms_local_forgotten	បាន​ភ្លេច​ទូរស័ព្ទ SMS។ សារ​នៅ​ជួរ។
+sms_local_bad_code	វាយ​កូដ 6 ខ្ទង់​ពី SMS Gateway
+sms_local_busy	កំពុង​រក​ទូរស័ព្ទ​រួចហើយ
+sms_local_not_allowed	មិន​អនុញ្ញាត​ឱ្យ​ប្តូរ​ការ​ភ្ជាប់ SMS
 whatsapp_cloud_help	ប្រើ Meta WhatsApp Cloud API ផ្ទាល់ខ្លួន​របស់​អ្នក។ បង្កើត​ថូខឹន System User ដែល​មាន whatsapp_business_messaging (ថូខឹន​បណ្ដោះអាសន្ន​ពី​ផ្ទាំង​គ្រប់គ្រង​នឹង​ផុតកំណត់)។ ព័ត៌មាន​នៅតែ​លើ Server នេះ​ប៉ុណ្ណោះ — មិនដែល​នៅ​លើ​បញ្ជរ​បន្ថែម​ទេ។ “បាន​ទទួលយក” មានន័យថា Meta បាន​ទទួល​សំណើ មិនមែន​ថា​ភ្ញៀវ​បាន​ទទួល​ទេ។
 whatsapp_phone_id_ph	ID លេខទូរស័ព្ទ
 whatsapp_token_ph	ថូខឹន​ចូល​ប្រើ (ទុក​ទទេ​ដើម្បី​រក្សា​ដដែល)
@@ -226,7 +240,9 @@ whatsapp_send_bill	ផ្ញើ​តាម WhatsApp
 whatsapp_consent	យល់ព្រម WhatsApp
 whatsapp_consent_help	ភ្ញៀវ​បាន​យល់ព្រម​ទទួល​សារ WhatsApp។ មានតែ​លេខទូរស័ព្ទ​មិនមែន​ជា​ការយល់ព្រម​ទេ។
 whatsapp_server_only	កំណត់ WhatsApp នៅ​លើ​ឧបករណ៍ Server របស់​ហាង
+settings_sec_cloud	គណនី Khaynjo
 settings_sec_backup	ច្បាប់​ចម្លង និង​ស្ដារ
+settings_cloud_help	ចូល​នៅ​ទីនេះ​ដោយ​អ៊ីមែល​និង​ពាក្យសម្ងាត់។ ភ្ជាប់​ហាង​នេះ​សម្រាប់​ការ​ធ្វើ​សមកាលកម្ម​ពពក​ផ្ទាល់។ PIN ម្ចាស់​ត្រូវ​បាន​សួរ​ពេល​ហាង​មិន​ទាន់​ភ្ជាប់។
 settings_sec_diag	ពិនិត្យបញ្ហា
 settings_sec_privacy	ឯកជន​ភាព
 diag_privacy_help	កំណត់ហេតុ​នៅ​លើ​ឧបករណ៍​នេះ។ អាថ៌កំបាំង (PIN ពាក្យសម្ងាត់) មិនដែល​ត្រូវ​បាន​រក្សាទុក។ ការ​យក​កញ្ចប់​ចេញពី​ឧបករណ៍​ត្រូវការ​ការអនុញ្ញាត​ច្បាស់​របស់​អ្នក​រាល់​លើក — មិនដែល​លក់ ឬ​ឱ្យ​អ្នកដទៃ។
@@ -932,8 +948,6 @@ cloud_forgot_sent	ប្រសិនបើ​អ៊ីមែល​នោះ​�
 cloud_welcome	បាន​ចូល​ជា {user} · {plan}
 cloud_created	បាន​បង្កើត​គណនី. ពិនិត្យ​អ៊ីមែល​ដើម្បី​ផ្ទៀងផ្ទាត់​ពេល​អាច.
 cloud_cancel	បោះបង់
-settings_sec_cloud	គណនី Khaynjo
-settings_cloud_help	ចូល​នៅ​ទីនេះ​ដោយ​អ៊ីមែល​និង​ពាក្យសម្ងាត់។ ភ្ជាប់​ហាង​នេះ​សម្រាប់​ការ​ធ្វើ​សមកាលកម្ម​ពពក​ផ្ទាល់។ PIN ម្ចាស់​ត្រូវ​បាន​សួរ​ពេល​ហាង​មិន​ទាន់​ភ្ជាប់។
 cloud_phone_ph	ទូរសព្ទ​ជាមួយ​លេខ​កូដ​ប្រទេស (+91…)
 cloud_send_code	ផ្ញើ​កូដ​មក​ខ្ញុំ​តាម SMS
 cloud_code_ph	កូដ ៦ ខ្ទង់
@@ -942,6 +956,12 @@ cloud_sending_code	កំពុង​ផ្ញើ​កូដ…
 cloud_code_sent	បាន​ផ្ញើ​កូដ​ទៅ {phone}។ បញ្ចូល​វា​ខាងក្រោម។
 cloud_continue_with	បន្ត​ជាមួយ {provider}
 cloud_finish_in_browser	បញ្ចប់​ការ​ចូល​ជាមួយ {provider} ក្នុង​កម្មវិធី​រុករក​របស់​អ្នក…
+cloud_shop	ហាង​ក្លោដ
+cloud_sign_out	ចាកចេញ
+cloud_signed_out	បាន​ចាកចេញ​ហើយ។ ហាង​នេះ​លែង​ធ្វើ​សមកាលកម្ម​ពី​ឧបករណ៍​នេះ​ទៀត​ហើយ។ ច្បាប់​ចម្លង​របស់​វា​នៅ​ក្នុង​ពពក​នៅ​ដដែល។
+cloud_sign_out_shop_device	ចាកចេញ​ពី​គណនី​ហាង​លើ​ឧបករណ៍​ហាង
+cloud_sign_out_owner_only	មានតែ​ម្ចាស់​អាច​ឱ្យ​ហាង​នេះ​ចាកចេញ​ពី​ពពក Khaynjo
+cloud_sign_out_nothing	ហាង​នេះ​មិន​បាន​ចូល​ពពក Khaynjo ទេ
 unmark	ដក​សម្គាល់
 update_my_password	ធ្វើ​បច្ចុប្បន្នភាព​ពាក្យសម្ងាត់​របស់ខ្ញុំ
 update_my_pin	ធ្វើ​បច្ចុប្បន្នភាព​ការ​ចូល​របស់ខ្ញុំ
@@ -1010,6 +1030,8 @@ feature_access_help	អ្វី​ដែល​ពួកគេ​បើក​ប
 footer_local	SQLite ក្នុង · ឥតគិតថ្លៃ​ជានិច្ច · គ្មាន​ពពក
 fresh_book_khaynjo	ថ្មី = ម៉ឺនុយ​ទទេ (បន្ថែម​ម្ហូប​ពេលក្រោយ​ក្នុង​ម៉ឺនុយ)។ សៀវភៅ = វាយ​ទំនិញ​ដើម និង​អ្នកណា​ជំពាក់​អ្នក​ខាងក្រោម។
 fresh_selected	បាន​ជ្រើស​ថ្មី — បញ្ជី​នៅ​ទទេ។ ប៉ះ​រួចរាល់​ពេល​ត្រៀម។
+owner_ready	ម្ចាស់​រួចរាល់ — រៀបចំ​ហាង​របស់​អ្នក
+shop_ready	ហាង​រួចរាល់ — សៀវភៅ​របស់​អ្នក​បាន​បើក​ហើយ
 gross_word	ដុល
 how_start	អ្នក​ចង់​ចាប់ផ្ដើម​យ៉ាងដូចម្ដេច?
 kot_print_help_khaynjo	ពេល​បើក ផ្ទះបាយ​នី​មួយៗ​បោះពុម្ព​ក្រដាស KOT របស់​ខ្លួន​ភ្លាម​ពេល​អ្នក​ផ្ញើ។
@@ -1495,28 +1517,6 @@ items_tmpl_heading	គំរូ​មុខទំនិញ
 items_tmpl_help	ម្ហូប ប្រភេទ និង​រូបថត​សម្រាប់​ម៉ឺនុយ​របស់​អ្នក។ ការកំណត់​ហាង និង​បុគ្គលិក​នៅ​ដដែល។
 public_tmpl_help	ម៉ឺនុយ​ចាប់ផ្ដើម​ដែល​អ្នកណា​ក៏អាច​ទាញ​យក​បាន។ ត្រូវការ​អ៊ីនធឺណិត​ម្ដង។
 private_tmpl_help	ម៉ឺនុយ​អតិថិជន​ដែល​ចាក់សោ​ដោយ​លេខ​កូដ 12 ខ្ទង់​ពី​ទំនាក់ទំនង Khaynjo របស់​អ្នក។
-settings_sec_sms	SMS ក្នុង​ហាង
-sms_local_help	លើ​ទូរស័ព្ទ៖ បើក SMS Gateway អនុញ្ញាត​កម្មវិធី​ថ្មី វាយ​កូដ 6 ខ្ទង់។ Wi-Fi ដូចគ្នា។ បើ​គ្មាន​ទូរស័ព្ទ SMS នៅ​ជួរ ហើយ​បញ្ជរ​នៅ​ដំណើរការ។
-sms_local_code_ph	កូដ​អនុញ្ញាត 6 ខ្ទង់
-sms_local_pair	ភ្ជាប់​ទូរស័ព្ទ
-sms_local_forget	ភ្លេច​ទូរស័ព្ទ
-sms_local_unpaired	មិនទាន់​ភ្ជាប់​ទូរស័ព្ទ — SMS នៅ​ជួរ
-sms_local_paired	បាន​ភ្ជាប់៖ {url}
-sms_local_server_only	ភ្ជាប់​ទូរស័ព្ទ SMS លើ​ឧបករណ៍​ហាង
-sms_local_pairing	កំពុង​រក​ទូរស័ព្ទ​លើ Wi-Fi...
-sms_local_paired_ok	បាន​ភ្ជាប់​ទូរស័ព្ទ។ SMS ក្នុង​ជួរ​នឹង​ផ្ញើ។
-sms_local_forgotten	បាន​ភ្លេច​ទូរស័ព្ទ SMS។ សារ​នៅ​ជួរ។
-sms_local_bad_code	វាយ​កូដ 6 ខ្ទង់​ពី SMS Gateway
-sms_local_busy	កំពុង​រក​ទូរស័ព្ទ​រួចហើយ
-sms_local_not_allowed	មិន​អនុញ្ញាត​ឱ្យ​ប្តូរ​ការ​ភ្ជាប់ SMS
-cloud_shop	ហាង​ក្លោដ
-cloud_sign_out	ចាកចេញ
-cloud_signed_out	បាន​ចាកចេញ​ហើយ។ ហាង​នេះ​លែង​ធ្វើ​សមកាលកម្ម​ពី​ឧបករណ៍​នេះ​ទៀត​ហើយ។ ច្បាប់​ចម្លង​របស់​វា​នៅ​ក្នុង​ពពក​នៅ​ដដែល។
-owner_ready	ម្ចាស់​រួចរាល់ — រៀបចំ​ហាង​របស់​អ្នក
-shop_ready	ហាង​រួចរាល់ — សៀវភៅ​របស់​អ្នក​បាន​បើក​ហើយ
-cloud_sign_out_shop_device	ចាកចេញ​ពី​គណនី​ហាង​លើ​ឧបករណ៍​ហាង
-cloud_sign_out_owner_only	មានតែ​ម្ចាស់​អាច​ឱ្យ​ហាង​នេះ​ចាកចេញ​ពី​ពពក Khaynjo
-cloud_sign_out_nothing	ហាង​នេះ​មិន​បាន​ចូល​ពពក Khaynjo ទេ
 msg_storage_not_ready	ទិន្នន័យ​មិនទាន់​រួចរាល់
 msg_storage_restart	ទិន្នន័យ​មិនទាន់​រួចរាល់ — ចាប់ផ្ដើម​កម្មវិធី​ឡើងវិញ
 msg_staff_name_needed	វាយ​ឈ្មោះ​បុគ្គលិក ឬ​ឈ្មោះ​អ្នកប្រើ ឬ​ជ្រើស​ពី​បញ្ជី
@@ -1749,7 +1749,6 @@ msg_right_reprint	ការ​បោះពុម្ព​វិក្កយប�
 msg_right_discount	ការ​បញ្ចុះតម្លៃ
 msg_table_not_found	រក​មិនឃើញ​តុ
 msg_kitchen_not_allowed	មិន​អនុញ្ញាត​ឱ្យ​ប្រើ​ផ្ទះបាយ៖ {name}
-msg_tables_kitchen_off	បើក «តុ និង​ផ្ទះបាយ» នៅក្នុង «ការកំណត់» ដើម្បី​ផ្ញើ​សន្លឹក​ផ្ទះបាយ
 msg_nothing_new_to_send	គ្មានអ្វី​ថ្មី​ត្រូវ​ផ្ញើ​ទេ — ប៉ះ​ម្ហូប​ជាមុន​សិន
 msg_no_combo_scheme	គ្មាន​ឈុត​ថេរ​សម្រាប់​ម្ហូប​នោះ​ទេ
 msg_combo_item_not_found	រក​មិនឃើញ​ម្ហូប​ក្នុង​ឈុត
@@ -1789,6 +1788,49 @@ msg_owner_business_day	មានតែ​ម្ចាស់​ទេ​ដែល
 msg_item_not_found	រក​មិនឃើញ​ម្ហូប
 msg_open_report_first	បើក​របាយការណ៍​ជាមុន​សិន
 msg_csv_copied	បាន​ចម្លង CSV — បិទភ្ជាប់​ទៅ​ក្នុង​សៀវភៅបញ្ជី​របស់​អ្នក
+msg_not_allowed_add_parties	មិន​អនុញ្ញាត​ឱ្យ​បន្ថែម​ភាគី
+msg_not_allowed_edit_parties	មិន​អនុញ្ញាត​ឱ្យ​កែ​ភាគី
+msg_not_allowed_delete_parties	មិន​អនុញ្ញាត​ឱ្យ​លុប​ភាគី
+msg_not_allowed_credit_limits	មិន​អនុញ្ញាត​ឱ្យ​កំណត់​ដែនកំណត់​ឥណទាន
+msg_not_allowed_settle_payables	មិន​អនុញ្ញាត​ឱ្យ​ទូទាត់​បំណុល
+msg_not_allowed_crm	មិន​អនុញ្ញាត​ឱ្យ​ដាក់​យុទ្ធនាការ CRM
+msg_not_allowed_manage_items	មិន​អនុញ្ញាត​ឱ្យ​គ្រប់គ្រង​ទំនិញ
+msg_not_allowed_import_parties	មិន​អនុញ្ញាត​ឱ្យ​នាំចូល​ភាគី
+msg_not_allowed_import_menu	មិន​អនុញ្ញាត​ឱ្យ​នាំចូល​ម៉ឺនុយ CSV
+msg_not_allowed_import_aggregator	មិន​អនុញ្ញាត​ឱ្យ​នាំចូល​ការ​បញ្ជាទិញ​អាយភី
+msg_not_allowed_change_stock	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​ស្តុក
+msg_not_allowed_record_purchases	មិន​អនុញ្ញាត​ឱ្យ​កត់ត្រា​ការ​ទិញ
+msg_not_allowed_bill_format	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​ទម្រង់​វិក្កយបត្រ
+msg_not_allowed_kot_format	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​ទម្រង់ KOT
+msg_not_allowed_datetime_appearance	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​រូបរាង​ថ្ងៃ​និង​ពេលវេលា
+msg_not_allowed_manage_schemes	មិន​អនុញ្ញាត​ឱ្យ​គ្រប់គ្រង​គំរោង
+msg_not_allowed_manage_tables	មិន​អនុញ្ញាត​ឱ្យ​គ្រប់គ្រង​តុ
+msg_not_allowed_manage_stations	មិន​អនុញ្ញាត​ឱ្យ​គ្រប់គ្រង​ស្ថានីយ​ផ្ទះបាយ
+msg_not_allowed_manage_waitlist	មិន​អនុញ្ញាត​ឱ្យ​គ្រប់គ្រង​បញ្ជី​រង់ចាំ
+msg_not_allowed_reconcile_bank	មិន​អនុញ្ញាត​ឱ្យ​ផ្គត់ផ្គង់​ចរំនៅ​ធនាគារ
+msg_not_allowed_manage_units	មិន​អនុញ្ញាត​ឱ្យ​គ្រប់គ្រង​ឯកតា
+msg_not_allowed_kot_autoprint	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​បោះពុម្ព KOT ស្វ័យប្រវត្តិ
+msg_not_allowed_sidebar	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​របប​ចំហៀង
+msg_not_allowed_bill_print_size	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​ទំហំ​បោះពុម្ព​វិក្កយបត្រ
+msg_not_allowed_content_width	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​ទទឹង​មាតិកា
+msg_not_allowed_test_page	មិន​អនុញ្ញាត​ឱ្យ​បោះពុម្ព​ទំព័រ​សាកល្បង
+msg_not_allowed_history_clearing	មិន​អនុញ្ញាត​ឱ្យ​ផ្លាស់ប្តូរ​ការ​សម្អាត​ប្រវត្តិ
+msg_not_allowed_save_backup	មិន​អនុញ្ញាត​ឱ្យ​រក្សាទុក​ច្បាប់​បម្រុង
+msg_not_allowed_create_backup	មិន​អនុញ្ញាត​ឱ្យ​បង្កើត​បម្រុងទុក
+msg_owner_currency	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​ប្ដូរ​រូបិយប័ណ្ណ​បាន
+msg_owner_cloud_wipe	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​កំណត់​គោលការណ៍​លុប​ពពក​បាន
+msg_owner_country_pack	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​ប្ដូរ​កញ្ចប់​ប្រទេស​បាន
+msg_owner_tax_pricing	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​ប្ដូរ​តម្លៃ​ពន្ធ​បាន
+msg_owner_tax_labels	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​ប្ដូរ​ស្លាក​ពន្ធ​នៅ​កាស់​បាន
+msg_owner_tax_invoice	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​ប្ដូរ​វិក្កយបត្រ​ពន្ធ​នៅ​កាស់​បាន
+msg_owner_payment_methods	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​ប្ដូរ​វិធី​ទូទាត់​បាន
+msg_owner_business_id	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​កំណត់​លេខសម្គាល់​អាជីវកម្ម​បាន
+msg_owner_upi	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​ប្ដូរ​ព័ត៌មាន UPI បាន
+msg_owner_payment_qr	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​ប្ដូរ QR ទូទាត់​បាន
+msg_owner_emergency_unlock_set	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​កំណត់ PIN ដោះសោ​អាសន្ន​បាន
+msg_owner_emergency_unlock_clear	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​លុប PIN ដោះសោ​អាសន្ន​បាន
+msg_owner_emergency_server_set	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​កំណត់​ចូល​ម៉ាស៊ីន​មេ​អាសន្ន​បាន
+msg_owner_emergency_server_clear	មានតែ​ម្ចាស់​ទេ​ដែល​អាច​លុប​ចូល​ម៉ាស៊ីន​មេ​អាសន្ន​បាន
 msg_cloud_unreachable	មិន​អាច​ទៅដល់​ពពក Khaynjo បាន — ពិនិត្យ​ការ​ភ្ជាប់​អ៊ីនធឺណិត
 msg_ap_paid	បាន​បង់ AP {amount}
 waiter_call_clear	បិទ​ការ​ហៅ​អ្នកបម្រើ

@@ -212,6 +212,20 @@ snack_secs_ph	Eiliadau (3–60, rhagosodiad 10)
 snack_secs_save	Cadw amser rhybudd
 snack_secs_saved	Amser rhybudd wedi'i gadw — {n} eiliad
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS lleol
+sms_local_help	Ar y ffôn: agorwch SMS Gateway, caniatewch ap newydd, teipiwch y cod 6 digid. Yr un Wi-Fi. Heb ffôn, erys SMS yn y ciw ac mae'r cownter yn parhau.
+sms_local_code_ph	Cod caniatâd 6 digid
+sms_local_pair	Paru'r ffôn
+sms_local_forget	Anghofio'r ffôn
+sms_local_unpaired	Dim ffôn wedi'i baru — erys SMS yn y ciw
+sms_local_paired	Wedi paru: {url}
+sms_local_server_only	Parwch y ffôn SMS ar ddyfais y siop
+sms_local_pairing	Yn chwilio am y ffôn ar Wi-Fi...
+sms_local_paired_ok	Ffôn wedi'i baru. Bydd SMS yn y ciw yn mynd.
+sms_local_forgotten	Ffôn SMS wedi'i anghofio. Erys negeseuon yn y ciw.
+sms_local_bad_code	Rhowch y cod 6 digid o SMS Gateway
+sms_local_busy	Mae'r ffôn eisoes yn cael ei chwilio
+sms_local_not_allowed	Ni chewch newid paru SMS
 whatsapp_cloud_help	Defnyddiwch eich Meta WhatsApp Cloud API eich hun. Crëwch docyn System User gyda whatsapp_business_messaging (mae tocynnau dros dro'r dangosfwrdd yn dod i ben). Mae'r manylion yn aros ar y Gweinydd hwn yn unig — byth ar diliau ychwanegol. Mae “Derbyniwyd” yn golygu bod Meta wedi cymryd y cais, nid bod y gwestai wedi'i dderbyn.
 whatsapp_phone_id_ph	ID y rhif ffôn
 whatsapp_token_ph	Tocyn mynediad (gadewch yn wag i'w gadw)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Anfon drwy WhatsApp
 whatsapp_consent	WhatsApp Iawn
 whatsapp_consent_help	Cytunodd y gwestai i dderbyn negeseuon WhatsApp. Nid yw rhif ffôn ar ei ben ei hun yn gydsyniad.
 whatsapp_server_only	Gosodwch WhatsApp ar ddyfais Gweinydd y siop
+settings_sec_cloud	cyfrif Khaynjo
 settings_sec_backup	Copi wrth gefn ac adfer
+settings_cloud_help	Mewngofnodwch yma gydag ebost a chyfrinair. Yn cysylltu'r siop hon ar gyfer cysoni byw â'r cwmwl. Gofynnir am PIN y perchennog os nad yw'r siop wedi'i chysylltu eto.
 settings_sec_diag	Diagnosteg
 settings_sec_privacy	Preifatrwydd
 diag_privacy_help	Mae logiau'n aros ar y ddyfais hon. Nid yw cyfrinachau (PIN, cyfrineiriau) byth yn cael eu storio. Mae rhannu pecyn oddi ar y ddyfais angen eich cymeradwyaeth benodol bob tro — ni chaiff ei werthu na'i roi i drydydd partïon.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Os oes gan yr e-bost hwnnw gyfrif, mae dolen ailosod ar y ffor
 cloud_welcome	Wedi llofnodi fel {user} · {plan}
 cloud_created	Cyfrif wedi'i greu. Gwiriwch eich e-bost i wirio pryd y gallwch.
 cloud_cancel	Canslo
-settings_sec_cloud	cyfrif Khaynjo
-settings_cloud_help	Mewngofnodwch yma gydag ebost a chyfrinair. Yn cysylltu'r siop hon ar gyfer cysoni byw â'r cwmwl. Gofynnir am PIN y perchennog os nad yw'r siop wedi'i chysylltu eto.
 cloud_phone_ph	Ffôn gyda chod gwlad (+91…)
 cloud_send_code	Tecstiwch god ataf
 cloud_code_ph	Cod 6 digid
@@ -942,6 +956,12 @@ cloud_sending_code	Wrthi'n anfon cod…
 cloud_code_sent	Anfonwyd y cod i {phone}. Rhowch ef isod.
 cloud_continue_with	Parhau gyda {provider}
 cloud_finish_in_browser	Gorffennwch fewngofnodi gyda {provider} yn eich porwr…
+cloud_shop	Siop y cwmwl
+cloud_sign_out	Allgofnodi
+cloud_signed_out	Wedi allgofnodi. Nid yw'r siop hon yn cysoni o'r ddyfais hon bellach; mae ei chopi yn y cwmwl yn cael ei gadw.
+cloud_sign_out_shop_device	Allgofnodwch y siop ar ddyfais y siop
+cloud_sign_out_owner_only	Dim ond y Perchennog all allgofnodi'r siop hon o gwmwl Khaynjo
+cloud_sign_out_nothing	Nid yw'r siop hon wedi mewngofnodi i gwmwl Khaynjo
 unmark	Dad-nodi
 update_my_password	Diweddaru fy nghyfrinair
 update_my_pin	Diweddaru fy mewngofnodi
@@ -1010,6 +1030,8 @@ feature_access_help	Beth allant ei agor — dewisol; mae'r swydd uchod eisoes yn
 footer_local	SQLite lleol · Am ddim am byth · Dim cwmwl
 fresh_book_khaynjo	Newydd = dewislen wag (ychwanegwch brydau yn ddiweddarach yn y Dewislen). Llyfrau = teipiwch eitemau agoriadol a phwy sy'n eich dyled chi isod.
 fresh_selected	“Newydd” wedi'i ddewis — mae'r catalog yn aros yn wag. Tapiwch Wedi gorffen pan fyddwch yn barod.
+owner_ready	Perchennog yn barod — gosodwch eich siop
+shop_ready	Siop yn barod — mae eich llyfrau ar agor
 gross_word	Gros
 how_start	Sut hoffech chi ddechrau?
 kot_print_help_khaynjo	Pan mae Ymlaen, mae pob cegin yn argraffu ei bapur KOT ei hun cyn gynted ag y byddwch yn taro Anfon.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Templedi eitemau
 items_tmpl_help	Prydau, categorïau a lluniau ar gyfer eich bwydlen. Mae gosodiadau'r siop a'r staff yn aros fel y maen nhw.
 public_tmpl_help	Bwydlenni cychwynnol y gall unrhyw un eu lawrlwytho. Angen y rhyngrwyd unwaith.
 private_tmpl_help	Bwydlenni cleientiaid wedi'u cloi â chod 12 digid gan eich cyswllt Khaynjo.
-settings_sec_sms	SMS lleol
-sms_local_help	Ar y ffôn: agorwch SMS Gateway, caniatewch ap newydd, teipiwch y cod 6 digid. Yr un Wi-Fi. Heb ffôn, erys SMS yn y ciw ac mae'r cownter yn parhau.
-sms_local_code_ph	Cod caniatâd 6 digid
-sms_local_pair	Paru'r ffôn
-sms_local_forget	Anghofio'r ffôn
-sms_local_unpaired	Dim ffôn wedi'i baru — erys SMS yn y ciw
-sms_local_paired	Wedi paru: {url}
-sms_local_server_only	Parwch y ffôn SMS ar ddyfais y siop
-sms_local_pairing	Yn chwilio am y ffôn ar Wi-Fi...
-sms_local_paired_ok	Ffôn wedi'i baru. Bydd SMS yn y ciw yn mynd.
-sms_local_forgotten	Ffôn SMS wedi'i anghofio. Erys negeseuon yn y ciw.
-sms_local_bad_code	Rhowch y cod 6 digid o SMS Gateway
-sms_local_busy	Mae'r ffôn eisoes yn cael ei chwilio
-sms_local_not_allowed	Ni chewch newid paru SMS
-cloud_shop	Siop y cwmwl
-cloud_sign_out	Allgofnodi
-cloud_signed_out	Wedi allgofnodi. Nid yw'r siop hon yn cysoni o'r ddyfais hon bellach; mae ei chopi yn y cwmwl yn cael ei gadw.
-owner_ready	Perchennog yn barod — gosodwch eich siop
-shop_ready	Siop yn barod — mae eich llyfrau ar agor
-cloud_sign_out_shop_device	Allgofnodwch y siop ar ddyfais y siop
-cloud_sign_out_owner_only	Dim ond y Perchennog all allgofnodi'r siop hon o gwmwl Khaynjo
-cloud_sign_out_nothing	Nid yw'r siop hon wedi mewngofnodi i gwmwl Khaynjo
 msg_storage_not_ready	Nid yw'r storfa'n barod
 msg_storage_restart	Nid yw'r storfa'n barod — ailgychwynnwch yr ap
 msg_staff_name_needed	Teipiwch enw aelod o staff neu enw defnyddiwr, neu dewiswch o'r rhestr
@@ -1749,7 +1749,6 @@ msg_right_reprint	Argraffu'r bil eto
 msg_right_discount	Rhoi disgownt
 msg_table_not_found	Bwrdd heb ei ganfod
 msg_kitchen_not_allowed	Dim hawl i ddefnyddio'r gegin: {name}
-msg_tables_kitchen_off	Trowch “Byrddau a chegin” ymlaen yn Gosodiadau i anfon tocynnau cegin
 msg_nothing_new_to_send	Dim byd newydd i'w anfon — tapiwch eitemau yn gyntaf
 msg_no_combo_scheme	Dim cynllun combo sefydlog ar gyfer yr eitem honno
 msg_combo_item_not_found	Eitem combo heb ei chanfod
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Dim ond y Perchennog all newid y diwrnod busnes
 msg_item_not_found	Eitem heb ei chanfod
 msg_open_report_first	Agorwch adroddiad yn gyntaf
 msg_csv_copied	CSV wedi'i gopïo — gludwch ef yn eich taenlen
+msg_not_allowed_add_parties	Dim hawl i ychwanegu partïon
+msg_not_allowed_edit_parties	Dim hawl i olygu partïon
+msg_not_allowed_delete_parties	Dim hawl i ddileu partïon
+msg_not_allowed_credit_limits	Dim hawl i osod terfynau credyd
+msg_not_allowed_settle_payables	Dim hawl i setlo taliadau sy'n ddyledus
+msg_not_allowed_crm	Dim hawl i redeg ymgyrchoedd CRM
+msg_not_allowed_manage_items	Dim hawl i reoli eitemau
+msg_not_allowed_import_parties	Dim hawl i fewnforio partïon
+msg_not_allowed_import_menu	Dim hawl i fewnforio CSV bwydlen
+msg_not_allowed_import_aggregator	Dim hawl i fewnforio archebion cyfansoddwr
+msg_not_allowed_change_stock	Dim hawl i newid stoc
+msg_not_allowed_record_purchases	Dim hawl i gofnodi pryniannau
+msg_not_allowed_bill_format	Dim hawl i newid fformat bil
+msg_not_allowed_kot_format	Dim hawl i newid fformat KOT
+msg_not_allowed_datetime_appearance	Dim hawl i newid olwg dyddiad ac amser
+msg_not_allowed_manage_schemes	Dim hawl i reoli cynlluniau
+msg_not_allowed_manage_tables	Dim hawl i reoli byrddau
+msg_not_allowed_manage_stations	Dim hawl i reoli gorsafoedd cegin
+msg_not_allowed_manage_waitlist	Dim hawl i reoli rhestr aros
+msg_not_allowed_reconcile_bank	Dim hawl i gytuno symudiadau banc
+msg_not_allowed_manage_units	Dim hawl i reoli unedau
+msg_not_allowed_kot_autoprint	Dim hawl i newid auto-argraffu KOT
+msg_not_allowed_sidebar	Dim hawl i newid y bar ochr
+msg_not_allowed_bill_print_size	Dim hawl i newid maint argraffu bil
+msg_not_allowed_content_width	Dim hawl i newid lled cynnwys
+msg_not_allowed_test_page	Dim hawl i argraffu tudalen prawf
+msg_not_allowed_history_clearing	Dim hawl i newid clirio hanes
+msg_not_allowed_save_backup	Dim hawl i gadw copi wrth gefn
+msg_not_allowed_create_backup	Dim hawl i greu copi wrth gefn
+msg_owner_currency	Dim ond y Perchennog all newid yr arian cyfred
+msg_owner_cloud_wipe	Dim ond y Perchennog all osod polisi dileu cwmwl
+msg_owner_country_pack	Dim ond y Perchennog all newid pecyn gwlad
+msg_owner_tax_pricing	Dim ond y Perchennog all newid prisio treth
+msg_owner_tax_labels	Dim ond y Perchennog all newid labeli treth ar y till
+msg_owner_tax_invoice	Dim ond y Perchennog all newid anfoneb treth ar y till
+msg_owner_payment_methods	Dim ond y Perchennog all newid dulliau talu
+msg_owner_business_id	Dim ond y Perchennog all osod id busnes
+msg_owner_upi	Dim ond y Perchennog all newid manylion UPI
+msg_owner_payment_qr	Dim ond y Perchennog all newid QR talu
+msg_owner_emergency_unlock_set	Dim ond y Perchennog all osod PIN datgloi brys
+msg_owner_emergency_unlock_clear	Dim ond y Perchennog all glirio PIN datgloi brys
+msg_owner_emergency_server_set	Dim ond y Perchennog all osod mewngofnodi gweinydd brys
+msg_owner_emergency_server_clear	Dim ond y Perchennog all glirio mewngofnodi gweinydd brys
 msg_cloud_unreachable	Methu cyrraedd cwmwl Khaynjo — gwiriwch y cysylltiad â'r rhyngrwyd
 msg_ap_paid	AP wedi'i dalu: {amount}
 waiter_call_clear	Clirio galwad gweinydd

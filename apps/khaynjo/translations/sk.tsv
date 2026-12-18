@@ -212,6 +212,20 @@ snack_secs_ph	Sekundy (3 – 60, predvolená hodnota 10)
 snack_secs_save	Ušetrite čas upozornenia
 snack_secs_saved	Uložený čas upozornenia — {n} sekúnd
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Miestna SMS
+sms_local_help	V telefóne: otvorte SMS Gateway, povoľte novú aplikáciu a zadajte 6-miestny kód. Rovnaká Wi-Fi. Bez telefónu ostane SMS v rade a pult ide ďalej.
+sms_local_code_ph	6-miestny kód povolenia
+sms_local_pair	Spárovať telefón
+sms_local_forget	Zabudnúť telefón
+sms_local_unpaired	Žiadny telefón nie je spárovaný — SMS ostáva v rade
+sms_local_paired	Spárované: {url}
+sms_local_server_only	Spárujte SMS telefón na zariadení predajne
+sms_local_pairing	Hľadám telefón vo Wi-Fi...
+sms_local_paired_ok	Telefón je spárovaný. SMS z radu odíde.
+sms_local_forgotten	SMS telefón je zabudnutý. Správy ostanú v rade.
+sms_local_bad_code	Zadajte 6-miestny kód z SMS Gateway
+sms_local_busy	Telefón sa už hľadá
+sms_local_not_allowed	SMS párovanie nesmiete meniť
 whatsapp_cloud_help	Použite vlastné Meta WhatsApp Cloud API. Vytvorte token System User s whatsapp_business_messaging (dočasné tokeny z panela vypršia). Údaje zostávajú len na tomto Serveri — nikdy na extra pokladniach. „Prijaté“ znamená, že Meta požiadavku prevzala, nie že ju hosť dostal.
 whatsapp_phone_id_ph	ID telefónneho čísla
 whatsapp_token_ph	Prístupový token (ponechajte prázdne, ak ho chcete zachovať)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Odoslať cez WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Hosť súhlasil s prijímaním správ WhatsApp. Samotné telefónne číslo nie je súhlas.
 whatsapp_server_only	Nastavte WhatsApp na zariadení Server obchodu
+settings_sec_cloud	Účet Khaynjo
 settings_sec_backup	Zálohovanie a obnovenie
+settings_cloud_help	Prihláste sa tu e-mailom a heslom. Prepojí tento obchod pre živú synchronizáciu s cloudom. PIN vlastníka sa vyžaduje, ak obchod ešte nie je prepojený.
 settings_sec_diag	Diagnostika
 settings_sec_privacy	Súkromie
 diag_privacy_help	Denníky zostávajú v tomto zariadení. Tajomstvá (PIN, heslá) sa nikdy neukladajú. Zdieľanie balíka zo zariadenia vyžaduje vždy váš výslovný súhlas – nikdy ho nepredáva ani neposkytuje tretím stranám.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Ak má tento e-mail účet, odkaz na obnovenie je na ceste.
 cloud_welcome	Prihlásený ako {user} · {plan}
 cloud_created	Účet vytvorený. Skontrolujte e-mail na overenie, keď môžete.
 cloud_cancel	Zrušiť
-settings_sec_cloud	Účet Khaynjo
-settings_cloud_help	Prihláste sa tu e-mailom a heslom. Prepojí tento obchod pre živú synchronizáciu s cloudom. PIN vlastníka sa vyžaduje, ak obchod ešte nie je prepojený.
 cloud_phone_ph	Telefón s predvoľbou krajiny (+91…)
 cloud_send_code	Pošlite mi kód SMS
 cloud_code_ph	6-miestny kód
@@ -942,6 +956,12 @@ cloud_sending_code	Odosielanie kódu…
 cloud_code_sent	Kód odoslaný na {phone}. Zadajte ho nižšie.
 cloud_continue_with	Pokračovať cez {provider}
 cloud_finish_in_browser	Dokončite prihlásenie cez {provider} v prehliadači…
+cloud_shop	Cloudový obchod
+cloud_sign_out	Odhlásiť sa
+cloud_signed_out	Ste odhlásení. Tento obchod sa už z tohto zariadenia nesynchronizuje; jeho kópia v cloude zostáva zachovaná.
+cloud_sign_out_shop_device	Odhláste obchod na zariadení obchodu
+cloud_sign_out_owner_only	Odhlásiť tento obchod z cloudu Khaynjo môže iba vlastník
+cloud_sign_out_nothing	Tento obchod nie je prihlásený do cloudu Khaynjo
 unmark	Zrušiť označenie
 update_my_password	Aktualizujte moje heslo
 update_my_pin	Aktualizujte moje prihlásenie
@@ -1010,6 +1030,8 @@ feature_access_help	Čo môžu otvoriť - voliteľné; úloha vyššie už nasta
 footer_local	Miestne SQLite · Navždy zadarmo · Zero Cloud
 fresh_book_khaynjo	Nové = prázdne menu (pridajte jedlá neskôr v Menu). Kniha = nižšie napíšte otváranie položiek a kto vám dlhuje.
 fresh_selected	Čerstvý výber – katalóg zostane prázdny. Keď budete pripravení, klepnite na Hotovo.
+owner_ready	Vlastník pripravený — nastavte svoj obchod
+shop_ready	Obchod pripravený — vaše knihy sú otvorené
 gross_word	Hrubý
 how_start	Ako chcete začať?
 kot_print_help_khaynjo	Keď je zapnuté, každá kuchyňa vytlačí svoj vlastný KOT papier hneď po odoslaní.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Šablóny položiek
 items_tmpl_help	Jedlá, kategórie a fotky pre vaše menu. Nastavenia obchodu a personál zostávajú bez zmeny.
 public_tmpl_help	Štartovacie menu, ktoré si môže stiahnuť ktokoľvek. Internet je potrebný raz.
 private_tmpl_help	Klientske menu chránené 12-miestnym kódom od vášho kontaktu Khaynjo.
-settings_sec_sms	Miestna SMS
-sms_local_help	V telefóne: otvorte SMS Gateway, povoľte novú aplikáciu a zadajte 6-miestny kód. Rovnaká Wi-Fi. Bez telefónu ostane SMS v rade a pult ide ďalej.
-sms_local_code_ph	6-miestny kód povolenia
-sms_local_pair	Spárovať telefón
-sms_local_forget	Zabudnúť telefón
-sms_local_unpaired	Žiadny telefón nie je spárovaný — SMS ostáva v rade
-sms_local_paired	Spárované: {url}
-sms_local_server_only	Spárujte SMS telefón na zariadení predajne
-sms_local_pairing	Hľadám telefón vo Wi-Fi...
-sms_local_paired_ok	Telefón je spárovaný. SMS z radu odíde.
-sms_local_forgotten	SMS telefón je zabudnutý. Správy ostanú v rade.
-sms_local_bad_code	Zadajte 6-miestny kód z SMS Gateway
-sms_local_busy	Telefón sa už hľadá
-sms_local_not_allowed	SMS párovanie nesmiete meniť
-cloud_shop	Cloudový obchod
-cloud_sign_out	Odhlásiť sa
-cloud_signed_out	Ste odhlásení. Tento obchod sa už z tohto zariadenia nesynchronizuje; jeho kópia v cloude zostáva zachovaná.
-owner_ready	Vlastník pripravený — nastavte svoj obchod
-shop_ready	Obchod pripravený — vaše knihy sú otvorené
-cloud_sign_out_shop_device	Odhláste obchod na zariadení obchodu
-cloud_sign_out_owner_only	Odhlásiť tento obchod z cloudu Khaynjo môže iba vlastník
-cloud_sign_out_nothing	Tento obchod nie je prihlásený do cloudu Khaynjo
 msg_storage_not_ready	Databáza nie je pripravená
 msg_storage_restart	Databáza nie je pripravená — reštartujte aplikáciu
 msg_staff_name_needed	Zadajte meno alebo používateľské meno, alebo vyberte osobu zo zoznamu
@@ -1749,7 +1749,6 @@ msg_right_reprint	Opätovná tlač účtu
 msg_right_discount	Poskytnutie zľavy
 msg_table_not_found	Stôl sa nenašiel
 msg_kitchen_not_allowed	Nemáte prístup do kuchyne: {name}
-msg_tables_kitchen_off	Na odosielanie lístkov do kuchyne zapnite «Jedálenské stoly a kuchyne» v časti «Nastavenia»
 msg_nothing_new_to_send	Nič nové na odoslanie — najprv ťuknite na položky
 msg_no_combo_scheme	Pre túto položku nie je žiadne pevné kombo
 msg_combo_item_not_found	Položka komba sa nenašla
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Pracovný deň môže zmeniť len vlastník
 msg_item_not_found	Položka sa nenašla
 msg_open_report_first	Najprv otvorte prehľad
 msg_csv_copied	CSV skopírované — vložte ho do tabuľky
+msg_not_allowed_add_parties	Nemáte oprávnenie pridávať strany
+msg_not_allowed_edit_parties	Nemáte oprávnenie upravovať strany
+msg_not_allowed_delete_parties	Nemáte oprávnenie odstraňovať strany
+msg_not_allowed_credit_limits	Nemáte oprávnenie nastaviť úverové limity
+msg_not_allowed_settle_payables	Nemáte oprávnenie uhradiť záväzky voči dodávateľom
+msg_not_allowed_crm	Nemáte oprávnenie spúšťať CRM kampane
+msg_not_allowed_manage_items	Nemáte oprávnenie spravovať položky menu
+msg_not_allowed_import_parties	Nemáte oprávnenie importovať strany
+msg_not_allowed_import_menu	Nemáte oprávnenie importovať CSV menu
+msg_not_allowed_import_aggregator	Nemáte oprávnenie importovať objednávky agregátorov
+msg_not_allowed_change_stock	Nemáte oprávnenie meniť sklad
+msg_not_allowed_record_purchases	Nemáte oprávnenie zapisovať nákupy
+msg_not_allowed_bill_format	Nemáte oprávnenie meniť formát účtu
+msg_not_allowed_kot_format	Nemáte oprávnenie meniť formát KOT
+msg_not_allowed_datetime_appearance	Nemáte oprávnenie meniť zobrazenie dátumu a času
+msg_not_allowed_manage_schemes	Nemáte oprávnenie spravovať akcie
+msg_not_allowed_manage_tables	Nemáte oprávnenie spravovať stoly
+msg_not_allowed_manage_stations	Nemáte oprávnenie spravovať kuchynské stanice
+msg_not_allowed_manage_waitlist	Nemáte oprávnenie spravovať zoznam čakateľov
+msg_not_allowed_reconcile_bank	Nemáte oprávnenie zosúladiť bankové pohyby
+msg_not_allowed_manage_units	Nemáte oprávnenie spravovať jednotky
+msg_not_allowed_kot_autoprint	Nemáte oprávnenie meniť automatickú tlač KOT
+msg_not_allowed_sidebar	Nemáte oprávnenie meniť bočný panel
+msg_not_allowed_bill_print_size	Nemáte oprávnenie meniť veľkosť tlače účtu
+msg_not_allowed_content_width	Nemáte oprávnenie meniť šírku obsahu
+msg_not_allowed_test_page	Nemáte oprávnenie vytlačiť testovaciu stránku
+msg_not_allowed_history_clearing	Nemáte oprávnenie meniť mazanie histórie
+msg_not_allowed_save_backup	Nemáte oprávnenie uložiť záložnú kópiu
+msg_not_allowed_create_backup	Nemáte oprávnenie vytvoriť zálohu
+msg_owner_currency	Iba vlastník môže meniť menu
+msg_owner_cloud_wipe	Iba vlastník môže nastaviť politiku vymazania v cloude
+msg_owner_country_pack	Iba vlastník môže meniť balík krajiny
+msg_owner_tax_pricing	Iba vlastník môže meniť daňové ceny
+msg_owner_tax_labels	Iba vlastník môže meniť daňové štítky pri pokladni
+msg_owner_tax_invoice	Iba vlastník môže meniť daňovú faktúru pri pokladni
+msg_owner_payment_methods	Iba vlastník môže meniť spôsoby platby
+msg_owner_business_id	Iba vlastník môže nastaviť ID podniku
+msg_owner_upi	Iba vlastník môže meniť údaje UPI
+msg_owner_payment_qr	Iba vlastník môže meniť platobný QR
+msg_owner_emergency_unlock_set	Iba vlastník môže nastaviť PIN núdzového odomknutia
+msg_owner_emergency_unlock_clear	Iba vlastník môže vymazať PIN núdzového odomknutia
+msg_owner_emergency_server_set	Iba vlastník môže nastaviť núdzové prihlásenie na server
+msg_owner_emergency_server_clear	Iba vlastník môže vymazať núdzové prihlásenie na server
 msg_cloud_unreachable	Cloud Khaynjo je nedostupný — skontrolujte pripojenie na internet
 msg_ap_paid	Zaplatené AP: {amount}
 waiter_call_clear	Zrušiť privolanie čašníka

@@ -212,6 +212,20 @@ snack_secs_ph	Másodpercek (3–60, alapértelmezett 10)
 snack_secs_save	Riasztási idő mentése
 snack_secs_saved	Mentett riasztási idő — {n} másodperc
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Helyi SMS
+sms_local_help	A telefonon: nyissa meg az SMS Gatewayt, engedélyezzen egy új appot, írja be a 6 számjegyű kódot. Ugyanaz a Wi-Fi. Telefon nélkül az SMS a sorban marad, a pult megy tovább.
+sms_local_code_ph	6 számjegyű engedélykód
+sms_local_pair	Telefon párosítása
+sms_local_forget	Telefon elfelejtése
+sms_local_unpaired	Nincs párosított telefon — az SMS a sorban marad
+sms_local_paired	Párosítva: {url}
+sms_local_server_only	Párosítsa az SMS telefont a bolt eszközén
+sms_local_pairing	A telefon keresése a Wi-Fi-n...
+sms_local_paired_ok	A telefon párosítva. A sorban álló SMS elmegy.
+sms_local_forgotten	Az SMS telefon el lett felejtve. Az üzenetek a sorban maradnak.
+sms_local_bad_code	Írja be a 6 számjegyű kódot az SMS Gatewayből
+sms_local_busy	A telefont már keresi
+sms_local_not_allowed	Az SMS párosítást nem szabad módosítani
 whatsapp_cloud_help	Használja saját Meta WhatsApp Cloud API-ját. Hozzon létre System User tokent whatsapp_business_messaging jogosultsággal (az irányítópult ideiglenes tokenjei lejárnak). Az adatok csak ezen a Szerveren maradnak — az extra kasszákon soha. Az „Elfogadva” azt jelenti, hogy a Meta átvette a kérést, nem azt, hogy a vendég megkapta.
 whatsapp_phone_id_ph	Telefonszám-azonosító
 whatsapp_token_ph	Hozzáférési token (hagyja üresen a megtartáshoz)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Küldés WhatsAppon
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	A vendég beleegyezett, hogy WhatsApp-üzeneteket kapjon. A telefonszám önmagában nem beleegyezés.
 whatsapp_server_only	Állítsa be a WhatsAppot a bolt Szerver eszközén
+settings_sec_cloud	Khaynjo-fiók
 settings_sec_backup	Biztonsági mentés és visszaállítás
+settings_cloud_help	Jelentkezzen be itt e-maillel és jelszóval. Összeköti ezt a boltot az élő felhőszinkronnal. A tulajdonosi PIN-t kéri, ha a bolt még nincs összekötve.
 settings_sec_diag	Diagnosztika
 settings_sec_privacy	Adatvédelem
 diag_privacy_help	A naplók ezen az eszközön maradnak. A titkok (PIN, jelszavak) soha nem tárolódnak. Egy csomagnak az eszközön kívüli megosztásához minden alkalommal az Ön kifejezett jóváhagyása szükséges – soha nem adják el vagy adják harmadik félnek.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Ha ehhez az e-mailhez tartozik fiók, a visszaállító hivatk
 cloud_welcome	Bejelentkezve: {user} · {plan}
 cloud_created	Fiók létrehozva. Ellenőrizze az e-mailt a megerősítéshez, amikor tud.
 cloud_cancel	Mégse
-settings_sec_cloud	Khaynjo-fiók
-settings_cloud_help	Jelentkezzen be itt e-maillel és jelszóval. Összeköti ezt a boltot az élő felhőszinkronnal. A tulajdonosi PIN-t kéri, ha a bolt még nincs összekötve.
 cloud_phone_ph	Telefon országkóddal (+91…)
 cloud_send_code	Kód küldése SMS-ben
 cloud_code_ph	6 jegyű kód
@@ -942,6 +956,12 @@ cloud_sending_code	Kód küldése…
 cloud_code_sent	Kód elküldve ide: {phone}. Írja be alább.
 cloud_continue_with	Folytatás ezzel: {provider}
 cloud_finish_in_browser	Fejezze be a bejelentkezést ({provider}) a böngészőben…
+cloud_shop	Felhőbolt
+cloud_sign_out	Kijelentkezés
+cloud_signed_out	Kijelentkezve. Ez a bolt már nem szinkronizál erről az eszközről; a felhőben lévő másolata megmarad.
+cloud_sign_out_shop_device	Jelentkeztesse ki a boltot a bolt eszközén
+cloud_sign_out_owner_only	Csak a Tulajdonos jelentkeztetheti ki ezt a boltot a Khaynjo-felhőből
+cloud_sign_out_nothing	Ez a bolt nincs bejelentkezve a Khaynjo-felhőbe
 unmark	Törölje a jelölést
 update_my_password	Frissítse a jelszavamat
 update_my_pin	Frissítse a bejelentkezésemet
@@ -1010,6 +1030,8 @@ feature_access_help	Mit nyithatnak meg – nem kötelező; a fenti feladat már 
 footer_local	Helyi SQLite · Ingyenes örökké · Zero Cloud
 fresh_book_khaynjo	Friss = üres menü (ételek hozzáadása később a menüben). Könyv = írja be a nyitóelemeket és az alábbiakat, hogy ki tartozik Önnek.
 fresh_selected	Frissen kiválasztott – a katalógus üres marad. Ha készen áll, koppintson a Kész gombra.
+owner_ready	A tulajdonos kész – állítsa be a boltját
+shop_ready	A bolt kész – a könyvei nyitva vannak
 gross_word	Bruttó
 how_start	Hogyan akarod kezdeni?
 kot_print_help_khaynjo	Bekapcsolt állapotban minden konyha kinyomtatja a saját KOT papírját, amint elküldi.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Tételsablonok
 items_tmpl_help	Ételek, kategóriák és fotók az étlapjához. Az üzlet beállításai és a személyzet változatlanok maradnak.
 public_tmpl_help	Kezdő étlapok, amelyeket bárki letölthet. Egyszer kell hozzá internet.
 private_tmpl_help	Ügyfél-étlapok, amelyeket a Khaynjo-kapcsolattartójától kapott 12 jegyű kód nyit meg.
-settings_sec_sms	Helyi SMS
-sms_local_help	A telefonon: nyissa meg az SMS Gatewayt, engedélyezzen egy új appot, írja be a 6 számjegyű kódot. Ugyanaz a Wi-Fi. Telefon nélkül az SMS a sorban marad, a pult megy tovább.
-sms_local_code_ph	6 számjegyű engedélykód
-sms_local_pair	Telefon párosítása
-sms_local_forget	Telefon elfelejtése
-sms_local_unpaired	Nincs párosított telefon — az SMS a sorban marad
-sms_local_paired	Párosítva: {url}
-sms_local_server_only	Párosítsa az SMS telefont a bolt eszközén
-sms_local_pairing	A telefon keresése a Wi-Fi-n...
-sms_local_paired_ok	A telefon párosítva. A sorban álló SMS elmegy.
-sms_local_forgotten	Az SMS telefon el lett felejtve. Az üzenetek a sorban maradnak.
-sms_local_bad_code	Írja be a 6 számjegyű kódot az SMS Gatewayből
-sms_local_busy	A telefont már keresi
-sms_local_not_allowed	Az SMS párosítást nem szabad módosítani
-cloud_shop	Felhőbolt
-cloud_sign_out	Kijelentkezés
-cloud_signed_out	Kijelentkezve. Ez a bolt már nem szinkronizál erről az eszközről; a felhőben lévő másolata megmarad.
-owner_ready	A tulajdonos kész – állítsa be a boltját
-shop_ready	A bolt kész – a könyvei nyitva vannak
-cloud_sign_out_shop_device	Jelentkeztesse ki a boltot a bolt eszközén
-cloud_sign_out_owner_only	Csak a Tulajdonos jelentkeztetheti ki ezt a boltot a Khaynjo-felhőből
-cloud_sign_out_nothing	Ez a bolt nincs bejelentkezve a Khaynjo-felhőbe
 msg_storage_not_ready	A tárhely nem áll készen
 msg_storage_restart	A tárhely nem áll készen — indítsa újra az alkalmazást
 msg_staff_name_needed	Írja be egy munkatárs nevét vagy felhasználónevét, vagy válasszon a listából
@@ -1749,7 +1749,6 @@ msg_right_reprint	A számla újranyomtatása
 msg_right_discount	Kedvezmény adása
 msg_table_not_found	Az asztal nem található
 msg_kitchen_not_allowed	A konyha használata nem engedélyezett: {name}
-msg_tables_kitchen_off	Konyhai jegyek küldéséhez kapcsolja be a Beállításokban ezt: «Étkezőasztalok és konyha»
 msg_nothing_new_to_send	Nincs új küldenivaló — először koppintson a tételekre
 msg_no_combo_scheme	Ehhez a tételhez nincs rögzített kombóajánlat
 msg_combo_item_not_found	A kombó tétele nem található
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Csak a Tulajdonos módosíthatja az üzleti napot
 msg_item_not_found	A tétel nem található
 msg_open_report_first	Először nyisson meg egy jelentést
 msg_csv_copied	CSV másolva — illessze be a táblázatkezelőbe
+msg_not_allowed_add_parties	Nincs jogosultsága partnereket hozzáadni
+msg_not_allowed_edit_parties	Nincs jogosultsága partnereket szerkeszteni
+msg_not_allowed_delete_parties	Nincs jogosultsága partnereket törölni
+msg_not_allowed_credit_limits	Nincs jogosultsága hitellimitet beállítani
+msg_not_allowed_settle_payables	Nincs jogosultsága a fizetendőket rendezni
+msg_not_allowed_crm	Nincs jogosultsága CRM-kampányokat futtatni
+msg_not_allowed_manage_items	Nincs jogosultsága tételeket kezelni
+msg_not_allowed_import_parties	Nincs jogosultsága partnereket importálni
+msg_not_allowed_import_menu	Nincs jogosultsága menü CSV-t importálni
+msg_not_allowed_import_aggregator	Nincs jogosultsága aggregátor rendeléseket importálni
+msg_not_allowed_change_stock	Nincs jogosultsága a készletet módosítani
+msg_not_allowed_record_purchases	Nincs jogosultsága beszerzéseket rögzíteni
+msg_not_allowed_bill_format	Nincs jogosultsága a számlaformátumot módosítani
+msg_not_allowed_kot_format	Nincs jogosultsága a KOT formátumot módosítani
+msg_not_allowed_datetime_appearance	Nincs jogosultsága a dátum és idő megjelenését módosítani
+msg_not_allowed_manage_schemes	Nincs jogosultsága kedvezményrendszereket kezelni
+msg_not_allowed_manage_tables	Nincs jogosultsága asztalokat kezelni
+msg_not_allowed_manage_stations	Nincs jogosultsága konyhai állomásokat kezelni
+msg_not_allowed_manage_waitlist	Nincs jogosultsága a várólistát kezelni
+msg_not_allowed_reconcile_bank	Nincs jogosultsága bankszámla-mozgásokat egyeztetni
+msg_not_allowed_manage_units	Nincs jogosultsága mértékegységeket kezelni
+msg_not_allowed_kot_autoprint	Nincs jogosultsága a KOT automatikus nyomtatását módosítani
+msg_not_allowed_sidebar	Nincs jogosultsága az oldalsávot módosítani
+msg_not_allowed_bill_print_size	Nincs jogosultsága a számla nyomtatási méretét módosítani
+msg_not_allowed_content_width	Nincs jogosultsága a tartalomszélességet módosítani
+msg_not_allowed_test_page	Nincs jogosultsága próbaoldalt nyomtatni
+msg_not_allowed_history_clearing	Nincs jogosultsága az előzmények törlését módosítani
+msg_not_allowed_save_backup	Nincs jogosultsága biztonsági másolatot menteni
+msg_not_allowed_create_backup	Nincs jogosultsága biztonsági másolatot készíteni
+msg_owner_currency	Csak a Tulajdonos módosíthatja a pénznemet
+msg_owner_cloud_wipe	Csak a Tulajdonos állíthatja be a felhő törlési szabályzatot
+msg_owner_country_pack	Csak a Tulajdonos módosíthatja az országcsomagot
+msg_owner_tax_pricing	Csak a Tulajdonos módosíthatja az adózási árazást
+msg_owner_tax_labels	Csak a Tulajdonos módosíthatja az adócímkéket a kasszán
+msg_owner_tax_invoice	Csak a Tulajdonos módosíthatja az adószámlát a kasszán
+msg_owner_payment_methods	Csak a Tulajdonos módosíthatja a fizetési módokat
+msg_owner_business_id	Csak a Tulajdonos állíthatja be az üzleti azonosítót
+msg_owner_upi	Csak a Tulajdonos módosíthatja az UPI adatokat
+msg_owner_payment_qr	Csak a Tulajdonos módosíthatja a fizetési QR-kódot
+msg_owner_emergency_unlock_set	Csak a Tulajdonos állíthatja be a vészhelyzeti feloldó PIN-t
+msg_owner_emergency_unlock_clear	Csak a Tulajdonos törölheti a vészhelyzeti feloldó PIN-t
+msg_owner_emergency_server_set	Csak a Tulajdonos állíthatja be a vészhelyzeti szerver bejelentkezést
+msg_owner_emergency_server_clear	Csak a Tulajdonos törölheti a vészhelyzeti szerver bejelentkezést
 msg_cloud_unreachable	A Khaynjo-felhő nem érhető el — ellenőrizze az internetkapcsolatot
 msg_ap_paid	AP kifizetve: {amount}
 waiter_call_clear	Pincérhívás törlése

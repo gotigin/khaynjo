@@ -212,6 +212,20 @@ snack_secs_ph	Ki sekhon (3-60, ka jingpynkylla 10)
 snack_secs_save	Pynsah ia ka por jingpynbna
 snack_secs_saved	Ka por pyntip ba la pynduna — {n} sekhon .
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS local
+sms_local_help	Ha ka phone: plie SMS Gateway, ai lad ka app bathymmai, thoh ia ka code 6 digit. Ka Wi-Fi iwei. Lada ym don phone, SMS sah ha ka line bad ka counter trei lut.
+sms_local_code_ph	Code ai lad 6 digit
+sms_local_pair	Don ka phone
+sms_local_forget	Klet ia ka phone
+sms_local_unpaired	Ym don phone ba la don — SMS sah ha ka line
+sms_local_paired	La don: {url}
+sms_local_server_only	Don ka phone SMS ha ka device jong ka dukan
+sms_local_pairing	Dang wad ka phone ha Wi-Fi...
+sms_local_paired_ok	Ka phone la don. SMS ha ka line yn leit.
+sms_local_forgotten	La klet ka phone SMS. Ki khubor sah ha ka line.
+sms_local_bad_code	Thoh ia ka code 6 digit na SMS Gateway
+sms_local_busy	La dang wad ka phone
+sms_local_not_allowed	Phim lah ban kylla ia ka don SMS
 whatsapp_cloud_help	Pyndonkam ia ka Meta WhatsApp Cloud API jong phi hi. Shna ia ka System User token ba don whatsapp_business_messaging (ki token shipor jong ka dashboard ki kut por). Ki jingtip ki sah tang ha kane ka Server — ym ju ha ki till ba la pyndap. “La pdiang” ka mut ba Meta ka la shim ia ka jingkyrpad, ym ba u nongwan u la ioh.
 whatsapp_phone_id_ph	ID jong ka nombor phone
 whatsapp_token_ph	Access token (ieh lyngkhuh ban pynneh)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Phah da WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	U nongwan u la mynjur ban ioh ia ki khubor WhatsApp. Ka nombor phone marwei kam dei ka jingmynjur.
 whatsapp_server_only	Buh WhatsApp ha ka tiar Server jong ka dukan
+settings_sec_cloud	Ka account Khaynjo
 settings_sec_backup	Ka jingpynkylla bad pynphai biang
+settings_cloud_help	Sign in hangne da ka email bad ka password. Ka pyniasoh ia kane ka dukan na ka bynta ka cloud sync kaba im. Yn kylli ia ka PIN u trai lada ka dukan kam pat iasoh.
 settings_sec_diag	Ka jingpeit bniah
 settings_sec_privacy	Ka jingshimet
 diag_privacy_help	Ki log ki sah ha kane ka tiar. Ki jingmaham (PIN, ki kyntien rieh) kim ju buh. Ka jingsam ia ka package na ka tiar ka donkam ia ka jingmynjur ba shai jong phi man ka por — ym ju die ne ai sha kiwei pat ki briew.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Lada kata ka email ka don ka account, ka jingpyniasoh ban pynt
 cloud_welcome	La rung kum {user} · {plan}
 cloud_created	La shna ia ka account. Peit ia ka email jong phi ban pynthikna haba phi lah.
 cloud_cancel	Pynsangeh
-settings_sec_cloud	Ka account Khaynjo
-settings_cloud_help	Sign in hangne da ka email bad ka password. Ka pyniasoh ia kane ka dukan na ka bynta ka cloud sync kaba im. Yn kylli ia ka PIN u trai lada ka dukan kam pat iasoh.
 cloud_phone_ph	Ka phone bad ka code jong ka ri (+91…)
 cloud_send_code	Phah ka code sha nga da SMS
 cloud_code_ph	Ka code 6 dakhot
@@ -942,6 +956,12 @@ cloud_sending_code	Dang phah ia ka code…
 cloud_code_sent	La phah ia ka code sha {phone}. Thoh ia ka hapoh.
 cloud_continue_with	Bteng da {provider}
 cloud_finish_in_browser	Pyndep ia ka sign in da {provider} ha ka browser jong phi…
+cloud_shop	Ka dukan cloud
+cloud_sign_out	Mih
+cloud_signed_out	Phi la mih. Kane ka dukan kam pynbeit shuh na kane ka tiar; ka kopi jong ka ha ka cloud la buh.
+cloud_sign_out_shop_device	Mih na ka cloud ha ka tiar dukan
+cloud_sign_out_owner_only	Tang u Trai uba lah ban mih na ka cloud Khaynjo na ka bynta kane ka dukan
+cloud_sign_out_nothing	Kane ka dukan kam pat rung ha ka cloud Khaynjo
 unmark	Pynduh dak
 update_my_password	Pynthymmai ia ka password jong nga
 update_my_pin	Pynthymmai ia ka jingrung jong nga
@@ -1010,6 +1030,8 @@ feature_access_help	Kaei kaba ki lah ban plie — ka jingjied; Ka kam haneng ka 
 footer_local	Local SQLite · Laitluid junom · Zero Lyer
 fresh_book_khaynjo	Ka jingbam kaba thymmai = ka jingbam kaba thylli (pynrung ia ki jingbam hadien ha ka Menu). Book = thoh ia ki jingthoh ba plie bad mano ba donkam ia phi harum.
 fresh_selected	Ka jingjied kaba thymmai — ka katalog ka sah thylli. Tap Done ynda la dep.
+owner_ready	U trai u la khreh — pynbeit ia ka dukan jong phi
+shop_ready	Ka dukan ka la khreh — ki kot jong phi ki la plie
 gross_word	Baroh
 how_start	Kumno phi kwah ban sdang?
 kot_print_help_khaynjo	Haba On, kawei pa kawei ka kamra bam ka print ia la ka jong ka kot KOT tang shu Send.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Ki template jingkhaii
 items_tmpl_help	Ki jingbam, ki kynhun bad ki dur na ka menu jong phi. Ki setting jong ka dukan bad ki nongtrei ki sah kumba ki long.
 public_tmpl_help	Ki menu jingsdang ba uno uno lah ban download. Donkam ia ka internet shisien.
 private_tmpl_help	Ki menu jong ki nongthied ba la khar da ka code 12 dijit na u nongiadei Khaynjo jong phi.
-settings_sec_sms	SMS local
-sms_local_help	Ha ka phone: plie SMS Gateway, ai lad ka app bathymmai, thoh ia ka code 6 digit. Ka Wi-Fi iwei. Lada ym don phone, SMS sah ha ka line bad ka counter trei lut.
-sms_local_code_ph	Code ai lad 6 digit
-sms_local_pair	Don ka phone
-sms_local_forget	Klet ia ka phone
-sms_local_unpaired	Ym don phone ba la don — SMS sah ha ka line
-sms_local_paired	La don: {url}
-sms_local_server_only	Don ka phone SMS ha ka device jong ka dukan
-sms_local_pairing	Dang wad ka phone ha Wi-Fi...
-sms_local_paired_ok	Ka phone la don. SMS ha ka line yn leit.
-sms_local_forgotten	La klet ka phone SMS. Ki khubor sah ha ka line.
-sms_local_bad_code	Thoh ia ka code 6 digit na SMS Gateway
-sms_local_busy	La dang wad ka phone
-sms_local_not_allowed	Phim lah ban kylla ia ka don SMS
-cloud_shop	Ka dukan cloud
-cloud_sign_out	Mih
-cloud_signed_out	Phi la mih. Kane ka dukan kam pynbeit shuh na kane ka tiar; ka kopi jong ka ha ka cloud la buh.
-owner_ready	U trai u la khreh — pynbeit ia ka dukan jong phi
-shop_ready	Ka dukan ka la khreh — ki kot jong phi ki la plie
-cloud_sign_out_shop_device	Mih na ka cloud ha ka tiar dukan
-cloud_sign_out_owner_only	Tang u Trai uba lah ban mih na ka cloud Khaynjo na ka bynta kane ka dukan
-cloud_sign_out_nothing	Kane ka dukan kam pat rung ha ka cloud Khaynjo
 msg_storage_not_ready	Ki kot jong ka dukan kim pat khreh
 msg_storage_restart	Ki kot jong ka dukan kim pat khreh — khang bad plie biang ia ka app
 msg_staff_name_needed	Thoh ia ka kyrteng nongtrei ne ka kyrteng nongpyndonkam, lane jied na ka list
@@ -1749,7 +1749,6 @@ msg_right_reprint	Ka jingpynmih biang ia ka bill
 msg_right_discount	Ka jingai jingpynduna dor
 msg_table_not_found	Ym shem ia ka miej bam
 msg_kitchen_not_allowed	Ym shah ban pyndonkam ia ka kamra shet: {name}
-msg_tables_kitchen_off	Plie ia «Ki miej bam bad kamra bam» ha «Ki jingpynbeit» ban phah ki tiket kamra shet
 msg_nothing_new_to_send	Ym don kaei kaei kaba thymmai ban phah — nion shwa ia ki jingbam
 msg_no_combo_scheme	Ym don combo kaba la buh na ka bynta kata ka jingbam
 msg_combo_item_not_found	Ym shem ia ka jingbam ha ka combo
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Tang u Trai uba lah ban pynkylla ia ka sngi trei
 msg_item_not_found	Ym shem ia ka jingbam
 msg_open_report_first	Plie shwa ia ka kaiphod
 msg_csv_copied	La kopi ia ka CSV — buh ia ka ha ka kot jingkhein jong phi
+msg_not_allowed_add_parties	Ym shah ban thoh ia ki par iaki
+msg_not_allowed_edit_parties	Ym shah ban pynbeit ia ki par iaki
+msg_not_allowed_delete_parties	Ym shah ban pyndon ia ki par iaki
+msg_not_allowed_credit_limits	Ym shah ban buh ia ki iuh rukom tynjat
+msg_not_allowed_settle_payables	Ym shah ban ai ia ka pynkhuid jingsiew
+msg_not_allowed_crm	Ym shah ban trei ia ki jingiakhun CRM
+msg_not_allowed_manage_items	Ym shah ban long kyrshan ia ki jingbam
+msg_not_allowed_import_parties	Ym shah ban dep ia ki par iaki
+msg_not_allowed_import_menu	Ym shah ban dep ia ka CSV jingbam
+msg_not_allowed_import_aggregator	Ym shah ban dep ia ki jingpan jong ka aggregator
+msg_not_allowed_change_stock	Ym shah ban pynkylla ia ka stock
+msg_not_allowed_record_purchases	Ym shah ban thoh ia ki jingthied
+msg_not_allowed_bill_format	Ym shah ban pynkylla ia ka rukom bill
+msg_not_allowed_kot_format	Ym shah ban pynkylla ia ka rukom KOT
+msg_not_allowed_datetime_appearance	Ym shah ban pynkylla ia ka jingpaw ka sngi bad por
+msg_not_allowed_manage_schemes	Ym shah ban long kyrshan ia ki scheme
+msg_not_allowed_manage_tables	Ym shah ban long kyrshan ia ki dawh
+msg_not_allowed_manage_stations	Ym shah ban long kyrshan ia ki station kamra shet
+msg_not_allowed_manage_waitlist	Ym shah ban long kyrshan ia ka waiting list
+msg_not_allowed_reconcile_bank	Ym shah ban pyniadei ia ki jingiasuk bad jingwyn ruh bank
+msg_not_allowed_manage_units	Ym shah ban long kyrshan ia ki unit
+msg_not_allowed_kot_autoprint	Ym shah ban pynkylla ia ka KOT auto-print
+msg_not_allowed_sidebar	Ym shah ban pynkylla ia ka sidebar
+msg_not_allowed_bill_print_size	Ym shah ban pynkylla ia ka jingpaw bill print
+msg_not_allowed_content_width	Ym shah ban pynkylla ia ka jylli content
+msg_not_allowed_test_page	Ym shah ban print ia ka dorbar pdeng
+msg_not_allowed_history_clearing	Ym shah ban pynkylla ia ka jingpynkhuid history
+msg_not_allowed_save_backup	Ym shah ban buh ia ka backup copy
+msg_not_allowed_create_backup	Ym shah ban shon ia ka backup
+msg_owner_currency	Tang u Trai uba lah ban pynkylla ia ka tylli
+msg_owner_cloud_wipe	Tang u Trai uba lah ban buh ia ka cloud wipe policy
+msg_owner_country_pack	Tang u Trai uba lah ban pynkylla ia ka country pack
+msg_owner_tax_pricing	Tang u Trai uba lah ban pynkylla ia ka tax pricing
+msg_owner_tax_labels	Tang u Trai uba lah ban pynkylla ia ki tax label ha ka till
+msg_owner_tax_invoice	Tang u Trai uba lah ban pynkylla ia ka tax invoice ha ka till
+msg_owner_payment_methods	Tang u Trai uba lah ban pynkylla ia ki rukom siew
+msg_owner_business_id	Tang u Trai uba lah ban buh ia ka business id
+msg_owner_upi	Tang u Trai uba lah ban pynkylla ia ki UPI
+msg_owner_payment_qr	Tang u Trai uba lah ban pynkylla ia ka payment QR
+msg_owner_emergency_unlock_set	Tang u Trai uba lah ban buh ia ka emergency unlock PIN
+msg_owner_emergency_unlock_clear	Tang u Trai uba lah ban pynkhuid ia ka emergency unlock PIN
+msg_owner_emergency_server_set	Tang u Trai uba lah ban buh ia ka emergency server login
+msg_owner_emergency_server_clear	Tang u Trai uba lah ban pynkhuid ia ka emergency server login
 msg_cloud_unreachable	Ka cloud Khaynjo kam lah ban poi — peit ia ka jingpyniasoh internet
 msg_ap_paid	La siew AP {amount}
 waiter_call_clear	Pynkhuid ia ka jingkhot nongshakri

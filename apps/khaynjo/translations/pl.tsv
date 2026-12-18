@@ -212,6 +212,20 @@ snack_secs_ph	Sekundy (3–60, domyślnie 10)
 snack_secs_save	Oszczędź czas alertu
 snack_secs_saved	Zapisano czas alertu — {n} sekund
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Lokalny SMS
+sms_local_help	W telefonie: otwórz SMS Gateway, zezwól nowej aplikacji i wpisz 6-cyfrowy kod. To samo Wi-Fi. Bez telefonu SMS zostaje w kolejce, a lada działa dalej.
+sms_local_code_ph	6-cyfrowy kod zezwolenia
+sms_local_pair	Sparuj telefon
+sms_local_forget	Zapomnij telefon
+sms_local_unpaired	Brak sparowanego telefonu — SMS zostaje w kolejce
+sms_local_paired	Sparowano: {url}
+sms_local_server_only	Sparuj telefon SMS na urządzeniu sklepu
+sms_local_pairing	Szukam telefonu w Wi-Fi...
+sms_local_paired_ok	Telefon sparowany. SMS z kolejki wyjdzie.
+sms_local_forgotten	Telefon SMS zapomniany. Wiadomości zostają w kolejce.
+sms_local_bad_code	Wpisz 6-cyfrowy kod z SMS Gateway
+sms_local_busy	Telefon jest już szukany
+sms_local_not_allowed	Nie wolno zmieniać parowania SMS
 whatsapp_cloud_help	Użyj własnego Meta WhatsApp Cloud API. Utwórz token System User z whatsapp_business_messaging (tymczasowe tokeny z panelu wygasają). Dane zostają tylko na tym Serwerze — nigdy na dodatkowych kasach. „Przyjęto” oznacza, że Meta przyjęła żądanie, a nie że gość je otrzymał.
 whatsapp_phone_id_ph	ID numeru telefonu
 whatsapp_token_ph	Token dostępu (zostaw puste, aby zachować)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Wyślij przez WhatsApp
 whatsapp_consent	Zgoda WhatsApp
 whatsapp_consent_help	Gość zgodził się otrzymywać wiadomości WhatsApp. Sam numer telefonu nie jest zgodą.
 whatsapp_server_only	Skonfiguruj WhatsApp na urządzeniu Serwer sklepu
+settings_sec_cloud	Konto Khaynjo
 settings_sec_backup	Kopia zapasowa i przywracanie
+settings_cloud_help	Zaloguj się tutaj e-mailem i hasłem. Łączy ten sklep z synchronizacją w chmurze na żywo. PIN właściciela jest wymagany, jeśli sklep nie jest jeszcze połączony.
 settings_sec_diag	Diagnostyka
 settings_sec_privacy	Prywatność
 diag_privacy_help	Dzienniki pozostają na tym urządzeniu. Sekrety (PIN, hasła) nigdy nie są przechowywane. Udostępnienie pakietu poza urządzeniem wymaga za każdym razem Twojej wyraźnej zgody — nigdy nie jest sprzedawane ani przekazywane osobom trzecim.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Jeśli ten e-mail ma konto, link resetu jest w drodze.
 cloud_welcome	Zalogowano jako {user} · {plan}
 cloud_created	Konto utworzone. Sprawdź e-mail, aby zweryfikować, gdy możesz.
 cloud_cancel	Anuluj
-settings_sec_cloud	Konto Khaynjo
-settings_cloud_help	Zaloguj się tutaj e-mailem i hasłem. Łączy ten sklep z synchronizacją w chmurze na żywo. PIN właściciela jest wymagany, jeśli sklep nie jest jeszcze połączony.
 cloud_phone_ph	Telefon z kodem kraju (+91…)
 cloud_send_code	Wyślij mi kod SMS-em
 cloud_code_ph	6-cyfrowy kod
@@ -942,6 +956,12 @@ cloud_sending_code	Wysyłanie kodu…
 cloud_code_sent	Kod wysłany na {phone}. Wpisz go poniżej.
 cloud_continue_with	Kontynuuj przez {provider}
 cloud_finish_in_browser	Dokończ logowanie przez {provider} w przeglądarce…
+cloud_shop	Sklep w chmurze
+cloud_sign_out	Wyloguj się
+cloud_signed_out	Wylogowano. Ten sklep nie jest już synchronizowany z tego urządzenia; jego kopia w chmurze zostaje zachowana.
+cloud_sign_out_shop_device	Wyloguj sklep na urządzeniu sklepu
+cloud_sign_out_owner_only	Tylko Właściciel może wylogować ten sklep z chmury Khaynjo
+cloud_sign_out_nothing	Ten sklep nie jest zalogowany do chmury Khaynjo
 unmark	Odznacz
 update_my_password	Zaktualizuj moje hasło
 update_my_pin	Zaktualizuj moje dane logowania
@@ -1010,6 +1030,8 @@ feature_access_help	Co mogą otworzyć — opcjonalne; powyższe zadanie już us
 footer_local	Lokalny SQLite · Bezpłatnie na zawsze · Zero Cloud
 fresh_book_khaynjo	Nowe = puste menu (dania dodasz później w Menu). Księga = wpisz poniżej pozycje początkowe i kto jest Ci winien.
 fresh_selected	Świeżo wybrane — katalog pozostaje pusty. Kliknij Gotowe, gdy będziesz gotowy.
+owner_ready	Właściciel gotowy — skonfiguruj swój sklep
+shop_ready	Sklep gotowy — Twoje księgi są otwarte
 gross_word	Brutto
 how_start	Jak chcesz zacząć?
 kot_print_help_khaynjo	Kiedy opcja jest włączona, każda kuchnia drukuje swój własny papier KOT zaraz po wysłaniu.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Szablony pozycji
 items_tmpl_help	Dania, kategorie i zdjęcia do Twojego menu. Ustawienia sklepu i personel pozostają bez zmian.
 public_tmpl_help	Menu startowe, które każdy może pobrać. Internet potrzebny raz.
 private_tmpl_help	Menu klientów zablokowane 12-cyfrowym kodem od Twojego kontaktu w Khaynjo.
-settings_sec_sms	Lokalny SMS
-sms_local_help	W telefonie: otwórz SMS Gateway, zezwól nowej aplikacji i wpisz 6-cyfrowy kod. To samo Wi-Fi. Bez telefonu SMS zostaje w kolejce, a lada działa dalej.
-sms_local_code_ph	6-cyfrowy kod zezwolenia
-sms_local_pair	Sparuj telefon
-sms_local_forget	Zapomnij telefon
-sms_local_unpaired	Brak sparowanego telefonu — SMS zostaje w kolejce
-sms_local_paired	Sparowano: {url}
-sms_local_server_only	Sparuj telefon SMS na urządzeniu sklepu
-sms_local_pairing	Szukam telefonu w Wi-Fi...
-sms_local_paired_ok	Telefon sparowany. SMS z kolejki wyjdzie.
-sms_local_forgotten	Telefon SMS zapomniany. Wiadomości zostają w kolejce.
-sms_local_bad_code	Wpisz 6-cyfrowy kod z SMS Gateway
-sms_local_busy	Telefon jest już szukany
-sms_local_not_allowed	Nie wolno zmieniać parowania SMS
-cloud_shop	Sklep w chmurze
-cloud_sign_out	Wyloguj się
-cloud_signed_out	Wylogowano. Ten sklep nie jest już synchronizowany z tego urządzenia; jego kopia w chmurze zostaje zachowana.
-owner_ready	Właściciel gotowy — skonfiguruj swój sklep
-shop_ready	Sklep gotowy — Twoje księgi są otwarte
-cloud_sign_out_shop_device	Wyloguj sklep na urządzeniu sklepu
-cloud_sign_out_owner_only	Tylko Właściciel może wylogować ten sklep z chmury Khaynjo
-cloud_sign_out_nothing	Ten sklep nie jest zalogowany do chmury Khaynjo
 msg_storage_not_ready	Baza danych nie jest gotowa
 msg_storage_restart	Baza danych nie jest gotowa — uruchom aplikację ponownie
 msg_staff_name_needed	Wpisz imię lub nazwę użytkownika albo wybierz osobę z listy
@@ -1749,7 +1749,6 @@ msg_right_reprint	Ponowne drukowanie rachunku
 msg_right_discount	Udzielanie rabatu
 msg_table_not_found	Nie znaleziono stolika
 msg_kitchen_not_allowed	Brak dostępu do kuchni: {name}
-msg_tables_kitchen_off	Włącz «Stoły do jadalni i kuchni» w «Ustawienia», aby wysyłać bony do kuchni
 msg_nothing_new_to_send	Nie ma nic nowego do wysłania — najpierw dotknij pozycji
 msg_no_combo_scheme	Brak stałego zestawu dla tej pozycji
 msg_combo_item_not_found	Nie znaleziono pozycji zestawu
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Tylko właściciel może zmienić dzień roboczy
 msg_item_not_found	Nie znaleziono pozycji
 msg_open_report_first	Najpierw otwórz raport
 msg_csv_copied	Skopiowano CSV — wklej do arkusza kalkulacyjnego
+msg_not_allowed_add_parties	Brak uprawnień do dodawania kontrahentów
+msg_not_allowed_edit_parties	Brak uprawnień do edytowania kontrahentów
+msg_not_allowed_delete_parties	Brak uprawnień do usuwania kontrahentów
+msg_not_allowed_credit_limits	Brak uprawnień do ustawiania limitów kredytowych
+msg_not_allowed_settle_payables	Brak uprawnień do rozliczania zobowiązań
+msg_not_allowed_crm	Brak uprawnień do prowadzenia kampanii CRM
+msg_not_allowed_manage_items	Brak uprawnień do zarządzania pozycjami
+msg_not_allowed_import_parties	Brak uprawnień do importowania kontrahentów
+msg_not_allowed_import_menu	Brak uprawnień do importowania menu CSV
+msg_not_allowed_import_aggregator	Brak uprawnień do importowania zamówień z agregatora
+msg_not_allowed_change_stock	Brak uprawnień do zmiany stanu magazynowego
+msg_not_allowed_record_purchases	Brak uprawnień do rejestrowania zakupów
+msg_not_allowed_bill_format	Brak uprawnień do zmiany formatu rachunku
+msg_not_allowed_kot_format	Brak uprawnień do zmiany formatu KOT
+msg_not_allowed_datetime_appearance	Brak uprawnień do zmiany wyglądu daty i godziny
+msg_not_allowed_manage_schemes	Brak uprawnień do zarządzania promocjami
+msg_not_allowed_manage_tables	Brak uprawnień do zarządzania stolikami
+msg_not_allowed_manage_stations	Brak uprawnień do zarządzania stacjami kuchennymi
+msg_not_allowed_manage_waitlist	Brak uprawnień do zarządzania listą oczekujących
+msg_not_allowed_reconcile_bank	Brak uprawnień do uzgadniania ruchów bankowych
+msg_not_allowed_manage_units	Brak uprawnień do zarządzania jednostkami
+msg_not_allowed_kot_autoprint	Brak uprawnień do zmiany automatycznego druku KOT
+msg_not_allowed_sidebar	Brak uprawnień do zmiany paska bocznego
+msg_not_allowed_bill_print_size	Brak uprawnień do zmiany rozmiaru wydruku rachunku
+msg_not_allowed_content_width	Brak uprawnień do zmiany szerokości treści
+msg_not_allowed_test_page	Brak uprawnień do drukowania strony testowej
+msg_not_allowed_history_clearing	Brak uprawnień do zmiany czyszczenia historii
+msg_not_allowed_save_backup	Brak uprawnień do zapisania kopii zapasowej
+msg_not_allowed_create_backup	Brak uprawnień do utworzenia kopii zapasowej
+msg_owner_currency	Tylko właściciel może zmienić walutę
+msg_owner_cloud_wipe	Tylko właściciel może ustawić politykę czyszczenia w chmurze
+msg_owner_country_pack	Tylko właściciel może zmienić pakiet kraju
+msg_owner_tax_pricing	Tylko właściciel może zmienić ceny z podatkiem
+msg_owner_tax_labels	Tylko właściciel może zmienić etykiety podatku na kasie
+msg_owner_tax_invoice	Tylko właściciel może zmienić fakturę podatkową na kasie
+msg_owner_payment_methods	Tylko właściciel może zmienić metody płatności
+msg_owner_business_id	Tylko właściciel może ustawić identyfikator firmy
+msg_owner_upi	Tylko właściciel może zmienić dane UPI
+msg_owner_payment_qr	Tylko właściciel może zmienić kod QR płatności
+msg_owner_emergency_unlock_set	Tylko właściciel może ustawić awaryjny PIN odblokowania
+msg_owner_emergency_unlock_clear	Tylko właściciel może wyczyścić awaryjny PIN odblokowania
+msg_owner_emergency_server_set	Tylko właściciel może ustawić awaryjne logowanie serwera
+msg_owner_emergency_server_clear	Tylko właściciel może wyczyścić awaryjne logowanie serwera
 msg_cloud_unreachable	Chmura Khaynjo jest nieosiągalna — sprawdź połączenie z internetem
 msg_ap_paid	Zapłacono AP: {amount}
 waiter_call_clear	Usuń wezwanie kelnera

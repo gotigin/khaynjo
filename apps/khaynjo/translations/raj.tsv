@@ -212,6 +212,20 @@ snack_secs_ph	सेकंड (3-60, डिफ़ॉल्ट 10)
 snack_secs_save	चेतावनी रो बगत बचाओ
 snack_secs_saved	चेतावनी रो बगत बचग्यो — {n} सेकंड
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	थानीक SMS
+sms_local_help	फोन माथै: SMS Gateway खोलो, नुवीं ऐप नै अनुमति दो, 6 आंकड़ा रो कोड अठै लिखो। ईज Wi-Fi। फोन नीं जुड़्यो होवै तो SMS कतार में रहै, काउंटर चालै रहै।
+sms_local_code_ph	6 आंकड़ा रो अनुमति कोड
+sms_local_pair	फोन जोड़ो
+sms_local_forget	फोन भूलो
+sms_local_unpaired	कोई फोन नीं जुड़्यो — SMS कतार में है
+sms_local_paired	जुड़ गयो: {url}
+sms_local_server_only	दुकान रै डिवाइस माथै SMS फोन जोड़ो
+sms_local_pairing	Wi-Fi माथै फोन खोज्यो जा रियो है...
+sms_local_paired_ok	फोन जुड़ गयो। कतार रो SMS जावैगो।
+sms_local_forgotten	SMS फोन भूल गयो। संदेश कतार में रहैगा।
+sms_local_bad_code	SMS Gateway रो 6 आंकड़ा रो कोड लिखो
+sms_local_busy	फोन पैलां सूं खोज्यो जा रियो है
+sms_local_not_allowed	SMS जोड़ाई बदलण री अनुमति कोनी
 whatsapp_cloud_help	आपरो खुद रो Meta WhatsApp Cloud API काम में ल्यो। whatsapp_business_messaging वाळो System User टोकन बणावो (डैशबोर्ड रा अस्थायी टोकन री मियाद खतम हो जावै)। आ जाणकारी खाली इण सर्वर माथै ई रैवै — अतिरिक्त टिल माथै कदैई कोनी। “स्वीकृत” रो मतलब है कै Meta अनुरोध ले लियो, ओ कोनी कै मेहमान नै संदेश मिल ग्यो।
 whatsapp_phone_id_ph	फोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (वो ही राखबा वास्तै खाली छोड़ो)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp सूं भेजो
 whatsapp_consent	WhatsApp ठीक छै
 whatsapp_consent_help	मेहमान WhatsApp संदेश लेबा री सहमति दी है। खाली फोन नंबर होवणो सहमति कोनी है।
 whatsapp_server_only	WhatsApp नै दुकान रै सर्वर डिवाइस माथै सेट करो
+settings_sec_cloud	खैंजो खाता
 settings_sec_backup	बैकअप अर पुनर्स्थापना
+settings_cloud_help	अठै ईमेल अर पासवर्ड सूं साइन इन करो। लाइव क्लाउड सिंक सारू आ दुकान जोड़ै। दुकान हाल तांई नीं जुड़ी होवै तो मालिक रो PIN पूछ्यो जावै।
 settings_sec_diag	निदान
 settings_sec_privacy	गोपनीयता
 diag_privacy_help	लॉग इण डिवाइस माथै रैवै है। राज (PIN, पासवर्ड) कदैई संग्रहीत कोनी हुवै। डिवाइस सूं पैकेज साझा करण रै वास्तै हर बार आपरी स्पष्ट मंजूरी री जरूरत हुया करै है - कदैई नीं बेची जावै अर नीं ई तीजे पक्ष नै दी जावै।
@@ -932,8 +948,6 @@ cloud_forgot_sent	यदि उस ईमेल में कोई खाता
 cloud_welcome	{user} · {plan} के रूप में साइन इन किया गया
 cloud_created	खाता बनाया गया. जब आप कर सकें तो सत्यापित करने के लिए अपना ईमेल जांचें।
 cloud_cancel	रद्द करो
-settings_sec_cloud	खैंजो खाता
-settings_cloud_help	अठै ईमेल अर पासवर्ड सूं साइन इन करो। लाइव क्लाउड सिंक सारू आ दुकान जोड़ै। दुकान हाल तांई नीं जुड़ी होवै तो मालिक रो PIN पूछ्यो जावै।
 cloud_phone_ph	देस कोड साथै फोन (+91…)
 cloud_send_code	म्हनै SMS सूं कोड भेजो
 cloud_code_ph	6 अंकां रो कोड
@@ -942,6 +956,12 @@ cloud_sending_code	कोड भेज रिया हां…
 cloud_code_sent	{phone} माथै कोड भेज्यो। नीचै भरो।
 cloud_continue_with	{provider} सूं आगै बधो
 cloud_finish_in_browser	आपरै ब्राउज़र में {provider} सूं साइन इन पूरो करो…
+cloud_shop	क्लाउड दुकान
+cloud_sign_out	साइन आउट
+cloud_signed_out	साइन आउट होग्यो। अबै आ दुकान इण उपकरण सूं सिंक कोनी होवै; क्लाउड मांय इणरी कॉपी राखी जावै है।
+cloud_sign_out_shop_device	दुकान रै डिवाइस माथै दुकान साइन आउट करो
+cloud_sign_out_owner_only	फगत मालिक ही इण दुकान नै खैंजो क्लाउड सूं साइन आउट कर सकै है
+cloud_sign_out_nothing	आ दुकान खैंजो क्लाउड मांय साइन इन कोनी है
 unmark	चिन्ह हटाओ
 update_my_password	म्हारो पासवर्ड अपडेट करो
 update_my_pin	म्हारो साइन-इन अपडेट करो
@@ -1010,6 +1030,8 @@ feature_access_help	वे कांई खोल सकै है — वैक
 footer_local	स्थानीय SQLite · हमेशा रै वास्तै मुफ्त · शून्य बादळ
 fresh_book_khaynjo	ताजा = खाली मेनू (मेनू रै मांय बाद मांय व्यंजन जोड़ो)। किताब = शुरुआती वस्तुवां नै टाइप करो अर नीचै थानै कुण देनदार है।
 fresh_selected	ताजा चुण्यो गयो है - कैटलॉग खाली रैवेला। जद तैयार हो जावो तो होग्यो माथै टैप करो।
+owner_ready	मालिक त्यार है — थारी दुकान री व्यवस्था करो
+shop_ready	दुकान त्यार है — थारी किताबां खुली है
 gross_word	सकल
 how_start	थै कियां सरू करणो चावो हो?
 kot_print_help_khaynjo	जद थै चालू हो, तो हरेक रसोई आपरो खुद रो KOT कागज छाप देवै है ज्यूं ई थै भेजो हो।
@@ -1495,28 +1517,6 @@ items_tmpl_heading	आइटम टेम्पलेट
 items_tmpl_help	थांरै मेनू सारू पकवान, श्रेणियां अर फोटो। दुकान री सेटिंग अर स्टाफ जियां है बियां ई रैवै।
 public_tmpl_help	सरुआती मेनू जिका कोई भी डाउनलोड कर सकै। एक बार इंटरनेट चाईजै।
 private_tmpl_help	थांरै Khaynjo संपर्क सूं मिल्योड़ै 12 अंकां रै कोड सूं सुरक्षित ग्राहक मेनू।
-settings_sec_sms	थानीक SMS
-sms_local_help	फोन माथै: SMS Gateway खोलो, नुवीं ऐप नै अनुमति दो, 6 आंकड़ा रो कोड अठै लिखो। ईज Wi-Fi। फोन नीं जुड़्यो होवै तो SMS कतार में रहै, काउंटर चालै रहै।
-sms_local_code_ph	6 आंकड़ा रो अनुमति कोड
-sms_local_pair	फोन जोड़ो
-sms_local_forget	फोन भूलो
-sms_local_unpaired	कोई फोन नीं जुड़्यो — SMS कतार में है
-sms_local_paired	जुड़ गयो: {url}
-sms_local_server_only	दुकान रै डिवाइस माथै SMS फोन जोड़ो
-sms_local_pairing	Wi-Fi माथै फोन खोज्यो जा रियो है...
-sms_local_paired_ok	फोन जुड़ गयो। कतार रो SMS जावैगो।
-sms_local_forgotten	SMS फोन भूल गयो। संदेश कतार में रहैगा।
-sms_local_bad_code	SMS Gateway रो 6 आंकड़ा रो कोड लिखो
-sms_local_busy	फोन पैलां सूं खोज्यो जा रियो है
-sms_local_not_allowed	SMS जोड़ाई बदलण री अनुमति कोनी
-cloud_shop	क्लाउड दुकान
-cloud_sign_out	साइन आउट
-cloud_signed_out	साइन आउट होग्यो। अबै आ दुकान इण उपकरण सूं सिंक कोनी होवै; क्लाउड मांय इणरी कॉपी राखी जावै है।
-owner_ready	मालिक त्यार है — थारी दुकान री व्यवस्था करो
-shop_ready	दुकान त्यार है — थारी किताबां खुली है
-cloud_sign_out_shop_device	दुकान रै डिवाइस माथै दुकान साइन आउट करो
-cloud_sign_out_owner_only	फगत मालिक ही इण दुकान नै खैंजो क्लाउड सूं साइन आउट कर सकै है
-cloud_sign_out_nothing	आ दुकान खैंजो क्लाउड मांय साइन इन कोनी है
 msg_storage_not_ready	बही रो डेटाबेस हाल त्यार कोनी
 msg_storage_restart	बही रो डेटाबेस हाल त्यार कोनी — ऐप नै फेरूं चालू करो
 msg_staff_name_needed	कर्मचारी रो नांव या उपयोगकर्ता नाम लिखो, या सूची सूं चुणो
@@ -1749,7 +1749,6 @@ msg_right_reprint	बिल फेरूं छापणो
 msg_right_discount	छूट देवणी
 msg_table_not_found	मेज कोनी मिली
 msg_kitchen_not_allowed	रसोई काम में लेवण री इजाजत कोनी: {name}
-msg_tables_kitchen_off	रसोई टिकट भेजण सारू सेटिंग्स मांय “भोजन री मेज अर रसोईघर” चालू करो
 msg_nothing_new_to_send	भेजण नै कीं नवो कोनी — पैली आइटम दबाओ
 msg_no_combo_scheme	इण आइटम सारू कोई तय कॉम्बो स्कीम कोनी
 msg_combo_item_not_found	कॉम्बो रो आइटम कोनी मिल्यो
@@ -1789,6 +1788,49 @@ msg_owner_business_day	फगत मालिक ई कारोबारी �
 msg_item_not_found	आइटम कोनी मिल्यो
 msg_open_report_first	पैली कोई रिपोर्ट खोलो
 msg_csv_copied	CSV कॉपी होग्यो — आपरी स्प्रेडशीट मांय चिपकाओ
+msg_not_allowed_add_parties	पार्टी जोड़ण री इजाजत कोनी
+msg_not_allowed_edit_parties	पार्टी बदळण री इजाजत कोनी
+msg_not_allowed_delete_parties	पार्टी मिटावण री इजाजत कोनी
+msg_not_allowed_credit_limits	उधार सीमा राखण री इजाजत कोनी
+msg_not_allowed_settle_payables	देय राशि चुकावण री इजाजत कोनी
+msg_not_allowed_crm	CRM अभियान चलावण री इजाजत कोनी
+msg_not_allowed_manage_items	मेन्यू आइटम संभाळण री इजाजत कोनी
+msg_not_allowed_import_parties	पार्टी आयात करण री इजाजत कोनी
+msg_not_allowed_import_menu	मेन्यू CSV आयात करण री इजाजत कोनी
+msg_not_allowed_import_aggregator	एग्रीगेटर ऑर्डर आयात करण री इजाजत कोनी
+msg_not_allowed_change_stock	स्टॉक बदळण री इजाजत कोनी
+msg_not_allowed_record_purchases	खरीद दर्ज करण री इजाजत कोनी
+msg_not_allowed_bill_format	बिल फॉर्मैट बदळण री इजाजत कोनी
+msg_not_allowed_kot_format	KOT फॉर्मैट बदळण री इजाजत कोनी
+msg_not_allowed_datetime_appearance	तारीख आ समय रूप बदळण री इजाजत कोनी
+msg_not_allowed_manage_schemes	ऑफर संभाळण री इजाजत कोनी
+msg_not_allowed_manage_tables	टेबल संभाळण री इजाजत कोनी
+msg_not_allowed_manage_stations	रसोई स्टेशन संभाळण री इजाजत कोनी
+msg_not_allowed_manage_waitlist	वेटलिस्ट संभाळण री इजाजत कोनी
+msg_not_allowed_reconcile_bank	बैंक हलचाल मिलावण री इजाजत कोनी
+msg_not_allowed_manage_units	इकाई संभाळण री इजाजत कोनी
+msg_not_allowed_kot_autoprint	KOT ऑटो-प्रिंट बदळण री इजाजत कोनी
+msg_not_allowed_sidebar	साइडबार बदळण री इजाजत कोनी
+msg_not_allowed_bill_print_size	बिल छाप आकार बदळण री इजाजत कोनी
+msg_not_allowed_content_width	सामग्री चौड़ाई बदळण री इजाजत कोनी
+msg_not_allowed_test_page	टेस्ट पेज छापण री इजाजत कोनी
+msg_not_allowed_history_clearing	इतिहास साफ करण बदळण री इजाजत कोनी
+msg_not_allowed_save_backup	बैकअप कॉपी सेव करण री इजाजत कोनी
+msg_not_allowed_create_backup	बैकअप बणावण री इजाजत कोनी
+msg_owner_currency	फगत मालिक ही चलन बदळ सकै
+msg_owner_cloud_wipe	फगत मालिक क्लाउड मेटावण री नीति राख सकै
+msg_owner_country_pack	फगत मालिक देश पैक बदळ सकै
+msg_owner_tax_pricing	फगत मालिक कर मूल्य निर्धारण बदळ सकै
+msg_owner_tax_labels	फगत मालिक काउंटर पर कर लेबल बदळ सकै
+msg_owner_tax_invoice	फगत मालिक काउंटर पर टैक्स इनवॉइस बदळ सकै
+msg_owner_payment_methods	फगत मालिक भुगतान के तरीके बदळ सकै
+msg_owner_business_id	फगत मालिक कारोबार आईडी राख सकै
+msg_owner_upi	फगत मालिक UPI विवरण बदळ सकै
+msg_owner_payment_qr	फगत मालिक भुगतान QR बदळ सकै
+msg_owner_emergency_unlock_set	फगत मालिक आपातकालीन अनलॉक PIN राख सकै
+msg_owner_emergency_unlock_clear	फगत मालिक आपातकालीन अनलॉक PIN मिटा सकै
+msg_owner_emergency_server_set	फगत मालिक आपातकालीन सर्वर लॉगिन राख सकै
+msg_owner_emergency_server_clear	फगत मालिक आपातकालीन सर्वर लॉगिन मिटा सकै
 msg_cloud_unreachable	खैंजो क्लाउड तांई पूग नीं सकै — इंटरनेट कनेक्शन जांचो
 msg_ap_paid	एपी रा {amount} चुकाया
 waiter_call_clear	वेटर रो बुलावो हटाओ

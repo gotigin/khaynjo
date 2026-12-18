@@ -212,6 +212,20 @@ snack_secs_ph	सेकेन्ड (3–60, पूर्वनिर्धा�
 snack_secs_save	सूचना समय सुरक्षित गर्नुहोस्
 snack_secs_saved	सूचना समय सुरक्षित — {n} सेकेन्ड
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	स्थानीय SMS
+sms_local_help	फोनमा: SMS Gateway खोल्नुहोस्, नयाँ एपलाई अनुमति दिनुहोस्, ६ अङ्कको कोड लेख्नुहोस्। उही Wi-Fi। फोन नजोडिए SMS लाममा बस्छ, काउन्टर चल्छ।
+sms_local_code_ph	६ अङ्कको अनुमति कोड
+sms_local_pair	फोन जोड्नुहोस्
+sms_local_forget	फोन बिर्सनुहोस्
+sms_local_unpaired	कुनै फोन जोडिएको छैन — SMS लाममा छ
+sms_local_paired	जोडियो: {url}
+sms_local_server_only	पसलको यन्त्रमा SMS फोन जोड्नुहोस्
+sms_local_pairing	Wi-Fi मा फोन खोजिँदै छ...
+sms_local_paired_ok	फोन जोडियो। लामको SMS जानेछ।
+sms_local_forgotten	SMS फोन बिर्सियो। सन्देश लाममा रहनेछन्।
+sms_local_bad_code	SMS Gateway को ६ अङ्कको कोड लेख्नुहोस्
+sms_local_busy	फोन पहिले नै खोजिँदै छ
+sms_local_not_allowed	SMS जोडाई बदल्न अनुमति छैन
 whatsapp_cloud_help	आफ्नै Meta WhatsApp Cloud API प्रयोग गर्नुहोस्। whatsapp_business_messaging भएको System User टोकन बनाउनुहोस् (ड्यासबोर्डका अस्थायी टोकनको म्याद सकिन्छ)। यो जानकारी यही सर्भरमा मात्र रहन्छ — थप टिलमा कहिल्यै होइन। “स्वीकृत” भनेको Meta ले अनुरोध लियो भन्ने हो, पाहुनाले सन्देश पाए भन्ने होइन।
 whatsapp_phone_id_ph	फोन नम्बर ID
 whatsapp_token_ph	एक्सेस टोकन (उही राख्न खाली छोड्नुहोस्)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp बाट पठाउनुहोस्
 whatsapp_consent	WhatsApp ठीक छ
 whatsapp_consent_help	पाहुनाले WhatsApp सन्देश पाउन सहमति दिनुभएको छ। फोन नम्बर मात्र हुनु सहमति होइन।
 whatsapp_server_only	WhatsApp पसलको सर्भर उपकरणमा सेट गर्नुहोस्
+settings_sec_cloud	खायन्जो खाता
 settings_sec_backup	ब्याकअप र पुनर्स्थापना
+settings_cloud_help	यहाँ इमेल र पासवर्डबाट साइन इन गर्नुहोस्। लाइभ क्लाउड सिंकका लागि यो पसल जोड्छ। पसल अझै नजोडिएको भए मालिकको PIN सोधिन्छ।
 settings_sec_diag	निदान
 settings_sec_privacy	गोपनीयता
 diag_privacy_help	लगहरू यही उपकरणमा रहन्छन्। गोप्य कुरा (PIN, पासवर्ड) कहिल्यै राखिँदैन। उपकरणबाहिर प्याकेज पठाउन हरेकपटक तपाईंको स्पष्ट स्वीकृति चाहिन्छ — कहिल्यै बेचिँदैन वा तेस्रो पक्षलाई दिइँदैन।
@@ -932,8 +948,6 @@ cloud_forgot_sent	त्यो इमेलको खाता भए रिस�
 cloud_welcome	{user} · {plan} का रूपमा साइन इन
 cloud_created	खाता बन्यो। सक्दा प्रमाणित गर्न इमेल जाँच्नुहोस्।
 cloud_cancel	रद्द
-settings_sec_cloud	खायन्जो खाता
-settings_cloud_help	यहाँ इमेल र पासवर्डबाट साइन इन गर्नुहोस्। लाइभ क्लाउड सिंकका लागि यो पसल जोड्छ। पसल अझै नजोडिएको भए मालिकको PIN सोधिन्छ।
 cloud_phone_ph	देश कोडसहित फोन (+91…)
 cloud_send_code	मलाई SMS बाट कोड पठाउनुहोस्
 cloud_code_ph	6 अंकको कोड
@@ -942,6 +956,12 @@ cloud_sending_code	कोड पठाउँदै…
 cloud_code_sent	कोड {phone} मा पठाइयो। तल राख्नुहोस्।
 cloud_continue_with	{provider} सँग जारी राख्नुहोस्
 cloud_finish_in_browser	आफ्नो ब्राउजरमा {provider} सँग साइन इन पूरा गर्नुहोस्…
+cloud_shop	क्लाउड पसल
+cloud_sign_out	साइन आउट
+cloud_signed_out	साइन आउट भयो। अब यो पसल यस उपकरणबाट सिंक हुँदैन; क्लाउडमा यसको प्रति राखिन्छ।
+cloud_sign_out_shop_device	पसलको उपकरणमा पसल साइन आउट गर्नुहोस्
+cloud_sign_out_owner_only	मालिकले मात्र यो पसललाई खायन्जो क्लाउडबाट साइन आउट गर्न सक्छन्
+cloud_sign_out_nothing	यो पसल खायन्जो क्लाउडमा साइन इन गरिएको छैन
 unmark	चिन्ह हटाउनुहोस्
 update_my_password	मेरो पासवर्ड अपडेट गर्नुहोस्
 update_my_pin	मेरो साइन-इन अपडेट गर्नुहोस्
@@ -1010,6 +1030,8 @@ feature_access_help	उनीहरूले के खोल्न सक्छ
 footer_local	स्थानीय SQLite · सधैं निःशुल्क · शून्य Cloud
 fresh_book_khaynjo	नयाँ = खाली मेनु (परिकार पछि मेनुमा थप्नुहोस्)। खाता = तल सुरुका सामान र तपाईंलाई कसको बाँकी छ लेख्नुहोस्।
 fresh_selected	नयाँ छानियो — सूची खाली रहन्छ। तयार भएपछि सकियो थिच्नुहोस्।
+owner_ready	मालिक तयार — आफ्नो पसल सेट गर्नुहोस्
+shop_ready	पसल तयार — तपाईंको खाता खुल्यो
 gross_word	कुल
 how_start	कसरी सुरु गर्न चाहनुहुन्छ?
 kot_print_help_khaynjo	चालु हुँदा, पठाउनासाथ हरेक भान्साले आफ्नै KOT कागज छाप्छ।
@@ -1495,28 +1517,6 @@ items_tmpl_heading	वस्तु टेम्प्लेटहरू
 items_tmpl_help	तपाईंको मेनुका लागि परिकार, श्रेणी र फोटो। पसलका सेटिङ र कर्मचारी जस्ताको तस्तै रहन्छन्।
 public_tmpl_help	जो कोहीले डाउनलोड गर्न सक्ने सुरुआती मेनुहरू। एक पटक इन्टरनेट चाहिन्छ।
 private_tmpl_help	तपाईंको Khaynjo सम्पर्कबाट पाएको १२ अङ्कको कोडले सुरक्षित ग्राहक मेनुहरू।
-settings_sec_sms	स्थानीय SMS
-sms_local_help	फोनमा: SMS Gateway खोल्नुहोस्, नयाँ एपलाई अनुमति दिनुहोस्, ६ अङ्कको कोड लेख्नुहोस्। उही Wi-Fi। फोन नजोडिए SMS लाममा बस्छ, काउन्टर चल्छ।
-sms_local_code_ph	६ अङ्कको अनुमति कोड
-sms_local_pair	फोन जोड्नुहोस्
-sms_local_forget	फोन बिर्सनुहोस्
-sms_local_unpaired	कुनै फोन जोडिएको छैन — SMS लाममा छ
-sms_local_paired	जोडियो: {url}
-sms_local_server_only	पसलको यन्त्रमा SMS फोन जोड्नुहोस्
-sms_local_pairing	Wi-Fi मा फोन खोजिँदै छ...
-sms_local_paired_ok	फोन जोडियो। लामको SMS जानेछ।
-sms_local_forgotten	SMS फोन बिर्सियो। सन्देश लाममा रहनेछन्।
-sms_local_bad_code	SMS Gateway को ६ अङ्कको कोड लेख्नुहोस्
-sms_local_busy	फोन पहिले नै खोजिँदै छ
-sms_local_not_allowed	SMS जोडाई बदल्न अनुमति छैन
-cloud_shop	क्लाउड पसल
-cloud_sign_out	साइन आउट
-cloud_signed_out	साइन आउट भयो। अब यो पसल यस उपकरणबाट सिंक हुँदैन; क्लाउडमा यसको प्रति राखिन्छ।
-owner_ready	मालिक तयार — आफ्नो पसल सेट गर्नुहोस्
-shop_ready	पसल तयार — तपाईंको खाता खुल्यो
-cloud_sign_out_shop_device	पसलको उपकरणमा पसल साइन आउट गर्नुहोस्
-cloud_sign_out_owner_only	मालिकले मात्र यो पसललाई खायन्जो क्लाउडबाट साइन आउट गर्न सक्छन्
-cloud_sign_out_nothing	यो पसल खायन्जो क्लाउडमा साइन इन गरिएको छैन
 msg_storage_not_ready	पसलको खाता अझै खुलेको छैन
 msg_storage_restart	पसलको खाता अझै खुलेको छैन — एप फेरि सुरु गर्नुहोस्
 msg_staff_name_needed	कर्मचारीको नाम वा प्रयोगकर्ता नाम लेख्नुहोस्, वा सूचीबाट छान्नुहोस्
@@ -1749,7 +1749,6 @@ msg_right_reprint	बिल फेरि छाप्ने
 msg_right_discount	छुट दिने
 msg_table_not_found	टेबल भेटिएन
 msg_kitchen_not_allowed	यो भान्सा प्रयोग गर्न अनुमति छैन: {name}
-msg_tables_kitchen_off	भान्सा टिकट पठाउन «सेटिङ» मा «टेबल र भान्सा» चालु गर्नुहोस्
 msg_nothing_new_to_send	पठाउने नयाँ केही छैन — पहिले सामान थिच्नुहोस्
 msg_no_combo_scheme	त्यो सामानका लागि कुनै निश्चित कम्बो योजना छैन
 msg_combo_item_not_found	कम्बो सामान भेटिएन
@@ -1789,6 +1788,49 @@ msg_owner_business_day	कारोबार दिन मालिकले म
 msg_item_not_found	सामान भेटिएन
 msg_open_report_first	पहिले कुनै रिपोर्ट खोल्नुहोस्
 msg_csv_copied	CSV कपी भयो — आफ्नो स्प्रेडसिटमा टाँस्नुहोस्
+msg_not_allowed_add_parties	पक्ष थप्ने अनुमति छैन
+msg_not_allowed_edit_parties	पक्ष सम्पादन गर्ने अनुमति छैन
+msg_not_allowed_delete_parties	पक्ष मेटाउने अनुमति छैन
+msg_not_allowed_credit_limits	उधार सीमा तोक्ने अनुमति छैन
+msg_not_allowed_settle_payables	तिर्नुपर्ने रकम मिलाउने अनुमति छैन
+msg_not_allowed_crm	CRM अभियान चलाउने अनुमति छैन
+msg_not_allowed_manage_items	वस्तु व्यवस्थापन गर्ने अनुमति छैन
+msg_not_allowed_import_parties	पक्ष आयात गर्ने अनुमति छैन
+msg_not_allowed_import_menu	मेनु CSV आयात गर्ने अनुमति छैन
+msg_not_allowed_import_aggregator	एग्रिगेटर अर्डर आयात गर्ने अनुमति छैन
+msg_not_allowed_change_stock	स्टक बदल्ने अनुमति छैन
+msg_not_allowed_record_purchases	खरिद रेकर्ड गर्ने अनुमति छैन
+msg_not_allowed_bill_format	बिल ढाँचा बदल्ने अनुमति छैन
+msg_not_allowed_kot_format	KOT ढाँचा बदल्ने अनुमति छैन
+msg_not_allowed_datetime_appearance	मिति र समय देखावट बदल्ने अनुमति छैन
+msg_not_allowed_manage_schemes	योजना व्यवस्थापन गर्ने अनुमति छैन
+msg_not_allowed_manage_tables	टेबल व्यवस्थापन गर्ने अनुमति छैन
+msg_not_allowed_manage_stations	भान्सा स्टेसन व्यवस्थापन गर्ने अनुमति छैन
+msg_not_allowed_manage_waitlist	प्रतीक्षा सूची व्यवस्थापन गर्ने अनुमति छैन
+msg_not_allowed_reconcile_bank	बैंक चलानी मिलाउने अनुमति छैन
+msg_not_allowed_manage_units	एकाइ व्यवस्थापन गर्ने अनुमति छैन
+msg_not_allowed_kot_autoprint	KOT स्वतः मुद्रण बदल्ने अनुमति छैन
+msg_not_allowed_sidebar	साइडबार बदल्ने अनुमति छैन
+msg_not_allowed_bill_print_size	बिल मुद्रण साइज बदल्ने अनुमति छैन
+msg_not_allowed_content_width	सामग्री चौडाइ बदल्ने अनुमति छैन
+msg_not_allowed_test_page	परीक्षण पृष्ठ मुद्रण गर्ने अनुमति छैन
+msg_not_allowed_history_clearing	इतिहास सफा गर्ने बदल्ने अनुमति छैन
+msg_not_allowed_save_backup	ब्याकअप प्रत बचत गर्ने अनुमति छैन
+msg_not_allowed_create_backup	ब्याकअप बनाउने अनुमति छैन
+msg_owner_currency	मुद्रा मालिकले मात्र बदल्न सक्नुहुन्छ
+msg_owner_cloud_wipe	क्लाउड वाइप नीति मालिकले मात्र सेट गर्न सक्नुहुन्छ
+msg_owner_country_pack	देश प्याक मालिकले मात्र बदल्न सक्नुहुन्छ
+msg_owner_tax_pricing	कर मूल्य मालिकले मात्र बदल्न सक्नुहुन्छ
+msg_owner_tax_labels	काउन्टरमा कर लेबल मालिकले मात्र बदल्न सक्नुहुन्छ
+msg_owner_tax_invoice	काउन्टरमा कर इन्भाइस मालिकले मात्र बदल्न सक्नुहुन्छ
+msg_owner_payment_methods	भुक्तानी विधि मालिकले मात्र बदल्न सक्नुहुन्छ
+msg_owner_business_id	व्यापार id मालिकले मात्र सेट गर्न सक्नुहुन्छ
+msg_owner_upi	UPI विवरण मालिकले मात्र बदल्न सक्नुहुन्छ
+msg_owner_payment_qr	भुक्तानी QR मालिकले मात्र बदल्न सक्नुहुन्छ
+msg_owner_emergency_unlock_set	आपतकालीन अनलक PIN मालिकले मात्र सेट गर्न सक्नुहुन्छ
+msg_owner_emergency_unlock_clear	आपतकालीन अनलक PIN मालिकले मात्र खाली गर्न सक्नुहुन्छ
+msg_owner_emergency_server_set	आपतकालीन सर्भर लगइन मालिकले मात्र सेट गर्न सक्नुहुन्छ
+msg_owner_emergency_server_clear	आपतकालीन सर्भर लगइन मालिकले मात्र खाली गर्न सक्नुहुन्छ
 msg_cloud_unreachable	खायन्जो क्लाउडमा पुग्न सकिएन — इन्टरनेट जडान जाँच्नुहोस्
 msg_ap_paid	AP को {amount} तिरियो
 waiter_call_clear	वेटर बोलाउने अनुरोध हटाउनुहोस्

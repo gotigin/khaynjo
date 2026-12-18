@@ -212,6 +212,20 @@ snack_secs_ph	Վայրկյան (3–60, լռելյայն 10)
 snack_secs_save	Պահել ծանուցման ժամանակը
 snack_secs_saved	Ծանուցման ժամանակը պահվել է — {n} վայրկյան
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Տեղական SMS
+sms_local_help	Հեռախոսում. բացեք SMS Gateway, թույլատրեք նոր հավելված, մուտքագրեք 6 նիշանի կոդը։ Նույն Wi-Fi։ Առանց հեռախոսի SMS-ը մնում է հերթում, վաճառասեղանը շարունակում է։
+sms_local_code_ph	6 նիշանի թույլտվության կոդ
+sms_local_pair	Կապել հեռախոսը
+sms_local_forget	Մոռանալ հեռախոսը
+sms_local_unpaired	Հեռախոս կապված չէ — SMS-ը մնում է հերթում
+sms_local_paired	Կապված է՝ {url}
+sms_local_server_only	Կապեք SMS հեռախոսը խանութի սարքում
+sms_local_pairing	Հեռախոսը որոնվում է Wi-Fi-ում...
+sms_local_paired_ok	Հեռախոսը կապվեց։ Հերթի SMS-ը կուղարկվի։
+sms_local_forgotten	SMS հեռախոսը մոռացվել է։ Հաղորդագրությունները մնում են հերթում։
+sms_local_bad_code	Մուտքագրեք SMS Gateway-ի 6 նիշանի կոդը
+sms_local_busy	Հեռախոսն արդեն որոնվում է
+sms_local_not_allowed	SMS կապը փոխել չի թույլատրվում
 whatsapp_cloud_help	Օգտագործեք ձեր սեփական Meta WhatsApp Cloud API-ն։ Ստեղծեք System User թոքեն whatsapp_business_messaging-ով (կառավարման վահանակի ժամանակավոր թոքենների ժամկետը լրանում է)։ Տվյալները մնում են միայն այս Սերվերում — երբեք լրացուցիչ դրամարկղներում։ «Ընդունված է» նշանակում է, որ Meta-ն ընդունել է հարցումը, ոչ թե որ հյուրը ստացել է այն։
 whatsapp_phone_id_ph	Հեռախոսահամարի ID
 whatsapp_token_ph	Մուտքի թոքեն (պահպանելու համար թողեք դատարկ)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Ուղարկել WhatsApp-ով
 whatsapp_consent	WhatsApp լավ
 whatsapp_consent_help	Հյուրը համաձայնել է ստանալ WhatsApp հաղորդագրություններ։ Միայն հեռախոսահամարը համաձայնություն չէ։
 whatsapp_server_only	Կարգավորեք WhatsApp-ը խանութի Սերվեր սարքում
+settings_sec_cloud	Khaynjo հաշիվ
 settings_sec_backup	Պահուստ և վերականգնում
+settings_cloud_help	Մուտք գործեք այստեղ էլ. փոստով և գաղտնաբառով։ Կապում է այս խանութը ամպի կենդանի համաժամացման համար։ Սեփականատիրոջ PIN-ը հարցվում է, եթե խանութը դեռ կապված չէ։
 settings_sec_diag	Ախտորոշում
 settings_sec_privacy	Գաղտնիություն
 diag_privacy_help	Մատյանները մնում են այս սարքում։ Գաղտնիքները (PIN, գաղտնաբառեր) երբեք չեն պահվում։ Սարքից դուրս փաթեթ կիսելը ամեն անգամ պահանջում է ձեր բացահայտ հաստատումը — երբեք չի վաճառվում և չի տրվում երրորդ կողմերին։
@@ -932,8 +948,6 @@ cloud_forgot_sent	Եթե այդ էլ. փոստն ունի հաշիվ, վերակ
 cloud_welcome	Մուտք գործած որպես {user} · {plan}
 cloud_created	Հաշիվը ստեղծված է. Ստուգեք էլ. փոստը հաստատման համար, երբ կարողանաք.
 cloud_cancel	Չեղարկել
-settings_sec_cloud	Khaynjo հաշիվ
-settings_cloud_help	Մուտք գործեք այստեղ էլ. փոստով և գաղտնաբառով։ Կապում է այս խանութը ամպի կենդանի համաժամացման համար։ Սեփականատիրոջ PIN-ը հարցվում է, եթե խանութը դեռ կապված չէ։
 cloud_phone_ph	Հեռախոս երկրի կոդով (+91…)
 cloud_send_code	Ուղարկել ինձ կոդ SMS-ով
 cloud_code_ph	6-նիշ կոդ
@@ -942,6 +956,12 @@ cloud_sending_code	Կոդն ուղարկվում է…
 cloud_code_sent	Կոդն ուղարկվեց {phone} համարին։ Մուտքագրեք ստորև։
 cloud_continue_with	Շարունակել {provider}-ով
 cloud_finish_in_browser	Ավարտեք մուտքը {provider}-ով ձեր դիտարկիչում…
+cloud_shop	Ամպային խանութ
+cloud_sign_out	Ելք
+cloud_signed_out	Դուք դուրս եկաք։ Այս խանութն այլևս չի համաժամեցվում այս սարքից, իսկ դրա պատճենը ամպում պահպանվում է։
+cloud_sign_out_shop_device	Խանութի ելքը կատարեք խանութի սարքում
+cloud_sign_out_owner_only	Միայն Սեփականատերը կարող է այս խանութը դուրս բերել Khaynjo ամպից
+cloud_sign_out_nothing	Այս խանութը մուտք չի գործել Khaynjo ամպ
 unmark	Հանել նշումը
 update_my_password	Թարմացնել իմ գաղտնաբառը
 update_my_pin	Թարմացնել իմ մուտքը
@@ -1010,6 +1030,8 @@ feature_access_help	Ինչ կարող են բացել — ըստ ցանկութ�
 footer_local	Տեղական SQLite · Անվճար ընդմիշտ · Առանց ամպի
 fresh_book_khaynjo	Նոր = դատարկ մենյու (ուտեստները հետո ավելացրեք Մենյուում)։ Գրքեր = ներքևում գրեք սկզբնական ապրանքները և ով է ձեզ պարտք։
 fresh_selected	Ընտրված է “Նոր” — կատալոգը դատարկ է մնում։ Պատրաստ լինելիս հպեք Պատրաստ է։
+owner_ready	Սեփականատերը պատրաստ է — կարգավորեք ձեր խանութը
+shop_ready	Խանութը պատրաստ է — ձեր մատյանները բաց են
 gross_word	Համախառն
 how_start	Ինչպե՞ս եք ուզում սկսել։
 kot_print_help_khaynjo	Միացված լինելիս յուրաքանչյուր խոհանոց տպում է իր KOT թուղթը հենց որ սեղմեք Ուղարկել։
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Ապրանքների ձևանմուշներ
 items_tmpl_help	Ուտեստներ, կատեգորիաներ և լուսանկարներ ձեր ճաշացանկի համար։ Խանութի կարգավորումները և անձնակազմը մնում են նույնը։
 public_tmpl_help	Մեկնարկային ճաշացանկեր, որոնք կարող է ներբեռնել յուրաքանչյուրը։ Ինտերնետ պետք է մեկ անգամ։
 private_tmpl_help	Հաճախորդների ճաշացանկեր՝ փակված ձեր Khaynjo կոնտակտի 12-նիշ կոդով։
-settings_sec_sms	Տեղական SMS
-sms_local_help	Հեռախոսում. բացեք SMS Gateway, թույլատրեք նոր հավելված, մուտքագրեք 6 նիշանի կոդը։ Նույն Wi-Fi։ Առանց հեռախոսի SMS-ը մնում է հերթում, վաճառասեղանը շարունակում է։
-sms_local_code_ph	6 նիշանի թույլտվության կոդ
-sms_local_pair	Կապել հեռախոսը
-sms_local_forget	Մոռանալ հեռախոսը
-sms_local_unpaired	Հեռախոս կապված չէ — SMS-ը մնում է հերթում
-sms_local_paired	Կապված է՝ {url}
-sms_local_server_only	Կապեք SMS հեռախոսը խանութի սարքում
-sms_local_pairing	Հեռախոսը որոնվում է Wi-Fi-ում...
-sms_local_paired_ok	Հեռախոսը կապվեց։ Հերթի SMS-ը կուղարկվի։
-sms_local_forgotten	SMS հեռախոսը մոռացվել է։ Հաղորդագրությունները մնում են հերթում։
-sms_local_bad_code	Մուտքագրեք SMS Gateway-ի 6 նիշանի կոդը
-sms_local_busy	Հեռախոսն արդեն որոնվում է
-sms_local_not_allowed	SMS կապը փոխել չի թույլատրվում
-cloud_shop	Ամպային խանութ
-cloud_sign_out	Ելք
-cloud_signed_out	Դուք դուրս եկաք։ Այս խանութն այլևս չի համաժամեցվում այս սարքից, իսկ դրա պատճենը ամպում պահպանվում է։
-owner_ready	Սեփականատերը պատրաստ է — կարգավորեք ձեր խանութը
-shop_ready	Խանութը պատրաստ է — ձեր մատյանները բաց են
-cloud_sign_out_shop_device	Խանութի ելքը կատարեք խանութի սարքում
-cloud_sign_out_owner_only	Միայն Սեփականատերը կարող է այս խանութը դուրս բերել Khaynjo ամպից
-cloud_sign_out_nothing	Այս խանութը մուտք չի գործել Khaynjo ամպ
 msg_storage_not_ready	Տվյալների բազան պատրաստ չէ
 msg_storage_restart	Տվյալների բազան պատրաստ չէ — վերագործարկեք հավելվածը
 msg_staff_name_needed	Գրեք աշխատակցի անունը կամ օգտանունը, կամ ընտրեք ցանկից
@@ -1749,7 +1749,6 @@ msg_right_reprint	Հաշվի կրկնակի տպում
 msg_right_discount	Զեղչի տրամադրում
 msg_table_not_found	Սեղանը չի գտնվել
 msg_kitchen_not_allowed	Այս խոհանոցն օգտագործելու իրավունք չունեք՝ {name}
-msg_tables_kitchen_off	Խոհանոցի թերթիկներ ուղարկելու համար միացրեք «Սեղաններ և խոհանոց» կարգավորումը «Կարգավորումներ» բաժնում
 msg_nothing_new_to_send	Ուղարկելու նոր բան չկա — նախ հպեք ուտեստներին
 msg_no_combo_scheme	Այդ ապրանքի համար ֆիքսված կոմբո առաջարկ չկա
 msg_combo_item_not_found	Կոմբոյի ապրանքը չի գտնվել
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Աշխատանքային օրը կարող է փոխել 
 msg_item_not_found	Ապրանքը չի գտնվել
 msg_open_report_first	Նախ բացեք հաշվետվություն
 msg_csv_copied	CSV-ն պատճենվեց — տեղադրեք այն ձեր աղյուսակում
+msg_not_allowed_add_parties	Գործընկերներ ավելացնելու իրավունք չունեք
+msg_not_allowed_edit_parties	Գործընկերներ խմբագրելու իրավունք չունեք
+msg_not_allowed_delete_parties	Գործընկերներ ջնջելու իրավունք չունեք
+msg_not_allowed_credit_limits	Վարկային սահմանաչափեր սահմանելու իրավունք չունեք
+msg_not_allowed_settle_payables	Պարտքերը մարման իրավունք չունեք
+msg_not_allowed_crm	CRM արշավներ իրականացնելու իրավունք չունեք
+msg_not_allowed_manage_items	Ապրանքներ կառավարելու իրավունք չունեք
+msg_not_allowed_import_parties	Գործընկերներ ներմուծելու իրավունք չունեք
+msg_not_allowed_import_menu	Մենյուի CSV ներմուծելու իրավունք չունեք
+msg_not_allowed_import_aggregator	Ագրեգատորի պատվերներ ներմուծելու իրավունք չունեք
+msg_not_allowed_change_stock	Պաշար փոխելու իրավունք չունեք
+msg_not_allowed_record_purchases	Գնումներ գրանցելու իրավունք չունեք
+msg_not_allowed_bill_format	Հաշվի ձևաչափը փոխելու իրավունք չունեք
+msg_not_allowed_kot_format	KOT ձևաչափը փոխելու իրավունք չունեք
+msg_not_allowed_datetime_appearance	Ամսաթվի և ժամի տեսքը փոխելու իրավունք չունեք
+msg_not_allowed_manage_schemes	Սխեմաներ կառավարելու իրավունք չունեք
+msg_not_allowed_manage_tables	Սեղաններ կառավարելու իրավունք չունեք
+msg_not_allowed_manage_stations	Խոհանոցի կայաններ կառավարելու իրավունք չունեք
+msg_not_allowed_manage_waitlist	Սպասացանկը կառավարելու իրավունք չունեք
+msg_not_allowed_reconcile_bank	Բանկային շարժերը հաշվետվելու իրավունք չունեք
+msg_not_allowed_manage_units	Միավորներ կառավարելու իրավունք չունեք
+msg_not_allowed_kot_autoprint	KOT ավտոտպագրությունը փոխելու իրավունք չունեք
+msg_not_allowed_sidebar	Կողային վահանակը փոխելու իրավունք չունեք
+msg_not_allowed_bill_print_size	Հաշվի տպման չափը փոխելու իրավունք չունեք
+msg_not_allowed_content_width	Բովանդակության լայնությունը փոխելու իրավունք չունեք
+msg_not_allowed_test_page	Փորձարկման էջ տպելու իրավունք չունեք
+msg_not_allowed_history_clearing	Պատմության մաքրումը փոխելու իրավունք չունեք
+msg_not_allowed_save_backup	Պահուստային պատճեն պահելու իրավունք չունեք
+msg_not_allowed_create_backup	Պահուստային պատճեն ստեղծելու իրավունք չունեք
+msg_owner_currency	Արժույթը կարող է փոխել միայն Սեփականատերը
+msg_owner_cloud_wipe	Ամպի ջնջման քաղաքականությունը կարող է սահմանել միայն Սեփականատերը
+msg_owner_country_pack	Երկրի փաթեթը կարող է փոխել միայն Սեփականատերը
+msg_owner_tax_pricing	Հարկային գնագոյացումը կարող է փոխել միայն Սեփականատերը
+msg_owner_tax_labels	Կասսայի հարկային պիտակները կարող է փոխել միայն Սեփականատերը
+msg_owner_tax_invoice	Կասսայի հարկային հաշիվը կարող է փոխել միայն Սեփականատերը
+msg_owner_payment_methods	Վճարման եղանակները կարող է փոխել միայն Սեփականատերը
+msg_owner_business_id	Բիզնեսի id-ն կարող է սահմանել միայն Սեփականատերը
+msg_owner_upi	UPI տվյալները կարող է փոխել միայն Սեփականատերը
+msg_owner_payment_qr	Վճարման QR-ը կարող է փոխել միայն Սեփականատերը
+msg_owner_emergency_unlock_set	Արտակարգ բացման PIN-ը կարող է սահմանել միայն Սեփականատերը
+msg_owner_emergency_unlock_clear	Արտակարգ բացման PIN-ը կարող է մաքրել միայն Սեփականատերը
+msg_owner_emergency_server_set	Արտակարգ սերվերի մուտքը կարող է սահմանել միայն Սեփականատերը
+msg_owner_emergency_server_clear	Արտակարգ սերվերի մուտքը կարող է մաքրել միայն Սեփականատերը
 msg_cloud_unreachable	Khaynjo ամպն անհասանելի է — ստուգեք ինտերնետ կապը
 msg_ap_paid	AP վճարվեց՝ {amount}
 waiter_call_clear	Փակել մատուցողի կանչը

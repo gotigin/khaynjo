@@ -212,6 +212,20 @@ snack_secs_ph	Секунд (3–60, әдепкі 10)
 snack_secs_save	Ескерту уақытын сақтау
 snack_secs_saved	Ескерту уақыты сақталды — {n} секунд
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Жергілікті SMS
+sms_local_help	Телефонда: SMS Gateway ашыңыз, жаңа қолданбаға рұқсат беріңіз, 6 таңбалы кодты жазыңыз. Сол Wi-Fi. Телефон қосылмаса SMS кезекте қалады, касса жұмысын жалғастырады.
+sms_local_code_ph	6 таңбалы рұқсат коды
+sms_local_pair	Телефонды қосу
+sms_local_forget	Телефонды ұмыту
+sms_local_unpaired	Телефон қосылмаған — SMS кезекте
+sms_local_paired	Қосылды: {url}
+sms_local_server_only	SMS телефонын дүкен құрылғысында қосыңыз
+sms_local_pairing	Телефон Wi-Fi-дан ізделуде...
+sms_local_paired_ok	Телефон қосылды. Кезектегі SMS кетеді.
+sms_local_forgotten	SMS телефоны ұмытылды. Хабарлар кезекте қалады.
+sms_local_bad_code	SMS Gateway-ден 6 таңбалы кодты жазыңыз
+sms_local_busy	Телефон ізделіп жатыр
+sms_local_not_allowed	SMS қосылымын өзгертуге болмайды
 whatsapp_cloud_help	Өзіңіздің Meta WhatsApp Cloud API-іңізді пайдаланыңыз. whatsapp_business_messaging бар System User токенін жасаңыз (басқару тақтасының уақытша токендерінің мерзімі бітеді). Деректер тек осы Серверде қалады — қосымша кассаларда ешқашан емес. «Қабылданды» дегеніміз — Meta сұрауды қабылдады, қонақ оны алды деген сөз емес.
 whatsapp_phone_id_ph	Телефон нөмірінің ID-і
 whatsapp_token_ph	Қатынау токені (сақтап қалу үшін бос қалдырыңыз)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp арқылы жіберу
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Қонақ WhatsApp хабарларын алуға келісті. Телефон нөмірінің өзі ғана келісім емес.
 whatsapp_server_only	WhatsApp-ты дүкеннің Сервер құрылғысында баптаңыз
+settings_sec_cloud	Khaynjo тіркелгісі
 settings_sec_backup	Сақтық көшірме және қалпына келтіру
+settings_cloud_help	Мұнда электрондық пошта мен құпия сөз арқылы кіріңіз. Бұл дүкенді бұлттағы тікелей синхрондауға байланыстырады. Дүкен әлі байланыстырылмаса, иесінің PIN коды сұралады.
 settings_sec_diag	Диагностика
 settings_sec_privacy	Құпиялық
 diag_privacy_help	Журналдар осы құрылғыда қалады. Құпиялар (PIN, құпиясөздер) ешқашан сақталмайды. Құрылғыдан тыс пакет бөлісу әр жолы сіздің анық рұқсатыңызды керек етеді — ешқашан сатылмайды және үшінші жаққа берілмейді.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Егер сол поштада тіркелгі болса, қ
 cloud_welcome	{user} ретінде кірді · {plan}
 cloud_created	Тіркелгі жасалды. Растау үшін поштаны тексеріңіз.
 cloud_cancel	Бас тарту
-settings_sec_cloud	Khaynjo тіркелгісі
-settings_cloud_help	Мұнда электрондық пошта мен құпия сөз арқылы кіріңіз. Бұл дүкенді бұлттағы тікелей синхрондауға байланыстырады. Дүкен әлі байланыстырылмаса, иесінің PIN коды сұралады.
 cloud_phone_ph	Ел коды бар телефон (+91…)
 cloud_send_code	Маған SMS арқылы код жіберу
 cloud_code_ph	6 таңбалы код
@@ -942,6 +956,12 @@ cloud_sending_code	Код жіберілуде…
 cloud_code_sent	Код {phone} нөміріне жіберілді. Төменге енгізіңіз.
 cloud_continue_with	{provider} арқылы жалғастыру
 cloud_finish_in_browser	Браузерде {provider} арқылы кіруді аяқтаңыз…
+cloud_shop	Бұлт дүкені
+cloud_sign_out	Шығу
+cloud_signed_out	Шықтыңыз. Бұл дүкен енді осы құрылғыдан синхрондалмайды; оның бұлттағы көшірмесі сақталады.
+cloud_sign_out_shop_device	Дүкеннен шығуды дүкен құрылғысында орындаңыз
+cloud_sign_out_owner_only	Бұл дүкенді Khaynjo бұлтынан тек Иесі шығара алады
+cloud_sign_out_nothing	Бұл дүкен Khaynjo бұлтына кірмеген
 unmark	Белгіні алу
 update_my_password	Құпиясөзімді жаңарту
 update_my_pin	Кіруімді жаңарту
@@ -1010,6 +1030,8 @@ feature_access_help	Нені аша алатыны — міндетті емес
 footer_local	Жергілікті SQLite · Мәңгі тегін · Бұлтсыз
 fresh_book_khaynjo	Жаңа = бос мәзір (тағамды кейін Мәзірге қосыңыз). Кітаптар = төменде бастапқы тауар мен кімнің қарызы барын жазыңыз.
 fresh_selected	“Жаңа” таңдалды — каталог бос қалады. Дайын болғанда Дайынды түртіңіз.
+owner_ready	Иесі дайын — дүкеніңізді баптаңыз
+shop_ready	Дүкен дайын — кітаптарыңыз ашық
 gross_word	Жалпы
 how_start	Қалай бастағыңыз келеді?
 kot_print_help_khaynjo	Қосулы болса, әр асүй Жіберуді басқан бойда өз KOT қағазын басады.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Тауар үлгілері
 items_tmpl_help	Мәзіріңізге арналған тағамдар, санаттар және фотолар. Дүкен баптаулары мен қызметкерлер өзгеріссіз қалады.
 public_tmpl_help	Кез келген адам жүктей алатын бастапқы мәзірлер. Интернет бір рет қажет.
 private_tmpl_help	Khaynjo байланысыңыз берген 12 таңбалы кодпен қорғалған клиент мәзірлері.
-settings_sec_sms	Жергілікті SMS
-sms_local_help	Телефонда: SMS Gateway ашыңыз, жаңа қолданбаға рұқсат беріңіз, 6 таңбалы кодты жазыңыз. Сол Wi-Fi. Телефон қосылмаса SMS кезекте қалады, касса жұмысын жалғастырады.
-sms_local_code_ph	6 таңбалы рұқсат коды
-sms_local_pair	Телефонды қосу
-sms_local_forget	Телефонды ұмыту
-sms_local_unpaired	Телефон қосылмаған — SMS кезекте
-sms_local_paired	Қосылды: {url}
-sms_local_server_only	SMS телефонын дүкен құрылғысында қосыңыз
-sms_local_pairing	Телефон Wi-Fi-дан ізделуде...
-sms_local_paired_ok	Телефон қосылды. Кезектегі SMS кетеді.
-sms_local_forgotten	SMS телефоны ұмытылды. Хабарлар кезекте қалады.
-sms_local_bad_code	SMS Gateway-ден 6 таңбалы кодты жазыңыз
-sms_local_busy	Телефон ізделіп жатыр
-sms_local_not_allowed	SMS қосылымын өзгертуге болмайды
-cloud_shop	Бұлт дүкені
-cloud_sign_out	Шығу
-cloud_signed_out	Шықтыңыз. Бұл дүкен енді осы құрылғыдан синхрондалмайды; оның бұлттағы көшірмесі сақталады.
-owner_ready	Иесі дайын — дүкеніңізді баптаңыз
-shop_ready	Дүкен дайын — кітаптарыңыз ашық
-cloud_sign_out_shop_device	Дүкеннен шығуды дүкен құрылғысында орындаңыз
-cloud_sign_out_owner_only	Бұл дүкенді Khaynjo бұлтынан тек Иесі шығара алады
-cloud_sign_out_nothing	Бұл дүкен Khaynjo бұлтына кірмеген
 msg_storage_not_ready	Дерекқор дайын емес
 msg_storage_restart	Дерекқор дайын емес — қолданбаны қайта іске қосыңыз
 msg_staff_name_needed	Қызметкер атын не пайдаланушы атын жазыңыз немесе тізімнен таңдаңыз
@@ -1749,7 +1749,6 @@ msg_right_reprint	Шотты қайта басу
 msg_right_discount	Жеңілдік беру
 msg_table_not_found	Үстел табылмады
 msg_kitchen_not_allowed	Асүйді қолдануға болмайды: {name}
-msg_tables_kitchen_off	Асүй фиштерін жіберу үшін Параметрлерде «Үстелдер мен асүй» опциясын қосыңыз
 msg_nothing_new_to_send	Жіберетін жаңа ештеңе жоқ — алдымен тауарларды түртіңіз
 msg_no_combo_scheme	Бұл тауарға тіркелген комбо ұсынысы жоқ
 msg_combo_item_not_found	Комбо тауары табылмады
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Жұмыс күнін тек Иесі өзгерте ал
 msg_item_not_found	Тауар табылмады
 msg_open_report_first	Алдымен есепті ашыңыз
 msg_csv_copied	CSV көшірілді — кестеңізге қойыңыз
+msg_not_allowed_add_parties	Контрагенттерді қосуға рұқсатыңыз жоқ
+msg_not_allowed_edit_parties	Контрагенттерді өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_delete_parties	Контрагенттерді жоюға рұқсатыңыз жоқ
+msg_not_allowed_credit_limits	Несие лимиттерін белгілеуге рұқсатыңыз жоқ
+msg_not_allowed_settle_payables	Қарыздарды төлеуге рұқсатыңыз жоқ
+msg_not_allowed_crm	CRM науқандарын жүргізуге рұқсатыңыз жоқ
+msg_not_allowed_manage_items	Тауарларды басқаруға рұқсатыңыз жоқ
+msg_not_allowed_import_parties	Контрагенттерді импорттауға рұқсатыңыз жоқ
+msg_not_allowed_import_menu	Мәзір CSV импорттауға рұқсатыңыз жоқ
+msg_not_allowed_import_aggregator	Агрегатор тапсырыстарын импорттауға рұқсатыңыз жоқ
+msg_not_allowed_change_stock	Қойманы өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_record_purchases	Сатып алуларды жазуға рұқсатыңыз жоқ
+msg_not_allowed_bill_format	Чек пішінін өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_kot_format	KOT пішінін өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_datetime_appearance	Күн мен уақыт көрінісін өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_manage_schemes	Жоспарларды басқаруға рұқсатыңыз жоқ
+msg_not_allowed_manage_tables	Үстелдерді басқаруға рұқсатыңыз жоқ
+msg_not_allowed_manage_stations	Асхана станцияларын басқаруға рұқсатыңыз жоқ
+msg_not_allowed_manage_waitlist	Күту тізімін басқаруға рұқсатыңыз жоқ
+msg_not_allowed_reconcile_bank	Банк қозғалыстарын салыстыруға рұқсатыңыз жоқ
+msg_not_allowed_manage_units	Өлшем бірліктерін басқаруға рұқсатыңыз жоқ
+msg_not_allowed_kot_autoprint	KOT автобасының өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_sidebar	Бүйір панельді өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_bill_print_size	Чек басып шығару өлшемін өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_content_width	Мазмұн енін өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_test_page	Сынақ бетін басып шығаруға рұқсатыңыз жоқ
+msg_not_allowed_history_clearing	Тарихты тазалауды өзгертуге рұқсатыңыз жоқ
+msg_not_allowed_save_backup	Сақтық көшірмені сақтауға рұқсатыңыз жоқ
+msg_not_allowed_create_backup	Сақтық көшірме жасауға рұқсатыңыз жоқ
+msg_owner_currency	Валютаны тек Иесі өзгерте алады
+msg_owner_cloud_wipe	Бұлттағы өшіру саясатын тек Иесі белгілей алады
+msg_owner_country_pack	Ел пакетін тек Иесі өзгерте алады
+msg_owner_tax_pricing	Салықтық бағаны тек Иесі өзгерте алады
+msg_owner_tax_labels	Кассадағы салық белгілерін тек Иесі өзгерте алады
+msg_owner_tax_invoice	Кассадағы салық шотын тек Иесі өзгерте алады
+msg_owner_payment_methods	Төлем әдістерін тек Иесі өзгерте алады
+msg_owner_business_id	Бизнес id тек Иесі белгілей алады
+msg_owner_upi	UPI мәліметтерін тек Иесі өзгерте алады
+msg_owner_payment_qr	Төлем QR тек Иесі өзгерте алады
+msg_owner_emergency_unlock_set	Төтенше ашу PIN тек Иесі белгілей алады
+msg_owner_emergency_unlock_clear	Төтенше ашу PIN тек Иесі тазалай алады
+msg_owner_emergency_server_set	Төтенше сервер кіруін тек Иесі белгілей алады
+msg_owner_emergency_server_clear	Төтенше сервер кіруін тек Иесі тазалай алады
 msg_cloud_unreachable	Khaynjo бұлты қолжетімсіз — интернет қосылымын тексеріңіз
 msg_ap_paid	AP төленді: {amount}
 waiter_call_clear	Даяшы шақыруын жабу

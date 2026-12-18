@@ -212,6 +212,20 @@ snack_secs_ph	Saniyə (3–60, susmaya görə 10)
 snack_secs_save	Xəbərdarlıq vaxtını saxla
 snack_secs_saved	Xəbərdarlıq vaxtı saxlandı — {n} saniyə
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Yerli SMS
+sms_local_help	Telefonda: SMS Gateway açın, yeni tətbiqə icazə verin, 6 rəqəmli kodu bura yazın. Eyni Wi-Fi. Telefon qoşulmayıbsa SMS növbədə qalır, kassa işləyir.
+sms_local_code_ph	6 rəqəmli icazə kodu
+sms_local_pair	Telefonu qoş
+sms_local_forget	Telefonu unut
+sms_local_unpaired	Telefon qoşulmayıb — SMS növbədə qalır
+sms_local_paired	Qoşulub: {url}
+sms_local_server_only	SMS telefonunu mağaza cihazında qoşun
+sms_local_pairing	Telefon Wi-Fi-də axtarılır...
+sms_local_paired_ok	Telefon qoşuldu. Növbədəki SMS gedəcək.
+sms_local_forgotten	SMS telefonu unuduldu. Mesajlar növbədə qalır.
+sms_local_bad_code	SMS Gateway-dən 6 rəqəmli kodu yazın
+sms_local_busy	Telefon artıq axtarılır
+sms_local_not_allowed	SMS qoşulmasını dəyişmək olmaz
 whatsapp_cloud_help	Öz Meta WhatsApp Cloud API-nizdən istifadə edin. whatsapp_business_messaging ilə System User tokeni yaradın (idarə panelinin müvəqqəti tokenlərinin vaxtı bitir). Məlumatlar yalnız bu Serverdə qalır — əlavə kassalarda heç vaxt. “Qəbul edildi” o deməkdir ki, Meta sorğunu götürdü, qonağın onu aldığı demək deyil.
 whatsapp_phone_id_ph	Telefon nömrəsinin ID-si
 whatsapp_token_ph	Giriş tokeni (saxlamaq üçün boş buraxın)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp ilə göndər
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Qonaq WhatsApp mesajları almağa razılıq verib. Təkcə telefon nömrəsi razılıq deyil.
 whatsapp_server_only	WhatsApp-ı mağazanın Server cihazında qurun
+settings_sec_cloud	Khaynjo hesabı
 settings_sec_backup	Ehtiyat nüsxə və bərpa
+settings_cloud_help	Burada e-poçt və parolla daxil olun. Bu mağazanı canlı bulud sinxronizasiyasına bağlayır. Mağaza hələ bağlı deyilsə, sahibin PIN-i soruşulur.
 settings_sec_diag	Diaqnostika
 settings_sec_privacy	Məxfilik
 diag_privacy_help	Jurnallar bu cihazda qalır. Sirlər (PIN, parollar) heç vaxt saxlanılmır. Paketi cihazdan kənara paylaşmaq hər dəfə sizin açıq təsdiqinizi tələb edir — heç vaxt satılmır və üçüncü tərəflərə verilmir.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Həmin e-poçtun hesabı varsa, sıfırlama linki yoldadır.
 cloud_welcome	{user} · {plan} kimi daxil olub
 cloud_created	Hesab yaradıldı. İmkanınız olanda doğrulamaq üçün e-poçtunuzu yoxlayın.
 cloud_cancel	Ləğv et
-settings_sec_cloud	Khaynjo hesabı
-settings_cloud_help	Burada e-poçt və parolla daxil olun. Bu mağazanı canlı bulud sinxronizasiyasına bağlayır. Mağaza hələ bağlı deyilsə, sahibin PIN-i soruşulur.
 cloud_phone_ph	Ölkə kodu ilə telefon (+91…)
 cloud_send_code	Mənə SMS ilə kod göndər
 cloud_code_ph	6 rəqəmli kod
@@ -942,6 +956,12 @@ cloud_sending_code	Kod göndərilir...
 cloud_code_sent	Kod {phone} nömrəsinə göndərildi. Aşağıda daxil edin.
 cloud_continue_with	{provider} ilə davam et
 cloud_finish_in_browser	Brauzerinizdə {provider} ilə girişi tamamlayın...
+cloud_shop	Bulud mağazası
+cloud_sign_out	Çıxış
+cloud_signed_out	Çıxış edildi. Bu mağaza artıq bu cihazdan sinxronlaşmır; onun buluddakı nüsxəsi saxlanılır.
+cloud_sign_out_shop_device	Mağazanın çıxışını mağaza cihazında edin
+cloud_sign_out_owner_only	Bu mağazanın Khaynjo buludundan çıxışını yalnız Sahib edə bilər
+cloud_sign_out_nothing	Bu mağaza Khaynjo buluduna daxil olmayıb
 unmark	İşarəni götür
 update_my_password	Parolumu yenilə
 update_my_pin	Girişimi yenilə
@@ -1010,6 +1030,8 @@ feature_access_help	Nə aça bilərlər — istəyə bağlı; yuxarıdakı vəzi
 footer_local	Yerli SQLite · Həmişə pulsuz · Sıfır Cloud
 fresh_book_khaynjo	Təzə = boş menyu (yeməkləri sonra Menyuda əlavə edin). Kitab = aşağıda açılış məhsullarını və sizə kimin borclu olduğunu yazın.
 fresh_selected	Təzə seçildi — kataloq boş qalır. Hazır olanda Bitdi düyməsinə toxunun.
+owner_ready	Sahib hazırdır — mağazanızı quraşdırın
+shop_ready	Mağaza hazırdır — kitablarınız açıqdır
 gross_word	Brutto
 how_start	Necə başlamaq istəyirsiniz?
 kot_print_help_khaynjo	Açıq olanda hər mətbəx Göndər düyməsinə basan kimi öz KOT kağızını çap edir.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Məhsul şablonları
 items_tmpl_help	Menyunuz üçün yeməklər, kateqoriyalar və şəkillər. Mağaza ayarları və işçilər olduğu kimi qalır.
 public_tmpl_help	Hər kəsin endirə biləcəyi başlanğıc menyular. Bir dəfə internet lazımdır.
 private_tmpl_help	Khaynjo əlaqənizdən gələn 12 rəqəmli kodla qorunan müştəri menyuları.
-settings_sec_sms	Yerli SMS
-sms_local_help	Telefonda: SMS Gateway açın, yeni tətbiqə icazə verin, 6 rəqəmli kodu bura yazın. Eyni Wi-Fi. Telefon qoşulmayıbsa SMS növbədə qalır, kassa işləyir.
-sms_local_code_ph	6 rəqəmli icazə kodu
-sms_local_pair	Telefonu qoş
-sms_local_forget	Telefonu unut
-sms_local_unpaired	Telefon qoşulmayıb — SMS növbədə qalır
-sms_local_paired	Qoşulub: {url}
-sms_local_server_only	SMS telefonunu mağaza cihazında qoşun
-sms_local_pairing	Telefon Wi-Fi-də axtarılır...
-sms_local_paired_ok	Telefon qoşuldu. Növbədəki SMS gedəcək.
-sms_local_forgotten	SMS telefonu unuduldu. Mesajlar növbədə qalır.
-sms_local_bad_code	SMS Gateway-dən 6 rəqəmli kodu yazın
-sms_local_busy	Telefon artıq axtarılır
-sms_local_not_allowed	SMS qoşulmasını dəyişmək olmaz
-cloud_shop	Bulud mağazası
-cloud_sign_out	Çıxış
-cloud_signed_out	Çıxış edildi. Bu mağaza artıq bu cihazdan sinxronlaşmır; onun buluddakı nüsxəsi saxlanılır.
-owner_ready	Sahib hazırdır — mağazanızı quraşdırın
-shop_ready	Mağaza hazırdır — kitablarınız açıqdır
-cloud_sign_out_shop_device	Mağazanın çıxışını mağaza cihazında edin
-cloud_sign_out_owner_only	Bu mağazanın Khaynjo buludundan çıxışını yalnız Sahib edə bilər
-cloud_sign_out_nothing	Bu mağaza Khaynjo buluduna daxil olmayıb
 msg_storage_not_ready	Verilənlər bazası hazır deyil
 msg_storage_restart	Verilənlər bazası hazır deyil — tətbiqi yenidən başladın
 msg_staff_name_needed	İşçi adını və ya istifadəçi adını yazın, ya da siyahıdan seçin
@@ -1749,7 +1749,6 @@ msg_right_reprint	Hesabı yenidən çap etmək
 msg_right_discount	Endirim etmək
 msg_table_not_found	Masa tapılmadı
 msg_kitchen_not_allowed	Bu mətbəxdən istifadəyə icazə yoxdur: {name}
-msg_tables_kitchen_off	Mətbəx biletləri göndərmək üçün Ayarlarda «Masalar və mətbəx» seçimini açın
 msg_nothing_new_to_send	Göndəriləcək yeni heç nə yoxdur — əvvəlcə məhsullara toxunun
 msg_no_combo_scheme	Bu məhsul üçün sabit kombo təklifi yoxdur
 msg_combo_item_not_found	Kombo məhsulu tapılmadı
@@ -1789,6 +1788,49 @@ msg_owner_business_day	İş gününü yalnız Sahib dəyişə bilər
 msg_item_not_found	Məhsul tapılmadı
 msg_open_report_first	Əvvəlcə hesabat açın
 msg_csv_copied	CSV köçürüldü — cədvəlinizə yapışdırın
+msg_not_allowed_add_parties	Tərəflər əlavə etməyə icazəniz yoxdur
+msg_not_allowed_edit_parties	Tərəfləri dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_delete_parties	Tərəfləri silməyə icazəniz yoxdur
+msg_not_allowed_credit_limits	Kredit limitləri təyin etməyə icazəniz yoxdur
+msg_not_allowed_settle_payables	Borc ödəmələrini bağlamağa icazəniz yoxdur
+msg_not_allowed_crm	CRM kampaniyaları aparmağa icazəniz yoxdur
+msg_not_allowed_manage_items	Məhsulları idarə etməyə icazəniz yoxdur
+msg_not_allowed_import_parties	Tərəfləri idxal etməyə icazəniz yoxdur
+msg_not_allowed_import_menu	Menyu CSV idxal etməyə icazəniz yoxdur
+msg_not_allowed_import_aggregator	Aqreqator sifarişlərini idxal etməyə icazəniz yoxdur
+msg_not_allowed_change_stock	Ehtiyatı dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_record_purchases	Alışları qeyd etməyə icazəniz yoxdur
+msg_not_allowed_bill_format	Hesab formatını dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_kot_format	KOT formatını dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_datetime_appearance	Tarix və vaxt görünüşünü dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_manage_schemes	Sxemləri idarə etməyə icazəniz yoxdur
+msg_not_allowed_manage_tables	Masaları idarə etməyə icazəniz yoxdur
+msg_not_allowed_manage_stations	Mətbəx stansiyalarını idarə etməyə icazəniz yoxdur
+msg_not_allowed_manage_waitlist	Gözləmə siyahısını idarə etməyə icazəniz yoxdur
+msg_not_allowed_reconcile_bank	Bank hərəkətlərini uzlaşdırmağa icazəniz yoxdur
+msg_not_allowed_manage_units	Vahidləri idarə etməyə icazəniz yoxdur
+msg_not_allowed_kot_autoprint	KOT avto-çapını dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_sidebar	Yan paneli dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_bill_print_size	Hesab çap ölçüsünü dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_content_width	Məzmun enini dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_test_page	Test səhifəsi çap etməyə icazəniz yoxdur
+msg_not_allowed_history_clearing	Tarixçə təmizləməsini dəyişdirməyə icazəniz yoxdur
+msg_not_allowed_save_backup	Backup nüsxəsini saxlamağa icazəniz yoxdur
+msg_not_allowed_create_backup	Backup yaratmağa icazəniz yoxdur
+msg_owner_currency	Valyutanı yalnız Sahib dəyişə bilər
+msg_owner_cloud_wipe	Bulud silmə siyasətini yalnız Sahib təyin edə bilər
+msg_owner_country_pack	Ölkə paketini yalnız Sahib dəyişə bilər
+msg_owner_tax_pricing	Vergi qiymətləndirməsini yalnız Sahib dəyişə bilər
+msg_owner_tax_labels	Kassada vergi etiketlərini yalnız Sahib dəyişə bilər
+msg_owner_tax_invoice	Kassada vergi fakturasını yalnız Sahib dəyişə bilər
+msg_owner_payment_methods	Ödəniş üsullarını yalnız Sahib dəyişə bilər
+msg_owner_business_id	Biznes id-ni yalnız Sahib təyin edə bilər
+msg_owner_upi	UPI məlumatlarını yalnız Sahib dəyişə bilər
+msg_owner_payment_qr	Ödəniş QR-ni yalnız Sahib dəyişə bilər
+msg_owner_emergency_unlock_set	Təcili kilidaçma PIN-ini yalnız Sahib təyin edə bilər
+msg_owner_emergency_unlock_clear	Təcili kilidaçma PIN-ini yalnız Sahib silə bilər
+msg_owner_emergency_server_set	Təcili server girişini yalnız Sahib təyin edə bilər
+msg_owner_emergency_server_clear	Təcili server girişini yalnız Sahib silə bilər
 msg_cloud_unreachable	Khaynjo buluduna çatılmır — internet əlaqəsini yoxlayın
 msg_ap_paid	AP ödənildi: {amount}
 waiter_call_clear	Ofisiant çağırışını bağla

@@ -212,6 +212,20 @@ snack_secs_ph	Sekundes (3–60, noklusējums 10)
 snack_secs_save	Saglabāt paziņojuma laiku
 snack_secs_saved	Paziņojuma laiks saglabāts — {n} sekundes
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Vietējais SMS
+sms_local_help	Tālrunī: atveriet SMS Gateway, atļaujiet jaunu lietotni, ierakstiet 6 ciparu kodu. Tas pats Wi-Fi. Bez tālruņa SMS paliek rindā, un kase strādā tālāk.
+sms_local_code_ph	6 ciparu atļaujas kods
+sms_local_pair	Savienot tālruni
+sms_local_forget	Aizmirst tālruni
+sms_local_unpaired	Tālrunis nav savienots — SMS paliek rindā
+sms_local_paired	Savienots: {url}
+sms_local_server_only	Savienojiet SMS tālruni veikala ierīcē
+sms_local_pairing	Meklē tālruni Wi-Fi tīklā...
+sms_local_paired_ok	Tālrunis savienots. Rindas SMS aizies.
+sms_local_forgotten	SMS tālrunis aizmirsts. Ziņas paliek rindā.
+sms_local_bad_code	Ierakstiet 6 ciparu kodu no SMS Gateway
+sms_local_busy	Tālrunis jau tiek meklēts
+sms_local_not_allowed	SMS savienojumu nedrīkst mainīt
 whatsapp_cloud_help	Izmantojiet savu Meta WhatsApp Cloud API. Izveidojiet System User pilnvaru ar whatsapp_business_messaging (pagaidu pilnvarām no paneļa beidzas termiņš). Dati paliek tikai šajā Serverī — nekad papildu kasēs. “Pieņemts” nozīmē, ka Meta pieņēma pieprasījumu, nevis ka viesis to saņēma.
 whatsapp_phone_id_ph	Tālruņa numura ID
 whatsapp_token_ph	Piekļuves pilnvara (atstājiet tukšu, lai saglabātu)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Sūtīt ar WhatsApp
 whatsapp_consent	WhatsApp Labi
 whatsapp_consent_help	Viesis piekrita saņemt WhatsApp ziņas. Tālruņa numurs vien nav piekrišana.
 whatsapp_server_only	Iestatiet WhatsApp veikala Servera ierīcē
+settings_sec_cloud	Khaynjo konts
 settings_sec_backup	Dublējums un atjaunošana
+settings_cloud_help	Piesakieties šeit ar e-pastu un paroli. Savieno šo veikalu tiešsaistes mākoņa sinhronizācijai. Īpašnieka PIN tiek prasīts, ja veikals vēl nav savienots.
 settings_sec_diag	Diagnostika
 settings_sec_privacy	Privātums
 diag_privacy_help	Žurnāli paliek šajā ierīcē. Noslēpumi (PIN, paroles) nekad netiek glabāti. Pakas kopīgošanai ārpus ierīces katru reizi vajag jūsu skaidru piekrišanu — nekad netiek pārdots vai dots trešajām personām.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Ja šim e-pastam ir konts, atiestatīšanas saite ir ceļā.
 cloud_welcome	Pierakstījies kā {user} · {plan}
 cloud_created	Konts izveidots. Pārbaudiet e-pastu, lai verificētu, kad varat.
 cloud_cancel	Atcelt
-settings_sec_cloud	Khaynjo konts
-settings_cloud_help	Piesakieties šeit ar e-pastu un paroli. Savieno šo veikalu tiešsaistes mākoņa sinhronizācijai. Īpašnieka PIN tiek prasīts, ja veikals vēl nav savienots.
 cloud_phone_ph	Tālrunis ar valsts kodu (+91…)
 cloud_send_code	Sūtīt man kodu SMS
 cloud_code_ph	6 ciparu kods
@@ -942,6 +956,12 @@ cloud_sending_code	Sūta kodu…
 cloud_code_sent	Kods nosūtīts uz {phone}. Ievadiet to zemāk.
 cloud_continue_with	Turpināt ar {provider}
 cloud_finish_in_browser	Pabeidziet pierakstīšanos ar {provider} pārlūkā…
+cloud_shop	Mākoņa veikals
+cloud_sign_out	Izrakstīties
+cloud_signed_out	Izrakstīšanās pabeigta. Šis veikals vairs netiek sinhronizēts no šīs ierīces; tā kopija mākonī tiek saglabāta.
+cloud_sign_out_shop_device	Izrakstiet veikalu veikala ierīcē
+cloud_sign_out_owner_only	Tikai īpašnieks var izrakstīt šo veikalu no Khaynjo mākoņa
+cloud_sign_out_nothing	Šis veikals nav pierakstījies Khaynjo mākonī
 unmark	Noņemt atzīmi
 update_my_password	Atjaunināt manu paroli
 update_my_pin	Atjaunināt manu pieteikšanos
@@ -1010,6 +1030,8 @@ feature_access_help	Ko viņi var atvērt — pēc izvēles; amats augšā jau ie
 footer_local	Vietējā SQLite · Bez maksas uz visiem laikiem · Bez mākoņa
 fresh_book_khaynjo	Tukšs = tukša ēdienkarte (ēdienus pievienojiet vēlāk ēdienkartē). Grāmata = ierakstiet sākuma pozīcijas un kas jums ir parādā zemāk.
 fresh_selected	Tukšs atlasīts — katalogs paliek tukšs. Pieskarieties Gatavs, kad esat gatavs.
+owner_ready	Īpašnieks gatavs — iestatiet savu veikalu
+shop_ready	Veikals gatavs — jūsu grāmatas ir atvērtas
 gross_word	Bruto
 how_start	Kā vēlaties sākt?
 kot_print_help_khaynjo	Kad ieslēgts, katra virtuve drukā savu KOT papīru, tiklīdz jūs sūtāt.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Preču veidnes
 items_tmpl_help	Ēdieni, kategorijas un fotoattēli jūsu ēdienkartei. Veikala iestatījumi un darbinieki paliek nemainīgi.
 public_tmpl_help	Sākuma ēdienkartes, ko var lejupielādēt ikviens. Internets vajadzīgs vienreiz.
 private_tmpl_help	Klientu ēdienkartes, kas aizslēgtas ar 12 ciparu kodu no jūsu Khaynjo kontakta.
-settings_sec_sms	Vietējais SMS
-sms_local_help	Tālrunī: atveriet SMS Gateway, atļaujiet jaunu lietotni, ierakstiet 6 ciparu kodu. Tas pats Wi-Fi. Bez tālruņa SMS paliek rindā, un kase strādā tālāk.
-sms_local_code_ph	6 ciparu atļaujas kods
-sms_local_pair	Savienot tālruni
-sms_local_forget	Aizmirst tālruni
-sms_local_unpaired	Tālrunis nav savienots — SMS paliek rindā
-sms_local_paired	Savienots: {url}
-sms_local_server_only	Savienojiet SMS tālruni veikala ierīcē
-sms_local_pairing	Meklē tālruni Wi-Fi tīklā...
-sms_local_paired_ok	Tālrunis savienots. Rindas SMS aizies.
-sms_local_forgotten	SMS tālrunis aizmirsts. Ziņas paliek rindā.
-sms_local_bad_code	Ierakstiet 6 ciparu kodu no SMS Gateway
-sms_local_busy	Tālrunis jau tiek meklēts
-sms_local_not_allowed	SMS savienojumu nedrīkst mainīt
-cloud_shop	Mākoņa veikals
-cloud_sign_out	Izrakstīties
-cloud_signed_out	Izrakstīšanās pabeigta. Šis veikals vairs netiek sinhronizēts no šīs ierīces; tā kopija mākonī tiek saglabāta.
-owner_ready	Īpašnieks gatavs — iestatiet savu veikalu
-shop_ready	Veikals gatavs — jūsu grāmatas ir atvērtas
-cloud_sign_out_shop_device	Izrakstiet veikalu veikala ierīcē
-cloud_sign_out_owner_only	Tikai īpašnieks var izrakstīt šo veikalu no Khaynjo mākoņa
-cloud_sign_out_nothing	Šis veikals nav pierakstījies Khaynjo mākonī
 msg_storage_not_ready	Krātuve nav gatava
 msg_storage_restart	Krātuve nav gatava — restartējiet lietotni
 msg_staff_name_needed	Ierakstiet darbinieka vārdu vai lietotājvārdu, vai izvēlieties no saraksta
@@ -1749,7 +1749,6 @@ msg_right_reprint	Rēķina atkārtota drukāšana
 msg_right_discount	Atlaides piešķiršana
 msg_table_not_found	Galds nav atrasts
 msg_kitchen_not_allowed	Nav atļauts lietot virtuvi: {name}
-msg_tables_kitchen_off	Lai sūtītu virtuves zīmes, ieslēdziet «Galdi un virtuve» sadaļā «Iestatījumi»
 msg_nothing_new_to_send	Nav nekā jauna, ko sūtīt — vispirms pieskarieties pozīcijām
 msg_no_combo_scheme	Šai pozīcijai nav fiksēta komplekta piedāvājuma
 msg_combo_item_not_found	Komplekta pozīcija nav atrasta
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Darba dienu var mainīt tikai īpašnieks
 msg_item_not_found	Pozīcija nav atrasta
 msg_open_report_first	Vispirms atveriet pārskatu
 msg_csv_copied	CSV nokopēts — ielīmējiet to izklājlapā
+msg_not_allowed_add_parties	Nav atļauts pievienot puses
+msg_not_allowed_edit_parties	Nav atļauts rediģēt puses
+msg_not_allowed_delete_parties	Nav atļauts dzēst puses
+msg_not_allowed_credit_limits	Nav atļauts iestatīt kredīta limitus
+msg_not_allowed_settle_payables	Nav atļauts norēķināt maksājamos
+msg_not_allowed_crm	Nav atļauts palaist CRM kampaņas
+msg_not_allowed_manage_items	Nav atļauts pārvaldīt pozīcijas
+msg_not_allowed_import_parties	Nav atļauts importēt puses
+msg_not_allowed_import_menu	Nav atļauts importēt ēdienkartes CSV
+msg_not_allowed_import_aggregator	Nav atļauts importēt agregatora pasūtījumus
+msg_not_allowed_change_stock	Nav atļauts mainīt krājumu
+msg_not_allowed_record_purchases	Nav atļauts reģistrēt pirkumus
+msg_not_allowed_bill_format	Nav atļauts mainīt rēķina formātu
+msg_not_allowed_kot_format	Nav atļauts mainīt KOT formātu
+msg_not_allowed_datetime_appearance	Nav atļauts mainīt datuma un laika izskatu
+msg_not_allowed_manage_schemes	Nav atļauts pārvaldīt akcijas
+msg_not_allowed_manage_tables	Nav atļauts pārvaldīt galdu
+msg_not_allowed_manage_stations	Nav atļauts pārvaldīt virtuves stacijas
+msg_not_allowed_manage_waitlist	Nav atļauts pārvaldīt gaidīšanas sarakstu
+msg_not_allowed_reconcile_bank	Nav atļauts saskaņot bankas kustības
+msg_not_allowed_manage_units	Nav atļauts pārvaldīt vienības
+msg_not_allowed_kot_autoprint	Nav atļauts mainīt KOT automātisko druku
+msg_not_allowed_sidebar	Nav atļauts mainīt sānu joslu
+msg_not_allowed_bill_print_size	Nav atļauts mainīt rēķina drukas izmēru
+msg_not_allowed_content_width	Nav atļauts mainīt satura platumu
+msg_not_allowed_test_page	Nav atļauts drukāt testa lapu
+msg_not_allowed_history_clearing	Nav atļauts mainīt vēstures tīrīšanu
+msg_not_allowed_save_backup	Nav atļauts saglabāt dublējuma kopiju
+msg_not_allowed_create_backup	Nav atļauts izveidot dublējumu
+msg_owner_currency	Valūtu var mainīt tikai īpašnieks
+msg_owner_cloud_wipe	Mākoņa dzēšanas politiku var iestatīt tikai īpašnieks
+msg_owner_country_pack	Valsts paku var mainīt tikai īpašnieks
+msg_owner_tax_pricing	Nodokļu cenas var mainīt tikai īpašnieks
+msg_owner_tax_labels	Nodokļu etiķetes kasē var mainīt tikai īpašnieks
+msg_owner_tax_invoice	Nodokļu rēķinu kasē var mainīt tikai īpašnieks
+msg_owner_payment_methods	Maksāšanas veidus var mainīt tikai īpašnieks
+msg_owner_business_id	Uzņēmuma id var iestatīt tikai īpašnieks
+msg_owner_upi	UPI datus var mainīt tikai īpašnieks
+msg_owner_payment_qr	Maksājuma QR var mainīt tikai īpašnieks
+msg_owner_emergency_unlock_set	Avārijas atbloķēšanas PIN var iestatīt tikai īpašnieks
+msg_owner_emergency_unlock_clear	Avārijas atbloķēšanas PIN var notīrīt tikai īpašnieks
+msg_owner_emergency_server_set	Avārijas servera pieteikšanos var iestatīt tikai īpašnieks
+msg_owner_emergency_server_clear	Avārijas servera pieteikšanos var notīrīt tikai īpašnieks
 msg_cloud_unreachable	Khaynjo mākonis nav sasniedzams — pārbaudiet interneta savienojumu
 msg_ap_paid	Samaksāts AP: {amount}
 waiter_call_clear	Noņemt viesmīļa izsaukumu

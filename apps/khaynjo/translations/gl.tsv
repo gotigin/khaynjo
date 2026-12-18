@@ -212,6 +212,20 @@ snack_secs_ph	Segundos (3–60, por defecto 10)
 snack_secs_save	Gardar o tempo de aviso
 snack_secs_saved	Tempo de aviso gardado — {n} segundos
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS do local
+sms_local_help	No teléfono: abra SMS Gateway, permita unha app nova e escriba o código de 6 díxitos. A mesma Wi-Fi. Sen teléfono, o SMS fica na fila e o mostrador segue.
+sms_local_code_ph	Código de permiso de 6 díxitos
+sms_local_pair	Emparellar o teléfono
+sms_local_forget	Esquecer o teléfono
+sms_local_unpaired	Ningún teléfono emparellado — o SMS fica na fila
+sms_local_paired	Emparellado: {url}
+sms_local_server_only	Emparelle o teléfono SMS no dispositivo da tenda
+sms_local_pairing	Buscando o teléfono na Wi-Fi...
+sms_local_paired_ok	Teléfono emparellado. O SMS na fila sairá.
+sms_local_forgotten	Teléfono SMS esquecido. As mensaxes fican na fila.
+sms_local_bad_code	Escriba o código de 6 díxitos de SMS Gateway
+sms_local_busy	Xa se busca o teléfono
+sms_local_not_allowed	Non pode cambiar o emparellamento SMS
 whatsapp_cloud_help	Use a súa propia API de Meta WhatsApp Cloud. Cree un token de System User con whatsapp_business_messaging (os tokens temporais do panel caducan). As credenciais quedan só neste Servidor — nunca nas caixas extra. «Aceptado» significa que Meta recibiu a solicitude, non que o convidado a recibise.
 whatsapp_phone_id_ph	ID do número de teléfono
 whatsapp_token_ph	Token de acceso (déixeo en branco para conservalo)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Enviar por WhatsApp
 whatsapp_consent	WhatsApp De acordo
 whatsapp_consent_help	O convidado aceptou recibir mensaxes de WhatsApp. Un número de teléfono por si só non é consentimento.
 whatsapp_server_only	Configure WhatsApp no dispositivo Servidor da tenda
+settings_sec_cloud	Conta Khaynjo
 settings_sec_backup	Copia e restauración
+settings_cloud_help	Inicia sesión aquí con correo electrónico e contrasinal. Vincula esta tenda para a sincronización na nube en directo. Pídese o PIN do propietario se a tenda aínda non está vinculada.
 settings_sec_diag	Diagnóstico
 settings_sec_privacy	Privacidade
 diag_privacy_help	Os rexistros fican neste dispositivo. Os segredos (PIN, contrasinais) nunca se gardan. Compartir un paquete fóra do dispositivo pide a súa aprobación explícita cada vez — nunca se vende nin se dá a terceiros.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Se ese correo electrónico ten unha conta, hai unha ligazón d
 cloud_welcome	Inicia sesión como {user} · {plan}
 cloud_created	Conta creada. Consulta o teu correo electrónico para verificar cando poidas.
 cloud_cancel	Cancelar
-settings_sec_cloud	Conta Khaynjo
-settings_cloud_help	Inicia sesión aquí con correo electrónico e contrasinal. Vincula esta tenda para a sincronización na nube en directo. Pídese o PIN do propietario se a tenda aínda non está vinculada.
 cloud_phone_ph	Teléfono co código do país (+91…)
 cloud_send_code	Envíame un código por SMS
 cloud_code_ph	Código de 6 díxitos
@@ -942,6 +956,12 @@ cloud_sending_code	Enviando código...
 cloud_code_sent	Código enviado a {phone}. Introdúceo embaixo.
 cloud_continue_with	Continuar con {provider}
 cloud_finish_in_browser	Remata o inicio de sesión con {provider} no navegador...
+cloud_shop	Tenda da nube
+cloud_sign_out	Pechar sesión
+cloud_signed_out	Sesión pechada. Esta tenda xa non se sincroniza desde este dispositivo; a súa copia na nube consérvase.
+cloud_sign_out_shop_device	Peche a sesión da tenda no dispositivo da tenda
+cloud_sign_out_owner_only	Só o Dono pode pechar a sesión desta tenda na nube de Khaynjo
+cloud_sign_out_nothing	Esta tenda non iniciou sesión na nube de Khaynjo
 unmark	Desmarcar
 update_my_password	Actualizar o meu contrasinal
 update_my_pin	Actualizar o meu inicio de sesión
@@ -1010,6 +1030,8 @@ feature_access_help	Que poden abrir — opcional; o posto de arriba xa pon un va
 footer_local	SQLite local · Gratis para sempre · Cero Cloud
 fresh_book_khaynjo	Novo = menú baleiro (engada pratos despois no Menú). Libro = escriba abaixo os artigos de apertura e quen lle debe.
 fresh_selected	Novo seleccionado — o catálogo fica baleiro. Prema Feito cando estea listo.
+owner_ready	Dono listo — configure a súa tenda
+shop_ready	Tenda lista — os seus libros están abertos
 gross_word	Bruto
 how_start	Como quere comezar?
 kot_print_help_khaynjo	Cando está activado, cada cociña imprime o seu papel de KOT en canto preme Enviar.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Modelos de artigos
 items_tmpl_help	Pratos, categorías e fotos para o teu menú. A configuración da tenda e o persoal quedan igual.
 public_tmpl_help	Menús iniciais que calquera pode descargar. Precisa internet unha vez.
 private_tmpl_help	Menús de cliente protexidos cun código de 12 díxitos do teu contacto de Khaynjo.
-settings_sec_sms	SMS do local
-sms_local_help	No teléfono: abra SMS Gateway, permita unha app nova e escriba o código de 6 díxitos. A mesma Wi-Fi. Sen teléfono, o SMS fica na fila e o mostrador segue.
-sms_local_code_ph	Código de permiso de 6 díxitos
-sms_local_pair	Emparellar o teléfono
-sms_local_forget	Esquecer o teléfono
-sms_local_unpaired	Ningún teléfono emparellado — o SMS fica na fila
-sms_local_paired	Emparellado: {url}
-sms_local_server_only	Emparelle o teléfono SMS no dispositivo da tenda
-sms_local_pairing	Buscando o teléfono na Wi-Fi...
-sms_local_paired_ok	Teléfono emparellado. O SMS na fila sairá.
-sms_local_forgotten	Teléfono SMS esquecido. As mensaxes fican na fila.
-sms_local_bad_code	Escriba o código de 6 díxitos de SMS Gateway
-sms_local_busy	Xa se busca o teléfono
-sms_local_not_allowed	Non pode cambiar o emparellamento SMS
-cloud_shop	Tenda da nube
-cloud_sign_out	Pechar sesión
-cloud_signed_out	Sesión pechada. Esta tenda xa non se sincroniza desde este dispositivo; a súa copia na nube consérvase.
-owner_ready	Dono listo — configure a súa tenda
-shop_ready	Tenda lista — os seus libros están abertos
-cloud_sign_out_shop_device	Peche a sesión da tenda no dispositivo da tenda
-cloud_sign_out_owner_only	Só o Dono pode pechar a sesión desta tenda na nube de Khaynjo
-cloud_sign_out_nothing	Esta tenda non iniciou sesión na nube de Khaynjo
 msg_storage_not_ready	Almacenamento non dispoñible
 msg_storage_restart	Almacenamento non dispoñible — reinicie a app
 msg_staff_name_needed	Escriba o nome ou o nome de usuario de alguén do persoal, ou escóllao na lista
@@ -1749,7 +1749,6 @@ msg_right_reprint	Volver imprimir a conta
 msg_right_discount	Facer un desconto
 msg_table_not_found	Non se atopou a mesa
 msg_kitchen_not_allowed	Non ten permiso para usar a cociña: {name}
-msg_tables_kitchen_off	Active «Mesas e cociña» en Axustes para enviar tíckets de cociña
 msg_nothing_new_to_send	Non hai nada novo que enviar — primeiro prema artigos
 msg_no_combo_scheme	Non hai ningún combo fixo para ese artigo
 msg_combo_item_not_found	Non se atopou o artigo do combo
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Só o Dono pode cambiar o día comercial
 msg_item_not_found	Non se atopou o artigo
 msg_open_report_first	Primeiro abra un informe
 msg_csv_copied	CSV copiado — pégueo na súa folla de cálculo
+msg_not_allowed_add_parties	Non ten permiso para engadir partes
+msg_not_allowed_edit_parties	Non ten permiso para editar partes
+msg_not_allowed_delete_parties	Non ten permiso para eliminar partes
+msg_not_allowed_credit_limits	Non ten permiso para fixar límites de crédito
+msg_not_allowed_settle_payables	Non ten permiso para liquidar débedas
+msg_not_allowed_crm	Non ten permiso para executar campañas CRM
+msg_not_allowed_manage_items	Non ten permiso para xestionar artigos
+msg_not_allowed_import_parties	Non ten permiso para importar partes
+msg_not_allowed_import_menu	Non ten permiso para importar o menú CSV
+msg_not_allowed_import_aggregator	Non ten permiso para importar pedidos do agregador
+msg_not_allowed_change_stock	Non ten permiso para cambiar o stock
+msg_not_allowed_record_purchases	Non ten permiso para rexistrar compras
+msg_not_allowed_bill_format	Non ten permiso para cambiar o formato da factura
+msg_not_allowed_kot_format	Non ten permiso para cambiar o formato KOT
+msg_not_allowed_datetime_appearance	Non ten permiso para cambiar a aparencia de data e hora
+msg_not_allowed_manage_schemes	Non ten permiso para xestionar esquemas
+msg_not_allowed_manage_tables	Non ten permiso para xestionar mesas
+msg_not_allowed_manage_stations	Non ten permiso para xestionar estacións de cociña
+msg_not_allowed_manage_waitlist	Non ten permiso para xestionar a lista de espera
+msg_not_allowed_reconcile_bank	Non ten permiso para conciliar movementos bancarios
+msg_not_allowed_manage_units	Non ten permiso para xestionar unidades
+msg_not_allowed_kot_autoprint	Non ten permiso para cambiar a impresión automática KOT
+msg_not_allowed_sidebar	Non ten permiso para cambiar a barra lateral
+msg_not_allowed_bill_print_size	Non ten permiso para cambiar o tamaño de impresión da factura
+msg_not_allowed_content_width	Non ten permiso para cambiar a largura do contido
+msg_not_allowed_test_page	Non ten permiso para imprimir unha páxina de proba
+msg_not_allowed_history_clearing	Non ten permiso para cambiar o borrado do historial
+msg_not_allowed_save_backup	Non ten permiso para gardar unha copia de seguridade
+msg_not_allowed_create_backup	Non ten permiso para crear unha copia de seguridade
+msg_owner_currency	Só o Dono pode cambiar a moeda
+msg_owner_cloud_wipe	Só o Dono pode definir a política de borrado na nube
+msg_owner_country_pack	Só o Dono pode cambiar o paquete de país
+msg_owner_tax_pricing	Só o Dono pode cambiar a fiscalidade de prezos
+msg_owner_tax_labels	Só o Dono pode cambiar as etiquetas fiscais na caixa
+msg_owner_tax_invoice	Só o Dono pode cambiar a factura fiscal na caixa
+msg_owner_payment_methods	Só o Dono pode cambiar os métodos de pagamento
+msg_owner_business_id	Só o Dono pode definir o id do negocio
+msg_owner_upi	Só o Dono pode cambiar os datos UPI
+msg_owner_payment_qr	Só o Dono pode cambiar o QR de pagamento
+msg_owner_emergency_unlock_set	Só o Dono pode definir o PIN de desbloqueo de emerxencia
+msg_owner_emergency_unlock_clear	Só o Dono pode borrar o PIN de desbloqueo de emerxencia
+msg_owner_emergency_server_set	Só o Dono pode definir o acceso de emerxencia ao servidor
+msg_owner_emergency_server_clear	Só o Dono pode borrar o acceso de emerxencia ao servidor
 msg_cloud_unreachable	Non se pode chegar á nube de Khaynjo — comprobe a conexión a internet
 msg_ap_paid	AP pagado: {amount}
 waiter_call_clear	Borrar a chamada ao camareiro

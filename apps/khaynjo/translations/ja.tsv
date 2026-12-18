@@ -212,6 +212,20 @@ snack_secs_ph	秒（3–60、既定 10）
 snack_secs_save	表示時間を保存
 snack_secs_saved	表示時間を保存しました — {n} 秒
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	店内SMS
+sms_local_help	電話で SMS Gateway を開き、新しいアプリを許可し、6桁のコードを入力します。同じ Wi-Fi。電話が未接続なら SMS は待ち行列のまま、レジは続きます。
+sms_local_code_ph	6桁の許可コード
+sms_local_pair	電話を接続
+sms_local_forget	電話を忘れる
+sms_local_unpaired	電話は未接続 — SMS は待ち行列のまま
+sms_local_paired	接続済み: {url}
+sms_local_server_only	店の機器で SMS の電話を接続
+sms_local_pairing	Wi-Fi で電話を探しています...
+sms_local_paired_ok	電話を接続しました。待ちの SMS を送ります。
+sms_local_forgotten	SMS の電話を忘れました。メッセージは待ち行列のままです。
+sms_local_bad_code	SMS Gateway の6桁コードを入力
+sms_local_busy	すでに電話を探しています
+sms_local_not_allowed	SMS の接続を変更できません
 whatsapp_cloud_help	ご自身の Meta WhatsApp Cloud API を使います。whatsapp_business_messaging を持つ System User トークンを作成してください（ダッシュボードの一時トークンは期限切れになります）。認証情報はこのサーバーにのみ保存され、追加レジには保存されません。「受理」は Meta がリクエストを受け取ったという意味で、お客様に届いたという意味ではありません。
 whatsapp_phone_id_ph	電話番号 ID
 whatsapp_token_ph	アクセストークン（そのまま使う場合は空欄）
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp で送信
 whatsapp_consent	WhatsApp同意
 whatsapp_consent_help	お客様が WhatsApp メッセージの受信に同意しました。電話番号だけでは同意になりません。
 whatsapp_server_only	店舗のサーバー端末で WhatsApp を設定してください
+settings_sec_cloud	Khaynjo アカウント
 settings_sec_backup	バックアップとリストア
+settings_cloud_help	ここでメールとパスワードでサインインします。このショップをライブのクラウド同期に接続します。ショップがまだ接続されていない場合はオーナー PIN を確認します。
 settings_sec_diag	診断
 settings_sec_privacy	プライバシー
 diag_privacy_help	ログはこのデバイス上に保持されます。機密情報（PIN、パスワード）は決して保存されません。パッケージをデバイスから共有する場合は、毎回明示的な承認が必要です — 第三者に販売または提供されることはありません
@@ -932,8 +948,6 @@ cloud_forgot_sent	そのメールにアカウントがあれば、リセット�
 cloud_welcome	{user} としてサインイン · {plan}
 cloud_created	アカウントを作成しました。確認できるときにメールを確認してください。
 cloud_cancel	キャンセル
-settings_sec_cloud	Khaynjo アカウント
-settings_cloud_help	ここでメールとパスワードでサインインします。このショップをライブのクラウド同期に接続します。ショップがまだ接続されていない場合はオーナー PIN を確認します。
 cloud_phone_ph	国番号付きの電話番号（+91…）
 cloud_send_code	SMS でコードを送信
 cloud_code_ph	6 桁のコード
@@ -942,6 +956,12 @@ cloud_sending_code	コードを送信中…
 cloud_code_sent	{phone} にコードを送信しました。下に入力してください。
 cloud_continue_with	{provider} で続ける
 cloud_finish_in_browser	ブラウザで {provider} のサインインを完了してください…
+cloud_shop	クラウドショップ
+cloud_sign_out	ログアウト
+cloud_signed_out	ログアウトしました。このショップはこの端末から同期されなくなります。クラウド上のコピーは保持されます。
+cloud_sign_out_shop_device	店舗のログアウトは店舗端末で行ってください
+cloud_sign_out_owner_only	この店舗を Khaynjo クラウドからログアウトできるのはオーナーのみです
+cloud_sign_out_nothing	この店舗は Khaynjo クラウドにサインインしていません
 unmark	マークを外す
 update_my_password	パスワードを変更
 update_my_pin	PINを変更
@@ -1010,6 +1030,8 @@ feature_access_help	選択したスタッフの機能アクセス（追加後に
 footer_local	ローカルSQLite・永久無料・クラウドなし
 fresh_book_khaynjo	最初から = 空のメニュー（料理はあとでメニューに追加）。帳簿 = 下に期首の品目と、売掛の相手を入力。
 fresh_selected	Freshを選択中 — カタログは空のままです。準備ができたらDoneをタップ。
+owner_ready	オーナーの準備完了 — 店舗をセットアップしてください
+shop_ready	店舗の準備完了 — 帳簿が開きました
 gross_word	粗利益
 how_start	どのように始めますか？
 kot_print_help_khaynjo	KOTが送信されると — カウンターでもウェイターの端末でも — キッチンの紙がここで自動的に印刷されます。
@@ -1495,28 +1517,6 @@ items_tmpl_heading	商品テンプレート
 items_tmpl_help	メニュー用の料理・カテゴリー・写真。店舗の設定とスタッフはそのままです。
 public_tmpl_help	誰でもダウンロードできるスターターメニュー。インターネットが一度必要です。
 private_tmpl_help	Khaynjo担当者から届く12桁のコードで保護された顧客用メニュー。
-settings_sec_sms	店内SMS
-sms_local_help	電話で SMS Gateway を開き、新しいアプリを許可し、6桁のコードを入力します。同じ Wi-Fi。電話が未接続なら SMS は待ち行列のまま、レジは続きます。
-sms_local_code_ph	6桁の許可コード
-sms_local_pair	電話を接続
-sms_local_forget	電話を忘れる
-sms_local_unpaired	電話は未接続 — SMS は待ち行列のまま
-sms_local_paired	接続済み: {url}
-sms_local_server_only	店の機器で SMS の電話を接続
-sms_local_pairing	Wi-Fi で電話を探しています...
-sms_local_paired_ok	電話を接続しました。待ちの SMS を送ります。
-sms_local_forgotten	SMS の電話を忘れました。メッセージは待ち行列のままです。
-sms_local_bad_code	SMS Gateway の6桁コードを入力
-sms_local_busy	すでに電話を探しています
-sms_local_not_allowed	SMS の接続を変更できません
-cloud_shop	クラウドショップ
-cloud_sign_out	ログアウト
-cloud_signed_out	ログアウトしました。このショップはこの端末から同期されなくなります。クラウド上のコピーは保持されます。
-owner_ready	オーナーの準備完了 — 店舗をセットアップしてください
-shop_ready	店舗の準備完了 — 帳簿が開きました
-cloud_sign_out_shop_device	店舗のログアウトは店舗端末で行ってください
-cloud_sign_out_owner_only	この店舗を Khaynjo クラウドからログアウトできるのはオーナーのみです
-cloud_sign_out_nothing	この店舗は Khaynjo クラウドにサインインしていません
 msg_storage_not_ready	ストレージの準備ができていません
 msg_storage_restart	ストレージの準備ができていません — アプリを再起動してください
 msg_staff_name_needed	スタッフ名かユーザー名を入力するか、一覧から選んでください
@@ -1749,7 +1749,6 @@ msg_right_reprint	伝票の再印刷
 msg_right_discount	割引
 msg_table_not_found	テーブルが見つかりません
 msg_kitchen_not_allowed	厨房の使用が許可されていません：{name}
-msg_tables_kitchen_off	厨房チケットを送るには、「設定」で「テーブルとキッチン」をオンにしてください
 msg_nothing_new_to_send	新しく送るものはありません — 先に品目をタップしてください
 msg_no_combo_scheme	その品目には固定のセット内容がありません
 msg_combo_item_not_found	セットの品目が見つかりません
@@ -1789,6 +1788,49 @@ msg_owner_business_day	営業日を変更できるのはオーナーだけです
 msg_item_not_found	品目が見つかりません
 msg_open_report_first	先にレポートを開いてください
 msg_csv_copied	CSV をコピーしました — スプレッドシートに貼り付けてください
+msg_not_allowed_add_parties	取引先を追加する権限がありません
+msg_not_allowed_edit_parties	取引先を編集する権限がありません
+msg_not_allowed_delete_parties	取引先を削除する権限がありません
+msg_not_allowed_credit_limits	与信限度を設定する権限がありません
+msg_not_allowed_settle_payables	買掛を精算する権限がありません
+msg_not_allowed_crm	CRMキャンペーンを実行する権限がありません
+msg_not_allowed_manage_items	商品を管理する権限がありません
+msg_not_allowed_import_parties	取引先をインポートする権限がありません
+msg_not_allowed_import_menu	メニューCSVをインポートする権限がありません
+msg_not_allowed_import_aggregator	集約注文をインポートする権限がありません
+msg_not_allowed_change_stock	在庫を変更する権限がありません
+msg_not_allowed_record_purchases	仕入を記録する権限がありません
+msg_not_allowed_bill_format	伝票形式を変更する権限がありません
+msg_not_allowed_kot_format	KOT形式を変更する権限がありません
+msg_not_allowed_datetime_appearance	日付と時刻の表示を変更する権限がありません
+msg_not_allowed_manage_schemes	スキームを管理する権限がありません
+msg_not_allowed_manage_tables	テーブルを管理する権限がありません
+msg_not_allowed_manage_stations	厨房ステーションを管理する権限がありません
+msg_not_allowed_manage_waitlist	待ちリストを管理する権限がありません
+msg_not_allowed_reconcile_bank	銀行の入出金を照合する権限がありません
+msg_not_allowed_manage_units	単位を管理する権限がありません
+msg_not_allowed_kot_autoprint	KOT自動印刷を変更する権限がありません
+msg_not_allowed_sidebar	サイドバーを変更する権限がありません
+msg_not_allowed_bill_print_size	伝票の印刷サイズを変更する権限がありません
+msg_not_allowed_content_width	コンテンツ幅を変更する権限がありません
+msg_not_allowed_test_page	テストページを印刷する権限がありません
+msg_not_allowed_history_clearing	履歴の消去設定を変更する権限がありません
+msg_not_allowed_save_backup	バックアップコピーを保存する権限がありません
+msg_not_allowed_create_backup	バックアップを作成する権限がありません
+msg_owner_currency	通貨を変更できるのはオーナーだけです
+msg_owner_cloud_wipe	クラウド消去ポリシーを設定できるのはオーナーだけです
+msg_owner_country_pack	国パックを変更できるのはオーナーだけです
+msg_owner_tax_pricing	税込価格設定を変更できるのはオーナーだけです
+msg_owner_tax_labels	レジの税ラベルを変更できるのはオーナーだけです
+msg_owner_tax_invoice	レジの税務請求書を変更できるのはオーナーだけです
+msg_owner_payment_methods	支払方法を変更できるのはオーナーだけです
+msg_owner_business_id	事業者IDを設定できるのはオーナーだけです
+msg_owner_upi	UPI情報を変更できるのはオーナーだけです
+msg_owner_payment_qr	支払QRを変更できるのはオーナーだけです
+msg_owner_emergency_unlock_set	緊急解除PINを設定できるのはオーナーだけです
+msg_owner_emergency_unlock_clear	緊急解除PINを消去できるのはオーナーだけです
+msg_owner_emergency_server_set	緊急サーバーログインを設定できるのはオーナーだけです
+msg_owner_emergency_server_clear	緊急サーバーログインを消去できるのはオーナーだけです
 msg_cloud_unreachable	Khaynjo クラウドに接続できません — インターネット接続を確認してください
 msg_ap_paid	AP {amount} を支払いました
 waiter_call_clear	呼び出しを解除

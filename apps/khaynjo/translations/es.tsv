@@ -212,6 +212,20 @@ snack_secs_ph	Segundos (3–60, por defecto 10)
 snack_secs_save	Guardar tiempo de aviso
 snack_secs_saved	Tiempo de aviso guardado — {n} segundos
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS del local
+sms_local_help	En el teléfono: abra SMS Gateway, permita una app nueva y escriba el código de 6 dígitos. La misma Wi-Fi. Sin teléfono, el SMS sigue en la cola y el mostrador no se detiene.
+sms_local_code_ph	Código de permiso de 6 dígitos
+sms_local_pair	Emparejar teléfono
+sms_local_forget	Olvidar teléfono
+sms_local_unpaired	Ningún teléfono emparejado — el SMS sigue en la cola
+sms_local_paired	Emparejado: {url}
+sms_local_server_only	Empareje el teléfono SMS en el dispositivo de la tienda
+sms_local_pairing	Buscando el teléfono en la Wi-Fi...
+sms_local_paired_ok	Teléfono emparejado. El SMS en cola se enviará.
+sms_local_forgotten	Teléfono SMS olvidado. Los mensajes siguen en la cola.
+sms_local_bad_code	Escriba el código de 6 dígitos de SMS Gateway
+sms_local_busy	Ya se busca el teléfono
+sms_local_not_allowed	No puede cambiar el emparejamiento SMS
 whatsapp_cloud_help	Usa tu propia API de Meta WhatsApp Cloud. Crea un token de System User con whatsapp_business_messaging (los tokens temporales del panel caducan). Las credenciales se quedan solo en este Servidor — nunca en las cajas extra. «Aceptado» significa que Meta recibió la solicitud, no que el cliente la haya recibido.
 whatsapp_phone_id_ph	ID del número de teléfono
 whatsapp_token_ph	Token de acceso (déjalo en blanco para conservarlo)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Enviar por WhatsApp
 whatsapp_consent	WhatsApp aceptado
 whatsapp_consent_help	El cliente aceptó recibir mensajes de WhatsApp. Un número de teléfono por sí solo no es consentimiento.
 whatsapp_server_only	Configura WhatsApp en el dispositivo Servidor de la tienda
+settings_sec_cloud	Cuenta Khaynjo
 settings_sec_backup	Copia de seguridad y restauración
+settings_cloud_help	Inicia sesión aquí con correo y contraseña. Vincula esta tienda para la sincronización en la nube en vivo. Se pide el PIN del propietario si la tienda aún no está vinculada.
 settings_sec_diag	Diagnóstico
 settings_sec_privacy	Privacidad
 diag_privacy_help	Los registros permanecen en este dispositivo. Los secretos (PIN, contraseñas) nunca se almacenan. Compartir un paquete fuera del dispositivo requiere tu aprobación explícita cada vez — nunca vendido ni entregado a terceros.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Si ese correo electrónico tiene una cuenta, un enlace de rest
 cloud_welcome	Iniciado sesión como {user} · {plan}
 cloud_created	Cuenta creada. Revisa tu correo electrónico para verificar cuando puedas.
 cloud_cancel	Cancelar
-settings_sec_cloud	Cuenta Khaynjo
-settings_cloud_help	Inicia sesión aquí con correo y contraseña. Vincula esta tienda para la sincronización en la nube en vivo. Se pide el PIN del propietario si la tienda aún no está vinculada.
 cloud_phone_ph	Teléfono con código de país (+91…)
 cloud_send_code	Envíame un código por SMS
 cloud_code_ph	Código de 6 dígitos
@@ -942,6 +956,12 @@ cloud_sending_code	Enviando código…
 cloud_code_sent	Código enviado a {phone}. Escríbelo abajo.
 cloud_continue_with	Continuar con {provider}
 cloud_finish_in_browser	Termina de iniciar sesión con {provider} en tu navegador…
+cloud_shop	Tienda en la nube
+cloud_sign_out	Cerrar sesión
+cloud_signed_out	Sesión cerrada. Esta tienda ya no se sincroniza desde este dispositivo; su copia en la nube se conserva.
+cloud_sign_out_shop_device	Cierra la sesión de la tienda en el dispositivo de la tienda
+cloud_sign_out_owner_only	Solo el dueño puede cerrar la sesión de esta tienda en la nube de Khaynjo
+cloud_sign_out_nothing	Esta tienda no ha iniciado sesión en la nube de Khaynjo
 unmark	Desmarcar
 update_my_password	Cambiar mi contraseña
 update_my_pin	Cambiar mi PIN
@@ -1010,6 +1030,8 @@ feature_access_help	Acceso a funciones del personal seleccionado (toca tras aña
 footer_local	SQLite local · Gratis para siempre · Sin nube
 fresh_book_khaynjo	Nuevo = menú vacío (añada platos después en Menú). Libro = escriba abajo los artículos de apertura y quién le debe.
 fresh_selected	“Nuevo” elegido: el catálogo queda vacío. Toca “Listo” cuando estés listo.
+owner_ready	Dueño listo — configura tu tienda
+shop_ready	Tienda lista — tus libros están abiertos
 gross_word	Bruto
 how_start	¿Cómo quieres empezar?
 kot_print_help_khaynjo	Cuando se envía un KOT — en el mostrador o desde el dispositivo del camarero — el papel de cocina se imprime aquí solo.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Plantillas de artículos
 items_tmpl_help	Platos, categorías y fotos para tu menú. La configuración de la tienda y el personal se mantienen igual.
 public_tmpl_help	Menús iniciales que cualquiera puede descargar. Se necesita internet una vez.
 private_tmpl_help	Menús de cliente protegidos con un código de 12 dígitos de tu contacto de Khaynjo.
-settings_sec_sms	SMS del local
-sms_local_help	En el teléfono: abra SMS Gateway, permita una app nueva y escriba el código de 6 dígitos. La misma Wi-Fi. Sin teléfono, el SMS sigue en la cola y el mostrador no se detiene.
-sms_local_code_ph	Código de permiso de 6 dígitos
-sms_local_pair	Emparejar teléfono
-sms_local_forget	Olvidar teléfono
-sms_local_unpaired	Ningún teléfono emparejado — el SMS sigue en la cola
-sms_local_paired	Emparejado: {url}
-sms_local_server_only	Empareje el teléfono SMS en el dispositivo de la tienda
-sms_local_pairing	Buscando el teléfono en la Wi-Fi...
-sms_local_paired_ok	Teléfono emparejado. El SMS en cola se enviará.
-sms_local_forgotten	Teléfono SMS olvidado. Los mensajes siguen en la cola.
-sms_local_bad_code	Escriba el código de 6 dígitos de SMS Gateway
-sms_local_busy	Ya se busca el teléfono
-sms_local_not_allowed	No puede cambiar el emparejamiento SMS
-cloud_shop	Tienda en la nube
-cloud_sign_out	Cerrar sesión
-cloud_signed_out	Sesión cerrada. Esta tienda ya no se sincroniza desde este dispositivo; su copia en la nube se conserva.
-owner_ready	Dueño listo — configura tu tienda
-shop_ready	Tienda lista — tus libros están abiertos
-cloud_sign_out_shop_device	Cierra la sesión de la tienda en el dispositivo de la tienda
-cloud_sign_out_owner_only	Solo el dueño puede cerrar la sesión de esta tienda en la nube de Khaynjo
-cloud_sign_out_nothing	Esta tienda no ha iniciado sesión en la nube de Khaynjo
 msg_storage_not_ready	Almacenamiento no disponible
 msg_storage_restart	Almacenamiento no disponible — reinicia la app
 msg_staff_name_needed	Escribe un nombre o un usuario del personal, o elige de la lista
@@ -1749,7 +1749,6 @@ msg_right_reprint	Volver a imprimir la cuenta
 msg_right_discount	Hacer un descuento
 msg_table_not_found	Mesa no encontrada
 msg_kitchen_not_allowed	No tienes permiso para usar la cocina: {name}
-msg_tables_kitchen_off	Activa «Mesas y cocina» en Ajustes para enviar tickets de cocina
 msg_nothing_new_to_send	Nada nuevo que enviar — primero toca artículos
 msg_no_combo_scheme	No hay ningún combo fijo para ese artículo
 msg_combo_item_not_found	Artículo del combo no encontrado
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Solo el dueño puede cambiar el día comercial
 msg_item_not_found	Artículo no encontrado
 msg_open_report_first	Primero abre un informe
 msg_csv_copied	CSV copiado — pégalo en tu hoja de cálculo
+msg_not_allowed_add_parties	No tienes permiso para añadir contactos
+msg_not_allowed_edit_parties	No tienes permiso para editar contactos
+msg_not_allowed_delete_parties	No tienes permiso para eliminar contactos
+msg_not_allowed_credit_limits	No tienes permiso para fijar límites de crédito
+msg_not_allowed_settle_payables	No tienes permiso para liquidar cuentas por pagar
+msg_not_allowed_crm	No tienes permiso para ejecutar campañas CRM
+msg_not_allowed_manage_items	No tienes permiso para gestionar artículos
+msg_not_allowed_import_parties	No tienes permiso para importar contactos
+msg_not_allowed_import_menu	No tienes permiso para importar el menú CSV
+msg_not_allowed_import_aggregator	No tienes permiso para importar pedidos del agregador
+msg_not_allowed_change_stock	No tienes permiso para cambiar el stock
+msg_not_allowed_record_purchases	No tienes permiso para registrar compras
+msg_not_allowed_bill_format	No tienes permiso para cambiar el formato de factura
+msg_not_allowed_kot_format	No tienes permiso para cambiar el formato KOT
+msg_not_allowed_datetime_appearance	No tienes permiso para cambiar la apariencia de fecha y hora
+msg_not_allowed_manage_schemes	No tienes permiso para gestionar esquemas
+msg_not_allowed_manage_tables	No tienes permiso para gestionar mesas
+msg_not_allowed_manage_stations	No tienes permiso para gestionar estaciones de cocina
+msg_not_allowed_manage_waitlist	No tienes permiso para gestionar la lista de espera
+msg_not_allowed_reconcile_bank	No tienes permiso para conciliar movimientos bancarios
+msg_not_allowed_manage_units	No tienes permiso para gestionar unidades
+msg_not_allowed_kot_autoprint	No tienes permiso para cambiar la impresión automática KOT
+msg_not_allowed_sidebar	No tienes permiso para cambiar la barra lateral
+msg_not_allowed_bill_print_size	No tienes permiso para cambiar el tamaño de impresión de factura
+msg_not_allowed_content_width	No tienes permiso para cambiar el ancho del contenido
+msg_not_allowed_test_page	No tienes permiso para imprimir una página de prueba
+msg_not_allowed_history_clearing	No tienes permiso para cambiar el borrado del historial
+msg_not_allowed_save_backup	No tienes permiso para guardar una copia de seguridad
+msg_not_allowed_create_backup	No tienes permiso para crear una copia de seguridad
+msg_owner_currency	Solo el dueño puede cambiar la moneda
+msg_owner_cloud_wipe	Solo el dueño puede definir la política de borrado en la nube
+msg_owner_country_pack	Solo el dueño puede cambiar el pack de país
+msg_owner_tax_pricing	Solo el dueño puede cambiar la fiscalidad de precios
+msg_owner_tax_labels	Solo el dueño puede cambiar las etiquetas fiscales en la caja
+msg_owner_tax_invoice	Solo el dueño puede cambiar la factura fiscal en la caja
+msg_owner_payment_methods	Solo el dueño puede cambiar los métodos de pago
+msg_owner_business_id	Solo el dueño puede fijar el id del negocio
+msg_owner_upi	Solo el dueño puede cambiar los datos UPI
+msg_owner_payment_qr	Solo el dueño puede cambiar el QR de pago
+msg_owner_emergency_unlock_set	Solo el dueño puede fijar el PIN de desbloqueo de emergencia
+msg_owner_emergency_unlock_clear	Solo el dueño puede borrar el PIN de desbloqueo de emergencia
+msg_owner_emergency_server_set	Solo el dueño puede fijar el acceso de emergencia al servidor
+msg_owner_emergency_server_clear	Solo el dueño puede borrar el acceso de emergencia al servidor
 msg_cloud_unreachable	No se puede conectar con la nube de Khaynjo — revisa la conexión a internet
 msg_ap_paid	AP pagado: {amount}
 waiter_call_clear	Borrar llamada al mesero

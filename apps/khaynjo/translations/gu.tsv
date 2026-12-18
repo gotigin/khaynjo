@@ -212,6 +212,20 @@ snack_secs_ph	સેકન્ડ (3–60, મૂળ 10)
 snack_secs_save	સૂચના સમય સાચવો
 snack_secs_saved	સૂચના સમય સાચવ્યો — {n} સેકન્ડ
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	સ્થાનિક SMS
+sms_local_help	ફોન પર: SMS Gateway ખોલો, નવી એપને મંજૂરી આપો, 6 અંકનો કોડ અહીં લખો. એ જ Wi-Fi. ફોન જોડાયેલો ન હોય તો SMS કતારમાં રહે, કાઉન્ટર ચાલુ રહે.
+sms_local_code_ph	6 અંકનો મંજૂરી કોડ
+sms_local_pair	ફોન જોડો
+sms_local_forget	ફોન ભૂલી જાઓ
+sms_local_unpaired	કોઈ ફોન જોડાયેલો નથી — SMS કતારમાં રહે
+sms_local_paired	જોડાયું: {url}
+sms_local_server_only	દુકાનના ડિવાઇસ પર SMS ફોન જોડો
+sms_local_pairing	Wi-Fi પર ફોન શોધાય છે...
+sms_local_paired_ok	ફોન જોડાયો. કતારનો SMS જશે.
+sms_local_forgotten	SMS ફોન ભૂલાયો. સંદેશા કતારમાં રહેશે.
+sms_local_bad_code	SMS Gatewayનો 6 અંકનો કોડ લખો
+sms_local_busy	ફોન પહેલેથી શોધાય છે
+sms_local_not_allowed	SMS જોડાણ બદલવાની છૂટ નથી
 whatsapp_cloud_help	તમારું પોતાનું Meta WhatsApp Cloud API વાપરો. whatsapp_business_messaging વાળો System User ટોકન બનાવો (ડૅશબોર્ડના કામચલાઉ ટોકનની મુદત પૂરી થઈ જાય છે). આ માહિતી ફક્ત આ સર્વર પર જ રહે છે — વધારાના ટિલ પર ક્યારેય નહીં. “સ્વીકાર્યું” એટલે Meta એ વિનંતી લીધી, મહેમાનને સંદેશ મળ્યો એમ નહીં.
 whatsapp_phone_id_ph	ફોન નંબર ID
 whatsapp_token_ph	ઍક્સેસ ટોકન (એ જ રાખવા ખાલી છોડો)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp થી મોકલો
 whatsapp_consent	WhatsApp બરાબર
 whatsapp_consent_help	મહેમાને WhatsApp સંદેશ મેળવવાની સંમતિ આપી છે. ફક્ત ફોન નંબર હોવો એ સંમતિ નથી.
 whatsapp_server_only	WhatsApp દુકાનના સર્વર ડિવાઇસ પર સેટ કરો
+settings_sec_cloud	ખાયંજો ખાતું
 settings_sec_backup	બેકઅપ અને પુનઃસ્થાપન
+settings_cloud_help	અહીં ઈમેલ અને પાસવર્ડથી સાઇન ઇન કરો. લાઇવ ક્લાઉડ સિંક માટે આ દુકાનને જોડે છે. દુકાન હજી જોડાયેલી ન હોય તો માલિકનો PIN પૂછાય છે.
 settings_sec_diag	નિદાન
 settings_sec_privacy	ગોપનીયતા
 diag_privacy_help	લોગ આ જ ઉપકરણ પર રહે છે. ગુપ્ત માહિતી (PIN, પાસવર્ડ) ક્યારેય સાચવાતી નથી. ઉપકરણની બહાર પેકેજ મોકલવા દર વખતે તમારી સ્પષ્ટ મંજૂરી જોઈએ — ક્યારેય વેચાતું નથી કે ત્રીજા પક્ષને અપાતું નથી.
@@ -932,8 +948,6 @@ cloud_forgot_sent	જો તે ઇમેઇલમાં એકાઉન્ટ �
 cloud_welcome	{user} · {plan} તરીકે સાઇન ઇન કર્યું
 cloud_created	એકાઉન્ટ બનાવ્યું. તમે ક્યારે કરી શકો તે ચકાસવા માટે તમારું ઇમેઇલ તપાસો.
 cloud_cancel	રદ કરો
-settings_sec_cloud	ખાયંજો ખાતું
-settings_cloud_help	અહીં ઈમેલ અને પાસવર્ડથી સાઇન ઇન કરો. લાઇવ ક્લાઉડ સિંક માટે આ દુકાનને જોડે છે. દુકાન હજી જોડાયેલી ન હોય તો માલિકનો PIN પૂછાય છે.
 cloud_phone_ph	દેશ કોડ સાથે ફોન (+91…)
 cloud_send_code	મને SMS થી કોડ મોકલો
 cloud_code_ph	6-અંકનો કોડ
@@ -942,6 +956,12 @@ cloud_sending_code	કોડ મોકલી રહ્યું છે...
 cloud_code_sent	કોડ {phone} પર મોકલ્યો. નીચે દાખલ કરો.
 cloud_continue_with	{provider} સાથે ચાલુ રાખો
 cloud_finish_in_browser	તમારા બ્રાઉઝરમાં {provider} સાથે સાઇન ઇન પૂર્ણ કરો...
+cloud_shop	ક્લાઉડ શૉપ
+cloud_sign_out	સાઇન આઉટ
+cloud_signed_out	સાઇન આઉટ થયું. હવે આ દુકાન આ ડિવાઇસથી સિંક નહીં થાય; ક્લાઉડમાં તેની કૉપી સાચવેલી છે.
+cloud_sign_out_shop_device	દુકાનના ડિવાઇસ પર દુકાન સાઇન આઉટ કરો
+cloud_sign_out_owner_only	ફક્ત માલિક આ દુકાનને ખાયંજો ક્લાઉડમાંથી સાઇન આઉટ કરી શકે
+cloud_sign_out_nothing	આ દુકાન ખાયંજો ક્લાઉડમાં સાઇન ઇન નથી
 unmark	ચિહ્ન દૂર કરો
 update_my_password	મારો પાસવર્ડ બદલો
 update_my_pin	મારો PIN બદલો
@@ -1010,6 +1030,8 @@ feature_access_help	પસંદ કરેલ કર્મચારીની સ
 footer_local	સ્થાનિક SQLite · હંમેશા મફત · કોઈ ક્લાઉડ નહીં
 fresh_book_khaynjo	Fresh = ખાલી મેનૂ (વાનગીઓ પછી મેનૂમાં ઉમેરો). Book = નીચે શરૂઆતની વસ્તુઓ અને કોણ તમારું દેવું છે તે લખો.
 fresh_selected	Fresh પસંદ — કેટલોગ ખાલી રહેશે. તૈયાર થાય ત્યારે Done દબાવો.
+owner_ready	માલિક તૈયાર — તમારી દુકાન સેટ કરો
+shop_ready	દુકાન તૈયાર — તમારા ચોપડા ખુલ્લા છે
 gross_word	કાચું કુલ
 how_start	તમે કેવી રીતે શરૂ કરવા માગો છો?
 kot_print_help_khaynjo	જ્યારે KOT મોકલવામાં આવે છે — કાઉન્ટરથી અથવા વેઇટરના ડિવાઇસથી — રસોડાનું કાગળ અહીં જાતે જ છપાય છે.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	આઇટમ ટેમ્પ્લેટ
 items_tmpl_help	તમારા મેનૂ માટે વાનગીઓ, શ્રેણીઓ અને ફોટા. દુકાનના સેટિંગ્સ અને સ્ટાફ જેમ છે તેમ જ રહે છે.
 public_tmpl_help	કોઈ પણ ડાઉનલોડ કરી શકે તેવા શરૂઆતના મેનૂ. એક વાર ઇન્ટરનેટ જોઈએ.
 private_tmpl_help	તમારા Khaynjo સંપર્ક પાસેથી મળેલા 12-અંકના કોડથી સુરક્ષિત ગ્રાહક મેનૂ.
-settings_sec_sms	સ્થાનિક SMS
-sms_local_help	ફોન પર: SMS Gateway ખોલો, નવી એપને મંજૂરી આપો, 6 અંકનો કોડ અહીં લખો. એ જ Wi-Fi. ફોન જોડાયેલો ન હોય તો SMS કતારમાં રહે, કાઉન્ટર ચાલુ રહે.
-sms_local_code_ph	6 અંકનો મંજૂરી કોડ
-sms_local_pair	ફોન જોડો
-sms_local_forget	ફોન ભૂલી જાઓ
-sms_local_unpaired	કોઈ ફોન જોડાયેલો નથી — SMS કતારમાં રહે
-sms_local_paired	જોડાયું: {url}
-sms_local_server_only	દુકાનના ડિવાઇસ પર SMS ફોન જોડો
-sms_local_pairing	Wi-Fi પર ફોન શોધાય છે...
-sms_local_paired_ok	ફોન જોડાયો. કતારનો SMS જશે.
-sms_local_forgotten	SMS ફોન ભૂલાયો. સંદેશા કતારમાં રહેશે.
-sms_local_bad_code	SMS Gatewayનો 6 અંકનો કોડ લખો
-sms_local_busy	ફોન પહેલેથી શોધાય છે
-sms_local_not_allowed	SMS જોડાણ બદલવાની છૂટ નથી
-cloud_shop	ક્લાઉડ શૉપ
-cloud_sign_out	સાઇન આઉટ
-cloud_signed_out	સાઇન આઉટ થયું. હવે આ દુકાન આ ડિવાઇસથી સિંક નહીં થાય; ક્લાઉડમાં તેની કૉપી સાચવેલી છે.
-owner_ready	માલિક તૈયાર — તમારી દુકાન સેટ કરો
-shop_ready	દુકાન તૈયાર — તમારા ચોપડા ખુલ્લા છે
-cloud_sign_out_shop_device	દુકાનના ડિવાઇસ પર દુકાન સાઇન આઉટ કરો
-cloud_sign_out_owner_only	ફક્ત માલિક આ દુકાનને ખાયંજો ક્લાઉડમાંથી સાઇન આઉટ કરી શકે
-cloud_sign_out_nothing	આ દુકાન ખાયંજો ક્લાઉડમાં સાઇન ઇન નથી
 msg_storage_not_ready	સ્ટોરેજ તૈયાર નથી
 msg_storage_restart	સ્ટોરેજ તૈયાર નથી — ઍપ ફરી શરૂ કરો
 msg_staff_name_needed	કર્મચારીનું નામ કે લૉગિન આઈડી લખો, અથવા યાદીમાંથી પસંદ કરો
@@ -1749,7 +1749,6 @@ msg_right_reprint	બિલ ફરી છાપવું
 msg_right_discount	ડિસ્કાઉન્ટ આપવું
 msg_table_not_found	ટેબલ મળ્યું નહીં
 msg_kitchen_not_allowed	આ રસોડું વાપરવાની મંજૂરી નથી: {name}
-msg_tables_kitchen_off	રસોડાની ટિકિટ મોકલવા «સેટિંગ્સ»માં «ટેબલ અને રસોડું» ચાલુ કરો
 msg_nothing_new_to_send	મોકલવા જેવું નવું કંઈ નથી — પહેલાં આઇટમ પર ટૅપ કરો
 msg_no_combo_scheme	એ આઇટમ માટે કોઈ નક્કી કોમ્બો યોજના નથી
 msg_combo_item_not_found	કોમ્બો આઇટમ મળી નહીં
@@ -1789,6 +1788,49 @@ msg_owner_business_day	વેપારી દિવસ ફક્ત માલિ
 msg_item_not_found	આઇટમ મળી નહીં
 msg_open_report_first	પહેલાં અહેવાલ ખોલો
 msg_csv_copied	CSV કૉપી થયું — તમારી સ્પ્રેડશીટમાં પેસ્ટ કરો
+msg_not_allowed_add_parties	પાર્ટી ઉમેરવાની મંજૂરી નથી
+msg_not_allowed_edit_parties	પાર્ટી સંપાદિત કરવાની મંજૂરી નથી
+msg_not_allowed_delete_parties	પાર્ટી કાઢી નાખવાની મંજૂરી નથી
+msg_not_allowed_credit_limits	ક્રેડિટ મર્યાદા સેટ કરવાની મંજૂરી નથી
+msg_not_allowed_settle_payables	ચૂકવવાની બાકી રકમ ભરપાઈ કરવાની મંજૂરી નથી
+msg_not_allowed_crm	CRM ઝુંબેશ ચલાવવાની મંજૂરી નથી
+msg_not_allowed_manage_items	આઇટમ મેનેજ કરવાની મંજૂરી નથી
+msg_not_allowed_import_parties	પાર્ટી આયાત કરવાની મંજૂરી નથી
+msg_not_allowed_import_menu	મેનુ CSV આયાત કરવાની મંજૂરી નથી
+msg_not_allowed_import_aggregator	એગ્રિગેટર ઓર્ડર આયાત કરવાની મંજૂરી નથી
+msg_not_allowed_change_stock	સ્ટોક બદલવાની મંજૂરી નથી
+msg_not_allowed_record_purchases	ખરીદી નોંધવાની મંજૂરી નથી
+msg_not_allowed_bill_format	બિલ ફોર્મેટ બદલવાની મંજૂરી નથી
+msg_not_allowed_kot_format	KOT ફોર્મેટ બદલવાની મંજૂરી નથી
+msg_not_allowed_datetime_appearance	તારીખ અને સમય દેખાવ બદલવાની મંજૂરી નથી
+msg_not_allowed_manage_schemes	સ્કીમ મેનેજ કરવાની મંજૂરી નથી
+msg_not_allowed_manage_tables	ટેબલ મેનેજ કરવાની મંજૂરી નથી
+msg_not_allowed_manage_stations	કિચન સ્ટેશન મેનેજ કરવાની મંજૂરી નથી
+msg_not_allowed_manage_waitlist	વેઇટલિસ્ટ મેનેજ કરવાની મંજૂરી નથી
+msg_not_allowed_reconcile_bank	બેંક હલચલ મિલાવવાની મંજૂરી નથી
+msg_not_allowed_manage_units	યુનિટ મેનેજ કરવાની મંજૂરી નથી
+msg_not_allowed_kot_autoprint	KOT ઓટો-પ્રિન્ટ બદલવાની મંજૂરી નથી
+msg_not_allowed_sidebar	સાઇડબાર બદલવાની મંજૂરી નથી
+msg_not_allowed_bill_print_size	બિલ પ્રિન્ટ સાઇઝ બદલવાની મંજૂરી નથી
+msg_not_allowed_content_width	કન્ટેન્ટ પહોળાઈ બદલવાની મંજૂરી નથી
+msg_not_allowed_test_page	ટેસ્ટ પેજ પ્રિન્ટ કરવાની મંજૂરી નથી
+msg_not_allowed_history_clearing	ઇતિહાસ સાફ કરવાની સેટિંગ બદલવાની મંજૂરી નથી
+msg_not_allowed_save_backup	બેકઅપ કોપી સેવ કરવાની મંજૂરી નથી
+msg_not_allowed_create_backup	બેકઅપ બનાવવાની મંજૂરી નથી
+msg_owner_currency	ચલણ ફક્ત માલિક બદલી શકે
+msg_owner_cloud_wipe	ક્લાઉડ વાઇપ નીતિ ફક્ત માલિક સેટ કરી શકે
+msg_owner_country_pack	દેશ પેક ફક્ત માલિક બદલી શકે
+msg_owner_tax_pricing	કર કીમત નિર્ધારણ ફક્ત માલિક બદલી શકે
+msg_owner_tax_labels	ટિલ પર કર લેબલ ફક્ત માલિક બદલી શકે
+msg_owner_tax_invoice	ટિલ પર ટેક્સ ઇનવોઇસ ફક્ત માલિક બદલી શકે
+msg_owner_payment_methods	ચુકવણીના રીત ફક્ત માલિક બદલી શકે
+msg_owner_business_id	વ્યવસાય આઈડી ફક્ત માલિક સેટ કરી શકે
+msg_owner_upi	UPI વિગતો ફક્ત માલિક બદલી શકે
+msg_owner_payment_qr	ચુકવણી QR ફક્ત માલિક બદલી શકે
+msg_owner_emergency_unlock_set	ઇમર્જન્સી અનલૉક PIN ફક્ત માલિક સેટ કરી શકે
+msg_owner_emergency_unlock_clear	ઇમર્જન્સી અનલૉક PIN ફક્ત માલિક કાઢી શકે
+msg_owner_emergency_server_set	ઇમર્જન્સી સર્વર લૉગિન ફક્ત માલિક સેટ કરી શકે
+msg_owner_emergency_server_clear	ઇમર્જન્સી સર્વર લૉગિન ફક્ત માલિક કાઢી શકે
 msg_cloud_unreachable	ખાયંજો ક્લાઉડ સુધી પહોંચી શકાતું નથી — ઇન્ટરનેટ જોડાણ તપાસો
 msg_ap_paid	AP ના {amount} ચૂકવ્યા
 waiter_call_clear	વેટર કૉલ હટાવો

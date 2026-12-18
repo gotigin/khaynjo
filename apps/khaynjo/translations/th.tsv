@@ -212,6 +212,20 @@ snack_secs_ph	วินาที (3–60 ค่า​เริ่ม​ต้น
 snack_secs_save	บันทึก​เวลา​แจ้ง​เตือน
 snack_secs_saved	บันทึก​เวลา​แจ้ง​เตือน​แล้ว — {n} วินาที
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS ใน​ร้าน
+sms_local_help	บน​โทรศัพท์: เปิด SMS Gateway อนุญาต​แอป​ใหม่ แล้ว​ใส่​รหัส 6 หลัก Wi-Fi เดียวกัน ถ้า​ไม่​จับ​คู่​โทรศัพท์ SMS ค้าง​คิว และ​เคาน์เตอร์​ทำงาน​ต่อ
+sms_local_code_ph	รหัส​อนุญาต 6 หลัก
+sms_local_pair	จับ​คู่​โทรศัพท์
+sms_local_forget	ลืม​โทรศัพท์
+sms_local_unpaired	ยัง​ไม่​จับ​คู่​โทรศัพท์ — SMS ค้าง​คิว
+sms_local_paired	จับ​คู่​แล้ว: {url}
+sms_local_server_only	จับ​คู่​โทรศัพท์ SMS บน​เครื่อง​ของ​ร้าน
+sms_local_pairing	กำลัง​หา​โทรศัพท์​ใน Wi-Fi...
+sms_local_paired_ok	จับ​คู่​โทรศัพท์​แล้ว SMS ใน​คิว​จะ​ถูก​ส่ง
+sms_local_forgotten	ลืม​โทรศัพท์ SMS แล้ว ข้อความ​ยัง​ค้าง​คิว
+sms_local_bad_code	ใส่​รหัส 6 หลัก​จาก SMS Gateway
+sms_local_busy	กำลัง​หา​โทรศัพท์​อยู่​แล้ว
+sms_local_not_allowed	ไม่มี​สิทธิ์​เปลี่ยน​การ​จับ​คู่ SMS
 whatsapp_cloud_help	ใช้ Meta WhatsApp Cloud API ของ​คุณ​เอง สร้าง​โท​เค็น System User ที่​มี whatsapp_business_messaging (โท​เค็น​ชั่วคราว​จาก​แดชบอร์ด​จะ​หมด​อายุ) ข้อมูล​จะ​อยู่​บน​เซิร์ฟเวอร์​นี้​เท่านั้น — ไม่​อยู่​บน​เคาน์เตอร์​เสริม​เด็ด​ขาด “ยอมรับ​แล้ว” หมายความ​ว่า Meta รับคำ​ขอ​แล้ว ไม่​ได้​หมายความ​ว่า​แขก​ได้​รับ​แล้ว
 whatsapp_phone_id_ph	ID หมายเลข​โทรศัพท์
 whatsapp_token_ph	โท​เค็​นการ​เข้า​ถึง (เว้น​ว่าง​ไว้​เพื่อ​ใช้​ของ​เดิม)
@@ -226,7 +240,9 @@ whatsapp_send_bill	ส่ง​ผ่าน WhatsApp
 whatsapp_consent	WhatsApp ตกลง
 whatsapp_consent_help	แขก​ยินยอม​รับ​ข้อความ WhatsApp แล้ว การ​มี​แค่​เบอร์​โทรศัพท์​ไม่​ถือ​เป็นการ​ยินยอม
 whatsapp_server_only	ตั้ง​ค่า WhatsApp บน​อุปกรณ์​เซิร์ฟเวอร์​ของ​ร้าน
+settings_sec_cloud	บัญชี Khaynjo
 settings_sec_backup	สำรอง​ข้อมูล​และ​กู้​คืน
+settings_cloud_help	ลงชื่อ​เข้า​ใช้​ที่​นี่​ด้วย​อีเมล​และ​รหัส​ผ่าน เชื่อม​ร้าน​นี้​เพื่อ​ซิงค์​คลา​วด์​แบบ​สด ระบบ​จะ​ถาม PIN เจ้าของ​ร้าน​หาก​ร้าน​ยัง​ไม่​ได้​เชื่อม
 settings_sec_diag	การ​วินิจฉัย
 settings_sec_privacy	ความ​เป็น​ส่วน​ตัว
 diag_privacy_help	บันทึก​จะ​อยู่​บน​อุปกรณ์​นี้​เท่านั้น ข้อมูล​ลับ (รหัส​ผ่าน, รหัส​ผ่าน) จะ​ไม่​ถูก​เก็บ​ไว้ การ​แบ่ง​ปัน​แพ็ก​เก​จอ​อก​จาก​อุปกรณ์​ต้องการ​การ​อนุมัติ​ของ​คุณ​ทุก​ครั้ง — ไม่​เคย​ขาย​หรือ​มอบ​ให้​บุคคล​ที่​สาม
@@ -932,8 +948,6 @@ cloud_forgot_sent	หาก​อีเมล​นั้น​มี​บั�
 cloud_welcome	ลงชื่อ​เข้า​ใช้​แล้ว​เป็น {user} · {plan}
 cloud_created	สร้าง​บัญชี​แล้ว ตรวจ​อีเมล​เพื่อ​ยืนยัน​เมื่อ​ทำได้
 cloud_cancel	ยกเลิก
-settings_sec_cloud	บัญชี Khaynjo
-settings_cloud_help	ลงชื่อ​เข้า​ใช้​ที่​นี่​ด้วย​อีเมล​และ​รหัส​ผ่าน เชื่อม​ร้าน​นี้​เพื่อ​ซิงค์​คลาวด์​แบบ​สด ระบบ​จะ​ถาม PIN เจ้าของ​ร้าน​หาก​ร้าน​ยัง​ไม่​ได้​เชื่อม
 cloud_phone_ph	โทรศัพท์​พร้อม​รหัส​ประเทศ (+91…)
 cloud_send_code	ส่ง​รหัส​ทาง SMS
 cloud_code_ph	รหัส 6 หลัก
@@ -942,6 +956,12 @@ cloud_sending_code	กำลัง​ส่ง​รหัส…
 cloud_code_sent	ส่ง​รหัส​ไป​ที่ {phone} แล้ว กรอก​ด้าน​ล่าง
 cloud_continue_with	ดำเนิน​การ​ต่อ​ด้วย {provider}
 cloud_finish_in_browser	ลงชื่อ​เข้า​ใช้​ด้วย {provider} ให้​เสร็จ​ใน​เบราว์เซอร์​ของ​คุณ…
+cloud_shop	ร้าน​ค้า​คลา​วด์
+cloud_sign_out	ออก​จาก​ระบบ
+cloud_signed_out	ออก​จาก​ระบบ​แล้ว ร้าน​นี้​จะ​ไม่​ซิงค์​จาก​อุปกรณ์​นี้​อีก​ต่อ​ไป สำเนา​บน​คลา​วด์​ยัง​เก็บ​ไว้​ตาม​เดิม
+cloud_sign_out_shop_device	ออก​จาก​ระบบ​ร้าน​บน​เครื่อง​ของ​ร้าน
+cloud_sign_out_owner_only	มี​แค่​เจ้าของ​ที่​นำ​ร้าน​นี้​ออก​จาก​คลา​วด์ Khaynjo ได้
+cloud_sign_out_nothing	ร้าน​นี้​ยัง​ไม่​ได้​ลงชื่อ​เข้า​ใช้​คลา​วด์ Khaynjo
 unmark	ยกเลิก​เครื่องหมาย
 update_my_password	เปลี่ยน​รหัส​ผ่าน​ของ​ฉัน
 update_my_pin	เปลี่ยน PIN ของ​ฉัน
@@ -1010,6 +1030,8 @@ feature_access_help	สิทธิ์​ฟีเจอร์​ของ​พ
 footer_local	SQLite ท้อง​ถิ่น · ฟรี​ตลอด​ไป · ไม่​มี​คลา​วด์
 fresh_book_khaynjo	ใหม่ = เมนู​ว่าง (เพิ่ม​อาหาร​ภาย​หลัง​ใน​เมนู) สมุด = พิมพ์​รายการ​เปิด​และ​ผู้​ที่​ติด​ค้าง​คุณ​ด้าน​ล่าง
 fresh_selected	เลือก “ใหม่” — แคตตา​ล็อก​จะ​ว่าง แตะ “เสร็จ” เมื่อ​พร้อม
+owner_ready	เจ้าของ​พร้อม​แล้ว — ตั้ง​ค่า​ร้าน​ของ​คุณ
+shop_ready	ร้าน​พร้อม​แล้ว — บัญชี​ของ​คุณ​เปิด​แล้ว
 gross_word	รวม​ยอด
 how_start	คุณ​ต้องการ​เริ่ม​ต้น​อย่างไร
 kot_print_help_khaynjo	เมื่อ​ส่ง KOT — ที่​เคาน์เตอร์​หรือ​จาก​อุปกรณ์​ของ​พนักงาน​เสิร์ฟ — กระดาษ​ครัว​จะ​พิมพ์​ที่​นี่เอง
@@ -1495,28 +1517,6 @@ items_tmpl_heading	เทมเพลต​รายการ
 items_tmpl_help	อาหาร หมวด​หมู่ และ​รูปภาพ​สำหรับ​เมนู​ของ​คุณ การ​ตั้ง​ค่า​ร้าน​และ​พนักงาน​ยัง​คง​เหมือน​เดิม
 public_tmpl_help	เมนู​เริ่ม​ต้น​ที่​ใคร​ก็​ดาวน์โหลด​ได้ ต้อง​ใช้​อินเทอร์เน็ต​ครั้ง​เดียว
 private_tmpl_help	เมนู​ลูกค้า​ที่​ล็อก​ด้วย​รหัส 12 หลัก​จาก​ผู้​ติดต่อ Khaynjo ของ​คุณ
-settings_sec_sms	SMS ใน​ร้าน
-sms_local_help	บน​โทรศัพท์: เปิด SMS Gateway อนุญาต​แอป​ใหม่ แล้ว​ใส่​รหัส 6 หลัก Wi-Fi เดียวกัน ถ้า​ไม่​จับ​คู่​โทรศัพท์ SMS ค้าง​คิว และ​เคาน์เตอร์​ทำงาน​ต่อ
-sms_local_code_ph	รหัส​อนุญาต 6 หลัก
-sms_local_pair	จับ​คู่​โทรศัพท์
-sms_local_forget	ลืม​โทรศัพท์
-sms_local_unpaired	ยัง​ไม่​จับ​คู่​โทรศัพท์ — SMS ค้าง​คิว
-sms_local_paired	จับ​คู่​แล้ว: {url}
-sms_local_server_only	จับ​คู่​โทรศัพท์ SMS บน​เครื่อง​ของ​ร้าน
-sms_local_pairing	กำลัง​หา​โทรศัพท์​ใน Wi-Fi...
-sms_local_paired_ok	จับ​คู่​โทรศัพท์​แล้ว SMS ใน​คิว​จะ​ถูก​ส่ง
-sms_local_forgotten	ลืม​โทรศัพท์ SMS แล้ว ข้อความ​ยัง​ค้าง​คิว
-sms_local_bad_code	ใส่​รหัส 6 หลัก​จาก SMS Gateway
-sms_local_busy	กำลัง​หา​โทรศัพท์​อยู่​แล้ว
-sms_local_not_allowed	ไม่มี​สิทธิ์​เปลี่ยน​การ​จับ​คู่ SMS
-cloud_shop	ร้าน​ค้า​คลา​วด์
-cloud_sign_out	ออก​จาก​ระบบ
-cloud_signed_out	ออก​จาก​ระบบ​แล้ว ร้าน​นี้​จะ​ไม่​ซิงค์​จาก​อุปกรณ์​นี้​อีก​ต่อ​ไป สำเนา​บน​คลาวด์​ยัง​เก็บ​ไว้​ตาม​เดิม
-owner_ready	เจ้าของ​พร้อม​แล้ว — ตั้ง​ค่า​ร้าน​ของ​คุณ
-shop_ready	ร้าน​พร้อม​แล้ว — บัญชี​ของ​คุณ​เปิด​แล้ว
-cloud_sign_out_shop_device	ออก​จาก​ระบบ​ร้าน​บน​เครื่อง​ของ​ร้าน
-cloud_sign_out_owner_only	มี​แค่​เจ้าของ​ที่​นำ​ร้าน​นี้​ออก​จาก​คลาวด์ Khaynjo ได้
-cloud_sign_out_nothing	ร้าน​นี้​ยัง​ไม่​ได้​ลงชื่อ​เข้า​ใช้​คลาวด์ Khaynjo
 msg_storage_not_ready	ที่​เก็บ​ข้อมูล​ยัง​ไม่​พร้อม
 msg_storage_restart	ที่​เก็บ​ข้อมูล​ยัง​ไม่​พร้อม — ปิด​แล้ว​เปิด​แอป​ใหม่
 msg_staff_name_needed	พิมพ์​ชื่อ​พนักงาน​หรือ​ชื่อ​ผู้​ใช้ หรือ​เลือก​จาก​ราย​ชื่อ
@@ -1749,7 +1749,6 @@ msg_right_reprint	การ​พิมพ์​บิล​ซ้ำ
 msg_right_discount	การ​ให้​ส่วนลด
 msg_table_not_found	ไม่​พบ​โต๊ะ
 msg_kitchen_not_allowed	ไม่​อนุญาต​ให้​ใช้​ครัว: {name}
-msg_tables_kitchen_off	เปิด «โต๊ะ​และ​ครัว» ใน «การ​ตั้ง​ค่า» เพื่อ​ส่ง​ใบสั่ง​ครัว
 msg_nothing_new_to_send	ไม่มี​รายการ​ใหม่​ให้​ส่ง — แตะ​รายการ​ก่อน
 msg_no_combo_scheme	รายการ​นี้​ไม่มี​ชุด​คอมโบ​แบบ​ตายตัว
 msg_combo_item_not_found	ไม่​พบ​รายการ​ใน​คอมโบ
@@ -1789,6 +1788,49 @@ msg_owner_business_day	เฉพาะ​เจ้าของ​เท่าน
 msg_item_not_found	ไม่​พบ​รายการ
 msg_open_report_first	เปิด​รายงาน​ก่อน
 msg_csv_copied	คัด​ลอก CSV แล้ว — วาง​ใน​สเปรดชีต​ของ​คุณ
+msg_not_allowed_add_parties	ไม่มี​สิทธิ์​เพิ่ม​คู่​ค้า
+msg_not_allowed_edit_parties	ไม่มี​สิทธิ์​แก้ไข​คู่​ค้า
+msg_not_allowed_delete_parties	ไม่มี​สิทธิ์​ลบ​คู่​ค้า
+msg_not_allowed_credit_limits	ไม่มี​สิทธิ์​ตั้ง​วงเงิน​เครดิต
+msg_not_allowed_settle_payables	ไม่มี​สิทธิ์​ชำระ​เจ้า​หนี้
+msg_not_allowed_crm	ไม่มี​สิทธิ์​รัน​แคมเปญ CRM
+msg_not_allowed_manage_items	ไม่มี​สิทธิ์​จัดการ​รายการ
+msg_not_allowed_import_parties	ไม่มี​สิทธิ์​นำ​เข้า CSV คู่​ค้า
+msg_not_allowed_import_menu	ไม่มี​สิทธิ์​นำ​เข้า CSV เมนู
+msg_not_allowed_import_aggregator	ไม่มี​สิทธิ์​นำ​เข้า​ออ​เด​อร์​จาก​แอป​รวม
+msg_not_allowed_change_stock	ไม่มี​สิ​ทธิ์​เปลี่ยน​สต็​อก
+msg_not_allowed_record_purchases	ไม่มี​สิทธิ์​บันทึก​การ​ซื้อ
+msg_not_allowed_bill_format	ไม่มี​สิทธิ์​เปลี่ยน​รูป​แบบ​บิล
+msg_not_allowed_kot_format	ไม่มี​สิทธิ์​เปลี่ยน​รูป​แบบ KOT
+msg_not_allowed_datetime_appearance	ไม่มี​สิทธิ์​เปลี่ยน​การ​แสดง​วัน​ที่​และ​เวลา
+msg_not_allowed_manage_schemes	ไม่มี​สิทธิ์​จัดการ​โปรโมชัน
+msg_not_allowed_manage_tables	ไม่มี​สิทธิ์​จัดการ​โต๊ะ
+msg_not_allowed_manage_stations	ไม่มี​สิทธิ์​จัดการ​สถานี​ครัว
+msg_not_allowed_manage_waitlist	ไม่มี​สิทธิ์​จัดการ​รายการ​รอ
+msg_not_allowed_reconcile_bank	ไม่มี​สิทธิ์​กระทบ​ยอด​ธนาคาร
+msg_not_allowed_manage_units	ไม่มี​สิทธิ์​จัดการ​หน่วย
+msg_not_allowed_kot_autoprint	ไม่มี​สิทธิ์​เปลี่ยน​การ​พิมพ์ KOT อัตโนมัติ
+msg_not_allowed_sidebar	ไม่มี​สิทธิ์​เปลี่ยน​แถบ​ด้าน​ข้าง
+msg_not_allowed_bill_print_size	ไม่มี​สิทธิ์​เปลี่ยน​ขนาด​พิมพ์​บิล
+msg_not_allowed_content_width	ไม่มี​สิทธิ์​เปลี่ยน​ความ​กว้าง​เนื้อหา
+msg_not_allowed_test_page	ไม่มี​สิทธิ์​พิมพ์​หน้า​ทดสอบ
+msg_not_allowed_history_clearing	ไม่มี​สิทธิ์​เปลี่ยน​การ​ล้าง​ประวัติ
+msg_not_allowed_save_backup	ไม่มี​สิทธิ์​บันทึก​สำเนา​สำรอง
+msg_not_allowed_create_backup	ไม่มี​สิทธิ์​สร้าง​สำรอง​ข้อมูล
+msg_owner_currency	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน​สกุล​เงิน​ได้
+msg_owner_cloud_wipe	เฉพาะ​เจ้าของ​เท่านั้น​ที่​ตั้ง​นโยบาย​ล้าง​คลา​วด์​ได้
+msg_owner_country_pack	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน​แพ็ก​ประเทศ​ได้
+msg_owner_tax_pricing	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน​การ​ตั้ง​ราคา​ภาษี​ได้
+msg_owner_tax_labels	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน​ป้าย​ภาษี​บน​เคาน์เตอร์​ได้
+msg_owner_tax_invoice	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน​ใบ​กำกับ​ภาษี​บน​เคาน์เตอร์​ได้
+msg_owner_payment_methods	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน​วิธี​ชำระ​เงิน​ได้
+msg_owner_business_id	เฉพาะ​เจ้าของ​เท่านั้น​ที่​ตั้ง​รหัส​ธุรกิจ​ได้
+msg_owner_upi	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน​ราย​ละเอียด UPI ได้
+msg_owner_payment_qr	เฉพาะ​เจ้าของ​เท่านั้น​ที่​เปลี่ยน QR ชำระ​เงิน​ได้
+msg_owner_emergency_unlock_set	เฉพาะ​เจ้าของ​เท่านั้น​ที่​ตั้ง PIN ปลด​ล็อก​ฉุกเฉิน​ได้
+msg_owner_emergency_unlock_clear	เฉพาะ​เจ้าของ​เท่านั้น​ที่​ล้าง PIN ปลด​ล็อก​ฉุกเฉิน​ได้
+msg_owner_emergency_server_set	เฉพาะ​เจ้าของ​เท่านั้น​ที่​ตั้ง​เข้า​สู่​ระบบ​เซิร์ฟเวอร์​ฉุกเฉิน​ได้
+msg_owner_emergency_server_clear	เฉพาะ​เจ้าของ​เท่านั้น​ที่​ล้าง​เข้า​สู่​ระบบ​เซิร์ฟเวอร์​ฉุกเฉิน​ได้
 msg_cloud_unreachable	ติด​ต่อ​คลา​วด์ Khaynjo ไม่​ได้ — ตรวจ​สอบ​การ​เชื่อม​ต่อ​อินเทอร์เน็ต
 msg_ap_paid	จ่าย AP {amount} แล้ว
 waiter_call_clear	ปิด​การ​เรียก​พนักงาน

@@ -212,6 +212,20 @@ snack_secs_ph	விநாடிகள் (3–60, இயல்பு 10)
 snack_secs_save	அறிவிப்பு நேரத்தைச் சேமி
 snack_secs_saved	அறிவிப்பு நேரம் சேமிக்கப்பட்டது — {n} விநாடிகள்
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	உள்ளூர் SMS
+sms_local_help	தொலைபேசியில்: SMS Gateway திறக்கவும், புதிய செயலிக்கு அனுமதி கொடுங்கள், 6 இலக்க குறியீட்டை எழுதுங்கள். அதே Wi-Fi. தொலைபேசி இணைக்கப்படாவிட்டால் SMS வரிசையில் இருக்கும், கவுண்டர் தொடரும்.
+sms_local_code_ph	6 இலக்க அனுமதி குறியீடு
+sms_local_pair	தொலைபேசியை இணை
+sms_local_forget	தொலைபேசியை மற
+sms_local_unpaired	தொலைபேசி இணைக்கப்படவில்லை — SMS வரிசையில்
+sms_local_paired	இணைந்தது: {url}
+sms_local_server_only	கடையின் கருவியில் SMS தொலைபேசியை இணைக்கவும்
+sms_local_pairing	Wi-Fi இல் தொலைபேசி தேடப்படுகிறது...
+sms_local_paired_ok	தொலைபேசி இணைந்தது. வரிசையின் SMS செல்லும்.
+sms_local_forgotten	SMS தொலைபேசி மறக்கப்பட்டது. செய்திகள் வரிசையில் இருக்கும்.
+sms_local_bad_code	SMS Gateway இன் 6 இலக்க குறியீட்டை எழுதுங்கள்
+sms_local_busy	தொலைபேசி ஏற்கெனவே தேடப்படுகிறது
+sms_local_not_allowed	SMS இணைப்பை மாற்ற அனுமதி இல்லை
 whatsapp_cloud_help	உங்கள் சொந்த Meta WhatsApp Cloud API-ஐப் பயன்படுத்தவும். whatsapp_business_messaging உள்ள System User டோக்கனை உருவாக்கவும் (டாஷ்போர்டின் தற்காலிக டோக்கன்கள் காலாவதியாகும்). இந்த விவரங்கள் இந்தச் சேவையகத்தில் மட்டுமே இருக்கும் — கூடுதல் கவுண்டர்களில் ஒருபோதும் இல்லை. “ஏற்கப்பட்டது” என்றால் Meta கோரிக்கையை எடுத்துக்கொண்டது என்று பொருள்; விருந்தினருக்குச் செய்தி கிடைத்தது என்று அல்ல.
 whatsapp_phone_id_ph	தொலைபேசி எண் ID
 whatsapp_token_ph	அணுகல் டோக்கன் (அதையே வைத்திருக்க காலியாக விடவும்)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp வழியாக அனுப்பு
 whatsapp_consent	WhatsApp சரி
 whatsapp_consent_help	விருந்தினர் WhatsApp செய்திகளைப் பெற ஒப்புக்கொண்டார். தொலைபேசி எண் மட்டும் இருப்பது ஒப்புதல் அல்ல.
 whatsapp_server_only	கடையின் சேவையக சாதனத்தில் WhatsApp-ஐ அமைக்கவும்
+settings_sec_cloud	காய்ஞ்சோ கணக்கு
 settings_sec_backup	காப்புப்பிரதி & மீட்பு
+settings_cloud_help	இங்கே மின்னஞ்சல், கடவுச்சொல் மூலம் உள்நுழையவும். நேரடி கிளவுட் ஒத்திசைவுக்காக இந்தக் கடையை இணைக்கிறது. கடை இன்னும் இணைக்கப்படவில்லை என்றால் உரிமையாளர் PIN கேட்கப்படும்.
 settings_sec_diag	கண்டறிதல்
 settings_sec_privacy	தனியுரிமை
 diag_privacy_help	பதிவுகள் இந்த சாதனத்திலேயே இருக்கும். ரகசியங்கள் (PIN, கடவுச்சொற்கள்) ஒருபோதும் சேமிக்கப்படாது. சாதனத்துக்கு வெளியே தொகுப்பை அனுப்ப ஒவ்வொரு முறையும் உங்கள் தெளிவான ஒப்புதல் தேவை — ஒருபோதும் விற்கப்படாது அல்லது மூன்றாம் தரப்புக்குக் கொடுக்கப்படாது.
@@ -932,8 +948,6 @@ cloud_forgot_sent	அந்த மின்னஞ்சலுக்கு கண
 cloud_welcome	{user} · {plan} ஆக உள்நுழைந்துள்ளீர்கள்
 cloud_created	கணக்கு உருவாக்கப்பட்டது. முடிந்தால் உறுதிப்படுத்த உங்கள் மின்னஞ்சலைப் பாருங்கள்.
 cloud_cancel	ரத்து
-settings_sec_cloud	காய்ஞ்சோ கணக்கு
-settings_cloud_help	இங்கே மின்னஞ்சல், கடவுச்சொல் மூலம் உள்நுழையவும். நேரடி கிளவுட் ஒத்திசைவுக்காக இந்தக் கடையை இணைக்கிறது. கடை இன்னும் இணைக்கப்படவில்லை என்றால் உரிமையாளர் PIN கேட்கப்படும்.
 cloud_phone_ph	நாட்டுக் குறியீட்டுடன் தொலைபேசி (+91…)
 cloud_send_code	எனக்கு SMS மூலம் குறியீடு அனுப்பு
 cloud_code_ph	6 இலக்கக் குறியீடு
@@ -942,6 +956,12 @@ cloud_sending_code	குறியீடு அனுப்பப்படுக
 cloud_code_sent	{phone} க்கு குறியீடு அனுப்பப்பட்டது. கீழே உள்ளிடவும்.
 cloud_continue_with	{provider} மூலம் தொடர்
 cloud_finish_in_browser	உங்கள் உலாவியில் {provider} மூலம் உள்நுழைவை முடிக்கவும்…
+cloud_shop	கிளவுட் கடை
+cloud_sign_out	வெளியேறு
+cloud_signed_out	வெளியேறிவிட்டீர்கள். இனி இந்தக் கடை இந்தச் சாதனத்திலிருந்து ஒத்திசைக்கப்படாது; கிளவுடில் உள்ள அதன் நகல் வைக்கப்பட்டுள்ளது.
+cloud_sign_out_shop_device	கடை சாதனத்தில் கடையை வெளியேற்றவும்
+cloud_sign_out_owner_only	இந்தக் கடையை காய்ஞ்சோ கிளவுடிலிருந்து உரிமையாளர் மட்டுமே வெளியேற்றலாம்
+cloud_sign_out_nothing	இந்தக் கடை காய்ஞ்சோ கிளவுடில் உள்நுழையவில்லை
 unmark	குறியை நீக்கு
 update_my_password	என் கடவுச்சொல்லை மாற்று
 update_my_pin	என் PIN ஐ மாற்று
@@ -1010,6 +1030,8 @@ feature_access_help	தேர்ந்த ஊழியரின் அம்ச 
 footer_local	உள்ளூர் SQLite · எப்போதும் இலவசம் · கிளவுட் இல்லை
 fresh_book_khaynjo	புதியது = காலி மெனு (உணவுகளைப் பிறகு மெனுவில் சேர்க்கவும்). புத்தகம் = கீழே தொடக்கப் பொருட்களையும் யார் உங்களுக்குச் செலுத்த வேண்டும் என்பதையும் எழுதவும்.
 fresh_selected	Fresh தேர்ந்தது — பட்டியல் காலியாக இருக்கும். தயாரானதும் Done ஐத் தட்டவும்.
+owner_ready	உரிமையாளர் தயார் — உங்கள் கடையை அமைக்கவும்
+shop_ready	கடை தயார் — உங்கள் புத்தகங்கள் திறக்கப்பட்டன
 gross_word	மொத்த விற்பனை
 how_start	எப்படித் தொடங்க விரும்புகிறீர்கள்?
 kot_print_help_khaynjo	KOT அனுப்பப்படும்போது — கவுண்டரிலிருந்தோ அல்லது பணியாளரின் சாதனத்திலிருந்தோ — சமையலறை காகிதம் இங்கே தானாகவே அச்சாகும்.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	உருப்படி வார்ப்புருக்
 items_tmpl_help	உங்கள் மெனுவுக்கான உணவுகள், வகைகள் மற்றும் படங்கள். கடை அமைப்புகளும் ஊழியர்களும் அப்படியே இருக்கும்.
 public_tmpl_help	யார் வேண்டுமானாலும் பதிவிறக்கக்கூடிய தொடக்க மெனுக்கள். ஒருமுறை இணையம் தேவை.
 private_tmpl_help	உங்கள் Khaynjo தொடர்பிடமிருந்து வரும் 12 இலக்க குறியீட்டால் பாதுகாக்கப்பட்ட வாடிக்கையாளர் மெனுக்கள்.
-settings_sec_sms	உள்ளூர் SMS
-sms_local_help	தொலைபேசியில்: SMS Gateway திறக்கவும், புதிய செயலிக்கு அனுமதி கொடுங்கள், 6 இலக்க குறியீட்டை எழுதுங்கள். அதே Wi-Fi. தொலைபேசி இணைக்கப்படாவிட்டால் SMS வரிசையில் இருக்கும், கவுண்டர் தொடரும்.
-sms_local_code_ph	6 இலக்க அனுமதி குறியீடு
-sms_local_pair	தொலைபேசியை இணை
-sms_local_forget	தொலைபேசியை மற
-sms_local_unpaired	தொலைபேசி இணைக்கப்படவில்லை — SMS வரிசையில்
-sms_local_paired	இணைந்தது: {url}
-sms_local_server_only	கடையின் கருவியில் SMS தொலைபேசியை இணைக்கவும்
-sms_local_pairing	Wi-Fi இல் தொலைபேசி தேடப்படுகிறது...
-sms_local_paired_ok	தொலைபேசி இணைந்தது. வரிசையின் SMS செல்லும்.
-sms_local_forgotten	SMS தொலைபேசி மறக்கப்பட்டது. செய்திகள் வரிசையில் இருக்கும்.
-sms_local_bad_code	SMS Gateway இன் 6 இலக்க குறியீட்டை எழுதுங்கள்
-sms_local_busy	தொலைபேசி ஏற்கெனவே தேடப்படுகிறது
-sms_local_not_allowed	SMS இணைப்பை மாற்ற அனுமதி இல்லை
-cloud_shop	கிளவுட் கடை
-cloud_sign_out	வெளியேறு
-cloud_signed_out	வெளியேறிவிட்டீர்கள். இனி இந்தக் கடை இந்தச் சாதனத்திலிருந்து ஒத்திசைக்கப்படாது; கிளவுடில் உள்ள அதன் நகல் வைக்கப்பட்டுள்ளது.
-owner_ready	உரிமையாளர் தயார் — உங்கள் கடையை அமைக்கவும்
-shop_ready	கடை தயார் — உங்கள் புத்தகங்கள் திறக்கப்பட்டன
-cloud_sign_out_shop_device	கடை சாதனத்தில் கடையை வெளியேற்றவும்
-cloud_sign_out_owner_only	இந்தக் கடையை காய்ஞ்சோ கிளவுடிலிருந்து உரிமையாளர் மட்டுமே வெளியேற்றலாம்
-cloud_sign_out_nothing	இந்தக் கடை காய்ஞ்சோ கிளவுடில் உள்நுழையவில்லை
 msg_storage_not_ready	சேமிப்பகம் தயாராக இல்லை
 msg_storage_restart	சேமிப்பகம் தயாராக இல்லை — செயலியை மீண்டும் தொடங்கவும்
 msg_staff_name_needed	பணியாளர் பெயர் அல்லது பயனர்பெயரைத் தட்டச்சு செய்யவும், அல்லது பட்டியலிலிருந்து தேர்ந்தெடுக்கவும்
@@ -1749,7 +1749,6 @@ msg_right_reprint	பில்லை மீண்டும் அச்சிட
 msg_right_discount	தள்ளுபடி வழங்குதல்
 msg_table_not_found	மேசை கிடைக்கவில்லை
 msg_kitchen_not_allowed	சமையலறையைப் பயன்படுத்த அனுமதி இல்லை: {name}
-msg_tables_kitchen_off	சமையலறை டிக்கெட்டுகளை அனுப்ப, «அமைப்புகள்» பகுதியில் «மேசைகள் & சமையலறை» ஐ இயக்கவும்
 msg_nothing_new_to_send	அனுப்பப் புதிதாக எதுவும் இல்லை — முதலில் பொருட்களைத் தட்டவும்
 msg_no_combo_scheme	அந்தப் பொருளுக்கு நிலையான காம்போ திட்டம் இல்லை
 msg_combo_item_not_found	காம்போ பொருள் கிடைக்கவில்லை
@@ -1789,6 +1788,49 @@ msg_owner_business_day	உரிமையாளர் மட்டுமே வ�
 msg_item_not_found	பொருள் கிடைக்கவில்லை
 msg_open_report_first	முதலில் ஒரு அறிக்கையைத் திறக்கவும்
 msg_csv_copied	CSV நகலெடுக்கப்பட்டது — உங்கள் விரிதாளில் ஒட்டவும்
+msg_not_allowed_add_parties	தரப்புகளை சேர்க்க அனுமதி இல்லை
+msg_not_allowed_edit_parties	தரப்புகளைத் திருத்த அனுமதி இல்லை
+msg_not_allowed_delete_parties	தரப்புகளை நீக்க அனுமதி இல்லை
+msg_not_allowed_credit_limits	கடன் வரம்புகளை அமைக்க அனுமதி இல்லை
+msg_not_allowed_settle_payables	செலுத்த வேண்டியவற்றை தீர்க்க அனுமதி இல்லை
+msg_not_allowed_crm	CRM பிரச்சாரங்களை இயக்க அனுமதி இல்லை
+msg_not_allowed_manage_items	பொருட்களை நிர்வகிக்க அனுமதி இல்லை
+msg_not_allowed_import_parties	தரப்புகளை இறக்குமதி செய்ய அனுமதி இல்லை
+msg_not_allowed_import_menu	மெனு CSV இறக்குமதி செய்ய அனுமதி இல்லை
+msg_not_allowed_import_aggregator	அக்ரிகேட்டர் ஆர்டர்களை இறக்குமதி செய்ய அனுமதி இல்லை
+msg_not_allowed_change_stock	இருப்பை மாற்ற அனுமதி இல்லை
+msg_not_allowed_record_purchases	கொள்முதல்களை பதிவு செய்ய அனுமதி இல்லை
+msg_not_allowed_bill_format	பில் வடிவத்தை மாற்ற அனுமதி இல்லை
+msg_not_allowed_kot_format	KOT வடிவத்தை மாற்ற அனுமதி இல்லை
+msg_not_allowed_datetime_appearance	தேதி மற்றும் நேர தோற்றத்தை மாற்ற அனுமதி இல்லை
+msg_not_allowed_manage_schemes	திட்டங்களை நிர்வகிக்க அனுமதி இல்லை
+msg_not_allowed_manage_tables	மேசைகளை நிர்வகிக்க அனுமதி இல்லை
+msg_not_allowed_manage_stations	சமையலறை நிலையங்களை நிர்வகிக்க அனுமதி இல்லை
+msg_not_allowed_manage_waitlist	காத்திருப்பு பட்டியலை நிர்வகிக்க அனுமதி இல்லை
+msg_not_allowed_reconcile_bank	வங்கி அசைவுகளை சரிபார்க்க அனுமதி இல்லை
+msg_not_allowed_manage_units	அலகுகளை நிர்வகிக்க அனுமதி இல்லை
+msg_not_allowed_kot_autoprint	KOT தானியங்கி அச்சை மாற்ற அனுமதி இல்லை
+msg_not_allowed_sidebar	பக்கப்பட்டியை மாற்ற அனுமதி இல்லை
+msg_not_allowed_bill_print_size	பில் அச்சு அளவை மாற்ற அனுமதி இல்லை
+msg_not_allowed_content_width	உள்ளடக்க அகலத்தை மாற்ற அனுமதி இல்லை
+msg_not_allowed_test_page	சோதனைப் பக்கம் அச்சிட அனுமதி இல்லை
+msg_not_allowed_history_clearing	வரலாறு அழிப்பை மாற்ற அனுமதி இல்லை
+msg_not_allowed_save_backup	காப்பு நகலை சேமிக்க அனுமதி இல்லை
+msg_not_allowed_create_backup	காப்பை உருவாக்க அனுமதி இல்லை
+msg_owner_currency	நாணயத்தை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_owner_cloud_wipe	கிளவுட் அழிப்பு கொள்கையை உரிமையாளர் மட்டுமே அமைக்க முடியும்
+msg_owner_country_pack	நாட்டுப் பொதியை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_owner_tax_pricing	வரி விலைநிர்ணயத்தை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_owner_tax_labels	டில்லில் வரி லேபல்களை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_owner_tax_invoice	டில்லில் வரி விலைப்பட்டியை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_owner_payment_methods	செலுத்தும் முறைகளை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_owner_business_id	வணிக ஐடியை உரிமையாளர் மட்டுமே அமைக்க முடியும்
+msg_owner_upi	UPI விவரங்களை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_owner_payment_qr	செலுத்தும் QR ஐ உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_owner_emergency_unlock_set	அவசர திறப்பு PIN ஐ உரிமையாளர் மட்டுமே அமைக்க முடியும்
+msg_owner_emergency_unlock_clear	அவசர திறப்பு PIN ஐ உரிமையாளர் மட்டுமே அணைக்க முடியும்
+msg_owner_emergency_server_set	அவசர சேவையக உள்நுழைவை உரிமையாளர் மட்டுமே அமைக்க முடியும்
+msg_owner_emergency_server_clear	அவசர சேவையக உள்நுழைவை உரிமையாளர் மட்டுமே அணைக்க முடியும்
 msg_cloud_unreachable	காய்ஞ்சோ கிளவுடை அணுக முடியவில்லை — இணைய இணைப்பைச் சரிபார்க்கவும்
 msg_ap_paid	AP {amount} செலுத்தப்பட்டது
 waiter_call_clear	வெயிட்டர் அழைப்பை நீக்கு

@@ -212,6 +212,20 @@ snack_secs_ph	Sekondes (3–60, standaard 10)
 snack_secs_save	Slaan waarskuwingstyd op
 snack_secs_saved	Waarskuwingstyd opgeslaan — {n} sekondes
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Plaaslike SMS
+sms_local_help	Op die foon: SMS Gateway, laat 'n nuwe app toe, tik die 6-syferkode hier. Dieselfde Wi-Fi. Sonder 'n foon bly SMS in die ry en die toonbank werk aan.
+sms_local_code_ph	6-syfer Toelaat-kode
+sms_local_pair	Koppel foon
+sms_local_forget	Vergeet foon
+sms_local_unpaired	Geen foon gekoppel nie — SMS bly in die ry
+sms_local_paired	Gekoppel: {url}
+sms_local_server_only	Koppel die SMS-foon op die winkeltoestel
+sms_local_pairing	Soek die foon op Wi-Fi...
+sms_local_paired_ok	Foon gekoppel. SMS in die ry sal uitgaan.
+sms_local_forgotten	SMS-foon vergeet. Boodskappe bly in die ry.
+sms_local_bad_code	Tik die 6-syferkode van SMS Gateway
+sms_local_busy	Die foon word reeds gesoek
+sms_local_not_allowed	Jy mag nie SMS-koppeling verander nie
 whatsapp_cloud_help	Gebruik jou eie Meta WhatsApp Cloud API. Skep ’n System User-teken met whatsapp_business_messaging (tydelike tekens van die paneelbord verval). Die besonderhede bly net op hierdie Bediener — nooit op bykomende kasregisters nie. “Aanvaar” beteken Meta het die versoek geneem, nie dat die gas dit ontvang het nie.
 whatsapp_phone_id_ph	Telefoonnommer-ID
 whatsapp_token_ph	Toegangsteken (laat leeg om dit te behou)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Stuur via WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Die gas het ingestem om WhatsApp-boodskappe te ontvang. ’n Telefoonnommer alleen is nie toestemming nie.
 whatsapp_server_only	Stel WhatsApp op die winkel se Bediener-toestel op
+settings_sec_cloud	Khaynjo-rekening
 settings_sec_backup	Back-up en herstel
+settings_cloud_help	Meld hier aan met e-pos en wagwoord. Koppel hierdie winkel vir lewendige wolksinkronisering. Eienaar-PIN word gevra as die winkel nog nie gekoppel is nie.
 settings_sec_diag	Diagnostiek
 settings_sec_privacy	Privaatheid
 diag_privacy_help	Logboeke bly op hierdie toestel. Geheime (PIN, wagwoorde) word nooit gestoor nie. Deel van 'n pakket buite die toestel vereis jou uitdruklike goedkeuring elke keer — nooit verkoop of gegee aan derdepartye nie.
@@ -932,8 +948,6 @@ cloud_forgot_sent	As daardie e-pos 'n rekening het, is 'n herstelskakel op pad.
 cloud_welcome	Aangeteken as {user} · {plan}
 cloud_created	Rekening geskep. Gaan jou e-pos na om te verifieer wanneer jy kan.
 cloud_cancel	Kanselleer
-settings_sec_cloud	Khaynjo-rekening
-settings_cloud_help	Meld hier aan met e-pos en wagwoord. Koppel hierdie winkel vir lewendige wolksinkronisering. Eienaar-PIN word gevra as die winkel nog nie gekoppel is nie.
 cloud_phone_ph	Foon met landkode (+91…)
 cloud_send_code	SMS my 'n kode
 cloud_code_ph	6-syfer-kode
@@ -942,6 +956,12 @@ cloud_sending_code	Stuur tans kode …
 cloud_code_sent	Kode gestuur na {phone}. Voer dit hieronder in.
 cloud_continue_with	Gaan voort met {provider}
 cloud_finish_in_browser	Voltooi aanmelding met {provider} in jou blaaier …
+cloud_shop	Wolkwinkel
+cloud_sign_out	Meld af
+cloud_signed_out	Afgemeld. Hierdie winkel sinkroniseer nie meer vanaf hierdie toestel nie; sy kopie in die wolk word bewaar.
+cloud_sign_out_shop_device	Meld die winkel af op die winkeltoestel
+cloud_sign_out_owner_only	Slegs die eienaar kan hierdie winkel by Khaynjo-wolk afmeld
+cloud_sign_out_nothing	Hierdie winkel is nie by Khaynjo-wolk aangeteken nie
 unmark	Onmerk
 update_my_password	Update my wagwoord
 update_my_pin	Update my aanmelding
@@ -1010,6 +1030,8 @@ feature_access_help	Wat hulle kan oopmaak — opsioneel; die werk hierbo stel re
 footer_local	Lokale SQLite · Vry vir ewig · Geen Wolk nie
 fresh_book_khaynjo	Nuut = leë spyskaart (voeg geregte later by Menu). Boek = tik openingsitems en wie jou geld skuld hieronder.
 fresh_selected	Verskiek gekies — katalogus bly leeg. Tik Gereed wanneer gereed.
+owner_ready	Eienaar gereed — stel jou winkel op
+shop_ready	Winkel gereed — jou boeke is oop
 gross_word	Bruto
 how_start	Hoe wil jy begin?
 kot_print_help_khaynjo	Wanneer AAN, druk elke kombuis sy eie KOT-papier so gou as wat jy Stuur.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Itemsjablone
 items_tmpl_help	Geregte, kategorieë en foto's vir jou spyskaart. Winkelinstellings en personeel bly soos hulle is.
 public_tmpl_help	Beginspyskaarte wat enigiemand kan aflaai. Benodig een keer internet.
 private_tmpl_help	Kliëntspyskaarte agter 'n 12-syferkode van jou Khaynjo-kontak.
-settings_sec_sms	Plaaslike SMS
-sms_local_help	Op die foon: SMS Gateway, laat 'n nuwe app toe, tik die 6-syferkode hier. Dieselfde Wi-Fi. Sonder 'n foon bly SMS in die ry en die toonbank werk aan.
-sms_local_code_ph	6-syfer Toelaat-kode
-sms_local_pair	Koppel foon
-sms_local_forget	Vergeet foon
-sms_local_unpaired	Geen foon gekoppel nie — SMS bly in die ry
-sms_local_paired	Gekoppel: {url}
-sms_local_server_only	Koppel die SMS-foon op die winkeltoestel
-sms_local_pairing	Soek die foon op Wi-Fi...
-sms_local_paired_ok	Foon gekoppel. SMS in die ry sal uitgaan.
-sms_local_forgotten	SMS-foon vergeet. Boodskappe bly in die ry.
-sms_local_bad_code	Tik die 6-syferkode van SMS Gateway
-sms_local_busy	Die foon word reeds gesoek
-sms_local_not_allowed	Jy mag nie SMS-koppeling verander nie
-cloud_shop	Wolkwinkel
-cloud_sign_out	Meld af
-cloud_signed_out	Afgemeld. Hierdie winkel sinkroniseer nie meer vanaf hierdie toestel nie; sy kopie in die wolk word bewaar.
-owner_ready	Eienaar gereed — stel jou winkel op
-shop_ready	Winkel gereed — jou boeke is oop
-cloud_sign_out_shop_device	Meld die winkel af op die winkeltoestel
-cloud_sign_out_owner_only	Slegs die eienaar kan hierdie winkel by Khaynjo-wolk afmeld
-cloud_sign_out_nothing	Hierdie winkel is nie by Khaynjo-wolk aangeteken nie
 msg_storage_not_ready	Berging is nie gereed nie
 msg_storage_restart	Berging is nie gereed nie — herbegin die app
 msg_staff_name_needed	Tik 'n personeelnaam of gebruikersnaam, of kies uit die lys
@@ -1749,7 +1749,6 @@ msg_right_reprint	Om die rekening weer te druk
 msg_right_discount	Om korting te gee
 msg_table_not_found	Tafel nie gevind nie
 msg_kitchen_not_allowed	Jy mag nie hierdie kombuis gebruik nie: {name}
-msg_tables_kitchen_off	Skakel “Tabele en kombuis” in Instellings aan om kombuiskaartjies te stuur
 msg_nothing_new_to_send	Niks nuuts om te stuur nie — tik eers items
 msg_no_combo_scheme	Geen vaste kombo-aanbod vir daardie item nie
 msg_combo_item_not_found	Kombo-item nie gevind nie
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Slegs die Eienaar kan die sakedag verander
 msg_item_not_found	Item nie gevind nie
 msg_open_report_first	Maak eers 'n rapport oop
 msg_csv_copied	CSV gekopieer — plak dit in jou sigblad
+msg_not_allowed_add_parties	Jy mag nie partye byvoeg nie
+msg_not_allowed_edit_parties	Jy mag nie partye wysig nie
+msg_not_allowed_delete_parties	Jy mag nie partye uitvee nie
+msg_not_allowed_credit_limits	Jy mag nie kredietlimiete stel nie
+msg_not_allowed_settle_payables	Jy mag nie skulde vereffen nie
+msg_not_allowed_crm	Jy mag nie CRM-veldtogte laat loop nie
+msg_not_allowed_manage_items	Jy mag nie items bestuur nie
+msg_not_allowed_import_parties	Jy mag nie partye invoer nie
+msg_not_allowed_import_menu	Jy mag nie spyskaart-CSV invoer nie
+msg_not_allowed_import_aggregator	Jy mag nie versamelaarbestellings invoer nie
+msg_not_allowed_change_stock	Jy mag nie voorraad verander nie
+msg_not_allowed_record_purchases	Jy mag nie aankope aan teken nie
+msg_not_allowed_bill_format	Jy mag nie rekeningformaat verander nie
+msg_not_allowed_kot_format	Jy mag nie KOT-formaat verander nie
+msg_not_allowed_datetime_appearance	Jy mag nie datum- en tydvoorkoms verander nie
+msg_not_allowed_manage_schemes	Jy mag nie skemas bestuur nie
+msg_not_allowed_manage_tables	Jy mag nie tafels bestuur nie
+msg_not_allowed_manage_stations	Jy mag nie kombuistaille bestuur nie
+msg_not_allowed_manage_waitlist	Jy mag nie die waglys bestuur nie
+msg_not_allowed_reconcile_bank	Jy mag nie bankbewegings versoen nie
+msg_not_allowed_manage_units	Jy mag nie eenhede bestuur nie
+msg_not_allowed_kot_autoprint	Jy mag nie KOT-outodruk verander nie
+msg_not_allowed_sidebar	Jy mag nie die sybalk verander nie
+msg_not_allowed_bill_print_size	Jy mag nie rekeningdruk grootte verander nie
+msg_not_allowed_content_width	Jy mag nie die inhoudbreedte verander nie
+msg_not_allowed_test_page	Jy mag nie 'n toetsbladsy druk nie
+msg_not_allowed_history_clearing	Jy mag nie geskiedenis skoonmaak verander nie
+msg_not_allowed_save_backup	Jy mag nie 'n rugsteunkopie stoor nie
+msg_not_allowed_create_backup	Jy mag nie 'n rugsteun skep nie
+msg_owner_currency	Slegs die Eienaar kan geldeenheid verander
+msg_owner_cloud_wipe	Slegs die Eienaar kan wolk uitvee-beleid stel
+msg_owner_country_pack	Slegs die Eienaar kan die landpakket verander
+msg_owner_tax_pricing	Slegs die Eienaar kan belastingpryse verander
+msg_owner_tax_labels	Slegs die Eienaar kan belastingetikette op die kas verander
+msg_owner_tax_invoice	Slegs die Eienaar kan belastingfaktuur op die kas verander
+msg_owner_payment_methods	Slegs die Eienaar kan betaalmetodes verander
+msg_owner_business_id	Slegs die Eienaar kan die besigheid-id stel
+msg_owner_upi	Slegs die Eienaar kan UPI-besonderhede verander
+msg_owner_payment_qr	Slegs die Eienaar kan die betaal-QR verander
+msg_owner_emergency_unlock_set	Slegs die Eienaar kan die nood-ontsluit-PIN stel
+msg_owner_emergency_unlock_clear	Slegs die Eienaar kan die nood-ontsluit-PIN skoonmaak
+msg_owner_emergency_server_set	Slegs die Eienaar kan nood-bediener-aanmelding stel
+msg_owner_emergency_server_clear	Slegs die Eienaar kan nood-bediener-aanmelding skoonmaak
 msg_cloud_unreachable	Kan nie Khaynjo-wolk bereik nie — kyk na die internetverbinding
 msg_ap_paid	AP-betaling van {amount} gedoen
 waiter_call_clear	Sluit kelneroproep af

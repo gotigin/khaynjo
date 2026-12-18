@@ -212,6 +212,20 @@ snack_secs_ph	Giây (3–60, mặc định 10)
 snack_secs_save	Lưu thời gian thông báo
 snack_secs_saved	Đã lưu thời gian thông báo — {n} giây
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS tại quán
+sms_local_help	Trên điện thoại: mở SMS Gateway, cho phép ứng dụng mới, nhập mã 6 chữ số. Cùng Wi-Fi. Chưa ghép điện thoại thì SMS nằm trong hàng đợi và quầy vẫn bán.
+sms_local_code_ph	Mã cho phép 6 chữ số
+sms_local_pair	Ghép điện thoại
+sms_local_forget	Quên điện thoại
+sms_local_unpaired	Chưa ghép điện thoại — SMS nằm trong hàng đợi
+sms_local_paired	Đã ghép: {url}
+sms_local_server_only	Ghép điện thoại SMS trên máy của quán
+sms_local_pairing	Đang tìm điện thoại trên Wi-Fi...
+sms_local_paired_ok	Đã ghép điện thoại. SMS trong hàng sẽ được gửi.
+sms_local_forgotten	Đã quên điện thoại SMS. Tin vẫn nằm trong hàng.
+sms_local_bad_code	Nhập mã 6 chữ số từ SMS Gateway
+sms_local_busy	Điện thoại đang được tìm
+sms_local_not_allowed	Không được đổi ghép nối SMS
 whatsapp_cloud_help	Dùng Meta WhatsApp Cloud API của riêng bạn. Tạo mã System User có whatsapp_business_messaging (mã tạm thời trên bảng điều khiển sẽ hết hạn). Thông tin chỉ nằm trên Máy chủ này — không bao giờ ở các quầy phụ. “Đã chấp nhận” nghĩa là Meta đã nhận yêu cầu, không phải khách đã nhận được.
 whatsapp_phone_id_ph	ID số điện thoại
 whatsapp_token_ph	Mã truy cập (để trống để giữ nguyên)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Gửi qua WhatsApp
 whatsapp_consent	Đồng ý WhatsApp
 whatsapp_consent_help	Khách đã đồng ý nhận tin nhắn WhatsApp. Chỉ có số điện thoại thì chưa phải là sự đồng ý.
 whatsapp_server_only	Thiết lập WhatsApp trên thiết bị Máy chủ của cửa hàng
+settings_sec_cloud	Tài khoản Khaynjo
 settings_sec_backup	Sao lưu & khôi phục
+settings_cloud_help	Đăng nhập tại đây bằng email và mật khẩu. Liên kết cửa hàng này để đồng bộ đám mây trực tiếp. Sẽ hỏi PIN chủ cửa hàng nếu cửa hàng chưa được liên kết.
 settings_sec_diag	Chẩn đoán
 settings_sec_privacy	Quyền riêng tư
 diag_privacy_help	Nhật ký vẫn nằm trên thiết bị này. Thông tin bí mật (PIN, mật khẩu) không bao giờ được lưu trữ. Chia sẻ gói ngoài thiết bị cần sự phê duyệt rõ ràng của bạn mỗi lần — không bao giờ được bán hoặc cung cấp cho bên thứ ba.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Nếu email đó có tài khoản, liên kết đặt lại đ
 cloud_welcome	Đã đăng nhập là {user} · {plan}
 cloud_created	Đã tạo tài khoản. Kiểm tra email để xác minh khi bạn có thể.
 cloud_cancel	Hủy
-settings_sec_cloud	Tài khoản Khaynjo
-settings_cloud_help	Đăng nhập tại đây bằng email và mật khẩu. Liên kết cửa hàng này để đồng bộ đám mây trực tiếp. Sẽ hỏi PIN chủ cửa hàng nếu cửa hàng chưa được liên kết.
 cloud_phone_ph	Số điện thoại kèm mã quốc gia (+91…)
 cloud_send_code	Gửi mã qua SMS cho tôi
 cloud_code_ph	Mã 6 chữ số
@@ -942,6 +956,12 @@ cloud_sending_code	Đang gửi mã…
 cloud_code_sent	Đã gửi mã đến {phone}. Nhập mã bên dưới.
 cloud_continue_with	Tiếp tục với {provider}
 cloud_finish_in_browser	Hoàn tất đăng nhập bằng {provider} trong trình duyệt…
+cloud_shop	Cửa hàng đám mây
+cloud_sign_out	Đăng xuất
+cloud_signed_out	Đã đăng xuất. Cửa hàng này không còn đồng bộ từ thiết bị này nữa; bản sao trên đám mây vẫn được giữ.
+cloud_sign_out_shop_device	Đăng xuất cửa hàng trên thiết bị cửa hàng
+cloud_sign_out_owner_only	Chỉ Chủ mới đăng xuất được cửa hàng này khỏi đám mây Khaynjo
+cloud_sign_out_nothing	Cửa hàng này chưa đăng nhập vào đám mây Khaynjo
 unmark	Bỏ đánh dấu
 update_my_password	Đổi mật khẩu của tôi
 update_my_pin	Đổi PIN của tôi
@@ -1010,6 +1030,8 @@ feature_access_help	Quyền tính năng của nhân viên đã chọn (chạm sa
 footer_local	SQLite cục bộ · Miễn phí mãi mãi · Không đám mây
 fresh_book_khaynjo	Mới = thực đơn trống (thêm món sau trong Thực đơn). Sổ = nhập mặt hàng đầu kỳ và ai đang nợ bạn ở bên dưới.
 fresh_selected	Đã chọn “Mới” — danh mục trống. Chạm “Xong” khi sẵn sàng.
+owner_ready	Chủ đã sẵn sàng — thiết lập cửa hàng của bạn
+shop_ready	Cửa hàng đã sẵn sàng — sổ của bạn đã mở
 gross_word	Gộp
 how_start	Bạn muốn bắt đầu thế nào?
 kot_print_help_khaynjo	Khi KOT được gửi — tại quầy hoặc từ thiết bị của nhân viên — giấy bếp tự in ở đây.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Mẫu món
 items_tmpl_help	Món ăn, danh mục và ảnh cho thực đơn của bạn. Cài đặt cửa hàng và nhân viên vẫn giữ nguyên.
 public_tmpl_help	Thực đơn khởi đầu mà ai cũng tải được. Cần internet một lần.
 private_tmpl_help	Thực đơn khách hàng được khóa bằng mã 12 chữ số từ người liên hệ Khaynjo của bạn.
-settings_sec_sms	SMS tại quán
-sms_local_help	Trên điện thoại: mở SMS Gateway, cho phép ứng dụng mới, nhập mã 6 chữ số. Cùng Wi-Fi. Chưa ghép điện thoại thì SMS nằm trong hàng đợi và quầy vẫn bán.
-sms_local_code_ph	Mã cho phép 6 chữ số
-sms_local_pair	Ghép điện thoại
-sms_local_forget	Quên điện thoại
-sms_local_unpaired	Chưa ghép điện thoại — SMS nằm trong hàng đợi
-sms_local_paired	Đã ghép: {url}
-sms_local_server_only	Ghép điện thoại SMS trên máy của quán
-sms_local_pairing	Đang tìm điện thoại trên Wi-Fi...
-sms_local_paired_ok	Đã ghép điện thoại. SMS trong hàng sẽ được gửi.
-sms_local_forgotten	Đã quên điện thoại SMS. Tin vẫn nằm trong hàng.
-sms_local_bad_code	Nhập mã 6 chữ số từ SMS Gateway
-sms_local_busy	Điện thoại đang được tìm
-sms_local_not_allowed	Không được đổi ghép nối SMS
-cloud_shop	Cửa hàng đám mây
-cloud_sign_out	Đăng xuất
-cloud_signed_out	Đã đăng xuất. Cửa hàng này không còn đồng bộ từ thiết bị này nữa; bản sao trên đám mây vẫn được giữ.
-owner_ready	Chủ đã sẵn sàng — thiết lập cửa hàng của bạn
-shop_ready	Cửa hàng đã sẵn sàng — sổ của bạn đã mở
-cloud_sign_out_shop_device	Đăng xuất cửa hàng trên thiết bị cửa hàng
-cloud_sign_out_owner_only	Chỉ Chủ mới đăng xuất được cửa hàng này khỏi đám mây Khaynjo
-cloud_sign_out_nothing	Cửa hàng này chưa đăng nhập vào đám mây Khaynjo
 msg_storage_not_ready	Dữ liệu chưa sẵn sàng
 msg_storage_restart	Dữ liệu chưa sẵn sàng — hãy khởi động lại ứng dụng
 msg_staff_name_needed	Nhập tên nhân viên hoặc tên đăng nhập, hoặc chọn trong danh sách
@@ -1749,7 +1749,6 @@ msg_right_reprint	In lại hóa đơn
 msg_right_discount	Giảm giá
 msg_table_not_found	Không tìm thấy bàn
 msg_kitchen_not_allowed	Không được phép sử dụng bếp: {name}
-msg_tables_kitchen_off	Bật «Bàn & bếp» trong «Cài đặt» để gửi phiếu bếp
 msg_nothing_new_to_send	Không có gì mới để gửi — hãy chạm vào món trước
 msg_no_combo_scheme	Món này không có combo cố định
 msg_combo_item_not_found	Không tìm thấy món trong combo
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Chỉ Chủ mới đổi được ngày kinh doanh
 msg_item_not_found	Không tìm thấy món
 msg_open_report_first	Hãy mở một báo cáo trước
 msg_csv_copied	Đã sao chép CSV — dán vào bảng tính của bạn
+msg_not_allowed_add_parties	Không được phép thêm đối tác
+msg_not_allowed_edit_parties	Không được phép sửa đối tác
+msg_not_allowed_delete_parties	Không được phép xóa đối tác
+msg_not_allowed_credit_limits	Không được phép đặt hạn mức tín dụng
+msg_not_allowed_settle_payables	Không được phép thanh toán khoản phải trả
+msg_not_allowed_crm	Không được phép chạy chiến dịch CRM
+msg_not_allowed_manage_items	Không được phép quản lý món
+msg_not_allowed_import_parties	Không được phép nhập CSV đối tác
+msg_not_allowed_import_menu	Không được phép nhập CSV thực đơn
+msg_not_allowed_import_aggregator	Không được phép nhập đơn từ app giao hàng
+msg_not_allowed_change_stock	Không được phép thay đổi tồn kho
+msg_not_allowed_record_purchases	Không được phép ghi nhận mua hàng
+msg_not_allowed_bill_format	Không được phép thay đổi định dạng hóa đơn
+msg_not_allowed_kot_format	Không được phép thay đổi định dạng KOT
+msg_not_allowed_datetime_appearance	Không được phép thay đổi cách hiển thị ngày giờ
+msg_not_allowed_manage_schemes	Không được phép quản lý chương trình khuyến mãi
+msg_not_allowed_manage_tables	Không được phép quản lý bàn
+msg_not_allowed_manage_stations	Không được phép quản lý trạm bếp
+msg_not_allowed_manage_waitlist	Không được phép quản lý danh sách chờ
+msg_not_allowed_reconcile_bank	Không được phép đối chiếu giao dịch ngân hàng
+msg_not_allowed_manage_units	Không được phép quản lý đơn vị
+msg_not_allowed_kot_autoprint	Không được phép thay đổi tự in KOT
+msg_not_allowed_sidebar	Không được phép thay đổi thanh bên
+msg_not_allowed_bill_print_size	Không được phép thay đổi kích thước in hóa đơn
+msg_not_allowed_content_width	Không được phép thay đổi chiều rộng nội dung
+msg_not_allowed_test_page	Không được phép in trang thử
+msg_not_allowed_history_clearing	Không được phép thay đổi xóa lịch sử
+msg_not_allowed_save_backup	Không được phép lưu bản sao lưu
+msg_not_allowed_create_backup	Không được phép tạo bản sao lưu
+msg_owner_currency	Chỉ Chủ mới đổi được tiền tệ
+msg_owner_cloud_wipe	Chỉ Chủ mới đặt được chính sách xóa đám mây
+msg_owner_country_pack	Chỉ Chủ mới đổi được gói quốc gia
+msg_owner_tax_pricing	Chỉ Chủ mới đổi được cách tính thuế
+msg_owner_tax_labels	Chỉ Chủ mới đổi được nhãn thuế trên quầy
+msg_owner_tax_invoice	Chỉ Chủ mới đổi được hóa đơn thuế trên quầy
+msg_owner_payment_methods	Chỉ Chủ mới đổi được phương thức thanh toán
+msg_owner_business_id	Chỉ Chủ mới đặt được mã doanh nghiệp
+msg_owner_upi	Chỉ Chủ mới đổi được chi tiết UPI
+msg_owner_payment_qr	Chỉ Chủ mới đổi được mã QR thanh toán
+msg_owner_emergency_unlock_set	Chỉ Chủ mới đặt được PIN mở khóa khẩn cấp
+msg_owner_emergency_unlock_clear	Chỉ Chủ mới xóa được PIN mở khóa khẩn cấp
+msg_owner_emergency_server_set	Chỉ Chủ mới đặt được đăng nhập máy chủ khẩn cấp
+msg_owner_emergency_server_clear	Chỉ Chủ mới xóa được đăng nhập máy chủ khẩn cấp
 msg_cloud_unreachable	Không kết nối được tới đám mây Khaynjo — kiểm tra kết nối internet
 msg_ap_paid	Đã trả AP {amount}
 waiter_call_clear	Xóa gọi phục vụ

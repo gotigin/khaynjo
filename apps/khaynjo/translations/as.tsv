@@ -212,6 +212,20 @@ snack_secs_ph	ছেকেণ্ড (3–60, ডিফল্ট 10)
 snack_secs_save	সতৰ্কবাণীৰ সময় সাঁচক
 snack_secs_saved	সতৰ্কবাণীৰ সময় সাঁচা হ'ল — {n} ছেকেণ্ড
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	স্থানীয় SMS
+sms_local_help	ফোনত: SMS Gateway খুলক, নতুন এপক অনুমতি দিয়ক, ৬টা সংখ্যাৰ ক'ড ইয়াত দিয়ক। একে Wi-Fi। ফোন নুমিলিলে SMS শাৰীত থাকে, কাউণ্টাৰ চলি থাকে।
+sms_local_code_ph	৬টা সংখ্যাৰ অনুমতি ক'ড
+sms_local_pair	ফোন যোৰা লাগাওক
+sms_local_forget	ফোন পাহৰক
+sms_local_unpaired	কোনো ফোন যোৰা হোৱা নাই — SMS শাৰীত থাকে
+sms_local_paired	যোৰা হ'ল: {url}
+sms_local_server_only	দোকানৰ ডিভাইচত SMS ফোন যোৰা লাগাওক
+sms_local_pairing	Wi-Fiত ফোন বিচাৰি আছে...
+sms_local_paired_ok	ফোন যোৰা হ'ল। শাৰীৰ SMS যাব।
+sms_local_forgotten	SMS ফোন পাহৰিলে। বাৰ্তা শাৰীত থাকিব।
+sms_local_bad_code	SMS Gatewayৰ ৬টা সংখ্যাৰ ক'ড দিয়ক
+sms_local_busy	ফোন ইতিমধ্যে বিচাৰি আছে
+sms_local_not_allowed	SMS যোৰা সলনি কৰিব নোৱাৰি
 whatsapp_cloud_help	আপোনাৰ নিজৰ Meta WhatsApp Cloud API ব্যৱহাৰ কৰক। whatsapp_business_messaging থকা এটা System User ট'কেন বনাওক (ডেশ্বব'ৰ্ডৰ অস্থায়ী ট'কেনৰ ম্যাদ উকলি যায়)। এই তথ্য কেৱল এই চাৰ্ভাৰতে থাকে — অতিৰিক্ত টিলত কেতিয়াও নহয়। “গৃহীত” মানে Meta-ই অনুৰোধটো ল'লে, অতিথিয়ে বাৰ্তা পালে বুলি নহয়।
 whatsapp_phone_id_ph	ফোন নম্বৰ ID
 whatsapp_token_ph	এক্সেছ ট'কেন (আগৰটো ৰাখিবলৈ খালী এৰক)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp-ৰে পঠিয়াওক
 whatsapp_consent	WhatsApp ঠিক
 whatsapp_consent_help	অতিথিয়ে WhatsApp বাৰ্তা পাবলৈ সন্মতি দিছে। কেৱল ফোন নম্বৰ থকাটোৱেই সন্মতি নহয়।
 whatsapp_server_only	দোকানৰ চাৰ্ভাৰ ডিভাইচত WhatsApp ছেট কৰক
+settings_sec_cloud	খায়নজো একাউণ্ট
 settings_sec_backup	বেকআপ আৰু পুনৰুদ্ধাৰ
+settings_cloud_help	ইমেইল আৰু পাছৱৰ্ডেৰে ইয়াতে চাইন ইন কৰক। লাইভ ক্লাউড ছিংকৰ বাবে এই দোকানখন সংযোগ কৰে। দোকান এতিয়াও সংযোগ নহ'লে মালিকৰ PIN সোধা হয়।
 settings_sec_diag	ডায়গনষ্টিক্স
 settings_sec_privacy	গোপনীয়তা
 diag_privacy_help	লগ এই ডিভাইচতে থাকে। গোপন তথ্য (PIN, পাছৱৰ্ড) কেতিয়াও সংৰক্ষণ কৰা নহয়। ডিভাইচৰ বাহিৰলৈ পেকেজ পঠিয়াবলৈ প্ৰতিবাৰ আপোনাৰ স্পষ্ট অনুমোদন লাগে — কেতিয়াও বিক্ৰী কৰা বা তৃতীয় পক্ষক দিয়া নহয়।
@@ -932,8 +948,6 @@ cloud_forgot_sent	যদি সেই ইমেইলটোৰ এটা এক�
 cloud_welcome	{user} · {plan} হিচাপে চাইন ইন কৰা হৈছে
 cloud_created	একাউণ্ট সৃষ্টি কৰা হৈছে। আপুনি কেতিয়া পাৰে পৰীক্ষা কৰিবলৈ আপোনাৰ ইমেইল পৰীক্ষা কৰক।
 cloud_cancel	বাতিল কৰক
-settings_sec_cloud	খায়নজো একাউণ্ট
-settings_cloud_help	ইমেইল আৰু পাছৱৰ্ডেৰে ইয়াতে চাইন ইন কৰক। লাইভ ক্লাউড ছিংকৰ বাবে এই দোকানখন সংযোগ কৰে। দোকান এতিয়াও সংযোগ নহ'লে মালিকৰ PIN সোধা হয়।
 cloud_phone_ph	দেশৰ ক'ডৰ সৈতে ফোন (+91…)
 cloud_send_code	মোলৈ এটা ক'ড SMS কৰক
 cloud_code_ph	৬-অংকৰ ক'ড
@@ -942,6 +956,12 @@ cloud_sending_code	ক'ড পঠিওৱা হৈছে…
 cloud_code_sent	{phone} লৈ ক'ড পঠিওৱা হ'ল। তলত দিয়ক।
 cloud_continue_with	{provider} ৰে অব্যাহত ৰাখক
 cloud_finish_in_browser	আপোনাৰ ব্ৰাউজাৰত {provider} ৰে চাইন ইন সম্পূৰ্ণ কৰক…
+cloud_shop	ক্লাউড দোকান
+cloud_sign_out	ছাইন আউট
+cloud_signed_out	ছাইন আউট কৰা হ'ল। এতিয়াৰ পৰা এই দোকানখন এই ডিভাইচৰ পৰা ছিংক নহ'ব; ক্লাউডত থকা ইয়াৰ কপিটো ৰখা হৈছে।
+cloud_sign_out_shop_device	দোকানৰ ডিভাইচত দোকানখন ছাইন আউট কৰক
+cloud_sign_out_owner_only	কেৱল মালিকে এই দোকানখন খায়নজো ক্লাউডৰ পৰা ছাইন আউট কৰিব পাৰে
+cloud_sign_out_nothing	এই দোকানখন খায়নজো ক্লাউডত ছাইন ইন কৰা নাই
 unmark	চিহ্ন আঁতৰাওক
 update_my_password	মোৰ পাছৱৰ্ড সলনি কৰক
 update_my_pin	মোৰ PIN সলনি কৰক
@@ -1010,6 +1030,8 @@ feature_access_help	বাছনি কৰা কৰ্মচাৰীৰ বৈ
 footer_local	স্থানীয় SQLite · সদায় বিনামূলীয়া · কোনো ক্লাউড নাই
 fresh_book_khaynjo	নতুনকৈ = খালী মেনু (পাছত মেনুত ব্যঞ্জন যোগ কৰক)। বহী = তলত আৰম্ভণিৰ বস্তু আৰু কোনে আপোনাৰ ধৰুৱা লিখক।
 fresh_selected	Fresh বাছনি — কেটালগ খালী থাকিব। সাজু হ’লে Done টিপক।
+owner_ready	মালিক সাজু — আপোনাৰ দোকান ছেট আপ কৰক
+shop_ready	দোকান সাজু — আপোনাৰ বহী খোলা হ’ল
 gross_word	মুঠ (গ্ৰছ)
 how_start	আপুনি কেনেকৈ আৰম্ভ কৰিব বিচাৰে?
 kot_print_help_khaynjo	যেতিয়া KOT পঠিওৱা হয় — কাউণ্টাৰৰ পৰা বা ৱেটাৰৰ ডিভাইচৰ পৰা — পাকঘৰৰ কাগজ ইয়াত নিজে নিজে ছাপ হয়।
@@ -1495,28 +1517,6 @@ items_tmpl_heading	সামগ্ৰী টেমপ্লেট
 items_tmpl_help	আপোনাৰ মেনুৰ বাবে ব্যঞ্জন, শ্ৰেণী আৰু ফটো। দোকানৰ ছেটিং আৰু কৰ্মচাৰী যিদৰে আছে তেনেদৰেই থাকে।
 public_tmpl_help	যিকোনো লোকে ডাউনলোড কৰিব পৰা আৰম্ভণি মেনু। এবাৰ ইণ্টাৰনেট লাগে।
 private_tmpl_help	আপোনাৰ Khaynjo যোগাযোগৰ পৰা পোৱা ১২-অংকৰ ক'ডেৰে সুৰক্ষিত গ্ৰাহক মেনু।
-settings_sec_sms	স্থানীয় SMS
-sms_local_help	ফোনত: SMS Gateway খুলক, নতুন এপক অনুমতি দিয়ক, ৬টা সংখ্যাৰ ক'ড ইয়াত দিয়ক। একে Wi-Fi। ফোন নুমিলিলে SMS শাৰীত থাকে, কাউণ্টাৰ চলি থাকে।
-sms_local_code_ph	৬টা সংখ্যাৰ অনুমতি ক'ড
-sms_local_pair	ফোন যোৰা লাগাওক
-sms_local_forget	ফোন পাহৰক
-sms_local_unpaired	কোনো ফোন যোৰা হোৱা নাই — SMS শাৰীত থাকে
-sms_local_paired	যোৰা হ'ল: {url}
-sms_local_server_only	দোকানৰ ডিভাইচত SMS ফোন যোৰা লাগাওক
-sms_local_pairing	Wi-Fiত ফোন বিচাৰি আছে...
-sms_local_paired_ok	ফোন যোৰা হ'ল। শাৰীৰ SMS যাব।
-sms_local_forgotten	SMS ফোন পাহৰিলে। বাৰ্তা শাৰীত থাকিব।
-sms_local_bad_code	SMS Gatewayৰ ৬টা সংখ্যাৰ ক'ড দিয়ক
-sms_local_busy	ফোন ইতিমধ্যে বিচাৰি আছে
-sms_local_not_allowed	SMS যোৰা সলনি কৰিব নোৱাৰি
-cloud_shop	ক্লাউড দোকান
-cloud_sign_out	ছাইন আউট
-cloud_signed_out	ছাইন আউট কৰা হ'ল। এতিয়াৰ পৰা এই দোকানখন এই ডিভাইচৰ পৰা ছিংক নহ'ব; ক্লাউডত থকা ইয়াৰ কপিটো ৰখা হৈছে।
-owner_ready	মালিক সাজু — আপোনাৰ দোকান ছেট আপ কৰক
-shop_ready	দোকান সাজু — আপোনাৰ বহী খোলা হ’ল
-cloud_sign_out_shop_device	দোকানৰ ডিভাইচত দোকানখন ছাইন আউট কৰক
-cloud_sign_out_owner_only	কেৱল মালিকে এই দোকানখন খায়নজো ক্লাউডৰ পৰা ছাইন আউট কৰিব পাৰে
-cloud_sign_out_nothing	এই দোকানখন খায়নজো ক্লাউডত ছাইন ইন কৰা নাই
 msg_storage_not_ready	ষ্ট'ৰেজ সাজু নহয়
 msg_storage_restart	ষ্ট'ৰেজ সাজু নহয় — এপটো পুনৰ আৰম্ভ কৰক
 msg_staff_name_needed	কৰ্মচাৰীৰ নাম বা লগইন আইডি লিখক, নহয় তালিকাৰ পৰা বাছক
@@ -1749,7 +1749,6 @@ msg_right_reprint	বিল পুনৰ ছপা কৰা
 msg_right_discount	ৰেহাই দিয়া
 msg_table_not_found	টেবুল পোৱা নগ'ল
 msg_kitchen_not_allowed	এই পাকঘৰ ব্যৱহাৰৰ অনুমতি নাই: {name}
-msg_tables_kitchen_off	পাকঘৰলৈ টিকট পঠিয়াবলৈ «ছেটিংছ»ত «টেবুল আৰু পাকঘৰ» অন কৰক
 msg_nothing_new_to_send	পঠিয়াবলৈ নতুন একো নাই — প্ৰথমে বস্তুত টিপক
 msg_no_combo_scheme	এই বস্তুৰ বাবে কোনো নিৰ্দিষ্ট কম্বো আঁচনি নাই
 msg_combo_item_not_found	কম্বোৰ বস্তু পোৱা নগ'ল
@@ -1789,6 +1788,49 @@ msg_owner_business_day	কেৱল মালিকে ব্যৱসায়�
 msg_item_not_found	বস্তু পোৱা নগ'ল
 msg_open_report_first	প্ৰথমে এটা প্ৰতিবেদন খোলক
 msg_csv_copied	CSV কপি হ'ল — আপোনাৰ স্প্ৰেডশ্বীটত পেষ্ট কৰক
+msg_not_allowed_add_parties	পাৰ্টি যোগ কৰাৰ অনুমতি নাই
+msg_not_allowed_edit_parties	পাৰ্টি সম্পাদনাৰ অনুমতি নাই
+msg_not_allowed_delete_parties	পাৰ্টি মচাৰ অনুমতি নাই
+msg_not_allowed_credit_limits	ক্ৰেডিট সীমা নিৰ্ধাৰণৰ অনুমতি নাই
+msg_not_allowed_settle_payables	প্ৰদেয় চুক্তি নিষ্পত্তিৰ অনুমতি নাই
+msg_not_allowed_crm	CRM অভিযান চলোৱাৰ অনুমতি নাই
+msg_not_allowed_manage_items	বস্তু পৰিচালনাৰ অনুমতি নাই
+msg_not_allowed_import_parties	পাৰ্টি আমদানিৰ অনুমতি নাই
+msg_not_allowed_import_menu	মেনু CSV আমদানিৰ অনুমতি নাই
+msg_not_allowed_import_aggregator	এগ্ৰিগেটৰ অৰ্ডাৰ আমদানিৰ অনুমতি নাই
+msg_not_allowed_change_stock	ষ্টক সলনিৰ অনুমতি নাই
+msg_not_allowed_record_purchases	ক্ৰয় লিপিবদ্ধৰ অনুমতি নাই
+msg_not_allowed_bill_format	বিল ফৰ্মেট সলনিৰ অনুমতি নাই
+msg_not_allowed_kot_format	KOT ফৰ্মেট সলনিৰ অনুমতি নাই
+msg_not_allowed_datetime_appearance	তাৰিখ আৰু সময়ৰ ৰূপ সলনিৰ অনুমতি নাই
+msg_not_allowed_manage_schemes	যোজনা পৰিচালনাৰ অনুমতি নাই
+msg_not_allowed_manage_tables	টেবুল পৰিচালনাৰ অনুমতি নাই
+msg_not_allowed_manage_stations	কিচন ষ্টেচন পৰিচালনাৰ অনুমতি নাই
+msg_not_allowed_manage_waitlist	প্ৰতীক্ষা তালিকা পৰিচালনাৰ অনুমতি নাই
+msg_not_allowed_reconcile_bank	বেংক লেনদেন মিলোৱাৰ অনুমতি নাই
+msg_not_allowed_manage_units	একক পৰিচালনাৰ অনুমতি নাই
+msg_not_allowed_kot_autoprint	KOT অটো-প্ৰিণ্ট সলনিৰ অনুমতি নাই
+msg_not_allowed_sidebar	ছাইডবাৰ সলনিৰ অনুমতি নাই
+msg_not_allowed_bill_print_size	বিল প্ৰিণ্ট আকাৰ সলনিৰ অনুমতি নাই
+msg_not_allowed_content_width	বিষয়বস্তুৰ প্ৰস্থ সলনিৰ অনুমতি নাই
+msg_not_allowed_test_page	পৰীক্ষা পৃষ্ঠা প্ৰিণ্ট কৰাৰ অনুমতি নাই
+msg_not_allowed_history_clearing	ইতিহাস পৰিষ্কাৰ সলনিৰ অনুমতি নাই
+msg_not_allowed_save_backup	বেকআপ কপি সংৰক্ষণৰ অনুমতি নাই
+msg_not_allowed_create_backup	বেকআপ সৃষ্টিৰ অনুমতি নাই
+msg_owner_currency	কেৱল মালিকে মুদ্ৰা সলনি কৰিব পাৰে
+msg_owner_cloud_wipe	কেৱল মালিকে ক্লাউড ৱাইপ নীতি নিৰ্ধাৰণ কৰিব পাৰে
+msg_owner_country_pack	কেৱল মালিকে দেশৰ পেক সলনি কৰিব পাৰে
+msg_owner_tax_pricing	কেৱল মালিকে কৰ মূল্য নিৰ্ধাৰণ সলনি কৰিব পাৰে
+msg_owner_tax_labels	কেৱল মালিকে টিলত কৰ লেবেল সলনি কৰিব পাৰে
+msg_owner_tax_invoice	কেৱল মালিকে টিলত কৰ ইনভইচ সলনি কৰিব পাৰে
+msg_owner_payment_methods	কেৱল মালিকে পৰিশোধৰ উপায় সলনি কৰিব পাৰে
+msg_owner_business_id	কেৱল মালিকে ব্যৱসায়িক আইডি নিৰ্ধাৰণ কৰিব পাৰে
+msg_owner_upi	কেৱল মালিকে UPI বিৱৰণ সলনি কৰিব পাৰে
+msg_owner_payment_qr	কেৱল মালিকে পৰিশোধ QR সলনি কৰিব পাৰে
+msg_owner_emergency_unlock_set	কেৱল মালিকে জৰুৰীকালীন আনলক PIN নিৰ্ধাৰণ কৰিব পাৰে
+msg_owner_emergency_unlock_clear	কেৱল মালিকে জৰুৰীকালীন আনলক PIN মচিব পাৰে
+msg_owner_emergency_server_set	কেৱল মালিকে জৰুৰীকালীন চাৰ্ভাৰ লগইন নিৰ্ধাৰণ কৰিব পাৰে
+msg_owner_emergency_server_clear	কেৱল মালিকে জৰুৰীকালীন চাৰ্ভাৰ লগইন মচিব পাৰে
 msg_cloud_unreachable	খায়নজো ক্লাউডলৈ সংযোগ হোৱা নাই — ইণ্টাৰনেট সংযোগ চাওক
 msg_ap_paid	AP {amount} পৰিশোধ কৰা হ'ল
 waiter_call_clear	ৱেইটাৰক মতাটো আঁতৰাওক

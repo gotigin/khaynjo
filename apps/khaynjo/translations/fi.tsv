@@ -212,6 +212,20 @@ snack_secs_ph	Sekuntia (3–60, oletus 10)
 snack_secs_save	Tallenna ilmoitusaika
 snack_secs_saved	Ilmoitusaika tallennettu — {n} sekuntia
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Paikallinen SMS
+sms_local_help	Puhelimessa: avaa SMS Gateway, salli uusi sovellus ja kirjoita 6-numeroinen koodi. Sama Wi-Fi. Ilman puhelinta SMS jää jonoon ja tiski jatkaa.
+sms_local_code_ph	6-numeroinen sallimiskoodi
+sms_local_pair	Parita puhelin
+sms_local_forget	Unohda puhelin
+sms_local_unpaired	Ei paritettua puhelinta — SMS jää jonoon
+sms_local_paired	Paritettu: {url}
+sms_local_server_only	Parita SMS-puhelin myymälän laitteessa
+sms_local_pairing	Etsitään puhelinta Wi-Fi-verkosta...
+sms_local_paired_ok	Puhelin paritettu. Jonossa oleva SMS lähtee.
+sms_local_forgotten	SMS-puhelin unohdettu. Viestit jäävät jonoon.
+sms_local_bad_code	Kirjoita 6-numeroinen koodi SMS Gatewaysta
+sms_local_busy	Puhelinta etsitään jo
+sms_local_not_allowed	SMS-paritusta ei saa muuttaa
 whatsapp_cloud_help	Käytä omaa Meta WhatsApp Cloud API:asi. Luo System User -tunnus, jossa on whatsapp_business_messaging (hallintapaneelin väliaikaiset tunnukset vanhenevat). Tiedot pysyvät vain tällä palvelimella — eivät koskaan lisäkassoilla. ”Hyväksytty” tarkoittaa, että Meta otti pyynnön vastaan, ei sitä, että vieras sai viestin.
 whatsapp_phone_id_ph	Puhelinnumeron tunnus
 whatsapp_token_ph	Käyttöoikeustunnus (jätä tyhjäksi säilyttääksesi)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Lähetä WhatsAppilla
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Vieras on suostunut vastaanottamaan WhatsApp-viestejä. Pelkkä puhelinnumero ei ole suostumus.
 whatsapp_server_only	Määritä WhatsApp liikkeen palvelinlaitteessa
+settings_sec_cloud	Khaynjo tili
 settings_sec_backup	Varmuuskopio ja palautus
+settings_cloud_help	Kirjaudu tässä sähköpostilla ja salasanalla. Yhdistää tämän kaupan pilven reaaliaikaiseen synkronointiin. Omistajan PIN kysytään, jos kauppaa ei ole vielä yhdistetty.
 settings_sec_diag	Diagnostiikka
 settings_sec_privacy	Yksityisyys
 diag_privacy_help	Lokit pysyvät tällä laitteella. Salaisuuksia (PIN, salasanat) ei koskaan tallenneta. Paketin jakaminen laitteen ulkopuolelle vaatii joka kerta nimenomaisen hyväksyntäsi — ei myydä eikä luovuteta kolmansille.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Jos kyseisellä sähköpostilla on tili, palautuslinkki on tul
 cloud_welcome	Kirjautunut sisään nimellä {user} · {plan}
 cloud_created	Tili luotu. Tarkista sähköpostisi varmistaaksesi, milloin voit.
 cloud_cancel	Peruuttaa
-settings_sec_cloud	Khaynjo tili
-settings_cloud_help	Kirjaudu tässä sähköpostilla ja salasanalla. Yhdistää tämän kaupan pilven reaaliaikaiseen synkronointiin. Omistajan PIN kysytään, jos kauppaa ei ole vielä yhdistetty.
 cloud_phone_ph	Puhelin maatunnuksella (+91…)
 cloud_send_code	Lähetä koodi tekstiviestillä
 cloud_code_ph	6-numeroinen koodi
@@ -942,6 +956,12 @@ cloud_sending_code	Lähetetään koodia…
 cloud_code_sent	Koodi lähetetty numeroon {phone}. Syötä se alle.
 cloud_continue_with	Jatka palvelulla {provider}
 cloud_finish_in_browser	Viimeistele kirjautuminen palvelulla {provider} selaimessasi…
+cloud_shop	Pilvikauppa
+cloud_sign_out	Kirjaudu ulos
+cloud_signed_out	Olet kirjautunut ulos. Tätä kauppaa ei enää synkronoida tästä laitteesta; sen kopio pilvessä säilyy.
+cloud_sign_out_shop_device	Kirjaa liike ulos liikkeen laitteella
+cloud_sign_out_owner_only	Vain omistaja voi kirjata tämän liikkeen ulos Khaynjo-pilvestä
+cloud_sign_out_nothing	Tämä liike ei ole kirjautunut Khaynjo-pilveen
 unmark	Poista merkintä
 update_my_password	Päivitä salasanani
 update_my_pin	Päivitä kirjautumiseni
@@ -1010,6 +1030,8 @@ feature_access_help	Mitä he voivat avata — valinnainen; yllä oleva tehtävä
 footer_local	Paikallinen SQLite · Ilmainen ikuisesti · Ei pilveä
 fresh_book_khaynjo	Tyhjä = tyhjä ruokalista (lisää annokset myöhemmin ruokalistassa). Kirja = kirjoita alkutuotteet ja kuka on sinulle velkaa alle.
 fresh_selected	Tyhjä valittu — luettelo pysyy tyhjänä. Napauta Valmis kun olet valmis.
+owner_ready	Omistaja valmis — määritä liikkeesi
+shop_ready	Liike valmis — kirjasi ovat auki
 gross_word	Brutto
 how_start	Miten haluat aloittaa?
 kot_print_help_khaynjo	Kun päällä, kukin keittiö tulostaa oman KOT-paperinsa heti kun lähetät.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Tuotemallit
 items_tmpl_help	Ruoat, kategoriat ja kuvat ruokalistallesi. Myymälän asetukset ja henkilökunta pysyvät ennallaan.
 public_tmpl_help	Aloitusruokalistat, jotka kuka tahansa voi ladata. Internet tarvitaan kerran.
 private_tmpl_help	Asiakasruokalistat, jotka avataan Khaynjo-yhteyshenkilösi 12-numeroisella koodilla.
-settings_sec_sms	Paikallinen SMS
-sms_local_help	Puhelimessa: avaa SMS Gateway, salli uusi sovellus ja kirjoita 6-numeroinen koodi. Sama Wi-Fi. Ilman puhelinta SMS jää jonoon ja tiski jatkaa.
-sms_local_code_ph	6-numeroinen sallimiskoodi
-sms_local_pair	Parita puhelin
-sms_local_forget	Unohda puhelin
-sms_local_unpaired	Ei paritettua puhelinta — SMS jää jonoon
-sms_local_paired	Paritettu: {url}
-sms_local_server_only	Parita SMS-puhelin myymälän laitteessa
-sms_local_pairing	Etsitään puhelinta Wi-Fi-verkosta...
-sms_local_paired_ok	Puhelin paritettu. Jonossa oleva SMS lähtee.
-sms_local_forgotten	SMS-puhelin unohdettu. Viestit jäävät jonoon.
-sms_local_bad_code	Kirjoita 6-numeroinen koodi SMS Gatewaysta
-sms_local_busy	Puhelinta etsitään jo
-sms_local_not_allowed	SMS-paritusta ei saa muuttaa
-cloud_shop	Pilvikauppa
-cloud_sign_out	Kirjaudu ulos
-cloud_signed_out	Olet kirjautunut ulos. Tätä kauppaa ei enää synkronoida tästä laitteesta; sen kopio pilvessä säilyy.
-owner_ready	Omistaja valmis — määritä liikkeesi
-shop_ready	Liike valmis — kirjasi ovat auki
-cloud_sign_out_shop_device	Kirjaa liike ulos liikkeen laitteella
-cloud_sign_out_owner_only	Vain omistaja voi kirjata tämän liikkeen ulos Khaynjo-pilvestä
-cloud_sign_out_nothing	Tämä liike ei ole kirjautunut Khaynjo-pilveen
 msg_storage_not_ready	Tallennustila ei ole valmis
 msg_storage_restart	Tallennustila ei ole valmis — käynnistä sovellus uudelleen
 msg_staff_name_needed	Kirjoita työntekijän nimi tai käyttäjänimi tai valitse luettelosta
@@ -1749,7 +1749,6 @@ msg_right_reprint	Laskun tulostaminen uudelleen
 msg_right_discount	Alennuksen antaminen
 msg_table_not_found	Pöytää ei löytynyt
 msg_kitchen_not_allowed	Keittiön käyttö ei ole sallittu: {name}
-msg_tables_kitchen_off	Ota «Pöydät ja keittiö» käyttöön kohdassa «Asetukset», jotta voit lähettää keittiölipukkeita
 msg_nothing_new_to_send	Ei mitään uutta lähetettävää — napauta ensin tuotteita
 msg_no_combo_scheme	Tuotteelle ei ole kiinteää yhdistelmätarjousta
 msg_combo_item_not_found	Yhdistelmän tuotetta ei löytynyt
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Vain omistaja voi muuttaa liiketoimintapäivää
 msg_item_not_found	Tuotetta ei löytynyt
 msg_open_report_first	Avaa ensin raportti
 msg_csv_copied	CSV kopioitu — liitä se taulukkolaskentaan
+msg_not_allowed_add_parties	Ei oikeutta lisätä osapuolia
+msg_not_allowed_edit_parties	Ei oikeutta muokata osapuolia
+msg_not_allowed_delete_parties	Ei oikeutta poistaa osapuolia
+msg_not_allowed_credit_limits	Ei oikeutta asettaa luottorajoja
+msg_not_allowed_settle_payables	Ei oikeutta maksaa velkoja
+msg_not_allowed_crm	Ei oikeutta käynnistää CRM-kampanjoita
+msg_not_allowed_manage_items	Ei oikeutta hallita tuotteita
+msg_not_allowed_import_parties	Ei oikeutta tuoda osapuolia
+msg_not_allowed_import_menu	Ei oikeutta tuoda ruokalistan CSV:tä
+msg_not_allowed_import_aggregator	Ei oikeutta tuoda aggregaattoritilauksia
+msg_not_allowed_change_stock	Ei oikeutta muuttaa varastoa
+msg_not_allowed_record_purchases	Ei oikeutta kirjata ostoja
+msg_not_allowed_bill_format	Ei oikeutta muuttaa laskun muotoa
+msg_not_allowed_kot_format	Ei oikeutta muuttaa KOT-muotoa
+msg_not_allowed_datetime_appearance	Ei oikeutta muuttaa päivämäärän ja kellonajan ulkoasua
+msg_not_allowed_manage_schemes	Ei oikeutta hallita kaavoja
+msg_not_allowed_manage_tables	Ei oikeutta hallita pöytiä
+msg_not_allowed_manage_stations	Ei oikeutta hallita keittiöasemia
+msg_not_allowed_manage_waitlist	Ei oikeutta hallita jonotuslistaa
+msg_not_allowed_reconcile_bank	Ei oikeutta täsmäyttää pankkitapahtumia
+msg_not_allowed_manage_units	Ei oikeutta hallita yksiköitä
+msg_not_allowed_kot_autoprint	Ei oikeutta muuttaa KOT-automaattitulostusta
+msg_not_allowed_sidebar	Ei oikeutta muuttaa sivupalkkia
+msg_not_allowed_bill_print_size	Ei oikeutta muuttaa laskun tulostuskokoa
+msg_not_allowed_content_width	Ei oikeutta muuttaa sisällön leveyttä
+msg_not_allowed_test_page	Ei oikeutta tulostaa testisivua
+msg_not_allowed_history_clearing	Ei oikeutta muuttaa historian tyhjennystä
+msg_not_allowed_save_backup	Ei oikeutta tallentaa varmuuskopiota
+msg_not_allowed_create_backup	Ei oikeutta luoda varmuuskopiota
+msg_owner_currency	Vain omistaja voi muuttaa valuuttaa
+msg_owner_cloud_wipe	Vain omistaja voi asettaa pilven poistokäytännön
+msg_owner_country_pack	Vain omistaja voi muuttaa maakoodipakettia
+msg_owner_tax_pricing	Vain omistaja voi muuttaa verohinnoittelua
+msg_owner_tax_labels	Vain omistaja voi muuttaa verotunnisteita kassalla
+msg_owner_tax_invoice	Vain omistaja voi muuttaa verolaskua kassalla
+msg_owner_payment_methods	Vain omistaja voi muuttaa maksutapoja
+msg_owner_business_id	Vain omistaja voi asettaa yritystunnuksen
+msg_owner_upi	Vain omistaja voi muuttaa UPI-tietoja
+msg_owner_payment_qr	Vain omistaja voi muuttaa maksu-QR:ää
+msg_owner_emergency_unlock_set	Vain omistaja voi asettaa hätäavauksen PIN-koodin
+msg_owner_emergency_unlock_clear	Vain omistaja voi poistaa hätäavauksen PIN-koodin
+msg_owner_emergency_server_set	Vain omistaja voi asettaa hätäpalvelimen kirjautumisen
+msg_owner_emergency_server_clear	Vain omistaja voi poistaa hätäpalvelimen kirjautumisen
 msg_cloud_unreachable	Khaynjo-pilveen ei saada yhteyttä — tarkista internetyhteys
 msg_ap_paid	AP maksettu: {amount}
 waiter_call_clear	Kuittaa tarjoilijakutsu

@@ -212,6 +212,20 @@ snack_secs_ph	Секунди (3–60, стандардно 10)
 snack_secs_save	Заштедете време за предупредување
 snack_secs_saved	Зачувано време на предупредување — {n} секунди
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Локален SMS
+sms_local_help	На телефонот: отворете SMS Gateway, дозволете нова апликација, внесете 6-цифрен код. Иста Wi-Fi. Без телефон SMS останува во ред, а шалтерот работи.
+sms_local_code_ph	6-цифрен код за дозвола
+sms_local_pair	Спари го телефонот
+sms_local_forget	Заборави го телефонот
+sms_local_unpaired	Нема спарен телефон — SMS останува во ред
+sms_local_paired	Спарено: {url}
+sms_local_server_only	Спарете го SMS телефонот на уредот на продавницата
+sms_local_pairing	Се бара телефонот на Wi-Fi...
+sms_local_paired_ok	Телефонот е спарен. SMS од редот ќе тргне.
+sms_local_forgotten	SMS телефонот е заборавен. Пораките остануваат во ред.
+sms_local_bad_code	Внесете го 6-цифрениот код од SMS Gateway
+sms_local_busy	Телефонот веќе се бара
+sms_local_not_allowed	Не смее да се менува SMS спарувањето
 whatsapp_cloud_help	Користете свој Meta WhatsApp Cloud API. Направете System User токен со whatsapp_business_messaging (привремените токени од контролната табла истекуваат). Податоците остануваат само на овој сервер — никогаш на дополнителните каси. „Прифатено“ значи дека Meta го презеде барањето, а не дека гостинот го примил.
 whatsapp_phone_id_ph	ID на телефонскиот број
 whatsapp_token_ph	Токен за пристап (оставете празно за да остане истиот)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Испрати преку WhatsApp
 whatsapp_consent	WhatsApp ОК
 whatsapp_consent_help	Гостинот се согласи да прима WhatsApp пораки. Само телефонски број не е согласност.
 whatsapp_server_only	Поставете го WhatsApp на серверскиот уред на продавницата
+settings_sec_cloud	Сметка Khaynjo
 settings_sec_backup	Бекап и обновување
+settings_cloud_help	Најавете се тука со е-пошта и лозинка. Ја поврзува оваа продавница за синхронизација со облак во живо. PIN на сопственикот се бара ако продавницата сè уште не е поврзана.
 settings_sec_diag	Дијагностика
 settings_sec_privacy	Приватност
 diag_privacy_help	Дневниците остануваат на овој уред. Тајните (PIN, лозинки) никогаш не се зачувуваат. За споделување пакет надвор од уредот, потребно е вашето експлицитно одобрение секој пат - никогаш не се продава или дава на трети страни.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Ако таа е-пошта има сметка, врскат�
 cloud_welcome	Најавени како {user} · {plan}
 cloud_created	Сметката е создадена. Проверете ја е-поштата за потврда кога можете.
 cloud_cancel	Откажи
-settings_sec_cloud	Сметка Khaynjo
-settings_cloud_help	Најавете се тука со е-пошта и лозинка. Ја поврзува оваа продавница за синхронизација со облак во живо. PIN на сопственикот се бара ако продавницата сè уште не е поврзана.
 cloud_phone_ph	Телефон со код на земја (+91…)
 cloud_send_code	Испрати ми код преку SMS
 cloud_code_ph	6-цифрен код
@@ -942,6 +956,12 @@ cloud_sending_code	Испраќање код…
 cloud_code_sent	Кодот е испратен на {phone}. Внесете го подолу.
 cloud_continue_with	Продолжи со {provider}
 cloud_finish_in_browser	Завршете ја најавата со {provider} во прелистувачот…
+cloud_shop	Продавница во облак
+cloud_sign_out	Одјава
+cloud_signed_out	Одјавени сте. Оваа продавница повеќе не се синхронизира од овој уред; нејзината копија во облакот останува зачувана.
+cloud_sign_out_shop_device	Одјавете ја продавницата на уредот на продавницата
+cloud_sign_out_owner_only	Само сопственикот може да ја одјави оваа продавница од облакот на Khaynjo
+cloud_sign_out_nothing	Оваа продавница не е најавена во облакот на Khaynjo
 unmark	Отстрани ознака
 update_my_password	Ажурирај ја мојата лозинка
 update_my_pin	Ажурирај го моето најавување
@@ -1010,6 +1030,8 @@ feature_access_help	Што можат да отворат - опционално
 footer_local	Локално SQLite · Бесплатно засекогаш · Нулта облак
 fresh_book_khaynjo	Свежо = празно мени (додајте јадења подоцна во Менито). Леџер = напишете ставки за отворање на менито и кој ви должи подолу.
 fresh_selected	Свежо избран - каталогот останува празен. Допрете Готово кога сте подготвени.
+owner_ready	Сопственикот е подготвен — поставете ја вашата продавница
+shop_ready	Продавницата е подготвена — вашите книги се отворени
 gross_word	Бруто
 how_start	Како сакате да започнете?
 kot_print_help_khaynjo	Кога е вклучено, секоја кујна печати своја KOT хартија веднаш штом ќе испратите.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Шаблони за артикли
 items_tmpl_help	Јадења, категории и фотографии за вашето мени. Поставките на продавницата и персоналот остануваат исти.
 public_tmpl_help	Почетни менија што секој може да ги преземе. Потребен е интернет еднаш.
 private_tmpl_help	Клиентски менија заклучени со 12-цифрен код од вашиот контакт во Khaynjo.
-settings_sec_sms	Локален SMS
-sms_local_help	На телефонот: отворете SMS Gateway, дозволете нова апликација, внесете 6-цифрен код. Иста Wi-Fi. Без телефон SMS останува во ред, а шалтерот работи.
-sms_local_code_ph	6-цифрен код за дозвола
-sms_local_pair	Спари го телефонот
-sms_local_forget	Заборави го телефонот
-sms_local_unpaired	Нема спарен телефон — SMS останува во ред
-sms_local_paired	Спарено: {url}
-sms_local_server_only	Спарете го SMS телефонот на уредот на продавницата
-sms_local_pairing	Се бара телефонот на Wi-Fi...
-sms_local_paired_ok	Телефонот е спарен. SMS од редот ќе тргне.
-sms_local_forgotten	SMS телефонот е заборавен. Пораките остануваат во ред.
-sms_local_bad_code	Внесете го 6-цифрениот код од SMS Gateway
-sms_local_busy	Телефонот веќе се бара
-sms_local_not_allowed	Не смее да се менува SMS спарувањето
-cloud_shop	Продавница во облак
-cloud_sign_out	Одјава
-cloud_signed_out	Одјавени сте. Оваа продавница повеќе не се синхронизира од овој уред; нејзината копија во облакот останува зачувана.
-owner_ready	Сопственикот е подготвен — поставете ја вашата продавница
-shop_ready	Продавницата е подготвена — вашите книги се отворени
-cloud_sign_out_shop_device	Одјавете ја продавницата на уредот на продавницата
-cloud_sign_out_owner_only	Само сопственикот може да ја одјави оваа продавница од облакот на Khaynjo
-cloud_sign_out_nothing	Оваа продавница не е најавена во облакот на Khaynjo
 msg_storage_not_ready	Складиштето не е подготвено
 msg_storage_restart	Складиштето не е подготвено — рестартирајте ја апликацијата
 msg_staff_name_needed	Внесете име на вработен или корисничко име, или изберете од листата
@@ -1749,7 +1749,6 @@ msg_right_reprint	Повторно печатење на сметката
 msg_right_discount	Давање попуст
 msg_table_not_found	Масата не е пронајдена
 msg_kitchen_not_allowed	Немате дозвола да ја користите кујната: {name}
-msg_tables_kitchen_off	Вклучете „Трпезариски маси и кујна“ во „Поставки“ за да испраќате кујнски билети
 msg_nothing_new_to_send	Нема ништо ново за испраќање — прво допрете ставки
 msg_no_combo_scheme	Нема фиксно комбо за таа ставка
 msg_combo_item_not_found	Ставката од комбото не е пронајдена
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Само сопственикот може да го ме
 msg_item_not_found	Ставката не е пронајдена
 msg_open_report_first	Прво отворете извештај
 msg_csv_copied	CSV е копиран — залепете го во табелата
+msg_not_allowed_add_parties	Немате дозвола да додавате страни
+msg_not_allowed_edit_parties	Немате дозвола да уредувате страни
+msg_not_allowed_delete_parties	Немате дозвола да бришете страни
+msg_not_allowed_credit_limits	Немате дозвола да поставувате кредитни лимити
+msg_not_allowed_settle_payables	Немате дозвола да ги подмирувате обврските
+msg_not_allowed_crm	Немате дозвола да водите CRM кампањи
+msg_not_allowed_manage_items	Немате дозвола да управувате со ставки
+msg_not_allowed_import_parties	Немате дозвола да увезувате страни
+msg_not_allowed_import_menu	Немате дозвола да увезувате мени CSV
+msg_not_allowed_import_aggregator	Немате дозвола да увезувате нарачки од агрегатор
+msg_not_allowed_change_stock	Немате дозвола да ја менувате залихата
+msg_not_allowed_record_purchases	Немате дозвола да евидентирате набавки
+msg_not_allowed_bill_format	Немате дозвола да го менувате форматот на сметката
+msg_not_allowed_kot_format	Немате дозвола да го менувате KOT форматот
+msg_not_allowed_datetime_appearance	Немате дозвола да го менувате изгледот на датум и време
+msg_not_allowed_manage_schemes	Немате дозвола да управувате со шеми
+msg_not_allowed_manage_tables	Немате дозвола да управувате со маси
+msg_not_allowed_manage_stations	Немате дозвола да управувате со кујнски станици
+msg_not_allowed_manage_waitlist	Немате дозвола да управувате со листата на чекање
+msg_not_allowed_reconcile_bank	Немате дозвола да усогласувате банкарски движења
+msg_not_allowed_manage_units	Немате дозвола да управувате со единици
+msg_not_allowed_kot_autoprint	Немате дозвола да го менувате KOT автоматско печатење
+msg_not_allowed_sidebar	Немате дозвола да ја менувате страничната лента
+msg_not_allowed_bill_print_size	Немате дозвола да го менувате форматот на печатење на сметката
+msg_not_allowed_content_width	Немате дозвола да ја менувате ширината на содржината
+msg_not_allowed_test_page	Немате дозвола да печатите тест страница
+msg_not_allowed_history_clearing	Немате дозвола да го менувате чистењето на историјата
+msg_not_allowed_save_backup	Немате дозвола да зачувате резервна копија
+msg_not_allowed_create_backup	Немате дозвола да направите резервна копија
+msg_owner_currency	Само сопственикот може да ја менува валутата
+msg_owner_cloud_wipe	Само сопственикот може да ја постави политиката за бришење во облак
+msg_owner_country_pack	Само сопственикот може да го менува пакетот за држава
+msg_owner_tax_pricing	Само сопственикот може да ги менува даночните цени
+msg_owner_tax_labels	Само сопственикот може да ги менува даночните етикети на касата
+msg_owner_tax_invoice	Само сопственикот може да ја менува даночната фактура на касата
+msg_owner_payment_methods	Само сопственикот може да ги менува начините на плаќање
+msg_owner_business_id	Само сопственикот може да го постави id на бизнисот
+msg_owner_upi	Само сопственикот може да ги менува UPI податоците
+msg_owner_payment_qr	Само сопственикот може да го менува QR за плаќање
+msg_owner_emergency_unlock_set	Само сопственикот може да го постави хитниот PIN за отклучување
+msg_owner_emergency_unlock_clear	Само сопственикот може да го исчисти хитниот PIN за отклучување
+msg_owner_emergency_server_set	Само сопственикот може да го постави хитниот серверски пријав
+msg_owner_emergency_server_clear	Само сопственикот може да го исчисти хитниот серверски пријав
 msg_cloud_unreachable	Облакот на Khaynjo е недостапен — проверете ја интернет врската
 msg_ap_paid	Платено АП: {amount}
 waiter_call_clear	Затворете го повикот за келнер

@@ -212,6 +212,20 @@ snack_secs_ph	ثانیه (۳–۶۰، پیش‌فرض ۱۰)
 snack_secs_save	ذخیره زمان هشدار
 snack_secs_saved	زمان هشدار ذخیره شد — {n} ثانیه
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	پیامک محلی
+sms_local_help	در گوشی: SMS Gateway را باز کنید، به برنامه تازه اجازه دهید و کد ۶ رقمی را اینجا بنویسید. همان Wi-Fi. اگر گوشی جفت نشده باشد پیامک در صف می‌ماند و پیشخوان کار می‌کند.
+sms_local_code_ph	کد اجازه ۶ رقمی
+sms_local_pair	جفت کردن گوشی
+sms_local_forget	فراموش کردن گوشی
+sms_local_unpaired	گوشی جفت نشده — پیامک در صف می‌ماند
+sms_local_paired	جفت شد: {url}
+sms_local_server_only	گوشی پیامک را روی دستگاه فروشگاه جفت کنید
+sms_local_pairing	در حال یافتن گوشی در Wi-Fi...
+sms_local_paired_ok	گوشی جفت شد. پیامک صف فرستاده می‌شود.
+sms_local_forgotten	گوشی پیامک فراموش شد. پیام‌ها در صف می‌مانند.
+sms_local_bad_code	کد ۶ رقمی SMS Gateway را وارد کنید
+sms_local_busy	گوشی از پیش در حال یافتن است
+sms_local_not_allowed	تغییر جفت‌سازی پیامک مجاز نیست
 whatsapp_cloud_help	از Meta WhatsApp Cloud API خودتان استفاده کنید. یک توکن System User با whatsapp_business_messaging بسازید (توکن‌های موقت داشبورد منقضی می‌شوند). این اطلاعات فقط روی همین سرور می‌ماند — هرگز روی صندوق‌های اضافه نمی‌رود. «پذیرفته شد» یعنی Meta درخواست را گرفته است، نه اینکه مهمان پیام را دریافت کرده باشد.
 whatsapp_phone_id_ph	شناسهٔ شماره تلفن
 whatsapp_token_ph	توکن دسترسی (برای نگه داشتن همان، خالی بگذارید)
@@ -226,7 +240,9 @@ whatsapp_send_bill	ارسال با WhatsApp
 whatsapp_consent	WhatsApp تأیید
 whatsapp_consent_help	مهمان با دریافت پیام‌های WhatsApp موافقت کرده است. داشتن شماره تلفن به‌تنهایی رضایت نیست.
 whatsapp_server_only	WhatsApp را روی دستگاه سرور فروشگاه تنظیم کنید
+settings_sec_cloud	حساب Khaynjo
 settings_sec_backup	پشتیبان و بازیابی
+settings_cloud_help	اینجا با ایمیل و رمز عبور وارد شوید. این فروشگاه را برای همگام‌سازی زنده ابری متصل می‌کند. اگر فروشگاه هنوز متصل نباشد، PIN مالک پرسیده می‌شود.
 settings_sec_diag	عیب‌یابی
 settings_sec_privacy	حریم خصوصی
 diag_privacy_help	گزارش‌ها روی همین دستگاه می‌مانند. رازها (PIN، گذرواژه) هرگز ذخیره نمی‌شوند. بردن یک بسته از دستگاه هر بار به تأیید صریح شما نیاز دارد — هرگز فروخته یا به دیگران داده نمی‌شود.
@@ -932,8 +948,6 @@ cloud_forgot_sent	اگر آن ایمیل حساب داشته باشد، پیون
 cloud_welcome	وارد شده به‌عنوان {user} · {plan}
 cloud_created	حساب ساخته شد. وقتی توانستید ایمیل را برای تأیید بررسی کنید.
 cloud_cancel	لغو
-settings_sec_cloud	حساب Khaynjo
-settings_cloud_help	اینجا با ایمیل و رمز عبور وارد شوید. این فروشگاه را برای همگام‌سازی زنده ابری متصل می‌کند. اگر فروشگاه هنوز متصل نباشد، PIN مالک پرسیده می‌شود.
 cloud_phone_ph	تلفن با کد کشور (+91…)
 cloud_send_code	کد را برایم پیامک کن
 cloud_code_ph	کد ۶ رقمی
@@ -942,6 +956,12 @@ cloud_sending_code	در حال ارسال کد…
 cloud_code_sent	کد به {phone} ارسال شد. آن را در زیر وارد کنید.
 cloud_continue_with	ادامه با {provider}
 cloud_finish_in_browser	ورود با {provider} را در مرورگر خود تمام کنید…
+cloud_shop	فروشگاه ابری
+cloud_sign_out	خروج
+cloud_signed_out	از حساب خارج شدید. این فروشگاه دیگر از این دستگاه همگام‌سازی نمی‌شود؛ نسخه‌اش در ابر حفظ می‌شود.
+cloud_sign_out_shop_device	خروج فروشگاه را روی دستگاه فروشگاه انجام دهید
+cloud_sign_out_owner_only	فقط مالک می‌تواند این فروشگاه را از ابر Khaynjo خارج کند
+cloud_sign_out_nothing	این فروشگاه وارد ابر Khaynjo نشده است
 unmark	برداشتن علامت
 update_my_password	به‌روزرسانی گذرواژه من
 update_my_pin	به‌روزرسانی ورود من
@@ -1010,6 +1030,8 @@ feature_access_help	چه چیزهایی را می‌توانند باز کنند
 footer_local	SQLite محلی · همیشه رایگان · بدون ابر
 fresh_book_khaynjo	از نو = منوی خالی (غذا را بعداً در منو بیفزایید). دفتر = کالاهای آغازین و اینکه چه کسی به شما بدهکار است را پایین بنویسید.
 fresh_selected	از نو انتخاب شد — فهرست خالی می‌ماند. وقتی آماده بودید انجام شد را بزنید.
+owner_ready	مالک آماده است — فروشگاه خود را راه‌اندازی کنید
+shop_ready	فروشگاه آماده است — دفترهای شما باز است
 gross_word	ناخالص
 how_start	چگونه می‌خواهید شروع کنید؟
 kot_print_help_khaynjo	وقتی روشن است، هر آشپزخانه به محض فرستادن برگه KOT خودش را چاپ می‌کند.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	قالب‌های اقلام
 items_tmpl_help	غذاها، دسته‌ها و عکس‌ها برای منوی شما. تنظیمات فروشگاه و کارکنان همان‌طور که هستند می‌مانند.
 public_tmpl_help	منوهای آغازین که همه می‌توانند دانلود کنند. یک بار اینترنت لازم است.
 private_tmpl_help	منوهای مشتری که با کد ۱۲ رقمی از رابط Khaynjo شما قفل شده‌اند.
-settings_sec_sms	پیامک محلی
-sms_local_help	در گوشی: SMS Gateway را باز کنید، به برنامه تازه اجازه دهید و کد ۶ رقمی را اینجا بنویسید. همان Wi-Fi. اگر گوشی جفت نشده باشد پیامک در صف می‌ماند و پیشخوان کار می‌کند.
-sms_local_code_ph	کد اجازه ۶ رقمی
-sms_local_pair	جفت کردن گوشی
-sms_local_forget	فراموش کردن گوشی
-sms_local_unpaired	گوشی جفت نشده — پیامک در صف می‌ماند
-sms_local_paired	جفت شد: {url}
-sms_local_server_only	گوشی پیامک را روی دستگاه فروشگاه جفت کنید
-sms_local_pairing	در حال یافتن گوشی در Wi-Fi...
-sms_local_paired_ok	گوشی جفت شد. پیامک صف فرستاده می‌شود.
-sms_local_forgotten	گوشی پیامک فراموش شد. پیام‌ها در صف می‌مانند.
-sms_local_bad_code	کد ۶ رقمی SMS Gateway را وارد کنید
-sms_local_busy	گوشی از پیش در حال یافتن است
-sms_local_not_allowed	تغییر جفت‌سازی پیامک مجاز نیست
-cloud_shop	فروشگاه ابری
-cloud_sign_out	خروج
-cloud_signed_out	از حساب خارج شدید. این فروشگاه دیگر از این دستگاه همگام‌سازی نمی‌شود؛ نسخه‌اش در ابر حفظ می‌شود.
-owner_ready	مالک آماده است — فروشگاه خود را راه‌اندازی کنید
-shop_ready	فروشگاه آماده است — دفترهای شما باز است
-cloud_sign_out_shop_device	خروج فروشگاه را روی دستگاه فروشگاه انجام دهید
-cloud_sign_out_owner_only	فقط مالک می‌تواند این فروشگاه را از ابر Khaynjo خارج کند
-cloud_sign_out_nothing	این فروشگاه وارد ابر Khaynjo نشده است
 msg_storage_not_ready	پایگاه داده آماده نیست
 msg_storage_restart	پایگاه داده آماده نیست — برنامه را دوباره باز کنید
 msg_staff_name_needed	نام یا نام کاربری کارمند را بنویسید، یا از فهرست انتخاب کنید
@@ -1749,7 +1749,6 @@ msg_right_reprint	چاپ مجدد صورتحساب
 msg_right_discount	تخفیف دادن
 msg_table_not_found	میز پیدا نشد
 msg_kitchen_not_allowed	استفاده از آشپزخانه مجاز نیست: {name}
-msg_tables_kitchen_off	برای فرستادن برگه آشپزخانه، «میزها و آشپزخانه» را در «تنظیمات» روشن کنید
 msg_nothing_new_to_send	چیز تازه‌ای برای فرستادن نیست — اول روی کالاها بزنید
 msg_no_combo_scheme	برای این کالا طرح کمبوی ثابتی نیست
 msg_combo_item_not_found	کالای کمبو پیدا نشد
@@ -1789,6 +1788,49 @@ msg_owner_business_day	فقط مالک می‌تواند روز کاری را ت
 msg_item_not_found	کالا پیدا نشد
 msg_open_report_first	اول یک گزارش باز کنید
 msg_csv_copied	CSV رونوشت شد — در صفحه‌گسترده خود بچسبانید
+msg_not_allowed_add_parties	افزودن طرف‌ها مجاز نیست
+msg_not_allowed_edit_parties	ویرایش طرف‌ها مجاز نیست
+msg_not_allowed_delete_parties	حذف طرف‌ها مجاز نیست
+msg_not_allowed_credit_limits	تعیین سقف اعتبار مجاز نیست
+msg_not_allowed_settle_payables	تسویه بدهی‌ها مجاز نیست
+msg_not_allowed_crm	اجرای کمپین‌های CRM مجاز نیست
+msg_not_allowed_manage_items	مدیریت اقلام مجاز نیست
+msg_not_allowed_import_parties	وارد کردن طرف‌ها مجاز نیست
+msg_not_allowed_import_menu	وارد کردن CSV منو مجاز نیست
+msg_not_allowed_import_aggregator	وارد کردن سفارش‌های تجمیع‌کننده مجاز نیست
+msg_not_allowed_change_stock	تغییر موجودی مجاز نیست
+msg_not_allowed_record_purchases	ثبت خرید مجاز نیست
+msg_not_allowed_bill_format	تغییر قالب صورتحساب مجاز نیست
+msg_not_allowed_kot_format	تغییر قالب KOT مجاز نیست
+msg_not_allowed_datetime_appearance	تغییر نمایش تاریخ و زمان مجاز نیست
+msg_not_allowed_manage_schemes	مدیریت طرح‌ها مجاز نیست
+msg_not_allowed_manage_tables	مدیریت میزها مجاز نیست
+msg_not_allowed_manage_stations	مدیریت ایستگاه‌های آشپزخانه مجاز نیست
+msg_not_allowed_manage_waitlist	مدیریت لیست انتظار مجاز نیست
+msg_not_allowed_reconcile_bank	تطبیق تراکنش‌های بانکی مجاز نیست
+msg_not_allowed_manage_units	مدیریت واحدها مجاز نیست
+msg_not_allowed_kot_autoprint	تغییر چاپ خودکار KOT مجاز نیست
+msg_not_allowed_sidebar	تغییر نوار کناری مجاز نیست
+msg_not_allowed_bill_print_size	تغییر اندازه چاپ صورتحساب مجاز نیست
+msg_not_allowed_content_width	تغییر عرض محتوا مجاز نیست
+msg_not_allowed_test_page	چاپ صفحه آزمایشی مجاز نیست
+msg_not_allowed_history_clearing	تغییر پاک‌سازی تاریخچه مجاز نیست
+msg_not_allowed_save_backup	ذخیره نسخه پشتیبان مجاز نیست
+msg_not_allowed_create_backup	ایجاد نسخه پشتیبان مجاز نیست
+msg_owner_currency	فقط مالک می‌تواند ارز را تغییر دهد
+msg_owner_cloud_wipe	فقط مالک می‌تواند سیاست پاک‌سازی ابری را تعیین کند
+msg_owner_country_pack	فقط مالک می‌تواند بسته کشور را تغییر دهد
+msg_owner_tax_pricing	فقط مالک می‌تواند قیمت‌گذاری مالیاتی را تغییر دهد
+msg_owner_tax_labels	فقط مالک می‌تواند برچسب‌های مالیات روی صندوق را تغییر دهد
+msg_owner_tax_invoice	فقط مالک می‌تواند فاکتور مالیاتی روی صندوق را تغییر دهد
+msg_owner_payment_methods	فقط مالک می‌تواند روش‌های پرداخت را تغییر دهد
+msg_owner_business_id	فقط مالک می‌تواند شناسه کسب‌وکار را تعیین کند
+msg_owner_upi	فقط مالک می‌تواند جزئیات UPI را تغییر دهد
+msg_owner_payment_qr	فقط مالک می‌تواند QR پرداخت را تغییر دهد
+msg_owner_emergency_unlock_set	فقط مالک می‌تواند PIN بازگشایی اضطراری را تعیین کند
+msg_owner_emergency_unlock_clear	فقط مالک می‌تواند PIN بازگشایی اضطراری را پاک کند
+msg_owner_emergency_server_set	فقط مالک می‌تواند ورود اضطراری سرور را تعیین کند
+msg_owner_emergency_server_clear	فقط مالک می‌تواند ورود اضطراری سرور را پاک کند
 msg_cloud_unreachable	ابر Khaynjo در دسترس نیست — اتصال اینترنت را بررسی کنید
 msg_ap_paid	AP پرداخت شد: {amount}
 waiter_call_clear	پاک کردن درخواست پیشخدمت

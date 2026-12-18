@@ -212,6 +212,20 @@ snack_secs_ph	Detik (3–60, bawaan 10)
 snack_secs_save	Simpan waktu peringatan
 snack_secs_saved	Waktu peringatan disimpan — {n} detik
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS lokal
+sms_local_help	Di ponsel: buka SMS Gateway, izinkan aplikasi baru, ketik kode 6 digit. Wi-Fi yang sama. Tanpa ponsel, SMS tetap antre dan meja kasir jalan terus.
+sms_local_code_ph	Kode izin 6 digit
+sms_local_pair	Pasangkan ponsel
+sms_local_forget	Lupakan ponsel
+sms_local_unpaired	Belum ada ponsel terpasang — SMS tetap antre
+sms_local_paired	Terpasang: {url}
+sms_local_server_only	Pasangkan ponsel SMS di perangkat toko
+sms_local_pairing	Mencari ponsel di Wi-Fi...
+sms_local_paired_ok	Ponsel terpasang. SMS dalam antrean akan terkirim.
+sms_local_forgotten	Ponsel SMS dilupakan. Pesan tetap antre.
+sms_local_bad_code	Ketik kode 6 digit dari SMS Gateway
+sms_local_busy	Ponsel sudah sedang dicari
+sms_local_not_allowed	Tidak boleh mengubah pemasangan SMS
 whatsapp_cloud_help	Gunakan Meta WhatsApp Cloud API milik Anda sendiri. Buat token System User dengan whatsapp_business_messaging (token sementara dari dasbor akan kedaluwarsa). Kredensial hanya tersimpan di Server ini — tidak pernah di kasir tambahan. “Diterima” berarti Meta sudah mengambil permintaan, bukan berarti tamu sudah menerimanya.
 whatsapp_phone_id_ph	ID nomor telepon
 whatsapp_token_ph	Token akses (kosongkan untuk mempertahankan)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Kirim lewat WhatsApp
 whatsapp_consent	WhatsApp oke
 whatsapp_consent_help	Tamu setuju menerima pesan WhatsApp. Nomor telepon saja bukan persetujuan.
 whatsapp_server_only	Atur WhatsApp di perangkat Server toko
+settings_sec_cloud	Akun Khaynjo
 settings_sec_backup	Cadangan & pulihkan
+settings_cloud_help	Masuk di sini dengan email dan kata sandi. Menautkan toko ini untuk sinkronisasi cloud langsung. PIN Pemilik diminta jika toko belum ditautkan.
 settings_sec_diag	Diagnostik
 settings_sec_privacy	Privasi
 diag_privacy_help	Log tetap pada perangkat ini. Rahasia (PIN, kata sandi) tidak pernah disimpan. Berbagi paket dari perangkat memerlukan persetujuan eksplisit Anda setiap kali — tidak pernah dijual atau diberikan kepada pihak ketiga.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Jika email itu punya akun, tautan reset sedang dikirim.
 cloud_welcome	Masuk sebagai {user} · {plan}
 cloud_created	Akun dibuat. Periksa email untuk verifikasi bila bisa.
 cloud_cancel	Batal
-settings_sec_cloud	Akun Khaynjo
-settings_cloud_help	Masuk di sini dengan email dan kata sandi. Menautkan toko ini untuk sinkronisasi cloud langsung. PIN Pemilik diminta jika toko belum ditautkan.
 cloud_phone_ph	Telepon dengan kode negara (+91…)
 cloud_send_code	Kirimi saya kode lewat SMS
 cloud_code_ph	Kode 6 digit
@@ -942,6 +956,12 @@ cloud_sending_code	Mengirim kode…
 cloud_code_sent	Kode dikirim ke {phone}. Masukkan di bawah.
 cloud_continue_with	Lanjutkan dengan {provider}
 cloud_finish_in_browser	Selesaikan masuk dengan {provider} di browser Anda…
+cloud_shop	Toko cloud
+cloud_sign_out	Keluar
+cloud_signed_out	Anda sudah keluar. Toko ini tidak lagi disinkronkan dari perangkat ini; salinannya di cloud tetap tersimpan.
+cloud_sign_out_shop_device	Keluarkan toko dari akun di perangkat toko
+cloud_sign_out_owner_only	Hanya Pemilik yang dapat mengeluarkan toko ini dari cloud Khaynjo
+cloud_sign_out_nothing	Toko ini belum masuk ke cloud Khaynjo
 unmark	Batalkan tanda
 update_my_password	Ubah kata sandi saya
 update_my_pin	Ubah PIN saya
@@ -1010,6 +1030,8 @@ feature_access_help	Akses fitur staf terpilih (ketuk setelah menambah)
 footer_local	SQLite lokal · Gratis selamanya · Tanpa cloud
 fresh_book_khaynjo	Baru = menu kosong (tambah hidangan nanti di Menu). Buku = ketik item awal dan siapa yang berutang kepada Anda di bawah.
 fresh_selected	“Baru” terpilih — katalog tetap kosong. Ketuk “Selesai” saat siap.
+owner_ready	Pemilik siap — siapkan toko Anda
+shop_ready	Toko siap — buku Anda sudah terbuka
 gross_word	Kotor
 how_start	Bagaimana Anda ingin memulai?
 kot_print_help_khaynjo	Saat KOT dikirim — di konter atau dari perangkat pelayan — kertas dapur tercetak di sini dengan sendirinya.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Template item
 items_tmpl_help	Hidangan, kategori, dan foto untuk menu Anda. Pengaturan toko dan staf tetap seperti semula.
 public_tmpl_help	Menu awal yang bisa diunduh siapa saja. Perlu internet sekali.
 private_tmpl_help	Menu klien yang dikunci dengan kode 12 digit dari kontak Khaynjo Anda.
-settings_sec_sms	SMS lokal
-sms_local_help	Di ponsel: buka SMS Gateway, izinkan aplikasi baru, ketik kode 6 digit. Wi-Fi yang sama. Tanpa ponsel, SMS tetap antre dan meja kasir jalan terus.
-sms_local_code_ph	Kode izin 6 digit
-sms_local_pair	Pasangkan ponsel
-sms_local_forget	Lupakan ponsel
-sms_local_unpaired	Belum ada ponsel terpasang — SMS tetap antre
-sms_local_paired	Terpasang: {url}
-sms_local_server_only	Pasangkan ponsel SMS di perangkat toko
-sms_local_pairing	Mencari ponsel di Wi-Fi...
-sms_local_paired_ok	Ponsel terpasang. SMS dalam antrean akan terkirim.
-sms_local_forgotten	Ponsel SMS dilupakan. Pesan tetap antre.
-sms_local_bad_code	Ketik kode 6 digit dari SMS Gateway
-sms_local_busy	Ponsel sudah sedang dicari
-sms_local_not_allowed	Tidak boleh mengubah pemasangan SMS
-cloud_shop	Toko cloud
-cloud_sign_out	Keluar
-cloud_signed_out	Anda sudah keluar. Toko ini tidak lagi disinkronkan dari perangkat ini; salinannya di cloud tetap tersimpan.
-owner_ready	Pemilik siap — siapkan toko Anda
-shop_ready	Toko siap — buku Anda sudah terbuka
-cloud_sign_out_shop_device	Keluarkan toko dari akun di perangkat toko
-cloud_sign_out_owner_only	Hanya Pemilik yang dapat mengeluarkan toko ini dari cloud Khaynjo
-cloud_sign_out_nothing	Toko ini belum masuk ke cloud Khaynjo
 msg_storage_not_ready	Penyimpanan belum siap
 msg_storage_restart	Penyimpanan belum siap — mulai ulang aplikasi
 msg_staff_name_needed	Ketik nama staf atau nama pengguna, atau pilih dari daftar
@@ -1749,7 +1749,6 @@ msg_right_reprint	Mencetak ulang tagihan
 msg_right_discount	Memberi diskon
 msg_table_not_found	Meja tidak ditemukan
 msg_kitchen_not_allowed	Tidak diizinkan menggunakan dapur: {name}
-msg_tables_kitchen_off	Aktifkan «Meja & dapur» di «Pengaturan» untuk mengirim tiket dapur
 msg_nothing_new_to_send	Tidak ada yang baru untuk dikirim — ketuk item dulu
 msg_no_combo_scheme	Tidak ada skema kombo tetap untuk item itu
 msg_combo_item_not_found	Item kombo tidak ditemukan
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Hanya Pemilik yang dapat mengubah hari kerja
 msg_item_not_found	Item tidak ditemukan
 msg_open_report_first	Buka laporan dulu
 msg_csv_copied	CSV disalin — tempel ke lembar sebar Anda
+msg_not_allowed_add_parties	Tidak diizinkan menambah pihak
+msg_not_allowed_edit_parties	Tidak diizinkan mengubah pihak
+msg_not_allowed_delete_parties	Tidak diizinkan menghapus pihak
+msg_not_allowed_credit_limits	Tidak diizinkan menetapkan batas kredit
+msg_not_allowed_settle_payables	Tidak diizinkan menyelesaikan hutang
+msg_not_allowed_crm	Tidak diizinkan menjalankan kampanye CRM
+msg_not_allowed_manage_items	Tidak diizinkan mengelola item
+msg_not_allowed_import_parties	Tidak diizinkan mengimpor pihak
+msg_not_allowed_import_menu	Tidak diizinkan mengimpor CSV menu
+msg_not_allowed_import_aggregator	Tidak diizinkan mengimpor pesanan agregator
+msg_not_allowed_change_stock	Tidak diizinkan mengubah stok
+msg_not_allowed_record_purchases	Tidak diizinkan mencatat pembelian
+msg_not_allowed_bill_format	Tidak diizinkan mengubah format tagihan
+msg_not_allowed_kot_format	Tidak diizinkan mengubah format KOT
+msg_not_allowed_datetime_appearance	Tidak diizinkan mengubah tampilan tanggal dan waktu
+msg_not_allowed_manage_schemes	Tidak diizinkan mengelola skema
+msg_not_allowed_manage_tables	Tidak diizinkan mengelola meja
+msg_not_allowed_manage_stations	Tidak diizinkan mengelola stasiun dapur
+msg_not_allowed_manage_waitlist	Tidak diizinkan mengelola daftar tunggu
+msg_not_allowed_reconcile_bank	Tidak diizinkan merekonsiliasi mutasi bank
+msg_not_allowed_manage_units	Tidak diizinkan mengelola satuan
+msg_not_allowed_kot_autoprint	Tidak diizinkan mengubah cetak otomatis KOT
+msg_not_allowed_sidebar	Tidak diizinkan mengubah bilah sisi
+msg_not_allowed_bill_print_size	Tidak diizinkan mengubah ukuran cetak tagihan
+msg_not_allowed_content_width	Tidak diizinkan mengubah lebar konten
+msg_not_allowed_test_page	Tidak diizinkan mencetak halaman uji
+msg_not_allowed_history_clearing	Tidak diizinkan mengubah penghapusan riwayat
+msg_not_allowed_save_backup	Tidak diizinkan menyimpan salinan cadangan
+msg_not_allowed_create_backup	Tidak diizinkan membuat cadangan
+msg_owner_currency	Hanya Pemilik yang dapat mengubah mata uang
+msg_owner_cloud_wipe	Hanya Pemilik yang dapat menetapkan kebijakan hapus cloud
+msg_owner_country_pack	Hanya Pemilik yang dapat mengubah paket negara
+msg_owner_tax_pricing	Hanya Pemilik yang dapat mengubah penetapan harga pajak
+msg_owner_tax_labels	Hanya Pemilik yang dapat mengubah label pajak di kasir
+msg_owner_tax_invoice	Hanya Pemilik yang dapat mengubah faktur pajak di kasir
+msg_owner_payment_methods	Hanya Pemilik yang dapat mengubah metode pembayaran
+msg_owner_business_id	Hanya Pemilik yang dapat menetapkan id bisnis
+msg_owner_upi	Hanya Pemilik yang dapat mengubah detail UPI
+msg_owner_payment_qr	Hanya Pemilik yang dapat mengubah QR pembayaran
+msg_owner_emergency_unlock_set	Hanya Pemilik yang dapat menetapkan PIN buka darurat
+msg_owner_emergency_unlock_clear	Hanya Pemilik yang dapat menghapus PIN buka darurat
+msg_owner_emergency_server_set	Hanya Pemilik yang dapat menetapkan login server darurat
+msg_owner_emergency_server_clear	Hanya Pemilik yang dapat menghapus login server darurat
 msg_cloud_unreachable	Cloud Khaynjo tidak terjangkau — periksa koneksi internet
 msg_ap_paid	AP dibayar {amount}
 waiter_call_clear	Hapus panggilan pelayan

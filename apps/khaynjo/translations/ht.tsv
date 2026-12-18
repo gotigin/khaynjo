@@ -212,6 +212,20 @@ snack_secs_ph	Segond (3–60, default 10)
 snack_secs_save	Anrejistre tan alèt
 snack_secs_saved	Tan alèt anrejistre — {n} segond
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS lokal
+sms_local_help	Sou telefòn nan: louvri SMS Gateway, pèmèt yon nouvo app, ekri kòd 6 chif la. Menm Wi-Fi a. San telefòn, SMS rete nan liy epi kontwa a kontinye.
+sms_local_code_ph	Kòd pèmisyon 6 chif
+sms_local_pair	Pè telefòn nan
+sms_local_forget	Bliye telefòn nan
+sms_local_unpaired	Pa gen telefòn pè — SMS rete nan liy
+sms_local_paired	Pè: {url}
+sms_local_server_only	Pè telefòn SMS la sou aparèy boutik la
+sms_local_pairing	Ap chèche telefòn nan sou Wi-Fi...
+sms_local_paired_ok	Telefòn pè. SMS nan liy pral soti.
+sms_local_forgotten	Telefòn SMS bliye. Mesaj yo rete nan liy.
+sms_local_bad_code	Ekri kòd 6 chif ki soti nan SMS Gateway
+sms_local_busy	Telefòn nan deja ap chèche
+sms_local_not_allowed	Ou pa gen dwa chanje pè SMS la
 whatsapp_cloud_help	Sèvi ak pwòp Meta WhatsApp Cloud API ou. Kreye yon token System User ak whatsapp_business_messaging (token tanporè tablodbò a ekspire). Enfòmasyon yo rete sèlman sou Sèvè sa a — pa janm sou lòt kès yo. “Aksepte” vle di Meta te pran demann lan, se pa envite a ki te resevwa li.
 whatsapp_phone_id_ph	ID nimewo telefòn
 whatsapp_token_ph	Token aksè (kite l vid pou kenbe li)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Voye pa WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Envite a dakò pou resevwa mesaj WhatsApp. Yon nimewo telefòn pou kont li se pa konsantman.
 whatsapp_server_only	Mete WhatsApp sou aparèy Sèvè boutik la
+settings_sec_cloud	Khaynjo kont
 settings_sec_backup	Sovgad ak retabli
+settings_cloud_help	Konekte isit ak imèl ak modpas. Li konekte boutik sa a pou senkronizasyon nwaj an dirèk. Y ap mande PIN pwopriyetè a si boutik la poko konekte.
 settings_sec_diag	Dyagnostik
 settings_sec_privacy	Vi prive
 diag_privacy_help	Jounal yo rete sou aparèy sa a. Sekrè (PIN, modpas) pa janm estoke. Pataje yon pake deyò aparèy la bezwen apwobasyon klè ou chak fwa — pa janm vann ni bay twazyèm moun.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Si imel sa a gen yon kont, yon lyen reset ap sou wout la.
 cloud_welcome	Siyen an kòm {user} · {plan}
 cloud_created	Kont kreye. Tcheke imèl pou verifye lè ou kapab.
 cloud_cancel	Anile
-settings_sec_cloud	Khaynjo kont
-settings_cloud_help	Konekte isit ak imèl ak modpas. Li konekte boutik sa a pou senkronizasyon nwaj an dirèk. Y ap mande PIN pwopriyetè a si boutik la poko konekte.
 cloud_phone_ph	Telefòn ak kòd peyi (+91…)
 cloud_send_code	Voye yon kòd ban mwen pa SMS
 cloud_code_ph	Kòd 6 chif
@@ -942,6 +956,12 @@ cloud_sending_code	Ap voye kòd...
 cloud_code_sent	Kòd la voye bay {phone}. Antre l anba a.
 cloud_continue_with	Kontinye ak {provider}
 cloud_finish_in_browser	Fini konekte ak {provider} nan navigatè w...
+cloud_shop	Magazen nyaj
+cloud_sign_out	Dekonekte
+cloud_signed_out	Ou dekonekte. Boutik sa a p ap senkronize ankò depi aparèy sa a; kopi li nan nwaj la kenbe.
+cloud_sign_out_shop_device	Dekonekte boutik la sou aparèy boutik la
+cloud_sign_out_owner_only	Se sèl Pwopriyetè a ki ka dekonekte boutik sa a nan nwaj Khaynjo
+cloud_sign_out_nothing	Boutik sa a pa siyen an nan nwaj Khaynjo
 unmark	Retire mak
 update_my_password	Mete modpas mwen ajou
 update_my_pin	Mete antre mwen ajou
@@ -1010,6 +1030,8 @@ feature_access_help	Sa yo ka ouvri — opsyonèl; travay anwo a deja mete yon de
 footer_local	SQLite lokal · Gratis pou tout tan · Zewo Cloud
 fresh_book_khaynjo	De zewo = meni vid (ajoute plat pita nan Meni). Liv = ekri anba a atik ouvèti ak kilès ki dwe ou.
 fresh_selected	De zewo chwazi — katalòg la rete vid. Peze Fini lè ou pare.
+owner_ready	Pwopriyetè a pare — pare boutik ou
+shop_ready	Boutik la pare — liv ou yo louvri
 gross_word	Brit
 how_start	Kijan ou vle kòmanse?
 kot_print_help_khaynjo	Lè Limen, chak kwizin enprime pwòp papye KOT li le w peze Voye.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Modèl atik
 items_tmpl_help	Plat, kategori ak foto pou meni ou. Paramèt boutik la ak anplwaye yo rete jan yo ye a.
 public_tmpl_help	Meni pou kòmanse ke nenpòt moun ka telechaje. Bezwen entènèt yon fwa.
 private_tmpl_help	Meni kliyan ki fèmen ak yon kòd 12 chif ki soti nan kontak Khaynjo ou.
-settings_sec_sms	SMS lokal
-sms_local_help	Sou telefòn nan: louvri SMS Gateway, pèmèt yon nouvo app, ekri kòd 6 chif la. Menm Wi-Fi a. San telefòn, SMS rete nan liy epi kontwa a kontinye.
-sms_local_code_ph	Kòd pèmisyon 6 chif
-sms_local_pair	Pè telefòn nan
-sms_local_forget	Bliye telefòn nan
-sms_local_unpaired	Pa gen telefòn pè — SMS rete nan liy
-sms_local_paired	Pè: {url}
-sms_local_server_only	Pè telefòn SMS la sou aparèy boutik la
-sms_local_pairing	Ap chèche telefòn nan sou Wi-Fi...
-sms_local_paired_ok	Telefòn pè. SMS nan liy pral soti.
-sms_local_forgotten	Telefòn SMS bliye. Mesaj yo rete nan liy.
-sms_local_bad_code	Ekri kòd 6 chif ki soti nan SMS Gateway
-sms_local_busy	Telefòn nan deja ap chèche
-sms_local_not_allowed	Ou pa gen dwa chanje pè SMS la
-cloud_shop	Magazen nyaj
-cloud_sign_out	Dekonekte
-cloud_signed_out	Ou dekonekte. Boutik sa a p ap senkronize ankò depi aparèy sa a; kopi li nan nwaj la kenbe.
-owner_ready	Pwopriyetè a pare — pare boutik ou
-shop_ready	Boutik la pare — liv ou yo louvri
-cloud_sign_out_shop_device	Dekonekte boutik la sou aparèy boutik la
-cloud_sign_out_owner_only	Se sèl Pwopriyetè a ki ka dekonekte boutik sa a nan nwaj Khaynjo
-cloud_sign_out_nothing	Boutik sa a pa siyen an nan nwaj Khaynjo
 msg_storage_not_ready	Estokaj la poko pare
 msg_storage_restart	Estokaj la poko pare — rekòmanse aplikasyon an
 msg_staff_name_needed	Ekri non yon anplwaye oswa non itilizatè li, oswa chwazi nan lis la
@@ -1749,7 +1749,6 @@ msg_right_reprint	Enprime kont lan ankò
 msg_right_discount	Bay yon rabè
 msg_table_not_found	Pa jwenn tab la
 msg_kitchen_not_allowed	Ou pa gen dwa sèvi ak kwizin: {name}
-msg_tables_kitchen_off	Limen «Tab ak kwizin» nan «Paramèt» pou voye fich kwizin
 msg_nothing_new_to_send	Pa gen anyen nouvo pou voye — peze atik yo anvan
 msg_no_combo_scheme	Pa gen konbo fiks pou atik sa a
 msg_combo_item_not_found	Pa jwenn atik konbo a
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Se sèlman Pwopriyetè a ki ka chanje jou biznis la
 msg_item_not_found	Pa jwenn atik la
 msg_open_report_first	Louvri yon rapò anvan
 msg_csv_copied	CSV kopye — kole l nan fèy kalkil ou
+msg_not_allowed_add_parties	Ou pa gen dwa ajoute patnè
+msg_not_allowed_edit_parties	Ou pa gen dwa modifye patnè
+msg_not_allowed_delete_parties	Ou pa gen dwa efase patnè
+msg_not_allowed_credit_limits	Ou pa gen dwa fikse limit kredi
+msg_not_allowed_settle_payables	Ou pa gen dwa peye dèt yo
+msg_not_allowed_crm	Ou pa gen dwa lanse kanpay CRM
+msg_not_allowed_manage_items	Ou pa gen dwa jere atik yo
+msg_not_allowed_import_parties	Ou pa gen dwa enpòte patnè
+msg_not_allowed_import_menu	Ou pa gen dwa enpòte meni CSV la
+msg_not_allowed_import_aggregator	Ou pa gen dwa enpòte kòmand agregatè yo
+msg_not_allowed_change_stock	Ou pa gen dwa chanje stock la
+msg_not_allowed_record_purchases	Ou pa gen dwa anrejistre acha yo
+msg_not_allowed_bill_format	Ou pa gen dwa chanje fòma bòdwo a
+msg_not_allowed_kot_format	Ou pa gen dwa chanje fòma KOT la
+msg_not_allowed_datetime_appearance	Ou pa gen dwa chanje afichaj dat ak lè a
+msg_not_allowed_manage_schemes	Ou pa gen dwa jere plan yo
+msg_not_allowed_manage_tables	Ou pa gen dwa jere tab yo
+msg_not_allowed_manage_stations	Ou pa gen dwa jere estasyon kwizin yo
+msg_not_allowed_manage_waitlist	Ou pa gen dwa jere lis datant lan
+msg_not_allowed_reconcile_bank	Ou pa gen dwa rekonvèk mouvman bank yo
+msg_not_allowed_manage_units	Ou pa gen dwa jere inite yo
+msg_not_allowed_kot_autoprint	Ou pa gen dwa chanje enprime otomatik KOT la
+msg_not_allowed_sidebar	Ou pa gen dwa chanje ba lateral la
+msg_not_allowed_bill_print_size	Ou pa gen dwa chanje gwosè enprime bòdwo a
+msg_not_allowed_content_width	Ou pa gen dwa chanje lajè kontni an
+msg_not_allowed_test_page	Ou pa gen dwa enprime yon paj tès
+msg_not_allowed_history_clearing	Ou pa gen dwa chanje efase istwa a
+msg_not_allowed_save_backup	Ou pa gen dwa sove yon kopi sekirite
+msg_not_allowed_create_backup	Ou pa gen dwa kreye yon sekirite
+msg_owner_currency	Se sèlman Pwopriyetè a ki ka chanje lajan an
+msg_owner_cloud_wipe	Se sèlman Pwopriyetè a ki ka mete règleman efase nan nwaj la
+msg_owner_country_pack	Se sèlman Pwopriyetè a ki ka chanje pak peyi a
+msg_owner_tax_pricing	Se sèlman Pwopriyetè a ki ka chanje pri taks la
+msg_owner_tax_labels	Se sèlman Pwopriyetè a ki ka chanje etikèt taks sou kès la
+msg_owner_tax_invoice	Se sèlman Pwopriyetè a ki ka chanje fakti taks sou kès la
+msg_owner_payment_methods	Se sèlman Pwopriyetè a ki ka chanje fason peye yo
+msg_owner_business_id	Se sèlman Pwopriyetè a ki ka mete id biznis la
+msg_owner_upi	Se sèlman Pwopriyetè a ki ka chanje detay UPI yo
+msg_owner_payment_qr	Se sèlman Pwopriyetè a ki ka chanje QR peye a
+msg_owner_emergency_unlock_set	Se sèlman Pwopriyetè a ki ka mete PIN déblòkaj ijans la
+msg_owner_emergency_unlock_clear	Se sèlman Pwopriyetè a ki ka efase PIN déblòkaj ijans la
+msg_owner_emergency_server_set	Se sèlman Pwopriyetè a ki ka mete koneksyon sèvè ijans la
+msg_owner_emergency_server_clear	Se sèlman Pwopriyetè a ki ka efase koneksyon sèvè ijans la
 msg_cloud_unreachable	Pa ka jwenn nwaj Khaynjo — verifye koneksyon entènèt la
 msg_ap_paid	AP peye: {amount}
 waiter_call_clear	Efase apèl sèvitè

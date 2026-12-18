@@ -212,6 +212,20 @@ snack_secs_ph	שניות (3–60, ברירת מחדל 10)
 snack_secs_save	שמור זמן התראה
 snack_secs_saved	זמן ההתראה נשמר — {n} שניות
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS מקומי
+sms_local_help	בטלפון: פתחו את SMS Gateway, אשרו אפליקציה חדשה והקלידו קוד בן 6 ספרות. אותו Wi-Fi. בלי טלפון משויך ה-SMS נשאר בתור והקופה ממשיכה.
+sms_local_code_ph	קוד אישור בן 6 ספרות
+sms_local_pair	שייך טלפון
+sms_local_forget	שכח טלפון
+sms_local_unpaired	אין טלפון משויך — ה-SMS נשאר בתור
+sms_local_paired	משויך: {url}
+sms_local_server_only	שייכו את טלפון ה-SMS במכשיר החנות
+sms_local_pairing	מחפש את הטלפון ב-Wi-Fi...
+sms_local_paired_ok	הטלפון שויך. SMS בתור יישלח.
+sms_local_forgotten	טלפון ה-SMS נשכח. ההודעות נשארות בתור.
+sms_local_bad_code	הקלידו את הקוד בן 6 הספרות מ-SMS Gateway
+sms_local_busy	הטלפון כבר בחיפוש
+sms_local_not_allowed	אין הרשאה לשנות שיוך SMS
 whatsapp_cloud_help	השתמש ב-Meta WhatsApp Cloud API משלך. צור אסימון System User עם whatsapp_business_messaging (אסימונים זמניים מלוח הבקרה פגים). הפרטים נשארים בשרת הזה בלבד — לעולם לא בקופות נוספות. “התקבל” פירושו ש-Meta קיבלה את הבקשה, לא שהאורח קיבל את ההודעה.
 whatsapp_phone_id_ph	מזהה מספר הטלפון
 whatsapp_token_ph	אסימון גישה (השאר ריק כדי לשמור את הקיים)
@@ -226,7 +240,9 @@ whatsapp_send_bill	שלח ב-WhatsApp
 whatsapp_consent	אישור WhatsApp
 whatsapp_consent_help	האורח הסכים לקבל הודעות WhatsApp. מספר טלפון לבדו אינו הסכמה.
 whatsapp_server_only	הגדר את WhatsApp במכשיר השרת של החנות
+settings_sec_cloud	חשבון Khaynjo
 settings_sec_backup	גיבוי ושחזור
+settings_cloud_help	התחברו כאן עם אימייל וסיסמה. מקשר את החנות הזו לסנכרון ענן חי. PIN של הבעלים נדרש אם החנות עדיין לא מקושרת.
 settings_sec_diag	אבחון
 settings_sec_privacy	פרטיות
 diag_privacy_help	היומנים נשארים במכשיר הזה. סודות (PIN, סיסמאות) לא נשמרים אף פעם. שיתוף חבילה מחוץ למכשיר דורש את האישור המפורש שלכם בכל פעם — לא נמכר ולא ניתן לצדדים שלישיים.
@@ -932,8 +948,6 @@ cloud_forgot_sent	אם לאימייל הזה יש חשבון, קישור האי�
 cloud_welcome	מחובר כ־{user} · {plan}
 cloud_created	החשבון נוצר. בדוק את האימייל לאימות כשתוכל.
 cloud_cancel	ביטול
-settings_sec_cloud	חשבון Khaynjo
-settings_cloud_help	התחברו כאן עם אימייל וסיסמה. מקשר את החנות הזו לסנכרון ענן חי. PIN של הבעלים נדרש אם החנות עדיין לא מקושרת.
 cloud_phone_ph	טלפון עם קידומת מדינה (+91…)
 cloud_send_code	שלחו לי קוד ב-SMS
 cloud_code_ph	קוד בן 6 ספרות
@@ -942,6 +956,12 @@ cloud_sending_code	שולח קוד…
 cloud_code_sent	הקוד נשלח אל {phone}. הזינו אותו למטה.
 cloud_continue_with	המשך עם {provider}
 cloud_finish_in_browser	השלימו את ההתחברות עם {provider} בדפדפן…
+cloud_shop	חנות הענן
+cloud_sign_out	יציאה
+cloud_signed_out	התנתקת. החנות הזו כבר לא מסתנכרנת מהמכשיר הזה; העותק שלה בענן נשמר.
+cloud_sign_out_shop_device	נתקו את החנות במכשיר החנות
+cloud_sign_out_owner_only	רק הבעלים יכול לנתק את החנות הזו מענן Khaynjo
+cloud_sign_out_nothing	החנות הזו לא מחוברת לענן Khaynjo
 unmark	בטל סימון
 update_my_password	עדכן את הסיסמה שלי
 update_my_pin	עדכן את הכניסה שלי
@@ -1010,6 +1030,8 @@ feature_access_help	מה הם יכולים לפתוח — לא חובה; התפ�
 footer_local	SQLite מקומי · חינם לתמיד · אפס ענן
 fresh_book_khaynjo	חדש = תפריט ריק (הוסיפו מנות אחר כך בתפריט). ספר = הקלידו פריטי פתיחה ומי חייב לכם למטה.
 fresh_selected	חדש נבחר — הקטלוג נשאר ריק. הקישו בוצע כשמוכנים.
+owner_ready	הבעלים מוכן — הגדירו את החנות שלכם
+shop_ready	החנות מוכנה — הספרים שלכם פתוחים
 gross_word	ברוטו
 how_start	איך אתם רוצים להתחיל?
 kot_print_help_khaynjo	כשפועל, כל מטבח מדפיס את נייר ה־KOT שלו ברגע שלוחצים שלח.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	תבניות פריטים
 items_tmpl_help	מנות, קטגוריות ותמונות לתפריט שלך. הגדרות החנות והצוות נשארים כפי שהם.
 public_tmpl_help	תפריטי פתיחה שכל אחד יכול להוריד. נדרש אינטרנט פעם אחת.
 private_tmpl_help	תפריטי לקוח הנעולים בקוד בן 12 ספרות מאיש הקשר שלך ב-Khaynjo.
-settings_sec_sms	SMS מקומי
-sms_local_help	בטלפון: פתחו את SMS Gateway, אשרו אפליקציה חדשה והקלידו קוד בן 6 ספרות. אותו Wi-Fi. בלי טלפון משויך ה-SMS נשאר בתור והקופה ממשיכה.
-sms_local_code_ph	קוד אישור בן 6 ספרות
-sms_local_pair	שייך טלפון
-sms_local_forget	שכח טלפון
-sms_local_unpaired	אין טלפון משויך — ה-SMS נשאר בתור
-sms_local_paired	משויך: {url}
-sms_local_server_only	שייכו את טלפון ה-SMS במכשיר החנות
-sms_local_pairing	מחפש את הטלפון ב-Wi-Fi...
-sms_local_paired_ok	הטלפון שויך. SMS בתור יישלח.
-sms_local_forgotten	טלפון ה-SMS נשכח. ההודעות נשארות בתור.
-sms_local_bad_code	הקלידו את הקוד בן 6 הספרות מ-SMS Gateway
-sms_local_busy	הטלפון כבר בחיפוש
-sms_local_not_allowed	אין הרשאה לשנות שיוך SMS
-cloud_shop	חנות הענן
-cloud_sign_out	יציאה
-cloud_signed_out	התנתקת. החנות הזו כבר לא מסתנכרנת מהמכשיר הזה; העותק שלה בענן נשמר.
-owner_ready	הבעלים מוכן — הגדירו את החנות שלכם
-shop_ready	החנות מוכנה — הספרים שלכם פתוחים
-cloud_sign_out_shop_device	נתקו את החנות במכשיר החנות
-cloud_sign_out_owner_only	רק הבעלים יכול לנתק את החנות הזו מענן Khaynjo
-cloud_sign_out_nothing	החנות הזו לא מחוברת לענן Khaynjo
 msg_storage_not_ready	מסד הנתונים לא מוכן
 msg_storage_restart	מסד הנתונים לא מוכן — הפעילו מחדש את היישום
 msg_staff_name_needed	הקלידו שם של איש צוות או שם משתמש, או בחרו מהרשימה
@@ -1749,7 +1749,6 @@ msg_right_reprint	הדפסת החשבון שוב
 msg_right_discount	מתן הנחה
 msg_table_not_found	השולחן לא נמצא
 msg_kitchen_not_allowed	אין הרשאה להשתמש במטבח: {name}
-msg_tables_kitchen_off	הפעילו «שולחנות ומטבח» במסך «הגדרות» כדי לשלוח פתקי מטבח
 msg_nothing_new_to_send	אין שום דבר חדש לשליחה — הקישו קודם על פריטים
 msg_no_combo_scheme	אין לפריט הזה מבצע קומבו קבוע
 msg_combo_item_not_found	פריט הקומבו לא נמצא
@@ -1789,6 +1788,49 @@ msg_owner_business_day	רק הבעלים יכולים לשנות את יום ה�
 msg_item_not_found	הפריט לא נמצא
 msg_open_report_first	פתחו דוח קודם
 msg_csv_copied	ה־CSV הועתק — הדביקו בגיליון האלקטרוני שלכם
+msg_not_allowed_add_parties	אין הרשאה להוסיף צדדים
+msg_not_allowed_edit_parties	אין הרשאה לערוך צדדים
+msg_not_allowed_delete_parties	אין הרשאה למחוק צדדים
+msg_not_allowed_credit_limits	אין הרשאה לקבוע מגבלות אשראי
+msg_not_allowed_settle_payables	אין הרשאה לסגור חובות לספקים
+msg_not_allowed_crm	אין הרשאה להפעיל קמפיינים ב-CRM
+msg_not_allowed_manage_items	אין הרשאה לנהל פריטים
+msg_not_allowed_import_parties	אין הרשאה לייבא צדדים
+msg_not_allowed_import_menu	אין הרשאה לייבא CSV של התפריט
+msg_not_allowed_import_aggregator	אין הרשאה לייבא הזמנות ממצרפים
+msg_not_allowed_change_stock	אין הרשאה לשנות מלאי
+msg_not_allowed_record_purchases	אין הרשאה לרשום רכש
+msg_not_allowed_bill_format	אין הרשאה לשנות תבנית חשבונית
+msg_not_allowed_kot_format	אין הרשאה לשנות תבנית KOT
+msg_not_allowed_datetime_appearance	אין הרשאה לשנות תצוגת תאריך ושעה
+msg_not_allowed_manage_schemes	אין הרשאה לנהל סכמות
+msg_not_allowed_manage_tables	אין הרשאה לנהל שולחנות
+msg_not_allowed_manage_stations	אין הרשאה לנהל עמדות מטבח
+msg_not_allowed_manage_waitlist	אין הרשאה לנהל רשימת המתנה
+msg_not_allowed_reconcile_bank	אין הרשאה להתאים תנועות בנק
+msg_not_allowed_manage_units	אין הרשאה לנהל יחידות
+msg_not_allowed_kot_autoprint	אין הרשאה לשנות הדפסה אוטומטית של KOT
+msg_not_allowed_sidebar	אין הרשאה לשנות את סרגל הצד
+msg_not_allowed_bill_print_size	אין הרשאה לשנות גודל הדפסת חשבונית
+msg_not_allowed_content_width	אין הרשאה לשנות רוחב תוכן
+msg_not_allowed_test_page	אין הרשאה להדפיס דף בדיקה
+msg_not_allowed_history_clearing	אין הרשאה לשנות ניקוי היסטוריה
+msg_not_allowed_save_backup	אין הרשאה לשמור עותק גיבוי
+msg_not_allowed_create_backup	אין הרשאה ליצור גיבוי
+msg_owner_currency	רק הבעלים יכולים לשנות מטבע
+msg_owner_cloud_wipe	רק הבעלים יכולים להגדיר מדיניות מחיקה בענן
+msg_owner_country_pack	רק הבעלים יכולים לשנות חבילת מדינה
+msg_owner_tax_pricing	רק הבעלים יכולים לשנות תמחור מס
+msg_owner_tax_labels	רק הבעלים יכולים לשנות תוויות מס בקופה
+msg_owner_tax_invoice	רק הבעלים יכולים לשנות חשבונית מס בקופה
+msg_owner_payment_methods	רק הבעלים יכולים לשנות אמצעי תשלום
+msg_owner_business_id	רק הבעלים יכולים להגדיר מזהה עסק
+msg_owner_upi	רק הבעלים יכולים לשנות פרטי UPI
+msg_owner_payment_qr	רק הבעלים יכולים לשנות QR תשלום
+msg_owner_emergency_unlock_set	רק הבעלים יכולים להגדיר PIN פתיחת חירום
+msg_owner_emergency_unlock_clear	רק הבעלים יכולים למחוק PIN פתיחת חירום
+msg_owner_emergency_server_set	רק הבעלים יכולים להגדיר כניסת שרת חירום
+msg_owner_emergency_server_clear	רק הבעלים יכולים למחוק כניסת שרת חירום
 msg_cloud_unreachable	ענן Khaynjo לא נגיש — בדקו את החיבור לאינטרנט
 msg_ap_paid	שולם AP בסך {amount}
 waiter_call_clear	סגור קריאה למלצר

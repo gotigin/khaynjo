@@ -212,6 +212,20 @@ snack_secs_ph	സെക്കൻഡ് (3–60, ഡിഫോൾട്ട് 10)
 snack_secs_save	അറിയിപ്പ് സമയം സേവ് ചെയ്യുക
 snack_secs_saved	അറിയിപ്പ് സമയം സേവ് ചെയ്തു — {n} സെക്കൻഡ്
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	പ്രാദേശിക SMS
+sms_local_help	ഫോണിൽ: SMS Gateway തുറക്കുക, പുതിയ ആപ്പിന് അനുവാദം നൽകുക, 6 അക്ക കോഡ് എഴുതുക. അതേ Wi-Fi. ഫോൺ ജോടിയാക്കിയിട്ടില്ലെങ്കിൽ SMS വരിയിൽ നിൽക്കും, കൗണ്ടർ തുടരും.
+sms_local_code_ph	6 അക്ക അനുവാദ കോഡ്
+sms_local_pair	ഫോൺ ജോടിയാക്കുക
+sms_local_forget	ഫോൺ മറക്കുക
+sms_local_unpaired	ഫോൺ ജോടിയാക്കിയിട്ടില്ല — SMS വരിയിൽ
+sms_local_paired	ജോടിയായി: {url}
+sms_local_server_only	കടയുടെ ഉപകരണത്തിൽ SMS ഫോൺ ജോടിയാക്കുക
+sms_local_pairing	Wi-Fi-യിൽ ഫോൺ തിരയുന്നു...
+sms_local_paired_ok	ഫോൺ ജോടിയായി. വരിയിലെ SMS പോകും.
+sms_local_forgotten	SMS ഫോൺ മറന്നു. സന്ദേശങ്ങൾ വരിയിൽ നിൽക്കും.
+sms_local_bad_code	SMS Gateway-യിലെ 6 അക്ക കോഡ് എഴുതുക
+sms_local_busy	ഫോൺ നേരത്തേ തിരയുന്നു
+sms_local_not_allowed	SMS ജോടി മാറ്റാൻ അനുവാദമില്ല
 whatsapp_cloud_help	നിങ്ങളുടെ സ്വന്തം Meta WhatsApp Cloud API ഉപയോഗിക്കുക. whatsapp_business_messaging ഉള്ള ഒരു System User ടോക്കൺ സൃഷ്ടിക്കുക (ഡാഷ്‌ബോർഡിലെ താൽക്കാലിക ടോക്കണുകൾ കാലഹരണപ്പെടും). ഈ വിവരങ്ങൾ ഈ സെർവറിൽ മാത്രം നിൽക്കും — അധിക ടില്ലുകളിൽ ഒരിക്കലും ഇല്ല. “സ്വീകരിച്ചു” എന്നാൽ Meta അഭ്യർത്ഥന എടുത്തു എന്നാണ്, അതിഥിക്ക് സന്ദേശം കിട്ടി എന്നല്ല.
 whatsapp_phone_id_ph	ഫോൺ നമ്പർ ID
 whatsapp_token_ph	ആക്‌സസ് ടോക്കൺ (അതുതന്നെ നിലനിർത്താൻ ശൂന്യമായി വിടുക)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp വഴി അയയ്ക്കുക
 whatsapp_consent	WhatsApp ശരി
 whatsapp_consent_help	അതിഥി WhatsApp സന്ദേശങ്ങൾ സ്വീകരിക്കാൻ സമ്മതിച്ചു. ഫോൺ നമ്പർ മാത്രം ഉള്ളത് സമ്മതമല്ല.
 whatsapp_server_only	കടയുടെ സെർവർ ഉപകരണത്തിൽ WhatsApp സജ്ജമാക്കുക
+settings_sec_cloud	ഖായ്ൻജോ അക്കൗണ്ട്
 settings_sec_backup	ബാക്കപ്പും പുനഃസ്ഥാപനവും
+settings_cloud_help	ഇമെയിലും പാസ്‌വേഡും ഉപയോഗിച്ച് ഇവിടെ സൈൻ ഇൻ ചെയ്യുക. ലൈവ് ക്ലൗഡ് സിങ്കിനായി ഈ കട ബന്ധിപ്പിക്കുന്നു. കട ഇതുവരെ ബന്ധിപ്പിച്ചിട്ടില്ലെങ്കിൽ ഉടമയുടെ PIN ചോദിക്കും.
 settings_sec_diag	ഡയഗ്നോസ്റ്റിക്സ്
 settings_sec_privacy	സ്വകാര്യത
 diag_privacy_help	ലോഗുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും. രഹസ്യങ്ങൾ (PIN, പാസ്‌വേഡുകൾ) ഒരിക്കലും സൂക്ഷിക്കില്ല. ഉപകരണത്തിന് പുറത്തേക്ക് പാക്കേജ് അയയ്ക്കാൻ ഓരോ തവണയും നിങ്ങളുടെ വ്യക്തമായ അനുമതി വേണം — ഒരിക്കലും വിൽക്കുകയോ മൂന്നാം കക്ഷിക്ക് നൽകുകയോ ഇല്ല.
@@ -932,8 +948,6 @@ cloud_forgot_sent	ആ ഇമെയിലിന് അക്കൗണ്ട് �
 cloud_welcome	{user} · {plan} ആയി സൈൻ ഇൻ ചെയ്തു
 cloud_created	അക്കൗണ്ട് സൃഷ്ടിച്ചു. കഴിയുമ്പോൾ സ്ഥിരീകരിക്കാൻ നിങ്ങളുടെ ഇമെയിൽ നോക്കുക.
 cloud_cancel	റദ്ദാക്കുക
-settings_sec_cloud	ഖായ്ൻജോ അക്കൗണ്ട്
-settings_cloud_help	ഇമെയിലും പാസ്‌വേഡും ഉപയോഗിച്ച് ഇവിടെ സൈൻ ഇൻ ചെയ്യുക. ലൈവ് ക്ലൗഡ് സിങ്കിനായി ഈ കട ബന്ധിപ്പിക്കുന്നു. കട ഇതുവരെ ബന്ധിപ്പിച്ചിട്ടില്ലെങ്കിൽ ഉടമയുടെ PIN ചോദിക്കും.
 cloud_phone_ph	രാജ്യ കോഡോടുകൂടിയ ഫോൺ (+91…)
 cloud_send_code	എനിക്ക് SMS വഴി കോഡ് അയയ്ക്കുക
 cloud_code_ph	6 അക്ക കോഡ്
@@ -942,6 +956,12 @@ cloud_sending_code	കോഡ് അയയ്ക്കുന്നു…
 cloud_code_sent	{phone} എന്നതിലേക്ക് കോഡ് അയച്ചു. താഴെ നൽകുക.
 cloud_continue_with	{provider} ഉപയോഗിച്ച് തുടരുക
 cloud_finish_in_browser	നിങ്ങളുടെ ബ്രൗസറിൽ {provider} ഉപയോഗിച്ച് സൈൻ ഇൻ പൂർത്തിയാക്കുക…
+cloud_shop	ക്ലൗഡ് ഷോപ്പ്
+cloud_sign_out	സൈൻ ഔട്ട്
+cloud_signed_out	സൈൻ ഔട്ട് ചെയ്തു. ഇനി ഈ ഉപകരണത്തിൽ നിന്ന് ഈ കട സിങ്ക് ആകില്ല; ക്ലൗഡിലുള്ള അതിന്റെ പകർപ്പ് സൂക്ഷിച്ചിട്ടുണ്ട്.
+cloud_sign_out_shop_device	കടയുടെ ഉപകരണത്തിൽ കട സൈൻ ഔട്ട് ചെയ്യുക
+cloud_sign_out_owner_only	ഉടമയ്ക്ക് മാത്രമേ ഈ കട ഖായ്ൻജോ ക്ലൗഡിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യാനാകൂ
+cloud_sign_out_nothing	ഈ കട ഖായ്ൻജോ ക്ലൗഡിൽ സൈൻ ഇൻ ചെയ്തിട്ടില്ല
 unmark	അടയാളം മാറ്റുക
 update_my_password	എന്റെ പാസ്‌വേഡ് മാറ്റുക
 update_my_pin	എന്റെ PIN മാറ്റുക
@@ -1010,6 +1030,8 @@ feature_access_help	തിരഞ്ഞെടുത്ത ജീവനക്ക�
 footer_local	ലോക്കൽ SQLite · എന്നും സൗജന്യം · ക്ലൗഡ് ഇല്ല
 fresh_book_khaynjo	Fresh = ശൂന്യമായ മെനു (വിഭവങ്ങൾ പിന്നീട് മെനുവിൽ ചേർക്കുക). Book = തുടക്ക ഇനങ്ങളും ആര് നിങ്ങളോട് കടപ്പെട്ടിരിക്കുന്നു എന്നതും താഴെ ടൈപ്പ് ചെയ്യുക.
 fresh_selected	Fresh തിരഞ്ഞെടുത്തു — കാറ്റലോഗ് ശൂന്യമായിരിക്കും. തയ്യാറാകുമ്പോൾ Done അമർത്തുക.
+owner_ready	ഉടമ തയ്യാർ — നിങ്ങളുടെ കട സെറ്റപ്പ് ചെയ്യുക
+shop_ready	കട തയ്യാർ — നിങ്ങളുടെ ബുക്കുകൾ തുറന്നു
 gross_word	ഗ്രോസ്
 how_start	എങ്ങനെ തുടങ്ങാനാണ് നിങ്ങൾ ആഗ്രഹിക്കുന്നത്?
 kot_print_help_khaynjo	KOT അയയ്ക്കുമ്പോൾ — കൗണ്ടറിൽ നിന്നോ വെയിറ്ററുടെ ഉപകരണത്തിൽ നിന്നോ — അടുക്കള പേപ്പർ ഇവിടെ തന്നെത്താൻ അച്ചടിക്കും.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	ഇനം ടെംപ്ലേറ്റുകൾ
 items_tmpl_help	നിങ്ങളുടെ മെനുവിനുള്ള വിഭവങ്ങൾ, വിഭാഗങ്ങൾ, ഫോട്ടോകൾ. കടയുടെ ക്രമീകരണങ്ങളും ജീവനക്കാരും അതേപടി തുടരും.
 public_tmpl_help	ആർക്കും ഡൗൺലോഡ് ചെയ്യാവുന്ന തുടക്ക മെനുകൾ. ഒരിക്കൽ ഇന്റർനെറ്റ് വേണം.
 private_tmpl_help	നിങ്ങളുടെ Khaynjo കോൺടാക്റ്റിൽ നിന്നുള്ള 12 അക്ക കോഡ് കൊണ്ട് സംരക്ഷിച്ച ഉപഭോക്തൃ മെനുകൾ.
-settings_sec_sms	പ്രാദേശിക SMS
-sms_local_help	ഫോണിൽ: SMS Gateway തുറക്കുക, പുതിയ ആപ്പിന് അനുവാദം നൽകുക, 6 അക്ക കോഡ് എഴുതുക. അതേ Wi-Fi. ഫോൺ ജോടിയാക്കിയിട്ടില്ലെങ്കിൽ SMS വരിയിൽ നിൽക്കും, കൗണ്ടർ തുടരും.
-sms_local_code_ph	6 അക്ക അനുവാദ കോഡ്
-sms_local_pair	ഫോൺ ജോടിയാക്കുക
-sms_local_forget	ഫോൺ മറക്കുക
-sms_local_unpaired	ഫോൺ ജോടിയാക്കിയിട്ടില്ല — SMS വരിയിൽ
-sms_local_paired	ജോടിയായി: {url}
-sms_local_server_only	കടയുടെ ഉപകരണത്തിൽ SMS ഫോൺ ജോടിയാക്കുക
-sms_local_pairing	Wi-Fi-യിൽ ഫോൺ തിരയുന്നു...
-sms_local_paired_ok	ഫോൺ ജോടിയായി. വരിയിലെ SMS പോകും.
-sms_local_forgotten	SMS ഫോൺ മറന്നു. സന്ദേശങ്ങൾ വരിയിൽ നിൽക്കും.
-sms_local_bad_code	SMS Gateway-യിലെ 6 അക്ക കോഡ് എഴുതുക
-sms_local_busy	ഫോൺ നേരത്തേ തിരയുന്നു
-sms_local_not_allowed	SMS ജോടി മാറ്റാൻ അനുവാദമില്ല
-cloud_shop	ക്ലൗഡ് ഷോപ്പ്
-cloud_sign_out	സൈൻ ഔട്ട്
-cloud_signed_out	സൈൻ ഔട്ട് ചെയ്തു. ഇനി ഈ ഉപകരണത്തിൽ നിന്ന് ഈ കട സിങ്ക് ആകില്ല; ക്ലൗഡിലുള്ള അതിന്റെ പകർപ്പ് സൂക്ഷിച്ചിട്ടുണ്ട്.
-owner_ready	ഉടമ തയ്യാർ — നിങ്ങളുടെ കട സെറ്റപ്പ് ചെയ്യുക
-shop_ready	കട തയ്യാർ — നിങ്ങളുടെ ബുക്കുകൾ തുറന്നു
-cloud_sign_out_shop_device	കടയുടെ ഉപകരണത്തിൽ കട സൈൻ ഔട്ട് ചെയ്യുക
-cloud_sign_out_owner_only	ഉടമയ്ക്ക് മാത്രമേ ഈ കട ഖായ്ൻജോ ക്ലൗഡിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യാനാകൂ
-cloud_sign_out_nothing	ഈ കട ഖായ്ൻജോ ക്ലൗഡിൽ സൈൻ ഇൻ ചെയ്തിട്ടില്ല
 msg_storage_not_ready	സ്റ്റോറേജ് തയ്യാറല്ല
 msg_storage_restart	സ്റ്റോറേജ് തയ്യാറല്ല — ആപ്പ് റീസ്റ്റാർട്ട് ചെയ്യുക
 msg_staff_name_needed	സ്റ്റാഫിന്റെ പേരോ യൂസർനെയിമോ ടൈപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ പട്ടികയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക
@@ -1749,7 +1749,6 @@ msg_right_reprint	ബിൽ വീണ്ടും പ്രിന്റ് ച�
 msg_right_discount	ഡിസ്കൗണ്ട് നൽകൽ
 msg_table_not_found	മേശ കണ്ടെത്തിയില്ല
 msg_kitchen_not_allowed	അടുക്കള ഉപയോഗിക്കാൻ അനുമതിയില്ല: {name}
-msg_tables_kitchen_off	അടുക്കള ടിക്കറ്റുകൾ അയയ്ക്കാൻ «ക്രമീകരണങ്ങൾ» വിഭാഗത്തിൽ «മേശകളും അടുക്കളയും» ഓൺ ചെയ്യുക
 msg_nothing_new_to_send	അയയ്ക്കാൻ പുതിയതൊന്നുമില്ല — ആദ്യം ഇനങ്ങളിൽ തൊടുക
 msg_no_combo_scheme	ആ ഇനത്തിന് നിശ്ചിത കോംബോ പദ്ധതിയില്ല
 msg_combo_item_not_found	കോംബോ ഇനം കണ്ടെത്തിയില്ല
@@ -1789,6 +1788,49 @@ msg_owner_business_day	ഉടമയ്ക്ക് മാത്രമേ വ്�
 msg_item_not_found	ഇനം കണ്ടെത്തിയില്ല
 msg_open_report_first	ആദ്യം ഒരു റിപ്പോർട്ട് തുറക്കുക
 msg_csv_copied	CSV പകർത്തി — നിങ്ങളുടെ സ്പ്രെഡ്‌ഷീറ്റിൽ ഒട്ടിക്കുക
+msg_not_allowed_add_parties	പാർട്ടികൾ ചേർക്കാൻ അനുമതിയില്ല
+msg_not_allowed_edit_parties	പാർട്ടികൾ എഡിറ്റ് ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_delete_parties	പാർട്ടികൾ ഇല്ലാതാക്കാൻ അനുമതിയില്ല
+msg_not_allowed_credit_limits	ക്രെഡിറ്റ് പരിധി നിശ്ചയിക്കാൻ അനുമതിയില്ല
+msg_not_allowed_settle_payables	ചെലവുകൾ തീർക്കാൻ അനുമതിയില്ല
+msg_not_allowed_crm	CRM കാമ്പെയ്‌നുകൾ നടത്താൻ അനുമതിയില്ല
+msg_not_allowed_manage_items	ഇനങ്ങൾ കൈകാര്യം ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_import_parties	പാർട്ടികൾ ഇമ്പോർട്ട് ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_import_menu	മെനു CSV ഇമ്പോർട്ട് ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_import_aggregator	അഗ്രಿಗേറ്റർ ഓർഡറുകൾ ഇമ്പോർട്ട് ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_change_stock	സ്റ്റോക്ക് മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_record_purchases	വാങ്ങലുകൾ രേഖപ്പെടുത്താൻ അനുമതിയില്ല
+msg_not_allowed_bill_format	ബിൽ ഫോർമാറ്റ് മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_kot_format	KOT ഫോർമാറ്റ് മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_datetime_appearance	തീയതിയും സമയവും കാണിക്കൽ മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_manage_schemes	സ്കീമുകൾ കൈകാര്യം ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_manage_tables	മേശകൾ കൈകാര്യം ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_manage_stations	അടുക്കള സ്റ്റേഷനുകൾ കൈകാര്യം ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_manage_waitlist	കാത്തിരിപ്പ് പട്ടിക കൈകാര്യം ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_reconcile_bank	ബാങ്ക് ചലനങ്ങൾ യോജിപ്പിക്കാൻ അനുമതിയില്ല
+msg_not_allowed_manage_units	യൂണിറ്റുകൾ കൈകാര്യം ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_kot_autoprint	KOT ഓട്ടോ-പ്രിന്റ് മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_sidebar	സൈഡ്ബാർ മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_bill_print_size	ബിൽ പ്രിന്റ് വലുപ്പം മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_content_width	ഉള്ളടക്ക വീതി മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_test_page	ടെസ്റ്റ് പേജ് പ്രിന്റ് ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_history_clearing	ചരിത്രം മായ്ക്കൽ മാറ്റാൻ അനുമതിയില്ല
+msg_not_allowed_save_backup	ബാക്കപ്പ് പകർപ്പ് സേവ് ചെയ്യാൻ അനുമതിയില്ല
+msg_not_allowed_create_backup	ബാക്കപ്പ് ഉണ്ടാക്കാൻ അനുമതിയില്ല
+msg_owner_currency	നാണയം ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_owner_cloud_wipe	ക്ലൗഡ് വൈപ്പ് നയം ഉടമയ്ക്ക് മാത്രമേ സജ്ജമാക്കാനാകൂ
+msg_owner_country_pack	രാജ്യ പാക്ക് ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_owner_tax_pricing	ടാക്സ് വില ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_owner_tax_labels	കൗണ്ടറിൽ നിന്നുള്ള ടാക്സ് ലേബലുകൾ ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_owner_tax_invoice	കൗണ്ടറിൽ നിന്നുള്ള ടാക്സ് ഇൻവോയ്സ് ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_owner_payment_methods	പേയ്‌മെന്റ് രീതികൾ ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_owner_business_id	ബിസിനസ് id ഉടമയ്ക്ക് മാത്രമേ സജ്ജമാക്കാനാകൂ
+msg_owner_upi	UPI വിശദാംശങ്ങൾ ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_owner_payment_qr	പേയ്‌മെന്റ് QR ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_owner_emergency_unlock_set	എമർജൻസി അൺലോക്ക് PIN ഉടമയ്ക്ക് മാത്രമേ സജ്ജമാക്കാനാകൂ
+msg_owner_emergency_unlock_clear	എമർജൻസി അൺലോക്ക് PIN ഉടമയ്ക്ക് മാത്രമേ മായ്ക്കാനാകൂ
+msg_owner_emergency_server_set	എമർജൻസി സർവർ ലോഗിൻ ഉടമയ്ക്ക് മാത്രമേ സജ്ജമാക്കാനാകൂ
+msg_owner_emergency_server_clear	എമർജൻസി സർവർ ലോഗിൻ ഉടമയ്ക്ക് മാത്രമേ മായ്ക്കാനാകൂ
 msg_cloud_unreachable	ഖായ്ൻജോ ക്ലൗഡിൽ എത്താനാകുന്നില്ല — ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക
 msg_ap_paid	AP {amount} അടച്ചു
 waiter_call_clear	വെയിറ്റർ വിളി മായ്ക്കുക

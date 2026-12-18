@@ -212,6 +212,20 @@ snack_secs_ph	秒数（3–60，默认 10）
 snack_secs_save	保存提示时长
 snack_secs_saved	提示时长已保存——{n} 秒
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	本店短信
+sms_local_help	在手机上打开短信网关，允许新应用，输入 6 位代码。同一 Wi-Fi。没有配对手机时，短信留在队列，柜台照常营业。
+sms_local_code_ph	6 位允许代码
+sms_local_pair	配对手机
+sms_local_forget	忘记手机
+sms_local_unpaired	尚未配对手机 — 短信留在队列
+sms_local_paired	已配对: {url}
+sms_local_server_only	在店铺设备上配对短信手机
+sms_local_pairing	正在 Wi-Fi 上寻找手机...
+sms_local_paired_ok	手机已配对。队列中的短信会发出。
+sms_local_forgotten	已忘记短信手机。消息仍留在队列。
+sms_local_bad_code	输入短信网关的 6 位代码
+sms_local_busy	已经在寻找手机
+sms_local_not_allowed	不能更改短信配对
 whatsapp_cloud_help	使用你自己的 Meta WhatsApp Cloud API。创建带有 whatsapp_business_messaging 的 System User 令牌（控制台的临时令牌会过期）。凭据只保存在这台服务器上 — 绝不会在额外柜台上。“已接受”表示 Meta 已收下请求，并不表示客人已收到。
 whatsapp_phone_id_ph	电话号码 ID
 whatsapp_token_ph	访问令牌（留空则保持不变）
@@ -226,7 +240,9 @@ whatsapp_send_bill	通过 WhatsApp 发送
 whatsapp_consent	WhatsApp 确定
 whatsapp_consent_help	客人已同意接收 WhatsApp 消息。仅有电话号码并不代表同意。
 whatsapp_server_only	请在店铺的服务器设备上设置 WhatsApp
+settings_sec_cloud	Khaynjo 账户
 settings_sec_backup	备份与恢复
+settings_cloud_help	在此使用电子邮箱和密码登录。将此店铺连接以进行实时云同步。若店铺尚未连接，会要求输入店主 PIN。
 settings_sec_diag	诊断
 settings_sec_privacy	隐私
 diag_privacy_help	日志保留在此设备上。密钥（PIN、密码）从不存储。每次共享设备外的包都需要您明确批准 — 绝不出售或提供给第三方
@@ -932,8 +948,6 @@ cloud_forgot_sent	若该邮箱有账户，重置链接正在发送。
 cloud_welcome	已登录为 {user} · {plan}
 cloud_created	账户已创建。有空时请查收邮件以验证。
 cloud_cancel	取消
-settings_sec_cloud	Khaynjo 账户
-settings_cloud_help	在此使用电子邮箱和密码登录。将此店铺连接以进行实时云同步。若店铺尚未连接，会要求输入店主 PIN。
 cloud_phone_ph	含国家区号的手机号（+91…）
 cloud_send_code	短信获取验证码
 cloud_code_ph	6 位验证码
@@ -942,6 +956,12 @@ cloud_sending_code	正在发送验证码…
 cloud_code_sent	验证码已发送至 {phone}。请在下方输入。
 cloud_continue_with	使用 {provider} 继续
 cloud_finish_in_browser	请在浏览器中完成 {provider} 登录…
+cloud_shop	云商店
+cloud_sign_out	退出登录
+cloud_signed_out	已退出登录。此店铺不再从此设备同步；云端的副本会保留。
+cloud_sign_out_shop_device	请在店铺设备上将店铺退出登录
+cloud_sign_out_owner_only	只有店主可以将此店铺从 Khaynjo 云端退出登录
+cloud_sign_out_nothing	此店铺未登录 Khaynjo 云端
 unmark	取消标记
 update_my_password	修改我的密码
 update_my_pin	修改我的PIN
@@ -1010,6 +1030,8 @@ feature_access_help	所选员工的功能权限（添加后点击）
 footer_local	本地SQLite · 永久免费 · 零云端
 fresh_book_khaynjo	从头开始 = 空菜单（稍后在菜单里添加菜品）。账本 = 在下方填写期初物品和谁欠你的钱。
 fresh_selected	已选Fresh — 目录保持为空。准备好后点击Done。
+owner_ready	店主已就绪 — 设置您的店铺
+shop_ready	店铺已就绪 — 您的账本已打开
 gross_word	毛额
 how_start	您想如何开始？
 kot_print_help_khaynjo	当发送KOT时 — 在柜台或服务员设备上 — 厨房小票会在这里自动打印。
@@ -1495,28 +1517,6 @@ items_tmpl_heading	品项模板
 items_tmpl_help	菜单用的菜品、分类和照片。店铺设置和员工保持不变。
 public_tmpl_help	任何人都能下载的入门菜单。需要联网一次。
 private_tmpl_help	由您的 Khaynjo 联系人提供 12 位代码保护的客户菜单。
-settings_sec_sms	本店短信
-sms_local_help	在手机上打开短信网关，允许新应用，输入 6 位代码。同一 Wi-Fi。没有配对手机时，短信留在队列，柜台照常营业。
-sms_local_code_ph	6 位允许代码
-sms_local_pair	配对手机
-sms_local_forget	忘记手机
-sms_local_unpaired	尚未配对手机 — 短信留在队列
-sms_local_paired	已配对: {url}
-sms_local_server_only	在店铺设备上配对短信手机
-sms_local_pairing	正在 Wi-Fi 上寻找手机...
-sms_local_paired_ok	手机已配对。队列中的短信会发出。
-sms_local_forgotten	已忘记短信手机。消息仍留在队列。
-sms_local_bad_code	输入短信网关的 6 位代码
-sms_local_busy	已经在寻找手机
-sms_local_not_allowed	不能更改短信配对
-cloud_shop	云商店
-cloud_sign_out	退出登录
-cloud_signed_out	已退出登录。此店铺不再从此设备同步；云端的副本会保留。
-owner_ready	店主已就绪 — 设置您的店铺
-shop_ready	店铺已就绪 — 您的账本已打开
-cloud_sign_out_shop_device	请在店铺设备上将店铺退出登录
-cloud_sign_out_owner_only	只有店主可以将此店铺从 Khaynjo 云端退出登录
-cloud_sign_out_nothing	此店铺未登录 Khaynjo 云端
 msg_storage_not_ready	存储尚未就绪
 msg_storage_restart	存储尚未就绪 — 请重启应用
 msg_staff_name_needed	请输入员工姓名或用户名，或从列表中选择
@@ -1749,7 +1749,6 @@ msg_right_reprint	重打账单
 msg_right_discount	给予折扣
 msg_table_not_found	未找到桌台
 msg_kitchen_not_allowed	无权使用厨房：{name}
-msg_tables_kitchen_off	请在「设置」中开启「桌台与厨房」，才能发送厨房小票
 msg_nothing_new_to_send	没有新的可发送 — 请先点选菜品
 msg_no_combo_scheme	该菜品没有固定套餐方案
 msg_combo_item_not_found	未找到套餐菜品
@@ -1789,6 +1788,49 @@ msg_owner_business_day	只有店主可以更改营业日
 msg_item_not_found	未找到菜品
 msg_open_report_first	请先打开报表
 msg_csv_copied	CSV 已复制 — 请粘贴到电子表格中
+msg_not_allowed_add_parties	无权添加往来方
+msg_not_allowed_edit_parties	无权编辑往来方
+msg_not_allowed_delete_parties	无权删除往来方
+msg_not_allowed_credit_limits	无权设置信用额度
+msg_not_allowed_settle_payables	无权结清应付账款
+msg_not_allowed_crm	无权运行 CRM 营销活动
+msg_not_allowed_manage_items	无权管理品项
+msg_not_allowed_import_parties	无权导入往来方
+msg_not_allowed_import_menu	无权导入菜单 CSV
+msg_not_allowed_import_aggregator	无权导入聚合商订单
+msg_not_allowed_change_stock	无权更改库存
+msg_not_allowed_record_purchases	无权记录采购
+msg_not_allowed_bill_format	无权更改账单格式
+msg_not_allowed_kot_format	无权更改 KOT 格式
+msg_not_allowed_datetime_appearance	无权更改日期和时间显示
+msg_not_allowed_manage_schemes	无权管理优惠方案
+msg_not_allowed_manage_tables	无权管理桌台
+msg_not_allowed_manage_stations	无权管理厨房档口
+msg_not_allowed_manage_waitlist	无权管理候位名单
+msg_not_allowed_reconcile_bank	无权对账银行流水
+msg_not_allowed_manage_units	无权管理单位
+msg_not_allowed_kot_autoprint	无权更改 KOT 自动打印
+msg_not_allowed_sidebar	无权更改侧边栏
+msg_not_allowed_bill_print_size	无权更改账单打印尺寸
+msg_not_allowed_content_width	无权更改内容宽度
+msg_not_allowed_test_page	无权打印测试页
+msg_not_allowed_history_clearing	无权更改历史清除设置
+msg_not_allowed_save_backup	无权保存备份副本
+msg_not_allowed_create_backup	无权创建备份
+msg_owner_currency	只有店主可以更改货币
+msg_owner_cloud_wipe	只有店主可以设置云端清除策略
+msg_owner_country_pack	只有店主可以更改国家包
+msg_owner_tax_pricing	只有店主可以更改计税方式
+msg_owner_tax_labels	只有店主可以更改收银台税金标签
+msg_owner_tax_invoice	只有店主可以更改收银台税务发票
+msg_owner_payment_methods	只有店主可以更改支付方式
+msg_owner_business_id	只有店主可以设置企业税号
+msg_owner_upi	只有店主可以更改 UPI 详情
+msg_owner_payment_qr	只有店主可以更改收款二维码
+msg_owner_emergency_unlock_set	只有店主可以设置紧急解锁 PIN
+msg_owner_emergency_unlock_clear	只有店主可以清除紧急解锁 PIN
+msg_owner_emergency_server_set	只有店主可以设置紧急服务器登录
+msg_owner_emergency_server_clear	只有店主可以清除紧急服务器登录
 msg_cloud_unreachable	无法连接 Khaynjo 云端 — 请检查网络连接
 msg_ap_paid	已付 AP {amount}
 waiter_call_clear	清除服务员呼叫

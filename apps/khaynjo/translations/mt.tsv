@@ -212,6 +212,20 @@ snack_secs_ph	Sekondi (3–60, standard 10)
 snack_secs_save	Salva l-ħin tat-twissija
 snack_secs_saved	Ħin tat-twissija salvat — {n} sekondi
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS lokali
+sms_local_help	Fit-telefon: iftaħ SMS Gateway, ħalli app ġdida, ikteb il-kodiċi ta' 6 ċifri. L-istess Wi-Fi. Mingħajr telefon l-SMS jibqa' fil-kju u l-bank jibqa' jaħdem.
+sms_local_code_ph	Kodiċi ta' permess ta' 6 ċifri
+sms_local_pair	Qabbad it-telefon
+sms_local_forget	Insa t-telefon
+sms_local_unpaired	L-ebda telefon imqabbad — l-SMS jibqa' fil-kju
+sms_local_paired	Imqabbad: {url}
+sms_local_server_only	Qabbad it-telefon SMS fuq l-apparat tal-ħanut
+sms_local_pairing	Qed infittex it-telefon fuq il-Wi-Fi...
+sms_local_paired_ok	It-telefon imqabbad. L-SMS fil-kju se jintbagħat.
+sms_local_forgotten	It-telefon SMS ntesa. Il-messaġġi jibqgħu fil-kju.
+sms_local_bad_code	Ikteb il-kodiċi ta' 6 ċifri minn SMS Gateway
+sms_local_busy	It-telefon diġà qed jiġi mfittx
+sms_local_not_allowed	Ma tistax tbiddel it-tqabbid tal-SMS
 whatsapp_cloud_help	Uża l-Meta WhatsApp Cloud API tiegħek stess. Oħloq token System User b'whatsapp_business_messaging (it-tokens temporanji tad-dashboard jiskadu). Id-dettalji jibqgħu biss fuq dan is-Server — qatt fuq il-kaxxi żejda. “Aċċettat” ifisser li Meta ħadet it-talba, mhux li l-mistieden irċeviha.
 whatsapp_phone_id_ph	ID tan-numru tat-telefon
 whatsapp_token_ph	Token ta' aċċess (ħallih vojt biex iżżommu)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Ibgħat permezz tal-WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Il-mistieden qabel li jirċievi messaġġi tal-WhatsApp. Numru tat-telefon waħdu mhuwiex kunsens.
 whatsapp_server_only	Issettja WhatsApp fuq l-apparat Server tal-ħanut
+settings_sec_cloud	Kont Khaynjo
 settings_sec_backup	Backup u restawr
+settings_cloud_help	Idħol hawn bl-email u l-password. Jgħaqqad dan il-ħanut għas-sinkronizzazzjoni live fil-cloud. Il-PIN tas-sid jintalab jekk il-ħanut għadu mhux marbut.
 settings_sec_diag	Dijanjostiċi
 settings_sec_privacy	Privatezza
 diag_privacy_help	Zkuk jibqgħu fuq dan l-apparat. Sigrieti (PIN, passwords) qatt ma jinħażnu. Il-qsim ta' pakkett mill-apparat jeħtieġ l-approvazzjoni espliċita tiegħek kull darba — qatt ma jinbiegħ jew jingħata lil partijiet terzi.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Jekk dik l-email għandha kont, il-link tar-reset qed jiġi.
 cloud_welcome	Idħalt bħala {user} · {plan}
 cloud_created	Kont maħluq. Iċċekkja l-email biex tivverifika meta tista’.
 cloud_cancel	Ikkanċella
-settings_sec_cloud	Kont Khaynjo
-settings_cloud_help	Idħol hawn bl-email u l-password. Jgħaqqad dan il-ħanut għas-sinkronizzazzjoni live fil-cloud. Il-PIN tas-sid jintalab jekk il-ħanut għadu mhux marbut.
 cloud_phone_ph	Telefon bil-kodiċi tal-pajjiż (+91…)
 cloud_send_code	Ibgħatli kodiċi b'SMS
 cloud_code_ph	Kodiċi ta' 6 ċifri
@@ -942,6 +956,12 @@ cloud_sending_code	Qed jintbagħat il-kodiċi…
 cloud_code_sent	Il-kodiċi ntbagħat lil {phone}. Daħħlu hawn taħt.
 cloud_continue_with	Kompli b'{provider}
 cloud_finish_in_browser	Lesti d-dħul b'{provider} fil-browser tiegħek…
+cloud_shop	Ħanut tal-cloud
+cloud_sign_out	Oħroġ
+cloud_signed_out	Ħriġt. Dan il-ħanut m'għadux jissinkronizza minn dan l-apparat; il-kopja tiegħu fil-cloud tinżamm.
+cloud_sign_out_shop_device	Oħroġ il-ħanut fuq l-apparat tal-ħanut
+cloud_sign_out_owner_only	Is-Sid biss jista' joħroġ dan il-ħanut mill-cloud ta' Khaynjo
+cloud_sign_out_nothing	Dan il-ħanut mhux dieħel fil-cloud ta' Khaynjo
 unmark	Neħħi l-marka
 update_my_password	Aġġorna l-password tiegħi
 update_my_pin	Aġġorna s-sign-in tiegħi
@@ -1010,6 +1030,8 @@ feature_access_help	Dak li jistgħu jiftħu — fakultattiv; ix-xogħol hawn fuq
 footer_local	SQLite Lokali · Ħieles Għal Dejjem · Żero Cloud
 fresh_book_khaynjo	Frisk = menu vojt (żid platti aktar tard fil-Menu). Ktieb = tip ta 'oġġetti tal-ftuħ u min għandu jagħtik hawn taħt.
 fresh_selected	Frisk magħżula — il-katalgu jibqa’ vojt. Tektek Magħmul meta tkun lesta.
+owner_ready	Is-Sid lest — waqqaf il-ħanut tiegħek
+shop_ready	Il-ħanut lest — il-kotba tiegħek miftuħa
 gross_word	Gross
 how_start	Kif trid tibda?
 kot_print_help_khaynjo	Meta Mixgħul, kull kċina tipprintja l-karta KOT tagħha stess hekk kif tibgħat.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Mudelli tal-oġġetti
 items_tmpl_help	Platti, kategoriji u ritratti għall-menu tiegħek. Is-settings tal-ħanut u l-persunal jibqgħu kif inhuma.
 public_tmpl_help	Menus tal-bidu li kulħadd jista' jniżżel. Jeħtieġ l-internet darba.
 private_tmpl_help	Menus tal-klijenti msakkra b'kodiċi ta' 12-il ċifra mill-kuntatt Khaynjo tiegħek.
-settings_sec_sms	SMS lokali
-sms_local_help	Fit-telefon: iftaħ SMS Gateway, ħalli app ġdida, ikteb il-kodiċi ta' 6 ċifri. L-istess Wi-Fi. Mingħajr telefon l-SMS jibqa' fil-kju u l-bank jibqa' jaħdem.
-sms_local_code_ph	Kodiċi ta' permess ta' 6 ċifri
-sms_local_pair	Qabbad it-telefon
-sms_local_forget	Insa t-telefon
-sms_local_unpaired	L-ebda telefon imqabbad — l-SMS jibqa' fil-kju
-sms_local_paired	Imqabbad: {url}
-sms_local_server_only	Qabbad it-telefon SMS fuq l-apparat tal-ħanut
-sms_local_pairing	Qed infittex it-telefon fuq il-Wi-Fi...
-sms_local_paired_ok	It-telefon imqabbad. L-SMS fil-kju se jintbagħat.
-sms_local_forgotten	It-telefon SMS ntesa. Il-messaġġi jibqgħu fil-kju.
-sms_local_bad_code	Ikteb il-kodiċi ta' 6 ċifri minn SMS Gateway
-sms_local_busy	It-telefon diġà qed jiġi mfittx
-sms_local_not_allowed	Ma tistax tbiddel it-tqabbid tal-SMS
-cloud_shop	Ħanut tal-cloud
-cloud_sign_out	Oħroġ
-cloud_signed_out	Ħriġt. Dan il-ħanut m'għadux jissinkronizza minn dan l-apparat; il-kopja tiegħu fil-cloud tinżamm.
-owner_ready	Is-Sid lest — waqqaf il-ħanut tiegħek
-shop_ready	Il-ħanut lest — il-kotba tiegħek miftuħa
-cloud_sign_out_shop_device	Oħroġ il-ħanut fuq l-apparat tal-ħanut
-cloud_sign_out_owner_only	Is-Sid biss jista' joħroġ dan il-ħanut mill-cloud ta' Khaynjo
-cloud_sign_out_nothing	Dan il-ħanut mhux dieħel fil-cloud ta' Khaynjo
 msg_storage_not_ready	Il-bażi tad-dejta mhix lesta
 msg_storage_restart	Il-bażi tad-dejta mhix lesta — erġa' ibda l-app
 msg_staff_name_needed	Ikteb l-isem jew l-isem tal-utent ta' membru tal-persunal, jew agħżel mil-lista
@@ -1749,7 +1749,6 @@ msg_right_reprint	Stampar mill-ġdid tal-kont
 msg_right_discount	Għoti ta' roħs
 msg_table_not_found	Il-mejda ma nstabitx
 msg_kitchen_not_allowed	M'għandekx permess tuża l-kċina: {name}
-msg_tables_kitchen_off	Ixgħel «Imwejjed u kċina» f'«Għażliet» biex tibgħat biljetti tal-kċina
 msg_nothing_new_to_send	Xejn ġdid x'tibgħat — tektek oġġetti l-ewwel
 msg_no_combo_scheme	M'hemmx skema ta' kombo fissa għal dak l-oġġett
 msg_combo_item_not_found	L-oġġett tal-kombo ma nstabx
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Is-Sid biss jista' jbiddel il-ġurnata tan-negozju
 msg_item_not_found	L-oġġett ma nstabx
 msg_open_report_first	Iftaħ rapport l-ewwel
 msg_csv_copied	CSV ikkupjat — waħħlu fil-folja elettronika tiegħek
+msg_not_allowed_add_parties	M'għandekx permess iżżid partijiet
+msg_not_allowed_edit_parties	M'għandekx permess teditja partijiet
+msg_not_allowed_delete_parties	M'għandekx permess tħassar partijiet
+msg_not_allowed_credit_limits	M'għandekx permess tissettja limiti ta' kreditu
+msg_not_allowed_settle_payables	M'għandekx permess tissolvi djun
+msg_not_allowed_crm	M'għandekx permess tmexxi kampanji CRM
+msg_not_allowed_manage_items	M'għandekx permess timmaniġġja l-oġġetti
+msg_not_allowed_import_parties	M'għandekx permess timporta partijiet
+msg_not_allowed_import_menu	M'għandekx permess timporta CSV tal-menu
+msg_not_allowed_import_aggregator	M'għandekx permess timporta ordnijiet tal-aggregator
+msg_not_allowed_change_stock	M'għandekx permess tbiddel l-istokk
+msg_not_allowed_record_purchases	M'għandekx permess tirreġistra xiri
+msg_not_allowed_bill_format	M'għandekx permess tbiddel il-format tal-kont
+msg_not_allowed_kot_format	M'għandekx permess tbiddel il-format KOT
+msg_not_allowed_datetime_appearance	M'għandekx permess tbiddel id-dehra tad-data u l-ħin
+msg_not_allowed_manage_schemes	M'għandekx permess timmaniġġja l-offerti
+msg_not_allowed_manage_tables	M'għandekx permess timmaniġġja l-mejda
+msg_not_allowed_manage_stations	M'għandekx permess timmaniġġja l-istazzjonijiet tal-kċina
+msg_not_allowed_manage_waitlist	M'għandekx permess timmaniġġja l-lista ta' stennija
+msg_not_allowed_reconcile_bank	M'għandekx permess taqbel movimenti bankarji
+msg_not_allowed_manage_units	M'għandekx permess timmaniġġja l-unitajiet
+msg_not_allowed_kot_autoprint	M'għandekx permess tbiddel l-istampa awtomatika KOT
+msg_not_allowed_sidebar	M'għandekx permess tbiddel is-sidebar
+msg_not_allowed_bill_print_size	M'għandekx permess tbiddel id-daqs tal-istampa tal-kont
+msg_not_allowed_content_width	M'għandekx permess tbiddel il-wisa' tal-kontenut
+msg_not_allowed_test_page	M'għandekx permess tistampa paġna tat-test
+msg_not_allowed_history_clearing	M'għandekx permess tbiddel it-tindif tal-istorja
+msg_not_allowed_save_backup	M'għandekx permess tissejvja kopja backup
+msg_not_allowed_create_backup	M'għandekx permess toħloq backup
+msg_owner_currency	Is-Sid biss jista' jbiddel il-munita
+msg_owner_cloud_wipe	Is-Sid biss jista' jissettja l-politika ta' tħassir fil-cloud
+msg_owner_country_pack	Is-Sid biss jista' jbiddel il-pakkett tal-pajjiż
+msg_owner_tax_pricing	Is-Sid biss jista' jbiddel il-prezzijiet tat-taxxa
+msg_owner_tax_labels	Is-Sid biss jista' jbiddel it-tikketti tat-taxxa fuq il-kassa
+msg_owner_tax_invoice	Is-Sid biss jista' jbiddel il-fattura tat-taxxa fuq il-kassa
+msg_owner_payment_methods	Is-Sid biss jista' jbiddel il-metodi ta' ħlas
+msg_owner_business_id	Is-Sid biss jista' jissettja l-id tan-negozju
+msg_owner_upi	Is-Sid biss jista' jbiddel id-dettalji UPI
+msg_owner_payment_qr	Is-Sid biss jista' jbiddel il-QR tal-ħlas
+msg_owner_emergency_unlock_set	Is-Sid biss jista' jissettja l-PIN ta' skjerament ta' emerġenza
+msg_owner_emergency_unlock_clear	Is-Sid biss jista' jneħħi l-PIN ta' skjerament ta' emerġenza
+msg_owner_emergency_server_set	Is-Sid biss jista' jissettja l-login tas-server ta' emerġenza
+msg_owner_emergency_server_clear	Is-Sid biss jista' jneħħi l-login tas-server ta' emerġenza
 msg_cloud_unreachable	Il-cloud ta' Khaynjo ma jistax jintlaħaq — iċċekkja l-konnessjoni tal-internet
 msg_ap_paid	AP imħallas: {amount}
 waiter_call_clear	Neħħi s-sejħa għall-wejter

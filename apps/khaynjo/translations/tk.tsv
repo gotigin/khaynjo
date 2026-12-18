@@ -212,6 +212,20 @@ snack_secs_ph	Sekuntlar (3–60, deslapky 10)
 snack_secs_save	Duýduryş wagtyny tygşytlaň
 snack_secs_saved	Duýduryş wagty tygşytlandy - {n} sekunt
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Ýerli SMS
+sms_local_help	Telefonda: SMS Gateway açyň, täze programma rugsat beriň, 6 sanly kody ýazyň. Şol bir Wi-Fi. Telefon birikdirilmedik bolsa SMS nobatda galýar, kassa dowam edýär.
+sms_local_code_ph	6 sanly rugsat kody
+sms_local_pair	Telefony birikdir
+sms_local_forget	Telefony ýatdan çykar
+sms_local_unpaired	Telefon birikdirilmedi — SMS nobatda
+sms_local_paired	Birikdirildi: {url}
+sms_local_server_only	SMS telefonyny dükan enjamynda birikdiriň
+sms_local_pairing	Telefon Wi-Fi-de gözlenýär...
+sms_local_paired_ok	Telefon birikdirildi. Nobatdaky SMS gider.
+sms_local_forgotten	SMS telefony ýatdan çykaryldy. Habarlar nobatda galýar.
+sms_local_bad_code	SMS Gateway-den 6 sanly kody ýazyň
+sms_local_busy	Telefon eýýäm gözlenýär
+sms_local_not_allowed	SMS birikmesini üýtgetmäge rugsat ýok
 whatsapp_cloud_help	Öz Meta WhatsApp Cloud API-ňizi ulanyň. whatsapp_business_messaging bilen System User tokenini dörediň (dolandyryş panelindäki wagtlaýyn tokenleriň möhleti gutarýar). Maglumatlar diňe şu Serwerde galýar — goşmaça kassalarda hiç haçan däl. “Kabul edildi” diýmek Meta haýyşy aldy diýmekdir, myhmanyň ony alandygy däl.
 whatsapp_phone_id_ph	Telefon belgisiniň ID-si
 whatsapp_token_ph	Giriş tokeni (saklamak üçin boş goýuň)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp arkaly iber
 whatsapp_consent	WhatsApp Bolýar
 whatsapp_consent_help	Myhman WhatsApp habarlaryny almaga razy boldy. Diňe telefon belgisiniň bolmagy razylyk däl.
 whatsapp_server_only	WhatsApp-y dükanyň Serwer enjamynda sazlaň
+settings_sec_cloud	Khaynjo hasaby
 settings_sec_backup	Uptiýaçlyk we dikeltmek
+settings_cloud_help	Bu ýerde e-poçta we parol bilen giriň. Bu dükany göni bulut sinhronlamasy üçin baglaýar. Dükan entek baglanmadyk bolsa, eýesiniň PIN-i soralýar.
 settings_sec_diag	Diagnostika
 settings_sec_privacy	Gizlinlik
 diag_privacy_help	Bu enjamda surnallar galýar. Gizlinler (PIN, parollar) hiç wagt saklanmaýar. Enjamdan bukjany paýlaşmak her gezek aç-açan tassyklamagyňyzy talap edýär - hiç haçan satylmaýar ýa-da üçünji taraplara berilmeýär.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Şol e-poçtada hasap bar bolsa, täzeden düzmek baglanyşygy
 cloud_welcome	{user} hökmünde girildi · {plan}
 cloud_created	Hasap döredildi. Tassyklamak üçin e-poçtany barlaň.
 cloud_cancel	Ýatyr
-settings_sec_cloud	Khaynjo hasaby
-settings_cloud_help	Bu ýerde e-poçta we parol bilen giriň. Bu dükany göni bulut sinhronlamasy üçin baglaýar. Dükan entek baglanmadyk bolsa, eýesiniň PIN-i soralýar.
 cloud_phone_ph	Ýurt kody bilen telefon (+91…)
 cloud_send_code	Maňa SMS bilen kod iber
 cloud_code_ph	6 sanly kod
@@ -942,6 +956,12 @@ cloud_sending_code	Kod iberilýär…
 cloud_code_sent	Kod {phone} belgisine iberildi. Aşakda giriziň.
 cloud_continue_with	{provider} bilen dowam et
 cloud_finish_in_browser	Brauzeriňizde {provider} bilen girişi tamamlaň…
+cloud_shop	Bulut dükany
+cloud_sign_out	Çykmak
+cloud_signed_out	Çykdyňyz. Bu dükan indi bu enjamdan sinhronlanmaýar; onuň bulutdaky nusgasy saklanýar.
+cloud_sign_out_shop_device	Dükandan çykmagy dükan enjamynda ýerine ýetiriň
+cloud_sign_out_owner_only	Bu dükany Khaynjo bulutyndan diňe eýesi çykaryp biler
+cloud_sign_out_nothing	Bu dükan Khaynjo bulutyna girmedik
 unmark	Bellik
 update_my_password	Parolymy täzeläň
 update_my_pin	Girişimi täzeläň
@@ -1010,6 +1030,8 @@ feature_access_help	Açyp biljek zatlary - islege görä; ýokardaky iş eýýä
 footer_local	Localerli SQLite · Mugt baky · Nol bulut
 fresh_book_khaynjo	Taze = boş menýu (menýuda gap-gaç goşuň). Ledger = açylýan menýu elementlerini ýazyň we aşakda size bergisi bar.
 fresh_selected	Täze saýlanan - katalog boş galýar. Taýýar bolanyňyzda ýerine ýetiriň.
+owner_ready	Eýesi taýýar — dükanyňyzy düzüň
+shop_ready	Dükan taýýar — ýazgylaryňyz açyk
 gross_word	Jemi
 how_start	Nädip başlamak isleýärsiňiz?
 kot_print_help_khaynjo	Işledilende, her aşhana iberen badyňyza KOT kagyzy çap edýär.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Haryt şablonlary
 items_tmpl_help	Menýuňyz üçin naharlar, kategoriýalar we suratlar. Dükan sazlamalary we işgärler bolşy ýaly galýar.
 public_tmpl_help	Islendik adamyň ýükläp bilýän başlangyç menýulary. Internet bir gezek gerek.
 private_tmpl_help	Khaynjo aragatnaşygyňyzdan gelen 12 sanly kod bilen goralýan müşderi menýulary.
-settings_sec_sms	Ýerli SMS
-sms_local_help	Telefonda: SMS Gateway açyň, täze programma rugsat beriň, 6 sanly kody ýazyň. Şol bir Wi-Fi. Telefon birikdirilmedik bolsa SMS nobatda galýar, kassa dowam edýär.
-sms_local_code_ph	6 sanly rugsat kody
-sms_local_pair	Telefony birikdir
-sms_local_forget	Telefony ýatdan çykar
-sms_local_unpaired	Telefon birikdirilmedi — SMS nobatda
-sms_local_paired	Birikdirildi: {url}
-sms_local_server_only	SMS telefonyny dükan enjamynda birikdiriň
-sms_local_pairing	Telefon Wi-Fi-de gözlenýär...
-sms_local_paired_ok	Telefon birikdirildi. Nobatdaky SMS gider.
-sms_local_forgotten	SMS telefony ýatdan çykaryldy. Habarlar nobatda galýar.
-sms_local_bad_code	SMS Gateway-den 6 sanly kody ýazyň
-sms_local_busy	Telefon eýýäm gözlenýär
-sms_local_not_allowed	SMS birikmesini üýtgetmäge rugsat ýok
-cloud_shop	Bulut dükany
-cloud_sign_out	Çykmak
-cloud_signed_out	Çykdyňyz. Bu dükan indi bu enjamdan sinhronlanmaýar; onuň bulutdaky nusgasy saklanýar.
-owner_ready	Eýesi taýýar — dükanyňyzy düzüň
-shop_ready	Dükan taýýar — ýazgylaryňyz açyk
-cloud_sign_out_shop_device	Dükandan çykmagy dükan enjamynda ýerine ýetiriň
-cloud_sign_out_owner_only	Bu dükany Khaynjo bulutyndan diňe eýesi çykaryp biler
-cloud_sign_out_nothing	Bu dükan Khaynjo bulutyna girmedik
 msg_storage_not_ready	Maglumat bazasy taýýar däl
 msg_storage_restart	Maglumat bazasy taýýar däl — programmany täzeden açyň
 msg_staff_name_needed	Işgäriň adyny ýa-da ulanyjy adyny ýazyň ýa-da sanawdan saýlaň
@@ -1749,7 +1749,6 @@ msg_right_reprint	Hasaby gaýtadan çap etmek
 msg_right_discount	Arzanladyş bermek
 msg_table_not_found	Stol tapylmady
 msg_kitchen_not_allowed	Bu aşhanany ulanmaga rugsadyňyz ýok: {name}
-msg_tables_kitchen_off	Aşhana biletlerini ibermek üçin «Sazlamalar» bölüminde «Nahar stollary we aşhana» açyň
 msg_nothing_new_to_send	Iberjek täze zat ýok — ilki naharlary saýlaň
 msg_no_combo_scheme	Bu nahar üçin kesgitli kombo ýok
 msg_combo_item_not_found	Kombo elementi tapylmady
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Iş gününi diňe eýesi üýtgedip biler
 msg_item_not_found	Menýu elementi tapylmady
 msg_open_report_first	Ilki hasabaty açyň
 msg_csv_copied	CSV göçürildi — elektron tablisaňyza goýuň
+msg_not_allowed_add_parties	Taraplary goşmak üçin rugsadyňyz ýok
+msg_not_allowed_edit_parties	Taraplary üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_delete_parties	Taraplary pozmak üçin rugsadyňyz ýok
+msg_not_allowed_credit_limits	Kredit çägini bellemek üçin rugsadyňyz ýok
+msg_not_allowed_settle_payables	Bergileri ýapmak üçin rugsadyňyz ýok
+msg_not_allowed_crm	CRM kampaniýalaryny ýerine ýetirmek üçin rugsadyňyz ýok
+msg_not_allowed_manage_items	Harytlary dolandyrmak üçin rugsadyňyz ýok
+msg_not_allowed_import_parties	Tarap CSV import etmek üçin rugsadyňyz ýok
+msg_not_allowed_import_menu	Menýu CSV import etmek üçin rugsadyňyz ýok
+msg_not_allowed_import_aggregator	Agregator sargytlaryny import etmek üçin rugsadyňyz ýok
+msg_not_allowed_change_stock	Ammary üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_record_purchases	Satyn almalary ýazga almak üçin rugsadyňyz ýok
+msg_not_allowed_bill_format	Hiş faktura görnüşini üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_kot_format	KOT görnüşini üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_datetime_appearance	Sene we wagtyň görnüşini üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_manage_schemes	Tertipleri dolandyrmak üçin rugsadyňyz ýok
+msg_not_allowed_manage_tables	Stollary dolandyrmak üçin rugsadyňyz ýok
+msg_not_allowed_manage_stations	Aşhana stansiýalaryny dolandyrmak üçin rugsadyňyz ýok
+msg_not_allowed_manage_waitlist	Garaşyk sanawyny dolandyrmak üçin rugsadyňyz ýok
+msg_not_allowed_reconcile_bank	Bank hereketlerini deňleşdirmek üçin rugsadyňyz ýok
+msg_not_allowed_manage_units	Birlikleri dolandyrmak üçin rugsadyňyz ýok
+msg_not_allowed_kot_autoprint	KOT awto-çap etmegini üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_sidebar	Yan paneli üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_bill_print_size	Hiş faktura çap ölçegini üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_content_width	Mazmun giňligini üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_test_page	Synag sahypasyny çap etmek üçin rugsadyňyz ýok
+msg_not_allowed_history_clearing	Taryhy arassalamagy üýtgetmek üçin rugsadyňyz ýok
+msg_not_allowed_save_backup	Ygtyýarly nusgany saklamak üçin rugsadyňyz ýok
+msg_not_allowed_create_backup	Ygtyýarly nusga döretmek üçin rugsadyňyz ýok
+msg_owner_currency	Pul birligini diňe eýesi üýtgedip biler
+msg_owner_cloud_wipe	Bulut arassalamak syýasatyny diňe eýesi belleýär
+msg_owner_country_pack	Ýurt paketini diňe eýesi üýtgedip biler
+msg_owner_tax_pricing	Salgyny bahalandyrmagy diňe eýesi üýtgedip biler
+msg_owner_tax_labels	Kassada salgy ýazgylaryny diňe eýesi üýtgedip biler
+msg_owner_tax_invoice	Kassada salgy hasap-fakturasyny diňe eýesi üýtgedip biler
+msg_owner_payment_methods	Töleg usullaryny diňe eýesi üýtgedip biler
+msg_owner_business_id	Işewür belgisini diňe eýesi belleýär
+msg_owner_upi	UPI maglumatlaryny diňe eýesi üýtgedip biler
+msg_owner_payment_qr	Töleg QR koduny diňe eýesi üýtgedip biler
+msg_owner_emergency_unlock_set	Gyssagly gulpy açmak PIN-ini diňe eýesi belleýär
+msg_owner_emergency_unlock_clear	Gyssagly gulpy açmak PIN-ini diňe eýesi arassalaýar
+msg_owner_emergency_server_set	Gyssagly serwer girişini diňe eýesi belleýär
+msg_owner_emergency_server_clear	Gyssagly serwer girişini diňe eýesi arassalaýar
 msg_cloud_unreachable	Khaynjo buluty elýeterli däl — internet birikmesini barlaň
 msg_ap_paid	AP tölendi: {amount}
 waiter_call_clear	Ofisiant çagyryşyny ýapyň

@@ -212,6 +212,20 @@ snack_secs_ph	सेकेंड (3–60, पहिनेसँ 10)
 snack_secs_save	सूचना समय सहेजू
 snack_secs_saved	सूचना समय सहेजल — {n} सेकेंड
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	स्थानीय SMS
+sms_local_help	फोन पर: SMS Gateway खोलू, नव ऐप केँ अनुमति दिअ, 6 अंकर कोड एतय लिखू। ओहि Wi-Fi। फोन नहि जुड़ल रहत तँ SMS कतार मे रहत, काउन्टर चलैत रहत।
+sms_local_code_ph	6 अंकर अनुमति कोड
+sms_local_pair	फोन जोड़ू
+sms_local_forget	फोन बिसरू
+sms_local_unpaired	कोनो फोन नहि जुड़ल — SMS कतार मे अछि
+sms_local_paired	जुड़ गेल: {url}
+sms_local_server_only	दुकानक डिवाइस पर SMS फोन जोड़ू
+sms_local_pairing	Wi-Fi पर फोन ताकल जा रहल अछि...
+sms_local_paired_ok	फोन जुड़ गेल। कतारक SMS जायत।
+sms_local_forgotten	SMS फोन बिसरि गेल। संदेश कतार मे रहत।
+sms_local_bad_code	SMS Gateway केर 6 अंकर कोड लिखू
+sms_local_busy	फोन पहिनहिं सँ ताकल जा रहल अछि
+sms_local_not_allowed	SMS जोड़ाई बदलबाक अनुमति नहि
 whatsapp_cloud_help	अपन Meta WhatsApp Cloud API प्रयोग करू। whatsapp_business_messaging बला System User टोकन बनाउ (डैशबोर्डक अस्थायी टोकनक अवधि खतम भ' जाइत अछि)। ई जानकारी खाली एहि सर्वर पर रहैत अछि — अतिरिक्त टिल पर कहियो नहि। “स्वीकृत” के मतलब अछि जे Meta अनुरोध ल' लेलक, ई नहि जे अतिथि केँ संदेश भेटि गेल।
 whatsapp_phone_id_ph	फोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (ओहिना रखबाक लेल खाली छोड़ू)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp सँ पठाउ
 whatsapp_consent	WhatsApp ठीक
 whatsapp_consent_help	अतिथि WhatsApp संदेश पएबाक सहमति देने छथि। खाली फोन नंबर सहमति नहि अछि।
 whatsapp_server_only	WhatsApp दोकानक सर्वर डिवाइस पर सेट करू
+settings_sec_cloud	खैंजो खाता
 settings_sec_backup	बैकअप आ बहाली
+settings_cloud_help	एतय ईमेल आ पासवर्ड सँ साइन इन करू। लाइव क्लाउड सिंक लेल ई दोकान केँ जोड़ैत अछि। दोकान एखन धरि नहि जुड़ल हो तँ मालिकक PIN पुछल जाइत अछि।
 settings_sec_diag	निदान
 settings_sec_privacy	गोपनीयता
 diag_privacy_help	लॉग एही डिवाइसपर रहैत अछि। गुप्त बात (PIN, पासवर्ड) कहियो नहि सहेजल जाइत अछि। डिवाइससँ बाहर पैकेज पठेबाक लेल प्रत्येक बेर अहाँक स्पष्ट मंजूरी चाही — कहियो नहि बेचल जाइत अछि आ ने तेसर पक्षकेँ देल जाइत अछि।
@@ -932,8 +948,6 @@ cloud_forgot_sent	जँ ओहि ईमेल पर खाता अछि �
 cloud_welcome	{user} · {plan} रूपमे साइन इन
 cloud_created	खाता बनल। जखन सकी प्रमाणित करबाक लेल ईमेल जाँचू।
 cloud_cancel	रद्द
-settings_sec_cloud	खैंजो खाता
-settings_cloud_help	एतय ईमेल आ पासवर्ड सँ साइन इन करू। लाइव क्लाउड सिंक लेल ई दोकान केँ जोड़ैत अछि। दोकान एखन धरि नहि जुड़ल हो तँ मालिकक PIN पुछल जाइत अछि।
 cloud_phone_ph	देश कोडक संग फोन (+91…)
 cloud_send_code	हमरा SMS सँ कोड पठाउ
 cloud_code_ph	6 अंकक कोड
@@ -942,6 +956,12 @@ cloud_sending_code	कोड पठाओल जा रहल अछि…
 cloud_code_sent	{phone} पर कोड पठाओल गेल। नीचाँ भरू।
 cloud_continue_with	{provider} सँ आगाँ बढ़ू
 cloud_finish_in_browser	अपन ब्राउज़र मे {provider} सँ साइन इन पूरा करू…
+cloud_shop	क्लाउड दोकान
+cloud_sign_out	साइन आउट
+cloud_signed_out	साइन आउट भऽ गेल। आब ई दोकान एहि डिवाइससँ सिंक नहि होएत; क्लाउडमे एकर कॉपी राखल अछि।
+cloud_sign_out_shop_device	दोकानक डिवाइस पर दोकान साइन आउट करू
+cloud_sign_out_owner_only	केवल मालिक एहि दोकानकेँ खैंजो क्लाउडसँ साइन आउट कऽ सकैत छथि
+cloud_sign_out_nothing	ई दोकान खैंजो क्लाउडमे साइन इन नहि अछि
 unmark	चिन्ह हटाउ
 update_my_password	हमर पासवर्ड अपडेट करू
 update_my_pin	हमर साइन-इन अपडेट करू
@@ -1010,6 +1030,8 @@ feature_access_help	ओ की खोलि सकैत छथि — वैक
 footer_local	स्थानीय SQLite · सदिखन मुफ्त · शून्य Cloud
 fresh_book_khaynjo	नव शुरू = खाली मेनू (व्यंजन बादमे मेनूमे जोड़ू)। बही = नीचाँ शुरुआती सामान आ के अहाँक धरुवा अछि से लिखू।
 fresh_selected	नव चुनल — सूची खाली रहत। तैयार भेलापर भऽ गेल दबाउ।
+owner_ready	मालिक तैयार अछि — अहाँक दोकान सेट करू
+shop_ready	दोकान तैयार अछि — अहाँक बही खुजि गेल
 gross_word	सकल
 how_start	कोना शुरू करए चाहैत छी?
 kot_print_help_khaynjo	चालू रहलापर पठबिते प्रत्येक भनसा अपन KOT कागज छापैत अछि।
@@ -1495,28 +1517,6 @@ items_tmpl_heading	आइटम टेम्पलेट
 items_tmpl_help	अहाँक मेनू लेल व्यंजन, श्रेणी आ फोटो। दोकानक सेटिंग आ स्टाफ जेहन अछि तेहने रहैत अछि।
 public_tmpl_help	आरम्भिक मेनू जे केओ डाउनलोड क' सकैत अछि। एक बेर इंटरनेट चाही।
 private_tmpl_help	अहाँक Khaynjo सम्पर्कसँ भेटल 12 अंकक कोडसँ सुरक्षित ग्राहक मेनू।
-settings_sec_sms	स्थानीय SMS
-sms_local_help	फोन पर: SMS Gateway खोलू, नव ऐप केँ अनुमति दिअ, 6 अंकर कोड एतय लिखू। ओहि Wi-Fi। फोन नहि जुड़ल रहत तँ SMS कतार मे रहत, काउन्टर चलैत रहत।
-sms_local_code_ph	6 अंकर अनुमति कोड
-sms_local_pair	फोन जोड़ू
-sms_local_forget	फोन बिसरू
-sms_local_unpaired	कोनो फोन नहि जुड़ल — SMS कतार मे अछि
-sms_local_paired	जुड़ गेल: {url}
-sms_local_server_only	दुकानक डिवाइस पर SMS फोन जोड़ू
-sms_local_pairing	Wi-Fi पर फोन ताकल जा रहल अछि...
-sms_local_paired_ok	फोन जुड़ गेल। कतारक SMS जायत।
-sms_local_forgotten	SMS फोन बिसरि गेल। संदेश कतार मे रहत।
-sms_local_bad_code	SMS Gateway केर 6 अंकर कोड लिखू
-sms_local_busy	फोन पहिनहिं सँ ताकल जा रहल अछि
-sms_local_not_allowed	SMS जोड़ाई बदलबाक अनुमति नहि
-cloud_shop	क्लाउड दोकान
-cloud_sign_out	साइन आउट
-cloud_signed_out	साइन आउट भऽ गेल। आब ई दोकान एहि डिवाइससँ सिंक नहि होएत; क्लाउडमे एकर कॉपी राखल अछि।
-owner_ready	मालिक तैयार अछि — अहाँक दोकान सेट करू
-shop_ready	दोकान तैयार अछि — अहाँक बही खुजि गेल
-cloud_sign_out_shop_device	दोकानक डिवाइस पर दोकान साइन आउट करू
-cloud_sign_out_owner_only	केवल मालिक एहि दोकानकेँ खैंजो क्लाउडसँ साइन आउट कऽ सकैत छथि
-cloud_sign_out_nothing	ई दोकान खैंजो क्लाउडमे साइन इन नहि अछि
 msg_storage_not_ready	दोकानक बही एखन धरि नहि खुजल अछि
 msg_storage_restart	दोकानक बही एखन धरि नहि खुजल अछि — ऐप फेरसँ शुरू करू
 msg_staff_name_needed	कर्मचारीक नाम वा उपयोगकर्ता नाम लिखू, वा सूचीसँ चुनू
@@ -1749,7 +1749,6 @@ msg_right_reprint	बिल फेर छापब
 msg_right_discount	छूट देब
 msg_table_not_found	टेबल नहि भेटल
 msg_kitchen_not_allowed	एहि भनसाक अनुमति नहि: {name}
-msg_tables_kitchen_off	भनसा टिकट पठेबाक लेल «सेटिंग» मे «टेबल आ भनसा» चालू करू
 msg_nothing_new_to_send	पठेबाक लेल किछु नव नहि — पहिने सामान दबाउ
 msg_no_combo_scheme	ओहि सामानक लेल कोनो तय कॉम्बो योजना नहि
 msg_combo_item_not_found	कॉम्बो सामान नहि भेटल
@@ -1789,6 +1788,49 @@ msg_owner_business_day	केवल मालिक कारोबारी द
 msg_item_not_found	सामान नहि भेटल
 msg_open_report_first	पहिने कोनो रिपोर्ट खोलू
 msg_csv_copied	CSV कॉपी भेल — अपन स्प्रेडशीटमे पेस्ट करू
+msg_not_allowed_add_parties	पार्टी जोडबाक अनुमति नहि
+msg_not_allowed_edit_parties	पार्टी संपादन करबाक अनुमति नहि
+msg_not_allowed_delete_parties	पार्टी मेटाबाक अनुमति नहि
+msg_not_allowed_credit_limits	उधार सीमा तय करबाक अनुमति नहि
+msg_not_allowed_settle_payables	देय राशि चुकाउबाक अनुमति नहि
+msg_not_allowed_crm	CRM अभियान चलाबाक अनुमति नहि
+msg_not_allowed_manage_items	वस्तु प्रबंधन करबाक अनुमति नहि
+msg_not_allowed_import_parties	पार्टी आयात करबाक अनुमति नहि
+msg_not_allowed_import_menu	मेनू CSV आयात करबाक अनुमति नहि
+msg_not_allowed_import_aggregator	एग्रीगेटर ऑर्डर आयात करबाक अनुमति नहि
+msg_not_allowed_change_stock	स्टॉक बदलबाक अनुमति नहि
+msg_not_allowed_record_purchases	खरीद दर्ज करबाक अनुमति नहि
+msg_not_allowed_bill_format	बिल प्रारूप बदलबाक अनुमति नहि
+msg_not_allowed_kot_format	KOT प्रारूप बदलबाक अनुमति नहि
+msg_not_allowed_datetime_appearance	तिथि आ समय दिखावट बदलबाक अनुमति नहि
+msg_not_allowed_manage_schemes	योजना प्रबंधन करबाक अनुमति नहि
+msg_not_allowed_manage_tables	टेबल प्रबंधन करबाक अनुमति नहि
+msg_not_allowed_manage_stations	रसोइ स्टेशन प्रबंधन करबाक अनुमति नहि
+msg_not_allowed_manage_waitlist	प्रतीक्षा सूची प्रबंधन करबाक अनुमति नहि
+msg_not_allowed_reconcile_bank	बैंक गतिविधि मिलाबाक अनुमति नहि
+msg_not_allowed_manage_units	इकाई प्रबंधन करबाक अनुमति नहि
+msg_not_allowed_kot_autoprint	KOT स्वतः मुद्रण बदलबाक अनुमति नहि
+msg_not_allowed_sidebar	साइडबार बदलबाक अनुमति नहि
+msg_not_allowed_bill_print_size	बिल मुद्रण आकार बदलबाक अनुमति नहि
+msg_not_allowed_content_width	सामग्री चौड़ाई बदलबाक अनुमति नहि
+msg_not_allowed_test_page	परीक्षण पृष्ठ मुद्रण करबाक अनुमति नहि
+msg_not_allowed_history_clearing	इतिहास साफ करब बदलबाक अनुमति नहि
+msg_not_allowed_save_backup	बैकअप प्रति सहेजबाक अनुमति नहि
+msg_not_allowed_create_backup	बैकअप बनाबाक अनुमति नहि
+msg_owner_currency	मुद्रा केवल मालिक बदलि सकैत छथि
+msg_owner_cloud_wipe	क्लाउड वाइप नीति केवल मालिक सेट करि सकैत छथि
+msg_owner_country_pack	देश पैक केवल मालिक बदलि सकैत छथि
+msg_owner_tax_pricing	कर मूल्य केवल मालिक बदलि सकैत छथि
+msg_owner_tax_labels	टिल पर कर लेबल केवल मालिक बदलि सकैत छथि
+msg_owner_tax_invoice	टिल पर कर चालान केवल मालिक बदलि सकैत छथि
+msg_owner_payment_methods	भुगतान विधि केवल मालिक बदलि सकैत छथि
+msg_owner_business_id	व्यापार आईडी केवल मालिक सेट करि सकैत छथि
+msg_owner_upi	UPI विवरण केवल मालिक बदलि सकैत छथि
+msg_owner_payment_qr	भुगतान QR केवल मालिक बदलि सकैत छथि
+msg_owner_emergency_unlock_set	आपातकालीन अनलॉक PIN केवल मालिक सेट करि सकैत छथि
+msg_owner_emergency_unlock_clear	आपातकालीन अनलॉक PIN केवल मालिक साफ करि सकैत छथि
+msg_owner_emergency_server_set	आपातकालीन सर्वर लॉगिन केवल मालिक सेट करि सकैत छथि
+msg_owner_emergency_server_clear	आपातकालीन सर्वर लॉगिन केवल मालिक साफ करि सकैत छथि
 msg_cloud_unreachable	खैंजो क्लाउड धरि नहि पहुँचि सकल — इंटरनेट संपर्क जाँचू
 msg_ap_paid	AP क {amount} देल गेल
 waiter_call_clear	वेटर बजेबाक अनुरोध हटाउ

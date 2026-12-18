@@ -212,6 +212,20 @@ snack_secs_ph	Sekunde (3–60, chaguo-msingi 10)
 snack_secs_save	Hifadhi muda wa arifa
 snack_secs_saved	Muda wa arifa umehifadhiwa — sekunde {n}
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS ya karibu
+sms_local_help	Kwenye simu: fungua SMS Gateway, ruhusu programu mpya, andika msimbo wa tarakimu 6. Wi-Fi ile ile. Bila simu, SMS inabaki kwenye foleni na kaunta inaendelea.
+sms_local_code_ph	Msimbo wa ruhusa wa tarakimu 6
+sms_local_pair	Oanisha simu
+sms_local_forget	Sahau simu
+sms_local_unpaired	Hakuna simu iliyooanishwa — SMS inabaki kwenye foleni
+sms_local_paired	Imeoanishwa: {url}
+sms_local_server_only	Oanisha simu ya SMS kwenye kifaa cha duka
+sms_local_pairing	Inatafuta simu kwenye Wi-Fi...
+sms_local_paired_ok	Simu imeunganishwa. SMS iliyo kwenye foleni itatumwa.
+sms_local_forgotten	Simu ya SMS imesahaulika. Ujumbe unabaki kwenye foleni.
+sms_local_bad_code	Andika msimbo wa tarakimu 6 kutoka SMS Gateway
+sms_local_busy	Simu tayari inatafutwa
+sms_local_not_allowed	Hairuhusiwi kubadilisha uoanishaji wa SMS
 whatsapp_cloud_help	Tumia Meta WhatsApp Cloud API yako mwenyewe. Unda tokeni ya System User yenye whatsapp_business_messaging (tokeni za muda za dashibodi huisha muda). Taarifa hubaki kwenye Seva hii pekee — kamwe si kwenye kaunta za ziada. “Imekubaliwa” inamaanisha Meta imepokea ombi, si kwamba mgeni amelipokea.
 whatsapp_phone_id_ph	Kitambulisho cha nambari ya simu
 whatsapp_token_ph	Tokeni ya ufikiaji (acha tupu ili kuibakiza)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Tuma kwa WhatsApp
 whatsapp_consent	WhatsApp Sawa
 whatsapp_consent_help	Mgeni amekubali kupokea ujumbe wa WhatsApp. Nambari ya simu pekee si idhini.
 whatsapp_server_only	Weka WhatsApp kwenye kifaa cha Seva cha duka
+settings_sec_cloud	Akaunti ya Khaynjo
 settings_sec_backup	Backup na kurudisha tena
+settings_cloud_help	Ingia hapa kwa barua pepe na nenosiri. Huunganisha duka hili kwa usawazishaji wa wingu moja kwa moja. PIN ya Mmiliki huulizwa ikiwa duka bado halijaunganishwa.
 settings_sec_diag	Uchunguzi
 settings_sec_privacy	Faragha
 diag_privacy_help	Rekodi zilizopo zinabaki kwenye kifaa hiki. Rahisishi (PIN, nywila) hazitajwa kabisa. Kushirika paketi nje ya kifaa kinahitaji idhini yako wazi kila wakati — hakuna uuzaji au kupeleka kwa wadau wa tatu.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Ikiwa barua pepe hiyo ina akaunti, kiungo cha kuweka upya kina
 cloud_welcome	Umeingia kama {user} · {plan}
 cloud_created	Akaunti imeundwa. Angalia barua pepe ili kuthibitisha unapoweza.
 cloud_cancel	Ghairi
-settings_sec_cloud	Akaunti ya Khaynjo
-settings_cloud_help	Ingia hapa kwa barua pepe na nenosiri. Huunganisha duka hili kwa usawazishaji wa wingu moja kwa moja. PIN ya Mmiliki huulizwa ikiwa duka bado halijaunganishwa.
 cloud_phone_ph	Simu yenye msimbo wa nchi (+91…)
 cloud_send_code	Nitumie msimbo kwa SMS
 cloud_code_ph	Msimbo wa tarakimu 6
@@ -942,6 +956,12 @@ cloud_sending_code	Inatuma msimbo…
 cloud_code_sent	Msimbo umetumwa kwa {phone}. Uweke hapa chini.
 cloud_continue_with	Endelea na {provider}
 cloud_finish_in_browser	Maliza kuingia na {provider} kwenye kivinjari chako…
+cloud_shop	Duka la wingu
+cloud_sign_out	Toka
+cloud_signed_out	Umetoka. Duka hili halitasawazishwa tena kutoka kwenye kifaa hiki; nakala yake iliyo kwenye wingu inahifadhiwa.
+cloud_sign_out_shop_device	Toa duka nje ya akaunti kwenye kifaa cha duka
+cloud_sign_out_owner_only	Mmiliki pekee anaweza kutoa duka hili nje ya wingu la Khaynjo
+cloud_sign_out_nothing	Duka hili halijaingia kwenye wingu la Khaynjo
 unmark	Ondoa alama
 update_my_password	Badilisha nenosiri langu
 update_my_pin	Badilisha PIN yangu
@@ -1010,6 +1030,8 @@ feature_access_help	Ufikiaji wa vipengele vya mfanyakazi aliyechaguliwa (gusa ba
 footer_local	SQLite ya ndani · Bure milele · Hakuna wingu
 fresh_book_khaynjo	Anza upya = menyu tupu (ongeza vyakula baadaye kwenye Menyu). Kitabu = andika hapa chini bidhaa za kuanzia na nani anayekudaiwa.
 fresh_selected	“Mpya” imechaguliwa — katalogi itabaki tupu. Gusa “Tayari” ukiwa tayari.
+owner_ready	Mmiliki yuko tayari — sanidi duka lako
+shop_ready	Duka liko tayari — vitabu vyako vimefunguliwa
 gross_word	Jumla kuu
 how_start	Ungependa kuanza vipi?
 kot_print_help_khaynjo	KOT inapotumwa — kwenye kaunta au kutoka kifaa cha mhudumu — karatasi ya jikoni huchapishwa hapa yenyewe.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Violezo vya bidhaa
 items_tmpl_help	Vyakula, kategoria na picha za menyu yako. Mipangilio ya duka na wafanyakazi hubaki kama ilivyo.
 public_tmpl_help	Menyu za kuanzia ambazo yeyote anaweza kupakua. Inahitaji intaneti mara moja.
 private_tmpl_help	Menyu za wateja zilizofungwa kwa msimbo wa tarakimu 12 kutoka kwa mwakilishi wako wa Khaynjo.
-settings_sec_sms	SMS ya karibu
-sms_local_help	Kwenye simu: fungua SMS Gateway, ruhusu programu mpya, andika msimbo wa tarakimu 6. Wi-Fi ile ile. Bila simu, SMS inabaki kwenye foleni na kaunta inaendelea.
-sms_local_code_ph	Msimbo wa ruhusa wa tarakimu 6
-sms_local_pair	Oanisha simu
-sms_local_forget	Sahau simu
-sms_local_unpaired	Hakuna simu iliyooanishwa — SMS inabaki kwenye foleni
-sms_local_paired	Imeoanishwa: {url}
-sms_local_server_only	Oanisha simu ya SMS kwenye kifaa cha duka
-sms_local_pairing	Inatafuta simu kwenye Wi-Fi...
-sms_local_paired_ok	Simu imeunganishwa. SMS iliyo kwenye foleni itatumwa.
-sms_local_forgotten	Simu ya SMS imesahaulika. Ujumbe unabaki kwenye foleni.
-sms_local_bad_code	Andika msimbo wa tarakimu 6 kutoka SMS Gateway
-sms_local_busy	Simu tayari inatafutwa
-sms_local_not_allowed	Hairuhusiwi kubadilisha uoanishaji wa SMS
-cloud_shop	Duka la wingu
-cloud_sign_out	Toka
-cloud_signed_out	Umetoka. Duka hili halitasawazishwa tena kutoka kwenye kifaa hiki; nakala yake iliyo kwenye wingu inahifadhiwa.
-owner_ready	Mmiliki yuko tayari — sanidi duka lako
-shop_ready	Duka liko tayari — vitabu vyako vimefunguliwa
-cloud_sign_out_shop_device	Toa duka nje ya akaunti kwenye kifaa cha duka
-cloud_sign_out_owner_only	Mmiliki pekee anaweza kutoa duka hili nje ya wingu la Khaynjo
-cloud_sign_out_nothing	Duka hili halijaingia kwenye wingu la Khaynjo
 msg_storage_not_ready	Hifadhi haiko tayari
 msg_storage_restart	Hifadhi haiko tayari — anzisha programu upya
 msg_staff_name_needed	Andika jina la mfanyakazi au kitambulisho cha kuingia, au chagua kwenye orodha
@@ -1749,7 +1749,6 @@ msg_right_reprint	Kuchapisha bili tena
 msg_right_discount	Kutoa punguzo
 msg_table_not_found	Meza haikupatikana
 msg_kitchen_not_allowed	Huna ruhusa ya kutumia jiko: {name}
-msg_tables_kitchen_off	Washa «Meza na jikoni» kwenye «Mipangilio» ili kutuma tiketi za jiko
 msg_nothing_new_to_send	Hakuna kipya cha kutuma — gusa bidhaa kwanza
 msg_no_combo_scheme	Hakuna ofa ya kombo maalum kwa bidhaa hiyo
 msg_combo_item_not_found	Bidhaa ya kombo haikupatikana
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Mmiliki pekee ndiye anayeweza kubadilisha siku ya kazi
 msg_item_not_found	Bidhaa haikupatikana
 msg_open_report_first	Fungua ripoti kwanza
 msg_csv_copied	CSV imenakiliwa — ibandike kwenye karatasi yako ya hesabu
+msg_not_allowed_add_parties	Huna ruhusa ya kuongeza washirika
+msg_not_allowed_edit_parties	Huna ruhusa ya kuhariri washirika
+msg_not_allowed_delete_parties	Huna ruhusa ya kufuta washirika
+msg_not_allowed_credit_limits	Huna ruhusa ya kuweka vikomo vya mkopo
+msg_not_allowed_settle_payables	Huna ruhusa ya kulipa madeni kwa wauzaji
+msg_not_allowed_crm	Huna ruhusa ya kuendesha kampeni za CRM
+msg_not_allowed_manage_items	Huna ruhusa ya kusimamia vitu vya menyu
+msg_not_allowed_import_parties	Huna ruhusa ya kuagiza washirika
+msg_not_allowed_import_menu	Huna ruhusa ya kuagiza CSV ya menyu
+msg_not_allowed_import_aggregator	Huna ruhusa ya kuagiza oda za waunganishaji
+msg_not_allowed_change_stock	Huna ruhusa ya kubadilisha hesabu ya stoo
+msg_not_allowed_record_purchases	Huna ruhusa ya kuandika manunuzi
+msg_not_allowed_bill_format	Huna ruhusa ya kubadilisha muundo wa bili
+msg_not_allowed_kot_format	Huna ruhusa ya kubadilisha muundo wa KOT
+msg_not_allowed_datetime_appearance	Huna ruhusa ya kubadilisha muonekano wa tarehe na saa
+msg_not_allowed_manage_schemes	Huna ruhusa ya kusimamia ofa
+msg_not_allowed_manage_tables	Huna ruhusa ya kusimamia meza
+msg_not_allowed_manage_stations	Huna ruhusa ya kusimamia vituo vya jikoni
+msg_not_allowed_manage_waitlist	Huna ruhusa ya kusimamia orodha ya kusubiri
+msg_not_allowed_reconcile_bank	Huna ruhusa ya kupatanisha miamala ya benki
+msg_not_allowed_manage_units	Huna ruhusa ya kusimamia vitengo
+msg_not_allowed_kot_autoprint	Huna ruhusa ya kubadilisha uchapishaji wa KOT kiotomatiki
+msg_not_allowed_sidebar	Huna ruhusa ya kubadilisha upau wa upande
+msg_not_allowed_bill_print_size	Huna ruhusa ya kubadilisha ukubwa wa uchapishaji wa bili
+msg_not_allowed_content_width	Huna ruhusa ya kubadilisha upana wa maudhui
+msg_not_allowed_test_page	Huna ruhusa ya kuchapisha ukurasa wa majaribio
+msg_not_allowed_history_clearing	Huna ruhusa ya kubadilisha usafishaji wa historia
+msg_not_allowed_save_backup	Huna ruhusa ya kuhifadhi nakala ya hifadhi
+msg_not_allowed_create_backup	Huna ruhusa ya kuunda nakala ya hifadhi
+msg_owner_currency	Mmiliki pekee ndiye anayeweza kubadilisha sarafu
+msg_owner_cloud_wipe	Mmiliki pekee ndiye anayeweza kuweka sera ya kufuta kwenye wingu
+msg_owner_country_pack	Mmiliki pekee ndiye anayeweza kubadilisha kifurushi cha nchi
+msg_owner_tax_pricing	Mmiliki pekee ndiye anayeweza kubadilisha bei za kodi
+msg_owner_tax_labels	Mmiliki pekee ndiye anayeweza kubadilisha lebo za kodi kwenye kaunta
+msg_owner_tax_invoice	Mmiliki pekee ndiye anayeweza kubadilisha ankara ya kodi kwenye kaunta
+msg_owner_payment_methods	Mmiliki pekee ndiye anayeweza kubadilisha njia za malipo
+msg_owner_business_id	Mmiliki pekee ndiye anayeweza kuweka kitambulisho cha biashara
+msg_owner_upi	Mmiliki pekee ndiye anayeweza kubadilisha maelezo ya UPI
+msg_owner_payment_qr	Mmiliki pekee ndiye anayeweza kubadilisha QR ya malipo
+msg_owner_emergency_unlock_set	Mmiliki pekee ndiye anayeweza kuweka PIN ya kufungua kwa dharura
+msg_owner_emergency_unlock_clear	Mmiliki pekee ndiye anayeweza kufuta PIN ya kufungua kwa dharura
+msg_owner_emergency_server_set	Mmiliki pekee ndiye anayeweza kuweka kuingia kwa dharura kwenye seva
+msg_owner_emergency_server_clear	Mmiliki pekee ndiye anayeweza kufuta kuingia kwa dharura kwenye seva
 msg_cloud_unreachable	Haiwezi kufikia wingu la Khaynjo — kagua muunganisho wa intaneti
 msg_ap_paid	AP imelipwa {amount}
 waiter_call_clear	Futa wito wa mhudumu

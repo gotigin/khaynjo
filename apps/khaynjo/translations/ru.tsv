@@ -212,6 +212,20 @@ snack_secs_ph	Секунды (3–60, по умолчанию 10)
 snack_secs_save	Сохранить время уведомлений
 snack_secs_saved	Время уведомлений сохранено — {n} с
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Местная SMS
+sms_local_help	На телефоне: откройте SMS Gateway, разрешите новое приложение, введите 6-значный код. Та же Wi-Fi. Без телефона SMS остаётся в очереди, касса работает дальше.
+sms_local_code_ph	6-значный код разрешения
+sms_local_pair	Подключить телефон
+sms_local_forget	Забыть телефон
+sms_local_unpaired	Телефон не подключён — SMS в очереди
+sms_local_paired	Подключено: {url}
+sms_local_server_only	Подключите SMS-телефон на устройстве магазина
+sms_local_pairing	Ищем телефон в Wi-Fi...
+sms_local_paired_ok	Телефон подключён. SMS из очереди уйдёт.
+sms_local_forgotten	SMS-телефон забыт. Сообщения остаются в очереди.
+sms_local_bad_code	Введите 6-значный код из SMS Gateway
+sms_local_busy	Телефон уже ищется
+sms_local_not_allowed	Менять подключение SMS нельзя
 whatsapp_cloud_help	Используйте собственный Meta WhatsApp Cloud API. Создайте токен System User с whatsapp_business_messaging (временные токены из панели истекают). Данные остаются только на этом Сервере — никогда на дополнительных кассах. «Принято» означает, что Meta приняла запрос, а не что гость его получил.
 whatsapp_phone_id_ph	ID номера телефона
 whatsapp_token_ph	Токен доступа (оставьте пустым, чтобы сохранить прежний)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Отправить через WhatsApp
 whatsapp_consent	WhatsApp ОК
 whatsapp_consent_help	Гость согласился получать сообщения WhatsApp. Один лишь номер телефона — не согласие.
 whatsapp_server_only	Настройте WhatsApp на устройстве Сервер магазина
+settings_sec_cloud	Аккаунт Khaynjo
 settings_sec_backup	Резервное копирование и восстановление
+settings_cloud_help	Войдите здесь по эл. почте и паролю. Связывает этот магазин для живой синхронизации с облаком. PIN владельца запрашивается, если магазин ещё не связан.
 settings_sec_diag	Диагностика
 settings_sec_privacy	Конфиденциальность
 diag_privacy_help	Логи остаются на этом устройстве. Секреты (PIN, пароли) никогда не хранятся. Передача пакета с устройства требует вашего явного подтверждения каждый раз — никогда не продается или не передается третьим лицам.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Если у этого адреса есть аккаунт, �
 cloud_welcome	Вход выполнен как {user} · {plan}
 cloud_created	Аккаунт создан. Проверьте почту для подтверждения, когда сможете.
 cloud_cancel	Отмена
-settings_sec_cloud	Аккаунт Khaynjo
-settings_cloud_help	Войдите здесь по эл. почте и паролю. Связывает этот магазин для живой синхронизации с облаком. PIN владельца запрашивается, если магазин ещё не связан.
 cloud_phone_ph	Телефон с кодом страны (+91…)
 cloud_send_code	Прислать код по SMS
 cloud_code_ph	6-значный код
@@ -942,6 +956,12 @@ cloud_sending_code	Отправка кода…
 cloud_code_sent	Код отправлен на {phone}. Введите его ниже.
 cloud_continue_with	Продолжить через {provider}
 cloud_finish_in_browser	Завершите вход через {provider} в браузере…
+cloud_shop	Облачный магазин
+cloud_sign_out	Выйти
+cloud_signed_out	Вы вышли. Этот магазин больше не синхронизируется с этого устройства; его копия в облаке сохраняется.
+cloud_sign_out_shop_device	Выйдите из аккаунта магазина на устройстве магазина
+cloud_sign_out_owner_only	Выйти из облака Khaynjo для этого магазина может только владелец
+cloud_sign_out_nothing	Вход в облако Khaynjo для этого магазина не выполнен
 unmark	Снять отметку
 update_my_password	Изменить мой пароль
 update_my_pin	Изменить мой PIN
@@ -1010,6 +1030,8 @@ feature_access_help	Доступ к функциям выбранного сот
 footer_local	Локальный SQLite · Бесплатно навсегда · Без облака
 fresh_book_khaynjo	С нуля = пустое меню (блюда добавите позже в Меню). Книга = введите начальные позиции и кто вам должен ниже.
 fresh_selected	Выбрано “С нуля” — каталог останется пустым. Нажмите “Готово”, когда будете готовы.
+owner_ready	Владелец готов — настройте свой магазин
+shop_ready	Магазин готов — ваши книги открыты
 gross_word	Валовой
 how_start	Как вы хотите начать?
 kot_print_help_khaynjo	Когда KOT отправлен — со стойки или с устройства официанта — кухонная бумага печатается здесь сама.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Шаблоны позиций
 items_tmpl_help	Блюда, категории и фото для вашего меню. Настройки магазина и персонал остаются без изменений.
 public_tmpl_help	Стартовые меню, которые может скачать любой. Интернет нужен один раз.
 private_tmpl_help	Меню клиентов, закрытые 12-значным кодом от вашего контакта Khaynjo.
-settings_sec_sms	Местная SMS
-sms_local_help	На телефоне: откройте SMS Gateway, разрешите новое приложение, введите 6-значный код. Та же Wi-Fi. Без телефона SMS остаётся в очереди, касса работает дальше.
-sms_local_code_ph	6-значный код разрешения
-sms_local_pair	Подключить телефон
-sms_local_forget	Забыть телефон
-sms_local_unpaired	Телефон не подключён — SMS в очереди
-sms_local_paired	Подключено: {url}
-sms_local_server_only	Подключите SMS-телефон на устройстве магазина
-sms_local_pairing	Ищем телефон в Wi-Fi...
-sms_local_paired_ok	Телефон подключён. SMS из очереди уйдёт.
-sms_local_forgotten	SMS-телефон забыт. Сообщения остаются в очереди.
-sms_local_bad_code	Введите 6-значный код из SMS Gateway
-sms_local_busy	Телефон уже ищется
-sms_local_not_allowed	Менять подключение SMS нельзя
-cloud_shop	Облачный магазин
-cloud_sign_out	Выйти
-cloud_signed_out	Вы вышли. Этот магазин больше не синхронизируется с этого устройства; его копия в облаке сохраняется.
-owner_ready	Владелец готов — настройте свой магазин
-shop_ready	Магазин готов — ваши книги открыты
-cloud_sign_out_shop_device	Выйдите из аккаунта магазина на устройстве магазина
-cloud_sign_out_owner_only	Выйти из облака Khaynjo для этого магазина может только владелец
-cloud_sign_out_nothing	Вход в облако Khaynjo для этого магазина не выполнен
 msg_storage_not_ready	Хранилище не готово
 msg_storage_restart	Хранилище не готово — перезапустите приложение
 msg_staff_name_needed	Введите имя сотрудника или логин либо выберите из списка
@@ -1749,7 +1749,6 @@ msg_right_reprint	Повторная печать счёта
 msg_right_discount	Предоставление скидки
 msg_table_not_found	Стол не найден
 msg_kitchen_not_allowed	Нет права работать с кухней: {name}
-msg_tables_kitchen_off	Включите «Столы и кухня» в «Настройках», чтобы отправлять кухонные тикеты
 msg_nothing_new_to_send	Нечего отправлять — сначала выберите позиции
 msg_no_combo_scheme	Для этой позиции нет фиксированного комбо
 msg_combo_item_not_found	Позиция комбо не найдена
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Только владелец может менять р�
 msg_item_not_found	Позиция не найдена
 msg_open_report_first	Сначала откройте отчёт
 msg_csv_copied	CSV скопирован — вставьте его в таблицу
+msg_not_allowed_add_parties	Нет права добавлять стороны
+msg_not_allowed_edit_parties	Нет права редактировать стороны
+msg_not_allowed_delete_parties	Нет права удалять стороны
+msg_not_allowed_credit_limits	Нет права задавать кредитные лимиты
+msg_not_allowed_settle_payables	Нет права закрывать кредиторку
+msg_not_allowed_crm	Нет права запускать CRM-кампании
+msg_not_allowed_manage_items	Нет права управлять позициями
+msg_not_allowed_import_parties	Нет права импортировать стороны
+msg_not_allowed_import_menu	Нет права импортировать меню из CSV
+msg_not_allowed_import_aggregator	Нет права импортировать заказы агрегаторов
+msg_not_allowed_change_stock	Нет права изменять запас
+msg_not_allowed_record_purchases	Нет права записывать закупки
+msg_not_allowed_bill_format	Нет права менять формат счёта
+msg_not_allowed_kot_format	Нет права менять формат KOT
+msg_not_allowed_datetime_appearance	Нет права менять отображение даты и времени
+msg_not_allowed_manage_schemes	Нет права управлять акциями
+msg_not_allowed_manage_tables	Нет права управлять столами
+msg_not_allowed_manage_stations	Нет права управлять кухонными станциями
+msg_not_allowed_manage_waitlist	Нет права управлять листом ожидания
+msg_not_allowed_reconcile_bank	Нет права сверять банковские операции
+msg_not_allowed_manage_units	Нет права управлять единицами
+msg_not_allowed_kot_autoprint	Нет права менять авто-печать KOT
+msg_not_allowed_sidebar	Нет права менять боковую панель
+msg_not_allowed_bill_print_size	Нет права менять размер печати счёта
+msg_not_allowed_content_width	Нет права менять ширину содержимого
+msg_not_allowed_test_page	Нет права печатать тестовую страницу
+msg_not_allowed_history_clearing	Нет права менять очистку истории
+msg_not_allowed_save_backup	Нет права сохранять резервную копию
+msg_not_allowed_create_backup	Нет права создавать резервную копию
+msg_owner_currency	Только владелец может менять валюту
+msg_owner_cloud_wipe	Только владелец может задать политику облачного удаления
+msg_owner_country_pack	Только владелец может менять страновой пакет
+msg_owner_tax_pricing	Только владелец может менять налоговое ценообразование
+msg_owner_tax_labels	Только владелец может менять налоговые метки на кассе
+msg_owner_tax_invoice	Только владелец может менять налоговый счёт на кассе
+msg_owner_payment_methods	Только владелец может менять способы оплаты
+msg_owner_business_id	Только владелец может задать ID бизнеса
+msg_owner_upi	Только владелец может менять данные UPI
+msg_owner_payment_qr	Только владелец может менять QR для оплаты
+msg_owner_emergency_unlock_set	Только владелец может задать PIN экстренной разблокировки
+msg_owner_emergency_unlock_clear	Только владелец может сбросить PIN экстренной разблокировки
+msg_owner_emergency_server_set	Только владелец может задать экстренный вход на сервер
+msg_owner_emergency_server_clear	Только владелец может сбросить экстренный вход на сервер
 msg_cloud_unreachable	Нет связи с облаком Khaynjo — проверьте подключение к интернету
 msg_ap_paid	Оплачено AP: {amount}
 waiter_call_clear	Снять вызов официанта

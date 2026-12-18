@@ -212,6 +212,20 @@ snack_secs_ph	सेकेन्ड (3–60, गेजेर 10)
 snack_secs_save	सांग्रांथिनि सम थिना दोन
 snack_secs_saved	सांग्रांथिनि सम थिना दोनबाय — {n} सेकेन्ड
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	थाखोनि SMS
+sms_local_help	फोनआव: SMS Gateway खेव, गोदान एपखौ गनाय हो, 6 अनजिमा कोड बेयाव लिर। एखे Wi-Fi। फोन जोराजायाब्ला SMS सारियाव थायो, काउन्टारआ सोलिथायो।
+sms_local_code_ph	6 अनजिमानि गनाय कोड
+sms_local_pair	फोन जोरा
+sms_local_forget	फोन दोनथिय
+sms_local_unpaired	फोन जोराजायाखै — SMS सारियाव दं
+sms_local_paired	जोराजाबाय: {url}
+sms_local_server_only	दुकाननि डिभाइसआव SMS फोन जोरा
+sms_local_pairing	Wi-Fi आव फोन नागिरगासिनो दं...
+sms_local_paired_ok	फोन जोराजाबाय। सारिनि SMS थांनो।
+sms_local_forgotten	SMS फोन दोनथियाबाय। खोन्दोब सारियाव थागोन।
+sms_local_bad_code	SMS Gateway नि 6 अनजिमा कोड लिर
+sms_local_busy	फोनखौ सिगां निफ्राय नागिरगासिनो दं
+sms_local_not_allowed	SMS जोरा सोलायनो गनाय गैया
 whatsapp_cloud_help	नोंनि गावनि Meta WhatsApp Cloud API बाहाय। whatsapp_business_messaging गोनां System User टोकेन बानाय (डेशबर्डनि अस्थायी टोकेनफोरा जोबो)। बे फोरमायथिफोरा बे सर्वराव ल' थायो — बांसिन टिलाव माब्लाबाबो नङा। “आजावबाय” नि ओंथिया Meta-आ आरज लाबाय, गेस्टआ खिन्था मोनबाय बेनो नङा।
 whatsapp_phone_id_ph	फोन नम्बर ID
 whatsapp_token_ph	एक्सेस टोकेन (लाखिनो थाखाय लांदां लाखि)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp जों दैथाय हो
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	गेस्टआ WhatsApp खिन्था मोननो गनायथि होबाय। फोन नम्बरल' गनायथि नङा।
 whatsapp_server_only	WhatsApp-खौ दोकाननि सर्वर मेसिनाव सेट खालाम
+settings_sec_cloud	खैंजो खाता
 settings_sec_backup	ब्याकआप आरो लाबोफिन
+settings_cloud_help	इमेल आरो पासवर्डजों बेयाव साइन इन खालाम। लाइभ क्लाउड सिंकनि थाखाय बे दोकानखौ फोनांजायो। दोकानआ दासिमबो फोनांजाया जायोब्ला मालिकनि PIN सोंनाय जायो।
 settings_sec_diag	डायग्नोस्टिक
 settings_sec_privacy	गुमुरनाय
 diag_privacy_help	लग आ बे मेसिनआव थायो। गुप्त (PIN, पासवार्ड) जेब्लाबो दोननाय नङा। मेसिननि बायजो प्याकेज राननो मोनफ्रोम खेब नोंनि गोबां गनायथि नांगौ — गुबुन मानसिनो फाननाय एबा होनाय नङा।
@@ -932,8 +948,6 @@ cloud_forgot_sent	यदि उस ईमेल में कोई खाता
 cloud_welcome	{user} · {plan} के रूप में साइन इन किया गया
 cloud_created	खाता बनाया गया. जब आप कर सकें तो सत्यापित करने के लिए अपना ईमेल जांचें।
 cloud_cancel	केन्सेल
-settings_sec_cloud	खैंजो खाता
-settings_cloud_help	इमेल आरो पासवर्डजों बेयाव साइन इन खालाम। लाइभ क्लाउड सिंकनि थाखाय बे दोकानखौ फोनांजायो। दोकानआ दासिमबो फोनांजाया जायोब्ला मालिकनि PIN सोंनाय जायो।
 cloud_phone_ph	हादर कोडजों फोन (+91…)
 cloud_send_code	आंनो SMS जों कोड दैथाय
 cloud_code_ph	6 अनजिमानि कोड
@@ -942,6 +956,12 @@ cloud_sending_code	कोड दैथायो…
 cloud_code_sent	{phone} आव कोड दैथाखानाय जादों। सिंथारसिम हाबहो।
 cloud_continue_with	{provider} जों सावगारि लाखि
 cloud_finish_in_browser	नोंथांनि ब्राउजारआव {provider} जों साइन इन जोबथा…
+cloud_shop	क्लाउड दोकान
+cloud_sign_out	साइन आउट
+cloud_signed_out	साइन आउट जाबाय। दानिफ्राय बे दोकानआ बे मेसिननिफ्राय सिंक जाया; क्लाउडआव बेनि कपिआ दोनजायो।
+cloud_sign_out_shop_device	दोकाननि मेसिनआव दोकानखौ साइन आउट खालाम
+cloud_sign_out_owner_only	बे दोकानखौ खैंजो क्लाउडनिफ्राय खालि गिबिया साइन आउट खालामनो हायो
+cloud_sign_out_nothing	बे दोकानआ खैंजो क्लाउडआव साइन इन जाया
 unmark	मार्च बोखार
 update_my_password	आंनि पासवार्ड आपडेट खालाम
 update_my_pin	आंनि साइन-इन आपडेट खालाम
@@ -1010,6 +1030,8 @@ feature_access_help	बिसोर मा खेवनो हायो — न�
 footer_local	लोकल SQLite · जेब्लाबो उदां · क्लाउड लाथिख
 fresh_book_khaynjo	गोदान = खाली मेनु (जामु उन मेनुआव दाजाब)। बही = गाहायआव जागायनाय आइटम आरो सायखौ नोंनि बाकी लिर।
 fresh_selected	गोदान सायखबाय — केटालग खाली थायो। गनांथिब्ला जाबाय सुदुं।
+owner_ready	गिबि थियारि — नोंनि दोकान साजाय
+shop_ready	दोकान थियारि — नोंनि बही खेवजाबाय
 gross_word	ग्रस
 how_start	नों माबोरै जागायनो लुबैयो?
 kot_print_help_khaynjo	अन थाब्ला, दैथाय होब्ला लोगोसे मोनफ्रोम नुथांआ आनि KOT कागज प्रिन्ट खालामो।
@@ -1495,28 +1517,6 @@ items_tmpl_heading	मुवा टेम्प्लेट
 items_tmpl_help	नोंथांनि मेनुनि थाखाय जाखांनाय, थाखो आरो सावगारि। दुकाननि सेटिं आरो हाबफारियाफोर जेरै दं बैबादिनो थायो।
 public_tmpl_help	सोरबानोबो डाउनल'ड खालामनो हानाय जागायनाय मेनु। मोनसेबां इन्टारनेट नांगौ।
 private_tmpl_help	नोंथांनि Khaynjo सोमोन्दोनिफ्राय मोननाय 12 अनजिमानि कʼडजों रैखाथि खालामनाय गाहाक मेनु।
-settings_sec_sms	थाखोनि SMS
-sms_local_help	फोनआव: SMS Gateway खेव, गोदान एपखौ गनाय हो, 6 अनजिमा कोड बेयाव लिर। एखे Wi-Fi। फोन जोराजायाब्ला SMS सारियाव थायो, काउन्टारआ सोलिथायो।
-sms_local_code_ph	6 अनजिमानि गनाय कोड
-sms_local_pair	फोन जोरा
-sms_local_forget	फोन दोनथिय
-sms_local_unpaired	फोन जोराजायाखै — SMS सारियाव दं
-sms_local_paired	जोराजाबाय: {url}
-sms_local_server_only	दुकाननि डिभाइसआव SMS फोन जोरा
-sms_local_pairing	Wi-Fi आव फोन नागिरगासिनो दं...
-sms_local_paired_ok	फोन जोराजाबाय। सारिनि SMS थांनो।
-sms_local_forgotten	SMS फोन दोनथियाबाय। खोन्दोब सारियाव थागोन।
-sms_local_bad_code	SMS Gateway नि 6 अनजिमा कोड लिर
-sms_local_busy	फोनखौ सिगां निफ्राय नागिरगासिनो दं
-sms_local_not_allowed	SMS जोरा सोलायनो गनाय गैया
-cloud_shop	क्लाउड दोकान
-cloud_sign_out	साइन आउट
-cloud_signed_out	साइन आउट जाबाय। दानिफ्राय बे दोकानआ बे मेसिननिफ्राय सिंक जाया; क्लाउडआव बेनि कपिआ दोनजायो।
-owner_ready	गिबि थियारि — नोंनि दोकान साजाय
-shop_ready	दोकान थियारि — नोंनि बही खेवजाबाय
-cloud_sign_out_shop_device	दोकाननि मेसिनआव दोकानखौ साइन आउट खालाम
-cloud_sign_out_owner_only	बे दोकानखौ खैंजो क्लाउडनिफ्राय खालि गिबिया साइन आउट खालामनो हायो
-cloud_sign_out_nothing	बे दोकानआ खैंजो क्लाउडआव साइन इन जाया
 msg_storage_not_ready	स्टरेज थियारि नङा
 msg_storage_restart	स्टरेज थियारि नङा — एपखौ फिन जागाय
 msg_staff_name_needed	मावुरिनि मुं एबा युजार मुं लिर, एबा लिस्टनिफ्राय सायख
@@ -1749,7 +1749,6 @@ msg_right_reprint	बिल फिन प्रिन्ट खालामन�
 msg_right_discount	कमाय होनाय
 msg_table_not_found	टेबुल मोनाखै
 msg_kitchen_not_allowed	बे नुथांखौ बाहायनो गनायथि गैया: {name}
-msg_tables_kitchen_off	नुथांनि टिकेट दैथाय होनो «सेटिं»आव «टेबल आरो नुथां» अन खालाम
 msg_nothing_new_to_send	दैथाय होनो गोदान माबा गैया — सिगां जामुफोराव सुदुं
 msg_no_combo_scheme	बे आइटमनि थाखाय थिर कम्ब' स्किम गैया
 msg_combo_item_not_found	कम्ब' आइटम मोनाखै
@@ -1789,6 +1788,49 @@ msg_owner_business_day	फालांगिनि सान खालि गि
 msg_item_not_found	आइटम मोनाखै
 msg_open_report_first	सिगां रिपर्ट खेव
 msg_csv_copied	CSV कपि जाबाय — नोंनि स्प्रेडसिटआव पेस्ट खालाम
+msg_not_allowed_add_parties	पार्टि दाजाबनायाव गनायथि गैया
+msg_not_allowed_edit_parties	पार्टि सोलायनायाव गनायथि गैया
+msg_not_allowed_delete_parties	पार्टि मोनसिनायाव गनायथि गैया
+msg_not_allowed_credit_limits	क्रेडिट सिमा सेट खालामनायाव गनायथि गैया
+msg_not_allowed_settle_payables	देवनि परिशोध खालामनायाव गनायथि गैया
+msg_not_allowed_crm	CRM अभियान सोलायनायाव गनायथि गैया
+msg_not_allowed_manage_items	आइटेम मावनायाव गनायथि गैया
+msg_not_allowed_import_parties	पार्टि इम्पोर्ट खालामनायाव गनायथि गैया
+msg_not_allowed_import_menu	मेनु CSV इम्पोर्ट खालामनायाव गनायथि गैया
+msg_not_allowed_import_aggregator	एग्रीगेटर अर्डर इम्पोर्ट खालामनायाव गनायथि गैया
+msg_not_allowed_change_stock	स्टक सोलायनायाव गनायथि गैया
+msg_not_allowed_record_purchases	खरिद रेकर्ड खालामनायाव गनायथि गैया
+msg_not_allowed_bill_format	बिल फर्मेट सोलायनायाव गनायथि गैया
+msg_not_allowed_kot_format	KOT फर्मेट सोलायनायाव गनायथि गैया
+msg_not_allowed_datetime_appearance	अहाल आरो सम सोलायनायाव गनायथि गैया
+msg_not_allowed_manage_schemes	स्किम मावनायाव गनायथि गैया
+msg_not_allowed_manage_tables	टेबुल मावनायाव गनायथि गैया
+msg_not_allowed_manage_stations	रां खानाय स्टेशन मावनायाव गनायथि गैया
+msg_not_allowed_manage_waitlist	इन्तिजार फारिलाइ मावनायाव गनायथि गैया
+msg_not_allowed_reconcile_bank	बैंक हरकत मिलायनायाव गनायथि गैया
+msg_not_allowed_manage_units	युनिट मावनायाव गनायथि गैया
+msg_not_allowed_kot_autoprint	KOT अटो-प्रिन्ट सोलायनायाव गनायथि गैया
+msg_not_allowed_sidebar	साइडबार सोलायनायाव गनायथि गैया
+msg_not_allowed_bill_print_size	बिल प्रिन्ट साइज सोलायनायाव गनायथि गैया
+msg_not_allowed_content_width	कन्टेन्ट गुवार सोलायनायाव गनायथि गैया
+msg_not_allowed_test_page	टेस्ट पेज प्रिन्ट खालामनायाव गनायथि गैया
+msg_not_allowed_history_clearing	इतिहास साफायनाय सोलायनायाव गनायथि गैया
+msg_not_allowed_save_backup	ब्याकअप कपि थिनायाव गनायथि गैया
+msg_not_allowed_create_backup	ब्याकअप सोदोबनायाव गनायथि गैया
+msg_owner_currency	रांनि रोखोम सोलायनो हायो खालि गिबिया
+msg_owner_cloud_wipe	क्लाउड वाइप नीति सेट खालामनो हायो खालि गिबिया
+msg_owner_country_pack	देश प्याक सोलायनो हायो खालि गिबिया
+msg_owner_tax_pricing	कर मूल्य सोलायनो हायो खालि गिबिया
+msg_owner_tax_labels	टिलनि कर लेबुल सोलायनो हायो खालि गिबिया
+msg_owner_tax_invoice	टिलनि ट्याक्स इनभ्वाइस सोलायनो हायो खालि गिबिया
+msg_owner_payment_methods	फैनायनि थाखाय सोलायनो हायो खालि गिबिया
+msg_owner_business_id	फालांगिनि आईडी सेट खालामनो हायो खालि गिबिया
+msg_owner_upi	UPI बिबरन सोलायनो हायो खालि गिबिया
+msg_owner_payment_qr	फैनाय QR सोलायनो हायो खालि गिबिया
+msg_owner_emergency_unlock_set	इमर्जेन्सी अनलक PIN सेट खालामनो हायो खालि गिबिया
+msg_owner_emergency_unlock_clear	इमर्जेन्सी अनलक PIN साफायनो हायो खालि गिबिया
+msg_owner_emergency_server_set	इमर्जेन्सी सार्भार लगइन सेट खालामनो हायो खालि गिबिया
+msg_owner_emergency_server_clear	इमर्जेन्सी सार्भार लगइन साफायनो हायो खालि गिबिया
 msg_cloud_unreachable	खैंजो क्लाउड सिम सौहैया — इन्टारनेट जोरा नाय
 msg_ap_paid	AP नि {amount} होबाय
 waiter_call_clear	वेटर कल खोमा

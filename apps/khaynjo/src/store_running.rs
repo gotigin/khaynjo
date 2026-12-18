@@ -1037,9 +1037,9 @@ impl Store {
         actor: &StaffMember,
     ) -> Result<Vec<String>, String> {
         self.assert_server_writer("Send a KOT")?;
-        if !self.venue_mode()?.creates_kot() {
-            return Err("Turn on Tables & kitchen in Settings to send kitchen tickets".into());
-        }
+        // Venue is forced Restaurant on reload (tables + KOT); Counter shops
+        // simply never open the floor — do not gate Send on a Settings toggle
+        // that no longer exists.
         let stations = self.list_stations()?;
         let lines: Vec<_> = draft.lines.iter().filter(|l| !l.kot_sent).collect();
         if lines.is_empty() {
@@ -1181,9 +1181,7 @@ impl Store {
         station_by_line: &std::collections::HashMap<String, String>,
     ) -> Result<Vec<String>, String> {
         self.assert_server_writer("Send a KOT")?;
-        if !self.venue_mode()?.creates_kot() {
-            return Err("Turn on Tables & kitchen in Settings to send kitchen tickets".into());
-        }
+        // Venue is forced Restaurant on reload — see send_kot_counter.
         let tid = table_id.trim();
         if tid.is_empty() {
             return Err("Nothing new to send — tap items first".into());

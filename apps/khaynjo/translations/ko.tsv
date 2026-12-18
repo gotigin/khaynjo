@@ -212,6 +212,20 @@ snack_secs_ph	초 (3–60, 기본 10)
 snack_secs_save	알림 시간 저장
 snack_secs_saved	알림 시간 저장됨 — {n}초
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	매장 SMS
+sms_local_help	휴대전화에서 SMS Gateway를 열고 새 앱을 허용한 뒤 6자리 코드를 입력하세요. 같은 Wi-Fi. 전화가 연결되지 않으면 SMS는 대기열에 남고 계산대는 계속됩니다.
+sms_local_code_ph	6자리 허용 코드
+sms_local_pair	전화 연결
+sms_local_forget	전화 잊기
+sms_local_unpaired	연결된 전화 없음 — SMS는 대기열에 남음
+sms_local_paired	연결됨: {url}
+sms_local_server_only	매장 기기에서 SMS 전화를 연결
+sms_local_pairing	Wi-Fi에서 전화를 찾는 중...
+sms_local_paired_ok	전화가 연결되었습니다. 대기 SMS를 보냅니다.
+sms_local_forgotten	SMS 전화를 잊었습니다. 메시지는 대기열에 남습니다.
+sms_local_bad_code	SMS Gateway의 6자리 코드를 입력
+sms_local_busy	이미 전화를 찾는 중입니다
+sms_local_not_allowed	SMS 연결을 바꿀 수 없습니다
 whatsapp_cloud_help	직접 만든 Meta WhatsApp Cloud API를 사용하세요. whatsapp_business_messaging 권한이 있는 System User 토큰을 만드세요(대시보드의 임시 토큰은 만료됩니다). 인증 정보는 이 서버에만 저장되며 추가 계산대에는 저장되지 않습니다. “수락됨”은 Meta가 요청을 받았다는 뜻이며, 손님이 받았다는 뜻이 아닙니다.
 whatsapp_phone_id_ph	전화번호 ID
 whatsapp_token_ph	액세스 토큰(유지하려면 비워 두세요)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp으로 보내기
 whatsapp_consent	WhatsApp 확인
 whatsapp_consent_help	손님이 WhatsApp 메시지 수신에 동의했습니다. 전화번호만으로는 동의가 아닙니다.
 whatsapp_server_only	매장의 서버 기기에서 WhatsApp을 설정하세요
+settings_sec_cloud	Khaynjo 계정
 settings_sec_backup	백업 및 복원
+settings_cloud_help	여기에서 이메일과 비밀번호로 로그인하세요. 실시간 클라우드 동기화를 위해 이 매장을 연결합니다. 매장이 아직 연결되지 않았으면 점주 PIN을 묻습니다.
 settings_sec_diag	진단
 settings_sec_privacy	개인정보
 diag_privacy_help	로그는 이 장치에 유지됩니다. 비밀 정보 (PIN, 비밀번호) 는 절대 저장되지 않습니다. 장치를 벗어나 패키지를 공유할 때는 매번 명시적인 승인이 필요합니다 — 절대 판매되거나 제 3 자에게 제공되지 않습니다.
@@ -932,8 +948,6 @@ cloud_forgot_sent	그 이메일에 계정이 있으면 재설정 링크가 가�
 cloud_welcome	{user}(으)로 로그인됨 · {plan}
 cloud_created	계정이 만들어졌습니다. 가능할 때 이메일에서 확인하세요.
 cloud_cancel	취소
-settings_sec_cloud	Khaynjo 계정
-settings_cloud_help	여기에서 이메일과 비밀번호로 로그인하세요. 실시간 클라우드 동기화를 위해 이 매장을 연결합니다. 매장이 아직 연결되지 않았으면 점주 PIN을 묻습니다.
 cloud_phone_ph	국가 번호 포함 전화번호(+91…)
 cloud_send_code	문자로 코드 받기
 cloud_code_ph	6자리 코드
@@ -942,6 +956,12 @@ cloud_sending_code	코드 보내는 중…
 cloud_code_sent	{phone}(으)로 코드를 보냈습니다. 아래에 입력하세요.
 cloud_continue_with	{provider}(으)로 계속
 cloud_finish_in_browser	브라우저에서 {provider} 로그인을 마치세요…
+cloud_shop	클라우드 상점
+cloud_sign_out	로그아웃
+cloud_signed_out	로그아웃되었습니다. 이 매장은 더 이상 이 기기에서 동기화되지 않으며, 클라우드에 있는 사본은 유지됩니다.
+cloud_sign_out_shop_device	매장 로그아웃은 매장 기기에서 하세요
+cloud_sign_out_owner_only	점주만 이 매장을 Khaynjo 클라우드에서 로그아웃할 수 있습니다
+cloud_sign_out_nothing	이 매장은 Khaynjo 클라우드에 로그인되어 있지 않습니다
 unmark	표시 해제
 update_my_password	내 비밀번호 변경
 update_my_pin	내 PIN 변경
@@ -1010,6 +1030,8 @@ feature_access_help	선택한 직원의 기능 접근(추가 후 누르기)
 footer_local	로컬 SQLite · 영원히 무료 · 클라우드 없음
 fresh_book_khaynjo	새로 = 빈 메뉴(항목은 나중에 메뉴에서 추가). 장부 = 아래에 기초 항목과 누가 빚졌는지 입력.
 fresh_selected	「새로 시작」 선택됨 — 카탈로그가 비어 있습니다. 준비되면 Done을 누르세요.
+owner_ready	점주 준비 완료 — 매장을 설정하세요
+shop_ready	매장 준비 완료 — 장부가 열려 있습니다
 gross_word	총액
 how_start	어떻게 시작하시겠어요?
 kot_print_help_khaynjo	KOT가 전송되면 — 카운터에서든 웨이터 기기에서든 — 주방 용지가 여기서 자동으로 인쇄됩니다.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	품목 템플릿
 items_tmpl_help	메뉴에 넣을 요리, 카테고리, 사진. 매장 설정과 직원은 그대로 유지됩니다.
 public_tmpl_help	누구나 내려받을 수 있는 시작 메뉴. 인터넷이 한 번 필요합니다.
 private_tmpl_help	Khaynjo 담당자가 준 12자리 코드로 잠긴 고객 메뉴.
-settings_sec_sms	매장 SMS
-sms_local_help	휴대전화에서 SMS Gateway를 열고 새 앱을 허용한 뒤 6자리 코드를 입력하세요. 같은 Wi-Fi. 전화가 연결되지 않으면 SMS는 대기열에 남고 계산대는 계속됩니다.
-sms_local_code_ph	6자리 허용 코드
-sms_local_pair	전화 연결
-sms_local_forget	전화 잊기
-sms_local_unpaired	연결된 전화 없음 — SMS는 대기열에 남음
-sms_local_paired	연결됨: {url}
-sms_local_server_only	매장 기기에서 SMS 전화를 연결
-sms_local_pairing	Wi-Fi에서 전화를 찾는 중...
-sms_local_paired_ok	전화가 연결되었습니다. 대기 SMS를 보냅니다.
-sms_local_forgotten	SMS 전화를 잊었습니다. 메시지는 대기열에 남습니다.
-sms_local_bad_code	SMS Gateway의 6자리 코드를 입력
-sms_local_busy	이미 전화를 찾는 중입니다
-sms_local_not_allowed	SMS 연결을 바꿀 수 없습니다
-cloud_shop	클라우드 상점
-cloud_sign_out	로그아웃
-cloud_signed_out	로그아웃되었습니다. 이 매장은 더 이상 이 기기에서 동기화되지 않으며, 클라우드에 있는 사본은 유지됩니다.
-owner_ready	점주 준비 완료 — 매장을 설정하세요
-shop_ready	매장 준비 완료 — 장부가 열려 있습니다
-cloud_sign_out_shop_device	매장 로그아웃은 매장 기기에서 하세요
-cloud_sign_out_owner_only	점주만 이 매장을 Khaynjo 클라우드에서 로그아웃할 수 있습니다
-cloud_sign_out_nothing	이 매장은 Khaynjo 클라우드에 로그인되어 있지 않습니다
 msg_storage_not_ready	저장소가 준비되지 않았습니다
 msg_storage_restart	저장소가 준비되지 않았습니다 — 앱을 다시 시작하세요
 msg_staff_name_needed	직원 이름이나 사용자 이름을 입력하거나 목록에서 선택하세요
@@ -1749,7 +1749,6 @@ msg_right_reprint	계산서 재인쇄
 msg_right_discount	할인 제공
 msg_table_not_found	테이블을 찾을 수 없습니다
 msg_kitchen_not_allowed	주방 사용 권한 없음: {name}
-msg_tables_kitchen_off	주방 티켓을 보내려면 «설정»에서 «테이블과 주방»을 켜세요
 msg_nothing_new_to_send	새로 보낼 것이 없습니다 — 먼저 품목을 누르세요
 msg_no_combo_scheme	이 품목에는 고정 세트 구성이 없습니다
 msg_combo_item_not_found	세트 품목을 찾을 수 없습니다
@@ -1789,6 +1788,49 @@ msg_owner_business_day	영업일은 점주만 바꿀 수 있습니다
 msg_item_not_found	품목을 찾을 수 없습니다
 msg_open_report_first	먼저 보고서를 여세요
 msg_csv_copied	CSV 복사됨 — 스프레드시트에 붙여 넣으세요
+msg_not_allowed_add_parties	거래처를 추가할 권한이 없습니다
+msg_not_allowed_edit_parties	거래처를 편집할 권한이 없습니다
+msg_not_allowed_delete_parties	거래처를 삭제할 권한이 없습니다
+msg_not_allowed_credit_limits	신용 한도를 설정할 권한이 없습니다
+msg_not_allowed_settle_payables	미지급금을 정산할 권한이 없습니다
+msg_not_allowed_crm	CRM 캠페인을 실행할 권한이 없습니다
+msg_not_allowed_manage_items	품목을 관리할 권한이 없습니다
+msg_not_allowed_import_parties	거래처를 가져올 권한이 없습니다
+msg_not_allowed_import_menu	메뉴 CSV를 가져올 권한이 없습니다
+msg_not_allowed_import_aggregator	집계 주문을 가져올 권한이 없습니다
+msg_not_allowed_change_stock	재고를 변경할 권한이 없습니다
+msg_not_allowed_record_purchases	매입을 기록할 권한이 없습니다
+msg_not_allowed_bill_format	영수증 형식을 변경할 권한이 없습니다
+msg_not_allowed_kot_format	KOT 형식을 변경할 권한이 없습니다
+msg_not_allowed_datetime_appearance	날짜·시간 표시를 변경할 권한이 없습니다
+msg_not_allowed_manage_schemes	할인 방안을 관리할 권한이 없습니다
+msg_not_allowed_manage_tables	테이블을 관리할 권한이 없습니다
+msg_not_allowed_manage_stations	주방 스테이션을 관리할 권한이 없습니다
+msg_not_allowed_manage_waitlist	대기 목록을 관리할 권한이 없습니다
+msg_not_allowed_reconcile_bank	은행 거래를 대조할 권한이 없습니다
+msg_not_allowed_manage_units	단위를 관리할 권한이 없습니다
+msg_not_allowed_kot_autoprint	KOT 자동 인쇄를 변경할 권한이 없습니다
+msg_not_allowed_sidebar	사이드바를 변경할 권한이 없습니다
+msg_not_allowed_bill_print_size	영수증 인쇄 크기를 변경할 권한이 없습니다
+msg_not_allowed_content_width	콘텐츠 너비를 변경할 권한이 없습니다
+msg_not_allowed_test_page	테스트 페이지를 인쇄할 권한이 없습니다
+msg_not_allowed_history_clearing	기록 삭제 설정을 변경할 권한이 없습니다
+msg_not_allowed_save_backup	백업 사본을 저장할 권한이 없습니다
+msg_not_allowed_create_backup	백업을 만들 권한이 없습니다
+msg_owner_currency	통화는 점주만 바꿀 수 있습니다
+msg_owner_cloud_wipe	클라우드 삭제 정책은 점주만 설정할 수 있습니다
+msg_owner_country_pack	국가 팩은 점주만 바꿀 수 있습니다
+msg_owner_tax_pricing	세금 가격 설정은 점주만 바꿀 수 있습니다
+msg_owner_tax_labels	계산대 세금 라벨은 점주만 바꿀 수 있습니다
+msg_owner_tax_invoice	계산대 세금계산서는 점주만 바꿀 수 있습니다
+msg_owner_payment_methods	결제 수단은 점주만 바꿀 수 있습니다
+msg_owner_business_id	사업자 ID는 점주만 설정할 수 있습니다
+msg_owner_upi	UPI 정보는 점주만 바꿀 수 있습니다
+msg_owner_payment_qr	결제 QR은 점주만 바꿀 수 있습니다
+msg_owner_emergency_unlock_set	비상 잠금 해제 PIN은 점주만 설정할 수 있습니다
+msg_owner_emergency_unlock_clear	비상 잠금 해제 PIN은 점주만 지울 수 있습니다
+msg_owner_emergency_server_set	비상 서버 로그인은 점주만 설정할 수 있습니다
+msg_owner_emergency_server_clear	비상 서버 로그인은 점주만 지울 수 있습니다
 msg_cloud_unreachable	Khaynjo 클라우드에 연결할 수 없습니다 — 인터넷 연결을 확인하세요
 msg_ap_paid	AP {amount} 결제 완료
 waiter_call_clear	웨이터 호출 해제

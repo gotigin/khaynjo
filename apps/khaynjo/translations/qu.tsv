@@ -212,6 +212,20 @@ snack_secs_ph	Segundakuna (3–60, ñawpaqmanta 10) .
 snack_secs_save	Alerta tiempota waqaychay
 snack_secs_saved	Alerta pacha waqaychasqa — {n} segundos
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Kay llaqtapi SMS
+sms_local_help	Telefonoqpi: SMS Gateway kichay, musuq app huñichiy, 6 yupay codigo qillqay. Ka Wi-Fi. Telefonoyuq mana kashaqtinqa SMS siqipi qipan, mostradorqa purinmi.
+sms_local_code_ph	6 yupay huñi codigo
+sms_local_pair	Telefonota tinkuchiy
+sms_local_forget	Telefonota qunqay
+sms_local_unpaired	Mana telefonoyuq tinkusqa — SMS siqipi
+sms_local_paired	Tinkusqa: {url}
+sms_local_server_only	Tiyana aparatopi SMS telefonota tinkuchiy
+sms_local_pairing	Wi-Fipi telefonota maskachkan...
+sms_local_paired_ok	Telefono tinkusqa. Siqipi SMS rinqa.
+sms_local_forgotten	SMS telefono qunqasqa. Willakuykuna siqipi qipan.
+sms_local_bad_code	SMS Gatewaymanta 6 yupay codigo qillqay
+sms_local_busy	Telefonotaña maskachkan
+sms_local_not_allowed	SMS tinkuchiyta tikrayta manam atiychu
 whatsapp_cloud_help	Kikiykipa Meta WhatsApp Cloud API nisqata llamk'achiy. whatsapp_business_messaging nisqayuq System User tokenta ruway (tableropa huk rato tokenkunan tukukun). Willakuykunaqa kay Servidorllapim qhepan — manam hayk'appas yapa cajakunapichu. “Chaskisqa” niyqa Meta mañakuyta chaskirqan niyta munan, manam invitado chaskirqanchu.
 whatsapp_phone_id_ph	Teléfono yupaypa ID
 whatsapp_token_ph	Yaykuna token (ch'usaqta saqiy waqaychanapaq)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp nisqawan kachay
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Invitado WhatsApp willakuykunata chaskiyta munan. Teléfono yupaylla manam uyakuychu.
 whatsapp_server_only	WhatsApp nisqata tiendapa Servidor aparatonpi churay
+settings_sec_cloud	Khaynjo cuenta
 settings_sec_backup	Copia de seguridad & kutichiy
+settings_cloud_help	Kaypi yaykuy correowan passwordwan. Kay tiendata huñun kawsaq phuyu sincronizacionpaq. Tienda manaraq huñusqa kaptinqa, dueñoq PIN-ninta tapukun.
 settings_sec_diag	Diagnósticos nisqakuna
 settings_sec_privacy	Pakasqa kay
 diag_privacy_help	Logs kay dispositivopi qhipakunku. Pakasqakuna (PIN, contraseñakuna) mana hayk'aqpas waqaychasqachu. Dispositivomanta huk paqueteta rakiyqa sapa kuti sut'i aprobacionniyki necesitan — mana hayk'aqpas ranqhasqachu utaq kimsa kaqkunaman qusqachu.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Chay correopa cuentanta kaptenqa, reset enlace ñanpi.
 cloud_welcome	{user} hina yaykusqa · {plan}
 cloud_created	Cuenta ruwasqa. Correota qhawariy verificananpaq.
 cloud_cancel	Chinkachiy
-settings_sec_cloud	Khaynjo cuenta
-settings_cloud_help	Kaypi yaykuy correowan passwordwan. Kay tiendata huñun kawsaq phuyu sincronizacionpaq. Tienda manaraq huñusqa kaptinqa, dueñoq PIN-ninta tapukun.
 cloud_phone_ph	Telefono suyu codigowan (+91…)
 cloud_send_code	SMS-wan codigota kachamuway
 cloud_code_ph	6 yupayniyuq codigo
@@ -942,6 +956,12 @@ cloud_sending_code	Codigota kachachkan…
 cloud_code_sent	Codigo {phone} nisqaman kachasqa. Uraypi qillqay.
 cloud_continue_with	{provider}wan qatiy
 cloud_finish_in_browser	Browserniykipi {provider}wan yaykuyta tukuy…
+cloud_shop	Phuyu qhatu
+cloud_sign_out	Lluqsiy
+cloud_signed_out	Lluqsirqankiñam. Kay tiendaqa manañam kay dispositivomanta sincronizakunchu; phuyupi copianqa waqaychasqam kachkan.
+cloud_sign_out_shop_device	Tienda dispositivopi tiendata lluqsichiy
+cloud_sign_out_owner_only	Dueñollan kay tiendata Khaynjo phuyumanta lluqsichiyta atin
+cloud_sign_out_nothing	Kay tiendaqa manam Khaynjo phuyuman yaykusqachu
 unmark	Qhichuy
 update_my_password	Contraseñayta musuqyachiy
 update_my_pin	Yaykusqayta musuqyachiy
@@ -1010,6 +1030,8 @@ feature_access_help	Imakunatachus kichariyta atinku — munasqa; hawapi llamk'ay
 footer_local	Local SQLite · Gratis Wiñaypaq · Cero Puyu
 fresh_book_khaynjo	Musuq = ch'usaq menú (Plantokunata yapay qhipaman Menú nisqapi). Libro mayor = qillqay kicharina menú elementokuna chaymanta pikuna manukusunki uraypi.
 fresh_selected	Musuq akllasqa — catálogo ch'usaq qhipakuchkan. Listoña kashaspaqa Rurasqa niqpi ñit’iy.
+owner_ready	Dueño listoña — tiendaykita allichay
+shop_ready	Tienda listoña — hatun qillqaykikuna kichasqañam
 gross_word	Bruto nisqa
 how_start	¿Imaynatataq qallariyta munanki?
 kot_print_help_khaynjo	Kichasqa kaptin, sapa wayk'una kikin KOT papelta Kachaywan lluqsin.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Imakuna plantillakuna
 items_tmpl_help	Mikhuykuna, rakikuna, fotokunapas menuykipaq. Tiendap churakuyninkuna llamkaqkunapas kasqanmanta qhipakunku.
 public_tmpl_help	Qallariy menukuna pipas uraykachiyta atin. Huk kutilla internet necesitakun.
 private_tmpl_help	Khaynjo willaqniykimanta 12 yupay codigowan wichqasqa clientekunap menunkuna.
-settings_sec_sms	Kay llaqtapi SMS
-sms_local_help	Telefonoqpi: SMS Gateway kichay, musuq app huñichiy, 6 yupay codigo qillqay. Ka Wi-Fi. Telefonoyuq mana kashaqtinqa SMS siqipi qipan, mostradorqa purinmi.
-sms_local_code_ph	6 yupay huñi codigo
-sms_local_pair	Telefonota tinkuchiy
-sms_local_forget	Telefonota qunqay
-sms_local_unpaired	Mana telefonoyuq tinkusqa — SMS siqipi
-sms_local_paired	Tinkusqa: {url}
-sms_local_server_only	Tiyana aparatopi SMS telefonota tinkuchiy
-sms_local_pairing	Wi-Fipi telefonota maskachkan...
-sms_local_paired_ok	Telefono tinkusqa. Siqipi SMS rinqa.
-sms_local_forgotten	SMS telefono qunqasqa. Willakuykuna siqipi qipan.
-sms_local_bad_code	SMS Gatewaymanta 6 yupay codigo qillqay
-sms_local_busy	Telefonotaña maskachkan
-sms_local_not_allowed	SMS tinkuchiyta tikrayta manam atiychu
-cloud_shop	Phuyu qhatu
-cloud_sign_out	Lluqsiy
-cloud_signed_out	Lluqsirqankiñam. Kay tiendaqa manañam kay dispositivomanta sincronizakunchu; phuyupi copianqa waqaychasqam kachkan.
-owner_ready	Dueño listoña — tiendaykita allichay
-shop_ready	Tienda listoña — hatun qillqaykikuna kichasqañam
-cloud_sign_out_shop_device	Tienda dispositivopi tiendata lluqsichiy
-cloud_sign_out_owner_only	Dueñollan kay tiendata Khaynjo phuyumanta lluqsichiyta atin
-cloud_sign_out_nothing	Kay tiendaqa manam Khaynjo phuyuman yaykusqachu
 msg_storage_not_ready	Waqaychana manaraq listochu
 msg_storage_restart	Waqaychana manaraq listochu — appta wakmanta qallarichiy
 msg_staff_name_needed	Llamk’aqpa sutinta utaq usuario sutinta qillqay, utaq listamanta akllay
@@ -1749,7 +1749,6 @@ msg_right_reprint	Cuentata wakmanta imprimiy
 msg_right_discount	Descuentota quy
 msg_table_not_found	Mesaqa manam tarikunchu
 msg_kitchen_not_allowed	Manam kay cocinata llamk’achiyta atinkichu: {name}
-msg_tables_kitchen_off	«Mikhuna mesakuna & cocina» kaqta «Ajustes nisqa» kaqpi kichay, cocina tiketkunata kachanaykipaq
 msg_nothing_new_to_send	Manam musuq imapas kachanapaq kanchu — ñawpaqta platokunata ñit’iy
 msg_no_combo_scheme	Manam chay platopaq takyasqa combo kanchu
 msg_combo_item_not_found	Combopa platon manam tarikunchu
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Dueñollam llamk’ay p’unchawta tikrayta atin
 msg_item_not_found	Platoqa manam tarikunchu
 msg_open_report_first	Ñawpaqta huk willakuyta kichay
 msg_csv_copied	CSV copiasqa — hoja de cálculoykiman k’askachiy
+msg_not_allowed_add_parties	Manam rantinakuqkuna yapayta atinkichu
+msg_not_allowed_edit_parties	Manam rantinakuqkuna allichayta atinkichu
+msg_not_allowed_delete_parties	Manam rantinakuqkuna qulluyta atinkichu
+msg_not_allowed_credit_limits	Manam crédito sayaykunata churayta atinkichu
+msg_not_allowed_settle_payables	Manam pagasqa deudakunata allichayta atinkichu
+msg_not_allowed_crm	Manam CRM campañakunata ruwayta atinkichu
+msg_not_allowed_manage_items	Manam menú platos kamachiyta atinkichu
+msg_not_allowed_import_parties	Manam rantinakuqkuna apamuyta atinkichu
+msg_not_allowed_import_menu	Manam menú CSV apamuyta atinkichu
+msg_not_allowed_import_aggregator	Manam agregador pedidokunata apamuyta atinkichu
+msg_not_allowed_change_stock	Manam stocktikta tikrayta atinkichu
+msg_not_allowed_record_purchases	Manam rantikuykunata qillqayta atinkichu
+msg_not_allowed_bill_format	Manam bill formato tikrayta atinkichu
+msg_not_allowed_kot_format	Manam KOT formato tikrayta atinkichu
+msg_not_allowed_datetime_appearance	Manam pacha rikchayta tikrayta atinkichu
+msg_not_allowed_manage_schemes	Manam ofertakunata kamachiyta atinkichu
+msg_not_allowed_manage_tables	Manam mesakunata kamachiyta atinkichu
+msg_not_allowed_manage_stations	Manam cocina estaciónkunata kamachiyta atinkichu
+msg_not_allowed_manage_waitlist	Manam suyay lista kamachiyta atinkichu
+msg_not_allowed_reconcile_bank	Manam banco movimientokunata tupuchiyta atinkichu
+msg_not_allowed_manage_units	Manam unidadkunata kamachiyta atinkichu
+msg_not_allowed_kot_autoprint	Manam KOT kikinllamanta imprimiyta tikrayta atinkichu
+msg_not_allowed_sidebar	Manam lateral barrata tikrayta atinkichu
+msg_not_allowed_bill_print_size	Manam bill impresión sayayta tikrayta atinkichu
+msg_not_allowed_content_width	Manam contenido anchota tikrayta atinkichu
+msg_not_allowed_test_page	Manam prueba páginata imprimiyta atinkichu
+msg_not_allowed_history_clearing	Manam historia pichayta tikrayta atinkichu
+msg_not_allowed_save_backup	Manam copia de respaldo waqaychayta atinkichu
+msg_not_allowed_create_backup	Manam respaldo paqarichiyta atinkichu
+msg_owner_currency	Dueñollam qullqita tikrayta atin
+msg_owner_cloud_wipe	Dueñollam nube churay políticata churayta atin
+msg_owner_country_pack	Dueñollam suyu paqueteta tikrayta atin
+msg_owner_tax_pricing	Dueñollam impuesto preciochata tikrayta atin
+msg_owner_tax_labels	Dueñollam impuesto etiquetakunata caja nisqapi tikrayta atin
+msg_owner_tax_invoice	Dueñollam factura fiscalta caja nisqapi tikrayta atin
+msg_owner_payment_methods	Dueñollam pago llaqtakunata tikrayta atin
+msg_owner_business_id	Dueñollam negocio IDta churayta atin
+msg_owner_upi	Dueñollam UPI willakuykunata tikrayta atin
+msg_owner_payment_qr	Dueñollam pago QRta tikrayta atin
+msg_owner_emergency_unlock_set	Dueñollam emergencia desbloqueo PINta churayta atin
+msg_owner_emergency_unlock_clear	Dueñollam emergencia desbloqueo PINta pichayta atin
+msg_owner_emergency_server_set	Dueñollam emergencia servidor yaykunata churayta atin
+msg_owner_emergency_server_clear	Dueñollam emergencia servidor yaykunata pichayta atin
 msg_cloud_unreachable	Khaynjo phuyuman mana chayay atina — internet tinkuyta qhaway
 msg_ap_paid	AP pagasqa: {amount}
 waiter_call_clear	Haywaq waqyayta ch’uyanchay

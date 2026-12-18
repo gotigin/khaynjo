@@ -212,6 +212,20 @@ snack_secs_ph	Segundoak (3–60, lehenetsia 10)
 snack_secs_save	Gorde abisu-denbora
 snack_secs_saved	Abisu-denbora gordeta — {n} segundo
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Tokiko SMS
+sms_local_help	Telefonoan: ireki SMS Gateway, baimendu app berria, idatzi 6 digituko kodea. Wi-Fi bera. Telefonorik gabe SMSa ilaran geratzen da eta mostradorea jarraitzen du.
+sms_local_code_ph	6 digituko baimen-kodea
+sms_local_pair	Parekatu telefonoa
+sms_local_forget	Ahaztu telefonoa
+sms_local_unpaired	Telefonorik ez dago parekatuta — SMSa ilaran dago
+sms_local_paired	Parekatuta: {url}
+sms_local_server_only	Parekatu SMS telefonoa dendako gailuan
+sms_local_pairing	Telefonoa Wi-Fi sarean bilatzen...
+sms_local_paired_ok	Telefonoa parekatuta. Ilarako SMSa bidaliko da.
+sms_local_forgotten	SMS telefonoa ahaztuta. Mezuak ilaran geratzen dira.
+sms_local_bad_code	Idatzi SMS Gatewayko 6 digituko kodea
+sms_local_busy	Telefonoa dagoeneko bilatzen ari da
+sms_local_not_allowed	Ezin da SMS parekatzea aldatu
 whatsapp_cloud_help	Erabili zure Meta WhatsApp Cloud API propioa. Sortu System User token bat whatsapp_business_messaging-ekin (aginte-paneleko behin-behineko tokenak iraungi egiten dira). Datuak Zerbitzari honetan bakarrik geratzen dira — inoiz ez kutxa gehigarrietan. “Onartuta” esan nahi du Metak eskaera hartu duela, ez gonbidatuak jaso duela.
 whatsapp_phone_id_ph	Telefono-zenbakiaren IDa
 whatsapp_token_ph	Sarbide-tokena (utzi hutsik mantentzeko)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Bidali WhatsApp bidez
 whatsapp_consent	WhatsApp Ados
 whatsapp_consent_help	Gonbidatuak WhatsApp mezuak jasotzea onartu du. Telefono-zenbakia soilik ez da baimena.
 whatsapp_server_only	Konfiguratu WhatsApp dendaren Zerbitzari gailuan
+settings_sec_cloud	Khaynjo kontua
 settings_sec_backup	Babeskopia eta leheneratzea
+settings_cloud_help	Hasi saioa hemen posta elektroniko eta pasahitzarekin. Denda hau zuzeneko hodei-sinkronizaziorako lotzen du. Jabearen PINa eskatzen da denda oraindik lotuta ez badago.
 settings_sec_diag	Diagnostikoak
 settings_sec_privacy	Pribatutasuna
 diag_privacy_help	Egunkariak gailu honetan geratzen dira. Sekretuak (PIN, pasahitzak) ez dira inoiz gordetzen. Gailutik kanpo pakete bat partekatzeak zure onespen argia behar du aldi bakoitzean — inoiz ez da saltzen edo hirugarrenei ematen.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Posta elektroniko horrek kontu bat badu, berrezartzeko esteka 
 cloud_welcome	{user} · {plan} gisa hasi da saioa
 cloud_created	Kontua sortu da. Egiaztatu zure posta elektronikoa ahal duzun egiaztatzeko.
 cloud_cancel	Utzi
-settings_sec_cloud	Khaynjo kontua
-settings_cloud_help	Hasi saioa hemen posta elektroniko eta pasahitzarekin. Denda hau zuzeneko hodei-sinkronizaziorako lotzen du. Jabearen PINa eskatzen da denda oraindik lotuta ez badago.
 cloud_phone_ph	Telefonoa herrialde-kodearekin (+91…)
 cloud_send_code	Bidali kode bat SMSz
 cloud_code_ph	6 digituko kodea
@@ -942,6 +956,12 @@ cloud_sending_code	Kodea bidaltzen…
 cloud_code_sent	Kodea {phone} zenbakira bidali da. Idatzi behean.
 cloud_continue_with	Jarraitu {provider} erabiliz
 cloud_finish_in_browser	Amaitu saioa hastea {provider} bidez zure arakatzailean…
+cloud_shop	Hodeiko denda
+cloud_sign_out	Amaitu saioa
+cloud_signed_out	Saioa amaitu da. Denda hau jada ez da gailu honetatik sinkronizatzen; hodeian duen kopia gordeta geratzen da.
+cloud_sign_out_shop_device	Amaitu dendaren saioa dendako gailuan
+cloud_sign_out_owner_only	Jabeak soilik amai dezake denda honen saioa Khaynjo hodeian
+cloud_sign_out_nothing	Denda honek ez du saiorik hasi Khaynjo hodeian
 unmark	Desmarkatu
 update_my_password	Eguneratu nire pasahitza
 update_my_pin	Eguneratu nire saio-hasiera
@@ -1010,6 +1030,8 @@ feature_access_help	Zer ireki dezaketen — aukerakoa; goiko lanak dagoeneko leh
 footer_local	SQLite lokala · Dohain betiko · Hoderik gabe
 fresh_book_khaynjo	Berria = menu hutsa (platerak geroago gehitu Menuan). Liburuak = idatzi behean hasierako artikuluak eta nork zor dizun.
 fresh_selected	“Berria” hautatuta — katalogoa hutsik geratzen da. Sakatu Eginda prest zaudenean.
+owner_ready	Jabea prest — konfiguratu zure denda
+shop_ready	Denda prest — zure liburuak irekita daude
 gross_word	Gordina
 how_start	Nola hasi nahi duzu?
 kot_print_help_khaynjo	Piztuta dagoenean, sukalde bakoitzak bere KOT papera inprimatzen du Bidali sakatu bezain laster.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Elementu txantiloiak
 items_tmpl_help	Platerak, kategoriak eta argazkiak zure menurako. Dendaren ezarpenak eta langileak dauden bezala geratzen dira.
 public_tmpl_help	Edonork deskarga ditzakeen hasierako menuak. Behin internet behar da.
 private_tmpl_help	Zure Khaynjo kontaktuaren 12 digituko kode batekin babestutako bezero-menuak.
-settings_sec_sms	Tokiko SMS
-sms_local_help	Telefonoan: ireki SMS Gateway, baimendu app berria, idatzi 6 digituko kodea. Wi-Fi bera. Telefonorik gabe SMSa ilaran geratzen da eta mostradorea jarraitzen du.
-sms_local_code_ph	6 digituko baimen-kodea
-sms_local_pair	Parekatu telefonoa
-sms_local_forget	Ahaztu telefonoa
-sms_local_unpaired	Telefonorik ez dago parekatuta — SMSa ilaran dago
-sms_local_paired	Parekatuta: {url}
-sms_local_server_only	Parekatu SMS telefonoa dendako gailuan
-sms_local_pairing	Telefonoa Wi-Fi sarean bilatzen...
-sms_local_paired_ok	Telefonoa parekatuta. Ilarako SMSa bidaliko da.
-sms_local_forgotten	SMS telefonoa ahaztuta. Mezuak ilaran geratzen dira.
-sms_local_bad_code	Idatzi SMS Gatewayko 6 digituko kodea
-sms_local_busy	Telefonoa dagoeneko bilatzen ari da
-sms_local_not_allowed	Ezin da SMS parekatzea aldatu
-cloud_shop	Hodeiko denda
-cloud_sign_out	Amaitu saioa
-cloud_signed_out	Saioa amaitu da. Denda hau jada ez da gailu honetatik sinkronizatzen; hodeian duen kopia gordeta geratzen da.
-owner_ready	Jabea prest — konfiguratu zure denda
-shop_ready	Denda prest — zure liburuak irekita daude
-cloud_sign_out_shop_device	Amaitu dendaren saioa dendako gailuan
-cloud_sign_out_owner_only	Jabeak soilik amai dezake denda honen saioa Khaynjo hodeian
-cloud_sign_out_nothing	Denda honek ez du saiorik hasi Khaynjo hodeian
 msg_storage_not_ready	Datu-basea ez dago prest
 msg_storage_restart	Datu-basea ez dago prest — berrabiarazi aplikazioa
 msg_staff_name_needed	Idatzi langilearen izena edo erabiltzaile-izena, edo aukeratu zerrendatik
@@ -1749,7 +1749,6 @@ msg_right_reprint	Kontua berriro inprimatzea
 msg_right_discount	Deskontua ematea
 msg_table_not_found	Ez da mahaia aurkitu
 msg_kitchen_not_allowed	Ez duzu sukalde hau erabiltzeko baimenik: {name}
-msg_tables_kitchen_off	Aktibatu «Mahaiak eta sukaldea» «Ezarpenak» atalean sukaldeko tiketak bidaltzeko
 msg_nothing_new_to_send	Ez dago ezer berririk bidaltzeko — sakatu artikuluak lehenik
 msg_no_combo_scheme	Ez dago konbo finkorik artikulu horretarako
 msg_combo_item_not_found	Ez da konboko artikulua aurkitu
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Jabeak bakarrik alda dezake negozio-eguna
 msg_item_not_found	Ez da artikulua aurkitu
 msg_open_report_first	Ireki txosten bat lehenik
 msg_csv_copied	CSVa kopiatuta — itsatsi zure kalkulu-orrian
+msg_not_allowed_add_parties	Ez duzu aldeak gehitzeko baimenik
+msg_not_allowed_edit_parties	Ez duzu aldeak editatzeko baimenik
+msg_not_allowed_delete_parties	Ez duzu aldeak ezabatzeko baimenik
+msg_not_allowed_credit_limits	Ez duzu kreditu-mugak ezartzeko baimenik
+msg_not_allowed_settle_payables	Ez duzu ordaindu beharrekoak ordaintzeko baimenik
+msg_not_allowed_crm	Ez duzu CRM kanpainak exekutatzeko baimenik
+msg_not_allowed_manage_items	Ez duzu artikuluak kudeatzeko baimenik
+msg_not_allowed_import_parties	Ez duzu aldeak inportatzeko baimenik
+msg_not_allowed_import_menu	Ez duzu menuko CSV inportatzeko baimenik
+msg_not_allowed_import_aggregator	Ez duzu bilatzaile agregatuko eskaerak inportatzeko baimenik
+msg_not_allowed_change_stock	Ez duzu stocka aldatzeko baimenik
+msg_not_allowed_record_purchases	Ez duzu erosketak erregistratzeko baimenik
+msg_not_allowed_bill_format	Ez duzu faktura formatua aldatzeko baimenik
+msg_not_allowed_kot_format	Ez duzu KOT formatua aldatzeko baimenik
+msg_not_allowed_datetime_appearance	Ez duzu data eta orduaren itxura aldatzeko baimenik
+msg_not_allowed_manage_schemes	Ez duzu eskemak kudeatzeko baimenik
+msg_not_allowed_manage_tables	Ez duzu mahaiak kudeatzeko baimenik
+msg_not_allowed_manage_stations	Ez duzu suko estazioak kudeatzeko baimenik
+msg_not_allowed_manage_waitlist	Ez duzu itxaron-zerrenda kudeatzeko baimenik
+msg_not_allowed_reconcile_bank	Ez duzu banku mugimenduak kontuan jartzeko baimenik
+msg_not_allowed_manage_units	Ez duzu unitateak kudeatzeko baimenik
+msg_not_allowed_kot_autoprint	Ez duzu KOT auto-inprimaketa aldatzeko baimenik
+msg_not_allowed_sidebar	Ez duzu alboko barra aldatzeko baimenik
+msg_not_allowed_bill_print_size	Ez duzu faktura inprimatzeko tamaina aldatzeko baimenik
+msg_not_allowed_content_width	Ez duzu edukiaren zabalera aldatzeko baimenik
+msg_not_allowed_test_page	Ez duzu proba-orria inprimatzeko baimenik
+msg_not_allowed_history_clearing	Ez duzu historia garbiketa aldatzeko baimenik
+msg_not_allowed_save_backup	Ez duzu segurtasun-kopia bat gordetzeko baimenik
+msg_not_allowed_create_backup	Ez duzu segurtasun-kopia bat sortzeko baimenik
+msg_owner_currency	Jabeak bakarrik alda dezake moneta
+msg_owner_cloud_wipe	Jabeak bakarrik ezar dezake hodeiko ezabaketa politikak
+msg_owner_country_pack	Jabeak bakarrik alda dezake herrialde-paketea
+msg_owner_tax_pricing	Jabeak bakarrik alda dezake zerga-prezioa
+msg_owner_tax_labels	Jabeak bakarrik alda ditzake kaxako zerga-etiketak
+msg_owner_tax_invoice	Jabeak bakarrik alda dezake kaxako zerga-faktura
+msg_owner_payment_methods	Jabeak bakarrik alda ditzake ordainketa moduak
+msg_owner_business_id	Jabeak bakarrik ezar dezake negozioaren id
+msg_owner_upi	Jabeak bakarrik alda ditzake UPI xehetasunak
+msg_owner_payment_qr	Jabeak bakarrik alda dezake ordainketa QR
+msg_owner_emergency_unlock_set	Jabeak bakarrik ezar dezake larrialdiaren desblokeo PINa
+msg_owner_emergency_unlock_clear	Jabeak bakarrik garbitu dezake larrialdiaren desblokeo PINa
+msg_owner_emergency_server_set	Jabeak bakarrik ezar dezake larrialdiko zerbitzari saioa
+msg_owner_emergency_server_clear	Jabeak bakarrik garbitu dezake larrialdiko zerbitzari saioa
 msg_cloud_unreachable	Ezin da Khaynjo hodeira iritsi — egiaztatu interneteko konexioa
 msg_ap_paid	AP ordainduta: {amount}
 waiter_call_clear	Garbitu zerbitzari-deia

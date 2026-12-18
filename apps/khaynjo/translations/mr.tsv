@@ -212,6 +212,20 @@ snack_secs_ph	सेकंद (3–60, मूळ 10)
 snack_secs_save	सूचना वेळ जतन करा
 snack_secs_saved	सूचना वेळ जतन झाली — {n} सेकंद
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	स्थानिक SMS
+sms_local_help	फोनवर: SMS Gateway उघडा, नवीन अॅपला परवानगी द्या, 6 अंकी कोड येथे लिहा. तोच Wi-Fi. फोन जोडलेला नसेल तर SMS रांगेत राहतो, काउंटर सुरू राहतो.
+sms_local_code_ph	6 अंकी परवानगी कोड
+sms_local_pair	फोन जोडा
+sms_local_forget	फोन विसरा
+sms_local_unpaired	कोणताही फोन जोडलेला नाही — SMS रांगेत आहे
+sms_local_paired	जोडला: {url}
+sms_local_server_only	दुकानाच्या डिव्हाइसवर SMS फोन जोडा
+sms_local_pairing	Wi-Fi वर फोन शोधला जात आहे...
+sms_local_paired_ok	फोन जोडला. रांगेतील SMS जाईल.
+sms_local_forgotten	SMS फोन विसरला. संदेश रांगेत राहतील.
+sms_local_bad_code	SMS Gateway चा 6 अंकी कोड लिहा
+sms_local_busy	फोन आधीच शोधला जात आहे
+sms_local_not_allowed	SMS जोडणी बदलण्याची परवानगी नाही
 whatsapp_cloud_help	तुमचा स्वतःचा Meta WhatsApp Cloud API वापरा. whatsapp_business_messaging असलेला System User टोकन तयार करा (डॅशबोर्डचे तात्पुरते टोकन कालबाह्य होतात). ही माहिती फक्त या सर्व्हरवरच राहते — अतिरिक्त टिलवर कधीच नाही. “स्वीकारले” म्हणजे Meta ने विनंती घेतली, पाहुण्याला संदेश मिळाला असे नाही.
 whatsapp_phone_id_ph	फोन नंबर ID
 whatsapp_token_ph	अ‍ॅक्सेस टोकन (तेच ठेवण्यासाठी रिकामे सोडा)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp ने पाठवा
 whatsapp_consent	WhatsApp ठीक
 whatsapp_consent_help	पाहुण्याने WhatsApp संदेश घेण्यास संमती दिली आहे. फक्त फोन नंबर असणे म्हणजे संमती नाही.
 whatsapp_server_only	WhatsApp दुकानाच्या सर्व्हर डिव्हाइसवर सेट करा
+settings_sec_cloud	खायंजो खाते
 settings_sec_backup	बॅकअप व पुनर्स्थापना
+settings_cloud_help	येथे ईमेल आणि पासवर्डने साइन इन करा. लाइव्ह क्लाउड सिंकसाठी हे दुकान जोडते. दुकान अजून जोडलेले नसल्यास मालकाचा PIN विचारला जातो.
 settings_sec_diag	निदान
 settings_sec_privacy	गोपनीयता
 diag_privacy_help	लॉग याच डिव्हाइसवर राहतात. गुपिते (PIN, पासवर्ड) कधीच साठवली जात नाहीत. डिव्हाइसबाहेर पॅकेज पाठवायला प्रत्येक वेळी तुमची स्पष्ट मंजुरी लागते — कधीही विकले किंवा तिसऱ्या पक्षाला दिले जात नाही.
@@ -932,8 +948,6 @@ cloud_forgot_sent	त्या ईमेलवर खाते असल्य�
 cloud_welcome	{user} · {plan} म्हणून साइन इन
 cloud_created	खाते तयार झाले. शक्य तेव्हा पडताळणीसाठी ईमेल तपासा.
 cloud_cancel	रद्द
-settings_sec_cloud	खायंजो खाते
-settings_cloud_help	येथे ईमेल आणि पासवर्डने साइन इन करा. लाइव्ह क्लाउड सिंकसाठी हे दुकान जोडते. दुकान अजून जोडलेले नसल्यास मालकाचा PIN विचारला जातो.
 cloud_phone_ph	देश कोडसह फोन (+91…)
 cloud_send_code	मला SMS ने कोड पाठवा
 cloud_code_ph	6 अंकी कोड
@@ -942,6 +956,12 @@ cloud_sending_code	कोड पाठवत आहे…
 cloud_code_sent	कोड {phone} वर पाठवला. खाली टाका.
 cloud_continue_with	{provider} सह सुरू ठेवा
 cloud_finish_in_browser	तुमच्या ब्राउझरमध्ये {provider} सह साइन इन पूर्ण करा…
+cloud_shop	क्लाउड शॉप
+cloud_sign_out	साइन आउट
+cloud_signed_out	साइन आउट झाले. आता हे दुकान या डिव्हाइसवरून सिंक होणार नाही; क्लाउडमधील त्याची प्रत जपून ठेवली आहे.
+cloud_sign_out_shop_device	दुकानाच्या डिव्हाइसवर दुकान साइन आउट करा
+cloud_sign_out_owner_only	फक्त मालकच हे दुकान खायंजो क्लाउडमधून साइन आउट करू शकतो
+cloud_sign_out_nothing	हे दुकान खायंजो क्लाउडमध्ये साइन इन केलेले नाही
 unmark	खूण काढा
 update_my_password	माझा पासवर्ड बदला
 update_my_pin	माझा PIN बदला
@@ -1010,6 +1030,8 @@ feature_access_help	निवडलेल्या कर्मचाऱ्य�
 footer_local	स्थानिक SQLite · नेहमी मोफत · क्लाउड नाही
 fresh_book_khaynjo	Fresh = रिकामा मेनू (पदार्थ नंतर मेनूमध्ये जोडा). Book = खाली सुरुवातीच्या वस्तू आणि कोण तुमचे देणे बाकी आहे ते लिहा.
 fresh_selected	Fresh निवडले — कॅटलॉग मोकळा राहील. तयार असल्यावर Done दाबा.
+owner_ready	मालक तयार — तुमचे दुकान सेट करा
+shop_ready	दुकान तयार — तुमची बही उघडली आहे
 gross_word	स्थूल
 how_start	तुम्हाला कशी सुरुवात करायची आहे?
 kot_print_help_khaynjo	जेव्हा KOT पाठवला जातो — काउंटरवरून किंवा वेटरच्या डिव्हाइसवरून — किचनचा कागद येथे आपोआप छापला जातो.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	आयटम टेम्पलेट
 items_tmpl_help	तुमच्या मेनूसाठी पदार्थ, श्रेणी आणि फोटो. दुकानाची सेटिंग्ज आणि कर्मचारी आहेत तसेच राहतात.
 public_tmpl_help	कोणीही डाउनलोड करू शकेल असे सुरुवातीचे मेनू. एकदा इंटरनेट लागते.
 private_tmpl_help	तुमच्या Khaynjo संपर्काकडून मिळालेल्या 12-अंकी कोडने सुरक्षित ग्राहक मेनू.
-settings_sec_sms	स्थानिक SMS
-sms_local_help	फोनवर: SMS Gateway उघडा, नवीन अॅपला परवानगी द्या, 6 अंकी कोड येथे लिहा. तोच Wi-Fi. फोन जोडलेला नसेल तर SMS रांगेत राहतो, काउंटर सुरू राहतो.
-sms_local_code_ph	6 अंकी परवानगी कोड
-sms_local_pair	फोन जोडा
-sms_local_forget	फोन विसरा
-sms_local_unpaired	कोणताही फोन जोडलेला नाही — SMS रांगेत आहे
-sms_local_paired	जोडला: {url}
-sms_local_server_only	दुकानाच्या डिव्हाइसवर SMS फोन जोडा
-sms_local_pairing	Wi-Fi वर फोन शोधला जात आहे...
-sms_local_paired_ok	फोन जोडला. रांगेतील SMS जाईल.
-sms_local_forgotten	SMS फोन विसरला. संदेश रांगेत राहतील.
-sms_local_bad_code	SMS Gateway चा 6 अंकी कोड लिहा
-sms_local_busy	फोन आधीच शोधला जात आहे
-sms_local_not_allowed	SMS जोडणी बदलण्याची परवानगी नाही
-cloud_shop	क्लाउड शॉप
-cloud_sign_out	साइन आउट
-cloud_signed_out	साइन आउट झाले. आता हे दुकान या डिव्हाइसवरून सिंक होणार नाही; क्लाउडमधील त्याची प्रत जपून ठेवली आहे.
-owner_ready	मालक तयार — तुमचे दुकान सेट करा
-shop_ready	दुकान तयार — तुमची बही उघडली आहे
-cloud_sign_out_shop_device	दुकानाच्या डिव्हाइसवर दुकान साइन आउट करा
-cloud_sign_out_owner_only	फक्त मालकच हे दुकान खायंजो क्लाउडमधून साइन आउट करू शकतो
-cloud_sign_out_nothing	हे दुकान खायंजो क्लाउडमध्ये साइन इन केलेले नाही
 msg_storage_not_ready	दुकानाच्या वह्या अजून उघडल्या नाहीत
 msg_storage_restart	दुकानाच्या वह्या अजून उघडल्या नाहीत — अ‍ॅप पुन्हा सुरू करा
 msg_staff_name_needed	कर्मचाऱ्याचे नाव किंवा लॉगिन आयडी लिहा, किंवा यादीतून निवडा
@@ -1749,7 +1749,6 @@ msg_right_reprint	बिल पुन्हा छापणे
 msg_right_discount	सूट देणे
 msg_table_not_found	टेबल सापडले नाही
 msg_kitchen_not_allowed	हे स्वयंपाकघर वापरण्याची परवानगी नाही: {name}
-msg_tables_kitchen_off	स्वयंपाकघराची तिकिटे पाठवण्यासाठी «सेटिंग्ज» मध्ये «टेबल व किचन» सुरू करा
 msg_nothing_new_to_send	पाठवण्यासाठी नवीन काही नाही — आधी पदार्थ दाबा
 msg_no_combo_scheme	या आयटमसाठी ठरलेली कॉम्बो स्कीम नाही
 msg_combo_item_not_found	कॉम्बो आयटम सापडला नाही
@@ -1789,6 +1788,49 @@ msg_owner_business_day	व्यवसाय दिवस फक्त माल
 msg_item_not_found	आयटम सापडला नाही
 msg_open_report_first	आधी एखादा अहवाल उघडा
 msg_csv_copied	CSV कॉपी झाले — तुमच्या स्प्रेडशीटमध्ये पेस्ट करा
+msg_not_allowed_add_parties	पार्टी जोडण्याची परवानगी नाही
+msg_not_allowed_edit_parties	पार्टी संपादन करण्याची परवानगी नाही
+msg_not_allowed_delete_parties	पार्टी हटवण्याची परवानगी नाही
+msg_not_allowed_credit_limits	उधार मर्यादा ठरवण्याची परवानगी नाही
+msg_not_allowed_settle_payables	देयके निपटवण्याची परवानगी नाही
+msg_not_allowed_crm	CRM मोहिमा चालवण्याची परवानगी नाही
+msg_not_allowed_manage_items	आयटम व्यवस्थापन करण्याची परवानगी नाही
+msg_not_allowed_import_parties	पार्टी आयात करण्याची परवानगी नाही
+msg_not_allowed_import_menu	मेनू CSV आयात करण्याची परवानगी नाही
+msg_not_allowed_import_aggregator	अ‍ॅग्रीगेटर ऑर्डर आयात करण्याची परवानगी नाही
+msg_not_allowed_change_stock	स्टॉक बदलण्याची परवानगी नाही
+msg_not_allowed_record_purchases	खरेदी नोंदवण्याची परवानगी नाही
+msg_not_allowed_bill_format	बिल स्वरूप बदलण्याची परवानगी नाही
+msg_not_allowed_kot_format	KOT स्वरूप बदलण्याची परवानगी नाही
+msg_not_allowed_datetime_appearance	दिनांक आणि वेळ दृश्य बदलण्याची परवानगी नाही
+msg_not_allowed_manage_schemes	योजना व्यवस्थापन करण्याची परवानगी नाही
+msg_not_allowed_manage_tables	टेबल व्यवस्थापन करण्याची परवानगी नाही
+msg_not_allowed_manage_stations	स्वयंपाकघर स्टेशन व्यवस्थापन करण्याची परवानगी नाही
+msg_not_allowed_manage_waitlist	वेटलिस्ट व्यवस्थापन करण्याची परवानगी नाही
+msg_not_allowed_reconcile_bank	बँक हालचाल जुळवण्याची परवानगी नाही
+msg_not_allowed_manage_units	एकके व्यवस्थापन करण्याची परवानगी नाही
+msg_not_allowed_kot_autoprint	KOT ऑटो-प्रिंट बदलण्याची परवानगी नाही
+msg_not_allowed_sidebar	साइडबार बदलण्याची परवानगी नाही
+msg_not_allowed_bill_print_size	बिल छपाई आकार बदलण्याची परवानगी नाही
+msg_not_allowed_content_width	सामग्री रुंदी बदलण्याची परवानगी नाही
+msg_not_allowed_test_page	चाचणी पृष्ठ छापण्याची परवानगी नाही
+msg_not_allowed_history_clearing	इतिहास साफ करणे बदलण्याची परवानगी नाही
+msg_not_allowed_save_backup	बॅकअप प्रत जतन करण्याची परवानगी नाही
+msg_not_allowed_create_backup	बॅकअप तयार करण्याची परवानगी नाही
+msg_owner_currency	चलन फक्त मालकच बदलू शकतात
+msg_owner_cloud_wipe	क्लाउड पुसण्याचे धोरण फक्त मालकच ठरवू शकतात
+msg_owner_country_pack	देश पॅक फक्त मालकच बदलू शकतात
+msg_owner_tax_pricing	कर किंमत फक्त मालकच बदलू शकतात
+msg_owner_tax_labels	टिलवर कर लेबल फक्त मालकच बदलू शकतात
+msg_owner_tax_invoice	टिलवर कर चालान फक्त मालकच बदलू शकतात
+msg_owner_payment_methods	पेमेंटच्या पद्धती फक्त मालकच बदलू शकतात
+msg_owner_business_id	व्यवसाय आयडी फक्त मालकच ठरवू शकतात
+msg_owner_upi	UPI तपशील फक्त मालकच बदलू शकतात
+msg_owner_payment_qr	पेमेंट QR फक्त मालकच बदलू शकतात
+msg_owner_emergency_unlock_set	आपत्कालीन अनलॉक PIN फक्त मालकच सेट करू शकतात
+msg_owner_emergency_unlock_clear	आपत्कालीन अनलॉक PIN फक्त मालकच साफ करू शकतात
+msg_owner_emergency_server_set	आपत्कालीन सर्व्हर लॉगिन फक्त मालकच सेट करू शकतात
+msg_owner_emergency_server_clear	आपत्कालीन सर्व्हर लॉगिन फक्त मालकच साफ करू शकतात
 msg_cloud_unreachable	खायंजो क्लाउडपर्यंत पोहोचता येत नाही — इंटरनेट जोडणी तपासा
 msg_ap_paid	AP चे {amount} दिले
 waiter_call_clear	वेटर बोलावणे बंद करा

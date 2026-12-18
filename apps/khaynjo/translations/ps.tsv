@@ -212,6 +212,20 @@ snack_secs_ph	ثانیې (3-60، ډیفالټ 10)
 snack_secs_save	د خبرتیا وخت خوندي کړئ
 snack_secs_saved	د خبرتیا وخت خوندي شوی — {n} ثانیې
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	سيمه ييز SMS
+sms_local_help	په تلیفون کې: SMS Gateway پرانیزئ، نوې اپ ته اجازه ورکړئ، د ۶ عددي کوډ ولیکئ. هماغه Wi-Fi. که تلیفون نښلول شوی نه وي SMS په کتار کې پاتې کېږي او کاونټر روان وي.
+sms_local_code_ph	د ۶ عددونو د اجازې کوډ
+sms_local_pair	تلیفون ونښلوئ
+sms_local_forget	تلیفون هېر کړئ
+sms_local_unpaired	هیڅ تلیفون نښلول شوی نه دی — SMS په کتار کې دی
+sms_local_paired	ونښلول شو: {url}
+sms_local_server_only	د پلورنځي په وسیله کې د SMS تلیفون ونښلوئ
+sms_local_pairing	په Wi-Fi کې تلیفون لټول کېږي...
+sms_local_paired_ok	تلیفون ونښلول شو. د کتار SMS به ولاړ شي.
+sms_local_forgotten	د SMS تلیفون هېر شو. پیغامونه په کتار کې پاتې کېږي.
+sms_local_bad_code	د SMS Gateway ۶ عددي کوډ ولیکئ
+sms_local_busy	تلیفون له مخکې لټول کېږي
+sms_local_not_allowed	د SMS نښلونه بدلول اجازه نه لري
 whatsapp_cloud_help	خپل Meta WhatsApp Cloud API وکاروئ. د whatsapp_business_messaging سره یو System User ټوکن جوړ کړئ (د ډشبورډ لنډمهاله ټوکنونه پای ته رسېږي). دا معلومات یوازې په همدې سرور کې پاتې کېږي — هېڅکله په اضافي ټیلونو کې نه. “ومنل شو” په دې مانا چې Meta غوښتنه واخیسته، نه دا چې میلمه پیغام ترلاسه کړ.
 whatsapp_phone_id_ph	د تلیفون شمېرې ID
 whatsapp_token_ph	د لاسرسي ټوکن (د همدې ساتلو لپاره یې تش پرېږدئ)
@@ -226,7 +240,9 @@ whatsapp_send_bill	د WhatsApp له لارې ولېږئ
 whatsapp_consent	WhatsApp منل
 whatsapp_consent_help	میلمه د WhatsApp پیغامونو ترلاسه کولو سره موافقه کړې ده. یوازې د تلیفون شمېره درلودل رضایت نه دی.
 whatsapp_server_only	WhatsApp د هټۍ په سرور وسیله کې تنظیم کړئ
+settings_sec_cloud	د Khaynjo حساب
 settings_sec_backup	بیک اپ او بیا رغونه
+settings_cloud_help	دلته په برېښنالیک او پټنوم ننوځئ. دا هټۍ د ژوندۍ ورېځې همغږۍ لپاره نښلوي. که هټۍ لا نه وي نښلول شوې، د مالک PIN پوښتل کیږي.
 settings_sec_diag	تشخیص
 settings_sec_privacy	محرميت
 diag_privacy_help	څرګند تصویب ته اړتیا لري - هیڅکله نه پلورل کیږي یا دریمې ډلې ته نه ورکول کیږي.
@@ -932,8 +948,6 @@ cloud_forgot_sent	که هغه برېښنالیک حساب ولري، د بیاټ
 cloud_welcome	د {user} په توګه ننوتلی · {plan}
 cloud_created	حساب جوړ شو. د تایید لپاره برېښنالیک وګورئ.
 cloud_cancel	لغوه
-settings_sec_cloud	د Khaynjo حساب
-settings_cloud_help	دلته په برېښنالیک او پټنوم ننوځئ. دا هټۍ د ژوندۍ ورېځې همغږۍ لپاره نښلوي. که هټۍ لا نه وي نښلول شوې، د مالک PIN پوښتل کیږي.
 cloud_phone_ph	تلیفون د هېواد کوډ سره (+91…)
 cloud_send_code	ما ته په SMS کوډ واستوئ
 cloud_code_ph	۶ عددي کوډ
@@ -942,6 +956,12 @@ cloud_sending_code	کوډ لیږل کیږي…
 cloud_code_sent	کوډ {phone} ته ولېږل شو. لاندې یې ولیکئ.
 cloud_continue_with	د {provider} سره ادامه
 cloud_finish_in_browser	په خپل براوزر کې د {provider} سره ننوتل بشپړ کړئ…
+cloud_shop	د کلاوډ پلورنځی
+cloud_sign_out	وتل
+cloud_signed_out	ووتلئ. دا هټۍ نور له دې وسیلې څخه همغږي نه کېږي؛ په کلاوډ کې یې کاپي خوندي پاتې کېږي.
+cloud_sign_out_shop_device	د هټۍ وتل د هټۍ په وسیله کې وکړئ
+cloud_sign_out_owner_only	یوازې مالک کولی شي دا هټۍ د Khaynjo له کلاوډ څخه وباسي
+cloud_sign_out_nothing	دا هټۍ د Khaynjo کلاوډ ته نه ده ننوتې
 unmark	بې نښه
 update_my_password	زما پټنوم تازه کړئ
 update_my_pin	زما السلیک تازه کړئ
@@ -1010,6 +1030,8 @@ feature_access_help	هغه څه چې دوی کولی شي خلاص کړي - اخ
 footer_local	ځایی SQLite · د تل لپاره وړیا · صفر کالوډ
 fresh_book_khaynjo	تازه = تش مینو (خواړه وروسته په مینو کې اضافه کړئ). کتاب = لاندې د پرانیستلو توکي او څوک چې تاسو ته پور لري ولیکئ.
 fresh_selected	تازه انتخاب شوی - کتالګ خالي پاتې کیږي. کله چې چمتو وي ټیک کړئ.
+owner_ready	خاوند چمتو دی — خپله هټۍ جوړه کړئ
+shop_ready	هټۍ چمتو ده — ستاسو کتابونه خلاص دي
 gross_word	ناخالص
 how_start	تاسو څنګه پیل کول غواړئ؟
 kot_print_help_khaynjo	کله چې فعال وي، هر پخلنځی خپل د KOT کاغذ چاپ کوي څومره ژر چې تاسو لیږئ.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	د توکو کينډۍ
 items_tmpl_help	ستاسو د مینو لپاره خواړه، کټګورۍ او انځورونه. د هټۍ تنظیمات او کارکوونکي لکه څنګه چې دي پاتې کیږي.
 public_tmpl_help	پیل مینوګانې چې هر څوک یې ښکته کولی شي. یو ځل انټرنیټ ته اړتیا ده.
 private_tmpl_help	د پیرودونکو مینوګانې چې ستاسو د Khaynjo اړیکې له ۱۲ عددي کوډ سره خوندي دي.
-settings_sec_sms	سيمه ييز SMS
-sms_local_help	په تلیفون کې: SMS Gateway پرانیزئ، نوې اپ ته اجازه ورکړئ، د ۶ عددي کوډ ولیکئ. هماغه Wi-Fi. که تلیفون نښلول شوی نه وي SMS په کتار کې پاتې کېږي او کاونټر روان وي.
-sms_local_code_ph	د ۶ عددونو د اجازې کوډ
-sms_local_pair	تلیفون ونښلوئ
-sms_local_forget	تلیفون هېر کړئ
-sms_local_unpaired	هیڅ تلیفون نښلول شوی نه دی — SMS په کتار کې دی
-sms_local_paired	ونښلول شو: {url}
-sms_local_server_only	د پلورنځي په وسیله کې د SMS تلیفون ونښلوئ
-sms_local_pairing	په Wi-Fi کې تلیفون لټول کېږي...
-sms_local_paired_ok	تلیفون ونښلول شو. د کتار SMS به ولاړ شي.
-sms_local_forgotten	د SMS تلیفون هېر شو. پیغامونه په کتار کې پاتې کېږي.
-sms_local_bad_code	د SMS Gateway ۶ عددي کوډ ولیکئ
-sms_local_busy	تلیفون له مخکې لټول کېږي
-sms_local_not_allowed	د SMS نښلونه بدلول اجازه نه لري
-cloud_shop	د کلاوډ پلورنځی
-cloud_sign_out	وتل
-cloud_signed_out	ووتلئ. دا هټۍ نور له دې وسیلې څخه همغږي نه کېږي؛ په کلاوډ کې یې کاپي خوندي پاتې کېږي.
-owner_ready	خاوند چمتو دی — خپله هټۍ جوړه کړئ
-shop_ready	هټۍ چمتو ده — ستاسو کتابونه خلاص دي
-cloud_sign_out_shop_device	د هټۍ وتل د هټۍ په وسیله کې وکړئ
-cloud_sign_out_owner_only	یوازې مالک کولی شي دا هټۍ د Khaynjo له کلاوډ څخه وباسي
-cloud_sign_out_nothing	دا هټۍ د Khaynjo کلاوډ ته نه ده ننوتې
 msg_storage_not_ready	ډیټابیس چمتو نه دی
 msg_storage_restart	ډیټابیس چمتو نه دی — اپ بیا پیل کړئ
 msg_staff_name_needed	د کارکوونکي نوم یا کارن نوم ولیکئ، یا له لیست څخه یو غوره کړئ
@@ -1749,7 +1749,6 @@ msg_right_reprint	د بل بیا چاپول
 msg_right_discount	تخفیف ورکول
 msg_table_not_found	میز ونه موندل شو
 msg_kitchen_not_allowed	د پخلنځي کارولو اجازه نشته: {name}
-msg_tables_kitchen_off	د پخلنځي ټکټونو لېږلو لپاره په «ترتیبات» کې «میزونه او پخلنځي» فعال کړئ
 msg_nothing_new_to_send	د لېږلو لپاره نوی څه نشته — لومړی توکي کېکاږئ
 msg_no_combo_scheme	د دې توکي لپاره ټاکلې کمبو طرحه نشته
 msg_combo_item_not_found	کمبو توکی ونه موندل شو
@@ -1789,6 +1788,49 @@ msg_owner_business_day	یوازې مالک د سوداګرۍ ورځ بدلولی
 msg_item_not_found	توکی ونه موندل شو
 msg_open_report_first	لومړی یو راپور خلاص کړئ
 msg_csv_copied	CSV کاپي شو — په خپله سپریډشیټ کې یې پیسټ کړئ
+msg_not_allowed_add_parties	د اړخونو د زیاتولو اجازه نشته
+msg_not_allowed_edit_parties	د اړخونو د سمون اجازه نشته
+msg_not_allowed_delete_parties	د اړخونو د ړنګولو اجازه نشته
+msg_not_allowed_credit_limits	د اعتبار حدونو د ټاکلو اجازه نشته
+msg_not_allowed_settle_payables	د عرضه‌کوونکو پورونو د تادیې اجازه نشته
+msg_not_allowed_crm	د CRM کمپاینونو د چلولو اجازه نشته
+msg_not_allowed_manage_items	د مینو توکو د اداره کولو اجازه نشته
+msg_not_allowed_import_parties	د اړخونو د واردولو اجازه نشته
+msg_not_allowed_import_menu	د مینو CSV د واردولو اجازه نشته
+msg_not_allowed_import_aggregator	د اګریگیټر فرمایشونو د واردولو اجازه نشته
+msg_not_allowed_change_stock	د موجودي د بدلون اجازه نشته
+msg_not_allowed_record_purchases	د پیرودونو د ثبتولو اجازه نشته
+msg_not_allowed_bill_format	د بل فارمټ د بدلون اجازه نشته
+msg_not_allowed_kot_format	د KOT فارمټ د بدلون اجازه نشته
+msg_not_allowed_datetime_appearance	د نیټې او وخت د ښکارېدلو د بدلون اجازه نشته
+msg_not_allowed_manage_schemes	د وړاندیزونو د اداره کولو اجازه نشته
+msg_not_allowed_manage_tables	د میزونو د اداره کولو اجازه نشته
+msg_not_allowed_manage_stations	د پخلايي سټېشنونو د اداره کولو اجازه نشته
+msg_not_allowed_manage_waitlist	د انتظار لست د اداره کولو اجازه نشته
+msg_not_allowed_reconcile_bank	د بانکي حرکتونو د تطبیق اجازه نشته
+msg_not_allowed_manage_units	د واحدونو د اداره کولو اجازه نشته
+msg_not_allowed_kot_autoprint	د KOT اتوماتیک چاپ د بدلون اجازه نشته
+msg_not_allowed_sidebar	د اړخین پټۍ د بدلون اجازه نشته
+msg_not_allowed_bill_print_size	د بل د چاپ اندازه د بدلون اجازه نشته
+msg_not_allowed_content_width	د منځپانګې پراختیا د بدلون اجازه نشته
+msg_not_allowed_test_page	د ازموینې پاڼې د چاپ اجازه نشته
+msg_not_allowed_history_clearing	د تاریخ پاکولو د بدلون اجازه نشته
+msg_not_allowed_save_backup	د بیک اپ کاپي د خوندي کولو اجازه نشته
+msg_not_allowed_create_backup	د بیک اپ د جوړولو اجازه نشته
+msg_owner_currency	یوازې مالک کولی شي اسعار بدل کړي
+msg_owner_cloud_wipe	یوازې مالک کولی شي د بادل پاکولو پالیسي وټاکي
+msg_owner_country_pack	یوازې مالک کولی شي د هیواد پیکج بدل کړي
+msg_owner_tax_pricing	یوازې مالک کولی شي د مالیې قیمت‌ګذاري بدل کړي
+msg_owner_tax_labels	یوازې مالک کولی شي د مالیې لیبلونه په کاؤنټر بدل کړي
+msg_owner_tax_invoice	یوازې مالک کولی شي د مالیې رسید په کاؤنټر بدل کړي
+msg_owner_payment_methods	یوازې مالک کولی شي د تادیې طریقې بدل کړي
+msg_owner_business_id	یوازې مالک کولی شي د سوداګرۍ پېژندنه وټاکي
+msg_owner_upi	یوازې مالک کولی شي د UPI معلومات بدل کړي
+msg_owner_payment_qr	یوازې مالک کولی شي د تادیې QR بدل کړي
+msg_owner_emergency_unlock_set	یوازې مالک کولی شي د بیړني خلاصون PIN وټاکي
+msg_owner_emergency_unlock_clear	یوازې مالک کولی شي د بیړني خلاصون PIN پاک کړي
+msg_owner_emergency_server_set	یوازې مالک کولی شي بیړنی سرور ننوتل وټاکي
+msg_owner_emergency_server_clear	یوازې مالک کولی شي بیړنی سرور ننوتل پاک کړي
 msg_cloud_unreachable	د Khaynjo کلاوډ د لاسرسي وړ نه دی — د انټرنېټ اړیکه وګورئ
 msg_ap_paid	د AP تادیه وشوه: {amount}
 waiter_call_clear	د ویټر زنګ پاک کړئ

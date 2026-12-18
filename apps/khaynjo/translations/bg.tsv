@@ -212,6 +212,20 @@ snack_secs_ph	Секунди (3–60, по подразбиране 10)
 snack_secs_save	Запази времето за известие
 snack_secs_saved	Времето за известие е запазено — {n} секунди
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Местен SMS
+sms_local_help	На телефона: отворете SMS Gateway, разрешете ново приложение, въведете 6-цифрения код. Същият Wi-Fi. Без телефон SMS остава на опашка, касата работи.
+sms_local_code_ph	6-цифрен код за достъп
+sms_local_pair	Свържи телефона
+sms_local_forget	Забрави телефона
+sms_local_unpaired	Няма свързан телефон — SMS остава на опашка
+sms_local_paired	Свързан: {url}
+sms_local_server_only	Свържете SMS телефона на устройството на магазина
+sms_local_pairing	Търсене на телефона в Wi-Fi...
+sms_local_paired_ok	Телефонът е свързан. Чакащите SMS ще тръгнат.
+sms_local_forgotten	SMS телефонът е забравен. Съобщенията остават на опашка.
+sms_local_bad_code	Въведете 6-цифрения код от SMS Gateway
+sms_local_busy	Телефонът вече се търси
+sms_local_not_allowed	Нямате право да сменяте SMS връзката
 whatsapp_cloud_help	Използвайте собствения си Meta WhatsApp Cloud API. Създайте System User токен с whatsapp_business_messaging (временните токени от таблото изтичат). Данните остават само на този Сървър — никога на допълнителните каси. „Прието“ означава, че Meta е приела заявката, а не че гостът я е получил.
 whatsapp_phone_id_ph	ID на телефонния номер
 whatsapp_token_ph	Токен за достъп (оставете празно, за да се запази)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Изпрати през WhatsApp
 whatsapp_consent	WhatsApp ОК
 whatsapp_consent_help	Гостът се съгласи да получава съобщения в WhatsApp. Само телефонен номер не е съгласие.
 whatsapp_server_only	Настройте WhatsApp на устройството Сървър на заведението
+settings_sec_cloud	акаунт в Khaynjo
 settings_sec_backup	Резервно копие и възстановяване
+settings_cloud_help	Влезте тук с имейл и парола. Свързва този магазин за синхронизация в облака на живо. PIN на собственика се иска, ако магазинът още не е свързан.
 settings_sec_diag	Диагностика
 settings_sec_privacy	Поверителност
 diag_privacy_help	Дневниците остават на това устройство. Тайни (PIN, пароли) никога не се записват. Споделянето на пакет извън устройството всеки път иска вашето изрично одобрение — никога не се продава и не се дава на трети страни.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Ако този имейл има акаунт, връзкат
 cloud_welcome	Влезли сте като {user} · {plan}
 cloud_created	Акаунтът е създаден. Проверете имейла си, за да потвърдите, когато можете.
 cloud_cancel	Отказ
-settings_sec_cloud	акаунт в Khaynjo
-settings_cloud_help	Влезте тук с имейл и парола. Свързва този магазин за синхронизация в облака на живо. PIN на собственика се иска, ако магазинът още не е свързан.
 cloud_phone_ph	Телефон с код на държавата (+91…)
 cloud_send_code	Изпрати ми код с SMS
 cloud_code_ph	6-цифрен код
@@ -942,6 +956,12 @@ cloud_sending_code	Изпраща се код...
 cloud_code_sent	Кодът е изпратен на {phone}. Въведете го по-долу.
 cloud_continue_with	Продължи с {provider}
 cloud_finish_in_browser	Завършете влизането с {provider} в браузъра си...
+cloud_shop	Облачен магазин
+cloud_sign_out	Изход
+cloud_signed_out	Излезли сте. Този магазин вече не се синхронизира от това устройство; копието му в облака остава запазено.
+cloud_sign_out_shop_device	Излезте за заведението от устройството на заведението
+cloud_sign_out_owner_only	Само Собственикът може да излезе от облака на Khaynjo за това заведение
+cloud_sign_out_nothing	Това заведение не е влязло в облака на Khaynjo
 unmark	Махни маркировката
 update_my_password	Обнови паролата ми
 update_my_pin	Обнови входа ми
@@ -1010,6 +1030,8 @@ feature_access_help	Какво могат да отварят — по избо�
 footer_local	Локален SQLite · Безплатно завинаги · Без облак
 fresh_book_khaynjo	Ново = празно меню (ястията се добавят после в Меню). Книги = въведете по-долу началните артикули и кой ви дължи.
 fresh_selected	Избрано е “Ново” — каталогът остава празен. Докоснете Готово, когато сте готови.
+owner_ready	Собственикът е готов — настройте заведението си
+shop_ready	Заведението е готово — книгите ви са отворени
 gross_word	Бруто
 how_start	Как искате да започнете?
 kot_print_help_khaynjo	Когато е Вкл., всяка кухня печата своя KOT веднага щом натиснете Изпрати.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Шаблони за артикули
 items_tmpl_help	Ястия, категории и снимки за вашето меню. Настройките на магазина и персоналът остават същите.
 public_tmpl_help	Начални менюта, които всеки може да изтегли. Нужен е интернет веднъж.
 private_tmpl_help	Клиентски менюта, заключени с 12-цифрен код от вашия контакт в Khaynjo.
-settings_sec_sms	Местен SMS
-sms_local_help	На телефона: отворете SMS Gateway, разрешете ново приложение, въведете 6-цифрения код. Същият Wi-Fi. Без телефон SMS остава на опашка, касата работи.
-sms_local_code_ph	6-цифрен код за достъп
-sms_local_pair	Свържи телефона
-sms_local_forget	Забрави телефона
-sms_local_unpaired	Няма свързан телефон — SMS остава на опашка
-sms_local_paired	Свързан: {url}
-sms_local_server_only	Свържете SMS телефона на устройството на магазина
-sms_local_pairing	Търсене на телефона в Wi-Fi...
-sms_local_paired_ok	Телефонът е свързан. Чакащите SMS ще тръгнат.
-sms_local_forgotten	SMS телефонът е забравен. Съобщенията остават на опашка.
-sms_local_bad_code	Въведете 6-цифрения код от SMS Gateway
-sms_local_busy	Телефонът вече се търси
-sms_local_not_allowed	Нямате право да сменяте SMS връзката
-cloud_shop	Облачен магазин
-cloud_sign_out	Изход
-cloud_signed_out	Излезли сте. Този магазин вече не се синхронизира от това устройство; копието му в облака остава запазено.
-owner_ready	Собственикът е готов — настройте заведението си
-shop_ready	Заведението е готово — книгите ви са отворени
-cloud_sign_out_shop_device	Излезте за заведението от устройството на заведението
-cloud_sign_out_owner_only	Само Собственикът може да излезе от облака на Khaynjo за това заведение
-cloud_sign_out_nothing	Това заведение не е влязло в облака на Khaynjo
 msg_storage_not_ready	Хранилището не е готово
 msg_storage_restart	Хранилището не е готово — рестартирайте приложението
 msg_staff_name_needed	Въведете име на служител или потребителско име, или изберете от списъка
@@ -1749,7 +1749,6 @@ msg_right_reprint	Повторно отпечатване на сметката
 msg_right_discount	Даване на отстъпка
 msg_table_not_found	Масата не е намерена
 msg_kitchen_not_allowed	Нямате право да ползвате кухня: {name}
-msg_tables_kitchen_off	Включете „Маси и кухня“ в „Настройки“, за да изпращате кухненски фишове
 msg_nothing_new_to_send	Няма нищо ново за изпращане — първо докоснете артикули
 msg_no_combo_scheme	За този артикул няма фиксирано комбо
 msg_combo_item_not_found	Артикулът от комбото не е намерен
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Само Собственикът може да пром�
 msg_item_not_found	Артикулът не е намерен
 msg_open_report_first	Първо отворете отчет
 msg_csv_copied	CSV е копиран — поставете го в електронната си таблица
+msg_not_allowed_add_parties	Нямате право да добавяте страни
+msg_not_allowed_edit_parties	Нямате право да редактирате страни
+msg_not_allowed_delete_parties	Нямате право да изтривате страни
+msg_not_allowed_credit_limits	Нямате право да задавате кредитни лимити
+msg_not_allowed_settle_payables	Нямате право да уреждате задължения
+msg_not_allowed_crm	Нямате право да провеждате CRM кампании
+msg_not_allowed_manage_items	Нямате право да управлявате артикули
+msg_not_allowed_import_parties	Нямате право да импортирате страни
+msg_not_allowed_import_menu	Нямате право да импортирате меню CSV
+msg_not_allowed_import_aggregator	Нямате право да импортирате поръчки от агрегатор
+msg_not_allowed_change_stock	Нямате право да променяте наличности
+msg_not_allowed_record_purchases	Нямате право да записвате покупки
+msg_not_allowed_bill_format	Нямате право да променяте формата на сметката
+msg_not_allowed_kot_format	Нямате право да променяте формата на KOT
+msg_not_allowed_datetime_appearance	Нямате право да променяте изгледа на дата и час
+msg_not_allowed_manage_schemes	Нямате право да управлявате схеми
+msg_not_allowed_manage_tables	Нямате право да управлявате маси
+msg_not_allowed_manage_stations	Нямате право да управлявате кухненски станции
+msg_not_allowed_manage_waitlist	Нямате право да управлявате списъка с чакане
+msg_not_allowed_reconcile_bank	Нямате право да съгласувате банкови движения
+msg_not_allowed_manage_units	Нямате право да управлявате единици
+msg_not_allowed_kot_autoprint	Нямате право да променяте автоматичния печат на KOT
+msg_not_allowed_sidebar	Нямате право да променяте страничната лента
+msg_not_allowed_bill_print_size	Нямате право да променяте размера на печат на сметката
+msg_not_allowed_content_width	Нямате право да променяте ширината на съдържанието
+msg_not_allowed_test_page	Нямате право да отпечатвате тестова страница
+msg_not_allowed_history_clearing	Нямате право да променяте изчистването на историята
+msg_not_allowed_save_backup	Нямате право да запазвате резервно копие
+msg_not_allowed_create_backup	Нямате право да създавате резервно копие
+msg_owner_currency	Само Собственикът може да променя валутата
+msg_owner_cloud_wipe	Само Собственикът може да задава политика за изтриване в облака
+msg_owner_country_pack	Само Собственикът може да променя държавния пакет
+msg_owner_tax_pricing	Само Собственикът може да променя данъчното ценообразуване
+msg_owner_tax_labels	Само Собственикът може да променя данъчните етикети на касата
+msg_owner_tax_invoice	Само Собственикът може да променя данъчната фактура на касата
+msg_owner_payment_methods	Само Собственикът може да променя начините на плащане
+msg_owner_business_id	Само Собственикът може да задава бизнес id
+msg_owner_upi	Само Собственикът може да променя UPI данните
+msg_owner_payment_qr	Само Собственикът може да променя QR за плащане
+msg_owner_emergency_unlock_set	Само Собственикът може да задава PIN за аварийно отключване
+msg_owner_emergency_unlock_clear	Само Собственикът може да изчиства PIN за аварийно отключване
+msg_owner_emergency_server_set	Само Собственикът може да задава аварийно влизане в сървъра
+msg_owner_emergency_server_clear	Само Собственикът може да изчиства аварийно влизане в сървъра
 msg_cloud_unreachable	Няма връзка с облака на Khaynjo — проверете интернет връзката
 msg_ap_paid	Платено АП: {amount}
 waiter_call_clear	Изчисти повикването на сервитьор

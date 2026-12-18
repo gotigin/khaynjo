@@ -212,6 +212,20 @@ snack_secs_ph	సెకన్లు (3–60, డిఫాల్ట్ 10)
 snack_secs_save	హెచ్చరిక సమయం సేవ్ చేయి
 snack_secs_saved	హెచ్చరిక సమయం సేవ్ అయింది — {n} సెకన్లు
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	స్థానిక SMS
+sms_local_help	ఫోనులో: SMS Gateway తెరవండి, కొత్త యాప్‌కు అనుమతి ఇవ్వండి, 6 అంకెల కోడ్ రాయండి. అదే Wi-Fi. ఫోన్ జతకాకపోతే SMS వరుసలో ఉంటుంది, కౌంటర్ కొనసాగుతుంది.
+sms_local_code_ph	6 అంకెల అనుమతి కోడ్
+sms_local_pair	ఫోన్ జతచేయి
+sms_local_forget	ఫోన్ మర్చిపో
+sms_local_unpaired	ఫోన్ జతకాలేదు — SMS వరుసలో ఉంది
+sms_local_paired	జతైంది: {url}
+sms_local_server_only	దుకాణం పరికరంలో SMS ఫోన్ జతచేయండి
+sms_local_pairing	Wi-Fi లో ఫోన్ వెతుకుతున్నారు...
+sms_local_paired_ok	ఫోన్ జతైంది. వరుసలోని SMS వెళ్తుంది.
+sms_local_forgotten	SMS ఫోన్ మర్చిపోయారు. సందేశాలు వరుసలో ఉంటాయి.
+sms_local_bad_code	SMS Gateway యొక్క 6 అంకెల కోడ్ రాయండి
+sms_local_busy	ఫోన్ ఇప్పటికే వెతుకుతున్నారు
+sms_local_not_allowed	SMS జతను మార్చే అనుమతి లేదు
 whatsapp_cloud_help	మీ సొంత Meta WhatsApp Cloud API‌ని ఉపయోగించండి. whatsapp_business_messaging ఉన్న System User టోకెన్‌ను సృష్టించండి (డ్యాష్‌బోర్డ్ తాత్కాలిక టోకెన్‌ల గడువు ముగుస్తుంది). ఈ వివరాలు ఈ సర్వర్‌లో మాత్రమే ఉంటాయి — అదనపు టిల్‌లలో ఎప్పుడూ ఉండవు. “అంగీకరించబడింది” అంటే Meta అభ్యర్థనను తీసుకుంది అని అర్థం, అతిథికి సందేశం అందింది అని కాదు.
 whatsapp_phone_id_ph	ఫోన్ నంబర్ ID
 whatsapp_token_ph	యాక్సెస్ టోకెన్ (అదే ఉంచడానికి ఖాళీగా వదిలేయండి)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp ద్వారా పంపు
 whatsapp_consent	WhatsApp సరే
 whatsapp_consent_help	అతిథి WhatsApp సందేశాలు అందుకోవడానికి అంగీకరించారు. ఫోన్ నంబర్ ఉండటం మాత్రమే అంగీకారం కాదు.
 whatsapp_server_only	షాప్ సర్వర్ పరికరంలో WhatsApp‌ను సెట్ చేయండి
+settings_sec_cloud	ఖాయంజో ఖాతా
 settings_sec_backup	బ్యాకప్ & పునరుద్ధరణ
+settings_cloud_help	ఇక్కడ ఇమెయిల్ మరియు పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి. లైవ్ క్లౌడ్ సింక్ కోసం ఈ దుకాణాన్ని లింక్ చేస్తుంది. దుకాణం ఇంకా లింక్ కాకపోతే యజమాని PIN అడుగుతుంది.
 settings_sec_diag	డయాగ్నస్టిక్స్
 settings_sec_privacy	గోప్యత
 diag_privacy_help	లాగ్‌లు ఈ పరికరంలోనే ఉంటాయి. రహస్యాలు (PIN, పాస్‌వర్డ్‌లు) ఎప్పుడూ నిల్వ చేయబడవు. పరికరం బయటకు ప్యాకేజీ పంపడానికి ప్రతిసారి మీ స్పష్టమైన ఆమోదం కావాలి — ఎప్పుడూ అమ్మబడదు, మూడో పక్షాలకు ఇవ్వబడదు.
@@ -932,8 +948,6 @@ cloud_forgot_sent	ఆ ఇమెయిల్‌కు ఖాతా ఉంటే, 
 cloud_welcome	{user} · {plan}గా సైన్ ఇన్ అయ్యారు
 cloud_created	ఖాతా సృష్టించబడింది. సాధ్యమైనప్పుడు ధృవీకరించడానికి మీ ఇమెయిల్ చూడండి.
 cloud_cancel	రద్దు
-settings_sec_cloud	ఖాయంజో ఖాతా
-settings_cloud_help	ఇక్కడ ఇమెయిల్ మరియు పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి. లైవ్ క్లౌడ్ సింక్ కోసం ఈ దుకాణాన్ని లింక్ చేస్తుంది. దుకాణం ఇంకా లింక్ కాకపోతే యజమాని PIN అడుగుతుంది.
 cloud_phone_ph	దేశ కోడ్‌తో ఫోన్ (+91…)
 cloud_send_code	నాకు SMS ద్వారా కోడ్ పంపు
 cloud_code_ph	6 అంకెల కోడ్
@@ -942,6 +956,12 @@ cloud_sending_code	కోడ్ పంపుతోంది…
 cloud_code_sent	కోడ్ {phone} కు పంపబడింది. కింద నమోదు చేయండి.
 cloud_continue_with	{provider} తో కొనసాగించు
 cloud_finish_in_browser	మీ బ్రౌజర్‌లో {provider} తో సైన్ ఇన్ పూర్తి చేయండి…
+cloud_shop	క్లౌడ్ షాప్
+cloud_sign_out	సైన్ అవుట్
+cloud_signed_out	సైన్ అవుట్ అయ్యారు. ఇకపై ఈ దుకాణం ఈ పరికరం నుండి సింక్ కాదు; క్లౌడ్‌లో ఉన్న దాని కాపీ అలాగే ఉంటుంది.
+cloud_sign_out_shop_device	షాప్ పరికరంలో షాపును సైన్ అవుట్ చేయండి
+cloud_sign_out_owner_only	యజమాని మాత్రమే ఈ షాపును ఖాయంజో క్లౌడ్ నుండి సైన్ అవుట్ చేయగలరు
+cloud_sign_out_nothing	ఈ షాప్ ఖాయంజో క్లౌడ్‌లో సైన్ ఇన్ కాలేదు
 unmark	గుర్తు తీసివేయి
 update_my_password	నా పాస్‌వర్డ్ మార్చు
 update_my_pin	నా PIN మార్చు
@@ -1010,6 +1030,8 @@ feature_access_help	ఎంచుకున్న సిబ్బంది ఫీ�
 footer_local	స్థానిక SQLite · ఎప్పటికీ ఉచితం · క్లౌడ్ లేదు
 fresh_book_khaynjo	Fresh = ఖాళీ మెనూ (వంటకాలను తర్వాత మెనూలో జోడించండి). Book = కింద ప్రారంభ వస్తువులు మరియు ఎవరు మీకు బాకీ ఉన్నారో టైప్ చేయండి.
 fresh_selected	Fresh ఎంచుకున్నారు — కేటలాగ్ ఖాళీగా ఉంటుంది. సిద్ధమైనప్పుడు Done నొక్కండి.
+owner_ready	యజమాని సిద్ధం — మీ షాపును సెటప్ చేయండి
+shop_ready	షాప్ సిద్ధం — మీ బుక్స్ తెరవబడ్డాయి
 gross_word	స్థూల
 how_start	మీరు ఎలా ప్రారంభించాలనుకుంటున్నారు?
 kot_print_help_khaynjo	KOT పంపినప్పుడు — కౌంటర్ నుండి లేదా వెయిటర్ పరికరం నుండి — కిచెన్ పేపర్ ఇక్కడ దానంతట అదే ముద్రిస్తుంది.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	అంశం టెంప్లేట్‌లు
 items_tmpl_help	మీ మెనూ కోసం వంటకాలు, వర్గాలు మరియు ఫోటోలు. దుకాణ సెట్టింగ్‌లు మరియు సిబ్బంది అలాగే ఉంటారు.
 public_tmpl_help	ఎవరైనా డౌన్‌లోడ్ చేసుకోగల ప్రారంభ మెనూలు. ఒకసారి ఇంటర్నెట్ కావాలి.
 private_tmpl_help	మీ Khaynjo పరిచయం ఇచ్చే 12-అంకెల కోడ్‌తో రక్షించిన కస్టమర్ మెనూలు.
-settings_sec_sms	స్థానిక SMS
-sms_local_help	ఫోనులో: SMS Gateway తెరవండి, కొత్త యాప్‌కు అనుమతి ఇవ్వండి, 6 అంకెల కోడ్ రాయండి. అదే Wi-Fi. ఫోన్ జతకాకపోతే SMS వరుసలో ఉంటుంది, కౌంటర్ కొనసాగుతుంది.
-sms_local_code_ph	6 అంకెల అనుమతి కోడ్
-sms_local_pair	ఫోన్ జతచేయి
-sms_local_forget	ఫోన్ మర్చిపో
-sms_local_unpaired	ఫోన్ జతకాలేదు — SMS వరుసలో ఉంది
-sms_local_paired	జతైంది: {url}
-sms_local_server_only	దుకాణం పరికరంలో SMS ఫోన్ జతచేయండి
-sms_local_pairing	Wi-Fi లో ఫోన్ వెతుకుతున్నారు...
-sms_local_paired_ok	ఫోన్ జతైంది. వరుసలోని SMS వెళ్తుంది.
-sms_local_forgotten	SMS ఫోన్ మర్చిపోయారు. సందేశాలు వరుసలో ఉంటాయి.
-sms_local_bad_code	SMS Gateway యొక్క 6 అంకెల కోడ్ రాయండి
-sms_local_busy	ఫోన్ ఇప్పటికే వెతుకుతున్నారు
-sms_local_not_allowed	SMS జతను మార్చే అనుమతి లేదు
-cloud_shop	క్లౌడ్ షాప్
-cloud_sign_out	సైన్ అవుట్
-cloud_signed_out	సైన్ అవుట్ అయ్యారు. ఇకపై ఈ దుకాణం ఈ పరికరం నుండి సింక్ కాదు; క్లౌడ్‌లో ఉన్న దాని కాపీ అలాగే ఉంటుంది.
-owner_ready	యజమాని సిద్ధం — మీ షాపును సెటప్ చేయండి
-shop_ready	షాప్ సిద్ధం — మీ బుక్స్ తెరవబడ్డాయి
-cloud_sign_out_shop_device	షాప్ పరికరంలో షాపును సైన్ అవుట్ చేయండి
-cloud_sign_out_owner_only	యజమాని మాత్రమే ఈ షాపును ఖాయంజో క్లౌడ్ నుండి సైన్ అవుట్ చేయగలరు
-cloud_sign_out_nothing	ఈ షాప్ ఖాయంజో క్లౌడ్‌లో సైన్ ఇన్ కాలేదు
 msg_storage_not_ready	స్టోరేజ్ సిద్ధంగా లేదు
 msg_storage_restart	స్టోరేజ్ సిద్ధంగా లేదు — యాప్‌ను రీస్టార్ట్ చేయండి
 msg_staff_name_needed	సిబ్బంది పేరు లేదా యూజర్‌నేమ్ టైప్ చేయండి, లేదా జాబితా నుండి ఎంచుకోండి
@@ -1749,7 +1749,6 @@ msg_right_reprint	బిల్‌ను మళ్లీ ప్రింట్ �
 msg_right_discount	డిస్కౌంట్ ఇవ్వడం
 msg_table_not_found	టేబుల్ కనబడలేదు
 msg_kitchen_not_allowed	వంటగదిని ఉపయోగించడానికి అనుమతి లేదు: {name}
-msg_tables_kitchen_off	వంటగది టికెట్లు పంపడానికి «సెట్టింగ్‌లు» విభాగంలో «టేబుళ్లు & కిచెన్» ఆన్ చేయండి
 msg_nothing_new_to_send	పంపడానికి కొత్తది ఏమీ లేదు — ముందుగా ఐటమ్‌లను నొక్కండి
 msg_no_combo_scheme	ఆ ఐటమ్‌కు స్థిర కాంబో పథకం లేదు
 msg_combo_item_not_found	కాంబో ఐటమ్ కనబడలేదు
@@ -1789,6 +1788,49 @@ msg_owner_business_day	యజమాని మాత్రమే వ్యాప�
 msg_item_not_found	ఐటమ్ కనబడలేదు
 msg_open_report_first	ముందుగా ఒక నివేదికను తెరవండి
 msg_csv_copied	CSV కాపీ అయింది — మీ స్ప్రెడ్‌షీట్‌లో పేస్ట్ చేయండి
+msg_not_allowed_add_parties	పార్టీలు జోడించడానికి అనుమతి లేదు
+msg_not_allowed_edit_parties	పార్టీలు సవరించడానికి అనుమతి లేదు
+msg_not_allowed_delete_parties	పార్టీలు తొలగించడానికి అనుమతి లేదు
+msg_not_allowed_credit_limits	క్రెడిట్ పరిమితులు సెట్ చేయడానికి అనుమతి లేదు
+msg_not_allowed_settle_payables	చెల్లించాల్సిన వాటిని తీర్చడానికి అనుమతి లేదు
+msg_not_allowed_crm	CRM ప్రచారాలు నడపడానికి అనుమతి లేదు
+msg_not_allowed_manage_items	అంశాలను నిర్వహించడానికి అనుమతి లేదు
+msg_not_allowed_import_parties	పార్టీల CSV దిగుమతి చేయడానికి అనుమతి లేదు
+msg_not_allowed_import_menu	మెనూ CSV దిగుమతి చేయడానికి అనుమతి లేదు
+msg_not_allowed_import_aggregator	అగ్రిగేటర్ ఆర్డర్లు దిగుమతి చేయడానికి అనుమతి లేదు
+msg_not_allowed_change_stock	స్టాక్ మార్చడానికి అనుమతి లేదు
+msg_not_allowed_record_purchases	కొనుగోళ్లు రికార్డ్ చేయడానికి అనుమతి లేదు
+msg_not_allowed_bill_format	బిల్ ఫార్మాట్ మార్చడానికి అనుమతి లేదు
+msg_not_allowed_kot_format	KOT ఫార్మాట్ మార్చడానికి అనుమతి లేదు
+msg_not_allowed_datetime_appearance	తేదీ మరియు సమయం రూపం మార్చడానికి అనుమతి లేదు
+msg_not_allowed_manage_schemes	స్కీమ్‌లను నిర్వహించడానికి అనుమతి లేదు
+msg_not_allowed_manage_tables	టేబుల్‌లను నిర్వహించడానికి అనుమతి లేదు
+msg_not_allowed_manage_stations	వంటగది స్టేషన్లను నిర్వహించడానికి అనుమతి లేదు
+msg_not_allowed_manage_waitlist	వేయిట్‌లిస్ట్ నిర్వహించడానికి అనుమతి లేదు
+msg_not_allowed_reconcile_bank	బ్యాంక్ కదలికలు సరిపోల్చడానికి అనుమతి లేదు
+msg_not_allowed_manage_units	యూనిట్లను నిర్వహించడానికి అనుమతి లేదు
+msg_not_allowed_kot_autoprint	KOT ఆటో-ప్రింట్ మార్చడానికి అనుమతి లేదు
+msg_not_allowed_sidebar	సైడ్‌బార్ మార్చడానికి అనుమతి లేదు
+msg_not_allowed_bill_print_size	బిల్ ప్రింట్ పరిమాణం మార్చడానికి అనుమతి లేదు
+msg_not_allowed_content_width	కంటెంట్ వెడల్పు మార్చడానికి అనుమతి లేదు
+msg_not_allowed_test_page	టెస్ట్ పేజీ ప్రింట్ చేయడానికి అనుమతి లేదు
+msg_not_allowed_history_clearing	చరిత్ర క్లియరింగ్ మార్చడానికి అనుమతి లేదు
+msg_not_allowed_save_backup	బ్యాకప్ కాపీ సేవ్ చేయడానికి అనుమతి లేదు
+msg_not_allowed_create_backup	బ్యాకప్ సృష్టించడానికి అనుమతి లేదు
+msg_owner_currency	కరెన్సీని యజమాని మాత్రమే మార్చగలరు
+msg_owner_cloud_wipe	క్లౌడ్ వైప్ పాలసీని యజమాని మాత్రమే సెట్ చేయగలరు
+msg_owner_country_pack	దేశ ప్యాక్‌ను యజమాని మాత్రమే మార్చగలరు
+msg_owner_tax_pricing	పన్ను ధర నిర్ణయాన్ని యజమాని మాత్రమే మార్చగలరు
+msg_owner_tax_labels	టిల్‌పై పన్ను లేబుళ్లను యజమాని మాత్రమే మార్చగలరు
+msg_owner_tax_invoice	టిల్‌పై పన్ను ఇన్‌వాయిస్‌ను యజమాని మాత్రమే మార్చగలరు
+msg_owner_payment_methods	చెల్లింపు పద్ధతులను యజమాని మాత్రమే మార్చగలరు
+msg_owner_business_id	వ్యవసాయ ఐడిని యజమాని మాత్రమే సెట్ చేయగలరు
+msg_owner_upi	UPI వివరాలను యజమాని మాత్రమే మార్చగలరు
+msg_owner_payment_qr	చెల్లింపు QR ను యజమాని మాత్రమే మార్చగలరు
+msg_owner_emergency_unlock_set	అత్యవసర అన్‌లాక్ PIN ను యజమాని మాత్రమే సెట్ చేయగలరు
+msg_owner_emergency_unlock_clear	అత్యవసర అన్‌లాక్ PIN ను యజమాని మాత్రమే క్లియర్ చేయగలరు
+msg_owner_emergency_server_set	అత్యవసర సర్వర్ లాగిన్ ను యజమాని మాత్రమే సెట్ చేయగలరు
+msg_owner_emergency_server_clear	అత్యవసర సర్వర్ లాగిన్ ను యజమాని మాత్రమే క్లియర్ చేయగలరు
 msg_cloud_unreachable	ఖాయంజో క్లౌడ్‌ను చేరుకోలేకపోతున్నాం — ఇంటర్నెట్ కనెక్షన్ తనిఖీ చేయండి
 msg_ap_paid	AP {amount} చెల్లించబడింది
 waiter_call_clear	వెయిటర్ పిలుపు తీసివేయి

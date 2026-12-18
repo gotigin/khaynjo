@@ -212,6 +212,20 @@ snack_secs_ph	Secunde (3–60, implicit 10)
 snack_secs_save	Salvează timpul alertei
 snack_secs_saved	Timpul alertei salvat — {n} secunde
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	SMS local
+sms_local_help	Pe telefon: deschideți SMS Gateway, permiteți o aplicație nouă și scrieți codul de 6 cifre. Același Wi-Fi. Fără telefon, SMS rămâne la coadă și tejgheaua merge mai departe.
+sms_local_code_ph	Cod de permisiune de 6 cifre
+sms_local_pair	Asociază telefonul
+sms_local_forget	Uită telefonul
+sms_local_unpaired	Niciun telefon asociat — SMS rămâne la coadă
+sms_local_paired	Asociat: {url}
+sms_local_server_only	Asociați telefonul SMS pe aparatul magazinului
+sms_local_pairing	Caut telefonul pe Wi-Fi...
+sms_local_paired_ok	Telefon asociat. SMS din coadă va pleca.
+sms_local_forgotten	Telefonul SMS a fost uitat. Mesajele rămân la coadă.
+sms_local_bad_code	Scrieți codul de 6 cifre din SMS Gateway
+sms_local_busy	Telefonul este deja căutat
+sms_local_not_allowed	Nu puteți schimba asocierea SMS
 whatsapp_cloud_help	Folosește propriul tău Meta WhatsApp Cloud API. Creează un token System User cu whatsapp_business_messaging (tokenurile temporare din tabloul de bord expiră). Datele rămân doar pe acest Server — niciodată pe casele suplimentare. „Acceptat” înseamnă că Meta a preluat cererea, nu că oaspetele a primit-o.
 whatsapp_phone_id_ph	ID-ul numărului de telefon
 whatsapp_token_ph	Token de acces (lasă gol pentru a-l păstra)
@@ -226,7 +240,9 @@ whatsapp_send_bill	Trimite prin WhatsApp
 whatsapp_consent	WhatsApp OK
 whatsapp_consent_help	Oaspetele a acceptat să primească mesaje WhatsApp. Un număr de telefon singur nu înseamnă consimțământ.
 whatsapp_server_only	Configurează WhatsApp pe dispozitivul Server al localului
+settings_sec_cloud	Cont Khaynjo
 settings_sec_backup	Copie de rezervă și restaurare
+settings_cloud_help	Conectați-vă aici cu e-mail și parolă. Leagă acest magazin pentru sincronizarea live în cloud. PIN-ul proprietarului este cerut dacă magazinul nu este încă legat.
 settings_sec_diag	Diagnostic
 settings_sec_privacy	Confidențialitate
 diag_privacy_help	Jurnalele rămân pe acest dispozitiv. Secretele (PIN, parole) nu sunt niciodată stocate. Partajarea unui pachet în afara dispozitivului cere de fiecare dată aprobarea ta explicită — nu se vinde și nu se dă terților.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Dacă acel e-mail are un cont, linkul de resetare este pe drum
 cloud_welcome	Conectat ca {user} · {plan}
 cloud_created	Cont creat. Verificați e-mailul pentru confirmare când puteți.
 cloud_cancel	Anulați
-settings_sec_cloud	Cont Khaynjo
-settings_cloud_help	Conectați-vă aici cu e-mail și parolă. Leagă acest magazin pentru sincronizarea live în cloud. PIN-ul proprietarului este cerut dacă magazinul nu este încă legat.
 cloud_phone_ph	Telefon cu prefixul țării (+91…)
 cloud_send_code	Trimite-mi un cod prin SMS
 cloud_code_ph	Cod din 6 cifre
@@ -942,6 +956,12 @@ cloud_sending_code	Se trimite codul…
 cloud_code_sent	Cod trimis la {phone}. Introduceți-l mai jos.
 cloud_continue_with	Continuați cu {provider}
 cloud_finish_in_browser	Finalizați conectarea cu {provider} în browser…
+cloud_shop	Magazin cloud
+cloud_sign_out	Deconectare
+cloud_signed_out	V-ați deconectat. Acest magazin nu se mai sincronizează de pe acest dispozitiv; copia sa din cloud se păstrează.
+cloud_sign_out_shop_device	Deconectează localul de pe dispozitivul localului
+cloud_sign_out_owner_only	Doar Proprietarul poate deconecta acest local de la cloudul Khaynjo
+cloud_sign_out_nothing	Acest local nu este conectat la cloudul Khaynjo
 unmark	Demarchează
 update_my_password	Actualizează parola mea
 update_my_pin	Actualizează autentificarea mea
@@ -1010,6 +1030,8 @@ feature_access_help	Ce pot deschide — opțional; postul de mai sus setează de
 footer_local	SQLite local · Gratuit pentru totdeauna · Fără cloud
 fresh_book_khaynjo	Nou = meniu gol (adaugi felurile mai târziu în Meniu). Registru = scrie mai jos articolele de început și cine îți datorează.
 fresh_selected	“Nou” selectat — catalogul rămâne gol. Atinge Gata când ești pregătit.
+owner_ready	Proprietar pregătit — configurează-ți localul
+shop_ready	Local pregătit — registrele tale sunt deschise
 gross_word	Brut
 how_start	Cum vrei să începi?
 kot_print_help_khaynjo	Când e Pornit, fiecare bucătărie tipărește propriul KOT imediat ce apeși Trimite.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Șabloane de articole
 items_tmpl_help	Preparate, categorii și fotografii pentru meniul tău. Setările magazinului și personalul rămân la fel.
 public_tmpl_help	Meniuri de început pe care le poate descărca oricine. Necesită internet o dată.
 private_tmpl_help	Meniuri de client protejate cu un cod de 12 cifre de la contactul tău Khaynjo.
-settings_sec_sms	SMS local
-sms_local_help	Pe telefon: deschideți SMS Gateway, permiteți o aplicație nouă și scrieți codul de 6 cifre. Același Wi-Fi. Fără telefon, SMS rămâne la coadă și tejgheaua merge mai departe.
-sms_local_code_ph	Cod de permisiune de 6 cifre
-sms_local_pair	Asociază telefonul
-sms_local_forget	Uită telefonul
-sms_local_unpaired	Niciun telefon asociat — SMS rămâne la coadă
-sms_local_paired	Asociat: {url}
-sms_local_server_only	Asociați telefonul SMS pe aparatul magazinului
-sms_local_pairing	Caut telefonul pe Wi-Fi...
-sms_local_paired_ok	Telefon asociat. SMS din coadă va pleca.
-sms_local_forgotten	Telefonul SMS a fost uitat. Mesajele rămân la coadă.
-sms_local_bad_code	Scrieți codul de 6 cifre din SMS Gateway
-sms_local_busy	Telefonul este deja căutat
-sms_local_not_allowed	Nu puteți schimba asocierea SMS
-cloud_shop	Magazin cloud
-cloud_sign_out	Deconectare
-cloud_signed_out	V-ați deconectat. Acest magazin nu se mai sincronizează de pe acest dispozitiv; copia sa din cloud se păstrează.
-owner_ready	Proprietar pregătit — configurează-ți localul
-shop_ready	Local pregătit — registrele tale sunt deschise
-cloud_sign_out_shop_device	Deconectează localul de pe dispozitivul localului
-cloud_sign_out_owner_only	Doar Proprietarul poate deconecta acest local de la cloudul Khaynjo
-cloud_sign_out_nothing	Acest local nu este conectat la cloudul Khaynjo
 msg_storage_not_ready	Stocarea nu este pregătită
 msg_storage_restart	Stocarea nu este pregătită — repornește aplicația
 msg_staff_name_needed	Tastează numele sau numele de utilizator al unui angajat ori alege din listă
@@ -1749,7 +1749,6 @@ msg_right_reprint	Retipărirea notei
 msg_right_discount	Acordarea unei reduceri
 msg_table_not_found	Masa nu a fost găsită
 msg_kitchen_not_allowed	Nu ai voie să folosești bucătăria: {name}
-msg_tables_kitchen_off	Pornește «Mese și bucătărie» în «Setări» ca să trimiți bonuri de bucătărie
 msg_nothing_new_to_send	Nimic nou de trimis — atinge mai întâi articolele
 msg_no_combo_scheme	Nicio schemă combo fixă pentru acest articol
 msg_combo_item_not_found	Articolul combo nu a fost găsit
@@ -1789,6 +1788,49 @@ msg_owner_business_day	Doar Proprietarul poate schimba ziua de lucru
 msg_item_not_found	Articolul nu a fost găsit
 msg_open_report_first	Deschide mai întâi un raport
 msg_csv_copied	CSV copiat — lipește-l în foaia de calcul
+msg_not_allowed_add_parties	Nu ai voie să adaugi parteneri
+msg_not_allowed_edit_parties	Nu ai voie să editezi parteneri
+msg_not_allowed_delete_parties	Nu ai voie să ștergi parteneri
+msg_not_allowed_credit_limits	Nu ai voie să setezi limite de credit
+msg_not_allowed_settle_payables	Nu ai voie să achiți datoriile către furnizori
+msg_not_allowed_crm	Nu ai voie să rulezi campanii CRM
+msg_not_allowed_manage_items	Nu ai voie să gestionezi articolele din meniu
+msg_not_allowed_import_parties	Nu ai voie să imporți parteneri
+msg_not_allowed_import_menu	Nu ai voie să imporți CSV-ul meniului
+msg_not_allowed_import_aggregator	Nu ai voie să imporți comenzi de la agregatori
+msg_not_allowed_change_stock	Nu ai voie să modifici stocul
+msg_not_allowed_record_purchases	Nu ai voie să înregistrezi achiziții
+msg_not_allowed_bill_format	Nu ai voie să schimbi formatul bonului
+msg_not_allowed_kot_format	Nu ai voie să schimbi formatul KOT
+msg_not_allowed_datetime_appearance	Nu ai voie să schimbi afișarea datei și orei
+msg_not_allowed_manage_schemes	Nu ai voie să gestionezi ofertele
+msg_not_allowed_manage_tables	Nu ai voie să gestionezi mesele
+msg_not_allowed_manage_stations	Nu ai voie să gestionezi stațiile de bucătărie
+msg_not_allowed_manage_waitlist	Nu ai voie să gestionezi lista de așteptare
+msg_not_allowed_reconcile_bank	Nu ai voie să reconciliezi mișcările bancare
+msg_not_allowed_manage_units	Nu ai voie să gestionezi unitățile
+msg_not_allowed_kot_autoprint	Nu ai voie să schimbi imprimarea automată KOT
+msg_not_allowed_sidebar	Nu ai voie să schimbi bara laterală
+msg_not_allowed_bill_print_size	Nu ai voie să schimbi dimensiunea de imprimare a bonului
+msg_not_allowed_content_width	Nu ai voie să schimbi lățimea conținutului
+msg_not_allowed_test_page	Nu ai voie să imprimi o pagină de test
+msg_not_allowed_history_clearing	Nu ai voie să schimbi ștergerea istoricului
+msg_not_allowed_save_backup	Nu ai voie să salvezi o copie de rezervă
+msg_not_allowed_create_backup	Nu ai voie să creezi o copie de rezervă
+msg_owner_currency	Doar Proprietarul poate schimba moneda
+msg_owner_cloud_wipe	Doar Proprietarul poate seta politica de ștergere în cloud
+msg_owner_country_pack	Doar Proprietarul poate schimba pachetul țării
+msg_owner_tax_pricing	Doar Proprietarul poate schimba prețurile cu taxe
+msg_owner_tax_labels	Doar Proprietarul poate schimba etichetele de taxă la casă
+msg_owner_tax_invoice	Doar Proprietarul poate schimba factura fiscală la casă
+msg_owner_payment_methods	Doar Proprietarul poate schimba metodele de plată
+msg_owner_business_id	Doar Proprietarul poate seta ID-ul afacerii
+msg_owner_upi	Doar Proprietarul poate schimba detaliile UPI
+msg_owner_payment_qr	Doar Proprietarul poate schimba QR-ul de plată
+msg_owner_emergency_unlock_set	Doar Proprietarul poate seta PIN-ul de deblocare de urgență
+msg_owner_emergency_unlock_clear	Doar Proprietarul poate șterge PIN-ul de deblocare de urgență
+msg_owner_emergency_server_set	Doar Proprietarul poate seta autentificarea de urgență pe server
+msg_owner_emergency_server_clear	Doar Proprietarul poate șterge autentificarea de urgență pe server
 msg_cloud_unreachable	Cloudul Khaynjo e inaccesibil — verifică conexiunea la internet
 msg_ap_paid	AP plătit: {amount}
 waiter_call_clear	Închide chemarea ospătarului

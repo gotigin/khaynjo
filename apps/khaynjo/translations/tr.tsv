@@ -212,6 +212,20 @@ snack_secs_ph	Saniye (3–60, varsayılan 10)
 snack_secs_save	Uyarı süresini kaydet
 snack_secs_saved	Uyarı süresi kaydedildi — {n} saniye
 settings_sec_whatsapp	WhatsApp
+settings_sec_sms	Yerel SMS
+sms_local_help	Telefonda: SMS Gateway açın, yeni uygulamaya izin verin, 6 haneli kodu yazın. Aynı Wi-Fi. Telefon eşlenmezse SMS kuyrukta kalır, kasa çalışmaya devam eder.
+sms_local_code_ph	6 haneli izin kodu
+sms_local_pair	Telefonu eşle
+sms_local_forget	Telefonu unut
+sms_local_unpaired	Eşlenmiş telefon yok — SMS kuyrukta kalır
+sms_local_paired	Eşlendi: {url}
+sms_local_server_only	SMS telefonunu dükkan cihazında eşleyin
+sms_local_pairing	Telefon Wi-Fi'de aranıyor...
+sms_local_paired_ok	Telefon eşlendi. Kuyruktaki SMS gidecek.
+sms_local_forgotten	SMS telefonu unutuldu. İletiler kuyrukta kalır.
+sms_local_bad_code	SMS Gateway'deki 6 haneli kodu yazın
+sms_local_busy	Telefon zaten aranıyor
+sms_local_not_allowed	SMS eşlemesi değiştirilemez
 whatsapp_cloud_help	Kendi Meta WhatsApp Cloud API'nizi kullanın. whatsapp_business_messaging içeren bir System User belirteci oluşturun (panodaki geçici belirteçlerin süresi dolar). Bilgiler yalnızca bu Sunucuda kalır — ek kasalarda asla. “Kabul edildi”, Meta'nın isteği aldığı anlamına gelir; misafirin mesajı aldığı anlamına gelmez.
 whatsapp_phone_id_ph	Telefon numarası kimliği
 whatsapp_token_ph	Erişim belirteci (korumak için boş bırakın)
@@ -226,7 +240,9 @@ whatsapp_send_bill	WhatsApp ile gönder
 whatsapp_consent	WhatsApp Tamam
 whatsapp_consent_help	Misafir WhatsApp mesajları almayı kabul etti. Tek başına telefon numarası onay değildir.
 whatsapp_server_only	WhatsApp'ı dükkanın Sunucu cihazında ayarlayın
+settings_sec_cloud	Khaynjo hesabı
 settings_sec_backup	Yedekleme ve geri yükleme
+settings_cloud_help	Buradan e-posta ve parolayla oturum açın. Bu mağazayı canlı bulut senkronizasyonuna bağlar. Mağaza henüz bağlı değilse sahip PIN'i sorulur.
 settings_sec_diag	Tanılama
 settings_sec_privacy	Gizlilik
 diag_privacy_help	Günlükler bu cihazda kalır. Gizli bilgiler (PIN, şifreler) asla saklanmaz. Cihazdan paket paylaşımı her zaman açıkça onayınızı gerektirir — üçüncü taraflara satılmaz veya vermez.
@@ -932,8 +948,6 @@ cloud_forgot_sent	Bu e-postanın hesabı varsa sıfırlama bağlantısı yolda.
 cloud_welcome	{user} olarak oturum açıldı · {plan}
 cloud_created	Hesap oluşturuldu. Doğrulamak için e-postanızı kontrol edin.
 cloud_cancel	İptal
-settings_sec_cloud	Khaynjo hesabı
-settings_cloud_help	Buradan e-posta ve parolayla oturum açın. Bu mağazayı canlı bulut senkronizasyonuna bağlar. Mağaza henüz bağlı değilse sahip PIN'i sorulur.
 cloud_phone_ph	Ülke kodlu telefon (+91…)
 cloud_send_code	Bana SMS ile kod gönder
 cloud_code_ph	6 haneli kod
@@ -942,6 +956,12 @@ cloud_sending_code	Kod gönderiliyor…
 cloud_code_sent	Kod {phone} numarasına gönderildi. Aşağıya girin.
 cloud_continue_with	{provider} ile devam et
 cloud_finish_in_browser	{provider} ile oturum açmayı tarayıcınızda tamamlayın…
+cloud_shop	Bulut mağazası
+cloud_sign_out	Çıkış yap
+cloud_signed_out	Çıkış yapıldı. Bu mağaza artık bu cihazdan senkronize edilmiyor; buluttaki kopyası korunuyor.
+cloud_sign_out_shop_device	Dükkanın oturumunu dükkan cihazında kapatın
+cloud_sign_out_owner_only	Bu dükkanın Khaynjo bulutundaki oturumunu yalnızca Sahip kapatabilir
+cloud_sign_out_nothing	Bu dükkan Khaynjo bulutunda oturum açmamış
 unmark	İşareti kaldır
 update_my_password	Parolamı güncelle
 update_my_pin	PIN'imi güncelle
@@ -1010,6 +1030,8 @@ feature_access_help	Seçili personelin özellik erişimi (ekledikten sonra dokun
 footer_local	Yerel SQLite · Sonsuza dek ücretsiz · Bulut yok
 fresh_book_khaynjo	Sıfırdan = boş menü (yemekleri sonra Menü'de ekleyin). Defter = aşağıya açılış ürünlerini ve size borcu olanı yazın.
 fresh_selected	“Yeni” seçili — katalog boş kalacak. Hazır olduğunuzda “Tamam”a dokunun.
+owner_ready	Sahip hazır — dükkanınızı kurun
+shop_ready	Dükkan hazır — defterleriniz açık
 gross_word	Brüt
 how_start	Nasıl başlamak istersiniz?
 kot_print_help_khaynjo	KOT gönderildiğinde — tezgahtan veya garson cihazından — mutfak kağıdı burada kendiliğinden yazdırılır.
@@ -1495,28 +1517,6 @@ items_tmpl_heading	Ürün şablonları
 items_tmpl_help	Menünüz için yemekler, kategoriler ve fotoğraflar. Mağaza ayarları ve personel olduğu gibi kalır.
 public_tmpl_help	Herkesin indirebileceği başlangıç menüleri. Bir kez internet gerekir.
 private_tmpl_help	Khaynjo bağlantınızdan gelen 12 haneli kodla korunan müşteri menüleri.
-settings_sec_sms	Yerel SMS
-sms_local_help	Telefonda: SMS Gateway açın, yeni uygulamaya izin verin, 6 haneli kodu yazın. Aynı Wi-Fi. Telefon eşlenmezse SMS kuyrukta kalır, kasa çalışmaya devam eder.
-sms_local_code_ph	6 haneli izin kodu
-sms_local_pair	Telefonu eşle
-sms_local_forget	Telefonu unut
-sms_local_unpaired	Eşlenmiş telefon yok — SMS kuyrukta kalır
-sms_local_paired	Eşlendi: {url}
-sms_local_server_only	SMS telefonunu dükkan cihazında eşleyin
-sms_local_pairing	Telefon Wi-Fi'de aranıyor...
-sms_local_paired_ok	Telefon eşlendi. Kuyruktaki SMS gidecek.
-sms_local_forgotten	SMS telefonu unutuldu. İletiler kuyrukta kalır.
-sms_local_bad_code	SMS Gateway'deki 6 haneli kodu yazın
-sms_local_busy	Telefon zaten aranıyor
-sms_local_not_allowed	SMS eşlemesi değiştirilemez
-cloud_shop	Bulut mağazası
-cloud_sign_out	Çıkış yap
-cloud_signed_out	Çıkış yapıldı. Bu mağaza artık bu cihazdan senkronize edilmiyor; buluttaki kopyası korunuyor.
-owner_ready	Sahip hazır — dükkanınızı kurun
-shop_ready	Dükkan hazır — defterleriniz açık
-cloud_sign_out_shop_device	Dükkanın oturumunu dükkan cihazında kapatın
-cloud_sign_out_owner_only	Bu dükkanın Khaynjo bulutundaki oturumunu yalnızca Sahip kapatabilir
-cloud_sign_out_nothing	Bu dükkan Khaynjo bulutunda oturum açmamış
 msg_storage_not_ready	Veritabanı hazır değil
 msg_storage_restart	Veritabanı hazır değil — uygulamayı yeniden başlatın
 msg_staff_name_needed	Personel adı veya kullanıcı adı yazın ya da listeden seçin
@@ -1749,7 +1749,6 @@ msg_right_reprint	Hesabı yeniden yazdırmak
 msg_right_discount	İndirim yapmak
 msg_table_not_found	Masa bulunamadı
 msg_kitchen_not_allowed	Bu mutfağı kullanma izniniz yok: {name}
-msg_tables_kitchen_off	Mutfak fişi göndermek için Ayarlar'da «Masalar ve mutfak» seçeneğini açın
 msg_nothing_new_to_send	Gönderilecek yeni bir şey yok — önce ürünlere dokunun
 msg_no_combo_scheme	Bu ürün için sabit kombo teklifi yok
 msg_combo_item_not_found	Kombo ürünü bulunamadı
@@ -1789,6 +1788,49 @@ msg_owner_business_day	İş gününü yalnızca Sahip değiştirebilir
 msg_item_not_found	Ürün bulunamadı
 msg_open_report_first	Önce bir rapor açın
 msg_csv_copied	CSV kopyalandı — e-tablonuza yapıştırın
+msg_not_allowed_add_parties	Taraf ekleme izniniz yok
+msg_not_allowed_edit_parties	Taraf düzenleme izniniz yok
+msg_not_allowed_delete_parties	Taraf silme izniniz yok
+msg_not_allowed_credit_limits	Kredi limiti belirleme izniniz yok
+msg_not_allowed_settle_payables	Borçları kapatma izniniz yok
+msg_not_allowed_crm	CRM kampanyası yürütme izniniz yok
+msg_not_allowed_manage_items	Ürün yönetme izniniz yok
+msg_not_allowed_import_parties	Taraf CSV içe aktarma izniniz yok
+msg_not_allowed_import_menu	Menü CSV içe aktarma izniniz yok
+msg_not_allowed_import_aggregator	Toplayıcı sipariş içe aktarma izniniz yok
+msg_not_allowed_change_stock	Stok değiştirme izniniz yok
+msg_not_allowed_record_purchases	Satın alma kaydetme izniniz yok
+msg_not_allowed_bill_format	Fiş biçimini değiştirme izniniz yok
+msg_not_allowed_kot_format	KOT biçimini değiştirme izniniz yok
+msg_not_allowed_datetime_appearance	Tarih ve saat görünümünü değiştirme izniniz yok
+msg_not_allowed_manage_schemes	Şema yönetme izniniz yok
+msg_not_allowed_manage_tables	Masa yönetme izniniz yok
+msg_not_allowed_manage_stations	Mutfak istasyonu yönetme izniniz yok
+msg_not_allowed_manage_waitlist	Bekleme listesi yönetme izniniz yok
+msg_not_allowed_reconcile_bank	Banka hareketlerini mutabıklaştırma izniniz yok
+msg_not_allowed_manage_units	Birim yönetme izniniz yok
+msg_not_allowed_kot_autoprint	KOT otomatik yazdırmayı değiştirme izniniz yok
+msg_not_allowed_sidebar	Kenar çubuğunu değiştirme izniniz yok
+msg_not_allowed_bill_print_size	Fiş yazdırma boyutunu değiştirme izniniz yok
+msg_not_allowed_content_width	İçerik genişliğini değiştirme izniniz yok
+msg_not_allowed_test_page	Test sayfası yazdırma izniniz yok
+msg_not_allowed_history_clearing	Geçmiş temizlemeyi değiştirme izniniz yok
+msg_not_allowed_save_backup	Yedek kopya kaydetme izniniz yok
+msg_not_allowed_create_backup	Yedek oluşturma izniniz yok
+msg_owner_currency	Para birimini yalnızca Sahip değiştirebilir
+msg_owner_cloud_wipe	Bulut silme ilkesini yalnızca Sahip ayarlayabilir
+msg_owner_country_pack	Ülke paketini yalnızca Sahip değiştirebilir
+msg_owner_tax_pricing	Vergi fiyatlandırmasını yalnızca Sahip değiştirebilir
+msg_owner_tax_labels	Kasada vergi etiketlerini yalnızca Sahip değiştirebilir
+msg_owner_tax_invoice	Kasada vergi faturasını yalnızca Sahip değiştirebilir
+msg_owner_payment_methods	Ödeme yöntemlerini yalnızca Sahip değiştirebilir
+msg_owner_business_id	İşletme kimliğini yalnızca Sahip ayarlayabilir
+msg_owner_upi	UPI ayrıntılarını yalnızca Sahip değiştirebilir
+msg_owner_payment_qr	Ödeme QR kodunu yalnızca Sahip değiştirebilir
+msg_owner_emergency_unlock_set	Acil kilit açma PIN'ini yalnızca Sahip ayarlayabilir
+msg_owner_emergency_unlock_clear	Acil kilit açma PIN'ini yalnızca Sahip temizleyebilir
+msg_owner_emergency_server_set	Acil sunucu girişini yalnızca Sahip ayarlayabilir
+msg_owner_emergency_server_clear	Acil sunucu girişini yalnızca Sahip temizleyebilir
 msg_cloud_unreachable	Khaynjo bulutuna ulaşılamıyor — internet bağlantısını kontrol edin
 msg_ap_paid	AP ödendi: {amount}
 waiter_call_clear	Garson çağrısını kapat
