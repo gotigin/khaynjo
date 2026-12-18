@@ -19,6 +19,20 @@
 +    );
 +}
 +
++/// Opens `url` in the system browser (`MakepadActivity.openUrl` → `ACTION_VIEW`).
++pub unsafe fn to_java_open_url(url: String) {
++    let env = attach_jni_env();
++    let url = CString::new(url).unwrap_or_else(|_| CString::new("").unwrap());
++    let url = ((**env).NewStringUTF.unwrap())(env, url.as_ptr());
++    ndk_utils::call_void_method!(
++        env,
++        get_activity(),
++        "openUrl",
++        "(Ljava/lang/String;)V",
++        url
++    );
++}
++
 +/// Reads a Storage Access Framework `content://` URI into bytes via
 +/// `MakepadActivity.readContentUri`. `None` when the provider cannot be opened.
 +pub unsafe fn to_java_read_content_uri(uri: String) -> Option<Vec<u8>> {
@@ -61,6 +75,19 @@
 +        }
 +    }
 +
++    /// Open `url` in the system browser on Android (`ACTION_VIEW`). No-op
++    /// elsewhere — apps use their own desktop open (`xdg-open` / `open` / `start`).
++    pub fn open_url_android(&mut self, url: &str) {
++        #[cfg(target_os = "android")]
++        unsafe {
++            crate::os::linux::android::android_jni::to_java_open_url(url.to_owned());
++        }
++        #[cfg(not(target_os = "android"))]
++        {
++            let _ = url;
++        }
++    }
++
 +    /// Bytes behind an Android `content://` URI. `None` on other platforms and
 +    /// when the provider refuses the read.
 +    pub fn read_content_uri(&mut self, uri: &str) -> Option<Vec<u8>> {
@@ -78,3 +105,19 @@
      /// Sets the primary selection (Linux middle-click paste).
      /// No-op on non-Linux platforms.
      pub fn set_primary_selection(&mut self, content: &str) {
+--- a/platform/src/os/linux/android/android.rs
++++ b/platform/src/os/linux/android/android.rs
+@@ -3235,8 +3235,11 @@
+             .as_secs_f64()
+     }
+ 
+-    fn open_url(&mut self, _url: &str, _in_place: OpenUrlInPlace) {
+-        crate::error!("open_url not implemented on this platform");
++    fn open_url(&mut self, url: &str, _in_place: OpenUrlInPlace) {
++        // Kumkaj: `MakepadActivity.openUrl` → ACTION_VIEW (share bridge).
++        unsafe {
++            android_jni::to_java_open_url(url.to_owned());
++        }
+     }
+ 
+     fn in_xr_mode(&self) -> bool {

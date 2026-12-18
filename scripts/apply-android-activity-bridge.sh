@@ -50,15 +50,37 @@ insert_snippet() {
   mv -f "$tmp" "$JAVA"
 }
 
-if grep -q 'public void shareText' "$JAVA" && grep -q 'public byte\[\] readContentUri' "$JAVA"; then
-  echo "Android share/content bridge already present."
+SHARE_MARK='    // Kumkaj: receipt share sheet'
+share_block() {
+  awk -v mark="$SHARE_MARK" -v needle="$NEEDLE" '
+    index($0, mark) == 1 { on = 1 }
+    on && index($0, needle) == 1 { exit }
+    on { print }
+  ' "$JAVA"
+}
+if grep -qF "$SHARE_MARK" "$JAVA" \
+  && grep -q 'public void openUrl' "$JAVA" \
+  && cmp -s <(share_block) "$ROOT/patches/makepad/MakepadActivity-share.java"; then
+  echo "Android share/content/openUrl bridge already present (current)."
+elif grep -q 'public void shareText' "$JAVA" && ! grep -qF "$SHARE_MARK" "$JAVA"; then
+  echo "Android share bridge present without the Kumkaj marker — not replaced; check $JAVA" >&2
 else
+  if grep -qF "$SHARE_MARK" "$JAVA"; then
+    tmp="$(mktemp)"
+    awk -v mark="$SHARE_MARK" -v needle="$NEEDLE" '
+      index($0, mark) == 1 { skip = 1 }
+      skip && index($0, needle) == 1 { skip = 0 }
+      !skip { print }
+    ' "$JAVA" > "$tmp"
+    mv -f "$tmp" "$JAVA"
+    echo "Removed the older share/content bridge from $JAVA"
+  fi
   ensure_import 'import android.content.Intent;'
   ensure_import 'import android.net.Uri;'
   ensure_import 'import java.io.ByteArrayOutputStream;'
   ensure_import 'import java.io.InputStream;'
   insert_snippet "$ROOT/patches/makepad/MakepadActivity-share.java"
-  echo "Inserted shareText and readContentUri into $JAVA"
+  echo "Inserted shareText, openUrl and readContentUri into $JAVA"
 fi
 
 if grep -q 'public void keepScreenOn' "$JAVA"; then

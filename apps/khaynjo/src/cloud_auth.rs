@@ -433,12 +433,10 @@ pub fn shop_url_for_books(books_id: &str) -> String {
     }
 }
 
-/// True where [`open_url`] can open the system browser. Makepad has no
-/// browser bridge on Android yet (`Cx::open_url` is a stub there): the Cloud
-/// shop button copies its link instead, and no provider sign-in (it needs
-/// the browser) is offered.
+/// True where [`open_url`] can open the system browser. On Android this uses
+/// `MakepadActivity.openUrl` (`ACTION_VIEW`) from the activity bridge.
 pub const fn can_open_browser() -> bool {
-    !cfg!(target_os = "android")
+    true
 }
 
 /// What the Cloud shop button says when it copied `link` because this
@@ -474,10 +472,14 @@ pub fn open_url(url: &str) -> Result<(), String> {
     }
     #[cfg(target_os = "android")]
     {
-        // Makepad has no browser bridge on Android yet (`Cx::open_url` is a
-        // stub there): say so plainly rather than point at the website.
-        let _ = url;
-        return Err("Opening a browser is not available on this device yet.".into());
+        // `MakepadActivity.openUrl` → ACTION_VIEW (applied by
+        // `scripts/apply-android-activity-bridge.sh`).
+        unsafe {
+            makepad_widgets::makepad_platform::os::linux::android::android_jni::to_java_open_url(
+                url.to_owned(),
+            );
+        }
+        return Ok(());
     }
     #[allow(unreachable_code)]
     Err("Cannot open a browser on this device.".into())

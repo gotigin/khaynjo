@@ -42,10 +42,10 @@ cancels a sign-in still on its way, so no new sync is sent or fetched. The
 shop's copy in the cloud is kept; the Owner signing in again links it again.
 Staff and Client tills do not see the button (`AppState::sign_out_cloud_on_this_device`).
 
-**Android (app):** Makepad cannot open a browser there yet (`Cx::open_url` is
-a stub), so **Cloud shop** copies the shop's link (`/shop?books=…`) and shows
-it for the owner to paste into a browser, and Google / Microsoft / GitHub
-sign-in is not offered (`cloud_auth::can_open_browser`). Email / password works.
+**Android (app):** the Cloud shop link and Google / Microsoft / GitHub sign-in
+open in the system browser via `MakepadActivity.openUrl` (`ACTION_VIEW`, from
+`scripts/apply-android-activity-bridge.sh`). Email / password works as on
+desktop. Check on a real device after an APK that ran the bridge.
 
 **Implementation:** `services/khaynjo-cloud/src/pricing.rs`; API `/v1/pricing`
 + checkout `quota_gb`/`speed_mbps`; shop dual sliders (1 GB / 0.5 Mbps).

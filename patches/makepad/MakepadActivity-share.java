@@ -1,4 +1,4 @@
-    // Kumkaj: receipt share sheet and Storage Access Framework reads.
+    // Kumkaj: receipt share sheet, open a link, and Storage Access Framework reads.
     // Inserted before copyToClipboard by scripts/apply-android-activity-bridge.sh.
     public void shareText(final String text) {
         final String body = text == null ? "" : text;
@@ -12,6 +12,26 @@
                     startActivity(Intent.createChooser(send, "Share receipt"));
                 } catch (Throwable e) {
                     Log.e(LOG_TAG, "shareText failed", e);
+                }
+            }
+        });
+    }
+
+    // Opens `url` in the system browser (ACTION_VIEW): Cloud shop + provider sign-in.
+    public void openUrl(final String url) {
+        final String href = url == null ? "" : url.trim();
+        if (href.isEmpty()) {
+            return;
+        }
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(href));
+                    view.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(view);
+                } catch (Throwable e) {
+                    Log.e(LOG_TAG, "openUrl failed", e);
                 }
             }
         });

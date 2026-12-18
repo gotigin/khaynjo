@@ -1756,15 +1756,15 @@ impl MatchEvent for App {
                     .and_then(|s| s.allow_zero_sales().ok())
                     .unwrap_or(true);
                 if st.cart.total().paise() == 0 && st.cart.charge_total.is_none() && !allow_zero {
+                    // Unsent lines on a table already returned above ("Send the
+                    // new items to the kitchen first…"). A ₹0 cart with a table
+                    // and every line sent frees the table with no sale.
                     let Some(table_id) = st.selected_table_id.clone() else {
                         return Err(
                             "Nothing to charge — give these items a price on Menu, or allow ₹0 sales in Settings"
                                 .into(),
                         );
                     };
-                    if st.cart.lines.iter().any(|l| !l.is_sent()) {
-                        return Err("Nothing to charge — send the KOT, then Pay closes the table".into());
-                    }
                     let name = st
                         .tables
                         .iter()

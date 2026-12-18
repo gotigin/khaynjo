@@ -22,8 +22,8 @@
 //!   `_CLIENT_SECRET` where the provider demands one even of installed apps),
 //!   this build's side has its endpoints (`endpoints::idp_endpoints`:
 //!   production only — the local stack has no identity provider) and the
-//!   device can open the system browser (`cloud_auth::can_open_browser`: not
-//!   Android yet).
+//!   device can open the system browser (`cloud_auth::can_open_browser`,
+//!   including Android via `MakepadActivity.openUrl`).
 
 use crate::cloud_auth::{AuthSession, FIREBASE_API_KEY, friendly_firebase_message};
 use crate::endpoints;

@@ -1571,10 +1571,13 @@ so the app exits when Windows ends the session or an installer asks it to.
 ### Receipts, printing and files on Android
 
 Makepad exposes the clipboard (`Cx::copy_to_clipboard` → `ClipboardManager`).
-`open_url` is still unimplemented. Kumkaj adds activity methods, applied
-by `scripts/apply-android-activity-bridge.sh` before an Android build:
+`open_url` opens the system browser on Android (`ACTION_VIEW` via
+`MakepadActivity.openUrl` in the share bridge). Kumkaj adds activity methods,
+applied by `scripts/apply-android-activity-bridge.sh` before an Android build:
 
 - **Copy receipt** puts the text on the system clipboard.
+- **Open a link** (`openUrl` / `Cx::open_url` / `cloud_auth::open_url`) starts
+  `ACTION_VIEW` for the Cloud shop and provider sign-in.
 - **Print / share** sends through this device's printer pool when a printable
   route exists (Settings → Printers): Network `:9100`, Bluetooth SPP (`bt:`),
   USB host (`usb:`), or Standard via Android PrintManager (`android-print:` /
