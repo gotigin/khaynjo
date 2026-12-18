@@ -1531,7 +1531,7 @@ msg_pair_type_address	Teipiwch gyfeiriad dyfais y siop a'i chod paru
 msg_the_shop	dyfais y siop
 msg_paired_with	Wedi paru gyda {name} — mewngofnodwch gyda PIN eich siop
 msg_pin_wait	Gormod o gynigion PIN anghywir — arhoswch {secs} eiliad, yna rhowch gynnig arall
-msg_pin_min_digits	Rhowch o leiaf 4 digid, yna OK
+msg_pin_min_digits	Rhowch o leiaf 4 digid, yna tapiwch “Datgloi”
 msg_new_owner_pin_welcome	PIN newydd y Perchennog wedi'i osod — croeso'n ôl, {name}
 msg_checking_pin	Yn gwirio eich PIN gyda'r siop…
 msg_offline_orders_wait	All-lein — mae archebion yn aros ar y ddyfais hon nes bydd y Wi‑Fi yn ôl
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	Ni chaniatawyd mewngofnodi gyda {provider}: {why}
 msg_not_allowed_order	Dim hawl i archebu
 msg_one_taken_off	Tynnwyd un {item}
 msg_taken_off_order	Tynnwyd {item} o'r archeb
-msg_item_added	Ychwanegwyd {item}
+msg_item_added	Wedi ychwanegu {item}
 msg_item_added_no_price	Ychwanegwyd {item} · does dim pris arno eto — gosodwch un yn Dewislen
 msg_missing_item	Eitem ar goll
-msg_table_add_items	{table} — ychwanegwch eitemau a thapiwch “Anfon KOT”, neu “Argraffu bil” / “Cymryd taliad”
-msg_table_tap_items	{table} — tapiwch eitemau, yna “Anfon KOT”
+msg_table_add_items	{table} — ychwanegwch eitemau a'u hanfon i'r gegin, neu “Argraffu bil” / “Cymryd taliad”
+msg_table_tap_items	{table} — tapiwch eitemau, yna anfonwch nhw i'r gegin
 msg_table_gone	Nid yw'r bwrdd yn bodoli mwyach
 msg_payment_pending	{table} — taliad yn aros. Casglwch wrth y cownter; daw'r bwrdd yn rhydd pan gofnodir y taliad
 msg_bill_request_for	Cais am fil ar gyfer {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Bil wedi'i argraffu — cymerwch daliad pan fydd y gwest
 msg_printing_at_counter	Yn argraffu'r bil wrth y cownter…
 msg_bill_not_printed	Bil heb ei argraffu ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — dim bil agored eto
-msg_bill_on_screen	Bil ar y sgrin — argraffwch o'r bar offer pan fyddwch yn barod
+msg_bill_on_screen	Bil ar y sgrin — argraffwch ef o eicon yr argraffydd ar gerdyn y bwrdd pan fyddwch yn barod
 msg_table_occupied	{table} yn brysur — gwesteion wrth y bwrdd
 msg_sending	{name} — yn anfon…
 msg_table_free	Mae {table} yn rhydd
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — bil wedi'i ddadwneud, bwrdd ar agor eto
 msg_waiting_to_send	Mae {item} yn aros i gael ei anfon — gellir ei newid unwaith y bydd yn y gegin
 msg_not_allowed_sell	Dim hawl i werthu
 msg_cart_empty	Mae'r fasged yn wag
-msg_send_kot_then_pay	Anfonwch yr eitemau newydd i'r gegin yn gyntaf (“Anfon KOT”), yna “Cymryd taliad”
+msg_send_kot_then_pay	Anfonwch yr eitemau newydd i'r gegin yn gyntaf, yna “Cymryd taliad”
 msg_nothing_to_charge_price	Dim i'w godi — rhowch bris i'r eitemau hyn yn Dewislen, neu caniatewch werthiannau ₹0 yn Gosodiadau
 msg_nothing_to_charge_kot	Dim i'w godi — anfonwch y KOT, yna bydd “Talu” yn cau'r bwrdd
 msg_closed_nothing_to_charge	{table} wedi'i gau — dim i'w godi, mae'r bwrdd yn rhydd
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Dewiswch gwsmer i adbrynu pwyntiau teyrngarwch, waled 
 msg_credit_needs_customer	Mae angen cwsmer ar gyfer y rhan credyd — teipiwch enw neu defnyddiwch “Dewis”
 msg_payment_place	Taliad {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} wedi'i gadw — yn anfon i'r cownter
-msg_billed	Biliwyd {bill_no} · {summary}
+msg_billed	Bil {bill_no} wedi'i dalu · {summary}
 msg_customer_name_required	Mae angen enw'r cwsmer
 msg_credit_customer	Cwsmer credyd: {name}
 msg_added	Ychwanegwyd {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Dim i'w adbrynu
 msg_till_redeem_cleared	Adbrynu wrth y til wedi'i glirio
 msg_not_allowed_wallets	Dim hawl i ychwanegu at waledi
 msg_not_allowed_vouchers	Dim hawl i gyhoeddi talebau
-msg_who_paid	Talodd {who} {amount}
+msg_who_paid	Taliad {amount} gan {who}
 msg_who_settled_via	{who}: setlwyd {amount} drwy {method}
 msg_who_saved_sending	{who}: {amount} wedi'i gadw — yn anfon i'r cownter
 msg_advance_held	Taliad ymlaen llaw {amount} drwy {method} · cedwir {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Rhannwyd yn {n} bil ar wahân
 msg_fired_course	Cwrs 1 wedi'i anfon i'r gegin
 msg_firing_course	Yn anfon cwrs 1 i'r gegin…
 msg_tap_line_first	Tapiwch linell ar y tocyn yn gyntaf
-msg_line_not_on_order	Nid yw'r llinell honno ar archeb y bwrdd eto — tapiwch “Anfon KOT” yn gyntaf neu agorwch y bwrdd
+msg_line_not_on_order	Nid yw'r llinell honno ar archeb y bwrdd eto — anfonwch hi i'r gegin yn gyntaf, neu agorwch y bwrdd
 msg_line_held	Llinell wedi'i dal
 msg_holding_line	Yn dal y llinell…
-msg_line_held_fire	Llinell wedi'i dal — mae “Anfon KOT” yn ei hepgor tan “Tanio cwrs”
+msg_line_held_fire	Llinell wedi'i dal — mae'n aros oddi ar docyn y gegin tan “Tanio cwrs”
 msg_waiter_call_queued	Galwad gweinydd yn y ciw
 msg_calling_waiter	Yn galw gweinydd…
-msg_waiter_call_clear	Galwad gweinydd yn y ciw — cliriwch hi ar sgrin y Neuadd
+msg_waiter_call_clear	Galwad gweinydd yn y ciw — mae galwadau agored i'w gweld dan “Gweithrediadau lleol” yn y Neuadd
 msg_ticket_gone	Nid yw'r tocyn yno mwyach
-msg_ticket_moved_on	Mae'r tocyn eisoes wedi symud ymlaen
+msg_ticket_moved_on	Mae'r tocyn wedi symud ymlaen
 msg_only_unsent_held	Dim ond llinellau heb eu hanfon y gellir eu dal
 msg_missing_sale	Gwerthiant ar goll
 msg_sale_not_found	Gwerthiant heb ei ganfod
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} wedi'i ganslo — bydd y gegin yn cael slip canslo
 msg_charged_again	Codir tâl am {item} eto
 msg_complimentary	Mae {item} am ddim (NC)
 msg_moved_to	Symudwyd {item} i {table}
-msg_print_cancelled_for	Slip canslo wedi'i argraffu ar gyfer {place}
-msg_print_again_for	Tocyn cegin wedi'i argraffu eto ar gyfer {place}
-msg_send_kot_then_print	Anfonwch yr eitemau newydd i'r gegin yn gyntaf (“Anfon KOT”), yna “Argraffu bil”
+msg_print_cancelled_for	Argraffu slip canslo ar gyfer {place}
+msg_print_again_for	Ail-argraffu'r KOT ar gyfer {place}
+msg_send_kot_then_print	Anfonwch yr eitemau newydd i'r gegin yn gyntaf, yna “Argraffu bil”
 msg_kot_on_its_way	Mae tocyn y gegin yn dal ar ei ffordd i ddyfais y siop — tapiwch “Argraffu bil” unwaith y bydd yno
 msg_bill_printed_customer	Bil wedi'i argraffu — cymerwch daliad pan fydd y cwsmer yn talu
 msg_merged_into	Unwyd i mewn i {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Dewiswch yr eitemau ar gyfer y bil ar wahân
 msg_table_no_open_bill	Does gan y bwrdd hwnnw ddim bil agored
 msg_leave_one_item	Gadewch o leiaf un eitem ar y bil hwn
 msg_table_no_running	Does gan y bwrdd hwnnw ddim archeb ar y gweill
-msg_table_running_merge	Mae'r bwrdd hwnnw ar waith — defnyddiwch “Uno” i gyfuno dau fwrdd
-msg_merge_into_running	Unwch â bwrdd sydd ar waith — neu “Symud” i un rhydd
+msg_table_running_merge	Mae'r bwrdd hwnnw ar waith — defnyddiwch “Uno i mewn iddo” i gyfuno dau fwrdd
+msg_merge_into_running	Mae'r bwrdd hwnnw'n rhydd — defnyddiwch “Symud yma”, neu “Uno i mewn iddo” ar fwrdd sydd ar waith
 msg_table_open_bill_settle	Mae gan y bwrdd hwn fil agored — setlwch ef yn gyntaf
 msg_nothing_on_table_bill	Dim byd ar fil y bwrdd hwn
-msg_unsent_table	Nid yw {unsent} pryd ar y bwrdd hwn gyda'r gegin eto — tapiwch “Anfon KOT” (neu “Tanio cwrs”, neu tynnwch nhw), yna “Argraffu bil”
+msg_unsent_table	Nid yw {unsent} pryd ar y bwrdd hwn gyda'r gegin eto — anfonwch nhw (neu tapiwch “Tanio cwrs”, neu tynnwch nhw), yna “Argraffu bil”
 msg_nothing_on_bill	Dim byd ar y bil hwn
-msg_unsent_order	Nid yw {unsent} pryd ar yr archeb hon gyda'r gegin eto — tapiwch “Anfon KOT” (neu tynnwch nhw), yna “Argraffu bil”
+msg_unsent_order	Nid yw {unsent} pryd ar yr archeb hon gyda'r gegin eto — anfonwch nhw (neu tynnwch nhw), yna “Argraffu bil”
 msg_no_running_order_number	Dim archeb ar y gweill i'w rhifo
 msg_amounts_negative	Ni all symiau fod yn negatif
 msg_not_allowed_opening_cash	Dim hawl i osod arian agoriadol
@@ -1792,3 +1792,4 @@ msg_item_not_found	Eitem heb ei chanfod
 msg_open_report_first	Agorwch adroddiad yn gyntaf
 msg_csv_copied	CSV wedi'i gopïo — gludwch ef yn eich taenlen
 msg_cloud_unreachable	Methu cyrraedd cwmwl Khaynjo — gwiriwch y cysylltiad â'r rhyngrwyd
+msg_ap_paid	AP wedi'i dalu: {amount}

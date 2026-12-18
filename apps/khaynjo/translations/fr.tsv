@@ -1531,7 +1531,7 @@ msg_pair_type_address	Saisissez l'adresse de l'appareil boutique et son code d'a
 msg_the_shop	la boutique
 msg_paired_with	Appairé avec {name} — connectez-vous avec le PIN de votre boutique
 msg_pin_wait	Trop de PIN erronés — attendez {secs} s, puis réessayez
-msg_pin_min_digits	Saisissez au moins 4 chiffres, puis touchez OK
+msg_pin_min_digits	Saisissez au moins 4 chiffres, puis touchez «Déverrouiller»
 msg_new_owner_pin_welcome	Nouveau PIN du propriétaire défini — bon retour, {name}
 msg_checking_pin	Vérification de votre PIN auprès de la boutique…
 msg_offline_orders_wait	Hors ligne — les commandes attendent sur cet appareil jusqu'au retour du Wi‑Fi
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	La connexion avec {provider} n'a pas été autori
 msg_not_allowed_order	Prise de commandes non autorisée
 msg_one_taken_off	{item} : une unité retirée
 msg_taken_off_order	Retiré de la commande : {item}
-msg_item_added	Ajouté : {item}
+msg_item_added	Ajout effectué : {item}
 msg_item_added_no_price	Ajouté : {item} · pas encore de prix — définissez-le dans Menu
 msg_missing_item	Ce plat n'est plus au menu
-msg_table_add_items	{table} — ajoutez des articles et touchez «Envoyer en cuisine», ou «Imprimer l'addition» / «Encaisser»
-msg_table_tap_items	{table} — touchez des articles, puis «Envoyer en cuisine»
+msg_table_add_items	{table} — ajoutez des articles et envoyez-les en cuisine, ou touchez «Imprimer l'addition» / «Encaisser»
+msg_table_tap_items	{table} — touchez des articles, puis envoyez-les en cuisine
 msg_table_gone	Cette table n'existe plus
 msg_payment_pending	{table} — paiement en attente. Encaissez au comptoir ; la table se libère une fois le paiement enregistré
-msg_bill_request_for	{table} demande l'addition
+msg_bill_request_for	Demande d'addition pour {table}
 msg_asking_for_bill	{table} — demande de l'addition au comptoir…
 msg_reprint_not_allowed	Réimpression de l'addition non autorisée — demandez au propriétaire
 msg_print_bills_not_allowed	Impression des additions non autorisée — demandez au propriétaire
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Addition imprimée — encaissez quand les clients paien
 msg_printing_at_counter	Impression de l'addition au comptoir…
 msg_bill_not_printed	Addition non imprimée ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — pas encore d'addition ouverte
-msg_bill_on_screen	Addition à l'écran — imprimez-la depuis la barre d'outils quand vous voulez
+msg_bill_on_screen	Addition à l'écran — imprimez-la depuis l'icône d'imprimante sur la vignette de la table quand vous voulez
 msg_table_occupied	{table} occupée — clients installés
 msg_sending	{name} — envoi en cours…
 msg_table_free	{table} est libre
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — addition annulée, table rouverte
 msg_waiting_to_send	{item} est en attente d'envoi — vous pourrez le modifier une fois qu'il sera en cuisine
 msg_not_allowed_sell	Vente non autorisée
 msg_cart_empty	Le panier est vide
-msg_send_kot_then_pay	Envoyez d'abord les nouveaux articles en cuisine («Envoyer en cuisine»), puis touchez «Encaisser»
+msg_send_kot_then_pay	Envoyez d'abord les nouveaux articles en cuisine, puis touchez «Encaisser»
 msg_nothing_to_charge_price	Rien à encaisser — donnez un prix à ces articles dans Menu, ou autorisez les ventes à ₹0 dans Réglages
 msg_nothing_to_charge_kot	Rien à encaisser — envoyez le KOT, puis «Encaisser» fermera la table
 msg_closed_nothing_to_charge	{table} fermée — rien à encaisser, la table est libre
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Choisissez un client pour échanger des points, le por
 msg_credit_needs_customer	La part à crédit nécessite un client — saisissez un nom ou touchez «Choisir»
 msg_payment_place	Paiement {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} enregistré — envoi au comptoir
-msg_billed	Encaissé {bill_no} · {summary}
+msg_billed	Facture {bill_no} encaissée · {summary}
 msg_customer_name_required	Nom du client obligatoire
 msg_credit_customer	Client à crédit : {name}
 msg_added	Ajouté : {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Rien à échanger
 msg_till_redeem_cleared	Échange effacé
 msg_not_allowed_wallets	Recharge des portefeuilles non autorisée
 msg_not_allowed_vouchers	Émission de bons non autorisée
-msg_who_paid	{who} a payé {amount}
+msg_who_paid	Paiement de {amount} par {who}
 msg_who_settled_via	{who} : {amount} réglé par {method}
 msg_who_saved_sending	{who} : {amount} enregistré — envoi au comptoir
 msg_advance_held	Acompte de {amount} par {method} · solde d'acompte {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Addition partagée en {n} addition(s)
 msg_fired_course	Service 1 envoyé en cuisine
 msg_firing_course	Envoi du service 1 en cuisine…
 msg_tap_line_first	Touchez d'abord une ligne du ticket
-msg_line_not_on_order	Cette ligne n'est pas encore dans la commande de la table — touchez d'abord «Envoyer en cuisine» ou «Asseoir»
+msg_line_not_on_order	Cette ligne n'est pas encore dans la commande de la table — envoyez-la d'abord en cuisine, ou ouvrez la table
 msg_line_held	Ligne mise en attente
 msg_holding_line	Mise en attente de la ligne…
-msg_line_held_fire	Ligne mise en attente — «Envoyer en cuisine» l'ignore jusqu'à «Envoyer le service»
+msg_line_held_fire	Ligne mise en attente — elle reste hors du ticket cuisine jusqu'à «Envoyer le service»
 msg_waiter_call_queued	Appel serveur en file d'attente
 msg_calling_waiter	Appel du serveur…
-msg_waiter_call_clear	Appel serveur en file d'attente — effacez-le dans les opérations de Salle
+msg_waiter_call_clear	Appel serveur en file d'attente — les appels en cours s'affichent sous «Ops locales» dans la Salle
 msg_ticket_gone	Ce ticket n'existe plus
-msg_ticket_moved_on	Le ticket est déjà passé à l'étape suivante
+msg_ticket_moved_on	Ticket passé à l'étape suivante
 msg_only_unsent_held	Seules les lignes non envoyées peuvent être mises en attente
 msg_missing_sale	Vente manquante
 msg_sale_not_found	Vente introuvable
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Annulé : {item} — la cuisine reçoit un bon d'annulation
 msg_charged_again	Facturé à nouveau : {item}
 msg_complimentary	Offert (NC) : {item}
 msg_moved_to	Déplacé vers {table} : {item}
-msg_print_cancelled_for	Bon d'annulation imprimé pour {place}
-msg_print_again_for	KOT réimprimé pour {place}
-msg_send_kot_then_print	Envoyez d'abord les nouveaux articles en cuisine («Envoyer en cuisine»), puis touchez «Imprimer l'addition»
+msg_print_cancelled_for	Impression du bon d'annulation pour {place}
+msg_print_again_for	Réimpression du KOT pour {place}
+msg_send_kot_then_print	Envoyez d'abord les nouveaux articles en cuisine, puis touchez «Imprimer l'addition»
 msg_kot_on_its_way	Le ticket cuisine est encore en route vers l'appareil boutique — touchez «Imprimer l'addition» une fois qu'il est arrivé
 msg_bill_printed_customer	Addition imprimée — encaissez quand le client paie
 msg_merged_into	Table fusionnée avec {table}
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	Déjà envoyé en cuisine — annulez-le depuis le ticke
 msg_unit_price_negative	Le prix unitaire ne peut pas être négatif
 msg_modifier_name_required	Nom de l'option obligatoire
 msg_pick_at_most	{group} : choisissez-en {n} au maximum
-msg_pick_n	{dish} : choisissez-en {group}
+msg_pick_n	{dish} : choisissez {group}
 msg_line_applied_negative	Le total appliqué de la ligne ne peut pas être négatif
 msg_quantity_positive	La quantité doit être > 0
 msg_total_negative	Le total ne peut pas être négatif
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Cette table n'a pas d'addition ouverte
 msg_leave_one_item	Laissez au moins un article sur cette addition
 msg_table_no_running	Cette table n'a pas de commande en cours
 msg_table_running_merge	Cette table est en cours — utilisez «Fusionner avec elle» pour réunir deux tables
-msg_merge_into_running	Fusion possible uniquement avec une table en cours — sinon, «Déplacer» vers une table libre
+msg_merge_into_running	Cette table est libre — utilisez «Déplacer ici», ou «Fusionner avec elle» sur une table en cours
 msg_table_open_bill_settle	Cette table a une addition ouverte — encaissez-la d'abord
 msg_nothing_on_table_bill	L'addition de cette table est vide
-msg_unsent_table	{unsent} plat(s) de cette table ne sont pas encore en cuisine — touchez «Envoyer en cuisine» (ou «Envoyer le service», ou retirez-les), puis «Imprimer l'addition»
+msg_unsent_table	{unsent} plat(s) de cette table ne sont pas encore en cuisine — envoyez-les (ou touchez «Envoyer le service», ou retirez-les), puis touchez «Imprimer l'addition»
 msg_nothing_on_bill	Cette addition est vide
-msg_unsent_order	{unsent} plat(s) de cette commande ne sont pas encore en cuisine — touchez «Envoyer en cuisine» (ou retirez-les), puis «Imprimer l'addition»
+msg_unsent_order	{unsent} plat(s) de cette commande ne sont pas encore en cuisine — envoyez-les (ou retirez-les), puis touchez «Imprimer l'addition»
 msg_no_running_order_number	Aucune commande en cours à numéroter
 msg_amounts_negative	Les montants ne peuvent pas être négatifs
 msg_not_allowed_opening_cash	Saisie du fond de caisse non autorisée
@@ -1792,3 +1792,4 @@ msg_item_not_found	Article introuvable
 msg_open_report_first	Ouvrez d'abord un rapport
 msg_csv_copied	CSV copié — collez-le dans votre tableur
 msg_cloud_unreachable	Impossible de joindre le cloud Khaynjo — vérifiez la connexion internet
+msg_ap_paid	AP payé : {amount}

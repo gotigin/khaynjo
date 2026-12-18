@@ -1531,7 +1531,7 @@ msg_pair_type_address	Scrivi l'indirizzo del dispositivo negozio e il suo codice
 msg_the_shop	il negozio
 msg_paired_with	Abbinato con {name} — accedi con il PIN del negozio
 msg_pin_wait	Troppi PIN errati — attendi {secs} s, poi riprova
-msg_pin_min_digits	Inserisci almeno 4 cifre, poi tocca OK
+msg_pin_min_digits	Inserisci almeno 4 cifre, poi tocca «Sblocca»
 msg_new_owner_pin_welcome	Nuovo PIN del titolare impostato — rieccoti, {name}
 msg_checking_pin	Verifica del PIN con il negozio…
 msg_offline_orders_wait	Offline — gli ordini restano su questo dispositivo finché non torna il Wi‑Fi
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	L'accesso con {provider} non è stato consentito:
 msg_not_allowed_order	Non hai il permesso di prendere ordini
 msg_one_taken_off	{item}: un'unità in meno
 msg_taken_off_order	Tolto dall'ordine: {item}
-msg_item_added	Aggiunto: {item}
+msg_item_added	Hai aggiunto {item}
 msg_item_added_no_price	Aggiunto: {item} · non ha ancora un prezzo — impostalo in Menu
 msg_missing_item	Il piatto non è più nel menu
-msg_table_add_items	{table} — aggiungi articoli e tocca «Invia cucina», oppure «Stampa conto» / «Incassa»
-msg_table_tap_items	{table} — tocca gli articoli, poi «Invia cucina»
+msg_table_add_items	{table} — aggiungi articoli e inviali in cucina, oppure tocca «Stampa conto» / «Incassa»
+msg_table_tap_items	{table} — tocca gli articoli, poi inviali in cucina
 msg_table_gone	Il tavolo non esiste più
 msg_payment_pending	{table} — pagamento in sospeso. Incassa al banco; il tavolo si libera quando il pagamento viene registrato
-msg_bill_request_for	{table} chiede il conto
+msg_bill_request_for	Richiesta del conto per {table}
 msg_asking_for_bill	{table} — richiesta del conto al banco…
 msg_reprint_not_allowed	Non hai il permesso di ristampare il conto — chiedi al titolare
 msg_print_bills_not_allowed	Non hai il permesso di stampare i conti — chiedi al titolare
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Conto stampato — incassa quando i clienti pagano
 msg_printing_at_counter	Stampa del conto al banco…
 msg_bill_not_printed	Conto non stampato ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — ancora nessun conto aperto
-msg_bill_on_screen	Conto sullo schermo — stampalo dalla barra degli strumenti quando vuoi
+msg_bill_on_screen	Conto sullo schermo — stampalo dall'icona della stampante sulla scheda del tavolo quando vuoi
 msg_table_occupied	{table} occupato — clienti seduti
 msg_sending	{name} — invio in corso…
 msg_table_free	{table} è libero
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — conto annullato, tavolo di nuovo aperto
 msg_waiting_to_send	{item} è in attesa di invio — potrai modificarlo quando arriva in cucina
 msg_not_allowed_sell	Non hai il permesso di vendere
 msg_cart_empty	Il carrello è vuoto
-msg_send_kot_then_pay	Prima invia i nuovi articoli in cucina («Invia cucina»), poi tocca «Incassa»
+msg_send_kot_then_pay	Prima invia i nuovi articoli in cucina, poi tocca «Incassa»
 msg_nothing_to_charge_price	Niente da incassare — dai un prezzo a questi articoli in Menu, oppure consenti le vendite a ₹0 in Impostazioni
 msg_nothing_to_charge_kot	Niente da incassare — invia il KOT, poi «Incassa» chiude il tavolo
 msg_closed_nothing_to_charge	{table} chiuso — niente da incassare, il tavolo è libero
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Scegli un cliente per riscattare punti, portafoglio o 
 msg_credit_needs_customer	La parte a credito richiede un cliente — scrivi un nome o tocca «Scegli»
 msg_payment_place	Pagamento {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} salvato — invio al banco
-msg_billed	Incassato {bill_no} · {summary}
+msg_billed	Fattura {bill_no} incassata · {summary}
 msg_customer_name_required	Nome del cliente obbligatorio
 msg_credit_customer	Cliente a credito: {name}
 msg_added	Aggiunto: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Niente da riscattare
 msg_till_redeem_cleared	Riscatto annullato
 msg_not_allowed_wallets	Non hai il permesso di ricaricare i portafogli
 msg_not_allowed_vouchers	Non hai il permesso di emettere buoni
-msg_who_paid	{who} ha pagato {amount}
+msg_who_paid	Pagamento di {who} ({amount})
 msg_who_settled_via	{who}: ha saldato {amount} con {method}
 msg_who_saved_sending	{who}: {amount} salvato — invio al banco
 msg_advance_held	Acconto di {amount} con {method} · acconto disponibile {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Conto diviso in {n} conto/i
 msg_fired_course	Portata 1 inviata in cucina
 msg_firing_course	Invio della portata 1 in cucina…
 msg_tap_line_first	Prima tocca una riga del ticket
-msg_line_not_on_order	Questa riga non è ancora nell'ordine del tavolo — prima tocca «Invia cucina» o «Fai sedere»
+msg_line_not_on_order	Questa riga non è ancora nell'ordine del tavolo — prima inviala in cucina, oppure apri il tavolo
 msg_line_held	Riga in attesa
 msg_holding_line	Messa in attesa della riga…
-msg_line_held_fire	Riga in attesa — «Invia cucina» la salta fino a «Invia portata»
+msg_line_held_fire	Riga in attesa — resta fuori dal ticket cucina fino a «Invia portata»
 msg_waiter_call_queued	Chiamata cameriere in coda
 msg_calling_waiter	Chiamata del cameriere…
-msg_waiter_call_clear	Chiamata cameriere in coda — cancellala dalle operazioni di Sala
+msg_waiter_call_clear	Chiamata cameriere in coda — le chiamate aperte compaiono in «Ops locali» nella Sala
 msg_ticket_gone	Il ticket non esiste più
-msg_ticket_moved_on	Il ticket è già passato alla fase successiva
+msg_ticket_moved_on	Ticket passato alla fase successiva
 msg_only_unsent_held	Solo le righe non inviate possono essere messe in attesa
 msg_missing_sale	Vendita mancante
 msg_sale_not_found	Vendita non trovata
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Annullato: {item} — la cucina riceve uno scontrino di annul
 msg_charged_again	Di nuovo addebitato: {item}
 msg_complimentary	Omaggio (NC): {item}
 msg_moved_to	Spostato su {table}: {item}
-msg_print_cancelled_for	Scontrino di annullamento stampato per {place}
-msg_print_again_for	KOT ristampato per {place}
-msg_send_kot_then_print	Prima invia i nuovi articoli in cucina («Invia cucina»), poi tocca «Stampa conto»
+msg_print_cancelled_for	Stampa dello scontrino di annullamento per {place}
+msg_print_again_for	Ristampa del KOT per {place}
+msg_send_kot_then_print	Prima invia i nuovi articoli in cucina, poi tocca «Stampa conto»
 msg_kot_on_its_way	Il ticket cucina sta ancora arrivando al dispositivo negozio — tocca «Stampa conto» quando è arrivato
 msg_bill_printed_customer	Conto stampato — incassa quando il cliente paga
 msg_merged_into	Tavolo unito a {table}
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	Già inviato in cucina — annullalo dal ticket
 msg_unit_price_negative	Il prezzo unitario non può essere negativo
 msg_modifier_name_required	Nome dell'opzione obbligatorio
 msg_pick_at_most	{group}: scegline al massimo {n}
-msg_pick_n	{dish}: scegline {group}
+msg_pick_n	{dish}: scegli {group}
 msg_line_applied_negative	Il totale applicato della riga non può essere negativo
 msg_quantity_positive	La quantità deve essere > 0
 msg_total_negative	Il totale non può essere negativo
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Quel tavolo non ha un conto aperto
 msg_leave_one_item	Lascia almeno un articolo su questo conto
 msg_table_no_running	Quel tavolo non ha un ordine in corso
 msg_table_running_merge	Quel tavolo è in corso — usa «Unisci a quello» per unire due tavoli
-msg_merge_into_running	Puoi unire solo a un tavolo in corso — oppure usa «Sposta» per uno libero
+msg_merge_into_running	Quel tavolo è libero — usa «Sposta qui», oppure «Unisci a quello» su un tavolo in corso
 msg_table_open_bill_settle	Questo tavolo ha un conto aperto — prima incassalo
 msg_nothing_on_table_bill	Il conto di questo tavolo è vuoto
-msg_unsent_table	{unsent} piatto/i di questo tavolo non sono ancora in cucina — tocca «Invia cucina» (o «Invia portata», oppure rimuovili), poi «Stampa conto»
+msg_unsent_table	{unsent} piatto/i di questo tavolo non sono ancora in cucina — inviali (o tocca «Invia portata», oppure rimuovili), poi tocca «Stampa conto»
 msg_nothing_on_bill	Questo conto è vuoto
-msg_unsent_order	{unsent} piatto/i di questo ordine non sono ancora in cucina — tocca «Invia cucina» (oppure rimuovili), poi «Stampa conto»
+msg_unsent_order	{unsent} piatto/i di questo ordine non sono ancora in cucina — inviali (oppure rimuovili), poi tocca «Stampa conto»
 msg_no_running_order_number	Nessun ordine in corso da numerare
 msg_amounts_negative	Gli importi non possono essere negativi
 msg_not_allowed_opening_cash	Non hai il permesso di impostare il fondo cassa
@@ -1792,3 +1792,4 @@ msg_item_not_found	Articolo non trovato
 msg_open_report_first	Prima apri un report
 msg_csv_copied	CSV copiato — incollalo nel tuo foglio di calcolo
 msg_cloud_unreachable	Impossibile raggiungere il cloud Khaynjo — controlla la connessione a internet
+msg_ap_paid	AP pagato: {amount}

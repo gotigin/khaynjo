@@ -1531,7 +1531,7 @@ msg_pair_type_address	Clóscríobh seoladh ghléas an tsiopa agus a chód péire
 msg_the_shop	an siopa
 msg_paired_with	Péireáilte: {name} — sínigh isteach le PIN do shiopa
 msg_pin_wait	An iomarca PINanna míchearta — fan {secs} s, ansin bain triail eile as
-msg_pin_min_digits	Cuir isteach 4 dhigit ar a laghad, ansin «Ceart go leor»
+msg_pin_min_digits	Cuir isteach 4 dhigit ar a laghad, ansin tapáil «Díghlasáil»
 msg_new_owner_pin_welcome	PIN nua an Úinéara socraithe — fáilte ar ais, {name}
 msg_checking_pin	Do PIN á sheiceáil leis an siopa…
 msg_offline_orders_wait	As líne — fanann orduithe ar an ngléas seo go dtí go mbeidh an Wi‑Fi ar ais
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Níor ceadaíodh síniú isteach le {provider}: {
 msg_not_allowed_order	Níl cead agat orduithe a ghlacadh
 msg_one_taken_off	{item}: baineadh ceann amháin
 msg_taken_off_order	Baineadh {item} den ordú
-msg_item_added	Cuireadh {item} leis
+msg_item_added	Curtha leis: {item}
 msg_item_added_no_price	Cuireadh {item} leis · níl praghas air fós — socraigh é in «Biachlár»
 msg_missing_item	Níl an mhír ann a thuilleadh
-msg_table_add_items	{table} — cuir míreanna leis agus «Seol KOT», nó «Clóigh an bille» / «Glac íocaíocht»
-msg_table_tap_items	{table} — tapáil míreanna, ansin «Seol KOT»
+msg_table_add_items	{table} — cuir míreanna leis agus seol chuig an gcistin iad, nó «Clóigh an bille» / «Glac íocaíocht»
+msg_table_tap_items	{table} — tapáil míreanna, ansin seol chuig an gcistin iad
 msg_table_gone	Níl an bord ann a thuilleadh
 msg_payment_pending	{table} — íocaíocht ar feitheamh. Bailigh ag an gcuntar í; scaoiltear an bord nuair a thaifeadtar an íocaíocht
-msg_bill_request_for	Iarratas ar bhille: {table}
+msg_bill_request_for	Iarratas ar an mbille do {table}
 msg_asking_for_bill	{table} — an bille á iarraidh ar an gcuntar…
 msg_reprint_not_allowed	Níl cead agat an bille a phriontáil arís — iarr ar an úinéir
 msg_print_bills_not_allowed	Níl cead agat billí a phriontáil — iarr ar an úinéir
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Bille priontáilte — glac íocaíocht nuair a íocann 
 msg_printing_at_counter	An bille á phriontáil ag an gcuntar…
 msg_bill_not_printed	Níor priontáladh an bille ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — níl aon bhille oscailte fós
-msg_bill_on_screen	Bille ar an scáileán — priontáil ón mbarra uirlisí nuair a bheidh tú réidh
+msg_bill_on_screen	Bille ar an scáileán — priontáil é ón deilbhín printéara ar chárta an bhoird nuair a bheidh tú réidh
 msg_table_occupied	{table} in úsáid — aíonna ina suí
 msg_sending	{name} — á sheoladh…
 msg_table_free	Tá {table} saor
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — bille cealaithe, an bord oscailte arís
 msg_waiting_to_send	Tá {item} ag fanacht le seoladh — is féidir é a athrú nuair a bheidh sé ag an gcistin
 msg_not_allowed_sell	Níl cead agat díol
 msg_cart_empty	Tá an chairt folamh
-msg_send_kot_then_pay	Seol na míreanna nua chuig an gcistin ar dtús («Seol KOT»), ansin «Glac íocaíocht»
+msg_send_kot_then_pay	Seol na míreanna nua chuig an gcistin ar dtús, ansin «Glac íocaíocht»
 msg_nothing_to_charge_price	Níl faic le gearradh — tabhair praghas do na míreanna seo in «Biachlár», nó ceadaigh díolacháin ₹0 in «Socruithe»
 msg_nothing_to_charge_kot	Níl faic le gearradh — seol an KOT, ansin dúnann «Glac íocaíocht» an bord
 msg_closed_nothing_to_charge	{table} dúnta — níl faic le gearradh, tá an bord saor
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Roghnaigh custaiméir chun pointí dílseachta, spará
 msg_credit_needs_customer	Teastaíonn custaiméir don chuid creidmheasa — clóscríobh ainm nó «Roghnaigh» ceann
 msg_payment_place	Íocaíocht {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} sábháilte — á sheoladh chuig an gcuntar
-msg_billed	Billeáilte {bill_no} · {summary}
+msg_billed	Bille {bill_no} íoctha · {summary}
 msg_customer_name_required	Tá ainm an chustaiméara riachtanach
 msg_credit_customer	Custaiméir creidmheasa: {name}
 msg_added	Cuireadh {name} leis
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Níl faic le fuascailt
 msg_till_redeem_cleared	Glanadh an fhuascailt ag an scipéad
 msg_not_allowed_wallets	Níl cead agat sparáin a bharrlíonadh
 msg_not_allowed_vouchers	Níl cead agat dearbháin a eisiúint
-msg_who_paid	D'íoc {who} {amount}
+msg_who_paid	Íocaíocht {amount} ó {who}
 msg_who_settled_via	{who}: socraíodh {amount} trí {method}
 msg_who_saved_sending	{who}: {amount} sábháilte — á sheoladh chuig an gcuntar
 msg_advance_held	Réamhíocaíocht {amount} trí {method} · coinnithe {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	Roinnte i {n} bille ar leith
 msg_fired_course	Seoladh cúrsa 1 chuig an gcistin
 msg_firing_course	Cúrsa 1 á sheoladh…
 msg_tap_line_first	Tapáil líne ar an ticéad ar dtús
-msg_line_not_on_order	Níl an líne sin ar ordú an bhoird fós — «Seol KOT» ar dtús nó oscail an bord
+msg_line_not_on_order	Níl an líne sin ar ordú an bhoird fós — seol chuig an gcistin í ar dtús, nó oscail an bord
 msg_line_held	Líne coinnithe siar
 msg_holding_line	An líne á coinneáil siar…
-msg_line_held_fire	Líne coinnithe siar — scipeálann «Seol KOT» í go dtí «Cúrsa tine»
+msg_line_held_fire	Líne coinnithe siar — fanann sí as ticéad na cistine go dtí «Cúrsa tine»
 msg_waiter_call_queued	Glao ar fhreastalaí sa scuaine
 msg_calling_waiter	Ag glaoch ar fhreastalaí…
-msg_waiter_call_clear	Glao ar fhreastalaí sa scuaine — glan é ón bpainéal oibríochtaí in «Halla»
+msg_waiter_call_clear	Glao ar fhreastalaí sa scuaine — taispeántar glaonna oscailte faoi «Oibríochtaí áitiúla» sa «Halla»
 msg_ticket_gone	Níl an ticéad ann a thuilleadh
 msg_ticket_moved_on	Tá an ticéad bogtha ar aghaidh
 msg_only_unsent_held	Ní féidir ach línte nár seoladh a choinneáil siar
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} curtha ar ceal — faigheann an chistin duillín ceala
 msg_charged_again	{item} ar an mbille arís
 msg_complimentary	Tá {item} saor in aisce (NC)
 msg_moved_to	Bogadh {item} chuig {table}
-msg_print_cancelled_for	Duillín cealaithe priontáilte do {place}
-msg_print_again_for	Priontáilte arís do {place}
-msg_send_kot_then_print	Seol na míreanna nua chuig an gcistin ar dtús («Seol KOT»), ansin «Clóigh an bille»
+msg_print_cancelled_for	Priontáil duillín cealaithe do {place}
+msg_print_again_for	Athphriontáil an KOT do {place}
+msg_send_kot_then_print	Seol na míreanna nua chuig an gcistin ar dtús, ansin «Clóigh an bille»
 msg_kot_on_its_way	Tá ticéad na cistine fós ar an mbealach chuig gléas an tsiopa — «Clóigh an bille» nuair a bheidh sé ann
 msg_bill_printed_customer	Bille priontáilte — glac íocaíocht nuair a íocann an custaiméir
 msg_merged_into	Comhtháthaithe le {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Níl aon bhille oscailte ag an mbord sin
 msg_leave_one_item	Fág mír amháin ar a laghad ar an mbille seo
 msg_table_no_running	Níl aon ordú ar siúl ag an mbord sin
 msg_table_running_merge	Tá ordú ar siúl ag an mbord sin — úsáid «Comhtháthaigh isteach ann» chun dhá bhord a chur le chéile
-msg_merge_into_running	Comhtháthaigh le bord a bhfuil ordú ar siúl aige — nó «Bogadh» chuig bord saor
+msg_merge_into_running	Tá an bord sin saor — úsáid «Bog anseo», nó «Comhtháthaigh isteach ann» ar bhord a bhfuil ordú ar siúl aige
 msg_table_open_bill_settle	Tá bille oscailte ag an mbord seo — socraigh é ar dtús
 msg_nothing_on_table_bill	Níl faic ar bhille an bhoird seo
-msg_unsent_table	Níl {unsent} mias ar an mbord seo ag an gcistin fós — «Seol KOT» (nó «Cúrsa tine», nó bain iad), ansin «Clóigh an bille»
+msg_unsent_table	Níl {unsent} mias ar an mbord seo ag an gcistin fós — seol iad (nó «Cúrsa tine», nó bain iad), ansin «Clóigh an bille»
 msg_nothing_on_bill	Níl faic ar an mbille seo
-msg_unsent_order	Níl {unsent} mias ar an ordú seo ag an gcistin fós — «Seol KOT» (nó bain iad), ansin «Clóigh an bille»
+msg_unsent_order	Níl {unsent} mias ar an ordú seo ag an gcistin fós — seol iad (nó bain iad), ansin «Clóigh an bille»
 msg_no_running_order_number	Níl aon ordú ar siúl le huimhir a thabhairt dó
 msg_amounts_negative	Ní féidir le suimeanna a bheith diúltach
 msg_not_allowed_opening_cash	Níl cead agat an t-airgead tosaigh a shocrú
@@ -1792,3 +1792,4 @@ msg_item_not_found	Níor aimsíodh an mhír
 msg_open_report_first	Oscail tuairisc ar dtús
 msg_csv_copied	CSV cóipeáilte — greamaigh i do scarbhileog é
 msg_cloud_unreachable	Ní féidir scamall Khaynjo a bhaint amach — seiceáil an ceangal idirlín
+msg_ap_paid	AP íoctha: {amount}

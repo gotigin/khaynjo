@@ -1531,7 +1531,7 @@ msg_pair_type_address	Tastează adresa dispozitivului localului și codul său d
 msg_the_shop	localul
 msg_paired_with	Împerecheat cu {name} — conectează-te cu PIN-ul tău din local
 msg_pin_wait	Prea multe PIN-uri greșite — așteaptă {secs} s, apoi încearcă din nou
-msg_pin_min_digits	Introdu cel puțin 4 cifre, apoi apasă OK
+msg_pin_min_digits	Introdu cel puțin 4 cifre, apoi apasă «Deblochează»
 msg_new_owner_pin_welcome	PIN nou de Proprietar setat — bine ai revenit, {name}
 msg_checking_pin	Se verifică PIN-ul tău la local…
 msg_offline_orders_wait	Offline — comenzile așteaptă pe acest dispozitiv până revine Wi‑Fi-ul
@@ -1590,8 +1590,8 @@ msg_taken_off_order	S-a scos {item} din comandă
 msg_item_added	S-a adăugat {item}
 msg_item_added_no_price	S-a adăugat {item} · nu are încă preț — setează-l în «Meniu»
 msg_missing_item	Articolul nu mai există
-msg_table_add_items	{table} — adaugă articole și apasă «Trimite KOT», sau «Tipărește nota» / «Încasează plata»
-msg_table_tap_items	{table} — atinge articolele, apoi «Trimite KOT»
+msg_table_add_items	{table} — adaugă articole și trimite-le la bucătărie, sau «Tipărește nota» / «Încasează plata»
+msg_table_tap_items	{table} — atinge articolele, apoi trimite-le la bucătărie
 msg_table_gone	Masa nu mai există
 msg_payment_pending	{table} — plată în așteptare. Încasează la tejghea; masa se eliberează când plata este înregistrată
 msg_bill_request_for	Cerere de notă pentru {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Notă tipărită — încasează plata când plătesc oa
 msg_printing_at_counter	Se tipărește nota la tejghea…
 msg_bill_not_printed	Nota nu s-a tipărit ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — încă nu există o notă deschisă
-msg_bill_on_screen	Nota este pe ecran — tipăreșt-o din bara de instrumente când ești gata
+msg_bill_on_screen	Nota este pe ecran — tipărește-o din pictograma imprimantei de pe cardul mesei când ești gata
 msg_table_occupied	{table} ocupată — oaspeții sunt așezați
 msg_sending	{name} — se trimite…
 msg_table_free	{table} este liberă
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — nota a fost anulată, masa este din nou deschis
 msg_waiting_to_send	{item} așteaptă trimiterea — se poate modifica după ce ajunge la bucătărie
 msg_not_allowed_sell	Nu ai voie să vinzi
 msg_cart_empty	Coșul este gol
-msg_send_kot_then_pay	Trimite mai întâi articolele noi la bucătărie («Trimite KOT»), apoi «Încasează plata»
+msg_send_kot_then_pay	Trimite mai întâi articolele noi la bucătărie, apoi «Încasează plata»
 msg_nothing_to_charge_price	Nimic de încasat — pune un preț acestor articole în «Meniu» sau permite vânzările de ₹0 în «Setări»
 msg_nothing_to_charge_kot	Nimic de încasat — trimite KOT-ul, apoi «Încasează plata» închide masa
 msg_closed_nothing_to_charge	{table} închisă — nimic de încasat, masa este liberă
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	Alege un client ca să folosești punctele de fidelita
 msg_credit_needs_customer	Partea pe credit necesită un client — tastează un nume sau apasă «Alege»
 msg_payment_place	Plată {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} salvat — se trimite la tejghea
-msg_billed	Încasat {bill_no} · {summary}
+msg_billed	Nota {bill_no} încasată · {summary}
 msg_customer_name_required	Numele clientului este obligatoriu
 msg_credit_customer	Client pe credit: {name}
-msg_added	Partener adăugat: {name}
+msg_added	Adăugat: {name}
 msg_pick_party_first	Alege mai întâi un partener
 msg_pick_party_or_name	Alege un partener sau tastează un nume
 msg_bill_number_from_list	Nr. notei trebuie să fie un număr din listă
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Nimic de răscumpărat
 msg_till_redeem_cleared	Răscumpărarea de la casă a fost ștearsă
 msg_not_allowed_wallets	Nu ai voie să încarci portofele
 msg_not_allowed_vouchers	Nu ai voie să emiți vouchere
-msg_who_paid	{who} a plătit {amount}
+msg_who_paid	Plată de {amount} de la {who}
 msg_who_settled_via	{who}: achitat {amount} prin {method}
 msg_who_saved_sending	{who}: {amount} salvat — se trimite la tejghea
 msg_advance_held	Avans {amount} prin {method} · sold de avans {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Împărțită în note separate: {n}
 msg_fired_course	Felul 1 a fost trimis la bucătărie
 msg_firing_course	Se trimite felul 1…
 msg_tap_line_first	Atinge mai întâi o linie de pe bon
-msg_line_not_on_order	Linia nu este încă pe comanda mesei — apasă mai întâi «Trimite KOT» sau așază oaspeții
+msg_line_not_on_order	Linia nu este încă pe comanda mesei — trimite-o mai întâi la bucătărie sau deschide masa
 msg_line_held	Linie reținută
 msg_holding_line	Se reține linia…
-msg_line_held_fire	Linie reținută — «Trimite KOT» o omite până la «Trimite felul»
+msg_line_held_fire	Linie reținută — rămâne în afara bonului de bucătărie până la «Trimite felul»
 msg_waiter_call_queued	Chemarea ospătarului este în așteptare
 msg_calling_waiter	Se cheamă ospătarul…
-msg_waiter_call_clear	Chemarea ospătarului este în așteptare — șterge-o din panoul de operațiuni din «Sală»
+msg_waiter_call_clear	Chemarea ospătarului este în așteptare — chemările deschise apar la «Operații locale» în «Sală»
 msg_ticket_gone	Bonul nu mai există
-msg_ticket_moved_on	Bonul a trecut deja la pasul următor
+msg_ticket_moved_on	Bonul a trecut la pasul următor
 msg_only_unsent_held	Doar liniile netrimise pot fi reținute
 msg_missing_sale	Vânzarea lipsește
 msg_sale_not_found	Vânzarea nu a fost găsită
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	S-a anulat {item} — bucătăria primește un bon de anulare
 msg_charged_again	{item} se încasează din nou
 msg_complimentary	{item} este din partea casei (NC)
 msg_moved_to	S-a mutat {item} la {table}
-msg_print_cancelled_for	Bon de anulare tipărit pentru {place}
-msg_print_again_for	Bon retipărit pentru {place}
-msg_send_kot_then_print	Trimite mai întâi articolele noi la bucătărie («Trimite KOT»), apoi «Tipărește nota»
+msg_print_cancelled_for	Tipărire bon de anulare pentru {place}
+msg_print_again_for	Retipărire KOT pentru {place}
+msg_send_kot_then_print	Trimite mai întâi articolele noi la bucătărie, apoi «Tipărește nota»
 msg_kot_on_its_way	Bonul de bucătărie este încă pe drum spre dispozitivul localului — «Tipărește nota» după ce ajunge
 msg_bill_printed_customer	Notă tipărită — încasează plata când plătește clientul
 msg_merged_into	Masa a fost unită cu {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Masa aceea nu are o notă deschisă
 msg_leave_one_item	Lasă cel puțin un articol pe această notă
 msg_table_no_running	Masa aceea nu are o comandă în curs
 msg_table_running_merge	Masa aceea are o comandă în curs — folosește «Unește în ea» ca să unești două mese
-msg_merge_into_running	Unește cu o masă în curs — sau «Mută» la una liberă
+msg_merge_into_running	Masa aceea este liberă — folosește «Mută aici» sau «Unește în ea» pe o masă în curs
 msg_table_open_bill_settle	Această masă are o notă deschisă — încaseaz-o mai întâi
 msg_nothing_on_table_bill	Nimic pe nota acestei mese
-msg_unsent_table	Feluri de la această masă netrimise încă la bucătărie: {unsent} — «Trimite KOT» (sau «Trimite felul», ori scoate-le), apoi «Tipărește nota»
+msg_unsent_table	Feluri de la această masă netrimise încă la bucătărie: {unsent} — trimite-le (sau «Trimite felul», ori scoate-le), apoi «Tipărește nota»
 msg_nothing_on_bill	Nimic pe această notă
-msg_unsent_order	Feluri din această comandă netrimise încă la bucătărie: {unsent} — «Trimite KOT» (sau scoate-le), apoi «Tipărește nota»
+msg_unsent_order	Feluri din această comandă netrimise încă la bucătărie: {unsent} — trimite-le (sau scoate-le), apoi «Tipărește nota»
 msg_no_running_order_number	Nicio comandă în curs căreia să-i dai un număr
 msg_amounts_negative	Sumele nu pot fi negative
 msg_not_allowed_opening_cash	Nu ai voie să setezi numerarul de deschidere
@@ -1792,3 +1792,4 @@ msg_item_not_found	Articolul nu a fost găsit
 msg_open_report_first	Deschide mai întâi un raport
 msg_csv_copied	CSV copiat — lipește-l în foaia de calcul
 msg_cloud_unreachable	Cloudul Khaynjo e inaccesibil — verifică conexiunea la internet
+msg_ap_paid	AP plătit: {amount}

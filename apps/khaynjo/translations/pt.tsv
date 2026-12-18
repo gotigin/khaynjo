@@ -1531,7 +1531,7 @@ msg_pair_type_address	Digite o endereço do dispositivo da loja e o código de p
 msg_the_shop	a loja
 msg_paired_with	Pareado com {name} — entre com o PIN da sua loja
 msg_pin_wait	Muitos PINs errados — aguarde {secs} s e tente de novo
-msg_pin_min_digits	Digite pelo menos 4 dígitos e toque em OK
+msg_pin_min_digits	Digite pelo menos 4 dígitos e depois toque em «Desbloquear»
 msg_new_owner_pin_welcome	Novo PIN do dono definido — olá de novo, {name}
 msg_checking_pin	Verificando seu PIN com a loja…
 msg_offline_orders_wait	Offline — os pedidos aguardam neste dispositivo até o Wi‑Fi voltar
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	O login com {provider} não foi permitido: {why}
 msg_not_allowed_order	Sem permissão para anotar pedidos
 msg_one_taken_off	{item}: uma unidade removida
 msg_taken_off_order	Removido do pedido: {item}
-msg_item_added	Adicionado: {item}
+msg_item_added	Você adicionou {item}
 msg_item_added_no_price	Adicionado: {item} · ainda sem preço — defina em Menu
 msg_missing_item	O prato não está mais no menu
-msg_table_add_items	{table} — adicione itens e toque em «Enviar comanda», ou «Imprimir conta» / «Receber pagamento»
-msg_table_tap_items	{table} — toque nos itens e depois em «Enviar comanda»
+msg_table_add_items	{table} — adicione itens e envie-os para a cozinha, ou toque em «Imprimir conta» / «Receber pagamento»
+msg_table_tap_items	{table} — toque nos itens e depois envie-os para a cozinha
 msg_table_gone	A mesa não existe mais
 msg_payment_pending	{table} — pagamento pendente. Receba no caixa; a mesa é liberada quando o pagamento for registrado
-msg_bill_request_for	{table} pediu a conta
+msg_bill_request_for	Pedido da conta para {table}
 msg_asking_for_bill	{table} — pedindo a conta ao caixa…
 msg_reprint_not_allowed	Sem permissão para reimprimir a conta — peça ao dono
 msg_print_bills_not_allowed	Sem permissão para imprimir contas — peça ao dono
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Conta impressa — receba o pagamento quando os clientes
 msg_printing_at_counter	Imprimindo a conta no caixa…
 msg_bill_not_printed	Conta não impressa ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — ainda não há conta aberta
-msg_bill_on_screen	Conta na tela — imprima pela barra de ferramentas quando quiser
+msg_bill_on_screen	Conta na tela — imprima pelo ícone de impressora no cartão da mesa quando quiser
 msg_table_occupied	{table} ocupada — clientes acomodados
 msg_sending	{name} — enviando…
 msg_table_free	{table} está livre
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — conta desfeita, mesa aberta de novo
 msg_waiting_to_send	{item} ainda não chegou à cozinha — você poderá alterar quando chegar
 msg_not_allowed_sell	Sem permissão para vender
 msg_cart_empty	O carrinho está vazio
-msg_send_kot_then_pay	Primeiro envie os itens novos para a cozinha («Enviar comanda») e depois toque em «Receber pagamento»
+msg_send_kot_then_pay	Primeiro envie os itens novos para a cozinha e depois toque em «Receber pagamento»
 msg_nothing_to_charge_price	Nada a cobrar — defina um preço para esses itens em Menu ou permita vendas de ₹0 em Configurações
 msg_nothing_to_charge_kot	Nada a cobrar — envie a comanda e depois «Receber pagamento» fecha a mesa
 msg_closed_nothing_to_charge	{table} fechada — nada a cobrar, mesa livre
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Escolha um cliente para resgatar pontos, carteira ou v
 msg_credit_needs_customer	A parte em crédito precisa de um cliente — digite um nome ou toque em «Escolher»
 msg_payment_place	Pagamento {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} salvo — enviando ao caixa
-msg_billed	Cobrado {bill_no} · {summary}
+msg_billed	Fatura {bill_no} paga · {summary}
 msg_customer_name_required	Nome do cliente obrigatório
 msg_credit_customer	Cliente a crédito: {name}
 msg_added	Adicionado: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Nada para resgatar
 msg_till_redeem_cleared	Resgate removido da conta
 msg_not_allowed_wallets	Sem permissão para recarregar carteiras
 msg_not_allowed_vouchers	Sem permissão para emitir vales
-msg_who_paid	{who} pagou {amount}
+msg_who_paid	Pagamento de {who} ({amount})
 msg_who_settled_via	{who}: quitou {amount} via {method}
 msg_who_saved_sending	{who}: {amount} salvo — enviando ao caixa
 msg_advance_held	Adiantamento de {amount} via {method} · saldo de adiantamento {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Conta dividida em {n} conta(s)
 msg_fired_course	Prato 1 enviado para a cozinha
 msg_firing_course	Enviando o prato 1 para a cozinha…
 msg_tap_line_first	Primeiro toque em uma linha do ticket
-msg_line_not_on_order	Essa linha ainda não está no pedido da mesa — primeiro toque em «Enviar comanda» ou «Acomodar clientes»
+msg_line_not_on_order	Essa linha ainda não está no pedido da mesa — primeiro envie-a para a cozinha, ou abra a mesa
 msg_line_held	Linha em espera
 msg_holding_line	Colocando a linha em espera…
-msg_line_held_fire	Linha em espera — «Enviar comanda» a pula até «Enviar prato»
+msg_line_held_fire	Linha em espera — fica fora do ticket da cozinha até «Enviar prato»
 msg_waiter_call_queued	Chamada de garçom na fila
 msg_calling_waiter	Chamando o garçom…
-msg_waiter_call_clear	Chamada de garçom na fila — limpe nas operações do Salão
+msg_waiter_call_clear	Chamada de garçom na fila — as chamadas abertas aparecem em «Ops locais» no Salão
 msg_ticket_gone	O ticket não existe mais
-msg_ticket_moved_on	O ticket já avançou
+msg_ticket_moved_on	O ticket avançou para a próxima etapa
 msg_only_unsent_held	Só linhas não enviadas podem ficar em espera
 msg_missing_sale	A venda não está mais na lista
 msg_sale_not_found	Venda não encontrada
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Item cancelado: {item} — a cozinha recebe um aviso de cance
 msg_charged_again	Item cobrado de novo: {item}
 msg_complimentary	{item} é cortesia (NC)
 msg_moved_to	{item} passou para {table}
-msg_print_cancelled_for	Aviso de cancelamento impresso para {place}
-msg_print_again_for	KOT reimpresso para {place}
-msg_send_kot_then_print	Primeiro envie os itens novos para a cozinha («Enviar comanda») e depois toque em «Imprimir conta»
+msg_print_cancelled_for	Impressão do aviso de cancelamento para {place}
+msg_print_again_for	Reimpressão do KOT para {place}
+msg_send_kot_then_print	Primeiro envie os itens novos para a cozinha e depois toque em «Imprimir conta»
 msg_kot_on_its_way	O ticket da cozinha ainda está a caminho do dispositivo da loja — toque em «Imprimir conta» quando ele chegar
 msg_bill_printed_customer	Conta impressa — receba o pagamento quando o cliente pagar
 msg_merged_into	Mesa juntada a {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Essa mesa não tem conta aberta
 msg_leave_one_item	Deixe pelo menos um item nesta conta
 msg_table_no_running	Essa mesa não tem pedido em andamento
 msg_table_running_merge	Essa mesa está em andamento — use «Juntar a ela» para unir duas mesas
-msg_merge_into_running	Só é possível juntar a uma mesa em andamento — ou use «Mover» para uma livre
+msg_merge_into_running	Essa mesa está livre — use «Mover para cá», ou «Juntar a ela» em uma mesa em andamento
 msg_table_open_bill_settle	Esta mesa tem uma conta aberta — receba o pagamento primeiro
 msg_nothing_on_table_bill	A conta desta mesa está vazia
-msg_unsent_table	{unsent} prato(s) desta mesa ainda não estão na cozinha — toque em «Enviar comanda» (ou «Enviar prato», ou remova-os) e depois em «Imprimir conta»
+msg_unsent_table	{unsent} prato(s) desta mesa ainda não estão na cozinha — envie-os (ou toque em «Enviar prato», ou remova-os) e depois toque em «Imprimir conta»
 msg_nothing_on_bill	Esta conta está vazia
-msg_unsent_order	{unsent} prato(s) deste pedido ainda não estão na cozinha — toque em «Enviar comanda» (ou remova-os) e depois em «Imprimir conta»
+msg_unsent_order	{unsent} prato(s) deste pedido ainda não estão na cozinha — envie-os (ou remova-os) e depois toque em «Imprimir conta»
 msg_no_running_order_number	Nenhum pedido em andamento para numerar
 msg_amounts_negative	Os valores não podem ser negativos
 msg_not_allowed_opening_cash	Sem permissão para definir o fundo de caixa
@@ -1792,3 +1792,4 @@ msg_item_not_found	Item não encontrado
 msg_open_report_first	Primeiro abra um relatório
 msg_csv_copied	CSV copiado — cole na sua planilha
 msg_cloud_unreachable	Não foi possível conectar à nuvem Khaynjo — verifique a conexão com a internet
+msg_ap_paid	AP pago: {amount}

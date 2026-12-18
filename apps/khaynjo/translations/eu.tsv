@@ -1531,7 +1531,7 @@ msg_pair_type_address	Idatzi dendako gailuaren helbidea eta haren parekatze-kode
 msg_the_shop	denda
 msg_paired_with	Parekatuta: {name} — hasi saioa zure dendako PINarekin
 msg_pin_wait	PIN oker gehiegi — itxaron {secs} s, eta saiatu berriro
-msg_pin_min_digits	Sartu gutxienez 4 digitu, eta sakatu «OK»
+msg_pin_min_digits	Sartu gutxienez 4 digitu, eta gero sakatu «Desblokeatu»
 msg_new_owner_pin_welcome	Jabearen PIN berria ezarrita — ongi etorri berriro, {name}
 msg_checking_pin	Zure PINa dendarekin egiaztatzen…
 msg_offline_orders_wait	Konexiorik gabe — eskaerak gailu honetan geratzen dira Wi‑Fia itzuli arte
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} eskaeratik kendu da
 msg_item_added	{item} gehitu da
 msg_item_added_no_price	{item} gehitu da · oraindik ez du preziorik — ezarri «Menua» atalean
 msg_missing_item	Artikulua jada ez dago
-msg_table_add_items	{table} — gehitu artikuluak eta sakatu «Bidali KOT», edo «Inprimatu kontua» / «Kobratu»
-msg_table_tap_items	{table} — sakatu artikuluak, eta gero «Bidali KOT»
+msg_table_add_items	{table} — gehitu artikuluak eta bidali sukaldera, edo «Inprimatu kontua» / «Kobratu»
+msg_table_tap_items	{table} — sakatu artikuluak, eta gero bidali sukaldera
 msg_table_gone	Mahaia jada ez dago
 msg_payment_pending	{table} — ordainketa zain. Kobratu kutxan; mahaia libre geratuko da ordainketa erregistratzean
-msg_bill_request_for	Kontu-eskaera: {table}
+msg_bill_request_for	Kontu-eskaera ({table})
 msg_asking_for_bill	{table} — kontua eskatzen kutxari…
 msg_reprint_not_allowed	Ez duzu kontua berriro inprimatzeko baimenik — galdetu jabeari
 msg_print_bills_not_allowed	Ez duzu kontuak inprimatzeko baimenik — galdetu jabeari
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Kontua inprimatuta — kobratu bezeroek ordaintzen duten
 msg_printing_at_counter	Kontua kutxan inprimatzen…
 msg_bill_not_printed	Kontua ez da inprimatu ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — oraindik ez dago kontu irekirik
-msg_bill_on_screen	Kontua pantailan — inprimatu tresna-barratik prest dagoenean
+msg_bill_on_screen	Kontua pantailan — inprimatu mahai-txartelaren inprimagailu-ikonotik prest zaudenean
 msg_table_occupied	{table} okupatuta — bezeroak eserita
 msg_sending	{name} — bidaltzen…
 msg_table_free	{table} libre dago
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — kontua desegin da, mahaia berriro irekita
 msg_waiting_to_send	{item} bidaltzeko zain dago — sukaldeak jasotzen duenean alda daiteke
 msg_not_allowed_sell	Ez duzu saltzeko baimenik
 msg_cart_empty	Saskia hutsik dago
-msg_send_kot_then_pay	Bidali lehenik artikulu berriak sukaldera («Bidali KOT»), eta gero «Kobratu»
+msg_send_kot_then_pay	Bidali lehenik artikulu berriak sukaldera, eta gero «Kobratu»
 msg_nothing_to_charge_price	Ez dago ezer kobratzeko — jarri prezioa artikulu hauei «Menua» atalean, edo baimendu ₹0ko salmentak «Ezarpenak» atalean
 msg_nothing_to_charge_kot	Ez dago ezer kobratzeko — bidali KOTa, eta gero «Kobratu» sakatzean mahaia itxiko da
 msg_closed_nothing_to_charge	{table} itxita — ez dago ezer kobratzeko, mahaia libre dago
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Aukeratu bezero bat leialtasun-puntuak, diru-zorroa ed
 msg_credit_needs_customer	Kreditu-zatiak bezero bat behar du — idatzi izen bat edo «Aukeratu» bat
 msg_payment_place	Ordainketa {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} gordeta — kutxara bidaltzen
-msg_billed	Fakturatuta: {bill_no} · {summary}
+msg_billed	{bill_no} kontua kobratuta · {summary}
 msg_customer_name_required	Bezeroaren izena beharrezkoa da
 msg_credit_customer	Kreditu-bezeroa: {name}
 msg_added	Gehituta: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Ez dago ezer trukatzeko
 msg_till_redeem_cleared	Kutxako trukaketa garbituta
 msg_not_allowed_wallets	Ez duzu diru-zorroak kargatzeko baimenik
 msg_not_allowed_vouchers	Ez duzu bonuak jaulkitzeko baimenik
-msg_who_paid	{who}: {amount} ordaindu du
+msg_who_paid	{who} bezeroaren ordainketa ({amount})
 msg_who_settled_via	{who}: {amount} kitatu du ({method})
 msg_who_saved_sending	{who}: {amount} gordeta — kutxara bidaltzen
 msg_advance_held	Aurrerakina {amount} ({method}) · saldoa {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	{n} kontu bereizitan zatituta
 msg_fired_course	1. platera jaurtita
 msg_firing_course	1. platera jaurtitzen…
 msg_tap_line_first	Sakatu lehenik tiketeko lerro bat
-msg_line_not_on_order	Lerro hori ez dago oraindik mahaiaren eskaeran — lehenik «Bidali KOT» edo ireki mahaia
+msg_line_not_on_order	Lerro hori ez dago oraindik mahaiaren eskaeran — bidali lehenik sukaldera, edo ireki mahaia
 msg_line_held	Lerroa atxikita
 msg_holding_line	Lerroa atxikitzen…
-msg_line_held_fire	Lerroa atxikita — «Bidali KOT» sakatzean saltatu egingo da «Platera jaurti» arte
+msg_line_held_fire	Lerroa atxikita — sukaldeko tiketetik kanpo geratuko da «Platera jaurti» sakatu arte
 msg_waiter_call_queued	Zerbitzari-deia ilaran
 msg_calling_waiter	Zerbitzariari deitzen…
-msg_waiter_call_clear	Zerbitzari-deia ilaran — garbitu «Aretoa» pantailako eragiketa-paneletik
+msg_waiter_call_clear	Zerbitzari-deia ilaran — dei irekiak «Aretoa» pantailako «Eragiketa lokalak» atalean agertzen dira
 msg_ticket_gone	Tiketa jada ez dago
 msg_ticket_moved_on	Tiketa hurrengo urratsera pasatu da
 msg_only_unsent_held	Bidali gabeko lerroak bakarrik atxiki daitezke
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} ezeztatuta — sukaldeak ezeztapen-orri bat jasoko du
 msg_charged_again	{item} berriro kobratuta
 msg_complimentary	{item} doan da (NC)
 msg_moved_to	{item} hona mugitu da: {table}
-msg_print_cancelled_for	Ezeztapen-orria inprimatuta: {place}
-msg_print_again_for	Berriro inprimatuta: {place}
-msg_send_kot_then_print	Bidali lehenik artikulu berriak sukaldera («Bidali KOT»), eta gero «Inprimatu kontua»
+msg_print_cancelled_for	Ezeztapen-orria inprimatzea ({place})
+msg_print_again_for	KOTa berriro inprimatzea ({place})
+msg_send_kot_then_print	Bidali lehenik artikulu berriak sukaldera, eta gero «Inprimatu kontua»
 msg_kot_on_its_way	Sukaldeko tiketa oraindik bidean dago dendako gailura — «Inprimatu kontua» iristen denean
 msg_bill_printed_customer	Kontua inprimatuta — kobratu bezeroak ordaintzen duenean
 msg_merged_into	Hona batuta: {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Mahai horrek ez du kontu irekirik
 msg_leave_one_item	Utzi gutxienez artikulu bat kontu honetan
 msg_table_no_running	Mahai horrek ez du eskaera irekirik
 msg_table_running_merge	Mahai horrek eskaera irekia du — erabili «Batu horretan» bi mahai batzeko
-msg_merge_into_running	Batu eskaera irekia duen mahai batera — edo «Mugitu» mahai libre batera
+msg_merge_into_running	Mahai hori libre dago — erabili «Mugitu hona», edo «Batu horretan» eskaera irekia duen mahai batean
 msg_table_open_bill_settle	Mahai honek kontu irekia du — kobratu lehenik
 msg_nothing_on_table_bill	Ez dago ezer mahai honen kontuan
-msg_unsent_table	Mahai honetako {unsent} plater ez daude oraindik sukaldean — «Bidali KOT» (edo «Platera jaurti», edo kendu), eta gero «Inprimatu kontua»
+msg_unsent_table	Mahai honetako {unsent} plater ez daude oraindik sukaldean — bidali (edo «Platera jaurti», edo kendu), eta gero «Inprimatu kontua»
 msg_nothing_on_bill	Ez dago ezer kontu honetan
-msg_unsent_order	Eskaera honetako {unsent} plater ez daude oraindik sukaldean — «Bidali KOT» (edo kendu), eta gero «Inprimatu kontua»
+msg_unsent_order	Eskaera honetako {unsent} plater ez daude oraindik sukaldean — bidali (edo kendu), eta gero «Inprimatu kontua»
 msg_no_running_order_number	Ez dago zenbakia emateko eskaera irekirik
 msg_amounts_negative	Zenbatekoak ezin dira negatiboak izan
 msg_not_allowed_opening_cash	Ez duzu hasierako eskudirua ezartzeko baimenik
@@ -1792,3 +1792,4 @@ msg_item_not_found	Ez da artikulua aurkitu
 msg_open_report_first	Ireki txosten bat lehenik
 msg_csv_copied	CSVa kopiatuta — itsatsi zure kalkulu-orrian
 msg_cloud_unreachable	Ezin da Khaynjo hodeira iritsi — egiaztatu interneteko konexioa
+msg_ap_paid	AP ordainduta: {amount}

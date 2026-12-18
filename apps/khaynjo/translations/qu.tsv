@@ -1531,7 +1531,7 @@ msg_pair_type_address	Tiendapa aparatonpa direccionninta, t’inkinapaq códigon
 msg_the_shop	tienda
 msg_paired_with	T’inkisqa: {name} — tiendaykipa PIN-ninwan yaykuy
 msg_pin_wait	Achka kuti PIN pantasqa — {secs} s suyay, chaymanta wakmanta ruway
-msg_pin_min_digits	4 yupaykunata utaq aswanta churay, chaymanta «OK»
+msg_pin_min_digits	4 yupaykunata utaq aswanta churay, chaymanta «Desbloquear»
 msg_new_owner_pin_welcome	Dueñopa musuq PIN-nin churasqa — allin kutimusqayki, {name}
 msg_checking_pin	PIN-niykita tiendawan qhawachkan…
 msg_offline_orders_wait	Mana internetniyuq — pedidokunaqa kay aparatopi suyanku Wi‑Fi kutimunankama
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} pedidomanta hurqusqa
 msg_item_added	{item} yapasqa
 msg_item_added_no_price	{item} yapasqa · manaraq chaninniyuqchu — «Menú nisqa» kaqpi churay
 msg_missing_item	Chay platoqa manañam kanchu
-msg_table_add_items	{table} — platokunata yapay hinaspa «Kachay KOT», utaq «Invitado qullqita imprimiy» / «Pagota hapiy»
-msg_table_tap_items	{table} — platokunata ñit’iy, chaymanta «Kachay KOT»
+msg_table_add_items	{table} — platokunata yapay hinaspa cocinaman kachay, utaq «Invitado qullqita imprimiy» / «Pagota hapiy»
+msg_table_tap_items	{table} — platokunata ñit’iy, chaymanta cocinaman kachay
 msg_table_gone	Chay mesaqa manañam kanchu
 msg_payment_pending	{table} — pagom suyachkan. Cajapi cobray; pago qillqasqa kaptinmi mesa kacharikunqa
-msg_bill_request_for	Cuentata mañakun: {table}
+msg_bill_request_for	{table} kaqpaq cuenta mañakuy
 msg_asking_for_bill	{table} — cajamanta cuentata mañachkan…
 msg_reprint_not_allowed	Manam cuentata wakmanta imprimiyta atinkichu — dueñota tapuy
 msg_print_bills_not_allowed	Manam cuentakunata imprimiyta atinkichu — dueñota tapuy
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Cuenta imprimisqa — mikhuqkuna pagaptinku pagota hap�
 msg_printing_at_counter	Cuentata cajapi imprimichkan…
 msg_bill_not_printed	Cuenta mana imprimisqachu ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — manaraqmi kichasqa cuenta kanchu
-msg_bill_on_screen	Cuenta pantallapi — listo kaspa herramientas barramanta imprimiy
+msg_bill_on_screen	Cuenta pantallapi — listo kaspa mesa tarjetapi impresora iconomanta imprimiy
 msg_table_occupied	{table} hap’isqa — mikhuqkuna tiyachkanku
 msg_sending	{name} — kachachkan…
 msg_table_free	{table} ch’usaqmi
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — cuenta paskasqa, mesa wakmanta kichasqa
 msg_waiting_to_send	{item} kachanapaq suyachkan — cocina chaskiptinmi tikrayta atikunqa
 msg_not_allowed_sell	Manam rantikuyta atinkichu
 msg_cart_empty	Carritoqa ch’usaqmi
-msg_send_kot_then_pay	Ñawpaqta musuq platokunata cocinaman kachay («Kachay KOT»), chaymanta «Pagota hapiy»
+msg_send_kot_then_pay	Ñawpaqta musuq platokunata cocinaman kachay, chaymanta «Pagota hapiy»
 msg_nothing_to_charge_price	Manam imapas cobranapaq kanchu — kay platokunaman chaninta churay «Menú nisqa» kaqpi, utaq ₹0 rantikuykunata saqiy «Ajustes nisqa» kaqpi
 msg_nothing_to_charge_kot	Manam imapas cobranapaq kanchu — KOT-ta kachay, chaymanta «Pagota hapiy» mesata wichq’anqa
 msg_closed_nothing_to_charge	{table} wichq’asqa — manam imapas cobranapaq kanchu, mesa ch’usaqmi
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Clienteta akllay puntokunata, billeterata utaq valeta 
 msg_credit_needs_customer	Crédito parteqa clienteta necesitan — sutita qillqay utaq hukta «Pikllay»
 msg_payment_place	Pago {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} waqaychasqa — cajaman kachachkan
-msg_billed	Cobrasqa {bill_no} · {summary}
+msg_billed	Cuenta {bill_no} pagasqa · {summary}
 msg_customer_name_required	Clientepa sutin necesitakun
 msg_credit_customer	Crédito cliente: {name}
 msg_added	Yapasqa: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Manam imapas llamk’achinapaq kanchu
 msg_till_redeem_cleared	Cajapi canje pichasqa
 msg_not_allowed_wallets	Manam billeterakunaman qullqita yapayta atinkichu
 msg_not_allowed_vouchers	Manam valekunata quyta atinkichu
-msg_who_paid	{who} {amount} pagarqan
+msg_who_paid	{who} kaqpa pagon ({amount})
 msg_who_settled_via	{who}: {amount} tukuy pagasqa ({method})
 msg_who_saved_sending	{who}: {amount} waqaychasqa — cajaman kachachkan
 msg_advance_held	Ñawpaq qullqi {amount} ({method}) · waqaychasqa {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} sapaq cuentakunaman rakisqa
 msg_fired_course	Curso 1 cocinaman kachasqa
 msg_firing_course	Curso 1 kachachkan…
 msg_tap_line_first	Ñawpaqta tiketpi huk siq’ita ñit’iy
-msg_line_not_on_order	Chay siq’iqa manaraqmi mesapa pedidonpichu — ñawpaqta «Kachay KOT» utaq mesata kichay
+msg_line_not_on_order	Chay siq’iqa manaraqmi mesapa pedidonpichu — ñawpaqta cocinaman kachay, utaq mesata kichay
 msg_line_held	Siq’i hark’asqa
 msg_holding_line	Siq’ita hark’achkan…
-msg_line_held_fire	Siq’i hark’asqa — «Kachay KOT» mana kachanqachu «Cocinaman cursota apachiy» kama
+msg_line_held_fire	Siq’i hark’asqa — mana cocina tiketpichu kanqa «Cocinaman cursota apachiy» kama
 msg_waiter_call_queued	Haywaq waqyay suyachkan
 msg_calling_waiter	Haywaqta waqyachkan…
-msg_waiter_call_clear	Haywaq waqyay suyachkan — «Mikhuna wasi» kaqmanta pichay
+msg_waiter_call_clear	Haywaq waqyay suyachkan — kichasqa waqyaykunaqa «Mikhuna wasi» kaqpi «Kaypi llamk'ay» ukupi rikhurin
 msg_ticket_gone	Tiketqa manañam kanchu
-msg_ticket_moved_on	Tiketqa qatiq kaqmanñam rirqan
+msg_ticket_moved_on	Tiketqa qatiq kaqmanmi rirqan
 msg_only_unsent_held	Mana kachasqa siq’ikunallam hark’akuyta atin
 msg_missing_sale	Rantikuyqa manañam kanchu
 msg_sale_not_found	Rantikuyqa manam tarikunchu
@@ -1694,7 +1694,7 @@ msg_sending_whatsapp	Cuentata WhatsApp-wan kachachkan…
 msg_open_day_close_first	Ñawpaqta «P’unchaw wichq’ay» kichay
 msg_missing_cart_line	Carritopa siq’inqa manañam kanchu
 msg_type_or_pick_item	Ñawpaqta platota qillqay utaq akllay
-msg_several_items_called	Achka platokunam “{name}” sutiyuq — listamanta akllay.
+msg_several_items_called	Achka imakunam “{name}” sutiyuq — listamanta akllay.
 msg_pick_item_first	Ñawpaqta huk platota akllay
 msg_item_no_longer_on_order	Chay platoqa manañam pedidopi kanchu
 msg_no_table_named	Manam “{name}” sutiyuq mesa kanchu
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} anulasqa — cocinam anulay papelta chaskinqa
 msg_charged_again	{item} wakmanta cuentapi
 msg_complimentary	{item} qasillam (NC)
 msg_moved_to	{item} {table} kaqman kuyuchisqa
-msg_print_cancelled_for	Anulay papel imprimisqa {place} kaqpaq
-msg_print_again_for	Wakmanta imprimisqa {place} kaqpaq
-msg_send_kot_then_print	Ñawpaqta musuq platokunata cocinaman kachay («Kachay KOT»), chaymanta «Invitado qullqita imprimiy»
+msg_print_cancelled_for	{place} kaqpaq anulay papelta imprimiy
+msg_print_again_for	{place} kaqpaq KOT-ta wakmanta imprimiy
+msg_send_kot_then_print	Ñawpaqta musuq platokunata cocinaman kachay, chaymanta «Invitado qullqita imprimiy»
 msg_kot_on_its_way	Cocina tiketqa tiendapa aparatonmanraqmi richkan — chayaqtinña «Invitado qullqita imprimiy»
 msg_bill_printed_customer	Cuenta imprimisqa — cliente pagaptin pagota hap’iy
 msg_merged_into	{table} kaqwan hukllachasqa
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Chay mesaqa manam kichasqa cuentayuqchu
 msg_leave_one_item	Kay cuentapi huk platotapas saqiy
 msg_table_no_running	Chay mesaqa manam purichkaq pedidoyuqchu
 msg_table_running_merge	Chay mesaqa purichkaq pedidoyuqmi — «Chayman hukllawakuy» llamk’achiy iskay mesakunata hukllachanaykipaq
-msg_merge_into_running	Purichkaq pedidoyuq mesawan hukllachay — utaq ch’usaq mesaman «Kuyuy»
+msg_merge_into_running	Chay mesaqa ch’usaqmi — «Kayman astakuy» llamk’achiy, utaq «Chayman hukllawakuy» purichkaq pedidoyuq mesapi
 msg_table_open_bill_settle	Kay mesaqa kichasqa cuentayuqmi — ñawpaqta pagota hap’iy
 msg_nothing_on_table_bill	Kay mesapa cuentanpiqa manam imapas kanchu
-msg_unsent_table	Kay mesapi {unsent} plato manaraq cocinapichu — «Kachay KOT» (utaq «Cocinaman cursota apachiy», utaq hurquy), chaymanta «Invitado qullqita imprimiy»
+msg_unsent_table	Kay mesapi {unsent} plato manaraq cocinapichu — kachay (utaq «Cocinaman cursota apachiy», utaq hurquy), chaymanta «Invitado qullqita imprimiy»
 msg_nothing_on_bill	Kay cuentapiqa manam imapas kanchu
-msg_unsent_order	Kay pedidopi {unsent} plato manaraq cocinapichu — «Kachay KOT» (utaq hurquy), chaymanta «Invitado qullqita imprimiy»
+msg_unsent_order	Kay pedidopi {unsent} plato manaraq cocinapichu — kachay (utaq hurquy), chaymanta «Invitado qullqita imprimiy»
 msg_no_running_order_number	Manam purichkaq pedido kanchu yupayta quykunapaq
 msg_amounts_negative	Yupaykunaqa manam 0-manta pisi kanmanchu
 msg_not_allowed_opening_cash	Manam qallariy qullqita churayta atinkichu
@@ -1792,3 +1792,4 @@ msg_item_not_found	Platoqa manam tarikunchu
 msg_open_report_first	Ñawpaqta huk willakuyta kichay
 msg_csv_copied	CSV copiasqa — hoja de cálculoykiman k’askachiy
 msg_cloud_unreachable	Khaynjo phuyuman mana chayay atina — internet tinkuyta qhaway
+msg_ap_paid	AP pagasqa: {amount}

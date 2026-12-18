@@ -1531,7 +1531,7 @@ msg_pair_type_address	Ekri adrès aparèy boutik la ak kòd makonnen li
 msg_the_shop	boutik la
 msg_paired_with	Makonnen ak {name} — konekte ak PIN boutik ou a
 msg_pin_wait	Twòp PIN ki pa bon — tann {secs} segonn, epi eseye ankò
-msg_pin_min_digits	Antre omwen 4 chif, epi peze OK
+msg_pin_min_digits	Antre omwen 4 chif, epi peze «Debloke»
 msg_new_owner_pin_welcome	Nouvo PIN Pwopriyetè a anrejistre — byenvini ankò, {name}
 msg_checking_pin	N ap verifye PIN ou ak boutik la…
 msg_offline_orders_wait	Pa konekte — kòmand yo ap tann sou aparèy sa a jiskaske Wi‑Fi a tounen
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	Koneksyon ak {provider} pa t pèmèt: {why}
 msg_not_allowed_order	Ou pa gen dwa pran kòmand
 msg_one_taken_off	Yon {item} retire
 msg_taken_off_order	{item} retire nan kòmand lan
-msg_item_added	{item} ajoute
+msg_item_added	Ou ajoute {item}
 msg_item_added_no_price	{item} ajoute · li poko gen pri — mete l nan «Meni»
 msg_missing_item	Atik la pa la ankò
-msg_table_add_items	{table} — ajoute atik epi «Voye KOT», oswa «Enprime kont» / «Pran peman»
-msg_table_tap_items	{table} — peze atik yo, epi «Voye KOT»
+msg_table_add_items	{table} — ajoute atik epi voye yo nan kwizin, oswa «Enprime kont» / «Pran peman»
+msg_table_tap_items	{table} — peze atik yo, epi voye yo nan kwizin
 msg_table_gone	Tab la pa la ankò
 msg_payment_pending	{table} — peman an annatant. Resevwa l nan kontwa a; tab la ap lib lè peman an anrejistre
 msg_bill_request_for	Demann kont pou {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Kont lan enprime — pran peman lè envite yo peye
 msg_printing_at_counter	N ap enprime kont lan nan kontwa a…
 msg_bill_not_printed	Kont lan pa enprime ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — poko gen kont ouvè
-msg_bill_on_screen	Kont lan sou ekran an — enprime l depi ba zouti a lè ou pare
+msg_bill_on_screen	Kont lan sou ekran an — enprime l ak ikòn enprimant lan sou kat tab la lè ou pare
 msg_table_occupied	{table} okipe — envite yo chita
 msg_sending	{name} — n ap voye…
 msg_table_free	{table} lib
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — kont lan defèt, tab la ouvè ankò
 msg_waiting_to_send	{item} ap tann pou l voye — ou ka chanje l lè kwizin nan resevwa l
 msg_not_allowed_sell	Ou pa gen dwa vann
 msg_cart_empty	Panye a vid
-msg_send_kot_then_pay	Voye nouvo atik yo nan kwizin anvan («Voye KOT»), epi «Pran peman»
+msg_send_kot_then_pay	Voye nouvo atik yo nan kwizin anvan, epi «Pran peman»
 msg_nothing_to_charge_price	Pa gen anyen pou fè peye — mete yon pri sou atik sa yo nan «Meni», oswa pèmèt vant a ₹0 nan «Paramèt»
 msg_nothing_to_charge_kot	Pa gen anyen pou fè peye — voye KOT la, epi «Pran peman» ap fèmen tab la
 msg_closed_nothing_to_charge	{table} fèmen — pa gen anyen pou fè peye, tab la lib
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Chwazi yon kliyan pou echanje pwen fidelite, bous oswa
 msg_credit_needs_customer	Pati Kredi a bezwen yon kliyan — ekri yon non oswa «Chwazi» youn
 msg_payment_place	Peman {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} anrejistre — n ap voye l nan kontwa a
-msg_billed	Fakture {bill_no} · {summary}
+msg_billed	Kont {bill_no} peye · {summary}
 msg_customer_name_required	Non kliyan an obligatwa
 msg_credit_customer	Kliyan kredi: {name}
 msg_added	{name} ajoute
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Pa gen anyen pou echanje
 msg_till_redeem_cleared	Echanj nan kes la efase
 msg_not_allowed_wallets	Ou pa gen dwa ranpli bous
 msg_not_allowed_vouchers	Ou pa gen dwa bay bon
-msg_who_paid	{who} peye {amount}
+msg_who_paid	Peman {who} ({amount})
 msg_who_settled_via	{who}: regle {amount} pa {method}
 msg_who_saved_sending	{who}: {amount} anrejistre — n ap voye l nan kontwa a
 msg_advance_held	Avans {amount} pa {method} · kenbe {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Kont lan separe an {n} kont
 msg_fired_course	Sèvis 1 voye nan kwizin
 msg_firing_course	N ap voye sèvis 1 nan kwizin…
 msg_tap_line_first	Peze yon liy sou fich la anvan
-msg_line_not_on_order	Liy sa a poko nan kòmand tab la — «Voye KOT» anvan oswa fè envite yo chita
+msg_line_not_on_order	Liy sa a poko nan kòmand tab la — voye l nan kwizin anvan, oswa louvri tab la
 msg_line_held	Liy lan kenbe
 msg_holding_line	N ap kenbe liy lan…
-msg_line_held_fire	Liy lan kenbe — «Voye KOT» sote l jiskaske «Voye pwochen sèvis»
+msg_line_held_fire	Liy lan kenbe — li rete andeyò fich kwizin nan jiskaske «Voye pwochen sèvis»
 msg_waiter_call_queued	Apèl sèvitè a an atant
 msg_calling_waiter	N ap rele sèvitè a…
-msg_waiter_call_clear	Apèl sèvitè a an atant — efase l nan operasyon «Sal» yo
+msg_waiter_call_clear	Apèl sèvitè a an atant — apèl ki louvri yo parèt anba «Operasyon lokal» nan «Sal»
 msg_ticket_gone	Fich la pa la ankò
-msg_ticket_moved_on	Fich la deja pase nan etap apre a
+msg_ticket_moved_on	Fich la pase nan etap apre a
 msg_only_unsent_held	Se sèlman liy ki poko voye ki ka kenbe
 msg_missing_sale	Vant lan manke
 msg_sale_not_found	Pa jwenn vant lan
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} anile — kwizin nan resevwa yon fich anilasyon
 msg_charged_again	{item} chaje ankò
 msg_complimentary	{item} se koutwazi (NC)
 msg_moved_to	{item} deplase sou {table}
-msg_print_cancelled_for	Fich anilasyon enprime pou {place}
-msg_print_again_for	Fich kwizin enprime ankò pou {place}
-msg_send_kot_then_print	Voye nouvo atik yo nan kwizin anvan («Voye KOT»), epi «Enprime kont»
+msg_print_cancelled_for	Enprime fich anilasyon pou {place}
+msg_print_again_for	Enprime KOT la ankò pou {place}
+msg_send_kot_then_print	Voye nouvo atik yo nan kwizin anvan, epi «Enprime kont»
 msg_kot_on_its_way	Fich kwizin nan toujou sou wout pou aparèy boutik la — «Enprime kont» lè li rive
 msg_bill_printed_customer	Kont lan enprime — pran peman lè kliyan an peye
 msg_merged_into	Mete ansanm ak {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Tab sa a pa gen kont ouvè
 msg_leave_one_item	Kite omwen yon atik sou kont sa a
 msg_table_no_running	Tab sa a pa gen kòmand k ap mache
 msg_table_running_merge	Tab sa a gen kòmand k ap mache — sèvi ak «Mete ansanm ladan l» pou mete de tab ansanm
-msg_merge_into_running	Mete l ansanm ak yon tab k ap mache — oswa «Deplase» l sou yon tab lib
+msg_merge_into_running	Tab sa a lib — sèvi ak «Deplase isit», oswa «Mete ansanm ladan l» sou yon tab k ap mache
 msg_table_open_bill_settle	Tab sa a gen yon kont ouvè — regle l anvan
 msg_nothing_on_table_bill	Pa gen anyen sou kont tab sa a
-msg_unsent_table	{unsent} plat sou tab sa a poko rive nan kwizin — «Voye KOT» (oswa «Voye pwochen sèvis», oswa retire yo), epi «Enprime kont»
+msg_unsent_table	{unsent} plat sou tab sa a poko rive nan kwizin — voye yo (oswa «Voye pwochen sèvis», oswa retire yo), epi «Enprime kont»
 msg_nothing_on_bill	Pa gen anyen sou kont sa a
-msg_unsent_order	{unsent} plat nan kòmand sa a poko rive nan kwizin — «Voye KOT» (oswa retire yo), epi «Enprime kont»
+msg_unsent_order	{unsent} plat nan kòmand sa a poko rive nan kwizin — voye yo (oswa retire yo), epi «Enprime kont»
 msg_no_running_order_number	Pa gen kòmand k ap mache pou bay nimewo
 msg_amounts_negative	Montan yo pa ka negatif
 msg_not_allowed_opening_cash	Ou pa gen dwa mete kach ouvèti a
@@ -1792,3 +1792,4 @@ msg_item_not_found	Pa jwenn atik la
 msg_open_report_first	Louvri yon rapò anvan
 msg_csv_copied	CSV kopye — kole l nan fèy kalkil ou
 msg_cloud_unreachable	Pa ka jwenn nwaj Khaynjo — verifye koneksyon entènèt la
+msg_ap_paid	AP peye: {amount}
