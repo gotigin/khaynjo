@@ -108,6 +108,72 @@ mod ticket_reload_tests {
             self.counter.load_table_cart(&d5).unwrap();
         }
 
+        /// The till's Send KOT while the shop device is not reached yet: the
+        /// request waits in the till's outbox, and the ticket shows its
+        /// dishes waiting to send (as the Send handler does).
+        fn queue_send_from_till(&mut self) -> String {
+            let request = net::RemoteKotRequest {
+                draft: self.till.cart.to_kot_draft().unwrap(),
+                table_name: Some("D5".into()),
+                table_id: Some(self.d5.clone()),
+            };
+            let job = new_id();
+            let staff_id = self.counter.session.as_ref().unwrap().id.clone();
+            self.till
+                .store
+                .as_ref()
+                .unwrap()
+                .enqueue_lan(&store::LanQueued {
+                    id: job.clone(),
+                    path: "/kot".into(),
+                    body: serde_json::to_string(&request).unwrap(),
+                    label: "KOT for D5".into(),
+                    table_id: self.d5.clone(),
+                    staff_id,
+                    attempts: 0,
+                    last_error: String::new(),
+                })
+                .unwrap();
+            for line in self.till.cart.lines.iter_mut().filter(|l| !l.is_sent()) {
+                line.running_line_id = format!("{QUEUED_LINE}{job}");
+                line.kot_id = QUEUED_KOT.into();
+            }
+            job
+        }
+
+        /// The waiting request reaches the shop device (`/kot`), and the
+        /// books' change reaches the till before the answer does.
+        fn deliver(&mut self, job: &str) {
+            let outbox = self.till.store.as_ref().unwrap().lan_outbox().unwrap();
+            let item = outbox.iter().find(|i| i.id == job).unwrap();
+            let request: net::RemoteKotRequest = serde_json::from_str(&item.body).unwrap();
+            let actor = self.counter.session.clone().unwrap();
+            self.books().send_kot(&request.draft, Some(&self.d5), &actor).unwrap();
+            self.sync();
+        }
+
+        /// The till's ticket as (dish, where it is), sorted.
+        fn ticket(&self) -> Vec<(String, &'static str)> {
+            let mut lines: Vec<_> = self
+                .till
+                .cart
+                .lines
+                .iter()
+                .map(|l| {
+                    let at = if l.kot_id == QUEUED_KOT {
+                        "waiting"
+                    } else if l.is_sent() {
+                        "sent"
+                    } else {
+                        "not sent"
+                    };
+                    (l.name.clone(), at)
+                })
+                .collect();
+            lines.sort();
+            lines
+        }
+
         fn line_of(st: &AppState, dish: &Product) -> usize {
             st.cart.lines.iter().position(|l| l.product_id == dish.id).unwrap()
         }
@@ -298,5 +364,34 @@ mod ticket_reload_tests {
         let (i, j) = (Shop::line_of(&shop.till, &dal), Shop::line_of(&shop.till, &chaas));
         assert!(shop.till.cart.lines[i].cancel_pick && !shop.till.cart.lines[i].reprint_skip);
         assert!(shop.till.cart.lines[j].reprint_skip && !shop.till.cart.lines[j].cancel_pick);
+    }
+
+    /// The extra till's Send is on its way to the shop device when another
+    /// change reaches the till. Its dishes show once, waiting to send: shown
+    /// under "Not sent yet" as well, they looked unsent, and a second Send
+    /// ordered them twice. Once the shop device has the KOT, they show sent,
+    /// once, before its answer is back and after.
+    #[test]
+    fn a_kot_on_its_way_shows_its_dishes_once() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        let (d1, d5) = (shop.d1.clone(), shop.d5.clone());
+        shop.picked_on(&d5, &dal);
+        shop.picked_on(&d5, &chaas);
+        let job = shop.queue_send_from_till();
+        shop.picked_on(&d1, &dal);
+        let waiting = [("Chaas".to_string(), "waiting"), ("Dal Makhani".to_string(), "waiting")];
+        assert_eq!(shop.ticket(), waiting);
+        shop.deliver(&job);
+        let sent = [("Chaas".to_string(), "sent"), ("Dal Makhani".to_string(), "sent")];
+        assert_eq!(shop.ticket(), sent);
+        shop.till.store.as_ref().unwrap().lan_outbox_done(&job).unwrap();
+        shop.sync();
+        assert_eq!(shop.ticket(), sent);
+        assert_eq!(
+            shop.order(),
+            [line("Chaas", "", 1000, true), line("Dal Makhani", "", 1000, true)]
+        );
+        assert_eq!(shop.total(), Money::from_rupees(250));
     }
 }

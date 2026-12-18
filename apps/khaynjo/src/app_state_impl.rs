@@ -1093,6 +1093,17 @@ impl AppState {
             .running_order(table_id)?
             .map(|o| o.to_cart_lines())
             .unwrap_or_default();
+        // A dish in a KOT on its way from this till to the shop device shows
+        // once: waiting to send until the order has the KOT, then sent under
+        // it. Shown as not sent yet as well, it looked unsent, and a second
+        // Send ordered it twice.
+        let mut waiting = self.queued_kot_lines(table_id);
+        let on_its_way: std::collections::HashSet<String> =
+            waiting.iter().map(|(id, _)| id.clone()).filter(|id| !id.is_empty()).collect();
+        let sent: std::collections::HashSet<String> =
+            lines.iter().filter(|l| l.is_sent()).map(|l| l.running_line_id.clone()).collect();
+        lines.retain(|l| l.is_sent() || !on_its_way.contains(&l.running_line_id));
+        waiting.retain(|(id, _)| !sent.contains(id));
         // The ticket shows what the kitchen has first, KOT by KOT, and what
         // is not sent yet last. A dish on Hold keeps its place on the order
         // across a Send; shown there, it split "Not sent yet" in two around
@@ -1109,7 +1120,7 @@ impl AppState {
         self.open_cart_line = open;
         self.cart.set_order_type(OrderType::DineIn);
         self.cart.lines = lines;
-        self.cart.lines.extend(self.queued_kot_lines(table_id));
+        self.cart.lines.extend(waiting.into_iter().map(|(_, line)| line));
         self.selected_table_id = Some(table_id.to_string());
         let mut ids: Vec<String> = Vec::new();
         for l in &self.cart.lines {
@@ -1191,8 +1202,9 @@ impl AppState {
 
     /// A device's KOTs for this table still waiting to reach the Server,
     /// as ticket lines under "Waiting to send" (rebuilt from the saved
-    /// order, so they show again after a restart).
-    fn queued_kot_lines(&self, table_id: &str) -> Vec<CartLine> {
+    /// order, so they show again after a restart), each with the line on
+    /// the order it is ("" for a dish the order had not named).
+    fn queued_kot_lines(&self, table_id: &str) -> Vec<(String, CartLine)> {
         if self.device_role != DeviceRole::Client {
             return Vec::new();
         }
@@ -1208,7 +1220,7 @@ impl AppState {
                 continue;
             };
             for l in req.draft.lines.into_iter().filter(|l| !l.kot_sent) {
-                lines.push(CartLine {
+                lines.push((l.running_line_id.clone(), CartLine {
                     product_id: l.product_id,
                     name: l.name,
                     unit_price: Money(l.unit_price_paise),
@@ -1220,7 +1232,7 @@ impl AppState {
                     running_line_id: format!("{QUEUED_LINE}{}", item.id),
                     kot_id: QUEUED_KOT.into(),
                     ..CartLine::default()
-                });
+                }));
             }
         }
         lines
