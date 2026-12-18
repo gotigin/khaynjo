@@ -2584,6 +2584,9 @@ fn read_message(lang: &str, msg: &str) -> Shown {
             text: msg.to_string(),
         };
     };
+    if let Some(text) = translate_list(lang, index, &bare) {
+        return Shown { english: bare, text };
+    }
     if let Some(text) = translate_message(lang, index, &bare, 2) {
         return Shown { english: bare, text };
     }
@@ -2821,6 +2824,34 @@ fn translate_message(lang: &str, index: &MessageIndex, msg: &str, depth: u8) -> 
         })
         .collect();
     Some(fill(&t(lang, pattern.key), &values))
+}
+
+/// What a list of like messages is joined with ("Burger: pick Size · Pizza:
+/// pick Crust", one per cart line that still needs an option).
+const LIST_SEP: &str = " · ";
+
+/// `msg` in `lang` when it is a list of like messages: two or more parts,
+/// joined by " · ", that each read as the same `msg_*` key. Each part is
+/// read on its own. Read as one message, the first part's last hole would
+/// take the rest of the list, and a language that ends with its verb would
+/// stack the verbs at the end ("Burger: Size · Pizza: Crust चुनें चुनें").
+/// A message whose own words hold " · " ("Billed {bill_no} · {summary}", or a
+/// staff label "Ahmed · Cashier" in a value) is not a list: its parts do not
+/// all read as one key.
+fn translate_list(lang: &str, index: &MessageIndex, msg: &str) -> Option<String> {
+    if !msg.contains(LIST_SEP) {
+        return None;
+    }
+    let mut key = None;
+    let mut out = Vec::new();
+    for part in msg.split(LIST_SEP) {
+        let (pattern, _) = best_match(&index.english, part)?;
+        if *key.get_or_insert(pattern.key) != pattern.key {
+            return None;
+        }
+        out.push(translate_message(lang, index, part, 2)?);
+    }
+    Some(out.join(LIST_SEP))
 }
 
 /// The English of a message that arrives in the language of `index`.

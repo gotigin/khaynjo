@@ -543,3 +543,32 @@ fn english_only_messages_only_go_down() {
         table.join("\n")
     );
 }
+
+/// Two or more cart lines still need an option: the books code joins one
+/// "{dish}: pick {group}" per line with " · ". Each part reads on its own.
+/// Read as one message, a language that ends with its verb stacked the verbs
+/// at the end ("Burger: Size · Pizza: Crust चुनें चुनें").
+#[test]
+fn a_list_of_like_messages_reads_one_part_at_a_time() {
+    let list = "Burger: pick Size · Pizza: pick Crust · Pasta: pick Sauce";
+    for lang in ["hi", "ur", "ja", "ko", "ta", "ru", "de"] {
+        let parts: Vec<String> = list.split(" · ").map(|p| shown_message(lang, p).text).collect();
+        for (part, english) in parts.iter().zip(list.split(" · ")) {
+            assert!(!part.contains("pick"), "{lang}: {english} → {part}");
+        }
+        let shown = shown_message(lang, list);
+        assert_eq!(shown.text, parts.join(" · "), "{lang}");
+        assert_eq!(shown.english, list);
+    }
+    // A message whose own words hold " · " is still read whole, and so is a
+    // value that holds " · " (a staff label).
+    let billed = shown_message("hi", "Billed B-12 · 2 items");
+    let expected = fill(&t("hi", "msg_billed"), &[("bill_no", "B-12".to_string()), ("summary", "2 items".to_string())]);
+    assert_eq!(billed.text, expected);
+    let pin = shown_message("hi", "Wrong PIN for Ahmed · Cashier · #ab12 — 4 tries left");
+    assert_ne!(pin.text, pin.english, "shown in Hindi");
+    assert!(pin.text.contains("Ahmed · Cashier · #ab12"), "{}", pin.text);
+    // Parts that are not all one message are left to the whole-line reading.
+    let mixed = "Burger: pick Size · Cart is empty";
+    assert_eq!(shown_message("hi", mixed).english, mixed);
+}

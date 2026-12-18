@@ -934,7 +934,12 @@ its English words give it (`snack::classify`). Rules the tests hold:
   failed — is shown with `locale::shown_failure` (`show_shown`), never
   as one `format!("{name}: {reason}")` line. Read as one line, the
   name's last hole would take the reason with it
-  (`a_refused_request_reads_its_name_then_the_reason`).
+  (`a_refused_request_reads_its_name_then_the_reason`);
+- a list of like messages may be joined with " · " (one "{dish}: pick
+  {group}" per cart line): each part is read on its own when every part
+  reads as the same key. Join with any other separator and the list is
+  read as one message: a language that ends with its verb then stacks the
+  verbs at the end (`a_list_of_like_messages_reads_one_part_at_a_time`).
 
 Write each key's note for translators from the code, not from the English
 alone. Say who sees the message and when, and what each hole holds; use the
