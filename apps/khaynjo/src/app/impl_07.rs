@@ -174,7 +174,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
             .selected_table_id
             .clone()
             .ok_or_else(|| st.t("print_cancelled_kot_needed"))?;
-        let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let order = store
             .running_order(&table_id)?
             .ok_or_else(|| st.t("print_cancelled_kot_needed"))?;
@@ -346,7 +346,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
                 .replace("{n}", &dish_n.to_string())
                 .replace("{place}", &place));
         }
-        let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let actor = st.actor()?;
         let (dish_n, ok, kitchen_names, errors) = net::reprint_selected_kots(store, &actor, &req)?;
         let kitchens = if kitchen_names.is_empty() {
@@ -376,7 +376,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
         let result = (|| -> Result<String, String> {
             let mut st = app_state().lock().unwrap();
             if st.cart.lines.iter().any(|l| !l.is_sent()) {
-                return Err("Send the new items to the kitchen first (Send KOT), then Print bill".into());
+                return Err("Send the new items to the kitchen first, then Print bill".into());
             }
             let table_id = st.selected_table_id.clone();
             let (action, done, no_paper) = match table_id {
@@ -932,7 +932,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
                 return Ok(());
             }
             let mut st = app_state().lock().unwrap();
-            let store = st.store.as_mut().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
             let sale = store.quick_undo_sale(&sale_id, &actor)?;
             st.cart = Cart::from_sale(&sale);
             st.open_cart_line = None;
@@ -1465,7 +1465,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
             return Err("Type the branch name to switch to".into());
         }
         let (id, label) = {
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             let branch = store
                 .list_branches()?
                 .into_iter()

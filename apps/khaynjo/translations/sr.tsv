@@ -1517,3 +1517,279 @@ shop_ready	Радња спремна — ваше књиге су отворен
 cloud_sign_out_shop_device	Одјавите радњу на уређају радње
 cloud_sign_out_owner_only	Само Власник може одјавити ову радњу из облака Khaynjo
 cloud_sign_out_nothing	Ова радња није пријављена у облак Khaynjo
+msg_storage_not_ready	Складиште није спремно
+msg_storage_restart	Складиште није спремно — поново покрените апликацију
+msg_staff_name_needed	Унесите име запосленог или корисничко име, или изаберите са листе
+msg_username_shared	Више особа има ово корисничко име — исправите пријаве у делу „Тим”
+msg_several_named	Више особа се зове „{name}” — изаберите са листе или користите њихово корисничко име
+msg_several_matches	Више подударања за „{name}” — изаберите са листе или унесите њихово корисничко име
+msg_no_staff_matching	Нема запослених који одговарају упиту „{name}”
+msg_extra_tills_lan_failed	Додатне касе су укључене, али пријем LAN веза није успео: {error}
+msg_extra_tills_on	Додатне касе су укључене · код за упаривање {code}
+msg_extra_tills_off	Додатне касе су искључене — књиге продавнице су и даље на овом уређају
+msg_pair_type_address	Унесите адресу уређаја продавнице и његов код за упаривање
+msg_the_shop	продавницом
+msg_paired_with	Упарено са {name} — пријавите се својим PIN кодом
+msg_pin_wait	Превише погрешних PIN кодова — сачекајте {secs} с, па покушајте поново
+msg_pin_min_digits	Унесите најмање 4 цифре, па притисните „Откључај”
+msg_new_owner_pin_welcome	Нови PIN Власника је постављен — добро дошли поново, {name}
+msg_checking_pin	Уређај продавнице проверава ваш PIN…
+msg_offline_orders_wait	Нема мреже — поруџбине чекају на овом уређају док се Wi‑Fi не врати
+msg_cant_reach_server	Сервер продавнице није доступан — проверите Wi‑Fi (или откључајте једном док сте на мрежи, да би уређај запамтио ваш PIN)
+msg_not_signed_in_here	{error} — а ова особа се још није пријавила на овом уређају
+msg_pair_before_selling	Пре продаје се упарите са уређајем продавнице
+msg_welcome_finish_setup	Добро дошли, {name} — довршите подешавање продавнице
+msg_welcome_note	Добро дошли, {name} · {note}
+msg_welcome	Добро дошли, {name}
+msg_pins_locked_for	Превише погрешних PIN кодова — закључано на {secs} с
+msg_wrong_owner_pin	Погрешан PIN Власника — преосталих покушаја: {left}
+msg_add_staff_first	Прво додајте особље у делу „Тим” или откључајте као Власник
+msg_selected_staff	изабрану особу
+msg_wrong_pin_for	Погрешан PIN за {who} — преосталих покушаја: {left}
+msg_owner_new_pin_first	Власник прво мора да постави нови PIN
+msg_wrong_login	Погрешно корисничко име или лозинка
+msg_pair_this_device_first	Прво упарите овај уређај са продавницом
+msg_unlock_with_pin_first	Прво откључајте PIN кодом
+msg_unlock_first	Прво откључајте
+msg_extra_till_refused	{what} — само на уређају продавнице, а ово је додатна каса
+msg_forgot_server	Сервер је заборављен — поново упарите уређај да бисте продавали
+msg_pair_first	Прво упарите уређај
+msg_client_not_paired	Клијент није упарен са Сервером — прво се повежите
+msg_cloud_something_wrong	Нешто је пошло наопако.
+msg_cloud_weak_password	Користите лозинку од најмање 6 знакова.
+msg_cloud_email_used	Ту е-пошту већ користи други налог.
+msg_cloud_no_account	Нема налога са том е-поштом. Притисните „Настави” да бисте га направили или користите други начин.
+msg_cloud_wrong_password	Погрешна е-пошта или лозинка.
+msg_cloud_too_many	Превише покушаја. Покушајте касније.
+msg_cloud_disabled	Овај налог је онемогућен.
+msg_cloud_method_off	Тај начин пријаве још није омогућен.
+msg_cloud_enter_email	Унесите адресу е-поште.
+msg_cloud_enter_password	Унесите лозинку.
+msg_cloud_link_copied	Веза је копирана — налепите је у прегледач: {link}
+msg_cloud_no_browser_yet	Отварање прегледача још није доступно на овом уређају.
+msg_cloud_no_browser	Није могуће отворити прегледач на овом уређају.
+msg_cloud_phone_format	Унесите број телефона са позивним бројем земље, нпр. +91 98765 43210.
+msg_cloud_code_wrong	Код није тачан. Проверите SMS и покушајте поново.
+msg_cloud_code_expired	Код је истекао. Затражите нови.
+msg_cloud_codes_quota	Послато је превише кодова. Покушајте касније.
+msg_cloud_email_other_method	Та е-пошта већ има Khaynjo налог са другим начином пријаве. Пријавите се на тај начин.
+msg_cloud_provider_rejected	Одговор провајдера није прихваћен. Покушајте поново.
+msg_cloud_not_finished	Пријава није завршена. Покушајте поново.
+msg_cloud_phone_unavailable	Пријава телефоном још није доступна у овој верзији.
+msg_cloud_code_not_sent	Слање кода није успело.
+msg_cloud_cancelled	Пријава је отказана.
+msg_cloud_timed_out	Време за пријаву је истекло. Покушајте поново.
+msg_cloud_answer_mismatch	Одговор при пријави се не поклапа. Покушајте поново.
+msg_cloud_provider_refused	Провајдер је одбио: {why}
+msg_cloud_provider_not_set_up	Пријава преко {provider} није подешена у овој верзији.
+msg_cloud_provider_unavailable	Пријава преко {provider} није доступна у овој верзији.
+msg_cloud_provider_not_allowed	Пријава преко {provider} није дозвољена: {why}
+msg_not_allowed_order	Немате дозволу да примате поруџбине
+msg_one_taken_off	Уклоњена је једна порција: {item}
+msg_taken_off_order	Уклоњено из поруџбине: {item}
+msg_item_added	{item}: додато
+msg_item_added_no_price	Додато: {item} · цена још није постављена — поставите је у делу „Мени”
+msg_missing_item	Ставка више не постоји
+msg_table_add_items	{table} — додајте ставке и пошаљите их у кухињу или притисните „Штампај рачун” / „Узми уплату”
+msg_table_tap_items	{table} — додирните ставке, па их пошаљите у кухињу
+msg_table_gone	Сто више не постоји
+msg_payment_pending	{table} — чека се плаћање. Наплатите на каси; сто се ослобађа када се плаћање евидентира
+msg_bill_request_for	Захтев за рачун за {table}
+msg_asking_for_bill	{table} — тражимо рачун са касе…
+msg_reprint_not_allowed	Немате дозволу да поново штампате рачун — питајте власника
+msg_print_bills_not_allowed	Немате дозволу да штампате рачуне — питајте власника
+msg_bill_printed_guests	Рачун је одштампан — наплатите када гости плате
+msg_printing_at_counter	Рачун се штампа на каси…
+msg_bill_not_printed	Рачун није одштампан ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — још нема отвореног рачуна
+msg_bill_on_screen	Рачун је на екрану — када будете спремни, одштампајте га преко иконе штампача на картици стола
+msg_table_occupied	{table}: сто је заузет, гости су смештени
+msg_sending	{name} — слање…
+msg_table_free	{table}: сто је слободан
+msg_undo_printed_not_allowed	Немате дозволу да опозовете одштампан рачун — питајте власника
+msg_bill_undone_open	{table} — рачун је опозван, сто је поново отворен
+msg_waiting_to_send	{item} чека слање — моћи ће да се измени када стигне у кухињу
+msg_not_allowed_sell	Немате дозволу да продајете
+msg_cart_empty	Корпа је празна
+msg_send_kot_then_pay	Прво пошаљите нове ставке у кухињу, па притисните „Узми уплату”
+msg_nothing_to_charge_price	Нема шта да се наплати — дајте овим ставкама цену у делу „Мени” или дозволите продају за ₹0 у делу „Подешавања”
+msg_nothing_to_charge_kot	Нема шта да се наплати — пошаљите KOT, па ће „Узми уплату” затворити сто
+msg_closed_nothing_to_charge	{table}: затворено без наплате — сто је слободан
+msg_pay_negative	Износи плаћања не могу бити негативни
+msg_paid_tip_negative	„Купац је платио” и напојница не могу бити негативни
+msg_paid_short	Купац је платио {paid}, али за готовински део и напојницу треба {need}
+msg_type_pay_amounts	Унесите износе у поља Готовина / UPI / Картица / На рачун, па притисните „Узми уплату”
+msg_parts_mismatch	Делови износе {parts}, а рачун је {bill} — исправите износе
+msg_redeem_needs_customer	Изаберите купца да бисте искористили поене, новчаник или ваучер
+msg_credit_needs_customer	Део „На рачун” захтева купца — унесите име или га изаберите са листе
+msg_payment_place	Плаћање {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} је сачувано — шаље се на касу
+msg_billed	Рачун {bill_no} је наплаћен · {summary}
+msg_customer_name_required	Потребно је име купца
+msg_credit_customer	Купац на рачун: {name}
+msg_added	Додато: {name}
+msg_pick_party_first	Прво изаберите купца или добављача
+msg_pick_party_or_name	Изаберите купца или добављача, или унесите име
+msg_bill_number_from_list	Број рачуна мора бити са листе
+msg_no_such_open_bill	Нема таквог отвореног рачуна
+msg_pick_customer_first	Прво изаберите купца
+msg_customer_not_found	Купац није пронађен
+msg_points_whole	Поени морају бити цео број
+msg_points_negative	Поени не могу бити негативни
+msg_points_available	Доступно поена: само {points}
+msg_wallet_only_has	У новчанику има само {amount}
+msg_voucher_empty	На овом ваучеру није ништа остало
+msg_voucher_above_zero	Износ ваучера мора бити већи од нуле
+msg_nothing_to_redeem	Нема шта да се искористи
+msg_till_redeem_cleared	Искоришћавање на каси је обрисано
+msg_not_allowed_wallets	Немате дозволу да допуњујете новчанике
+msg_not_allowed_vouchers	Немате дозволу да издајете ваучере
+msg_who_paid	Уплата {amount} од {who}
+msg_who_settled_via	{who}: измирено {amount} ({method})
+msg_who_saved_sending	{who}: {amount} је сачувано — шаље се на касу
+msg_advance_held	Аванс {amount} ({method}) · укупно аванса {held}
+msg_paid_debt_cleared	Плаћено {amount} ({method}) · дуг је измирен · аванс {advance}
+msg_settled_via	Измирено {amount} ({method})
+msg_paid_still_owes	Плаћено {amount} ({method}) · још дугује {owes}
+msg_discount_removed	Попуст је уклоњен
+msg_add_items_first	Прво додајте ставке
+msg_discount_reason	Наведите зашто рачун има попуст
+msg_discount_applied	Примењен је попуст {amount}
+msg_open_table_first	Прво отворите сто
+msg_split_companion	Подељено на засебне рачуне: {n}
+msg_fired_course	Курс 1 је послат у кухињу
+msg_firing_course	Шаље се курс 1 у кухињу…
+msg_tap_line_first	Прво додирните ред у поруџбини
+msg_line_not_on_order	Тај ред још није у поруџбини стола — прво га пошаљите у кухињу или отворите сто
+msg_line_held	Ред је задржан
+msg_holding_line	Задржава се ред…
+msg_line_held_fire	Ред је задржан — неће ући у кухињски листић док не притиснете „Пошаљите курс у кухињу”
+msg_waiter_call_queued	Позив конобару је у реду чекања
+msg_calling_waiter	Позива се конобар…
+msg_waiter_call_clear	Позив конобару је у реду чекања — отворени позиви се виде у делу „Локалне операције” на екрану „Трпезарија”
+msg_ticket_gone	Листић више не постоји
+msg_ticket_moved_on	Листић је прешао у следећу фазу
+msg_only_unsent_held	Могу се задржати само непослати редови
+msg_missing_sale	Продаја недостаје
+msg_sale_not_found	Продаја није пронађена
+msg_selected_sale	Изабрана је продаја {short} — измените редове/укупно, па притисните „Изменити”
+msg_not_allowed_amend	Немате дозволу да мењате продаје
+msg_select_sale_first	Прво изаберите продају
+msg_amended_on_books	Измењено у књигама продавнице · историја је сачувана
+msg_amending	Мења се…
+msg_amended_sale	Продаја је измењена · Заокружено укупно {total} · историја је сачувана
+msg_sale_voided_books	Продаја је поништена у књигама продавнице
+msg_voiding	Поништава се…
+msg_sale_voided	Продаја је поништена
+msg_sale_voided_by	Продаја је поништена · одобрење: {who}
+msg_sale_refunded_books	Новац за продају је враћен у књигама продавнице
+msg_refunding	Враћа се новац…
+msg_sale_refunded	Новац за продају је враћен
+msg_sale_refunded_by	Новац за продају је враћен · одобрење: {who}
+msg_no_finished_kot	Данас нема завршеног KOT бр. {n}
+msg_no_ticket_to_recall	Нема завршеног листића који може да се врати
+msg_ticket_recalled	Листић је враћен
+msg_whatsapp_opened	Отворено је дељење у апликацији WhatsApp (интернет на уређају није обавезан)
+msg_sending_whatsapp	Шаљемо рачун на WhatsApp…
+msg_open_day_close_first	Прво отворите „Затварање дана”
+msg_missing_cart_line	Ред у корпи више не постоји
+msg_type_or_pick_item	Прво унесите или изаберите ставку
+msg_several_items_called	Више ставки се зове „{name}” — изаберите праву са листе.
+msg_pick_item_first	Прво изаберите ставку
+msg_item_no_longer_on_order	Та ставка више није у поруџбини
+msg_no_table_named	Нема стола са називом „{name}”
+msg_cancelled_no_slip	Отказано: {item} — види се на екрану „Кухиња”; аутоматско штампање KOT је искључено, па нема листића за отказивање
+msg_cancelled_slip	Отказано: {item} — кухиња добија листић за отказивање
+msg_charged_again	Поново се наплаћује: {item}
+msg_complimentary	Бесплатно (НЦ): {item}
+msg_moved_to	Премештено на {table}: {item}
+msg_print_cancelled_for	Штампање листића за отказивање за {place}
+msg_print_again_for	Поновно штампање KOT за {place}
+msg_send_kot_then_print	Прво пошаљите нове ставке у кухињу, па притисните „Штампај рачун”
+msg_kot_on_its_way	Кухињски листић је још на путу до уређаја продавнице — притисните „Штампај рачун” када стигне
+msg_bill_printed_customer	Рачун је одштампан — наплатите када купац плати
+msg_merged_into	Спојено са {table}
+msg_moved_to_table	Премештено на {table}
+msg_no_modifier_there	Ту нема модификатора
+msg_modifier_removed	Уклоњено: {label}
+msg_only_in_stock	{item}: на залихама само {left}
+msg_charging	Наплата у току — тренутак
+msg_nothing_to_undo	Нема шта да се опозове
+msg_sale_undone_books	Продаја је опозвана у књигама продавнице
+msg_undoing	Опозива се…
+msg_undone	Опозвано: {id}
+msg_sale_undone_cart	Продаја је опозвана — корпа је враћена
+msg_rounded_negative	„Заокружено укупно” не може бити негативно
+msg_zero_sales_off	Продаја са нултом вредношћу је искључена у делу „Подешавања”
+msg_rounded_equals_applied	„Заокружено укупно” је једнако износу „Примењено”
+msg_totals_line	Стварно {actual} · Примењено {applied} · Заокружено {rounded} · заокруживање {round}
+msg_unit_price_set	Јединична цена је постављена · ред {total}
+msg_line_applied	Ред: примењено {applied} · стварно {actual} · јединична цена @ {unit} без промене
+msg_discount_range	Попуст мора бити између 0 и 100 %
+msg_discount_format	Унесите попуст, нпр. 10% или 50
+msg_discount_positive	Попуст мора бити већи од 0
+msg_not_on_menu_now	{item}: тренутно није на менију
+msg_sold_out	{item}: означено као распродато
+msg_negative_price	{item}: негативна цена — исправите је у делу „Мени и ставке менија”
+msg_out_of_stock	{item}: нема на залихама
+msg_already_sent_cancel	Већ је послато у кухињу — откажите преко реда у поруџбини
+msg_unit_price_negative	Јединична цена не може бити негативна
+msg_modifier_name_required	Потребан је назив модификатора
+msg_pick_at_most	{group}: изаберите највише {n}
+msg_pick_n	{dish}: изаберите {group}
+msg_line_applied_negative	„Примењено” за ред не може бити негативно
+msg_quantity_positive	Количина мора бити > 0
+msg_total_negative	Укупан износ не може бити негативан
+msg_sale_total_negative	Укупан износ продаје не може бити негативан
+msg_needs_approval	{action}: потребно је одобрење менаџера — унесите PIN Власника или Менаџера
+msg_not_allowed_for	{action}: није дозвољено за {who} — питајте власника или менаџера
+msg_right_settle	Примање уплате
+msg_right_cancel_sent	Отказивање јела које је већ у кухињи
+msg_right_complimentary	Бесплатно јело (НЦ)
+msg_right_move_table	Премештање или спајање столова
+msg_right_reprint	Поновно штампање рачуна
+msg_right_discount	Давање попуста
+msg_table_not_found	Сто није пронађен
+msg_kitchen_not_allowed	Немате дозволу да користите кухињу: {name}
+msg_tables_kitchen_off	Укључите „Трпезаријски столови и кухиња” у делу „Подешавања” да бисте слали кухињске листиће
+msg_nothing_new_to_send	Нема ничег новог за слање — прво додирните ставке
+msg_no_combo_scheme	За ту ставку не постоји фиксна комбо понуда
+msg_combo_item_not_found	Ставка из комбо понуде није пронађена
+msg_cancel_reason	Наведите зашто је отказано (нпр. гост се предомислио, нема на залихама)
+msg_already_cancelled	Већ је отказано
+msg_cancel_qty_range	Откажите између 1 и послате количине
+msg_mark_sent_first	Прво означите једно или више послатих јела
+msg_item_already_cancelled	{item}: већ је отказано
+msg_marked_same_order	Означена јела морају бити у истој отвореној поруџбини
+msg_invalid_line_total	Неважећи износ реда
+msg_cancelled_not_on_bill	Отказано јело није на рачуну
+msg_nc_reason	Наведите зашто је бесплатно (нпр. гост власника, јело је каснило)
+msg_pick_items_move	Изаберите ставке за премештање
+msg_pick_different_table	Изаберите други сто
+msg_move_one_table	Премештајте ставке само са једног стола одједном
+msg_pick_items_split	Изаберите ставке за засебан рачун
+msg_table_no_open_bill	Тај сто нема отворен рачун
+msg_leave_one_item	Оставите бар једну ставку на овом рачуну
+msg_table_no_running	Тај сто нема текућу поруџбину
+msg_table_running_merge	Тај сто је заузет — да бисте спојили два стола, притисните „Стопите се у то”
+msg_merge_into_running	Тај сто је слободан — притисните „Помери се овамо” или користите „Стопите се у то” на заузетом столу
+msg_table_open_bill_settle	Овај сто има отворен рачун — прво га наплатите
+msg_nothing_on_table_bill	На рачуну овог стола нема ничега
+msg_unsent_table	Јела на овом столу која још нису у кухињи: {unsent} — пошаљите их (или притисните „Пошаљите курс у кухињу”, или их уклоните), па притисните „Штампај рачун”
+msg_nothing_on_bill	На овом рачуну нема ничега
+msg_unsent_order	Јела у овој поруџбини која још нису у кухињи: {unsent} — пошаљите их (или их уклоните), па притисните „Штампај рачун”
+msg_no_running_order_number	Нема текуће поруџбине којој би се дао број
+msg_amounts_negative	Износи не могу бити негативни
+msg_not_allowed_opening_cash	Немате дозволу да постављате почетну готовину
+msg_opening_cash_saved	Почетна готовина {amount} је сачувана
+msg_shift_closed_matches	Смена је затворена — готовина у фиоци се слаже
+msg_shift_closed_short	Смена је затворена — мањак {amount}
+msg_shift_closed_over	Смена је затворена — вишак {amount}
+msg_not_allowed_close_day	Немате дозволу да затворите дан
+msg_day_close_recorded	Затварање дана је евидентирано: {time}
+msg_owner_business_day	Само Власник може да мења радни дан
+msg_item_not_found	Ставка није пронађена
+msg_open_report_first	Прво отворите извештај
+msg_csv_copied	CSV је копиран — налепите га у табелу
+msg_cloud_unreachable	Облак Khaynjo није доступан — проверите интернет везу
+msg_ap_paid	Плаћено АП: {amount}

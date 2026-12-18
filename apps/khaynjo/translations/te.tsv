@@ -1517,3 +1517,279 @@ shop_ready	షాప్ సిద్ధం — మీ బుక్స్ తె�
 cloud_sign_out_shop_device	షాప్ పరికరంలో షాపును సైన్ అవుట్ చేయండి
 cloud_sign_out_owner_only	యజమాని మాత్రమే ఈ షాపును ఖాయంజో క్లౌడ్ నుండి సైన్ అవుట్ చేయగలరు
 cloud_sign_out_nothing	ఈ షాప్ ఖాయంజో క్లౌడ్‌లో సైన్ ఇన్ కాలేదు
+msg_storage_not_ready	స్టోరేజ్ సిద్ధంగా లేదు
+msg_storage_restart	స్టోరేజ్ సిద్ధంగా లేదు — యాప్‌ను రీస్టార్ట్ చేయండి
+msg_staff_name_needed	సిబ్బంది పేరు లేదా యూజర్‌నేమ్ టైప్ చేయండి, లేదా జాబితా నుండి ఎంచుకోండి
+msg_username_shared	ఆ యూజర్‌నేమ్ చాలా మందికి ఉంది — «బృందం» విభాగంలో లాగిన్‌లను సరిచేయండి
+msg_several_named	“{name}” పేరుతో చాలా మంది ఉన్నారు — జాబితా నుండి ఎంచుకోండి లేదా వారి యూజర్‌నేమ్ ఉపయోగించండి
+msg_several_matches	“{name}” కోసం చాలా సరిపోలికలు ఉన్నాయి — జాబితా నుండి ఎంచుకోండి లేదా వారి యూజర్‌నేమ్ టైప్ చేయండి
+msg_no_staff_matching	“{name}” తో సరిపోయే సిబ్బంది ఎవరూ లేరు
+msg_extra_tills_lan_failed	అదనపు టిల్‌లు ఆన్, కానీ LAN వినడం విఫలమైంది: {error}
+msg_extra_tills_on	అదనపు టిల్‌లు ఆన్ · జత కోడ్ {code}
+msg_extra_tills_off	అదనపు టిల్‌లు ఆఫ్ — షాప్ పుస్తకాలు ఇంకా ఈ పరికరంలోనే ఉన్నాయి
+msg_pair_type_address	షాప్ పరికరం చిరునామా, దాని జత కోడ్ టైప్ చేయండి
+msg_the_shop	దుకాణం
+msg_paired_with	జత అయింది: {name} — మీ షాప్ PIN తో సైన్ ఇన్ చేయండి
+msg_pin_wait	చాలాసార్లు తప్పు PIN — {secs} సెకన్లు ఆగి, మళ్లీ ప్రయత్నించండి
+msg_pin_min_digits	కనీసం 4 అంకెలు నమోదు చేసి, «అన్‌లాక్» నొక్కండి
+msg_new_owner_pin_welcome	కొత్త యజమాని PIN సెట్ అయింది — తిరిగి స్వాగతం, {name}
+msg_checking_pin	షాప్ వద్ద మీ PIN తనిఖీ చేస్తోంది…
+msg_offline_orders_wait	ఆఫ్‌లైన్ — Wi‑Fi తిరిగి వచ్చే వరకు ఆర్డర్లు ఈ పరికరంలో వేచి ఉంటాయి
+msg_cant_reach_server	షాప్ సర్వర్‌ను చేరుకోలేకపోతున్నాం — Wi‑Fi తనిఖీ చేయండి (లేదా ఈ పరికరం మీ PIN గుర్తుంచుకునేలా, ఆన్‌లైన్‌లో ఉన్నప్పుడు ఒకసారి అన్‌లాక్ చేయండి)
+msg_not_signed_in_here	{error} — పైగా ఈ వ్యక్తి ఇంతకు ముందు ఈ పరికరంలో సైన్ ఇన్ చేయలేదు
+msg_pair_before_selling	అమ్మే ముందు షాప్ పరికరంతో జత చేయండి
+msg_welcome_finish_setup	స్వాగతం, {name} — షాప్ సెటప్ పూర్తి చేయండి
+msg_welcome_note	స్వాగతం, {name} · {note}
+msg_welcome	స్వాగతం, {name}
+msg_pins_locked_for	చాలాసార్లు తప్పు PIN — {secs} సెకన్లు లాక్ అయింది
+msg_wrong_owner_pin	యజమాని PIN తప్పు — ఇంకా {left} ప్రయత్నాలు మిగిలాయి
+msg_add_staff_first	ముందుగా «బృందం» విభాగంలో సిబ్బందిని జోడించండి, లేదా యజమానిగా అన్‌లాక్ చేయండి
+msg_selected_staff	ఎంచుకున్న సిబ్బంది
+msg_wrong_pin_for	{who}: PIN తప్పు — ఇంకా {left} ప్రయత్నాలు మిగిలాయి
+msg_owner_new_pin_first	ముందుగా యజమాని కొత్త PIN సెట్ చేయాలి
+msg_wrong_login	లాగిన్ పేరు లేదా పాస్‌వర్డ్ తప్పు
+msg_pair_this_device_first	ముందుగా ఈ పరికరాన్ని షాప్‌తో జత చేయండి
+msg_unlock_with_pin_first	ముందుగా PIN తో అన్‌లాక్ చేయండి
+msg_unlock_first	ముందుగా అన్‌లాక్ చేయండి
+msg_extra_till_refused	{what}: షాప్ పరికరంలో మాత్రమే — ఇది అదనపు టిల్
+msg_forgot_server	సర్వర్‌ను మర్చిపోయింది — అమ్మడానికి మళ్లీ జత చేయండి
+msg_pair_first	ముందుగా జత చేయండి
+msg_client_not_paired	క్లయింట్ ఏ సర్వర్‌తోనూ జత కాలేదు — ముందుగా కనెక్ట్ చేయండి
+msg_cloud_something_wrong	ఏదో తప్పు జరిగింది.
+msg_cloud_weak_password	కనీసం 6 అక్షరాల పాస్‌వర్డ్ ఉపయోగించండి.
+msg_cloud_email_used	ఆ ఇమెయిల్ ఇప్పటికే మరో ఖాతాలో ఉపయోగంలో ఉంది.
+msg_cloud_no_account	ఆ ఇమెయిల్‌తో ఖాతా లేదు. కొత్తది సృష్టించడానికి «కొనసాగించు» నొక్కండి, లేదా వేరే పద్ధతి ఉపయోగించండి.
+msg_cloud_wrong_password	ఇమెయిల్ లేదా పాస్‌వర్డ్ తప్పు.
+msg_cloud_too_many	చాలా ఎక్కువ ప్రయత్నాలు. తర్వాత మళ్లీ ప్రయత్నించండి.
+msg_cloud_disabled	ఈ ఖాతా నిలిపివేయబడింది.
+msg_cloud_method_off	ఆ సైన్ ఇన్ పద్ధతి ఇంకా ప్రారంభించబడలేదు.
+msg_cloud_enter_email	ఇమెయిల్ చిరునామా నమోదు చేయండి.
+msg_cloud_enter_password	మీ పాస్‌వర్డ్ నమోదు చేయండి.
+msg_cloud_link_copied	లింక్ కాపీ అయింది — దీన్ని మీ బ్రౌజర్‌లో పేస్ట్ చేయండి: {link}
+msg_cloud_no_browser_yet	ఈ పరికరంలో బ్రౌజర్ తెరవడం ఇంకా అందుబాటులో లేదు.
+msg_cloud_no_browser	ఈ పరికరంలో బ్రౌజర్ తెరవలేము.
+msg_cloud_phone_format	దేశ కోడ్‌తో ఫోన్ నంబర్ నమోదు చేయండి, ఉదా. +91 98765 43210.
+msg_cloud_code_wrong	ఆ కోడ్ సరైనది కాదు. SMS చూసి మళ్లీ ప్రయత్నించండి.
+msg_cloud_code_expired	ఆ కోడ్ గడువు ముగిసింది. కొత్తది పంపండి.
+msg_cloud_codes_quota	చాలా ఎక్కువ కోడ్‌లు పంపబడ్డాయి. తర్వాత మళ్లీ ప్రయత్నించండి.
+msg_cloud_email_other_method	ఆ ఇమెయిల్‌కు ఇప్పటికే వేరే సైన్ ఇన్ పద్ధతితో ఖాయంజో ఖాతా ఉంది. ఆ పద్ధతిలోనే సైన్ ఇన్ చేయండి.
+msg_cloud_provider_rejected	ప్రొవైడర్ సమాధానం అంగీకరించబడలేదు. మళ్లీ ప్రయత్నించండి.
+msg_cloud_not_finished	సైన్ ఇన్ పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి.
+msg_cloud_phone_unavailable	ఫోన్ సైన్ ఇన్ ఈ వెర్షన్‌లో ఇంకా అందుబాటులో లేదు.
+msg_cloud_code_not_sent	కోడ్ పంపలేకపోయాం.
+msg_cloud_cancelled	సైన్ ఇన్ రద్దయింది.
+msg_cloud_timed_out	సైన్ ఇన్ సమయం ముగిసింది. మళ్లీ ప్రయత్నించండి.
+msg_cloud_answer_mismatch	సైన్ ఇన్ సమాధానం సరిపోలలేదు. మళ్లీ ప్రయత్నించండి.
+msg_cloud_provider_refused	ప్రొవైడర్ తిరస్కరించారు: {why}
+msg_cloud_provider_not_set_up	ఈ వెర్షన్‌లో {provider} సైన్ ఇన్ సెటప్ చేయలేదు.
+msg_cloud_provider_unavailable	ఈ వెర్షన్‌లో {provider} సైన్ ఇన్ అందుబాటులో లేదు.
+msg_cloud_provider_not_allowed	{provider} సైన్ ఇన్ అనుమతించబడలేదు: {why}
+msg_not_allowed_order	ఆర్డర్ తీసుకోవడానికి అనుమతి లేదు
+msg_one_taken_off	ఒక {item} తీసివేయబడింది
+msg_taken_off_order	{item} ఆర్డర్ నుండి తీసివేయబడింది
+msg_item_added	{item} జోడించబడింది
+msg_item_added_no_price	{item} జోడించబడింది · దీనికి ఇంకా ధర లేదు — «మెనూ» స్క్రీన్‌లో సెట్ చేయండి
+msg_missing_item	ఐటమ్ కనిపించడం లేదు
+msg_table_add_items	{table} — ఐటమ్‌లు జోడించి, «పంపు» నొక్కి వంటగదికి పంపండి, లేదా «బిల్ ప్రింట్» / «చెల్లింపు తీసుకో» నొక్కండి
+msg_table_tap_items	{table} — ఐటమ్‌లను నొక్కి, తర్వాత «పంపు» నొక్కి వంటగదికి పంపండి
+msg_table_gone	టేబుల్ తొలగించబడింది
+msg_payment_pending	{table} — చెల్లింపు పెండింగ్‌లో ఉంది. కౌంటర్ వద్ద వసూలు చేయండి; చెల్లింపు నమోదైనప్పుడు టేబుల్ ఖాళీ అవుతుంది
+msg_bill_request_for	{table} కోసం బిల్ అభ్యర్థన
+msg_asking_for_bill	{table} — కౌంటర్‌ను బిల్ అడుగుతోంది…
+msg_reprint_not_allowed	బిల్‌ను మళ్లీ ప్రింట్ చేయడానికి అనుమతి లేదు — యజమానిని అడగండి
+msg_print_bills_not_allowed	బిల్లులు ప్రింట్ చేయడానికి అనుమతి లేదు — యజమానిని అడగండి
+msg_bill_printed_guests	బిల్ ప్రింట్ అయింది — అతిథులు చెల్లించినప్పుడు చెల్లింపు తీసుకోండి
+msg_printing_at_counter	కౌంటర్ వద్ద బిల్ ప్రింట్ అవుతోంది…
+msg_bill_not_printed	బిల్ ప్రింట్ కాలేదు ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — ఇంకా తెరిచిన బిల్ లేదు
+msg_bill_on_screen	బిల్ స్క్రీన్‌పై ఉంది — సిద్ధమైనప్పుడు టేబుల్ కార్డ్‌పై ఉన్న ప్రింటర్ ఐకాన్ నుండి ప్రింట్ చేయండి
+msg_table_occupied	{table} వాడుకలో ఉంది — అతిథులు కూర్చున్నారు
+msg_sending	{name} — పంపుతోంది…
+msg_table_free	{table} ఖాళీగా ఉంది
+msg_undo_printed_not_allowed	ప్రింట్ అయిన బిల్‌ను వెనక్కి తీసుకోవడానికి అనుమతి లేదు — యజమానిని అడగండి
+msg_bill_undone_open	{table} — బిల్ వెనక్కి తీసుకోబడింది, టేబుల్ మళ్లీ తెరిచి ఉంది
+msg_waiting_to_send	{item} పంపడానికి వేచి ఉంది — వంటగదికి చేరిన తర్వాతే దీన్ని మార్చవచ్చు
+msg_not_allowed_sell	అమ్మడానికి అనుమతి లేదు
+msg_cart_empty	కార్ట్ ఖాళీగా ఉంది
+msg_send_kot_then_pay	ముందుగా «పంపు» నొక్కి కొత్త ఐటమ్‌లను వంటగదికి పంపండి, తర్వాత «చెల్లింపు తీసుకో» నొక్కండి
+msg_nothing_to_charge_price	వసూలు చేయడానికి ఏమీ లేదు — «మెనూ» స్క్రీన్‌లో ఈ ఐటమ్‌లకు ధర ఇవ్వండి, లేదా «సెట్టింగ్‌లు» విభాగంలో ₹0 అమ్మకాలను అనుమతించండి
+msg_nothing_to_charge_kot	వసూలు చేయడానికి ఏమీ లేదు — KOT పంపండి, తర్వాత «చెల్లింపు తీసుకో» టేబుల్‌ను మూసివేస్తుంది
+msg_closed_nothing_to_charge	{table} మూసివేయబడింది — వసూలు చేయడానికి ఏమీ లేదు, టేబుల్ ఖాళీ
+msg_pay_negative	చెల్లింపు మొత్తాలు ప్రతికూలంగా ఉండకూడదు
+msg_paid_tip_negative	కస్టమర్ చెల్లించిన మొత్తం, టిప్ ప్రతికూలంగా ఉండకూడదు
+msg_paid_short	కస్టమర్ {paid} చెల్లించారు, కానీ నగదు భాగానికి, టిప్‌కు {need} కావాలి
+msg_type_pay_amounts	నగదు / UPI / కార్డు / అప్పు ఫీల్డ్‌లలో మొత్తాలు టైప్ చేసి, తర్వాత «చెల్లింపు తీసుకో» నొక్కండి
+msg_parts_mismatch	భాగాల మొత్తం {parts}, కానీ బిల్ {bill} — మొత్తాలను సరిచేయండి
+msg_redeem_needs_customer	లాయల్టీ పాయింట్లు, వాలెట్ లేదా వౌచర్ రిడీమ్ చేయడానికి కస్టమర్‌ను ఎంచుకోండి
+msg_credit_needs_customer	అప్పు భాగానికి కస్టమర్ కావాలి — పేరు టైప్ చేయండి లేదా «ఎంచుకో» నొక్కండి
+msg_payment_place	చెల్లింపు {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} సేవ్ అయింది — కౌంటర్‌కు పంపుతోంది
+msg_billed	బిల్ {bill_no} పూర్తయింది · {summary}
+msg_customer_name_required	కస్టమర్ పేరు అవసరం
+msg_credit_customer	అప్పు కస్టమర్: {name}
+msg_added	జోడించబడింది: {name}
+msg_pick_party_first	ముందుగా ఒక పార్టీని ఎంచుకోండి
+msg_pick_party_or_name	పార్టీని ఎంచుకోండి లేదా పేరు టైప్ చేయండి
+msg_bill_number_from_list	బిల్ నంబర్ జాబితాలోని ఒక సంఖ్య అయి ఉండాలి
+msg_no_such_open_bill	అలాంటి తెరిచిన బిల్ లేదు
+msg_pick_customer_first	ముందుగా కస్టమర్‌ను ఎంచుకోండి
+msg_customer_not_found	కస్టమర్ కనబడలేదు
+msg_points_whole	పాయింట్లు పూర్ణ సంఖ్య అయి ఉండాలి
+msg_points_negative	పాయింట్లు ప్రతికూలంగా ఉండకూడదు
+msg_points_available	{points} పాయింట్లు మాత్రమే అందుబాటులో ఉన్నాయి
+msg_wallet_only_has	వాలెట్‌లో {amount} మాత్రమే ఉంది
+msg_voucher_empty	ఈ వౌచర్‌లో ఏమీ మిగలలేదు
+msg_voucher_above_zero	వౌచర్ మొత్తం సున్నా కంటే ఎక్కువగా ఉండాలి
+msg_nothing_to_redeem	రిడీమ్ చేయడానికి ఏమీ లేదు
+msg_till_redeem_cleared	టిల్‌లో ఎంచుకున్న రిడీమ్ తీసివేయబడింది
+msg_not_allowed_wallets	వాలెట్‌లను టాప్-అప్ చేయడానికి అనుమతి లేదు
+msg_not_allowed_vouchers	వౌచర్లు జారీ చేయడానికి అనుమతి లేదు
+msg_who_paid	{who} చెల్లించిన {amount}
+msg_who_settled_via	{who}: {method} ద్వారా {amount} తీర్చబడింది
+msg_who_saved_sending	{who}: {amount} సేవ్ అయింది — కౌంటర్‌కు పంపుతోంది
+msg_advance_held	{method} ద్వారా అడ్వాన్స్ {amount} · నిల్వ ఉన్న అడ్వాన్స్ {held}
+msg_paid_debt_cleared	{method} ద్వారా {amount} చెల్లించారు · బాకీ తీరింది · అడ్వాన్స్ {advance}
+msg_settled_via	{method} ద్వారా {amount} తీర్చబడింది
+msg_paid_still_owes	{method} ద్వారా {amount} చెల్లించారు · ఇంకా బాకీ {owes}
+msg_discount_removed	డిస్కౌంట్ తీసివేయబడింది
+msg_add_items_first	ముందుగా ఐటమ్‌లు జోడించండి
+msg_discount_reason	బిల్‌పై డిస్కౌంట్ ఎందుకో రాయండి
+msg_discount_applied	డిస్కౌంట్ {amount} వర్తింపజేయబడింది
+msg_open_table_first	ముందుగా ఒక టేబుల్ తెరవండి
+msg_split_companion	విభజించబడింది — వేరే బిల్లులు: {n}
+msg_fired_course	కోర్సు 1 వంటగదికి పంపబడింది
+msg_firing_course	కోర్సు 1 వంటగదికి పంపుతోంది…
+msg_tap_line_first	ముందుగా టికెట్‌పై ఒక లైన్‌ను నొక్కండి
+msg_line_not_on_order	ఆ లైన్ ఇంకా టేబుల్ ఆర్డర్‌లో లేదు — ముందుగా «పంపు» నొక్కి వంటగదికి పంపండి, లేదా టేబుల్ తెరవండి
+msg_line_held	లైన్ నిలిపి ఉంచబడింది
+msg_holding_line	లైన్ నిలిపి ఉంచుతోంది…
+msg_line_held_fire	లైన్ నిలిపి ఉంచబడింది — «కోర్సు పంపు» నొక్కే వరకు ఇది వంటగది టికెట్‌లో చేరదు
+msg_waiter_call_queued	వెయిటర్ పిలుపు వరుసలో చేరింది
+msg_calling_waiter	వెయిటర్‌ను పిలుస్తోంది…
+msg_waiter_call_clear	వెయిటర్ పిలుపు వరుసలో చేరింది — పెండింగ్‌లో ఉన్న పిలుపులు «ఫ్లోర్» స్క్రీన్‌లోని «స్థానిక పనులు» విభాగంలో కనిపిస్తాయి
+msg_ticket_gone	టికెట్ ఇక లేదు
+msg_ticket_moved_on	టికెట్ తదుపరి దశకు తరలించబడింది
+msg_only_unsent_held	పంపని లైన్‌లను మాత్రమే నిలిపి ఉంచగలరు
+msg_missing_sale	అమ్మకం కనిపించడం లేదు
+msg_sale_not_found	అమ్మకం కనబడలేదు
+msg_selected_sale	అమ్మకం {short} ఎంచుకోబడింది — లైన్‌లు/మొత్తం సవరించి, తర్వాత «సవరణ» నొక్కండి
+msg_not_allowed_amend	అమ్మకాలను సవరించడానికి అనుమతి లేదు
+msg_select_sale_first	ముందుగా ఒక అమ్మకాన్ని ఎంచుకోండి
+msg_amended_on_books	షాప్ పుస్తకాలలో సవరించబడింది · చరిత్ర భద్రంగా ఉంది
+msg_amending	సవరిస్తోంది…
+msg_amended_sale	అమ్మకం సవరించబడింది · రౌండ్ మొత్తం {total} · చరిత్ర భద్రంగా ఉంది
+msg_sale_voided_books	షాప్ పుస్తకాలలో అమ్మకం రద్దు చేయబడింది
+msg_voiding	రద్దు చేస్తోంది…
+msg_sale_voided	అమ్మకం రద్దు చేయబడింది
+msg_sale_voided_by	అమ్మకం రద్దు చేయబడింది · ఆమోదం: {who}
+msg_sale_refunded_books	షాప్ పుస్తకాలలో అమ్మకానికి వాపసు ఇవ్వబడింది
+msg_refunding	వాపసు ఇస్తోంది…
+msg_sale_refunded	అమ్మకానికి వాపసు ఇవ్వబడింది
+msg_sale_refunded_by	అమ్మకానికి వాపసు ఇవ్వబడింది · ఆమోదం: {who}
+msg_no_finished_kot	ఈ రోజు పూర్తయిన KOT #{n} లేదు
+msg_no_ticket_to_recall	తిరిగి పిలవడానికి పూర్తయిన టికెట్ లేదు
+msg_ticket_recalled	టికెట్ తిరిగి పిలవబడింది
+msg_whatsapp_opened	WhatsApp షేర్ తెరవబడింది (పరికరంలో ఇంటర్నెట్ ఐచ్ఛికం)
+msg_sending_whatsapp	WhatsApp లో బిల్ పంపుతోంది…
+msg_open_day_close_first	ముందుగా «రోజు ముగింపు» తెరవండి
+msg_missing_cart_line	కార్ట్ లైన్ కనిపించడం లేదు
+msg_type_or_pick_item	ముందుగా ఐటమ్‌ను టైప్ చేయండి లేదా ఎంచుకోండి
+msg_several_items_called	“{name}” పేరుతో ఒకటి కంటే ఎక్కువ ఐటమ్‌లు ఉన్నాయి — జాబితా నుండి ఎంచుకోండి.
+msg_pick_item_first	ముందుగా ఒక ఐటమ్ ఎంచుకోండి
+msg_item_no_longer_on_order	ఆ ఐటమ్ ఇక ఆర్డర్‌లో లేదు
+msg_no_table_named	“{name}” పేరుతో టేబుల్ లేదు
+msg_cancelled_no_slip	{item} రద్దయింది — «వంటగది» స్క్రీన్‌లో కనిపిస్తుంది; KOT ఆటో-ప్రింట్ ఆఫ్‌లో ఉంది, కాబట్టి రద్దు స్లిప్ లేదు
+msg_cancelled_slip	{item} రద్దయింది — వంటగదికి రద్దు స్లిప్ వెళ్తుంది
+msg_charged_again	{item} మళ్లీ బిల్లులో చేర్చబడింది
+msg_complimentary	{item} ఉచితం (NC)
+msg_moved_to	{item}, {table} కు తరలించబడింది
+msg_print_cancelled_for	{place} కోసం రద్దు స్లిప్ ప్రింట్ అభ్యర్థన
+msg_print_again_for	{place} కోసం KOT మళ్లీ ప్రింట్ అభ్యర్థన
+msg_send_kot_then_print	ముందుగా «పంపు» నొక్కి కొత్త ఐటమ్‌లను వంటగదికి పంపండి, తర్వాత «బిల్ ప్రింట్» నొక్కండి
+msg_kot_on_its_way	వంటగది టికెట్ ఇంకా షాప్ పరికరానికి చేరుతోంది — అది చేరిన తర్వాత «బిల్ ప్రింట్» నొక్కండి
+msg_bill_printed_customer	బిల్ ప్రింట్ అయింది — కస్టమర్ చెల్లించినప్పుడు చెల్లింపు తీసుకోండి
+msg_merged_into	{table} తో కలపబడింది
+msg_moved_to_table	{table} కు తరలించబడింది
+msg_no_modifier_there	అక్కడ అదనపు ఎంపిక లేదు
+msg_modifier_removed	{label} తీసివేయబడింది
+msg_only_in_stock	{item} నిల్వలో {left} మాత్రమే ఉన్నాయి
+msg_charging	చెల్లింపు నమోదవుతోంది — ఒక్క క్షణం
+msg_nothing_to_undo	వెనక్కి తీసుకోవడానికి ఏమీ లేదు
+msg_sale_undone_books	షాప్ పుస్తకాలలో అమ్మకం వెనక్కి తీసుకోబడింది
+msg_undoing	వెనక్కి తీసుకుంటోంది…
+msg_undone	వెనక్కి తీసుకోబడింది: {id}
+msg_sale_undone_cart	అమ్మకం వెనక్కి తీసుకోబడింది — కార్ట్ పునరుద్ధరించబడింది
+msg_rounded_negative	రౌండ్ మొత్తం ప్రతికూలంగా ఉండకూడదు
+msg_zero_sales_off	«సెట్టింగ్‌లు» విభాగంలో సున్నా విలువ అమ్మకాలు ఆఫ్ చేయబడ్డాయి
+msg_rounded_equals_applied	రౌండ్ మొత్తం, వర్తింపు మొత్తానికి సమానం
+msg_totals_line	అసలు {actual} · వర్తింపు {applied} · రౌండ్ మొత్తం {rounded} · రౌండింగ్ {round}
+msg_unit_price_set	యూనిట్ ధర సెట్ అయింది · లైన్ {total}
+msg_line_applied	లైన్: వర్తింపు {applied} · అసలు {actual} · @ {unit} మారలేదు
+msg_discount_range	డిస్కౌంట్ 0 నుండి 100 % మధ్య ఉండాలి
+msg_discount_format	డిస్కౌంట్‌ను 10% లేదా 50 లాగా టైప్ చేయండి
+msg_discount_positive	డిస్కౌంట్ 0 కంటే ఎక్కువగా ఉండాలి
+msg_not_on_menu_now	{item} ప్రస్తుతం మెనూలో లేదు
+msg_sold_out	{item} అమ్ముడైపోయినట్లు గుర్తించబడింది
+msg_negative_price	{item}: ధర ప్రతికూలంగా ఉంది — «మెను & ఐటమ్‌లు» స్క్రీన్‌లో సరిచేయండి
+msg_out_of_stock	{item} నిల్వలో లేదు
+msg_already_sent_cancel	ఇప్పటికే వంటగదికి పంపబడింది — టికెట్ నుండి రద్దు చేయండి
+msg_unit_price_negative	యూనిట్ ధర ప్రతికూలంగా ఉండకూడదు
+msg_modifier_name_required	అదనపు ఎంపిక పేరు అవసరం
+msg_pick_at_most	{group}: గరిష్టంగా {n} ఎంచుకోండి
+msg_pick_n	{dish}: {group} ఎంచుకోండి
+msg_line_applied_negative	లైన్ వర్తింపు మొత్తం ప్రతికూలంగా ఉండకూడదు
+msg_quantity_positive	పరిమాణం > 0 ఉండాలి
+msg_total_negative	మొత్తం ప్రతికూలంగా ఉండకూడదు
+msg_sale_total_negative	అమ్మకం మొత్తం ప్రతికూలంగా ఉండకూడదు
+msg_needs_approval	{action}: మేనేజర్ ఆమోదం అవసరం — యజమాని లేదా మేనేజర్ PIN నమోదు చేయండి
+msg_not_allowed_for	{action}: {who} కు అనుమతి లేదు — యజమానిని లేదా మేనేజర్‌ను అడగండి
+msg_right_settle	చెల్లింపు తీసుకోవడం
+msg_right_cancel_sent	వంటగదికి వెళ్లిన ఐటమ్‌ను రద్దు చేయడం
+msg_right_complimentary	ఐటమ్‌ను ఉచితంగా ఇవ్వడం (NC)
+msg_right_move_table	టేబుళ్లను తరలించడం లేదా కలపడం
+msg_right_reprint	బిల్‌ను మళ్లీ ప్రింట్ చేయడం
+msg_right_discount	డిస్కౌంట్ ఇవ్వడం
+msg_table_not_found	టేబుల్ కనబడలేదు
+msg_kitchen_not_allowed	వంటగదిని ఉపయోగించడానికి అనుమతి లేదు: {name}
+msg_tables_kitchen_off	వంటగది టికెట్లు పంపడానికి «సెట్టింగ్‌లు» విభాగంలో «టేబుళ్లు & కిచెన్» ఆన్ చేయండి
+msg_nothing_new_to_send	పంపడానికి కొత్తది ఏమీ లేదు — ముందుగా ఐటమ్‌లను నొక్కండి
+msg_no_combo_scheme	ఆ ఐటమ్‌కు స్థిర కాంబో పథకం లేదు
+msg_combo_item_not_found	కాంబో ఐటమ్ కనబడలేదు
+msg_cancel_reason	ఎందుకు రద్దు చేస్తున్నారో రాయండి (ఉదా. అతిథి మనసు మార్చుకున్నారు, నిల్వ లేదు)
+msg_already_cancelled	ఇప్పటికే రద్దయింది
+msg_cancel_qty_range	1 నుండి పంపిన పరిమాణం వరకు రద్దు చేయండి
+msg_mark_sent_first	ముందుగా పంపిన ఒకటి లేదా ఎక్కువ వంటకాలను గుర్తించండి
+msg_item_already_cancelled	{item} ఇప్పటికే రద్దయింది
+msg_marked_same_order	గుర్తించిన వంటకాలు ఒకే తెరిచిన ఆర్డర్‌లో ఉండాలి
+msg_invalid_line_total	లైన్ మొత్తం చెల్లదు
+msg_cancelled_not_on_bill	రద్దయిన ఐటమ్ బిల్‌లో ఉండదు
+msg_nc_reason	ఎందుకు ఉచితమో రాయండి (ఉదా. యజమాని అతిథి, ఆలస్యమైన ఆహారం)
+msg_pick_items_move	తరలించాల్సిన ఐటమ్‌లను ఎంచుకోండి
+msg_pick_different_table	వేరే టేబుల్ ఎంచుకోండి
+msg_move_one_table	ఒకసారి ఒక టేబుల్ నుండి మాత్రమే ఐటమ్‌లను తరలించండి
+msg_pick_items_split	వేరే బిల్లు కోసం ఐటమ్‌లను ఎంచుకోండి
+msg_table_no_open_bill	ఆ టేబుల్‌కు తెరిచిన బిల్ లేదు
+msg_leave_one_item	ఈ బిల్‌లో కనీసం ఒక ఐటమ్ ఉంచండి
+msg_table_no_running	ఆ టేబుల్‌లో నడుస్తున్న ఆర్డర్ లేదు
+msg_table_running_merge	ఆ టేబుల్‌లో ఆర్డర్ నడుస్తోంది — రెండు టేబుళ్లను కలపడానికి «దీనితో కలుపు» ఉపయోగించండి
+msg_merge_into_running	ఆ టేబుల్ ఖాళీగా ఉంది — «ఇక్కడికి తరలించు» ఉపయోగించండి, లేదా నడుస్తున్న టేబుల్‌పై «దీనితో కలుపు» ఉపయోగించండి
+msg_table_open_bill_settle	ఈ టేబుల్‌కు తెరిచిన బిల్ ఉంది — ముందుగా దాని చెల్లింపు తీసుకోండి
+msg_nothing_on_table_bill	ఈ టేబుల్ బిల్‌లో ఏమీ లేదు
+msg_unsent_table	ఈ టేబుల్‌లోని {unsent} వంటకం(లు) ఇంకా వంటగదికి చేరలేదు — «పంపు» నొక్కి వాటిని పంపండి (లేదా «కోర్సు పంపు» నొక్కండి, లేదా వాటిని తీసివేయండి), తర్వాత «బిల్ ప్రింట్» నొక్కండి
+msg_nothing_on_bill	ఈ బిల్‌లో ఏమీ లేదు
+msg_unsent_order	ఈ ఆర్డర్‌లోని {unsent} వంటకం(లు) ఇంకా వంటగదికి చేరలేదు — «పంపు» నొక్కి వాటిని పంపండి (లేదా వాటిని తీసివేయండి), తర్వాత «బిల్ ప్రింట్» నొక్కండి
+msg_no_running_order_number	నంబర్ ఇవ్వడానికి నడుస్తున్న ఆర్డర్ లేదు
+msg_amounts_negative	మొత్తాలు ప్రతికూలంగా ఉండకూడదు
+msg_not_allowed_opening_cash	ప్రారంభ నగదు సెట్ చేయడానికి అనుమతి లేదు
+msg_opening_cash_saved	ప్రారంభ నగదు {amount} సేవ్ అయింది
+msg_shift_closed_matches	షిఫ్ట్ ముగిసింది — డ్రాయర్ సరిపోయింది
+msg_shift_closed_short	షిఫ్ట్ ముగిసింది — {amount} తక్కువ
+msg_shift_closed_over	షిఫ్ట్ ముగిసింది — {amount} ఎక్కువ
+msg_not_allowed_close_day	రోజును ముగించడానికి అనుమతి లేదు
+msg_day_close_recorded	రోజు ముగింపు నమోదైంది: {time}
+msg_owner_business_day	యజమాని మాత్రమే వ్యాపార రోజును మార్చగలరు
+msg_item_not_found	ఐటమ్ కనబడలేదు
+msg_open_report_first	ముందుగా ఒక నివేదికను తెరవండి
+msg_csv_copied	CSV కాపీ అయింది — మీ స్ప్రెడ్‌షీట్‌లో పేస్ట్ చేయండి
+msg_cloud_unreachable	ఖాయంజో క్లౌడ్‌ను చేరుకోలేకపోతున్నాం — ఇంటర్నెట్ కనెక్షన్ తనిఖీ చేయండి
+msg_ap_paid	AP {amount} చెల్లించబడింది

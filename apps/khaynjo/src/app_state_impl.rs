@@ -292,7 +292,7 @@ impl AppState {
             .data_base
             .clone()
             .or_else(|| store::data_dir().ok())
-            .ok_or_else(|| "No data directory".to_string())?;
+            .ok_or_else(|| "Storage not ready".to_string())?;
         self.data_base = Some(base.clone());
         // Prefer the open shop's printers; install-root only before any books.
         if let Some(store) = self.store.as_ref() {
@@ -316,7 +316,7 @@ impl AppState {
     fn reload_all(&mut self) -> Result<(), String> {
         let _span = stall_span("reload_all");
         if self.store.is_none() {
-            return Err("No store".into());
+            return Err("Storage not ready".into());
         }
         self.today_cache.replace(None);
         // Sales list refreshes below; Day book / Reports / Ops cards must not
@@ -636,7 +636,7 @@ impl AppState {
             return Ok(String::new());
         }
         let actor = self.actor()?;
-        let store = self.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         store.apply_books_op(op, &actor)
     }
 
@@ -650,7 +650,7 @@ impl AppState {
             return Ok(done);
         }
         let actor = self.actor()?;
-        let store = self.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let msg = store.apply_books_op(op, &actor)?;
         let _ = self.reload_all();
         Ok(msg)
@@ -671,7 +671,7 @@ impl AppState {
             self.lan_job("/books", &op, label, done, phone::Follow::Refresh, false)?;
             return Ok(());
         }
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         store.set_nav_hidden_csv(&hidden)?;
         store.set_nav_order_csv(&order)
     }
@@ -691,7 +691,7 @@ impl AppState {
         queued: bool,
     ) -> Result<String, String> {
         let actor = self.actor()?;
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         if !store.client_paired()? {
             return Err("Pair this device with the shop first".into());
         }
@@ -762,7 +762,7 @@ impl AppState {
     /// After Send KOT on the Server — refresh the open order and floor/kitchen
     /// lists without `reload_all` or a snapshot build on the UI thread.
     fn refresh_after_running_order(&mut self, table_id: Option<&str>) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         let db_path = store.db_path().to_path_buf();
         std::thread::Builder::new()
             .name("khaynjo-publish".into())
@@ -1015,7 +1015,7 @@ impl AppState {
         let lines = self
             .store
             .as_ref()
-            .ok_or("No store")?
+            .ok_or("Storage not ready")?
             .running_order(table_id)?
             .map(|o| o.to_cart_lines())
             .unwrap_or_default();
@@ -1098,7 +1098,7 @@ impl AppState {
             self.cart.lines = to_seat;
             return Ok(());
         }
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         store.seat_unsent_lines(table_id, &to_seat, &actor)?;
         Ok(())
     }
@@ -1207,7 +1207,7 @@ impl AppState {
             _ => None,
         };
         let skip_reload = net::running_action_skips_full_reload(&action);
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         let pin = Some(approval_pin).filter(|p| !p.trim().is_empty());
         let done = net::apply_running_action(store, &actor, pin, &action)?;
         // Cancel slip / fired course: paper once the books have it. A
@@ -2067,7 +2067,7 @@ impl AppState {
     }
 
     fn refresh_inventory_text(&mut self) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         let mut lines = store.ops_panel_text().unwrap_or_default();
         let movements = store.list_stock_movements(12)?;
         if !movements.is_empty() {
@@ -2095,7 +2095,7 @@ impl AppState {
     /// Today's cash-up, with the last recorded close underneath it so the owner
     /// can tell a fresh day from one already signed off.
     fn refresh_day_close_text(&mut self) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         let mut text = store.day_close_summary()?;
         match store.last_day_close_at()? {
             Some(at) => {
@@ -2110,7 +2110,7 @@ impl AppState {
 
     /// Books home: money in/out, AR/AP, cash vs bank (not sales-only day close).
     fn refresh_books_overview(&mut self) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         let o = store.books_overview()?;
         self.day_close_text = Store::books_overview_text_from(&o);
         self.till_balance_label = store
@@ -2123,7 +2123,7 @@ impl AppState {
 
     /// Floor ops strip (open calls / waitlist) — separate from Inventory body.
     fn refresh_floor_ops_text(&mut self) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         self.floor_ops_text = store.ops_panel_text().unwrap_or_default();
         Ok(())
     }
@@ -2140,7 +2140,7 @@ impl AppState {
 
     /// Load the bank-books body for [`Self::books_report_kind`] into `day_close_text`.
     fn load_books_report(&mut self) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let lens = self.report_day_lens;
         self.day_close_text = match self.books_report_kind {
             BooksReportKind::Today => store.books_report_today_for_mode(lens.as_mode())?,
@@ -2157,7 +2157,7 @@ impl AppState {
     }
 
     fn refresh_branches_text(&mut self) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or("No store")?;
+        let store = self.store.as_ref().ok_or("Storage not ready")?;
         let org = store.org_name()?;
         let branches = store.list_branches()?;
         let active_id = store.active_branch_id()?;
@@ -2473,6 +2473,12 @@ impl AppState {
         locale::t_overlay(&self.locale.language, key, tmpl.label_overrides)
     }
 
+    /// A status or error message as this person reads it, with the English
+    /// it was written in (`locale::shown_message`).
+    fn shown(&self, msg: &str) -> locale::Shown {
+        locale::shown_message(&self.locale.language, msg)
+    }
+
     /// Reset the order desk for the next order: empty cart, no table or
     /// customer attached. Called after a bill is paid / a KOT is sent.
     fn clear_order_desk(&mut self) {
@@ -2567,7 +2573,7 @@ impl AppState {
     /// account, and the Owner signing in again links it again. Tested
     /// without a Makepad `Cx`.
     fn sign_out_cloud_on_this_device(&mut self) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let books = store.db_path().to_path_buf();
         let signed_in = cloud_auth::load_session(&books).is_some();
         let linked = store
@@ -2791,7 +2797,7 @@ impl AppState {
     }
 
     fn refresh_counter_drafts(&mut self) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let mut cards = Vec::new();
         for d in store.list_open_counter_drafts()? {
             let snap = &d.snapshot;
@@ -2850,14 +2856,14 @@ impl AppState {
             self.pull_from_server();
             return Ok(());
         }
-        let store = self.store.as_mut().ok_or_else(|| "No store".to_string())?;
+        let store = self.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
         let _draft = store.park_counter_draft_from_snapshot(existing.as_deref(), snap, &actor)?;
         self.active_counter_draft_id = None;
         Ok(())
     }
 
     fn resume_counter_draft(&mut self, id: &str) -> Result<(), String> {
-        let store = self.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let draft = store
             .get_counter_draft(id)?
             .ok_or_else(|| self.t("drafts_gone"))?;
@@ -2892,7 +2898,7 @@ impl AppState {
             let _ = self.refresh_counter_drafts();
             return Ok(done);
         }
-        let store = self.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         store.discard_counter_draft(id, &actor)?;
         if self.active_counter_draft_id.as_deref() == Some(id) {
             self.clear_order_desk();

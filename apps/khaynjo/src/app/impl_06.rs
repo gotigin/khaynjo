@@ -370,7 +370,7 @@ impl App {
             let st = app_state().lock().unwrap();
             st.data_base
                 .clone()
-                .ok_or_else(|| "No data directory".to_string())?
+                .ok_or_else(|| "Storage not ready".to_string())?
         };
         server_new_job(base, name.to_string());
         self.paint_role_open_busy_chrome(cx);
@@ -388,7 +388,7 @@ impl App {
             (
                 st.data_base
                     .clone()
-                    .ok_or_else(|| "No data directory".to_string())?,
+                    .ok_or_else(|| "Storage not ready".to_string())?,
                 st.device_role != DeviceRole::Server,
             )
         };
@@ -576,7 +576,7 @@ impl App {
             }
             st.data_base
                 .clone()
-                .ok_or_else(|| "No data directory".to_string())
+                .ok_or_else(|| "Storage not ready".to_string())
         })();
         match job {
             Ok(base) => {
@@ -876,7 +876,7 @@ impl App {
             let st = app_state().lock().unwrap();
             st.data_base
                 .clone()
-                .ok_or_else(|| "No data directory".to_string())?
+                .ok_or_else(|| "Storage not ready".to_string())?
         };
         let target = local_servers::server_db_path(&base, server_id);
         // Prove Owner while the books file is still open / unlockable.
@@ -1018,7 +1018,7 @@ impl App {
         };
         let Some(base) = base else {
             // Never call set_status while holding app_state (deadlock).
-            self.set_status(cx, "No data directory");
+            self.set_status(cx, "Storage not ready");
             return;
         };
         client_mode_job(base);
@@ -1544,7 +1544,7 @@ impl App {
                                 }
                             });
                     } else {
-                        self.finish_pair_failed(cx, attempt, "No store".into());
+                        self.finish_pair_failed(cx, attempt, "Storage not ready".into());
                     }
                 }
             }
@@ -1696,12 +1696,15 @@ impl App {
             for answer in answers {
                 match answer.reply {
                     Err(e) => {
-                        // The Server's own words, said about what it was.
-                        said = Some(if e.is_offline() {
-                            format!("{} — {e}", answer.label)
-                        } else {
-                            format!("{}: {e}", answer.label)
-                        });
+                        // The Server's own words, said about what it was: the
+                        // request's name and the reason, each read on its own.
+                        let sep = if e.is_offline() { " — " } else { ": " };
+                        said = Some(locale::shown_failure(
+                            &st.locale.language,
+                            &answer.label,
+                            sep,
+                            &e.to_string(),
+                        ));
                         if e.code() == "pair_again" {
                             st.client_paired = false;
                         }
@@ -1720,7 +1723,7 @@ impl App {
                         // table to Bill, the paper did not come out.
                         if !mine.is_empty() && answer.follow == phone::Follow::BillText {
                             receipt = reply["text"].as_str().map(str::to_string);
-                            said = Some(format!("{} · {BILL_ON_TABLE_NO_PAPER}", mine.join("; ")));
+                            said = Some(st.shown(&format!("{} · {BILL_ON_TABLE_NO_PAPER}", mine.join("; "))));
                             continue;
                         }
                         for problem in mine {
@@ -1749,7 +1752,7 @@ impl App {
                             }
                             st.last_receipt = slip.to_string();
                         }
-                        said = Some(status);
+                        said = Some(st.shown(&status));
                         match answer.follow {
                             phone::Follow::Refresh => {}
                             phone::Follow::Quiet => said = None,
@@ -1761,7 +1764,7 @@ impl App {
                             }
                             phone::Follow::Sale => {
                                 if let Ok(sale) = serde_json::from_value::<Sale>(reply) {
-                                    said = Some(format!("Billed {} · {}", sale.invoice_no, answer.done));
+                                    said = Some(st.shown(&format!("Billed {} · {}", sale.invoice_no, answer.done)));
                                     snack = Some((sale.id, answer.done));
                                 }
                             }
@@ -1772,8 +1775,16 @@ impl App {
             st.lan_shown = phone::link_state();
         }
         if !paper.is_empty() {
-            let base = said.take().unwrap_or_default();
-            said = Some(format!("{base} · paper: {}", paper.join("; ")));
+            // The printer's own words stay as they came.
+            let paper = format!("paper: {}", paper.join("; "));
+            let base = said.take().unwrap_or(locale::Shown {
+                english: String::new(),
+                text: String::new(),
+            });
+            said = Some(locale::Shown {
+                english: format!("{} · {paper}", base.english),
+                text: format!("{} · {paper}", base.text),
+            });
         }
         // Reload outside the answer loop so a long SQL pass does not nest
         // under other UI work holding `app_state` (felt like a Client freeze).
@@ -1798,8 +1809,8 @@ impl App {
             st.selected_table_id = Some(tid.clone());
             let _ = st.load_table_cart(&tid);
         }
-        if let Some(msg) = said {
-            self.set_status(cx, msg);
+        if let Some(shown) = said {
+            self.show_shown(cx, shown);
         }
         {
             // A bill's own text beats the status on the receipt line.
@@ -1853,7 +1864,7 @@ impl App {
             return;
         }
         if pin.len() < 4 {
-            self.set_status(cx, "Enter at least 4 digits, then OK");
+            self.set_status(cx, "Enter at least 4 digits, then Unlock");
             return;
         }
 
@@ -1861,7 +1872,7 @@ impl App {
         if !owner_setup_complete {
             let result = (|| -> Result<Option<PendingCloudLink>, String> {
                 let mut st = app_state().lock().unwrap();
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let member = store.complete_owner_setup(&pin)?;
                 let _ = store.set_active_session_staff_id(Some(&member.id));
                 st.owner_setup_complete = true;
@@ -1905,7 +1916,7 @@ impl App {
         if pin_reset {
             let result = (|| -> Result<Option<PendingCloudLink>, String> {
                 let mut st = app_state().lock().unwrap();
-                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let member = store.complete_pin_reset(&pin)?;
                 let _ = store.set_active_session_staff_id(Some(&member.id));
                 let held = st.unlock(member.clone(), true);
@@ -2014,7 +2025,7 @@ impl App {
                         ),
                         Err(e) => (Err(e), None),
                     },
-                    None => (Err("No store".into()), None),
+                    None => (Err("Storage not ready".into()), None),
                 }
             };
             self.finish_unlock(cx, auth, lock_as_owner, note, true);
@@ -2040,7 +2051,7 @@ impl App {
                         }
                     }
                 }
-                None => Err("No store".into()),
+                None => Err("Storage not ready".into()),
             }
         };
         // An emergency unlock links nothing: a cloud sign-in that was waiting
@@ -2238,7 +2249,7 @@ impl App {
             if st.pin_reset_required {
                 return Err("Owner must set a new PIN first".into());
             }
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             // Emergency PIN may be typed in the password field (same digits).
             let member = match store.try_duress_unlock(&password)? {
                 Some(owner) => owner,
@@ -2747,7 +2758,7 @@ impl App {
             if st.pin_reset_required {
                 return Err("Owner must set a new PIN first".into());
             }
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             let books = store.db_path().to_path_buf();
             let linked = store.cloud_firebase_uid().ok().flatten().unwrap_or_default();
             let owner_unlocked = st.session.as_ref().is_some_and(|m| m.is_owner());
@@ -2825,7 +2836,7 @@ impl App {
                 .store
                 .as_ref()
                 .map(|s| s.db_path().to_path_buf())
-                .ok_or_else(|| "No store".to_string())?;
+                .ok_or_else(|| "Storage not ready".to_string())?;
             cloud_auth::save_session(&db_path, &bootstrap.session)?;
             // Continuous sync loop (lease heartbeat + push/pull) while signed in.
             ensure_cloud_sync_loop(db_path.clone());
@@ -2960,7 +2971,7 @@ impl App {
     fn open_upi_qr_modal(&mut self, cx: &mut Cx) {
         let result = (|| -> Result<(String, String, Vec<u8>), String> {
             let st = app_state().lock().unwrap();
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             let vpa = store.upi_vpa()?;
             let payee = store.upi_payee()?;
             let amount = {
@@ -3734,7 +3745,7 @@ impl App {
                 .clone()
                 .ok_or_else(|| st.t("floor_layout_pick"))?;
             let actor = st.actor()?;
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             store.set_table_layout(&tid, x, y, w, h, &actor)?;
             st.tables = store.list_tables()?;
             Ok(())
@@ -3773,7 +3784,7 @@ impl App {
                 .clone()
                 .ok_or_else(|| st.t("floor_layout_pick"))?;
             let actor = st.actor()?;
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             store.set_table_layout(&tid, x.max(0.0), y, w, h, &actor)?;
             st.tables = store.list_tables()?;
             Ok(())
@@ -3809,15 +3820,15 @@ impl App {
                 st.picking_table = false;
                 st.picking_from_table_id = None;
                 st.load_table_cart(&t.id)?;
-                st.status = format!("{} — add items and Send KOT, or Print bill / Take payment", t.name);
+                st.status = format!("{} — add items and send them to the kitchen, or Print bill / Take payment", t.name);
             } else {
                 // Floor from nav: open that table's Server ticket as-is.
                 st.picking_from_table_id = None;
                 st.load_table_cart(&t.id)?;
                 st.status = if st.cart.is_empty() {
-                    format!("{} — tap items, then Send KOT", t.name)
+                    format!("{} — tap items, then send them to the kitchen", t.name)
                 } else {
-                    format!("{} — add items and Send KOT, or Print bill / Take payment", t.name)
+                    format!("{} — add items and send them to the kitchen, or Print bill / Take payment", t.name)
                 };
             }
             Ok(Some(picking))
@@ -3869,7 +3880,7 @@ impl App {
                 )?;
                 return Ok(format!("{} — asking the counter for the bill…", table.name));
             }
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             store.request_billing(&table.id, &actor)?;
             st.tables = store.list_tables().unwrap_or_default();
             Ok(done)
@@ -4207,7 +4218,7 @@ impl App {
                 .get(item_id)
                 .cloned()
                 .ok_or_else(|| "Table gone".to_string())?;
-            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
             let order = store
                 .running_order(&table.id)?
                 .ok_or_else(|| format!("{} — no open bill yet", table.name))?;
@@ -4225,7 +4236,7 @@ impl App {
                 // (name / qty×rate / totals) — not one WrapLabel paragraph.
                 self.ui.widget(cx, ids!(floor_bill_text)).set_text(cx, &text);
                 self.ui.view(cx, ids!(floor_bill_view)).set_visible(cx, true);
-                self.set_status(cx, "Bill on screen — Print from the toolbar when ready");
+                self.set_status(cx, "Bill on screen — print it from the printer icon on the table card when ready");
             }
             Err(e) => self.set_status(cx, e),
         }
@@ -4616,7 +4627,7 @@ impl App {
                 .data_base
                 .clone()
                 .or_else(|| store::data_dir().ok())
-                .ok_or_else(|| "No data directory".to_string())?;
+                .ok_or_else(|| "Storage not ready".to_string())?;
             (base, store.db_path().to_path_buf())
         };
         net::stop_server();
@@ -4743,7 +4754,7 @@ impl App {
                 let store = st
                     .store
                     .as_ref()
-                    .ok_or_else(|| "No store".to_string())?;
+                    .ok_or_else(|| "Storage not ready".to_string())?;
                 let db = store.db_path().to_path_buf();
                 return Ok(Some((db, title)));
             }
@@ -4990,7 +5001,7 @@ impl App {
                 };
                 let Some(db) = db else {
                     app_state().lock().unwrap().app_template_settings_import = false;
-                    self.set_status(cx, "No store");
+                    self.set_status(cx, "Storage not ready");
                     self.paint_settings_app_templates(cx);
                     return;
                 };

@@ -186,15 +186,37 @@ fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) 
         .map_err(bad_response)
 }
 
+/// What the shop owner reads when Khaynjo Cloud does not answer at all: no
+/// internet, a name that does not resolve, a refused connection. Sign-in,
+/// the token refresh and the sync line all say it (`msg_cloud_unreachable`
+/// translates it).
+pub const CLOUD_UNREACHABLE: &str = "Can't reach Khaynjo Cloud — check the internet connection";
+
+/// [`CLOUD_UNREACHABLE`] for a request that got no answer. What went wrong
+/// goes to the device log for support, never to the screen: the raw error
+/// spells out the request URL.
+pub fn unreachable(what: &str, t: &ureq::Transport) -> String {
+    let host = t.url().and_then(|u| u.host_str()).unwrap_or("-");
+    let detail = t.message().unwrap_or("");
+    crate::diag::warn(
+        crate::diag::Cat::Sync,
+        "cloud_unreachable",
+        format!("{what}: {} at {host} {detail}", t.kind()),
+    );
+    CLOUD_UNREACHABLE.to_string()
+}
+
 fn map_ureq_err(e: ureq::Error, env_hint: &str) -> CloudError {
     match e {
         ureq::Error::Status(code, r) => {
             cloud_error_from_status(code, &r.into_string().unwrap_or_default())
         }
-        other => CloudError {
+        ureq::Error::Transport(t) => CloudError {
             http: 0,
             code: "unreachable".into(),
-            message: format!("Cloud API unreachable ({other}). Check {env_hint}."),
+            // A development build talks to the local API: its log names
+            // the setting that points the app elsewhere.
+            message: unreachable(&format!("cloud api ({env_hint})"), &t),
         },
     }
 }
@@ -514,6 +536,24 @@ mod tests {
     #[test]
     fn api_base_trims_slash() {
         assert!(!api_base().ends_with('/'));
+    }
+
+    /// No answer from the cloud: the shop owner reads that it cannot be
+    /// reached, in their language, and never the URL or a developer setting.
+    #[test]
+    fn a_cloud_that_does_not_answer_reads_as_plain_words() {
+        let port = {
+            let gone = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            gone.local_addr().unwrap().port()
+        };
+        let e = ureq::get(&format!("http://127.0.0.1:{port}/v1/me")).call().unwrap_err();
+        let err = map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV);
+        assert_eq!(err.code, "unreachable");
+        assert_eq!(err.message, CLOUD_UNREACHABLE);
+        assert_eq!(String::from(err), CLOUD_UNREACHABLE, "the sync line shows this");
+        let de = crate::locale::shown_message("de", CLOUD_UNREACHABLE);
+        assert_ne!(de.text, CLOUD_UNREACHABLE, "a message the packs translate");
+        assert_eq!(de.english, CLOUD_UNREACHABLE);
     }
 
     #[test]

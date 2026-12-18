@@ -20,13 +20,13 @@ FNR == 1 { depth=0; guard=0; guarddepth=0; guardline=0 }
   # sync_* / paint_* / show_* repaint helpers lock app_state() too (Settings
   # Standard size and Moklanjo Settings hub hung this way, 2026-11-07).
   # paint_choice_pair only flips two faces and never locks.
-  if (guard && line ~ /self\.(sync_[a-z_]+|paint_[a-z_]+|set_status|show_(warn|ok|snack)|go|go_peer)\(cx/ && line !~ /self\.paint_choice_pair\(/ && depth >= guarddepth) {
+  if (guard && line ~ /self\.(sync_[a-z_]+|paint_[a-z_]+|set_status|show_(warn|ok|snack|error|kind|work_status|shown)|put_(status_line|snack)|go|go_peer)\(cx/ && line !~ /self\.paint_choice_pair\(/ && depth >= guarddepth) {
     printf "FLAG %s:%d (guard from %d): %s\n", FILENAME, FNR, guardline, line; flags++
   }
   # app_t() locks app_state() for the language: under a live guard it
   # deadlocks too (Menu template download froze Khaynjo, 2026-11-13). Use
   # st.t() while holding the guard.
-  if (guard && line ~ /(^|[^_.a-z])app_t\(/ && depth >= guarddepth) {
+  if (guard && line ~ /(^|[^_.a-z])(app_t|app_shown)\(/ && depth >= guarddepth) {
     printf "FLAG %s:%d (guard from %d): %s\n", FILENAME, FNR, guardline, line; flags++
   }
   # Re-aiming the SMS worker waits for its look at the books to end (up to

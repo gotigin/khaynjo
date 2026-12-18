@@ -1517,3 +1517,279 @@ shop_ready	Το μαγαζί είναι έτοιμο — τα βιβλία σα�
 cloud_sign_out_shop_device	Αποσυνδέστε το μαγαζί στη συσκευή του μαγαζιού
 cloud_sign_out_owner_only	Μόνο ο Ιδιοκτήτης μπορεί να αποσυνδέσει αυτό το μαγαζί από το cloud του Khaynjo
 cloud_sign_out_nothing	Αυτό το μαγαζί δεν είναι συνδεδεμένο στο cloud του Khaynjo
+msg_storage_not_ready	Η βάση δεδομένων δεν είναι έτοιμη
+msg_storage_restart	Η βάση δεδομένων δεν είναι έτοιμη — κάντε επανεκκίνηση της εφαρμογής
+msg_staff_name_needed	Γράψτε όνομα προσωπικού ή όνομα χρήστη, ή διαλέξτε από τη λίστα
+msg_username_shared	Πολλά άτομα έχουν το ίδιο όνομα χρήστη — διορθώστε τις συνδέσεις στην Ομάδα
+msg_several_named	Πολλά άτομα με το όνομα «{name}» — διαλέξτε από τη λίστα ή χρησιμοποιήστε το όνομα χρήστη τους
+msg_several_matches	Πολλά αποτελέσματα για «{name}» — διαλέξτε από τη λίστα ή γράψτε το όνομα χρήστη
+msg_no_staff_matching	Κανένα μέλος του προσωπικού δεν ταιριάζει με «{name}»
+msg_extra_tills_lan_failed	Επιπλέον ταμεία ενεργά, αλλά η ακρόαση στο LAN απέτυχε: {error}
+msg_extra_tills_on	Επιπλέον ταμεία ενεργά · κωδικός ζευγαρώματος {code}
+msg_extra_tills_off	Επιπλέον ταμεία ανενεργά — αυτή η συσκευή κρατά ακόμη τα βιβλία του μαγαζιού
+msg_pair_type_address	Γράψτε τη διεύθυνση της συσκευής του μαγαζιού και τον κωδικό ζευγαρώματός της
+msg_the_shop	το μαγαζί
+msg_paired_with	Ζευγαρώθηκε με {name} — συνδεθείτε με το PIN σας στο μαγαζί
+msg_pin_wait	Πάρα πολλά λάθος PIN — περιμένετε {secs} δευτ. και δοκιμάστε ξανά
+msg_pin_min_digits	Βάλτε τουλάχιστον 4 ψηφία και μετά πατήστε «Ξεκλείδωμα»
+msg_new_owner_pin_welcome	Ορίστηκε νέο PIN Ιδιοκτήτη — καλώς ήρθατε ξανά, {name}
+msg_checking_pin	Έλεγχος του PIN σας με το μαγαζί…
+msg_offline_orders_wait	Εκτός σύνδεσης — οι παραγγελίες περιμένουν σε αυτή τη συσκευή μέχρι να επανέλθει το Wi‑Fi
+msg_cant_reach_server	Δεν υπάρχει σύνδεση με τον server του μαγαζιού — ελέγξτε το Wi‑Fi (ή ξεκλειδώστε μία φορά ενώ υπάρχει σύνδεση, ώστε η συσκευή να θυμάται το PIN σας)
+msg_not_signed_in_here	{error} — και αυτό το άτομο δεν έχει συνδεθεί ποτέ σε αυτή τη συσκευή
+msg_pair_before_selling	Ζευγαρώστε με τη συσκευή του μαγαζιού πριν πουλήσετε
+msg_welcome_finish_setup	Καλώς ήρθατε, {name} — ολοκληρώστε τη ρύθμιση του μαγαζιού
+msg_welcome_note	Καλώς ήρθατε, {name} · {note}
+msg_welcome	Καλώς ήρθατε, {name}
+msg_pins_locked_for	Πάρα πολλά λάθος PIN — κλείδωμα για {secs} δευτ.
+msg_wrong_owner_pin	Λάθος PIN Ιδιοκτήτη — υπόλοιπες προσπάθειες: {left}
+msg_add_staff_first	Προσθέστε πρώτα προσωπικό στην Ομάδα ή ξεκλειδώστε ως Ιδιοκτήτης
+msg_selected_staff	το επιλεγμένο άτομο
+msg_wrong_pin_for	Λάθος PIN για {who} — υπόλοιπες προσπάθειες: {left}
+msg_owner_new_pin_first	Ο Ιδιοκτήτης πρέπει πρώτα να ορίσει νέο PIN
+msg_wrong_login	Λάθος όνομα χρήστη ή κωδικός πρόσβασης
+msg_pair_this_device_first	Ζευγαρώστε πρώτα αυτή τη συσκευή με το μαγαζί
+msg_unlock_with_pin_first	Ξεκλειδώστε πρώτα με PIN
+msg_unlock_first	Ξεκλειδώστε πρώτα
+msg_extra_till_refused	{what}: μόνο στη συσκευή του μαγαζιού — αυτό είναι επιπλέον ταμείο
+msg_forgot_server	Η συσκευή ξέχασε τον Server — ζευγαρώστε ξανά για να πουλάτε
+msg_pair_first	Ζευγαρώστε πρώτα
+msg_client_not_paired	Αυτό το ταμείο (Client) δεν είναι ζευγαρωμένο με Server — συνδεθείτε πρώτα
+msg_cloud_something_wrong	Κάτι πήγε στραβά.
+msg_cloud_weak_password	Χρησιμοποιήστε κωδικό πρόσβασης με τουλάχιστον 6 χαρακτήρες.
+msg_cloud_email_used	Αυτό το email χρησιμοποιείται ήδη από άλλον λογαριασμό.
+msg_cloud_no_account	Δεν υπάρχει λογαριασμός με αυτό το email. Πατήστε «Συνεχίζω» για να δημιουργήσετε έναν ή χρησιμοποιήστε άλλον τρόπο.
+msg_cloud_wrong_password	Λάθος email ή κωδικός πρόσβασης.
+msg_cloud_too_many	Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά αργότερα.
+msg_cloud_disabled	Αυτός ο λογαριασμός είναι απενεργοποιημένος.
+msg_cloud_method_off	Αυτός ο τρόπος σύνδεσης δεν είναι ακόμη ενεργός.
+msg_cloud_enter_email	Βάλτε μια διεύθυνση email.
+msg_cloud_enter_password	Βάλτε τον κωδικό πρόσβασής σας.
+msg_cloud_link_copied	Ο σύνδεσμος αντιγράφηκε — επικολλήστε τον στο πρόγραμμα περιήγησης: {link}
+msg_cloud_no_browser_yet	Το άνοιγμα προγράμματος περιήγησης δεν είναι ακόμη διαθέσιμο σε αυτή τη συσκευή.
+msg_cloud_no_browser	Δεν μπορεί να ανοίξει πρόγραμμα περιήγησης σε αυτή τη συσκευή.
+msg_cloud_phone_format	Βάλτε τον αριθμό τηλεφώνου με τον κωδικό χώρας, π.χ. +91 98765 43210.
+msg_cloud_code_wrong	Ο κωδικός δεν είναι σωστός. Ελέγξτε το SMS και δοκιμάστε ξανά.
+msg_cloud_code_expired	Ο κωδικός έληξε. Στείλτε νέο.
+msg_cloud_codes_quota	Στάλθηκαν πάρα πολλοί κωδικοί. Δοκιμάστε ξανά αργότερα.
+msg_cloud_email_other_method	Αυτό το email έχει ήδη λογαριασμό Khaynjo με άλλον τρόπο σύνδεσης. Συνδεθείτε με εκείνον τον τρόπο.
+msg_cloud_provider_rejected	Η απάντηση του παρόχου δεν έγινε δεκτή. Δοκιμάστε ξανά.
+msg_cloud_not_finished	Η σύνδεση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.
+msg_cloud_phone_unavailable	Η σύνδεση με τηλέφωνο δεν είναι ακόμη διαθέσιμη σε αυτή την έκδοση.
+msg_cloud_code_not_sent	Δεν ήταν δυνατή η αποστολή του κωδικού.
+msg_cloud_cancelled	Η σύνδεση ακυρώθηκε.
+msg_cloud_timed_out	Ο χρόνος σύνδεσης έληξε. Δοκιμάστε ξανά.
+msg_cloud_answer_mismatch	Η απάντηση σύνδεσης δεν ταίριαξε. Δοκιμάστε ξανά.
+msg_cloud_provider_refused	Ο πάροχος αρνήθηκε: {why}
+msg_cloud_provider_not_set_up	Η σύνδεση με {provider} δεν έχει ρυθμιστεί σε αυτή την έκδοση.
+msg_cloud_provider_unavailable	Η σύνδεση με {provider} δεν είναι διαθέσιμη σε αυτή την έκδοση.
+msg_cloud_provider_not_allowed	Η σύνδεση με {provider} δεν επιτράπηκε: {why}
+msg_not_allowed_order	Δεν επιτρέπεται η λήψη παραγγελιών
+msg_one_taken_off	{item}: αφαιρέθηκε ένα
+msg_taken_off_order	{item}: αφαιρέθηκε από την παραγγελία
+msg_item_added	{item}: προστέθηκε
+msg_item_added_no_price	Προστέθηκε: {item} · δεν έχει ακόμη τιμή — ορίστε τη στο Μενού
+msg_missing_item	Το είδος δεν υπάρχει πλέον
+msg_table_add_items	{table} — προσθέστε είδη και στείλτε τα στην κουζίνα («Αποστολή»), ή «Εκτύπωση λογαριασμού» / «Είσπραξη»
+msg_table_tap_items	{table} — αγγίξτε είδη και μετά στείλτε τα στην κουζίνα («Αποστολή»)
+msg_table_gone	Το τραπέζι δεν υπάρχει πλέον
+msg_payment_pending	{table} — εκκρεμεί πληρωμή. Εισπράξτε στο ταμείο· το τραπέζι ελευθερώνεται όταν καταχωριστεί η πληρωμή
+msg_bill_request_for	Αίτημα λογαριασμού για {table}
+msg_asking_for_bill	{table} — ζητείται ο λογαριασμός από το ταμείο…
+msg_reprint_not_allowed	Δεν επιτρέπεται η επανεκτύπωση του λογαριασμού — ρωτήστε τον Ιδιοκτήτη
+msg_print_bills_not_allowed	Δεν επιτρέπεται η εκτύπωση λογαριασμών — ρωτήστε τον Ιδιοκτήτη
+msg_bill_printed_guests	Ο λογαριασμός τυπώθηκε — κάντε είσπραξη όταν πληρώσουν οι επισκέπτες
+msg_printing_at_counter	Εκτύπωση του λογαριασμού στο ταμείο…
+msg_bill_not_printed	Ο λογαριασμός δεν τυπώθηκε ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — δεν υπάρχει ακόμη ανοιχτός λογαριασμός
+msg_bill_on_screen	Ο λογαριασμός είναι στην οθόνη — τυπώστε τον από το εικονίδιο του εκτυπωτή στην κάρτα του τραπεζιού όταν είστε έτοιμοι
+msg_table_occupied	{table}: κατειλημμένο — οι επισκέπτες κάθισαν
+msg_sending	{name} — αποστολή…
+msg_table_free	{table}: ελεύθερο
+msg_undo_printed_not_allowed	Δεν επιτρέπεται η αναίρεση τυπωμένου λογαριασμού — ρωτήστε τον Ιδιοκτήτη
+msg_bill_undone_open	{table} — ο λογαριασμός αναιρέθηκε, το τραπέζι είναι ξανά ανοιχτό
+msg_waiting_to_send	{item}: περιμένει αποστολή — μπορεί να αλλάξει μόλις το πάρει η κουζίνα
+msg_not_allowed_sell	Δεν επιτρέπεται η πώληση
+msg_cart_empty	Το καλάθι είναι άδειο
+msg_send_kot_then_pay	Στείλτε πρώτα τα νέα είδη στην κουζίνα («Αποστολή») και μετά «Είσπραξη»
+msg_nothing_to_charge_price	Τίποτα για χρέωση — βάλτε τιμή σε αυτά τα είδη στο Μενού ή επιτρέψτε πωλήσεις ₹0 στις Ρυθμίσεις
+msg_nothing_to_charge_kot	Τίποτα για χρέωση — στείλτε το KOT και μετά η «Είσπραξη» κλείνει το τραπέζι
+msg_closed_nothing_to_charge	{table}: έκλεισε — τίποτα για χρέωση, το τραπέζι είναι ελεύθερο
+msg_pay_negative	Τα ποσά πληρωμής δεν μπορεί να είναι αρνητικά
+msg_paid_tip_negative	Το ποσό που έδωσε ο πελάτης και το φιλοδώρημα δεν μπορεί να είναι αρνητικά
+msg_paid_short	Ο πελάτης έδωσε {paid}, αλλά τα μετρητά και το φιλοδώρημα χρειάζονται {need}
+msg_type_pay_amounts	Γράψτε ποσά σε Μετρητά / UPI / Κάρτα / Πίστωση και μετά «Είσπραξη»
+msg_parts_mismatch	Τα μέρη κάνουν {parts}, αλλά ο λογαριασμός είναι {bill} — διορθώστε τα ποσά
+msg_redeem_needs_customer	Διαλέξτε πελάτη για εξαργύρωση πόντων, πορτοφολιού ή κουπονιού
+msg_credit_needs_customer	Το μέρος σε Πίστωση χρειάζεται πελάτη — γράψτε όνομα ή πατήστε «Επιλογή»
+msg_payment_place	Πληρωμή {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} αποθηκεύτηκε — αποστολή στο ταμείο
+msg_billed	Λογαριασμός {bill_no} ολοκληρώθηκε · {summary}
+msg_customer_name_required	Χρειάζεται όνομα πελάτη
+msg_credit_customer	Πελάτης πίστωσης: {name}
+msg_added	Προστέθηκε: {name}
+msg_pick_party_first	Διαλέξτε πρώτα συναλλασσόμενο
+msg_pick_party_or_name	Διαλέξτε συναλλασσόμενο ή γράψτε όνομα
+msg_bill_number_from_list	Ο αρ. λογαριασμού πρέπει να είναι αριθμός από τη λίστα
+msg_no_such_open_bill	Δεν υπάρχει τέτοιος ανοιχτός λογαριασμός
+msg_pick_customer_first	Διαλέξτε πρώτα πελάτη
+msg_customer_not_found	Ο πελάτης δεν βρέθηκε
+msg_points_whole	Οι πόντοι πρέπει να είναι ακέραιος αριθμός
+msg_points_negative	Οι πόντοι δεν μπορεί να είναι αρνητικοί
+msg_points_available	Διαθέσιμοι πόντοι μόνο {points}
+msg_wallet_only_has	Το πορτοφόλι έχει μόνο {amount}
+msg_voucher_empty	Δεν έμεινε υπόλοιπο σε αυτό το κουπόνι
+msg_voucher_above_zero	Το ποσό του κουπονιού πρέπει να είναι πάνω από μηδέν
+msg_nothing_to_redeem	Τίποτα για εξαργύρωση
+msg_till_redeem_cleared	Η εξαργύρωση στο ταμείο καθαρίστηκε
+msg_not_allowed_wallets	Δεν επιτρέπεται η φόρτιση πορτοφολιών
+msg_not_allowed_vouchers	Δεν επιτρέπεται η έκδοση κουπονιών
+msg_who_paid	Πληρωμή {amount} από {who}
+msg_who_settled_via	{who}: εξοφλήθηκαν {amount} με {method}
+msg_who_saved_sending	{who}: {amount} αποθηκεύτηκε — αποστολή στο ταμείο
+msg_advance_held	Προκαταβολή {amount} με {method} · υπόλοιπο προκαταβολής {held}
+msg_paid_debt_cleared	Πληρώθηκαν {amount} με {method} · το χρέος εξοφλήθηκε · προκαταβολή {advance}
+msg_settled_via	Εξοφλήθηκαν {amount} με {method}
+msg_paid_still_owes	Πληρώθηκαν {amount} με {method} · χρωστά ακόμη {owes}
+msg_discount_removed	Η έκπτωση αφαιρέθηκε
+msg_add_items_first	Προσθέστε πρώτα είδη
+msg_discount_reason	Γράψτε γιατί γίνεται έκπτωση στον λογαριασμό
+msg_discount_applied	Εφαρμόστηκε έκπτωση {amount}
+msg_open_table_first	Ανοίξτε πρώτα ένα τραπέζι
+msg_split_companion	Ο λογαριασμός χωρίστηκε · ξεχωριστοί λογαριασμοί: {n}
+msg_fired_course	Το 1ο πιάτο στάλθηκε στην κουζίνα
+msg_firing_course	Αποστολή του 1ου πιάτου…
+msg_tap_line_first	Αγγίξτε πρώτα μια γραμμή της παραγγελίας
+msg_line_not_on_order	Αυτή η γραμμή δεν είναι ακόμη στην παραγγελία του τραπεζιού — στείλτε την πρώτα στην κουζίνα («Αποστολή») ή ανοίξτε το τραπέζι
+msg_line_held	Η γραμμή κρατήθηκε
+msg_holding_line	Κράτηση γραμμής…
+msg_line_held_fire	Η γραμμή κρατήθηκε — δεν μπαίνει στο δελτίο κουζίνας μέχρι το «Στείλε το πιάτο»
+msg_waiter_call_queued	Η κλήση σερβιτόρου μπήκε σε αναμονή
+msg_calling_waiter	Κλήση σερβιτόρου…
+msg_waiter_call_clear	Η κλήση σερβιτόρου μπήκε σε αναμονή — οι ανοιχτές κλήσεις εμφανίζονται στις «Τοπικές εργασίες», στην οθόνη «Αίθουσα»
+msg_ticket_gone	Το δελτίο δεν υπάρχει πλέον
+msg_ticket_moved_on	Το δελτίο προχώρησε
+msg_only_unsent_held	Μόνο γραμμές που δεν έχουν σταλεί μπορούν να κρατηθούν
+msg_missing_sale	Λείπει η πώληση
+msg_sale_not_found	Η πώληση δεν βρέθηκε
+msg_selected_sale	Επιλέχθηκε η πώληση {short} — αλλάξτε γραμμές/σύνολο και μετά «Διόρθωση»
+msg_not_allowed_amend	Δεν επιτρέπεται η διόρθωση πωλήσεων
+msg_select_sale_first	Διαλέξτε πρώτα μια πώληση
+msg_amended_on_books	Διορθώθηκε στα βιβλία του μαγαζιού · το ιστορικό διατηρείται
+msg_amending	Διόρθωση…
+msg_amended_sale	Η πώληση διορθώθηκε · Στρογγυλεμένο σύνολο {total} · το ιστορικό διατηρείται
+msg_sale_voided_books	Η πώληση ακυρώθηκε στα βιβλία του μαγαζιού
+msg_voiding	Ακύρωση…
+msg_sale_voided	Η πώληση ακυρώθηκε
+msg_sale_voided_by	Η πώληση ακυρώθηκε · έγκριση: {who}
+msg_sale_refunded_books	Η πώληση επιστράφηκε στα βιβλία του μαγαζιού
+msg_refunding	Επιστροφή…
+msg_sale_refunded	Η πώληση επιστράφηκε
+msg_sale_refunded_by	Η πώληση επιστράφηκε · έγκριση: {who}
+msg_no_finished_kot	Δεν υπάρχει ολοκληρωμένο KOT #{n} σήμερα
+msg_no_ticket_to_recall	Δεν υπάρχει ολοκληρωμένο δελτίο για ανάκληση
+msg_ticket_recalled	Το δελτίο ανακλήθηκε
+msg_whatsapp_opened	Άνοιξε η κοινοποίηση στο WhatsApp (το ίντερνετ στη συσκευή είναι προαιρετικό)
+msg_sending_whatsapp	Αποστολή λογαριασμού στο WhatsApp…
+msg_open_day_close_first	Ανοίξτε πρώτα το «Κλείσιμο ημέρας»
+msg_missing_cart_line	Λείπει η γραμμή του καλαθιού
+msg_type_or_pick_item	Γράψτε ή διαλέξτε πρώτα το είδος
+msg_several_items_called	Υπάρχουν πολλά είδη με το όνομα «{name}» — διαλέξτε το από τη λίστα.
+msg_pick_item_first	Διαλέξτε πρώτα ένα είδος
+msg_item_no_longer_on_order	Αυτό το είδος δεν είναι πλέον στην παραγγελία
+msg_no_table_named	Δεν υπάρχει τραπέζι με το όνομα «{name}»
+msg_cancelled_no_slip	{item}: ακυρώθηκε — στην οθόνη Κουζίνας· η αυτόματη εκτύπωση KOT είναι ανενεργή, οπότε δεν υπάρχει δελτίο ακύρωσης
+msg_cancelled_slip	{item}: ακυρώθηκε — η κουζίνα παίρνει δελτίο ακύρωσης
+msg_charged_again	{item}: χρεώνεται ξανά
+msg_complimentary	{item}: κέρασμα (NC)
+msg_moved_to	{item}: μεταφέρθηκε στο {table}
+msg_print_cancelled_for	Εκτύπωση δελτίου ακύρωσης για {place}
+msg_print_again_for	Επανεκτύπωση δελτίου κουζίνας για {place}
+msg_send_kot_then_print	Στείλτε πρώτα τα νέα είδη στην κουζίνα («Αποστολή») και μετά «Εκτύπωση λογαριασμού»
+msg_kot_on_its_way	Το δελτίο κουζίνας είναι ακόμη καθ' οδόν προς τη συσκευή του μαγαζιού — «Εκτύπωση λογαριασμού» μόλις φτάσει
+msg_bill_printed_customer	Ο λογαριασμός τυπώθηκε — κάντε είσπραξη όταν πληρώσει ο πελάτης
+msg_merged_into	Συγχωνεύτηκε στο {table}
+msg_moved_to_table	Μεταφέρθηκε στο {table}
+msg_no_modifier_there	Δεν υπάρχει πρόσθετο εκεί
+msg_modifier_removed	Αφαιρέθηκε: {label}
+msg_only_in_stock	{item}: μόνο {left} σε απόθεμα
+msg_charging	Καταχώριση πληρωμής — μια στιγμή
+msg_nothing_to_undo	Τίποτα για αναίρεση
+msg_sale_undone_books	Η πώληση αναιρέθηκε στα βιβλία του μαγαζιού
+msg_undoing	Αναίρεση…
+msg_undone	Αναιρέθηκε: {id}
+msg_sale_undone_cart	Η πώληση αναιρέθηκε — το καλάθι επανήλθε
+msg_rounded_negative	Το Στρογγυλεμένο σύνολο δεν μπορεί να είναι αρνητικό
+msg_zero_sales_off	Οι πωλήσεις μηδενικής αξίας είναι απενεργοποιημένες στις Ρυθμίσεις
+msg_rounded_equals_applied	Το Στρογγυλεμένο σύνολο ισούται με το Εφαρμοσμένο σύνολο
+msg_totals_line	Πραγματικό {actual} · Εφαρμοσμένο {applied} · Στρογγυλεμένο {rounded} · στρογγυλοποίηση {round}
+msg_unit_price_set	Ορίστηκε τιμή μονάδας · γραμμή {total}
+msg_line_applied	Γραμμή: Εφαρμοσμένο {applied} · Πραγματικό {actual} · @ αμετάβλητη {unit}
+msg_discount_range	Η έκπτωση πρέπει να είναι από 0 έως 100 %
+msg_discount_format	Γράψτε έκπτωση όπως 10% ή 50
+msg_discount_positive	Η έκπτωση πρέπει να είναι πάνω από 0
+msg_not_on_menu_now	{item}: δεν είναι στο μενού αυτή την ώρα
+msg_sold_out	{item}: σημειωμένο ως μη διαθέσιμο
+msg_negative_price	{item}: αρνητική τιμή — διορθώστε τη στο «Μενού και είδη»
+msg_out_of_stock	{item}: εξαντλήθηκε
+msg_already_sent_cancel	Έχει ήδη σταλεί στην κουζίνα — ακυρώστε το από το δελτίο
+msg_unit_price_negative	Η τιμή μονάδας δεν μπορεί να είναι αρνητική
+msg_modifier_name_required	Χρειάζεται όνομα πρόσθετου
+msg_pick_at_most	{group}: διαλέξτε έως {n}
+msg_pick_n	{dish}: διαλέξτε {group}
+msg_line_applied_negative	Το Εφαρμοσμένο σύνολο της γραμμής δεν μπορεί να είναι αρνητικό
+msg_quantity_positive	Η ποσότητα πρέπει να είναι > 0
+msg_total_negative	Το σύνολο δεν μπορεί να είναι αρνητικό
+msg_sale_total_negative	Το σύνολο της πώλησης δεν μπορεί να είναι αρνητικό
+msg_needs_approval	{action} χρειάζεται έγκριση διευθυντή — βάλτε PIN Ιδιοκτήτη ή Διευθυντή
+msg_not_allowed_for	{action} δεν επιτρέπεται για {who} — ρωτήστε τον Ιδιοκτήτη ή έναν Διευθυντή
+msg_right_settle	Η είσπραξη
+msg_right_cancel_sent	Η ακύρωση είδους που έχει ήδη η κουζίνα
+msg_right_complimentary	Το κέρασμα είδους (NC)
+msg_right_move_table	Η μετακίνηση ή συγχώνευση τραπεζιών
+msg_right_reprint	Η επανεκτύπωση του λογαριασμού
+msg_right_discount	Η παροχή έκπτωσης
+msg_table_not_found	Το τραπέζι δεν βρέθηκε
+msg_kitchen_not_allowed	Δεν επιτρέπεται η χρήση της κουζίνας: {name}
+msg_tables_kitchen_off	Ενεργοποιήστε το «Τραπέζια και κουζίνα» στις Ρυθμίσεις για να στέλνετε δελτία κουζίνας
+msg_nothing_new_to_send	Τίποτα νέο για αποστολή — αγγίξτε πρώτα είδη
+msg_no_combo_scheme	Δεν υπάρχει σταθερός συνδυασμός για αυτό το είδος
+msg_combo_item_not_found	Το είδος του συνδυασμού δεν βρέθηκε
+msg_cancel_reason	Γράψτε γιατί ακυρώνεται (π.χ. ο επισκέπτης άλλαξε γνώμη, δεν υπάρχει απόθεμα)
+msg_already_cancelled	Έχει ήδη ακυρωθεί
+msg_cancel_qty_range	Ακυρώστε από 1 έως την ποσότητα που στάλθηκε
+msg_mark_sent_first	Σημειώστε πρώτα ένα ή περισσότερα σταλμένα πιάτα
+msg_item_already_cancelled	{item}: έχει ήδη ακυρωθεί
+msg_marked_same_order	Τα σημειωμένα πιάτα πρέπει να είναι στην ίδια ανοιχτή παραγγελία
+msg_invalid_line_total	Μη έγκυρο σύνολο γραμμής
+msg_cancelled_not_on_bill	Ένα ακυρωμένο είδος δεν μπαίνει στον λογαριασμό
+msg_nc_reason	Γράψτε γιατί είναι κέρασμα (π.χ. καλεσμένος του ιδιοκτήτη, καθυστέρηση στο φαγητό)
+msg_pick_items_move	Διαλέξτε τα είδη για μετακίνηση
+msg_pick_different_table	Διαλέξτε άλλο τραπέζι
+msg_move_one_table	Μετακινήστε είδη από ένα τραπέζι τη φορά
+msg_pick_items_split	Διαλέξτε τα είδη για τον ξεχωριστό λογαριασμό
+msg_table_no_open_bill	Αυτό το τραπέζι δεν έχει ανοιχτό λογαριασμό
+msg_leave_one_item	Αφήστε τουλάχιστον ένα είδος σε αυτόν τον λογαριασμό
+msg_table_no_running	Αυτό το τραπέζι δεν έχει παραγγελία σε εξέλιξη
+msg_table_running_merge	Αυτό το τραπέζι είναι σε εξέλιξη — για να ενώσετε δύο τραπέζια, χρησιμοποιήστε τη «Συγχώνευση σε αυτό»
+msg_merge_into_running	Αυτό το τραπέζι είναι ελεύθερο — χρησιμοποιήστε τη «Μετακίνηση εδώ» ή τη «Συγχώνευση σε αυτό» σε τραπέζι σε εξέλιξη
+msg_table_open_bill_settle	Αυτό το τραπέζι έχει ανοιχτό λογαριασμό — εξοφλήστε τον πρώτα
+msg_nothing_on_table_bill	Δεν υπάρχει τίποτα στον λογαριασμό αυτού του τραπεζιού
+msg_unsent_table	{unsent} πιάτο/α σε αυτό το τραπέζι δεν έχουν φτάσει ακόμη στην κουζίνα — στείλτε τα με «Αποστολή» (ή «Στείλε το πιάτο» ή αφαιρέστε τα) και μετά «Εκτύπωση λογαριασμού»
+msg_nothing_on_bill	Δεν υπάρχει τίποτα σε αυτόν τον λογαριασμό
+msg_unsent_order	{unsent} πιάτο/α σε αυτή την παραγγελία δεν έχουν φτάσει ακόμη στην κουζίνα — στείλτε τα με «Αποστολή» (ή αφαιρέστε τα) και μετά «Εκτύπωση λογαριασμού»
+msg_no_running_order_number	Δεν υπάρχει παραγγελία σε εξέλιξη για αρίθμηση
+msg_amounts_negative	Τα ποσά δεν μπορεί να είναι αρνητικά
+msg_not_allowed_opening_cash	Δεν επιτρέπεται ο ορισμός αρχικών μετρητών
+msg_opening_cash_saved	Τα αρχικά μετρητά {amount} αποθηκεύτηκαν
+msg_shift_closed_matches	Η βάρδια έκλεισε — το συρτάρι συμφωνεί
+msg_shift_closed_short	Η βάρδια έκλεισε — λείπουν {amount}
+msg_shift_closed_over	Η βάρδια έκλεισε — περισσεύουν {amount}
+msg_not_allowed_close_day	Δεν επιτρέπεται το κλείσιμο της ημέρας
+msg_day_close_recorded	Το κλείσιμο ημέρας καταχωρίστηκε: {time}
+msg_owner_business_day	Μόνο ο Ιδιοκτήτης μπορεί να αλλάξει την εργάσιμη ημέρα
+msg_item_not_found	Το είδος δεν βρέθηκε
+msg_open_report_first	Ανοίξτε πρώτα μια αναφορά
+msg_csv_copied	Το CSV αντιγράφηκε — επικολλήστε το στο υπολογιστικό σας φύλλο
+msg_cloud_unreachable	Το cloud του Khaynjo δεν είναι προσβάσιμο — ελέγξτε τη σύνδεση στο διαδίκτυο
+msg_ap_paid	Έγινε πληρωμή AP {amount}

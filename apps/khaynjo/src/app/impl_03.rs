@@ -227,7 +227,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
 
     /// Bare-minimal **None** (`custom`) when the shop never picked a template.
     fn ensure_default_template(st: &mut AppState) -> Result<(), String> {
-        let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
         let stored = store.entity_template_id().unwrap_or_default();
         let mem = st.entity_template_id.trim();
         let stored = stored.trim();

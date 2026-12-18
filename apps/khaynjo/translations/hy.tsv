@@ -1517,3 +1517,279 @@ shop_ready	Խանութը պատրաստ է — ձեր մատյանները բա
 cloud_sign_out_shop_device	Խանութի ելքը կատարեք խանութի սարքում
 cloud_sign_out_owner_only	Միայն Սեփականատերը կարող է այս խանութը դուրս բերել Khaynjo ամպից
 cloud_sign_out_nothing	Այս խանութը մուտք չի գործել Khaynjo ամպ
+msg_storage_not_ready	Տվյալների բազան պատրաստ չէ
+msg_storage_restart	Տվյալների բազան պատրաստ չէ — վերագործարկեք հավելվածը
+msg_staff_name_needed	Գրեք աշխատակցի անունը կամ օգտանունը, կամ ընտրեք ցանկից
+msg_username_shared	Մի քանի հոգի ունեն նույն օգտանունը — ուղղեք մուտքի տվյալները «Թիմ» բաժնում
+msg_several_named	«{name}» անունով մի քանի հոգի կա — ընտրեք ցանկից կամ օգտագործեք նրանց օգտանունը
+msg_several_matches	Մի քանի համընկնում՝ «{name}» — ընտրեք ցանկից կամ գրեք նրանց օգտանունը
+msg_no_staff_matching	«{name}» անունով աշխատակից չի գտնվել
+msg_extra_tills_lan_failed	Լրացուցիչ դրամարկղները միացված են, բայց LAN-ի լսումը ձախողվեց՝ {error}
+msg_extra_tills_on	Լրացուցիչ դրամարկղները միացված են · զուգակցման կոդ {code}
+msg_extra_tills_off	Լրացուցիչ դրամարկղներն անջատված են — խանութի մատյանները մնում են այս սարքում
+msg_pair_type_address	Մուտքագրեք խանութի սարքի հասցեն և զուգակցման կոդը
+msg_the_shop	խանութի սարք
+msg_paired_with	Զուգակցված է՝ {name} — մուտք գործեք ձեր խանութի PIN-ով
+msg_pin_wait	Չափազանց շատ սխալ PIN — սպասեք {secs} վ, ապա նորից փորձեք
+msg_pin_min_digits	Մուտքագրեք առնվազն 4 թվանշան, ապա սեղմեք «Ապակողպել»
+msg_new_owner_pin_welcome	Սեփականատիրոջ նոր PIN-ը սահմանված է — բարի վերադարձ, {name}
+msg_checking_pin	Ձեր PIN-ը ստուգվում է խանութում…
+msg_offline_orders_wait	Օֆլայն — պատվերները սպասում են այս սարքում, մինչև Wi‑Fi-ը վերադառնա
+msg_cant_reach_server	Խանութի սերվերը հասանելի չէ — ստուգեք Wi‑Fi-ը (կամ մեկ անգամ ապակողպեք առցանց եղած ժամանակ, որպեսզի այս սարքը հիշի ձեր PIN-ը)
+msg_not_signed_in_here	{error} — և այս անձը նախկինում այս սարքում մուտք չի գործել
+msg_pair_before_selling	Վաճառելուց առաջ զուգակցեք խանութի սարքի հետ
+msg_welcome_finish_setup	Բարի գալուստ, {name} — ավարտեք խանութի կարգավորումը
+msg_welcome_note	Բարի գալուստ, {name} · {note}
+msg_welcome	Բարի գալուստ, {name}
+msg_pins_locked_for	Չափազանց շատ սխալ PIN — կողպված է {secs} վ
+msg_wrong_owner_pin	Սեփականատիրոջ PIN-ը սխալ է — մնաց {left} փորձ
+msg_add_staff_first	Նախ ավելացրեք աշխատակից «Թիմ» բաժնում կամ ապակողպեք որպես Սեփականատեր
+msg_selected_staff	ընտրված աշխատակից
+msg_wrong_pin_for	Սխալ PIN՝ {who} — մնաց {left} փորձ
+msg_owner_new_pin_first	Նախ Սեփականատերը պետք է նոր PIN սահմանի
+msg_wrong_login	Սխալ օգտանուն կամ գաղտնաբառ
+msg_pair_this_device_first	Նախ զուգակցեք այս սարքը խանութի հետ
+msg_unlock_with_pin_first	Նախ ապակողպեք PIN-ով
+msg_unlock_first	Նախ ապակողպեք
+msg_extra_till_refused	{what}՝ միայն խանութի սարքում — սա լրացուցիչ դրամարկղ է
+msg_forgot_server	Սերվերը մոռացված է — վաճառելու համար նորից զուգակցեք
+msg_pair_first	Նախ զուգակցեք
+msg_client_not_paired	Կլիենտը զուգակցված չէ Սերվերի հետ — նախ միացեք
+msg_cloud_something_wrong	Սխալ առաջացավ։
+msg_cloud_weak_password	Օգտագործեք առնվազն 6 նիշից բաղկացած գաղտնաբառ։
+msg_cloud_email_used	Այդ էլ. փոստն արդեն օգտագործվում է այլ հաշվում։
+msg_cloud_no_account	Այդ էլ. փոստով հաշիվ չկա։ Սեղմեք «Շարունակել»՝ նոր հաշիվ ստեղծելու համար, կամ օգտագործեք այլ եղանակ։
+msg_cloud_wrong_password	Էլ. փոստը կամ գաղտնաբառը սխալ է։
+msg_cloud_too_many	Չափազանց շատ փորձեր։ Կրկին փորձեք ավելի ուշ։
+msg_cloud_disabled	Այս հաշիվն անջատված է։
+msg_cloud_method_off	Մուտքի այդ եղանակը դեռ միացված չէ։
+msg_cloud_enter_email	Մուտքագրեք էլ. փոստի հասցե։
+msg_cloud_enter_password	Մուտքագրեք ձեր գաղտնաբառը։
+msg_cloud_link_copied	Հղումը պատճենվեց — տեղադրեք այն ձեր դիտարկիչում՝ {link}
+msg_cloud_no_browser_yet	Դիտարկիչ բացելը դեռ հասանելի չէ այս սարքում։
+msg_cloud_no_browser	Հնարավոր չէ դիտարկիչ բացել այս սարքում։
+msg_cloud_phone_format	Մուտքագրեք հեռախոսահամարը՝ երկրի կոդով, օրինակ՝ +91 98765 43210։
+msg_cloud_code_wrong	Կոդը սխալ է։ Ստուգեք SMS-ը և կրկին փորձեք։
+msg_cloud_code_expired	Կոդի ժամկետն անցել է։ Ուղարկեք նորը։
+msg_cloud_codes_quota	Չափազանց շատ կոդեր են ուղարկվել։ Կրկին փորձեք ավելի ուշ։
+msg_cloud_email_other_method	Այդ էլ. փոստն արդեն ունի Khaynjo հաշիվ մուտքի այլ եղանակով։ Մուտք գործեք այդ եղանակով։
+msg_cloud_provider_rejected	Ծառայության պատասխանը չընդունվեց։ Կրկին փորձեք։
+msg_cloud_not_finished	Մուտքը չավարտվեց։ Կրկին փորձեք։
+msg_cloud_phone_unavailable	Հեռախոսով մուտքը դեռ հասանելի չէ այս տարբերակում։
+msg_cloud_code_not_sent	Չհաջողվեց ուղարկել կոդը։
+msg_cloud_cancelled	Մուտքը չեղարկվեց։
+msg_cloud_timed_out	Մուտքի ժամանակը սպառվեց։ Կրկին փորձեք։
+msg_cloud_answer_mismatch	Մուտքի պատասխանը չհամընկավ։ Կրկին փորձեք։
+msg_cloud_provider_refused	Ծառայությունը մերժեց՝ {why}
+msg_cloud_provider_not_set_up	{provider}-ով մուտքը կարգավորված չէ այս տարբերակում։
+msg_cloud_provider_unavailable	{provider}-ով մուտքը հասանելի չէ այս տարբերակում։
+msg_cloud_provider_not_allowed	{provider}-ով մուտքը չթույլատրվեց՝ {why}
+msg_not_allowed_order	Պատվեր ընդունելու իրավունք չունեք
+msg_one_taken_off	Մեկ {item} հանվեց
+msg_taken_off_order	Պատվերից հանվեց՝ {item}
+msg_item_added	{item} — ավելացվեց
+msg_item_added_no_price	Ավելացվեց՝ {item} · դեռ գին չունի — սահմանեք այն «Մենյու» բաժնում
+msg_missing_item	Ուտեստն այլևս մենյուում չկա
+msg_table_add_items	{table} — ավելացրեք ուտեստներ և ուղարկեք դրանք խոհանոց, կամ «Տպել հաշիվ» / «Ընդունել վճարում»
+msg_table_tap_items	{table} — հպեք ուտեստներին, ապա ուղարկեք դրանք խոհանոց
+msg_table_gone	Սեղանն այլևս չկա
+msg_payment_pending	{table} — վճարումը սպասվում է։ Ընդունեք այն վաճառասեղանին, և սեղանը կազատվի, երբ վճարումը գրանցվի
+msg_bill_request_for	Հաշվի հարցում {table}-ի համար
+msg_asking_for_bill	{table} — հաշիվը խնդրվում է վաճառասեղանից…
+msg_reprint_not_allowed	Հաշիվը նորից տպելու իրավունք չունեք — դիմեք սեփականատիրոջը
+msg_print_bills_not_allowed	Հաշիվներ տպելու իրավունք չունեք — դիմեք սեփականատիրոջը
+msg_bill_printed_guests	Հաշիվը տպվեց — ընդունեք վճարումը, երբ հյուրերը վճարեն
+msg_printing_at_counter	Հաշիվը տպվում է վաճառասեղանին…
+msg_bill_not_printed	Հաշիվը չտպվեց ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — բաց հաշիվ դեռ չկա
+msg_bill_on_screen	Հաշիվն էկրանին է — երբ պատրաստ լինեք, տպեք սեղանի քարտի տպիչի պատկերակից
+msg_table_occupied	{table} զբաղված է — հյուրերը նստած են
+msg_sending	{name} — ուղարկվում է…
+msg_table_free	{table} ազատ է
+msg_undo_printed_not_allowed	Տպված հաշիվը հետարկելու իրավունք չունեք — դիմեք սեփականատիրոջը
+msg_bill_undone_open	{table} — հաշիվը հետարկվեց, սեղանը կրկին բաց է
+msg_waiting_to_send	{item} — սպասում է ուղարկման, փոփոխել հնարավոր կլինի, երբ խոհանոցն ստանա այն
+msg_not_allowed_sell	Վաճառելու իրավունք չունեք
+msg_cart_empty	Զամբյուղը դատարկ է
+msg_send_kot_then_pay	Նախ ուղարկեք նոր ուտեստները խոհանոց, ապա սեղմեք «Ընդունել վճարում»
+msg_nothing_to_charge_price	Վճարելու բան չկա — սահմանեք այս ուտեստների գինը «Մենյու» բաժնում կամ թույլատրեք ₹0 վաճառքը «Կարգավորումներ» բաժնում
+msg_nothing_to_charge_kot	Վճարելու բան չկա — ուղարկեք KOT-ը, ապա «Վճարել» կոճակը կփակի սեղանը
+msg_closed_nothing_to_charge	{table} փակվեց — վճարելու բան չկա, սեղանն ազատ է
+msg_pay_negative	Վճարման գումարները չեն կարող բացասական լինել
+msg_paid_tip_negative	«Հաճախորդը վճարել է» դաշտը և թեյավճարը չեն կարող բացասական լինել
+msg_paid_short	Հաճախորդը վճարել է {paid}, բայց կանխիկ մասի և թեյավճարի համար պետք է {need}
+msg_type_pay_amounts	Գրեք գումարները Կանխիկ / UPI / Քարտ / Կրեդիտ դաշտերում, ապա «Ընդունել վճարում»
+msg_parts_mismatch	Մասերի գումարը {parts} է, բայց հաշիվը՝ {bill} — ճշգրտեք գումարները
+msg_redeem_needs_customer	Ընտրեք հաճախորդ՝ միավորներ, դրամապանակ կամ վաուչեր օգտագործելու համար
+msg_credit_needs_customer	Կրեդիտ մասի համար հաճախորդ է պետք — գրեք անուն կամ սեղմեք «Ընտրել»
+msg_payment_place	Վճարում {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} պահվեց — ուղարկվում է վաճառասեղանին
+msg_billed	Հաշիվ {bill_no}՝ փակված · {summary}
+msg_customer_name_required	Հաճախորդի անունը պարտադիր է
+msg_credit_customer	Կրեդիտով հաճախորդ՝ {name}
+msg_added	Ավելացվեց՝ {name}
+msg_pick_party_first	Նախ ընտրեք գործընկեր
+msg_pick_party_or_name	Ընտրեք գործընկեր կամ գրեք անուն
+msg_bill_number_from_list	«Հաշիվ #» դաշտում պետք է լինի համար ցանկից
+msg_no_such_open_bill	Այդպիսի բաց հաշիվ չկա
+msg_pick_customer_first	Նախ ընտրեք հաճախորդ
+msg_customer_not_found	Հաճախորդը չի գտնվել
+msg_points_whole	Միավորները պետք է ամբողջ թիվ լինեն
+msg_points_negative	Միավորները չեն կարող բացասական լինել
+msg_points_available	Հասանելի է միայն {points} միավոր
+msg_wallet_only_has	Դրամապանակում կա միայն {amount}
+msg_voucher_empty	Այս վաուչերի վրա ոչինչ չի մնացել
+msg_voucher_above_zero	Վաուչերի գումարը պետք է զրոյից մեծ լինի
+msg_nothing_to_redeem	Օգտագործելու բան չկա
+msg_till_redeem_cleared	Դրամարկղում ընտրված օգտագործումը մաքրվեց
+msg_not_allowed_wallets	Դրամապանակները լիցքավորելու իրավունք չունեք
+msg_not_allowed_vouchers	Վաուչերներ տալու իրավունք չունեք
+msg_who_paid	{who}-ի վճարած {amount}
+msg_who_settled_via	{who}՝ մարվեց {amount} ({method})
+msg_who_saved_sending	{who}՝ {amount} պահվեց — ուղարկվում է վաճառասեղանին
+msg_advance_held	Կանխավճար {amount} ({method}) · կանխավճարի մնացորդը՝ {held}
+msg_paid_debt_cleared	Վճարվեց {amount} ({method}) · պարտքը մարվեց · կանխավճար {advance}
+msg_settled_via	Մարվեց {amount} ({method})
+msg_paid_still_owes	Վճարվեց {amount} ({method}) · մնացած պարտքը՝ {owes}
+msg_discount_removed	Զեղչը հեռացվեց
+msg_add_items_first	Նախ ավելացրեք ուտեստներ
+msg_discount_reason	Նշեք, թե ինչու է հաշվին զեղչ տրվում
+msg_discount_applied	Կիրառվեց {amount} զեղչ
+msg_open_table_first	Նախ բացեք սեղան
+msg_split_companion	Բաժանվեց {n} առանձին հաշվի
+msg_fired_course	1-ին ուտեստն ուղարկվեց խոհանոց
+msg_firing_course	1-ին ուտեստն ուղարկվում է խոհանոց…
+msg_tap_line_first	Նախ հպեք թերթիկի որևէ տողի
+msg_line_not_on_order	Այդ տողը դեռ սեղանի պատվերում չէ — նախ ուղարկեք այն խոհանոց կամ բացեք սեղանը
+msg_line_held	Տողը պահված է
+msg_holding_line	Տողը պահվում է…
+msg_line_held_fire	Տողը պահված է — այն չի մտնի խոհանոցի թերթիկի մեջ մինչև «Ուղարկել ուտեստը» սեղմելը
+msg_waiter_call_queued	Մատուցողի կանչը հերթում է
+msg_calling_waiter	Մատուցողը կանչվում է…
+msg_waiter_call_clear	Մատուցողի կանչը հերթում է — բաց կանչերը երևում են «Տեղական գործողություններ» բաժնում՝ «Սրահ» էկրանին
+msg_ticket_gone	Թերթիկն այլևս չկա
+msg_ticket_moved_on	Թերթիկն անցավ հաջորդ փուլ
+msg_only_unsent_held	Միայն չուղարկված տողերը կարելի է պահել
+msg_missing_sale	Վաճառքը բացակայում է
+msg_sale_not_found	Վաճառքը չի գտնվել
+msg_selected_sale	Ընտրված է {short} վաճառքը — խմբագրեք տողերը/ընդհանուրը, ապա «Ուղղել»
+msg_not_allowed_amend	Վաճառքներ ուղղելու իրավունք չունեք
+msg_select_sale_first	Նախ ընտրեք վաճառք
+msg_amended_on_books	Ուղղվեց խանութի մատյաններում · պատմությունը պահպանված է
+msg_amending	Ուղղվում է…
+msg_amended_sale	Վաճառքն ուղղվեց · Կլորացված ընդհանուր {total} · պատմությունը պահպանված է
+msg_sale_voided_books	Վաճառքը չեղյալ համարվեց խանութի մատյաններում
+msg_voiding	Չեղյալ է համարվում…
+msg_sale_voided	Վաճառքը չեղյալ համարվեց
+msg_sale_voided_by	Վաճառքը չեղյալ համարվեց · հաստատեց՝ {who}
+msg_sale_refunded_books	Վաճառքի գումարը վերադարձվեց խանութի մատյաններում
+msg_refunding	Գումարը վերադարձվում է…
+msg_sale_refunded	Վաճառքի գումարը վերադարձվեց
+msg_sale_refunded_by	Վաճառքի գումարը վերադարձվեց · հաստատեց՝ {who}
+msg_no_finished_kot	Այսօր ավարտված KOT #{n} չկա
+msg_no_ticket_to_recall	Հետ կանչելու ավարտված թերթիկ չկա
+msg_ticket_recalled	Թերթիկը հետ կանչվեց
+msg_whatsapp_opened	WhatsApp-ով կիսումը բացվեց (ինտերնետը սարքում պարտադիր չէ)
+msg_sending_whatsapp	Հաշիվն ուղարկվում է WhatsApp-ով…
+msg_open_day_close_first	Նախ բացեք «Օրվա փակում» բաժինը
+msg_missing_cart_line	Զամբյուղի տողը բացակայում է
+msg_type_or_pick_item	Նախ գրեք կամ ընտրեք ապրանքը
+msg_several_items_called	«{name}» անունով մեկից ավելի ապրանք կա — ընտրեք այն ցանկից։
+msg_pick_item_first	Նախ ընտրեք ապրանք
+msg_item_no_longer_on_order	Այդ ապրանքն այլևս պատվերում չէ
+msg_no_table_named	«{name}» անունով սեղան չկա
+msg_cancelled_no_slip	{item} — չեղարկվեց (ցուցադրվում է «Խոհանոց» էկրանին)։ KOT-ի ավտոտպումն անջատված է, ուստի չեղարկման թերթիկ չկա
+msg_cancelled_slip	{item} — չեղարկվեց, խոհանոցը կստանա չեղարկման թերթիկ
+msg_charged_again	{item} — կրկին վճարովի է
+msg_complimentary	{item} — անվճար է (NC)
+msg_moved_to	{item} — տեղափոխվեց այլ սեղան՝ {table}
+msg_print_cancelled_for	Չեղարկման թերթիկի տպում {place}-ի համար
+msg_print_again_for	Խոհանոցի թերթիկի կրկնակի տպում {place}-ի համար
+msg_send_kot_then_print	Նախ ուղարկեք նոր ուտեստները խոհանոց, ապա սեղմեք «Տպել հաշիվ»
+msg_kot_on_its_way	Խոհանոցի թերթիկը դեռ ճանապարհին է դեպի խանութի սարք — սեղմեք «Տպել հաշիվ», երբ այն հասնի
+msg_bill_printed_customer	Հաշիվը տպվեց — ընդունեք վճարումը, երբ հաճախորդը վճարի
+msg_merged_into	Միավորվեց՝ {table}
+msg_moved_to_table	Տեղափոխվեց՝ {table}
+msg_no_modifier_there	Այնտեղ հավելում չկա
+msg_modifier_removed	Հեռացվեց՝ {label}
+msg_only_in_stock	{item}՝ պահեստում կա միայն {left}
+msg_charging	Վճարումը գրանցվում է — մի պահ
+msg_nothing_to_undo	Հետարկելու բան չկա
+msg_sale_undone_books	Վաճառքը հետարկվեց խանութի մատյաններում
+msg_undoing	Հետարկվում է…
+msg_undone	Հետարկվեց՝ {id}
+msg_sale_undone_cart	Վաճառքը հետարկվեց — զամբյուղը վերականգնվեց
+msg_rounded_negative	Կլորացված ընդհանուրը չի կարող բացասական լինել
+msg_zero_sales_off	Զրոյական արժեքով վաճառքներն անջատված են «Կարգավորումներ» բաժնում
+msg_rounded_equals_applied	Կլորացված ընդհանուրը հավասար է կիրառված ընդհանուրին
+msg_totals_line	Փաստացի {actual} · Կիրառված {applied} · Կլորացված {rounded} · կլորացում {round}
+msg_unit_price_set	Միավորի գինը սահմանվեց · տող {total}
+msg_line_applied	Տողի կիրառված {applied} · փաստացի {actual} · @ անփոփոխ {unit}
+msg_discount_range	Զեղչը պետք է լինի 0-ից 100 % միջակայքում
+msg_discount_format	Գրեք զեղչը, օրինակ՝ 10% կամ 50
+msg_discount_positive	Զեղչը պետք է 0-ից մեծ լինի
+msg_not_on_menu_now	{item} — հիմա մենյուում չկա
+msg_sold_out	{item} — նշված է որպես սպառված
+msg_negative_price	{item} — գինը բացասական է, ուղղեք այն «Մենյու և ապրանքներ» բաժնում
+msg_out_of_stock	{item} — պահեստում չկա
+msg_already_sent_cancel	Արդեն ուղարկվել է խոհանոց — չեղարկեք այն թերթիկից
+msg_unit_price_negative	Միավորի գինը չի կարող բացասական լինել
+msg_modifier_name_required	Հավելման անունը պարտադիր է
+msg_pick_at_most	{group}՝ ընտրեք առավելագույնը {n}
+msg_pick_n	{dish}՝ ընտրեք {group}
+msg_line_applied_negative	Տողի կիրառված ընդհանուրը չի կարող բացասական լինել
+msg_quantity_positive	Քանակը պետք է լինի > 0
+msg_total_negative	Ընդհանուրը չի կարող բացասական լինել
+msg_sale_total_negative	Վաճառքի ընդհանուրը չի կարող բացասական լինել
+msg_needs_approval	{action}՝ անհրաժեշտ է կառավարչի հաստատում — մուտքագրեք Սեփականատիրոջ կամ Կառավարչի PIN
+msg_not_allowed_for	{action}՝ թույլատրված չէ աշխատակցին՝ {who} — դիմեք սեփականատիրոջը կամ կառավարչին
+msg_right_settle	Վճարման ընդունում
+msg_right_cancel_sent	Խոհանոց ուղարկված ուտեստի չեղարկում
+msg_right_complimentary	Ուտեստի անվճար տրամադրում (NC)
+msg_right_move_table	Սեղանների տեղափոխում կամ միավորում
+msg_right_reprint	Հաշվի կրկնակի տպում
+msg_right_discount	Զեղչի տրամադրում
+msg_table_not_found	Սեղանը չի գտնվել
+msg_kitchen_not_allowed	Այս խոհանոցն օգտագործելու իրավունք չունեք՝ {name}
+msg_tables_kitchen_off	Խոհանոցի թերթիկներ ուղարկելու համար միացրեք «Սեղաններ և խոհանոց» կարգավորումը «Կարգավորումներ» բաժնում
+msg_nothing_new_to_send	Ուղարկելու նոր բան չկա — նախ հպեք ուտեստներին
+msg_no_combo_scheme	Այդ ապրանքի համար ֆիքսված կոմբո առաջարկ չկա
+msg_combo_item_not_found	Կոմբոյի ապրանքը չի գտնվել
+msg_cancel_reason	Նշեք չեղարկման պատճառը (օր.՝ հյուրը փոխեց միտքը, պահեստում չկա)
+msg_already_cancelled	Արդեն չեղարկված է
+msg_cancel_qty_range	Չեղարկեք 1-ից մինչև ուղարկված քանակը
+msg_mark_sent_first	Նախ նշեք մեկ կամ մի քանի ուղարկված ուտեստ
+msg_item_already_cancelled	{item} — արդեն չեղարկված է
+msg_marked_same_order	Նշված ուտեստները պետք է լինեն նույն բաց պատվերում
+msg_invalid_line_total	Տողի ընդհանուրն անվավեր է
+msg_cancelled_not_on_bill	Չեղարկված ուտեստը հաշվում չէ
+msg_nc_reason	Նշեք, թե ինչու է անվճար (օր.՝ սեփականատիրոջ հյուր, ուտելիքն ուշացավ)
+msg_pick_items_move	Ընտրեք տեղափոխվող ուտեստները
+msg_pick_different_table	Ընտրեք այլ սեղան
+msg_move_one_table	Տեղափոխեք ուտեստները միաժամանակ միայն մեկ սեղանից
+msg_pick_items_split	Ընտրեք ուտեստներն առանձին հաշվի համար
+msg_table_no_open_bill	Այդ սեղանը բաց հաշիվ չունի
+msg_leave_one_item	Թողեք առնվազն մեկ ուտեստ այս հաշվում
+msg_table_no_running	Այդ սեղանն ընթացիկ պատվեր չունի
+msg_table_running_merge	Այդ սեղանը զբաղված է — երկու սեղան միացնելու համար օգտագործեք «Միավորել դրա մեջ»
+msg_merge_into_running	Այդ սեղանն ազատ է — օգտագործեք «Տեղափոխել այստեղ», կամ «Միավորել դրա մեջ» զբաղված սեղանի վրա
+msg_table_open_bill_settle	Այս սեղանն ունի բաց հաշիվ — նախ ընդունեք վճարումը
+msg_nothing_on_table_bill	Այս սեղանի հաշվում ոչինչ չկա
+msg_unsent_table	Այս սեղանի {unsent} ուտեստ դեռ խոհանոցում չէ — ուղարկեք դրանք (կամ սեղմեք «Ուղարկել ուտեստը», կամ հեռացրեք դրանք), ապա սեղմեք «Տպել հաշիվ»
+msg_nothing_on_bill	Այս հաշվում ոչինչ չկա
+msg_unsent_order	Այս պատվերի {unsent} ուտեստ դեռ խոհանոցում չէ — ուղարկեք դրանք (կամ հեռացրեք դրանք), ապա սեղմեք «Տպել հաշիվ»
+msg_no_running_order_number	Համարակալելու ընթացիկ պատվեր չկա
+msg_amounts_negative	Գումարները չեն կարող բացասական լինել
+msg_not_allowed_opening_cash	Սկզբնական կանխիկը սահմանելու իրավունք չունեք
+msg_opening_cash_saved	Սկզբնական կանխիկը՝ {amount}, պահվեց
+msg_shift_closed_matches	Հերթափոխը փակվեց — դրամարկղը համընկնում է
+msg_shift_closed_short	Հերթափոխը փակվեց — պակաս է {amount}
+msg_shift_closed_over	Հերթափոխը փակվեց — ավել է {amount}
+msg_not_allowed_close_day	Օրը փակելու իրավունք չունեք
+msg_day_close_recorded	Օրվա փակումը գրանցվեց՝ {time}
+msg_owner_business_day	Աշխատանքային օրը կարող է փոխել միայն Սեփականատերը
+msg_item_not_found	Ապրանքը չի գտնվել
+msg_open_report_first	Նախ բացեք հաշվետվություն
+msg_csv_copied	CSV-ն պատճենվեց — տեղադրեք այն ձեր աղյուսակում
+msg_cloud_unreachable	Khaynjo ամպն անհասանելի է — ստուգեք ինտերնետ կապը
+msg_ap_paid	AP վճարվեց՝ {amount}

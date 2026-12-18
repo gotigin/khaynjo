@@ -14902,7 +14902,7 @@ pub fn data_dir() -> Result<PathBuf, String> {
     }
     #[cfg(not(target_os = "android"))]
     {
-        Err("No data directory".to_string())
+        Err("Storage not ready".to_string())
     }
 }
 

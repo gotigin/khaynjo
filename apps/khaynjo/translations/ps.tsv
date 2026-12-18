@@ -1517,3 +1517,279 @@ shop_ready	هټۍ چمتو ده — ستاسو کتابونه خلاص دي
 cloud_sign_out_shop_device	د هټۍ وتل د هټۍ په وسیله کې وکړئ
 cloud_sign_out_owner_only	یوازې مالک کولی شي دا هټۍ د Khaynjo له کلاوډ څخه وباسي
 cloud_sign_out_nothing	دا هټۍ د Khaynjo کلاوډ ته نه ده ننوتې
+msg_storage_not_ready	ډیټابیس چمتو نه دی
+msg_storage_restart	ډیټابیس چمتو نه دی — اپ بیا پیل کړئ
+msg_staff_name_needed	د کارکوونکي نوم یا کارن نوم ولیکئ، یا له لیست څخه یو غوره کړئ
+msg_username_shared	څو کسان یو کارن نوم لري — په «ټیم» کې ننوتنې سمې کړئ
+msg_several_named	د "{name}" په نوم څو کسان دي — له لیست څخه غوره کړئ یا د هغوی کارن نوم وکاروئ
+msg_several_matches	د "{name}" لپاره څو پایلې شته — له لیست څخه غوره کړئ یا کارن نوم یې ولیکئ
+msg_no_staff_matching	له "{name}" سره سم کارکوونکی ونه موندل شو
+msg_extra_tills_lan_failed	اضافي ټیلونه فعال دي، خو LAN پیل نه شو: {error}
+msg_extra_tills_on	اضافي ټیلونه فعال · د جوړه کولو کوډ {code}
+msg_extra_tills_off	اضافي ټیلونه بند — د هټۍ کتابونه لا هم په دې وسیله کې دي
+msg_pair_type_address	د هټۍ د وسیلې پته او د جوړه کولو کوډ یې ولیکئ
+msg_the_shop	هټۍ
+msg_paired_with	له {name} سره جوړه شوه — د خپلې هټۍ په PIN ننوځئ
+msg_pin_wait	ډېر ځله غلط PIN — {secs} ثانیې صبر وکړئ، بیا هڅه وکړئ
+msg_pin_min_digits	لږ تر لږه 4 رقمه ولیکئ، بیا «خلاصول» کېکاږئ
+msg_new_owner_pin_welcome	د مالک نوی PIN وټاکل شو — بېرته ښه راغلاست، {name}
+msg_checking_pin	ستاسو PIN له هټۍ سره کتل کېږي…
+msg_offline_orders_wait	آفلاین — فرمایشونه تر هغه په دې وسیله کې پاتې کېږي چې وای فای بېرته راشي
+msg_cant_reach_server	د هټۍ سرور ته لاسرسی نشته — وای فای وګورئ (یا یو ځل د آنلاین پر مهال قفل خلاص کړئ چې دا وسیله ستاسو PIN په یاد وساتي)
+msg_not_signed_in_here	{error} — او دې کس مخکې په دې وسیله کې نه دی ننوتی
+msg_pair_before_selling	د پلور نه مخکې د هټۍ له وسیلې سره جوړه کړئ
+msg_welcome_finish_setup	ښه راغلاست، {name} — د هټۍ ترتیب بشپړ کړئ
+msg_welcome_note	ښه راغلاست، {name} · {note}
+msg_welcome	ښه راغلاست، {name}
+msg_pins_locked_for	ډېر ځله غلط PIN — د {secs} ثانیو لپاره بند
+msg_wrong_owner_pin	د مالک PIN غلط دی — {left} هڅې پاتې دي
+msg_add_staff_first	لومړی په «ټیم» کې کارکوونکي اضافه کړئ، یا د «خاوند» په توګه خلاص کړئ
+msg_selected_staff	ټاکل شوی کارکوونکی
+msg_wrong_pin_for	{who}: PIN غلط دی — {left} هڅې پاتې دي
+msg_owner_new_pin_first	لومړی باید مالک نوی PIN وټاکي
+msg_wrong_login	کارن نوم یا پټنوم غلط دی
+msg_pair_this_device_first	لومړی دا وسیله له هټۍ سره جوړه کړئ
+msg_unlock_with_pin_first	لومړی په PIN سره خلاص کړئ
+msg_unlock_first	لومړی خلاص کړئ
+msg_extra_till_refused	{what}: دا کار د هټۍ په وسیله وکړئ — دا اضافي ټیل دی
+msg_forgot_server	سرور هېر شو — د پلور لپاره بیا جوړه کړئ
+msg_pair_first	لومړی جوړه کړئ
+msg_client_not_paired	دا ټیل له کوم سرور سره جوړه نه دی — لومړی وصل شئ
+msg_cloud_something_wrong	یوه ستونزه پیدا شوه.
+msg_cloud_weak_password	داسې پټنوم وکاروئ چې لږ تر لږه 6 توري ولري.
+msg_cloud_email_used	دا برېښنالیک دمخه په بل حساب کې کارول شوی.
+msg_cloud_no_account	په دې برېښنالیک هیڅ حساب نشته. د جوړولو لپاره «ادامه» کېکاږئ، یا بله لاره وکاروئ.
+msg_cloud_wrong_password	برېښنالیک یا پټنوم غلط دی.
+msg_cloud_too_many	ډېرې هڅې وشوې. لږ وروسته بیا هڅه وکړئ.
+msg_cloud_disabled	دا حساب غیر فعال دی.
+msg_cloud_method_off	د ننوتلو دا لاره لا فعاله نه ده.
+msg_cloud_enter_email	برېښنالیک پته ولیکئ.
+msg_cloud_enter_password	خپل پټنوم ولیکئ.
+msg_cloud_link_copied	لینک کاپي شو — په خپل براوزر کې یې پیسټ کړئ: {link}
+msg_cloud_no_browser_yet	په دې وسیله کې د براوزر خلاصول لا شتون نه لري.
+msg_cloud_no_browser	په دې وسیله کې براوزر نه شي خلاصېدای.
+msg_cloud_phone_format	د تلیفون شمېره د هېواد له کوډ سره ولیکئ، لکه +91 98765 43210.
+msg_cloud_code_wrong	دا کوډ سم نه دی. SMS وګورئ او بیا هڅه وکړئ.
+msg_cloud_code_expired	د دې کوډ موده تېره شوې. نوی کوډ ولېږئ.
+msg_cloud_codes_quota	ډېر کوډونه ولېږل شول. لږ وروسته بیا هڅه وکړئ.
+msg_cloud_email_other_method	دا برېښنالیک دمخه د ننوتلو په بله لاره د Khaynjo حساب لري. په هماغه لاره ننوځئ.
+msg_cloud_provider_rejected	د خدمت وړاندې کوونکي ځواب ونه منل شو. بیا هڅه وکړئ.
+msg_cloud_not_finished	ننوتل بشپړ نه شول. بیا هڅه وکړئ.
+msg_cloud_phone_unavailable	په دې نسخه کې د تلیفون له لارې ننوتل لا شتون نه لري.
+msg_cloud_code_not_sent	کوډ ونه لېږل شو.
+msg_cloud_cancelled	ننوتل لغوه شول.
+msg_cloud_timed_out	د ننوتلو وخت پای ته ورسېد. بیا هڅه وکړئ.
+msg_cloud_answer_mismatch	د ننوتلو ځواب سمون ونه خوړ. بیا هڅه وکړئ.
+msg_cloud_provider_refused	خدمت وړاندې کوونکي رد کړه: {why}
+msg_cloud_provider_not_set_up	په دې نسخه کې د {provider} له لارې ننوتل نه دي ترتیب شوي.
+msg_cloud_provider_unavailable	په دې نسخه کې د {provider} له لارې ننوتل شتون نه لري.
+msg_cloud_provider_not_allowed	د {provider} له لارې ننوتلو ته اجازه ورنه کړل شوه: {why}
+msg_not_allowed_order	د فرمایش اخیستلو اجازه نشته
+msg_one_taken_off	یو {item} لرې شو
+msg_taken_off_order	{item} له فرمایش څخه لرې شو
+msg_item_added	{item} اضافه شو
+msg_item_added_no_price	{item} اضافه شو · لا قیمت نه لري — په «مینو» کې یې قیمت وټاکئ
+msg_missing_item	دا توکی نور په مینو کې نشته
+msg_table_add_items	{table} — توکي اضافه کړئ او پخلنځي ته یې ولېږئ، یا «بل چاپ کړئ» / «تادیه واخلئ»
+msg_table_tap_items	{table} — توکي کېکاږئ، بیا یې پخلنځي ته ولېږئ
+msg_table_gone	میز نور نشته
+msg_payment_pending	{table} — تادیه پاتې ده. په کاونټر کې یې واخلئ؛ کله چې تادیه ثبت شي، میز خالي کېږي
+msg_bill_request_for	د {table} لپاره د بل غوښتنه
+msg_asking_for_bill	{table} — له کاونټر څخه بل غوښتل کېږي…
+msg_reprint_not_allowed	د بل بیا چاپولو اجازه نشته — له مالک وپوښتئ
+msg_print_bills_not_allowed	د بلونو چاپولو اجازه نشته — له مالک وپوښتئ
+msg_bill_printed_guests	بل چاپ شو — کله چې مېلمانه تادیه وکړي، تادیه واخلئ
+msg_printing_at_counter	بل په کاونټر کې چاپېږي…
+msg_bill_not_printed	بل چاپ نه شو ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — لا کوم خلاص بل نشته
+msg_bill_on_screen	بل په سکرین دی — کله چې چمتو شئ، د میز په کارت کې د چاپګر له آیکون څخه یې چاپ کړئ
+msg_table_occupied	{table} نیول شوی — مېلمانه ناست دي
+msg_sending	{name} — لېږل کېږي…
+msg_table_free	{table} خالي دی
+msg_undo_printed_not_allowed	د چاپ شوي بل بېرته ګرځولو اجازه نشته — له مالک وپوښتئ
+msg_bill_undone_open	{table} — بل بېرته وګرځول شو، میز بیا خلاص دی
+msg_waiting_to_send	{item} د لېږلو په تمه دی — کله چې پخلنځي ته ورسېږي، بدلېدای شي
+msg_not_allowed_sell	د پلور اجازه نشته
+msg_cart_empty	ټوکرۍ خالي ده
+msg_send_kot_then_pay	لومړی نوي توکي پخلنځي ته ولېږئ، بیا «تادیه واخلئ»
+msg_nothing_to_charge_price	د اخیستلو لپاره هېڅ نشته — په «مینو» کې دې توکو ته قیمت ورکړئ، یا په «ترتیبات» کې د ₹0 پلور ته اجازه ورکړئ
+msg_nothing_to_charge_kot	د اخیستلو لپاره هېڅ نشته — KOT ولېږئ، بیا «تادیه واخلئ» میز بندوي
+msg_closed_nothing_to_charge	{table} بند شو — د اخیستلو لپاره هېڅ نشته، میز خالي دی
+msg_pay_negative	د تادیې مقدار منفي کېدای نه شي
+msg_paid_tip_negative	د پېرودونکي ورکړې پیسې او ټیپ منفي کېدای نه شي
+msg_paid_short	پېرودونکي {paid} ورکړل، خو نغدې برخې او ټیپ ته {need} پکار دي
+msg_type_pay_amounts	مقدارونه په نغدې / UPI / کارت / کریډیټ کې ولیکئ، بیا «تادیه واخلئ»
+msg_parts_mismatch	د برخو مجموعه {parts} ده خو بل {bill} دی — مقدارونه سم کړئ
+msg_redeem_needs_customer	د وفادارۍ ټکو، بټوې یا واؤچر د کارولو لپاره یو پېرودونکی غوره کړئ
+msg_credit_needs_customer	کریډیټ برخې ته پېرودونکی پکار دی — نوم ولیکئ یا «غوره کړه» کېکاږئ
+msg_payment_place	تادیه {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} خوندي شو — کاونټر ته لېږل کېږي
+msg_billed	بل جوړ شو: {bill_no} · {summary}
+msg_customer_name_required	د پېرودونکي نوم اړین دی
+msg_credit_customer	کریډیټ پېرودونکی: {name}
+msg_added	اضافه شو: {name}
+msg_pick_party_first	لومړی یو اړخ غوره کړئ
+msg_pick_party_or_name	یو اړخ غوره کړئ یا نوم ولیکئ
+msg_bill_number_from_list	د بل شمېره باید له لیست څخه وي
+msg_no_such_open_bill	داسې خلاص بل نشته
+msg_pick_customer_first	لومړی یو پېرودونکی غوره کړئ
+msg_customer_not_found	پېرودونکی ونه موندل شو
+msg_points_whole	ټکي باید بشپړ عدد وي
+msg_points_negative	ټکي منفي کېدای نه شي
+msg_points_available	یوازې {points} ټکي شته
+msg_wallet_only_has	په بټوه کې یوازې {amount} دي
+msg_voucher_empty	په دې واؤچر کې هېڅ نه دي پاتې
+msg_voucher_above_zero	د واؤچر مقدار باید له صفر څخه زیات وي
+msg_nothing_to_redeem	د کارولو لپاره هېڅ نشته
+msg_till_redeem_cleared	په ټیل کې د ټکو، بټوې یا واؤچر کارونه لرې شوه
+msg_not_allowed_wallets	بټوو ته د پیسو اچولو اجازه نشته
+msg_not_allowed_vouchers	د واؤچرونو صادرولو اجازه نشته
+msg_who_paid	د {who} له خوا د {amount} تادیه
+msg_who_settled_via	{who}: {amount} په {method} تصفیه شول
+msg_who_saved_sending	{who}: {amount} خوندي شول — کاونټر ته لېږل کېږي
+msg_advance_held	پېشکي {amount} په {method} · ساتل شوې {held}
+msg_paid_debt_cleared	{amount} په {method} ورکړل شول · پور پاک شو · پېشکي {advance}
+msg_settled_via	{amount} په {method} تصفیه شول
+msg_paid_still_owes	{amount} په {method} ورکړل شول · لا {owes} پور دی
+msg_discount_removed	تخفیف لرې شو
+msg_add_items_first	لومړی توکي اضافه کړئ
+msg_discount_reason	ولیکئ چې بل ته ولې تخفیف ورکړل شو
+msg_discount_applied	{amount} تخفیف ولګېد
+msg_open_table_first	لومړی یو میز خلاص کړئ
+msg_split_companion	په {n} جلا بلونو ووېشل شو
+msg_fired_course	کورس 1 ولېږل شو
+msg_firing_course	کورس 1 لېږل کېږي…
+msg_tap_line_first	لومړی په ټکټ کې یوه کرښه کېکاږئ
+msg_line_not_on_order	دا کرښه لا د میز په فرمایش کې نشته — لومړی یې پخلنځي ته ولېږئ، یا میز خلاص کړئ
+msg_line_held	کرښه ونیول شوه
+msg_holding_line	کرښه نیول کېږي…
+msg_line_held_fire	کرښه ونیول شوه — تر «د اور وژنې کورس» پورې د پخلنځي له ټکټ څخه بهر پاتې کېږي
+msg_waiter_call_queued	ویټر ته زنګ په کتار کې دی
+msg_calling_waiter	ویټر ته زنګ وهل کېږي…
+msg_waiter_call_clear	ویټر ته زنګ په کتار کې دی — خلاص زنګونه په «تالار» کې د «محلي عملیات» لاندې ښکاري
+msg_ticket_gone	ټکټ نور نشته
+msg_ticket_moved_on	ټکټ بل پړاو ته ولاړ
+msg_only_unsent_held	یوازې نه لېږل شوې کرښې نیول کېدای شي
+msg_missing_sale	پلور نشته
+msg_sale_not_found	پلور ونه موندل شو
+msg_selected_sale	پلور {short} وټاکل شو — کرښې/مجموعه سمې کړئ، بیا «ترمیم»
+msg_not_allowed_amend	د پلورونو د ترمیم اجازه نشته
+msg_select_sale_first	لومړی یو پلور وټاکئ
+msg_amended_on_books	د هټۍ په کتابونو کې ترمیم شو · تاریخچه وساتل شوه
+msg_amending	ترمیم کېږي…
+msg_amended_sale	پلور ترمیم شو · «ګردي مجموعه» {total} · تاریخچه وساتل شوه
+msg_sale_voided_books	پلور د هټۍ په کتابونو کې باطل شو
+msg_voiding	باطلېږي…
+msg_sale_voided	پلور باطل شو
+msg_sale_voided_by	پلور باطل شو · تصویب: {who}
+msg_sale_refunded_books	د پلور پیسې د هټۍ په کتابونو کې بېرته ورکړل شوې
+msg_refunding	پیسې بېرته ورکول کېږي…
+msg_sale_refunded	د پلور پیسې بېرته ورکړل شوې
+msg_sale_refunded_by	د پلور پیسې بېرته ورکړل شوې · تصویب: {who}
+msg_no_finished_kot	نن د #{n} بشپړ شوی KOT نشته
+msg_no_ticket_to_recall	د بېرته راوستلو لپاره بشپړ شوی ټکټ نشته
+msg_ticket_recalled	ټکټ بېرته راوستل شو
+msg_whatsapp_opened	د WhatsApp شریکول خلاص شول (په وسیله کې انټرنیټ اختیاري دی)
+msg_sending_whatsapp	بل په WhatsApp لېږل کېږي…
+msg_open_day_close_first	لومړی «د ورځې بند» خلاص کړئ
+msg_missing_cart_line	د ټوکرۍ کرښه نشته
+msg_type_or_pick_item	لومړی توکی ولیکئ یا یې غوره کړئ
+msg_several_items_called	له یوه زیات توکي "{name}" نومېږي — له لیست څخه یې غوره کړئ.
+msg_pick_item_first	لومړی یو توکی غوره کړئ
+msg_item_no_longer_on_order	دا توکی نور په فرمایش کې نشته
+msg_no_table_named	د "{name}" په نوم میز نشته
+msg_cancelled_no_slip	{item} لغوه شو — په «پخلنځي» سکرین کې ښکاري؛ د KOT اتومات چاپ بند دی، نو د لغوې پرچه نشته
+msg_cancelled_slip	{item} لغوه شو — پخلنځی د لغوې پرچه ترلاسه کوي
+msg_charged_again	{item} بیا حساب شو
+msg_complimentary	{item} وړیا دی (NC)
+msg_moved_to	{table} ته ولېږدول شو: {item}
+msg_print_cancelled_for	د {place} لپاره د لغوې پرچې چاپ
+msg_print_again_for	د {place} لپاره د KOT بیا چاپ
+msg_send_kot_then_print	لومړی نوي توکي پخلنځي ته ولېږئ، بیا «بل چاپ کړئ»
+msg_kot_on_its_way	د پخلنځي ټکټ لا د هټۍ وسیلې ته په لاره دی — کله چې ورسېږي، «بل چاپ کړئ»
+msg_bill_printed_customer	بل چاپ شو — کله چې پېرودونکی تادیه وکړي، تادیه واخلئ
+msg_merged_into	له {table} سره یوځای شو
+msg_moved_to_table	{table} ته ولېږدول شو
+msg_no_modifier_there	هلته هیڅ اختیار نشته
+msg_modifier_removed	{label} لرې شو
+msg_only_in_stock	له {item} څخه یوازې {left} په ذخیره کې دي
+msg_charging	تادیه ثبتېږي — یوه شېبه
+msg_nothing_to_undo	د بېرته ګرځولو لپاره هېڅ نشته
+msg_sale_undone_books	پلور د هټۍ په کتابونو کې بېرته وګرځول شو
+msg_undoing	بېرته ګرځول کېږي…
+msg_undone	{id} بېرته وګرځول شو
+msg_sale_undone_cart	پلور بېرته وګرځول شو — ټوکرۍ بېرته راغله
+msg_rounded_negative	«ګردي مجموعه» منفي کېدای نه شي
+msg_zero_sales_off	د صفر ارزښت پلور په «ترتیبات» کې بند دی
+msg_rounded_equals_applied	«ګردي مجموعه» او «تطبیق شوې مجموعه» سره برابرې دي
+msg_totals_line	حقیقي {actual} · تطبیق شوی {applied} · ګردي {rounded} · ګردول {round}
+msg_unit_price_set	د یوې دانې قیمت وټاکل شو · کرښه {total}
+msg_line_applied	د کرښې تطبیق شوی {applied} · حقیقي {actual} · @ بې بدلونه {unit}
+msg_discount_range	تخفیف باید د 0 او 100 % ترمنځ وي
+msg_discount_format	تخفیف داسې ولیکئ: 10% یا 50
+msg_discount_positive	تخفیف باید له 0 څخه زیات وي
+msg_not_on_menu_now	{item} اوس په مینو کې نشته
+msg_sold_out	{item} د ختم شوي په توګه نښه شوی
+msg_negative_price	د {item} قیمت منفي دی — په «مینو او توکي» کې یې سم کړئ
+msg_out_of_stock	{item} په ذخیره کې نشته
+msg_already_sent_cancel	دمخه پخلنځي ته لېږل شوی — له ټکټ څخه یې لغوه کړئ
+msg_unit_price_negative	د یوې دانې قیمت منفي کېدای نه شي
+msg_modifier_name_required	د اختیار نوم اړین دی
+msg_pick_at_most	{group}: تر {n} پورې غوره کړئ
+msg_pick_n	{dish}: {group} غوره کړئ
+msg_line_applied_negative	د کرښې «تطبیق شوې مجموعه» منفي کېدای نه شي
+msg_quantity_positive	مقدار باید > 0 وي
+msg_total_negative	مجموعه منفي کېدای نه شي
+msg_sale_total_negative	د پلور مجموعه منفي کېدای نه شي
+msg_needs_approval	{action}: د مدیر تصویب ته اړتیا ده — د مالک یا مدیر PIN ولیکئ
+msg_not_allowed_for	{action}: {who} ته اجازه نشته — له مالک یا مدیر وپوښتئ
+msg_right_settle	د تادیې اخیستل
+msg_right_cancel_sent	د هغه توکي لغوه کول چې پخلنځي ته تللی
+msg_right_complimentary	د توکي وړیا ورکول (NC)
+msg_right_move_table	د میزونو لېږدول یا یوځای کول
+msg_right_reprint	د بل بیا چاپول
+msg_right_discount	تخفیف ورکول
+msg_table_not_found	میز ونه موندل شو
+msg_kitchen_not_allowed	د پخلنځي کارولو اجازه نشته: {name}
+msg_tables_kitchen_off	د پخلنځي ټکټونو لېږلو لپاره په «ترتیبات» کې «میزونه او پخلنځي» فعال کړئ
+msg_nothing_new_to_send	د لېږلو لپاره نوی څه نشته — لومړی توکي کېکاږئ
+msg_no_combo_scheme	د دې توکي لپاره ټاکلې کمبو طرحه نشته
+msg_combo_item_not_found	کمبو توکی ونه موندل شو
+msg_cancel_reason	ولیکئ چې ولې لغوه شو (د بېلګې په توګه مېلمه خپله اراده بدله کړه، په ذخیره کې نشته)
+msg_already_cancelled	دمخه لغوه شوی
+msg_cancel_qty_range	له 1 څخه تر لېږل شوي مقدار پورې لغوه کړئ
+msg_mark_sent_first	لومړی یو یا څو لېږل شوي خواړه نښه کړئ
+msg_item_already_cancelled	{item} دمخه لغوه شوی
+msg_marked_same_order	نښه شوي خواړه باید په یوه خلاص فرمایش کې وي
+msg_invalid_line_total	د کرښې مجموعه سمه نه ده
+msg_cancelled_not_on_bill	لغوه شوی توکی په بل کې نه راځي
+msg_nc_reason	ولیکئ چې ولې وړیا دی (د بېلګې په توګه د مالک مېلمه، خواړه ناوخته راغلل)
+msg_pick_items_move	د لېږدولو لپاره توکي غوره کړئ
+msg_pick_different_table	بل میز غوره کړئ
+msg_move_one_table	په یو وخت کې یوازې له یوه میز څخه توکي ولېږدوئ
+msg_pick_items_split	د جلا بل لپاره توکي غوره کړئ
+msg_table_no_open_bill	په دې میز خلاص بل نشته
+msg_leave_one_item	په دې بل کې لږ تر لږه یو توکی پرېږدئ
+msg_table_no_running	په دې میز روان فرمایش نشته
+msg_table_running_merge	دا میز روان دی — د دوو میزونو د یوځای کولو لپاره «په هغې کې ګډ کړئ» وکاروئ
+msg_merge_into_running	هغه میز خالي دی — «دلته حرکت وکړئ» وکاروئ، یا «په هغې کې ګډ کړئ» په یوه روان میز وکاروئ
+msg_table_open_bill_settle	دا میز خلاص بل لري — لومړی یې تادیه واخلئ
+msg_nothing_on_table_bill	د دې میز په بل کې هېڅ نشته
+msg_unsent_table	د دې میز {unsent} خواړه لا پخلنځي ته نه دي رسېدلي — ویې لېږئ (یا «د اور وژنې کورس»، یا یې لرې کړئ)، بیا «بل چاپ کړئ»
+msg_nothing_on_bill	په دې بل کې هېڅ نشته
+msg_unsent_order	په دې فرمایش کې {unsent} خواړه لا پخلنځي ته نه دي رسېدلي — ویې لېږئ (یا یې لرې کړئ)، بیا «بل چاپ کړئ»
+msg_no_running_order_number	د شمېرې ورکولو لپاره روان فرمایش نشته
+msg_amounts_negative	مقدارونه منفي کېدای نه شي
+msg_not_allowed_opening_cash	د پیل نغدو پیسو د ټاکلو اجازه نشته
+msg_opening_cash_saved	د پیل نغدې پیسې {amount} خوندي شوې
+msg_shift_closed_matches	شفټ بند شو — دراز سم دی
+msg_shift_closed_short	شفټ بند شو — {amount} کم
+msg_shift_closed_over	شفټ بند شو — {amount} زیات
+msg_not_allowed_close_day	د ورځې د بندولو اجازه نشته
+msg_day_close_recorded	د ورځې بند په {time} ثبت شو
+msg_owner_business_day	یوازې مالک د سوداګرۍ ورځ بدلولی شي
+msg_item_not_found	توکی ونه موندل شو
+msg_open_report_first	لومړی یو راپور خلاص کړئ
+msg_csv_copied	CSV کاپي شو — په خپله سپریډشیټ کې یې پیسټ کړئ
+msg_cloud_unreachable	د Khaynjo کلاوډ د لاسرسي وړ نه دی — د انټرنېټ اړیکه وګورئ
+msg_ap_paid	د AP تادیه وشوه: {amount}

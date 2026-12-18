@@ -902,6 +902,53 @@ the same wordy string, whatever `en()` says. What was learned:
 4. `./scripts/check-ui-translations.sh --app <app>`
    and/or `cargo test -p <crate> --lib every_catalogue_language_translates_every_key`
 
+**Adding a status line or error message (Khaynjo, L6, 2026-12-17)**
+
+A message is written in English where it happens — `Err("Cart is empty".into())`,
+`format!("Wrong PIN for {who} — {left} tries left")`, `set_status(cx, …)` —
+even deep in the books code, which knows no language. Give it a `msg_*` key in
+`en()` whose text is the code's exact words, with a named `{hole}` wherever the
+code formats a value in (`{}` in the code is fine: holes are compared by
+position), and translate the key in every pack like any other. On its way to
+the status line or a toast, `locale::shown_message` turns the English into
+the person's language, values carried over, and the toast keeps the colour
+its English words give it (`snack::classify`). Rules the tests hold:
+
+- change the words in the code and in `en()` together
+  (`every_message_key_is_written_in_code`);
+- never two holes side by side, and some fixed words around them
+  (`every_message_key_can_be_matched`);
+- a new English-only message written straight into `Err(…)`, `ok_or(…)`,
+  `map_err(|e| format!(…))`, `.status =` or a `set_status` / `show_*` call fails
+  `english_only_messages_only_go_down` (a message built further away, say in an
+  `if` inside `Err(…)`, is not counted: key it all the same); when a file's count
+  goes down, lower its number in that table;
+- code that tests what a status says (`starts_with("Wrong")`) reads
+  `st.shown(&st.status).english`, never the shown text;
+- name holes by what they hold. An amount or a count goes in a hole
+  named `amount`, `n`, `total`, `left`… (the list is `holds_a_number`).
+  Such a hole only takes a value with a digit in it, so a sentence that
+  merely shares a few words with the pattern is not read as that message
+  (`an_amount_hole_takes_only_a_number`);
+- a line built from two messages — a request's name and the reason it
+  failed — is shown with `locale::shown_failure` (`show_shown`), never
+  as one `format!("{name}: {reason}")` line. Read as one line, the
+  name's last hole would take the reason with it
+  (`a_refused_request_reads_its_name_then_the_reason`);
+- a list of like messages may be joined with " · " (one "{dish}: pick
+  {group}" per cart line): each part is read on its own when every part
+  reads as the same key. Join with any other separator and the list is
+  read as one message: a language that ends with its verb then stacks the
+  verbs at the end (`a_list_of_like_messages_reads_one_part_at_a_time`).
+
+Write each key's note for translators from the code, not from the English
+alone. Say who sees the message and when, and what each hole holds; use the
+pack's exact label when it names a button. A wrong note puts every language on
+the wrong meaning. A check of the wave-1 notes against the code (2026-12-17)
+found 19 wrong notes and 13 English texts that named a button the person does
+not see. For example, "Ticket moved on", the success line after a kitchen
+tablet moves a ticket, had gone out as "already moved" in about 60 languages.
+
 `load_kumkaj_env` runs the bash check on every dev run and package. While a
 bulk fill is still running, `KUMKAJ_ALLOW_TRANSLATION_GAPS=1` skips the
 stop — never for a Store / AUR release. Aliases `pt-BR`→`pt`,

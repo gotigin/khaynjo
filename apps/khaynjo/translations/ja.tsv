@@ -1517,3 +1517,279 @@ shop_ready	店舗の準備完了 — 帳簿が開きました
 cloud_sign_out_shop_device	店舗のログアウトは店舗端末で行ってください
 cloud_sign_out_owner_only	この店舗を Khaynjo クラウドからログアウトできるのはオーナーのみです
 cloud_sign_out_nothing	この店舗は Khaynjo クラウドにサインインしていません
+msg_storage_not_ready	ストレージの準備ができていません
+msg_storage_restart	ストレージの準備ができていません — アプリを再起動してください
+msg_staff_name_needed	スタッフ名かユーザー名を入力するか、一覧から選んでください
+msg_username_shared	同じユーザー名を使っている人が複数います — 「チーム」でログインを修正してください
+msg_several_named	「{name}」という名前の人が複数います — 一覧から選ぶか、ユーザー名を使ってください
+msg_several_matches	「{name}」に一致する人が複数います — 一覧から選ぶか、ユーザー名を入力してください
+msg_no_staff_matching	「{name}」に一致するスタッフはいません
+msg_extra_tills_lan_failed	追加レジはオンですが、LAN の待ち受けに失敗しました：{error}
+msg_extra_tills_on	追加レジ オン · ペアリングコード {code}
+msg_extra_tills_off	追加レジ オフ — 店の帳簿は引き続きこの端末にあります
+msg_pair_type_address	店舗端末のアドレスとペアリングコードを入力してください
+msg_the_shop	店舗
+msg_paired_with	{name} とペアリングしました — 店の PIN でログインしてください
+msg_pin_wait	PIN の誤りが多すぎます — {secs} 秒待ってから、もう一度お試しください
+msg_pin_min_digits	4 桁以上入力して、「ロック解除」を押してください
+msg_new_owner_pin_welcome	新しいオーナー PIN を設定しました — おかえりなさい、{name} さん
+msg_checking_pin	店舗端末で PIN を確認しています…
+msg_offline_orders_wait	オフライン — Wi‑Fi が戻るまで、注文はこの端末で待機します
+msg_cant_reach_server	店のサーバーに接続できません — Wi‑Fi を確認してください（または、オンラインのときに一度ロック解除して、この端末に PIN を記憶させてください）
+msg_not_signed_in_here	{error} — また、この人はこの端末で一度もログインしたことがありません
+msg_pair_before_selling	販売する前に店舗端末とペアリングしてください
+msg_welcome_finish_setup	ようこそ、{name} さん — 店舗のセットアップを完了してください
+msg_welcome_note	ようこそ、{name} さん · {note}
+msg_welcome	ようこそ、{name} さん
+msg_pins_locked_for	PIN の誤りが多すぎます — {secs} 秒間ロックされます
+msg_wrong_owner_pin	オーナー PIN が違います — 残り {left} 回
+msg_add_staff_first	先に「チーム」でスタッフを追加するか、オーナーとしてロック解除してください
+msg_selected_staff	選択したスタッフ
+msg_wrong_pin_for	{who} の PIN が違います — 残り {left} 回
+msg_owner_new_pin_first	先にオーナーが新しい PIN を設定する必要があります
+msg_wrong_login	ユーザー名またはパスワードが違います
+msg_pair_this_device_first	先にこの端末を店舗とペアリングしてください
+msg_unlock_with_pin_first	先に PIN でロック解除してください
+msg_unlock_first	先にロック解除してください
+msg_extra_till_refused	{what} は店舗端末で行ってください — この端末は追加レジです
+msg_forgot_server	サーバーの登録を削除しました — 販売するには再度ペアリングしてください
+msg_pair_first	先にペアリングしてください
+msg_client_not_paired	クライアントがサーバーとペアリングされていません — 先に接続してください
+msg_cloud_something_wrong	問題が発生しました。
+msg_cloud_weak_password	6 文字以上のパスワードを使ってください。
+msg_cloud_email_used	このメールアドレスは別のアカウントで使われています。
+msg_cloud_no_account	このメールアドレスのアカウントはありません。「続ける」で作成するか、別の方法を使ってください。
+msg_cloud_wrong_password	メールアドレスまたはパスワードが違います。
+msg_cloud_too_many	試行回数が多すぎます。しばらくしてから、もう一度お試しください。
+msg_cloud_disabled	このアカウントは無効になっています。
+msg_cloud_method_off	そのサインイン方法はまだ有効になっていません。
+msg_cloud_enter_email	メールアドレスを入力してください。
+msg_cloud_enter_password	パスワードを入力してください。
+msg_cloud_link_copied	リンクをコピーしました — ブラウザに貼り付けてください：{link}
+msg_cloud_no_browser_yet	この端末では、まだブラウザを開けません。
+msg_cloud_no_browser	この端末ではブラウザを開けません。
+msg_cloud_phone_format	電話番号は国番号付きで入力してください（例：+91 98765 43210）。
+msg_cloud_code_wrong	コードが正しくありません。SMS を確認して、もう一度お試しください。
+msg_cloud_code_expired	コードの有効期限が切れました。新しいコードを送信してください。
+msg_cloud_codes_quota	送信したコードが多すぎます。しばらくしてから、もう一度お試しください。
+msg_cloud_email_other_method	このメールアドレスには、別のサインイン方法の Khaynjo アカウントがあります。その方法でサインインしてください。
+msg_cloud_provider_rejected	プロバイダーからの応答を受け付けられませんでした。もう一度お試しください。
+msg_cloud_not_finished	サインインが完了しませんでした。もう一度お試しください。
+msg_cloud_phone_unavailable	このビルドでは、電話番号でのサインインはまだ使えません。
+msg_cloud_code_not_sent	コードを送信できませんでした。
+msg_cloud_cancelled	サインインをキャンセルしました。
+msg_cloud_timed_out	サインインがタイムアウトしました。もう一度お試しください。
+msg_cloud_answer_mismatch	サインインの応答が一致しませんでした。もう一度お試しください。
+msg_cloud_provider_refused	プロバイダーに拒否されました：{why}
+msg_cloud_provider_not_set_up	このビルドでは {provider} のサインインが設定されていません。
+msg_cloud_provider_unavailable	このビルドでは {provider} のサインインは使えません。
+msg_cloud_provider_not_allowed	{provider} のサインインが許可されませんでした：{why}
+msg_not_allowed_order	注文を受ける権限がありません
+msg_one_taken_off	{item} を 1 つ減らしました
+msg_taken_off_order	{item} を注文から外しました
+msg_item_added	追加しました：{item}
+msg_item_added_no_price	{item} を追加しました · まだ価格がありません — 「メニュー」で設定してください
+msg_missing_item	品目が見つかりません
+msg_table_add_items	{table} — 品目を追加して厨房に送信するか、「伝票を印刷」/「支払いを受ける」を押してください
+msg_table_tap_items	{table} — 品目をタップしてから厨房に送信してください
+msg_table_gone	テーブルはもうありません
+msg_payment_pending	{table} — 支払い待ちです。カウンターで受け取ってください。支払いが記録されるとテーブルが空きます
+msg_bill_request_for	{table} の伝票依頼
+msg_asking_for_bill	{table} — カウンターに伝票を依頼しています…
+msg_reprint_not_allowed	伝票を再印刷する権限がありません — オーナーに確認してください
+msg_print_bills_not_allowed	伝票を印刷する権限がありません — オーナーに確認してください
+msg_bill_printed_guests	伝票を印刷しました — お客様が支払うときに「支払いを受ける」を押してください
+msg_printing_at_counter	カウンターで伝票を印刷しています…
+msg_bill_not_printed	伝票を印刷できませんでした（{error}）· {no_paper}
+msg_no_open_bill_yet	{table} — まだ未精算の伝票はありません
+msg_bill_on_screen	伝票を画面に表示しました — 準備ができたら、テーブルカードのプリンターアイコンから印刷してください
+msg_table_occupied	{table} 着席 — お客様が着席しました
+msg_sending	{name} — 送信中…
+msg_table_free	{table} は空席です
+msg_undo_printed_not_allowed	印刷済みの伝票を取り消す権限がありません — オーナーに確認してください
+msg_bill_undone_open	{table} — 伝票を取り消し、テーブルを再び開きました
+msg_waiting_to_send	{item} は送信待ちです — 厨房に届いてから変更できます
+msg_not_allowed_sell	販売する権限がありません
+msg_cart_empty	カートは空です
+msg_send_kot_then_pay	先に新しい品目を厨房に送信してから、「支払いを受ける」を押してください
+msg_nothing_to_charge_price	請求額がありません — 「メニュー」でこれらの品目に価格を付けるか、「設定」で ₹0 の販売を許可してください
+msg_nothing_to_charge_kot	請求額がありません — KOT を送ると、「支払いを受ける」でテーブルが閉じます
+msg_closed_nothing_to_charge	{table} を閉じました — 請求額はなく、テーブルは空席です
+msg_pay_negative	支払額はマイナスにできません
+msg_paid_tip_negative	お預かり額とチップはマイナスにできません
+msg_paid_short	お預かりは {paid} ですが、現金分とチップで {need} 必要です
+msg_type_pay_amounts	現金 / UPI / カード / 掛け に金額を入力してから、「支払いを受ける」を押してください
+msg_parts_mismatch	内訳の合計は {parts} ですが、伝票は {bill} です — 金額を調整してください
+msg_redeem_needs_customer	ポイント・ウォレット・バウチャーを使うには、顧客を選んでください
+msg_credit_needs_customer	掛け分には顧客が必要です — 名前を入力するか「選ぶ」を押してください
+msg_payment_place	支払い {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} を保存しました — カウンターへ送信中
+msg_billed	伝票 {bill_no} 会計済み · {summary}
+msg_customer_name_required	顧客名を入力してください
+msg_credit_customer	掛けの顧客：{name}
+msg_added	{name} を追加しました
+msg_pick_party_first	先に取引先を選んでください
+msg_pick_party_or_name	取引先を選ぶか、名前を入力してください
+msg_bill_number_from_list	伝票番号は一覧にある番号にしてください
+msg_no_such_open_bill	その未精算伝票はありません
+msg_pick_customer_first	先に顧客を選んでください
+msg_customer_not_found	顧客が見つかりません
+msg_points_whole	ポイントは整数にしてください
+msg_points_negative	ポイントはマイナスにできません
+msg_points_available	使えるポイントは {points} だけです
+msg_wallet_only_has	ウォレットの残高は {amount} だけです
+msg_voucher_empty	このバウチャーには残高がありません
+msg_voucher_above_zero	バウチャーの金額は 0 より大きくしてください
+msg_nothing_to_redeem	交換するものがありません
+msg_till_redeem_cleared	レジでの交換をクリアしました
+msg_not_allowed_wallets	ウォレットに入金する権限がありません
+msg_not_allowed_vouchers	バウチャーを発行する権限がありません
+msg_who_paid	{who} の支払い {amount}
+msg_who_settled_via	{who}：{method} で {amount} を精算しました
+msg_who_saved_sending	{who}：{amount} を保存しました — カウンターへ送信中
+msg_advance_held	前受金 {amount}（{method}）· 預かり残高 {held}
+msg_paid_debt_cleared	{method} で {amount} 支払い · 未払いを精算 · 前受金 {advance}
+msg_settled_via	{method} で {amount} を精算しました
+msg_paid_still_owes	{method} で {amount} 支払い · 残りの未払い {owes}
+msg_discount_removed	割引を解除しました
+msg_add_items_first	先に品目を追加してください
+msg_discount_reason	割引の理由を入力してください
+msg_discount_applied	割引 {amount} を適用しました
+msg_open_table_first	先にテーブルを開いてください
+msg_split_companion	{n} 件の別会計に分けました
+msg_fired_course	コース 1 を出しました
+msg_firing_course	コース 1 を出しています…
+msg_tap_line_first	先にチケットの行をタップしてください
+msg_line_not_on_order	その行はまだテーブルの注文にありません — 先に厨房に送信するか、テーブルを開いてください
+msg_line_held	行を保留しました
+msg_holding_line	行を保留しています…
+msg_line_held_fire	行を保留しました — 「コースを出す」を押すまで厨房チケットに載りません
+msg_waiter_call_queued	店員の呼び出しを受け付けました
+msg_calling_waiter	店員を呼んでいます…
+msg_waiter_call_clear	店員の呼び出しを受け付けました — 未対応の呼び出しは「フロア」の「ローカル業務」に表示されます
+msg_ticket_gone	チケットはもうありません
+msg_ticket_moved_on	チケットを次の段階に進めました
+msg_only_unsent_held	保留できるのは未送信の行だけです
+msg_missing_sale	売上がありません
+msg_sale_not_found	売上が見つかりません
+msg_selected_sale	売上 {short} を選択しました — 行／合計を編集して「修正」を押してください
+msg_not_allowed_amend	売上を修正する権限がありません
+msg_select_sale_first	先に売上を選んでください
+msg_amended_on_books	店の帳簿で修正しました · 履歴は保持されます
+msg_amending	修正しています…
+msg_amended_sale	売上を修正しました · 端数後合計 {total} · 履歴は保持されます
+msg_sale_voided_books	店の帳簿で売上を取り消しました
+msg_voiding	取り消しています…
+msg_sale_voided	売上を取り消しました
+msg_sale_voided_by	売上を取り消しました · 承認：{who}
+msg_sale_refunded_books	店の帳簿で売上を返金しました
+msg_refunding	返金しています…
+msg_sale_refunded	売上を返金しました
+msg_sale_refunded_by	売上を返金しました · 承認：{who}
+msg_no_finished_kot	今日、完了した KOT #{n} はありません
+msg_no_ticket_to_recall	戻せる完了済みチケットはありません
+msg_ticket_recalled	チケットを戻しました
+msg_whatsapp_opened	WhatsApp の共有を開きました（端末のネット接続は任意）
+msg_sending_whatsapp	WhatsApp で伝票を送信しています…
+msg_open_day_close_first	先に「日次締め」を開いてください
+msg_missing_cart_line	カートの行がありません
+msg_type_or_pick_item	先に品目を入力するか、選んでください
+msg_several_items_called	「{name}」という品目が複数あります — 一覧から選んでください。
+msg_pick_item_first	先に品目を選んでください
+msg_item_no_longer_on_order	その品目はもう注文にありません
+msg_no_table_named	「{name}」というテーブルはありません
+msg_cancelled_no_slip	{item} を取り消しました — 厨房画面に表示されます。KOT の自動印刷がオフのため、取消伝票は出ません
+msg_cancelled_slip	{item} を取り消しました — 厨房に取消伝票が届きます
+msg_charged_again	{item} を再び請求しました
+msg_complimentary	{item} をサービスにしました (NC)
+msg_moved_to	{item} を {table} に移動しました
+msg_print_cancelled_for	{place} の取消伝票の印刷依頼
+msg_print_again_for	{place} の厨房チケットの再印刷依頼
+msg_send_kot_then_print	先に新しい品目を厨房に送信してから、「伝票を印刷」を押してください
+msg_kot_on_its_way	厨房チケットはまだ店舗端末へ送信中です — 届いたら「伝票を印刷」を押してください
+msg_bill_printed_customer	伝票を印刷しました — お客様が支払うときに「支払いを受ける」を押してください
+msg_merged_into	{table} に結合しました
+msg_moved_to_table	{table} に移動しました
+msg_no_modifier_there	そこにオプションはありません
+msg_modifier_removed	{label} を外しました
+msg_only_in_stock	{item} の在庫は残り {left} です
+msg_charging	会計中 — 少々お待ちください
+msg_nothing_to_undo	元に戻すものはありません
+msg_sale_undone_books	店の帳簿で売上を元に戻しました
+msg_undoing	元に戻しています…
+msg_undone	{id} を元に戻しました
+msg_sale_undone_cart	売上を元に戻しました — カートを復元しました
+msg_rounded_negative	端数後合計はマイナスにできません
+msg_zero_sales_off	金額 0 の販売は「設定」でオフになっています
+msg_rounded_equals_applied	端数後合計は適用合計と同じです
+msg_totals_line	実際 {actual} · 適用 {applied} · 端数後 {rounded} · 端数 {round}
+msg_unit_price_set	単価を設定しました · 行 {total}
+msg_line_applied	行の適用 {applied} · 実際 {actual} · 単価は変更なし {unit}
+msg_discount_range	割引は 0 〜 100 % の間にしてください
+msg_discount_format	割引は 10% や 50 のように入力してください
+msg_discount_positive	割引は 0 より大きくしてください
+msg_not_on_menu_now	{item} は現在メニューにありません
+msg_sold_out	{item} は売切になっています
+msg_negative_price	{item} の価格がマイナスです — 「メニューと品目」で修正してください
+msg_out_of_stock	{item} は在庫切れです
+msg_already_sent_cancel	すでに厨房へ送信済みです — チケットから取り消してください
+msg_unit_price_negative	単価はマイナスにできません
+msg_modifier_name_required	オプション名を入力してください
+msg_pick_at_most	{group}：最大 {n} 個まで選んでください
+msg_pick_n	{dish}：{group} を選んでください
+msg_line_applied_negative	行の適用合計はマイナスにできません
+msg_quantity_positive	数量は > 0 にしてください
+msg_total_negative	合計はマイナスにできません
+msg_sale_total_negative	売上合計はマイナスにできません
+msg_needs_approval	{action}にはマネージャーの承認が必要です — オーナーまたはマネージャーの PIN を入力してください
+msg_not_allowed_for	{who} には{action}が許可されていません — オーナーかマネージャーに確認してください
+msg_right_settle	会計
+msg_right_cancel_sent	厨房に送信済みの品目の取消
+msg_right_complimentary	品目のサービス提供 (NC)
+msg_right_move_table	テーブルの移動・結合
+msg_right_reprint	伝票の再印刷
+msg_right_discount	割引
+msg_table_not_found	テーブルが見つかりません
+msg_kitchen_not_allowed	厨房の使用が許可されていません：{name}
+msg_tables_kitchen_off	厨房チケットを送るには、「設定」で「テーブルとキッチン」をオンにしてください
+msg_nothing_new_to_send	新しく送るものはありません — 先に品目をタップしてください
+msg_no_combo_scheme	その品目には固定のセット内容がありません
+msg_combo_item_not_found	セットの品目が見つかりません
+msg_cancel_reason	取消の理由を入力してください（例：お客様の気が変わった、品切れ）
+msg_already_cancelled	すでに取り消されています
+msg_cancel_qty_range	取消数は 1 から送信済みの数量までにしてください
+msg_mark_sent_first	先に送信済みの料理を 1 つ以上マークしてください
+msg_item_already_cancelled	{item} はすでに取り消されています
+msg_marked_same_order	マークした料理は同じ未精算の注文にある必要があります
+msg_invalid_line_total	行の合計が無効です
+msg_cancelled_not_on_bill	取り消した品目は伝票に載りません
+msg_nc_reason	サービスにする理由を入力してください（例：オーナーのお客様、料理の遅れ）
+msg_pick_items_move	移動する品目を選んでください
+msg_pick_different_table	別のテーブルを選んでください
+msg_move_one_table	品目の移動は一度に 1 つのテーブルからにしてください
+msg_pick_items_split	別会計にする品目を選んでください
+msg_table_no_open_bill	そのテーブルに未精算の伝票はありません
+msg_leave_one_item	この伝票に少なくとも 1 品は残してください
+msg_table_no_running	そのテーブルに進行中の注文はありません
+msg_table_running_merge	そのテーブルは使用中です — 2 つのテーブルをまとめるには「そこへ結合」を使ってください
+msg_merge_into_running	そのテーブルは空いています — 「ここへ移動」を使うか、使用中のテーブルで「そこへ結合」を使ってください
+msg_table_open_bill_settle	このテーブルには未精算の伝票があります — 先に精算してください
+msg_nothing_on_table_bill	このテーブルの伝票には何もありません
+msg_unsent_table	このテーブルの料理 {unsent} 品がまだ厨房に届いていません — 送信してから（または「コースを出す」を押すか削除してから）、「伝票を印刷」を押してください
+msg_nothing_on_bill	この伝票には何もありません
+msg_unsent_order	この注文の料理 {unsent} 品がまだ厨房に届いていません — 送信してから（または削除してから）、「伝票を印刷」を押してください
+msg_no_running_order_number	番号を付ける進行中の注文がありません
+msg_amounts_negative	金額はマイナスにできません
+msg_not_allowed_opening_cash	釣銭準備金を設定する権限がありません
+msg_opening_cash_saved	釣銭準備金 {amount} を保存しました
+msg_shift_closed_matches	シフトを締めました — レジ内の現金は一致しています
+msg_shift_closed_short	シフトを締めました — {amount} 不足
+msg_shift_closed_over	シフトを締めました — {amount} 過剰
+msg_not_allowed_close_day	日次締めをする権限がありません
+msg_day_close_recorded	日次締めを {time} に記録しました
+msg_owner_business_day	営業日を変更できるのはオーナーだけです
+msg_item_not_found	品目が見つかりません
+msg_open_report_first	先にレポートを開いてください
+msg_csv_copied	CSV をコピーしました — スプレッドシートに貼り付けてください
+msg_cloud_unreachable	Khaynjo クラウドに接続できません — インターネット接続を確認してください
+msg_ap_paid	AP {amount} を支払いました

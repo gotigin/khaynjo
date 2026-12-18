@@ -14,6 +14,13 @@ fn app_t(key: &str) -> String {
     app_state().lock().unwrap().t(key)
 }
 
+/// A message in the person's language, with its English, the lock released
+/// before return (same rule as `app_t`: never under a live guard).
+fn app_shown(msg: &str) -> locale::Shown {
+    let lang = app_state().lock().unwrap().locale.language.clone();
+    locale::shown_message(&lang, msg)
+}
+
 /// Pending desktop window restore. Applied at Startup via `configure_window`,
 /// then re-checked on the first `WindowGeomChange` (Windows sometimes creates
 /// with the DSL default and ignores create_inner_size until a post-create resize).

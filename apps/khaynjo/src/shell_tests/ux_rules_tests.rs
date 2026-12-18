@@ -326,6 +326,45 @@ mod ux_rules_tests {
         assert!(on_start.contains("self.restore_window_geom(cx)"), "runs at Startup");
     }
 
+    /// Status lines and toasts show in the person's language, and their
+    /// colour comes from the English they were written in: a Hindi "wrong
+    /// PIN" stays red, so it still shows on the locked screen (an Info toast
+    /// does not), and the PIN keypad still clears it on the next digit.
+    #[test]
+    fn toasts_read_in_the_persons_language_and_keep_their_colour() {
+        let shell = include_str!("../app/impl_01.rs");
+        let set_status = shell
+            .split("fn set_status(")
+            .nth(1)
+            .and_then(|rest| rest.split("\n    fn ").next())
+            .expect("set_status");
+        assert!(set_status.contains("let shown = app_shown(&msg);"), "translated on its way to the screen");
+        assert!(set_status.contains("self.show_shown(cx, shown);"), "shown by show_shown");
+        assert!(!set_status.contains("classify(&msg)"));
+        // A message already read into the person's language (a refused
+        // extra-till request) goes straight to show_shown: the colour is
+        // set there, for both ways in.
+        let show_shown = shell
+            .split("fn show_shown(")
+            .nth(1)
+            .and_then(|rest| rest.split("\n    fn ").next())
+            .expect("show_shown");
+        assert!(show_shown.contains("snack::classify(&shown.english)"), "coloured by its English");
+        assert!(!show_shown.contains("classify(&shown.text)"), "never by the translated words");
+        let snackbar = shell.split("fn paint_app_snackbar(").nth(1).expect("paint_app_snackbar");
+        assert!(
+            snackbar.contains("snack::wants_find_printers(&st.shown(&text).english)"),
+            "Find printers on a translated no-printer warning too"
+        );
+        let events = include_str!("../app/match_event.rs");
+        assert!(events.contains("let said = st.shown(&st.status).english;"), "keypad clears a PIN complaint in any language");
+
+        let shown = locale::shown_message("hi", "Wrong Owner PIN — 2 tries left");
+        assert_ne!(shown.text, shown.english, "shown in Hindi");
+        assert_eq!(snack::classify(&shown.english), SnackKind::Error);
+        assert_eq!(snack::classify(&locale::shown_message("hi", &shown.text).english), SnackKind::Error);
+    }
+
     /// Send KOT on the shop device: the line names the kitchens (no
     /// programmer "KOT(s)"), and a paper failure stays red in every language —
     /// the kind is set in code, not guessed from English words.

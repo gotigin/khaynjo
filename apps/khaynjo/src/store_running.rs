@@ -1752,7 +1752,7 @@ impl Store {
             .running_order(from_table_id)?
             .ok_or_else(|| "That table has no running order".to_string())?;
         if self.running_order(to_table_id)?.is_some() {
-            return Err("That table is running — use Merge to join two tables".into());
+            return Err("That table is running — use Merge into it to join two tables".into());
         }
         let (status, occupied_at): (String, String) = self
             .conn
@@ -1816,7 +1816,7 @@ impl Store {
             .ok_or_else(|| "That table has no running order".to_string())?;
         let into = self
             .running_order(into_table_id)?
-            .ok_or_else(|| "Merge into a running table — or Move to a free one".to_string())?;
+            .ok_or_else(|| "That table is free — use Move here, or Merge into it on a running table".to_string())?;
         let start_seq = self.next_line_seq(&into.id)?;
         for (offset, line) in from.lines.iter().enumerate() {
             self.conn
@@ -1984,7 +1984,7 @@ impl Store {
         let unsent = order.live_lines().filter(|l| l.kot_id.is_empty()).count();
         if unsent > 0 {
             return Err(format!(
-                "{unsent} dish(es) on this table are not with the kitchen yet — Send KOT (or Fire course, or remove them), then Print bill"
+                "{unsent} dish(es) on this table are not with the kitchen yet — send them (or Fire course, or remove them), then Print bill"
             ));
         }
         if order.status == RunningOrderStatus::Printed {
@@ -2080,7 +2080,7 @@ impl Store {
         let unsent = order.live_lines().filter(|l| l.kot_id.is_empty()).count();
         if unsent > 0 {
             return Err(format!(
-                "{unsent} dish(es) on this order are not with the kitchen yet — Send KOT (or remove them), then Print bill"
+                "{unsent} dish(es) on this order are not with the kitchen yet — send them (or remove them), then Print bill"
             ));
         }
         if reprint {

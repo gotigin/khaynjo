@@ -1517,3 +1517,279 @@ shop_ready	Магазин готов — ваши книги открыты
 cloud_sign_out_shop_device	Выйдите из аккаунта магазина на устройстве магазина
 cloud_sign_out_owner_only	Выйти из облака Khaynjo для этого магазина может только владелец
 cloud_sign_out_nothing	Вход в облако Khaynjo для этого магазина не выполнен
+msg_storage_not_ready	Хранилище не готово
+msg_storage_restart	Хранилище не готово — перезапустите приложение
+msg_staff_name_needed	Введите имя сотрудника или логин либо выберите из списка
+msg_username_shared	Этот логин используют несколько человек — исправьте логины в разделе «Команда»
+msg_several_named	Несколько человек с именем «{name}» — выберите из списка или введите логин
+msg_several_matches	Несколько совпадений для «{name}» — выберите из списка или введите логин
+msg_no_staff_matching	Нет сотрудников по запросу «{name}»
+msg_extra_tills_lan_failed	Дополнительные кассы включены, но приём по LAN не запустился: {error}
+msg_extra_tills_on	Дополнительные кассы включены · код подключения {code}
+msg_extra_tills_off	Дополнительные кассы выключены — книги заведения по-прежнему на этом устройстве
+msg_pair_type_address	Введите адрес устройства заведения и его код подключения
+msg_the_shop	заведению
+msg_paired_with	Подключено к {name} — войдите со своим PIN
+msg_pin_wait	Слишком много неверных PIN — подождите {secs} с и попробуйте снова
+msg_pin_min_digits	Введите не менее 4 цифр и нажмите «Разблокировать»
+msg_new_owner_pin_welcome	Новый PIN владельца задан — с возвращением, {name}
+msg_checking_pin	Проверяем ваш PIN на устройстве заведения…
+msg_offline_orders_wait	Нет сети — заказы ждут на этом устройстве, пока не вернётся Wi‑Fi
+msg_cant_reach_server	Нет связи с сервером заведения — проверьте Wi‑Fi (или разблокируйте один раз при подключении к сети, чтобы устройство запомнило ваш PIN)
+msg_not_signed_in_here	{error} — и этот человек ещё не входил на этом устройстве
+msg_pair_before_selling	Перед продажей подключитесь к устройству заведения
+msg_welcome_finish_setup	Добро пожаловать, {name} — завершите настройку заведения
+msg_welcome_note	Добро пожаловать, {name} · {note}
+msg_welcome	Добро пожаловать, {name}
+msg_pins_locked_for	Слишком много неверных PIN — блокировка на {secs} с
+msg_wrong_owner_pin	Неверный PIN владельца — осталось попыток: {left}
+msg_add_staff_first	Сначала добавьте сотрудников в разделе «Команда» или разблокируйте как владелец
+msg_selected_staff	выбранного сотрудника
+msg_wrong_pin_for	Неверный PIN для {who} — осталось попыток: {left}
+msg_owner_new_pin_first	Сначала владелец должен задать новый PIN
+msg_wrong_login	Неверный логин или пароль
+msg_pair_this_device_first	Сначала подключите это устройство к заведению
+msg_unlock_with_pin_first	Сначала разблокируйте с помощью PIN
+msg_unlock_first	Сначала разблокируйте
+msg_extra_till_refused	{what} — только на устройстве заведения, а это дополнительная касса
+msg_forgot_server	Сервер забыт — подключитесь заново, чтобы продавать
+msg_pair_first	Сначала подключитесь
+msg_client_not_paired	Клиент не подключён к Серверу — сначала подключитесь
+msg_cloud_something_wrong	Что-то пошло не так.
+msg_cloud_weak_password	Используйте пароль не короче 6 символов.
+msg_cloud_email_used	Эта эл. почта уже используется другим аккаунтом.
+msg_cloud_no_account	Нет аккаунта с такой эл. почтой. Нажмите «Продолжить», чтобы создать его, или выберите другой способ.
+msg_cloud_wrong_password	Неверная эл. почта или пароль.
+msg_cloud_too_many	Слишком много попыток. Повторите позже.
+msg_cloud_disabled	Этот аккаунт отключён.
+msg_cloud_method_off	Этот способ входа пока не включён.
+msg_cloud_enter_email	Введите адрес эл. почты.
+msg_cloud_enter_password	Введите пароль.
+msg_cloud_link_copied	Ссылка скопирована — вставьте её в браузер: {link}
+msg_cloud_no_browser_yet	На этом устройстве пока нельзя открыть браузер.
+msg_cloud_no_browser	Не удаётся открыть браузер на этом устройстве.
+msg_cloud_phone_format	Введите номер телефона с кодом страны, например +91 98765 43210.
+msg_cloud_code_wrong	Код неверный. Проверьте SMS и попробуйте снова.
+msg_cloud_code_expired	Срок действия кода истёк. Запросите новый.
+msg_cloud_codes_quota	Отправлено слишком много кодов. Повторите позже.
+msg_cloud_email_other_method	У этой эл. почты уже есть аккаунт Khaynjo с другим способом входа. Войдите этим способом.
+msg_cloud_provider_rejected	Ответ провайдера не принят. Попробуйте снова.
+msg_cloud_not_finished	Вход не завершён. Попробуйте снова.
+msg_cloud_phone_unavailable	Вход по телефону в этой сборке пока недоступен.
+msg_cloud_code_not_sent	Не удалось отправить код.
+msg_cloud_cancelled	Вход отменён.
+msg_cloud_timed_out	Время на вход истекло. Попробуйте снова.
+msg_cloud_answer_mismatch	Ответ при входе не совпал. Попробуйте снова.
+msg_cloud_provider_refused	Провайдер отказал: {why}
+msg_cloud_provider_not_set_up	Вход через {provider} не настроен в этой сборке.
+msg_cloud_provider_unavailable	Вход через {provider} недоступен в этой сборке.
+msg_cloud_provider_not_allowed	Вход через {provider} не разрешён: {why}
+msg_not_allowed_order	Нет права принимать заказы
+msg_one_taken_off	Убрана одна порция: {item}
+msg_taken_off_order	Убрано из заказа: {item}
+msg_item_added	{item}: добавлено
+msg_item_added_no_price	Добавлено: {item} · цены пока нет — задайте её в разделе «Меню»
+msg_missing_item	Позиции больше нет
+msg_table_add_items	{table} — добавьте позиции и отправьте их на кухню или нажмите «Печать счёта» / «Принять оплату»
+msg_table_tap_items	{table} — нажмите на позиции, затем отправьте их на кухню
+msg_table_gone	Стол удалён
+msg_payment_pending	{table} — ожидается оплата. Примите её на кассе; стол освободится, когда оплата будет записана
+msg_bill_request_for	Запрос счёта для {table}
+msg_asking_for_bill	{table} — запрашиваем счёт на кассе…
+msg_reprint_not_allowed	Нет права повторно печатать счёт — обратитесь к владельцу
+msg_print_bills_not_allowed	Нет права печатать счета — обратитесь к владельцу
+msg_bill_printed_guests	Счёт напечатан — примите оплату, когда гости будут платить
+msg_printing_at_counter	Счёт печатается на кассе…
+msg_bill_not_printed	Счёт не напечатан ({error}) · {no_paper}
+msg_no_open_bill_yet	{table} — открытого счёта пока нет
+msg_bill_on_screen	Счёт на экране — когда будете готовы, напечатайте его через значок принтера на карточке стола
+msg_table_occupied	{table}: стол занят, гости рассажены
+msg_sending	{name} — отправка…
+msg_table_free	{table}: стол свободен
+msg_undo_printed_not_allowed	Нет права отменять напечатанный счёт — обратитесь к владельцу
+msg_bill_undone_open	{table} — счёт отменён, стол снова открыт
+msg_waiting_to_send	{item} ждёт отправки — изменить можно, когда позиция дойдёт до кухни
+msg_not_allowed_sell	Нет права продавать
+msg_cart_empty	Корзина пуста
+msg_send_kot_then_pay	Сначала отправьте новые позиции на кухню, затем нажмите «Принять оплату»
+msg_nothing_to_charge_price	Нечего оплачивать — задайте этим позициям цену в разделе «Меню» или разрешите продажи за ₹0 в «Настройках»
+msg_nothing_to_charge_kot	Нечего оплачивать — отправьте KOT, затем «Принять оплату» закроет стол
+msg_closed_nothing_to_charge	{table}: закрыто, оплачивать нечего — стол свободен
+msg_pay_negative	Суммы оплаты не могут быть отрицательными
+msg_paid_tip_negative	«Клиент дал» и чаевые не могут быть отрицательными
+msg_paid_short	Клиент дал {paid}, но для наличной части и чаевых нужно {need}
+msg_type_pay_amounts	Введите суммы: Наличные / UPI / Карта / Кредит, затем нажмите «Принять оплату»
+msg_parts_mismatch	Сумма частей {parts}, а счёт {bill} — исправьте суммы
+msg_redeem_needs_customer	Чтобы списать баллы, кошелёк или ваучер, выберите клиента
+msg_credit_needs_customer	Для части «Кредит» нужен клиент — введите имя или нажмите «Выбрать»
+msg_payment_place	Оплата {amount} · {place}
+msg_saved_sending_counter	{amount} · {summary} сохранено — отправляется на кассу
+msg_billed	Счёт {bill_no} оплачен · {summary}
+msg_customer_name_required	Нужно имя клиента
+msg_credit_customer	Клиент в долг: {name}
+msg_added	Добавлено: {name}
+msg_pick_party_first	Сначала выберите сторону
+msg_pick_party_or_name	Выберите сторону или введите имя
+msg_bill_number_from_list	Номер счёта нужно выбрать из списка
+msg_no_such_open_bill	Такого открытого счёта нет
+msg_pick_customer_first	Сначала выберите клиента
+msg_customer_not_found	Клиент не найден
+msg_points_whole	Баллы должны быть целым числом
+msg_points_negative	Баллы не могут быть отрицательными
+msg_points_available	Доступно баллов: только {points}
+msg_wallet_only_has	В кошельке только {amount}
+msg_voucher_empty	На этом ваучере ничего не осталось
+msg_voucher_above_zero	Сумма ваучера должна быть больше нуля
+msg_nothing_to_redeem	Нечего списывать
+msg_till_redeem_cleared	Списание на кассе сброшено
+msg_not_allowed_wallets	Нет права пополнять кошельки
+msg_not_allowed_vouchers	Нет права выдавать ваучеры
+msg_who_paid	Оплата {amount} от {who}
+msg_who_settled_via	{who}: погашено {amount} ({method})
+msg_who_saved_sending	{who}: {amount} сохранено — отправляется на кассу
+msg_advance_held	Аванс {amount} ({method}) · на балансе {held}
+msg_paid_debt_cleared	Оплачено {amount} ({method}) · долг погашен · аванс {advance}
+msg_settled_via	Погашено {amount} ({method})
+msg_paid_still_owes	Оплачено {amount} ({method}) · остаток долга {owes}
+msg_discount_removed	Скидка убрана
+msg_add_items_first	Сначала добавьте позиции
+msg_discount_reason	Укажите причину скидки
+msg_discount_applied	Скидка {amount} применена
+msg_open_table_first	Сначала откройте стол
+msg_split_companion	Разделено на отдельные счета: {n}
+msg_fired_course	Подача 1 отправлена на кухню
+msg_firing_course	Отправляем подачу 1 на кухню…
+msg_tap_line_first	Сначала нажмите на строку заказа
+msg_line_not_on_order	Этой строки ещё нет в заказе стола — сначала отправьте её на кухню или откройте стол
+msg_line_held	Строка удержана
+msg_holding_line	Удерживаем строку…
+msg_line_held_fire	Строка удержана — она не попадёт в кухонный тикет, пока не нажмёте «Подать блюда»
+msg_waiter_call_queued	Вызов официанта в очереди
+msg_calling_waiter	Вызываем официанта…
+msg_waiter_call_clear	Вызов официанта в очереди — открытые вызовы видны в разделе «Локальные операции» на экране «Зал»
+msg_ticket_gone	Тикета больше нет
+msg_ticket_moved_on	Тикет переведён на следующий этап
+msg_only_unsent_held	Удерживать можно только неотправленные строки
+msg_missing_sale	Продажа отсутствует
+msg_sale_not_found	Продажа не найдена
+msg_selected_sale	Выбрана продажа {short} — измените строки/итог, затем «Исправить»
+msg_not_allowed_amend	Нет права исправлять продажи
+msg_select_sale_first	Сначала выберите продажу
+msg_amended_on_books	Исправлено в книгах заведения · история сохранена
+msg_amending	Исправление…
+msg_amended_sale	Продажа исправлена · Округлённый итог {total} · история сохранена
+msg_sale_voided_books	Продажа аннулирована в книгах заведения
+msg_voiding	Аннулирование…
+msg_sale_voided	Продажа аннулирована
+msg_sale_voided_by	Продажа аннулирована · одобрение: {who}
+msg_sale_refunded_books	Возврат по продаже проведён в книгах заведения
+msg_refunding	Возврат…
+msg_sale_refunded	Возврат по продаже проведён
+msg_sale_refunded_by	Возврат по продаже проведён · одобрение: {who}
+msg_no_finished_kot	Сегодня нет завершённого KOT №{n}
+msg_no_ticket_to_recall	Нет завершённого тикета, который можно вернуть
+msg_ticket_recalled	Тикет возвращён
+msg_whatsapp_opened	Открыта отправка в WhatsApp (интернет на устройстве не обязателен)
+msg_sending_whatsapp	Отправляем счёт в WhatsApp…
+msg_open_day_close_first	Сначала откройте «Закрытие дня»
+msg_missing_cart_line	Строки корзины больше нет
+msg_type_or_pick_item	Сначала введите или выберите позицию
+msg_several_items_called	Несколько позиций называются «{name}» — выберите нужную из списка.
+msg_pick_item_first	Сначала выберите позицию
+msg_item_no_longer_on_order	Этой позиции больше нет в заказе
+msg_no_table_named	Нет стола с названием «{name}»
+msg_cancelled_no_slip	Отменено: {item} — видно на экране «Кухня»; автопечать KOT выключена, поэтому слипа отмены не будет
+msg_cancelled_slip	Отменено: {item} — кухня получит слип отмены
+msg_charged_again	Снова начислено: {item}
+msg_complimentary	Бесплатно (NC): {item}
+msg_moved_to	Перенесено на {table}: {item}
+msg_print_cancelled_for	Печать слипа отмены для {place}
+msg_print_again_for	Повторная печать KOT для {place}
+msg_send_kot_then_print	Сначала отправьте новые позиции на кухню, затем нажмите «Печать счёта»
+msg_kot_on_its_way	Кухонный тикет ещё в пути к устройству заведения — нажмите «Печать счёта», когда он дойдёт
+msg_bill_printed_customer	Счёт напечатан — примите оплату, когда клиент будет платить
+msg_merged_into	Объединено с {table}
+msg_moved_to_table	Перенесено на {table}
+msg_no_modifier_there	Здесь нет модификатора
+msg_modifier_removed	Убрано: {label}
+msg_only_in_stock	{item}: в наличии только {left}
+msg_charging	Проводим оплату — секунду
+msg_nothing_to_undo	Нечего отменять
+msg_sale_undone_books	Продажа отменена в книгах заведения
+msg_undoing	Отмена…
+msg_undone	Отменено: {id}
+msg_sale_undone_cart	Продажа отменена — корзина восстановлена
+msg_rounded_negative	«Округлённый итог» не может быть отрицательным
+msg_zero_sales_off	Продажи с нулевой суммой отключены в «Настройках»
+msg_rounded_equals_applied	«Округлённый итог» равен итогу «К оплате»
+msg_totals_line	Факт {actual} · К оплате {applied} · Округлено {rounded} · округление {round}
+msg_unit_price_set	Цена за единицу задана · строка {total}
+msg_line_applied	Строка: к оплате {applied} · факт {actual} · цена @ {unit} без изменений
+msg_discount_range	Скидка должна быть от 0 до 100 %
+msg_discount_format	Введите скидку, например 10% или 50
+msg_discount_positive	Скидка должна быть больше 0
+msg_not_on_menu_now	{item}: сейчас нет в меню
+msg_sold_out	{item}: отмечено как распродано
+msg_negative_price	{item}: отрицательная цена — исправьте в разделе «Меню и позиции»
+msg_out_of_stock	{item}: нет в наличии
+msg_already_sent_cancel	Уже отправлено на кухню — отмените в строке заказа
+msg_unit_price_negative	Цена за единицу не может быть отрицательной
+msg_modifier_name_required	Нужно название модификатора
+msg_pick_at_most	{group}: выберите не больше {n}
+msg_pick_n	{dish}: выберите {group}
+msg_line_applied_negative	Итог строки «К оплате» не может быть отрицательным
+msg_quantity_positive	Количество должно быть > 0
+msg_total_negative	Итог не может быть отрицательным
+msg_sale_total_negative	Итог продажи не может быть отрицательным
+msg_needs_approval	{action}: нужно одобрение менеджера — введите PIN владельца или менеджера
+msg_not_allowed_for	{action}: не разрешено для {who} — обратитесь к владельцу или менеджеру
+msg_right_settle	Приём оплаты
+msg_right_cancel_sent	Отмена блюда, которое уже на кухне
+msg_right_complimentary	Бесплатное блюдо (NC)
+msg_right_move_table	Перенос или объединение столов
+msg_right_reprint	Повторная печать счёта
+msg_right_discount	Предоставление скидки
+msg_table_not_found	Стол не найден
+msg_kitchen_not_allowed	Нет права работать с кухней: {name}
+msg_tables_kitchen_off	Включите «Столы и кухня» в «Настройках», чтобы отправлять кухонные тикеты
+msg_nothing_new_to_send	Нечего отправлять — сначала выберите позиции
+msg_no_combo_scheme	Для этой позиции нет фиксированного комбо
+msg_combo_item_not_found	Позиция комбо не найдена
+msg_cancel_reason	Укажите причину отмены (напр. гость передумал, нет в наличии)
+msg_already_cancelled	Уже отменено
+msg_cancel_qty_range	Отменить можно от 1 до отправленного количества
+msg_mark_sent_first	Сначала отметьте одно или несколько отправленных блюд
+msg_item_already_cancelled	{item}: уже отменено
+msg_marked_same_order	Отмеченные блюда должны быть в одном открытом заказе
+msg_invalid_line_total	Неверный итог строки
+msg_cancelled_not_on_bill	Отменённого блюда в счёте нет
+msg_nc_reason	Укажите, почему бесплатно (напр. гость владельца, блюдо подали поздно)
+msg_pick_items_move	Выберите позиции для переноса
+msg_pick_different_table	Выберите другой стол
+msg_move_one_table	Переносите позиции только с одного стола за раз
+msg_pick_items_split	Выберите позиции для отдельного счёта
+msg_table_no_open_bill	У этого стола нет открытого счёта
+msg_leave_one_item	Оставьте в этом счёте хотя бы одну позицию
+msg_table_no_running	У этого стола нет текущего заказа
+msg_table_running_merge	Этот стол занят — чтобы соединить два стола, нажмите «Объединить с ним»
+msg_merge_into_running	Этот стол свободен — нажмите «Перенести сюда» или используйте «Объединить с ним» на занятом столе
+msg_table_open_bill_settle	У этого стола открытый счёт — сначала примите по нему оплату
+msg_nothing_on_table_bill	В счёте этого стола ничего нет
+msg_unsent_table	Блюд на этом столе, ещё не переданных на кухню: {unsent} — отправьте их (или нажмите «Подать блюда», или удалите их), затем нажмите «Печать счёта»
+msg_nothing_on_bill	В этом счёте ничего нет
+msg_unsent_order	Блюд в этом заказе, ещё не переданных на кухню: {unsent} — отправьте их (или удалите), затем нажмите «Печать счёта»
+msg_no_running_order_number	Нет текущего заказа, которому можно дать номер
+msg_amounts_negative	Суммы не могут быть отрицательными
+msg_not_allowed_opening_cash	Нет права задавать размен на начало дня
+msg_opening_cash_saved	Размен {amount} сохранён
+msg_shift_closed_matches	Смена закрыта — касса сходится
+msg_shift_closed_short	Смена закрыта — недостача {amount}
+msg_shift_closed_over	Смена закрыта — излишек {amount}
+msg_not_allowed_close_day	Нет права закрывать день
+msg_day_close_recorded	Закрытие дня записано: {time}
+msg_owner_business_day	Только владелец может менять рабочий день
+msg_item_not_found	Позиция не найдена
+msg_open_report_first	Сначала откройте отчёт
+msg_csv_copied	CSV скопирован — вставьте его в таблицу
+msg_cloud_unreachable	Нет связи с облаком Khaynjo — проверьте подключение к интернету
+msg_ap_paid	Оплачено AP: {amount}
