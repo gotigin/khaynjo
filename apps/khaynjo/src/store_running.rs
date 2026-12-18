@@ -878,15 +878,15 @@ impl Store {
     /// Each ticket line now goes onto the line it already is, in three passes:
     /// 1. By id: the line the ticket names (loaded from the books, or named
     ///    after a pick on the shop device).
-    /// 2. By dish and note: a line the ticket does not name, unchanged since
-    ///    it was seated.
+    /// 2. By dish and note: a line the ticket does not name yet; its note
+    ///    and typed Unit @ go onto the matching pending line.
     /// 3. By its pick: the order's line of that dish with no note, which a
     ///    ticket that has not caught up does not name yet (an extra till
     ///    whose pick is still on its way back).
     ///
     /// The ticket's note, options and price go onto the line found (see
-    /// [`Store::write_ticket_onto`]). A ticket line found by none of these
-    /// is seated as a new line.
+    /// [`Store::write_ticket_onto`]) in every pass. A ticket line found by
+    /// none of these is seated as a new line.
     ///
     /// A line the ticket names that no longer waits on this table is not
     /// seated again: the books have it, sent first from another till (or
@@ -954,7 +954,8 @@ impl Store {
                 unnamed.push(line);
             }
         }
-        // 2. By dish and note.
+        // 2. By dish and note (same write as by id / by pick: a typed Unit @
+        // on an unnamed extra-till line must reach the books, not only a note).
         let mut unmatched = Vec::new();
         for line in unnamed {
             let same = pending.iter().find(|p| {
@@ -966,6 +967,7 @@ impl Store {
             match same {
                 Some(p) => {
                     claimed.insert(p.id.as_str());
+                    self.write_ticket_onto(p, line, &mut to_seat)?;
                 }
                 None => unmatched.push(line),
             }
@@ -4019,6 +4021,28 @@ mod tests {
             ]
         );
         assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(270).paise());
+    }
+
+    /// An extra till's ticket that has not caught up still has no line id.
+    /// Its Unit @ (same empty note as the pick) matched by dish and note,
+    /// but Send only claimed the line and never wrote the price: the bill
+    /// kept the menu ₹200. The typed ₹180 now reaches the order.
+    #[test]
+    fn an_unnamed_ticket_line_sends_its_typed_unit_price() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let tid = shop.table("D1").id;
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        let mut cart = Cart::default();
+        cart.add_or_bump(&shop.thali);
+        assert!(cart.lines[0].running_line_id.is_empty());
+        cart.set_unit_price(0, Money::from_rupees(180)).unwrap();
+        shop.store.send_kot(&cart.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
+        let order = shop.store.running_order(&tid).unwrap().unwrap();
+        let line = order.live_lines().next().unwrap();
+        assert_eq!(line.unit_price_paise, Money::from_rupees(180).paise());
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(180).paise());
+        assert_eq!(sent_lines(&shop, "D1"), [("Thali".into(), "".into(), 1000)]);
     }
 
     /// Two tills pick the same dish for one table before either sends: the

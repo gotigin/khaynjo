@@ -588,7 +588,8 @@ pub const HEADER_PROTOCOL: &str = "X-Kumkaj-Protocol";
 /// Bumped to 5 for Client Clear waiter call (`clear_waiter_call` on
 /// `/running`): a protocol-4 Server answered it "running json: unknown
 /// variant".
-/// Older Clients keep working via `/wait` + `/sync`; mismatched peers get 426.
+/// Mismatched peers get 426 on every route (including `/wait` and `/sync`):
+/// update the shop device and every extra till together.
 pub const LAN_PROTOCOL: u32 = 5;
 
 /// Longest a device's `/wait` is held open before the Server answers anyway.
