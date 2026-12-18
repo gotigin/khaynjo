@@ -1531,7 +1531,7 @@ msg_pair_type_address	Дүкөндүн түзмөгүнүн дарегин жа�
 msg_the_shop	дүкөн
 msg_paired_with	Бул түзмөк {name} менен жупташтырылды — дүкөндөгү PIN кодуңуз менен кириңиз
 msg_pin_wait	Туура эмес PIN өтө көп — {secs} секунд күтүп, кайра аракет кылыңыз
-msg_pin_min_digits	Кеминде 4 сан киргизип, OK баскычын басыңыз
+msg_pin_min_digits	Кеминде 4 сан киргизип, «Кулпуну ачуу» баскычын басыңыз
 msg_new_owner_pin_welcome	Ээсинин жаңы PIN коду коюлду — кайра кош келиңиз, {name}
 msg_checking_pin	PIN кодуңуз дүкөн аркылуу текшерилүүдө…
 msg_offline_orders_wait	Офлайн — Wi‑Fi кайтып келгенче заказдар ушул түзмөктө күтөт
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	{provider} аркылуу кирүүгө урук
 msg_not_allowed_order	Заказ алууга уруксатыңыз жок
 msg_one_taken_off	{item}: бирөө алынып салынды
 msg_taken_off_order	{item} заказдан алынып салынды
-msg_item_added	{item} кошулду
+msg_item_added	Кошулду: {item}
 msg_item_added_no_price	{item} кошулду · азырынча баасы жок — «Меню» бөлүмүндө баа коюңуз
 msg_missing_item	Меню пункту эми жок
-msg_table_add_items	{table} — тамак кошуп, «KOT жөнөтүү», же «Конок эсебин басып чыгаруу» / «Төлөм алуу»
-msg_table_tap_items	{table} — тамактарды таптаңыз, анан «KOT жөнөтүү»
+msg_table_add_items	{table} — тамак кошуп, ашканага жибериңиз, же «Конок эсебин басып чыгаруу» / «Төлөм алуу»
+msg_table_tap_items	{table} — тамактарды таптаңыз, анан ашканага жибериңиз
 msg_table_gone	Стол эми жок
 msg_payment_pending	{table} — төлөм күтүлүүдө. Кассадан алыңыз; төлөм катталганда стол бошойт
 msg_bill_request_for	{table} үчүн эсеп сурамы
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Эсеп басылып чыкты — коноктор 
 msg_printing_at_counter	Эсеп кассада басылып жатат…
 msg_bill_not_printed	Эсеп басылган жок ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — азырынча ачык эсеп жок
-msg_bill_on_screen	Эсеп экранда — даяр болгондо куралдар панелинен басып чыгарыңыз
+msg_bill_on_screen	Эсеп экранда — даяр болгондо стол карточкасындагы принтер белгисинен басып чыгарыңыз
 msg_table_occupied	{table} бош эмес — коноктор отурду
 msg_sending	{name} — жөнөтүлүүдө…
 msg_table_free	{table} бош
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — эсеп артка кайтарылды, ст�
 msg_waiting_to_send	{item} жөнөтүлүүнү күтүүдө — ашкана алгандан кийин өзгөртүүгө болот
 msg_not_allowed_sell	Сатууга уруксатыңыз жок
 msg_cart_empty	Себет бош
-msg_send_kot_then_pay	Адегенде жаңы тамактарды ашканага жөнөтүңүз («KOT жөнөтүү»), анан «Төлөм алуу»
+msg_send_kot_then_pay	Адегенде жаңы тамактарды ашканага жибериңиз, анан «Төлөм алуу»
 msg_nothing_to_charge_price	Төлөй турган эч нерсе жок — «Меню» бөлүмүндө бул тамактарга баа коюңуз же Орнотууларда ₹0 сатууга уруксат бериңиз
 msg_nothing_to_charge_kot	Төлөй турган эч нерсе жок — KOT жөнөтүңүз, анан «Төлөм алуу» столду жабат
 msg_closed_nothing_to_charge	{table} жабылды — төлөй турган эч нерсе жок, стол бош
@@ -1624,9 +1624,9 @@ msg_redeem_needs_customer	Берилгендик упайын, капчыкты 
 msg_credit_needs_customer	Эсепке жазылуучу бөлүк үчүн кардар керек — атын жазыңыз же «Тандоо» аркылуу тандаңыз
 msg_payment_place	Төлөм {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} сакталды — кассага жөнөтүлүүдө
-msg_billed	Эсеп чыгарылды: {bill_no} · {summary}
+msg_billed	Эсеп {bill_no} жабылды · {summary}
 msg_customer_name_required	Кардардын аты керек
-msg_credit_customer	Эсепке жазылган кардар: {name}
+msg_credit_customer	Насыя кардары: {name}
 msg_added	{name} кошулду
 msg_pick_party_first	Адегенде тарапты тандаңыз
 msg_pick_party_or_name	Тарапты тандаңыз же атын жазыңыз
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Колдоно турган эч нерсе жок
 msg_till_redeem_cleared	Кассада тандалган упай/капчык/ваучер колдонуу тазаланды
 msg_not_allowed_wallets	Капчыкты толуктоого уруксатыңыз жок
 msg_not_allowed_vouchers	Ваучер чыгарууга уруксатыңыз жок
-msg_who_paid	{who} {amount} төлөдү
+msg_who_paid	{who} жасаган {amount} төлөм
 msg_who_settled_via	{who}: {amount} {method} аркылуу жабылды
 msg_who_saved_sending	{who}: {amount} сакталды — кассага жөнөтүлүүдө
 msg_advance_held	{method} аркылуу {amount} аванс · аванс калдыгы {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} өзүнчө эсепке бөлүндү
 msg_fired_course	1-курс ашканага жөнөтүлдү
 msg_firing_course	1-курс жөнөтүлүүдө…
 msg_tap_line_first	Адегенде заказдагы сапты таптаңыз
-msg_line_not_on_order	Бул сап азырынча столдун заказында жок — адегенде «KOT жөнөтүү» же столду ачыңыз
+msg_line_not_on_order	Бул сап азырынча столдун заказында жок — адегенде ашканага жибериңиз же столду ачыңыз
 msg_line_held	Сап кармалды
 msg_holding_line	Сап кармалууда…
-msg_line_held_fire	Сап кармалды — «Курсту ашканага жөнөтүү» басылмайынча «KOT жөнөтүү» аны өткөрүп жиберет
+msg_line_held_fire	Сап кармалып турат — «Курсту ашканага жөнөтүү» басылмайынча ал ашкана чегине кирбейт
 msg_waiter_call_queued	Официантты чакыруу кезекке коюлду
 msg_calling_waiter	Официант чакырылууда…
-msg_waiter_call_clear	Официантты чакыруу кезекке коюлду — «Зал» экранындагы аракеттер панелинен өчүрүңүз
+msg_waiter_call_clear	Официантты чакыруу кезекке коюлду — ачык чакыруулар «Зал» экранындагы «Жергиликтүү операциялар» панелинде көрүнөт
 msg_ticket_gone	Чек эми жок
-msg_ticket_moved_on	Чек кийинки баскычка өтүп кетти
+msg_ticket_moved_on	Чек кийинки этапка жылдырылды
 msg_only_unsent_held	Жөнөтүлө элек саптарды гана кармоого болот
 msg_missing_sale	Сатуу маалыматы жок
 msg_sale_not_found	Сатуу табылган жок
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} жокко чыгарылды — ашканага ж�
 msg_charged_again	{item} кайра эсепке кошулду
 msg_complimentary	{item} акысыз берилди (NC)
 msg_moved_to	{item} {table} столуна жылдырылды
-msg_print_cancelled_for	{place} үчүн жокко чыгаруу чеги басылды
-msg_print_again_for	{place} үчүн ашкана чеги кайра басылды
-msg_send_kot_then_print	Адегенде жаңы тамактарды ашканага жөнөтүңүз («KOT жөнөтүү»), анан «Конок эсебин басып чыгаруу»
+msg_print_cancelled_for	{place} үчүн жокко чыгаруу чегин басып чыгаруу
+msg_print_again_for	{place} үчүн ашкана чегин кайра басып чыгаруу
+msg_send_kot_then_print	Адегенде жаңы тамактарды ашканага жибериңиз, анан «Конок эсебин басып чыгаруу»
 msg_kot_on_its_way	Ашкана чеги дүкөндүн түзмөгүнө дагы эле жете элек — жеткенде «Конок эсебин басып чыгаруу»
 msg_bill_printed_customer	Эсеп басылып чыкты — кардар төлөгөндө төлөмдү алыңыз
 msg_merged_into	{table} столу менен бириктирилди
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Өзүнчө эсеп үчүн тамактарды тан�
 msg_table_no_open_bill	Бул столдо ачык эсеп жок
 msg_leave_one_item	Бул эсепте жок дегенде бир тамак калтырыңыз
 msg_table_no_running	Бул столдо жүрүп жаткан заказ жок
-msg_table_running_merge	Бул столдо заказ жүрүп жатат — эки столду бириктирүү үчүн «Бириктирүү» баскычын колдонуңуз
-msg_merge_into_running	Иштеп жаткан столго «Бириктирүү» — же бош столго «Жылдыруу»
+msg_table_running_merge	Бул столдо заказ жүрүп жатат — эки столду бириктирүү үчүн «Ага кошулуңуз» баскычын колдонуңуз
+msg_merge_into_running	Бул стол бош — «Бул жакка көчүңүз» баскычын колдонуңуз, же заказы бар столдо «Ага кошулуңуз»
 msg_table_open_bill_settle	Бул столдо ачык эсеп бар — адегенде аны жабыңыз
 msg_nothing_on_table_bill	Бул столдун эсебинде эч нерсе жок
-msg_unsent_table	Бул столдогу {unsent} тамак ашканага азырынча жете элек — «KOT жөнөтүү» (же «Курсту ашканага жөнөтүү», же аларды алып салыңыз), анан «Конок эсебин басып чыгаруу»
+msg_unsent_table	Бул столдогу {unsent} тамак ашканага азырынча жете элек — аларды жибериңиз (же «Курсту ашканага жөнөтүү», же аларды алып салыңыз), анан «Конок эсебин басып чыгаруу»
 msg_nothing_on_bill	Бул эсепте эч нерсе жок
-msg_unsent_order	Бул заказдагы {unsent} тамак ашканага азырынча жете элек — «KOT жөнөтүү» (же аларды алып салыңыз), анан «Конок эсебин басып чыгаруу»
+msg_unsent_order	Бул заказдагы {unsent} тамак ашканага азырынча жете элек — аларды жибериңиз (же алып салыңыз), анан «Конок эсебин басып чыгаруу»
 msg_no_running_order_number	Номер бере турган ачык заказ жок
 msg_amounts_negative	Суммалар терс боло албайт
 msg_not_allowed_opening_cash	Баштапкы накталай акчаны коюуга уруксатыңыз жок
@@ -1792,3 +1792,4 @@ msg_item_not_found	Меню пункту табылган жок
 msg_open_report_first	Адегенде отчетту ачыңыз
 msg_csv_copied	CSV көчүрүлдү — электрондук жадыбалыңызга чаптаңыз
 msg_cloud_unreachable	Khaynjo булутуна жетүү мүмкүн эмес — интернет туташуусун текшериңиз
+msg_ap_paid	AP төлөндү: {amount}

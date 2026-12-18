@@ -1531,7 +1531,7 @@ msg_pair_type_address	Dükan enjamynyň salgysyny we jübüt koduny ýazyň
 msg_the_shop	dükan enjamy
 msg_paired_with	Bu enjam {name} bilen jübütlendi — dükanyňyzyň PIN-i bilen giriň
 msg_pin_wait	Nädogry PIN gaty köp gezek girizildi — {secs} sek garaşyň, soňra gaýtadan synanyşyň
-msg_pin_min_digits	Iň az 4 san giriziň, soňra «Bolýar»
+msg_pin_min_digits	Iň az 4 san giriziň, soňra «Gulpy aç»
 msg_new_owner_pin_welcome	Eýesiniň täze PIN-i bellendi — täzeden hoş geldiňiz, {name}
 msg_checking_pin	PIN-iňiz dükanda barlanýar…
 msg_offline_orders_wait	Oflaýn — Wi‑Fi dikelýänçä sargytlar şu enjamda garaşýar
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	{provider} bilen girmäge rugsat berilmedi: {why}
 msg_not_allowed_order	Sargyt almaga rugsadyňyz ýok
 msg_one_taken_off	Bir {item} aýryldy
 msg_taken_off_order	{item} sargytdan aýryldy
-msg_item_added	{item} goşuldy
+msg_item_added	Goşuldy: {item}
 msg_item_added_no_price	{item} goşuldy · onuň entek bahasy ýok — «Menýu» bölüminde belläň
 msg_missing_item	Nahar indi menýuda ýok
-msg_table_add_items	{table} — nahar goşuň we «KOT iber» basyň ýa-da «Hasaby çap et» / «Töleg alyň»
-msg_table_tap_items	{table} — naharlary saýlaň, soňra «KOT iber» basyň
+msg_table_add_items	{table} — nahar goşuň we aşhana iberiň ýa-da «Hasaby çap et» / «Töleg alyň»
+msg_table_tap_items	{table} — naharlara basyň, soňra aşhana iberiň
 msg_table_gone	Stol indi ýok
 msg_payment_pending	{table} — töleg garaşylýar. Tölegi kassada alyň; töleg ýazga geçirilende stol boşaýar
-msg_bill_request_for	Hasap soraldy: {table}
+msg_bill_request_for	{table} üçin hasap haýyşy
 msg_asking_for_bill	{table} — hasap kassadan soralýar…
 msg_reprint_not_allowed	Hasaby gaýtadan çap etmäge rugsadyňyz ýok — eýesinden soraň
 msg_print_bills_not_allowed	Hasap çap etmäge rugsadyňyz ýok — eýesinden soraň
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Hasap çap edildi — myhmanlar tölände tölegi alyň
 msg_printing_at_counter	Hasap kassada çap edilýär…
 msg_bill_not_printed	Hasap çap edilmedi ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — entek açyk hasap ýok
-msg_bill_on_screen	Hasap ekranda — taýýar bolanda gurallar panelinden çap ediň
+msg_bill_on_screen	Hasap ekranda — taýýar bolanda stol kartyndaky printer nyşanyndan çap ediň
 msg_table_occupied	{table} meşgul — myhmanlar oturdy
 msg_sending	{name} — iberilýär…
 msg_table_free	{table} boş
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — hasap yza gaýtaryldy, stol ýene açyk
 msg_waiting_to_send	{item} iberilmegine garaşýar — aşhana alandan soň ony üýtgedip bolar
 msg_not_allowed_sell	Satmaga rugsadyňyz ýok
 msg_cart_empty	Sebet boş
-msg_send_kot_then_pay	Ilki täze naharlary aşhana iberiň («KOT iber»), soňra «Töleg alyň»
+msg_send_kot_then_pay	Ilki täze naharlary aşhana iberiň, soňra «Töleg alyň»
 msg_nothing_to_charge_price	Töleg aljak zat ýok — «Menýu» bölüminde bu naharlara baha belläň ýa-da «Sazlamalar» bölüminde ₹0 satuwa rugsat beriň
 msg_nothing_to_charge_kot	Töleg aljak zat ýok — KOT iberiň, soňra «Töle» düwmesi stoly ýapar
 msg_closed_nothing_to_charge	{table} ýapyldy — töleg aljak zat ýok, stol boş
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Ballary, gapjygy ýa-da talony ulanmak üçin müşder
 msg_credit_needs_customer	Hasapda bölegi üçin müşderi gerek — adyny ýazyň ýa-da «Saýlaň» basyň
 msg_payment_place	Töleg {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} saklandy — kassa iberilýär
-msg_billed	Hasaplandy {bill_no} · {summary}
+msg_billed	Hasap {bill_no} ýapyldy · {summary}
 msg_customer_name_required	Müşderiniň ady gerek
 msg_credit_customer	Müşderi (hasapda): {name}
 msg_added	{name} goşuldy
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Ulanjak zat ýok
 msg_till_redeem_cleared	Kassada saýlanan bal/gapjyk/talon arassalandy
 msg_not_allowed_wallets	Gapjyklary doldurmaga rugsadyňyz ýok
 msg_not_allowed_vouchers	Talon bermäge rugsadyňyz ýok
-msg_who_paid	{who} {amount} töledi
+msg_who_paid	{who} tarapyndan {amount} töleg
 msg_who_settled_via	{who}: {amount} {method} bilen tölendi
 msg_who_saved_sending	{who}: {amount} saklandy — kassa iberilýär
 msg_advance_held	Awans {amount} {method} bilen · saklanýan awans {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} aýry hasaba bölündi
 msg_fired_course	1-nji kurs aşhana iberildi
 msg_firing_course	1-nji kurs aşhana iberilýär…
 msg_tap_line_first	Ilki biletdäki setire basyň
-msg_line_not_on_order	Bu setir entek stoluň sargydynda ýok — ilki «KOT iber» basyň ýa-da stoly açyň
+msg_line_not_on_order	Bu setir entek stoluň sargydynda ýok — ilki aşhana iberiň ýa-da stoly açyň
 msg_line_held	Setir saklandy
 msg_holding_line	Setir saklanýar…
-msg_line_held_fire	Setir saklandy — «Aşhana kurs iberiň» basylýança «KOT iber» ony geçýär
+msg_line_held_fire	Setir saklandy — «Aşhana kurs iberiň» basylýança ol aşhana biletine girmeýär
 msg_waiter_call_queued	Ofisiant çagyryşy nobata goýuldy
 msg_calling_waiter	Ofisiant çagyrylýar…
-msg_waiter_call_clear	Ofisiant çagyryşy nobata goýuldy — ony «Naharhana» ekranynda arassalaň
+msg_waiter_call_clear	Ofisiant çagyryşy nobata goýuldy — açyk çagyryşlar «Naharhana» ekranynda «Localerli ops» bölüminde görünýär
 msg_ticket_gone	Bilet indi ýok
-msg_ticket_moved_on	Bilet eýýäm indiki tapgyra geçdi
+msg_ticket_moved_on	Bilet indiki tapgyra geçirildi
 msg_only_unsent_held	Diňe iberilmedik setirleri saklap bolýar
 msg_missing_sale	Satuw ýok
 msg_sale_not_found	Satuw tapylmady
@@ -1694,7 +1694,7 @@ msg_sending_whatsapp	Hasap WhatsApp arkaly iberilýär…
 msg_open_day_close_first	Ilki «Güni ýapmak» bölümini açyň
 msg_missing_cart_line	Sebetdäki setir tapylmady
 msg_type_or_pick_item	Ilki nahary ýazyň ýa-da saýlaň
-msg_several_items_called	«{name}» atly birden köp menýu elementi bar — ony sanawdan saýlaň.
+msg_several_items_called	«{name}» atly birden köp haryt bar — ony sanawdan saýlaň.
 msg_pick_item_first	Ilki menýu elementini saýlaň
 msg_item_no_longer_on_order	Bu nahar indi sargytda ýok
 msg_no_table_named	«{name}» atly stol ýok
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} ýatyryldy — aşhana ýatyrma çeki gider
 msg_charged_again	{item} üçin ýene töleg alynýar
 msg_complimentary	{item} mugt (NC)
 msg_moved_to	{item} göçürildi: {table}
-msg_print_cancelled_for	Ýatyrma çeki çap edildi: {place}
-msg_print_again_for	Aşhana bileti gaýtadan çap edildi: {place}
-msg_send_kot_then_print	Ilki täze naharlary aşhana iberiň («KOT iber»), soňra «Hasaby çap et»
+msg_print_cancelled_for	{place} üçin ýatyrma çekini çap etmek
+msg_print_again_for	{place} üçin aşhana biletini gaýtadan çap etmek
+msg_send_kot_then_print	Ilki täze naharlary aşhana iberiň, soňra «Hasaby çap et»
 msg_kot_on_its_way	Aşhana bileti entek dükan enjamyna barýar — ol baranda «Hasaby çap et» basyň
 msg_bill_printed_customer	Hasap çap edildi — müşderi tölände tölegi alyň
 msg_merged_into	Birleşdirildi: {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Bu stoluň açyk hasaby ýok
 msg_leave_one_item	Bu hasapda iň az bir nahar galdyryň
 msg_table_no_running	Bu stolda açyk sargyt ýok
 msg_table_running_merge	Bu stolda sargyt bar — iki stoly birleşdirmek üçin «Oňa goşulyň» düwmesini ulanyň
-msg_merge_into_running	Sargydy bar stola birleşdiriň — ýa-da boş stola «Göçüriň»
+msg_merge_into_running	Bu stol boş — «Şu ýere göç» düwmesini ulanyň ýa-da sargydy bar stolda «Oňa goşulyň»
 msg_table_open_bill_settle	Bu stoluň açyk hasaby bar — ilki tölegini alyň
 msg_nothing_on_table_bill	Bu stoluň hasabynda zat ýok
-msg_unsent_table	Bu stoldaky {unsent} nahar entek aşhana iberilmedi — «KOT iber» basyň (ýa-da «Aşhana kurs iberiň», ýa-da olary aýyryň), soňra «Hasaby çap et»
+msg_unsent_table	Bu stoldaky {unsent} nahar entek aşhana iberilmedi — olary iberiň (ýa-da «Aşhana kurs iberiň» basyň, ýa-da olary aýyryň), soňra «Hasaby çap et»
 msg_nothing_on_bill	Bu hasapda zat ýok
-msg_unsent_order	Bu sargytdaky {unsent} nahar entek aşhana iberilmedi — «KOT iber» basyň (ýa-da olary aýyryň), soňra «Hasaby çap et»
+msg_unsent_order	Bu sargytdaky {unsent} nahar entek aşhana iberilmedi — olary iberiň (ýa-da aýyryň), soňra «Hasaby çap et»
 msg_no_running_order_number	Belgi bermek üçin açyk sargyt ýok
 msg_amounts_negative	Mukdarlar noldan az bolup bilmez
 msg_not_allowed_opening_cash	Başlangyç nagt puly bellemäge rugsadyňyz ýok
@@ -1792,3 +1792,4 @@ msg_item_not_found	Menýu elementi tapylmady
 msg_open_report_first	Ilki hasabaty açyň
 msg_csv_copied	CSV göçürildi — elektron tablisaňyza goýuň
 msg_cloud_unreachable	Khaynjo buluty elýeterli däl — internet birikmesini barlaň
+msg_ap_paid	AP tölendi: {amount}

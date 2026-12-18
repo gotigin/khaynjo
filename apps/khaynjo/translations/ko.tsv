@@ -1531,7 +1531,7 @@ msg_pair_type_address	매장 기기의 주소와 페어링 코드를 입력하�
 msg_the_shop	매장
 msg_paired_with	페어링 완료: {name} — 매장 PIN으로 로그인하세요
 msg_pin_wait	잘못된 PIN 입력이 너무 많습니다 — {secs}초 기다린 뒤 다시 시도하세요
-msg_pin_min_digits	4자리 이상 입력한 뒤 «확인»을 누르세요
+msg_pin_min_digits	4자리 이상 입력한 뒤 «잠금 해제»를 누르세요
 msg_new_owner_pin_welcome	새 점주 PIN이 설정되었습니다 — 다시 오신 것을 환영합니다, {name} 님
 msg_checking_pin	매장 기기에서 PIN을 확인하는 중…
 msg_offline_orders_wait	오프라인 — Wi‑Fi가 돌아올 때까지 주문은 이 기기에서 대기합니다
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	{provider} 로그인이 허용되지 않았습니
 msg_not_allowed_order	주문을 받을 권한이 없습니다
 msg_one_taken_off	{item} 1개를 뺐습니다
 msg_taken_off_order	{item}을(를) 주문에서 뺐습니다
-msg_item_added	{item} 추가됨
+msg_item_added	추가됨: {item}
 msg_item_added_no_price	{item} 추가됨 · 아직 가격이 없습니다 — «메뉴»에서 설정하세요
 msg_missing_item	품목을 찾을 수 없습니다
-msg_table_add_items	{table} — 품목을 추가하고 «주방으로»를 누르거나, «계산서 인쇄» / «결제 받기»를 누르세요
-msg_table_tap_items	{table} — 품목을 누른 뒤 «주방으로»를 누르세요
+msg_table_add_items	{table} — 품목을 추가해 주방에 전송하거나, «계산서 인쇄» / «결제 받기»를 누르세요
+msg_table_tap_items	{table} — 품목을 누른 뒤 주방에 전송하세요
 msg_table_gone	테이블이 더 이상 없습니다
 msg_payment_pending	{table} — 결제 대기 중입니다. 카운터에서 받으세요. 결제가 기록되면 테이블이 비워집니다
 msg_bill_request_for	{table} 계산서 요청
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	계산서 인쇄됨 — 손님이 결제하면 «결제 
 msg_printing_at_counter	카운터에서 계산서를 인쇄하는 중…
 msg_bill_not_printed	계산서가 인쇄되지 않았습니다({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — 아직 열린 계산서가 없습니다
-msg_bill_on_screen	계산서가 화면에 표시됨 — 준비되면 도구 모음에서 인쇄하세요
+msg_bill_on_screen	계산서가 화면에 표시됨 — 준비되면 테이블 카드의 프린터 아이콘으로 인쇄하세요
 msg_table_occupied	{table} 착석 — 손님이 앉았습니다
 msg_sending	{name} — 보내는 중…
 msg_table_free	{table} 비어 있음
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — 계산서가 취소되어 테이블이 다시 �
 msg_waiting_to_send	{item} 전송 대기 중 — 주방에 전달된 뒤에 변경할 수 있습니다
 msg_not_allowed_sell	판매할 권한이 없습니다
 msg_cart_empty	장바구니가 비어 있습니다
-msg_send_kot_then_pay	먼저 새 품목을 주방에 보낸 뒤(«주방으로») «결제 받기»를 누르세요
+msg_send_kot_then_pay	먼저 새 품목을 주방에 전송한 뒤 «결제 받기»를 누르세요
 msg_nothing_to_charge_price	청구할 금액이 없습니다 — «메뉴»에서 이 품목들의 가격을 정하거나 «설정»에서 ₹0 판매를 허용하세요
 msg_nothing_to_charge_kot	청구할 금액이 없습니다 — KOT를 보내면 «결제 받기»로 테이블이 닫힙니다
 msg_closed_nothing_to_charge	{table} 닫힘 — 청구할 금액이 없고 테이블이 비었습니다
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	포인트, 지갑, 바우처를 사용하려면 고객
 msg_credit_needs_customer	외상 부분에는 고객이 필요합니다 — 이름을 입력하거나 «선택»을 누르세요
 msg_payment_place	결제 {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} 저장됨 — 카운터로 보내는 중
-msg_billed	계산 완료 {bill_no} · {summary}
+msg_billed	계산서 {bill_no} 결제 완료 · {summary}
 msg_customer_name_required	고객 이름이 필요합니다
 msg_credit_customer	외상 고객: {name}
 msg_added	{name} 추가됨
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	교환할 것이 없습니다
 msg_till_redeem_cleared	계산대에서 고른 교환을 지웠습니다
 msg_not_allowed_wallets	지갑을 충전할 권한이 없습니다
 msg_not_allowed_vouchers	바우처를 발행할 권한이 없습니다
-msg_who_paid	{who} 님 결제: {amount}
+msg_who_paid	{who}의 결제 {amount}
 msg_who_settled_via	{who}: {method}(으)로 {amount} 정산 완료
 msg_who_saved_sending	{who}: {amount} 저장됨 — 카운터로 보내는 중
 msg_advance_held	선수금 {amount}({method}) · 보관 잔액 {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	별도 계산서 {n}개로 나눴습니다
 msg_fired_course	1코스 전송됨
 msg_firing_course	1코스 전송 중…
 msg_tap_line_first	먼저 티켓에서 줄을 누르세요
-msg_line_not_on_order	이 줄은 아직 테이블 주문에 없습니다 — 먼저 «주방으로»를 누르거나 테이블을 여세요
+msg_line_not_on_order	이 줄은 아직 테이블 주문에 없습니다 — 먼저 주방에 전송하거나 테이블을 여세요
 msg_line_held	줄 보류됨
 msg_holding_line	줄 보류 중…
-msg_line_held_fire	줄 보류됨 — «코스 전송» 전까지 «주방으로»에서 제외됩니다
+msg_line_held_fire	줄 보류됨 — «코스 전송»을 누를 때까지 주방 티켓에서 빠집니다
 msg_waiter_call_queued	웨이터 호출이 대기열에 추가됨
 msg_calling_waiter	웨이터 호출 중…
-msg_waiter_call_clear	웨이터 호출이 대기열에 추가됨 — «홀»의 운영 패널에서 지우세요
+msg_waiter_call_clear	웨이터 호출이 대기열에 추가됨 — 대기 중인 호출은 «홀»의 «로컬 운영»에 표시됩니다
 msg_ticket_gone	티켓이 더 이상 없습니다
-msg_ticket_moved_on	티켓이 이미 다음 단계로 넘어갔습니다
+msg_ticket_moved_on	티켓을 다음 단계로 넘겼습니다
 msg_only_unsent_held	보내지 않은 줄만 보류할 수 있습니다
 msg_missing_sale	판매 기록이 없습니다
 msg_sale_not_found	판매 기록을 찾을 수 없습니다
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} 취소됨 — 주방에 취소 전표가 갑니다
 msg_charged_again	{item} 다시 청구됨
 msg_complimentary	{item} 무료 제공 (NC)
 msg_moved_to	{item}을(를) {table}(으)로 옮겼습니다
-msg_print_cancelled_for	{place} 취소 전표 인쇄됨
-msg_print_again_for	{place} 주방 티켓 재인쇄됨
-msg_send_kot_then_print	먼저 새 품목을 주방에 보낸 뒤(«주방으로») «계산서 인쇄»를 누르세요
+msg_print_cancelled_for	{place} 취소 전표 인쇄 요청
+msg_print_again_for	{place} 주방 티켓 재인쇄 요청
+msg_send_kot_then_print	먼저 새 품목을 주방에 전송한 뒤 «계산서 인쇄»를 누르세요
 msg_kot_on_its_way	주방 티켓이 아직 매장 기기로 가는 중입니다 — 도착하면 «계산서 인쇄»를 누르세요
 msg_bill_printed_customer	계산서 인쇄됨 — 고객이 결제하면 «결제 받기»를 누르세요
 msg_merged_into	{table}에 합쳤습니다
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	이미 주방에 보냈습니다 — 티켓에서 취소
 msg_unit_price_negative	단가는 음수일 수 없습니다
 msg_modifier_name_required	옵션 이름이 필요합니다
 msg_pick_at_most	{group}: 최대 {n}개까지 선택하세요
-msg_pick_n	{dish}: {group}개를 선택하세요
+msg_pick_n	{dish}: {group}을(를) 선택하세요
 msg_line_applied_negative	줄 적용 합계는 음수일 수 없습니다
 msg_quantity_positive	수량은 > 0이어야 합니다
 msg_total_negative	합계는 음수일 수 없습니다
@@ -1771,13 +1771,13 @@ msg_pick_items_split	따로 계산할 품목을 선택하세요
 msg_table_no_open_bill	그 테이블에는 열린 계산서가 없습니다
 msg_leave_one_item	이 계산서에 품목을 하나 이상 남기세요
 msg_table_no_running	그 테이블에는 진행 중인 주문이 없습니다
-msg_table_running_merge	그 테이블은 사용 중입니다 — 두 테이블을 합치려면 합치기를 사용하세요
-msg_merge_into_running	사용 중인 테이블에 합치거나 — 빈 테이블로 «이동»하세요
+msg_table_running_merge	그 테이블은 사용 중입니다 — 두 테이블을 합치려면 «거기에 합치기»를 사용하세요
+msg_merge_into_running	그 테이블은 비어 있습니다 — «여기로 이동»을 쓰거나, 사용 중인 테이블에서 «거기에 합치기»를 쓰세요
 msg_table_open_bill_settle	이 테이블에 열린 계산서가 있습니다 — 먼저 정산하세요
 msg_nothing_on_table_bill	이 테이블의 계산서에 아무것도 없습니다
-msg_unsent_table	이 테이블의 요리 {unsent}개가 아직 주방에 가지 않았습니다 — «주방으로»(또는 «코스 전송», 또는 삭제)를 누른 뒤 «계산서 인쇄»를 누르세요
+msg_unsent_table	이 테이블의 요리 {unsent}개가 아직 주방에 가지 않았습니다 — 전송한 뒤(또는 «코스 전송»을 누르거나 삭제한 뒤) «계산서 인쇄»를 누르세요
 msg_nothing_on_bill	이 계산서에 아무것도 없습니다
-msg_unsent_order	이 주문의 요리 {unsent}개가 아직 주방에 가지 않았습니다 — «주방으로»(또는 삭제)를 누른 뒤 «계산서 인쇄»를 누르세요
+msg_unsent_order	이 주문의 요리 {unsent}개가 아직 주방에 가지 않았습니다 — 전송한 뒤(또는 삭제한 뒤) «계산서 인쇄»를 누르세요
 msg_no_running_order_number	번호를 붙일 진행 중인 주문이 없습니다
 msg_amounts_negative	금액은 음수일 수 없습니다
 msg_not_allowed_opening_cash	시재금을 설정할 권한이 없습니다
@@ -1792,3 +1792,4 @@ msg_item_not_found	품목을 찾을 수 없습니다
 msg_open_report_first	먼저 보고서를 여세요
 msg_csv_copied	CSV 복사됨 — 스프레드시트에 붙여 넣으세요
 msg_cloud_unreachable	Khaynjo 클라우드에 연결할 수 없습니다 — 인터넷 연결을 확인하세요
+msg_ap_paid	AP {amount} 결제 완료

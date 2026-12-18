@@ -1531,7 +1531,7 @@ msg_pair_type_address	Дэлгүүрийн төхөөрөмжийн хаяг б�
 msg_the_shop	дэлгүүрийн
 msg_paired_with	{name} төхөөрөмжтэй хослууллаа — дэлгүүрийн PIN-ээрээ нэвтэрнэ үү
 msg_pin_wait	Буруу PIN хэт олон удаа оруулсан — {secs} секунд хүлээгээд дахин оролдоно уу
-msg_pin_min_digits	Дор хаяж 4 орон оруулаад OK дарна уу
+msg_pin_min_digits	Дор хаяж 4 орон оруулаад «Түгжээ тайлах» дээр товшино уу
 msg_new_owner_pin_welcome	Эзэмшигчийн шинэ PIN тохирлоо — эргэн тавтай морил, {name}
 msg_checking_pin	Таны PIN-ийг дэлгүүрийн төхөөрөмжөөр шалгаж байна…
 msg_offline_orders_wait	Офлайн — Wi‑Fi сэргэх хүртэл захиалга энэ төхөөрөмж дээр хүлээнэ
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	{provider} нэвтрэлтийг зөвшөөр�
 msg_not_allowed_order	Захиалга авах эрхгүй
 msg_one_taken_off	Нэг {item} хаслаа
 msg_taken_off_order	{item} захиалгаас хасагдлаа
-msg_item_added	{item} нэмэгдлээ
+msg_item_added	Нэмэгдлээ: {item}
 msg_item_added_no_price	{item} нэмэгдлээ · үнэ хараахан алга — «Цэс» дээр тохируулна уу
 msg_missing_item	Хоол байхгүй болсон
-msg_table_add_items	{table} — хоол нэмээд «KOT илгээх», эсвэл «Тооцоо хэвлэх» / «Төлбөр авах»
-msg_table_tap_items	{table} — хоол товшоод «KOT илгээх»
+msg_table_add_items	{table} — хоол нэмээд гал тогоо руу илгээх, эсвэл «Тооцоо хэвлэх» / «Төлбөр авах»
+msg_table_tap_items	{table} — хоол товшоод гал тогоо руу илгээнэ үү
 msg_table_gone	Ширээ байхгүй болсон
 msg_payment_pending	{table} — төлбөр хүлээгдэж байна. Кассаас авна уу; төлбөр бүртгэгдэхэд ширээ чөлөөлөгдөнө
-msg_bill_request_for	Тооцооны хүсэлт: {table}
+msg_bill_request_for	Тооцооны хүсэлт ({table})
 msg_asking_for_bill	{table} — кассаас тооцоо хүсэж байна…
 msg_reprint_not_allowed	Тооцоог дахин хэвлэх эрхгүй — эзэмшигчээс асууна уу
 msg_print_bills_not_allowed	Тооцоо хэвлэх эрхгүй — эзэмшигчээс асууна уу
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Тооцоо хэвлэгдлээ — зочид төл�
 msg_printing_at_counter	Кассад тооцоо хэвлэж байна…
 msg_bill_not_printed	Тооцоо хэвлэгдсэнгүй ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — нээлттэй тооцоо хараахан алга
-msg_bill_on_screen	Тооцоо дэлгэц дээр байна — бэлэн болмогц хэрэгслийн самбараас хэвлэнэ үү
+msg_bill_on_screen	Тооцоо дэлгэц дээр байна — бэлэн болмогц ширээний карт дээрх принтерийн дүрс тэмдгээс хэвлэнэ үү
 msg_table_occupied	{table} эзэлсэн — зочид суусан
 msg_sending	{name} — илгээж байна…
 msg_table_free	{table} сул байна
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — тооцоог буцаалаа, ширээ д�
 msg_waiting_to_send	{item} илгээгдэхийг хүлээж байна — гал тогоонд очсоны дараа өөрчилж болно
 msg_not_allowed_sell	Зарах эрхгүй
 msg_cart_empty	Сагс хоосон байна
-msg_send_kot_then_pay	Эхлээд шинэ хоолоо гал тогоо руу илгээгээд («KOT илгээх»), дараа нь «Төлбөр авах»
+msg_send_kot_then_pay	Эхлээд шинэ хоолоо гал тогоо руу илгээгээд, дараа нь «Төлбөр авах»
 msg_nothing_to_charge_price	Төлүүлэх дүн алга — «Цэс» дээр эдгээр хоолонд үнэ тавих, эсвэл «Тохиргоо» хэсэгт ₹0 борлуулалтыг зөвшөөрнө үү
 msg_nothing_to_charge_kot	Төлүүлэх дүн алга — KOT-оо илгээгээд «Төлбөр авах» дээр товшвол ширээ хаагдана
 msg_closed_nothing_to_charge	{table} хаагдлаа — төлүүлэх дүн алга, ширээ сул байна
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Оноо, түрийвч эсвэл ваучер аш�
 msg_credit_needs_customer	Зээлийн хэсэгт үйлчлүүлэгч хэрэгтэй — нэр бичих эсвэл «Сонгох» дээр товшино уу
 msg_payment_place	Төлбөр {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} хадгалагдлаа — касс руу илгээж байна
-msg_billed	Тооцоо хийсэн {bill_no} · {summary}
+msg_billed	Тооцоо {bill_no} хаагдлаа · {summary}
 msg_customer_name_required	Үйлчлүүлэгчийн нэр шаардлагатай
 msg_credit_customer	Зээлийн үйлчлүүлэгч: {name}
 msg_added	{name} нэмэгдлээ
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Зарцуулах зүйл алга
 msg_till_redeem_cleared	Кассын зарцуулалтыг цэвэрлэлээ
 msg_not_allowed_wallets	Түрийвч цэнэглэх эрхгүй
 msg_not_allowed_vouchers	Ваучер олгох эрхгүй
-msg_who_paid	{who} {amount} төллөө
+msg_who_paid	Төлбөр {amount} ({who})
 msg_who_settled_via	{who}: {amount} барагдууллаа ({method})
 msg_who_saved_sending	{who}: {amount} хадгалагдлаа — касс руу илгээж байна
 msg_advance_held	Урьдчилгаа {amount} ({method}) · хадгалж буй {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} тусдаа тооцоонд хуваалаа
 msg_fired_course	1-р ээлжийн хоолыг гаргалаа
 msg_firing_course	1-р ээлжийн хоолыг гаргаж байна…
 msg_tap_line_first	Эхлээд хуудсан дээрх мөрийг товшино уу
-msg_line_not_on_order	Тэр мөр ширээний захиалгад хараахан ороогүй — эхлээд «KOT илгээх» эсвэл ширээг нээнэ үү
+msg_line_not_on_order	Тэр мөр ширээний захиалгад хараахан ороогүй — эхлээд гал тогоо руу илгээх эсвэл ширээг нээнэ үү
 msg_line_held	Мөр баригдлаа
 msg_holding_line	Мөрийг барьж байна…
-msg_line_held_fire	Мөр баригдлаа — «Хоолыг гаргах» хүртэл «KOT илгээх» үүнийг алгасна
+msg_line_held_fire	Мөрийг түр барьлаа — «Хоолыг гаргах» дээр товших хүртэл гал тогооны хуудсанд орохгүй
 msg_waiter_call_queued	Зөөгчийн дуудлага дараалалд орлоо
 msg_calling_waiter	Зөөгч дуудаж байна…
-msg_waiter_call_clear	Зөөгчийн дуудлага дараалалд орлоо — «Танхим» дахь үйлдлийн самбараас цэвэрлэнэ үү
+msg_waiter_call_clear	Зөөгчийн дуудлага дараалалд орлоо — нээлттэй дуудлагууд «Танхим» дахь «Дотоод ажиллагаа» хэсэгт харагдана
 msg_ticket_gone	Хуудас байхгүй болсон
-msg_ticket_moved_on	Хуудас дараагийн шат руу шилжсэн
+msg_ticket_moved_on	Хуудас дараагийн шат руу шилжлээ
 msg_only_unsent_held	Зөвхөн илгээгээгүй мөрийг барьж болно
 msg_missing_sale	Борлуулалт байхгүй болсон
 msg_sale_not_found	Борлуулалт олдсонгүй
@@ -1694,7 +1694,7 @@ msg_sending_whatsapp	Тооцоог WhatsApp-аар илгээж байна…
 msg_open_day_close_first	Эхлээд «Өдөр хаах» хэсгийг нээнэ үү
 msg_missing_cart_line	Сагсны мөр байхгүй болсон
 msg_type_or_pick_item	Эхлээд хоолоо бичих эсвэл сонгоно уу
-msg_several_items_called	«{name}» нэртэй хэд хэдэн хоол байна — жагсаалтаас сонгоно уу.
+msg_several_items_called	«{name}» нэртэй хэд хэдэн бараа байна — жагсаалтаас сонгоно уу.
 msg_pick_item_first	Эхлээд хоол сонгоно уу
 msg_item_no_longer_on_order	Тэр хоол захиалгад байхаа больсон
 msg_no_table_named	«{name}» нэртэй ширээ алга
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} цуцлагдлаа — гал тогоо цуцла�
 msg_charged_again	{item} дахин төлбөртэй боллоо
 msg_complimentary	{item} бэлэг боллоо (NC)
 msg_moved_to	{item} зөөгдлөө → {table}
-msg_print_cancelled_for	{place}: цуцлах хуудас хэвлэгдлээ
-msg_print_again_for	{place}: гал тогооны хуудсыг дахин хэвлэлээ
-msg_send_kot_then_print	Эхлээд шинэ хоолоо гал тогоо руу илгээгээд («KOT илгээх»), дараа нь «Тооцоо хэвлэх»
+msg_print_cancelled_for	Цуцлах хуудас хэвлэх ({place})
+msg_print_again_for	Гал тогооны хуудсыг дахин хэвлэх ({place})
+msg_send_kot_then_print	Эхлээд шинэ хоолоо гал тогоо руу илгээгээд, дараа нь «Тооцоо хэвлэх»
 msg_kot_on_its_way	Гал тогооны хуудас дэлгүүрийн төхөөрөмж рүү явж байна — очмогц «Тооцоо хэвлэх» дээр товшино уу
 msg_bill_printed_customer	Тооцоо хэвлэгдлээ — үйлчлүүлэгч төлөхөд «Төлбөр авах» дээр товшино уу
 msg_merged_into	Нэгтгэлээ → {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Тусдаа тооцоонд орох хоолоо сон�
 msg_table_no_open_bill	Тэр ширээнд нээлттэй тооцоо алга
 msg_leave_one_item	Энэ тооцоонд дор хаяж нэг хоол үлдээнэ үү
 msg_table_no_running	Тэр ширээнд явагдаж буй захиалга алга
-msg_table_running_merge	Тэр ширээ ашиглагдаж байна — хоёр ширээг нийлүүлэхийн тулд нэгтгэх үйлдлийг ашиглана уу
-msg_merge_into_running	Ашиглагдаж буй ширээнд нэгтгэнэ үү — эсвэл сул ширээ рүү «Зөөх»
+msg_table_running_merge	Тэр ширээ ашиглагдаж байна — хоёр ширээг нийлүүлэхийн тулд «Түүнд нэгтгэх» товчийг ашиглана уу
+msg_merge_into_running	Тэр ширээ сул байна — «Энд зөөх» товчийг ашиглана уу, эсвэл ашиглагдаж буй ширээн дээр «Түүнд нэгтгэх»
 msg_table_open_bill_settle	Энэ ширээнд нээлттэй тооцоо байна — эхлээд тооцоог хаана уу
 msg_nothing_on_table_bill	Энэ ширээний тооцоонд юу ч алга
-msg_unsent_table	Энэ ширээний {unsent} хоол гал тогоонд хараахан очоогүй — «KOT илгээх» (эсвэл «Хоолыг гаргах», эсвэл хасах), дараа нь «Тооцоо хэвлэх»
+msg_unsent_table	Энэ ширээний {unsent} хоол гал тогоонд хараахан очоогүй — тэдгээрийг илгээнэ үү (эсвэл «Хоолыг гаргах», эсвэл хасна уу), дараа нь «Тооцоо хэвлэх»
 msg_nothing_on_bill	Энэ тооцоонд юу ч алга
-msg_unsent_order	Энэ захиалгын {unsent} хоол гал тогоонд хараахан очоогүй — «KOT илгээх» (эсвэл хасах), дараа нь «Тооцоо хэвлэх»
+msg_unsent_order	Энэ захиалгын {unsent} хоол гал тогоонд хараахан очоогүй — тэдгээрийг илгээнэ үү (эсвэл хасна уу), дараа нь «Тооцоо хэвлэх»
 msg_no_running_order_number	Дугаар өгөх явагдаж буй захиалга алга
 msg_amounts_negative	Дүн сөрөг байж болохгүй
 msg_not_allowed_opening_cash	Эхлэх бэлэн тохируулах эрхгүй
@@ -1792,3 +1792,4 @@ msg_item_not_found	Хоол олдсонгүй
 msg_open_report_first	Эхлээд тайлан нээнэ үү
 msg_csv_copied	CSV хуулагдлаа — хүснэгтдээ буулгана уу
 msg_cloud_unreachable	Khaynjo үүлтэй холбогдож чадсангүй — интернэт холболтоо шалгана уу
+msg_ap_paid	AP төлөгдлөө: {amount}

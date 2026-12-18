@@ -1531,7 +1531,7 @@ msg_pair_type_address	请输入店铺设备的地址及其配对码
 msg_the_shop	店铺
 msg_paired_with	已与 {name} 配对 — 请用您的店铺 PIN 登录
 msg_pin_wait	PIN 错误次数过多 — 请等待 {secs} 秒后重试
-msg_pin_min_digits	请至少输入 4 位数字，然后点「确定」
+msg_pin_min_digits	请至少输入 4 位数字，然后点「解锁」
 msg_new_owner_pin_welcome	新的店主 PIN 已设置 — 欢迎回来，{name}
 msg_checking_pin	正在向店铺核对您的 PIN…
 msg_offline_orders_wait	已离线 — 订单会保留在本设备上，直到 Wi‑Fi 恢复
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	{provider} 登录未获允许：{why}
 msg_not_allowed_order	无权点单
 msg_one_taken_off	已减去一份 {item}
 msg_taken_off_order	已从订单中移除 {item}
-msg_item_added	已添加 {item}
+msg_item_added	{item} 已添加
 msg_item_added_no_price	已添加 {item} · 尚未定价 — 请在「菜单」中设置
 msg_missing_item	菜品已不存在
-msg_table_add_items	{table} — 请添加菜品并「送厨」，或「打印账单」/「收款」
-msg_table_tap_items	{table} — 请点选菜品，然后「送厨」
+msg_table_add_items	{table} — 请添加菜品并发送到厨房，或点「打印账单」/「收款」
+msg_table_tap_items	{table} — 请点选菜品，然后发送到厨房
 msg_table_gone	桌台已不存在
 msg_payment_pending	{table} — 待付款。请在柜台收款；记录付款后桌台即释放
-msg_bill_request_for	{table} 请求结账
+msg_bill_request_for	{table} 的账单请求
 msg_asking_for_bill	{table} — 正在向柜台请求账单…
 msg_reprint_not_allowed	无权重打账单 — 请询问店主
 msg_print_bills_not_allowed	无权打印账单 — 请询问店主
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	账单已打印 — 客人付款时请点「收款」
 msg_printing_at_counter	正在柜台打印账单…
 msg_bill_not_printed	账单未打印（{error}）· {no_paper}
 msg_no_open_bill_yet	{table} — 尚无未结账单
-msg_bill_on_screen	账单已显示在屏幕上 — 准备好后从工具栏打印
+msg_bill_on_screen	账单已显示在屏幕上 — 准备好后，点桌台卡片上的打印机图标打印
 msg_table_occupied	{table} 有客 — 客人已入座
 msg_sending	{name} — 正在发送…
 msg_table_free	{table} 已空闲
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — 账单已撤销，桌台重新开放
 msg_waiting_to_send	{item} 正在等待发送 — 厨房收到后才能修改
 msg_not_allowed_sell	无权销售
 msg_cart_empty	购物车是空的
-msg_send_kot_then_pay	请先把新菜品送到厨房（「送厨」），再点「收款」
+msg_send_kot_then_pay	请先把新菜品发送到厨房，再点「收款」
 msg_nothing_to_charge_price	无可收费金额 — 请在「菜单」中为这些菜品定价，或在「设置」中允许 ₹0 销售
 msg_nothing_to_charge_kot	无可收费金额 — 请先发送 KOT，然后点「收款」即可关闭桌台
 msg_closed_nothing_to_charge	{table} 已关闭 — 无需收费，桌台已空闲
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	兑换积分、钱包或代金券前，请先选择顾
 msg_credit_needs_customer	赊账部分需要顾客 — 请输入姓名或点「选择」
 msg_payment_place	付款 {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} 已保存 — 正在发送到柜台
-msg_billed	已结账 {bill_no} · {summary}
+msg_billed	账单 {bill_no} 已结清 · {summary}
 msg_customer_name_required	请填写顾客姓名
 msg_credit_customer	赊账顾客：{name}
 msg_added	已添加 {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	没有可兑换的内容
 msg_till_redeem_cleared	本单兑换已清除
 msg_not_allowed_wallets	无权为钱包充值
 msg_not_allowed_vouchers	无权发放代金券
-msg_who_paid	{who} 已付款 {amount}
+msg_who_paid	{who} 的付款 {amount}
 msg_who_settled_via	{who}：已通过 {method} 结清 {amount}
 msg_who_saved_sending	{who}：{amount} 已保存 — 正在发送到柜台
 msg_advance_held	预付款 {amount}（{method}）· 预付余额 {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	已拆分出 {n} 张分账单
 msg_fired_course	第 1 道已上菜
 msg_firing_course	第 1 道上菜中…
 msg_tap_line_first	请先点选小票上的一行
-msg_line_not_on_order	该行尚未加入桌台订单 — 请先「送厨」或开台
+msg_line_not_on_order	该行尚未加入桌台订单 — 请先发送到厨房，或开台
 msg_line_held	该行已暂缓
 msg_holding_line	正在暂缓该行…
-msg_line_held_fire	该行已暂缓 — 「送厨」会跳过它，直到「上菜」
+msg_line_held_fire	该行已暂缓 — 点「上菜」之前不会进入厨房小票
 msg_waiter_call_queued	服务员呼叫已排队
 msg_calling_waiter	正在呼叫服务员…
-msg_waiter_call_clear	服务员呼叫已排队 — 可在「楼面」的操作面板中清除
+msg_waiter_call_clear	服务员呼叫已排队 — 未处理的呼叫显示在「楼面」的「本地运营」中
 msg_ticket_gone	小票已不存在
 msg_ticket_moved_on	小票已进入下一步
 msg_only_unsent_held	只能暂缓尚未送厨的行
@@ -1694,7 +1694,7 @@ msg_sending_whatsapp	正在通过 WhatsApp 发送账单…
 msg_open_day_close_first	请先打开「日结」
 msg_missing_cart_line	订单行已不存在
 msg_type_or_pick_item	请先输入或选择菜品
-msg_several_items_called	有多个菜品名为“{name}” — 请从列表中选择。
+msg_several_items_called	有多个库存物品名为“{name}” — 请从列表中选择。
 msg_pick_item_first	请先选择菜品
 msg_item_no_longer_on_order	该菜品已不在订单上
 msg_no_table_named	没有名为“{name}”的桌台
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} 已取消 — 厨房会收到取消单
 msg_charged_again	{item} 已重新收费
 msg_complimentary	{item} 已设为赠送 (NC)
 msg_moved_to	{item} 已移到 {table}
-msg_print_cancelled_for	已为 {place} 打印取消单
-msg_print_again_for	已为 {place} 重打厨房单
-msg_send_kot_then_print	请先把新菜品送到厨房（「送厨」），再点「打印账单」
+msg_print_cancelled_for	{place} 的取消单打印请求
+msg_print_again_for	{place} 的厨房小票重打请求
+msg_send_kot_then_print	请先把新菜品发送到厨房，再点「打印账单」
 msg_kot_on_its_way	厨房小票仍在发往店铺设备的途中 — 到达后再点「打印账单」
 msg_bill_printed_customer	账单已打印 — 顾客付款时请点「收款」
 msg_merged_into	已并入 {table}
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	已送到厨房 — 请从小票上取消
 msg_unit_price_negative	单价不能为负数
 msg_modifier_name_required	请填写附加选项名称
 msg_pick_at_most	{group}：最多选 {n} 项
-msg_pick_n	{dish}：请选 {group} 项
+msg_pick_n	{dish}：请选择 {group}
 msg_line_applied_negative	本行应付总额不能为负数
 msg_quantity_positive	数量必须 > 0
 msg_total_negative	总额不能为负数
@@ -1771,13 +1771,13 @@ msg_pick_items_split	请选择要分到单独账单的菜品
 msg_table_no_open_bill	该桌台没有未结账单
 msg_leave_one_item	此账单上至少要保留一道菜品
 msg_table_no_running	该桌台没有进行中的订单
-msg_table_running_merge	该桌台正在使用 — 请用并桌把两张桌台合并
-msg_merge_into_running	请并入正在使用的桌台 — 或「移动」到空闲桌台
+msg_table_running_merge	该桌台正在使用 — 要合并两张桌台，请用「并入该桌」
+msg_merge_into_running	该桌台空闲 — 请用「移到这桌」，或在使用中的桌台上用「并入该桌」
 msg_table_open_bill_settle	此桌台有未结账单 — 请先结清
 msg_nothing_on_table_bill	此桌台的账单上没有任何内容
-msg_unsent_table	此桌台有 {unsent} 道菜尚未送到厨房 — 请点「送厨」（或「上菜」，或将其移除），然后点「打印账单」
+msg_unsent_table	此桌台有 {unsent} 道菜尚未发送到厨房 — 请将其发送（或点「上菜」，或将其移除），然后点「打印账单」
 msg_nothing_on_bill	此账单上没有任何内容
-msg_unsent_order	此订单有 {unsent} 道菜尚未送到厨房 — 请点「送厨」（或将其移除），然后点「打印账单」
+msg_unsent_order	此订单有 {unsent} 道菜尚未发送到厨房 — 请将其发送（或将其移除），然后点「打印账单」
 msg_no_running_order_number	没有可编号的进行中订单
 msg_amounts_negative	金额不能为负数
 msg_not_allowed_opening_cash	无权设置备用金
@@ -1792,3 +1792,4 @@ msg_item_not_found	未找到菜品
 msg_open_report_first	请先打开报表
 msg_csv_copied	CSV 已复制 — 请粘贴到电子表格中
 msg_cloud_unreachable	无法连接 Khaynjo 云端 — 请检查网络连接
+msg_ap_paid	已付 AP {amount}

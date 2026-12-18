@@ -1531,7 +1531,7 @@ msg_pair_type_address	Суроғаи дастгоҳи дӯкон ва рамзи
 msg_the_shop	дастгоҳи дӯкон
 msg_paired_with	Бо {name} ҷуфт шуд — бо PIN-и дӯкони худ ворид шавед
 msg_pin_wait	PIN-и нодуруст аз ҳад зиёд — {secs} сония интизор шавед, сипас боз кӯшиш кунед
-msg_pin_min_digits	Ақаллан 4 рақам ворид кунед, сипас OK
+msg_pin_min_digits	Ақаллан 4 рақам ворид кунед, сипас «Кушодан»-ро пахш кунед
 msg_new_owner_pin_welcome	PIN-и нави Соҳиб гузошта шуд — боз хуш омадед, {name}
 msg_checking_pin	PIN-и шумо дар дӯкон санҷида мешавад…
 msg_offline_orders_wait	Офлайн — фармоишҳо то барқарор шудани Wi‑Fi дар ин дастгоҳ интизор мемонанд
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	Ба воридшавӣ бо {provider} иҷоз�
 msg_not_allowed_order	Иҷозати қабули фармоиш надоред
 msg_one_taken_off	Як {item} хориҷ шуд
 msg_taken_off_order	{item} аз фармоиш хориҷ шуд
-msg_item_added	{item} илова шуд
+msg_item_added	Илова шуд: {item}
 msg_item_added_no_price	{item} илова шуд · ҳоло нарх надорад — онро дар «Меню» гузоред
 msg_missing_item	Таом дигар дар меню нест
-msg_table_add_items	{table} — таом илова кунед ва «Фиристодани KOT»-ро пахш кунед, ё «Чопи ҳисоб» / «Гирифтани пардохт»
-msg_table_tap_items	{table} — таомҳоро интихоб кунед, сипас «Фиристодани KOT»
+msg_table_add_items	{table} — таом илова кунед ва ба ошхона фиристед, ё «Чопи ҳисоб» / «Гирифтани пардохт»
+msg_table_tap_items	{table} — таомҳоро интихоб кунед, сипас ба ошхона фиристед
 msg_table_gone	Миз дигар вуҷуд надорад
 msg_payment_pending	{table} — пардохт интизор аст. Онро дар мизи фурӯш гиред; миз пас аз сабти пардохт озод мешавад
 msg_bill_request_for	Дархости ҳисоб барои {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Ҳисоб чоп шуд — вақте меҳмонон
 msg_printing_at_counter	Ҳисоб дар мизи фурӯш чоп мешавад…
 msg_bill_not_printed	Ҳисоб чоп нашуд ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — ҳоло ҳисоби кушода нест
-msg_bill_on_screen	Ҳисоб дар экран — вақте тайёр шудед, аз панели асбобҳо чоп кунед
+msg_bill_on_screen	Ҳисоб дар экран — вақте тайёр шудед, онро аз нишони принтер дар корти миз чоп кунед
 msg_table_occupied	{table} банд аст — меҳмонон нишастанд
 msg_sending	{name} — фиристода мешавад…
 msg_table_free	{table} озод аст
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — ҳисоб бозпас гирифта шуд, 
 msg_waiting_to_send	{item} дар навбати фиристодан аст — пас аз он ки ошхона онро гирад, тағйир додан мумкин аст
 msg_not_allowed_sell	Иҷозати фурӯш надоред
 msg_cart_empty	Сабад холӣ аст
-msg_send_kot_then_pay	Аввал таомҳои навро ба ошхона фиристед («Фиристодани KOT»), сипас «Гирифтани пардохт»
+msg_send_kot_then_pay	Аввал таомҳои навро ба ошхона фиристед, сипас «Гирифтани пардохт»
 msg_nothing_to_charge_price	Чизе барои пардохт нест — дар «Меню» ба ин таомҳо нарх гузоред ё дар «Танзимот» фурӯши ₹0-ро иҷозат диҳед
 msg_nothing_to_charge_kot	Чизе барои пардохт нест — KOT-ро фиристед, сипас тугмаи «Пардохт» мизро мебандад
 msg_closed_nothing_to_charge	{table} баста шуд — чизе барои пардохт нест, миз озод аст
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Барои истифодаи холҳо, ҳамён �
 msg_credit_needs_customer	Барои қисми қарз муштарӣ лозим аст — ном нависед ё бо «Гирифтан» интихоб кунед
 msg_payment_place	Пардохт {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} сабт шуд — ба мизи фурӯш фиристода мешавад
-msg_billed	Ҳисоб шуд {bill_no} · {summary}
+msg_billed	Ҳисоби {bill_no} баста шуд · {summary}
 msg_customer_name_required	Номи муштарӣ лозим аст
 msg_credit_customer	Муштарии қарз: {name}
 msg_added	{name} илова шуд
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Чизе барои истифода нест
 msg_till_redeem_cleared	Истифодаи интихобшуда дар касса пок шуд
 msg_not_allowed_wallets	Иҷозати пур кардани ҳамёнҳо надоред
 msg_not_allowed_vouchers	Иҷозати додани ваучерҳо надоред
-msg_who_paid	{who} {amount} пардохт
+msg_who_paid	Пардохти {amount} аз ҷониби {who}
 msg_who_settled_via	{who}: {amount} тавассути {method} пардохт шуд
 msg_who_saved_sending	{who}: {amount} сабт шуд — ба мизи фурӯш фиристода мешавад
 msg_advance_held	Пешпардохт {amount} тавассути {method} · бақияи пешпардохт {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Ба {n} ҳисоби алоҳида тақсим шуд
 msg_fired_course	Давраи 1 ба ошхона фиристода шуд
 msg_firing_course	Давраи 1 ба ошхона фиристода мешавад…
 msg_tap_line_first	Аввал сатреро дар варақа пахш кунед
-msg_line_not_on_order	Ин сатр ҳоло дар фармоиши миз нест — аввал «Фиристодани KOT»-ро пахш кунед ё мизро кушоед
+msg_line_not_on_order	Ин сатр ҳоло дар фармоиши миз нест — аввал онро ба ошхона фиристед ё мизро кушоед
 msg_line_held	Сатр нигоҳ дошта шуд
 msg_holding_line	Сатр нигоҳ дошта мешавад…
-msg_line_held_fire	Сатр нигоҳ дошта шуд — «Фиристодани KOT» онро то «Фиристодани давра» намефиристад
+msg_line_held_fire	Сатр нигоҳ дошта шуд — то пахш кардани «Фиристодани давра» он ба варақаи ошхона дохил намешавад
 msg_waiter_call_queued	Даъвати пешхизмат дар навбат аст
 msg_calling_waiter	Пешхизмат даъват мешавад…
-msg_waiter_call_clear	Даъвати пешхизмат дар навбат аст — онро дар экрани «Зал» пок кунед
+msg_waiter_call_clear	Даъвати пешхизмат дар навбат аст — даъватҳои кушода дар экрани «Зал», дар панели «Кори дохилӣ» нишон дода мешаванд
 msg_ticket_gone	Варақа дигар нест
-msg_ticket_moved_on	Варақа аллакай ба марҳилаи навбатӣ гузашт
+msg_ticket_moved_on	Варақа ба марҳилаи навбатӣ гузаронида шуд
 msg_only_unsent_held	Танҳо сатрҳои нафиристодаро нигоҳ доштан мумкин аст
 msg_missing_sale	Фурӯш нест
 msg_sale_not_found	Фурӯш ёфт нашуд
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} бекор шуд — ошхона варақаи бе
 msg_charged_again	{item} боз ба ҳисоб гузошта шуд
 msg_complimentary	{item} ройгон аст (NC)
 msg_moved_to	{item} ба {table} кӯчонида шуд
-msg_print_cancelled_for	Варақаи бекоркунӣ барои {place} чоп шуд
-msg_print_again_for	Варақаи ошхона барои {place} дубора чоп шуд
-msg_send_kot_then_print	Аввал таомҳои навро ба ошхона фиристед («Фиристодани KOT»), сипас «Чопи ҳисоб»
+msg_print_cancelled_for	Чопи варақаи бекоркунӣ барои {place}
+msg_print_again_for	Чопи дубораи варақаи ошхона барои {place}
+msg_send_kot_then_print	Аввал таомҳои навро ба ошхона фиристед, сипас «Чопи ҳисоб»
 msg_kot_on_its_way	Варақаи ошхона ҳоло дар роҳ ба дастгоҳи дӯкон аст — вақте расид, «Чопи ҳисоб»-ро пахш кунед
 msg_bill_printed_customer	Ҳисоб чоп шуд — вақте муштарӣ пардохт мекунад, пардохтро гиред
 msg_merged_into	Бо {table} якҷо шуд
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Ин миз ҳисоби кушода надорад
 msg_leave_one_item	Дар ин ҳисоб ақаллан як таом гузоред
 msg_table_no_running	Ин миз фармоиши ҷорӣ надорад
 msg_table_running_merge	Ин миз банд аст — барои якҷо кардани ду миз «Ба он якҷо кунед»-ро истифода баред
-msg_merge_into_running	Бо мизи банд якҷо кунед — ё бо «Кӯчон» ба мизи озод гузаронед
+msg_merge_into_running	Ин миз озод аст — «Ба ин ҷо кӯчонед»-ро истифода баред, ё дар мизи банд «Ба он якҷо кунед»
 msg_table_open_bill_settle	Ин миз ҳисоби кушода дорад — аввал пардохти онро гиред
 msg_nothing_on_table_bill	Дар ҳисоби ин миз чизе нест
-msg_unsent_table	{unsent} таоми ин миз ҳоло ба ошхона нарасидааст — «Фиристодани KOT»-ро пахш кунед (ё «Фиристодани давра», ё онҳоро хориҷ кунед), сипас «Чопи ҳисоб»
+msg_unsent_table	{unsent} таоми ин миз ҳоло ба ошхона нарасидааст — онҳоро фиристед (ё «Фиристодани давра»-ро пахш кунед, ё онҳоро хориҷ кунед), сипас «Чопи ҳисоб»
 msg_nothing_on_bill	Дар ин ҳисоб чизе нест
-msg_unsent_order	{unsent} таоми ин фармоиш ҳоло ба ошхона нарасидааст — «Фиристодани KOT»-ро пахш кунед (ё онҳоро хориҷ кунед), сипас «Чопи ҳисоб»
+msg_unsent_order	{unsent} таоми ин фармоиш ҳоло ба ошхона нарасидааст — онҳоро фиристед (ё хориҷ кунед), сипас «Чопи ҳисоб»
 msg_no_running_order_number	Фармоиши ҷорӣ барои рақамгузорӣ нест
 msg_amounts_negative	Маблағҳо манфӣ буда наметавонанд
 msg_not_allowed_opening_cash	Иҷозати гузоштани нақди оғоз надоред
@@ -1792,3 +1792,4 @@ msg_item_not_found	Мол ёфт нашуд
 msg_open_report_first	Аввал ҳисоботро кушоед
 msg_csv_copied	CSV нусха шуд — онро ба ҷадвали худ гузоред
 msg_cloud_unreachable	Абри Khaynjo дастнорас аст — пайвасти интернетро санҷед
+msg_ap_paid	AP пардохт шуд: {amount}
