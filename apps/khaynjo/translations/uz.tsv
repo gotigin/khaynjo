@@ -1531,7 +1531,7 @@ msg_pair_type_address	Doʻkon qurilmasining manzili va juftlash kodini yozing
 msg_the_shop	doʻkon
 msg_paired_with	Bu qurilma {name} bilan juftlandi — doʻkon PIN kodingiz bilan kiring
 msg_pin_wait	Notoʻgʻri PIN juda koʻp — {secs} soniya kuting, soʻng qayta urinib koʻring
-msg_pin_min_digits	Kamida 4 ta raqam kiriting, soʻng OK tugmasini bosing
+msg_pin_min_digits	Kamida 4 ta raqam kiriting, soʻng «Qulfni ochish» tugmasini bosing
 msg_new_owner_pin_welcome	Egasining yangi PIN kodi oʻrnatildi — xush kelibsiz, {name}
 msg_checking_pin	PIN kodingiz doʻkon orqali tekshirilmoqda…
 msg_offline_orders_wait	Oflayn — Wi‑Fi qaytguncha buyurtmalar shu qurilmada kutadi
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	{provider} orqali kirishga ruxsat berilmadi: {why
 msg_not_allowed_order	Buyurtma olishga ruxsatingiz yoʻq
 msg_one_taken_off	{item}: bittasi olib tashlandi
 msg_taken_off_order	{item} buyurtmadan olib tashlandi
-msg_item_added	{item} qoʻshildi
+msg_item_added	Qoʻshildi: {item}
 msg_item_added_no_price	{item} qoʻshildi · hali narxi yoʻq — «Menyu» boʻlimida narx qoʻying
 msg_missing_item	Mahsulot endi yoʻq
-msg_table_add_items	{table} — mahsulot qoʻshing va «KOT yuborish», yoki «Hisob chop etish» / «Toʻlov qabul qilish»
-msg_table_tap_items	{table} — mahsulotlarni bosing, soʻng «KOT yuborish»
+msg_table_add_items	{table} — mahsulot qoʻshib, oshxonaga yuboring yoki «Hisob chop etish» / «Toʻlov qabul qilish»
+msg_table_tap_items	{table} — mahsulotlarni bosing, soʻng oshxonaga yuboring
 msg_table_gone	Stol endi yoʻq
 msg_payment_pending	{table} — toʻlov kutilmoqda. Kassada qabul qiling; toʻlov qayd etilgach, stol boʻshaydi
 msg_bill_request_for	{table} uchun hisob soʻrovi
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Hisob chop etildi — mehmonlar toʻlaganda toʻlovni qa
 msg_printing_at_counter	Hisob kassada chop etilmoqda…
 msg_bill_not_printed	Hisob chop etilmadi ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — hali ochiq hisob yoʻq
-msg_bill_on_screen	Hisob ekranda — tayyor boʻlganda asboblar panelidan chop eting
+msg_bill_on_screen	Hisob ekranda — tayyor boʻlganda stol kartasidagi printer belgisidan chop eting
 msg_table_occupied	{table} band — mehmonlar oʻtirdi
 msg_sending	{name} — yuborilmoqda…
 msg_table_free	{table} boʻsh
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — hisob bekor qilindi, stol yana ochiq
 msg_waiting_to_send	{item} yuborilishini kutmoqda — oshxonaga yetib borgach, oʻzgartirish mumkin
 msg_not_allowed_sell	Sotishga ruxsatingiz yoʻq
 msg_cart_empty	Savat boʻsh
-msg_send_kot_then_pay	Avval yangi mahsulotlarni oshxonaga yuboring («KOT yuborish»), soʻng «Toʻlov qabul qilish»
+msg_send_kot_then_pay	Avval yangi mahsulotlarni oshxonaga yuboring, soʻng «Toʻlov qabul qilish»
 msg_nothing_to_charge_price	Toʻlanadigan narsa yoʻq — «Menyu» boʻlimida bu mahsulotlarga narx qoʻying yoki Sozlamalarda ₹0 savdoga ruxsat bering
 msg_nothing_to_charge_kot	Toʻlanadigan narsa yoʻq — KOT ni yuboring, soʻng «Toʻlov qabul qilish» stolni yopadi
 msg_closed_nothing_to_charge	{table} yopildi — toʻlanadigan narsa yoʻq, stol boʻsh
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Sodiqlik ballari, hamyon yoki vaucherdan foydalanish u
 msg_credit_needs_customer	Kredit qismi uchun mijoz kerak — ism yozing yoki «Tanlash» orqali tanlang
 msg_payment_place	Toʻlov {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} saqlandi — kassaga yuborilmoqda
-msg_billed	Hisob chiqarildi: {bill_no} · {summary}
+msg_billed	Hisob {bill_no} yopildi · {summary}
 msg_customer_name_required	Mijoz ismi kerak
 msg_credit_customer	Kredit mijozi: {name}
 msg_added	{name} qoʻshildi
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Foydalaniladigan narsa yoʻq
 msg_till_redeem_cleared	Kassada tanlangan ball/hamyon/vaucher ishlatilishi tozalandi
 msg_not_allowed_wallets	Hamyonni toʻldirishga ruxsatingiz yoʻq
 msg_not_allowed_vouchers	Vaucher berishga ruxsatingiz yoʻq
-msg_who_paid	{who} {amount} toʻladi
+msg_who_paid	{who} tomonidan {amount} toʻlov
 msg_who_settled_via	{who}: {amount} {method} orqali yopildi
 msg_who_saved_sending	{who}: {amount} saqlandi — kassaga yuborilmoqda
 msg_advance_held	{method} orqali {amount} avans · avans qoldigʻi {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} ta alohida hisobga boʻlindi
 msg_fired_course	Birinchi taom oshxonaga yuborildi
 msg_firing_course	Birinchi taom yuborilmoqda…
 msg_tap_line_first	Avval buyurtmadagi qatorni bosing
-msg_line_not_on_order	Bu qator hali stol buyurtmasida yoʻq — avval «KOT yuborish» yoki stolni oching
+msg_line_not_on_order	Bu qator hali stol buyurtmasida yoʻq — avval oshxonaga yuboring yoki stolni oching
 msg_line_held	Qator ushlab turildi
 msg_holding_line	Qator ushlab turilmoqda…
-msg_line_held_fire	Qator ushlab turildi — «Taomni yuborish» bosilmaguncha «KOT yuborish» uni oʻtkazib yuboradi
+msg_line_held_fire	Qator ushlab turildi — «Taomni yuborish» bosilmaguncha u oshxona varagʻiga tushmaydi
 msg_waiter_call_queued	Ofitsiant chaqiruvi navbatga qoʻyildi
 msg_calling_waiter	Ofitsiant chaqirilmoqda…
-msg_waiter_call_clear	Ofitsiant chaqiruvi navbatga qoʻyildi — «Zal» ekranidagi amallar panelidan oʻchiring
+msg_waiter_call_clear	Ofitsiant chaqiruvi navbatga qoʻyildi — ochiq chaqiruvlar «Zal» ekranidagi «Mahalliy amallar» panelida koʻrinadi
 msg_ticket_gone	Varaq endi yoʻq
-msg_ticket_moved_on	Varaq allaqachon keyingi bosqichga oʻtdi
+msg_ticket_moved_on	Varaq keyingi bosqichga oʻtdi
 msg_only_unsent_held	Faqat yuborilmagan qatorlarni ushlab turish mumkin
 msg_missing_sale	Savdo maʼlumoti yoʻq
 msg_sale_not_found	Savdo topilmadi
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} bekor qilindi — oshxona bekor varaq oladi
 msg_charged_again	{item} yana hisobga qoʻshildi
 msg_complimentary	{item} sovgʻa qilindi (NC)
 msg_moved_to	{item} {table} stoliga koʻchirildi
-msg_print_cancelled_for	{place} uchun bekor varaq chop etildi
-msg_print_again_for	{place} uchun oshxona varagʻi qayta chop etildi
-msg_send_kot_then_print	Avval yangi mahsulotlarni oshxonaga yuboring («KOT yuborish»), soʻng «Hisob chop etish»
+msg_print_cancelled_for	{place} uchun bekor varaqni chop etish
+msg_print_again_for	{place} uchun oshxona varagʻini qayta chop etish
+msg_send_kot_then_print	Avval yangi mahsulotlarni oshxonaga yuboring, soʻng «Hisob chop etish»
 msg_kot_on_its_way	Oshxona varagʻi hali doʻkon qurilmasiga ketmoqda — yetib borgach, «Hisob chop etish»
 msg_bill_printed_customer	Hisob chop etildi — mijoz toʻlaganda toʻlovni qabul qiling
 msg_merged_into	{table} stoli bilan birlashtirildi
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	Allaqachon oshxonaga yuborilgan — varaqdan bekor qilin
 msg_unit_price_negative	Birlik narxi manfiy boʻlishi mumkin emas
 msg_modifier_name_required	Qoʻshimcha nomi kerak
 msg_pick_at_most	{group}: koʻpi bilan {n} ta tanlang
-msg_pick_n	{dish}: {group} ta tanlang
+msg_pick_n	{dish}: {group} tanlang
 msg_line_applied_negative	Qatorning Qoʻllanilgan jami manfiy boʻlishi mumkin emas
 msg_quantity_positive	Miqdor > 0 boʻlishi kerak
 msg_total_negative	Jami manfiy boʻlishi mumkin emas
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Alohida hisob uchun mahsulotlarni tanlang
 msg_table_no_open_bill	Bu stolda ochiq hisob yoʻq
 msg_leave_one_item	Bu hisobda kamida bitta mahsulot qoldiring
 msg_table_no_running	Bu stolda davom etayotgan buyurtma yoʻq
-msg_table_running_merge	Bu stolda buyurtma davom etmoqda — ikki stolni birlashtirish uchun «Birlashtirish» tugmasidan foydalaning
-msg_merge_into_running	Ishlayotgan stolga «Birlashtirish» — yoki boʻsh stolga «Koʻchirish»
+msg_table_running_merge	Bu stolda buyurtma davom etmoqda — ikki stolni birlashtirish uchun «Unga birlashtirish» tugmasidan foydalaning
+msg_merge_into_running	Bu stol boʻsh — «Bu yerga koʻchirish» tugmasidan foydalaning yoki buyurtmasi bor stolda «Unga birlashtirish»
 msg_table_open_bill_settle	Bu stolda ochiq hisob bor — avval uni yoping
 msg_nothing_on_table_bill	Bu stol hisobida hech narsa yoʻq
-msg_unsent_table	Bu stoldagi {unsent} ta taom hali oshxonaga yetmagan — «KOT yuborish» (yoki «Taomni yuborish», yoxud ularni olib tashlang), soʻng «Hisob chop etish»
+msg_unsent_table	Bu stoldagi {unsent} ta taom hali oshxonaga yetmagan — ularni yuboring (yoki «Taomni yuborish», yoxud ularni olib tashlang), soʻng «Hisob chop etish»
 msg_nothing_on_bill	Bu hisobda hech narsa yoʻq
-msg_unsent_order	Bu buyurtmadagi {unsent} ta taom hali oshxonaga yetmagan — «KOT yuborish» (yoki ularni olib tashlang), soʻng «Hisob chop etish»
+msg_unsent_order	Bu buyurtmadagi {unsent} ta taom hali oshxonaga yetmagan — ularni yuboring (yoki olib tashlang), soʻng «Hisob chop etish»
 msg_no_running_order_number	Raqam beriladigan ochiq buyurtma yoʻq
 msg_amounts_negative	Summalar manfiy boʻlishi mumkin emas
 msg_not_allowed_opening_cash	Boshlangʻich naqdni belgilashga ruxsatingiz yoʻq
@@ -1792,3 +1792,4 @@ msg_item_not_found	Mahsulot topilmadi
 msg_open_report_first	Avval hisobotni oching
 msg_csv_copied	CSV nusxalandi — jadvalingizga joylashtiring
 msg_cloud_unreachable	Khaynjo bulutiga ulanib boʻlmaydi — internetga ulanishni tekshiring
+msg_ap_paid	AP toʻlandi: {amount}

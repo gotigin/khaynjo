@@ -1531,7 +1531,7 @@ msg_pair_type_address	Дүкен құрылғысының мекенжайы м�
 msg_the_shop	дүкен
 msg_paired_with	Бұл құрылғы {name} құрылғысымен жұпталды — дүкендегі PIN кодыңызбен кіріңіз
 msg_pin_wait	Қате PIN тым көп — {secs} секунд күтіңіз, содан кейін қайталап көріңіз
-msg_pin_min_digits	Кемінде 4 цифр енгізіп, OK түймесін басыңыз
+msg_pin_min_digits	Кемінде 4 цифр енгізіп, «Құлыпты ашу» түймесін басыңыз
 msg_new_owner_pin_welcome	Иесінің жаңа PIN коды орнатылды — қайта қош келдіңіз, {name}
 msg_checking_pin	PIN кодыңыз дүкен арқылы тексерілуде…
 msg_offline_orders_wait	Желіден тыс — Wi‑Fi қалпына келгенше тапсырыстар осы құрылғыда күтеді
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	{provider} арқылы кіруге рұқсат
 msg_not_allowed_order	Тапсырыс алуға рұқсатыңыз жоқ
 msg_one_taken_off	{item}: біреуі алынып тасталды
 msg_taken_off_order	{item} тапсырыстан алынып тасталды
-msg_item_added	{item} қосылды
+msg_item_added	Қосылды: {item}
 msg_item_added_no_price	{item} қосылды · әлі бағасы жоқ — «Мәзір» бөлімінде баға қойыңыз
 msg_missing_item	Тауар енді жоқ
-msg_table_add_items	{table} — тауар қосып, «KOT жіберу», не «Шот басу» / «Төлем қабылдау»
-msg_table_tap_items	{table} — тауарларды түртіңіз, содан кейін «KOT жіберу»
+msg_table_add_items	{table} — тауар қосып, асүйге жіберіңіз, не «Шот басу» / «Төлем қабылдау»
+msg_table_tap_items	{table} — тауарларды түртіңіз, содан кейін асүйге жіберіңіз
 msg_table_gone	Үстел енді жоқ
 msg_payment_pending	{table} — төлем күтілуде. Кассада қабылдаңыз; төлем тіркелгенде үстел босайды
 msg_bill_request_for	{table} үшін шот сұрауы
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Шот басылды — қонақтар төлеге�
 msg_printing_at_counter	Шот кассада басылуда…
 msg_bill_not_printed	Шот басылмады ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — әлі ашық шот жоқ
-msg_bill_on_screen	Шот экранда — дайын болғанда құралдар тақтасынан басыңыз
+msg_bill_on_screen	Шот экранда — дайын болғанда үстел картасындағы принтер белгішесінен басыңыз
 msg_table_occupied	{table} бос емес — қонақтар отырды
 msg_sending	{name} — жіберілуде…
 msg_table_free	{table} бос
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — шот кері қайтарылды, үсте�
 msg_waiting_to_send	{item} жіберілуді күтуде — асүй алғаннан кейін өзгертуге болады
 msg_not_allowed_sell	Сатуға рұқсатыңыз жоқ
 msg_cart_empty	Себет бос
-msg_send_kot_then_pay	Алдымен жаңа тауарларды асүйге жіберіңіз («KOT жіберу»), содан кейін «Төлем қабылдау»
+msg_send_kot_then_pay	Алдымен жаңа тауарларды асүйге жіберіңіз, содан кейін «Төлем қабылдау»
 msg_nothing_to_charge_price	Төлейтін ештеңе жоқ — «Мәзір» бөлімінде бұл тауарларға баға қойыңыз немесе Параметрлерде ₹0 сатуға рұқсат беріңіз
 msg_nothing_to_charge_kot	Төлейтін ештеңе жоқ — KOT-ты жіберіңіз, содан кейін «Төлем қабылдау» үстелді жабады
 msg_closed_nothing_to_charge	{table} жабылды — төлейтін ештеңе жоқ, үстел бос
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Адалдық ұпайын, әмиянды не ва�
 msg_credit_needs_customer	Несие бөлігіне клиент керек — атын жазыңыз немесе «Таңдау» арқылы таңдаңыз
 msg_payment_place	Төлем {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} сақталды — кассаға жіберілуде
-msg_billed	Шот шығарылды: {bill_no} · {summary}
+msg_billed	Шот {bill_no} жабылды · {summary}
 msg_customer_name_required	Клиенттің аты керек
 msg_credit_customer	Несие клиенті: {name}
 msg_added	{name} қосылды
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Пайдаланатын ештеңе жоқ
 msg_till_redeem_cleared	Кассада таңдалған ұпай/әмиян/ваучер пайдалану тазартылды
 msg_not_allowed_wallets	Әмиянды толтыруға рұқсатыңыз жоқ
 msg_not_allowed_vouchers	Ваучер беруге рұқсатыңыз жоқ
-msg_who_paid	{who} {amount} төледі
+msg_who_paid	{who} жасаған {amount} төлем
 msg_who_settled_via	{who}: {amount} {method} арқылы жабылды
 msg_who_saved_sending	{who}: {amount} сақталды — кассаға жіберілуде
 msg_advance_held	{method} арқылы {amount} аванс · аванс қалдығы {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} бөлек шотқа бөлінді
 msg_fired_course	Бірінші тағам асүйге жіберілді
 msg_firing_course	Бірінші тағам жіберілуде…
 msg_tap_line_first	Алдымен тапсырыстағы жолды түртіңіз
-msg_line_not_on_order	Бұл жол әлі үстел тапсырысында жоқ — алдымен «KOT жіберу» немесе үстелді ашыңыз
+msg_line_not_on_order	Бұл жол әлі үстел тапсырысында жоқ — алдымен асүйге жіберіңіз немесе үстелді ашыңыз
 msg_line_held	Жол ұсталды
 msg_holding_line	Жол ұсталуда…
-msg_line_held_fire	Жол ұсталды — «Тағамды жіберу» басылмайынша «KOT жіберу» оны өткізіп жібереді
+msg_line_held_fire	Жол кідіртілді — «Тағамды жіберу» басылғанша ол асүй фишіне кірмейді
 msg_waiter_call_queued	Даяшы шақыруы кезекке қойылды
 msg_calling_waiter	Даяшы шақырылуда…
-msg_waiter_call_clear	Даяшы шақыруы кезекке қойылды — «Зал» экранындағы әрекеттер тақтасынан өшіріңіз
+msg_waiter_call_clear	Даяшы шақыруы кезекке қойылды — ашық шақырулар «Зал» экранындағы «Жергілікті операциялар» тақтасында көрінеді
 msg_ticket_gone	Фиш енді жоқ
-msg_ticket_moved_on	Фиш келесі кезеңге өтіп кетті
+msg_ticket_moved_on	Фиш келесі кезеңге жылжытылды
 msg_only_unsent_held	Тек жіберілмеген жолдарды ұстауға болады
 msg_missing_sale	Сату деректері жоқ
 msg_sale_not_found	Сату табылмады
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} тағамынан бас тартылды — асү�
 msg_charged_again	{item} қайтадан шотқа қосылды
 msg_complimentary	{item} сыйлыққа берілді (NC)
 msg_moved_to	{item} {table} үстеліне жылжытылды
-msg_print_cancelled_for	{place} үшін бас тарту фиші басылды
-msg_print_again_for	{place} үшін асүй фиші қайта басылды
-msg_send_kot_then_print	Алдымен жаңа тауарларды асүйге жіберіңіз («KOT жіберу»), содан кейін «Шот басу»
+msg_print_cancelled_for	{place} үшін бас тарту фишін басу
+msg_print_again_for	{place} үшін асүй фишін қайта басу
+msg_send_kot_then_print	Алдымен жаңа тауарларды асүйге жіберіңіз, содан кейін «Шот басу»
 msg_kot_on_its_way	Асүй фиші әлі дүкен құрылғысына жетпеді — жеткенде «Шот басу»
 msg_bill_printed_customer	Шот басылды — клиент төлегенде төлемді қабылдаңыз
 msg_merged_into	{table} үстелімен біріктірілді
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Бөлек шот үшін тауарларды таңда�
 msg_table_no_open_bill	Бұл үстелде ашық шот жоқ
 msg_leave_one_item	Бұл шотта кемінде бір тауар қалдырыңыз
 msg_table_no_running	Бұл үстелде жүріп жатқан тапсырыс жоқ
-msg_table_running_merge	Бұл үстелде тапсырыс жүріп жатыр — екі үстелді біріктіру үшін «Біріктіру» түймесін қолданыңыз
-msg_merge_into_running	Жұмыс істеп тұрған үстелге «Біріктіру» — немесе бос үстелге «Жылжыту»
+msg_table_running_merge	Бұл үстелде тапсырыс жүріп жатыр — екі үстелді біріктіру үшін «Соған біріктіру» түймесін қолданыңыз
+msg_merge_into_running	Бұл үстел бос — «Осында жылжыту» түймесін қолданыңыз немесе тапсырысы бар үстелде «Соған біріктіру»
 msg_table_open_bill_settle	Бұл үстелде ашық шот бар — алдымен оны жабыңыз
 msg_nothing_on_table_bill	Бұл үстелдің шотында ештеңе жоқ
-msg_unsent_table	Бұл үстелдегі {unsent} тағам әлі асүйге жетпеді — «KOT жіберу» (немесе «Тағамды жіберу», не оларды алып тастаңыз), содан кейін «Шот басу»
+msg_unsent_table	Бұл үстелдегі {unsent} тағам әлі асүйге жетпеді — оларды жіберіңіз (немесе «Тағамды жіберу», не оларды алып тастаңыз), содан кейін «Шот басу»
 msg_nothing_on_bill	Бұл шотта ештеңе жоқ
-msg_unsent_order	Бұл тапсырыстағы {unsent} тағам әлі асүйге жетпеді — «KOT жіберу» (немесе оларды алып тастаңыз), содан кейін «Шот басу»
+msg_unsent_order	Бұл тапсырыстағы {unsent} тағам әлі асүйге жетпеді — оларды жіберіңіз (немесе алып тастаңыз), содан кейін «Шот басу»
 msg_no_running_order_number	Нөмір беретін ашық тапсырыс жоқ
 msg_amounts_negative	Сомалар теріс бола алмайды
 msg_not_allowed_opening_cash	Бастапқы кассаны белгілеуге рұқсатыңыз жоқ
@@ -1792,3 +1792,4 @@ msg_item_not_found	Тауар табылмады
 msg_open_report_first	Алдымен есепті ашыңыз
 msg_csv_copied	CSV көшірілді — кестеңізге қойыңыз
 msg_cloud_unreachable	Khaynjo бұлты қолжетімсіз — интернет қосылымын тексеріңіз
+msg_ap_paid	AP төленді: {amount}

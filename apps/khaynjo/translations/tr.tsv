@@ -1531,7 +1531,7 @@ msg_pair_type_address	Dükkân cihazının adresini ve eşleştirme kodunu yazı
 msg_the_shop	dükkân
 msg_paired_with	Bu cihaz {name} ile eşleştirildi — dükkân PIN'inizle giriş yapın
 msg_pin_wait	Çok fazla yanlış PIN — {secs} sn bekleyin, sonra tekrar deneyin
-msg_pin_min_digits	En az 4 rakam girin, sonra Tamam'a dokunun
+msg_pin_min_digits	En az 4 rakam girin, sonra «Kilidi aç» düğmesine dokunun
 msg_new_owner_pin_welcome	Yeni Sahip PIN'i ayarlandı — tekrar hoş geldiniz, {name}
 msg_checking_pin	PIN'iniz dükkânla kontrol ediliyor…
 msg_offline_orders_wait	Çevrimdışı — Wi‑Fi geri gelene kadar siparişler bu cihazda bekler
@@ -1587,11 +1587,11 @@ msg_cloud_provider_not_allowed	{provider} ile girişe izin verilmedi: {why}
 msg_not_allowed_order	Sipariş alma izniniz yok
 msg_one_taken_off	Bir {item} çıkarıldı
 msg_taken_off_order	{item} siparişten çıkarıldı
-msg_item_added	{item} eklendi
+msg_item_added	Eklendi: {item}
 msg_item_added_no_price	{item} eklendi · henüz fiyatı yok — Menü'de fiyat verin
 msg_missing_item	Ürün artık yok
-msg_table_add_items	{table} — ürün ekleyin, sonra «Mutfağa gönder» ya da «Hesabı yazdır» / «Ödeme al»
-msg_table_tap_items	{table} — ürünlere dokunun, sonra «Mutfağa gönder»
+msg_table_add_items	{table} — ürün ekleyip mutfağa gönderin ya da «Hesabı yazdır» / «Ödeme al»
+msg_table_tap_items	{table} — ürünlere dokunun, sonra mutfağa gönderin
 msg_table_gone	Masa artık yok
 msg_payment_pending	{table} — ödeme bekliyor. Kasada tahsil edin; ödeme kaydedilince masa boşalır
 msg_bill_request_for	{table} için hesap isteği
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Hesap yazdırıldı — misafirler ödeyince ödemeyi al
 msg_printing_at_counter	Hesap kasada yazdırılıyor…
 msg_bill_not_printed	Hesap yazdırılamadı ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — henüz açık hesap yok
-msg_bill_on_screen	Hesap ekranda — hazır olunca araç çubuğundan yazdırın
+msg_bill_on_screen	Hesap ekranda — hazır olunca masa kartındaki yazıcı simgesinden yazdırın
 msg_table_occupied	{table} dolu — misafirler oturdu
 msg_sending	{name} — gönderiliyor…
 msg_table_free	{table} boş
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — hesap geri alındı, masa yeniden açık
 msg_waiting_to_send	{item} gönderilmeyi bekliyor — mutfağa ulaşınca değiştirilebilir
 msg_not_allowed_sell	Satış yapma izniniz yok
 msg_cart_empty	Sepet boş
-msg_send_kot_then_pay	Önce yeni ürünleri mutfağa gönderin («Mutfağa gönder»), sonra «Ödeme al»
+msg_send_kot_then_pay	Önce yeni ürünleri mutfağa gönderin, sonra «Ödeme al»
 msg_nothing_to_charge_price	Tahsil edilecek bir şey yok — bu ürünlere Menü'de fiyat verin ya da Ayarlar'da ₹0 satışa izin verin
 msg_nothing_to_charge_kot	Tahsil edilecek bir şey yok — KOT'u gönderin, sonra «Ödeme al» masayı kapatır
 msg_closed_nothing_to_charge	{table} kapatıldı — tahsil edilecek bir şey yok, masa boş
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Kullanılacak bir şey yok
 msg_till_redeem_cleared	Kasada seçilen puan/cüzdan/kupon kullanımı temizlendi
 msg_not_allowed_wallets	Cüzdan yükleme izniniz yok
 msg_not_allowed_vouchers	Kupon verme izniniz yok
-msg_who_paid	{who} {amount} ödedi
+msg_who_paid	{who} tarafından {amount} ödeme
 msg_who_settled_via	{who}: {amount} {method} ile kapatıldı
 msg_who_saved_sending	{who}: {amount} kaydedildi — kasaya gönderiliyor
 msg_advance_held	{method} ile {amount} avans · avans bakiyesi {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} ayrı hesaba bölündü
 msg_fired_course	1. kurs mutfağa gönderildi
 msg_firing_course	1. kurs gönderiliyor…
 msg_tap_line_first	Önce siparişte bir satıra dokunun
-msg_line_not_on_order	Bu satır henüz masanın siparişinde değil — önce «Mutfağa gönder» ya da masayı açın
+msg_line_not_on_order	Bu satır henüz masanın siparişinde değil — önce mutfağa gönderin ya da masayı açın
 msg_line_held	Satır bekletildi
 msg_holding_line	Satır bekletiliyor…
-msg_line_held_fire	Satır bekletildi — «Kursu gönder» yapılana kadar «Mutfağa gönder» onu atlar
+msg_line_held_fire	Satır bekletildi — «Kursu gönder» ile gönderilene kadar mutfak fişine girmez
 msg_waiter_call_queued	Garson çağrısı sıraya alındı
 msg_calling_waiter	Garson çağrılıyor…
-msg_waiter_call_clear	Garson çağrısı sıraya alındı — Salon işlemlerinden temizleyin
+msg_waiter_call_clear	Garson çağrısı sıraya alındı — bekleyen çağrılar Salon ekranında «Yerel işlemler» altında görünür
 msg_ticket_gone	Fiş artık yok
-msg_ticket_moved_on	Fiş zaten ilerledi
+msg_ticket_moved_on	Fiş bir sonraki aşamaya geçti
 msg_only_unsent_held	Yalnızca gönderilmemiş satırlar bekletilebilir
 msg_missing_sale	Satış bilgisi eksik
 msg_sale_not_found	Satış bulunamadı
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} iptal edildi — mutfağa iptal fişi gider
 msg_charged_again	{item} yeniden ücretlendirildi
 msg_complimentary	{item} ikram edildi (NC)
 msg_moved_to	{item}, {table} masasına taşındı
-msg_print_cancelled_for	{place} için iptal fişi yazdırıldı
-msg_print_again_for	{place} için mutfak fişi yeniden yazdırıldı
-msg_send_kot_then_print	Önce yeni ürünleri mutfağa gönderin («Mutfağa gönder»), sonra «Hesabı yazdır»
+msg_print_cancelled_for	{place} için iptal fişi yazdırma
+msg_print_again_for	{place} için mutfak fişini yeniden yazdırma
+msg_send_kot_then_print	Önce yeni ürünleri mutfağa gönderin, sonra «Hesabı yazdır»
 msg_kot_on_its_way	Mutfak fişi hâlâ dükkân cihazına gidiyor — ulaşınca «Hesabı yazdır»
 msg_bill_printed_customer	Hesap yazdırıldı — müşteri ödeyince ödemeyi alın
 msg_merged_into	{table} masasıyla birleştirildi
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	Zaten mutfağa gönderildi — fişten iptal edin
 msg_unit_price_negative	Birim fiyat negatif olamaz
 msg_modifier_name_required	Seçenek adı gerekli
 msg_pick_at_most	{group}: en fazla {n} seçin
-msg_pick_n	{dish}: {group} tane seçin
+msg_pick_n	{dish}: {group} seçin
 msg_line_applied_negative	Satırın Uygulanan toplamı negatif olamaz
 msg_quantity_positive	Miktar > 0 olmalı
 msg_total_negative	Toplam negatif olamaz
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Ayrı hesap için ürünleri seçin
 msg_table_no_open_bill	Bu masanın açık hesabı yok
 msg_leave_one_item	Bu hesapta en az bir ürün bırakın
 msg_table_no_running	Bu masada açık sipariş yok
-msg_table_running_merge	Bu masa açık — iki masayı birleştirmek için «Birleştir» düğmesini kullanın
-msg_merge_into_running	Açık bir masayla «Birleştir» — ya da boş bir masaya «Taşı»
+msg_table_running_merge	Bu masa açık — iki masayı birleştirmek için «Onunla birleştir» düğmesini kullanın
+msg_merge_into_running	Bu masa boş — «Buraya taşı» düğmesini kullanın ya da açık bir masada «Onunla birleştir»
 msg_table_open_bill_settle	Bu masanın açık hesabı var — önce ödemesini alın
 msg_nothing_on_table_bill	Bu masanın hesabında bir şey yok
-msg_unsent_table	Bu masada {unsent} yemek henüz mutfakta değil — «Mutfağa gönder» (ya da «Kursu gönder» veya onları çıkarın), sonra «Hesabı yazdır»
+msg_unsent_table	Bu masada {unsent} yemek henüz mutfakta değil — onları gönderin (ya da «Kursu gönder» veya onları çıkarın), sonra «Hesabı yazdır»
 msg_nothing_on_bill	Bu hesapta bir şey yok
-msg_unsent_order	Bu siparişte {unsent} yemek henüz mutfakta değil — «Mutfağa gönder» (ya da onları çıkarın), sonra «Hesabı yazdır»
+msg_unsent_order	Bu siparişte {unsent} yemek henüz mutfakta değil — onları gönderin (ya da çıkarın), sonra «Hesabı yazdır»
 msg_no_running_order_number	Numara verilecek açık sipariş yok
 msg_amounts_negative	Tutarlar negatif olamaz
 msg_not_allowed_opening_cash	Açılış nakdini belirleme izniniz yok
@@ -1792,3 +1792,4 @@ msg_item_not_found	Ürün bulunamadı
 msg_open_report_first	Önce bir rapor açın
 msg_csv_copied	CSV kopyalandı — e-tablonuza yapıştırın
 msg_cloud_unreachable	Khaynjo bulutuna ulaşılamıyor — internet bağlantısını kontrol edin
+msg_ap_paid	AP ödendi: {amount}

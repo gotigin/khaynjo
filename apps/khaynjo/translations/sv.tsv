@@ -1531,7 +1531,7 @@ msg_pair_type_address	Skriv adressen till butikens enhet och dess parkopplingsko
 msg_the_shop	butiken
 msg_paired_with	Parkopplad med {name} — logga in med din PIN-kod för butiken
 msg_pin_wait	För många felaktiga PIN-koder — vänta {secs} s och försök sedan igen
-msg_pin_min_digits	Ange minst 4 siffror och tryck sedan på «OK»
+msg_pin_min_digits	Ange minst 4 siffror och tryck sedan på «Lås upp»
 msg_new_owner_pin_welcome	Ny ägar-PIN inställd — välkommen tillbaka, {name}
 msg_checking_pin	Kontrollerar din PIN-kod med butiken…
 msg_offline_orders_wait	Offline — beställningar väntar på den här enheten tills Wi‑Fi är tillbaka
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} borttagen från beställningen
 msg_item_added	{item} tillagd
 msg_item_added_no_price	{item} tillagd · saknar pris än — ange det under «Meny»
 msg_missing_item	Artikeln finns inte längre
-msg_table_add_items	{table} — lägg till artiklar och tryck på «Skicka KOT», eller «Skriv ut räkningen» / «Ta betalt»
-msg_table_tap_items	{table} — tryck på artiklar och sedan på «Skicka KOT»
+msg_table_add_items	{table} — lägg till artiklar och skicka dem till köket, eller «Skriv ut räkningen» / «Ta betalt»
+msg_table_tap_items	{table} — tryck på artiklar och skicka dem sedan till köket
 msg_table_gone	Bordet finns inte längre
 msg_payment_pending	{table} — betalning väntar. Ta betalt i kassan; bordet frigörs när betalningen har registrerats
-msg_bill_request_for	{table} ber om räkningen
+msg_bill_request_for	Begäran om räkning för {table}
 msg_asking_for_bill	{table} — ber kassan om räkningen…
 msg_reprint_not_allowed	Du har inte behörighet att skriva ut räkningen igen — fråga ägaren
 msg_print_bills_not_allowed	Du har inte behörighet att skriva ut räkningar — fråga ägaren
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Räkningen är utskriven — tryck på «Ta betalt» nä
 msg_printing_at_counter	Skriver ut räkningen i kassan…
 msg_bill_not_printed	Räkningen skrevs inte ut ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — ingen öppen räkning än
-msg_bill_on_screen	Räkningen visas på skärmen — skriv ut från verktygsfältet när du är redo
+msg_bill_on_screen	Räkningen visas på skärmen — skriv ut den med skrivarikonen på bordskortet när du är redo
 msg_table_occupied	{table} upptaget — gästerna sitter
 msg_sending	{name} — skickas…
 msg_table_free	{table} är ledigt
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — räkningen ångrad, bordet är öppet igen
 msg_waiting_to_send	{item} väntar på att skickas — kan ändras när köket har fått lappen
 msg_not_allowed_sell	Du har inte behörighet att sälja
 msg_cart_empty	Varukorgen är tom
-msg_send_kot_then_pay	Skicka först de nya artiklarna till köket («Skicka KOT») och tryck sedan på «Ta betalt»
+msg_send_kot_then_pay	Skicka först de nya artiklarna till köket och tryck sedan på «Ta betalt»
 msg_nothing_to_charge_price	Inget att debitera — ge artiklarna ett pris under «Meny», eller tillåt försäljning för ₹0 under «Inställningar»
 msg_nothing_to_charge_kot	Inget att debitera — skicka KOT, sedan stänger «Ta betalt» bordet
 msg_closed_nothing_to_charge	{table} stängt — inget att debitera, bordet är ledigt
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Välj en kund för att lösa in poäng, plånbok eller
 msg_credit_needs_customer	Kreditdelen kräver en kund — skriv ett namn eller tryck på «Välj»
 msg_payment_place	Betalning {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} sparat — skickas till kassan
-msg_billed	Debiterat {bill_no} · {summary}
+msg_billed	Räkning {bill_no} klar · {summary}
 msg_customer_name_required	Kundnamn krävs
 msg_credit_customer	Kreditkund: {name}
 msg_added	Tillagt: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Inget att lösa in
 msg_till_redeem_cleared	Inlösen i kassan rensad
 msg_not_allowed_wallets	Du har inte behörighet att fylla på plånböcker
 msg_not_allowed_vouchers	Du har inte behörighet att utfärda kuponger
-msg_who_paid	{who} betalade {amount}
+msg_who_paid	Betalning från {who} på {amount}
 msg_who_settled_via	{who}: {amount} reglerat via {method}
 msg_who_saved_sending	{who}: {amount} sparat — skickas till kassan
 msg_advance_held	Förskott {amount} via {method} · tillgodo {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	Delad i {n} separata räkning(ar)
 msg_fired_course	Rätt 1 skickad till köket
 msg_firing_course	Skickar rätt 1 till köket…
 msg_tap_line_first	Tryck först på en rad på lappen
-msg_line_not_on_order	Raden finns inte på bordets beställning än — tryck först på «Skicka KOT» eller öppna bordet
+msg_line_not_on_order	Raden finns inte på bordets beställning än — skicka den till köket först, eller öppna bordet
 msg_line_held	Raden hålls tillbaka
 msg_holding_line	Håller tillbaka raden…
-msg_line_held_fire	Raden hålls tillbaka — «Skicka KOT» hoppar över den tills «Eldkurs»
+msg_line_held_fire	Raden hålls tillbaka — den kommer med på kökslappen först vid «Eldkurs»
 msg_waiter_call_queued	Servitörsanrop i kö
 msg_calling_waiter	Ropar på servitören…
-msg_waiter_call_clear	Servitörsanrop i kö — rensa det under «Lokal ops» i «Sal»
+msg_waiter_call_clear	Servitörsanrop i kö — öppna anrop visas under «Lokal ops» i «Sal»
 msg_ticket_gone	Lappen finns inte längre
 msg_ticket_moved_on	Lappen har gått vidare
 msg_only_unsent_held	Bara rader som inte har skickats kan hållas tillbaka
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} avbeställd — köket får en avbeställningslapp
 msg_charged_again	{item} debiteras igen
 msg_complimentary	{item} är gratis (NC)
 msg_moved_to	{item} flyttad till {table}
-msg_print_cancelled_for	Avbeställningslapp utskriven för {place}
-msg_print_again_for	Lappen utskriven igen för {place}
-msg_send_kot_then_print	Skicka först de nya artiklarna till köket («Skicka KOT») och tryck sedan på «Skriv ut räkningen»
+msg_print_cancelled_for	Utskrift av avbeställningslapp för {place}
+msg_print_again_for	Ny utskrift av kökslapp för {place}
+msg_send_kot_then_print	Skicka först de nya artiklarna till köket och tryck sedan på «Skriv ut räkningen»
 msg_kot_on_its_way	Kökslappen är fortfarande på väg till butikens enhet — tryck på «Skriv ut räkningen» när den har kommit fram
 msg_bill_printed_customer	Räkningen är utskriven — tryck på «Ta betalt» när kunden betalar
 msg_merged_into	Sammanslagen med {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Det bordet har ingen öppen räkning
 msg_leave_one_item	Lämna minst en artikel på den här räkningen
 msg_table_no_running	Det bordet har ingen pågående beställning
 msg_table_running_merge	Det bordet är upptaget — använd «Gå in i den» för att slå samman två bord
-msg_merge_into_running	Slå samman med ett pågående bord — eller «Flytta» till ett ledigt
+msg_merge_into_running	Det bordet är ledigt — använd «Flytta hit», eller «Gå in i den» på ett bord med en pågående beställning
 msg_table_open_bill_settle	Det här bordet har en öppen räkning — gör upp den först
 msg_nothing_on_table_bill	Inget på det här bordets räkning
-msg_unsent_table	{unsent} rätt(er) på det här bordet har inte nått köket än — «Skicka KOT» (eller «Eldkurs», eller ta bort dem), sedan «Skriv ut räkningen»
+msg_unsent_table	{unsent} rätt(er) på det här bordet har inte nått köket än — skicka dem (eller «Eldkurs», eller ta bort dem), sedan «Skriv ut räkningen»
 msg_nothing_on_bill	Inget på den här räkningen
-msg_unsent_order	{unsent} rätt(er) på den här beställningen har inte nått köket än — «Skicka KOT» (eller ta bort dem), sedan «Skriv ut räkningen»
+msg_unsent_order	{unsent} rätt(er) på den här beställningen har inte nått köket än — skicka dem (eller ta bort dem), sedan «Skriv ut räkningen»
 msg_no_running_order_number	Ingen pågående beställning att numrera
 msg_amounts_negative	Beloppen kan inte vara negativa
 msg_not_allowed_opening_cash	Du har inte behörighet att ange växelkassan
@@ -1792,3 +1792,4 @@ msg_item_not_found	Artikeln hittades inte
 msg_open_report_first	Öppna en rapport först
 msg_csv_copied	CSV kopierad — klistra in i ditt kalkylark
 msg_cloud_unreachable	Khaynjo-molnet går inte att nå — kontrollera internetanslutningen
+msg_ap_paid	AP betalt: {amount}

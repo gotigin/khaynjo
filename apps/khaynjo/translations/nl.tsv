@@ -1531,7 +1531,7 @@ msg_pair_type_address	Typ het adres van het apparaat van de zaak en de koppelcod
 msg_the_shop	de zaak
 msg_paired_with	Gekoppeld met {name} — meld je aan met je PIN van de zaak
 msg_pin_wait	Te vaak een verkeerde PIN — wacht {secs} s en probeer het opnieuw
-msg_pin_min_digits	Voer minstens 4 cijfers in en tik dan op «OK»
+msg_pin_min_digits	Voer minstens 4 cijfers in en tik dan op «Ontgrendelen»
 msg_new_owner_pin_welcome	Nieuwe eigenaar-PIN ingesteld — welkom terug, {name}
 msg_checking_pin	Je PIN wordt gecontroleerd bij de zaak…
 msg_offline_orders_wait	Offline — bestellingen wachten op dit apparaat tot de wifi terug is
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} van de bestelling gehaald
 msg_item_added	{item} toegevoegd
 msg_item_added_no_price	{item} toegevoegd · nog geen prijs — stel die in bij «Menu»
 msg_missing_item	Artikel bestaat niet meer
-msg_table_add_items	{table} — voeg artikelen toe en tik op «Naar keuken», of «Rekening printen» / «Betaling aannemen»
-msg_table_tap_items	{table} — tik op artikelen en dan op «Naar keuken»
+msg_table_add_items	{table} — voeg artikelen toe en verzend ze naar de keuken, of «Rekening printen» / «Betaling aannemen»
+msg_table_tap_items	{table} — tik op artikelen en verzend ze dan naar de keuken
 msg_table_gone	Tafel bestaat niet meer
 msg_payment_pending	{table} — betaling in afwachting. Reken af aan de kassa; de tafel komt vrij zodra de betaling is geboekt
-msg_bill_request_for	{table} vraagt om de rekening
+msg_bill_request_for	Rekeningverzoek voor {table}
 msg_asking_for_bill	{table} — rekening wordt opgevraagd bij de kassa…
 msg_reprint_not_allowed	Geen toestemming om de rekening opnieuw te printen — vraag het de eigenaar
 msg_print_bills_not_allowed	Geen toestemming om rekeningen te printen — vraag het de eigenaar
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Rekening geprint — tik op «Betaling aannemen» als de
 msg_printing_at_counter	Rekening wordt geprint aan de kassa…
 msg_bill_not_printed	Rekening niet geprint ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — nog geen open rekening
-msg_bill_on_screen	Rekening op het scherm — print via de werkbalk zodra je klaar bent
+msg_bill_on_screen	Rekening op het scherm — print hem via het printericoon op de tafelkaart zodra je klaar bent
 msg_table_occupied	{table} bezet — gasten zitten
 msg_sending	{name} — wordt verzonden…
 msg_table_free	{table} is vrij
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — rekening ongedaan gemaakt, tafel weer open
 msg_waiting_to_send	{item} wacht op verzending — wijzigen kan zodra de keuken de bon heeft
 msg_not_allowed_sell	Geen toestemming om te verkopen
 msg_cart_empty	Winkelwagen is leeg
-msg_send_kot_then_pay	Stuur eerst de nieuwe artikelen naar de keuken («Naar keuken») en tik dan op «Betaling aannemen»
+msg_send_kot_then_pay	Verzend de nieuwe artikelen eerst naar de keuken en tik dan op «Betaling aannemen»
 msg_nothing_to_charge_price	Niets af te rekenen — geef deze artikelen een prijs bij «Menu», of sta verkopen van ₹0 toe bij «Instellingen»
 msg_nothing_to_charge_kot	Niets af te rekenen — stuur de KOT, dan sluit «Betaling aannemen» de tafel
 msg_closed_nothing_to_charge	{table} gesloten — niets af te rekenen, tafel is vrij
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Kies een klant om spaarpunten, portemonnee of voucher 
 msg_credit_needs_customer	Het kredietdeel heeft een klant nodig — typ een naam of tik op «Kies»
 msg_payment_place	Betaling {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} opgeslagen — wordt naar de kassa gestuurd
-msg_billed	Afgerekend {bill_no} · {summary}
+msg_billed	Rekening {bill_no} afgerekend · {summary}
 msg_customer_name_required	Klantnaam verplicht
 msg_credit_customer	Kredietklant: {name}
 msg_added	Toegevoegd: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Niets in te wisselen
 msg_till_redeem_cleared	Inwisseling aan de kassa gewist
 msg_not_allowed_wallets	Geen toestemming om portemonnees op te waarderen
 msg_not_allowed_vouchers	Geen toestemming om vouchers uit te geven
-msg_who_paid	{who} betaalde {amount}
+msg_who_paid	Betaling van {amount} door {who}
 msg_who_settled_via	{who}: {amount} vereffend via {method}
 msg_who_saved_sending	{who}: {amount} opgeslagen — wordt naar de kassa gestuurd
 msg_advance_held	Voorschot {amount} via {method} · tegoed {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	Gesplitst in {n} aparte rekening(en)
 msg_fired_course	Gang 1 naar de keuken gestuurd
 msg_firing_course	Gang 1 wordt naar de keuken gestuurd…
 msg_tap_line_first	Tik eerst op een regel op de bon
-msg_line_not_on_order	Die regel staat nog niet op de tafelbestelling — tik eerst op «Naar keuken» of open de tafel
+msg_line_not_on_order	Die regel staat nog niet op de tafelbestelling — verzend hem eerst naar de keuken, of open de tafel
 msg_line_held	Regel vastgehouden
 msg_holding_line	Regel wordt vastgehouden…
-msg_line_held_fire	Regel vastgehouden — «Naar keuken» slaat hem over tot «Gang sturen»
+msg_line_held_fire	Regel vastgehouden — hij komt pas met «Gang sturen» op de keukenbon
 msg_waiter_call_queued	Oberoproep in de wachtrij
 msg_calling_waiter	Ober wordt geroepen…
-msg_waiter_call_clear	Oberoproep in de wachtrij — wis hem via «Lokale ops» in «Zaal»
+msg_waiter_call_clear	Oberoproep in de wachtrij — open oproepen staan onder «Lokale ops» in «Zaal»
 msg_ticket_gone	Bon bestaat niet meer
 msg_ticket_moved_on	Bon doorgeschoven
 msg_only_unsent_held	Alleen niet-verzonden regels kunnen worden vastgehouden
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} geannuleerd — de keuken krijgt een annuleringsbon
 msg_charged_again	{item} weer in rekening gebracht
 msg_complimentary	{item} is gratis (NC)
 msg_moved_to	{item} verplaatst naar {table}
-msg_print_cancelled_for	Annuleringsbon geprint voor {place}
-msg_print_again_for	Bon opnieuw geprint voor {place}
-msg_send_kot_then_print	Stuur eerst de nieuwe artikelen naar de keuken («Naar keuken») en tik dan op «Rekening printen»
+msg_print_cancelled_for	Afdruk annuleringsbon voor {place}
+msg_print_again_for	Herdruk keukenbon voor {place}
+msg_send_kot_then_print	Verzend de nieuwe artikelen eerst naar de keuken en tik dan op «Rekening printen»
 msg_kot_on_its_way	De keukenbon is nog onderweg naar het apparaat van de zaak — tik op «Rekening printen» zodra hij er is
 msg_bill_printed_customer	Rekening geprint — tik op «Betaling aannemen» als de klant betaalt
 msg_merged_into	Samengevoegd met {table}
@@ -1736,7 +1736,7 @@ msg_already_sent_cancel	Al naar de keuken gestuurd — annuleer het via de bon
 msg_unit_price_negative	Stukprijs mag niet negatief zijn
 msg_modifier_name_required	Naam van de optie verplicht
 msg_pick_at_most	{group}: kies er hoogstens {n}
-msg_pick_n	{dish}: kies er {group}
+msg_pick_n	{dish}: kies {group}
 msg_line_applied_negative	Toegepast regeltotaal mag niet negatief zijn
 msg_quantity_positive	Aantal moet > 0 zijn
 msg_total_negative	Totaal mag niet negatief zijn
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Die tafel heeft geen open rekening
 msg_leave_one_item	Laat minstens één artikel op deze rekening staan
 msg_table_no_running	Die tafel heeft geen lopende bestelling
 msg_table_running_merge	Die tafel is bezet — gebruik «Daarmee samenvoegen» om twee tafels samen te voegen
-msg_merge_into_running	Voeg samen met een lopende tafel — of «Verplaatsen» naar een vrije
+msg_merge_into_running	Die tafel is vrij — gebruik «Hierheen verplaatsen», of «Daarmee samenvoegen» bij een tafel met een lopende bestelling
 msg_table_open_bill_settle	Deze tafel heeft een open rekening — reken die eerst af
 msg_nothing_on_table_bill	Niets op de rekening van deze tafel
-msg_unsent_table	{unsent} gerecht(en) van deze tafel zijn nog niet bij de keuken — «Naar keuken» (of «Gang sturen», of verwijder ze), dan «Rekening printen»
+msg_unsent_table	{unsent} gerecht(en) van deze tafel zijn nog niet bij de keuken — verzend ze (of «Gang sturen», of verwijder ze), dan «Rekening printen»
 msg_nothing_on_bill	Niets op deze rekening
-msg_unsent_order	{unsent} gerecht(en) van deze bestelling zijn nog niet bij de keuken — «Naar keuken» (of verwijder ze), dan «Rekening printen»
+msg_unsent_order	{unsent} gerecht(en) van deze bestelling zijn nog niet bij de keuken — verzend ze (of verwijder ze), dan «Rekening printen»
 msg_no_running_order_number	Geen lopende bestelling om te nummeren
 msg_amounts_negative	Bedragen mogen niet negatief zijn
 msg_not_allowed_opening_cash	Geen toestemming om het beginsaldo in te stellen
@@ -1792,3 +1792,4 @@ msg_item_not_found	Artikel niet gevonden
 msg_open_report_first	Open eerst een rapport
 msg_csv_copied	CSV gekopieerd — plak het in je spreadsheet
 msg_cloud_unreachable	Kan de Khaynjo-cloud niet bereiken — controleer de internetverbinding
+msg_ap_paid	AP betaald: {amount}

@@ -1531,7 +1531,7 @@ msg_pair_type_address	Adresse und Kopplungscode des Geräts im Lokal eingeben
 msg_the_shop	dem Lokal
 msg_paired_with	Mit {name} gekoppelt — mit Ihrer Lokal-PIN anmelden
 msg_pin_wait	Zu viele falsche PINs — {secs} s warten, dann erneut versuchen
-msg_pin_min_digits	Mindestens 4 Ziffern eingeben, dann «OK»
+msg_pin_min_digits	Mindestens 4 Ziffern eingeben, dann «Entsperren»
 msg_new_owner_pin_welcome	Neue Inhaber-PIN gesetzt — willkommen zurück, {name}
 msg_checking_pin	Ihre PIN wird beim Lokal geprüft…
 msg_offline_orders_wait	Offline — Bestellungen warten auf diesem Gerät, bis das WLAN wieder da ist
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} aus der Bestellung entfernt
 msg_item_added	{item} hinzugefügt
 msg_item_added_no_price	{item} hinzugefügt · noch ohne Preis — unter «Menü» festlegen
 msg_missing_item	Artikel nicht mehr vorhanden
-msg_table_add_items	{table} — Artikel hinzufügen und «An Küche» tippen, oder «Rechnung drucken» / «Zahlung annehmen»
-msg_table_tap_items	{table} — Artikel antippen, dann «An Küche»
+msg_table_add_items	{table} — Artikel hinzufügen und an die Küche senden, oder «Rechnung drucken» / «Zahlung annehmen»
+msg_table_tap_items	{table} — Artikel antippen, dann an die Küche senden
 msg_table_gone	Tisch existiert nicht mehr
 msg_payment_pending	{table} — Zahlung ausstehend. An der Kasse kassieren; der Tisch wird frei, sobald die Zahlung gebucht ist
-msg_bill_request_for	{table} bittet um die Rechnung
+msg_bill_request_for	Rechnungsanforderung für {table}
 msg_asking_for_bill	{table} — Rechnung wird an der Kasse angefordert…
 msg_reprint_not_allowed	Keine Berechtigung, die Rechnung erneut zu drucken — den Inhaber fragen
 msg_print_bills_not_allowed	Keine Berechtigung, Rechnungen zu drucken — den Inhaber fragen
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Rechnung gedruckt — «Zahlung annehmen», wenn die Gä
 msg_printing_at_counter	Rechnung wird an der Kasse gedruckt…
 msg_bill_not_printed	Rechnung nicht gedruckt ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — noch keine offene Rechnung
-msg_bill_on_screen	Rechnung auf dem Bildschirm — wenn bereit, über die Werkzeugleiste drucken
+msg_bill_on_screen	Rechnung auf dem Bildschirm — wenn bereit, über das Druckersymbol auf der Tischkarte drucken
 msg_table_occupied	{table} belegt — Gäste sitzen
 msg_sending	{name} — wird gesendet…
 msg_table_free	{table} ist frei
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — Rechnung rückgängig gemacht, Tisch wieder off
 msg_waiting_to_send	{item} wartet noch auf den Versand — Änderungen sind möglich, sobald die Küche den Bon hat
 msg_not_allowed_sell	Keine Berechtigung zum Verkaufen
 msg_cart_empty	Warenkorb ist leer
-msg_send_kot_then_pay	Zuerst die neuen Artikel an die Küche senden («An Küche»), dann «Zahlung annehmen»
+msg_send_kot_then_pay	Zuerst die neuen Artikel an die Küche senden, dann «Zahlung annehmen»
 msg_nothing_to_charge_price	Nichts zu berechnen — diesen Artikeln unter «Menü» einen Preis geben oder ₹0-Verkäufe unter «Einstellungen» erlauben
 msg_nothing_to_charge_kot	Nichts zu berechnen — KOT senden, dann schließt «Zahlung annehmen» den Tisch
 msg_closed_nothing_to_charge	{table} geschlossen — nichts zu berechnen, Tisch ist frei
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Kunden wählen, um Treuepunkte, Guthaben oder Gutschei
 msg_credit_needs_customer	Kreditanteil braucht einen Kunden — Namen eingeben oder «Wählen» tippen
 msg_payment_place	Zahlung {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} gespeichert — wird an die Kasse gesendet
-msg_billed	Abgerechnet {bill_no} · {summary}
+msg_billed	Rechnung {bill_no} abgeschlossen · {summary}
 msg_customer_name_required	Kundenname erforderlich
 msg_credit_customer	Kreditkunde: {name}
 msg_added	Hinzugefügt: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Nichts einzulösen
 msg_till_redeem_cleared	Einlösung an der Kasse zurückgesetzt
 msg_not_allowed_wallets	Keine Berechtigung, Guthaben aufzuladen
 msg_not_allowed_vouchers	Keine Berechtigung, Gutscheine auszugeben
-msg_who_paid	{who} hat {amount} gezahlt
+msg_who_paid	Zahlung von {who} über {amount}
 msg_who_settled_via	{who}: {amount} per {method} beglichen
 msg_who_saved_sending	{who}: {amount} gespeichert — wird an die Kasse gesendet
 msg_advance_held	Anzahlung {amount} per {method} · Guthaben {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	In {n} separate Rechnung(en) aufgeteilt
 msg_fired_course	Gang 1 abgerufen
 msg_firing_course	Gang 1 wird abgerufen…
 msg_tap_line_first	Zuerst eine Position auf dem Bon antippen
-msg_line_not_on_order	Diese Position ist noch nicht in der Tischbestellung — zuerst «An Küche» tippen oder den Tisch belegen
+msg_line_not_on_order	Diese Position ist noch nicht in der Tischbestellung — zuerst an die Küche senden oder den Tisch belegen
 msg_line_held	Position zurückgehalten
 msg_holding_line	Position wird zurückgehalten…
-msg_line_held_fire	Position zurückgehalten — «An Küche» überspringt sie bis «Gang feuern»
+msg_line_held_fire	Position zurückgehalten — sie kommt erst mit «Gang feuern» auf den Küchenbon
 msg_waiter_call_queued	Kellnerruf vorgemerkt
 msg_calling_waiter	Kellner wird gerufen…
-msg_waiter_call_clear	Kellnerruf vorgemerkt — im «Saal» unter «Lokale Ops» quittieren
+msg_waiter_call_clear	Kellnerruf vorgemerkt — offene Rufe erscheinen im «Saal» unter «Lokale Ops»
 msg_ticket_gone	Bon existiert nicht mehr
 msg_ticket_moved_on	Bon weitergerückt
 msg_only_unsent_held	Nur nicht gesendete Positionen können zurückgehalten werden
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} storniert — die Küche bekommt einen Storno-Bon
 msg_charged_again	{item} wird wieder berechnet
 msg_complimentary	{item} ist gratis (NC)
 msg_moved_to	{item} nach {table} verschoben
-msg_print_cancelled_for	Storno-Bon für {place} gedruckt
-msg_print_again_for	Bon für {place} erneut gedruckt
-msg_send_kot_then_print	Zuerst die neuen Artikel an die Küche senden («An Küche»), dann «Rechnung drucken»
+msg_print_cancelled_for	Storno-Bon-Druck für {place}
+msg_print_again_for	Küchenbon-Nachdruck für {place}
+msg_send_kot_then_print	Zuerst die neuen Artikel an die Küche senden, dann «Rechnung drucken»
 msg_kot_on_its_way	Der Küchenbon ist noch unterwegs zum Gerät im Lokal — «Rechnung drucken», sobald er dort ist
 msg_bill_printed_customer	Rechnung gedruckt — «Zahlung annehmen», wenn der Kunde zahlt
 msg_merged_into	Mit {table} zusammengelegt
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Dieser Tisch hat keine offene Rechnung
 msg_leave_one_item	Mindestens einen Artikel auf dieser Rechnung lassen
 msg_table_no_running	Dieser Tisch hat keine laufende Bestellung
 msg_table_running_merge	An diesem Tisch läuft eine Bestellung — zum Zusammenlegen zweier Tische «Damit zusammenlegen» verwenden
-msg_merge_into_running	Nur mit einem laufenden Tisch zusammenlegen — oder an einen freien «Verschieben»
+msg_merge_into_running	Dieser Tisch ist frei — «Hierher verschieben» verwenden; «Damit zusammenlegen» nur bei einem Tisch mit laufender Bestellung
 msg_table_open_bill_settle	Dieser Tisch hat eine offene Rechnung — zuerst begleichen
 msg_nothing_on_table_bill	Nichts auf der Rechnung dieses Tisches
-msg_unsent_table	{unsent} Gericht(e) dieses Tisches sind noch nicht in der Küche — «An Küche» (oder «Gang feuern» oder entfernen), dann «Rechnung drucken»
+msg_unsent_table	{unsent} Gericht(e) dieses Tisches sind noch nicht in der Küche — senden (oder «Gang feuern» oder entfernen), dann «Rechnung drucken»
 msg_nothing_on_bill	Nichts auf dieser Rechnung
-msg_unsent_order	{unsent} Gericht(e) dieser Bestellung sind noch nicht in der Küche — «An Küche» (oder entfernen), dann «Rechnung drucken»
+msg_unsent_order	{unsent} Gericht(e) dieser Bestellung sind noch nicht in der Küche — senden (oder entfernen), dann «Rechnung drucken»
 msg_no_running_order_number	Keine laufende Bestellung zum Nummerieren
 msg_amounts_negative	Beträge dürfen nicht negativ sein
 msg_not_allowed_opening_cash	Keine Berechtigung, den Anfangsbestand festzulegen
@@ -1792,3 +1792,4 @@ msg_item_not_found	Artikel nicht gefunden
 msg_open_report_first	Zuerst einen Bericht öffnen
 msg_csv_copied	CSV kopiert — in Ihre Tabelle einfügen
 msg_cloud_unreachable	Khaynjo-Cloud nicht erreichbar — Internetverbindung prüfen
+msg_ap_paid	AP gezahlt: {amount}

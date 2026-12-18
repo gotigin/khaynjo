@@ -924,7 +924,25 @@ its English words give it (`snack::classify`). Rules the tests hold:
   `if` inside `Err(…)`, is not counted: key it all the same); when a file's count
   goes down, lower its number in that table;
 - code that tests what a status says (`starts_with("Wrong")`) reads
-  `st.shown(&st.status).english`, never the shown text.
+  `st.shown(&st.status).english`, never the shown text;
+- name holes by what they hold. An amount or a count goes in a hole
+  named `amount`, `n`, `total`, `left`… (the list is `holds_a_number`).
+  Such a hole only takes a value with a digit in it, so a sentence that
+  merely shares a few words with the pattern is not read as that message
+  (`an_amount_hole_takes_only_a_number`);
+- a line built from two messages — a request's name and the reason it
+  failed — is shown with `locale::shown_failure` (`show_shown`), never
+  as one `format!("{name}: {reason}")` line. Read as one line, the
+  name's last hole would take the reason with it
+  (`a_refused_request_reads_its_name_then_the_reason`).
+
+Write each key's note for translators from the code, not from the English
+alone. Say who sees the message and when, and what each hole holds; use the
+pack's exact label when it names a button. A wrong note puts every language on
+the wrong meaning. A check of the wave-1 notes against the code (2026-12-17)
+found 19 wrong notes and 13 English texts that named a button the person does
+not see. For example, "Ticket moved on", the success line after a kitchen
+tablet moves a ticket, had gone out as "already moved" in about 60 languages.
 
 `load_kumkaj_env` runs the bash check on every dev run and package. While a
 bulk fill is still running, `KUMKAJ_ALLOW_TRANSLATION_GAPS=1` skips the

@@ -1531,7 +1531,7 @@ msg_pair_type_address	Tik die winkeltoestel se adres en sy paringskode in
 msg_the_shop	die winkel
 msg_paired_with	Gekoppel aan {name} — meld aan met jou winkel-PIN
 msg_pin_wait	Te veel verkeerde PINs — wag {secs} s en probeer dan weer
-msg_pin_min_digits	Tik minstens 4 syfers in en dan OK
+msg_pin_min_digits	Tik minstens 4 syfers in en tik dan “Ontgrendel”
 msg_new_owner_pin_welcome	Nuwe Eienaar-PIN gestel — welkom terug, {name}
 msg_checking_pin	Jou PIN word by die winkel nagegaan…
 msg_offline_orders_wait	Vanlyn — bestellings wag op hierdie toestel totdat die Wi‑Fi terug is
@@ -1590,8 +1590,8 @@ msg_taken_off_order	{item} van die bestelling afgehaal
 msg_item_added	{item} bygevoeg
 msg_item_added_no_price	{item} bygevoeg · dit het nog geen prys nie — stel dit op Menu
 msg_missing_item	Item ontbreek
-msg_table_add_items	{table} — voeg items by en tik “Stuur KOT”, of “Druk rekening” / “Neem betaling aan”
-msg_table_tap_items	{table} — tik items en dan “Stuur KOT”
+msg_table_add_items	{table} — voeg items by en stuur hulle na die kombuis, of “Druk rekening” / “Neem betaling aan”
+msg_table_tap_items	{table} — tik items en stuur hulle dan na die kombuis
 msg_table_gone	Tafel bestaan nie meer nie
 msg_payment_pending	{table} — betaling uitstaande. Ontvang dit by die toonbank; die tafel word vry sodra die betaling aangeteken is
 msg_bill_request_for	Rekeningversoek vir {table}
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Rekening gedruk — neem betaling aan wanneer die gaste 
 msg_printing_at_counter	Rekening word by die toonbank gedruk…
 msg_bill_not_printed	Rekening nie gedruk nie ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — nog geen oop rekening nie
-msg_bill_on_screen	Rekening op die skerm — druk dit vanaf die nutsbalk wanneer jy gereed is
+msg_bill_on_screen	Rekening op die skerm — druk dit met die drukker-ikoon op die tafelkaart wanneer jy gereed is
 msg_table_occupied	{table} beset — gaste sit
 msg_sending	{name} — stuur tans…
 msg_table_free	{table} is vry
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — rekening ongedaan gemaak, tafel weer oop
 msg_waiting_to_send	{item} wag om gestuur te word — dit kan verander word sodra die kombuis dit het
 msg_not_allowed_sell	Jy mag nie verkoop nie
 msg_cart_empty	Mandjie is leeg
-msg_send_kot_then_pay	Stuur eers die nuwe items na die kombuis (“Stuur KOT”) en tik dan “Neem betaling aan”
+msg_send_kot_then_pay	Stuur eers die nuwe items na die kombuis en tik dan “Neem betaling aan”
 msg_nothing_to_charge_price	Niks om af te reken nie — gee hierdie items 'n prys op Menu, of laat ₹0-verkope toe in Instellings
 msg_nothing_to_charge_kot	Niks om af te reken nie — stuur die KOT, dan sluit “Betaal” die tafel
 msg_closed_nothing_to_charge	{table} gesluit — niks om af te reken nie, tafel is vry
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	Kies 'n klant om lojaliteitspunte, portemonnee of bon 
 msg_credit_needs_customer	Die kredietdeel het 'n klant nodig — tik 'n naam of gebruik “Kies”
 msg_payment_place	Betaling {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} gestoor — word na die toonbank gestuur
-msg_billed	Afgereken {bill_no} · {summary}
+msg_billed	Rekening {bill_no} afgereken · {summary}
 msg_customer_name_required	Klantnaam word vereis
 msg_credit_customer	Kredietklant: {name}
-msg_added	{name} bygevoeg
+msg_added	Bygevoeg: {name}
 msg_pick_party_first	Kies eers 'n party
 msg_pick_party_or_name	Kies 'n party of tik 'n naam
 msg_bill_number_from_list	Rekening # moet 'n nommer uit die lys wees
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Niks om in te los nie
 msg_till_redeem_cleared	Inlossing by die kas skoongemaak
 msg_not_allowed_wallets	Jy mag nie portemonnees aanvul nie
 msg_not_allowed_vouchers	Jy mag nie bonne uitreik nie
-msg_who_paid	{who} het {amount} betaal
+msg_who_paid	Betaling van {amount} deur {who}
 msg_who_settled_via	{who}: {amount} vereffen met {method}
 msg_who_saved_sending	{who}: {amount} gestoor — word na die toonbank gestuur
 msg_advance_held	Voorskot {amount} met {method} · gehou: {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Verdeel in {n} aparte rekening(e)
 msg_fired_course	Gang 1 na die kombuis gestuur
 msg_firing_course	Gang 1 word na die kombuis gestuur…
 msg_tap_line_first	Tik eers 'n lyn op die kaartjie
-msg_line_not_on_order	Daardie lyn is nog nie op die tafel se bestelling nie — tik eers “Stuur KOT” of maak die tafel oop
+msg_line_not_on_order	Daardie lyn is nog nie op die tafel se bestelling nie — stuur dit eers na die kombuis, of maak die tafel oop
 msg_line_held	Lyn teruggehou
 msg_holding_line	Lyn word teruggehou…
-msg_line_held_fire	Lyn teruggehou — “Stuur KOT” slaan dit oor tot “Brand kursus”
+msg_line_held_fire	Lyn teruggehou — dit kom eers met “Brand kursus” op die kombuiskaartjie
 msg_waiter_call_queued	Kelneroproep in die ry
 msg_calling_waiter	Roep kelner…
-msg_waiter_call_clear	Kelneroproep in die ry — maak dit skoon op die Saal-skerm
+msg_waiter_call_clear	Kelneroproep in die ry — oop oproepe wys onder “Plaaslike bedryf” op die Saal-skerm
 msg_ticket_gone	Kaartjie bestaan nie meer nie
-msg_ticket_moved_on	Kaartjie is reeds verder geskuif
+msg_ticket_moved_on	Kaartjie verder geskuif
 msg_only_unsent_held	Slegs lyne wat nog nie gestuur is nie, kan teruggehou word
 msg_missing_sale	Verkoop ontbreek
 msg_sale_not_found	Verkoop nie gevind nie
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} gekanselleer — die kombuis kry 'n kanselleerstrokie
 msg_charged_again	{item} weer gehef
 msg_complimentary	{item} is gratis (NC)
 msg_moved_to	{item} na {table} geskuif
-msg_print_cancelled_for	Kanselleerstrokie gedruk vir {place}
-msg_print_again_for	Kombuiskaartjie weer gedruk vir {place}
-msg_send_kot_then_print	Stuur eers die nuwe items na die kombuis (“Stuur KOT”) en tik dan “Druk rekening”
+msg_print_cancelled_for	Drukversoek vir {place} se kanselleerstrokie
+msg_print_again_for	Herdrukversoek vir {place} se kombuiskaartjie
+msg_send_kot_then_print	Stuur eers die nuwe items na die kombuis en tik dan “Druk rekening”
 msg_kot_on_its_way	Die kombuiskaartjie is nog op pad na die winkeltoestel — tik “Druk rekening” sodra dit daar is
 msg_bill_printed_customer	Rekening gedruk — neem betaling aan wanneer die klant betaal
 msg_merged_into	Saamgevoeg met {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Kies die items vir die aparte rekening
 msg_table_no_open_bill	Daardie tafel het geen oop rekening nie
 msg_leave_one_item	Laat minstens een item op hierdie rekening
 msg_table_no_running	Daardie tafel het geen lopende bestelling nie
-msg_table_running_merge	Daardie tafel is besig — gebruik “Kombineer” om twee tafels saam te voeg
-msg_merge_into_running	Kombineer met 'n besige tafel — of “Beweeg” na 'n vrye een
+msg_table_running_merge	Daardie tafel is besig — gebruik “Kombineer in dit” om twee tafels saam te voeg
+msg_merge_into_running	Daardie tafel is vry — gebruik “Verplaas hierheen”, of “Kombineer in dit” op 'n tafel met 'n lopende bestelling
 msg_table_open_bill_settle	Hierdie tafel het 'n oop rekening — vereffen dit eers
 msg_nothing_on_table_bill	Niks op hierdie tafel se rekening nie
-msg_unsent_table	{unsent} gereg(te) op hierdie tafel is nog nie by die kombuis nie — tik “Stuur KOT” (of “Brand kursus”, of verwyder hulle) en dan “Druk rekening”
+msg_unsent_table	{unsent} gereg(te) op hierdie tafel is nog nie by die kombuis nie — stuur hulle (of tik “Brand kursus”, of verwyder hulle) en tik dan “Druk rekening”
 msg_nothing_on_bill	Niks op hierdie rekening nie
-msg_unsent_order	{unsent} gereg(te) op hierdie bestelling is nog nie by die kombuis nie — tik “Stuur KOT” (of verwyder hulle) en dan “Druk rekening”
+msg_unsent_order	{unsent} gereg(te) op hierdie bestelling is nog nie by die kombuis nie — stuur hulle (of verwyder hulle) en tik dan “Druk rekening”
 msg_no_running_order_number	Geen lopende bestelling om te nommer nie
 msg_amounts_negative	Bedrae kan nie negatief wees nie
 msg_not_allowed_opening_cash	Jy mag nie die oopkas stel nie
@@ -1792,3 +1792,4 @@ msg_item_not_found	Item nie gevind nie
 msg_open_report_first	Maak eers 'n rapport oop
 msg_csv_copied	CSV gekopieer — plak dit in jou sigblad
 msg_cloud_unreachable	Kan nie Khaynjo-wolk bereik nie — kyk na die internetverbinding
+msg_ap_paid	AP-betaling van {amount} gedoen
