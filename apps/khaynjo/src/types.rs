@@ -1140,6 +1140,16 @@ impl RowTyped {
         *self.slot(field) = true;
     }
 
+    /// The open row moved from `from` to `to` (the ticket reloaded and its
+    /// line is there now): the marks go with it. `None`: it closed.
+    fn follow(&mut self, from: Option<usize>, to: Option<usize>) {
+        match to {
+            Some(_) if self.row == from => self.row = to,
+            Some(_) => {}
+            None => *self = RowTyped::default(),
+        }
+    }
+
     /// Whether `field` of `row` was typed in since it was last applied; the
     /// mark is spent either way.
     fn take(&mut self, row: usize, field: RowField) -> bool {

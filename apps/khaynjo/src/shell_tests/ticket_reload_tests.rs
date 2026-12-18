@@ -1,0 +1,302 @@
+#[cfg(test)]
+mod ticket_reload_tests {
+    //! A table's ticket reloads from its order: an extra till on every change
+    //! in the shop (any till's pick, any sale), the shop device after a Send,
+    //! a cancel or a move. A note or options written on a dish not sent yet
+    //! are on the ticket only until Send, so a reload took them off. The dish
+    //! went to the kitchen without them, and the line the waiter was writing
+    //! on closed under their hands.
+    //!
+    //! Each test goes through the ticket's own reload (`load_table_cart`, as
+    //! a sync or an action calls it) and Send KOT into the shop device's
+    //! books, the way its `/kot` takes an extra till's request.
+    use super::*;
+
+    /// The shop device (`counter`) and an extra till that mirrors its books
+    /// as a sync does. Dal Makhani (₹220), Chaas (₹30); D5 is open on both,
+    /// and D1 is another table. The owner is signed in on both.
+    struct Shop {
+        counter: AppState,
+        till: AppState,
+        dir: std::path::PathBuf,
+        d5: String,
+        d1: String,
+        dal: Product,
+        chaas: Product,
+    }
+
+    impl Drop for Shop {
+        fn drop(&mut self) {
+            self.counter.store = None;
+            self.till.store = None;
+            let _ = std::fs::remove_dir_all(&self.dir);
+        }
+    }
+
+    impl Shop {
+        fn new() -> Self {
+            let dir = kumkaj_khaynjo::test_dirs::run_root()
+                .join(format!("khaynjo-ticket-reload-{}", new_id()));
+            std::fs::create_dir_all(&dir).unwrap();
+            let books = Store::open_path(&dir.join("shop.sqlite3")).unwrap();
+            let owner = books.list_staff().unwrap().into_iter().next().unwrap();
+            let dal = Product::new_basic(new_id(), "Dal Makhani", Money::from_rupees(220));
+            let chaas = Product::new_basic(new_id(), "Chaas", Money::from_rupees(30));
+            books.upsert_product(&dal).unwrap();
+            books.upsert_product(&chaas).unwrap();
+            let d5 = books.add_table_in_area("D5", "Dine In").unwrap().id;
+            let d1 = books.add_table_in_area("D1", "Dine In").unwrap().id;
+            let mut counter = AppState::boot();
+            counter.products = books.list_products(false).unwrap();
+            counter.session = Some(owner.clone());
+            counter.store = Some(books);
+            counter.load_table_cart(&d5).unwrap();
+            let device = Store::open_path(&dir.join("till.sqlite3")).unwrap();
+            device.prepare_as_client_terminal().unwrap();
+            device.set_device_role("client").unwrap();
+            let mut till = AppState::boot();
+            till.store = Some(device);
+            till.device_role = DeviceRole::Client;
+            till.session = Some(owner);
+            let mut shop = Shop { counter, till, dir, d5, d1, dal, chaas };
+            shop.sync();
+            shop
+        }
+
+        fn books(&self) -> &Store {
+            self.counter.store.as_ref().unwrap()
+        }
+
+        /// A change on the shop device reaches the till: its books take the
+        /// shop's, and its open ticket reloads (`take_lan_answers`).
+        fn sync(&mut self) {
+            let (json, _) = net::snapshot_json_public(self.books()).unwrap();
+            let snap: net::SyncSnapshot = serde_json::from_str(&json).unwrap();
+            net::apply_snapshot(self.till.store.as_ref().unwrap(), &snap).unwrap();
+            self.till.reload_all().unwrap();
+            let d5 = self.d5.clone();
+            self.till.load_table_cart(&d5).unwrap();
+        }
+
+        /// A pick on `table` that reached the shop device (from either till).
+        fn picked_on(&mut self, table: &str, dish: &Product) {
+            let actor = self.counter.session.clone().unwrap();
+            self.books().bump_pending_product(table, dish, 1000, "", &actor).unwrap();
+            self.sync();
+        }
+
+        /// The till's Send KOT, as the shop device's `/kot` takes it.
+        fn send_from_till(&mut self) {
+            let request = net::RemoteKotRequest {
+                draft: self.till.cart.to_kot_draft().unwrap(),
+                table_name: Some("D5".into()),
+                table_id: Some(self.d5.clone()),
+            };
+            let request: net::RemoteKotRequest =
+                serde_json::from_str(&serde_json::to_string(&request).unwrap()).unwrap();
+            let actor = self.counter.session.clone().unwrap();
+            self.books().send_kot(&request.draft, Some(&self.d5), &actor).unwrap();
+            self.sync();
+        }
+
+        /// Send KOT on the shop device: the ticket's draft, then its reload.
+        fn send_from_counter(&mut self) {
+            let draft = self.counter.cart.to_kot_draft().unwrap();
+            let actor = self.counter.session.clone().unwrap();
+            self.books().send_kot(&draft, Some(&self.d5), &actor).unwrap();
+            let d5 = self.d5.clone();
+            self.counter.load_table_cart(&d5).unwrap();
+        }
+
+        fn line_of(st: &AppState, dish: &Product) -> usize {
+            st.cart.lines.iter().position(|l| l.product_id == dish.id).unwrap()
+        }
+
+        /// D5's live lines on the shop's books as (dish, note, qty, sent).
+        fn order(&self) -> Vec<(String, String, i64, bool)> {
+            let order = self.books().running_order(&self.d5).unwrap().unwrap();
+            let mut lines: Vec<_> = order
+                .live_lines()
+                .map(|l| (l.name.clone(), l.note.clone(), l.qty_milli, !l.kot_id.is_empty()))
+                .collect();
+            lines.sort();
+            lines
+        }
+
+        fn total(&self) -> Money {
+            let tables = self.books().list_tables().unwrap();
+            Money(tables.iter().find(|t| t.id == self.d5).unwrap().running_total_paise)
+        }
+    }
+
+    fn line(name: &str, note: &str, qty_milli: i64, sent: bool) -> (String, String, i64, bool) {
+        (name.into(), note.into(), qty_milli, sent)
+    }
+
+    fn butter() -> domain::ModifierOption {
+        domain::ModifierOption {
+            name: "Extra butter".into(),
+            price_paise: Money::from_rupees(25).paise(),
+            group: String::new(),
+        }
+    }
+
+    /// A waiter on the extra till writes "less oil" on D5's Dal and is
+    /// still in the line when another till picks Chaas on D5 and someone
+    /// orders on D1. The note stays on the Dal, the line stays open on it,
+    /// what was being typed still goes in, and the kitchen gets the note.
+    #[test]
+    fn a_sync_keeps_a_note_on_a_dish_not_sent_yet() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        let (d1, d5) = (shop.d1.clone(), shop.d5.clone());
+        shop.picked_on(&d5, &dal);
+        let i = Shop::line_of(&shop.till, &dal);
+        shop.till.open_cart_line = Some(i);
+        shop.till.cart.set_note(i, "less oil").unwrap();
+        shop.till.row_typed.mark(i, RowField::Note);
+        shop.picked_on(&d5, &chaas);
+        shop.picked_on(&d1, &dal);
+        let i = Shop::line_of(&shop.till, &dal);
+        assert_eq!(shop.till.cart.lines[i].note, "less oil");
+        assert_eq!(shop.till.open_cart_line, Some(i), "the line being written stays open");
+        assert!(shop.till.row_typed.take(i, RowField::Note), "and what is typed in it still applies");
+        shop.send_from_till();
+        assert_eq!(
+            shop.order(),
+            [line("Chaas", "", 1000, true), line("Dal Makhani", "less oil", 1000, true)]
+        );
+        assert_eq!(shop.total(), Money::from_rupees(250));
+    }
+
+    /// Options on the extra till: kept through a sync at the price they
+    /// make, and sent once at that price.
+    #[test]
+    fn a_sync_keeps_options_at_their_price() {
+        let mut shop = Shop::new();
+        let dal = shop.dal.clone();
+        let (d1, d5) = (shop.d1.clone(), shop.d5.clone());
+        shop.picked_on(&d5, &dal);
+        let i = Shop::line_of(&shop.till, &dal);
+        assert!(shop.till.cart.toggle_modifier(i, &butter()).unwrap());
+        shop.picked_on(&d1, &dal);
+        let line_now = &shop.till.cart.lines[Shop::line_of(&shop.till, &dal)];
+        assert_eq!(line_now.applied_modifiers, [butter()]);
+        assert_eq!(line_now.unit_price, Money::from_rupees(245));
+        assert_eq!(line_now.kitchen_note(), "Extra butter");
+        shop.send_from_till();
+        assert_eq!(shop.order(), [line("Dal Makhani", "Extra butter", 1000, true)]);
+        assert_eq!(shop.total(), Money::from_rupees(245));
+    }
+
+    /// Another till sent D5's dishes before this one did: the Dal went to
+    /// the kitchen without this till's note. The ticket shows it sent as
+    /// the kitchen has it, not with a note that never went, and the line
+    /// being written closes.
+    #[test]
+    fn a_dish_sent_meanwhile_shows_what_the_kitchen_got() {
+        let mut shop = Shop::new();
+        let dal = shop.dal.clone();
+        let d5 = shop.d5.clone();
+        shop.picked_on(&d5, &dal);
+        let i = Shop::line_of(&shop.till, &dal);
+        shop.till.open_cart_line = Some(i);
+        shop.till.cart.set_note(i, "less oil").unwrap();
+        shop.counter.load_table_cart(&d5).unwrap();
+        shop.send_from_counter();
+        shop.sync();
+        let sent = &shop.till.cart.lines[Shop::line_of(&shop.till, &dal)];
+        assert!(sent.is_sent());
+        assert_eq!(sent.note, "");
+        assert_eq!(shop.till.open_cart_line, None);
+        assert_eq!(shop.order(), [line("Dal Makhani", "", 1000, true)]);
+    }
+
+    /// On the shop device: a held Chaas with "no ice" stays back when the
+    /// Dal is sent, and keeps its note through that Send's reload, so it
+    /// goes to the kitchen with it once it is let go.
+    #[test]
+    fn a_held_dish_keeps_its_note_through_a_send() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        shop.counter.pick_onto_open_table(&dal, "").unwrap();
+        shop.counter.pick_onto_open_table(&chaas, "").unwrap();
+        let i = Shop::line_of(&shop.counter, &chaas);
+        shop.counter.toggle_line_hold(i).unwrap();
+        shop.counter.cart.set_note(i, "no ice").unwrap();
+        shop.send_from_counter();
+        assert_eq!(
+            shop.order(),
+            [line("Chaas", "", 1000, false), line("Dal Makhani", "", 1000, true)]
+        );
+        let i = Shop::line_of(&shop.counter, &chaas);
+        let held = &shop.counter.cart.lines[i];
+        assert!(held.hold_send && !held.is_sent());
+        assert_eq!(held.note, "no ice");
+        shop.counter.toggle_line_hold(i).unwrap();
+        shop.send_from_counter();
+        assert_eq!(
+            shop.order(),
+            [line("Chaas", "no ice", 1000, true), line("Dal Makhani", "", 1000, true)]
+        );
+        assert_eq!(shop.total(), Money::from_rupees(250));
+    }
+
+    /// On the shop device: the sent Dal is cancelled while the Chaas (not
+    /// sent, with a note) is open. The ticket reloads with the Chaas a row
+    /// higher; the open line is still the Chaas, and its note stays.
+    #[test]
+    fn a_cancel_keeps_the_open_line_on_its_dish() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        shop.counter.pick_onto_open_table(&dal, "").unwrap();
+        shop.send_from_counter();
+        shop.counter.pick_onto_open_table(&chaas, "").unwrap();
+        let i = Shop::line_of(&shop.counter, &chaas);
+        assert_eq!(i, 1);
+        shop.counter.open_cart_line = Some(i);
+        shop.counter.cart.set_note(i, "no ice").unwrap();
+        shop.counter.row_typed.mark(i, RowField::Note);
+        let dal_line = shop.counter.cart.lines[Shop::line_of(&shop.counter, &dal)].running_line_id.clone();
+        shop.counter
+            .table_action(
+                net::RunningAction::Cancel {
+                    line_id: dal_line,
+                    qty_milli: None,
+                    reason: "guest changed mind".into(),
+                    prepared: false,
+                },
+                "",
+                "Cancelled",
+                phone::Follow::Refresh,
+            )
+            .unwrap();
+        let i = Shop::line_of(&shop.counter, &chaas);
+        assert_eq!(i, 0);
+        assert_eq!(shop.counter.open_cart_line, Some(0));
+        assert!(shop.counter.row_typed.take(0, RowField::Note), "what is typed in it goes in there");
+        assert_eq!(shop.counter.cart.lines[0].note, "no ice");
+        shop.send_from_counter();
+        assert_eq!(shop.order(), [line("Chaas", "no ice", 1000, true)]);
+        assert_eq!(shop.total(), Money::from_rupees(30));
+    }
+
+    /// Sent dishes marked for Cancel marked, or left out of Print selected,
+    /// keep their marks when the extra till syncs.
+    #[test]
+    fn a_sync_keeps_the_marks_on_sent_dishes() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        let (d1, d5) = (shop.d1.clone(), shop.d5.clone());
+        shop.picked_on(&d5, &dal);
+        shop.picked_on(&d5, &chaas);
+        shop.send_from_till();
+        let (i, j) = (Shop::line_of(&shop.till, &dal), Shop::line_of(&shop.till, &chaas));
+        shop.till.cart.lines[i].cancel_pick = true;
+        shop.till.cart.lines[j].reprint_skip = true;
+        shop.picked_on(&d1, &dal);
+        let (i, j) = (Shop::line_of(&shop.till, &dal), Shop::line_of(&shop.till, &chaas));
+        assert!(shop.till.cart.lines[i].cancel_pick && !shop.till.cart.lines[i].reprint_skip);
+        assert!(shop.till.cart.lines[j].reprint_skip && !shop.till.cart.lines[j].cancel_pick);
+    }
+}

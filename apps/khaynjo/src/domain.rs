@@ -2479,7 +2479,8 @@ pub struct CartLine {
     #[serde(default)]
     pub reprint_skip: bool,
     /// Sent line: marked for the next batch cancel (one reason, one slip per kitchen).
-    /// Cart-local; cleared after cancel or when the ticket refreshes.
+    /// Cart-local; cleared after cancel, kept when the ticket reloads
+    /// ([`keep_ticket_writing`]).
     #[serde(default)]
     pub cancel_pick: bool,
 }
@@ -4515,6 +4516,52 @@ impl RunningOrder {
             })
             .collect()
     }
+}
+
+/// A table's ticket reloaded from its order (`reloaded`, from
+/// [`RunningOrder::to_cart_lines`]) keeps what the ticket before the reload
+/// (`before`) wrote on its dishes not sent yet. A note and options are on
+/// the ticket only until Send, so a reload took them off and the dish went
+/// to the kitchen without them. An extra till reloads on every change in
+/// the shop; the shop device reloads after a Send (a held dish lost its
+/// note), a cancel or a move.
+///
+/// A dish is the same when it is the same line on the order (an id is never
+/// used for another line) and still not sent. It takes the ticket's note
+/// and options, with the price the options make. Everything else on it is
+/// the order's, where each change went as it was made: the quantity, Hold,
+/// a typed price. A sent dish keeps its marks for Cancel marked and Print
+/// selected. A pick the order has not named yet is not on the order either;
+/// it comes back with the reload that names it.
+///
+/// Returns where each line of `before` is on `reloaded`, so an open line
+/// stays open. `None`: sent, taken off or moved since, or not on the order.
+pub fn keep_ticket_writing(reloaded: &mut [CartLine], before: &[CartLine]) -> Vec<Option<usize>> {
+    before
+        .iter()
+        .map(|old| {
+            if old.running_line_id.is_empty() {
+                return None;
+            }
+            let j = reloaded.iter().position(|l| {
+                l.running_line_id == old.running_line_id && l.is_sent() == old.is_sent()
+            })?;
+            let line = &mut reloaded[j];
+            line.modifier_page = old.modifier_page;
+            if old.is_sent() {
+                line.cancel_pick = old.cancel_pick;
+                line.reprint_skip = old.reprint_skip;
+            } else {
+                line.note = old.note.clone();
+                line.applied_modifiers = old.applied_modifiers.clone();
+                if !old.applied_modifiers.is_empty() {
+                    line.base_unit_paise = old.base_unit_paise;
+                    line.unit_price = old.unit_price;
+                }
+            }
+            Some(j)
+        })
+        .collect()
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

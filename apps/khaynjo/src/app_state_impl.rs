@@ -1098,8 +1098,15 @@ impl AppState {
         // across a Send; shown there, it split "Not sent yet" in two around
         // the new KOT. (Stable: each part keeps the order's own order.)
         lines.sort_by_key(|l| !l.is_sent());
+        // A note or options written on a dish not sent yet stay on it, and
+        // an open line stays open (`domain::keep_ticket_writing`). An extra
+        // till reloads on every change in the shop: that took a waiter's
+        // note off the dish before Send and closed the line being written.
+        let placed = domain::keep_ticket_writing(&mut lines, &self.cart.lines);
+        let open = self.open_cart_line.and_then(|i| placed.get(i).copied().flatten());
+        self.row_typed.follow(self.open_cart_line, open);
         self.cart.clear();
-        self.open_cart_line = None;
+        self.open_cart_line = open;
         self.cart.set_order_type(OrderType::DineIn);
         self.cart.lines = lines;
         self.cart.lines.extend(self.queued_kot_lines(table_id));
