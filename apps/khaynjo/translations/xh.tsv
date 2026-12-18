@@ -1531,7 +1531,7 @@ msg_pair_type_address	Chwetheza idilesi yesixhobo sevenkile nekhowudi yaso yokud
 msg_the_shop	ivenkile
 msg_paired_with	Kudityanisiwe ne-{name} — ngena nge-PIN yakho yevenkile
 msg_pin_wait	Ufake i-PIN engachanekanga kaninzi kakhulu — linda imizuzwana engama-{secs}, uze uzame kwakhona
-msg_pin_min_digits	Faka ubuncinci amanani ama-4, emva koko ucofe «Kulungile»
+msg_pin_min_digits	Faka ubuncinci amanani ama-4, emva koko ucofe «Vula»
 msg_new_owner_pin_welcome	I-PIN entsha yoMnini imisiwe — wamkelekile kwakhona, {name}
 msg_checking_pin	Kuqinisekiswa i-PIN yakho kwivenkile…
 msg_offline_orders_wait	Akuqhagamshelwanga — ii-odolo zilinda kwesi sixhobo de i-Wi‑Fi ibuye
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} isusiwe kwi-odolo
 msg_item_added	{item} yongeziwe
 msg_item_added_no_price	{item} yongeziwe · ayikabi naxabiso — lifake ku-«Uluhlu»
 msg_missing_item	Into ayifumaneki
-msg_table_add_items	{table} — yongeza izinto uze ucofe «Thumela i-KOT», okanye «Shicilela ityala» / «Qokelela intlawulo»
-msg_table_tap_items	{table} — cofa izinto, uze ucofe «Thumela i-KOT»
+msg_table_add_items	{table} — yongeza izinto uze uzithumele ekhitshini («Thumela»), okanye «Shicilela ityala» / «Qokelela intlawulo»
+msg_table_tap_items	{table} — cofa izinto, uze uzithumele ekhitshini («Thumela»)
 msg_table_gone	Itafile ayisekho
 msg_payment_pending	{table} — intlawulo isalindile. Qokelela kwikhawuntara; itafile iyakhululwa xa intlawulo ibhaliwe
-msg_bill_request_for	{table} icela ityala
+msg_bill_request_for	Isicelo setyala le-{table}
 msg_asking_for_bill	{table} — kucelwa ityala kwikhawuntara…
 msg_reprint_not_allowed	Awuvumelekanga ukuphinda ushicilele ityala — cela umnini
 msg_print_bills_not_allowed	Awuvumelekanga ukushicilela amatyala — cela umnini
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Ityala lishicilelwe — qokelela intlawulo xa iindwendwe
 msg_printing_at_counter	Ityala liyashicilelwa kwikhawuntara…
 msg_bill_not_printed	Ityala alishicilelwanga ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — akukabikho tyala livulekileyo
-msg_bill_on_screen	Ityala lisesikrinini — cofa «Shicilela» kwibha yezixhobo xa ulungile
+msg_bill_on_screen	Ityala lisesikrinini — lishicilele ngesiqondiso somshicileli kwikhadi letafile xa ulungile
 msg_table_occupied	{table} ihlaliwe — iindwendwe zihleli
 msg_sending	{name} — kuyathunyelwa…
 msg_table_free	{table} ayinamntu
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — ityala libuyisiwe, itafile ivulekile kwakhona
 msg_waiting_to_send	{item} isalindile ukuthunyelwa — inokutshintshwa xa ikhitshi sele liyifumene
 msg_not_allowed_sell	Awuvumelekanga ukuthengisa
 msg_cart_empty	Inqwelo ayinanto
-msg_send_kot_then_pay	Thumela izinto ezintsha ekhitshini kuqala («Thumela i-KOT»), emva koko «Qokelela intlawulo»
+msg_send_kot_then_pay	Thumela izinto ezintsha ekhitshini kuqala («Thumela»), emva koko ucofe «Qokelela intlawulo»
 msg_nothing_to_charge_price	Akukho nto yokuhlawuliswa — nika ezi zinto ixabiso ku-«Uluhlu», okanye uvumele iintengiso ze-₹0 ku-«Useto»
 msg_nothing_to_charge_kot	Akukho nto yokuhlawuliswa — thumela i-KOT, emva koko «Hlawula» ivala itafile
 msg_closed_nothing_to_charge	{table} ivaliwe — akukho nto yokuhlawuliswa, itafile ayinamntu
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Khetha umthengi ukuze usebenzise amanqaku okunyaniseka
 msg_credit_needs_customer	Inxalenye ye-«Ikhredithi» ifuna umthengi — chwetheza igama okanye ucofe «Khetha»
 msg_payment_place	Intlawulo {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} kugciniwe — kuyathunyelwa kwikhawuntara
-msg_billed	Kuhlawuliswe {bill_no} · {summary}
+msg_billed	Ityala {bill_no} ligqityiwe · {summary}
 msg_customer_name_required	Igama lomthengi liyafuneka
 msg_credit_customer	Umthengi wekhredithi: {name}
 msg_added	Kongezwe {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Akukho nto yokusebenzisa
 msg_till_redeem_cleared	Ukusebenzisa kwikhawuntara kucinyiwe
 msg_not_allowed_wallets	Awuvumelekanga ukongeza imali kwizipaji
 msg_not_allowed_vouchers	Awuvumelekanga ukukhupha iivawutsha
-msg_who_paid	{who} uhlawule {amount}
+msg_who_paid	Intlawulo ye-{amount} evela ku-{who}
 msg_who_settled_via	{who}: kuhlawulwe {amount} nge-{method}
 msg_who_saved_sending	{who}: {amount} igciniwe — iyathunyelwa kwikhawuntara
 msg_advance_held	Imali yangaphambili {amount} nge-{method} · ebanjiweyo {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Kwahlulwe kwaba ngamatyala ahlukeneyo: {n}
 msg_fired_course	Isiqendu 1 sithunyelwe ekhitshini
 msg_firing_course	Isiqendu 1 siyathunyelwa ekhitshini…
 msg_tap_line_first	Cofa umgca kwitikiti kuqala
-msg_line_not_on_order	Loo mgca awukabikho kwi-odolo yetafile — cofa «Thumela i-KOT» kuqala okanye uhlalise iindwendwe
+msg_line_not_on_order	Loo mgca awukabikho kwi-odolo yetafile — wuthumele ekhitshini kuqala («Thumela»), okanye uvule itafile
 msg_line_held	Umgca ubanjiwe
 msg_holding_line	Umgca uyabanjwa…
-msg_line_held_fire	Umgca ubanjiwe — «Thumela i-KOT» iyawutsiba de kube «Thumela isiqendu»
+msg_line_held_fire	Umgca ubanjiwe — awuyi kungena kwitikiti lekhitshi de ucofe «Thumela isiqendu»
 msg_waiter_call_queued	Ukubizwa komphakeli kubekwe kuluhlu
 msg_calling_waiter	Kubizwa umphakeli…
-msg_waiter_call_clear	Ukubizwa komphakeli kubekwe kuluhlu — kucime ku-«Imisebenzi yeSaluni»
+msg_waiter_call_clear	Ukubizwa komphakeli kubekwe kuluhlu — ukubizwa okuvulekileyo kubonakala phantsi kwe-«Imisebenzi yalapha» ku-«ISaluni»
 msg_ticket_gone	Itikiti alisekho
-msg_ticket_moved_on	Itikiti sele lidlulele kwinqanaba elilandelayo
+msg_ticket_moved_on	Itikiti lidlulele kwinqanaba elilandelayo
 msg_only_unsent_held	Yimigca engekathunyelwa kuphela enokubanjwa
 msg_missing_sale	Intengiso ilahlekile
 msg_sale_not_found	Intengiso ayifunyanwanga
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} irhoxisiwe — ikhitshi lifumana isliphu yokurhoxisa
 msg_charged_again	{item} iphinde yahlawuliswa
 msg_complimentary	{item} inikwe simahla (NC)
 msg_moved_to	{item} ishenxiselwe ku-{table}
-msg_print_cancelled_for	Isliphu yokurhoxisa ishicilelwe ku-{place}
-msg_print_again_for	Itikiti lekhitshi liphinde lashicilelwa ku-{place}
-msg_send_kot_then_print	Thumela izinto ezintsha ekhitshini kuqala («Thumela i-KOT»), emva koko «Shicilela ityala»
+msg_print_cancelled_for	Ukushicilela isliphu yokurhoxisa ye-{place}
+msg_print_again_for	Ukushicilela kwakhona itikiti lekhitshi le-{place}
+msg_send_kot_then_print	Thumela izinto ezintsha ekhitshini kuqala («Thumela»), emva koko ucofe «Shicilela ityala»
 msg_kot_on_its_way	Itikiti lekhitshi lisasendleleni eya kwisixhobo sevenkile — cofa «Shicilela ityala» xa sele lifikile
 msg_bill_printed_customer	Ityala lishicilelwe — qokelela intlawulo xa umthengi ehlawula
 msg_merged_into	Kudityaniselwe ku-{table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Khetha izinto zetyala elahlukileyo
 msg_table_no_open_bill	Loo tafile ayinatyala livulekileyo
 msg_leave_one_item	Shiya ubuncinci into enye kweli tyala
 msg_table_no_running	Loo tafile ayinayo i-odolo esebenzayo
-msg_table_running_merge	Loo tafile iyasebenza — sebenzisa «Dibanisa» ukudibanisa iitafile ezimbini
-msg_merge_into_running	«Dibanisa» netafile esebenzayo — okanye «Shenxisa» uye kwitafile engenamntu
+msg_table_running_merge	Loo tafile ine-odolo esebenzayo — sebenzisa «Yidibanise kuyo» ukudibanisa iitafile ezimbini
+msg_merge_into_running	Loo tafile ayinamntu — sebenzisa «Shenxisa apha», okanye usebenzise «Yidibanise kuyo» kwitafile ene-odolo esebenzayo
 msg_table_open_bill_settle	Le tafile inetyala elivulekileyo — lihlawulise kuqala
 msg_nothing_on_table_bill	Akukho nto kwityala lale tafile
-msg_unsent_table	Ukutya {unsent} kule tafile akukafiki ekhitshini — cofa «Thumela i-KOT» (okanye «Thumela isiqendu», okanye ukususe), emva koko «Shicilela ityala»
+msg_unsent_table	Ukutya {unsent} kule tafile akukafiki ekhitshini — kuthumele («Thumela»), okanye ucofe «Thumela isiqendu», okanye ukususe; emva koko ucofe «Shicilela ityala»
 msg_nothing_on_bill	Akukho nto kweli tyala
-msg_unsent_order	Ukutya {unsent} kule odolo akukafiki ekhitshini — cofa «Thumela i-KOT» (okanye ukususe), emva koko «Shicilela ityala»
+msg_unsent_order	Ukutya {unsent} kule odolo akukafiki ekhitshini — kuthumele («Thumela») okanye ukususe, emva koko ucofe «Shicilela ityala»
 msg_no_running_order_number	Akukho odolo isebenzayo yokunikwa inombolo
 msg_amounts_negative	Izixa azinakuba ngaphantsi kukaziro
 msg_not_allowed_opening_cash	Awuvumelekanga ukumisa imali yokuqala
@@ -1792,3 +1792,4 @@ msg_item_not_found	Into ayifunyanwanga
 msg_open_report_first	Vula ingxelo kuqala
 msg_csv_copied	I-CSV ikopishiwe — yincamathisele kwiphepha lakho lamanani
 msg_cloud_unreachable	Ilifu le-Khaynjo alifikeleleki — jonga uqhagamshelo lwe-intanethi
+msg_ap_paid	Kuhlawulwe i-AP {amount}

@@ -1531,7 +1531,7 @@ msg_pair_type_address	Andika anwani ya kifaa cha duka na msimbo wake wa kuoanish
 msg_the_shop	duka
 msg_paired_with	Imeoanishwa na {name} — ingia kwa PIN yako ya duka
 msg_pin_wait	PIN zisizo sahihi zimezidi — subiri sekunde {secs}, kisha ujaribu tena
-msg_pin_min_digits	Weka angalau tarakimu 4, kisha «Sawa»
+msg_pin_min_digits	Weka angalau tarakimu 4, kisha «Fungua»
 msg_new_owner_pin_welcome	PIN mpya ya Mmiliki imewekwa — karibu tena, {name}
 msg_checking_pin	Inakagua PIN yako kwenye kifaa cha duka…
 msg_offline_orders_wait	Nje ya mtandao — oda zinasubiri kwenye kifaa hiki hadi Wi‑Fi irudi
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} imeondolewa kwenye oda
 msg_item_added	{item} imeongezwa
 msg_item_added_no_price	{item} imeongezwa · bado haina bei — iweke kwenye «Menyu»
 msg_missing_item	Bidhaa haipo tena
-msg_table_add_items	{table} — ongeza bidhaa na «Tuma jikoni», au «Chapisha bili» / «Chukua malipo»
-msg_table_tap_items	{table} — gusa bidhaa, kisha «Tuma jikoni»
+msg_table_add_items	{table} — ongeza bidhaa na uziwasilishe jikoni («Iwasilize»), au «Chapisha bili» / «Chukua malipo»
+msg_table_tap_items	{table} — gusa bidhaa, kisha uziwasilishe jikoni («Iwasilize»)
 msg_table_gone	Meza haipo tena
 msg_payment_pending	{table} — malipo yanasubiriwa. Pokea malipo kaunta; meza itakuwa wazi malipo yakisharekodiwa
-msg_bill_request_for	Ombi la bili kutoka {table}
+msg_bill_request_for	Ombi la bili ya {table}
 msg_asking_for_bill	{table} — inaomba bili kutoka kaunta…
 msg_reprint_not_allowed	Huna ruhusa ya kuchapisha bili tena — muulize mmiliki
 msg_print_bills_not_allowed	Huna ruhusa ya kuchapisha bili — muulize mmiliki
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Bili imechapishwa — chukua malipo wageni wakilipa
 msg_printing_at_counter	Inachapisha bili kwenye kaunta…
 msg_bill_not_printed	Bili haikuchapishwa ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — bado hakuna bili iliyo wazi
-msg_bill_on_screen	Bili iko kwenye skrini — ichapishe kutoka upau wa zana ukiwa tayari
+msg_bill_on_screen	Bili iko kwenye skrini — ichapishe kutoka ikoni ya printa kwenye kadi ya meza ukiwa tayari
 msg_table_occupied	{table} ina wageni — wameketi
 msg_sending	{name} — inatuma…
 msg_table_free	{table} iko wazi
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — bili imetenduliwa, meza imefunguliwa tena
 msg_waiting_to_send	{item} inasubiri kutumwa — inaweza kubadilishwa jiko likishaipokea
 msg_not_allowed_sell	Huna ruhusa ya kuuza
 msg_cart_empty	Kikapu ni tupu
-msg_send_kot_then_pay	Tuma bidhaa mpya jikoni kwanza («Tuma jikoni»), kisha «Chukua malipo»
+msg_send_kot_then_pay	Wasilisha bidhaa mpya jikoni kwanza («Iwasilize»), kisha «Chukua malipo»
 msg_nothing_to_charge_price	Hakuna cha kutoza — weka bei ya bidhaa hizi kwenye «Menyu», au ruhusu mauzo ya ₹0 kwenye «Mipangilio»
 msg_nothing_to_charge_kot	Hakuna cha kutoza — tuma KOT, kisha «Chukua malipo» itafunga meza
 msg_closed_nothing_to_charge	{table} imefungwa — hakuna cha kutoza, meza iko wazi
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	Chagua mteja ili kukomboa pointi za uaminifu, pochi au
 msg_credit_needs_customer	Sehemu ya mkopo inahitaji mteja — andika jina au «Chagua» mmoja
 msg_payment_place	Malipo {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} imehifadhiwa — inatumwa kaunta
-msg_billed	Imetozwa {bill_no} · {summary}
+msg_billed	Bili {bill_no} imekamilika · {summary}
 msg_customer_name_required	Jina la mteja linahitajika
 msg_credit_customer	Mteja wa mkopo: {name}
-msg_added	{name} ameongezwa
+msg_added	Imeongezwa: {name}
 msg_pick_party_first	Chagua mhusika kwanza
 msg_pick_party_or_name	Chagua mhusika au andika jina
 msg_bill_number_from_list	Namba ya bili lazima iwe namba kutoka kwenye orodha
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Hakuna cha kukomboa
 msg_till_redeem_cleared	Ukombozi uliochaguliwa kaunta umefutwa
 msg_not_allowed_wallets	Huna ruhusa ya kuongeza pesa kwenye pochi
 msg_not_allowed_vouchers	Huna ruhusa ya kutoa vaucha
-msg_who_paid	{who} amelipa {amount}
+msg_who_paid	Malipo ya {amount} kutoka kwa {who}
 msg_who_settled_via	{who}: amelipa {amount} kwa {method}
 msg_who_saved_sending	{who}: {amount} imehifadhiwa — inatumwa kaunta
 msg_advance_held	Malipo ya awali {amount} kwa {method} · yaliyohifadhiwa {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Imegawanywa kuwa bili {n} tofauti
 msg_fired_course	Kozi ya 1 imetumwa jikoni
 msg_firing_course	Inatuma kozi ya 1 jikoni…
 msg_tap_line_first	Gusa mstari kwenye tiketi kwanza
-msg_line_not_on_order	Mstari huo bado haupo kwenye oda ya meza — «Tuma jikoni» kwanza au fungua meza
+msg_line_not_on_order	Mstari huo bado haupo kwenye oda ya meza — uwasilishe jikoni kwanza («Iwasilize»), au fungua meza
 msg_line_held	Mstari umeshikiliwa
 msg_holding_line	Inashikilia mstari…
-msg_line_held_fire	Mstari umeshikiliwa — «Tuma jikoni» itauruka hadi «Tuma kozi»
+msg_line_held_fire	Mstari umeshikiliwa — hautaingia kwenye tiketi ya jiko hadi uguse «Tuma kozi»
 msg_waiter_call_queued	Wito wa mhudumu umewekwa kwenye foleni
 msg_calling_waiter	Inamwita mhudumu…
-msg_waiter_call_clear	Wito wa mhudumu umewekwa kwenye foleni — uondoe kwenye shughuli za «Ukumbi»
+msg_waiter_call_clear	Wito wa mhudumu umewekwa kwenye foleni — miito iliyo wazi inaonekana chini ya «Operesheni za ndani» kwenye «Ukumbi»
 msg_ticket_gone	Tiketi haipo tena
-msg_ticket_moved_on	Tiketi imeshahamia hatua inayofuata
+msg_ticket_moved_on	Tiketi imehamia hatua inayofuata
 msg_only_unsent_held	Mistari ambayo haijatumwa pekee ndiyo inaweza kushikiliwa
 msg_missing_sale	Mauzo hayapo
 msg_sale_not_found	Mauzo hayakupatikana
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} imeghairiwa — jiko litapata karatasi ya kughairi
 msg_charged_again	{item} imetozwa tena
 msg_complimentary	{item} ni bure (NC)
 msg_moved_to	{item} imehamishiwa {table}
-msg_print_cancelled_for	Karatasi ya kughairi imechapishwa kwa {place}
-msg_print_again_for	Tiketi ya jiko imechapishwa tena kwa {place}
-msg_send_kot_then_print	Tuma bidhaa mpya jikoni kwanza («Tuma jikoni»), kisha «Chapisha bili»
+msg_print_cancelled_for	Kuchapisha karatasi ya kughairi kwa {place}
+msg_print_again_for	Kuchapisha tena tiketi ya jiko kwa {place}
+msg_send_kot_then_print	Wasilisha bidhaa mpya jikoni kwanza («Iwasilize»), kisha «Chapisha bili»
 msg_kot_on_its_way	Tiketi ya jiko bado iko njiani kwenda kifaa cha duka — «Chapisha bili» ikishafika
 msg_bill_printed_customer	Bili imechapishwa — chukua malipo mteja akilipa
 msg_merged_into	Imeunganishwa na {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Chagua bidhaa za bili tofauti
 msg_table_no_open_bill	Meza hiyo haina bili iliyo wazi
 msg_leave_one_item	Acha angalau bidhaa moja kwenye bili hii
 msg_table_no_running	Meza hiyo haina oda inayoendelea
-msg_table_running_merge	Meza hiyo ina oda inayoendelea — tumia «Unganisha» ili kuunganisha meza mbili
-msg_merge_into_running	Unganisha na meza yenye oda inayoendelea — au «Hamisha» kwenda meza iliyo wazi
+msg_table_running_merge	Meza hiyo ina oda inayoendelea — tumia «Unganisha nayo» ili kuunganisha meza mbili
+msg_merge_into_running	Meza hiyo iko wazi — tumia «Hamishia hapa», au «Unganisha nayo» kwenye meza yenye oda inayoendelea
 msg_table_open_bill_settle	Meza hii ina bili iliyo wazi — pokea malipo yake kwanza
 msg_nothing_on_table_bill	Hakuna kitu kwenye bili ya meza hii
-msg_unsent_table	Sahani {unsent} za meza hii bado hazijafika jikoni — «Tuma jikoni» (au «Tuma kozi», au ziondoe), kisha «Chapisha bili»
+msg_unsent_table	Sahani {unsent} za meza hii bado hazijafika jikoni — ziwasilishe («Iwasilize»), au «Tuma kozi», au ziondoe; kisha «Chapisha bili»
 msg_nothing_on_bill	Hakuna kitu kwenye bili hii
-msg_unsent_order	Sahani {unsent} za oda hii bado hazijafika jikoni — «Tuma jikoni» (au ziondoe), kisha «Chapisha bili»
+msg_unsent_order	Sahani {unsent} za oda hii bado hazijafika jikoni — ziwasilishe («Iwasilize») au ziondoe, kisha «Chapisha bili»
 msg_no_running_order_number	Hakuna oda inayoendelea ya kupewa namba
 msg_amounts_negative	Kiasi hakiwezi kuwa hasi
 msg_not_allowed_opening_cash	Huna ruhusa ya kuweka pesa ya kuanzia
@@ -1792,3 +1792,4 @@ msg_item_not_found	Bidhaa haikupatikana
 msg_open_report_first	Fungua ripoti kwanza
 msg_csv_copied	CSV imenakiliwa — ibandike kwenye karatasi yako ya hesabu
 msg_cloud_unreachable	Haiwezi kufikia wingu la Khaynjo — kagua muunganisho wa intaneti
+msg_ap_paid	AP imelipwa {amount}

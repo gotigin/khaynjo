@@ -1531,7 +1531,7 @@ msg_pair_type_address	Rubuta adireshin na'urar shago da lambar haɗinta
 msg_the_shop	shagon
 msg_paired_with	An haɗa da {name} — shiga da PIN na shago
 msg_pin_wait	An shigar da PIN mara daidai sau da yawa — jira daƙiƙa {secs}, sannan a sake gwadawa
-msg_pin_min_digits	Shigar da aƙalla lambobi 4, sannan OK
+msg_pin_min_digits	Shigar da aƙalla lambobi 4, sannan taɓa «Buɗe»
 msg_new_owner_pin_welcome	An saita sabon PIN na Mamallaki — barka da dawowa, {name}
 msg_checking_pin	Ana duba PIN a na'urar shago…
 msg_offline_orders_wait	Babu haɗi — oda suna jira a wannan na'ura har sai Wi‑Fi ya dawo
@@ -1590,11 +1590,11 @@ msg_taken_off_order	An cire {item} daga oda
 msg_item_added	An ƙara {item}
 msg_item_added_no_price	An ƙara {item} · ba shi da farashi tukuna — saita shi a «Menu»
 msg_missing_item	Kayan ya ɓace
-msg_table_add_items	{table} — ƙara kaya sannan «Aika KOT», ko «Buga lissafi» / «Karɓi biya»
-msg_table_tap_items	{table} — taɓa kaya, sannan «Aika KOT»
+msg_table_add_items	{table} — ƙara kaya, sannan aika su zuwa kicin («Aika»), ko «Buga lissafi» / «Karɓi biya»
+msg_table_tap_items	{table} — taɓa kaya, sannan aika su zuwa kicin («Aika»)
 msg_table_gone	Teburin ya ɓace
 msg_payment_pending	{table} — biya yana jira. Karɓa a teburin ciniki; teburin zai zama babu kowa idan an rubuta biyan
-msg_bill_request_for	Neman lissafi daga {table}
+msg_bill_request_for	Neman lissafin {table}
 msg_asking_for_bill	{table} — ana neman lissafi daga teburin ciniki…
 msg_reprint_not_allowed	Babu izinin sake buga lissafi — tambayi mamallaki
 msg_print_bills_not_allowed	Babu izinin buga lissafi — tambayi mamallaki
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	An buga lissafi — karɓi biya idan baƙi sun biya
 msg_printing_at_counter	Ana buga lissafi a teburin ciniki…
 msg_bill_not_printed	Ba a buga lissafi ba ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — babu lissafi a buɗe tukuna
-msg_bill_on_screen	Lissafi yana kan allo — buga daga sandar kayan aiki idan an shirya
+msg_bill_on_screen	Lissafi yana kan allo — buga shi daga alamar firinta a kan katin tebur idan an shirya
 msg_table_occupied	{table} na da baƙi — sun zauna
 msg_sending	{name} — ana aikawa…
 msg_table_free	{table} babu kowa
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — an janye lissafi, teburin ya sake buɗewa
 msg_waiting_to_send	{item} yana jiran aikawa — za a iya canza shi da zarar kicin ya karɓa
 msg_not_allowed_sell	Babu izinin sayarwa
 msg_cart_empty	Kwandon sayayya babu komai
-msg_send_kot_then_pay	Da fari aika sababbin kaya zuwa kicin («Aika KOT»), sannan «Karɓi biya»
+msg_send_kot_then_pay	Da fari aika sababbin kaya zuwa kicin («Aika»), sannan «Karɓi biya»
 msg_nothing_to_charge_price	Babu abin da za a caje — sa wa waɗannan kaya farashi a «Menu», ko yarda da sayarwar ₹0 a «Saituna»
 msg_nothing_to_charge_kot	Babu abin da za a caje — aika KOT, sannan «Karɓi biya» zai rufe teburin
 msg_closed_nothing_to_charge	An rufe {table} — babu abin da za a caje, teburin babu kowa
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	Zaɓi abokin ciniki don amfani da makin aminci, walat 
 msg_credit_needs_customer	Ɓangaren bashi yana buƙatar abokin ciniki — rubuta suna ko «Ɗauka» ɗaya
 msg_payment_place	Biya {amount} · {place}
 msg_saved_sending_counter	An ajiye {amount} · {summary} — ana aikawa zuwa teburin ciniki
-msg_billed	An caje {bill_no} · {summary}
+msg_billed	An kammala lissafi {bill_no} · {summary}
 msg_customer_name_required	Ana buƙatar sunan abokin ciniki
 msg_credit_customer	Abokin cinikin bashi: {name}
-msg_added	An ƙara {name}
+msg_added	An ƙara: {name}
 msg_pick_party_first	Da fari zaɓi abokin hulɗa
 msg_pick_party_or_name	Zaɓi abokin hulɗa ko rubuta suna
 msg_bill_number_from_list	Lambar lissafi dole ta zama lamba daga jerin
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Babu abin da za a fansa
 msg_till_redeem_cleared	An share fansar da aka zaɓa a akwatin kuɗi
 msg_not_allowed_wallets	Babu izinin ƙara kuɗi a walat
 msg_not_allowed_vouchers	Babu izinin ba da baucan
-msg_who_paid	An karɓi {amount} daga {who}
+msg_who_paid	Biyan {amount} daga {who}
 msg_who_settled_via	{who}: an biya {amount} ta {method}
 msg_who_saved_sending	{who}: an ajiye {amount} — ana aikawa zuwa teburin ciniki
 msg_advance_held	Biyan gaba {amount} ta {method} · a ajiye {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	An raba zuwa lissafi {n} daban-daban
 msg_fired_course	An aika jere na 1 zuwa kicin
 msg_firing_course	Ana aika jere na 1 zuwa kicin…
 msg_tap_line_first	Da fari taɓa layi a takardar
-msg_line_not_on_order	Wannan layin bai shiga odar tebur ba tukuna — da fari «Aika KOT» ko buɗe teburin
+msg_line_not_on_order	Wannan layin bai shiga odar tebur ba tukuna — da fari aika shi zuwa kicin («Aika»), ko buɗe teburin
 msg_line_held	An riƙe layi
 msg_holding_line	Ana riƙe layi…
-msg_line_held_fire	An riƙe layi — «Aika KOT» zai tsallake shi har sai «Aika jere»
+msg_line_held_fire	An riƙe layi — ba zai shiga takardar kicin ba har sai an taɓa «Aika jere»
 msg_waiter_call_queued	An sa kiran mai sabis a layi
 msg_calling_waiter	Ana kiran mai sabis…
-msg_waiter_call_clear	An sa kiran mai sabis a layi — share shi daga ayyukan «Falo»
+msg_waiter_call_clear	An sa kiran mai sabis a layi — kiraye-kirayen da ke buɗe suna bayyana a ƙarƙashin «Aikin gida» a «Falo»
 msg_ticket_gone	Takardar ta ɓace
-msg_ticket_moved_on	Takardar ta riga ta wuce zuwa mataki na gaba
+msg_ticket_moved_on	Takardar ta wuce zuwa mataki na gaba
 msg_only_unsent_held	Layukan da ba a aika ba kaɗai ake iya riƙewa
 msg_missing_sale	Sayarwar ta ɓace
 msg_sale_not_found	Ba a sami sayarwar ba
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	An soke {item} — kicin zai sami takardar soke
 msg_charged_again	An sake caje {item}
 msg_complimentary	{item} kyauta ne (NC)
 msg_moved_to	An matsar da {item} zuwa {table}
-msg_print_cancelled_for	An buga takardar soke don {place}
-msg_print_again_for	An sake buga takardar kicin don {place}
-msg_send_kot_then_print	Da fari aika sababbin kaya zuwa kicin («Aika KOT»), sannan «Buga lissafi»
+msg_print_cancelled_for	Buga takardar soke don {place}
+msg_print_again_for	Sake buga takardar kicin don {place}
+msg_send_kot_then_print	Da fari aika sababbin kaya zuwa kicin («Aika»), sannan «Buga lissafi»
 msg_kot_on_its_way	Takardar kicin tana kan hanya zuwa na'urar shago — «Buga lissafi» da zarar ta isa
 msg_bill_printed_customer	An buga lissafi — karɓi biya idan abokin ciniki ya biya
 msg_merged_into	An haɗa cikin {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Zaɓi kayan da za su shiga lissafi daban
 msg_table_no_open_bill	Wannan tebur ba shi da lissafi a buɗe
 msg_leave_one_item	Bar aƙalla kaya ɗaya a wannan lissafi
 msg_table_no_running	Wannan tebur ba shi da oda mai gudana
-msg_table_running_merge	Wannan tebur yana da oda mai gudana — yi amfani da «Haɗa» don haɗa teburori biyu
-msg_merge_into_running	Haɗa cikin tebur da ke da oda mai gudana — ko «Matsar» zuwa wanda babu kowa
+msg_table_running_merge	Wannan tebur yana da oda mai gudana — yi amfani da «Haɗa a cikinsa» don haɗa teburori biyu
+msg_merge_into_running	Wannan tebur babu kowa — yi amfani da «Matsar zuwa nan», ko «Haɗa a cikinsa» a kan tebur mai oda mai gudana
 msg_table_open_bill_settle	Wannan tebur yana da lissafi a buɗe — da fari karɓi biyansa
 msg_nothing_on_table_bill	Babu komai a lissafin wannan tebur
-msg_unsent_table	Abinci {unsent} a wannan tebur bai kai kicin ba tukuna — «Aika KOT» (ko «Aika jere», ko cire su), sannan «Buga lissafi»
+msg_unsent_table	Abinci {unsent} a wannan tebur bai kai kicin ba tukuna — aika su («Aika»), ko «Aika jere», ko cire su; sannan «Buga lissafi»
 msg_nothing_on_bill	Babu komai a wannan lissafi
-msg_unsent_order	Abinci {unsent} a wannan oda bai kai kicin ba tukuna — «Aika KOT» (ko cire su), sannan «Buga lissafi»
+msg_unsent_order	Abinci {unsent} a wannan oda bai kai kicin ba tukuna — aika su («Aika») ko cire su, sannan «Buga lissafi»
 msg_no_running_order_number	Babu oda mai gudana da za a ba lamba
 msg_amounts_negative	Adadi ba zai iya zama ƙasa da sifili ba
 msg_not_allowed_opening_cash	Babu izinin saita tsabar kuɗin farawa
@@ -1792,3 +1792,4 @@ msg_item_not_found	Ba a sami kaya ba
 msg_open_report_first	Da fari buɗe rahoto
 msg_csv_copied	An kwafi CSV — liƙa shi a jadawali
 msg_cloud_unreachable	Ba a iya kaiwa ga gajimaren Khaynjo ba — duba haɗin intanet
+msg_ap_paid	An biya AP {amount}

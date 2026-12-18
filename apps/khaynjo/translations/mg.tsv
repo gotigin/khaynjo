@@ -1531,7 +1531,7 @@ msg_pair_type_address	Soraty ny adiresin'ny fitaovan'ny fivarotana sy ny kaody f
 msg_the_shop	fivarotana
 msg_paired_with	Mifandray amin'ny {name} — midira amin'ny PIN an'ny fivarotanao
 msg_pin_wait	PIN diso be loatra — andraso {secs} segondra, avy eo andramo indray
-msg_pin_min_digits	Ampidiro tarehimarika 4 farafahakeliny, avy eo tsindrio OK
+msg_pin_min_digits	Ampidiro tarehimarika 4 farafahakeliny, avy eo tsindrio «Manokatra»
 msg_new_owner_pin_welcome	Voapetraka ny PIN vaovao an'ny Tompony — tongasoa indray, {name}
 msg_checking_pin	Manamarina ny PIN anao any amin'ny fivarotana…
 msg_offline_orders_wait	Tsy misy fifandraisana — miandry eto amin'ity fitaovana ity ny baiko mandra-piverin'ny Wi‑Fi
@@ -1590,11 +1590,11 @@ msg_taken_off_order	Nesorina tamin'ny baiko ny {item}
 msg_item_added	Nampiana ny {item}
 msg_item_added_no_price	Nampiana ny {item} · mbola tsy misy vidiny — apetraho ao amin'ny «Karazan-tsakafo»
 msg_missing_item	Tsy misy intsony ilay sakafo
-msg_table_add_items	{table} — ampio sakafo ary «Alefaso ny KOT», na «Manonta faktiora» / «Manaova fandoavam-bola»
-msg_table_tap_items	{table} — tsindrio ny sakafo, avy eo «Alefaso ny KOT»
+msg_table_add_items	{table} — ampio sakafo ary alefaso any an-dakozia («Alefaso»), na «Manonta faktiora» / «Manaova fandoavam-bola»
+msg_table_tap_items	{table} — tsindrio ny sakafo, avy eo alefaso any an-dakozia («Alefaso»)
 msg_table_gone	Tsy misy intsony ilay latabatra
 msg_payment_pending	{table} — miandry fandoavana. Raiso eo amin'ny kaontera ny vola; ho malalaka ny latabatra rehefa voasoratra ny fandoavana
-msg_bill_request_for	Mangataka faktiora ny {table}
+msg_bill_request_for	Fangatahana faktiora ho an'ny {table}
 msg_asking_for_bill	{table} — mangataka ny faktiora amin'ny kaontera…
 msg_reprint_not_allowed	Tsy mahazo manonta indray ny faktiora — anontanio ny tompony
 msg_print_bills_not_allowed	Tsy mahazo manonta faktiora — anontanio ny tompony
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Vita pirinty ny faktiora — raiso ny vola rehefa mandoa
 msg_printing_at_counter	Manonta ny faktiora eo amin'ny kaontera…
 msg_bill_not_printed	Tsy voatonta ny faktiora ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — mbola tsy misy faktiora misokatra
-msg_bill_on_screen	Eo amin'ny efijery ny faktiora — atontay avy amin'ny bara fitaovana rehefa vonona
+msg_bill_on_screen	Eo amin'ny efijery ny faktiora — atontay amin'ny kisary mpanonta eo amin'ny karatry ny latabatra rehefa vonona
 msg_table_occupied	Efa misy vahiny mipetraka ao amin'ny {table}
 msg_sending	{name} — mandefa…
 msg_table_free	Malalaka ny {table}
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — nofoanana ny faktiora, misokatra indray ny lata
 msg_waiting_to_send	Miandry halefa ny {item} — azo ovaina rehefa tonga any an-dakozia
 msg_not_allowed_sell	Tsy mahazo mivarotra
 msg_cart_empty	Foana ny sarety
-msg_send_kot_then_pay	Alefaso any an-dakozia aloha ny sakafo vaovao («Alefaso ny KOT»), avy eo «Manaova fandoavam-bola»
+msg_send_kot_then_pay	Alefaso any an-dakozia aloha ny sakafo vaovao («Alefaso»), avy eo «Manaova fandoavam-bola»
 msg_nothing_to_charge_price	Tsy misy aloa — omeo vidiny ireo sakafo ireo ao amin'ny «Karazan-tsakafo», na avelao ny varotra ₹0 ao amin'ny «Fikirana»
 msg_nothing_to_charge_kot	Tsy misy aloa — alefaso ny KOT, avy eo «Manaova fandoavam-bola» no hanakatona ny latabatra
 msg_closed_nothing_to_charge	Nakatona ny {table} — tsy misy aloa, malalaka ny latabatra
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	Misafidiana mpanjifa hanavotana isa fahatokiana, kitap
 msg_credit_needs_customer	Mila mpanjifa ny ampahany Kredit — soraty ny anarana na «Safidio»
 msg_payment_place	Fandoavana {amount} · {place}
 msg_saved_sending_counter	Voatahiry ny {amount} · {summary} — alefa any amin'ny kaontera
-msg_billed	Faktiora {bill_no} · {summary}
+msg_billed	Vita ny faktiora {bill_no} · {summary}
 msg_customer_name_required	Ilaina ny anaran'ny mpanjifa
 msg_credit_customer	Mpanjifa amin'ny kredit: {name}
-msg_added	Nampiana ny {name}
+msg_added	Nampiana: {name}
 msg_pick_party_first	Misafidiana mpifandray aloha
 msg_pick_party_or_name	Misafidiana mpifandray na soraty ny anarana
 msg_bill_number_from_list	Tsy maintsy laharana avy ao amin'ny lisitra ny Faktiora #
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Tsy misy havotana
 msg_till_redeem_cleared	Voafafa ny fanavotana teo amin'ny kesy
 msg_not_allowed_wallets	Tsy mahazo mameno kitapom-bola
 msg_not_allowed_vouchers	Tsy mahazo mamoaka tapakila
-msg_who_paid	{who}: nandoa {amount}
+msg_who_paid	Fandoavana {amount} avy amin'i {who}
 msg_who_settled_via	{who}: voaloa {amount} tamin'ny {method}
 msg_who_saved_sending	{who}: voatahiry ny {amount} — alefa any amin'ny kaontera
 msg_advance_held	Vola mialoha {amount} tamin'ny {method} · voatahiry {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Nozaraina ho faktiora {n} ny faktiora
 msg_fired_course	Nalefa any an-dakozia ny taranja 1
 msg_firing_course	Mandefa ny taranja 1 any an-dakozia…
 msg_tap_line_first	Tsindrio aloha ny andalana iray ao amin'ny tapakila
-msg_line_not_on_order	Mbola tsy ao amin'ny baikon'ny latabatra io andalana io — «Alefaso ny KOT» aloha na ampipetraho ny vahiny
+msg_line_not_on_order	Mbola tsy ao amin'ny baikon'ny latabatra io andalana io — alefaso any an-dakozia aloha («Alefaso»), na sokafy ny latabatra
 msg_line_held	Notazonina ny andalana
 msg_holding_line	Mitazona ny andalana…
-msg_line_held_fire	Notazonina ny andalana — dinganin'ny «Alefaso ny KOT» izy mandra-pahatongan'ny «Fandoroana taranja»
+msg_line_held_fire	Notazonina ny andalana — tsy hiditra amin'ny tapakila lakozia izy raha tsy voatsindry ny «Fandoroana taranja»
 msg_waiter_call_queued	Voasoratra ny fiantsoana mpandroso sakafo
 msg_calling_waiter	Miantso mpandroso sakafo…
-msg_waiter_call_clear	Voasoratra ny fiantsoana mpandroso sakafo — fafao ao amin'ny asan'ny «Salon»
+msg_waiter_call_clear	Voasoratra ny fiantsoana mpandroso sakafo — hita ao amin'ny «Asa eo an-toerana» ao amin'ny «Salon» ireo fiantsoana mbola misokatra
 msg_ticket_gone	Tsy misy intsony ilay tapakila
-msg_ticket_moved_on	Efa nandroso tamin'ny dingana manaraka ilay tapakila
+msg_ticket_moved_on	Nandroso tamin'ny dingana manaraka ilay tapakila
 msg_only_unsent_held	Ny andalana mbola tsy nalefa ihany no azo tazonina
 msg_missing_sale	Tsy misy ilay varotra
 msg_sale_not_found	Tsy hita ilay varotra
@@ -1694,7 +1694,7 @@ msg_sending_whatsapp	Mandefa ny faktiora amin'ny WhatsApp…
 msg_open_day_close_first	Sokafy aloha ny «Fanakatonana ny andro»
 msg_missing_cart_line	Tsy misy ilay andalana ao anaty sarety
 msg_type_or_pick_item	Soraty na safidio aloha ilay sakafo
-msg_several_items_called	Sakafo maromaro no antsoina hoe "{name}" — safidio ao amin'ny lisitra.
+msg_several_items_called	Entana mihoatra ny iray no antsoina hoe "{name}" — safidio ao amin'ny lisitra ilay marina.
 msg_pick_item_first	Misafidiana sakafo aloha
 msg_item_no_longer_on_order	Tsy ao amin'ny baiko intsony io sakafo io
 msg_no_table_named	Tsy misy latabatra antsoina hoe "{name}"
@@ -1703,15 +1703,15 @@ msg_cancelled_slip	Nofoanana ny {item} — mahazo taratasy fanafoanana ny lakozi
 msg_charged_again	Ampandoavina indray ny {item}
 msg_complimentary	Maimaim-poana ny {item} (NC)
 msg_moved_to	Nafindra tany amin'ny {table} ny {item}
-msg_print_cancelled_for	Voatonta ny taratasy fanafoanana ho an'ny {place}
-msg_print_again_for	Natonta indray ny tapakila lakozia ho an'ny {place}
-msg_send_kot_then_print	Alefaso any an-dakozia aloha ny sakafo vaovao («Alefaso ny KOT»), avy eo «Manonta faktiora»
+msg_print_cancelled_for	Fanontana taratasy fanafoanana ho an'ny {place}
+msg_print_again_for	Fanontana indray ny tapakila lakozia ho an'ny {place}
+msg_send_kot_then_print	Alefaso any an-dakozia aloha ny sakafo vaovao («Alefaso»), avy eo «Manonta faktiora»
 msg_kot_on_its_way	Mbola an-dalana mankany amin'ny fitaovan'ny fivarotana ny tapakila lakozia — «Manonta faktiora» rehefa tonga izy
 msg_bill_printed_customer	Vita pirinty ny faktiora — raiso ny vola rehefa mandoa ny mpanjifa
 msg_merged_into	Natambatra tamin'ny {table}
 msg_moved_to_table	Nafindra tany amin'ny {table}
 msg_no_modifier_there	Tsy misy safidy fanampiny eo
-msg_modifier_removed	Nesorina ny {label}
+msg_modifier_removed	Voaesotra ny {label}
 msg_only_in_stock	{left} sisa no misy amin'ny {item}
 msg_charging	Mirakitra ny fandoavana — miandrasa kely
 msg_nothing_to_undo	Tsy misy hofoanana
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Tsy manana faktiora misokatra io latabatra io
 msg_leave_one_item	Avelao sakafo iray farafahakeliny ao amin'ity faktiora ity
 msg_table_no_running	Tsy manana baiko mandeha io latabatra io
 msg_table_running_merge	Misy baiko mandeha io latabatra io — ampiasao ny «Mampifangaro ao aminy» hanambatra latabatra roa
-msg_merge_into_running	Atambaro amin'ny latabatra misy baiko mandeha — na «Mifindra» any amin'ny latabatra malalaka
+msg_merge_into_running	Malalaka io latabatra io — ampiasao ny «Mifindra eto», na ampiasao ny «Mampifangaro ao aminy» amin'ny latabatra misy baiko mandeha
 msg_table_open_bill_settle	Manana faktiora misokatra ity latabatra ity — aloavy aloha
 msg_nothing_on_table_bill	Tsy misy na inona na inona ao amin'ny faktioran'ity latabatra ity
-msg_unsent_table	Sakafo {unsent} amin'ity latabatra ity no mbola tsy tonga any an-dakozia — «Alefaso ny KOT» (na «Fandoroana taranja», na esory izy ireo), avy eo «Manonta faktiora»
+msg_unsent_table	Sakafo {unsent} amin'ity latabatra ity no mbola tsy tonga any an-dakozia — alefaso izy ireo («Alefaso»), na «Fandoroana taranja», na esory izy ireo; avy eo «Manonta faktiora»
 msg_nothing_on_bill	Tsy misy na inona na inona ao amin'ity faktiora ity
-msg_unsent_order	Sakafo {unsent} amin'ity baiko ity no mbola tsy tonga any an-dakozia — «Alefaso ny KOT» (na esory izy ireo), avy eo «Manonta faktiora»
+msg_unsent_order	Sakafo {unsent} amin'ity baiko ity no mbola tsy tonga any an-dakozia — alefaso izy ireo («Alefaso») na esory, avy eo «Manonta faktiora»
 msg_no_running_order_number	Tsy misy baiko mandeha homena laharana
 msg_amounts_negative	Tsy azo latsaky ny aotra ny vola
 msg_not_allowed_opening_cash	Tsy mahazo mametraka ny vola fanombohana
@@ -1792,3 +1792,4 @@ msg_item_not_found	Tsy hita ilay sakafo
 msg_open_report_first	Sokafy aloha ny tatitra iray
 msg_csv_copied	Voadika ny CSV — apetaho ao amin'ny tabilaonao
 msg_cloud_unreachable	Tsy azo idirana ny rahona Khaynjo — jereo ny fifandraisana amin'ny aterineto
+msg_ap_paid	Voaloa ny AP {amount}
