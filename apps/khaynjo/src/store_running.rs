@@ -362,9 +362,13 @@ impl Store {
                     .map_err(|e| e.to_string())?;
                 self.release_if_empty(table_id, actor)?;
             } else {
+                // An Applied total is for the quantity it was typed for: the
+                // ticket drops it on + and − (`Cart::bump_qty`), and so does
+                // the order, or the bill charged it for the new quantity.
                 self.conn
                     .execute(
-                        "UPDATE running_lines SET qty_milli = ?2 WHERE id = ?1 AND kot_id = ''",
+                        "UPDATE running_lines SET qty_milli = ?2, line_total_paise = -1
+                          WHERE id = ?1 AND kot_id = ''",
                         params![line.id, new_qty],
                     )
                     .map_err(|e| e.to_string())?;
@@ -453,7 +457,9 @@ impl Store {
                 let held = existing.held || line.hold_send;
                 self.conn
                     .execute(
-                        "UPDATE running_lines SET qty_milli = qty_milli + ?2, unit_price_paise = ?3, held = ?4
+                        "UPDATE running_lines
+                            SET qty_milli = qty_milli + ?2, unit_price_paise = ?3, held = ?4,
+                                line_total_paise = -1
                           WHERE id = ?1 AND kot_id = ''",
                         params![existing.id, line.qty_milli, line.unit_price.paise(), held as i64],
                     )
@@ -957,7 +963,7 @@ impl Store {
         if pending.qty_milli > ticket.qty_milli {
             self.conn
                 .execute(
-                    "UPDATE running_lines SET qty_milli = qty_milli - ?2
+                    "UPDATE running_lines SET qty_milli = qty_milli - ?2, line_total_paise = -1
                       WHERE id = ?1 AND kot_id = ''",
                     params![pending.id, ticket.qty_milli],
                 )
@@ -1316,10 +1322,13 @@ impl Store {
                 line.id.clone()
             } else {
                 // Part of a line: the rest keeps cooking, the cancelled part
-                // becomes its own (cancelled) line right after it.
+                // becomes its own (cancelled) line right after it. An Applied
+                // total typed for the whole line goes: it was for the old
+                // quantity, and kept, the rest was billed at it.
                 self.conn
                     .execute(
-                        "UPDATE running_lines SET qty_milli = qty_milli - ?2 WHERE id = ?1",
+                        "UPDATE running_lines SET qty_milli = qty_milli - ?2, line_total_paise = -1
+                          WHERE id = ?1",
                         params![line.id, cancel_qty],
                     )
                     .map_err(|e| e.to_string())?;
@@ -4017,6 +4026,98 @@ mod tests {
         shop.store.send_kot(&cart.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
         assert_eq!(sent_lines(&shop, "D1"), [("Thali".into(), "no oil".into(), 1000)]);
         assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(200).paise());
+    }
+
+    /// An Applied total is for the quantity it was typed for. A pick of one
+    /// more, or a − on the ticket, changes the quantity on the order, and
+    /// the ticket drops its Applied total then; the order kept it, so the
+    /// bill charged ₹350 for three Thali the ticket showed at ₹600.
+    #[test]
+    fn a_new_quantity_drops_the_applied_total_typed_for_the_old_one() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let owner = shop.owner.clone();
+        let tid = shop.table("D1").id;
+        shop.store.bump_pending_product(&tid, &shop.thali, 2000, "", &waiter).unwrap();
+        let line_id = shop.store.pick_line_id(&tid, &shop.thali.id).unwrap().unwrap();
+        let thali = Money::from_rupees(200).paise();
+        shop.store
+            .set_running_line_pricing(&line_id, thali, Money::from_rupees(350).paise(), &owner)
+            .unwrap();
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(350).paise());
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(600).paise());
+        let order = shop.store.running_order(&tid).unwrap().unwrap();
+        let cart = Cart { lines: order.to_cart_lines(), ..Default::default() };
+        assert_eq!(cart.lines[0].line_total_override, None);
+        assert_eq!(cart.lines[0].applied_total(), Money::from_rupees(600));
+        shop.store.bump_pending_product(&tid, &shop.thali, -1000, "", &waiter).unwrap();
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(400).paise());
+        // Seated onto the same line (a till's ticket from the counter).
+        shop.store
+            .set_running_line_pricing(&line_id, thali, Money::from_rupees(350).paise(), &owner)
+            .unwrap();
+        let mut counter = Cart::default();
+        counter.add_or_bump(&shop.thali);
+        shop.store.seat_unsent_lines(&tid, &counter.lines, &waiter).unwrap();
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(600).paise());
+    }
+
+    /// Part of a sent line cancelled: the rest is billed at its own price,
+    /// not at the Applied total typed for the whole line (₹350 for one
+    /// Thali left of two).
+    #[test]
+    fn a_part_cancel_drops_the_applied_total_typed_for_the_whole_line() {
+        let shop = shop();
+        let owner = shop.owner.clone();
+        let tid = shop.table("D1").id;
+        shop.kot("D1", &[(&shop.thali, 2)]);
+        let order = shop.store.running_order(&tid).unwrap().unwrap();
+        let line_id = order.live_lines().next().unwrap().id.clone();
+        let thali = Money::from_rupees(200).paise();
+        shop.store
+            .set_running_line_pricing(&line_id, thali, Money::from_rupees(350).paise(), &owner)
+            .unwrap();
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(350).paise());
+        shop.store
+            .cancel_running_line(&line_id, Some(1000), "guest changed mind", false, &owner, None)
+            .unwrap();
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(200).paise());
+    }
+
+    /// Two tills picked Thali onto one line, and a total was typed for the
+    /// two. One till sends its own Thali with a note: it goes to the
+    /// kitchen with the note at its own price, and the one left is not
+    /// billed at the total typed for both (₹350 for one Thali).
+    #[test]
+    fn a_note_on_part_of_a_line_drops_the_applied_total_typed_for_all_of_it() {
+        let shop = shop();
+        let waiter = shop.waiter.clone();
+        let owner = shop.owner.clone();
+        let tid = shop.table("D1").id;
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        let line_id = shop.store.pick_line_id(&tid, &shop.thali.id).unwrap().unwrap();
+        let mut cart = Cart::default();
+        cart.add_or_bump(&shop.thali);
+        cart.lines[0].running_line_id = line_id.clone();
+        // The other till's pick, and a total typed for the two.
+        shop.store.bump_pending_product(&tid, &shop.thali, 1000, "", &waiter).unwrap();
+        shop.store
+            .set_running_line_pricing(
+                &line_id,
+                Money::from_rupees(200).paise(),
+                Money::from_rupees(350).paise(),
+                &owner,
+            )
+            .unwrap();
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(350).paise());
+        cart.set_note(0, "less oil").unwrap();
+        shop.store.send_kot(&cart.to_kot_draft().unwrap(), Some(&tid), &waiter).unwrap();
+        assert_eq!(
+            sent_lines(&shop, "D1"),
+            [("Thali".into(), "".into(), 1000), ("Thali".into(), "less oil".into(), 1000)]
+        );
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(400).paise());
     }
 
     /// A pick goes onto the dish's line with no note, not on Hold; the till
