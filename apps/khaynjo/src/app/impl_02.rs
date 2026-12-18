@@ -1391,7 +1391,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         }
         {
             let pin_field = self.ui.text_input(cx, ids!(lock_pin_input));
-            if !cx.has_key_focus(pin_field.area()) && pin_field.text() != pin_field_text {
+            if !cx.field_has_focus(pin_field.area()) && pin_field.text() != pin_field_text {
                 pin_field.set_text(cx, &pin_field_text);
             }
             pin_field.set_is_password(cx, !pin_visible);
@@ -1901,7 +1901,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 (ids!(service_bps_input), service_pct),
             ] {
                 let field = self.ui.text_input(cx, path);
-                if !cx.has_key_focus(field.area()) && field.text() != value {
+                if !cx.field_has_focus(field.area()) && field.text() != value {
                     field.set_text(cx, &value);
                 }
             }
@@ -2288,7 +2288,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 // Never rewrite while focused — same rule as Unit @ / Applied.
                 // Stealing focus when Rounded still tracked Applied used to
                 // yank mid-keystroke and look like a revert.
-                if !cx.has_key_focus(total_field.area()) {
+                if !cx.field_has_focus(total_field.area()) {
                     total_field.set_text(cx, &total_input);
                 }
             }
@@ -2758,7 +2758,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             .widget(cx, ids!(amend_round_hint)).set_text(cx, &plain_display_text(&amend_round));
         {
             let field = self.ui.text_input(cx, ids!(amend_total_input));
-            if !cx.has_key_focus(field.area()) {
+            if !cx.field_has_focus(field.area()) {
                 let shown = field.text();
                 if shown != amend_total_text {
                     field.set_text(cx, &amend_total_text);
@@ -3664,7 +3664,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 .widget(cx, ids!(branches_label)).set_text(cx, &plain_display_text(&branches_body));
             {
                 let field = self.ui.text_input(cx, ids!(org_name_input));
-                if !cx.has_key_focus(field.area()) && field.text() != org_name {
+                if !cx.field_has_focus(field.area()) && field.text() != org_name {
                     field.set_text(cx, &org_name);
                 }
             }

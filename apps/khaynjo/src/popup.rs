@@ -500,7 +500,7 @@ impl App {
     fn list_field_focused(&self, cx: &Cx) -> Option<OpenList> {
         OpenList::tap_targets().find(|l| {
             let area = self.ui.text_input(cx, l.input()).area();
-            !area.is_empty() && cx.has_key_focus(area)
+            cx.field_has_focus(area)
         })
     }
 

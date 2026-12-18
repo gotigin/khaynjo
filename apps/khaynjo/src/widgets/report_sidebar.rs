@@ -818,7 +818,7 @@ impl Widget for PartsList {
                     }
                     let amount = item.text_input(cx, ids!(part_amount));
                     amount.set_empty_text(cx, rest.clone());
-                    if !cx.has_key_focus(amount.area()) && amount.text() != part.amount {
+                    if !cx.field_has_focus(amount.area()) && amount.text() != part.amount {
                         amount.set_text(cx, &part.amount);
                     }
                     item.button(cx, ids!(part_remove)).set_visible(cx, n > 1);

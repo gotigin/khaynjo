@@ -559,7 +559,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         };
         for (id, value) in [(ids!(onboard_venue_input), title), (ids!(onboard_org_input), org)] {
             let field = self.ui.text_input(cx, id);
-            if !cx.has_key_focus(field.area()) {
+            if !cx.field_has_focus(field.area()) {
                 field.set_text(cx, &value);
             }
         }
@@ -1281,14 +1281,14 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .widget(cx, ids!(payment_qr_status))
             .set_text(cx, &plain_display_text(&pay_qr_hint));
         let field = self.ui.text_input(cx, ids!(venue_title_input));
-        if !cx.has_key_focus(field.area()) {
+        if !cx.field_has_focus(field.area()) {
             let shown = field.text();
             if shown != saved_title {
                 field.set_text(cx, &saved_title);
             }
         }
         let org_field = self.ui.text_input(cx, ids!(org_name_input));
-        if !cx.has_key_focus(org_field.area()) && org_field.text() != saved_org {
+        if !cx.field_has_focus(org_field.area()) && org_field.text() != saved_org {
             org_field.set_text(cx, &saved_org);
         }
     }
@@ -1768,7 +1768,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 .text_input(cx, ids!(snack_secs_input))
                 .set_empty_text(cx, ph);
             let field = self.ui.text_input(cx, ids!(snack_secs_input));
-            if !cx.has_key_focus(field.area()) {
+            if !cx.field_has_focus(field.area()) {
                 field.set_text(cx, &secs);
             }
             self.ui
@@ -1949,23 +1949,23 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
 
         let phone_field = self.ui.text_input(cx, ids!(wa_phone_id_input));
         phone_field.set_empty_text(cx, labels.0.clone());
-        if !cx.has_key_focus(phone_field.area()) && !is_client {
+        if !cx.field_has_focus(phone_field.area()) && !is_client {
             phone_field.set_text(cx, &pub_cfg.phone_number_id);
         }
         let token_field = self.ui.text_input(cx, ids!(wa_token_input));
         token_field.set_empty_text(cx, labels.1.clone());
         // Never paint the access token into the field.
-        if !cx.has_key_focus(token_field.area()) {
+        if !cx.field_has_focus(token_field.area()) {
             token_field.set_text(cx, "");
         }
         let tmpl = self.ui.text_input(cx, ids!(wa_template_input));
         tmpl.set_empty_text(cx, labels.2.clone());
-        if !cx.has_key_focus(tmpl.area()) && !is_client {
+        if !cx.field_has_focus(tmpl.area()) && !is_client {
             tmpl.set_text(cx, &pub_cfg.template_name);
         }
         let lang = self.ui.text_input(cx, ids!(wa_template_lang_input));
         lang.set_empty_text(cx, labels.3.clone());
-        if !cx.has_key_focus(lang.area()) && !is_client {
+        if !cx.field_has_focus(lang.area()) && !is_client {
             lang.set_text(cx, &pub_cfg.template_lang);
         }
         self.ui.button(cx, ids!(wa_save_btn)).set_text(cx, &labels.4);
@@ -2868,7 +2868,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .set_tip(&plain_display_text(&tip));
         let field = self.ui.text_input(cx, ids!(content_width_input));
         field.set_empty_text(cx, s("content_width_ph"));
-        if !cx.has_key_focus(field.area()) {
+        if !cx.field_has_focus(field.area()) {
             field.set_text(cx, &mm.to_string());
         }
         for (idle, on, choice, label) in [
@@ -3253,7 +3253,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         // While a box is being typed, the draft must already hold that text
         // so the picture and a save in the same moment agree.
         let size_in = self.ui.text_input(cx, ids!(bill_field_size_input));
-        if cx.has_key_focus(size_in.area())
+        if cx.field_has_focus(size_in.area())
             && let Ok(raw) = size_in.text().trim().parse::<u32>() {
                 let em = raw.clamp(print_share::KOT_EM_MIN, print_share::KOT_EM_MAX);
                 let mut st = app_state().lock().unwrap();
@@ -3267,7 +3267,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 }
             }
         let value_in = self.ui.text_input(cx, ids!(bill_field_value));
-        if cx.has_key_focus(value_in.area()) {
+        if cx.field_has_focus(value_in.area()) {
             self.commit_bill_field_value(cx);
         }
         let (draft, field, custom_id, shop, when, preview_source) = {
@@ -3443,7 +3443,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ] {
                 let input = self.ui.text_input(cx, id);
                 input.set_empty_text(cx, s(key));
-                if !cx.has_key_focus(input.area()) {
+                if !cx.field_has_focus(input.area()) {
                     input.set_text(cx, &if px == 0 { String::new() } else { px.to_string() });
                 }
             }
@@ -3565,7 +3565,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                     .view(cx, &[row, id!(col_header_box)])
                     .set_visible(cx, columns && draft.item_show_header);
                 hdr.set_empty_text(cx, s("slip_col_header"));
-                if !cx.has_key_focus(hdr.area()) {
+                if !cx.field_has_focus(hdr.area()) {
                     hdr.set_text(cx, header);
                 }
                 let c = *cols.get(col);
@@ -3581,7 +3581,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ] {
                     let input = self.ui.text_input(cx, &[row, child]);
                     input.set_empty_text(cx, s(key));
-                    if !cx.has_key_focus(input.area()) {
+                    if !cx.field_has_focus(input.area()) {
                         input.set_text(cx, &val);
                     }
                 }
@@ -3630,7 +3630,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ] {
                 let input = self.ui.text_input(cx, id);
                 input.set_empty_text(cx, s(key));
-                if !cx.has_key_focus(input.area()) {
+                if !cx.field_has_focus(input.area()) {
                     input.set_text(cx, val);
                 }
             }
@@ -3798,7 +3798,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             style.align == print_share::KotAlign::End,
         );
         let size = self.ui.text_input(cx, ids!(bill_field_size_input));
-        if !cx.has_key_focus(size.area()) {
+        if !cx.field_has_focus(size.area()) {
             size.set_text(cx, &style.size_em.to_string());
         }
         let value = self.ui.text_input(cx, ids!(bill_field_value));
@@ -3807,12 +3807,12 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui.view(cx, ids!(bill_value_row)).set_visible(cx, value_visible);
         if let Some(ref c) = custom_open {
             value.set_empty_text(cx, s("bill_custom_value_ph"));
-            if !cx.has_key_focus(value.area()) {
+            if !cx.field_has_focus(value.area()) {
                 value.set_text(cx, &c.text);
             }
         } else {
             value.set_empty_text(cx, field.value_hint().to_string());
-            if field.has_text() && !cx.has_key_focus(value.area()) {
+            if field.has_text() && !cx.field_has_focus(value.area()) {
                 value.set_text(cx, &draft.text(field));
             }
         }
@@ -4067,7 +4067,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .text_input(cx, ids!(std_size_input))
             .set_empty_text(cx, s("std_size_ph"));
         let field = self.ui.text_input(cx, ids!(std_size_input));
-        if !cx.has_key_focus(field.area()) {
+        if !cx.field_has_focus(field.area()) {
             field.set_text(cx, &format!("{}", em.round() as i64));
         }
     }
@@ -4088,7 +4088,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
 
     fn sync_kot_format_ui(&mut self, cx: &mut Cx) {
         let size_in = self.ui.text_input(cx, ids!(kot_field_size_input));
-        if cx.has_key_focus(size_in.area())
+        if cx.field_has_focus(size_in.area())
             && let Ok(raw) = size_in.text().trim().parse::<u32>() {
                 let em = raw.clamp(print_share::KOT_EM_MIN, print_share::KOT_EM_MAX);
                 let mut st = app_state().lock().unwrap();
@@ -4294,7 +4294,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .view(cx, ids!(kot_vis_chips))
             .set_visible(cx, !item_open || custom_open.is_some());
         let size_field = self.ui.text_input(cx, ids!(kot_field_size_input));
-        if !cx.has_key_focus(size_field.area()) {
+        if !cx.field_has_focus(size_field.area()) {
             size_field.set_text(cx, &field_style.size_em.to_string());
         }
         let title_open = custom_open.is_none() && style_field == print_share::KotStyleField::Title;
@@ -4306,7 +4306,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         if let Some(ref c) = custom_open {
             let input = self.ui.text_input(cx, ids!(kot_custom_value));
             input.set_empty_text(cx, s("bill_custom_value_ph"));
-            if !cx.has_key_focus(input.area()) {
+            if !cx.field_has_focus(input.area()) {
                 input.set_text(cx, &c.text);
             }
         }
@@ -4314,7 +4314,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         let set_box = |me: &mut Self, cx: &mut Cx, id: &[LiveId], hint: String, val: &str| {
             let input = me.ui.text_input(cx, id);
             input.set_empty_text(cx, hint);
-            if !cx.has_key_focus(input.area()) {
+            if !cx.field_has_focus(input.area()) {
                 input.set_text(cx, val);
             }
         };

@@ -192,6 +192,24 @@ fn set_view_flow(cx: &mut Cx, view: &ViewRef, flow: Flow) {
     view.redraw(cx);
 }
 
+/// Whether the person is typing in the field drawn at `area`. Ask this,
+/// never Makepad's `has_key_focus`, which only compares areas. A field
+/// that was never drawn (on a hidden view, or a screen not shown yet) has
+/// an empty area, and so does the focus when nothing holds it. So with
+/// nothing focused every undrawn field read as focused: a ticket line's
+/// hidden Unit @ and Applied were never filled and kept the "0" they are
+/// built with, and the next tap on the line's + or its name sold the dish
+/// at ₹0.
+trait FieldFocus {
+    fn field_has_focus(&self, area: Area) -> bool;
+}
+
+impl FieldFocus for Cx {
+    fn field_has_focus(&self, area: Area) -> bool {
+        !area.is_empty() && self.has_key_focus(area)
+    }
+}
+
 /// First line of a status / receipt message, kept short for the ticket.
 fn ticket_status_line(msg: &str) -> String {
     let msg = print_share::strip_kot_style_marks(msg);

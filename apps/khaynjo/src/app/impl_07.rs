@@ -693,6 +693,8 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
                     } else {
                         Some(index)
                     };
+                // A row opens with nothing typed in it yet.
+                st.row_typed = RowTyped::default();
                 None
             }
         };
@@ -974,7 +976,7 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
     fn apply_cart_total_from_input_inner(&mut self, cx: &mut Cx, report_errors: bool) {
         let total_field = self.ui.text_input(cx, ids!(cart_total_input));
         let text = total_field.text();
-        let field_focused = cx.has_key_focus(total_field.area());
+        let field_focused = cx.field_has_focus(total_field.area());
         let result = (|| -> Result<(), String> {
             let mut st = app_state().lock().unwrap();
             if st.cart.is_empty() {
@@ -1099,27 +1101,20 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
         self.sync_chrome(cx);
     }
 
-    /// Pull Unit @ / Applied / note from a ticket row into the cart before any
-    /// action that sync-paints (close, Cancel/NC/Move, ±, modifiers, pay, Send
-    /// KOT). Quiet — no status spam; caller syncs when needed.
+    /// Pull what was typed in the open ticket row (Unit @ / Applied / note)
+    /// into the cart before any action that sync-paints (close,
+    /// Cancel/NC/Move, ±, modifiers, pay, Send KOT). A closed row's fields,
+    /// and fields nobody typed in, are never read (see
+    /// `AppState::commit_row_texts`). Quiet — no status spam; caller syncs
+    /// when needed.
     fn commit_cart_row_fields(&mut self, cx: &mut Cx, index: usize, item: &WidgetRef) {
         let unit_text = item.text_input(cx, ids!(unit_price)).text();
         let total_text = item.text_input(cx, ids!(line_total)).text();
         let note_text = item.text_input(cx, ids!(note)).text();
-        let result = (|| -> Result<(), String> {
-            let mut st = app_state().lock().unwrap();
-            if index >= st.cart.lines.len() {
-                return Ok(());
-            }
-            let currency = st.locale.currency.clone();
-            let unit_minor = locale::parse_major_input(&unit_text, &currency)?;
-            st.cart.set_unit_price(index, Money(unit_minor))?;
-            let total_minor = locale::parse_major_input(&total_text, &currency)?;
-            st.cart.set_line_total(index, Money(total_minor))?;
-            st.cart.set_note(index, note_text)?;
-            st.persist_cart_line_pricing(index)?;
-            Ok(())
-        })();
+        let result = app_state()
+            .lock()
+            .unwrap()
+            .commit_row_texts(false, index, &unit_text, &total_text, &note_text);
         if let Err(e) = result {
             self.set_status(cx, e);
         }
@@ -1129,22 +1124,38 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
         let unit_text = item.text_input(cx, ids!(unit_price)).text();
         let total_text = item.text_input(cx, ids!(line_total)).text();
         let note_text = item.text_input(cx, ids!(note)).text();
-        let result = (|| -> Result<(), String> {
-            let mut st = app_state().lock().unwrap();
-            if index >= st.amend_cart.lines.len() {
-                return Ok(());
-            }
-            let currency = st.locale.currency.clone();
-            let unit_minor = locale::parse_major_input(&unit_text, &currency)?;
-            st.amend_cart.set_unit_price(index, Money(unit_minor))?;
-            let total_minor = locale::parse_major_input(&total_text, &currency)?;
-            st.amend_cart.set_line_total(index, Money(total_minor))?;
-            st.amend_cart.set_note(index, note_text)?;
-            Ok(())
-        })();
+        let result = app_state()
+            .lock()
+            .unwrap()
+            .commit_row_texts(true, index, &unit_text, &total_text, &note_text);
         if let Err(e) = result {
             self.set_status(cx, e);
         }
+    }
+
+    /// The text of a ticket row's field when the person presses Enter in it
+    /// or leaves it, if they typed in it since it was last applied. Typing
+    /// marks the field (`RowTyped`); a field left untouched gives `None`, so
+    /// leaving an Applied that still shows the total from before a new
+    /// Unit @ does not put that total back.
+    fn row_field_typed(
+        &mut self,
+        actions: &Actions,
+        row: usize,
+        field: RowField,
+        input: &TextInputRef,
+    ) -> Option<String> {
+        if input.changed(actions).is_some() {
+            app_state().lock().unwrap().row_typed.mark(row, field);
+        }
+        let text = if let Some((text, _)) = input.returned(actions) {
+            text
+        } else if input.key_focus_lost(actions) {
+            input.text()
+        } else {
+            return None;
+        };
+        app_state().lock().unwrap().row_typed.take(row, field).then_some(text)
     }
 
     /// Commit the open Order line from its widgets — for Take payment / Send

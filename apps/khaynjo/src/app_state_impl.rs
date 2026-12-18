@@ -162,6 +162,7 @@ impl AppState {
             menu_pick_rev: 0,
             line_action: None,
             open_cart_line: None,
+            row_typed: RowTyped::default(),
             cart_qty_busy: None,
             pending_cart_bump: None,
             cart_qty_timer: Timer::empty(),
@@ -1140,6 +1141,54 @@ impl AppState {
             }
         }
         lines
+    }
+
+    /// Unit @ / Applied / note as typed on ticket row `index`, into the cart
+    /// (with `amend`, into the sale being amended on Sales, which shares the
+    /// open row with Order). Two rules keep a dish's price:
+    /// - Only the open row shows its fields. A closed row's fields hold
+    ///   whatever they last showed, and a row never opened still holds the
+    ///   "0" it is built with. Reading those on a tap of a line's + or its
+    ///   name sold the dish at ₹0, and a sent table line also sent that ₹0
+    ///   to the shop's books.
+    /// - Only a field the person typed in is applied (`RowTyped`). The
+    ///   Applied total under a new Unit @ still shows the old total.
+    ///
+    /// Returns whether anything was applied.
+    fn commit_row_texts(
+        &mut self,
+        amend: bool,
+        index: usize,
+        unit: &str,
+        total: &str,
+        note: &str,
+    ) -> Result<bool, String> {
+        let len = if amend { self.amend_cart.lines.len() } else { self.cart.lines.len() };
+        if self.open_cart_line != Some(index) || index >= len {
+            return Ok(false);
+        }
+        let currency = self.locale.currency.clone();
+        let cart = if amend { &mut self.amend_cart } else { &mut self.cart };
+        let mut priced = false;
+        let mut applied = false;
+        // One mark at a time: a Unit @ that does not parse leaves the
+        // Applied and the note it was typed with for the next commit.
+        if self.row_typed.take(index, RowField::Unit) {
+            cart.set_unit_price(index, Money(locale::parse_major_input(unit, &currency)?))?;
+            priced = true;
+        }
+        if self.row_typed.take(index, RowField::Total) {
+            cart.set_line_total(index, Money(locale::parse_major_input(total, &currency)?))?;
+            priced = true;
+        }
+        if self.row_typed.take(index, RowField::Note) {
+            cart.set_note(index, note)?;
+            applied = true;
+        }
+        if priced && !amend {
+            self.persist_cart_line_pricing(index)?;
+        }
+        Ok(priced || applied)
     }
 
     /// Push Unit @ / Applied from the open cart row onto the running line

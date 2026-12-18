@@ -62,7 +62,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         for id in fields {
             let field = self.ui.text_input(cx, id);
             let area = field.area();
-            if !area.is_empty() && cx.has_key_focus(area) {
+            if cx.field_has_focus(area) {
                 self.dismiss_soft_keyboard(cx);
                 return;
             }
@@ -535,7 +535,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         for path in top_level {
             let field = self.ui.text_input(cx, path);
             let area = field.area();
-            if !area.is_empty() && cx.has_key_focus(area) {
+            if cx.field_has_focus(area) {
                 return true;
             }
         }
@@ -543,7 +543,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         for row in BILL_COL_ROWS.into_iter().chain(KOT_COL_ROWS) {
             for input in [id!(col_header), id!(col_width), id!(col_start), id!(col_end)] {
                 let area = self.ui.text_input(cx, &[row, input]).area();
-                if !area.is_empty() && cx.has_key_focus(area) {
+                if cx.field_has_focus(area) {
                     return true;
                 }
             }
@@ -567,7 +567,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
                 for field_id in [ids!(unit_price), ids!(line_total), ids!(note)] {
                     let field = item.text_input(cx, field_id);
                     let area = field.area();
-                    if !area.is_empty() && cx.has_key_focus(area) {
+                    if cx.field_has_focus(area) {
                         return true;
                     }
                 }

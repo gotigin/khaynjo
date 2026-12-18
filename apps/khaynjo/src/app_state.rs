@@ -371,6 +371,9 @@ struct AppState {
     /// The ticket line whose details (price, note, Cancel / NC / Move) are
     /// open. One at a time; every other line stays a single compact row.
     open_cart_line: Option<usize>,
+    /// Which of the open line's fields the person typed in: only those are
+    /// applied (see `RowTyped`).
+    row_typed: RowTyped,
     /// Order −/+ busy chrome: `(line_index, removing)`. Progress + Cancel
     /// replace the stepper until the deferred bump finishes or Cancel.
     cart_qty_busy: Option<(usize, bool)>,

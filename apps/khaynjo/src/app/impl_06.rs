@@ -3678,7 +3678,7 @@ impl App {
             if clear_host {
                 field.set_text(cx, "");
             } else if let Some(host) = fill_host
-                && (field.text().trim().is_empty() || !cx.has_key_focus(field.area())) {
+                && (field.text().trim().is_empty() || !cx.field_has_focus(field.area())) {
                     field.set_text(cx, &host);
                 }
         }

@@ -434,7 +434,7 @@ impl Widget for CartList {
                         .set_text(cx, &applied.format_localized(&currency, &fiscal));
                     item.view(cx, ids!(details)).set_visible(cx, open_idx == Some(item_id));
                     let price_input = item.text_input(cx, ids!(unit_price));
-                    if !cx.has_key_focus(price_input.area()) {
+                    if !cx.field_has_focus(price_input.area()) {
                         let price_text =
                             locale::format_major_input_ex(
                                 line.unit_price.paise(),
@@ -448,7 +448,7 @@ impl Widget for CartList {
                     let line_total_input = item.text_input(cx, ids!(line_total));
                     // Never rewrite while focused — empty/"0" mid-edit must stay
                     // editable (same rule as unit price / note).
-                    if !cx.has_key_focus(line_total_input.area()) {
+                    if !cx.field_has_focus(line_total_input.area()) {
                         let applied_text =
                             locale::format_major_input_ex(
                                 applied.paise(),
@@ -460,7 +460,7 @@ impl Widget for CartList {
                         }
                     }
                     let note_input = item.text_input(cx, ids!(note));
-                    if !cx.has_key_focus(note_input.area()) && note_input.text() != line.note {
+                    if !cx.field_has_focus(note_input.area()) && note_input.text() != line.note {
                         note_input.set_text(cx, &line.note);
                     }
                     let mods = products

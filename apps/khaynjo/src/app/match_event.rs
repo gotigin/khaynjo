@@ -5234,26 +5234,20 @@ impl MatchEvent for App {
             // Commit Unit @ / Applied / note before any close. A summary tap
             // while the field is focused used to run toggle→sync_chrome first,
             // paint the old model back into the input, then "apply" that stale
-            // text — looks like a revert for Owner and Waiter alike.
+            // text — looks like a revert for Owner and Waiter alike. Only
+            // fields typed in are applied (`row_field_typed`).
             let unit_input = item.text_input(cx, ids!(unit_price));
-            if let Some((text, _)) = unit_input.returned(actions) {
-                self.apply_cart_unit_price(cx, item_id, &text);
-            } else if unit_input.key_focus_lost(actions) {
-                let text = unit_input.text();
+            if let Some(text) = self.row_field_typed(actions, item_id, RowField::Unit, &unit_input) {
                 self.apply_cart_unit_price(cx, item_id, &text);
             }
             let line_total_input = item.text_input(cx, ids!(line_total));
-            if let Some((text, _)) = line_total_input.returned(actions) {
-                self.apply_cart_line_total(cx, item_id, &text);
-            } else if line_total_input.key_focus_lost(actions) {
-                let text = line_total_input.text();
+            if let Some(text) =
+                self.row_field_typed(actions, item_id, RowField::Total, &line_total_input)
+            {
                 self.apply_cart_line_total(cx, item_id, &text);
             }
             let note_input = item.text_input(cx, ids!(note));
-            if let Some((text, _)) = note_input.returned(actions) {
-                self.apply_cart_note(cx, item_id, &text);
-            } else if note_input.key_focus_lost(actions) {
-                let text = note_input.text();
+            if let Some(text) = self.row_field_typed(actions, item_id, RowField::Note, &note_input) {
                 self.apply_cart_note(cx, item_id, &text);
             }
             if item.button(cx, ids!(qty_busy_cancel)).clicked(actions) {
@@ -5423,21 +5417,9 @@ impl MatchEvent for App {
         let amend_widget = self.ui.widget(cx, ids!(amend_cart_list));
         let amend_list = amend_widget.portal_list(cx, ids!(list));
         for (item_id, item) in amend_list.items_with_actions(actions) {
+            // Only fields typed in are applied (`row_field_typed`).
             let unit_input = item.text_input(cx, ids!(unit_price));
-            if let Some((text, _)) = unit_input.returned(actions) {
-                let result = (|| -> Result<(), String> {
-                    let mut st = app_state().lock().unwrap();
-                    let currency = st.locale.currency.clone();
-                    let minor = locale::parse_major_input(&text, &currency)?;
-                    st.amend_cart.set_unit_price(item_id, Money(minor))?;
-                    Ok(())
-                })();
-                if let Err(e) = result {
-                    self.set_status(cx, e);
-                }
-                self.sync_chrome(cx);
-            } else if unit_input.key_focus_lost(actions) {
-                let text = unit_input.text();
+            if let Some(text) = self.row_field_typed(actions, item_id, RowField::Unit, &unit_input) {
                 let result = (|| -> Result<(), String> {
                     let mut st = app_state().lock().unwrap();
                     let currency = st.locale.currency.clone();
@@ -5451,20 +5433,9 @@ impl MatchEvent for App {
                 self.sync_chrome(cx);
             }
             let line_total_input = item.text_input(cx, ids!(line_total));
-            if let Some((text, _)) = line_total_input.returned(actions) {
-                let result = (|| -> Result<(), String> {
-                    let mut st = app_state().lock().unwrap();
-                    let currency = st.locale.currency.clone();
-                    let minor = locale::parse_major_input(&text, &currency)?;
-                    st.amend_cart.set_line_total(item_id, Money(minor))?;
-                    Ok(())
-                })();
-                if let Err(e) = result {
-                    self.set_status(cx, e);
-                }
-                self.sync_chrome(cx);
-            } else if line_total_input.key_focus_lost(actions) {
-                let text = line_total_input.text();
+            if let Some(text) =
+                self.row_field_typed(actions, item_id, RowField::Total, &line_total_input)
+            {
                 let result = (|| -> Result<(), String> {
                     let mut st = app_state().lock().unwrap();
                     let currency = st.locale.currency.clone();
@@ -5478,21 +5449,8 @@ impl MatchEvent for App {
                 self.sync_chrome(cx);
             }
             let note_input = item.text_input(cx, ids!(note));
-            if let Some((text, _)) = note_input.returned(actions) {
-                let result = (|| -> Result<(), String> {
-                    app_state().lock().unwrap().amend_cart.set_note(item_id, text)?;
-                    Ok(())
-                })();
-                if let Err(e) = result {
-                    self.set_status(cx, e);
-                }
-                self.sync_chrome(cx);
-            } else if note_input.key_focus_lost(actions) {
-                let text = note_input.text();
-                let result = (|| -> Result<(), String> {
-                    app_state().lock().unwrap().amend_cart.set_note(item_id, text)?;
-                    Ok(())
-                })();
+            if let Some(text) = self.row_field_typed(actions, item_id, RowField::Note, &note_input) {
+                let result = app_state().lock().unwrap().amend_cart.set_note(item_id, text);
                 if let Err(e) = result {
                     self.set_status(cx, e);
                 }
