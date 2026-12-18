@@ -224,6 +224,10 @@ pub enum RunningAction {
         table_id: String,
         kind: String,
     },
+    /// Someone went to the table: clear its open waiter calls.
+    ClearWaiterCall {
+        table_id: String,
+    },
     /// Unit @ and Applied on an open table line (counter Order desk).
     SetLinePricing {
         line_id: String,
@@ -237,6 +241,39 @@ pub enum RunningAction {
     },
 }
 
+impl RunningAction {
+    /// What the person asked the shop device for, in a few words — the
+    /// button's own words where it has one. An extra till names a refused
+    /// request by this ("Merge tables: That table is free …"), never by
+    /// what it would have said had the shop done it.
+    pub fn request_name(&self) -> &'static str {
+        match self {
+            Self::Cancel { .. } => "Cancel item",
+            Self::CancelBatch { .. } => "Cancel marked",
+            Self::Complimentary { on: true, .. } => "Complimentary item",
+            Self::Complimentary { on: false, .. } => "Charge again",
+            Self::MoveLines { .. } => "Move item",
+            Self::Split { .. } => "Split bill",
+            Self::MoveTable { .. } => "Move table",
+            Self::Merge { .. } => "Merge tables",
+            Self::PrintBill { .. } | Self::PrintCounterBill { .. } => "Print bill",
+            Self::TableReady { .. } => "Free table",
+            Self::SeatTable { .. } => "Seat guests",
+            Self::UndoBill { .. } => "Undo bill",
+            Self::BumpPending { .. } => "Change quantity",
+            Self::SeatPending { .. } => "Order to table",
+            Self::ReseatPending { .. } => "Change table",
+            Self::FireCourse { .. } => "Fire course",
+            Self::HoldLine { held: true, .. } => "Hold item",
+            Self::HoldLine { held: false, .. } => "Unhold item",
+            Self::WaiterCall { .. } => "Call waiter",
+            Self::ClearWaiterCall { .. } => "Clear waiter call",
+            Self::SetLinePricing { .. } => "Change price",
+            Self::SetLineStation { .. } => "Choose kitchen",
+        }
+    }
+}
+
 /// Light till writes that already live in the open cart. Full `reload_all` +
 /// `load_table_cart` after these froze −/+ for seconds (UI looked dead, then
 /// jumped). Callers bump the cart locally and refresh floor lists only.
@@ -247,6 +284,9 @@ pub fn running_action_skips_full_reload(action: &RunningAction) -> bool {
             | RunningAction::SetLineStation { .. }
             | RunningAction::BumpPending { .. }
             | RunningAction::HoldLine { .. }
+            // A waiter call only marks the table's tile.
+            | RunningAction::WaiterCall { .. }
+            | RunningAction::ClearWaiterCall { .. }
             // Print bill only bumps table state + running lines — not the whole menu.
             | RunningAction::PrintBill { .. }
             | RunningAction::PrintCounterBill { .. }
@@ -279,6 +319,15 @@ mod running_action_reload_tests {
             station_id: String::new(),
         }));
         assert!(running_action_skips_full_reload(&RunningAction::PrintBill {
+            table_id: "t1".into(),
+        }));
+        // A waiter call only marks the table's tile: the floor list
+        // refreshes, the open order and the menu stay as they are.
+        assert!(running_action_skips_full_reload(&RunningAction::WaiterCall {
+            table_id: "t1".into(),
+            kind: "service".into(),
+        }));
+        assert!(running_action_skips_full_reload(&RunningAction::ClearWaiterCall {
             table_id: "t1".into(),
         }));
         assert!(!running_action_skips_full_reload(&RunningAction::Cancel {
@@ -1824,6 +1873,10 @@ pub fn apply_running_action(
         }
         RunningAction::WaiterCall { table_id, kind } => {
             store.queue_waiter_call(table_id, kind, actor)?;
+            Ok(RunningDone::none())
+        }
+        RunningAction::ClearWaiterCall { table_id } => {
+            store.clear_waiter_calls(table_id, actor)?;
             Ok(RunningDone::none())
         }
         RunningAction::SetLinePricing {
@@ -4350,6 +4403,52 @@ mod tests {
         )
         .unwrap();
         assert!(old.approval_pin.is_empty());
+        let clear = serde_json::to_value(RunningAction::ClearWaiterCall { table_id: "t1".into() }).unwrap();
+        assert_eq!(clear, serde_json::json!({"action": "clear_waiter_call", "table_id": "t1"}));
+    }
+
+    /// An extra till's Floor is the Server's floor: the waiter a table is
+    /// assigned to (the Floor's waiter filter) and an open waiter call show
+    /// there too. A call answered from a tablet leaves every Floor, and the
+    /// tablet's own copy of the books cannot answer one by itself.
+    #[test]
+    fn a_tablets_floor_shows_the_servers_waiter_and_open_call() {
+        let (path, store, _) = lan_shop();
+        let owner = store.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
+        let waiter = store.list_staff().unwrap().into_iter().find(|s| s.name == "Wasim").unwrap();
+        let d1 = store.list_tables().unwrap().into_iter().find(|t| t.name == "D1").unwrap();
+        store.set_table_waiter(&d1.id, &waiter.id, &owner).unwrap();
+        store.seat_table(&d1.id, &owner).unwrap();
+        apply_running_action(
+            &store,
+            &waiter,
+            None,
+            &RunningAction::WaiterCall { table_id: d1.id.clone(), kind: "service".into() },
+        )
+        .unwrap();
+        let called_at = store.list_open_waiter_calls().unwrap()[0].created_at.clone();
+
+        let device_path = crate::test_dirs::run_root().join(format!("khaynjo-client-floor-{}.sqlite3", new_id()));
+        let device = Store::open_path(&device_path).unwrap();
+        device.prepare_as_client_terminal().unwrap();
+        device.set_device_role("client").unwrap();
+        apply_snapshot(&device, &build_snapshot(&store).unwrap()).unwrap();
+        let on_tablet = |device: &Store| device.list_tables().unwrap().into_iter().find(|t| t.id == d1.id).unwrap();
+        let seen = on_tablet(&device);
+        assert_eq!(seen.waiter_staff_id, waiter.id, "the waiter filter finds D1 on the tablet");
+        assert_eq!(seen.waiter_called_at, called_at, "the tablet's Floor shows the call");
+        assert!(device.clear_waiter_calls(&d1.id, &waiter).is_err(), "only the Server writes the books");
+
+        // Answered (the tablet's request, done on the Server): gone everywhere.
+        apply_running_action(&store, &waiter, None, &RunningAction::ClearWaiterCall { table_id: d1.id.clone() })
+            .unwrap();
+        assert!(store.list_open_waiter_calls().unwrap().is_empty());
+        apply_snapshot(&device, &build_snapshot(&store).unwrap()).unwrap();
+        assert!(on_tablet(&device).waiter_called_at.is_empty());
+        assert_eq!(on_tablet(&device).waiter_staff_id, waiter.id);
+        drop(device);
+        let _ = std::fs::remove_file(device_path);
+        let _ = std::fs::remove_file(path);
     }
 
     /// Marked cancel: one slip per kitchen for every dish cancelled together.

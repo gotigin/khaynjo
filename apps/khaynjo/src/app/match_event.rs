@@ -3372,6 +3372,22 @@ impl MatchEvent for App {
                     .selected_table_id
                     .clone()
                     .ok_or_else(|| "Open a table first".to_string())?;
+                // A table already calling: the same button answers it.
+                let called = st
+                    .tables
+                    .iter()
+                    .any(|t| t.id == tid && !t.waiter_called_at.is_empty());
+                if called {
+                    return match st.table_action(
+                        net::RunningAction::ClearWaiterCall { table_id: tid },
+                        "",
+                        "Waiter call cleared",
+                        phone::Follow::Refresh,
+                    )? {
+                        Acted::Sent => Ok("Clearing waiter call…".into()),
+                        Acted::Here(_) => Ok("Waiter call cleared".into()),
+                    };
+                }
                 match st.table_action(
                     net::RunningAction::WaiterCall {
                         table_id: tid,
@@ -3382,7 +3398,9 @@ impl MatchEvent for App {
                     phone::Follow::Refresh,
                 )? {
                     Acted::Sent => Ok("Calling waiter…".into()),
-                    Acted::Here(_) => Ok("Waiter call queued — open calls show under Local ops on the Floor".into()),
+                    Acted::Here(_) => Ok(
+                        "Waiter call queued — it shows on the table's Floor tile until someone clears it".into(),
+                    ),
                 }
             })();
             match result {
@@ -3952,6 +3970,8 @@ impl MatchEvent for App {
                             tapped = Some((table_idx, "print"));
                         } else if tile.button(cx, ids!(view_ico)).clicked(actions) {
                             tapped = Some((table_idx, "view"));
+                        } else if tile.button(cx, ids!(call_done)).clicked(actions) {
+                            tapped = Some((table_idx, "call"));
                         } else if tile.finger_up(actions).is_some_and(finger_up_is_tap) {
                             // Tap opens. Sideways press-drag (tiles / gaps /
                             // pads) scrolls after axis_lock ~8px and takes
@@ -4001,6 +4021,7 @@ impl MatchEvent for App {
                         ("act", Some(_)) => self.request_table_bill(cx, idx),
                         ("print", Some(_)) => self.print_floor_table_bill(cx, idx),
                         ("view", Some(_)) => self.view_floor_table_bill(cx, idx),
+                        ("call", Some(_)) => self.clear_table_waiter_call(cx, idx),
                         ("open", Some(_)) => self.open_table(cx, idx),
                         _ => {}
                     }

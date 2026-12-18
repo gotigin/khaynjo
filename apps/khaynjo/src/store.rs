@@ -2663,7 +2663,7 @@ impl Store {
         Ok(format!(
             "{venue} — day close ({day_label})\n\
              Sales: {sales}\n\
-             Lines: {lines}\n\
+             Items total: {lines}\n\
              Cash: {cash}\n\
              {digital}: {upi}\n\
              Card: {card}\n\
@@ -3167,6 +3167,7 @@ impl Store {
             paid_at: String::new(),
             floor_state: crate::domain::FloorState::Free,
             waiter_staff_id: String::new(),
+            waiter_called_at: String::new(),
             layout_x: 0.0,
             layout_y: 0.0,
             layout_w: 0.0,
@@ -3535,27 +3536,49 @@ impl Store {
     /// The Server's floor, as it is — none included (a counter shop): the
     /// device's own first-run tables must not linger as tables the Server
     /// does not have.
+    /// A device's copy of the Server's floor: every table as the Server has
+    /// it — its waiter (the Floor's waiter filter), its drawn place, and
+    /// the open waiter call it shows (one mirrored call per called table).
     pub fn replace_tables_from_sync(&self, tables: &[DiningTable]) -> Result<(), String> {
         self.conn
             .execute("DELETE FROM tables_dining", [])
             .map_err(|e| e.to_string())?;
+        self.conn
+            .execute("DELETE FROM waiter_calls", [])
+            .map_err(|e| e.to_string())?;
+        let branch = self.active_branch_id()?;
         for t in tables {
             self.conn
                 .execute(
-                    "INSERT INTO tables_dining(id, name, status, active_sale_id, branch_id, occupied_at, area, paid_at)
-                     VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+                    "INSERT INTO tables_dining(id, name, status, active_sale_id, branch_id, occupied_at, area, paid_at,
+                                               waiter_staff_id, layout_x, layout_y, layout_w, layout_h)
+                     VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
                     params![
                         t.id,
                         t.name,
                         t.status.as_str(),
                         t.active_sale_id,
-                        self.active_branch_id()?,
+                        branch,
                         t.occupied_at,
                         t.area,
-                        t.paid_at
+                        t.paid_at,
+                        t.waiter_staff_id,
+                        t.layout_x,
+                        t.layout_y,
+                        t.layout_w,
+                        t.layout_h
                     ],
                 )
                 .map_err(|e| e.to_string())?;
+            if !t.waiter_called_at.is_empty() {
+                self.conn
+                    .execute(
+                        "INSERT INTO waiter_calls(id, table_id, created_at, note)
+                         VALUES(?1, ?2, ?3, '')",
+                        params![format!("sync-{}", t.id), t.id, t.waiter_called_at],
+                    )
+                    .map_err(|e| e.to_string())?;
+            }
         }
         Ok(())
     }
@@ -12243,6 +12266,7 @@ impl Store {
                     paid_at: row.get(7)?,
                     floor_state: crate::domain::FloorState::Free,
                     waiter_staff_id: row.get(8).unwrap_or_default(),
+                    waiter_called_at: String::new(),
                     layout_x: row.get(9).unwrap_or(0.0),
                     layout_y: row.get(10).unwrap_or(0.0),
                     layout_w: row.get(11).unwrap_or(0.0),
@@ -12282,6 +12306,16 @@ impl Store {
             }) || t.running_total_paise > 0;
             t.floor_state =
                 crate::domain::FloorState::derive(t.status, &statuses, has_live_order);
+        }
+        // An open waiter call shows on its table (oldest first) until it is
+        // cleared or the guests leave.
+        for call in self.list_open_waiter_calls()? {
+            if let Some(t) = tables
+                .iter_mut()
+                .find(|t| t.id == call.table_id && t.waiter_called_at.is_empty())
+            {
+                t.waiter_called_at = call.created_at;
+            }
         }
         // Floor order: area by area, then D1, D2 … D10 (not D1, D10, D2).
         tables.sort_by(|a, b| {
@@ -14299,11 +14333,8 @@ fn kot_print_item_lines(summary: &str, table_label: &str, station_name: &str) ->
             body = rest;
         }
     }
-    body.split(", ")
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .map(str::to_string)
-        .collect()
+    // A dish's note or allergen list can hold ", " of its own.
+    crate::domain::kot_summary_dishes(body)
 }
 
 /// Turn `x1× Dish`, `2× Butter Naan`, `1.25 kg× Rice` into `name|qty`.
@@ -14318,119 +14349,10 @@ fn kot_line_to_name_qty(line: &str) -> String {
         }
         return line.to_string();
     }
-    if let Some((name, qty)) = split_leading_kot_qty(line) {
+    if let Some((name, qty)) = crate::domain::kot_dish_count(line) {
         return format!("{name}|{qty}");
     }
     line.to_string()
-}
-
-/// A qty glued to the front of a summary line: `x1× Name`, `2× Name`, `1.5 kg× Rice`.
-fn split_leading_kot_qty(line: &str) -> Option<(String, String)> {
-    let s = line.trim();
-    let mut rest = s;
-    for mark in ['x', 'X', '×', '✕'] {
-        if let Some(stripped) = rest.strip_prefix(mark) {
-            if stripped.starts_with(|c: char| c.is_ascii_digit()) {
-                rest = stripped;
-            }
-            break;
-        }
-    }
-    if !rest.starts_with(|c: char| c.is_ascii_digit()) {
-        return None;
-    }
-    let mut end = 0usize;
-    let mut seen_digit = false;
-    let mut seen_sep = false;
-    for (i, ch) in rest.char_indices() {
-        if ch.is_ascii_digit() {
-            seen_digit = true;
-            end = i + ch.len_utf8();
-        } else if (ch == '.' || ch == ',') && seen_digit && !seen_sep {
-            seen_sep = true;
-            end = i + ch.len_utf8();
-        } else {
-            break;
-        }
-    }
-    if !seen_digit {
-        return None;
-    }
-    let number = rest[..end].trim_end_matches(['.', ',']);
-    if number.is_empty() {
-        return None;
-    }
-    let after = rest[end..].trim_start();
-    let (unit, name) = take_kot_times(after)?;
-    let name = name.trim();
-    if name.is_empty() {
-        return None;
-    }
-    let qty = if unit.is_empty() {
-        number.to_string()
-    } else {
-        format!("{number} {unit}")
-    };
-    Some((name.to_string(), qty))
-}
-
-/// After the number: `× Name`, `x Name`, `kg× Name`, or `kg × Name`.
-fn take_kot_times(after: &str) -> Option<(String, String)> {
-    let after = after.trim_start();
-    if after.is_empty() {
-        return None;
-    }
-    if let Some(name) = strip_times_mark(after) {
-        let name = name.trim();
-        if name.is_empty() {
-            return None;
-        }
-        return Some((String::new(), name.to_string()));
-    }
-    let (token, tail) = match after.split_once(char::is_whitespace) {
-        Some((token, tail)) => (token, tail.trim_start()),
-        None => (after, ""),
-    };
-    if let Some((unit, glued)) = split_token_times(token) {
-        let name = if glued.is_empty() {
-            tail.to_string()
-        } else if tail.is_empty() {
-            glued
-        } else {
-            format!("{glued} {tail}")
-        };
-        if unit.is_empty() || name.trim().is_empty() {
-            return None;
-        }
-        return Some((unit, name));
-    }
-    if let Some(name) = strip_times_mark(tail) {
-        let name = name.trim();
-        if token.is_empty() || name.is_empty() {
-            return None;
-        }
-        return Some((token.to_string(), name.to_string()));
-    }
-    None
-}
-
-fn strip_times_mark(s: &str) -> Option<&str> {
-    for mark in ['×', '✕', 'x', 'X'] {
-        if let Some(rest) = s.strip_prefix(mark) {
-            return Some(rest);
-        }
-    }
-    None
-}
-
-fn split_token_times(token: &str) -> Option<(String, String)> {
-    let idx = token.find(['×', '✕', 'x', 'X'])?;
-    if idx == 0 {
-        return None;
-    }
-    let unit = token[..idx].to_string();
-    let glued = token[idx + token[idx..].chars().next()?.len_utf8()..].to_string();
-    Some((unit, glued))
 }
 
 #[cfg(test)]
@@ -14454,6 +14376,36 @@ mod kot_print_item_lines_tests {
         assert_eq!(kot_line_to_name_qty("2 x Tea"), "Tea|2");
         assert_eq!(kot_line_to_name_qty("1.25 kg× Rice"), "Rice|1.25 kg");
         assert_eq!(kot_line_to_name_qty("Butter Roti|x3"), "Butter Roti|3");
+    }
+
+    /// A note or an allergen list with a comma prints with its dish: the
+    /// slip split the list on every ", " and printed "no onion)" and
+    /// "dairy]" as dishes of their own.
+    #[test]
+    fn a_dishs_note_and_allergens_print_with_it() {
+        let lines = kot_print_item_lines(
+            "D1 · [Tandoor] 2× Naan, 1× Tikka (less spicy, no onion) [allergen: nuts, dairy], 1.25 kg× Rice",
+            "D1",
+            "Tandoor",
+        );
+        assert_eq!(
+            lines,
+            vec!["2× Naan", "1× Tikka (less spicy, no onion) [allergen: nuts, dairy]", "1.25 kg× Rice"]
+        );
+        let counter = kot_print_item_lines("[Bar] 2×Tea (less sugar, no ice), 1×Coffee", "", "Bar");
+        assert_eq!(counter, vec!["2×Tea (less sugar, no ice)", "1×Coffee"]);
+        assert_eq!(
+            kot_line_to_name_qty("1× Tikka (less spicy, no onion) [allergen: nuts, dairy]"),
+            "Tikka (less spicy, no onion) [allergen: nuts, dairy]|1"
+        );
+    }
+
+    /// An x inside a dish's name is not the count's mark.
+    #[test]
+    fn an_x_in_the_dishs_name_stays_in_the_name() {
+        assert_eq!(kot_line_to_name_qty("x1 Mexican Rice"), "Mexican Rice|1");
+        assert_eq!(kot_line_to_name_qty("2× Chicken Xacuti"), "Chicken Xacuti|2");
+        assert_eq!(kot_line_to_name_qty("1 kg x Mix Veg"), "Mix Veg|1 kg");
     }
 }
 

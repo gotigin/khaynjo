@@ -1723,7 +1723,11 @@ impl App {
                         // table to Bill, the paper did not come out.
                         if !mine.is_empty() && answer.follow == phone::Follow::BillText {
                             receipt = reply["text"].as_str().map(str::to_string);
-                            said = Some(st.shown(&format!("{} · {BILL_ON_TABLE_NO_PAPER}", mine.join("; "))));
+                            // The counter's own words for the same thing.
+                            said = Some(st.shown(&format!(
+                                "Bill not printed ({}) · {BILL_ON_TABLE_NO_PAPER}",
+                                mine.join("; ")
+                            )));
                             continue;
                         }
                         for problem in mine {
@@ -1775,15 +1779,17 @@ impl App {
             st.lan_shown = phone::link_state();
         }
         if !paper.is_empty() {
-            // The printer's own words stay as they came.
-            let paper = format!("paper: {}", paper.join("; "));
+            // What did not print at the shop, in the person's language where
+            // the printer's words are a known message; else as they came.
+            let lang = app_state().lock().unwrap().locale.language.clone();
+            let paper = locale::shown_message(&lang, &format!("paper: {}", paper.join("; ")));
             let base = said.take().unwrap_or(locale::Shown {
                 english: String::new(),
                 text: String::new(),
             });
             said = Some(locale::Shown {
-                english: format!("{} · {paper}", base.english),
-                text: format!("{} · {paper}", base.text),
+                english: format!("{} · {}", base.english, paper.english),
+                text: format!("{} · {}", base.text, paper.text),
             });
         }
         // Reload outside the answer loop so a long SQL pass does not nest
@@ -4290,6 +4296,32 @@ impl App {
         match result {
             Ok(Acted::Here(_)) => self.set_status(cx, done),
             Ok(Acted::Sent) => self.set_status(cx, format!("{name} — sending…")),
+            Err(e) => self.set_status(cx, e),
+        }
+        self.sync_chrome(cx);
+    }
+
+    /// Someone went to the table: the ✓ on its Floor tile clears the call,
+    /// on every device.
+    fn clear_table_waiter_call(&mut self, cx: &mut Cx, item_id: usize) {
+        let table_id = app_state()
+            .lock()
+            .unwrap()
+            .tables
+            .get(item_id)
+            .map(|t| t.id.clone());
+        let Some(table_id) = table_id else {
+            return;
+        };
+        let result = app_state().lock().unwrap().table_action(
+            net::RunningAction::ClearWaiterCall { table_id },
+            "",
+            "Waiter call cleared",
+            phone::Follow::Refresh,
+        );
+        match result {
+            Ok(Acted::Here(_)) => self.set_status(cx, "Waiter call cleared"),
+            Ok(Acted::Sent) => self.set_status(cx, "Clearing waiter call…"),
             Err(e) => self.set_status(cx, e),
         }
         self.sync_chrome(cx);

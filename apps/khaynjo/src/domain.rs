@@ -695,6 +695,109 @@ pub fn format_kot_qty(qty_milli: i64, qty_whole: i64, unit_label: &str) -> Strin
     raw.strip_prefix('x').unwrap_or(&raw).to_string()
 }
 
+/// A kitchen ticket's dishes, one per entry, from the list its summary
+/// joins with ", " (`2× Dal (less spicy, no onion), 1× Chaas [allergen:
+/// nuts, dairy]`). A note or an allergen list can hold ", " too, so a comma
+/// splits only outside ( ) and [ ], and only before the next dish's count
+/// (`2×`, `2×Tea`, `1.25 kg×`, the older `x1 Dal`). The Kitchen card and the
+/// paper ticket both read the list through here.
+pub fn kot_summary_dishes(list: &str) -> Vec<String> {
+    let list = list.trim();
+    let mut dishes = Vec::new();
+    let mut depth = 0usize;
+    let mut start = 0usize;
+    for (i, ch) in list.char_indices() {
+        match ch {
+            '(' | '[' => depth += 1,
+            ')' | ']' => depth = depth.saturating_sub(1),
+            ',' if depth == 0
+                && list[i + 1..].starts_with(' ')
+                && kot_dish_count(&list[i + 2..]).is_some() =>
+            {
+                let dish = list[start..i].trim();
+                if !dish.is_empty() {
+                    dishes.push(dish.to_string());
+                }
+                start = i + 2;
+            }
+            _ => {}
+        }
+    }
+    let last = list[start..].trim();
+    if !last.is_empty() {
+        dishes.push(last.to_string());
+    }
+    dishes
+}
+
+/// One dish on a ticket as its name and its count: `2× Dal` → (`Dal`,
+/// `2`), `2×Tea`, `2 x Tea`, `1.25 kg× Rice` → (`Rice`, `1.25 kg`), with at
+/// most two unit words before the mark, `x1× Dal`, and the older `x1 Dal`
+/// (an x before the count is its mark, so nothing after it is). An x inside
+/// the dish's own name (`Mexican Rice`, `Mix Veg`, `Xacuti`) is never the
+/// mark, and text that does not start with a count (`no onion)`, `2 Rotis`
+/// with no mark) is no dish: `None`.
+pub fn kot_dish_count(text: &str) -> Option<(String, String)> {
+    let p = text.trim();
+    let (rest, led_by_x) = match p.strip_prefix(['x', 'X', '×', '✕']) {
+        Some(r) if r.starts_with(|c: char| c.is_ascii_digit()) => (r, true),
+        _ => (p, false),
+    };
+    let whole = rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len());
+    if whole == 0 {
+        return None;
+    }
+    let number_len = match rest[whole..].strip_prefix('.') {
+        Some(frac) => match frac.find(|c: char| !c.is_ascii_digit()).unwrap_or(frac.len()) {
+            0 => whole,
+            digits => whole + 1 + digits,
+        },
+        None => whole,
+    };
+    let number = &rest[..number_len];
+    let mut after = rest[number_len..].trim_start();
+    let mut unit: Vec<&str> = Vec::new();
+    loop {
+        if let Some(name) = after.strip_prefix(['×', '✕']) {
+            return kot_named_dish(name, number, &unit);
+        }
+        if led_by_x {
+            return kot_named_dish(after, number, &unit);
+        }
+        // A lone x between words marks the count too: `2 x Tea`, `1 kg x Rice`.
+        if let Some(name) = after.strip_prefix(['x', 'X'])
+            && name.starts_with(char::is_whitespace)
+        {
+            return kot_named_dish(name, number, &unit);
+        }
+        if unit.len() == 2 {
+            return None;
+        }
+        let word_end = after
+            .find(|c: char| c.is_whitespace() || c == '×' || c == '✕')
+            .unwrap_or(after.len());
+        let word = &after[..word_end];
+        if word.is_empty() || word.contains([',', '(', ')', '[', ']', '|']) {
+            return None;
+        }
+        unit.push(word);
+        after = after[word_end..].trim_start();
+    }
+}
+
+fn kot_named_dish(name: &str, number: &str, unit: &[&str]) -> Option<(String, String)> {
+    let name = name.trim();
+    if name.is_empty() {
+        return None;
+    }
+    let qty = if unit.is_empty() {
+        number.to_string()
+    } else {
+        format!("{number} {}", unit.join(" "))
+    };
+    Some((name.to_string(), qty))
+}
+
 /// One open bill for bill-wise (open-item) allocation: a credit sale
 /// (AR) or an on-account purchase (AP) and how much of it is still
 /// open after settlements linked to it plus the FIFO share of
@@ -3962,6 +4065,11 @@ pub struct DiningTable {
     /// Waiter section: staff id assigned to this table (empty = unassigned).
     #[serde(default)]
     pub waiter_staff_id: String,
+    /// When the oldest open waiter call on this table was made (RFC3339;
+    /// empty = nobody is waiting). Worked out on the Server, so every
+    /// device's Floor shows the same call until someone clears it.
+    #[serde(default)]
+    pub waiter_called_at: String,
     /// Optional drawn layout (0 = use grid).
     #[serde(default)]
     pub layout_x: f64,
@@ -4606,6 +4714,51 @@ pub struct CounterDraft {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A ticket's dish is its count and its name, in every way the store
+    /// has written one. An x inside the name is never the count's mark:
+    /// a cancelled "Mexican Rice" read "×1 Me  ican Rice" on the Kitchen card.
+    #[test]
+    fn a_ticket_dish_reads_its_count_and_its_name() {
+        let dish = |t: &str| kot_dish_count(t).map(|(name, qty)| format!("{qty} | {name}"));
+        assert_eq!(dish("2× Butter Naan").as_deref(), Some("2 | Butter Naan"));
+        assert_eq!(dish("2×Tea (less sugar)").as_deref(), Some("2 | Tea (less sugar)"));
+        assert_eq!(dish("2 x Tea").as_deref(), Some("2 | Tea"));
+        assert_eq!(dish("1.25 kg× Rice").as_deref(), Some("1.25 kg | Rice"));
+        assert_eq!(dish("1 kg x Mix Veg").as_deref(), Some("1 kg | Mix Veg"));
+        assert_eq!(dish("x1× ઈસી B.B.Q.").as_deref(), Some("1 | ઈસી B.B.Q."));
+        assert_eq!(dish("x1 Mexican Rice").as_deref(), Some("1 | Mexican Rice"));
+        assert_eq!(dish("x2 Mix Veg").as_deref(), Some("2 | Mix Veg"));
+        assert_eq!(dish("x1 X Burger").as_deref(), Some("1 | X Burger"));
+        assert_eq!(dish("3× Chicken Xacuti").as_deref(), Some("3 | Chicken Xacuti"));
+        for not_a_dish in ["D1", "65", "2×", "no onion)", "dairy]", "2 Rotis", "Rice combo", "2 big round Rotis", ""] {
+            assert_eq!(dish(not_a_dish), None, "{not_a_dish:?}");
+        }
+    }
+
+    /// A ticket lists its dishes with ", ", and a note or an allergen list
+    /// can hold ", " of its own: it stays with its dish, so the cook never
+    /// sees "no onion)" as a dish of its own.
+    #[test]
+    fn a_ticket_keeps_a_dishs_note_and_allergens_whole() {
+        assert_eq!(
+            kot_summary_dishes(
+                "2× Dal (less spicy, no onion), 1× Chaas [allergen: nuts, dairy], 1× Dal, Rice combo, 1.25 kg× Rice"
+            ),
+            vec![
+                "2× Dal (less spicy, no onion)",
+                "1× Chaas [allergen: nuts, dairy]",
+                "1× Dal, Rice combo",
+                "1.25 kg× Rice",
+            ]
+        );
+        assert_eq!(
+            kot_summary_dishes("1× Pizza (1× extra cheese, 2× olives), 2×Cola"),
+            vec!["1× Pizza (1× extra cheese, 2× olives)", "2×Cola"],
+            "a count inside a note is not a new dish"
+        );
+        assert_eq!(kot_summary_dishes("  "), Vec::<String>::new());
+    }
     use crate::fiscal::FiscalSettings;
 
     fn tea() -> Product {

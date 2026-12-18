@@ -507,12 +507,21 @@ impl Store {
         Ok(call)
     }
 
+    /// Calls nobody has cleared yet, oldest first — only for guests still
+    /// at the table: a call on a table since paid or freed, or made before
+    /// this seating started, belongs to guests who left and is never shown.
     pub fn list_open_waiter_calls(&self) -> Result<Vec<WaiterCall>, String> {
         let mut stmt = self
             .conn
             .prepare(
-                "SELECT id, table_id, created_at, note FROM waiter_calls
-                  WHERE cleared_at = '' ORDER BY created_at",
+                "SELECT w.id, w.table_id, w.created_at, w.note
+                   FROM waiter_calls w
+                   JOIN tables_dining t ON t.id = w.table_id
+                  WHERE w.cleared_at = ''
+                    AND t.status IN ('occupied', 'payment_pending')
+                    AND COALESCE(t.occupied_at, '') != ''
+                    AND w.created_at >= t.occupied_at
+                  ORDER BY w.created_at",
             )
             .map_err(|e| e.to_string())?;
         let rows = stmt
@@ -529,15 +538,39 @@ impl Store {
             .map_err(|e| e.to_string())
     }
 
-    pub fn clear_waiter_call(&self, call_id: &str, actor: &StaffMember) -> Result<(), String> {
+    /// Someone went to the table: every open call on it is answered.
+    /// Clearing a table with no open call (another device cleared it a
+    /// moment ago) changes nothing and is not an error.
+    pub fn clear_waiter_calls(&self, table_id: &str, actor: &StaffMember) -> Result<usize, String> {
         self.assert_server_writer("Clear waiter call")?;
-        self.conn
+        let n = self
+            .conn
             .execute(
-                "UPDATE waiter_calls SET cleared_at = ?2 WHERE id = ?1 AND cleared_at = ''",
-                params![call_id, Local::now().to_rfc3339()],
+                "UPDATE waiter_calls SET cleared_at = ?2 WHERE table_id = ?1 AND cleared_at = ''",
+                params![table_id, Local::now().to_rfc3339()],
             )
             .map_err(|e| e.to_string())?;
-        self.audit(actor, "waiter.clear", call_id)?;
+        if n > 0 {
+            self.audit(actor, "waiter.clear", table_id)?;
+        }
+        Ok(n)
+    }
+
+    /// Guests moved (or two tables merged): their open calls go with them.
+    /// A call shows only from its table's seating on, and a merge keeps the
+    /// other table's seating clock — a call older than that counts from
+    /// when that seating began, so it still shows.
+    pub(crate) fn move_waiter_calls(&self, from_table_id: &str, to_table_id: &str) -> Result<(), String> {
+        self.conn
+            .execute(
+                "UPDATE waiter_calls
+                    SET table_id = ?2,
+                        created_at = MAX(created_at, COALESCE(
+                            (SELECT occupied_at FROM tables_dining WHERE id = ?2), ''))
+                  WHERE table_id = ?1 AND cleared_at = ''",
+                params![from_table_id, to_table_id],
+            )
+            .map_err(|e| e.to_string())?;
         Ok(())
     }
 

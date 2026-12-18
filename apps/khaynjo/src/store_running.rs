@@ -1789,6 +1789,7 @@ impl Store {
                 params![from_table_id, TableStatus::Available.as_str()],
             )
             .map_err(|e| e.to_string())?;
+        self.move_waiter_calls(from_table_id, to_table_id)?;
         self.audit(
             actor,
             "table.move",
@@ -1859,6 +1860,7 @@ impl Store {
                 params![from_table_id, TableStatus::Available.as_str()],
             )
             .map_err(|e| e.to_string())?;
+        self.move_waiter_calls(from_table_id, into_table_id)?;
         self.audit(
             actor,
             "table.merge",
@@ -3505,6 +3507,66 @@ mod tests {
         s.move_running_lines(&[thali], &p1.id, &shop.waiter, None).unwrap();
         assert_eq!(shop.table("P1").running_total_paise, Money::from_rupees(200).paise());
         assert_eq!(shop.table("D2").running_total_paise, Money::from_rupees(60).paise());
+    }
+
+    /// "Call waiter" on D1: every device's Floor shows the call on D1 until
+    /// someone answers it. It goes with the guests when they move or join
+    /// another table, and never outlives them: once they pay, the next
+    /// guests at that table start with no call.
+    #[test]
+    fn a_waiter_call_shows_on_its_table_until_answered_and_leaves_with_the_guests() {
+        let shop = shop();
+        let s = &shop.store;
+        shop.kot("D1", &[(&shop.thali, 1)]);
+        let d1 = shop.table("D1");
+        assert!(d1.waiter_called_at.is_empty(), "nobody called yet");
+        let call = s.queue_waiter_call(&d1.id, "service", &shop.waiter).unwrap();
+        assert_eq!(shop.table("D1").waiter_called_at, call.created_at);
+        assert!(shop.table("D2").waiter_called_at.is_empty(), "only the table that called");
+
+        // Answered: the tile drops it. A second device answering a moment
+        // later changes nothing and is not an error.
+        assert_eq!(s.clear_waiter_calls(&d1.id, &shop.waiter).unwrap(), 1);
+        assert!(shop.table("D1").waiter_called_at.is_empty());
+        assert_eq!(s.clear_waiter_calls(&d1.id, &shop.waiter).unwrap(), 0);
+        assert!(s.list_open_waiter_calls().unwrap().is_empty());
+        let answered = s
+            .list_audit(100)
+            .unwrap()
+            .into_iter()
+            .filter(|a| a.action == "waiter.clear")
+            .count();
+        assert_eq!(answered, 1, "one answer, kept once in the audit");
+
+        // Called twice: the tile counts from the first; one answer clears both.
+        let first = s.queue_waiter_call(&d1.id, "service", &shop.waiter).unwrap();
+        s.queue_waiter_call(&d1.id, "service", &shop.waiter).unwrap();
+        assert_eq!(shop.table("D1").waiter_called_at, first.created_at);
+
+        // The guests move to D2: their call moves with them.
+        let d2 = shop.table("D2");
+        s.move_table(&d1.id, &d2.id, &shop.waiter, None).unwrap();
+        assert!(shop.table("D1").waiter_called_at.is_empty());
+        assert_eq!(shop.table("D2").waiter_called_at, first.created_at);
+
+        // They join D3, seated after they called: still waiting, still shown.
+        shop.kot("D3", &[(&shop.chaas, 1)]);
+        let d3 = shop.table("D3");
+        assert!(d3.occupied_at > first.created_at, "D3 sat down after the call");
+        s.merge_tables(&d2.id, &d3.id, &shop.waiter, None).unwrap();
+        assert!(shop.table("D2").waiter_called_at.is_empty());
+        assert_eq!(shop.table("D3").waiter_called_at, d3.occupied_at);
+        assert_eq!(s.list_open_waiter_calls().unwrap().len(), 2);
+
+        // They pay and leave without anyone answering: no call is left for
+        // the next guests at D3.
+        let draft = shop.bill_cart("D3").to_sale_draft().unwrap();
+        s.finalize_sale(&draft, PayMethod::Cash, Some(&d3.id), None, &shop.owner)
+            .unwrap();
+        assert!(shop.table("D3").waiter_called_at.is_empty());
+        s.seat_table(&d3.id, &shop.owner).unwrap();
+        assert!(shop.table("D3").waiter_called_at.is_empty(), "a call from the last guests");
+        assert!(s.list_open_waiter_calls().unwrap().is_empty());
     }
 
     #[test]

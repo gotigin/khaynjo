@@ -441,8 +441,18 @@ fn first_allowed_work_screen(st: &AppState) -> Screen {
 /// **Only** for money values — never feed labels, headings, counts, or prose.
 fn mask_sensitive_text(text: &str) -> String {
     text.chars()
-        .map(|c| if c.is_whitespace() { c } else { '●' })
+        .map(|c| if c.is_whitespace() || is_bidi_mark(c) { c } else { '●' })
         .collect()
+}
+
+/// An invisible direction mark (LRM, RLM, ALM, an embedding or an isolate).
+/// Right-to-left packs start a phrase with RLM (`\u{200F}3 بل`, "3 bills"):
+/// it is no currency, and it stays put when a figure is masked.
+fn is_bidi_mark(c: char) -> bool {
+    matches!(
+        c,
+        '\u{200E}' | '\u{200F}' | '\u{061C}' | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}'
+    )
 }
 
 /// Show `text` or bullet-mask it. Prefer [`display_money`] at call sites.
@@ -482,6 +492,10 @@ fn split_trailing_count(v: &str) -> (&str, Option<&str>) {
 /// (`12:30`), prose (`3 parcels`), and invoice-like ids.
 fn looks_like_money_value(v: &str) -> bool {
     let (core, _) = split_trailing_count(v);
+    // Direction marks are invisible: `\u{200F}3` is a bare count, and a
+    // mark before or after a figure (`₹1,200.00\u{200F}`) leaves it money.
+    let core: String = core.chars().filter(|c| !is_bidi_mark(*c)).collect();
+    let core = core.as_str();
     if core.is_empty() {
         return false;
     }

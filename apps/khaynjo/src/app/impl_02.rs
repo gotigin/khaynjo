@@ -2900,7 +2900,15 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 self.ui.button(cx, ids!(split_evenly_btn)).set_text(cx, &st.t("split_evenly"));
                 self.ui.button(cx, ids!(fire_course_btn)).set_text(cx, &st.t("fire_course"));
                 self.ui.button(cx, ids!(hold_item_btn)).set_text(cx, &st.t("hold_item"));
-                self.ui.button(cx, ids!(waiter_call_btn)).set_text(cx, &st.t("waiter_call"));
+                let called = st
+                    .selected_table_id
+                    .as_ref()
+                    .and_then(|tid| st.tables.iter().find(|t| &t.id == tid))
+                    .is_some_and(|t| !t.waiter_called_at.is_empty());
+                self.ui.button(cx, ids!(waiter_call_btn)).set_text(
+                    cx,
+                    &st.t(if called { "waiter_call_clear" } else { "waiter_call" }),
+                );
                 self.ui.button(cx, ids!(split_go)).set_text(cx, &st.t("split_go"));
                 self.ui.button(cx, ids!(split_cancel)).set_text(cx, &st.t("cancel"));
                 let help = st.t("split_help").replace("{n}", &st.split_pick.len().to_string());

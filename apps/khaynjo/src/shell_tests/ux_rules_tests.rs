@@ -251,6 +251,116 @@ mod ux_rules_tests {
         assert_eq!(cook, "[Tandoor]\n×2  Butter Naan\n×1  Dal Fry");
     }
 
+    /// With amounts hidden, a Close day row still says how many bills it
+    /// counts, in every language: only the money is masked. A count written
+    /// like a price (`angu-3`) would be masked with it.
+    #[test]
+    fn hidden_amounts_keep_the_close_day_bill_counts() {
+        for lang in locale::LANGUAGES.iter().map(|l| l.code) {
+            for (section, row, count) in [
+                ("By order type", "Dine-in · 3 bills · ₹1,200.00", "3"),
+                ("By staff", "Counter · 1 bill · ₹100.00", "1"),
+            ] {
+                let read = locale::report_sub_row(lang, section, row);
+                let shown = mask_money_tokens(&read);
+                assert!(shown.contains(count), "{lang}: the bill count is masked: {read:?} → {shown:?}");
+                assert!(!shown.contains("00"), "{lang}: the money shows: {read:?} → {shown:?}");
+            }
+        }
+    }
+
+    /// A direction mark is not money. Right-to-left packs start a phrase
+    /// with RLM, and with amounts hidden Urdu's `\u{200F}3 بل` ("3 bills")
+    /// showed as `●● بل`: the mark passed for a currency sign. A mark after
+    /// a figure had the opposite effect: the figure stayed visible.
+    #[test]
+    fn direction_marks_are_not_money() {
+        assert!(!looks_like_money_value("\u{200F}3"));
+        assert!(looks_like_money_value("\u{200F}₹1,200.00"));
+        assert!(looks_like_money_value("₹1,200.00\u{200F}"));
+        assert_eq!(
+            mask_money_tokens("\u{200F}3 بل · ₹1,200.00\u{200F}"),
+            "\u{200F}3 بل · ●●●●●●●●●\u{200F}"
+        );
+    }
+
+    /// The Kitchen card reads tickets exactly as the store writes them. A
+    /// table's ticket is `D1 · [Tandoor] 2× Butter Naan, 1× Paneer Tikka
+    /// (less spicy, no onion) [allergen: nuts, dairy]`: the card showed "D1"
+    /// and then every dish on one line with a mangled count, because it
+    /// split on " · " only. A cancelled "Mexican Rice" read "×1 Me  ican
+    /// Rice": the x in the dish's name was taken for the count's mark.
+    #[test]
+    fn kitchen_card_reads_tickets_as_the_store_writes_them() {
+        let path = kumkaj_khaynjo::test_dirs::run_root()
+            .join(format!("khaynjo-kitchen-card-{}.sqlite3", new_id()));
+        let store = Store::open_path(&path).unwrap();
+        store.set_venue_mode(VenueMode::Restaurant).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        let tandoor = store.add_station("Tandoor").unwrap();
+        let mut naan = Product::new_basic(new_id(), "Butter Naan", Money::from_rupees(40));
+        naan.station_id = tandoor.id.clone();
+        let mut tikka = Product::new_basic(new_id(), "Paneer Tikka", Money::from_rupees(220));
+        tikka.station_id = tandoor.id.clone();
+        tikka.allergens = "nuts, dairy".into();
+        let rice = Product::new_basic(new_id(), "Mexican Rice", Money::from_rupees(150));
+        for p in [&naan, &tikka, &rice] {
+            store.upsert_product(p).unwrap();
+        }
+        let d1 = store.add_table_in_area("D1", "Dine In").unwrap();
+        let mut cart = Cart::default();
+        for p in [&naan, &naan, &tikka, &rice] {
+            cart.add_or_bump(p);
+        }
+        for line in &mut cart.lines {
+            if line.name != "Mexican Rice" {
+                line.station_id = tandoor.id.clone();
+            }
+            if line.name == "Paneer Tikka" {
+                line.note = "less spicy, no onion".into();
+            }
+        }
+        store.send_kot(&cart.to_kot_draft().unwrap(), Some(&d1.id), &owner).unwrap();
+        let card = |pick: &dyn Fn(&domain::KotTicket) -> bool| {
+            let kots = store.list_open_kots().unwrap();
+            let kot = kots.iter().find(|k| pick(k)).expect("ticket on the Kitchen screen");
+            kitchen_card_body(&kot.summary)
+        };
+        assert_eq!(
+            card(&|k| !k.is_cancel() && k.summary.contains("[Tandoor]")),
+            "D1\n[Tandoor]\n×2  Butter Naan\n×1  Paneer Tikka (less spicy, no onion) [allergen: nuts, dairy]"
+        );
+        assert_eq!(
+            card(&|k| !k.is_cancel() && !k.summary.contains("[Tandoor]")),
+            "D1\n×1  Mexican Rice"
+        );
+
+        let order = store.running_order(&d1.id).unwrap().unwrap();
+        let line_id = |name: &str| order.live_lines().find(|l| l.name == name).unwrap().id.clone();
+        store
+            .cancel_running_line(&line_id("Mexican Rice"), None, "guest left", false, &owner, None)
+            .unwrap();
+        assert_eq!(
+            card(&|k| k.is_cancel()),
+            "D1\nCANCEL  ×1  Mexican Rice\nguest left"
+        );
+        store
+            .cancel_running_lines_batch(
+                &[line_id("Butter Naan"), line_id("Paneer Tikka")],
+                "out of stock",
+                false,
+                &owner,
+                None,
+            )
+            .unwrap();
+        assert_eq!(
+            card(&|k| k.is_cancel() && k.summary.contains("Naan")),
+            "D1\nCANCEL  ×2  Butter Naan\n×1  Paneer Tikka (less spicy, no onion)\nout of stock"
+        );
+        drop(store);
+        let _ = std::fs::remove_file(&path);
+    }
+
     /// Kitchen: the whole ticket card advances like its button. Without a
     /// cursor the View never hears the finger, so match_event's card tap
     /// was dead code and only the small button worked.

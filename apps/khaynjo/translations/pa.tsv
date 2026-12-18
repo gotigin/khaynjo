@@ -1666,7 +1666,7 @@ msg_holding_line	ਲਾਈਨ ਰੋਕ ਰਹੇ ਹਾਂ…
 msg_line_held_fire	ਲਾਈਨ ਰੋਕੀ — «ਕੋਰਸ ਭੇਜੋ» ਦਬਾਉਣ ਤੱਕ ਇਹ ਰਸੋਈ ਟਿਕਟ ਵਿੱਚ ਨਹੀਂ ਜਾਵੇਗੀ
 msg_waiter_call_queued	ਵੇਟਰ ਲਈ ਸੱਦਾ ਕਤਾਰ ਵਿੱਚ
 msg_calling_waiter	ਵੇਟਰ ਨੂੰ ਬੁਲਾ ਰਹੇ ਹਾਂ…
-msg_waiter_call_clear	ਵੇਟਰ ਲਈ ਸੱਦਾ ਕਤਾਰ ਵਿੱਚ — ਖੁੱਲ੍ਹੇ ਸੱਦੇ «ਫ਼ਲੋਰ» 'ਤੇ «ਸਥਾਨਕ ਕੰਮ» ਵਿੱਚ ਦਿਖਦੇ ਹਨ
+msg_waiter_call_clear	ਵੇਟਰ ਲਈ ਸੱਦਾ ਕਤਾਰ ਵਿੱਚ — ਜਦੋਂ ਤੱਕ ਕੋਈ ਇਸਨੂੰ ਹਟਾ ਨਾ ਦੇਵੇ, ਇਹ «ਫ਼ਲੋਰ» ਵਿੱਚ ਟੇਬਲ ਦੀ ਟਾਈਲ 'ਤੇ ਦਿਖੇਗਾ
 msg_ticket_gone	ਟਿਕਟ ਹੁਣ ਨਹੀਂ ਹੈ
 msg_ticket_moved_on	ਟਿਕਟ ਅੱਗੇ ਵਧ ਗਈ
 msg_only_unsent_held	ਸਿਰਫ਼ ਨਾ ਭੇਜੀਆਂ ਲਾਈਨਾਂ ਹੀ ਰੋਕੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ
@@ -1793,3 +1793,60 @@ msg_open_report_first	ਪਹਿਲਾਂ ਰਿਪੋਰਟ ਖੋਲ੍ਹੋ
 msg_csv_copied	CSV ਕਾਪੀ ਹੋ ਗਿਆ — ਆਪਣੀ ਸਪ੍ਰੈਡਸ਼ੀਟ ਵਿੱਚ ਪੇਸਟ ਕਰੋ
 msg_cloud_unreachable	ਖਾਇੰਜੋ ਕਲਾਊਡ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਰਹੀ — ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ
 msg_ap_paid	AP ਦੇ {amount} ਦਿੱਤੇ
+waiter_call_clear	ਵੇਟਰ ਸੱਦਾ ਹਟਾਓ
+tile_waiter_called	ਵੇਟਰ ਬੁਲਾਇਆ · {n} ਮਿੰਟ
+minutes_short	{n} ਮਿੰਟ
+msg_waiter_call_cleared	ਵੇਟਰ ਸੱਦਾ ਹਟਾਇਆ
+msg_clearing_waiter_call	ਵੇਟਰ ਸੱਦਾ ਹਟਾ ਰਹੇ ਹਾਂ…
+msg_req_cancel_item	ਆਈਟਮ ਰੱਦ ਕਰੋ
+msg_req_cancel_marked	ਨਿਸ਼ਾਨ ਰੱਦ
+msg_req_complimentary	ਆਈਟਮ ਮੁਫ਼ਤ ਕਰੋ
+msg_req_charge_again	ਫਿਰ ਚਾਰਜ ਕਰੋ
+msg_req_move_item	ਆਈਟਮ ਹਿਲਾਓ
+msg_req_split_bill	ਬਿੱਲ ਵੰਡੋ
+msg_req_move_table	ਟੇਬਲ ਸ਼ਿਫ਼ਟ ਕਰੋ
+msg_req_merge_tables	ਟੇਬਲ ਜੋੜੋ
+msg_req_print_bill	ਬਿੱਲ ਛਾਪੋ
+msg_req_free_table	ਟੇਬਲ ਖਾਲੀ ਕਰੋ
+msg_req_seat_guests	ਮਹਿਮਾਨ ਬਿਠਾਓ
+msg_req_undo_bill	ਬਿੱਲ ਵਾਪਸ ਲਓ
+msg_req_change_qty	ਮਾਤਰਾ ਬਦਲੋ
+msg_req_order_to_table	ਆਰਡਰ ਟੇਬਲ 'ਤੇ ਲਗਾਓ
+msg_req_change_table	ਟੇਬਲ ਬਦਲੋ
+msg_req_fire_course	ਕੋਰਸ ਭੇਜੋ
+msg_req_hold_item	ਆਈਟਮ ਰੋਕੋ
+msg_req_unhold_item	ਆਈਟਮ ਤੋਂ ਰੋਕ ਹਟਾਓ
+msg_req_call_waiter	ਵੇਟਰ ਬੁਲਾਓ
+msg_req_clear_waiter_call	ਵੇਟਰ ਸੱਦਾ ਹਟਾਓ
+msg_req_change_price	ਕੀਮਤ ਬਦਲੋ
+msg_req_choose_kitchen	ਰਸੋਈ ਚੁਣੋ
+dc_title	{venue} — ਦਿਨ ਬੰਦ ({day})
+dc_items_total	ਆਈਟਮਾਂ ਦਾ ਜੋੜ
+dc_credit_sales	ਅੱਜ ਦੀ {credit} ਵਿਕਰੀ
+dc_credit_owed	{credit} ਅਜੇ ਬਾਕੀ
+dc_tax_inclusive	ਵਿਕਰੀ ਵਿੱਚ ਸ਼ਾਮਲ {tax}
+dc_tax_exclusive	ਵੱਖਰਾ ਵਸੂਲਿਆ {tax}
+dc_till	ਹੱਥ ਵਿੱਚ ਨਕਦੀ (ਟਿੱਲ, ਸਾਰੀਆਂ ਦਰਜ ਐਂਟਰੀਆਂ ਸਮੇਤ)
+dc_rounding	ਰਾਊਂਡ ਆਫ਼
+dc_tips	ਟਿੱਪਾਂ (ਸਟਾਫ਼ ਦੀਆਂ, ਵਿਕਰੀ ਨਹੀਂ)
+dc_last_close	ਆਖਰੀ ਦਰਜ ਦਿਨ ਬੰਦ
+dc_no_close	ਅਜੇ ਕੋਈ ਦਿਨ ਬੰਦ ਦਰਜ ਨਹੀਂ ਹੋਇਆ।
+dc_cancelled_after_kot	KOT ਤੋਂ ਬਾਅਦ ਰੱਦ
+dc_complimentary	ਮੁਫ਼ਤ (NC)
+dc_by_staff	ਸਟਾਫ਼ ਅਨੁਸਾਰ
+dc_by_order_type	ਆਰਡਰ ਕਿਸਮ ਅਨੁਸਾਰ
+dc_by_hour	ਘੰਟੇ ਅਨੁਸਾਰ
+dc_deliveries_by	ਡਿਲਿਵਰੀ ਕਰਨ ਵਾਲੇ ਅਨੁਸਾਰ
+dc_top_items	ਸਭ ਤੋਂ ਵੱਧ ਵਿਕੀਆਂ ਆਈਟਮਾਂ
+dc_by_dish_group	ਪਕਵਾਨ ਸਮੂਹ ਅਨੁਸਾਰ
+dc_discounts	ਛੋਟਾਂ
+dc_schemes	ਸਕੀਮਾਂ
+dc_options_sold	ਵਿਕੇ ਵਿਕਲਪ (ਸਾਈਜ਼ ਅਤੇ ਟੌਪਿੰਗ)
+msg_shop_server_offline	ਦੁਕਾਨ ਦੇ ਸਰਵਰ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਰਹੀ — Wi‑Fi ਜਾਂਚੋ ਅਤੇ ਵੇਖੋ ਕਿ ਦੁਕਾਨ ਦਾ ਡਿਵਾਈਸ ਚਾਲੂ ਹੈ
+msg_reached_the_shop	{label} — ਦੁਕਾਨ ਤੱਕ ਪਹੁੰਚ ਗਿਆ
+msg_paper_note	ਕਾਗਜ਼: {problem}
+msg_bill_on_table_no_paper	ਟੇਬਲ ਹੁਣ «ਬਿੱਲ» 'ਤੇ ਹੈ; ਦੁਬਾਰਾ ਛਾਪਣ 'ਤੇ ਇਹ ਰੀਪ੍ਰਿੰਟ ਵਜੋਂ ਗਿਣਿਆ ਜਾਵੇਗਾ
+msg_bill_order_no_paper	ਆਰਡਰ ਹੁਣ «ਬਿੱਲ» 'ਤੇ ਹੈ; ਦੁਬਾਰਾ ਛਾਪਣ 'ਤੇ ਇਹ ਰੀਪ੍ਰਿੰਟ ਵਜੋਂ ਗਿਣਿਆ ਜਾਵੇਗਾ
+msg_no_bill_printer	ਬਿੱਲ ਨਹੀਂ ਛਪਿਆ — ਕੋਈ ਬਿੱਲ ਪ੍ਰਿੰਟਰ ਨਹੀਂ। ਸੈਟਿੰਗਾਂ → ਬਿੱਲ ਅਤੇ KOT ਫਾਰਮੈਟ → ਬਿੱਲ → ਬਿੱਲ ਦੇ ਪ੍ਰਿੰਟਰ
+dc_bills	{n} ਬਿੱਲ
+dc_one_bill	1 ਬਿੱਲ

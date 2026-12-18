@@ -1666,7 +1666,7 @@ msg_holding_line	Κράτηση γραμμής…
 msg_line_held_fire	Η γραμμή κρατήθηκε — δεν μπαίνει στο δελτίο κουζίνας μέχρι το «Στείλε το πιάτο»
 msg_waiter_call_queued	Η κλήση σερβιτόρου μπήκε σε αναμονή
 msg_calling_waiter	Κλήση σερβιτόρου…
-msg_waiter_call_clear	Η κλήση σερβιτόρου μπήκε σε αναμονή — οι ανοιχτές κλήσεις εμφανίζονται στις «Τοπικές εργασίες», στην οθόνη «Αίθουσα»
+msg_waiter_call_clear	Η κλήση σερβιτόρου μπήκε σε αναμονή — φαίνεται πάνω στο τραπέζι στην «Αίθουσα» μέχρι να την κλείσει κάποιος
 msg_ticket_gone	Το δελτίο δεν υπάρχει πλέον
 msg_ticket_moved_on	Το δελτίο προχώρησε
 msg_only_unsent_held	Μόνο γραμμές που δεν έχουν σταλεί μπορούν να κρατηθούν
@@ -1793,3 +1793,60 @@ msg_open_report_first	Ανοίξτε πρώτα μια αναφορά
 msg_csv_copied	Το CSV αντιγράφηκε — επικολλήστε το στο υπολογιστικό σας φύλλο
 msg_cloud_unreachable	Το cloud του Khaynjo δεν είναι προσβάσιμο — ελέγξτε τη σύνδεση στο διαδίκτυο
 msg_ap_paid	Έγινε πληρωμή AP {amount}
+waiter_call_clear	Κλείσιμο κλήσης σερβιτόρου
+tile_waiter_called	Κλήση σερβιτόρου · {n} λεπ.
+minutes_short	{n} λεπ.
+msg_waiter_call_cleared	Η κλήση σερβιτόρου έκλεισε
+msg_clearing_waiter_call	Κλείσιμο κλήσης σερβιτόρου…
+msg_req_cancel_item	Ακύρωση είδους
+msg_req_cancel_marked	Ακύρωση σημειωμένων
+msg_req_complimentary	Κέρασμα είδους
+msg_req_charge_again	Χρέωση ξανά
+msg_req_move_item	Μετακίνηση είδους
+msg_req_split_bill	Διαχωρισμός λογαριασμού
+msg_req_move_table	Μετακίνηση τραπεζιού
+msg_req_merge_tables	Συγχώνευση τραπεζιών
+msg_req_print_bill	Εκτύπωση λογαριασμού
+msg_req_free_table	Ελευθέρωση τραπεζιού
+msg_req_seat_guests	Τοποθέτηση επισκεπτών
+msg_req_undo_bill	Αναίρεση λογαριασμού
+msg_req_change_qty	Αλλαγή ποσότητας
+msg_req_order_to_table	Μεταφορά παραγγελίας σε τραπέζι
+msg_req_change_table	Αλλαγή τραπεζιού
+msg_req_fire_course	Στείλε το πιάτο
+msg_req_hold_item	Κράτηση είδους
+msg_req_unhold_item	Άρση κράτησης είδους
+msg_req_call_waiter	Κλήση σερβιτόρου
+msg_req_clear_waiter_call	Κλείσιμο κλήσης σερβιτόρου
+msg_req_change_price	Αλλαγή τιμής
+msg_req_choose_kitchen	Επιλογή κουζίνας
+dc_title	{venue} — κλείσιμο ημέρας ({day})
+dc_items_total	Σύνολο ειδών
+dc_credit_sales	Πωλήσεις με {credit} σήμερα
+dc_credit_owed	Ανεξόφλητο υπόλοιπο ({credit})
+dc_tax_inclusive	{tax} μέσα στις πωλήσεις
+dc_tax_exclusive	Είσπραξη {tax} εκτός τιμής
+dc_till	Μετρητά στο χέρι (ταμείο, όλες οι καταχωρίσεις)
+dc_rounding	Στρογγυλοποίηση
+dc_tips	Φιλοδωρήματα (προσωπικού, όχι πωλήσεις)
+dc_last_close	Τελευταίο καταχωρισμένο κλείσιμο
+dc_no_close	Δεν έχει καταχωριστεί ακόμη κλείσιμο ημέρας.
+dc_cancelled_after_kot	Ακυρωμένα μετά το KOT
+dc_complimentary	Κεράσματα (NC)
+dc_by_staff	Ανά υπάλληλο
+dc_by_order_type	Ανά τύπο παραγγελίας
+dc_by_hour	Ανά ώρα
+dc_deliveries_by	Διανομές ανά διανομέα
+dc_top_items	Δημοφιλέστερα είδη
+dc_by_dish_group	Ανά ομάδα πιάτου
+dc_discounts	Εκπτώσεις
+dc_schemes	Προσφορές
+dc_options_sold	Επιλογές που πουλήθηκαν (μεγέθη και προσθήκες)
+msg_shop_server_offline	Δεν υπάρχει σύνδεση με τον server του μαγαζιού — ελέγξτε το Wi‑Fi και αν η συσκευή του μαγαζιού είναι ανοιχτή
+msg_reached_the_shop	{label} — έφτασε στο μαγαζί
+msg_paper_note	χαρτί: {problem}
+msg_bill_on_table_no_paper	το τραπέζι είναι τώρα σε κατάσταση «Λογαριασμός»· αν τυπωθεί ξανά, μετράει ως επανεκτύπωση
+msg_bill_order_no_paper	η παραγγελία είναι τώρα σε κατάσταση «Λογαριασμός»· αν τυπωθεί ξανά, μετράει ως επανεκτύπωση
+msg_no_bill_printer	Ο λογαριασμός δεν τυπώθηκε — δεν υπάρχει εκτυπωτής λογαριασμού. Ρυθμίσεις → Μορφή λογαριασμού και KOT → Λογαριασμός → Εκτυπωτές για τον λογαριασμό
+dc_bills	{n} λογαριασμοί
+dc_one_bill	1 λογαριασμός

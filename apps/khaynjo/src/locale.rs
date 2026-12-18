@@ -2295,7 +2295,7 @@ fn en(key: &str) -> String {
         "msg_line_held_fire" => "Line held — it stays off the kitchen ticket until Fire course",
         "msg_waiter_call_queued" => "Waiter call queued",
         "msg_calling_waiter" => "Calling waiter…",
-        "msg_waiter_call_clear" => "Waiter call queued — open calls show under Local ops on the Floor",
+        "msg_waiter_call_clear" => "Waiter call queued — it shows on the table's Floor tile until someone clears it",
         "msg_ticket_gone" => "Ticket gone",
         "msg_ticket_moved_on" => "Ticket moved on",
         "msg_only_unsent_held" => "Only unsent lines can be held",
@@ -2429,6 +2429,76 @@ fn en(key: &str) -> String {
         // The shop paid a supplier what it owed (Parties → Pay AP). Its own
         // key: "{who} paid {amount}" would make the supplier the payer.
         "msg_ap_paid" => "AP paid {amount}",
+        // Floor: an open waiter call on its table's tile, and the button
+        // that answers it (the tile's ✓, or Table actions).
+        "waiter_call_clear" => "Clear waiter call",
+        "tile_waiter_called" => "Waiter called · {n} min",
+        // How long a table has been seated, or a kitchen ticket has waited.
+        "minutes_short" => "{n} min",
+        "msg_waiter_call_cleared" => "Waiter call cleared",
+        "msg_clearing_waiter_call" => "Clearing waiter call…",
+        // What an extra till asked the shop device for (a table action), as
+        // it names a request the shop turned down: "Merge tables: <why>".
+        // The button's own words where it has one.
+        "msg_req_cancel_item" => "Cancel item",
+        "msg_req_cancel_marked" => "Cancel marked",
+        "msg_req_complimentary" => "Complimentary item",
+        "msg_req_charge_again" => "Charge again",
+        "msg_req_move_item" => "Move item",
+        "msg_req_split_bill" => "Split bill",
+        "msg_req_move_table" => "Move table",
+        "msg_req_merge_tables" => "Merge tables",
+        "msg_req_print_bill" => "Print bill",
+        "msg_req_free_table" => "Free table",
+        "msg_req_seat_guests" => "Seat guests",
+        "msg_req_undo_bill" => "Undo bill",
+        "msg_req_change_qty" => "Change quantity",
+        "msg_req_order_to_table" => "Order to table",
+        "msg_req_change_table" => "Change table",
+        "msg_req_fire_course" => "Fire course",
+        "msg_req_hold_item" => "Hold item",
+        "msg_req_unhold_item" => "Unhold item",
+        "msg_req_call_waiter" => "Call waiter",
+        "msg_req_clear_waiter_call" => "Clear waiter call",
+        "msg_req_change_price" => "Change price",
+        "msg_req_choose_kitchen" => "Choose kitchen",
+        // Close day: the names of its rows, read in the person's language on
+        // the Close day card (`report_label`). {credit} is the shop's word
+        // for credit ("Udhaar"), {tax} its tax's ("GST"); "Items total" is what
+        // today's bill lines add up to, before rounding (an amount).
+        "dc_title" => "{venue} — day close ({day})",
+        "dc_items_total" => "Items total",
+        "dc_credit_sales" => "{credit} sales today",
+        "dc_credit_owed" => "{credit} still owed",
+        "dc_tax_inclusive" => "{tax} inclusive in sales",
+        "dc_tax_exclusive" => "{tax} exclusive collected",
+        "dc_till" => "Cash in hand (till, all recorded)",
+        "dc_rounding" => "Rounding",
+        "dc_tips" => "Tips (staff's, not sales)",
+        "dc_last_close" => "Last recorded close",
+        "dc_no_close" => "No day close recorded yet.",
+        "dc_cancelled_after_kot" => "Cancelled after KOT",
+        "dc_complimentary" => "Complimentary (NC)",
+        "dc_by_staff" => "By staff",
+        "dc_by_order_type" => "By order type",
+        "dc_by_hour" => "By hour",
+        "dc_deliveries_by" => "Deliveries by",
+        "dc_top_items" => "Top items",
+        "dc_by_dish_group" => "By dish group",
+        "dc_discounts" => "Discounts",
+        "dc_schemes" => "Schemes",
+        "dc_options_sold" => "Options sold (sizes & toppings)",
+        // An extra till: the shop device is out of reach; what a write did
+        // when it reached the shop; what did not print there.
+        "msg_shop_server_offline" => "Can't reach the shop's server — check the Wi‑Fi and that the shop device is on",
+        "msg_reached_the_shop" => "{label} — reached the shop",
+        "msg_paper_note" => "paper: {problem}",
+        "msg_bill_on_table_no_paper" => "the table is on Bill now; printing it again counts as a reprint",
+        "msg_bill_order_no_paper" => "the order is on Bill now; printing it again counts as a reprint",
+        "msg_no_bill_printer" => "Bill not printed — no bill printer. Settings → Bill & KOT format → Bill → Printers for the bill",
+        // How many bills a row under a Close day section counts.
+        "dc_bills" => "{n} bills",
+        "dc_one_bill" => "1 bill",
         _ => key,
     }
     .into()
@@ -2838,20 +2908,114 @@ const LIST_SEP: &str = " · ";
 /// A message whose own words hold " · " ("Billed {bill_no} · {summary}", or a
 /// staff label "Ahmed · Cashier" in a value) is not a list: its parts do not
 /// all read as one key.
+///
+/// Whole sentences joined the same way ("Bill not printed — no bill printer
+/// … · the table is on Bill now; …") read one at a time too: each part is a
+/// `msg_*` text with no holes, word for word.
 fn translate_list(lang: &str, index: &MessageIndex, msg: &str) -> Option<String> {
     if !msg.contains(LIST_SEP) {
         return None;
     }
-    let mut key = None;
+    let mut keys = Vec::new();
+    let mut sentences = true;
     let mut out = Vec::new();
     for part in msg.split(LIST_SEP) {
         let (pattern, _) = best_match(&index.english, part)?;
-        if *key.get_or_insert(pattern.key) != pattern.key {
-            return None;
-        }
+        sentences &= !pattern.parts.iter().any(|p| matches!(p, Part::Hole(_)));
+        keys.push(pattern.key);
         out.push(translate_message(lang, index, part, 2)?);
     }
-    Some(out.join(LIST_SEP))
+    let like = keys.iter().all(|k| *k == keys[0]);
+    (like || sentences).then(|| out.join(LIST_SEP))
+}
+
+/// Keys whose English names a Close day row ("Sales", "{credit} still
+/// owed", "Top items") — the only words [`report_label`] reads a row
+/// against, so no other line of a report is taken for one of them.
+const REPORT_LABEL_KEYS: &[&str] = &[
+    "dc_title",
+    "sales",
+    "dc_items_total",
+    "cash",
+    "card",
+    "dc_credit_sales",
+    "dc_credit_owed",
+    "lane_declared_label",
+    "lane_owner_label",
+    "dc_tax_inclusive",
+    "dc_tax_exclusive",
+    "bank_net_today",
+    "bank_balance",
+    "dc_till",
+    "dc_rounding",
+    "dc_tips",
+    "dc_last_close",
+    "dc_no_close",
+    "dc_cancelled_after_kot",
+    "dc_complimentary",
+    "dc_by_staff",
+    "dc_by_order_type",
+    "dc_by_hour",
+    "dc_deliveries_by",
+    "dc_top_items",
+    "dc_by_dish_group",
+    "dc_discounts",
+    "dc_schemes",
+    "dc_options_sold",
+];
+
+/// A Close day row's name (or heading) in `lang`. The books write the
+/// report in English, on the shop device, for every till; each screen reads
+/// the names in its own language. A name that is not a Close day row's
+/// stays as written. The shop's own words in a name ({credit}, {tax}, the
+/// shop's name) are kept.
+pub fn report_label(lang: &str, label: &str) -> String {
+    static PATTERNS: std::sync::OnceLock<Vec<Pattern>> = std::sync::OnceLock::new();
+    let patterns = PATTERNS.get_or_init(|| {
+        REPORT_LABEL_KEYS.iter().map(|key| pattern(key, &en(key))).collect()
+    });
+    let Some((found, values)) = best_match(patterns, label) else {
+        return label.to_string();
+    };
+    let values: Vec<(&str, String)> = hole_names(&found.parts)
+        .zip(values)
+        .map(|(name, value)| (name, value.to_string()))
+        .collect();
+    fill(&t(lang, found.key), &values)
+}
+
+/// A row under a Close day section heading ("Dine-in · 3 bills · ₹1,200")
+/// in `lang`: its bill count, and under "By order type" the order type's
+/// name. What the shop named itself (staff, dishes, groups, discounts,
+/// schemes) stays as written — a staff login called "Counter" is a person,
+/// not an order type. `section` is the heading's English.
+pub fn report_sub_row(lang: &str, section: &str, row: &str) -> String {
+    const ORDER_TYPES: [&str; 4] = ["counter", "dine_in", "takeaway", "delivery"];
+    static COUNTS: std::sync::OnceLock<Vec<Pattern>> = std::sync::OnceLock::new();
+    let counts = COUNTS.get_or_init(|| ["dc_bills", "dc_one_bill"].iter().map(|key| pattern(key, &en(key))).collect());
+    let by_type = section == en("dc_by_order_type");
+    row.split(" · ")
+        .enumerate()
+        .map(|(i, part)| {
+            if i == 0
+                && by_type
+                && let Some(key) = ORDER_TYPES.iter().find(|key| en(key) == part)
+            {
+                return t(lang, key);
+            }
+            match best_match(counts, part) {
+                Some((found, values)) => {
+                    let values: Vec<(&str, String)> = hole_names(&found.parts)
+                        .zip(values)
+                        .map(|(name, value)| (name, value.to_string()))
+                        .collect();
+                    fill(&t(lang, found.key), &values)
+                }
+                None => part.to_string(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" · ")
 }
 
 /// The English of a message that arrives in the language of `index`.

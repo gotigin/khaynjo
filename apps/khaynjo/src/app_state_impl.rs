@@ -1179,7 +1179,8 @@ impl AppState {
     /// Run a table action where the books are: on the Server directly, or
     /// over the LAN from a paired device. Rights are checked by the Server
     /// either way. `done` is what to say once it is done; a device says it
-    /// when the Server's answer comes back.
+    /// when the Server's answer comes back. A refusal is said with the
+    /// request's own name, never with `done` ("Merged into T5: …").
     fn table_action(
         &mut self,
         action: net::RunningAction,
@@ -1189,13 +1190,14 @@ impl AppState {
     ) -> Result<Acted, String> {
         let actor = self.actor()?;
         if self.device_role == DeviceRole::Client {
+            let asked = action.request_name().to_string();
             self.lan_job(
                 "/running",
                 &net::RemoteRunningRequest {
                     approval_pin: approval_pin.trim().to_string(),
                     request: action,
                 },
-                done.to_string(),
+                asked,
                 done.to_string(),
                 follow,
                 false,

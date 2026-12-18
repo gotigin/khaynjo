@@ -101,11 +101,17 @@ mod tests {
         rust_files(&app.join("tests"), &mut files);
         assert!(files.len() > 10, "scanned {} files", files.len());
         let (mut bare_in_tests, mut ours_in_app, mut ours_in_tests) = (Vec::new(), Vec::new(), 0);
+        // Files only built for tests: `#[cfg(test)] #[path = "…"] mod …;`.
+        let test_only: Vec<PathBuf> = files
+            .iter()
+            .flat_map(|file| test_only_includes(file, &std::fs::read_to_string(file).unwrap_or_default()))
+            .collect();
         for file in &files {
             let rel = file.strip_prefix(app).unwrap_or(file);
-            let all_test = rel
-                .components()
-                .any(|c| matches!(c.as_os_str().to_str(), Some("shell_tests" | "tests")));
+            let all_test = test_only.contains(file)
+                || rel
+                    .components()
+                    .any(|c| matches!(c.as_os_str().to_str(), Some("shell_tests" | "tests")));
             let text = std::fs::read_to_string(file).unwrap_or_default();
             for (line, in_test) in code_hits(&text, all_test, bare) {
                 if in_test {
@@ -149,6 +155,29 @@ fn shared() { let _ = std::env::temp_dir(); }
         assert_eq!(code_hits(src, false, needle), want);
         let whole: Vec<_> = lines.into_iter().map(|l| (l, true)).collect();
         assert_eq!(code_hits(src, true, needle), whole);
+    }
+
+    /// A file `file` includes only when testing: `#[cfg(test)]` on the line
+    /// before `#[path = "x.rs"]` (the path is next to `file`).
+    fn test_only_includes(file: &Path, text: &str) -> Vec<PathBuf> {
+        let lines: Vec<&str> = text.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+        lines
+            .windows(2)
+            .filter(|pair| pair[0] == "#[cfg(test)]")
+            .filter_map(|pair| pair[1].strip_prefix("#[path = \"")?.strip_suffix("\"]"))
+            .map(|name| file.parent().unwrap_or(Path::new("")).join(name))
+            .collect()
+    }
+
+    #[test]
+    fn a_file_included_only_for_tests_is_test_code() {
+        let src = "#[cfg(test)]\n#[path = \"locale_messages_tests.rs\"]\nmod messages_tests;\n\n#[path = \"store_sms.rs\"]\nmod sms;\n";
+        let found = test_only_includes(Path::new("src/locale.rs"), src);
+        assert_eq!(found, vec![PathBuf::from("src/locale_messages_tests.rs")]);
+        let app = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let locale = app.join("src/locale.rs");
+        let real = test_only_includes(&locale, &std::fs::read_to_string(&locale).unwrap());
+        assert!(real.contains(&app.join("src/locale_messages_tests.rs")), "{real:?}");
     }
 
     fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {

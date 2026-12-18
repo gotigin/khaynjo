@@ -147,11 +147,16 @@ impl Widget for KitchenList {
                     // KOT number first (kitchens call tickets by number); a
                     // cancel slip says so before anything else; who sent it.
                     let number = if kot.kot_no > 0 { format!("#{} · ", kot.kot_no) } else { String::new() };
-                    let cancel = if kot.is_cancel() { "✕ CANCEL · " } else { "" };
+                    let cancel = if kot.is_cancel() {
+                        format!("✕ {} · ", locale::t(&lang, "kot_cancelled"))
+                    } else {
+                        String::new()
+                    };
                     let by = if kot.created_by.is_empty() { String::new() } else { format!(" · {}", kot.created_by) };
+                    let waited = locale::t(&lang, "minutes_short").replace("{n}", &mins.to_string());
                     item.label(cx, ids!(kotcard.title)).set_text(
                         cx,
-                        &format!("{cancel}{number}{station} · {mins} min{by}"),
+                        &format!("{cancel}{number}{station} · {waited}{by}"),
                     );
                     // One dish per line for the cook. Label max_lines + card
                     // height cap the draw; full text stays on the store /

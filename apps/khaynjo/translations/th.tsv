@@ -1666,7 +1666,7 @@ msg_holding_line	กำลัง​พัก​รายการ…
 msg_line_held_fire	พัก​รายการ​แล้ว — รายการ​นี้​จะ​ไม่​อยู่​ใน​ใบสั่ง​ครัว​จนกว่า​จะ​กด «ส่ง​คอร์ส»
 msg_waiter_call_queued	บันทึก​การ​เรียก​พนักงาน​แล้ว
 msg_calling_waiter	กำลัง​เรียก​พนักงาน…
-msg_waiter_call_clear	บันทึก​การ​เรียก​พนักงาน​แล้ว — การ​เรียก​ที่​ยัง​ค้าง​อยู่​จะ​แสดง​ใน «งาน​ใน​ร้าน» ใน​หน้า «ห้อง​อาหาร»
+msg_waiter_call_clear	บันทึก​การ​เรียก​พนักงาน​แล้ว — จะ​แสดง​ที่​โต๊ะ​นั้น​ใน​หน้า «ห้อง​อาหาร» จนกว่า​จะ​มี​คน​ปิด​การ​เรียก
 msg_ticket_gone	ไม่มี​ใบสั่ง​นี้​แล้ว
 msg_ticket_moved_on	ใบสั่ง​ไป​ขั้น​ตอน​ถัด​ไป​แล้ว
 msg_only_unsent_held	พัก​ได้​เฉพาะ​รายการ​ที่​ยัง​ไม่​ส่ง
@@ -1793,3 +1793,60 @@ msg_open_report_first	เปิด​รายงาน​ก่อน
 msg_csv_copied	คัด​ลอก CSV แล้ว — วาง​ใน​สเปรดชีต​ของ​คุณ
 msg_cloud_unreachable	ติด​ต่อ​คลา​วด์ Khaynjo ไม่​ได้ — ตรวจ​สอบ​การ​เชื่อม​ต่อ​อินเทอร์เน็ต
 msg_ap_paid	จ่าย AP {amount} แล้ว
+waiter_call_clear	ปิด​การ​เรียก​พนักงาน
+tile_waiter_called	เรียก​พนักงาน​แล้ว · {n} นาที
+minutes_short	{n} นาที
+msg_waiter_call_cleared	ปิด​การ​เรียก​พนักงาน​แล้ว
+msg_clearing_waiter_call	กำลัง​ปิด​การ​เรียก​พนักงาน…
+msg_req_cancel_item	ยกเลิก​รายการ
+msg_req_cancel_marked	ยกเลิก​ที่​ทำ​เครื่องหมาย
+msg_req_complimentary	ให้​รายการ​ฟรี
+msg_req_charge_again	คิด​เงิน​อีก​ครั้ง
+msg_req_move_item	ย้าย​รายการ
+msg_req_split_bill	แยก​บิล
+msg_req_move_table	ย้าย​โต๊ะ
+msg_req_merge_tables	รวม​โต๊ะ
+msg_req_print_bill	พิมพ์​บิล
+msg_req_free_table	คืน​โต๊ะ
+msg_req_seat_guests	จัด​ที่​นั่ง
+msg_req_undo_bill	ยกเลิก​บิล
+msg_req_change_qty	เปลี่ยน​ปริมาณ
+msg_req_order_to_table	ใส่​ออร์เด​อร์​ลง​โต๊ะ
+msg_req_change_table	เปลี่ยน​โต๊ะ
+msg_req_fire_course	ส่ง​คอร์ส
+msg_req_hold_item	พัก​รายการ
+msg_req_unhold_item	ยกเลิก​พัก​รายการ
+msg_req_call_waiter	เรียก​พนักงาน
+msg_req_clear_waiter_call	ปิด​การ​เรียก​พนักงาน
+msg_req_change_price	เปลี่ยน​ราคา
+msg_req_choose_kitchen	เลือก​ครัว
+dc_title	{venue} — ปิด​วัน ({day})
+dc_items_total	ยอด​รวม​รายการ
+dc_credit_sales	ยอด​ขาย {credit} วัน​นี้
+dc_credit_owed	{credit} ที่​ยัง​ค้าง​ชำระ
+dc_tax_inclusive	{tax} ที่​รวม​อยู่​ใน​ยอด​ขาย
+dc_tax_exclusive	{tax} ที่​เก็บ​เพิ่ม​จาก​ราคา
+dc_till	เงินสด​ใน​มือ (เคาน์เตอร์ ตาม​บันทึก​ทั้งหมด)
+dc_rounding	ปัดเศษ
+dc_tips	ทิป (ของ​พนักงาน ไม่ใช่​ยอด​ขาย)
+dc_last_close	การ​ปิด​วัน​ที่​บันทึก​ล่าสุด
+dc_no_close	ยัง​ไม่มี​การ​บันทึก​ปิด​วัน
+dc_cancelled_after_kot	ยกเลิก​หลัง​ส่ง KOT
+dc_complimentary	ให้​ฟรี (NC)
+dc_by_staff	ตามพ​นักงาน
+dc_by_order_type	ตาม​ประ​เภท​ออร์เด​อร์
+dc_by_hour	ตาม​ชั่วโมง
+dc_deliveries_by	การ​จัด​ส่ง​ตาม​ผู้​ส่ง
+dc_top_items	รายการ​ขาย​ดี
+dc_by_dish_group	ตาม​กลุ่ม​อาหาร
+dc_discounts	ส่วนลด
+dc_schemes	โปรโมชัน
+dc_options_sold	ตัว​เลือก​ที่​ขาย​ได้ (ขนาด​และ​ท็อป​ปิ้ง)
+msg_shop_server_offline	ติดต่อ​เซิร์ฟเวอร์​ของ​ร้าน​ไม่​ได้ — ตรวจ​สอบ Wi‑Fi และ​ดู​ว่า​เครื่อง​ของ​ร้าน​เปิด​อยู่
+msg_reached_the_shop	{label} — ถึง​ร้าน​แล้ว
+msg_paper_note	การ​พิมพ์: {problem}
+msg_bill_on_table_no_paper	โต๊ะ​นี้​อยู่​ใน​สถานะ «เช็ค​บิล» แล้ว หาก​พิมพ์​อีก​ครั้ง​จะ​นับ​เป็นการ​พิมพ์​ซ้ำ
+msg_bill_order_no_paper	ออร์เด​อร์​นี้​อยู่​ใน​สถานะ «เช็ค​บิล» แล้ว หาก​พิมพ์​อีก​ครั้ง​จะ​นับ​เป็นการ​พิมพ์​ซ้ำ
+msg_no_bill_printer	ไม่​ได้​พิมพ์​บิล — ไม่มี​เครื่องพิมพ์​สำหรับ​บิล การ​ตั้ง​ค่า → รูป​แบบ​บิล​และ KOT → บิล → เครื่องพิมพ์​สำหรับ​บิล
+dc_bills	บิล {n} ใบ
+dc_one_bill	บิล 1 ใบ

@@ -328,7 +328,7 @@ POS, F = free/open source).
 | Captain / waiter devices | I, G | **Have** (any Android or Windows device, LAN) | LAN | Competitors often require iPads or branded handhelds |
 | Pay at table on handheld | G | **Have** | LAN | Rights-gated Settle (Allowed/WithApproval); waiter preset Denied; no hard counter-only gate |
 | QR table ordering by guests | I (DotPe, Petpooja add-on), F (Odoo) | **Have** (LAN) / **Skipped** (Cloud mobile-data) | LAN (guest phone on restaurant Wi‑Fi) / Cloud (guest on mobile data) | `GET /t/{table}` + POST add on Server Wi‑Fi; mobile-data guests need Cloud later |
-| Waiter call / service request | I (Petpooja add-on) | **Have** | LAN | Table button queues call; Floor ops badge; clear on attend |
+| Waiter call / service request | I (Petpooja add-on) | **Have** | LAN | Call waiter on the table queues it; the table's Floor tile shows it and how long ago, on every till; the same button (Clear waiter call) or ✓ on the tile clears it; it moves and merges with the guests and ends with their visit (2026-12-18 — before, nothing on screen showed or cleared it) |
 | Token / order-ready display for takeaway | I, G | **Have** | LAN | `GET /tokens` HTML — ready takeaway tokens |
 | Self-order kiosk | F (Odoo), G | **Have** | LAN | `GET /kiosk` + `POST /kiosk_order` on LAN |
 
@@ -340,10 +340,10 @@ POS, F = free/open source).
 | Printer routes with fallback, test page | I, G | **Have** | LAN | Each station its own route |
 | Kitchen display: states New → Preparing → Ready → Done | I, G, F | **Have** | LAN | — |
 | All-day counts ("To cook now") | I, G | **Have** | LAN | — |
-| Cancel after KOT with reason, wastage, approver, cancel slip | I | **Have** | LAN | — |
+| Cancel after KOT with reason, wastage, approver, cancel slip | I | **Have** | LAN | The Kitchen card read a cancelled "Mexican Rice" as "×1 Me  ican Rice": an x in a dish's name was taken for the count's mark (fixed 2026-12-18) |
 | **Ticket timers / ageing colours, target prep times** | G | **Have** | LAN | Minutes since send; amber/red from station `target_prep_mins` (default 15 → 10/20) |
 | Recall / undo bump | G | **Have** | LAN | `recall_kot` Completed→Ready; Kitchen "Recently done"; LAN `POST /kot_recall` |
-| Allergen flags on items and KOT | F (Odoo notes), G | **Have** | Local | `allergens` on product; printed on KOT text |
+| Allergen flags on items and KOT | F (Odoo notes), G | **Have** | Local | `allergens` on product; printed on KOT text. The Kitchen card shows one dish per line, each with its note and allergens (2026-12-18 — before, a table's ticket showed every dish on one line, and on a counter ticket a note or allergen list with a comma split into lines of its own, on the card and on paper) |
 | Expo / pass screen (all stations, ready for service) | G | **Have** | LAN | `GET /expo` HTML — Ready across stations |
 
 ### 6.4 Menu, inventory, purchasing

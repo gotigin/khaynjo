@@ -321,6 +321,14 @@ struct ReportText {
     /// not selectable (DESIGN § Text selection: text inside a tap target).
     #[live]
     tappable: bool,
+    /// The Close day card: row names and headings read in the person's
+    /// language ([`locale::report_label`]), and so do the bill counts and
+    /// order types under its sections ([`locale::report_sub_row`]). A row's
+    /// eye (hide this amount)
+    /// keeps its English name, so a hidden amount stays hidden in any
+    /// language.
+    #[live]
+    translate_rows: bool,
 }
 
 impl Widget for ReportText {
@@ -336,14 +344,23 @@ impl Widget for ReportText {
             card.walk.height = Size::Fixed(estimate + 18.0);
         }
         let rows = self.rows.clone();
-        let (rtl, screen_hidden, keys_hidden, keys_peek) = {
+        let (rtl, screen_hidden, keys_hidden, keys_peek, lang) = {
             let st = app_state().lock().unwrap();
             (
                 locale::is_rtl(&st.locale.language),
                 st.amounts_screen_hidden,
                 st.amount_keys_hidden.clone(),
                 st.amount_keys_peek.clone(),
+                st.locale.language.clone(),
             )
+        };
+        let translate_rows = self.translate_rows;
+        let named = |text: &str| {
+            if translate_rows {
+                locale::report_label(&lang, text)
+            } else {
+                text.to_string()
+            }
         };
         let align_x = if rtl { 1.0 } else { 0.0 };
         let mut value_w = std::mem::take(&mut self.kv_value_w);
@@ -363,7 +380,7 @@ impl Widget for ReportText {
                     let item = match row {
                         ReportRow::Head(t) => {
                             let item = list.item(cx, item_id, id!(Head));
-                            set_report_label(cx, &item, ids!(head), t, align_x);
+                            set_report_label(cx, &item, ids!(head), &named(t), align_x);
                             item
                         }
                         ReportRow::Kv(k, v) => {
@@ -374,7 +391,7 @@ impl Widget for ReportText {
                                 (true, true) => id!(KvStackRtl),
                             };
                             let item = list.item(cx, item_id, template);
-                            set_report_label(cx, &item, ids!(row.k), k, align_x);
+                            set_report_label(cx, &item, ids!(row.k), &named(k), align_x);
                             let (core, _) = split_trailing_count(v);
                             let money = looks_like_money_value(core);
                             let eye = item.button(cx, ids!(row.eye));
@@ -412,20 +429,35 @@ impl Widget for ReportText {
                         }
                         ReportRow::Line(t) => {
                             let item = list.item(cx, item_id, id!(Line));
+                            let t = named(t);
                             let shown = if screen_hidden && t.chars().any(|c| c.is_ascii_digit()) {
-                                mask_money_tokens(t)
+                                mask_money_tokens(&t)
                             } else {
-                                t.clone()
+                                t
                             };
                             set_report_label(cx, &item, ids!(line), &shown, align_x);
                             item
                         }
                         ReportRow::Sub(t) => {
                             let item = list.item(cx, item_id, id!(Sub));
-                            let shown = if screen_hidden && t.chars().any(|c| c.is_ascii_digit()) {
-                                mask_money_tokens(t)
+                            let t = if translate_rows {
+                                // The heading it sits under, in English.
+                                let section = rows[..item_id]
+                                    .iter()
+                                    .rev()
+                                    .find_map(|r| match r {
+                                        ReportRow::Head(h) => Some(h.as_str()),
+                                        _ => None,
+                                    })
+                                    .unwrap_or("");
+                                locale::report_sub_row(&lang, section, t)
                             } else {
                                 t.clone()
+                            };
+                            let shown = if screen_hidden && t.chars().any(|c| c.is_ascii_digit()) {
+                                mask_money_tokens(&t)
+                            } else {
+                                t
                             };
                             set_report_label(cx, &item, ids!(line), &shown, align_x);
                             item
