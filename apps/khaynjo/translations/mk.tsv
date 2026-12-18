@@ -1531,7 +1531,7 @@ msg_pair_type_address	Внесете ја адресата на уредот н�
 msg_the_shop	продавницата
 msg_paired_with	Спарено со {name} — најавете се со својот PIN
 msg_pin_wait	Премногу погрешни PIN — почекајте {secs} сек. и обидете се повторно
-msg_pin_min_digits	Внесете најмалку 4 цифри, па притиснете OK
+msg_pin_min_digits	Внесете најмалку 4 цифри, па притиснете „Отклучи“
 msg_new_owner_pin_welcome	Новиот PIN на сопственикот е поставен — добредојдовте назад, {name}
 msg_checking_pin	Уредот на продавницата го проверува вашиот PIN…
 msg_offline_orders_wait	Нема мрежа — нарачките чекаат на овој уред додека не се врати Wi‑Fi
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Најавата со {provider} не беше д
 msg_not_allowed_order	Немате дозвола да примате нарачки
 msg_one_taken_off	Отстранета е една порција: {item}
 msg_taken_off_order	Отстрането од нарачката: {item}
-msg_item_added	Додадено: {item}
+msg_item_added	{item}: додадено
 msg_item_added_no_price	Додадено: {item} · сè уште нема цена — поставете ја во „Мени“
 msg_missing_item	Ставката веќе ја нема
-msg_table_add_items	{table} — додајте ставки и притиснете „Испрати KOT“ или „Печатете сметка за гости“ / „Земете плаќање“
-msg_table_tap_items	{table} — допрете ставки, па „Испрати KOT“
+msg_table_add_items	{table} — додајте ставки и испратете ги во кујната или притиснете „Печатете сметка за гости“ / „Земете плаќање“
+msg_table_tap_items	{table} — допрете ставки, па испратете ги во кујната
 msg_table_gone	Масата е отстранета
 msg_payment_pending	{table} — се чека плаќање. Наплатете на касата; масата се ослободува кога плаќањето ќе се запише
-msg_bill_request_for	Барање за сметка: {table}
+msg_bill_request_for	Барање сметка за {table}
 msg_asking_for_bill	{table} — ја бараме сметката од касата…
 msg_reprint_not_allowed	Немате дозвола повторно да ја печатите сметката — прашајте го сопственикот
 msg_print_bills_not_allowed	Немате дозвола да печатите сметки — прашајте го сопственикот
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Сметката е испечатена — напла�
 msg_printing_at_counter	Сметката се печати на касата…
 msg_bill_not_printed	Сметката не е испечатена ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — сè уште нема отворена сметка
-msg_bill_on_screen	Сметката е на екранот — испечатете ја од лентата со алатки кога ќе бидете подготвени
+msg_bill_on_screen	Сметката е на екранот — кога ќе бидете подготвени, испечатете ја преку иконата за печатач на картичката на масата
 msg_table_occupied	{table}: масата е зафатена, гостите се седнати
 msg_sending	{name} — се испраќа…
 msg_table_free	{table}: масата е слободна
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — сметката е поништена, мас�
 msg_waiting_to_send	{item} чека испраќање — ќе може да се смени откако ќе стигне до кујната
 msg_not_allowed_sell	Немате дозвола да продавате
 msg_cart_empty	Кошничката е празна
-msg_send_kot_then_pay	Прво испратете ги новите ставки во кујната („Испрати KOT“), па „Земете плаќање“
+msg_send_kot_then_pay	Прво испратете ги новите ставки во кујната, па притиснете „Земете плаќање“
 msg_nothing_to_charge_price	Нема што да се наплати — дајте им цена на овие ставки во „Мени“ или дозволете продажби од ₹0 во „Поставки“
 msg_nothing_to_charge_kot	Нема што да се наплати — испратете го KOT, па „Земете плаќање“ ќе ја затвори масата
 msg_closed_nothing_to_charge	{table}: затворено без наплата — масата е слободна
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Изберете клиент за да искорис
 msg_credit_needs_customer	Делот „На сметка“ бара клиент — внесете име или притиснете „Изберете“
 msg_payment_place	Плаќање {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} е зачувано — се испраќа до касата
-msg_billed	Наплатено {bill_no} · {summary}
+msg_billed	Сметката {bill_no} е платена · {summary}
 msg_customer_name_required	Потребно е име на клиентот
 msg_credit_customer	Клиент на кредит: {name}
 msg_added	Додадено: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Нема што да се искористи
 msg_till_redeem_cleared	Искористувањето на касата е исчистено
 msg_not_allowed_wallets	Немате дозвола да дополнувате паричници
 msg_not_allowed_vouchers	Немате дозвола да издавате ваучери
-msg_who_paid	{who}: платено {amount}
+msg_who_paid	Плаќање {amount} од {who}
 msg_who_settled_via	{who}: подмирено {amount} ({method})
 msg_who_saved_sending	{who}: {amount} е зачувано — се испраќа до касата
 msg_advance_held	Аванс {amount} ({method}) · вкупно аванс {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Поделено на посебни сметки: {n}
 msg_fired_course	Курс 1 е испратен во кујна
 msg_firing_course	Се испраќа курс 1 во кујна…
 msg_tap_line_first	Прво допрете ред од нарачката
-msg_line_not_on_order	Овој ред сè уште не е во нарачката на масата — прво притиснете „Испрати KOT“ или отворете ја масата
+msg_line_not_on_order	Овој ред сè уште не е во нарачката на масата — прво испратете го во кујната или отворете ја масата
 msg_line_held	Редот е задржан
 msg_holding_line	Се задржува редот…
-msg_line_held_fire	Редот е задржан — „Испрати KOT“ го прескокнува до „Испрати курс во кујна“
+msg_line_held_fire	Редот е задржан — нема да влезе во кујнскиот билет додека не притиснете „Испрати курс во кујна“
 msg_waiter_call_queued	Повикот за келнер е во редица
 msg_calling_waiter	Се повикува келнер…
-msg_waiter_call_clear	Повикот за келнер е во редица — исчистете го од операциите во „Трпезарија“
+msg_waiter_call_clear	Повикот за келнер е во редица — отворените повици се гледаат во делот „Локални операции“ на екранот „Трпезарија“
 msg_ticket_gone	Билетот веќе го нема
-msg_ticket_moved_on	Билетот веќе премина во следната фаза
+msg_ticket_moved_on	Билетот премина во следната фаза
 msg_only_unsent_held	Може да се задржат само неиспратени редови
 msg_missing_sale	Продажбата недостасува
 msg_sale_not_found	Продажбата не е пронајдена
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Откажано: {item} — кујната добива ли
 msg_charged_again	Повторно се наплаќа: {item}
 msg_complimentary	Бесплатно (NC): {item}
 msg_moved_to	Преместено на {table}: {item}
-msg_print_cancelled_for	Печатење на откажаните за {place}
-msg_print_again_for	Повторно печатење за {place}
-msg_send_kot_then_print	Прво испратете ги новите ставки во кујната („Испрати KOT“), па „Печатете сметка за гости“
+msg_print_cancelled_for	Печатење на ливче за откажување за {place}
+msg_print_again_for	Повторно печатење на KOT за {place}
+msg_send_kot_then_print	Прво испратете ги новите ставки во кујната, па притиснете „Печатете сметка за гости“
 msg_kot_on_its_way	Кујнскиот билет сè уште патува до уредот на продавницата — притиснете „Печатете сметка за гости“ кога ќе стигне
 msg_bill_printed_customer	Сметката е испечатена — наплатете кога клиентот ќе плаќа
 msg_merged_into	Споено со {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Изберете ставки за посебната см�
 msg_table_no_open_bill	Таа маса нема отворена сметка
 msg_leave_one_item	Оставете барем една ставка на оваа сметка
 msg_table_no_running	Таа маса нема тековна нарачка
-msg_table_running_merge	Таа маса е зафатена — за да споите две маси, користете го копчето за спојување
-msg_merge_into_running	Спојте со зафатена маса — или преместете на слободна
+msg_table_running_merge	Таа маса е зафатена — за да споите две маси, притиснете „Спојувајте се во него“
+msg_merge_into_running	Таа маса е слободна — притиснете „Преместете се овде“ или користете „Спојувајте се во него“ на зафатена маса
 msg_table_open_bill_settle	Оваа маса има отворена сметка — прво наплатете ја
 msg_nothing_on_table_bill	На сметката на оваа маса нема ништо
-msg_unsent_table	Јадења на оваа маса што сè уште не се во кујната: {unsent} — притиснете „Испрати KOT“ (или „Испрати курс во кујна“, или отстранете ги), па „Печатете сметка за гости“
+msg_unsent_table	Јадења на оваа маса што сè уште не се во кујната: {unsent} — испратете ги (или притиснете „Испрати курс во кујна“, или отстранете ги), па притиснете „Печатете сметка за гости“
 msg_nothing_on_bill	На оваа сметка нема ништо
-msg_unsent_order	Јадења во оваа нарачка што сè уште не се во кујната: {unsent} — притиснете „Испрати KOT“ (или отстранете ги), па „Печатете сметка за гости“
+msg_unsent_order	Јадења во оваа нарачка што сè уште не се во кујната: {unsent} — испратете ги (или отстранете ги), па притиснете „Печатете сметка за гости“
 msg_no_running_order_number	Нема тековна нарачка на која може да се даде број
 msg_amounts_negative	Износите не можат да бидат негативни
 msg_not_allowed_opening_cash	Немате дозвола да ја поставите почетната готовина
@@ -1792,3 +1792,4 @@ msg_item_not_found	Ставката не е пронајдена
 msg_open_report_first	Прво отворете извештај
 msg_csv_copied	CSV е копиран — залепете го во табелата
 msg_cloud_unreachable	Облакот на Khaynjo е недостапен — проверете ја интернет врската
+msg_ap_paid	Платено АП: {amount}

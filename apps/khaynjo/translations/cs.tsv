@@ -1531,7 +1531,7 @@ msg_pair_type_address	Zadejte adresu zařízení obchodu a jeho párovací kód
 msg_the_shop	obchodem
 msg_paired_with	Spárováno s {name} — přihlaste se svým PINem
 msg_pin_wait	Příliš mnoho chybných PINů — počkejte {secs} s a zkuste to znovu
-msg_pin_min_digits	Zadejte alespoň 4 číslice a pak klepněte na OK
+msg_pin_min_digits	Zadejte alespoň 4 číslice a pak klepněte na «Odemknout»
 msg_new_owner_pin_welcome	Nový PIN vlastníka nastaven — vítejte zpět, {name}
 msg_checking_pin	Obchod ověřuje váš PIN…
 msg_offline_orders_wait	Bez připojení — objednávky počkají na tomto zařízení, dokud se Wi‑Fi neobnoví
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Přihlášení přes {provider} nebylo povoleno: 
 msg_not_allowed_order	Nemáte oprávnění přijímat objednávky
 msg_one_taken_off	Odebrán jeden kus: {item}
 msg_taken_off_order	Odebráno z objednávky: {item}
-msg_item_added	Přidáno: {item}
+msg_item_added	{item}: přidáno
 msg_item_added_no_price	Přidáno: {item} · zatím nemá cenu — nastavte ji v části «Menu»
 msg_missing_item	Položka chybí
-msg_table_add_items	{table} — přidejte položky a klepněte na «Odeslat KOT», nebo na «Vytisknout účet» / «Přijměte platbu»
-msg_table_tap_items	{table} — klepněte na položky, pak na «Odeslat KOT»
+msg_table_add_items	{table} — přidejte položky a odešlete je do kuchyně, nebo klepněte na «Vytisknout účet» / «Přijměte platbu»
+msg_table_tap_items	{table} — klepněte na položky, pak je odešlete do kuchyně
 msg_table_gone	Stůl byl odstraněn
 msg_payment_pending	{table} — platba čeká. Přijměte ji u pultu; stůl se uvolní, jakmile se platba zapíše
-msg_bill_request_for	Žádost o účet: {table}
+msg_bill_request_for	Žádost o účet pro {table}
 msg_asking_for_bill	{table} — odesílání žádosti o účet na pult…
 msg_reprint_not_allowed	Nemáte oprávnění znovu tisknout účet — požádejte vlastníka
 msg_print_bills_not_allowed	Nemáte oprávnění tisknout účty — požádejte vlastníka
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Účet vytištěn — platbu přijměte, až hosté zapl
 msg_printing_at_counter	Tisk účtu u pultu…
 msg_bill_not_printed	Účet nebyl vytištěn ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — zatím žádný otevřený účet
-msg_bill_on_screen	Účet je na obrazovce — až budete chtít, vytiskněte ho z panelu nástrojů
+msg_bill_on_screen	Účet je na obrazovce — až budete chtít, vytiskněte ho ikonou tiskárny na kartě stolu
 msg_table_occupied	{table}: stůl obsazen — hosté sedí
 msg_sending	{name} — odesílání…
 msg_table_free	{table}: stůl je volný
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — účet vrácen zpět, stůl je znovu otevřený
 msg_waiting_to_send	{item} čeká na odeslání — změnit to půjde, jakmile to dorazí do kuchyně
 msg_not_allowed_sell	Nemáte oprávnění prodávat
 msg_cart_empty	Košík je prázdný
-msg_send_kot_then_pay	Nejprve pošlete nové položky do kuchyně («Odeslat KOT»), pak «Přijměte platbu»
+msg_send_kot_then_pay	Nejprve odešlete nové položky do kuchyně, pak klepněte na «Přijměte platbu»
 msg_nothing_to_charge_price	Není co účtovat — nastavte těmto položkám cenu v části «Menu», nebo povolte prodej za ₹0 v «Nastavení»
 msg_nothing_to_charge_kot	Není co účtovat — odešlete KOT, pak «Přijměte platbu» stůl uzavře
 msg_closed_nothing_to_charge	{table} — uzavřeno, není co účtovat, stůl je volný
@@ -1624,9 +1624,9 @@ msg_redeem_needs_customer	Vyberte zákazníka, abyste mohli uplatnit věrnostní
 msg_credit_needs_customer	Část «Na účet» vyžaduje zákazníka — zadejte jméno nebo klepněte na «Vybrat»
 msg_payment_place	Platba {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} uloženo — odesílání na pult
-msg_billed	Účtováno {bill_no} · {summary}
+msg_billed	Účet {bill_no} zaplacen · {summary}
 msg_customer_name_required	Je nutné jméno zákazníka
-msg_credit_customer	Na účet zákazníka: {name}
+msg_credit_customer	Zákazník na účet: {name}
 msg_added	Přidáno: {name}
 msg_pick_party_first	Nejprve vyberte zákazníka nebo dodavatele
 msg_pick_party_or_name	Vyberte zákazníka nebo dodavatele, nebo zadejte jméno
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Není co uplatnit
 msg_till_redeem_cleared	Uplatnění na pokladně zrušeno
 msg_not_allowed_wallets	Nemáte oprávnění dobíjet peněženky
 msg_not_allowed_vouchers	Nemáte oprávnění vydávat vouchery
-msg_who_paid	{who}: platba {amount}
+msg_who_paid	Platba {amount} od {who}
 msg_who_settled_via	{who}: vyrovnáno {amount} ({method})
 msg_who_saved_sending	{who}: {amount} uloženo — odesílání na pult
 msg_advance_held	Záloha {amount} ({method}) · zůstatek zálohy {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Rozděleno na samostatné účty: {n}
 msg_fired_course	1. chod odeslán do kuchyně
 msg_firing_course	Odesílání 1. chodu do kuchyně…
 msg_tap_line_first	Nejprve klepněte na položku v objednávce
-msg_line_not_on_order	Tato položka ještě není v objednávce stolu — nejprve klepněte na «Odeslat KOT», nebo otevřete stůl
+msg_line_not_on_order	Tato položka ještě není v objednávce stolu — nejprve ji odešlete do kuchyně, nebo otevřete stůl
 msg_line_held	Položka pozdržena
 msg_holding_line	Pozdržování položky…
-msg_line_held_fire	Položka pozdržena — «Odeslat KOT» ji přeskakuje, dokud nepoužijete «Pošlete kurz do kuchyně»
+msg_line_held_fire	Položka pozdržena — do kuchyně nepůjde, dokud neklepnete na «Pošlete kurz do kuchyně»
 msg_waiter_call_queued	Přivolání číšníka zařazeno do fronty
 msg_calling_waiter	Přivolávání číšníka…
-msg_waiter_call_clear	Přivolání číšníka ve frontě — zrušte ho v «Místní ops» v Jídelně
+msg_waiter_call_clear	Přivolání číšníka ve frontě — otevřená přivolání se zobrazují v části «Místní ops» na obrazovce «Jídelna»
 msg_ticket_gone	Lístek už neexistuje
-msg_ticket_moved_on	Lístek už postoupil dál
+msg_ticket_moved_on	Lístek postoupil do další fáze
 msg_only_unsent_held	Pozdržet lze jen neodeslané položky
 msg_missing_sale	Prodej chybí
 msg_sale_not_found	Prodej nenalezen
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Zrušeno: {item} — kuchyně dostane storno lístek
 msg_charged_again	Znovu účtováno: {item}
 msg_complimentary	Zdarma (NC): {item}
 msg_moved_to	Přesunuto na {table}: {item}
-msg_print_cancelled_for	Storno lístek vytištěn: {place}
-msg_print_again_for	Znovu vytištěno pro kuchyni: {place}
-msg_send_kot_then_print	Nejprve pošlete nové položky do kuchyně («Odeslat KOT»), pak «Vytisknout účet»
+msg_print_cancelled_for	Tisk storno lístku pro {place}
+msg_print_again_for	Opakovaný tisk KOT pro {place}
+msg_send_kot_then_print	Nejprve odešlete nové položky do kuchyně, pak klepněte na «Vytisknout účet»
 msg_kot_on_its_way	Lístek do kuchyně je ještě na cestě k zařízení obchodu — až tam dorazí, klepněte na «Vytisknout účet»
 msg_bill_printed_customer	Účet vytištěn — platbu přijměte, až zákazník zaplatí
 msg_merged_into	Sloučeno s {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Vyberte položky na samostatný účet
 msg_table_no_open_bill	Tento stůl nemá otevřený účet
 msg_leave_one_item	Na tomto účtu nechte alespoň jednu položku
 msg_table_no_running	Tento stůl nemá otevřenou objednávku
-msg_table_running_merge	Ten stůl je obsazený — dva stoly spojíte sloučením
-msg_merge_into_running	Slučte s obsazeným stolem — nebo přesuňte na volný
+msg_table_running_merge	Ten stůl je obsazený — dva stoly spojíte tlačítkem «Spojte se do toho»
+msg_merge_into_running	Ten stůl je volný — klepněte na «Přesuňte se sem», nebo u obsazeného stolu použijte «Spojte se do toho»
 msg_table_open_bill_settle	Tento stůl má otevřený účet — nejprve přijměte platbu
 msg_nothing_on_table_bill	Účet tohoto stolu je prázdný
-msg_unsent_table	Neodeslaná jídla u tohoto stolu: {unsent} — «Odeslat KOT» (nebo «Pošlete kurz do kuchyně», případně je odeberte), pak «Vytisknout účet»
+msg_unsent_table	Neodeslaná jídla u tohoto stolu: {unsent} — odešlete je (nebo klepněte na «Pošlete kurz do kuchyně», případně je odeberte), pak klepněte na «Vytisknout účet»
 msg_nothing_on_bill	Tento účet je prázdný
-msg_unsent_order	Neodeslaná jídla v této objednávce: {unsent} — «Odeslat KOT» (nebo je odeberte), pak «Vytisknout účet»
+msg_unsent_order	Neodeslaná jídla v této objednávce: {unsent} — odešlete je (nebo je odeberte), pak klepněte na «Vytisknout účet»
 msg_no_running_order_number	Žádná otevřená objednávka k očíslování
 msg_amounts_negative	Částky nemohou být záporné
 msg_not_allowed_opening_cash	Nemáte oprávnění nastavit počáteční hotovost
@@ -1792,3 +1792,4 @@ msg_item_not_found	Položka nenalezena
 msg_open_report_first	Nejprve otevřete zprávu
 msg_csv_copied	CSV zkopírováno — vložte ho do tabulky
 msg_cloud_unreachable	Khaynjo cloud je nedostupný — zkontrolujte připojení k internetu
+msg_ap_paid	Zaplaceno AP: {amount}

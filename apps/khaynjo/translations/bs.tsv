@@ -1531,7 +1531,7 @@ msg_pair_type_address	Upišite adresu uređaja lokala i njegov kod uparivanja
 msg_the_shop	lokalom
 msg_paired_with	Upareno sa {name} — prijavite se svojim PIN-om
 msg_pin_wait	Previše pogrešnih PIN-ova — sačekajte {secs} s, pa pokušajte ponovo
-msg_pin_min_digits	Unesite najmanje 4 cifre, pa pritisnite «U redu»
+msg_pin_min_digits	Unesite najmanje 4 cifre, pa pritisnite «Otključaj»
 msg_new_owner_pin_welcome	Novi PIN Vlasnika postavljen — dobro došli nazad, {name}
 msg_checking_pin	Lokal provjerava vaš PIN…
 msg_offline_orders_wait	Van mreže — narudžbe čekaju na ovom uređaju dok se Wi‑Fi ne vrati
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Prijava putem {provider} nije dozvoljena: {why}
 msg_not_allowed_order	Nemate dozvolu za primanje narudžbi
 msg_one_taken_off	Uklonjen jedan komad: {item}
 msg_taken_off_order	Uklonjeno iz narudžbe: {item}
-msg_item_added	Dodato: {item}
+msg_item_added	{item}: dodato
 msg_item_added_no_price	Dodato: {item} · još nema cijenu — postavite je u odjeljku «Meni»
 msg_missing_item	Stavka nedostaje
-msg_table_add_items	{table} — dodajte stavke i dodirnite «Pošalji KOT» ili «Odštampaj račun» / «Naplati»
-msg_table_tap_items	{table} — dodirnite stavke, pa «Pošalji KOT»
+msg_table_add_items	{table} — dodajte stavke i pošaljite ih u kuhinju ili dodirnite «Odštampaj račun» / «Naplati»
+msg_table_tap_items	{table} — dodirnite stavke, pa ih pošaljite u kuhinju
 msg_table_gone	Sto je uklonjen
 msg_payment_pending	{table} — plaćanje na čekanju. Naplatite na šanku; sto će se osloboditi kad se plaćanje zabilježi
-msg_bill_request_for	Zahtjev za račun: {table}
+msg_bill_request_for	Zahtjev za račun za {table}
 msg_asking_for_bill	{table} — slanje zahtjeva za račun na šank…
 msg_reprint_not_allowed	Nemate dozvolu za ponovnu štampu računa — obratite se vlasniku
 msg_print_bills_not_allowed	Nemate dozvolu za štampanje računa — obratite se vlasniku
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Račun odštampan — naplatite kad gosti plate
 msg_printing_at_counter	Štampanje računa na šanku…
 msg_bill_not_printed	Račun nije odštampan ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — još nema otvorenog računa
-msg_bill_on_screen	Račun je na ekranu — kad budete spremni, odštampajte ga sa alatne trake
+msg_bill_on_screen	Račun je na ekranu — kad budete spremni, odštampajte ga preko ikone štampača na kartici stola
 msg_table_occupied	{table}: sto zauzet — gosti sjede
 msg_sending	{name} — slanje…
 msg_table_free	{table}: sto je slobodan
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — račun poništen, sto je ponovo otvoren
 msg_waiting_to_send	{item} čeka slanje — moći će se mijenjati kad stigne u kuhinju
 msg_not_allowed_sell	Nemate dozvolu za prodaju
 msg_cart_empty	Korpa je prazna
-msg_send_kot_then_pay	Prvo pošaljite nove stavke u kuhinju («Pošalji KOT»), pa dodirnite «Naplati»
+msg_send_kot_then_pay	Prvo pošaljite nove stavke u kuhinju, pa dodirnite «Naplati»
 msg_nothing_to_charge_price	Nema šta da se naplati — postavite cijene tim stavkama u odjeljku «Meni» ili u «Podešavanja» dozvolite prodaju za ₹0
 msg_nothing_to_charge_kot	Nema šta da se naplati — pošaljite KOT, pa će «Naplati» zatvoriti sto
 msg_closed_nothing_to_charge	{table} — zatvoreno, nema šta da se naplati, sto je slobodan
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Odaberite mušteriju za iskorištenje bodova lojalnost
 msg_credit_needs_customer	Za dio na dug («Stranke») potrebna je mušterija — upišite ime ili dodirnite «Odaberi»
 msg_payment_place	Plaćanje {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} sačuvano — slanje na šank
-msg_billed	Naplaćeno {bill_no} · {summary}
+msg_billed	Račun {bill_no} naplaćen · {summary}
 msg_customer_name_required	Potrebno je ime mušterije
 msg_credit_customer	Mušterija na dug: {name}
 msg_added	Dodato: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Nema šta da se iskoristi
 msg_till_redeem_cleared	Iskorištenje na kasi uklonjeno
 msg_not_allowed_wallets	Nemate dozvolu za nadopunu novčanika
 msg_not_allowed_vouchers	Nemate dozvolu za izdavanje vaučera
-msg_who_paid	{who}: plaćeno {amount}
+msg_who_paid	Uplata {amount} od {who}
 msg_who_settled_via	{who}: izmireno {amount} ({method})
 msg_who_saved_sending	{who}: {amount} sačuvano — slanje na šank
 msg_advance_held	Avans {amount} ({method}) · stanje avansa {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Podijeljeno na zasebne račune: {n}
 msg_fired_course	1. hod poslan u kuhinju
 msg_firing_course	Slanje 1. hoda u kuhinju…
 msg_tap_line_first	Prvo dodirnite stavku u narudžbi
-msg_line_not_on_order	Te stavke još nema u narudžbi stola — prvo dodirnite «Pošalji KOT» ili otvorite sto
+msg_line_not_on_order	Te stavke još nema u narudžbi stola — prvo je pošaljite u kuhinju ili otvorite sto
 msg_line_held	Stavka zadržana
 msg_holding_line	Zadržavanje stavke…
-msg_line_held_fire	Stavka zadržana — «Pošalji KOT» je preskače dok ne dodirnete «Pošalji hod»
+msg_line_held_fire	Stavka zadržana — neće ući u kuhinjski listić dok ne dodirnete «Pošalji hod»
 msg_waiter_call_queued	Poziv konobara je u redu čekanja
 msg_calling_waiter	Pozivanje konobara…
-msg_waiter_call_clear	Poziv konobara je u redu čekanja — uklonite ga u «Lokalni rad» na ekranu «Sala»
+msg_waiter_call_clear	Poziv konobara je u redu čekanja — otvoreni pozivi se vide u odjeljku «Lokalni rad» na ekranu «Sala»
 msg_ticket_gone	Listić više ne postoji
-msg_ticket_moved_on	Listić je već otišao dalje
+msg_ticket_moved_on	Listić je prešao u sljedeću fazu
 msg_only_unsent_held	Zadržati se mogu samo neposlane stavke
 msg_missing_sale	Prodaja nedostaje
 msg_sale_not_found	Prodaja nije pronađena
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Otkazano: {item} — kuhinja dobija listić otkaza
 msg_charged_again	Ponovo naplaćeno: {item}
 msg_complimentary	Čast (NC): {item}
 msg_moved_to	Premješteno na {table}: {item}
-msg_print_cancelled_for	Odštampan listić otkaza: {place}
-msg_print_again_for	Kuhinjski listić ponovo odštampan: {place}
-msg_send_kot_then_print	Prvo pošaljite nove stavke u kuhinju («Pošalji KOT»), pa dodirnite «Odštampaj račun»
+msg_print_cancelled_for	Štampa listića otkaza za {place}
+msg_print_again_for	Ponovna štampa KOT-a za {place}
+msg_send_kot_then_print	Prvo pošaljite nove stavke u kuhinju, pa dodirnite «Odštampaj račun»
 msg_kot_on_its_way	Kuhinjski listić još putuje do uređaja lokala — kad stigne, dodirnite «Odštampaj račun»
 msg_bill_printed_customer	Račun odštampan — naplatite kad mušterija plati
 msg_merged_into	Spojeno u {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Taj sto nema otvoren račun
 msg_leave_one_item	Na ovom računu ostavite najmanje jednu stavku
 msg_table_no_running	Taj sto nema otvorenu narudžbu
 msg_table_running_merge	Taj sto je zauzet — za spajanje dva stola koristite «Spoji u njega»
-msg_merge_into_running	Spojite sa zauzetim stolom — ili premjestite na slobodan sto
+msg_merge_into_running	Taj sto je slobodan — dodirnite «Premjesti ovamo» ili koristite «Spoji u njega» na zauzetom stolu
 msg_table_open_bill_settle	Ovaj sto ima otvoren račun — prvo ga naplatite
 msg_nothing_on_table_bill	Račun ovog stola je prazan
-msg_unsent_table	Jela za ovim stolom koja još nisu poslana u kuhinju: {unsent} — dodirnite «Pošalji KOT» (ili «Pošalji hod», ili ih uklonite), pa «Odštampaj račun»
+msg_unsent_table	Jela za ovim stolom koja još nisu poslana u kuhinju: {unsent} — pošaljite ih (ili dodirnite «Pošalji hod», ili ih uklonite), pa dodirnite «Odštampaj račun»
 msg_nothing_on_bill	Ovaj račun je prazan
-msg_unsent_order	Jela u ovoj narudžbi koja još nisu poslana u kuhinju: {unsent} — dodirnite «Pošalji KOT» (ili ih uklonite), pa «Odštampaj račun»
+msg_unsent_order	Jela u ovoj narudžbi koja još nisu poslana u kuhinju: {unsent} — pošaljite ih (ili ih uklonite), pa dodirnite «Odštampaj račun»
 msg_no_running_order_number	Nema otvorene narudžbe kojoj bi se dodijelio broj
 msg_amounts_negative	Iznosi ne mogu biti negativni
 msg_not_allowed_opening_cash	Nemate dozvolu za postavljanje početne gotovine
@@ -1792,3 +1792,4 @@ msg_item_not_found	Stavka nije pronađena
 msg_open_report_first	Prvo otvorite izvještaj
 msg_csv_copied	CSV kopiran — zalijepite ga u proračunsku tabelu
 msg_cloud_unreachable	Khaynjo oblak nije dostupan — provjerite internet vezu
+msg_ap_paid	Plaćeno AP: {amount}

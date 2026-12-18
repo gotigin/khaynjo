@@ -1531,7 +1531,7 @@ msg_pair_type_address	Įveskite parduotuvės įrenginio adresą ir jo susiejimo 
 msg_the_shop	parduotuvė
 msg_paired_with	Susieta: {name} — prisijunkite savo parduotuvės PIN kodu
 msg_pin_wait	Per daug neteisingų PIN kodų — palaukite {secs} s ir bandykite dar kartą
-msg_pin_min_digits	Įveskite bent 4 skaitmenis, tada spauskite OK
+msg_pin_min_digits	Įveskite bent 4 skaitmenis, tada spauskite «Atrakinti»
 msg_new_owner_pin_welcome	Naujas Savininko PIN nustatytas — sveiki sugrįžę, {name}
 msg_checking_pin	Jūsų PIN tikrinamas parduotuvės įrenginyje…
 msg_offline_orders_wait	Neprisijungta — užsakymai laukia šiame įrenginyje, kol vėl veiks Wi‑Fi
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Prisijungimas per {provider} neleistas: {why}
 msg_not_allowed_order	Neleidžiama priimti užsakymų
 msg_one_taken_off	Pašalinta viena porcija: {item}
 msg_taken_off_order	Pašalinta iš užsakymo: {item}
-msg_item_added	Pridėta: {item}
+msg_item_added	{item}: pridėta
 msg_item_added_no_price	Pridėta: {item} · kainos dar nėra — nustatykite ją skiltyje «Meniu»
 msg_missing_item	Prekės nėra
-msg_table_add_items	{table} — pridėkite prekių ir «Siųsti KOT» arba «Spausdinti sąskaitą» / «Priimti mokėjimą»
-msg_table_tap_items	{table} — bakstelėkite prekes, tada «Siųsti KOT»
+msg_table_add_items	{table} — pridėkite prekių ir nusiųskite jas į virtuvę arba spauskite «Spausdinti sąskaitą» / «Priimti mokėjimą»
+msg_table_tap_items	{table} — bakstelėkite prekes, tada nusiųskite jas į virtuvę
 msg_table_gone	Stalo nebėra
 msg_payment_pending	{table} — laukiama mokėjimo. Priimkite mokėjimą kasoje; stalas atsilaisvins, kai mokėjimas bus įrašytas
-msg_bill_request_for	Prašoma sąskaitos: {table}
+msg_bill_request_for	Sąskaitos prašymas stalui {table}
 msg_asking_for_bill	{table} — prašoma sąskaitos iš kasos…
 msg_reprint_not_allowed	Neleidžiama spausdinti sąskaitos dar kartą — paklauskite savininko
 msg_print_bills_not_allowed	Neleidžiama spausdinti sąskaitų — paklauskite savininko
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Sąskaita atspausdinta — priimkite mokėjimą, kai sve
 msg_printing_at_counter	Sąskaita spausdinama kasoje…
 msg_bill_not_printed	Sąskaita neatspausdinta ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — atviros sąskaitos dar nėra
-msg_bill_on_screen	Sąskaita ekrane — kai būsite pasiruošę, spausdinkite iš įrankių juostos
+msg_bill_on_screen	Sąskaita ekrane — kai būsite pasiruošę, atspausdinkite ją paspaudę spausdintuvo piktogramą stalo kortelėje
 msg_table_occupied	{table} užimtas — svečiai susodinti
 msg_sending	{name} — siunčiama…
 msg_table_free	{table} laisvas
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — sąskaita atšaukta, stalas vėl atidarytas
 msg_waiting_to_send	{item} laukia siuntimo — pakeisti bus galima, kai virtuvė gaus
 msg_not_allowed_sell	Neleidžiama parduoti
 msg_cart_empty	Krepšelis tuščias
-msg_send_kot_then_pay	Pirmiausia nusiųskite naujas prekes į virtuvę («Siųsti KOT»), tada «Priimti mokėjimą»
+msg_send_kot_then_pay	Pirmiausia nusiųskite naujas prekes į virtuvę, tada spauskite «Priimti mokėjimą»
 msg_nothing_to_charge_price	Nėra ko apmokestinti — nustatykite šioms prekėms kainą skiltyje «Meniu» arba leiskite ₹0 pardavimus skiltyje «Nustatymai»
 msg_nothing_to_charge_kot	Nėra ko apmokestinti — išsiųskite KOT, tada «Priimti mokėjimą» uždarys stalą
 msg_closed_nothing_to_charge	{table} uždarytas — nėra ko apmokestinti, stalas laisvas
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	Pasirinkite klientą, kad galėtumėte panaudoti lojal
 msg_credit_needs_customer	Kredito daliai reikia kliento — įveskite vardą arba spauskite «Rinktis»
 msg_payment_place	Mokėjimas {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} išsaugota — siunčiama į kasą
-msg_billed	Apmokėta {bill_no} · {summary}
+msg_billed	Sąskaita {bill_no} apmokėta · {summary}
 msg_customer_name_required	Būtinas kliento vardas
 msg_credit_customer	Kredito klientas: {name}
-msg_added	Šalis pridėta: {name}
+msg_added	Pridėta: {name}
 msg_pick_party_first	Pirmiausia pasirinkite šalį
 msg_pick_party_or_name	Pasirinkite šalį arba įveskite pavadinimą
 msg_bill_number_from_list	Sąskaitos nr. turi būti numeris iš sąrašo
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Nėra ko panaudoti
 msg_till_redeem_cleared	Kasoje pasirinktas panaudojimas išvalytas
 msg_not_allowed_wallets	Neleidžiama papildyti piniginių
 msg_not_allowed_vouchers	Neleidžiama išduoti kuponų
-msg_who_paid	{who} sumokėjo {amount}
+msg_who_paid	Kliento {who} įmoka {amount}
 msg_who_settled_via	{who}: atsiskaityta {amount} ({method})
 msg_who_saved_sending	{who}: {amount} išsaugota — siunčiama į kasą
 msg_advance_held	Avansas {amount} ({method}) · avanso likutis {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Padalyta į atskiras sąskaitas: {n}
 msg_fired_course	1-asis patiekalas paleistas į virtuvę
 msg_firing_course	Paleidžiamas 1-asis patiekalas…
 msg_tap_line_first	Pirmiausia bakstelėkite eilutę lapelyje
-msg_line_not_on_order	Šios eilutės dar nėra stalo užsakyme — pirmiausia «Siųsti KOT» arba susodinkite svečius
+msg_line_not_on_order	Šios eilutės dar nėra stalo užsakyme — pirmiausia nusiųskite ją į virtuvę arba atidarykite stalą
 msg_line_held	Eilutė sulaikyta
 msg_holding_line	Eilutė sulaikoma…
-msg_line_held_fire	Eilutė sulaikyta — «Siųsti KOT» ją praleidžia, kol paspausite «Paleisti patiekalą»
+msg_line_held_fire	Eilutė sulaikyta — į virtuvės lapelį ji nepateks, kol nepaspausite «Paleisti patiekalą»
 msg_waiter_call_queued	Padavėjo iškvietimas įtrauktas į eilę
 msg_calling_waiter	Kviečiamas padavėjas…
-msg_waiter_call_clear	Padavėjo iškvietimas įtrauktas į eilę — išvalykite jį «Salė» veiksmų skydelyje
+msg_waiter_call_clear	Padavėjo iškvietimas įtrauktas į eilę — atviri iškvietimai rodomi skydelyje «Vietinės operacijos» ekrane «Salė»
 msg_ticket_gone	Lapelio nebėra
-msg_ticket_moved_on	Lapelis jau perkeltas į kitą būseną
+msg_ticket_moved_on	Lapelis perkeltas į kitą etapą
 msg_only_unsent_held	Sulaikyti galima tik neišsiųstas eilutes
 msg_missing_sale	Trūksta pardavimo
 msg_sale_not_found	Pardavimas nerastas
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Atšaukta: {item} — virtuvė gauna atšaukimo lapelį
 msg_charged_again	Vėl apmokestinta: {item}
 msg_complimentary	{item} — nemokamai (NC)
 msg_moved_to	Perkelta prie stalo {table}: {item}
-msg_print_cancelled_for	Atšaukimo lapelis atspausdintas: {place}
-msg_print_again_for	Atspausdinta dar kartą: {place}
-msg_send_kot_then_print	Pirmiausia nusiųskite naujas prekes į virtuvę («Siųsti KOT»), tada «Spausdinti sąskaitą»
+msg_print_cancelled_for	Atšaukimo lapelio spausdinimas vietai {place}
+msg_print_again_for	Pakartotinis KOT spausdinimas vietai {place}
+msg_send_kot_then_print	Pirmiausia nusiųskite naujas prekes į virtuvę, tada spauskite «Spausdinti sąskaitą»
 msg_kot_on_its_way	Virtuvės lapelis dar pakeliui į parduotuvės įrenginį — «Spausdinti sąskaitą», kai jis ten pasieks
 msg_bill_printed_customer	Sąskaita atspausdinta — priimkite mokėjimą, kai klientas mokės
 msg_merged_into	Sujungta su stalu {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Šis stalas neturi atviros sąskaitos
 msg_leave_one_item	Šioje sąskaitoje palikite bent vieną prekę
 msg_table_no_running	Šis stalas neturi vykstančio užsakymo
 msg_table_running_merge	Prie šio stalo vyksta užsakymas — norėdami sujungti du stalus, naudokite «Sujungti į jį»
-msg_merge_into_running	Sujunkite su stalu, prie kurio vyksta užsakymas — arba «Perkelti» prie laisvo
+msg_merge_into_running	Šis stalas laisvas — spauskite «Perkelti čia», o «Sujungti į jį» naudokite su užimtu stalu
 msg_table_open_bill_settle	Šis stalas turi atvirą sąskaitą — pirmiausia atsiskaitykite
 msg_nothing_on_table_bill	Šio stalo sąskaitoje nieko nėra
-msg_unsent_table	Šio stalo patiekalų, kurių dar nėra virtuvėje: {unsent} — «Siųsti KOT» (arba «Paleisti patiekalą», arba pašalinkite juos), tada «Spausdinti sąskaitą»
+msg_unsent_table	Šio stalo patiekalų, kurių dar nėra virtuvėje: {unsent} — nusiųskite juos (arba spauskite «Paleisti patiekalą», arba pašalinkite juos), tada spauskite «Spausdinti sąskaitą»
 msg_nothing_on_bill	Šioje sąskaitoje nieko nėra
-msg_unsent_order	Šio užsakymo patiekalų, kurių dar nėra virtuvėje: {unsent} — «Siųsti KOT» (arba pašalinkite juos), tada «Spausdinti sąskaitą»
+msg_unsent_order	Šio užsakymo patiekalų, kurių dar nėra virtuvėje: {unsent} — nusiųskite juos (arba pašalinkite), tada spauskite «Spausdinti sąskaitą»
 msg_no_running_order_number	Nėra vykstančio užsakymo, kuriam suteikti numerį
 msg_amounts_negative	Sumos negali būti neigiamos
 msg_not_allowed_opening_cash	Neleidžiama nustatyti pradinės kasos
@@ -1792,3 +1792,4 @@ msg_item_not_found	Prekė nerasta
 msg_open_report_first	Pirmiausia atidarykite ataskaitą
 msg_csv_copied	CSV nukopijuotas — įklijuokite jį į skaičiuoklę
 msg_cloud_unreachable	Khaynjo debesis nepasiekiamas — patikrinkite interneto ryšį
+msg_ap_paid	Sumokėta AP: {amount}

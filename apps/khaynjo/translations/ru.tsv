@@ -1531,7 +1531,7 @@ msg_pair_type_address	Введите адрес устройства завед�
 msg_the_shop	заведению
 msg_paired_with	Подключено к {name} — войдите со своим PIN
 msg_pin_wait	Слишком много неверных PIN — подождите {secs} с и попробуйте снова
-msg_pin_min_digits	Введите не менее 4 цифр и нажмите «ОК»
+msg_pin_min_digits	Введите не менее 4 цифр и нажмите «Разблокировать»
 msg_new_owner_pin_welcome	Новый PIN владельца задан — с возвращением, {name}
 msg_checking_pin	Проверяем ваш PIN на устройстве заведения…
 msg_offline_orders_wait	Нет сети — заказы ждут на этом устройстве, пока не вернётся Wi‑Fi
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Вход через {provider} не разреш�
 msg_not_allowed_order	Нет права принимать заказы
 msg_one_taken_off	Убрана одна порция: {item}
 msg_taken_off_order	Убрано из заказа: {item}
-msg_item_added	Добавлено: {item}
+msg_item_added	{item}: добавлено
 msg_item_added_no_price	Добавлено: {item} · цены пока нет — задайте её в разделе «Меню»
 msg_missing_item	Позиции больше нет
-msg_table_add_items	{table} — добавьте позиции и нажмите «На кухню» или «Печать счёта» / «Принять оплату»
-msg_table_tap_items	{table} — нажмите на позиции, затем «На кухню»
+msg_table_add_items	{table} — добавьте позиции и отправьте их на кухню или нажмите «Печать счёта» / «Принять оплату»
+msg_table_tap_items	{table} — нажмите на позиции, затем отправьте их на кухню
 msg_table_gone	Стол удалён
 msg_payment_pending	{table} — ожидается оплата. Примите её на кассе; стол освободится, когда оплата будет записана
-msg_bill_request_for	Запрос счёта: {table}
+msg_bill_request_for	Запрос счёта для {table}
 msg_asking_for_bill	{table} — запрашиваем счёт на кассе…
 msg_reprint_not_allowed	Нет права повторно печатать счёт — обратитесь к владельцу
 msg_print_bills_not_allowed	Нет права печатать счета — обратитесь к владельцу
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Счёт напечатан — примите опла�
 msg_printing_at_counter	Счёт печатается на кассе…
 msg_bill_not_printed	Счёт не напечатан ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — открытого счёта пока нет
-msg_bill_on_screen	Счёт на экране — напечатайте его с панели инструментов, когда будете готовы
+msg_bill_on_screen	Счёт на экране — когда будете готовы, напечатайте его через значок принтера на карточке стола
 msg_table_occupied	{table}: стол занят, гости рассажены
 msg_sending	{name} — отправка…
 msg_table_free	{table}: стол свободен
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — счёт отменён, стол снова о
 msg_waiting_to_send	{item} ждёт отправки — изменить можно, когда позиция дойдёт до кухни
 msg_not_allowed_sell	Нет права продавать
 msg_cart_empty	Корзина пуста
-msg_send_kot_then_pay	Сначала отправьте новые позиции на кухню («На кухню»), затем «Принять оплату»
+msg_send_kot_then_pay	Сначала отправьте новые позиции на кухню, затем нажмите «Принять оплату»
 msg_nothing_to_charge_price	Нечего оплачивать — задайте этим позициям цену в разделе «Меню» или разрешите продажи за ₹0 в «Настройках»
 msg_nothing_to_charge_kot	Нечего оплачивать — отправьте KOT, затем «Принять оплату» закроет стол
 msg_closed_nothing_to_charge	{table}: закрыто, оплачивать нечего — стол свободен
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Чтобы списать баллы, кошелёк �
 msg_credit_needs_customer	Для части «Кредит» нужен клиент — введите имя или нажмите «Выбрать»
 msg_payment_place	Оплата {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} сохранено — отправляется на кассу
-msg_billed	Оплачено {bill_no} · {summary}
+msg_billed	Счёт {bill_no} оплачен · {summary}
 msg_customer_name_required	Нужно имя клиента
 msg_credit_customer	Клиент в долг: {name}
 msg_added	Добавлено: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Нечего списывать
 msg_till_redeem_cleared	Списание на кассе сброшено
 msg_not_allowed_wallets	Нет права пополнять кошельки
 msg_not_allowed_vouchers	Нет права выдавать ваучеры
-msg_who_paid	{who}: оплачено {amount}
+msg_who_paid	Оплата {amount} от {who}
 msg_who_settled_via	{who}: погашено {amount} ({method})
 msg_who_saved_sending	{who}: {amount} сохранено — отправляется на кассу
 msg_advance_held	Аванс {amount} ({method}) · на балансе {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Разделено на отдельные счета: {n}
 msg_fired_course	Подача 1 отправлена на кухню
 msg_firing_course	Отправляем подачу 1 на кухню…
 msg_tap_line_first	Сначала нажмите на строку заказа
-msg_line_not_on_order	Этой строки ещё нет в заказе стола — сначала нажмите «На кухню» или откройте стол
+msg_line_not_on_order	Этой строки ещё нет в заказе стола — сначала отправьте её на кухню или откройте стол
 msg_line_held	Строка удержана
 msg_holding_line	Удерживаем строку…
-msg_line_held_fire	Строка удержана — «На кухню» пропустит её до «Подать блюда»
+msg_line_held_fire	Строка удержана — она не попадёт в кухонный тикет, пока не нажмёте «Подать блюда»
 msg_waiter_call_queued	Вызов официанта в очереди
 msg_calling_waiter	Вызываем официанта…
-msg_waiter_call_clear	Вызов официанта в очереди — снимите его в операциях на экране «Зал»
+msg_waiter_call_clear	Вызов официанта в очереди — открытые вызовы видны в разделе «Локальные операции» на экране «Зал»
 msg_ticket_gone	Тикета больше нет
-msg_ticket_moved_on	Тикет уже перешёл на следующий этап
+msg_ticket_moved_on	Тикет переведён на следующий этап
 msg_only_unsent_held	Удерживать можно только неотправленные строки
 msg_missing_sale	Продажа отсутствует
 msg_sale_not_found	Продажа не найдена
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Отменено: {item} — кухня получит сли
 msg_charged_again	Снова начислено: {item}
 msg_complimentary	Бесплатно (NC): {item}
 msg_moved_to	Перенесено на {table}: {item}
-msg_print_cancelled_for	Печать отмен для {place}
-msg_print_again_for	Повторная печать для {place}
-msg_send_kot_then_print	Сначала отправьте новые позиции на кухню («На кухню»), затем «Печать счёта»
+msg_print_cancelled_for	Печать слипа отмены для {place}
+msg_print_again_for	Повторная печать KOT для {place}
+msg_send_kot_then_print	Сначала отправьте новые позиции на кухню, затем нажмите «Печать счёта»
 msg_kot_on_its_way	Кухонный тикет ещё в пути к устройству заведения — нажмите «Печать счёта», когда он дойдёт
 msg_bill_printed_customer	Счёт напечатан — примите оплату, когда клиент будет платить
 msg_merged_into	Объединено с {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	У этого стола нет открытого счё
 msg_leave_one_item	Оставьте в этом счёте хотя бы одну позицию
 msg_table_no_running	У этого стола нет текущего заказа
 msg_table_running_merge	Этот стол занят — чтобы соединить два стола, нажмите «Объединить с ним»
-msg_merge_into_running	Объедините с занятым столом — или перенесите на свободный
+msg_merge_into_running	Этот стол свободен — нажмите «Перенести сюда» или используйте «Объединить с ним» на занятом столе
 msg_table_open_bill_settle	У этого стола открытый счёт — сначала примите по нему оплату
 msg_nothing_on_table_bill	В счёте этого стола ничего нет
-msg_unsent_table	Блюд на этом столе, ещё не переданных на кухню: {unsent} — нажмите «На кухню» (или «Подать блюда», или удалите их), затем «Печать счёта»
+msg_unsent_table	Блюд на этом столе, ещё не переданных на кухню: {unsent} — отправьте их (или нажмите «Подать блюда», или удалите их), затем нажмите «Печать счёта»
 msg_nothing_on_bill	В этом счёте ничего нет
-msg_unsent_order	Блюд в этом заказе, ещё не переданных на кухню: {unsent} — нажмите «На кухню» (или удалите их), затем «Печать счёта»
+msg_unsent_order	Блюд в этом заказе, ещё не переданных на кухню: {unsent} — отправьте их (или удалите), затем нажмите «Печать счёта»
 msg_no_running_order_number	Нет текущего заказа, которому можно дать номер
 msg_amounts_negative	Суммы не могут быть отрицательными
 msg_not_allowed_opening_cash	Нет права задавать размен на начало дня
@@ -1792,3 +1792,4 @@ msg_item_not_found	Позиция не найдена
 msg_open_report_first	Сначала откройте отчёт
 msg_csv_copied	CSV скопирован — вставьте его в таблицу
 msg_cloud_unreachable	Нет связи с облаком Khaynjo — проверьте подключение к интернету
+msg_ap_paid	Оплачено AP: {amount}

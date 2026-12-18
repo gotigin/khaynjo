@@ -1531,7 +1531,7 @@ msg_pair_type_address	Wpisz adres urządzenia sklepu i jego kod parowania
 msg_the_shop	urządzeniem sklepu
 msg_paired_with	Sparowano z {name} — zaloguj się swoim PIN-em
 msg_pin_wait	Zbyt wiele błędnych PIN-ów — odczekaj {secs} s i spróbuj ponownie
-msg_pin_min_digits	Wpisz co najmniej 4 cyfry, potem dotknij OK
+msg_pin_min_digits	Wpisz co najmniej 4 cyfry, potem dotknij «Odblokuj»
 msg_new_owner_pin_welcome	Ustawiono nowy PIN właściciela — witaj ponownie, {name}
 msg_checking_pin	Sklep sprawdza twój PIN…
 msg_offline_orders_wait	Brak połączenia — zamówienia czekają na tym urządzeniu, aż wróci Wi‑Fi
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Odmowa logowania przez {provider}: {why}
 msg_not_allowed_order	Brak uprawnień do przyjmowania zamówień
 msg_one_taken_off	Usunięto jedną sztukę: {item}
 msg_taken_off_order	Usunięto z zamówienia: {item}
-msg_item_added	Dodano: {item}
+msg_item_added	{item}: dodano
 msg_item_added_no_price	Dodano: {item} · nie ma jeszcze ceny — ustaw ją w «Menu»
 msg_missing_item	Brak tej pozycji
-msg_table_add_items	{table} — dodaj pozycje i «Wyślij KOT» albo «Wydrukuj rachunek» / «Przyjmij płatność»
-msg_table_tap_items	{table} — dotknij pozycji, potem «Wyślij KOT»
+msg_table_add_items	{table} — dodaj pozycje i wyślij je do kuchni albo dotknij «Wydrukuj rachunek» / «Przyjmij płatność»
+msg_table_tap_items	{table} — dotknij pozycji, potem wyślij je do kuchni
 msg_table_gone	Stolik został usunięty
 msg_payment_pending	{table} — płatność oczekuje. Pobierz ją przy ladzie; stolik zwolni się po zapisaniu płatności
-msg_bill_request_for	Prośba o rachunek: {table}
+msg_bill_request_for	Prośba o rachunek dla {table}
 msg_asking_for_bill	{table} — wysyłanie prośby o rachunek do lady…
 msg_reprint_not_allowed	Brak uprawnień do ponownego drukowania rachunku — poproś właściciela
 msg_print_bills_not_allowed	Brak uprawnień do drukowania rachunków — poproś właściciela
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Rachunek wydrukowany — przyjmij płatność, gdy gośc
 msg_printing_at_counter	Drukowanie rachunku przy ladzie…
 msg_bill_not_printed	Nie wydrukowano rachunku ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — nie ma jeszcze otwartego rachunku
-msg_bill_on_screen	Rachunek na ekranie — wydrukuj go z paska narzędzi, kiedy zechcesz
+msg_bill_on_screen	Rachunek na ekranie — gdy zechcesz, wydrukuj go ikoną drukarki na karcie stolika
 msg_table_occupied	{table}: stolik zajęty — goście już siedzą
 msg_sending	{name} — wysyłanie…
 msg_table_free	{table}: stolik wolny
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — rachunek cofnięty, stolik znów otwarty
 msg_waiting_to_send	{item} czeka na wysłanie — będzie można to zmienić, gdy trafi do kuchni
 msg_not_allowed_sell	Brak uprawnień do sprzedaży
 msg_cart_empty	Koszyk jest pusty
-msg_send_kot_then_pay	Najpierw wyślij nowe pozycje do kuchni («Wyślij KOT»), potem «Przyjmij płatność»
+msg_send_kot_then_pay	Najpierw wyślij nowe pozycje do kuchni, potem dotknij «Przyjmij płatność»
 msg_nothing_to_charge_price	Nic do zapłaty — ustaw ceny tych pozycji w «Menu» albo zezwól na sprzedaż za ₹0 w «Ustawienia»
 msg_nothing_to_charge_kot	Nic do zapłaty — wyślij KOT, a potem «Przyjmij płatność» zamknie stolik
 msg_closed_nothing_to_charge	{table} — zamknięto, nic do zapłaty, stolik jest wolny
@@ -1624,9 +1624,9 @@ msg_redeem_needs_customer	Wybierz klienta, aby wykorzystać punkty, portfel lub 
 msg_credit_needs_customer	Część «Na konto» wymaga klienta — wpisz imię lub dotknij «Wybierz»
 msg_payment_place	Płatność {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} zapisano — wysyłanie do lady
-msg_billed	Rozliczono {bill_no} · {summary}
+msg_billed	Rachunek {bill_no} opłacony · {summary}
 msg_customer_name_required	Wymagana nazwa klienta
-msg_credit_customer	Na konto klienta: {name}
+msg_credit_customer	Klient na konto: {name}
 msg_added	Dodano: {name}
 msg_pick_party_first	Najpierw wybierz klienta lub dostawcę
 msg_pick_party_or_name	Wybierz klienta lub dostawcę albo wpisz nazwę
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Nie ma czego wykorzystać
 msg_till_redeem_cleared	Wyczyszczono wykorzystanie przy kasie
 msg_not_allowed_wallets	Brak uprawnień do doładowywania portfeli
 msg_not_allowed_vouchers	Brak uprawnień do wydawania kuponów
-msg_who_paid	{who}: wpłata {amount}
+msg_who_paid	Wpłata {amount} od {who}
 msg_who_settled_via	{who}: rozliczono {amount} ({method})
 msg_who_saved_sending	{who}: zapisano {amount} — wysyłanie do lady
 msg_advance_held	Zaliczka {amount} ({method}) · stan zaliczki {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Podzielono na osobne rachunki: {n}
 msg_fired_course	Danie 1 wysłane do kuchni
 msg_firing_course	Wysyłanie dania 1 do kuchni…
 msg_tap_line_first	Najpierw dotknij pozycji w zamówieniu
-msg_line_not_on_order	Tej pozycji nie ma jeszcze w zamówieniu stolika — najpierw «Wyślij KOT» albo otwórz stolik
+msg_line_not_on_order	Tej pozycji nie ma jeszcze w zamówieniu stolika — najpierw wyślij ją do kuchni albo otwórz stolik
 msg_line_held	Pozycja wstrzymana
 msg_holding_line	Wstrzymywanie pozycji…
-msg_line_held_fire	Pozycja wstrzymana — «Wyślij KOT» pomija ją aż do «Wyślij danie do kuchni»
+msg_line_held_fire	Pozycja wstrzymana — nie trafi na bon kuchenny, dopóki nie dotkniesz «Wyślij danie do kuchni»
 msg_waiter_call_queued	Wezwanie kelnera dodane do kolejki
 msg_calling_waiter	Wzywanie kelnera…
-msg_waiter_call_clear	Wezwanie kelnera w kolejce — usuń je w «Lokalne operacje» na Sali
+msg_waiter_call_clear	Wezwanie kelnera w kolejce — otwarte wezwania widać w panelu «Lokalne operacje» na ekranie «Sala»
 msg_ticket_gone	Tego bonu już nie ma
-msg_ticket_moved_on	Bon przeszedł już dalej
+msg_ticket_moved_on	Bon przeszedł do następnego etapu
 msg_only_unsent_held	Wstrzymać można tylko niewysłane pozycje
 msg_missing_sale	Brak tej sprzedaży
 msg_sale_not_found	Nie znaleziono sprzedaży
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Anulowano: {item} — kuchnia dostanie bon anulowania
 msg_charged_again	Ponownie naliczono: {item}
 msg_complimentary	Gratis (NC): {item}
 msg_moved_to	{item} przeniesiono do {table}
-msg_print_cancelled_for	Wydrukowano bon anulowania: {place}
-msg_print_again_for	Ponowny wydruk do kuchni: {place}
-msg_send_kot_then_print	Najpierw wyślij nowe pozycje do kuchni («Wyślij KOT»), potem «Wydrukuj rachunek»
+msg_print_cancelled_for	Druk bonu anulowania dla {place}
+msg_print_again_for	Ponowny wydruk KOT dla {place}
+msg_send_kot_then_print	Najpierw wyślij nowe pozycje do kuchni, potem dotknij «Wydrukuj rachunek»
 msg_kot_on_its_way	Bon kuchenny jest jeszcze w drodze do urządzenia sklepu — «Wydrukuj rachunek», gdy tam dotrze
 msg_bill_printed_customer	Rachunek wydrukowany — przyjmij płatność, gdy klient zapłaci
 msg_merged_into	Połączono z {table}
@@ -1771,13 +1771,13 @@ msg_pick_items_split	Wybierz pozycje na osobny rachunek
 msg_table_no_open_bill	Ten stolik nie ma otwartego rachunku
 msg_leave_one_item	Zostaw na tym rachunku co najmniej jedną pozycję
 msg_table_no_running	Ten stolik nie ma otwartego zamówienia
-msg_table_running_merge	Ten stolik jest zajęty — połącz stoliki zamiast przenosić
-msg_merge_into_running	Połącz z zajętym stolikiem — albo przenieś na wolny
+msg_table_running_merge	Ten stolik jest zajęty — aby połączyć dwa stoliki, użyj «Wtapiaj się w to»
+msg_merge_into_running	Ten stolik jest wolny — dotknij «Przenieś się tutaj» albo użyj «Wtapiaj się w to» na zajętym stoliku
 msg_table_open_bill_settle	Ten stolik ma otwarty rachunek — najpierw go rozlicz
 msg_nothing_on_table_bill	Rachunek tego stolika jest pusty
-msg_unsent_table	Niewysłane do kuchni dania przy tym stoliku: {unsent} — «Wyślij KOT» (albo «Wyślij danie do kuchni» lub je usuń), potem «Wydrukuj rachunek»
+msg_unsent_table	Niewysłane do kuchni dania przy tym stoliku: {unsent} — wyślij je (albo dotknij «Wyślij danie do kuchni», albo je usuń), potem dotknij «Wydrukuj rachunek»
 msg_nothing_on_bill	Ten rachunek jest pusty
-msg_unsent_order	Niewysłane do kuchni dania w tym zamówieniu: {unsent} — «Wyślij KOT» (albo je usuń), potem «Wydrukuj rachunek»
+msg_unsent_order	Niewysłane do kuchni dania w tym zamówieniu: {unsent} — wyślij je (albo je usuń), potem dotknij «Wydrukuj rachunek»
 msg_no_running_order_number	Brak otwartego zamówienia do ponumerowania
 msg_amounts_negative	Kwoty nie mogą być ujemne
 msg_not_allowed_opening_cash	Brak uprawnień do ustawienia gotówki początkowej
@@ -1792,3 +1792,4 @@ msg_item_not_found	Nie znaleziono pozycji
 msg_open_report_first	Najpierw otwórz raport
 msg_csv_copied	Skopiowano CSV — wklej do arkusza kalkulacyjnego
 msg_cloud_unreachable	Chmura Khaynjo jest nieosiągalna — sprawdź połączenie z internetem
+msg_ap_paid	Zapłacono AP: {amount}

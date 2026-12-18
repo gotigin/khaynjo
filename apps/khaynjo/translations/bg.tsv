@@ -1531,7 +1531,7 @@ msg_pair_type_address	Въведете адреса на устройствот�
 msg_the_shop	заведението
 msg_paired_with	Свързано към {name} — влезте със своя PIN
 msg_pin_wait	Твърде много грешни PIN — изчакайте {secs} с и опитайте отново
-msg_pin_min_digits	Въведете поне 4 цифри, после натиснете OK
+msg_pin_min_digits	Въведете поне 4 цифри, после натиснете „Отключи“
 msg_new_owner_pin_welcome	Новият PIN на Собственика е зададен — добре дошли отново, {name}
 msg_checking_pin	Устройството на заведението проверява вашия PIN…
 msg_offline_orders_wait	Няма връзка — поръчките чакат на това устройство, докато Wi‑Fi се върне
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Влизането с {provider} не беше р
 msg_not_allowed_order	Нямате право да приемате поръчки
 msg_one_taken_off	Премахната е една порция: {item}
 msg_taken_off_order	Премахнато от поръчката: {item}
-msg_item_added	Добавено: {item}
+msg_item_added	{item}: добавено
 msg_item_added_no_price	Добавено: {item} · още няма цена — задайте я в „Меню“
 msg_missing_item	Артикулът вече го няма
-msg_table_add_items	{table} — добавете артикули и натиснете „Изпрати KOT“ или „Отпечатай сметка“ / „Приеми плащане“
-msg_table_tap_items	{table} — докоснете артикулите, после „Изпрати KOT“
+msg_table_add_items	{table} — добавете артикули и ги изпратете в кухнята или натиснете „Отпечатай сметка“ / „Приеми плащане“
+msg_table_tap_items	{table} — докоснете артикулите, после ги изпратете в кухнята
 msg_table_gone	Масата е премахната
 msg_payment_pending	{table} — чака плащане. Приемете го на касата; масата ще се освободи, когато плащането бъде записано
-msg_bill_request_for	Искане за сметка: {table}
+msg_bill_request_for	Искане на сметка за {table}
 msg_asking_for_bill	{table} — искаме сметката от касата…
 msg_reprint_not_allowed	Нямате право да отпечатвате сметката отново — попитайте собственика
 msg_print_bills_not_allowed	Нямате право да отпечатвате сметки — попитайте собственика
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Сметката е отпечатана — прием�
 msg_printing_at_counter	Сметката се отпечатва на касата…
 msg_bill_not_printed	Сметката не е отпечатана ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — още няма отворена сметка
-msg_bill_on_screen	Сметката е на екрана — отпечатайте я от лентата с инструменти, когато сте готови
+msg_bill_on_screen	Сметката е на екрана — когато сте готови, отпечатайте я от иконата на принтера в картата на масата
 msg_table_occupied	{table}: масата е заета, гостите са настанени
 msg_sending	{name} — изпраща се…
 msg_table_free	{table}: масата е свободна
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — сметката е отменена, маса�
 msg_waiting_to_send	{item} чака изпращане — ще може да се промени, след като стигне до кухнята
 msg_not_allowed_sell	Нямате право да продавате
 msg_cart_empty	Количката е празна
-msg_send_kot_then_pay	Първо изпратете новите артикули в кухнята („Изпрати KOT“), после „Приеми плащане“
+msg_send_kot_then_pay	Първо изпратете новите артикули в кухнята, после натиснете „Приеми плащане“
 msg_nothing_to_charge_price	Няма какво да се плаща — дайте цена на тези артикули в „Меню“ или разрешете продажби за ₹0 в „Настройки“
 msg_nothing_to_charge_kot	Няма какво да се плаща — изпратете KOT, после „Приеми плащане“ ще затвори масата
 msg_closed_nothing_to_charge	{table}: затворено без плащане — масата е свободна
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	Изберете клиент, за да използ�
 msg_credit_needs_customer	Частта „Кредит“ изисква клиент — въведете име или натиснете „Избери“
 msg_payment_place	Плащане {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} е записано — изпраща се към касата
-msg_billed	Платено {bill_no} · {summary}
+msg_billed	Сметка {bill_no} е платена · {summary}
 msg_customer_name_required	Нужно е име на клиента
 msg_credit_customer	Клиент на кредит: {name}
-msg_added	Добавен контрагент: {name}
+msg_added	Добавено: {name}
 msg_pick_party_first	Първо изберете контрагент
 msg_pick_party_or_name	Изберете контрагент или въведете име
 msg_bill_number_from_list	Номерът на сметката трябва да е от списъка
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Няма какво да се осребри
 msg_till_redeem_cleared	Осребряването на касата е изчистено
 msg_not_allowed_wallets	Нямате право да зареждате портфейли
 msg_not_allowed_vouchers	Нямате право да издавате ваучери
-msg_who_paid	{who}: платено {amount}
+msg_who_paid	Плащане {amount} от {who}
 msg_who_settled_via	{who}: погасено {amount} ({method})
 msg_who_saved_sending	{who}: {amount} е записано — изпраща се към касата
 msg_advance_held	Аванс {amount} ({method}) · общо аванс {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Разделено на отделни сметки: {n}
 msg_fired_course	Ястие 1 е пуснато в кухнята
 msg_firing_course	Пускаме ястие 1 в кухнята…
 msg_tap_line_first	Първо докоснете ред от поръчката
-msg_line_not_on_order	Този ред още не е в поръчката на масата — първо натиснете „Изпрати KOT“ или отворете масата
+msg_line_not_on_order	Този ред още не е в поръчката на масата — първо го изпратете в кухнята или отворете масата
 msg_line_held	Редът е задържан
 msg_holding_line	Задържаме реда…
-msg_line_held_fire	Редът е задържан — „Изпрати KOT“ го пропуска до „Пусни ястието“
+msg_line_held_fire	Редът е задържан — няма да влезе в кухненския фиш, докато не натиснете „Пусни ястието“
 msg_waiter_call_queued	Повикването на сервитьор е на опашка
 msg_calling_waiter	Викаме сервитьор…
-msg_waiter_call_clear	Повикването на сервитьор е на опашка — изчистете го от операциите в „Зала“
+msg_waiter_call_clear	Повикването на сервитьор е на опашка — отворените повиквания се виждат в „Локални операции“ на екрана „Зала“
 msg_ticket_gone	Фишът вече го няма
-msg_ticket_moved_on	Фишът вече е преминал към следващия етап
+msg_ticket_moved_on	Фишът премина към следващия етап
 msg_only_unsent_held	Само неизпратени редове могат да се задържат
 msg_missing_sale	Продажбата липсва
 msg_sale_not_found	Продажбата не е намерена
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Отказано: {item} — кухнята получава 
 msg_charged_again	Отново се таксува: {item}
 msg_complimentary	Комплимент (NC): {item}
 msg_moved_to	Преместено на {table}: {item}
-msg_print_cancelled_for	Печат на отказаните за {place}
-msg_print_again_for	Повторен печат за {place}
-msg_send_kot_then_print	Първо изпратете новите артикули в кухнята („Изпрати KOT“), после „Отпечатай сметка“
+msg_print_cancelled_for	Печат на фиш за отказ за {place}
+msg_print_again_for	Повторен печат на KOT за {place}
+msg_send_kot_then_print	Първо изпратете новите артикули в кухнята, после натиснете „Отпечатай сметка“
 msg_kot_on_its_way	Кухненският фиш още пътува към устройството на заведението — натиснете „Отпечатай сметка“, когато пристигне
 msg_bill_printed_customer	Сметката е отпечатана — приемете плащането, когато клиентът плати
 msg_merged_into	Слято с {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Тази маса няма отворена сметка
 msg_leave_one_item	Оставете поне един артикул в тази сметка
 msg_table_no_running	Тази маса няма текуща поръчка
 msg_table_running_merge	Тази маса е заета — за да обедините две маси, натиснете „Слей в нея“
-msg_merge_into_running	Слейте със заета маса — или преместете на свободна
+msg_merge_into_running	Тази маса е свободна — натиснете „Премести тук“ или използвайте „Слей в нея“ на заета маса
 msg_table_open_bill_settle	Тази маса има отворена сметка — първо приемете плащането
 msg_nothing_on_table_bill	В сметката на тази маса няма нищо
-msg_unsent_table	Неизпратени към кухнята ястия на тази маса: {unsent} — натиснете „Изпрати KOT“ (или „Пусни ястието“, или ги премахнете), после „Отпечатай сметка“
+msg_unsent_table	Неизпратени към кухнята ястия на тази маса: {unsent} — изпратете ги (или натиснете „Пусни ястието“, или ги премахнете), после натиснете „Отпечатай сметка“
 msg_nothing_on_bill	В тази сметка няма нищо
-msg_unsent_order	Неизпратени към кухнята ястия в тази поръчка: {unsent} — натиснете „Изпрати KOT“ (или ги премахнете), после „Отпечатай сметка“
+msg_unsent_order	Неизпратени към кухнята ястия в тази поръчка: {unsent} — изпратете ги (или ги премахнете), после натиснете „Отпечатай сметка“
 msg_no_running_order_number	Няма текуща поръчка, на която да се даде номер
 msg_amounts_negative	Сумите не могат да бъдат отрицателни
 msg_not_allowed_opening_cash	Нямате право да задавате началната каса
@@ -1792,3 +1792,4 @@ msg_item_not_found	Артикулът не е намерен
 msg_open_report_first	Първо отворете отчет
 msg_csv_copied	CSV е копиран — поставете го в електронната си таблица
 msg_cloud_unreachable	Няма връзка с облака на Khaynjo — проверете интернет връзката
+msg_ap_paid	Платено АП: {amount}

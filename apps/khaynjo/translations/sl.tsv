@@ -1531,7 +1531,7 @@ msg_pair_type_address	Vnesite naslov naprave lokala in njeno kodo za povezavo
 msg_the_shop	lokalom
 msg_paired_with	Povezano z {name} — prijavite se s svojim PIN-om
 msg_pin_wait	Preveč napačnih PIN-ov — počakajte {secs} s in poskusite znova
-msg_pin_min_digits	Vnesite vsaj 4 števke, nato tapnite OK
+msg_pin_min_digits	Vnesite vsaj 4 števke, nato tapnite «Odkleni»
 msg_new_owner_pin_welcome	Nov PIN Lastnika nastavljen — dobrodošli nazaj, {name}
 msg_checking_pin	Lokal preverja vaš PIN…
 msg_offline_orders_wait	Brez povezave — naročila čakajo na tej napravi, dokler se Wi‑Fi ne vrne
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Prijava z {provider} ni bila dovoljena: {why}
 msg_not_allowed_order	Nimate dovoljenja za sprejemanje naročil
 msg_one_taken_off	Odstranjen en kos: {item}
 msg_taken_off_order	Odstranjeno iz naročila: {item}
-msg_item_added	Dodano: {item}
+msg_item_added	{item}: dodano
 msg_item_added_no_price	Dodano: {item} · še nima cene — nastavite jo v razdelku «Meni»
 msg_missing_item	Artikel manjka
-msg_table_add_items	{table} — dodajte artikle in tapnite «Pošlji KOT» ali «Natisni račun» / «Sprejmi plačilo»
-msg_table_tap_items	{table} — tapnite artikle, nato «Pošlji KOT»
+msg_table_add_items	{table} — dodajte artikle in jih pošljite v kuhinjo ali tapnite «Natisni račun» / «Sprejmi plačilo»
+msg_table_tap_items	{table} — tapnite artikle, nato jih pošljite v kuhinjo
 msg_table_gone	Miza je bila odstranjena
 msg_payment_pending	{table} — plačilo čaka. Sprejmite ga na pultu; miza se sprosti, ko je plačilo zabeleženo
-msg_bill_request_for	Zahteva za račun: {table}
+msg_bill_request_for	Zahteva za račun za {table}
 msg_asking_for_bill	{table} — pošiljanje zahteve za račun na pult…
 msg_reprint_not_allowed	Nimate dovoljenja za ponovni tisk računa — obrnite se na lastnika
 msg_print_bills_not_allowed	Nimate dovoljenja za tiskanje računov — obrnite se na lastnika
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Račun natisnjen — sprejmite plačilo, ko gostje plač
 msg_printing_at_counter	Tiskanje računa na pultu…
 msg_bill_not_printed	Račun ni natisnjen ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — še ni odprtega računa
-msg_bill_on_screen	Račun je na zaslonu — ko želite, ga natisnite iz orodne vrstice
+msg_bill_on_screen	Račun je na zaslonu — ko boste pripravljeni, ga natisnite z ikono tiskalnika na kartici mize
 msg_table_occupied	{table}: miza zasedena — gostje sedijo
 msg_sending	{name} — pošiljanje…
 msg_table_free	{table}: miza je prosta
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — račun razveljavljen, miza je spet odprta
 msg_waiting_to_send	{item} čaka na pošiljanje — spremembe bodo mogoče, ko pride v kuhinjo
 msg_not_allowed_sell	Nimate dovoljenja za prodajo
 msg_cart_empty	Košarica je prazna
-msg_send_kot_then_pay	Najprej pošljite nove artikle v kuhinjo («Pošlji KOT»), nato «Sprejmi plačilo»
+msg_send_kot_then_pay	Najprej pošljite nove artikle v kuhinjo, nato tapnite «Sprejmi plačilo»
 msg_nothing_to_charge_price	Ni kaj zaračunati — tem artiklom nastavite ceno v razdelku «Meni» ali v «Nastavitve» dovolite prodajo za ₹0
 msg_nothing_to_charge_kot	Ni kaj zaračunati — pošljite KOT, nato «Sprejmi plačilo» zapre mizo
 msg_closed_nothing_to_charge	{table} — zaprto, ni kaj zaračunati, miza je prosta
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Izberite kupca za unovčenje točk zvestobe, denarnice
 msg_credit_needs_customer	Del «Kredit» potrebuje kupca — vnesite ime ali tapnite «Izberi»
 msg_payment_place	Plačilo {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} shranjeno — pošiljanje na pult
-msg_billed	Zaračunano {bill_no} · {summary}
+msg_billed	Račun {bill_no} plačan · {summary}
 msg_customer_name_required	Ime kupca je obvezno
 msg_credit_customer	Kupec na kredit: {name}
 msg_added	Dodano: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Ni česa unovčiti
 msg_till_redeem_cleared	Unovčenje na blagajni počiščeno
 msg_not_allowed_wallets	Nimate dovoljenja za polnjenje denarnic
 msg_not_allowed_vouchers	Nimate dovoljenja za izdajanje bonov
-msg_who_paid	{who}: plačilo {amount}
+msg_who_paid	Plačilo {amount} od {who}
 msg_who_settled_via	{who}: poravnano {amount} ({method})
 msg_who_saved_sending	{who}: {amount} shranjeno — pošiljanje na pult
 msg_advance_held	Predplačilo {amount} ({method}) · stanje predplačila {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Razdeljeno na ločene račune: {n}
 msg_fired_course	1. hod poslan v kuhinjo
 msg_firing_course	Pošiljanje 1. hoda v kuhinjo…
 msg_tap_line_first	Najprej tapnite postavko v naročilu
-msg_line_not_on_order	Te postavke še ni v naročilu mize — najprej tapnite «Pošlji KOT» ali odprite mizo
+msg_line_not_on_order	Te postavke še ni v naročilu mize — najprej jo pošljite v kuhinjo ali odprite mizo
 msg_line_held	Postavka zadržana
 msg_holding_line	Zadrževanje postavke…
-msg_line_held_fire	Postavka zadržana — «Pošlji KOT» jo preskoči, dokler ne tapnete «Sproži jed»
+msg_line_held_fire	Postavka zadržana — na kuhinjski listek pride šele, ko tapnete «Sproži jed»
 msg_waiter_call_queued	Klic natakarja je v vrsti
 msg_calling_waiter	Klicanje natakarja…
-msg_waiter_call_clear	Klic natakarja je v vrsti — počistite ga v «Lokalne operacije» v Dvorani
+msg_waiter_call_clear	Klic natakarja je v vrsti — odprti klici so vidni v razdelku «Lokalne operacije» na zaslonu «Dvorana»
 msg_ticket_gone	Listka ni več
-msg_ticket_moved_on	Listek je že šel naprej
+msg_ticket_moved_on	Listek premaknjen na naslednjo stopnjo
 msg_only_unsent_held	Zadržati je mogoče samo neposlane postavke
 msg_missing_sale	Prodaja manjka
 msg_sale_not_found	Prodaje ni mogoče najti
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Preklicano: {item} — kuhinja dobi preklicni listek
 msg_charged_again	Spet zaračunano: {item}
 msg_complimentary	Pogostitev (NC): {item}
 msg_moved_to	Premaknjeno na {table}: {item}
-msg_print_cancelled_for	Preklicni listek natisnjen: {place}
-msg_print_again_for	Ponovni tisk za kuhinjo: {place}
-msg_send_kot_then_print	Najprej pošljite nove artikle v kuhinjo («Pošlji KOT»), nato «Natisni račun»
+msg_print_cancelled_for	Tisk preklicnega listka za {place}
+msg_print_again_for	Ponovni tisk KOT za {place}
+msg_send_kot_then_print	Najprej pošljite nove artikle v kuhinjo, nato tapnite «Natisni račun»
 msg_kot_on_its_way	Kuhinjski listek je še na poti do naprave lokala — ko pride tja, tapnite «Natisni račun»
 msg_bill_printed_customer	Račun natisnjen — sprejmite plačilo, ko kupec plača
 msg_merged_into	Združeno v {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Ta miza nima odprtega računa
 msg_leave_one_item	Na tem računu pustite vsaj en artikel
 msg_table_no_running	Ta miza nima odprtega naročila
 msg_table_running_merge	Ta miza je zasedena — za združitev dveh miz uporabite «Združi vanjo»
-msg_merge_into_running	Združite v zasedeno mizo — ali premaknite na prosto
+msg_merge_into_running	Ta miza je prosta — tapnite «Premakni sem» ali uporabite «Združi vanjo» na zasedeni mizi
 msg_table_open_bill_settle	Ta miza ima odprt račun — najprej sprejmite plačilo
 msg_nothing_on_table_bill	Račun te mize je prazen
-msg_unsent_table	Neposlane jedi pri tej mizi: {unsent} — «Pošlji KOT» (ali «Sproži jed» ali jih odstranite), nato «Natisni račun»
+msg_unsent_table	Jedi pri tej mizi, ki še niso v kuhinji: {unsent} — pošljite jih (ali tapnite «Sproži jed» ali jih odstranite), nato tapnite «Natisni račun»
 msg_nothing_on_bill	Ta račun je prazen
-msg_unsent_order	Neposlane jedi v tem naročilu: {unsent} — «Pošlji KOT» (ali jih odstranite), nato «Natisni račun»
+msg_unsent_order	Jedi v tem naročilu, ki še niso v kuhinji: {unsent} — pošljite jih (ali jih odstranite), nato tapnite «Natisni račun»
 msg_no_running_order_number	Ni odprtega naročila za oštevilčenje
 msg_amounts_negative	Zneski ne smejo biti negativni
 msg_not_allowed_opening_cash	Nimate dovoljenja za nastavitev začetne gotovine
@@ -1792,3 +1792,4 @@ msg_item_not_found	Artikla ni mogoče najti
 msg_open_report_first	Najprej odprite poročilo
 msg_csv_copied	CSV kopiran — prilepite ga v preglednico
 msg_cloud_unreachable	Oblak Khaynjo ni dosegljiv — preverite internetno povezavo
+msg_ap_paid	Plačano AP: {amount}

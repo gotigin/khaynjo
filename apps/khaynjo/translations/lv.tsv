@@ -1531,7 +1531,7 @@ msg_pair_type_address	Ierakstiet veikala ierīces adresi un tās pāra kodu
 msg_the_shop	veikals
 msg_paired_with	Savienots pārī: {name} — piesakieties ar savu veikala PIN
 msg_pin_wait	Pārāk daudz nepareizu PIN kodu — uzgaidiet {secs} s un mēģiniet vēlreiz
-msg_pin_min_digits	Ievadiet vismaz 4 ciparus, tad nospiediet «Labi»
+msg_pin_min_digits	Ievadiet vismaz 4 ciparus, tad nospiediet «Atbloķēt»
 msg_new_owner_pin_welcome	Jauns īpašnieka PIN iestatīts — laipni lūdzam atpakaļ, {name}
 msg_checking_pin	Jūsu PIN tiek pārbaudīts veikala ierīcē…
 msg_offline_orders_wait	Bezsaistē — pasūtījumi gaida šajā ierīcē, līdz Wi‑Fi atkal darbosies
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Pieteikšanās ar {provider} netika atļauta: {wh
 msg_not_allowed_order	Nav atļauts pieņemt pasūtījumus
 msg_one_taken_off	Noņemta viena porcija: {item}
 msg_taken_off_order	Noņemts no pasūtījuma: {item}
-msg_item_added	Pievienots: {item}
+msg_item_added	{item}: pievienots
 msg_item_added_no_price	Pievienots: {item} · cena vēl nav iestatīta — iestatiet to sadaļā «Ēdienkarte»
 msg_missing_item	Trūkst pozīcijas
-msg_table_add_items	{table} — pievienojiet pozīcijas un «Sūtīt KOT» vai «Drukāt rēķinu» / «Ņemt maksājumu»
-msg_table_tap_items	{table} — pieskarieties pozīcijām, tad «Sūtīt KOT»
+msg_table_add_items	{table} — pievienojiet pozīcijas un nosūtiet tās uz virtuvi vai nospiediet «Drukāt rēķinu» / «Ņemt maksājumu»
+msg_table_tap_items	{table} — pieskarieties pozīcijām, tad nosūtiet tās uz virtuvi
 msg_table_gone	Galda vairs nav
 msg_payment_pending	{table} — maksājums gaida. Iekasējiet pie letes; galds atbrīvosies, kad maksājums būs reģistrēts
-msg_bill_request_for	Rēķina pieprasījums: {table}
+msg_bill_request_for	Rēķina pieprasījums galdam {table}
 msg_asking_for_bill	{table} — rēķins tiek pieprasīts pie letes…
 msg_reprint_not_allowed	Nav atļauts drukāt rēķinu vēlreiz — jautājiet īpašniekam
 msg_print_bills_not_allowed	Nav atļauts drukāt rēķinus — jautājiet īpašniekam
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Rēķins izdrukāts — pieņemiet maksājumu, kad viesi
 msg_printing_at_counter	Rēķins tiek drukāts pie letes…
 msg_bill_not_printed	Rēķins netika izdrukāts ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — vēl nav atvērta rēķina
-msg_bill_on_screen	Rēķins ir ekrānā — kad esat gatavs, drukājiet no rīkjoslas
+msg_bill_on_screen	Rēķins ir ekrānā — kad esat gatavs, izdrukājiet to ar printera ikonu uz galda kartītes
 msg_table_occupied	{table} aizņemts — viesi apsēdināti
 msg_sending	{name} — sūta…
 msg_table_free	{table} ir brīvs
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — rēķins atsaukts, galds atkal atvērts
 msg_waiting_to_send	{item} gaida nosūtīšanu — to varēs mainīt, kad virtuve to būs saņēmusi
 msg_not_allowed_sell	Nav atļauts pārdot
 msg_cart_empty	Grozs ir tukšs
-msg_send_kot_then_pay	Vispirms nosūtiet jaunās pozīcijas uz virtuvi («Sūtīt KOT»), tad «Ņemt maksājumu»
+msg_send_kot_then_pay	Vispirms nosūtiet jaunās pozīcijas uz virtuvi, tad nospiediet «Ņemt maksājumu»
 msg_nothing_to_charge_price	Nav ko iekasēt — piešķiriet šīm pozīcijām cenu sadaļā «Ēdienkarte» vai atļaujiet ₹0 pārdošanu sadaļā «Iestatījumi»
 msg_nothing_to_charge_kot	Nav ko iekasēt — nosūtiet KOT, tad «Ņemt maksājumu» slēgs galdu
 msg_closed_nothing_to_charge	{table} slēgts — nav ko iekasēt, galds ir brīvs
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	Izvēlieties klientu, lai izmantotu lojalitātes punkt
 msg_credit_needs_customer	Kredīta daļai vajag klientu — ierakstiet vārdu vai spiediet «Izvēlēties»
 msg_payment_place	Maksājums {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} saglabāts — sūta uz leti
-msg_billed	Iekasēts {bill_no} · {summary}
+msg_billed	Rēķins {bill_no} apmaksāts · {summary}
 msg_customer_name_required	Klienta vārds ir obligāts
 msg_credit_customer	Kredīta klients: {name}
-msg_added	Puse pievienota: {name}
+msg_added	Pievienots: {name}
 msg_pick_party_first	Vispirms izvēlieties pusi
 msg_pick_party_or_name	Izvēlieties pusi vai ierakstiet vārdu
 msg_bill_number_from_list	Rēķina nr. jābūt numuram no saraksta
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Nav ko izpirkt
 msg_till_redeem_cleared	Kasē izvēlētā izpirkšana notīrīta
 msg_not_allowed_wallets	Nav atļauts papildināt makus
 msg_not_allowed_vouchers	Nav atļauts izsniegt kuponus
-msg_who_paid	{who} samaksāja {amount}
+msg_who_paid	Klienta {who} iemaksa {amount}
 msg_who_settled_via	{who}: norēķināts {amount} ({method})
 msg_who_saved_sending	{who}: {amount} saglabāts — sūta uz leti
 msg_advance_held	Avanss {amount} ({method}) · avansa atlikums {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Sadalīts atsevišķos rēķinos: {n}
 msg_fired_course	1. ēdiens nosūtīts virtuvei
 msg_firing_course	Sūta 1. ēdienu virtuvei…
 msg_tap_line_first	Vispirms pieskarieties rindai zīmē
-msg_line_not_on_order	Šī rinda vēl nav galda pasūtījumā — vispirms «Sūtīt KOT» vai apsēdiniet viesus
+msg_line_not_on_order	Šī rinda vēl nav galda pasūtījumā — vispirms nosūtiet to uz virtuvi vai atveriet galdu
 msg_line_held	Rinda aizturēta
 msg_holding_line	Rinda tiek aizturēta…
-msg_line_held_fire	Rinda aizturēta — «Sūtīt KOT» to izlaiž līdz «Sūtīt ēdienu»
+msg_line_held_fire	Rinda aizturēta — virtuves zīmē tā nenonāks, kamēr nenospiedīsiet «Sūtīt ēdienu»
 msg_waiter_call_queued	Viesmīļa izsaukums ielikts rindā
 msg_calling_waiter	Izsauc viesmīli…
-msg_waiter_call_clear	Viesmīļa izsaukums ielikts rindā — notīriet to sadaļas «Zāle» darbību panelī
+msg_waiter_call_clear	Viesmīļa izsaukums ielikts rindā — atvērtie izsaukumi redzami panelī «Vietējā darbība» ekrānā «Zāle»
 msg_ticket_gone	Zīmes vairs nav
-msg_ticket_moved_on	Zīme jau ir virzījusies tālāk
+msg_ticket_moved_on	Zīme pārvietota uz nākamo posmu
 msg_only_unsent_held	Aizturēt var tikai nenosūtītas rindas
 msg_missing_sale	Trūkst pārdošanas ieraksta
 msg_sale_not_found	Pārdošana nav atrasta
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Atcelts: {item} — virtuve saņem atcelšanas lapu
 msg_charged_again	Atkal par maksu: {item}
 msg_complimentary	{item} ir dāvinājums (NC)
 msg_moved_to	Pārvietots uz galdu {table}: {item}
-msg_print_cancelled_for	Atcelšanas lapa izdrukāta: {place}
-msg_print_again_for	Izdrukāts vēlreiz: {place}
-msg_send_kot_then_print	Vispirms nosūtiet jaunās pozīcijas uz virtuvi («Sūtīt KOT»), tad «Drukāt rēķinu»
+msg_print_cancelled_for	Atcelšanas lapas druka vietai {place}
+msg_print_again_for	Atkārtota KOT druka vietai {place}
+msg_send_kot_then_print	Vispirms nosūtiet jaunās pozīcijas uz virtuvi, tad nospiediet «Drukāt rēķinu»
 msg_kot_on_its_way	Virtuves zīme vēl ir ceļā uz veikala ierīci — «Drukāt rēķinu», kad tā būs pienākusi
 msg_bill_printed_customer	Rēķins izdrukāts — pieņemiet maksājumu, kad klients maksā
 msg_merged_into	Apvienots ar galdu {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	Šim galdam nav atvērta rēķina
 msg_leave_one_item	Atstājiet šajā rēķinā vismaz vienu pozīciju
 msg_table_no_running	Šim galdam nav aktīva pasūtījuma
 msg_table_running_merge	Šim galdam ir aktīvs pasūtījums — lai apvienotu divus galdus, izmantojiet «Apvienot tajā»
-msg_merge_into_running	Apvienojiet ar aktīvu galdu — vai «Pārvietot» uz brīvu
+msg_merge_into_running	Šis galds ir brīvs — nospiediet «Pārvietot šurp» vai izmantojiet «Apvienot tajā» pie aizņemta galda
 msg_table_open_bill_settle	Šim galdam ir atvērts rēķins — vispirms norēķinieties
 msg_nothing_on_table_bill	Šī galda rēķinā nav nekā
-msg_unsent_table	Šī galda ēdieni, kas vēl nav virtuvē: {unsent} — «Sūtīt KOT» (vai «Sūtīt ēdienu», vai noņemiet tos), tad «Drukāt rēķinu»
+msg_unsent_table	Šī galda ēdieni, kas vēl nav virtuvē: {unsent} — nosūtiet tos (vai nospiediet «Sūtīt ēdienu», vai noņemiet tos), tad nospiediet «Drukāt rēķinu»
 msg_nothing_on_bill	Šajā rēķinā nav nekā
-msg_unsent_order	Šī pasūtījuma ēdieni, kas vēl nav virtuvē: {unsent} — «Sūtīt KOT» (vai noņemiet tos), tad «Drukāt rēķinu»
+msg_unsent_order	Šī pasūtījuma ēdieni, kas vēl nav virtuvē: {unsent} — nosūtiet tos (vai noņemiet), tad nospiediet «Drukāt rēķinu»
 msg_no_running_order_number	Nav aktīva pasūtījuma, kam piešķirt numuru
 msg_amounts_negative	Summas nevar būt negatīvas
 msg_not_allowed_opening_cash	Nav atļauts iestatīt sākuma skaidro naudu
@@ -1792,3 +1792,4 @@ msg_item_not_found	Pozīcija nav atrasta
 msg_open_report_first	Vispirms atveriet pārskatu
 msg_csv_copied	CSV nokopēts — ielīmējiet to izklājlapā
 msg_cloud_unreachable	Khaynjo mākonis nav sasniedzams — pārbaudiet interneta savienojumu
+msg_ap_paid	Samaksāts AP: {amount}

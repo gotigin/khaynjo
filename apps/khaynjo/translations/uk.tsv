@@ -1531,7 +1531,7 @@ msg_pair_type_address	Введіть адресу пристрою крамни�
 msg_the_shop	крамницею
 msg_paired_with	З'єднано з {name} — увійдіть зі своїм PIN
 msg_pin_wait	Забагато неправильних PIN — зачекайте {secs} с і спробуйте знову
-msg_pin_min_digits	Введіть щонайменше 4 цифри, потім натисніть OK
+msg_pin_min_digits	Введіть щонайменше 4 цифри, потім натисніть «Розблокувати»
 msg_new_owner_pin_welcome	Новий PIN Власника встановлено — з поверненням, {name}
 msg_checking_pin	Перевіряємо ваш PIN на пристрої крамниці…
 msg_offline_orders_wait	Немає мережі — замовлення чекають на цьому пристрої, доки не з'явиться Wi‑Fi
@@ -1587,14 +1587,14 @@ msg_cloud_provider_not_allowed	Вхід через {provider} не дозвол�
 msg_not_allowed_order	Немає дозволу приймати замовлення
 msg_one_taken_off	Прибрано одну порцію: {item}
 msg_taken_off_order	Прибрано із замовлення: {item}
-msg_item_added	Додано: {item}
+msg_item_added	{item}: додано
 msg_item_added_no_price	Додано: {item} · ціни ще немає — задайте її в розділі «Меню»
 msg_missing_item	Позиції більше немає
-msg_table_add_items	{table} — додайте позиції й натисніть «Надіслати KOT» або «Друкувати рахунок» / «Прийняти оплату»
-msg_table_tap_items	{table} — торкніться позицій, потім «Надіслати KOT»
+msg_table_add_items	{table} — додайте позиції й надішліть їх на кухню або натисніть «Друкувати рахунок» / «Прийняти оплату»
+msg_table_tap_items	{table} — торкніться позицій, потім надішліть їх на кухню
 msg_table_gone	Стіл видалено
 msg_payment_pending	{table} — очікується оплата. Прийміть її на стійці; стіл звільниться, коли оплату буде записано
-msg_bill_request_for	Запит рахунку: {table}
+msg_bill_request_for	Запит рахунку для {table}
 msg_asking_for_bill	{table} — запитуємо рахунок на стійці…
 msg_reprint_not_allowed	Немає дозволу друкувати рахунок повторно — зверніться до власника
 msg_print_bills_not_allowed	Немає дозволу друкувати рахунки — зверніться до власника
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	Рахунок надруковано — прийміт
 msg_printing_at_counter	Рахунок друкується на стійці…
 msg_bill_not_printed	Рахунок не надруковано ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — відкритого рахунку ще немає
-msg_bill_on_screen	Рахунок на екрані — надрукуйте його з панелі інструментів, коли будете готові
+msg_bill_on_screen	Рахунок на екрані — коли будете готові, надрукуйте його через значок принтера на картці столу
 msg_table_occupied	{table}: стіл зайнятий, гостей розсаджено
 msg_sending	{name} — надсилання…
 msg_table_free	{table}: стіл вільний
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — рахунок скасовано, стіл з�
 msg_waiting_to_send	{item} чекає на надсилання — змінити можна, коли позиція дійде до кухні
 msg_not_allowed_sell	Немає дозволу продавати
 msg_cart_empty	Кошик порожній
-msg_send_kot_then_pay	Спочатку надішліть нові позиції на кухню («Надіслати KOT»), потім «Прийняти оплату»
+msg_send_kot_then_pay	Спочатку надішліть нові позиції на кухню, потім натисніть «Прийняти оплату»
 msg_nothing_to_charge_price	Нічого оплачувати — задайте цим позиціям ціну в розділі «Меню» або дозвольте продажі за ₹0 у «Налаштуваннях»
 msg_nothing_to_charge_kot	Нічого оплачувати — надішліть KOT, потім «Прийняти оплату» закриє стіл
 msg_closed_nothing_to_charge	{table}: закрито, оплачувати нічого — стіл вільний
@@ -1624,7 +1624,7 @@ msg_redeem_needs_customer	Щоб списати бали, гаманець аб�
 msg_credit_needs_customer	Для частини «Кредит» потрібен клієнт — введіть ім'я або натисніть «Обрати»
 msg_payment_place	Оплата {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} збережено — надсилається на стійку
-msg_billed	Оплачено {bill_no} · {summary}
+msg_billed	Рахунок {bill_no} оплачено · {summary}
 msg_customer_name_required	Потрібне ім'я клієнта
 msg_credit_customer	Клієнт у кредит: {name}
 msg_added	Додано: {name}
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	Нічого списувати
 msg_till_redeem_cleared	Списання на касі скинуто
 msg_not_allowed_wallets	Немає дозволу поповнювати гаманці
 msg_not_allowed_vouchers	Немає дозволу видавати ваучери
-msg_who_paid	{who}: сплачено {amount}
+msg_who_paid	Оплата {amount} від {who}
 msg_who_settled_via	{who}: погашено {amount} ({method})
 msg_who_saved_sending	{who}: {amount} збережено — надсилається на стійку
 msg_advance_held	Аванс {amount} ({method}) · на балансі {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	Розділено на окремі рахунки: {n}
 msg_fired_course	Подачу 1 відправлено на кухню
 msg_firing_course	Відправляємо подачу 1 на кухню…
 msg_tap_line_first	Спочатку торкніться рядка замовлення
-msg_line_not_on_order	Цього рядка ще немає в замовленні столу — спочатку натисніть «Надіслати KOT» або відкрийте стіл
+msg_line_not_on_order	Цього рядка ще немає в замовленні столу — спочатку надішліть його на кухню або відкрийте стіл
 msg_line_held	Рядок утримано
 msg_holding_line	Утримуємо рядок…
-msg_line_held_fire	Рядок утримано — «Надіслати KOT» пропускатиме його до «Відправити подачу»
+msg_line_held_fire	Рядок утримано — він не потрапить до кухонного талона, доки не натиснете «Відправити подачу»
 msg_waiter_call_queued	Виклик офіціанта в черзі
 msg_calling_waiter	Викликаємо офіціанта…
-msg_waiter_call_clear	Виклик офіціанта в черзі — зніміть його в операціях на екрані «Зал»
+msg_waiter_call_clear	Виклик офіціанта в черзі — відкриті виклики видно в розділі «Локальні операції» на екрані «Зал»
 msg_ticket_gone	Талона більше немає
-msg_ticket_moved_on	Талон уже перейшов на наступний етап
+msg_ticket_moved_on	Талон переведено на наступний етап
 msg_only_unsent_held	Утримувати можна лише ненадіслані рядки
 msg_missing_sale	Продаж відсутній
 msg_sale_not_found	Продаж не знайдено
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	Скасовано: {item} — кухня отримає та
 msg_charged_again	Знову стягнуто: {item}
 msg_complimentary	Комплімент (NC): {item}
 msg_moved_to	Переміщено на {table}: {item}
-msg_print_cancelled_for	Друк скасувань для {place}
-msg_print_again_for	Повторний друк для {place}
-msg_send_kot_then_print	Спочатку надішліть нові позиції на кухню («Надіслати KOT»), потім «Друкувати рахунок»
+msg_print_cancelled_for	Друк талона скасування для {place}
+msg_print_again_for	Повторний друк KOT для {place}
+msg_send_kot_then_print	Спочатку надішліть нові позиції на кухню, потім натисніть «Друкувати рахунок»
 msg_kot_on_its_way	Кухонний талон ще в дорозі до пристрою крамниці — натисніть «Друкувати рахунок», коли він дійде
 msg_bill_printed_customer	Рахунок надруковано — прийміть оплату, коли клієнт платитиме
 msg_merged_into	Об'єднано з {table}
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	У цього столу немає відкритого 
 msg_leave_one_item	Залиште в цьому рахунку хоча б одну позицію
 msg_table_no_running	У цього столу немає поточного замовлення
 msg_table_running_merge	Цей стіл зайнятий — щоб з'єднати два столи, натисніть «Об'єднати в нього»
-msg_merge_into_running	Об'єднайте із зайнятим столом — або перемістіть на вільний
+msg_merge_into_running	Цей стіл вільний — натисніть «Перемістити сюди» або скористайтеся «Об'єднати в нього» на зайнятому столі
 msg_table_open_bill_settle	У цього столу відкритий рахунок — спочатку прийміть за ним оплату
 msg_nothing_on_table_bill	У рахунку цього столу нічого немає
-msg_unsent_table	Страв на цьому столі, ще не переданих на кухню: {unsent} — натисніть «Надіслати KOT» (або «Відправити подачу», або приберіть їх), потім «Друкувати рахунок»
+msg_unsent_table	Страв на цьому столі, ще не переданих на кухню: {unsent} — надішліть їх (або натисніть «Відправити подачу», або приберіть їх), потім натисніть «Друкувати рахунок»
 msg_nothing_on_bill	У цьому рахунку нічого немає
-msg_unsent_order	Страв у цьому замовленні, ще не переданих на кухню: {unsent} — натисніть «Надіслати KOT» (або приберіть їх), потім «Друкувати рахунок»
+msg_unsent_order	Страв у цьому замовленні, ще не переданих на кухню: {unsent} — надішліть їх (або приберіть), потім натисніть «Друкувати рахунок»
 msg_no_running_order_number	Немає поточного замовлення, якому можна дати номер
 msg_amounts_negative	Суми не можуть бути від'ємними
 msg_not_allowed_opening_cash	Немає дозволу задавати початкову готівку
@@ -1792,3 +1792,4 @@ msg_item_not_found	Позицію не знайдено
 msg_open_report_first	Спочатку відкрийте звіт
 msg_csv_copied	CSV скопійовано — вставте його в таблицю
 msg_cloud_unreachable	Немає зв'язку з хмарою Khaynjo — перевірте підключення до інтернету
+msg_ap_paid	Сплачено AP: {amount}

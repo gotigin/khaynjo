@@ -191,11 +191,11 @@ Five sites, each its own Makepad crate and its own Firebase project.
   - Move means "remove" in hi, mai and bho, and "walk" in raj, doi and sa.
   - Recall means "remind" or "warning" in lv, et, ky and si, and "remember" in yo, mg and zu.
   - Hold reads "take from the kitchen" in yo and "hold in the kitchen" in zu (the opposite of what it does).
-  - Merge into it reads "mix" in mg.
+  - Merge into it reads "mix" in mg and "flow into it" in be.
 - **Undo and Void are one word:** ro, sl, sr, tg, ka, uz, ha, mg. Undo and Recall are one word in xh, Pick and Move in yo.
-- **Print again and Print cancelled (kitchen) read as statements** ("print was chosen again", "all prints cancelled"): doi, raj; sa reprint_kot. raj's two `*_kot_client` rows are garbled, and so is tr's reprint_kot_client; zh and zh-Hant call the Server (the shop device) a waiter in it.
-- **Waiter call reads "phone the waiter":** doi, kok, is, ka, et, bo, lo (half English); af says "phone the server"; tk only says "Waiter"; sw is half English; mg says "servant" where its messages say waiter.
-- **Paying suppliers (AP) reads wrong:** ga and ha pay_ap_heading say "what they owe us" (the other way round) and on_account_ap "Ar chúis" wants "Ar cuntas"; mt pay_ap_heading says "…we respect them", and its pay_ap_* buttons use the noun Ħlas for the verb Ħallas; cy pay_ap_heading is ungrammatical; my pay_ap_heading says "pay what is left with us", and ps's "what we lend them". Write off AP reads "write AP" in ps and ks. ps and sd pay_ap_upi have the words out of order, as if copied in display order. Pay AP by card reads "pay the AP card" in af, sv, ka, et, hu, tk and bo (bo's cash button has no word for cash); mn misspells төлөх as төлех in all four pay_ap_* rows; af pay_ap_cash reads "pay the AP till", et pay_ap_cash makes AP the payee, and hu pay_ap_upi drops AP.
+- **Print again and Print cancelled (kitchen) read as statements** ("print was chosen again", "all prints cancelled"): doi, raj, mk, sr, cs, sk; sa reprint_kot; pl print_cancelled_kot_client. Their confirmations (`*_kot_ok`) say crockery for dishes in mk, sr, pl, cs and sk. raj's two `*_kot_client` rows are garbled, and so is tr's reprint_kot_client; zh and zh-Hant call the Server (the shop device) a waiter in it.
+- **Waiter call reads "phone the waiter":** doi, kok, is, ka, et, bo, pl, lo (half English); af says "phone the server"; tk only says "Waiter"; sw is half English; mg says "servant" where its messages say waiter.
+- **Paying suppliers (AP) reads wrong:** ga and ha pay_ap_heading say "what they owe us" (the other way round) and on_account_ap "Ar chúis" wants "Ar cuntas"; mt pay_ap_heading says "…we respect them", and its pay_ap_* buttons use the noun Ħlas for the verb Ħallas; cy pay_ap_heading is ungrammatical; my pay_ap_heading says "pay what is left with us", and ps's "what we lend them". Write off AP reads "write AP" in ps and ks. ps and sd pay_ap_upi have the words out of order, as if copied in display order. Pay AP by card reads "pay the AP card" in af, sv, ka, et, hu, tk, sr and bo, and is a noun, not a button, in be and sk (bo's cash button has no word for cash); mn misspells төлөх as төлех in all four pay_ap_* rows; be and mk mix Latin AP and Cyrillic АП; af pay_ap_cash reads "pay the AP till", et pay_ap_cash makes AP the payee, and hu pay_ap_upi drops AP.
 - **Take payment reads as the customer's side:** trp ("give money"), gn ("takes the payment away"), mg ("make a payment").
 - **Seat guests (tile_occupy_btn) is garbled or speaks to the guests:** garbled in mt, ga and is; "sit, guests" in sv, et and ka.
 - **Stray characters at the end of a label:** qu send_kot, send_kot_to, pay_ap_heading, pay_ap_upi and purchases_cogs (" ."); gn pay_ap_heading, pay_ap_upi and on_account_ap (" ."); sa send_kot_to and pay_ap_upi (" ."), credit_customers ("२."); doi send_kot_to ("ऐ"), inventory ("दी"); kok credit_customers (" .", and खाटा for खातें).
@@ -206,7 +206,7 @@ Five sites, each its own Makepad crate and its own Firebase project.
   - Pick and Card: sr; Pick: qu; Card: sk.
   - Pick is "pickaxe" in hu (a mistranslation, not a transliteration).
   - Several labels in ks.
-  - The Latin word "ops" in the ops panel: lo, kha, sa, id, ms, fil, yo, zu; tk's is garbled; ha's reads "housework"; af's reads "local industry", tg's "internal work", bo's "local office".
+  - The Latin word "ops" in the ops panel: lo, kha, sa, id, ms, fil, yo, zu, cs, sk; tk's is garbled and be's cut off ("Мясцовыя ап"); ha's reads "housework"; af's reads "local industry", tg's "internal work", bo's "local office".
   - The extra till is still the English "Client": my, el, ks, sd; bo's reads "supply method".
   - Unlock on the Lock screen: si; in qu it is still Spanish ("Desbloquear").
   - trp spells Fire course, Team and loanwords such as ticket, screen, drawer and cancel letter by letter.
@@ -225,7 +225,8 @@ Five sites, each its own Makepad crate and its own Firebase project.
   - ms nav_settings is in lower case;
   - is: Aukatill, menu_items and tables_kitchen;
   - ps and dv: send_kot (dv's reads as a sentence); dv move_here starts with a stray "_";
-  - ar: credit (Parties) says customers only, but the screen also holds suppliers;
+  - credit (Parties): ar says customers only, but the screen also holds suppliers; ru, uk and be read "sides";
+  - pl: tables reads "dining-room furniture";
   - si: right_complimentary ("supplementary"), round_word ("circle"), table_running (running on foot), applied ("applied for");
   - sat: amend may read "publish", right_complimentary reads "praise";
   - trp: counter reads "counted";
