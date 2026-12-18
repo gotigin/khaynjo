@@ -1531,7 +1531,7 @@ msg_pair_type_address	दुकान दे डिवाइस दा पता
 msg_the_shop	दुकान
 msg_paired_with	{name} कन्नै जुड़ी गेआ — अपनी दुकान दे PIN कन्नै साइन इन करो
 msg_pin_wait	मतियां बारी गलत PIN — {secs} सेकंड बलगो, फ्ही दुबारा कोशश करो
-msg_pin_min_digits	घट्टोघट्ट 4 अंक लिखो, फ्ही “ठीक ऐ” दबाओ
+msg_pin_min_digits	घट्टोघट्ट 4 अंक लिखो, फ्ही “अनलॉक करना” दबाओ
 msg_new_owner_pin_welcome	मालिक दा नमां PIN लग्गी गेआ — फ्ही स्वागत ऐ, {name}
 msg_checking_pin	दुकान कन्नै तुंदा PIN जांचेआ जा करदा ऐ…
 msg_offline_orders_wait	ऑफलाइन — जदूं तगर Wi‑Fi नेईं परतोंदा, ऑर्डर इस्सै डिवाइस पर रुके दे रौंह्दे न
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} ऑर्डर थमां हटाया गे�
 msg_item_added	{item} जोड़ेआ गेआ
 msg_item_added_no_price	{item} जोड़ेआ गेआ · इसदी कीमत अजें नेईं — मेनू पर कीमत रक्खो
 msg_missing_item	आइटम मेनू च नेईं लब्भा
-msg_table_add_items	{table} — आइटम जोड़ो ते “KOT भेज दे”, जां “बिल छापें” / “भुगतान ले”
-msg_table_tap_items	{table} — आइटम दबाओ, फ्ही “KOT भेज दे”
+msg_table_add_items	{table} — आइटम जोड़ो ते रसोई “भेजें”, जां “बिल छापें” / “भुगतान ले”
+msg_table_tap_items	{table} — आइटम दबाओ, फ्ही रसोई “भेजें”
 msg_table_gone	टेबल हटाई दित्ता गेआ
 msg_payment_pending	{table} — भुगतान बाकी ऐ। काउंटर पर लैओ; भुगतान दर्ज होंदे गै टेबल खाली होई जंदा ऐ
-msg_bill_request_for	{table} ने बिल मंगेआ ऐ
+msg_bill_request_for	{table} आस्तै बिल दी गुजारिश
 msg_asking_for_bill	{table} — काउंटर थमां बिल मंगेआ जा करदा ऐ…
 msg_reprint_not_allowed	बिल दुबारा छापने दी इजाजत नेईं — मालिक कोला पुच्छो
 msg_print_bills_not_allowed	बिल छापने दी इजाजत नेईं — मालिक कोला पुच्छो
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	बिल छपी गेआ — मेहमान प
 msg_printing_at_counter	काउंटर पर बिल छपा करदा ऐ…
 msg_bill_not_printed	बिल नेईं छपेआ ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — अजें कोई खुल्ला बिल नेईं
-msg_bill_on_screen	बिल स्क्रीन पर ऐ — त्यार होने पर टूलबार थमां छापो
+msg_bill_on_screen	बिल स्क्रीन पर ऐ — त्यार होने पर टेबल कार्ड दे प्रिंटर आइकन थमां छापो
 msg_table_occupied	{table} भरे दा ऐ — मेहमान बैठे दे न
 msg_sending	{name} — भेजेआ जा करदा ऐ…
 msg_table_free	{table} खाली ऐ
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — बिल वापस लैता गेआ, 
 msg_waiting_to_send	{item} भेजने आस्तै रुके दा ऐ — रसोई च पुज्जने परैंत इसगी बदलेआ जाई सकदा ऐ
 msg_not_allowed_sell	बेचने दी इजाजत नेईं
 msg_cart_empty	कार्ट खाली ऐ
-msg_send_kot_then_pay	पैह्लें नमें आइटम रसोई भेजो (“KOT भेज दे”), फ्ही “भुगतान ले”
+msg_send_kot_then_pay	पैह्लें नमें आइटम रसोई “भेजें”, फ्ही “भुगतान ले”
 msg_nothing_to_charge_price	लैने आस्तै किश नेईं — मेनू पर इनें आइटमें दी कीमत रक्खो, जां सेटिंग्स च ₹0 दी बिक्री चालू करो
 msg_nothing_to_charge_kot	लैने आस्तै किश नेईं — KOT भेजो, फ्ही “भुगतान ले” कन्नै टेबल बंद होई जंदा ऐ
 msg_closed_nothing_to_charge	{table} बंद — लैने आस्तै किश नेईं, टेबल खाली ऐ
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	लॉयल्टी अंक, बटुआ जा�
 msg_credit_needs_customer	“खाते पर” आह्ले हिस्से आस्तै ग्राहक चाहिदा — नांऽ लिखो जां “पिक” दबाओ
 msg_payment_place	भुगतान {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} सेव होई गेआ — काउंटर गी भेजेआ जा करदा ऐ
-msg_billed	बिल बनेआ {bill_no} · {summary}
+msg_billed	बिल {bill_no} बनेआ · {summary}
 msg_customer_name_required	ग्राहक दा नांऽ जरूरी ऐ
 msg_credit_customer	खाते आह्ला ग्राहक: {name}
-msg_added	{name} जोड़ेआ गेआ
+msg_added	जोड़ेआ गेआ: {name}
 msg_pick_party_first	पैह्लें पार्टी चुनो
 msg_pick_party_or_name	पार्टी चुनो जां नांऽ लिखो
 msg_bill_number_from_list	बिल # सूची च दित्ते दा कोई नंबर होना चाहिदा
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	रिडीम करने आस्तै किश न
 msg_till_redeem_cleared	टिल पर चुनेआ रिडीम हटाई दित्ता गेआ
 msg_not_allowed_wallets	बटुआ भरने दी इजाजत नेईं
 msg_not_allowed_vouchers	वाउचर जारी करने दी इजाजत नेईं
-msg_who_paid	{who} ने {amount} दित्ते
+msg_who_paid	{who} दा {amount} भुगतान
 msg_who_settled_via	{who}: {method} कन्नै {amount} चुकता
 msg_who_saved_sending	{who}: {amount} सेव होई गेआ — काउंटर गी भेजेआ जा करदा ऐ
 msg_advance_held	अग्रिम {amount} {method} कन्नै · जमा {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} बक्खरे बिलें च बंडेआ �
 msg_fired_course	कोर्स 1 रसोई च भेजेआ गेआ
 msg_firing_course	कोर्स 1 रसोई च भेजेआ जा करदा ऐ…
 msg_tap_line_first	पैह्लें टिकट पर कोई लाइन दबाओ
-msg_line_not_on_order	एह् लाइन अजें टेबल दे ऑर्डर च नेईं ऐ — पैह्लें “KOT भेज दे” जां टेबल खोलो
+msg_line_not_on_order	एह् लाइन अजें टेबल दे ऑर्डर च नेईं ऐ — पैह्लें इसगी रसोई “भेजें”, जां टेबल खोलो
 msg_line_held	लाइन रोकी गेई
 msg_holding_line	लाइन रोकी जा करदी ऐ…
-msg_line_held_fire	लाइन रोकी गेई — “रसोई च कोर्स भेजना” तगर “KOT भेज दे” इसगी छोड़दा ऐ
+msg_line_held_fire	लाइन रोकी गेई — “रसोई च कोर्स भेजना” दबाने तगर एह् रसोई टिकट च नेईं जंदी
 msg_waiter_call_queued	वेटर दा सद्दा कतार च ऐ
 msg_calling_waiter	वेटर गी सद्देआ जा करदा ऐ…
-msg_waiter_call_clear	वेटर दा सद्दा कतार च ऐ — “डाइनिंग हॉल” च “लोकल ऑप्स” थमां हटाओ
+msg_waiter_call_clear	वेटर दा सद्दा कतार च ऐ — खुल्ले सद्दे “डाइनिंग हॉल” दे “लोकल ऑप्स” च दिखदे न
 msg_ticket_gone	टिकट हून नेईं ऐ
-msg_ticket_moved_on	टिकट पैह्लें गै अग्गें बधी गेआ
+msg_ticket_moved_on	टिकट अग्गें बधाया गेआ
 msg_only_unsent_held	सिर्फ बिना भेजी दियां लाइनां गै रोकी जाई सकदियां न
 msg_missing_sale	बिक्री गायब ऐ
 msg_sale_not_found	बिक्री नेईं लब्भी
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} रद्द — रसोई गी रद्द प�
 msg_charged_again	{item} दी कीमत दुबारा लग्गी
 msg_complimentary	{item} मुफ्त ऐ (NC)
 msg_moved_to	{item} {table} पर भेजेआ गेआ
-msg_print_cancelled_for	{place} दी रद्द पर्ची छपी
-msg_print_again_for	{place} दा KOT दुबारा छपेआ
-msg_send_kot_then_print	पैह्लें नमें आइटम रसोई भेजो (“KOT भेज दे”), फ्ही “बिल छापें”
+msg_print_cancelled_for	{place} आस्तै रद्द पर्ची छापना
+msg_print_again_for	{place} आस्तै KOT दुबारा छापना
+msg_send_kot_then_print	पैह्लें नमें आइटम रसोई “भेजें”, फ्ही “बिल छापें”
 msg_kot_on_its_way	रसोई दा टिकट अजें दुकान दे डिवाइस तगर जा करदा ऐ — पुज्जी जा तां “बिल छापें”
 msg_bill_printed_customer	बिल छपी गेआ — ग्राहक पैसे देऐ तां भुगतान लैओ
 msg_merged_into	{table} च मिलाई दित्ता गेआ
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	उस टेबल पर कोई खुल्ला �
 msg_leave_one_item	इस बिल पर घट्टोघट्ट इक आइटम छोड़ो
 msg_table_no_running	उस टेबल पर कोई चलदा ऑर्डर नेईं
 msg_table_running_merge	उस टेबल पर ऑर्डर चला करदा ऐ — दो टेबलें गी जोड़ने आस्तै “इस च विलीन हो जाओ” दबाओ
-msg_merge_into_running	चलदे टेबल च मिलाओ — जां खाली टेबल आस्तै “चले” दबाओ
+msg_merge_into_running	ओह् टेबल खाली ऐ — “यहां चले जाओ” दबाओ, जां कुसै चलदे टेबल पर “इस च विलीन हो जाओ”
 msg_table_open_bill_settle	इस टेबल पर खुल्ला बिल ऐ — पैह्लें भुगतान लैओ
 msg_nothing_on_table_bill	इस टेबल दे बिल पर किश नेईं
-msg_unsent_table	इस टेबल दे {unsent} व्यंजन अजें रसोई नेईं पुज्जे — “KOT भेज दे” (जां “रसोई च कोर्स भेजना”, जां उनेंगी हटाओ), फ्ही “बिल छापें”
+msg_unsent_table	इस टेबल दे {unsent} व्यंजन अजें रसोई नेईं पुज्जे — उनेंगी “भेजें” (जां “रसोई च कोर्स भेजना”, जां उनेंगी हटाओ), फ्ही “बिल छापें”
 msg_nothing_on_bill	इस बिल पर किश नेईं
-msg_unsent_order	इस ऑर्डर दे {unsent} व्यंजन अजें रसोई नेईं पुज्जे — “KOT भेज दे” (जां उनेंगी हटाओ), फ्ही “बिल छापें”
+msg_unsent_order	इस ऑर्डर दे {unsent} व्यंजन अजें रसोई नेईं पुज्जे — उनेंगी “भेजें” (जां उनेंगी हटाओ), फ्ही “बिल छापें”
 msg_no_running_order_number	नंबर देने आस्तै कोई चलदा ऑर्डर नेईं
 msg_amounts_negative	रकम 0 थमां घट्ट नेईं होई सकदी
 msg_not_allowed_opening_cash	शुरू दी नकदी रक्खने दी इजाजत नेईं
@@ -1792,3 +1792,4 @@ msg_item_not_found	आइटम नेईं लब्भा
 msg_open_report_first	पैह्लें कोई रिपोर्ट खोलो
 msg_csv_copied	CSV कॉपी होई गेआ — अपनी स्प्रेडशीट च पेस्ट करो
 msg_cloud_unreachable	खैंजो क्लाउड अप्राप्य — इंटरनेट कनेक्शन जांचो
+msg_ap_paid	एपी दे {amount} चुकाए गे

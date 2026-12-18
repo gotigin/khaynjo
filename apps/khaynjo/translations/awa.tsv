@@ -1531,7 +1531,7 @@ msg_pair_type_address	दुकान कै डिवाइस कै पता
 msg_the_shop	दुकान
 msg_paired_with	{name} से जुड़ि गवा — आपन दुकान कै PIN से साइन इन करौ
 msg_pin_wait	बहुत बार गलत PIN — {secs} सेकंड रुकौ, फिर कोसिस करौ
-msg_pin_min_digits	कम से कम 4 अंक लिखौ, फिर “ठीक” दबावौ
+msg_pin_min_digits	कम से कम 4 अंक लिखौ, फिर “खोलौ” दबावौ
 msg_new_owner_pin_welcome	मालिक कै नवा PIN लगि गवा — फिर से स्वागत है, {name}
 msg_checking_pin	आपकै PIN दुकान से जाँचा जात है…
 msg_offline_orders_wait	ऑफलाइन — Wi‑Fi लौटै तक ऑर्डर एही डिवाइस पै रुके रहिहैं
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} ऑर्डर से हटावा गवा
 msg_item_added	{item} जोड़ा गवा
 msg_item_added_no_price	{item} जोड़ा गवा · एकर दाम अबहीं नाहीं — मेनू पै दाम रखौ
 msg_missing_item	सामान मेनू मा नाहीं मिला
-msg_table_add_items	{table} — सामान जोड़ौ अउर “KOT भेजौ”, या “बिल छापौ” / “भुगतान लेव”
-msg_table_tap_items	{table} — सामान दबावौ, फिर “KOT भेजौ”
+msg_table_add_items	{table} — सामान जोड़ौ अउर रसोई “भेजौ”, या “बिल छापौ” / “भुगतान लेव”
+msg_table_tap_items	{table} — सामान दबावौ, फिर रसोई “भेजौ”
 msg_table_gone	मेज हटाय दीन गई
 msg_payment_pending	{table} — भुगतान बाकी। काउंटर पै लेव; भुगतान दर्ज होतै मेज खाली होइ जाई
-msg_bill_request_for	{table} बिल माँगिस है
+msg_bill_request_for	{table} खातिर बिल कै माँग
 msg_asking_for_bill	{table} — काउंटर से बिल माँगा जात है…
 msg_reprint_not_allowed	बिल फिर छापै कै इजाजत नाहीं — मालिक से पूछौ
 msg_print_bills_not_allowed	बिल छापै कै इजाजत नाहीं — मालिक से पूछौ
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	बिल छपि गवा — मेहमान प
 msg_printing_at_counter	काउंटर पै बिल छपत है…
 msg_bill_not_printed	बिल नाहीं छपा ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — अबहीं कौनौ खुला बिल नाहीं
-msg_bill_on_screen	बिल स्क्रीन पै है — तैयार होय तौ टूलबार से छापौ
+msg_bill_on_screen	बिल स्क्रीन पै है — तैयार होय तौ मेज कै कार्ड पै प्रिंटर आइकन से छापौ
 msg_table_occupied	{table} भरी है — मेहमान बैठि गए
 msg_sending	{name} — भेजा जात है…
 msg_table_free	{table} खाली होइ गई
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — बिल वापस लीन गवा, म
 msg_waiting_to_send	{item} भेजै खातिर रुका है — रसोई तक पहुँचि जाय तब बदला जाय सकी
 msg_not_allowed_sell	बेचै कै इजाजत नाहीं
 msg_cart_empty	कार्ट मा कछु नाहीं है
-msg_send_kot_then_pay	पहिले नवा सामान रसोई भेजौ (“KOT भेजौ”), फिर “भुगतान लेव”
+msg_send_kot_then_pay	पहिले नवा सामान रसोई “भेजौ”, फिर “भुगतान लेव”
 msg_nothing_to_charge_price	लेवै का कछु नाहीं — मेनू पै ई सामान कै दाम रखौ, या सेटिंग मा ₹0 कै बिक्री चालू करौ
 msg_nothing_to_charge_kot	लेवै का कछु नाहीं — KOT भेजौ, फिर “भुगतान लेव” से मेज बंद होई
 msg_closed_nothing_to_charge	{table} बंद — लेवै का कछु नाहीं, मेज खाली है
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	वफादारी अंक, वॉलेट य�
 msg_credit_needs_customer	उधार वाले हिस्सा खातिर गाहक चाही — नाम लिखौ या “चुनौ” दबावौ
 msg_payment_place	भुगतान {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} सहेजा गवा — काउंटर का भेजा जात है
-msg_billed	बिल बना {bill_no} · {summary}
+msg_billed	बिल {bill_no} बना · {summary}
 msg_customer_name_required	गाहक कै नाम जरूरी है
 msg_credit_customer	उधार वाला गाहक: {name}
-msg_added	{name} जोड़ा गवा
+msg_added	जोड़ा गवा: {name}
 msg_pick_party_first	पहिले पार्टी चुनौ
 msg_pick_party_or_name	पार्टी चुनौ या नाम लिखौ
 msg_bill_number_from_list	बिल # सूची मा से कौनौ नंबर होय का चाही
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	भुनावै का कछु नाहीं
 msg_till_redeem_cleared	टिल पै चुना भुनाव हटाय दीन गवा
 msg_not_allowed_wallets	वॉलेट भरै कै इजाजत नाहीं
 msg_not_allowed_vouchers	वाउचर जारी करै कै इजाजत नाहीं
-msg_who_paid	{who} {amount} दिहिन
+msg_who_paid	{who} कै {amount} भुगतान
 msg_who_settled_via	{who}: {method} से {amount} चुकता
 msg_who_saved_sending	{who}: {amount} सहेजा गवा — काउंटर का भेजा जात है
 msg_advance_held	अगाऊ {amount} {method} से · जमा {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	{n} अलग बिल मा बाँटा गवा
 msg_fired_course	कोर्स 1 रसोई का भेजा गवा
 msg_firing_course	कोर्स 1 रसोई का भेजा जात है…
 msg_tap_line_first	पहिले टिकट पै कौनौ लाइन दबावौ
-msg_line_not_on_order	ई लाइन अबहीं मेज कै ऑर्डर मा नाहीं — पहिले “KOT भेजौ” या मेज खोलौ
+msg_line_not_on_order	ई लाइन अबहीं मेज कै ऑर्डर मा नाहीं — पहिले एका रसोई “भेजौ”, या मेज खोलौ
 msg_line_held	लाइन रोकी गई
 msg_holding_line	लाइन रोकी जात है…
-msg_line_held_fire	लाइन रोकी गई — “अगला कदम” तक “KOT भेजौ” एका छोड़ि देई
+msg_line_held_fire	लाइन रोकी गई — “अगला कदम” दबावै तक ई रसोई कै टिकट मा नाहीं जाई
 msg_waiter_call_queued	वेटर कै बुलावा लाइन मा है
 msg_calling_waiter	वेटर का बुलावा जात है…
-msg_waiter_call_clear	वेटर कै बुलावा लाइन मा है — “फ़्लोर” मा “स्थानीय काम” से हटावौ
+msg_waiter_call_clear	वेटर कै बुलावा लाइन मा है — खुला बुलावा “फ़्लोर” पै “स्थानीय काम” मा देखाई देत हैं
 msg_ticket_gone	टिकट अब नाहीं है
-msg_ticket_moved_on	टिकट पहिलेन आगे बढ़ि गवा
+msg_ticket_moved_on	टिकट आगे बढ़ाय दीन गवा
 msg_only_unsent_held	बस बिना भेजी लाइन रोकी जाय सकत हैं
 msg_missing_sale	बिक्री गायब है
 msg_sale_not_found	बिक्री नाहीं मिली
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} रद्द — रसोई का रद्द प�
 msg_charged_again	{item} कै दाम फिर से लगा
 msg_complimentary	{item} मुफ्त है (NC)
 msg_moved_to	{item} {table} पै हटावा गवा
-msg_print_cancelled_for	{place} खातिर रद्द पर्ची छपी
-msg_print_again_for	{place} खातिर KOT फिर छपा
-msg_send_kot_then_print	पहिले नवा सामान रसोई भेजौ (“KOT भेजौ”), फिर “बिल छापौ”
+msg_print_cancelled_for	{place} खातिर रद्द पर्ची छापब
+msg_print_again_for	{place} खातिर KOT फिर छापब
+msg_send_kot_then_print	पहिले नवा सामान रसोई “भेजौ”, फिर “बिल छापौ”
 msg_kot_on_its_way	रसोई कै टिकट अबहीं दुकान कै डिवाइस तक जात है — पहुँचि जाय तब “बिल छापौ”
 msg_bill_printed_customer	बिल छपि गवा — गाहक पइसा देंय तब भुगतान लेव
 msg_merged_into	{table} मा मिलाय दीन गवा
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	ऊ मेज पै कौनौ खुला बिल 
 msg_leave_one_item	ई बिल पै कम से कम एक सामान छोड़ौ
 msg_table_no_running	ऊ मेज पै कौनौ चालू ऑर्डर नाहीं
 msg_table_running_merge	ऊ मेज पै ऑर्डर चलत है — दुइ मेज जोड़ै खातिर “एहमा मिलावौ” दबावौ
-msg_merge_into_running	चालू मेज मा मिलावौ — या खाली मेज खातिर “हटावौ” दबावौ
+msg_merge_into_running	ऊ मेज खाली है — “इहाँ हटावौ” दबावौ, या कौनौ चालू मेज पै “एहमा मिलावौ”
 msg_table_open_bill_settle	ई मेज पै खुला बिल है — पहिले भुगतान लेव
 msg_nothing_on_table_bill	ई मेज कै बिल पै कछु नाहीं
-msg_unsent_table	ई मेज कै {unsent} बेंजन अबहीं रसोई नाहीं पहुँचे — “KOT भेजौ” (या “अगला कदम”, या ओनका हटावौ), फिर “बिल छापौ”
+msg_unsent_table	ई मेज कै {unsent} बेंजन अबहीं रसोई नाहीं पहुँचे — ओनका “भेजौ” (या “अगला कदम”, या ओनका हटावौ), फिर “बिल छापौ”
 msg_nothing_on_bill	ई बिल पै कछु नाहीं
-msg_unsent_order	ई ऑर्डर कै {unsent} बेंजन अबहीं रसोई नाहीं पहुँचे — “KOT भेजौ” (या ओनका हटावौ), फिर “बिल छापौ”
+msg_unsent_order	ई ऑर्डर कै {unsent} बेंजन अबहीं रसोई नाहीं पहुँचे — ओनका “भेजौ” (या ओनका हटावौ), फिर “बिल छापौ”
 msg_no_running_order_number	नंबर देवै खातिर कौनौ चालू ऑर्डर नाहीं
 msg_amounts_negative	रकम 0 से कम नाहीं होइ सकत
 msg_not_allowed_opening_cash	सुरू कै नकद रखै कै इजाजत नाहीं
@@ -1792,3 +1792,4 @@ msg_item_not_found	सामान नाहीं मिला
 msg_open_report_first	पहिले कौनौ रिपोर्ट खोलौ
 msg_csv_copied	CSV कॉपी होइ गवा — आपन स्प्रेडसीट मा चिपकावौ
 msg_cloud_unreachable	खैंजो क्लाउड तक नाहीं पहुँच पाएन — इंटरनेट जुड़ाव जाँचौ
+msg_ap_paid	AP कै {amount} दीन गवा

@@ -1531,7 +1531,7 @@ msg_pair_type_address	दुकान के डिवाइस का पता
 msg_the_shop	दुकान
 msg_paired_with	{name} से जुड़ गया — अपनी दुकान के PIN से साइन इन करें
 msg_pin_wait	बहुत बार ग़लत PIN — {secs} सेकंड रुकें, फिर कोशिश करें
-msg_pin_min_digits	कम से कम 4 अंक डालें, फिर «ठीक» दबाएँ
+msg_pin_min_digits	कम से कम 4 अंक डालें, फिर «अनलॉक» दबाएँ
 msg_new_owner_pin_welcome	मालिक का नया PIN सेट हो गया — फिर से स्वागत है, {name}
 msg_checking_pin	दुकान से आपका PIN जाँचा जा रहा है…
 msg_offline_orders_wait	ऑफ़लाइन — वाई‑फ़ाई लौटने तक ऑर्डर इसी डिवाइस पर रुके रहेंगे
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} को ऑर्डर से हटाया गय�
 msg_item_added	जोड़ा गया: {item}
 msg_item_added_no_price	जोड़ा गया: {item} · इसका अभी कोई दाम नहीं — «मेनू» में दाम डालें
 msg_missing_item	यह आइटम अब मेनू में नहीं है
-msg_table_add_items	{table} — आइटम जोड़ें और «रसोई भेजें», या «बिल छापें» / «भुगतान लें»
-msg_table_tap_items	{table} — आइटम दबाएँ, फिर «रसोई भेजें»
+msg_table_add_items	{table} — आइटम जोड़ें और रसोई को «भेजें», या «बिल छापें» / «भुगतान लें»
+msg_table_tap_items	{table} — आइटम दबाएँ, फिर रसोई को «भेजें»
 msg_table_gone	टेबल अब नहीं है
 msg_payment_pending	{table} — भुगतान बाकी। काउंटर पर भुगतान लें; भुगतान दर्ज होते ही टेबल खाली हो जाएगी
-msg_bill_request_for	{table} ने बिल माँगा
+msg_bill_request_for	{table} के लिए बिल की माँग
 msg_asking_for_bill	{table} — काउंटर से बिल माँगा जा रहा है…
 msg_reprint_not_allowed	बिल फिर से छापने की अनुमति नहीं — मालिक से पूछें
 msg_print_bills_not_allowed	बिल छापने की अनुमति नहीं — मालिक से पूछें
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	बिल छप गया — मेहमान भु
 msg_printing_at_counter	काउंटर पर बिल छप रहा है…
 msg_bill_not_printed	बिल नहीं छपा ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — अभी कोई खुला बिल नहीं
-msg_bill_on_screen	बिल स्क्रीन पर है — तैयार होने पर टूलबार से छापें
+msg_bill_on_screen	बिल स्क्रीन पर है — तैयार होने पर टेबल कार्ड के प्रिंटर आइकन से छापें
 msg_table_occupied	{table} व्यस्त — मेहमान बैठे हैं
 msg_sending	{name} — भेजा जा रहा है…
 msg_table_free	{table} खाली है
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — बिल पूर्ववत, टेबल �
 msg_waiting_to_send	{item} भेजे जाने की प्रतीक्षा में है — रसोई तक पहुँचने के बाद इसे बदला जा सकता है
 msg_not_allowed_sell	बेचने की अनुमति नहीं
 msg_cart_empty	कार्ट खाली है
-msg_send_kot_then_pay	पहले नए आइटम रसोई को भेजें («रसोई भेजें»), फिर «भुगतान लें»
+msg_send_kot_then_pay	पहले नए आइटम रसोई को «भेजें», फिर «भुगतान लें»
 msg_nothing_to_charge_price	लेने को कुछ नहीं — «मेनू» में इन आइटम का दाम डालें, या «सेटिंग» में ₹0 की बिक्री की अनुमति दें
 msg_nothing_to_charge_kot	लेने को कुछ नहीं — KOT भेजें, फिर «भुगतान लें» से टेबल बंद होगी
 msg_closed_nothing_to_charge	{table} बंद — लेने को कुछ नहीं, टेबल खाली है
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	लॉयल्टी, वॉलेट या वा�
 msg_credit_needs_customer	उधार वाले हिस्से के लिए ग्राहक चाहिए — नाम लिखें या «चुनें» दबाएँ
 msg_payment_place	भुगतान {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} सहेजा — काउंटर को भेजा जा रहा है
-msg_billed	बिल हुआ {bill_no} · {summary}
+msg_billed	बिल {bill_no} बना · {summary}
 msg_customer_name_required	ग्राहक का नाम ज़रूरी है
 msg_credit_customer	उधार ग्राहक: {name}
-msg_added	पार्टी जोड़ी गई: {name}
+msg_added	{name} जोड़ा गया
 msg_pick_party_first	पहले पार्टी चुनें
 msg_pick_party_or_name	पार्टी चुनें या नाम लिखें
 msg_bill_number_from_list	बिल # सूची में से कोई नंबर होना चाहिए
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	रिडीम करने को कुछ नहीं
 msg_till_redeem_cleared	टिल पर चुना रिडीम हटाया गया
 msg_not_allowed_wallets	वॉलेट भरने की अनुमति नहीं
 msg_not_allowed_vouchers	वाउचर जारी करने की अनुमति नहीं
-msg_who_paid	{who} ने {amount} का भुगतान किया
+msg_who_paid	{who} का {amount} भुगतान
 msg_who_settled_via	{who}: {method} से {amount} चुकाया गया
 msg_who_saved_sending	{who}: {amount} सहेजा — काउंटर को भेजा जा रहा है
 msg_advance_held	{method} से अग्रिम {amount} · रखा गया अग्रिम {held}
@@ -1660,15 +1660,15 @@ msg_split_companion	बिल {n} अलग बिलों में बाँ�
 msg_fired_course	कोर्स 1 रसोई को भेजा गया
 msg_firing_course	कोर्स 1 रसोई को भेजा जा रहा है…
 msg_tap_line_first	पहले टिकट की कोई पंक्ति दबाएँ
-msg_line_not_on_order	यह पंक्ति अभी टेबल के ऑर्डर में नहीं है — पहले «रसोई भेजें» या «मेहमान बैठाएँ»
+msg_line_not_on_order	यह पंक्ति अभी टेबल के ऑर्डर में नहीं है — पहले इसे रसोई को «भेजें», या टेबल खोलें
 msg_line_held	पंक्ति रोकी गई
 msg_holding_line	पंक्ति रोकी जा रही है…
-msg_line_held_fire	पंक्ति रोकी गई — «कोर्स भेजें» दबाने तक «रसोई भेजें» इसे छोड़ता रहेगा
+msg_line_held_fire	पंक्ति रोकी गई — «कोर्स भेजें» दबाने तक यह रसोई टिकट में नहीं जाएगी
 msg_waiter_call_queued	वेटर का बुलावा कतार में
 msg_calling_waiter	वेटर को बुलाया जा रहा है…
-msg_waiter_call_clear	वेटर का बुलावा कतार में — फ़्लोर पर «स्थानीय काम» से हटाएँ
+msg_waiter_call_clear	वेटर का बुलावा कतार में — खुले बुलावे फ़्लोर पर «स्थानीय काम» में दिखते हैं
 msg_ticket_gone	टिकट अब नहीं है
-msg_ticket_moved_on	टिकट आगे बढ़ चुका है
+msg_ticket_moved_on	टिकट आगे बढ़ाया गया
 msg_only_unsent_held	सिर्फ़ न भेजी गई पंक्तियाँ रोकी जा सकती हैं
 msg_missing_sale	बिक्री का रिकॉर्ड गायब है
 msg_sale_not_found	बिक्री नहीं मिली
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} रद्द — रसोई को रद्द प�
 msg_charged_again	{item} का फिर से शुल्क लिया गया
 msg_complimentary	{item} मुफ़्त है (NC)
 msg_moved_to	{item} को {table} पर ले जाया गया
-msg_print_cancelled_for	{place} के रद्द व्यंजन छापे गए
-msg_print_again_for	{place} का KOT फिर से छापा गया
-msg_send_kot_then_print	पहले नए आइटम रसोई को भेजें («रसोई भेजें»), फिर «बिल छापें»
+msg_print_cancelled_for	{place} के लिए रद्द पर्ची छापना
+msg_print_again_for	{place} के लिए KOT फिर से छापना
+msg_send_kot_then_print	पहले नए आइटम रसोई को «भेजें», फिर «बिल छापें»
 msg_kot_on_its_way	रसोई टिकट अभी दुकान के डिवाइस तक पहुँच रहा है — पहुँचने पर «बिल छापें»
 msg_bill_printed_customer	बिल छप गया — ग्राहक भुगतान करें तो «भुगतान लें»
 msg_merged_into	{table} में जोड़ा गया
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	उस टेबल पर कोई खुला बि�
 msg_leave_one_item	इस बिल पर कम से कम एक आइटम रहने दें
 msg_table_no_running	उस टेबल पर कोई चालू ऑर्डर नहीं
 msg_table_running_merge	वह टेबल चल रही है — दो टेबल मिलाने के लिए «इसमें जोड़ें» इस्तेमाल करें
-msg_merge_into_running	चल रही टेबल में जोड़ें — या «हटाएँ» से किसी खाली टेबल पर ले जाएँ
+msg_merge_into_running	वह टेबल खाली है — «यहाँ ले जाएँ» इस्तेमाल करें, या किसी चल रही टेबल पर «इसमें जोड़ें»
 msg_table_open_bill_settle	इस टेबल पर खुला बिल है — पहले उसका भुगतान लें
 msg_nothing_on_table_bill	इस टेबल के बिल पर कुछ नहीं
-msg_unsent_table	इस टेबल के {unsent} व्यंजन अभी रसोई तक नहीं पहुँचे — «रसोई भेजें» (या «कोर्स भेजें», या उन्हें हटाएँ), फिर «बिल छापें»
+msg_unsent_table	इस टेबल के {unsent} व्यंजन अभी रसोई तक नहीं पहुँचे — उन्हें «भेजें» (या «कोर्स भेजें», या उन्हें हटाएँ), फिर «बिल छापें»
 msg_nothing_on_bill	इस बिल पर कुछ नहीं
-msg_unsent_order	इस ऑर्डर के {unsent} व्यंजन अभी रसोई तक नहीं पहुँचे — «रसोई भेजें» (या उन्हें हटाएँ), फिर «बिल छापें»
+msg_unsent_order	इस ऑर्डर के {unsent} व्यंजन अभी रसोई तक नहीं पहुँचे — उन्हें «भेजें» (या उन्हें हटाएँ), फिर «बिल छापें»
 msg_no_running_order_number	नंबर देने के लिए कोई चालू ऑर्डर नहीं
 msg_amounts_negative	राशि शून्य से कम नहीं हो सकती
 msg_not_allowed_opening_cash	शुरुआती नकद तय करने की अनुमति नहीं
@@ -1792,3 +1792,4 @@ msg_item_not_found	आइटम नहीं मिला
 msg_open_report_first	पहले कोई रिपोर्ट खोलें
 msg_csv_copied	CSV कॉपी हो गया — अपनी स्प्रेडशीट में पेस्ट करें
 msg_cloud_unreachable	खैंजो क्लाउड तक नहीं पहुँच पा रहे — इंटरनेट कनेक्शन जाँचें
+msg_ap_paid	AP के {amount} दिए गए

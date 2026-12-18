@@ -1531,7 +1531,7 @@ msg_pair_type_address	દુકાનના ડિવાઇસનું સર�
 msg_the_shop	દુકાન
 msg_paired_with	{name} સાથે જોડાયું — તમારા દુકાનના PIN થી સાઇન ઇન કરો
 msg_pin_wait	ઘણી વાર ખોટો PIN — {secs} સેકન્ડ રાહ જુઓ, પછી ફરી પ્રયાસ કરો
-msg_pin_min_digits	ઓછામાં ઓછા 4 અંક નાખો, પછી «બરાબર» દબાવો
+msg_pin_min_digits	ઓછામાં ઓછા 4 અંક નાખો, પછી «અનલૉક» દબાવો
 msg_new_owner_pin_welcome	માલિકનો નવો PIN સેટ થયો — ફરી સ્વાગત છે, {name}
 msg_checking_pin	દુકાન સાથે તમારો PIN તપાસી રહ્યા છીએ…
 msg_offline_orders_wait	ઑફલાઇન — Wi‑Fi પાછું આવે ત્યાં સુધી ઑર્ડર આ ડિવાઇસ પર રાહ જોશે
@@ -1590,8 +1590,8 @@ msg_taken_off_order	{item} ઑર્ડરમાંથી કાઢ્યું
 msg_item_added	{item} ઉમેર્યું
 msg_item_added_no_price	{item} ઉમેર્યું · તેનો ભાવ હજી નથી — «મેનૂ»માં ભાવ નક્કી કરો
 msg_missing_item	આઇટમ મળતી નથી
-msg_table_add_items	{table} — આઇટમ ઉમેરો અને «રસોડે મોકલો», અથવા «બિલ છાપો» / «ચુકવણી લો»
-msg_table_tap_items	{table} — આઇટમ પર ટૅપ કરો, પછી «રસોડે મોકલો»
+msg_table_add_items	{table} — આઇટમ ઉમેરો અને રસોડે «મોકલો», અથવા «બિલ છાપો» / «ચુકવણી લો»
+msg_table_tap_items	{table} — આઇટમ પર ટૅપ કરો, પછી રસોડે «મોકલો»
 msg_table_gone	ટેબલ હવે નથી
 msg_payment_pending	{table} — ચુકવણી બાકી. કાઉન્ટર પર લો; ચુકવણી નોંધાય પછી ટેબલ ખાલી થશે
 msg_bill_request_for	{table} માટે બિલની માંગ
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	બિલ છપાયું — મહેમાનો �
 msg_printing_at_counter	કાઉન્ટર પર બિલ છપાઈ રહ્યું છે…
 msg_bill_not_printed	બિલ છપાયું નહીં ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — હજી કોઈ ખુલ્લું બિલ નથી
-msg_bill_on_screen	બિલ સ્ક્રીન પર છે — તૈયાર હો ત્યારે ટૂલબારમાંથી છાપો
+msg_bill_on_screen	બિલ સ્ક્રીન પર છે — તૈયાર હો ત્યારે ટેબલ કાર્ડ પરના પ્રિન્ટર આઇકનથી છાપો
 msg_table_occupied	{table} વ્યસ્ત — મહેમાનો બેઠા છે
 msg_sending	{name} — મોકલી રહ્યા છીએ…
 msg_table_free	{table} ખાલી છે
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — બિલ પૂર્વવત થયું, �
 msg_waiting_to_send	{item} મોકલવાની રાહમાં છે — રસોડે પહોંચે પછી તેમાં ફેરફાર થઈ શકશે
 msg_not_allowed_sell	વેચાણની મંજૂરી નથી
 msg_cart_empty	કાર્ટ ખાલી છે
-msg_send_kot_then_pay	પહેલાં નવી આઇટમ રસોડે મોકલો («રસોડે મોકલો»), પછી «ચુકવણી લો»
+msg_send_kot_then_pay	પહેલાં નવી આઇટમ રસોડે «મોકલો», પછી «ચુકવણી લો»
 msg_nothing_to_charge_price	વસૂલવા જેવું કંઈ નથી — «મેનૂ»માં આ આઇટમનો ભાવ નક્કી કરો, અથવા «સેટિંગ્સ»માં ₹0 ના વેચાણની મંજૂરી આપો
 msg_nothing_to_charge_kot	વસૂલવા જેવું કંઈ નથી — KOT મોકલો, પછી ચુકવણી કરતાં ટેબલ બંધ થશે
 msg_closed_nothing_to_charge	{table} બંધ — વસૂલવા જેવું કંઈ નથી, ટેબલ ખાલી છે
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	લોયલ્ટી, વૉલેટ કે વા�
 msg_credit_needs_customer	ઉધાર ભાગ માટે ગ્રાહક જોઈએ — નામ લખો અથવા «પસંદ» દબાવો
 msg_payment_place	ચુકવણી {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} સાચવ્યું — કાઉન્ટરને મોકલી રહ્યા છીએ
-msg_billed	બિલ થયું {bill_no} · {summary}
+msg_billed	બિલ {bill_no} થયું · {summary}
 msg_customer_name_required	ગ્રાહકનું નામ જરૂરી છે
 msg_credit_customer	ઉધાર ગ્રાહક: {name}
-msg_added	{name} ઉમેર્યું
+msg_added	ઉમેર્યું: {name}
 msg_pick_party_first	પહેલાં પાર્ટી પસંદ કરો
 msg_pick_party_or_name	પાર્ટી પસંદ કરો અથવા નામ લખો
 msg_bill_number_from_list	બિલ # યાદીમાંનો કોઈ નંબર હોવો જોઈએ
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	રિડીમ કરવા જેવું કંઈ ન
 msg_till_redeem_cleared	ટિલ પરનું રિડીમ દૂર કર્યું
 msg_not_allowed_wallets	વૉલેટ ટોપ-અપ કરવાની મંજૂરી નથી
 msg_not_allowed_vouchers	વાઉચર ઈશ્યૂ કરવાની મંજૂરી નથી
-msg_who_paid	{who}: {amount} ચૂકવ્યા
+msg_who_paid	{who} ની {amount} ચુકવણી
 msg_who_settled_via	{who}: {method} થી {amount} ચૂકતે
 msg_who_saved_sending	{who}: {amount} સાચવ્યા — કાઉન્ટરને મોકલી રહ્યા છીએ
 msg_advance_held	એડવાન્સ {amount} ({method}) · જમા {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	{n} અલગ બિલમાં વહેંચ્યું
 msg_fired_course	કોર્સ 1 મોકલ્યો
 msg_firing_course	કોર્સ 1 મોકલી રહ્યા છીએ…
 msg_tap_line_first	પહેલાં ટિકિટ પરની કોઈ લાઇન પર ટૅપ કરો
-msg_line_not_on_order	એ લાઇન હજી ટેબલના ઑર્ડરમાં નથી — પહેલાં «રસોડે મોકલો» દબાવો અથવા ટેબલ ખોલો
+msg_line_not_on_order	એ લાઇન હજી ટેબલના ઑર્ડરમાં નથી — પહેલાં તેને રસોડે «મોકલો», અથવા ટેબલ ખોલો
 msg_line_held	લાઇન રોકી
 msg_holding_line	લાઇન રોકી રહ્યા છીએ…
-msg_line_held_fire	લાઇન રોકી — «કોર્સ મોકલો» સુધી «રસોડે મોકલો» તેને છોડી દેશે
+msg_line_held_fire	લાઇન રોકી — «કોર્સ મોકલો» દબાવો ત્યાં સુધી તે રસોડાની ટિકિટમાં નહીં જાય
 msg_waiter_call_queued	વેટર માટે કૉલ કતારમાં
 msg_calling_waiter	વેટરને બોલાવી રહ્યા છીએ…
-msg_waiter_call_clear	વેટર માટે કૉલ કતારમાં — «ફ્લોર» પરના કામમાંથી દૂર કરો
+msg_waiter_call_clear	વેટર માટે કૉલ કતારમાં — ખુલ્લા કૉલ «ફ્લોર» પર «સ્થાનિક કામ»માં દેખાય છે
 msg_ticket_gone	ટિકિટ હવે નથી
 msg_ticket_moved_on	ટિકિટ આગળ વધી ગઈ
 msg_only_unsent_held	ફક્ત ન મોકલેલી લાઇન જ રોકી શકાય
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} રદ — રસોડાને રદ સ્લિ�
 msg_charged_again	{item} ફરી ચાર્જમાં ઉમેર્યું
 msg_complimentary	{item} મફત છે (NC)
 msg_moved_to	{item} {table} પર ખસેડ્યું
-msg_print_cancelled_for	{place} માટે રદ સ્લિપ છાપી
-msg_print_again_for	{place} માટે રસોડાની ટિકિટ ફરી છાપી
-msg_send_kot_then_print	પહેલાં નવી આઇટમ રસોડે મોકલો («રસોડે મોકલો»), પછી «બિલ છાપો»
+msg_print_cancelled_for	{place} માટે રદ સ્લિપ છાપવી
+msg_print_again_for	{place} માટે રસોડાની ટિકિટ ફરી છાપવી
+msg_send_kot_then_print	પહેલાં નવી આઇટમ રસોડે «મોકલો», પછી «બિલ છાપો»
 msg_kot_on_its_way	રસોડાની ટિકિટ હજી દુકાનના ડિવાઇસ સુધી પહોંચી રહી છે — પહોંચે પછી «બિલ છાપો»
 msg_bill_printed_customer	બિલ છપાયું — ગ્રાહક ચૂકવે ત્યારે ચુકવણી લો
 msg_merged_into	{table} માં જોડ્યું
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	એ ટેબલનું કોઈ ખુલ્લું
 msg_leave_one_item	આ બિલમાં ઓછામાં ઓછી એક આઇટમ રહેવા દો
 msg_table_no_running	એ ટેબલ પર કોઈ ચાલુ ઑર્ડર નથી
 msg_table_running_merge	એ ટેબલ ચાલુ છે — બે ટેબલ જોડવા «આમાં જોડો» વાપરો
-msg_merge_into_running	ચાલુ ટેબલમાં જોડો — અથવા ખાલી ટેબલ પર «ખસેડો»
+msg_merge_into_running	એ ટેબલ ખાલી છે — «અહીં ખસેડો» વાપરો, અથવા ચાલુ ટેબલ પર «આમાં જોડો»
 msg_table_open_bill_settle	આ ટેબલનું બિલ ખુલ્લું છે — પહેલાં ચુકવણી લો
 msg_nothing_on_table_bill	આ ટેબલના બિલમાં કંઈ નથી
-msg_unsent_table	આ ટેબલની {unsent} વાનગી હજી રસોડે પહોંચી નથી — «રસોડે મોકલો» (અથવા «કોર્સ મોકલો», કે તેને દૂર કરો), પછી «બિલ છાપો»
+msg_unsent_table	આ ટેબલની {unsent} વાનગી હજી રસોડે પહોંચી નથી — તેને «મોકલો» (અથવા «કોર્સ મોકલો», કે તેને દૂર કરો), પછી «બિલ છાપો»
 msg_nothing_on_bill	આ બિલમાં કંઈ નથી
-msg_unsent_order	આ ઑર્ડરની {unsent} વાનગી હજી રસોડે પહોંચી નથી — «રસોડે મોકલો» (અથવા તેને દૂર કરો), પછી «બિલ છાપો»
+msg_unsent_order	આ ઑર્ડરની {unsent} વાનગી હજી રસોડે પહોંચી નથી — તેને «મોકલો» (અથવા તેને દૂર કરો), પછી «બિલ છાપો»
 msg_no_running_order_number	નંબર આપવા માટે કોઈ ચાલુ ઑર્ડર નથી
 msg_amounts_negative	રકમ શૂન્યથી ઓછી ન હોઈ શકે
 msg_not_allowed_opening_cash	શરૂઆતની રોકડ સેટ કરવાની મંજૂરી નથી
@@ -1792,3 +1792,4 @@ msg_item_not_found	આઇટમ મળી નહીં
 msg_open_report_first	પહેલાં અહેવાલ ખોલો
 msg_csv_copied	CSV કૉપી થયું — તમારી સ્પ્રેડશીટમાં પેસ્ટ કરો
 msg_cloud_unreachable	ખાયંજો ક્લાઉડ સુધી પહોંચી શકાતું નથી — ઇન્ટરનેટ જોડાણ તપાસો
+msg_ap_paid	AP ના {amount} ચૂકવ્યા

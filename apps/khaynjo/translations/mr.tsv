@@ -1531,7 +1531,7 @@ msg_pair_type_address	दुकानाच्या डिव्हाइसच
 msg_the_shop	दुकान
 msg_paired_with	जोडणी झाली: {name} — तुमच्या दुकानाच्या PIN ने साइन इन करा
 msg_pin_wait	खूप वेळा चुकीचा PIN — {secs} सेकंद थांबा, मग पुन्हा प्रयत्न करा
-msg_pin_min_digits	किमान 4 अंक टाका, मग «ठीक» दाबा
+msg_pin_min_digits	किमान 4 अंक टाका, मग «अनलॉक» दाबा
 msg_new_owner_pin_welcome	मालकाचा नवीन PIN सेट झाला — पुन्हा स्वागत आहे, {name}
 msg_checking_pin	दुकानाकडून तुमचा PIN तपासत आहे…
 msg_offline_orders_wait	ऑफलाइन — Wi‑Fi परत येईपर्यंत ऑर्डर याच डिव्हाइसवर थांबतील
@@ -1590,11 +1590,11 @@ msg_taken_off_order	{item} ऑर्डरमधून काढले
 msg_item_added	{item} जोडले
 msg_item_added_no_price	{item} जोडले · याची किंमत अजून ठरलेली नाही — «मेनू» मध्ये ठरवा
 msg_missing_item	हा आयटम आता मेनूमध्ये नाही
-msg_table_add_items	{table} — पदार्थ जोडा आणि «स्वयंपाकघरात पाठवा», किंवा «बिल छापा» / «पेमेंट घ्या»
-msg_table_tap_items	{table} — पदार्थ दाबा, मग «स्वयंपाकघरात पाठवा»
+msg_table_add_items	{table} — पदार्थ जोडा आणि स्वयंपाकघरात «पाठवा», किंवा «बिल छापा» / «पेमेंट घ्या»
+msg_table_tap_items	{table} — पदार्थ दाबा, मग स्वयंपाकघरात «पाठवा»
 msg_table_gone	टेबल आता अस्तित्वात नाही
 msg_payment_pending	{table} — पेमेंट बाकी. काउंटरवर पेमेंट घ्या; पेमेंट नोंदवताच टेबल मोकळे होईल
-msg_bill_request_for	{table} ने बिल मागितले
+msg_bill_request_for	{table} साठी बिलाची मागणी
 msg_asking_for_bill	{table} — काउंटरकडे बिल मागत आहे…
 msg_reprint_not_allowed	बिल पुन्हा छापण्याची परवानगी नाही — मालकाला विचारा
 msg_print_bills_not_allowed	बिल छापण्याची परवानगी नाही — मालकाला विचारा
@@ -1602,7 +1602,7 @@ msg_bill_printed_guests	बिल छापले — पाहुणे पै�
 msg_printing_at_counter	काउंटरवर बिल छापत आहे…
 msg_bill_not_printed	बिल छापले नाही ({error}) · {no_paper}
 msg_no_open_bill_yet	{table} — अजून कोणतेही उघडे बिल नाही
-msg_bill_on_screen	बिल स्क्रीनवर आहे — तयार झाल्यावर टूलबारमधून छापा
+msg_bill_on_screen	बिल स्क्रीनवर आहे — तयार झाल्यावर टेबल कार्डवरील प्रिंटर आयकॉनमधून छापा
 msg_table_occupied	{table} व्यस्त — पाहुणे बसले आहेत
 msg_sending	{name} — पाठवत आहे…
 msg_table_free	{table} मोकळे आहे
@@ -1611,7 +1611,7 @@ msg_bill_undone_open	{table} — बिल पूर्ववत, टेबल �
 msg_waiting_to_send	{item} पाठवण्याच्या प्रतीक्षेत आहे — स्वयंपाकघरात पोहोचल्यावर ते बदलता येईल
 msg_not_allowed_sell	विक्रीची परवानगी नाही
 msg_cart_empty	कार्ट रिकामे आहे
-msg_send_kot_then_pay	आधी नवीन पदार्थ स्वयंपाकघरात पाठवा («स्वयंपाकघरात पाठवा»), मग «पेमेंट घ्या»
+msg_send_kot_then_pay	आधी नवीन पदार्थ स्वयंपाकघरात «पाठवा», मग «पेमेंट घ्या»
 msg_nothing_to_charge_price	आकारण्यासारखे काही नाही — «मेनू» मध्ये या पदार्थांना किंमत द्या, किंवा «सेटिंग्ज» मध्ये ₹0 विक्रीला परवानगी द्या
 msg_nothing_to_charge_kot	आकारण्यासारखे काही नाही — KOT पाठवा, मग «पेमेंट घ्या» ने टेबल बंद होईल
 msg_closed_nothing_to_charge	{table} बंद — आकारण्यासारखे काही नाही, टेबल मोकळे आहे
@@ -1624,10 +1624,10 @@ msg_redeem_needs_customer	लॉयल्टी, वॉलेट किंवा
 msg_credit_needs_customer	उधारी भागासाठी ग्राहक हवा — नाव लिहा किंवा «निवडा» दाबा
 msg_payment_place	पेमेंट {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} जतन — काउंटरकडे पाठवत आहे
-msg_billed	बिल झाले {bill_no} · {summary}
+msg_billed	बिल {bill_no} झाले · {summary}
 msg_customer_name_required	ग्राहकाचे नाव आवश्यक आहे
 msg_credit_customer	उधारी ग्राहक: {name}
-msg_added	पार्टी {name} जोडली
+msg_added	जोडले: {name}
 msg_pick_party_first	आधी पार्टी निवडा
 msg_pick_party_or_name	पार्टी निवडा किंवा नाव लिहा
 msg_bill_number_from_list	बिल # यादीतीलच क्रमांक असावा
@@ -1644,7 +1644,7 @@ msg_nothing_to_redeem	रिडीम करण्यासारखे का�
 msg_till_redeem_cleared	टिलवरील रिडीम काढले
 msg_not_allowed_wallets	वॉलेट भरण्याची परवानगी नाही
 msg_not_allowed_vouchers	व्हाउचर जारी करण्याची परवानगी नाही
-msg_who_paid	{who} यांनी {amount} भरले
+msg_who_paid	{who} चे {amount} पेमेंट
 msg_who_settled_via	{who}: {method} ने {amount} चुकते केले
 msg_who_saved_sending	{who}: {amount} जतन — काउंटरकडे पाठवत आहे
 msg_advance_held	{method} ने आगाऊ {amount} · आगाऊ ठेव {held}
@@ -1660,13 +1660,13 @@ msg_split_companion	बिल {n} वेगळ्या बिलांत व�
 msg_fired_course	कोर्स 1 स्वयंपाकघरात पाठवला
 msg_firing_course	कोर्स 1 स्वयंपाकघरात पाठवत आहे…
 msg_tap_line_first	आधी तिकिटावरील एखादी ओळ दाबा
-msg_line_not_on_order	ही ओळ अजून टेबलच्या ऑर्डरवर नाही — आधी «स्वयंपाकघरात पाठवा» किंवा «पाहुणे बसवा»
+msg_line_not_on_order	ही ओळ अजून टेबलच्या ऑर्डरवर नाही — आधी ती स्वयंपाकघरात «पाठवा», किंवा टेबल उघडा
 msg_line_held	ओळ थांबवली
 msg_holding_line	ओळ थांबवत आहे…
-msg_line_held_fire	ओळ थांबवली — «कोर्स पाठवा» दाबेपर्यंत «स्वयंपाकघरात पाठवा» ती वगळेल
+msg_line_held_fire	ओळ थांबवली — «कोर्स पाठवा» दाबेपर्यंत ती स्वयंपाकघराच्या तिकिटावर जाणार नाही
 msg_waiter_call_queued	वेटरला बोलावणे रांगेत
 msg_calling_waiter	वेटरला बोलावत आहे…
-msg_waiter_call_clear	वेटरला बोलावणे रांगेत — फ्लोअरवरील «स्थानिक कामे» मधून काढा
+msg_waiter_call_clear	वेटरला बोलावणे रांगेत — उघडी बोलावणी फ्लोअरवरील «स्थानिक कामे» मध्ये दिसतात
 msg_ticket_gone	तिकीट आता अस्तित्वात नाही
 msg_ticket_moved_on	तिकीट पुढच्या टप्प्यावर गेले
 msg_only_unsent_held	फक्त न पाठवलेल्या ओळी थांबवता येतात
@@ -1703,9 +1703,9 @@ msg_cancelled_slip	{item} रद्द — स्वयंपाकघराल�
 msg_charged_again	{item} चे पुन्हा शुल्क घेतले
 msg_complimentary	{item} मोफत आहे (NC)
 msg_moved_to	{item} ला {table} वर हलवले
-msg_print_cancelled_for	{place} चे रद्द पदार्थ छापले
-msg_print_again_for	{place} चा KOT पुन्हा छापला
-msg_send_kot_then_print	आधी नवीन पदार्थ स्वयंपाकघरात पाठवा («स्वयंपाकघरात पाठवा»), मग «बिल छापा»
+msg_print_cancelled_for	{place} साठी रद्द चिठ्ठी छापणे
+msg_print_again_for	{place} साठी KOT पुन्हा छापणे
+msg_send_kot_then_print	आधी नवीन पदार्थ स्वयंपाकघरात «पाठवा», मग «बिल छापा»
 msg_kot_on_its_way	स्वयंपाकघराचे तिकीट अजून दुकानाच्या डिव्हाइसकडे जात आहे — ते पोहोचल्यावर «बिल छापा»
 msg_bill_printed_customer	बिल छापले — ग्राहक पैसे देतील तेव्हा «पेमेंट घ्या»
 msg_merged_into	{table} मध्ये जोडले
@@ -1772,12 +1772,12 @@ msg_table_no_open_bill	त्या टेबलवर कोणतेही उ
 msg_leave_one_item	या बिलावर किमान एक पदार्थ ठेवा
 msg_table_no_running	त्या टेबलवर कोणतीही चालू ऑर्डर नाही
 msg_table_running_merge	ते टेबल चालू आहे — दोन टेबल जोडण्यासाठी «यात जोडा» वापरा
-msg_merge_into_running	चालू टेबलमध्ये जोडा — किंवा «हलवा» ने मोकळ्या टेबलवर न्या
+msg_merge_into_running	ते टेबल मोकळे आहे — «इथे हलवा» वापरा, किंवा चालू टेबलवर «यात जोडा»
 msg_table_open_bill_settle	या टेबलवर उघडे बिल आहे — आधी त्याचे पेमेंट घ्या
 msg_nothing_on_table_bill	या टेबलच्या बिलावर काहीही नाही
-msg_unsent_table	या टेबलवरील {unsent} पदार्थ अजून स्वयंपाकघरात पोहोचले नाहीत — «स्वयंपाकघरात पाठवा» (किंवा «कोर्स पाठवा», किंवा ते काढा), मग «बिल छापा»
+msg_unsent_table	या टेबलवरील {unsent} पदार्थ अजून स्वयंपाकघरात पोहोचले नाहीत — ते «पाठवा» (किंवा «कोर्स पाठवा», किंवा ते काढा), मग «बिल छापा»
 msg_nothing_on_bill	या बिलावर काहीही नाही
-msg_unsent_order	या ऑर्डरवरील {unsent} पदार्थ अजून स्वयंपाकघरात पोहोचले नाहीत — «स्वयंपाकघरात पाठवा» (किंवा ते काढा), मग «बिल छापा»
+msg_unsent_order	या ऑर्डरवरील {unsent} पदार्थ अजून स्वयंपाकघरात पोहोचले नाहीत — ते «पाठवा» (किंवा ते काढा), मग «बिल छापा»
 msg_no_running_order_number	क्रमांक देण्यासाठी कोणतीही चालू ऑर्डर नाही
 msg_amounts_negative	रक्कम शून्यापेक्षा कमी असू शकत नाही
 msg_not_allowed_opening_cash	सुरुवातीची रोकड ठरवण्याची परवानगी नाही
@@ -1792,3 +1792,4 @@ msg_item_not_found	आयटम सापडला नाही
 msg_open_report_first	आधी एखादा अहवाल उघडा
 msg_csv_copied	CSV कॉपी झाले — तुमच्या स्प्रेडशीटमध्ये पेस्ट करा
 msg_cloud_unreachable	खायंजो क्लाउडपर्यंत पोहोचता येत नाही — इंटरनेट जोडणी तपासा
+msg_ap_paid	AP चे {amount} दिले
