@@ -453,7 +453,7 @@ const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
     ("app/impl_01.rs", 1),
     ("app/impl_04.rs", 22),
     ("app/impl_05.rs", 2),
-    ("app/impl_06.rs", 9),
+    ("app/impl_06.rs", 8),
     ("app/impl_07.rs", 6),
     ("app/impl_08.rs", 20),
     ("app/main_impl.rs", 3),

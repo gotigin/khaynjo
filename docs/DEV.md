@@ -22,7 +22,7 @@ and one Makepad platform — **not** shared product code.
 - **There is no Kumkaj core** — no shared crate, shared books engine, or
   product/business code that more than one app depends on. Do not create one.
 - Each app owns all of its code (`src/domain.rs`, `store.rs`, `fiscal.rs`,
-  `locale*.rs`, `net.rs`, `main.rs`, …), even when copied from a sibling.
+  `locale.rs`, `net.rs`, `main.rs`, …), even when copied from a sibling.
   Reuse is **copy-then-diverge**; duplication is preferable to coupling.
 - A change for one app must not impact another app. If serving an app
   would require changing shared core code in a way that affects others,
@@ -1249,7 +1249,7 @@ Dev and prod can sit side-by-side on one machine because paths differ by id. No 
 | Android | `/data/user/0/com.moklanjo.debug/files/` | `/data/user/0/com.moklanjo/files/` |
 | Local servers | `servers.json` (the list + `active_id`, the one opened last) + `servers/{id}/moklanjo.sqlite3` — one DB per business/server; one install may hold several, one open at a time (§ Branches) | same |
 | Client cache | `client/moklanjo.sqlite3` | same |
-| Backups | Per shop, beside its books: `servers/{id}/backups/` (automatic, and **Back up now** — all four apps in the working tree). The install-level `…/<APP_ID>/backups/` otherwise holds only files with no shop id: older manual copies, outlet day snapshots and their `import_branch_snapshot.json` drop file | same |
+| Backups | Per shop, beside its books: `servers/{id}/backups/` (automatic, and **Back up now** — all four apps). The install-level `…/<APP_ID>/backups/` otherwise holds only files with no shop id: older manual copies, outlet day snapshots and their `import_branch_snapshot.json` drop file | same |
 | Override | `KUMKAJ_DATA_DIR` | same |
 
 **DeviceSetup (every launch):** language (platform default, immediate apply) + Server/Client. **First-run with no Server yet:** **Restore backup** creates the first Server from a verified `.sqlite3` (`check_backup_file`: `meta.app = khaynjo`, refuse newer schema) via `create_local_server_from_backup` — same checks as Settings → Backup → Restore; skips the shop-template offer and opens Lock with the Owner PIN from the backup. Once a Server exists, restore stays in Settings only, where it replaces the books that are open. **Server Mode (owner decision 2026-12-05 — several local servers on one install, one open at a time; § Branches):** no server yet → creates the first; exactly one → opens it straight away, no list; several → the server list (**Open** / **Remove** per row, a name field, **Create new server**). Once a server exists DeviceSetup also shows a quiet **Create new server** that opens the same list. All of it offline — not a cloud feature. **Client/Server role open (do not regress):** open books on a worker (`client_mode_job` / `server_*_job`); DeviceSetup **replaces** the Server/Client CTAs with **Opening… / Preparing desk… + Cancel** for the whole busy life — including after the worker returns, while the UI drops the previous SQLite (off-thread) and runs `reload_all` / `sync_chrome` (bug **7b** Progress + Cancel). Never clear `role_open_busy` in `role_open_finish` on success (that left a silent multi-minute freeze). Gate `sync_chrome` with `role_open_busy` like other heavy jobs. **Owner wipe:** Settings → Backup → Delete local data (business records / shop setup / screen preferences + Owner PIN), same categories as Windows uninstall / `delete-books-data.ps1` — but for the **open shop only** (`uninstall_wipe::run_for_books`): a PIN proves ownership of one shop, so the other shops on the install keep their books, backups, attachments, printers and preferences. Shop setup removes that shop's registry row and its `servers/{id}/` folder and returns to DeviceSetup, where the other shops are still listed. Windows uninstall (`--uninstall-wipe`, `delete-books-data.ps1`) stays install-wide (`uninstall_wipe::run`) — the app itself is going away. **Emergency unlock PIN (offline LAN only — do not regress):** Team → optional duress PIN; unlock path calls `try_duress_unlock` → `wipe_trading_data_keep_structure` — books entries gone, catalogue/schema/staff/settings kept, opens as Owner looking normal (vision §17). Scope is the cloudless Server/Client shop being unlocked — only that shop's books, never another shop on the install; it is not a cloud-account feature. Never conflate with Backup “shop setup” wipe. **Person rights ≠ DeviceRole (do not regress):** what chrome a person sees is `NavCaps` / Team rights — never strip Owner/Waiter (etc.) features because the till is Client Mode. Client/Server only changes *how* the action runs (LAN write / Server kitchen printers vs local). Khaynjo KOT “Print selected again” → Client `POST /kot_reprint`; Server prints. After staff sync/`reload_all`, refresh `session` features/rights from the roster. **Khaynjo:** after a successful new-server create (and before Owner PIN), a one-shot **Rajdhani App Template** card may appear (Apply = menu import with status + Cancel; Skip → Lock). See [`DESIGN.md`](DESIGN.md) § Launch / auth.
@@ -1923,7 +1923,10 @@ the screen never waits on the Wi‑Fi.
   `/wait` long-poll + a periodic `/sync` (default meta `sync_interval_secs`
   20s) if the socket drops. Khaynjo Floor / Kitchen / Order also refresh from
   the local cache on a short UI timer — they must not re-pull the whole book
-  on the UI thread. Real-AP multi-tablet soak:
+  on the UI thread. On the shop device, a books change (`BOOKS_CHANGED`)
+  reloads the open Order ticket (`load_table_cart`) so a waiter's till write
+  shows before the next Send; a note or options still being typed stay
+  (`keep_ticket_writing`). Real-AP multi-tablet soak:
   [`PRODUCTION_STATE_FOR_OFFLINE_USAGE.md`](PRODUCTION_STATE_FOR_OFFLINE_USAGE.md)
   §3 *LAN realtime pilot checklist*.
 

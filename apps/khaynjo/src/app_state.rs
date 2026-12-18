@@ -237,10 +237,6 @@ struct AppState {
     floor_zoom: f64,
     /// When true, tiles grow/shrink to fill the visible Floor width (clamped).
     floor_zoom_auto: bool,
-    /// Floor map: grid of tiles, or drawn positions (`layout_x/y/w/h`).
-    floor_view_layout: bool,
-    /// Table selected for the drawn-layout editor (id).
-    floor_layout_sel: Option<String>,
     /// Branches screen body (org, branch list, roll-up).
     branches_text: String,
     screen: Screen,

@@ -1,7 +1,5 @@
 # Chinese (Traditional) — 繁體中文 (zh-Hant). One key<TAB>text per line, in en() order; keep {placeholders}.
-app_tagline	餐廳訂單、廚房與帳本。免費離線。
 unlock	解鎖
-pin_hint	店主PIN初始為0000
 sell	訂單
 buy	採購
 books	日記帳
@@ -22,15 +20,12 @@ reports_balance_sheet	資產負債表
 reports	報表
 refresh	刷新
 undo	撤銷
-start_tracking	開始盤點
 stock_minus	− 庫存
 stock_plus	+ 庫存
 settle_cash	現金結清
 settle_card	刷卡結清
 items	菜單與項目
 nav_items	菜單
-more	更多
-your_items	你的菜單
 items_help	點按項目以編輯。「新項目」 會清空表單。搜尋我們的菜品或輸入自有名稱和照片，設定價格（可為 0），然後「添加」。已記錄的銷售保留當時計費的名稱。
 add_item	添加項目
 new_item	新項目
@@ -48,21 +43,16 @@ upi	UPI
 card	銀行卡
 credit	往來方
 clear	清空
-ready_to_sell	可以寄件了
 today_prefix	今天
-today_mid	今天
 owed	未收
-round_word	舍入
 back	返回
 sold_out	售罄
 restock	補貨
 not_tracked	未計數
 in_stock	有庫存
 marked_sold_out	已標售罄
-add_upper	加入
 na	無
 qty	數量
-unit_at	單價
 actual	實際
 applied	應付
 note_ph	備註（可選）
@@ -112,7 +102,6 @@ bill_line_cashier	收銀員
 bill_meta_empty_help	為空時
 bill_meta_empty_always	始終顯示
 bill_meta_empty_omit	為空則省略
-bill_meta_empty_tip	「始終顯示」在無值時只列印標籤（如姓名：）— 適合空白客人帳單。「為空則省略」跳過該行。
 bill_custom_add	新增行
 bill_custom_remove	刪除
 bill_custom_line	自訂行
@@ -184,17 +173,13 @@ kot_station_cleared	已從 {n} 道菜品中清除工作站：{station}
 kot_station_needed	請先選擇廚房工位
 kot_station_not_allowed	不允許使用廚房：{station}
 kot_station_none	尚未設置廚房工作站 — 請在“廚房”或“設置 → 區域 · 工作站”下添加一個
-pos_tab_items	已添加
-pos_tab_payment	付款
 hold_send	暫緩
 hold_send_on	已暫存
 hold_send_meta	已暫存 — 非本張 KOT
 station_remove	移除工作站
 station_remove_ph	點擊列表中的工作站以移除它
 station_removed	工作站已移除：{name}
-settings_hub_title	設置
 settings_hub_help	一次打開一個區域——少滾動，選項更清楚。
-settings_back	返回
 settings_sec_language	語言與貨幣
 settings_sec_country	國家與稅務
 settings_sec_tills	額外櫃檯與分店
@@ -267,22 +252,13 @@ diag_bundle_saved	診斷副本已保存至 {path}
 diag_bundle_failed	無法保存診斷副本 — 請重試
 diag_clear	清除診斷日誌
 diag_cleared	診斷日誌已清除
-sidebar_settings	側邊欄
 sidebar_settings_help	與側邊欄使用相同圖標。拖動行以重新排序。切換開關以顯示或隱藏。設置和鎖定始終保留在欄上
 sidebar_always_on_short	始終顯示
-sidebar_back_settings	返回
-sidebar_shown	已顯示
-sidebar_hidden	已隱藏
-sidebar_always_on	始終顯示在吧檯
-sidebar_shown_hint	顯示在側邊欄/底部標籤頁
-sidebar_hidden_hint	隱藏吧檯
 sidebar_menu_items	菜單與項目
 sidebar_enable_all	啟用全部
 sidebar_disable_all	禁用全部
 sidebar_order_saved	側邊欄訂單已保存
 sidebar_visibility_saved	側邊欄可見性已保存
-amounts_hide	隱藏
-amounts_show	顯示
 counter	櫃檯
 dine_in	堂食
 takeaway	外帶
@@ -290,16 +266,11 @@ order	訂單
 tables	桌臺
 kitchen	廚房
 sales	銷售
-sales_refunds	銷售與退款
 day_close	日結
 reports_expenses	報表與支出
 nav_reports	報表
 nav_settings	設置
 nav_lock	鎖定
-no_sale_yet	尚無銷售
-favorites	收藏
-favorites_help	您經常出售的商品，已為您的登錄保存。將一個添加到帳單，或從下面所有商品中建立您的列表。
-your_favorites	您的收藏
 all_items	所有商品
 frequent	常點
 added_items	已點
@@ -320,8 +291,6 @@ floor_areas_help	區域是廳內房間/分區（堂食、外帶、AC…）。先
 area_new_ph	新區域/房間（如 AC、Garden）
 add_area	添加區域
 area_added	區域“{name}”已就緒 — 向其中添加桌臺
-no_favorites	尚無收藏 — 從下面的列表添加商品。
-add_to_bill	加入帳單
 added	已添加
 owes_word	欠
 selected_word	已選擇
@@ -338,21 +307,12 @@ kot_cancelled	已取消
 kot_start_btn	開始
 kot_mark_ready	標記為已備好
 kot_done_btn	完成
-table_free	空閒 — 點按開始點單
-start_order	開始點單
-open_bill	打開帳單
-collect_payment	收款
-table_running	進行中
 payment_pending	待付款
-collect_at_counter	在櫃檯收款
 inventory	庫存
-inventory_stock	庫存與盤點
 branches	分店
-branches_org	分店與組織
 credit_customers	賒帳客戶
 customer_name_ph	往來方名稱
 new_customer_ph	新往來方名稱
-item_name_ph	項目名稱（如 Masala Dosa）
 item_price_ph	價格
 start_template	產品
 team	團隊
@@ -360,33 +320,24 @@ team_pins	團隊與密碼
 my_pin_settings	我的密碼
 settings_hub_help_my_pin	更改此設備上已登錄人員的解鎖密碼。
 team_self_help	只有你可以更改自己的解鎖密碼（及可選登錄口令）。需要其他界面或權限請找店主。
-backup_settings	備份與設置
-lock_app	鎖定
 pick	選擇
-select	選定
 advance	預付款
 owner	店主
 staff	員工
 photo	照片
-auto	自動
-prev	上一頁
-next	下一頁
 ok	確定
 this_shop	服務器模式
 extra_till	客戶端模式
 off	關
-tables_kitchen	桌臺與廚房
 server	服務器
 client	客戶端
 language_currency	語言與貨幣
 language	語言
-choose_language	選擇你的語言
 language_setup_hint	跟隨此設備的語言，或自己選擇一種。
 lang_follow_platform	使用設備語言
 lang_pick_user	使用所選語言
 lang_platform_now	當前設備語言
 selected_language	已選
-continue	繼續
 this_device	此設備
 device_use_q	此設備將如何使用？
 choose_server	選擇服務器
@@ -400,7 +351,6 @@ owner_pin_remove_server	刪除此服務器需要 店主 PIN
 device_setup_help	本裝置可以是店鋪（伺服器）或額外收銀（客戶端）。開啟其一不會清除另一個。已配對的客戶端會記住店鋪——每次重新啟動無需配對碼。尚無伺服器時，「恢復備份」 從您選擇的檔案開啟帳簿（檢查與設定中的還原相同）。
 app_template_heading	店舖範本
 app_template_blurb	選一個起步菜單。略過會留下空店。
-app_template_apply	匯入範本
 app_template_skip	暫時跳過
 app_template_status	伺服器已就緒 — 匯入範本，或略過
 app_template_importing	正在應用 {title}…
@@ -408,12 +358,10 @@ app_template_downloading	正在下載範本…
 app_template_download_progress	下載中… {p}% ({d} / {t})
 app_template_download_paused	再次匯入即可續傳 — 已完成的檔案會保留
 app_template_public_hdr	範本
-app_template_private_hdr	私人範本
 app_template_public_hint	打開這一段以載入清單（需要上網一次）。
 app_template_code_not_found	找不到範本
 app_template_need_internet	下載範本需要網路
 app_template_import_selected	匯入所選
-app_template_check_code	檢查代碼
 app_template_import	匯入
 app_template_from_device	從本裝置匯入
 app_template_from_device_help	選擇包含 template.json 的資料夾（如有 shop_defaults.json 也一併放入）。
@@ -487,8 +435,6 @@ lan_pages_heading	Wi‑Fi 上的客人頁面
 lan_pages_help	在店內 Wi‑Fi 上可用客人頁面：展示屏、取餐號、出餐口、自助點餐、桌臺二維碼和評價。使用移動數據的客人以後需要 Cloud。有網絡時刷卡終端/付款鏈接為可選——絕不阻塞前臺。
 diag_send_heading	從本設備分享出去
 kot_dest_heading	廚房工位
-optional_login_heading	可選登錄
-rights_heading	權限
 ops_panel	本地運營
 crm_heading	賓客與消息
 crm_help	生日、積分、不活躍與頂級客人——排隊 SMS 或 WhatsApp 意圖。訊息裡用 {name} 和 {points}。店主點傳送；不會自動群發。
@@ -519,24 +465,8 @@ fire_course	上菜
 hold_item	暫緩
 waiter_call	呼叫服務員
 waitlist_add	加入候位
-floor_view_grid	網格
-floor_view_layout	平面圖
-floor_layout_x	X
-floor_layout_y	Y
-floor_layout_w	W
-floor_layout_h	H
-floor_layout_save	保存平面圖
-floor_layout_open	打開桌臺
-floor_layout_edit	編輯平面圖
-floor_layout_pick	點按桌臺以編輯平面位置
-floor_layout_saved	桌臺平面已保存
-floor_layout_nudge_left	← 20
-floor_layout_nudge_right	→ 20
-floor_layout_nudge_up	↑ 20
-floor_layout_nudge_down	↓ 20
 sibling_pickers_help	與單位相同 On/Off：從日常選擇器隱藏區域、檔口、稅率；包裝默認保留。
 bulk_price_apply	應用批量改價
-card_terminal_optional	刷卡機/支付鏈接（有網時可選）
 copy_report	複製報表
 counted_cash_ph	抽屜裡點清的現金
 country_tax	國家與稅務
@@ -544,19 +474,14 @@ tax_chrome	收銀臺稅標籤
 tax_chrome_help	關閉時，點餐台會隱藏 GST／稅額估算行與「價格含 GST」佔位文字。稅率及國家與稅務設定仍保留 — 隨時可重新開啟標籤。部分店舖範本預設為關閉。
 tax_chrome_on	顯示
 tax_chrome_off	隱藏
-tax_chrome_saved_on	收銀臺稅標籤
-tax_chrome_saved_off	收銀臺稅標籤已隱藏
 tax_invoice_till	收銀臺稅務發票
 tax_invoice_help	關閉時，帳單只開現金單，點餐台上的「稅務發票／現金單」按鈕會隱藏。部分店舖範本預設為關閉 — 隨時開啟「顯示」即可再次選擇稅務發票。
 tax_invoice_on	顯示
 tax_invoice_off	隱藏
-tax_invoice_saved_on	收銀臺稅務發票
-tax_invoice_saved_off	稅務發票已隱藏——僅現金收據
 pay_methods	支付方式
 pay_methods_help	「收款」中顯示哪些按鈕。現金一律保留。部分店舖範本只以現金開始 — 在此重新開啟 UPI／卡／賒帳／拆分。
 create_backup	創建備份
 credit_limit_heading	信用額度（所選/指定往來方）
-day_close_summary	日結匯總
 delete_party	刪除所選往來方
 delivery	外送
 done_open_books	完成 — 打開帳本
@@ -564,7 +489,6 @@ drawer_count	抽屜盤點（可選）
 expense_heading	費用
 export_day	導出當天
 extra_note_bill_ph	此帳單/銷售的附加備註
-extra_note_expense_ph	上一筆費用的附加備註
 extra_tills_heading	額外櫃檯
 other_devices_help_heading	設置其他設備
 other_devices_help	在本設備（服務器）上：額外櫃檯 → 允許額外櫃檯。記下配對碼和 Wi‑Fi 地址。若出現“允許其他設備連接”，點一下。在電腦上點“隨本電腦啟動”。在每臺其他設備上：安裝應用，選擇客戶端模式，查找店內服務器（或輸入地址），輸入配對碼，立即配對。Wi‑Fi 中斷時訂單留在設備上，服務器恢復後再發送。 廚房打印機在服務器上設置（「設置」 → 「打印機」）— 額外櫃檯把 KOT 發到那裡。
@@ -574,12 +498,10 @@ import_day	導入當天
 import_items_csv_plain	導入項目CSV…
 import_parties_csv	導入往來方CSV…
 item_name	項目名稱
-kitchen_printing	廚房打印
 login_id_ph	登錄編號
 mark_cleared	標記為已清算
 new_party_clear	新往來方（清空表單）
 new_party_kind_supplier_ph	新往來方類型（供應商）
-next_country	下一個國家
 next_order	下一單（清空櫃檯）
 nav_drafts	草稿
 park_draft	存為草稿
@@ -613,8 +535,6 @@ pay_ap_cash	用現金付AP
 pay_ap_heading	支付我們欠他們的(AP)
 pay_ap_upi	用UPI付AP
 pay_selected_heading	支付所選（結清欠款/預付）
-pick_from_items	從我們的項目中選擇
-prev_country	上一個國家
 print_open	打印/打開
 reason_amend_ph	修改/作廢/退款原因
 reason_note_ph	原因/備註（損耗、盤點…）
@@ -647,14 +567,10 @@ history_after_hours	營業結束後
 history_hours_ph	時長（1–168，默認 4）
 history_hours_save	保存時長
 history_clear_now	立即清除歷史
-history_cleared	交易歷史已清除——配置保留
-history_retention_saved	歷史清除設置已保存
 history_hours_saved	歷史時長已保存
-history_owner_only	僅所有者或管理員可清除歷史
 rollup	彙總
 save_brand	保存品牌
 save_business_id	保存企業稅號和服務%
-save_business_name	保存企業名稱
 save_features	保存
 save_features_named	保存 {name}
 save_features_ok	已保存 {name} 的設置
@@ -671,13 +587,8 @@ start_fresh	從頭開始
 stop_extra_tills	停止額外櫃檯
 floor_cols_ph	列數
 floor_cols_fit	適應屏幕
-floor_cols_fit_sub	可放 {n} 個
-floor_cols_fits	放得下
-floor_cols_scroll	左右滾動
 floor_cols_min	列數：至少 1 — 或留空以適應屏幕
 floor_zoom_auto	自動
-floor_zoom_out	縮小
-floor_zoom_in	放大
 backup_auto	每天自動備份 · 上次 {when} · 最近 14 天保存在 {dir}。
 backup_auto_none	每天自動備份 — 第一次馬上開始。
 backup_copy_to	副本也會存到 {dir}。
@@ -694,7 +605,6 @@ copy_pair_code	複製配對碼
 new_pair_code	新的配對碼
 pair_finishing	正在完成配對… 正在套用店鋪帳簿
 pair_opening	正在打開收銀機…
-pair_copied	配對碼已複製
 kot_waiting	等待發送
 lan_offline_waiting	離線 · {n} 條等待中
 lan_connecting	正在連接店鋪…
@@ -709,13 +619,11 @@ firewall_waiting	正在等待管理員確認…
 lan_join_help	其他設備可以連接到本機 — 配對碼 {code}。在另一臺設備上選擇客戶端模式，然後點“查找店內服務器”，或輸入此地址：{addr}
 lan_pair_status	無線網絡 {addr}
 lan_join_help_no_addr	連接此設備到 Wi‑Fi 以獲取地址。
-lan_no_address	本機還沒有 Wi‑Fi 地址 — 請連接店內的 Wi‑Fi。
 lan_not_listening	目前無法接受設備連接 — 可能有其他程序佔用了端口 {port}。請重新啟動應用。
 lan_tills_off	額外櫃檯已關閉。本店帳本保存在本機。若另一臺設備也要點單或結帳，請允許額外櫃檯。
 paired_with	已與 {url} 上的店鋪配對
 not_paired	未配對 — 請連接店內服務器。
 choose_device_use	選擇伺服器、客戶端，或還原備份。
-paired_note	已配對。解鎖即可收款，或點刷新獲取店裡的最新數據。
 last_update_at	最後一次從店裡更新：{time}。
 pair_intro	查找服務器，或輸入其地址和配對碼。
 pair_resume_hint	已配對 — 輸入你店鋪的 PIN，或點按「忘記此店鋪」以配對另一家。
@@ -729,43 +637,20 @@ clock_off	本設備的時鐘與店鋪服務器相差 {min} 分鐘——請在本
 printers_heading	本設備的打印機
 printers_help	添加每臺打印機一次，然後選擇帳單和各廚房的打印位置——列表中的第一臺優先嚐試；失敗則下一臺。路線為空=不打印該功能。目標空白（默認）、系統名稱或網絡地址（如 192.168.1.50）。每臺設備保留自己的打印機。
 printers_host_only	打印機在店鋪設備（Server）上設置。本收銀機把帳單和 KOT 發到那裡——查找 / 添加 / 分配仍在 Server 上。測試頁和帳單字號發到 Server。
-printers_find_heading	查找打印機
-printers_find_tip	“查找”會掃描本機並更新列表。系統打印機優先；網絡掃描可在後臺繼續。
-printers_pool_heading	1. 您的打印機
-printers_pool_tip	“查找”會掃描本機並更新列表。
 printers_pool_empty	(暫無 — 請在下方添加)
-printers_routes_help	找出作業系統已認識的印表機。在「帳單與 KOT 格式」中將它們指定給帳單和各個廚房。
 printer_assign_dd	為 {place} 選擇打印機
 printer_assign_pick	選擇真實打印機
 printer_profile_heading	版式
-printer_send_heading	發送方式
 vp_delivery_heading	發送方式
 vp_delivery_help	此虛擬打印機如何發送作業 — 系統文檔、原始字節或 ESC/POS。小票內容（字號、換行、邊距）由帳單 / KOT 格式決定，不在此處。
-vp_type_size_heading	字號
-vp_wrap_heading	換行寬度
-vp_margin_heading	邊距
 vp_delivery_spooler	系統文檔（系統後臺打印）
 vp_delivery_escpos	ESC/POS 熱敏命令
 virtual_printer_new	新建虛擬打印機
 virtual_printer_selected	正在編輯“{name}”——點列表中另一項以切換
-virtual_printer_tap_list	點按列表中的虛擬打印機以編輯
 config_layout_portrait	縱向
 config_layout_landscape	橫向
 config_send_os	系統後臺打印
 config_send_escpos	ESC/POS
-profiles_heading	版式
-profiles_empty	（還沒有版式）
-profile_builtin	內置
-profile_custom	自定義
-profile_name_ph	版式名稱
-profile_new	新建版式
-profile_delete	刪除版式
-profile_created	已創建版式
-profile_deleted	已刪除版式
-profile_builtin_keep	內置版式不能刪除
-config_saved	已更新
-config_selected	已選擇“{name}”
-printer_output_heading	虛擬打印機
 virtual_printers_heading	虛擬打印機
 virtual_printers_empty	尚無虛擬打印機 — 先在下方設置數值並保存。有若干臺後，點列表中的一項以編輯。
 virtual_printer_name_ph	虛擬打印機名稱（可選）
@@ -777,53 +662,17 @@ virtual_printer_deleted	已刪除虛擬打印機“{name}”
 virtual_printer_updated	虛擬打印機已更新
 virtual_printer_updated_named	已更新虛擬打印機“{name}”
 virtual_draft_layout	已為下一臺虛擬打印機設置數值
-virtual_draft_send	已為下一臺虛擬打印機設置數值
 virtual_need_real	請先選擇真實打印機
 virtual_need_select	請選擇要刪除的虛擬打印機
 real_printer_selected	真實打印機：{name}
-station_group_heading	虛擬打印機
-station_group_apply	刪除虛擬打印機
-station_group_applied	已刪除
-station_group_empty	請選擇虛擬打印機
-station_group_name_ph	虛擬打印機名稱（可選）
-station_group_save	創建虛擬打印機
-station_group_saved	虛擬打印機已保存
 station_manage_heading	添加或移除廚房工位
-printers_routes_heading	2. 打印位置
-route_pick_heading	位置
 route_editing	編輯中：{name}
-route_assigned	已將 {printer} 添加到 {place}
-route_already_assigned	已在此位置：{printer}
-route_removed	已從 {place} 移除 {printer}
 route_cleared	已清空 {name}
-route_assigned_empty	此位置無
-route_tap_remove	點擊以移除
-route_tap_select	點按選擇
 route_tap_selected	已選
-route_pick_printer_first	請先點按一臺打印機
-route_assigned_heading	打印機
-route_add_heading	分配
-printer_label_ph	名稱（如廚房）
 printer_target_ph	地址或系統名稱
 printer_target_default	默認打印機
-printer_wire_heading	格式
-printer_wire_escpos	KOT
-printer_wire_os	標準縱向
-printer_wire_os_portrait	標準縱向
-printer_wire_os_landscape	標準橫向
-printer_wire_escpos_short	KOT
-printer_wire_os_short	縱向
-printer_wire_os_landscape_short	橫向
-printer_format_custom	新建自定義格式
-printer_format_custom_label	自定義
-printer_format_custom_added	已為此路線添加自定義格式
-add_printer	添加打印機
-remove_printer	移除最後一個
-route_pick_ph	帳單或廚房
 route_bill	帳單
 route_default_kitchen	默認廚房
-route_kot_station	廚房
-route_dont_print	不打印
 stations_heading	廚房工作站
 stations_help	為菜品和 KOT 添加廚房工作站。在每個工作站上，附加其打印機（在“設置 → 打印機”下找到），設置優先級，並選擇“第一個可用”或“全部打印”。更改會即時保存——無需保存按鈕。
 station_print_heading	此工位的打印機
@@ -849,22 +698,13 @@ reported_paper	回報：{paper}
 virtual_paper	虛擬：{paper}
 printer_paper_help	「回報」是此打印機驅動程式所設定的紙張；應用只會讀取它，「無」表示沒有可查詢的驅動程式。「虛擬」是您指明打印機內實際放著的紙張，單位為 mm；長度留空即為捲紙。打印機在它自己的紙張上列印；虛擬紙張告訴應用其中有多少是真正的紙，用於預覽、頁面長度和單據的位置。「查找打印機」會填入空白的虛擬紙張，且絕不更改您已設定的紙張。
 preview_help	此單據與在下方所選打印機上列印的完全相同，以實際尺寸顯示在其虛擬紙張上。白色是列印的位置，灰色紙張是打印機無法到達的地方，變淡的墨跡會被切掉。九個方格就是紙張：點按單據應放的位置。長單據會接續到更多頁。選擇打印機只會改變預覽。
-job_layout	版式
-job_delivery	任務發送方式
-job_delivery_help	OS 文檔、原始字節或 ESC/POS。帳單和廚房票據各自保留自己的設置。任一任務均可發送至“已保存的”任意打印機。
 station_vp_attached	已掛接打印機
 station_vp_detached	已從工位移除打印機
 station_print_summary	{mode} · {n} 臺打印機
 station_print_summary_none	此工位尚無打印機 — 不會打印
 stations_none	尚無工作站——請在下方添加一個。菜單項可使用工作站，使其 KOT 打印在該處。
-route_up	上移
-route_down	下移
-route_remove	移除最後一個
-route_clear	不打印
-save_printers	保存打印機
 print_test_page	打印測試頁
 no_printer_assigned	無打印機
-test_page_no_printer	{place} 沒有打印機——請在上方分配後再試
 test_page_pick_first	請先選擇測試打印機——再打印測試頁
 test_printers_dd	測試頁打印機
 test_printers_dd_n	{n} 臺測試打印機 · 點按更改
@@ -884,18 +724,12 @@ batch_cancel_none	請先標記已送廚菜品——再取消已標記
 batch_cancel_title	取消已標記 — 一個原因，每廚一張單
 batch_cancel_ok	已取消 {n} 道菜 · {slips} 張 → {kitchens}
 batch_cancel_ok_noprint	已取消 {n} 道菜 — KOT 自動打印已關，無單
-no_printer_kitchen_station	該廚房工作站無打印機——廚房 → 廚房工作站 → 此工作站的打印機
 printers_saved	已保存本設備的打印機
-test_page_sent	測試頁已發送——請查看打印機
 test_page_sent_one	測試頁已發送到 {name}——請查看該打印機
-printers_found	找到 {n}：{list}
 printers_find_synced	找到 {n} — {new} 個新
-printer_on_device	已保存
-printer_already_added	已添加
 printer_already_saved	已保存：{name}
 find_printers	查找打印機
 printers_looking	正在本設備和 Wi‑Fi 上查找打印機…
-saving_printer	正在添加打印機…
 cancelled	已取消
 press_back_again_exit	再按一次返回鍵退出
 cancelling	正在取消…
@@ -904,10 +738,6 @@ removed	已移除
 updating_order	正在更新…
 order_updated	訂單已更新
 printers_tap_find	點按「查找」，列出此設備可用的打印機。
-printers_none_found	未找到打印機——請輸入系統打印機名稱或網絡地址（如 192.168.1.50）。
-printer_from_find	已添加 {name}
-kot_printer_ph	廚房單 (KOT) 打印機
-bill_printer_ph	帳單打印機
 kot_print_on	廚房打印：開
 kot_print_off	廚房打印：關
 queue_refused	店裡未接受（{n}）— 請在櫃檯逐一核對：
@@ -919,8 +749,6 @@ connected_now	當前在線
 backup_failed	上次自動備份失敗：{e}
 backup_overdue	已 {n} 天沒有備份 — 請讓本機上的應用保持打開，以便備份。
 disk_low	本機僅剩 {mb} MB 可用空間 — 備份很快會失敗。請清理一些空間。
-last_seen_devices	最後看到：{time}
-sync_interval	每 {secs} 秒同步一次
 connection_to_shop	與店鋪的連接
 supplier_name_ph	供應商名稱（或往來方）
 supplier_ph	供應商
@@ -1012,7 +840,6 @@ branch_export_help	導出會將 branch_snapshot_CODE_DATE.json 寫入備份文�
 brand_shown_help	顯示在應用內屏幕上。此設備上已安裝應用的名稱和圖標保持平臺列表的樣子。
 app_icon	應用圖標
 logo_help	可選的應用內屏幕商店標記。
-onboard_layout	您將獲得
 item_photo_help	可選。若無照片，我們將顯示來自項目名的首字母。
 stamp_heading	印章
 stamp_image_help	打印帳單和客人顯示屏上的可選印章圖像。
@@ -1027,7 +854,6 @@ currency_use_help	滾動併為任何支持的貨幣點擊使用。
 day_close_help	記錄日結會將此彙總（及盤點差異）保存到審計日誌。不會停止銷售。
 expenses_word	費用
 feature_access_help	所選員工的功能權限（添加後點擊）
-footer_local	本地SQLite · 永久免費 · 零雲端
 fresh_book_khaynjo	從頭開始 = 空菜單（稍後在菜單裡添加菜品）。帳本 = 在下方填寫期初物品和誰欠你的錢。
 fresh_selected	已選Fresh — 目錄保持為空。準備好後點擊Done。
 owner_ready	店主已就緒 — 設置您的店鋪
@@ -1042,13 +868,9 @@ money_in_sales	收入（銷售）
 net_word	淨額
 offline_badge	離線
 optional_login_help	可選登錄（編號+密碼）。店主設置一次；之後只有用戶本人可改密碼。
-or_unlock_login	或用登錄編號+密碼解鎖
 permission_preset	權限預設
-preset_help_khaynjo	收銀員：銷售。經理：銷售+項目+作廢/修改。
-product_locked_khaynjo	Khaynjo
 product_only_khaynjo	此應用僅為 Khaynjo——餐廳經營系統。其他行業另有獨立的 Kumkaj 產品。
 purchases_cogs	採購(COGS)
-qty_cap	數量
 restore_help	恢復：選擇一個備份。帳本會回到當時的樣子；當前帳本會先保存，所以可以撤回。
 wipe_data_heading	刪除本地數據
 wipe_data_help	僅店主——與 Windows 解除安裝相同選項。營業記錄清除交易歷史但保留菜單與設定（如緊急解鎖 PIN）。店鋪設定刪除帳簿資料庫。螢幕偏好清除視窗/語言。用店主 PIN 確認。團隊上的緊急解鎖 PIN 另計（解鎖時隱蔽擦除）。
@@ -1066,7 +888,7 @@ wipe_schema_done	店鋪設置已清除 — 選擇 Server 或 Client 繼續。
 rounded_total	舍入總額
 setup_app_khaynjo	設置 Khaynjo
 shop_logo_optional	店鋪標誌（可選）
-stock_type_help	輸入項目名稱（部分即可）、數量，然後調整。尚未盤點的項目需要先開始計數一次。
+stock_type_help	輸入項目名稱（部分即可）、數量，然後調整。+ 庫存會開始盤點尚未盤點的項目。
 team_owner_help	留空此人可新增：姓名、崗位、使用者名稱、PIN 與可選密碼，然後新增。選中某人編輯同一類表單——姓名、使用者名稱、密碼、螢幕與權限——然後儲存。您自己的 PIN 與密碼是底部一次登入。店主不改別人的 PIN。
 team_owner_row_help	您正在編輯「店主」的顯示名稱、使用者名稱和密碼。畫面、金錢權限和「廚房」工位對「店主」保持全部權限，此處不顯示。請選擇「員工」以變更其崗位設定。
 team_owner_identity_hint	「店主」保留所有畫面和權限。「保存」僅變更顯示名稱和登入。
@@ -1086,7 +908,6 @@ staff_renamed	名稱已保存
 staff_setup_copied_hire	已從 {name} 複製設置——請設置新名稱和 PIN，然後添加員工
 staff_setup_copied_edit	已將 {from} 的設置複製到 {to}
 staff_copy_need_selected	選擇首先編輯誰
-staff_copy_need_source	選擇要複製其設置的誰
 staff_copy_same	這是同一人——請選擇其他人
 staff_rename_need_selected	選擇首先重命名誰
 team_pick_hint	選擇要編輯誰——屏幕、資金權限和廚房工作站僅針對該人員顯示。
@@ -1103,15 +924,9 @@ unit_picker_off	關
 we_owe_them	我們欠他們
 who_unlocking	誰在解鎖？
 locked_word	已鎖定
-show_pin	顯示PIN
-hide_pin	隱藏PIN
 set_owner_pin	設置店主PIN
 enter_owner_passcode	輸入店主密碼
 enter_staff_passcode	輸入員工密碼
-pin_count_zero	0/12 位 · 至少 4 位，然後確定
-pin_count_need	{} / 12 位 · 還需要 {} 位
-pin_count_full	12/12 位 · 請按確定
-pin_count_ready	{} / 12 位 · 準備好後按確定
 pin_hint_choose	選擇4–12位數字（鍵盤或面板）· 回車/確定保存
 pin_hint_new	新的4–12位店主PIN（鍵盤或面板）· 回車/確定
 pin_hint_shop_code	店鋪設備 · 配對碼 {}
@@ -1125,14 +940,10 @@ icon_custom	圖標：您店鋪的標誌
 icon_default	圖標：Kumkaj 標誌（默認）— 選擇您自己的
 logo_yours	徽標：您店鋪的徽標 — 顯示在屏幕和收據上
 logo_default	徽標：Kumkaj 標誌（默認）— 如有自己的請選擇
-tmpl_current	當前：{} — {}
-tmpl_selected	已選：{} — {}
 setup_complete	設置完成
 onboard_fresh_tmpl	全新 · {} — 目錄從空開始；在物品中添加，然後點完成。
 onboard_book_tmpl	帳本 · {} — 添加物品和期初賒帳，然後點完成。
-onboard_template_tmpl	可先為店鋪命名，然後選擇開始方式。
 tmpl_blurb	桌臺、點單、廚房單、結帳與帳簿。
-tmpl_how	在櫃檯銷售；樓面管理桌臺與廚房單；帳簿查看當日帳。
 reports_facet_title	報表
 reports_facet_help	日記帳、往來帳齡、銀行記錄和期間損益。
 against_bill_ph	對應上方帳單號（可選）
@@ -1143,14 +954,12 @@ amount_ph	金額
 amount_received_ph	收到金額
 amount_we_pay_ph	我們支付的金額
 business_name_ph	企業名稱
-category_new_ph	類別（可選，新類別將自動創建）
 code_bag_ph	代碼（bag）
 conv_factor_ph	係數（25 = 1 bag → 25 kg）
 country_code_ph	國家代碼，如 IN, GB, US, AE, BR
 credit_khata_amount_ph	賒帳金額
 credit_limit_ph	信用額度（0 = 無）
 from_code_ph	從代碼（bag）
-item_name_lang_ph	物品名稱 — 用您的語言輸入
 login_id_opt_ph	登錄 ID（可選）
 manager_pin_ph	經理 PIN（僅當您無法作廢時）
 new_branch_name_ph	新分支名稱
@@ -1158,15 +967,12 @@ new_password_ph	新密碼（可選）
 new_pin_ph	新 PIN（4–12 位）
 note_bank_ph	備註（存款、取款、…）
 note_buy_expense_ph	備註（燃料、租金、…）
-note_expense_ph	備註（燃料、辦公、…）
 options_khaynjo_ph	選項（可選）— Extra cheese=40, Large=80
-part_second_way_ph	第二種方式的部分（可選）
 phone_ph	電話
 place_name_ph	此地點名稱
 qty_example_ph	數量（例如 kg 用 1.5）
 quantity_ph	數量
 reason_required_ph	原因（必填）
-role_title_ph	職位名稱（例如 Barista）
 service_pct_ph	服務 % 可選 0/10/12
 short_code_ph	短代碼（MG02）
 starting_password_ph	初始密碼（可選）
@@ -1198,11 +1004,6 @@ tile_occupied	有客
 tile_food_ready	菜已好
 tile_bill_printed	已打單
 tile_paid	已付款
-tile_bill_btn	結帳
-tile_occupy_btn	安排入座
-tile_free_btn	清檯
-tile_ready_btn	可入座
-tile_undo_bill	撤銷帳單
 summary_busy	桌在用
 summary_to_collect	待收款
 summary_on_floor	在場
@@ -1226,14 +1027,11 @@ expected_in_drawer	錢箱應有
 right_discount	給予折扣
 floor_in_kitchen	製作中
 floor_eating	用餐中
-pick_category	選擇分類
-close_category_list	關閉分類列表
 new_category_row	新分類 — 保存菜品時創建
 your_category	您的分類
 suggested_category	推薦 — 來自我們的菜品
 category_search_ph	分類 — 搜索已有或輸入新分類
 line_sent_state	已送廚房
-line_nc_state	贈送 (NC) — 不收費
 cancel_item_short	取消
 nc_short	贈送
 charge_again_short	收費
@@ -1286,10 +1084,7 @@ reset_bill_format	恢復默認
 bill_format_reset	帳單格式已恢復默認
 reset_kot_format	恢復默認
 kot_format_reset	KOT 格式已恢復默認
-kot_format	KOT 格式
-kot_format_help	廚房小票仍是標準 KOT — 無價格；菜品總會打印。可選行、標題、份數、紙寬和字號會限制，避免裁切。
 kot_format_fields	字段
-kot_field_next	下一字段
 kot_field_show	顯示
 kot_field_hide	隱藏
 kot_field_on	顯示
@@ -1299,47 +1094,30 @@ kot_weight_light	細
 bill_kot_panel_help	帳單與廚房小票版式，各自有內容寬度。帳單收銀員是開單或結清的人；KOT 服務員是發送該廚房票的人——完整訂單故事留在帳簿。
 std_size_ph	例如 18, 20, 26…
 kot_show_shop	店名
-kot_hide_shop	隱藏店名
 kot_show_time	時間
-kot_hide_time	隱藏時間
 kot_show_waiter	服務員
-kot_hide_waiter	隱藏服務員
 kot_show_station	工位
-kot_hide_station	隱藏工位
 kot_show_table	桌臺
-kot_hide_table	隱藏桌臺
 kot_show_kot_no	KOT 號
-kot_hide_kot_no	隱藏 KOT 號
-kot_width	紙寬
-kot_width_58	58 mm
-kot_width_80	80 mm
 kot_kind_heading	KOT 種類
 kot_kind_original	原件
 kot_kind_duplicate	副本
 kot_kind_modified	已修改
 kot_kind_cancelled	已取消
-kot_style_heading	字段字號與字重
 kot_style_title	標題
-kot_style_field_pick	選擇字段
 kot_weight_regular	常規
 kot_weight_bold	粗體
 kot_align_start	開始
 kot_align_center	居中
 kot_align_end	結束
-content_width	內容寬度（毫米）
 content_width_bill	帳單內容寬度 (mm)
 content_width_kot	KOT 內容寬度 (mm)
 content_width_ph	或輸入內容寬度，40–210 毫米
-content_width_help	此小票的打印寬度。帳單和 KOT 各自保持自己的寬度。
 content_width_bill_help	客人帳單的列印寬度（mm，40–210）。在任何紙張上都以此實際尺寸列印；在較窄的紙張上，超出列印邊緣的部分會被裁切（見紙張）。廚房單有自己的寬度，在 KOT 分頁設定。
 content_width_kot_help	廚房單的列印寬度（mm，40–210）。在任何紙張上都以此實際尺寸列印；在較窄的紙張上，超出列印邊緣的部分會被裁切（見紙張）。客人帳單有自己的寬度，在帳單分頁設定。
 vp_paper_width	內容寬度（毫米）
 vp_paper_width_ph	或輸入內容寬度，40–210 毫米
 vp_paper_width_help	內容寬度在「帳單與 KOT 格式」中設定——帳單（預設 210 mm）與廚房小票（預設 80 mm）分開。
-kot_size	字號
-kot_size_s	小
-kot_size_m	標準
-kot_size_l	大
 std_size	字號
 kot_copies	份數
 kot_copies_1	1
@@ -1355,29 +1133,21 @@ test_bill_sent	帳單預覽已發送
 test_print_no_printer	該任務沒有打印機 — 在此屏幕選擇一個
 std_print	帳單字號
 std_print_help	作業系統/文件印表機上 Standard Portrait 與 Landscape 帳單作業的字號（輸入磅值——不是小/中/大）。兩種方向相同。廚房小票字號在 KOT 頁籤。
-std_size_s	小
-std_size_m	標準
-std_size_l	大
 save_std_print	保存帳單字號
 std_print_saved	已保存帳單字號
 print_brand_kit	打印品牌套件
 print_brand_kit_help	帳單正面與區域網客人螢幕上的可選印章和付款二維碼圖片。未設定付款二維碼圖片時，上方 VPA 的動態 UPI 二維碼仍可用。
 choose_stamp	選擇印章
 clear_stamp	清除印章
-stamp_set	印章：已存檔 — 賓客屏與帳單標註
 stamp_none	印章：無
 choose_payment_qr	選擇付款二維碼
 clear_payment_qr	清除付款二維碼
-payment_qr_set	付款二維碼：已存檔 — 賓客屏顯示（替換金額 UPI 碼）
-payment_qr_none	付款二維碼：無 — 付款時用 UPI 生成金額碼
 aggregator_import	聚合商訂單（文件）
 aggregator_import_help	可選本地：將 import_aggregator_orders.json 放入 backups 後導入。不擋櫃檯；在線 Zomato/Swiggy = 雲。
 import_aggregator_file	導入聚合商文件
 team_pick_ph	要編輯的員工姓名
 select_staff	選擇該員工
 rights_help	此人的金錢與樓面操作 — 點按循環：允許 → 需要老闆 PIN → 不允許。再打帳單僅指帳單；廚房工位是下方清單。
-dish_picker_help	搜索或瀏覽我們的菜品，點一下即可填入名稱和圖片，也可以保留您自己的名稱。填寫價格（可以為 0），然後添加菜品。
-close_dish_list	關閉菜品列表
 own_item_name	用作您自己的菜品名稱
 on_your_menu	已在您的菜單中
 edit	編輯
@@ -1386,7 +1156,6 @@ schemes_help	買一送一、百分比折扣與固定套餐。套餐在「送廚�
 scheme_bogo_ph	買 2 份 Thali 送 1 杯 Chaas
 add_scheme	添加買贈
 schedule_ph	時段/歡樂時光 — Mon-Fri 07:00-11:00 或 HappyHour 17:00-19:00=150
-upi_qr	UPI QR
 show_upi_qr	顯示 UPI 二維碼
 close_upi_qr	關閉
 upi_qr_help	客人掃碼付款。付款後點按「收款」。第二塊螢幕：在區域網開啟伺服器 URL /display。
@@ -1396,7 +1165,6 @@ recall_kot_ph	要召回的 KOT #
 role_help_customer	角色：客戶 — AR（他們欠我們）。同一家公司也可以是供應商。
 role_help_both	角色：寄件人 + 承運人 — 一個往來方，AR 和 AP 帳本，報表中淨額。
 role_help_supplier	角色：供應商 — 採購的 AP。
-dine_in_pick_table	選擇堂食桌臺…
 choose_table	選擇桌臺
 change_table	更換桌臺
 pick_table_banner	為此訂單選擇桌臺
@@ -1409,24 +1177,12 @@ price_ph_gst_inside	價格（含{tax}）
 cancel_needs_table	從樓面（桌臺）打開此單以便廚後取消 — 櫃檯 KOT 會留在票據上直至收款
 taxable_value	應稅金額
 gst_inside_price_note	（含{tax}）
-start_with_template	從我們的菜單模板開始
-template_heading	我們的菜單模板
 template_need_download	下載公共菜品照片架（約 1,459 道菜），然後把缺少的名稱匯入你的菜單。
-template_download_shelf	下載照片架
 template_info	{c} 個分類、{d} 道帶圖菜品可直接添加。價格為 ₹0，之後再設置。
-template_import	導入完整模板
-template_confirm	添加 {d} 道菜及其分類？已有菜品保持不變。
-template_yes	是，導入
 template_importing	正在導入菜單…
 template_import_progress	正在導入… {d}/{t}
 template_done	模板中的所有菜品都已在您的菜單中。
 template_imported	已添加 {d} 道菜和 {c} 個分類——請在此頁設置價格
-client_template_heading	客戶菜單
-client_template_info	{title}：{c} 個分類、{d} 道菜（含價格、圖片和別名）。只添加缺失的——已有名稱保持不變。
-client_template_import	導入此菜單
-client_template_confirm	從 {title} 添加 {d} 道菜？已有菜品保持不變。
-client_template_importing	正在導入{title}…
-client_template_done	{title} 的所有菜品都已在您的菜單中。
 client_template_imported	已從 {title} 添加 {d} 道菜和 {c} 個分類
 resv_heading	預訂
 resv_name_ph	客人姓名
@@ -1439,7 +1195,6 @@ resv_seat	已入座
 resv_none	暫無即將到來的預訂。
 guests_word	位
 delivery_by_ph	配送人（騎手或員工）
-kitchen_all_day	待做：{items}
 kitchen_all_day_head	立即製作
 kitchen_tab_live	實時
 kitchen_tab_recall	召回
@@ -1458,20 +1213,13 @@ split_send_first	先送廚房單 — 只有已下廚的菜能分單
 split_pick_some	請先點選要分出的菜
 split_done	已分出單獨帳單 — 在桌位圖上本桌旁邊
 split_marked	單獨帳單
-order_empty_pick	訂單為空——點上方“添加菜品”選菜。
 add_dishes	添加菜品
 order_so_far	本單：{n} · {total}
 no_dish_match	沒有與“{q}”匹配的菜品
 pick_done	完成
-printer_route_mode	如果此地點有多個打印機
 printer_mode_first	第一個可用的
 printer_mode_all	全部打印
 kot_show_area	區域
-kot_hide_area	隱藏區域
-kot_show_title	標題行
-kot_hide_title	隱藏標題
-kot_field_cycle	選擇下一個
-kot_field_select	選擇下一個
 dishes_n	{n} 道菜
 recipe_ph	配方（可選）— 每份用料：Rice=0.2, Paneer=0.15
 reorder_ph	低於此數補貨
@@ -1504,7 +1252,6 @@ sel_copied	已複製
 items_tmpl_khaynjo	Khaynjo 菜品範本
 items_tmpl_named	{name} 範本
 app_tmpl_named	{name} 應用範本
-private_code_ph	12 位數代碼
 stamp_on	印章：已存檔
 pay_qr_on	付款二維碼：已存檔
 pay_qr_off	付款二維碼：無
@@ -1516,7 +1263,6 @@ kot_copy_from_help	將該種類每一行的大小、粗細與對齊方式複製�
 items_tmpl_heading	品項範本
 items_tmpl_help	菜單用的菜色、分類和照片。商店設定與員工維持不變。
 public_tmpl_help	任何人都能下載的入門菜單。需要連網一次。
-private_tmpl_help	由您的 Khaynjo 聯絡人提供 12 位數代碼保護的客戶菜單。
 msg_storage_not_ready	儲存尚未就緒
 msg_storage_restart	儲存尚未就緒 — 請重新啟動應用
 msg_staff_name_needed	請輸入員工姓名或使用者名稱，或從列表中選擇

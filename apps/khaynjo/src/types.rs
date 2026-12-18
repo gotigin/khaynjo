@@ -61,11 +61,6 @@ const FLOOR_ZOOM_STEP: f64 = 0.1;
 /// them (the rest of a wide row is a spacer), so this bounds the columns
 /// *visible at once* (24 × 290 ≈ 7000px), not the columns a row may have.
 const FLOOR_ROW_SLOTS: usize = 24;
-/// Drawn floor: how many tiles the layout canvas can show at once.
-const FLOOR_LAYOUT_SLOTS: usize = 24;
-/// Auto-pack tile size when every table still has a zero layout box.
-const FLOOR_LAYOUT_PACK_W: f64 = 120.0;
-const FLOOR_LAYOUT_PACK_H: f64 = 90.0;
 
 /// Content width the shell lays screens out at (set by `apply_shell_layout`).
 fn content_width() -> &'static Mutex<f64> {

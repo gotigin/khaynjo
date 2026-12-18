@@ -3798,109 +3798,13 @@ impl MatchEvent for App {
             self.schedule_deferred_till_sync(cx);
             } // else: had unsent lines → Send KOT
         }
-        // Drawn layout (hidden): select a table for the editor; act button same as grid.
-        {
-            let layout_on = app_state().lock().unwrap().floor_view_layout;
-            if layout_on {
-                let widget = self.ui.widget(cx, ids!(floor_layout_list));
-                let canvas = widget.view(cx, ids!(canvas));
-                let slots = [
-                    ids!(t0), ids!(t1), ids!(t2), ids!(t3), ids!(t4), ids!(t5),
-                    ids!(t6), ids!(t7), ids!(t8), ids!(t9), ids!(t10), ids!(t11),
-                    ids!(t12), ids!(t13), ids!(t14), ids!(t15), ids!(t16), ids!(t17),
-                    ids!(t18), ids!(t19), ids!(t20), ids!(t21), ids!(t22), ids!(t23),
-                ];
-                let filtered_ids: Vec<String> = {
-                    let st = app_state().lock().unwrap();
-                    floor_filtered_tables(&st)
-                        .into_iter()
-                        .take(FLOOR_LAYOUT_SLOTS)
-                        .map(|t| t.id)
-                        .collect()
-                };
-                let mut tapped: Option<(usize, bool)> = None;
-                for (slot, path) in slots.iter().enumerate() {
-                    let tile = canvas.view(cx, *path);
-                    if tile.button(cx, ids!(act)).clicked(actions) {
-                        tapped = Some((slot, true));
-                    } else if tile.finger_up(actions).is_some_and(finger_up_is_tap) {
-                        tapped = Some((slot, false));
-                    }
-                }
-                if let Some((slot, action)) = tapped
-                    && let Some(tid) = filtered_ids.get(slot).cloned() {
-                        let idx = {
-                            let st = app_state().lock().unwrap();
-                            st.tables.iter().position(|t| t.id == tid)
-                        };
-                        if let Some(idx) = idx {
-                            if action {
-                                let info = app_state()
-                                    .lock()
-                                    .unwrap()
-                                    .tables
-                                    .get(idx)
-                                    .map(|t| (t.floor_state, t.running_total_paise));
-                                match info {
-                                    Some((domain::FloorState::Free, _)) => {
-                                        self.seat_table(cx, idx)
-                                    }
-                                    Some((domain::FloorState::Seated, _))
-                                    | Some((domain::FloorState::Paid, _)) => {
-                                        self.mark_table_ready(cx, idx)
-                                    }
-                                    Some((domain::FloorState::BillPrinted, amount))
-                                        if amount <= 0 =>
-                                    {
-                                        self.mark_table_ready(cx, idx)
-                                    }
-                                    Some((domain::FloorState::BillPrinted, _)) => {
-                                        self.undo_table_bill(cx, idx)
-                                    }
-                                    Some(_) => self.request_table_bill(cx, idx),
-                                    None => {}
-                                }
-                            } else if app_state().lock().unwrap().picking_table {
-                                self.open_table(cx, idx);
-                            } else {
-                                self.select_floor_layout_table(cx, &tid);
-                            }
-                        }
-                    }
-            }
-        }
-        // Layout editor: save / nudge / open.
-        if self.ui.button(cx, ids!(layout_save)).clicked(actions) {
-            self.save_floor_layout_fields(cx);
-        }
-        if self.ui.button(cx, ids!(layout_open)).clicked(actions) {
-            let idx = {
-                let st = app_state().lock().unwrap();
-                st.floor_layout_sel
-                    .as_ref()
-                    .and_then(|id| st.tables.iter().position(|t| &t.id == id))
-            };
-            if let Some(idx) = idx {
-                self.open_table(cx, idx);
-            }
-        }
-        for (btn, dx, dy) in [
-            (ids!(layout_nudge_left), -20.0, 0.0),
-            (ids!(layout_nudge_right), 20.0, 0.0),
-            (ids!(layout_nudge_up), 0.0, -20.0),
-            (ids!(layout_nudge_down), 0.0, 20.0),
-        ] {
-            if self.ui.button(cx, btn).clicked(actions) {
-                self.nudge_floor_layout(cx, dx, dy);
-            }
-        }
         // Floor grid: tap a tile to open (or seat) that table; its small
         // action asks for the bill (running) or marks it ready (paid).
         // Only while the Floor shows: off it no tile can be tapped, and the
         // walk below cost ~1.4 s of the first actions after start (dev build).
         let floor_grid_live = {
             let st = app_state().lock().unwrap();
-            st.screen == Screen::Floor && !st.floor_view_layout
+            st.screen == Screen::Floor
         };
         if floor_grid_live {
             let widget = self.ui.widget(cx, ids!(floor_list));
@@ -3926,7 +3830,7 @@ impl MatchEvent for App {
             // Nested PortalList (area → rows) stamps the *inner* group on
             // actions first; outer `list.items_with_actions` then never
             // matches. Walk the single area item + every row slot directly
-            // (same as FloorLayoutList) — button/finger_up key off uid.
+            // button/finger_up key off uid.
             let mut tapped: Option<(usize, &'static str)> = None;
             // Only rows already on screen: a row that was never drawn cannot
             // have been tapped, and `item()` would build it here.
@@ -4053,19 +3957,6 @@ impl MatchEvent for App {
             let on = !app_state().lock().unwrap().floor_zoom_auto;
             self.set_floor_zoom_auto(cx, on);
         }
-        // Floor toolbar: Print / View / Open for the focused table.
-        if self.ui.button(cx, ids!(floor_tb_print)).clicked(actions)
-            && let Some(idx) = self.floor_focus_index() {
-                self.print_floor_table_bill(cx, idx);
-            }
-        if self.ui.button(cx, ids!(floor_tb_view)).clicked(actions)
-            && let Some(idx) = self.floor_focus_index() {
-                self.view_floor_table_bill(cx, idx);
-            }
-        if self.ui.button(cx, ids!(floor_tb_open)).clicked(actions)
-            && let Some(idx) = self.floor_focus_index() {
-                self.open_table(cx, idx);
-            }
         if self.ui.button(cx, ids!(floor_bill_close)).clicked(actions) {
             self.ui.view(cx, ids!(floor_bill_view)).set_visible(cx, false);
         }

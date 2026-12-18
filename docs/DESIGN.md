@@ -65,7 +65,7 @@ outside a sidebar row goes in `HEADER_CONTROLS` / `RAIL_CONTROLS`
 
 #### DeviceSetup — Server Mode (several local servers on one install, **one** open at a time)
 
-Owner decision 2026-12-05 — it overrides the 2026-11-04 rule "one shop server per install; multi-server is cloud-only later". One install may hold **several** local servers: outlets of one owner or separate businesses. Each is its own books file (`servers/{id}/…sqlite3`; `servers.json` lists them and remembers the one opened last) with its own menu / catalogue, prices, tables, staff, rights, Owner PIN, printers, invoice series, day close and backups. Nothing is shared, merged or inherited between them (vision §5). It works fully offline — not a cloud feature — and **one** server is open at a time. Same contract in all four apps (restaurant / courier desk / shop / pharmacy), duplicated per app in the working tree (not yet a released build).
+Owner decision 2026-12-05 — it overrides the 2026-11-04 rule "one shop server per install; multi-server is cloud-only later". One install may hold **several** local servers: outlets of one owner or separate businesses. Each is its own books file (`servers/{id}/…sqlite3`; `servers.json` lists them and remembers the one opened last) with its own menu / catalogue, prices, tables, staff, rights, Owner PIN, printers, invoice series, day close and backups. Nothing is shared, merged or inherited between them (vision §5). It works fully offline — not a cloud feature — and **one** server is open at a time. Same contract in all four apps (restaurant / courier desk / shop / pharmacy), duplicated per app.
 
 | Situation | Behaviour |
 |---|---|

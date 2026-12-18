@@ -438,7 +438,7 @@ impl Store {
             .map_err(|e| e.to_string())
     }
 
-    /// Floor display preference: `"grid"` (default) or `"layout"` (drawn).
+    /// Stored Floor view. Reload always writes `"grid"`; the drawn layout is gone.
     pub fn floor_view(&self) -> Result<String, String> {
         Ok(match self.meta_get("floor_view")?.as_deref() {
             Some("layout") => "layout".into(),

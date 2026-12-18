@@ -91,8 +91,6 @@ impl AppState {
             floor_zoom_auto: true,
             floor_area_tab: String::new(),
             floor_area_order: Vec::new(),
-            floor_view_layout: false,
-            floor_layout_sel: None,
             branches_text: String::new(),
             screen: Screen::DeviceSetup,
             status: String::new(),
@@ -369,8 +367,7 @@ impl AppState {
         self.raw_materials = raw;
         self.removed_products = store.list_removed_products()?;
         self.tables = store.list_tables()?;
-        // Floor is grid-only (Layout mode / tabs removed).
-        self.floor_view_layout = false;
+        // Floor is the colour grid; keep the stored view on grid for older books.
         let _ = store.set_floor_view("grid");
         self.recent_sales = store.recent_sales(30)?;
         self.staff = store.list_staff()?;
@@ -1111,8 +1108,8 @@ impl AppState {
         lines.sort_by_key(|l| !l.is_sent());
         // A note or options written on a dish not sent yet stay on it, and
         // an open line stays open (`domain::keep_ticket_writing`). An extra
-        // till reloads on every change in the shop: that took a waiter's
-        // note off the dish before Send and closed the line being written.
+        // till reloads on every change in the shop; the shop device reloads
+        // the open Order ticket when another device writes (`BOOKS_CHANGED`).
         let placed = domain::keep_ticket_writing(&mut lines, &self.cart.lines);
         let open = self.open_cart_line.and_then(|i| placed.get(i).copied().flatten());
         self.row_typed.follow(self.open_cart_line, open);
@@ -2820,7 +2817,6 @@ impl AppState {
         self.active_counter_draft_id = None;
         self.counter_drafts_rows.clear();
         self.floor_focus_table_id = None;
-        self.floor_layout_sel = None;
         self.floor_waiter_filter.clear();
         self.floor_area_tab.clear();
         self.picking_table = false;

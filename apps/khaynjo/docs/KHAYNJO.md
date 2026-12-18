@@ -36,8 +36,9 @@ Sell + credit + day totals
   → optional Khaynjo Cloud (live sync, yearly quota + speed; see CLOUD.md)
 ```
 
-A counter with no tables never sees the floor. A waiter never has to
-cross the books to send a KOT.
+Floor and Kitchen stay on the Restaurant venue. Hide them from
+Settings → Sidebar, or from Team rights, when a counter never uses
+tables. A waiter never has to cross the books to send a KOT.
 
 ## 2. Principles
 
@@ -86,7 +87,7 @@ and covered by Moklanjo's hard-won fixes + tests:
 | Country/fiscal packs, tax wording | `src/fiscal.rs` |
 | Tables, kitchen stations, KOT (`New → Preparing → Ready → Completed`) | `src/domain.rs`, `src/store.rs` |
 | Staff PIN / login, roles, permissions, audit | `src/store.rs`, `src/main.rs` |
-| Makepad 2 shell, nav faces, locales | `src/main.rs`, `src/locale*.rs` |
+| Makepad 2 shell, nav faces, locales | `src/main.rs`, `src/locale.rs` |
 | Tables/KOT already in schema before Khaynjo existed | `tables_dining`, `kot_tickets`, `kitchen_stations` |
 
 This copy is Khaynjo's own code now — change it freely for restaurants
@@ -100,7 +101,7 @@ would make one app's change impact another.
 - Locked product face: `khaynjo_restaurant` (`src/entity_template.rs`,
   `VenueMode::Restaurant`, Tax invoice / Cash memo lanes, no seed
   catalogue — the owner adds their own menu and parties).
-- Fresh shops default to the Restaurant venue: KOT creation on,
+- Fresh shops use the Restaurant venue (reload keeps it Restaurant): KOT creation on,
   tables T1..T24 plus Parcel P1..P24 seeded once (a floor the owner
   clears stays clear), kitchen stations empty until the owner adds them.
   Floor → ADD TABLES →
@@ -158,7 +159,7 @@ user needs — In / Later, in Khaynjo's own terms:
 |---|---|---|
 | 3-tap billing: tap item → qty → pay | **In (P1)** — the minimal sell path of vision §3 | Order desk |
 | Order types Counter / Dine-in / Takeaway / Delivery | **In (P1)** | Desk segmented grid; `OrderType` |
-| Table floor: tap table → order, table frees when its bill is paid | **Have** — areas/rooms (Add area e.g. AC, then tables into it), D1–D20 ranges; **grid of colour tiles** (base 280×178, scaled by area Columns / Fit screen). **Area tabs** (horizontal ChipStrip + ‹ ›) — one selected area at a time; **drag a tab to swap** (same as nav; saved as `ui_floor_area_order`); that tab’s body has its own **Columns** dropdown (per device, per area: *Fit screen* or ≥ 1) and its tables; rows wider than the screen **scroll sideways** (mouse/touch press-drag over tiles, gaps, and pads — short press stays a tap). **Columns↔tables whitespace** lives inside `area_scroll` top pad (`floor_area_body` spacing 0) so that strip pans with the Area — not a dead parent gap. Print / view / seat-or-free icons on each card; active table = stronger border. Drawn Grid↔Layout map **removed from Floor chrome** | Floor screen; `floor_area_strip`, `floor_area_body`, `pointer_floor_area_drag`, `floor_columns_for_area`, `FloorTile`, `floor_scroll` |
+| Table floor: tap table → order, table frees when its bill is paid | **Have** — areas/rooms (Add area e.g. AC, then tables into it), D1–D20 ranges; **grid of colour tiles** (base 280×178, scaled by area Columns / Fit screen). **Area tabs** (horizontal ChipStrip + ‹ ›) — one selected area at a time; **drag a tab to swap** (same as nav; saved as `ui_floor_area_order`); that tab’s body has its own **Columns** dropdown (per device, per area: *Fit screen* or ≥ 1) and its tables; rows wider than the screen **scroll sideways** (mouse/touch press-drag over tiles, gaps, and pads — short press stays a tap). **Columns↔tables whitespace** lives inside `area_scroll` top pad (`floor_area_body` spacing 0) so that strip pans with the Area — not a dead parent gap. Print / view / seat-or-free icons on each card; active table = stronger border. Drawn Grid↔Layout map **removed** | Floor screen; `floor_area_strip`, `floor_area_body`, `pointer_floor_area_drag`, `floor_columns_for_area`, `FloorTile`, `floor_scroll` |
 | Frequent dishes as a menu group (like Bakery Cafe) | **Have 2026-10-27** — Frequent chip next to All items; config on that view (days + count; default 1 day / 24); empty state when no completed sales in the window | Menu window; `frequent_product_ids` |
 | ₹0 menu prices and ₹0 bills (complimentary / owner wish) | **Have 2026-10-27** — allowed by default; Settings → Zero-value sales can require a price above ₹0 | `allow_zero_sales` meta; finalize / Take payment |
 | Table cards that show elapsed time and running amount at a glance | **Have** — name, amount, status · minutes; long status wraps ≤2 lines then ellipsis; tall cards with clear bottom padding | `FloorTile`, Floor |
@@ -178,14 +179,14 @@ user needs — In / Later, in Khaynjo's own terms:
 | Orders and kitchen keep working with no internet, all day | **In by design** — local-first; the shop server on LAN is the hub | §2, P2/P3 |
 | KOT with station/category routing | **In (P1)** — `station_id` per menu item, tickets grouped per station | Send KOT, Kitchen |
 | Day close the owner trusts: tender totals, credit given/collected, item sales, profit view | **In** via Khaynjo's own books; depth over report count | Day book, Reports |
-| Recipe-level stock deduction, low-stock alerts | **In (2026-10-25)** — recipe; reorder; running-low. Expiry/batch alerts + PO + stock variance **In (2026-10-27)** on Inventory ops | `store_recipes.rs`, `store_ops.rs` |
-| Drawn floor-plan editor (shapes, X/Y positions) | **Removed from Floor chrome** — colour **grid** is the face (areas + waitlist + waiter filter **Have**; coursing hold/fire **Have** on Kitchen/Order) | Floor grid; `store_ops` |
-| Kitchen expediting: all-day item counts, fire/hold courses | **Have** — all-day counts; hold/fire; expo `/expo`; allergens on KOT; ageing + recall | Kitchen; `send_kot_filtered`, `fire_course` |
+| Recipe-level stock deduction, low-stock alerts | **In (2026-10-25)** — recipe; reorder; running-low. Expiry/batch alerts + PO + stock variance **In (2026-10-27)** on Inventory ops. Inventory **+ Stock** on an untracked item starts counting it (quantity 0, then the adjust) | `store_recipes.rs`, `store_ops.rs` (`AdjustStock`) |
+| Drawn floor-plan editor (shapes, X/Y positions) | **Removed** — colour **grid** is the face (areas + waitlist + waiter filter **Have**; coursing hold/fire **Have** on Kitchen/Order). Books still store `layout_x/y/w/h` for templates and older data | Floor grid; `store_ops` |
+| Kitchen expediting: all-day item counts, fire/hold courses | **Have** — all-day counts; Hold on an unsent line keeps it off Send and, with no course yet, puts it on course 1 so **Fire course** sends it; an explicit course stays; expo `/expo`; allergens on KOT; ageing + recall | Kitchen; Order desk; `set_line_held`, `send_kot_filtered`, `fire_course` |
 | Order desk: pick kitchen stations for unsent dishes + print order | **Have** — **Kitchen** multi-check dropdown (`StationCheckList`); drawn ☐/☑; ↑↓ reorder print priority among stations; tap applies / Don't use | Order ticket; `kot_station_*`, `kot_station_priority` |
 | Recover a missed kitchen slip after several Sends (include/exclude dishes) | **Have 2026-11-02** — on each **sent** line: **In print** / **Skip**; **Print selected again** builds recovery slips (REPRINT header, no prices, by station) for included dishes only — not a new Send; Reprint right; shop device (Clients directed to the counter). Hold remains for **unsent** only | `reprint_skip`; `reprint_open_kots`; Order desk |
 | Online delivery channels (aggregators) with payout reconciliation | **Partial** — **Have 2026-10-29** Local drop-file UX (`backups/import_aggregator_orders.json` → Settings → Schemes & sales); Net poll stub off by default; live SaaS **Skipped** (Cloud). Never gates counter | `store_ops` connectors |
 | Guests ordering from a QR at the table | **Have** on Server Wi‑Fi (`GET /t/{table}`); guests on mobile data **Skipped** until Cloud | `net.rs` public LAN |
-| The shop's own language, all day, on every screen | **In** — static UI fully translated in all 29 Kumkaj languages incl. Arabic/Urdu RTL alignment (vision §23) | `locale*.rs` |
+| The shop's own language, all day, on every screen | **In** — static UI fully translated in the full catalogue (115+ languages, 110 packs) incl. Arabic/Urdu RTL alignment (vision §23; `docs/WEBSITES.md`) | `locale.rs` |
 | Owner controls what non-owners **see** (screens, money, reports), not only what they may **do** | **Done 2026-10-27** — Team Floor/Kitchen chips; nav gates `can_access_*` (Books/Buy/DayClose/Reports for money). **2026-11-04:** job-first Team hire; Settings shell always for signed-in (**My PIN**); hire/edit only `can_manage_team`; own PIN on Client via LAN `/staff_pin`. **Person-driven Client:** Inventory/Branches/Team/shop Settings follow person caps on an extra till too; shop writes use `POST /books` (`BooksOp`); host-only remain pairing/firewall/extra tills/autostart/local backup path+restore | Team; [`KHAYNJO_CLIENTS_REQUIREMENTS.md`](KHAYNJO_CLIENTS_REQUIREMENTS.md) §A; `docs/DEV.md` § Staff rights / LAN |
 | Shop-narrowed pick-lists (units first; same pattern for areas, stations, tax rates, …) | **Done 2026-10-27** — units + areas/stations/tax On/Off in Settings; suggest lists filter | Settings; [`KHAYNJO_CLIENTS_REQUIREMENTS.md`](KHAYNJO_CLIENTS_REQUIREMENTS.md) §B |
 | Mark a table **Occupied** when guests sit, before any dish is punched | **Done 2026-10-27** — `FloorState::Seated` + seat/free without order | Floor; [`KHAYNJO_CLIENTS_REQUIREMENTS.md`](KHAYNJO_CLIENTS_REQUIREMENTS.md) §C |
@@ -242,12 +243,12 @@ internet (vision §20).
 | Favorites screen | **Removed 2026-10-24** — duplicated the order desk and confused staff | — |
 | Order screen: the menu in its own window (owner's request, 2026-10-25) | **Done** — one **+ Add dishes** button opens a window over the order: search (name, alias / short code, dish group; a short code typed exactly comes first, then every name match, then alias / group-only matches — owner 2026-11-14, `menu_images::name_then_alias_rank`; the results page must never hide while searching, `searching_never_hides_the_results_page`), the category tabs (All items + the shop's categories, ‹ › when they overflow) and the dishes as cards, as many per row as fit and **never fewer than two**. **Card (redesigned 2026-10-27):** the dish's photo fills the whole card (cut to the card's shape off the UI thread, `thumbs::ThumbKind::Card`); with no photo, a red card with the initials on a frosted plate. A dark wash at the foot carries the name (up to 2 lines) and the price, always on the same line on every card. A tap anywhere on the card adds one; once the dish is on the order a **− n +** pill shows at the top and the card gets a gold edge (− never takes back what the kitchen already has — that stays a reasoned cancel on the ticket). Sold out: dimmed, "Unavailable" in place of the price, taps add nothing. Rows sit 14 px apart. The window stays open for the next dish and says "On this order: 3 dishes · ₹180" under its title. Typing looks through every category (a tab tapped afterwards narrows the results); Done, Escape, Back or a tap outside closes it and the next opening starts fresh. What is on the order shows only on the ticket (the separate "On this order" tiles were removed: they repeated the ticket) | `menu_modal`, `ProductList`, `visible_products`, `open_menu_window` |
 | Billing screen: Dine In / Delivery / Take Away tabs, table button, category list, item tiles | **Done, redesigned 2026-10-23/24** (menu grid moved into the menu window above, 2026-10-25) — one page with one scroll (2026-10-24: two separately scrolling panes were rejected) — menu on top (search, category tabs with ‹ › chevrons, the first 3 rows of tiles + "Show all N dishes"), the order under it (lines + Send KOT left, bill + one-tap payment right). One segmented row Dine-in · Takeaway · Delivery · Counter. **Dine-in with no table opens the floor in "pick a table for this order · N items" mode**; a tap seats the order there with what was already punched and comes back (Back to order leaves it unseated). The ticket's table is a button: "Choose a table" / "D3 · Change table". Category chips (All + the shop's categories in use) above the grid; tiles are the button (tap = +1; since 2026-10-27 photo cards with a − n + pill, see the row above); as many across as fit (min 124 px). The ticket gets 1 : 1.25 of the width (a real bill pane). An empty ticket shows only its hint — no ₹0 totals, pay fields or Clear | `ProductCard`, `ProductList`, `pick_table_for_order`, Floor `floor_pick_bar` |
-| Order ticket that stays readable on a busy table | **Done, redesigned 2026-10-23; cart scroll 2026-11-01; selective KOT recovery 2026-11-02** — one compact row per dish: name · amount, then "2 × ₹250 · … · → station" with − qty + on lines not yet sent. Tap a row to open price, applied total, add-ons, note and Cancel / NC / Move (one row open at a time). **Hold** on unsent = skip next Send KOT. **In print / Skip** on sent = include/exclude for recovery paper (not a new Send). **Print selected again** (Reprint right) prints only included dishes, one slip per kitchen, marked REPRINT — shop device only. **Kitchen** station multi-check + ↑↓; Send KOT auto-print unchanged. Cart **expand-to-content** | `CartRow`, `CartList`, `reprint_skip`, `StationCheckList`, Order desk |
+| Order ticket that stays readable on a busy table | **Done, redesigned 2026-10-23; cart scroll 2026-11-01; selective KOT recovery 2026-11-02; live reload 2026-12-18** — one compact row per dish: name · amount, then "2 × ₹250 · … · → station" with − qty + on lines not yet sent. Tap a row to open price, applied total, add-ons, note and Cancel / NC / Move (one row open at a time). **Hold** on unsent = skip next Send KOT; Fire course then sends those held lines. A note or options still being typed stay across a reload (`keep_ticket_writing`). The extra till reloads the open table on every shop change; the shop device reloads the open Order ticket when another device writes (`BOOKS_CHANGED`). **In print / Skip** on sent = include/exclude for recovery paper (not a new Send). **Print selected again** (Reprint right) prints only included dishes, one slip per kitchen, marked REPRINT — shop device only. **Kitchen** station multi-check + ↑↓; Send KOT auto-print unchanged. Cart **expand-to-content** | `CartRow`, `CartList`, `reprint_skip`, `StationCheckList`, Order desk |
 | Settle: customer paid, return, tip | **Done** | Order desk |
 | Search by name / short code | **Done** — aliases double as short codes | Order desk search |
 | Bill & KOT format: header, GSTIN, FSSAI, footer | **Done** | Settings → Bill & KOT format |
 | Day end: cancellations, NC, tips | **Done** on the day close text | `day_close_summary` |
-| Branches | **Several restaurants on one install — owner decision 2026-12-05** (replaces the 2026-11-04 one-Server-per-install rule); in the working tree, not yet committed or released. Every restaurant is its own local Server with its own books — menu, prices, tables, staff, Owner PIN, printers, backups; nothing is shared and in-book branch switching stays hidden. Server Mode: none → create the first; one → open it; several → the server list (**Open** / **Remove** / **Create new server**). One restaurant is open at a time and only it answers on the LAN. A device (or OS user) per restaurant still works, and two restaurants trading at the same hour need two. Remove needs that restaurant's Owner PIN. Owner wipe: Settings → Backup (records / shop setup / screen prefs) acts on the open restaurant only; **Back up now** and the automatic backups sit beside its books | vision §5; `local_servers.rs`, `uninstall_wipe::run_for_books`; [`DEV.md`](../../../docs/DEV.md) § Branches |
+| Branches | **Several restaurants on one install — owner decision 2026-12-05** (replaces the 2026-11-04 one-Server-per-install rule). Every restaurant is its own local Server with its own books — menu, prices, tables, staff, Owner PIN, printers, backups; nothing is shared and in-book branch switching stays hidden. Server Mode: none → create the first; one → open it; several → the server list (**Open** / **Remove** / **Create new server**). One restaurant is open at a time and only it answers on the LAN. A device (or OS user) per restaurant still works, and two restaurants trading at the same hour need two. Remove needs that restaurant's Owner PIN. Owner wipe: Settings → Backup (records / shop setup / screen prefs) acts on the open restaurant only; **Back up now** and the automatic backups sit beside its books | vision §5; `local_servers.rs`, `uninstall_wipe::run_for_books`; [`DEV.md`](../../../docs/DEV.md) § Branches |
 | Sizes (Half/Full) | **Done — each size is an item of its own** (decided 2026-10-23): own UUID, price, photo, station, tax, stock, sold-out, area prices and short code, because each is sold, cooked, cancelled and reported on its own. Quick entry "Half=120, Full=200" on the item form creates "Paneer Tikka (Half)" / "(Full)" with the form's shared settings (not its area prices or short codes, which belong to one size); an optional **dish group** label ("Paneer Tikka") finds and totals them together — a label, never identity. Combos / BOGO / fixed combo **Done 2026-10-27** (components expand on Send KOT; combo price only) | Menu form; `Store::add_variant_items`, `Product::group_name`; day report "By dish group"; Settings → Schemes; `seat_fixed_combo` |
 | Area-wise prices (AC dearer) | **Done** — "AC=220, Parcel=210" on the item; a table in that area bills that price, others the item price; the grid shows the open table's price | Menu form; `Product::price_in_area` |
 | Menu timings / happy hour | **Done 2026-10-27** — windows on the item (`Mon-Fri 07:00-11:00`, `HappyHour 17:00-19:00=150`); desk uses `price_now` / hides outside visibility windows | Menu form; `Product::schedule_json` |
@@ -265,11 +266,12 @@ internet (vision §20).
 
 Khaynjo’s static UI — every label, heading, button, placeholder,
 hint, and the setup / lock / onboarding screens — ships fully
-translated in the 29 Kumkaj languages (list and doctrine: vision
-§23). The dictionary is Khaynjo’s own copy (`src/locale.rs`,
-`src/locale_chrome.rs`), diverged from Moklanjo’s; the
-`shipped_languages_translate_chrome` test fails if any key would fall
-back to English in any shipped language, so new labels land with all
+translated in the full catalogue (**115+ languages**, 110 packs;
+list and doctrine: `docs/WEBSITES.md` § Language catalogue). The
+dictionary is Khaynjo’s own copy (`src/locale.rs` +
+`translations/<code>.tsv`). The
+`every_catalogue_language_translates_every_key` test fails if any
+key is missing from a pack, so new labels land with all
 translations. First launch follows the device language; afterwards
 the saved per-device choice wins
 (`local_servers::{load,save}_app_language`). Guest- and owner-typed
@@ -521,8 +523,9 @@ the first build broke and must not break again:
   name, for the scan), UDP `KHAYNJO_DISCOVER?` broadcast →
   `{app, venue, port}`. Snapshots carry `running_orders`. Person caps
   drive Client chrome; Server stays sole writer (`docs/DEV.md` § LAN).
-- Floor/Kitchen peers show only when the venue runs tables & kitchen
-  (`creates_kot()`); unlock returns each person to the item they last had
+- Khaynjo always runs the Restaurant venue (tables + KOT). Floor/Kitchen
+  peers follow Team rights and Settings → Sidebar (hide Floor / Kitchen);
+  unlock returns each person to the item they last had
   selected on this device (first time: the first item they may open; never
   a fixed Day book) — Day book hub rows and money sections use the same
   rights as nav (DEV.md § Staff rights vs chrome).

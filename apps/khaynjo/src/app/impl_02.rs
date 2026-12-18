@@ -3029,18 +3029,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             {
                 self.ui.label(cx, id).set_text(cx, text);
             }
-            // Floor is grid-only — no Grid/Layout tabs.
-            {
-                let mut st = app_state().lock().unwrap();
-                st.floor_view_layout = false;
-                st.floor_layout_sel = None;
-            }
-            // No separate "active table" strip — the tile border already marks focus;
-            // print / view / open live on each card.
-            self.ui.view(cx, ids!(floor_toolbar)).set_visible(cx, false);
             self.ui.widget(cx, ids!(floor_list)).set_visible(cx, true);
-            self.ui.widget(cx, ids!(floor_layout_list)).set_visible(cx, false);
-            self.ui.view(cx, ids!(floor_layout_editor)).set_visible(cx, false);
         }
         // Team: who is being edited, and their rights (draft until Save).
         // Hire/edit block only for can_manage_team; My PIN card always stays.

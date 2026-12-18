@@ -310,7 +310,7 @@ POS, F = free/open source).
 | Split bill by items | I, G | **Have** (to a companion table) | LAN | — |
 | **Split by seat / evenly by N** | G (Square, Toast) | **Have** | Local | `seat_no` on lines; Split evenly / Split by seat → companion bills |
 | Move / merge tables, move items | I, G | **Have** | LAN | — |
-| **Coursing: hold / fire** | G | **Have** | LAN | Held lines never print; Fire course sends only that course; fixed-combo components stay held until combo KOT |
+| **Coursing: hold / fire** | G | **Have** | LAN | Held lines never print on Send; Hold with no course gets course 1; Fire course sends only that course; fixed-combo components stay held until combo KOT |
 | Customer-facing display (order + total + UPI QR) | G, some I | **Have** | Local / LAN | Counter UPI QR modal + LAN `GET /display` (lines, total, UPI data-URI when paying); **Have 2026-10-29** optional stamp + static payment QR masters on the same face |
 | Integrated card terminals / payment links | G (processor-led), I | **Partial** (manual tender default; optional outbox stub) | Net | `enqueue_card_terminal` / payment-link outbox; never required for counter |
 | E-bill by SMS / WhatsApp | I | **Have** (queue / WhatsApp); SMS drain **Planned** | Local SIM gateway / Net for WhatsApp / optional Cloud SMS | Sales → Share WhatsApp (`wa.me`); SMS → `notify_outbox`. Delivery plan: [`SMS_MESSAGING.md`](../../../docs/SMS_MESSAGING.md) |
@@ -321,7 +321,7 @@ POS, F = free/open source).
 |---|---|---|---|---|
 | Areas, tables, colour states, minutes and amount | I, G | **Have** | LAN | — |
 | Parcel as a table area | I (Petpooja) | **Have** | LAN | — |
-| **Drawn floor-plan editor** (shapes, positions, seats, multiple floors) | G, F (Odoo, Square, Lightspeed) | **Removed from Floor chrome** — product face is the colour **grid** (large responsive tiles). Layout APIs may remain unused | Local | Prefer grid; see [`KHAYNJO.md`](KHAYNJO.md) Floor |
+| **Drawn floor-plan editor** (shapes, positions, seats, multiple floors) | G, F (Odoo, Square, Lightspeed) | **Removed** — product face is the colour **grid** (large responsive tiles). Books still keep `layout_x/y/w/h` for templates and older data; Floor does not draw them | Local | Prefer grid; see [`KHAYNJO.md`](KHAYNJO.md) Floor |
 | Server sections, colour by waiter | G (TouchBistro) | **Have** | LAN | `set_table_waiter`; Floor filter by waiter name |
 | Reservations | I, G (often add-on) | **Have** | LAN | — |
 | **Waitlist** with quoted wait time | G | **Have** | LAN | Floor waitlist: name, party, quoted mins → seat/cancel |
@@ -387,7 +387,7 @@ POS, F = free/open source).
 | Hardware freedom | iPad-only for TouchBistro, Lightspeed, Revel; branded handhelds for Toast/Clover | **Have**: Windows, Linux, Android, any mix | Cheap Android tablets as captain devices |
 | Same features on every device | Petpooja mobile lacks desktop features | **Have** (one codebase) | — |
 | No contract, no processor lock-in, no per-terminal fee | Rare (Loyverse free tier) | **Have** (free local) | — |
-| Languages | Mostly English; Petpooja has Indian languages for items | **Have**: 29 languages incl. Gujarati and RTL | — |
+| Languages | Mostly English; Petpooja has Indian languages for items | **Have**: 115+ catalogue languages incl. Gujarati and RTL | — |
 | Owner holds the data, daily backups | Vendor cloud | **Have** | — |
 
 ---
@@ -426,7 +426,7 @@ Every item that could ship **without Kumkaj Cloud** from the earlier
 | 11 | **QR table ordering over restaurant Wi‑Fi** | **Have** (LAN); Cloud mobile-data **Skipped** | LAN |
 | 12 | **Pay at table** (rights-gated) | **Have** | LAN |
 | 13 | **Time clock and tip pooling** | **Have** | Local |
-| 14 | **Drawn floor layout** (Grid ↔ Layout; editor + auto-pack) | **Removed from Floor chrome** (grid tiles are the face) | Local |
+| 14 | **Drawn floor layout** (Grid ↔ Layout; editor + auto-pack) | **Removed** — Floor is the colour grid; books still keep `layout_x/y/w/h` for templates and older data | Local |
 | 15 | **One-tap WhatsApp bill, SMS outbox** | **Have** (queue); SMS gateway / Cloud SMS **Planned** | Local / Net / Cloud SMS |
 | 16 | Allergen tags; gift vouchers; bulk menu price edit | **Have** | Local |
 

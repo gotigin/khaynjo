@@ -3837,40 +3837,6 @@ script_mod! {
         }
     }
 
-    // Drawn floor: each table at layout_x/y with layout_w/h (Overlay + margin).
-    mod.widgets.FloorLayoutListBase = #(FloorLayoutList::register_widget(vm))
-    mod.widgets.FloorLayoutList = set_type_default() do mod.widgets.FloorLayoutListBase{
-        width: Fill height: Fit
-        canvas := View{
-            width: Fill height: Fit
-            flow: Overlay
-            t0 := FloorTile{}
-            t1 := FloorTile{}
-            t2 := FloorTile{}
-            t3 := FloorTile{}
-            t4 := FloorTile{}
-            t5 := FloorTile{}
-            t6 := FloorTile{}
-            t7 := FloorTile{}
-            t8 := FloorTile{}
-            t9 := FloorTile{}
-            t10 := FloorTile{}
-            t11 := FloorTile{}
-            t12 := FloorTile{}
-            t13 := FloorTile{}
-            t14 := FloorTile{}
-            t15 := FloorTile{}
-            t16 := FloorTile{}
-            t17 := FloorTile{}
-            t18 := FloorTile{}
-            t19 := FloorTile{}
-            t20 := FloorTile{}
-            t21 := FloorTile{}
-            t22 := FloorTile{}
-            t23 := FloorTile{}
-        }
-    }
-
     mod.widgets.KitchenListBase = #(KitchenList::register_widget(vm))
     // Page owns scroll; only on-screen KOT cards draw (bug 6c — full-height
     // PortalList froze Android on every touch-move redraw).
@@ -8063,28 +8029,6 @@ script_mod! {
                                 floor_help := InfoHelp{
                                     tip: "Tap a table to open its order. Icons on the card: seat · free · bill · print · view. Active table uses a stronger border."
                                 }
-                                // Kept hidden — tile border marks the active table; icons are on the card.
-                                floor_toolbar := RoundedView{
-                                    width: Fill height: Fit
-                                    visible: false
-                                    padding: Inset{left: 12. right: 12. top: 10. bottom: 10.}
-                                    flow: Right spacing: 10
-                                    align: Align{x: 0.0 y: 0.0}
-                                    draw_bg.color: #xFFF6EE
-                                    draw_bg.border_radius: 14.
-                                    draw_bg.border_size: 1.
-                                    draw_bg.border_color: #xE3D3C8
-                                    // Wrap — never crop a long table name beside the icons.
-                                    floor_tb_name := WrapLabel{
-                                        width: Fill
-                                        body: ""
-                                        font_color: #x260B08
-                                        font_size: 15.
-                                    }
-                                    floor_tb_print := FloorTileIconBtn{text: "\u{f02f}"}
-                                    floor_tb_view := FloorTileIconBtn{text: "\u{f06e}"}
-                                    floor_tb_open := FloorTileIconBtn{text: "\u{f07c}"}
-                                }
                                 floor_bill_view := RoundedView{
                                     width: Fill height: Fit
                                     visible: false
@@ -8460,39 +8404,6 @@ script_mod! {
                                         width: Fill height: Fit
                                         padding: Inset{bottom: 8.}
                                         floor_list := mod.widgets.FloorList{}
-                                    }
-                                }
-                                // Drawn-layout editor removed from Floor chrome —
-                                // widgets kept off-screen so old ids still resolve.
-                                floor_layout_list := mod.widgets.FloorLayoutList{visible: false}
-                                floor_layout_editor := View{
-                                    width: Fill height: Fit
-                                    flow: Down spacing: 8
-                                    visible: false
-                                    floor_layout_edit_heading := WrapLabel{
-                                        body: "Layout"
-                                        font_color: #x260B08
-                                        font_size: 15.
-                                    }
-                                    FormFieldRow{
-                                        layout_x_input := FieldInput{empty_text: "X"}
-                                        layout_y_input := FieldInput{empty_text: "Y"}
-                                    }
-                                    FormFieldRow{
-                                        layout_w_input := FieldInput{empty_text: "W"}
-                                        layout_h_input := FieldInput{empty_text: "H"}
-                                    }
-                                    View{
-                                        width: Fill height: Fit
-                                        flow: Down spacing: 8
-                                        layout_nudge_left := NavBtn{text: "← 20"}
-                                        layout_nudge_right := NavBtn{text: "→ 20"}
-                                        layout_nudge_up := NavBtn{text: "↑ 20"}
-                                        layout_nudge_down := NavBtn{text: "↓ 20"}
-                                    }
-                                    ActionStack{
-                                        layout_save := StackPrimaryBtn{text: "Save layout"}
-                                        layout_open := StackLightBtn{text: "Open table"}
                                     }
                                 }
                                 // Secondary Floor tools — collapsed by default so
@@ -13203,7 +13114,7 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                 flow: Down spacing: 14
                                 padding: Inset{left: 22. right: 22. top: 16. bottom: 120.}
                                 inventory_help := InfoHelp{
-                                    tip: "Type the item name (part of it is enough), a quantity, then adjust. Items that are not counted yet need Start tracking once."
+                                    tip: "Type the item name (part of it is enough), a quantity, then adjust. + Stock starts counting an item that is not counted yet."
                                 }
                                 FormCard{
                                     mod.widgets.ComboField{field: "inv_item"

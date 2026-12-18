@@ -2422,16 +2422,6 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.ui.text_input(cx, ids!(branch_name_input)).set_empty_text(cx, s("new_branch_name_ph"));
         self.ui.text_input(cx, ids!(branch_code_input)).set_empty_text(cx, s("short_code_ph"));
         self.ui.widget(cx, ids!(order_help)).set_text(cx, &plain_display_text(&s("order_help")));
-        self.ui.text_input(cx, ids!(layout_x_input)).set_empty_text(cx, s("floor_layout_x"));
-        self.ui.text_input(cx, ids!(layout_y_input)).set_empty_text(cx, s("floor_layout_y"));
-        self.ui.text_input(cx, ids!(layout_w_input)).set_empty_text(cx, s("floor_layout_w"));
-        self.ui.text_input(cx, ids!(layout_h_input)).set_empty_text(cx, s("floor_layout_h"));
-        self.ui.button(cx, ids!(layout_save)).set_text(cx, &s("floor_layout_save"));
-        self.ui.button(cx, ids!(layout_open)).set_text(cx, &s("floor_layout_open"));
-        self.ui.button(cx, ids!(layout_nudge_left)).set_text(cx, &s("floor_layout_nudge_left"));
-        self.ui.button(cx, ids!(layout_nudge_right)).set_text(cx, &s("floor_layout_nudge_right"));
-        self.ui.button(cx, ids!(layout_nudge_up)).set_text(cx, &s("floor_layout_nudge_up"));
-        self.ui.button(cx, ids!(layout_nudge_down)).set_text(cx, &s("floor_layout_nudge_down"));
         self.ui.widget(cx, ids!(floor_add_heading)).set_text(cx, &plain_display_text(&s("add_a_table")));
         self.ui.button(cx, ids!(area_new_add)).set_text(cx, &s("add_area"));
         self.ui.text_input(cx, ids!(area_new_input)).set_empty_text(cx, s("area_new_ph"));

@@ -1,7 +1,5 @@
 # Japanese — 日本語 (ja). One key<TAB>text per line, in en() order; keep {placeholders}.
-app_tagline	レストランの注文、キッチン、帳簿。無料オフライン。
 unlock	ロック解除
-pin_hint	オーナーPINは0000から始まります
 sell	注文
 buy	仕入
 books	日次帳簿
@@ -22,15 +20,12 @@ reports_balance_sheet	貸借対照表
 reports	レポート
 refresh	更新
 undo	元に戻す
-start_tracking	在庫管理開始
 stock_minus	− 在庫
 stock_plus	+ 在庫
 settle_cash	現金で精算
 settle_card	カードで精算
 items	メニューと品目
 nav_items	メニュー
-more	その他
-your_items	あなたのメニュー
 items_help	品目をタップして編集。「新しい品目」 でフォームがクリアされます。料理を検索するか、独自の名前と写真を入力し、価格を設定（0 可）してから「追加」。記録済みの売上は請求時の名前を保ちます。
 add_item	品目を追加
 new_item	新しい品目
@@ -48,21 +43,16 @@ upi	UPI
 card	カード
 credit	取引先
 clear	クリア
-ready_to_sell	帳簿の準備OK
 today_prefix	今日
-today_mid	今日
 owed	未収
-round_word	端数
 back	戻る
 sold_out	売切
 restock	再入荷
 not_tracked	未管理
 in_stock	在庫
 marked_sold_out	売切表示
-add_upper	追加
 na	なし
 qty	数量
-unit_at	単価
 actual	実際
 applied	適用
 note_ph	メモ（任意）
@@ -112,7 +102,6 @@ bill_line_cashier	レジ係
 bill_meta_empty_help	空のとき
 bill_meta_empty_always	常に表示
 bill_meta_empty_omit	空なら省略
-bill_meta_empty_tip	「常に表示」は値がないときラベルだけを印字します（例：名前：）— 空欄のゲスト伝票に便利です。「空なら省略」は行を出しません。
 bill_custom_add	行を追加
 bill_custom_remove	削除
 bill_custom_line	カスタム行
@@ -184,17 +173,13 @@ kot_station_cleared	ステーションを {n} の料理 (複数可) から解除
 kot_station_needed	先に厨房ステーションを選択してください
 kot_station_not_allowed	厨房の使用が許可されていません：{station}
 kot_station_none	厨房のステーションはまだありません — 「厨房」または「セットアップ → 領域 · ステーション」の下に追加してください
-pos_tab_items	追加済み
-pos_tab_payment	支払い
 hold_send	ホールド
 hold_send_on	保留中
 hold_send_meta	保留中 — この KOT ではありません
 station_remove	ステーションを削除
 station_remove_ph	リスト内のステーションをタップして削除します
 station_removed	ステーションが削除されました：{name}
-settings_hub_title	設定
 settings_hub_help	一度に一つの項目を開きます — スクロールが減り、選びやすくなります。
-settings_back	戻る
 settings_sec_language	言語と通貨
 settings_sec_country	国と税
 settings_sec_tills	追加レジと支店
@@ -267,22 +252,13 @@ diag_bundle_saved	診断データのコピーを {path} に保存しました
 diag_bundle_failed	診断データのコピーの保存に失敗しました — もう一度お試しください
 diag_clear	デバッグログをクリア
 diag_cleared	デバッグログがクリアされました
-sidebar_settings	サイドバー
 sidebar_settings_help	サイドレールと同じアイコン。行をドラッグして順序を変更します。スイッチを切り替えて表示または非表示にします。設定とロックは常にバーに表示されます。
 sidebar_always_on_short	常時表示
-sidebar_back_settings	戻る
-sidebar_shown	表示中
-sidebar_hidden	非表示
-sidebar_always_on	バー常時表示
-sidebar_shown_hint	サイドレールまたは下部タブに表示
-sidebar_hidden_hint	バーから非表示
 sidebar_menu_items	メニューとアイテム
 sidebar_enable_all	すべて有効化
 sidebar_disable_all	すべて無効化
 sidebar_order_saved	サイドバーの注文が保存されました
 sidebar_visibility_saved	サイドバーの表示設定が保存されました
-amounts_hide	非表示
-amounts_show	表示
 counter	カウンター
 dine_in	店内
 takeaway	テイクアウト
@@ -290,16 +266,11 @@ order	注文
 tables	テーブル
 kitchen	厨房
 sales	売上
-sales_refunds	売上と返金
 day_close	日次締め
 reports_expenses	レポートと経費
 nav_reports	レポート
 nav_settings	設定
 nav_lock	ロック
-no_sale_yet	まだ売上なし
-favorites	お気に入り
-favorites_help	よく売るアイテムを、あなたのログイン用に保存。一つを請求に追加するか、下の全アイテムからリストを作成してください。
-your_favorites	あなたのお気に入り
 all_items	すべてのアイテム
 frequent	よく出す
 added_items	追加済み
@@ -320,8 +291,6 @@ floor_areas_help	エリアはフロアの部屋・区画（Dine In、Parcel、AC
 area_new_ph	新しいエリア/部屋（例: AC, Garden）
 add_area	エリアを追加
 area_added	エリア「{name}」準備完了 — テーブルを追加
-no_favorites	お気に入りはまだありません — 下のリストからアイテムを追加してください。
-add_to_bill	請求に追加
 added	追加済み
 owes_word	未払い
 selected_word	選択済み
@@ -338,21 +307,12 @@ kot_cancelled	キャンセル
 kot_start_btn	開始
 kot_mark_ready	準備完了にする
 kot_done_btn	完了
-table_free	空席 — タップして注文を開始
-start_order	注文を開始
-open_bill	請求を開く
-collect_payment	支払いを受け取る
-table_running	進行中
 payment_pending	支払い待ち
-collect_at_counter	カウンターで受け取る
 inventory	在庫
-inventory_stock	在庫と棚卸
 branches	店舗
-branches_org	店舗と組織
 credit_customers	掛売客
 customer_name_ph	取引先名
 new_customer_ph	新規取引先名
-item_name_ph	品目名（例：Masala Dosa）
 item_price_ph	価格
 start_template	商品
 team	チーム
@@ -360,33 +320,24 @@ team_pins	チームとPIN
 my_pin_settings	自分のPIN
 settings_hub_help_my_pin	この端末にサインイン中の人の解除PINを変更します。
 team_self_help	解除PIN（と任意のログインパスワード）は本人だけが変更できます。別の画面や権限が必要ならオーナーに頼んでください。
-backup_settings	バックアップと設定
-lock_app	ロック
 pick	選ぶ
-select	選択
 advance	前受金
 owner	オーナー
 staff	スタッフ
 photo	写真
-auto	自動
-prev	前へ
-next	次へ
 ok	OK
 this_shop	サーバーモード
 extra_till	クライアントモード
 off	オフ
-tables_kitchen	テーブルとキッチン
 server	サーバー
 client	クライアント
 language_currency	言語と通貨
 language	言語
-choose_language	言語を選んでください
 language_setup_hint	この端末の言語に従うか、自分で選んでください。
 lang_follow_platform	端末の言語を使う
 lang_pick_user	選んだ言語を使う
 lang_platform_now	現在の端末の言語
 selected_language	選択中
-continue	続ける
 this_device	この端末
 device_use_q	この端末はどう使いますか？
 choose_server	サーバーを選ぶ
@@ -400,7 +351,6 @@ owner_pin_remove_server	このサーバーを削除するには オーナー PIN
 device_setup_help	この端末は店舗（サーバー）にも追加レジ（クライアント）にもできます。一方を開いても他方は消えません。ペア済みのクライアントは店舗を覚えます。再起動のたびにペアリングコードは不要です。サーバーがまだないとき、「バックアップを復元」 で選んだファイルから帳簿を開きます（設定の復元と同じ確認）。
 app_template_heading	店舗テンプレート
 app_template_blurb	最初のメニューを選んでください。スキップすると空の店のままです。
-app_template_apply	テンプレートを取り込む
 app_template_skip	後ほどスキップします
 app_template_status	サーバーの準備完了 — テンプレートを取り込むか、スキップしてください
 app_template_importing	{title} を適用中…
@@ -408,12 +358,10 @@ app_template_downloading	テンプレートをダウンロード中…
 app_template_download_progress	ダウンロード中… {p}% ({d} / {t})
 app_template_download_paused	もう一度インポートすると再開します — 完了したファイルは保持されます
 app_template_public_hdr	テンプレート
-app_template_private_hdr	プライベートテンプレート
 app_template_public_hint	一覧を読み込むにはこの部分を開きます（インターネットは一度必要）。
 app_template_code_not_found	テンプレートが見つかりません
 app_template_need_internet	テンプレートのダウンロードにはインターネットが必要です
 app_template_import_selected	選択したものを取り込む
-app_template_check_code	コードを確認
 app_template_import	取り込む
 app_template_from_device	この端末から取り込む
 app_template_from_device_help	template.json が入ったフォルダーを選んでください（shop_defaults.json があればそれも）。
@@ -487,8 +435,6 @@ lan_pages_heading	Wi‑Fiのゲストページ
 lan_pages_help	店のWi‑Fiではお客様向けページが使えます：表示ボード、呼び出し番号、エキスポ、キオスク、テーブルQR、ご意見。モバイル通信のお客様には後日 Cloud が必要です。カード端末／支払いリンクはネット接続時のオプションで、レジを止めることはありません。
 diag_send_heading	この端末の外へ共有
 kot_dest_heading	厨房ステーション
-optional_login_heading	任意のログイン
-rights_heading	権限
 ops_panel	ローカル業務
 crm_heading	ゲストとメッセージ
 crm_help	誕生日・ロイヤルティ・休眠・上位ゲスト — SMS または WhatsApp の intent 待ち。メッセージに {name} と {points}。オーナーが送信をタップ。勝手に一斉送信しません。
@@ -519,24 +465,8 @@ fire_course	コースを出す
 hold_item	ホールド
 waiter_call	店員を呼ぶ
 waitlist_add	ウェイティングに追加
-floor_view_grid	グリッド
-floor_view_layout	レイアウト
-floor_layout_x	X
-floor_layout_y	Y
-floor_layout_w	W
-floor_layout_h	H
-floor_layout_save	レイアウトを保存
-floor_layout_open	テーブルを開く
-floor_layout_edit	レイアウト編集
-floor_layout_pick	テーブルをタップしてレイアウトを編集
-floor_layout_saved	テーブルのレイアウトを保存しました
-floor_layout_nudge_left	← 20
-floor_layout_nudge_right	→ 20
-floor_layout_nudge_up	↑ 20
-floor_layout_nudge_down	↓ 20
 sibling_pickers_help	単位と同じ On/Off — エリア・ステーション・税率を日常ピッカーから隠す。パック既定は残る。
 bulk_price_apply	一括価格を適用
-card_terminal_optional	カード端末／支払いリンク（ネットがあれば任意）
 copy_report	レポートをコピー
 counted_cash_ph	レジ内の実査現金
 country_tax	国と税
@@ -544,19 +474,14 @@ tax_chrome	レジの税表示ラベル
 tax_chrome_help	オフにすると、注文デスクで GST/税の見積もり行と税込み価格のプレースホルダーを隠します。税率と国・税の設定は残ります — ラベルはいつでも再びオンにできます。一部の店舗テンプレートはこれをオフにして始まります。
 tax_chrome_on	表示
 tax_chrome_off	非表示
-tax_chrome_saved_on	レジの税表示ラベル
-tax_chrome_saved_off	レジの税表示ラベルを非表示
 tax_invoice_till	レジの課税請求書
 tax_invoice_help	オフにすると、伝票は現金メモのみになり、注文デスクの「税請求書 / 現金メモ」ボタンが隠れます。一部の店舗テンプレートはこれをオフにして始まります — 税請求書を再び選ぶには、いつでも「表示」をオンにしてください。
 tax_invoice_on	表示
 tax_invoice_off	非表示
-tax_invoice_saved_on	レジの課税請求書
-tax_invoice_saved_off	課税請求書を非表示 — 現金メモのみ
 pay_methods	決済方法
 pay_methods_help	「支払いを受ける」に表示するボタン。現金は常に残ります。一部の店舗テンプレートは現金のみで始まります — ここで UPI / カード / 掛け / 分割を再びオンにしてください。
 create_backup	バックアップ作成
 credit_limit_heading	与信限度（選択／指定の取引先）
-day_close_summary	日次締め概要
 delete_party	選択した取引先を削除
 delivery	デリバリー
 done_open_books	完了 — 帳簿を開く
@@ -564,7 +489,6 @@ drawer_count	レジ実査（任意）
 expense_heading	経費
 export_day	当日分をエクスポート
 extra_note_bill_ph	この請求／売上への追加メモ
-extra_note_expense_ph	前回の経費への追加メモ
 extra_tills_heading	追加レジ
 other_devices_help_heading	他のデバイスを設定
 other_devices_help	この端末（サーバー）で：追加レジ → 追加レジを許可。ペアリングコードと Wi‑Fi アドレスを控えてください。「他のデバイスの接続を許可」が出たら押します。パソコンでは「このパソコンで開始」を押します。他の各端末では：アプリを入れ、クライアントモードを選び、店のサーバーを探す（またはアドレス入力）、コードを入れて今すぐペアリング。Wi‑Fi が切れても注文は端末に残り、サーバーが応答すると送られます。 厨房プリンターはサーバーで設定します（「設定」 → 「プリンター」）— 追加レジは KOT をそこに送ります。
@@ -574,12 +498,10 @@ import_day	当日分をインポート
 import_items_csv_plain	品目CSVをインポート…
 import_parties_csv	取引先CSVをインポート…
 item_name	品目名
-kitchen_printing	キッチン印刷
 login_id_ph	ログインID
 mark_cleared	クリア済みにする
 new_party_clear	新規取引先（フォームをクリア）
 new_party_kind_supplier_ph	新規取引先の種類（仕入先）
-next_country	次の国
 next_order	次の注文（受付をクリア）
 nav_drafts	下書き
 park_draft	下書きに保留
@@ -613,8 +535,6 @@ pay_ap_cash	APを現金で払う
 pay_ap_heading	当社が支払う分（AP）
 pay_ap_upi	APをUPIで払う
 pay_selected_heading	選択分を支払い（債務精算／前受）
-pick_from_items	当店の品目から選ぶ
-prev_country	前の国
 print_open	印刷／開く
 reason_amend_ph	修正／取消／返金の理由
 reason_note_ph	理由／メモ（廃棄、棚卸…）
@@ -647,14 +567,10 @@ history_after_hours	営業時間後
 history_hours_ph	時間数（1–168、デフォルト 4）
 history_hours_save	時間を保存
 history_clear_now	今すぐ履歴をクリア
-history_cleared	取引履歴がクリアされました — セットアップは保持されています
-history_retention_saved	履歴のクリア設定が保存されました
 history_hours_saved	履歴時間の設定が保存されました
-history_owner_only	履歴をクリアするには所有者または管理者のみが許可されます
 rollup	集計
 save_brand	ブランドを保存
 save_business_id	事業者IDとサービス%を保存
-save_business_name	事業者名を保存
 save_features	保存
 save_features_named	{name} を保存
 save_features_ok	{name} の設定を保存しました
@@ -671,13 +587,8 @@ start_fresh	最初から始める
 stop_extra_tills	追加レジを停止
 floor_cols_ph	列数
 floor_cols_fit	画面に合わせる
-floor_cols_fit_sub	{n}個入る
-floor_cols_fits	収まる
-floor_cols_scroll	横スクロール
 floor_cols_min	列数：1以上 — 空欄なら画面に合わせます
 floor_zoom_auto	自動
-floor_zoom_out	縮小
-floor_zoom_in	拡大
 backup_auto	毎日自動バックアップ · 前回 {when} · 直近14日分を {dir} に保存。
 backup_auto_none	毎日自動バックアップ — 最初の分はまもなく行います。
 backup_copy_to	コピーは {dir} にも保存します。
@@ -694,7 +605,6 @@ copy_pair_code	ペアリングコードをコピー
 new_pair_code	新しいペアリングコード
 pair_finishing	ペアリング完了中… 店舗の帳簿を適用しています
 pair_opening	レジを開いています…
-pair_copied	ペアリングコードをコピーしました
 kot_waiting	送信待ち
 lan_offline_waiting	オフライン · {n} 件待機中
 lan_connecting	店に接続中…
@@ -709,13 +619,11 @@ firewall_waiting	管理者の確認を待っています…
 lan_join_help	ほかのデバイスをこの端末につなげられます — ペアリングコード {code}。もう一方のデバイスでクライアントモードを選び、「店のサーバーを探す」を押すか、このアドレスを入力: {addr}
 lan_pair_status	Wi‑Fi {addr}
 lan_join_help_no_addr	アドレスを設定するには、このデバイスを Wi‑Fi に接続してください
-lan_no_address	このデバイスにはまだ Wi‑Fi アドレスがありません — 店の Wi‑Fi に接続してください。
 lan_not_listening	現在デバイスを受け付けていません — 別のプログラムがポート {port} を使っている可能性があります。アプリを再起動してください。
 lan_tills_off	追加レジはオフです。この店の帳簿はこのデバイスにあります。別のデバイスでも注文や会計をするなら、追加レジを許可してください。
 paired_with	{url} の店とペアリング済み
 not_paired	未ペアリング — 店のサーバーに接続してください。
 choose_device_use	サーバー、クライアント、またはバックアップの復元を選んでください。
-paired_note	ペアリング済み。ロック解除して販売するか、更新で店の最新情報を取得します。
 last_update_at	店からの最終更新: {time}。
 pair_intro	サーバーを探すか、アドレスとペアリングコードを入力してください。
 pair_resume_hint	すでにペアリング済みです — 店舗の PIN を入力するか、別の店舗とペアリングするには「この店舗を忘れる」をタップしてください。
@@ -729,43 +637,20 @@ clock_off	この端末の時計は店のサーバーと {min} 分ずれていま
 printers_heading	この端末のプリンター
 printers_help	プリンターを一度ずつ追加し、伝票と各厨房の印刷先を選びます。リストの先頭から試し、失敗したら次へ。経路が空＝その機能は印刷しません。対象は空（既定）、システム名、またはネットワークアドレス（例: 192.168.1.50）。機器ごとにプリンターを保持します。
 printers_host_only	プリンターは店舗端末（Server）で設定します。このレジは伝票とKOTをそちらへ送ります — 検索 / 追加 / 割り当ては Server のままです。テストページと伝票サイズは Server へ行きます。
-printers_find_heading	プリンターを探す
-printers_find_tip	検索はこの端末をスキャンして一覧を更新します。システムプリンターが先；ネットワークスキャンはバックグラウンドで続くことがあります。
-printers_pool_heading	1. お使いのプリンター
-printers_pool_tip	検索はこの端末をスキャンして一覧を更新します。
 printers_pool_empty	(まだありません — 下で追加)
-printers_routes_help	オペレーティングシステムが既に認識しているプリンターを探します。「伝票＆KOT形式」で伝票と各厨房に割り当てます。
 printer_assign_dd	{place} のプリンターを選ぶ
 printer_assign_pick	実プリンターを選択
 printer_profile_heading	レイアウト
-printer_send_heading	配信
 vp_delivery_heading	配信
 vp_delivery_help	この仮想プリンターの送信方法 — OS文書、生バイト、またはESC/POS。伝票内容（文字サイズ・折り返し・余白）は伝票/KOT形式で決まり、ここでは決めません。
-vp_type_size_heading	文字サイズ
-vp_wrap_heading	折り返し幅
-vp_margin_heading	余白
 vp_delivery_spooler	OS文書（システムスプーラー）
 vp_delivery_escpos	ESC/POSサーマルコマンド
 virtual_printer_new	新しい仮想プリンター
 virtual_printer_selected	「{name}」を編集中 — 一覧の別項目をタップして切替
-virtual_printer_tap_list	一覧の仮想プリンターをタップして編集
 config_layout_portrait	縦
 config_layout_landscape	横
 config_send_os	システムスプーラー
 config_send_escpos	ESC/POS
-profiles_heading	レイアウト
-profiles_empty	（レイアウトはまだありません）
-profile_builtin	内蔵
-profile_custom	カスタム
-profile_name_ph	レイアウト名
-profile_new	新しいレイアウト
-profile_delete	レイアウトを削除
-profile_created	レイアウトを作成しました
-profile_deleted	レイアウトを削除しました
-profile_builtin_keep	内蔵レイアウトは削除できません
-config_saved	更新しました
-config_selected	「{name}」を選択
-printer_output_heading	仮想プリンター
 virtual_printers_heading	仮想プリンター
 virtual_printers_empty	仮想プリンターはまだありません — 下で値を設定して保存。いくつかできたら一覧をタップして編集。
 virtual_printer_name_ph	仮想プリンター名（任意）
@@ -777,53 +662,17 @@ virtual_printer_deleted	仮想プリンター「{name}」を削除しました
 virtual_printer_updated	仮想プリンターを更新しました
 virtual_printer_updated_named	仮想プリンター「{name}」を更新しました
 virtual_draft_layout	次の仮想プリンター用の値を設定しました
-virtual_draft_send	次の仮想プリンター用の値を設定しました
 virtual_need_real	先に実プリンターを選択してください
 virtual_need_select	削除する仮想プリンターを選択してください
 real_printer_selected	実プリンター: {name}
-station_group_heading	仮想プリンター
-station_group_apply	仮想プリンターを削除
-station_group_applied	削除しました
-station_group_empty	仮想プリンターを選択してください
-station_group_name_ph	仮想プリンター名（任意）
-station_group_save	仮想プリンターを作成
-station_group_saved	仮想プリンターを保存しました
 station_manage_heading	厨房ステーションを追加／削除
-printers_routes_heading	2. 印刷先
-route_pick_heading	場所
 route_editing	編集：{name}
-route_assigned	{printer} を {place} に追加しました
-route_already_assigned	この場所に既に: {printer}
-route_removed	{printer} を {place} から削除しました
 route_cleared	{name} をクリアしました
-route_assigned_empty	この場所にはありません
-route_tap_remove	タップして削除
-route_tap_select	タップして選択
 route_tap_selected	選択済み
-route_pick_printer_first	先にプリンターをタップ
-route_assigned_heading	プリンター
-route_add_heading	割り当て
-printer_label_ph	名前（例: 厨房）
 printer_target_ph	アドレスまたはシステム名
 printer_target_default	默认プリンター
-printer_wire_heading	形式
-printer_wire_escpos	KOT
-printer_wire_os	標準縦
-printer_wire_os_portrait	標準縦
-printer_wire_os_landscape	標準横
-printer_wire_escpos_short	KOT
-printer_wire_os_short	縦
-printer_wire_os_landscape_short	横
-printer_format_custom	新しいカスタム形式
-printer_format_custom_label	カスタム
-printer_format_custom_added	このルートにカスタム形式を追加しました
-add_printer	プリンターを追加
-remove_printer	末尾を削除
-route_pick_ph	伝票または厨房
 route_bill	伝票
 route_default_kitchen	默认厨房
-route_kot_station	厨房
-route_dont_print	印刷しない
 stations_heading	キッチンステーション
 stations_help	料理と KOT（厨房注文票）用のキッチンステーションを追加します。各ステーションでプリンターを接続し（設定 → プリンター）、優先順位を設定し、「動作する最初のもの」または「すべてに印刷」を選択します。変更は即座に保存されますので、保存ボタンはありません
 station_print_heading	このステーションのプリンター
@@ -849,22 +698,13 @@ reported_paper	報告: {paper}
 virtual_paper	仮想: {paper}
 printer_paper_help	「報告」は、このプリンターのドライバーに設定されている用紙です。アプリは読み取るだけで、「なし」は問い合わせるドライバーがないことを意味します。「仮想」は、プリンターに実際に入っているとあなたが指定する用紙で、単位は mm です。長さが空欄ならロール紙です。プリンターは自分の用紙に印刷します。仮想用紙は、そのうちどこまでが実際の紙かをアプリに伝え、プレビュー、ページの長さ、伝票の位置に使われます。「プリンターを探す」は空欄の仮想用紙を埋めますが、あなたが設定したものは決して変更しません。
 preview_help	この伝票が、下で選んだプリンターで印刷されるとおりに、その仮想用紙の上に実寸で表示されます。白は印刷される範囲、灰色の紙はプリンターが届かない範囲で、薄いインクは切り落とされます。9 つのマスが用紙です。伝票を置きたい場所をタップしてください。長い伝票は次のページに続きます。プリンターを選んでも変わるのはプレビューだけです。
-job_layout	レイアウト
-job_delivery	作業の送信方法
-job_delivery_help	OS ドキュメント、生バイト、または ESC/POS。請求書と厨房チケットはそれぞれ独立して管理されます。どちらのジョブも、「プリンターを探す」 が保存したプリンターのいずれかに送信できます
 station_vp_attached	プリンターを付けました
 station_vp_detached	ステーションからプリンターを外しました
 station_print_summary	{mode} · プリンター {n} 台
 station_print_summary_none	このステーションにまだプリンターがありません — 印刷しません
 stations_none	まだステーションはありません — 以下に追加してください。メニュー項目はステーションを指定することで、その KOT をそこで印刷できます
-route_up	上へ
-route_down	下へ
-route_remove	末尾を削除
-route_clear	印刷しない
-save_printers	プリンターを保存
 print_test_page	テストページを印刷
 no_printer_assigned	プリンターなし
-test_page_no_printer	{place} にプリンターがありません — 上で割り当てて再試行してください
 test_page_pick_first	まずテスト用プリンターを選んでからテストページを印刷してください
 test_printers_dd	テストページ用プリンター
 test_printers_dd_n	テスト用プリンター {n} 台 · タップで変更
@@ -884,18 +724,12 @@ batch_cancel_none	まず送信済み料理をマークしてからキャンセ�
 batch_cancel_title	マークをキャンセル — 理由は一つ、厨房ごとに一枚
 batch_cancel_ok	{n} 品をキャンセル · {slips} 枚 → {kitchens}
 batch_cancel_ok_noprint	{n} 品をキャンセル — KOT自動印刷オフ、伝票なし
-no_printer_kitchen_station	そのキッチンステーション用のプリンターがありません — キッチン → キッチンステーション → このステーションのプリンター
 printers_saved	この端末のプリンターを保存しました
-test_page_sent	テストページを送信しました — プリンターを確認してください
 test_page_sent_one	{name} にテストページを送信しました — そのプリンターを確認してください
-printers_found	見つかりました：{n}: {list}
 printers_find_synced	{n} 台見つかりました — 新規 {new}
-printer_on_device	保存済み
-printer_already_added	追加済み
 printer_already_saved	既に保存済み：{name}
 find_printers	プリンターを探す
 printers_looking	この端末とWi‑Fiでプリンターを検索中…
-saving_printer	プリンターの追加中…
 cancelled	取消
 press_back_again_exit	もう一度「戻る」を押すと終了します
 cancelling	取消中…
@@ -904,10 +738,6 @@ removed	削除しました
 updating_order	更新中…
 order_updated	注文を更新しました
 printers_tap_find	この端末で使えるプリンターを表示するには「探す」をタップします。
-printers_none_found	プリンターが見つかりません — システム名またはネットワークアドレスを入力（例: 192.168.1.50）。
-printer_from_find	{name} を追加しました
-kot_printer_ph	キッチン伝票 (KOT) のプリンター
-bill_printer_ph	会計伝票のプリンター
 kot_print_on	キッチン印刷：オン
 kot_print_off	キッチン印刷：オフ
 queue_refused	店で受け付けられなかったもの（{n}）— レジで一件ずつ確認してください:
@@ -919,8 +749,6 @@ connected_now	接続中
 backup_failed	前回の自動バックアップに失敗しました: {e}
 backup_overdue	{n} 日間バックアップがありません — バックアップのため、このデバイスでアプリを開いたままにしてください。
 disk_low	このデバイスの空き容量は {mb} MB だけです — まもなくバックアップできなくなります。空き容量を増やしてください。
-last_seen_devices	最終確認時刻：{time}
-sync_interval	各 {secs} 秒ごとに同期
 connection_to_shop	店との接続
 supplier_name_ph	仕入先名（または取引先）
 supplier_ph	仕入先
@@ -1012,7 +840,6 @@ branch_export_help	エクスポートは branch_snapshot_CODE_DATE.json をバ�
 brand_shown_help	アプリ内の画面に表示されます。この端末にインストールされたアプリ名とアイコンはストア掲載のままです。
 app_icon	アプリアイコン
 logo_help	アプリ内の画面に表示するオプションの店舗マーク
-onboard_layout	ご提供内容
 item_photo_help	オプションです。写真がない場合、項目名から頭文字を表示します
 stamp_heading	スタンプ
 stamp_image_help	印刷された請求書と客用ディスプレイに表示するオプションのスタンプ画像
@@ -1027,7 +854,6 @@ currency_use_help	スクロールして、対応通貨の「使う」をタッ�
 day_close_help	日次締めを記録すると、この概要（実査した場合はレジ差異も）が監査ログに保存されます。販売は止まりません。
 expenses_word	経費
 feature_access_help	選択したスタッフの機能アクセス（追加後にタップ）
-footer_local	ローカルSQLite・永久無料・クラウドなし
 fresh_book_khaynjo	最初から = 空のメニュー（料理はあとでメニューに追加）。帳簿 = 下に期首の品目と、売掛の相手を入力。
 fresh_selected	Freshを選択中 — カタログは空のままです。準備ができたらDoneをタップ。
 owner_ready	オーナーの準備完了 — 店舗をセットアップしてください
@@ -1042,13 +868,9 @@ money_in_sales	入金（売上）
 net_word	純額
 offline_badge	オフライン
 optional_login_help	任意ログイン（ID＋パスワード）。オーナーが一度設定し、その後はユーザー本人だけがパスワードを変更できます。
-or_unlock_login	またはログインID＋パスワードで解除
 permission_preset	権限プリセット
-preset_help_khaynjo	レジ係：販売。マネージャー：販売＋品目＋取消／修正。
-product_locked_khaynjo	Khaynjo
 product_only_khaynjo	このアプリは Khaynjo 専用（飲食店向けシステム）です。他の業種には別の Kumkaj 製品があります。
 purchases_cogs	仕入（COGS）
-qty_cap	数量
 restore_help	復元：バックアップを選びます。帳簿はその時点の状態で開きます。今の帳簿は先に保存されるので元に戻せます。
 wipe_data_heading	ローカルデータを削除
 wipe_data_help	オーナーのみ — Windows アンインストールと同じ選択肢。営業記録は取引履歴を消しメニューと設定は残す（緊急解除 PIN など）。店舗設定は帳簿 DB を削除。画面設定はウィンドウ/言語をクリア。オーナー PIN で確認。チームの緊急解除 PIN は別（解除時の内密ワイプ）。
@@ -1066,7 +888,7 @@ wipe_schema_done	店舗セットアップを消去 — 続けるには Server �
 rounded_total	端数後合計
 setup_app_khaynjo	Khaynjoをセットアップ
 shop_logo_optional	店舗ロゴ（任意）
-stock_type_help	品目名を入力（一部でOK）、数量を入力して調整してください。まだ数えていない品目は一度「在庫管理開始」が必要です。
+stock_type_help	品目名を入力（一部でOK）、数量を入力して調整してください。+ 在庫は、まだ数えていない品目の計数を始めます。
 team_owner_help	人を空のままにすると追加：名前・職務・ユーザー名・PIN・任意のパスワード、そして追加。人を選ぶと同じ種類のフォームを編集 — 名前・ユーザー名・パスワード・画面・権限 — それから保存。自分の PIN とパスワードは下部の一つのサインイン。オーナーは他人の PIN を変えません。
 team_owner_row_help	編集しているのは「オーナー」の表示名・ユーザー名・パスワードだけです。画面、金銭権限、「厨房」ステーションは「オーナー」向けにすべて有効のままで、ここには表示しません。「スタッフ」を選んで職務設定を変えてください。
 team_owner_identity_hint	「オーナー」はすべての画面と権限を保持します。「保存」は表示名とログインだけを変更します。
@@ -1086,7 +908,6 @@ staff_renamed	名前を保存しました
 staff_setup_copied_hire	{name} の設定をコピーしました — 新しい名前と PIN を設定し、その後「スタッフを追加」してください
 staff_setup_copied_edit	{from} の設定を {to} にコピーしました
 staff_copy_need_selected	まず編集する人を選択してください
-staff_copy_need_source	コピーする設定を持つ人物を選択してください
 staff_copy_same	同じ人物です — 他の人を選択してください
 staff_rename_need_selected	まず名前を変更する人物を選択してください
 team_pick_hint	編集対象の人物を選択してください。その人のみで画面、資金権限、キッチンステーションが表示されます
@@ -1103,15 +924,9 @@ unit_picker_off	オフ
 we_owe_them	当社の買掛け
 who_unlocking	誰がロック解除していますか？
 locked_word	ロック中
-show_pin	PINを表示
-hide_pin	PINを隠す
 set_owner_pin	オーナーPINを設定
 enter_owner_passcode	オーナーのパスコードを入力
 enter_staff_passcode	スタッフのパスコードを入力
-pin_count_zero	0/12桁・最低4桁、その後OK
-pin_count_need	{} / 12桁・あと{}桁必要
-pin_count_full	12/12桁・OKを押してください
-pin_count_ready	{} / 12桁・準備ができたらOKを押してください
 pin_hint_choose	4〜12桁を選んでください（キーボードまたはパッド）・Enter/OKで保存
 pin_hint_new	新しい4〜12桁のオーナーPIN（キーボードまたはパッド）・Enter/OK
 pin_hint_shop_code	店舗端末・ペアリングコード {}
@@ -1125,14 +940,10 @@ icon_custom	アイコン：自店のマーク
 icon_default	アイコン：Kumkaj マーク（既定）— 独自のものを選択
 logo_yours	ロゴ：自店のロゴ — 画面とレシートに表示されます
 logo_default	ロゴ：Kumkaj マーク（既定）— 独自のものがあれば選択
-tmpl_current	現在：{} — {}
-tmpl_selected	選択中：{} — {}
 setup_complete	セットアップ完了
 onboard_fresh_tmpl	新規 · {} — カタログは空から開始；アイテムで追加し、完了をタップ。
 onboard_book_tmpl	帳簿 · {} — アイテムと開始残高を追加し、完了をタップ。
-onboard_template_tmpl	必要なら店名を付けて、始め方を選んでください。
 tmpl_blurb	テーブル、注文、キッチン伝票、会計、帳簿。
-tmpl_how	カウンターで販売、フロアでテーブルとキッチン伝票、帳簿で日計を確認。
 reports_facet_title	レポート
 reports_facet_help	日次帳簿、取引先エイジング、銀行記録、期間損益。
 against_bill_ph	上の請求書番号に対して（任意）
@@ -1143,14 +954,12 @@ amount_ph	金額
 amount_received_ph	受領金額
 amount_we_pay_ph	当方が支払う金額
 business_name_ph	事業名
-category_new_ph	カテゴリ（任意、新規なら作成）
 code_bag_ph	コード（bag）
 conv_factor_ph	係数（25 = 1 bag → 25 kg）
 country_code_ph	国コード 例：IN, GB, US, AE, BR
 credit_khata_amount_ph	掛け / 口座金額
 credit_limit_ph	与信限度（0 = なし）
 from_code_ph	変換元コード（bag）
-item_name_lang_ph	アイテム名 — 自分の言語で入力
 login_id_opt_ph	ログインID（任意）
 manager_pin_ph	マネージャーPIN（取消できない場合のみ）
 new_branch_name_ph	新しい支店名
@@ -1158,15 +967,12 @@ new_password_ph	新しいパスワード（任意）
 new_pin_ph	新しいPIN（4–12桁）
 note_bank_ph	メモ（入金、出金、…）
 note_buy_expense_ph	メモ（燃料、家賃、…）
-note_expense_ph	メモ（燃料、事務所、…）
 options_khaynjo_ph	オプション（任意）— Extra cheese=40, Large=80
-part_second_way_ph	2つ目の方法での分担（任意）
 phone_ph	電話
 place_name_ph	この場所の名前
 qty_example_ph	数量（例：kg は 1.5）
 quantity_ph	数量
 reason_required_ph	理由（必須）
-role_title_ph	役職名（例：Barista）
 service_pct_ph	サービス % 任意 0/10/12
 short_code_ph	短いコード（MG02）
 starting_password_ph	開始パスワード（任意）
@@ -1198,11 +1004,6 @@ tile_occupied	着席
 tile_food_ready	料理完成
 tile_bill_printed	伝票印刷済
 tile_paid	支払済
-tile_bill_btn	会計
-tile_occupy_btn	着席させる
-tile_free_btn	空ける
-tile_ready_btn	準備完了
-tile_undo_bill	伝票取消
 summary_busy	卓使用中
 summary_to_collect	会計待ち
 summary_on_floor	フロア上
@@ -1226,14 +1027,11 @@ expected_in_drawer	レジ内の想定額
 right_discount	割引する
 floor_in_kitchen	調理中
 floor_eating	食事中
-pick_category	カテゴリを選ぶ
-close_category_list	カテゴリ一覧を閉じる
 new_category_row	新しいカテゴリ — 品目の保存時に作成
 your_category	あなたのカテゴリ
 suggested_category	おすすめ — 料理一覧から
 category_search_ph	カテゴリ — 検索、または新しく入力
 line_sent_state	厨房へ送信済み
-line_nc_state	サービス (NC) — 請求なし
 cancel_item_short	取消
 nc_short	サービス
 charge_again_short	請求
@@ -1286,10 +1084,7 @@ reset_bill_format	既定に戻す
 bill_format_reset	伝票書式を既定に戻しました
 reset_kot_format	既定に戻す
 kot_format_reset	KOT形式を既定に戻しました
-kot_format	KOT形式
-kot_format_help	厨房伝票は標準KOTのまま — 価格なし；料理は必ず印刷。任意行・タイトル・部数・紙幅・文字サイズは切れないよう制限されます。
 kot_format_fields	項目
-kot_field_next	次の項目
 kot_field_show	表示
 kot_field_hide	非表示
 kot_field_on	表示
@@ -1299,47 +1094,30 @@ kot_weight_light	細
 bill_kot_panel_help	伝票と厨房伝票のレイアウト。それぞれ内容幅あり。伝票のキャッシャーは発行／精算した人、KOT ウェイターはその厨房伝票を送った人 — 注文の全経緯は帳簿に残ります。
 std_size_ph	例: 18, 20, 26…
 kot_show_shop	店名
-kot_hide_shop	店名を隠す
 kot_show_time	時刻
-kot_hide_time	時刻を隠す
 kot_show_waiter	ウェイター
-kot_hide_waiter	ウェイターを隠す
 kot_show_station	ステーション
-kot_hide_station	ステーションを隠す
 kot_show_table	テーブル
-kot_hide_table	テーブルを隠す
 kot_show_kot_no	KOT番号
-kot_hide_kot_no	KOT番号を隠す
-kot_width	用紙幅
-kot_width_58	58 mm
-kot_width_80	80 mm
 kot_kind_heading	KOTの種類
 kot_kind_original	原本
 kot_kind_duplicate	複製
 kot_kind_modified	変更
 kot_kind_cancelled	取消
-kot_style_heading	項目のサイズと太さ
 kot_style_title	タイトル
-kot_style_field_pick	項目を選択
 kot_weight_regular	標準
 kot_weight_bold	太字
 kot_align_start	開始
 kot_align_center	中央揃え
 kot_align_end	末尾
-content_width	内容幅（mm）
 content_width_bill	請求書コンテンツの幅（mm）
 content_width_kot	KOT コンテンツの幅（mm）
 content_width_ph	または内容幅を入力、40–210 mm
-content_width_help	このスリップの印刷幅。請求書と KOT はそれぞれ独自の幅を保持します
 content_width_bill_help	お客様の伝票の印刷幅（mm、40–210）。どの用紙にもこの実寸で印刷されます。これより狭い用紙では、印刷範囲の端を超えた部分が切れます（用紙を参照）。キッチン伝票の幅は KOT タブで別に設定します。
 content_width_kot_help	キッチン伝票の印刷幅（mm、40–210）。どの用紙にもこの実寸で印刷されます。これより狭い用紙では、印刷範囲の端を超えた部分が切れます（用紙を参照）。お客様の伝票の幅は会計タブで別に設定します。
 vp_paper_width	内容幅（mm）
 vp_paper_width_ph	または内容幅を入力、40–210 mm
 vp_paper_width_help	内容幅は「伝票＆KOT形式」で設定 — 伝票（既定 210 mm）と厨房伝票（既定 80 mm）は別々。
-kot_size	文字サイズ
-kot_size_s	小
-kot_size_m	標準
-kot_size_l	大
 std_size	文字サイズ
 kot_copies	部数
 kot_copies_1	1
@@ -1355,29 +1133,21 @@ test_bill_sent	請求書のプレビューが送信されました
 test_print_no_printer	そのジョブ用のプリンターがありません — この画面で一つ選択してください
 std_print	伝票の文字サイズ
 std_print_help	OS／ドキュメントプリンターでの Standard Portrait・Landscape 伝票ジョブのフォントサイズ（ポイントで入力 — 小/標準/大 ではない）。向きが違っても同じサイズ。厨房伝票サイズは KOT タブ。
-std_size_s	小
-std_size_m	標準
-std_size_l	大
 save_std_print	伝票サイズを保存
 std_print_saved	伝票サイズを保存しました
 print_brand_kit	印刷ブランドキット
 print_brand_kit_help	伝票面と LAN ゲスト表示の任意スタンプ／支払い QR 画像。支払い QR 画像が無いときも、上の VPA からの動的 UPI QR は使えます。
 choose_stamp	スタンプを選ぶ
 clear_stamp	スタンプを消す
-stamp_set	スタンプ：保存済み — ゲスト表示と伝票名
 stamp_none	スタンプ：なし
 choose_payment_qr	支払いQRを選ぶ
 clear_payment_qr	支払いQRを消す
-payment_qr_set	支払いQR：保存済み — ゲスト表示（金額UPI QRの代わり）
-payment_qr_none	支払いQR：なし — 支払い時にUPIから金額QR
 aggregator_import	アグリゲーター注文（ファイル）
 aggregator_import_help	任意Local：backupsにimport_aggregator_orders.jsonを置きImport。カウンターは止まらない。ライブZomato/SwiggyはCloud。
 import_aggregator_file	アグリゲーターファイルを取込
 team_pick_ph	編集するスタッフ名
 select_staff	このスタッフを選択
 rights_help	この人の会計・フロア操作 — タップで切替：許可 → ボス PIN が必要 → 不可。伝票の再印刷は伝票のみ。厨房ステーションは下のチェックリスト。
-dish_picker_help	料理を検索・一覧から選んでタップすると名前と写真が入ります。自分の名前のままでも構いません。価格を入れて（0 でも可）、品目を追加。
-close_dish_list	料理一覧を閉じる
 own_item_name	自分の品名として使う
 on_your_menu	メニューに登録済み
 edit	編集
@@ -1386,7 +1156,6 @@ schemes_help	BOGO・割引率・固定コンボ。コンボは「厨房へ」で
 scheme_bogo_ph	Thali 2 つで Chaas 1 つ無料
 add_scheme	BOGOを追加
 schedule_ph	時間/ハッピーアワー — Mon-Fri 07:00-11:00 または HappyHour 17:00-19:00=150
-upi_qr	UPI QR
 show_upi_qr	UPI QRを表示
 close_upi_qr	閉じる
 upi_qr_help	お客様がスキャンして支払います。支払い後に 「支払いを受ける」 をタップ。2台目の画面：LAN でサーバー URL /display を開く。
@@ -1396,7 +1165,6 @@ recall_kot_ph	戻す KOT #
 role_help_customer	役割：顧客 — AR（当方への未払い）。同じ会社が仕入先にもなれます。
 role_help_both	役割：荷送人 + 運送業者 — 1つの取引先、AR と AP の帳簿、レポートでネット。
 role_help_supplier	役割：仕入先 — 仕入れの AP。
-dine_in_pick_table	店内飲食のテーブルを選択…
 choose_table	テーブルを選択
 change_table	テーブルを変更
 pick_table_banner	この注文のテーブルを選択
@@ -1409,24 +1177,12 @@ price_ph_gst_inside	価格（{tax}込み）
 cancel_needs_table	キッチン後に取消すにはフロア（テーブル）からこの注文を開いてください — カウンターKOTは会計まで伝票に残ります
 taxable_value	課税対象額
 gst_inside_price_note	（{tax}込み）
-start_with_template	メニューのテンプレートで始める
-template_heading	メニューのテンプレート
 template_need_download	料理の公開写真棚（約 1,459 品）をダウンロードし、まだない名前をメニューに取り込みます。
-template_download_shelf	写真棚をダウンロード
 template_info	{c} カテゴリーと写真付き {d} 品を追加できます。価格は ₹0 から、後で設定。
-template_import	テンプレートを全部取り込む
-template_confirm	{d} 品をカテゴリーごと追加しますか？既存の料理はそのままです。
-template_yes	はい、取り込む
 template_importing	メニューを取り込み中…
 template_import_progress	取り込み中… {d}/{t}
 template_done	テンプレートの料理はすべてメニューにあります。
 template_imported	{d} 品と {c} カテゴリーを追加しました — この画面で価格を設定
-client_template_heading	クライアントのメニュー
-client_template_info	{title}: {c} カテゴリー、価格・写真・別名付き {d} 品。足りないものだけ — 既存の名前はそのまま。
-client_template_import	このメニューを取り込む
-client_template_confirm	{title} から {d} 品を追加しますか？既存はそのままです。
-client_template_importing	{title} を取り込み中…
-client_template_done	{title} の料理はすべてメニューにあります。
 client_template_imported	{title} から {d} 品と {c} カテゴリーを追加しました
 resv_heading	予約
 resv_name_ph	お客様の名前
@@ -1439,7 +1195,6 @@ resv_seat	着席
 resv_none	今後の予約はありません。
 guests_word	名
 delivery_by_ph	配達担当（配達員またはスタッフ）
-kitchen_all_day	今作るもの: {items}
 kitchen_all_day_head	今すぐ調理する
 kitchen_tab_live	ライブ
 kitchen_tab_recall	戻す
@@ -1458,20 +1213,13 @@ split_send_first	先に厨房へ送信 — 厨房にある料理だけ別会計�
 split_pick_some	先に別会計の料理をタップ
 split_done	別会計を作成 — フロアでこのテーブルの隣にあります
 split_marked	別会計
-order_empty_pick	注文は空です — 上の「料理を追加」をタップして料理を選びます。
 add_dishes	料理を追加
 order_so_far	この注文：{n} · {total}
 no_dish_match	「{q}」に合う料理はありません
 pick_done	完了
-printer_route_mode	この場所に複数のプリンターがある場合
 printer_mode_first	最初に動作するもの
 printer_mode_all	すべてで印刷
 kot_show_area	エリア
-kot_hide_area	エリアを非表示
-kot_show_title	タイトル行
-kot_hide_title	タイトルを非表示
-kot_field_cycle	次の項目を選択
-kot_field_select	次の項目を選択
 dishes_n	{n} 品
 recipe_ph	レシピ（任意）— 1人前の使用量: Rice=0.2, Paneer=0.15
 reorder_ph	この数で補充
@@ -1504,7 +1252,6 @@ sel_copied	コピーしました
 items_tmpl_khaynjo	Khaynjo 商品テンプレート
 items_tmpl_named	{name} テンプレート
 app_tmpl_named	{name} アプリテンプレート
-private_code_ph	12桁のコード
 stamp_on	スタンプ：保存済み
 pay_qr_on	支払いQR：保存済み
 pay_qr_off	支払いQR：なし
@@ -1516,7 +1263,6 @@ kot_copy_from_help	その種類の各行のサイズ・太さ・配置をこの�
 items_tmpl_heading	商品テンプレート
 items_tmpl_help	メニュー用の料理・カテゴリー・写真。店舗の設定とスタッフはそのままです。
 public_tmpl_help	誰でもダウンロードできるスターターメニュー。インターネットが一度必要です。
-private_tmpl_help	Khaynjo担当者から届く12桁のコードで保護された顧客用メニュー。
 msg_storage_not_ready	ストレージの準備ができていません
 msg_storage_restart	ストレージの準備ができていません — アプリを再起動してください
 msg_staff_name_needed	スタッフ名かユーザー名を入力するか、一覧から選んでください

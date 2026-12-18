@@ -1,7 +1,5 @@
 # Arabic — العربية (ar). One key<TAB>text per line, in en() order; keep {placeholders}.
-app_tagline	طلبات المطاعم والمطبخ والدفاتر. مجاني دون اتصال.
 unlock	فتح القفل
-pin_hint	رمز المالك يبدأ بـ 0000
 sell	الطلبات
 buy	الشراء
 books	دفتر اليوم
@@ -22,15 +20,12 @@ reports_balance_sheet	الميزانية
 reports	تقارير
 refresh	تحديث
 undo	تراجع
-start_tracking	ابدأ العد
 stock_minus	− مخزون
 stock_plus	+ مخزون
 settle_cash	سدد نقداً
 settle_card	سدد بالبطاقة
 items	القائمة والأصناف
 nav_items	القائمة
-more	المزيد
-your_items	قائمتك
 items_help	اضغط صنفاً لتحريره. «صنف جديد» يفرّغ النموذج. ابحث في أطباقنا أو اكتب اسماً وصورتك، ضع سعراً (٠ مقبول)، ثم «أضف». المبيعات المسجّلة تبقي الاسم الذي احتُسبت به.
 add_item	أضف صنفاً
 new_item	صنف جديد
@@ -48,21 +43,16 @@ upi	UPI
 card	بطاقة
 credit	العملاء
 clear	مسح
-ready_to_sell	جاهز للحجز
 today_prefix	اليوم
-today_mid	اليوم
 owed	مستحق
-round_word	تقريب
 back	رجوع
 sold_out	نفد
 restock	إعادة
 not_tracked	غير محسوب
 in_stock	في المخزون
 marked_sold_out	مُعلَّم نافد
-add_upper	أضف
 na	غير متاح
 qty	كمية
-unit_at	السعر
 actual	الفعلي
 applied	المطبّق
 note_ph	ملاحظة (اختياري)
@@ -112,7 +102,6 @@ bill_line_cashier	أمين الصندوق
 bill_meta_empty_help	عند الفراغ
 bill_meta_empty_always	إظهار دائمًا
 bill_meta_empty_omit	تجاهل عند الفراغ
-bill_meta_empty_tip	«إظهار دائمًا» يطبع التسمية وحدها (مثل الاسم:) عندما لا قيمة — مفيد لفواتير الضيوف الفارغة. «تجاهل عند الفراغ» يتخطى السطر.
 bill_custom_add	إضافة سطر
 bill_custom_remove	إزالة
 bill_custom_line	سطر مخصّص
@@ -184,17 +173,13 @@ kot_station_cleared	تم مسح المحطة من أطباق {n}: {station}
 kot_station_needed	اختر محطة مطبخ أولاً
 kot_station_not_allowed	غير مسموح باستخدام المطبخ: {station}
 kot_station_none	لا توجد محطات مطبخ بعد — أضف واحدة تحت المطبخ أو الإعدادات → المناطق · المحطات
-pos_tab_items	المضاف
-pos_tab_payment	الدفع
 hold_send	إيقاف
 hold_send_on	متوقفة
 hold_send_meta	متوقفة — ليس هذا الطلب
 station_remove	إزالة المحطة
 station_remove_ph	اضغط على محطة في القائمة لإزالتها
 station_removed	تم إزالة المحطة: {name}
-settings_hub_title	الإعدادات
 settings_hub_help	افتح قسمًا واحدًا في كل مرة — تمرير أقل وخيارات أوضح.
-settings_back	رجوع
 settings_sec_language	اللغة والعملة
 settings_sec_country	البلد والضريبة
 settings_sec_tills	كاونترات إضافية وفروع
@@ -267,22 +252,13 @@ diag_bundle_saved	تم حفظ نسخة التشخيص في {path}
 diag_bundle_failed	لم يتم حفظ نسخة التشخيص — حاول مرة أخرى
 diag_clear	مسح سجلات التشخيص
 diag_cleared	تم مسح سجلات التشخيص
-sidebar_settings	الشريط الجانبي
 sidebar_settings_help	نفس الأيقونات الموجودة في الشريط الجانبي. اسحب الصف لإعادة ترتيبه. قلب المفتاح لإظهار أو إخفاءه. الإعدادات والقفل يظلان دائمًا على الشريط.
 sidebar_always_on_short	دائمًا مفعّل
-sidebar_back_settings	رجوع
-sidebar_shown	معروض
-sidebar_hidden	مخفي
-sidebar_always_on	دائماً على البار
-sidebar_shown_hint	معروض على الشريط الجانبي / التبويبات السفلية
-sidebar_hidden_hint	مخفي عن البار
 sidebar_menu_items	القائمة والعناصر
 sidebar_enable_all	تمكين الكل
 sidebar_disable_all	تعطيل الكل
 sidebar_order_saved	تم حفظ ترتيب الشريط الجانبي
 sidebar_visibility_saved	تم حفظ رؤية الشريط الجانبي
-amounts_hide	إخفاء
-amounts_show	إظهار
 counter	كاونتر
 dine_in	في المطعم
 takeaway	سفري
@@ -290,16 +266,11 @@ order	طلب
 tables	طاولات
 kitchen	المطبخ
 sales	مبيعات
-sales_refunds	مبيعات ومرتجعات
 day_close	إقفال اليوم
 reports_expenses	تقارير ومصروفات
 nav_reports	التقارير
 nav_settings	الإعدادات
 nav_lock	القفل
-no_sale_yet	لا مبيعات بعد
-favorites	المفضلة
-favorites_help	العناصر التي تبيعها كثيرًا، محفوظة لحسابك. أضف واحدًا إلى الفاتورة، أو أنشئ قائمتك من جميع العناصر أدناه.
-your_favorites	مفضلاتك
 all_items	كل العناصر
 frequent	الأكثر مبيعاً
 added_items	المضافة
@@ -320,8 +291,6 @@ floor_areas_help	المناطق غرف أو أقسام في الصالة (Dine I
 area_new_ph	منطقة / غرفة جديدة (مثل AC, Garden)
 add_area	أضف منطقة
 area_added	المنطقة “{name}” جاهزة — أضف طاولات فيها
-no_favorites	لا مفضلة بعد — أضف عناصر من القائمة أدناه.
-add_to_bill	أضف إلى الفاتورة
 added	تمت الإضافة
 owes_word	يدين بـ
 selected_word	تم التحديد
@@ -338,21 +307,12 @@ kot_cancelled	ملغي
 kot_start_btn	ابدأ
 kot_mark_ready	وضع علامة جاهز
 kot_done_btn	تم
-table_free	شاغرة — انقر لبدء طلب
-start_order	بدء الطلب
-open_bill	فتح الفاتورة
-collect_payment	تحصيل الدفع
-table_running	قيد التشغيل
 payment_pending	الدفع معلق
-collect_at_counter	التحصيل عند الكاونتر
 inventory	المخزون
-inventory_stock	المخزون والعد
 branches	فروع
-branches_org	فروع ومؤسسة
 credit_customers	عملاء الآجل
 customer_name_ph	اسم الطرف
 new_customer_ph	اسم الطرف الجديد
-item_name_ph	اسم الصنف (مثال Masala Dosa)
 item_price_ph	السعر
 start_template	المنتج
 team	الفريق
@@ -360,33 +320,24 @@ team_pins	الفريق والرموز
 my_pin_settings	رمزي
 settings_hub_help_my_pin	غيّر رمز فتح من سجّل الدخول على هذا الجهاز.
 team_self_help	أنت وحدك تستطيع تغيير رمز الفتح (وكلمة مرور الدخول الاختيارية). لشاشات أو صلاحيات أخرى اطلب من المالك.
-backup_settings	نسخ واحتياطي وإعدادات
-lock_app	قفل
 pick	اختر
-select	تحديد
 advance	سلفة
 owner	المالك
 staff	الموظفون
 photo	صورة
-auto	تلقائي
-prev	السابق
-next	التالي
 ok	حسناً
 this_shop	وضع الخادم
 extra_till	وضع العميل
 off	إيقاف
-tables_kitchen	الطاولات والمطبخ
 server	خادم
 client	عميل
 language_currency	اللغة والعملة
 language	اللغة
-choose_language	اختر لغتك
 language_setup_hint	اتبع لغة هذا الجهاز، أو اختر واحدة بنفسك.
 lang_follow_platform	استخدم لغة الجهاز
 lang_pick_user	استخدم اللغة المختارة
 lang_platform_now	لغة الجهاز الآن
 selected_language	المختارة
-continue	متابعة
 this_device	هذا الجهاز
 device_use_q	كيف سيُستخدم هذا الجهاز؟
 choose_server	اختر خادماً
@@ -400,7 +351,6 @@ owner_pin_remove_server	يلزم رمز المالك لإزالة هذا الخ�
 device_setup_help	يمكن أن يكون هذا الجهاز المتجر (خادم) أو صندوقًا إضافيًا (عميل). فتح أحدهما لا يمحو الآخر. العميل المقترن يتذكر المتجر — بلا رمز اقتران في كل إعادة تشغيل. بلا خادم بعد، «استعد النسخة الاحتياطية» يفتح الدفاتر من ملف تختاره (نفس فحوصات استعادة الإعدادات).
 app_template_heading	قوالب المتجر
 app_template_blurb	اختر قائمة بداية. التخطي يترك متجراً فارغاً.
-app_template_apply	استيراد القالب
 app_template_skip	انتظر قليلاً
 app_template_status	الخادم جاهز — استورد قالبًا أو تخطَّ
 app_template_importing	يتم تطبيق {title}…
@@ -408,12 +358,10 @@ app_template_downloading	جارٍ تنزيل القالب…
 app_template_download_progress	جارٍ التنزيل… {p}% ({d} / {t})
 app_template_download_paused	استورد مرة أخرى للاستئناف — يُحتفظ بالملفات المكتملة
 app_template_public_hdr	قوالب
-app_template_private_hdr	قالب خاص
 app_template_public_hint	افتح هذا القسم لتحميل القائمة (يلزم الإنترنت مرة واحدة).
 app_template_code_not_found	القالب غير موجود
 app_template_need_internet	يلزم الإنترنت لتنزيل القوالب
 app_template_import_selected	استيراد المحدد
-app_template_check_code	تحقق من الرمز
 app_template_import	استيراد
 app_template_from_device	استيراد من هذا الجهاز
 app_template_from_device_help	اختر مجلداً يحتوي على template.json (وكذلك shop_defaults.json إن وُجد).
@@ -487,8 +435,6 @@ lan_pages_heading	صفحات الضيوف على Wi‑Fi
 lan_pages_help	على شبكة Wi‑Fi في المطعم تعمل صفحات الضيوف: لوحة العرض والأرقام والتجهيز والكشك ورمز QR للطاولة والتقييم. ضيوف بيانات الجوال يحتاجون Cloud لاحقًا. جهاز البطاقات / رابط الدفع اختياري مع الإنترنت — ولا يوقف الكاونتر أبدًا.
 diag_send_heading	المشاركة خارج هذا الجهاز
 kot_dest_heading	محطة المطبخ
-optional_login_heading	تسجيل دخول اختياري
-rights_heading	الصلاحيات
 ops_panel	العمليات المحلية
 crm_heading	الضيوف والرسائل
 crm_help	أعياد الميلاد والولاء وغير النشطين وكبار الضيوف — طابور نوايا SMS أو WhatsApp. استخدم {name} و{points} في الرسالة. المالك يضغط إرسال؛ لا يُبث شيء تلقائيًا.
@@ -519,24 +465,8 @@ fire_course	أرسل الطبق
 hold_item	إيقاف
 waiter_call	استدعاء النادل
 waitlist_add	إضافة لقائمة الانتظار
-floor_view_grid	شبكة
-floor_view_layout	مخطط
-floor_layout_x	X
-floor_layout_y	Y
-floor_layout_w	W
-floor_layout_h	H
-floor_layout_save	حفظ المخطط
-floor_layout_open	افتح الطاولة
-floor_layout_edit	تعديل المخطط
-floor_layout_pick	انقر طاولة لتعديل مخططها
-floor_layout_saved	تم حفظ مخطط الطاولة
-floor_layout_nudge_left	← 20
-floor_layout_nudge_right	→ 20
-floor_layout_nudge_up	↑ 20
-floor_layout_nudge_down	↓ 20
 sibling_pickers_help	مثل الوحدات On/Off — أخفِ المناطق والمحطات والضرائب من منتقي اليوم؛ تبقى افتراضيات الحزمة.
 bulk_price_apply	تطبيق سعر جماعي
-card_terminal_optional	جهاز بطاقة / رابط دفع (اختياري مع الإنترنت)
 copy_report	انسخ التقرير
 counted_cash_ph	النقد المعدود في الدرج
 country_tax	البلد والضريبة
@@ -544,19 +474,14 @@ tax_chrome	ملصقات الضريبة على الصندوق
 tax_chrome_help	عند الإيقاف، يُخفي مكتب الطلبات أسطر تقدير ضريبة السلع والخدمات/الضريبة وعناصر الضريبة ضمن السعر. تبقى نسب الضريبة وإعدادات البلد والضريبة — أعد تشغيل التسميات في أي وقت. تبدأ بعض قوالب المتجر وهذا الخيار متوقف.
 tax_chrome_on	إظهار
 tax_chrome_off	إخفاء
-tax_chrome_saved_on	ملصقات الضريبة على الصندوق
-tax_chrome_saved_off	ملصقات الضريبة مخفية على الصندوق
 tax_invoice_till	فاتورة ضريبية على الصندوق
 tax_invoice_help	عند الإيقاف، تكون الفواتير مذكرات نقدية فقط وتُخفى أزرار الفاتورة الضريبية / المذكرة النقدية في مكتب الطلبات. تبدأ بعض قوالب المتجر وهذا الخيار متوقف — أعد تشغيل «إظهار» في أي وقت لاختيار الفاتورة الضريبية مجددًا.
 tax_invoice_on	إظهار
 tax_invoice_off	إخفاء
-tax_invoice_saved_on	فاتورة ضريبية على الصندوق
-tax_invoice_saved_off	فاتورة ضريبية مخفية - فقط كشطب نقدي
 pay_methods	طرق الدفع
 pay_methods_help	الأزرار التي تظهر في «استلام الدفع». يبقى النقد دائمًا. تبدأ بعض قوالب المتجر بالنقد فقط — أعد تشغيل UPI / البطاقة / الآجل / التقسيم من هنا.
 create_backup	أنشئ نسخة احتياطية
 credit_limit_heading	حد الائتمان (الطرف المحدد / المسمى)
-day_close_summary	ملخص إقفال اليوم
 delete_party	احذف الطرف المحدد
 delivery	التوصيل
 done_open_books	تم — افتح الدفاتر
@@ -564,7 +489,6 @@ drawer_count	عد الدرج (اختياري)
 expense_heading	المصروف
 export_day	صدّر اليوم
 extra_note_bill_ph	ملاحظة إضافية على هذه الفاتورة / البيع
-extra_note_expense_ph	ملاحظة إضافية على آخر مصروف
 extra_tills_heading	الكاونترات الإضافية
 other_devices_help_heading	إعداد أجهزة أخرى
 other_devices_help	على هذا الجهاز (الخادم): الكاونترات الإضافية ← السماح بالكاونترات الإضافية. سجّل رمز الاقتران وعنوان الواي‑فاي. إن ظهر الزر، اضغط السماح لأجهزة أخرى بالاتصال. على الحاسوب اضغط البدء مع هذا الحاسوب. على كل جهاز آخر: ثبّت التطبيق، اختر وضع العميل، ابحث عن خادم المحل (أو اكتب العنوان)، أدخل الرمز، اقترن الآن. إذا انقطع الواي‑فاي تنتظر الطلبات على الجهاز وتُرسل عندما يرد الخادم. طابعات المطبخ تُضبط على الخادم («الإعدادات» ← «الطابعات») — الكاونترات الإضافية ترسل KOT إليها.
@@ -574,12 +498,10 @@ import_day	استورد اليوم
 import_items_csv_plain	استورد CSV الأصناف…
 import_parties_csv	استورد CSV الأطراف…
 item_name	اسم الصنف
-kitchen_printing	طباعة المطبخ
 login_id_ph	معرف الدخول
 mark_cleared	علّم كمُسوّى
 new_party_clear	طرف جديد (امسح النموذج)
 new_party_kind_supplier_ph	نوع الطرف الجديد (مورّد)
-next_country	البلد التالي
 next_order	الطلب التالي (امسح المكتب)
 nav_drafts	المسودات
 park_draft	تعليق كمسودة
@@ -613,8 +535,6 @@ pay_ap_cash	ادفع AP نقداً
 pay_ap_heading	ادفع ما علينا لهم (AP)
 pay_ap_upi	ادفع AP عبر UPI
 pay_selected_heading	ادفع المحدد (سوِّ الدين / خذ دفعة)
-pick_from_items	اختر من أصنافنا
-prev_country	البلد السابق
 print_open	اطبع / افتح
 reason_amend_ph	سبب التعديل / الإلغاء / الاسترداد
 reason_note_ph	السبب / ملاحظة (هدر، عد، …)
@@ -647,14 +567,10 @@ history_after_hours	بعد الساعات
 history_hours_ph	ساعات (1-168، الافتراضي 4)
 history_hours_save	حفظ الساعات
 history_clear_now	مسح السجل الآن
-history_cleared	تم مسح سجل التداول - الإعدادات محفوظة
-history_retention_saved	تم حفظ مسح السجل
 history_hours_saved	تم حفظ ساعات السجل
-history_owner_only	فقط المالك أو المسؤول يمكنه مسح السجل
 rollup	تجميع
 save_brand	احفظ العلامة
 save_business_id	احفظ الرقم الضريبي ونسبة الخدمة
-save_business_name	احفظ اسم النشاط
 save_features	حفظ
 save_features_named	حفظ {name}
 save_features_ok	حفظ إعدادات {name}
@@ -671,13 +587,8 @@ start_fresh	ابدأ من جديد
 stop_extra_tills	أوقف الكاونترات الإضافية
 floor_cols_ph	الأعمدة
 floor_cols_fit	بحسب الشاشة
-floor_cols_fit_sub	يتسع لـ {n}
-floor_cols_fits	يتسع
-floor_cols_scroll	تمرير جانبي
 floor_cols_min	الأعمدة: 1 على الأقل — أو اتركه فارغًا ليكون بحسب الشاشة
 floor_zoom_auto	تلقائي
-floor_zoom_out	تكبير
-floor_zoom_in	تصغير
 backup_auto	نسخ احتياطي تلقائي يوميًا · الأخير {when} · تُحفظ آخر 14 يومًا في {dir}.
 backup_auto_none	نسخ احتياطي تلقائي يوميًا — الأول بعد لحظات.
 backup_copy_to	تذهب نسخ أيضًا إلى {dir}.
@@ -694,7 +605,6 @@ copy_pair_code	انسخ رمز الاقتران
 new_pair_code	رمز اقتران جديد
 pair_finishing	جارٍ إنهاء الاقتران… تطبيق دفاتر المتجر
 pair_opening	فتح الصندوق…
-pair_copied	تم نسخ رمز الاقتران
 kot_waiting	بانتظار الإرسال
 lan_offline_waiting	غير متصل · {n} قيد الانتظار
 lan_connecting	جارٍ الاتصال بالمحل…
@@ -709,13 +619,11 @@ firewall_waiting	بانتظار موافقة المسؤول…
 lan_join_help	يمكن للأجهزة الأخرى الانضمام إلى هذا الجهاز — رمز الاقتران {code}. على الجهاز الآخر اختر وضع العميل ثم ابحث عن خادم المطعم، أو اكتب هذا العنوان: {addr}
 lan_pair_status	واي فاي {addr}
 lan_join_help_no_addr	قم بتوصيل هذا الجهاز بشبكة Wi‑Fi للحصول على عنوان.
-lan_no_address	لا يملك هذا الجهاز عنوان Wi‑Fi بعد — صِله بشبكة Wi‑Fi الخاصة بالمطعم.
 lan_not_listening	لا يقبل أجهزة الآن — ربما يستخدم برنامج آخر المنفذ {port}. أعد تشغيل التطبيق.
 lan_tills_off	الكاونترات الإضافية متوقفة. تبقى دفاتر هذا المطعم على هذا الجهاز. اسمح بالكاونترات الإضافية إذا كان على جهاز آخر أن يأخذ الطلبات أو يصدر الفواتير أيضًا.
 paired_with	مقترن بالمطعم على {url}
 not_paired	غير مقترن — اتصل بخادم المطعم.
 choose_device_use	اختر خادمًا أو عميلًا أو استعد نسخة احتياطية.
-paired_note	تم الاقتران. افتح القفل للبيع، أو حدّث لجلب أحدث بيانات المطعم.
 last_update_at	آخر تحديث من المطعم: {time}.
 pair_intro	ابحث عن الخادم، أو اكتب عنوانه ورمز الاقتران.
 pair_resume_hint	مقترن مسبقاً — أدخل رمز PIN الخاص بمتجرك، أو اضغط “انسَ هذه المتجر” للاقتران بمتجر آخر.
@@ -729,43 +637,20 @@ clock_off	ساعة هذا الجهاز تختلف {min} دقيقة عن خادم
 printers_heading	طابعات هذا الجهاز
 printers_help	أضف كل طابعة مرة واختر أين تُطبع الفواتير وكل مطبخ — تُجرَّب الأولى في القائمة أولاً؛ عند الفشل التالية. مسار فارغ = لا تطبع تلك الميزة. الهدف فارغ (افتراضي)، اسم النظام، أو عنوان شبكة (مثل 192.168.1.50). كل جهاز يحتفظ بطابعاته.
 printers_host_only	تُضبط الطابعات على جهاز المحل (Server). ترسل هذه الكاشير الفواتير وKOT إلى هناك — البحث / الإضافة / التعيين تبقى على الـ Server. صفحة الاختبار وحجم طباعة الفاتورة تذهب إلى الـ Server.
-printers_find_heading	ابحث عن الطابعات
-printers_find_tip	البحث يفحص هذا الجهاز ويبقي القائمة محدّثة. طابعات النظام أولاً؛ وقد يستمر مسح الشبكة في الخلفية.
-printers_pool_heading	1. طابعاتك
-printers_pool_tip	البحث يفحص هذا الجهاز ويبقي القائمة محدّثة.
 printers_pool_empty	(لا شيء بعد — أضف أدناه)
-printers_routes_help	اعثر على الطابعات التي يعرفها نظام التشغيل مسبقًا. عيّنها للفاتورة ولكل مطبخ ضمن تنسيق الفاتورة وKOT.
 printer_assign_dd	اختر طابعة لـ {place}
 printer_assign_pick	اختر الطابعة الحقيقية
 printer_profile_heading	التخطيط
-printer_send_heading	التسليم
 vp_delivery_heading	التسليم
 vp_delivery_help	كيف ترسل هذه الطابعة الافتراضية المهام — مستند النظام أو بايتات خام أو ESC/POS. محتوى الإيصال (حجم الخط والالتفاف والهوامش) يحدده تنسيق الفاتورة / KOT وليس هنا.
-vp_type_size_heading	حجم الخط
-vp_wrap_heading	عرض الالتفاف
-vp_margin_heading	الهوامش
 vp_delivery_spooler	مستند النظام (بكرة النظام)
 vp_delivery_escpos	أوامر حرارية ESC/POS
 virtual_printer_new	طابعة افتراضية جديدة
 virtual_printer_selected	تعديل “{name}” — انقر أخرى في القائمة للتبديل
-virtual_printer_tap_list	انقر طابعة افتراضية في القائمة لتعديلها
 config_layout_portrait	عمودي
 config_layout_landscape	أفقي
 config_send_os	بكرة النظام
 config_send_escpos	ESC/POS
-profiles_heading	التخطيطات
-profiles_empty	(لا تخطيطات بعد)
-profile_builtin	مدمج
-profile_custom	مخصص
-profile_name_ph	اسم التخطيط
-profile_new	تخطيط جديد
-profile_delete	حذف التخطيط
-profile_created	تم إنشاء التخطيط
-profile_deleted	تم حذف التخطيط
-profile_builtin_keep	لا يمكن حذف التخطيطات المدمجة
-config_saved	تم التحديث
-config_selected	تم اختيار “{name}”
-printer_output_heading	طابعات افتراضية
 virtual_printers_heading	طابعات افتراضية
 virtual_printers_empty	لا طابعات افتراضية بعد — عيّن القيم أدناه ثم احفظ. بعد وجود بعضها، انقر واحدة في القائمة لتعديلها.
 virtual_printer_name_ph	اسم الطابعة الافتراضية (اختياري)
@@ -777,53 +662,17 @@ virtual_printer_deleted	حُذفت الطابعة الافتراضية “{name}
 virtual_printer_updated	تم تحديث الطابعة الافتراضية
 virtual_printer_updated_named	تم تحديث الطابعة الافتراضية “{name}”
 virtual_draft_layout	قيم جاهزة للطابعة الافتراضية التالية
-virtual_draft_send	قيمة جاهزة للطابعة الافتراضية التالية
 virtual_need_real	اختر طابعة حقيقية أولاً
 virtual_need_select	اختر طابعة افتراضية للحذف
 real_printer_selected	الطابعة الحقيقية: {name}
-station_group_heading	طابعات افتراضية
-station_group_apply	حذف الطابعة الافتراضية
-station_group_applied	تم الحذف
-station_group_empty	اختر طابعة افتراضية
-station_group_name_ph	اسم الطابعة الافتراضية (اختياري)
-station_group_save	إنشاء طابعة افتراضية
-station_group_saved	تم حفظ الطابعة الافتراضية
 station_manage_heading	أضف أو أزل محطة مطبخ
-printers_routes_heading	2. أين يُطبع
-route_pick_heading	المكان
 route_editing	التعديل: {name}
-route_assigned	تمت إضافة {printer} إلى {place}
-route_already_assigned	موجود هنا مسبقاً: {printer}
-route_removed	تم إزالة {printer} من {place}
 route_cleared	مسح {name}
-route_assigned_empty	لا شيء في هذا المكان
-route_tap_remove	اضغط للإزالة
-route_tap_select	انقر للاختيار
 route_tap_selected	محدد
-route_pick_printer_first	انقر أولاً على طابعة
-route_assigned_heading	الطابعات
-route_add_heading	تعيين
-printer_label_ph	الاسم (مثل المطبخ)
 printer_target_ph	عنوان أو اسم النظام
 printer_target_default	الطابعة الافتراضية
-printer_wire_heading	التنسيق
-printer_wire_escpos	KOT
-printer_wire_os	قياسي عمودي
-printer_wire_os_portrait	قياسي عمودي
-printer_wire_os_landscape	قياسي أفقي
-printer_wire_escpos_short	KOT
-printer_wire_os_short	عمودي
-printer_wire_os_landscape_short	أفقي
-printer_format_custom	تنسيق مخصص جديد
-printer_format_custom_label	مخصص
-printer_format_custom_added	أُضيف تنسيق مخصص لهذا المسار
-add_printer	أضف طابعة
-remove_printer	أزل الأخير
-route_pick_ph	فاتورة أو مطبخ
 route_bill	الفاتورة
 route_default_kitchen	المطبخ الافتراضي
-route_kot_station	المطبخ
-route_dont_print	لا تطبع
 stations_heading	محطات المطبخ
 stations_help	أضف محطات مطبخ للأطباق وطلبات الخدمة (KOT). في كل محطة، قم بتوصيل طابعاتها (تحت الإعدادات → الطابعات)، وحدد الأولوية، واختر أول ما يعمل أو الطباعة على الكل. يتم حفظ التغييرات أثناء التعديل — لا يوجد زر حفظ.
 station_print_heading	طابعات هذه المحطة
@@ -849,22 +698,13 @@ reported_paper	المُبلَّغ: {paper}
 virtual_paper	الافتراضي: {paper}
 printer_paper_help	المُبلَّغ هو الورق المضبوط عليه برنامج تشغيل هذه الطابعة؛ التطبيق يقرؤه فقط، و«غير متاح» تعني أنه لا يوجد برنامج تشغيل يُسأل. الافتراضي هو الورق الذي تقول إنه موجود فعلاً في الطابعة، بالمليمتر؛ الطول الفارغ يعني لفة. الطابعة تطبع على ورقها هي؛ والورق الافتراضي يخبر التطبيق كم من ذلك ورق حقيقي، للمعاينة وطول الصفحة وموضع الإيصال. «ابحث عن الطابعات» يملأ الورق الافتراضي الفارغ ولا يغيّر أبداً ما ضبطته أنت.
 preview_help	هذا الإيصال كما يُطبع على الطابعة المختارة أدناه، بالحجم الحقيقي على ورقها الافتراضي. الأبيض هو موضع الطباعة، والورق الرمادي خارج مدى الطابعة، والحبر الباهت يُقطع. المربعات التسعة هي الورقة: انقر حيث يجب أن يوضع الإيصال. الإيصال الطويل يكمل على صفحات أخرى. اختيار طابعة يغيّر المعاينة فقط.
-job_layout	التخطيط
-job_delivery	طريقة إرسال المهمة
-job_delivery_help	مستند نظام التشغيل، أو بايتات خام، أو ESC/POS. تحتفظ الفاتورة وطلب المطبخ (KOT) بكل منهما بنفسها. يمكن لأي مهمة أن تذهب إلى أي طابعة تم حفظها بواسطة «ابحث عن الطابعات».
 station_vp_attached	أُرفقت الطابعة
 station_vp_detached	أُزيلت الطابعة من المحطة
 station_print_summary	{mode} · {n} طابعة
 station_print_summary_none	لا طابعات على هذه المحطة بعد — لن تطبع
 stations_none	لا توجد محطات بعد — أضف واحدة أدناه. يمكن لعناصر القائمة استخدام محطة لطباعة طلب الخدمة الخاص بها هناك.
-route_up	أعلى
-route_down	أسفل
-route_remove	أزل الأخير
-route_clear	لا تطبع
-save_printers	حفظ الطابعات
 print_test_page	طباعة صفحة اختبار
 no_printer_assigned	لا طابعة
-test_page_no_printer	لا طابعة لـ {place} — عيّن واحدة أعلاه ثم أعد المحاولة
 test_page_pick_first	اختر أولاً طابعة/طابعات الاختبار — ثم اطبع صفحة اختبار
 test_printers_dd	طابعات صفحة الاختبار
 test_printers_dd_n	{n} طابعة اختبار · انقر للتغيير
@@ -884,18 +724,12 @@ batch_cancel_none	حدد أولاً أطباقاً مرسلة — ثم إلغا�
 batch_cancel_title	إلغاء المحدد — سبب واحد، إيصال لكل مطبخ
 batch_cancel_ok	أُلغي {n} طبق · {slips} إيصال → {kitchens}
 batch_cancel_ok_noprint	أُلغي {n} طبق — طباعة KOT التلقائية متوقفة، بلا إيصال
-no_printer_kitchen_station	لا توجد طابعة لهذه محطة المطبخ — مطبخ → محطات المطبخ → طابعات لهذه المحطة
 printers_saved	تم حفظ طابعات هذا الجهاز
-test_page_sent	أُرسلت صفحة الاختبار — تحقق من الطابعة
 test_page_sent_one	أُرسلت صفحة الاختبار إلى {name} — تحقق من تلك الطابعة
-printers_found	تم العثور على {n}: {list}
 printers_find_synced	عُثر على {n} — {new} جديد
-printer_on_device	محفوظ
-printer_already_added	مضاف مسبقاً
 printer_already_saved	محفوظ بالفعل: {name}
 find_printers	ابحث عن الطابعات
 printers_looking	جارٍ البحث عن الطابعات على هذا الجهاز وWi‑Fi…
-saving_printer	إضافة الطابعة…
 cancelled	ملغى
 press_back_again_exit	اضغط «رجوع» مرة أخرى للخروج
 cancelling	جارٍ الإلغاء…
@@ -904,10 +738,6 @@ removed	تمت الإزالة
 updating_order	جارٍ التحديث…
 order_updated	تم تحديث الطلب
 printers_tap_find	اضغط «بحث» لعرض الطابعات التي يستطيع هذا الجهاز استخدامها.
-printers_none_found	لم يُعثر على طابعات — اكتب اسم طابعة النظام أو عنوان شبكة (مثل 192.168.1.50).
-printer_from_find	تمت إضافة {name}
-kot_printer_ph	طابعة طلبات المطبخ (KOT)
-bill_printer_ph	طابعة الفواتير
 kot_print_on	طباعة المطبخ: تشغيل
 kot_print_off	طباعة المطبخ: إيقاف
 queue_refused	لم يقبلها المطعم ({n}) — راجع كل واحد منها عند الكاونتر:
@@ -919,8 +749,6 @@ connected_now	متصل الآن
 backup_failed	فشل آخر نسخ احتياطي تلقائي: {e}
 backup_overdue	لا نسخة احتياطية منذ {n} أيام — اترك التطبيق مفتوحًا على هذا الجهاز ليتمكن من النسخ.
 disk_low	تبقّى {mb} ميغابايت فقط على هذا الجهاز — سيفشل النسخ الاحتياطي قريبًا. أفرغ بعض المساحة.
-last_seen_devices	آخر ظهور: {time}
-sync_interval	مزامنة كل {secs} ثانية
 connection_to_shop	الاتصال بالمطعم
 supplier_name_ph	اسم المورّد (أو الطرف)
 supplier_ph	المورّد
@@ -1012,7 +840,6 @@ branch_export_help	يُعدّ Export ملف branch_snapshot_CODE_DATE.json في 
 brand_shown_help	يظهر على الشاشات داخل التطبيق. يبقى اسم التطبيق المثبت وأيقونته على هذا الجهاز كما في قائمة المنصة.
 app_icon	أيقونة التطبيق
 logo_help	علامة اختيار متاحة لوضع شعار المتجر على الشاشات في التطبيق.
-onboard_layout	ما ستحصل عليه
 item_photo_help	اختياري. بدون صورة، نعرض الأحرف الأولى من اسم العنصر.
 stamp_heading	ختم
 stamp_image_help	صورة الختم الاختيارية على الفواتير المطبوعة وشاشة الضيف.
@@ -1027,7 +854,6 @@ currency_use_help	مرّر واضغط استخدم لأي عملة مدعومة.
 day_close_help	تسجيل إقفال اليوم يحفظ هذا الملخص (وفرق الدرج إن عُدّ) في سجل التدقيق. لا يوقف البيع.
 expenses_word	المصروفات
 feature_access_help	وصول ميزات الموظف المحدد (اضغط بعد الإضافة)
-footer_local	SQLite محلي · مجاني للأبد · بلا سحابة
 fresh_book_khaynjo	جديد = قائمة فارغة (أضف الأصناف لاحقًا في القائمة). دفتر = اكتب الأصناف الافتتاحية ومن يَدين لك أدناه.
 fresh_selected	تم اختيار «جديد» — يبقى الكتالوج فارغاً. اضغط «تم» عندما تكون جاهزاً.
 owner_ready	المالك جاهز — قم بإعداد متجرك
@@ -1042,13 +868,9 @@ money_in_sales	المال الوارد (المبيعات)
 net_word	الصافي
 offline_badge	دون اتصال
 optional_login_help	دخول اختياري (معرف + كلمة مرور). يضبطه المالك مرة واحدة؛ وبعدها يمكن للمستخدم فقط تغيير كلمة المرور.
-or_unlock_login	أو افتح القفل بمعرف الدخول + كلمة المرور
 permission_preset	إعداد الأذونات
-preset_help_khaynjo	أمين الصندوق: البيع. المدير: البيع + الأصناف + الإلغاء/التعديل.
-product_locked_khaynjo	Khaynjo
 product_only_khaynjo	هذا التطبيق Khaynjo فقط — نظام تشغيل المطاعم. للمهن الأخرى منتجات Kumkaj منفصلة.
 purchases_cogs	المشتريات (COGS)
-qty_cap	الكمية
 restore_help	الاستعادة: اختر نسخة احتياطية. تفتح الدفاتر كما كانت حينها؛ وتُحفظ الدفاتر الحالية أولًا، لذا يمكن التراجع.
 wipe_data_heading	حذف البيانات المحلية
 wipe_data_help	للمالك فقط — نفس خيارات إلغاء تثبيت Windows. «سجلات العمل» تمسح سجل التداول وتُبقي القائمة والإعداد (مثل رمز فتح الطوارئ). «إعداد المحل» تزيل قاعدة بيانات الدفاتر. «تفضيلات الشاشة» تمسح النافذة/اللغة. أكّد برمز المالك. رمز فتح الطوارئ في «الفريق» منفصل (مسح سري عند الفتح).
@@ -1066,7 +888,7 @@ wipe_schema_done	تم مسح إعداد المحل — اختر Server أو Clie
 rounded_total	المجموع المقرّب
 setup_app_khaynjo	إعداد Khaynjo
 shop_logo_optional	شعار المتجر (اختياري)
-stock_type_help	اكتب اسم الصنف (جزء منه يكفي)، كمية، ثم عدّل. الأصناف غير المعدودة بعد تحتاج بدء العد مرة واحدة.
+stock_type_help	اكتب اسم الصنف (جزء منه يكفي)، كمية، ثم عدّل. + مخزون يبدأ عدّ صنف لم يُعدّ بعد.
 team_owner_help	اترك الشخص فارغًا لإضافة أحد: الاسم والعمل واسم المستخدم والرمز وكلمة مرور اختيارية، ثم أضف. اختر شخصًا لتحرير النموذج نفسه — الاسم واسم المستخدم وكلمة المرور والشاشات والصلاحيات — ثم احفظ. رمزك وكلمة مرورك أنت تسجيل دخول واحد في الأسفل. المالك لا يغيّر رمز أي شخص آخر.
 team_owner_row_help	أنت تحرّر «المالك» فقط: اسم العرض واسم المستخدم وكلمة المرور. الشاشات وصلاحيات المال ومحطات «المطبخ» تبقى كاملة لـ«المالك» ولا تُعرض هنا. اختر من «الموظفون» لتغيير إعداد عمله.
 team_owner_identity_hint	«المالك» يحتفظ بكل الشاشات والصلاحيات. «حفظ» يغيّر اسم العرض وتسجيل الدخول فقط.
@@ -1086,7 +908,6 @@ staff_renamed	تم حفظ الاسم
 staff_setup_copied_hire	تم نسخ الإعدادات من {name} — حدد اسماً جديداً وكود PIN، ثم أضف موظفاً
 staff_setup_copied_edit	تم نسخ إعدادات {from} على {to}
 staff_copy_need_selected	حدد الشخص الذي سيتم تعديله أولاً
-staff_copy_need_source	اختر إعدادات أي شخص لنسخها
 staff_copy_same	هذه نفس الشخصية — اختر شخصاً آخر
 staff_rename_need_selected	حدد الشخص الذي سيتم إعادة تسميته أولاً
 team_pick_hint	حدد الشخص للتعديل — ستظهر الشاشات وحقوق الأموال ومحطات المطبخ لهذا الشخص فقط.
@@ -1103,15 +924,9 @@ unit_picker_off	إيقاف
 we_owe_them	ندين لهم
 who_unlocking	من يفتح القفل؟
 locked_word	مقفل
-show_pin	اعرض الرمز
-hide_pin	أخفِ الرمز
 set_owner_pin	عيّن رمز المالك
 enter_owner_passcode	أدخل رمز المالك
 enter_staff_passcode	أدخل رمز الموظف
-pin_count_zero	0 / 12 أرقام · 4 على الأقل، ثم حسناً
-pin_count_need	{} / 12 أرقام · يلزم {} أكثر
-pin_count_full	12 / 12 أرقام · اضغط حسناً
-pin_count_ready	{} / 12 أرقام · اضغط حسناً عندما تكون جاهزاً
 pin_hint_choose	اختر 4–12 رقماً (لوحة مفاتيح أو لوحة لمس) · Enter/حسناً للحفظ
 pin_hint_new	رمز مالك جديد من 4–12 رقماً (لوحة مفاتيح أو لوحة لمس) · Enter/حسناً
 pin_hint_shop_code	جهاز المتجر · رمز الاقتران {}
@@ -1125,14 +940,10 @@ icon_custom	الأيقونة: شعار متجرك الخاص
 icon_default	الأيقونة: شعار Kumkaj (الافتراضي) — اختر شعارك
 logo_yours	الشعار: شعار متجرك — يظهر على الشاشات والإيصالات
 logo_default	الشعار: شعار Kumkaj (الافتراضي) — اختر شعارك إن كان لديك واحد
-tmpl_current	الحالي: {} — {}
-tmpl_selected	المحدد: {} — {}
 setup_complete	اكتمل الإعداد
 onboard_fresh_tmpl	جديد · {} — يبدأ الكتالوج فارغًا؛ أضف الأصناف في الأصناف ثم اضغط تم.
 onboard_book_tmpl	دفتر · {} — أضف الأصناف والرصيد الافتتاحي ثم اضغط تم.
-onboard_template_tmpl	سمِّ المكان إن شئت، ثم اختر طريقة البدء.
 tmpl_blurb	الطاولات والطلبات وتذاكر المطبخ والفواتير والدفاتر.
-tmpl_how	بِع عند الكاونتر؛ الصالة للطاولات وطلبات المطبخ؛ الدفاتر لدفتر اليوم.
 reports_facet_title	التقارير
 reports_facet_help	دفاتر اليوم، أعمار أرصدة الأطراف، قيود البنك وأرباح وخسائر الفترة.
 against_bill_ph	مقابل الفاتورة رقم أعلاه (اختياري)
@@ -1143,14 +954,12 @@ amount_ph	المبلغ
 amount_received_ph	المبلغ المستلم
 amount_we_pay_ph	المبلغ الذي ندفعه
 business_name_ph	اسم النشاط التجاري
-category_new_ph	الفئة (اختياري، تُنشأ إن كانت جديدة)
 code_bag_ph	الرمز (bag)
 conv_factor_ph	العامل (25 = 1 bag → 25 kg)
 country_code_ph	رمز الدولة مثال IN, GB, US, AE, BR
 credit_khata_amount_ph	مبلغ الائتمان / الحساب
 credit_limit_ph	حد الائتمان (0 = لا شيء)
 from_code_ph	الرمز من (bag)
-item_name_lang_ph	اسم الصنف — اكتبه بلغتك
 login_id_opt_ph	معرف الدخول (اختياري)
 manager_pin_ph	رمز المدير (فقط إذا لم تتمكن من الإلغاء)
 new_branch_name_ph	اسم الفرع الجديد
@@ -1158,15 +967,12 @@ new_password_ph	كلمة مرور جديدة (اختياري)
 new_pin_ph	رمز جديد (4–12 رقمًا)
 note_bank_ph	ملاحظة (إيداع، سحب، …)
 note_buy_expense_ph	ملاحظة (وقود، إيجار، …)
-note_expense_ph	ملاحظة (وقود، مكتب، …)
 options_khaynjo_ph	خيارات (اختياري) — Extra cheese=40, Large=80
-part_second_way_ph	جزء بطريقة ثانية (اختياري)
 phone_ph	الهاتف
 place_name_ph	اسم هذا المكان
 qty_example_ph	الكمية (مثال 1.5 للكيلوغرام)
 quantity_ph	الكمية
 reason_required_ph	السبب (مطلوب)
-role_title_ph	المسمى الوظيفي (مثال Barista)
 service_pct_ph	الخدمة % اختياري 0/10/12
 short_code_ph	الرمز القصير (MG02)
 starting_password_ph	كلمة مرور البدء (اختياري)
@@ -1198,11 +1004,6 @@ tile_occupied	مشغولة
 tile_food_ready	الطعام جاهز
 tile_bill_printed	طُبعت الفاتورة
 tile_paid	مدفوع
-tile_bill_btn	الفاتورة
-tile_occupy_btn	أجلس الضيوف
-tile_free_btn	تحرير الطاولة
-tile_ready_btn	جاهزة
-tile_undo_bill	تراجع عن الفاتورة
 summary_busy	طاولات مشغولة
 summary_to_collect	للتحصيل
 summary_on_floor	في الصالة
@@ -1226,14 +1027,11 @@ expected_in_drawer	المتوقع في الدرج
 right_discount	منح خصم
 floor_in_kitchen	في المطبخ
 floor_eating	يتناولون الطعام
-pick_category	اختر فئة
-close_category_list	إغلاق قائمة الفئات
 new_category_row	فئة جديدة — تُنشأ عند حفظ الصنف
 your_category	فئتك
 suggested_category	مقترحة — من أطباقنا
 category_search_ph	الفئة — ابحث في فئاتك أو اكتب جديدة
 line_sent_state	أُرسل إلى المطبخ
-line_nc_state	مجاني (NC) — بلا رسوم
 cancel_item_short	إلغاء
 nc_short	مجاني
 charge_again_short	احتساب
@@ -1286,10 +1084,7 @@ reset_bill_format	إعادة للافتراضي
 bill_format_reset	أُعيد تنسيق الفاتورة للافتراضي
 reset_kot_format	إعادة للافتراضي
 kot_format_reset	أُعيد تنسيق KOT للافتراضي
-kot_format	تنسيق KOT
-kot_format_help	إيصالات المطبخ تبقى KOT قياسياً — بلا أسعار؛ الأطباق تُطبع دائماً. الأسطر الاختيارية والعنوان والنسخ والعرض وحجم الخط مضبوطة كي لا تُقص.
 kot_format_fields	الحقول
-kot_field_next	الحقل التالي
 kot_field_show	إظهار
 kot_field_hide	إخفاء
 kot_field_on	إظهار
@@ -1299,47 +1094,30 @@ kot_weight_light	رفيع
 bill_kot_panel_help	تخطيط الفاتورة وإيصال المطبخ، لكل منهما عرض محتوى خاص. أمين صندوق الفاتورة من أصدرها أو سوّاها؛ نادل KOT من أرسل تذكرة المطبخ تلك — قصة الطلب الكاملة تبقى في الدفاتر.
 std_size_ph	مثال 18, 20, 26…
 kot_show_shop	اسم المحل
-kot_hide_shop	إخفاء المحل
 kot_show_time	الوقت
-kot_hide_time	إخفاء الوقت
 kot_show_waiter	النادل
-kot_hide_waiter	إخفاء النادل
 kot_show_station	المحطة
-kot_hide_station	إخفاء المحطة
 kot_show_table	الطاولة
-kot_hide_table	إخفاء الطاولة
 kot_show_kot_no	رقم KOT
-kot_hide_kot_no	إخفاء رقم KOT
-kot_width	عرض الورق
-kot_width_58	58 mm
-kot_width_80	80 mm
 kot_kind_heading	نوع KOT
 kot_kind_original	أصلي
 kot_kind_duplicate	مكرر
 kot_kind_modified	معدل
 kot_kind_cancelled	ملغى
-kot_style_heading	حجم الحقل ووزنه
 kot_style_title	العنوان
-kot_style_field_pick	اختر الحقل
 kot_weight_regular	عادي
 kot_weight_bold	عريض
 kot_align_start	ابدأ
 kot_align_center	توسيط
 kot_align_end	النهاية
-content_width	عرض المحتوى (مم)
 content_width_bill	عرض محتوى الفاتورة (مم)
 content_width_kot	عرض محتوى تذكرة المطبخ (مم)
 content_width_ph	أو اكتب عرض المحتوى، 40–210 مم
-content_width_help	عرض طباعة هذا السند. تحافظ الفاتورة وتذكرة المطبخ على عرض كل منهما بشكل منفصل.
 content_width_bill_help	عرض فاتورة الضيف عند الطباعة، بالـ mm (40–210). تُطبع بهذا الحجم الحقيقي على أي ورق؛ وعلى ورق أضيق من ذلك يُقصّ الجزء الذي يتجاوز حافة الطباعة (انظر الورق). لتذاكر المطبخ عرضها الخاص في تبويب KOT.
 content_width_kot_help	عرض تذكرة المطبخ عند الطباعة، بالـ mm (40–210). تُطبع بهذا الحجم الحقيقي على أي ورق؛ وعلى ورق أضيق من ذلك يُقصّ الجزء الذي يتجاوز حافة الطباعة (انظر الورق). لفواتير الضيوف عرضها الخاص في تبويب الفاتورة.
 vp_paper_width	عرض المحتوى (مم)
 vp_paper_width_ph	أو اكتب عرض المحتوى، 40–210 مم
 vp_paper_width_help	عرض المحتوى يُضبط ضمن «تنسيق الفاتورة وKOT» — للفاتورة (افتراضي 210 مم) وتذكرة المطبخ (افتراضي 80 مم) كل على حدة.
-kot_size	حجم الخط
-kot_size_s	صغير
-kot_size_m	عادي
-kot_size_l	كبير
 std_size	حجم الخط
 kot_copies	نسخ
 kot_copies_1	1
@@ -1355,29 +1133,21 @@ test_bill_sent	تم إرسال معاينة الفاتورة
 test_print_no_printer	لا يوجد طابعة لهذا الطلب — اختر واحدة من هذه الشاشة
 std_print	حجم طباعة الفاتورة
 std_print_help	حجم الخط لمهام فاتورة Standard Portrait وLandscape على طابعات نظام التشغيل / المستندات (أدخل النقاط — لا صغير/عادي/كبير). نفس الحجم في الاتجاهين. أحجام إيصالات المطبخ في تبويب KOT.
-std_size_s	صغير
-std_size_m	عادي
-std_size_l	كبير
 save_std_print	حفظ حجم الطباعة
 std_print_saved	تم حفظ حجم الطباعة
 print_brand_kit	طقم علامة الطباعة
 print_brand_kit_help	ختم وصورة QR للدفع اختيارية على وجه الفاتورة وشاشة ضيف LAN. QR الديناميكي لـ UPI من الـ VPA أعلاه يعمل حتى بلا صورة QR دفع.
 choose_stamp	اختر الختم
 clear_stamp	أزل الختم
-stamp_set	الختم: محفوظ — شاشة الضيف واسم على الفاتورة
 stamp_none	الختم: لا يوجد
 choose_payment_qr	اختر QR الدفع
 clear_payment_qr	أزل QR الدفع
-payment_qr_set	QR الدفع: محفوظ — على شاشة الضيف (بدل QR مبلغ UPI)
-payment_qr_none	QR الدفع: لا يوجد — QR المبلغ من UPI عند الدفع
 aggregator_import	طلبات المجمّع (ملف)
 aggregator_import_help	استيراد محلي اختياري: ضع import_aggregator_orders.json في مجلد النسخ الاحتياطية (مصفوفة أو {"orders":[…]}) ثم اضغط «استيراد». لا يوقف الكاونتر أبدًا؛ Zomato/Swiggy المباشر هو Cloud.
 import_aggregator_file	استيراد ملف المجمّع
 team_pick_ph	اسم الموظف للتعديل
 select_staff	اختر هذا الموظف
 rights_help	إجراءات المال والصالة لهذا الشخص — اضغط للتبديل: مسموح → يحتاج رمز المدير → غير مسموح. إعادة طباعة الفاتورة للفواتير فقط؛ محطات المطبخ هي القائمة أدناه.
-dish_picker_help	ابحث في أطباقنا أو تصفحها واضغط على طبق ليملأ اسمه وصورته، أو احتفظ باسمك الخاص. ضع السعر (0 مقبول)، ثم أضف الصنف.
-close_dish_list	إغلاق قائمة الأطباق
 own_item_name	استخدمه كاسم خاص لصنفك
 on_your_menu	في قائمتك
 edit	تعديل
@@ -1386,7 +1156,6 @@ schemes_help	اشترِ واحدًا واحصل على آخر، وخصم نسب�
 scheme_bogo_ph	اشترِ 2 ثالي واحصل على 1 تشاس
 add_scheme	أضف BOGO
 schedule_ph	الوقت / ساعة سعيدة — Mon-Fri 07:00-11:00 أو HappyHour 17:00-19:00=150
-upi_qr	UPI QR
 show_upi_qr	عرض QR لـ UPI
 close_upi_qr	إغلاق
 upi_qr_help	الضيف يمسح ويدفع. اضغط «خذ الدفع» بعد الدفع. شاشة ثانية: افتح عنوان الخادم /display على الشبكة المحلية.
@@ -1396,7 +1165,6 @@ recall_kot_ph	KOT # للاسترجاع
 role_help_customer	الدور: العميل — AR (يدينون لنا). يمكن أن تكون الشركة نفسها موردًا أيضًا.
 role_help_both	الأدوار: المرسل + الناقل — طرف واحد، دفترا AR وAP، الصافي في التقارير.
 role_help_supplier	الدور: المورد — AP للمشتريات.
-dine_in_pick_table	اختر طاولة للجلوس…
 choose_table	اختر طاولة
 change_table	تغيير الطاولة
 pick_table_banner	اختر طاولة لهذا الطلب
@@ -1409,24 +1177,12 @@ price_ph_gst_inside	السعر ({tax} شامل)
 cancel_needs_table	افتح هذا الطلب من الصالة (طاولة) للإلغاء بعد المطبخ — تبقى KOT الكاونتر على التذكرة حتى الدفع
 taxable_value	القيمة الخاضعة
 gst_inside_price_note	({tax} شامل)
-start_with_template	ابدأ بقالب قائمتنا
-template_heading	قالب قائمتنا
 template_need_download	نزّل رف صور الأطباق العام (~1,459 طبقاً)، ثم استورد الأسماء الناقصة إلى قائمتك.
-template_download_shelf	تنزيل رف الصور
 template_info	{c} فئات و{d} طبقًا بالصور جاهزة للإضافة. السعر يبدأ من ₹0 — حدّد أسعارك لاحقًا.
-template_import	استيراد القالب كاملًا
-template_confirm	إضافة {d} طبقًا مع فئاتها؟ أطباقك الحالية تبقى كما هي.
-template_yes	نعم، استورد
 template_importing	جارٍ استيراد القائمة…
 template_import_progress	جارٍ الاستيراد… {d}/{t}
 template_done	كل أطباق القالب موجودة في قائمتك.
 template_imported	أُضيف {d} طبقًا و{c} فئات — حدّد الأسعار في هذه الشاشة
-client_template_heading	قائمة العميل
-client_template_info	{title}: {c} فئات و{d} أطباق بأسعار وصور وأسماء بديلة. الناقصة فقط — أسماؤك تبقى كما هي.
-client_template_import	استيراد هذه القائمة
-client_template_confirm	إضافة {d} طبقًا من {title}؟ أطباقك الحالية تبقى كما هي.
-client_template_importing	جارٍ استيراد {title}…
-client_template_done	كل أطباق {title} موجودة في قائمتك.
 client_template_imported	أُضيف {d} طبقًا و{c} فئات من {title}
 resv_heading	الحجوزات
 resv_name_ph	اسم الضيف
@@ -1439,7 +1195,6 @@ resv_seat	جلسوا
 resv_none	لا حجوزات قادمة.
 guests_word	ضيوف
 delivery_by_ph	التوصيل بواسطة (سائق أو موظف)
-kitchen_all_day	للطهي الآن: {items}
 kitchen_all_day_head	لطهي الآن
 kitchen_tab_live	مباشر
 kitchen_tab_recall	استرجاع
@@ -1458,20 +1213,13 @@ split_send_first	أرسل الطلب للمطبخ أولًا — فقط ما و�
 split_pick_some	اضغط أولًا على أطباق الفاتورة المنفصلة
 split_done	تم إنشاء فاتورة منفصلة — على المخطط بجانب هذه الطاولة
 split_marked	فاتورة منفصلة
-order_empty_pick	الطلب فارغ — اضغط «إضافة أطباق» بالأعلى لاختيار الأطباق.
 add_dishes	إضافة أطباق
 order_so_far	في هذا الطلب: {n} · {total}
 no_dish_match	لا يوجد طبق يطابق «{q}»
 pick_done	تم
-printer_route_mode	إذا كان هناك عدة طابعات في هذا المكان
 printer_mode_first	الأولى التي تعمل
 printer_mode_all	الطباعة على الكل
 kot_show_area	المنطقة
-kot_hide_area	إخفاء المنطقة
-kot_show_title	سطر العنوان
-kot_hide_title	إخفاء العنوان
-kot_field_cycle	تحديد التالي
-kot_field_select	تحديد التالي
 dishes_n	{n} أطباق
 recipe_ph	الوصفة (اختياري) — الحصة الواحدة تستخدم: Rice=0.2, Paneer=0.15
 reorder_ph	اشترِ المزيد عند
@@ -1504,7 +1252,6 @@ sel_copied	تم النسخ
 items_tmpl_khaynjo	قالب أصناف Khaynjo
 items_tmpl_named	قالب {name}
 app_tmpl_named	قالب تطبيق {name}
-private_code_ph	رمز من 12 رقمًا
 stamp_on	الختم: محفوظ
 pay_qr_on	QR الدفع: محفوظ
 pay_qr_off	QR الدفع: لا يوجد
@@ -1516,7 +1263,6 @@ kot_copy_from_help	ينسخ حجم كل سطر ووزنه ومحاذاته من 
 items_tmpl_heading	قوالب الأصناف
 items_tmpl_help	أطباق وفئات وصور لقائمتك. تبقى إعدادات المتجر والموظفون كما هم.
 public_tmpl_help	قوائم بداية يمكن لأي شخص تنزيلها. تحتاج إلى الإنترنت مرة واحدة.
-private_tmpl_help	قوائم عملاء محمية برمز من 12 رقمًا من جهة اتصالك في Khaynjo.
 msg_storage_not_ready	قاعدة البيانات غير جاهزة
 msg_storage_restart	قاعدة البيانات غير جاهزة — أعد تشغيل التطبيق
 msg_staff_name_needed	اكتب اسم الموظف أو معرف الدخول، أو اختر من القائمة

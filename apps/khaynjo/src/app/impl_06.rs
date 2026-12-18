@@ -3686,110 +3686,6 @@ impl App {
         }
     }
 
-    /// Select a table for the drawn-layout editor and fill X/Y/W/H fields.
-    fn select_floor_layout_table(&mut self, cx: &mut Cx, table_id: &str) {
-        let box_ = {
-            let mut st = app_state().lock().unwrap();
-            st.floor_layout_sel = Some(table_id.to_string());
-            st.tables
-                .iter()
-                .find(|t| t.id == table_id)
-                .map(|t| (t.layout_x, t.layout_y, t.layout_w, t.layout_h))
-        };
-        if let Some((x, y, w, h)) = box_ {
-            let w = if w > 0.0 { w } else { FLOOR_LAYOUT_PACK_W };
-            let h = if h > 0.0 { h } else { FLOOR_LAYOUT_PACK_H };
-            self.ui
-                .text_input(cx, ids!(layout_x_input))
-                .set_text(cx, &format!("{x:.0}"));
-            self.ui
-                .text_input(cx, ids!(layout_y_input))
-                .set_text(cx, &format!("{y:.0}"));
-            self.ui
-                .text_input(cx, ids!(layout_w_input))
-                .set_text(cx, &format!("{w:.0}"));
-            self.ui
-                .text_input(cx, ids!(layout_h_input))
-                .set_text(cx, &format!("{h:.0}"));
-        }
-        self.sync_chrome(cx);
-    }
-
-    fn parse_layout_fields(&mut self, cx: &mut Cx) -> Result<(f64, f64, f64, f64), String> {
-        let parse = |raw: String| -> Result<f64, String> {
-            let t = raw.trim().replace(',', ".");
-            if t.is_empty() {
-                return Ok(0.0);
-            }
-            t.parse::<f64>()
-                .map_err(|_| "Enter numbers for X Y W H".into())
-        };
-        let x = parse(self.ui.text_input(cx, ids!(layout_x_input)).text())?;
-        let y = parse(self.ui.text_input(cx, ids!(layout_y_input)).text())?;
-        let w = parse(self.ui.text_input(cx, ids!(layout_w_input)).text())?;
-        let h = parse(self.ui.text_input(cx, ids!(layout_h_input)).text())?;
-        Ok((x, y, w.max(40.0), h.max(40.0)))
-    }
-
-    fn save_floor_layout_fields(&mut self, cx: &mut Cx) {
-        let result = (|| -> Result<(), String> {
-            let (x, y, w, h) = self.parse_layout_fields(cx)?;
-            let mut st = app_state().lock().unwrap();
-            let tid = st
-                .floor_layout_sel
-                .clone()
-                .ok_or_else(|| st.t("floor_layout_pick"))?;
-            let actor = st.actor()?;
-            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-            store.set_table_layout(&tid, x, y, w, h, &actor)?;
-            st.tables = store.list_tables()?;
-            Ok(())
-        })();
-        match result {
-            Ok(()) => {
-                self.set_status(cx, {
-                    let st = app_state().lock().unwrap();
-                    st.t("floor_layout_saved")
-                });
-                self.sync_chrome(cx);
-            }
-            Err(e) => self.set_status(cx, e),
-        }
-    }
-
-    fn nudge_floor_layout(&mut self, cx: &mut Cx, dx: f64, dy: f64) {
-        let cur = match self.parse_layout_fields(cx) {
-            Ok(v) => v,
-            Err(e) => {
-                self.set_status(cx, e);
-                return;
-            }
-        };
-        let (x, y, w, h) = (cur.0 + dx, (cur.1 + dy).max(0.0), cur.2, cur.3);
-        self.ui
-            .text_input(cx, ids!(layout_x_input))
-            .set_text(cx, &format!("{x:.0}"));
-        self.ui
-            .text_input(cx, ids!(layout_y_input))
-            .set_text(cx, &format!("{y:.0}"));
-        let result = (|| -> Result<(), String> {
-            let mut st = app_state().lock().unwrap();
-            let tid = st
-                .floor_layout_sel
-                .clone()
-                .ok_or_else(|| st.t("floor_layout_pick"))?;
-            let actor = st.actor()?;
-            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-            store.set_table_layout(&tid, x.max(0.0), y, w, h, &actor)?;
-            st.tables = store.list_tables()?;
-            Ok(())
-        })();
-        match result {
-            Ok(()) => self.sync_chrome(cx),
-            Err(e) => self.set_status(cx, e),
-        }
-    }
-
     /// Open a table from the floor: what it already has is the ticket; new
     /// taps go on the next KOT. On a paid table this seats new guests.
     /// Pick-table mode: first Choose seats unsent punches; Change table only
@@ -4130,13 +4026,6 @@ impl App {
         }
         self.ui.view(cx, ids!(floor_area_strip)).redraw(cx);
         self.sync_tab_chevrons(cx);
-    }
-
-    /// Index of the floor-focused table in `st.tables`, if any.
-    fn floor_focus_index(&self) -> Option<usize> {
-        let st = app_state().lock().unwrap();
-        let id = st.floor_focus_table_id.as_ref()?;
-        st.tables.iter().position(|t| &t.id == id)
     }
 
     /// Floor: print the guest bill for `tables[item_id]` (waiter + owner).

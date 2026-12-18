@@ -1,7 +1,5 @@
 # Welsh — Cymraeg (cy). One key<TAB>text per line, in en() order; keep {placeholders}.
-app_tagline	Archebion bwyty, cegin a llyfrau. Am ddim all-lein.
 unlock	Datgloi
-pin_hint	PIN y perchennog yn dechrau fel 0000
 sell	Archeb
 buy	Prynu
 books	Llyfr y dydd
@@ -22,15 +20,12 @@ reports_balance_sheet	Mantolen
 reports	Llyfr banc ac elw/colled
 refresh	Adnewyddu
 undo	Dadwneud
-start_tracking	Dechrau tracio
 stock_minus	− Stoc
 stock_plus	+ Stoc
 settle_cash	Setlo arian parod
 settle_card	Setlo cerdyn
 items	Dewislen ac eitemau
 nav_items	Dewislen
-more	Mwy
-your_items	Eich dewislen
 items_help	Tapiwch eitem i'w golygu. Mae eitem newydd yn clirio'r ffurflen. Chwiliwch ein prydau neu teipiwch eich enw a llun eich hun, gosodwch bris (mae 0 yn iawn), yna Ychwanegu. Mae gwerthiannau a gofnodwyd eisoes yn cadw'r enw y codwyd tâl ag ef.
 add_item	Ychwanegu eitem
 new_item	Eitem newydd
@@ -48,21 +43,16 @@ upi	UPI
 card	Cerdyn
 credit	Partïon
 clear	Clirio
-ready_to_sell	Barod i'w gofnodi
 today_prefix	Heddiw
-today_mid	heddiw
 owed	heb ei dalu
-round_word	talgrynnu
 back	Nôl
 sold_out	Ddim ar gael
 restock	Ailstocio
 not_tracked	Heb ei dracio
 in_stock	mewn stoc
 marked_sold_out	Wedi'i nodi ddim ar gael
-add_upper	YCHWANEGU
 na	Amh.
 qty	Pwys/Nifer
-unit_at	Cyfradd @
 actual	Gwirioneddol
 applied	Wedi'i gymhwyso
 note_ph	Nodyn (dewisol)
@@ -112,7 +102,6 @@ bill_line_cashier	Ariannwr
 bill_meta_empty_help	Pan yn wag
 bill_meta_empty_always	Dangos bob amser
 bill_meta_empty_omit	Anwybyddu pan yn wag
-bill_meta_empty_tip	«Dangos bob amser» argraffu’r label yn unig (e.e. Enw:) heb werth — defnyddiol ar gyfer biliau gwestai gwag. «Anwybyddu pan yn wag» yn hepgor y llinell.
 bill_custom_add	Ychwanegu llinell
 bill_custom_remove	Tynnu
 bill_custom_line	Llinell bersonol
@@ -184,17 +173,13 @@ kot_station_cleared	Gorsaf wedi'i chlirio o {n} pryd: {station}
 kot_station_needed	Dewiswch orsaf gegin yn gyntaf
 kot_station_not_allowed	Dim hawl i ddefnyddio cegin: {station}
 kot_station_none	Dim gorsafoedd cegin eto — ychwanegwch un o dan Cegin neu Gosodiadau → Ardaloedd · gorsafoedd
-pos_tab_items	Eitemau a ychwanegwyd
-pos_tab_payment	Taliad
 hold_send	Dal
 hold_send_on	Wedi'i ddal
 hold_send_meta	Wedi'i ddal — nid y KOT hwn
 station_remove	Tynnu gorsaf
 station_remove_ph	Tapiwch orsaf yn y rhestr i'w thynnu
 station_removed	Gorsaf wedi'i thynnu: {name}
-settings_hub_title	Gosodiadau
 settings_hub_help	Agorwch un ardal ar y tro — llai o sgrolio, dewisiadau cliriach.
-settings_back	Nôl
 settings_sec_language	Iaith ac arian cyfred
 settings_sec_country	Gwlad a threth
 settings_sec_tills	Dyfeisiau eraill
@@ -267,22 +252,13 @@ diag_bundle_saved	Copi diagnosteg wedi'i gadw yn {path}
 diag_bundle_failed	Methu cadw copi diagnosteg yno — ceisiwch eto
 diag_clear	Clirio logiau diagnostig
 diag_cleared	Logiau diagnostig wedi'u clirio
-sidebar_settings	Bar ochr
 sidebar_settings_help	Yr un eiconau â'r rheilffordd ochr. Llusgwch res i aildrefnu. Trowch y switsh i ddangos neu guddio. Mae Gosodiadau a Chloi bob amser ar y bar.
 sidebar_always_on_short	Bob amser ymlaen
-sidebar_back_settings	Nôl
-sidebar_shown	Wedi'i ddangos
-sidebar_hidden	Wedi'i guddio
-sidebar_always_on	Bob amser ar y bar
-sidebar_shown_hint	Wedi'i ddangos ar y rheilffordd ochr / tabiau gwaelod
-sidebar_hidden_hint	Wedi'i guddio o'r bar
 sidebar_menu_items	Dewislen ac Eitemau
 sidebar_enable_all	Galluogi popeth
 sidebar_disable_all	Analluogi popeth
 sidebar_order_saved	Trefn y bar ochr wedi'i chadw
 sidebar_visibility_saved	Gwelededd y bar ochr wedi'i gadw
-amounts_hide	Cuddio
-amounts_show	Dangos
 counter	Cownter
 dine_in	Bwyta i mewn
 takeaway	Cludfwyd
@@ -290,16 +266,11 @@ order	Archeb
 tables	Byrddau
 kitchen	Cegin
 sales	Gwerthiannau
-sales_refunds	Gwerthiannau ac ad-daliadau
 day_close	Cau diwrnod
 reports_expenses	Llyfr banc ac elw/colled
 nav_reports	Adroddiadau
 nav_settings	Gosodiadau
 nav_lock	Cloi
-no_sale_yet	Dim gwerthiant eto
-favorites	Ffefrynnau
-favorites_help	Eitemau rydych chi'n eu gwerthu'n aml, wedi'u cadw ar gyfer eich mewngofnod. Ychwanegwch un at y bil, neu adeiladwch eich rhestr o'r holl eitemau isod.
-your_favorites	Eich ffefrynnau
 all_items	Pob eitem
 frequent	Aml
 added_items	Eitem(au) a ychwanegwyd
@@ -320,8 +291,6 @@ floor_areas_help	Mae ardaloedd yn ystafelloedd neu barthau ar y llawr (Bwyta i m
 area_new_ph	Ardal / ystafell newydd (e.e. AC, Gardd)
 add_area	Ychwanegu ardal
 area_added	Ardal “{name}” yn barod — ychwanegwch fyrddau iddi
-no_favorites	Dim ffefrynnau eto — ychwanegwch eitemau o'r rhestr isod.
-add_to_bill	Ychwanegu at y bil
 added	Wedi'i ychwanegu
 owes_word	yn ddyledus
 selected_word	Wedi'i ddewis
@@ -338,21 +307,12 @@ kot_cancelled	WEDI CANSLIO
 kot_start_btn	Dechrau
 kot_mark_ready	Nodi'n barod
 kot_done_btn	Wedi gorffen
-table_free	Rhydd — tapiwch i ddechrau archeb
-start_order	Dechrau archeb
-open_bill	Agor bil
-collect_payment	Casglu taliad
-table_running	Yn rhedeg
 payment_pending	Taliad yn aros
-collect_at_counter	casglu wrth y cownter
 inventory	Stocrestr
-inventory_stock	Stocrestr a stoc
 branches	Canghennau
-branches_org	Canghennau a sefydliad
 credit_customers	Partïon (credyd a chyflenwyr)
 customer_name_ph	Enw'r parti
 new_customer_ph	Enw parti newydd
-item_name_ph	Enw eitem (e.e. Masala Dosa)
 item_price_ph	Pris
 start_template	Cynnyrch
 team	Tîm
@@ -360,33 +320,24 @@ team_pins	Tîm a PIN
 my_pin_settings	Fy PIN
 settings_hub_help_my_pin	Newidiwch PIN datgloi'r person sydd wedi mewngofnodi ar y ddyfais hon.
 team_self_help	Un mewngofnod: PIN newydd, cyfrinair newydd, neu'r ddau. Gadewch flwch yn wag i gadw'r hyn sydd gennych. Gofynnwch i'r Perchennog os oes angen sgriniau neu hawliau gwahanol arnoch.
-backup_settings	Copi wrth gefn a gosodiadau
-lock_app	Cloi'r ap
 pick	Dewis
-select	Dewis
 advance	Taliad ymlaen llaw
 owner	Perchennog
 staff	Gweithwyr
 photo	Llun
-auto	Awto
-prev	Blaenorol
-next	Nesaf
 ok	OK
 this_shop	Gweinydd
 extra_till	Cleient
 off	I ffwrdd
-tables_kitchen	Byrddau a chegin
 server	Gweinydd
 client	Cleient
 language_currency	Iaith ac arian cyfred
 language	Iaith
-choose_language	Dewiswch eich iaith
 language_setup_hint	Dilynwch iaith y ddyfais hon, neu dewiswch un eich hun.
 lang_follow_platform	Iaith y ddyfais
 lang_pick_user	Dewis iaith
 lang_platform_now	Iaith y ddyfais nawr
 selected_language	Wedi'i ddewis
-continue	Parhau
 this_device	Y DYFAIS HON
 device_use_q	Sut y defnyddir y ddyfais hon?
 choose_server	Dewiswch weinydd
@@ -400,7 +351,6 @@ owner_pin_remove_server	Mae angen PIN y Perchennog i dynnu'r gweinydd hwn
 device_setup_help	Gall y ddyfais hon fod yr siop (Gweinydd) neu desg arian ychwanegol (Cleient). Nid yw agor un yn dileu’r llall. Mae Cleient wedi’i baru yn cofio’r siop — dim cod paru ar bob ailgychwyn. Heb Weinydd eto, mae «Adfer copi wrth gefn» yn agor y llyfrau o ffeil a ddewiswch (yr un gwiriadau â Adfer yn Gosodiadau).
 app_template_heading	Templedi siop
 app_template_blurb	Dewiswch fwydlen gychwyn. Mae hepgor yn gadael siop wag.
-app_template_apply	Mewnforio templed
 app_template_skip	Hepgor am y tro
 app_template_status	Gweinydd yn barod — mewnforiwch dempled, neu hepgor
 app_template_importing	Yn cymhwyso {title}…
@@ -408,12 +358,10 @@ app_template_downloading	Wrthi'n llwytho'r templed i lawr…
 app_template_download_progress	Wrthi'n llwytho i lawr… {p}% ({d} / {t})
 app_template_download_paused	Mewnforiwch eto i ailddechrau — cedwir y ffeiliau gorffenedig
 app_template_public_hdr	Templedi
-app_template_private_hdr	Templed preifat
 app_template_public_hint	Agorwch yr adran hon i lwytho'r rhestr (angen y rhyngrwyd unwaith).
 app_template_code_not_found	Ni ddaethpwyd o hyd i'r templed
 app_template_need_internet	Angen y rhyngrwyd i lwytho templedi i lawr
 app_template_import_selected	Mewnforio'r dewis
-app_template_check_code	Gwirio'r cod
 app_template_import	Mewnforio
 app_template_from_device	Mewnforio o'r ddyfais hon
 app_template_from_device_help	Dewiswch ffolder sy'n cynnwys template.json (ac, yn ddewisol, shop_defaults.json).
@@ -487,8 +435,6 @@ lan_pages_heading	Tudalennau gwesteion ar Wi‑Fi
 lan_pages_help	Ar Wi‑Fi y siop hon, mae tudalennau gwesteion yn gweithio ar gyfer bwrdd arddangos, tocynnau, expo, ciosg, QR bwrdd ac adborth. Mae angen Cloud yn ddiweddarach ar westeion ar ddata symudol. Terfynell cerdyn / dolen dalu yn ddewisol pan mae'r rhyngrwyd ymlaen — nid yw byth yn rhwystro'r cownter.
 diag_send_heading	Rhannu oddi ar y ddyfais
 kot_dest_heading	Gorsaf gegin
-optional_login_heading	Mewngofnod dewisol
-rights_heading	Hawliau
 ops_panel	Gweithrediadau lleol
 crm_heading	Gwesteion a negeseuon
 crm_help	Pen-blwydd, teyrngarwch, anweithgar a gwesteion uchaf — ciw bwriadau SMS neu WhatsApp. Defnyddiwch {name} a {points} yn y neges. Mae'r Perchennog yn tapio anfon; does dim yn saethu ar ei ben ei hun.
@@ -519,24 +465,8 @@ fire_course	Tanio cwrs
 hold_item	Dal
 waiter_call	Galw gweinydd
 waitlist_add	Ychwanegu at y rhestr aros
-floor_view_grid	Rhwyll
-floor_view_layout	Cynllun
-floor_layout_x	X
-floor_layout_y	Y
-floor_layout_w	W
-floor_layout_h	H
-floor_layout_save	Cadw cynllun
-floor_layout_open	Agor bwrdd
-floor_layout_edit	Golygu cynllun
-floor_layout_pick	Tapiwch fwrdd i olygu ei gynllun
-floor_layout_saved	Cynllun y byrddau wedi'i gadw
-floor_layout_nudge_left	← 20
-floor_layout_nudge_right	→ 20
-floor_layout_nudge_up	↑ 20
-floor_layout_nudge_down	↓ 20
 sibling_pickers_help	Tapiwch Ymlaen/I ffwrdd fel unedau — cuddio ardaloedd, gorsafoedd a chyfraddau treth o ddewiswyr dyddiol; mae rhagosodiadau'r pecyn yn aros.
 bulk_price_apply	Cymhwyso pris swmp
-card_terminal_optional	Terfynell cerdyn / dolen dalu (dewisol pan mae rhyngrwyd ar gael)
 copy_report	Copïo adroddiad
 counted_cash_ph	Arian parod a gyfrifwyd yn y drôr
 country_tax	Gwlad a threth
@@ -544,19 +474,14 @@ tax_chrome	Labeli treth ar y til
 tax_chrome_help	Pan fydd i ffwrdd, mae'r ddesg archebion yn cuddio llinellau amcangyfrif GST/treth a deiliaid lle GST-yn-y-pris. Mae cyfraddau treth a gosodiadau Gwlad a threth yn aros — trowch labeli ymlaen eto unrhyw bryd. Mae rhai templedi siop yn dechrau gyda hyn i ffwrdd.
 tax_chrome_on	Dangos
 tax_chrome_off	Cuddio
-tax_chrome_saved_on	Labeli treth ar y til
-tax_chrome_saved_off	Labeli treth wedi'u cuddio ar y til
 tax_invoice_till	Anfoneb dreth ar y til
 tax_invoice_help	Pan fydd i ffwrdd, memo arian parod yn unig yw biliau ac mae botymau Anfoneb treth / Memo arian parod wedi'u cuddio ar y ddesg archebion. Mae rhai templedi siop yn dechrau gyda hyn i ffwrdd — trowch Dangos ymlaen unrhyw bryd i ddewis Anfoneb treth eto.
 tax_invoice_on	Dangos
 tax_invoice_off	Cuddio
-tax_invoice_saved_on	Anfoneb dreth ar y til
-tax_invoice_saved_off	Anfoneb dreth wedi'i chuddio — Memo arian yn unig
 pay_methods	Dulliau talu
 pay_methods_help	Pa fotymau sy'n ymddangos ar Cymryd taliad. Mae Arian parod yn aros bob amser. Mae rhai templedi siop yn dechrau gydag Arian parod yn unig — trowch UPI / Cerdyn / Credyd / Rhannu ymlaen eto yma.
 create_backup	Creu copi wrth gefn
 credit_limit_heading	Terfyn credyd (parti a ddewiswyd / a enwyd)
-day_close_summary	Crynodeb cau diwrnod
 delete_party	Dileu'r parti a ddewiswyd
 delivery	Dosbarthu
 done_open_books	Wedi gorffen — agor llyfrau
@@ -564,7 +489,6 @@ drawer_count	Cyfrif drôr (dewisol)
 expense_heading	Gwariant
 export_day	Allforio diwrnod
 extra_note_bill_ph	Nodyn ychwanegol ar y bil / gwerthiant hwn
-extra_note_expense_ph	Nodyn ychwanegol ar y gwariant olaf
 extra_tills_heading	Tiliau ychwanegol
 other_devices_help_heading	Gosod dyfeisiau eraill
 other_devices_help	Ar y ddyfais hon (Gweinydd): Dyfeisiau eraill → Caniatáu tiliau ychwanegol. Nodwch y cod paru a'r cyfeiriad Wi‑Fi. Tapiwch Caniatáu i ddyfeisiau eraill gysylltu os yw'n ymddangos. Ar gyfrifiadur, tapiwch Dechrau gyda'r cyfrifiadur hwn. Ar bob dyfais arall: gosodwch yr ap, dewiswch Modd Cleient, Dewch o hyd i weinydd y siop (neu teipiwch y cyfeiriad), rhowch y cod paru, Paru nawr. Mae archebion yn aros ar y ddyfais os yw Wi‑Fi yn gostwng ac yn mynd pan mae'r Gweinydd yn ateb eto. Mae argraffwyr cegin wedi'u gosod ar y Gweinydd (Gosodiadau → Argraffwyr) — mae tiliau ychwanegol yn anfon KOT yno.
@@ -574,12 +498,10 @@ import_day	Mewnforio diwrnod
 import_items_csv_plain	Mewnforio eitemau CSV…
 import_parties_csv	Mewnforio partïon CSV…
 item_name	Enw eitem
-kitchen_printing	Argraffwyr
 login_id_ph	Enw defnyddiwr
 mark_cleared	Nodi wedi'i glirio
 new_party_clear	Parti newydd (clirio ffurflen)
 new_party_kind_supplier_ph	Math parti newydd (Cyflenwr)
-next_country	Gwlad nesaf
 next_order	Archeb nesaf (clirio desg)
 nav_drafts	Drafftiau
 park_draft	Cadw fel drafft
@@ -613,8 +535,6 @@ pay_ap_cash	Talu AP arian parod
 pay_ap_heading	Talu'r hyn rydyn ni'n eu dyled (AP)
 pay_ap_upi	Talu AP UPI
 pay_selected_heading	Talu'r dewisedig (setlo dyled / cymryd rhagdaliad)
-pick_from_items	Dewis o'n heitemau
-prev_country	Gwlad flaenorol
 print_open	Argraffu / agor
 reason_amend_ph	Rheswm dros ddiwygio / gwagio / ad-daliad
 reason_note_ph	Rheswm / nodyn (gwastraff, cyfrif, …)
@@ -647,14 +567,10 @@ history_after_hours	Ar ôl oriau
 history_hours_ph	Oriau (1–168, rhagosodiad 4)
 history_hours_save	Cadw oriau
 history_clear_now	Clirio hanes nawr
-history_cleared	Hanes masnachu wedi'i glirio — gosodiad wedi'i gadw
-history_retention_saved	Clirio hanes wedi'i gadw
 history_hours_saved	Oriau hanes wedi'u cadw
-history_owner_only	Dim ond y Perchennog neu Weinyddwr all glirio hanes
 rollup	Crynhoi
 save_brand	Cadw brand
 save_business_id	Cadw id busnes
-save_business_name	Cadw enw busnes
 save_features	Cadw
 save_features_named	Cadw {name}
 save_features_ok	Gosodiad wedi'i gadw ar gyfer {name}
@@ -671,13 +587,8 @@ start_fresh	Dechrau o'r newydd
 stop_extra_tills	Stopio tiliau ychwanegol
 floor_cols_ph	Colofnau
 floor_cols_fit	Ffitio sgrin
-floor_cols_fit_sub	{n} yn ffitio yma
-floor_cols_fits	yn ffitio
-floor_cols_scroll	yn sgrolio i'r ochr
 floor_cols_min	Colofnau: o leiaf 1 — neu gadewch yn wag i ffitio'r sgrin
 floor_zoom_auto	Awto
-floor_zoom_out	Chwyddo allan
-floor_zoom_in	Chwyddo i mewn
 backup_auto	Copi wrth gefn yn awtomatig bob dydd · diwethaf {when} · cedwir y 14 diwrnod diwethaf yn {dir}.
 backup_auto_none	Copi wrth gefn yn awtomatig bob dydd — mae'r cyntaf yn rhedeg mewn munud.
 backup_copy_to	Mae copïau hefyd yn mynd i {dir}.
@@ -694,7 +605,6 @@ copy_pair_code	Copïo cod paru
 new_pair_code	Cod paru newydd
 pair_finishing	Yn gorffen paru… yn cymhwyso llyfrau'r siop
 pair_opening	Yn agor y til…
-pair_copied	Cod paru wedi'i gopïo
 kot_waiting	Yn aros i anfon
 lan_offline_waiting	Gweinydd y siop allan o gyrraedd · {n} yn aros
 lan_connecting	Yn cysylltu â'r siop…
@@ -709,13 +619,11 @@ firewall_waiting	Yn aros am annog y gweinyddwr…
 lan_join_help	Ar y ddyfais arall: Modd Cleient → Dewch o hyd i weinydd y siop (neu teipiwch {addr}) → cod paru {code}.
 lan_pair_status	Wi‑Fi {addr}
 lan_join_help_no_addr	Cysylltwch y ddyfais hon â Wi‑Fi i gael cyfeiriad.
-lan_no_address	Dim cyfeiriad Wi‑Fi eto — cysylltwch â Wi‑Fi y siop.
 lan_not_listening	Ddim yn derbyn dyfeisiau (porth {port} yn brysur). Ailgychwynnwch yr ap.
 lan_tills_off	Mae tiliau ychwanegol i ffwrdd. Caniatewch nhw i adael i ddyfais arall ymuno.
 paired_with	Wedi'i baru · {url}
 not_paired	Heb ei baru
 choose_device_use	Dewiswch Weinydd, Cleient, neu adfer copi wrth gefn.
-paired_note	Wedi'i baru. Datgloi i werthu, neu Adnewyddu ar gyfer y diweddaraf.
 last_update_at	Diweddariad olaf: {time}.
 pair_intro	Dewch o hyd i'r gweinydd, neu teipiwch ei gyfeiriad a'r cod paru.
 pair_resume_hint	Wedi paru eisoes — rhowch PIN eich siop, neu tapiwch “Anghofio'r siop hon” i baru un arall.
@@ -729,43 +637,20 @@ clock_off	Mae cloc y ddyfais hon {min} mun oddi ar weinydd y siop — gosodwch y
 printers_heading	Argraffwyr
 printers_help	Dewch o hyd i argraffwyr, tapiwch un i'w ddewis, yna Argraffu tudalen brawf ar y ddyfais honno yn unig. Argraffwyr bil: Fformat bil a KOT → Bil. Argraffwyr cegin: Cegin → Gorsafoedd cegin (ychwanegwch orsaf yn gyntaf — nid yw Chwilio yn creu gorsafoedd).
 printers_host_only	Mae argraffwyr wedi'u gosod ar ddyfais y siop (Gweinydd). Mae'r til hwn yn anfon biliau a KOT yno — mae Chwilio / ychwanegu / neilltuo yn aros ar y Gweinydd. Mae tudalen brawf a maint print y bil yn mynd i'r Gweinydd.
-printers_find_heading	Dewch o hyd i argraffwyr
-printers_find_tip	Mae Chwilio yn sganio'r ddyfais hon ac yn cadw'r rhestr yn gyfredol.
-printers_pool_heading	Argraffwyr
-printers_pool_tip	Mae Chwilio yn sganio'r ddyfais hon ac yn cadw'r rhestr hon yn gyfredol.
 printers_pool_empty	(dim eto — tapiwch Chwilio)
-printers_routes_help	Dewch o hyd i argraffwyr y mae'r system weithredu eisoes yn eu hadnabod. Neilltuwch nhw i'r bil ac i bob cegin o dan Fformat bil a KOT.
 printer_assign_dd	Argraffydd go iawn: {place}
 printer_assign_pick	Dewis argraffydd go iawn
 printer_profile_heading	Cynllun
-printer_send_heading	Dosbarthu
 vp_delivery_heading	Dosbarthu
 vp_delivery_help	Sut mae'r argraffydd rhithwir hwn yn anfon swyddi — dogfen OS, beitiau crai, neu ESC/POS. Mae cynnwys y slip (maint teip, lapio, ymylon) yn cael ei benderfynu gan fformat y bil / KOT, nid yma.
-vp_type_size_heading	Maint teip
-vp_wrap_heading	Lled lapio
-vp_margin_heading	Ymylon
 vp_delivery_spooler	Dogfen OS (sbwliwr system)
 vp_delivery_escpos	Gorchmynion thermol ESC/POS
 virtual_printer_new	Argraffydd rhithwir newydd
 virtual_printer_selected	Yn golygu “{name}” — tapiwch un arall yn y rhestr i newid
-virtual_printer_tap_list	Tapiwch argraffydd rhithwir yn y rhestr i'w olygu
 config_layout_portrait	Portread
 config_layout_landscape	Tirlun
 config_send_os	Sbwliwr system
 config_send_escpos	ESC/POS
-profiles_heading	Cynlluniau
-profiles_empty	(dim cynlluniau eto)
-profile_builtin	mewnol
-profile_custom	personol
-profile_name_ph	Enw cynllun
-profile_new	Cynllun newydd
-profile_delete	Dileu cynllun
-profile_created	Cynllun wedi'i greu
-profile_deleted	Cynllun wedi'i ddileu
-profile_builtin_keep	Ni ellir dileu cynlluniau mewnol
-config_saved	Wedi'i ddiweddaru
-config_selected	Wedi dewis “{name}”
-printer_output_heading	Argraffwyr rhithwir
 virtual_printers_heading	Argraffwyr rhithwir
 virtual_printers_empty	Dim argraffwyr rhithwir eto — gosodwch werthoedd isod, yna Cadw. Ar ôl i chi gael rhai, tapiwch un yn y rhestr i'w olygu.
 virtual_printer_name_ph	Enw argraffydd rhithwir (dewisol)
@@ -777,53 +662,17 @@ virtual_printer_deleted	Wedi dileu argraffydd rhithwir “{name}”
 virtual_printer_updated	Argraffydd rhithwir wedi'i ddiweddaru
 virtual_printer_updated_named	Argraffydd rhithwir “{name}” wedi'i ddiweddaru
 virtual_draft_layout	Gwerthoedd wedi'u gosod ar gyfer yr argraffydd rhithwir nesaf
-virtual_draft_send	Gwerth wedi'i osod ar gyfer yr argraffydd rhithwir nesaf
 virtual_need_real	Dewiswch argraffydd go iawn yn gyntaf
 virtual_need_select	Dewiswch argraffydd rhithwir i'w ddileu
 real_printer_selected	Wedi dewis: {name}
-station_group_heading	Argraffwyr rhithwir
-station_group_apply	Dileu argraffydd rhithwir
-station_group_applied	Wedi'i ddileu
-station_group_empty	Dewiswch argraffydd rhithwir
-station_group_name_ph	Enw argraffydd rhithwir (dewisol)
-station_group_save	Creu argraffydd rhithwir
-station_group_saved	Argraffydd rhithwir wedi'i gadw
 station_manage_heading	Ychwanegu neu dynnu gorsaf gegin
-printers_routes_heading	Lle mae pethau'n argraffu
-route_pick_heading	Lle
 route_editing	Yn golygu: {name}
-route_assigned	Wedi ychwanegu {printer} at {place}
-route_already_assigned	Eisoes ar y lle hwn: {printer}
-route_removed	Wedi tynnu {printer} o {place}
 route_cleared	Wedi clirio {name}
-route_assigned_empty	Dim ar y lle hwn
-route_tap_remove	tapiwch i dynnu
-route_tap_select	tapiwch i ddewis
 route_tap_selected	wedi'i ddewis
-route_pick_printer_first	Tapiwch argraffydd yn gyntaf
-route_assigned_heading	Argraffwyr
-route_add_heading	Neilltuo
-printer_label_ph	Enw (e.e. Cegin)
 printer_target_ph	Enw argraffydd system neu host:9100
 printer_target_default	argraffydd arferol y cyfrifiadur hwn (cyfeiriad gwag)
-printer_wire_heading	Proffil
-printer_wire_escpos	ESC/POS
-printer_wire_os	Portread
-printer_wire_os_portrait	Portread
-printer_wire_os_landscape	Tirlun
-printer_wire_escpos_short	ESC/POS
-printer_wire_os_short	Portread
-printer_wire_os_landscape_short	Tirlun
-printer_format_custom	Proffil personol newydd
-printer_format_custom_label	Personol
-printer_format_custom_added	Proffil personol wedi'i ychwanegu ar gyfer y lle hwn
-add_printer	Ychwanegu argraffydd
-remove_printer	Tynnu
-route_pick_ph	Bil neu orsaf gegin
 route_bill	Bil
 route_default_kitchen	Dim gorsaf (prydau heb eu neilltuo)
-route_kot_station	Cegin
-route_dont_print	Dim argraffydd
 stations_heading	Gorsafoedd cegin
 stations_help	Ychwanegwch orsafoedd cegin ar gyfer prydau a KOT. Ar bob gorsaf, atodwch ei hargraffwyr (a geir o dan Gosodiadau → Argraffwyr), gosodwch flaenoriaeth, a dewiswch Y cyntaf sy'n gweithio neu Argraffu ar bob un. Mae newidiadau'n cadw wrth i chi fynd — dim botwm Cadw.
 station_print_heading	Argraffwyr ar gyfer y orsaf hon
@@ -849,22 +698,13 @@ reported_paper	Adroddwyd: {paper}
 virtual_paper	Rhithwir: {paper}
 printer_paper_help	Adroddwyd yw'r papur y mae gyrrwr yr argraffydd hwn wedi'i osod iddo; dim ond ei ddarllen y mae'r ap, ac mae “Amh.” yn golygu nad oes gyrrwr i'w holi. Rhithwir yw'r papur rydych chi'n dweud sydd yn yr argraffydd mewn gwirionedd, mewn mm; rholyn yw hyd gwag. Mae'r argraffydd yn argraffu ar ei bapur ei hun; mae'r papur rhithwir yn dweud wrth yr ap faint ohono sy'n bapur go iawn, ar gyfer y rhagolwg, hyd y dudalen a lle'r slip. Mae Dewch o hyd i argraffwyr yn llenwi papur rhithwir gwag a byth yn newid un rydych chi wedi'i osod.
 preview_help	Y slip hwn fel y mae'n argraffu ar yr argraffydd a ddewiswyd isod, ar ei faint go iawn ar ei bapur rhithwir. Gwyn yw lle mae'n argraffu, mae papur llwyd y tu hwnt i gyrraedd yr argraffydd, ac mae inc gwelw yn cael ei dorri i ffwrdd. Y naw sgwâr yw'r papur: tapiwch lle dylai'r slip eistedd. Mae slip hir yn mynd ymlaen i ragor o dudalennau. Dim ond y rhagolwg y mae dewis argraffydd yn ei newid.
-job_layout	Cynllun
-job_delivery	Sut mae'r swydd yn cael ei hanfon
-job_delivery_help	Dogfen OS, beitiau crai, neu ESC/POS. Mae'r bil a thocyn y gegin yn cadw eu rhai eu hunain. Gall y naill swydd neu'r llall fynd at unrhyw argraffydd y mae Chwilio wedi'i gadw.
 station_vp_attached	Argraffydd wedi'i atodi
 station_vp_detached	Argraffydd wedi'i dynnu o'r orsaf
 station_print_summary	{mode} · {n} argraffydd
 station_print_summary_none	Dim argraffwyr ar yr orsaf hon eto — ni fydd yn argraffu
 stations_none	Dim gorsafoedd eto — ychwanegwch un isod. Gall eitemau'r ddewislen ddefnyddio gorsaf fel bod eu KOT yn argraffu yno.
-route_up	I fyny
-route_down	I lawr
-route_remove	Tynnu
-route_clear	Clirio
-save_printers	Cadw argraffwyr
 print_test_page	Argraffu tudalen brawf
 no_printer_assigned	Dim argraffydd
-test_page_no_printer	Dim argraffydd ar gyfer {place} — atodwch argraffydd, yna ceisiwch eto
 test_page_pick_first	Dewiswch argraffydd(wyr) ar gyfer tudalen brawf yn gyntaf — yna Argraffu tudalen brawf
 test_printers_dd	Argraffwyr ar gyfer tudalen brawf
 test_printers_dd_n	{n} argraffydd ar gyfer tudalen brawf · tapiwch i newid
@@ -884,18 +724,12 @@ batch_cancel_none	Nodi un neu fwy o brydau a anfonwyd yn gyntaf — yna Canslo'r
 batch_cancel_title	Canslo prydau a nodwyd — un rheswm, un slip canslo fesul cegin
 batch_cancel_ok	{n} pryd wedi'u canslo · {slips} slip canslo → {kitchens}
 batch_cancel_ok_noprint	{n} pryd wedi'u canslo — mae awto-argraffu KOT i ffwrdd, felly dim slip canslo
-no_printer_kitchen_station	Dim argraffydd ar gyfer y orsaf gegin honno — Cegin → Gorsafoedd cegin → Argraffwyr ar gyfer y orsaf hon
 printers_saved	Wedi'i gadw
-test_page_sent	Tudalen brawf wedi'i hanfon — gwiriwch yr argraffydd
 test_page_sent_one	Tudalen brawf wedi'i hanfon at {name} — gwiriwch yr argraffydd hwnnw
-printers_found	Wedi canfod {n}: {list}
 printers_find_synced	Wedi canfod {n} — {new} newydd
-printer_on_device	wedi'i gadw
-printer_already_added	eisoes wedi'i ychwanegu
 printer_already_saved	Eisoes wedi'i gadw: {name}
 find_printers	Dewch o hyd i argraffwyr
 printers_looking	Yn chwilio…
-saving_printer	Yn ychwanegu argraffydd…
 cancelled	Wedi'i ganslo
 press_back_again_exit	Pwyswch Nôl eto i adael
 cancelling	Wrthi'n canslo…
@@ -904,10 +738,6 @@ removed	Wedi'i dynnu
 updating_order	Wrthi'n diweddaru…
 order_updated	Archeb wedi'i diweddaru
 printers_tap_find	Tapiwch Chwilio i restru argraffwyr y gall y ddyfais hon eu defnyddio.
-printers_none_found	Dim wedi'u canfod — teipiwch enw argraffydd system neu IP (e.e. 192.168.1.50).
-printer_from_find	Wedi ychwanegu {name}
-kot_printer_ph	Argraffydd ar gyfer KOT
-bill_printer_ph	Argraffydd ar gyfer biliau
 kot_print_on	Awto-argraffu tocynnau cegin: Ymlaen
 kot_print_off	Awto-argraffu tocynnau cegin: I ffwrdd
 queue_refused	Heb ei dderbyn gan y siop ({n}) — gwiriwch bob un wrth y cownter:
@@ -919,8 +749,6 @@ connected_now	wedi cysylltu nawr
 backup_failed	Methodd y copi wrth gefn awtomatig olaf: {e}
 backup_overdue	Dim copi wrth gefn ers {n} diwrnod — cadwch yr ap ar agor ar y ddyfais hon fel y gall wneud copi.
 disk_low	Dim ond {mb} MB rhydd ar y ddyfais hon — bydd copïau wrth gefn yn methu cyn bo hir. Rhyddhewch ychydig o le.
-last_seen_devices	Gwelwyd ddiwethaf: {time}
-sync_interval	Cysoni bob {secs}s
 connection_to_shop	Cysylltiad â'r siop
 supplier_name_ph	Enw cyflenwr (neu barti)
 supplier_ph	Cyflenwr
@@ -1012,7 +840,6 @@ branch_export_help	Mae allforio'n ysgrifennu branch_snapshot_CODE_DATE.json i'r 
 brand_shown_help	Yn cael ei ddangos ar sgriniau y tu mewn i'r ap. Mae enw a eicon yr ap sydd wedi'i osod ar y ddyfais hon yn aros fel rhestr y platfform.
 app_icon	Eicon ap
 logo_help	Marc siop dewisol ar sgriniau yn yr ap.
-onboard_layout	Beth rydych chi'n ei gael
 item_photo_help	Dewisol. Heb lun rydym yn dangos llythrennau cyntaf o enw'r eitem.
 stamp_heading	Sêl
 stamp_image_help	Delwedd stamp dewisol ar filiau printiedig a'r arddangosfa westeion.
@@ -1027,7 +854,6 @@ currency_use_help	Sgroliwch a thapiwch Defnyddio ar gyfer unrhyw arian cyfred a 
 day_close_help	Mae cofnodi cau diwrnod yn cadw'r crynodeb hwn (ac amrywiant y drôr os cafodd ei gyfrif) i'r log archwilio. Nid yw'n atal gwerthu.
 expenses_word	Treuliau
 feature_access_help	Beth allant ei agor — dewisol; mae'r swydd uchod eisoes yn gosod rhagosodiad
-footer_local	SQLite lleol · Am ddim am byth · Dim cwmwl
 fresh_book_khaynjo	Newydd = dewislen wag (ychwanegwch brydau yn ddiweddarach yn y Dewislen). Llyfrau = teipiwch eitemau agoriadol a phwy sy'n eich dyled chi isod.
 fresh_selected	“Newydd” wedi'i ddewis — mae'r catalog yn aros yn wag. Tapiwch Wedi gorffen pan fyddwch yn barod.
 owner_ready	Perchennog yn barod — gosodwch eich siop
@@ -1042,13 +868,9 @@ money_in_sales	Arian i mewn (gwerthiannau)
 net_word	Net
 offline_badge	ALL-LEIN
 optional_login_help	Mewngofnodi dewisol (id + cyfrinair). Mae'r Perchennog yn gosod unwaith; dim ond y defnyddiwr all newid y cyfrinair yn ddiweddarach.
-or_unlock_login	Neu datgloi gydag id mewngofnodi + cyfrinair
 permission_preset	Swydd
-preset_help_khaynjo	Ariannwr: gwerthu. Rheolwr: gwerthu + eitemau + diddymu/diwygio.
-product_locked_khaynjo	Khaynjo
 product_only_khaynjo	Ap Khaynjo yn unig yw hwn — system weithredu bwyty. Mae wynebau masnach eraill yn cyrraedd fel cynhyrchion Kumkaj ar wahân.
 purchases_cogs	Pryniannau (cost nwyddau)
-qty_cap	NIFER
 restore_help	Adfer: dewiswch gopi wrth gefn. Mae'r llyfrau'n agor fel yr oeddent bryd hynny; mae'r llyfrau fel y maent nawr yn cael eu cadw yn gyntaf, felly gellir dadwneud hyn.
 wipe_data_heading	Dileu data lleol
 wipe_data_help	Perchennog yn unig — yr un dewisiadau â dadosod Windows. Mae cofnodion busnes yn clirio hanes masnachu ond yn cadw'r ddewislen a'r gosodiad (fel y PIN argyfwng). Mae gosodiad y siop yn tynnu cronfa ddata'r llyfrau. Mae dewisiadau sgrin yn clirio ffenestr/iaith. Cadarnhewch gyda PIN y Perchennog. Mae PIN argyfwng ar y Tîm ar wahân (dileu cudd wrth ddatgloi).
@@ -1066,7 +888,7 @@ wipe_schema_done	Gosodiad y siop wedi'i ddileu — dewiswch Weinydd neu Gleient 
 rounded_total	Cyfanswm talgryn
 setup_app_khaynjo	Gosod Khaynjo
 shop_logo_optional	Logo siop (dewisol)
-stock_type_help	Teipiwch enw'r eitem (mae rhan ohono'n ddigon), maint, yna addaswch. Mae angen Dechrau olrhain unwaith ar eitemau nad ydynt yn cael eu cyfrif eto.
+stock_type_help	Teipiwch enw'r eitem (mae rhan ohono'n ddigon), maint, yna addaswch. Mae + Stoc yn dechrau cyfrif eitem nad yw'n cael ei chyfrif eto.
 team_owner_help	Gadewch y person yn wag i ychwanegu rhywun: enw, swydd, enw defnyddiwr, PIN, a chyfrinair dewisol, yna Ychwanegu. Dewiswch berson i olygu'r un math o ffurflen — enw, enw defnyddiwr, cyfrinair, sgriniau, a hawliau — yna Cadw. Eich PIN a'ch cyfrinair chi yw un mewngofnodi ar y gwaelod. Nid yw'r Perchennog yn newid PIN unrhyw un arall.
 team_owner_row_help	Rydych chi’n golygu’r perchennog: enw arddangos, defnyddiwr a chyfrinair yn unig. Mae sgriniau, hawliau arian a gorsafoedd cegin yn parhau’n llawn i’r perchennog ac nid ydynt yn cael eu dangos yma. Dewiswch aelod o’r staff i newid ei osod swydd.
 team_owner_identity_hint	Mae’r perchennog yn cadw pob sgrin a hawliau. Cadw’n newid yr enw arddangos a’r mewngofnodi yn unig.
@@ -1086,7 +908,6 @@ staff_renamed	Enw wedi'i gadw
 staff_setup_copied_hire	Gosodiad wedi'i gopïo o {name} — gosodwch enw a PIN newydd, yna Ychwanegu staff
 staff_setup_copied_edit	Wedi copïo gosodiad {from} ar {to}
 staff_copy_need_selected	Dewiswch pwy i'w olygu yn gyntaf
-staff_copy_need_source	Dewiswch gyfluniad pwy i'w gopïo
 staff_copy_same	Dyna'r un person — dewiswch rywun arall
 staff_rename_need_selected	Dewiswch pwy i'w ailenwi yn gyntaf
 team_pick_hint	Dewiswch pwy i'w olygu — mae sgriniau, hawliau arian, a gorsafoedd cegin yn ymddangos ar gyfer y person hwnnw yn unig.
@@ -1103,15 +924,9 @@ unit_picker_off	I ffwrdd
 we_owe_them	Rydym yn eu dyled nhw
 who_unlocking	Pwy sy'n datgloi?
 locked_word	Wedi'i gloi
-show_pin	Dangos PIN
-hide_pin	Cuddio PIN
 set_owner_pin	GOSOD PIN PERCHENNOG
 enter_owner_passcode	RHOWCH COD PERCHENNOG
 enter_staff_passcode	RHOWCH COD STAFF
-pin_count_zero	0 / 12 digid · o leiaf 4, yna OK
-pin_count_need	{} / 12 digid · angen {} arall
-pin_count_full	12 / 12 digid · pwyswch OK
-pin_count_ready	{} / 12 digid · pwyswch OK pan yn barod
 pin_hint_choose	Dewiswch 4–12 digid · Enter neu Ddatgloi i gadw
 pin_hint_new	PIN Perchennog newydd 4–12 digid · Enter neu Ddatgloi
 pin_hint_shop_code	Dyfais y siop · cod paru {}
@@ -1125,14 +940,10 @@ icon_custom	Eicon: marc lleoliad personol
 icon_default	Eicon: marc Kumkaj (rhagosodiad) — dewiswch un personol
 logo_yours	Logo: logo eich siop — yn cael ei ddangos ar sgriniau a derbynebau
 logo_default	Logo: marc Kumkaj (rhagosodiad) — dewiswch eich un chi os oes gennych un
-tmpl_current	Cyfredol: {} — {}
-tmpl_selected	Wedi dewis: {} — {}
 setup_complete	Gosodiad wedi'i gwblhau
 onboard_fresh_tmpl	Newydd · {} — mae'r catalog yn dechrau'n wag; ychwanegwch eitemau yn Eitemau, yna Wedi gorffen.
 onboard_book_tmpl	Llyfrau · {} — ychwanegwch eitemau a chredyd agoriadol, yna Wedi gorffen.
-onboard_template_tmpl	Enwch y lle os dymunwch, yna dewiswch sut i ddechrau.
 tmpl_blurb	Byrddau, archebu, tocynnau cegin, bilio, a llyfrau.
-tmpl_how	Gwerthu wrth y cownter; Neuadd ar gyfer byrddau a KOT; Llyfrau ar gyfer llyfr y dydd.
 reports_facet_title	Adroddiadau
 reports_facet_help	Llyfrau'r dydd, heneiddio partïon, postiadau banc, ac elw a cholled y cyfnod.
 against_bill_ph	Yn erbyn bil # uchod (dewisol)
@@ -1143,14 +954,12 @@ amount_ph	Swm
 amount_received_ph	Swm a dderbyniwyd
 amount_we_pay_ph	Swm rydym yn ei dalu
 business_name_ph	Enw busnes
-category_new_ph	Categori (dewisol, wedi'i chreu os yn newydd)
 code_bag_ph	Cod (bag)
 conv_factor_ph	Ffactor (25 = 1 bag → 25 kg)
 country_code_ph	Cod gwlad e.e. IN, GB, US, AE, BR
 credit_khata_amount_ph	Credyd / swm cyfrif
 credit_limit_ph	Terfyn credyd (0 = dim)
 from_code_ph	O god (bag)
-item_name_lang_ph	Enw eitem — teipiwch ef yn eich iaith
 login_id_opt_ph	Enw defnyddiwr (gofynnol, unigryw)
 manager_pin_ph	PIN rheolwr i gymeradwyo (dim ond os na allwch ddiddymu)
 new_branch_name_ph	Enw cangen newydd
@@ -1158,15 +967,12 @@ new_password_ph	Cyfrinair newydd (dewisol)
 new_pin_ph	PIN newydd (4–12 digid)
 note_bank_ph	Nodyn (cyfran, tynnu'n ôl, …)
 note_buy_expense_ph	Nodyn (tanwydd, rhent, …)
-note_expense_ph	Nodyn (tanwydd, swyddfa, …)
 options_khaynjo_ph	Opsiynau — Maint*: Bach=199, Mawr=399 | Ychwanegion+3: Caws=40, Olewydd=30 | Caws ychwanegol=40
-part_second_way_ph	Rhan mewn ail ffordd (dewisol)
 phone_ph	Ffôn
 place_name_ph	Enw'r lle hwn
 qty_example_ph	Nifer (e.e. 1.5 ar gyfer kg)
 quantity_ph	Maint
 reason_required_ph	Rheswm (gofynnol)
-role_title_ph	Teitl rôl (e.e. Barista)
 service_pct_ph	Gwasanaeth % dewisol 0/10/12
 short_code_ph	Cod byr (MG02)
 starting_password_ph	Cyfrinair cychwynnol (dewisol)
@@ -1198,11 +1004,6 @@ tile_occupied	Yn eistedd
 tile_food_ready	Bwyd yn barod
 tile_bill_printed	Bil wedi'i argraffu
 tile_paid	Wedi talu
-tile_bill_btn	Bil
-tile_occupy_btn	Eistedd gwesteion
-tile_free_btn	Rhyddhau bwrdd
-tile_ready_btn	Rhyddhau bwrdd
-tile_undo_bill	Dadwneud bil
 summary_busy	byrddau prysur
 summary_to_collect	i gasglu
 summary_on_floor	ar y llawr
@@ -1226,14 +1027,11 @@ expected_in_drawer	Disgwyliedig yn y drôr
 right_discount	Rhoi disgownt
 floor_in_kitchen	Yn y gegin
 floor_eating	Wedi'i weini
-pick_category	Dewis categori
-close_category_list	Cau rhestr categorïau
 new_category_row	Categori newydd — wedi'i chreu pan fyddwch yn cadw'r eitem
 your_category	Eich categori
 suggested_category	Awgrymwyd — o'n prydau ni
 category_search_ph	Categori — chwiliwch eich rhai chi neu teipiwch un newydd
 line_sent_state	Wedi'i anfon i'r gegin
-line_nc_state	Rhad ac am ddim (NC) — heb ei godi
 cancel_item_short	Canslo
 nc_short	NC
 charge_again_short	Codi tâl
@@ -1286,10 +1084,7 @@ reset_bill_format	Ailosod i'r rhagosodiad
 bill_format_reset	Fformat bil wedi'i ailosod i'r rhagosodiad
 reset_kot_format	Ailosod i'r rhagosodiad
 kot_format_reset	Fformat KOT wedi'i ailosod i'r rhagosodiad
-kot_format	Fformat KOT
-kot_format_help	Tapiwch faes yn y rhestr. Mae Dangos, maint ffont, a phwysau'n berthnasol i'r maes hwnnw ar y math KOT a ddewiswyd uchod. Mae pob math yn cadw ei feintiau a'i bwysau ei hun.
 kot_format_fields	Meysydd
-kot_field_next	Maes nesaf
 kot_field_show	Dangos
 kot_field_hide	Cuddio
 kot_field_on	dangos
@@ -1299,47 +1094,30 @@ kot_weight_light	Ysgafn
 bill_kot_panel_help	Cynllun bil a slip cegin, pob un â'i led cynnwys ei hun. Ariannwr y bil yw pwy a gyhoeddodd neu setlodd y bil; Gweinydd KOT yw pwy a anfonodd y tocyn cegin hwnnw — mae stori lawn yr archeb yn aros yn y llyfrau.
 std_size_ph	e.e. 18, 20, 26…
 kot_show_shop	Enw siop
-kot_hide_shop	Cuddio siop
 kot_show_time	Amser
-kot_hide_time	Cuddio amser
 kot_show_waiter	Gweinydd
-kot_hide_waiter	Cuddio gweinydd
 kot_show_station	Gorsaf
-kot_hide_station	Cuddio gorsaf
 kot_show_table	Bwrdd
-kot_hide_table	Cuddio bwrdd
 kot_show_kot_no	KOT rhif
-kot_hide_kot_no	Cuddio rhif KOT
-kot_width	Lapio rhagolwg (gosod lled cynnwys ar dab KOT)
-kot_width_58	58 mm
-kot_width_80	80 mm
 kot_kind_heading	Math KOT
 kot_kind_original	Gwreiddiol
 kot_kind_duplicate	Dyblyg
 kot_kind_modified	Wedi'i addasu
 kot_kind_cancelled	Wedi'i ganslo
-kot_style_heading	Maint a phwysau math maes
 kot_style_title	Teitl
-kot_style_field_pick	Dewis maes
 kot_weight_regular	Rheolaidd
 kot_weight_bold	Trwm
 kot_align_start	Dechrau
 kot_align_center	Canol
 kot_align_end	Diwedd
-content_width	Lled cynnwys (mm)
 content_width_bill	Lled cynnwys bil (mm)
 content_width_kot	Lled cynnwys KOT (mm)
 content_width_ph	Neu teipiwch led cynnwys, 40–210 mm
-content_width_help	Pa mor lyd yw'r slip hwn yn argraffu. Mae bil a KOT yn cadw eu lled eu hunain.
 content_width_bill_help	Pa mor llydan mae bil y gwestai yn argraffu, mewn mm (40–210). Mae'n argraffu yn y maint go iawn hwn ar unrhyw bapur; ar bapur culach, mae'r rhan y tu hwnt i ymyl yr argraffu yn cael ei thorri (gweler Papur). Mae gan docynnau cegin eu lled eu hunain ar y tab KOT.
 content_width_kot_help	Pa mor llydan mae tocyn y gegin yn argraffu, mewn mm (40–210). Mae'n argraffu yn y maint go iawn hwn ar unrhyw bapur; ar bapur culach, mae'r rhan y tu hwnt i ymyl yr argraffu yn cael ei thorri (gweler Papur). Mae gan filiau gwesteion eu lled eu hunain ar y tab Bil.
 vp_paper_width	Lled cynnwys (mm)
 vp_paper_width_ph	Neu teipiwch led cynnwys, 40–210 mm
 vp_paper_width_help	Mae lled cynnwys wedi'i osod o dan Fformat bil a KOT — ar wahân ar gyfer y bil (rhagosodiad 210 mm) a thocyn y gegin (rhagosodiad 80 mm).
-kot_size	Maint ffont
-kot_size_s	Bach
-kot_size_m	Arferol
-kot_size_l	Mawr
 std_size	Maint ffont
 kot_copies	Copïau
 kot_copies_1	1
@@ -1355,29 +1133,21 @@ test_bill_sent	Rhagolwg bil wedi'i anfon
 test_print_no_printer	Dim argraffydd ar gyfer y swydd honno — dewiswch un ar y sgrin hon
 std_print	Maint argraffu bil
 std_print_help	Maint ffont ar gyfer swyddi bil Portread a Thirlun Safonol ar argraffwyr OS / dogfen (rhowch bwyntiau — nid Bach/Arferol/Mawr). Yr un maint ar y ddwy gyfeiriadaeth. Mae meintiau slip y gegin ar dab KOT.
-std_size_s	Bach
-std_size_m	Arferol
-std_size_l	Mawr
 save_std_print	Cadw maint argraffu bil
 std_print_saved	Maint argraffu bil wedi'i gadw
 print_brand_kit	Cit brand argraffu
 print_brand_kit_help	Stamp dewisol a delweddau QR talu ar wynebau bil a'r arddangosfa westeion LAN. Mae QR UPI deinamig o'r VPA uchod yn dal i weithio pan nad oes delwedd QR talu wedi'i gosod.
 choose_stamp	Dewis sêl
 clear_stamp	Clirio sêl
-stamp_set	Sêl: ar ffeil — yn cael ei dangos ar arddangosfa'r gwesteion ac wedi'i enwi ar filiau printiedig
 stamp_none	Sêl: dim
 choose_payment_qr	Dewis QR talu
 clear_payment_qr	Clirio QR talu
-payment_qr_set	QR talu: ar ffeil — yn cael ei ddangos ar arddangosfa'r gwesteion (yn disodli QR UPI swm yno)
-payment_qr_none	QR talu: dim — QR swm o ID UPI wrth dalu
 aggregator_import	Archebion agregydd (ffeil)
 aggregator_import_help	Mewnforio lleol dewisol: rhowch import_aggregator_orders.json yn y ffolder copïau wrth gefn (arae neu {"orders":[…]}), yna tapiwch Mewnforio. Nid yw byth yn rhwystro'r cownter; mae Zomato/Swiggy byw yn Cloud.
 import_aggregator_file	Mewnforio ffeil agregydd
 team_pick_ph	Staff i'w olygu — enw, enw defnyddiwr, neu ddewis
 select_staff	Dewis y staff hwn
 rights_help	Gweithredoedd arian a llawr ar gyfer y person hwn — tapiwch i gylchdroi: Wedi'i ganiatáu → Angen PIN y bos → Heb ei ganiatáu. Mae Argraffu bil eto ar gyfer biliau yn unig; mae gorsafoedd cegin yn rhestr wirio isod.
-dish_picker_help	Chwiliwch neu bori ein prydau a thapio un i lenwi ei enw a'i lun — neu cadwch eich enw eich hun. Gosodwch eich pris (mae 0 yn iawn), yna Ychwanegu eitem.
-close_dish_list	Cau rhestr prydau
 own_item_name	Defnyddio hwn fel eich enw eitem eich hun
 on_your_menu	Ar eich dewislen
 edit	Golygu
@@ -1386,7 +1156,6 @@ schemes_help	BOGO, canran i ffwrdd, a chombo sefydlog. Mae combo'n ehangu i line
 scheme_bogo_ph	Prynu 2 Thali cael 1 Chaas
 add_scheme	Ychwanegu BOGO
 schedule_ph	Oriau / awr hapus — Llun-Gwe 07:00-11:00 neu HappyHour 17:00-19:00=150
-upi_qr	UPI QR
 show_upi_qr	Dangos UPI QR
 close_upi_qr	Cau
 upi_qr_help	Mae'r gwestai'n sganio ac yn talu. Tapiwch Cymryd taliad ar ôl iddynt dalu. Ail sgrin: agorwch URL Gweinydd /display ar LAN.
@@ -1396,7 +1165,6 @@ recall_kot_ph	KOT # i'w alw'n ôl
 role_help_customer	Rôl: Cwsmer — cyfrif (maen nhw'n ein dyled ni). Gall yr un parti hefyd gyflenwi stoc.
 role_help_both	Rolau: Cwsmer + Cyflenwr — un parti, cyfrif a llyfrau taladwy, net yn Adroddiadau.
 role_help_supplier	Rôl: Cyflenwr — rydym yn eu dyled nhw am bryniannau.
-dine_in_pick_table	Bwyta i mewn — dewiswch fwrdd ar y Neuadd
 choose_table	Dewis bwrdd
 change_table	Newid bwrdd
 pick_table_banner	Dewiswch fwrdd ar gyfer yr archeb hon
@@ -1409,24 +1177,12 @@ price_ph_gst_inside	Pris ({tax} wedi'i gynnwys)
 cancel_needs_table	Agorwch yr archeb hon o'r Neuadd (bwrdd) i ganslo ar ôl i'r gegin ei chael — mae KOT y cownter yn aros ar y tocyn nes i chi gymryd taliad
 taxable_value	Gwerth trethadwy
 gst_inside_price_note	({tax} wedi'i gynnwys)
-start_with_template	Dechrau gyda'n templed dewislen
-template_heading	Ein templed dewislen
 template_need_download	Llwythwch y silff luniau gyhoeddus o brydau i lawr (~1,459 pryd), yna mewnforiwch yr enwau sydd ar goll i'ch dewislen.
-template_download_shelf	Llwytho'r silff luniau i lawr
 template_info	{c} categori a {d} pryd gyda lluniau, yn barod i'w hychwanegu. Mae prisiau'n dechrau ar ₹0 — gosodwch eich rhai chi wedyn.
-template_import	Mewnforio templed cyflawn
-template_confirm	Ychwanegu {d} pryd gyda'u categorïau? Mae prydau sydd gennych eisoes yn aros fel y maent.
-template_yes	Ie, mewnforio
 template_importing	Yn mewnforio dewislen…
 template_import_progress	Yn mewnforio… {d}/{t}
 template_done	Mae pob pryd o'n templed ar eich dewislen.
 template_imported	Wedi ychwanegu {d} pryd a {c} categori — gosodwch eu prisiau ar y sgrin hon
-client_template_heading	Dewislen cleient
-client_template_info	{title}: {c} categori, {d} pryd gyda phrisiau, lluniau, ac aliasau. Prydau coll yn unig — mae enwau sydd gennych eisoes yn aros.
-client_template_import	Mewnforio'r ddewislen hon
-client_template_confirm	Ychwanegu {d} pryd o {title}? Mae prydau sydd gennych eisoes yn aros fel y maent.
-client_template_importing	Yn mewnforio {title}…
-client_template_done	Mae pob pryd o {title} ar eich dewislen.
 client_template_imported	Wedi ychwanegu {d} pryd a {c} categori o {title}
 resv_heading	Archebion
 resv_name_ph	Enw gwestai
@@ -1439,7 +1195,6 @@ resv_seat	Wedi eistedd
 resv_none	Dim archebion yn dod.
 guests_word	gwesteion
 delivery_by_ph	Danfon gan (enw neidiwr neu staff)
-kitchen_all_day	I'w coginio nawr: {items}
 kitchen_all_day_head	I'w coginio nawr
 kitchen_tab_live	Byw
 kitchen_tab_recall	Galw'n ôl
@@ -1458,20 +1213,13 @@ split_send_first	Anfonwch KOT yn gyntaf — dim ond prydau sydd gan y gegin all 
 split_pick_some	Tapiwch y prydau ar gyfer y bil ar wahân yn gyntaf
 split_done	Bil ar wahân wedi'i wneud — mae ar y llawr wrth ymyl y bwrdd hwn
 split_marked	bil ar wahân
-order_empty_pick	Archeb yn wag — tapiwch Ychwanegu prydau uchod i ddewis prydau.
 add_dishes	Ychwanegu prydau
 order_so_far	Ar yr archeb hon: {n} · {total}
 no_dish_match	Dim pryd yn cyfateb i “{q}”
 pick_done	Wedi gorffen
-printer_route_mode	Os oes sawl argraffydd ar y lle hwn
 printer_mode_first	Y cyntaf sy'n gweithio
 printer_mode_all	Argraffu ar bob un
 kot_show_area	Ardal
-kot_hide_area	Cuddio ardal
-kot_show_title	Llinell deitl
-kot_hide_title	Cuddio teitl
-kot_field_cycle	Dewis y nesaf
-kot_field_select	Dewis y nesaf
 dishes_n	{n} pryd
 recipe_ph	Rysáit (dewisol) — mae un dogn yn defnyddio: Reis=0.2, Paneer=0.15
 reorder_ph	Prynu mwy ar
@@ -1504,7 +1252,6 @@ sel_copied	Wedi copïo
 items_tmpl_khaynjo	Templed eitemau Khaynjo
 items_tmpl_named	Templed {name}
 app_tmpl_named	Templed ap {name}
-private_code_ph	Cod 12 digid
 stamp_on	Sêl: ar ffeil
 pay_qr_on	QR talu: ar ffeil
 pay_qr_off	QR talu: dim
@@ -1516,7 +1263,6 @@ kot_copy_from_help	Yn copïo maint, trwch ac aliniad pob llinell o'r math hwnnw 
 items_tmpl_heading	Templedi eitemau
 items_tmpl_help	Prydau, categorïau a lluniau ar gyfer eich bwydlen. Mae gosodiadau'r siop a'r staff yn aros fel y maen nhw.
 public_tmpl_help	Bwydlenni cychwynnol y gall unrhyw un eu lawrlwytho. Angen y rhyngrwyd unwaith.
-private_tmpl_help	Bwydlenni cleientiaid wedi'u cloi â chod 12 digid gan eich cyswllt Khaynjo.
 msg_storage_not_ready	Nid yw'r storfa'n barod
 msg_storage_restart	Nid yw'r storfa'n barod — ailgychwynnwch yr ap
 msg_staff_name_needed	Teipiwch enw aelod o staff neu enw defnyddiwr, neu dewiswch o'r rhestr

@@ -1463,8 +1463,10 @@ product enables them):
     who still owes; tables/KDS/team/branches/cloud off.
 2.  **Structured ops** — categories, stock, expenses, reports, printing
     as needed.
-3.  **Tables & kitchen** — when the entity turns that pack on (floor,
-    KOT/KDS, stations, waiter/kitchen roles).
+3.  **Tables & kitchen** — Khaynjo ships Floor, KOT/KDS, stations and
+    waiter/kitchen roles on the Restaurant venue; a shop hides Floor /
+    Kitchen from Settings → Sidebar or Team rights when a counter never
+    uses tables. Other products leave this pack off.
 4.  **Team and control** — staff, permissions, approvals, audit, backup.
 5.  **Extra tills and multi-branch** — LAN clients on the shop's own
     Wi‑Fi; one local server per branch (§5) + snapshot roll-up.

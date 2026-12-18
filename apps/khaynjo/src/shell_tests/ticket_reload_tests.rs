@@ -1,11 +1,11 @@
 #[cfg(test)]
 mod ticket_reload_tests {
     //! A table's ticket reloads from its order: an extra till on every change
-    //! in the shop (any till's pick, any sale), the shop device after a Send,
-    //! a cancel or a move. A note or options written on a dish not sent yet
-    //! are on the ticket only until Send, so a reload took them off. The dish
-    //! went to the kitchen without them, and the line the waiter was writing
-    //! on closed under their hands.
+    //! in the shop (any till's pick, any sale), the shop device on
+    //! `BOOKS_CHANGED` and after a Send, a cancel or a move. A note or
+    //! options written on a dish not sent yet are on the ticket only until
+    //! Send, so a reload took them off. The dish went to the kitchen without
+    //! them, and the line the waiter was writing on closed under their hands.
     //!
     //! Each test goes through the ticket's own reload (`load_table_cart`, as
     //! a sync or an action calls it) and Send KOT into the shop device's
@@ -395,11 +395,11 @@ mod ticket_reload_tests {
         assert_eq!(shop.total(), Money::from_rupees(250));
     }
 
-    /// The shop device has D5 open when the till sends D5's dishes. Its
-    /// ticket does not reload on another device's write, so it still shows
-    /// them not sent, and its Send seated each again: the kitchen cooked
-    /// them twice and the bill came to ₹500 for ₹250. That Send now finds
-    /// them sent, and the shop's ticket shows each once, sent.
+    /// The shop device has D5 open when the till sends D5's dishes. A later
+    /// Send used to seat each again: the kitchen cooked them twice and the
+    /// bill came to ₹500 for ₹250. That Send now finds them sent, and the
+    /// shop's ticket shows each once, sent. The open ticket also reloads
+    /// on BOOKS_CHANGED, so a till write shows before the next Send.
     #[test]
     fn the_shop_device_does_not_send_again_what_the_till_sent() {
         let mut shop = Shop::new();

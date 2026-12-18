@@ -177,7 +177,8 @@ struct NavCaps {
     team_screen: bool,
     /// Any unlocked session — Settings shell (My PIN) even without shop admin.
     signed_in: bool,
-    /// Tables & kitchen peers exist only when this shop runs that mode.
+    /// Floor / Kitchen peers: Khaynjo always runs tables and kitchen
+    /// (`VenueMode::Restaurant`). Hide them from Settings → Sidebar.
     floor_on: bool,
     branch_count: usize,
 }

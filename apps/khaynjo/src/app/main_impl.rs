@@ -864,10 +864,8 @@ impl App {
                         // live print config; while on Settings it leaves
                         // bill/KOT/printer drafts alone (do not refill form).
                         st.refresh_live_lists();
-                        // Shop device open ticket: an extra till may have
-                        // written this table (pick/Send/cancel). Reload so
-                        // Send does not re-order dishes the till already
-                        // sent (W16 leftover). keep_ticket_writing keeps a
+                        // An extra till may have written this table. Reload
+                        // the open Order ticket; keep_ticket_writing keeps a
                         // note or options still being typed.
                         if st.screen == Screen::Pos {
                             if let Some(tid) = st.selected_table_id.clone() {
