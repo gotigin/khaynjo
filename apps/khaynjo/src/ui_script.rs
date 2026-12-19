@@ -13058,7 +13058,7 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         reports_balance_sheet_on := SegBtnOn{width: Fit text: "Balance sheet" visible: false}
                                     }
                                 }
-                                reports_label := mod.widgets.ReportText{}
+                                reports_label := mod.widgets.ReportText{translate_rows: true}
                                 expense_attach_hint := WrapLabel{
                                     body: "(log an expense first)"
                                     font_color: #x6B4A3F

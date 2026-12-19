@@ -2181,3 +2181,59 @@ msg_bill_order_no_paper	མངགས་ཉོ་དེ་ད་ལྟ་ «འ�
 msg_no_bill_printer	དངུལ་འཛིན་པར་སྐྲུན་མ་བྱས། — དངུལ་འཛིན་གྱི་པར་འཕྲུལ་མེད། སྒྲིག་སྟངས། → དངུལ་འཛིན་དང་KOT རྩ་སྒྲིག → འཛིན་བྱང་། → དངུལ་འཛིན་གྱི་པར་འཕྲུལ།
 dc_bills	དངུལ་འཛིན་ {n}
 dc_one_bill	དངུལ་འཛིན་ 1
+rp_today_by_close	དེ་རིང་། (ཉིན་མོ་སྒོ་རྒྱག་ལྟར།)
+rp_today_by_midnight	དེ་རིང་། (དགོང་དཀྱིལ་བར།)
+rp_outstanding_pack	བུ་ལོན་ལྷག་མ། / སྤྲོད་རྩིས–ལེན་རྩིས།
+rp_debit_credit	སྤྲོད་རྩིས། / ལེན་རྩིས། (ཚོང་ཟླའི་རྩིས་ཁྲ།)
+rp_party_aging	ཚོང་ཟླའི་བུ་ལོན་ལྷག་མ། (ཡུན་ཚད།)
+rp_whom_we_owe	ང་ཚོས་སུ་ལ་བུ་ལོན་སྤྲོད་དགོས། (AP)
+rp_party_net	ཚོང་ཟླའི་གཙང་འབོར་གནས་སྟངས།
+rp_balance_sheet_title	{venue} — རྒྱུ་ནོར་དང་བུ་ལོན་རེའུ་མིག (ལས་དོན།)
+rp_assets	རྒྱུ་ནོར།
+rp_liabilities	སྤྲོད་དགོས་པའི་བུ་ལོན།
+rp_recent_bank	ཉེ་ཆར་གྱི་དངུལ་ཁང་། / དངུལ་ལག་རྩིས་དེབ།
+rp_period_books	དུས་ཡུན་རྩིས་ཁྲ། {from} → {to}
+rp_dr_row	སྤྲོད། {party} · {amount}
+rp_cr_row	ལེན། {party} · {amount}
+rp_aging_current	{party} · {amount} · ཉིན་{n} · ད་ལྟའི།
+rp_aging_due	{party} · {amount} · ཉིན་{n} · དུས་ལ་སླེབས།
+rp_aging_overdue	{party} · {amount} · ཉིན་{n} · དུས་ཡོལ།
+rp_aging_advance	{party} · {amount} · སྔོན་འགྲོ།
+rp_aging_current_kind	{party} · {kind} · {amount} · ཉིན་{n} · ད་ལྟའི།
+rp_aging_due_kind	{party} · {kind} · {amount} · ཉིན་{n} · དུས་ལ་སླེབས།
+rp_aging_overdue_kind	{party} · {kind} · {amount} · ཉིན་{n} · དུས་ཡོལ།
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · གཙང་འབོར། {net} (ཁོ་ཚོས་ང་ཚོར་སྤྲོད་དགོས།)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · གཙང་འབོར། {net} (ང་ཚོས་ཁོ་ཚོར་སྤྲོད་དགོས།)
+rp_net_squared	{party} · AR {ar} · AP {ap} · གཙང་འབོར། {net} (ཆ་སྙོམས།)
+rp_as_of	{date} བར།
+rp_no_balances	ལྷག་འཕྲོ་མེད།
+rp_no_open_balances	ཁ་ཕྱེ་བའི་ལྷག་འཕྲོ་མེད།
+rp_no_open_payables	སྤྲོད་དགོས་པ་ཁ་ཕྱེ་བ་མེད།
+rp_no_ar_ap	AR/AP ལྷག་འཕྲོ་མེད།
+rp_no_bank_posts	ད་དུང་དངུལ་ཁང་གི་ཐོ་འགོད་མེད།
+rp_move_till_to_bank	{day} དངུལ་སྒམ། → དངུལ་ཁང་། {amount}
+rp_move_bank_to_till	{day} དངུལ་ཁང་། → དངུལ་སྒམ། {amount}
+rp_move_bank_in	{day} དངུལ་ཁང་དུ་བཅུག་པ། {amount}
+rp_move_bank_out	{day} དངུལ་ཁང་ནས་དངུལ་བཏོན་པ། {amount}
+rp_bills	དངུལ་འཛིན།
+rp_items_sold	བཙོངས་པའི་དངོས་པོ།
+rp_revenue	ཡོང་འབབ།
+rp_cogs	བཙོངས་ཟོག་གི་གྲོན།
+rp_gross	བསྡོམས་འབོར། (ཡོང་འབབ། − ཟོག་གྲོན།)
+rp_net_after_expenses	གཙང་འབོར། (བསྡོམས་འབོར། − འགྲོ་གྲོན།)
+rp_bank_balance_now	ད་ལྟའི་དངུལ་ཁང་ལྷག་འཕྲོ།
+rp_they_owe_us	ཁོ་ཚོས་ང་ཚོར་སྤྲོད་དགོས། (སྤྲོད་རྩིས། / AR)
+rp_we_owe_them	ང་ཚོས་ཁོ་ཚོར་སྤྲོད་དགོས། (ལེན་རྩིས། / AP)
+rp_total_debit	སྤྲོད་རྩིས་བསྡོམས། (AR)
+rp_total_credit	ལེན་རྩིས་བསྡོམས། (AP)
+rp_age_0_7	ཉིན་ 0–7
+rp_age_8_30	ཉིན་ 8–30
+rp_age_31	ཉིན་ 31+
+rp_advances_held	ཉར་བའི་སྔོན་འགྲོ།
+rp_total_we_owe	ང་ཚོས་སྤྲོད་དགོས་པའི་བསྡོམས།
+rp_cash_in_hand	ལག་ཏུ་དངུལ་ཡོད། (དངུལ་སྒམ།)
+rp_debtors	བུ་ལོན་འཁུར་མཁན། (ཁོ་ཚོས་ང་ཚོར་སྤྲོད་དགོས།)
+rp_total_assets	རྒྱུ་ནོར་བསྡོམས།
+rp_creditors	བུ་ལོན་བདག་པོ། (ང་ཚོས་ཁོ་ཚོར་སྤྲོད་དགོས།)
+rp_total_liabilities	བུ་ལོན་བསྡོམས།
+rp_net_position	གཙང་འབོར་གནས་སྟངས། (རྒྱུ་ནོར། − བུ་ལོན།)

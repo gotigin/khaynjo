@@ -610,6 +610,85 @@ fn every_close_day_row_name_reads_in_the_persons_language() {
     let _ = std::fs::remove_file(path);
 }
 
+/// Every line of the Reports screen (Today, This month, Outstanding,
+/// Balance sheet) reads in the person's language: a heading, a line or a
+/// figure's name. The books write the reports in English; a new line needs
+/// its key in `REPORT_LABEL_KEYS`, or it shows in English only.
+#[test]
+fn every_reports_line_reads_in_the_persons_language() {
+    use crate::domain::{new_id, Cart, MoneyMoveKind, Money, PayMethod, Product};
+    let path = crate::test_dirs::run_root().join(format!("khaynjo-reports-{}.sqlite3", new_id()));
+    let store = crate::store::Store::open_path(&path).unwrap();
+    let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+    store
+        .upsert_product(&Product::new_basic(new_id(), "Thali", Money::from_rupees(200)))
+        .unwrap();
+    let thali = store.list_products(false).unwrap().remove(0);
+    let party = store.add_customer_kind("Sharma Family", "", "Customer").unwrap();
+    let supplier = store.add_customer_kind("Ravi Dairy", "", "Supplier").unwrap();
+    let mut cart = Cart::default();
+    cart.add_or_bump(&thali);
+    let draft = cart.to_sale_draft().unwrap();
+    store.finalize_sale(&draft, PayMethod::Credit, None, Some(&party.id), &owner).unwrap();
+    store.finalize_sale(&draft, PayMethod::Cash, None, None, &owner).unwrap();
+    store
+        .record_purchase_ex("Ravi Dairy", &supplier.id, true, &[(thali.id.clone(), 1000, 5000)], "", &owner)
+        .unwrap();
+    store.add_expense(3000, "Gas", "", &owner).unwrap();
+    store.post_money_movement(MoneyMoveKind::TillToBank, 10_000, "evening", &owner).unwrap();
+    // The shop's own word for its pay rail ("UPI", "Raast") is its own.
+    let digital = store.fiscal_settings().unwrap().digital_pay_label().to_string();
+    let patterns: Vec<Pattern> = REPORT_LABEL_KEYS.iter().map(|key| pattern(key, &en(key))).collect();
+    let reads = |text: &str| text == digital || best_match(&patterns, text).is_some();
+    // A figure's name: the words before ": 2" or before its amount.
+    let name_of = |part: &str| -> String {
+        if let Some((name, _)) = part.split_once(": ") {
+            return name.trim().to_string();
+        }
+        let words: Vec<&str> = part.split(' ').collect();
+        let cut = words
+            .iter()
+            .position(|w| {
+                w.starts_with('₹') || w.trim_matches(['(', ')']).chars().all(|c| c.is_ascii_digit() || c == '.')
+            })
+            .unwrap_or(words.len());
+        words[..cut].join(" ")
+    };
+    let mut read = 0;
+    for text in [
+        store.books_report_today_for_mode(crate::business_day::BusinessDayMode::UntilDayClose).unwrap(),
+        store.books_report_today_for_mode(crate::business_day::BusinessDayMode::CalendarMidnight).unwrap(),
+        store.books_report_text("month").unwrap(),
+        store.outstanding_pack_text().unwrap(),
+        store.balance_sheet_text().unwrap(),
+    ] {
+        for line in text.lines() {
+            let line = line.trim().trim_matches('=').trim().trim_end_matches(':');
+            if line.is_empty() || line.chars().all(|c| c == '—') {
+                continue;
+            }
+            // "Ravi Dairy · Supplier — ₹50.00" is the shop's own words and a figure.
+            if line.starts_with("Ravi Dairy") && line.contains(" — ") {
+                continue;
+            }
+            let whole = reads(line);
+            let parts = || line.split(" · ").map(name_of).filter(|n| n.chars().any(char::is_alphabetic));
+            assert!(
+                whole || parts().all(|n| reads(&n)),
+                "\"{line}\" reads in English only ({:?}):\n{text}",
+                parts().filter(|n| !reads(n)).collect::<Vec<_>>()
+            );
+            read += 1;
+        }
+    }
+    assert!(read > 80, "{read}");
+    // In Hindi, a line keeps the shop's words and its figures.
+    let dr = report_label("hi", "Dr Sharma Family · Customer · ₹200.00");
+    assert!(dr.contains("Sharma Family · Customer") && dr.contains("₹200.00") && !dr.starts_with("Dr "), "{dr}");
+    assert_eq!(report_label("hi", "Revenue"), t("hi", "rp_revenue"));
+    let _ = std::fs::remove_file(path);
+}
+
 /// A row's name in the person's language keeps the shop's own words (its
 /// word for credit, its tax, its name, the day); anything that is not a
 /// Close day row's name stays as written — a dish called "Cash" is a dish.

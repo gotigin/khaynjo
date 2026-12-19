@@ -2181,3 +2181,59 @@ msg_bill_order_no_paper	ការ​កុម្ម៉ង់​នេះ​ស�
 msg_no_bill_printer	មិនបាន​បោះពុម្ព​វិក្កយបត្រ — គ្មាន​ម៉ាស៊ីនបោះពុម្ព​វិក្កយបត្រ។ ការកំណត់ → ទម្រង់​វិក្កយបត្រ និង KOT → វិក្កយបត្រ → ម៉ាស៊ីន​សម្រាប់​វិក្កយបត្រ
 dc_bills	វិក្កយបត្រ {n}
 dc_one_bill	វិក្កយបត្រ 1
+rp_today_by_close	ថ្ងៃនេះ (តាម​ការ​បិទ​ថ្ងៃ)
+rp_today_by_midnight	ថ្ងៃនេះ (ដល់​អធ្រាត្រ)
+rp_outstanding_pack	បំណុល​នៅសល់ / ឥណពន្ធ–ឥណទាន
+rp_debit_credit	ឥណពន្ធ / ឥណទាន (សៀវភៅ​ដៃគូ)
+rp_party_aging	បំណុល​ដៃគូ​នៅសល់ (តាម​អាយុ)
+rp_whom_we_owe	អ្នក​ដែល​យើង​ជំពាក់ (គណនី​ត្រូវ​សង)
+rp_party_net	ស្ថានភាព​សុទ្ធ​របស់​ដៃគូ
+rp_balance_sheet_title	{venue} — តារាង​តុល្យការ (ប្រតិបត្តិ​ការ)
+rp_assets	ទ្រព្យសកម្ម
+rp_liabilities	បំណុល
+rp_recent_bank	ធនាគារ / សៀវភៅ​សាច់​ប្រា​ក់​ថ្មីៗ
+rp_period_books	សៀវភៅ​តាមរយៈ​ពេល {from} → {to}
+rp_dr_row	ឥណពន្ធ {party} · {amount}
+rp_cr_row	ឥណទាន {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} ថ្ងៃ · មិនទាន់​ដល់កំណត់
+rp_aging_due	{party} · {amount} · {n} ថ្ងៃ · ដល់កំណត់
+rp_aging_overdue	{party} · {amount} · {n} ថ្ងៃ · ហួសកំណត់
+rp_aging_advance	{party} · {amount} · ប្រាក់កក់
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} ថ្ងៃ · មិនទាន់​ដល់កំណត់
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} ថ្ងៃ · ដល់កំណត់
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} ថ្ងៃ · ហួសកំណត់
+rp_net_they_owe	{party} · ត្រូវ​ទទួល {ar} · ត្រូវ​សង {ap} · សុទ្ធ {net} (គេ​ជំពាក់​យើង)
+rp_net_we_owe	{party} · ត្រូវ​ទទួល {ar} · ត្រូវ​សង {ap} · សុទ្ធ {net} (យើង​ជំពាក់គេ)
+rp_net_squared	{party} · ត្រូវ​ទទួល {ar} · ត្រូវ​សង {ap} · សុទ្ធ {net} (ទូទាត់​ស្មើ)
+rp_as_of	គិត​ត្រឹម {date}
+rp_no_balances	គ្មាន​សមតុល្យ។
+rp_no_open_balances	គ្មាន​សមតុល្យ​នៅ​ចំហ។
+rp_no_open_payables	គ្មាន​បំណុល​ត្រូវ​សង​នៅ​ចំហ។
+rp_no_ar_ap	គ្មាន​សមតុល្យ​ត្រូវ​ទទួល/ត្រូវ​សង។
+rp_no_bank_posts	មិនទាន់​មាន​ប្រតិបត្តិ​ការ​ធនាគារ។
+rp_move_till_to_bank	{day} ថត​ប្រាក់ → ធនាគារ {amount}
+rp_move_bank_to_till	{day} ធនាគារ → ថត​ប្រាក់ {amount}
+rp_move_bank_in	{day} ដាក់​ចូល​ធនាគារ {amount}
+rp_move_bank_out	{day} ដក​ពី​ធនាគារ {amount}
+rp_bills	វិក្កយបត្រ
+rp_items_sold	មុខទំនិញ​ដែល​បាន​លក់
+rp_revenue	ចំណូល
+rp_cogs	ថ្លៃដើម​ទំនិញ​លក់
+rp_gross	ប្រាក់ចំណេញ​ដុល (ចំណូល − ថ្លៃដើម)
+rp_net_after_expenses	សុទ្ធ (ដុល − ចំណាយ)
+rp_bank_balance_now	សមតុល្យ​ធនាគារ​ឥឡូវ
+rp_they_owe_us	គេ​ជំពាក់​យើង (ឥណពន្ធ / ត្រូវ​ទទួល)
+rp_we_owe_them	យើង​ជំពាក់គេ (ឥណទាន / ត្រូវ​សង)
+rp_total_debit	ឥណពន្ធ​សរុប (ត្រូវ​ទទួល)
+rp_total_credit	ឥណទាន​សរុប (ត្រូវ​សង)
+rp_age_0_7	0–7 ថ្ងៃ
+rp_age_8_30	8–30 ថ្ងៃ
+rp_age_31	31+ ថ្ងៃ
+rp_advances_held	ប្រាក់កក់​ដែល​កាន់
+rp_total_we_owe	សរុប​ដែល​យើង​ជំពាក់
+rp_cash_in_hand	សាច់ប្រាក់​ក្នុង​ដៃ (ថត​ប្រាក់)
+rp_debtors	កូនបំណុល (គេ​ជំពាក់​យើង)
+rp_total_assets	ទ្រព្យសកម្ម​សរុប
+rp_creditors	ម្ចាស់បំណុល (យើង​ជំពាក់គេ)
+rp_total_liabilities	បំណុល​សរុប
+rp_net_position	ស្ថានភាព​សុទ្ធ (ទ្រព្យសកម្ម − បំណុល)
