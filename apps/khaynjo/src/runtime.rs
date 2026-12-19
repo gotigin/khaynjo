@@ -429,6 +429,23 @@ fn drop_store_before_delete(old: Option<Store>) {
     }
 }
 
+/// The saved sign-in of the books at `path` will not renew (`cloud_auth::SIGN_IN_ENDED`).
+/// The account line says so for as long as it lasts, and a toast says it
+/// once per saved sign-in: backups had stopped with only a raw code
+/// (`TOKEN_EXPIRED`) in Settings. `true` when the toast went now.
+fn sign_in_ended_round(path: &Path, refresh_token: &str, why: String) -> bool {
+    static TOLD: Mutex<String> = Mutex::new(String::new());
+    remember_cloud_sync_line(path, why.clone());
+    let mut told = TOLD.lock().unwrap();
+    if *told == refresh_token {
+        return false;
+    }
+    refresh_token.clone_into(&mut told);
+    drop(told);
+    post_cloud_sync_note(Err(why));
+    true
+}
+
 /// One sync round for the shop at `path`. `Ok(true)`: the cloud will not
 /// sync this shop (`cloud_sync::CatchUpReport::ask_again_later`) — ask again
 /// much later.
@@ -436,7 +453,16 @@ fn run_cloud_sync_round(path: &Path) -> Result<bool, String> {
     let Some(session) = cloud_auth::load_session(path) else {
         return Ok(false);
     };
-    let fresh = cloud_auth::ensure_fresh_id_token(&session)?;
+    let fresh = match cloud_auth::ensure_fresh_id_token(&session) {
+        Ok(fresh) => fresh,
+        Err(e) if cloud_auth::sign_in_ended(&e) => {
+            // Only a new sign-in helps: say so, and ask again in a quarter
+            // of an hour rather than every 20 seconds (signing in wakes it).
+            sign_in_ended_round(path, &session.refresh_token, e);
+            return Ok(true);
+        }
+        Err(e) => return Err(e),
+    };
     if fresh.id_token != session.id_token {
         // Keep the renewed token (and a rotated refresh token): it was
         // thrown away, so an hour after sign-in every round renewed it

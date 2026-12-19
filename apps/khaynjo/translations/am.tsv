@@ -211,6 +211,8 @@ sms_local_forgotten	የ SMS ስልክ ተረስቷል። መልዕክቶች በ�
 sms_local_bad_code	ከ SMS Gateway የ 6 አሃዝ ኮድ አስገባ
 sms_local_busy	ስልኩን አስቀድሞ በመፈለግ ላይ ነው
 sms_local_not_allowed	የ SMS ጥምረትን መቀየር አይፈቀድም
+sms_local_not_answering	ስልኩ ከ {time} ጀምሮ አልመለሰም። SMS በወረፋ ይቆያል፤ ስልኩን በሱቁ Wi-Fi ላይ SMS Gateway ተከፍቶ ያቆዩት። አሁን ሌላ አድራሻ ካለው፣ «ስልኩን እርሳ» ይጫኑና እንደገና ያጣምሩት።
+sms_local_refused	ስልኩ ከአሁን በኋላ ይህን ቆጣሪ አይቀበልም (SMS Gateway እንደገና ተጭኗል፣ ወይም ይህ ቆጣሪ እዚያ ተወግዷል)። SMS በወረፋ ይቆያል፤ «ስልኩን እርሳ» ይጫኑና እንደገና ያጣምሩት።
 whatsapp_cloud_help	የራስዎን Meta WhatsApp Cloud API ይጠቀሙ። whatsapp_business_messaging ያለው System User ቶከን ይፍጠሩ (የዳሽቦርድ ጊዜያዊ ቶከኖች ጊዜያቸው ያልፋል)። መረጃው በዚህ ሰርቨር ላይ ብቻ ይቆያል — በተጨማሪ ቆጣሪዎች ላይ ፈጽሞ አይሆንም። “ተቀብሏል” ማለት Meta ጥያቄውን ወስዷል ማለት ነው፣ እንግዳው ደርሶታል ማለት አይደለም።
 whatsapp_phone_id_ph	የስልክ ቁጥር ID
 whatsapp_token_ph	የመዳረሻ ቶከን (ያለውን ለማቆየት ባዶ ይተዉት)
@@ -773,7 +775,7 @@ cloud_forgot	የይለፍ ቃል ረሱ?
 cloud_signing_in	በመግባት ላይ…
 cloud_sending_reset	ዳግም ማስጀመር አገናኝ በመላክ ላይ…
 cloud_forgot_sent	ያ ኢሜይል መለያ ካለው፣ ዳግም ማስጀመሪያ አገናኝ በመንገዱ ላይ ነው።
-cloud_welcome	እንደ {user} · {plan} ገብቷል።
+cloud_signed_in_as	እንደ {user} ገብቷል
 cloud_created	መለያ ተፈጥሯል። በሚችሉበት ጊዜ ለማረጋገጥ ኢሜልዎን ያረጋግጡ።
 cloud_cancel	ሰርዝ
 cloud_phone_ph	ስልክ ከአገር ኮድ ጋር (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	መጀመሪያ እቃውን ይጻፉ ወይም ይምረ
 msg_several_items_called	ከአንድ በላይ እቃ “{name}” ይባላል — ከዝርዝሩ ይምረጡት።
 msg_pick_item_first	መጀመሪያ እቃ ይምረጡ
 msg_item_no_longer_on_order	ያ እቃ ከአሁን በኋላ በትዕዛዙ ላይ የለም
+msg_table_order_changed	የዚህ ጠረጴዛ ትዕዛዝ ተቀይሯል — ያረጋግጡት፣ ከዚያ «ክፍያ ውሰድ»
+msg_cloud_delete_pending	የደመና ምትኬው ገና አልተሰረዘም ({why})። እስኪሰረዝ ድረስ የደመና ማመሳሰል ጠፍቶ ይቆያል፤ Khaynjo መሞከሩን ይቀጥላል።
+msg_cloud_sign_in_ended	የ Khaynjo ደመና መግቢያዎ አብቅቷል፣ ስለዚህ የዚህ ሱቅ ምትኬ እየተቀመጠ አይደለም። ቅንብሮች → Khaynjo መለያ ላይ እንደገና ይግቡ።
 msg_no_table_named	“{name}” የሚባል ጠረጴዛ የለም
 msg_cancelled_no_slip	{item} ተሰርዟል — በ«ኩሽና» ማያ ላይ ነው፤ የ KOT ራስ-ህትመት ጠፍቷል፣ ስለዚህ የስረዛ ወረቀት የለም
 msg_cancelled_slip	{item} ተሰርዟል — ኩሽናው የስረዛ ወረቀት ያገኛል

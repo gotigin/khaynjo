@@ -211,6 +211,8 @@ sms_local_forgotten	SMS-telefon glömd. Meddelanden stannar i kön.
 sms_local_bad_code	Skriv den 6-siffriga koden från SMS Gateway
 sms_local_busy	Telefonen söks redan
 sms_local_not_allowed	SMS-parkopplingen får inte ändras
+sms_local_not_answering	Telefonen har inte svarat sedan {time}. SMS stannar i kön: håll telefonen på butikens Wi-Fi med SMS Gateway öppen. Har den fått en annan adress, tryck på «Glöm telefon» och parkoppla den igen.
+sms_local_refused	Telefonen godtar inte längre den här kassan (SMS Gateway installerades om, eller så togs den här kassan bort där). SMS stannar i kön: tryck på «Glöm telefon» och parkoppla den igen.
 whatsapp_cloud_help	Använd ditt eget Meta WhatsApp Cloud API. Skapa en System User-token med whatsapp_business_messaging (tillfälliga tokens från instrumentpanelen går ut). Uppgifterna stannar bara på den här Servern — aldrig på extra kassor. ”Accepterad” betyder att Meta tog emot begäran, inte att gästen fick den.
 whatsapp_phone_id_ph	Telefonnummer-ID
 whatsapp_token_ph	Åtkomsttoken (lämna tomt för att behålla)
@@ -773,7 +775,7 @@ cloud_forgot	Glömt lösenordet?
 cloud_signing_in	Loggar in…
 cloud_sending_reset	Skickar återställningslänk…
 cloud_forgot_sent	Om den e-posten har ett konto är återställningslänken på väg.
-cloud_welcome	Inloggad som {user} · {plan}
+cloud_signed_in_as	Inloggad som {user}
 cloud_created	Konto skapat. Kontrollera e-posten för att verifiera när du kan.
 cloud_cancel	Avbryt
 cloud_phone_ph	Telefon med landskod (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Skriv eller välj artikeln först
 msg_several_items_called	Fler än en artikel heter ”{name}” — välj den i listan.
 msg_pick_item_first	Välj en artikel först
 msg_item_no_longer_on_order	Den artikeln finns inte längre på beställningen
+msg_table_order_changed	Det här bordets beställning har ändrats — kontrollera den och tryck sedan på «Ta betalt»
+msg_cloud_delete_pending	Säkerhetskopian i molnet är inte borttagen än ({why}). Molnsynk är avstängd tills den är det; Khaynjo fortsätter att försöka.
+msg_cloud_sign_in_ended	Din inloggning i Khaynjo-molnet har upphört, så den här butiken säkerhetskopieras inte. Logga in igen under Inställningar → Khaynjo-konto.
 msg_no_table_named	Inget bord heter ”{name}”
 msg_cancelled_no_slip	{item} avbeställd — på skärmen «Kök»; automatisk KOT-utskrift är av, så ingen avbeställningslapp
 msg_cancelled_slip	{item} avbeställd — köket får en avbeställningslapp

@@ -86,7 +86,6 @@ pub struct SandboxCompleteResponse {
 pub struct CloudBootstrap {
     pub session: AuthSession,
     pub me: MeResponse,
-    pub subscription: Option<SubscriptionResponse>,
     pub plans: Vec<PlanResponse>,
     pub billing: Option<BillingConfigResponse>,
     pub created_auth: bool,
@@ -343,13 +342,11 @@ pub fn ensure_with_session(
 ) -> Result<CloudBootstrap, String> {
     let session = cloud_auth::ensure_fresh_id_token(&session)?;
     let me = fetch_me(&session.id_token)?;
-    let subscription = fetch_subscription(&session.id_token).ok();
     let plans = fetch_plans(&session.id_token).unwrap_or_default();
     let billing = fetch_billing_config(&session.id_token).ok();
     Ok(CloudBootstrap {
         session,
         me,
-        subscription,
         plans,
         billing,
         created_auth,

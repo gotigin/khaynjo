@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन बिर्सियो। सन्देश
 sms_local_bad_code	SMS Gateway को ६ अङ्कको कोड लेख्नुहोस्
 sms_local_busy	फोन पहिले नै खोजिँदै छ
 sms_local_not_allowed	SMS जोडाई बदल्न अनुमति छैन
+sms_local_not_answering	{time} देखि फोनले जवाफ दिएको छैन। SMS लाममा रहन्छ: SMS Gateway खुला राखेर फोनलाई पसलको Wi-Fi मा राख्नुहोस्। अहिले यसको ठेगाना अर्कै छ भने, «फोन बिर्सनुहोस्» र फेरि जोड्नुहोस्।
+sms_local_refused	फोनले अब यो काउन्टर स्वीकार गर्दैन (SMS Gateway फेरि इन्स्टल गरियो, वा त्यहाँबाट यो काउन्टर हटाइयो)। SMS लाममा रहन्छ: «फोन बिर्सनुहोस्» र फेरि जोड्नुहोस्।
 whatsapp_cloud_help	आफ्नै Meta WhatsApp Cloud API प्रयोग गर्नुहोस्। whatsapp_business_messaging भएको System User टोकन बनाउनुहोस् (ड्यासबोर्डका अस्थायी टोकनको म्याद सकिन्छ)। यो जानकारी यही सर्भरमा मात्र रहन्छ — थप टिलमा कहिल्यै होइन। “स्वीकृत” भनेको Meta ले अनुरोध लियो भन्ने हो, पाहुनाले सन्देश पाए भन्ने होइन।
 whatsapp_phone_id_ph	फोन नम्बर ID
 whatsapp_token_ph	एक्सेस टोकन (उही राख्न खाली छोड्नुहोस्)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड बिर्सनुभयो?
 cloud_signing_in	साइन इन हुँदैछ…
 cloud_sending_reset	रिसेट लिङ्क पठाउँदै…
 cloud_forgot_sent	त्यो इमेलको खाता भए रिसेट लिङ्क पठाइएको छ।
-cloud_welcome	{user} · {plan} का रूपमा साइन इन
+cloud_signed_in_as	{user} का रूपमा साइन इन
 cloud_created	खाता बन्यो। सक्दा प्रमाणित गर्न इमेल जाँच्नुहोस्।
 cloud_cancel	रद्द
 cloud_phone_ph	देश कोडसहित फोन (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	पहिले सामान लेख्नुहो�
 msg_several_items_called	“{name}” नामका एकभन्दा बढी सामान छन् — सूचीबाट छान्नुहोस्।
 msg_pick_item_first	पहिले कुनै सामान छान्नुहोस्
 msg_item_no_longer_on_order	त्यो सामान अब अर्डरमा छैन
+msg_table_order_changed	यो टेबलको अर्डर बदलिएको छ — जाँच्नुहोस्, अनि «भुक्तानी लिनुहोस्»
+msg_cloud_delete_pending	क्लाउड ब्याकअप अझै मेटिएको छैन ({why})। नमेटिउन्जेल क्लाउड सिंक बन्द रहन्छ; खायन्जो प्रयास गरिरहन्छ।
+msg_cloud_sign_in_ended	तपाईंको खायन्जो क्लाउड साइन इन सकियो, त्यसैले यो पसलको ब्याकअप भइरहेको छैन। सेटिङ → खायन्जो खातामा फेरि साइन इन गर्नुहोस्।
 msg_no_table_named	“{name}” नामको कुनै टेबल छैन
 msg_cancelled_no_slip	{item} रद्द — «भान्सा» स्क्रिनमा देखिन्छ; KOT स्वतः छाप बन्द छ, त्यसैले रद्द पर्ची छैन
 msg_cancelled_slip	{item} रद्द — भान्सालाई रद्द पर्ची जान्छ

@@ -211,6 +211,8 @@ sms_local_forgotten	Ffôn SMS wedi'i anghofio. Erys negeseuon yn y ciw.
 sms_local_bad_code	Rhowch y cod 6 digid o SMS Gateway
 sms_local_busy	Mae'r ffôn eisoes yn cael ei chwilio
 sms_local_not_allowed	Ni chewch newid paru SMS
+sms_local_not_answering	Nid yw'r ffôn wedi ateb ers {time}. Erys SMS yn y ciw: cadwch y ffôn ar Wi-Fi y siop gyda SMS Gateway ar agor. Os oes ganddo gyfeiriad arall nawr, dewiswch “Anghofio'r ffôn” a pharwch ef eto.
+sms_local_refused	Nid yw'r ffôn yn derbyn y til hwn bellach (ailosodwyd SMS Gateway, neu tynnwyd y til hwn oddi yno). Erys SMS yn y ciw: dewiswch “Anghofio'r ffôn” a pharwch ef eto.
 whatsapp_cloud_help	Defnyddiwch eich Meta WhatsApp Cloud API eich hun. Crëwch docyn System User gyda whatsapp_business_messaging (mae tocynnau dros dro'r dangosfwrdd yn dod i ben). Mae'r manylion yn aros ar y Gweinydd hwn yn unig — byth ar diliau ychwanegol. Mae “Derbyniwyd” yn golygu bod Meta wedi cymryd y cais, nid bod y gwestai wedi'i dderbyn.
 whatsapp_phone_id_ph	ID y rhif ffôn
 whatsapp_token_ph	Tocyn mynediad (gadewch yn wag i'w gadw)
@@ -773,7 +775,7 @@ cloud_forgot	Wedi anghofio cyfrinair?
 cloud_signing_in	Wrthi'n mewngofnodi…
 cloud_sending_reset	Wrthi'n anfon dolen ailosod…
 cloud_forgot_sent	Os oes gan yr e-bost hwnnw gyfrif, mae dolen ailosod ar y ffordd.
-cloud_welcome	Wedi llofnodi fel {user} · {plan}
+cloud_signed_in_as	Wedi llofnodi fel {user}
 cloud_created	Cyfrif wedi'i greu. Gwiriwch eich e-bost i wirio pryd y gallwch.
 cloud_cancel	Canslo
 cloud_phone_ph	Ffôn gyda chod gwlad (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Teipiwch neu dewiswch yr eitem yn gyntaf
 msg_several_items_called	Mae mwy nag un eitem o'r enw “{name}” — dewiswch hi o'r rhestr.
 msg_pick_item_first	Dewiswch eitem yn gyntaf
 msg_item_no_longer_on_order	Nid yw'r eitem honno ar yr archeb mwyach
+msg_table_order_changed	Mae archeb y bwrdd hwn wedi newid — gwiriwch hi, yna “Cymryd taliad”
+msg_cloud_delete_pending	Nid yw copi wrth gefn y cwmwl wedi'i ddileu eto ({why}). Mae cysoni â'r cwmwl yn aros i ffwrdd nes iddo gael ei ddileu; mae Khaynjo yn dal i geisio.
+msg_cloud_sign_in_ended	Mae eich mewngofnod i gwmwl Khaynjo wedi dod i ben, felly nid yw'r siop hon yn gwneud copi wrth gefn. Mewngofnodwch eto: Gosodiadau → cyfrif Khaynjo.
 msg_no_table_named	Dim bwrdd o'r enw “{name}”
 msg_cancelled_no_slip	{item} wedi'i ganslo — ar sgrin y Gegin; mae awto-argraffu KOT i ffwrdd, felly dim slip canslo
 msg_cancelled_slip	{item} wedi'i ganslo — bydd y gegin yn cael slip canslo

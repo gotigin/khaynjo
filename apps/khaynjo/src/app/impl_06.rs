@@ -2695,39 +2695,6 @@ impl App {
                 return;
             }
         };
-        let created = bootstrap.created_auth;
-        let plan_title = bootstrap
-            .subscription
-            .as_ref()
-            .map(|s| {
-                if s.plan_id == "live_cloud" {
-                    format!(
-                        "Live cloud · {} GB · {} Mbps",
-                        s.quota_gb.map(|g| g.to_string()).unwrap_or_else(|| "—".into()),
-                        s.speed_mbps
-                            .map(|m| m.to_string())
-                            .unwrap_or_else(|| "—".into())
-                    )
-                } else {
-                    s.title.clone()
-                }
-            })
-            .unwrap_or_else(|| "Free forever".into());
-        let catalog = bootstrap
-            .plans
-            .iter()
-            // What the shop sells today: Live cloud (Custom is a quote on the
-            // page). Support only is no longer an offer.
-            .filter(|p| p.plan_id == "live_cloud" || p.configure)
-            .map(|p| {
-                format!(
-                    "{} {}",
-                    p.title,
-                    cloud_api::format_plan_price_inr(p.price_inr_paise)
-                )
-            })
-            .collect::<Vec<_>>()
-            .join(" · ");
         // Which payment provider and mode the cloud runs is for developers
         // (the log), never the owner's status line — as on /account.
         if let Some(b) = bootstrap.billing.as_ref().filter(|b| b.enabled) {
@@ -2737,24 +2704,7 @@ impl App {
                 b.providers.join(",")
             );
         }
-        let (welcome_line, status_msg) = {
-            let st = app_state().lock().unwrap();
-            let base = st
-                .t("cloud_welcome")
-                .replace("{user}", &bootstrap.me.username)
-                .replace("{plan}", &plan_title);
-            let mut msg = if created {
-                format!("{} — {}", st.t("cloud_created"), base)
-            } else {
-                base
-            };
-            // The line for the lock screen, without the plan list.
-            let welcome = msg.clone();
-            if !catalog.is_empty() {
-                msg.push_str(&format!(" | Plans: {catalog}"));
-            }
-            (welcome, msg)
-        };
+        let (welcome_line, status_msg) = cloud_sign_in_lines(&app_state().lock().unwrap(), &bootstrap);
         // What this sign-in may do here (`cloud_auth::LockSignIn`): signing in
         // proves who the person is, not that this shop is theirs. Nobody was
         // let in since it started (`take_cloud_sign_in`): it is judged by who
@@ -2846,6 +2796,9 @@ impl App {
             cloud_auth::save_session(&db_path, &bootstrap.session)?;
             // Continuous sync loop (lease heartbeat + push/pull) while signed in.
             ensure_cloud_sync_loop(db_path.clone());
+            // A new sign-in for the same shop (one whose sign-in had ended):
+            // the loop may be in its quarter-hour wait — ask now.
+            cloud_sync_wake_now().store(true, std::sync::atomic::Ordering::SeqCst);
             if let Some(store) = st.store.as_ref() {
                 store.save_cloud_account_meta(
                     &bootstrap.me.account_id,
@@ -4428,11 +4381,13 @@ impl App {
             self.schedule_deferred_reload_all(cx);
             return;
         }
-        self.destroy_cloud_diary_async(cx, books_id);
+        self.destroy_cloud_diary_async(cx);
         self.schedule_deferred_reload_all(cx);
     }
 
-    fn destroy_cloud_diary_async(&mut self, cx: &mut Cx, books_id: String) {
+    /// Delete the cloud copy of the books just wiped. Their path is taken
+    /// now: the worker deletes for those books whatever is open by then.
+    fn destroy_cloud_diary_async(&mut self, cx: &mut Cx) {
         let path = {
             let st = app_state().lock().unwrap();
             st.store.as_ref().map(|s| s.db_path().to_path_buf())
@@ -4446,11 +4401,16 @@ impl App {
             let msg = (|| -> Result<String, String> {
                 let session = cloud_auth::load_session(&path)
                     .ok_or_else(|| "Sign in to cloud to delete the backup".to_string())?;
-                let session = cloud_auth::ensure_fresh_id_token(&session)?;
-                cloud_api::sync_destroy_book(&session.id_token, &books_id)?;
+                let session = cloud_auth::ensure_fresh_id_token(&session)
+                    .map_err(|e| cloud_sync::cloud_delete_pending_message(&e))?;
+                // The same step the sync loop takes each round until it
+                // works: sync stays off until the cloud copy has gone.
+                let store = Store::open_path(&path)?;
+                cloud_sync::delete_cloud_copy_if_asked(&store, &session.id_token)?;
                 Ok("Trading history and cloud backup deleted".into())
             })();
             post_cloud_sync_note(msg);
+            maybe_kick_cloud_catchup(true);
         });
     }
 
@@ -4613,8 +4573,8 @@ impl App {
             }
         }
         self.ui.text_input(cx, ids!(wipe_owner_pin)).set_text(cx, "");
-        if let Some(books_id) = destroy_books_id {
-            self.destroy_cloud_diary_async(cx, books_id);
+        if destroy_books_id.is_some() {
+            self.destroy_cloud_diary_async(cx);
         }
         {
             let mut st = app_state().lock().unwrap();
@@ -4935,4 +4895,35 @@ impl App {
 fn sheet_pressed_at() -> &'static Mutex<Option<SheetPress>> {
     static CELL: Mutex<Option<SheetPress>> = Mutex::new(None);
     &CELL
+}
+
+/// What a cloud sign-in says: the line for the lock screen, and the status
+/// line (the same, then what the cloud sells today).
+///
+/// No plan is named for the person: the account's plan is its last
+/// checkout, which may be for another of its shops, and a plan that could
+/// not be read is not "Free forever". This shop's own cloud state is said by
+/// the sync line, which runs as soon as the shop is linked.
+fn cloud_sign_in_lines(st: &AppState, bootstrap: &cloud_api::CloudBootstrap) -> (String, String) {
+    let base = st.t("cloud_signed_in_as").replace("{user}", &bootstrap.me.username);
+    let welcome = if bootstrap.created_auth {
+        format!("{} — {}", st.t("cloud_created"), base)
+    } else {
+        base
+    };
+    let catalog = bootstrap
+        .plans
+        .iter()
+        // What the shop sells today: Live cloud (Custom is a quote on the
+        // page). Support only is no longer an offer.
+        .filter(|p| p.plan_id == "live_cloud" || p.configure)
+        .map(|p| format!("{} {}", p.title, cloud_api::format_plan_price_inr(p.price_inr_paise)))
+        .collect::<Vec<_>>()
+        .join(" · ");
+    let status = if catalog.is_empty() {
+        welcome.clone()
+    } else {
+        format!("{welcome} | Plans: {catalog}")
+    };
+    (welcome, status)
 }

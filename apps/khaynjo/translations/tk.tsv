@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefony ýatdan çykaryldy. Habarlar nobatda galýar.
 sms_local_bad_code	SMS Gateway-den 6 sanly kody ýazyň
 sms_local_busy	Telefon eýýäm gözlenýär
 sms_local_not_allowed	SMS birikmesini üýtgetmäge rugsat ýok
+sms_local_not_answering	Telefon {time} wagtyndan bäri jogap bermedi. SMS nobatda galýar: telefony dükanyň Wi-Fi-ynda saklaň we SMS Gateway açyk bolsun. Eger indi başga salgysy bar bolsa, «Telefony ýatdan çykar» we ony täzeden birikdiriň.
+sms_local_refused	Telefon indi bu kassany kabul etmeýär (SMS Gateway täzeden gurnaldy ýa-da bu kassa ol ýerde aýryldy). SMS nobatda galýar: «Telefony ýatdan çykar» we ony täzeden birikdiriň.
 whatsapp_cloud_help	Öz Meta WhatsApp Cloud API-ňizi ulanyň. whatsapp_business_messaging bilen System User tokenini dörediň (dolandyryş panelindäki wagtlaýyn tokenleriň möhleti gutarýar). Maglumatlar diňe şu Serwerde galýar — goşmaça kassalarda hiç haçan däl. “Kabul edildi” diýmek Meta haýyşy aldy diýmekdir, myhmanyň ony alandygy däl.
 whatsapp_phone_id_ph	Telefon belgisiniň ID-si
 whatsapp_token_ph	Giriş tokeni (saklamak üçin boş goýuň)
@@ -773,7 +775,7 @@ cloud_forgot	Paroly unutdyňyzmy?
 cloud_signing_in	Girilýär…
 cloud_sending_reset	Täzeden düzmek baglanyşygy iberilýär…
 cloud_forgot_sent	Şol e-poçtada hasap bar bolsa, täzeden düzmek baglanyşygy ýolda.
-cloud_welcome	{user} hökmünde girildi · {plan}
+cloud_signed_in_as	{user} hökmünde girildi
 cloud_created	Hasap döredildi. Tassyklamak üçin e-poçtany barlaň.
 cloud_cancel	Ýatyr
 cloud_phone_ph	Ýurt kody bilen telefon (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Ilki nahary ýazyň ýa-da saýlaň
 msg_several_items_called	«{name}» atly birden köp haryt bar — ony sanawdan saýlaň.
 msg_pick_item_first	Ilki menýu elementini saýlaň
 msg_item_no_longer_on_order	Bu nahar indi sargytda ýok
+msg_table_order_changed	Bu stoluň sargydy üýtgedi — ony barlaň, soňra «Töleg alyň»
+msg_cloud_delete_pending	Bulutdaky ätiýaçlyk nusgasy entek pozulmady ({why}). Pozulýança bulut sinhronlamasy öçük galýar; Khaynjo synanyşmagyny dowam edýär.
+msg_cloud_sign_in_ended	Khaynjo bulutyna girişiňiz tamamlandy, şonuň üçin bu dükanyň ätiýaçlyk nusgasy alynmaýar. Sazlamalar → Khaynjo hasaby bölüminde gaýtadan giriň.
 msg_no_table_named	«{name}» atly stol ýok
 msg_cancelled_no_slip	{item} ýatyryldy — «Aşhana» ekranynda; KOT awtomatik çap öçürilen, şonuň üçin ýatyrma çeki ýok
 msg_cancelled_slip	{item} ýatyryldy — aşhana ýatyrma çeki gider

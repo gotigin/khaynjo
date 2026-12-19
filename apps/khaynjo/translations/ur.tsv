@@ -211,6 +211,8 @@ sms_local_forgotten	SMS فون بھلا دیا گیا۔ پیغام قطار می
 sms_local_bad_code	SMS Gateway کا 6 ہندسوں کا کوڈ لکھیں
 sms_local_busy	فون پہلے سے ڈھونڈا جا رہا ہے
 sms_local_not_allowed	SMS جوڑی بدلنے کی اجازت نہیں
+sms_local_not_answering	فون نے {time} سے جواب نہیں دیا۔ SMS قطار میں رہتا ہے: SMS Gateway کھلا رکھ کر فون کو دکان کے Wi-Fi پر رکھیں۔ اگر اب اس کا پتہ کوئی اور ہے تو «فون بھول جائیں» اور اسے دوبارہ جوڑیں۔
+sms_local_refused	فون اب اس ٹل کو قبول نہیں کرتا (SMS Gateway دوبارہ انسٹال ہوا، یا وہاں سے یہ ٹل ہٹا دیا گیا)۔ SMS قطار میں رہتا ہے: «فون بھول جائیں» اور اسے دوبارہ جوڑیں۔
 whatsapp_cloud_help	اپنا Meta WhatsApp Cloud API استعمال کریں۔ whatsapp_business_messaging والا System User ٹوکن بنائیں (ڈیش بورڈ کے عارضی ٹوکن کی میعاد ختم ہو جاتی ہے)۔ یہ معلومات صرف اسی سرور پر رہتی ہیں — اضافی ٹل پر کبھی نہیں۔ “قبول” کا مطلب ہے کہ Meta نے درخواست لے لی، یہ نہیں کہ مہمان کو پیغام مل گیا۔
 whatsapp_phone_id_ph	فون نمبر ID
 whatsapp_token_ph	ایکسیس ٹوکن (وہی رکھنے کے لیے خالی چھوڑیں)
@@ -773,7 +775,7 @@ cloud_forgot	پاس ورڈ بھول گئے؟
 cloud_signing_in	سائن اِن ہو رہا ہے…
 cloud_sending_reset	ری سیٹ لنک بھیجا جا رہا ہے…
 cloud_forgot_sent	اگر اس ای میل کا اکاؤنٹ ہے تو ری سیٹ لنک بھیج دیا گیا ہے۔
-cloud_welcome	{user} · {plan} کے طور پر سائن اِن
+cloud_signed_in_as	{user} کے طور پر سائن اِن
 cloud_created	اکاؤنٹ بن گیا۔ جب ہو سکے تصدیق کے لیے اپنا ای میل چیک کریں۔
 cloud_cancel	منسوخ
 cloud_phone_ph	ملک کے کوڈ کے ساتھ فون (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	پہلے آئٹم لکھیں یا چنیں
 msg_several_items_called	“{name}” نام کے ایک سے زیادہ آئٹم ہیں — فہرست سے چنیں۔
 msg_pick_item_first	پہلے کوئی آئٹم چنیں
 msg_item_no_longer_on_order	یہ آئٹم اب آرڈر میں نہیں
+msg_table_order_changed	اس میز کا آرڈر بدل گیا ہے — اسے جانچ لیں، پھر «ادائیگی لیں»
+msg_cloud_delete_pending	کلاؤڈ بیک اپ ابھی حذف نہیں ہوا ({why})۔ حذف ہونے تک کلاؤڈ سنک بند رہے گا؛ کھائن جو کوشش کرتا رہتا ہے۔
+msg_cloud_sign_in_ended	آپ کا کھائن جو کلاؤڈ سائن اِن ختم ہو گیا ہے، اس لیے اس دکان کا بیک اپ نہیں ہو رہا۔ سیٹنگز → کھائن جو اکاؤنٹ میں دوبارہ سائن اِن کریں۔
 msg_no_table_named	“{name}” نام کی کوئی میز نہیں
 msg_cancelled_no_slip	{item} منسوخ — «باورچی خانہ» اسکرین پر نظر آئے گا؛ KOT آٹو پرنٹ بند ہے، اس لیے منسوخی کی پرچی نہیں
 msg_cancelled_slip	{item} منسوخ — باورچی خانے کو منسوخی کی پرچی ملے گی

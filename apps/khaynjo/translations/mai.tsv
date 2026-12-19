@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन बिसरि गेल। संदेश �
 sms_local_bad_code	SMS Gateway केर 6 अंकर कोड लिखू
 sms_local_busy	फोन पहिनहिं सँ ताकल जा रहल अछि
 sms_local_not_allowed	SMS जोड़ाई बदलबाक अनुमति नहि
+sms_local_not_answering	फोन {time} सँ जवाब नहि देलक अछि। SMS कतार मे रहत: फोन केँ दोकानक Wi-Fi पर राखू आ SMS Gateway खुजल राखू। जँ आब ओकर पता दोसर अछि, तँ «फोन बिसरू» आ ओकरा फेर सँ जोड़ू।
+sms_local_refused	फोन आब एहि टिल केँ स्वीकार नहि करैत अछि (SMS Gateway फेर सँ इंस्टॉल भेल, वा ओतय सँ ई टिल हटाओल गेल)। SMS कतार मे रहत: «फोन बिसरू» आ ओकरा फेर सँ जोड़ू।
 whatsapp_cloud_help	अपन Meta WhatsApp Cloud API प्रयोग करू। whatsapp_business_messaging बला System User टोकन बनाउ (डैशबोर्डक अस्थायी टोकनक अवधि खतम भ' जाइत अछि)। ई जानकारी खाली एहि सर्वर पर रहैत अछि — अतिरिक्त टिल पर कहियो नहि। “स्वीकृत” के मतलब अछि जे Meta अनुरोध ल' लेलक, ई नहि जे अतिथि केँ संदेश भेटि गेल।
 whatsapp_phone_id_ph	फोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (ओहिना रखबाक लेल खाली छोड़ू)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड बिसरि गेलहुँ?
 cloud_signing_in	साइन इन भऽ रहल अछि…
 cloud_sending_reset	रीसेट लिंक पठाओल जा रहल अछि…
 cloud_forgot_sent	जँ ओहि ईमेल पर खाता अछि तँ रीसेट लिंक पठाओल गेल अछि।
-cloud_welcome	{user} · {plan} रूपमे साइन इन
+cloud_signed_in_as	{user} रूपमे साइन इन
 cloud_created	खाता बनल। जखन सकी प्रमाणित करबाक लेल ईमेल जाँचू।
 cloud_cancel	रद्द
 cloud_phone_ph	देश कोडक संग फोन (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	पहिने सामान लिखू वा चु
 msg_several_items_called	“{name}” नामक एकसँ बेसी सामान अछि — सूचीसँ चुनू।
 msg_pick_item_first	पहिने कोनो सामान चुनू
 msg_item_no_longer_on_order	ओ सामान आब ऑर्डरमे नहि अछि
+msg_table_order_changed	एहि टेबलक ऑर्डर बदलि गेल अछि — जाँचि लिअ, तखन «भुगतान लिअ»
+msg_cloud_delete_pending	क्लाउड बैकअप एखन धरि नहि मेटाएल अछि ({why})। जा धरि नहि मेटाएत, क्लाउड सिंक बन्द रहत; खैंजो प्रयास करैत रहत।
+msg_cloud_sign_in_ended	अहाँक खैंजो क्लाउड साइन-इन समाप्त भऽ गेल, तेँ ई दोकान बैकअप नहि लऽ रहल अछि। सेटिंग → खैंजो खाता मे फेर साइन इन करू।
 msg_no_table_named	“{name}” नामक कोनो टेबल नहि
 msg_cancelled_no_slip	{item} रद्द — «भनसा» स्क्रीनपर देखाएत; KOT स्वतः छाप बंद अछि, तेँ रद्द पर्ची नहि
 msg_cancelled_slip	{item} रद्द — भनसाकेँ रद्द पर्ची जाएत

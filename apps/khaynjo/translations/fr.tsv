@@ -211,6 +211,8 @@ sms_local_forgotten	Téléphone SMS oublié. Les messages restent en file.
 sms_local_bad_code	Saisissez le code à 6 chiffres de SMS Gateway
 sms_local_busy	Le téléphone est déjà recherché
 sms_local_not_allowed	Vous ne pouvez pas changer l'association SMS
+sms_local_not_answering	Le téléphone ne répond plus depuis {time}. Le SMS reste en file : gardez le téléphone sur le Wi-Fi de la boutique avec SMS Gateway ouvert. S'il a maintenant une autre adresse, touchez «Oublier le téléphone» et associez-le à nouveau.
+sms_local_refused	Le téléphone n'accepte plus cette caisse (SMS Gateway a été réinstallé, ou cette caisse y a été retirée). Le SMS reste en file : touchez «Oublier le téléphone» et associez-le à nouveau.
 whatsapp_cloud_help	Utilisez votre propre API Meta WhatsApp Cloud. Créez un jeton System User avec whatsapp_business_messaging (les jetons temporaires du tableau de bord expirent). Les identifiants restent uniquement sur ce Serveur — jamais sur les caisses supplémentaires. « Accepté » signifie que Meta a pris la demande, pas que le client l'a reçue.
 whatsapp_phone_id_ph	ID du numéro de téléphone
 whatsapp_token_ph	Jeton d'accès (laisser vide pour le conserver)
@@ -773,7 +775,7 @@ cloud_forgot	Mot de passe oublié ?
 cloud_signing_in	Connexion…
 cloud_sending_reset	Envoi du lien de réinitialisation…
 cloud_forgot_sent	Si cet e-mail possède un compte, un lien de réinitialisation est en route.
-cloud_welcome	Connecté en tant que {user} · {plan}
+cloud_signed_in_as	Connecté en tant que {user}
 cloud_created	Compte créé. Vérifiez votre courrier électronique pour vérifier quand vous le pouvez.
 cloud_cancel	Annuler
 cloud_phone_ph	Téléphone avec indicatif (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Saisissez ou choisissez d'abord l'article
 msg_several_items_called	Plusieurs articles s'appellent «{name}» — choisissez-le dans la liste.
 msg_pick_item_first	Choisissez d'abord un article
 msg_item_no_longer_on_order	Cet article n'est plus dans la commande
+msg_table_order_changed	La commande de cette table a changé — vérifiez-la, puis touchez «Encaisser»
+msg_cloud_delete_pending	La sauvegarde cloud n'est pas encore supprimée ({why}). La synchronisation cloud reste coupée jusqu'à sa suppression ; Khaynjo continue d'essayer.
+msg_cloud_sign_in_ended	Votre connexion au cloud Khaynjo a pris fin, donc cette boutique n'est pas sauvegardée. Reconnectez-vous dans Réglages → Compte Khaynjo.
 msg_no_table_named	Aucune table nommée «{name}»
 msg_cancelled_no_slip	Annulé : {item} — visible sur l'écran Cuisine ; l'impression auto des KOT est désactivée, donc pas de bon d'annulation
 msg_cancelled_slip	Annulé : {item} — la cuisine reçoit un bon d'annulation

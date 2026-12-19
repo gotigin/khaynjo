@@ -211,6 +211,8 @@ sms_local_forgotten	SMS tālrunis aizmirsts. Ziņas paliek rindā.
 sms_local_bad_code	Ierakstiet 6 ciparu kodu no SMS Gateway
 sms_local_busy	Tālrunis jau tiek meklēts
 sms_local_not_allowed	SMS savienojumu nedrīkst mainīt
+sms_local_not_answering	Tālrunis nav atbildējis kopš {time}. SMS paliek rindā: turiet tālruni veikala Wi-Fi tīklā ar atvērtu SMS Gateway. Ja tam tagad ir cita adrese, nospiediet «Aizmirst tālruni» un savienojiet to vēlreiz.
+sms_local_refused	Tālrunis vairs nepieņem šo kasi (SMS Gateway tika pārinstalēts vai šī kase tur tika noņemta). SMS paliek rindā: nospiediet «Aizmirst tālruni» un savienojiet to vēlreiz.
 whatsapp_cloud_help	Izmantojiet savu Meta WhatsApp Cloud API. Izveidojiet System User pilnvaru ar whatsapp_business_messaging (pagaidu pilnvarām no paneļa beidzas termiņš). Dati paliek tikai šajā Serverī — nekad papildu kasēs. “Pieņemts” nozīmē, ka Meta pieņēma pieprasījumu, nevis ka viesis to saņēma.
 whatsapp_phone_id_ph	Tālruņa numura ID
 whatsapp_token_ph	Piekļuves pilnvara (atstājiet tukšu, lai saglabātu)
@@ -773,7 +775,7 @@ cloud_forgot	Aizmirsāt paroli?
 cloud_signing_in	Pierakstās…
 cloud_sending_reset	Sūta atiestatīšanas saiti…
 cloud_forgot_sent	Ja šim e-pastam ir konts, atiestatīšanas saite ir ceļā.
-cloud_welcome	Pierakstījies kā {user} · {plan}
+cloud_signed_in_as	Pierakstījies kā {user}
 cloud_created	Konts izveidots. Pārbaudiet e-pastu, lai verificētu, kad varat.
 cloud_cancel	Atcelt
 cloud_phone_ph	Tālrunis ar valsts kodu (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Vispirms ierakstiet vai izvēlieties pozīciju
 msg_several_items_called	Vairākām pozīcijām ir nosaukums “{name}” — izvēlieties to no saraksta.
 msg_pick_item_first	Vispirms izvēlieties pozīciju
 msg_item_no_longer_on_order	Šīs pozīcijas vairs nav pasūtījumā
+msg_table_order_changed	Šī galda pasūtījums ir mainījies — pārbaudiet to, tad nospiediet «Ņemt maksājumu»
+msg_cloud_delete_pending	Mākoņa dublējums vēl nav izdzēsts ({why}). Mākoņa sinhronizācija paliek izslēgta, līdz tas būs izdzēsts; Khaynjo turpina mēģināt.
+msg_cloud_sign_in_ended	Jūsu pieteikšanās Khaynjo mākonī ir beigusies, tāpēc šim veikalam netiek veidoti dublējumi. Piesakieties vēlreiz sadaļā Iestatījumi → Khaynjo konts.
 msg_no_table_named	Nav galda ar nosaukumu “{name}”
 msg_cancelled_no_slip	Atcelts: {item} — redzams ekrānā «Virtuve»; KOT automātiskā druka ir izslēgta, tāpēc atcelšanas lapa netiek drukāta
 msg_cancelled_slip	Atcelts: {item} — virtuve saņem atcelšanas lapu

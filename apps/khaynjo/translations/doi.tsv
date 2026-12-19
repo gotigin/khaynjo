@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन भुल्लया गेआ। संद�
 sms_local_bad_code	SMS Gateway दा 6 अंकां दा कोड लिखो
 sms_local_busy	फोन पैह्थें थमां खोह्जदा प्या ऐ
 sms_local_not_allowed	SMS जोड़ाई बदलने दी इजाजत नेईं
+sms_local_not_answering	फोन ने {time} थमां जवाब नेईं दित्ता। SMS कतार च रौह्ग: फोन गी हट्टी दे Wi-Fi पर SMS Gateway खोलियै रक्खो। जेकर हून इसदा कोई होर पता ऐ, तां “फोन भुल्लो” दबाओ ते फ्ही जोड़ो।
+sms_local_refused	फोन हून इस टिल गी नेईं मनदा (SMS Gateway फ्ही इंस्टाल होआ, जां ओत्थें एह् टिल हटाई दित्ता गेआ)। SMS कतार च रौह्ग: “फोन भुल्लो” दबाओ ते फ्ही जोड़ो।
 whatsapp_cloud_help	अपना Meta WhatsApp Cloud API बरतो। whatsapp_business_messaging आह्‌ला System User टोकन बनाओ (डैशबोर्ड दे अस्थायी टोकन दी म्याद मुक्की जंदी ऐ)। एह् जानकारी सिर्फ इस्सै सर्वर उप्पर रौंह्‌दी ऐ — एक्स्ट्रा टिल उप्पर कदें नेईं। “स्वीकृत” दा मतलब ऐ जे Meta ने अनुरोध लेई लेआ, एह् नेईं जे मेहमान गी संदेश मिली गेआ।
 whatsapp_phone_id_ph	फोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (उ'ऐ रक्खने आस्तै खाल्ली छोड़ो)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड भूल गए?
 cloud_signing_in	साइन इन करदे होई...
 cloud_sending_reset	रीसेट लिंक भेजना...
 cloud_forgot_sent	जेकर उस ईमेल दा खाता ऐ तां रीसेट लिंक रस्ते च ऐ।
-cloud_welcome	{user} · {plan} दे रूप च साइन इन कीता गेदा ऐ
+cloud_signed_in_as	{user} दे रूप च साइन इन कीता गेदा ऐ
 cloud_created	खाता बनाया गया। कदूं करी सकदे ओ इस गल्लै गी सत्यापन करने लेई अपने ईमेल दी जांच करो।
 cloud_cancel	रद्द करो
 cloud_phone_ph	देश कोड कन्नै फोन (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	पैह्लें आइटम लिखो जां 
 msg_several_items_called	इक थमां मते आइटमें दा नांऽ "{name}" ऐ — सूची थमां चुनो।
 msg_pick_item_first	पैह्लें आइटम चुनो
 msg_item_no_longer_on_order	एह् आइटम हून ऑर्डर च नेईं ऐ
+msg_table_order_changed	इस टेबल दा ऑर्डर बदली गेआ ऐ — जांची लैओ, फ्ही “भुगतान ले”
+msg_cloud_delete_pending	क्लाउड बैकअप अजें नेईं मिटेआ ({why})। जिन्ना चिर नेईं मिटदा, क्लाउड सिंक बंद रौह्ग; खैंजो कोशश करदा रौह्ग।
+msg_cloud_sign_in_ended	तुंदा खैंजो क्लाउड साइन इन खत्म होई गेआ, इस लेई एह् हट्टी बैकअप नेईं करदी। सेटिंग्स → खैंजो खाता च फ्ही साइन इन करो।
 msg_no_table_named	"{name}" नांऽ दा कोई टेबल नेईं
 msg_cancelled_no_slip	{item} रद्द — “रसोई” स्क्रीन पर दिखदा ऐ; KOT ऑटो-प्रिंट बंद ऐ, इसलेई रद्द पर्ची नेईं छपदी
 msg_cancelled_slip	{item} रद्द — रसोई गी रद्द पर्ची मिलदी ऐ

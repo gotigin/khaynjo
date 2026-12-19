@@ -99,6 +99,43 @@ fn session_from_sign_in(r: SignInResponse) -> AuthSession {
     }
 }
 
+/// Firebase would not renew the saved sign-in: the password was changed or
+/// reset, the account was removed, or its sign-ins were revoked. Only
+/// signing in again helps (`msg_cloud_sign_in_ended`).
+pub const SIGN_IN_ENDED: &str =
+    "Your Khaynjo Cloud sign-in has ended, so this shop is not backing up. Sign in again in Settings → Khaynjo account.";
+
+/// The token service's refusals that mean the saved sign-in is over.
+const REFRESH_REFUSALS: &[&str] = &[
+    "TOKEN_EXPIRED",
+    "INVALID_REFRESH_TOKEN",
+    "USER_NOT_FOUND",
+    "USER_DISABLED",
+    "MISSING_REFRESH_TOKEN",
+];
+
+/// What a refused renewal (`refresh_id_token`) says: [`SIGN_IN_ENDED`] when
+/// only a new sign-in helps — it used to be the raw code (`TOKEN_EXPIRED`)
+/// on a line nobody looked at, while backups stopped.
+fn refresh_refusal_message(body: &str) -> String {
+    let code = serde_json::from_str::<FirebaseErrorBody>(body)
+        .ok()
+        .and_then(|parsed| parsed.error.and_then(|e| e.message))
+        .unwrap_or_default();
+    // Codes may carry a detail after " : " (`TOKEN_EXPIRED : …`).
+    let code = code.split(" : ").next().unwrap_or_default().trim();
+    if REFRESH_REFUSALS.contains(&code) {
+        SIGN_IN_ENDED.into()
+    } else {
+        parse_error_message(body)
+    }
+}
+
+/// Did a renewal fail because the sign-in is over (not the network)?
+pub fn sign_in_ended(err: &str) -> bool {
+    err == SIGN_IN_ENDED
+}
+
 fn parse_error_message(body: &str) -> String {
     if let Ok(parsed) = serde_json::from_str::<FirebaseErrorBody>(body)
         && let Some(msg) = parsed.error.and_then(|e| e.message) {
@@ -280,7 +317,7 @@ pub fn refresh_id_token(refresh_token: &str) -> Result<AuthSession, String> {
         .send_string(&form)
         .map_err(|e| match e {
             ureq::Error::Status(_, r) => {
-                parse_error_message(&r.into_string().unwrap_or_default())
+                refresh_refusal_message(&r.into_string().unwrap_or_default())
             }
             ureq::Error::Transport(t) => crate::cloud_api::unreachable("token refresh", &t),
         })?;
@@ -553,6 +590,25 @@ mod tests {
         assert!(friendly_firebase_message("EMAIL_EXISTS").contains("already"));
         assert!(friendly_firebase_message("INVALID_PASSWORD").contains("wrong"));
         assert!(friendly_firebase_message("WEAK_PASSWORD").contains("6"));
+    }
+
+    /// A renewal the token service refuses for good (a password reset, the
+    /// account removed or disabled) asks for a new sign-in; anything else
+    /// keeps its own words. The answers are Firebase's own shape.
+    #[test]
+    fn a_refused_renewal_asks_for_a_new_sign_in() {
+        let body = |code: &str| format!(r#"{{"error":{{"code":400,"message":"{code}","status":"INVALID_ARGUMENT"}}}}"#);
+        for code in ["TOKEN_EXPIRED", "INVALID_REFRESH_TOKEN", "USER_NOT_FOUND", "USER_DISABLED", "MISSING_REFRESH_TOKEN"] {
+            let said = refresh_refusal_message(&body(code));
+            assert_eq!(said, SIGN_IN_ENDED, "{code}");
+            assert!(sign_in_ended(&said));
+        }
+        assert_eq!(refresh_refusal_message(&body("TOKEN_EXPIRED : Firebase ID token expired")), SIGN_IN_ENDED);
+        let busy = refresh_refusal_message(&body("TOO_MANY_ATTEMPTS_TRY_LATER"));
+        assert_eq!(busy, "Too many attempts. Try again later.");
+        assert!(!sign_in_ended(&busy));
+        assert!(!sign_in_ended(&refresh_refusal_message("")));
+        assert!(!sign_in_ended(&refresh_refusal_message("<html>502 Bad Gateway</html>")));
     }
 
     /// Signing in with no internet reads as plain words, not as the request

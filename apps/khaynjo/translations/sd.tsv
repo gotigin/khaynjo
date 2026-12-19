@@ -211,6 +211,8 @@ sms_local_forgotten	SMS فون وسري ويو. نياپا قطار ۾ رهند�
 sms_local_bad_code	SMS Gateway جو 6 انگن جو ڪوڊ لکو
 sms_local_busy	فون اڳ ۾ ئي ڳوليو پيو وڃي
 sms_local_not_allowed	SMS ڳنڍ تبديل ڪرڻ جي اجازت ناهي
+sms_local_not_answering	{time} کان فون جواب نه ڏنو آهي. SMS قطار ۾ رهي ٿو: SMS Gateway کليل رکي فون کي دڪان جي Wi-Fi تي رکو. جيڪڏهن هاڻي ان جو پتو ٻيو آهي ته «فون وساريو» ۽ ان کي ٻيهر ڳنڍيو.
+sms_local_refused	فون هاڻي هن ڪائونٽر کي قبول نٿو ڪري (SMS Gateway ٻيهر انسٽال ٿيو، يا اتان هي ڪائونٽر هٽايو ويو). SMS قطار ۾ رهي ٿو: «فون وساريو» ۽ ان کي ٻيهر ڳنڍيو.
 whatsapp_cloud_help	پنهنجو Meta WhatsApp Cloud API استعمال ڪريو. whatsapp_business_messaging سان هڪ System User ٽوڪن ٺاهيو (ڊيش بورڊ جا عارضي ٽوڪن ختم ٿي ويندا آهن). هي معلومات رڳو هن Server تي رهي ٿي — اضافي ڪيش ڪائونٽرن تي ڪڏهن به نه. “قبول” جو مطلب آهي ته Meta درخواست ورتي، اهو نه ته مهمان کي پيغام ملي ويو.
 whatsapp_phone_id_ph	فون نمبر ID
 whatsapp_token_ph	رسائي ٽوڪن (ساڳيو رکڻ لاءِ خالي ڇڏيو)
@@ -773,7 +775,7 @@ cloud_forgot	پاسورڊ وسري ويو؟
 cloud_signing_in	سائن ان ٿي رهيو آهي…
 cloud_sending_reset	ري سيٽ لنڪ موڪلي رهيو آهي…
 cloud_forgot_sent	جيڪڏهن ان اي ميل جو اڪائونٽ آهي ته ري سيٽ لنڪ موڪليو ويو آهي.
-cloud_welcome	{user} · {plan} طور سائن ان
+cloud_signed_in_as	{user} طور سائن ان
 cloud_created	اڪائونٽ ٺهي ويو. جڏهن ٿي سگهي تصديق لاءِ پنهنجي اي ميل چيڪ ڪريو.
 cloud_cancel	منسوخ
 cloud_phone_ph	ملڪ جي ڪوڊ سان فون (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	پهريان شيءِ لکو يا چونڊيو
 msg_several_items_called	“{name}” نالي جون هڪ کان وڌيڪ شيون آهن — لسٽ مان چونڊيو.
 msg_pick_item_first	پهريان شيءِ چونڊيو
 msg_item_no_longer_on_order	اها شيءِ هاڻي آرڊر ۾ ناهي
+msg_table_order_changed	هن ٽيبل جو آرڊر بدلجي ويو آهي — جانچيو، پوءِ «ادائگي وٺو»
+msg_cloud_delete_pending	ڪلائوڊ بيڪ اپ اڃا ڊليٽ نه ٿيو آهي ({why}). ڊليٽ ٿيڻ تائين ڪلائوڊ سنڪ بند رهندو؛ کهائن جو ڪوشش ڪندو رهي ٿو.
+msg_cloud_sign_in_ended	توهان جو کهائن جو ڪلائوڊ سائن ان ختم ٿي ويو آهي، تنهنڪري هن دڪان جو بيڪ اپ نه ٿي رهيو آهي. سيٽنگون → کهائن جو اڪائونٽ ۾ ٻيهر سائن ان ڪريو.
 msg_no_table_named	“{name}” نالي جي ڪا ٽيبل ناهي
 msg_cancelled_no_slip	{item} منسوخ — «باورچی خانو» اسڪرين تي ڏسبو؛ KOT آٽو پرنٽ بند آهي، تنهنڪري منسوخي سلپ نه ڇپبي
 msg_cancelled_slip	{item} منسوخ — ڪچن کي منسوخي سلپ ملندي

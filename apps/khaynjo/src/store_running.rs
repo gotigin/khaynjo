@@ -217,6 +217,65 @@ impl Store {
             .map_err(|e| e.to_string())
     }
 
+    /// Refuse a bill for `table_id` that is not the table's order as the
+    /// books have it now: the same dishes in the same quantities. Another
+    /// till can add a dish to the table, cancel one, move one to another
+    /// table or take the table's payment while this bill is on a screen
+    /// (an extra till's payment can also wait in its outbox). Paying a bill
+    /// closes the whole order, so charged as it stood the new dish was never
+    /// billed, a cancelled or moved dish was charged, and a table already
+    /// paid was paid twice.
+    ///
+    /// A bill line is matched to the order line it names
+    /// (`SaleLine::running_line_id`); one that names a line the books have
+    /// anywhere else (cancelled, on another table, on a paid order) is not
+    /// this order's. Lines that name none the books know (dishes on their
+    /// way from an extra till, or a till from before bills named them) are
+    /// matched by dish and quantity against what is left. Prices are not
+    /// compared: an offer or a price typed at payment is the till's to make.
+    /// A table with no open order takes a bill that names none of its lines:
+    /// a dine-in sale needs no order behind it.
+    pub fn check_table_bill(&self, table_id: &str, draft: &SaleDraft) -> Result<(), String> {
+        let changed = || Err("This table's order has changed — check it, then Take payment".to_string());
+        let order = self.running_order(table_id)?;
+        let mut left: Vec<&RunningLine> = order.iter().flat_map(|o| o.live_lines()).collect();
+        let mut by_dish = Vec::new();
+        for line in &draft.lines {
+            let named = line.running_line_id.as_str();
+            if let Some(at) = left.iter().position(|l| !named.is_empty() && l.id == named) {
+                if left[at].qty_milli != line.qty_milli {
+                    return changed();
+                }
+                left.swap_remove(at);
+            } else if !named.is_empty() && self.find_running_line(named)?.is_some() {
+                return changed();
+            } else {
+                by_dish.push(line);
+            }
+        }
+        if order.is_none() {
+            return Ok(());
+        }
+        let dish = |product_id: &str, name: &str| {
+            if product_id.is_empty() {
+                format!("name:{}", name.trim())
+            } else {
+                product_id.to_string()
+            }
+        };
+        let mut owed: std::collections::BTreeMap<String, i64> = std::collections::BTreeMap::new();
+        for l in &left {
+            *owed.entry(dish(&l.product_id, &l.name)).or_default() += l.qty_milli;
+        }
+        for l in &by_dish {
+            *owed.entry(dish(&l.product_id, &l.name)).or_default() -= l.qty_milli;
+        }
+        if owed.values().any(|qty| *qty != 0) {
+            return changed();
+        }
+        Ok(())
+    }
+
     /// Every open order (for a waiter's tablet: it shows what each table has).
     pub fn list_running_orders(&self) -> Result<Vec<RunningOrder>, String> {
         let table_ids: Vec<String> = {
@@ -4216,6 +4275,140 @@ mod tests {
         assert_eq!(shop.store.send_kot(&late.to_kot_draft().unwrap(), Some(&p1), &waiter), gone);
         assert!(shop.store.running_order(&p1).unwrap().is_none());
         assert_eq!(shop.table("P1").status, TableStatus::Available);
+    }
+
+    const ORDER_CHANGED: &str = "This table's order has changed — check it, then Take payment";
+
+    /// Sales the books hold for `table`.
+    fn sales_on(shop: &Shop, table: &str) -> Vec<i64> {
+        let tid = shop.table(table).id;
+        let mut totals: Vec<i64> = shop
+            .store
+            .recent_sales(500)
+            .unwrap()
+            .into_iter()
+            .filter(|s| s.table_id.as_deref() == Some(tid.as_str()))
+            .map(|s| s.total_paise)
+            .collect();
+        totals.sort();
+        totals
+    }
+
+    /// The bill on one till's screen while another till changes the table:
+    /// a dish added and sent, one cancelled (or part of one), one moved to
+    /// another table. Charged as it stood, the payment closed the whole
+    /// order: the new dish was never billed, and a cancelled or moved dish
+    /// was charged. The books now refuse a bill that is not the table's
+    /// order and change nothing; the bill as the order is now is taken.
+    #[test]
+    fn a_bill_the_order_has_moved_on_from_is_not_charged() {
+        let shop = shop();
+        let owner = shop.owner.clone();
+        let changed = Err(ORDER_CHANGED.to_string());
+        let pay = |bill: &crate::domain::SaleDraft, table: &str| {
+            shop.store
+                .finalize_sale(bill, PayMethod::Cash, Some(&shop.table(table).id), None, &owner)
+                .map(|s| s.total_paise)
+        };
+        let rupees = |r: i64| Money::from_rupees(r).paise();
+
+        // Another till sends a Chaas while D1's ₹200 bill is on the screen.
+        shop.kot("D1", &[(&shop.thali, 1)]);
+        let stale = shop.bill_cart("D1").to_sale_draft().unwrap();
+        shop.kot("D1", &[(&shop.chaas, 1)]);
+        assert_eq!(pay(&stale, "D1"), changed);
+        assert_eq!(sent_lines(&shop, "D1").len(), 2);
+        assert_eq!(shop.table("D1").running_total_paise, rupees(230));
+        assert_eq!(sales_on(&shop, "D1"), Vec::<i64>::new());
+        assert_eq!(pay(&shop.bill_cart("D1").to_sale_draft().unwrap(), "D1"), Ok(rupees(230)));
+        assert!(shop.store.running_order(&shop.table("D1").id).unwrap().is_none());
+
+        // D2's Chaas cancelled, and one of D3's two Thali.
+        shop.kot("D2", &[(&shop.thali, 1), (&shop.chaas, 1)]);
+        shop.kot("D3", &[(&shop.thali, 2)]);
+        for (table, dish, part, left) in [("D2", &shop.chaas, None, 200), ("D3", &shop.thali, Some(1000), 200)] {
+            let stale = shop.bill_cart(table).to_sale_draft().unwrap();
+            let line = shop.bill_cart(table).lines.into_iter().find(|l| l.product_id == dish.id).unwrap();
+            shop.store
+                .cancel_running_line(&line.running_line_id, part, "guest changed mind", false, &owner, None)
+                .unwrap();
+            assert_eq!(pay(&stale, table), changed, "{table}");
+            assert_eq!(shop.table(table).running_total_paise, rupees(left), "{table}");
+            assert_eq!(pay(&shop.bill_cart(table).to_sale_draft().unwrap(), table), Ok(rupees(left)), "{table}");
+        }
+
+        // P2's Chaas moved to P3: P2 pays its Thali, P3 still owes the Chaas.
+        shop.kot("P2", &[(&shop.thali, 1), (&shop.chaas, 1)]);
+        let stale = shop.bill_cart("P2").to_sale_draft().unwrap();
+        let chaas = shop.bill_cart("P2").lines.into_iter().find(|l| l.product_id == shop.chaas.id).unwrap();
+        shop.store
+            .move_running_lines(&[chaas.running_line_id], &shop.table("P3").id, &owner, None)
+            .unwrap();
+        assert_eq!(pay(&stale, "P2"), changed);
+        assert_eq!(pay(&shop.bill_cart("P2").to_sale_draft().unwrap(), "P2"), Ok(rupees(200)));
+        assert_eq!(shop.table("P3").running_total_paise, rupees(30));
+    }
+
+    /// Two tills take payment for the same table, one after the other (an
+    /// extra till's payment can wait in its outbox while the counter takes
+    /// it). The second payment wrote a second sale: ₹400 in the books for a
+    /// ₹200 table. It is refused now, also once the next guests sit down.
+    #[test]
+    fn a_table_already_paid_is_not_paid_again() {
+        let shop = shop();
+        let owner = shop.owner.clone();
+        let p1 = shop.table("P1").id;
+        shop.kot("P1", &[(&shop.thali, 1)]);
+        let counter = shop.bill_cart("P1").to_sale_draft().unwrap();
+        let till: crate::domain::SaleDraft =
+            serde_json::from_str(&serde_json::to_string(&counter).unwrap()).unwrap();
+        shop.store.finalize_sale(&counter, PayMethod::Cash, Some(&p1), None, &owner).unwrap();
+        let again = shop.store.finalize_sale(&till, PayMethod::Upi, Some(&p1), None, &owner);
+        assert_eq!(again.map(|s| s.total_paise), Err(ORDER_CHANGED.to_string()));
+        assert_eq!(sales_on(&shop, "P1"), [Money::from_rupees(200).paise()]);
+        assert_eq!(shop.table("P1").status, TableStatus::Available);
+        // The next guests' order is not theirs either.
+        shop.kot("P1", &[(&shop.chaas, 1)]);
+        let again = shop.store.finalize_sale(&till, PayMethod::Upi, Some(&p1), None, &owner);
+        assert_eq!(again.map(|s| s.total_paise), Err(ORDER_CHANGED.to_string()));
+        assert_eq!(shop.table("P1").running_total_paise, Money::from_rupees(30).paise());
+    }
+
+    /// What is compared is which dishes and how many, not their price: an
+    /// offer or a typed price at payment is the till's to make. A bill that
+    /// names no order line (an extra till's dishes still on their way, or a
+    /// till from before bills named them) is compared dish by dish.
+    #[test]
+    fn a_bill_of_the_same_dishes_is_charged_at_its_own_price() {
+        let shop = shop();
+        let owner = shop.owner.clone();
+        shop.kot("D1", &[(&shop.thali, 2), (&shop.chaas, 1)]);
+        let mut cart = shop.bill_cart("D1");
+        let thali = cart.lines.iter().position(|l| l.product_id == shop.thali.id).unwrap();
+        cart.lines[thali].line_total_override = Some(Money::from_rupees(350));
+        let bill = cart.to_sale_draft().unwrap();
+        let sale = shop
+            .store
+            .finalize_sale(&bill, PayMethod::Cash, Some(&shop.table("D1").id), None, &owner)
+            .unwrap();
+        assert_eq!(sale.total_paise, Money::from_rupees(380).paise());
+
+        for (table, marker) in [("D2", ""), ("D3", "queued:job-7")] {
+            shop.kot(table, &[(&shop.thali, 1), (&shop.chaas, 1)]);
+            let mut bill = shop.bill_cart(table).to_sale_draft().unwrap();
+            for line in &mut bill.lines {
+                line.running_line_id = marker.to_string();
+            }
+            let tid = shop.table(table).id;
+            let mut stale = bill.clone();
+            stale.lines.retain(|l| l.product_id == shop.thali.id);
+            stale.lines_total_paise = stale.lines.iter().map(|l| l.line_total_paise).sum();
+            stale.total_paise = stale.lines_total_paise;
+            let refused = shop.store.finalize_sale(&stale, PayMethod::Cash, Some(&tid), None, &owner);
+            assert_eq!(refused.map(|s| s.total_paise), Err(ORDER_CHANGED.to_string()), "{table}");
+            let sale = shop.store.finalize_sale(&bill, PayMethod::Cash, Some(&tid), None, &owner).unwrap();
+            assert_eq!(sale.total_paise, Money::from_rupees(230).paise(), "{table}");
+        }
     }
 
     /// An Applied total is for the quantity it was typed for. A pick of one

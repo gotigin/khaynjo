@@ -254,6 +254,10 @@ impl CloudWipePolicy {
     }
 }
 
+/// Pause reason while a "Delete cloud too" wipe waits for the cloud to
+/// delete the shop's copy (`Store::finish_cloud_delete`).
+pub const CLOUD_DELETE_PENDING: &str = "cloud_delete";
+
 /// Follow-up after an intentional trading wipe (never used by duress).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum BackupWipeFollowUp {
@@ -8461,7 +8465,8 @@ impl Store {
             .unwrap_or(false))
     }
 
-    /// Internal pause reason (`duress` | `backup`) — never show `duress` in UI.
+    /// Internal pause reason (`duress` | `backup` | [`CLOUD_DELETE_PENDING`]) —
+    /// never show `duress` in UI.
     pub fn cloud_sync_pause_reason(&self) -> Result<String, String> {
         Ok(self.meta_get("cloud_sync_pause_reason")?.unwrap_or_default())
     }
@@ -8499,8 +8504,12 @@ impl Store {
                 return Err("Type DELETE CLOUD to wipe the cloud backup too".into());
             }
         }
-        self.purge_trading_history_keep_setup()?;
-        self.apply_cloud_follow_up_after_trading_wipe(typed_cloud_confirm)
+        // One unit: a sync round on its way must find the history gone and
+        // the pause set together, never the history gone and sync still on.
+        self.in_transaction(|| {
+            self.purge_trading_history_keep_setup()?;
+            self.apply_cloud_follow_up_after_trading_wipe(typed_cloud_confirm)
+        })
     }
 
     /// When trading rows were already cleared (e.g. uninstall wipe), only apply
@@ -8530,13 +8539,33 @@ impl Store {
                 Ok(BackupWipeFollowUp::WillAutoRestore)
             }
             CloudWipePolicy::DeleteCloud => {
+                // Sync stays off until the cloud copy is gone: a pull before
+                // then would bring back the history just cleared. The sync
+                // loop keeps asking the cloud to delete it
+                // (`finish_cloud_delete` turns sync back on).
                 self.set_cloud_pull_cursor(0)?;
-                self.set_cloud_sync_paused(false, "")?;
+                self.set_cloud_sync_paused(true, CLOUD_DELETE_PENDING)?;
                 Ok(BackupWipeFollowUp::NeedsCloudDestroy {
                     books_id: self.books_id()?,
                 })
             }
         }
+    }
+
+    /// The cloud deleted this shop's copy after a "Delete cloud too" wipe:
+    /// sync starts again from nothing. Anything a round still on its way
+    /// pulled in the meantime is dropped, not applied. `false` (and nothing
+    /// changes) when no such delete was waiting.
+    pub fn finish_cloud_delete(&self) -> Result<bool, String> {
+        self.in_transaction(|| {
+            if !self.cloud_sync_paused()? || self.cloud_sync_pause_reason()? != CLOUD_DELETE_PENDING {
+                return Ok(false);
+            }
+            self.conn.execute("DELETE FROM sync_inbox", []).map_err(|e| e.to_string())?;
+            self.set_cloud_pull_cursor(0)?;
+            self.set_cloud_sync_paused(false, "")?;
+            Ok(true)
+        })
     }
 
     /// Owner chose Restore after policy-1 pause (visible Backup UI only).
@@ -9273,6 +9302,10 @@ impl Store {
             None
         };
         draft.assert_balanced()?;
+        // Paying closes the table's whole order: the bill must be that order.
+        if let Some(tid) = table_id.filter(|t| !t.trim().is_empty()) {
+            self.check_table_bill(tid, draft)?;
+        }
         if draft.total_paise == 0 && !self.allow_zero_sales()? {
             return Err("Zero-value sales are turned off in Settings".into());
         }
@@ -17081,6 +17114,64 @@ mod tests {
         assert!(store.cloud_sync_paused().unwrap());
         assert_eq!(store.cloud_sync_pause_reason().unwrap(), "backup");
         assert_eq!(store.today_totals().unwrap().sale_count, 0);
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// "Delete cloud too": sync stays off until the cloud has deleted the
+    /// shop's copy — a pull before then brought the cleared history back.
+    /// Only `finish_cloud_delete` turns it on again, and drops whatever a
+    /// round on its way pulled in the meantime.
+    #[test]
+    fn delete_cloud_too_keeps_sync_off_until_the_cloud_copy_is_gone() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store.set_cloud_wipe_policy(CloudWipePolicy::DeleteCloud).unwrap();
+        store.upsert_product(&test_product("Idli", 40)).unwrap();
+        let p = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&p);
+        store
+            .finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner)
+            .unwrap();
+        store.set_cloud_pull_cursor(42).unwrap();
+        assert!(!store.finish_cloud_delete().unwrap(), "nothing waits before the wipe");
+
+        assert!(store.apply_intentional_trading_wipe(Some("delete cloud")).is_err());
+        assert_eq!(store.today_totals().unwrap().sale_count, 1, "a wrong confirmation clears nothing");
+        let follow = store.apply_intentional_trading_wipe(Some("DELETE CLOUD")).unwrap();
+        assert!(matches!(follow, BackupWipeFollowUp::NeedsCloudDestroy { .. }));
+        assert_eq!(store.today_totals().unwrap().sale_count, 0);
+        assert!(store.cloud_sync_paused().unwrap(), "sync must stay off until the cloud copy is gone");
+        assert_eq!(store.cloud_sync_pause_reason().unwrap(), CLOUD_DELETE_PENDING);
+        assert_eq!(store.cloud_pull_cursor().unwrap(), 0);
+
+        // A round that was already pulling wrote a page before it stopped.
+        store
+            .upsert_sync_inbox(SyncInboxEvent {
+                event_id: "old-sale",
+                seq: 7,
+                books_id: &store.books_id().unwrap(),
+                device_id: "till",
+                branch_id: "main",
+                event_type: "sale.finalize",
+                schema_ver: 1,
+                hlc: "",
+                payload_json: "{}",
+                received_at: "",
+            })
+            .unwrap();
+        assert!(store.finish_cloud_delete().unwrap());
+        assert!(!store.cloud_sync_paused().unwrap());
+        assert_eq!(store.cloud_pull_cursor().unwrap(), 0);
+        assert_eq!(store.sync_freshness().unwrap().unapplied_inbox, 0, "the old page is dropped, not applied");
+        assert!(!store.finish_cloud_delete().unwrap(), "only once");
+
+        // Other pauses are not ended by it.
+        store.set_cloud_wipe_policy(CloudWipePolicy::Pause).unwrap();
+        store.apply_intentional_trading_wipe(None).unwrap();
+        assert!(!store.finish_cloud_delete().unwrap());
+        assert_eq!(store.cloud_sync_pause_reason().unwrap(), "backup");
         let _ = std::fs::remove_file(path);
     }
 

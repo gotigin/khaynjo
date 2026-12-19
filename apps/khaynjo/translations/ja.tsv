@@ -211,6 +211,8 @@ sms_local_forgotten	SMS の電話を忘れました。メッセージは待ち�
 sms_local_bad_code	SMS Gateway の6桁コードを入力
 sms_local_busy	すでに電話を探しています
 sms_local_not_allowed	SMS の接続を変更できません
+sms_local_not_answering	電話から {time} 以降応答がありません。SMS は待ち行列のままです。電話を店の Wi-Fi につなぎ、SMS Gateway を開いたままにしてください。アドレスが変わった場合は、「電話を忘れる」を押してから再度接続してください。
+sms_local_refused	電話がこのレジを受け付けなくなりました（SMS Gateway が再インストールされたか、電話側でこのレジが削除されました）。SMS は待ち行列のままです。「電話を忘れる」を押してから再度接続してください。
 whatsapp_cloud_help	ご自身の Meta WhatsApp Cloud API を使います。whatsapp_business_messaging を持つ System User トークンを作成してください（ダッシュボードの一時トークンは期限切れになります）。認証情報はこのサーバーにのみ保存され、追加レジには保存されません。「受理」は Meta がリクエストを受け取ったという意味で、お客様に届いたという意味ではありません。
 whatsapp_phone_id_ph	電話番号 ID
 whatsapp_token_ph	アクセストークン（そのまま使う場合は空欄）
@@ -773,7 +775,7 @@ cloud_forgot	パスワードをお忘れですか？
 cloud_signing_in	サインイン中…
 cloud_sending_reset	リセットリンクを送信中…
 cloud_forgot_sent	そのメールにアカウントがあれば、リセットリンクを送信しています。
-cloud_welcome	{user} としてサインイン · {plan}
+cloud_signed_in_as	{user} としてサインイン
 cloud_created	アカウントを作成しました。確認できるときにメールを確認してください。
 cloud_cancel	キャンセル
 cloud_phone_ph	国番号付きの電話番号（+91…）
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	先に品目を入力するか、選んでください
 msg_several_items_called	「{name}」という品目が複数あります — 一覧から選んでください。
 msg_pick_item_first	先に品目を選んでください
 msg_item_no_longer_on_order	その品目はもう注文にありません
+msg_table_order_changed	このテーブルの注文が変更されました — 確認してから「支払いを受ける」を押してください
+msg_cloud_delete_pending	クラウドのバックアップはまだ削除されていません（{why}）。削除されるまでクラウド同期はオフのままです。Khaynjo は再試行を続けます。
+msg_cloud_sign_in_ended	Khaynjo クラウドのサインインが終了したため、このショップはバックアップされていません。設定 → Khaynjo アカウントで再度サインインしてください。
 msg_no_table_named	「{name}」というテーブルはありません
 msg_cancelled_no_slip	{item} を取り消しました — 厨房画面に表示されます。KOT の自動印刷がオフのため、取消伝票は出ません
 msg_cancelled_slip	{item} を取り消しました — 厨房に取消伝票が届きます

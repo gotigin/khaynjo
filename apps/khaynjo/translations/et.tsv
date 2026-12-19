@@ -211,6 +211,8 @@ sms_local_forgotten	SMS-telefon on unustatud. Sõnumid jäävad järjekorda.
 sms_local_bad_code	Sisestage SMS Gateway 6-kohaline kood
 sms_local_busy	Telefoni juba otsitakse
 sms_local_not_allowed	SMS-i sidumist ei tohi muuta
+sms_local_not_answering	Telefon pole alates {time} vastanud. SMS jääb järjekorda: hoidke telefon poe Wi-Fi võrgus, SMS Gateway avatud. Kui sellel on nüüd teine aadress, vajutage «Unusta telefon» ja siduge see uuesti.
+sms_local_refused	Telefon ei aktsepteeri enam seda kassat (SMS Gateway installiti uuesti või see kassa eemaldati seal). SMS jääb järjekorda: vajutage «Unusta telefon» ja siduge see uuesti.
 whatsapp_cloud_help	Kasutage oma Meta WhatsApp Cloud API-t. Looge System Useri tõend õigusega whatsapp_business_messaging (juhtpaneeli ajutised tõendid aeguvad). Andmed jäävad ainult sellesse serverisse — mitte kunagi lisakassadesse. „Vastu võetud“ tähendab, et Meta võttis taotluse vastu, mitte et külaline selle kätte sai.
 whatsapp_phone_id_ph	Telefoninumbri ID
 whatsapp_token_ph	Juurdepääsutõend (säilitamiseks jätke tühjaks)
@@ -773,7 +775,7 @@ cloud_forgot	Unustasid parooli?
 cloud_signing_in	Sisselogimine…
 cloud_sending_reset	Lähtestamislingi saatmine…
 cloud_forgot_sent	Kui sellel meilil on konto, on lähtestamise link teel.
-cloud_welcome	Sisse logitud kui {user} · {plan}
+cloud_signed_in_as	Sisse logitud kui {user}
 cloud_created	Konto loodud. Kontrollige oma e-posti, et kinnitada, kui saate.
 cloud_cancel	Tühista
 cloud_phone_ph	Telefon riigikoodiga (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Sisestage või valige esmalt toode
 msg_several_items_called	Mitme toote nimi on „{name}“ — valige see loendist.
 msg_pick_item_first	Valige esmalt toode
 msg_item_no_longer_on_order	Seda toodet pole enam tellimuses
+msg_table_order_changed	Selle laua tellimus on muutunud — kontrollige seda, seejärel «Võtke makse»
+msg_cloud_delete_pending	Pilvevarukoopiat pole veel kustutatud ({why}). Pilvesünkroonimine jääb välja, kuni see on kustutatud; Khaynjo proovib edasi.
+msg_cloud_sign_in_ended	Teie sisselogimine Khaynjo pilve on lõppenud, seega seda poodi ei varundata. Logige uuesti sisse jaotises Seaded → Khaynjo konto.
 msg_no_table_named	Lauda nimega „{name}“ pole
 msg_cancelled_no_slip	{item} tühistatud — näha ekraanil «Köök»; KOT-i automaatne printimine on väljas, seega tühistamislehte ei prindita
 msg_cancelled_slip	{item} tühistatud — köök saab tühistamislehe

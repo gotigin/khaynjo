@@ -1984,7 +1984,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// Settings → Local SMS: discover the shop phone and enter its Allow code.
     /// The token is saved beside this shop's books. Pairing runs off the UI thread.
     fn paint_sms_panel(&mut self, cx: &mut Cx) {
-        let (title, help, hint, unpaired, paired_tpl, code_ph, pair, forget, is_client, view, allowed) = {
+        let (title, help, hint, unpaired, paired_tpl, code_ph, pair, forget, is_client, view, allowed, trouble) = {
             let st = app_state().lock().unwrap();
             let view = st
                 .store
@@ -1993,7 +1993,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 .unwrap_or(sms_gateway::SmsGatewayView {
                     paired: false,
                     base_url: String::new(),
+                    trouble: None,
                 });
+            let trouble = view.trouble.map(|t| sms_phone_trouble_line(&st, t));
             let allowed = st
                 .session
                 .as_ref()
@@ -2011,6 +2013,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 st.device_role == DeviceRole::Client,
                 view,
                 allowed,
+                trouble,
             )
         };
         self.ui
@@ -2023,10 +2026,12 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             let tip = self.ui.widget(cx, ids!(h_sms_help)).as_info_help();
             tip.set_tip(&plain_display_text(&tip_text));
         }
-        let status = if view.paired {
-            paired_tpl.replace("{url}", &view.base_url)
-        } else {
-            unpaired
+        // "Paired" alone while every bill SMS waits for a phone that moved or
+        // no longer takes this till would be a quiet lie: say what is wrong.
+        let status = match (view.paired, trouble) {
+            (true, Some(trouble)) => format!("{}\n\n{trouble}", paired_tpl.replace("{url}", &view.base_url)),
+            (true, None) => paired_tpl.replace("{url}", &view.base_url),
+            (false, _) => unpaired,
         };
         self.ui
             .widget(cx, ids!(sms_status_label))
@@ -4784,5 +4789,20 @@ fn place_cells(kot: bool) -> [[(&'static [LiveId], &'static [LiveId]); 3]; 3] {
                 (ids!(bill_place_2_2), ids!(bill_place_2_2_on)),
             ],
         ]
+    }
+}
+
+/// The SMS panel's line for what is wrong with the paired phone, in the
+/// person's language and the shop's clock format.
+fn sms_phone_trouble_line(st: &AppState, trouble: sms_gateway::PhoneTrouble) -> String {
+    match trouble {
+        sms_gateway::PhoneTrouble::NotAnswering { since } => {
+            let at = chrono::DateTime::from_timestamp(since, 0)
+                .map(|t| t.with_timezone(&chrono::Local).to_rfc3339())
+                .map(|t| fiscal::format_time(&t, &st.fiscal.time_format))
+                .unwrap_or_default();
+            st.t("sms_local_not_answering").replace("{time}", &at)
+        }
+        sms_gateway::PhoneTrouble::Refused => st.t("sms_local_refused"),
     }
 }

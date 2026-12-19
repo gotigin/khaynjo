@@ -39,6 +39,15 @@ on the phone and sent messages are taken as three separate lots, so sent
 ones can never hold up new ones (they did, after twenty, until 2026-12-06).
 A pass ends at the first call the phone does not answer.
 
+**When the phone stops answering (Khaynjo, 2026-12-19).** A pass also ends
+when the phone answers 401 or 403: it no longer takes this till (SMS Gateway
+was reinstalled, or this till was removed there). The message still waits;
+only a 400 fails one. Settings → Local SMS then says, under "Paired", that
+the phone no longer accepts this till, or that it has not answered since a
+given time, with what to do; a toast says a refusal once at once, and
+silence once after 15 minutes with SMS waiting. An answer, pairing again
+or Forget phone clears it (`sms_gateway::note_phone`, readiness W21).
+
 Checked 2026-12-06 in each of the four apps against the SMS Gateway
 service itself running on a desktop (no SIM): pair with a wrong and a
 right code, accept with the outbox row id as the idempotency key, status

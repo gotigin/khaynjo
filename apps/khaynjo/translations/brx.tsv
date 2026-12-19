@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन दोनथियाबाय। खोन्
 sms_local_bad_code	SMS Gateway नि 6 अनजिमा कोड लिर
 sms_local_busy	फोनखौ सिगां निफ्राय नागिरगासिनो दं
 sms_local_not_allowed	SMS जोरा सोलायनो गनाय गैया
+sms_local_not_answering	फोनआ {time} निफ्राय फिन होआखै। SMS सारियाव थायो: SMS Gateway खेवनानै फोनखौ दोकाननि Wi-Fi आव दोन। जुदि दानो बेनि गुबुन ठिकाना दं, «फोन दोनथिय» आरो फिन जोरा।
+sms_local_refused	फोनआ बे टिलखौ आरो लायाखै (SMS Gateway फिन इनस्टल खालामनाय जाबाय, एबा फोनआव बे टिलखौ खोमानाय जाबाय)। SMS सारियाव थायो: «फोन दोनथिय» आरो फिन जोरा।
 whatsapp_cloud_help	नोंनि गावनि Meta WhatsApp Cloud API बाहाय। whatsapp_business_messaging गोनां System User टोकेन बानाय (डेशबर्डनि अस्थायी टोकेनफोरा जोबो)। बे फोरमायथिफोरा बे सर्वराव ल' थायो — बांसिन टिलाव माब्लाबाबो नङा। “आजावबाय” नि ओंथिया Meta-आ आरज लाबाय, गेस्टआ खिन्था मोनबाय बेनो नङा।
 whatsapp_phone_id_ph	फोन नम्बर ID
 whatsapp_token_ph	एक्सेस टोकेन (लाखिनो थाखाय लांदां लाखि)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड भूल गए?
 cloud_signing_in	इन कर रहे हैं…
 cloud_sending_reset	रीसेट लिंक भेजा जा रहा है...
 cloud_forgot_sent	यदि उस ईमेल में कोई खाता है, तो एक रीसेट लिंक रास्ते में है।
-cloud_welcome	{user} · {plan} के रूप में साइन इन किया गया
+cloud_signed_in_as	{user} के रूप में साइन इन किया गया
 cloud_created	खाता बनाया गया. जब आप कर सकें तो सत्यापित करने के लिए अपना ईमेल जांचें।
 cloud_cancel	केन्सेल
 cloud_phone_ph	हादर कोडजों फोन (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	सिगां आइटम लिर एबा साय
 msg_several_items_called	“{name}” मुं गोनां मोनसेनिख्राय बांसिन आइटम दं — लिस्टनिफ्राय सायख।
 msg_pick_item_first	सिगां आइटम सायख
 msg_item_no_longer_on_order	बे आइटमआ दा अर्डरआव गैया
+msg_table_order_changed	बे टेबुलनि अर्डरआ सोलायजाबाय — फिन नाय, अब्ला «पैसा ला»
+msg_cloud_delete_pending	क्लाउड ब्याकआपखौ दासिमबो खोमानाय जायाखै ({why})। खोमानाय जायानि सिम क्लाउड सिंकआ बन्द थागोन; खैंजोआ नाजानाय सोलिथायो।
+msg_cloud_sign_in_ended	नोंथांनि खैंजो क्लाउड साइन इनआ जोबबाय, बेनि थाखाय बे दोकाननि ब्याकआप जाया। फिन साइन इन खालाम: सेटिं → खैंजो खाता।
 msg_no_table_named	“{name}” मुं गोनां टेबुल गैया
 msg_cancelled_no_slip	{item} केन्सेल जाबाय — «नुथां» स्क्रिनआव नुजागोन; KOT गाव प्रिन्ट अफ, बेखाय केन्सेल स्लिप गैया
 msg_cancelled_slip	{item} केन्सेल जाबाय — नुथांआ केन्सेल स्लिप मोनगोन

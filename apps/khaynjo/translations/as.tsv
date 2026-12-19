@@ -211,6 +211,8 @@ sms_local_forgotten	SMS ফোন পাহৰিলে। বাৰ্তা �
 sms_local_bad_code	SMS Gatewayৰ ৬টা সংখ্যাৰ ক'ড দিয়ক
 sms_local_busy	ফোন ইতিমধ্যে বিচাৰি আছে
 sms_local_not_allowed	SMS যোৰা সলনি কৰিব নোৱাৰি
+sms_local_not_answering	{time}ৰ পৰা ফোনটোৱে সঁহাৰি দিয়া নাই। SMS শাৰীত থাকে: SMS Gateway খুলি ফোনটো দোকানৰ Wi-Fiত ৰাখক। যদি এতিয়া ইয়াৰ আন ঠিকনা আছে, «ফোন পাহৰক» টিপক আৰু পুনৰ যোৰা লগাওক।
+sms_local_refused	ফোনটোৱে এই টিলটো আৰু গ্ৰহণ নকৰে (SMS Gateway পুনৰ ইনষ্টল কৰা হৈছে, বা তাত এই টিলটো আঁতৰোৱা হৈছে)। SMS শাৰীত থাকে: «ফোন পাহৰক» টিপক আৰু পুনৰ যোৰা লগাওক।
 whatsapp_cloud_help	আপোনাৰ নিজৰ Meta WhatsApp Cloud API ব্যৱহাৰ কৰক। whatsapp_business_messaging থকা এটা System User ট'কেন বনাওক (ডেশ্বব'ৰ্ডৰ অস্থায়ী ট'কেনৰ ম্যাদ উকলি যায়)। এই তথ্য কেৱল এই চাৰ্ভাৰতে থাকে — অতিৰিক্ত টিলত কেতিয়াও নহয়। “গৃহীত” মানে Meta-ই অনুৰোধটো ল'লে, অতিথিয়ে বাৰ্তা পালে বুলি নহয়।
 whatsapp_phone_id_ph	ফোন নম্বৰ ID
 whatsapp_token_ph	এক্সেছ ট'কেন (আগৰটো ৰাখিবলৈ খালী এৰক)
@@ -773,7 +775,7 @@ cloud_forgot	পাছৱৰ্ড পাহৰিলেনে?
 cloud_signing_in	চাইন ইন হৈ আছে…
 cloud_sending_reset	ৰিছেট লিংক প্ৰেৰণ কৰা হৈছে...
 cloud_forgot_sent	যদি সেই ইমেইলটোৰ এটা একাউণ্ট আছে, তেন্তে এটা ৰিছেট লিংক বাটত আছে।
-cloud_welcome	{user} · {plan} হিচাপে চাইন ইন কৰা হৈছে
+cloud_signed_in_as	{user} হিচাপে চাইন ইন কৰা হৈছে
 cloud_created	একাউণ্ট সৃষ্টি কৰা হৈছে। আপুনি কেতিয়া পাৰে পৰীক্ষা কৰিবলৈ আপোনাৰ ইমেইল পৰীক্ষা কৰক।
 cloud_cancel	বাতিল কৰক
 cloud_phone_ph	দেশৰ ক'ডৰ সৈতে ফোন (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	প্ৰথমে বস্তুৰ নাম লিখ�
 msg_several_items_called	“{name}” নামৰ একাধিক বস্তু আছে — তালিকাৰ পৰা বাছক।
 msg_pick_item_first	প্ৰথমে এটা বস্তু বাছক
 msg_item_no_longer_on_order	সেই বস্তুটো এতিয়া অৰ্ডাৰত নাই
+msg_table_order_changed	এই টেবুলৰ অৰ্ডাৰ সলনি হৈছে — পৰীক্ষা কৰক, তাৰপিছত «পৰিশোধ লওক»
+msg_cloud_delete_pending	ক্লাউড বেকআপ এতিয়াও মচা হোৱা নাই ({why})। মচা নোহোৱালৈকে ক্লাউড ছিংক বন্ধ থাকিব; খায়নজোৱে চেষ্টা কৰি থাকিব।
+msg_cloud_sign_in_ended	আপোনাৰ খায়নজো ক্লাউড চাইন ইন শেষ হৈছে, সেয়ে এই দোকানখনৰ বেকআপ হোৱা নাই। আকৌ চাইন ইন কৰক: ছেটিংছ → খায়নজো একাউণ্ট।
 msg_no_table_named	“{name}” নামৰ কোনো টেবুল নাই
 msg_cancelled_no_slip	{item} বাতিল — «ৰন্ধনশালা» স্ক্ৰীণত দেখা যাব; KOT অটো-প্ৰিণ্ট অফ, সেয়ে বাতিলৰ চিলিপ নাই
 msg_cancelled_slip	{item} বাতিল — পাকঘৰলৈ বাতিলৰ চিলিপ যাব

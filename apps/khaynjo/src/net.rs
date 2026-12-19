@@ -4173,6 +4173,70 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
 
+    /// A tablet's payment for D1 reaches the shop device after the table
+    /// changed (it can wait in the tablet's outbox while the wifi is out):
+    /// a second Thali sent meanwhile went unbilled, as the payment closed
+    /// the whole order, and once the counter had taken D1's payment the
+    /// tablet's made a second sale. Both are refused now, in words the
+    /// tablet's "not accepted" list shows.
+    #[test]
+    fn a_tablet_payment_for_a_table_that_changed_is_refused() {
+        let (path, store, guard) = lan_shop();
+        let owner = store.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
+        let (device, session) = paired_phone(&path, &store, &guard, "Mona", "9999");
+        let thali = store.list_products(false).unwrap().remove(0);
+        let d1 = store.list_tables().unwrap().into_iter().find(|t| t.name == "D1").unwrap().id;
+        let send_thali = || {
+            let mut cart = Cart::default();
+            cart.add_or_bump(&thali);
+            store.send_kot(&cart.to_kot_draft().unwrap(), Some(&d1), &owner).unwrap();
+        };
+        let bill = || {
+            let order = store.running_order(&d1).unwrap().unwrap();
+            Cart { lines: order.to_cart_lines(), ..Default::default() }.to_sale_draft().unwrap()
+        };
+        let tablet_pays = |draft: crate::domain::SaleDraft, request: &str| {
+            let sale = serde_json::to_string(&RemoteSaleRequest {
+                draft,
+                pay: "cash".into(),
+                customer_id: None,
+                customer_name: None,
+                table_name: Some("D1".into()),
+                table_id: None,
+                payments: Vec::new(),
+                tendered_paise: 0,
+                tip_paise: 0,
+                redeem_loyalty_points: 0,
+                redeem_wallet_paise: 0,
+                redeem_voucher_code: String::new(),
+                redeem_voucher_paise: 0,
+                counter_draft_id: None,
+            })
+            .unwrap();
+            let headers = [(HEADER_DEVICE, device.as_str()), (HEADER_SESSION, session.as_str()), (HEADER_REQUEST, request)];
+            answer(&path, &http("POST", "/sale", &headers, &sale), "10.0.0.5", &guard)
+        };
+        let changed = "This table's order has changed — check it, then Take payment";
+        send_thali();
+        let waited = bill();
+        send_thali();
+        let refused = tablet_pays(waited, "pay-1");
+        assert_eq!(refused.status, 400, "{}", refused.body);
+        assert_eq!(body(&refused)["error"], changed);
+        assert!(store.recent_sales(10).unwrap().is_empty());
+        assert_eq!(store.running_order(&d1).unwrap().unwrap().total_paise(), Money::from_rupees(400).paise());
+
+        let both = bill();
+        store.finalize_sale(&both, PayMethod::Cash, Some(&d1), None, &owner).unwrap();
+        let again = tablet_pays(both, "pay-2");
+        assert_eq!(again.status, 400, "{}", again.body);
+        assert_eq!(body(&again)["error"], changed);
+        let sales = store.recent_sales(10).unwrap();
+        assert_eq!(sales.iter().map(|s| s.total_paise).collect::<Vec<_>>(), [Money::from_rupees(400).paise()]);
+        let _ = crate::print_share::take_captured();
+        let _ = std::fs::remove_file(path);
+    }
+
     /// A full house: ten tablets, each at its own table, send KOTs and pull
     /// the books at the same moment, every other reply lost and sent again.
     /// Every KOT lands exactly once, on its own table, and every pull is

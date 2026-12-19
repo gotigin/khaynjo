@@ -211,6 +211,8 @@ sms_local_forgotten	SMS-foon vergeet. Boodskappe bly in die ry.
 sms_local_bad_code	Tik die 6-syferkode van SMS Gateway
 sms_local_busy	Die foon word reeds gesoek
 sms_local_not_allowed	Jy mag nie SMS-koppeling verander nie
+sms_local_not_answering	Die foon het sedert {time} nie geantwoord nie. SMS bly in die ry: hou die foon op die winkel se Wi-Fi met SMS Gateway oop. As dit nou 'n ander adres het, tik “Vergeet foon” en koppel dit weer.
+sms_local_refused	Die foon aanvaar nie meer hierdie kas nie (SMS Gateway is herinstalleer, of hierdie kas is daar verwyder). SMS bly in die ry: tik “Vergeet foon” en koppel dit weer.
 whatsapp_cloud_help	Gebruik jou eie Meta WhatsApp Cloud API. Skep ’n System User-teken met whatsapp_business_messaging (tydelike tekens van die paneelbord verval). Die besonderhede bly net op hierdie Bediener — nooit op bykomende kasregisters nie. “Aanvaar” beteken Meta het die versoek geneem, nie dat die gas dit ontvang het nie.
 whatsapp_phone_id_ph	Telefoonnommer-ID
 whatsapp_token_ph	Toegangsteken (laat leeg om dit te behou)
@@ -773,7 +775,7 @@ cloud_forgot	Wagwoord vergeet?
 cloud_signing_in	Meld tans aan …
 cloud_sending_reset	Stuur tans terugstelskakel …
 cloud_forgot_sent	As daardie e-pos 'n rekening het, is 'n herstelskakel op pad.
-cloud_welcome	Aangeteken as {user} · {plan}
+cloud_signed_in_as	Aangeteken as {user}
 cloud_created	Rekening geskep. Gaan jou e-pos na om te verifieer wanneer jy kan.
 cloud_cancel	Kanselleer
 cloud_phone_ph	Foon met landkode (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Tik of kies eers die item
 msg_several_items_called	Meer as een item heet “{name}” — kies dit uit die lys.
 msg_pick_item_first	Kies eers 'n item
 msg_item_no_longer_on_order	Daardie item is nie meer op die bestelling nie
+msg_table_order_changed	Hierdie tafel se bestelling het verander — gaan dit na en tik dan “Neem betaling aan”
+msg_cloud_delete_pending	Die wolkrugsteun is nog nie uitgevee nie ({why}). Wolksinkronisering bly af totdat dit is; Khaynjo hou aan probeer.
+msg_cloud_sign_in_ended	Jou aanmelding by Khaynjo-wolk het geëindig, dus word hierdie winkel nie gerugsteun nie. Meld weer aan in Instellings → Khaynjo-rekening.
 msg_no_table_named	Geen tafel met die naam “{name}” nie
 msg_cancelled_no_slip	{item} gekanselleer — op die Kombuis-skerm; KOT-outodruk is af, dus geen kanselleerstrokie nie
 msg_cancelled_slip	{item} gekanselleer — die kombuis kry 'n kanselleerstrokie

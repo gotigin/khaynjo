@@ -211,6 +211,8 @@ sms_local_forgotten	SMS-telefoon vergeten. Berichten blijven in de wachtrij.
 sms_local_bad_code	Typ de 6-cijferige code uit SMS Gateway
 sms_local_busy	De telefoon wordt al gezocht
 sms_local_not_allowed	SMS-koppeling mag niet worden gewijzigd
+sms_local_not_answering	De telefoon heeft sinds {time} niet geantwoord. SMS blijft in de wachtrij: houd de telefoon op het Wi-Fi van de winkel met SMS Gateway open. Heeft hij nu een ander adres, tik dan op «Telefoon vergeten» en koppel hem opnieuw.
+sms_local_refused	De telefoon accepteert deze kassa niet meer (SMS Gateway is opnieuw geïnstalleerd, of deze kassa is daar verwijderd). SMS blijft in de wachtrij: tik op «Telefoon vergeten» en koppel hem opnieuw.
 whatsapp_cloud_help	Gebruik je eigen Meta WhatsApp Cloud API. Maak een System User-token met whatsapp_business_messaging (tijdelijke dashboardtokens verlopen). De gegevens blijven alleen op deze Server — nooit op extra kassa's. ‘Geaccepteerd’ betekent dat Meta het verzoek heeft aangenomen, niet dat de gast het heeft ontvangen.
 whatsapp_phone_id_ph	ID van telefoonnummer
 whatsapp_token_ph	Toegangstoken (leeg laten om te behouden)
@@ -773,7 +775,7 @@ cloud_forgot	Wachtwoord vergeten?
 cloud_signing_in	Bezig met aanmelden…
 cloud_sending_reset	Resetlink wordt verzonden…
 cloud_forgot_sent	Als dat e-mailadres een account heeft, is de resetlink onderweg.
-cloud_welcome	Aangemeld als {user} · {plan}
+cloud_signed_in_as	Aangemeld als {user}
 cloud_created	Account aangemaakt. Controleer je e-mail om te verifiëren wanneer je kunt.
 cloud_cancel	Annuleren
 cloud_phone_ph	Telefoon met landcode (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Typ of kies eerst het artikel
 msg_several_items_called	Meer dan één artikel heet “{name}” — kies het uit de lijst.
 msg_pick_item_first	Kies eerst een artikel
 msg_item_no_longer_on_order	Dat artikel staat niet meer op de bestelling
+msg_table_order_changed	De bestelling van deze tafel is gewijzigd — controleer die en tik dan op «Betaling aannemen»
+msg_cloud_delete_pending	De back-up in de cloud is nog niet verwijderd ({why}). Cloudsynchronisatie blijft uit tot dat gebeurd is; Khaynjo blijft het proberen.
+msg_cloud_sign_in_ended	Je aanmelding bij de Khaynjo-cloud is beëindigd, dus deze winkel maakt geen back-up. Meld je opnieuw aan via Instellingen → Khaynjo-account.
 msg_no_table_named	Geen tafel met de naam “{name}”
 msg_cancelled_no_slip	{item} geannuleerd — staat op het scherm «Keuken»; automatisch KOT-printen staat uit, dus geen annuleringsbon
 msg_cancelled_slip	{item} geannuleerd — de keuken krijgt een annuleringsbon

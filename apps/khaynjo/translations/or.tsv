@@ -211,6 +211,8 @@ sms_local_forgotten	SMS ଫୋନ ଭୁଲାଗଲା। ସନ୍ଦେଶ �
 sms_local_bad_code	SMS Gatewayର 6 ଅଙ୍କର କୋଡ ଲେଖନ୍ତୁ
 sms_local_busy	ଫୋନ ପୂର୍ବରୁ ଖୋଜାଯାଉଛି
 sms_local_not_allowed	SMS ଯୋଡ଼ି ବଦଳାଇବାକୁ ଅନୁମତି ନାହିଁ
+sms_local_not_answering	{time} ଠାରୁ ଫୋନ ଉତ୍ତର ଦେଇନାହିଁ। SMS ଧାଡ଼ିରେ ରହେ: SMS Gateway ଖୋଲା ରଖି ଫୋନକୁ ଦୋକାନର Wi-Fi ରେ ରଖନ୍ତୁ। ଏବେ ଏହାର ଠିକଣା ଅଲଗା ହୋଇଥିଲେ, «ଫୋନ ଭୁଲନ୍ତୁ» ଏବଂ ପୁଣି ଯୋଡ଼ନ୍ତୁ।
+sms_local_refused	ଫୋନ ଆଉ ଏହି ଟିଲ୍ ଗ୍ରହଣ କରୁନାହିଁ (SMS Gateway ପୁଣି ଇନଷ୍ଟଲ୍ ହେଲା, କିମ୍ବା ସେଠାରୁ ଏହି ଟିଲ୍ କଢ଼ାଗଲା)। SMS ଧାଡ଼ିରେ ରହେ: «ଫୋନ ଭୁଲନ୍ତୁ» ଏବଂ ପୁଣି ଯୋଡ଼ନ୍ତୁ।
 whatsapp_cloud_help	ଆପଣଙ୍କ ନିଜର Meta WhatsApp Cloud API ବ୍ୟବହାର କରନ୍ତୁ। whatsapp_business_messaging ଥିବା ଏକ System User ଟୋକନ୍ ତିଆରି କରନ୍ତୁ (ଡ୍ୟାସବୋର୍ଡର ଅସ୍ଥାୟୀ ଟୋକନର ମିଆଦ ସରିଯାଏ)। ଏହି ତଥ୍ୟ କେବଳ ଏହି ସର୍ଭରରେ ରହେ — ଅତିରିକ୍ତ ଟିଲ୍‌ରେ କେବେ ନୁହେଁ। “ଗୃହୀତ” ମାନେ Meta ଅନୁରୋଧ ନେଇଛି, ଅତିଥି ସନ୍ଦେଶ ପାଇଛନ୍ତି ବୋଲି ନୁହେଁ।
 whatsapp_phone_id_ph	ଫୋନ୍ ନମ୍ବର ID
 whatsapp_token_ph	ଆକ୍ସେସ୍ ଟୋକନ୍ (ପୂର୍ବଟି ରଖିବାକୁ ଖାଲି ଛାଡ଼ନ୍ତୁ)
@@ -773,7 +775,7 @@ cloud_forgot	ପାସୱାର୍ଡ୍ ଭୁଲିଗଲେ?
 cloud_signing_in	ସାଇନ୍ ଇନ୍ ହେଉଛି…
 cloud_sending_reset	ରିସେଟ୍ ଲିଙ୍କ୍ ପଠାଯାଉଛି…
 cloud_forgot_sent	ଯଦି ସେହି ଇମେଲର ଆକାଉଣ୍ଟ ଅଛି, ରିସେଟ୍ ଲିଙ୍କ୍ ପଠାଯାଇଛି।
-cloud_welcome	{user} · {plan} ଭାବେ ସାଇନ୍ ଇନ୍
+cloud_signed_in_as	{user} ଭାବେ ସାଇନ୍ ଇନ୍
 cloud_created	ଆକାଉଣ୍ଟ ତିଆରି ହେଲା। ଯେତେବେଳେ ପାରିବେ ଯାଞ୍ଚ ପାଇଁ ଇମେଲ୍ ଦେଖନ୍ତୁ।
 cloud_cancel	ବାତିଲ୍
 cloud_phone_ph	ଦେଶ କୋଡ୍ ସହ ଫୋନ୍ (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	ପ୍ରଥମେ ଆଇଟମର ନାମ ଲେଖନ�
 msg_several_items_called	“{name}” ନାମରେ ଏକାଧିକ ଆଇଟମ୍ ଅଛି — ତାଲିକାରୁ ବାଛନ୍ତୁ।
 msg_pick_item_first	ପ୍ରଥମେ ଏକ ଆଇଟମ୍ ବାଛନ୍ତୁ
 msg_item_no_longer_on_order	ସେହି ଆଇଟମ୍ ଆଉ ଅର୍ଡରରେ ନାହିଁ
+msg_table_order_changed	ଏହି ଟେବୁଲର ଅର୍ଡର ବଦଳିଯାଇଛି — ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ «ପେମେଣ୍ଟ ନିଅନ୍ତୁ»
+msg_cloud_delete_pending	କ୍ଲାଉଡ୍ ବ୍ୟାକଅପ ଏପର୍ଯ୍ୟନ୍ତ ଲିଭିନାହିଁ ({why})। ଲିଭିବା ପର୍ଯ୍ୟନ୍ତ କ୍ଲାଉଡ୍ ସିଙ୍କ୍ ବନ୍ଦ ରହିବ; ଖାୟଞ୍ଜୋ ଚେଷ୍ଟା ଜାରି ରଖିଛି।
+msg_cloud_sign_in_ended	ଆପଣଙ୍କ ଖାୟଞ୍ଜୋ କ୍ଲାଉଡ ସାଇନ୍ ଇନ୍ ଶେଷ ହୋଇଛି, ତେଣୁ ଏହି ଦୋକାନର ବ୍ୟାକଅପ ହେଉନାହିଁ। ସେଟିଂ → ଖାୟଞ୍ଜୋ ଖାତାରେ ପୁଣି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।
 msg_no_table_named	“{name}” ନାମରେ କୌଣସି ଟେବୁଲ୍ ନାହିଁ
 msg_cancelled_no_slip	{item} ବାତିଲ୍ — «ରୋଷେଇ» ସ୍କ୍ରିନରେ ଦେଖାଯିବ; KOT ଅଟୋ-ପ୍ରିଣ୍ଟ ବନ୍ଦ, ତେଣୁ ବାତିଲ୍ ସ୍ଲିପ୍ ନାହିଁ
 msg_cancelled_slip	{item} ବାତିଲ୍ — ରୋଷେଇ ଘରକୁ ବାତିଲ୍ ସ୍ଲିପ୍ ଯିବ

@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन भुला देल गेल। संद�
 sms_local_bad_code	SMS Gateway के 6 अंक के कोड लिखीं
 sms_local_busy	फोन पहिने सँ ताकल जाइत अछि
 sms_local_not_allowed	SMS जोड़ाई बदले के अधिकार नहि
+sms_local_not_answering	{time} से फोन जवाब न देलक हे। SMS कतार में रही: फोन के दोकान के Wi-Fi पर रखीं आउ SMS Gateway खुलल रखीं। अगर अब एकर पता दोसर हे, त “फोन भुलाईं” आउ ओकरा फिन से जोड़ीं।
+sms_local_refused	फोन अब ई टिल के स्वीकार न करऽ हे (SMS Gateway फिन से इंस्टॉल भेल, या ओहिजा से ई टिल हटा देल गेल)। SMS कतार में रही: “फोन भुलाईं” आउ ओकरा फिन से जोड़ीं।
 whatsapp_cloud_help	अपन Meta WhatsApp Cloud API इस्तेमाल करऽ। whatsapp_business_messaging वाला System User टोकन बनावऽ (डैशबोर्ड के अस्थायी टोकन के मियाद खतम हो जा हे)। ई जानकारी खाली एही सर्वर पर रहऽ हे — अतिरिक्त टिल पर कभी नञ्। “स्वीकृत” के मतलब हे कि Meta अनुरोध ले लेलक, ई नञ् कि मेहमान के संदेश मिल गेल।
 whatsapp_phone_id_ph	फ़ोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (ओही रखे खातिर खाली छोड़ऽ)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड भूल गए?
 cloud_signing_in	इन कर रहे हैं…
 cloud_sending_reset	रीसेट लिंक भेजा जा रहा है...
 cloud_forgot_sent	यदि उस ईमेल में कोई खाता है, तो एक रीसेट लिंक रास्ते में है।
-cloud_welcome	{user} · {plan} के रूप में साइन इन किया गया
+cloud_signed_in_as	{user} के रूप में साइन इन किया गया
 cloud_created	खाता बनाया गया. जब आप कर सकें तो सत्यापित करने के लिए अपना ईमेल जांचें।
 cloud_cancel	रद्द
 cloud_phone_ph	देस कोड साथे फोन (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	पहिले आइटम लिखऽ या चुन
 msg_several_items_called	एक से जादे आइटम के नाम "{name}" हे — सूची से चुनऽ।
 msg_pick_item_first	पहिले आइटम चुनऽ
 msg_item_no_longer_on_order	ई आइटम अब ऑर्डर में न हे
+msg_table_order_changed	ई टेबल के ऑर्डर बदल गेल हे — जाँच लऽ, फिन “भुगतान लेऽ”
+msg_cloud_delete_pending	क्लाउड बैकअप अभी न मिटल हे ({why})। जब तक न मिटत, क्लाउड सिंक बंद रही; खैंजो कोसिस करते रहत।
+msg_cloud_sign_in_ended	रउआ के खैंजो क्लाउड साइन-इन खतम हो गेल, एही से ई दोकान के बैकअप न हो रहल हे। सेटिंग → खैंजो खाता में फिन से साइन इन करीं।
 msg_no_table_named	"{name}" नाम के कोई टेबल न हे
 msg_cancelled_no_slip	{item} रद्द — “रसोई” स्क्रीन पर देखाई देतइ; KOT ऑटो-प्रिंट बंद हे, एहि से रद्द पर्ची न छपतइ
 msg_cancelled_slip	{item} रद्द — रसोई के रद्द पर्ची मिलतइ

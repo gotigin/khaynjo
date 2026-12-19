@@ -211,6 +211,8 @@ sms_local_forgotten	已忘记短信手机。消息仍留在队列。
 sms_local_bad_code	输入短信网关的 6 位代码
 sms_local_busy	已经在寻找手机
 sms_local_not_allowed	不能更改短信配对
+sms_local_not_answering	手机自 {time} 起没有回应。短信留在队列：请让手机连着店内 Wi-Fi，并开着短信网关。若手机现在换了地址，请点「忘记手机」再重新配对。
+sms_local_refused	手机不再接受此收银台（短信网关已重新安装，或此收银台已在那里被移除）。短信留在队列：请点「忘记手机」再重新配对。
 whatsapp_cloud_help	使用你自己的 Meta WhatsApp Cloud API。创建带有 whatsapp_business_messaging 的 System User 令牌（控制台的临时令牌会过期）。凭据只保存在这台服务器上 — 绝不会在额外柜台上。“已接受”表示 Meta 已收下请求，并不表示客人已收到。
 whatsapp_phone_id_ph	电话号码 ID
 whatsapp_token_ph	访问令牌（留空则保持不变）
@@ -773,7 +775,7 @@ cloud_forgot	忘记密码？
 cloud_signing_in	正在登录…
 cloud_sending_reset	正在发送重置链接…
 cloud_forgot_sent	若该邮箱有账户，重置链接正在发送。
-cloud_welcome	已登录为 {user} · {plan}
+cloud_signed_in_as	已登录为 {user}
 cloud_created	账户已创建。有空时请查收邮件以验证。
 cloud_cancel	取消
 cloud_phone_ph	含国家区号的手机号（+91…）
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	请先输入或选择菜品
 msg_several_items_called	有多个库存物品名为“{name}” — 请从列表中选择。
 msg_pick_item_first	请先选择菜品
 msg_item_no_longer_on_order	该菜品已不在订单上
+msg_table_order_changed	此桌台的订单已变更 — 请先核对，再点「收款」
+msg_cloud_delete_pending	云端备份尚未删除（{why}）。删除前云端同步保持关闭；Khaynjo 会继续尝试。
+msg_cloud_sign_in_ended	你的 Khaynjo 云端登录已结束，因此此店铺目前没有备份。请在设置 → Khaynjo 账户中重新登录。
 msg_no_table_named	没有名为“{name}”的桌台
 msg_cancelled_no_slip	{item} 已取消 — 显示在厨房屏幕上；KOT 自动打印已关闭，因此不打印取消单
 msg_cancelled_slip	{item} 已取消 — 厨房会收到取消单

@@ -211,6 +211,8 @@ sms_local_forgotten	نُسي هاتف الرسائل. تبقى الرسائل ف
 sms_local_bad_code	أدخل الرمز من 6 أرقام من SMS Gateway
 sms_local_busy	البحث عن الهاتف جارٍ بالفعل
 sms_local_not_allowed	غير مسموح بتغيير إقران الرسائل
+sms_local_not_answering	لم يردّ الهاتف منذ {time}. تبقى الرسائل في الانتظار: أبقِ الهاتف على شبكة Wi-Fi المتجر مع فتح SMS Gateway. إذا صار له عنوان آخر، فاضغط «نسيان الهاتف» ثم أعد إقرانه.
+sms_local_refused	لم يعد الهاتف يقبل هذا الكاونتر (أُعيد تثبيت SMS Gateway، أو أُزيل هذا الكاونتر هناك). تبقى الرسائل في الانتظار: اضغط «نسيان الهاتف» ثم أعد إقرانه.
 whatsapp_cloud_help	استخدم واجهة Meta WhatsApp Cloud API الخاصة بك. أنشئ رمز System User يتضمن whatsapp_business_messaging (رموز لوحة التحكم المؤقتة تنتهي صلاحيتها). تبقى هذه البيانات على هذا الخادم فقط — وليس على الكاونترات الإضافية أبداً. “مقبول” يعني أن Meta استلمت الطلب، لا أن الضيف استلم الرسالة.
 whatsapp_phone_id_ph	معرّف رقم الهاتف
 whatsapp_token_ph	رمز الوصول (اتركه فارغاً للإبقاء عليه)
@@ -773,7 +775,7 @@ cloud_forgot	نسيت كلمة المرور؟
 cloud_signing_in	جارٍ تسجيل الدخول…
 cloud_sending_reset	جارٍ إرسال رابط إعادة التعيين…
 cloud_forgot_sent	إذا كان لهذا البريد حساب، فرابط إعادة التعيين في الطريق.
-cloud_welcome	تم تسجيل الدخول باسم {user} · {plan}
+cloud_signed_in_as	تم تسجيل الدخول باسم {user}
 cloud_created	تم إنشاء الحساب. تحقق من بريدك للتحقق عندما تستطيع.
 cloud_cancel	إلغاء
 cloud_phone_ph	الهاتف مع رمز الدولة (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	اكتب الصنف أو اختره أولاً
 msg_several_items_called	أكثر من صنف يحمل اسم “{name}” — اختره من القائمة.
 msg_pick_item_first	اختر صنفاً أولاً
 msg_item_no_longer_on_order	هذا الصنف لم يعد في الطلب
+msg_table_order_changed	تغيّر طلب هذه الطاولة — راجعه، ثم «خذ الدفع»
+msg_cloud_delete_pending	لم تُحذف النسخة الاحتياطية السحابية بعد ({why}). تبقى المزامنة السحابية متوقفة حتى تُحذف؛ ويواصل Khaynjo المحاولة.
+msg_cloud_sign_in_ended	انتهى تسجيل دخولك إلى سحابة Khaynjo، لذا لا يُنسخ هذا المتجر احتياطيًا. سجّل الدخول مجددًا في الإعدادات → حساب Khaynjo.
 msg_no_table_named	لا توجد طاولة باسم “{name}”
 msg_cancelled_no_slip	أُلغي {item} — يظهر على شاشة «المطبخ»؛ طباعة KOT التلقائية متوقفة، لذا لا إشعار إلغاء
 msg_cancelled_slip	أُلغي {item} — سيتلقى المطبخ إشعار إلغاء

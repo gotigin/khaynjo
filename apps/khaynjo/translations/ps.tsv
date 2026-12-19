@@ -211,6 +211,8 @@ sms_local_forgotten	د SMS تلیفون هېر شو. پیغامونه په کت�
 sms_local_bad_code	د SMS Gateway ۶ عددي کوډ ولیکئ
 sms_local_busy	تلیفون له مخکې لټول کېږي
 sms_local_not_allowed	د SMS نښلونه بدلول اجازه نه لري
+sms_local_not_answering	تلیفون له {time} راهیسې ځواب نه دی ورکړی. SMS په کتار کې پاتې کېږي: تلیفون د هټۍ په Wi-Fi کې وساتئ او SMS Gateway دې پرانیستی وي. که اوس یې بله پته وي، «تلیفون هېر کړئ» او بیا یې ونښلوئ.
+sms_local_refused	تلیفون نور دا کاونټر نه مني (SMS Gateway بیا نصب شو، یا دا کاونټر هلته لرې شو). SMS په کتار کې پاتې کېږي: «تلیفون هېر کړئ» او بیا یې ونښلوئ.
 whatsapp_cloud_help	خپل Meta WhatsApp Cloud API وکاروئ. د whatsapp_business_messaging سره یو System User ټوکن جوړ کړئ (د ډشبورډ لنډمهاله ټوکنونه پای ته رسېږي). دا معلومات یوازې په همدې سرور کې پاتې کېږي — هېڅکله په اضافي ټیلونو کې نه. “ومنل شو” په دې مانا چې Meta غوښتنه واخیسته، نه دا چې میلمه پیغام ترلاسه کړ.
 whatsapp_phone_id_ph	د تلیفون شمېرې ID
 whatsapp_token_ph	د لاسرسي ټوکن (د همدې ساتلو لپاره یې تش پرېږدئ)
@@ -773,7 +775,7 @@ cloud_forgot	پټنوم هیر شوی؟
 cloud_signing_in	ننوزي…
 cloud_sending_reset	د بیاټاکلو لینک لیږل کیږي…
 cloud_forgot_sent	که هغه برېښنالیک حساب ولري، د بیاټاکلو لینک په لاره دی.
-cloud_welcome	د {user} په توګه ننوتلی · {plan}
+cloud_signed_in_as	د {user} په توګه ننوتلی
 cloud_created	حساب جوړ شو. د تایید لپاره برېښنالیک وګورئ.
 cloud_cancel	لغوه
 cloud_phone_ph	تلیفون د هېواد کوډ سره (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	لومړی توکی ولیکئ یا یې غوره کړئ
 msg_several_items_called	له یوه زیات توکي "{name}" نومېږي — له لیست څخه یې غوره کړئ.
 msg_pick_item_first	لومړی یو توکی غوره کړئ
 msg_item_no_longer_on_order	دا توکی نور په فرمایش کې نشته
+msg_table_order_changed	د دې میز فرمایش بدل شوی دی — لومړی یې وګورئ، بیا «تادیه واخلئ»
+msg_cloud_delete_pending	د کلاوډ بیک اپ لا نه دی ړنګ شوی ({why}). تر هغه چې ړنګ شي، د کلاوډ همغږي بنده پاتې کېږي؛ Khaynjo هڅې ته دوام ورکوي.
+msg_cloud_sign_in_ended	ستاسو د Khaynjo کلاوډ ننوتل پای ته رسېدلي، نو دا هټۍ بیک اپ نه اخلي. په ترتیبات → د Khaynjo حساب کې بیا ننوځئ.
 msg_no_table_named	د "{name}" په نوم میز نشته
 msg_cancelled_no_slip	{item} لغوه شو — په «پخلنځي» سکرین کې ښکاري؛ د KOT اتومات چاپ بند دی، نو د لغوې پرچه نشته
 msg_cancelled_slip	{item} لغوه شو — پخلنځی د لغوې پرچه ترلاسه کوي

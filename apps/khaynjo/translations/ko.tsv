@@ -211,6 +211,8 @@ sms_local_forgotten	SMS 전화를 잊었습니다. 메시지는 대기열에 남
 sms_local_bad_code	SMS Gateway의 6자리 코드를 입력
 sms_local_busy	이미 전화를 찾는 중입니다
 sms_local_not_allowed	SMS 연결을 바꿀 수 없습니다
+sms_local_not_answering	{time} 이후 전화가 응답하지 않습니다. SMS는 대기열에 남습니다. 전화를 매장 Wi-Fi에 연결하고 SMS Gateway를 열어 두세요. 지금 주소가 달라졌다면 «전화 잊기»를 누른 뒤 다시 연결하세요.
+sms_local_refused	전화가 더 이상 이 계산대를 받아들이지 않습니다(SMS Gateway를 다시 설치했거나, 거기서 이 계산대를 삭제했습니다). SMS는 대기열에 남습니다. «전화 잊기»를 누른 뒤 다시 연결하세요.
 whatsapp_cloud_help	직접 만든 Meta WhatsApp Cloud API를 사용하세요. whatsapp_business_messaging 권한이 있는 System User 토큰을 만드세요(대시보드의 임시 토큰은 만료됩니다). 인증 정보는 이 서버에만 저장되며 추가 계산대에는 저장되지 않습니다. “수락됨”은 Meta가 요청을 받았다는 뜻이며, 손님이 받았다는 뜻이 아닙니다.
 whatsapp_phone_id_ph	전화번호 ID
 whatsapp_token_ph	액세스 토큰(유지하려면 비워 두세요)
@@ -773,7 +775,7 @@ cloud_forgot	비밀번호를 잊으셨나요?
 cloud_signing_in	로그인 중…
 cloud_sending_reset	재설정 링크 보내는 중…
 cloud_forgot_sent	그 이메일에 계정이 있으면 재설정 링크가 가는 중입니다.
-cloud_welcome	{user}(으)로 로그인됨 · {plan}
+cloud_signed_in_as	{user}(으)로 로그인됨
 cloud_created	계정이 만들어졌습니다. 가능할 때 이메일에서 확인하세요.
 cloud_cancel	취소
 cloud_phone_ph	국가 번호 포함 전화번호(+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	먼저 품목을 입력하거나 선택하세요
 msg_several_items_called	이름이 “{name}”인 품목이 여러 개입니다 — 목록에서 선택하세요.
 msg_pick_item_first	먼저 품목을 선택하세요
 msg_item_no_longer_on_order	그 품목은 더 이상 주문에 없습니다
+msg_table_order_changed	이 테이블의 주문이 변경되었습니다 — 확인한 뒤 «결제 받기»를 누르세요
+msg_cloud_delete_pending	클라우드 백업이 아직 삭제되지 않았습니다({why}). 삭제될 때까지 클라우드 동기화는 꺼진 상태로 유지되며, Khaynjo가 계속 시도합니다.
+msg_cloud_sign_in_ended	Khaynjo 클라우드 로그인이 종료되어 이 매장은 백업되지 않습니다. 설정 → Khaynjo 계정에서 다시 로그인하세요.
 msg_no_table_named	이름이 “{name}”인 테이블이 없습니다
 msg_cancelled_no_slip	{item} 취소됨 — 주방 화면에 표시됩니다. KOT 자동 인쇄가 꺼져 있어 취소 전표는 나가지 않습니다
 msg_cancelled_slip	{item} 취소됨 — 주방에 취소 전표가 갑니다

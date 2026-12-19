@@ -211,6 +211,8 @@ sms_local_forgotten	Telefono SMS dimenticato. I messaggi restano in coda.
 sms_local_bad_code	Scrivi il codice di 6 cifre di SMS Gateway
 sms_local_busy	Il telefono è già in ricerca
 sms_local_not_allowed	Non puoi cambiare l'associazione SMS
+sms_local_not_answering	Il telefono non risponde dalle {time}. L'SMS resta in coda: tieni il telefono sulla Wi-Fi del negozio con SMS Gateway aperto. Se ora ha un altro indirizzo, tocca «Dimentica il telefono» e associalo di nuovo.
+sms_local_refused	Il telefono non accetta più questa cassa (SMS Gateway è stato reinstallato, o questa cassa è stata rimossa lì). L'SMS resta in coda: tocca «Dimentica il telefono» e associalo di nuovo.
 whatsapp_cloud_help	Usa la tua API Meta WhatsApp Cloud. Crea un token System User con whatsapp_business_messaging (i token temporanei della dashboard scadono). Le credenziali restano solo su questo Server — mai sulle casse extra. «Accettato» significa che Meta ha preso la richiesta, non che l'ospite l'abbia ricevuta.
 whatsapp_phone_id_ph	ID del numero di telefono
 whatsapp_token_ph	Token di accesso (lascia vuoto per mantenerlo)
@@ -773,7 +775,7 @@ cloud_forgot	Password dimenticata?
 cloud_signing_in	Accesso in corso…
 cloud_sending_reset	Invio link di reimpostazione…
 cloud_forgot_sent	Se quell’email ha un account, il link di reimpostazione è in arrivo.
-cloud_welcome	Accesso come {user} · {plan}
+cloud_signed_in_as	Accesso come {user}
 cloud_created	Account creato. Controlla l’email per verificare quando puoi.
 cloud_cancel	Annulla
 cloud_phone_ph	Telefono con prefisso internazionale (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Prima scrivi o scegli l'articolo
 msg_several_items_called	Più articoli si chiamano «{name}» — sceglilo dall'elenco.
 msg_pick_item_first	Prima scegli un articolo
 msg_item_no_longer_on_order	Questo articolo non è più nell'ordine
+msg_table_order_changed	L'ordine di questo tavolo è cambiato — controllalo, poi tocca «Incassa»
+msg_cloud_delete_pending	Il backup nel cloud non è ancora eliminato ({why}). La sincronizzazione cloud resta disattivata finché non lo sarà; Khaynjo continua a riprovare.
+msg_cloud_sign_in_ended	Il tuo accesso al cloud Khaynjo è terminato, quindi questo negozio non fa il backup. Accedi di nuovo in Impostazioni → Account Khaynjo.
 msg_no_table_named	Nessun tavolo chiamato «{name}»
 msg_cancelled_no_slip	Annullato: {item} — visibile nella schermata Cucina; la stampa automatica dei KOT è spenta, quindi niente scontrino di annullamento
 msg_cancelled_slip	Annullato: {item} — la cucina riceve uno scontrino di annullamento

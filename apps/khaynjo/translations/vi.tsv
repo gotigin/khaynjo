@@ -211,6 +211,8 @@ sms_local_forgotten	Đã quên điện thoại SMS. Tin vẫn nằm trong hàng.
 sms_local_bad_code	Nhập mã 6 chữ số từ SMS Gateway
 sms_local_busy	Điện thoại đang được tìm
 sms_local_not_allowed	Không được đổi ghép nối SMS
+sms_local_not_answering	Điện thoại không phản hồi từ {time}. SMS nằm trong hàng đợi: giữ điện thoại trên Wi-Fi của cửa hàng và để SMS Gateway mở. Nếu giờ nó có địa chỉ khác, hãy «Quên điện thoại» rồi ghép lại.
+sms_local_refused	Điện thoại không còn chấp nhận quầy này (SMS Gateway đã được cài lại, hoặc quầy này đã bị xóa ở đó). SMS nằm trong hàng đợi: hãy «Quên điện thoại» rồi ghép lại.
 whatsapp_cloud_help	Dùng Meta WhatsApp Cloud API của riêng bạn. Tạo mã System User có whatsapp_business_messaging (mã tạm thời trên bảng điều khiển sẽ hết hạn). Thông tin chỉ nằm trên Máy chủ này — không bao giờ ở các quầy phụ. “Đã chấp nhận” nghĩa là Meta đã nhận yêu cầu, không phải khách đã nhận được.
 whatsapp_phone_id_ph	ID số điện thoại
 whatsapp_token_ph	Mã truy cập (để trống để giữ nguyên)
@@ -773,7 +775,7 @@ cloud_forgot	Quên mật khẩu?
 cloud_signing_in	Đang đăng nhập…
 cloud_sending_reset	Đang gửi liên kết đặt lại…
 cloud_forgot_sent	Nếu email đó có tài khoản, liên kết đặt lại đang được gửi.
-cloud_welcome	Đã đăng nhập là {user} · {plan}
+cloud_signed_in_as	Đã đăng nhập là {user}
 cloud_created	Đã tạo tài khoản. Kiểm tra email để xác minh khi bạn có thể.
 cloud_cancel	Hủy
 cloud_phone_ph	Số điện thoại kèm mã quốc gia (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Hãy nhập hoặc chọn món trước
 msg_several_items_called	Có nhiều mặt hàng tên “{name}” — hãy chọn trong danh sách.
 msg_pick_item_first	Hãy chọn một món trước
 msg_item_no_longer_on_order	Món đó không còn trong đơn
+msg_table_order_changed	Đơn của bàn này đã thay đổi — hãy kiểm tra lại, rồi «Nhận thanh toán»
+msg_cloud_delete_pending	Bản sao lưu trên đám mây chưa được xóa ({why}). Đồng bộ đám mây vẫn tắt cho đến khi xóa xong; Khaynjo vẫn tiếp tục thử.
+msg_cloud_sign_in_ended	Phiên đăng nhập đám mây Khaynjo của bạn đã kết thúc, nên cửa hàng này không được sao lưu. Hãy đăng nhập lại trong Cài đặt → Tài khoản Khaynjo.
 msg_no_table_named	Không có bàn nào tên “{name}”
 msg_cancelled_no_slip	Đã hủy {item} — hiện trên màn hình Bếp; tự in KOT đang tắt nên không có phiếu hủy
 msg_cancelled_slip	Đã hủy {item} — bếp sẽ nhận phiếu hủy

@@ -1163,6 +1163,27 @@ impl AppState {
         Ok(())
     }
 
+    /// Take payment for the open table on the shop device: the bill must
+    /// still be the table's order (`Store::check_table_bill`; the sale
+    /// checks again). Another till can change the order between this
+    /// ticket's reloads; then the ticket reloads here, so the person sees
+    /// the order as it is before paying it. An extra till's books are a
+    /// copy that can be behind its own outbox: the shop device checks its
+    /// payment when it arrives, and a refusal goes to its "not accepted".
+    fn check_table_bill(&mut self, draft: &domain::SaleDraft) -> Result<(), String> {
+        if self.device_role == DeviceRole::Client {
+            return Ok(());
+        }
+        let Some(tid) = self.selected_table_id.clone() else {
+            return Ok(());
+        };
+        let checked = self.store.as_ref().ok_or("Storage not ready")?.check_table_bill(&tid, draft);
+        if checked.is_err() {
+            self.load_table_cart(&tid)?;
+        }
+        checked
+    }
+
     /// First seat: write the desk's unsent lines onto `table_id` as pending.
     fn seat_cart_onto_table(&mut self, table_id: &str) -> Result<(), String> {
         let to_seat: Vec<CartLine> = self

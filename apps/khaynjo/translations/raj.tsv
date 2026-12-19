@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन भूल गयो। संदेश कत�
 sms_local_bad_code	SMS Gateway रो 6 आंकड़ा रो कोड लिखो
 sms_local_busy	फोन पैलां सूं खोज्यो जा रियो है
 sms_local_not_allowed	SMS जोड़ाई बदलण री अनुमति कोनी
+sms_local_not_answering	{time} सूं फोन जवाब कोनी दियो। SMS कतार में रहै: SMS Gateway खुल्लो राख नै फोन नै दुकान रै Wi-Fi माथै राखो। अबै इणरो पतो दूजो होवै तो “फोन भूलो” अर इणनै पाछो जोड़ो।
+sms_local_refused	फोन अबै इण टिल नै स्वीकार कोनी करै (SMS Gateway पाछो इंस्टॉल होयो, या उठै सूं ओ टिल हटा दियो गयो)। SMS कतार में रहै: “फोन भूलो” अर इणनै पाछो जोड़ो।
 whatsapp_cloud_help	आपरो खुद रो Meta WhatsApp Cloud API काम में ल्यो। whatsapp_business_messaging वाळो System User टोकन बणावो (डैशबोर्ड रा अस्थायी टोकन री मियाद खतम हो जावै)। आ जाणकारी खाली इण सर्वर माथै ई रैवै — अतिरिक्त टिल माथै कदैई कोनी। “स्वीकृत” रो मतलब है कै Meta अनुरोध ले लियो, ओ कोनी कै मेहमान नै संदेश मिल ग्यो।
 whatsapp_phone_id_ph	फोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (वो ही राखबा वास्तै खाली छोड़ो)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड भूल गए?
 cloud_signing_in	इन कर रहे हैं…
 cloud_sending_reset	रीसेट लिंक भेजा जा रहा है...
 cloud_forgot_sent	यदि उस ईमेल में कोई खाता है, तो एक रीसेट लिंक रास्ते में है।
-cloud_welcome	{user} · {plan} के रूप में साइन इन किया गया
+cloud_signed_in_as	{user} के रूप में साइन इन किया गया
 cloud_created	खाता बनाया गया. जब आप कर सकें तो सत्यापित करने के लिए अपना ईमेल जांचें।
 cloud_cancel	रद्द करो
 cloud_phone_ph	देस कोड साथै फोन (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	पैली आइटम लिखो या चुणो
 msg_several_items_called	एक सूं बत्ती आइटमां रो नांव "{name}" है — सूची सूं चुणो।
 msg_pick_item_first	पैली आइटम चुणो
 msg_item_no_longer_on_order	ओ आइटम अबै ऑर्डर मांय कोनी
+msg_table_order_changed	इण मेज रो ऑर्डर बदल ग्यो है — जांच लेवो, पछै “भुगतान लेवो”
+msg_cloud_delete_pending	क्लाउड बैकअप हाल तांई कोनी मिट्यो ({why})। मिटै जद तांई क्लाउड सिंक बंद रहैगो; खैंजो कोसिस करतो रहै।
+msg_cloud_sign_in_ended	थारो खैंजो क्लाउड साइन इन खतम होग्यो, इण वास्तै इण दुकान रो बैकअप कोनी होवै। सेटिंग्स → खैंजो खाता में फेरूं साइन इन करो।
 msg_no_table_named	"{name}" नांव री कोई मेज कोनी
 msg_cancelled_no_slip	{item} रद्द — “रसोई” स्क्रीन माथै दीखैला; KOT ऑटो-प्रिंट बंद है, इण वास्तै रद्द पर्ची कोनी छपैला
 msg_cancelled_slip	{item} रद्द — रसोई नै रद्द पर्ची मिलैला

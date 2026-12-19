@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefón je zabudnutý. Správy ostanú v rade.
 sms_local_bad_code	Zadajte 6-miestny kód z SMS Gateway
 sms_local_busy	Telefón sa už hľadá
 sms_local_not_allowed	SMS párovanie nesmiete meniť
+sms_local_not_answering	Telefón neodpovedá od {time}. SMS ostáva v rade: nechajte telefón na Wi-Fi obchodu s otvorenou SMS Gateway. Ak má teraz inú adresu, ťuknite na «Zabudnúť telefón» a spárujte ho znova.
+sms_local_refused	Telefón už neprijíma túto pokladňu (SMS Gateway bola preinštalovaná alebo táto pokladňa tam bola odstránená). SMS ostáva v rade: ťuknite na «Zabudnúť telefón» a spárujte ho znova.
 whatsapp_cloud_help	Použite vlastné Meta WhatsApp Cloud API. Vytvorte token System User s whatsapp_business_messaging (dočasné tokeny z panela vypršia). Údaje zostávajú len na tomto Serveri — nikdy na extra pokladniach. „Prijaté“ znamená, že Meta požiadavku prevzala, nie že ju hosť dostal.
 whatsapp_phone_id_ph	ID telefónneho čísla
 whatsapp_token_ph	Prístupový token (ponechajte prázdne, ak ho chcete zachovať)
@@ -773,7 +775,7 @@ cloud_forgot	Zabudli ste heslo?
 cloud_signing_in	Prihlasovanie…
 cloud_sending_reset	Odosielanie odkazu na obnovenie…
 cloud_forgot_sent	Ak má tento e-mail účet, odkaz na obnovenie je na ceste.
-cloud_welcome	Prihlásený ako {user} · {plan}
+cloud_signed_in_as	Prihlásený ako {user}
 cloud_created	Účet vytvorený. Skontrolujte e-mail na overenie, keď môžete.
 cloud_cancel	Zrušiť
 cloud_phone_ph	Telefón s predvoľbou krajiny (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Najprv zadajte alebo vyberte položku
 msg_several_items_called	Viac položiek sa volá „{name}“ — vyberte ju zo zoznamu.
 msg_pick_item_first	Najprv vyberte položku
 msg_item_no_longer_on_order	Táto položka už v objednávke nie je
+msg_table_order_changed	Objednávka tohto stola sa zmenila — skontrolujte ju, potom ťuknite na «Prijmite platbu»
+msg_cloud_delete_pending	Záloha v cloude ešte nie je odstránená ({why}). Synchronizácia s cloudom ostáva vypnutá, kým sa neodstráni; Khaynjo to stále skúša.
+msg_cloud_sign_in_ended	Vaše prihlásenie do cloudu Khaynjo skončilo, preto sa tento obchod nezálohuje. Znova sa prihláste v Nastavenia → Účet Khaynjo.
 msg_no_table_named	Stôl s názvom „{name}“ neexistuje
 msg_cancelled_no_slip	Zrušené: {item} — vidno to na obrazovke «Kuchyňa»; automatická tlač KOT je vypnutá, takže storno lístok nebude
 msg_cancelled_slip	Zrušené: {item} — kuchyňa dostane storno lístok

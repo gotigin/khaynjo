@@ -449,4 +449,56 @@ mod ticket_reload_tests {
         );
         assert_eq!(shop.total(), Money::from_rupees(250));
     }
+
+    const ORDER_CHANGED: &str = "This table's order has changed — check it, then Take payment";
+
+    /// Take payment on the shop device while its ticket is behind the
+    /// books: the till sent a Chaas to D5 while D5's ₹220 bill was on the
+    /// shop device's screen. Charged, it closed the whole order and the
+    /// Chaas was never billed. The shop device checks the bill against the
+    /// order first now: it refuses, and the ticket shows the order as it
+    /// is, ready to be paid.
+    #[test]
+    fn the_shop_device_does_not_charge_a_ticket_another_till_changed() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        let d5 = shop.d5.clone();
+        shop.picked_on(&d5, &dal);
+        shop.counter.load_table_cart(&d5).unwrap();
+        shop.send_from_counter();
+        shop.sync();
+        let stale = shop.counter.cart.to_sale_draft().unwrap();
+        shop.picked_on(&d5, &chaas);
+        shop.send_from_till();
+        assert_eq!(shop.counter.check_table_bill(&stale), Err(ORDER_CHANGED.to_string()));
+        let mut on_screen: Vec<_> =
+            shop.counter.cart.lines.iter().map(|l| (l.name.clone(), l.is_sent())).collect();
+        on_screen.sort();
+        assert_eq!(on_screen, [("Chaas".to_string(), true), ("Dal Makhani".to_string(), true)]);
+        let bill = shop.counter.cart.to_sale_draft().unwrap();
+        assert_eq!(shop.counter.check_table_bill(&bill), Ok(()));
+        let actor = shop.counter.session.clone().unwrap();
+        let sale = shop.books().finalize_sale(&bill, PayMethod::Cash, Some(&d5), None, &actor).unwrap();
+        assert_eq!(sale.total_paise, Money::from_rupees(250).paise());
+    }
+
+    /// The till takes payment while its KOT for D5 is still on its way: its
+    /// bill names those dishes by the KOT that carries them, not by lines
+    /// on the order. The payment follows the KOT, and once the KOT is in,
+    /// the bill is the order's and is taken.
+    #[test]
+    fn a_payment_behind_a_kot_on_its_way_is_taken() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        let d5 = shop.d5.clone();
+        shop.picked_on(&d5, &dal);
+        shop.picked_on(&d5, &chaas);
+        let job = shop.queue_send_from_till();
+        let bill = shop.till.cart.to_sale_draft().unwrap();
+        shop.deliver(&job);
+        let actor = shop.counter.session.clone().unwrap();
+        let sale = shop.books().finalize_sale(&bill, PayMethod::Cash, Some(&d5), None, &actor).unwrap();
+        assert_eq!(sale.total_paise, Money::from_rupees(250).paise());
+        assert!(shop.books().running_order(&d5).unwrap().is_none());
+    }
 }

@@ -211,6 +211,8 @@ sms_local_forgotten	SMS phone hreh a ni. Message queue-ah a awm ang.
 sms_local_bad_code	SMS Gateway atanga code number 6 ziak rawh
 sms_local_busy	Phone zawn sa a ni
 sms_local_not_allowed	SMS zawmna thlak theih a ni lo
+sms_local_not_answering	Phone hian {time} atang khan a chhang lo. SMS queue-ah a awm ang: phone hi dawr Wi-Fi-ah SMS Gateway hawng chungin dah rawh. Tunah address dang a neih chuan, «Phone hreh rawh» la, zawm leh rawh.
+sms_local_refused	Phone hian he till hi a pawm tawh lo (SMS Gateway install nawn a ni, emaw chutah he till hi paih a ni). SMS queue-ah a awm ang: «Phone hreh rawh» la, zawm leh rawh.
 whatsapp_cloud_help	Nangma Meta WhatsApp Cloud API hmang rawh. whatsapp_business_messaging nei System User token siam rawh (dashboard-a token rei lo te chu an tawp ṭhin). Thu hriatte hi he Server-ah chauh a awm — dawhkan dangah a awm ngai lo. “Pawm a ni” tih awmzia chu Meta-in dilna a la tihna a ni a, khualin a dawng tihna a ni lo.
 whatsapp_phone_id_ph	Phone number ID
 whatsapp_token_ph	Access token (vawn reng tur chuan ruak in dah rawh)
@@ -773,7 +775,7 @@ cloud_forgot	Password i theihnghilh em?
 cloud_signing_in	Lut mek…
 cloud_sending_reset	Reset link thawn mek…
 cloud_forgot_sent	Chu email hian account a neih chuan, reset link a lo kal mek.
-cloud_welcome	{user} · {plan} angin i lut tawh
+cloud_signed_in_as	{user} angin i lut tawh
 cloud_created	Account siam a ni. I theih hunah i email en la, enfiah rawh.
 cloud_cancel	Tihbo
 cloud_phone_ph	Ram code nen phone (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Thil ziak emaw thlang hmasa rawh
 msg_several_items_called	"{name}" tih hming pu thil pakhat aia tam a awm — list atangin thlang rawh.
 msg_pick_item_first	Thil thlang hmasa rawh
 msg_item_no_longer_on_order	Chu thil chu order-ah a awm tawh lo
+msg_table_order_changed	He dawhkan order hi a danglam tawh — en fiah hmasa rawh, chuan «Pek la»
+msg_cloud_delete_pending	Cloud backup hi la tihbo a ni lo ({why}). Tihbo a nih hma chu cloud sync a thi reng ang; Khaynjo-in a la tum zel ang.
+msg_cloud_sign_in_ended	I Khaynjo cloud lutna a tawp tawh, chuvangin he dawr hian backup a siam lo. Remkhawh → I Khaynjo account-ah lut leh rawh.
 msg_no_table_named	"{name}" tih hming pu dawhkan a awm lo
 msg_cancelled_no_slip	{item} tihbo a ni — «Buh chhumna» screen-ah a lang; KOT print mahni tih thih a nih avangin tihbo lehkha a awm lo
 msg_cancelled_slip	{item} tihbo a ni — buh chhumna hian tihbo lehkha a dawng ang

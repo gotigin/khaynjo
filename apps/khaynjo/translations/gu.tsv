@@ -211,6 +211,8 @@ sms_local_forgotten	SMS ફોન ભૂલાયો. સંદેશા કત�
 sms_local_bad_code	SMS Gatewayનો 6 અંકનો કોડ લખો
 sms_local_busy	ફોન પહેલેથી શોધાય છે
 sms_local_not_allowed	SMS જોડાણ બદલવાની છૂટ નથી
+sms_local_not_answering	ફોને {time}થી જવાબ આપ્યો નથી. SMS કતારમાં રહે છે: SMS Gateway ખુલ્લું રાખીને ફોનને દુકાનના Wi-Fi પર રાખો. જો હવે તેનું સરનામું બીજું હોય, તો «ફોન ભૂલી જાઓ» દબાવો અને ફરી જોડો.
+sms_local_refused	ફોન હવે આ ટિલ સ્વીકારતો નથી (SMS Gateway ફરી ઇન્સ્ટોલ થયું, અથવા ત્યાં આ ટિલ દૂર કરાયું). SMS કતારમાં રહે છે: «ફોન ભૂલી જાઓ» દબાવો અને ફરી જોડો.
 whatsapp_cloud_help	તમારું પોતાનું Meta WhatsApp Cloud API વાપરો. whatsapp_business_messaging વાળો System User ટોકન બનાવો (ડૅશબોર્ડના કામચલાઉ ટોકનની મુદત પૂરી થઈ જાય છે). આ માહિતી ફક્ત આ સર્વર પર જ રહે છે — વધારાના ટિલ પર ક્યારેય નહીં. “સ્વીકાર્યું” એટલે Meta એ વિનંતી લીધી, મહેમાનને સંદેશ મળ્યો એમ નહીં.
 whatsapp_phone_id_ph	ફોન નંબર ID
 whatsapp_token_ph	ઍક્સેસ ટોકન (એ જ રાખવા ખાલી છોડો)
@@ -773,7 +775,7 @@ cloud_forgot	પાસવર્ડ ભૂલી ગયા છો?
 cloud_signing_in	સાઇન ઇન કરી રહ્યાં છીએ...
 cloud_sending_reset	રીસેટ લિંક મોકલી રહ્યું છે...
 cloud_forgot_sent	જો તે ઇમેઇલમાં એકાઉન્ટ છે, તો રીસેટ લિંક માર્ગ પર છે.
-cloud_welcome	{user} · {plan} તરીકે સાઇન ઇન કર્યું
+cloud_signed_in_as	{user} તરીકે સાઇન ઇન કર્યું
 cloud_created	એકાઉન્ટ બનાવ્યું. તમે ક્યારે કરી શકો તે ચકાસવા માટે તમારું ઇમેઇલ તપાસો.
 cloud_cancel	રદ કરો
 cloud_phone_ph	દેશ કોડ સાથે ફોન (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	પહેલાં આઇટમ લખો અથવા પ
 msg_several_items_called	“{name}” નામની એકથી વધુ આઇટમ છે — યાદીમાંથી પસંદ કરો.
 msg_pick_item_first	પહેલાં આઇટમ પસંદ કરો
 msg_item_no_longer_on_order	એ આઇટમ હવે ઑર્ડરમાં નથી
+msg_table_order_changed	આ ટેબલનો ઑર્ડર બદલાઈ ગયો છે — તપાસી લો, પછી «ચુકવણી લો»
+msg_cloud_delete_pending	ક્લાઉડ બેકઅપ હજી કાઢી નખાયું નથી ({why}). તે કાઢી નખાય ત્યાં સુધી ક્લાઉડ સિંક બંધ રહેશે; ખાયંજો પ્રયાસ ચાલુ રાખે છે.
+msg_cloud_sign_in_ended	તમારું ખાયંજો ક્લાઉડ સાઇન ઇન પૂરું થયું છે, તેથી આ દુકાનનો બેકઅપ થતો નથી. ફરી સાઇન ઇન કરો: સેટિંગ્સ → ખાયંજો ખાતું.
 msg_no_table_named	“{name}” નામનું કોઈ ટેબલ નથી
 msg_cancelled_no_slip	{item} રદ — «રસોડું» સ્ક્રીન પર દેખાશે; KOT ઓટો-પ્રિન્ટ બંધ છે, એટલે રદ સ્લિપ નહીં છપાય
 msg_cancelled_slip	{item} રદ — રસોડાને રદ સ્લિપ મળશે

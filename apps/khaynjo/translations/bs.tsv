@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefon je zaboravljen. Poruke ostaju u redu.
 sms_local_bad_code	Unesite 6-cifreni kod iz SMS Gateway
 sms_local_busy	Telefon se već traži
 sms_local_not_allowed	Nije dozvoljeno mijenjati SMS uparivanje
+sms_local_not_answering	Telefon nije odgovorio od {time}. SMS ostaje u redu: držite telefon na Wi-Fi mreži radnje s otvorenim SMS Gateway. Ako sada ima drugu adresu, dodirnite «Zaboravi telefon» i ponovo ga uparite.
+sms_local_refused	Telefon više ne prihvata ovu kasu (SMS Gateway je ponovo instaliran ili je ova kasa tamo uklonjena). SMS ostaje u redu: dodirnite «Zaboravi telefon» i ponovo ga uparite.
 whatsapp_cloud_help	Koristite vlastiti Meta WhatsApp Cloud API. Napravite System User token s whatsapp_business_messaging (privremeni tokeni s kontrolne ploče ističu). Podaci ostaju samo na ovom Serveru — nikad na dodatnim kasama. „Prihvaćeno” znači da je Meta preuzela zahtjev, a ne da ga je gost primio.
 whatsapp_phone_id_ph	ID broja telefona
 whatsapp_token_ph	Pristupni token (ostavite prazno da ostane isti)
@@ -773,7 +775,7 @@ cloud_forgot	Zaboravili ste lozinku?
 cloud_signing_in	Prijava…
 cloud_sending_reset	Slanje linka za resetiranje…
 cloud_forgot_sent	Ako ta e-pošta ima nalog, veza za resetovanje je na putu.
-cloud_welcome	Prijavljen kao {user} · {plan}
+cloud_signed_in_as	Prijavljen kao {user}
 cloud_created	Račun kreiran. Provjerite svoju e-poštu da potvrdite kada budete mogli.
 cloud_cancel	Otkaži
 cloud_phone_ph	Telefon s pozivnim brojem (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Prvo upišite ili odaberite stavku
 msg_several_items_called	Više stavki se zove „{name}” — odaberite pravu sa spiska.
 msg_pick_item_first	Prvo odaberite stavku
 msg_item_no_longer_on_order	Te stavke više nema u narudžbi
+msg_table_order_changed	Narudžba ovog stola je promijenjena — provjerite je, pa dodirnite «Naplati»
+msg_cloud_delete_pending	Rezervna kopija u oblaku još nije izbrisana ({why}). Sinhronizacija s oblakom ostaje isključena dok se ne izbriše; Khaynjo nastavlja pokušavati.
+msg_cloud_sign_in_ended	Vaša prijava na Khaynjo oblak je završena, pa ova radnja ne pravi rezervne kopije. Ponovo se prijavite: Podešavanja → Khaynjo račun.
 msg_no_table_named	Nema stola sa imenom „{name}”
 msg_cancelled_no_slip	Otkazano: {item} — vidljivo na ekranu «Kuhinja»; automatska štampa KOT-a je isključena, pa nema listića otkaza
 msg_cancelled_slip	Otkazano: {item} — kuhinja dobija listić otkaza

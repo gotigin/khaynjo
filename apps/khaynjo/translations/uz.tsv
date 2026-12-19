@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefoni unutildi. Xabarlar navbatda qoladi.
 sms_local_bad_code	SMS Gateway dagi 6 raqamli kodni yozing
 sms_local_busy	Telefon allaqachon qidirilmoqda
 sms_local_not_allowed	SMS ulanishini o'zgartirish mumkin emas
+sms_local_not_answering	Telefon {time}dan beri javob bermadi. SMS navbatda qoladi: telefonni doʻkon Wi-Fi tarmogʻida SMS Gateway ochiq holda tuting. Agar hozir boshqa manzili boʻlsa, «Telefonni unutish» ni bosing va uni qayta ulang.
+sms_local_refused	Telefon endi bu kassani qabul qilmaydi (SMS Gateway qayta oʻrnatilgan yoki bu kassa u yerda oʻchirilgan). SMS navbatda qoladi: «Telefonni unutish» ni bosing va uni qayta ulang.
 whatsapp_cloud_help	Oʻzingizning Meta WhatsApp Cloud API’ingizdan foydalaning. whatsapp_business_messaging bilan System User tokenini yarating (boshqaruv panelidagi vaqtinchalik tokenlar muddati tugaydi). Maʼlumotlar faqat shu Serverda qoladi — qoʻshimcha kassalarda hech qachon emas. “Qabul qilindi” degani Meta soʻrovni oldi, mehmon uni oldi degani emas.
 whatsapp_phone_id_ph	Telefon raqami ID
 whatsapp_token_ph	Kirish tokeni (saqlab qolish uchun boʻsh qoldiring)
@@ -773,7 +775,7 @@ cloud_forgot	Parolni unutdingizmi?
 cloud_signing_in	Kirilmoqda…
 cloud_sending_reset	Qayta o‘rnatish havolasi yuborilmoqda…
 cloud_forgot_sent	Agar o‘sha pochta hisobga ega bo‘lsa, qayta o‘rnatish havolasi yo‘lda.
-cloud_welcome	{user} sifatida kirdingiz · {plan}
+cloud_signed_in_as	{user} sifatida kirdingiz
 cloud_created	Hisob yaratildi. Tasdiqlash uchun pochtani tekshiring.
 cloud_cancel	Bekor qilish
 cloud_phone_ph	Mamlakat kodi bilan telefon (+91…)
@@ -1441,6 +1443,9 @@ msg_type_or_pick_item	Avval mahsulotni yozing yoki tanlang
 msg_several_items_called	«{name}» nomli bir nechta mahsulot bor — roʻyxatdan tanlang.
 msg_pick_item_first	Avval mahsulotni tanlang
 msg_item_no_longer_on_order	Bu mahsulot endi buyurtmada yoʻq
+msg_table_order_changed	Bu stolning buyurtmasi oʻzgardi — uni tekshiring, soʻng «Toʻlov qabul qilish»
+msg_cloud_delete_pending	Bulutdagi zaxira nusxa hali oʻchirilmadi ({why}). U oʻchirilmaguncha bulut sinxronlash toʻxtab turadi; Khaynjo urinishda davom etadi.
+msg_cloud_sign_in_ended	Khaynjo bulutiga kirishingiz tugadi, shuning uchun bu doʻkon zaxira nusxa olmayapti. Sozlamalar → Khaynjo hisobi boʻlimida qayta kiring.
 msg_no_table_named	«{name}» nomli stol yoʻq
 msg_cancelled_no_slip	{item} bekor qilindi — Oshxona ekranida; KOT avto chop etish oʻchiq, shuning uchun bekor varaq yoʻq
 msg_cancelled_slip	{item} bekor qilindi — oshxona bekor varaq oladi
