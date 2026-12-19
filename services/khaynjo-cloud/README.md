@@ -161,7 +161,10 @@ None of this ever reaches the till: local and LAN work the same, paid or not.
   without `steal`. Its own lease is extended and a free one is taken. A lease
   of another device that counts is left alone: a device given or stealing
   the lease while the push ran keeps it. The answer is `accepted`,
-  `duplicates`, `quarantined` and `head_seq`.
+  `duplicates`, `quarantined`, `quarantined_ids` and `head_seq`.
+  `quarantined_ids` names each quarantined event id as the till sent it, so
+  the till can set those changes aside and mark the rest of its batch sent
+  (with counts alone it kept the whole batch and sent it again every round).
 - **Destroy** (`DELETE /v1/sync/books/{books_id}`) takes its turn the same
   way (503 `shop_busy` after 5 s). It empties the cloud copy in one
   transaction: events, quarantine, leases, and the devices that were not

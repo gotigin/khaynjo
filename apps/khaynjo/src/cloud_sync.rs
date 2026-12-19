@@ -4,6 +4,10 @@
 //! - Empty local never uploads over non-empty cloud.
 //! - Push and pull both run (mutual incompleteness is normal).
 //! - Freshness never claims "up to date" while unsent or unapplied &gt; 0.
+//! - A change the cloud sets aside (quarantines) is held on the till, said,
+//!   and never holds back newer changes ([`settle_push`]).
+
+use std::collections::HashSet;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -55,6 +59,9 @@ pub struct CatchUpReport {
     pub pushed: usize,
     pub push_duplicates: usize,
     pub push_quarantined: usize,
+    /// Changes of this push the cloud set aside and the till now holds
+    /// ([`settle_push`]). Said once, when it happens.
+    pub push_held: usize,
     pub pulled: usize,
     pub applied: usize,
     pub head_seq: i64,
@@ -290,14 +297,48 @@ fn push_outbox(
     report.push_duplicates = result.duplicates;
     report.push_quarantined = result.quarantined;
     report.head_seq = result.head_seq;
-    // Only clear outbox when every row landed (accepted or duplicate).
-    // Quarantined rows stay pending so we never drop customer money events.
-    if result.quarantined == 0 && result.accepted + result.duplicates == events.len() {
-        for id in &ids {
+    report.push_held = settle_push(store, &ids, &result)?;
+    Ok(())
+}
+
+/// Settle the outbox rows `ids` the cloud just answered for. Every row
+/// stored (accepted, or a duplicate of what it holds): all are sent. Some
+/// set aside (quarantined) and named in `quarantined_ids`: those are held on
+/// the till ([`crate::store::OUTBOX_HELD`], kept in the books, never marked
+/// backed up) and the rest are sent — so one change the cloud will not take
+/// no longer stops every newer change from backing up. An answer that does
+/// not account for each row (a cloud that does not name what it set aside)
+/// leaves the whole batch pending, to be pushed again, as before.
+/// Returns how many rows were held.
+fn settle_push(store: &Store, ids: &[String], result: &PushResult) -> Result<usize, String> {
+    let landed = result.accepted + result.duplicates;
+    if result.quarantined == 0 {
+        if landed == ids.len() {
+            store.in_transaction(|| ids.iter().try_for_each(|id| store.mark_outbox_synced(id)))?;
+        }
+        return Ok(0);
+    }
+    let named: HashSet<&str> = result.quarantined_ids.iter().map(String::as_str).collect();
+    let in_batch: HashSet<&str> = ids.iter().map(String::as_str).collect();
+    let accounted = landed + result.quarantined == ids.len()
+        && named.len() == result.quarantined
+        && result.quarantined_ids.len() == result.quarantined
+        && named.is_subset(&in_batch);
+    if !accounted {
+        return Ok(0);
+    }
+    store.in_transaction(|| {
+        for id in ids.iter().filter(|id| !named.contains(id.as_str())) {
             store.mark_outbox_synced(id)?;
         }
-    }
-    Ok(())
+        store.hold_outbox_rows(&result.quarantined_ids)
+    })
+}
+
+/// The line while the till holds changes the cloud set aside
+/// (`msg_cloud_changes_held`).
+pub fn changes_held_message(n: i64) -> String {
+    format!("{n} change(s) could not be backed up: Khaynjo Cloud set them aside. They stay on this device; newer changes back up as usual.")
 }
 
 /// The message while a "Delete cloud too" wipe waits for the cloud
@@ -380,6 +421,9 @@ pub struct SyncStatusView {
     pub unsent: i64,
     pub unapplied: i64,
     pub pull_cursor: i64,
+    /// Changes the cloud set aside, held on this till.
+    #[serde(default)]
+    pub held: i64,
     pub claim_up_to_date: bool,
     pub note: String,
 }
@@ -395,6 +439,9 @@ impl SyncStatusView {
             } else {
                 "Sync paused after wipe — Restore or Start fresh in Backup.".into()
             }
+        } else if f.held_outbox > 0 {
+            // Lasting, and never "Caught up": these changes are not backed up.
+            changes_held_message(f.held_outbox)
         } else if claim {
             "Caught up with cloud.".into()
         } else if f.unsent_outbox > 0 && f.unapplied_inbox > 0 {
@@ -414,6 +461,7 @@ impl SyncStatusView {
             unsent: f.unsent_outbox,
             unapplied: f.unapplied_inbox,
             pull_cursor: f.pull_cursor,
+            held: f.held_outbox,
             claim_up_to_date: claim,
             note,
         })
@@ -587,6 +635,151 @@ mod not_entitled_tests {
     }
 }
 
+/// One change the cloud will not take (it quarantines it) used to keep the
+/// whole batch pending: every round pushed the same 100 oldest changes
+/// again, and nothing newer was ever backed up (W22).
+#[cfg(test)]
+mod held_change_tests {
+    use super::*;
+    use crate::domain::{Cart, Money, PayMethod, Product};
+
+    struct Books {
+        store: Store,
+        path: std::path::PathBuf,
+        sale_id: String,
+    }
+
+    impl Drop for Books {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_file(&self.path);
+        }
+    }
+
+    /// Books with one sale (its `sale.finalize`) and two more changes waiting.
+    fn books() -> Books {
+        let path = crate::test_dirs::run_root()
+            .join(format!("khaynjo-held-{}.sqlite3", crate::domain::new_id()));
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store.upsert_product(&Product::new_basic("idli", "Idli", Money::from_rupees(40))).unwrap();
+        let idli = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&idli);
+        let sale = store.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
+        store.enqueue_outbox("day.note", r#"{"n":1}"#).unwrap();
+        store.enqueue_outbox("day.note", r#"{"n":2}"#).unwrap();
+        Books { store, path, sale_id: sale.id }
+    }
+
+    fn pending(store: &Store) -> Vec<String> {
+        store.list_pending_outbox(100).unwrap().into_iter().map(|(id, ..)| id).collect()
+    }
+
+    fn sale_finalize(store: &Store) -> String {
+        store
+            .list_pending_outbox(100)
+            .unwrap()
+            .into_iter()
+            .find(|(_, _, ty, _)| ty == "sale.finalize")
+            .map(|(id, ..)| id)
+            .expect("the sale's change waits")
+    }
+
+    fn answer(accepted: usize, duplicates: usize, held: &[&str]) -> PushResult {
+        PushResult {
+            accepted,
+            duplicates,
+            quarantined: held.len(),
+            quarantined_ids: held.iter().map(|s| s.to_string()).collect(),
+            head_seq: 7,
+        }
+    }
+
+    #[test]
+    fn a_change_the_cloud_sets_aside_is_held_and_newer_changes_back_up() {
+        let b = books();
+        let store = &b.store;
+        let batch = pending(store);
+        assert!(batch.len() >= 3, "{batch:?}");
+        let sale = sale_finalize(store);
+
+        // The cloud set the sale's change aside and stored the rest.
+        let held = settle_push(store, &batch, &answer(batch.len() - 1, 0, &[&sale])).unwrap();
+        assert_eq!(held, 1);
+        assert!(pending(store).is_empty(), "the batch would be pushed again: {:?}", pending(store));
+        assert_eq!(store.held_outbox_count().unwrap(), 1);
+        // Held, not backed up: the sale has no cloud time, and the till
+        // does not say it is caught up.
+        let sale_row = store.get_sale(&b.sale_id).unwrap().unwrap();
+        assert!(sale_row.server_at.is_empty(), "a held sale reads as backed up: {}", sale_row.server_at);
+        let view = SyncStatusView::from_store(store).unwrap();
+        assert!(!view.claim_up_to_date);
+        assert_eq!((view.unsent, view.held), (0, 1));
+        assert_eq!(view.note, changes_held_message(1));
+
+        // A newer change is the only one the next round sends.
+        let newer = store.enqueue_outbox("day.note", r#"{"n":3}"#).unwrap();
+        assert_eq!(pending(store), vec![newer.clone()]);
+        assert_eq!(settle_push(store, &[newer], &answer(1, 0, &[])).unwrap(), 0);
+        assert!(pending(store).is_empty());
+        // Still held, and still said.
+        assert_eq!(store.held_outbox_count().unwrap(), 1);
+        assert_eq!(SyncStatusView::from_store(store).unwrap().note, changes_held_message(1));
+        // Holding again changes nothing; a change already sent is not held.
+        assert_eq!(store.hold_outbox_rows(&[sale.clone(), batch[0].clone()]).unwrap(), 0);
+        assert_eq!(store.held_outbox_count().unwrap(), 1);
+    }
+
+    #[test]
+    fn an_answer_that_does_not_name_each_set_aside_change_keeps_the_batch() {
+        let b = books();
+        let store = &b.store;
+        let batch = pending(store);
+        let n = batch.len();
+        let sale = sale_finalize(store);
+        let stranger = crate::domain::new_id();
+        let refusals = [
+            // A cloud from before `quarantined_ids` names none.
+            PushResult { quarantined_ids: Vec::new(), ..answer(n - 1, 0, &[&sale]) },
+            // It names a change this batch did not send.
+            answer(n - 1, 0, &[&stranger]),
+            // Its counts leave a change unaccounted for.
+            answer(n - 2, 0, &[&sale]),
+            // It names one change twice.
+            answer(n - 2, 0, &[&sale, &sale]),
+            // It names fewer changes than it counts.
+            PushResult { quarantined: 2, ..answer(n - 2, 0, &[&sale]) },
+            // Nothing set aside, but not every change stored.
+            answer(n - 1, 0, &[]),
+        ];
+        for result in refusals {
+            assert_eq!(settle_push(store, &batch, &result).unwrap(), 0, "{result:?}");
+            assert_eq!(pending(store), batch, "{result:?}");
+            assert_eq!(store.held_outbox_count().unwrap(), 0, "{result:?}");
+        }
+        // Every change stored (some already there): all sent, caught up.
+        assert_eq!(settle_push(store, &batch, &answer(n - 1, 1, &[])).unwrap(), 0);
+        assert!(pending(store).is_empty());
+        let view = SyncStatusView::from_store(store).unwrap();
+        assert!(view.claim_up_to_date, "{view:?}");
+        assert_eq!(view.note, "Caught up with cloud.");
+        let sale_row = store.get_sale(&b.sale_id).unwrap().unwrap();
+        assert!(!sale_row.server_at.is_empty(), "a sent sale gets its cloud time");
+    }
+
+    /// The line reads in the person's language and is a warning that stays
+    /// (red), not a passing note.
+    #[test]
+    fn the_held_line_reads_in_the_persons_language() {
+        let msg = changes_held_message(3);
+        let shown = crate::locale::shown_message("hi", &msg);
+        assert_eq!(shown.english, msg);
+        assert_eq!(shown.text, crate::locale::t("hi", "msg_cloud_changes_held").replace("{n}", "3"));
+        assert_ne!(shown.text, msg, "left in English");
+        assert_eq!(crate::snack::classify(&shown.english), crate::snack::SnackKind::Error);
+    }
+}
+
 /// The app's sync round against a real (local) cloud API — the two ends
 /// talking over HTTP, not each against its own idea of the other.
 ///
@@ -685,6 +878,63 @@ mod local_cloud_tests {
         let stranger = format!("dev:stranger-{n}:stranger-{n}@example.test");
         let err = cloud_api::sync_ensure_book(&stranger, &books_id, None).expect_err("another account took the shop");
         assert_eq!(err.http, 409);
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// A change the cloud will not store (here one with no event type) is
+    /// set aside by the cloud and held by the till; everything else in the
+    /// batch, and every newer change, still backs up (W22). Before, the
+    /// batch stayed pending and was pushed again every round, for good.
+    #[test]
+    #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
+    fn a_change_the_cloud_will_not_take_does_not_stop_backup() {
+        local_api();
+        let n = nanos();
+        let token = format!("dev:held-{n}:held-{n}@example.test");
+        let path = crate::test_dirs::run_root().join(format!("khaynjo-cloud-held-{n}.sqlite3"));
+        let store = Store::open_path(&path).unwrap();
+        store
+            .upsert_product(&Product::new_basic(format!("vada-{n}"), "Vada", Money::from_rupees(30)))
+            .unwrap();
+        let books_id = store.books_id().unwrap();
+        bilateral_catch_up(&store, &token, true, false).expect("the shop is known to the cloud");
+        let checkout =
+            cloud_api::start_checkout_configure(&token, "live_cloud", "mock", Some(10), Some(2.5), Some(&books_id))
+                .expect("a checkout for this shop");
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
+
+        let bad = store.enqueue_outbox("", "{}").unwrap();
+        let waiting: Vec<String> = store.list_pending_outbox(100).unwrap().into_iter().map(|(id, ..)| id).collect();
+        assert!(waiting.len() >= 2 && waiting.contains(&bad), "{waiting:?}");
+        let round = bilateral_catch_up(&store, &token, true, false).expect("a paid shop syncs");
+        assert_eq!((round.push_quarantined, round.push_held), (1, 1), "{round:?}");
+        assert_eq!(round.pushed + round.push_duplicates, waiting.len() - 1, "{round:?}");
+        let f = store.sync_freshness().unwrap();
+        assert_eq!((f.unsent_outbox, f.held_outbox), (0, 1), "the batch is still pending");
+        assert!(!f.fully_caught_up, "a held change reads as backed up");
+
+        // A newer change backs up on the next round; the held one is not sent again.
+        let mut renamed = store.list_products(false).unwrap().remove(0);
+        renamed.name = "Medu vada".into();
+        store.upsert_product(&renamed).unwrap();
+        let newer: Vec<String> = store.list_pending_outbox(100).unwrap().into_iter().map(|(id, ..)| id).collect();
+        assert!(!newer.is_empty() && !newer.contains(&bad));
+        let next = bilateral_catch_up(&store, &token, true, false).expect("the next round");
+        assert_eq!((next.push_quarantined, next.push_held), (0, 0), "{next:?}");
+        assert_eq!(next.pushed, newer.len(), "{next:?}");
+        assert_eq!(store.sync_freshness().unwrap().held_outbox, 1);
+
+        // The cloud's diary has every change but the held one.
+        let diary: Vec<String> = cloud_api::sync_pull_events(&token, &books_id, 0, 500)
+            .expect("the owner reads the diary")
+            .events
+            .into_iter()
+            .map(|e| e.event_id)
+            .collect();
+        for id in waiting.iter().chain(&newer).filter(|id| **id != bad) {
+            assert!(diary.contains(id), "{id} is not backed up");
+        }
+        assert!(!diary.contains(&bad));
         let _ = std::fs::remove_file(path);
     }
 

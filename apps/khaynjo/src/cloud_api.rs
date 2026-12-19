@@ -398,6 +398,11 @@ pub struct PushResult {
     pub accepted: usize,
     pub duplicates: usize,
     pub quarantined: usize,
+    /// The event ids the cloud set aside (quarantined), as this till sent
+    /// them. Empty from a cloud older than the field: then the till cannot
+    /// tell which change was refused.
+    #[serde(default)]
+    pub quarantined_ids: Vec<String>,
     pub head_seq: i64,
 }
 

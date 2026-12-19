@@ -204,6 +204,8 @@ pub struct SyncFreshness {
     pub device_id: String,
     pub unsent_outbox: i64,
     pub unapplied_inbox: i64,
+    /// Changes the cloud set aside ([`OUTBOX_HELD`]): never backed up.
+    pub held_outbox: i64,
     pub pull_cursor: i64,
     pub fully_caught_up: bool,
     /// Sync pull/apply paused (Backup policy 1 or silent duress).
@@ -257,6 +259,12 @@ impl CloudWipePolicy {
 /// Pause reason while a "Delete cloud too" wipe waits for the cloud to
 /// delete the shop's copy (`Store::finish_cloud_delete`).
 pub const CLOUD_DELETE_PENDING: &str = "cloud_delete";
+
+/// `sync_outbox.synced_at` of a change the cloud set aside (quarantined),
+/// followed by when: `held:<rfc3339>`. Not pending (it is not pushed again,
+/// so newer changes go on backing up), not backed up (no `server_at`, and
+/// the till does not say "Caught up"). The change itself stays in the books.
+pub const OUTBOX_HELD: &str = "held:";
 
 /// Follow-up after an intentional trading wipe (never used by duress).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -8163,6 +8171,36 @@ impl Store {
         Ok(())
     }
 
+    /// Set aside pending outbox rows the cloud would not take
+    /// ([`OUTBOX_HELD`]): they are not pushed again, so they no longer hold
+    /// back newer changes. Not marked backed up — no `server_at` stamp. A row
+    /// already sent or held is left as it is. Returns how many were held.
+    pub fn hold_outbox_rows(&self, ids: &[String]) -> Result<usize, String> {
+        let held = format!("{OUTBOX_HELD}{}", Local::now().to_rfc3339());
+        let mut n = 0;
+        for id in ids {
+            n += self
+                .conn
+                .execute(
+                    "UPDATE sync_outbox SET synced_at = ?1 WHERE id = ?2 AND synced_at = ''",
+                    params![held, id],
+                )
+                .map_err(|e| e.to_string())?;
+        }
+        Ok(n)
+    }
+
+    /// Outbox rows the cloud set aside ([`OUTBOX_HELD`]).
+    pub fn held_outbox_count(&self) -> Result<i64, String> {
+        self.conn
+            .query_row(
+                "SELECT COUNT(*) FROM sync_outbox WHERE synced_at LIKE ?1",
+                params![format!("{OUTBOX_HELD}%")],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())
+    }
+
     /// Persist a pulled cloud event (idempotent on event_id).
     pub fn upsert_sync_inbox(&self, ev: SyncInboxEvent<'_>) -> Result<(), String> {
         self.conn
@@ -8437,13 +8475,15 @@ impl Store {
             )
             .map_err(|e| e.to_string())?;
         let paused = self.cloud_sync_paused()?;
+        let held = self.held_outbox_count()?;
         Ok(SyncFreshness {
             books_id: self.books_id()?,
             device_id: self.device_id()?,
             unsent_outbox: unsent,
             unapplied_inbox: unapplied,
+            held_outbox: held,
             pull_cursor: self.cloud_pull_cursor()?,
-            fully_caught_up: !paused && unsent == 0 && unapplied == 0,
+            fully_caught_up: !paused && unsent == 0 && unapplied == 0 && held == 0,
             paused,
         })
     }

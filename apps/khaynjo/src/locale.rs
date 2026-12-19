@@ -2075,6 +2075,7 @@ fn en(key: &str) -> String {
         "msg_table_order_changed" => "This table's order has changed — check it, then Take payment",
         "msg_cloud_delete_pending" => "The cloud backup is not deleted yet ({why}). Cloud sync stays off until it is; Khaynjo keeps trying.",
         "msg_cloud_sign_in_ended" => "Your Khaynjo Cloud sign-in has ended, so this shop is not backing up. Sign in again in Settings → Khaynjo account.",
+        "msg_cloud_changes_held" => "{n} change(s) could not be backed up: Khaynjo Cloud set them aside. They stay on this device; newer changes back up as usual.",
         "msg_no_table_named" => "No table named \"{name}\"",
         "msg_cancelled_no_slip" => "{item} cancelled — on the Kitchen screen; KOT auto-print is off, so no cancel slip",
         "msg_cancelled_slip" => "{item} cancelled — the kitchen gets a cancel slip",

@@ -1023,6 +1023,21 @@ fn sale(n: i64) -> Value {
     json!({ "event_id": Uuid::new_v4(), "event_type": "sale.finalize", "payload": { "n": n } })
 }
 
+/// The event ids a push's answer names as quarantined.
+fn held(answer: &Value) -> Vec<String> {
+    answer["quarantined_ids"]
+        .as_array()
+        .unwrap_or_else(|| panic!("no quarantined_ids in {answer}"))
+        .iter()
+        .map(|id| id.as_str().unwrap().to_string())
+        .collect()
+}
+
+/// An event's id as the till sent it.
+fn id_of(event: &Value) -> String {
+    event["event_id"].as_str().unwrap().to_string()
+}
+
 /// A push's answer: accepted, duplicates, quarantined.
 fn counts(answer: &Value) -> (i64, i64, i64) {
     let n = |key: &str| answer[key].as_i64().unwrap_or_else(|| panic!("no {key} in {answer}"));
@@ -1305,6 +1320,8 @@ async fn pg_an_event_that_cannot_be_stored_is_quarantined_and_the_batch_goes_on(
 
     let answer = push(batch.clone()).await;
     assert_eq!(counts(&answer), (3, 0, 2), "{answer}");
+    // Which two, so the till can set them aside and mark the rest sent.
+    assert_eq!(held(&answer), vec![id_of(&batch[1]), id_of(&batch[3])]);
     let (events, head) = diary(api, shop).await;
     assert_eq!(events, 3, "the events around the ones that failed were not stored");
     assert_eq!(answer["head_seq"], json!(head));
@@ -1318,11 +1335,23 @@ async fn pg_an_event_that_cannot_be_stored_is_quarantined_and_the_batch_goes_on(
     assert_eq!(reasons().await, vec!["insert_failed".to_string()], "the copy that can be kept is in quarantine");
 
     // The same batch again: three duplicates, the same two quarantined.
-    assert_eq!(counts(&push(batch).await), (0, 3, 2));
+    let again = push(batch.clone()).await;
+    assert_eq!(counts(&again), (0, 3, 2));
+    assert_eq!(held(&again), vec![id_of(&batch[1]), id_of(&batch[3])]);
     // An event id the diary holds, with another payload: quarantined, the first write kept.
     let mut changed = first.clone();
     changed["payload"] = json!({ "n": 99 });
-    assert_eq!(counts(&push(vec![changed, sale(6)]).await), (1, 0, 1));
+    let mismatch = push(vec![changed, sale(6)]).await;
+    assert_eq!(counts(&mismatch), (1, 0, 1));
+    assert_eq!(held(&mismatch), vec![id_of(&first)]);
+    // An id that is not a uuid, or no event type: named as the till sent them.
+    let odd = json!({ "event_id": " not-a-uuid ", "event_type": "sale.finalize", "payload": { "n": 7 } });
+    let untyped = json!({ "event_id": Uuid::new_v4(), "event_type": " ", "payload": { "n": 8 } });
+    let answer = push(vec![odd, untyped.clone(), sale(9)]).await;
+    assert_eq!(counts(&answer), (1, 0, 2));
+    assert_eq!(held(&answer), vec![" not-a-uuid ".to_string(), id_of(&untyped)]);
+    // Nothing held: the list is there, empty.
+    assert!(held(&push(vec![sale(10)]).await).is_empty());
     let kept: Value = sqlx::query_scalar("SELECT payload_json FROM book_events WHERE books_id = $1 AND event_id = $2")
         .bind(shop)
         .bind(Uuid::parse_str(first["event_id"].as_str().unwrap()).unwrap())
@@ -1331,7 +1360,7 @@ async fn pg_an_event_that_cannot_be_stored_is_quarantined_and_the_batch_goes_on(
         .unwrap();
     assert_eq!(kept, json!({ "n": 1 }));
     assert!(reasons().await.contains(&"payload_mismatch".to_string()));
-    assert_eq!(diary(api, shop).await.0, 4);
+    assert_eq!(diary(api, shop).await.0, 6);
 }
 
 /// Paddle's word that a payment completed activates nothing by itself: only
