@@ -25,7 +25,7 @@ fn books_from_1_0_10() -> (PathBuf, PathBuf) {
     let mut bytes = Vec::new();
     GzDecoder::new(std::fs::File::open(&gz).unwrap()).read_to_end(&mut bytes).unwrap();
     assert_eq!(hex::encode(Sha256::digest(&bytes)), FIXTURE_SHA256, "the 1.0.10 fixture was changed");
-    let dir = std::env::temp_dir().join(format!("khaynjo-1.0.10-{}", new_id()));
+    let dir = kumkaj_khaynjo::test_dirs::run_root().join(format!("khaynjo-1.0.10-{}", new_id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("books.sqlite3");
     std::fs::write(&path, bytes).unwrap();
@@ -140,7 +140,7 @@ fn books_written_by_1_0_10_open_whole_and_keep_trading() {
 
     // The upgraded books, opened as a new process would (a copy at a path this
     // process never opened): nothing more to upgrade, nothing to snapshot.
-    let dir2 = std::env::temp_dir().join(format!("khaynjo-1.0.10-again-{}", new_id()));
+    let dir2 = kumkaj_khaynjo::test_dirs::run_root().join(format!("khaynjo-1.0.10-again-{}", new_id()));
     std::fs::create_dir_all(&dir2).unwrap();
     for ext in ["", "-wal", "-shm"] {
         let from = PathBuf::from(format!("{}{ext}", path.display()));
