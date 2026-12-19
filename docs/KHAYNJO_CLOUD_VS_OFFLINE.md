@@ -31,7 +31,7 @@ Owner chooses what **intentional** local wipe does with cloud:
 | --- | --- | --- |
 | **1 — Pause** (default) | Wipe local; pause sync | Kept. Later: Restore or Start fresh |
 | **2 — Auto-restore** | Wipe local | Kept. Next catch-up pulls history back |
-| **3 — Delete cloud too** | Wipe local after typed confirm | This `books_id` diary deleted (typed confirm every time) |
+| **3 — Delete cloud too** | Wipe local after typed confirm; sync stays off until the cloud has deleted the diary (retried every round; the till says it waits) | This `books_id` diary deleted (typed confirm every time) |
 
 Start fresh shop (new `books_id`) is separate: old cloud lineage stays under
 the old id.
