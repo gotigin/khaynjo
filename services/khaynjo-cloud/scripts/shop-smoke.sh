@@ -292,17 +292,21 @@ answered "billing is the sandbox mock" 200 "enabled, sandbox, mock among the pro
 needed "the API must run mock billing: BILLING_ENABLED=1 BILLING_MODE=sandbox BILLING_ALLOW_MOCK=1"
 
 call "$A" GET /v1/plans
-answered "the offers on sale" 200 "live_cloud and support_only ready for checkout; no steady / swift / priority" \
-  '([.[] | select(.checkout_ready) | .plan_id] | sort) == ["live_cloud", "support_only"]
-   and ([.[].plan_id] | all(. != "steady" and . != "swift" and . != "priority"))' \
+# Support only is no longer a self-serve offer (live cloud includes support;
+# `pricing.rs`).
+answered "the offers on sale" 200 "only live_cloud ready for checkout; no support_only, no steady / swift / priority" \
+  '([.[] | select(.checkout_ready) | .plan_id]) == ["live_cloud"]
+   and ([.[].plan_id] | all(. != "support_only" and . != "steady" and . != "swift" and . != "priority"))' \
   '[.[] | {plan_id, checkout_ready}]'
 
 call "$A" GET /v1/pricing
 PRICE_20_3=$(jq -r '.floor_paise + 20 * .quota_paise_per_gb + 3 * .speed_paise_per_mbps + .support_paise' <<<"$BODY" 2>/dev/null) || PRICE_20_3=""
 PRICE_MIN=$(field .min_live_total_paise)
-PRICE_SUPPORT=$(field .support_paise)
-answered "the pricing rules" 200 "floor, rates, support and the minimum total" \
-  '[.floor_paise, .quota_paise_per_gb, .speed_paise_per_mbps, .support_paise, .min_live_total_paise] | all(type == "number" and . > 0)' \
+# The floor and support are folded into the unit rates: both read 0, so
+# older breakdowns keep their shape.
+answered "the pricing rules" 200 "rates and the minimum total; floor and support folded in (0)" \
+  '([.quota_paise_per_gb, .speed_paise_per_mbps, .min_live_total_paise] | all(type == "number" and . > 0))
+   and .floor_paise == 0 and .support_paise == 0' \
   '{floor_paise, quota_paise_per_gb, speed_paise_per_mbps, support_paise, min_live_total_paise}'
 needed "prices cannot be checked without the pricing rules"
 
@@ -359,12 +363,15 @@ answered "after all that A1 is still A's, under its own name, with nothing bough
 
 # ---------------------------------------------------------------- 4. checkout for one shop
 
-# Made now and left unpaid: the stale checkout of section 6. (It cannot be
-# made later — once A1 has live cloud, support for it is refused as included.)
 call "$A" POST /v1/billing/checkout "$(support_body "$A1")"
-answered "c1: a support-only checkout for A1, left unpaid" 200 "a mock checkout for support_only at the support price" \
-  '.provider == "mock" and .plan_id == "support_only" and (.checkout_id | length) > 0 and .price_inr_paise == ($p | tonumber)' \
-  '{plan_id, price_inr_paise, checkout: .checkout_id[:8]}' --arg p "$PRICE_SUPPORT"
+refused "support only for A1: not sold through self-serve" 400 unknown_offer
+
+# Made now and left unpaid: the stale checkout of section 6 (older than
+# every term A1 is given below).
+call "$A" POST /v1/billing/checkout "$(live_body "$A1" 10 2.5)"
+answered "c1: a live-cloud checkout for A1 at the minimum, left unpaid" 200 "a mock checkout at the minimum, $PRICE_MIN paise" \
+  '.provider == "mock" and .plan_id == "live_cloud" and (.checkout_id | length) > 0 and .price_inr_paise == ($p | tonumber)' \
+  '{plan_id, price_inr_paise, checkout: .checkout_id[:8]}' --arg p "$PRICE_MIN"
 C1=$(field .checkout_id)
 
 call "$A" POST /v1/billing/checkout '{"plan_id":"live_cloud","provider":"mock"}'
@@ -452,9 +459,6 @@ refused "A1: the lease for a device that never registered" 400 device_not_regist
 
 # ---------------------------------------------------------------- 6. a stale checkout
 
-call "$A" POST /v1/billing/checkout "$(support_body "$A1")"
-refused "support-only for A1 now that its live cloud includes support" 400 support_included
-
 call "$A" POST /v1/billing/checkout "$(live_body "$A1" 10 2.5)"
 answered "c2: a second live-cloud checkout for A1 (10 GB, 2.5 Mbps), made after c1" 200 \
   "a mock checkout at the minimum, $PRICE_MIN paise" \
@@ -470,7 +474,7 @@ answered "A1 now runs on c2" 200 "live_cloud, state live, 10 GB" \
 A1_ENDS=$(field .entitlement.ends_at)
 
 call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$C1")"
-answered "c1 (older, support-only) is paid afterwards" 200 "accepted, outcome superseded (paid, nothing changed)" \
+answered "c1 (older than A1's term) is paid afterwards" 200 "accepted, outcome superseded (paid, nothing changed)" \
   '.ok == true and .outcome == "superseded"' '{ok, plan_id, status, outcome}'
 WHAT="c1's row says superseded (a person owes a credit or a refund)"
 if [[ -n "$PSQL" ]]; then
@@ -489,30 +493,22 @@ answered "A1 is still live cloud: the older checkout replaced nothing" 200 \
 call "$A" POST "$(books "$A1" /lease)" "$(device_body "$TILL1")"
 answered "…and A1 still syncs" 200 "the lease, held" '.ok == true' '{ok, holder_device_id}'
 
-# ---------------------------------------------------------------- 7. support only is not live sync
+# ---------------------------------------------------------------- 7. support only is not sold
 
+# Support only stopped being a self-serve offer (live cloud includes
+# support): asking for it buys nothing, and A2 stays a shop with nothing.
 call "$A" POST /v1/billing/checkout "$(support_body "$A2")"
-answered "a support-only checkout for A2" 200 "a mock checkout at the support price, $PRICE_SUPPORT paise" \
-  '.plan_id == "support_only" and (.checkout_id | length) > 0 and .price_inr_paise == ($p | tonumber)' \
-  '{plan_id, price_inr_paise, checkout: .checkout_id[:8]}' --arg p "$PRICE_SUPPORT"
-CS=$(field .checkout_id)
-call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$CS")"
-answered "…is paid" 200 "ok, outcome activated" '.ok == true and .outcome == "activated"' '{ok, plan_id, status, outcome}'
+refused "support only for A2: not sold through self-serve" 400 unknown_offer
 call "$A" GET "$(books "$A2" /pull)"
-refused "A2 (support only): pull" 403 no_live_sync
+refused "A2 (still unpaid): pull" 402 no_entitlement
 call "$A" POST "$(books "$A2" /push)" "$(push_body "$TILL2" "$(new_uuid)")"
-refused "A2 (support only): push" 403 no_live_sync
-call "$A" POST "$(books "$A2" /lease)" "$(device_body "$TILL2")"
-refused "A2 (support only): the writer lease" 403 no_live_sync
-call "$A" GET "$(books "$A2" /fingerprint)"
-refused "A2 (support only): fingerprint" 403 no_live_sync
+refused "A2 (still unpaid): push" 402 no_entitlement
 call "$A" GET "$(books "$A2" /status)"
-answered "A2 reads its support-only term, and no messaging" 200 \
-  "support_only, no live cloud, state live, messaging_allowed false" \
-  '.messaging_allowed == false and (.entitlement | .plan_id == "support_only" and .includes_live_cloud == false
-   and .includes_support == true and .state == "live")' "$ENT_SHOW"
+answered "A2 has bought nothing, and no messaging" 200 \
+  "entitlement null, messaging_allowed false" \
+  '.entitlement == null and .messaging_allowed == false' '{entitlement, messaging_allowed}'
 call "$A" GET "$(books "$A1" /status)"
-answered "A2's purchase did not touch A1" 200 "live_cloud, the same end" \
+answered "A2's refused offer did not touch A1" 200 "live_cloud, the same end" \
   '.entitlement | .plan_id == "live_cloud" and .state == "live" and .ends_at == $ends' "$ENT_SHOW" --arg ends "$A1_ENDS"
 
 # ---------------------------------------------------------------- 8. one event id, two shops
@@ -521,7 +517,7 @@ call "$A" POST /v1/sync/books "$(shop_body "$A3" "$A3_NAME")"
 answered "A registers a third shop, A3" 201 "created" '.created == true' '.'
 call "$A" POST /v1/billing/checkout "$(live_body "$A3" 10 2.5)"
 answered "a live-cloud checkout for A3" 200 \
-  "the full minimum, $PRICE_MIN paise — A2's support year is not credited to A3" \
+  "the full minimum, $PRICE_MIN paise, no support credit" \
   '.plan_id == "live_cloud" and .price_inr_paise == ($p | tonumber) and .support_credit_paise == 0' \
   '{plan_id, price_inr_paise, support_credit_paise, checkout: .checkout_id[:8]}' --arg p "$PRICE_MIN"
 C3=$(field .checkout_id)
@@ -537,9 +533,9 @@ answered "A1: push that event again" 200 "accepted 0, duplicates 1" \
   '.accepted == 0 and .duplicates == 1 and .quarantined == 0' '.'
 call "$A" GET /v1/sync/books
 answered "the list: three shops, each on what was bought for it" 200 \
-  "A1 live_cloud, A2 support_only, A3 live_cloud" \
+  "A1 live_cloud, A2 nothing bought, A3 live_cloud" \
   "$JQ_DEFS"'(.books | length) == 3 and (book($a1) | .entitlement.plan_id == "live_cloud" and .messaging_allowed == true)
-   and (book($a2) | .entitlement.plan_id == "support_only" and .messaging_allowed == false)
+   and (book($a2) | .entitlement == null and .messaging_allowed == false)
    and (book($a3) | .entitlement.plan_id == "live_cloud" and .entitlement.state == "live" and .messaging_allowed == true)' \
   '[.books[] | {display_name, plan: .entitlement.plan_id, state: .entitlement.state, event_count, messaging_allowed}]' \
   --arg a1 "$A1" --arg a2 "$A2" --arg a3 "$A3"
