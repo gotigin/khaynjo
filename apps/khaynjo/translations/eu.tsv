@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefonoa ahaztuta. Mezuak ilaran geratzen dira.
 sms_local_bad_code	Idatzi SMS Gatewayko 6 digituko kodea
 sms_local_busy	Telefonoa dagoeneko bilatzen ari da
 sms_local_not_allowed	Ezin da SMS parekatzea aldatu
+sms_local_not_answering	Telefonoak ez du erantzun {time} ezkero. SMSa ilaran geratzen da: eduki telefonoa dendako Wi-Fi sarean, SMS Gateway irekita. Orain beste helbide bat badu, sakatu «Ahaztu telefonoa» eta parekatu berriro.
+sms_local_refused	Telefonoak ez du kutxa hau onartzen jada (SMS Gateway berriro instalatu da, edo kutxa hau han kendu da). SMSa ilaran geratzen da: sakatu «Ahaztu telefonoa» eta parekatu berriro.
 whatsapp_cloud_help	Erabili zure Meta WhatsApp Cloud API propioa. Sortu System User token bat whatsapp_business_messaging-ekin (aginte-paneleko behin-behineko tokenak iraungi egiten dira). Datuak Zerbitzari honetan bakarrik geratzen dira — inoiz ez kutxa gehigarrietan. “Onartuta” esan nahi du Metak eskaera hartu duela, ez gonbidatuak jaso duela.
 whatsapp_phone_id_ph	Telefono-zenbakiaren IDa
 whatsapp_token_ph	Sarbide-tokena (utzi hutsik mantentzeko)
@@ -773,7 +775,7 @@ cloud_forgot	Pasahitza ahaztu duzu?
 cloud_signing_in	Saioa hasten…
 cloud_sending_reset	Berrezarri esteka bidaltzen…
 cloud_forgot_sent	Posta elektroniko horrek kontu bat badu, berrezartzeko esteka bidean dago.
-cloud_welcome	{user} · {plan} gisa hasi da saioa
+cloud_signed_in_as	{user} gisa hasi da saioa
 cloud_created	Kontua sortu da. Egiaztatu zure posta elektronikoa ahal duzun egiaztatzeko.
 cloud_cancel	Utzi
 cloud_phone_ph	Telefonoa herrialde-kodearekin (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Artikulu batek baino gehiagok du “{name}” izena —
 msg_pick_item_first	Aukeratu artikulu bat lehenik
 msg_item_no_longer_on_order	Artikulu hori jada ez dago eskaeran
 msg_table_order_changed	Mahai honen eskaera aldatu da — berrikusi, eta gero «Kobratu»
+msg_cloud_delete_pending	Hodeiko babeskopia ez da oraindik ezabatu ({why}). Hodei-sinkronizazioa itzalita egongo da ezabatu arte; Khaynjo saiatzen ari da.
+msg_cloud_sign_in_ended	Zure Khaynjo hodeiko saioa amaitu da, beraz denda honek ez du babeskopiarik egiten. Hasi saioa berriro hemen: Ezarpenak → Khaynjo kontua.
 msg_no_table_named	Ez dago “{name}” izeneko mahairik
 msg_cancelled_no_slip	{item} ezeztatuta — «Sukaldea» pantailan; KOTen inprimatze automatikoa desaktibatuta dago, beraz ez da ezeztapen-orririk inprimatuko
 msg_cancelled_slip	{item} ezeztatuta — sukaldeak ezeztapen-orri bat jasoko du

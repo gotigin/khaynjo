@@ -211,6 +211,8 @@ sms_local_forgotten	Teléfono SMS esquecido. As mensaxes fican na fila.
 sms_local_bad_code	Escriba o código de 6 díxitos de SMS Gateway
 sms_local_busy	Xa se busca o teléfono
 sms_local_not_allowed	Non pode cambiar o emparellamento SMS
+sms_local_not_answering	O teléfono non responde desde as {time}. O SMS fica na fila: manteña o teléfono na Wi-Fi da tenda con SMS Gateway aberto. Se agora ten outro enderezo, prema «Esquecer o teléfono» e emparélleo de novo.
+sms_local_refused	O teléfono xa non acepta esta caixa (reinstalouse SMS Gateway ou eliminouse alí esta caixa). O SMS fica na fila: prema «Esquecer o teléfono» e emparélleo de novo.
 whatsapp_cloud_help	Use a súa propia API de Meta WhatsApp Cloud. Cree un token de System User con whatsapp_business_messaging (os tokens temporais do panel caducan). As credenciais quedan só neste Servidor — nunca nas caixas extra. «Aceptado» significa que Meta recibiu a solicitude, non que o convidado a recibise.
 whatsapp_phone_id_ph	ID do número de teléfono
 whatsapp_token_ph	Token de acceso (déixeo en branco para conservalo)
@@ -773,7 +775,7 @@ cloud_forgot	Esqueciches o contrasinal?
 cloud_signing_in	Iniciando sesión...
 cloud_sending_reset	Enviando a ligazón de restablecemento...
 cloud_forgot_sent	Se ese correo electrónico ten unha conta, hai unha ligazón de restablecemento en camiño.
-cloud_welcome	Inicia sesión como {user} · {plan}
+cloud_signed_in_as	Sesión iniciada como {user}
 cloud_created	Conta creada. Consulta o teu correo electrónico para verificar cando poidas.
 cloud_cancel	Cancelar
 cloud_phone_ph	Teléfono co código do país (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Hai máis dun artigo chamado «{name}» — escóllao n
 msg_pick_item_first	Primeiro escolla un artigo
 msg_item_no_longer_on_order	Ese artigo xa non está no pedido
 msg_table_order_changed	O pedido desta mesa cambiou — revíseo e logo prema «Cobrar»
+msg_cloud_delete_pending	A copia na nube aínda non se eliminou ({why}). A sincronización na nube segue desactivada ata que se elimine; Khaynjo segue intentándoo.
+msg_cloud_sign_in_ended	A súa sesión na nube de Khaynjo rematou, así que esta tenda non está a facer copias. Volva iniciar sesión en Axustes → Conta Khaynjo.
 msg_no_table_named	Non hai ningunha mesa chamada «{name}»
 msg_cancelled_no_slip	Anulouse {item} — aparece na pantalla Cociña; a impresión automática de KOT está desactivada, así que non hai tícket de anulación
 msg_cancelled_slip	Anulouse {item} — a cociña recibe un tícket de anulación

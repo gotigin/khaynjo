@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefonu unuduldu. Mesajlar növbədə qalır.
 sms_local_bad_code	SMS Gateway-dən 6 rəqəmli kodu yazın
 sms_local_busy	Telefon artıq axtarılır
 sms_local_not_allowed	SMS qoşulmasını dəyişmək olmaz
+sms_local_not_answering	Telefon {time} vaxtından bəri cavab vermir. SMS növbədə qalır: telefonu SMS Gateway açıq halda mağazanın Wi-Fi şəbəkəsində saxlayın. Əgər indi onun başqa ünvanı varsa, «Telefonu unut» seçin və yenidən qoşun.
+sms_local_refused	Telefon artıq bu kassanı qəbul etmir (SMS Gateway yenidən quraşdırılıb və ya bu kassa orada silinib). SMS növbədə qalır: «Telefonu unut» seçin və yenidən qoşun.
 whatsapp_cloud_help	Öz Meta WhatsApp Cloud API-nizdən istifadə edin. whatsapp_business_messaging ilə System User tokeni yaradın (idarə panelinin müvəqqəti tokenlərinin vaxtı bitir). Məlumatlar yalnız bu Serverdə qalır — əlavə kassalarda heç vaxt. “Qəbul edildi” o deməkdir ki, Meta sorğunu götürdü, qonağın onu aldığı demək deyil.
 whatsapp_phone_id_ph	Telefon nömrəsinin ID-si
 whatsapp_token_ph	Giriş tokeni (saxlamaq üçün boş buraxın)
@@ -773,7 +775,7 @@ cloud_forgot	Şifrəni unutmusunuz?
 cloud_signing_in	Daxil olunur...
 cloud_sending_reset	Sıfırlama linki göndərilir...
 cloud_forgot_sent	Həmin e-poçtun hesabı varsa, sıfırlama linki yoldadır.
-cloud_welcome	{user} · {plan} kimi daxil olub
+cloud_signed_in_as	{user} kimi daxil olub
 cloud_created	Hesab yaradıldı. İmkanınız olanda doğrulamaq üçün e-poçtunuzu yoxlayın.
 cloud_cancel	Ləğv et
 cloud_phone_ph	Ölkə kodu ilə telefon (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	«{name}» adlı bir neçə məhsul var — siyahıdan 
 msg_pick_item_first	Əvvəlcə məhsul seçin
 msg_item_no_longer_on_order	Bu məhsul artıq sifarişdə deyil
 msg_table_order_changed	Bu masanın sifarişi dəyişib — yoxlayın, sonra «Ödəniş al»
+msg_cloud_delete_pending	Bulud ehtiyat nüsxəsi hələ silinməyib ({why}). Silinənədək bulud sinxronizasiyası söndürülü qalır; Khaynjo cəhd etməyə davam edir.
+msg_cloud_sign_in_ended	Khaynjo buludundakı girişiniz başa çatıb, ona görə bu mağazanın ehtiyat nüsxəsi çıxarılmır. Yenidən daxil olun: Ayarlar → Khaynjo hesabı.
 msg_no_table_named	«{name}» adlı masa yoxdur
 msg_cancelled_no_slip	{item} ləğv edildi — Mətbəx ekranında; KOT avto-çapı bağlıdır, ona görə ləğv slipi yoxdur
 msg_cancelled_slip	{item} ləğv edildi — mətbəx ləğv slipi alır

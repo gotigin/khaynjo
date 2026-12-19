@@ -167,6 +167,11 @@ pub fn bilateral_catch_up(
     store.ensure_sync_identity()?;
     let mut report = CatchUpReport::default();
 
+    // History cleared with "Delete cloud too": the cloud copy goes first,
+    // then sync starts again from nothing. Until it has gone nothing is
+    // pulled — that would bring back the history just cleared.
+    delete_cloud_copy_if_asked(store, id_token)?;
+
     // Pause blocks pull/apply. Duress pause must not tip off (no special copy).
     if store.cloud_sync_paused()? {
         report.freshness = Some(store.sync_freshness()?);
@@ -295,6 +300,26 @@ fn push_outbox(
     Ok(())
 }
 
+/// The message while a "Delete cloud too" wipe waits for the cloud
+/// (`msg_cloud_delete_pending`).
+pub fn cloud_delete_pending_message(why: &str) -> String {
+    format!("The cloud backup is not deleted yet ({why}). Cloud sync stays off until it is; Khaynjo keeps trying.")
+}
+
+/// After a "Delete cloud too" wipe (`store::CLOUD_DELETE_PENDING`): ask the
+/// cloud to delete this shop's copy, and only once it has, turn sync back on
+/// (`Store::finish_cloud_delete`). `Ok(true)`: deleted now. `Ok(false)`:
+/// nothing was waiting. An error leaves sync off; the next round asks again
+/// (deleting twice is harmless: the cloud keeps the shop, empties its copy).
+pub fn delete_cloud_copy_if_asked(store: &Store, id_token: &str) -> Result<bool, String> {
+    if !store.cloud_sync_paused()? || store.cloud_sync_pause_reason()? != crate::store::CLOUD_DELETE_PENDING {
+        return Ok(false);
+    }
+    let books_id = store.books_id()?;
+    cloud_api::sync_destroy_book(id_token, &books_id).map_err(|e| cloud_delete_pending_message(&e.message))?;
+    store.finish_cloud_delete()
+}
+
 fn pull_and_apply(
     store: &Store,
     id_token: &str,
@@ -308,28 +333,42 @@ fn pull_and_apply(
             report.head_seq = page.head_seq;
             break;
         }
-        for ev in &page.events {
-            let payload = serde_json::to_string(&ev.payload).unwrap_or_else(|_| "{}".into());
-            store.upsert_sync_inbox(crate::store::SyncInboxEvent {
-                event_id: &ev.event_id,
-                seq: ev.seq,
-                books_id,
-                device_id: &ev.device_id,
-                branch_id: &ev.branch_id,
-                event_type: &ev.event_type,
-                schema_ver: ev.schema_ver,
-                hlc: &ev.hlc,
-                payload_json: &payload,
-                received_at: &ev.received_at,
-            })?;
-            after = after.max(ev.seq);
-            report.pulled += 1;
+        // A page is kept only while sync is still on: the owner may have
+        // cleared the history (and paused sync) while it was on its way.
+        let kept = store.in_transaction(|| {
+            if store.cloud_sync_paused()? {
+                return Ok(false);
+            }
+            for ev in &page.events {
+                let payload = serde_json::to_string(&ev.payload).unwrap_or_else(|_| "{}".into());
+                store.upsert_sync_inbox(crate::store::SyncInboxEvent {
+                    event_id: &ev.event_id,
+                    seq: ev.seq,
+                    books_id,
+                    device_id: &ev.device_id,
+                    branch_id: &ev.branch_id,
+                    event_type: &ev.event_type,
+                    schema_ver: ev.schema_ver,
+                    hlc: &ev.hlc,
+                    payload_json: &payload,
+                    received_at: &ev.received_at,
+                })?;
+                after = after.max(ev.seq);
+                report.pulled += 1;
+            }
+            store.set_cloud_pull_cursor(after)?;
+            Ok(true)
+        })?;
+        if !kept {
+            return Ok(());
         }
-        store.set_cloud_pull_cursor(after)?;
         report.head_seq = page.head_seq;
         if !page.has_more {
             break;
         }
+    }
+    if store.cloud_sync_paused()? {
+        return Ok(());
     }
     report.applied = store.apply_pending_sync_inbox(500)?;
     Ok(())
@@ -646,6 +685,67 @@ mod local_cloud_tests {
         let stranger = format!("dev:stranger-{n}:stranger-{n}@example.test");
         let err = cloud_api::sync_ensure_book(&stranger, &books_id, None).expect_err("another account took the shop");
         assert_eq!(err.http, 409);
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// Clear history with "Delete cloud too": the history must not come back
+    /// from the cloud. It did: sync went on before the cloud copy was
+    /// deleted, and a failed delete left it on for good.
+    #[test]
+    #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
+    fn history_cleared_with_its_cloud_copy_stays_cleared() {
+        use crate::domain::{Cart, PayMethod};
+        use crate::store::CloudWipePolicy;
+        local_api();
+        let n = nanos();
+        let token = format!("dev:wipe-{n}:wipe-{n}@example.test");
+        let path = crate::test_dirs::run_root().join(format!("khaynjo-cloud-wipe-{n}.sqlite3"));
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store
+            .upsert_product(&Product::new_basic(format!("idli-{n}"), "Idli", Money::from_rupees(40)))
+            .unwrap();
+        let idli = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&idli);
+        store.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
+        let books_id = store.books_id().unwrap();
+        bilateral_catch_up(&store, &token, true, false).expect("the shop is known to the cloud");
+        let checkout =
+            cloud_api::start_checkout_configure(&token, "live_cloud", "mock", Some(10), Some(2.5), Some(&books_id))
+                .expect("a checkout for this shop");
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
+        bilateral_catch_up(&store, &token, true, false).expect("the sale goes up");
+        let sales_in_cloud = |token: &str| {
+            cloud_api::sync_pull_events(token, &books_id, 0, 100)
+                .expect("the owner reads the diary")
+                .events
+                .iter()
+                .filter(|e| e.event_type.starts_with("sale."))
+                .count()
+        };
+        assert_eq!(sales_in_cloud(&token), 1);
+
+        store.set_cloud_wipe_policy(CloudWipePolicy::DeleteCloud).unwrap();
+        store.apply_intentional_trading_wipe(Some("DELETE CLOUD")).unwrap();
+        assert_eq!(store.today_totals().unwrap().sale_count, 0);
+
+        // The delete fails (here: a sign-in the cloud will not take for
+        // this shop). Nothing is pulled, sync stays off, the owner is told.
+        let stranger = format!("dev:other-{n}:other-{n}@example.test");
+        let err = bilateral_catch_up(&store, &stranger, true, false).expect_err("the cloud copy was not deleted");
+        assert!(err.starts_with("The cloud backup is not deleted yet ("), "{err}");
+        assert!(store.cloud_sync_paused().unwrap());
+        assert_eq!(store.today_totals().unwrap().sale_count, 0, "the cleared sale came back");
+        assert_eq!(sales_in_cloud(&token), 1);
+
+        // The next round deletes it, then syncs from nothing.
+        let round = bilateral_catch_up(&store, &token, true, false).expect("deleted, then synced");
+        assert!(!store.cloud_sync_paused().unwrap());
+        assert_eq!(round.pulled, 0, "{round:?}");
+        assert_eq!(sales_in_cloud(&token), 0);
+        bilateral_catch_up(&store, &token, true, false).expect("a later round");
+        assert_eq!(store.today_totals().unwrap().sale_count, 0, "the cleared sale came back");
         let _ = std::fs::remove_file(path);
     }
 }

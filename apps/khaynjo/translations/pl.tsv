@@ -211,6 +211,8 @@ sms_local_forgotten	Telefon SMS zapomniany. Wiadomości zostają w kolejce.
 sms_local_bad_code	Wpisz 6-cyfrowy kod z SMS Gateway
 sms_local_busy	Telefon jest już szukany
 sms_local_not_allowed	Nie wolno zmieniać parowania SMS
+sms_local_not_answering	Telefon nie odpowiada od {time}. SMS zostaje w kolejce: trzymaj telefon w Wi-Fi sklepu z otwartym SMS Gateway. Jeśli ma teraz inny adres, dotknij «Zapomnij telefon» i sparuj go ponownie.
+sms_local_refused	Telefon nie przyjmuje już tej kasy (SMS Gateway zainstalowano ponownie albo ta kasa została tam usunięta). SMS zostaje w kolejce: dotknij «Zapomnij telefon» i sparuj go ponownie.
 whatsapp_cloud_help	Użyj własnego Meta WhatsApp Cloud API. Utwórz token System User z whatsapp_business_messaging (tymczasowe tokeny z panelu wygasają). Dane zostają tylko na tym Serwerze — nigdy na dodatkowych kasach. „Przyjęto” oznacza, że Meta przyjęła żądanie, a nie że gość je otrzymał.
 whatsapp_phone_id_ph	ID numeru telefonu
 whatsapp_token_ph	Token dostępu (zostaw puste, aby zachować)
@@ -773,7 +775,7 @@ cloud_forgot	Nie pamiętasz hasła?
 cloud_signing_in	Logowanie…
 cloud_sending_reset	Wysyłanie linku resetu…
 cloud_forgot_sent	Jeśli ten e-mail ma konto, link resetu jest w drodze.
-cloud_welcome	Zalogowano jako {user} · {plan}
+cloud_signed_in_as	Zalogowano jako {user}
 cloud_created	Konto utworzone. Sprawdź e-mail, aby zweryfikować, gdy możesz.
 cloud_cancel	Anuluj
 cloud_phone_ph	Telefon z kodem kraju (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Więcej niż jedna pozycja nazywa się „{name}” —
 msg_pick_item_first	Najpierw wybierz pozycję
 msg_item_no_longer_on_order	Tej pozycji nie ma już w zamówieniu
 msg_table_order_changed	Zamówienie tego stolika zostało zmienione — sprawdź je, potem dotknij «Przyjmij płatność»
+msg_cloud_delete_pending	Kopia zapasowa w chmurze nie jest jeszcze usunięta ({why}). Synchronizacja z chmurą pozostaje wyłączona, dopóki nie zostanie usunięta; Khaynjo próbuje dalej.
+msg_cloud_sign_in_ended	Twoje logowanie do chmury Khaynjo zakończyło się, więc ten sklep nie robi kopii zapasowej. Zaloguj się ponownie w Ustawienia → Konto Khaynjo.
 msg_no_table_named	Nie ma stolika o nazwie „{name}”
 msg_cancelled_no_slip	Anulowano: {item} — widać to na ekranie «Kuchnia»; automatyczny wydruk KOT jest wyłączony, więc bez bonu anulowania
 msg_cancelled_slip	Anulowano: {item} — kuchnia dostanie bon anulowania

@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन विसरला. संदेश रां�
 sms_local_bad_code	SMS Gateway चा 6 अंकी कोड लिहा
 sms_local_busy	फोन आधीच शोधला जात आहे
 sms_local_not_allowed	SMS जोडणी बदलण्याची परवानगी नाही
+sms_local_not_answering	{time} पासून फोनने उत्तर दिलेले नाही. SMS रांगेत राहतो: SMS Gateway उघडे ठेवून फोन दुकानाच्या Wi-Fi वर ठेवा. आता त्याचा पत्ता वेगळा असल्यास, «फोन विसरा» आणि तो पुन्हा जोडा.
+sms_local_refused	फोन आता हा टिल स्वीकारत नाही (SMS Gateway पुन्हा इन्स्टॉल केले, किंवा तिथून हा टिल काढला गेला). SMS रांगेत राहतो: «फोन विसरा» आणि तो पुन्हा जोडा.
 whatsapp_cloud_help	तुमचा स्वतःचा Meta WhatsApp Cloud API वापरा. whatsapp_business_messaging असलेला System User टोकन तयार करा (डॅशबोर्डचे तात्पुरते टोकन कालबाह्य होतात). ही माहिती फक्त या सर्व्हरवरच राहते — अतिरिक्त टिलवर कधीच नाही. “स्वीकारले” म्हणजे Meta ने विनंती घेतली, पाहुण्याला संदेश मिळाला असे नाही.
 whatsapp_phone_id_ph	फोन नंबर ID
 whatsapp_token_ph	अ‍ॅक्सेस टोकन (तेच ठेवण्यासाठी रिकामे सोडा)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड विसरलात?
 cloud_signing_in	साइन इन होत आहे…
 cloud_sending_reset	रीसेट लिंक पाठवत आहे…
 cloud_forgot_sent	त्या ईमेलवर खाते असल्यास रीसेट लिंक पाठवली आहे.
-cloud_welcome	{user} · {plan} म्हणून साइन इन
+cloud_signed_in_as	{user} म्हणून साइन इन
 cloud_created	खाते तयार झाले. शक्य तेव्हा पडताळणीसाठी ईमेल तपासा.
 cloud_cancel	रद्द
 cloud_phone_ph	देश कोडसह फोन (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	“{name}” नावाचे एकापेक्�
 msg_pick_item_first	आधी एखादा आयटम निवडा
 msg_item_no_longer_on_order	तो आयटम आता ऑर्डरवर नाही
 msg_table_order_changed	या टेबलची ऑर्डर बदलली आहे — ती तपासा, मग «पेमेंट घ्या»
+msg_cloud_delete_pending	क्लाउड बॅकअप अजून हटवलेला नाही ({why}). तो हटेपर्यंत क्लाउड सिंक बंद राहील; खायंजो प्रयत्न करत राहतो.
+msg_cloud_sign_in_ended	तुमचे खायंजो क्लाउड साइन इन संपले आहे, त्यामुळे या दुकानाचा बॅकअप होत नाही. सेटिंग्ज → खायंजो खाते येथे पुन्हा साइन इन करा.
 msg_no_table_named	“{name}” नावाचे कोणतेही टेबल नाही
 msg_cancelled_no_slip	{item} रद्द — «स्वयंपाकघर» स्क्रीनवर दिसेल; KOT ऑटो-प्रिंट बंद आहे, म्हणून रद्द चिठ्ठी नाही
 msg_cancelled_slip	{item} रद्द — स्वयंपाकघराला रद्द चिठ्ठी जाईल

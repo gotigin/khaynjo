@@ -211,6 +211,8 @@ sms_local_forgotten	SMS-síma gleymt. Skilaboð sitja í biðröð.
 sms_local_bad_code	Sláðu inn 6 stafa kóðann úr SMS Gateway
 sms_local_busy	Verið er þegar að leita að símanum
 sms_local_not_allowed	Ekki má breyta SMS-pörun
+sms_local_not_answering	Síminn hefur ekki svarað síðan {time}. SMS situr í biðröð: hafðu símann á Wi-Fi verslunarinnar með SMS Gateway opið. Ef hann er nú með annað vistfang, ýttu á «Gleyma síma» og paraðu hann aftur.
+sms_local_refused	Síminn tekur ekki lengur við þessum kassa (SMS Gateway var sett upp aftur, eða þessi kassi var fjarlægður þar). SMS situr í biðröð: ýttu á «Gleyma síma» og paraðu hann aftur.
 whatsapp_cloud_help	Notaðu þitt eigið Meta WhatsApp Cloud API. Búðu til System User-lykil með whatsapp_business_messaging (tímabundnir lyklar úr stjórnborðinu renna út). Upplýsingarnar eru aðeins á þessum miðlara — aldrei á aukakössum. „Samþykkt“ þýðir að Meta tók við beiðninni, ekki að gesturinn hafi fengið hana.
 whatsapp_phone_id_ph	Auðkenni símanúmers
 whatsapp_token_ph	Aðgangslykill (skildu eftir autt til að halda honum)
@@ -773,7 +775,7 @@ cloud_forgot	Gleymt lykilorð?
 cloud_signing_in	Skrái inn…
 cloud_sending_reset	Sendi endurstillingartengil…
 cloud_forgot_sent	Ef það netfang hefur reikning er endurstillingartengillinn á leiðinni.
-cloud_welcome	Skráð inn sem {user} · {plan}
+cloud_signed_in_as	Skráð inn sem {user}
 cloud_created	Reikningur stofnaður. Athugaðu netfangið til að staðfesta þegar þú getur.
 cloud_cancel	Hætta við
 cloud_phone_ph	Sími með landsnúmeri (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Fleiri en ein vara heitir „{name}“ — veldu þá r
 msg_pick_item_first	Veldu fyrst rétt
 msg_item_no_longer_on_order	Þessi réttur er ekki lengur á pöntuninni
 msg_table_order_changed	Pöntun þessa borðs hefur breyst — athugaðu hana og ýttu svo á «Taktu við greiðslu»
+msg_cloud_delete_pending	Öryggisafritinu í skýinu hefur ekki enn verið eytt ({why}). Skýjasamstilling er óvirk þar til því hefur verið eytt; Khaynjo heldur áfram að reyna.
+msg_cloud_sign_in_ended	Innskráningu þinni í Khaynjo-skýið er lokið, svo þessi verslun er ekki afrituð. Skráðu þig inn aftur: Stillingar → Khaynjo-reikningur.
 msg_no_table_named	Ekkert borð heitir „{name}“
 msg_cancelled_no_slip	Hætt við {item} — sést á skjánum «Eldhús»; slökkt er á sjálfvirkri KOT-prentun, svo enginn afpöntunarseðill
 msg_cancelled_slip	Hætt við {item} — eldhúsið fær afpöntunarseðil

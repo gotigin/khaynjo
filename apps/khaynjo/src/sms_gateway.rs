@@ -55,6 +55,118 @@ pub struct GatewayPair {
 pub struct SmsGatewayView {
     pub paired: bool,
     pub base_url: String,
+    /// What is wrong with the paired phone, if the last pass that asked it
+    /// something found anything.
+    pub trouble: Option<PhoneTrouble>,
+}
+
+/// How the paired phone answered the last call of a pass.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum PhoneAnswer {
+    /// Nothing was asked (no SMS waiting).
+    #[default]
+    NotAsked,
+    /// It answered (a send, a status, or a "no" for one message).
+    Answered,
+    /// Nothing answered: off, asleep, off the Wi-Fi, or at a new address.
+    Silent,
+    /// It answered that this till is not allowed (401 / 403): SMS Gateway
+    /// was reinstalled or this app was removed there. Only pairing again helps.
+    Refused,
+}
+
+/// What the SMS panel says is wrong with the paired phone.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PhoneTrouble {
+    /// Silent on every pass since `since` (unix seconds).
+    NotAnswering { since: i64 },
+    /// It refused this till: pair again.
+    Refused,
+}
+
+/// Silence this long, with SMS waiting, is said once as a toast.
+pub const LONG_SILENCE_SECS: i64 = 15 * 60;
+
+/// What a pass changed for the owner (`note_phone`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct PhoneNews {
+    /// The panel's line changed: paint it again if it is open.
+    pub repaint: bool,
+    /// Say this once as a toast.
+    pub tell: Option<PhoneTrouble>,
+}
+
+/// The paired phone's trouble for one shop, and whether a toast said it.
+fn trouble_slot() -> &'static Mutex<Option<(PathBuf, PhoneTrouble, bool)>> {
+    static SLOT: Mutex<Option<(PathBuf, PhoneTrouble, bool)>> = Mutex::new(None);
+    &SLOT
+}
+
+/// Remember how the phone answered a pass for the shop at `path`. Settings
+/// said "Paired" while every bill SMS waited for a phone that had moved to
+/// another address or no longer took this till: the panel now says what is
+/// wrong, and a toast says it once — at once for a refusal, after
+/// [`LONG_SILENCE_SECS`] of silence.
+pub fn note_phone(path: &Path, answer: PhoneAnswer, now: i64) -> PhoneNews {
+    let mut slot = trouble_slot().lock().unwrap();
+    let before = slot.clone();
+    let mine = before.as_ref().filter(|(p, _, _)| p == path);
+    let next = match answer {
+        PhoneAnswer::NotAsked => return PhoneNews::default(),
+        PhoneAnswer::Answered => None,
+        PhoneAnswer::Silent => {
+            let (since, told) = match mine {
+                Some((_, PhoneTrouble::NotAnswering { since }, told)) => (*since, *told),
+                _ => (now, false),
+            };
+            Some((path.to_path_buf(), PhoneTrouble::NotAnswering { since }, told))
+        }
+        PhoneAnswer::Refused => {
+            let told = matches!(mine, Some((_, PhoneTrouble::Refused, true)));
+            Some((path.to_path_buf(), PhoneTrouble::Refused, told))
+        }
+    };
+    let mut news = PhoneNews::default();
+    let next = next.map(|(p, trouble, told)| {
+        let due = match trouble {
+            PhoneTrouble::Refused => true,
+            PhoneTrouble::NotAnswering { since } => now - since >= LONG_SILENCE_SECS,
+        };
+        if due && !told {
+            news.tell = Some(trouble);
+        }
+        (p, trouble, told || due)
+    });
+    if answer == PhoneAnswer::Answered && mine.is_none() {
+        return news;
+    }
+    news.repaint = next.as_ref().map(|(_, t, _)| *t) != mine.map(|(_, t, _)| *t);
+    *slot = next;
+    news
+}
+
+/// Forget what was wrong with the phone of the shop at `path` (it was
+/// paired again or forgotten).
+fn forget_trouble(path: &Path) {
+    let mut slot = trouble_slot().lock().unwrap();
+    if slot.as_ref().is_some_and(|(p, _, _)| p == path) {
+        *slot = None;
+    }
+}
+
+fn trouble_for(path: &Path) -> Option<PhoneTrouble> {
+    trouble_slot().lock().unwrap().as_ref().filter(|(p, _, _)| p == path).map(|(_, t, _)| *t)
+}
+
+/// What the watch thread found since the UI last asked: the panel to paint
+/// again, and a toast. UI thread only.
+pub fn take_phone_news() -> PhoneNews {
+    std::mem::take(&mut *phone_news().lock().unwrap())
+}
+
+fn phone_news() -> &'static Mutex<PhoneNews> {
+    static NEWS: Mutex<PhoneNews> = Mutex::new(PhoneNews { repaint: false, tell: None });
+    &NEWS
 }
 
 #[derive(Serialize, Deserialize)]
@@ -85,12 +197,15 @@ pub enum SmsSendError {
     /// phone was paired since, or its outbox was cleared). Whether it went
     /// out is not known and it is not sent again: `indeterminate`.
     NotFound(String),
+    /// The phone refused this till (401 / 403). As `Transient` for the row
+    /// (it waits), but only pairing again helps (`PhoneAnswer::Refused`).
+    PairingRefused(String),
 }
 
 impl SmsSendError {
     pub fn message(&self) -> &str {
         match self {
-            Self::Transient(s) | Self::Rejected(s) | Self::NotFound(s) => s,
+            Self::Transient(s) | Self::Rejected(s) | Self::NotFound(s) | Self::PairingRefused(s) => s,
         }
     }
 }
@@ -125,6 +240,17 @@ pub struct DrainSummary {
     pub left_queued: u32,
     pub failed: u32,
     pub delivered: u32,
+    /// How the phone answered the pass's last call.
+    pub phone: PhoneAnswer,
+}
+
+/// How the phone answered one call.
+fn phone_answer<T>(answer: &Result<T, SmsSendError>) -> PhoneAnswer {
+    match answer {
+        Ok(_) | Err(SmsSendError::Rejected(_)) | Err(SmsSendError::NotFound(_)) => PhoneAnswer::Answered,
+        Err(SmsSendError::Transient(_)) => PhoneAnswer::Silent,
+        Err(SmsSendError::PairingRefused(_)) => PhoneAnswer::Refused,
+    }
 }
 
 /// Gateway calls used by the drain. The live LAN client implements this;
@@ -238,11 +364,16 @@ pub fn pair_error_key(err: &ClientError) -> &'static str {
     }
 }
 
-/// Map a Wadhu client error. `400` rejects this message; everything else
-/// (including `401`) stays retryable so a down phone does not fail the queue.
+/// Map a Wadhu client error. `400` rejects this message; `401` / `403`
+/// say the phone no longer takes this till; everything else stays
+/// retryable so a down phone does not fail the queue. Only a `400` fails a
+/// row: the others keep it waiting.
 pub fn send_error_from_client(err: &ClientError) -> SmsSendError {
     match err {
         ClientError::Api { status, .. } if *status == 400 => SmsSendError::Rejected(err.user_message()),
+        ClientError::Api { status, .. } if matches!(*status, 401 | 403) => {
+            SmsSendError::PairingRefused(err.user_message())
+        }
         _ => SmsSendError::Transient(err.user_message()),
     }
 }
@@ -287,10 +418,12 @@ pub fn view(db_path: &Path) -> SmsGatewayView {
         Some(p) => SmsGatewayView {
             paired: true,
             base_url: p.base_url,
+            trouble: trouble_for(db_path),
         },
         None => SmsGatewayView {
             paired: false,
             base_url: String::new(),
+            trouble: None,
         },
     }
 }
@@ -314,11 +447,13 @@ pub fn save_pair(db_path: &Path, pair: &GatewayPair) -> Result<(), String> {
         let _ = fs::set_permissions(&tmp, fs::Permissions::from_mode(0o600));
     }
     fs::rename(&tmp, &path).map_err(|e| e.to_string())?;
+    forget_trouble(db_path);
     Ok(())
 }
 
 pub fn clear_pair(db_path: &Path) {
     let _ = fs::remove_file(pair_path(db_path));
+    forget_trouble(db_path);
 }
 
 pub fn is_sms_channel(channel: &str) -> bool {
@@ -456,7 +591,9 @@ pub fn after_accept(row: &NotifyOutboxRow, result: Result<GatewayMessage, SmsSen
             }
         }
         // The accept route has no "not found"; read one as "try again".
-        Err(SmsSendError::Transient(e)) | Err(SmsSendError::NotFound(e)) => OutboxWrite {
+        Err(SmsSendError::Transient(e))
+        | Err(SmsSendError::NotFound(e))
+        | Err(SmsSendError::PairingRefused(e)) => OutboxWrite {
             status: open_or_queued(&row.status),
             last_error: e,
             payload_json: row.payload_json.clone(),
@@ -482,7 +619,7 @@ pub fn after_poll(row: &NotifyOutboxRow, result: Result<GatewayMessage, SmsSendE
                 payload_json: row.payload_json.clone(),
             }
         }
-        Err(SmsSendError::Transient(e)) => OutboxWrite {
+        Err(SmsSendError::Transient(e)) | Err(SmsSendError::PairingRefused(e)) => OutboxWrite {
             status: open_or_queued(&row.status),
             last_error: e,
             payload_json: row.payload_json.clone(),
@@ -568,12 +705,14 @@ pub fn drain_rows(
                     Handoff::EndPass => break,
                 }
                 let answer = transport.accept(&to, &body, &key);
-                let silent = matches!(answer, Err(SmsSendError::Transient(_)));
+                summary.phone = phone_answer(&answer);
+                let silent = summary.phone != PhoneAnswer::Answered;
                 (after_accept(&row, answer, now), Some(false), silent)
             }
             Plan::Poll { gateway_id } => {
                 let answer = transport.poll(&gateway_id);
-                let silent = matches!(answer, Err(SmsSendError::Transient(_)));
+                summary.phone = phone_answer(&answer);
+                let silent = summary.phone != PhoneAnswer::Answered;
                 (after_poll(&row, answer), Some(true), silent)
             }
         };
@@ -753,9 +892,17 @@ fn ensure_watch_thread() {
                     continue;
                 }
                 // A pass that panics must not end the loop for good.
-                let _ = std::panic::catch_unwind(|| {
-                    let _ = drain_path(&path);
-                });
+                let pass = std::panic::catch_unwind(|| drain_path(&path));
+                if let Ok(Ok(summary)) = pass {
+                    let news = note_phone(&path, summary.phone, unix_now());
+                    if news != PhoneNews::default() {
+                        let mut kept = phone_news().lock().unwrap();
+                        kept.repaint |= news.repaint;
+                        kept.tell = news.tell.or(kept.tell);
+                        drop(kept);
+                        notify_ui();
+                    }
+                }
             }
         });
     if spawned.is_err() {
@@ -1042,11 +1189,17 @@ mod tests {
         assert!(matches!(bad, SmsSendError::Rejected(_)));
         let down = send_error_from_client(&ClientError::Io("connection refused".into()));
         assert!(matches!(down, SmsSendError::Transient(_)));
-        let auth = send_error_from_client(&ClientError::Api {
-            status: 401,
-            body: "nope".into(),
-        });
-        assert!(matches!(auth, SmsSendError::Transient(_)));
+        // 401 / 403: the phone no longer takes this till. The row still
+        // waits (only a 400 fails one); the pass says "pair again".
+        for status in [401, 403] {
+            let auth = send_error_from_client(&ClientError::Api {
+                status,
+                body: "nope".into(),
+            });
+            assert!(matches!(auth, SmsSendError::PairingRefused(_)), "{status}");
+            let waiting = row("sms", "queued", "919800000000", r#"{"message":"Bill"}"#);
+            assert_eq!(after_accept(&waiting, Err(auth), NOW).status, "queued", "{status}");
+        }
         // Only a status poll reads 404 as "unknown message".
         let accept_404 = send_error_from_client(&ClientError::Api { status: 404, body: "x".into() });
         assert!(matches!(accept_404, SmsSendError::Transient(_)));
@@ -1164,5 +1317,140 @@ mod tests {
         };
         assert!(save_pair(&db, &pair).is_err());
         assert!(!dir.exists(), "the folder was made again");
+    }
+
+    fn phone_shop(tag: &str) -> (PathBuf, crate::store::Store, GatewayPair) {
+        let dir = crate::test_dirs::run_root().join(format!(
+            "sms-{tag}-{}",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir_all(&dir).unwrap();
+        let db = dir.join("khaynjo.sqlite3");
+        let store = crate::store::Store::open_path(&db).unwrap();
+        for n in 1..=2 {
+            store
+                .queue_notify(&NotifyOutboxRow {
+                    id: format!("row-{n}"),
+                    created_at: format!("2026-12-06T10:00:0{n}+05:30"),
+                    ..row("sms", "queued", "919800000000", &format!(r#"{{"message":"Bill {n}"}}"#))
+                })
+                .unwrap();
+        }
+        let pair = GatewayPair { base_url: "http://192.168.1.40:18765".into(), token: "app-token".into() };
+        save_pair(&db, &pair).unwrap();
+        (db, store, pair)
+    }
+
+    /// Drain the shop at `db` once with `phone`, the books gate aimed at it
+    /// without starting the worker.
+    fn one_pass(db: &Path, pair: &GatewayPair, phone: &dyn SmsTransport) -> DrainSummary {
+        {
+            let _gate = books_gate().lock().unwrap();
+            *target_slot().lock().unwrap() = Some(db.to_path_buf());
+        }
+        let pass = drain_open_shop(db, pair, phone, NOW);
+        {
+            let _gate = books_gate().lock().unwrap();
+            *target_slot().lock().unwrap() = None;
+        }
+        pass.unwrap()
+    }
+
+    /// SMS Gateway was reinstalled (or this till removed there): the phone
+    /// answers 401. Every bill SMS waits — none is failed — the pass stops at
+    /// the first refusal, and it is reported as a refusal, not as silence.
+    /// A phone that is off is reported as silent.
+    #[test]
+    fn a_phone_that_refuses_the_till_keeps_sms_waiting_and_is_reported() {
+        struct Phone {
+            status: Option<u16>,
+            asked: Mutex<u32>,
+        }
+        impl SmsTransport for Phone {
+            fn accept(&self, _to: &str, _body: &str, _key: &str) -> Result<GatewayMessage, SmsSendError> {
+                *self.asked.lock().unwrap() += 1;
+                Err(match self.status {
+                    Some(status) => send_error_from_client(&ClientError::Api { status, body: "unauthorized".into() }),
+                    None => send_error_from_client(&ClientError::Io("connection refused".into())),
+                })
+            }
+            fn poll(&self, id: &str) -> Result<GatewayMessage, SmsSendError> {
+                Ok(GatewayMessage { id: id.into(), status: "submitted".into(), error: None })
+            }
+        }
+        for (tag, status, answer) in [
+            ("refused", Some(401), PhoneAnswer::Refused),
+            ("forbidden", Some(403), PhoneAnswer::Refused),
+            ("silent", None, PhoneAnswer::Silent),
+        ] {
+            let (db, store, pair) = phone_shop(tag);
+            let phone = Phone { status, asked: Mutex::new(0) };
+            let summary = one_pass(&db, &pair, &phone);
+            assert_eq!(summary.phone, answer, "{tag}");
+            assert_eq!(*phone.asked.lock().unwrap(), 1, "{tag}: the pass ends at the first refusal");
+            assert_eq!(summary.failed, 0, "{tag}");
+            let rows = store.list_notify_outbox(10).unwrap();
+            assert_eq!(rows.len(), 2);
+            assert!(rows.iter().all(|r| r.status == "queued" && gateway_id(&r.payload_json).is_none()), "{tag}: {rows:?}");
+        }
+        // Nothing waiting: the phone is not asked, and that says nothing.
+        let quiet = drain_rows(Vec::new(), &Phone { status: Some(401), asked: Mutex::new(0) }, NOW, |_| Ok(Handoff::Go), |_, _| Ok(true)).unwrap();
+        assert_eq!(quiet.phone, PhoneAnswer::NotAsked);
+    }
+
+    /// What the SMS panel says about the paired phone, and when a toast says
+    /// it: a refusal at once and once; silence only after
+    /// `LONG_SILENCE_SECS`, once, with the time it began; an answer, pairing
+    /// again or Forget phone clears it. Another shop's trouble is not this
+    /// shop's. (One test: the slot is shared by the whole process.)
+    #[test]
+    fn the_panel_and_one_toast_say_what_is_wrong_with_the_phone() {
+        let (db, _store, pair) = phone_shop("trouble");
+        // Another shop: its own folder (the pairing is kept per folder).
+        let other = db.parent().unwrap().with_extension("other").join("khaynjo.sqlite3");
+        assert_eq!(view(&db).trouble, None);
+
+        // Silent: the panel says so at once; the toast waits.
+        let news = note_phone(&db, PhoneAnswer::Silent, NOW);
+        assert_eq!(news, PhoneNews { repaint: true, tell: None });
+        assert_eq!(view(&db).trouble, Some(PhoneTrouble::NotAnswering { since: NOW }));
+        assert_eq!(view(&other).trouble, None, "another shop's phone is not this one");
+        let news = note_phone(&db, PhoneAnswer::Silent, NOW + 60);
+        assert_eq!(news, PhoneNews::default(), "the same line: nothing to paint");
+        assert_eq!(note_phone(&db, PhoneAnswer::NotAsked, NOW + 61), PhoneNews::default());
+        assert_eq!(view(&db).trouble, Some(PhoneTrouble::NotAnswering { since: NOW }), "nothing asked changes nothing");
+        let late = NOW + LONG_SILENCE_SECS;
+        let news = note_phone(&db, PhoneAnswer::Silent, late);
+        assert_eq!(news.tell, Some(PhoneTrouble::NotAnswering { since: NOW }), "said once, with when it began");
+        assert!(!news.repaint);
+        assert_eq!(note_phone(&db, PhoneAnswer::Silent, late + 60).tell, None, "and only once");
+
+        // It answers: the line goes.
+        let news = note_phone(&db, PhoneAnswer::Answered, late + 120);
+        assert_eq!(news, PhoneNews { repaint: true, tell: None });
+        assert_eq!(view(&db).trouble, None);
+        assert_eq!(note_phone(&db, PhoneAnswer::Answered, late + 180), PhoneNews::default());
+
+        // Refused: said at once, once; it stays until the phone is paired again.
+        let news = note_phone(&db, PhoneAnswer::Refused, late + 240);
+        assert_eq!(news, PhoneNews { repaint: true, tell: Some(PhoneTrouble::Refused) });
+        assert_eq!(note_phone(&db, PhoneAnswer::Refused, late + 300), PhoneNews::default());
+        assert_eq!(view(&db).trouble, Some(PhoneTrouble::Refused));
+        save_pair(&db, &pair).unwrap();
+        assert_eq!(view(&db).trouble, None, "pairing again clears it");
+
+        // Silence starts afresh after a refusal; Forget phone clears it.
+        note_phone(&db, PhoneAnswer::Refused, late + 360);
+        note_phone(&db, PhoneAnswer::Silent, late + 400);
+        assert_eq!(view(&db).trouble, Some(PhoneTrouble::NotAnswering { since: late + 400 }));
+        // Forgetting another shop's phone leaves this shop's line alone.
+        clear_pair(&other);
+        assert_eq!(view(&db).trouble, Some(PhoneTrouble::NotAnswering { since: late + 400 }));
+        clear_pair(&db);
+        assert!(!view(&db).paired);
+        assert_eq!(trouble_for(&db), None, "Forget phone clears it");
     }
 }

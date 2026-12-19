@@ -211,6 +211,8 @@ sms_local_forgotten	טלפון ה-SMS נשכח. ההודעות נשארות בת
 sms_local_bad_code	הקלידו את הקוד בן 6 הספרות מ-SMS Gateway
 sms_local_busy	הטלפון כבר בחיפוש
 sms_local_not_allowed	אין הרשאה לשנות שיוך SMS
+sms_local_not_answering	הטלפון לא ענה מאז {time}. ה-SMS נשאר בתור: השאירו את הטלפון ב-Wi-Fi של החנות עם SMS Gateway פתוח. אם יש לו עכשיו כתובת אחרת, לחצו «שכח טלפון» ושייכו אותו מחדש.
+sms_local_refused	הטלפון כבר לא מקבל את הקופה הזו (SMS Gateway הותקן מחדש, או שהקופה הזו הוסרה שם). ה-SMS נשאר בתור: לחצו «שכח טלפון» ושייכו אותו מחדש.
 whatsapp_cloud_help	השתמש ב-Meta WhatsApp Cloud API משלך. צור אסימון System User עם whatsapp_business_messaging (אסימונים זמניים מלוח הבקרה פגים). הפרטים נשארים בשרת הזה בלבד — לעולם לא בקופות נוספות. “התקבל” פירושו ש-Meta קיבלה את הבקשה, לא שהאורח קיבל את ההודעה.
 whatsapp_phone_id_ph	מזהה מספר הטלפון
 whatsapp_token_ph	אסימון גישה (השאר ריק כדי לשמור את הקיים)
@@ -773,7 +775,7 @@ cloud_forgot	שכחת סיסמה?
 cloud_signing_in	מתחבר…
 cloud_sending_reset	שולח קישור לאיפוס…
 cloud_forgot_sent	אם לאימייל הזה יש חשבון, קישור האיפוס בדרך.
-cloud_welcome	מחובר כ־{user} · {plan}
+cloud_signed_in_as	מחובר כ־{user}
 cloud_created	החשבון נוצר. בדוק את האימייל לאימות כשתוכל.
 cloud_cancel	ביטול
 cloud_phone_ph	טלפון עם קידומת מדינה (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	יש יותר מפריט אחד בשם “{name}” —
 msg_pick_item_first	בחרו פריט קודם
 msg_item_no_longer_on_order	הפריט הזה כבר לא בהזמנה
 msg_table_order_changed	ההזמנה של השולחן הזה השתנתה — בדקו אותה, ואז «גבה תשלום»
+msg_cloud_delete_pending	גיבוי הענן עדיין לא נמחק ({why}). סנכרון הענן נשאר כבוי עד שיימחק; Khaynjo ממשיך לנסות.
+msg_cloud_sign_in_ended	ההתחברות שלך לענן Khaynjo הסתיימה, ולכן החנות הזו לא מגובה. התחברו מחדש: הגדרות → חשבון Khaynjo.
 msg_no_table_named	אין שולחן בשם “{name}”
 msg_cancelled_no_slip	בוטל: {item} — מופיע במסך «מטבח»; הדפסת KOT אוטומטית כבויה, לכן אין פתק ביטול
 msg_cancelled_slip	בוטל: {item} — המטבח יקבל פתק ביטול

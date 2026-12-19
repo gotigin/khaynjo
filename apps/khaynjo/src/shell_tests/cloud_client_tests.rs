@@ -219,4 +219,27 @@ mod cloud_client_tests {
         );
         assert_eq!(cloud_auth::can_open_browser(), !cfg!(target_os = "android"));
     }
+
+    /// A sign-in the cloud will not renew stopped every backup with only a
+    /// raw code (`TOKEN_EXPIRED`) in Settings and a retry every 20 seconds.
+    /// Now the account line and one toast per saved sign-in say what to do.
+    #[test]
+    fn a_sign_in_that_ended_is_said_once_and_stays_on_the_line() {
+        let _turn = loop_turn();
+        let shop = books("servers/a", DeviceRole::Server);
+        let path = open_path(&shop);
+        let ended = cloud_auth::SIGN_IN_ENDED.to_string();
+        let _ = cloud_sync_note().lock().unwrap().take();
+        assert!(sign_in_ended_round(&path, "refresh-1", ended.clone()));
+        assert_eq!(cloud_sync_note().lock().unwrap().take(), Some(Err(ended.clone())), "no toast");
+        assert!(cloud_sync_line_for(&path).is_some_and(|l| l.ends_with(&ended)), "{:?}", cloud_sync_line_for(&path));
+        // The next rounds keep the line and do not toast again…
+        assert!(!sign_in_ended_round(&path, "refresh-1", ended.clone()));
+        assert_eq!(cloud_sync_note().lock().unwrap().take(), None, "a toast every round");
+        // …until a new sign-in ends in turn.
+        assert!(sign_in_ended_round(&path, "refresh-2", ended.clone()));
+        assert_eq!(cloud_sync_note().lock().unwrap().take(), Some(Err(ended.clone())));
+        // In the shop's language, from the packs.
+        assert_ne!(locale::shown_message("hi", &ended).text, ended, "no msg_ key for it");
+    }
 }

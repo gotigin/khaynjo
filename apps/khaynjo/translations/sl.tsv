@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefon je pozabljen. Sporočila ostanejo v vrsti.
 sms_local_bad_code	Vpišite 6-mestno kodo iz SMS Gateway
 sms_local_busy	Telefon se že išče
 sms_local_not_allowed	SMS seznanitve ne smete spreminjati
+sms_local_not_answering	Telefon se ne odziva od {time}. SMS ostane v vrsti: telefon naj bo v Wi-Fi omrežju trgovine z odprtim SMS Gateway. Če ima zdaj drug naslov, tapnite «Pozabi telefon» in ga znova seznanite.
+sms_local_refused	Telefon ne sprejema več te blagajne (SMS Gateway je bil znova nameščen ali pa je bila ta blagajna tam odstranjena). SMS ostane v vrsti: tapnite «Pozabi telefon» in ga znova seznanite.
 whatsapp_cloud_help	Uporabite svoj Meta WhatsApp Cloud API. Ustvarite žeton System User z whatsapp_business_messaging (začasni žetoni iz nadzorne plošče potečejo). Podatki ostanejo samo na tem Strežniku — nikoli na dodatnih blagajnah. »Sprejeto« pomeni, da je Meta prevzela zahtevo, ne da jo je gost prejel.
 whatsapp_phone_id_ph	ID telefonske številke
 whatsapp_token_ph	Žeton za dostop (pustite prazno, da ga ohranite)
@@ -773,7 +775,7 @@ cloud_forgot	Ste pozabili geslo?
 cloud_signing_in	Prijavljanje…
 cloud_sending_reset	Pošiljanje povezave za ponastavitev…
 cloud_forgot_sent	Če ima ta e-pošta račun, je povezava za ponastavitev na poti.
-cloud_welcome	Prijavljen kot {user} · {plan}
+cloud_signed_in_as	Prijavljen kot {user}
 cloud_created	Račun ustvarjen. Preverite e-pošto za potrditev, ko lahko.
 cloud_cancel	Prekliči
 cloud_phone_ph	Telefon s kodo države (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Več artiklov se imenuje »{name}« — izberite praveg
 msg_pick_item_first	Najprej izberite artikel
 msg_item_no_longer_on_order	Tega artikla ni več v naročilu
 msg_table_order_changed	Naročilo te mize se je spremenilo — preverite ga, nato tapnite «Sprejmi plačilo»
+msg_cloud_delete_pending	Varnostna kopija v oblaku še ni izbrisana ({why}). Sinhronizacija z oblakom ostane izklopljena, dokler ni izbrisana; Khaynjo še naprej poskuša.
+msg_cloud_sign_in_ended	Vaša prijava v oblak Khaynjo se je končala, zato ta trgovina ne dela varnostnih kopij. Znova se prijavite v Nastavitve → Račun Khaynjo.
 msg_no_table_named	Ni mize z imenom »{name}«
 msg_cancelled_no_slip	Preklicano: {item} — vidno na zaslonu «Kuhinja»; samodejni tisk KOT je izklopljen, zato ni preklicnega listka
 msg_cancelled_slip	Preklicano: {item} — kuhinja dobi preklicni listek

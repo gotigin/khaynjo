@@ -801,4 +801,33 @@ mod live_emulator_tests {
         let (again, created_again) = sign_in_with_idp(Provider::Google, &tokens).unwrap();
         assert!(!created_again && again.local_id == session.local_id);
     }
+
+    /// A sign-in that ended for real: the account disabled, then deleted, at
+    /// the Auth Emulator. The renewal is refused with Google's own codes,
+    /// and the till reads each as "sign in again" (`SIGN_IN_ENDED`), not as
+    /// a network error to wait out.
+    #[test]
+    fn a_disabled_or_deleted_account_reads_as_sign_in_ended() {
+        if !live() {
+            return;
+        }
+        let email = format!("ended{}@example.com", rand::random::<u32>());
+        let (session, _) = crate::cloud_auth::continue_email(&email, "a-long-pass-1", None).unwrap();
+        let fresh = crate::cloud_auth::refresh_id_token(&session.refresh_token).unwrap();
+        assert_eq!(fresh.local_id, session.local_id);
+        let admin = |action: &str, body: serde_json::Value| {
+            let url = format!(
+                "{}/projects/{}/accounts:{action}",
+                endpoints::identity_base(),
+                crate::cloud_auth::FIREBASE_PROJECT_ID
+            );
+            ureq::post(&url).set("Authorization", "Bearer owner").send_json(body).unwrap();
+        };
+        admin("update", serde_json::json!({ "localId": session.local_id, "disableUser": true }));
+        let disabled = crate::cloud_auth::refresh_id_token(&session.refresh_token).unwrap_err();
+        assert_eq!(disabled, crate::cloud_auth::SIGN_IN_ENDED, "disabled");
+        admin("delete", serde_json::json!({ "localId": session.local_id }));
+        let deleted = crate::cloud_auth::refresh_id_token(&session.refresh_token).unwrap_err();
+        assert_eq!(deleted, crate::cloud_auth::SIGN_IN_ENDED, "deleted");
+    }
 }

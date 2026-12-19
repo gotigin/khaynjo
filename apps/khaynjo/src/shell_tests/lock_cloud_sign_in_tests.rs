@@ -74,7 +74,6 @@ mod lock_cloud_sign_in_tests {
                 product_code: String::new(),
                 email_verified_hint: None,
             },
-            subscription: None,
             plans: Vec::new(),
             billing: None,
             created_auth: false,
@@ -366,5 +365,37 @@ mod lock_cloud_sign_in_tests {
             }
         }
         assert!(wrong.is_empty(), "session changed outside set_session / unlock: {wrong:#?}");
+    }
+
+    /// The sign-in line names the person, never a plan: the account's plan
+    /// was its last checkout (possibly for another of its shops), and a plan
+    /// that could not be read used to show as "Free forever". What the cloud
+    /// sells today follows on the status line only.
+    #[test]
+    fn the_sign_in_line_names_the_person_and_no_plan() {
+        let shop = LockedShop::new();
+        let mut signed = bootstrap("owner-uid");
+        signed.me.username = "mona".into();
+        signed.plans = vec![cloud_api::PlanResponse {
+            plan_id: "live_cloud".into(),
+            sort_order: 2,
+            title: "Live cloud".into(),
+            quota_gb: Some(10),
+            bandwidth_band: "standard".into(),
+            price_inr_paise: Some(1_000_005),
+            includes_live_cloud: true,
+            includes_support: false,
+            configure: false,
+            checkout_ready: true,
+        }];
+        let (welcome, status) = cloud_sign_in_lines(&shop.st, &signed);
+        assert_eq!(welcome, "Signed in as mona");
+        assert_eq!(status, format!("Signed in as mona | Plans: Live cloud {}", cloud_api::format_plan_price_inr(Some(1_000_005))));
+        signed.created_auth = true;
+        signed.plans.clear();
+        let (welcome, status) = cloud_sign_in_lines(&shop.st, &signed);
+        assert_eq!(welcome, format!("{} — Signed in as mona", shop.st.t("cloud_created")));
+        assert_eq!(status, welcome);
+        assert!(!welcome.contains("Free forever"));
     }
 }

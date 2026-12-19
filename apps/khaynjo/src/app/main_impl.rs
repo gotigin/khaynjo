@@ -398,6 +398,25 @@ impl App {
                     None => {}
                 }
             }
+            let phone = sms_gateway::take_phone_news();
+            if phone != sms_gateway::PhoneNews::default() {
+                // Only what is still true for the open shop is said: a pass
+                // that ended just after a switch speaks for the old one.
+                let (open_panel, told) = {
+                    let st = app_state().lock().unwrap();
+                    let now = st.store.as_ref().and_then(|s| sms_gateway::view(s.db_path()).trouble);
+                    let told = phone.tell.filter(|t| Some(*t) == now).map(|t| (t, sms_phone_trouble_line(&st, t)));
+                    (st.settings_panel == Some("sms"), told)
+                };
+                if phone.repaint && open_panel {
+                    self.paint_sms_panel(cx);
+                }
+                match told {
+                    Some((sms_gateway::PhoneTrouble::Refused, line)) => self.show_refusal(cx, line),
+                    Some((_, line)) => self.set_status(cx, line),
+                    None => {}
+                }
+            }
             if let Some(result) = backup_once().lock().unwrap().take() {
                 match result {
                     Ok(path) => {

@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefonas pamirštas. Žinutės lieka eilėje.
 sms_local_bad_code	Įrašykite 6 skaitmenų kodą iš SMS Gateway
 sms_local_busy	Telefonas jau ieškomas
 sms_local_not_allowed	SMS susiejimo keisti negalima
+sms_local_not_answering	Telefonas neatsako nuo {time}. SMS lieka eilėje: laikykite telefoną parduotuvės Wi-Fi tinkle su atidaryta SMS Gateway. Jei dabar jo adresas kitas, spauskite «Pamiršti telefoną» ir susiekite jį iš naujo.
+sms_local_refused	Telefonas nebepriima šios kasos (SMS Gateway buvo įdiegta iš naujo arba ši kasa ten buvo pašalinta). SMS lieka eilėje: spauskite «Pamiršti telefoną» ir susiekite jį iš naujo.
 whatsapp_cloud_help	Naudokite savo Meta WhatsApp Cloud API. Sukurkite System User raktą su whatsapp_business_messaging (laikini skydelio raktai nustoja galioti). Duomenys lieka tik šiame Serveryje — niekada papildomose kasose. „Priimta“ reiškia, kad Meta priėmė užklausą, o ne kad svečias ją gavo.
 whatsapp_phone_id_ph	Telefono numerio ID
 whatsapp_token_ph	Prieigos raktas (palikite tuščią, kad išliktų)
@@ -773,7 +775,7 @@ cloud_forgot	Pamiršote slaptažodį?
 cloud_signing_in	Jungiamasi…
 cloud_sending_reset	Siunčiama atstatymo nuoroda…
 cloud_forgot_sent	Jei tas el. paštas turi paskyrą, atstatymo nuoroda jau pakeliui.
-cloud_welcome	Prisijungta kaip {user} · {plan}
+cloud_signed_in_as	Prisijungta kaip {user}
 cloud_created	Paskyra sukurta. Patikrinkite el. paštą patvirtinimui, kai galėsite.
 cloud_cancel	Atšaukti
 cloud_phone_ph	Telefonas su šalies kodu (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Kelios prekės vadinasi „{name}“ — pasirinkite j�
 msg_pick_item_first	Pirmiausia pasirinkite prekę
 msg_item_no_longer_on_order	Šios prekės užsakyme nebėra
 msg_table_order_changed	Šio stalo užsakymas pasikeitė — patikrinkite jį, tada spauskite «Priimti mokėjimą»
+msg_cloud_delete_pending	Atsarginė kopija debesyje dar neištrinta ({why}). Debesies sinchronizavimas lieka išjungtas, kol ji bus ištrinta; Khaynjo bando toliau.
+msg_cloud_sign_in_ended	Jūsų prisijungimas prie Khaynjo debesies baigėsi, todėl šios parduotuvės atsarginės kopijos nedaromos. Prisijunkite dar kartą skiltyje Nustatymai → Khaynjo paskyra.
 msg_no_table_named	Nėra stalo pavadinimu „{name}“
 msg_cancelled_no_slip	Atšaukta: {item} — matoma «Virtuvė» ekrane; automatinis KOT spausdinimas išjungtas, todėl atšaukimo lapelis nespausdinamas
 msg_cancelled_slip	Atšaukta: {item} — virtuvė gauna atšaukimo lapelį

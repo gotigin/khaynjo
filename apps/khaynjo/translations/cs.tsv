@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefon je zapomenut. Zprávy zůstanou ve frontě.
 sms_local_bad_code	Zadejte 6místný kód z SMS Gateway
 sms_local_busy	Telefon se už hledá
 sms_local_not_allowed	SMS párování nesmíte měnit
+sms_local_not_answering	Telefon neodpovídá od {time}. SMS zůstává ve frontě: nechte telefon na Wi-Fi obchodu s otevřenou aplikací SMS Gateway. Pokud má teď jinou adresu, klepněte na «Zapomenout telefon» a spárujte ho znovu.
+sms_local_refused	Telefon už tuto pokladnu nepřijímá (SMS Gateway byla přeinstalována nebo tam byla tato pokladna odebrána). SMS zůstává ve frontě: klepněte na «Zapomenout telefon» a spárujte ho znovu.
 whatsapp_cloud_help	Použijte vlastní Meta WhatsApp Cloud API. Vytvořte token System User s whatsapp_business_messaging (dočasné tokeny z panelu vyprší). Údaje zůstávají jen na tomto Serveru — nikdy na extra pokladnách. „Přijato“ znamená, že Meta požadavek převzala, ne že ho host obdržel.
 whatsapp_phone_id_ph	ID telefonního čísla
 whatsapp_token_ph	Přístupový token (ponechte prázdné pro zachování)
@@ -773,7 +775,7 @@ cloud_forgot	Zapomněli jste heslo?
 cloud_signing_in	Přihlašování…
 cloud_sending_reset	Odesílání odkazu pro resetování…
 cloud_forgot_sent	Pokud má tento e-mail účet, je na cestě odkaz pro obnovení.
-cloud_welcome	Jste přihlášeni jako {user} · {plan}
+cloud_signed_in_as	Jste přihlášeni jako {user}
 cloud_created	Účet vytvořen. Zkontrolujte svůj e-mail a ověřte, kdy můžete.
 cloud_cancel	Zrušit
 cloud_phone_ph	Telefon s předvolbou země (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Více položek se jmenuje „{name}“ — vyberte ji z
 msg_pick_item_first	Nejprve vyberte položku
 msg_item_no_longer_on_order	Tato položka už v objednávce není
 msg_table_order_changed	Objednávka tohoto stolu se změnila — zkontrolujte ji, pak klepněte na «Přijměte platbu»
+msg_cloud_delete_pending	Záloha v cloudu ještě není smazaná ({why}). Synchronizace s cloudem zůstane vypnutá, dokud nebude smazaná; Khaynjo to dál zkouší.
+msg_cloud_sign_in_ended	Vaše přihlášení ke Khaynjo cloudu skončilo, takže se tento obchod nezálohuje. Přihlaste se znovu v Nastavení → Khaynjo účet.
 msg_no_table_named	Stůl s názvem „{name}“ neexistuje
 msg_cancelled_no_slip	Zrušeno: {item} — vidět je to na obrazovce «Kuchyně»; automatický tisk KOT je vypnutý, takže storno lístek nebude
 msg_cancelled_slip	Zrušeno: {item} — kuchyně dostane storno lístek

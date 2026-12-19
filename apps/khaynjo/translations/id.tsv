@@ -211,6 +211,8 @@ sms_local_forgotten	Ponsel SMS dilupakan. Pesan tetap antre.
 sms_local_bad_code	Ketik kode 6 digit dari SMS Gateway
 sms_local_busy	Ponsel sudah sedang dicari
 sms_local_not_allowed	Tidak boleh mengubah pemasangan SMS
+sms_local_not_answering	Ponsel tidak menjawab sejak {time}. SMS tetap antre: biarkan ponsel di Wi-Fi toko dengan SMS Gateway terbuka. Jika sekarang alamatnya lain, ketuk «Lupakan ponsel» lalu pasangkan lagi.
+sms_local_refused	Ponsel tidak lagi menerima kasir ini (SMS Gateway diinstal ulang, atau kasir ini dihapus di sana). SMS tetap antre: ketuk «Lupakan ponsel» lalu pasangkan lagi.
 whatsapp_cloud_help	Gunakan Meta WhatsApp Cloud API milik Anda sendiri. Buat token System User dengan whatsapp_business_messaging (token sementara dari dasbor akan kedaluwarsa). Kredensial hanya tersimpan di Server ini — tidak pernah di kasir tambahan. “Diterima” berarti Meta sudah mengambil permintaan, bukan berarti tamu sudah menerimanya.
 whatsapp_phone_id_ph	ID nomor telepon
 whatsapp_token_ph	Token akses (kosongkan untuk mempertahankan)
@@ -773,7 +775,7 @@ cloud_forgot	Lupa kata sandi?
 cloud_signing_in	Sedang masuk…
 cloud_sending_reset	Mengirim tautan reset…
 cloud_forgot_sent	Jika email itu punya akun, tautan reset sedang dikirim.
-cloud_welcome	Masuk sebagai {user} · {plan}
+cloud_signed_in_as	Masuk sebagai {user}
 cloud_created	Akun dibuat. Periksa email untuk verifikasi bila bisa.
 cloud_cancel	Batal
 cloud_phone_ph	Telepon dengan kode negara (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Ada lebih dari satu item bernama "{name}" — pilih dar
 msg_pick_item_first	Pilih item dulu
 msg_item_no_longer_on_order	Item itu sudah tidak ada di pesanan
 msg_table_order_changed	Pesanan meja ini telah berubah — periksa dulu, lalu «Terima pembayaran»
+msg_cloud_delete_pending	Cadangan cloud belum dihapus ({why}). Sinkronisasi cloud tetap mati sampai cadangan terhapus; Khaynjo terus mencoba.
+msg_cloud_sign_in_ended	Sesi masuk Anda di cloud Khaynjo telah berakhir, jadi toko ini tidak dicadangkan. Masuk lagi di Pengaturan → Akun Khaynjo.
 msg_no_table_named	Tidak ada meja bernama "{name}"
 msg_cancelled_no_slip	{item} dibatalkan — tampil di layar «Dapur»; cetak otomatis KOT mati, jadi tanpa slip pembatalan
 msg_cancelled_slip	{item} dibatalkan — dapur menerima slip pembatalan

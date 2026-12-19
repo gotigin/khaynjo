@@ -211,6 +211,8 @@ sms_local_forgotten	Fón SMS dearmadta. Fanann teachtaireachtaí sa scuaine.
 sms_local_bad_code	Cuir isteach an cód 6 dhigit ó SMS Gateway
 sms_local_busy	Tá an fón á lorg cheana
 sms_local_not_allowed	Níl cead an phéireáil SMS a athrú
+sms_local_not_answering	Níor fhreagair an fón ó {time}. Fanann an SMS sa scuaine: coinnigh an fón ar Wi-Fi an tsiopa agus SMS Gateway oscailte. Má tá seoladh eile aige anois, roghnaigh «Déan dearmad ar an bhfón» agus péireáil arís é.
+sms_local_refused	Ní ghlacann an fón leis an scipéad seo a thuilleadh (athshuiteáladh SMS Gateway, nó baineadh an scipéad seo ansin). Fanann an SMS sa scuaine: roghnaigh «Déan dearmad ar an bhfón» agus péireáil arís é.
 whatsapp_cloud_help	Úsáid do Meta WhatsApp Cloud API féin. Cruthaigh comhartha System User le whatsapp_business_messaging (téann comharthaí sealadacha na deaise in éag). Fanann na sonraí ar an Server seo amháin — ní ar na scipéid bhreise riamh. Ciallaíonn “Glactha” gur ghlac Meta leis an iarratas, ní go bhfuair an t-aoi é.
 whatsapp_phone_id_ph	ID na huimhreach fóin
 whatsapp_token_ph	Comhartha rochtana (fág bán é chun é a choinneáil)
@@ -773,7 +775,7 @@ cloud_forgot	Focal faire dearmadta?
 cloud_signing_in	Ag síniú isteach…
 cloud_sending_reset	Nasc athshocraithe á sheoladh…
 cloud_forgot_sent	Má tá cuntas ag an ríomhphost sin, tá nasc athshocraithe ar an mbealach.
-cloud_welcome	Sínithe isteach mar {user} · {plan}
+cloud_signed_in_as	Sínithe isteach mar {user}
 cloud_created	Cuntas cruthaithe. Seiceáil do ríomhphost chun a fhíorú nuair is féidir leat.
 cloud_cancel	Cealaigh
 cloud_phone_ph	Fón le cód tíre (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Tá níos mó ná mír amháin darb ainm “{name}” �
 msg_pick_item_first	Roghnaigh mír ar dtús
 msg_item_no_longer_on_order	Níl an mhír sin ar an ordú a thuilleadh
 msg_table_order_changed	Tá ordú an bhoird seo athraithe — seiceáil é, ansin «Glac íocaíocht»
+msg_cloud_delete_pending	Níl an cúltaca scamaill scriosta fós ({why}). Fanann sioncrónú scamaill as go dtí go mbeidh sé scriosta; leanann Khaynjo ag iarraidh.
+msg_cloud_sign_in_ended	Tá do shíniú isteach i scamall Khaynjo tagtha chun deiridh, mar sin níl cúltaca á dhéanamh don siopa seo. Sínigh isteach arís i Socruithe → Cuntas Khaynjo.
 msg_no_table_named	Níl aon bhord darb ainm “{name}”
 msg_cancelled_no_slip	{item} curtha ar ceal — ar an scáileán «Cistin»; tá uathphriontáil KOT múchta, mar sin níl duillín cealaithe ann
 msg_cancelled_slip	{item} curtha ar ceal — faigheann an chistin duillín cealaithe

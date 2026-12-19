@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फ़ोन भुला दिया गया। स�
 sms_local_bad_code	SMS Gateway का 6 अंकों का कोड लिखें
 sms_local_busy	फ़ोन पहले से खोजा जा रहा है
 sms_local_not_allowed	SMS जोड़ी बदलने की अनुमति नहीं
+sms_local_not_answering	फ़ोन ने {time} से जवाब नहीं दिया है। SMS कतार में रहता है: SMS Gateway खुला रखकर फ़ोन को दुकान के Wi-Fi पर रखें। अगर अब उसका कोई दूसरा पता है, तो «फ़ोन भूलें» दबाएँ और फिर से जोड़ें।
+sms_local_refused	फ़ोन अब इस टिल को स्वीकार नहीं करता (SMS Gateway फिर से इंस्टॉल हुआ, या वहाँ से यह टिल हटा दिया गया)। SMS कतार में रहता है: «फ़ोन भूलें» दबाएँ और फिर से जोड़ें।
 whatsapp_cloud_help	अपना खुद का Meta WhatsApp Cloud API इस्तेमाल करें। whatsapp_business_messaging वाला System User टोकन बनाएँ (डैशबोर्ड के अस्थायी टोकन की मियाद खत्म हो जाती है)। यह जानकारी सिर्फ़ इसी सर्वर पर रहती है — अतिरिक्त टिल पर कभी नहीं। “स्वीकृत” का मतलब है कि Meta ने अनुरोध ले लिया, यह नहीं कि मेहमान को संदेश मिल गया।
 whatsapp_phone_id_ph	फ़ोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (रखने के लिए खाली छोड़ें)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड भूल गए?
 cloud_signing_in	साइन इन हो रहा है…
 cloud_sending_reset	रीसेट लिंक भेजा जा रहा है...
 cloud_forgot_sent	यदि उस ईमेल में कोई खाता है, तो एक रीसेट लिंक रास्ते में है।
-cloud_welcome	{user} · {plan} के रूप में साइन इन किया गया
+cloud_signed_in_as	{user} के रूप में साइन इन किया गया
 cloud_created	खाता बनाया गया. जब आप कर सकें तो सत्यापित करने के लिए अपना ईमेल जांचें।
 cloud_cancel	रद्द करें
 cloud_phone_ph	देश कोड के साथ फ़ोन (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	“{name}” नाम के एक से ज़्�
 msg_pick_item_first	पहले कोई आइटम चुनें
 msg_item_no_longer_on_order	वह आइटम अब ऑर्डर में नहीं है
 msg_table_order_changed	इस टेबल का ऑर्डर बदल गया है — जाँच लें, फिर «भुगतान लें»
+msg_cloud_delete_pending	क्लाउड बैकअप अभी हटाया नहीं गया है ({why})। जब तक हट नहीं जाता, क्लाउड सिंक बंद रहेगा; खैंजो कोशिश करता रहेगा।
+msg_cloud_sign_in_ended	आपका खैंजो क्लाउड साइन इन खत्म हो गया है, इसलिए इस दुकान का बैकअप नहीं हो रहा। सेटिंग → खैंजो खाता में फिर से साइन इन करें।
 msg_no_table_named	“{name}” नाम की कोई टेबल नहीं
 msg_cancelled_no_slip	{item} रद्द — «रसोई» स्क्रीन पर दिखेगा; KOT ऑटो-प्रिंट बंद है, इसलिए रद्द पर्ची नहीं छपेगी
 msg_cancelled_slip	{item} रद्द — रसोई को रद्द पर्ची मिलेगी

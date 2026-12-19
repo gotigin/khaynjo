@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन भुला गे। संदेश ला�
 sms_local_bad_code	SMS Gateway के 6 अंक के कोड लिखव
 sms_local_busy	फोन पहिले ले खोजत हवय
 sms_local_not_allowed	SMS जोड़ी बदले के अधिकार नई ए
+sms_local_not_answering	फोन ह {time} ले जवाब नइ देहे हे। SMS लाइन म रहिही: SMS Gateway खुला रख के फोन ला दुकान के Wi-Fi म रखव। कहूँ अब ओकर दूसर पता हे, त “फोन भुलाव” दबावव अउ फेर ले जोड़व।
+sms_local_refused	फोन अब ए टिल ला नइ मानय (SMS Gateway फेर ले इंस्टॉल होइस, या उहाँ ए टिल ला हटा दे गिस)। SMS लाइन म रहिही: “फोन भुलाव” दबावव अउ फेर ले जोड़व।
 whatsapp_cloud_help	अपन खुद के Meta WhatsApp Cloud API बउरव। whatsapp_business_messaging वाला System User टोकन बनावव (डैशबोर्ड के अस्थायी टोकन के मियाद खतम हो जाथे)। ए जानकारी सिरिफ इही सर्वर म रहिथे — अतिरिक्त टिल म कभू नइ। “स्वीकृत” के मतलब हे के Meta ह अनुरोध ले लिस, ए नइ के मेहमान ल संदेश मिल गे।
 whatsapp_phone_id_ph	फ़ोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (ओही ल रखे बर खाली छोड़व)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड भूल गए?
 cloud_signing_in	इन कर रहे हैं…
 cloud_sending_reset	रीसेट लिंक भेजा जा रहा है...
 cloud_forgot_sent	यदि उस ईमेल में कोई खाता है, तो एक रीसेट लिंक रास्ते में है।
-cloud_welcome	{user} · {plan} के रूप में साइन इन किया गया
+cloud_signed_in_as	{user} के रूप में साइन इन किया गया
 cloud_created	खाता बनाया गया. जब आप कर सकें तो सत्यापित करने के लिए अपना ईमेल जांचें।
 cloud_cancel	रद्द
 cloud_phone_ph	देस कोड संग फोन (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	एक ले जादा आइटम के ना�
 msg_pick_item_first	पहिली आइटम चुनव
 msg_item_no_longer_on_order	ए आइटम अब ऑर्डर म नइ हे
 msg_table_order_changed	ए मेज़ के ऑर्डर बदल गे हे — जाँच लेव, फेर “भुगतान लेव”
+msg_cloud_delete_pending	क्लाउड बैकअप अभी नइ हटे हे ({why})। जब तक नइ हटही, क्लाउड सिंक बंद रहिही; खैंजो कोसिस करत रहिही।
+msg_cloud_sign_in_ended	तुंहर खैंजो क्लाउड साइन इन खतम हो गे, एकर सेती ए दुकान के बैकअप नइ होवत हे। सेटिंग → खैंजो खाता म फेर ले साइन इन करव।
 msg_no_table_named	"{name}" नाम के कोनो मेज़ नइ हे
 msg_cancelled_no_slip	{item} रद्द — “रसोई” स्क्रीन म दिखही; KOT ऑटो-प्रिंट बंद हे, एकरे सेती रद्द पर्ची नइ छपय
 msg_cancelled_slip	{item} रद्द — रसोई ला रद्द पर्ची मिलही

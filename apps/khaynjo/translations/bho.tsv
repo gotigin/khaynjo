@@ -211,6 +211,8 @@ sms_local_forgotten	SMS फोन भुलाइल। संदेश कत�
 sms_local_bad_code	SMS Gateway के 6 अंक के कोड लिखीं
 sms_local_busy	फोन पहिले से खोजल जात बा
 sms_local_not_allowed	SMS जोड़ाई बदले के अधिकार नईखे
+sms_local_not_answering	फोन {time} से जवाब नइखे देले। SMS कतार में रही: फोन के दोकान के Wi-Fi पर SMS Gateway खोल के राखीं। अगर अब ओकर दोसर पता बा, त «फोन भुलाईं» दबाईं आ फेर से जोड़ीं।
+sms_local_refused	फोन अब एह टिल के ना मानेला (SMS Gateway फेर से इंस्टॉल भइल, भा ई टिल उहाँ से हटावल गइल)। SMS कतार में रही: «फोन भुलाईं» दबाईं आ फेर से जोड़ीं।
 whatsapp_cloud_help	आपन Meta WhatsApp Cloud API इस्तेमाल करीं। whatsapp_business_messaging वाला System User टोकन बनाईं (डैशबोर्ड के अस्थायी टोकन के मियाद खतम हो जाला)। ई जानकारी खाली एही सर्वर पर रहेला — अतिरिक्त टिल पर कबो ना। “स्वीकृत” के मतलब बा कि Meta अनुरोध ले लिहलस, ई ना कि मेहमान के संदेस मिल गइल।
 whatsapp_phone_id_ph	फोन नंबर ID
 whatsapp_token_ph	एक्सेस टोकन (उहे रखे खातिर खाली छोड़ीं)
@@ -773,7 +775,7 @@ cloud_forgot	पासवर्ड भूल गइल बानी?
 cloud_signing_in	साइन इन कर रहल बानी...
 cloud_sending_reset	रीसेट लिंक भेजल जा रहल बा...
 cloud_forgot_sent	अगर ओह ईमेल के खाता बा त रीसेट लिंक रास्ता में बा.
-cloud_welcome	{user} · {plan} के रूप में साइन इन कइल गइल बा
+cloud_signed_in_as	{user} के रूप में साइन इन कइल गइल बा
 cloud_created	खाता बनावल गइल बा. कब हो सकेला एकर सत्यापन करे खातिर आपन ईमेल देख लीं.
 cloud_cancel	रद्द
 cloud_phone_ph	देश कोड के साथे फोन (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	“{name}” नाम के एक से जाद�
 msg_pick_item_first	पहिले कवनो सामान चुनीं
 msg_item_no_longer_on_order	उ सामान अब ऑर्डर में नइखे
 msg_table_order_changed	एह टेबल के ऑर्डर बदल गइल बा — जाँच लीं, फेर «भुगतान लीं»
+msg_cloud_delete_pending	क्लाउड बैकअप अबहीं नइखे मिटल ({why})। जब ले ना मिटी, क्लाउड सिंक बंद रही; खयनजो कोसिस करत रही।
+msg_cloud_sign_in_ended	राउर खयनजो क्लाउड साइन इन खतम हो गइल, एह से ई दोकान के बैकअप नइखे होत। सेटिंग → खयनजो खाता में फेर से साइन इन करीं।
 msg_no_table_named	“{name}” नाम के कवनो टेबल नइखे
 msg_cancelled_no_slip	{item} रद्द — «रसोई» स्क्रीन पर देखाई; KOT अपने से छाप बंद बा, एह से रद्द पर्ची नइखे
 msg_cancelled_slip	{item} रद्द — रसोई के रद्द पर्ची जाई

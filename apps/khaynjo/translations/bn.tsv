@@ -211,6 +211,8 @@ sms_local_forgotten	SMS ফোন ভোলা হয়েছে। বার�
 sms_local_bad_code	SMS Gateway-এর ৬ সংখ্যার কোড লিখুন
 sms_local_busy	ফোন ইতিমধ্যে খোঁজা হচ্ছে
 sms_local_not_allowed	SMS জোড়া বদলানোর অনুমতি নেই
+sms_local_not_answering	{time} থেকে ফোন সাড়া দেয়নি। SMS সারিতে থাকে: SMS Gateway খোলা রেখে ফোনটি দোকানের Wi-Fi-তে রাখুন। যদি এখন এর অন্য ঠিকানা থাকে, «ফোন ভুলে যান» চাপুন এবং আবার জোড়া লাগান।
+sms_local_refused	ফোন আর এই টিল গ্রহণ করে না (SMS Gateway আবার ইনস্টল করা হয়েছে, বা সেখানে এই টিল সরানো হয়েছে)। SMS সারিতে থাকে: «ফোন ভুলে যান» চাপুন এবং আবার জোড়া লাগান।
 whatsapp_cloud_help	আপনার নিজের Meta WhatsApp Cloud API ব্যবহার করুন। whatsapp_business_messaging সহ একটি System User টোকেন তৈরি করুন (ড্যাশবোর্ডের অস্থায়ী টোকেনের মেয়াদ শেষ হয়ে যায়)। এই তথ্য শুধু এই সার্ভারেই থাকে — অতিরিক্ত টিলে কখনো নয়। “গৃহীত” মানে Meta অনুরোধটি নিয়েছে, অতিথি বার্তা পেয়েছেন তা নয়।
 whatsapp_phone_id_ph	ফোন নম্বর ID
 whatsapp_token_ph	অ্যাক্সেস টোকেন (আগেরটি রাখতে ফাঁকা রাখুন)
@@ -773,7 +775,7 @@ cloud_forgot	পাসওয়ার্ড ভুলে গেছেন?
 cloud_signing_in	সাইন ইন করা হচ্ছে...
 cloud_sending_reset	রিসেট লিঙ্ক পাঠানো হচ্ছে...
 cloud_forgot_sent	যদি সেই ইমেলের একটি অ্যাকাউন্ট থাকে, একটি রিসেট লিঙ্ক পথে রয়েছে৷
-cloud_welcome	{user} · {plan} হিসাবে সাইন ইন করেছেন৷
+cloud_signed_in_as	{user} হিসাবে সাইন ইন করেছেন
 cloud_created	অ্যাকাউন্ট তৈরি করা হয়েছে। আপনি কখন পারেন তা যাচাই করতে আপনার ইমেল চেক করুন।
 cloud_cancel	বাতিল করুন
 cloud_phone_ph	দেশের কোডসহ ফোন (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	“{name}” নামে একাধিক আইট�
 msg_pick_item_first	আগে একটি আইটেম বাছুন
 msg_item_no_longer_on_order	ওই আইটেম আর অর্ডারে নেই
 msg_table_order_changed	এই টেবিলের অর্ডার বদলে গেছে — দেখে নিন, তারপর «পেমেন্ট নিন»
+msg_cloud_delete_pending	ক্লাউড ব্যাকআপ এখনো মোছা হয়নি ({why})। মোছা না হওয়া পর্যন্ত ক্লাউড সিঙ্ক বন্ধ থাকবে; খায়ঞ্জো চেষ্টা চালিয়ে যাচ্ছে।
+msg_cloud_sign_in_ended	আপনার খায়ঞ্জো ক্লাউড সাইন-ইন শেষ হয়েছে, তাই এই দোকানের ব্যাকআপ হচ্ছে না। আবার সাইন ইন করুন: সেটিংস → খায়ঞ্জো খাতা।
 msg_no_table_named	“{name}” নামে কোনো টেবিল নেই
 msg_cancelled_no_slip	{item} বাতিল — «রান্নাঘর» স্ক্রিনে দেখা যাবে; KOT অটো-প্রিন্ট বন্ধ, তাই বাতিলের স্লিপ নেই
 msg_cancelled_slip	{item} বাতিল — রান্নাঘর বাতিলের স্লিপ পাবে

@@ -211,6 +211,8 @@ sms_local_forgotten	SMS-Telefon vergessen. Nachrichten bleiben in der Warteschla
 sms_local_bad_code	6-stelligen Code aus SMS Gateway eingeben
 sms_local_busy	Das Telefon wird schon gesucht
 sms_local_not_allowed	SMS-Kopplung darf nicht geändert werden
+sms_local_not_answering	Das Telefon hat seit {time} nicht geantwortet. Die SMS bleibt in der Warteschlange: Lassen Sie das Telefon mit geöffnetem SMS Gateway im WLAN des Ladens. Hat es jetzt eine andere Adresse, tippen Sie auf «Telefon vergessen» und koppeln Sie es erneut.
+sms_local_refused	Das Telefon nimmt diese Kasse nicht mehr an (SMS Gateway wurde neu installiert oder diese Kasse wurde dort entfernt). Die SMS bleibt in der Warteschlange: Tippen Sie auf «Telefon vergessen» und koppeln Sie es erneut.
 whatsapp_cloud_help	Nutze deine eigene Meta WhatsApp Cloud API. Erstelle ein System-User-Token mit whatsapp_business_messaging (temporäre Dashboard-Tokens laufen ab). Die Zugangsdaten bleiben nur auf diesem Server — nie auf Extra-Kassen. „Akzeptiert“ heißt, dass Meta die Anfrage angenommen hat, nicht dass der Gast sie erhalten hat.
 whatsapp_phone_id_ph	ID der Telefonnummer
 whatsapp_token_ph	Zugriffstoken (leer lassen, um es zu behalten)
@@ -773,7 +775,7 @@ cloud_forgot	Passwort vergessen?
 cloud_signing_in	Anmelden…
 cloud_sending_reset	Link zum Zurücksetzen wird gesendet…
 cloud_forgot_sent	Wenn für diese E-Mail ein Konto vorhanden ist, ist ein Link zum Zurücksetzen unterwegs.
-cloud_welcome	Angemeldet als {user} · {plan}
+cloud_signed_in_as	Angemeldet als {user}
 cloud_created	Konto erstellt. Überprüfen Sie Ihre E-Mails, um dies zu überprüfen, wann immer Sie können.
 cloud_cancel	Stornieren
 cloud_phone_ph	Telefon mit Ländervorwahl (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Mehrere Artikel heißen „{name}“ — bitte aus der 
 msg_pick_item_first	Zuerst einen Artikel wählen
 msg_item_no_longer_on_order	Dieser Artikel ist nicht mehr in der Bestellung
 msg_table_order_changed	Die Bestellung dieses Tisches hat sich geändert — erst prüfen, dann «Zahlung annehmen»
+msg_cloud_delete_pending	Die Cloud-Sicherung ist noch nicht gelöscht ({why}). Der Cloud-Sync bleibt aus, bis sie gelöscht ist; Khaynjo versucht es weiter.
+msg_cloud_sign_in_ended	Ihre Anmeldung bei der Khaynjo-Cloud ist beendet, daher wird dieser Laden nicht gesichert. Melden Sie sich unter Einstellungen → Khaynjo-Konto erneut an.
 msg_no_table_named	Kein Tisch namens „{name}“
 msg_cancelled_no_slip	{item} storniert — auf dem Bildschirm «Küche»; KOT-Autodruck ist aus, daher kein Storno-Bon
 msg_cancelled_slip	{item} storniert — die Küche bekommt einen Storno-Bon

@@ -211,6 +211,8 @@ sms_local_forgotten	Telefonul SMS a fost uitat. Mesajele rămân la coadă.
 sms_local_bad_code	Scrieți codul de 6 cifre din SMS Gateway
 sms_local_busy	Telefonul este deja căutat
 sms_local_not_allowed	Nu puteți schimba asocierea SMS
+sms_local_not_answering	Telefonul nu a mai răspuns din {time}. SMS rămâne la coadă: țineți telefonul pe Wi-Fi-ul magazinului, cu SMS Gateway deschis. Dacă acum are altă adresă, apăsați «Uită telefonul» și asociați-l din nou.
+sms_local_refused	Telefonul nu mai acceptă această casă (SMS Gateway a fost reinstalat sau această casă a fost ștearsă acolo). SMS rămâne la coadă: apăsați «Uită telefonul» și asociați-l din nou.
 whatsapp_cloud_help	Folosește propriul tău Meta WhatsApp Cloud API. Creează un token System User cu whatsapp_business_messaging (tokenurile temporare din tabloul de bord expiră). Datele rămân doar pe acest Server — niciodată pe casele suplimentare. „Acceptat” înseamnă că Meta a preluat cererea, nu că oaspetele a primit-o.
 whatsapp_phone_id_ph	ID-ul numărului de telefon
 whatsapp_token_ph	Token de acces (lasă gol pentru a-l păstra)
@@ -773,7 +775,7 @@ cloud_forgot	Ați uitat parola?
 cloud_signing_in	Se conectează…
 cloud_sending_reset	Se trimite linkul de resetare…
 cloud_forgot_sent	Dacă acel e-mail are un cont, linkul de resetare este pe drum.
-cloud_welcome	Conectat ca {user} · {plan}
+cloud_signed_in_as	Conectat ca {user}
 cloud_created	Cont creat. Verificați e-mailul pentru confirmare când puteți.
 cloud_cancel	Anulați
 cloud_phone_ph	Telefon cu prefixul țării (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Mai multe articole se numesc „{name}” — alege-l d
 msg_pick_item_first	Alege mai întâi un articol
 msg_item_no_longer_on_order	Articolul nu mai este pe comandă
 msg_table_order_changed	Comanda acestei mese s-a schimbat — verific-o, apoi «Încasează plata»
+msg_cloud_delete_pending	Copia de rezervă din cloud nu este încă ștearsă ({why}). Sincronizarea cu cloudul rămâne oprită până atunci; Khaynjo încearcă în continuare.
+msg_cloud_sign_in_ended	Conectarea dvs. la cloudul Khaynjo s-a încheiat, deci acest magazin nu face copii de rezervă. Conectați-vă din nou în Setări → Cont Khaynjo.
 msg_no_table_named	Nicio masă numită „{name}”
 msg_cancelled_no_slip	S-a anulat {item} — apare pe ecranul «Bucătărie»; tipărirea automată KOT este oprită, deci nu se tipărește bon de anulare
 msg_cancelled_slip	S-a anulat {item} — bucătăria primește un bon de anulare

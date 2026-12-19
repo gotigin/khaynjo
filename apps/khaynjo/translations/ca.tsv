@@ -211,6 +211,8 @@ sms_local_forgotten	Telèfon SMS oblidat. Els missatges queden a la cua.
 sms_local_bad_code	Escriviu el codi de 6 xifres de SMS Gateway
 sms_local_busy	Ja s'està cercant el telèfon
 sms_local_not_allowed	No podeu canviar l'emparellament SMS
+sms_local_not_answering	El telèfon no respon des de {time}. L'SMS queda a la cua: mantingueu el telèfon al Wi-Fi de la botiga amb SMS Gateway obert. Si ara té una altra adreça, toqueu «Oblida el telèfon» i torneu-lo a emparellar.
+sms_local_refused	El telèfon ja no accepta aquesta caixa (s'ha reinstal·lat SMS Gateway o s'hi ha eliminat aquesta caixa). L'SMS queda a la cua: toqueu «Oblida el telèfon» i torneu-lo a emparellar.
 whatsapp_cloud_help	Feu servir la vostra pròpia API Meta WhatsApp Cloud. Creeu un testimoni de System User amb whatsapp_business_messaging (els testimonis temporals del tauler caduquen). Les credencials es queden només en aquest Servidor — mai a les caixes extra. «Acceptat» vol dir que Meta ha rebut la sol·licitud, no que el convidat l'hagi rebuda.
 whatsapp_phone_id_ph	ID del número de telèfon
 whatsapp_token_ph	Testimoni d'accés (deixeu-lo en blanc per conservar-lo)
@@ -773,7 +775,7 @@ cloud_forgot	Heu oblidat la contrasenya?
 cloud_signing_in	S'està iniciant la sessió...
 cloud_sending_reset	S'està enviant l'enllaç de restabliment...
 cloud_forgot_sent	Si aquest correu electrònic té un compte, hi ha un enllaç de restabliment en camí.
-cloud_welcome	S'ha iniciat la sessió com a {user} · {plan}
+cloud_signed_in_as	S'ha iniciat la sessió com a {user}
 cloud_created	Compte creat. Revisa el teu correu electrònic per verificar quan puguis.
 cloud_cancel	Cancel·la
 cloud_phone_ph	Telèfon amb prefix del país (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Hi ha més d'un article que es diu «{name}» — trieu
 msg_pick_item_first	Primer trieu un article
 msg_item_no_longer_on_order	Aquest article ja no és a la comanda
 msg_table_order_changed	La comanda d'aquesta taula ha canviat — reviseu-la i després toqueu «Cobra»
+msg_cloud_delete_pending	La còpia del núvol encara no s'ha esborrat ({why}). La sincronització al núvol queda desactivada fins que s'esborri; Khaynjo continua intentant-ho.
+msg_cloud_sign_in_ended	La vostra sessió al núvol de Khaynjo ha acabat, així que aquesta botiga no fa còpies. Torneu a iniciar la sessió a Ajustos → Compte de Khaynjo.
 msg_no_table_named	No hi ha cap taula anomenada «{name}»
 msg_cancelled_no_slip	S'ha anul·lat {item} — surt a la pantalla Cuina; la impressió automàtica de KOT està desactivada, així que no hi ha tiquet d'anul·lació
 msg_cancelled_slip	S'ha anul·lat {item} — la cuina rep un tiquet d'anul·lació

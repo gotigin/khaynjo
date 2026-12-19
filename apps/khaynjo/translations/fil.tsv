@@ -211,6 +211,8 @@ sms_local_forgotten	Nakalimutan ang SMS telepono. Mananatili ang mensahe sa pila
 sms_local_bad_code	Ilagay ang 6 na digit na code mula sa SMS Gateway
 sms_local_busy	Hinahanap na ang telepono
 sms_local_not_allowed	Hindi puwedeng baguhin ang pagpares ng SMS
+sms_local_not_answering	Hindi pa sumasagot ang telepono mula noong {time}. Nananatili ang SMS sa pila: panatilihin ang telepono sa Wi-Fi ng tindahan na bukas ang SMS Gateway. Kung iba na ang address nito, pindutin ang «Kalimutan ang telepono» at ipares itong muli.
+sms_local_refused	Hindi na tinatanggap ng telepono ang kahang ito (na-reinstall ang SMS Gateway, o tinanggal doon ang kahang ito). Nananatili ang SMS sa pila: pindutin ang «Kalimutan ang telepono» at ipares itong muli.
 whatsapp_cloud_help	Gamitin ang sarili mong Meta WhatsApp Cloud API. Gumawa ng System User token na may whatsapp_business_messaging (nag-e-expire ang mga pansamantalang token ng dashboard). Nananatili lamang ang mga detalye sa Server na ito — hindi kailanman sa mga dagdag na kaha. Ang “Tinanggap” ay nangangahulugang kinuha ng Meta ang kahilingan, hindi na natanggap ito ng bisita.
 whatsapp_phone_id_ph	ID ng numero ng telepono
 whatsapp_token_ph	Access token (iwanang blangko para panatilihin)
@@ -773,7 +775,7 @@ cloud_forgot	Nakalimutan ang password?
 cloud_signing_in	Nagsa-sign in…
 cloud_sending_reset	Ipinapadala ang reset link…
 cloud_forgot_sent	Kung may account ang email na iyon, paparating ang reset link.
-cloud_welcome	Naka-sign in bilang {user} · {plan}
+cloud_signed_in_as	Naka-sign in bilang {user}
 cloud_created	Nagawa ang account. Suriin ang email para i-verify kapag pwede.
 cloud_cancel	Kanselahin
 cloud_phone_ph	Telepono na may country code (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Mahigit sa isang item ang may pangalang "{name}" — pi
 msg_pick_item_first	Pumili muna ng item
 msg_item_no_longer_on_order	Wala na sa order ang item na iyan
 msg_table_order_changed	Nagbago ang order ng mesang ito — suriin muna ito, saka «Kunin ang bayad»
+msg_cloud_delete_pending	Hindi pa nabubura ang backup sa cloud ({why}). Mananatiling naka-off ang cloud sync hanggang mabura ito; patuloy na sumusubok ang Khaynjo.
+msg_cloud_sign_in_ended	Natapos na ang pag-sign in mo sa Khaynjo cloud, kaya hindi nagba-back up ang tindahang ito. Mag-sign in ulit sa Mga setting → Khaynjo account.
 msg_no_table_named	Walang mesang may pangalang "{name}"
 msg_cancelled_no_slip	Kinansela ang {item} — makikita sa screen ng «Kusina»; naka-off ang auto-print ng KOT, kaya walang cancel slip
 msg_cancelled_slip	Kinansela ang {item} — makakatanggap ang kusina ng cancel slip

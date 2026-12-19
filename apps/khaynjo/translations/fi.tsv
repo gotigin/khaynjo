@@ -211,6 +211,8 @@ sms_local_forgotten	SMS-puhelin unohdettu. Viestit jäävät jonoon.
 sms_local_bad_code	Kirjoita 6-numeroinen koodi SMS Gatewaysta
 sms_local_busy	Puhelinta etsitään jo
 sms_local_not_allowed	SMS-paritusta ei saa muuttaa
+sms_local_not_answering	Puhelin ei ole vastannut kello {time} lähtien. SMS jää jonoon: pidä puhelin kaupan Wi-Fissä SMS Gateway auki. Jos sillä on nyt toinen osoite, valitse «Unohda puhelin» ja parita se uudelleen.
+sms_local_refused	Puhelin ei enää hyväksy tätä kassaa (SMS Gateway asennettiin uudelleen tai tämä kassa poistettiin siellä). SMS jää jonoon: valitse «Unohda puhelin» ja parita se uudelleen.
 whatsapp_cloud_help	Käytä omaa Meta WhatsApp Cloud API:asi. Luo System User -tunnus, jossa on whatsapp_business_messaging (hallintapaneelin väliaikaiset tunnukset vanhenevat). Tiedot pysyvät vain tällä palvelimella — eivät koskaan lisäkassoilla. ”Hyväksytty” tarkoittaa, että Meta otti pyynnön vastaan, ei sitä, että vieras sai viestin.
 whatsapp_phone_id_ph	Puhelinnumeron tunnus
 whatsapp_token_ph	Käyttöoikeustunnus (jätä tyhjäksi säilyttääksesi)
@@ -773,7 +775,7 @@ cloud_forgot	Unohditko salasanan?
 cloud_signing_in	Kirjaudutaan sisään…
 cloud_sending_reset	Lähetetään nollauslinkkiä…
 cloud_forgot_sent	Jos kyseisellä sähköpostilla on tili, palautuslinkki on tulossa.
-cloud_welcome	Kirjautunut sisään nimellä {user} · {plan}
+cloud_signed_in_as	Kirjautunut sisään nimellä {user}
 cloud_created	Tili luotu. Tarkista sähköpostisi varmistaaksesi, milloin voit.
 cloud_cancel	Peruuttaa
 cloud_phone_ph	Puhelin maatunnuksella (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	Useamman tuotteen nimi on ”{name}” — valitse se l
 msg_pick_item_first	Valitse ensin tuote
 msg_item_no_longer_on_order	Tuote ei ole enää tilauksessa
 msg_table_order_changed	Tämän pöydän tilaus on muuttunut — tarkista se, sitten «Ota maksu»
+msg_cloud_delete_pending	Pilven varmuuskopiota ei ole vielä poistettu ({why}). Pilvisynkronointi pysyy pois päältä, kunnes se on poistettu; Khaynjo yrittää edelleen.
+msg_cloud_sign_in_ended	Kirjautumisesi Khaynjo-pilveen on päättynyt, joten tätä kauppaa ei varmuuskopioida. Kirjaudu uudelleen: Asetukset → Khaynjo tili.
 msg_no_table_named	Ei pöytää nimeltä ”{name}”
 msg_cancelled_no_slip	{item} peruttu — näkyy «Keittiö»-näytöllä; KOT:n automaattitulostus on pois päältä, joten peruutuslipuketta ei tulosteta
 msg_cancelled_slip	{item} peruttu — keittiö saa peruutuslipukkeen

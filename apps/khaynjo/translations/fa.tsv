@@ -211,6 +211,8 @@ sms_local_forgotten	گوشی پیامک فراموش شد. پیام‌ها در 
 sms_local_bad_code	کد ۶ رقمی SMS Gateway را وارد کنید
 sms_local_busy	گوشی از پیش در حال یافتن است
 sms_local_not_allowed	تغییر جفت‌سازی پیامک مجاز نیست
+sms_local_not_answering	گوشی از ساعت {time} پاسخ نداده است. پیامک در صف می‌ماند: گوشی را با SMS Gateway باز روی Wi-Fi فروشگاه نگه دارید. اگر اکنون نشانی دیگری دارد، «فراموش کردن گوشی» را بزنید و دوباره جفت کنید.
+sms_local_refused	گوشی دیگر این صندوق را نمی‌پذیرد (SMS Gateway دوباره نصب شده یا این صندوق در آن حذف شده است). پیامک در صف می‌ماند: «فراموش کردن گوشی» را بزنید و دوباره جفت کنید.
 whatsapp_cloud_help	از Meta WhatsApp Cloud API خودتان استفاده کنید. یک توکن System User با whatsapp_business_messaging بسازید (توکن‌های موقت داشبورد منقضی می‌شوند). این اطلاعات فقط روی همین سرور می‌ماند — هرگز روی صندوق‌های اضافه نمی‌رود. «پذیرفته شد» یعنی Meta درخواست را گرفته است، نه اینکه مهمان پیام را دریافت کرده باشد.
 whatsapp_phone_id_ph	شناسهٔ شماره تلفن
 whatsapp_token_ph	توکن دسترسی (برای نگه داشتن همان، خالی بگذارید)
@@ -773,7 +775,7 @@ cloud_forgot	رمز را فراموش کردید؟
 cloud_signing_in	در حال ورود…
 cloud_sending_reset	در حال ارسال پیوند بازنشانی…
 cloud_forgot_sent	اگر آن ایمیل حساب داشته باشد، پیوند بازنشانی در راه است.
-cloud_welcome	وارد شده به‌عنوان {user} · {plan}
+cloud_signed_in_as	وارد شده به‌عنوان {user}
 cloud_created	حساب ساخته شد. وقتی توانستید ایمیل را برای تأیید بررسی کنید.
 cloud_cancel	لغو
 cloud_phone_ph	تلفن با کد کشور (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	بیش از یک کالا «{name}» نام دارد �
 msg_pick_item_first	اول یک کالا انتخاب کنید
 msg_item_no_longer_on_order	آن کالا دیگر در سفارش نیست
 msg_table_order_changed	سفارش این میز تغییر کرده است — آن را بررسی کنید، سپس «گرفتن پرداخت»
+msg_cloud_delete_pending	پشتیبان ابری هنوز حذف نشده است ({why}). تا حذف نشود، همگام‌سازی ابری خاموش می‌ماند؛ Khaynjo همچنان تلاش می‌کند.
+msg_cloud_sign_in_ended	ورود شما به ابر Khaynjo پایان یافته است، بنابراین از این فروشگاه پشتیبان گرفته نمی‌شود. دوباره وارد شوید: تنظیمات → حساب Khaynjo.
 msg_no_table_named	میزی به نام «{name}» نیست
 msg_cancelled_no_slip	{item} لغو شد — در صفحه «آشپزخانه» دیده می‌شود؛ چاپ خودکار KOT خاموش است، پس برگه لغو نیست
 msg_cancelled_slip	{item} لغو شد — آشپزخانه برگه لغو می‌گیرد

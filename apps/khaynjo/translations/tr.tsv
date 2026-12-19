@@ -211,6 +211,8 @@ sms_local_forgotten	SMS telefonu unutuldu. İletiler kuyrukta kalır.
 sms_local_bad_code	SMS Gateway'deki 6 haneli kodu yazın
 sms_local_busy	Telefon zaten aranıyor
 sms_local_not_allowed	SMS eşlemesi değiştirilemez
+sms_local_not_answering	Telefon {time} zamanından beri yanıt vermiyor. SMS kuyrukta kalır: telefonu SMS Gateway açıkken mağazanın Wi-Fi ağında tutun. Artık başka bir adresi varsa «Telefonu unut» düğmesine dokunun ve yeniden eşleyin.
+sms_local_refused	Telefon artık bu kasayı kabul etmiyor (SMS Gateway yeniden yüklendi ya da bu kasa orada kaldırıldı). SMS kuyrukta kalır: «Telefonu unut» düğmesine dokunun ve yeniden eşleyin.
 whatsapp_cloud_help	Kendi Meta WhatsApp Cloud API'nizi kullanın. whatsapp_business_messaging içeren bir System User belirteci oluşturun (panodaki geçici belirteçlerin süresi dolar). Bilgiler yalnızca bu Sunucuda kalır — ek kasalarda asla. “Kabul edildi”, Meta'nın isteği aldığı anlamına gelir; misafirin mesajı aldığı anlamına gelmez.
 whatsapp_phone_id_ph	Telefon numarası kimliği
 whatsapp_token_ph	Erişim belirteci (korumak için boş bırakın)
@@ -773,7 +775,7 @@ cloud_forgot	Parolayı unuttunuz?
 cloud_signing_in	Oturum açılıyor…
 cloud_sending_reset	Sıfırlama bağlantısı gönderiliyor…
 cloud_forgot_sent	Bu e-postanın hesabı varsa sıfırlama bağlantısı yolda.
-cloud_welcome	{user} olarak oturum açıldı · {plan}
+cloud_signed_in_as	{user} olarak oturum açıldı
 cloud_created	Hesap oluşturuldu. Doğrulamak için e-postanızı kontrol edin.
 cloud_cancel	İptal
 cloud_phone_ph	Ülke kodlu telefon (+91…)
@@ -1442,6 +1444,8 @@ msg_several_items_called	«{name}» adında birden fazla ürün var — listeden
 msg_pick_item_first	Önce bir ürün seçin
 msg_item_no_longer_on_order	Bu ürün artık siparişte değil
 msg_table_order_changed	Bu masanın siparişi değişti — kontrol edin, sonra «Ödeme al»
+msg_cloud_delete_pending	Buluttaki yedek henüz silinmedi ({why}). Silinene kadar bulut senkronizasyonu kapalı kalır; Khaynjo denemeyi sürdürüyor.
+msg_cloud_sign_in_ended	Khaynjo bulutundaki oturumunuz sona erdi, bu yüzden bu mağaza yedeklenmiyor. Ayarlar → Khaynjo hesabı bölümünden yeniden oturum açın.
 msg_no_table_named	«{name}» adında masa yok
 msg_cancelled_no_slip	{item} iptal edildi — Mutfak ekranında; KOT otomatik yazdırma kapalı, bu yüzden iptal fişi yok
 msg_cancelled_slip	{item} iptal edildi — mutfağa iptal fişi gider
