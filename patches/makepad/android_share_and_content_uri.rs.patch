@@ -1,6 +1,6 @@
 --- a/platform/src/os/linux/android/android_jni.rs
 +++ b/platform/src/os/linux/android/android_jni.rs
-@@ -1497,6 +1497,41 @@
+@@ -1497,6 +1497,55 @@
      );
  }
  
@@ -58,7 +58,7 @@
      let result = ndk_utils::call_object_method!(
 --- a/platform/src/cx_api.rs
 +++ b/platform/src/cx_api.rs
-@@ -1164,6 +1164,33 @@
+@@ -1164,6 +1164,46 @@
              .push_back(CxOsOp::CopyToClipboard(content.to_owned()));
      }
  
