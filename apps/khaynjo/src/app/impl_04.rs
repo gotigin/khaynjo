@@ -1828,7 +1828,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                     let line = s.cloud_link_line();
                     match cloud_sync_line_for(s.db_path()) {
                         // `\n\n`: a lone `\n` is a space in a WrapLabel (DEV.md §18).
-                        Some(sync) if !line.is_empty() => format!("{line}\n\n{sync}"),
+                        Some(sync) if !line.is_empty() => {
+                            format!("{line}\n\n{}", shown_cloud_sync_line(&st.locale.language, &sync))
+                        }
                         _ => line,
                     }
                 })

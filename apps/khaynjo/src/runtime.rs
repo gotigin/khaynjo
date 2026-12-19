@@ -312,6 +312,15 @@ fn cloud_sync_line_moved() -> bool {
     SEEN.swap(now, std::sync::atomic::Ordering::SeqCst) != now
 }
 
+/// A round's line ("HH:MM · what", [`remember_cloud_sync_line`]) with its
+/// words in the person's language — those of a `msg_*` key; others as written.
+fn shown_cloud_sync_line(lang: &str, line: &str) -> String {
+    match line.split_once(" · ") {
+        Some((at, what)) => format!("{at} · {}", locale::shown_message(lang, what).text),
+        None => locale::shown_message(lang, line).text,
+    }
+}
+
 /// The last round's line for the books at `path`, if the last round was theirs.
 fn cloud_sync_line_for(path: &Path) -> Option<String> {
     cloud_sync_line()
@@ -497,6 +506,10 @@ fn run_cloud_sync_round(path: &Path) -> Result<bool, String> {
     remember_cloud_sync_line(path, state.clone());
     let msg = if let Some(reason) = report.blocked_reason {
         Some(reason)
+    } else if report.push_held > 0 {
+        // Said when the cloud sets changes aside (the line stays in
+        // Settings): on its own, so it reads in the person's language.
+        Some(state)
     } else if report.pushed > 0 || report.pulled > 0 || report.applied > 0 {
         Some(format!(
             "Cloud sync: sent {} · received {} · {}",

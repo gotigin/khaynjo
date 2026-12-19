@@ -242,4 +242,21 @@ mod cloud_client_tests {
         // In the shop's language, from the packs.
         assert_ne!(locale::shown_message("hi", &ended).text, ended, "no msg_ key for it");
     }
+
+    /// Settings → Khaynjo account shows the last round's line under the
+    /// account: its words read in the person's language (they were always
+    /// English there), its time and its numbers as they were.
+    #[test]
+    fn the_last_rounds_line_reads_in_the_persons_language() {
+        let held = cloud_sync::changes_held_message(2);
+        let line = format!("10:42 · {held}");
+        let shown = shown_cloud_sync_line("hi", &line);
+        let hindi = locale::t("hi", "msg_cloud_changes_held").replace("{n}", "2");
+        assert_eq!(shown, format!("10:42 · {hindi}"));
+        assert_ne!(hindi, held, "no Hindi row for msg_cloud_changes_held");
+        assert_eq!(shown_cloud_sync_line("en", &line), line);
+        // A line with no key of its own stays as written.
+        assert_eq!(shown_cloud_sync_line("hi", "10:42 · Sync in progress…"), "10:42 · Sync in progress…");
+        assert_eq!(shown_cloud_sync_line("hi", "no time"), "no time");
+    }
 }

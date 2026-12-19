@@ -95,6 +95,11 @@ A device that dies takes on-device backups with it.
 | **1** | First public Khaynjo books shape (restaurant / KOT / tables / books spine), shipped with product **1.0.0** through **1.0.10**. |
 | **2** | `migrate_1_to_2`: the cloud `sync_inbox`. Not published yet: the first release with it must carry a new product version (rule 10). |
 
+A new value, not a new shape: `sync_outbox.synced_at` may also read
+`held:<time>`, a change the cloud set aside (`store::OUTBOX_HELD`,
+PRODUCTION_READINESS W22). A build from before it reads such a row as not
+pending (only `''` is), so it does not push it again either.
+
 **Proof on real books:** `tests/books_from_1_0_10.rs` opens
 `tests/fixtures/books-1.0.10.sqlite3.gz`, written by the 1.0.10 store itself
 (gotigin/kumkaj-monorepo `9734ac3`, the commit that set 1.0.10 / Play

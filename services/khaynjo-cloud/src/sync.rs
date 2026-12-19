@@ -437,6 +437,12 @@ struct PushResult {
     accepted: usize,
     duplicates: usize,
     quarantined: usize,
+    /// The event ids this push quarantined, as the till sent them. A till
+    /// sets those changes aside and marks the rest of its batch sent: with
+    /// counts alone it could not tell which change was held, kept the whole
+    /// batch, and pushed it again every round — nothing newer was backed up.
+    /// (A till from before this field ignores it.)
+    quarantined_ids: Vec<String>,
     head_seq: i64,
 }
 
@@ -492,6 +498,7 @@ async fn push_events(
         accepted: 0,
         duplicates: 0,
         quarantined: 0,
+        quarantined_ids: Vec::new(),
         head_seq: 0,
     };
     for ev in &body.events {
@@ -501,7 +508,10 @@ async fn push_events(
         {
             Stored::Accepted => result.accepted += 1,
             Stored::Duplicate => result.duplicates += 1,
-            Stored::Quarantined => result.quarantined += 1,
+            Stored::Quarantined => {
+                result.quarantined += 1;
+                result.quarantined_ids.push(ev.event_id.clone());
+            }
         }
     }
 

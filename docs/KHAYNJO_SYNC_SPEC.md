@@ -107,7 +107,10 @@ How the cloud keeps it (details:
 - One shop's pushes take turns: each is one transaction holding a per-shop
   lock. A pull by `seq` therefore never skips an event that was still being
   written. An event the cloud cannot store is quarantined, and the rest of
-  its batch is stored. A push waiting for its turn holds no database
+  its batch is stored. The answer names each quarantined event id
+  (`quarantined_ids`): the till holds those changes (kept in its books,
+  never pushed again, never shown as backed up; the sync line says how many)
+  and marks the rest sent, so newer changes go on backing up. A push waiting for its turn holds no database
   connection; after 5 s it is answered 503 `shop_busy` (nothing stored) and
   the till pushes again later. A push the cloud would refuse (device, lease)
   is refused at once.
