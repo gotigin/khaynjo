@@ -165,6 +165,64 @@ impl Scheme {
         Some((buy_name, buy_qty, get_name, get_qty))
     }
 
+    /// Reads a buy-get offer in any language by finding two of the menu's
+    /// item names in the text, each with an optional count just before it,
+    /// e.g. "2 थाली लें 1 छाछ पाएँ". The English "Buy 2 Thali get 1 Chaas"
+    /// form is tried first. Returns the menu's own spelling of the names.
+    pub fn parse_bogo_with_menu(text: &str, menu_names: &[&str]) -> Option<(String, i64, String, i64)> {
+        if let Some((b, bq, g, gq)) = Self::parse_bogo_human(text) {
+            let known = |n: &str| menu_names.iter().any(|m| m.trim().eq_ignore_ascii_case(n.trim()));
+            if known(&b) && known(&g) {
+                return Some((b, bq, g, gq));
+            }
+        }
+        let lower = text.to_lowercase();
+        let mut hits: Vec<(usize, usize, &str)> = Vec::new();
+        for name in menu_names {
+            let needle = name.trim().to_lowercase();
+            if needle.is_empty() {
+                continue;
+            }
+            let mut from = 0;
+            while let Some(i) = lower[from..].find(&needle) {
+                let start = from + i;
+                let end = start + needle.len();
+                let at_word_start = lower[..start].chars().next_back().is_none_or(|c| !c.is_alphanumeric());
+                let at_word_end = lower[end..].chars().next().is_none_or(|c| !c.is_alphanumeric());
+                if at_word_start && at_word_end {
+                    hits.push((start, end, name.trim()));
+                }
+                from = end;
+            }
+        }
+        // Longest name wins where two names overlap ("Masala Chaas" over "Chaas").
+        hits.sort_by(|a, b| a.0.cmp(&b.0).then((b.1 - b.0).cmp(&(a.1 - a.0))));
+        let mut kept: Vec<(usize, usize, &str)> = Vec::new();
+        for h in hits {
+            if kept.last().is_some_and(|k| h.0 < k.1) {
+                continue;
+            }
+            kept.push(h);
+        }
+        if kept.len() != 2 {
+            return None;
+        }
+        let qty_before = |start: usize, floor: usize| -> i64 {
+            let before = lower[floor..start].trim_end();
+            let digits: String = before
+                .chars()
+                .rev()
+                .take_while(|c| c.is_ascii_digit())
+                .collect::<Vec<_>>()
+                .into_iter()
+                .rev()
+                .collect();
+            digits.parse::<i64>().ok().filter(|n| *n > 0).unwrap_or(1)
+        };
+        let (b, g) = (kept[0], kept[1]);
+        Some((b.2.to_string(), qty_before(b.0, 0), g.2.to_string(), qty_before(g.0, b.1)))
+    }
+
     pub fn fixed_combo(
         id: impl Into<String>,
         name: impl Into<String>,
@@ -440,5 +498,17 @@ mod tests {
     fn parse_bogo_human_buy_get() {
         let (b, bq, g, gq) = Scheme::parse_bogo_human("Buy 2 Thali get 1 Chaas").unwrap();
         assert_eq!((b.as_str(), bq, g.as_str(), gq), ("Thali", 2, "Chaas", 1));
+    }
+
+    #[test]
+    fn a_buy_get_offer_can_be_typed_in_the_persons_language() {
+        let menu = ["Thali", "Chaas", "Masala Chaas", "थाली", "छाछ"];
+        let read = |t: &str| Scheme::parse_bogo_with_menu(t, &menu);
+        assert_eq!(read("Buy 2 Thali get 1 Chaas"), Some(("Thali".into(), 2, "Chaas".into(), 1)));
+        assert_eq!(read("2 थाली लें 1 छाछ पाएँ"), Some(("थाली".into(), 2, "छाछ".into(), 1)));
+        assert_eq!(read("Achetez 3 thali, 1 Masala Chaas offert"), Some(("Thali".into(), 3, "Masala Chaas".into(), 1)));
+        assert_eq!(read("thali छाछ"), Some(("Thali".into(), 1, "छाछ".into(), 1)));
+        assert_eq!(read("2 Thali"), None);
+        assert_eq!(read("2 Pizza get 1 Coke"), None);
     }
 }

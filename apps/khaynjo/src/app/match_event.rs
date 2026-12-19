@@ -8010,10 +8010,12 @@ impl MatchEvent for App {
             let text = self.ui.text_input(cx, ids!(scheme_bogo_input)).text();
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
-                let (buy_name, buy_qty, get_name, get_qty) =
-                    schemes::Scheme::parse_bogo_human(&text)
-                        .ok_or_else(|| "Type like: Buy 2 Thali get 1 Chaas".to_string())?;
                 let products = st.products.clone();
+                let menu_names: Vec<&str> = products.iter().map(|p| p.name.as_str()).collect();
+                let (buy_name, buy_qty, get_name, get_qty) =
+                    schemes::Scheme::parse_bogo_with_menu(&text, &menu_names)
+                        .or_else(|| schemes::Scheme::parse_bogo_human(&text))
+                        .ok_or_else(|| "Type like: Buy 2 Thali get 1 Chaas".to_string())?;
                 let find = |name: &str| {
                     products
                         .iter()
