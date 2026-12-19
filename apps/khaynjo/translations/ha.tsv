@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — don takardun kicin, gara adireshin
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} yana buƙatar layin CUPS raw ko yi amfani da host:9100
 msg_set_your_price_then_add	{name} — saita farashinka, sannan «Ƙara kaya»
 msg_did_not_take_the_whole	{what} bai karɓi takardar gaba ɗaya ba
+msg_empty_file	Fayil fanko
+msg_unknown_guest_list	Jerin baƙi da ba a sani ba '{other}'
+msg_party_not_found	Ba a sami abokin hulɗa ba
+msg_unknown_menu_template	Samfurin menu da ba a sani ba '{template_id}'
+msg_csv_must_be_utf_8	CSV dole ya zama rubutun UTF-8
+msg_unknown_bank_movement	Motsin banki da ba a sani ba
+msg_branch_not_found	Ba a sami reshe ba
+msg_only_owner_or_admin_can	Mamallaki ko Mai gudanarwa kaɗai ne zai iya share tarihi
+msg_that_item_is_no_longer	Wannan kayan ba ya cikin «Kayayyaki» kuma
+msg_private_code_must_be_digits	Lambar sirri dole ta zama lambobi {PRIVATE_CODE_LEN}
+msg_private_code_must_be_digits_2	Lambar sirri dole ta zama lambobi kawai
+msg_unsupported_catalogue_index_schema_want	Ba a goyi bayan tsarin fihirisar kundin {n} ba (ana son {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Ba a goyi bayan tsarin bayanan kundin {n} ba (ana son {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Bayanan kundin ba su da id
+msg_catalogue_manifest_missing_title	Bayanan kundin ba su da take
+msg_template_id_required	Ana buƙatar id na samfuri
+msg_unsafe_catalogue_path	Hanyar kundin mara aminci '{rel}'
+msg_download_state	yanayin saukewa: {e}
+msg_checksum_mismatch	Checksum bai dace ba: {rel}
+msg_unsupported_items_index_schema_want	Ba a goyi bayan tsarin fihirisar kayayyaki {n} ba (ana son {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Fakitin shiryayye na jama'a ne kawai
+msg_stub_template	samfurin da bai cika ba: {e}
+msg_catalogue_manifest_missing_template	Bayanan kundin ba su da samfuri
+msg_template_checksum_mismatch	Checksum na samfuri bai dace ba
+msg_no_template_json_in	Babu template.json a {path}
+msg_currency_scale_overflow	Ma'aunin kuɗi ya wuce iyaka
+msg_amount_overflow	Adadin kuɗi ya wuce iyaka
+msg_money_overflow	Kuɗi ya wuce iyaka
+msg_bad_modifier_price_for	Farashin ƙari mara daidai na '{name}'
+msg_modifier_price_cannot_be_negative	Farashin ƙari ba zai iya zama ƙasa da sifili ba
+msg_option_group_needs_a_name	Rukunin zaɓi yana buƙatar suna (misali Girma*: Ƙarami=199 ko Ƙari+3: …)
+msg_bad_max_after_in_use	Matsakaici mara daidai bayan + a '{raw}' — rubuta Ƙari+3:
+msg_add_on_max_is_at	Matsakaicin ƙari shi ne 20 a mafi yawa
+msg_bad_schedule_price_in	Farashin jadawali mara daidai a '{part}'
+msg_schedule_price_cannot_be_negative	Farashin jadawali ba zai iya zama ƙasa da sifili ba
+msg_schedule_window_needs_a_time	Tagar jadawali tana buƙatar tazarar lokaci
+msg_schedule_needs_hh_mm_hh	Jadawali yana buƙatar HH:MM-HH:MM a '{part}'
+msg_time_range_needs_hh_mm	Tazarar lokaci tana buƙatar HH:MM-HH:MM, an samu '{s}'
+msg_bad_time_want_hh_mm	Lokaci mara daidai '{s}' (ana son HH:MM)
+msg_bad_day	Rana mara daidai '{a}'
+msg_not_a_branch_snapshot	Ba hoton reshe ba ne: {e}
+msg_not_a_plain_http_s	ba adireshin http(s) na kai tsaye ba ne
+msg_a_development_build_talks_only	ginin gwaji yana magana da wannan na'ura ko LAN kawai, ba {host} ba
+msg_a_release_build_talks_to	ginin saki yana magana da production ta https kawai
+msg_a_release_build_never_talks	ginin saki ba ya taɓa magana da adireshin gida ko na LAN ({host})
+msg_type_a_range_like_d1	Rubuta tazara kamar D1-D20
+msg_quantity_required	Ana buƙatar yawa
+msg_quantity_must_be_a_number	Yawa dole ya zama lamba
+msg_amount_required	Ana buƙatar adadin kuɗi
+msg_invalid_amount	Adadin kuɗi mara inganci
+msg_too_many_decimal_places	Lambobi sun yi yawa bayan digo
+msg_invalid_percent	Kashi mara inganci
+msg_percent_must_be_between_0	Kashi dole ya kasance tsakanin 0 da 100
+msg_this_template_is_for_not	Wannan samfurin na {app} ne, ba na Khaynjo ba
+msg_this_template_needs_a_newer	Wannan samfurin yana buƙatar sabon Khaynjo — fara sabunta manhajar
+msg_windows_did_not_allow_it	Windows bai yarda ba (an ƙi tambayar mai gudanarwa)
+msg_the_firewall_rule_was_not	Ba a ƙara dokar katangar wuta ba — tambayi wanda ke kula da asusun mai gudanarwa na wannan PC
+msg_no_admin_prompt_on_this	Babu tambayar mai gudanarwa a wannan kwamfuta (pkexec: {e}) — buɗe TCP {DEFAULT_PORT} da UDP {DISCOVERY_PORT} a katangar wutarta
+msg_the_firewall_still_blocks_tcp	Katangar wuta har yanzu tana toshe TCP {DEFAULT_PORT} — buɗe shi a saitunan katangar wuta
+msg_could_not_free_port_for	Ba a iya 'yantar da tashar {DEFAULT_PORT} don wannan shago ba — sake kunna manhajar
+msg_shop_lan_is_starting_tap	LAN na shago yana farawa — sake taɓa «Yarda da ƙarin akwatunan kuɗi»
+msg_port_is_busy_close_the	Tashar {DEFAULT_PORT} tana aiki — rufe ɗayan manhajar shago a wannan kwamfuta, sannan sake taɓa «Yarda da ƙarin akwatunan kuɗi» ({e})
+msg_every_sent_dish_is_skipped	An tsallake duk abincin da aka aika — taɓa «A cikin bugu» a kan waɗanda za a sake bugawa
+msg_missing_kot_id_send_a	Babu id na KOT — fara aika KOT, sannan a sake bugawa
+msg_kot_has_no_dishes_to	KOT {kot_no} ba shi da abincin da za a buga
+msg_not_allowed_to_reprint_kitchen	Ba a yarda a sake buga wa kicin ba: {name}
+msg_no_cancelled_dishes_on_this	Babu abincin da aka soke a wannan oda
+msg_not_allowed_to_print_kitchen	Ba a yarda a buga wa kicin ba: {name}
+msg_connection_closed_before_the_request	haɗin ya rufe kafin buƙatar ta cika
+msg_customer_not_found_pick_an	Ba a sami abokin ciniki ba — zaɓi abokin hulɗa da ke akwai
+msg_customer_required	Ana buƙatar abokin ciniki
+msg_bad_pay_method	hanyar biya mara daidai
+msg_table_not_found_2	ba a sami tebur ba
+msg_needs_a_customer	{what} yana buƙatar abokin ciniki
+msg_multi_tender_sale_must_use	Sayarwa ta hanyoyin biya da yawa dole ta yi amfani da hanyar biya «Raba»
+msg_amount_does_not_fit_in	Adadin {value} bai dace a cikin lamba ta 64-bit ba (ya wuce iyaka)
+msg_expected_a_whole_number_got	Ana son cikakkiyar lamba, an samu {value}
+msg_could_not_build_bill_image	ba a iya ƙirƙirar hoton lissafi ba
+msg_these_books_were_written_by	Sabon Khaynjo (tsari {from}) ne ya rubuta waɗannan littattafai. Shigar da wannan sigar don buɗe su — wannan gini yana buɗe tsari {SCHEMA_VERSION} da tsofaffi kawai. Ba a canza fayilolinka ba.
+msg_could_not_check_the_books	Ba a iya duba littattafai ba: {e}
+msg_these_books_are_damaged_restore	Waɗannan littattafai sun lalace ({check}). Maido da ajiya daga «Saituna» → «Ajiyar madadin» (ko kwafi .sqlite3 mai kyau zuwa babban fayil na backups). Ba a sabunta fayil ɗin ba.
+msg_owner_pin_is_already_set	An riga an saita PIN na Mamallaki
+msg_pin_must_be_4_12	PIN dole ya zama lambobi 4–12
+msg_owner_account_missing	Asusun Mamallaki ya ɓace
+msg_no_pin_reset_is_pending	Babu sake saita PIN da ke jira
+msg_choose_a_pin_other_than	Zaɓi PIN da ba 0000 ba
+msg_pairing_code_missing	lambar haɗi ta ɓace
+msg_server_address_required	Ana buƙatar adireshin server
+msg_server_id_missing	id na server ya ɓace
+msg_opening_credit_is_only_during	Bashin farko yana yiwuwa ne lokacin saitawa kawai
+msg_only_the_owner_can_seed	Mamallaki kaɗai ne zai iya shigar da bashin farko
+msg_opening_balance_must_be_0	Ma'aunin farko dole ya zama > 0
+msg_table_name_required	Ana buƙatar sunan tebur
+msg_a_table_named_already_exists	Akwai tebur mai suna {name} tuni
+msg_this_table_has_an_open	Wannan tebur yana da oda a buɗe — fara yin lissafinsa, matsar da shi ko ka 'yantar da tebur
+msg_product_not_found	Ba a sami kaya ba
+msg_no_printer_for_that_place	Babu firinta na wannan wuri — sanya ɗaya a na'urar shago
+msg_kitchen_no_station_does_not	Kicin (ba tasha) ba ya bugawa
+msg_enter_at_least_one_payment	Shigar da aƙalla adadin biya ɗaya
+msg_do_not_nest_mixed_pay	Kada a saka biya gauraye a cikin biya gauraye
+msg_use_cash_upi_card_and	Yi amfani da Tsabar kuɗi, UPI, Kati, da/ko Bashi
+msg_each_tender_can_appear_only	Kowace hanyar biya za ta iya bayyana sau ɗaya kawai
+msg_pick_a_customer_for_the	Zaɓi abokin ciniki don ɓangaren Bashi
+msg_payment_parts_must_equal_bill	Ɓangarorin biya ({sum}) dole su yi daidai da lissafi ({charged})
+msg_a_0_bill_needs_one	Lissafin ₹0 yana buƙatar hanyar biya ɗaya ta ₹0
+msg_each_payment_amount_must_be	Kowane adadin biya dole ya zama > 0
+msg_expense_must_be_0	Kashe kuɗi dole ya zama > 0
+msg_not_allowed_to_log_expenses	Ba a yarda a rubuta kashe kuɗi ba
+msg_say_how_the_expense_was	Faɗi yadda aka biya kashe kuɗin
+msg_payment_parts_must_equal_the	Ɓangarorin biya ({sum}) dole su yi daidai da kashe kuɗi ({amount_paise})
+msg_each_part_must_be_0	Kowane ɓangare dole ya zama > 0, an biya da tsabar kuɗi, banki, UPI/rail, ko kati
+msg_amount_must_be_0	Adadin kuɗi dole ya zama > 0
+msg_not_allowed_to_post_bank	Ba a yarda a rubuta motsin banki ba
+msg_bank_movement_not_found	Ba a sami motsin banki ba
+msg_unknown_language	Harshe da ba a sani ba
+msg_unknown_country_code	Lambar ƙasa da ba a sani ba "{code}"
+msg_tax_rate_name_required	Ana buƙatar sunan ƙimar haraji
+msg_tax_rate_must_be_between	Ƙimar haraji dole ta kasance tsakanin 0% da 100%
+msg_tax_rate_not_found	Ba a sami ƙimar haraji ba
+msg_no_tax_rate_named_type	Babu ƙimar haraji mai suna "{typed}" — rubuta suna ko kashi
+msg_tax_must_be_between_0	Haraji % dole ya kasance tsakanin 0 da 100
+msg_only_the_owner_can_change	Mamallaki kaɗai ne zai iya canza ƙarin akwatunan kuɗi
+msg_only_the_owner_can_change_2	Mamallaki kaɗai ne zai iya canza tallace-tallace masu ƙimar sifili
+msg_period_must_be_1_90	Lokaci dole ya zama kwanaki 1–90
+msg_show_between_1_and_100	Nuna tsakanin kayayyaki 1 da 100
+msg_use_jpg_jpeg_png_or	Yi amfani da jpg, jpeg, png, ko webp (ana ajiyewa a matsayin WebP)
+msg_business_name_required	Ana buƙatar sunan kasuwanci
+msg_active_branch_missing	Reshe mai aiki ya ɓace
+msg_branch_name_required	Ana buƙatar sunan reshe
+msg_branch_name_already_used	An riga an yi amfani da sunan reshe
+msg_category_not_found	Ba a sami rukuni ba
+msg_category_name_required	Ana buƙatar sunan rukuni
+msg_station_name_required	Ana buƙatar sunan tasha
+msg_a_kitchen_station_named_already	Akwai tashar kicin mai suna {name} tuni
+msg_station_required	Ana buƙatar tasha
+msg_stock_change_must_not_be	Canjin kaya ba zai iya zama sifili ba
+msg_not_enough_stock_for_on	Babu isasshen kaya na {item}: {on_hand} a hannu
+msg_purchase_needs_at_least_one	Saye yana buƙatar aƙalla kaya ɗaya
+msg_on_account_purchase_needs_a	Saye a kan bashi yana buƙatar abokin hulɗa mai kawo kaya
+msg_supplier_party_not_found	Ba a sami abokin hulɗa mai kawo kaya ba
+msg_purchase_quantity_must_be_0	Yawan saye dole ya zama > 0
+msg_unit_cost_cannot_be_negative	Farashin kowane ɗaya ba zai iya zama ƙasa da sifili ba
+msg_product_not_found_2	Ba a sami kaya ba: {product_id}
+msg_type_delete_cloud_to_wipe	Rubuta DELETE CLOUD don share ajiyar girgije ma
+msg_snapshot_has_no_branch_id	Hoton ba shi da id na reshe
+msg_that_snapshot_is_from_this	Wannan hoton daga reshen wannan na'ura ne
+msg_type_the_variants_e_g	Rubuta nau'ikan, misali Rabi=120, Cikakke=200
+msg_note_text_required	Ana buƙatar rubutun bayani
+msg_use_jpg_jpeg_png_or_2	Yi amfani da jpg, jpeg, png, ko webp
+msg_use_pdf_or_txt	Yi amfani da pdf ko txt
+msg_unknown_attachment_entity	Abin haɗe-haɗe da ba a sani ba
+msg_no_file_on_this_attachment	Babu fayil a wannan haɗe-haɗe
+msg_credit_limit_exceeded_outstanding_limit	An wuce iyakar bashi: ana bi {owed} / iyaka {limit} (paise)
+msg_not_enough_stock_for_on_2	Babu isasshen kaya na {item}: {on_hand} a hannu, {qty} a lissafi
+msg_voucher_balance_changed_clear_redeem	Ma'aunin takardar rangwame ya canza — share amfani da ita ka sake gwadawa
+msg_split_parts_must_equal_bill	Ɓangarorin rabo ({sum}) dole su yi daidai da lissafi ({total_paise})
+msg_amend_reason_required	Ana buƙatar dalilin gyara
+msg_only_completed_sales_can_be	Tallace-tallacen da aka kammala kaɗai za a iya gyarawa
+msg_sale_not_found_or_not	Ba a sami sayarwa ba ko ba za a iya gyara ta ba
+msg_not_allowed_to_void	Ba a yarda a soke ba
+msg_void_reason_required	Ana buƙatar dalilin sokewa
+msg_sale_not_found_or_already	Ba a sami sayarwa ba ko an riga an soke ta
+msg_not_allowed_to_undo	Ba a yarda a mayar da baya ba
+msg_sale_already_voided	An riga an soke sayarwar
+msg_too_late_to_undo_void	Lokaci ya wuce don mayar da baya — soke sayarwar daga «Littafin yini» maimakon haka
+msg_only_the_seller_can_undo	Mai sayarwa kaɗai ne zai iya mayar da wannan sayarwa baya
+msg_not_allowed_to_refund	Ba a yarda a mayar da kuɗi ba
+msg_refund_reason_required	Ana buƙatar dalilin mayar da kuɗi
+msg_sale_not_found_or_not_2	Ba a sami sayarwa ba ko ba za a iya mayar da kuɗinta ba
+msg_only_the_owner_can_forget	Mamallaki kaɗai ne zai iya manta da na'urar da aka haɗa
+msg_only_the_owner_can_change_3	Mamallaki kaɗai ne zai iya canza lambar haɗi
+msg_the_two_pins_do_not	PIN guda biyu ba su yi daidai ba
+msg_emergency_pin_must_be_4	PIN na gaggawa dole ya zama lambobi 4–12
+msg_choose_a_pin_that_is	Zaɓi PIN da ba PIN na buɗewa na kowa ba (har da naka)
+msg_choose_a_pin_that_is_2	Zaɓi PIN da ba kalmar sirrin shiga ta kowa ba
+msg_emergency_server_login_needs_a	Shigar gaggawa a server yana buƙatar sunan mai amfani ko imel
+msg_the_two_passwords_do_not	Kalmomin sirri guda biyu ba su yi daidai ba
+msg_emergency_server_password_must_be	Kalmar sirrin gaggawa ta server dole ta kasance aƙalla haruffa 6
+msg_choose_a_password_that_is	Zaɓi kalmar sirri da ba kalmar sirrin shiga ta kowa ba
+msg_choose_a_password_that_is_2	Zaɓi kalmar sirri da ba PIN na buɗewa na kowa ba
+msg_choose_a_username_that_is	Zaɓi sunan mai amfani da ba sunan shiga na kowane ma'aikaci ba
+msg_choose_a_username_that_is_2	Zaɓi sunan mai amfani da ba imel ɗinka na girgije na yau da kullum ba
+msg_pick_staff_not_owner_for	Zaɓi Ma'aikata, ba Mamallaki ba, don wannan hanyar buɗewa
+msg_owner_admin_or_manager_pin	Ana buƙatar PIN na Mamallaki, Mai gudanarwa, ko Manaja don amincewa da wannan
+msg_that_pin_is_not_an	Wannan PIN ba na Mamallaki, Mai gudanarwa, ko Manaja ba ne
+msg_could_not_allocate_a_free	Ba a iya samar da sunan mai amfani da ke kyauta ba
+msg_staff_name_required	Ana buƙatar sunan ma'aikaci
+msg_username_required	Ana buƙatar sunan mai amfani
+msg_username_is_already_used_pick	Sunan mai amfani "{login_id}" an riga an yi amfani da shi — zaɓi wani
+msg_not_allowed_to_manage_team	Ba a yarda a gudanar da tawaga ba
+msg_cannot_create_or_assign_owner	Ba za a iya ƙirƙira ko sanya Mamallaki ta wannan hanya ba
+msg_cannot_give_a_job_above	Ba za a iya ba da muƙamin da ya fi naka ba
+msg_cannot_grant_screens_you_do	Ba za a iya ba da allon da ba ka da su ba
+msg_cannot_grant_rights_you_do	Ba za a iya ba da haƙƙoƙin da ba ka da su ba
+msg_cannot_change_owner_this_way	Ba za a iya canza Mamallaki ta wannan hanya ba
+msg_only_the_owner_can_change_4	Mamallaki kaɗai ne zai iya canza wanda ke sama da muƙaminka
+msg_staff_not_found	Ba a sami ma'aikaci ba
+msg_cannot_change_owner_permissions_this	Ba za a iya canza izinin Mamallaki ta wannan hanya ba
+msg_staff_not_found_or_is	Ba a sami ma'aikaci ba ko Mamallaki ne
+msg_cannot_change_owner_login_this	Ba za a iya canza shigar Mamallaki ta wannan hanya ba
+msg_password_must_be_at_least	Kalmar sirri dole ta kasance aƙalla haruffa 4
+msg_only_the_user_can_change	Mai amfani kaɗai ne zai iya canza kalmar sirrinsa
+msg_only_you_can_change_your	Kai kaɗai ne za ka iya canza PIN ɗinka
+msg_only_they_can_change_their	Su kaɗai ne za su iya canza PIN ɗinsu
+msg_cannot_deactivate_yourself	Ba za ka iya kashe kanka ba
+msg_table_is_already_in_use	Tebur yana amfani tuni
+msg_table_is_not_running	Tebur ba ya aiki
+msg_this_table_has_an_open_2	Wannan tebur yana da lissafi a buɗe — fara rubuta biyan, sannan zai saki
+msg_not_allowed_for_kitchen	Ba a yarda da kicin ba
+msg_ticket_already_finished	Tikitin ya riga ya ƙare
+msg_only_a_finished_ticket_can	Tikitin da ya ƙare kaɗai za a iya dawo da shi
+msg_that_ticket_is_too_old	Wannan tikitin ya yi tsufa da yawa don a dawo da shi
+msg_cannot_recall_this_ticket	Ba za a iya dawo da wannan tikiti ba
+msg_scheme_name_required	Ana buƙatar sunan shiri
+msg_party_name_required	Ana buƙatar sunan abokin hulɗa
+msg_has_a_debtor_advance_balance	{name} yana da ma'aunin bashi/gaba — biya ko yafe shi kafin gogewa
+msg_has_a_creditor_ap_balance	{name} yana da ma'aunin mai bin bashi (AP) — biya ko yafe shi kafin gogewa
+msg_not_allowed_to_collect_credit	Ba a yarda a karɓi bashi ba
+msg_use_cash_upi_rail_or	Yi amfani da Tsabar kuɗi, UPI/rail, ko Kati
+msg_only_owner_manager_can_write	Mamallaki/Manaja kaɗai ne zai iya yafe bashi
+msg_nothing_to_write_off_balance	Babu abin da za a yafe — ma'auni ya riga ya share
+msg_write_off_needs_a_reason	Yafewa yana buƙatar dalili
+msg_nothing_payable_for_this_party	Babu abin da za a biya wa wannan abokin hulɗa
+msg_only_owner_manager_can_write_2	Mamallaki/Manaja kaɗai ne zai iya yafe abin da za a biya
+msg_nothing_to_write_off	Babu abin da za a yafe
+msg_only_the_owner_can_change_5	Mamallaki kaɗai ne zai iya canza waɗanne ma'auni ke bayyana a zaɓi
+msg_unknown_unit	Ma'auni da ba a sani ba '{code}'
+msg_unit_code_and_name_required	Ana buƙatar lambar ma'auni da suna
+msg_is_a_currency_not_a	'{code}' kuɗi ne, ba ma'aunin awo ba — ba a taɓa canza kuɗi kamar nauyi ko tsawo ba
+msg_need_two_different_unit_codes	Ana buƙatar lambobin ma'auni guda biyu daban-daban
+msg_conversion_factor_must_be_0	Ma'aunin canji dole ya zama > 0
+msg_unit_does_not_exist_add	Ma'auni '{code}' babu shi — fara ƙara ma'aunin
+msg_is_a_standard_unit_its	'{from_code}' ma'auni ne na yau da kullum — canje-canjensa tsayayyu ne kuma na atomatik. Ayyana ɗayan ma'aunin maimakon haka (misali buhu 1 = 25 kg)
+msg_cannot_link_to_different_kinds	Ba za a iya haɗa {from_code} ({a}) da {to_code} ({b}) ba — nau'ikan awo daban-daban
+msg_that_would_make_a_loop	Hakan zai yi zagaye — '{to_code}' ya riga ya koma zuwa '{from_code}'
+msg_cannot_convert_to_different_kinds	Ba za a iya canza {from_code} ({from_family}) zuwa {to_code} ({to_family}) ba — nau'ikan awo daban-daban
+msg_converted_quantity_is_too_large	Yawan da aka canza ya yi girma da yawa
+msg_could_not_write_the_backup	Ba a iya rubuta ajiyar zuwa {path} ba: {e}
+msg_could_not_copy_the_backup	Ba a iya kwafin ajiyar zuwa {path} ba: {e}
+msg_no_backup_at	Babu ajiya a {path}
+msg_could_not_restore_the_books	Ba a iya maidowa ba — littattafai suna aiki; sake gwadawa
+msg_not_enough_stock_for_on_3	Babu isasshen kaya na {name}: {on_hand} a hannu, gyaran yana buƙatar {qty}
+msg_is_damaged_pick_another_backup	{file} ya lalace ({check}) — zaɓi wata ajiya
+msg_is_another_app_s_backup	{file} ajiyar wata manhaja ce, ba ta waɗannan littattafai ba
+msg_was_made_by_a_newer	Sabon Khaynjo (tsari {n}) ne ya yi {file}; wannan gini yana buɗewa har zuwa tsari {SCHEMA_VERSION}
+msg_bad_counter_draft	Daftarin kanti mara daidai: {e}
+msg_no_open_counter_draft_with	Babu buɗaɗɗen daftarin kanti mai wannan id
+msg_nothing_to_park_add_items	Babu abin da za a ajiye — ƙara kayayyaki a kwando
+msg_that_counter_draft_is_no	Wannan daftarin kanti ba a buɗe yake ba kuma
+msg_waitlist_entry_not_found_or	Ba a sami shigarwar jerin jira ba ko an riga an zaunar
+msg_waitlist_entry_not_found	Ba a sami shigarwar jerin jira ba
+msg_only_unsent_lines_can_change	Layukan da ba a aika ba kaɗai za su iya canza kicin
+msg_no_open_order_on_that	Babu oda a buɗe a wannan tebur
+msg_no_open_bill	Babu lissafi a buɗe
+msg_need_at_least_as_many	Ana buƙatar aƙalla kayayyaki kamar yawan baƙi don raba daidai
+msg_assign_seat_numbers_on_at	Fara sanya lambobin kujera a aƙalla rukunoni biyu na kayayyaki
+msg_no_items_in_that_category	Babu kayayyaki a wannan rukuni
+msg_price_cannot_be_negative	Farashi ba zai iya zama ƙasa da sifili ba
+msg_give_a_percent_or_a	Bayar da kashi ko ƙayyadadden adadi
+msg_top_up_must_be_positive	Ƙarin kuɗi dole ya zama sama da sifili
+msg_spend_must_be_positive	Kashewa dole ya zama sama da sifili
+msg_wallet_has_only	Walat yana da {amount} kawai
+msg_voucher_code_required	Ana buƙatar lambar takardar rangwame
+msg_voucher_amount_must_be_positive	Adadin takardar rangwame dole ya zama sama da sifili
+msg_voucher_not_found	Ba a sami takardar rangwame ba
+msg_wrong_pin	PIN mara daidai
+msg_is_already_clocked_in	{name} ya riga ya yi rajistar shiga aiki
+msg_is_not_clocked_in	{name} bai yi rajistar shiga aiki ba
+msg_add_at_least_one_line	Ƙara aƙalla layi ɗaya
+msg_purchase_order_not_found	Ba a sami odar saye ba
+msg_po_already_received_or_cancelled	An riga an karɓi PO ko an soke shi
+msg_unknown_product	Kaya da ba a sani ba {pid}
+msg_no_lines_to_transfer	Babu layukan da za a canja wuri
+msg_bad_transfer_file	Fayil ɗin canja wuri mara daidai: {e}
+msg_bad_aggregator_file	Fayil ɗin mai tara oda mara daidai: {e}
+msg_at_most_dishes_at_a	Abinci {GUEST_ORDER_MAX_ITEMS} a mafi yawa a lokaci ɗaya
+msg_no_owner_on_books	Babu mamallaki a littattafai
+msg_that_dish_is_not_on	Wannan abincin ba ya cikin menu na baƙi — ba a ƙara komai ba
+msg_type_a_message_first	Fara rubuta saƙo
+msg_channel_must_be_sms_or	Tashar dole ta zama sms ko whatsapp
+msg_is_not_a_quantity	"{value}" ba yawa ba ne
+msg_must_be_more_than_0	"{value}" dole ya fi 0
+msg_write_as_item_quantity_e	Rubuta "{part}" kamar Kaya=yawa, misali Shinkafa=0.2
+msg_reorder_level_can_t_be	Matakin sake oda ba zai iya zama ƙasa da sifili ba
+msg_missing_kot_id	Babu id na KOT
+msg_unknown_kot	KOT da ba a sani ba: {id}
+msg_use_numbers_like_1_to	Yi amfani da lambobi kamar 1 zuwa 20
+msg_add_at_most_200_tables	Ƙara teburori 200 a mafi yawa a lokaci ɗaya
+msg_stock_move_missing_id	stock.move ba shi da id
+msg_stock_ran_out_while_charging	Kaya ya ƙare yayin cajin {product_id}
+msg_read	Karanta {path}: {e}
+msg_write	Rubuta {path}: {e}
+msg_only_the_owner_can_export	Mamallaki kaɗai ne zai iya fitar da shago a matsayin samfuri
+msg_is_not_empty	{path} ba fanko ba ne
+msg_scheme_names_an_item_that	Shiri {scheme} ya ambaci kayan da babu shi a menu kuma
+msg_no_usable_template_json_in	Babu template.json mai amfani a {path}: {e}
+msg_tax_rate_must_be_between_2	Ƙimar haraji {name}: dole ta kasance tsakanin 0% da 100%
+msg_recipe_names_not_in_this	{dish}: girke-girke ya ambaci {item} — wanda ba ya cikin wannan samfuri
+msg_scheme_no_item_named	Shiri {scheme}: babu kaya mai suna {name}
+msg_shop_logo	Tambarin shago: {e}
+msg_unknown_staff_role	Matsayin ma'aikaci da ba a sani ba '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip da ba a sani ba '{other}' a shop_defaults.json
+msg_write_thumb	Rubuta ƙaramin hoto: {e}
+msg_type_the_amount_first	Fara rubuta adadin kuɗi
+msg_only_one_way_can_be	Hanya ɗaya kawai za a iya bari fanko (tana ɗaukar sauran)
+msg_each_way_needs_an_amount	Kowace hanya tana buƙatar adadi sama da sifili
+msg_the_other_ways_already_cover	Sauran hanyoyin sun riga sun cika adadin — cire mai fanko
+msg_the_ways_add_up_to	Jimillar hanyoyin ita ce {:.2}, ba {:.2} ba
 msg_no_table_named	Babu tebur mai suna “{name}”
 msg_cancelled_no_slip	An soke {item} — yana kan allon «Kicin»; bugun KOT da kansa a kashe yake, don haka babu takardar soke
 msg_cancelled_slip	An soke {item} — kicin zai sami takardar soke

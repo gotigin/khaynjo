@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — ສຳລັບ​ປີ້​ເ�
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} ຕ້ອງ​ມີ​ຄິວ CUPS ແບບ raw ຫຼື ໃຊ້ host:9100
 msg_set_your_price_then_add	{name} — ຕັ້ງ​ລາຄາ​ຂອງ​ທ່ານ, ແລ້ວ​ແຕະ “ເພີ່ມ​ລາຍການ”
 msg_did_not_take_the_whole	{what} ບໍ່ໄດ້​ຮັບ​ປີ້​ທັງໝົດ
+msg_empty_file	ໄຟລ໌​ຫວ່າງເປົ່າ
+msg_unknown_guest_list	ບໍ່​ຮູ້ຈັກ​ລາຍຊື່​ແຂກ '{other}'
+msg_party_not_found	ບໍ່​ພົບ​ຝ່າຍ
+msg_unknown_menu_template	ບໍ່​ຮູ້ຈັກ​ແມ່​ແບບ​ເມນູ '{template_id}'
+msg_csv_must_be_utf_8	CSV ຕ້ອງ​ເປັນ​ຂໍ້ຄວາມ UTF-8
+msg_unknown_bank_movement	ບໍ່​ຮູ້ຈັກ​ລາຍການ​ເຄື່ອນໄຫວ​ທະນາຄານ
+msg_branch_not_found	ບໍ່​ພົບ​ສາຂາ
+msg_only_owner_or_admin_can	ມີ​ແຕ່​ເຈົ້າຂອງ ຫຼື ບໍລິຫານ ເທົ່ານັ້ນ​ທີ່​ລຶບ​ປະຫວັດ​ໄດ້
+msg_that_item_is_no_longer	ລາຍການ​ນັ້ນ​ບໍ່​ຢູ່ໃນ ລາຍການ ແລ້ວ
+msg_private_code_must_be_digits	ລະຫັດ​ສ່ວນຕົວ​ຕ້ອງ​ມີ {PRIVATE_CODE_LEN} ຕົວ​ເລກ
+msg_private_code_must_be_digits_2	ລະຫັດ​ສ່ວນຕົວ​ຕ້ອງ​ເປັນ​ຕົວ​ເລກ​ເທົ່ານັ້ນ
+msg_unsupported_catalogue_index_schema_want	ບໍ່​ຮອງຮັບ schema ດັດ​ຊະນີ​ແຄັດ​ຕາ​ລັອກ {n} (ຕ້ອງການ {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	ບໍ່​ຮອງຮັບ schema manifest ແຄັດ​ຕາ​ລັອກ {n} (ຕ້ອງການ {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	manifest ແຄັດ​ຕາ​ລັອກ​ບໍ່ມີ id
+msg_catalogue_manifest_missing_title	manifest ແຄັດ​ຕາ​ລັອກ​ບໍ່ມີ​ຫົວຂໍ້
+msg_template_id_required	ຕ້ອງ​ມີ id ແມ່​ແບບ
+msg_unsafe_catalogue_path	ເສັ້ນ​ທາງ​ແຄັດ​ຕາ​ລັອກ​ບໍ່​ປອດໄພ '{rel}'
+msg_download_state	ສະຖານະການ​ດາວ​ໂຫຼດ: {e}
+msg_checksum_mismatch	Checksum ບໍ່​ກົງກັນ: {rel}
+msg_unsupported_items_index_schema_want	ບໍ່​ຮອງຮັບ schema ດັດຊະນີ​ລາຍການ {n} (ຕ້ອງການ {SCHEMA_V1})
+msg_shelf_packs_are_public_only	ແພັກ​ຊັ້ນ​ວາງ​ເປັນ​ແບບ​ສາທາລະນະ​ເທົ່ານັ້ນ
+msg_stub_template	ແມ່​ແບບ​ເບື້ອງຕົ້ນ: {e}
+msg_catalogue_manifest_missing_template	manifest ແຄັດ​ຕາ​ລັອກ​ບໍ່ມີ​ແມ່​ແບບ
+msg_template_checksum_mismatch	Checksum ແມ່​ແບບ​ບໍ່​ກົງກັນ
+msg_no_template_json_in	ບໍ່ມີ template.json ໃນ {path}
+msg_currency_scale_overflow	ຂະໜາດ​ສະກຸນ​ເງິນ​ລົ້ນ
+msg_amount_overflow	ຈຳນວນ​ເງິນ​ລົ້ນ
+msg_money_overflow	ເງິນ​ລົ້ນ
+msg_bad_modifier_price_for	ລາຄາ​ຕົວ​ເລືອກ​ເສີມ​ບໍ່​ຖືກຕ້ອງ​ສຳລັບ '{name}'
+msg_modifier_price_cannot_be_negative	ລາຄາ​ຕົວ​ເລືອກ​ເສີມ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_option_group_needs_a_name	ກຸ່ມ​ຕົວ​ເລືອກ​ຕ້ອງ​ມີຊື່ (ເຊັ່ນ Size*: Small=199 ຫຼື Toppings+3: …)
+msg_bad_max_after_in_use	ຄ່າ​ສູງສຸດ​ຫຼັງ + ບໍ່​ຖືກຕ້ອງ​ໃນ '{raw}' — ໃຊ້ Toppings+3:
+msg_add_on_max_is_at	ສ່ວນ​ເສີມ​ສູງສຸດ​ບໍ່​ເກີນ 20
+msg_bad_schedule_price_in	ລາຄາ​ຕາມ​ຕາຕະລາງ​ບໍ່​ຖືກຕ້ອງ​ໃນ '{part}'
+msg_schedule_price_cannot_be_negative	ລາຄາ​ຕາມ​ຕາຕະລາງ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_schedule_window_needs_a_time	ຊ່ວງ​ຕາຕະລາງ​ຕ້ອງ​ມີ​ຊ່ວງ​ເວລາ
+msg_schedule_needs_hh_mm_hh	ຕາຕະລາງ​ຕ້ອງ​ເປັນ HH:MM-HH:MM ໃນ '{part}'
+msg_time_range_needs_hh_mm	ຊ່ວງ​ເວລາ​ຕ້ອງ​ເປັນ HH:MM-HH:MM, ໄດ້ຮັບ '{s}'
+msg_bad_time_want_hh_mm	ເວລາ​ບໍ່​ຖືກຕ້ອງ '{s}' (ຕ້ອງການ HH:MM)
+msg_bad_day	ມື້​ບໍ່​ຖືກຕ້ອງ '{a}'
+msg_not_a_branch_snapshot	ບໍ່​ແມ່ນ snapshot ຂອງ​ສາຂາ: {e}
+msg_not_a_plain_http_s	ບໍ່​ແມ່ນ​ທີ່ຢູ່ http(s) ທຳມະດາ
+msg_a_development_build_talks_only	ລຸ້ນ​ພັດທະນາ​ເຊື່ອມ​ຕໍ່​ໄດ້​ສະເພາະ​ເຄື່ອງ​ນີ້ ຫຼື LAN ເທົ່ານັ້ນ, ບໍ່​ແມ່ນ {host}
+msg_a_release_build_talks_to	ລຸ້ນ​ເຜີຍແຜ່​ເຊື່ອມ​ຕໍ່​ກັບ​ລະບົບ​ຈິງ​ຜ່ານ https ເທົ່ານັ້ນ
+msg_a_release_build_never_talks	ລຸ້ນ​ເຜີຍແຜ່​ບໍ່ເຄີຍ​ເຊື່ອມ​ຕໍ່​ກັບ​ທີ່ຢູ່​ໃນ​ເຄື່ອງ ຫຼື LAN ({host})
+msg_type_a_range_like_d1	ພິມ​ຊ່ວງ​ແບບ D1-D20
+msg_quantity_required	ຕ້ອງ​ໃສ່​ຈຳນວນ
+msg_quantity_must_be_a_number	ຈຳນວນ​ຕ້ອງ​ເປັນ​ຕົວ​ເລກ
+msg_amount_required	ຕ້ອງ​ໃສ່​ຈຳນວນ​ເງິນ
+msg_invalid_amount	ຈຳນວນ​ເງິນ​ບໍ່​ຖືກຕ້ອງ
+msg_too_many_decimal_places	ຕຳແໜ່ງ​ທົດສະ​ນິຍົມ​ຫຼາຍ​ເກີນໄປ
+msg_invalid_percent	ເປີເຊັນ​ບໍ່​ຖືກຕ້ອງ
+msg_percent_must_be_between_0	ເປີເຊັນ​ຕ້ອງ​ຢູ່​ລະຫວ່າງ 0 ຫາ 100
+msg_this_template_is_for_not	ແມ່​ແບບ​ນີ້​ສຳລັບ {app}, ບໍ່​ແມ່ນ Khaynjo
+msg_this_template_needs_a_newer	ແມ່​ແບບ​ນີ້​ຕ້ອງການ Khaynjo ລຸ້ນ​ໃໝ່​ກວ່າ — ອັບ​ເດດ​ແອັບ​ກ່ອນ
+msg_windows_did_not_allow_it	Windows ບໍ່​ອະນຸຍາດ (ຄຳ​ຂໍ​ສິດ​ຜູ້ດູແລ​ຖືກ​ປະຕິເສດ)
+msg_the_firewall_rule_was_not	ບໍ່ໄດ້​ເພີ່ມ​ກົດ​ໄຟ​ວໍ — ຖາມ​ຜູ້​ທີ່​ດູແລ​ບັນຊີ​ຜູ້ດູແລ​ຂອງ PC ນີ້
+msg_no_admin_prompt_on_this	ຄອມພິວເຕີ​ນີ້​ບໍ່ມີ​ຄຳ​ຂໍ​ສິດ​ຜູ້ດູແລ (pkexec: {e}) — ເປີດ TCP {DEFAULT_PORT} ແລະ UDP {DISCOVERY_PORT} ໃນ​ໄຟ​ວໍ​ຂອງ​ມັນ
+msg_the_firewall_still_blocks_tcp	ໄຟ​ວໍ​ຍັງ​ບລັອກ TCP {DEFAULT_PORT} ຢູ່ — ເປີດ​ມັນ​ໃນ​ການຕັ້ງ​ຄ່າ​ໄຟ​ວໍ
+msg_could_not_free_port_for	ບໍ່​ສາມາດ​ປົດ​ປ່ອຍ​ພອດ {DEFAULT_PORT} ສຳລັບ​ຮ້ານ​ນີ້ — ເປີດ​ແອັບ​ຄືນ​ໃໝ່
+msg_shop_lan_is_starting_tap	LAN ຂອງ​ຮ້ານ​ກຳລັງ​ເລີ່ມ — ແຕະ ອະນຸຍາດ​ໃຫ້​ເຄື່ອງ​ເກັບ​ເງິນ​ເພີ່ມເຕີມ ອີກ​ຄັ້ງ
+msg_port_is_busy_close_the	ພອດ {DEFAULT_PORT} ບໍ່​ຫວ່າງ — ປິດ​ແອັບ​ຮ້ານ​ອື່ນ​ໃນ​ຄອມພິວເຕີ​ນີ້, ແລ້ວ ອະນຸຍາດ​ໃຫ້​ເຄື່ອງ​ເກັບ​ເງິນ​ເພີ່ມເຕີມ ອີກ​ຄັ້ງ ({e})
+msg_every_sent_dish_is_skipped	ທຸກໆ​ຈານ​ທີ່​ສົ່ງ​ແມ່ນ​ຂ້າມ​ໄປ — ແຕະ​ໃສ່​ເຄື່ອງ​ພິມ​ເພື່ອ​ພິມ​ຄືນ​ໃໝ່
+msg_missing_kot_id_send_a	ບໍ່ມີ id KOT — ສົ່ງ KOT ກ່ອນ, ແລ້ວ​ພິມ​ອີກ​ຄັ້ງ
+msg_kot_has_no_dishes_to	KOT {kot_no} ບໍ່ມີ​ຈານ​ໃຫ້​ພິມ
+msg_not_allowed_to_reprint_kitchen	ບໍ່​ອະນຸຍາດ​ໃຫ້​ພິມ​ຄືນ​ໃຫ້​ເຮືອນຄົວ: {name}
+msg_no_cancelled_dishes_on_this	ບໍ່ມີ​ຈານ​ທີ່​ຍົກເລີກ​ໃນ​ອໍ​ເດີ​ນີ້
+msg_not_allowed_to_print_kitchen	ບໍ່​ອະນຸຍາດ​ໃຫ້​ພິມ​ໃຫ້​ເຮືອນຄົວ: {name}
+msg_connection_closed_before_the_request	ການເຊື່ອມ​ຕໍ່​ປິດ​ກ່ອນ​ຄຳ​ຂໍ​ຈະ​ສຳເລັດ
+msg_customer_not_found_pick_an	ບໍ່​ພົບ​ລູກຄ້າ — ເລືອກ​ຝ່າຍ​ທີ່ມີ​ຢູ່ແລ້ວ
+msg_customer_required	ຕ້ອງ​ມີ​ລູກຄ້າ
+msg_bad_pay_method	ວິທີ​ຊຳລະ​ບໍ່​ຖືກຕ້ອງ
+msg_table_not_found_2	ບໍ່​ພົບ​ໂຕະ
+msg_needs_a_customer	{what} ຕ້ອງ​ມີ​ລູກຄ້າ
+msg_multi_tender_sale_must_use	ການຂາຍ​ທີ່​ຊຳລະ​ຫຼາຍ​ວິທີ​ຕ້ອງ​ໃຊ້​ວິທີ​ຊຳລະ split
+msg_amount_does_not_fit_in	ຈຳນວນ {value} ບໍ່​ພໍດີ​ກັບ​ຈຳນວນ​ເຕັມ 64-bit (ລົ້ນ)
+msg_expected_a_whole_number_got	ຕ້ອງການ​ຈຳນວນ​ເຕັມ, ໄດ້ຮັບ {value}
+msg_could_not_build_bill_image	ບໍ່​ສາມາດ​ສ້າງ​ຮູບ​ບິນ​ໄດ້
+msg_these_books_were_written_by	ປຶ້ມ​ບັນຊີ​ເຫຼົ່ານີ້​ຖືກ​ຂຽນ​ໂດຍ Khaynjo ລຸ້ນ​ໃໝ່​ກວ່າ (schema {from}). ຕິດຕັ້ງ​ລຸ້ນ​ນັ້ນ​ເພື່ອ​ເປີດ — ລຸ້ນ​ນີ້​ເປີດ​ໄດ້​ແຕ່ schema {SCHEMA_VERSION} ແລະ​ເກົ່າ​ກວ່າ. ໄຟລ໌​ຂອງ​ທ່ານ​ບໍ່​ຖືກ​ປ່ຽນແປງ.
+msg_could_not_check_the_books	ບໍ່​ສາມາດ​ກວດ​ປຶ້ມ​ບັນຊີ​ໄດ້: {e}
+msg_these_books_are_damaged_restore	ປຶ້ມ​ບັນຊີ​ເຫຼົ່ານີ້​ເສຍຫາຍ ({check}). ກູ້​ຄືນ​ຈາກ ການຕັ້ງ​ຄ່າ → ສຳຮອງ (ຫຼື ສຳເນົາ .sqlite3 ທີ່​ດີ​ໃສ່​ໂຟນ​ເດີ backups). ໄຟລ໌​ບໍ່ໄດ້​ຖືກ​ອັບ​ເກຣດ.
+msg_owner_pin_is_already_set	PIN ເຈົ້າຂອງ​ຕັ້ງ​ໄວ້​ແລ້ວ
+msg_pin_must_be_4_12	PIN ຕ້ອງ​ມີ 4–12 ຕົວ​ເລກ
+msg_owner_account_missing	ບໍ່ມີ​ບັນຊີ​ເຈົ້າຂອງ
+msg_no_pin_reset_is_pending	ບໍ່​ມີ​ການ​ຣີ​ເຊັດ PIN ທີ່​ລໍຖ້າ​ຢູ່
+msg_choose_a_pin_other_than	ເລືອກ PIN ອື່ນ​ທີ່​ບໍ່​ແມ່ນ 0000
+msg_pairing_code_missing	ບໍ່ມີ​ລະຫັດ​ຈັບ​ຄູ່
+msg_server_address_required	ຕ້ອງ​ໃສ່​ທີ່​ຢູ່​ເຊີບເວີ
+msg_server_id_missing	ບໍ່ມີ id ເຊີບເວີ
+msg_opening_credit_is_only_during	ໜີ້​ເລີ່ມຕົ້ນ​ໃສ່​ໄດ້​ສະເພາະ​ຕອນ​ຕັ້ງ​ຄ່າ​ເທົ່ານັ້ນ
+msg_only_the_owner_can_seed	ມີ​ແຕ່​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ໃສ່​ໜີ້​ເລີ່ມຕົ້ນ​ໄດ້
+msg_opening_balance_must_be_0	ຍອດ​ເລີ່ມຕົ້ນ​ຕ້ອງ > 0
+msg_table_name_required	ຕ້ອງ​ໃສ່​ຊື່​ໂຕະ
+msg_a_table_named_already_exists	ມີ​ໂຕະ​ຊື່ {name} ຢູ່ແລ້ວ
+msg_this_table_has_an_open	ໂຕະ​ນີ້​ມີ​ອໍ​ເດີ​ທີ່​ເປີດ​ຢູ່ — ອອກ​ບິນ, ຍ້າຍ ຫຼື ປ່ອຍ​ມັນ​ກ່ອນ
+msg_product_not_found	ບໍ່​ພົບ​ສິນຄ້າ
+msg_no_printer_for_that_place	ບໍ່ມີ​ເຄື່ອງ​ພິມ​ສຳລັບ​ບ່ອນນັ້ນ — ກຳນົດ​ເຄື່ອງ​ໜຶ່ງ​ຢູ່​ອຸປະກອນ​ຂອງ​ຮ້ານ
+msg_kitchen_no_station_does_not	ເຮືອນຄົວ (ບໍ່ມີ​ສະຖານີ) ບໍ່​ພິມ
+msg_enter_at_least_one_payment	ໃສ່​ຈຳນວນ​ການ​ຊຳລະ​ຢ່າງ​ໜ້ອຍໜຶ່ງ​ລາຍການ
+msg_do_not_nest_mixed_pay	ຢ່າ​ຊ້ອນ​ການ​ຊຳລະ​ແບບ​ປະສົມ​ໄວ້​ໃນ​ກັນ
+msg_use_cash_upi_card_and	ໃຊ້ ເງິນສົດ, UPI, ບັດ ແລະ/ຫຼື ໃນ​ບັນຊີ
+msg_each_tender_can_appear_only	ແຕ່ລະ​ວິທີ​ຊຳລະ​ປາກົດ​ໄດ້​ພຽງ​ຄັ້ງ​ດຽວ
+msg_pick_a_customer_for_the	ເລືອກ​ລູກຄ້າ​ສຳລັບ​ສ່ວນ ໃນ​ບັນຊີ
+msg_payment_parts_must_equal_bill	ສ່ວນ​ການ​ຊຳລະ ({sum}) ຕ້ອງ​ເທົ່າກັບ​ບິນ ({charged})
+msg_a_0_bill_needs_one	ບິນ ₹0 ຕ້ອງ​ມີ​ວິທີ​ຊຳລະ​ໜຶ່ງ​ທີ່ ₹0
+msg_each_payment_amount_must_be	ແຕ່ລະ​ຈຳນວນ​ການ​ຊຳລະ​ຕ້ອງ > 0
+msg_expense_must_be_0	ຄ່າໃຊ້ຈ່າຍ​ຕ້ອງ > 0
+msg_not_allowed_to_log_expenses	ບໍ່​ອະນຸຍາດ​ໃຫ້​ບັນທຶກ​ຄ່າໃຊ້ຈ່າຍ
+msg_say_how_the_expense_was	ບອກວ່າ​ຈ່າຍ​ຄ່າໃຊ້ຈ່າຍ​ແນວ​ໃດ
+msg_payment_parts_must_equal_the	ສ່ວນ​ການ​ຊຳລະ ({sum}) ຕ້ອງ​ເທົ່າກັບ​ຄ່າໃຊ້ຈ່າຍ ({amount_paise})
+msg_each_part_must_be_0	ແຕ່ລະ​ສ່ວນ​ຕ້ອງ > 0, ຈ່າຍ​ດ້ວຍ​ເງິນສົດ, ທະນາຄານ, UPI/rail ຫຼື ບັດ
+msg_amount_must_be_0	ຈຳນວນ​ເງິນ​ຕ້ອງ > 0
+msg_not_allowed_to_post_bank	ບໍ່​ອະນຸຍາດ​ໃຫ້​ບັນທຶກ​ລາຍການ​ເຄື່ອນໄຫວ​ທະນາຄານ
+msg_bank_movement_not_found	ບໍ່​ພົບ​ລາຍການ​ເຄື່ອນໄຫວ​ທະນາຄານ
+msg_unknown_language	ບໍ່​ຮູ້ຈັກ​ພາສາ
+msg_unknown_country_code	ບໍ່​ຮູ້ຈັກ​ລະຫັດ​ປະເທດ "{code}"
+msg_tax_rate_name_required	ຕ້ອງ​ໃສ່​ຊື່​ອັດຕາ​ພາສີ
+msg_tax_rate_must_be_between	ອັດຕາ​ພາສີ​ຕ້ອງ​ຢູ່​ລະຫວ່າງ 0% ຫາ 100%
+msg_tax_rate_not_found	ບໍ່​ພົບ​ອັດຕາ​ພາສີ
+msg_no_tax_rate_named_type	ບໍ່ມີ​ອັດຕາ​ພາສີ​ຊື່ "{typed}" — ພິມ​ຊື່ ຫຼື ເປີເຊັນ
+msg_tax_must_be_between_0	ພາສີ % ຕ້ອງ​ຢູ່​ລະຫວ່າງ 0 ຫາ 100
+msg_only_the_owner_can_change	ມີ​ແຕ່​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ປ່ຽນ​ເຄື່ອງ​ເກັບ​ເງິນ​ເພີ່ມເຕີມ​ໄດ້
+msg_only_the_owner_can_change_2	ມີ​ແຕ່​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ປ່ຽນ​ການຂາຍ​ມູນຄ່າ​ສູນ​ໄດ້
+msg_period_must_be_1_90	ໄລຍະ​ເວລາ​ຕ້ອງ​ເປັນ 1–90 ມື້
+msg_show_between_1_and_100	ສະແດງ​ລະຫວ່າງ 1 ຫາ 100 ລາຍການ
+msg_use_jpg_jpeg_png_or	ໃຊ້ jpg, jpeg, png ຫຼື webp (ເກັບ​ເປັນ WebP)
+msg_business_name_required	ຕ້ອງ​ໃສ່​ຊື່​ທຸລະກິດ
+msg_active_branch_missing	ບໍ່ມີ​ສາຂາ​ທີ່​ໃຊ້ງານ​ຢູ່
+msg_branch_name_required	ຕ້ອງ​ໃສ່​ຊື່​ສາຂາ
+msg_branch_name_already_used	ຊື່​ສາຂາ​ນີ້​ຖືກ​ໃຊ້​ແລ້ວ
+msg_category_not_found	ບໍ່​ພົບ​ໝວດໝູ່
+msg_category_name_required	ຕ້ອງ​ໃສ່​ຊື່​ໝວດໝູ່
+msg_station_name_required	ຕ້ອງ​ໃສ່​ຊື່​ສະຖານີ
+msg_a_kitchen_station_named_already	ມີ​ສະຖານີ​ເຮືອນຄົວ​ຊື່ {name} ຢູ່ແລ້ວ
+msg_station_required	ຕ້ອງ​ມີ​ສະຖານີ
+msg_stock_change_must_not_be	ການປ່ຽນແປງ​ຫຸ້ນ​ຕ້ອງ​ບໍ່​ເປັນ​ສູນ
+msg_not_enough_stock_for_on	ຫຸ້ນ​ບໍ່​ພໍ​ສຳລັບ {item}: ມີຢູ່ {on_hand}
+msg_purchase_needs_at_least_one	ການຊື້​ຕ້ອງ​ມີ​ຢ່າງ​ໜ້ອຍໜຶ່ງ​ລາຍການ
+msg_on_account_purchase_needs_a	ການຊື້​ຕິດ​ໜີ້​ຕ້ອງ​ມີ​ຝ່າຍ​ຜູ້​ສະໜອງ
+msg_supplier_party_not_found	ບໍ່​ພົບ​ຝ່າຍ​ຜູ້​ສະໜອງ
+msg_purchase_quantity_must_be_0	ຈຳນວນ​ທີ່​ຊື້​ຕ້ອງ > 0
+msg_unit_cost_cannot_be_negative	ຕົ້ນ​ທຶນ​ຕໍ່​ໜ່ວຍ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_product_not_found_2	ບໍ່​ພົບ​ສິນຄ້າ: {product_id}
+msg_type_delete_cloud_to_wipe	ພິມ DELETE CLOUD ເພື່ອ​ລຶບ​ສຳຮອງ​ໃນຄລາວ​ນຳ
+msg_snapshot_has_no_branch_id	Snapshot ບໍ່ມີ id ສາຂາ
+msg_that_snapshot_is_from_this	Snapshot ນັ້ນ​ມາຈາກ​ສາຂາ​ຂອງ​ອຸປະກອນ​ນີ້ເອງ
+msg_type_the_variants_e_g	ພິມ​ຕົວ​ເລືອກ, ເຊັ່ນ Half=120, Full=200
+msg_note_text_required	ຕ້ອງ​ໃສ່​ຂໍ້ຄວາມ​ບັນທຶກ
+msg_use_jpg_jpeg_png_or_2	ໃຊ້ jpg, jpeg, png ຫຼື webp
+msg_use_pdf_or_txt	ໃຊ້ pdf ຫຼື txt
+msg_unknown_attachment_entity	ບໍ່​ຮູ້ຈັກ​ເຈົ້າ​ຂອງ​ໄຟລ໌​ແນບ
+msg_no_file_on_this_attachment	ບໍ່​ມີ​ໄຟລ໌​ໃນ​ໄຟລ໌​ແນບ​ນີ້
+msg_credit_limit_exceeded_outstanding_limit	ເກີນ​ວົງເງິນ​ໜີ້: ຄ້າງຢູ່ {owed} / ວົງເງິນ {limit} (paise)
+msg_not_enough_stock_for_on_2	ຫຸ້ນ​ບໍ່​ພໍ​ສຳລັບ {item}: ມີຢູ່ {on_hand}, ໃນ​ບິນ {qty}
+msg_voucher_balance_changed_clear_redeem	ຍອດ​ບັດ​ເຕີມ​ເງິນ​ປ່ຽນ​ແລ້ວ — ລຶບ​ການ​ແລກ ແລ້ວ​ລອງ​ໃໝ່
+msg_split_parts_must_equal_bill	ສ່ວນ​ທີ່​ແຍກ ({sum}) ຕ້ອງ​ເທົ່າກັບ​ບິນ ({total_paise})
+msg_amend_reason_required	ຕ້ອງ​ໃສ່​ເຫດຜົນ​ການແກ້ໄຂ
+msg_only_completed_sales_can_be	ແກ້ໄຂ​ໄດ້​ສະເພາະ​ການຂາຍ​ທີ່​ສຳເລັດ​ແລ້ວ
+msg_sale_not_found_or_not	ບໍ່​ພົບ​ການຂາຍ ຫຼື ແກ້ໄຂ​ບໍ່ໄດ້
+msg_not_allowed_to_void	ບໍ່​ອະນຸຍາດ​ໃຫ້​ຍົກເລີກ
+msg_void_reason_required	ຕ້ອງ​ໃສ່​ເຫດຜົນ​ການຍົກ​ເລີກ
+msg_sale_not_found_or_already	ບໍ່​ພົບ​ການຂາຍ ຫຼື ຍົກເລີກ​ແລ້ວ
+msg_not_allowed_to_undo	ບໍ່​ອະນຸຍາດ​ໃຫ້​ຍ້ອນ​ກັບ
+msg_sale_already_voided	ການຂາຍ​ຖືກ​ຍົກເລີກ​ແລ້ວ
+msg_too_late_to_undo_void	ຊ້າ​ເກີນໄປ​ທີ່​ຈະ​ຍ້ອນ​ກັບ — ໃຫ້​ຍົກເລີກ​ການຂາຍ​ຈາກ ປຶ້ມ​ມື້ ແທນ
+msg_only_the_seller_can_undo	ມີ​ແຕ່​ຜູ້ຂາຍ​ເທົ່ານັ້ນ​ທີ່​ຍ້ອນ​ການຂາຍ​ນີ້​ໄດ້
+msg_not_allowed_to_refund	ບໍ່​ອະນຸຍາດ​ໃຫ້​ຄືນ​ເງິນ
+msg_refund_reason_required	ຕ້ອງ​ໃສ່​ເຫດຜົນ​ການ​ຄືນ​ເງິນ
+msg_sale_not_found_or_not_2	ບໍ່​ພົບ​ການຂາຍ ຫຼື ຄືນ​ເງິນ​ບໍ່ໄດ້
+msg_only_the_owner_can_forget	ມີ​ແຕ່​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ລືມ​ອຸປະກອນ​ທີ່​ຈັບ​ຄູ່​ໄດ້
+msg_only_the_owner_can_change_3	ມີ​ແຕ່​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ປ່ຽນ​ລະຫັດ​ຈັບ​ຄູ່​ໄດ້
+msg_the_two_pins_do_not	PIN ທັງສອງ​ບໍ່​ກົງກັນ
+msg_emergency_pin_must_be_4	PIN ສຸກເສີນ​ຕ້ອງ​ມີ 4–12 ຕົວ​ເລກ
+msg_choose_a_pin_that_is	ເລືອກ PIN ທີ່​ບໍ່​ແມ່ນ PIN ປົດ​ລັອກ​ຂອງ​ໃຜ (ລວມ​ທັງ​ຂອງ​ທ່ານ)
+msg_choose_a_pin_that_is_2	ເລືອກ PIN ທີ່​ບໍ່​ແມ່ນ​ລະຫັດ​ຜ່ານ​ເຂົ້າ​ລະບົບ​ຂອງ​ໃຜ
+msg_emergency_server_login_needs_a	ການ​ເຂົ້າ​ເຊີບເວີ​ສຸກເສີນ​ຕ້ອງ​ມີຊື່​ຜູ້​ໃຊ້ ຫຼື ອີ​ເມວ
+msg_the_two_passwords_do_not	ລະຫັດ​ຜ່ານ​ທັງສອງ​ບໍ່​ກົງກັນ
+msg_emergency_server_password_must_be	ລະຫັດ​ຜ່ານ​ເຊີບເວີ​ສຸກເສີນ​ຕ້ອງ​ມີ​ຢ່າງ​ໜ້ອຍ 6 ຕົວ​ອັກສອນ
+msg_choose_a_password_that_is	ເລືອກ​ລະຫັດ​ຜ່ານ​ທີ່​ບໍ່​ແມ່ນ​ລະຫັດ​ຜ່ານ​ເຂົ້າ​ລະບົບ​ຂອງ​ໃຜ
+msg_choose_a_password_that_is_2	ເລືອກ​ລະຫັດ​ຜ່ານ​ທີ່​ບໍ່​ແມ່ນ PIN ປົດ​ລັອກ​ຂອງ​ໃຜ
+msg_choose_a_username_that_is	ເລືອກ​ຊື່​ຜູ້​ໃຊ້​ທີ່​ບໍ່​ແມ່ນ​ຊື່​ເຂົ້າ​ລະບົບ​ຂອງ​ພະນັກງານ​ຄົນໃດ
+msg_choose_a_username_that_is_2	ເລືອກ​ຊື່​ຜູ້​ໃຊ້​ທີ່​ບໍ່​ແມ່ນ​ອີ​ເມວຄລາວ​ປົກກະຕິ​ຂອງ​ທ່ານ
+msg_pick_staff_not_owner_for	ເລືອກ ພະນັກງານ, ບໍ່​ແມ່ນ ເຈົ້າຂອງ, ສຳລັບ​ວິ​ທີ​ປົດ​ລັອກ​ນີ້
+msg_owner_admin_or_manager_pin	ຕ້ອງ​ໃຊ້ PIN ເຈົ້າຂອງ, ບໍລິຫານ ຫຼື ຜູ້ຈັດການ ເພື່ອ​ອະນຸມັດ
+msg_that_pin_is_not_an	PIN ນັ້ນ​ບໍ່​ແມ່ນ PIN ເຈົ້າຂອງ, ບໍລິຫານ ຫຼື ຜູ້ຈັດການ
+msg_could_not_allocate_a_free	ບໍ່​ສາມາດ​ຈັດສັນ​ຊື່​ຜູ້​ໃຊ້​ທີ່​ຫວ່າງ​ໄດ້
+msg_staff_name_required	ຕ້ອງ​ໃສ່​ຊື່​ພະນັກງານ
+msg_username_required	ຕ້ອງ​ໃສ່​ຊື່​ຜູ້​ໃຊ້
+msg_username_is_already_used_pick	ຊື່​ຜູ້​ໃຊ້ "{login_id}" ຖືກ​ໃຊ້​ແລ້ວ — ເລືອກ​ຊື່​ອື່ນ
+msg_not_allowed_to_manage_team	ບໍ່​ອະນຸຍາດ​ໃຫ້​ຈັດການ​ທີມ​ງານ
+msg_cannot_create_or_assign_owner	ບໍ່​ສາມາດ​ສ້າງ ຫຼື ກຳນົດ​ເຈົ້າຂອງ​ດ້ວຍ​ວິທີ​ນີ້
+msg_cannot_give_a_job_above	ບໍ່​ສາມາດ​ໃຫ້​ຕຳແໜ່ງ​ທີ່​ສູງ​ກວ່າ​ຂອງ​ທ່ານ​ເອງ
+msg_cannot_grant_screens_you_do	ບໍ່​ສາມາດ​ໃຫ້​ໜ້າຈໍ​ທີ່​ທ່ານ​ເອງ​ບໍ່ມີ
+msg_cannot_grant_rights_you_do	ບໍ່​ສາມາດ​ໃຫ້​ສິດ​ທີ່​ທ່ານ​ເອງ​ບໍ່ມີ
+msg_cannot_change_owner_this_way	ບໍ່​ສາມາດ​ປ່ຽນ​ເຈົ້າຂອງ​ດ້ວຍ​ວິທີ​ນີ້
+msg_only_the_owner_can_change_4	ມີ​ແຕ່​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ປ່ຽນ​ຄົນທີ່​ມີ​ຕຳແໜ່ງ​ສູງ​ກວ່າ​ທ່ານ​ໄດ້
+msg_staff_not_found	ບໍ່​ພົບ​ພະນັກງານ
+msg_cannot_change_owner_permissions_this	ບໍ່​ສາມາດ​ປ່ຽນ​ສິດ​ຂອງ​ເຈົ້າຂອງ​ດ້ວຍ​ວິທີ​ນີ້
+msg_staff_not_found_or_is	ບໍ່​ພົບ​ພະນັກງານ ຫຼື ເປັນ​ເຈົ້າຂອງ
+msg_cannot_change_owner_login_this	ບໍ່​ສາມາດ​ປ່ຽນ​ການເຂົ້າ​ລະບົບ​ຂອງ​ເຈົ້າຂອງ​ດ້ວຍ​ວິທີ​ນີ້
+msg_password_must_be_at_least	ລະຫັດ​ຜ່ານ​ຕ້ອງ​ມີ​ຢ່າງ​ໜ້ອຍ 4 ຕົວ​ອັກສອນ
+msg_only_the_user_can_change	ມີ​ແຕ່​ຜູ້​ໃຊ້​ເອງ​ເທົ່ານັ້ນ​ທີ່​ປ່ຽນ​ລະຫັດ​ຜ່ານ​ຂອງ​ຕົນ​ໄດ້
+msg_only_you_can_change_your	ມີ​ແຕ່​ທ່ານ​ເທົ່ານັ້ນ​ທີ່​ປ່ຽນ PIN ຂອງ​ທ່ານ​ໄດ້
+msg_only_they_can_change_their	ມີ​ແຕ່​ເຂົາເຈົ້າ​ເອງ​ທີ່​ປ່ຽນ PIN ຂອງ​ຕົນ​ໄດ້
+msg_cannot_deactivate_yourself	ບໍ່​ສາມາດ​ປິດ​ການ​ໃຊ້ງານ​ຕົວ​ເອງ​ໄດ້
+msg_table_is_already_in_use	ໂຕະ​ຖືກ​ໃຊ້​ຢູ່ແລ້ວ
+msg_table_is_not_running	ໂຕະ​ບໍ່ໄດ້​ເປີດ​ຢູ່
+msg_this_table_has_an_open_2	ໂຕະ​ນີ້​ມີ​ບິນ​ທີ່​ເປີດ​ຢູ່ — ບັນທຶກ​ການ​ຊຳລະ​ກ່ອນ, ແລ້ວ​ມັນ​ຈະ​ຫວ່າງ
+msg_not_allowed_for_kitchen	ບໍ່​ອະນຸຍາດ​ສຳລັບ​ເຮືອນຄົວ
+msg_ticket_already_finished	ໃບສັ່ງ​ສຳເລັດ​ແລ້ວ
+msg_only_a_finished_ticket_can	ເອີ້ນ​ຄືນ​ໄດ້​ສະເພາະ​ໃບສັ່ງ​ທີ່​ສຳເລັດ​ແລ້ວ
+msg_that_ticket_is_too_old	ໃບສັ່ງ​ນັ້ນ​ເກົ່າ​ເກີນໄປ​ທີ່​ຈະ​ເອີ້ນ​ຄືນ
+msg_cannot_recall_this_ticket	ບໍ່​ສາມາດ​ເອີ້ນ​ໃບສັ່ງ​ນີ້​ຄືນ​ໄດ້
+msg_scheme_name_required	ຕ້ອງ​ໃສ່​ຊື່​ໂຄງການ
+msg_party_name_required	ຕ້ອງ​ໃສ່​ຊື່​ຝ່າຍ
+msg_has_a_debtor_advance_balance	{name} ມີ​ຍອດ​ລູກໜີ້/ເງິນ​ລ່ວງໜ້າ — ຊຳລະ ຫຼື ຕັດ​ອອກ​ກ່ອນ​ລຶບ
+msg_has_a_creditor_ap_balance	{name} ມີ​ຍອດ​ເຈົ້າໜີ້ (AP) — ຈ່າຍ ຫຼື ຕັດ​ອອກ​ກ່ອນ​ລຶບ
+msg_not_allowed_to_collect_credit	ບໍ່​ອະນຸຍາດ​ໃຫ້​ເກັບ​ໜີ້
+msg_use_cash_upi_rail_or	ໃຊ້ ເງິນສົດ, UPI/rail ຫຼື ບັດ
+msg_only_owner_manager_can_write	ມີ​ແຕ່​ເຈົ້າຂອງ/ຜູ້ຈັດການ​ເທົ່ານັ້ນ​ທີ່​ຕັດ​ໜີ້​ໄດ້
+msg_nothing_to_write_off_balance	ບໍ່ມີ​ຫຍັງ​ໃຫ້​ຕັດ​ອອກ — ຍອດ​ເຄລຍ​ແລ້ວ
+msg_write_off_needs_a_reason	ການຕັດ​ອອກ​ຕ້ອງ​ມີ​ເຫດຜົນ
+msg_nothing_payable_for_this_party	ບໍ່ມີ​ຍອດ​ຕ້ອງ​ຈ່າຍ​ສຳລັບ​ຝ່າຍ​ນີ້
+msg_only_owner_manager_can_write_2	ມີ​ແຕ່​ເຈົ້າຂອງ/ຜູ້ຈັດການ​ເທົ່ານັ້ນ​ທີ່​ຕັດ​ຍອດ​ຕ້ອງ​ຈ່າຍ​ໄດ້
+msg_nothing_to_write_off	ບໍ່ມີ​ຫຍັງ​ໃຫ້​ຕັດ​ອອກ
+msg_only_the_owner_can_change_5	ມີ​ແຕ່​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ປ່ຽນ​ໄດ້​ວ່າ​ຫົວໜ່ວຍ​ໃດ​ສະແດງ​ໃນ​ຕົວ​ເລືອກ
+msg_unknown_unit	ບໍ່​ຮູ້ຈັກ​ຫົວໜ່ວຍ '{code}'
+msg_unit_code_and_name_required	ຕ້ອງ​ໃສ່​ລະຫັດ ແລະ ຊື່​ຫົວໜ່ວຍ
+msg_is_a_currency_not_a	'{code}' ເປັນ​ສະກຸນ​ເງິນ, ບໍ່​ແມ່ນ​ຫົວໜ່ວຍ​ວັດແທກ — ເງິນ​ບໍ່ເຄີຍ​ຖືກ​ແປງ​ຄື​ນ້ຳ​ໜັກ ຫຼື ຄວາມຍາວ
+msg_need_two_different_unit_codes	ຕ້ອງ​ມີ​ລະຫັດ​ຫົວໜ່ວຍ​ສອງ​ອັນ​ທີ່​ຕ່າງ​ກັນ
+msg_conversion_factor_must_be_0	ຕົວ​ຄູນ​ແປງ​ຕ້ອງ > 0
+msg_unit_does_not_exist_add	ບໍ່ມີ​ຫົວໜ່ວຍ '{code}' — ເພີ່ມ​ຫົວໜ່ວຍ​ກ່ອນ
+msg_is_a_standard_unit_its	'{from_code}' ເປັນ​ຫົວໜ່ວຍ​ມາດຕະຖານ — ການ​ແປງ​ຂອງ​ມັນ​ຄົງທີ່ ແລະ ອັດຕະໂນມັດ. ໃຫ້​ກຳນົດ​ຫົວໜ່ວຍ​ອີກ​ອັນ​ແທນ (ເຊັ່ນ 1 ຖົງ = 25 kg)
+msg_cannot_link_to_different_kinds	ບໍ່​ສາມາດ​ເຊື່ອມ {from_code} ({a}) ກັບ {to_code} ({b}) — ປະເພດ​ການ​ວັດແທກ​ຕ່າງ​ກັນ
+msg_that_would_make_a_loop	ນັ້ນ​ຈະ​ເຮັດໃຫ້​ເກີດ​ວົງວຽນ — '{to_code}' ນຳ​ກັບໄປ​ຫາ '{from_code}' ແລ້ວ
+msg_cannot_convert_to_different_kinds	ບໍ່​ສາມາດ​ແປງ {from_code} ({from_family}) ເປັນ {to_code} ({to_family}) — ປະເພດ​ການ​ວັດແທກ​ຕ່າງ​ກັນ
+msg_converted_quantity_is_too_large	ຈຳນວນ​ທີ່​ແປງ​ແລ້ວ​ໃຫຍ່​ເກີນໄປ
+msg_could_not_write_the_backup	ບໍ່​ສາມາດ​ຂຽນ​ສຳຮອງ​ໄປ​ທີ່ {path}: {e}
+msg_could_not_copy_the_backup	ບໍ່​ສາມາດ​ສຳເນົາ​ສຳຮອງ​ໄປ​ທີ່ {path}: {e}
+msg_no_backup_at	ບໍ່ມີ​ສຳຮອງ​ທີ່ {path}
+msg_could_not_restore_the_books	ກູ້​ຄືນ​ບໍ່ໄດ້ — ປຶ້ມ​ບັນຊີ​ບໍ່​ຫວ່າງ; ລອງ​ໃໝ່
+msg_not_enough_stock_for_on_3	ຫຸ້ນ​ບໍ່​ພໍ​ສຳລັບ {name}: ມີຢູ່ {on_hand}, ການແກ້ໄຂ​ຕ້ອງການ {qty}
+msg_is_damaged_pick_another_backup	{file} ເສຍຫາຍ ({check}) — ເລືອກ​ສຳຮອງ​ອື່ນ
+msg_is_another_app_s_backup	{file} ເປັນ​ສຳຮອງ​ຂອງ​ແອັ​ບອື່ນ, ບໍ່​ແມ່ນ​ປຶ້ມ​ບັນຊີ​ນີ້
+msg_was_made_by_a_newer	{file} ສ້າງ​ໂດຍ Khaynjo ລຸ້ນ​ໃໝ່​ກວ່າ (schema {n}); ລຸ້ນ​ນີ້​ເປີດ​ໄດ້​ເຖິງ schema {SCHEMA_VERSION}
+msg_bad_counter_draft	ສະບັບ​ຮ່າງ​ເຄົາ​ເຕີ​ບໍ່​ຖືກຕ້ອງ: {e}
+msg_no_open_counter_draft_with	ບໍ່ມີ​ສະບັບ​ຮ່າງ​ເຄົາ​ເຕີ​ທີ່​ເປີດ​ຢູ່​ດ້ວຍ id ນັ້ນ
+msg_nothing_to_park_add_items	ບໍ່ມີ​ຫຍັງ​ທີ່​ຈະ​ບັນທຶກ​ເປັນ​ສະບັບ​ຮ່າງ — ເພີ່ມ​ລາຍການ​ໃສ່​ກະຕ່າ
+msg_that_counter_draft_is_no	ສະບັບ​ຮ່າງ​ເຄົາ​ເຕີ​ນັ້ນ​ບໍ່​ເປີດ​ແລ້ວ
+msg_waitlist_entry_not_found_or	ບໍ່​ພົບ​ລາຍການ​ໃນ​ລາຍຊື່​ລໍຖ້າ ຫຼື ນັ່ງ​ແລ້ວ
+msg_waitlist_entry_not_found	ບໍ່​ພົບ​ລາຍການ​ໃນ​ລາຍຊື່​ລໍຖ້າ
+msg_only_unsent_lines_can_change	ປ່ຽນ​ເຮືອນຄົວ​ໄດ້​ສະເພາະ​ແຖວ​ທີ່​ຍັງ​ບໍ່​ສົ່ງ
+msg_no_open_order_on_that	ບໍ່ມີ​ອໍ​ເດີ​ທີ່​ເປີດ​ຢູ່ໃນ​ໂຕະ​ນັ້ນ
+msg_no_open_bill	ບໍ່ມີ​ບິນ​ທີ່​ເປີດ​ຢູ່
+msg_need_at_least_as_many	ຕ້ອງ​ມີ​ລາຍການ​ຢ່າງ​ໜ້ອຍ​ເທົ່າ​ຈຳນວນ​ແຂກ​ເພື່ອ​ແບ່ງ​ເທົ່າກັນ
+msg_assign_seat_numbers_on_at	ກຳນົດ​ເລກ​ບ່ອນນັ່ງ​ໃຫ້​ລາຍການ​ຢ່າງ​ໜ້ອຍ​ສອງ​ກຸ່ມ​ກ່ອນ
+msg_no_items_in_that_category	ບໍ່ມີ​ລາຍການ​ໃນ​ໝວດໝູ່​ນັ້ນ
+msg_price_cannot_be_negative	ລາຄາ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_give_a_percent_or_a	ໃສ່​ເປີເຊັນ ຫຼື ຈຳນວນ​ເງິນ​ທີ່​ກຳນົດ
+msg_top_up_must_be_positive	ການ​ເຕີມ​ເງິນ​ຕ້ອງ​ເປັນ​ບວກ
+msg_spend_must_be_positive	ຈຳນວນ​ທີ່​ໃຊ້​ຕ້ອງ​ເປັນ​ບວກ
+msg_wallet_has_only	ກະເປົາ​ເງິນ​ມີ​ພຽງ {amount}
+msg_voucher_code_required	ຕ້ອງ​ໃສ່​ລະຫັດ​ບັດ​ເຕີມ​ເງິນ
+msg_voucher_amount_must_be_positive	ຈຳນວນ​ບັດ​ເຕີມ​ເງິນ​ຕ້ອງ​ເປັນ​ບວກ
+msg_voucher_not_found	ບໍ່​ພົບ​ບັດ​ເຕີມ​ເງິນ
+msg_wrong_pin	PIN ບໍ່​ຖືກຕ້ອງ
+msg_is_already_clocked_in	{name} ລົງ​ເວລາ​ເຂົ້າ​ແລ້ວ
+msg_is_not_clocked_in	{name} ຍັງ​ບໍ່ໄດ້​ລົງ​ເວລາ​ເຂົ້າ
+msg_add_at_least_one_line	ເພີ່ມ​ຢ່າງ​ໜ້ອຍໜຶ່ງ​ແຖວ
+msg_purchase_order_not_found	ບໍ່​ພົບ​ໃບສັ່ງ​ຊື້
+msg_po_already_received_or_cancelled	ໃບສັ່ງ​ຊື້​ໄດ້ຮັບ​ແລ້ວ ຫຼື ຍົກເລີກ​ແລ້ວ
+msg_unknown_product	ບໍ່​ຮູ້ຈັກ​ສິນຄ້າ {pid}
+msg_no_lines_to_transfer	ບໍ່ມີ​ແຖວ​ໃຫ້​ໂອນ
+msg_bad_transfer_file	ໄຟລ໌​ໂອນ​ບໍ່​ຖືກຕ້ອງ: {e}
+msg_bad_aggregator_file	ໄຟລ໌ aggregator ບໍ່​ຖືກຕ້ອງ: {e}
+msg_at_most_dishes_at_a	ສູງສຸດ {GUEST_ORDER_MAX_ITEMS} ຈານ​ຕໍ່​ຄັ້ງ
+msg_no_owner_on_books	ບໍ່ມີ​ເຈົ້າຂອງ​ໃນ​ປຶ້ມ​ບັນຊີ
+msg_that_dish_is_not_on	ຈານ​ນັ້ນ​ບໍ່​ຢູ່​ໃນ​ເມ​ນູ​ແຂກ — ບໍ່ໄດ້​ເພີ່ມ​ຫຍັງ
+msg_type_a_message_first	ພິມ​ຂໍ້ຄວາມ​ກ່ອນ
+msg_channel_must_be_sms_or	ຊ່ອງທາງ​ຕ້ອງ​ເປັນ sms ຫຼື whatsapp
+msg_is_not_a_quantity	"{value}" ບໍ່​ແມ່ນ​ຈຳນວນ
+msg_must_be_more_than_0	"{value}" ຕ້ອງ​ຫຼາຍກວ່າ 0
+msg_write_as_item_quantity_e	ຂຽນ "{part}" ເປັນ ລາຍການ=ຈຳນວນ, ເຊັ່ນ ເຂົ້າ=0.2
+msg_reorder_level_can_t_be	ລະດັບ​ສັ່ງ​ຊື້​ຄືນ​ຕິດ​ລົບ​ບໍ່ໄດ້
+msg_missing_kot_id	ບໍ່ມີ id KOT
+msg_unknown_kot	ບໍ່​ຮູ້ຈັກ KOT: {id}
+msg_use_numbers_like_1_to	ໃຊ້​ຕົວ​ເລກ​ເຊັ່ນ 1 ຫາ 20
+msg_add_at_most_200_tables	ເພີ່ມ​ໂຕະ​ໄດ້​ສູງສຸດ 200 ໂຕະ​ຕໍ່​ຄັ້ງ
+msg_stock_move_missing_id	stock.move ບໍ່ມີ id
+msg_stock_ran_out_while_charging	ຫຸ້ນ​ໝົດ​ລະຫວ່າງ​ຄິດ​ເງິນ {product_id}
+msg_read	ອ່ານ {path}: {e}
+msg_write	ຂຽນ {path}: {e}
+msg_only_the_owner_can_export	ມີ​ແຕ່​ເຈົ້າຂອງ​ເທົ່ານັ້ນ​ທີ່​ສົ່ງອອກ​ຮ້ານ​ເປັນ​ແມ່​ແບບ​ໄດ້
+msg_is_not_empty	{path} ບໍ່​ຫວ່າງເປົ່າ
+msg_scheme_names_an_item_that	ໂຄງການ {scheme} ລະບຸ​ລາຍການ​ທີ່​ບໍ່​ຢູ່​ໃນ​ເມ​ນູ​ແລ້ວ
+msg_no_usable_template_json_in	ບໍ່ມີ template.json ທີ່​ໃຊ້​ໄດ້​ໃນ {path}: {e}
+msg_tax_rate_must_be_between_2	ອັດຕາ​ພາສີ {name}: ຕ້ອງ​ຢູ່​ລະຫວ່າງ 0% ຫາ 100%
+msg_recipe_names_not_in_this	{dish}: ສູດ​ອາຫານ​ລະບຸ {item} — ບໍ່ມີ​ໃນ​ແມ່​ແບບ​ນີ້
+msg_scheme_no_item_named	ໂຄງການ {scheme}: ບໍ່ມີ​ລາຍການ​ຊື່ {name}
+msg_shop_logo	ໂລ​ໂກ້​ຮ້ານ: {e}
+msg_unknown_staff_role	ບໍ່​ຮູ້ຈັກ​ບົດບາດ​ພະນັກງານ '{role}'
+msg_unknown_kot_slip_in_shop	ບໍ່​ຮູ້ຈັກ kot_slip '{other}' ໃນ shop_defaults.json
+msg_write_thumb	ຂຽນ​ຮູບ​ຫຍໍ້: {e}
+msg_type_the_amount_first	ພິມ​ຈຳນວນ​ເງິນ​ກ່ອນ
+msg_only_one_way_can_be	ປະ​ວ່າງ​ໄດ້​ພຽງ​ວິທີ​ດຽວ (ມັນ​ຈະ​ເອົາ​ສ່ວນ​ທີ່​ເຫຼືອ)
+msg_each_way_needs_an_amount	ແຕ່ລະ​ວິທີ​ຕ້ອງ​ມີ​ຈຳນວນ​ເງິນ​ຫຼາຍກວ່າ​ສູນ
+msg_the_other_ways_already_cover	ວິ​ທີ​ອື່ນໆ​ຄຸມ​ຈຳນວນ​ເງິນ​ແລ້ວ — ລຶບ​ອັນ​ທີ່​ວ່າງ​ອອກ
+msg_the_ways_add_up_to	ວິທີ​ທັງໝົດ​ລວມເປັນ {:.2}, ບໍ່​ແມ່ນ {:.2}
 msg_no_table_named	ບໍ່ມີ​ໂຕະ​ຊື່ “{name}”
 msg_cancelled_no_slip	ຍົກເລີກ {item} ແລ້ວ — ສະແດງ​ຢູ່ໜ້າ​ຈໍ​ເຮືອນຄົວ; ການ​ພິມ KOT ອັດຕະໂນມັດ​ປິດ​ຢູ່, ຈຶ່ງ​ບໍ່ມີ​ໃບ​ຍົກເລີກ
 msg_cancelled_slip	ຍົກເລີກ {item} ແລ້ວ — ເຮືອນຄົວ​ຈະ​ໄດ້ຮັບ​ໃບ​ຍົກເລີກ

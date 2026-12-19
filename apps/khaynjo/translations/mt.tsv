@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — għat-tickets tal-kċina aħjar in
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} jeħtieġ kju raw tas-CUPS jew uża host:9100
 msg_set_your_price_then_add	{name} — issettja l-prezz tiegħek, imbagħad “Żid oġġett”
 msg_did_not_take_the_whole	{what} ma aċċettax it-ticket kollu
+msg_empty_file	Fajl vojt
+msg_unknown_guest_list	Lista tal-mistednin mhux magħrufa '{other}'
+msg_party_not_found	Il-parti ma nstabitx
+msg_unknown_menu_template	Mudell tal-menu mhux magħruf '{template_id}'
+msg_csv_must_be_utf_8	Is-CSV irid ikun test UTF-8
+msg_unknown_bank_movement	Moviment bankarju mhux magħruf
+msg_branch_not_found	Il-fergħa ma nstabitx
+msg_only_owner_or_admin_can	Is-«Sid» jew l-«Amministratur» biss jistgħu jħassru l-istorja
+msg_that_item_is_no_longer	Dak l-oġġett m'għadux f'«Oġġetti»
+msg_private_code_must_be_digits	Il-kodiċi privat irid ikollu {PRIVATE_CODE_LEN} ċifri
+msg_private_code_must_be_digits_2	Il-kodiċi privat irid ikun ċifri biss
+msg_unsupported_catalogue_index_schema_want	Skema tal-indiċi tal-katalgu mhux appoġġata: {n} (mistenni {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Skema tal-manifest tal-katalgu mhux appoġġata: {n} (mistenni {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Il-manifest tal-katalgu m'għandux id
+msg_catalogue_manifest_missing_title	Il-manifest tal-katalgu m'għandux titlu
+msg_template_id_required	L-id tal-mudell huwa meħtieġ
+msg_unsafe_catalogue_path	Mogħdija tal-katalgu mhux sigura '{rel}'
+msg_download_state	stat tat-tniżżil: {e}
+msg_checksum_mismatch	Il-checksum ma jaqbilx: {rel}
+msg_unsupported_items_index_schema_want	Skema tal-indiċi tal-oġġetti mhux appoġġata: {n} (mistenni {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Il-pakketti tal-ixkaffa huma pubbliċi biss
+msg_stub_template	mudell proviżorju: {e}
+msg_catalogue_manifest_missing_template	Il-manifest tal-katalgu m'għandux mudell
+msg_template_checksum_mismatch	Il-checksum tal-mudell ma jaqbilx
+msg_no_template_json_in	M'hemmx template.json f'{path}
+msg_currency_scale_overflow	Il-iskala tal-munita qabżet il-limitu
+msg_amount_overflow	L-ammont kbir wisq (overflow)
+msg_money_overflow	Is-somma tal-flus kbira wisq (overflow)
+msg_bad_modifier_price_for	Prezz tal-għażla ħażin għal '{name}'
+msg_modifier_price_cannot_be_negative	Il-prezz tal-għażla ma jistax ikun negattiv
+msg_option_group_needs_a_name	Grupp ta' għażliet jeħtieġ isem (eż. Daqs*: Żgħir=199 jew Uċuħ+3: …)
+msg_bad_max_after_in_use	Massimu ħażin wara + fi '{raw}' — uża Uċuħ+3:
+msg_add_on_max_is_at	Il-massimu ta' żidiet huwa l-aktar 20
+msg_bad_schedule_price_in	Prezz tal-iskeda ħażin fi '{part}'
+msg_schedule_price_cannot_be_negative	Il-prezz tal-iskeda ma jistax ikun negattiv
+msg_schedule_window_needs_a_time	Perjodu tal-iskeda jeħtieġ firxa ta' ħin
+msg_schedule_needs_hh_mm_hh	L-iskeda teħtieġ HH:MM-HH:MM fi '{part}'
+msg_time_range_needs_hh_mm	Il-firxa tal-ħin teħtieġ HH:MM-HH:MM, wasal '{s}'
+msg_bad_time_want_hh_mm	Ħin ħażin '{s}' (mistenni HH:MM)
+msg_bad_day	Jum ħażin '{a}'
+msg_not_a_branch_snapshot	Mhux stampa tal-fergħa: {e}
+msg_not_a_plain_http_s	mhux indirizz http(s) sempliċi
+msg_a_development_build_talks_only	verżjoni tal-iżvilupp titkellem biss ma' din il-magna jew mal-LAN, mhux ma' {host}
+msg_a_release_build_talks_to	verżjoni maħruġa titkellem mal-produzzjoni fuq https biss
+msg_a_release_build_never_talks	verżjoni maħruġa qatt ma titkellem ma' indirizz lokali jew tal-LAN ({host})
+msg_type_a_range_like_d1	Ittajpja firxa bħal D1-D20
+msg_quantity_required	Il-kwantità hija meħtieġa
+msg_quantity_must_be_a_number	Il-kwantità trid tkun numru
+msg_amount_required	L-ammont huwa meħtieġ
+msg_invalid_amount	Ammont mhux validu
+msg_too_many_decimal_places	Wisq ċifri deċimali
+msg_invalid_percent	Perċentwal mhux validu
+msg_percent_must_be_between_0	Il-perċentwal irid ikun bejn 0 u 100
+msg_this_template_is_for_not	Dan il-mudell huwa għal {app}, mhux għal Khaynjo
+msg_this_template_needs_a_newer	Dan il-mudell jeħtieġ Khaynjo aktar ġdid — aġġorna l-app l-ewwel
+msg_windows_did_not_allow_it	Windows ma ħalliex (it-talba tal-amministratur ġiet miċħuda)
+msg_the_firewall_rule_was_not	Ir-regola tal-firewall ma ġietx miżjuda — staqsi lil min għandu l-kont tal-amministratur ta' dan il-PC
+msg_no_admin_prompt_on_this	M'hemmx talba tal-amministratur fuq dan il-kompjuter (pkexec: {e}) — iftaħ TCP {DEFAULT_PORT} u UDP {DISCOVERY_PORT} fil-firewall tiegħu
+msg_the_firewall_still_blocks_tcp	Il-firewall għadu jimblokka TCP {DEFAULT_PORT} — iftħu fis-settings tal-firewall
+msg_could_not_free_port_for	Ma stajtx neħles il-port {DEFAULT_PORT} għal dan il-ħanut — erġa' ibda l-app
+msg_shop_lan_is_starting_tap	Il-LAN tal-ħanut qed jibda — agħfas «Ħalli kaxxi żejda» għal darb'oħra
+msg_port_is_busy_close_the	Il-port {DEFAULT_PORT} okkupat — agħlaq l-app l-oħra tal-ħanut fuq dan il-kompjuter, imbagħad agħfas «Ħalli kaxxi żejda» għal darb'oħra ({e})
+msg_every_sent_dish_is_skipped	Kull platt mibgħut qed jinqabeż — agħfas «Fil-istampar» fuq dawk li trid terġa' tistampa
+msg_missing_kot_id_send_a	L-id tal-KOT nieqes — ibgħat KOT l-ewwel, imbagħad erġa' stampa
+msg_kot_has_no_dishes_to	Il-KOT {kot_no} m'għandu l-ebda platt x'jistampa
+msg_not_allowed_to_reprint_kitchen	Mhux permess terġa' tistampa għall-kċina: {name}
+msg_no_cancelled_dishes_on_this	Ebda platt ikkanċellat fuq din l-ordni
+msg_not_allowed_to_print_kitchen	Mhux permess tistampa għall-kċina: {name}
+msg_connection_closed_before_the_request	il-konnessjoni ngħalqet qabel ma t-talba kienet kompluta
+msg_customer_not_found_pick_an	Il-klijent ma nstabx — agħżel parti eżistenti
+msg_customer_required	Il-klijent huwa meħtieġ
+msg_bad_pay_method	metodu ta' ħlas ħażin
+msg_table_not_found_2	il-mejda ma nstabitx
+msg_needs_a_customer	{what} jeħtieġ klijent
+msg_multi_tender_sale_must_use	Bejgħ b'diversi metodi ta' ħlas irid juża l-metodu ta' ħlas split
+msg_amount_does_not_fit_in	L-ammont {value} ma joqgħodx f'numru sħiħ ta' 64 bit (overflow)
+msg_expected_a_whole_number_got	Kien mistenni numru sħiħ, wasal {value}
+msg_could_not_build_bill_image	ma stajtx nibni l-immaġni tal-kont
+msg_these_books_were_written_by	Dawn il-kotba nkitbu minn Khaynjo aktar ġdid (skema {from}). Installa dik il-verżjoni biex tiftaħhom — din il-verżjoni tiftaħ biss skema {SCHEMA_VERSION} u eqdem. Il-fajls tiegħek ma nbidlux.
+msg_could_not_check_the_books	Ma stajtx niċċekkja l-kotba: {e}
+msg_these_books_are_damaged_restore	Dawn il-kotba huma bil-ħsara ({check}). Irrestawra backup minn «Għażliet → Backup» (jew ikkopja .sqlite3 tajjeb fil-folder tal-backups). Il-fajl ma ġiex aġġornat.
+msg_owner_pin_is_already_set	Il-PIN tas-Sid diġà ssettjat
+msg_pin_must_be_4_12	Il-PIN irid ikollu 4–12-il ċifra
+msg_owner_account_missing	Il-kont tas-Sid nieqes
+msg_no_pin_reset_is_pending	M'hemm l-ebda reset tal-PIN pendenti
+msg_choose_a_pin_other_than	Agħżel PIN differenti minn 0000
+msg_pairing_code_missing	il-kodiċi tat-tqabbil nieqes
+msg_server_address_required	L-indirizz tas-server huwa meħtieġ
+msg_server_id_missing	l-id tas-server nieqes
+msg_opening_credit_is_only_during	Il-kreditu tal-ftuħ huwa biss waqt is-setup
+msg_only_the_owner_can_seed	Is-«Sid» biss jista' jdaħħal kreditu tal-ftuħ
+msg_opening_balance_must_be_0	Il-bilanċ tal-ftuħ irid ikun > 0
+msg_table_name_required	L-isem tal-mejda huwa meħtieġ
+msg_a_table_named_already_exists	Diġà teżisti mejda bl-isem {name}
+msg_this_table_has_an_open	Din il-mejda għandha ordni miftuħa — agħmel il-kont, ċaqlaqha jew ħelisha l-ewwel
+msg_product_not_found	Il-prodott ma nstabx
+msg_no_printer_for_that_place	M'hemmx stampatur għal dak il-post — assenja wieħed fuq l-apparat tal-ħanut
+msg_kitchen_no_station_does_not	Kċina (l-ebda stazzjon) ma tistampax
+msg_enter_at_least_one_payment	Daħħal mill-inqas ammont wieħed ta' ħlas
+msg_do_not_nest_mixed_pay	Tpoġġix ħlas imħallat ġewwa ħlas imħallat
+msg_use_cash_upi_card_and	Uża «Kontanti», «UPI», «Kard» u/jew «Kreditu»
+msg_each_tender_can_appear_only	Kull metodu ta' ħlas jista' jidher darba biss
+msg_pick_a_customer_for_the	Agħżel klijent għall-parti ta' «Kreditu»
+msg_payment_parts_must_equal_bill	Il-partijiet tal-ħlas ({sum}) iridu jkunu daqs il-kont ({charged})
+msg_a_0_bill_needs_one	Kont ta' ₹0 jeħtieġ metodu ta' ħlas wieħed ta' ₹0
+msg_each_payment_amount_must_be	Kull ammont ta' ħlas irid ikun > 0
+msg_expense_must_be_0	L-ispiża trid tkun > 0
+msg_not_allowed_to_log_expenses	Mhux permess tirreġistra spejjeż
+msg_say_how_the_expense_was	Għid kif tħallset l-ispiża
+msg_payment_parts_must_equal_the	Il-partijiet tal-ħlas ({sum}) iridu jkunu daqs l-ispiża ({amount_paise})
+msg_each_part_must_be_0	Kull parti trid tkun > 0, imħallsa bi flus kontanti, bank, UPI/ħlas instantanju, jew kard
+msg_amount_must_be_0	L-ammont irid ikun > 0
+msg_not_allowed_to_post_bank	Mhux permess tirreġistra movimenti bankarji
+msg_bank_movement_not_found	Il-moviment bankarju ma nstabx
+msg_unknown_language	Lingwa mhux magħrufa
+msg_unknown_country_code	Kodiċi tal-pajjiż mhux magħruf “{code}”
+msg_tax_rate_name_required	L-isem tar-rata tat-taxxa huwa meħtieġ
+msg_tax_rate_must_be_between	Ir-rata tat-taxxa trid tkun bejn 0% u 100%
+msg_tax_rate_not_found	Ir-rata tat-taxxa ma nstabitx
+msg_no_tax_rate_named_type	M'hemm l-ebda rata tat-taxxa bl-isem “{typed}” — ittajpja isem jew perċentwal
+msg_tax_must_be_between_0	It-taxxa % trid tkun bejn 0 u 100
+msg_only_the_owner_can_change	Is-«Sid» biss jista' jibdel il-kaxxi żejda
+msg_only_the_owner_can_change_2	Is-«Sid» biss jista' jibdel il-bejgħ b'valur żero
+msg_period_must_be_1_90	Il-perjodu jrid ikun 1–90 jum
+msg_show_between_1_and_100	Uri bejn 1 u 100 oġġett
+msg_use_jpg_jpeg_png_or	Uża jpg, jpeg, png jew webp (jinħażen bħala WebP)
+msg_business_name_required	L-isem tan-negozju huwa meħtieġ
+msg_active_branch_missing	Il-fergħa attiva nieqsa
+msg_branch_name_required	L-isem tal-fergħa huwa meħtieġ
+msg_branch_name_already_used	L-isem tal-fergħa diġà użat
+msg_category_not_found	Il-kategorija ma nstabitx
+msg_category_name_required	L-isem tal-kategorija huwa meħtieġ
+msg_station_name_required	L-isem tal-istazzjon huwa meħtieġ
+msg_a_kitchen_station_named_already	Diġà jeżisti stazzjon tal-kċina bl-isem {name}
+msg_station_required	L-istazzjon huwa meħtieġ
+msg_stock_change_must_not_be	It-tibdil fl-istokk ma jistax ikun żero
+msg_not_enough_stock_for_on	M'hemmx biżżejjed stokk ta' {item}: {on_hand} fil-maħżen
+msg_purchase_needs_at_least_one	Ix-xiri jeħtieġ mill-inqas oġġett wieħed
+msg_on_account_purchase_needs_a	Xiri fuq kont jeħtieġ parti fornitur
+msg_supplier_party_not_found	Il-fornitur ma nstabx
+msg_purchase_quantity_must_be_0	Il-kwantità tax-xiri trid tkun > 0
+msg_unit_cost_cannot_be_negative	L-ispiża għal kull unità ma tistax tkun negattiva
+msg_product_not_found_2	Il-prodott ma nstabx: {product_id}
+msg_type_delete_cloud_to_wipe	Ittajpja DELETE CLOUD biex tħassar ukoll il-backup fil-cloud
+msg_snapshot_has_no_branch_id	L-istampa m'għandhiex id tal-fergħa
+msg_that_snapshot_is_from_this	Dik l-istampa hija mill-fergħa ta' dan l-apparat stess
+msg_type_the_variants_e_g	Ittajpja l-varjanti, eż. Nofs=120, Sħiħ=200
+msg_note_text_required	It-test tan-nota huwa meħtieġ
+msg_use_jpg_jpeg_png_or_2	Uża jpg, jpeg, png jew webp
+msg_use_pdf_or_txt	Uża pdf jew txt
+msg_unknown_attachment_entity	Entità tal-anness mhux magħrufa
+msg_no_file_on_this_attachment	M'hemmx fajl f'dan l-anness
+msg_credit_limit_exceeded_outstanding_limit	Il-limitu tal-kreditu nqabeż: pendenti {owed} / limitu {limit} (paise)
+msg_not_enough_stock_for_on_2	M'hemmx biżżejjed stokk ta' {item}: {on_hand} fil-maħżen, {qty} fuq il-kont
+msg_voucher_balance_changed_clear_redeem	Il-bilanċ tal-vawċer inbidel — neħħi l-użu tal-vawċer u erġa' pprova
+msg_split_parts_must_equal_bill	Il-partijiet maqsuma ({sum}) iridu jkunu daqs il-kont ({total_paise})
+msg_amend_reason_required	Ir-raġuni tal-emenda hija meħtieġa
+msg_only_completed_sales_can_be	Bejgħ komplut biss jista' jiġi emendat
+msg_sale_not_found_or_not	Il-bejgħ ma nstabx jew ma jistax jiġi emendat
+msg_not_allowed_to_void	Mhux permess tannulla
+msg_void_reason_required	Ir-raġuni tal-annullament hija meħtieġa
+msg_sale_not_found_or_already	Il-bejgħ ma nstabx jew diġà annullat
+msg_not_allowed_to_undo	Mhux permess terġa' lura
+msg_sale_already_voided	Il-bejgħ diġà annullat
+msg_too_late_to_undo_void	Tard wisq biex terġa' lura — annulla l-bejgħ minn «Ktieb tal-ġurnata» minflok
+msg_only_the_seller_can_undo	Il-bejjiegħ biss jista' jreġġa' lura dan il-bejgħ
+msg_not_allowed_to_refund	Mhux permess tagħti rifużjoni
+msg_refund_reason_required	Ir-raġuni tar-rifużjoni hija meħtieġa
+msg_sale_not_found_or_not_2	Il-bejgħ ma nstabx jew ma jistax jiġi rifuż
+msg_only_the_owner_can_forget	Is-«Sid» biss jista' jinsa apparat imqabbel
+msg_only_the_owner_can_change_3	Is-«Sid» biss jista' jibdel il-kodiċi tat-tqabbil
+msg_the_two_pins_do_not	Iż-żewġ PINs ma jaqblux
+msg_emergency_pin_must_be_4	Il-PIN ta' emerġenza jrid ikollu 4–12-il ċifra
+msg_choose_a_pin_that_is	Agħżel PIN li mhux il-PIN tal-isblokk ta' ħadd (inkluż tiegħek)
+msg_choose_a_pin_that_is_2	Agħżel PIN li mhux il-password tad-dħul ta' ħadd
+msg_emergency_server_login_needs_a	Id-dħul ta' emerġenza fis-server jeħtieġ isem tal-utent jew email
+msg_the_two_passwords_do_not	Iż-żewġ passwords ma jaqblux
+msg_emergency_server_password_must_be	Il-password ta' emerġenza tas-server trid ikollha mill-inqas 6 karattri
+msg_choose_a_password_that_is	Agħżel password li mhix il-password tad-dħul ta' ħadd
+msg_choose_a_password_that_is_2	Agħżel password li mhix il-PIN tal-isblokk ta' ħadd
+msg_choose_a_username_that_is	Agħżel isem tal-utent li mhux id-dħul tal-persunal ta' ħadd
+msg_choose_a_username_that_is_2	Agħżel isem tal-utent li mhux l-email normali tiegħek tal-cloud
+msg_pick_staff_not_owner_for	Agħżel «Persunal», mhux «Sid», għal din it-triq tal-isblokk
+msg_owner_admin_or_manager_pin	Meħtieġ PIN ta' «Sid», «Amministratur» jew «Maniġer» biex tapprova dan
+msg_that_pin_is_not_an	Dak il-PIN mhux PIN ta' «Sid», «Amministratur» jew «Maniġer»
+msg_could_not_allocate_a_free	Ma stajtx nassenja isem tal-utent liberu
+msg_staff_name_required	L-isem tal-membru tal-persunal huwa meħtieġ
+msg_username_required	L-isem tal-utent huwa meħtieġ
+msg_username_is_already_used_pick	L-isem tal-utent “{login_id}” diġà użat — agħżel ieħor
+msg_not_allowed_to_manage_team	Mhux permess timmaniġġja t-tim
+msg_cannot_create_or_assign_owner	Ma tistax toħloq jew tassenja «Sid» b'dan il-mod
+msg_cannot_give_a_job_above	Ma tistax tagħti rwol ogħla minn tiegħek
+msg_cannot_grant_screens_you_do	Ma tistax tagħti skrins li m'għandekx int
+msg_cannot_grant_rights_you_do	Ma tistax tagħti drittijiet li m'għandekx int
+msg_cannot_change_owner_this_way	Ma tistax tibdel is-«Sid» b'dan il-mod
+msg_only_the_owner_can_change_4	Is-«Sid» biss jista' jibdel lil xi ħadd f'rwol ogħla minn tiegħek
+msg_staff_not_found	Il-membru tal-persunal ma nstabx
+msg_cannot_change_owner_permissions_this	Ma tistax tibdel il-permessi tas-«Sid» b'dan il-mod
+msg_staff_not_found_or_is	Il-membru tal-persunal ma nstabx jew huwa s-«Sid»
+msg_cannot_change_owner_login_this	Ma tistax tibdel id-dħul tas-«Sid» b'dan il-mod
+msg_password_must_be_at_least	Il-password trid ikollha mill-inqas 4 karattri
+msg_only_the_user_can_change	L-utent biss jista' jibdel il-password tiegħu stess
+msg_only_you_can_change_your	Int biss tista' tibdel il-PIN tiegħek
+msg_only_they_can_change_their	Dik il-persuna biss tista' tibdel il-PIN tagħha
+msg_cannot_deactivate_yourself	Ma tistax tiddiżattiva lilek innifsek
+msg_table_is_already_in_use	Il-mejda diġà qed tintuża
+msg_table_is_not_running	Il-mejda mhix qed tintuża
+msg_this_table_has_an_open_2	Din il-mejda għandha kont miftuħ — irreġistra l-ħlas l-ewwel, imbagħad tinħeles
+msg_not_allowed_for_kitchen	Mhux permess għall-kċina
+msg_ticket_already_finished	It-tiketta diġà lesta
+msg_only_a_finished_ticket_can	Tiketta lesta biss tista' terġa' tinġieb lura
+msg_that_ticket_is_too_old	Dik it-tiketta qadima wisq biex terġa' tinġieb lura
+msg_cannot_recall_this_ticket	Ma tistax terġa' ġġib lura din it-tiketta
+msg_scheme_name_required	L-isem tal-iskema huwa meħtieġ
+msg_party_name_required	L-isem tal-parti huwa meħtieġ
+msg_has_a_debtor_advance_balance	{name} għandu bilanċ ta' debitur/avvanz — salda jew ħassru qabel ma tħassar
+msg_has_a_creditor_ap_balance	{name} għandu bilanċ ta' kreditur (AP) — ħallas jew ħassru qabel ma tħassar
+msg_not_allowed_to_collect_credit	Mhux permess tiġbor kreditu
+msg_use_cash_upi_rail_or	Uża «Kontanti», UPI/ħlas instantanju jew «Kard»
+msg_only_owner_manager_can_write	Is-«Sid»/il-«Maniġer» biss jistgħu jħassru l-kreditu
+msg_nothing_to_write_off_balance	M'hemm xejn x'jitħassar — il-bilanċ diġà żero
+msg_write_off_needs_a_reason	It-tħassir jeħtieġ raġuni
+msg_nothing_payable_for_this_party	M'hemm xejn x'jitħallas lil din il-parti
+msg_only_owner_manager_can_write_2	Is-«Sid»/il-«Maniġer» biss jistgħu jħassru d-djun pagabbli
+msg_nothing_to_write_off	M'hemm xejn x'jitħassar
+msg_only_the_owner_can_change_5	Is-«Sid» biss jista' jibdel liema unitajiet jidhru fl-għażliet
+msg_unknown_unit	Unità mhux magħrufa '{code}'
+msg_unit_code_and_name_required	Il-kodiċi u l-isem tal-unità huma meħtieġa
+msg_is_a_currency_not_a	'{code}' hija munita, mhux unità ta' kejl — il-flus qatt ma jinqalbu bħall-piż jew it-tul
+msg_need_two_different_unit_codes	Jeħtieġu żewġ kodiċijiet tal-unità differenti
+msg_conversion_factor_must_be_0	Il-fattur tal-konverżjoni jrid ikun > 0
+msg_unit_does_not_exist_add	L-unità '{code}' ma teżistix — żid l-unità l-ewwel
+msg_is_a_standard_unit_its	'{from_code}' hija unità standard — il-konverżjonijiet tagħha huma fissi u awtomatiċi. Iddefinixxi l-unità l-oħra minflok (eż. 1 xkora = 25 kg)
+msg_cannot_link_to_different_kinds	Ma tistax torbot {from_code} ({a}) ma' {to_code} ({b}) — tipi differenti ta' kejl
+msg_that_would_make_a_loop	Dan jagħmel ċirku — '{to_code}' diġà jwassal lura għal '{from_code}'
+msg_cannot_convert_to_different_kinds	Ma tistax tikkonverti {from_code} ({from_family}) għal {to_code} ({to_family}) — tipi differenti ta' kejl
+msg_converted_quantity_is_too_large	Il-kwantità kkonvertita kbira wisq
+msg_could_not_write_the_backup	Ma stajtx nikteb il-backup f'{path}: {e}
+msg_could_not_copy_the_backup	Ma stajtx nikkopja l-backup f'{path}: {e}
+msg_no_backup_at	M'hemmx backup f'{path}
+msg_could_not_restore_the_books	Ma stajtx nirrestawra — il-kotba kienu okkupati; erġa' pprova
+msg_not_enough_stock_for_on_3	M'hemmx biżżejjed stokk ta' {name}: {on_hand} fil-maħżen, l-emenda teħtieġ {qty}
+msg_is_damaged_pick_another_backup	{file} huwa bil-ħsara ({check}) — agħżel backup ieħor
+msg_is_another_app_s_backup	{file} huwa backup ta' app oħra, mhux ta' dawn il-kotba
+msg_was_made_by_a_newer	{file} sar minn Khaynjo aktar ġdid (skema {n}); din il-verżjoni tiftaħ sa skema {SCHEMA_VERSION}
+msg_bad_counter_draft	Abbozz tal-kontatur ħażin: {e}
+msg_no_open_counter_draft_with	M'hemmx abbozz tal-kontatur miftuħ b'dak l-id
+msg_nothing_to_park_add_items	M'hemm xejn x'twarrab — żid oġġetti fil-basket
+msg_that_counter_draft_is_no	Dak l-abbozz tal-kontatur m'għadux miftuħ
+msg_waitlist_entry_not_found_or	L-entrata fil-lista ta' stennija ma nstabitx jew diġà għandha post
+msg_waitlist_entry_not_found	L-entrata fil-lista ta' stennija ma nstabitx
+msg_only_unsent_lines_can_change	Il-linji li għadhom ma ntbagħtux biss jistgħu jibdlu l-kċina
+msg_no_open_order_on_that	M'hemmx ordni miftuħa fuq dik il-mejda
+msg_no_open_bill	M'hemmx kont miftuħ
+msg_need_at_least_as_many	Jeħtieġu mill-inqas daqs oġġetti daqs mistednin biex taqsam indaqs
+msg_assign_seat_numbers_on_at	Assenja n-numri tas-siġġijiet lil mill-inqas żewġ gruppi ta' oġġetti l-ewwel
+msg_no_items_in_that_category	M'hemmx oġġetti f'dik il-kategorija
+msg_price_cannot_be_negative	Il-prezz ma jistax ikun negattiv
+msg_give_a_percent_or_a	Agħti perċentwal jew ammont fiss
+msg_top_up_must_be_positive	Iż-żieda tal-bilanċ trid tkun pożittiva
+msg_spend_must_be_positive	L-infiq irid ikun pożittiv
+msg_wallet_has_only	Il-kartiera għandha biss {amount}
+msg_voucher_code_required	Il-kodiċi tal-vawċer huwa meħtieġ
+msg_voucher_amount_must_be_positive	L-ammont tal-vawċer irid ikun pożittiv
+msg_voucher_not_found	Il-vawċer ma nstabx
+msg_wrong_pin	PIN ħażin
+msg_is_already_clocked_in	{name} diġà daħal fix-xift
+msg_is_not_clocked_in	{name} mhux fix-xift
+msg_add_at_least_one_line	Żid mill-inqas linja waħda
+msg_purchase_order_not_found	L-ordni tax-xiri ma nstabitx
+msg_po_already_received_or_cancelled	L-ordni tax-xiri diġà waslet jew ġiet ikkanċellata
+msg_unknown_product	Prodott mhux magħruf {pid}
+msg_no_lines_to_transfer	M'hemmx linji x'jiġu trasferiti
+msg_bad_transfer_file	Fajl tat-trasferiment ħażin: {e}
+msg_bad_aggregator_file	Fajl tal-pjattaforma tal-kunsinna ħażin: {e}
+msg_at_most_dishes_at_a	L-aktar {GUEST_ORDER_MAX_ITEMS} platti kull darba
+msg_no_owner_on_books	M'hemmx sid fil-kotba
+msg_that_dish_is_not_on	Dak il-platt mhux fil-menu tal-mistednin — ma żdied xejn
+msg_type_a_message_first	Ittajpja messaġġ l-ewwel
+msg_channel_must_be_sms_or	Il-kanal irid ikun sms jew whatsapp
+msg_is_not_a_quantity	“{value}” mhix kwantità
+msg_must_be_more_than_0	“{value}” irid ikun aktar minn 0
+msg_write_as_item_quantity_e	Ikteb “{part}” bħala Oġġett=kwantità, eż. Ross=0.2
+msg_reorder_level_can_t_be	Il-livell tal-ordni mill-ġdid ma jistax ikun negattiv
+msg_missing_kot_id	L-id tal-KOT nieqes
+msg_unknown_kot	KOT mhux magħrufa: {id}
+msg_use_numbers_like_1_to	Uża numri bħal 1 sa 20
+msg_add_at_most_200_tables	Żid l-aktar 200 mejda kull darba
+msg_stock_move_missing_id	stock.move m'għandux id
+msg_stock_ran_out_while_charging	L-istokk spiċċa waqt li kien qed jiġi ddebitat {product_id}
+msg_read	Qari ta' {path}: {e}
+msg_write	Kitba ta' {path}: {e}
+msg_only_the_owner_can_export	Is-«Sid» biss jista' jesporta l-ħanut bħala mudell
+msg_is_not_empty	{path} mhux vojt
+msg_scheme_names_an_item_that	L-iskema {scheme} issemmi oġġett li m'għadux fil-menu
+msg_no_usable_template_json_in	M'hemmx template.json li jista' jintuża f'{path}: {e}
+msg_tax_rate_must_be_between_2	Rata tat-taxxa {name}: trid tkun bejn 0% u 100%
+msg_recipe_names_not_in_this	{dish}: ir-riċetta ssemmi {item} — mhux f'dan il-mudell
+msg_scheme_no_item_named	Skema {scheme}: l-ebda oġġett bl-isem {name}
+msg_shop_logo	Logo tal-ħanut: {e}
+msg_unknown_staff_role	Rwol tal-persunal mhux magħruf '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip mhux magħruf '{other}' f'shop_defaults.json
+msg_write_thumb	Kitba tal-miniatura: {e}
+msg_type_the_amount_first	Ittajpja l-ammont l-ewwel
+msg_only_one_way_can_be	Mod wieħed biss jista' jitħalla vojt (jieħu l-bqija)
+msg_each_way_needs_an_amount	Kull mod jeħtieġ ammont ogħla minn żero
+msg_the_other_ways_already_cover	Il-modi l-oħra diġà jkopru l-ammont — neħħi dak vojt
+msg_the_ways_add_up_to	Il-modi flimkien jagħmlu {:.2}, mhux {:.2}
 msg_no_table_named	M'hemmx mejda jisimha “{name}”
 msg_cancelled_no_slip	{item} ikkanċellat — fuq l-iskrin «Kċina»; l-istampar awtomatiku tal-KOT mitfi, allura l-ebda slip tal-kanċellazzjoni
 msg_cancelled_slip	{item} ikkanċellat — il-kċina tirċievi slip tal-kanċellazzjoni

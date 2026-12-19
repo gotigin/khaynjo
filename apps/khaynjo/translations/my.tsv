@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — မီးဖိုချောင�
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} အတွက် CUPS raw တန်း​စီ လိုအပ်​သည် သို့မဟုတ် host:9100 ကို သုံး​ပါ
 msg_set_your_price_then_add	{name} — သင့်​ဈေးနှုန်း​ကို သတ်မှတ်​ပါ၊ ထို့နောက် အချက်အလက်​ထည့်​မယ်
 msg_did_not_take_the_whole	{what} သည် လက်မှတ် တစ်​ခု​လုံး​ကို လက်မ​ခံ​ခဲ့​ပါ
+msg_empty_file	ဖိုင် အလွတ်​ဖြစ်​နေ​ပါသည်
+msg_unknown_guest_list	မ​သိ​သော ဧည့်သည်​စာရင်း '{other}'
+msg_party_not_found	ပါတီ​ကို ရှာ​မ​တွေ့​ပါ
+msg_unknown_menu_template	မ​သိ​သော မီ​နူး​ပုံစံ '{template_id}'
+msg_csv_must_be_utf_8	CSV သည် UTF-8 စာသား ဖြစ်​ရ​ပါ​မည်
+msg_unknown_bank_movement	မ​သိ​သော ဘဏ်​ငွေစာရင်း လှုပ်ရှားမှု
+msg_branch_not_found	ဆိုင်​ခွဲ​ကို ရှာ​မ​တွေ့​ပါ
+msg_only_owner_or_admin_can	«ပိုင်ရှင်» သို့မဟုတ် «စီမံသူ» သာ မှတ်တမ်း​ကို ရှင်းလင်း​နိုင်သည်
+msg_that_item_is_no_longer	ထို​ပစ္စည်း​သည် «ပစ္စည်း​များ» တွင် မ​ရှိ​တော့​ပါ
+msg_private_code_must_be_digits	ကိုယ်ပိုင်​ကုဒ်​သည် ဂဏန်း {PRIVATE_CODE_LEN} လုံး ဖြစ်​ရ​ပါ​မည်
+msg_private_code_must_be_digits_2	ကိုယ်ပိုင်​ကုဒ်​တွင် ဂဏန်း​များ​သာ ပါ​ရ​ပါ​မည်
+msg_unsupported_catalogue_index_schema_want	ကတ်​တ​လောက် အညွှန်း schema {n} ကို မ​ပံ့ပိုး​ပါ ({SCHEMA_V1} လိုအပ်​သည်)
+msg_unsupported_catalogue_manifest_schema_want	ကတ်​တ​လောက် manifest schema {n} ကို မ​ပံ့ပိုး​ပါ ({SCHEMA_V1} လိုအပ်​သည်)
+msg_catalogue_manifest_missing_id	ကတ်​တ​လောက် manifest တွင် id မ​ပါ​ပါ
+msg_catalogue_manifest_missing_title	ကတ်​တ​လောက် manifest တွင် ခေါင်းစဉ် မ​ပါ​ပါ
+msg_template_id_required	ပုံစံ id လိုအပ်​ပါသည်
+msg_unsafe_catalogue_path	မ​လုံခြုံ​သော ကတ်​တ​လောက် လမ်းကြောင်း '{rel}'
+msg_download_state	ဒေါင်း​လု​ဒ် အခြေအနေ: {e}
+msg_checksum_mismatch	checksum မ​ကိုက်​ညီ​ပါ: {rel}
+msg_unsupported_items_index_schema_want	ပစ္စည်း အညွှန်း schema {n} ကို မ​ပံ့ပိုး​ပါ ({SCHEMA_V1} လိုအပ်​သည်)
+msg_shelf_packs_are_public_only	စင်​ထုပ်​များသည် အများ​သုံး​အတွက်​သာ ဖြစ်သည်
+msg_stub_template	ယာယီ ပုံစံ: {e}
+msg_catalogue_manifest_missing_template	ကတ်​တ​လောက် manifest တွင် ပုံစံ မ​ပါ​ပါ
+msg_template_checksum_mismatch	ပုံစံ၏ checksum မ​ကိုက်​ညီ​ပါ
+msg_no_template_json_in	{path} တွင် template.json မ​ရှိ​ပါ
+msg_currency_scale_overflow	ငွေကြေး စကေး ကန့်သတ်ချက်​ကို ကျော်သွား​ပါသည်
+msg_amount_overflow	ပမာဏ အလွန်​ကြီး​နေ​ပါသည် (overflow)
+msg_money_overflow	ငွေ​ပမာဏ အလွန်​ကြီး​နေ​ပါသည် (overflow)
+msg_bad_modifier_price_for	'{name}' အတွက် ရွေးချယ်​မှု ဈေးနှုန်း မ​မှန်​ပါ
+msg_modifier_price_cannot_be_negative	ရွေးချယ်​မှု ဈေးနှုန်း​သည် အ​နှုတ် မ​ဖြစ်​ရ​ပါ
+msg_option_group_needs_a_name	ရွေးချယ်​မှု​အုပ်စု​တွင် အမည် လိုအပ်​သည် (ဥပမာ အရွယ်အစား*: သေး=199 သို့မဟုတ် အပေါင်း​စပ်​များ+3: …)
+msg_bad_max_after_in_use	'{raw}' တွင် + နောက်​ရှိ အများ​ဆုံး​အရေအတွက် မ​မှန်​ပါ — အပေါင်း​စပ်​များ+3: ကို သုံး​ပါ
+msg_add_on_max_is_at	အပို​ထည့်​စရာ အများ​ဆုံး​မှာ 20 ထက် မ​ပို​ရ​ပါ
+msg_bad_schedule_price_in	'{part}' တွင် အချိန်ဇယား ဈေးနှုန်း မ​မှန်​ပါ
+msg_schedule_price_cannot_be_negative	အချိန်ဇယား ဈေးနှုန်း​သည် အ​နှုတ် မ​ဖြစ်​ရ​ပါ
+msg_schedule_window_needs_a_time	အချိန်ဇယား ကာလ​တွင် အချိန်​အပိုင်းအခြား လိုအပ်​ပါသည်
+msg_schedule_needs_hh_mm_hh	'{part}' တွင် အချိန်ဇယား​အတွက် HH:MM-HH:MM လိုအပ်​ပါသည်
+msg_time_range_needs_hh_mm	အချိန်​အပိုင်းအခြား​တွင် HH:MM-HH:MM လိုအပ်​ပါသည်၊ '{s}' ကို ရရှိ​သည်
+msg_bad_time_want_hh_mm	အချိန် '{s}' မ​မှန်​ပါ (HH:MM လိုအပ်​သည်)
+msg_bad_day	နေ့ '{a}' မ​မှန်​ပါ
+msg_not_a_branch_snapshot	ဆိုင်​ခွဲ snapshot မဟုတ်​ပါ: {e}
+msg_not_a_plain_http_s	ရိုးရိုး http(s) လိပ်စာ မဟုတ်​ပါ
+msg_a_development_build_talks_only	development ဗား​ရှင်း​သည် ဤ​စက် သို့မဟုတ် LAN နှင့်​သာ ဆက်​သွယ်​သည်၊ {host} နှင့် မဟုတ်​ပါ
+msg_a_release_build_talks_to	release ဗား​ရှင်း​သည် production နှင့် https ဖြင့်​သာ ဆက်​သွယ်​သည်
+msg_a_release_build_never_talks	release ဗား​ရှင်း​သည် local သို့မဟုတ် LAN လိပ်စာ ({host}) နှင့် ဘယ်တော့​မှ မ​ဆက်​သွယ်​ပါ
+msg_type_a_range_like_d1	D1-D20 ကဲ့သို့ အပိုင်းအခြား ရိုက်​ထည့်​ပါ
+msg_quantity_required	အရေအတွက် လိုအပ်​ပါသည်
+msg_quantity_must_be_a_number	အရေအတွက်​သည် ဂဏန်း ဖြစ်​ရ​ပါ​မည်
+msg_amount_required	ပမာဏ လိုအပ်​ပါသည်
+msg_invalid_amount	ပမာဏ မ​မှန်​ပါ
+msg_too_many_decimal_places	ဒသမ နေရာ များ​လွန်း​ပါသည်
+msg_invalid_percent	ရာခိုင်နှုန်း မ​မှန်​ပါ
+msg_percent_must_be_between_0	ရာခိုင်နှုန်း​သည် 0 နှင့် 100 ကြား ဖြစ်​ရ​ပါ​မည်
+msg_this_template_is_for_not	ဤ​ပုံစံ​သည် {app} အတွက် ဖြစ်​ပြီး Khaynjo အတွက် မဟုတ်​ပါ
+msg_this_template_needs_a_newer	ဤ​ပုံစံ​အတွက် Khaynjo ဗား​ရှင်း​အသစ် လိုအပ်​သည် — အ​က်​ပ်​ကို အ​ရင် အပ်​ဒိတ်​လုပ်​ပါ
+msg_windows_did_not_allow_it	Windows က ခွင့်​မ​ပြု​ပါ (စီမံသူ ခွင့်​တောင်း​ချက်​ကို ငြင်းပယ်​ခဲ့​သည်)
+msg_the_firewall_rule_was_not	firewall စည်းမျဉ်း​ကို မ​ထည့်​ရ​သေးပါ — ဤ PC ၏ စီမံသူ​အ​ကော​င့်​ကို ကိုင်တွယ်​သူ​ကို မေး​ပါ
+msg_no_admin_prompt_on_this	ဤ​ကွန်ပျူတာ​တွင် စီမံသူ ခွင့်​တောင်း​ချက် မ​ရှိ​ပါ (pkexec: {e}) — ၎င်း၏ firewall တွင် TCP {DEFAULT_PORT} နှင့် UDP {DISCOVERY_PORT} ကို ဖွင့်​ပါ
+msg_the_firewall_still_blocks_tcp	firewall က TCP {DEFAULT_PORT} ကို ပိတ်ဆို့​ထား​ဆဲ ဖြစ်သည် — firewall ဆက်​တင်​တွင် ၎င်း​ကို ဖွင့်​ပါ
+msg_could_not_free_port_for	ဤ​ဆိုင်​အတွက် port {DEFAULT_PORT} ကို လွတ်​အောင် မ​လုပ်​နိုင်​ပါ — အ​က်​ပ်​ကို ပြန်​စတင်​ပါ
+msg_shop_lan_is_starting_tap	ဆိုင်၏ LAN စတင်​နေ​ပါသည် — «အပို ငွေ​ကောင်တာ ခွင့်​ပြု​မည်» ကို ထပ်​နှိပ်​ပါ
+msg_port_is_busy_close_the	port {DEFAULT_PORT} ကို သုံး​နေ​ပါသည် — ဤ​ကွန်ပျူတာ​ရှိ အခြား​ဆိုင်​အ​က်​ပ်​ကို ပိတ်​ပြီး​နောက် «အပို ငွေ​ကောင်တာ ခွင့်​ပြု​မည်» ကို ထပ်​နှိပ်​ပါ ({e})
+msg_every_sent_dish_is_skipped	ပို့​ပြီး​သော ဟင်းလျာ​တိုင်း​ကို ကျော်​ထားသည် — ပြန်​ပုံနှိပ်​မည့် ဟင်းလျာ​တွင် «ပုံနှိပ်​မှု​တွင်» ကို နှိပ်​ပါ
+msg_missing_kot_id_send_a	KOT id မ​ရှိ​ပါ — KOT ကို အ​ရင်​ပို့​ပြီး​မှ ပြန်​ပုံနှိပ်​ပါ
+msg_kot_has_no_dishes_to	KOT {kot_no} တွင် ပုံနှိပ်​ရန် ဟင်းလျာ မ​ရှိ​ပါ
+msg_not_allowed_to_reprint_kitchen	မီးဖိုချောင်​အတွက် ပြန်​ပုံနှိပ်​ခွင့် မ​ရှိ​ပါ: {name}
+msg_no_cancelled_dishes_on_this	ဤ​အမှာ​စာ​တွင် ဖျက်သိမ်း​ထား​သော ဟင်းလျာ မ​ရှိ​ပါ
+msg_not_allowed_to_print_kitchen	မီးဖိုချောင်​အတွက် ပုံနှိပ်​ခွင့် မ​ရှိ​ပါ: {name}
+msg_connection_closed_before_the_request	တောင်းဆိုချက် မ​ပြီး​မီ ချိတ်ဆက်​မှု ပိတ်​သွား​ပါသည်
+msg_customer_not_found_pick_an	ဖောက်သည်​ကို ရှာ​မ​တွေ့​ပါ — ရှိ​ပြီး​သား ပါတီ​ကို ရွေး​ပါ
+msg_customer_required	ဖောက်သည် လိုအပ်​ပါသည်
+msg_bad_pay_method	ငွေ​ပေးချေ​နည်း မ​မှန်​ပါ
+msg_table_not_found_2	စားပွဲ​ကို ရှာ​မ​တွေ့​ပါ
+msg_needs_a_customer	{what} အတွက် ဖောက်သည် လိုအပ်​ပါသည်
+msg_multi_tender_sale_must_use	ငွေ​ပေးချေ​နည်း အများ​အပြား​ဖြင့် ရောင်းချ​မှုသည် split ငွေ​ပေးချေ​နည်း​ကို သုံး​ရ​ပါ​မည်
+msg_amount_does_not_fit_in	ပမာဏ {value} သည် 64-bit ကိန်းပြည့်​ထဲ မ​ဆံ့​ပါ (overflow)
+msg_expected_a_whole_number_got	ကိန်းပြည့် လိုအပ်​သော်လည်း {value} ကို ရရှိ​သည်
+msg_could_not_build_bill_image	ဘေ​လ်​ပုံ​ကို မ​တည်ဆောက်​နိုင်​ပါ
+msg_these_books_were_written_by	ဤ​စာရင်း​များ​ကို Khaynjo ဗား​ရှင်း​အသစ် (schema {from}) က ရေးထား​သည်။ ဖွင့်​ရန် ထို​ဗား​ရှင်း​ကို ထည့်သွင်း​ပါ — ဤ​ဗား​ရှင်း​သည် schema {SCHEMA_VERSION} နှင့် ယင်း​ထက်​ဟောင်း​သည်​များ​ကို​သာ ဖွင့်​နိုင်သည်။ သင့်​ဖိုင်​များ​ကို မ​ပြောင်းလဲ​ထား​ပါ။
+msg_could_not_check_the_books	စာရင်း​များ​ကို စစ်ဆေး၍ မ​ရ​ပါ: {e}
+msg_these_books_are_damaged_restore	ဤ​စာရင်း​များ ပျက်စီး​နေ​ပါသည် ({check})။ «ဆက်​တင် → အရန်​သိမ်း» မှ အရန်​ကို ပြန်ယူ​ပါ (သို့မဟုတ် ကောင်းမွန်သော .sqlite3 ကို အရန်​ဖိုင်တွဲ​ထဲ ကူး​ထည့်​ပါ)။ ဖိုင်​ကို အဆင့်​မြှင့်​မ​ထား​ပါ။
+msg_owner_pin_is_already_set	ပိုင်ရှင်၏ PIN ကို သတ်မှတ်​ပြီး​ဖြစ်သည်
+msg_pin_must_be_4_12	PIN သည် ဂဏန်း 4–12 လုံး ဖြစ်​ရ​ပါ​မည်
+msg_owner_account_missing	ပိုင်ရှင်​အ​ကော​င့် မ​ရှိ​ပါ
+msg_no_pin_reset_is_pending	စောင့်ဆိုင်း​နေ​သော PIN ပြန်​သတ်မှတ်​မှု မ​ရှိ​ပါ
+msg_choose_a_pin_other_than	0000 မှ​လွဲ၍ အခြား PIN ကို ရွေး​ပါ
+msg_pairing_code_missing	ချိတ်ဆက်​ကုဒ် မ​ရှိ​ပါ
+msg_server_address_required	ဆာ​ဗာ​လိပ်စာ လိုအပ်​ပါသည်
+msg_server_id_missing	ဆာ​ဗာ id မ​ရှိ​ပါ
+msg_opening_credit_is_only_during	အဖွင့်​အကြွေး​ကို စတင်​သတ်မှတ်​စဉ်​တွင်​သာ ထည့်​နိုင်သည်
+msg_only_the_owner_can_seed	«ပိုင်ရှင်» သာ အဖွင့်​အကြွေး​ကို ထည့်​နိုင်သည်
+msg_opening_balance_must_be_0	အဖွင့်​လက်ကျန်​သည် > 0 ဖြစ်​ရ​ပါ​မည်
+msg_table_name_required	စားပွဲ​အမည် လိုအပ်​ပါသည်
+msg_a_table_named_already_exists	{name} အမည်​ရှိ စားပွဲ ရှိ​ပြီး​ဖြစ်သည်
+msg_this_table_has_an_open	ဤ​စားပွဲ​တွင် ဖွင့်​ထား​သော အမှာ​စာ ရှိ​သည် — ဘေ​လ်​ရှင်း​ခြင်း၊ ရွှေ့​ခြင်း သို့မဟုတ် စားပွဲ​ကို အ​ရင် လွတ်​အောင်​လုပ်​ပါ
+msg_product_not_found	ကုန်ပစ္စည်း​ကို ရှာ​မ​တွေ့​ပါ
+msg_no_printer_for_that_place	ထို​နေရာ​အတွက် ပ​ရင်​တာ မ​ရှိ​ပါ — ဆိုင်​စက်​ပေါ်​တွင် တစ်​ခု သတ်မှတ်​ပါ
+msg_kitchen_no_station_does_not	မီးဖိုချောင် (ဌာန​မ​ရှိ) သည် ပုံ​မ​နှိပ်​ပါ
+msg_enter_at_least_one_payment	ငွေ​ပေးချေ​မှု ပမာဏ အနည်းဆုံး တစ်​ခု ထည့်​ပါ
+msg_do_not_nest_mixed_pay	ရောနှော ငွေ​ပေးချေ​မှု​ထဲ​တွင် ရောနှော ငွေ​ပေးချေ​မှု ထပ်​မ​ထည့်​ပါ​နှင့်
+msg_use_cash_upi_card_and	«ငွေသား»၊ «UPI»၊ «ကတ်» နှင့်/သို့မဟုတ် «အကြွေး» ကို သုံး​ပါ
+msg_each_tender_can_appear_only	ငွေ​ပေးချေ​နည်း တစ်ခုစီ​သည် တစ်​ကြိမ်​သာ ပါ​နိုင်သည်
+msg_pick_a_customer_for_the	«အကြွေး» အပိုင်း​အတွက် ဖောက်သည်​ကို ရွေး​ပါ
+msg_payment_parts_must_equal_bill	ငွေ​ပေးချေ​မှု အပိုင်း​များ ({sum}) သည် ဘေ​လ် ({charged}) နှင့် ညီ​ရ​ပါ​မည်
+msg_a_0_bill_needs_one	₹0 ဘေ​လ်​တွင် ₹0 ဖြင့် ငွေ​ပေးချေ​နည်း တစ်​ခု လိုအပ်​ပါသည်
+msg_each_payment_amount_must_be	ငွေ​ပေးချေ​မှု ပမာဏ တစ်ခုစီ​သည် > 0 ဖြစ်​ရ​ပါ​မည်
+msg_expense_must_be_0	အသုံးစရိတ်​သည် > 0 ဖြစ်​ရ​ပါ​မည်
+msg_not_allowed_to_log_expenses	အသုံးစရိတ် မှတ်တမ်း​တင်​ခွင့် မ​ရှိ​ပါ
+msg_say_how_the_expense_was	အသုံးစရိတ်​ကို မည်သို့ ပေးချေ​ခဲ့​သည်​ကို ဖော်ပြ​ပါ
+msg_payment_parts_must_equal_the	ငွေ​ပေးချေ​မှု အပိုင်း​များ ({sum}) သည် အသုံးစရိတ် ({amount_paise}) နှင့် ညီ​ရ​ပါ​မည်
+msg_each_part_must_be_0	အပိုင်း​တစ်ခုစီ​သည် > 0 ဖြစ်​ရ​မည်၊ ငွေသား၊ ဘဏ်၊ UPI/အ​မြန်​ငွေ​ပေးချေ​မှု သို့မဟုတ် ကတ်​ဖြင့် ပေးချေ​ရ​မည်
+msg_amount_must_be_0	ပမာဏ​သည် > 0 ဖြစ်​ရ​ပါ​မည်
+msg_not_allowed_to_post_bank	ဘဏ်​ငွေစာရင်း လှုပ်ရှားမှု​များ မှတ်တမ်း​တင်​ခွင့် မ​ရှိ​ပါ
+msg_bank_movement_not_found	ဘဏ်​ငွေစာရင်း လှုပ်ရှားမှု​ကို ရှာ​မ​တွေ့​ပါ
+msg_unknown_language	မ​သိ​သော ဘာသာစကား
+msg_unknown_country_code	မ​သိ​သော နိုင်ငံ​ကုဒ် “{code}”
+msg_tax_rate_name_required	အခွန်​နှုန်း အမည် လိုအပ်​ပါသည်
+msg_tax_rate_must_be_between	အခွန်​နှုန်း​သည် 0% နှင့် 100% ကြား ဖြစ်​ရ​ပါ​မည်
+msg_tax_rate_not_found	အခွန်​နှုန်း​ကို ရှာ​မ​တွေ့​ပါ
+msg_no_tax_rate_named_type	“{typed}” အမည်​ရှိ အခွန်​နှုန်း မ​ရှိ​ပါ — အမည် သို့မဟုတ် ရာခိုင်နှုန်း ရိုက်​ထည့်​ပါ
+msg_tax_must_be_between_0	အခွန် % သည် 0 နှင့် 100 ကြား ဖြစ်​ရ​ပါ​မည်
+msg_only_the_owner_can_change	«ပိုင်ရှင်» သာ အပို ငွေ​ကောင်တာ​များ​ကို ပြောင်း​နိုင်သည်
+msg_only_the_owner_can_change_2	«ပိုင်ရှင်» သာ သုည​တန်ဖိုး ရောင်းချ​မှု​များ​ကို ပြောင်း​နိုင်သည်
+msg_period_must_be_1_90	ကာလ​သည် 1–90 ရက် ဖြစ်​ရ​ပါ​မည်
+msg_show_between_1_and_100	ပစ္စည်း 1 မှ 100 အထိ ပြ​ပါ
+msg_use_jpg_jpeg_png_or	jpg၊ jpeg၊ png သို့မဟုတ် webp ကို သုံး​ပါ (WebP အဖြစ် သိမ်း​မည်)
+msg_business_name_required	လုပ်ငန်း​အမည် လိုအပ်​ပါသည်
+msg_active_branch_missing	အသုံးပြု​နေ​သော ဆိုင်​ခွဲ မ​ရှိ​ပါ
+msg_branch_name_required	ဆိုင်​ခွဲ​အမည် လိုအပ်​ပါသည်
+msg_branch_name_already_used	ဆိုင်​ခွဲ​အမည်​ကို သုံး​ပြီး​ဖြစ်သည်
+msg_category_not_found	အမျိုး​အစား​ကို ရှာ​မ​တွေ့​ပါ
+msg_category_name_required	အမျိုး​အစား​အမည် လိုအပ်​ပါသည်
+msg_station_name_required	ဌာန​အမည် လိုအပ်​ပါသည်
+msg_a_kitchen_station_named_already	{name} အမည်​ရှိ မီးဖိုချောင်​ဌာန ရှိ​ပြီး​ဖြစ်သည်
+msg_station_required	ဌာန လိုအပ်​ပါသည်
+msg_stock_change_must_not_be	စ​တော့​ပြောင်းလဲ​မှုသည် သုည မ​ဖြစ်​ရ​ပါ
+msg_not_enough_stock_for_on	{item} အတွက် စ​တော့ မ​လုံလောက်​ပါ: လက်ကျန် {on_hand}
+msg_purchase_needs_at_least_one	ဝယ်ယူ​မှု​တွင် ပစ္စည်း အနည်းဆုံး တစ်​ခု လိုအပ်​ပါသည်
+msg_on_account_purchase_needs_a	အကြွေးဝယ်​ယူ​မှု​တွင် ပေး​သွင်း​သူ ပါတီ လိုအပ်​ပါသည်
+msg_supplier_party_not_found	ပေး​သွင်း​သူ ပါတီ​ကို ရှာ​မ​တွေ့​ပါ
+msg_purchase_quantity_must_be_0	ဝယ်ယူ​မှု အရေအတွက်​သည် > 0 ဖြစ်​ရ​ပါ​မည်
+msg_unit_cost_cannot_be_negative	ယူနစ်​တစ်​ခု၏ ကုန်ကျစရိတ်​သည် အ​နှုတ် မ​ဖြစ်​ရ​ပါ
+msg_product_not_found_2	ကုန်ပစ္စည်း​ကို ရှာ​မ​တွေ့​ပါ: {product_id}
+msg_type_delete_cloud_to_wipe	cloud အရန်​ကို​ပါ ဖျက်​ရန် DELETE CLOUD ဟု ရိုက်​ပါ
+msg_snapshot_has_no_branch_id	snapshot တွင် ဆိုင်​ခွဲ id မ​ရှိ​ပါ
+msg_that_snapshot_is_from_this	ထို snapshot သည် ဤ​စက်၏ ကိုယ်ပိုင် ဆိုင်​ခွဲ​မှ ဖြစ်သည်
+msg_type_the_variants_e_g	မျိုးကွဲ​များ​ကို ရိုက်​ထည့်​ပါ၊ ဥပမာ အခြမ်း=120, အပြည့်=200
+msg_note_text_required	မှတ်စု စာသား လိုအပ်​ပါသည်
+msg_use_jpg_jpeg_png_or_2	jpg၊ jpeg၊ png သို့မဟုတ် webp ကို သုံး​ပါ
+msg_use_pdf_or_txt	pdf သို့မဟုတ် txt ကို သုံး​ပါ
+msg_unknown_attachment_entity	ပူးတွဲ​ဖိုင်​အတွက် မ​သိ​သော အရာ
+msg_no_file_on_this_attachment	ဤ​ပူးတွဲ​ချက်​တွင် ဖိုင် မ​ရှိ​ပါ
+msg_credit_limit_exceeded_outstanding_limit	အကြွေး​ကန့်သတ်ချက် ကျော်သွား​ပါသည်: ကျန်​ငွေ {owed} / ကန့်သတ်ချက် {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} အတွက် စ​တော့ မ​လုံလောက်​ပါ: လက်ကျန် {on_hand}၊ ဘေ​လ်​ပေါ်​တွင် {qty}
+msg_voucher_balance_changed_clear_redeem	ဗောက်​ချာ လက်ကျန် ပြောင်း​သွား​ပါသည် — လဲလှယ်​မှု​ကို ရှင်း​ပြီး ထပ်​ကြိုးစား​ပါ
+msg_split_parts_must_equal_bill	ခွဲ​ထား​သော အပိုင်း​များ ({sum}) သည် ဘေ​လ် ({total_paise}) နှင့် ညီ​ရ​ပါ​မည်
+msg_amend_reason_required	ပြင်ဆင်​ရ​သည့် အကြောင်းရင်း လိုအပ်​ပါသည်
+msg_only_completed_sales_can_be	ပြီးဆုံး​သော ရောင်းချ​မှု​များ​ကို​သာ ပြင်ဆင်​နိုင်သည်
+msg_sale_not_found_or_not	ရောင်းချ​မှု​ကို ရှာ​မ​တွေ့​ပါ သို့မဟုတ် ပြင်ဆင်၍ မ​ရ​ပါ
+msg_not_allowed_to_void	ပယ်ဖျက်​ခွင့် မ​ရှိ​ပါ
+msg_void_reason_required	ပယ်ဖျက်​ရ​သည့် အကြောင်းရင်း လိုအပ်​ပါသည်
+msg_sale_not_found_or_already	ရောင်းချ​မှု​ကို ရှာ​မ​တွေ့​ပါ သို့မဟုတ် ပယ်ဖျက်​ပြီး​ဖြစ်သည်
+msg_not_allowed_to_undo	ပြန်​ပြင်​ခွင့် မ​ရှိ​ပါ
+msg_sale_already_voided	ရောင်းချ​မှု​ကို ပယ်ဖျက်​ပြီး​ဖြစ်သည်
+msg_too_late_to_undo_void	ပြန်​ပြင်​ရန် နောက်ကျ​သွား​ပါ​ပြီ — ယင်း​အစား «နေ့စဉ်​စာရင်း» မှ ရောင်းချ​မှု​ကို ပယ်ဖျက်​ပါ
+msg_only_the_seller_can_undo	ရောင်း​သူ​သာ ဤ​ရောင်းချ​မှု​ကို ပြန်​ပြင်​နိုင်သည်
+msg_not_allowed_to_refund	ငွေ​ပြန်​အမ်း​ခွင့် မ​ရှိ​ပါ
+msg_refund_reason_required	ငွေ​ပြန်​အမ်း​ရ​သည့် အကြောင်းရင်း လိုအပ်​ပါသည်
+msg_sale_not_found_or_not_2	ရောင်းချ​မှု​ကို ရှာ​မ​တွေ့​ပါ သို့မဟုတ် ငွေ​ပြန်​အမ်း၍ မ​ရ​ပါ
+msg_only_the_owner_can_forget	«ပိုင်ရှင်» သာ ချိတ်ဆက်​ထား​သော စက်​ကို ဖယ်ရှား​နိုင်သည်
+msg_only_the_owner_can_change_3	«ပိုင်ရှင်» သာ ချိတ်ဆက်​ကုဒ်​ကို ပြောင်း​နိုင်သည်
+msg_the_two_pins_do_not	PIN နှစ်​ခု မ​ကိုက်​ညီ​ပါ
+msg_emergency_pin_must_be_4	အရေး​ပေါ် PIN သည် ဂဏန်း 4–12 လုံး ဖြစ်​ရ​ပါ​မည်
+msg_choose_a_pin_that_is	မည်သူ၏ ဖွင့်​ရန် PIN မှ မဟုတ်​သော PIN ကို ရွေး​ပါ (သင့်​ဟာ အပါအဝင်)
+msg_choose_a_pin_that_is_2	မည်သူ၏ ဝင်​ရောက်​စကားဝှက် မှ မဟုတ်​သော PIN ကို ရွေး​ပါ
+msg_emergency_server_login_needs_a	အရေး​ပေါ် ဆာ​ဗာ ဝင်​ရောက်​မှု​အတွက် အသုံးပြု​သူ​အမည် သို့မဟုတ် အီး​မေး​လ် လိုအပ်​ပါသည်
+msg_the_two_passwords_do_not	စကားဝှက် နှစ်​ခု မ​ကိုက်​ညီ​ပါ
+msg_emergency_server_password_must_be	အရေး​ပေါ် ဆာ​ဗာ စကားဝှက်သည် အနည်းဆုံး စာလုံး 6 လုံး ရှိ​ရ​ပါ​မည်
+msg_choose_a_password_that_is	မည်သူ၏ ဝင်​ရောက်​စကားဝှက် မှ မဟုတ်​သော စကားဝှက်​ကို ရွေး​ပါ
+msg_choose_a_password_that_is_2	မည်သူ၏ ဖွင့်​ရန် PIN မှ မဟုတ်​သော စကားဝှက်​ကို ရွေး​ပါ
+msg_choose_a_username_that_is	မည်​သည့် ဝန်ထမ်း၏ ဝင်​ရောက်​အမည် မှ မဟုတ်​သော အသုံးပြု​သူ​အမည်​ကို ရွေး​ပါ
+msg_choose_a_username_that_is_2	သင်၏ ပုံ​မှန် cloud အီး​မေး​လ် မဟုတ်​သော အသုံးပြု​သူ​အမည်​ကို ရွေး​ပါ
+msg_pick_staff_not_owner_for	ဤ​ဖွင့်​ရန် နည်း​လမ်း​အတွက် «ပိုင်ရှင်» မဟုတ်​ဘဲ «ဝန်ထမ်း» ကို ရွေး​ပါ
+msg_owner_admin_or_manager_pin	ဤ​အရာ​ကို အတည်ပြု​ရန် «ပိုင်ရှင်»၊ «စီမံသူ» သို့မဟုတ် «မန်နေဂျာ» PIN လိုအပ်​ပါသည်
+msg_that_pin_is_not_an	ထို PIN သည် «ပိုင်ရှင်»၊ «စီမံသူ» သို့မဟုတ် «မန်နေဂျာ» PIN မဟုတ်​ပါ
+msg_could_not_allocate_a_free	လွတ်​နေ​သော အသုံးပြု​သူ​အမည်​ကို ခွဲဝေ၍ မ​ရ​ပါ
+msg_staff_name_required	ဝန်ထမ်း​အမည် လိုအပ်​ပါသည်
+msg_username_required	အသုံးပြု​သူ​အမည် လိုအပ်​ပါသည်
+msg_username_is_already_used_pick	အသုံးပြု​သူ​အမည် “{login_id}” ကို သုံး​ပြီး​ဖြစ်သည် — အခြား​တစ်​ခု ရွေး​ပါ
+msg_not_allowed_to_manage_team	အဖွဲ့​ကို စီမံ​ခွင့် မ​ရှိ​ပါ
+msg_cannot_create_or_assign_owner	ဤ​နည်း​ဖြင့် «ပိုင်ရှင်» ကို ဖန်တီး​ခြင်း သို့မဟုတ် သတ်မှတ်​ခြင်း မ​ပြု​နိုင်​ပါ
+msg_cannot_give_a_job_above	သင့်​ရာထူး​ထက် မြင့်သော ရာထူး​ကို မ​ပေး​နိုင်​ပါ
+msg_cannot_grant_screens_you_do	သင့်​တွင် မ​ရှိ​သော မျက်နှာပြင်​များ​ကို ခွင့်​မ​ပြု​နိုင်​ပါ
+msg_cannot_grant_rights_you_do	သင့်​တွင် မ​ရှိ​သော အခွင့်အရေး​များ​ကို ခွင့်​မ​ပြု​နိုင်​ပါ
+msg_cannot_change_owner_this_way	ဤ​နည်း​ဖြင့် «ပိုင်ရှင်» ကို မ​ပြောင်း​နိုင်​ပါ
+msg_only_the_owner_can_change_4	သင့်​ရာထူး​ထက် မြင့်​သူ​ကို «ပိုင်ရှင်» သာ ပြောင်း​နိုင်သည်
+msg_staff_not_found	ဝန်ထမ်း​ကို ရှာ​မ​တွေ့​ပါ
+msg_cannot_change_owner_permissions_this	ဤ​နည်း​ဖြင့် «ပိုင်ရှင်» ၏ ခွင့်ပြုချက်​များ​ကို မ​ပြောင်း​နိုင်​ပါ
+msg_staff_not_found_or_is	ဝန်ထမ်း​ကို ရှာ​မ​တွေ့​ပါ သို့မဟုတ် «ပိုင်ရှင်» ဖြစ်​နေသည်
+msg_cannot_change_owner_login_this	ဤ​နည်း​ဖြင့် «ပိုင်ရှင်» ၏ ဝင်​ရောက်​မှု​ကို မ​ပြောင်း​နိုင်​ပါ
+msg_password_must_be_at_least	စကားဝှက်သည် အနည်းဆုံး စာလုံး 4 လုံး ရှိ​ရ​ပါ​မည်
+msg_only_the_user_can_change	အသုံးပြု​သူ ကိုယ်တိုင်​သာ မိမိ​စကားဝှက်​ကို ပြောင်း​နိုင်သည်
+msg_only_you_can_change_your	သင်​ကိုယ်တိုင်​သာ သင့် PIN ကို ပြောင်း​နိုင်သည်
+msg_only_they_can_change_their	ထို​သူ ကိုယ်တိုင်​သာ မိမိ PIN ကို ပြောင်း​နိုင်သည်
+msg_cannot_deactivate_yourself	ကိုယ့်​ကိုယ်​ကို ပိတ်၍ မ​ရ​ပါ
+msg_table_is_already_in_use	စားပွဲ​ကို သုံး​နေ​ပြီ ဖြစ်သည်
+msg_table_is_not_running	စားပွဲ​ကို သုံး​နေ​ခြင်း မ​ရှိ​ပါ
+msg_this_table_has_an_open_2	ဤ​စားပွဲ​တွင် ဖွင့်​ထား​သော ဘေ​လ် ရှိ​သည် — ငွေ​ပေးချေ​မှု​ကို အ​ရင်​မှတ်တမ်း​တင်​ပါ၊ ထို့နောက် စားပွဲ လွတ်​သွား​မည်
+msg_not_allowed_for_kitchen	မီးဖိုချောင်​အတွက် ခွင့်​မ​ပြု​ပါ
+msg_ticket_already_finished	လက်မှတ် ပြီးဆုံး​ပြီ ဖြစ်သည်
+msg_only_a_finished_ticket_can	ပြီးဆုံး​သော လက်မှတ်​ကို​သာ ပြန်​ခေါ်​နိုင်သည်
+msg_that_ticket_is_too_old	ထို​လက်မှတ်​သည် ပြန်​ခေါ်​ရန် ဟောင်း​လွန်း​ပါသည်
+msg_cannot_recall_this_ticket	ဤ​လက်မှတ်​ကို ပြန်​ခေါ်၍ မ​ရ​ပါ
+msg_scheme_name_required	အစီအစဉ်​အမည် လိုအပ်​ပါသည်
+msg_party_name_required	ပါတီ​အမည် လိုအပ်​ပါသည်
+msg_has_a_debtor_advance_balance	{name} တွင် ရ​ရန်/ကြိုတင်​ငွေ လက်ကျန် ရှိ​သည် — မ​ဖျက်​မီ ရှင်းလင်း​ပါ သို့မဟုတ် စာရင်း​မှ ပယ်​ပါ
+msg_has_a_creditor_ap_balance	{name} တွင် ပေး​ရန် (AP) လက်ကျန် ရှိ​သည် — မ​ဖျက်​မီ ပေးချေ​ပါ သို့မဟုတ် စာရင်း​မှ ပယ်​ပါ
+msg_not_allowed_to_collect_credit	အကြွေး ကောက်ခံ​ခွင့် မ​ရှိ​ပါ
+msg_use_cash_upi_rail_or	«ငွေသား»၊ UPI/အ​မြန်​ငွေ​ပေးချေ​မှု သို့မဟုတ် «ကတ်» ကို သုံး​ပါ
+msg_only_owner_manager_can_write	«ပိုင်ရှင်»/«မန်နေဂျာ» သာ အကြွေး​ကို စာရင်း​မှ ပယ်​နိုင်သည်
+msg_nothing_to_write_off_balance	စာရင်း​မှ ပယ်​စရာ မ​ရှိ​ပါ — လက်ကျန် ရှင်း​ပြီး​ဖြစ်သည်
+msg_write_off_needs_a_reason	စာရင်း​မှ ပယ်​ရန် အကြောင်းရင်း လိုအပ်​ပါသည်
+msg_nothing_payable_for_this_party	ဤ​ပါတီ​အတွက် ပေး​ရန် မ​ရှိ​ပါ
+msg_only_owner_manager_can_write_2	«ပိုင်ရှင်»/«မန်နေဂျာ» သာ ပေး​ရန်​ငွေ​ကို စာရင်း​မှ ပယ်​နိုင်သည်
+msg_nothing_to_write_off	စာရင်း​မှ ပယ်​စရာ မ​ရှိ​ပါ
+msg_only_the_owner_can_change_5	ရွေးချယ်​စာရင်း​တွင် မည်​သည့်​ယူနစ်​များ ပေါ်​မည်​ကို «ပိုင်ရှင်» သာ ပြောင်း​နိုင်သည်
+msg_unknown_unit	မ​သိ​သော ယူနစ် '{code}'
+msg_unit_code_and_name_required	ယူနစ်​ကုဒ်​နှင့် အမည် လိုအပ်​ပါသည်
+msg_is_a_currency_not_a	'{code}' သည် ငွေကြေး ဖြစ်​ပြီး တိုင်းတာ​မှု​ယူနစ် မဟုတ်​ပါ — ငွေ​ကို အလေးချိန် သို့မဟုတ် အလျား​ကဲ့သို့ ဘယ်တော့​မှ မ​ပြောင်းလဲ​ပါ
+msg_need_two_different_unit_codes	ကွဲပြား​သော ယူနစ်​ကုဒ် နှစ်​ခု လိုအပ်​ပါသည်
+msg_conversion_factor_must_be_0	ပြောင်းလဲ​မှု ကိန်း​သည် > 0 ဖြစ်​ရ​ပါ​မည်
+msg_unit_does_not_exist_add	ယူနစ် '{code}' မ​ရှိ​ပါ — ယူနစ်​ကို အ​ရင်​ထည့်​ပါ
+msg_is_a_standard_unit_its	'{from_code}' သည် စံ​ယူနစ် ဖြစ်သည် — ၎င်း၏ ပြောင်းလဲ​မှု​များ ပုံသေ​ဖြစ်​ပြီး အလိုအလျောက် ဖြစ်သည်။ ယင်း​အစား အခြား​ယူနစ်​ကို သတ်မှတ်​ပါ (ဥပမာ 1 အိတ် = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ကို {to_code} ({b}) နှင့် ချိတ်၍ မ​ရ​ပါ — တိုင်းတာ​မှု အမျိုး​အစား မ​တူ​ပါ
+msg_that_would_make_a_loop	ထိုသို့​ဆို​လျှင် ကွင်းဆက် ဖြစ်​သွား​မည် — '{to_code}' သည် '{from_code}' သို့ ပြန်​ရောက်​ပြီး​ဖြစ်သည်
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) ကို {to_code} ({to_family}) သို့ ပြောင်း၍ မ​ရ​ပါ — တိုင်းတာ​မှု အမျိုး​အစား မ​တူ​ပါ
+msg_converted_quantity_is_too_large	ပြောင်းလဲ​ပြီး အရေအတွက် ကြီး​လွန်း​ပါသည်
+msg_could_not_write_the_backup	အရန်​ကို {path} သို့ ရေး၍ မ​ရ​ပါ: {e}
+msg_could_not_copy_the_backup	အရန်​ကို {path} သို့ ကူး၍ မ​ရ​ပါ: {e}
+msg_no_backup_at	{path} တွင် အရန် မ​ရှိ​ပါ
+msg_could_not_restore_the_books	ပြန်ယူ၍ မ​ရ​ပါ — စာရင်း​များ အလုပ်များ​နေသည်၊ ထပ်​ကြိုးစား​ပါ
+msg_not_enough_stock_for_on_3	{name} အတွက် စ​တော့ မ​လုံလောက်​ပါ: လက်ကျန် {on_hand}၊ ပြင်ဆင်​မှု​အတွက် {qty} လိုအပ်​သည်
+msg_is_damaged_pick_another_backup	{file} ပျက်စီး​နေ​ပါသည် ({check}) — အခြား​အရန်​ကို ရွေး​ပါ
+msg_is_another_app_s_backup	{file} သည် အခြား​အ​က်​ပ်၏ အရန် ဖြစ်​ပြီး ဤ​စာရင်း​များ၏ အရန် မဟုတ်​ပါ
+msg_was_made_by_a_newer	{file} ကို Khaynjo ဗား​ရှင်း​အသစ် (schema {n}) က ပြုလုပ်​ထားသည်၊ ဤ​ဗား​ရှင်း​သည် schema {SCHEMA_VERSION} အထိ​သာ ဖွင့်​နိုင်သည်
+msg_bad_counter_draft	ကောင်တာ မူ​ကြမ်း မ​မှန်​ပါ: {e}
+msg_no_open_counter_draft_with	ထို id ဖြင့် ဖွင့်​ထား​သော ကောင်တာ မူ​ကြမ်း မ​ရှိ​ပါ
+msg_nothing_to_park_add_items	မူ​ကြမ်း​အဖြစ် သိမ်းဆည်း​ရန် ဘာ​မှ​မ​ပါ — လှည်း​သို့ ပစ္စည်း​များ​ထည့်​ပါ
+msg_that_counter_draft_is_no	ထို​ကောင်တာ မူ​ကြမ်း​ကို မ​ဖွင့်​ထား​တော့​ပါ
+msg_waitlist_entry_not_found_or	စောင့်ဆိုင်း​စာရင်း ထည့်သွင်း​ချက်​ကို ရှာ​မ​တွေ့​ပါ သို့မဟုတ် နေရာ ချထား​ပြီး​ဖြစ်သည်
+msg_waitlist_entry_not_found	စောင့်ဆိုင်း​စာရင်း ထည့်သွင်း​ချက်​ကို ရှာ​မ​တွေ့​ပါ
+msg_only_unsent_lines_can_change	မ​ပို့​ရ​သေး​သော စာကြောင်း​များ​သာ မီးဖိုချောင်​ကို ပြောင်း​နိုင်သည်
+msg_no_open_order_on_that	ထို​စားပွဲ​တွင် ဖွင့်​ထား​သော အမှာ​စာ မ​ရှိ​ပါ
+msg_no_open_bill	ဖွင့်​ထား​သော ဘေ​လ် မ​ရှိ​ပါ
+msg_need_at_least_as_many	အညီအမျှ ခွဲ​ရန် ဧည့်သည်​အရေအတွက်​လောက် ပစ္စည်း အနည်းဆုံး လိုအပ်​ပါသည်
+msg_assign_seat_numbers_on_at	ပစ္စည်း​အုပ်စု အနည်းဆုံး နှစ်​ခု​တွင် ထိုင်ခုံ​နံပါတ်​များ​ကို အ​ရင် သတ်မှတ်​ပါ
+msg_no_items_in_that_category	ထို​အမျိုး​အစား​တွင် ပစ္စည်း မ​ရှိ​ပါ
+msg_price_cannot_be_negative	ဈေးနှုန်း​သည် အ​နှုတ် မ​ဖြစ်​ရ​ပါ
+msg_give_a_percent_or_a	ရာခိုင်နှုန်း သို့မဟုတ် ပုံသေ​ပမာဏ ပေး​ပါ
+msg_top_up_must_be_positive	ငွေ​ဖြည့်​ပမာဏ​သည် အပေါင်း ဖြစ်​ရ​ပါ​မည်
+msg_spend_must_be_positive	သုံးစွဲ​ပမာဏ​သည် အပေါင်း ဖြစ်​ရ​ပါ​မည်
+msg_wallet_has_only	အိတ်​ငွေ​တွင် {amount} သာ ရှိ​ပါသည်
+msg_voucher_code_required	ဗောက်​ချာ​ကုဒ် လိုအပ်​ပါသည်
+msg_voucher_amount_must_be_positive	ဗောက်​ချာ ပမာဏ​သည် အပေါင်း ဖြစ်​ရ​ပါ​မည်
+msg_voucher_not_found	ဗောက်​ချာ​ကို ရှာ​မ​တွေ့​ပါ
+msg_wrong_pin	PIN မှား​နေ​ပါသည်
+msg_is_already_clocked_in	{name} သည် အလုပ်​ဝင်​ချိန် မှတ်​ပြီး​ဖြစ်သည်
+msg_is_not_clocked_in	{name} သည် အလုပ်​ဝင်​ချိန် မ​မှတ်​ရ​သေးပါ
+msg_add_at_least_one_line	စာကြောင်း အနည်းဆုံး တစ်​ကြောင်း ထည့်​ပါ
+msg_purchase_order_not_found	ဝယ်ယူ​မှာကြား​လွှာ​ကို ရှာ​မ​တွေ့​ပါ
+msg_po_already_received_or_cancelled	ဝယ်ယူ​မှာကြား​လွှာ​ကို လက်ခံ​ပြီး သို့မဟုတ် ပယ်ဖျက်​ပြီး ဖြစ်သည်
+msg_unknown_product	မ​သိ​သော ကုန်ပစ္စည်း {pid}
+msg_no_lines_to_transfer	လွှဲပြောင်း​ရန် စာကြောင်း မ​ရှိ​ပါ
+msg_bad_transfer_file	လွှဲပြောင်း​ဖိုင် မ​မှန်​ပါ: {e}
+msg_bad_aggregator_file	ပို့ဆောင်​ရေး platform ဖိုင် မ​မှန်​ပါ: {e}
+msg_at_most_dishes_at_a	တစ်​ကြိမ်​လျှင် ဟင်းလျာ {GUEST_ORDER_MAX_ITEMS} ခု​အထိ​သာ
+msg_no_owner_on_books	စာရင်း​တွင် ပိုင်ရှင် မ​ရှိ​ပါ
+msg_that_dish_is_not_on	ထို​ဟင်းလျာ​သည် ဧည့်သည်​မီ​နူး​တွင် မ​ရှိ​ပါ — ဘာ​မှ မ​ထည့်​ရ​ပါ
+msg_type_a_message_first	စာ​တို​ကို အ​ရင် ရိုက်​ထည့်​ပါ
+msg_channel_must_be_sms_or	ချန်​နယ်သည် sms သို့မဟုတ် whatsapp ဖြစ်​ရ​ပါ​မည်
+msg_is_not_a_quantity	“{value}” သည် အရေအတွက် မဟုတ်​ပါ
+msg_must_be_more_than_0	“{value}” သည် 0 ထက် များ​ရ​ပါ​မည်
+msg_write_as_item_quantity_e	“{part}” ကို ပစ္စည်း=အရေအတွက် ပုံစံ​ဖြင့် ရေး​ပါ၊ ဥပမာ ဆန်=0.2
+msg_reorder_level_can_t_be	ပြန်​မှာ​ယူ​မည့် အဆင့်​သည် အ​နှုတ် မ​ဖြစ်​ရ​ပါ
+msg_missing_kot_id	KOT id မ​ရှိ​ပါ
+msg_unknown_kot	မ​သိ​သော KOT: {id}
+msg_use_numbers_like_1_to	1 မှ 20 ကဲ့သို့ ဂဏန်း​များ သုံး​ပါ
+msg_add_at_most_200_tables	တစ်​ကြိမ်​လျှင် စားပွဲ 200 အထိ​သာ ထည့်​ပါ
+msg_stock_move_missing_id	stock.move တွင် id မ​ရှိ​ပါ
+msg_stock_ran_out_while_charging	{product_id} ကို ငွေ​တောင်း​နေ​စဉ် စ​တော့ ကုန်​သွား​ပါသည်
+msg_read	{path} ကို ဖတ်​ရာတွင်: {e}
+msg_write	{path} ကို ရေးရာ​တွင်: {e}
+msg_only_the_owner_can_export	«ပိုင်ရှင်» သာ ဆိုင်​ကို ပုံစံ​အဖြစ် ထုတ်ယူ​နိုင်သည်
+msg_is_not_empty	{path} သည် အလွတ် မဟုတ်​ပါ
+msg_scheme_names_an_item_that	အစီအစဉ် {scheme} တွင် မီ​နူး​ပေါ်၌ မ​ရှိ​တော့​သော ပစ္စည်း​ကို ဖော်ပြ​ထားသည်
+msg_no_usable_template_json_in	{path} တွင် သုံး​နိုင်​သော template.json မ​ရှိ​ပါ: {e}
+msg_tax_rate_must_be_between_2	အခွန်​နှုန်း {name}: 0% နှင့် 100% ကြား ဖြစ်​ရ​ပါ​မည်
+msg_recipe_names_not_in_this	{dish}: ချက်​နည်း​တွင် {item} ပါသည် — ဤ​ပုံစံ​တွင် မ​ရှိ​ပါ
+msg_scheme_no_item_named	အစီအစဉ် {scheme}: {name} အမည်​ရှိ ပစ္စည်း မ​ရှိ​ပါ
+msg_shop_logo	ဆိုင်​လို​ဂို: {e}
+msg_unknown_staff_role	မ​သိ​သော ဝန်ထမ်း​အခန်း​ကဏ္ဍ '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json တွင် မ​သိ​သော kot_slip '{other}'
+msg_write_thumb	ပုံ​သေး ရေးရာ​တွင်: {e}
+msg_type_the_amount_first	ပမာဏ​ကို အ​ရင် ရိုက်​ထည့်​ပါ
+msg_only_one_way_can_be	နည်း​လမ်း တစ်​ခု​တည်း​ကို​သာ အလွတ်​ထား​နိုင်သည် (၎င်း​က ကျန်​ငွေ​ကို ယူ​သည်)
+msg_each_way_needs_an_amount	နည်း​လမ်း တစ်ခုစီ​တွင် သုည​ထက် များ​သော ပမာဏ လိုအပ်​ပါသည်
+msg_the_other_ways_already_cover	အခြား​နည်း​လမ်းများ​က ပမာဏ​ကို ပြည့်​စေ​ပြီး​ဖြစ်သည် — အလွတ်​ကို ဖယ်ရှား​ပါ
+msg_the_ways_add_up_to	နည်း​လမ်းများ ပေါင်း​လဒ်​မှာ {:.2} ဖြစ်​ပြီး {:.2} မဟုတ်​ပါ
 msg_no_table_named	“{name}” အမည်​ရှိ စားပွဲ မ​ရှိ​ပါ
 msg_cancelled_no_slip	{item} ကို ဖျက်သိမ်း​ပြီး​ပါ​ပြီ — မီးဖိုချောင် မျက်နှာပြင်​တွင် ပြ​ထားသည်၊ KOT အလိုအလျောက်​ပုံနှိပ်​ခြင်း ပိတ်​ထား​သဖြင့် ဖျက်သိမ်း​စာရွက် မ​ထုတ်​ပါ
 msg_cancelled_slip	{item} ကို ဖျက်သိမ်း​ပြီး​ပါ​ပြီ — မီးဖိုချောင်​သို့ ဖျက်သိမ်း​စာရွက် ရောက်​ပါ​မည်

@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — барои чиптаҳои ошх
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} навбати raw-и CUPS лозим дорад ё host:9100 истифода баред
 msg_set_your_price_then_add	{name} — нархи худро гузоред, сипас «Иловаи мол»
 msg_did_not_take_the_whole	{what} тамоми чиптаро қабул накард
+msg_empty_file	Файли холӣ
+msg_unknown_guest_list	Рӯйхати номаълуми меҳмонон '{other}'
+msg_party_not_found	Тараф ёфт нашуд
+msg_unknown_menu_template	Қолаби номаълуми меню '{template_id}'
+msg_csv_must_be_utf_8	CSV бояд матни UTF-8 бошад
+msg_unknown_bank_movement	Ҳаракати номаълуми бонкӣ
+msg_branch_not_found	Филиал ёфт нашуд
+msg_only_owner_or_admin_can	Таърихро танҳо Соҳиб ё Маъмур тоза карда метавонад
+msg_that_item_is_no_longer	Ин мол дигар дар Молҳо нест
+msg_private_code_must_be_digits	Рамзи махфӣ бояд {PRIVATE_CODE_LEN} рақам бошад
+msg_private_code_must_be_digits_2	Рамзи махфӣ бояд танҳо аз рақамҳо иборат бошад
+msg_unsupported_catalogue_index_schema_want	Нақшаи индекси феҳрист {n} дастгирӣ намешавад (лозим {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Нақшаи манифести феҳрист {n} дастгирӣ намешавад (лозим {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Дар манифести феҳрист id нест
+msg_catalogue_manifest_missing_title	Дар манифести феҳрист унвон нест
+msg_template_id_required	Id-и қолаб лозим аст
+msg_unsafe_catalogue_path	Роҳи хатарноки феҳрист '{rel}'
+msg_download_state	ҳолати боргирӣ: {e}
+msg_checksum_mismatch	Ҳисоби санҷишӣ мувофиқ нест: {rel}
+msg_unsupported_items_index_schema_want	Нақшаи индекси молҳо {n} дастгирӣ намешавад (лозим {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Бастаҳои раф танҳо оммавӣ мебошанд
+msg_stub_template	қолаби муваққатӣ: {e}
+msg_catalogue_manifest_missing_template	Дар манифести феҳрист қолаб нест
+msg_template_checksum_mismatch	Ҳисоби санҷишии қолаб мувофиқ нест
+msg_no_template_json_in	Дар {path} template.json нест
+msg_currency_scale_overflow	Миқёси асъор аз ҳад гузашт
+msg_amount_overflow	Маблағ аз ҳад гузашт
+msg_money_overflow	Пул аз ҳад гузашт
+msg_bad_modifier_price_for	Нархи иловагии нодуруст барои '{name}'
+msg_modifier_price_cannot_be_negative	Нархи иловагӣ манфӣ буда наметавонад
+msg_option_group_needs_a_name	Гурӯҳи интихоб ном лозим дорад (мас. Андоза*: Хурд=199 ё Иловаҳо+3: …)
+msg_bad_max_after_in_use	Ҳадди аксари нодуруст пас аз + дар '{raw}' — Иловаҳо+3: нависед
+msg_add_on_max_is_at	Ҳадди аксари иловаҳо на бештар аз 20
+msg_bad_schedule_price_in	Нархи ҷадвалии нодуруст дар '{part}'
+msg_schedule_price_cannot_be_negative	Нархи ҷадвалӣ манфӣ буда наметавонад
+msg_schedule_window_needs_a_time	Равзанаи ҷадвал фосилаи вақт лозим дорад
+msg_schedule_needs_hh_mm_hh	Ҷадвал дар '{part}' шакли HH:MM-HH:MM лозим дорад
+msg_time_range_needs_hh_mm	Фосилаи вақт бояд HH:MM-HH:MM бошад, омад '{s}'
+msg_bad_time_want_hh_mm	Вақти нодуруст '{s}' (лозим HH:MM)
+msg_bad_day	Рӯзи нодуруст '{a}'
+msg_not_a_branch_snapshot	Акси филиал нест: {e}
+msg_not_a_plain_http_s	суроғаи оддии http(s) нест
+msg_a_development_build_talks_only	сохти таҳия танҳо бо ҳамин компютер ё LAN гап мезанад, на бо {host}
+msg_a_release_build_talks_to	сохти нашрӣ бо сервери асосӣ танҳо тавассути https гап мезанад
+msg_a_release_build_never_talks	сохти нашрӣ ҳеҷ гоҳ бо суроғаи маҳаллӣ ё LAN гап намезанад ({host})
+msg_type_a_range_like_d1	Фосиларо монанди D1-D20 нависед
+msg_quantity_required	Миқдор лозим аст
+msg_quantity_must_be_a_number	Миқдор бояд рақам бошад
+msg_amount_required	Маблағ лозим аст
+msg_invalid_amount	Маблағи нодуруст
+msg_too_many_decimal_places	Рақамҳои аз ҳад зиёди пас аз вергул
+msg_invalid_percent	Фоизи нодуруст
+msg_percent_must_be_between_0	Фоиз бояд аз 0 то 100 бошад
+msg_this_template_is_for_not	Ин қолаб барои {app} аст, на барои Khaynjo
+msg_this_template_needs_a_newer	Ин қолаб Khaynjo-и навтарро талаб мекунад — аввал барномаро нав кунед
+msg_windows_did_not_allow_it	Windows иҷозат надод (дархости маъмур рад шуд)
+msg_the_firewall_rule_was_not	Қоидаи девори оташ илова нашуд — аз касе пурсед, ки ҳисоби маъмури ин компютерро идора мекунад
+msg_no_admin_prompt_on_this	Дар ин компютер дархости маъмур нест (pkexec: {e}) — дар девори оташ TCP {DEFAULT_PORT} ва UDP {DISCOVERY_PORT}-ро кушоед
+msg_the_firewall_still_blocks_tcp	Девори оташ ҳоло ҳам TCP {DEFAULT_PORT}-ро манъ мекунад — онро дар танзимоти девори оташ кушоед
+msg_could_not_free_port_for	Порти {DEFAULT_PORT} барои ин мағоза озод нашуд — барномаро аз нав оғоз кунед
+msg_shop_lan_is_starting_tap	LAN-и мағоза оғоз мешавад — боз Иҷозаи қуттиҳои иловагӣ-ро пахш кунед
+msg_port_is_busy_close_the	Порти {DEFAULT_PORT} банд аст — барномаи дигари мағозаро дар ин компютер пӯшед, пас боз Иҷозаи қуттиҳои иловагӣ ({e})
+msg_every_sent_dish_is_skipped	Ҳамаи таомҳои фиристодашуда гузаронида мешаванд — дар онҳое, ки бояд дубора чоп шаванд, Дар чоп-ро пахш кунед
+msg_missing_kot_id_send_a	Id-и KOT нест — аввал KOT фиристед, пас боз чоп кунед
+msg_kot_has_no_dishes_to	Дар KOT {kot_no} таоме барои чоп нест
+msg_not_allowed_to_reprint_kitchen	Иҷозати дубора чоп кардан ба ошхона нест: {name}
+msg_no_cancelled_dishes_on_this	Дар ин фармоиш таоми бекоршуда нест
+msg_not_allowed_to_print_kitchen	Иҷозати чоп кардан ба ошхона нест: {name}
+msg_connection_closed_before_the_request	пайвастшавӣ пеш аз анҷоми дархост пӯшида шуд
+msg_customer_not_found_pick_an	Мизоҷ ёфт нашуд — тарафи мавҷударо интихоб кунед
+msg_customer_required	Мизоҷ лозим аст
+msg_bad_pay_method	усули пардохти нодуруст
+msg_table_not_found_2	миз ёфт нашуд
+msg_needs_a_customer	{what} мизоҷ лозим дорад
+msg_multi_tender_sale_must_use	Фурӯш бо якчанд пардохт бояд усули split-ро истифода барад
+msg_amount_does_not_fit_in	Маблағи {value} ба адади бутуни 64-битӣ ҷой намешавад (аз ҳад гузашт)
+msg_expected_a_whole_number_got	Адади бутун интизор буд, омад {value}
+msg_could_not_build_bill_image	тасвири ҳисобро сохтан нашуд
+msg_these_books_were_written_by	Ин дафтарҳоро Khaynjo-и навтар навиштааст (нақша {from}). Барои кушодан он версияро насб кунед — ин сохт танҳо нақшаи {SCHEMA_VERSION} ва кӯҳнатарро мекушояд. Файлҳои шумо тағйир наёфтанд.
+msg_could_not_check_the_books	Санҷидани дафтарҳо нашуд: {e}
+msg_these_books_are_damaged_restore	Ин дафтарҳо вайрон шудаанд ({check}). Аз Танзимот → Нусха нусхаро барқарор кунед (ё .sqlite3-и солимро ба ҷузвдони нусхаҳо нусхабардорӣ кунед). Файл навсозӣ нашуд.
+msg_owner_pin_is_already_set	PIN-и Соҳиб аллакай гузошта шудааст
+msg_pin_must_be_4_12	PIN бояд 4–12 рақам бошад
+msg_owner_account_missing	Ҳисоби Соҳиб нест
+msg_no_pin_reset_is_pending	Ягон бозсозии PIN интизор нест
+msg_choose_a_pin_other_than	PIN-и ғайр аз 0000 интихоб кунед
+msg_pairing_code_missing	рамзи ҷуфтсозӣ нест
+msg_server_address_required	Суроғаи сервер лозим аст
+msg_server_id_missing	id-и сервер нест
+msg_opening_credit_is_only_during	Қарзи ибтидоӣ танҳо ҳангоми танзим ворид мешавад
+msg_only_the_owner_can_seed	Қарзи ибтидоиро танҳо Соҳиб ворид карда метавонад
+msg_opening_balance_must_be_0	Бақияи ибтидоӣ бояд > 0 бошад
+msg_table_name_required	Номи миз лозим аст
+msg_a_table_named_already_exists	Мизе бо номи {name} аллакай ҳаст
+msg_this_table_has_an_open	Дар ин миз фармоиши кушода ҳаст — аввал ҳисоб кунед, гузаронед ё озод кунед
+msg_product_not_found	Маҳсулот ёфт нашуд
+msg_no_printer_for_that_place	Барои он ҷой чопгар нест — дар дастгоҳи мағоза чопгар таъин кунед
+msg_kitchen_no_station_does_not	Ошхона (бе истгоҳ) чоп намекунад
+msg_enter_at_least_one_payment	Ақаллан як маблағи пардохтро ворид кунед
+msg_do_not_nest_mixed_pay	Пардохти омехтаро дар дохили ҳамдигар нагузоред
+msg_use_cash_upi_card_and	Нақд, UPI, Корт ва/ё Қарз-ро истифода баред
+msg_each_tender_can_appear_only	Ҳар усули пардохт танҳо як бор омада метавонад
+msg_pick_a_customer_for_the	Барои қисми Қарз мизоҷ интихоб кунед
+msg_payment_parts_must_equal_bill	Қисмҳои пардохт ({sum}) бояд ба ҳисоб ({charged}) баробар бошанд
+msg_a_0_bill_needs_one	Ҳисоби ₹0 як усули пардохтро бо ₹0 лозим дорад
+msg_each_payment_amount_must_be	Ҳар маблағи пардохт бояд > 0 бошад
+msg_expense_must_be_0	Хароҷот бояд > 0 бошад
+msg_not_allowed_to_log_expenses	Иҷозати сабти хароҷот нест
+msg_say_how_the_expense_was	Нишон диҳед, ки хароҷот чӣ тавр пардохт шуд
+msg_payment_parts_must_equal_the	Қисмҳои пардохт ({sum}) бояд ба хароҷот ({amount_paise}) баробар бошанд
+msg_each_part_must_be_0	Ҳар қисм бояд > 0 бошад ва бо нақд, бонк, UPI/rail ё корт пардохт шавад
+msg_amount_must_be_0	Маблағ бояд > 0 бошад
+msg_not_allowed_to_post_bank	Иҷозати сабти ҳаракатҳои бонкӣ нест
+msg_bank_movement_not_found	Ҳаракати бонкӣ ёфт нашуд
+msg_unknown_language	Забони номаълум
+msg_unknown_country_code	Рамзи номаълуми кишвар "{code}"
+msg_tax_rate_name_required	Номи меъёри андоз лозим аст
+msg_tax_rate_must_be_between	Меъёри андоз бояд аз 0% то 100% бошад
+msg_tax_rate_not_found	Меъёри андоз ёфт нашуд
+msg_no_tax_rate_named_type	Меъёри андоз бо номи "{typed}" нест — ном ё фоиз нависед
+msg_tax_must_be_between_0	Андоз % бояд аз 0 то 100 бошад
+msg_only_the_owner_can_change	Қуттиҳои иловагиро танҳо Соҳиб тағйир дода метавонад
+msg_only_the_owner_can_change_2	Фурӯшҳои бо арзиши сифрро танҳо Соҳиб тағйир дода метавонад
+msg_period_must_be_1_90	Давра бояд 1–90 рӯз бошад
+msg_show_between_1_and_100	Аз 1 то 100 мол нишон диҳед
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png ё webp истифода баред (ҳамчун WebP нигоҳ дошта мешавад)
+msg_business_name_required	Номи тиҷорат лозим аст
+msg_active_branch_missing	Филиали фаъол нест
+msg_branch_name_required	Номи филиал лозим аст
+msg_branch_name_already_used	Номи филиал аллакай истифода шудааст
+msg_category_not_found	Категория ёфт нашуд
+msg_category_name_required	Номи категория лозим аст
+msg_station_name_required	Номи истгоҳ лозим аст
+msg_a_kitchen_station_named_already	Истгоҳи ошхона бо номи {name} аллакай ҳаст
+msg_station_required	Истгоҳ лозим аст
+msg_stock_change_must_not_be	Тағйири захира сифр буда наметавонад
+msg_not_enough_stock_for_on	Захира барои {item} кофӣ нест: дар даст {on_hand}
+msg_purchase_needs_at_least_one	Харид ақаллан як мол лозим дорад
+msg_on_account_purchase_needs_a	Хариди насия тарафи таъминкунанда лозим дорад
+msg_supplier_party_not_found	Тарафи таъминкунанда ёфт нашуд
+msg_purchase_quantity_must_be_0	Миқдори харид бояд > 0 бошад
+msg_unit_cost_cannot_be_negative	Арзиши воҳид манфӣ буда наметавонад
+msg_product_not_found_2	Маҳсулот ёфт нашуд: {product_id}
+msg_type_delete_cloud_to_wipe	Барои пок кардани нусхаи абрӣ низ DELETE CLOUD нависед
+msg_snapshot_has_no_branch_id	Дар акс id-и филиал нест
+msg_that_snapshot_is_from_this	Ин акс аз филиали худи ин дастгоҳ аст
+msg_type_the_variants_e_g	Вариантҳоро нависед, мас. Ним=120, Пурра=200
+msg_note_text_required	Матни ёддошт лозим аст
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png ё webp истифода баред
+msg_use_pdf_or_txt	pdf ё txt истифода баред
+msg_unknown_attachment_entity	Объекти номаълуми замима
+msg_no_file_on_this_attachment	Дар ин замима файл нест
+msg_credit_limit_exceeded_outstanding_limit	Ҳадди қарз гузашт: қарздорӣ {owed} / ҳад {limit} (пайса)
+msg_not_enough_stock_for_on_2	Захира барои {item} кофӣ нест: дар даст {on_hand}, дар ҳисоб {qty}
+msg_voucher_balance_changed_clear_redeem	Бақияи ваучер тағйир ёфт — истифодаро тоза карда, боз кӯшиш кунед
+msg_split_parts_must_equal_bill	Қисмҳои тақсим ({sum}) бояд ба ҳисоб ({total_paise}) баробар бошанд
+msg_amend_reason_required	Сабаби ислоҳ лозим аст
+msg_only_completed_sales_can_be	Танҳо фурӯшҳои анҷомёфтаро ислоҳ кардан мумкин аст
+msg_sale_not_found_or_not	Фурӯш ёфт нашуд ё ислоҳшаванда нест
+msg_not_allowed_to_void	Иҷозати бекор кардан нест
+msg_void_reason_required	Сабаби бекор кардан лозим аст
+msg_sale_not_found_or_already	Фурӯш ёфт нашуд ё аллакай бекор шудааст
+msg_not_allowed_to_undo	Иҷозати баргардонидан нест
+msg_sale_already_voided	Фурӯш аллакай бекор шудааст
+msg_too_late_to_undo_void	Барои баргардонидан дер шуд — ба ҷои ин фурӯшро аз Дафтари рӯз бекор кунед
+msg_only_the_seller_can_undo	Ин фурӯшро танҳо фурӯшанда баргардонида метавонад
+msg_not_allowed_to_refund	Иҷозати баргардонидани пул нест
+msg_refund_reason_required	Сабаби баргардонидани пул лозим аст
+msg_sale_not_found_or_not_2	Фурӯш ёфт нашуд ё пули он баргардонида намешавад
+msg_only_the_owner_can_forget	Дастгоҳи ҷуфтшударо танҳо Соҳиб фаромӯш карда метавонад
+msg_only_the_owner_can_change_3	Рамзи ҷуфтсозиро танҳо Соҳиб тағйир дода метавонад
+msg_the_two_pins_do_not	Ду PIN мувофиқ нестанд
+msg_emergency_pin_must_be_4	PIN-и фавқулодда бояд 4–12 рақам бошад
+msg_choose_a_pin_that_is	PIN-еро интихоб кунед, ки PIN-и кушодани касе нест (аз ҷумла аз шумо)
+msg_choose_a_pin_that_is_2	PIN-еро интихоб кунед, ки пароли воридшавии касе нест
+msg_emergency_server_login_needs_a	Воридшавии фавқулоддаи сервер номи корбар ё email лозим дорад
+msg_the_two_passwords_do_not	Ду парол мувофиқ нестанд
+msg_emergency_server_password_must_be	Пароли фавқулоддаи сервер бояд ақаллан 6 аломат бошад
+msg_choose_a_password_that_is	Паролеро интихоб кунед, ки пароли воридшавии касе нест
+msg_choose_a_password_that_is_2	Паролеро интихоб кунед, ки PIN-и кушодани касе нест
+msg_choose_a_username_that_is	Номи корбареро интихоб кунед, ки логини ягон корманд нест
+msg_choose_a_username_that_is_2	Номи корбареро интихоб кунед, ки email-и абрии муқаррарии шумо нест
+msg_pick_staff_not_owner_for	Барои ин роҳи кушодан Корманд-ро интихоб кунед, на Соҳиб
+msg_owner_admin_or_manager_pin	Барои тасдиқи ин PIN-и Соҳиб, Маъмур ё Мудир лозим аст
+msg_that_pin_is_not_an	Ин PIN PIN-и Соҳиб, Маъмур ё Мудир нест
+msg_could_not_allocate_a_free	Номи корбари озодро ҷудо кардан нашуд
+msg_staff_name_required	Номи корманд лозим аст
+msg_username_required	Номи корбар лозим аст
+msg_username_is_already_used_pick	Номи корбар "{login_id}" аллакай истифода шудааст — дигареро интихоб кунед
+msg_not_allowed_to_manage_team	Иҷозати идораи даста нест
+msg_cannot_create_or_assign_owner	Соҳибро бо ин роҳ сохтан ё таъин кардан мумкин нест
+msg_cannot_give_a_job_above	Вазифаи аз вазифаи худатон баландтарро дода наметавонед
+msg_cannot_grant_screens_you_do	Экранҳоеро, ки худатон надоред, дода наметавонед
+msg_cannot_grant_rights_you_do	Ҳуқуқҳоеро, ки худатон надоред, дода наметавонед
+msg_cannot_change_owner_this_way	Соҳибро бо ин роҳ тағйир додан мумкин нест
+msg_only_the_owner_can_change_4	Касеро, ки вазифааш аз шумо баландтар аст, танҳо Соҳиб тағйир дода метавонад
+msg_staff_not_found	Корманд ёфт нашуд
+msg_cannot_change_owner_permissions_this	Иҷозатҳои Соҳибро бо ин роҳ тағйир додан мумкин нест
+msg_staff_not_found_or_is	Корманд ёфт нашуд ё Соҳиб аст
+msg_cannot_change_owner_login_this	Воридшавии Соҳибро бо ин роҳ тағйир додан мумкин нест
+msg_password_must_be_at_least	Парол бояд ақаллан 4 аломат бошад
+msg_only_the_user_can_change	Пароли худро танҳо худи корбар тағйир дода метавонад
+msg_only_you_can_change_your	PIN-и худро танҳо шумо тағйир дода метавонед
+msg_only_they_can_change_their	PIN-и худро танҳо худашон тағйир дода метавонанд
+msg_cannot_deactivate_yourself	Худатонро ғайрифаъол карда наметавонед
+msg_table_is_already_in_use	Миз аллакай банд аст
+msg_table_is_not_running	Миз фаъол нест
+msg_this_table_has_an_open_2	Дар ин миз ҳисоби кушода ҳаст — аввал пардохтро сабт кунед, баъд миз озод мешавад
+msg_not_allowed_for_kitchen	Барои ошхона иҷозат нест
+msg_ticket_already_finished	Варақа аллакай анҷом ёфтааст
+msg_only_a_finished_ticket_can	Танҳо варақаи анҷомёфтаро баргардонидан мумкин аст
+msg_that_ticket_is_too_old	Он варақа барои баргардонидан хеле кӯҳна аст
+msg_cannot_recall_this_ticket	Ин варақаро баргардонидан мумкин нест
+msg_scheme_name_required	Номи барнома лозим аст
+msg_party_name_required	Номи тараф лозим аст
+msg_has_a_debtor_advance_balance	{name} бақияи қарздор/пешпардохт дорад — пеш аз нест кардан онро пӯшонед ё ҳисоб кунед
+msg_has_a_creditor_ap_balance	{name} бақияи кредитор (AP) дорад — пеш аз нест кардан онро пардохт кунед ё ҳисоб кунед
+msg_not_allowed_to_collect_credit	Иҷозати ситонидани қарз нест
+msg_use_cash_upi_rail_or	Нақд, UPI/rail ё Корт-ро истифода баред
+msg_only_owner_manager_can_write	Қарзро танҳо Соҳиб/Мудир аз ҳисоб бароварда метавонад
+msg_nothing_to_write_off_balance	Чизе барои аз ҳисоб баровардан нест — бақия аллакай сифр аст
+msg_write_off_needs_a_reason	Аз ҳисоб баровардан сабаб лозим дорад
+msg_nothing_payable_for_this_party	Барои ин тараф чизи пардохтшаванда нест
+msg_only_owner_manager_can_write_2	Пардохтаниҳоро танҳо Соҳиб/Мудир аз ҳисоб бароварда метавонад
+msg_nothing_to_write_off	Чизе барои аз ҳисоб баровардан нест
+msg_only_the_owner_can_change_5	Кадом воҳидҳо дар интихобкунакҳо пайдо шаванд, танҳо Соҳиб тағйир дода метавонад
+msg_unknown_unit	Воҳиди номаълум '{code}'
+msg_unit_code_and_name_required	Рамз ва номи воҳид лозим аст
+msg_is_a_currency_not_a	'{code}' асъор аст, на воҳиди ченак — пул ҳеҷ гоҳ мисли вазн ё дарозӣ табдил дода намешавад
+msg_need_two_different_unit_codes	Ду рамзи гуногуни воҳид лозим аст
+msg_conversion_factor_must_be_0	Зариби табдил бояд > 0 бошад
+msg_unit_does_not_exist_add	Воҳиди '{code}' вуҷуд надорад — аввал воҳидро илова кунед
+msg_is_a_standard_unit_its	'{from_code}' воҳиди стандартӣ аст — табдилҳояш собит ва худкоранд. Ба ҷои ин воҳиди дигарро муайян кунед (мас. 1 халта = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a})-ро ба {to_code} ({b}) пайвастан мумкин нест — намудҳои гуногуни ченак
+msg_that_would_make_a_loop	Ин ҳалқа месозад — '{to_code}' аллакай ба '{from_code}' бармегардад
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family})-ро ба {to_code} ({to_family}) табдил додан мумкин нест — намудҳои гуногуни ченак
+msg_converted_quantity_is_too_large	Миқдори табдилшуда хеле калон аст
+msg_could_not_write_the_backup	Нусхаро ба {path} навиштан нашуд: {e}
+msg_could_not_copy_the_backup	Нусхаро ба {path} нусхабардорӣ кардан нашуд: {e}
+msg_no_backup_at	Дар {path} нусха нест
+msg_could_not_restore_the_books	Барқарор нашуд — дафтарҳо банд буданд; боз кӯшиш кунед
+msg_not_enough_stock_for_on_3	Захира барои {name} кофӣ нест: дар даст {on_hand}, ислоҳ {qty} лозим дорад
+msg_is_damaged_pick_another_backup	{file} вайрон аст ({check}) — нусхаи дигарро интихоб кунед
+msg_is_another_app_s_backup	{file} нусхаи барномаи дигар аст, на ин дафтарҳо
+msg_was_made_by_a_newer	{file}-ро Khaynjo-и навтар сохтааст (нақша {n}); ин сохт то нақшаи {SCHEMA_VERSION} мекушояд
+msg_bad_counter_draft	Сиёҳнависи нодурусти пештахта: {e}
+msg_no_open_counter_draft_with	Бо ин id сиёҳнависи кушодаи пештахта нест
+msg_nothing_to_park_add_items	Чизе барои нигоҳ доштан нест — ба сабад мол илова кунед
+msg_that_counter_draft_is_no	Он сиёҳнависи пештахта дигар кушода нест
+msg_waitlist_entry_not_found_or	Сабт дар рӯйхати интизорӣ ёфт нашуд ё аллакай нишонда шудааст
+msg_waitlist_entry_not_found	Сабт дар рӯйхати интизорӣ ёфт нашуд
+msg_only_unsent_lines_can_change	Танҳо сатрҳои нафиристода ошхонаро иваз карда метавонанд
+msg_no_open_order_on_that	Дар он миз фармоиши кушода нест
+msg_no_open_bill	Ҳисоби кушода нест
+msg_need_at_least_as_many	Барои баробар тақсим кардан ақаллан ба шумораи меҳмонон мол лозим аст
+msg_assign_seat_numbers_on_at	Аввал ба ақаллан ду гурӯҳи мол рақами ҷой таъин кунед
+msg_no_items_in_that_category	Дар он категория мол нест
+msg_price_cannot_be_negative	Нарх манфӣ буда наметавонад
+msg_give_a_percent_or_a	Фоиз ё маблағи муайян диҳед
+msg_top_up_must_be_positive	Пуркунӣ бояд мусбат бошад
+msg_spend_must_be_positive	Харҷ бояд мусбат бошад
+msg_wallet_has_only	Дар ҳамён танҳо {amount} ҳаст
+msg_voucher_code_required	Рамзи ваучер лозим аст
+msg_voucher_amount_must_be_positive	Маблағи ваучер бояд мусбат бошад
+msg_voucher_not_found	Ваучер ёфт нашуд
+msg_wrong_pin	PIN нодуруст
+msg_is_already_clocked_in	{name} аллакай ба кор омадааст
+msg_is_not_clocked_in	{name} ба кор наомадааст
+msg_add_at_least_one_line	Ақаллан як сатр илова кунед
+msg_purchase_order_not_found	Фармоиши харид ёфт нашуд
+msg_po_already_received_or_cancelled	Фармоиши харид аллакай қабул ё бекор шудааст
+msg_unknown_product	Маҳсулоти номаълум {pid}
+msg_no_lines_to_transfer	Сатре барои интиқол нест
+msg_bad_transfer_file	Файли нодурусти интиқол: {e}
+msg_bad_aggregator_file	Файли нодурусти агрегатор: {e}
+msg_at_most_dishes_at_a	Дар як вақт на бештар аз {GUEST_ORDER_MAX_ITEMS} таом
+msg_no_owner_on_books	Дар дафтарҳо соҳиб нест
+msg_that_dish_is_not_on	Ин таом дар менюи меҳмонон нест — чизе илова нашуд
+msg_type_a_message_first	Аввал паём нависед
+msg_channel_must_be_sms_or	Канал бояд sms ё whatsapp бошад
+msg_is_not_a_quantity	"{value}" миқдор нест
+msg_must_be_more_than_0	"{value}" бояд аз 0 зиёд бошад
+msg_write_as_item_quantity_e	"{part}"-ро ҳамчун Мол=миқдор нависед, мас. Биринҷ=0.2
+msg_reorder_level_can_t_be	Сатҳи фармоиши такрорӣ манфӣ буда наметавонад
+msg_missing_kot_id	Id-и KOT нест
+msg_unknown_kot	KOT-и номаълум: {id}
+msg_use_numbers_like_1_to	Рақамҳоро монанди 1 то 20 истифода баред
+msg_add_at_most_200_tables	Дар як вақт на бештар аз 200 миз илова кунед
+msg_stock_move_missing_id	Дар stock.move id нест
+msg_stock_ran_out_while_charging	Ҳангоми ҳисоб кардани {product_id} захира тамом шуд
+msg_read	Хондан {path}: {e}
+msg_write	Навиштан {path}: {e}
+msg_only_the_owner_can_export	Мағозаро ҳамчун қолаб танҳо Соҳиб содир карда метавонад
+msg_is_not_empty	{path} холӣ нест
+msg_scheme_names_an_item_that	Барномаи {scheme} молеро номбар мекунад, ки дигар дар меню нест
+msg_no_usable_template_json_in	Дар {path} template.json-и корношоям нест: {e}
+msg_tax_rate_must_be_between_2	Меъёри андоз {name}: бояд аз 0% то 100% бошад
+msg_recipe_names_not_in_this	{dish}: дастурпухт {item}-ро номбар мекунад — дар ин қолаб нест
+msg_scheme_no_item_named	Барномаи {scheme}: моле бо номи {name} нест
+msg_shop_logo	Тамғаи мағоза: {e}
+msg_unknown_staff_role	Нақши номаълуми корманд '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip-и номаълум '{other}' дар shop_defaults.json
+msg_write_thumb	Навиштани тасвирчаи хурд: {e}
+msg_type_the_amount_first	Аввал маблағро нависед
+msg_only_one_way_can_be	Танҳо як усулро холӣ гузоштан мумкин аст (боқимондаро мегирад)
+msg_each_way_needs_an_amount	Ҳар усул маблағи аз сифр зиёд лозим дорад
+msg_the_other_ways_already_cover	Усулҳои дигар маблағро аллакай пӯшониданд — холиашро тоза кунед
+msg_the_ways_add_up_to	Ҷамъи усулҳо {:.2} аст, на {:.2}
 msg_no_table_named	Мизе бо номи «{name}» нест
 msg_cancelled_no_slip	{item} бекор шуд — дар экрани «Ошхона»; чопи худкори KOT хомӯш аст, бинобар ин варақаи бекоркунӣ нест
 msg_cancelled_slip	{item} бекор шуд — ошхона варақаи бекоркунӣ мегирад

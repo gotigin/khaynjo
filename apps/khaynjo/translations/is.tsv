@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — fyrir eldhúsmiða er betra að no
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} þarf hráa CUPS-prentröð (raw), eða notaðu host:9100
 msg_set_your_price_then_add	{name} — settu þitt verð, síðan «Bæta við valmyndaratriði»
 msg_did_not_take_the_whole	{what} tók ekki við öllum miðanum
+msg_empty_file	Tóm skrá
+msg_unknown_guest_list	Óþekktur gestalisti '{other}'
+msg_party_not_found	Aðili fannst ekki
+msg_unknown_menu_template	Óþekkt matseðilssniðmát '{template_id}'
+msg_csv_must_be_utf_8	CSV verður að vera UTF-8 texti
+msg_unknown_bank_movement	Óþekkt bankafærsla
+msg_branch_not_found	Útibú fannst ekki
+msg_only_owner_or_admin_can	Aðeins eigandi eða Admin getur hreinsað söguna
+msg_that_item_is_no_longer	Þessi vara er ekki lengur í «Vörur»
+msg_private_code_must_be_digits	Einkakóðinn verður að vera {PRIVATE_CODE_LEN} tölustafir
+msg_private_code_must_be_digits_2	Einkakóðinn má aðeins innihalda tölustafi
+msg_unsupported_catalogue_index_schema_want	Óstutt skema vörulistayfirlits {n} (þarf {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Óstutt skema vörulistalýsingar {n} (þarf {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Auðkenni vantar í vörulistalýsingu
+msg_catalogue_manifest_missing_title	Titil vantar í vörulistalýsingu
+msg_template_id_required	Auðkenni sniðmáts vantar
+msg_unsafe_catalogue_path	Óörugg slóð í vörulista '{rel}'
+msg_download_state	staða niðurhals: {e}
+msg_checksum_mismatch	Gátsumma stemmir ekki: {rel}
+msg_unsupported_items_index_schema_want	Óstutt skema vöruyfirlits {n} (þarf {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Hillupakkar eru aðeins opinberir
+msg_stub_template	bráðabirgðasniðmát: {e}
+msg_catalogue_manifest_missing_template	Sniðmát vantar í vörulistalýsingu
+msg_template_checksum_mismatch	Gátsumma sniðmáts stemmir ekki
+msg_no_template_json_in	Ekkert template.json í {path}
+msg_currency_scale_overflow	Yfirflæði í gjaldmiðilskvarða
+msg_amount_overflow	Upphæð of stór (yfirflæði)
+msg_money_overflow	Fjárhæð of stór (yfirflæði)
+msg_bad_modifier_price_for	Ógilt verð á viðbót fyrir '{name}'
+msg_modifier_price_cannot_be_negative	Verð á viðbót má ekki vera neikvætt
+msg_option_group_needs_a_name	Valkostahópur þarf nafn (t.d. Size*: Small=199 eða Toppings+3: …)
+msg_bad_max_after_in_use	Ógilt hámark á eftir + í '{raw}' — notaðu Toppings+3:
+msg_add_on_max_is_at	Hámark viðbóta er 20
+msg_bad_schedule_price_in	Ógilt tímaverð í '{part}'
+msg_schedule_price_cannot_be_negative	Tímaverð má ekki vera neikvætt
+msg_schedule_window_needs_a_time	Tímagluggi þarf tímabil
+msg_schedule_needs_hh_mm_hh	Tímaáætlun þarf HH:MM-HH:MM í '{part}'
+msg_time_range_needs_hh_mm	Tímabil þarf HH:MM-HH:MM, fékk '{s}'
+msg_bad_time_want_hh_mm	Ógildur tími '{s}' (þarf HH:MM)
+msg_bad_day	Ógildur dagur '{a}'
+msg_not_a_branch_snapshot	Ekki skyndimynd af útibúi: {e}
+msg_not_a_plain_http_s	ekki einfalt http(s)-vistfang
+msg_a_development_build_talks_only	þróunarútgáfa talar aðeins við þessa tölvu eða staðarnetið, ekki við {host}
+msg_a_release_build_talks_to	útgáfuútgáfa talar við framleiðsluþjón aðeins yfir https
+msg_a_release_build_never_talks	útgáfuútgáfa talar aldrei við staðbundið vistfang eða staðarnetsvistfang ({host})
+msg_type_a_range_like_d1	Sláðu inn bil eins og D1-D20
+msg_quantity_required	Magn vantar
+msg_quantity_must_be_a_number	Magn verður að vera tala
+msg_amount_required	Upphæð vantar
+msg_invalid_amount	Ógild upphæð
+msg_too_many_decimal_places	Of margir aukastafir
+msg_invalid_percent	Ógilt prósentugildi
+msg_percent_must_be_between_0	Prósenta verður að vera á milli 0 og 100
+msg_this_template_is_for_not	Þetta sniðmát er fyrir {app}, ekki Khaynjo
+msg_this_template_needs_a_newer	Þetta sniðmát þarf nýrri Khaynjo — uppfærðu forritið fyrst
+msg_windows_did_not_allow_it	Windows leyfði það ekki (stjórnandabeiðninni var hafnað)
+msg_the_firewall_rule_was_not	Eldveggsreglunni var ekki bætt við — spurðu þann sem sér um stjórnandaaðgang þessarar tölvu
+msg_no_admin_prompt_on_this	Engin stjórnandabeiðni á þessari tölvu (pkexec: {e}) — opnaðu TCP {DEFAULT_PORT} og UDP {DISCOVERY_PORT} í eldvegg hennar
+msg_the_firewall_still_blocks_tcp	Eldveggurinn lokar enn á TCP {DEFAULT_PORT} — opnaðu hana í stillingum eldveggsins
+msg_could_not_free_port_for	Tókst ekki að losa gátt {DEFAULT_PORT} fyrir þessa búð — endurræstu forritið
+msg_shop_lan_is_starting_tap	Staðarnet búðarinnar er að ræsa — pikkaðu aftur á «Leyfa auka kassa»
+msg_port_is_busy_close_the	Gátt {DEFAULT_PORT} er upptekin — lokaðu hinu búðarforritinu á þessari tölvu og svo aftur «Leyfa auka kassa» ({e})
+msg_every_sent_dish_is_skipped	Öllum sendum réttum er sleppt — pikkaðu á «Á prenti» á þeim sem á að endurprenta
+msg_missing_kot_id_send_a	Auðkenni KOT vantar — sendu fyrst KOT og prentaðu svo aftur
+msg_kot_has_no_dishes_to	KOT {kot_no} hefur enga rétti til að prenta
+msg_not_allowed_to_reprint_kitchen	Engin heimild til að endurprenta fyrir eldhús: {name}
+msg_no_cancelled_dishes_on_this	Engir afpantaðir réttir í þessari pöntun
+msg_not_allowed_to_print_kitchen	Engin heimild til að prenta fyrir eldhús: {name}
+msg_connection_closed_before_the_request	tengingu var lokað áður en beiðninni lauk
+msg_customer_not_found_pick_an	Viðskiptavinur fannst ekki — veldu aðila sem er til
+msg_customer_required	Viðskiptavin vantar
+msg_bad_pay_method	ógild greiðsluleið
+msg_table_not_found_2	borð fannst ekki
+msg_needs_a_customer	{what} þarf viðskiptavin
+msg_multi_tender_sale_must_use	Sala með mörgum greiðsluleiðum verður að nota skipta greiðslu
+msg_amount_does_not_fit_in	Upphæðin {value} kemst ekki í 64-bita heiltölu (yfirflæði)
+msg_expected_a_whole_number_got	Átti von á heiltölu, fékk {value}
+msg_could_not_build_bill_image	tókst ekki að búa til mynd af reikningi
+msg_these_books_were_written_by	Þetta bókhald var skrifað af nýrri Khaynjo (skema {from}). Settu þá útgáfu upp til að opna það — þessi útgáfa opnar aðeins skema {SCHEMA_VERSION} og eldri. Skránum þínum var ekki breytt.
+msg_could_not_check_the_books	Tókst ekki að athuga bókhaldið: {e}
+msg_these_books_are_damaged_restore	Þetta bókhald er skemmt ({check}). Endurheimtu afrit úr Stillingar → «Afrita og endurheimta» (eða afritaðu heila .sqlite3 í afritamöppuna). Skráin var ekki uppfærð.
+msg_owner_pin_is_already_set	PIN eiganda er þegar stillt
+msg_pin_must_be_4_12	PIN verður að vera 4–12 tölustafir
+msg_owner_account_missing	Aðgang eiganda vantar
+msg_no_pin_reset_is_pending	Engin PIN-endurstilling bíður
+msg_choose_a_pin_other_than	Veldu annað PIN en 0000
+msg_pairing_code_missing	pörunarkóða vantar
+msg_server_address_required	Vistfang netþjóns vantar
+msg_server_id_missing	auðkenni netþjóns vantar
+msg_opening_credit_is_only_during	Upphafsinneign er aðeins skráð við uppsetningu
+msg_only_the_owner_can_seed	Aðeins eigandinn getur skráð upphafsinneign
+msg_opening_balance_must_be_0	Upphafsstaða verður að vera > 0
+msg_table_name_required	Nafn borðs vantar
+msg_a_table_named_already_exists	Borð sem heitir {name} er þegar til
+msg_this_table_has_an_open	Þetta borð er með opna pöntun — gerðu reikning, færðu hana eða losaðu borðið fyrst
+msg_product_not_found	Vara fannst ekki
+msg_no_printer_for_that_place	Enginn prentari fyrir þann stað — úthlutaðu einum á tæki búðarinnar
+msg_kitchen_no_station_does_not	«Eldhús (engin stöð)» prentar ekki
+msg_enter_at_least_one_payment	Sláðu inn að minnsta kosti eina greiðsluupphæð
+msg_do_not_nest_mixed_pay	Ekki setja blandaða greiðslu inn í blandaða greiðslu
+msg_use_cash_upi_card_and	Notaðu Reiðufé, UPI, Kort og/eða Á reikning
+msg_each_tender_can_appear_only	Hver greiðsluleið má aðeins koma fyrir einu sinni
+msg_pick_a_customer_for_the	Veldu viðskiptavin fyrir hlutann «Á reikning»
+msg_payment_parts_must_equal_bill	Greiðsluhlutar ({sum}) verða að jafngilda reikningi ({charged})
+msg_a_0_bill_needs_one	Reikningur upp á ₹0 þarf eina greiðsluleið upp á ₹0
+msg_each_payment_amount_must_be	Hver greiðsluupphæð verður að vera > 0
+msg_expense_must_be_0	Kostnaður verður að vera > 0
+msg_not_allowed_to_log_expenses	Engin heimild til að skrá kostnað
+msg_say_how_the_expense_was	Tilgreindu hvernig kostnaðurinn var greiddur
+msg_payment_parts_must_equal_the	Greiðsluhlutar ({sum}) verða að jafngilda kostnaðinum ({amount_paise})
+msg_each_part_must_be_0	Hver hluti verður að vera > 0, greiddur með reiðufé, banka, UPI/rail eða korti
+msg_amount_must_be_0	Upphæð verður að vera > 0
+msg_not_allowed_to_post_bank	Engin heimild til að skrá bankafærslur
+msg_bank_movement_not_found	Bankafærsla fannst ekki
+msg_unknown_language	Óþekkt tungumál
+msg_unknown_country_code	Óþekktur landskóði "{code}"
+msg_tax_rate_name_required	Nafn skattþreps vantar
+msg_tax_rate_must_be_between	Skattþrep verður að vera á milli 0% og 100%
+msg_tax_rate_not_found	Skattþrep fannst ekki
+msg_no_tax_rate_named_type	Ekkert skattþrep heitir "{typed}" — sláðu inn nafn eða prósentu
+msg_tax_must_be_between_0	Skattur % verður að vera á milli 0 og 100
+msg_only_the_owner_can_change	Aðeins eigandinn getur breytt auka kössum
+msg_only_the_owner_can_change_2	Aðeins eigandinn getur breytt sölu að núllvirði
+msg_period_must_be_1_90	Tímabil verður að vera 1–90 dagar
+msg_show_between_1_and_100	Sýndu á milli 1 og 100 vörur
+msg_use_jpg_jpeg_png_or	Notaðu jpg, jpeg, png eða webp (vistað sem WebP)
+msg_business_name_required	Nafn fyrirtækis vantar
+msg_active_branch_missing	Virkt útibú vantar
+msg_branch_name_required	Nafn útibús vantar
+msg_branch_name_already_used	Nafn útibús er þegar í notkun
+msg_category_not_found	Flokkur fannst ekki
+msg_category_name_required	Nafn flokks vantar
+msg_station_name_required	Nafn stöðvar vantar
+msg_a_kitchen_station_named_already	Eldhússtöð sem heitir {name} er þegar til
+msg_station_required	Stöð vantar
+msg_stock_change_must_not_be	Birgðabreyting má ekki vera núll
+msg_not_enough_stock_for_on	Ekki nægar birgðir af {item}: {on_hand} til á lager
+msg_purchase_needs_at_least_one	Innkaup þurfa að minnsta kosti eina vöru
+msg_on_account_purchase_needs_a	Innkaup í reikning þurfa birgja sem aðila
+msg_supplier_party_not_found	Birgir fannst ekki
+msg_purchase_quantity_must_be_0	Innkaupamagn verður að vera > 0
+msg_unit_cost_cannot_be_negative	Einingarkostnaður má ekki vera neikvæður
+msg_product_not_found_2	Vara fannst ekki: {product_id}
+msg_type_delete_cloud_to_wipe	Sláðu inn DELETE CLOUD til að eyða líka afritinu í skýinu
+msg_snapshot_has_no_branch_id	Skyndimyndin hefur ekkert auðkenni útibús
+msg_that_snapshot_is_from_this	Þessi skyndimynd er úr útibúi þessa tækis sjálfs
+msg_type_the_variants_e_g	Sláðu inn afbrigðin, t.d. Half=120, Full=200
+msg_note_text_required	Texta athugasemdar vantar
+msg_use_jpg_jpeg_png_or_2	Notaðu jpg, jpeg, png eða webp
+msg_use_pdf_or_txt	Notaðu pdf eða txt
+msg_unknown_attachment_entity	Óþekkt eining fyrir viðhengi
+msg_no_file_on_this_attachment	Engin skrá í þessu viðhengi
+msg_credit_limit_exceeded_outstanding_limit	Lánsheimild farið fram úr: útistandandi {owed} / heimild {limit} (paise)
+msg_not_enough_stock_for_on_2	Ekki nægar birgðir af {item}: {on_hand} til á lager, {qty} á reikningnum
+msg_voucher_balance_changed_clear_redeem	Inneign gjafabréfs breyttist — hreinsaðu innlausnina og reyndu aftur
+msg_split_parts_must_equal_bill	Skiptir hlutar ({sum}) verða að jafngilda reikningi ({total_paise})
+msg_amend_reason_required	Ástæðu breytingar vantar
+msg_only_completed_sales_can_be	Aðeins er hægt að breyta kláraðri sölu
+msg_sale_not_found_or_not	Sala fannst ekki eða er ekki hægt að breyta henni
+msg_not_allowed_to_void	Engin heimild til að ógilda
+msg_void_reason_required	Ástæðu ógildingar vantar
+msg_sale_not_found_or_already	Sala fannst ekki eða er þegar ógild
+msg_not_allowed_to_undo	Engin heimild til að afturkalla
+msg_sale_already_voided	Salan er þegar ógild
+msg_too_late_to_undo_void	Of seint að afturkalla — ógiltu söluna í «Dagbók» í staðinn
+msg_only_the_seller_can_undo	Aðeins sá sem seldi getur afturkallað þessa sölu
+msg_not_allowed_to_refund	Engin heimild til að endurgreiða
+msg_refund_reason_required	Ástæðu endurgreiðslu vantar
+msg_sale_not_found_or_not_2	Sala fannst ekki eða er ekki endurgreiðanleg
+msg_only_the_owner_can_forget	Aðeins eigandinn getur gleymt pöruðu tæki
+msg_only_the_owner_can_change_3	Aðeins eigandinn getur breytt pörunarkóðanum
+msg_the_two_pins_do_not	PIN-númerin tvö stemma ekki
+msg_emergency_pin_must_be_4	Neyðar-PIN verður að vera 4–12 tölustafir
+msg_choose_a_pin_that_is	Veldu PIN sem er ekki opnunar-PIN neins (þar með talið þitt)
+msg_choose_a_pin_that_is_2	Veldu PIN sem er ekki innskráningarlykilorð neins
+msg_emergency_server_login_needs_a	Neyðarinnskráning á netþjón þarf notandanafn eða netfang
+msg_the_two_passwords_do_not	Lykilorðin tvö stemma ekki
+msg_emergency_server_password_must_be	Neyðarlykilorð netþjóns verður að vera að minnsta kosti 6 stafir
+msg_choose_a_password_that_is	Veldu lykilorð sem er ekki innskráningarlykilorð neins
+msg_choose_a_password_that_is_2	Veldu lykilorð sem er ekki opnunar-PIN neins
+msg_choose_a_username_that_is	Veldu notandanafn sem er ekki innskráning neins starfsmanns
+msg_choose_a_username_that_is_2	Veldu notandanafn sem er ekki venjulega skýjanetfangið þitt
+msg_pick_staff_not_owner_for	Veldu «Starfsfólk», ekki «Eigandi», fyrir þessa opnunarleið
+msg_owner_admin_or_manager_pin	PIN eiganda, Admin eða framkvæmdastjóra þarf til að samþykkja þetta
+msg_that_pin_is_not_an	Þetta PIN tilheyrir ekki eiganda, Admin eða framkvæmdastjóra
+msg_could_not_allocate_a_free	Tókst ekki að úthluta lausu notandanafni
+msg_staff_name_required	Nafn starfsmanns vantar
+msg_username_required	Notandanafn vantar
+msg_username_is_already_used_pick	Notandanafnið "{login_id}" er þegar í notkun — veldu annað
+msg_not_allowed_to_manage_team	Engin heimild til að stjórna liðinu
+msg_cannot_create_or_assign_owner	Ekki er hægt að stofna eða úthluta eiganda á þennan hátt
+msg_cannot_give_a_job_above	Þú getur ekki gefið starf ofar þínu eigin
+msg_cannot_grant_screens_you_do	Þú getur ekki veitt aðgang að skjám sem þú hefur ekki
+msg_cannot_grant_rights_you_do	Þú getur ekki veitt réttindi sem þú hefur ekki
+msg_cannot_change_owner_this_way	Ekki er hægt að breyta eiganda á þennan hátt
+msg_only_the_owner_can_change_4	Aðeins eigandinn getur breytt einhverjum ofar þér í starfi
+msg_staff_not_found	Starfsmaður fannst ekki
+msg_cannot_change_owner_permissions_this	Ekki er hægt að breyta heimildum eiganda á þennan hátt
+msg_staff_not_found_or_is	Starfsmaður fannst ekki eða er eigandinn
+msg_cannot_change_owner_login_this	Ekki er hægt að breyta innskráningu eiganda á þennan hátt
+msg_password_must_be_at_least	Lykilorð verður að vera að minnsta kosti 4 stafir
+msg_only_the_user_can_change	Aðeins notandinn sjálfur getur breytt eigin lykilorði
+msg_only_you_can_change_your	Aðeins þú getur breytt þínu eigin PIN
+msg_only_they_can_change_their	Aðeins viðkomandi getur breytt sínu eigin PIN
+msg_cannot_deactivate_yourself	Þú getur ekki gert sjálfan þig óvirkan
+msg_table_is_already_in_use	Borðið er þegar í notkun
+msg_table_is_not_running	Borðið er ekki í gangi
+msg_this_table_has_an_open_2	Þetta borð er með opinn reikning — skráðu greiðsluna fyrst, þá losnar það
+msg_not_allowed_for_kitchen	Ekki leyft fyrir eldhús
+msg_ticket_already_finished	Miðinn er þegar kláraður
+msg_only_a_finished_ticket_can	Aðeins er hægt að kalla aftur kláraðan miða
+msg_that_ticket_is_too_old	Þessi miði er of gamall til að kalla aftur
+msg_cannot_recall_this_ticket	Ekki er hægt að kalla þennan miða aftur
+msg_scheme_name_required	Nafn tilboðs vantar
+msg_party_name_required	Nafn aðila vantar
+msg_has_a_debtor_advance_balance	{name} er með skuld/fyrirframgreiðslu — gerðu hana upp eða afskrifaðu áður en þú eyðir
+msg_has_a_creditor_ap_balance	{name} er með inneign sem lánardrottinn (viðskiptaskuld) — greiddu hana eða afskrifaðu áður en þú eyðir
+msg_not_allowed_to_collect_credit	Engin heimild til að innheimta skuldir
+msg_use_cash_upi_rail_or	Notaðu Reiðufé, UPI/rail eða Kort
+msg_only_owner_manager_can_write	Aðeins eigandi/framkvæmdastjóri getur afskrifað skuldir
+msg_nothing_to_write_off_balance	Ekkert að afskrifa — staðan er þegar á núlli
+msg_write_off_needs_a_reason	Afskrift þarf ástæðu
+msg_nothing_payable_for_this_party	Ekkert til greiðslu fyrir þennan aðila
+msg_only_owner_manager_can_write_2	Aðeins eigandi/framkvæmdastjóri getur afskrifað viðskiptaskuldir
+msg_nothing_to_write_off	Ekkert að afskrifa
+msg_only_the_owner_can_change_5	Aðeins eigandinn getur breytt því hvaða einingar birtast í valmyndum
+msg_unknown_unit	Óþekkt eining '{code}'
+msg_unit_code_and_name_required	Kóða og nafn einingar vantar
+msg_is_a_currency_not_a	'{code}' er gjaldmiðill, ekki mælieining — peningum er aldrei umbreytt eins og þyngd eða lengd
+msg_need_two_different_unit_codes	Þarf tvo ólíka einingakóða
+msg_conversion_factor_must_be_0	Umreikningsstuðull verður að vera > 0
+msg_unit_does_not_exist_add	Einingin '{code}' er ekki til — bættu einingunni við fyrst
+msg_is_a_standard_unit_its	'{from_code}' er stöðluð eining — umreikningar hennar eru fastir og sjálfvirkir. Skilgreindu hina eininguna í staðinn (t.d. 1 poki = 25 kg)
+msg_cannot_link_to_different_kinds	Ekki er hægt að tengja {from_code} ({a}) við {to_code} ({b}) — ólíkar tegundir mælinga
+msg_that_would_make_a_loop	Það myndi búa til hring — '{to_code}' leiðir þegar aftur til '{from_code}'
+msg_cannot_convert_to_different_kinds	Ekki er hægt að umreikna {from_code} ({from_family}) í {to_code} ({to_family}) — ólíkar tegundir mælinga
+msg_converted_quantity_is_too_large	Umreiknað magn er of stórt
+msg_could_not_write_the_backup	Tókst ekki að skrifa afritið í {path}: {e}
+msg_could_not_copy_the_backup	Tókst ekki að afrita öryggisafritið í {path}: {e}
+msg_no_backup_at	Ekkert afrit í {path}
+msg_could_not_restore_the_books	Tókst ekki að endurheimta — bókhaldið var upptekið; reyndu aftur
+msg_not_enough_stock_for_on_3	Ekki nægar birgðir af {name}: {on_hand} til á lager, breytingin þarf {qty}
+msg_is_damaged_pick_another_backup	{file} er skemmd ({check}) — veldu annað afrit
+msg_is_another_app_s_backup	{file} er afrit annars forrits, ekki þessa bókhalds
+msg_was_made_by_a_newer	{file} var búin til af nýrri Khaynjo (skema {n}); þessi útgáfa opnar upp að skema {SCHEMA_VERSION}
+msg_bad_counter_draft	Ógild afgreiðsludrög: {e}
+msg_no_open_counter_draft_with	Engin opin afgreiðsludrög með þessu auðkenni
+msg_nothing_to_park_add_items	Ekkert til að leggja til hliðar — bættu vörum í körfuna
+msg_that_counter_draft_is_no	Þessi afgreiðsludrög eru ekki lengur opin
+msg_waitlist_entry_not_found_or	Færsla á biðlista fannst ekki eða er þegar komin til sætis
+msg_waitlist_entry_not_found	Færsla á biðlista fannst ekki
+msg_only_unsent_lines_can_change	Aðeins ósendar línur geta skipt um eldhús
+msg_no_open_order_on_that	Engin opin pöntun á því borði
+msg_no_open_bill	Enginn opinn reikningur
+msg_need_at_least_as_many	Þarf að minnsta kosti jafnmargar vörur og gesti til að skipta jafnt
+msg_assign_seat_numbers_on_at	Úthlutaðu fyrst sætisnúmerum á að minnsta kosti tvo hópa af vörum
+msg_no_items_in_that_category	Engar vörur í þeim flokki
+msg_price_cannot_be_negative	Verð má ekki vera neikvætt
+msg_give_a_percent_or_a	Gefðu upp prósentu eða fasta upphæð
+msg_top_up_must_be_positive	Áfylling verður að vera jákvæð
+msg_spend_must_be_positive	Úttekt verður að vera jákvæð
+msg_wallet_has_only	Veskið hefur aðeins {amount}
+msg_voucher_code_required	Kóða gjafabréfs vantar
+msg_voucher_amount_must_be_positive	Upphæð gjafabréfs verður að vera jákvæð
+msg_voucher_not_found	Gjafabréf fannst ekki
+msg_wrong_pin	Rangt PIN
+msg_is_already_clocked_in	{name} er þegar skráð(ur) inn á vakt
+msg_is_not_clocked_in	{name} er ekki skráð(ur) inn á vakt
+msg_add_at_least_one_line	Bættu við að minnsta kosti einni línu
+msg_purchase_order_not_found	Innkaupapöntun fannst ekki
+msg_po_already_received_or_cancelled	Innkaupapöntun þegar móttekin eða afturkölluð
+msg_unknown_product	Óþekkt vara {pid}
+msg_no_lines_to_transfer	Engar línur til að flytja
+msg_bad_transfer_file	Ógild flutningsskrá: {e}
+msg_bad_aggregator_file	Ógild skrá frá pöntunarþjónustu: {e}
+msg_at_most_dishes_at_a	Í mesta lagi {GUEST_ORDER_MAX_ITEMS} réttir í einu
+msg_no_owner_on_books	Enginn eigandi í bókhaldinu
+msg_that_dish_is_not_on	Þessi réttur er ekki á gestamatseðlinum — engu var bætt við
+msg_type_a_message_first	Skrifaðu fyrst skilaboð
+msg_channel_must_be_sms_or	Rásin verður að vera sms eða whatsapp
+msg_is_not_a_quantity	"{value}" er ekki magn
+msg_must_be_more_than_0	"{value}" verður að vera meira en 0
+msg_write_as_item_quantity_e	Skrifaðu "{part}" sem Vara=magn, t.d. Rice=0.2
+msg_reorder_level_can_t_be	Endurpöntunarmark má ekki vera neikvætt
+msg_missing_kot_id	Auðkenni KOT vantar
+msg_unknown_kot	Óþekkt KOT: {id}
+msg_use_numbers_like_1_to	Notaðu tölur eins og 1 til 20
+msg_add_at_most_200_tables	Bættu við í mesta lagi 200 borðum í einu
+msg_stock_move_missing_id	stock.move vantar auðkenni
+msg_stock_ran_out_while_charging	Birgðir kláruðust meðan {product_id} var gjaldfært
+msg_read	Lestur {path}: {e}
+msg_write	Skrif {path}: {e}
+msg_only_the_owner_can_export	Aðeins eigandinn getur flutt búðina út sem sniðmát
+msg_is_not_empty	{path} er ekki tóm
+msg_scheme_names_an_item_that	Tilboðið {scheme} nefnir vöru sem er ekki lengur á matseðlinum
+msg_no_usable_template_json_in	Ekkert nothæft template.json í {path}: {e}
+msg_tax_rate_must_be_between_2	Skattþrep {name}: verður að vera á milli 0% og 100%
+msg_recipe_names_not_in_this	{dish}: uppskriftin nefnir {item} — ekki í þessu sniðmáti
+msg_scheme_no_item_named	Tilboð {scheme}: engin vara heitir {name}
+msg_shop_logo	Merki búðarinnar: {e}
+msg_unknown_staff_role	Óþekkt starfshlutverk '{role}'
+msg_unknown_kot_slip_in_shop	Óþekkt kot_slip '{other}' í shop_defaults.json
+msg_write_thumb	Skrif smámyndar: {e}
+msg_type_the_amount_first	Sláðu fyrst inn upphæðina
+msg_only_one_way_can_be	Aðeins ein leið má vera auð (hún tekur afganginn)
+msg_each_way_needs_an_amount	Hver leið þarf upphæð yfir núlli
+msg_the_other_ways_already_cover	Hinar leiðirnar ná þegar yfir upphæðina — fjarlægðu þá auðu
+msg_the_ways_add_up_to	Leiðirnar gera samtals {:.2}, ekki {:.2}
 msg_no_table_named	Ekkert borð heitir „{name}“
 msg_cancelled_no_slip	Hætt við {item} — sést á skjánum «Eldhús»; slökkt er á sjálfvirkri KOT-prentun, svo enginn afpöntunarseðill
 msg_cancelled_slip	Hætt við {item} — eldhúsið fær afpöntunarseðil

@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — til køkkenbonner foretrækkes en 
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} kræver en rå CUPS-kø, eller brug host:9100
 msg_set_your_price_then_add	{name} — angiv din pris, og tryk derefter Tilføj vare
 msg_did_not_take_the_whole	{what} tog ikke imod hele bonnen
+msg_empty_file	Tom fil
+msg_unknown_guest_list	Ukendt gæsteliste “{other}”
+msg_party_not_found	Part ikke fundet
+msg_unknown_menu_template	Ukendt menuskabelon “{template_id}”
+msg_csv_must_be_utf_8	CSV skal være UTF-8-tekst
+msg_unknown_bank_movement	Ukendt bankbevægelse
+msg_branch_not_found	Afdeling ikke fundet
+msg_only_owner_or_admin_can	Kun Ejer eller Admin kan rydde historikken
+msg_that_item_is_no_longer	Den vare findes ikke længere under «Varer»
+msg_private_code_must_be_digits	Den private kode skal være {PRIVATE_CODE_LEN} cifre
+msg_private_code_must_be_digits_2	Den private kode må kun indeholde cifre
+msg_unsupported_catalogue_index_schema_want	Katalogindeks-skema {n} understøttes ikke (forventet {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Katalogmanifest-skema {n} understøttes ikke (forventet {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Katalogmanifestet mangler id
+msg_catalogue_manifest_missing_title	Katalogmanifestet mangler titel
+msg_template_id_required	Skabelon-id påkrævet
+msg_unsafe_catalogue_path	Usikker katalogsti “{rel}”
+msg_download_state	downloadstatus: {e}
+msg_checksum_mismatch	Kontrolsum passer ikke: {rel}
+msg_unsupported_items_index_schema_want	Vareindeks-skema {n} understøttes ikke (forventet {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Hyldepakker er kun offentlige
+msg_stub_template	pladsholderskabelon: {e}
+msg_catalogue_manifest_missing_template	Katalogmanifestet mangler skabelon
+msg_template_checksum_mismatch	Skabelonens kontrolsum passer ikke
+msg_no_template_json_in	Ingen template.json i {path}
+msg_currency_scale_overflow	Overløb i valutaskala
+msg_amount_overflow	Beløbsoverløb
+msg_money_overflow	Pengeoverløb
+msg_bad_modifier_price_for	Ugyldig tillægspris for “{name}”
+msg_modifier_price_cannot_be_negative	Tillægsprisen kan ikke være negativ
+msg_option_group_needs_a_name	Valggruppen skal have et navn (f.eks. Størrelse*: Lille=199 eller Fyld+3: …)
+msg_bad_max_after_in_use	Ugyldigt maksimum efter + i “{raw}” — brug Fyld+3:
+msg_add_on_max_is_at	Tilvalg kan højst være 20
+msg_bad_schedule_price_in	Ugyldig tidsplanpris i “{part}”
+msg_schedule_price_cannot_be_negative	Tidsplanprisen kan ikke være negativ
+msg_schedule_window_needs_a_time	Tidsvinduet skal have et tidsrum
+msg_schedule_needs_hh_mm_hh	Tidsplanen skal have HH:MM-HH:MM i “{part}”
+msg_time_range_needs_hh_mm	Tidsrummet skal være HH:MM-HH:MM, fik “{s}”
+msg_bad_time_want_hh_mm	Ugyldigt klokkeslæt “{s}” (forventet HH:MM)
+msg_bad_day	Ugyldig dag “{a}”
+msg_not_a_branch_snapshot	Ikke et afdelingsøjebliksbillede: {e}
+msg_not_a_plain_http_s	ikke en almindelig http(s)-adresse
+msg_a_development_build_talks_only	en udviklingsversion taler kun med denne maskine eller LAN, ikke {host}
+msg_a_release_build_talks_to	en udgivelsesversion taler kun med produktion over https
+msg_a_release_build_never_talks	en udgivelsesversion taler aldrig med en lokal eller LAN-adresse ({host})
+msg_type_a_range_like_d1	Skriv et interval som D1-D20
+msg_quantity_required	Antal påkrævet
+msg_quantity_must_be_a_number	Antallet skal være et tal
+msg_amount_required	Beløb påkrævet
+msg_invalid_amount	Ugyldigt beløb
+msg_too_many_decimal_places	For mange decimaler
+msg_invalid_percent	Ugyldig procent
+msg_percent_must_be_between_0	Procenten skal være mellem 0 og 100
+msg_this_template_is_for_not	Denne skabelon er til {app}, ikke Khaynjo
+msg_this_template_needs_a_newer	Denne skabelon kræver en nyere Khaynjo — opdatér appen først
+msg_windows_did_not_allow_it	Windows tillod det ikke (administratorspørgsmålet blev afvist)
+msg_the_firewall_rule_was_not	Firewallreglen blev ikke tilføjet — spørg den, der styrer denne pc's administratorkonto
+msg_no_admin_prompt_on_this	Intet administratorspørgsmål på denne computer (pkexec: {e}) — åbn TCP {DEFAULT_PORT} og UDP {DISCOVERY_PORT} i dens firewall
+msg_the_firewall_still_blocks_tcp	Firewallen blokerer stadig TCP {DEFAULT_PORT} — åbn den i firewallindstillingerne
+msg_could_not_free_port_for	Kunne ikke frigøre port {DEFAULT_PORT} til denne butik — genstart appen
+msg_shop_lan_is_starting_tap	Butikkens LAN starter — tryk «Tillad ekstra kasser» igen
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} er optaget — luk den anden butiksapp på denne computer, og tryk så «Tillad ekstra kasser» igen ({e})
+msg_every_sent_dish_is_skipped	Alle sendte retter springes over — tryk «Med i udskrift» på dem, der skal genudskrives
+msg_missing_kot_id_send_a	KOT-id mangler — send en KOT først, og udskriv så igen
+msg_kot_has_no_dishes_to	KOT {kot_no} har ingen retter at udskrive
+msg_not_allowed_to_reprint_kitchen	Ikke tilladt at genudskrive til køkkenet: {name}
+msg_no_cancelled_dishes_on_this	Ingen annullerede retter på denne ordre
+msg_not_allowed_to_print_kitchen	Ikke tilladt at udskrive til køkkenet: {name}
+msg_connection_closed_before_the_request	forbindelsen blev lukket, før forespørgslen var færdig
+msg_customer_not_found_pick_an	Kunde ikke fundet — vælg en eksisterende part
+msg_customer_required	Kunde påkrævet
+msg_bad_pay_method	ugyldig betalingsmåde
+msg_table_not_found_2	bord ikke fundet
+msg_needs_a_customer	{what} kræver en kunde
+msg_multi_tender_sale_must_use	Et salg med flere betalingsmidler skal bruge betalingsmåden split
+msg_amount_does_not_fit_in	Beløbet {value} passer ikke i et 64-bit heltal (overløb)
+msg_expected_a_whole_number_got	Forventede et helt tal, fik {value}
+msg_could_not_build_bill_image	kunne ikke lave billede af regningen
+msg_these_books_were_written_by	Disse bøger er skrevet af en nyere Khaynjo (skema {from}). Installér den version for at åbne dem — denne version åbner kun skema {SCHEMA_VERSION} og ældre. Dine filer er ikke ændret.
+msg_could_not_check_the_books	Kunne ikke kontrollere bøgerne: {e}
+msg_these_books_are_damaged_restore	Disse bøger er beskadigede ({check}). Gendan en sikkerhedskopi under Indstillinger → Sikkerhedskopi (eller kopiér en god .sqlite3 ind i backupmappen). Filen er ikke opgraderet.
+msg_owner_pin_is_already_set	Ejerens PIN er allerede sat
+msg_pin_must_be_4_12	PIN skal være 4–12 cifre
+msg_owner_account_missing	Ejerkontoen mangler
+msg_no_pin_reset_is_pending	Ingen PIN-nulstilling venter
+msg_choose_a_pin_other_than	Vælg en anden PIN end 0000
+msg_pairing_code_missing	parringskode mangler
+msg_server_address_required	Serveradresse påkrævet
+msg_server_id_missing	server-id mangler
+msg_opening_credit_is_only_during	Startkredit kan kun angives under opsætningen
+msg_only_the_owner_can_seed	Kun Ejeren kan indsætte startkredit
+msg_opening_balance_must_be_0	Startsaldoen skal være > 0
+msg_table_name_required	Bordnavn påkrævet
+msg_a_table_named_already_exists	Et bord ved navn {name} findes allerede
+msg_this_table_has_an_open	Dette bord har en åben ordre — afregn, flyt eller frigør den først
+msg_product_not_found	Produkt ikke fundet
+msg_no_printer_for_that_place	Ingen printer til det sted — tildel en på butiksenheden
+msg_kitchen_no_station_does_not	«Køkken (ingen station)» udskriver ikke
+msg_enter_at_least_one_payment	Indtast mindst ét betalingsbeløb
+msg_do_not_nest_mixed_pay	Indlejr ikke blandet betaling
+msg_use_cash_upi_card_and	Brug «Kontant», «UPI», «Kort» og/eller «Kredit»
+msg_each_tender_can_appear_only	Hvert betalingsmiddel må kun forekomme én gang
+msg_pick_a_customer_for_the	Vælg en kunde til «Kredit»-delen
+msg_payment_parts_must_equal_bill	Betalingsdelene ({sum}) skal svare til regningen ({charged})
+msg_a_0_bill_needs_one	En regning på ₹0 skal have én betalingsmåde på ₹0
+msg_each_payment_amount_must_be	Hvert betalingsbeløb skal være > 0
+msg_expense_must_be_0	Udgiften skal være > 0
+msg_not_allowed_to_log_expenses	Ikke tilladt at registrere udgifter
+msg_say_how_the_expense_was	Angiv, hvordan udgiften blev betalt
+msg_payment_parts_must_equal_the	Betalingsdelene ({sum}) skal svare til udgiften ({amount_paise})
+msg_each_part_must_be_0	Hver del skal være > 0, betalt kontant, via bank, UPI/rail eller kort
+msg_amount_must_be_0	Beløbet skal være > 0
+msg_not_allowed_to_post_bank	Ikke tilladt at bogføre bankbevægelser
+msg_bank_movement_not_found	Bankbevægelse ikke fundet
+msg_unknown_language	Ukendt sprog
+msg_unknown_country_code	Ukendt landekode “{code}”
+msg_tax_rate_name_required	Navn på momssats påkrævet
+msg_tax_rate_must_be_between	Momssatsen skal være mellem 0 % og 100 %
+msg_tax_rate_not_found	Momssats ikke fundet
+msg_no_tax_rate_named_type	Ingen momssats ved navn “{typed}” — skriv et navn eller en procent
+msg_tax_must_be_between_0	Moms % skal være mellem 0 og 100
+msg_only_the_owner_can_change	Kun Ejeren kan ændre ekstra kasser
+msg_only_the_owner_can_change_2	Kun Ejeren kan ændre salg til nulværdi
+msg_period_must_be_1_90	Perioden skal være 1–90 dage
+msg_show_between_1_and_100	Vis mellem 1 og 100 varer
+msg_use_jpg_jpeg_png_or	Brug jpg, jpeg, png eller webp (gemmes som WebP)
+msg_business_name_required	Virksomhedsnavn påkrævet
+msg_active_branch_missing	Aktiv afdeling mangler
+msg_branch_name_required	Afdelingsnavn påkrævet
+msg_branch_name_already_used	Afdelingsnavnet er allerede brugt
+msg_category_not_found	Kategori ikke fundet
+msg_category_name_required	Kategorinavn påkrævet
+msg_station_name_required	Stationsnavn påkrævet
+msg_a_kitchen_station_named_already	En køkkenstation ved navn {name} findes allerede
+msg_station_required	Station påkrævet
+msg_stock_change_must_not_be	Lagerændringen må ikke være nul
+msg_not_enough_stock_for_on	Ikke nok på lager af {item}: {on_hand} på lager
+msg_purchase_needs_at_least_one	Indkøbet skal have mindst én vare
+msg_on_account_purchase_needs_a	Et indkøb på konto skal have en leverandørpart
+msg_supplier_party_not_found	Leverandørpart ikke fundet
+msg_purchase_quantity_must_be_0	Indkøbsantallet skal være > 0
+msg_unit_cost_cannot_be_negative	Enhedsprisen kan ikke være negativ
+msg_product_not_found_2	Produkt ikke fundet: {product_id}
+msg_type_delete_cloud_to_wipe	Skriv DELETE CLOUD for også at slette sikkerhedskopien i skyen
+msg_snapshot_has_no_branch_id	Øjebliksbilledet har intet afdelings-id
+msg_that_snapshot_is_from_this	Det øjebliksbillede er fra denne enheds egen afdeling
+msg_type_the_variants_e_g	Skriv varianterne, f.eks. Halv=120, Hel=200
+msg_note_text_required	Notetekst påkrævet
+msg_use_jpg_jpeg_png_or_2	Brug jpg, jpeg, png eller webp
+msg_use_pdf_or_txt	Brug pdf eller txt
+msg_unknown_attachment_entity	Ukendt type vedhæftning
+msg_no_file_on_this_attachment	Ingen fil på denne vedhæftning
+msg_credit_limit_exceeded_outstanding_limit	Kreditgrænsen er overskredet: udestående {owed} / grænse {limit} (paise)
+msg_not_enough_stock_for_on_2	Ikke nok på lager af {item}: {on_hand} på lager, {qty} på regningen
+msg_voucher_balance_changed_clear_redeem	Gavekortets saldo er ændret — ryd indløsningen og prøv igen
+msg_split_parts_must_equal_bill	Delene ({sum}) skal svare til regningen ({total_paise})
+msg_amend_reason_required	Årsag til rettelsen påkrævet
+msg_only_completed_sales_can_be	Kun gennemførte salg kan rettes
+msg_sale_not_found_or_not	Salget blev ikke fundet eller kan ikke rettes
+msg_not_allowed_to_void	Ikke tilladt at annullere
+msg_void_reason_required	Årsag til annullering påkrævet
+msg_sale_not_found_or_already	Salget blev ikke fundet eller er allerede annulleret
+msg_not_allowed_to_undo	Ikke tilladt at fortryde
+msg_sale_already_voided	Salget er allerede annulleret
+msg_too_late_to_undo_void	For sent at fortryde — annullér salget fra «Dagbog» i stedet
+msg_only_the_seller_can_undo	Kun sælgeren kan fortryde dette salg
+msg_not_allowed_to_refund	Ikke tilladt at refundere
+msg_refund_reason_required	Årsag til refundering påkrævet
+msg_sale_not_found_or_not_2	Salget blev ikke fundet eller kan ikke refunderes
+msg_only_the_owner_can_forget	Kun Ejeren kan glemme en parret enhed
+msg_only_the_owner_can_change_3	Kun Ejeren kan ændre parringskoden
+msg_the_two_pins_do_not	De to PIN-koder er ikke ens
+msg_emergency_pin_must_be_4	Nød-PIN skal være 4–12 cifre
+msg_choose_a_pin_that_is	Vælg en PIN, der ikke er nogens oplåsnings-PIN (heller ikke din)
+msg_choose_a_pin_that_is_2	Vælg en PIN, der ikke er nogens loginadgangskode
+msg_emergency_server_login_needs_a	Nødlogin til serveren kræver et brugernavn eller en e-mail
+msg_the_two_passwords_do_not	De to adgangskoder er ikke ens
+msg_emergency_server_password_must_be	Nødadgangskoden til serveren skal have mindst 6 tegn
+msg_choose_a_password_that_is	Vælg en adgangskode, der ikke er nogens loginadgangskode
+msg_choose_a_password_that_is_2	Vælg en adgangskode, der ikke er nogens oplåsnings-PIN
+msg_choose_a_username_that_is	Vælg et brugernavn, der ikke er nogens personalelogin
+msg_choose_a_username_that_is_2	Vælg et brugernavn, der ikke er din normale sky-e-mail
+msg_pick_staff_not_owner_for	Vælg «Personale», ikke «Ejer», til denne oplåsningsvej
+msg_owner_admin_or_manager_pin	PIN fra Ejer, Admin eller Leder kræves for at godkende dette
+msg_that_pin_is_not_an	Den PIN er ikke en PIN fra Ejer, Admin eller Leder
+msg_could_not_allocate_a_free	Kunne ikke tildele et ledigt brugernavn
+msg_staff_name_required	Medarbejdernavn påkrævet
+msg_username_required	Brugernavn påkrævet
+msg_username_is_already_used_pick	Brugernavnet “{login_id}” er allerede brugt — vælg et andet
+msg_not_allowed_to_manage_team	Ikke tilladt at administrere teamet
+msg_cannot_create_or_assign_owner	Kan ikke oprette eller tildele Ejer på denne måde
+msg_cannot_give_a_job_above	Kan ikke give en stilling over din egen
+msg_cannot_grant_screens_you_do	Kan ikke give adgang til skærme, du ikke selv har
+msg_cannot_grant_rights_you_do	Kan ikke give rettigheder, du ikke selv har
+msg_cannot_change_owner_this_way	Kan ikke ændre Ejer på denne måde
+msg_only_the_owner_can_change_4	Kun Ejeren kan ændre en person over din stilling
+msg_staff_not_found	Medarbejder ikke fundet
+msg_cannot_change_owner_permissions_this	Kan ikke ændre Ejerens rettigheder på denne måde
+msg_staff_not_found_or_is	Medarbejder ikke fundet eller er Ejer
+msg_cannot_change_owner_login_this	Kan ikke ændre Ejerens login på denne måde
+msg_password_must_be_at_least	Adgangskoden skal have mindst 4 tegn
+msg_only_the_user_can_change	Kun brugeren selv kan ændre sin adgangskode
+msg_only_you_can_change_your	Kun du kan ændre din egen PIN
+msg_only_they_can_change_their	Kun personen selv kan ændre sin PIN
+msg_cannot_deactivate_yourself	Du kan ikke deaktivere dig selv
+msg_table_is_already_in_use	Bordet er allerede i brug
+msg_table_is_not_running	Bordet er ikke i gang
+msg_this_table_has_an_open_2	Dette bord har en åben regning — registrér betalingen først, så frigøres det
+msg_not_allowed_for_kitchen	Ikke tilladt for køkkenet
+msg_ticket_already_finished	Bonen er allerede færdig
+msg_only_a_finished_ticket_can	Kun en færdig bon kan hentes frem
+msg_that_ticket_is_too_old	Den bon er for gammel til at hente frem
+msg_cannot_recall_this_ticket	Kan ikke hente denne bon frem
+msg_scheme_name_required	Navn på tilbud påkrævet
+msg_party_name_required	Navn på part påkrævet
+msg_has_a_debtor_advance_balance	{name} har en debitor-/forudbetalingssaldo — udlign eller afskriv den før sletning
+msg_has_a_creditor_ap_balance	{name} har en kreditorsaldo (gæld) — betal eller afskriv den før sletning
+msg_not_allowed_to_collect_credit	Ikke tilladt at opkræve kredit
+msg_use_cash_upi_rail_or	Brug «Kontant», UPI/rail eller «Kort»
+msg_only_owner_manager_can_write	Kun Ejer/Leder kan afskrive kredit
+msg_nothing_to_write_off_balance	Intet at afskrive — saldoen er allerede udlignet
+msg_write_off_needs_a_reason	Afskrivningen skal have en årsag
+msg_nothing_payable_for_this_party	Intet at betale til denne part
+msg_only_owner_manager_can_write_2	Kun Ejer/Leder kan afskrive gæld
+msg_nothing_to_write_off	Intet at afskrive
+msg_only_the_owner_can_change_5	Kun Ejeren kan ændre, hvilke enheder der vises i vælgerne
+msg_unknown_unit	Ukendt enhed “{code}”
+msg_unit_code_and_name_required	Enhedskode og navn påkrævet
+msg_is_a_currency_not_a	“{code}” er en valuta, ikke en måleenhed — penge omregnes aldrig som vægt eller længde
+msg_need_two_different_unit_codes	Der skal bruges to forskellige enhedskoder
+msg_conversion_factor_must_be_0	Omregningsfaktoren skal være > 0
+msg_unit_does_not_exist_add	Enheden “{code}” findes ikke — tilføj enheden først
+msg_is_a_standard_unit_its	“{from_code}” er en standardenhed — dens omregninger er faste og automatiske. Definér i stedet den anden enhed (f.eks. 1 sæk = 25 kg)
+msg_cannot_link_to_different_kinds	Kan ikke koble {from_code} ({a}) til {to_code} ({b}) — forskellige slags mål
+msg_that_would_make_a_loop	Det ville give en løkke — “{to_code}” fører allerede tilbage til “{from_code}”
+msg_cannot_convert_to_different_kinds	Kan ikke omregne {from_code} ({from_family}) til {to_code} ({to_family}) — forskellige slags mål
+msg_converted_quantity_is_too_large	Det omregnede antal er for stort
+msg_could_not_write_the_backup	Kunne ikke skrive sikkerhedskopien til {path}: {e}
+msg_could_not_copy_the_backup	Kunne ikke kopiere sikkerhedskopien til {path}: {e}
+msg_no_backup_at	Ingen sikkerhedskopi i {path}
+msg_could_not_restore_the_books	Kunne ikke gendanne — bøgerne var optaget; prøv igen
+msg_not_enough_stock_for_on_3	Ikke nok på lager af {name}: {on_hand} på lager, rettelsen kræver {qty}
+msg_is_damaged_pick_another_backup	{file} er beskadiget ({check}) — vælg en anden sikkerhedskopi
+msg_is_another_app_s_backup	{file} er en anden apps sikkerhedskopi, ikke af disse bøger
+msg_was_made_by_a_newer	{file} er lavet af en nyere Khaynjo (skema {n}); denne version åbner op til skema {SCHEMA_VERSION}
+msg_bad_counter_draft	Ugyldig kassekladde: {e}
+msg_no_open_counter_draft_with	Ingen åben kassekladde med det id
+msg_nothing_to_park_add_items	Intet at parkere — læg varer i kurven
+msg_that_counter_draft_is_no	Den kassekladde er ikke længere åben
+msg_waitlist_entry_not_found_or	Venteliste-posten blev ikke fundet eller har allerede fået bord
+msg_waitlist_entry_not_found	Venteliste-posten blev ikke fundet
+msg_only_unsent_lines_can_change	Kun ikke-sendte linjer kan skifte køkken
+msg_no_open_order_on_that	Ingen åben ordre på det bord
+msg_no_open_bill	Ingen åben regning
+msg_need_at_least_as_many	Der skal være mindst lige så mange varer som gæster for at dele ligeligt
+msg_assign_seat_numbers_on_at	Tildel først pladsnumre til mindst to grupper af varer
+msg_no_items_in_that_category	Ingen varer i den kategori
+msg_price_cannot_be_negative	Prisen kan ikke være negativ
+msg_give_a_percent_or_a	Angiv en procent eller et fast beløb
+msg_top_up_must_be_positive	Optankningen skal være positiv
+msg_spend_must_be_positive	Forbruget skal være positivt
+msg_wallet_has_only	Tegnebogen har kun {amount}
+msg_voucher_code_required	Gavekortkode påkrævet
+msg_voucher_amount_must_be_positive	Gavekortets beløb skal være positivt
+msg_voucher_not_found	Gavekort ikke fundet
+msg_wrong_pin	Forkert PIN
+msg_is_already_clocked_in	{name} er allerede stemplet ind
+msg_is_not_clocked_in	{name} er ikke stemplet ind
+msg_add_at_least_one_line	Tilføj mindst én linje
+msg_purchase_order_not_found	Indkøbsordre ikke fundet
+msg_po_already_received_or_cancelled	Indkøbsordren er allerede modtaget eller annulleret
+msg_unknown_product	Ukendt produkt {pid}
+msg_no_lines_to_transfer	Ingen linjer at overføre
+msg_bad_transfer_file	Ugyldig overførselsfil: {e}
+msg_bad_aggregator_file	Ugyldig aggregatorfil: {e}
+msg_at_most_dishes_at_a	Højst {GUEST_ORDER_MAX_ITEMS} retter ad gangen
+msg_no_owner_on_books	Ingen ejer i bøgerne
+msg_that_dish_is_not_on	Den ret er ikke på gæstemenuen — intet blev tilføjet
+msg_type_a_message_first	Skriv en besked først
+msg_channel_must_be_sms_or	Kanalen skal være sms eller whatsapp
+msg_is_not_a_quantity	“{value}” er ikke et antal
+msg_must_be_more_than_0	“{value}” skal være mere end 0
+msg_write_as_item_quantity_e	Skriv “{part}” som Vare=antal, f.eks. Ris=0.2
+msg_reorder_level_can_t_be	Genbestillingsniveauet kan ikke være negativt
+msg_missing_kot_id	KOT-id mangler
+msg_unknown_kot	Ukendt KOT: {id}
+msg_use_numbers_like_1_to	Brug tal som 1 til 20
+msg_add_at_most_200_tables	Tilføj højst 200 borde ad gangen
+msg_stock_move_missing_id	stock.move mangler id
+msg_stock_ran_out_while_charging	Lageret slap op under afregning af {product_id}
+msg_read	Læs {path}: {e}
+msg_write	Skriv {path}: {e}
+msg_only_the_owner_can_export	Kun Ejeren kan eksportere butikken som skabelon
+msg_is_not_empty	{path} er ikke tom
+msg_scheme_names_an_item_that	Tilbuddet {scheme} nævner en vare, der ikke længere er på menuen
+msg_no_usable_template_json_in	Ingen brugbar template.json i {path}: {e}
+msg_tax_rate_must_be_between_2	Momssats {name}: skal være mellem 0 % og 100 %
+msg_recipe_names_not_in_this	{dish}: opskriften nævner {item} — ikke i denne skabelon
+msg_scheme_no_item_named	Tilbuddet {scheme}: ingen vare ved navn {name}
+msg_shop_logo	Butikslogo: {e}
+msg_unknown_staff_role	Ukendt personalerolle “{role}”
+msg_unknown_kot_slip_in_shop	Ukendt kot_slip “{other}” i shop_defaults.json
+msg_write_thumb	Skriv miniature: {e}
+msg_type_the_amount_first	Skriv beløbet først
+msg_only_one_way_can_be	Kun én betalingsmåde må stå tom (den tager resten)
+msg_each_way_needs_an_amount	Hver betalingsmåde skal have et beløb over nul
+msg_the_other_ways_already_cover	De andre betalingsmåder dækker allerede beløbet — fjern den tomme
+msg_the_ways_add_up_to	Betalingsmåderne giver {:.2} i alt, ikke {:.2}
 msg_no_table_named	Intet bord hedder “{name}”
 msg_cancelled_no_slip	{item} annulleret — vises på skærmen «Køkken»; automatisk KOT-udskrift er fra, så ingen annulleringsseddel
 msg_cancelled_slip	{item} annulleret — køkkenet får en annulleringsseddel

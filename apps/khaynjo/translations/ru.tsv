@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — для кухонных тикет
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} нужна raw-очередь CUPS, или используйте host:9100
 msg_set_your_price_then_add	{name} — укажите свою цену, затем «Добавить позицию»
 msg_did_not_take_the_whole	{what} не принял весь тикет
+msg_empty_file	Пустой файл
+msg_unknown_guest_list	Неизвестный список гостей «{other}»
+msg_party_not_found	Контрагент не найден
+msg_unknown_menu_template	Неизвестный шаблон меню «{template_id}»
+msg_csv_must_be_utf_8	CSV должен быть текстом в UTF-8
+msg_unknown_bank_movement	Неизвестная банковская операция
+msg_branch_not_found	Филиал не найден
+msg_only_owner_or_admin_can	Очистить историю может только «Владелец» или «Администратор»
+msg_that_item_is_no_longer	Этой позиции больше нет в разделе «Позиции»
+msg_private_code_must_be_digits	Личный код должен состоять из {PRIVATE_CODE_LEN} цифр
+msg_private_code_must_be_digits_2	Личный код должен состоять только из цифр
+msg_unsupported_catalogue_index_schema_want	Неподдерживаемая схема индекса каталога {n} (нужна {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Неподдерживаемая схема манифеста каталога {n} (нужна {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	В манифесте каталога нет id
+msg_catalogue_manifest_missing_title	В манифесте каталога нет названия
+msg_template_id_required	Нужен id шаблона
+msg_unsafe_catalogue_path	Небезопасный путь в каталоге «{rel}»
+msg_download_state	состояние загрузки: {e}
+msg_checksum_mismatch	Контрольная сумма не совпадает: {rel}
+msg_unsupported_items_index_schema_want	Неподдерживаемая схема индекса позиций {n} (нужна {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Пакеты с полки бывают только публичными
+msg_stub_template	шаблон-заглушка: {e}
+msg_catalogue_manifest_missing_template	В манифесте каталога нет шаблона
+msg_template_checksum_mismatch	Контрольная сумма шаблона не совпадает
+msg_no_template_json_in	Нет template.json в {path}
+msg_currency_scale_overflow	Переполнение масштаба валюты
+msg_amount_overflow	Переполнение суммы
+msg_money_overflow	Переполнение денежной суммы
+msg_bad_modifier_price_for	Неверная цена модификатора для «{name}»
+msg_modifier_price_cannot_be_negative	Цена модификатора не может быть отрицательной
+msg_option_group_needs_a_name	У группы опций должно быть название (например, Size*: Small=199 или Toppings+3: …)
+msg_bad_max_after_in_use	Неверный максимум после + в «{raw}» — пишите Toppings+3:
+msg_add_on_max_is_at	Максимум добавок — не больше 20
+msg_bad_schedule_price_in	Неверная цена по расписанию в «{part}»
+msg_schedule_price_cannot_be_negative	Цена по расписанию не может быть отрицательной
+msg_schedule_window_needs_a_time	Для окна расписания нужен интервал времени
+msg_schedule_needs_hh_mm_hh	В расписании нужно HH:MM-HH:MM в «{part}»
+msg_time_range_needs_hh_mm	Интервал времени должен быть HH:MM-HH:MM, получено «{s}»
+msg_bad_time_want_hh_mm	Неверное время «{s}» (нужно HH:MM)
+msg_bad_day	Неверный день «{a}»
+msg_not_a_branch_snapshot	Это не снимок филиала: {e}
+msg_not_a_plain_http_s	это не обычный адрес http(s)
+msg_a_development_build_talks_only	сборка для разработки связывается только с этим компьютером или локальной сетью, а не с {host}
+msg_a_release_build_talks_to	релизная сборка связывается с рабочим сервером только по https
+msg_a_release_build_never_talks	релизная сборка никогда не связывается с локальным адресом или адресом в LAN ({host})
+msg_type_a_range_like_d1	Введите диапазон, например D1-D20
+msg_quantity_required	Укажите количество
+msg_quantity_must_be_a_number	Количество должно быть числом
+msg_amount_required	Укажите сумму
+msg_invalid_amount	Неверная сумма
+msg_too_many_decimal_places	Слишком много знаков после запятой
+msg_invalid_percent	Неверный процент
+msg_percent_must_be_between_0	Процент должен быть от 0 до 100
+msg_this_template_is_for_not	Этот шаблон для {app}, а не для Khaynjo
+msg_this_template_needs_a_newer	Для этого шаблона нужна более новая версия Khaynjo — сначала обновите приложение
+msg_windows_did_not_allow_it	Windows не разрешила это (запрос администратора отклонён)
+msg_the_firewall_rule_was_not	Правило брандмауэра не добавлено — обратитесь к тому, у кого учётная запись администратора этого ПК
+msg_no_admin_prompt_on_this	На этом компьютере нет запроса прав администратора (pkexec: {e}) — откройте в его брандмауэре TCP {DEFAULT_PORT} и UDP {DISCOVERY_PORT}
+msg_the_firewall_still_blocks_tcp	Брандмауэр всё ещё блокирует TCP {DEFAULT_PORT} — откройте его в настройках брандмауэра
+msg_could_not_free_port_for	Не удалось освободить порт {DEFAULT_PORT} для этого заведения — перезапустите приложение
+msg_shop_lan_is_starting_tap	Сеть заведения запускается — нажмите «Разрешить дополнительные кассы» ещё раз
+msg_port_is_busy_close_the	Порт {DEFAULT_PORT} занят — закройте другое приложение заведения на этом компьютере, затем снова нажмите «Разрешить дополнительные кассы» ({e})
+msg_every_sent_dish_is_skipped	Все отправленные исключены — нажмите «В печати» на нужных
+msg_missing_kot_id_send_a	Нет id KOT — сначала отправьте KOT, затем печатайте снова
+msg_kot_has_no_dishes_to	В KOT {kot_no} нет блюд для печати
+msg_not_allowed_to_reprint_kitchen	Нет права на повторную печать для кухни: {name}
+msg_no_cancelled_dishes_on_this	Нет отменённых блюд в заказе
+msg_not_allowed_to_print_kitchen	Нет права на печать для кухни: {name}
+msg_connection_closed_before_the_request	соединение закрылось до завершения запроса
+msg_customer_not_found_pick_an	Клиент не найден — выберите существующего контрагента
+msg_customer_required	Нужен клиент
+msg_bad_pay_method	неверный способ оплаты
+msg_table_not_found_2	стол не найден
+msg_needs_a_customer	Для «{what}» нужен клиент
+msg_multi_tender_sale_must_use	Продажа с несколькими способами оплаты должна использовать способ split
+msg_amount_does_not_fit_in	Сумма {value} не помещается в 64-битное целое (переполнение)
+msg_expected_a_whole_number_got	Ожидалось целое число, получено {value}
+msg_could_not_build_bill_image	не удалось создать изображение счёта
+msg_these_books_were_written_by	Эти книги записаны более новой версией Khaynjo (схема {from}). Установите ту версию, чтобы открыть их — эта сборка открывает только схему {SCHEMA_VERSION} и старше. Ваши файлы не изменены.
+msg_could_not_check_the_books	Не удалось проверить книги: {e}
+msg_these_books_are_damaged_restore	Эти книги повреждены ({check}). Восстановите резервную копию в «Настройки → Резервная копия» (или скопируйте исправный файл .sqlite3 в папку backups). Файл не обновлён.
+msg_owner_pin_is_already_set	PIN владельца уже задан
+msg_pin_must_be_4_12	PIN должен содержать 4–12 цифр
+msg_owner_account_missing	Нет учётной записи владельца
+msg_no_pin_reset_is_pending	Нет ожидающего сброса PIN
+msg_choose_a_pin_other_than	Выберите PIN, отличный от 0000
+msg_pairing_code_missing	нет кода сопряжения
+msg_server_address_required	Укажите адрес сервера
+msg_server_id_missing	нет id сервера
+msg_opening_credit_is_only_during	Начальный долг можно внести только при настройке
+msg_only_the_owner_can_seed	Начальный долг может внести только «Владелец»
+msg_opening_balance_must_be_0	Начальный остаток должен быть > 0
+msg_table_name_required	Укажите название стола
+msg_a_table_named_already_exists	Стол с названием {name} уже есть
+msg_this_table_has_an_open	У этого стола открыт заказ — сначала выставьте счёт, перенесите его или освободите стол
+msg_product_not_found	Товар не найден
+msg_no_printer_for_that_place	Для этого места нет принтера — назначьте его на главном устройстве заведения
+msg_kitchen_no_station_does_not	Кухня (без станции) не печатает
+msg_enter_at_least_one_payment	Введите хотя бы одну сумму оплаты
+msg_do_not_nest_mixed_pay	Не вкладывайте смешанную оплату в смешанную
+msg_use_cash_upi_card_and	Используйте «Наличные», «UPI», «Карта» и/или «Кредит»
+msg_each_tender_can_appear_only	Каждый способ оплаты может встречаться только один раз
+msg_pick_a_customer_for_the	Выберите клиента для части «Кредит»
+msg_payment_parts_must_equal_bill	Части оплаты ({sum}) должны равняться счёту ({charged})
+msg_a_0_bill_needs_one	Для счёта на ₹0 нужен один способ оплаты на ₹0
+msg_each_payment_amount_must_be	Каждая сумма оплаты должна быть > 0
+msg_expense_must_be_0	Расход должен быть > 0
+msg_not_allowed_to_log_expenses	Нет права записывать расходы
+msg_say_how_the_expense_was	Укажите, как оплачен расход
+msg_payment_parts_must_equal_the	Части оплаты ({sum}) должны равняться расходу ({amount_paise})
+msg_each_part_must_be_0	Каждая часть должна быть > 0 и оплачена наличными, через банк, UPI/rail или картой
+msg_amount_must_be_0	Сумма должна быть > 0
+msg_not_allowed_to_post_bank	Нет права проводить банковские операции
+msg_bank_movement_not_found	Банковская операция не найдена
+msg_unknown_language	Неизвестный язык
+msg_unknown_country_code	Неизвестный код страны «{code}»
+msg_tax_rate_name_required	Укажите название налоговой ставки
+msg_tax_rate_must_be_between	Налоговая ставка должна быть от 0% до 100%
+msg_tax_rate_not_found	Налоговая ставка не найдена
+msg_no_tax_rate_named_type	Нет налоговой ставки «{typed}» — введите название или процент
+msg_tax_must_be_between_0	Налог в % должен быть от 0 до 100
+msg_only_the_owner_can_change	Менять дополнительные кассы может только «Владелец»
+msg_only_the_owner_can_change_2	Менять продажи с нулевой суммой может только «Владелец»
+msg_period_must_be_1_90	Период должен быть 1–90 дней
+msg_show_between_1_and_100	Показывайте от 1 до 100 позиций
+msg_use_jpg_jpeg_png_or	Используйте jpg, jpeg, png или webp (сохраняется как WebP)
+msg_business_name_required	Укажите название заведения
+msg_active_branch_missing	Нет активного филиала
+msg_branch_name_required	Укажите название филиала
+msg_branch_name_already_used	Такое название филиала уже есть
+msg_category_not_found	Категория не найдена
+msg_category_name_required	Укажите название категории
+msg_station_name_required	Укажите название станции
+msg_a_kitchen_station_named_already	Кухонная станция с названием {name} уже есть
+msg_station_required	Укажите станцию
+msg_stock_change_must_not_be	Изменение остатка не может быть нулевым
+msg_not_enough_stock_for_on	Не хватает остатка для {item}: в наличии {on_hand}
+msg_purchase_needs_at_least_one	В закупке должна быть хотя бы одна позиция
+msg_on_account_purchase_needs_a	Для закупки в долг нужен поставщик-контрагент
+msg_supplier_party_not_found	Поставщик-контрагент не найден
+msg_purchase_quantity_must_be_0	Количество в закупке должно быть > 0
+msg_unit_cost_cannot_be_negative	Цена за единицу не может быть отрицательной
+msg_product_not_found_2	Товар не найден: {product_id}
+msg_type_delete_cloud_to_wipe	Введите DELETE CLOUD, чтобы стереть и облачную резервную копию
+msg_snapshot_has_no_branch_id	В снимке нет id филиала
+msg_that_snapshot_is_from_this	Этот снимок — из собственного филиала этого устройства
+msg_type_the_variants_e_g	Введите варианты, например Half=120, Full=200
+msg_note_text_required	Введите текст заметки
+msg_use_jpg_jpeg_png_or_2	Используйте jpg, jpeg, png или webp
+msg_use_pdf_or_txt	Используйте pdf или txt
+msg_unknown_attachment_entity	Неизвестный объект вложения
+msg_no_file_on_this_attachment	У этого вложения нет файла
+msg_credit_limit_exceeded_outstanding_limit	Кредитный лимит превышен: долг {owed} / лимит {limit} (пайсы)
+msg_not_enough_stock_for_on_2	Не хватает остатка для {item}: в наличии {on_hand}, в счёте {qty}
+msg_voucher_balance_changed_clear_redeem	Баланс ваучера изменился — сбросьте списание и попробуйте снова
+msg_split_parts_must_equal_bill	Части разделения ({sum}) должны равняться счёту ({total_paise})
+msg_amend_reason_required	Укажите причину исправления
+msg_only_completed_sales_can_be	Исправлять можно только завершённые продажи
+msg_sale_not_found_or_not	Продажа не найдена или её нельзя исправить
+msg_not_allowed_to_void	Нет права аннулировать
+msg_void_reason_required	Укажите причину аннулирования
+msg_sale_not_found_or_already	Продажа не найдена или уже аннулирована
+msg_not_allowed_to_undo	Нет права отменять
+msg_sale_already_voided	Продажа уже аннулирована
+msg_too_late_to_undo_void	Отменять уже поздно — аннулируйте продажу в «Дневная книга»
+msg_only_the_seller_can_undo	Отменить эту продажу может только продавец
+msg_not_allowed_to_refund	Нет права делать возврат
+msg_refund_reason_required	Укажите причину возврата
+msg_sale_not_found_or_not_2	Продажа не найдена или по ней нельзя сделать возврат
+msg_only_the_owner_can_forget	Забыть сопряжённое устройство может только «Владелец»
+msg_only_the_owner_can_change_3	Менять код сопряжения может только «Владелец»
+msg_the_two_pins_do_not	PIN-коды не совпадают
+msg_emergency_pin_must_be_4	Экстренный PIN должен содержать 4–12 цифр
+msg_choose_a_pin_that_is	Выберите PIN, который не является чьим-либо PIN для разблокировки (включая ваш)
+msg_choose_a_pin_that_is_2	Выберите PIN, который не является чьим-либо паролем для входа
+msg_emergency_server_login_needs_a	Для экстренного входа на сервер нужно имя пользователя или email
+msg_the_two_passwords_do_not	Пароли не совпадают
+msg_emergency_server_password_must_be	Экстренный пароль сервера должен содержать не менее 6 символов
+msg_choose_a_password_that_is	Выберите пароль, который не является чьим-либо паролем для входа
+msg_choose_a_password_that_is_2	Выберите пароль, который не является чьим-либо PIN для разблокировки
+msg_choose_a_username_that_is	Выберите имя пользователя, которое не является чьим-либо логином сотрудника
+msg_choose_a_username_that_is_2	Выберите имя пользователя, отличное от вашего обычного облачного email
+msg_pick_staff_not_owner_for	Для этого способа разблокировки выберите «Персонал», а не «Владелец»
+msg_owner_admin_or_manager_pin	Для подтверждения нужен PIN «Владелец», «Администратор» или «Менеджер»
+msg_that_pin_is_not_an	Этот PIN не принадлежит роли «Владелец», «Администратор» или «Менеджер»
+msg_could_not_allocate_a_free	Не удалось подобрать свободное имя пользователя
+msg_staff_name_required	Укажите имя сотрудника
+msg_username_required	Укажите имя пользователя
+msg_username_is_already_used_pick	Имя пользователя «{login_id}» уже занято — выберите другое
+msg_not_allowed_to_manage_team	Нет права управлять командой
+msg_cannot_create_or_assign_owner	Так нельзя создать или назначить «Владелец»
+msg_cannot_give_a_job_above	Нельзя назначить должность выше вашей
+msg_cannot_grant_screens_you_do	Нельзя выдать доступ к экранам, которых нет у вас
+msg_cannot_grant_rights_you_do	Нельзя выдать права, которых нет у вас
+msg_cannot_change_owner_this_way	Так нельзя изменить «Владелец»
+msg_only_the_owner_can_change_4	Менять тех, кто выше вашей должности, может только «Владелец»
+msg_staff_not_found	Сотрудник не найден
+msg_cannot_change_owner_permissions_this	Так нельзя изменить права роли «Владелец»
+msg_staff_not_found_or_is	Сотрудник не найден или это «Владелец»
+msg_cannot_change_owner_login_this	Так нельзя изменить вход роли «Владелец»
+msg_password_must_be_at_least	Пароль должен содержать не менее 4 символов
+msg_only_the_user_can_change	Пароль может менять только сам пользователь
+msg_only_you_can_change_your	Свой PIN можете менять только вы
+msg_only_they_can_change_their	Свой PIN может менять только сам сотрудник
+msg_cannot_deactivate_yourself	Нельзя деактивировать себя
+msg_table_is_already_in_use	Стол уже занят
+msg_table_is_not_running	Стол не активен
+msg_this_table_has_an_open_2	У этого стола открыт счёт — сначала запишите оплату, тогда стол освободится
+msg_not_allowed_for_kitchen	Недоступно для кухни
+msg_ticket_already_finished	Тикет уже завершён
+msg_only_a_finished_ticket_can	Вернуть можно только завершённый тикет
+msg_that_ticket_is_too_old	Этот тикет слишком старый, чтобы его вернуть
+msg_cannot_recall_this_ticket	Нельзя вернуть этот тикет
+msg_scheme_name_required	Укажите название схемы
+msg_party_name_required	Укажите имя контрагента
+msg_has_a_debtor_advance_balance	У {name} есть долг или аванс — погасите или спишите его перед удалением
+msg_has_a_creditor_ap_balance	У {name} есть кредиторская задолженность — оплатите или спишите её перед удалением
+msg_not_allowed_to_collect_credit	Нет права принимать оплату долга
+msg_use_cash_upi_rail_or	Используйте «Наличные», UPI/rail или «Карта»
+msg_only_owner_manager_can_write	Списывать долг может только «Владелец»/«Менеджер»
+msg_nothing_to_write_off_balance	Нечего списывать — остаток уже нулевой
+msg_write_off_needs_a_reason	Для списания нужна причина
+msg_nothing_payable_for_this_party	Этому контрагенту ничего не причитается
+msg_only_owner_manager_can_write_2	Списывать кредиторскую задолженность может только «Владелец»/«Менеджер»
+msg_nothing_to_write_off	Нечего списывать
+msg_only_the_owner_can_change_5	Выбирать единицы, показываемые в списках, может только «Владелец»
+msg_unknown_unit	Неизвестная единица «{code}»
+msg_unit_code_and_name_required	Укажите код и название единицы
+msg_is_a_currency_not_a	«{code}» — это валюта, а не единица измерения — деньги никогда не пересчитываются, как вес или длина
+msg_need_two_different_unit_codes	Нужны два разных кода единиц
+msg_conversion_factor_must_be_0	Коэффициент пересчёта должен быть > 0
+msg_unit_does_not_exist_add	Единицы «{code}» нет — сначала добавьте её
+msg_is_a_standard_unit_its	«{from_code}» — стандартная единица, её пересчёты фиксированы и автоматические. Задайте вместо неё другую единицу (например, 1 мешок = 25 kg)
+msg_cannot_link_to_different_kinds	Нельзя связать {from_code} ({a}) с {to_code} ({b}) — это разные виды мер
+msg_that_would_make_a_loop	Получится цикл — «{to_code}» уже ведёт обратно к «{from_code}»
+msg_cannot_convert_to_different_kinds	Нельзя пересчитать {from_code} ({from_family}) в {to_code} ({to_family}) — это разные виды мер
+msg_converted_quantity_is_too_large	Пересчитанное количество слишком велико
+msg_could_not_write_the_backup	Не удалось записать резервную копию в {path}: {e}
+msg_could_not_copy_the_backup	Не удалось скопировать резервную копию в {path}: {e}
+msg_no_backup_at	Нет резервной копии в {path}
+msg_could_not_restore_the_books	Не удалось восстановить — книги были заняты; попробуйте снова
+msg_not_enough_stock_for_on_3	Не хватает остатка для {name}: в наличии {on_hand}, для исправления нужно {qty}
+msg_is_damaged_pick_another_backup	{file} повреждён ({check}) — выберите другую резервную копию
+msg_is_another_app_s_backup	{file} — резервная копия другого приложения, а не этих книг
+msg_was_made_by_a_newer	{file} создан более новой версией Khaynjo (схема {n}); эта сборка открывает схемы до {SCHEMA_VERSION}
+msg_bad_counter_draft	Неверный черновик кассы: {e}
+msg_no_open_counter_draft_with	Нет открытого черновика кассы с таким id
+msg_nothing_to_park_add_items	Нечего откладывать — добавьте позиции в корзину
+msg_that_counter_draft_is_no	Этот черновик кассы уже не открыт
+msg_waitlist_entry_not_found_or	Запись в листе ожидания не найдена или гости уже рассажены
+msg_waitlist_entry_not_found	Запись в листе ожидания не найдена
+msg_only_unsent_lines_can_change	Менять кухню можно только у неотправленных строк
+msg_no_open_order_on_that	На этом столе нет открытого заказа
+msg_no_open_bill	Нет открытого счёта
+msg_need_at_least_as_many	Чтобы разделить поровну, позиций должно быть не меньше, чем гостей
+msg_assign_seat_numbers_on_at	Сначала назначьте номера мест хотя бы двум группам позиций
+msg_no_items_in_that_category	В этой категории нет позиций
+msg_price_cannot_be_negative	Цена не может быть отрицательной
+msg_give_a_percent_or_a	Укажите процент или фиксированную сумму
+msg_top_up_must_be_positive	Пополнение должно быть положительным
+msg_spend_must_be_positive	Сумма траты должна быть положительной
+msg_wallet_has_only	В кошельке только {amount}
+msg_voucher_code_required	Укажите код ваучера
+msg_voucher_amount_must_be_positive	Сумма ваучера должна быть положительной
+msg_voucher_not_found	Ваучер не найден
+msg_wrong_pin	Неверный PIN
+msg_is_already_clocked_in	{name} уже отметил приход
+msg_is_not_clocked_in	{name} не отметил приход
+msg_add_at_least_one_line	Добавьте хотя бы одну строку
+msg_purchase_order_not_found	Заказ поставщику не найден
+msg_po_already_received_or_cancelled	Заказ поставщику уже получен или отменён
+msg_unknown_product	Неизвестный товар {pid}
+msg_no_lines_to_transfer	Нет строк для перемещения
+msg_bad_transfer_file	Неверный файл перемещения: {e}
+msg_bad_aggregator_file	Неверный файл агрегатора: {e}
+msg_at_most_dishes_at_a	Не больше {GUEST_ORDER_MAX_ITEMS} блюд за раз
+msg_no_owner_on_books	В книгах нет владельца
+msg_that_dish_is_not_on	Этого блюда нет в гостевом меню — ничего не добавлено
+msg_type_a_message_first	Сначала введите сообщение
+msg_channel_must_be_sms_or	Канал должен быть sms или whatsapp
+msg_is_not_a_quantity	«{value}» — не количество
+msg_must_be_more_than_0	«{value}» должно быть больше 0
+msg_write_as_item_quantity_e	Запишите «{part}» как Позиция=количество, например Рис=0.2
+msg_reorder_level_can_t_be	Уровень дозаказа не может быть отрицательным
+msg_missing_kot_id	Нет id KOT
+msg_unknown_kot	Неизвестный KOT: {id}
+msg_use_numbers_like_1_to	Используйте числа, например от 1 до 20
+msg_add_at_most_200_tables	Добавляйте не больше 200 столов за раз
+msg_stock_move_missing_id	у stock.move нет id
+msg_stock_ran_out_while_charging	Остаток закончился при списании {product_id}
+msg_read	Чтение {path}: {e}
+msg_write	Запись {path}: {e}
+msg_only_the_owner_can_export	Экспортировать заведение как шаблон может только «Владелец»
+msg_is_not_empty	{path} не пуст
+msg_scheme_names_an_item_that	Схема {scheme} указывает позицию, которой больше нет в меню
+msg_no_usable_template_json_in	Нет пригодного template.json в {path}: {e}
+msg_tax_rate_must_be_between_2	Налоговая ставка {name}: должна быть от 0% до 100%
+msg_recipe_names_not_in_this	{dish}: в рецепте указано {item} — этого нет в шаблоне
+msg_scheme_no_item_named	Схема {scheme}: нет позиции с названием {name}
+msg_shop_logo	Логотип заведения: {e}
+msg_unknown_staff_role	Неизвестная роль сотрудника «{role}»
+msg_unknown_kot_slip_in_shop	Неизвестный kot_slip «{other}» в shop_defaults.json
+msg_write_thumb	Запись миниатюры: {e}
+msg_type_the_amount_first	Сначала введите сумму
+msg_only_one_way_can_be	Пустым можно оставить только один способ (он получит остаток)
+msg_each_way_needs_an_amount	Для каждого способа нужна сумма больше нуля
+msg_the_other_ways_already_cover	Другие способы уже покрывают сумму — уберите пустой
+msg_the_ways_add_up_to	Способы в сумме дают {:.2}, а не {:.2}
 msg_no_table_named	Нет стола с названием «{name}»
 msg_cancelled_no_slip	Отменено: {item} — видно на экране «Кухня»; автопечать KOT выключена, поэтому слипа отмены не будет
 msg_cancelled_slip	Отменено: {item} — кухня получит слип отмены

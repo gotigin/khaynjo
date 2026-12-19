@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — pre kuchynské lístky radšej pou
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} potrebuje front CUPS raw, alebo použite host:9100
 msg_set_your_price_then_add	{name} — nastavte svoju cenu, potom „Pridať položku“
 msg_did_not_take_the_whole	{what} neprijal celý lístok
+msg_empty_file	Prázdny súbor
+msg_unknown_guest_list	Neznámy zoznam hostí „{other}“
+msg_party_not_found	Strana sa nenašla
+msg_unknown_menu_template	Neznáma šablóna menu „{template_id}“
+msg_csv_must_be_utf_8	CSV musí byť text v UTF-8
+msg_unknown_bank_movement	Neznámy bankový pohyb
+msg_branch_not_found	Pobočka sa nenašla
+msg_only_owner_or_admin_can	Históriu môže vymazať iba Vlastník alebo Admin
+msg_that_item_is_no_longer	Táto položka už nie je v «Položky»
+msg_private_code_must_be_digits	Súkromný kód musí mať {PRIVATE_CODE_LEN} číslic
+msg_private_code_must_be_digits_2	Súkromný kód môže obsahovať iba číslice
+msg_unsupported_catalogue_index_schema_want	Nepodporovaná schéma indexu katalógu {n} (očakáva sa {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Nepodporovaná schéma manifestu katalógu {n} (očakáva sa {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	V manifeste katalógu chýba id
+msg_catalogue_manifest_missing_title	V manifeste katalógu chýba názov
+msg_template_id_required	Vyžaduje sa id šablóny
+msg_unsafe_catalogue_path	Nebezpečná cesta v katalógu „{rel}“
+msg_download_state	stav sťahovania: {e}
+msg_checksum_mismatch	Nezhoda kontrolného súčtu: {rel}
+msg_unsupported_items_index_schema_want	Nepodporovaná schéma indexu položiek {n} (očakáva sa {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Balíky z police sú iba verejné
+msg_stub_template	provizórna šablóna: {e}
+msg_catalogue_manifest_missing_template	V manifeste katalógu chýba šablóna
+msg_template_checksum_mismatch	Nezhoda kontrolného súčtu šablóny
+msg_no_template_json_in	V {path} nie je template.json
+msg_currency_scale_overflow	Pretečenie meny pri prepočte desatinných miest
+msg_amount_overflow	Pretečenie sumy
+msg_money_overflow	Pretečenie peňažnej hodnoty
+msg_bad_modifier_price_for	Chybná cena doplnku pre „{name}“
+msg_modifier_price_cannot_be_negative	Cena doplnku nemôže byť záporná
+msg_option_group_needs_a_name	Skupina možností potrebuje názov (napr. Veľkosť*: Malá=199 alebo Prílohy+3: …)
+msg_bad_max_after_in_use	Chybné maximum za + v „{raw}“ — použite Prílohy+3:
+msg_add_on_max_is_at	Maximum doplnkov je najviac 20
+msg_bad_schedule_price_in	Chybná časová cena v „{part}“
+msg_schedule_price_cannot_be_negative	Časová cena nemôže byť záporná
+msg_schedule_window_needs_a_time	Časové okno potrebuje rozsah času
+msg_schedule_needs_hh_mm_hh	Rozvrh potrebuje HH:MM-HH:MM v „{part}“
+msg_time_range_needs_hh_mm	Časový rozsah potrebuje HH:MM-HH:MM, zadané „{s}“
+msg_bad_time_want_hh_mm	Chybný čas „{s}“ (očakáva sa HH:MM)
+msg_bad_day	Chybný deň „{a}“
+msg_not_a_branch_snapshot	Nie je to snímka pobočky: {e}
+msg_not_a_plain_http_s	nie je to obyčajná adresa http(s)
+msg_a_development_build_talks_only	vývojová verzia komunikuje iba s týmto počítačom alebo s LAN, nie s {host}
+msg_a_release_build_talks_to	vydaná verzia komunikuje s produkciou iba cez https
+msg_a_release_build_never_talks	vydaná verzia nikdy nekomunikuje s lokálnou ani LAN adresou ({host})
+msg_type_a_range_like_d1	Zadajte rozsah, napr. D1-D20
+msg_quantity_required	Vyžaduje sa množstvo
+msg_quantity_must_be_a_number	Množstvo musí byť číslo
+msg_amount_required	Vyžaduje sa suma
+msg_invalid_amount	Neplatná suma
+msg_too_many_decimal_places	Príliš veľa desatinných miest
+msg_invalid_percent	Neplatné percento
+msg_percent_must_be_between_0	Percento musí byť od 0 do 100
+msg_this_template_is_for_not	Táto šablóna je pre {app}, nie pre Khaynjo
+msg_this_template_needs_a_newer	Táto šablóna potrebuje novší Khaynjo — najprv aktualizujte aplikáciu
+msg_windows_did_not_allow_it	Windows to nepovolil (výzva správcu bola zamietnutá)
+msg_the_firewall_rule_was_not	Pravidlo brány firewall nebolo pridané — požiadajte toho, kto spravuje účet správcu tohto PC
+msg_no_admin_prompt_on_this	Na tomto počítači nie je výzva správcu (pkexec: {e}) — otvorte TCP {DEFAULT_PORT} a UDP {DISCOVERY_PORT} v jeho bráne firewall
+msg_the_firewall_still_blocks_tcp	Brána firewall stále blokuje TCP {DEFAULT_PORT} — otvorte ho v nastaveniach brány firewall
+msg_could_not_free_port_for	Port {DEFAULT_PORT} sa pre tento obchod nepodarilo uvoľniť — reštartujte aplikáciu
+msg_shop_lan_is_starting_tap	LAN obchodu sa spúšťa — znova ťuknite na «Povoliť extra pokladne»
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} je obsadený — zatvorte druhú aplikáciu obchodu na tomto počítači a potom znova «Povoliť extra pokladne» ({e})
+msg_every_sent_dish_is_skipped	Každé odoslané jedlo je vynechané — na jedlách na opätovnú tlač ťuknite na «V tlači»
+msg_missing_kot_id_send_a	Chýba id KOT — najprv odošlite KOT, potom tlačte znova
+msg_kot_has_no_dishes_to	KOT {kot_no} nemá žiadne jedlá na tlač
+msg_not_allowed_to_reprint_kitchen	Nemáte povolenie znova tlačiť pre kuchyňu: {name}
+msg_no_cancelled_dishes_on_this	Na tejto objednávke nie sú zrušené jedlá
+msg_not_allowed_to_print_kitchen	Nemáte povolenie tlačiť pre kuchyňu: {name}
+msg_connection_closed_before_the_request	spojenie sa zatvorilo skôr, než bola požiadavka dokončená
+msg_customer_not_found_pick_an	Zákazník sa nenašiel — vyberte existujúcu stranu
+msg_customer_required	Vyžaduje sa zákazník
+msg_bad_pay_method	chybný spôsob platby
+msg_table_not_found_2	stôl sa nenašiel
+msg_needs_a_customer	{what} potrebuje zákazníka
+msg_multi_tender_sale_must_use	Predaj s viacerými platbami musí použiť spôsob platby split
+msg_amount_does_not_fit_in	Suma {value} sa nezmestí do 64-bitového celého čísla (pretečenie)
+msg_expected_a_whole_number_got	Očakávalo sa celé číslo, zadané {value}
+msg_could_not_build_bill_image	nepodarilo sa vytvoriť obrázok účtu
+msg_these_books_were_written_by	Tieto knihy zapísal novší Khaynjo (schéma {from}). Na ich otvorenie nainštalujte tú verziu — táto verzia otvára iba schému {SCHEMA_VERSION} a staršie. Vaše súbory sa nezmenili.
+msg_could_not_check_the_books	Knihy sa nepodarilo skontrolovať: {e}
+msg_these_books_are_damaged_restore	Tieto knihy sú poškodené ({check}). Obnovte zálohu v «Nastavenia → Zálohovanie» (alebo skopírujte dobrý .sqlite3 do priečinka záloh). Súbor nebol aktualizovaný.
+msg_owner_pin_is_already_set	PIN Vlastníka je už nastavený
+msg_pin_must_be_4_12	PIN musí mať 4–12 číslic
+msg_owner_account_missing	Chýba účet Vlastníka
+msg_no_pin_reset_is_pending	Žiadne obnovenie PIN nečaká
+msg_choose_a_pin_other_than	Zvoľte iný PIN ako 0000
+msg_pairing_code_missing	chýba párovací kód
+msg_server_address_required	Vyžaduje sa adresa servera
+msg_server_id_missing	chýba id servera
+msg_opening_credit_is_only_during	Počiatočný úver je možný iba počas nastavenia
+msg_only_the_owner_can_seed	Počiatočný úver môže zadať iba Vlastník
+msg_opening_balance_must_be_0	Počiatočný zostatok musí byť > 0
+msg_table_name_required	Vyžaduje sa názov stola
+msg_a_table_named_already_exists	Stôl s názvom {name} už existuje
+msg_this_table_has_an_open	Tento stôl má otvorenú objednávku — najprv ju vyúčtujte, presuňte alebo stôl uvoľnite
+msg_product_not_found	Produkt sa nenašiel
+msg_no_printer_for_that_place	Pre toto miesto nie je tlačiareň — priraďte ju na zariadení obchodu
+msg_kitchen_no_station_does_not	Kuchyňa (bez stanice) netlačí
+msg_enter_at_least_one_payment	Zadajte aspoň jednu sumu platby
+msg_do_not_nest_mixed_pay	Nevnárajte zmiešanú platbu
+msg_use_cash_upi_card_and	Použite «Hotovosť», «UPI», «kard» a/alebo «Na účet»
+msg_each_tender_can_appear_only	Každý spôsob platby sa môže objaviť iba raz
+msg_pick_a_customer_for_the	Vyberte zákazníka pre časť «Na účet»
+msg_payment_parts_must_equal_bill	Časti platby ({sum}) sa musia rovnať účtu ({charged})
+msg_a_0_bill_needs_one	Účet na ₹0 potrebuje jeden spôsob platby na ₹0
+msg_each_payment_amount_must_be	Každá suma platby musí byť > 0
+msg_expense_must_be_0	Výdavok musí byť > 0
+msg_not_allowed_to_log_expenses	Nemáte povolenie zapisovať výdavky
+msg_say_how_the_expense_was	Uveďte, ako bol výdavok zaplatený
+msg_payment_parts_must_equal_the	Časti platby ({sum}) sa musia rovnať výdavku ({amount_paise})
+msg_each_part_must_be_0	Každá časť musí byť > 0, zaplatená v hotovosti, bankou, cez UPI/rail alebo kartou
+msg_amount_must_be_0	Suma musí byť > 0
+msg_not_allowed_to_post_bank	Nemáte povolenie zapisovať bankové pohyby
+msg_bank_movement_not_found	Bankový pohyb sa nenašiel
+msg_unknown_language	Neznámy jazyk
+msg_unknown_country_code	Neznámy kód krajiny „{code}“
+msg_tax_rate_name_required	Vyžaduje sa názov daňovej sadzby
+msg_tax_rate_must_be_between	Daňová sadzba musí byť od 0 % do 100 %
+msg_tax_rate_not_found	Daňová sadzba sa nenašla
+msg_no_tax_rate_named_type	Žiadna daňová sadzba s názvom „{typed}“ — zadajte názov alebo percento
+msg_tax_must_be_between_0	Daň v % musí byť od 0 do 100
+msg_only_the_owner_can_change	Extra pokladne môže meniť iba Vlastník
+msg_only_the_owner_can_change_2	Predaje s nulovou hodnotou môže meniť iba Vlastník
+msg_period_must_be_1_90	Obdobie musí byť 1–90 dní
+msg_show_between_1_and_100	Zobrazte 1 až 100 položiek
+msg_use_jpg_jpeg_png_or	Použite jpg, jpeg, png alebo webp (uloží sa ako WebP)
+msg_business_name_required	Vyžaduje sa názov firmy
+msg_active_branch_missing	Chýba aktívna pobočka
+msg_branch_name_required	Vyžaduje sa názov pobočky
+msg_branch_name_already_used	Názov pobočky sa už používa
+msg_category_not_found	Kategória sa nenašla
+msg_category_name_required	Vyžaduje sa názov kategórie
+msg_station_name_required	Vyžaduje sa názov stanice
+msg_a_kitchen_station_named_already	Kuchynská stanica s názvom {name} už existuje
+msg_station_required	Vyžaduje sa stanica
+msg_stock_change_must_not_be	Zmena zásoby nesmie byť nulová
+msg_not_enough_stock_for_on	Nedostatok zásoby pre {item}: na sklade {on_hand}
+msg_purchase_needs_at_least_one	Nákup potrebuje aspoň jednu položku
+msg_on_account_purchase_needs_a	Nákup na účet potrebuje dodávateľa
+msg_supplier_party_not_found	Dodávateľ sa nenašiel
+msg_purchase_quantity_must_be_0	Množstvo nákupu musí byť > 0
+msg_unit_cost_cannot_be_negative	Jednotková cena nemôže byť záporná
+msg_product_not_found_2	Produkt sa nenašiel: {product_id}
+msg_type_delete_cloud_to_wipe	Zadajte DELETE CLOUD, ak chcete vymazať aj zálohu v cloude
+msg_snapshot_has_no_branch_id	Snímka nemá id pobočky
+msg_that_snapshot_is_from_this	Táto snímka je z vlastnej pobočky tohto zariadenia
+msg_type_the_variants_e_g	Zadajte varianty, napr. polovica=120, plná=200
+msg_note_text_required	Vyžaduje sa text poznámky
+msg_use_jpg_jpeg_png_or_2	Použite jpg, jpeg, png alebo webp
+msg_use_pdf_or_txt	Použite pdf alebo txt
+msg_unknown_attachment_entity	Neznámy objekt prílohy
+msg_no_file_on_this_attachment	Táto príloha nemá súbor
+msg_credit_limit_exceeded_outstanding_limit	Úverový limit prekročený: dlh {owed} / limit {limit} (paise)
+msg_not_enough_stock_for_on_2	Nedostatok zásoby pre {item}: na sklade {on_hand}, na účte {qty}
+msg_voucher_balance_changed_clear_redeem	Zostatok poukážky sa zmenil — zrušte uplatnenie a skúste znova
+msg_split_parts_must_equal_bill	Rozdelené časti ({sum}) sa musia rovnať účtu ({total_paise})
+msg_amend_reason_required	Vyžaduje sa dôvod úpravy
+msg_only_completed_sales_can_be	Upraviť možno iba dokončené predaje
+msg_sale_not_found_or_not	Predaj sa nenašiel alebo sa nedá upraviť
+msg_not_allowed_to_void	Nemáte povolenie stornovať
+msg_void_reason_required	Vyžaduje sa dôvod storna
+msg_sale_not_found_or_already	Predaj sa nenašiel alebo už bol stornovaný
+msg_not_allowed_to_undo	Nemáte povolenie vrátiť späť
+msg_sale_already_voided	Predaj už bol stornovaný
+msg_too_late_to_undo_void	Na vrátenie je neskoro — predaj namiesto toho stornujte v «Denná kniha»
+msg_only_the_seller_can_undo	Tento predaj môže vrátiť späť iba predávajúci
+msg_not_allowed_to_refund	Nemáte povolenie vracať peniaze
+msg_refund_reason_required	Vyžaduje sa dôvod vrátenia peňazí
+msg_sale_not_found_or_not_2	Predaj sa nenašiel alebo sa nedá refundovať
+msg_only_the_owner_can_forget	Spárované zariadenie môže zabudnúť iba Vlastník
+msg_only_the_owner_can_change_3	Párovací kód môže zmeniť iba Vlastník
+msg_the_two_pins_do_not	Tieto dva PIN sa nezhodujú
+msg_emergency_pin_must_be_4	Núdzový PIN musí mať 4–12 číslic
+msg_choose_a_pin_that_is	Zvoľte PIN, ktorý nie je odomykacím PIN nikoho (ani vaším)
+msg_choose_a_pin_that_is_2	Zvoľte PIN, ktorý nie je prihlasovacím heslom nikoho
+msg_emergency_server_login_needs_a	Núdzové prihlásenie na server potrebuje používateľské meno alebo e-mail
+msg_the_two_passwords_do_not	Tieto dve heslá sa nezhodujú
+msg_emergency_server_password_must_be	Núdzové heslo servera musí mať aspoň 6 znakov
+msg_choose_a_password_that_is	Zvoľte heslo, ktoré nie je prihlasovacím heslom nikoho
+msg_choose_a_password_that_is_2	Zvoľte heslo, ktoré nie je odomykacím PIN nikoho
+msg_choose_a_username_that_is	Zvoľte používateľské meno, ktoré nie je prihlásením žiadneho člena personálu
+msg_choose_a_username_that_is_2	Zvoľte používateľské meno, ktoré nie je váš bežný e-mail v cloude
+msg_pick_staff_not_owner_for	Pre tento spôsob odomknutia vyberte personál, nie Vlastníka
+msg_owner_admin_or_manager_pin	Na schválenie sa vyžaduje PIN Vlastníka, Admina alebo manažéra
+msg_that_pin_is_not_an	Tento PIN nie je PIN Vlastníka, Admina ani manažéra
+msg_could_not_allocate_a_free	Nepodarilo sa prideliť voľné používateľské meno
+msg_staff_name_required	Vyžaduje sa meno člena personálu
+msg_username_required	Vyžaduje sa používateľské meno
+msg_username_is_already_used_pick	Používateľské meno „{login_id}“ sa už používa — vyberte iné
+msg_not_allowed_to_manage_team	Nemáte povolenie spravovať tím
+msg_cannot_create_or_assign_owner	Vlastníka nemožno takto vytvoriť ani priradiť
+msg_cannot_give_a_job_above	Nemôžete prideliť funkciu vyššiu, než je vaša
+msg_cannot_grant_screens_you_do	Nemôžete udeliť obrazovky, ktoré sami nemáte
+msg_cannot_grant_rights_you_do	Nemôžete udeliť práva, ktoré sami nemáte
+msg_cannot_change_owner_this_way	Vlastníka nemožno takto zmeniť
+msg_only_the_owner_can_change_4	Niekoho nad vašou funkciou môže meniť iba Vlastník
+msg_staff_not_found	Člen personálu sa nenašiel
+msg_cannot_change_owner_permissions_this	Oprávnenia Vlastníka nemožno takto zmeniť
+msg_staff_not_found_or_is	Člen personálu sa nenašiel alebo je Vlastník
+msg_cannot_change_owner_login_this	Prihlásenie Vlastníka nemožno takto zmeniť
+msg_password_must_be_at_least	Heslo musí mať aspoň 4 znaky
+msg_only_the_user_can_change	Svoje heslo môže zmeniť iba samotný používateľ
+msg_only_you_can_change_your	Svoj PIN môžete zmeniť iba vy
+msg_only_they_can_change_their	Svoj PIN si môže zmeniť iba daná osoba
+msg_cannot_deactivate_yourself	Nemôžete deaktivovať sami seba
+msg_table_is_already_in_use	Stôl sa už používa
+msg_table_is_not_running	Stôl nie je obsadený
+msg_this_table_has_an_open_2	Tento stôl má otvorený účet — najprv zaznamenajte platbu, potom sa uvoľní
+msg_not_allowed_for_kitchen	Pre kuchyňu nie je povolené
+msg_ticket_already_finished	Lístok je už hotový
+msg_only_a_finished_ticket_can	Vrátiť možno iba hotový lístok
+msg_that_ticket_is_too_old	Tento lístok je príliš starý na vrátenie
+msg_cannot_recall_this_ticket	Tento lístok nemožno vrátiť
+msg_scheme_name_required	Vyžaduje sa názov schémy
+msg_party_name_required	Vyžaduje sa názov strany
+msg_has_a_debtor_advance_balance	{name} má dlžný/zálohový zostatok — pred odstránením ho vyrovnajte alebo odpíšte
+msg_has_a_creditor_ap_balance	{name} má veriteľský zostatok (AP) — pred odstránením ho zaplaťte alebo odpíšte
+msg_not_allowed_to_collect_credit	Nemáte povolenie inkasovať úver
+msg_use_cash_upi_rail_or	Použite «Hotovosť», UPI/rail alebo «kard»
+msg_only_owner_manager_can_write	Úver môže odpísať iba Vlastník/manažér
+msg_nothing_to_write_off_balance	Nie je čo odpísať — zostatok je už vyrovnaný
+msg_write_off_needs_a_reason	Odpis potrebuje dôvod
+msg_nothing_payable_for_this_party	Tejto strane nie je nič splatné
+msg_only_owner_manager_can_write_2	Záväzky môže odpísať iba Vlastník/manažér
+msg_nothing_to_write_off	Nie je čo odpísať
+msg_only_the_owner_can_change_5	Ktoré jednotky sa zobrazia vo výberoch, môže meniť iba Vlastník
+msg_unknown_unit	Neznáma jednotka „{code}“
+msg_unit_code_and_name_required	Vyžaduje sa kód a názov jednotky
+msg_is_a_currency_not_a	„{code}“ je mena, nie merná jednotka — peniaze sa nikdy neprepočítavajú ako hmotnosť či dĺžka
+msg_need_two_different_unit_codes	Sú potrebné dva rôzne kódy jednotiek
+msg_conversion_factor_must_be_0	Prevodný koeficient musí byť > 0
+msg_unit_does_not_exist_add	Jednotka „{code}“ neexistuje — najprv ju pridajte
+msg_is_a_standard_unit_its	„{from_code}“ je štandardná jednotka — jej prevody sú pevné a automatické. Definujte radšej tú druhú jednotku (napr. 1 vrece = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) nemožno prepojiť s {to_code} ({b}) — rôzne druhy miery
+msg_that_would_make_a_loop	Vznikol by cyklus — „{to_code}“ už vedie späť k „{from_code}“
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) nemožno previesť na {to_code} ({to_family}) — rôzne druhy miery
+msg_converted_quantity_is_too_large	Prevedené množstvo je príliš veľké
+msg_could_not_write_the_backup	Zálohu sa nepodarilo zapísať do {path}: {e}
+msg_could_not_copy_the_backup	Zálohu sa nepodarilo skopírovať do {path}: {e}
+msg_no_backup_at	V {path} nie je záloha
+msg_could_not_restore_the_books	Obnovenie zlyhalo — knihy boli zaneprázdnené; skúste znova
+msg_not_enough_stock_for_on_3	Nedostatok zásoby pre {name}: na sklade {on_hand}, úprava potrebuje {qty}
+msg_is_damaged_pick_another_backup	{file} je poškodený ({check}) — vyberte inú zálohu
+msg_is_another_app_s_backup	{file} je záloha inej aplikácie, nie týchto kníh
+msg_was_made_by_a_newer	{file} vytvoril novší Khaynjo (schéma {n}); táto verzia otvára najviac schému {SCHEMA_VERSION}
+msg_bad_counter_draft	Chybný koncept pri pulte: {e}
+msg_no_open_counter_draft_with	Žiadny otvorený koncept pri pulte s týmto id
+msg_nothing_to_park_add_items	Nie je čo odložiť — pridajte položky do košíka
+msg_that_counter_draft_is_no	Tento koncept pri pulte už nie je otvorený
+msg_waitlist_entry_not_found_or	Záznam v poradovníku sa nenašiel alebo už sedí
+msg_waitlist_entry_not_found	Záznam v poradovníku sa nenašiel
+msg_only_unsent_lines_can_change	Kuchyňu možno zmeniť iba neodoslaným riadkom
+msg_no_open_order_on_that	Na tomto stole nie je otvorená objednávka
+msg_no_open_bill	Žiadny otvorený účet
+msg_need_at_least_as_many	Na rovnomerné rozdelenie treba aspoň toľko položiek ako hostí
+msg_assign_seat_numbers_on_at	Najprv priraďte čísla miest aspoň dvom skupinám položiek
+msg_no_items_in_that_category	V tejto kategórii nie sú položky
+msg_price_cannot_be_negative	Cena nemôže byť záporná
+msg_give_a_percent_or_a	Zadajte percento alebo pevnú sumu
+msg_top_up_must_be_positive	Dobitie musí byť kladné
+msg_spend_must_be_positive	Útrata musí byť kladná
+msg_wallet_has_only	Peňaženka má iba {amount}
+msg_voucher_code_required	Vyžaduje sa kód poukážky
+msg_voucher_amount_must_be_positive	Suma poukážky musí byť kladná
+msg_voucher_not_found	Poukážka sa nenašla
+msg_wrong_pin	Nesprávny PIN
+msg_is_already_clocked_in	{name} už má zaznamenaný príchod
+msg_is_not_clocked_in	{name} nemá zaznamenaný príchod
+msg_add_at_least_one_line	Pridajte aspoň jeden riadok
+msg_purchase_order_not_found	Objednávka u dodávateľa sa nenašla
+msg_po_already_received_or_cancelled	Objednávka u dodávateľa už bola prijatá alebo zrušená
+msg_unknown_product	Neznámy produkt {pid}
+msg_no_lines_to_transfer	Žiadne riadky na presun
+msg_bad_transfer_file	Chybný súbor presunu: {e}
+msg_bad_aggregator_file	Chybný súbor agregátora: {e}
+msg_at_most_dishes_at_a	Naraz najviac {GUEST_ORDER_MAX_ITEMS} jedál
+msg_no_owner_on_books	V knihách nie je Vlastník
+msg_that_dish_is_not_on	Toto jedlo nie je v menu pre hostí — nič sa nepridalo
+msg_type_a_message_first	Najprv napíšte správu
+msg_channel_must_be_sms_or	Kanál musí byť sms alebo whatsapp
+msg_is_not_a_quantity	„{value}“ nie je množstvo
+msg_must_be_more_than_0	„{value}“ musí byť viac ako 0
+msg_write_as_item_quantity_e	Napíšte „{part}“ ako Položka=množstvo, napr. Ryža=0.2
+msg_reorder_level_can_t_be	Úroveň doobjednania nemôže byť záporná
+msg_missing_kot_id	Chýba id KOT
+msg_unknown_kot	Neznámy KOT: {id}
+msg_use_numbers_like_1_to	Použite čísla, napr. 1 až 20
+msg_add_at_most_200_tables	Naraz pridajte najviac 200 stolov
+msg_stock_move_missing_id	stock.move: chýba id
+msg_stock_ran_out_while_charging	Zásoba sa minula počas účtovania {product_id}
+msg_read	Čítanie {path}: {e}
+msg_write	Zápis {path}: {e}
+msg_only_the_owner_can_export	Obchod ako šablónu môže exportovať iba Vlastník
+msg_is_not_empty	{path} nie je prázdny
+msg_scheme_names_an_item_that	Schéma {scheme} uvádza položku, ktorá už nie je v menu
+msg_no_usable_template_json_in	V {path} nie je použiteľný template.json: {e}
+msg_tax_rate_must_be_between_2	Daňová sadzba {name}: musí byť od 0 % do 100 %
+msg_recipe_names_not_in_this	{dish}: recept uvádza {item} — nie je v tejto šablóne
+msg_scheme_no_item_named	Schéma {scheme}: žiadna položka s názvom {name}
+msg_shop_logo	Logo obchodu: {e}
+msg_unknown_staff_role	Neznáma rola personálu „{role}“
+msg_unknown_kot_slip_in_shop	Neznámy kot_slip „{other}“ v shop_defaults.json
+msg_write_thumb	Zápis náhľadu: {e}
+msg_type_the_amount_first	Najprv zadajte sumu
+msg_only_one_way_can_be	Prázdny môže zostať iba jeden spôsob (dostane zvyšok)
+msg_each_way_needs_an_amount	Každý spôsob potrebuje sumu vyššiu ako nula
+msg_the_other_ways_already_cover	Ostatné spôsoby už pokrývajú sumu — odstráňte prázdny
+msg_the_ways_add_up_to	Spôsoby dávajú spolu {:.2}, nie {:.2}
 msg_no_table_named	Stôl s názvom „{name}“ neexistuje
 msg_cancelled_no_slip	Zrušené: {item} — vidno to na obrazovke «Kuchyňa»; automatická tlač KOT je vypnutá, takže storno lístok nebude
 msg_cancelled_slip	Zrušené: {item} — kuchyňa dostane storno lístok

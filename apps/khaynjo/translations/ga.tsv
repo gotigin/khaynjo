@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — do thicéid chistine is fearr seol
 msg_usb_needs_a_cups_raw	{line} — teastaíonn scuaine raw CUPS ó USB {vid}:{pid}, nó úsáid host:9100
 msg_set_your_price_then_add	{name} — socraigh do phraghas, ansin «Suimigh Comhad»
 msg_did_not_take_the_whole	níor ghlac {what} leis an ticéad ar fad
+msg_empty_file	Comhad folamh
+msg_unknown_guest_list	Liosta aíonna anaithnid '{other}'
+msg_party_not_found	Níor aimsíodh an páirtí
+msg_unknown_menu_template	Teimpléad biachláir anaithnid '{template_id}'
+msg_csv_must_be_utf_8	Caithfidh an CSV a bheith ina théacs UTF-8
+msg_unknown_bank_movement	Gluaiseacht bhainc anaithnid
+msg_branch_not_found	Níor aimsíodh an brainse
+msg_only_owner_or_admin_can	Ní féidir ach leis an Úinéir nó le hAdmin an stair a ghlanadh
+msg_that_item_is_no_longer	Níl an mhír sin in Míreanna a thuilleadh
+msg_private_code_must_be_digits	Caithfidh {PRIVATE_CODE_LEN} dhigit a bheith sa chód príobháideach
+msg_private_code_must_be_digits_2	Ní mór nach mbeadh ach digití sa chód príobháideach
+msg_unsupported_catalogue_index_schema_want	Scéimre innéacs catalóige {n} gan tacaíocht (táthar ag súil le {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Scéimre lastliosta catalóige {n} gan tacaíocht (táthar ag súil le {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Aitheantas in easnamh ar lastliosta na catalóige
+msg_catalogue_manifest_missing_title	Teideal in easnamh ar lastliosta na catalóige
+msg_template_id_required	Tá aitheantas teimpléid riachtanach
+msg_unsafe_catalogue_path	Conair catalóige neamhshábháilte '{rel}'
+msg_download_state	staid na híoslódála: {e}
+msg_checksum_mismatch	Ní mheaitseálann an tsuim seiceála: {rel}
+msg_unsupported_items_index_schema_want	Scéimre innéacs míreanna {n} gan tacaíocht (táthar ag súil le {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Ní bhíonn pacáistí an tseilf ach poiblí
+msg_stub_template	teimpléad bunúsach: {e}
+msg_catalogue_manifest_missing_template	Teimpléad in easnamh ar lastliosta na catalóige
+msg_template_checksum_mismatch	Ní mheaitseálann suim seiceála an teimpléid
+msg_no_template_json_in	Níl aon template.json in {path}
+msg_currency_scale_overflow	Róshreabhadh ar scála an airgeadra
+msg_amount_overflow	Róshreabhadh ar an tsuim
+msg_money_overflow	Róshreabhadh airgid
+msg_bad_modifier_price_for	Praghas mionathraitheora mícheart do '{name}'
+msg_modifier_price_cannot_be_negative	Ní féidir le praghas mionathraitheora a bheith diúltach
+msg_option_group_needs_a_name	Teastaíonn ainm ón ngrúpa roghanna (m.sh. Size*: Small=199 nó Toppings+3: …)
+msg_bad_max_after_in_use	Uasmhéid mícheart i ndiaidh + in '{raw}' — úsáid Toppings+3:
+msg_add_on_max_is_at	Is é 20 an t-uasmhéid breiseán
+msg_bad_schedule_price_in	Praghas sceidil mícheart in '{part}'
+msg_schedule_price_cannot_be_negative	Ní féidir le praghas sceidil a bheith diúltach
+msg_schedule_window_needs_a_time	Teastaíonn raon ama ón bhfuinneog sceidil
+msg_schedule_needs_hh_mm_hh	Teastaíonn HH:MM-HH:MM ón sceideal in '{part}'
+msg_time_range_needs_hh_mm	Teastaíonn HH:MM-HH:MM ón raon ama, fuarthas '{s}'
+msg_bad_time_want_hh_mm	Am mícheart '{s}' (bíodh sé HH:MM)
+msg_bad_day	Lá mícheart '{a}'
+msg_not_a_branch_snapshot	Ní léargas brainse é: {e}
+msg_not_a_plain_http_s	ní seoladh simplí http(s) é
+msg_a_development_build_talks_only	ní labhraíonn leagan forbartha ach leis an meaisín seo nó leis an LAN, ní le {host}
+msg_a_release_build_talks_to	ní labhraíonn leagan scaoilte leis an táirgeadh ach thar https
+msg_a_release_build_never_talks	ní labhraíonn leagan scaoilte riamh le seoladh áitiúil nó LAN ({host})
+msg_type_a_range_like_d1	Clóscríobh raon cosúil le D1-D20
+msg_quantity_required	Tá cainníocht riachtanach
+msg_quantity_must_be_a_number	Caithfidh an chainníocht a bheith ina huimhir
+msg_amount_required	Tá suim riachtanach
+msg_invalid_amount	Suim neamhbhailí
+msg_too_many_decimal_places	An iomarca ionad deachúlach
+msg_invalid_percent	Céatadán neamhbhailí
+msg_percent_must_be_between_0	Caithfidh an céatadán a bheith idir 0 agus 100
+msg_this_template_is_for_not	Is do {app} an teimpléad seo, ní do Khaynjo
+msg_this_template_needs_a_newer	Teastaíonn Khaynjo níos nuaí ón teimpléad seo — nuashonraigh an aip ar dtús
+msg_windows_did_not_allow_it	Níor cheadaigh Windows é (diúltaíodh don leid riaracháin)
+msg_the_firewall_rule_was_not	Níor cuireadh riail an bhalla dóiteáin leis — fiafraigh de cibé duine a ritheann cuntas riaracháin an ríomhaire seo
+msg_no_admin_prompt_on_this	Níl leid riaracháin ar an ríomhaire seo (pkexec: {e}) — oscail TCP {DEFAULT_PORT} agus UDP {DISCOVERY_PORT} ina bhalla dóiteáin
+msg_the_firewall_still_blocks_tcp	Tá an balla dóiteáin fós ag cur bac ar TCP {DEFAULT_PORT} — oscail é i socruithe an bhalla dóiteáin
+msg_could_not_free_port_for	Níorbh fhéidir port {DEFAULT_PORT} a shaoradh don siopa seo — atosaigh an aip
+msg_shop_lan_is_starting_tap	Tá LAN an tsiopa ag tosú — tapáil Ceadaigh tilleacha breise arís
+msg_port_is_busy_close_the	Tá port {DEFAULT_PORT} gnóthach — dún an aip siopa eile ar an ríomhaire seo, ansin tapáil Ceadaigh tilleacha breise arís ({e})
+msg_every_sent_dish_is_skipped	Scipeáiltear gach mias seolta - tapáil I bprionta ar na cinn a athphriontáil
+msg_missing_kot_id_send_a	Aitheantas KOT in easnamh — seol KOT ar dtús, ansin priontáil arís
+msg_kot_has_no_dishes_to	Níl aon mhias le priontáil ag KOT {kot_no}
+msg_not_allowed_to_reprint_kitchen	Níl cead an chistin a athphriontáil: {name}
+msg_no_cancelled_dishes_on_this	Níl aon mhiasa curtha ar ceal ar an ordú seo
+msg_not_allowed_to_print_kitchen	Níl cead an chistin a phriontáil: {name}
+msg_connection_closed_before_the_request	dúnadh an nasc sular críochnaíodh an t-iarratas
+msg_customer_not_found_pick_an	Níor aimsíodh an custaiméir — roghnaigh páirtí atá ann cheana
+msg_customer_required	Tá custaiméir riachtanach
+msg_bad_pay_method	modh íocaíochta mícheart
+msg_table_not_found_2	níor aimsíodh an bord
+msg_needs_a_customer	Teastaíonn custaiméir ó {what}
+msg_multi_tender_sale_must_use	Caithfidh díolachán le roinnt íocaíochtaí an modh íocaíochta Roinn a úsáid
+msg_amount_does_not_fit_in	Ní luíonn an tsuim {value} i slánuimhir 64 giotán (róshreabhadh)
+msg_expected_a_whole_number_got	Bhíothas ag súil le slánuimhir, fuarthas {value}
+msg_could_not_build_bill_image	níorbh fhéidir íomhá an bhille a chruthú
+msg_these_books_were_written_by	Scríobh Khaynjo níos nuaí na leabhair seo (scéimre {from}). Suiteáil an leagan sin chun iad a oscailt — ní osclaíonn an leagan seo ach scéimre {SCHEMA_VERSION} agus níos sine. Níor athraíodh do chuid comhad.
+msg_could_not_check_the_books	Níorbh fhéidir na leabhair a sheiceáil: {e}
+msg_these_books_are_damaged_restore	Tá na leabhair seo damáistithe ({check}). Athchóirigh cúltaca ó Socruithe → Cúltaca (nó cóipeáil .sqlite3 maith isteach san fhillteán cúltacaí). Níor uasghrádaíodh an comhad.
+msg_owner_pin_is_already_set	Tá PIN an Úinéara socraithe cheana
+msg_pin_must_be_4_12	Caithfidh 4–12 dhigit a bheith sa PIN
+msg_owner_account_missing	Cuntas an Úinéara in easnamh
+msg_no_pin_reset_is_pending	Níl aon athshocrú PIN ar feitheamh
+msg_choose_a_pin_other_than	Roghnaigh PIN seachas 0000
+msg_pairing_code_missing	cód péireála in easnamh
+msg_server_address_required	Tá seoladh freastalaí riachtanach
+msg_server_id_missing	aitheantas freastalaí in easnamh
+msg_opening_credit_is_only_during	Ní féidir creidmheas tosaigh a chur isteach ach le linn an tsocraithe
+msg_only_the_owner_can_seed	Ní féidir ach leis an Úinéir creidmheas tosaigh a chur isteach
+msg_opening_balance_must_be_0	Caithfidh an t-iarmhéid tosaigh a bheith > 0
+msg_table_name_required	Tá ainm boird riachtanach
+msg_a_table_named_already_exists	Tá bord darb ainm {name} ann cheana
+msg_this_table_has_an_open	Tá ordú oscailte ag an mbord seo — billeáil é, bog é nó saor é ar dtús
+msg_product_not_found	Níor aimsíodh an táirge
+msg_no_printer_for_that_place	Níl printéir don áit sin — sann ceann ar ghléas an tsiopa
+msg_kitchen_no_station_does_not	Ní phriontálann Cistin (gan stáisiún)
+msg_enter_at_least_one_payment	Cuir isteach suim íocaíochta amháin ar a laghad
+msg_do_not_nest_mixed_pay	Ná neadaigh íocaíocht mheasctha
+msg_use_cash_upi_card_and	Úsáid Airgead tirim, UPI, Cárta, agus/nó Creidmheas
+msg_each_tender_can_appear_only	Ní féidir le gach modh íocaíochta a bheith ann ach uair amháin
+msg_pick_a_customer_for_the	Roghnaigh custaiméir don chuid Creidmheas
+msg_payment_parts_must_equal_bill	Caithfidh codanna na híocaíochta ({sum}) a bheith cothrom leis an mbille ({charged})
+msg_a_0_bill_needs_one	Teastaíonn modh íocaíochta amháin ag ₹0 ó bhille ₹0
+msg_each_payment_amount_must_be	Caithfidh gach suim íocaíochta a bheith > 0
+msg_expense_must_be_0	Caithfidh an costas a bheith > 0
+msg_not_allowed_to_log_expenses	Níl cead costais a thaifeadadh
+msg_say_how_the_expense_was	Abair conas a íocadh an costas
+msg_payment_parts_must_equal_the	Caithfidh codanna na híocaíochta ({sum}) a bheith cothrom leis an gcostas ({amount_paise})
+msg_each_part_must_be_0	Caithfidh gach cuid a bheith > 0, íoctha le hairgead tirim, banc, UPI/rail, nó cárta
+msg_amount_must_be_0	Caithfidh an tsuim a bheith > 0
+msg_not_allowed_to_post_bank	Níl cead gluaiseachtaí bainc a phostáil
+msg_bank_movement_not_found	Níor aimsíodh an ghluaiseacht bhainc
+msg_unknown_language	Teanga anaithnid
+msg_unknown_country_code	Cód tíre anaithnid "{code}"
+msg_tax_rate_name_required	Tá ainm an ráta cánach riachtanach
+msg_tax_rate_must_be_between	Caithfidh an ráta cánach a bheith idir 0% agus 100%
+msg_tax_rate_not_found	Níor aimsíodh an ráta cánach
+msg_no_tax_rate_named_type	Níl aon ráta cánach darb ainm "{typed}" — clóscríobh ainm nó céatadán
+msg_tax_must_be_between_0	Caithfidh % na cánach a bheith idir 0 agus 100
+msg_only_the_owner_can_change	Ní féidir ach leis an Úinéir na tilleacha breise a athrú
+msg_only_the_owner_can_change_2	Ní féidir ach leis an Úinéir díolacháin luach nialais a athrú
+msg_period_must_be_1_90	Caithfidh an tréimhse a bheith 1–90 lá
+msg_show_between_1_and_100	Taispeáin idir 1 agus 100 mír
+msg_use_jpg_jpeg_png_or	Úsáid jpg, jpeg, png, nó webp (stóráilte mar WebP)
+msg_business_name_required	Tá ainm an ghnó riachtanach
+msg_active_branch_missing	Brainse gníomhach in easnamh
+msg_branch_name_required	Tá ainm brainse riachtanach
+msg_branch_name_already_used	Tá ainm an bhrainse in úsáid cheana
+msg_category_not_found	Níor aimsíodh an chatagóir
+msg_category_name_required	Tá ainm catagóire riachtanach
+msg_station_name_required	Tá ainm stáisiúin riachtanach
+msg_a_kitchen_station_named_already	Tá stáisiún cistine darb ainm {name} ann cheana
+msg_station_required	Tá stáisiún riachtanach
+msg_stock_change_must_not_be	Ní cheadaítear athrú stoic de nialas
+msg_not_enough_stock_for_on	Níl dóthain stoic de {item}: {on_hand} ar láimh
+msg_purchase_needs_at_least_one	Teastaíonn mír amháin ar a laghad ón gceannach
+msg_on_account_purchase_needs_a	Teastaíonn páirtí soláthraí ó cheannach ar cuntas
+msg_supplier_party_not_found	Níor aimsíodh an páirtí soláthraí
+msg_purchase_quantity_must_be_0	Caithfidh cainníocht an cheannaigh a bheith > 0
+msg_unit_cost_cannot_be_negative	Ní féidir le costas aonaid a bheith diúltach
+msg_product_not_found_2	Níor aimsíodh an táirge: {product_id}
+msg_type_delete_cloud_to_wipe	Clóscríobh DELETE CLOUD chun cúltaca an scamaill a ghlanadh freisin
+msg_snapshot_has_no_branch_id	Níl aitheantas brainse sa léargas
+msg_that_snapshot_is_from_this	Is ó bhrainse an ghléis seo féin an léargas sin
+msg_type_the_variants_e_g	Clóscríobh na leaganacha, m.sh. Half=120, Full=200
+msg_note_text_required	Tá téacs nóta riachtanach
+msg_use_jpg_jpeg_png_or_2	Úsáid jpg, jpeg, png, nó webp
+msg_use_pdf_or_txt	Úsáid pdf nó txt
+msg_unknown_attachment_entity	Eintiteas ceangaltáin anaithnid
+msg_no_file_on_this_attachment	Níl comhad ar an gceangaltán seo
+msg_credit_limit_exceeded_outstanding_limit	Sáraíodh an teorainn chreidmheasa: amuigh {owed} / teorainn {limit} (paise)
+msg_not_enough_stock_for_on_2	Níl dóthain stoic de {item}: {on_hand} ar láimh, {qty} ar an mbille
+msg_voucher_balance_changed_clear_redeem	D'athraigh iarmhéid an dearbháin — glan an fuascailt agus bain triail eile as
+msg_split_parts_must_equal_bill	Caithfidh na codanna roinnte ({sum}) a bheith cothrom leis an mbille ({total_paise})
+msg_amend_reason_required	Tá cúis leasaithe riachtanach
+msg_only_completed_sales_can_be	Ní féidir ach díolacháin chríochnaithe a leasú
+msg_sale_not_found_or_not	Níor aimsíodh an díolachán nó ní féidir é a leasú
+msg_not_allowed_to_void	Níl cead neamhniú
+msg_void_reason_required	Tá cúis neamhnithe riachtanach
+msg_sale_not_found_or_already	Níor aimsíodh an díolachán nó tá sé neamhnithe cheana
+msg_not_allowed_to_undo	Níl cead cealú
+msg_sale_already_voided	Tá an díolachán neamhnithe cheana
+msg_too_late_to_undo_void	Rómhall le cealú — neamhnigh an díolachán ó Leabhar lae ina ionad
+msg_only_the_seller_can_undo	Ní féidir ach leis an díoltóir an díolachán seo a chealú
+msg_not_allowed_to_refund	Níl cead aisíoc
+msg_refund_reason_required	Tá cúis aisíocaíochta riachtanach
+msg_sale_not_found_or_not_2	Níor aimsíodh an díolachán nó ní féidir é a aisíoc
+msg_only_the_owner_can_forget	Ní féidir ach leis an Úinéir gléas péireáilte a dhearmad
+msg_only_the_owner_can_change_3	Ní féidir ach leis an Úinéir an cód péireála a athrú
+msg_the_two_pins_do_not	Ní mheaitseálann an dá PIN
+msg_emergency_pin_must_be_4	Caithfidh 4–12 dhigit a bheith sa PIN éigeandála
+msg_choose_a_pin_that_is	Roghnaigh PIN nach PIN díghlasála duine ar bith é (do cheann féin san áireamh)
+msg_choose_a_pin_that_is_2	Roghnaigh PIN nach pasfhocal logála isteach duine ar bith é
+msg_emergency_server_login_needs_a	Teastaíonn ainm úsáideora nó ríomhphost ón logáil isteach éigeandála freastalaí
+msg_the_two_passwords_do_not	Ní mheaitseálann an dá phasfhocal
+msg_emergency_server_password_must_be	Caithfidh 6 charachtar ar a laghad a bheith sa phasfhocal éigeandála freastalaí
+msg_choose_a_password_that_is	Roghnaigh pasfhocal nach pasfhocal logála isteach duine ar bith é
+msg_choose_a_password_that_is_2	Roghnaigh pasfhocal nach PIN díghlasála duine ar bith é
+msg_choose_a_username_that_is	Roghnaigh ainm úsáideora nach logáil isteach ball foirne ar bith é
+msg_choose_a_username_that_is_2	Roghnaigh ainm úsáideora nach é do ghnáth-ríomhphost scamaill é
+msg_pick_staff_not_owner_for	Roghnaigh Foireann, ní Úinéir, don bhealach díghlasála seo
+msg_owner_admin_or_manager_pin	Tá PIN Úinéara, Admin, nó Bainisteora riachtanach chun é seo a cheadú
+msg_that_pin_is_not_an	Ní PIN Úinéara, Admin, ná Bainisteora é an PIN sin
+msg_could_not_allocate_a_free	Níorbh fhéidir ainm úsáideora saor a leithdháileadh
+msg_staff_name_required	Tá ainm an bhaill foirne riachtanach
+msg_username_required	Tá ainm úsáideora riachtanach
+msg_username_is_already_used_pick	Tá an t-ainm úsáideora "{login_id}" in úsáid cheana — roghnaigh ceann eile
+msg_not_allowed_to_manage_team	Níl cead an fhoireann a bhainistiú
+msg_cannot_create_or_assign_owner	Ní féidir Úinéir a chruthú ná a shannadh mar seo
+msg_cannot_give_a_job_above	Ní féidir post níos airde ná do phost féin a thabhairt
+msg_cannot_grant_screens_you_do	Ní féidir scáileáin nach bhfuil agat a dheonú
+msg_cannot_grant_rights_you_do	Ní féidir cearta nach bhfuil agat a dheonú
+msg_cannot_change_owner_this_way	Ní féidir an tÚinéir a athrú mar seo
+msg_only_the_owner_can_change_4	Ní féidir ach leis an Úinéir duine os cionn do phoist a athrú
+msg_staff_not_found	Níor aimsíodh an ball foirne
+msg_cannot_change_owner_permissions_this	Ní féidir ceadanna an Úinéara a athrú mar seo
+msg_staff_not_found_or_is	Níor aimsíodh an ball foirne nó is é an tÚinéir é
+msg_cannot_change_owner_login_this	Ní féidir logáil isteach an Úinéara a athrú mar seo
+msg_password_must_be_at_least	Caithfidh 4 charachtar ar a laghad a bheith sa phasfhocal
+msg_only_the_user_can_change	Ní féidir ach leis an úsáideoir a phasfhocal féin a athrú
+msg_only_you_can_change_your	Ní féidir ach leatsa do PIN féin a athrú
+msg_only_they_can_change_their	Ní féidir ach leis an duine féin a PIN féin a athrú
+msg_cannot_deactivate_yourself	Ní féidir leat tú féin a dhíghníomhachtú
+msg_table_is_already_in_use	Tá an bord in úsáid cheana
+msg_table_is_not_running	Níl an bord ar siúl
+msg_this_table_has_an_open_2	Tá bille oscailte ag an mbord seo — taifead an íocaíocht ar dtús, ansin scaoilfear é
+msg_not_allowed_for_kitchen	Ní cheadaítear don chistin
+msg_ticket_already_finished	Tá an ticéad críochnaithe cheana
+msg_only_a_finished_ticket_can	Ní féidir ach ticéad críochnaithe a athghairm
+msg_that_ticket_is_too_old	Tá an ticéad sin róshean le hathghairm
+msg_cannot_recall_this_ticket	Ní féidir an ticéad seo a athghairm
+msg_scheme_name_required	Tá ainm na scéime riachtanach
+msg_party_name_required	Tá ainm an pháirtí riachtanach
+msg_has_a_debtor_advance_balance	Tá iarmhéid féichiúnaí/réamhíocaíochta ag {name} — socraigh nó díscríobh é sula scriosfar
+msg_has_a_creditor_ap_balance	Tá iarmhéid creidiúnaí (AP) ag {name} — íoc nó díscríobh é sula scriosfar
+msg_not_allowed_to_collect_credit	Níl cead creidmheas a bhailiú
+msg_use_cash_upi_rail_or	Úsáid Airgead tirim, UPI/rail, nó Cárta
+msg_only_owner_manager_can_write	Ní féidir ach leis an Úinéir/mBainisteoir creidmheas a dhíscríobh
+msg_nothing_to_write_off_balance	Níl aon rud le díscríobh — tá an t-iarmhéid glan cheana
+msg_write_off_needs_a_reason	Teastaíonn cúis ón díscríobh
+msg_nothing_payable_for_this_party	Níl aon rud iníoctha don pháirtí seo
+msg_only_owner_manager_can_write_2	Ní féidir ach leis an Úinéir/mBainisteoir suimeanna iníoctha a dhíscríobh
+msg_nothing_to_write_off	Níl aon rud le díscríobh
+msg_only_the_owner_can_change_5	Ní féidir ach leis an Úinéir a athrú cé na haonaid a thaispeántar sna roghnóirí
+msg_unknown_unit	Aonad anaithnid '{code}'
+msg_unit_code_and_name_required	Tá cód agus ainm an aonaid riachtanach
+msg_is_a_currency_not_a	Is airgeadra é '{code}', ní aonad tomhais — ní thiontaítear airgead riamh mar a dhéantar le meáchan nó fad
+msg_need_two_different_unit_codes	Teastaíonn dhá chód aonaid éagsúla
+msg_conversion_factor_must_be_0	Caithfidh an fachtóir tiontaithe a bheith > 0
+msg_unit_does_not_exist_add	Níl an t-aonad '{code}' ann — cuir an t-aonad leis ar dtús
+msg_is_a_standard_unit_its	Is aonad caighdeánach é '{from_code}' — tá a thiontuithe socraithe agus uathoibríoch. Sainmhínigh an t-aonad eile ina ionad (m.sh. 1 mhála = 25 kg)
+msg_cannot_link_to_different_kinds	Ní féidir {from_code} ({a}) a nascadh le {to_code} ({b}) — cineálacha tomhais éagsúla
+msg_that_would_make_a_loop	Dhéanfadh sé sin lúb — téann '{to_code}' ar ais go '{from_code}' cheana
+msg_cannot_convert_to_different_kinds	Ní féidir {from_code} ({from_family}) a thiontú go {to_code} ({to_family}) — cineálacha tomhais éagsúla
+msg_converted_quantity_is_too_large	Tá an chainníocht tiontaithe rómhór
+msg_could_not_write_the_backup	Níorbh fhéidir an cúltaca a scríobh chuig {path}: {e}
+msg_could_not_copy_the_backup	Níorbh fhéidir an cúltaca a chóipeáil chuig {path}: {e}
+msg_no_backup_at	Níl aon chúltaca ag {path}
+msg_could_not_restore_the_books	Níorbh fhéidir athchóiriú — bhí na leabhair gnóthach; bain triail eile as
+msg_not_enough_stock_for_on_3	Níl dóthain stoic de {name}: {on_hand} ar láimh, teastaíonn {qty} ón leasú
+msg_is_damaged_pick_another_backup	Tá {file} damáistithe ({check}) — roghnaigh cúltaca eile
+msg_is_another_app_s_backup	Is cúltaca aipe eile é {file}, ní de na leabhair seo
+msg_was_made_by_a_newer	Rinne Khaynjo níos nuaí {file} (scéimre {n}); osclaíonn an leagan seo suas go scéimre {SCHEMA_VERSION}
+msg_bad_counter_draft	Dréacht cuntair mícheart: {e}
+msg_no_open_counter_draft_with	Níl aon dréacht cuntair oscailte leis an aitheantas sin
+msg_nothing_to_park_add_items	Níl aon rud le cur ar leataobh — cuir míreanna sa chiseán
+msg_that_counter_draft_is_no	Níl an dréacht cuntair sin oscailte a thuilleadh
+msg_waitlist_entry_not_found_or	Níor aimsíodh an iontráil ar an liosta feithimh nó tá sí ina suí cheana
+msg_waitlist_entry_not_found	Níor aimsíodh an iontráil ar an liosta feithimh
+msg_only_unsent_lines_can_change	Ní féidir ach le línte nár seoladh an chistin a athrú
+msg_no_open_order_on_that	Níl aon ordú oscailte ar an mbord sin
+msg_no_open_bill	Níl aon bhille oscailte
+msg_need_at_least_as_many	Teastaíonn an oiread míreanna agus atá d'aíonna ar a laghad chun roinnt go cothrom
+msg_assign_seat_numbers_on_at	Sann uimhreacha suíochán do dhá ghrúpa míreanna ar a laghad ar dtús
+msg_no_items_in_that_category	Níl aon mhíreanna sa chatagóir sin
+msg_price_cannot_be_negative	Ní féidir leis an bpraghas a bheith diúltach
+msg_give_a_percent_or_a	Tabhair céatadán nó suim shocraithe
+msg_top_up_must_be_positive	Caithfidh an barr suas a bheith dearfach
+msg_spend_must_be_positive	Caithfidh an caiteachas a bheith dearfach
+msg_wallet_has_only	Níl ach {amount} sa sparán
+msg_voucher_code_required	Tá cód dearbháin riachtanach
+msg_voucher_amount_must_be_positive	Caithfidh suim an dearbháin a bheith dearfach
+msg_voucher_not_found	Níor aimsíodh an dearbhán
+msg_wrong_pin	PIN mícheart
+msg_is_already_clocked_in	Tá {name} clogáilte isteach cheana
+msg_is_not_clocked_in	Níl {name} clogáilte isteach
+msg_add_at_least_one_line	Cuir líne amháin ar a laghad leis
+msg_purchase_order_not_found	Níor aimsíodh an t-ordú ceannaigh
+msg_po_already_received_or_cancelled	Tá an t-ordú ceannaigh faighte nó curtha ar ceal cheana
+msg_unknown_product	Táirge anaithnid {pid}
+msg_no_lines_to_transfer	Níl aon línte le haistriú
+msg_bad_transfer_file	Comhad aistrithe mícheart: {e}
+msg_bad_aggregator_file	Comhad comhbhailitheora mícheart: {e}
+msg_at_most_dishes_at_a	{GUEST_ORDER_MAX_ITEMS} mhias ar a mhéad ag an am
+msg_no_owner_on_books	Níl aon úinéir sna leabhair
+msg_that_dish_is_not_on	Níl an mhias sin ar bhiachlár na n-aíonna — níor cuireadh aon rud leis
+msg_type_a_message_first	Clóscríobh teachtaireacht ar dtús
+msg_channel_must_be_sms_or	Caithfidh an cainéal a bheith sms nó whatsapp
+msg_is_not_a_quantity	Ní cainníocht é "{value}"
+msg_must_be_more_than_0	Caithfidh "{value}" a bheith níos mó ná 0
+msg_write_as_item_quantity_e	Scríobh "{part}" mar Mír=cainníocht, m.sh. Rice=0.2
+msg_reorder_level_can_t_be	Ní féidir leis an leibhéal athordaithe a bheith diúltach
+msg_missing_kot_id	Aitheantas KOT in easnamh
+msg_unknown_kot	KOT anaithnid: {id}
+msg_use_numbers_like_1_to	Úsáid uimhreacha cosúil le 1 go 20
+msg_add_at_most_200_tables	Cuir 200 bord ar a mhéad leis ag an am
+msg_stock_move_missing_id	aitheantas in easnamh ar stock.move
+msg_stock_ran_out_while_charging	Rith an stoc amach agus {product_id} á mhuirearú
+msg_read	Léamh {path}: {e}
+msg_write	Scríobh {path}: {e}
+msg_only_the_owner_can_export	Ní féidir ach leis an Úinéir an siopa a easpórtáil mar theimpléad
+msg_is_not_empty	Níl {path} folamh
+msg_scheme_names_an_item_that	Luann an scéim {scheme} mír nach bhfuil ar an mbiachlár a thuilleadh
+msg_no_usable_template_json_in	Níl aon template.json inúsáidte in {path}: {e}
+msg_tax_rate_must_be_between_2	Ráta cánach {name}: caithfidh sé a bheith idir 0% agus 100%
+msg_recipe_names_not_in_this	{dish}: luann an t-oideas {item} — níl sé sa teimpléad seo
+msg_scheme_no_item_named	Scéim {scheme}: níl aon mhír darb ainm {name}
+msg_shop_logo	Lógó an tsiopa: {e}
+msg_unknown_staff_role	Ról foirne anaithnid '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip anaithnid '{other}' in shop_defaults.json
+msg_write_thumb	Scríobh mionsamhail: {e}
+msg_type_the_amount_first	Clóscríobh an tsuim ar dtús
+msg_only_one_way_can_be	Ní féidir ach bealach amháin a fhágáil bán (tógann sé an chuid eile)
+msg_each_way_needs_an_amount	Teastaíonn suim os cionn nialais ó gach bealach
+msg_the_other_ways_already_cover	Clúdaíonn na bealaí eile an tsuim cheana — bain an ceann bán
+msg_the_ways_add_up_to	Is ionann na bealaí agus {:.2}, ní {:.2}
 msg_no_table_named	Níl aon bhord darb ainm “{name}”
 msg_cancelled_no_slip	{item} curtha ar ceal — ar an scáileán «Cistin»; tá uathphriontáil KOT múchta, mar sin níl duillín cealaithe ann
 msg_cancelled_slip	{item} curtha ar ceal — faigheann an chistin duillín cealaithe

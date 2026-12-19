@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — 厨房单建议在“设置 → �
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} 需要 CUPS 原始队列，或使用 host:9100
 msg_set_your_price_then_add	{name} — 请设置价格，然后点「添加项目」
 msg_did_not_take_the_whole	{what} 未接收整张单据
+msg_empty_file	文件为空
+msg_unknown_guest_list	未知的宾客名单“{other}”
+msg_party_not_found	未找到往来方
+msg_unknown_menu_template	未知的菜单模板“{template_id}”
+msg_csv_must_be_utf_8	CSV 必须是 UTF-8 文本
+msg_unknown_bank_movement	未知的银行收支记录
+msg_branch_not_found	未找到分店
+msg_only_owner_or_admin_can	只有店主或管理员可以清除历史记录
+msg_that_item_is_no_longer	该菜品已不在「项目」中
+msg_private_code_must_be_digits	私人代码必须是 {PRIVATE_CODE_LEN} 位数字
+msg_private_code_must_be_digits_2	私人代码只能包含数字
+msg_unsupported_catalogue_index_schema_want	不支持的目录索引架构 {n}（需要 {SCHEMA_V1}）
+msg_unsupported_catalogue_manifest_schema_want	不支持的目录清单架构 {n}（需要 {SCHEMA_V1}）
+msg_catalogue_manifest_missing_id	目录清单缺少 id
+msg_catalogue_manifest_missing_title	目录清单缺少标题
+msg_template_id_required	需要模板 id
+msg_unsafe_catalogue_path	不安全的目录路径“{rel}”
+msg_download_state	下载状态：{e}
+msg_checksum_mismatch	校验和不匹配：{rel}
+msg_unsupported_items_index_schema_want	不支持的菜品索引架构 {n}（需要 {SCHEMA_V1}）
+msg_shelf_packs_are_public_only	货架包只能是公开的
+msg_stub_template	占位模板：{e}
+msg_catalogue_manifest_missing_template	目录清单缺少模板
+msg_template_checksum_mismatch	模板校验和不匹配
+msg_no_template_json_in	{path} 中没有 template.json
+msg_currency_scale_overflow	货币精度溢出
+msg_amount_overflow	金额溢出
+msg_money_overflow	金额溢出（货币）
+msg_bad_modifier_price_for	“{name}”的附加选项价格无效
+msg_modifier_price_cannot_be_negative	附加选项价格不能为负数
+msg_option_group_needs_a_name	选项组需要名称（例如 Size*: Small=199 或 Toppings+3: …）
+msg_bad_max_after_in_use	“{raw}”中 + 后的上限无效 — 请写成 Toppings+3:
+msg_add_on_max_is_at	加料上限最多为 20
+msg_bad_schedule_price_in	“{part}”中的时段价格无效
+msg_schedule_price_cannot_be_negative	时段价格不能为负数
+msg_schedule_window_needs_a_time	时段需要一个时间范围
+msg_schedule_needs_hh_mm_hh	“{part}”中的时段需要 HH:MM-HH:MM 格式
+msg_time_range_needs_hh_mm	时间范围需要 HH:MM-HH:MM 格式，收到的是“{s}”
+msg_bad_time_want_hh_mm	时间“{s}”无效（应为 HH:MM）
+msg_bad_day	星期“{a}”无效
+msg_not_a_branch_snapshot	不是分店快照：{e}
+msg_not_a_plain_http_s	不是普通的 http(s) 地址
+msg_a_development_build_talks_only	开发版只连接本机或局域网，不能连接 {host}
+msg_a_release_build_talks_to	正式版只通过 https 连接生产服务器
+msg_a_release_build_never_talks	正式版从不连接本地或局域网地址（{host}）
+msg_type_a_range_like_d1	请输入范围，例如 D1-D20
+msg_quantity_required	请填写数量
+msg_quantity_must_be_a_number	数量必须是数字
+msg_amount_required	请填写金额
+msg_invalid_amount	金额无效
+msg_too_many_decimal_places	小数位数过多
+msg_invalid_percent	百分比无效
+msg_percent_must_be_between_0	百分比必须在 0 到 100 之间
+msg_this_template_is_for_not	此模板适用于 {app}，不适用于 Khaynjo
+msg_this_template_needs_a_newer	此模板需要更新版本的 Khaynjo — 请先更新应用
+msg_windows_did_not_allow_it	Windows 未允许此操作（管理员提示被拒绝）
+msg_the_firewall_rule_was_not	未添加防火墙规则 — 请联系管理这台电脑管理员账户的人
+msg_no_admin_prompt_on_this	这台电脑上没有管理员提示（pkexec：{e}）— 请在其防火墙中开放 TCP {DEFAULT_PORT} 和 UDP {DISCOVERY_PORT}
+msg_the_firewall_still_blocks_tcp	防火墙仍在阻止 TCP {DEFAULT_PORT} — 请在防火墙设置中开放它
+msg_could_not_free_port_for	无法为本店释放端口 {DEFAULT_PORT} — 请重启应用
+msg_shop_lan_is_starting_tap	店内局域网正在启动 — 请再点一次「允许额外柜台」
+msg_port_is_busy_close_the	端口 {DEFAULT_PORT} 被占用 — 请关闭这台电脑上的另一个店铺应用，然后再点「允许额外柜台」（{e}）
+msg_every_sent_dish_is_skipped	所有已发送的菜品都被跳过了 — 请在要重打的菜品上点「列入打印」
+msg_missing_kot_id_send_a	缺少 KOT id — 请先发送 KOT，再重新打印
+msg_kot_has_no_dishes_to	KOT {kot_no} 没有可打印的菜品
+msg_not_allowed_to_reprint_kitchen	无权重打厨房单：{name}
+msg_no_cancelled_dishes_on_this	此订单没有已取消的菜品
+msg_not_allowed_to_print_kitchen	无权打印厨房单：{name}
+msg_connection_closed_before_the_request	请求完成前连接已关闭
+msg_customer_not_found_pick_an	未找到顾客 — 请选择已有的往来方
+msg_customer_required	请选择顾客
+msg_bad_pay_method	付款方式无效
+msg_table_not_found_2	未找到桌台
+msg_needs_a_customer	{what} 需要选择顾客
+msg_multi_tender_sale_must_use	多种方式付款的销售必须使用拆分付款方式
+msg_amount_does_not_fit_in	金额 {value} 超出 64 位整数范围（溢出）
+msg_expected_a_whole_number_got	应为整数，收到的是 {value}
+msg_could_not_build_bill_image	无法生成账单图片
+msg_these_books_were_written_by	这些账本由更新版本的 Khaynjo 写入（架构 {from}）。请安装该版本来打开 — 此版本只能打开架构 {SCHEMA_VERSION} 及更早的账本。您的文件未被更改。
+msg_could_not_check_the_books	无法检查账本：{e}
+msg_these_books_are_damaged_restore	这些账本已损坏（{check}）。请在「设置 → 备份」中恢复备份（或将完好的 .sqlite3 复制到 backups 文件夹）。文件未被升级。
+msg_owner_pin_is_already_set	店主 PIN 已设置
+msg_pin_must_be_4_12	PIN 必须是 4–12 位数字
+msg_owner_account_missing	缺少店主账户
+msg_no_pin_reset_is_pending	没有待处理的 PIN 重置
+msg_choose_a_pin_other_than	请选择 0000 以外的 PIN
+msg_pairing_code_missing	缺少配对码
+msg_server_address_required	请填写服务器地址
+msg_server_id_missing	缺少服务器 id
+msg_opening_credit_is_only_during	期初赊账只能在初始设置时录入
+msg_only_the_owner_can_seed	只有店主可以录入期初赊账
+msg_opening_balance_must_be_0	期初余额必须 > 0
+msg_table_name_required	请填写桌台名称
+msg_a_table_named_already_exists	名为 {name} 的桌台已存在
+msg_this_table_has_an_open	此桌台有未结订单 — 请先结账、转台或清台
+msg_product_not_found	未找到商品
+msg_no_printer_for_that_place	该位置没有打印机 — 请在店铺主设备上分配一台
+msg_kitchen_no_station_does_not	厨房（无档口）不打印
+msg_enter_at_least_one_payment	请至少输入一笔付款金额
+msg_do_not_nest_mixed_pay	混合付款不能嵌套
+msg_use_cash_upi_card_and	请使用「现金」、UPI、「银行卡」和/或「赊账」
+msg_each_tender_can_appear_only	每种付款方式只能出现一次
+msg_pick_a_customer_for_the	请为「赊账」部分选择顾客
+msg_payment_parts_must_equal_bill	各付款部分（{sum}）必须等于账单金额（{charged}）
+msg_a_0_bill_needs_one	₹0 账单需要一种付款方式，金额为 ₹0
+msg_each_payment_amount_must_be	每笔付款金额必须 > 0
+msg_expense_must_be_0	支出必须 > 0
+msg_not_allowed_to_log_expenses	无权记录支出
+msg_say_how_the_expense_was	请说明支出的付款方式
+msg_payment_parts_must_equal_the	各付款部分（{sum}）必须等于支出金额（{amount_paise}）
+msg_each_part_must_be_0	每部分必须 > 0，并用现金、银行、UPI/rail 或银行卡支付
+msg_amount_must_be_0	金额必须 > 0
+msg_not_allowed_to_post_bank	无权记录银行收支
+msg_bank_movement_not_found	未找到银行收支记录
+msg_unknown_language	未知语言
+msg_unknown_country_code	未知国家代码“{code}”
+msg_tax_rate_name_required	请填写税率名称
+msg_tax_rate_must_be_between	税率必须在 0% 到 100% 之间
+msg_tax_rate_not_found	未找到税率
+msg_no_tax_rate_named_type	没有名为“{typed}”的税率 — 请输入名称或百分比
+msg_tax_must_be_between_0	税 % 必须在 0 到 100 之间
+msg_only_the_owner_can_change	只有店主可以更改额外柜台
+msg_only_the_owner_can_change_2	只有店主可以更改零金额销售设置
+msg_period_must_be_1_90	期间必须为 1–90 天
+msg_show_between_1_and_100	显示 1 到 100 个菜品
+msg_use_jpg_jpeg_png_or	请使用 jpg、jpeg、png 或 webp（以 WebP 格式保存）
+msg_business_name_required	请填写商家名称
+msg_active_branch_missing	缺少当前分店
+msg_branch_name_required	请填写分店名称
+msg_branch_name_already_used	分店名称已被使用
+msg_category_not_found	未找到分类
+msg_category_name_required	请填写分类名称
+msg_station_name_required	请填写档口名称
+msg_a_kitchen_station_named_already	名为 {name} 的厨房档口已存在
+msg_station_required	请选择档口
+msg_stock_change_must_not_be	库存变动不能为零
+msg_not_enough_stock_for_on	{item} 库存不足：现有 {on_hand}
+msg_purchase_needs_at_least_one	采购至少需要一项商品
+msg_on_account_purchase_needs_a	挂账采购需要选择供应商往来方
+msg_supplier_party_not_found	未找到供应商往来方
+msg_purchase_quantity_must_be_0	采购数量必须 > 0
+msg_unit_cost_cannot_be_negative	单位成本不能为负数
+msg_product_not_found_2	未找到商品：{product_id}
+msg_type_delete_cloud_to_wipe	输入 DELETE CLOUD 以同时清除云端备份
+msg_snapshot_has_no_branch_id	快照没有分店 id
+msg_that_snapshot_is_from_this	该快照来自本设备所属的分店
+msg_type_the_variants_e_g	请输入规格，例如 Half=120, Full=200
+msg_note_text_required	请填写备注内容
+msg_use_jpg_jpeg_png_or_2	请使用 jpg、jpeg、png 或 webp
+msg_use_pdf_or_txt	请使用 pdf 或 txt
+msg_unknown_attachment_entity	未知的附件对象
+msg_no_file_on_this_attachment	此附件没有文件
+msg_credit_limit_exceeded_outstanding_limit	超出赊账额度：未结 {owed} / 额度 {limit}（paise）
+msg_not_enough_stock_for_on_2	{item} 库存不足：现有 {on_hand}，账单上 {qty}
+msg_voucher_balance_changed_clear_redeem	代金券余额已变动 — 请清除兑换后重试
+msg_split_parts_must_equal_bill	拆分部分（{sum}）必须等于账单金额（{total_paise}）
+msg_amend_reason_required	请填写修改原因
+msg_only_completed_sales_can_be	只有已完成的销售可以修改
+msg_sale_not_found_or_not	未找到销售或该销售不可修改
+msg_not_allowed_to_void	无权作废
+msg_void_reason_required	请填写作废原因
+msg_sale_not_found_or_already	未找到销售或已作废
+msg_not_allowed_to_undo	无权撤销
+msg_sale_already_voided	该销售已作废
+msg_too_late_to_undo_void	已来不及撤销 — 请改在「日记账」中作废该销售
+msg_only_the_seller_can_undo	只有开单人可以撤销这笔销售
+msg_not_allowed_to_refund	无权退款
+msg_refund_reason_required	请填写退款原因
+msg_sale_not_found_or_not_2	未找到销售或该销售不可退款
+msg_only_the_owner_can_forget	只有店主可以移除已配对的设备
+msg_only_the_owner_can_change_3	只有店主可以更改配对码
+msg_the_two_pins_do_not	两次输入的 PIN 不一致
+msg_emergency_pin_must_be_4	紧急 PIN 必须是 4–12 位数字
+msg_choose_a_pin_that_is	请选择一个不是任何人解锁 PIN 的 PIN（包括您自己的）
+msg_choose_a_pin_that_is_2	请选择一个不是任何人登录密码的 PIN
+msg_emergency_server_login_needs_a	紧急服务器登录需要用户名或邮箱
+msg_the_two_passwords_do_not	两次输入的密码不一致
+msg_emergency_server_password_must_be	紧急服务器密码至少需要 6 个字符
+msg_choose_a_password_that_is	请选择一个不是任何人登录密码的密码
+msg_choose_a_password_that_is_2	请选择一个不是任何人解锁 PIN 的密码
+msg_choose_a_username_that_is	请选择一个不是任何员工登录名的用户名
+msg_choose_a_username_that_is_2	请选择一个不是您常用云端邮箱的用户名
+msg_pick_staff_not_owner_for	此解锁方式请选择员工，而不是店主
+msg_owner_admin_or_manager_pin	批准此操作需要店主、管理员或经理的 PIN
+msg_that_pin_is_not_an	该 PIN 不是店主、管理员或经理的 PIN
+msg_could_not_allocate_a_free	无法分配可用的用户名
+msg_staff_name_required	请填写员工姓名
+msg_username_required	请填写用户名
+msg_username_is_already_used_pick	用户名“{login_id}”已被使用 — 请换一个
+msg_not_allowed_to_manage_team	无权管理团队
+msg_cannot_create_or_assign_owner	不能用这种方式创建或指定店主
+msg_cannot_give_a_job_above	不能分配高于您自己的职位
+msg_cannot_grant_screens_you_do	不能授予您自己没有的页面
+msg_cannot_grant_rights_you_do	不能授予您自己没有的权限
+msg_cannot_change_owner_this_way	不能用这种方式更改店主
+msg_only_the_owner_can_change_4	只有店主可以更改职位高于您的人
+msg_staff_not_found	未找到员工
+msg_cannot_change_owner_permissions_this	不能用这种方式更改店主权限
+msg_staff_not_found_or_is	未找到员工，或对方是店主
+msg_cannot_change_owner_login_this	不能用这种方式更改店主登录
+msg_password_must_be_at_least	密码至少需要 4 个字符
+msg_only_the_user_can_change	只有用户本人可以更改自己的密码
+msg_only_you_can_change_your	只有您本人可以更改自己的 PIN
+msg_only_they_can_change_their	只有对方本人可以更改自己的 PIN
+msg_cannot_deactivate_yourself	不能停用您自己
+msg_table_is_already_in_use	桌台已在使用中
+msg_table_is_not_running	桌台未在使用中
+msg_this_table_has_an_open_2	此桌台有未结账单 — 请先记录付款，之后桌台会自动释放
+msg_not_allowed_for_kitchen	厨房无权执行此操作
+msg_ticket_already_finished	单据已完成
+msg_only_a_finished_ticket_can	只有已完成的单据可以召回
+msg_that_ticket_is_too_old	该单据太久，无法召回
+msg_cannot_recall_this_ticket	无法召回此单据
+msg_scheme_name_required	请填写方案名称
+msg_party_name_required	请填写往来方名称
+msg_has_a_debtor_advance_balance	{name} 有应收/预付余额 — 删除前请先结清或核销
+msg_has_a_creditor_ap_balance	{name} 有应付（AP）余额 — 删除前请先付清或核销
+msg_not_allowed_to_collect_credit	无权收取赊账
+msg_use_cash_upi_rail_or	请使用「现金」、UPI/rail 或「银行卡」
+msg_only_owner_manager_can_write	只有店主/经理可以核销赊账
+msg_nothing_to_write_off_balance	没有可核销的 — 余额已结清
+msg_write_off_needs_a_reason	核销需要填写原因
+msg_nothing_payable_for_this_party	此往来方没有应付款
+msg_only_owner_manager_can_write_2	只有店主/经理可以核销应付款
+msg_nothing_to_write_off	没有可核销的
+msg_only_the_owner_can_change_5	只有店主可以更改选择器中显示哪些单位
+msg_unknown_unit	未知单位“{code}”
+msg_unit_code_and_name_required	请填写单位代码和名称
+msg_is_a_currency_not_a	“{code}”是货币，不是计量单位 — 金额从不像重量或长度那样换算
+msg_need_two_different_unit_codes	需要两个不同的单位代码
+msg_conversion_factor_must_be_0	换算系数必须 > 0
+msg_unit_does_not_exist_add	单位“{code}”不存在 — 请先添加该单位
+msg_is_a_standard_unit_its	“{from_code}”是标准单位 — 它的换算是固定且自动的。请改为定义另一个单位（例如 1 bag = 25 kg）
+msg_cannot_link_to_different_kinds	无法将 {from_code}（{a}）关联到 {to_code}（{b}）— 计量类型不同
+msg_that_would_make_a_loop	这会形成循环 — “{to_code}”已经能换算回“{from_code}”
+msg_cannot_convert_to_different_kinds	无法将 {from_code}（{from_family}）换算为 {to_code}（{to_family}）— 计量类型不同
+msg_converted_quantity_is_too_large	换算后的数量过大
+msg_could_not_write_the_backup	无法将备份写入 {path}：{e}
+msg_could_not_copy_the_backup	无法将备份复制到 {path}：{e}
+msg_no_backup_at	{path} 处没有备份
+msg_could_not_restore_the_books	无法恢复 — 账本正忙，请重试
+msg_not_enough_stock_for_on_3	{name} 库存不足：现有 {on_hand}，修改需要 {qty}
+msg_is_damaged_pick_another_backup	{file} 已损坏（{check}）— 请选择另一个备份
+msg_is_another_app_s_backup	{file} 是另一个应用的备份，不是这些账本的
+msg_was_made_by_a_newer	{file} 由更新版本的 Khaynjo 创建（架构 {n}）；此版本最多只能打开架构 {SCHEMA_VERSION}
+msg_bad_counter_draft	柜台草稿无效：{e}
+msg_no_open_counter_draft_with	没有该 id 的未结柜台草稿
+msg_nothing_to_park_add_items	没有可挂起的内容 — 请先往购物车添加菜品
+msg_that_counter_draft_is_no	该柜台草稿已不再处于未结状态
+msg_waitlist_entry_not_found_or	未找到候位记录，或已入座
+msg_waitlist_entry_not_found	未找到候位记录
+msg_only_unsent_lines_can_change	只有未发送的菜品行可以更换厨房
+msg_no_open_order_on_that	该桌台没有未结订单
+msg_no_open_bill	没有未结账单
+msg_need_at_least_as_many	要平均拆分，菜品数量至少要和客人数量一样多
+msg_assign_seat_numbers_on_at	请先为至少两组菜品分配座位号
+msg_no_items_in_that_category	该分类中没有菜品
+msg_price_cannot_be_negative	价格不能为负数
+msg_give_a_percent_or_a	请填写百分比或固定金额
+msg_top_up_must_be_positive	充值金额必须为正数
+msg_spend_must_be_positive	消费金额必须为正数
+msg_wallet_has_only	钱包只有 {amount}
+msg_voucher_code_required	请填写代金券代码
+msg_voucher_amount_must_be_positive	代金券金额必须为正数
+msg_voucher_not_found	未找到代金券
+msg_wrong_pin	PIN 错误
+msg_is_already_clocked_in	{name} 已经打卡上班
+msg_is_not_clocked_in	{name} 尚未打卡上班
+msg_add_at_least_one_line	请至少添加一行
+msg_purchase_order_not_found	未找到采购单
+msg_po_already_received_or_cancelled	采购单已收货或已取消
+msg_unknown_product	未知商品 {pid}
+msg_no_lines_to_transfer	没有可调拨的行
+msg_bad_transfer_file	调拨文件无效：{e}
+msg_bad_aggregator_file	外卖平台文件无效：{e}
+msg_at_most_dishes_at_a	每次最多 {GUEST_ORDER_MAX_ITEMS} 道菜
+msg_no_owner_on_books	账本中没有店主
+msg_that_dish_is_not_on	该菜品不在宾客菜单上 — 未添加任何内容
+msg_type_a_message_first	请先输入消息
+msg_channel_must_be_sms_or	渠道必须是 sms 或 whatsapp
+msg_is_not_a_quantity	“{value}”不是数量
+msg_must_be_more_than_0	“{value}”必须大于 0
+msg_write_as_item_quantity_e	请将“{part}”写成 菜品=数量，例如 Rice=0.2
+msg_reorder_level_can_t_be	补货水平不能为负数
+msg_missing_kot_id	缺少 KOT id
+msg_unknown_kot	未知 KOT：{id}
+msg_use_numbers_like_1_to	请使用数字，例如 1 到 20
+msg_add_at_most_200_tables	每次最多添加 200 张桌台
+msg_stock_move_missing_id	stock.move 缺少 id
+msg_stock_ran_out_while_charging	收款时 {product_id} 库存用完了
+msg_read	读取 {path}：{e}
+msg_write	写入 {path}：{e}
+msg_only_the_owner_can_export	只有店主可以将店铺导出为模板
+msg_is_not_empty	{path} 不是空的
+msg_scheme_names_an_item_that	方案 {scheme} 引用了一个已不在菜单上的菜品
+msg_no_usable_template_json_in	{path} 中没有可用的 template.json：{e}
+msg_tax_rate_must_be_between_2	税率 {name}：必须在 0% 到 100% 之间
+msg_recipe_names_not_in_this	{dish}：配方引用了 {item} — 不在此模板中
+msg_scheme_no_item_named	方案 {scheme}：没有名为 {name} 的菜品
+msg_shop_logo	店铺标志：{e}
+msg_unknown_staff_role	未知员工角色“{role}”
+msg_unknown_kot_slip_in_shop	shop_defaults.json 中有未知的 kot_slip“{other}”
+msg_write_thumb	写入缩略图：{e}
+msg_type_the_amount_first	请先输入金额
+msg_only_one_way_can_be	只能有一种方式留空（它承担剩余金额）
+msg_each_way_needs_an_amount	每种方式都需要大于零的金额
+msg_the_other_ways_already_cover	其他方式已覆盖全部金额 — 请删除留空的那一项
+msg_the_ways_add_up_to	各方式合计为 {:.2}，而不是 {:.2}
 msg_no_table_named	没有名为“{name}”的桌台
 msg_cancelled_no_slip	{item} 已取消 — 显示在厨房屏幕上；KOT 自动打印已关闭，因此不打印取消单
 msg_cancelled_slip	{item} 已取消 — 厨房会收到取消单

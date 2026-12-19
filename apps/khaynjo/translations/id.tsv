@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — untuk tiket dapur sebaiknya pakai 
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} perlu antrean CUPS raw atau gunakan host:9100
 msg_set_your_price_then_add	{name} — atur harga Anda, lalu «Tambah item»
 msg_did_not_take_the_whole	{what} tidak menerima seluruh tiket
+msg_empty_file	File kosong
+msg_unknown_guest_list	Daftar tamu '{other}' tidak dikenal
+msg_party_not_found	Pihak tidak ditemukan
+msg_unknown_menu_template	Templat menu '{template_id}' tidak dikenal
+msg_csv_must_be_utf_8	CSV harus berupa teks UTF-8
+msg_unknown_bank_movement	Mutasi bank tidak dikenal
+msg_branch_not_found	Cabang tidak ditemukan
+msg_only_owner_or_admin_can	Hanya Pemilik atau Admin yang dapat menghapus riwayat
+msg_that_item_is_no_longer	Item itu sudah tidak ada di «Item»
+msg_private_code_must_be_digits	Kode pribadi harus {PRIVATE_CODE_LEN} digit
+msg_private_code_must_be_digits_2	Kode pribadi hanya boleh berisi angka
+msg_unsupported_catalogue_index_schema_want	Skema indeks katalog {n} tidak didukung (seharusnya {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Skema manifes katalog {n} tidak didukung (seharusnya {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Manifes katalog tidak memiliki id
+msg_catalogue_manifest_missing_title	Manifes katalog tidak memiliki judul
+msg_template_id_required	Id templat wajib diisi
+msg_unsafe_catalogue_path	Jalur katalog tidak aman '{rel}'
+msg_download_state	status unduhan: {e}
+msg_checksum_mismatch	Checksum tidak cocok: {rel}
+msg_unsupported_items_index_schema_want	Skema indeks item {n} tidak didukung (seharusnya {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Paket rak hanya bersifat publik
+msg_stub_template	templat sementara: {e}
+msg_catalogue_manifest_missing_template	Manifes katalog tidak memiliki templat
+msg_template_checksum_mismatch	Checksum templat tidak cocok
+msg_no_template_json_in	Tidak ada template.json di {path}
+msg_currency_scale_overflow	Skala mata uang melebihi batas
+msg_amount_overflow	Jumlah melebihi batas
+msg_money_overflow	Nilai uang melebihi batas
+msg_bad_modifier_price_for	Harga tambahan untuk '{name}' tidak valid
+msg_modifier_price_cannot_be_negative	Harga tambahan tidak boleh negatif
+msg_option_group_needs_a_name	Grup opsi perlu nama (mis. Ukuran*: Kecil=199 atau Topping+3: …)
+msg_bad_max_after_in_use	Maksimum setelah + di '{raw}' tidak valid — gunakan Topping+3:
+msg_add_on_max_is_at	Maksimum tambahan paling banyak 20
+msg_bad_schedule_price_in	Harga jadwal di '{part}' tidak valid
+msg_schedule_price_cannot_be_negative	Harga jadwal tidak boleh negatif
+msg_schedule_window_needs_a_time	Rentang jadwal perlu rentang waktu
+msg_schedule_needs_hh_mm_hh	Jadwal perlu HH:MM-HH:MM di '{part}'
+msg_time_range_needs_hh_mm	Rentang waktu perlu HH:MM-HH:MM, didapat '{s}'
+msg_bad_time_want_hh_mm	Waktu '{s}' tidak valid (seharusnya HH:MM)
+msg_bad_day	Hari '{a}' tidak valid
+msg_not_a_branch_snapshot	Bukan snapshot cabang: {e}
+msg_not_a_plain_http_s	bukan alamat http(s) biasa
+msg_a_development_build_talks_only	versi pengembangan hanya terhubung ke mesin ini atau LAN, bukan ke {host}
+msg_a_release_build_talks_to	versi rilis terhubung ke produksi hanya melalui https
+msg_a_release_build_never_talks	versi rilis tidak pernah terhubung ke alamat lokal atau LAN ({host})
+msg_type_a_range_like_d1	Ketik rentang seperti D1-D20
+msg_quantity_required	Jumlah wajib diisi
+msg_quantity_must_be_a_number	Jumlah harus berupa angka
+msg_amount_required	Nominal wajib diisi
+msg_invalid_amount	Nominal tidak valid
+msg_too_many_decimal_places	Terlalu banyak angka desimal
+msg_invalid_percent	Persen tidak valid
+msg_percent_must_be_between_0	Persen harus antara 0 dan 100
+msg_this_template_is_for_not	Templat ini untuk {app}, bukan Khaynjo
+msg_this_template_needs_a_newer	Templat ini memerlukan Khaynjo yang lebih baru — perbarui aplikasi dulu
+msg_windows_did_not_allow_it	Windows tidak mengizinkannya (permintaan admin ditolak)
+msg_the_firewall_rule_was_not	Aturan firewall tidak ditambahkan — tanyakan kepada pengelola akun admin PC ini
+msg_no_admin_prompt_on_this	Tidak ada permintaan admin di komputer ini (pkexec: {e}) — buka TCP {DEFAULT_PORT} dan UDP {DISCOVERY_PORT} di firewall-nya
+msg_the_firewall_still_blocks_tcp	Firewall masih memblokir TCP {DEFAULT_PORT} — buka di pengaturan firewall
+msg_could_not_free_port_for	Tidak dapat membebaskan port {DEFAULT_PORT} untuk toko ini — mulai ulang aplikasi
+msg_shop_lan_is_starting_tap	LAN toko sedang dimulai — ketuk «Izinkan kasir tambahan» lagi
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} sedang dipakai — tutup aplikasi toko lain di komputer ini, lalu «Izinkan kasir tambahan» lagi ({e})
+msg_every_sent_dish_is_skipped	Semua hidangan yang dikirim dilewati — ketuk «Dalam cetak» pada yang ingin dicetak ulang
+msg_missing_kot_id_send_a	Id KOT tidak ada — kirim KOT dulu, lalu cetak lagi
+msg_kot_has_no_dishes_to	KOT {kot_no} tidak memiliki hidangan untuk dicetak
+msg_not_allowed_to_reprint_kitchen	Tidak diizinkan mencetak ulang dapur: {name}
+msg_no_cancelled_dishes_on_this	Tidak ada hidangan yang dibatalkan di pesanan ini
+msg_not_allowed_to_print_kitchen	Tidak diizinkan mencetak dapur: {name}
+msg_connection_closed_before_the_request	koneksi tertutup sebelum permintaan selesai
+msg_customer_not_found_pick_an	Pelanggan tidak ditemukan — pilih pihak yang sudah ada
+msg_customer_required	Pelanggan wajib diisi
+msg_bad_pay_method	metode pembayaran tidak valid
+msg_table_not_found_2	meja tidak ditemukan
+msg_needs_a_customer	{what} memerlukan pelanggan
+msg_multi_tender_sale_must_use	Penjualan dengan beberapa pembayaran harus memakai metode pembayaran split
+msg_amount_does_not_fit_in	Nominal {value} tidak muat dalam bilangan bulat 64-bit (melebihi batas)
+msg_expected_a_whole_number_got	Seharusnya bilangan bulat, didapat {value}
+msg_could_not_build_bill_image	tidak dapat membuat gambar tagihan
+msg_these_books_were_written_by	Buku ini ditulis oleh Khaynjo yang lebih baru (skema {from}). Pasang versi tersebut untuk membukanya — versi ini hanya membuka skema {SCHEMA_VERSION} dan yang lebih lama. File Anda tidak diubah.
+msg_could_not_check_the_books	Tidak dapat memeriksa buku: {e}
+msg_these_books_are_damaged_restore	Buku ini rusak ({check}). Pulihkan cadangan dari Pengaturan → Cadangan (atau salin .sqlite3 yang baik ke folder backups). File tidak ditingkatkan.
+msg_owner_pin_is_already_set	PIN Pemilik sudah diatur
+msg_pin_must_be_4_12	PIN harus 4–12 digit
+msg_owner_account_missing	Akun Pemilik tidak ada
+msg_no_pin_reset_is_pending	Tidak ada reset PIN yang tertunda
+msg_choose_a_pin_other_than	Pilih PIN selain 0000
+msg_pairing_code_missing	kode pemasangan tidak ada
+msg_server_address_required	Alamat server wajib diisi
+msg_server_id_missing	id server tidak ada
+msg_opening_credit_is_only_during	Kredit awal hanya bisa diisi saat penyiapan
+msg_only_the_owner_can_seed	Hanya Pemilik yang dapat mengisi kredit awal
+msg_opening_balance_must_be_0	Saldo awal harus > 0
+msg_table_name_required	Nama meja wajib diisi
+msg_a_table_named_already_exists	Meja bernama {name} sudah ada
+msg_this_table_has_an_open	Meja ini punya pesanan terbuka — tagih, pindahkan, atau kosongkan dulu
+msg_product_not_found	Produk tidak ditemukan
+msg_no_printer_for_that_place	Tidak ada printer untuk tempat itu — tetapkan satu di perangkat toko
+msg_kitchen_no_station_does_not	Dapur (tanpa stasiun) tidak mencetak
+msg_enter_at_least_one_payment	Masukkan setidaknya satu nominal pembayaran
+msg_do_not_nest_mixed_pay	Jangan menumpuk pembayaran campuran
+msg_use_cash_upi_card_and	Gunakan Tunai, UPI, Kartu, dan/atau Kredit
+msg_each_tender_can_appear_only	Setiap metode pembayaran hanya boleh muncul sekali
+msg_pick_a_customer_for_the	Pilih pelanggan untuk bagian Kredit
+msg_payment_parts_must_equal_bill	Bagian pembayaran ({sum}) harus sama dengan tagihan ({charged})
+msg_a_0_bill_needs_one	Tagihan ₹0 perlu satu metode pembayaran sebesar ₹0
+msg_each_payment_amount_must_be	Setiap nominal pembayaran harus > 0
+msg_expense_must_be_0	Pengeluaran harus > 0
+msg_not_allowed_to_log_expenses	Tidak diizinkan mencatat pengeluaran
+msg_say_how_the_expense_was	Sebutkan cara pengeluaran dibayar
+msg_payment_parts_must_equal_the	Bagian pembayaran ({sum}) harus sama dengan pengeluaran ({amount_paise})
+msg_each_part_must_be_0	Setiap bagian harus > 0, dibayar tunai, bank, UPI/rail, atau kartu
+msg_amount_must_be_0	Nominal harus > 0
+msg_not_allowed_to_post_bank	Tidak diizinkan mencatat mutasi bank
+msg_bank_movement_not_found	Mutasi bank tidak ditemukan
+msg_unknown_language	Bahasa tidak dikenal
+msg_unknown_country_code	Kode negara "{code}" tidak dikenal
+msg_tax_rate_name_required	Nama tarif pajak wajib diisi
+msg_tax_rate_must_be_between	Tarif pajak harus antara 0% dan 100%
+msg_tax_rate_not_found	Tarif pajak tidak ditemukan
+msg_no_tax_rate_named_type	Tidak ada tarif pajak bernama "{typed}" — ketik nama atau persen
+msg_tax_must_be_between_0	Pajak % harus antara 0 dan 100
+msg_only_the_owner_can_change	Hanya Pemilik yang dapat mengubah kasir tambahan
+msg_only_the_owner_can_change_2	Hanya Pemilik yang dapat mengubah penjualan bernilai nol
+msg_period_must_be_1_90	Periode harus 1–90 hari
+msg_show_between_1_and_100	Tampilkan antara 1 dan 100 item
+msg_use_jpg_jpeg_png_or	Gunakan jpg, jpeg, png, atau webp (disimpan sebagai WebP)
+msg_business_name_required	Nama usaha wajib diisi
+msg_active_branch_missing	Cabang aktif tidak ada
+msg_branch_name_required	Nama cabang wajib diisi
+msg_branch_name_already_used	Nama cabang sudah dipakai
+msg_category_not_found	Kategori tidak ditemukan
+msg_category_name_required	Nama kategori wajib diisi
+msg_station_name_required	Nama stasiun wajib diisi
+msg_a_kitchen_station_named_already	Stasiun dapur bernama {name} sudah ada
+msg_station_required	Stasiun wajib diisi
+msg_stock_change_must_not_be	Perubahan stok tidak boleh nol
+msg_not_enough_stock_for_on	Stok {item} tidak cukup: tersedia {on_hand}
+msg_purchase_needs_at_least_one	Pembelian perlu setidaknya satu item
+msg_on_account_purchase_needs_a	Pembelian secara kredit perlu pihak pemasok
+msg_supplier_party_not_found	Pihak pemasok tidak ditemukan
+msg_purchase_quantity_must_be_0	Jumlah pembelian harus > 0
+msg_unit_cost_cannot_be_negative	Biaya satuan tidak boleh negatif
+msg_product_not_found_2	Produk tidak ditemukan: {product_id}
+msg_type_delete_cloud_to_wipe	Ketik DELETE CLOUD untuk menghapus cadangan cloud juga
+msg_snapshot_has_no_branch_id	Snapshot tidak memiliki id cabang
+msg_that_snapshot_is_from_this	Snapshot itu berasal dari cabang perangkat ini sendiri
+msg_type_the_variants_e_g	Ketik variannya, mis. Setengah=120, Penuh=200
+msg_note_text_required	Teks catatan wajib diisi
+msg_use_jpg_jpeg_png_or_2	Gunakan jpg, jpeg, png, atau webp
+msg_use_pdf_or_txt	Gunakan pdf atau txt
+msg_unknown_attachment_entity	Entitas lampiran tidak dikenal
+msg_no_file_on_this_attachment	Tidak ada file pada lampiran ini
+msg_credit_limit_exceeded_outstanding_limit	Batas kredit terlampaui: terutang {owed} / batas {limit} (paise)
+msg_not_enough_stock_for_on_2	Stok {item} tidak cukup: tersedia {on_hand}, di tagihan {qty}
+msg_voucher_balance_changed_clear_redeem	Saldo voucher berubah — hapus penukaran dan coba lagi
+msg_split_parts_must_equal_bill	Bagian pisah ({sum}) harus sama dengan tagihan ({total_paise})
+msg_amend_reason_required	Alasan perubahan wajib diisi
+msg_only_completed_sales_can_be	Hanya penjualan yang selesai yang dapat diubah
+msg_sale_not_found_or_not	Penjualan tidak ditemukan atau tidak dapat diubah
+msg_not_allowed_to_void	Tidak diizinkan membatalkan
+msg_void_reason_required	Alasan pembatalan wajib diisi
+msg_sale_not_found_or_already	Penjualan tidak ditemukan atau sudah dibatalkan
+msg_not_allowed_to_undo	Tidak diizinkan mengurungkan
+msg_sale_already_voided	Penjualan sudah dibatalkan
+msg_too_late_to_undo_void	Sudah terlambat untuk mengurungkan — batalkan penjualan dari «Buku harian»
+msg_only_the_seller_can_undo	Hanya penjual yang dapat mengurungkan penjualan ini
+msg_not_allowed_to_refund	Tidak diizinkan melakukan refund
+msg_refund_reason_required	Alasan refund wajib diisi
+msg_sale_not_found_or_not_2	Penjualan tidak ditemukan atau tidak dapat di-refund
+msg_only_the_owner_can_forget	Hanya Pemilik yang dapat melupakan perangkat terpasang
+msg_only_the_owner_can_change_3	Hanya Pemilik yang dapat mengubah kode pemasangan
+msg_the_two_pins_do_not	Kedua PIN tidak cocok
+msg_emergency_pin_must_be_4	PIN darurat harus 4–12 digit
+msg_choose_a_pin_that_is	Pilih PIN yang bukan PIN buka kunci siapa pun (termasuk Anda)
+msg_choose_a_pin_that_is_2	Pilih PIN yang bukan kata sandi login siapa pun
+msg_emergency_server_login_needs_a	Login server darurat perlu nama pengguna atau email
+msg_the_two_passwords_do_not	Kedua kata sandi tidak cocok
+msg_emergency_server_password_must_be	Kata sandi server darurat minimal 6 karakter
+msg_choose_a_password_that_is	Pilih kata sandi yang bukan kata sandi login siapa pun
+msg_choose_a_password_that_is_2	Pilih kata sandi yang bukan PIN buka kunci siapa pun
+msg_choose_a_username_that_is	Pilih nama pengguna yang bukan login staf mana pun
+msg_choose_a_username_that_is_2	Pilih nama pengguna yang bukan email cloud Anda yang biasa
+msg_pick_staff_not_owner_for	Pilih Staf, bukan Pemilik, untuk jalur buka kunci ini
+msg_owner_admin_or_manager_pin	Perlu PIN Pemilik, Admin, atau Manajer untuk menyetujui ini
+msg_that_pin_is_not_an	PIN itu bukan PIN Pemilik, Admin, atau Manajer
+msg_could_not_allocate_a_free	Tidak dapat menyediakan nama pengguna yang kosong
+msg_staff_name_required	Nama staf wajib diisi
+msg_username_required	Nama pengguna wajib diisi
+msg_username_is_already_used_pick	Nama pengguna "{login_id}" sudah dipakai — pilih yang lain
+msg_not_allowed_to_manage_team	Tidak diizinkan mengelola tim
+msg_cannot_create_or_assign_owner	Tidak dapat membuat atau menetapkan Pemilik dengan cara ini
+msg_cannot_give_a_job_above	Tidak dapat memberikan jabatan di atas jabatan Anda
+msg_cannot_grant_screens_you_do	Tidak dapat memberikan layar yang tidak Anda miliki
+msg_cannot_grant_rights_you_do	Tidak dapat memberikan hak yang tidak Anda miliki
+msg_cannot_change_owner_this_way	Tidak dapat mengubah Pemilik dengan cara ini
+msg_only_the_owner_can_change_4	Hanya Pemilik yang dapat mengubah orang dengan jabatan di atas Anda
+msg_staff_not_found	Staf tidak ditemukan
+msg_cannot_change_owner_permissions_this	Tidak dapat mengubah izin Pemilik dengan cara ini
+msg_staff_not_found_or_is	Staf tidak ditemukan atau merupakan Pemilik
+msg_cannot_change_owner_login_this	Tidak dapat mengubah login Pemilik dengan cara ini
+msg_password_must_be_at_least	Kata sandi minimal 4 karakter
+msg_only_the_user_can_change	Hanya pengguna itu sendiri yang dapat mengubah kata sandinya
+msg_only_you_can_change_your	Hanya Anda yang dapat mengubah PIN Anda sendiri
+msg_only_they_can_change_their	Hanya orang itu sendiri yang dapat mengubah PIN-nya
+msg_cannot_deactivate_yourself	Tidak dapat menonaktifkan diri sendiri
+msg_table_is_already_in_use	Meja sudah dipakai
+msg_table_is_not_running	Meja tidak sedang aktif
+msg_this_table_has_an_open_2	Meja ini punya tagihan terbuka — catat pembayarannya dulu, lalu meja akan kosong
+msg_not_allowed_for_kitchen	Tidak diizinkan untuk dapur
+msg_ticket_already_finished	Tiket sudah selesai
+msg_only_a_finished_ticket_can	Hanya tiket yang selesai yang dapat dipanggil kembali
+msg_that_ticket_is_too_old	Tiket itu terlalu lama untuk dipanggil kembali
+msg_cannot_recall_this_ticket	Tidak dapat memanggil kembali tiket ini
+msg_scheme_name_required	Nama skema wajib diisi
+msg_party_name_required	Nama pihak wajib diisi
+msg_has_a_debtor_advance_balance	{name} memiliki saldo piutang/uang muka — lunasi atau hapus bukukan sebelum menghapus
+msg_has_a_creditor_ap_balance	{name} memiliki saldo utang (AP) — bayar atau hapus bukukan sebelum menghapus
+msg_not_allowed_to_collect_credit	Tidak diizinkan menagih kredit
+msg_use_cash_upi_rail_or	Gunakan Tunai, UPI/rail, atau Kartu
+msg_only_owner_manager_can_write	Hanya Pemilik/Manajer yang dapat menghapus bukukan kredit
+msg_nothing_to_write_off_balance	Tidak ada yang dihapus bukukan — saldo sudah lunas
+msg_write_off_needs_a_reason	Penghapusbukuan perlu alasan
+msg_nothing_payable_for_this_party	Tidak ada utang untuk pihak ini
+msg_only_owner_manager_can_write_2	Hanya Pemilik/Manajer yang dapat menghapus bukukan utang
+msg_nothing_to_write_off	Tidak ada yang dihapus bukukan
+msg_only_the_owner_can_change_5	Hanya Pemilik yang dapat mengubah satuan yang muncul di pemilih
+msg_unknown_unit	Satuan '{code}' tidak dikenal
+msg_unit_code_and_name_required	Kode dan nama satuan wajib diisi
+msg_is_a_currency_not_a	'{code}' adalah mata uang, bukan satuan ukur — uang tidak pernah dikonversi seperti berat atau panjang
+msg_need_two_different_unit_codes	Perlu dua kode satuan yang berbeda
+msg_conversion_factor_must_be_0	Faktor konversi harus > 0
+msg_unit_does_not_exist_add	Satuan '{code}' tidak ada — tambahkan satuannya dulu
+msg_is_a_standard_unit_its	'{from_code}' adalah satuan standar — konversinya tetap dan otomatis. Definisikan satuan lainnya saja (mis. 1 karung = 25 kg)
+msg_cannot_link_to_different_kinds	Tidak dapat menghubungkan {from_code} ({a}) ke {to_code} ({b}) — jenis ukuran berbeda
+msg_that_would_make_a_loop	Itu akan membuat putaran — '{to_code}' sudah mengarah kembali ke '{from_code}'
+msg_cannot_convert_to_different_kinds	Tidak dapat mengonversi {from_code} ({from_family}) ke {to_code} ({to_family}) — jenis ukuran berbeda
+msg_converted_quantity_is_too_large	Jumlah hasil konversi terlalu besar
+msg_could_not_write_the_backup	Tidak dapat menulis cadangan ke {path}: {e}
+msg_could_not_copy_the_backup	Tidak dapat menyalin cadangan ke {path}: {e}
+msg_no_backup_at	Tidak ada cadangan di {path}
+msg_could_not_restore_the_books	Tidak dapat memulihkan — buku sedang sibuk; coba lagi
+msg_not_enough_stock_for_on_3	Stok {name} tidak cukup: tersedia {on_hand}, perubahan perlu {qty}
+msg_is_damaged_pick_another_backup	{file} rusak ({check}) — pilih cadangan lain
+msg_is_another_app_s_backup	{file} adalah cadangan aplikasi lain, bukan buku ini
+msg_was_made_by_a_newer	{file} dibuat oleh Khaynjo yang lebih baru (skema {n}); versi ini membuka hingga skema {SCHEMA_VERSION}
+msg_bad_counter_draft	Draf kasir tidak valid: {e}
+msg_no_open_counter_draft_with	Tidak ada draf kasir terbuka dengan id itu
+msg_nothing_to_park_add_items	Tidak ada yang bisa ditunda — tambahkan item ke keranjang
+msg_that_counter_draft_is_no	Draf kasir itu sudah tidak terbuka
+msg_waitlist_entry_not_found_or	Entri daftar tunggu tidak ditemukan atau sudah didudukkan
+msg_waitlist_entry_not_found	Entri daftar tunggu tidak ditemukan
+msg_only_unsent_lines_can_change	Hanya baris yang belum dikirim yang dapat ganti dapur
+msg_no_open_order_on_that	Tidak ada pesanan terbuka di meja itu
+msg_no_open_bill	Tidak ada tagihan terbuka
+msg_need_at_least_as_many	Perlu setidaknya item sebanyak jumlah tamu untuk membagi rata
+msg_assign_seat_numbers_on_at	Tetapkan nomor kursi pada setidaknya dua kelompok item dulu
+msg_no_items_in_that_category	Tidak ada item di kategori itu
+msg_price_cannot_be_negative	Harga tidak boleh negatif
+msg_give_a_percent_or_a	Berikan persen atau nominal tetap
+msg_top_up_must_be_positive	Isi ulang harus positif
+msg_spend_must_be_positive	Belanja harus positif
+msg_wallet_has_only	Dompet hanya berisi {amount}
+msg_voucher_code_required	Kode voucher wajib diisi
+msg_voucher_amount_must_be_positive	Nominal voucher harus positif
+msg_voucher_not_found	Voucher tidak ditemukan
+msg_wrong_pin	PIN salah
+msg_is_already_clocked_in	{name} sudah absen masuk
+msg_is_not_clocked_in	{name} belum absen masuk
+msg_add_at_least_one_line	Tambahkan setidaknya satu baris
+msg_purchase_order_not_found	Pesanan pembelian tidak ditemukan
+msg_po_already_received_or_cancelled	Pesanan pembelian sudah diterima atau dibatalkan
+msg_unknown_product	Produk {pid} tidak dikenal
+msg_no_lines_to_transfer	Tidak ada baris untuk ditransfer
+msg_bad_transfer_file	File transfer tidak valid: {e}
+msg_bad_aggregator_file	File agregator tidak valid: {e}
+msg_at_most_dishes_at_a	Maksimal {GUEST_ORDER_MAX_ITEMS} hidangan sekaligus
+msg_no_owner_on_books	Tidak ada Pemilik di buku
+msg_that_dish_is_not_on	Hidangan itu tidak ada di menu tamu — tidak ada yang ditambahkan
+msg_type_a_message_first	Ketik pesan dulu
+msg_channel_must_be_sms_or	Saluran harus sms atau whatsapp
+msg_is_not_a_quantity	"{value}" bukan jumlah
+msg_must_be_more_than_0	"{value}" harus lebih dari 0
+msg_write_as_item_quantity_e	Tulis "{part}" sebagai Item=jumlah, mis. Beras=0.2
+msg_reorder_level_can_t_be	Batas pesan ulang tidak boleh negatif
+msg_missing_kot_id	Id KOT tidak ada
+msg_unknown_kot	KOT tidak dikenal: {id}
+msg_use_numbers_like_1_to	Gunakan angka seperti 1 sampai 20
+msg_add_at_most_200_tables	Tambahkan paling banyak 200 meja sekaligus
+msg_stock_move_missing_id	stock.move tidak memiliki id
+msg_stock_ran_out_while_charging	Stok habis saat menagih {product_id}
+msg_read	Baca {path}: {e}
+msg_write	Tulis {path}: {e}
+msg_only_the_owner_can_export	Hanya Pemilik yang dapat mengekspor toko sebagai templat
+msg_is_not_empty	{path} tidak kosong
+msg_scheme_names_an_item_that	Skema {scheme} menyebut item yang sudah tidak ada di menu
+msg_no_usable_template_json_in	Tidak ada template.json yang bisa dipakai di {path}: {e}
+msg_tax_rate_must_be_between_2	Tarif pajak {name}: harus antara 0% dan 100%
+msg_recipe_names_not_in_this	{dish}: resep menyebut {item} — tidak ada di templat ini
+msg_scheme_no_item_named	Skema {scheme}: tidak ada item bernama {name}
+msg_shop_logo	Logo toko: {e}
+msg_unknown_staff_role	Peran staf '{role}' tidak dikenal
+msg_unknown_kot_slip_in_shop	kot_slip '{other}' tidak dikenal di shop_defaults.json
+msg_write_thumb	Tulis gambar mini: {e}
+msg_type_the_amount_first	Ketik nominalnya dulu
+msg_only_one_way_can_be	Hanya satu cara yang boleh dikosongkan (mengambil sisanya)
+msg_each_way_needs_an_amount	Setiap cara perlu nominal di atas nol
+msg_the_other_ways_already_cover	Cara lain sudah menutupi nominalnya — hapus yang kosong
+msg_the_ways_add_up_to	Jumlah semua cara adalah {:.2}, bukan {:.2}
 msg_no_table_named	Tidak ada meja bernama "{name}"
 msg_cancelled_no_slip	{item} dibatalkan — tampil di layar «Dapur»; cetak otomatis KOT mati, jadi tanpa slip pembatalan
 msg_cancelled_slip	{item} dibatalkan — dapur menerima slip pembatalan

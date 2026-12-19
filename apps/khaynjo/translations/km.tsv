@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — សម្រាប់​សំប�
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} ត្រូវការ​ជួរ CUPS raw ឬ​ប្រើ host:9100
 msg_set_your_price_then_add	{name} — កំណត់​តម្លៃ​របស់​អ្នក រួច “បន្ថែម​ទំនិញ”
 msg_did_not_take_the_whole	{what} មិនបាន​ទទួលសំបុត្រ​ទាំងមូល
+msg_empty_file	ឯកសារ​ទទេ
+msg_unknown_guest_list	មិន​ស្គាល់​បញ្ជី​ភ្ញៀវ '{other}'
+msg_party_not_found	រក​មិនឃើញ​ភាគី
+msg_unknown_menu_template	មិន​ស្គាល់​គំរូ​ម៉ឺនុយ '{template_id}'
+msg_csv_must_be_utf_8	CSV ត្រូវតែ​ជា​អត្ថបទ UTF-8
+msg_unknown_bank_movement	មិន​ស្គាល់​ចលនា​ធនាគារ
+msg_branch_not_found	រក​មិនឃើញ​សាខា
+msg_only_owner_or_admin_can	មានតែ ម្ចាស់ ឬ អ្នកគ្រប់គ្រង ទេ​ដែល​អាច​សម្អាត​ប្រវត្តិ​បាន
+msg_that_item_is_no_longer	ទំនិញ​នោះ​លែង​មាននៅ​ក្នុង ទំនិញ ទៀតហើយ
+msg_private_code_must_be_digits	លេខ​កូដ​ឯកជន​ត្រូវតែ​មាន {PRIVATE_CODE_LEN} ខ្ទង់
+msg_private_code_must_be_digits_2	លេខ​កូដ​ឯកជន​ត្រូវតែ​ជា​លេខ​ប៉ុណ្ណោះ
+msg_unsupported_catalogue_index_schema_want	មិន​គាំទ្រ​គ្រោង​សន្ទស្សន៍​កាតាឡុក {n} (ត្រូវការ {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	មិន​គាំទ្រ​គ្រោង​បញ្ជី​ព័ត៌មាន​កាតាឡុក {n} (ត្រូវការ {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	បញ្ជី​ព័ត៌មាន​កាតាឡុក​ខ្វះ id
+msg_catalogue_manifest_missing_title	បញ្ជី​ព័ត៌មាន​កាតាឡុក​ខ្វះ​ចំណងជើង
+msg_template_id_required	ត្រូវការ id គំរូ
+msg_unsafe_catalogue_path	ផ្លូវ​កាតាឡុក​មិន​មាន​សុវត្ថិភាព '{rel}'
+msg_download_state	ស្ថានភាព​ទាញ​យក៖ {e}
+msg_checksum_mismatch	ផលបូក​ពិនិត្យ​មិន​ត្រូវគ្នា៖ {rel}
+msg_unsupported_items_index_schema_want	មិន​គាំទ្រ​គ្រោង​សន្ទស្សន៍​ទំនិញ {n} (ត្រូវការ {SCHEMA_V1})
+msg_shelf_packs_are_public_only	កញ្ចប់​ធ្នើ​គឺ​សាធារណៈ​តែប៉ុណ្ណោះ
+msg_stub_template	គំរូ​បណ្ដោះអាសន្ន៖ {e}
+msg_catalogue_manifest_missing_template	បញ្ជី​ព័ត៌មាន​កាតាឡុក​ខ្វះ​គំរូ
+msg_template_checksum_mismatch	ផលបូក​ពិនិត្យ​គំរូ​មិន​ត្រូវគ្នា
+msg_no_template_json_in	គ្មាន template.json នៅក្នុង {path} ទេ
+msg_currency_scale_overflow	មាត្រដ្ឋាន​រូបិយប័ណ្ណ​លើសកម្រិត
+msg_amount_overflow	ចំនួន​ទឹកប្រាក់​លើសកម្រិត
+msg_money_overflow	ការ​គណនា​ប្រាក់​លើសកម្រិត
+msg_bad_modifier_price_for	តម្លៃ​ជម្រើស​បន្ថែម​មិន​ត្រឹមត្រូវ​សម្រាប់ '{name}'
+msg_modifier_price_cannot_be_negative	តម្លៃ​ជម្រើស​បន្ថែម​មិន​អាច​អវិជ្ជមាន​បានទេ
+msg_option_group_needs_a_name	ក្រុម​ជម្រើស​ត្រូវការ​ឈ្មោះ (ឧ. Size*: Small=199 ឬ Toppings+3: …)
+msg_bad_max_after_in_use	ចំនួន​អតិបរមា​ក្រោយ + មិន​ត្រឹមត្រូវ​ក្នុង '{raw}' — ប្រើ Toppings+3:
+msg_add_on_max_is_at	របស់​បន្ថែម​អតិបរមា​មិន​លើស 20
+msg_bad_schedule_price_in	តម្លៃ​តាម​ម៉ោង​មិន​ត្រឹមត្រូវ​ក្នុង '{part}'
+msg_schedule_price_cannot_be_negative	តម្លៃ​តាម​ម៉ោង​មិន​អាច​អវិជ្ជមាន​បានទេ
+msg_schedule_window_needs_a_time	ចន្លោះ​ម៉ោង​ត្រូវការ​ជួរ​ពេលវេលា
+msg_schedule_needs_hh_mm_hh	កាលវិភាគ​ត្រូវការ HH:MM-HH:MM ក្នុង '{part}'
+msg_time_range_needs_hh_mm	ជួរ​ពេលវេលា​ត្រូវតែ​ជា HH:MM-HH:MM តែ​ទទួល​បាន '{s}'
+msg_bad_time_want_hh_mm	ម៉ោង​មិន​ត្រឹមត្រូវ '{s}' (ត្រូវការ HH:MM)
+msg_bad_day	ថ្ងៃ​មិន​ត្រឹមត្រូវ '{a}'
+msg_not_a_branch_snapshot	មិនមែន​ជា​រូបថត​ទិន្នន័យ​សាខា​ទេ៖ {e}
+msg_not_a_plain_http_s	មិនមែន​ជា​អាសយដ្ឋាន http(s) ធម្មតា​ទេ
+msg_a_development_build_talks_only	កំណែ​អភិវឌ្ឍន៍​ទាក់ទង​តែ​ម៉ាស៊ីន​នេះ ឬ LAN ប៉ុណ្ណោះ មិនមែន {host} ទេ
+msg_a_release_build_talks_to	កំណែ​ចេញផ្សាយ​ទាក់ទង​ម៉ាស៊ីន​មេ​ផលិតកម្ម​តាម https តែប៉ុណ្ណោះ
+msg_a_release_build_never_talks	កំណែ​ចេញផ្សាយ​មិនដែល​ទាក់ទង​អាសយដ្ឋាន​មូលដ្ឋាន ឬ LAN ({host}) ទេ
+msg_type_a_range_like_d1	វាយ​ជួរ​ដូចជា D1-D20
+msg_quantity_required	ត្រូវការ​បរិមាណ
+msg_quantity_must_be_a_number	បរិមាណ​ត្រូវតែ​ជា​លេខ
+msg_amount_required	ត្រូវការ​ចំនួន​ទឹកប្រាក់
+msg_invalid_amount	ចំនួន​ទឹកប្រាក់​មិន​ត្រឹមត្រូវ
+msg_too_many_decimal_places	ខ្ទង់​ទសភាគ​ច្រើនពេក
+msg_invalid_percent	ភាគរយ​មិន​ត្រឹមត្រូវ
+msg_percent_must_be_between_0	ភាគរយ​ត្រូវតែ​នៅចន្លោះ 0 និង 100
+msg_this_template_is_for_not	គំរូ​នេះ​សម្រាប់ {app} មិនមែន​សម្រាប់ Khaynjo ទេ
+msg_this_template_needs_a_newer	គំរូ​នេះ​ត្រូវការ Khaynjo ថ្មី​ជាង​នេះ — ធ្វើ​បច្ចុប្បន្នភាព​កម្មវិធី​ជាមុន​សិន
+msg_windows_did_not_allow_it	Windows មិនបាន​អនុញ្ញាត​ទេ (ការ​ស្នើសុំ​សិទ្ធិ​អ្នកគ្រប់គ្រង​ត្រូវ​បាន​បដិសេធ)
+msg_the_firewall_rule_was_not	មិនបាន​បន្ថែម​ច្បាប់​ជញ្ជាំងភ្លើង​ទេ — សួរ​អ្នក​ដែល​គ្រប់គ្រង​គណនី​អ្នកគ្រប់គ្រង​របស់ PC នេះ
+msg_no_admin_prompt_on_this	កុំព្យូទ័រ​នេះ​គ្មាន​ការ​ស្នើសុំ​សិទ្ធិ​អ្នកគ្រប់គ្រង​ទេ (pkexec: {e}) — បើក TCP {DEFAULT_PORT} និង UDP {DISCOVERY_PORT} នៅក្នុង​ជញ្ជាំងភ្លើង​របស់​វា
+msg_the_firewall_still_blocks_tcp	ជញ្ជាំងភ្លើង​នៅតែ​រារាំង TCP {DEFAULT_PORT} — បើក​វា​នៅក្នុង​ការកំណត់​ជញ្ជាំងភ្លើង
+msg_could_not_free_port_for	មិន​អាច​ដោះ​ច្រក {DEFAULT_PORT} សម្រាប់​ហាង​នេះ​បានទេ — ចាប់ផ្ដើម​កម្មវិធី​ឡើងវិញ
+msg_shop_lan_is_starting_tap	LAN ហាង​កំពុង​ចាប់ផ្ដើម — ចុច អនុញ្ញាត​បញ្ជរ​បន្ថែម ម្ដងទៀត
+msg_port_is_busy_close_the	ច្រក {DEFAULT_PORT} កំពុង​ជាប់​ប្រើ — បិទ​កម្មវិធី​ហាង​ផ្សេងទៀត​នៅ​លើ​កុំព្យូទ័រ​នេះ រួច​ចុច អនុញ្ញាត​បញ្ជរ​បន្ថែម ម្ដងទៀត ({e})
+msg_every_sent_dish_is_skipped	ម្ហូប​ដែល​បាន​ផ្ញើ​ទាំងអស់​ត្រូវ​បាន​រំលង — ចុច រួម​ក្នុង​ការ​បោះពុម្ព លើ​ម្ហូប​ដែល​ត្រូវ​បោះពុម្ព​ឡើងវិញ
+msg_missing_kot_id_send_a	ខ្វះ id KOT — ផ្ញើ KOT ជាមុន​សិន រួច​បោះពុម្ព​ម្ដងទៀត
+msg_kot_has_no_dishes_to	KOT {kot_no} គ្មាន​ម្ហូប​ត្រូវ​បោះពុម្ព​ទេ
+msg_not_allowed_to_reprint_kitchen	មិន​អនុញ្ញាត​ឱ្យ​បោះពុម្ព​ផ្ទះបាយ​ឡើងវិញ៖ {name}
+msg_no_cancelled_dishes_on_this	គ្មាន​ម្ហូប​ដែល​បាន​បោះបង់​ក្នុង​ការ​កុម្ម៉ង់​នេះ​ទេ
+msg_not_allowed_to_print_kitchen	មិន​អនុញ្ញាត​ឱ្យ​បោះពុម្ព​ផ្ទះបាយ៖ {name}
+msg_connection_closed_before_the_request	ការ​តភ្ជាប់​បាន​បិទ មុន​ពេល​សំណើ​បញ្ចប់
+msg_customer_not_found_pick_an	រក​មិនឃើញ​អតិថិជន — ជ្រើស​ភាគី​ដែល​មានស្រាប់
+msg_customer_required	ត្រូវការ​អតិថិជន
+msg_bad_pay_method	វិធី​បង់ប្រាក់​មិន​ត្រឹមត្រូវ
+msg_table_not_found_2	រក​មិនឃើញ​តុ
+msg_needs_a_customer	{what} ត្រូវការ​អតិថិជន
+msg_multi_tender_sale_must_use	ការ​លក់​ដែល​បង់​ច្រើន​វិធី​ត្រូវតែ​ប្រើ​វិធី​បង់ប្រាក់ split
+msg_amount_does_not_fit_in	ចំនួន​ទឹកប្រាក់ {value} ធំ​ពេក​សម្រាប់​ចំនួនគត់ 64 ប៊ីត (លើសកម្រិត)
+msg_expected_a_whole_number_got	រំពឹង​ចំនួនគត់ តែ​ទទួល​បាន {value}
+msg_could_not_build_bill_image	មិន​អាចប​ង្កើត​រូបភាព​វិក្កយបត្រ​បានទេ
+msg_these_books_were_written_by	សៀវភៅ​ទាំងនេះ​ត្រូវ​បាន​សរសេរ​ដោយ Khaynjo ថ្មី​ជាង (គ្រោង {from})។ ដំឡើង​កំណែ​នោះ​ដើម្បី​បើក​វា — កំណែ​នេះ​បើក​បានតែ​គ្រោង {SCHEMA_VERSION} និង​ចាស់​ជាង​ប៉ុណ្ណោះ។ ឯកសារ​របស់​អ្នក​មិន​ត្រូវ​បាន​ផ្លាស់ប្ដូរ​ទេ។
+msg_could_not_check_the_books	មិន​អាច​ពិនិត្យ​សៀវភៅ​បានទេ៖ {e}
+msg_these_books_are_damaged_restore	សៀវភៅ​ទាំងនេះ​ខូច ({check})។ ស្ដារ​ច្បាប់​ចម្លង​ពី ការកំណត់ → ច្បាប់​ចម្លង (ឬ​ចម្លង .sqlite3 ល្អ​មួយ​ទៅ​ក្នុង​ថត backups)។ ឯកសារ​មិន​ត្រូវ​បាន​ធ្វើ​ឱ្យ​ប្រសើរ​ឡើង​ទេ។
+msg_owner_pin_is_already_set	PIN ម្ចាស់​ត្រូវ​បាន​កំណត់​រួចហើយ
+msg_pin_must_be_4_12	PIN ត្រូវតែ​មាន 4–12 ខ្ទង់
+msg_owner_account_missing	គ្មាន​គណនី​ម្ចាស់
+msg_no_pin_reset_is_pending	គ្មាន​ការកំណត់ PIN ឡើងវិញ​ដែល​កំពុង​រង់ចាំ​ទេ
+msg_choose_a_pin_other_than	ជ្រើស PIN ផ្សេង​ពី 0000
+msg_pairing_code_missing	ខ្វះ​លេខ​កូដ​ផ្គូផ្គង
+msg_server_address_required	ត្រូវការ​អាសយដ្ឋាន​ម៉ាស៊ីន​មេ
+msg_server_id_missing	ខ្វះ id ម៉ាស៊ីន​មេ
+msg_opening_credit_is_only_during	ឥណទាន​ដំបូង​អាច​បញ្ចូល​បានតែ​ពេល​រៀបចំ​ប៉ុណ្ណោះ
+msg_only_the_owner_can_seed	មានតែ ម្ចាស់ ទេ​ដែល​អាច​បញ្ចូល​ឥណទាន​ដំបូង​បាន
+msg_opening_balance_must_be_0	សមតុល្យ​ដំបូង​ត្រូវតែ > 0
+msg_table_name_required	ត្រូវការ​ឈ្មោះ​តុ
+msg_a_table_named_already_exists	តុ​ឈ្មោះ {name} មាន​រួចហើយ
+msg_this_table_has_an_open	តុ​នេះ​មានការ​កុម្ម៉ង់​បើក​នៅឡើយ — ចេញ​វិក្កយបត្រ ផ្លាស់ទី ឬ​ដោះ​វា​ជាមុន​សិន
+msg_product_not_found	រក​មិនឃើញ​ផលិតផល
+msg_no_printer_for_that_place	គ្មាន​ម៉ាស៊ីនបោះពុម្ព​សម្រាប់​កន្លែង​នោះ​ទេ — កំណត់​មួយ​នៅ​លើ​ឧបករណ៍​ហាង
+msg_kitchen_no_station_does_not	ផ្ទះបាយ (គ្មាន​ស្ថានីយ) មិន​បោះពុម្ព​ទេ
+msg_enter_at_least_one_payment	បញ្ចូល​ចំនួន​ទឹកប្រាក់​បង់​យ៉ាងហោចណាស់​មួយ
+msg_do_not_nest_mixed_pay	កុំ​ដាក់​ការ​បង់​ចម្រុះ​នៅក្នុង​ការ​បង់​ចម្រុះ
+msg_use_cash_upi_card_and	ប្រើ សាច់ប្រាក់, UPI, កាត និង/ឬ ជំពាក់
+msg_each_tender_can_appear_only	វិធី​បង់ប្រាក់​នី​មួយៗ​អាច​ប្រើ​បានតែ​ម្ដង
+msg_pick_a_customer_for_the	ជ្រើស​អតិថិជន​សម្រាប់​ផ្នែក ជំពាក់
+msg_payment_parts_must_equal_bill	ផ្នែក​នៃ​ការ​បង់ ({sum}) ត្រូវតែ​ស្មើនឹង​វិក្កយបត្រ ({charged})
+msg_a_0_bill_needs_one	វិក្កយបត្រ ₹0 ត្រូវការ​វិធី​បង់ប្រាក់​មួយ​ក្នុង​តម្លៃ ₹0
+msg_each_payment_amount_must_be	ចំនួន​ទឹកប្រាក់​បង់​នី​មួយៗ​ត្រូវតែ > 0
+msg_expense_must_be_0	ការ​ចំណាយ​ត្រូវតែ > 0
+msg_not_allowed_to_log_expenses	មិន​អនុញ្ញាត​ឱ្យ​កត់ត្រា​ការ​ចំណាយ
+msg_say_how_the_expense_was	បញ្ជាក់​ថា​ការ​ចំណាយ​ត្រូវ​បាន​បង់​ដោយ​របៀបណា
+msg_payment_parts_must_equal_the	ផ្នែក​នៃ​ការ​បង់ ({sum}) ត្រូវតែ​ស្មើនឹង​ការ​ចំណាយ ({amount_paise})
+msg_each_part_must_be_0	ផ្នែក​នី​មួយៗ​ត្រូវតែ > 0 ហើយ​បង់​ដោយ​សាច់ប្រាក់ ធនាគារ UPI/rail ឬ​កាត
+msg_amount_must_be_0	ចំនួន​ទឹកប្រាក់​ត្រូវតែ > 0
+msg_not_allowed_to_post_bank	មិន​អនុញ្ញាត​ឱ្យ​កត់ត្រា​ចលនា​ធនាគារ
+msg_bank_movement_not_found	រក​មិនឃើញ​ចលនា​ធនាគារ
+msg_unknown_language	មិន​ស្គាល់​ភាសា
+msg_unknown_country_code	មិន​ស្គាល់​លេខ​កូដ​ប្រទេស "{code}"
+msg_tax_rate_name_required	ត្រូវការ​ឈ្មោះ​អត្រាពន្ធ
+msg_tax_rate_must_be_between	អត្រាពន្ធ​ត្រូវតែ​នៅចន្លោះ 0% និង 100%
+msg_tax_rate_not_found	រក​មិនឃើញ​អត្រាពន្ធ
+msg_no_tax_rate_named_type	គ្មាន​អត្រាពន្ធ​ឈ្មោះ "{typed}" ទេ — វាយ​ឈ្មោះ ឬ​ភាគរយ
+msg_tax_must_be_between_0	ពន្ធ % ត្រូវតែ​នៅចន្លោះ 0 និង 100
+msg_only_the_owner_can_change	មានតែ ម្ចាស់ ទេ​ដែល​អាច​ប្ដូរ​បញ្ជរ​បន្ថែម​បាន
+msg_only_the_owner_can_change_2	មានតែ ម្ចាស់ ទេ​ដែល​អាច​ប្ដូរ​ការ​លក់​តម្លៃ​សូន្យ​បាន
+msg_period_must_be_1_90	រយៈពេល​ត្រូវតែ 1–90 ថ្ងៃ
+msg_show_between_1_and_100	បង្ហាញ​ពី 1 ដល់ 100 មុខ
+msg_use_jpg_jpeg_png_or	ប្រើ jpg, jpeg, png ឬ webp (រក្សាទុក​ជា WebP)
+msg_business_name_required	ត្រូវការ​ឈ្មោះ​អាជីវកម្ម
+msg_active_branch_missing	គ្មាន​សាខា​សកម្ម
+msg_branch_name_required	ត្រូវការ​ឈ្មោះ​សាខា
+msg_branch_name_already_used	ឈ្មោះ​សាខា​ត្រូវ​បាន​ប្រើ​រួចហើយ
+msg_category_not_found	រក​មិនឃើញ​ប្រភេទ
+msg_category_name_required	ត្រូវការ​ឈ្មោះ​ប្រភេទ
+msg_station_name_required	ត្រូវការ​ឈ្មោះ​ស្ថានីយ
+msg_a_kitchen_station_named_already	ស្ថានីយ​ផ្ទះបាយ​ឈ្មោះ {name} មាន​រួចហើយ
+msg_station_required	ត្រូវការ​ស្ថានីយ
+msg_stock_change_must_not_be	ការ​ប្ដូរ​ស្តុក​មិន​ត្រូវជា​សូន្យ​ទេ
+msg_not_enough_stock_for_on	ស្តុក​មិន​គ្រប់​សម្រាប់ {item}៖ មាននៅដៃ {on_hand}
+msg_purchase_needs_at_least_one	ការទិញ​ត្រូវការ​ទំនិញ​យ៉ាងហោចណាស់​មួយ
+msg_on_account_purchase_needs_a	ការទិញ​ជំពាក់​ត្រូវការ​ភាគី​អ្នកផ្គត់ផ្គង់
+msg_supplier_party_not_found	រក​មិនឃើញ​ភាគី​អ្នកផ្គត់ផ្គង់
+msg_purchase_quantity_must_be_0	បរិមាណ​ទិញ​ត្រូវតែ > 0
+msg_unit_cost_cannot_be_negative	ថ្លៃ​ឯកតា​មិន​អាច​អវិជ្ជមាន​បានទេ
+msg_product_not_found_2	រក​មិនឃើញ​ផលិតផល៖ {product_id}
+msg_type_delete_cloud_to_wipe	វាយ DELETE CLOUD ដើម្បី​លុប​ច្បាប់​ចម្លង​លើ​ពពក​ផង​ដែរ
+msg_snapshot_has_no_branch_id	រូបថត​ទិន្នន័យ​គ្មាន id សាខា
+msg_that_snapshot_is_from_this	រូបថត​ទិន្នន័យ​នោះ​មក​ពីសា​ខា​ផ្ទាល់​របស់​ឧបករណ៍​នេះ
+msg_type_the_variants_e_g	វាយ​ប្រភេទ​រង ឧ. Half=120, Full=200
+msg_note_text_required	ត្រូវការ​អត្ថបទ​កំណត់ចំណាំ
+msg_use_jpg_jpeg_png_or_2	ប្រើ jpg, jpeg, png ឬ webp
+msg_use_pdf_or_txt	ប្រើ pdf ឬ txt
+msg_unknown_attachment_entity	មិន​ស្គាល់​ធាតុ​នៃ​ឯកសារ​ភ្ជាប់
+msg_no_file_on_this_attachment	គ្មាន​ឯកសារ​នៅក្នុង​ឯកសារ​ភ្ជាប់​នេះ​ទេ
+msg_credit_limit_exceeded_outstanding_limit	លើស​ដែន​កំណត់​ជំពាក់៖ នៅ​ជំពាក់ {owed} / ដែន​កំណត់ {limit} (paise)
+msg_not_enough_stock_for_on_2	ស្តុក​មិន​គ្រប់​សម្រាប់ {item}៖ មាននៅដៃ {on_hand} នៅ​លើ​វិក្កយបត្រ {qty}
+msg_voucher_balance_changed_clear_redeem	សមតុល្យ​ប័ណ្ណ​បាន​ប្ដូរ — ចុច សម្អាត​ការប្រើ ហើយ​ព្យាយាម​ម្ដងទៀត
+msg_split_parts_must_equal_bill	ផ្នែក​ដែល​បាន​បំបែក ({sum}) ត្រូវតែ​ស្មើនឹង​វិក្កយបត្រ ({total_paise})
+msg_amend_reason_required	ត្រូវការ​មូលហេតុ​កែប្រែ
+msg_only_completed_sales_can_be	អាច​កែប្រែ​បានតែ​ការ​លក់​ដែល​បាន​បញ្ចប់​ប៉ុណ្ណោះ
+msg_sale_not_found_or_not	រក​មិនឃើញ​ការ​លក់ ឬមិន​អាច​កែប្រែ​បាន
+msg_not_allowed_to_void	មិន​អនុញ្ញាត​ឱ្យ​ទុកជាមោឃៈ
+msg_void_reason_required	ត្រូវការ​មូលហេតុ​ទុកជាមោឃៈ
+msg_sale_not_found_or_already	រក​មិនឃើញ​ការ​លក់ ឬ​ត្រូវ​បាន​ទុកជាមោឃៈ​រួចហើយ
+msg_not_allowed_to_undo	មិន​អនុញ្ញាត​ឱ្យ​មិនធ្វើវិញ
+msg_sale_already_voided	ការ​លក់​ត្រូវ​បាន​ទុកជាមោឃៈ​រួចហើយ
+msg_too_late_to_undo_void	យឺត​ពេក​ក្នុង​ការ​មិនធ្វើវិញ — ទុក​ការ​លក់​ជា​មោឃៈ​ពី សៀវភៅ​ប្រចាំថ្ងៃ ជំនួស​វិញ
+msg_only_the_seller_can_undo	មានតែ​អ្នកលក់​ទេ​ដែល​អាច​មិន​ធ្វើការ​លក់​នេះ​វិញ​បាន
+msg_not_allowed_to_refund	មិន​អនុញ្ញាត​ឱ្យ​សង​ប្រាក់​វិញ
+msg_refund_reason_required	ត្រូវការ​មូលហេតុ​សង​ប្រាក់​វិញ
+msg_sale_not_found_or_not_2	រក​មិនឃើញ​ការ​លក់ ឬមិន​អាច​សង​ប្រាក់​វិញ​បាន
+msg_only_the_owner_can_forget	មានតែ ម្ចាស់ ទេ​ដែល​អាច​បំភ្លេច​ឧបករណ៍​ដែល​បាន​ផ្គូផ្គង​បាន
+msg_only_the_owner_can_change_3	មានតែ ម្ចាស់ ទេ​ដែល​អាច​ប្ដូរ​លេខ​កូដ​ផ្គូផ្គង​បាន
+msg_the_two_pins_do_not	PIN ទាំងពីរ​មិន​ត្រូវគ្នា
+msg_emergency_pin_must_be_4	PIN បន្ទាន់​ត្រូវតែ​មាន 4–12 ខ្ទង់
+msg_choose_a_pin_that_is	ជ្រើស PIN ដែល​មិនមែន​ជា PIN ដោះ​សោ​របស់​នរណា​ម្នាក់ (រួម​ទាំង​របស់​អ្នក)
+msg_choose_a_pin_that_is_2	ជ្រើស PIN ដែល​មិនមែន​ជា​ពាក្យសម្ងាត់​ចូល​របស់​នរណា​ម្នាក់
+msg_emergency_server_login_needs_a	ការ​ចូល​ម៉ាស៊ីន​មេ​បន្ទាន់​ត្រូវការ​ឈ្មោះ​អ្នកប្រើ ឬ​អ៊ីមែល
+msg_the_two_passwords_do_not	ពាក្យសម្ងាត់​ទាំងពីរ​មិន​ត្រូវគ្នា
+msg_emergency_server_password_must_be	ពាក្យសម្ងាត់​ម៉ាស៊ីន​មេ​បន្ទាន់​ត្រូវតែ​មាន​យ៉ាងហោចណាស់ 6 តួអក្សរ
+msg_choose_a_password_that_is	ជ្រើស​ពាក្យសម្ងាត់​ដែល​មិនមែន​ជា​ពាក្យសម្ងាត់​ចូល​របស់​នរណា​ម្នាក់
+msg_choose_a_password_that_is_2	ជ្រើស​ពាក្យសម្ងាត់​ដែល​មិនមែន​ជា PIN ដោះ​សោ​របស់​នរណា​ម្នាក់
+msg_choose_a_username_that_is	ជ្រើស​ឈ្មោះ​អ្នកប្រើ​ដែល​មិនមែន​ជា​ការ​ចូល​របស់​បុគ្គលិក​ណា​ម្នាក់
+msg_choose_a_username_that_is_2	ជ្រើស​ឈ្មោះ​អ្នកប្រើ​ដែល​មិនមែន​ជា​អ៊ីមែល​ពពក​ធម្មតា​របស់​អ្នក
+msg_pick_staff_not_owner_for	ជ្រើស បុគ្គលិក មិនមែន ម្ចាស់ សម្រាប់​វិធី​ដោះ​សោ​នេះ
+msg_owner_admin_or_manager_pin	ត្រូវការ PIN ម្ចាស់ អ្នកគ្រប់គ្រង ឬ អ្នកចាត់ការ ដើម្បី​អនុម័ត​ការ​នេះ
+msg_that_pin_is_not_an	PIN នោះ​មិនមែន​ជា PIN ម្ចាស់ អ្នកគ្រប់គ្រង ឬ អ្នកចាត់ការ ទេ
+msg_could_not_allocate_a_free	មិន​អាច​ផ្ដល់​ឈ្មោះ​អ្នកប្រើ​ទំនេរ​បានទេ
+msg_staff_name_required	ត្រូវការ​ឈ្មោះ​បុគ្គលិក
+msg_username_required	ត្រូវការ​ឈ្មោះ​អ្នកប្រើ
+msg_username_is_already_used_pick	ឈ្មោះ​អ្នកប្រើ "{login_id}" ត្រូវ​បាន​ប្រើ​រួចហើយ — ជ្រើស​ឈ្មោះ​ផ្សេង
+msg_not_allowed_to_manage_team	មិន​អនុញ្ញាត​ឱ្យ​គ្រប់គ្រង​ក្រុម
+msg_cannot_create_or_assign_owner	មិន​អាចប​ង្កើត ឬ​កំណត់ ម្ចាស់ តាមវិធី​នេះ​បានទេ
+msg_cannot_give_a_job_above	មិន​អាច​ផ្ដល់​តួនាទី​ខ្ពស់​ជាង​តួនាទី​របស់​អ្នក​បានទេ
+msg_cannot_grant_screens_you_do	មិន​អាច​ផ្ដល់​អេក្រង់​ដែល​អ្នក​មិន​មានបាន​ទេ
+msg_cannot_grant_rights_you_do	មិន​អាច​ផ្ដល់​សិទ្ធិ​ដែល​អ្នក​មិន​មានបាន​ទេ
+msg_cannot_change_owner_this_way	មិន​អាច​ប្ដូរ ម្ចាស់ តាមវិធី​នេះ​បានទេ
+msg_only_the_owner_can_change_4	មានតែ ម្ចាស់ ទេ​ដែល​អាច​ប្ដូរ​អ្នក​ដែល​មាន​តួនាទី​ខ្ពស់​ជាង​អ្នក
+msg_staff_not_found	រក​មិនឃើញ​បុគ្គលិក
+msg_cannot_change_owner_permissions_this	មិន​អាច​ប្ដូរ​សិទ្ធិ​របស់ ម្ចាស់ តាមវិធី​នេះ​បានទេ
+msg_staff_not_found_or_is	រក​មិនឃើញ​បុគ្គលិក ឬជា ម្ចាស់
+msg_cannot_change_owner_login_this	មិន​អាច​ប្ដូរ​ការ​ចូល​របស់ ម្ចាស់ តាមវិធី​នេះ​បានទេ
+msg_password_must_be_at_least	ពាក្យសម្ងាត់​ត្រូវតែ​មាន​យ៉ាងហោចណាស់ 4 តួអក្សរ
+msg_only_the_user_can_change	មានតែ​អ្នកប្រើ​ខ្លួនឯង​ទេ​ដែល​អាច​ប្ដូរ​ពាក្យសម្ងាត់​របស់​ខ្លួន
+msg_only_you_can_change_your	មានតែ​អ្នក​ទេ​ដែល​អាច​ប្ដូរ PIN របស់​អ្នក
+msg_only_they_can_change_their	មានតែ​ពួកគេ​ទេ​ដែល​អាច​ប្ដូរ PIN របស់​ពួកគេ
+msg_cannot_deactivate_yourself	មិន​អាច​បិទ​ដំណើរការ​ខ្លួនឯង​បានទេ
+msg_table_is_already_in_use	តុ​កំពុង​ប្រើ​រួចហើយ
+msg_table_is_not_running	តុ​មិន​កំពុង​ដំណើរការ​ទេ
+msg_this_table_has_an_open_2	តុ​នេះ​មាន​វិក្កយបត្រ​បើក​នៅឡើយ — កត់ត្រា​ការ​បង់ប្រាក់​ជាមុន​សិន បន្ទាប់មក​វា​នឹង​ទំនេរ
+msg_not_allowed_for_kitchen	មិន​អនុញ្ញាត​សម្រាប់​ផ្ទះបាយ
+msg_ticket_already_finished	សន្លឹក​បាន​បញ្ចប់​រួចហើយ
+msg_only_a_finished_ticket_can	អាច​ហៅ​មកវិញ​បានតែ​សន្លឹក​ដែល​បាន​បញ្ចប់​ប៉ុណ្ណោះ
+msg_that_ticket_is_too_old	សន្លឹក​នោះ​ចាស់​ពេក​មិន​អាច​ហៅ​មកវិញ​បានទេ
+msg_cannot_recall_this_ticket	មិន​អាច​ហៅ​សន្លឹក​នេះ​មកវិញ​បានទេ
+msg_scheme_name_required	ត្រូវការ​ឈ្មោះ​គម្រោង
+msg_party_name_required	ត្រូវការ​ឈ្មោះ​ភាគី
+msg_has_a_debtor_advance_balance	{name} មាន​សមតុល្យ​កូនបំណុល/ប្រាក់កក់ — ទូទាត់ ឬ​លុបចោល​វា​មុន​ពេល​លុប
+msg_has_a_creditor_ap_balance	{name} មាន​សមតុល្យ​ម្ចាស់បំណុល (AP) — បង់ ឬ​លុបចោល​វា​មុន​ពេល​លុប
+msg_not_allowed_to_collect_credit	មិន​អនុញ្ញាត​ឱ្យ​ប្រមូលប្រាក់​ជំពាក់
+msg_use_cash_upi_rail_or	ប្រើ សាច់ប្រាក់, UPI/rail ឬ កាត
+msg_only_owner_manager_can_write	មានតែ ម្ចាស់/អ្នកចាត់ការ ទេ​ដែល​អាច​លុបចោល​ប្រាក់​ជំពាក់​បាន
+msg_nothing_to_write_off_balance	គ្មានអ្វី​ត្រូវ​លុបចោល​ទេ — សមតុល្យ​សូន្យ​រួចហើយ
+msg_write_off_needs_a_reason	ការលុបចោល​ត្រូវការ​មូលហេតុ
+msg_nothing_payable_for_this_party	គ្មានអ្វី​ត្រូវ​បង់​ឱ្យ​ភាគី​នេះ​ទេ
+msg_only_owner_manager_can_write_2	មានតែ ម្ចាស់/អ្នកចាត់ការ ទេ​ដែល​អាច​លុបចោល​បំណុល​ត្រូវ​បង់​បាន
+msg_nothing_to_write_off	គ្មានអ្វី​ត្រូវ​លុបចោល​ទេ
+msg_only_the_owner_can_change_5	មានតែ ម្ចាស់ ទេ​ដែល​អាច​ប្ដូរ​ថា​ឯកតា​ណាខ្លះ​បង្ហាញ​ក្នុង​ផ្ទាំង​ជ្រើស
+msg_unknown_unit	មិន​ស្គាល់​ឯកតា '{code}'
+msg_unit_code_and_name_required	ត្រូវការ​លេខ​កូដ និង​ឈ្មោះ​ឯកតា
+msg_is_a_currency_not_a	'{code}' ជា​រូបិយប័ណ្ណ មិនមែន​ជាឯក​តា​រង្វាស់​ទេ — ប្រាក់​មិនដែល​ត្រូវ​បាន​បម្លែង​ដូច​ទម្ងន់ ឬ​ប្រវែង​ឡើយ
+msg_need_two_different_unit_codes	ត្រូវការ​លេខ​កូដ​ឯកតា​ពីរ​ខុសគ្នា
+msg_conversion_factor_must_be_0	មេគុណ​បម្លែង​ត្រូវតែ > 0
+msg_unit_does_not_exist_add	ឯកតា '{code}' មិន​មាន​ទេ — បន្ថែម​ឯកតា​ជាមុន​សិន
+msg_is_a_standard_unit_its	'{from_code}' ជាឯក​តា​ស្តង់ដារ — ការ​បម្លែង​របស់​វា​ថេរ និង​ស្វ័យប្រវត្តិ។ កំណត់​ឯកតា​មួយទៀត​ជំនួស​វិញ (ឧ. 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	មិន​អាច​ភ្ជាប់ {from_code} ({a}) ទៅ {to_code} ({b}) បានទេ — ប្រភេទ​រង្វាស់​ខុសគ្នា
+msg_that_would_make_a_loop	ការ​នេះ​នឹង​បង្កើត​រង្វិល​ជុំ — '{to_code}' នាំ​ត្រឡប់ទៅ '{from_code}' រួចហើយ
+msg_cannot_convert_to_different_kinds	មិន​អាច​បម្លែង {from_code} ({from_family}) ទៅ {to_code} ({to_family}) បានទេ — ប្រភេទ​រង្វាស់​ខុសគ្នា
+msg_converted_quantity_is_too_large	បរិមាណ​ដែល​បាន​បម្លែង​ធំ​ពេក
+msg_could_not_write_the_backup	មិន​អាច​សរសេរ​ច្បាប់​ចម្លង​ទៅ {path} បានទេ៖ {e}
+msg_could_not_copy_the_backup	មិន​អាច​ចម្លង​ច្បាប់​ចម្លង​ទៅ {path} បានទេ៖ {e}
+msg_no_backup_at	គ្មាន​ច្បាប់​ចម្លង​នៅ {path} ទេ
+msg_could_not_restore_the_books	មិន​អាច​ស្ដារ​បានទេ — សៀវភៅ​កំពុង​ជាប់រវល់ សូម​ព្យាយាម​ម្ដងទៀត
+msg_not_enough_stock_for_on_3	ស្តុក​មិន​គ្រប់​សម្រាប់ {name}៖ មាននៅដៃ {on_hand} ការ​កែប្រែ​ត្រូវការ {qty}
+msg_is_damaged_pick_another_backup	{file} ខូច ({check}) — ជ្រើស​ច្បាប់​ចម្លង​ផ្សេង
+msg_is_another_app_s_backup	{file} ជា​ច្បាប់​ចម្លង​របស់​កម្មវិធី​ផ្សេង មិនមែន​សៀវភៅ​ទាំងនេះ​ទេ
+msg_was_made_by_a_newer	{file} ត្រូវ​បាន​បង្កើត​ដោយ Khaynjo ថ្មី​ជាង (គ្រោង {n}) កំណែ​នេះ​បើក​បាន​ត្រឹម​គ្រោង {SCHEMA_VERSION}
+msg_bad_counter_draft	សេចក្តី​ព្រាង​បញ្ជរ​មិន​ត្រឹមត្រូវ៖ {e}
+msg_no_open_counter_draft_with	គ្មាន​សេចក្តី​ព្រាង​បញ្ជរ​បើក​ដែល​មាន id នោះ​ទេ
+msg_nothing_to_park_add_items	គ្មានអ្វី​ត្រូវ​ទុក​ទេ — បន្ថែម​ទំនិញ​ទៅ​កន្ត្រក
+msg_that_counter_draft_is_no	សេចក្តី​ព្រាង​បញ្ជរ​នោះ​លែង​បើក​ទៀតហើយ
+msg_waitlist_entry_not_found_or	រក​មិនឃើញ​ធាតុ​ក្នុង​បញ្ជី​រង់ចាំ ឬ​បាន​អង្គុយ​រួចហើយ
+msg_waitlist_entry_not_found	រក​មិនឃើញ​ធាតុ​ក្នុង​បញ្ជី​រង់ចាំ
+msg_only_unsent_lines_can_change	មានតែ​ជួរ​ដែល​មិនទាន់​ផ្ញើ​ទេ​ដែល​អាច​ប្ដូរ​ផ្ទះបាយ​បាន
+msg_no_open_order_on_that	គ្មាន​ការ​កុម្ម៉ង់​បើក​នៅ​លើ​តុ​នោះ​ទេ
+msg_no_open_bill	គ្មាន​វិក្កយបត្រ​បើក
+msg_need_at_least_as_many	ត្រូវការ​ទំនិញ​យ៉ាងហោចណាស់​ស្មើនឹង​ចំនួន​ភ្ញៀវ ដើម្បី​បែង​ចែកស្មើៗ​គ្នា
+msg_assign_seat_numbers_on_at	កំណត់​លេខ​កៅអី​លើ​ក្រុម​ទំនិញ​យ៉ាងហោចណាស់​ពីរ​ជាមុន​សិន
+msg_no_items_in_that_category	គ្មាន​ទំនិញ​ក្នុង​ប្រភេទ​នោះ​ទេ
+msg_price_cannot_be_negative	តម្លៃ​មិន​អាច​អវិជ្ជមាន​បានទេ
+msg_give_a_percent_or_a	ផ្ដល់​ភាគរយ ឬ​ចំនួន​ទឹកប្រាក់​កំណត់
+msg_top_up_must_be_positive	ការ​បញ្ចូល​ប្រាក់​ត្រូវតែ​វិជ្ជមាន
+msg_spend_must_be_positive	ការ​ចំណាយ​ត្រូវតែ​វិជ្ជមាន
+msg_wallet_has_only	កាបូប​មានតែ {amount} ប៉ុណ្ណោះ
+msg_voucher_code_required	ត្រូវការ​លេខ​កូដ​ប័ណ្ណ
+msg_voucher_amount_must_be_positive	ចំនួន​ទឹកប្រាក់​ប័ណ្ណ​ត្រូវតែ​វិជ្ជមាន
+msg_voucher_not_found	រក​មិនឃើញ​ប័ណ្ណ
+msg_wrong_pin	PIN ខុស
+msg_is_already_clocked_in	{name} បាន​ចុះ​ម៉ោង​ចូល​រួចហើយ
+msg_is_not_clocked_in	{name} មិនទាន់​ចុះ​ម៉ោង​ចូល​ទេ
+msg_add_at_least_one_line	បន្ថែម​យ៉ាងហោចណាស់​មួយ​ជួរ
+msg_purchase_order_not_found	រក​មិនឃើញ​ការ​បញ្ជាទិញ
+msg_po_already_received_or_cancelled	ការ​បញ្ជាទិញ​ត្រូវ​បាន​ទទួល ឬ​បោះបង់​រួចហើយ
+msg_unknown_product	មិន​ស្គាល់​ផលិតផល {pid}
+msg_no_lines_to_transfer	គ្មាន​ជួរ​ត្រូវ​ផ្ទេរ​ទេ
+msg_bad_transfer_file	ឯកសារ​ផ្ទេរ​មិន​ត្រឹមត្រូវ៖ {e}
+msg_bad_aggregator_file	ឯកសារ​កម្មវិធី​ដឹកជញ្ជូន​មិន​ត្រឹមត្រូវ៖ {e}
+msg_at_most_dishes_at_a	អតិបរមា {GUEST_ORDER_MAX_ITEMS} មុខម្ហូប​ក្នុង​មួយ​លើក
+msg_no_owner_on_books	គ្មាន​ម្ចាស់​នៅក្នុង​សៀវភៅ
+msg_that_dish_is_not_on	ម្ហូប​នោះ​មិន​មាននៅ​លើ​ម៉ឺនុយ​ភ្ញៀវ​ទេ — គ្មានអ្វី​ត្រូវ​បាន​បន្ថែម
+msg_type_a_message_first	វាយ​សារ​ជាមុន​សិន
+msg_channel_must_be_sms_or	ឆា​នែ​លត្រូ​វតែ​ជា sms ឬ whatsapp
+msg_is_not_a_quantity	"{value}" មិនមែន​ជា​បរិមាណ​ទេ
+msg_must_be_more_than_0	"{value}" ត្រូវតែ​ធំជាង 0
+msg_write_as_item_quantity_e	សរសេរ "{part}" ជា ទំនិញ=បរិមាណ ឧ. Rice=0.2
+msg_reorder_level_can_t_be	កម្រិត​បញ្ជាទិញ​ឡើងវិញ​មិន​អាច​អវិជ្ជមាន​បានទេ
+msg_missing_kot_id	ខ្វះ id KOT
+msg_unknown_kot	មិន​ស្គាល់ KOT៖ {id}
+msg_use_numbers_like_1_to	ប្រើ​លេខ​ដូចជា 1 ដល់ 20
+msg_add_at_most_200_tables	បន្ថែម​តុ​អតិបរមា 200 ក្នុង​មួយ​លើក
+msg_stock_move_missing_id	stock.move ខ្វះ id
+msg_stock_ran_out_while_charging	ស្តុក​អស់​ពេល​កំពុង​គិត​ប្រាក់ {product_id}
+msg_read	អាន {path}៖ {e}
+msg_write	សរសេរ {path}៖ {e}
+msg_only_the_owner_can_export	មានតែ ម្ចាស់ ទេ​ដែល​អាច​នាំចេញ​ហាង​ជា​គំរូ​បាន
+msg_is_not_empty	{path} មិន​ទទេ​ទេ
+msg_scheme_names_an_item_that	គម្រោង {scheme} មាន​ទំនិញ​ដែល​លែង​មាននៅ​លើ​ម៉ឺនុយ
+msg_no_usable_template_json_in	គ្មាន template.json ដែល​អាច​ប្រើ​បាន​នៅក្នុង {path} ទេ៖ {e}
+msg_tax_rate_must_be_between_2	អត្រាពន្ធ {name}៖ ត្រូវតែ​នៅចន្លោះ 0% និង 100%
+msg_recipe_names_not_in_this	{dish}៖ រូបមន្ត​មាន {item} — មិន​មាននៅ​ក្នុង​គំរូ​នេះ​ទេ
+msg_scheme_no_item_named	គម្រោង {scheme}៖ គ្មាន​ទំនិញ​ឈ្មោះ {name} ទេ
+msg_shop_logo	ស្លាក​សញ្ញា​ហាង៖ {e}
+msg_unknown_staff_role	មិន​ស្គាល់​តួនាទី​បុគ្គលិក '{role}'
+msg_unknown_kot_slip_in_shop	មិន​ស្គាល់ kot_slip '{other}' ក្នុង shop_defaults.json
+msg_write_thumb	សរសេរ​រូប​តូច៖ {e}
+msg_type_the_amount_first	វាយ​ចំនួន​ទឹកប្រាក់​ជាមុន​សិន
+msg_only_one_way_can_be	អាច​ទុក​ទទេ​បានតែ​វិធី​មួយ​ប៉ុណ្ណោះ (វាយកចំនួន​នៅសល់)
+msg_each_way_needs_an_amount	វិធី​នី​មួយៗ​ត្រូវការ​ចំនួន​ទឹកប្រាក់​លើស​ពី​សូន្យ
+msg_the_other_ways_already_cover	វិធី​ផ្សេងទៀត​គ្របដណ្ដប់​ចំនួន​ទឹកប្រាក់​រួចហើយ — ដក​វិធី​ទទេ​ចេញ
+msg_the_ways_add_up_to	វិធី​ទាំងអស់​បូក​បាន {:.2} មិនមែន {:.2} ទេ
 msg_no_table_named	គ្មាន​តុ​ឈ្មោះ “{name}” ទេ
 msg_cancelled_no_slip	បាន​លុបចោល {item} — នៅ​លើ​អេក្រង់​ផ្ទះបាយ ការ​បោះពុម្ព KOT ស្វ័យប្រវត្តិ​ត្រូវ​បាន​បិទ ដូច្នេះ​គ្មាន​សន្លឹក​លុបចោល​ទេ
 msg_cancelled_slip	បាន​លុបចោល {item} — ផ្ទះបាយ​នឹង​ទទួល​បាន​សន្លឹក​លុបចោល

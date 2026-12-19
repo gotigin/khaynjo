@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — vir kombuiskaartjies, verkies 'n n
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} benodig 'n rou CUPS-ry of gebruik host:9100
 msg_set_your_price_then_add	{name} — stel jou prys, dan “Voeg item by”
 msg_did_not_take_the_whole	{what} het nie die hele kaartjie aanvaar nie
+msg_empty_file	Leë lêer
+msg_unknown_guest_list	Onbekende gastelys “{other}”
+msg_party_not_found	Party nie gevind nie
+msg_unknown_menu_template	Onbekende spyskaartsjabloon “{template_id}”
+msg_csv_must_be_utf_8	CSV moet UTF-8-teks wees
+msg_unknown_bank_movement	Onbekende bankbeweging
+msg_branch_not_found	Tak nie gevind nie
+msg_only_owner_or_admin_can	Slegs Eienaar of Bestuurder kan die geskiedenis uitvee
+msg_that_item_is_no_longer	Daardie item is nie meer in Items nie
+msg_private_code_must_be_digits	Privaat kode moet {PRIVATE_CODE_LEN} syfers wees
+msg_private_code_must_be_digits_2	Privaat kode mag slegs syfers bevat
+msg_unsupported_catalogue_index_schema_want	Katalogusindeks-skema {n} word nie ondersteun nie (verwag {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Katalogusmanifes-skema {n} word nie ondersteun nie (verwag {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Katalogusmanifes het geen id nie
+msg_catalogue_manifest_missing_title	Katalogusmanifes het geen titel nie
+msg_template_id_required	Sjabloon-id word benodig
+msg_unsafe_catalogue_path	Onveilige katalogus-pad “{rel}”
+msg_download_state	aflaaistatus: {e}
+msg_checksum_mismatch	Kontrolesom stem nie ooreen nie: {rel}
+msg_unsupported_items_index_schema_want	Itemindeks-skema {n} word nie ondersteun nie (verwag {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Rakpakke is slegs publiek
+msg_stub_template	stompsjabloon: {e}
+msg_catalogue_manifest_missing_template	Katalogusmanifes het geen sjabloon nie
+msg_template_checksum_mismatch	Sjabloon se kontrolesom stem nie ooreen nie
+msg_no_template_json_in	Geen template.json in {path} nie
+msg_currency_scale_overflow	Geldeenheid-skaal loop oor
+msg_amount_overflow	Bedrag loop oor
+msg_money_overflow	Geldbedrag loop oor
+msg_bad_modifier_price_for	Ongeldige byvoegprys vir “{name}”
+msg_modifier_price_cannot_be_negative	Byvoegprys kan nie negatief wees nie
+msg_option_group_needs_a_name	Opsiegroep het 'n naam nodig (bv. Grootte*: Klein=199 of Toppings+3: …)
+msg_bad_max_after_in_use	Ongeldige maksimum ná + in “{raw}” — gebruik Toppings+3:
+msg_add_on_max_is_at	Byvoeg-maksimum is hoogstens 20
+msg_bad_schedule_price_in	Ongeldige skedule-prys in “{part}”
+msg_schedule_price_cannot_be_negative	Skedule-prys kan nie negatief wees nie
+msg_schedule_window_needs_a_time	Skedule-venster het 'n tydperk nodig
+msg_schedule_needs_hh_mm_hh	Skedule het HH:MM-HH:MM nodig in “{part}”
+msg_time_range_needs_hh_mm	Tydperk het HH:MM-HH:MM nodig, gekry “{s}”
+msg_bad_time_want_hh_mm	Ongeldige tyd “{s}” (verwag HH:MM)
+msg_bad_day	Ongeldige dag “{a}”
+msg_not_a_branch_snapshot	Nie 'n tak-momentopname nie: {e}
+msg_not_a_plain_http_s	nie 'n gewone http(s)-adres nie
+msg_a_development_build_talks_only	'n ontwikkelingsweergawe praat net met hierdie masjien of die LAN, nie met {host} nie
+msg_a_release_build_talks_to	'n vrystellingsweergawe praat slegs oor https met produksie
+msg_a_release_build_never_talks	'n vrystellingsweergawe praat nooit met 'n plaaslike of LAN-adres nie ({host})
+msg_type_a_range_like_d1	Tik 'n reeks soos D1-D20
+msg_quantity_required	Hoeveelheid word benodig
+msg_quantity_must_be_a_number	Hoeveelheid moet 'n getal wees
+msg_amount_required	Bedrag word benodig
+msg_invalid_amount	Ongeldige bedrag
+msg_too_many_decimal_places	Te veel desimale plekke
+msg_invalid_percent	Ongeldige persentasie
+msg_percent_must_be_between_0	Persentasie moet tussen 0 en 100 wees
+msg_this_template_is_for_not	Hierdie sjabloon is vir {app}, nie vir Khaynjo nie
+msg_this_template_needs_a_newer	Hierdie sjabloon het 'n nuwer Khaynjo nodig — werk eers die app by
+msg_windows_did_not_allow_it	Windows het dit nie toegelaat nie (die administrateur-vraag is afgewys)
+msg_the_firewall_rule_was_not	Die brandmuurreël is nie bygevoeg nie — vra wie ook al hierdie rekenaar se administrateurrekening bestuur
+msg_no_admin_prompt_on_this	Geen administrateur-vraag op hierdie rekenaar nie (pkexec: {e}) — maak TCP {DEFAULT_PORT} en UDP {DISCOVERY_PORT} in sy brandmuur oop
+msg_the_firewall_still_blocks_tcp	Die brandmuur blokkeer steeds TCP {DEFAULT_PORT} — maak dit in die brandmuurinstellings oop
+msg_could_not_free_port_for	Kon nie poort {DEFAULT_PORT} vir hierdie winkel vrymaak nie — herbegin die app
+msg_shop_lan_is_starting_tap	Winkel-LAN begin tans — tik weer op Laat ekstra kasregisters toe
+msg_port_is_busy_close_the	Poort {DEFAULT_PORT} is besig — maak die ander winkel-app op hierdie rekenaar toe, tik dan weer op Laat ekstra kasregisters toe ({e})
+msg_every_sent_dish_is_skipped	Elke gestuurde gereg word oorgeslaan — tik op In druk by dié wat weer gedruk moet word
+msg_missing_kot_id_send_a	KOT-id ontbreek — stuur eers 'n KOT, druk dan weer
+msg_kot_has_no_dishes_to	KOT {kot_no} het geen geregte om te druk nie
+msg_not_allowed_to_reprint_kitchen	Nie toegelaat om weer na die kombuis te druk nie: {name}
+msg_no_cancelled_dishes_on_this	Geen gekanselleerde geregte op hierdie bestelling nie
+msg_not_allowed_to_print_kitchen	Nie toegelaat om na die kombuis te druk nie: {name}
+msg_connection_closed_before_the_request	verbinding is gesluit voordat die versoek voltooi was
+msg_customer_not_found_pick_an	Klant nie gevind nie — kies 'n bestaande party
+msg_customer_required	Klant word benodig
+msg_bad_pay_method	ongeldige betaalmetode
+msg_table_not_found_2	tafel nie gevind nie
+msg_needs_a_customer	{what} het 'n klant nodig
+msg_multi_tender_sale_must_use	'n Verkoop met verskeie betaalwyses moet die betaalmetode verdeel gebruik
+msg_amount_does_not_fit_in	Bedrag {value} pas nie in 'n 64-bis-heelgetal nie (oorloop)
+msg_expected_a_whole_number_got	Het 'n heelgetal verwag, gekry {value}
+msg_could_not_build_bill_image	kon nie die rekeningbeeld bou nie
+msg_these_books_were_written_by	Hierdie boeke is deur 'n nuwer Khaynjo geskryf (skema {from}). Installeer daardie weergawe om hulle oop te maak — hierdie weergawe maak slegs skema {SCHEMA_VERSION} en ouer oop. Jou lêers is nie verander nie.
+msg_could_not_check_the_books	Kon nie die boeke nagaan nie: {e}
+msg_these_books_are_damaged_restore	Hierdie boeke is beskadig ({check}). Herstel 'n rugsteun uit Instellings → Back-up (of kopieer 'n goeie .sqlite3 na die rugsteunvouer). Die lêer is nie opgegradeer nie.
+msg_owner_pin_is_already_set	Eienaar-PIN is reeds gestel
+msg_pin_must_be_4_12	PIN moet 4–12 syfers wees
+msg_owner_account_missing	Eienaarrekening ontbreek
+msg_no_pin_reset_is_pending	Geen PIN-terugstelling is hangende nie
+msg_choose_a_pin_other_than	Kies 'n ander PIN as 0000
+msg_pairing_code_missing	koppelkode ontbreek
+msg_server_address_required	Bedieneradres word benodig
+msg_server_id_missing	bediener-id ontbreek
+msg_opening_credit_is_only_during	Openingskrediet is slegs tydens opstelling
+msg_only_the_owner_can_seed	Slegs die Eienaar kan openingskrediet invoer
+msg_opening_balance_must_be_0	Openingsaldo moet > 0 wees
+msg_table_name_required	Tafelnaam word benodig
+msg_a_table_named_already_exists	'n Tafel genaamd {name} bestaan reeds
+msg_this_table_has_an_open	Hierdie tafel het 'n oop bestelling — reken dit af, skuif dit of maak dit eers vry
+msg_product_not_found	Produk nie gevind nie
+msg_no_printer_for_that_place	Geen drukker vir daardie plek nie — wys een toe op die winkeltoestel
+msg_kitchen_no_station_does_not	Kombuis (geen stasie) druk nie
+msg_enter_at_least_one_payment	Voer minstens een betaalbedrag in
+msg_do_not_nest_mixed_pay	Moenie gemengde betaling binne gemengde betaling plaas nie
+msg_use_cash_upi_card_and	Gebruik Kontant, UPI, Kaart en/of Krediet
+msg_each_tender_can_appear_only	Elke betaalwyse kan net een keer voorkom
+msg_pick_a_customer_for_the	Kies 'n klant vir die Krediet-deel
+msg_payment_parts_must_equal_bill	Betaaldele ({sum}) moet gelyk wees aan die rekening ({charged})
+msg_a_0_bill_needs_one	'n ₹0-rekening het een betaalwyse teen ₹0 nodig
+msg_each_payment_amount_must_be	Elke betaalbedrag moet > 0 wees
+msg_expense_must_be_0	Uitgawe moet > 0 wees
+msg_not_allowed_to_log_expenses	Nie toegelaat om uitgawes aan te teken nie
+msg_say_how_the_expense_was	Sê hoe die uitgawe betaal is
+msg_payment_parts_must_equal_the	Betaaldele ({sum}) moet gelyk wees aan die uitgawe ({amount_paise})
+msg_each_part_must_be_0	Elke deel moet > 0 wees, betaal met kontant, bank, UPI/rail of kaart
+msg_amount_must_be_0	Bedrag moet > 0 wees
+msg_not_allowed_to_post_bank	Nie toegelaat om bankbewegings te boek nie
+msg_bank_movement_not_found	Bankbeweging nie gevind nie
+msg_unknown_language	Onbekende taal
+msg_unknown_country_code	Onbekende landkode “{code}”
+msg_tax_rate_name_required	Naam van belastingkoers word benodig
+msg_tax_rate_must_be_between	Belastingkoers moet tussen 0% en 100% wees
+msg_tax_rate_not_found	Belastingkoers nie gevind nie
+msg_no_tax_rate_named_type	Geen belastingkoers genaamd “{typed}” nie — tik 'n naam of 'n persentasie
+msg_tax_must_be_between_0	Belasting % moet tussen 0 en 100 wees
+msg_only_the_owner_can_change	Slegs die Eienaar kan ekstra kasregisters verander
+msg_only_the_owner_can_change_2	Slegs die Eienaar kan nulwaarde-verkope verander
+msg_period_must_be_1_90	Tydperk moet 1–90 dae wees
+msg_show_between_1_and_100	Wys tussen 1 en 100 items
+msg_use_jpg_jpeg_png_or	Gebruik jpg, jpeg, png of webp (gestoor as WebP)
+msg_business_name_required	Besigheidsnaam word benodig
+msg_active_branch_missing	Aktiewe tak ontbreek
+msg_branch_name_required	Taknaam word benodig
+msg_branch_name_already_used	Taknaam word reeds gebruik
+msg_category_not_found	Kategorie nie gevind nie
+msg_category_name_required	Kategorienaam word benodig
+msg_station_name_required	Stasienaam word benodig
+msg_a_kitchen_station_named_already	'n Kombuisstasie genaamd {name} bestaan reeds
+msg_station_required	Stasie word benodig
+msg_stock_change_must_not_be	Voorraadverandering mag nie nul wees nie
+msg_not_enough_stock_for_on	Nie genoeg voorraad vir {item} nie: {on_hand} op hande
+msg_purchase_needs_at_least_one	Aankoop het minstens een item nodig
+msg_on_account_purchase_needs_a	Aankoop op rekening het 'n verskaffer-party nodig
+msg_supplier_party_not_found	Verskaffer-party nie gevind nie
+msg_purchase_quantity_must_be_0	Aankoophoeveelheid moet > 0 wees
+msg_unit_cost_cannot_be_negative	Eenheidskoste kan nie negatief wees nie
+msg_product_not_found_2	Produk nie gevind nie: {product_id}
+msg_type_delete_cloud_to_wipe	Tik DELETE CLOUD om die wolk-rugsteun ook uit te vee
+msg_snapshot_has_no_branch_id	Momentopname het geen tak-id nie
+msg_that_snapshot_is_from_this	Daardie momentopname kom van hierdie toestel se eie tak
+msg_type_the_variants_e_g	Tik die variante, bv. Half=120, Vol=200
+msg_note_text_required	Notateks word benodig
+msg_use_jpg_jpeg_png_or_2	Gebruik jpg, jpeg, png of webp
+msg_use_pdf_or_txt	Gebruik pdf of txt
+msg_unknown_attachment_entity	Onbekende aanhangsel-entiteit
+msg_no_file_on_this_attachment	Geen lêer op hierdie aanhangsel nie
+msg_credit_limit_exceeded_outstanding_limit	Kredietlimiet oorskry: uitstaande {owed} / limiet {limit} (paise)
+msg_not_enough_stock_for_on_2	Nie genoeg voorraad vir {item} nie: {on_hand} op hande, {qty} op die rekening
+msg_voucher_balance_changed_clear_redeem	Koeponsaldo het verander — maak die inlossing skoon en probeer weer
+msg_split_parts_must_equal_bill	Verdeelde dele ({sum}) moet gelyk wees aan die rekening ({total_paise})
+msg_amend_reason_required	Rede vir wysiging word benodig
+msg_only_completed_sales_can_be	Slegs voltooide verkope kan gewysig word
+msg_sale_not_found_or_not	Verkoop nie gevind nie of kan nie gewysig word nie
+msg_not_allowed_to_void	Nie toegelaat om te kanselleer nie
+msg_void_reason_required	Rede vir kansellasie word benodig
+msg_sale_not_found_or_already	Verkoop nie gevind nie of reeds gekanselleer
+msg_not_allowed_to_undo	Nie toegelaat om te ontdoen nie
+msg_sale_already_voided	Verkoop is reeds gekanselleer
+msg_too_late_to_undo_void	Te laat om te ontdoen — kanselleer eerder die verkoop uit Dagboek
+msg_only_the_seller_can_undo	Slegs die verkoper kan hierdie verkoop ontdoen
+msg_not_allowed_to_refund	Nie toegelaat om terug te betaal nie
+msg_refund_reason_required	Rede vir terugbetaling word benodig
+msg_sale_not_found_or_not_2	Verkoop nie gevind nie of kan nie terugbetaal word nie
+msg_only_the_owner_can_forget	Slegs die Eienaar kan 'n gekoppelde toestel vergeet
+msg_only_the_owner_can_change_3	Slegs die Eienaar kan die koppelkode verander
+msg_the_two_pins_do_not	Die twee PIN'e stem nie ooreen nie
+msg_emergency_pin_must_be_4	Nood-PIN moet 4–12 syfers wees
+msg_choose_a_pin_that_is	Kies 'n PIN wat nie iemand se ontsluit-PIN is nie (jou eie ingesluit)
+msg_choose_a_pin_that_is_2	Kies 'n PIN wat nie iemand se aanmeldwagwoord is nie
+msg_emergency_server_login_needs_a	Nood-bedieneraanmelding het 'n gebruikersnaam of e-pos nodig
+msg_the_two_passwords_do_not	Die twee wagwoorde stem nie ooreen nie
+msg_emergency_server_password_must_be	Nood-bedienerwagwoord moet minstens 6 karakters wees
+msg_choose_a_password_that_is	Kies 'n wagwoord wat nie iemand se aanmeldwagwoord is nie
+msg_choose_a_password_that_is_2	Kies 'n wagwoord wat nie iemand se ontsluit-PIN is nie
+msg_choose_a_username_that_is	Kies 'n gebruikersnaam wat nie iemand se personeelaanmelding is nie
+msg_choose_a_username_that_is_2	Kies 'n gebruikersnaam wat nie jou gewone wolk-e-pos is nie
+msg_pick_staff_not_owner_for	Kies Personeel, nie Eienaar nie, vir hierdie ontsluitroete
+msg_owner_admin_or_manager_pin	PIN van Eienaar, Bestuurder of Baas word benodig om dit goed te keur
+msg_that_pin_is_not_an	Daardie PIN is nie 'n PIN van Eienaar, Bestuurder of Baas nie
+msg_could_not_allocate_a_free	Kon nie 'n vrye gebruikersnaam toeken nie
+msg_staff_name_required	Personeelnaam word benodig
+msg_username_required	Gebruikersnaam word benodig
+msg_username_is_already_used_pick	Gebruikersnaam “{login_id}” word reeds gebruik — kies 'n ander
+msg_not_allowed_to_manage_team	Nie toegelaat om die span te bestuur nie
+msg_cannot_create_or_assign_owner	Kan nie op hierdie manier 'n Eienaar skep of toeken nie
+msg_cannot_give_a_job_above	Kan nie 'n pos hoër as jou eie gee nie
+msg_cannot_grant_screens_you_do	Kan nie skerms toestaan wat jy self nie het nie
+msg_cannot_grant_rights_you_do	Kan nie regte toestaan wat jy self nie het nie
+msg_cannot_change_owner_this_way	Kan nie die Eienaar op hierdie manier verander nie
+msg_only_the_owner_can_change_4	Slegs die Eienaar kan iemand bo jou pos verander
+msg_staff_not_found	Personeellid nie gevind nie
+msg_cannot_change_owner_permissions_this	Kan nie die Eienaar se regte op hierdie manier verander nie
+msg_staff_not_found_or_is	Personeellid nie gevind nie of is die Eienaar
+msg_cannot_change_owner_login_this	Kan nie die Eienaar se aanmelding op hierdie manier verander nie
+msg_password_must_be_at_least	Wagwoord moet minstens 4 karakters wees
+msg_only_the_user_can_change	Slegs die gebruiker kan hul eie wagwoord verander
+msg_only_you_can_change_your	Slegs jy kan jou eie PIN verander
+msg_only_they_can_change_their	Slegs hulle kan hul eie PIN verander
+msg_cannot_deactivate_yourself	Jy kan jouself nie deaktiveer nie
+msg_table_is_already_in_use	Tafel is reeds in gebruik
+msg_table_is_not_running	Tafel is nie aan die gang nie
+msg_this_table_has_an_open_2	Hierdie tafel het 'n oop rekening — teken eers die betaling aan, dan word dit vrygestel
+msg_not_allowed_for_kitchen	Nie toegelaat vir die kombuis nie
+msg_ticket_already_finished	Kaartjie is reeds klaar
+msg_only_a_finished_ticket_can	Slegs 'n klaar kaartjie kan teruggeroep word
+msg_that_ticket_is_too_old	Daardie kaartjie is te oud om terug te roep
+msg_cannot_recall_this_ticket	Kan nie hierdie kaartjie terugroep nie
+msg_scheme_name_required	Skemanaam word benodig
+msg_party_name_required	Partynaam word benodig
+msg_has_a_debtor_advance_balance	{name} het 'n debiteur-/voorskotsaldo — vereffen of skryf dit af voordat jy uitvee
+msg_has_a_creditor_ap_balance	{name} het 'n krediteursaldo (AP) — betaal of skryf dit af voordat jy uitvee
+msg_not_allowed_to_collect_credit	Nie toegelaat om krediet in te vorder nie
+msg_use_cash_upi_rail_or	Gebruik Kontant, UPI/rail of Kaart
+msg_only_owner_manager_can_write	Slegs Eienaar/Baas kan krediet afskryf
+msg_nothing_to_write_off_balance	Niks om af te skryf nie — saldo is reeds skoon
+msg_write_off_needs_a_reason	Afskrywing het 'n rede nodig
+msg_nothing_payable_for_this_party	Niks betaalbaar vir hierdie party nie
+msg_only_owner_manager_can_write_2	Slegs Eienaar/Baas kan betaalbare bedrae afskryf
+msg_nothing_to_write_off	Niks om af te skryf nie
+msg_only_the_owner_can_change_5	Slegs die Eienaar kan verander watter eenhede in kiesers verskyn
+msg_unknown_unit	Onbekende eenheid “{code}”
+msg_unit_code_and_name_required	Eenheidskode en -naam word benodig
+msg_is_a_currency_not_a	“{code}” is 'n geldeenheid, nie 'n maateenheid nie — geld word nooit soos gewig of lengte omgeskakel nie
+msg_need_two_different_unit_codes	Twee verskillende eenheidskodes word benodig
+msg_conversion_factor_must_be_0	Omskakelingsfaktor moet > 0 wees
+msg_unit_does_not_exist_add	Eenheid “{code}” bestaan nie — voeg eers die eenheid by
+msg_is_a_standard_unit_its	“{from_code}” is 'n standaardeenheid — sy omskakelings is vas en outomaties. Definieer eerder die ander eenheid (bv. 1 sak = 25 kg)
+msg_cannot_link_to_different_kinds	Kan nie {from_code} ({a}) aan {to_code} ({b}) koppel nie — verskillende soorte maat
+msg_that_would_make_a_loop	Dit sou 'n lus maak — “{to_code}” lei reeds terug na “{from_code}”
+msg_cannot_convert_to_different_kinds	Kan nie {from_code} ({from_family}) na {to_code} ({to_family}) omskakel nie — verskillende soorte maat
+msg_converted_quantity_is_too_large	Omgeskakelde hoeveelheid is te groot
+msg_could_not_write_the_backup	Kon nie die rugsteun na {path} skryf nie: {e}
+msg_could_not_copy_the_backup	Kon nie die rugsteun na {path} kopieer nie: {e}
+msg_no_backup_at	Geen rugsteun by {path} nie
+msg_could_not_restore_the_books	Kon nie herstel nie — die boeke was besig; probeer weer
+msg_not_enough_stock_for_on_3	Nie genoeg voorraad vir {name} nie: {on_hand} op hande, wysiging het {qty} nodig
+msg_is_damaged_pick_another_backup	{file} is beskadig ({check}) — kies 'n ander rugsteun
+msg_is_another_app_s_backup	{file} is 'n ander app se rugsteun, nie van hierdie boeke nie
+msg_was_made_by_a_newer	{file} is deur 'n nuwer Khaynjo gemaak (skema {n}); hierdie weergawe maak tot skema {SCHEMA_VERSION} oop
+msg_bad_counter_draft	Ongeldige toonbankkonsep: {e}
+msg_no_open_counter_draft_with	Geen oop toonbankkonsep met daardie id nie
+msg_nothing_to_park_add_items	Niks om te parkeer nie — voeg items by die mandjie
+msg_that_counter_draft_is_no	Daardie toonbankkonsep is nie meer oop nie
+msg_waitlist_entry_not_found_or	Wagtelysinskrywing nie gevind nie of reeds geplaas
+msg_waitlist_entry_not_found	Wagtelysinskrywing nie gevind nie
+msg_only_unsent_lines_can_change	Slegs ongestuurde reëls kan van kombuis verander
+msg_no_open_order_on_that	Geen oop bestelling op daardie tafel nie
+msg_no_open_bill	Geen oop rekening nie
+msg_need_at_least_as_many	Ten minste soveel items as gaste is nodig om gelyk te verdeel
+msg_assign_seat_numbers_on_at	Ken eers sitplekno's toe aan minstens twee groepe items
+msg_no_items_in_that_category	Geen items in daardie kategorie nie
+msg_price_cannot_be_negative	Prys kan nie negatief wees nie
+msg_give_a_percent_or_a	Gee 'n persentasie of 'n vaste bedrag
+msg_top_up_must_be_positive	Aanvulling moet positief wees
+msg_spend_must_be_positive	Besteding moet positief wees
+msg_wallet_has_only	Beursie het net {amount}
+msg_voucher_code_required	Koeponkode word benodig
+msg_voucher_amount_must_be_positive	Koeponbedrag moet positief wees
+msg_voucher_not_found	Koepon nie gevind nie
+msg_wrong_pin	Verkeerde PIN
+msg_is_already_clocked_in	{name} is reeds ingeklok
+msg_is_not_clocked_in	{name} is nie ingeklok nie
+msg_add_at_least_one_line	Voeg minstens een reël by
+msg_purchase_order_not_found	Bestelorder nie gevind nie
+msg_po_already_received_or_cancelled	Bestelorder reeds ontvang of gekanselleer
+msg_unknown_product	Onbekende produk {pid}
+msg_no_lines_to_transfer	Geen reëls om oor te dra nie
+msg_bad_transfer_file	Ongeldige oordraglêer: {e}
+msg_bad_aggregator_file	Ongeldige aggregeerderlêer: {e}
+msg_at_most_dishes_at_a	Hoogstens {GUEST_ORDER_MAX_ITEMS} geregte op 'n slag
+msg_no_owner_on_books	Geen eienaar in die boeke nie
+msg_that_dish_is_not_on	Daardie gereg is nie op die gastespyskaart nie — niks is bygevoeg nie
+msg_type_a_message_first	Tik eers 'n boodskap
+msg_channel_must_be_sms_or	Kanaal moet sms of whatsapp wees
+msg_is_not_a_quantity	“{value}” is nie 'n hoeveelheid nie
+msg_must_be_more_than_0	“{value}” moet meer as 0 wees
+msg_write_as_item_quantity_e	Skryf “{part}” as Item=hoeveelheid, bv. Rys=0.2
+msg_reorder_level_can_t_be	Herbestelvlak kan nie negatief wees nie
+msg_missing_kot_id	KOT-id ontbreek
+msg_unknown_kot	Onbekende KOT: {id}
+msg_use_numbers_like_1_to	Gebruik getalle soos 1 tot 20
+msg_add_at_most_200_tables	Voeg hoogstens 200 tafels op 'n slag by
+msg_stock_move_missing_id	stock.move het geen id nie
+msg_stock_ran_out_while_charging	Voorraad het opgeraak terwyl {product_id} gehef is
+msg_read	Lees {path}: {e}
+msg_write	Skryf {path}: {e}
+msg_only_the_owner_can_export	Slegs die Eienaar kan die winkel as 'n sjabloon uitvoer
+msg_is_not_empty	{path} is nie leeg nie
+msg_scheme_names_an_item_that	Skema {scheme} noem 'n item wat nie meer op die spyskaart is nie
+msg_no_usable_template_json_in	Geen bruikbare template.json in {path} nie: {e}
+msg_tax_rate_must_be_between_2	Belastingkoers {name}: moet tussen 0% en 100% wees
+msg_recipe_names_not_in_this	{dish}: resep noem {item} — nie in hierdie sjabloon nie
+msg_scheme_no_item_named	Skema {scheme}: geen item genaamd {name} nie
+msg_shop_logo	Winkellogo: {e}
+msg_unknown_staff_role	Onbekende personeelrol “{role}”
+msg_unknown_kot_slip_in_shop	Onbekende kot_slip “{other}” in shop_defaults.json
+msg_write_thumb	Skryf duimnael: {e}
+msg_type_the_amount_first	Tik eers die bedrag
+msg_only_one_way_can_be	Slegs een betaalwyse kan leeg gelaat word (dit neem die res)
+msg_each_way_needs_an_amount	Elke betaalwyse het 'n bedrag bo nul nodig
+msg_the_other_ways_already_cover	Die ander betaalwyses dek reeds die bedrag — verwyder die leë een
+msg_the_ways_add_up_to	Die betaalwyses tel op tot {:.2}, nie {:.2} nie
 msg_no_table_named	Geen tafel met die naam “{name}” nie
 msg_cancelled_no_slip	{item} gekanselleer — op die Kombuis-skerm; KOT-outodruk is af, dus geen kanselleerstrokie nie
 msg_cancelled_slip	{item} gekanselleer — die kombuis kry 'n kanselleerstrokie

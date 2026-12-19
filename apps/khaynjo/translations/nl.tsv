@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — gebruik voor keukenbonnen liever e
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} heeft een ruwe CUPS-wachtrij nodig, of gebruik host:9100
 msg_set_your_price_then_add	{name} — stel uw prijs in, dan «Artikel toevoegen»
 msg_did_not_take_the_whole	{what} heeft niet de hele bon aangenomen
+msg_empty_file	Leeg bestand
+msg_unknown_guest_list	Onbekende gastenlijst '{other}'
+msg_party_not_found	Relatie niet gevonden
+msg_unknown_menu_template	Onbekend menusjabloon '{template_id}'
+msg_csv_must_be_utf_8	CSV moet UTF-8-tekst zijn
+msg_unknown_bank_movement	Onbekende bankmutatie
+msg_branch_not_found	Filiaal niet gevonden
+msg_only_owner_or_admin_can	Alleen «Eigenaar» of «Admin» kan de geschiedenis wissen
+msg_that_item_is_no_longer	Dat artikel staat niet meer bij «Artikelen»
+msg_private_code_must_be_digits	De privécode moet {PRIVATE_CODE_LEN} cijfers hebben
+msg_private_code_must_be_digits_2	De privécode mag alleen cijfers bevatten
+msg_unsupported_catalogue_index_schema_want	Niet-ondersteund schema van de catalogusindex: {n} (verwacht {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Niet-ondersteund schema van het catalogusmanifest: {n} (verwacht {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Het catalogusmanifest mist een id
+msg_catalogue_manifest_missing_title	Het catalogusmanifest mist een titel
+msg_template_id_required	Sjabloon-id is verplicht
+msg_unsafe_catalogue_path	Onveilig cataloguspad '{rel}'
+msg_download_state	downloadstatus: {e}
+msg_checksum_mismatch	Controlesom klopt niet: {rel}
+msg_unsupported_items_index_schema_want	Niet-ondersteund schema van de artikelindex: {n} (verwacht {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Schappakketten zijn alleen openbaar
+msg_stub_template	voorlopig sjabloon: {e}
+msg_catalogue_manifest_missing_template	Het catalogusmanifest mist een sjabloon
+msg_template_checksum_mismatch	Controlesom van het sjabloon klopt niet
+msg_no_template_json_in	Geen template.json in {path}
+msg_currency_scale_overflow	Overloop in de valutaschaal
+msg_amount_overflow	Bedrag te groot (overloop)
+msg_money_overflow	Geldbedrag te groot (overloop)
+msg_bad_modifier_price_for	Ongeldige optieprijs voor '{name}'
+msg_modifier_price_cannot_be_negative	Een optieprijs kan niet negatief zijn
+msg_option_group_needs_a_name	Een optiegroep heeft een naam nodig (bijv. Maat*: Klein=199 of Toppings+3: …)
+msg_bad_max_after_in_use	Ongeldig maximum na + in '{raw}' — gebruik Toppings+3:
+msg_add_on_max_is_at	Het maximum aan extra's is hoogstens 20
+msg_bad_schedule_price_in	Ongeldige tijdprijs in '{part}'
+msg_schedule_price_cannot_be_negative	Een tijdprijs kan niet negatief zijn
+msg_schedule_window_needs_a_time	Een tijdvak heeft een tijdsbereik nodig
+msg_schedule_needs_hh_mm_hh	Het schema heeft HH:MM-HH:MM nodig in '{part}'
+msg_time_range_needs_hh_mm	Een tijdsbereik heeft HH:MM-HH:MM nodig, gekregen: '{s}'
+msg_bad_time_want_hh_mm	Ongeldige tijd '{s}' (verwacht HH:MM)
+msg_bad_day	Ongeldige dag '{a}'
+msg_not_a_branch_snapshot	Geen filiaalmomentopname: {e}
+msg_not_a_plain_http_s	geen gewoon http(s)-adres
+msg_a_development_build_talks_only	een ontwikkelversie praat alleen met deze computer of het LAN, niet met {host}
+msg_a_release_build_talks_to	een releaseversie praat alleen via https met productie
+msg_a_release_build_never_talks	een releaseversie praat nooit met een lokaal of LAN-adres ({host})
+msg_type_a_range_like_d1	Typ een bereik zoals D1-D20
+msg_quantity_required	Hoeveelheid is verplicht
+msg_quantity_must_be_a_number	De hoeveelheid moet een getal zijn
+msg_amount_required	Bedrag is verplicht
+msg_invalid_amount	Ongeldig bedrag
+msg_too_many_decimal_places	Te veel decimalen
+msg_invalid_percent	Ongeldig percentage
+msg_percent_must_be_between_0	Het percentage moet tussen 0 en 100 liggen
+msg_this_template_is_for_not	Dit sjabloon is voor {app}, niet voor Khaynjo
+msg_this_template_needs_a_newer	Dit sjabloon vraagt een nieuwere Khaynjo — werk eerst de app bij
+msg_windows_did_not_allow_it	Windows stond het niet toe (de beheerdersvraag werd geweigerd)
+msg_the_firewall_rule_was_not	De firewallregel is niet toegevoegd — vraag het aan wie het beheerdersaccount van deze pc heeft
+msg_no_admin_prompt_on_this	Geen beheerdersvraag op deze computer (pkexec: {e}) — open TCP {DEFAULT_PORT} en UDP {DISCOVERY_PORT} in de firewall
+msg_the_firewall_still_blocks_tcp	De firewall blokkeert TCP {DEFAULT_PORT} nog steeds — open die poort in de firewallinstellingen
+msg_could_not_free_port_for	Kon poort {DEFAULT_PORT} niet vrijmaken voor deze zaak — start de app opnieuw
+msg_shop_lan_is_starting_tap	Het LAN van de zaak start op — tik nogmaals op «Extra kassa's toestaan»
+msg_port_is_busy_close_the	Poort {DEFAULT_PORT} is bezet — sluit de andere kassa-app op deze computer en tik dan nogmaals op «Extra kassa's toestaan» ({e})
+msg_every_sent_dish_is_skipped	Alle verzonden gerechten worden overgeslagen — tik «In afdruk» bij de gerechten die opnieuw geprint moeten worden
+msg_missing_kot_id_send_a	KOT-id ontbreekt — verstuur eerst een KOT en print dan opnieuw
+msg_kot_has_no_dishes_to	KOT {kot_no} heeft geen gerechten om te printen
+msg_not_allowed_to_reprint_kitchen	Geen toestemming om opnieuw voor de keuken te printen: {name}
+msg_no_cancelled_dishes_on_this	Geen geannuleerde gerechten op deze bestelling
+msg_not_allowed_to_print_kitchen	Geen toestemming om voor de keuken te printen: {name}
+msg_connection_closed_before_the_request	de verbinding werd gesloten voordat het verzoek compleet was
+msg_customer_not_found_pick_an	Klant niet gevonden — kies een bestaande relatie
+msg_customer_required	Klant is verplicht
+msg_bad_pay_method	ongeldige betaalwijze
+msg_table_not_found_2	tafel niet gevonden
+msg_needs_a_customer	{what} heeft een klant nodig
+msg_multi_tender_sale_must_use	Een verkoop met meerdere betaalwijzen moet betaalwijze split gebruiken
+msg_amount_does_not_fit_in	Bedrag {value} past niet in een 64-bits geheel getal (overloop)
+msg_expected_a_whole_number_got	Een geheel getal verwacht, gekregen: {value}
+msg_could_not_build_bill_image	kon de afbeelding van de rekening niet maken
+msg_these_books_were_written_by	Deze boeken zijn geschreven door een nieuwere Khaynjo (schema {from}). Installeer die versie om ze te openen — deze versie opent alleen schema {SCHEMA_VERSION} en ouder. Uw bestanden zijn niet gewijzigd.
+msg_could_not_check_the_books	Kon de boeken niet controleren: {e}
+msg_these_books_are_damaged_restore	Deze boeken zijn beschadigd ({check}). Zet een back-up terug via «Instellingen → Back-up» (of kopieer een goede .sqlite3 naar de map met back-ups). Het bestand is niet bijgewerkt.
+msg_owner_pin_is_already_set	De PIN van de eigenaar is al ingesteld
+msg_pin_must_be_4_12	De PIN moet 4–12 cijfers hebben
+msg_owner_account_missing	Het account van de eigenaar ontbreekt
+msg_no_pin_reset_is_pending	Er staat geen PIN-reset open
+msg_choose_a_pin_other_than	Kies een andere PIN dan 0000
+msg_pairing_code_missing	koppelcode ontbreekt
+msg_server_address_required	Serveradres is verplicht
+msg_server_id_missing	server-id ontbreekt
+msg_opening_credit_is_only_during	Openingskrediet kan alleen tijdens de installatie
+msg_only_the_owner_can_seed	Alleen de «Eigenaar» kan openingskrediet invoeren
+msg_opening_balance_must_be_0	Het beginsaldo moet > 0 zijn
+msg_table_name_required	Tafelnaam is verplicht
+msg_a_table_named_already_exists	Er bestaat al een tafel met de naam {name}
+msg_this_table_has_an_open	Deze tafel heeft een open bestelling — reken af, verplaats of maak de tafel eerst vrij
+msg_product_not_found	Product niet gevonden
+msg_no_printer_for_that_place	Geen printer voor die plek — wijs er een toe op het apparaat van de zaak
+msg_kitchen_no_station_does_not	Keuken (geen station) print niet
+msg_enter_at_least_one_payment	Voer minstens één betaalbedrag in
+msg_do_not_nest_mixed_pay	Gemengde betaling niet nesten
+msg_use_cash_upi_card_and	Gebruik «Contant», «UPI», «Kaart» en/of «Krediet»
+msg_each_tender_can_appear_only	Elke betaalwijze mag maar één keer voorkomen
+msg_pick_a_customer_for_the	Kies een klant voor het deel op «Krediet»
+msg_payment_parts_must_equal_bill	De betaaldelen ({sum}) moeten gelijk zijn aan de rekening ({charged})
+msg_a_0_bill_needs_one	Een rekening van ₹0 heeft één betaalwijze van ₹0 nodig
+msg_each_payment_amount_must_be	Elk betaalbedrag moet > 0 zijn
+msg_expense_must_be_0	De uitgave moet > 0 zijn
+msg_not_allowed_to_log_expenses	Geen toestemming om kosten te boeken
+msg_say_how_the_expense_was	Geef aan hoe de uitgave is betaald
+msg_payment_parts_must_equal_the	De betaaldelen ({sum}) moeten gelijk zijn aan de uitgave ({amount_paise})
+msg_each_part_must_be_0	Elk deel moet > 0 zijn, betaald contant, via de bank, UPI/instant-betaalrail of kaart
+msg_amount_must_be_0	Het bedrag moet > 0 zijn
+msg_not_allowed_to_post_bank	Geen toestemming om bankmutaties te boeken
+msg_bank_movement_not_found	Bankmutatie niet gevonden
+msg_unknown_language	Onbekende taal
+msg_unknown_country_code	Onbekende landcode “{code}”
+msg_tax_rate_name_required	Naam van het belastingtarief is verplicht
+msg_tax_rate_must_be_between	Het belastingtarief moet tussen 0% en 100% liggen
+msg_tax_rate_not_found	Belastingtarief niet gevonden
+msg_no_tax_rate_named_type	Geen belastingtarief met de naam “{typed}” — typ een naam of een percentage
+msg_tax_must_be_between_0	Belasting % moet tussen 0 en 100 liggen
+msg_only_the_owner_can_change	Alleen de «Eigenaar» kan extra kassa's wijzigen
+msg_only_the_owner_can_change_2	Alleen de «Eigenaar» kan verkopen met waarde nul wijzigen
+msg_period_must_be_1_90	De periode moet 1–90 dagen zijn
+msg_show_between_1_and_100	Toon tussen 1 en 100 artikelen
+msg_use_jpg_jpeg_png_or	Gebruik jpg, jpeg, png of webp (opgeslagen als WebP)
+msg_business_name_required	Bedrijfsnaam is verplicht
+msg_active_branch_missing	Het actieve filiaal ontbreekt
+msg_branch_name_required	Filiaalnaam is verplicht
+msg_branch_name_already_used	Die filiaalnaam is al in gebruik
+msg_category_not_found	Categorie niet gevonden
+msg_category_name_required	Categorienaam is verplicht
+msg_station_name_required	Stationnaam is verplicht
+msg_a_kitchen_station_named_already	Er bestaat al een keukenstation met de naam {name}
+msg_station_required	Station is verplicht
+msg_stock_change_must_not_be	De voorraadwijziging mag niet nul zijn
+msg_not_enough_stock_for_on	Niet genoeg voorraad van {item}: {on_hand} op voorraad
+msg_purchase_needs_at_least_one	Een inkoop heeft minstens één artikel nodig
+msg_on_account_purchase_needs_a	Een inkoop op rekening heeft een leverancier als relatie nodig
+msg_supplier_party_not_found	Leverancier niet gevonden
+msg_purchase_quantity_must_be_0	De inkoophoeveelheid moet > 0 zijn
+msg_unit_cost_cannot_be_negative	De kostprijs per eenheid kan niet negatief zijn
+msg_product_not_found_2	Product niet gevonden: {product_id}
+msg_type_delete_cloud_to_wipe	Typ DELETE CLOUD om ook de cloud-back-up te wissen
+msg_snapshot_has_no_branch_id	De momentopname heeft geen filiaal-id
+msg_that_snapshot_is_from_this	Die momentopname komt van het eigen filiaal van dit apparaat
+msg_type_the_variants_e_g	Typ de varianten, bijv. Half=120, Heel=200
+msg_note_text_required	Notitietekst is verplicht
+msg_use_jpg_jpeg_png_or_2	Gebruik jpg, jpeg, png of webp
+msg_use_pdf_or_txt	Gebruik pdf of txt
+msg_unknown_attachment_entity	Onbekend object voor de bijlage
+msg_no_file_on_this_attachment	Deze bijlage heeft geen bestand
+msg_credit_limit_exceeded_outstanding_limit	Kredietlimiet overschreden: openstaand {owed} / limiet {limit} (paise)
+msg_not_enough_stock_for_on_2	Niet genoeg voorraad van {item}: {on_hand} op voorraad, {qty} op de rekening
+msg_voucher_balance_changed_clear_redeem	Het vouchersaldo is gewijzigd — wis het inwisselen en probeer opnieuw
+msg_split_parts_must_equal_bill	De gesplitste delen ({sum}) moeten gelijk zijn aan de rekening ({total_paise})
+msg_amend_reason_required	Reden voor de wijziging is verplicht
+msg_only_completed_sales_can_be	Alleen afgeronde verkopen kunnen worden gewijzigd
+msg_sale_not_found_or_not	Verkoop niet gevonden of niet te wijzigen
+msg_not_allowed_to_void	Geen toestemming om te annuleren
+msg_void_reason_required	Reden voor de annulering is verplicht
+msg_sale_not_found_or_already	Verkoop niet gevonden of al geannuleerd
+msg_not_allowed_to_undo	Geen toestemming om ongedaan te maken
+msg_sale_already_voided	Verkoop is al geannuleerd
+msg_too_late_to_undo_void	Te laat om ongedaan te maken — annuleer de verkoop in plaats daarvan via «Dagboek»
+msg_only_the_seller_can_undo	Alleen de verkoper kan deze verkoop ongedaan maken
+msg_not_allowed_to_refund	Geen toestemming om terug te betalen
+msg_refund_reason_required	Reden voor de terugbetaling is verplicht
+msg_sale_not_found_or_not_2	Verkoop niet gevonden of niet terug te betalen
+msg_only_the_owner_can_forget	Alleen de «Eigenaar» kan een gekoppeld apparaat vergeten
+msg_only_the_owner_can_change_3	Alleen de «Eigenaar» kan de koppelcode wijzigen
+msg_the_two_pins_do_not	De twee PIN's komen niet overeen
+msg_emergency_pin_must_be_4	De nood-PIN moet 4–12 cijfers hebben
+msg_choose_a_pin_that_is	Kies een PIN die niemands ontgrendel-PIN is (ook niet de uwe)
+msg_choose_a_pin_that_is_2	Kies een PIN die niemands inlogwachtwoord is
+msg_emergency_server_login_needs_a	De noodlogin voor de server heeft een gebruikersnaam of e-mailadres nodig
+msg_the_two_passwords_do_not	De twee wachtwoorden komen niet overeen
+msg_emergency_server_password_must_be	Het noodwachtwoord voor de server moet minstens 6 tekens hebben
+msg_choose_a_password_that_is	Kies een wachtwoord dat niemands inlogwachtwoord is
+msg_choose_a_password_that_is_2	Kies een wachtwoord dat niemands ontgrendel-PIN is
+msg_choose_a_username_that_is	Kies een gebruikersnaam die niemands personeelslogin is
+msg_choose_a_username_that_is_2	Kies een gebruikersnaam die niet uw gewone cloud-e-mailadres is
+msg_pick_staff_not_owner_for	Kies «Personeel», niet «Eigenaar», voor deze ontgrendelroute
+msg_owner_admin_or_manager_pin	PIN van «Eigenaar», «Admin» of «Manager» nodig om dit goed te keuren
+msg_that_pin_is_not_an	Die PIN is geen PIN van «Eigenaar», «Admin» of «Manager»
+msg_could_not_allocate_a_free	Kon geen vrije gebruikersnaam toewijzen
+msg_staff_name_required	Naam van de medewerker is verplicht
+msg_username_required	Gebruikersnaam is verplicht
+msg_username_is_already_used_pick	Gebruikersnaam “{login_id}” is al in gebruik — kies een andere
+msg_not_allowed_to_manage_team	Geen toestemming om het team te beheren
+msg_cannot_create_or_assign_owner	Kan op deze manier geen «Eigenaar» aanmaken of toewijzen
+msg_cannot_give_a_job_above	Kan geen functie hoger dan uw eigen functie geven
+msg_cannot_grant_screens_you_do	Kan geen schermen geven die u zelf niet hebt
+msg_cannot_grant_rights_you_do	Kan geen rechten geven die u zelf niet hebt
+msg_cannot_change_owner_this_way	Kan de «Eigenaar» niet op deze manier wijzigen
+msg_only_the_owner_can_change_4	Alleen de «Eigenaar» kan iemand boven uw functie wijzigen
+msg_staff_not_found	Medewerker niet gevonden
+msg_cannot_change_owner_permissions_this	Kan de rechten van de «Eigenaar» niet op deze manier wijzigen
+msg_staff_not_found_or_is	Medewerker niet gevonden of is de «Eigenaar»
+msg_cannot_change_owner_login_this	Kan de login van de «Eigenaar» niet op deze manier wijzigen
+msg_password_must_be_at_least	Het wachtwoord moet minstens 4 tekens hebben
+msg_only_the_user_can_change	Alleen de gebruiker zelf kan het eigen wachtwoord wijzigen
+msg_only_you_can_change_your	Alleen u kunt uw eigen PIN wijzigen
+msg_only_they_can_change_their	Alleen die persoon kan de eigen PIN wijzigen
+msg_cannot_deactivate_yourself	U kunt uzelf niet deactiveren
+msg_table_is_already_in_use	De tafel is al bezet
+msg_table_is_not_running	De tafel is niet in gebruik
+msg_this_table_has_an_open_2	Deze tafel heeft een open rekening — boek eerst de betaling, dan komt de tafel vrij
+msg_not_allowed_for_kitchen	Niet toegestaan voor de keuken
+msg_ticket_already_finished	Bon is al afgerond
+msg_only_a_finished_ticket_can	Alleen een afgeronde bon kan worden teruggehaald
+msg_that_ticket_is_too_old	Die bon is te oud om terug te halen
+msg_cannot_recall_this_ticket	Kan deze bon niet terughalen
+msg_scheme_name_required	Naam van de regeling is verplicht
+msg_party_name_required	Naam van de relatie is verplicht
+msg_has_a_debtor_advance_balance	{name} heeft een debiteuren-/voorschotsaldo — vereffen of schrijf het af voordat u verwijdert
+msg_has_a_creditor_ap_balance	{name} heeft een crediteurensaldo (AP) — betaal of schrijf het af voordat u verwijdert
+msg_not_allowed_to_collect_credit	Geen toestemming om krediet te innen
+msg_use_cash_upi_rail_or	Gebruik «Contant», UPI/instant-betaalrail of «Kaart»
+msg_only_owner_manager_can_write	Alleen «Eigenaar»/«Manager» kan krediet afschrijven
+msg_nothing_to_write_off_balance	Niets af te schrijven — het saldo is al nul
+msg_write_off_needs_a_reason	Een afschrijving heeft een reden nodig
+msg_nothing_payable_for_this_party	Niets te betalen aan deze relatie
+msg_only_owner_manager_can_write_2	Alleen «Eigenaar»/«Manager» kan schulden afschrijven
+msg_nothing_to_write_off	Niets af te schrijven
+msg_only_the_owner_can_change_5	Alleen de «Eigenaar» kan bepalen welke eenheden in de keuzelijsten staan
+msg_unknown_unit	Onbekende eenheid '{code}'
+msg_unit_code_and_name_required	Code en naam van de eenheid zijn verplicht
+msg_is_a_currency_not_a	'{code}' is een valuta, geen maateenheid — geld wordt nooit omgerekend zoals gewicht of lengte
+msg_need_two_different_unit_codes	Twee verschillende eenheidscodes nodig
+msg_conversion_factor_must_be_0	De omrekenfactor moet > 0 zijn
+msg_unit_does_not_exist_add	Eenheid '{code}' bestaat niet — voeg eerst de eenheid toe
+msg_is_a_standard_unit_its	'{from_code}' is een standaardeenheid — de omrekeningen liggen vast en gaan automatisch. Definieer in plaats daarvan de andere eenheid (bijv. 1 zak = 25 kg)
+msg_cannot_link_to_different_kinds	Kan {from_code} ({a}) niet koppelen aan {to_code} ({b}) — verschillende soorten maat
+msg_that_would_make_a_loop	Dat zou een kringloop maken — '{to_code}' leidt al terug naar '{from_code}'
+msg_cannot_convert_to_different_kinds	Kan {from_code} ({from_family}) niet omrekenen naar {to_code} ({to_family}) — verschillende soorten maat
+msg_converted_quantity_is_too_large	De omgerekende hoeveelheid is te groot
+msg_could_not_write_the_backup	Kon de back-up niet schrijven naar {path}: {e}
+msg_could_not_copy_the_backup	Kon de back-up niet kopiëren naar {path}: {e}
+msg_no_backup_at	Geen back-up op {path}
+msg_could_not_restore_the_books	Kon niet terugzetten — de boeken waren bezet; probeer het opnieuw
+msg_not_enough_stock_for_on_3	Niet genoeg voorraad van {name}: {on_hand} op voorraad, de wijziging vraagt {qty}
+msg_is_damaged_pick_another_backup	{file} is beschadigd ({check}) — kies een andere back-up
+msg_is_another_app_s_backup	{file} is een back-up van een andere app, niet van deze boeken
+msg_was_made_by_a_newer	{file} is gemaakt door een nieuwere Khaynjo (schema {n}); deze versie opent tot en met schema {SCHEMA_VERSION}
+msg_bad_counter_draft	Ongeldig toonbankconcept: {e}
+msg_no_open_counter_draft_with	Geen open toonbankconcept met dat id
+msg_nothing_to_park_add_items	Niets om te parkeren — voeg artikelen toe aan het winkelmandje
+msg_that_counter_draft_is_no	Dat toonbankconcept is niet meer open
+msg_waitlist_entry_not_found_or	Plek op de wachtlijst niet gevonden of al geplaatst
+msg_waitlist_entry_not_found	Plek op de wachtlijst niet gevonden
+msg_only_unsent_lines_can_change	Alleen niet-verzonden regels kunnen van keuken wisselen
+msg_no_open_order_on_that	Geen open bestelling op die tafel
+msg_no_open_bill	Geen open rekening
+msg_need_at_least_as_many	Er zijn minstens zoveel artikelen als gasten nodig om gelijk te splitsen
+msg_assign_seat_numbers_on_at	Wijs eerst stoelnummers toe aan minstens twee groepen artikelen
+msg_no_items_in_that_category	Geen artikelen in die categorie
+msg_price_cannot_be_negative	De prijs kan niet negatief zijn
+msg_give_a_percent_or_a	Geef een percentage of een vast bedrag
+msg_top_up_must_be_positive	Het opwaardeerbedrag moet positief zijn
+msg_spend_must_be_positive	Het uitgavebedrag moet positief zijn
+msg_wallet_has_only	Er staat maar {amount} in de portemonnee
+msg_voucher_code_required	Vouchercode is verplicht
+msg_voucher_amount_must_be_positive	Het voucherbedrag moet positief zijn
+msg_voucher_not_found	Voucher niet gevonden
+msg_wrong_pin	Verkeerde PIN
+msg_is_already_clocked_in	{name} is al ingeklokt
+msg_is_not_clocked_in	{name} is niet ingeklokt
+msg_add_at_least_one_line	Voeg minstens één regel toe
+msg_purchase_order_not_found	Inkooporder niet gevonden
+msg_po_already_received_or_cancelled	Inkooporder al ontvangen of geannuleerd
+msg_unknown_product	Onbekend product {pid}
+msg_no_lines_to_transfer	Geen regels om over te boeken
+msg_bad_transfer_file	Ongeldig overboekingsbestand: {e}
+msg_bad_aggregator_file	Ongeldig bestand van het bezorgplatform: {e}
+msg_at_most_dishes_at_a	Hoogstens {GUEST_ORDER_MAX_ITEMS} gerechten tegelijk
+msg_no_owner_on_books	Geen eigenaar in de boeken
+msg_that_dish_is_not_on	Dat gerecht staat niet op het gastenmenu — er is niets toegevoegd
+msg_type_a_message_first	Typ eerst een bericht
+msg_channel_must_be_sms_or	Het kanaal moet sms of whatsapp zijn
+msg_is_not_a_quantity	“{value}” is geen hoeveelheid
+msg_must_be_more_than_0	“{value}” moet meer dan 0 zijn
+msg_write_as_item_quantity_e	Schrijf “{part}” als Artikel=hoeveelheid, bijv. Rijst=0.2
+msg_reorder_level_can_t_be	Het bestelniveau kan niet negatief zijn
+msg_missing_kot_id	KOT-id ontbreekt
+msg_unknown_kot	Onbekende KOT: {id}
+msg_use_numbers_like_1_to	Gebruik getallen zoals 1 tot 20
+msg_add_at_most_200_tables	Voeg hoogstens 200 tafels tegelijk toe
+msg_stock_move_missing_id	stock.move mist een id
+msg_stock_ran_out_while_charging	De voorraad raakte op tijdens het afrekenen van {product_id}
+msg_read	Lezen van {path}: {e}
+msg_write	Schrijven naar {path}: {e}
+msg_only_the_owner_can_export	Alleen de «Eigenaar» kan de zaak als sjabloon exporteren
+msg_is_not_empty	{path} is niet leeg
+msg_scheme_names_an_item_that	Regeling {scheme} noemt een artikel dat niet meer op het menu staat
+msg_no_usable_template_json_in	Geen bruikbare template.json in {path}: {e}
+msg_tax_rate_must_be_between_2	Belastingtarief {name}: moet tussen 0% en 100% liggen
+msg_recipe_names_not_in_this	{dish}: het recept noemt {item} — niet in dit sjabloon
+msg_scheme_no_item_named	Regeling {scheme}: geen artikel met de naam {name}
+msg_shop_logo	Logo van de zaak: {e}
+msg_unknown_staff_role	Onbekende personeelsrol '{role}'
+msg_unknown_kot_slip_in_shop	Onbekende kot_slip '{other}' in shop_defaults.json
+msg_write_thumb	Miniatuur schrijven: {e}
+msg_type_the_amount_first	Typ eerst het bedrag
+msg_only_one_way_can_be	Maar één betaalwijze mag leeg blijven (die krijgt de rest)
+msg_each_way_needs_an_amount	Elke betaalwijze heeft een bedrag boven nul nodig
+msg_the_other_ways_already_cover	De andere betaalwijzen dekken het bedrag al — verwijder de lege
+msg_the_ways_add_up_to	De betaalwijzen tellen op tot {:.2}, niet {:.2}
 msg_no_table_named	Geen tafel met de naam “{name}”
 msg_cancelled_no_slip	{item} geannuleerd — staat op het scherm «Keuken»; automatisch KOT-printen staat uit, dus geen annuleringsbon
 msg_cancelled_slip	{item} geannuleerd — de keuken krijgt een annuleringsbon

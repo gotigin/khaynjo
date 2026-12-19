@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — برای برگه‌های آشپ�
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} به صف raw در CUPS نیاز دارد یا host:9100 را به کار ببرید
 msg_set_your_price_then_add	{name} — قیمت خود را بگذارید، سپس «افزودن کالا»
 msg_did_not_take_the_whole	{what} همهٔ برگه را نپذیرفت
+msg_empty_file	فایل خالی است
+msg_unknown_guest_list	فهرست مهمانان ناشناخته «{other}»
+msg_party_not_found	طرف حساب پیدا نشد
+msg_unknown_menu_template	الگوی منوی ناشناخته «{template_id}»
+msg_csv_must_be_utf_8	CSV باید متن UTF-8 باشد
+msg_unknown_bank_movement	تراکنش بانکی ناشناخته
+msg_branch_not_found	شعبه پیدا نشد
+msg_only_owner_or_admin_can	فقط مالک یا مدیر سامانه می‌تواند تاریخچه را پاک کند
+msg_that_item_is_no_longer	آن کالا دیگر در کالاها نیست
+msg_private_code_must_be_digits	کد خصوصی باید {PRIVATE_CODE_LEN} رقم باشد
+msg_private_code_must_be_digits_2	کد خصوصی فقط باید رقم باشد
+msg_unsupported_catalogue_index_schema_want	طرح‌واره نمایه کاتالوگ {n} پشتیبانی نمی‌شود (مورد انتظار: {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	طرح‌واره مانیفست کاتالوگ {n} پشتیبانی نمی‌شود (مورد انتظار: {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	شناسه در مانیفست کاتالوگ نیست
+msg_catalogue_manifest_missing_title	عنوان در مانیفست کاتالوگ نیست
+msg_template_id_required	شناسه الگو لازم است
+msg_unsafe_catalogue_path	مسیر ناامن کاتالوگ «{rel}»
+msg_download_state	وضعیت دانلود: {e}
+msg_checksum_mismatch	جمع کنترلی مطابقت ندارد: {rel}
+msg_unsupported_items_index_schema_want	طرح‌واره نمایه کالاها {n} پشتیبانی نمی‌شود (مورد انتظار: {SCHEMA_V1})
+msg_shelf_packs_are_public_only	بسته‌های قفسه فقط عمومی هستند
+msg_stub_template	الگوی پایه: {e}
+msg_catalogue_manifest_missing_template	الگو در مانیفست کاتالوگ نیست
+msg_template_checksum_mismatch	جمع کنترلی الگو مطابقت ندارد
+msg_no_template_json_in	هیچ template.json در {path} نیست
+msg_currency_scale_overflow	سرریز مقیاس ارز
+msg_amount_overflow	سرریز مبلغ
+msg_money_overflow	سرریز پول
+msg_bad_modifier_price_for	قیمت افزودنی نادرست برای «{name}»
+msg_modifier_price_cannot_be_negative	قیمت افزودنی نمی‌تواند منفی باشد
+msg_option_group_needs_a_name	گروه گزینه نام لازم دارد (مثلاً Size*: Small=199 یا Toppings+3: …)
+msg_bad_max_after_in_use	حداکثر نادرست پس از + در «{raw}» — از Toppings+3: استفاده کنید
+msg_add_on_max_is_at	حداکثر افزودنی‌ها ۲۰ است
+msg_bad_schedule_price_in	قیمت زمان‌بندی نادرست در «{part}»
+msg_schedule_price_cannot_be_negative	قیمت زمان‌بندی نمی‌تواند منفی باشد
+msg_schedule_window_needs_a_time	بازه زمان‌بندی به محدوده ساعت نیاز دارد
+msg_schedule_needs_hh_mm_hh	زمان‌بندی در «{part}» به قالب HH:MM-HH:MM نیاز دارد
+msg_time_range_needs_hh_mm	محدوده ساعت به قالب HH:MM-HH:MM نیاز دارد، دریافت شد «{s}»
+msg_bad_time_want_hh_mm	ساعت نادرست «{s}» (قالب HH:MM)
+msg_bad_day	روز نادرست «{a}»
+msg_not_a_branch_snapshot	تصویر لحظه‌ای شعبه نیست: {e}
+msg_not_a_plain_http_s	نشانی ساده http(s) نیست
+msg_a_development_build_talks_only	نسخه توسعه فقط با این دستگاه یا شبکه محلی ارتباط دارد، نه با {host}
+msg_a_release_build_talks_to	نسخه انتشار فقط از راه https با سرور اصلی ارتباط دارد
+msg_a_release_build_never_talks	نسخه انتشار هرگز با نشانی محلی یا شبکه محلی ({host}) ارتباط ندارد
+msg_type_a_range_like_d1	محدوده‌ای مانند D1-D20 بنویسید
+msg_quantity_required	مقدار لازم است
+msg_quantity_must_be_a_number	مقدار باید عدد باشد
+msg_amount_required	مبلغ لازم است
+msg_invalid_amount	مبلغ نامعتبر
+msg_too_many_decimal_places	رقم‌های اعشار بیش از حد
+msg_invalid_percent	درصد نامعتبر
+msg_percent_must_be_between_0	درصد باید بین ۰ و ۱۰۰ باشد
+msg_this_template_is_for_not	این الگو برای {app} است، نه Khaynjo
+msg_this_template_needs_a_newer	این الگو به Khaynjo جدیدتری نیاز دارد — نخست برنامه را به‌روز کنید
+msg_windows_did_not_allow_it	Windows اجازه نداد (درخواست مدیر رد شد)
+msg_the_firewall_rule_was_not	قانون دیوار آتش افزوده نشد — از کسی که حساب مدیر این رایانه را دارد بپرسید
+msg_no_admin_prompt_on_this	این رایانه درخواست مدیر ندارد (pkexec: {e}) — TCP {DEFAULT_PORT} و UDP {DISCOVERY_PORT} را در دیوار آتش آن باز کنید
+msg_the_firewall_still_blocks_tcp	دیوار آتش هنوز TCP {DEFAULT_PORT} را مسدود می‌کند — آن را در تنظیمات دیوار آتش باز کنید
+msg_could_not_free_port_for	درگاه {DEFAULT_PORT} برای این فروشگاه آزاد نشد — برنامه را دوباره راه‌اندازی کنید
+msg_shop_lan_is_starting_tap	شبکه محلی فروشگاه در حال راه‌اندازی است — دوباره روی «اجازه صندوق‌های اضافه» بزنید
+msg_port_is_busy_close_the	درگاه {DEFAULT_PORT} مشغول است — برنامه فروشگاهی دیگر را روی این رایانه ببندید، سپس دوباره روی «اجازه صندوق‌های اضافه» بزنید ({e})
+msg_every_sent_dish_is_skipped	هر غذای فرستاده‌شده رد شده — روی «در چاپ» آن‌هایی بزنید که باید دوباره چاپ شوند
+msg_missing_kot_id_send_a	شناسه KOT نیست — نخست یک KOT بفرستید، سپس دوباره چاپ کنید
+msg_kot_has_no_dishes_to	KOT {kot_no} غذایی برای چاپ ندارد
+msg_not_allowed_to_reprint_kitchen	اجازه چاپ دوباره برای آشپزخانه نیست: {name}
+msg_no_cancelled_dishes_on_this	غذای لغوشده‌ای در این سفارش نیست
+msg_not_allowed_to_print_kitchen	اجازه چاپ برای آشپزخانه نیست: {name}
+msg_connection_closed_before_the_request	اتصال پیش از کامل شدن درخواست بسته شد
+msg_customer_not_found_pick_an	مشتری پیدا نشد — یک طرف حساب موجود را انتخاب کنید
+msg_customer_required	مشتری لازم است
+msg_bad_pay_method	روش پرداخت نادرست
+msg_table_not_found_2	میز پیدا نشد
+msg_needs_a_customer	{what} به مشتری نیاز دارد
+msg_multi_tender_sale_must_use	فروش با چند روش پرداخت باید از روش پرداخت «تقسیم» استفاده کند
+msg_amount_does_not_fit_in	مبلغ {value} در عدد صحیح ۶۴ بیتی نمی‌گنجد (سرریز)
+msg_expected_a_whole_number_got	عدد صحیح انتظار می‌رفت، دریافت شد {value}
+msg_could_not_build_bill_image	ساخت تصویر صورت‌حساب ممکن نشد
+msg_these_books_were_written_by	این دفترها را Khaynjo جدیدتری نوشته است (طرح‌واره {from}). برای باز کردن آن‌ها همان نسخه را نصب کنید — این نسخه فقط طرح‌واره {SCHEMA_VERSION} و قدیمی‌تر را باز می‌کند. فایل‌های شما تغییر نکرد.
+msg_could_not_check_the_books	بررسی دفترها ممکن نشد: {e}
+msg_these_books_are_damaged_restore	این دفترها آسیب دیده‌اند ({check}). از تنظیمات → پشتیبان یک نسخه پشتیبان را بازگردانید (یا یک .sqlite3 سالم را در پوشه پشتیبان‌ها کپی کنید). فایل ارتقا داده نشد.
+msg_owner_pin_is_already_set	PIN مالک از پیش تنظیم شده است
+msg_pin_must_be_4_12	PIN باید ۴ تا ۱۲ رقم باشد
+msg_owner_account_missing	حساب مالک وجود ندارد
+msg_no_pin_reset_is_pending	هیچ بازنشانی PIN در انتظار نیست
+msg_choose_a_pin_other_than	PIN دیگری غیر از 0000 انتخاب کنید
+msg_pairing_code_missing	کد جفت‌سازی نیست
+msg_server_address_required	نشانی سرور لازم است
+msg_server_id_missing	شناسه سرور نیست
+msg_opening_credit_is_only_during	نسیه افتتاحیه فقط هنگام راه‌اندازی ممکن است
+msg_only_the_owner_can_seed	فقط مالک می‌تواند نسیه افتتاحیه ثبت کند
+msg_opening_balance_must_be_0	مانده افتتاحیه باید > 0 باشد
+msg_table_name_required	نام میز لازم است
+msg_a_table_named_already_exists	میزی به نام {name} از پیش وجود دارد
+msg_this_table_has_an_open	این میز سفارش باز دارد — نخست آن را صورت‌حساب کنید، جابه‌جا کنید یا آزاد کنید
+msg_product_not_found	محصول پیدا نشد
+msg_no_printer_for_that_place	چاپگری برای آن مکان نیست — روی دستگاه فروشگاه یکی را اختصاص دهید
+msg_kitchen_no_station_does_not	آشپزخانه (بدون ایستگاه) چاپ نمی‌کند
+msg_enter_at_least_one_payment	دست‌کم یک مبلغ پرداخت وارد کنید
+msg_do_not_nest_mixed_pay	پرداخت ترکیبی را تودرتو نکنید
+msg_use_cash_upi_card_and	از نقد، UPI، کارت و/یا نسیه استفاده کنید
+msg_each_tender_can_appear_only	هر روش پرداخت فقط یک بار می‌تواند بیاید
+msg_pick_a_customer_for_the	برای بخش نسیه یک مشتری انتخاب کنید
+msg_payment_parts_must_equal_bill	بخش‌های پرداخت ({sum}) باید برابر صورت‌حساب ({charged}) باشد
+msg_a_0_bill_needs_one	صورت‌حساب ₹0 به یک روش پرداخت با ₹0 نیاز دارد
+msg_each_payment_amount_must_be	هر مبلغ پرداخت باید > 0 باشد
+msg_expense_must_be_0	هزینه باید > 0 باشد
+msg_not_allowed_to_log_expenses	اجازه ثبت هزینه ندارید
+msg_say_how_the_expense_was	بگویید هزینه چگونه پرداخت شد
+msg_payment_parts_must_equal_the	بخش‌های پرداخت ({sum}) باید برابر هزینه ({amount_paise}) باشد
+msg_each_part_must_be_0	هر بخش باید > 0 باشد و با نقد، بانک، UPI/rail یا کارت پرداخت شود
+msg_amount_must_be_0	مبلغ باید > 0 باشد
+msg_not_allowed_to_post_bank	اجازه ثبت تراکنش بانکی ندارید
+msg_bank_movement_not_found	تراکنش بانکی پیدا نشد
+msg_unknown_language	زبان ناشناخته
+msg_unknown_country_code	کد کشور ناشناخته «{code}»
+msg_tax_rate_name_required	نام نرخ مالیات لازم است
+msg_tax_rate_must_be_between	نرخ مالیات باید بین ۰٪ و ۱۰۰٪ باشد
+msg_tax_rate_not_found	نرخ مالیات پیدا نشد
+msg_no_tax_rate_named_type	نرخ مالیاتی به نام «{typed}» نیست — یک نام یا درصد بنویسید
+msg_tax_must_be_between_0	درصد مالیات باید بین ۰ و ۱۰۰ باشد
+msg_only_the_owner_can_change	فقط مالک می‌تواند صندوق‌های اضافه را تغییر دهد
+msg_only_the_owner_can_change_2	فقط مالک می‌تواند فروش‌های با مبلغ صفر را تغییر دهد
+msg_period_must_be_1_90	دوره باید ۱ تا ۹۰ روز باشد
+msg_show_between_1_and_100	بین ۱ تا ۱۰۰ کالا نشان دهید
+msg_use_jpg_jpeg_png_or	از jpg، jpeg، png یا webp استفاده کنید (به صورت WebP ذخیره می‌شود)
+msg_business_name_required	نام کسب‌وکار لازم است
+msg_active_branch_missing	شعبه فعال وجود ندارد
+msg_branch_name_required	نام شعبه لازم است
+msg_branch_name_already_used	نام شعبه پیش‌تر استفاده شده است
+msg_category_not_found	دسته پیدا نشد
+msg_category_name_required	نام دسته لازم است
+msg_station_name_required	نام ایستگاه لازم است
+msg_a_kitchen_station_named_already	ایستگاه آشپزخانه‌ای به نام {name} از پیش وجود دارد
+msg_station_required	ایستگاه لازم است
+msg_stock_change_must_not_be	تغییر موجودی نباید صفر باشد
+msg_not_enough_stock_for_on	موجودی {item} کافی نیست: {on_hand} موجود است
+msg_purchase_needs_at_least_one	خرید دست‌کم به یک کالا نیاز دارد
+msg_on_account_purchase_needs_a	خرید نسیه به یک طرف حساب تأمین‌کننده نیاز دارد
+msg_supplier_party_not_found	طرف حساب تأمین‌کننده پیدا نشد
+msg_purchase_quantity_must_be_0	مقدار خرید باید > 0 باشد
+msg_unit_cost_cannot_be_negative	بهای واحد نمی‌تواند منفی باشد
+msg_product_not_found_2	محصول پیدا نشد: {product_id}
+msg_type_delete_cloud_to_wipe	برای پاک کردن پشتیبان ابری هم، DELETE CLOUD بنویسید
+msg_snapshot_has_no_branch_id	تصویر لحظه‌ای شناسه شعبه ندارد
+msg_that_snapshot_is_from_this	آن تصویر لحظه‌ای از شعبه خود این دستگاه است
+msg_type_the_variants_e_g	گونه‌ها را بنویسید، مثلاً Half=120, Full=200
+msg_note_text_required	متن یادداشت لازم است
+msg_use_jpg_jpeg_png_or_2	از jpg، jpeg، png یا webp استفاده کنید
+msg_use_pdf_or_txt	از pdf یا txt استفاده کنید
+msg_unknown_attachment_entity	موجودیت پیوست ناشناخته
+msg_no_file_on_this_attachment	این پیوست فایلی ندارد
+msg_credit_limit_exceeded_outstanding_limit	از سقف نسیه گذشت: بدهی {owed} / سقف {limit} (پیسه)
+msg_not_enough_stock_for_on_2	موجودی {item} کافی نیست: {on_hand} موجود، {qty} در صورت‌حساب
+msg_voucher_balance_changed_clear_redeem	مانده کارت هدیه تغییر کرد — استفاده را پاک کنید و دوباره امتحان کنید
+msg_split_parts_must_equal_bill	بخش‌های تقسیم ({sum}) باید برابر صورت‌حساب ({total_paise}) باشد
+msg_amend_reason_required	دلیل اصلاح لازم است
+msg_only_completed_sales_can_be	فقط فروش‌های تکمیل‌شده را می‌توان اصلاح کرد
+msg_sale_not_found_or_not	فروش پیدا نشد یا قابل اصلاح نیست
+msg_not_allowed_to_void	اجازه ابطال ندارید
+msg_void_reason_required	دلیل ابطال لازم است
+msg_sale_not_found_or_already	فروش پیدا نشد یا پیش‌تر باطل شده است
+msg_not_allowed_to_undo	اجازه واگرد ندارید
+msg_sale_already_voided	فروش پیش‌تر باطل شده است
+msg_too_late_to_undo_void	برای واگرد دیر است — به جای آن فروش را از دفتر روز باطل کنید
+msg_only_the_seller_can_undo	فقط فروشنده می‌تواند این فروش را واگرد کند
+msg_not_allowed_to_refund	اجازه بازپرداخت ندارید
+msg_refund_reason_required	دلیل بازپرداخت لازم است
+msg_sale_not_found_or_not_2	فروش پیدا نشد یا قابل بازپرداخت نیست
+msg_only_the_owner_can_forget	فقط مالک می‌تواند دستگاه جفت‌شده را فراموش کند
+msg_only_the_owner_can_change_3	فقط مالک می‌تواند کد جفت‌سازی را تغییر دهد
+msg_the_two_pins_do_not	دو PIN با هم یکسان نیستند
+msg_emergency_pin_must_be_4	PIN اضطراری باید ۴ تا ۱۲ رقم باشد
+msg_choose_a_pin_that_is	PINی انتخاب کنید که PIN باز کردن قفل هیچ‌کس نباشد (از جمله خودتان)
+msg_choose_a_pin_that_is_2	PINی انتخاب کنید که گذرواژه ورود هیچ‌کس نباشد
+msg_emergency_server_login_needs_a	ورود اضطراری به سرور به نام کاربری یا ایمیل نیاز دارد
+msg_the_two_passwords_do_not	دو گذرواژه با هم یکسان نیستند
+msg_emergency_server_password_must_be	گذرواژه اضطراری سرور باید دست‌کم ۶ نویسه باشد
+msg_choose_a_password_that_is	گذرواژه‌ای انتخاب کنید که گذرواژه ورود هیچ‌کس نباشد
+msg_choose_a_password_that_is_2	گذرواژه‌ای انتخاب کنید که PIN باز کردن قفل هیچ‌کس نباشد
+msg_choose_a_username_that_is	نام کاربری‌ای انتخاب کنید که نام ورود هیچ‌یک از کارکنان نباشد
+msg_choose_a_username_that_is_2	نام کاربری‌ای انتخاب کنید که ایمیل ابری همیشگی شما نباشد
+msg_pick_staff_not_owner_for	برای این راه باز کردن قفل، کارکنان را انتخاب کنید نه مالک
+msg_owner_admin_or_manager_pin	برای تأیید این کار PIN مالک، مدیر سامانه یا مدیر لازم است
+msg_that_pin_is_not_an	آن PIN متعلق به مالک، مدیر سامانه یا مدیر نیست
+msg_could_not_allocate_a_free	اختصاص یک نام کاربری آزاد ممکن نشد
+msg_staff_name_required	نام کارمند لازم است
+msg_username_required	نام کاربری لازم است
+msg_username_is_already_used_pick	نام کاربری «{login_id}» پیش‌تر استفاده شده — نام دیگری انتخاب کنید
+msg_not_allowed_to_manage_team	اجازه مدیریت تیم ندارید
+msg_cannot_create_or_assign_owner	نمی‌توان مالک را این‌گونه ساخت یا اختصاص داد
+msg_cannot_give_a_job_above	نمی‌توان سمتی بالاتر از سمت خودتان داد
+msg_cannot_grant_screens_you_do	نمی‌توان صفحه‌هایی را داد که خودتان ندارید
+msg_cannot_grant_rights_you_do	نمی‌توان دسترسی‌هایی را داد که خودتان ندارید
+msg_cannot_change_owner_this_way	نمی‌توان مالک را این‌گونه تغییر داد
+msg_only_the_owner_can_change_4	فقط مالک می‌تواند کسی بالاتر از سمت شما را تغییر دهد
+msg_staff_not_found	کارمند پیدا نشد
+msg_cannot_change_owner_permissions_this	نمی‌توان دسترسی‌های مالک را این‌گونه تغییر داد
+msg_staff_not_found_or_is	کارمند پیدا نشد یا مالک است
+msg_cannot_change_owner_login_this	نمی‌توان ورود مالک را این‌گونه تغییر داد
+msg_password_must_be_at_least	گذرواژه باید دست‌کم ۴ نویسه باشد
+msg_only_the_user_can_change	فقط خود کاربر می‌تواند گذرواژه‌اش را تغییر دهد
+msg_only_you_can_change_your	فقط خودتان می‌توانید PIN خود را تغییر دهید
+msg_only_they_can_change_their	فقط خود آن شخص می‌تواند PIN خود را تغییر دهد
+msg_cannot_deactivate_yourself	نمی‌توانید خودتان را غیرفعال کنید
+msg_table_is_already_in_use	میز پیش‌تر در حال استفاده است
+msg_table_is_not_running	میز فعال نیست
+msg_this_table_has_an_open_2	این میز صورت‌حساب باز دارد — نخست پرداخت را ثبت کنید، سپس آزاد می‌شود
+msg_not_allowed_for_kitchen	برای آشپزخانه مجاز نیست
+msg_ticket_already_finished	برگه پیش‌تر تمام شده است
+msg_only_a_finished_ticket_can	فقط برگه تمام‌شده را می‌توان فراخواند
+msg_that_ticket_is_too_old	آن برگه برای فراخوانی بیش از حد قدیمی است
+msg_cannot_recall_this_ticket	این برگه را نمی‌توان فراخواند
+msg_scheme_name_required	نام طرح لازم است
+msg_party_name_required	نام طرف حساب لازم است
+msg_has_a_debtor_advance_balance	{name} مانده بدهکار/پیش‌پرداخت دارد — پیش از حذف آن را تسویه یا سوخت کنید
+msg_has_a_creditor_ap_balance	{name} مانده بستانکار (پرداختنی) دارد — پیش از حذف آن را پرداخت یا سوخت کنید
+msg_not_allowed_to_collect_credit	اجازه وصول نسیه ندارید
+msg_use_cash_upi_rail_or	از نقد، UPI/rail یا کارت استفاده کنید
+msg_only_owner_manager_can_write	فقط مالک/مدیر می‌تواند نسیه را سوخت کند
+msg_nothing_to_write_off_balance	چیزی برای سوخت نیست — مانده از پیش صفر است
+msg_write_off_needs_a_reason	سوخت کردن دلیل لازم دارد
+msg_nothing_payable_for_this_party	چیزی برای پرداخت به این طرف حساب نیست
+msg_only_owner_manager_can_write_2	فقط مالک/مدیر می‌تواند پرداختنی‌ها را سوخت کند
+msg_nothing_to_write_off	چیزی برای سوخت نیست
+msg_only_the_owner_can_change_5	فقط مالک می‌تواند تعیین کند کدام واحدها در انتخابگرها بیایند
+msg_unknown_unit	واحد ناشناخته «{code}»
+msg_unit_code_and_name_required	کد و نام واحد لازم است
+msg_is_a_currency_not_a	«{code}» ارز است، نه واحد اندازه‌گیری — پول هرگز مانند وزن یا طول تبدیل نمی‌شود
+msg_need_two_different_unit_codes	دو کد واحد متفاوت لازم است
+msg_conversion_factor_must_be_0	ضریب تبدیل باید > 0 باشد
+msg_unit_does_not_exist_add	واحد «{code}» وجود ندارد — نخست واحد را بیفزایید
+msg_is_a_standard_unit_its	«{from_code}» واحد استاندارد است — تبدیل‌های آن ثابت و خودکار است. به جای آن واحد دیگر را تعریف کنید (مثلاً ۱ کیسه = ۲۵ kg)
+msg_cannot_link_to_different_kinds	نمی‌توان {from_code} ({a}) را به {to_code} ({b}) پیوند داد — نوع اندازه‌گیری متفاوت است
+msg_that_would_make_a_loop	این یک چرخه می‌سازد — «{to_code}» از پیش به «{from_code}» برمی‌گردد
+msg_cannot_convert_to_different_kinds	نمی‌توان {from_code} ({from_family}) را به {to_code} ({to_family}) تبدیل کرد — نوع اندازه‌گیری متفاوت است
+msg_converted_quantity_is_too_large	مقدار تبدیل‌شده بیش از حد بزرگ است
+msg_could_not_write_the_backup	نوشتن پشتیبان در {path} ممکن نشد: {e}
+msg_could_not_copy_the_backup	کپی پشتیبان در {path} ممکن نشد: {e}
+msg_no_backup_at	پشتیبانی در {path} نیست
+msg_could_not_restore_the_books	بازگردانی ممکن نشد — دفترها مشغول بودند؛ دوباره امتحان کنید
+msg_not_enough_stock_for_on_3	موجودی {name} کافی نیست: {on_hand} موجود، اصلاح به {qty} نیاز دارد
+msg_is_damaged_pick_another_backup	{file} آسیب دیده است ({check}) — پشتیبان دیگری انتخاب کنید
+msg_is_another_app_s_backup	{file} پشتیبان برنامه دیگری است، نه این دفترها
+msg_was_made_by_a_newer	{file} را Khaynjo جدیدتری ساخته است (طرح‌واره {n})؛ این نسخه تا طرح‌واره {SCHEMA_VERSION} را باز می‌کند
+msg_bad_counter_draft	پیش‌نویس پیشخوان نادرست: {e}
+msg_no_open_counter_draft_with	پیش‌نویس باز پیشخوانی با آن شناسه نیست
+msg_nothing_to_park_add_items	چیزی برای کنار گذاشتن نیست — کالا به سبد اضافه کنید
+msg_that_counter_draft_is_no	آن پیش‌نویس پیشخوان دیگر باز نیست
+msg_waitlist_entry_not_found_or	مورد فهرست انتظار پیدا نشد یا پیش‌تر نشانده شده است
+msg_waitlist_entry_not_found	مورد فهرست انتظار پیدا نشد
+msg_only_unsent_lines_can_change	فقط ردیف‌های فرستاده‌نشده می‌توانند آشپزخانه را تغییر دهند
+msg_no_open_order_on_that	سفارش بازی روی آن میز نیست
+msg_no_open_bill	صورت‌حساب بازی نیست
+msg_need_at_least_as_many	برای تقسیم برابر، دست‌کم به اندازه شمار مهمانان کالا لازم است
+msg_assign_seat_numbers_on_at	نخست به دست‌کم دو گروه از کالاها شماره صندلی بدهید
+msg_no_items_in_that_category	کالایی در آن دسته نیست
+msg_price_cannot_be_negative	قیمت نمی‌تواند منفی باشد
+msg_give_a_percent_or_a	یک درصد یا یک مبلغ ثابت بدهید
+msg_top_up_must_be_positive	شارژ باید مثبت باشد
+msg_spend_must_be_positive	مبلغ خرج باید مثبت باشد
+msg_wallet_has_only	کیف پول فقط {amount} دارد
+msg_voucher_code_required	کد کارت هدیه لازم است
+msg_voucher_amount_must_be_positive	مبلغ کارت هدیه باید مثبت باشد
+msg_voucher_not_found	کارت هدیه پیدا نشد
+msg_wrong_pin	PIN اشتباه است
+msg_is_already_clocked_in	{name} پیش‌تر ورود زده است
+msg_is_not_clocked_in	{name} ورود نزده است
+msg_add_at_least_one_line	دست‌کم یک ردیف بیفزایید
+msg_purchase_order_not_found	سفارش خرید پیدا نشد
+msg_po_already_received_or_cancelled	سفارش خرید پیش‌تر دریافت یا لغو شده است
+msg_unknown_product	محصول ناشناخته {pid}
+msg_no_lines_to_transfer	ردیفی برای انتقال نیست
+msg_bad_transfer_file	فایل انتقال نادرست: {e}
+msg_bad_aggregator_file	فایل سامانه سفارش آنلاین نادرست: {e}
+msg_at_most_dishes_at_a	حداکثر {GUEST_ORDER_MAX_ITEMS} غذا در هر بار
+msg_no_owner_on_books	مالکی در دفترها نیست
+msg_that_dish_is_not_on	آن غذا در منوی مهمانان نیست — چیزی افزوده نشد
+msg_type_a_message_first	نخست پیامی بنویسید
+msg_channel_must_be_sms_or	کانال باید sms یا whatsapp باشد
+msg_is_not_a_quantity	«{value}» مقدار نیست
+msg_must_be_more_than_0	«{value}» باید بیشتر از 0 باشد
+msg_write_as_item_quantity_e	«{part}» را به صورت کالا=مقدار بنویسید، مثلاً Rice=0.2
+msg_reorder_level_can_t_be	حد سفارش دوباره نمی‌تواند منفی باشد
+msg_missing_kot_id	شناسه KOT نیست
+msg_unknown_kot	KOT ناشناخته: {id}
+msg_use_numbers_like_1_to	از عددهایی مانند ۱ تا ۲۰ استفاده کنید
+msg_add_at_most_200_tables	در هر بار حداکثر ۲۰۰ میز بیفزایید
+msg_stock_move_missing_id	stock.move شناسه ندارد
+msg_stock_ran_out_while_charging	هنگام دریافت وجه {product_id} موجودی تمام شد
+msg_read	خواندن {path}: {e}
+msg_write	نوشتن {path}: {e}
+msg_only_the_owner_can_export	فقط مالک می‌تواند فروشگاه را به عنوان الگو برون‌بری کند
+msg_is_not_empty	{path} خالی نیست
+msg_scheme_names_an_item_that	طرح {scheme} از کالایی نام می‌برد که دیگر در منو نیست
+msg_no_usable_template_json_in	هیچ template.json قابل استفاده‌ای در {path} نیست: {e}
+msg_tax_rate_must_be_between_2	نرخ مالیات {name}: باید بین ۰٪ و ۱۰۰٪ باشد
+msg_recipe_names_not_in_this	{dish}: دستور پخت از {item} نام می‌برد — در این الگو نیست
+msg_scheme_no_item_named	طرح {scheme}: کالایی به نام {name} نیست
+msg_shop_logo	نشان فروشگاه: {e}
+msg_unknown_staff_role	نقش ناشناخته کارکنان «{role}»
+msg_unknown_kot_slip_in_shop	kot_slip ناشناخته «{other}» در shop_defaults.json
+msg_write_thumb	نوشتن تصویر کوچک: {e}
+msg_type_the_amount_first	نخست مبلغ را بنویسید
+msg_only_one_way_can_be	فقط یک روش می‌تواند خالی بماند (باقی‌مانده را می‌گیرد)
+msg_each_way_needs_an_amount	هر روش به مبلغی بیشتر از صفر نیاز دارد
+msg_the_other_ways_already_cover	روش‌های دیگر از پیش مبلغ را پوشش می‌دهند — روش خالی را بردارید
+msg_the_ways_add_up_to	جمع روش‌ها {:.2} است، نه {:.2}
 msg_no_table_named	میزی به نام «{name}» نیست
 msg_cancelled_no_slip	{item} لغو شد — در صفحه «آشپزخانه» دیده می‌شود؛ چاپ خودکار KOT خاموش است، پس برگه لغو نیست
 msg_cancelled_slip	{item} لغو شد — آشپزخانه برگه لغو می‌گیرد

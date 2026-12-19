@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — کچن ٹکٹ کے لیے سیٹن
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} کو CUPS raw قطار چاہیے یا host:9100 استعمال کریں
 msg_set_your_price_then_add	{name} — اپنی قیمت مقرر کریں، پھر «آئٹم شامل کریں»
 msg_did_not_take_the_whole	{what} نے پورا ٹکٹ قبول نہیں کیا
+msg_empty_file	فائل خالی ہے
+msg_unknown_guest_list	نامعلوم مہمان فہرست “{other}”
+msg_party_not_found	پارٹی نہیں ملی
+msg_unknown_menu_template	نامعلوم مینو ٹیمپلیٹ “{template_id}”
+msg_csv_must_be_utf_8	CSV کا UTF-8 متن ہونا ضروری ہے
+msg_unknown_bank_movement	نامعلوم بینک لین دین
+msg_branch_not_found	برانچ نہیں ملی
+msg_only_owner_or_admin_can	صرف مالک یا ایڈمن تاریخچہ صاف کر سکتا ہے
+msg_that_item_is_no_longer	یہ آئٹم اب «آئٹمز» میں نہیں ہے
+msg_private_code_must_be_digits	نجی کوڈ {PRIVATE_CODE_LEN} ہندسوں کا ہونا چاہیے
+msg_private_code_must_be_digits_2	نجی کوڈ میں صرف ہندسے ہونے چاہئیں
+msg_unsupported_catalogue_index_schema_want	کیٹلاگ انڈیکس اسکیما {n} معاون نہیں (درکار {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	کیٹلاگ مینی فیسٹ اسکیما {n} معاون نہیں (درکار {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	کیٹلاگ مینی فیسٹ میں id نہیں ہے
+msg_catalogue_manifest_missing_title	کیٹلاگ مینی فیسٹ میں عنوان نہیں ہے
+msg_template_id_required	ٹیمپلیٹ id درکار ہے
+msg_unsafe_catalogue_path	غیر محفوظ کیٹلاگ پاتھ “{rel}”
+msg_download_state	ڈاؤن لوڈ کی حالت: {e}
+msg_checksum_mismatch	چیک سم میل نہیں کھاتا: {rel}
+msg_unsupported_items_index_schema_want	آئٹمز انڈیکس اسکیما {n} معاون نہیں (درکار {SCHEMA_V1})
+msg_shelf_packs_are_public_only	شیلف پیک صرف عوامی ہو سکتے ہیں
+msg_stub_template	عارضی ٹیمپلیٹ: {e}
+msg_catalogue_manifest_missing_template	کیٹلاگ مینی فیسٹ میں ٹیمپلیٹ نہیں ہے
+msg_template_checksum_mismatch	ٹیمپلیٹ کا چیک سم میل نہیں کھاتا
+msg_no_template_json_in	{path} میں کوئی template.json نہیں
+msg_currency_scale_overflow	کرنسی اسکیل اوور فلو
+msg_amount_overflow	رقم اوور فلو
+msg_money_overflow	رقم کی حد سے تجاوز (اوور فلو)
+msg_bad_modifier_price_for	“{name}” کے لیے آپشن کی قیمت غلط ہے
+msg_modifier_price_cannot_be_negative	آپشن کی قیمت منفی نہیں ہو سکتی
+msg_option_group_needs_a_name	آپشن گروپ کا نام ضروری ہے (مثلاً Size*: Small=199 یا Toppings+3: …)
+msg_bad_max_after_in_use	“{raw}” میں + کے بعد کی حد غلط ہے — Toppings+3: لکھیں
+msg_add_on_max_is_at	ایڈ آن کی حد زیادہ سے زیادہ 20 ہے
+msg_bad_schedule_price_in	“{part}” میں شیڈول قیمت غلط ہے
+msg_schedule_price_cannot_be_negative	شیڈول قیمت منفی نہیں ہو سکتی
+msg_schedule_window_needs_a_time	شیڈول کے لیے وقت کی حد ضروری ہے
+msg_schedule_needs_hh_mm_hh	“{part}” میں شیڈول کو HH:MM-HH:MM چاہیے
+msg_time_range_needs_hh_mm	وقت کی حد کو HH:MM-HH:MM چاہیے، ملا “{s}”
+msg_bad_time_want_hh_mm	وقت “{s}” غلط ہے (HH:MM چاہیے)
+msg_bad_day	دن “{a}” غلط ہے
+msg_not_a_branch_snapshot	برانچ اسنیپ شاٹ نہیں: {e}
+msg_not_a_plain_http_s	سادہ http(s) پتہ نہیں
+msg_a_development_build_talks_only	ڈیولپمنٹ بلڈ صرف اسی مشین یا LAN سے بات کرتا ہے، {host} سے نہیں
+msg_a_release_build_talks_to	ریلیز بلڈ پروڈکشن سے صرف https پر بات کرتا ہے
+msg_a_release_build_never_talks	ریلیز بلڈ کبھی مقامی یا LAN پتے ({host}) سے بات نہیں کرتا
+msg_type_a_range_like_d1	رینج لکھیں، جیسے D1-D20
+msg_quantity_required	مقدار درکار ہے
+msg_quantity_must_be_a_number	مقدار عدد ہونی چاہیے
+msg_amount_required	رقم درکار ہے
+msg_invalid_amount	غلط رقم
+msg_too_many_decimal_places	اعشاریہ کے بعد بہت زیادہ ہندسے
+msg_invalid_percent	غلط فیصد
+msg_percent_must_be_between_0	فیصد 0 اور 100 کے درمیان ہونا چاہیے
+msg_this_template_is_for_not	یہ ٹیمپلیٹ {app} کے لیے ہے، Khaynjo کے لیے نہیں
+msg_this_template_needs_a_newer	اس ٹیمپلیٹ کو نئے Khaynjo کی ضرورت ہے — پہلے ایپ اپ ڈیٹ کریں
+msg_windows_did_not_allow_it	Windows نے اجازت نہیں دی (ایڈمن کی درخواست مسترد ہو گئی)
+msg_the_firewall_rule_was_not	فائر وال رول شامل نہیں ہوا — اس PC کا ایڈمن اکاؤنٹ چلانے والے سے پوچھیں
+msg_no_admin_prompt_on_this	اس کمپیوٹر پر ایڈمن درخواست دستیاب نہیں (pkexec: {e}) — اس کی فائر وال میں TCP {DEFAULT_PORT} اور UDP {DISCOVERY_PORT} کھولیں
+msg_the_firewall_still_blocks_tcp	فائر وال اب بھی TCP {DEFAULT_PORT} روک رہی ہے — اسے فائر وال سیٹنگز میں کھولیں
+msg_could_not_free_port_for	اس دکان کے لیے پورٹ {DEFAULT_PORT} خالی نہیں ہو سکا — ایپ دوبارہ شروع کریں
+msg_shop_lan_is_starting_tap	دکان کا LAN شروع ہو رہا ہے — «اضافی ٹل کی اجازت دیں» دوبارہ ٹیپ کریں
+msg_port_is_busy_close_the	پورٹ {DEFAULT_PORT} مصروف ہے — اس کمپیوٹر پر دوسری دکان ایپ بند کریں، پھر دوبارہ «اضافی ٹل کی اجازت دیں» ({e})
+msg_every_sent_dish_is_skipped	بھیجی گئی ہر ڈش چھوڑ دی گئی ہے — دوبارہ پرنٹ والی ڈشوں پر «پرنٹ میں» ٹیپ کریں
+msg_missing_kot_id_send_a	KOT id موجود نہیں — پہلے KOT بھیجیں، پھر دوبارہ پرنٹ کریں
+msg_kot_has_no_dishes_to	KOT {kot_no} میں پرنٹ کرنے کو کوئی ڈش نہیں
+msg_not_allowed_to_reprint_kitchen	کچن پرچی دوبارہ پرنٹ کرنے کی اجازت نہیں: {name}
+msg_no_cancelled_dishes_on_this	اس آرڈر میں کوئی منسوخ ڈش نہیں
+msg_not_allowed_to_print_kitchen	کچن پرچی پرنٹ کرنے کی اجازت نہیں: {name}
+msg_connection_closed_before_the_request	درخواست مکمل ہونے سے پہلے کنکشن بند ہو گیا
+msg_customer_not_found_pick_an	گاہک نہیں ملا — کوئی موجودہ پارٹی چنیں
+msg_customer_required	گاہک درکار ہے
+msg_bad_pay_method	ادائیگی کا طریقہ غلط ہے
+msg_table_not_found_2	میز نہیں ملی
+msg_needs_a_customer	{what} کے لیے گاہک ضروری ہے
+msg_multi_tender_sale_must_use	کئی طریقوں سے ادائیگی والی فروخت میں تقسیم کا طریقہ استعمال کرنا ضروری ہے
+msg_amount_does_not_fit_in	رقم {value} 64-bit عدد میں نہیں سماتی (اوور فلو)
+msg_expected_a_whole_number_got	پورا عدد چاہیے تھا، ملا {value}
+msg_could_not_build_bill_image	بل کی تصویر نہیں بن سکی
+msg_these_books_were_written_by	یہ کھاتے نئے Khaynjo (اسکیما {from}) نے لکھے ہیں۔ انہیں کھولنے کے لیے وہ ورژن انسٹال کریں — یہ بلڈ صرف اسکیما {SCHEMA_VERSION} اور اس سے پرانے کھولتا ہے۔ آپ کی فائلیں تبدیل نہیں ہوئیں۔
+msg_could_not_check_the_books	کھاتے چیک نہیں ہو سکے: {e}
+msg_these_books_are_damaged_restore	یہ کھاتے خراب ہیں ({check})۔ «سیٹنگز → بیک اپ» سے بیک اپ بحال کریں (یا کوئی درست .sqlite3 فائل backups فولڈر میں کاپی کریں)۔ فائل اپ گریڈ نہیں ہوئی۔
+msg_owner_pin_is_already_set	مالک کا PIN پہلے سے سیٹ ہے
+msg_pin_must_be_4_12	PIN کو 4–12 ہندسوں کا ہونا چاہیے
+msg_owner_account_missing	مالک کا اکاؤنٹ موجود نہیں
+msg_no_pin_reset_is_pending	کوئی PIN ری سیٹ زیر التوا نہیں
+msg_choose_a_pin_other_than	0000 کے علاوہ کوئی PIN چنیں
+msg_pairing_code_missing	پیئرنگ کوڈ موجود نہیں
+msg_server_address_required	سرور کا پتہ درکار ہے
+msg_server_id_missing	سرور id موجود نہیں
+msg_opening_credit_is_only_during	ابتدائی ادھار صرف سیٹ اپ کے دوران درج ہو سکتا ہے
+msg_only_the_owner_can_seed	ابتدائی ادھار صرف مالک درج کر سکتا ہے
+msg_opening_balance_must_be_0	ابتدائی بیلنس > 0 ہونا چاہیے
+msg_table_name_required	میز کا نام درکار ہے
+msg_a_table_named_already_exists	{name} نام کی میز پہلے سے موجود ہے
+msg_this_table_has_an_open	اس میز پر کھلا آرڈر ہے — پہلے بل بنائیں، منتقل کریں یا میز خالی کریں
+msg_product_not_found	پروڈکٹ نہیں ملی
+msg_no_printer_for_that_place	اس جگہ کے لیے کوئی پرنٹر نہیں — دکان کی مرکزی ڈیوائس پر ایک مقرر کریں
+msg_kitchen_no_station_does_not	کچن (بغیر اسٹیشن) پرنٹ نہیں کرتا
+msg_enter_at_least_one_payment	کم از کم ایک ادائیگی کی رقم درج کریں
+msg_do_not_nest_mixed_pay	مخلوط ادائیگی کے اندر مخلوط ادائیگی نہ رکھیں
+msg_use_cash_upi_card_and	«نقد»، UPI، «کارڈ» اور/یا «ادھار» استعمال کریں
+msg_each_tender_can_appear_only	ہر ادائیگی کا طریقہ صرف ایک بار آ سکتا ہے
+msg_pick_a_customer_for_the	«ادھار» والے حصے کے لیے گاہک چنیں
+msg_payment_parts_must_equal_bill	ادائیگی کے حصے ({sum}) بل ({charged}) کے برابر ہونے چاہئیں
+msg_a_0_bill_needs_one	₹0 کے بل کے لیے ₹0 پر ایک ادائیگی کا طریقہ چاہیے
+msg_each_payment_amount_must_be	ہر ادائیگی کی رقم > 0 ہونی چاہیے
+msg_expense_must_be_0	خرچ > 0 ہونا چاہیے
+msg_not_allowed_to_log_expenses	خرچ درج کرنے کی اجازت نہیں
+msg_say_how_the_expense_was	بتائیں خرچ کیسے ادا ہوا
+msg_payment_parts_must_equal_the	ادائیگی کے حصے ({sum}) خرچ ({amount_paise}) کے برابر ہونے چاہئیں
+msg_each_part_must_be_0	ہر حصہ > 0 ہو، اور نقد، بینک، UPI/rail یا کارڈ سے ادا ہو
+msg_amount_must_be_0	رقم > 0 ہونی چاہیے
+msg_not_allowed_to_post_bank	بینک لین دین درج کرنے کی اجازت نہیں
+msg_bank_movement_not_found	بینک لین دین نہیں ملا
+msg_unknown_language	نامعلوم زبان
+msg_unknown_country_code	نامعلوم ملک کوڈ “{code}”
+msg_tax_rate_name_required	ٹیکس ریٹ کا نام درکار ہے
+msg_tax_rate_must_be_between	ٹیکس ریٹ 0% اور 100% کے درمیان ہونا چاہیے
+msg_tax_rate_not_found	ٹیکس ریٹ نہیں ملا
+msg_no_tax_rate_named_type	“{typed}” نام کا کوئی ٹیکس ریٹ نہیں — نام یا فیصد لکھیں
+msg_tax_must_be_between_0	ٹیکس % 0 اور 100 کے درمیان ہونا چاہیے
+msg_only_the_owner_can_change	اضافی ٹل صرف مالک بدل سکتا ہے
+msg_only_the_owner_can_change_2	صفر قیمت والی فروخت صرف مالک بدل سکتا ہے
+msg_period_must_be_1_90	مدت 1–90 دن ہونی چاہیے
+msg_show_between_1_and_100	1 سے 100 آئٹمز دکھائیں
+msg_use_jpg_jpeg_png_or	jpg، jpeg، png یا webp استعمال کریں (WebP کے طور پر محفوظ ہوتی ہے)
+msg_business_name_required	کاروبار کا نام درکار ہے
+msg_active_branch_missing	فعال برانچ موجود نہیں
+msg_branch_name_required	برانچ کا نام درکار ہے
+msg_branch_name_already_used	برانچ کا نام پہلے سے استعمال ہو چکا ہے
+msg_category_not_found	زمرہ نہیں ملا
+msg_category_name_required	زمرے کا نام درکار ہے
+msg_station_name_required	اسٹیشن کا نام درکار ہے
+msg_a_kitchen_station_named_already	{name} نام کا کچن اسٹیشن پہلے سے موجود ہے
+msg_station_required	اسٹیشن درکار ہے
+msg_stock_change_must_not_be	اسٹاک کی تبدیلی صفر نہیں ہو سکتی
+msg_not_enough_stock_for_on	{item} کا اسٹاک کافی نہیں: موجود {on_hand}
+msg_purchase_needs_at_least_one	خریداری میں کم از کم ایک آئٹم ضروری ہے
+msg_on_account_purchase_needs_a	ادھار خریداری کے لیے سپلائر پارٹی ضروری ہے
+msg_supplier_party_not_found	سپلائر پارٹی نہیں ملی
+msg_purchase_quantity_must_be_0	خریداری کی مقدار > 0 ہونی چاہیے
+msg_unit_cost_cannot_be_negative	فی یونٹ لاگت منفی نہیں ہو سکتی
+msg_product_not_found_2	پروڈکٹ نہیں ملی: {product_id}
+msg_type_delete_cloud_to_wipe	کلاؤڈ بیک اپ بھی مٹانے کے لیے DELETE CLOUD لکھیں
+msg_snapshot_has_no_branch_id	اسنیپ شاٹ میں برانچ id نہیں
+msg_that_snapshot_is_from_this	یہ اسنیپ شاٹ اسی ڈیوائس کی اپنی برانچ کا ہے
+msg_type_the_variants_e_g	ویریئنٹس لکھیں، مثلاً Half=120, Full=200
+msg_note_text_required	نوٹ کا متن درکار ہے
+msg_use_jpg_jpeg_png_or_2	jpg، jpeg، png یا webp استعمال کریں
+msg_use_pdf_or_txt	pdf یا txt استعمال کریں
+msg_unknown_attachment_entity	نامعلوم منسلکہ اندراج
+msg_no_file_on_this_attachment	اس منسلکہ میں کوئی فائل نہیں
+msg_credit_limit_exceeded_outstanding_limit	ادھار کی حد سے تجاوز: بقایا {owed} / حد {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} کا اسٹاک کافی نہیں: موجود {on_hand}، بل پر {qty}
+msg_voucher_balance_changed_clear_redeem	واؤچر بیلنس بدل گیا — ریڈیم صاف کر کے دوبارہ کوشش کریں
+msg_split_parts_must_equal_bill	تقسیم کے حصے ({sum}) بل ({total_paise}) کے برابر ہونے چاہئیں
+msg_amend_reason_required	ترمیم کی وجہ درکار ہے
+msg_only_completed_sales_can_be	صرف مکمل فروخت میں ترمیم ہو سکتی ہے
+msg_sale_not_found_or_not	فروخت نہیں ملی یا اس میں ترمیم نہیں ہو سکتی
+msg_not_allowed_to_void	منسوخ کرنے کی اجازت نہیں
+msg_void_reason_required	منسوخی کی وجہ درکار ہے
+msg_sale_not_found_or_already	فروخت نہیں ملی یا پہلے ہی منسوخ ہو چکی ہے
+msg_not_allowed_to_undo	واپس لینے کی اجازت نہیں
+msg_sale_already_voided	فروخت پہلے ہی منسوخ ہو چکی ہے
+msg_too_late_to_undo_void	واپس لینے میں بہت دیر ہو گئی — اس کے بجائے «روز بک» سے فروخت منسوخ کریں
+msg_only_the_seller_can_undo	یہ فروخت صرف بیچنے والا واپس لے سکتا ہے
+msg_not_allowed_to_refund	رقم واپسی کی اجازت نہیں
+msg_refund_reason_required	رقم واپسی کی وجہ درکار ہے
+msg_sale_not_found_or_not_2	فروخت نہیں ملی یا اس کی رقم واپس نہیں ہو سکتی
+msg_only_the_owner_can_forget	جوڑی گئی ڈیوائس صرف مالک ہٹا سکتا ہے
+msg_only_the_owner_can_change_3	پیئرنگ کوڈ صرف مالک بدل سکتا ہے
+msg_the_two_pins_do_not	دونوں PIN میل نہیں کھاتے
+msg_emergency_pin_must_be_4	ایمرجنسی PIN کو 4–12 ہندسوں کا ہونا چاہیے
+msg_choose_a_pin_that_is	ایسا PIN چنیں جو کسی کا ان لاک PIN نہ ہو (آپ کا بھی نہیں)
+msg_choose_a_pin_that_is_2	ایسا PIN چنیں جو کسی کا لاگ اِن پاس ورڈ نہ ہو
+msg_emergency_server_login_needs_a	ایمرجنسی سرور لاگ اِن کے لیے یوزر نیم یا ای میل ضروری ہے
+msg_the_two_passwords_do_not	دونوں پاس ورڈ میل نہیں کھاتے
+msg_emergency_server_password_must_be	ایمرجنسی سرور پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے
+msg_choose_a_password_that_is	ایسا پاس ورڈ چنیں جو کسی کا لاگ اِن پاس ورڈ نہ ہو
+msg_choose_a_password_that_is_2	ایسا پاس ورڈ چنیں جو کسی کا ان لاک PIN نہ ہو
+msg_choose_a_username_that_is	ایسا یوزر نیم چنیں جو کسی عملے کا لاگ اِن نہ ہو
+msg_choose_a_username_that_is_2	ایسا یوزر نیم چنیں جو آپ کی عام کلاؤڈ ای میل نہ ہو
+msg_pick_staff_not_owner_for	اس ان لاک طریقے کے لیے مالک نہیں، عملہ چنیں
+msg_owner_admin_or_manager_pin	اس کی منظوری کے لیے مالک، ایڈمن یا مینیجر کا PIN درکار ہے
+msg_that_pin_is_not_an	یہ PIN مالک، ایڈمن یا مینیجر کا نہیں
+msg_could_not_allocate_a_free	کوئی خالی یوزر نیم مختص نہیں ہو سکا
+msg_staff_name_required	عملے کا نام درکار ہے
+msg_username_required	یوزر نیم درکار ہے
+msg_username_is_already_used_pick	یوزر نیم “{login_id}” پہلے سے استعمال میں ہے — کوئی اور چنیں
+msg_not_allowed_to_manage_team	ٹیم سنبھالنے کی اجازت نہیں
+msg_cannot_create_or_assign_owner	اس طرح مالک بنایا یا مقرر نہیں کیا جا سکتا
+msg_cannot_give_a_job_above	اپنے سے اونچا عہدہ نہیں دے سکتے
+msg_cannot_grant_screens_you_do	وہ اسکرینیں نہیں دے سکتے جو آپ کے پاس نہیں
+msg_cannot_grant_rights_you_do	وہ اختیارات نہیں دے سکتے جو آپ کے پاس نہیں
+msg_cannot_change_owner_this_way	اس طرح مالک نہیں بدلا جا سکتا
+msg_only_the_owner_can_change_4	آپ سے اونچے عہدے والے کو صرف مالک بدل سکتا ہے
+msg_staff_not_found	عملہ نہیں ملا
+msg_cannot_change_owner_permissions_this	اس طرح مالک کی اجازتیں نہیں بدلی جا سکتیں
+msg_staff_not_found_or_is	عملہ نہیں ملا یا یہ مالک ہے
+msg_cannot_change_owner_login_this	اس طرح مالک کا لاگ اِن نہیں بدلا جا سکتا
+msg_password_must_be_at_least	پاس ورڈ کم از کم 4 حروف کا ہونا چاہیے
+msg_only_the_user_can_change	اپنا پاس ورڈ صرف صارف خود بدل سکتا ہے
+msg_only_you_can_change_your	اپنا PIN صرف آپ خود بدل سکتے ہیں
+msg_only_they_can_change_their	اپنا PIN صرف وہ خود بدل سکتے ہیں
+msg_cannot_deactivate_yourself	آپ خود کو غیر فعال نہیں کر سکتے
+msg_table_is_already_in_use	میز پہلے سے استعمال میں ہے
+msg_table_is_not_running	میز چل نہیں رہی
+msg_this_table_has_an_open_2	اس میز کا کھلا بل ہے — پہلے ادائیگی درج کریں، پھر میز خالی ہو جائے گی
+msg_not_allowed_for_kitchen	کچن کے لیے اجازت نہیں
+msg_ticket_already_finished	ٹکٹ پہلے ہی مکمل ہو چکا ہے
+msg_only_a_finished_ticket_can	صرف مکمل ٹکٹ واپس بلایا جا سکتا ہے
+msg_that_ticket_is_too_old	یہ ٹکٹ واپس بلانے کے لیے بہت پرانا ہے
+msg_cannot_recall_this_ticket	یہ ٹکٹ واپس نہیں بلایا جا سکتا
+msg_scheme_name_required	اسکیم کا نام درکار ہے
+msg_party_name_required	پارٹی کا نام درکار ہے
+msg_has_a_debtor_advance_balance	{name} کا قابلِ وصول/ایڈوانس بیلنس ہے — حذف کرنے سے پہلے اسے نمٹائیں یا رائٹ آف کریں
+msg_has_a_creditor_ap_balance	{name} کا قابلِ ادائیگی (AP) بیلنس ہے — حذف کرنے سے پہلے اسے ادا کریں یا رائٹ آف کریں
+msg_not_allowed_to_collect_credit	ادھار وصول کرنے کی اجازت نہیں
+msg_use_cash_upi_rail_or	«نقد»، UPI/rail یا «کارڈ» استعمال کریں
+msg_only_owner_manager_can_write	ادھار صرف مالک/مینیجر رائٹ آف کر سکتا ہے
+msg_nothing_to_write_off_balance	رائٹ آف کرنے کو کچھ نہیں — بیلنس پہلے ہی صاف ہے
+msg_write_off_needs_a_reason	رائٹ آف کے لیے وجہ ضروری ہے
+msg_nothing_payable_for_this_party	اس پارٹی کا کچھ بھی قابلِ ادائیگی نہیں
+msg_only_owner_manager_can_write_2	قابلِ ادائیگی رقم صرف مالک/مینیجر رائٹ آف کر سکتا ہے
+msg_nothing_to_write_off	رائٹ آف کرنے کو کچھ نہیں
+msg_only_the_owner_can_change_5	چناؤ کی فہرستوں میں کون سی اکائیاں دکھیں، یہ صرف مالک بدل سکتا ہے
+msg_unknown_unit	نامعلوم اکائی “{code}”
+msg_unit_code_and_name_required	اکائی کا کوڈ اور نام درکار ہے
+msg_is_a_currency_not_a	“{code}” کرنسی ہے، پیمائش کی اکائی نہیں — رقم کبھی وزن یا لمبائی کی طرح تبدیل نہیں ہوتی
+msg_need_two_different_unit_codes	دو مختلف اکائی کوڈ چاہئیں
+msg_conversion_factor_must_be_0	تبدیلی کا فیکٹر > 0 ہونا چاہیے
+msg_unit_does_not_exist_add	اکائی “{code}” موجود نہیں — پہلے اکائی شامل کریں
+msg_is_a_standard_unit_its	“{from_code}” معیاری اکائی ہے — اس کی تبدیلیاں مقرر اور خودکار ہیں۔ اس کے بجائے دوسری اکائی متعین کریں (مثلاً 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) کو {to_code} ({b}) سے نہیں جوڑ سکتے — پیمائش کی قسمیں مختلف ہیں
+msg_that_would_make_a_loop	اس سے چکر بن جائے گا — “{to_code}” پہلے ہی واپس “{from_code}” تک جاتا ہے
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) کو {to_code} ({to_family}) میں تبدیل نہیں کر سکتے — پیمائش کی قسمیں مختلف ہیں
+msg_converted_quantity_is_too_large	تبدیل شدہ مقدار بہت بڑی ہے
+msg_could_not_write_the_backup	بیک اپ {path} پر نہیں لکھا جا سکا: {e}
+msg_could_not_copy_the_backup	بیک اپ {path} پر کاپی نہیں ہو سکا: {e}
+msg_no_backup_at	{path} پر کوئی بیک اپ نہیں
+msg_could_not_restore_the_books	بحال نہیں ہو سکا — کھاتے مصروف تھے؛ دوبارہ کوشش کریں
+msg_not_enough_stock_for_on_3	{name} کا اسٹاک کافی نہیں: موجود {on_hand}، ترمیم کو {qty} چاہیے
+msg_is_damaged_pick_another_backup	{file} خراب ہے ({check}) — کوئی اور بیک اپ چنیں
+msg_is_another_app_s_backup	{file} کسی دوسری ایپ کا بیک اپ ہے، ان کھاتوں کا نہیں
+msg_was_made_by_a_newer	{file} نئے Khaynjo (اسکیما {n}) نے بنائی ہے؛ یہ بلڈ اسکیما {SCHEMA_VERSION} تک کھولتا ہے
+msg_bad_counter_draft	کاؤنٹر ڈرافٹ غلط ہے: {e}
+msg_no_open_counter_draft_with	اس id کا کوئی کھلا کاؤنٹر ڈرافٹ نہیں
+msg_nothing_to_park_add_items	روکنے کو کچھ نہیں — کارٹ میں آئٹمز شامل کریں
+msg_that_counter_draft_is_no	یہ کاؤنٹر ڈرافٹ اب کھلا نہیں
+msg_waitlist_entry_not_found_or	انتظار فہرست کا اندراج نہیں ملا یا مہمان پہلے ہی بیٹھ چکے ہیں
+msg_waitlist_entry_not_found	انتظار فہرست کا اندراج نہیں ملا
+msg_only_unsent_lines_can_change	صرف نہ بھیجی گئی لائنوں کا کچن بدلا جا سکتا ہے
+msg_no_open_order_on_that	اس میز پر کوئی کھلا آرڈر نہیں
+msg_no_open_bill	کوئی کھلا بل نہیں
+msg_need_at_least_as_many	برابر تقسیم کے لیے آئٹمز کم از کم مہمانوں جتنے ہونے چاہئیں
+msg_assign_seat_numbers_on_at	پہلے کم از کم دو آئٹم گروپس کو سیٹ نمبر دیں
+msg_no_items_in_that_category	اس زمرے میں کوئی آئٹم نہیں
+msg_price_cannot_be_negative	قیمت منفی نہیں ہو سکتی
+msg_give_a_percent_or_a	فیصد یا مقررہ رقم دیں
+msg_top_up_must_be_positive	ٹاپ اپ مثبت ہونا چاہیے
+msg_spend_must_be_positive	خرچ کی رقم مثبت ہونی چاہیے
+msg_wallet_has_only	والیٹ میں صرف {amount} ہے
+msg_voucher_code_required	واؤچر کوڈ درکار ہے
+msg_voucher_amount_must_be_positive	واؤچر کی رقم مثبت ہونی چاہیے
+msg_voucher_not_found	واؤچر نہیں ملا
+msg_wrong_pin	غلط PIN
+msg_is_already_clocked_in	{name} پہلے ہی حاضری لگا چکا ہے
+msg_is_not_clocked_in	{name} نے حاضری نہیں لگائی
+msg_add_at_least_one_line	کم از کم ایک لائن شامل کریں
+msg_purchase_order_not_found	خریداری آرڈر نہیں ملا
+msg_po_already_received_or_cancelled	خریداری آرڈر پہلے ہی وصول یا منسوخ ہو چکا ہے
+msg_unknown_product	نامعلوم پروڈکٹ {pid}
+msg_no_lines_to_transfer	منتقل کرنے کو کوئی لائن نہیں
+msg_bad_transfer_file	منتقلی کی فائل غلط ہے: {e}
+msg_bad_aggregator_file	ایگریگیٹر فائل غلط ہے: {e}
+msg_at_most_dishes_at_a	ایک وقت میں زیادہ سے زیادہ {GUEST_ORDER_MAX_ITEMS} ڈشیں
+msg_no_owner_on_books	کھاتوں میں کوئی مالک نہیں
+msg_that_dish_is_not_on	یہ ڈش مہمانوں کے مینو میں نہیں — کچھ شامل نہیں ہوا
+msg_type_a_message_first	پہلے پیغام لکھیں
+msg_channel_must_be_sms_or	چینل sms یا whatsapp ہونا چاہیے
+msg_is_not_a_quantity	“{value}” مقدار نہیں ہے
+msg_must_be_more_than_0	“{value}” کو 0 سے زیادہ ہونا چاہیے
+msg_write_as_item_quantity_e	“{part}” کو آئٹم=مقدار کی صورت میں لکھیں، مثلاً Rice=0.2
+msg_reorder_level_can_t_be	دوبارہ آرڈر کی سطح منفی نہیں ہو سکتی
+msg_missing_kot_id	KOT id موجود نہیں
+msg_unknown_kot	نامعلوم KOT: {id}
+msg_use_numbers_like_1_to	نمبر استعمال کریں، جیسے 1 سے 20
+msg_add_at_most_200_tables	ایک وقت میں زیادہ سے زیادہ 200 میزیں شامل کریں
+msg_stock_move_missing_id	stock.move میں id نہیں
+msg_stock_ran_out_while_charging	{product_id} کی وصولی کے دوران اسٹاک ختم ہو گیا
+msg_read	{path} پڑھا نہیں جا سکا: {e}
+msg_write	{path} لکھا نہیں جا سکا: {e}
+msg_only_the_owner_can_export	دکان کو ٹیمپلیٹ کے طور پر صرف مالک ایکسپورٹ کر سکتا ہے
+msg_is_not_empty	{path} خالی نہیں ہے
+msg_scheme_names_an_item_that	اسکیم {scheme} میں ایسا آئٹم ہے جو اب مینو میں نہیں
+msg_no_usable_template_json_in	{path} میں قابلِ استعمال template.json نہیں: {e}
+msg_tax_rate_must_be_between_2	ٹیکس ریٹ {name}: 0% اور 100% کے درمیان ہونا چاہیے
+msg_recipe_names_not_in_this	{dish}: ترکیب میں {item} ہے — جو اس ٹیمپلیٹ میں نہیں
+msg_scheme_no_item_named	اسکیم {scheme}: {name} نام کا کوئی آئٹم نہیں
+msg_shop_logo	دکان کا لوگو: {e}
+msg_unknown_staff_role	عملے کا نامعلوم کردار “{role}”
+msg_unknown_kot_slip_in_shop	shop_defaults.json میں نامعلوم kot_slip “{other}”
+msg_write_thumb	تھمب نیل نہیں لکھا جا سکا: {e}
+msg_type_the_amount_first	پہلے رقم لکھیں
+msg_only_one_way_can_be	صرف ایک طریقہ خالی چھوڑا جا سکتا ہے (باقی رقم وہی لیتا ہے)
+msg_each_way_needs_an_amount	ہر طریقے کے لیے صفر سے زیادہ رقم ضروری ہے
+msg_the_other_ways_already_cover	دوسرے طریقے پہلے ہی پوری رقم پوری کر رہے ہیں — خالی والا ہٹا دیں
+msg_the_ways_add_up_to	طریقوں کا مجموعہ {:.2} ہے، {:.2} نہیں
 msg_no_table_named	“{name}” نام کی کوئی میز نہیں
 msg_cancelled_no_slip	{item} منسوخ — «باورچی خانہ» اسکرین پر نظر آئے گا؛ KOT آٹو پرنٹ بند ہے، اس لیے منسوخی کی پرچی نہیں
 msg_cancelled_slip	{item} منسوخ — باورچی خانے کو منسوخی کی پرچی ملے گی

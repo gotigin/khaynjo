@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — สำหรับ​ใบสั�
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} ต้อง​ใช้​คิว CUPS แบบ raw หรือ​ใช้ host:9100
 msg_set_your_price_then_add	{name} — ตั้ง​ราคา​ของ​คุณ แล้ว​กด «เพิ่ม​รายการ»
 msg_did_not_take_the_whole	{what} ไม่​รับ​ใบสั่ง​ทั้ง​ใบ
+msg_empty_file	ไฟล์​ว่าง​เปล่า
+msg_unknown_guest_list	ไม่รู้​จัก​ราย​ชื่อ​แขก '{other}'
+msg_party_not_found	ไม่​พบ​คู่​ค้า
+msg_unknown_menu_template	ไม่รู้​จัก​แม่​แบบ​เมนู '{template_id}'
+msg_csv_must_be_utf_8	CSV ต้อง​เป็น​ข้อความ UTF-8
+msg_unknown_bank_movement	ไม่รู้​จัก​รายการ​เคลื่อนไหว​ธนาคาร
+msg_branch_not_found	ไม่​พบ​สาขา
+msg_only_owner_or_admin_can	เฉพาะ เจ้าของ หรือ ผู้​ดูแล​ระบบ เท่านั้น​ที่​ล้าง​ประวัติ​ได้
+msg_that_item_is_no_longer	รายการ​นี้​ไม่​อยู่​ใน รายการ แล้ว
+msg_private_code_must_be_digits	รหัส​ส่วน​ตัว​ต้อง​เป็น​ตัวเลข {PRIVATE_CODE_LEN} หลัก
+msg_private_code_must_be_digits_2	รหัส​ส่วน​ตัว​ต้อง​เป็น​ตัวเลข​เท่านั้น
+msg_unsupported_catalogue_index_schema_want	ไม่​รอง​รับสคี​มา​ดัชนี​แคตตา​ล็อก {n} (ต้องการ {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	ไม่​รอง​รับสคี​มา​แมนิ​เฟส​ต์​แคตตา​ล็อก {n} (ต้องการ {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	แมนิ​เฟส​ต์​แคตตา​ล็อก​ไม่มี id
+msg_catalogue_manifest_missing_title	แมนิ​เฟส​ต์​แคตตา​ล็อก​ไม่มี​ชื่อ​เรื่อง
+msg_template_id_required	ต้อง​ระบุ id ของ​แม่​แบบ
+msg_unsafe_catalogue_path	เส้น​ทาง​แคตตา​ล็อก​ไม่​ปลอดภัย '{rel}'
+msg_download_state	สถานะ​การ​ดาวน์โหลด: {e}
+msg_checksum_mismatch	ค่า​ตรวจ​สอบ​ไม่​ตรง​กัน: {rel}
+msg_unsupported_items_index_schema_want	ไม่​รอง​รับสคี​มา​ดัชนี​รายการ {n} (ต้องการ {SCHEMA_V1})
+msg_shelf_packs_are_public_only	แพ็ก​บน​ชั้น​เป็น​แบบ​สาธารณะ​เท่านั้น
+msg_stub_template	แม่​แบบ​ชั่วคราว: {e}
+msg_catalogue_manifest_missing_template	แมนิ​เฟส​ต์​แคตตา​ล็อก​ไม่มี​แม่​แบบ
+msg_template_checksum_mismatch	ค่า​ตรวจ​สอบ​ของ​แม่​แบบ​ไม่​ตรง​กัน
+msg_no_template_json_in	ไม่มี template.json ใน {path}
+msg_currency_scale_overflow	สเกล​สกุล​เงิน​ล้น
+msg_amount_overflow	จำนวน​เงิน​ล้น
+msg_money_overflow	ค่า​เงิน​ล้น
+msg_bad_modifier_price_for	ราคา​ตัว​เลือก​เสริม​ของ '{name}' ไม่​ถูก​ต้อง
+msg_modifier_price_cannot_be_negative	ราคา​ตัว​เลือก​เสริม​ติดลบ​ไม่​ได้
+msg_option_group_needs_a_name	กลุ่ม​ตัว​เลือก​ต้อง​มีชื่อ (เช่น ขนาด*: เล็ก=199 หรือ ท็อป​ปิ้ง+3: …)
+msg_bad_max_after_in_use	ค่า​สูงสุด​หลัง + ใน '{raw}' ไม่​ถูก​ต้อง — ใช้ ท็อป​ปิ้ง+3:
+msg_add_on_max_is_at	ส่วน​เสริม​สูงสุด​ได้​ไม่​เกิน 20
+msg_bad_schedule_price_in	ราคา​ตาม​ช่วง​เวลา​ใน '{part}' ไม่​ถูก​ต้อง
+msg_schedule_price_cannot_be_negative	ราคา​ตาม​ช่วง​เวลา​ติดลบ​ไม่​ได้
+msg_schedule_window_needs_a_time	ช่วง​ตาราง​เวลา​ต้อง​มี​ช่วง​เวลา
+msg_schedule_needs_hh_mm_hh	ตาราง​เวลา​ต้อง​เป็น HH:MM-HH:MM ใน '{part}'
+msg_time_range_needs_hh_mm	ช่วง​เวลา​ต้อง​เป็น HH:MM-HH:MM แต่​ได้ '{s}'
+msg_bad_time_want_hh_mm	เวลา​ไม่​ถูก​ต้อง '{s}' (ต้อง​เป็น HH:MM)
+msg_bad_day	วัน​ไม่​ถูก​ต้อง '{a}'
+msg_not_a_branch_snapshot	ไม่​ใช่​สแนปช็อต​ของ​สาขา: {e}
+msg_not_a_plain_http_s	ไม่ใช่​ที่​อยู่ http(s) ธรรมดา
+msg_a_development_build_talks_only	บิ​ลด์​สำหรับ​พัฒนา​จะ​คุย​กับ​เครื่อง​นี้​หรือ LAN เท่านั้น ไม่ใช่ {host}
+msg_a_release_build_talks_to	บิ​ลด์​สำหรับ​เผย​แพร่​จะ​คุย​กับ​เซิร์ฟเวอร์​จริง​ผ่าน https เท่านั้น
+msg_a_release_build_never_talks	บิ​ลด์​สำหรับ​เผย​แพร่​จะ​ไม่​คุย​กับ​ที่​อยู่​ใน​เครื่อง​หรือ LAN เลย ({host})
+msg_type_a_range_like_d1	พิมพ์​ช่วง เช่น D1-D20
+msg_quantity_required	ต้อง​ระบุ​จำนวน
+msg_quantity_must_be_a_number	จำนวน​ต้อง​เป็น​ตัวเลข
+msg_amount_required	ต้อง​ระบุ​จำนวน​เงิน
+msg_invalid_amount	จำนวน​เงิน​ไม่​ถูก​ต้อง
+msg_too_many_decimal_places	ทศนิยม​มาก​เกิน​ไป
+msg_invalid_percent	เปอร์เซ็นต์​ไม่​ถูก​ต้อง
+msg_percent_must_be_between_0	เปอร์เซ็นต์​ต้อง​อยู่​ระหว่าง 0 ถึง 100
+msg_this_template_is_for_not	แม่​แบบ​นี้​สำหรับ {app} ไม่ใช่ Khaynjo
+msg_this_template_needs_a_newer	แม่​แบบ​นี้​ต้อง​ใช้ Khaynjo รุ่น​ใหม่​กว่า — อัปเดต​แอป​ก่อน
+msg_windows_did_not_allow_it	Windows ไม่​อนุญาต (คำขอ​สิทธิ์​ผู้​ดูแล​ถูก​ปฏิเสธ)
+msg_the_firewall_rule_was_not	ไม่​ได้​เพิ่ม​กฎ​ไฟร์วอลล์ — ถาม​ผู้​ที่​ดูแล​บัญชี​ผู้​ดูแล​ของ​พีซี​เครื่อง​นี้
+msg_no_admin_prompt_on_this	เครื่อง​นี้​ไม่มี​คำขอ​สิทธิ์​ผู้​ดูแล (pkexec: {e}) — เปิด TCP {DEFAULT_PORT} และ UDP {DISCOVERY_PORT} ใน​ไฟร์วอลล์
+msg_the_firewall_still_blocks_tcp	ไฟร์วอลล์​ยัง​บล็อก TCP {DEFAULT_PORT} อยู่ — เปิด​ใน​การ​ตั้ง​ค่า​ไฟร์วอลล์
+msg_could_not_free_port_for	ไม่​สามารถ​ปล่อย​พอร์ต {DEFAULT_PORT} ให้​ร้าน​นี้​ได้ — เริ่ม​แอป​ใหม่
+msg_shop_lan_is_starting_tap	LAN ของ​ร้าน​กำลัง​เริ่ม​ทำงาน — แตะ อนุญาต​เคาน์เตอร์​เสริม อีก​ครั้ง
+msg_port_is_busy_close_the	พอร์ต {DEFAULT_PORT} ไม่​ว่าง — ปิด​แอป​ร้าน​อีก​ตัว​ใน​เครื่อง​นี้ แล้ว อนุญาต​เคาน์เตอร์​เสริม อีก​ครั้ง ({e})
+msg_every_sent_dish_is_skipped	อาหาร​ที่​ส่ง​แล้ว​ถูก​ข้าม​ทั้งหมด — แตะ ใน​การ​พิมพ์ ที่​รายการ​ที่​จะ​พิมพ์​ซ้ำ
+msg_missing_kot_id_send_a	ไม่มี id ของ KOT — ส่ง KOT ก่อน แล้ว​พิมพ์​อีก​ครั้ง
+msg_kot_has_no_dishes_to	KOT {kot_no} ไม่มี​อาหาร​ให้​พิมพ์
+msg_not_allowed_to_reprint_kitchen	ไม่​ได้​รับ​อนุญาต​ให้​พิมพ์​ซ้ำ​ไป​ครัว: {name}
+msg_no_cancelled_dishes_on_this	ออร์เด​อร์​นี้​ไม่มี​อาหาร​ที่​ยกเลิก
+msg_not_allowed_to_print_kitchen	ไม่​ได้​รับ​อนุญาต​ให้​พิมพ์​ไป​ครัว: {name}
+msg_connection_closed_before_the_request	การ​เชื่อม​ต่อ​ปิด​ก่อน​คำขอ​เสร็จ​สมบูรณ์
+msg_customer_not_found_pick_an	ไม่​พบ​ลูกค้า — เลือก​คู่​ค้า​ที่​มี​อยู่
+msg_customer_required	ต้อง​ระบุ​ลูกค้า
+msg_bad_pay_method	วิธี​ชำระ​เงิน​ไม่​ถูก​ต้อง
+msg_table_not_found_2	ไม่​พบ​โต๊ะ
+msg_needs_a_customer	{what} ต้อง​มี​ลูกค้า
+msg_multi_tender_sale_must_use	การ​ขาย​ที่​ชำระ​หลาย​วิธี​ต้อง​ใช้​วิธี​ชำระ​แบบ split
+msg_amount_does_not_fit_in	จำนวน {value} ใส่​ใน​จำนวนเต็ม 64 บิต​ไม่​ได้ (ล้น)
+msg_expected_a_whole_number_got	ต้อง​เป็น​จำนวนเต็ม แต่​ได้ {value}
+msg_could_not_build_bill_image	สร้าง​ภาพ​บิล​ไม่​ได้
+msg_these_books_were_written_by	สมุด​บัญชี​เหล่า​นี้​เขียน​โดย Khaynjo รุ่น​ใหม่​กว่า (สคี​มา {from}) ติด​ตั้ง​รุ่น​นั้น​เพื่อ​เปิด — บิ​ลด์​นี้​เปิด​ได้​เฉ​พาะส​คี​มา {SCHEMA_VERSION} และ​เก่า​กว่า ไฟล์​ของ​คุณ​ไม่​ถูก​เปลี่ยนแปลง
+msg_could_not_check_the_books	ตรวจ​สอบ​สมุด​บัญชี​ไม่​ได้: {e}
+msg_these_books_are_damaged_restore	สมุด​บัญชี​เหล่า​นี้​เสีย​หาย ({check}) กู้​คืน​ข้อมูล​สำรอง​จาก การ​ตั้ง​ค่า → สำรอง​ข้อมูล (หรือ​คัด​ลอก .sqlite3 ที่​ดี​ไป​ไว้​ใน​โฟลเดอร์​ข้อมูล​สำรอง) ไฟล์​ไม่​ได้​ถูก​อัป​เกรด
+msg_owner_pin_is_already_set	ตั้ง PIN ของ​เจ้าของ​ไว้​แล้ว
+msg_pin_must_be_4_12	PIN ต้อง​เป็น​ตัวเลข 4–12 หลัก
+msg_owner_account_missing	ไม่มี​บัญชี​เจ้าของ
+msg_no_pin_reset_is_pending	ไม่มี​การ​รีเซ็ต PIN ที่​รอ​อยู่
+msg_choose_a_pin_other_than	เลือก PIN อื่น​ที่​ไม่ใช่ 0000
+msg_pairing_code_missing	ไม่มี​รหัส​จับ​คู่
+msg_server_address_required	ต้อง​ระบุ​ที่​อยู่​เซิร์ฟเวอร์
+msg_server_id_missing	ไม่มี id ของ​เซิร์ฟเวอร์
+msg_opening_credit_is_only_during	เครดิต​ยก​มา​ใส่​ได้​เฉพาะ​ตอน​ตั้ง​ค่า​เท่านั้น
+msg_only_the_owner_can_seed	เฉพาะ เจ้าของ เท่านั้น​ที่​ใส่​เครดิต​ยก​มา​ได้
+msg_opening_balance_must_be_0	ยอด​ยก​มา​ต้อง > 0
+msg_table_name_required	ต้อง​ระบุ​ชื่อ​โต๊ะ
+msg_a_table_named_already_exists	มี​โต๊ะ​ชื่อ {name} อยู่​แล้ว
+msg_this_table_has_an_open	โต๊ะ​นี้​มี​ออร์เด​อร์​ที่​เปิด​อยู่ — คิด​เงิน ย้าย หรือ​ปล่อย​โต๊ะ​ก่อน
+msg_product_not_found	ไม่​พบ​สินค้า
+msg_no_printer_for_that_place	ไม่มี​เครื่องพิมพ์​สำหรับ​จุด​นั้น — กำหนด​เครื่องพิมพ์​บน​เครื่อง​ของ​ร้าน
+msg_kitchen_no_station_does_not	ห้อง​ครัว (ไม่มี​สถานี) ไม่​พิมพ์
+msg_enter_at_least_one_payment	ใส่​จำนวน​เงิน​ที่​ชำระ​อย่าง​น้อยห​นึ่ง​รายการ
+msg_do_not_nest_mixed_pay	อย่า​ซ้อน​การ​ชำระ​แบบ​ผสม
+msg_use_cash_upi_card_and	ใช้ เงินสด, UPI, บัตร และ/หรือ เครดิต
+msg_each_tender_can_appear_only	แต่ละ​วิธี​ชำระ​ใส่​ได้​ครั้ง​เดียว
+msg_pick_a_customer_for_the	เลือก​ลูกค้า​สำหรับ​ส่วน เครดิต
+msg_payment_parts_must_equal_bill	ส่วน​การ​ชำระ ({sum}) ต้อง​เท่ากับ​บิล ({charged})
+msg_a_0_bill_needs_one	บิล ₹0 ต้อง​มี​วิธี​ชำระ​หนึ่ง​วิธี​ที่ ₹0
+msg_each_payment_amount_must_be	จำนวน​เงิน​ที่​ชำระ​แต่ละ​รายการ​ต้อง > 0
+msg_expense_must_be_0	ค่า​ใช้​จ่าย​ต้อง > 0
+msg_not_allowed_to_log_expenses	ไม่​ได้​รับ​อนุญาต​ให้​บันทึก​ค่า​ใช้​จ่าย
+msg_say_how_the_expense_was	ระบุ​ว่า​จ่าย​ค่า​ใช้​จ่าย​ด้วย​วิธี​ใด
+msg_payment_parts_must_equal_the	ส่วน​การ​ชำระ ({sum}) ต้อง​เท่ากับ​ค่า​ใช้​จ่าย ({amount_paise})
+msg_each_part_must_be_0	แต่ละ​ส่วน​ต้อง > 0 และ​จ่าย​ด้วย​เงินสด ธนาคาร UPI/rail หรือ​บัตร
+msg_amount_must_be_0	จำนวน​เงิน​ต้อง > 0
+msg_not_allowed_to_post_bank	ไม่​ได้​รับ​อนุญาต​ให้​ลง​รายการ​เคลื่อนไหว​ธนาคาร
+msg_bank_movement_not_found	ไม่​พบ​รายการ​เคลื่อนไหว​ธนาคาร
+msg_unknown_language	ไม่รู้​จัก​ภาษา
+msg_unknown_country_code	ไม่รู้​จักร​หัส​ประเทศ "{code}"
+msg_tax_rate_name_required	ต้อง​ระบุ​ชื่อ​อัตรา​ภาษี
+msg_tax_rate_must_be_between	อัตรา​ภาษี​ต้อง​อยู่​ระหว่าง 0% ถึง 100%
+msg_tax_rate_not_found	ไม่​พบ​อัตรา​ภาษี
+msg_no_tax_rate_named_type	ไม่มี​อัตรา​ภาษี​ชื่อ "{typed}" — พิมพ์​ชื่อ​หรือ​เปอร์เซ็นต์
+msg_tax_must_be_between_0	ภาษี % ต้อง​อยู่​ระหว่าง 0 ถึง 100
+msg_only_the_owner_can_change	เฉพาะ เจ้าของ เท่านั้น​ที่​เปลี่ยน​เคาน์เตอร์​เสริม​ได้
+msg_only_the_owner_can_change_2	เฉพาะ เจ้าของ เท่านั้น​ที่​เปลี่ยน​การ​ขาย​มูลค่า​ศูนย์​ได้
+msg_period_must_be_1_90	ช่วง​เวลา​ต้อง​เป็น 1–90 วัน
+msg_show_between_1_and_100	แสดง​ระหว่าง 1 ถึง 100 รายการ
+msg_use_jpg_jpeg_png_or	ใช้ jpg, jpeg, png หรือ webp (เก็บ​เป็น WebP)
+msg_business_name_required	ต้อง​ระบุ​ชื่อ​ธุรกิจ
+msg_active_branch_missing	ไม่มี​สาขา​ที่​ใช้​งาน​อยู่
+msg_branch_name_required	ต้อง​ระบุ​ชื่อ​สาขา
+msg_branch_name_already_used	ชื่อ​สาขา​นี้​ถูก​ใช้​แล้ว
+msg_category_not_found	ไม่​พบ​หมวด​หมู่
+msg_category_name_required	ต้อง​ระบุ​ชื่อ​หมวด​หมู่
+msg_station_name_required	ต้อง​ระบุ​ชื่อ​สถานี
+msg_a_kitchen_station_named_already	มี​สถานี​ครัว​ชื่อ {name} อยู่​แล้ว
+msg_station_required	ต้อง​ระบุ​สถานี
+msg_stock_change_must_not_be	การ​เปลี่ยน​สต็​อก​ต้อง​ไม่​เป็น​ศูนย์
+msg_not_enough_stock_for_on	สต็​อก {item} ไม่​พอ: มี​อยู่ {on_hand}
+msg_purchase_needs_at_least_one	การ​ซื้อ​ต้อง​มี​อย่าง​น้อยห​นึ่ง​รายการ
+msg_on_account_purchase_needs_a	การ​ซื้อ​แบบ​ลง​บัญชี​ต้อง​มี​คู่​ค้า​ที่​เป็น​ผู้​จำหน่าย
+msg_supplier_party_not_found	ไม่​พบ​คู่​ค้า​ผู้​จำหน่าย
+msg_purchase_quantity_must_be_0	จำนวน​ที่​ซื้อ​ต้อง > 0
+msg_unit_cost_cannot_be_negative	ต้นทุน​ต่อ​หน่วย​ติดลบ​ไม่​ได้
+msg_product_not_found_2	ไม่​พบ​สินค้า: {product_id}
+msg_type_delete_cloud_to_wipe	พิมพ์ DELETE CLOUD เพื่อ​ลบ​ข้อมูล​สำรอง​บน​คลา​วด์​ด้วย
+msg_snapshot_has_no_branch_id	สแนปช็อต​ไม่มี id ของ​สาขา
+msg_that_snapshot_is_from_this	สแนปช็อ​ตนี้​มา​จาก​สาขา​ของ​เครื่อง​นี้​เอง
+msg_type_the_variants_e_g	พิมพ์​ตัว​เลือก​ย่อย เช่น ครึ่ง=120, เต็ม=200
+msg_note_text_required	ต้อง​ระบุ​ข้อความ​บันทึก
+msg_use_jpg_jpeg_png_or_2	ใช้ jpg, jpeg, png หรือ webp
+msg_use_pdf_or_txt	ใช้ pdf หรือ txt
+msg_unknown_attachment_entity	ไม่รู้​จัก​ประเภท​ของ​ไฟล์​แนบ
+msg_no_file_on_this_attachment	ไฟล์​แนบ​นี้​ไม่มี​ไฟล์
+msg_credit_limit_exceeded_outstanding_limit	เกิน​วงเงิน​เครดิต: ค้าง​ชำระ {owed} / วงเงิน {limit} (ไพซา)
+msg_not_enough_stock_for_on_2	สต็​อก {item} ไม่​พอ: มี​อยู่ {on_hand} ใน​บิล {qty}
+msg_voucher_balance_changed_clear_redeem	ยอด​บัตร​กำนัล​เปลี่ยน​ไป — ล้าง​การ​ใช้​แล้ว​ลอง​อีก​ครั้ง
+msg_split_parts_must_equal_bill	ส่วน​ที่​แบ่ง ({sum}) ต้อง​เท่ากับ​บิล ({total_paise})
+msg_amend_reason_required	ต้อง​ระบุ​เหตุผล​การ​แก้ไข
+msg_only_completed_sales_can_be	แก้ไข​ได้​เฉพาะ​การ​ขาย​ที่​เสร็จ​สมบูรณ์
+msg_sale_not_found_or_not	ไม่​พบ​การ​ขาย​หรือ​แก้ไข​ไม่​ได้
+msg_not_allowed_to_void	ไม่​ได้​รับ​อนุญาต​ให้​ยกเลิก​บิล
+msg_void_reason_required	ต้อง​ระบุ​เหตุผล​การ​ยกเลิก
+msg_sale_not_found_or_already	ไม่​พบ​การ​ขาย​หรือ​ยกเลิก​ไป​แล้ว
+msg_not_allowed_to_undo	ไม่​ได้​รับ​อนุญาต​ให้​เลิก​ทำ
+msg_sale_already_voided	การ​ขาย​ถูก​ยกเลิก​ไป​แล้ว
+msg_too_late_to_undo_void	สาย​เกิน​ไป​ที่​จะ​เลิก​ทำ — ให้​ยกเลิก​การ​ขาย​จาก สมุด​ราย​วัน แทน
+msg_only_the_seller_can_undo	เฉพาะ​ผู้​ขาย​เท่านั้น​ที่​เลิก​ทำการ​ขาย​นี้​ได้
+msg_not_allowed_to_refund	ไม่​ได้​รับ​อนุญาต​ให้​คืน​เงิน
+msg_refund_reason_required	ต้อง​ระบุ​เหตุผล​การ​คืน​เงิน
+msg_sale_not_found_or_not_2	ไม่​พบ​การ​ขาย​หรือ​คืน​เงิน​ไม่​ได้
+msg_only_the_owner_can_forget	เฉพาะ เจ้าของ เท่านั้น​ที่​ลืม​อุปกรณ์​ที่​จับ​คู่​ได้
+msg_only_the_owner_can_change_3	เฉพาะ เจ้าของ เท่านั้น​ที่​เปลี่ยน​รหัส​จับ​คู่​ได้
+msg_the_two_pins_do_not	PIN ทั้ง​สอง​ไม่​ตรง​กัน
+msg_emergency_pin_must_be_4	PIN ฉุกเฉิน​ต้อง​เป็น​ตัวเลข 4–12 หลัก
+msg_choose_a_pin_that_is	เลือก PIN ที่​ไม่ใช่ PIN ปลด​ล็อก​ของ​ใคร (รวม​ถึง​ของ​คุณ)
+msg_choose_a_pin_that_is_2	เลือก PIN ที่​ไม่ใช่​รหัส​ผ่าน​เข้า​ระบบ​ของ​ใคร
+msg_emergency_server_login_needs_a	การ​เข้า​เซิร์ฟเวอร์​ฉุกเฉิน​ต้อง​มีชื่อ​ผู้​ใช้​หรือ​อีเมล
+msg_the_two_passwords_do_not	รหัส​ผ่าน​ทั้ง​สอง​ไม่​ตรง​กัน
+msg_emergency_server_password_must_be	รหัส​ผ่าน​เซิร์ฟเวอร์​ฉุกเฉิน​ต้อง​มี​อย่าง​น้อย 6 ตัว​อักษร
+msg_choose_a_password_that_is	เลือก​รหัส​ผ่าน​ที่​ไม่ใช่​รหัส​ผ่าน​เข้า​ระบบ​ของ​ใคร
+msg_choose_a_password_that_is_2	เลือก​รหัส​ผ่าน​ที่​ไม่ใช่ PIN ปลด​ล็อก​ของ​ใคร
+msg_choose_a_username_that_is	เลือก​ชื่อ​ผู้​ใช้​ที่​ไม่ใช่​ชื่อ​เข้า​ระบบ​ของ​พนักงาน​คน​ใด
+msg_choose_a_username_that_is_2	เลือก​ชื่อ​ผู้​ใช้​ที่​ไม่ใช่​อี​เมล​คลา​วด์​ปกติ​ของ​คุณ
+msg_pick_staff_not_owner_for	เลือก พนักงาน ไม่ใช่ เจ้าของ สำหรับ​วิธี​ปลด​ล็อก​นี้
+msg_owner_admin_or_manager_pin	ต้อง​ใช้ PIN ของ เจ้าของ, ผู้​ดูแล​ระบบ หรือ ผู้​จัดการ เพื่อ​อนุมัติ
+msg_that_pin_is_not_an	PIN นี้​ไม่ใช่ PIN ของ เจ้าของ, ผู้​ดูแล​ระบบ หรือ ผู้​จัดการ
+msg_could_not_allocate_a_free	จัดสรร​ชื่อ​ผู้​ใช้​ที่​ว่าง​ไม่​ได้
+msg_staff_name_required	ต้อง​ระบุ​ชื่อ​พนักงาน
+msg_username_required	ต้อง​ระบุ​ชื่อ​ผู้​ใช้
+msg_username_is_already_used_pick	ชื่อ​ผู้​ใช้ "{login_id}" ถูก​ใช้​แล้ว — เลือก​ชื่อ​อื่น
+msg_not_allowed_to_manage_team	ไม่​ได้​รับ​อนุญาต​ให้​จัดการ​ทีม
+msg_cannot_create_or_assign_owner	สร้าง​หรือ​กำหนด เจ้าของ ด้วย​วิธี​นี้​ไม่​ได้
+msg_cannot_give_a_job_above	ให้​ตำแหน่ง​ที่​สูง​กว่า​ของ​คุณ​เอง​ไม่​ได้
+msg_cannot_grant_screens_you_do	ให้​สิทธิ์​หน้า​จอ​ที่​คุณ​ไม่มี​ไม่​ได้
+msg_cannot_grant_rights_you_do	ให้​สิทธิ์​ที่​คุณ​ไม่มี​ไม่​ได้
+msg_cannot_change_owner_this_way	เปลี่ยน เจ้าของ ด้วย​วิธี​นี้​ไม่​ได้
+msg_only_the_owner_can_change_4	เฉพาะ เจ้าของ เท่านั้น​ที่​เปลี่ยน​คน​ที่​มี​ตำแหน่ง​สูง​กว่า​คุณ​ได้
+msg_staff_not_found	ไม่​พบ​พนักงาน
+msg_cannot_change_owner_permissions_this	เปลี่ยน​สิทธิ์​ของ เจ้าของ ด้วย​วิธี​นี้​ไม่​ได้
+msg_staff_not_found_or_is	ไม่​พบ​พนักงาน​หรือ​เป็น เจ้าของ
+msg_cannot_change_owner_login_this	เปลี่ยน​การ​เข้า​ระบบ​ของ เจ้าของ ด้วย​วิธี​นี้​ไม่​ได้
+msg_password_must_be_at_least	รหัส​ผ่าน​ต้อง​มี​อย่าง​น้อย 4 ตัว​อักษร
+msg_only_the_user_can_change	เฉพาะ​ผู้​ใช้​เอง​เท่านั้น​ที่​เปลี่ยน​รหัส​ผ่าน​ของ​ตน​ได้
+msg_only_you_can_change_your	เฉพาะ​คุณ​เท่านั้น​ที่​เปลี่ยน PIN ของ​คุณ​ได้
+msg_only_they_can_change_their	เฉพาะ​เจ้า​ตัว​เท่านั้น​ที่​เปลี่ยน PIN ของ​ตน​ได้
+msg_cannot_deactivate_yourself	ปิด​ใช้​งาน​ตัว​เอง​ไม่​ได้
+msg_table_is_already_in_use	โต๊ะ​นี้​ใช้​งาน​อยู่​แล้ว
+msg_table_is_not_running	โต๊ะ​นี้​ไม่​ได้​เปิด​อยู่
+msg_this_table_has_an_open_2	โต๊ะ​นี้​มี​บิล​ที่​เปิด​อยู่ — บันทึก​การ​ชำระ​เงิน​ก่อน แล้ว​โต๊ะ​จะ​ว่าง
+msg_not_allowed_for_kitchen	ไม่​อนุญาต​สำหรับ​ครัว
+msg_ticket_already_finished	ใบสั่ง​เสร็จ​ไป​แล้ว
+msg_only_a_finished_ticket_can	เรียก​คืน​ได้​เฉพาะ​ใบสั่ง​ที่​เสร็จ​แล้ว
+msg_that_ticket_is_too_old	ใบสั่ง​นั้น​เก่า​เกิน​กว่า​จะ​เรียก​คืน
+msg_cannot_recall_this_ticket	เรียก​คืน​ใบสั่ง​นี้​ไม่​ได้
+msg_scheme_name_required	ต้อง​ระบุ​ชื่อ​โครงการ
+msg_party_name_required	ต้อง​ระบุ​ชื่อ​คู่​ค้า
+msg_has_a_debtor_advance_balance	{name} มี​ยอด​ลูก​หนี้/เงิน​ล่วง​หน้า — ชำระ​หรือ​ตัด​จำหน่าย​ก่อน​ลบ
+msg_has_a_creditor_ap_balance	{name} มี​ยอด​เจ้า​หนี้ (AP) — จ่าย​หรือ​ตัด​จำหน่าย​ก่อน​ลบ
+msg_not_allowed_to_collect_credit	ไม่​ได้​รับ​อนุญาต​ให้​เก็บ​เงิน​เครดิต
+msg_use_cash_upi_rail_or	ใช้ เงินสด, UPI/rail หรือ บัตร
+msg_only_owner_manager_can_write	เฉพาะ เจ้าของ/ผู้​จัดการ เท่านั้น​ที่​ตัด​หนี้​เครดิต​ได้
+msg_nothing_to_write_off_balance	ไม่มี​อะไร​ให้​ตัด — ยอด​เป็น​ศูนย์​แล้ว
+msg_write_off_needs_a_reason	การ​ตัด​หนี้​ต้อง​มี​เหตุผล
+msg_nothing_payable_for_this_party	ไม่มี​ยอด​ค้าง​จ่าย​สำหรับ​คู่​ค้า​นี้
+msg_only_owner_manager_can_write_2	เฉพาะ เจ้าของ/ผู้​จัดการ เท่านั้น​ที่​ตัด​ยอด​ค้าง​จ่าย​ได้
+msg_nothing_to_write_off	ไม่มี​อะไร​ให้​ตัด
+msg_only_the_owner_can_change_5	เฉพาะ เจ้าของ เท่านั้น​ที่​เปลี่ยน​ได้​ว่า​หน่วย​ใด​แสดง​ใน​ตัว​เลือก
+msg_unknown_unit	ไม่รู้​จัก​หน่วย '{code}'
+msg_unit_code_and_name_required	ต้อง​ระบุ​รหัส​และ​ชื่อ​หน่วย
+msg_is_a_currency_not_a	'{code}' เป็น​สกุล​เงิน ไม่ใช่​หน่วย​วัด — เงิน​ไม่​แปลง​หน่วย​เหมือน​น้ำ​หนัก​หรือ​ความ​ยาว
+msg_need_two_different_unit_codes	ต้อง​มี​รหัส​หน่วย​สอง​รหัส​ที่​ต่าง​กัน
+msg_conversion_factor_must_be_0	ตัว​คูณ​แปลง​หน่วย​ต้อง > 0
+msg_unit_does_not_exist_add	ไม่มี​หน่วย '{code}' — เพิ่ม​หน่วย​ก่อน
+msg_is_a_standard_unit_its	'{from_code}' เป็น​หน่วย​มาตรฐาน — การ​แปลง​หน่วย​ของ​มัน​คงที่​และ​อัตโนมัติ ให้​กำหนด​หน่วย​อื่น​แทน (เช่น 1 กระสอบ = 25 kg)
+msg_cannot_link_to_different_kinds	เชื่อม {from_code} ({a}) กับ {to_code} ({b}) ไม่​ได้ — เป็นการ​วัด​ต่าง​ชนิด​กัน
+msg_that_would_make_a_loop	จะ​เกิด​วง​วน — '{to_code}' ย้อน​กลับ​ไป​ที่ '{from_code}' อยู่​แล้ว
+msg_cannot_convert_to_different_kinds	แปลง {from_code} ({from_family}) เป็น {to_code} ({to_family}) ไม่​ได้ — เป็นการ​วัด​ต่าง​ชนิด​กัน
+msg_converted_quantity_is_too_large	จำนวน​ที่​แปลง​แล้ว​มาก​เกิน​ไป
+msg_could_not_write_the_backup	เขียน​ข้อมูล​สำรอง​ไป​ที่ {path} ไม่​ได้: {e}
+msg_could_not_copy_the_backup	คัด​ลอก​ข้อมูล​สำรอง​ไป​ที่ {path} ไม่​ได้: {e}
+msg_no_backup_at	ไม่มี​ข้อมูล​สำรอง​ที่ {path}
+msg_could_not_restore_the_books	กู้​คืน​ไม่​ได้ — สมุด​บัญชี​ไม่​ว่าง ลอง​อีก​ครั้ง
+msg_not_enough_stock_for_on_3	สต็​อก {name} ไม่​พอ: มี​อยู่ {on_hand} การ​แก้ไข​ต้อง​ใช้ {qty}
+msg_is_damaged_pick_another_backup	{file} เสีย​หาย ({check}) — เลือก​ข้อมูล​สำรอง​อื่น
+msg_is_another_app_s_backup	{file} เป็น​ข้อมูล​สำรอง​ของ​แอป​อื่น ไม่ใช่​ของ​สมุด​บัญชี​นี้
+msg_was_made_by_a_newer	{file} สร้าง​โดย Khaynjo รุ่น​ใหม่​กว่า (สคี​มา {n}) บิ​ลด์​นี้​เปิด​ได้​ถึงสคี​มา {SCHEMA_VERSION}
+msg_bad_counter_draft	ร่าง​หน้า​เคาน์เตอร์​ไม่​ถูก​ต้อง: {e}
+msg_no_open_counter_draft_with	ไม่มี​ร่าง​หน้า​เคาน์เตอร์​ที่​เปิด​อยู่​ด้วย id นั้น
+msg_nothing_to_park_add_items	ไม่มี​อะไร​ให้​พัก — เพิ่ม​รายการ​ลง​ตะกร้า
+msg_that_counter_draft_is_no	ร่าง​หน้า​เคาน์เตอร์​นั้น​ไม่​ได้​เปิด​อยู่​แล้ว
+msg_waitlist_entry_not_found_or	ไม่​พบ​รายการ​ใน​คิว​รอ หรือ​ได้ที่​นั่ง​แล้ว
+msg_waitlist_entry_not_found	ไม่​พบ​รายการ​ใน​คิว​รอ
+msg_only_unsent_lines_can_change	เปลี่ยน​ครัว​ได้​เฉพาะ​รายการ​ที่​ยัง​ไม่​ส่ง
+msg_no_open_order_on_that	โต๊ะ​นั้น​ไม่​มี​ออร์เด​อร์​ที่​เปิด​อยู่
+msg_no_open_bill	ไม่มี​บิล​ที่​เปิด​อยู่
+msg_need_at_least_as_many	ต้อง​มี​รายการ​อย่าง​น้อย​เท่า​จำนวน​แขก​จึง​จะ​แบ่ง​เท่า​กัน​ได้
+msg_assign_seat_numbers_on_at	กำหนด​หมายเลข​ที่​นั่ง​ให้​รายการ​อย่าง​น้อย​สอง​กลุ่ม​ก่อน
+msg_no_items_in_that_category	ไม่มี​รายการ​ใน​หมวด​หมู่​นั้น
+msg_price_cannot_be_negative	ราคา​ติดลบ​ไม่​ได้
+msg_give_a_percent_or_a	ระบุ​เป็น​เปอร์เซ็นต์​หรือ​จำนวน​เงิน​คงที่
+msg_top_up_must_be_positive	ยอด​เติม​เงิน​ต้อง​เป็น​บวก
+msg_spend_must_be_positive	ยอด​ใช้​จ่าย​ต้อง​เป็น​บวก
+msg_wallet_has_only	กระเป๋า​เงิน​มี​เพียง {amount}
+msg_voucher_code_required	ต้อง​ระบุ​รหัส​บัตร​กำนัล
+msg_voucher_amount_must_be_positive	มูลค่า​บัตร​กำนัล​ต้อง​เป็น​บวก
+msg_voucher_not_found	ไม่​พบ​บัตร​กำนัล
+msg_wrong_pin	PIN ไม่​ถูก​ต้อง
+msg_is_already_clocked_in	{name} ลง​เวลา​เข้า​งาน​แล้ว
+msg_is_not_clocked_in	{name} ยัง​ไม่​ได้​ลง​เวลา​เข้า​งาน
+msg_add_at_least_one_line	เพิ่ม​อย่าง​น้อยห​นึ่ง​บรรทัด
+msg_purchase_order_not_found	ไม่​พบ​ใบสั่ง​ซื้อ
+msg_po_already_received_or_cancelled	ใบสั่ง​ซื้อ​ได้​รับ​ของ​หรือ​ถูก​ยกเลิก​ไป​แล้ว
+msg_unknown_product	ไม่รู้​จัก​สินค้า {pid}
+msg_no_lines_to_transfer	ไม่มี​บรรทัด​ให้​โอน
+msg_bad_transfer_file	ไฟล์​โอน​ไม่​ถูก​ต้อง: {e}
+msg_bad_aggregator_file	ไฟล์​ผู้​รวบ​รวม​ออร์เด​อร์​ไม่​ถูก​ต้อง: {e}
+msg_at_most_dishes_at_a	ครั้ง​ละ​ไม่​เกิน {GUEST_ORDER_MAX_ITEMS} จาน
+msg_no_owner_on_books	สมุด​บัญชี​ไม่มี​เจ้าของ
+msg_that_dish_is_not_on	อาหาร​นั้น​ไม่​อยู่​ใน​เมนู​สำหรับ​แขก — ไม่​ได้​เพิ่ม​อะไร
+msg_type_a_message_first	พิมพ์​ข้อความ​ก่อน
+msg_channel_must_be_sms_or	ช่อง​ทาง​ต้อง​เป็น sms หรือ whatsapp
+msg_is_not_a_quantity	"{value}" ไม่ใช่​จำนวน
+msg_must_be_more_than_0	"{value}" ต้อง​มากกว่า 0
+msg_write_as_item_quantity_e	เขียน "{part}" เป็น รายการ=จำนวน เช่น ข้าว=0.2
+msg_reorder_level_can_t_be	ระดับ​สั่ง​ซื้อ​ซ้ำ​ติดลบ​ไม่​ได้
+msg_missing_kot_id	ไม่มี id ของ KOT
+msg_unknown_kot	ไม่รู้​จัก KOT: {id}
+msg_use_numbers_like_1_to	ใช้​ตัวเลข เช่น 1 ถึง 20
+msg_add_at_most_200_tables	เพิ่ม​โต๊ะ​ได้​ครั้ง​ละ​ไม่​เกิน 200 โต๊ะ
+msg_stock_move_missing_id	stock.move ไม่มี id
+msg_stock_ran_out_while_charging	สต็​อก​หมด​ระหว่าง​คิด​เงิน {product_id}
+msg_read	อ่าน {path}: {e}
+msg_write	เขียน {path}: {e}
+msg_only_the_owner_can_export	เฉพาะ เจ้าของ เท่านั้น​ที่​ส่ง​ออก​ร้าน​เป็น​แม่​แบบ​ได้
+msg_is_not_empty	{path} ไม่​ว่าง​เปล่า
+msg_scheme_names_an_item_that	โครงการ {scheme} ระบุ​รายการ​ที่​ไม่​อยู่​ใน​เมนู​แล้ว
+msg_no_usable_template_json_in	ไม่มี template.json ที่​ใช้ได้​ใน {path}: {e}
+msg_tax_rate_must_be_between_2	อัตรา​ภาษี {name}: ต้อง​อยู่​ระหว่าง 0% ถึง 100%
+msg_recipe_names_not_in_this	{dish}: สูตร​ระบุ {item} — ไม่มี​ใน​แม่​แบบ​นี้
+msg_scheme_no_item_named	โครงการ {scheme}: ไม่มี​รายการ​ชื่อ {name}
+msg_shop_logo	โลโก้​ร้าน: {e}
+msg_unknown_staff_role	ไม่รู้​จัก​บทบาท​พนักงาน '{role}'
+msg_unknown_kot_slip_in_shop	ไม่รู้​จัก kot_slip '{other}' ใน shop_defaults.json
+msg_write_thumb	เขียน​ภาพ​ย่อ: {e}
+msg_type_the_amount_first	พิมพ์​จำนวน​เงิน​ก่อน
+msg_only_one_way_can_be	เว้น​ว่าง​ได้​เพียง​วิธี​เดียว (จะ​รับ​ยอด​ที่​เหลือ)
+msg_each_way_needs_an_amount	แต่ละ​วิธี​ต้อง​มี​จำนวน​เงิน​มากกว่า​ศูนย์
+msg_the_other_ways_already_cover	วิธี​อื่น​ครอบคลุม​ยอด​แล้ว — ลบ​วิธี​ที่​ว่าง​ออก
+msg_the_ways_add_up_to	รวม​ทุก​วิธี​ได้ {:.2} ไม่ใช่ {:.2}
 msg_no_table_named	ไม่มี​โต๊ะ​ชื่อ “{name}”
 msg_cancelled_no_slip	ยกเลิก {item} แล้ว — แสดง​บน​หน้า​จอ​ครัว แต่​พิมพ์ KOT อัตโนมัติ​ปิด​อยู่ จึง​ไม่มี​ใบ​ยกเลิก
 msg_cancelled_slip	ยกเลิก {item} แล้ว — ครัว​จะ​ได้​รับ​ใบ​ยกเลิก

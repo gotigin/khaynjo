@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — চানানোকনি টি
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} নি CUPS raw কিউ নাংও, এবা host:9100 সাদি
 msg_set_your_price_then_add	{name} — নিনি দাম সেট খাইদি, আবনি উল «মানুই চাপদি»
 msg_did_not_take_the_whole	{what} টিকিট পুরা লায়া
+msg_empty_file	ফাইল খালি
+msg_unknown_guest_list	সিনিয়া ফাইনাইনি লিস্ট '{other}'
+msg_party_not_found	পার্টি মানয়া
+msg_unknown_menu_template	সিনিয়া মেনুনি টেম্পলেট '{template_id}'
+msg_csv_must_be_utf_8	CSV UTF-8 নি লেখা উংনা নাংও
+msg_unknown_bank_movement	সিনিয়া বেংকনি লেনদেন
+msg_branch_not_found	ব্রাঞ্চ মানয়া
+msg_only_owner_or_admin_can	«মালিক» এবা «এডমিন» সিমি সে হিস্টরি খালি খলাইউই মান
+msg_that_item_is_no_longer	আব আইটেম তাবুক «আইটেম»ও তংয়া
+msg_private_code_must_be_digits	প্রাইভেট কোড {PRIVATE_CODE_LEN} নম্বর উংনা নাংও
+msg_private_code_must_be_digits_2	প্রাইভেট কোড নম্বর সিমি সে উংনা নাংও
+msg_unsupported_catalogue_index_schema_want	কেটালগ ইনডেক্সনি স্কিমা {n} চলয়া (নাংও {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	কেটালগ মেনিফেস্টনি স্কিমা {n} চলয়া (নাংও {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	কেটালগ মেনিফেস্টও id কুরুই
+msg_catalogue_manifest_missing_title	কেটালগ মেনিফেস্টও মুং কুরুই
+msg_template_id_required	টেম্পলেটনি id নাংও
+msg_unsafe_catalogue_path	কেটালগনি লামা থিক নয়া '{rel}'
+msg_download_state	ডাউনলোডনি অবস্থা: {e}
+msg_checksum_mismatch	চেকসাম মিলয়া: {rel}
+msg_unsupported_items_index_schema_want	আইটেম ইনডেক্সনি স্কিমা {n} চলয়া (নাংও {SCHEMA_V1})
+msg_shelf_packs_are_public_only	তাকনি পেকরক বেবাকনি বাগুই সিমি সে
+msg_stub_template	খুরাংমা টেম্পলেট: {e}
+msg_catalogue_manifest_missing_template	কেটালগ মেনিফেস্টও টেম্পলেট কুরুই
+msg_template_checksum_mismatch	টেম্পলেটনি চেকসাম মিলয়া
+msg_no_template_json_in	{path}ও template.json কুরুই
+msg_currency_scale_overflow	রাংনি স্কেল বেসি উংখা
+msg_amount_overflow	রাংনি জত বেসি উংখা
+msg_money_overflow	রাং বেসি উংখা
+msg_bad_modifier_price_for	'{name}' নি বাগুই মডিফায়ারনি দাম ভুল
+msg_modifier_price_cannot_be_negative	মডিফায়ারনি দাম মাইনাস উঙুই মানলিয়া
+msg_option_group_needs_a_name	অপশন গ্রুপনি মুং নাংও (যেমন সাইজ*: কিসিসা=199 এবা টপিং+3: …)
+msg_bad_max_after_in_use	'{raw}'ও + নি উলনি বেসি নম্বর ভুল — টপিং+3: সাদি
+msg_add_on_max_is_at	এড-অন বেসি হাই 20
+msg_bad_schedule_price_in	'{part}'ও সময়নি দাম ভুল
+msg_schedule_price_cannot_be_negative	সময়নি দাম মাইনাস উঙুই মানলিয়া
+msg_schedule_window_needs_a_time	সময়নি ঘরও সময়নি সীমা নাংও
+msg_schedule_needs_hh_mm_hh	'{part}'ও সময়নি বাগুই HH:MM-HH:MM নাংও
+msg_time_range_needs_hh_mm	সময়নি সীমা HH:MM-HH:MM উংনা নাংও, মানখা '{s}'
+msg_bad_time_want_hh_mm	সময় ভুল '{s}' (নাংও HH:MM)
+msg_bad_day	সাল ভুল '{a}'
+msg_not_a_branch_snapshot	ব্রাঞ্চনি স্নেপশট উংয়া: {e}
+msg_not_a_plain_http_s	সোজা http(s) ঠিকানা উংয়া
+msg_a_development_build_talks_only	ডেভেলপমেন্ট বিল্ড ও কম্পিউটার এবা LAN বাই সিমি সে সাউ, {host} বাই সাউয়া
+msg_a_release_build_talks_to	রিলিজ বিল্ড প্রোডাকশন বাই https সিমি সে সাউ
+msg_a_release_build_never_talks	রিলিজ বিল্ড লোকাল এবা LAN ঠিকানা বাই খনোবো সাউয়া ({host})
+msg_type_a_range_like_d1	D1-D20 হাই কাইসা সীমা সুইদি
+msg_quantity_required	পরিমান নাংও
+msg_quantity_must_be_a_number	পরিমান নম্বর উংনা নাংও
+msg_amount_required	রাংনি জত নাংও
+msg_invalid_amount	রাংনি জত থিক নয়া
+msg_too_many_decimal_places	দশমিকনি উল কুবাং নম্বর
+msg_invalid_percent	পারসেন্ট থিক নয়া
+msg_percent_must_be_between_0	পারসেন্ট 0 তেই 100 নি বিসিঙও উংনা নাংও
+msg_this_template_is_for_not	ও টেম্পলেট {app} নি বাগুই, Khaynjo নি বাগুই উংয়া
+msg_this_template_needs_a_newer	ও টেম্পলেটনি বাগুই কুতাল Khaynjo নাংও — পুইলা আপ আপডেট খাইদি
+msg_windows_did_not_allow_it	Windows অনুমতি রুয়া (এডমিননি সুংমা নাজাকয়া)
+msg_the_firewall_rule_was_not	ফায়ারওয়ালনি নিয়ম তুবুয়া — ও PCনি এডমিন একাউন্ট সাবো চালাইও বিন সুংদি
+msg_no_admin_prompt_on_this	ও কম্পিউটারও এডমিননি সুংমা কুরুই (pkexec: {e}) — ফায়ারওয়ালও TCP {DEFAULT_PORT} তেই UDP {DISCOVERY_PORT} খুলকদি
+msg_the_firewall_still_blocks_tcp	ফায়ারওয়াল তাবুকব TCP {DEFAULT_PORT} খারও — ফায়ারওয়ালনি সেটিংও খুলকদি
+msg_could_not_free_port_for	ও দুকাননি বাগুই পোর্ট {DEFAULT_PORT} খালি খলাইনা মানয়া — আপ তেইসা চেংদি
+msg_shop_lan_is_starting_tap	দুকাননি LAN চেংউই তংও — «কুবাংমা তিলস রুদি» তেইসা তাপ খাইদি
+msg_port_is_busy_close_the	পোর্ট {DEFAULT_PORT} সুনামউই তংও — ও কম্পিউটারনি কুবুন দুকাননি আপ খারদি, আবনি উল তেইসা «কুবাংমা তিলস রুদি» ({e})
+msg_every_sent_dish_is_skipped	রহরজাক চামুংরক বেবাক খিবিউই তংও — তেইসা চাপনা চামুংরকও «পরিনত উংখা» তাপ খাইদি
+msg_missing_kot_id_send_a	KOT id কুরুই — পুইলা KOT রহরদি, আবনি উল তেইসা চাপদি
+msg_kot_has_no_dishes_to	KOT {kot_no}ও চাপনা চামুং কুরুই
+msg_not_allowed_to_reprint_kitchen	চামুং নকনি বাগুই তেইসা চাপনানি অনুমতি কুরুই: {name}
+msg_no_cancelled_dishes_on_this	ও অর্ডারও বাতিল খাইজাক চামুং কুরুই
+msg_not_allowed_to_print_kitchen	চামুং নকনি বাগুই চাপনানি অনুমতি কুরুই: {name}
+msg_connection_closed_before_the_request	আরজ জত উংনানি পুইলা কুরুংজাক খারজাক
+msg_customer_not_found_pick_an	গ্রাহক মানয়া — তংমানি পার্টি কাইসা চংদি
+msg_customer_required	গ্রাহক নাংও
+msg_bad_pay_method	রাং রুনানি নিয়ম ভুল
+msg_table_not_found_2	মেজা মানয়া
+msg_needs_a_customer	{what} নি বাগুই গ্রাহক নাংও
+msg_multi_tender_sale_must_use	কুবাং নিয়মনি রাং রুমানি ফালমানি split নিয়ম সাউনা নাংও
+msg_amount_does_not_fit_in	রাংনি জত {value} 64-bit পুরা নম্বরও থাংয়া (বেসি উংখা)
+msg_expected_a_whole_number_got	পুরা নম্বর নাংখা, মানখা {value}
+msg_could_not_build_bill_image	বিলনি ছবি সুনামনা মানয়া
+msg_these_books_were_written_by	ও বিজাপরক কুতাল Khaynjo বাই সুইজাক (স্কিমা {from})। খুলকনা বাগুই আব ভার্সন ইনস্টল খাইদি — ও বিল্ড স্কিমা {SCHEMA_VERSION} তেই বিনি পুইলানি সিমি সে খুলকও। নিনি ফাইলরক সুলাইয়া।
+msg_could_not_check_the_books	বিজাপরক নাইনা মানয়া: {e}
+msg_these_books_are_damaged_restore	ও বিজাপরক নষ্ট উংখা ({check})। «সেটিং → বাচকুপ»নি বাচকুপ কিফিলুই তুবুদি (এবা থিক .sqlite3 কাইসা বাচকুপ ফোল্ডারও কপি খাইদি)। ফাইল আপগ্রেড উংয়া।
+msg_owner_pin_is_already_set	«মালিক»নি PIN সুকাংনো সেট উংখা
+msg_pin_must_be_4_12	PIN 4–12 নম্বর উংনা নাংও
+msg_owner_account_missing	«মালিক»নি একাউন্ট কুরুই
+msg_no_pin_reset_is_pending	PIN রিসেট খাইনা কুরুই
+msg_choose_a_pin_other_than	0000 নি বাদে কুবুন PIN চংদি
+msg_pairing_code_missing	জরা কোড কুরুই
+msg_server_address_required	সার্ভারনি ঠিকানা নাংও
+msg_server_id_missing	সার্ভার id কুরুই
+msg_opening_credit_is_only_during	চেংমানি করেদিত সেটআপনি সময়ও সিমি সে
+msg_only_the_owner_can_seed	«মালিক» সিমি সে চেংমানি করেদিত সুইউই মান
+msg_opening_balance_must_be_0	চেংমানি বেলেন্স > 0 উংনা নাংও
+msg_table_name_required	মেজানি মুং নাংও
+msg_a_table_named_already_exists	{name} মুংনি মেজা সুকাংনো তংও
+msg_this_table_has_an_open	ও মেজাও খুলকজাক অর্ডার তংও — পুইলা বিল খাইদি, মলদি এবা খালি খাইদি
+msg_product_not_found	প্রোডাক্ট মানয়া
+msg_no_printer_for_that_place	আব জাগানি বাগুই প্রিন্টার কুরুই — দুকাননি মানুইও কাইসা সেট খাইদি
+msg_kitchen_no_station_does_not	«চামুং নক (সতাতিওন কুরুই)» চাপয়া
+msg_enter_at_least_one_payment	রাং রুমানি জত কাইসা হাইব সুইদি
+msg_do_not_nest_mixed_pay	মিশাজাক রাং রুমা বিসিঙও তেইসা মিশাদি নাইদি
+msg_use_cash_upi_card_and	«রাং», UPI, «কারদ» তেই/এবা «করেদিত» সাদি
+msg_each_tender_can_appear_only	রাং রুনানি নিয়ম কাইসা কাইসা খরক সিমি সে থাংউই মান
+msg_pick_a_customer_for_the	«করেদিত» নি বাগুই গ্রাহক কাইসা চংদি
+msg_payment_parts_must_equal_bill	রাং রুমানি বাগরক ({sum}) বিল ({charged}) বাই সমান উংনা নাংও
+msg_a_0_bill_needs_one	₹0 নি বিলনি বাগুই ₹0 নি রাং রুনানি নিয়ম কাইসা নাংও
+msg_each_payment_amount_must_be	রাং রুমানি জত কাইসা কাইসা > 0 উংনা নাংও
+msg_expense_must_be_0	খরচ > 0 উংনা নাংও
+msg_not_allowed_to_log_expenses	খরচ সুইনানি অনুমতি কুরুই
+msg_say_how_the_expense_was	খরচ বাহাই খে রুজাক সুইদি
+msg_payment_parts_must_equal_the	রাং রুমানি বাগরক ({sum}) খরচ ({amount_paise}) বাই সমান উংনা নাংও
+msg_each_part_must_be_0	বাগ কাইসা কাইসা > 0 উংনা নাংও, রাং, বেংক, UPI/rail এবা কারদ বাই রুজাক
+msg_amount_must_be_0	রাংনি জত > 0 উংনা নাংও
+msg_not_allowed_to_post_bank	বেংকনি লেনদেন সুইনানি অনুমতি কুরুই
+msg_bank_movement_not_found	বেংকনি লেনদেন মানয়া
+msg_unknown_language	সিনিয়া ককথাই
+msg_unknown_country_code	সিনিয়া হাচুকনি কোড "{code}"
+msg_tax_rate_name_required	টেক্স রেটনি মুং নাংও
+msg_tax_rate_must_be_between	টেক্স রেট 0% তেই 100% নি বিসিঙও উংনা নাংও
+msg_tax_rate_not_found	টেক্স রেট মানয়া
+msg_no_tax_rate_named_type	"{typed}" মুংনি টেক্স রেট কুরুই — মুং এবা পারসেন্ট সুইদি
+msg_tax_must_be_between_0	টেক্স % 0 তেই 100 নি বিসিঙও উংনা নাংও
+msg_only_the_owner_can_change	«মালিক» সিমি সে কুবাংমা তিলস সুলাইউই মান
+msg_only_the_owner_can_change_2	«মালিক» সিমি সে শূন্য দামনি ফালমানি সুলাইউই মান
+msg_period_must_be_1_90	সময় 1–90 সাল উংনা নাংও
+msg_show_between_1_and_100	1 তেই 100 নি বিসিঙনি আইটেম নুকহরদি
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png এবা webp সাদি (WebP হাই মুথাংনাই)
+msg_business_name_required	বেপারনি মুং নাংও
+msg_active_branch_missing	চালু ব্রাঞ্চ কুরুই
+msg_branch_name_required	ব্রাঞ্চনি মুং নাংও
+msg_branch_name_already_used	ব্রাঞ্চনি মুং সুকাংনো সাউজাক
+msg_category_not_found	কেটেগরি মানয়া
+msg_category_name_required	কেটেগরিনি মুং নাংও
+msg_station_name_required	স্টেশননি মুং নাংও
+msg_a_kitchen_station_named_already	{name} মুংনি চামুং নকনি স্টেশন সুকাংনো তংও
+msg_station_required	স্টেশন নাংও
+msg_stock_change_must_not_be	স্টকনি সুলাইমা শূন্য উঙুই মানলিয়া
+msg_not_enough_stock_for_on	{item} নি বাগুই স্টক তংয়া: তংমানি {on_hand}
+msg_purchase_needs_at_least_one	কিননানি বাগুই আইটেম কাইসা হাইব নাংও
+msg_on_account_purchase_needs_a	ধারও কিননানি বাগুই সাপ্লায়ার পার্টি নাংও
+msg_supplier_party_not_found	সাপ্লায়ার পার্টি মানয়া
+msg_purchase_quantity_must_be_0	কিননানি পরিমান > 0 উংনা নাংও
+msg_unit_cost_cannot_be_negative	কাইসানি দাম মাইনাস উঙুই মানলিয়া
+msg_product_not_found_2	প্রোডাক্ট মানয়া: {product_id}
+msg_type_delete_cloud_to_wipe	ক্লাউড বাচকুপব সুকাকনা বাগুই DELETE CLOUD সুইদি
+msg_snapshot_has_no_branch_id	স্নেপশটও ব্রাঞ্চ id কুরুই
+msg_that_snapshot_is_from_this	আব স্নেপশট ও মানুইনি নিজেনি ব্রাঞ্চনি
+msg_type_the_variants_e_g	ভেরিয়েন্টরক সুইদি, যেমন বাগ=120, জত=200
+msg_note_text_required	নোটনি লেখা নাংও
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png এবা webp সাদি
+msg_use_pdf_or_txt	pdf এবা txt সাদি
+msg_unknown_attachment_entity	সিনিয়া এটাচমেন্টনি জিনিস
+msg_no_file_on_this_attachment	ও এটাচমেন্টও ফাইল কুরুই
+msg_credit_limit_exceeded_outstanding_limit	করেদিতনি সীমা বেসি উংখা: বাকি {owed} / সীমা {limit} (পয়সা)
+msg_not_enough_stock_for_on_2	{item} নি বাগুই স্টক তংয়া: তংমানি {on_hand}, বিলও {qty}
+msg_voucher_balance_changed_clear_redeem	ভাউচারনি বেলেন্স সুলাইখা — রিডিম খালি খাইদি আবনি উল তেইসা তরয় খাইদি
+msg_split_parts_must_equal_bill	বাগ খাইজাক বাগরক ({sum}) বিল ({total_paise}) বাই সমান উংনা নাংও
+msg_amend_reason_required	সুলাইনানি কাহাম নাংও
+msg_only_completed_sales_can_be	জত উংজাক ফালমানি সিমি সে সুলাইউই মান
+msg_sale_not_found_or_not	ফালমানি মানয়া এবা সুলাইউই মানয়া
+msg_not_allowed_to_void	বাতিল খলাইনানি অনুমতি কুরুই
+msg_void_reason_required	বাতিল খলাইনানি কাহাম নাংও
+msg_sale_not_found_or_already	ফালমানি মানয়া এবা সুকাংনো বাতিল উংখা
+msg_not_allowed_to_undo	কিফিলুই লানানি অনুমতি কুরুই
+msg_sale_already_voided	ফালমানি সুকাংনো বাতিল উংখা
+msg_too_late_to_undo_void	কিফিলুই লানা বাগুই নাইথক উংখা — বিনি সাকাও «সালনি বিজাপ»নি ফালমানি বাতিল খাইদি
+msg_only_the_seller_can_undo	ফালমানি সাবো খাইখা বো সিমি সে ও ফালমানি কিফিলুই লাউই মান
+msg_not_allowed_to_refund	রাং কিফিলুই রুনানি অনুমতি কুরুই
+msg_refund_reason_required	রাং কিফিলুই রুনানি কাহাম নাংও
+msg_sale_not_found_or_not_2	ফালমানি মানয়া এবা রাং কিফিলুই রুউই মানয়া
+msg_only_the_owner_can_forget	«মালিক» সিমি সে জরা খাইজাক মানুই বাউউই মান
+msg_only_the_owner_can_change_3	«মালিক» সিমি সে জরা কোড সুলাইউই মান
+msg_the_two_pins_do_not	PIN নুইসা মিলয়া
+msg_emergency_pin_must_be_4	আপদনি PIN 4–12 নম্বর উংনা নাংও
+msg_choose_a_pin_that_is	সাবোনি খুলকনানি PIN উংয়া PIN কাইসা চংদি (নিনিব)
+msg_choose_a_pin_that_is_2	সাবোনি লগইন পাসওয়ার্ড উংয়া PIN কাইসা চংদি
+msg_emergency_server_login_needs_a	আপদনি সার্ভার লগইননি বাগুই ইউজারনেম এবা ইমেইল নাংও
+msg_the_two_passwords_do_not	পাসওয়ার্ড নুইসা মিলয়া
+msg_emergency_server_password_must_be	আপদনি সার্ভার পাসওয়ার্ড 6 আখর হাইব উংনা নাংও
+msg_choose_a_password_that_is	সাবোনি লগইন পাসওয়ার্ড উংয়া পাসওয়ার্ড কাইসা চংদি
+msg_choose_a_password_that_is_2	সাবোনি খুলকনানি PIN উংয়া পাসওয়ার্ড কাইসা চংদি
+msg_choose_a_username_that_is	সাবো সামুং তাংনাইনি লগইন উংয়া ইউজারনেম কাইসা চংদি
+msg_choose_a_username_that_is_2	নিনি সাধারণ ক্লাউড ইমেইল উংয়া ইউজারনেম কাইসা চংদি
+msg_pick_staff_not_owner_for	ও খুলকনানি লামানি বাগুই «কামবরক» চংদি, «মালিক» উংয়া
+msg_owner_admin_or_manager_pin	ও সুমাই খলাইনা বাগুই «মালিক», «এডমিন» এবা «মানাজের»নি PIN নাংও
+msg_that_pin_is_not_an	আব PIN «মালিক», «এডমিন» এবা «মানাজের»নি PIN উংয়া
+msg_could_not_allocate_a_free	খালি ইউজারনেম কাইসা মাননা মানয়া
+msg_staff_name_required	সামুং তাংনাইনি মুং নাংও
+msg_username_required	ইউজারনেম নাংও
+msg_username_is_already_used_pick	ইউজারনেম "{login_id}" সুকাংনো সাউজাক — কুবুন কাইসা চংদি
+msg_not_allowed_to_manage_team	তেআম চালাইনানি অনুমতি কুরুই
+msg_cannot_create_or_assign_owner	ও নিয়ম বাই «মালিক» সুনামউই এবা রুউই মানয়া
+msg_cannot_give_a_job_above	নিনি সামুংনি সাকানি সামুং রুউই মানয়া
+msg_cannot_grant_screens_you_do	নিনি কুরুই সচরেএনরক রুউই মানয়া
+msg_cannot_grant_rights_you_do	নিনি কুরুই হকরক রুউই মানয়া
+msg_cannot_change_owner_this_way	ও নিয়ম বাই «মালিক» সুলাইউই মানয়া
+msg_only_the_owner_can_change_4	«মালিক» সিমি সে নিনি সামুংনি সাকানি সাবোবো সুলাইউই মান
+msg_staff_not_found	সামুং তাংনাই মানয়া
+msg_cannot_change_owner_permissions_this	ও নিয়ম বাই «মালিক»নি অনুমতি সুলাইউই মানয়া
+msg_staff_not_found_or_is	সামুং তাংনাই মানয়া এবা বো «মালিক»
+msg_cannot_change_owner_login_this	ও নিয়ম বাই «মালিক»নি লগইন সুলাইউই মানয়া
+msg_password_must_be_at_least	পাসওয়ার্ড 4 আখর হাইব উংনা নাংও
+msg_only_the_user_can_change	ইউজার নিজে সিমি সে বিনি পাসওয়ার্ড সুলাইউই মান
+msg_only_you_can_change_your	নুং সিমি সে নিনি PIN সুলাইউই মান
+msg_only_they_can_change_their	বোরক নিজে সিমি সে বোরকনি PIN সুলাইউই মান
+msg_cannot_deactivate_yourself	নিজেন বন্ধ খলাইউই মানয়া
+msg_table_is_already_in_use	মেজা সুকাংনো সাউউই তংও
+msg_table_is_not_running	মেজা চালু উংয়া
+msg_this_table_has_an_open_2	ও মেজাও খুলকজাক বিল তংও — পুইলা রাং রুমা সুইদি, আবনি উল মেজা খালি উংনাই
+msg_not_allowed_for_kitchen	চামুং নকনি বাগুই অনুমতি কুরুই
+msg_ticket_already_finished	টিকেট সুকাংনো জত উংখা
+msg_only_a_finished_ticket_can	জত উংজাক টিকেট সিমি সে কিফিলুই খুংউই মান
+msg_that_ticket_is_too_old	আব টিকেট কিফিলুই খুংনা বাগুই বেসি খুরাং
+msg_cannot_recall_this_ticket	ও টিকেট কিফিলুই খুংউই মানয়া
+msg_scheme_name_required	স্কিমনি মুং নাংও
+msg_party_name_required	পার্টিনি মুং নাংও
+msg_has_a_debtor_advance_balance	{name}নি দেনাদার/এডভান্স বেলেন্স তংও — সুকাকনানি পুইলা মিটাইদি এবা রাইতুবুদি
+msg_has_a_creditor_ap_balance	{name}নি পাওনাদার (AP) বেলেন্স তংও — সুকাকনানি পুইলা রুদি এবা রাইতুবুদি
+msg_not_allowed_to_collect_credit	করেদিত লানানি অনুমতি কুরুই
+msg_use_cash_upi_rail_or	«রাং», UPI/rail এবা «কারদ» সাদি
+msg_only_owner_manager_can_write	«মালিক»/«মানাজের» সিমি সে করেদিত রাইতুবুউই মান
+msg_nothing_to_write_off_balance	রাইতুবুনা মুংসাব কুরুই — বেলেন্স সুকাংনো খালি
+msg_write_off_needs_a_reason	রাইতুবুনানি বাগুই কাহাম নাংও
+msg_nothing_payable_for_this_party	ও পার্টিনি বাগুই রুনা মুংসাব কুরুই
+msg_only_owner_manager_can_write_2	«মালিক»/«মানাজের» সিমি সে রুনা রাং রাইতুবুউই মান
+msg_nothing_to_write_off	রাইতুবুনা মুংসাব কুরুই
+msg_only_the_owner_can_change_5	«মালিক» সিমি সে চংনানি লিস্টও বাহাই ইউনিট নুকজাক সুলাইউই মান
+msg_unknown_unit	সিনিয়া ইউনিট '{code}'
+msg_unit_code_and_name_required	ইউনিটনি কোড তেই মুং নাংও
+msg_is_a_currency_not_a	'{code}' রাংনি ইউনিট, মাপনি ইউনিট উংয়া — রাং ওজন এবা কালাইনি হাই খনোবো সুলাইয়া
+msg_need_two_different_unit_codes	ইউনিট কোড নুইসা কুবুন কুবুন নাংও
+msg_conversion_factor_must_be_0	সুলাইনানি ফেক্টর > 0 উংনা নাংও
+msg_unit_does_not_exist_add	'{code}' ইউনিট কুরুই — পুইলা ইউনিট তুবুদি
+msg_is_a_standard_unit_its	'{from_code}' স্ট্যান্ডার্ড ইউনিট — বিনি সুলাইমারক থিক তেই নিজে উংনাই। বিনি সাকাও কুবুন ইউনিট সুইদি (যেমন 1 বস্তা = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ন {to_code} ({b}) বাই জরা খলাইউই মানয়া — কুবুন কুবুন মাপনি রকম
+msg_that_would_make_a_loop	আব খে কাইসা ঘুরমা উংনাই — '{to_code}' সুকাংনো '{from_code}'ও কিফিলুই থাংও
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) ন {to_code} ({to_family})ও সুলাইউই মানয়া — কুবুন কুবুন মাপনি রকম
+msg_converted_quantity_is_too_large	সুলাইজাক পরিমান বেসি দাংগো
+msg_could_not_write_the_backup	{path}ও বাচকুপ সুইনা মানয়া: {e}
+msg_could_not_copy_the_backup	{path}ও বাচকুপ কপি খলাইনা মানয়া: {e}
+msg_no_backup_at	{path}ও বাচকুপ কুরুই
+msg_could_not_restore_the_books	কিফিলুই তুবুনা মানয়া — বিজাপরক সামুং খাইউই তংমান; তেইসা তরয় খাইদি
+msg_not_enough_stock_for_on_3	{name} নি বাগুই স্টক তংয়া: তংমানি {on_hand}, সুলাইনা বাগুই {qty} নাংও
+msg_is_damaged_pick_another_backup	{file} নষ্ট উংখা ({check}) — কুবুন বাচকুপ চংদি
+msg_is_another_app_s_backup	{file} কুবুন আপনি বাচকুপ, ও বিজাপরকনি উংয়া
+msg_was_made_by_a_newer	{file} কুতাল Khaynjo বাই সুনামজাক (স্কিমা {n}); ও বিল্ড স্কিমা {SCHEMA_VERSION} হাইব খুলকও
+msg_bad_counter_draft	কাউন্টারনি ড্রাফ্ট ভুল: {e}
+msg_no_open_counter_draft_with	আব id নি খুলকজাক কাউন্টার ড্রাফ্ট কুরুই
+msg_nothing_to_park_add_items	রমনা মুংসাব কুরুই — কার্টও আইটেম তুবুদি
+msg_that_counter_draft_is_no	আব কাউন্টার ড্রাফ্ট তাবুক খুলকজাক উংয়া
+msg_waitlist_entry_not_found_or	নাইসিঙনানি লিস্টনি নাম মানয়া এবা সুকাংনো আচুকজাক
+msg_waitlist_entry_not_found	নাইসিঙনানি লিস্টনি নাম মানয়া
+msg_only_unsent_lines_can_change	রহরজাকয়া লাইনরক সিমি সে চামুং নক সুলাইউই মান
+msg_no_open_order_on_that	আব মেজাও খুলকজাক অর্ডার কুরুই
+msg_no_open_bill	খুলকজাক বিল কুরুই
+msg_need_at_least_as_many	সমান বাগ খলাইনা বাগুই ফাইনাইরকনি হাইব আইটেম নাংও
+msg_assign_seat_numbers_on_at	পুইলা আইটেমনি গ্রুপ নুইসা হাইবও আচুকনানি নম্বর রুদি
+msg_no_items_in_that_category	আব কেটেগরিও আইটেম কুরুই
+msg_price_cannot_be_negative	দাম মাইনাস উঙুই মানলিয়া
+msg_give_a_percent_or_a	পারসেন্ট এবা থিক খাইজাক রাংনি জত রুদি
+msg_top_up_must_be_positive	টপ-আপ প্লাস উংনা নাংও
+msg_spend_must_be_positive	খরচ প্লাস উংনা নাংও
+msg_wallet_has_only	ওয়ালেটও {amount} সিমি সে তংও
+msg_voucher_code_required	ভাউচার কোড নাংও
+msg_voucher_amount_must_be_positive	ভাউচারনি রাং প্লাস উংনা নাংও
+msg_voucher_not_found	ভাউচার মানয়া
+msg_wrong_pin	PIN ভুল
+msg_is_already_clocked_in	{name} সুকাংনো সামুংও ফাইখা
+msg_is_not_clocked_in	{name} সামুংও ফাইয়া
+msg_add_at_least_one_line	লাইন কাইসা হাইব তুবুদি
+msg_purchase_order_not_found	কিননানি অর্ডার মানয়া
+msg_po_already_received_or_cancelled	কিননানি অর্ডার সুকাংনো মানখা এবা বাতিল উংখা
+msg_unknown_product	সিনিয়া প্রোডাক্ট {pid}
+msg_no_lines_to_transfer	মলনা লাইন কুরুই
+msg_bad_transfer_file	মলনানি ফাইল ভুল: {e}
+msg_bad_aggregator_file	এগ্রিগেটর ফাইল ভুল: {e}
+msg_at_most_dishes_at_a	কাইসা খরকও {GUEST_ORDER_MAX_ITEMS} চামুং হাইব
+msg_no_owner_on_books	বিজাপরকও মালিক কুরুই
+msg_that_dish_is_not_on	আব চামুং ফাইনাইনি মেনুও তংয়া — মুংসাব তুবুয়া
+msg_type_a_message_first	পুইলা খবর সুইদি
+msg_channel_must_be_sms_or	চেনেল sms এবা whatsapp উংনা নাংও
+msg_is_not_a_quantity	"{value}" পরিমান উংয়া
+msg_must_be_more_than_0	"{value}" 0 নি বেসি উংনা নাংও
+msg_write_as_item_quantity_e	"{part}" ন আইটেম=পরিমান হাই সুইদি, যেমন মাই=0.2
+msg_reorder_level_can_t_be	তেইসা অর্ডারনি লেভেল মাইনাস উঙুই মানলিয়া
+msg_missing_kot_id	KOT id কুরুই
+msg_unknown_kot	সিনিয়া KOT: {id}
+msg_use_numbers_like_1_to	1 নি 20 হাই নম্বর সাদি
+msg_add_at_most_200_tables	কাইসা খরকও 200 মেজা হাইব তুবুদি
+msg_stock_move_missing_id	stock.move ও id কুরুই
+msg_stock_ran_out_while_charging	{product_id} নি দাম লানাও স্টক জত উংখা
+msg_read	পরিনা {path}: {e}
+msg_write	সুইনা {path}: {e}
+msg_only_the_owner_can_export	«মালিক» সিমি সে দুকান ন টেম্পলেট হাই এক্সপোর্ট খলাইউই মান
+msg_is_not_empty	{path} খালি উংয়া
+msg_scheme_names_an_item_that	স্কিম {scheme} মেনুও তাবুক তংয়া আইটেম কাইসানি মুং লাও
+msg_no_usable_template_json_in	{path}ও সাউনা মানমানি template.json কুরুই: {e}
+msg_tax_rate_must_be_between_2	টেক্স রেট {name}: 0% তেই 100% নি বিসিঙও উংনা নাংও
+msg_recipe_names_not_in_this	{dish}: রেসিপি {item} নি মুং লাও — ও টেম্পলেটও কুরুই
+msg_scheme_no_item_named	স্কিম {scheme}: {name} মুংনি আইটেম কুরুই
+msg_shop_logo	দুকাননি লোগো: {e}
+msg_unknown_staff_role	সিনিয়া সামুং তাংনাইনি রোল '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json ও সিনিয়া kot_slip '{other}'
+msg_write_thumb	কিসিসা ছবি সুইনা: {e}
+msg_type_the_amount_first	পুইলা রাংনি জত সুইদি
+msg_only_one_way_can_be	নিয়ম কাইসা সিমি সে খালি তনুই মান (বাকি বো লাও)
+msg_each_way_needs_an_amount	নিয়ম কাইসা কাইসানি শূন্য নি বেসি রাং নাংও
+msg_the_other_ways_already_cover	কুবুন নিয়মরক সুকাংনো রাংনি জত পুরা খাইখা — খালি নিয়ম সুকাকদি
+msg_the_ways_add_up_to	নিয়মরকনি জত {:.2}, {:.2} উংয়া
 msg_no_table_named	“{name}” মুংনি মেজা কুরুই
 msg_cancelled_no_slip	{item} বাতিল খাইজাক — «চানানোক» স্ক্রিনও তংও; KOT অটো-প্রিন্ট ওফ, আবনি বাগুই বাতিলনি স্লিপ কুরুই
 msg_cancelled_slip	{item} বাতিল খাইজাক — চানানোক বাতিলনি স্লিপ মাননাই

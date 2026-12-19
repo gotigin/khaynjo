@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — na ka bynta ki slip kamra shet kha
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} ka donkam ia ka queue CUPS raw lane pyndonkam ia host:9100
 msg_set_your_price_then_add	{name} — buh ia ka dor jong phi, nangta «Pyndap ia ka tiar»
 msg_did_not_take_the_whole	{what} kam shim ia ka slip baroh
+msg_empty_file	Ka file ka khlem ei ei
+msg_unknown_guest_list	Ym tip ia ka thup briew jong ki nongwan '{other}'
+msg_party_not_found	Ym lah ban shem ia ka party
+msg_unknown_menu_template	Ym tip ia ka template menu '{template_id}'
+msg_csv_must_be_utf_8	Ka CSV ka dei ban long ka text UTF-8
+msg_unknown_bank_movement	Ym tip ia kane ka jingkylla ha ka bank
+msg_branch_not_found	Ym lah ban shem ia ka branch
+msg_only_owner_or_admin_can	Tang u Trai lane u Admin uba lah ban pynkhuid ia ka jingpyrkhing
+msg_that_item_is_no_longer	Kata ka tiar kam don shuh ha «Ki tiar»
+msg_private_code_must_be_digits	Ka code kyrpang ka dei ban don {PRIVATE_CODE_LEN} tylli ki dak
+msg_private_code_must_be_digits_2	Ka code kyrpang ka dei ban don tang ki dak
+msg_unsupported_catalogue_index_schema_want	Ym lah ban pyndonkam ia ka schema {n} jong ka index catalogue (donkam {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Ym lah ban pyndonkam ia ka schema {n} jong ka manifest catalogue (donkam {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Ka manifest catalogue kam don id
+msg_catalogue_manifest_missing_title	Ka manifest catalogue kam don kyrteng
+msg_template_id_required	Donkam ka id jong ka template
+msg_unsafe_catalogue_path	Ka lynti catalogue kaba ym shngain '{rel}'
+msg_download_state	ka jinglong download: {e}
+msg_checksum_mismatch	Ka checksum kam iadei: {rel}
+msg_unsupported_items_index_schema_want	Ym lah ban pyndonkam ia ka schema {n} jong ka index ki tiar (donkam {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Ki pack ha ka shelf ki long tang na ka bynta baroh
+msg_stub_template	template shipor: {e}
+msg_catalogue_manifest_missing_template	Ka manifest catalogue kam don template
+msg_template_checksum_mismatch	Ka checksum jong ka template kam iadei
+msg_no_template_json_in	Ym don template.json ha {path}
+msg_currency_scale_overflow	Ka jingkhein pisa ka la palat ia ka jingkhein ba lah
+msg_amount_overflow	Ka jingbun pisa ka la palat ia ka jingkhein ba lah
+msg_money_overflow	Ka pisa ka la palat ia ka jingkhein ba lah
+msg_bad_modifier_price_for	Ka dor jong ka jingbuhkhmat ka bakla na ka bynta '{name}'
+msg_modifier_price_cannot_be_negative	Ka dor jong ka jingbuhkhmat kam lah ban duna ia ka 0
+msg_option_group_needs_a_name	Ka kynhun jingjied ka donkam kyrteng (kum Size*: Small=199 lane Toppings+3: …)
+msg_bad_max_after_in_use	Ka jingbun tam hadien + ka bakla ha '{raw}' — pyndonkam Toppings+3:
+msg_add_on_max_is_at	Ki jingbuhkhmat ki lah haduh 20 tylli tam
+msg_bad_schedule_price_in	Ka dor kum ka por ka bakla ha '{part}'
+msg_schedule_price_cannot_be_negative	Ka dor kum ka por kam lah ban duna ia ka 0
+msg_schedule_window_needs_a_time	Ka jaka por ka donkam ka jingsdang bad jingkut por
+msg_schedule_needs_hh_mm_hh	Ka por ka donkam HH:MM-HH:MM ha '{part}'
+msg_time_range_needs_hh_mm	Ka jingsdang bad jingkut por ka donkam HH:MM-HH:MM, hynrei la ioh '{s}'
+msg_bad_time_want_hh_mm	Ka por ka bakla '{s}' (donkam HH:MM)
+msg_bad_day	Ka sngi ka bakla '{a}'
+msg_not_a_branch_snapshot	Kam dei ka snapshot jong ka branch: {e}
+msg_not_a_plain_http_s	kam dei ka address http(s) kaba shimpli
+msg_a_development_build_talks_only	ka build jong ka jingpynkhreh ka kren tang bad kane ka computer lane ka LAN, ym bad {host}
+msg_a_release_build_talks_to	ka build ba la pyllait ka kren bad ka production tang lyngba https
+msg_a_release_build_never_talks	ka build ba la pyllait ym kren ei ei bad ka address local lane LAN ({host})
+msg_type_a_range_like_d1	Thoh ia ka jingsdang bad jingkut kum D1-D20
+msg_quantity_required	Donkam ka jingbun
+msg_quantity_must_be_a_number	Ka jingbun ka dei ban long ka number
+msg_amount_required	Donkam ka jingbun pisa
+msg_invalid_amount	Ka jingbun pisa ka bakla
+msg_too_many_decimal_places	Ki dak hadien ka point ki bun palat
+msg_invalid_percent	Ka percent ka bakla
+msg_percent_must_be_between_0	Ka percent ka dei ban long hapdeng 0 bad 100
+msg_this_template_is_for_not	Kane ka template ka dei na ka bynta {app}, ym na ka bynta Khaynjo
+msg_this_template_needs_a_newer	Kane ka template ka donkam ia ka Khaynjo kaba thymmai — pynthymmai shwa ia ka app
+msg_windows_did_not_allow_it	Ka Windows kam ailad (la shun ia ka jingkylli admin)
+msg_the_firewall_rule_was_not	Ym la buh ia ka aiñ firewall — kylli ia uta uba pyndonkam ia ka account admin jong kane ka PC
+msg_no_admin_prompt_on_this	Ym don jingkylli admin ha kane ka computer (pkexec: {e}) — plie TCP {DEFAULT_PORT} bad UDP {DISCOVERY_PORT} ha ka firewall jong ka
+msg_the_firewall_still_blocks_tcp	Ka firewall ka dang khang ia TCP {DEFAULT_PORT} — plie ia ka ha ki jingpynbeit firewall
+msg_could_not_free_port_for	Ym lah ban pyllait ia ka port {DEFAULT_PORT} na ka bynta kane ka dukan — sdang biang ia ka app
+msg_shop_lan_is_starting_tap	Ka LAN jong ka dukan ka dang sdang — nion biang ia «Ailad ia ki till ba kham bun»
+msg_port_is_busy_close_the	Ka port {DEFAULT_PORT} ka dang trei — khang ia kawei pat ka app dukan ha kane ka computer, nangta «Ailad ia ki till ba kham bun» biang ({e})
+msg_every_sent_dish_is_skipped	Ia kawei pa kawei ka dish ba la phah la lyndet — nion «Ha ka jingpynmih» ha kito ban pynmih biang
+msg_missing_kot_id_send_a	Ym don id KOT — phah shwa ia ka KOT, nangta pynmih biang
+msg_kot_has_no_dishes_to	Ka KOT {kot_no} kam don jingbam ban pynmih
+msg_not_allowed_to_reprint_kitchen	Ym shah ban pynmih biang na ka bynta ka kamra bam: {name}
+msg_no_cancelled_dishes_on_this	Ym don jingbam ba la pynsangeh ha kane ka jingpan
+msg_not_allowed_to_print_kitchen	Ym shah ban pynmih na ka bynta ka kamra bam: {name}
+msg_connection_closed_before_the_request	ka jingpyniasoh ka la khang shwa ba ka jingkylli ka dep
+msg_customer_not_found_pick_an	Ym lah ban shem ia u nongthied — jied ia ka party kaba la don
+msg_customer_required	Donkam u nongthied
+msg_bad_pay_method	ka rukom siew ka bakla
+msg_table_not_found_2	ym lah ban shem ia ka miej
+msg_needs_a_customer	{what} ka donkam ia u nongthied
+msg_multi_tender_sale_must_use	Ka jingdie ba siew da bun rukom ka dei ban pyndonkam ia ka rukom siew ba la phiah
+msg_amount_does_not_fit_in	Ka jingbun pisa {value} kam lah ban sah ha ka integer 64-bit (overflow)
+msg_expected_a_whole_number_got	La kwah ia ka number ba pura, hynrei la ioh {value}
+msg_could_not_build_bill_image	ym lah ban pynlong ia ka dur jong ka bill
+msg_these_books_were_written_by	Kine ki kot la thoh da ka Khaynjo kaba kham thymmai (schema {from}). Buh ia kata ka version ban plie ia ki — kane ka build ka plie tang ia ka schema {SCHEMA_VERSION} bad kiba kham rim. Ki file jong phi ym la pynkylla.
+msg_could_not_check_the_books	Ym lah ban peit ia ki kot: {e}
+msg_these_books_are_damaged_restore	Kine ki kot ki la jot ({check}). Pynphai biang ia ka backup na Ki jingpynbeit → «Ka jingpynkylla bad pynphai biang» (lane copy ia ka .sqlite3 kaba bha sha ka folder backups). Ka file ym la pynthymmai.
+msg_owner_pin_is_already_set	Ka PIN jong u Trai la buh lypa
+msg_pin_must_be_4_12	Ka PIN ka dei ban long 4–12 tylli ki dak
+msg_owner_account_missing	Ym don ka account jong u Trai
+msg_no_pin_reset_is_pending	Ym don jingpynkylla PIN kaba dang ap
+msg_choose_a_pin_other_than	Jied ia ka PIN kaba pher na 0000
+msg_pairing_code_missing	ym don ka code pyniasoh
+msg_server_address_required	Donkam ka address jong ka server
+msg_server_id_missing	ym don ka id jong ka server
+msg_opening_credit_is_only_during	Ka jingkhein ba sdang ka lah tang haba dang pynbeit
+msg_only_the_owner_can_seed	Tang u Trai uba lah ban buh ia ka jingkhein ba sdang
+msg_opening_balance_must_be_0	Ka balance ba sdang ka dei ban long > 0
+msg_table_name_required	Donkam ka kyrteng jong ka miej
+msg_a_table_named_already_exists	Ka miej ba kyrteng {name} ka la don lypa
+msg_this_table_has_an_open	Kane ka miej ka don ka jingpan ba dang plie — pynmih bill, pynkylla jaka lane pyllait shwa ia ka
+msg_product_not_found	Ym lah ban shem ia ka tiar
+msg_no_printer_for_that_place	Ym don printer na ka bynta kata ka jaka — buh ia kawei ha ka tiar dukan
+msg_kitchen_no_station_does_not	«Ka kamra bam (kam don steshon)» kam pynmih
+msg_enter_at_least_one_payment	Thoh ym duna ia kawei ka jingbun pisa ba siew
+msg_do_not_nest_mixed_pay	Wat buh ia ka jingsiew ba iasnoh hapoh ka jingsiew ba iasnoh
+msg_use_cash_upi_card_and	Pyndonkam Ka pisa, UPI, Kad, bad/lane Ha ka jingkhein
+msg_each_tender_can_appear_only	Man la ka rukom siew ka lah ban paw tang shisien
+msg_pick_a_customer_for_the	Jied ia u nongthied na ka bynta ka bynta «Ha ka jingkhein»
+msg_payment_parts_must_equal_bill	Ki bynta jingsiew ({sum}) ki dei ban iaryngkat bad ka bill ({charged})
+msg_a_0_bill_needs_one	Ka bill ₹0 ka donkam kawei ka rukom siew ba ₹0
+msg_each_payment_amount_must_be	Man la ka jingbun pisa ba siew ka dei ban long > 0
+msg_expense_must_be_0	Ka jingsep ka dei ban long > 0
+msg_not_allowed_to_log_expenses	Ym shah ban thoh ia ki jingsep
+msg_say_how_the_expense_was	Ong kumno la siew ia ka jingsep
+msg_payment_parts_must_equal_the	Ki bynta jingsiew ({sum}) ki dei ban iaryngkat bad ka jingsep ({amount_paise})
+msg_each_part_must_be_0	Man la ka bynta ka dei ban long > 0, ba la siew da ka pisa, bank, UPI/rail, lane kad
+msg_amount_must_be_0	Ka jingbun pisa ka dei ban long > 0
+msg_not_allowed_to_post_bank	Ym shah ban thoh ia ki jingkylla ha ka bank
+msg_bank_movement_not_found	Ym lah ban shem ia ka jingkylla ha ka bank
+msg_unknown_language	Ym tip ia ka ktien
+msg_unknown_country_code	Ym tip ia ka code ri "{code}"
+msg_tax_rate_name_required	Donkam ka kyrteng jong ka rate khajna
+msg_tax_rate_must_be_between	Ka rate khajna ka dei ban long hapdeng 0% bad 100%
+msg_tax_rate_not_found	Ym lah ban shem ia ka rate khajna
+msg_no_tax_rate_named_type	Ym don rate khajna ba kyrteng "{typed}" — thoh ia ka kyrteng lane ka percent
+msg_tax_must_be_between_0	Ka % khajna ka dei ban long hapdeng 0 bad 100
+msg_only_the_owner_can_change	Tang u Trai uba lah ban pynkylla ia ki till ba kham bun
+msg_only_the_owner_can_change_2	Tang u Trai uba lah ban pynkylla ia ki jingdie ba dor 0
+msg_period_must_be_1_90	Ka por ka dei ban long 1–90 sngi
+msg_show_between_1_and_100	Pyni hapdeng 1 bad 100 tylli ki tiar
+msg_use_jpg_jpeg_png_or	Pyndonkam jpg, jpeg, png, lane webp (la buh kum WebP)
+msg_business_name_required	Donkam ka kyrteng jong ka kam
+msg_active_branch_missing	Ym don ka branch kaba dang trei
+msg_branch_name_required	Donkam ka kyrteng jong ka branch
+msg_branch_name_already_used	Ka kyrteng branch la pyndonkam lypa
+msg_category_not_found	Ym lah ban shem ia ka category
+msg_category_name_required	Donkam ka kyrteng jong ka category
+msg_station_name_required	Donkam ka kyrteng jong ka steshon
+msg_a_kitchen_station_named_already	Ka steshon kamra bam ba kyrteng {name} ka la don lypa
+msg_station_required	Donkam ka steshon
+msg_stock_change_must_not_be	Ka jingkylla stok kam lah ban long 0
+msg_not_enough_stock_for_on	Ym biang ka stok na ka bynta {item}: don {on_hand} ha kti
+msg_purchase_needs_at_least_one	Ka jingthied ka donkam ym duna ia kawei ka tiar
+msg_on_account_purchase_needs_a	Ka jingthied ha ka jingkhein ka donkam ia ka party nongai
+msg_supplier_party_not_found	Ym lah ban shem ia ka party nongai
+msg_purchase_quantity_must_be_0	Ka jingbun jingthied ka dei ban long > 0
+msg_unit_cost_cannot_be_negative	Ka dor man la ka unit kam lah ban duna ia ka 0
+msg_product_not_found_2	Ym lah ban shem ia ka tiar: {product_id}
+msg_type_delete_cloud_to_wipe	Thoh DELETE CLOUD ban pyndam noh ruh ia ka backup ha ka cloud
+msg_snapshot_has_no_branch_id	Ka snapshot kam don id branch
+msg_that_snapshot_is_from_this	Kata ka snapshot ka mih na ka branch hi jong kane ka tiar
+msg_type_the_variants_e_g	Thoh ia ki jait, kum Half=120, Full=200
+msg_note_text_required	Donkam ka text jong ka jingthoh
+msg_use_jpg_jpeg_png_or_2	Pyndonkam jpg, jpeg, png, lane webp
+msg_use_pdf_or_txt	Pyndonkam pdf lane txt
+msg_unknown_attachment_entity	Ym tip ia kaei kaba la snoh ia ka attachment
+msg_no_file_on_this_attachment	Ym don file ha kane ka attachment
+msg_credit_limit_exceeded_outstanding_limit	La palat ia ka jingkhein ba lah: dang khein {owed} / jingkhein ba lah {limit} (paise)
+msg_not_enough_stock_for_on_2	Ym biang ka stok na ka bynta {item}: don {on_hand} ha kti, {qty} ha ka bill
+msg_voucher_balance_changed_clear_redeem	Ka balance voucher ka la kylla — pynkhuid ia ka jingpyndonkam voucher bad pyrshang biang
+msg_split_parts_must_equal_bill	Ki bynta ba la phiah ({sum}) ki dei ban iaryngkat bad ka bill ({total_paise})
+msg_amend_reason_required	Donkam ka daw ban pynkylla
+msg_only_completed_sales_can_be	Tang ki jingdie ba la dep ki lah ban pynkylla
+msg_sale_not_found_or_not	Ym lah ban shem ia ka jingdie lane ym lah ban pynkylla ia ka
+msg_not_allowed_to_void	Ym shah ban pynsangeh
+msg_void_reason_required	Donkam ka daw ban pynsangeh
+msg_sale_not_found_or_already	Ym lah ban shem ia ka jingdie lane la pynsangeh lypa
+msg_not_allowed_to_undo	Ym shah ban pynkylla phai
+msg_sale_already_voided	Ka jingdie la pynsangeh lypa
+msg_too_late_to_undo_void	La jngai palat ban pynkylla phai — pynsangeh ia ka jingdie na «Ka kot sngi»
+msg_only_the_seller_can_undo	Tang uta uba la die uba lah ban pynkylla phai ia kane ka jingdie
+msg_not_allowed_to_refund	Ym shah ban pynphai pisa
+msg_refund_reason_required	Donkam ka daw ban pynphai pisa
+msg_sale_not_found_or_not_2	Ym lah ban shem ia ka jingdie lane ym lah ban pynphai pisa
+msg_only_the_owner_can_forget	Tang u Trai uba lah ban klet ia ka tiar ba la pyniasoh
+msg_only_the_owner_can_change_3	Tang u Trai uba lah ban pynkylla ia ka code pyniasoh
+msg_the_two_pins_do_not	Ki ar tylli ki PIN kim iadei
+msg_emergency_pin_must_be_4	Ka PIN jingeh ka dei ban long 4–12 tylli ki dak
+msg_choose_a_pin_that_is	Jied ia ka PIN kaba ym dei ka PIN plie jong ei ei ruh (lang bad ka jong phi)
+msg_choose_a_pin_that_is_2	Jied ia ka PIN kaba ym dei ka ktien rieh rung jong ei ei ruh
+msg_emergency_server_login_needs_a	Ka jingrung jingeh sha ka server ka donkam ka kyrteng nongpyndonkam lane ka email
+msg_the_two_passwords_do_not	Ki ar tylli ki ktien rieh kim iadei
+msg_emergency_server_password_must_be	Ka ktien rieh jingeh jong ka server ka dei ban don ym duna ia 6 tylli ki dak
+msg_choose_a_password_that_is	Jied ia ka ktien rieh kaba ym dei ka ktien rieh rung jong ei ei ruh
+msg_choose_a_password_that_is_2	Jied ia ka ktien rieh kaba ym dei ka PIN plie jong ei ei ruh
+msg_choose_a_username_that_is	Jied ia ka kyrteng nongpyndonkam kaba ym dei ka jingrung jong ei ei u nongtrei
+msg_choose_a_username_that_is_2	Jied ia ka kyrteng nongpyndonkam kaba ym dei ka email cloud ba phi pyndonkam man ka sngi
+msg_pick_staff_not_owner_for	Jied «Ki nongtrei», ym «U trai», na ka bynta kane ka lynti plie
+msg_owner_admin_or_manager_pin	Donkam ka PIN jong u Trai, u Admin, lane u Nongpyniaid ban mynjur ia kane
+msg_that_pin_is_not_an	Kata ka PIN kam dei ka PIN jong u Trai, u Admin, lane u Nongpyniaid
+msg_could_not_allocate_a_free	Ym lah ban ai ia ka kyrteng nongpyndonkam kaba khlem pyndonkam
+msg_staff_name_required	Donkam ka kyrteng jong u nongtrei
+msg_username_required	Donkam ka kyrteng nongpyndonkam
+msg_username_is_already_used_pick	Ka kyrteng nongpyndonkam "{login_id}" la pyndonkam lypa — jied kawei pat
+msg_not_allowed_to_manage_team	Ym shah ban synshar ia ka kynhun
+msg_cannot_create_or_assign_owner	Ym lah ban pynlong lane buh ia u Trai ha kane ka rukom
+msg_cannot_give_a_job_above	Ym lah ban ai ia ka kam kaba kham jrong ban ia ka jong phi
+msg_cannot_grant_screens_you_do	Ym lah ban ai ia ki screen kiba phim don
+msg_cannot_grant_rights_you_do	Ym lah ban ai ia ki hok kiba phim don
+msg_cannot_change_owner_this_way	Ym lah ban pynkylla ia u Trai ha kane ka rukom
+msg_only_the_owner_can_change_4	Tang u Trai uba lah ban pynkylla ia uwei uba don ka kam kaba kham jrong ban ia ka jong phi
+msg_staff_not_found	Ym lah ban shem ia u nongtrei
+msg_cannot_change_owner_permissions_this	Ym lah ban pynkylla ia ki jingbit jong u Trai ha kane ka rukom
+msg_staff_not_found_or_is	Ym lah ban shem ia u nongtrei lane u dei u Trai
+msg_cannot_change_owner_login_this	Ym lah ban pynkylla ia ka jingrung jong u Trai ha kane ka rukom
+msg_password_must_be_at_least	Ka ktien rieh ka dei ban don ym duna ia 4 tylli ki dak
+msg_only_the_user_can_change	Tang u nongpyndonkam hi uba lah ban pynkylla ia la ka ktien rieh
+msg_only_you_can_change_your	Tang phi hi ba lah ban pynkylla ia ka PIN jong phi
+msg_only_they_can_change_their	Tang ki hi ba lah ban pynkylla ia la ka PIN
+msg_cannot_deactivate_yourself	Ym lah ban pynsangeh ia lade hi
+msg_table_is_already_in_use	Ka miej la pyndonkam lypa
+msg_table_is_not_running	Ka miej kam dang trei
+msg_this_table_has_an_open_2	Kane ka miej ka don ka bill ba dang plie — thoh shwa ia ka jingsiew, nangta ka sa pyllait
+msg_not_allowed_for_kitchen	Ym shah na ka bynta ka kamra bam
+msg_ticket_already_finished	Ka ticket la dep lypa
+msg_only_a_finished_ticket_can	Tang ka ticket ba la dep ka lah ban pynphai biang
+msg_that_ticket_is_too_old	Kata ka ticket ka la rim palat ban pynphai biang
+msg_cannot_recall_this_ticket	Ym lah ban pynphai biang ia kane ka ticket
+msg_scheme_name_required	Donkam ka kyrteng jong ka scheme
+msg_party_name_required	Donkam ka kyrteng jong ka party
+msg_has_a_debtor_advance_balance	{name} ka don ka balance dienjat/advance — pynbeit lane write off shwa ban pyndam
+msg_has_a_creditor_ap_balance	{name} ka don ka balance creditor (AP) — siew lane write off shwa ban pyndam
+msg_not_allowed_to_collect_credit	Ym shah ban lum ia ka pisa jingkhein
+msg_use_cash_upi_rail_or	Pyndonkam Ka pisa, UPI/rail, lane Kad
+msg_only_owner_manager_can_write	Tang u Trai/Nongpyniaid uba lah ban write off ia ka jingkhein
+msg_nothing_to_write_off_balance	Ym don ei ei ban write off — ka balance ka la khuid lypa
+msg_write_off_needs_a_reason	Ka write-off ka donkam ka daw
+msg_nothing_payable_for_this_party	Ym don ei ei ban siew na ka bynta kane ka party
+msg_only_owner_manager_can_write_2	Tang u Trai/Nongpyniaid uba lah ban write off ia ki jingdien ban siew
+msg_nothing_to_write_off	Ym don ei ei ban write off
+msg_only_the_owner_can_change_5	Tang u Trai uba lah ban pynkylla ia ki unit kiba paw ha ki thup jingjied
+msg_unknown_unit	Ym tip ia ka unit '{code}'
+msg_unit_code_and_name_required	Donkam ka code bad ka kyrteng jong ka unit
+msg_is_a_currency_not_a	'{code}' ka dei ka pisa, ym ka unit jingthew — ka pisa ym pynkylla kum ka jingkhia lane ka jingjrong
+msg_need_two_different_unit_codes	Donkam ar tylli ki code unit kiba pher
+msg_conversion_factor_must_be_0	Ka factor jingpynkylla ka dei ban long > 0
+msg_unit_does_not_exist_add	Ka unit '{code}' kam don — buh shwa ia ka unit
+msg_is_a_standard_unit_its	'{from_code}' ka dei ka unit standard — ki jingpynkylla jong ka ki long kiba thikna bad hi dalade. Pynshisha ia kawei pat ka unit (kum 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	Ym lah ban pyniasoh ia {from_code} ({a}) bad {to_code} ({b}) — ki jait jingthew kiba pher
+msg_that_would_make_a_loop	Kata kan pynlong ka jingkyrwoh — '{to_code}' ka la iaid phai lypa sha '{from_code}'
+msg_cannot_convert_to_different_kinds	Ym lah ban pynkylla ia {from_code} ({from_family}) sha {to_code} ({to_family}) — ki jait jingthew kiba pher
+msg_converted_quantity_is_too_large	Ka jingbun ba la pynkylla ka heh palat
+msg_could_not_write_the_backup	Ym lah ban thoh ia ka backup sha {path}: {e}
+msg_could_not_copy_the_backup	Ym lah ban copy ia ka backup sha {path}: {e}
+msg_no_backup_at	Ym don backup ha {path}
+msg_could_not_restore_the_books	Ym lah ban pynphai biang — ki kot ki dang trei; pyrshang biang
+msg_not_enough_stock_for_on_3	Ym biang ka stok na ka bynta {name}: don {on_hand} ha kti, ka jingpynkylla ka donkam {qty}
+msg_is_damaged_pick_another_backup	{file} ka la jot ({check}) — jied kawei pat ka backup
+msg_is_another_app_s_backup	{file} ka dei ka backup jong kawei pat ka app, ym jong kine ki kot
+msg_was_made_by_a_newer	{file} la pynlong da ka Khaynjo kaba kham thymmai (schema {n}); kane ka build ka plie haduh ka schema {SCHEMA_VERSION}
+msg_bad_counter_draft	Ka draft counter ka bakla: {e}
+msg_no_open_counter_draft_with	Ym don draft counter ba plie bad kata ka id
+msg_nothing_to_park_add_items	Ym don ei ei ban buh kum ka draft — pynrung ia ki tiar ha ka kali
+msg_that_counter_draft_is_no	Kata ka draft counter kam plie shuh
+msg_waitlist_entry_not_found_or	Ym lah ban shem ia ka jingthoh ha ka thup ap lane la ai jaka shong lypa
+msg_waitlist_entry_not_found	Ym lah ban shem ia ka jingthoh ha ka thup ap
+msg_only_unsent_lines_can_change	Tang ki line kiba ym pat phah ki lah ban pynkylla ia ka kamra bam
+msg_no_open_order_on_that	Ym don jingpan ba plie ha kata ka miej
+msg_no_open_bill	Ym don bill ba plie
+msg_need_at_least_as_many	Ban phiah kumjuh, donkam ki tiar ym duna ia ka jingbun ki nongwan
+msg_assign_seat_numbers_on_at	Ai shwa ia ki number jaka shong ha ym duna ia ar kynhun ki tiar
+msg_no_items_in_that_category	Ym don tiar ha kata ka category
+msg_price_cannot_be_negative	Ka dor kam lah ban duna ia ka 0
+msg_give_a_percent_or_a	Ai ia ka percent lane ka jingbun pisa ba thikna
+msg_top_up_must_be_positive	Ka jingpynbiang ka dei ban kham heh ia ka 0
+msg_spend_must_be_positive	Ka jingsep ka dei ban kham heh ia ka 0
+msg_wallet_has_only	Ka wallet ka don tang {amount}
+msg_voucher_code_required	Donkam ka code voucher
+msg_voucher_amount_must_be_positive	Ka jingbun pisa voucher ka dei ban kham heh ia ka 0
+msg_voucher_not_found	Ym lah ban shem ia ka voucher
+msg_wrong_pin	Ka PIN ka bakla
+msg_is_already_clocked_in	{name} la thoh lypa ba la wan sha ka kam
+msg_is_not_clocked_in	{name} ym pat thoh ba la wan sha ka kam
+msg_add_at_least_one_line	Pynrung ym duna ia kawei ka line
+msg_purchase_order_not_found	Ym lah ban shem ia ka purchase order
+msg_po_already_received_or_cancelled	Ka PO la ioh lypa lane la pynsangeh
+msg_unknown_product	Ym tip ia ka tiar {pid}
+msg_no_lines_to_transfer	Ym don line ban pynkylla jaka
+msg_bad_transfer_file	Ka file pynkylla jaka ka bakla: {e}
+msg_bad_aggregator_file	Ka file aggregator ka bakla: {e}
+msg_at_most_dishes_at_a	Haduh {GUEST_ORDER_MAX_ITEMS} tylli ki jingbam shisien
+msg_no_owner_on_books	Ym don u Trai ha ki kot
+msg_that_dish_is_not_on	Kata ka jingbam kam don ha ka menu jong ki nongwan — ym la buh ei ei
+msg_type_a_message_first	Thoh shwa ia ka jingpathai
+msg_channel_must_be_sms_or	Ka channel ka dei ban long sms lane whatsapp
+msg_is_not_a_quantity	"{value}" kam dei ka jingbun
+msg_must_be_more_than_0	"{value}" ka dei ban kham heh ia ka 0
+msg_write_as_item_quantity_e	Thoh ia "{part}" kum Tiar=jingbun, kum Rice=0.2
+msg_reorder_level_can_t_be	Ka kyrdan thied biang kam lah ban duna ia ka 0
+msg_missing_kot_id	Ym don id KOT
+msg_unknown_kot	Ym tip ia ka KOT: {id}
+msg_use_numbers_like_1_to	Pyndonkam ki number kum 1 haduh 20
+msg_add_at_most_200_tables	Pynrung haduh 200 tylli ki miej shisien
+msg_stock_move_missing_id	stock.move kam don id
+msg_stock_ran_out_while_charging	Ka stok ka la kut haba dang khein ia {product_id}
+msg_read	Pule {path}: {e}
+msg_write	Thoh {path}: {e}
+msg_only_the_owner_can_export	Tang u Trai uba lah ban export ia ka dukan kum ka template
+msg_is_not_empty	{path} kam dei kaba khlem ei ei
+msg_scheme_names_an_item_that	Ka scheme {scheme} ka kdew ia ka tiar kaba kam don shuh ha ka menu
+msg_no_usable_template_json_in	Ym don template.json kaba lah ban pyndonkam ha {path}: {e}
+msg_tax_rate_must_be_between_2	Ka rate khajna {name}: ka dei ban long hapdeng 0% bad 100%
+msg_recipe_names_not_in_this	{dish}: ka recipe ka kdew ia {item} — kam don ha kane ka template
+msg_scheme_no_item_named	Ka scheme {scheme}: ym don tiar ba kyrteng {name}
+msg_shop_logo	Ka logo jong ka dukan: {e}
+msg_unknown_staff_role	Ym tip ia ka kam nongtrei '{role}'
+msg_unknown_kot_slip_in_shop	Ym tip ia ka kot_slip '{other}' ha shop_defaults.json
+msg_write_thumb	Thoh ia ka dur rit: {e}
+msg_type_the_amount_first	Thoh shwa ia ka jingbun pisa
+msg_only_one_way_can_be	Tang kawei ka rukom ka lah ban sah khlem thoh (ka shim ia kaba sah)
+msg_each_way_needs_an_amount	Man la ka rukom ka donkam ka jingbun pisa kaba kham heh ia ka 0
+msg_the_other_ways_already_cover	Kiwei pat ki rukom ki la biang lypa ia ka jingbun pisa — weng noh ia kata kaba khlem thoh
+msg_the_ways_add_up_to	Ki rukom ki iasnoh lang {:.2}, ym {:.2}
 msg_no_table_named	Ym don miej bam kaba kyrteng "{name}"
 msg_cancelled_no_slip	La pynsangeh ia {item} — ka paw ha ka skrin jong «Ka kamra shet»; ka jingpynmih KOT da lade ka la khang, namarkata ym don ka slip pynsangeh
 msg_cancelled_slip	La pynsangeh ia {item} — ka kamra shet kan ioh ia ka slip pynsangeh

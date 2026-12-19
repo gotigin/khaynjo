@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — kumatikiti ekhitshi khetha idilesi
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} ifuna umgca we-CUPS raw okanye sebenzisa host:9100
 msg_set_your_price_then_add	{name} — seta ixabiso lakho, emva koko “Yongeza into”
 msg_did_not_take_the_whole	{what} ayamkelanga itikiti lonke
+msg_empty_file	Ifayile ayinanto
+msg_unknown_guest_list	Uluhlu lweendwendwe olungaziwayo “{other}”
+msg_party_not_found	Iqabane alifumanekanga
+msg_unknown_menu_template	Itemplate yoluhlu engaziwayo “{template_id}”
+msg_csv_must_be_utf_8	I-CSV mayibe ngumbhalo we-UTF-8
+msg_unknown_bank_movement	Intshukumo yebhanki engaziwayo
+msg_branch_not_found	Isebe alifumanekanga
+msg_only_owner_or_admin_can	Ngumnini okanye uMlawuli kuphela onokucima imbali
+msg_that_item_is_no_longer	Eso sinto asisekho ku-«Izinto»
+msg_private_code_must_be_digits	Ikhowudi yabucala mayibe ngamanani angama-{PRIVATE_CODE_LEN}
+msg_private_code_must_be_digits_2	Ikhowudi yabucala mayibe ngamanani kuphela
+msg_unsupported_catalogue_index_schema_want	Iskimu sesalathiso sekhathalogu {n} asixhaswanga (kufuneka {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Iskimu sesibonakaliso sekhathalogu {n} asixhaswanga (kufuneka {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Isibonakaliso sekhathalogu asinayo i-id
+msg_catalogue_manifest_missing_title	Isibonakaliso sekhathalogu asinasihloko
+msg_template_id_required	Kufuneka i-id yetemplate
+msg_unsafe_catalogue_path	Indlela yekhathalogu engakhuselekanga “{rel}”
+msg_download_state	imeko yokukhuphela: {e}
+msg_checksum_mismatch	I-checksum ayihambelani: {rel}
+msg_unsupported_items_index_schema_want	Iskimu sesalathiso sezinto {n} asixhaswanga (kufuneka {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Iipakethe zeshelufu zezoluntu kuphela
+msg_stub_template	itemplate yethutyana: {e}
+msg_catalogue_manifest_missing_template	Isibonakaliso sekhathalogu asinayo itemplate
+msg_template_checksum_mismatch	I-checksum yetemplate ayihambelani
+msg_no_template_json_in	Akukho template.json ku-{path}
+msg_currency_scale_overflow	Isikali semali siphuphumile
+msg_amount_overflow	Isixa siphuphumile
+msg_money_overflow	Imali iphuphumile
+msg_bad_modifier_price_for	Ixabiso lokhetho olongezelelweyo alichanekanga ku-“{name}”
+msg_modifier_price_cannot_be_negative	Ixabiso lokhetho olongezelelweyo alinakuba ngaphantsi kweziro
+msg_option_group_needs_a_name	Iqela lokhetho lidinga igama (umz. Size*: Small=199 okanye Toppings+3: …)
+msg_bad_max_after_in_use	Umda ongaphezulu emva kwe-+ ku-“{raw}” awuchanekanga — sebenzisa Toppings+3:
+msg_add_on_max_is_at	Umda wezongezo ungama-20 ubuninzi
+msg_bad_schedule_price_in	Ixabiso leshedyuli alichanekanga ku-“{part}”
+msg_schedule_price_cannot_be_negative	Ixabiso leshedyuli alinakuba ngaphantsi kweziro
+msg_schedule_window_needs_a_time	Ixesha leshedyuli lidinga uluhlu lwexesha
+msg_schedule_needs_hh_mm_hh	Ishedyuli ifuna HH:MM-HH:MM ku-“{part}”
+msg_time_range_needs_hh_mm	Uluhlu lwexesha lufuna HH:MM-HH:MM, kufunyenwe “{s}”
+msg_bad_time_want_hh_mm	Ixesha “{s}” alichanekanga (kufuneka HH:MM)
+msg_bad_day	Usuku “{a}” alulunganga
+msg_not_a_branch_snapshot	Ayisiyo snapshot yesebe: {e}
+msg_not_a_plain_http_s	ayisiyo dilesi ye-http(s) eqhelekileyo
+msg_a_development_build_talks_only	inguqulelo yophuhliso ithetha nalo matshini okanye ne-LAN kuphela, hayi no-{host}
+msg_a_release_build_talks_to	inguqulelo ekhutshiweyo ithetha neseva eyiyo nge-https kuphela
+msg_a_release_build_never_talks	inguqulelo ekhutshiweyo ayisoze ithethe nedilesi yalapha okanye ye-LAN ({host})
+msg_type_a_range_like_d1	Chwetheza uluhlu olufana no-D1-D20
+msg_quantity_required	Kufuneka ubungakanani
+msg_quantity_must_be_a_number	Ubungakanani mabube linani
+msg_amount_required	Kufuneka isixa
+msg_invalid_amount	Isixa asichanekanga
+msg_too_many_decimal_places	Zininzi kakhulu iindawo zedesimali
+msg_invalid_percent	Ipesenti ayichanekanga
+msg_percent_must_be_between_0	Ipesenti mayibe phakathi kuka-0 no-100
+msg_this_template_is_for_not	Le template yeka-{app}, hayi eyeKhaynjo
+msg_this_template_needs_a_newer	Le template ifuna iKhaynjo entsha — hlaziya i-app kuqala
+msg_windows_did_not_allow_it	IWindows ayivumanga (isicelo somlawuli saliwa)
+msg_the_firewall_rule_was_not	Umgaqo we-firewall awongezwanga — buza lowo ulawula iakhawunti yomlawuli yale PC
+msg_no_admin_prompt_on_this	Akukho sicelo somlawuli kule khompyutha (pkexec: {e}) — vula i-TCP {DEFAULT_PORT} ne-UDP {DISCOVERY_PORT} kwi-firewall yayo
+msg_the_firewall_still_blocks_tcp	I-firewall isavala i-TCP {DEFAULT_PORT} — yivule kuseto lwe-firewall
+msg_could_not_free_port_for	Ayikwazanga ukukhulula i-port {DEFAULT_PORT} yale venkile — qalisa i-app kwakhona
+msg_shop_lan_is_starting_tap	I-LAN yevenkile iyaqala — cofa «Vumela ezinye iikhawuntara» kwakhona
+msg_port_is_busy_close_the	I-port {DEFAULT_PORT} ixakekile — vala enye i-app yevenkile kule khompyutha, uze ucofe «Vumela ezinye iikhawuntara» kwakhona ({e})
+msg_every_sent_dish_is_skipped	Sonke isitya esithunyelweyo siyatsitywa — cofa «Ekushicilelweni» kwezo zifuna ukushicilelwa kwakhona
+msg_missing_kot_id_send_a	I-id ye-KOT ayikho — thumela i-KOT kuqala, uze ushicilele kwakhona
+msg_kot_has_no_dishes_to	I-KOT {kot_no} ayinazitya zokushicilela
+msg_not_allowed_to_reprint_kitchen	Akuvumelekanga ukushicilela kwakhona ikhitshi: {name}
+msg_no_cancelled_dishes_on_this	Akukho zitya zirhoxisiweyo kule odolo
+msg_not_allowed_to_print_kitchen	Akuvumelekanga ukushicilela ikhitshi: {name}
+msg_connection_closed_before_the_request	uqhagamshelo luvaliwe phambi kokuba isicelo sigqitywe
+msg_customer_not_found_pick_an	Umthengi akafumanekanga — khetha iqabane elikhoyo
+msg_customer_required	Kufuneka umthengi
+msg_bad_pay_method	indlela yokuhlawula ayichanekanga
+msg_table_not_found_2	itafile ayifumanekanga
+msg_needs_a_customer	{what} idinga umthengi
+msg_multi_tender_sale_must_use	Intengiso ehlawulwa ngeendlela ezininzi mayisebenzise indlela yokwahlula
+msg_amount_does_not_fit_in	Isixa {value} asingeni kwinani elipheleleyo le-64-bit (siphuphumile)
+msg_expected_a_whole_number_got	Bekulindelwe inani elipheleleyo, kufunyenwe {value}
+msg_could_not_build_bill_image	ayikwazanga ukwenza umfanekiso wetyala
+msg_these_books_were_written_by	Ezi ncwadi zibhalwe yiKhaynjo entsha (iskimu {from}). Faka loo nguqulelo ukuze uzivule — le nguqulelo ivula iskimu {SCHEMA_VERSION} nezindala kuphela. Iifayile zakho azitshintshwanga.
+msg_could_not_check_the_books	Ayikwazanga ukujonga iincwadi: {e}
+msg_these_books_are_damaged_restore	Ezi ncwadi zonakele ({check}). Buyisela ugcino lwasemva ku-«Useto → Ugcino lwasemva» (okanye ukhuphele i-.sqlite3 elungileyo kwifolda ye-backups). Ifayile ayiphuculwanga.
+msg_owner_pin_is_already_set	I-PIN yoMnini sele isetiwe
+msg_pin_must_be_4_12	I-PIN mayibe ngamanani angama-4–12
+msg_owner_account_missing	Iakhawunti yoMnini ayikho
+msg_no_pin_reset_is_pending	Akukho kusetwa kwakhona kwe-PIN okulindileyo
+msg_choose_a_pin_other_than	Khetha i-PIN engeyiyo 0000
+msg_pairing_code_missing	ikhowudi yokudibanisa ayikho
+msg_server_address_required	Kufuneka idilesi yeseva
+msg_server_id_missing	i-id yeseva ayikho
+msg_opening_credit_is_only_during	Ikhredithi yokuqala ifakwa kuphela ngexesha lokuseta
+msg_only_the_owner_can_seed	NguMnini kuphela onokufaka ikhredithi yokuqala
+msg_opening_balance_must_be_0	Ibhalansi yokuqala mayibe > 0
+msg_table_name_required	Kufuneka igama letafile
+msg_a_table_named_already_exists	Itafile ebizwa {name} sele ikhona
+msg_this_table_has_an_open	Le tafile ineodolo evulekileyo — yenzele ityala, yisuse okanye uyikhulule kuqala
+msg_product_not_found	Imveliso ayifumanekanga
+msg_no_printer_for_that_place	Akukho mshicileli waloo ndawo — mnike omnye kwisixhobo esiyintloko sevenkile
+msg_kitchen_no_station_does_not	Ikhitshi (ngaphandle kwesikhululo) alishicileli
+msg_enter_at_least_one_payment	Faka ubuncinci isixa sentlawulo esinye
+msg_do_not_nest_mixed_pay	Musa ukufaka intlawulo exubileyo ngaphakathi kwenye
+msg_use_cash_upi_card_and	Sebenzisa «Imali ephathekayo», UPI, «Ikhadi», kunye/okanye «Ikhredithi»
+msg_each_tender_can_appear_only	Indlela nganye yokuhlawula ingavela kube kanye kuphela
+msg_pick_a_customer_for_the	Khetha umthengi wenxalenye ye-«Ikhredithi»
+msg_payment_parts_must_equal_bill	Iinxalenye zentlawulo ({sum}) mazilingane netyala ({charged})
+msg_a_0_bill_needs_one	Ityala le-₹0 lidinga indlela enye yokuhlawula eku-₹0
+msg_each_payment_amount_must_be	Isixa sentlawulo ngasinye masibe > 0
+msg_expense_must_be_0	Inkcitho mayibe > 0
+msg_not_allowed_to_log_expenses	Akuvumelekanga ukubhala iinkcitho
+msg_say_how_the_expense_was	Yitsho ukuba inkcitho ihlawulwe njani
+msg_payment_parts_must_equal_the	Iinxalenye zentlawulo ({sum}) mazilingane nenkcitho ({amount_paise})
+msg_each_part_must_be_0	Inxalenye nganye mayibe > 0, ihlawulwe ngemali ephathekayo, ibhanki, UPI/rail, okanye ikhadi
+msg_amount_must_be_0	Isixa masibe > 0
+msg_not_allowed_to_post_bank	Akuvumelekanga ukubhala iintshukumo zebhanki
+msg_bank_movement_not_found	Intshukumo yebhanki ayifumanekanga
+msg_unknown_language	Ulwimi olungaziwayo
+msg_unknown_country_code	Ikhowudi yelizwe engaziwayo “{code}”
+msg_tax_rate_name_required	Kufuneka igama lerhafu
+msg_tax_rate_must_be_between	Izinga lerhafu malibe phakathi kwe-0% ne-100%
+msg_tax_rate_not_found	Izinga lerhafu alifumanekanga
+msg_no_tax_rate_named_type	Akukho zinga lerhafu libizwa “{typed}” — chwetheza igama okanye ipesenti
+msg_tax_must_be_between_0	Irhafu % mayibe phakathi kuka-0 no-100
+msg_only_the_owner_can_change	NguMnini kuphela onokutshintsha ezinye iikhawuntara
+msg_only_the_owner_can_change_2	NguMnini kuphela onokutshintsha iintengiso zexabiso elinguziro
+msg_period_must_be_1_90	Ixesha malibe ziintsuku eziyi-1–90
+msg_show_between_1_and_100	Bonisa phakathi kwe-1 ne-100 izinto
+msg_use_jpg_jpeg_png_or	Sebenzisa jpg, jpeg, png, okanye webp (igcinwa njenge-WebP)
+msg_business_name_required	Kufuneka igama leshishini
+msg_active_branch_missing	Isebe elisebenzayo alikho
+msg_branch_name_required	Kufuneka igama lesebe
+msg_branch_name_already_used	Igama lesebe sele lisetyenzisiwe
+msg_category_not_found	Udidi alufumanekanga
+msg_category_name_required	Kufuneka igama ledidi
+msg_station_name_required	Kufuneka igama lesikhululo
+msg_a_kitchen_station_named_already	Isikhululo sekhitshi esibizwa {name} sele sikhona
+msg_station_required	Kufuneka isikhululo
+msg_stock_change_must_not_be	Utshintsho lwesitokhwe alunakuba yiziro
+msg_not_enough_stock_for_on	Akukho sitokhwe saneleyo sika-{item}: zingama-{on_hand} ezikhoyo
+msg_purchase_needs_at_least_one	Uthengo ludinga ubuncinci into enye
+msg_on_account_purchase_needs_a	Uthengo ngetyala ludinga iqabane elingumboneleli
+msg_supplier_party_not_found	Iqabane elingumboneleli alifumanekanga
+msg_purchase_quantity_must_be_0	Ubungakanani bothengo mabube > 0
+msg_unit_cost_cannot_be_negative	Ixabiso leyunithi alinakuba ngaphantsi kweziro
+msg_product_not_found_2	Imveliso ayifumanekanga: {product_id}
+msg_type_delete_cloud_to_wipe	Chwetheza DELETE CLOUD ukucima nogcino lwasemva lwelifu
+msg_snapshot_has_no_branch_id	I-snapshot ayinayo i-id yesebe
+msg_that_snapshot_is_from_this	Loo snapshot ivela kwisebe lesi sixhobo ngokwaso
+msg_type_the_variants_e_g	Chwetheza iintlobo, umz. Half=120, Full=200
+msg_note_text_required	Kufuneka umbhalo wenqaku
+msg_use_jpg_jpeg_png_or_2	Sebenzisa jpg, jpeg, png, okanye webp
+msg_use_pdf_or_txt	Sebenzisa pdf okanye txt
+msg_unknown_attachment_entity	Into eqhotyoshelweyo engaziwayo
+msg_no_file_on_this_attachment	Akukho fayile kwesi sincamathelisi
+msg_credit_limit_exceeded_outstanding_limit	Umda wekhredithi ugqithisiwe: ityala {owed} / umda {limit} (paise)
+msg_not_enough_stock_for_on_2	Akukho sitokhwe saneleyo sika-{item}: zingama-{on_hand} ezikhoyo, zingama-{qty} etyaleni
+msg_voucher_balance_changed_clear_redeem	Ibhalansi yevawutsha itshintshile — susa ukusebenzisa uze uzame kwakhona
+msg_split_parts_must_equal_bill	Iinxalenye zokwahlula ({sum}) mazilingane netyala ({total_paise})
+msg_amend_reason_required	Kufuneka isizathu sokulungisa
+msg_only_completed_sales_can_be	Kulungiswa kuphela iintengiso ezigqityiweyo
+msg_sale_not_found_or_not	Intengiso ayifumanekanga okanye ayinakulungiswa
+msg_not_allowed_to_void	Akuvumelekanga ukurhoxisa
+msg_void_reason_required	Kufuneka isizathu sokurhoxisa
+msg_sale_not_found_or_already	Intengiso ayifumanekanga okanye sele irhoxisiwe
+msg_not_allowed_to_undo	Akuvumelekanga ukubuyisa
+msg_sale_already_voided	Intengiso sele irhoxisiwe
+msg_too_late_to_undo_void	Kusemva kwexesha ukubuyisa — rhoxisa intengiso ku-«Incwadi yosuku» endaweni yoko
+msg_only_the_seller_can_undo	Ngumthengisi kuphela onokubuyisa le ntengiso
+msg_not_allowed_to_refund	Akuvumelekanga ukubuyisa imali
+msg_refund_reason_required	Kufuneka isizathu sokubuyisa imali
+msg_sale_not_found_or_not_2	Intengiso ayifumanekanga okanye imali yayo ayinakubuyiswa
+msg_only_the_owner_can_forget	NguMnini kuphela onokulibala isixhobo esidityanisiweyo
+msg_only_the_owner_can_change_3	NguMnini kuphela onokutshintsha ikhowudi yokudibanisa
+msg_the_two_pins_do_not	Ii-PIN ezimbini azihambelani
+msg_emergency_pin_must_be_4	I-PIN yongxamiseko mayibe ngamanani angama-4–12
+msg_choose_a_pin_that_is	Khetha i-PIN engeyiyo i-PIN yokuvula yomntu (nekakho)
+msg_choose_a_pin_that_is_2	Khetha i-PIN engeyiyo igama lokugqithisa lokungena lomntu
+msg_emergency_server_login_needs_a	Ukungena kweseva yongxamiseko kudinga igama lomsebenzisi okanye i-imeyile
+msg_the_two_passwords_do_not	Amagama okugqithisa amabini akahambelani
+msg_emergency_server_password_must_be	Igama lokugqithisa leseva yongxamiseko malibe noonobumba aba-6 ubuncinci
+msg_choose_a_password_that_is	Khetha igama lokugqithisa elingeyiyo igama lokungena lomntu
+msg_choose_a_password_that_is_2	Khetha igama lokugqithisa elingeyiyo i-PIN yokuvula yomntu
+msg_choose_a_username_that_is	Khetha igama lomsebenzisi elingeyiyo igama lokungena lomsebenzi
+msg_choose_a_username_that_is_2	Khetha igama lomsebenzisi elingeyiyo i-imeyile yakho yelifu eqhelekileyo
+msg_pick_staff_not_owner_for	Khetha Abasebenzi, hayi uMnini, kule ndlela yokuvula
+msg_owner_admin_or_manager_pin	Kufuneka i-PIN yoMnini, yoMlawuli okanye yoMphathi ukuvuma oku
+msg_that_pin_is_not_an	Loo PIN ayiyo eyoMnini, eyoMlawuli okanye eyoMphathi
+msg_could_not_allocate_a_free	Ayikwazanga ukwabela igama lomsebenzisi elikhululekileyo
+msg_staff_name_required	Kufuneka igama lomsebenzi
+msg_username_required	Kufuneka igama lomsebenzisi
+msg_username_is_already_used_pick	Igama lomsebenzisi “{login_id}” sele lisetyenzisiwe — khetha elinye
+msg_not_allowed_to_manage_team	Akuvumelekanga ukulawula iqela
+msg_cannot_create_or_assign_owner	Akunakwenziwa okanye kunikwe uMnini ngale ndlela
+msg_cannot_give_a_job_above	Akunakunika umsebenzi ongaphezulu kowakho
+msg_cannot_grant_screens_you_do	Akunakunika izikrini ongenazo
+msg_cannot_grant_rights_you_do	Akunakunika amalungelo ongenawo
+msg_cannot_change_owner_this_way	Akunakutshintshwa uMnini ngale ndlela
+msg_only_the_owner_can_change_4	NguMnini kuphela onokutshintsha umntu ongaphezulu komsebenzi wakho
+msg_staff_not_found	Umsebenzi akafumanekanga
+msg_cannot_change_owner_permissions_this	Akunakutshintshwa iimvume zoMnini ngale ndlela
+msg_staff_not_found_or_is	Umsebenzi akafumanekanga okanye nguMnini
+msg_cannot_change_owner_login_this	Akunakutshintshwa ukungena koMnini ngale ndlela
+msg_password_must_be_at_least	Igama lokugqithisa malibe noonobumba aba-4 ubuncinci
+msg_only_the_user_can_change	Ngumsebenzisi kuphela onokutshintsha igama lakhe lokugqithisa
+msg_only_you_can_change_your	Nguwe kuphela onokutshintsha i-PIN yakho
+msg_only_they_can_change_their	Nguye kuphela onokutshintsha i-PIN yakhe
+msg_cannot_deactivate_yourself	Awunakuzicima wena
+msg_table_is_already_in_use	Itafile sele isetyenziswa
+msg_table_is_not_running	Itafile ayisebenzi
+msg_this_table_has_an_open_2	Le tafile inetyala elivulekileyo — bhala intlawulo kuqala, emva koko iyakhululeka
+msg_not_allowed_for_kitchen	Akuvumelekanga ekhitshini
+msg_ticket_already_finished	Itikiti sele ligqityiwe
+msg_only_a_finished_ticket_can	Kubuyiswa kuphela itikiti eligqityiweyo
+msg_that_ticket_is_too_old	Elo tikiti lidala kakhulu ukuba libuyiswe
+msg_cannot_recall_this_ticket	Eli tikiti alinakubuyiswa
+msg_scheme_name_required	Kufuneka igama lesikimu
+msg_party_name_required	Kufuneka igama leqabane
+msg_has_a_debtor_advance_balance	{name} unebhalansi yetyala/yangaphambili — yihlawule okanye uyicime phambi kokucima
+msg_has_a_creditor_ap_balance	{name} unebhalansi yombolekisi (AP) — yihlawule okanye uyicime phambi kokucima
+msg_not_allowed_to_collect_credit	Akuvumelekanga ukuqokelela ikhredithi
+msg_use_cash_upi_rail_or	Sebenzisa «Imali ephathekayo», UPI/rail, okanye «Ikhadi»
+msg_only_owner_manager_can_write	NguMnini/uMphathi kuphela onokucima ikhredithi
+msg_nothing_to_write_off_balance	Akukho nto yokucima — ibhalansi sele icocekile
+msg_write_off_needs_a_reason	Ukucima kudinga isizathu
+msg_nothing_payable_for_this_party	Akukho nto ihlawulwayo kweli qabane
+msg_only_owner_manager_can_write_2	NguMnini/uMphathi kuphela onokucima amatyala ahlawulwayo
+msg_nothing_to_write_off	Akukho nto yokucima
+msg_only_the_owner_can_change_5	NguMnini kuphela onokutshintsha ukuba zeziphi iiyunithi eziboniswa kwizikhethi
+msg_unknown_unit	Iyunithi engaziwayo “{code}”
+msg_unit_code_and_name_required	Kufuneka ikhowudi negama leyunithi
+msg_is_a_currency_not_a	“{code}” yimali, ayisiyo yunithi yokulinganisa — imali ayisoze iguqulwe njengobunzima okanye ubude
+msg_need_two_different_unit_codes	Kufuneka iikhowudi zeeyunithi ezimbini ezahlukileyo
+msg_conversion_factor_must_be_0	Isiphindaphindi sokuguqula masibe > 0
+msg_unit_does_not_exist_add	Iyunithi “{code}” ayikho — yongeza iyunithi kuqala
+msg_is_a_standard_unit_its	“{from_code}” yiyunithi esemgangathweni — uguqulo lwayo lumisiwe kwaye luzenzekela. Chaza enye iyunithi endaweni yoko (umz. 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	Akunakudibanisa {from_code} ({a}) no-{to_code} ({b}) — iintlobo ezahlukileyo zomlinganiselo
+msg_that_would_make_a_loop	Oko kungenza isangqa — “{to_code}” sele ibuyela ku-“{from_code}”
+msg_cannot_convert_to_different_kinds	Akunakuguqula {from_code} ({from_family}) ukuya ku-{to_code} ({to_family}) — iintlobo ezahlukileyo zomlinganiselo
+msg_converted_quantity_is_too_large	Ubungakanani obuguqulweyo bukhulu kakhulu
+msg_could_not_write_the_backup	Ayikwazanga ukubhala ugcino lwasemva ku-{path}: {e}
+msg_could_not_copy_the_backup	Ayikwazanga ukukhuphela ugcino lwasemva ku-{path}: {e}
+msg_no_backup_at	Akukho gcino lwasemva ku-{path}
+msg_could_not_restore_the_books	Ayikwazanga ukubuyisela — iincwadi bezixakekile; zama kwakhona
+msg_not_enough_stock_for_on_3	Akukho sitokhwe saneleyo sika-{name}: zingama-{on_hand} ezikhoyo, ukulungisa kufuna {qty}
+msg_is_damaged_pick_another_backup	{file} yonakele ({check}) — khetha olunye ugcino lwasemva
+msg_is_another_app_s_backup	{file} lugcino lwasemva lwenye i-app, ayizizo ezi ncwadi
+msg_was_made_by_a_newer	{file} yenziwe yiKhaynjo entsha (iskimu {n}); le nguqulelo ivula ukuya kwiskimu {SCHEMA_VERSION}
+msg_bad_counter_draft	Uyilo lwekhawuntara alulunganga: {e}
+msg_no_open_counter_draft_with	Akukho yilo lwekhawuntara oluvulekileyo olunaloo id
+msg_nothing_to_park_add_items	Akukho nto yokubeka ecaleni — yongeza izinto enqwelweni
+msg_that_counter_draft_is_no	Olo yilo lwekhawuntara aluselovulekile
+msg_waitlist_entry_not_found_or	Ungeniso loluhlu lokulinda alufumanekanga okanye sele behlaliswe
+msg_waitlist_entry_not_found	Ungeniso loluhlu lokulinda alufumanekanga
+msg_only_unsent_lines_can_change	Yimigca engathunyelwanga kuphela enokutshintsha ikhitshi
+msg_no_open_order_on_that	Akukho odolo ivulekileyo kuloo tafile
+msg_no_open_bill	Akukho tyala livulekileyo
+msg_need_at_least_as_many	Kufuneka izinto ezilingana ubuncinci neendwendwe ukwahlula ngokulinganayo
+msg_assign_seat_numbers_on_at	Nika amanani ezihlalo kumaqela amabini ubuncinci ezinto kuqala
+msg_no_items_in_that_category	Akukho zinto kolo didi
+msg_price_cannot_be_negative	Ixabiso alinakuba ngaphantsi kweziro
+msg_give_a_percent_or_a	Nika ipesenti okanye isixa esimisiweyo
+msg_top_up_must_be_positive	Ukongeza imali makube ngaphezulu kweziro
+msg_spend_must_be_positive	Inkcitho mayibe ngaphezulu kweziro
+msg_wallet_has_only	Isipaji sine-{amount} kuphela
+msg_voucher_code_required	Kufuneka ikhowudi yevawutsha
+msg_voucher_amount_must_be_positive	Isixa sevawutsha masibe ngaphezulu kweziro
+msg_voucher_not_found	Ivawutsha ayifumanekanga
+msg_wrong_pin	I-PIN engachanekanga
+msg_is_already_clocked_in	{name} sele engenile emsebenzini
+msg_is_not_clocked_in	{name} akangenanga emsebenzini
+msg_add_at_least_one_line	Yongeza ubuncinci umgca omnye
+msg_purchase_order_not_found	Iodolo yothengo ayifumanekanga
+msg_po_already_received_or_cancelled	Iodolo yothengo sele ifunyenwe okanye irhoxisiwe
+msg_unknown_product	Imveliso engaziwayo {pid}
+msg_no_lines_to_transfer	Akukho migca yokudlulisela
+msg_bad_transfer_file	Ifayile yokudlulisela ayilunganga: {e}
+msg_bad_aggregator_file	Ifayile yeqonga lokuhambisa ayilunganga: {e}
+msg_at_most_dishes_at_a	Ubuninzi zizitya ezingama-{GUEST_ORDER_MAX_ITEMS} ngexesha
+msg_no_owner_on_books	Akukho Mnini kwiincwadi
+msg_that_dish_is_not_on	Eso sitya asikho kuluhlu lweendwendwe — akukho nto yongeziweyo
+msg_type_a_message_first	Chwetheza umyalezo kuqala
+msg_channel_must_be_sms_or	Ijelo malibe yi-sms okanye yi-whatsapp
+msg_is_not_a_quantity	“{value}” ayibobungakanani
+msg_must_be_more_than_0	“{value}” mayibe ngaphezulu kuka-0
+msg_write_as_item_quantity_e	Bhala “{part}” njenge-Into=ubungakanani, umz. Rice=0.2
+msg_reorder_level_can_t_be	Izinga lokuodola kwakhona alinakuba ngaphantsi kweziro
+msg_missing_kot_id	I-id ye-KOT ayikho
+msg_unknown_kot	I-KOT engaziwayo: {id}
+msg_use_numbers_like_1_to	Sebenzisa amanani afana no-1 ukuya ku-20
+msg_add_at_most_200_tables	Yongeza ubuninzi iitafile ezingama-200 ngexesha
+msg_stock_move_missing_id	stock.move ayinayo i-id
+msg_stock_ran_out_while_charging	Isitokhwe siphelile ngelixa kuhlawuliswa {product_id}
+msg_read	Ayikwazanga ukufunda {path}: {e}
+msg_write	Ayikwazanga ukubhala {path}: {e}
+msg_only_the_owner_can_export	NguMnini kuphela onokuthumela ivenkile ngaphandle njengetemplate
+msg_is_not_empty	{path} ayikho ze — inezinto ngaphakathi
+msg_scheme_names_an_item_that	Isikimu {scheme} sikhankanya into engasekho kuluhlu
+msg_no_usable_template_json_in	Akukho template.json esebenzisekayo ku-{path}: {e}
+msg_tax_rate_must_be_between_2	Izinga lerhafu {name}: malibe phakathi kwe-0% ne-100%
+msg_recipe_names_not_in_this	{dish}: iresiphi ikhankanya {item} — engekho kule template
+msg_scheme_no_item_named	Isikimu {scheme}: akukho nto ibizwa {name}
+msg_shop_logo	Ilogo yevenkile: {e}
+msg_unknown_staff_role	Indima yomsebenzi engaziwayo “{role}”
+msg_unknown_kot_slip_in_shop	I-kot_slip engaziwayo “{other}” ku-shop_defaults.json
+msg_write_thumb	Ayikwazanga ukubhala umfanekiso omncinci: {e}
+msg_type_the_amount_first	Chwetheza isixa kuqala
+msg_only_one_way_can_be	Yindlela enye kuphela enokushiywa ingenanto (ithatha intsalela)
+msg_each_way_needs_an_amount	Indlela nganye idinga isixa esingaphezulu kweziro
+msg_the_other_ways_already_cover	Ezinye iindlela sele zigubungela isixa — susa engenanto
+msg_the_ways_add_up_to	Iindlela zidibana zibe ngu-{:.2}, hayi ngu-{:.2}
 msg_no_table_named	Akukho tafile ibizwa ngokuthi "{name}"
 msg_cancelled_no_slip	{item} irhoxisiwe — ikwisikrini «Ikhitshi»; ukushicilela i-KOT ngokuzenzekelayo kucinyiwe, ngoko akukho sliphu yokurhoxisa
 msg_cancelled_slip	{item} irhoxisiwe — ikhitshi lifumana isliphu yokurhoxisa

@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — för köksbongar, använd hellre e
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} kräver en rå CUPS-kö, eller använd host:9100
 msg_set_your_price_then_add	{name} — ange ditt pris, sedan «Lägg till artikel»
 msg_did_not_take_the_whole	{what} tog inte emot hela bongen
+msg_empty_file	Tom fil
+msg_unknown_guest_list	Okänd gästlista '{other}'
+msg_party_not_found	Parten hittades inte
+msg_unknown_menu_template	Okänd menymall '{template_id}'
+msg_csv_must_be_utf_8	CSV måste vara UTF-8-text
+msg_unknown_bank_movement	Okänd banktransaktion
+msg_branch_not_found	Filialen hittades inte
+msg_only_owner_or_admin_can	Endast Ägare eller Admin kan rensa historiken
+msg_that_item_is_no_longer	Den artikeln finns inte längre i Föremål
+msg_private_code_must_be_digits	Den privata koden måste vara {PRIVATE_CODE_LEN} siffror
+msg_private_code_must_be_digits_2	Den privata koden får bara innehålla siffror
+msg_unsupported_catalogue_index_schema_want	Katalogindexets schema {n} stöds inte (kräver {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Katalogmanifestets schema {n} stöds inte (kräver {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Katalogmanifestet saknar id
+msg_catalogue_manifest_missing_title	Katalogmanifestet saknar titel
+msg_template_id_required	Mall-id krävs
+msg_unsafe_catalogue_path	Osäker katalogsökväg '{rel}'
+msg_download_state	nedladdningsstatus: {e}
+msg_checksum_mismatch	Kontrollsumman stämmer inte: {rel}
+msg_unsupported_items_index_schema_want	Artikelindexets schema {n} stöds inte (kräver {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Hyllpaket kan bara vara offentliga
+msg_stub_template	stubbmall: {e}
+msg_catalogue_manifest_missing_template	Katalogmanifestet saknar mall
+msg_template_checksum_mismatch	Mallens kontrollsumma stämmer inte
+msg_no_template_json_in	Ingen template.json i {path}
+msg_currency_scale_overflow	Valutaskalan flödade över
+msg_amount_overflow	Beloppet är för stort
+msg_money_overflow	Penningbeloppet är för stort
+msg_bad_modifier_price_for	Ogiltigt tillvalspris för '{name}'
+msg_modifier_price_cannot_be_negative	Tillvalspriset kan inte vara negativt
+msg_option_group_needs_a_name	Alternativgruppen behöver ett namn (t.ex. Size*: Small=199 eller Toppings+3: …)
+msg_bad_max_after_in_use	Ogiltigt max efter + i '{raw}' — skriv Toppings+3:
+msg_add_on_max_is_at	Max för tillägg är högst 20
+msg_bad_schedule_price_in	Ogiltigt schemapris i '{part}'
+msg_schedule_price_cannot_be_negative	Schemapriset kan inte vara negativt
+msg_schedule_window_needs_a_time	Schemafönstret behöver ett tidsintervall
+msg_schedule_needs_hh_mm_hh	Schemat behöver HH:MM-HH:MM i '{part}'
+msg_time_range_needs_hh_mm	Tidsintervallet behöver HH:MM-HH:MM, fick '{s}'
+msg_bad_time_want_hh_mm	Ogiltig tid '{s}' (skriv HH:MM)
+msg_bad_day	Ogiltig dag '{a}'
+msg_not_a_branch_snapshot	Inte en filialögonblicksbild: {e}
+msg_not_a_plain_http_s	inte en vanlig http(s)-adress
+msg_a_development_build_talks_only	en utvecklingsversion pratar bara med den här datorn eller det lokala nätverket, inte {host}
+msg_a_release_build_talks_to	en releaseversion pratar med produktion endast via https
+msg_a_release_build_never_talks	en releaseversion pratar aldrig med en lokal adress eller LAN-adress ({host})
+msg_type_a_range_like_d1	Skriv ett intervall som D1-D20
+msg_quantity_required	Antal krävs
+msg_quantity_must_be_a_number	Antalet måste vara ett tal
+msg_amount_required	Belopp krävs
+msg_invalid_amount	Ogiltigt belopp
+msg_too_many_decimal_places	För många decimaler
+msg_invalid_percent	Ogiltig procentsats
+msg_percent_must_be_between_0	Procentsatsen måste vara mellan 0 och 100
+msg_this_template_is_for_not	Den här mallen är för {app}, inte Khaynjo
+msg_this_template_needs_a_newer	Den här mallen kräver en nyare Khaynjo — uppdatera appen först
+msg_windows_did_not_allow_it	Windows tillät det inte (administratörsfrågan avböjdes)
+msg_the_firewall_rule_was_not	Brandväggsregeln lades inte till — fråga den som sköter datorns administratörskonto
+msg_no_admin_prompt_on_this	Ingen administratörsfråga på den här datorn (pkexec: {e}) — öppna TCP {DEFAULT_PORT} och UDP {DISCOVERY_PORT} i dess brandvägg
+msg_the_firewall_still_blocks_tcp	Brandväggen blockerar fortfarande TCP {DEFAULT_PORT} — öppna den i brandväggsinställningarna
+msg_could_not_free_port_for	Kunde inte frigöra port {DEFAULT_PORT} för den här butiken — starta om appen
+msg_shop_lan_is_starting_tap	Butikens LAN startar — tryck på Tillåt extra kassar igen
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} är upptagen — stäng den andra butiksappen på den här datorn och tryck sedan på Tillåt extra kassar igen ({e})
+msg_every_sent_dish_is_skipped	Alla skickade rätter hoppas över — tryck på I utskrift på dem som ska skrivas ut igen
+msg_missing_kot_id_send_a	KOT-id saknas — skicka en KOT först och skriv sedan ut igen
+msg_kot_has_no_dishes_to	KOT {kot_no} har inga rätter att skriva ut
+msg_not_allowed_to_reprint_kitchen	Får inte skriva ut köket igen: {name}
+msg_no_cancelled_dishes_on_this	Inga avbeställda rätter på den här beställningen
+msg_not_allowed_to_print_kitchen	Får inte skriva ut till köket: {name}
+msg_connection_closed_before_the_request	anslutningen stängdes innan begäran var klar
+msg_customer_not_found_pick_an	Kunden hittades inte — välj en befintlig part
+msg_customer_required	Kund krävs
+msg_bad_pay_method	ogiltigt betalsätt
+msg_table_not_found_2	bordet hittades inte
+msg_needs_a_customer	{what} behöver en kund
+msg_multi_tender_sale_must_use	En försäljning med flera betalsätt måste använda betalsättet delad
+msg_amount_does_not_fit_in	Beloppet {value} får inte plats i ett 64-bitars heltal (överflöd)
+msg_expected_a_whole_number_got	Ett heltal väntades, fick {value}
+msg_could_not_build_bill_image	kunde inte skapa notabilden
+msg_these_books_were_written_by	De här böckerna skrevs av en nyare Khaynjo (schema {from}). Installera den versionen för att öppna dem — den här versionen öppnar bara schema {SCHEMA_VERSION} och äldre. Dina filer har inte ändrats.
+msg_could_not_check_the_books	Kunde inte kontrollera böckerna: {e}
+msg_these_books_are_damaged_restore	De här böckerna är skadade ({check}). Återställ en säkerhetskopia från Inställningar → Säkerhetskopiering (eller kopiera en felfri .sqlite3 till mappen backups). Filen uppgraderades inte.
+msg_owner_pin_is_already_set	Ägarens PIN är redan inställd
+msg_pin_must_be_4_12	PIN måste vara 4–12 siffror
+msg_owner_account_missing	Ägarkontot saknas
+msg_no_pin_reset_is_pending	Ingen PIN-återställning väntar
+msg_choose_a_pin_other_than	Välj en annan PIN än 0000
+msg_pairing_code_missing	ihopkopplingskod saknas
+msg_server_address_required	Serveradress krävs
+msg_server_id_missing	server-id saknas
+msg_opening_credit_is_only_during	Ingående kredit går bara att ange under installationen
+msg_only_the_owner_can_seed	Endast Ägare kan lägga in ingående kredit
+msg_opening_balance_must_be_0	Ingående saldo måste vara > 0
+msg_table_name_required	Bordsnamn krävs
+msg_a_table_named_already_exists	Ett bord med namnet {name} finns redan
+msg_this_table_has_an_open	Det här bordet har en öppen beställning — ta betalt, flytta eller frigör den först
+msg_product_not_found	Produkten hittades inte
+msg_no_printer_for_that_place	Ingen skrivare för den platsen — tilldela en på butiksenheten
+msg_kitchen_no_station_does_not	Kök (ingen station) skriver inte ut
+msg_enter_at_least_one_payment	Ange minst ett betalningsbelopp
+msg_do_not_nest_mixed_pay	Blandad betalning får inte nästlas
+msg_use_cash_upi_card_and	Använd Kontant, UPI, Kort och/eller Kredit
+msg_each_tender_can_appear_only	Varje betalsätt får bara förekomma en gång
+msg_pick_a_customer_for_the	Välj en kund för Kredit-delen
+msg_payment_parts_must_equal_bill	Betalningsdelarna ({sum}) måste vara lika med notan ({charged})
+msg_a_0_bill_needs_one	En nota på ₹0 behöver ett betalsätt på ₹0
+msg_each_payment_amount_must_be	Varje betalningsbelopp måste vara > 0
+msg_expense_must_be_0	Utgiften måste vara > 0
+msg_not_allowed_to_log_expenses	Får inte registrera utgifter
+msg_say_how_the_expense_was	Ange hur utgiften betalades
+msg_payment_parts_must_equal_the	Betalningsdelarna ({sum}) måste vara lika med utgiften ({amount_paise})
+msg_each_part_must_be_0	Varje del måste vara > 0, betald med kontant, bank, UPI/rail eller kort
+msg_amount_must_be_0	Beloppet måste vara > 0
+msg_not_allowed_to_post_bank	Får inte bokföra banktransaktioner
+msg_bank_movement_not_found	Banktransaktionen hittades inte
+msg_unknown_language	Okänt språk
+msg_unknown_country_code	Okänd landskod "{code}"
+msg_tax_rate_name_required	Namn på skattesats krävs
+msg_tax_rate_must_be_between	Skattesatsen måste vara mellan 0 % och 100 %
+msg_tax_rate_not_found	Skattesatsen hittades inte
+msg_no_tax_rate_named_type	Ingen skattesats heter "{typed}" — skriv ett namn eller en procentsats
+msg_tax_must_be_between_0	Skatt % måste vara mellan 0 och 100
+msg_only_the_owner_can_change	Endast Ägare kan ändra extra kassar
+msg_only_the_owner_can_change_2	Endast Ägare kan ändra försäljning till nollvärde
+msg_period_must_be_1_90	Perioden måste vara 1–90 dagar
+msg_show_between_1_and_100	Visa mellan 1 och 100 artiklar
+msg_use_jpg_jpeg_png_or	Använd jpg, jpeg, png eller webp (sparas som WebP)
+msg_business_name_required	Företagsnamn krävs
+msg_active_branch_missing	Aktiv filial saknas
+msg_branch_name_required	Filialnamn krävs
+msg_branch_name_already_used	Filialnamnet används redan
+msg_category_not_found	Kategorin hittades inte
+msg_category_name_required	Kategorinamn krävs
+msg_station_name_required	Stationsnamn krävs
+msg_a_kitchen_station_named_already	En köksstation med namnet {name} finns redan
+msg_station_required	Station krävs
+msg_stock_change_must_not_be	Lagerändringen får inte vara noll
+msg_not_enough_stock_for_on	Inte tillräckligt i lager för {item}: {on_hand} i lager
+msg_purchase_needs_at_least_one	Inköpet behöver minst en artikel
+msg_on_account_purchase_needs_a	Inköp på kredit behöver en leverantörspart
+msg_supplier_party_not_found	Leverantörsparten hittades inte
+msg_purchase_quantity_must_be_0	Inköpsantalet måste vara > 0
+msg_unit_cost_cannot_be_negative	Styckkostnaden kan inte vara negativ
+msg_product_not_found_2	Produkten hittades inte: {product_id}
+msg_type_delete_cloud_to_wipe	Skriv DELETE CLOUD för att även radera molnsäkerhetskopian
+msg_snapshot_has_no_branch_id	Ögonblicksbilden har inget filial-id
+msg_that_snapshot_is_from_this	Den ögonblicksbilden kommer från den här enhetens egen filial
+msg_type_the_variants_e_g	Skriv varianterna, t.ex. Half=120, Full=200
+msg_note_text_required	Anteckningstext krävs
+msg_use_jpg_jpeg_png_or_2	Använd jpg, jpeg, png eller webp
+msg_use_pdf_or_txt	Använd pdf eller txt
+msg_unknown_attachment_entity	Okänt objekt för bilagan
+msg_no_file_on_this_attachment	Ingen fil i den här bilagan
+msg_credit_limit_exceeded_outstanding_limit	Kreditgränsen överskriden: utestående {owed} / gräns {limit} (paise)
+msg_not_enough_stock_for_on_2	Inte tillräckligt i lager för {item}: {on_hand} i lager, {qty} på notan
+msg_voucher_balance_changed_clear_redeem	Värdebevisets saldo har ändrats — rensa inlösen och försök igen
+msg_split_parts_must_equal_bill	Delarna ({sum}) måste vara lika med notan ({total_paise})
+msg_amend_reason_required	Orsak till ändringen krävs
+msg_only_completed_sales_can_be	Endast slutförda försäljningar kan ändras
+msg_sale_not_found_or_not	Försäljningen hittades inte eller kan inte ändras
+msg_not_allowed_to_void	Får inte makulera
+msg_void_reason_required	Orsak till makulering krävs
+msg_sale_not_found_or_already	Försäljningen hittades inte eller är redan makulerad
+msg_not_allowed_to_undo	Får inte ångra
+msg_sale_already_voided	Försäljningen är redan makulerad
+msg_too_late_to_undo_void	För sent att ångra — makulera försäljningen från Dagbok i stället
+msg_only_the_seller_can_undo	Endast säljaren kan ångra den här försäljningen
+msg_not_allowed_to_refund	Får inte återbetala
+msg_refund_reason_required	Orsak till återbetalningen krävs
+msg_sale_not_found_or_not_2	Försäljningen hittades inte eller kan inte återbetalas
+msg_only_the_owner_can_forget	Endast Ägare kan glömma en ihopkopplad enhet
+msg_only_the_owner_can_change_3	Endast Ägare kan ändra ihopkopplingskoden
+msg_the_two_pins_do_not	De två PIN-koderna stämmer inte överens
+msg_emergency_pin_must_be_4	Nödfalls-PIN måste vara 4–12 siffror
+msg_choose_a_pin_that_is	Välj en PIN som inte är någons upplåsnings-PIN (inte heller din)
+msg_choose_a_pin_that_is_2	Välj en PIN som inte är någons inloggningslösenord
+msg_emergency_server_login_needs_a	Nödinloggningen till servern behöver ett användarnamn eller en e-postadress
+msg_the_two_passwords_do_not	De två lösenorden stämmer inte överens
+msg_emergency_server_password_must_be	Nödlösenordet till servern måste ha minst 6 tecken
+msg_choose_a_password_that_is	Välj ett lösenord som inte är någons inloggningslösenord
+msg_choose_a_password_that_is_2	Välj ett lösenord som inte är någons upplåsnings-PIN
+msg_choose_a_username_that_is	Välj ett användarnamn som inte är någon anställds inloggning
+msg_choose_a_username_that_is_2	Välj ett användarnamn som inte är din vanliga e-post för molnet
+msg_pick_staff_not_owner_for	Välj Personal, inte Ägare, för den här upplåsningsvägen
+msg_owner_admin_or_manager_pin	PIN för Ägare, Admin eller Chef krävs för att godkänna detta
+msg_that_pin_is_not_an	Den PIN-koden tillhör inte Ägare, Admin eller Chef
+msg_could_not_allocate_a_free	Kunde inte tilldela ett ledigt användarnamn
+msg_staff_name_required	Namn på personal krävs
+msg_username_required	Användarnamn krävs
+msg_username_is_already_used_pick	Användarnamnet "{login_id}" används redan — välj ett annat
+msg_not_allowed_to_manage_team	Får inte hantera teamet
+msg_cannot_create_or_assign_owner	Det går inte att skapa eller tilldela Ägare på det här sättet
+msg_cannot_give_a_job_above	Du kan inte ge en roll som är högre än din egen
+msg_cannot_grant_screens_you_do	Du kan inte ge tillgång till skärmar som du själv saknar
+msg_cannot_grant_rights_you_do	Du kan inte ge rättigheter som du själv saknar
+msg_cannot_change_owner_this_way	Det går inte att ändra Ägare på det här sättet
+msg_only_the_owner_can_change_4	Endast Ägare kan ändra någon med högre roll än din
+msg_staff_not_found	Personen hittades inte
+msg_cannot_change_owner_permissions_this	Det går inte att ändra Ägarens behörigheter på det här sättet
+msg_staff_not_found_or_is	Personen hittades inte eller är Ägare
+msg_cannot_change_owner_login_this	Det går inte att ändra Ägarens inloggning på det här sättet
+msg_password_must_be_at_least	Lösenordet måste ha minst 4 tecken
+msg_only_the_user_can_change	Endast användaren själv kan ändra sitt lösenord
+msg_only_you_can_change_your	Endast du kan ändra din egen PIN
+msg_only_they_can_change_their	Endast personen själv kan ändra sin PIN
+msg_cannot_deactivate_yourself	Du kan inte inaktivera dig själv
+msg_table_is_already_in_use	Bordet används redan
+msg_table_is_not_running	Bordet är inte igång
+msg_this_table_has_an_open_2	Det här bordet har en öppen nota — registrera betalningen först, sedan frigörs det
+msg_not_allowed_for_kitchen	Inte tillåtet för köket
+msg_ticket_already_finished	Bongen är redan klar
+msg_only_a_finished_ticket_can	Endast en klar bong kan hämtas tillbaka
+msg_that_ticket_is_too_old	Den bongen är för gammal för att hämtas tillbaka
+msg_cannot_recall_this_ticket	Det går inte att hämta tillbaka den här bongen
+msg_scheme_name_required	Namn på programmet krävs
+msg_party_name_required	Namn på part krävs
+msg_has_a_debtor_advance_balance	{name} har ett gälds- eller förskottssaldo — reglera eller skriv av det innan du tar bort
+msg_has_a_creditor_ap_balance	{name} har ett leverantörsskuldsaldo — betala eller skriv av det innan du tar bort
+msg_not_allowed_to_collect_credit	Får inte ta emot betalning för kredit
+msg_use_cash_upi_rail_or	Använd Kontant, UPI/rail eller Kort
+msg_only_owner_manager_can_write	Endast Ägare/Chef kan skriva av kredit
+msg_nothing_to_write_off_balance	Inget att skriva av — saldot är redan noll
+msg_write_off_needs_a_reason	Avskrivningen behöver en orsak
+msg_nothing_payable_for_this_party	Inget att betala till den här parten
+msg_only_owner_manager_can_write_2	Endast Ägare/Chef kan skriva av skulder
+msg_nothing_to_write_off	Inget att skriva av
+msg_only_the_owner_can_change_5	Endast Ägare kan ändra vilka enheter som visas i väljarna
+msg_unknown_unit	Okänd enhet '{code}'
+msg_unit_code_and_name_required	Enhetskod och namn krävs
+msg_is_a_currency_not_a	'{code}' är en valuta, inte en måttenhet — pengar räknas aldrig om som vikt eller längd
+msg_need_two_different_unit_codes	Två olika enhetskoder behövs
+msg_conversion_factor_must_be_0	Omräkningsfaktorn måste vara > 0
+msg_unit_does_not_exist_add	Enheten '{code}' finns inte — lägg till enheten först
+msg_is_a_standard_unit_its	'{from_code}' är en standardenhet — dess omräkningar är fasta och automatiska. Definiera den andra enheten i stället (t.ex. 1 säck = 25 kg)
+msg_cannot_link_to_different_kinds	Det går inte att koppla {from_code} ({a}) till {to_code} ({b}) — olika slags mått
+msg_that_would_make_a_loop	Det skulle bli en slinga — '{to_code}' leder redan tillbaka till '{from_code}'
+msg_cannot_convert_to_different_kinds	Det går inte att räkna om {from_code} ({from_family}) till {to_code} ({to_family}) — olika slags mått
+msg_converted_quantity_is_too_large	Det omräknade antalet är för stort
+msg_could_not_write_the_backup	Kunde inte skriva säkerhetskopian till {path}: {e}
+msg_could_not_copy_the_backup	Kunde inte kopiera säkerhetskopian till {path}: {e}
+msg_no_backup_at	Ingen säkerhetskopia i {path}
+msg_could_not_restore_the_books	Kunde inte återställa — böckerna var upptagna; försök igen
+msg_not_enough_stock_for_on_3	Inte tillräckligt i lager för {name}: {on_hand} i lager, ändringen kräver {qty}
+msg_is_damaged_pick_another_backup	{file} är skadad ({check}) — välj en annan säkerhetskopia
+msg_is_another_app_s_backup	{file} är en annan apps säkerhetskopia, inte de här böckerna
+msg_was_made_by_a_newer	{file} skapades av en nyare Khaynjo (schema {n}); den här versionen öppnar upp till schema {SCHEMA_VERSION}
+msg_bad_counter_draft	Ogiltigt diskutkast: {e}
+msg_no_open_counter_draft_with	Inget öppet diskutkast med det id:t
+msg_nothing_to_park_add_items	Inget att parkera — lägg till artiklar i varukorgen
+msg_that_counter_draft_is_no	Det diskutkastet är inte längre öppet
+msg_waitlist_entry_not_found_or	Posten på väntelistan hittades inte eller har redan fått bord
+msg_waitlist_entry_not_found	Posten på väntelistan hittades inte
+msg_only_unsent_lines_can_change	Endast oskickade rader kan byta kök
+msg_no_open_order_on_that	Ingen öppen beställning på det bordet
+msg_no_open_bill	Ingen öppen nota
+msg_need_at_least_as_many	Det behövs minst lika många artiklar som gäster för att dela lika
+msg_assign_seat_numbers_on_at	Tilldela först platsnummer på minst två grupper av artiklar
+msg_no_items_in_that_category	Inga artiklar i den kategorin
+msg_price_cannot_be_negative	Priset kan inte vara negativt
+msg_give_a_percent_or_a	Ange en procentsats eller ett fast belopp
+msg_top_up_must_be_positive	Påfyllningen måste vara positiv
+msg_spend_must_be_positive	Uttaget måste vara positivt
+msg_wallet_has_only	Plånboken har bara {amount}
+msg_voucher_code_required	Värdebeviskod krävs
+msg_voucher_amount_must_be_positive	Värdebevisets belopp måste vara positivt
+msg_voucher_not_found	Värdebeviset hittades inte
+msg_wrong_pin	Fel PIN
+msg_is_already_clocked_in	{name} är redan instämplad
+msg_is_not_clocked_in	{name} är inte instämplad
+msg_add_at_least_one_line	Lägg till minst en rad
+msg_purchase_order_not_found	Inköpsordern hittades inte
+msg_po_already_received_or_cancelled	Inköpsordern är redan mottagen eller avbruten
+msg_unknown_product	Okänd produkt {pid}
+msg_no_lines_to_transfer	Inga rader att överföra
+msg_bad_transfer_file	Ogiltig överföringsfil: {e}
+msg_bad_aggregator_file	Ogiltig fil från leveransplattform: {e}
+msg_at_most_dishes_at_a	Högst {GUEST_ORDER_MAX_ITEMS} rätter åt gången
+msg_no_owner_on_books	Ingen ägare i böckerna
+msg_that_dish_is_not_on	Den rätten finns inte på gästmenyn — inget lades till
+msg_type_a_message_first	Skriv ett meddelande först
+msg_channel_must_be_sms_or	Kanalen måste vara sms eller whatsapp
+msg_is_not_a_quantity	"{value}" är inte ett antal
+msg_must_be_more_than_0	"{value}" måste vara större än 0
+msg_write_as_item_quantity_e	Skriv "{part}" som Artikel=antal, t.ex. Rice=0.2
+msg_reorder_level_can_t_be	Beställningsnivån kan inte vara negativ
+msg_missing_kot_id	KOT-id saknas
+msg_unknown_kot	Okänd KOT: {id}
+msg_use_numbers_like_1_to	Använd tal som 1 till 20
+msg_add_at_most_200_tables	Lägg till högst 200 bord åt gången
+msg_stock_move_missing_id	stock.move saknar id
+msg_stock_ran_out_while_charging	Lagret tog slut medan {product_id} debiterades
+msg_read	Läs {path}: {e}
+msg_write	Skriv {path}: {e}
+msg_only_the_owner_can_export	Endast Ägare kan exportera butiken som mall
+msg_is_not_empty	{path} är inte tom
+msg_scheme_names_an_item_that	Programmet {scheme} anger en artikel som inte längre finns på menyn
+msg_no_usable_template_json_in	Ingen användbar template.json i {path}: {e}
+msg_tax_rate_must_be_between_2	Skattesats {name}: måste vara mellan 0 % och 100 %
+msg_recipe_names_not_in_this	{dish}: receptet anger {item} — finns inte i den här mallen
+msg_scheme_no_item_named	Program {scheme}: ingen artikel heter {name}
+msg_shop_logo	Butikslogotyp: {e}
+msg_unknown_staff_role	Okänd personalroll '{role}'
+msg_unknown_kot_slip_in_shop	Okänd kot_slip '{other}' i shop_defaults.json
+msg_write_thumb	Skriv miniatyr: {e}
+msg_type_the_amount_first	Skriv beloppet först
+msg_only_one_way_can_be	Bara ett betalsätt får lämnas tomt (det tar resten)
+msg_each_way_needs_an_amount	Varje betalsätt behöver ett belopp över noll
+msg_the_other_ways_already_cover	De andra betalsätten täcker redan beloppet — ta bort det tomma
+msg_the_ways_add_up_to	Betalsätten blir sammanlagt {:.2}, inte {:.2}
 msg_no_table_named	Inget bord heter ”{name}”
 msg_cancelled_no_slip	{item} avbeställd — på skärmen «Kök»; automatisk KOT-utskrift är av, så ingen avbeställningslapp
 msg_cancelled_slip	{item} avbeställd — köket får en avbeställningslapp

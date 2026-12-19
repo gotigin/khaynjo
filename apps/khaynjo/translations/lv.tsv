@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — virtuves biļetēm labāk izmantoj
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} vajag CUPS raw rindu, vai izmantojiet host:9100
 msg_set_your_price_then_add	{name} — iestatiet savu cenu, tad «Pievienot pozīciju»
 msg_did_not_take_the_whole	{what} nepieņēma visu biļeti
+msg_empty_file	Tukšs fails
+msg_unknown_guest_list	Nezināms viesu saraksts '{other}'
+msg_party_not_found	Puse nav atrasta
+msg_unknown_menu_template	Nezināma ēdienkartes veidne '{template_id}'
+msg_csv_must_be_utf_8	CSV jābūt UTF-8 tekstam
+msg_unknown_bank_movement	Nezināma bankas kustība
+msg_branch_not_found	Filiāle nav atrasta
+msg_only_owner_or_admin_can	Vēsturi notīrīt var tikai Īpašnieks vai Administrators
+msg_that_item_is_no_longer	Šīs pozīcijas vairs nav sadaļā Pozīcijas
+msg_private_code_must_be_digits	Privātajam kodam jābūt {PRIVATE_CODE_LEN} ciparu garam
+msg_private_code_must_be_digits_2	Privātajā kodā drīkst būt tikai cipari
+msg_unsupported_catalogue_index_schema_want	Neatbalstīta kataloga indeksa shēma {n} (vajag {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Neatbalstīta kataloga manifesta shēma {n} (vajag {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Kataloga manifestā trūkst id
+msg_catalogue_manifest_missing_title	Kataloga manifestā trūkst nosaukuma
+msg_template_id_required	Nepieciešams veidnes id
+msg_unsafe_catalogue_path	Nedrošs kataloga ceļš '{rel}'
+msg_download_state	lejupielādes stāvoklis: {e}
+msg_checksum_mismatch	Kontrolsumma nesakrīt: {rel}
+msg_unsupported_items_index_schema_want	Neatbalstīta pozīciju indeksa shēma {n} (vajag {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Plaukta pakas ir tikai publiskas
+msg_stub_template	veidnes sagatave: {e}
+msg_catalogue_manifest_missing_template	Kataloga manifestā trūkst veidnes
+msg_template_checksum_mismatch	Veidnes kontrolsumma nesakrīt
+msg_no_template_json_in	Mapē {path} nav template.json
+msg_currency_scale_overflow	Valūtas mēroga pārpilde
+msg_amount_overflow	Summas pārpilde
+msg_money_overflow	Naudas summas pārpilde
+msg_bad_modifier_price_for	Nederīga modifikatora cena '{name}'
+msg_modifier_price_cannot_be_negative	Modifikatora cena nevar būt negatīva
+msg_option_group_needs_a_name	Opciju grupai vajag nosaukumu (piem., Size*: Small=199 vai Toppings+3: …)
+msg_bad_max_after_in_use	Nederīgs maksimums pēc + rindā '{raw}' — rakstiet Toppings+3:
+msg_add_on_max_is_at	Piedevu maksimums ir ne vairāk kā 20
+msg_bad_schedule_price_in	Nederīga grafika cena daļā '{part}'
+msg_schedule_price_cannot_be_negative	Grafika cena nevar būt negatīva
+msg_schedule_window_needs_a_time	Grafika logam vajag laika intervālu
+msg_schedule_needs_hh_mm_hh	Grafikam vajag HH:MM-HH:MM daļā '{part}'
+msg_time_range_needs_hh_mm	Laika intervālam vajag HH:MM-HH:MM, saņemts '{s}'
+msg_bad_time_want_hh_mm	Nederīgs laiks '{s}' (vajag HH:MM)
+msg_bad_day	Nederīga diena '{a}'
+msg_not_a_branch_snapshot	Nav filiāles momentuzņēmums: {e}
+msg_not_a_plain_http_s	nav vienkārša http(s) adrese
+msg_a_development_build_talks_only	izstrādes versija sazinās tikai ar šo datoru vai LAN, nevis {host}
+msg_a_release_build_talks_to	laidiena versija sazinās ar ražošanas serveri tikai caur https
+msg_a_release_build_never_talks	laidiena versija nekad nesazinās ar lokālu vai LAN adresi ({host})
+msg_type_a_range_like_d1	Ievadiet diapazonu, piem., D1-D20
+msg_quantity_required	Nepieciešams daudzums
+msg_quantity_must_be_a_number	Daudzumam jābūt skaitlim
+msg_amount_required	Nepieciešama summa
+msg_invalid_amount	Nederīga summa
+msg_too_many_decimal_places	Pārāk daudz zīmju aiz komata
+msg_invalid_percent	Nederīgs procents
+msg_percent_must_be_between_0	Procentam jābūt no 0 līdz 100
+msg_this_template_is_for_not	Šī veidne ir paredzēta {app}, nevis Khaynjo
+msg_this_template_needs_a_newer	Šai veidnei vajag jaunāku Khaynjo — vispirms atjauniniet lietotni
+msg_windows_did_not_allow_it	Windows to neatļāva (administratora uzaicinājums tika noraidīts)
+msg_the_firewall_rule_was_not	Ugunsmūra noteikums netika pievienots — jautājiet tam, kurš pārvalda šī datora administratora kontu
+msg_no_admin_prompt_on_this	Šajā datorā nav administratora uzaicinājuma (pkexec: {e}) — atveriet TCP {DEFAULT_PORT} un UDP {DISCOVERY_PORT} tā ugunsmūrī
+msg_the_firewall_still_blocks_tcp	Ugunsmūris joprojām bloķē TCP {DEFAULT_PORT} — atveriet to ugunsmūra iestatījumos
+msg_could_not_free_port_for	Neizdevās atbrīvot portu {DEFAULT_PORT} šim veikalam — restartējiet lietotni
+msg_shop_lan_is_starting_tap	Veikala LAN tiek palaists — vēlreiz pieskarieties Atļaut papildu kases
+msg_port_is_busy_close_the	Ports {DEFAULT_PORT} ir aizņemts — aizveriet otru veikala lietotni šajā datorā, tad vēlreiz Atļaut papildu kases ({e})
+msg_every_sent_dish_is_skipped	Katrs nosūtītais ēdiens ir izlaists — pieskarieties Drukā tiem, ko drukāt vēlreiz
+msg_missing_kot_id_send_a	Trūkst KOT id — vispirms nosūtiet KOT, tad drukājiet vēlreiz
+msg_kot_has_no_dishes_to	KOT {kot_no} nav ēdienu, ko drukāt
+msg_not_allowed_to_reprint_kitchen	Nav atļauts atkārtoti drukāt virtuvei: {name}
+msg_no_cancelled_dishes_on_this	Šajā pasūtījumā nav atceltu ēdienu
+msg_not_allowed_to_print_kitchen	Nav atļauts drukāt virtuvei: {name}
+msg_connection_closed_before_the_request	savienojums aizvērās, pirms pieprasījums tika pabeigts
+msg_customer_not_found_pick_an	Klients nav atrasts — izvēlieties esošu pusi
+msg_customer_required	Nepieciešams klients
+msg_bad_pay_method	nederīgs maksājuma veids
+msg_table_not_found_2	galds nav atrasts
+msg_needs_a_customer	{what}: nepieciešams klients
+msg_multi_tender_sale_must_use	Pārdošanai ar vairākiem maksājuma veidiem jāizmanto maksājuma veids split
+msg_amount_does_not_fit_in	Summa {value} neietilpst 64 bitu veselā skaitlī (pārpilde)
+msg_expected_a_whole_number_got	Gaidīts vesels skaitlis, saņemts {value}
+msg_could_not_build_bill_image	neizdevās izveidot rēķina attēlu
+msg_these_books_were_written_by	Šīs grāmatas ierakstīja jaunāks Khaynjo (shēma {from}). Instalējiet to versiju, lai tās atvērtu — šī versija atver tikai shēmu {SCHEMA_VERSION} un vecākas. Jūsu faili netika mainīti.
+msg_could_not_check_the_books	Neizdevās pārbaudīt grāmatas: {e}
+msg_these_books_are_damaged_restore	Šīs grāmatas ir bojātas ({check}). Atjaunojiet dublējumu sadaļā Iestatījumi → Dublējums (vai iekopējiet labu .sqlite3 dublējumu mapē). Fails netika atjaunināts.
+msg_owner_pin_is_already_set	Īpašnieka PIN jau ir iestatīts
+msg_pin_must_be_4_12	PIN jābūt 4–12 cipariem
+msg_owner_account_missing	Trūkst īpašnieka konta
+msg_no_pin_reset_is_pending	Nav gaidoša PIN atiestatīšanas
+msg_choose_a_pin_other_than	Izvēlieties PIN, kas nav 0000
+msg_pairing_code_missing	trūkst savienošanas koda
+msg_server_address_required	Nepieciešama servera adrese
+msg_server_id_missing	trūkst servera id
+msg_opening_credit_is_only_during	Sākuma parādu var ievadīt tikai iestatīšanas laikā
+msg_only_the_owner_can_seed	Sākuma parādu ievadīt var tikai Īpašnieks
+msg_opening_balance_must_be_0	Sākuma atlikumam jābūt > 0
+msg_table_name_required	Nepieciešams galda nosaukums
+msg_a_table_named_already_exists	Galds ar nosaukumu {name} jau pastāv
+msg_this_table_has_an_open	Šim galdam ir atvērts pasūtījums — vispirms izrakstiet rēķinu, pārvietojiet vai atbrīvojiet to
+msg_product_not_found	Produkts nav atrasts
+msg_no_printer_for_that_place	Šai vietai nav printera — piešķiriet to veikala ierīcē
+msg_kitchen_no_station_does_not	Virtuve (bez stacijas) nedrukā
+msg_enter_at_least_one_payment	Ievadiet vismaz vienu maksājuma summu
+msg_do_not_nest_mixed_pay	Jaukto maksājumu nedrīkst ievietot citā jauktajā maksājumā
+msg_use_cash_upi_card_and	Izmantojiet Skaidra nauda, UPI, Karte un/vai Kredīts
+msg_each_tender_can_appear_only	Katrs maksājuma veids var parādīties tikai vienreiz
+msg_pick_a_customer_for_the	Izvēlieties klientu daļai Kredīts
+msg_payment_parts_must_equal_bill	Maksājuma daļām ({sum}) jāsakrīt ar rēķinu ({charged})
+msg_a_0_bill_needs_one	₹0 rēķinam vajag vienu maksājuma veidu ar ₹0
+msg_each_payment_amount_must_be	Katrai maksājuma summai jābūt > 0
+msg_expense_must_be_0	Izdevumam jābūt > 0
+msg_not_allowed_to_log_expenses	Nav atļauts reģistrēt izdevumus
+msg_say_how_the_expense_was	Norādiet, kā izdevums tika apmaksāts
+msg_payment_parts_must_equal_the	Maksājuma daļām ({sum}) jāsakrīt ar izdevumu ({amount_paise})
+msg_each_part_must_be_0	Katrai daļai jābūt > 0, apmaksātai skaidrā naudā, caur banku, UPI/rail vai ar karti
+msg_amount_must_be_0	Summai jābūt > 0
+msg_not_allowed_to_post_bank	Nav atļauts grāmatot bankas kustības
+msg_bank_movement_not_found	Bankas kustība nav atrasta
+msg_unknown_language	Nezināma valoda
+msg_unknown_country_code	Nezināms valsts kods “{code}”
+msg_tax_rate_name_required	Nepieciešams nodokļa likmes nosaukums
+msg_tax_rate_must_be_between	Nodokļa likmei jābūt no 0% līdz 100%
+msg_tax_rate_not_found	Nodokļa likme nav atrasta
+msg_no_tax_rate_named_type	Nav nodokļa likmes “{typed}” — ievadiet nosaukumu vai procentu
+msg_tax_must_be_between_0	Nodoklim % jābūt no 0 līdz 100
+msg_only_the_owner_can_change	Papildu kases mainīt var tikai Īpašnieks
+msg_only_the_owner_can_change_2	Nulles vērtības pārdošanu mainīt var tikai Īpašnieks
+msg_period_must_be_1_90	Periodam jābūt 1–90 dienām
+msg_show_between_1_and_100	Rādīt no 1 līdz 100 pozīcijām
+msg_use_jpg_jpeg_png_or	Izmantojiet jpg, jpeg, png vai webp (saglabā kā WebP)
+msg_business_name_required	Nepieciešams uzņēmuma nosaukums
+msg_active_branch_missing	Trūkst aktīvās filiāles
+msg_branch_name_required	Nepieciešams filiāles nosaukums
+msg_branch_name_already_used	Filiāles nosaukums jau tiek izmantots
+msg_category_not_found	Kategorija nav atrasta
+msg_category_name_required	Nepieciešams kategorijas nosaukums
+msg_station_name_required	Nepieciešams stacijas nosaukums
+msg_a_kitchen_station_named_already	Virtuves stacija ar nosaukumu {name} jau pastāv
+msg_station_required	Nepieciešama stacija
+msg_stock_change_must_not_be	Krājumu izmaiņa nedrīkst būt nulle
+msg_not_enough_stock_for_on	Nepietiek krājumu: {item} — pieejams {on_hand}
+msg_purchase_needs_at_least_one	Pirkumam vajag vismaz vienu pozīciju
+msg_on_account_purchase_needs_a	Pirkumam uz parāda vajag piegādātāja pusi
+msg_supplier_party_not_found	Piegādātāja puse nav atrasta
+msg_purchase_quantity_must_be_0	Pirkuma daudzumam jābūt > 0
+msg_unit_cost_cannot_be_negative	Vienības izmaksas nevar būt negatīvas
+msg_product_not_found_2	Produkts nav atrasts: {product_id}
+msg_type_delete_cloud_to_wipe	Ievadiet DELETE CLOUD, lai dzēstu arī mākoņa dublējumu
+msg_snapshot_has_no_branch_id	Momentuzņēmumam nav filiāles id
+msg_that_snapshot_is_from_this	Šis momentuzņēmums ir no šīs ierīces pašas filiāles
+msg_type_the_variants_e_g	Ievadiet variantus, piem., Half=120, Full=200
+msg_note_text_required	Nepieciešams piezīmes teksts
+msg_use_jpg_jpeg_png_or_2	Izmantojiet jpg, jpeg, png vai webp
+msg_use_pdf_or_txt	Izmantojiet pdf vai txt
+msg_unknown_attachment_entity	Nezināms pielikuma objekts
+msg_no_file_on_this_attachment	Šim pielikumam nav faila
+msg_credit_limit_exceeded_outstanding_limit	Kredīta limits pārsniegts: parāds {owed} / limits {limit} (paise)
+msg_not_enough_stock_for_on_2	Nepietiek krājumu: {item} — pieejams {on_hand}, rēķinā {qty}
+msg_voucher_balance_changed_clear_redeem	Kupona atlikums mainījās — notīriet izmantošanu un mēģiniet vēlreiz
+msg_split_parts_must_equal_bill	Sadalītajām daļām ({sum}) jāsakrīt ar rēķinu ({total_paise})
+msg_amend_reason_required	Nepieciešams labojuma iemesls
+msg_only_completed_sales_can_be	Labot var tikai pabeigtas pārdošanas
+msg_sale_not_found_or_not	Pārdošana nav atrasta vai nav labojama
+msg_not_allowed_to_void	Nav atļauts anulēt
+msg_void_reason_required	Nepieciešams anulēšanas iemesls
+msg_sale_not_found_or_already	Pārdošana nav atrasta vai jau anulēta
+msg_not_allowed_to_undo	Nav atļauts atsaukt
+msg_sale_already_voided	Pārdošana jau anulēta
+msg_too_late_to_undo_void	Par vēlu atsaukt — tā vietā anulējiet pārdošanu sadaļā Dienas grāmata
+msg_only_the_seller_can_undo	Šo pārdošanu atsaukt var tikai pārdevējs
+msg_not_allowed_to_refund	Nav atļauts atmaksāt
+msg_refund_reason_required	Nepieciešams atmaksas iemesls
+msg_sale_not_found_or_not_2	Pārdošana nav atrasta vai nav atmaksājama
+msg_only_the_owner_can_forget	Savienotu ierīci aizmirst var tikai Īpašnieks
+msg_only_the_owner_can_change_3	Savienošanas kodu mainīt var tikai Īpašnieks
+msg_the_two_pins_do_not	Abi PIN nesakrīt
+msg_emergency_pin_must_be_4	Avārijas PIN jābūt 4–12 cipariem
+msg_choose_a_pin_that_is	Izvēlieties PIN, kas nav neviena atbloķēšanas PIN (arī jūsu)
+msg_choose_a_pin_that_is_2	Izvēlieties PIN, kas nav neviena pieteikšanās parole
+msg_emergency_server_login_needs_a	Avārijas servera pieteikšanās vajag lietotājvārdu vai e-pastu
+msg_the_two_passwords_do_not	Abas paroles nesakrīt
+msg_emergency_server_password_must_be	Avārijas servera parolei jābūt vismaz 6 rakstzīmēm
+msg_choose_a_password_that_is	Izvēlieties paroli, kas nav neviena pieteikšanās parole
+msg_choose_a_password_that_is_2	Izvēlieties paroli, kas nav neviena atbloķēšanas PIN
+msg_choose_a_username_that_is	Izvēlieties lietotājvārdu, kas nav neviena personāla pieteikšanās vārds
+msg_choose_a_username_that_is_2	Izvēlieties lietotājvārdu, kas nav jūsu parastais mākoņa e-pasts
+msg_pick_staff_not_owner_for	Šim atbloķēšanas ceļam izvēlieties Personāls, nevis Īpašnieks
+msg_owner_admin_or_manager_pin	Lai to apstiprinātu, vajag Īpašnieka, Administratora vai Vadītāja PIN
+msg_that_pin_is_not_an	Šis PIN nav Īpašnieka, Administratora vai Vadītāja PIN
+msg_could_not_allocate_a_free	Neizdevās piešķirt brīvu lietotājvārdu
+msg_staff_name_required	Nepieciešams darbinieka vārds
+msg_username_required	Nepieciešams lietotājvārds
+msg_username_is_already_used_pick	Lietotājvārds “{login_id}” jau tiek izmantots — izvēlieties citu
+msg_not_allowed_to_manage_team	Nav atļauts pārvaldīt komandu
+msg_cannot_create_or_assign_owner	Šādi nevar izveidot vai piešķirt Īpašnieku
+msg_cannot_give_a_job_above	Nevar piešķirt amatu, kas augstāks par jūsējo
+msg_cannot_grant_screens_you_do	Nevar piešķirt ekrānus, kuru jums nav
+msg_cannot_grant_rights_you_do	Nevar piešķirt tiesības, kuru jums nav
+msg_cannot_change_owner_this_way	Šādi nevar mainīt Īpašnieku
+msg_only_the_owner_can_change_4	Personu ar augstāku amatu par jūsējo mainīt var tikai Īpašnieks
+msg_staff_not_found	Darbinieks nav atrasts
+msg_cannot_change_owner_permissions_this	Šādi nevar mainīt Īpašnieka atļaujas
+msg_staff_not_found_or_is	Darbinieks nav atrasts vai ir Īpašnieks
+msg_cannot_change_owner_login_this	Šādi nevar mainīt Īpašnieka pieteikšanos
+msg_password_must_be_at_least	Parolei jābūt vismaz 4 rakstzīmēm
+msg_only_the_user_can_change	Savu paroli mainīt var tikai pats lietotājs
+msg_only_you_can_change_your	Savu PIN mainīt varat tikai jūs
+msg_only_they_can_change_their	Savu PIN mainīt var tikai viņi paši
+msg_cannot_deactivate_yourself	Nevar deaktivizēt sevi
+msg_table_is_already_in_use	Galds jau ir aizņemts
+msg_table_is_not_running	Galds nav aktīvs
+msg_this_table_has_an_open_2	Šim galdam ir atvērts rēķins — vispirms reģistrējiet maksājumu, tad tas atbrīvosies
+msg_not_allowed_for_kitchen	Virtuvei nav atļauts
+msg_ticket_already_finished	Biļete jau pabeigta
+msg_only_a_finished_ticket_can	Atsaukt var tikai pabeigtu biļeti
+msg_that_ticket_is_too_old	Šī biļete ir par vecu, lai to atsauktu
+msg_cannot_recall_this_ticket	Šo biļeti nevar atsaukt
+msg_scheme_name_required	Nepieciešams shēmas nosaukums
+msg_party_name_required	Nepieciešams puses nosaukums
+msg_has_a_debtor_advance_balance	{name} ir debitora/avansa atlikums — pirms dzēšanas nokārtojiet vai norakstiet to
+msg_has_a_creditor_ap_balance	{name} ir kreditora (maksājamo summu) atlikums — pirms dzēšanas samaksājiet vai norakstiet to
+msg_not_allowed_to_collect_credit	Nav atļauts iekasēt parādus
+msg_use_cash_upi_rail_or	Izmantojiet Skaidra nauda, UPI/rail vai Karte
+msg_only_owner_manager_can_write	Parādus norakstīt var tikai Īpašnieks/Vadītājs
+msg_nothing_to_write_off_balance	Nav ko norakstīt — atlikums jau ir nokārtots
+msg_write_off_needs_a_reason	Norakstīšanai vajag iemeslu
+msg_nothing_payable_for_this_party	Šai pusei nav maksājamu summu
+msg_only_owner_manager_can_write_2	Maksājamās summas norakstīt var tikai Īpašnieks/Vadītājs
+msg_nothing_to_write_off	Nav ko norakstīt
+msg_only_the_owner_can_change_5	Kuras mērvienības redzamas izvēlnēs, mainīt var tikai Īpašnieks
+msg_unknown_unit	Nezināma mērvienība '{code}'
+msg_unit_code_and_name_required	Nepieciešams mērvienības kods un nosaukums
+msg_is_a_currency_not_a	'{code}' ir valūta, nevis mērvienība — naudu nekad nepārrēķina kā svaru vai garumu
+msg_need_two_different_unit_codes	Vajag divus dažādus mērvienību kodus
+msg_conversion_factor_must_be_0	Pārrēķina koeficientam jābūt > 0
+msg_unit_does_not_exist_add	Mērvienība '{code}' nepastāv — vispirms pievienojiet mērvienību
+msg_is_a_standard_unit_its	'{from_code}' ir standarta mērvienība — tās pārrēķini ir fiksēti un automātiski. Tā vietā definējiet otru mērvienību (piem., 1 maiss = 25 kg)
+msg_cannot_link_to_different_kinds	Nevar sasaistīt {from_code} ({a}) ar {to_code} ({b}) — dažādi mērījumu veidi
+msg_that_would_make_a_loop	Tā rastos cilpa — '{to_code}' jau ved atpakaļ uz '{from_code}'
+msg_cannot_convert_to_different_kinds	Nevar pārrēķināt {from_code} ({from_family}) uz {to_code} ({to_family}) — dažādi mērījumu veidi
+msg_converted_quantity_is_too_large	Pārrēķinātais daudzums ir par lielu
+msg_could_not_write_the_backup	Neizdevās ierakstīt dublējumu vietā {path}: {e}
+msg_could_not_copy_the_backup	Neizdevās nokopēt dublējumu uz {path}: {e}
+msg_no_backup_at	Vietā {path} nav dublējuma
+msg_could_not_restore_the_books	Neizdevās atjaunot — grāmatas bija aizņemtas; mēģiniet vēlreiz
+msg_not_enough_stock_for_on_3	Nepietiek krājumu: {name} — pieejams {on_hand}, labojumam vajag {qty}
+msg_is_damaged_pick_another_backup	{file} ir bojāts ({check}) — izvēlieties citu dublējumu
+msg_is_another_app_s_backup	{file} ir citas lietotnes dublējums, nevis šo grāmatu
+msg_was_made_by_a_newer	{file} izveidoja jaunāks Khaynjo (shēma {n}); šī versija atver līdz shēmai {SCHEMA_VERSION}
+msg_bad_counter_draft	Nederīgs letes melnraksts: {e}
+msg_no_open_counter_draft_with	Nav atvērta letes melnraksta ar šādu id
+msg_nothing_to_park_add_items	Nav ko atlikt — pievienojiet pozīcijas grozam
+msg_that_counter_draft_is_no	Šis letes melnraksts vairs nav atvērts
+msg_waitlist_entry_not_found_or	Gaidīšanas saraksta ieraksts nav atrasts vai jau apsēdināts
+msg_waitlist_entry_not_found	Gaidīšanas saraksta ieraksts nav atrasts
+msg_only_unsent_lines_can_change	Virtuvi var mainīt tikai nenosūtītām rindām
+msg_no_open_order_on_that	Šim galdam nav atvērta pasūtījuma
+msg_no_open_bill	Nav atvērta rēķina
+msg_need_at_least_as_many	Lai dalītu vienādi, pozīciju jābūt vismaz tikpat, cik viesu
+msg_assign_seat_numbers_on_at	Vispirms piešķiriet vietu numurus vismaz divām pozīciju grupām
+msg_no_items_in_that_category	Šajā kategorijā nav pozīciju
+msg_price_cannot_be_negative	Cena nevar būt negatīva
+msg_give_a_percent_or_a	Norādiet procentu vai fiksētu summu
+msg_top_up_must_be_positive	Papildinājumam jābūt pozitīvam
+msg_spend_must_be_positive	Tērējamai summai jābūt pozitīvai
+msg_wallet_has_only	Makā ir tikai {amount}
+msg_voucher_code_required	Nepieciešams kupona kods
+msg_voucher_amount_must_be_positive	Kupona summai jābūt pozitīvai
+msg_voucher_not_found	Kupons nav atrasts
+msg_wrong_pin	Nepareizs PIN
+msg_is_already_clocked_in	{name} jau ir atzīmējies ierašanos
+msg_is_not_clocked_in	{name} nav atzīmējies ierašanos
+msg_add_at_least_one_line	Pievienojiet vismaz vienu rindu
+msg_purchase_order_not_found	Pirkuma pasūtījums nav atrasts
+msg_po_already_received_or_cancelled	Pirkuma pasūtījums jau saņemts vai atcelts
+msg_unknown_product	Nezināms produkts {pid}
+msg_no_lines_to_transfer	Nav rindu, ko pārvietot
+msg_bad_transfer_file	Nederīgs pārvietošanas fails: {e}
+msg_bad_aggregator_file	Nederīgs agregatora fails: {e}
+msg_at_most_dishes_at_a	Ne vairāk kā {GUEST_ORDER_MAX_ITEMS} ēdieni vienlaikus
+msg_no_owner_on_books	Grāmatās nav īpašnieka
+msg_that_dish_is_not_on	Šī ēdiena nav viesu ēdienkartē — nekas netika pievienots
+msg_type_a_message_first	Vispirms ievadiet ziņu
+msg_channel_must_be_sms_or	Kanālam jābūt sms vai whatsapp
+msg_is_not_a_quantity	“{value}” nav daudzums
+msg_must_be_more_than_0	“{value}” jābūt lielākam par 0
+msg_write_as_item_quantity_e	Rakstiet “{part}” kā Pozīcija=daudzums, piem., Rīsi=0.2
+msg_reorder_level_can_t_be	Atkārtota pasūtījuma līmenis nevar būt negatīvs
+msg_missing_kot_id	Trūkst KOT id
+msg_unknown_kot	Nezināms KOT: {id}
+msg_use_numbers_like_1_to	Izmantojiet skaitļus, piem., no 1 līdz 20
+msg_add_at_most_200_tables	Pievienojiet ne vairāk kā 200 galdus vienlaikus
+msg_stock_move_missing_id	stock.move trūkst id
+msg_stock_ran_out_while_charging	Krājumi beidzās, iekasējot par {product_id}
+msg_read	Lasīt {path}: {e}
+msg_write	Rakstīt {path}: {e}
+msg_only_the_owner_can_export	Veikalu kā veidni eksportēt var tikai Īpašnieks
+msg_is_not_empty	{path} nav tukšs
+msg_scheme_names_an_item_that	Shēma {scheme} min pozīciju, kuras vairs nav ēdienkartē
+msg_no_usable_template_json_in	Mapē {path} nav lietojama template.json: {e}
+msg_tax_rate_must_be_between_2	Nodokļa likme {name}: jābūt no 0% līdz 100%
+msg_recipe_names_not_in_this	{dish}: recepte min {item} — šajā veidnē tās nav
+msg_scheme_no_item_named	Shēma {scheme}: nav pozīcijas ar nosaukumu {name}
+msg_shop_logo	Veikala logotips: {e}
+msg_unknown_staff_role	Nezināma personāla loma '{role}'
+msg_unknown_kot_slip_in_shop	Nezināms kot_slip '{other}' failā shop_defaults.json
+msg_write_thumb	Rakstīt sīktēlu: {e}
+msg_type_the_amount_first	Vispirms ievadiet summu
+msg_only_one_way_can_be	Tukšu var atstāt tikai vienu veidu (tas paņem atlikumu)
+msg_each_way_needs_an_amount	Katram veidam vajag summu, kas lielāka par nulli
+msg_the_other_ways_already_cover	Pārējie veidi jau sedz summu — noņemiet tukšo
+msg_the_ways_add_up_to	Veidu summa ir {:.2}, nevis {:.2}
 msg_no_table_named	Nav galda ar nosaukumu “{name}”
 msg_cancelled_no_slip	Atcelts: {item} — redzams ekrānā «Virtuve»; KOT automātiskā druka ir izslēgta, tāpēc atcelšanas lapa netiek drukāta
 msg_cancelled_slip	Atcelts: {item} — virtuve saņem atcelšanas lapu

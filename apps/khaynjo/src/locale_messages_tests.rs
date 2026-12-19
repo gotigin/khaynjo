@@ -123,7 +123,10 @@ fn an_amount_hole_takes_only_a_number() {
     let reason = "Each part must be > 0, paid by cash, bank, UPI/rail, or card";
     for lang in ["de", "ha", "ko", "hi", "ur"] {
         let shown = shown_message(lang, reason);
-        assert_eq!((shown.english.as_str(), shown.text.as_str()), (reason, reason), "{lang}");
+        // It reads as its own message, not as "{who} paid {amount}".
+        let own = t(lang, "msg_each_part_must_be_0");
+        assert_ne!(own, reason, "{lang}");
+        assert_eq!((shown.english.as_str(), shown.text.as_str()), (reason, own.as_str()), "{lang}");
         assert_eq!(
             shown_message(lang, "AP paid ₹500").text,
             t(lang, "msg_ap_paid").replace("{amount}", "₹500"),
@@ -451,32 +454,24 @@ fn reads_as_english(text: &str) -> bool {
 /// its number here.
 const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
     ("app/impl_08.rs", 1),
-    ("books_op.rs", 9),
-    ("catalogue_remote.rs", 38),
+    ("catalogue_remote.rs", 19),
     ("cloud_auth.rs", 2),
     ("cloud_auth_inapp.rs", 3),
     ("diag.rs", 5),
-    ("domain.rs", 21),
-    ("endpoints.rs", 4),
-    ("helpers.rs", 5),
-    ("locale.rs", 8),
+    ("domain.rs", 3),
     ("menu_images.rs", 1),
-    ("menu_templates.rs", 4),
-    ("net.rs", 49),
-    ("precise.rs", 4),
-    ("receipt_raster.rs", 2),
+    ("menu_templates.rs", 2),
+    ("net.rs", 25),
+    ("receipt_raster.rs", 1),
     ("smoke_script.rs", 13),
-    ("store.rs", 236),
-    ("store_counter_drafts.rs", 7),
-    ("store_ops.rs", 36),
-    ("store_recipes.rs", 7),
-    ("store_running.rs", 4),
-    ("store_stock_sync.rs", 4),
+    ("store.rs", 17),
+    ("store_counter_drafts.rs", 2),
+    ("store_ops.rs", 1),
+    ("store_recipes.rs", 3),
+    ("store_stock_sync.rs", 2),
     ("store_sync_money.rs", 2),
-    ("store_template.rs", 18),
-    ("template_cli.rs", 4),
-    ("thumbs.rs", 2),
-    ("types.rs", 5),
+    ("store_template.rs", 3),
+    ("template_cli.rs", 3),
 ];
 
 #[test]

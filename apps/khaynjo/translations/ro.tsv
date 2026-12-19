@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — pentru bonurile de bucătărie pre
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} necesită o coadă CUPS raw sau folosește host:9100
 msg_set_your_price_then_add	{name} — setează prețul, apoi «Adaugă articol»
 msg_did_not_take_the_whole	{what} nu a preluat tot bonul
+msg_empty_file	Fișier gol
+msg_unknown_guest_list	Listă de invitați necunoscută „{other}”
+msg_party_not_found	Partenerul nu a fost găsit
+msg_unknown_menu_template	Șablon de meniu necunoscut „{template_id}”
+msg_csv_must_be_utf_8	CSV trebuie să fie text UTF-8
+msg_unknown_bank_movement	Mișcare bancară necunoscută
+msg_branch_not_found	Filiala nu a fost găsită
+msg_only_owner_or_admin_can	Doar Proprietar sau Administrator poate șterge istoricul
+msg_that_item_is_no_longer	Acest articol nu mai este în Articole
+msg_private_code_must_be_digits	Codul privat trebuie să aibă {PRIVATE_CODE_LEN} cifre
+msg_private_code_must_be_digits_2	Codul privat trebuie să conțină doar cifre
+msg_unsupported_catalogue_index_schema_want	Schemă de index al catalogului neacceptată {n} (se așteaptă {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Schemă de manifest al catalogului neacceptată {n} (se așteaptă {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Manifestul catalogului nu are id
+msg_catalogue_manifest_missing_title	Manifestul catalogului nu are titlu
+msg_template_id_required	Id-ul șablonului este obligatoriu
+msg_unsafe_catalogue_path	Cale nesigură în catalog „{rel}”
+msg_download_state	starea descărcării: {e}
+msg_checksum_mismatch	Suma de control nu se potrivește: {rel}
+msg_unsupported_items_index_schema_want	Schemă de index al articolelor neacceptată {n} (se așteaptă {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Pachetele de pe raft sunt doar publice
+msg_stub_template	șablon provizoriu: {e}
+msg_catalogue_manifest_missing_template	Manifestul catalogului nu are șablon
+msg_template_checksum_mismatch	Suma de control a șablonului nu se potrivește
+msg_no_template_json_in	Nu există template.json în {path}
+msg_currency_scale_overflow	Depășire la scara monedei
+msg_amount_overflow	Depășire la sumă
+msg_money_overflow	Depășire la valoarea în bani
+msg_bad_modifier_price_for	Preț de modificator greșit pentru „{name}”
+msg_modifier_price_cannot_be_negative	Prețul modificatorului nu poate fi negativ
+msg_option_group_needs_a_name	Grupul de opțiuni are nevoie de un nume (de ex. Size*: Small=199 sau Toppings+3: …)
+msg_bad_max_after_in_use	Maxim greșit după + în „{raw}” — folosește Toppings+3:
+msg_add_on_max_is_at	Maximul de suplimente este cel mult 20
+msg_bad_schedule_price_in	Preț de program greșit în „{part}”
+msg_schedule_price_cannot_be_negative	Prețul de program nu poate fi negativ
+msg_schedule_window_needs_a_time	Intervalul din program are nevoie de un interval orar
+msg_schedule_needs_hh_mm_hh	Programul are nevoie de HH:MM-HH:MM în „{part}”
+msg_time_range_needs_hh_mm	Intervalul orar trebuie să fie HH:MM-HH:MM, s-a primit „{s}”
+msg_bad_time_want_hh_mm	Oră greșită „{s}” (se așteaptă HH:MM)
+msg_bad_day	Zi greșită „{a}”
+msg_not_a_branch_snapshot	Nu este un instantaneu de filială: {e}
+msg_not_a_plain_http_s	nu este o adresă http(s) simplă
+msg_a_development_build_talks_only	o versiune de dezvoltare comunică doar cu acest calculator sau cu rețeaua LAN, nu cu {host}
+msg_a_release_build_talks_to	o versiune de lansare comunică cu serverul de producție doar prin https
+msg_a_release_build_never_talks	o versiune de lansare nu comunică niciodată cu o adresă locală sau din LAN ({host})
+msg_type_a_range_like_d1	Scrie un interval, de ex. D1-D20
+msg_quantity_required	Cantitatea este obligatorie
+msg_quantity_must_be_a_number	Cantitatea trebuie să fie un număr
+msg_amount_required	Suma este obligatorie
+msg_invalid_amount	Sumă nevalidă
+msg_too_many_decimal_places	Prea multe zecimale
+msg_invalid_percent	Procent nevalid
+msg_percent_must_be_between_0	Procentul trebuie să fie între 0 și 100
+msg_this_template_is_for_not	Acest șablon este pentru {app}, nu pentru Khaynjo
+msg_this_template_needs_a_newer	Acest șablon necesită un Khaynjo mai nou — actualizează mai întâi aplicația
+msg_windows_did_not_allow_it	Windows nu a permis (solicitarea de administrator a fost refuzată)
+msg_the_firewall_rule_was_not	Regula de firewall nu a fost adăugată — întreabă persoana care gestionează contul de administrator al acestui PC
+msg_no_admin_prompt_on_this	Pe acest calculator nu există solicitare de administrator (pkexec: {e}) — deschide TCP {DEFAULT_PORT} și UDP {DISCOVERY_PORT} în firewall-ul lui
+msg_the_firewall_still_blocks_tcp	Firewall-ul încă blochează TCP {DEFAULT_PORT} — deschide-l din setările firewall-ului
+msg_could_not_free_port_for	Portul {DEFAULT_PORT} nu a putut fi eliberat pentru acest local — repornește aplicația
+msg_shop_lan_is_starting_tap	Rețeaua LAN a localului pornește — atinge din nou Permite case suplimentare
+msg_port_is_busy_close_the	Portul {DEFAULT_PORT} este ocupat — închide cealaltă aplicație de local de pe acest calculator, apoi din nou Permite case suplimentare ({e})
+msg_every_sent_dish_is_skipped	Fiecare fel trimis este sărit — atinge În tipar pe cele de retipărit
+msg_missing_kot_id_send_a	Lipsește id-ul KOT — trimite mai întâi un KOT, apoi tipărește din nou
+msg_kot_has_no_dishes_to	KOT {kot_no} nu are feluri de tipărit
+msg_not_allowed_to_reprint_kitchen	Nu ai voie să retipărești pentru bucătărie: {name}
+msg_no_cancelled_dishes_on_this	Niciun fel anulat în această comandă
+msg_not_allowed_to_print_kitchen	Nu ai voie să tipărești pentru bucătărie: {name}
+msg_connection_closed_before_the_request	conexiunea s-a închis înainte ca cererea să fie completă
+msg_customer_not_found_pick_an	Clientul nu a fost găsit — alege un partener existent
+msg_customer_required	Clientul este obligatoriu
+msg_bad_pay_method	metodă de plată greșită
+msg_table_not_found_2	masa nu a fost găsită
+msg_needs_a_customer	{what} are nevoie de un client
+msg_multi_tender_sale_must_use	O vânzare cu mai multe metode de plată trebuie să folosească metoda split
+msg_amount_does_not_fit_in	Suma {value} nu încape într-un întreg pe 64 de biți (depășire)
+msg_expected_a_whole_number_got	Se aștepta un număr întreg, s-a primit {value}
+msg_could_not_build_bill_image	imaginea notei nu a putut fi creată
+msg_these_books_were_written_by	Aceste registre au fost scrise de un Khaynjo mai nou (schema {from}). Instalează acea versiune ca să le deschizi — această versiune deschide doar schema {SCHEMA_VERSION} și mai vechi. Fișierele tale nu au fost modificate.
+msg_could_not_check_the_books	Registrele nu au putut fi verificate: {e}
+msg_these_books_are_damaged_restore	Aceste registre sunt deteriorate ({check}). Restaurează o copie din Setări → Copie de rezervă (sau copiază un fișier .sqlite3 bun în dosarul backups). Fișierul nu a fost actualizat.
+msg_owner_pin_is_already_set	PIN-ul proprietarului este deja setat
+msg_pin_must_be_4_12	PIN-ul trebuie să aibă 4–12 cifre
+msg_owner_account_missing	Lipsește contul proprietarului
+msg_no_pin_reset_is_pending	Nu există nicio resetare de PIN în așteptare
+msg_choose_a_pin_other_than	Alege alt PIN decât 0000
+msg_pairing_code_missing	lipsește codul de asociere
+msg_server_address_required	Adresa serverului este obligatorie
+msg_server_id_missing	lipsește id-ul serverului
+msg_opening_credit_is_only_during	Creditul inițial se poate introduce doar la configurare
+msg_only_the_owner_can_seed	Doar Proprietar poate introduce creditul inițial
+msg_opening_balance_must_be_0	Soldul inițial trebuie să fie > 0
+msg_table_name_required	Numele mesei este obligatoriu
+msg_a_table_named_already_exists	Există deja o masă numită {name}
+msg_this_table_has_an_open	Această masă are o comandă deschisă — fă-i nota, mut-o sau eliberează masa mai întâi
+msg_product_not_found	Produsul nu a fost găsit
+msg_no_printer_for_that_place	Nicio imprimantă pentru acel loc — atribuie una pe dispozitivul principal al localului
+msg_kitchen_no_station_does_not	Bucătăria (fără stație) nu tipărește
+msg_enter_at_least_one_payment	Introdu cel puțin o sumă de plată
+msg_do_not_nest_mixed_pay	Nu include o plată mixtă în altă plată mixtă
+msg_use_cash_upi_card_and	Folosește Numerar, UPI, Card și/sau Pe credit
+msg_each_tender_can_appear_only	Fiecare metodă de plată poate apărea o singură dată
+msg_pick_a_customer_for_the	Alege un client pentru partea Pe credit
+msg_payment_parts_must_equal_bill	Părțile plății ({sum}) trebuie să fie egale cu nota ({charged})
+msg_a_0_bill_needs_one	O notă de ₹0 are nevoie de o metodă de plată la ₹0
+msg_each_payment_amount_must_be	Fiecare sumă de plată trebuie să fie > 0
+msg_expense_must_be_0	Cheltuiala trebuie să fie > 0
+msg_not_allowed_to_log_expenses	Nu ai voie să înregistrezi cheltuieli
+msg_say_how_the_expense_was	Spune cum a fost plătită cheltuiala
+msg_payment_parts_must_equal_the	Părțile plății ({sum}) trebuie să fie egale cu cheltuiala ({amount_paise})
+msg_each_part_must_be_0	Fiecare parte trebuie să fie > 0, plătită în numerar, prin bancă, UPI/rail sau card
+msg_amount_must_be_0	Suma trebuie să fie > 0
+msg_not_allowed_to_post_bank	Nu ai voie să înregistrezi mișcări bancare
+msg_bank_movement_not_found	Mișcarea bancară nu a fost găsită
+msg_unknown_language	Limbă necunoscută
+msg_unknown_country_code	Cod de țară necunoscut „{code}”
+msg_tax_rate_name_required	Numele cotei de taxă este obligatoriu
+msg_tax_rate_must_be_between	Cota de taxă trebuie să fie între 0% și 100%
+msg_tax_rate_not_found	Cota de taxă nu a fost găsită
+msg_no_tax_rate_named_type	Nu există cota de taxă „{typed}” — scrie un nume sau un procent
+msg_tax_must_be_between_0	Taxa % trebuie să fie între 0 și 100
+msg_only_the_owner_can_change	Doar Proprietar poate modifica casele suplimentare
+msg_only_the_owner_can_change_2	Doar Proprietar poate modifica vânzările cu valoare zero
+msg_period_must_be_1_90	Perioada trebuie să fie de 1–90 de zile
+msg_show_between_1_and_100	Afișează între 1 și 100 de articole
+msg_use_jpg_jpeg_png_or	Folosește jpg, jpeg, png sau webp (salvat ca WebP)
+msg_business_name_required	Numele afacerii este obligatoriu
+msg_active_branch_missing	Lipsește filiala activă
+msg_branch_name_required	Numele filialei este obligatoriu
+msg_branch_name_already_used	Numele filialei este deja folosit
+msg_category_not_found	Categoria nu a fost găsită
+msg_category_name_required	Numele categoriei este obligatoriu
+msg_station_name_required	Numele stației este obligatoriu
+msg_a_kitchen_station_named_already	Există deja o stație de bucătărie numită {name}
+msg_station_required	Stația este obligatorie
+msg_stock_change_must_not_be	Modificarea stocului nu poate fi zero
+msg_not_enough_stock_for_on	Stoc insuficient pentru {item}: {on_hand} disponibil
+msg_purchase_needs_at_least_one	Achiziția are nevoie de cel puțin un articol
+msg_on_account_purchase_needs_a	Achiziția pe cont are nevoie de un partener furnizor
+msg_supplier_party_not_found	Partenerul furnizor nu a fost găsit
+msg_purchase_quantity_must_be_0	Cantitatea achiziționată trebuie să fie > 0
+msg_unit_cost_cannot_be_negative	Costul unitar nu poate fi negativ
+msg_product_not_found_2	Produsul nu a fost găsit: {product_id}
+msg_type_delete_cloud_to_wipe	Scrie DELETE CLOUD ca să ștergi și copia de rezervă din cloud
+msg_snapshot_has_no_branch_id	Instantaneul nu are id de filială
+msg_that_snapshot_is_from_this	Acest instantaneu provine din filiala acestui dispozitiv
+msg_type_the_variants_e_g	Scrie variantele, de ex. Half=120, Full=200
+msg_note_text_required	Textul notiței este obligatoriu
+msg_use_jpg_jpeg_png_or_2	Folosește jpg, jpeg, png sau webp
+msg_use_pdf_or_txt	Folosește pdf sau txt
+msg_unknown_attachment_entity	Entitate de atașament necunoscută
+msg_no_file_on_this_attachment	Acest atașament nu are niciun fișier
+msg_credit_limit_exceeded_outstanding_limit	Limita de credit depășită: datorat {owed} / limită {limit} (paise)
+msg_not_enough_stock_for_on_2	Stoc insuficient pentru {item}: {on_hand} disponibil, {qty} pe notă
+msg_voucher_balance_changed_clear_redeem	Soldul voucherului s-a schimbat — anulează utilizarea și încearcă din nou
+msg_split_parts_must_equal_bill	Părțile împărțirii ({sum}) trebuie să fie egale cu nota ({total_paise})
+msg_amend_reason_required	Motivul corectării este obligatoriu
+msg_only_completed_sales_can_be	Doar vânzările finalizate pot fi corectate
+msg_sale_not_found_or_not	Vânzarea nu a fost găsită sau nu poate fi corectată
+msg_not_allowed_to_void	Nu ai voie să anulezi
+msg_void_reason_required	Motivul anulării este obligatoriu
+msg_sale_not_found_or_already	Vânzarea nu a fost găsită sau este deja anulată
+msg_not_allowed_to_undo	Nu ai voie să revii
+msg_sale_already_voided	Vânzarea este deja anulată
+msg_too_late_to_undo_void	Prea târziu pentru a reveni — anulează vânzarea din Jurnalul zilei
+msg_only_the_seller_can_undo	Doar vânzătorul poate reveni asupra acestei vânzări
+msg_not_allowed_to_refund	Nu ai voie să rambursezi
+msg_refund_reason_required	Motivul rambursării este obligatoriu
+msg_sale_not_found_or_not_2	Vânzarea nu a fost găsită sau nu poate fi rambursată
+msg_only_the_owner_can_forget	Doar Proprietar poate uita un dispozitiv asociat
+msg_only_the_owner_can_change_3	Doar Proprietar poate modifica codul de asociere
+msg_the_two_pins_do_not	Cele două PIN-uri nu se potrivesc
+msg_emergency_pin_must_be_4	PIN-ul de urgență trebuie să aibă 4–12 cifre
+msg_choose_a_pin_that_is	Alege un PIN care nu este PIN-ul de deblocare al nimănui (inclusiv al tău)
+msg_choose_a_pin_that_is_2	Alege un PIN care nu este parola de autentificare a nimănui
+msg_emergency_server_login_needs_a	Autentificarea de urgență pe server are nevoie de un nume de utilizator sau un email
+msg_the_two_passwords_do_not	Cele două parole nu se potrivesc
+msg_emergency_server_password_must_be	Parola de urgență a serverului trebuie să aibă cel puțin 6 caractere
+msg_choose_a_password_that_is	Alege o parolă care nu este parola de autentificare a nimănui
+msg_choose_a_password_that_is_2	Alege o parolă care nu este PIN-ul de deblocare al nimănui
+msg_choose_a_username_that_is	Alege un nume de utilizator care nu este autentificarea de personal a nimănui
+msg_choose_a_username_that_is_2	Alege un nume de utilizator diferit de emailul tău obișnuit din cloud
+msg_pick_staff_not_owner_for	Alege Personal, nu Proprietar, pentru această cale de deblocare
+msg_owner_admin_or_manager_pin	Pentru aprobare este nevoie de PIN de Proprietar, Administrator sau Manager
+msg_that_pin_is_not_an	Acest PIN nu este un PIN de Proprietar, Administrator sau Manager
+msg_could_not_allocate_a_free	Nu s-a putut aloca un nume de utilizator liber
+msg_staff_name_required	Numele angajatului este obligatoriu
+msg_username_required	Numele de utilizator este obligatoriu
+msg_username_is_already_used_pick	Numele de utilizator „{login_id}” este deja folosit — alege altul
+msg_not_allowed_to_manage_team	Nu ai voie să gestionezi echipa
+msg_cannot_create_or_assign_owner	Nu se poate crea sau atribui Proprietar în acest fel
+msg_cannot_give_a_job_above	Nu poți da o funcție mai înaltă decât a ta
+msg_cannot_grant_screens_you_do	Nu poți acorda ecrane pe care nu le ai
+msg_cannot_grant_rights_you_do	Nu poți acorda drepturi pe care nu le ai
+msg_cannot_change_owner_this_way	Nu se poate modifica Proprietar în acest fel
+msg_only_the_owner_can_change_4	Doar Proprietar poate modifica pe cineva cu funcție mai înaltă decât a ta
+msg_staff_not_found	Angajatul nu a fost găsit
+msg_cannot_change_owner_permissions_this	Nu se pot modifica permisiunile Proprietar în acest fel
+msg_staff_not_found_or_is	Angajatul nu a fost găsit sau este Proprietar
+msg_cannot_change_owner_login_this	Nu se poate modifica autentificarea Proprietar în acest fel
+msg_password_must_be_at_least	Parola trebuie să aibă cel puțin 4 caractere
+msg_only_the_user_can_change	Doar utilizatorul își poate schimba propria parolă
+msg_only_you_can_change_your	Doar tu îți poți schimba propriul PIN
+msg_only_they_can_change_their	Doar persoana respectivă își poate schimba propriul PIN
+msg_cannot_deactivate_yourself	Nu te poți dezactiva pe tine însuți
+msg_table_is_already_in_use	Masa este deja ocupată
+msg_table_is_not_running	Masa nu este activă
+msg_this_table_has_an_open_2	Această masă are o notă deschisă — înregistrează mai întâi plata, apoi se eliberează
+msg_not_allowed_for_kitchen	Nu este permis pentru bucătărie
+msg_ticket_already_finished	Bonul este deja finalizat
+msg_only_a_finished_ticket_can	Doar un bon finalizat poate fi readus
+msg_that_ticket_is_too_old	Acest bon este prea vechi pentru a fi readus
+msg_cannot_recall_this_ticket	Acest bon nu poate fi readus
+msg_scheme_name_required	Numele schemei este obligatoriu
+msg_party_name_required	Numele partenerului este obligatoriu
+msg_has_a_debtor_advance_balance	{name} are un sold de debitor/avans — achită-l sau trece-l pe pierderi înainte de ștergere
+msg_has_a_creditor_ap_balance	{name} are un sold de creditor (datorii) — plătește-l sau trece-l pe pierderi înainte de ștergere
+msg_not_allowed_to_collect_credit	Nu ai voie să încasezi creditul
+msg_use_cash_upi_rail_or	Folosește Numerar, UPI/rail sau Card
+msg_only_owner_manager_can_write	Doar Proprietar/Manager poate trece creditul pe pierderi
+msg_nothing_to_write_off_balance	Nimic de trecut pe pierderi — soldul este deja zero
+msg_write_off_needs_a_reason	Trecerea pe pierderi are nevoie de un motiv
+msg_nothing_payable_for_this_party	Nimic de plătit pentru acest partener
+msg_only_owner_manager_can_write_2	Doar Proprietar/Manager poate trece datoriile pe pierderi
+msg_nothing_to_write_off	Nimic de trecut pe pierderi
+msg_only_the_owner_can_change_5	Doar Proprietar poate alege ce unități apar în liste
+msg_unknown_unit	Unitate necunoscută „{code}”
+msg_unit_code_and_name_required	Codul și numele unității sunt obligatorii
+msg_is_a_currency_not_a	„{code}” este o monedă, nu o unitate de măsură — banii nu se convertesc niciodată ca greutatea sau lungimea
+msg_need_two_different_unit_codes	Sunt necesare două coduri de unitate diferite
+msg_conversion_factor_must_be_0	Factorul de conversie trebuie să fie > 0
+msg_unit_does_not_exist_add	Unitatea „{code}” nu există — adaug-o mai întâi
+msg_is_a_standard_unit_its	„{from_code}” este o unitate standard — conversiile ei sunt fixe și automate. Definește în schimb cealaltă unitate (de ex. 1 sac = 25 kg)
+msg_cannot_link_to_different_kinds	Nu se poate lega {from_code} ({a}) de {to_code} ({b}) — tipuri diferite de măsură
+msg_that_would_make_a_loop	Asta ar crea o buclă — „{to_code}” duce deja înapoi la „{from_code}”
+msg_cannot_convert_to_different_kinds	Nu se poate converti {from_code} ({from_family}) în {to_code} ({to_family}) — tipuri diferite de măsură
+msg_converted_quantity_is_too_large	Cantitatea convertită este prea mare
+msg_could_not_write_the_backup	Copia de rezervă nu a putut fi scrisă în {path}: {e}
+msg_could_not_copy_the_backup	Copia de rezervă nu a putut fi copiată în {path}: {e}
+msg_no_backup_at	Nicio copie de rezervă în {path}
+msg_could_not_restore_the_books	Restaurarea nu a reușit — registrele erau ocupate; încearcă din nou
+msg_not_enough_stock_for_on_3	Stoc insuficient pentru {name}: {on_hand} disponibil, corectarea necesită {qty}
+msg_is_damaged_pick_another_backup	{file} este deteriorat ({check}) — alege altă copie de rezervă
+msg_is_another_app_s_backup	{file} este copia de rezervă a altei aplicații, nu a acestor registre
+msg_was_made_by_a_newer	{file} a fost creat de un Khaynjo mai nou (schema {n}); această versiune deschide până la schema {SCHEMA_VERSION}
+msg_bad_counter_draft	Ciornă de casă greșită: {e}
+msg_no_open_counter_draft_with	Nicio ciornă de casă deschisă cu acest id
+msg_nothing_to_park_add_items	Nimic de salvat ca ciornă — adaugă articole în coș
+msg_that_counter_draft_is_no	Această ciornă de casă nu mai este deschisă
+msg_waitlist_entry_not_found_or	Intrarea din lista de așteptare nu a fost găsită sau este deja așezată
+msg_waitlist_entry_not_found	Intrarea din lista de așteptare nu a fost găsită
+msg_only_unsent_lines_can_change	Doar liniile netrimise pot schimba bucătăria
+msg_no_open_order_on_that	Nicio comandă deschisă la acea masă
+msg_no_open_bill	Nicio notă deschisă
+msg_need_at_least_as_many	Pentru împărțire egală sunt necesare cel puțin atâtea articole câți invitați
+msg_assign_seat_numbers_on_at	Atribuie mai întâi numere de loc pentru cel puțin două grupuri de articole
+msg_no_items_in_that_category	Niciun articol în acea categorie
+msg_price_cannot_be_negative	Prețul nu poate fi negativ
+msg_give_a_percent_or_a	Dă un procent sau o sumă fixă
+msg_top_up_must_be_positive	Reîncărcarea trebuie să fie pozitivă
+msg_spend_must_be_positive	Cheltuirea trebuie să fie pozitivă
+msg_wallet_has_only	Portofelul are doar {amount}
+msg_voucher_code_required	Codul voucherului este obligatoriu
+msg_voucher_amount_must_be_positive	Suma voucherului trebuie să fie pozitivă
+msg_voucher_not_found	Voucherul nu a fost găsit
+msg_wrong_pin	PIN greșit
+msg_is_already_clocked_in	{name} a pontat deja intrarea
+msg_is_not_clocked_in	{name} nu a pontat intrarea
+msg_add_at_least_one_line	Adaugă cel puțin o linie
+msg_purchase_order_not_found	Comanda de achiziție nu a fost găsită
+msg_po_already_received_or_cancelled	Comanda de achiziție este deja recepționată sau anulată
+msg_unknown_product	Produs necunoscut {pid}
+msg_no_lines_to_transfer	Nicio linie de transferat
+msg_bad_transfer_file	Fișier de transfer greșit: {e}
+msg_bad_aggregator_file	Fișier de agregator greșit: {e}
+msg_at_most_dishes_at_a	Cel mult {GUEST_ORDER_MAX_ITEMS} feluri o dată
+msg_no_owner_on_books	Niciun proprietar în registre
+msg_that_dish_is_not_on	Acest fel nu este în meniul pentru oaspeți — nu s-a adăugat nimic
+msg_type_a_message_first	Scrie mai întâi un mesaj
+msg_channel_must_be_sms_or	Canalul trebuie să fie sms sau whatsapp
+msg_is_not_a_quantity	„{value}” nu este o cantitate
+msg_must_be_more_than_0	„{value}” trebuie să fie mai mare de 0
+msg_write_as_item_quantity_e	Scrie „{part}” ca Articol=cantitate, de ex. Orez=0.2
+msg_reorder_level_can_t_be	Nivelul de recomandare nu poate fi negativ
+msg_missing_kot_id	Lipsește id-ul KOT
+msg_unknown_kot	KOT necunoscut: {id}
+msg_use_numbers_like_1_to	Folosește numere, de ex. de la 1 la 20
+msg_add_at_most_200_tables	Adaugă cel mult 200 de mese o dată
+msg_stock_move_missing_id	stock.move nu are id
+msg_stock_ran_out_while_charging	Stocul s-a epuizat la încasarea pentru {product_id}
+msg_read	Citire {path}: {e}
+msg_write	Scriere {path}: {e}
+msg_only_the_owner_can_export	Doar Proprietar poate exporta localul ca șablon
+msg_is_not_empty	{path} nu este gol
+msg_scheme_names_an_item_that	Schema {scheme} numește un articol care nu mai este în meniu
+msg_no_usable_template_json_in	Niciun template.json utilizabil în {path}: {e}
+msg_tax_rate_must_be_between_2	Cota de taxă {name}: trebuie să fie între 0% și 100%
+msg_recipe_names_not_in_this	{dish}: rețeta numește {item} — nu este în acest șablon
+msg_scheme_no_item_named	Schema {scheme}: niciun articol numit {name}
+msg_shop_logo	Sigla localului: {e}
+msg_unknown_staff_role	Rol de personal necunoscut „{role}”
+msg_unknown_kot_slip_in_shop	kot_slip necunoscut „{other}” în shop_defaults.json
+msg_write_thumb	Scriere miniatură: {e}
+msg_type_the_amount_first	Scrie mai întâi suma
+msg_only_one_way_can_be	Doar o metodă poate rămâne goală (primește restul)
+msg_each_way_needs_an_amount	Fiecare metodă are nevoie de o sumă mai mare de zero
+msg_the_other_ways_already_cover	Celelalte metode acoperă deja suma — elimină-o pe cea goală
+msg_the_ways_add_up_to	Metodele însumează {:.2}, nu {:.2}
 msg_no_table_named	Nicio masă numită „{name}”
 msg_cancelled_no_slip	S-a anulat {item} — apare pe ecranul «Bucătărie»; tipărirea automată KOT este oprită, deci nu se tipărește bon de anulare
 msg_cancelled_slip	S-a anulat {item} — bucătăria primește un bon de anulare

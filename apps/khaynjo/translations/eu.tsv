@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — sukaldeko txarteletarako hobe sare
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} gailuak CUPS raw ilara bat behar du, edo erabili host:9100
 msg_set_your_price_then_add	{name} — ezarri zure prezioa, eta gero «Gehitu artikulua»
 msg_did_not_take_the_whole	{what}: ez du txartel osoa onartu
+msg_empty_file	Fitxategi hutsa
+msg_unknown_guest_list	Gonbidatu-zerrenda ezezaguna '{other}'
+msg_party_not_found	Ez da aldea aurkitu
+msg_unknown_menu_template	Menu-txantiloi ezezaguna '{template_id}'
+msg_csv_must_be_utf_8	CSVak UTF-8 testua izan behar du
+msg_unknown_bank_movement	Banku-mugimendu ezezaguna
+msg_branch_not_found	Ez da adarra aurkitu
+msg_only_owner_or_admin_can	Jabeak edo Administratzaileak bakarrik garbi dezake historia
+msg_that_item_is_no_longer	Artikulu hori jada ez dago «Artikuluak» atalean
+msg_private_code_must_be_digits	Kode pribatuak {PRIVATE_CODE_LEN} digitu izan behar ditu
+msg_private_code_must_be_digits_2	Kode pribatuak digituak bakarrik izan ditzake
+msg_unsupported_catalogue_index_schema_want	Katalogo-indizearen eskema ez da onartzen {n} (espero zena: {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Katalogo-manifestuaren eskema ez da onartzen {n} (espero zena: {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Katalogo-manifestuak ez du id-rik
+msg_catalogue_manifest_missing_title	Katalogo-manifestuak ez du izenbururik
+msg_template_id_required	Txantiloiaren id-a behar da
+msg_unsafe_catalogue_path	Katalogo-bide ez-segurua '{rel}'
+msg_download_state	deskargaren egoera: {e}
+msg_checksum_mismatch	Kontrol-batura ez dator bat: {rel}
+msg_unsupported_items_index_schema_want	Artikulu-indizearen eskema ez da onartzen {n} (espero zena: {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Apaleko paketeak publikoak dira soilik
+msg_stub_template	behin-behineko txantiloia: {e}
+msg_catalogue_manifest_missing_template	Katalogo-manifestuak ez du txantiloirik
+msg_template_checksum_mismatch	Txantiloiaren kontrol-batura ez dator bat
+msg_no_template_json_in	Ez dago template.json fitxategirik hemen: {path}
+msg_currency_scale_overflow	Moneta-eskalaren gainezkatzea
+msg_amount_overflow	Zenbatekoaren gainezkatzea
+msg_money_overflow	Diruaren gainezkatzea
+msg_bad_modifier_price_for	Aldatzailearen prezio okerra honentzat: '{name}'
+msg_modifier_price_cannot_be_negative	Aldatzailearen prezioa ezin da negatiboa izan
+msg_option_group_needs_a_name	Aukera-taldeak izen bat behar du (adib. Tamaina*: Txikia=199 edo Osagarriak+3: …)
+msg_bad_max_after_in_use	Gehienezko okerra + ondoren hemen: '{raw}' — erabili Osagarriak+3:
+msg_add_on_max_is_at	Osagarrien gehienezkoa 20 da gehienez
+msg_bad_schedule_price_in	Ordutegi-prezio okerra hemen: '{part}'
+msg_schedule_price_cannot_be_negative	Ordutegi-prezioa ezin da negatiboa izan
+msg_schedule_window_needs_a_time	Ordutegi-tarteak ordu-tarte bat behar du
+msg_schedule_needs_hh_mm_hh	Ordutegiak HH:MM-HH:MM behar du hemen: '{part}'
+msg_time_range_needs_hh_mm	Ordu-tarteak HH:MM-HH:MM behar du, jasotakoa: '{s}'
+msg_bad_time_want_hh_mm	Ordu okerra '{s}' (HH:MM espero zen)
+msg_bad_day	Egun okerra '{a}'
+msg_not_a_branch_snapshot	Ez da adar-argazkia: {e}
+msg_not_a_plain_http_s	ez da http(s) helbide arrunta
+msg_a_development_build_talks_only	garapen-bertsio batek ordenagailu honekin edo LANarekin bakarrik hitz egiten du, ez {host} helbidearekin
+msg_a_release_build_talks_to	argitalpen-bertsio batek ekoizpenarekin https bidez bakarrik hitz egiten du
+msg_a_release_build_never_talks	argitalpen-bertsio batek ez du inoiz hitz egiten helbide lokal edo LAN batekin ({host})
+msg_type_a_range_like_d1	Idatzi tarte bat, adib. D1-D20
+msg_quantity_required	Kantitatea behar da
+msg_quantity_must_be_a_number	Kantitateak zenbaki bat izan behar du
+msg_amount_required	Zenbatekoa behar da
+msg_invalid_amount	Zenbateko baliogabea
+msg_too_many_decimal_places	Hamartar gehiegi
+msg_invalid_percent	Ehuneko baliogabea
+msg_percent_must_be_between_0	Ehunekoak 0 eta 100 artean egon behar du
+msg_this_template_is_for_not	Txantiloi hau {app} aplikaziorako da, ez Khaynjorako
+msg_this_template_needs_a_newer	Txantiloi honek Khaynjo berriago bat behar du — eguneratu aplikazioa lehenik
+msg_windows_did_not_allow_it	Windowsek ez du baimendu (administratzaile-eskaera ukatu da)
+msg_the_firewall_rule_was_not	Ez da suebakiaren araua gehitu — galdetu PC honetako administratzaile-kontua kudeatzen duenari
+msg_no_admin_prompt_on_this	Ez dago administratzaile-eskaerarik ordenagailu honetan (pkexec: {e}) — ireki TCP {DEFAULT_PORT} eta UDP {DISCOVERY_PORT} bere suebakian
+msg_the_firewall_still_blocks_tcp	Suebakiak oraindik blokeatzen du TCP {DEFAULT_PORT} — ireki suebakiaren ezarpenetan
+msg_could_not_free_port_for	Ezin izan da {DEFAULT_PORT} ataka askatu denda honentzat — berrabiarazi aplikazioa
+msg_shop_lan_is_starting_tap	Dendako LANa abiarazten ari da — sakatu berriro «Baimendu kutxa gehigarriak»
+msg_port_is_busy_close_the	{DEFAULT_PORT} ataka okupatuta dago — itxi ordenagailu honetako beste denda-aplikazioa, eta gero berriro «Baimendu kutxa gehigarriak» ({e})
+msg_every_sent_dish_is_skipped	Bidalitako plater guztiak saltatuta daude — sakatu «Inprimatuan» berriro inprimatu nahi dituzunetan
+msg_missing_kot_id_send_a	KOT id-a falta da — bidali KOT bat lehenik, eta gero inprimatu berriro
+msg_kot_has_no_dishes_to	{kot_no} KOTak ez du inprimatzeko platerik
+msg_not_allowed_to_reprint_kitchen	Ez dago baimenik sukaldean berriro inprimatzeko: {name}
+msg_no_cancelled_dishes_on_this	Ez dago plater bertan behera utzirik eskaera honetan
+msg_not_allowed_to_print_kitchen	Ez dago baimenik sukaldean inprimatzeko: {name}
+msg_connection_closed_before_the_request	konexioa itxi egin da eskaera osatu aurretik
+msg_customer_not_found_pick_an	Ez da bezeroa aurkitu — aukeratu lehendik dagoen alde bat
+msg_customer_required	Bezeroa behar da
+msg_bad_pay_method	ordainketa-modu okerra
+msg_table_not_found_2	ez da mahaia aurkitu
+msg_needs_a_customer	{what} aukerak bezero bat behar du
+msg_multi_tender_sale_must_use	Ordainketa-modu anitzeko salmentak ordainketa zatitua erabili behar du
+msg_amount_does_not_fit_in	{value} zenbatekoa ez da sartzen 64 biteko osoko batean (gainezkatzea)
+msg_expected_a_whole_number_got	Zenbaki oso bat espero zen, jasotakoa: {value}
+msg_could_not_build_bill_image	ezin izan da kontuaren irudia sortu
+msg_these_books_were_written_by	Liburu hauek Khaynjo berriago batek idatzi ditu ({from} eskema). Instalatu bertsio hori irekitzeko — bertsio honek {SCHEMA_VERSION} eskema eta zaharragoak bakarrik irekitzen ditu. Zure fitxategiak ez dira aldatu.
+msg_could_not_check_the_books	Ezin izan dira liburuak egiaztatu: {e}
+msg_these_books_are_damaged_restore	Liburu hauek hondatuta daude ({check}). Leheneratu babeskopia bat Ezarpenak → Babeskopia atalean (edo kopiatu .sqlite3 on bat babeskopien karpetara). Fitxategia ez da eguneratu.
+msg_owner_pin_is_already_set	Jabearen PINa ezarrita dago jada
+msg_pin_must_be_4_12	PINak 4–12 digitu izan behar ditu
+msg_owner_account_missing	Jabearen kontua falta da
+msg_no_pin_reset_is_pending	Ez dago PIN berrezartzerik zain
+msg_choose_a_pin_other_than	Aukeratu 0000 ez den PIN bat
+msg_pairing_code_missing	parekatze-kodea falta da
+msg_server_address_required	Zerbitzariaren helbidea behar da
+msg_server_id_missing	zerbitzariaren id-a falta da
+msg_opening_credit_is_only_during	Hasierako kreditua konfigurazioan bakarrik jar daiteke
+msg_only_the_owner_can_seed	Jabeak bakarrik jar dezake hasierako kreditua
+msg_opening_balance_must_be_0	Hasierako saldoak > 0 izan behar du
+msg_table_name_required	Mahaiaren izena behar da
+msg_a_table_named_already_exists	Badago jada {name} izeneko mahai bat
+msg_this_table_has_an_open	Mahai honek eskaera irekia du — kobratu, mugitu edo askatu lehenik
+msg_product_not_found	Ez da produktua aurkitu
+msg_no_printer_for_that_place	Ez dago inprimagailurik leku horretarako — esleitu bat dendako gailuan
+msg_kitchen_no_station_does_not	Sukaldeak (geltokirik gabe) ez du inprimatzen
+msg_enter_at_least_one_payment	Sartu gutxienez ordainketa-zenbateko bat
+msg_do_not_nest_mixed_pay	Ez sartu ordainketa mistoa beste ordainketa misto baten barruan
+msg_use_cash_upi_card_and	Erabili Eskudirua, UPI, Txartela eta/edo Kreditua
+msg_each_tender_can_appear_only	Ordainketa-modu bakoitza behin bakarrik ager daiteke
+msg_pick_a_customer_for_the	Aukeratu bezero bat Kreditua zatirako
+msg_payment_parts_must_equal_bill	Ordainketaren zatiek ({sum}) kontuaren berdinak izan behar dute ({charged})
+msg_a_0_bill_needs_one	₹0-ko kontu batek ₹0-ko ordainketa-modu bat behar du
+msg_each_payment_amount_must_be	Ordainketa-zenbateko bakoitzak > 0 izan behar du
+msg_expense_must_be_0	Gastuak > 0 izan behar du
+msg_not_allowed_to_log_expenses	Ez dago baimenik gastuak erregistratzeko
+msg_say_how_the_expense_was	Adierazi nola ordaindu zen gastua
+msg_payment_parts_must_equal_the	Ordainketaren zatiek ({sum}) gastuaren berdinak izan behar dute ({amount_paise})
+msg_each_part_must_be_0	Zati bakoitzak > 0 izan behar du, eskudiruz, bankuz, UPI/berehalako ordainketaz edo txartelez ordainduta
+msg_amount_must_be_0	Zenbatekoak > 0 izan behar du
+msg_not_allowed_to_post_bank	Ez dago baimenik banku-mugimenduak erregistratzeko
+msg_bank_movement_not_found	Ez da banku-mugimendua aurkitu
+msg_unknown_language	Hizkuntza ezezaguna
+msg_unknown_country_code	Herrialde-kode ezezaguna "{code}"
+msg_tax_rate_name_required	Zerga-tasaren izena behar da
+msg_tax_rate_must_be_between	Zerga-tasak % 0 eta % 100 artean egon behar du
+msg_tax_rate_not_found	Ez da zerga-tasa aurkitu
+msg_no_tax_rate_named_type	Ez dago "{typed}" izeneko zerga-tasarik — idatzi izen bat edo ehuneko bat
+msg_tax_must_be_between_0	Zerga % 0 eta 100 artean egon behar du
+msg_only_the_owner_can_change	Jabeak bakarrik alda ditzake kutxa gehigarriak
+msg_only_the_owner_can_change_2	Jabeak bakarrik alda ditzake zero balioko salmentak
+msg_period_must_be_1_90	Aldiak 1–90 egun izan behar ditu
+msg_show_between_1_and_100	Erakutsi 1 eta 100 artikulu artean
+msg_use_jpg_jpeg_png_or	Erabili jpg, jpeg, png edo webp (WebP gisa gordetzen da)
+msg_business_name_required	Negozioaren izena behar da
+msg_active_branch_missing	Adar aktiboa falta da
+msg_branch_name_required	Adarraren izena behar da
+msg_branch_name_already_used	Adarraren izena erabilita dago jada
+msg_category_not_found	Ez da kategoria aurkitu
+msg_category_name_required	Kategoriaren izena behar da
+msg_station_name_required	Geltokiaren izena behar da
+msg_a_kitchen_station_named_already	Badago jada {name} izeneko sukalde-geltoki bat
+msg_station_required	Geltokia behar da
+msg_stock_change_must_not_be	Stock-aldaketak ezin du zero izan
+msg_not_enough_stock_for_on	Ez dago nahikoa stock {item} artikulurako: {on_hand} eskuragarri
+msg_purchase_needs_at_least_one	Erosketak gutxienez artikulu bat behar du
+msg_on_account_purchase_needs_a	Kontura egindako erosketak hornitzaile bat behar du
+msg_supplier_party_not_found	Ez da hornitzailea aurkitu
+msg_purchase_quantity_must_be_0	Erosketa-kantitateak > 0 izan behar du
+msg_unit_cost_cannot_be_negative	Unitate-kostua ezin da negatiboa izan
+msg_product_not_found_2	Ez da produktua aurkitu: {product_id}
+msg_type_delete_cloud_to_wipe	Idatzi DELETE CLOUD hodeiko babeskopia ere ezabatzeko
+msg_snapshot_has_no_branch_id	Argazkiak ez du adar-id-rik
+msg_that_snapshot_is_from_this	Argazki hori gailu honen beraren adarrekoa da
+msg_type_the_variants_e_g	Idatzi aldaerak, adib. Erdia=120, Osoa=200
+msg_note_text_required	Oharraren testua behar da
+msg_use_jpg_jpeg_png_or_2	Erabili jpg, jpeg, png edo webp
+msg_use_pdf_or_txt	Erabili pdf edo txt
+msg_unknown_attachment_entity	Eranskinaren entitate ezezaguna
+msg_no_file_on_this_attachment	Eranskin honek ez du fitxategirik
+msg_credit_limit_exceeded_outstanding_limit	Kreditu-muga gainditu da: zorra {owed} / muga {limit} (paise)
+msg_not_enough_stock_for_on_2	Ez dago nahikoa stock {item} artikulurako: {on_hand} eskuragarri, {qty} kontuan
+msg_voucher_balance_changed_clear_redeem	Bonuaren saldoa aldatu da — kendu trukea eta saiatu berriro
+msg_split_parts_must_equal_bill	Zatiek ({sum}) kontuaren berdinak izan behar dute ({total_paise})
+msg_amend_reason_required	Zuzenketaren arrazoia behar da
+msg_only_completed_sales_can_be	Amaitutako salmentak bakarrik zuzen daitezke
+msg_sale_not_found_or_not	Ez da salmenta aurkitu edo ezin da zuzendu
+msg_not_allowed_to_void	Ez dago baimenik baliogabetzeko
+msg_void_reason_required	Baliogabetzearen arrazoia behar da
+msg_sale_not_found_or_already	Ez da salmenta aurkitu edo baliogabetuta dago jada
+msg_not_allowed_to_undo	Ez dago baimenik desegiteko
+msg_sale_already_voided	Salmenta baliogabetuta dago jada
+msg_too_late_to_undo_void	Beranduegi da desegiteko — baliogabetu salmenta «Eguneko liburua» ataletik
+msg_only_the_seller_can_undo	Saltzaileak bakarrik desegin dezake salmenta hau
+msg_not_allowed_to_refund	Ez dago baimenik dirua itzultzeko
+msg_refund_reason_required	Itzulketaren arrazoia behar da
+msg_sale_not_found_or_not_2	Ez da salmenta aurkitu edo ezin da itzuli
+msg_only_the_owner_can_forget	Jabeak bakarrik ahaztu dezake parekatutako gailu bat
+msg_only_the_owner_can_change_3	Jabeak bakarrik alda dezake parekatze-kodea
+msg_the_two_pins_do_not	Bi PINak ez datoz bat
+msg_emergency_pin_must_be_4	Larrialdiko PINak 4–12 digitu izan behar ditu
+msg_choose_a_pin_that_is	Aukeratu inoren desblokeatze-PINa ez den PIN bat (zurea barne)
+msg_choose_a_pin_that_is_2	Aukeratu inoren saio-hasierako pasahitza ez den PIN bat
+msg_emergency_server_login_needs_a	Zerbitzariko larrialdiko saio-hasierak erabiltzaile-izen bat edo helbide elektroniko bat behar du
+msg_the_two_passwords_do_not	Bi pasahitzak ez datoz bat
+msg_emergency_server_password_must_be	Zerbitzariko larrialdiko pasahitzak gutxienez 6 karaktere izan behar ditu
+msg_choose_a_password_that_is	Aukeratu inoren saio-hasierako pasahitza ez den pasahitz bat
+msg_choose_a_password_that_is_2	Aukeratu inoren desblokeatze-PINa ez den pasahitz bat
+msg_choose_a_username_that_is	Aukeratu inongo langileren saio-hasiera ez den erabiltzaile-izen bat
+msg_choose_a_username_that_is_2	Aukeratu zure ohiko hodeiko helbide elektronikoa ez den erabiltzaile-izen bat
+msg_pick_staff_not_owner_for	Aukeratu Langileak, ez Jabea, desblokeatze-bide honetarako
+msg_owner_admin_or_manager_pin	Jabearen, Administratzailearen edo Kudeatzailearen PINa behar da hau onartzeko
+msg_that_pin_is_not_an	PIN hori ez da Jabearena, Administratzailearena edo Kudeatzailearena
+msg_could_not_allocate_a_free	Ezin izan da erabiltzaile-izen libre bat esleitu
+msg_staff_name_required	Langilearen izena behar da
+msg_username_required	Erabiltzaile-izena behar da
+msg_username_is_already_used_pick	"{login_id}" erabiltzaile-izena erabilita dago jada — aukeratu beste bat
+msg_not_allowed_to_manage_team	Ez dago baimenik taldea kudeatzeko
+msg_cannot_create_or_assign_owner	Ezin da Jabea sortu edo esleitu modu honetan
+msg_cannot_give_a_job_above	Ezin duzu zurea baino goragoko lanpostu bat eman
+msg_cannot_grant_screens_you_do	Ezin dituzu zuk ez dituzun pantailak eman
+msg_cannot_grant_rights_you_do	Ezin dituzu zuk ez dituzun eskubideak eman
+msg_cannot_change_owner_this_way	Ezin da Jabea aldatu modu honetan
+msg_only_the_owner_can_change_4	Jabeak bakarrik alda dezake zure lanpostutik gorako norbait
+msg_staff_not_found	Ez da langilea aurkitu
+msg_cannot_change_owner_permissions_this	Ezin dira Jabearen baimenak aldatu modu honetan
+msg_staff_not_found_or_is	Ez da langilea aurkitu edo Jabea da
+msg_cannot_change_owner_login_this	Ezin da Jabearen saio-hasiera aldatu modu honetan
+msg_password_must_be_at_least	Pasahitzak gutxienez 4 karaktere izan behar ditu
+msg_only_the_user_can_change	Erabiltzaileak berak bakarrik alda dezake bere pasahitza
+msg_only_you_can_change_your	Zuk zeuk bakarrik alda dezakezu zure PINa
+msg_only_they_can_change_their	Pertsona horrek berak bakarrik alda dezake bere PINa
+msg_cannot_deactivate_yourself	Ezin duzu zeure burua desaktibatu
+msg_table_is_already_in_use	Mahaia erabiltzen ari dira jada
+msg_table_is_not_running	Mahaia ez dago martxan
+msg_this_table_has_an_open_2	Mahai honek kontu irekia du — erregistratu ordainketa lehenik, eta gero askatuko da
+msg_not_allowed_for_kitchen	Ez dago baimenduta sukalderako
+msg_ticket_already_finished	Tiketa amaituta dago jada
+msg_only_a_finished_ticket_can	Amaitutako tiketak bakarrik berreskura daitezke
+msg_that_ticket_is_too_old	Tiket hori zaharregia da berreskuratzeko
+msg_cannot_recall_this_ticket	Ezin da tiket hau berreskuratu
+msg_scheme_name_required	Planaren izena behar da
+msg_party_name_required	Aldearen izena behar da
+msg_has_a_debtor_advance_balance	{name} aldeak zordun/aurrerakin saldoa du — likidatu edo kitatu ezabatu aurretik
+msg_has_a_creditor_ap_balance	{name} aldeak hartzekodun saldoa (ordaintzekoak) du — ordaindu edo kitatu ezabatu aurretik
+msg_not_allowed_to_collect_credit	Ez dago baimenik kreditua kobratzeko
+msg_use_cash_upi_rail_or	Erabili Eskudirua, UPI/berehalako ordainketa edo Txartela
+msg_only_owner_manager_can_write	Jabeak/Kudeatzaileak bakarrik kita dezake kreditua
+msg_nothing_to_write_off_balance	Ez dago ezer kitatzeko — saldoa garbi dago jada
+msg_write_off_needs_a_reason	Kitatzeak arrazoi bat behar du
+msg_nothing_payable_for_this_party	Ez dago ezer ordaintzeko alde honi
+msg_only_owner_manager_can_write_2	Jabeak/Kudeatzaileak bakarrik kita ditzake ordaintzekoak
+msg_nothing_to_write_off	Ez dago ezer kitatzeko
+msg_only_the_owner_can_change_5	Jabeak bakarrik alda dezake hautatzaileetan zein unitate agertzen diren
+msg_unknown_unit	Unitate ezezaguna '{code}'
+msg_unit_code_and_name_required	Unitatearen kodea eta izena behar dira
+msg_is_a_currency_not_a	'{code}' moneta bat da, ez neurri-unitate bat — dirua ez da inoiz pisua edo luzera bezala bihurtzen
+msg_need_two_different_unit_codes	Bi unitate-kode desberdin behar dira
+msg_conversion_factor_must_be_0	Bihurketa-faktoreak > 0 izan behar du
+msg_unit_does_not_exist_add	'{code}' unitatea ez dago — gehitu unitatea lehenik
+msg_is_a_standard_unit_its	'{from_code}' unitate estandarra da — bere bihurketak finkoak eta automatikoak dira. Definitu beste unitatea horren ordez (adib. 1 zaku = 25 kg)
+msg_cannot_link_to_different_kinds	Ezin da {from_code} ({a}) lotu {to_code} ({b}) unitatearekin — neurri mota desberdinak dira
+msg_that_would_make_a_loop	Horrek begizta bat sortuko luke — '{to_code}' unitateak '{from_code}' unitatera itzultzen du jada
+msg_cannot_convert_to_different_kinds	Ezin da {from_code} ({from_family}) bihurtu {to_code} ({to_family}) unitatera — neurri mota desberdinak dira
+msg_converted_quantity_is_too_large	Bihurtutako kantitatea handiegia da
+msg_could_not_write_the_backup	Ezin izan da babeskopia idatzi hemen: {path}: {e}
+msg_could_not_copy_the_backup	Ezin izan da babeskopia kopiatu hona: {path}: {e}
+msg_no_backup_at	Ez dago babeskopiarik hemen: {path}
+msg_could_not_restore_the_books	Ezin izan da leheneratu — liburuak lanpetuta zeuden; saiatu berriro
+msg_not_enough_stock_for_on_3	Ez dago nahikoa stock {name} artikulurako: {on_hand} eskuragarri, zuzenketak {qty} behar ditu
+msg_is_damaged_pick_another_backup	{file} hondatuta dago ({check}) — aukeratu beste babeskopia bat
+msg_is_another_app_s_backup	{file} beste aplikazio baten babeskopia da, ez liburu hauena
+msg_was_made_by_a_newer	{file} Khaynjo berriago batek egin du ({n} eskema); bertsio honek {SCHEMA_VERSION} eskemara arte irekitzen du
+msg_bad_counter_draft	Mostradoreko zirriborro okerra: {e}
+msg_no_open_counter_draft_with	Ez dago id hori duen mostradoreko zirriborro irekirik
+msg_nothing_to_park_add_items	Ez dago ezer zain uzteko — gehitu artikuluak saskira
+msg_that_counter_draft_is_no	Mostradoreko zirriborro hori jada ez dago irekita
+msg_waitlist_entry_not_found_or	Ez da itxaron-zerrendako sarrera aurkitu edo eserita dago jada
+msg_waitlist_entry_not_found	Ez da itxaron-zerrendako sarrera aurkitu
+msg_only_unsent_lines_can_change	Bidali gabeko lerroek bakarrik alda dezakete sukaldea
+msg_no_open_order_on_that	Ez dago eskaera irekirik mahai horretan
+msg_no_open_bill	Ez dago kontu irekirik
+msg_need_at_least_as_many	Berdin zatitzeko, gutxienez gonbidatuak adina artikulu behar dira
+msg_assign_seat_numbers_on_at	Esleitu lehenik eserleku-zenbakiak gutxienez bi artikulu-talderi
+msg_no_items_in_that_category	Ez dago artikulurik kategoria horretan
+msg_price_cannot_be_negative	Prezioa ezin da negatiboa izan
+msg_give_a_percent_or_a	Eman ehuneko bat edo zenbateko finko bat
+msg_top_up_must_be_positive	Kargak positiboa izan behar du
+msg_spend_must_be_positive	Gastuak positiboa izan behar du
+msg_wallet_has_only	Zorroak {amount} bakarrik du
+msg_voucher_code_required	Bonuaren kodea behar da
+msg_voucher_amount_must_be_positive	Bonuaren zenbatekoak positiboa izan behar du
+msg_voucher_not_found	Ez da bonua aurkitu
+msg_wrong_pin	PIN okerra
+msg_is_already_clocked_in	{name} sarrera fitxatuta dago jada
+msg_is_not_clocked_in	{name} ez dago sarrera fitxatuta
+msg_add_at_least_one_line	Gehitu gutxienez lerro bat
+msg_purchase_order_not_found	Ez da erosketa-agindua aurkitu
+msg_po_already_received_or_cancelled	Erosketa-agindua jasota edo bertan behera utzita dago jada
+msg_unknown_product	Produktu ezezaguna {pid}
+msg_no_lines_to_transfer	Ez dago transferitzeko lerrorik
+msg_bad_transfer_file	Transferentzia-fitxategi okerra: {e}
+msg_bad_aggregator_file	Eskaera-plataformaren fitxategi okerra: {e}
+msg_at_most_dishes_at_a	Gehienez {GUEST_ORDER_MAX_ITEMS} plater aldi berean
+msg_no_owner_on_books	Ez dago Jaberik liburuetan
+msg_that_dish_is_not_on	Plater hori ez dago bezeroen menuan — ez da ezer gehitu
+msg_type_a_message_first	Idatzi mezu bat lehenik
+msg_channel_must_be_sms_or	Kanalak sms edo whatsapp izan behar du
+msg_is_not_a_quantity	"{value}" ez da kantitate bat
+msg_must_be_more_than_0	"{value}" 0 baino handiagoa izan behar da
+msg_write_as_item_quantity_e	Idatzi "{part}" Artikulua=kantitatea gisa, adib. Arroza=0.2
+msg_reorder_level_can_t_be	Berreskatze-mailak ezin du negatiboa izan
+msg_missing_kot_id	KOT id-a falta da
+msg_unknown_kot	KOT ezezaguna: {id}
+msg_use_numbers_like_1_to	Erabili zenbakiak, adib. 1etik 20ra
+msg_add_at_most_200_tables	Gehitu gehienez 200 mahai aldi berean
+msg_stock_move_missing_id	stock.move id-a falta da
+msg_stock_ran_out_while_charging	Stocka agortu da {product_id} kobratzean
+msg_read	Irakurri {path}: {e}
+msg_write	Idatzi {path}: {e}
+msg_only_the_owner_can_export	Jabeak bakarrik esporta dezake denda txantiloi gisa
+msg_is_not_empty	{path} ez dago hutsik
+msg_scheme_names_an_item_that	{scheme} planak jada menuan ez dagoen artikulu bat aipatzen du
+msg_no_usable_template_json_in	Ez dago template.json erabilgarririk hemen: {path}: {e}
+msg_tax_rate_must_be_between_2	{name} zerga-tasa: % 0 eta % 100 artean egon behar du
+msg_recipe_names_not_in_this	{dish}: errezetak {item} aipatzen du — ez dago txantiloi honetan
+msg_scheme_no_item_named	{scheme} plana: ez dago {name} izeneko artikulurik
+msg_shop_logo	Dendaren logotipoa: {e}
+msg_unknown_staff_role	Langile-rol ezezaguna '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip ezezaguna '{other}' shop_defaults.json fitxategian
+msg_write_thumb	Idatzi miniatura: {e}
+msg_type_the_amount_first	Idatzi zenbatekoa lehenik
+msg_only_one_way_can_be	Modu bakarra utz daiteke hutsik (gainerakoa hartzen du)
+msg_each_way_needs_an_amount	Modu bakoitzak zero baino handiagoa den zenbateko bat behar du
+msg_the_other_ways_already_cover	Beste moduek zenbatekoa estaltzen dute jada — kendu hutsik dagoena
+msg_the_ways_add_up_to	Moduen batura {:.2} da, ez {:.2}
 msg_no_table_named	Ez dago “{name}” izeneko mahairik
 msg_cancelled_no_slip	{item} ezeztatuta — «Sukaldea» pantailan; KOTen inprimatze automatikoa desaktibatuta dago, beraz ez da ezeztapen-orririk inprimatuko
 msg_cancelled_slip	{item} ezeztatuta — sukaldeak ezeztapen-orri bat jasoko du

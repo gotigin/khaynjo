@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — za kuhinjske listiće radije koris
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} treba CUPS raw red ili koristite host:9100
 msg_set_your_price_then_add	{name} — postavite cijenu, zatim «Dodaj stavku»
 msg_did_not_take_the_whole	{what}: cijeli listić nije prihvaćen
+msg_empty_file	Prazna datoteka
+msg_unknown_guest_list	Nepoznat popis gostiju '{other}'
+msg_party_not_found	Stranka nije pronađena
+msg_unknown_menu_template	Nepoznat predložak jelovnika '{template_id}'
+msg_csv_must_be_utf_8	CSV mora biti UTF-8 tekst
+msg_unknown_bank_movement	Nepoznat bankovni promet
+msg_branch_not_found	Podružnica nije pronađena
+msg_only_owner_or_admin_can	Samo Vlasnik ili Admin može izbrisati povijest
+msg_that_item_is_no_longer	Ta stavka više nije u odjeljku «Stavke»
+msg_private_code_must_be_digits	Privatni kod mora imati {PRIVATE_CODE_LEN} znamenki
+msg_private_code_must_be_digits_2	Privatni kod smije sadržavati samo znamenke
+msg_unsupported_catalogue_index_schema_want	Nepodržana shema indeksa kataloga {n} (očekuje se {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Nepodržana shema manifesta kataloga {n} (očekuje se {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	U manifestu kataloga nedostaje id
+msg_catalogue_manifest_missing_title	U manifestu kataloga nedostaje naslov
+msg_template_id_required	Potreban je id predloška
+msg_unsafe_catalogue_path	Nesigurna putanja kataloga '{rel}'
+msg_download_state	stanje preuzimanja: {e}
+msg_checksum_mismatch	Kontrolni zbroj se ne podudara: {rel}
+msg_unsupported_items_index_schema_want	Nepodržana shema indeksa stavki {n} (očekuje se {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Paketi s police su samo javni
+msg_stub_template	privremeni predložak: {e}
+msg_catalogue_manifest_missing_template	U manifestu kataloga nedostaje predložak
+msg_template_checksum_mismatch	Kontrolni zbroj predloška se ne podudara
+msg_no_template_json_in	Nema template.json u {path}
+msg_currency_scale_overflow	Preljev skale valute
+msg_amount_overflow	Preljev iznosa
+msg_money_overflow	Preljev novčanog iznosa
+msg_bad_modifier_price_for	Neispravna cijena dodatka za '{name}'
+msg_modifier_price_cannot_be_negative	Cijena dodatka ne može biti negativna
+msg_option_group_needs_a_name	Skupina opcija treba naziv (npr. Veličina*: Mala=199 ili Dodaci+3: …)
+msg_bad_max_after_in_use	Neispravan maksimum nakon + u '{raw}' — koristite Dodaci+3:
+msg_add_on_max_is_at	Najviše 20 dodataka
+msg_bad_schedule_price_in	Neispravna cijena rasporeda u '{part}'
+msg_schedule_price_cannot_be_negative	Cijena rasporeda ne može biti negativna
+msg_schedule_window_needs_a_time	Razdoblje rasporeda treba vremenski raspon
+msg_schedule_needs_hh_mm_hh	Raspored treba HH:MM-HH:MM u '{part}'
+msg_time_range_needs_hh_mm	Vremenski raspon treba HH:MM-HH:MM, dobiveno '{s}'
+msg_bad_time_want_hh_mm	Neispravno vrijeme '{s}' (očekuje se HH:MM)
+msg_bad_day	Neispravan dan '{a}'
+msg_not_a_branch_snapshot	Nije snimka podružnice: {e}
+msg_not_a_plain_http_s	nije obična http(s) adresa
+msg_a_development_build_talks_only	razvojna verzija komunicira samo s ovim računalom ili LAN-om, ne s {host}
+msg_a_release_build_talks_to	izdana verzija komunicira s produkcijom samo preko https
+msg_a_release_build_never_talks	izdana verzija nikad ne komunicira s lokalnom ili LAN adresom ({host})
+msg_type_a_range_like_d1	Upišite raspon poput D1-D20
+msg_quantity_required	Potrebna je količina
+msg_quantity_must_be_a_number	Količina mora biti broj
+msg_amount_required	Potreban je iznos
+msg_invalid_amount	Neispravan iznos
+msg_too_many_decimal_places	Previše decimalnih mjesta
+msg_invalid_percent	Neispravan postotak
+msg_percent_must_be_between_0	Postotak mora biti između 0 i 100
+msg_this_template_is_for_not	Ovaj predložak je za {app}, ne za Khaynjo
+msg_this_template_needs_a_newer	Ovaj predložak treba noviji Khaynjo — najprije ažurirajte aplikaciju
+msg_windows_did_not_allow_it	Windows to nije dopustio (administratorski upit je odbijen)
+msg_the_firewall_rule_was_not	Pravilo vatrozida nije dodano — pitajte osobu koja upravlja administratorskim računom ovog računala
+msg_no_admin_prompt_on_this	Na ovom računalu nema administratorskog upita (pkexec: {e}) — otvorite TCP {DEFAULT_PORT} i UDP {DISCOVERY_PORT} u njegovom vatrozidu
+msg_the_firewall_still_blocks_tcp	Vatrozid još blokira TCP {DEFAULT_PORT} — otvorite ga u postavkama vatrozida
+msg_could_not_free_port_for	Nije moguće osloboditi port {DEFAULT_PORT} za ovu trgovinu — ponovno pokrenite aplikaciju
+msg_shop_lan_is_starting_tap	LAN trgovine se pokreće — ponovno dodirnite «Dopusti dodatne blagajne»
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} je zauzet — zatvorite drugu aplikaciju trgovine na ovom računalu, zatim ponovno «Dopusti dodatne blagajne» ({e})
+msg_every_sent_dish_is_skipped	Sva poslana jela su preskočena — dodirnite «U ispisu» na onima koja treba ponovno ispisati
+msg_missing_kot_id_send_a	Nedostaje KOT id — najprije pošaljite KOT, zatim ponovno ispišite
+msg_kot_has_no_dishes_to	KOT {kot_no} nema jela za ispis
+msg_not_allowed_to_reprint_kitchen	Nije dopušten ponovni ispis za kuhinju: {name}
+msg_no_cancelled_dishes_on_this	Na ovoj narudžbi nema otkazanih jela
+msg_not_allowed_to_print_kitchen	Nije dopušten ispis za kuhinju: {name}
+msg_connection_closed_before_the_request	veza je zatvorena prije nego što je zahtjev dovršen
+msg_customer_not_found_pick_an	Kupac nije pronađen — odaberite postojeću stranku
+msg_customer_required	Potreban je kupac
+msg_bad_pay_method	neispravan način plaćanja
+msg_table_not_found_2	stol nije pronađen
+msg_needs_a_customer	{what} treba kupca
+msg_multi_tender_sale_must_use	Prodaja s više načina plaćanja mora koristiti način plaćanja split
+msg_amount_does_not_fit_in	Iznos {value} ne stane u 64-bitni cijeli broj (preljev)
+msg_expected_a_whole_number_got	Očekuje se cijeli broj, dobiveno {value}
+msg_could_not_build_bill_image	nije moguće izraditi sliku računa
+msg_these_books_were_written_by	Ove knjige zapisao je noviji Khaynjo (shema {from}). Instalirajte tu verziju da ih otvorite — ova verzija otvara samo shemu {SCHEMA_VERSION} i starije. Vaše datoteke nisu promijenjene.
+msg_could_not_check_the_books	Nije moguće provjeriti knjige: {e}
+msg_these_books_are_damaged_restore	Ove knjige su oštećene ({check}). Vratite sigurnosnu kopiju iz Postavke → Sigurnosna kopija (ili kopirajte ispravnu .sqlite3 u mapu backups). Datoteka nije nadograđena.
+msg_owner_pin_is_already_set	PIN Vlasnika je već postavljen
+msg_pin_must_be_4_12	PIN mora imati 4–12 znamenki
+msg_owner_account_missing	Nedostaje račun Vlasnika
+msg_no_pin_reset_is_pending	Nema zahtjeva za poništavanje PIN-a
+msg_choose_a_pin_other_than	Odaberite PIN različit od 0000
+msg_pairing_code_missing	nedostaje kod za uparivanje
+msg_server_address_required	Potrebna je adresa poslužitelja
+msg_server_id_missing	nedostaje id poslužitelja
+msg_opening_credit_is_only_during	Početni dug unosi se samo tijekom postavljanja
+msg_only_the_owner_can_seed	Samo Vlasnik može unijeti početni dug
+msg_opening_balance_must_be_0	Početno stanje mora biti > 0
+msg_table_name_required	Potreban je naziv stola
+msg_a_table_named_already_exists	Stol s nazivom {name} već postoji
+msg_this_table_has_an_open	Ovaj stol ima otvorenu narudžbu — najprije je naplatite, premjestite ili oslobodite
+msg_product_not_found	Proizvod nije pronađen
+msg_no_printer_for_that_place	Nema pisača za to mjesto — dodijelite ga na uređaju trgovine
+msg_kitchen_no_station_does_not	Kuhinja (bez stanice) ne ispisuje
+msg_enter_at_least_one_payment	Unesite barem jedan iznos plaćanja
+msg_do_not_nest_mixed_pay	Ne ugnježđujte mješovito plaćanje
+msg_use_cash_upi_card_and	Koristite Gotovina, UPI, Kartica i/ili Stranke
+msg_each_tender_can_appear_only	Svaki način plaćanja može se pojaviti samo jednom
+msg_pick_a_customer_for_the	Odaberite kupca za dio na dug
+msg_payment_parts_must_equal_bill	Dijelovi plaćanja ({sum}) moraju biti jednaki računu ({charged})
+msg_a_0_bill_needs_one	Račun od ₹0 treba jedan način plaćanja od ₹0
+msg_each_payment_amount_must_be	Svaki iznos plaćanja mora biti > 0
+msg_expense_must_be_0	Trošak mora biti > 0
+msg_not_allowed_to_log_expenses	Nije dopušteno bilježiti troškove
+msg_say_how_the_expense_was	Navedite kako je trošak plaćen
+msg_payment_parts_must_equal_the	Dijelovi plaćanja ({sum}) moraju biti jednaki trošku ({amount_paise})
+msg_each_part_must_be_0	Svaki dio mora biti > 0, plaćen gotovinom, bankom, UPI/rail ili karticom
+msg_amount_must_be_0	Iznos mora biti > 0
+msg_not_allowed_to_post_bank	Nije dopušteno knjižiti bankovne promete
+msg_bank_movement_not_found	Bankovni promet nije pronađen
+msg_unknown_language	Nepoznat jezik
+msg_unknown_country_code	Nepoznat kod države „{code}”
+msg_tax_rate_name_required	Potreban je naziv porezne stope
+msg_tax_rate_must_be_between	Porezna stopa mora biti između 0% i 100%
+msg_tax_rate_not_found	Porezna stopa nije pronađena
+msg_no_tax_rate_named_type	Nema porezne stope „{typed}” — upišite naziv ili postotak
+msg_tax_must_be_between_0	Porez % mora biti između 0 i 100
+msg_only_the_owner_can_change	Samo Vlasnik može mijenjati dodatne blagajne
+msg_only_the_owner_can_change_2	Samo Vlasnik može mijenjati prodaje nulte vrijednosti
+msg_period_must_be_1_90	Razdoblje mora biti 1–90 dana
+msg_show_between_1_and_100	Prikažite između 1 i 100 stavki
+msg_use_jpg_jpeg_png_or	Koristite jpg, jpeg, png ili webp (sprema se kao WebP)
+msg_business_name_required	Potreban je naziv tvrtke
+msg_active_branch_missing	Nedostaje aktivna podružnica
+msg_branch_name_required	Potreban je naziv podružnice
+msg_branch_name_already_used	Naziv podružnice već se koristi
+msg_category_not_found	Kategorija nije pronađena
+msg_category_name_required	Potreban je naziv kategorije
+msg_station_name_required	Potreban je naziv stanice
+msg_a_kitchen_station_named_already	Kuhinjska stanica s nazivom {name} već postoji
+msg_station_required	Potrebna je stanica
+msg_stock_change_must_not_be	Promjena zalihe ne smije biti nula
+msg_not_enough_stock_for_on	Nema dovoljno zalihe za {item}: na stanju {on_hand}
+msg_purchase_needs_at_least_one	Nabava treba barem jednu stavku
+msg_on_account_purchase_needs_a	Nabava na dug treba stranku dobavljača
+msg_supplier_party_not_found	Stranka dobavljača nije pronađena
+msg_purchase_quantity_must_be_0	Količina nabave mora biti > 0
+msg_unit_cost_cannot_be_negative	Jedinična cijena ne može biti negativna
+msg_product_not_found_2	Proizvod nije pronađen: {product_id}
+msg_type_delete_cloud_to_wipe	Upišite DELETE CLOUD da izbrišete i sigurnosnu kopiju u oblaku
+msg_snapshot_has_no_branch_id	Snimka nema id podružnice
+msg_that_snapshot_is_from_this	Ta snimka je iz vlastite podružnice ovog uređaja
+msg_type_the_variants_e_g	Upišite varijante, npr. Pola=120, Puno=200
+msg_note_text_required	Potreban je tekst bilješke
+msg_use_jpg_jpeg_png_or_2	Koristite jpg, jpeg, png ili webp
+msg_use_pdf_or_txt	Koristite pdf ili txt
+msg_unknown_attachment_entity	Nepoznat entitet privitka
+msg_no_file_on_this_attachment	Ovaj privitak nema datoteku
+msg_credit_limit_exceeded_outstanding_limit	Prekoračen limit duga: dugovanje {owed} / limit {limit} (paise)
+msg_not_enough_stock_for_on_2	Nema dovoljno zalihe za {item}: na stanju {on_hand}, na računu {qty}
+msg_voucher_balance_changed_clear_redeem	Stanje vaučera se promijenilo — poništite iskorištavanje i pokušajte ponovno
+msg_split_parts_must_equal_bill	Podijeljeni dijelovi ({sum}) moraju biti jednaki računu ({total_paise})
+msg_amend_reason_required	Potreban je razlog izmjene
+msg_only_completed_sales_can_be	Samo dovršene prodaje mogu se izmijeniti
+msg_sale_not_found_or_not	Prodaja nije pronađena ili se ne može izmijeniti
+msg_not_allowed_to_void	Nije dopušteno stornirati
+msg_void_reason_required	Potreban je razlog storna
+msg_sale_not_found_or_already	Prodaja nije pronađena ili je već stornirana
+msg_not_allowed_to_undo	Nije dopušteno poništiti
+msg_sale_already_voided	Prodaja je već stornirana
+msg_too_late_to_undo_void	Prekasno za poništavanje — umjesto toga stornirajte prodaju iz odjeljka «Dnevnik»
+msg_only_the_seller_can_undo	Samo prodavač može poništiti ovu prodaju
+msg_not_allowed_to_refund	Nije dopušten povrat novca
+msg_refund_reason_required	Potreban je razlog povrata
+msg_sale_not_found_or_not_2	Prodaja nije pronađena ili se ne može vratiti
+msg_only_the_owner_can_forget	Samo Vlasnik može zaboraviti upareni uređaj
+msg_only_the_owner_can_change_3	Samo Vlasnik može promijeniti kod za uparivanje
+msg_the_two_pins_do_not	Dva PIN-a se ne podudaraju
+msg_emergency_pin_must_be_4	PIN za hitne slučajeve mora imati 4–12 znamenki
+msg_choose_a_pin_that_is	Odaberite PIN koji nije ničiji PIN za otključavanje (uključujući vaš)
+msg_choose_a_pin_that_is_2	Odaberite PIN koji nije ničija lozinka za prijavu
+msg_emergency_server_login_needs_a	Prijava za hitne slučajeve na poslužitelj treba korisničko ime ili e-poštu
+msg_the_two_passwords_do_not	Dvije lozinke se ne podudaraju
+msg_emergency_server_password_must_be	Lozinka za hitne slučajeve na poslužitelju mora imati barem 6 znakova
+msg_choose_a_password_that_is	Odaberite lozinku koja nije ničija lozinka za prijavu
+msg_choose_a_password_that_is_2	Odaberite lozinku koja nije ničiji PIN za otključavanje
+msg_choose_a_username_that_is	Odaberite korisničko ime koje nije ničija prijava osoblja
+msg_choose_a_username_that_is_2	Odaberite korisničko ime koje nije vaša uobičajena e-pošta za oblak
+msg_pick_staff_not_owner_for	Za ovaj način otključavanja odaberite Osoblje, ne Vlasnika
+msg_owner_admin_or_manager_pin	Za odobrenje je potreban PIN Vlasnika, Admina ili Voditelja
+msg_that_pin_is_not_an	Taj PIN nije PIN Vlasnika, Admina ili Voditelja
+msg_could_not_allocate_a_free	Nije moguće dodijeliti slobodno korisničko ime
+msg_staff_name_required	Potrebno je ime zaposlenika
+msg_username_required	Potrebno je korisničko ime
+msg_username_is_already_used_pick	Korisničko ime „{login_id}” već se koristi — odaberite drugo
+msg_not_allowed_to_manage_team	Nije dopušteno upravljati timom
+msg_cannot_create_or_assign_owner	Vlasnik se ne može stvoriti ni dodijeliti na ovaj način
+msg_cannot_give_a_job_above	Ne možete dodijeliti posao iznad vlastitog
+msg_cannot_grant_screens_you_do	Ne možete dodijeliti zaslone koje sami nemate
+msg_cannot_grant_rights_you_do	Ne možete dodijeliti prava koja sami nemate
+msg_cannot_change_owner_this_way	Vlasnik se ne može mijenjati na ovaj način
+msg_only_the_owner_can_change_4	Samo Vlasnik može mijenjati nekoga iznad vašeg posla
+msg_staff_not_found	Zaposlenik nije pronađen
+msg_cannot_change_owner_permissions_this	Dopuštenja Vlasnika ne mogu se mijenjati na ovaj način
+msg_staff_not_found_or_is	Zaposlenik nije pronađen ili je Vlasnik
+msg_cannot_change_owner_login_this	Prijava Vlasnika ne može se mijenjati na ovaj način
+msg_password_must_be_at_least	Lozinka mora imati barem 4 znaka
+msg_only_the_user_can_change	Samo korisnik može promijeniti vlastitu lozinku
+msg_only_you_can_change_your	Samo vi možete promijeniti svoj PIN
+msg_only_they_can_change_their	Samo ta osoba može promijeniti svoj PIN
+msg_cannot_deactivate_yourself	Ne možete deaktivirati sami sebe
+msg_table_is_already_in_use	Stol je već zauzet
+msg_table_is_not_running	Stol nije aktivan
+msg_this_table_has_an_open_2	Ovaj stol ima otvoren račun — najprije zabilježite plaćanje, zatim se oslobađa
+msg_not_allowed_for_kitchen	Nije dopušteno za kuhinju
+msg_ticket_already_finished	Listić je već završen
+msg_only_a_finished_ticket_can	Samo završeni listić može se vratiti
+msg_that_ticket_is_too_old	Taj listić je prestar za vraćanje
+msg_cannot_recall_this_ticket	Ovaj listić ne može se vratiti
+msg_scheme_name_required	Potreban je naziv sheme
+msg_party_name_required	Potreban je naziv stranke
+msg_has_a_debtor_advance_balance	{name} ima dugovni/predujamski saldo — podmirite ga ili otpišite prije brisanja
+msg_has_a_creditor_ap_balance	{name} ima vjerovnički (AP) saldo — platite ga ili otpišite prije brisanja
+msg_not_allowed_to_collect_credit	Nije dopuštena naplata duga
+msg_use_cash_upi_rail_or	Koristite Gotovina, UPI/rail ili Kartica
+msg_only_owner_manager_can_write	Samo Vlasnik/Voditelj može otpisati dug
+msg_nothing_to_write_off_balance	Nema se što otpisati — saldo je već podmiren
+msg_write_off_needs_a_reason	Otpis treba razlog
+msg_nothing_payable_for_this_party	Ovoj stranci ništa se ne duguje
+msg_only_owner_manager_can_write_2	Samo Vlasnik/Voditelj može otpisati obveze
+msg_nothing_to_write_off	Nema se što otpisati
+msg_only_the_owner_can_change_5	Samo Vlasnik može mijenjati koje se jedinice prikazuju u izbornicima
+msg_unknown_unit	Nepoznata jedinica '{code}'
+msg_unit_code_and_name_required	Potrebni su kod i naziv jedinice
+msg_is_a_currency_not_a	'{code}' je valuta, a ne mjerna jedinica — novac se nikad ne pretvara kao težina ili duljina
+msg_need_two_different_unit_codes	Potrebna su dva različita koda jedinica
+msg_conversion_factor_must_be_0	Faktor pretvorbe mora biti > 0
+msg_unit_does_not_exist_add	Jedinica '{code}' ne postoji — najprije dodajte jedinicu
+msg_is_a_standard_unit_its	'{from_code}' je standardna jedinica — njezine pretvorbe su fiksne i automatske. Umjesto toga definirajte drugu jedinicu (npr. 1 vreća = 25 kg)
+msg_cannot_link_to_different_kinds	Nije moguće povezati {from_code} ({a}) s {to_code} ({b}) — različite vrste mjera
+msg_that_would_make_a_loop	To bi stvorilo petlju — '{to_code}' već vodi natrag do '{from_code}'
+msg_cannot_convert_to_different_kinds	Nije moguće pretvoriti {from_code} ({from_family}) u {to_code} ({to_family}) — različite vrste mjera
+msg_converted_quantity_is_too_large	Pretvorena količina je prevelika
+msg_could_not_write_the_backup	Nije moguće zapisati sigurnosnu kopiju u {path}: {e}
+msg_could_not_copy_the_backup	Nije moguće kopirati sigurnosnu kopiju u {path}: {e}
+msg_no_backup_at	Nema sigurnosne kopije na {path}
+msg_could_not_restore_the_books	Vraćanje nije uspjelo — knjige su bile zauzete; pokušajte ponovno
+msg_not_enough_stock_for_on_3	Nema dovoljno zalihe za {name}: na stanju {on_hand}, izmjena treba {qty}
+msg_is_damaged_pick_another_backup	{file} je oštećena ({check}) — odaberite drugu sigurnosnu kopiju
+msg_is_another_app_s_backup	{file} je sigurnosna kopija druge aplikacije, ne ovih knjiga
+msg_was_made_by_a_newer	{file} je izradio noviji Khaynjo (shema {n}); ova verzija otvara do sheme {SCHEMA_VERSION}
+msg_bad_counter_draft	Neispravan nacrt za pultom: {e}
+msg_no_open_counter_draft_with	Nema otvorenog nacrta za pultom s tim id-om
+msg_nothing_to_park_add_items	Nema se što parkirati — dodajte stavke u košaricu
+msg_that_counter_draft_is_no	Taj nacrt za pultom više nije otvoren
+msg_waitlist_entry_not_found_or	Unos na listi čekanja nije pronađen ili je već smješten
+msg_waitlist_entry_not_found	Unos na listi čekanja nije pronađen
+msg_only_unsent_lines_can_change	Samo neposlane stavke mogu promijeniti kuhinju
+msg_no_open_order_on_that	Na tom stolu nema otvorene narudžbe
+msg_no_open_bill	Nema otvorenog računa
+msg_need_at_least_as_many	Za ravnomjernu podjelu treba barem onoliko stavki koliko ima gostiju
+msg_assign_seat_numbers_on_at	Najprije dodijelite brojeve sjedala barem dvjema skupinama stavki
+msg_no_items_in_that_category	U toj kategoriji nema stavki
+msg_price_cannot_be_negative	Cijena ne može biti negativna
+msg_give_a_percent_or_a	Navedite postotak ili fiksni iznos
+msg_top_up_must_be_positive	Nadoplata mora biti pozitivna
+msg_spend_must_be_positive	Potrošnja mora biti pozitivna
+msg_wallet_has_only	U novčaniku je samo {amount}
+msg_voucher_code_required	Potreban je kod vaučera
+msg_voucher_amount_must_be_positive	Iznos vaučera mora biti pozitivan
+msg_voucher_not_found	Vaučer nije pronađen
+msg_wrong_pin	Pogrešan PIN
+msg_is_already_clocked_in	{name} je već prijavljen/a na smjenu
+msg_is_not_clocked_in	{name} nije prijavljen/a na smjenu
+msg_add_at_least_one_line	Dodajte barem jednu stavku
+msg_purchase_order_not_found	Narudžbenica nije pronađena
+msg_po_already_received_or_cancelled	Narudžbenica je već primljena ili otkazana
+msg_unknown_product	Nepoznat proizvod {pid}
+msg_no_lines_to_transfer	Nema stavki za prijenos
+msg_bad_transfer_file	Neispravna datoteka prijenosa: {e}
+msg_bad_aggregator_file	Neispravna datoteka agregatora: {e}
+msg_at_most_dishes_at_a	Najviše {GUEST_ORDER_MAX_ITEMS} jela odjednom
+msg_no_owner_on_books	U knjigama nema Vlasnika
+msg_that_dish_is_not_on	To jelo nije na jelovniku za goste — ništa nije dodano
+msg_type_a_message_first	Najprije upišite poruku
+msg_channel_must_be_sms_or	Kanal mora biti sms ili whatsapp
+msg_is_not_a_quantity	„{value}” nije količina
+msg_must_be_more_than_0	„{value}” mora biti veće od 0
+msg_write_as_item_quantity_e	Napišite „{part}” kao Stavka=količina, npr. Riža=0.2
+msg_reorder_level_can_t_be	Razina ponovne narudžbe ne može biti negativna
+msg_missing_kot_id	Nedostaje KOT id
+msg_unknown_kot	Nepoznat KOT: {id}
+msg_use_numbers_like_1_to	Koristite brojeve poput 1 do 20
+msg_add_at_most_200_tables	Dodajte najviše 200 stolova odjednom
+msg_stock_move_missing_id	stock.move nema id
+msg_stock_ran_out_while_charging	Zaliha je ponestala tijekom naplate {product_id}
+msg_read	Čitanje {path}: {e}
+msg_write	Zapisivanje {path}: {e}
+msg_only_the_owner_can_export	Samo Vlasnik može izvesti trgovinu kao predložak
+msg_is_not_empty	{path} nije prazno
+msg_scheme_names_an_item_that	Shema {scheme} navodi stavku koja više nije na jelovniku
+msg_no_usable_template_json_in	Nema upotrebljivog template.json u {path}: {e}
+msg_tax_rate_must_be_between_2	Porezna stopa {name}: mora biti između 0% i 100%
+msg_recipe_names_not_in_this	{dish}: recept navodi {item} — nije u ovom predlošku
+msg_scheme_no_item_named	Shema {scheme}: nema stavke s nazivom {name}
+msg_shop_logo	Logotip trgovine: {e}
+msg_unknown_staff_role	Nepoznata uloga osoblja '{role}'
+msg_unknown_kot_slip_in_shop	Nepoznat kot_slip '{other}' u shop_defaults.json
+msg_write_thumb	Zapisivanje sličice: {e}
+msg_type_the_amount_first	Najprije upišite iznos
+msg_only_one_way_can_be	Samo jedan način može ostati prazan (on uzima ostatak)
+msg_each_way_needs_an_amount	Svaki način treba iznos veći od nule
+msg_the_other_ways_already_cover	Ostali načini već pokrivaju iznos — uklonite prazni
+msg_the_ways_add_up_to	Načini zajedno daju {:.2}, a ne {:.2}
 msg_no_table_named	Nema stola s imenom „{name}”
 msg_cancelled_no_slip	Otkazano: {item} — vidljivo na zaslonu «Kuhinja»; automatski ispis KOT-a je isključen, pa nema listića otkaza
 msg_cancelled_slip	Otkazano: {item} — kuhinja dobiva listić otkaza

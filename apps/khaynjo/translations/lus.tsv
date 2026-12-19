@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — chawhmeh ticket atan Remkhawh → 
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} hian CUPS raw queue a ngai, a nih loh leh host:9100 hmang rawh
 msg_set_your_price_then_add	{name} — i man dah la, chuan «Thil telh»
 msg_did_not_take_the_whole	{what} hian ticket pum a la lo
+msg_empty_file	File ruak
+msg_unknown_guest_list	Khual list hriat loh '{other}'
+msg_party_not_found	Party hmuh a ni lo
+msg_unknown_menu_template	Menu template hriat loh '{template_id}'
+msg_csv_must_be_utf_8	CSV hi UTF-8 text a ni tur a ni
+msg_unknown_bank_movement	Bank sum kalna hriat loh
+msg_branch_not_found	Branch hmuh a ni lo
+msg_only_owner_or_admin_can	Neitu emaw Admin chauhin history an paih thei
+msg_that_item_is_no_longer	Chu thil chu Thil-ah a awm tawh lo
+msg_private_code_must_be_digits	Code thup hi nambar {PRIVATE_CODE_LEN} a ni tur a ni
+msg_private_code_must_be_digits_2	Code thup hi nambar chauh a ni tur a ni
+msg_unsupported_catalogue_index_schema_want	Catalogue index schema {n} hi a thawk thei lo ({SCHEMA_V1} a ngai)
+msg_unsupported_catalogue_manifest_schema_want	Catalogue manifest schema {n} hi a thawk thei lo ({SCHEMA_V1} a ngai)
+msg_catalogue_manifest_missing_id	Catalogue manifest-ah id a awm lo
+msg_catalogue_manifest_missing_title	Catalogue manifest-ah thupui a awm lo
+msg_template_id_required	Template id a ngai
+msg_unsafe_catalogue_path	Catalogue path him lo '{rel}'
+msg_download_state	download dinhmun: {e}
+msg_checksum_mismatch	Checksum a inmil lo: {rel}
+msg_unsupported_items_index_schema_want	Thil index schema {n} hi a thawk thei lo ({SCHEMA_V1} a ngai)
+msg_shelf_packs_are_public_only	Shelf pack-te hi public chauh an ni
+msg_stub_template	template bul: {e}
+msg_catalogue_manifest_missing_template	Catalogue manifest-ah template a awm lo
+msg_template_checksum_mismatch	Template checksum a inmil lo
+msg_no_template_json_in	{path}-ah template.json a awm lo
+msg_currency_scale_overflow	Pawisa scale a tam lutuk
+msg_amount_overflow	Zat a tam lutuk
+msg_money_overflow	Pawisa a tam lutuk
+msg_bad_modifier_price_for	'{name}' atan modifier man dik lo
+msg_modifier_price_cannot_be_negative	Modifier man hi negative a ni thei lo
+msg_option_group_needs_a_name	Option group hian hming a ngai (entir Size*: Small=199 emaw Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}'-ah + hnung max dik lo — Toppings+3: hmang rawh
+msg_add_on_max_is_at	Add-on max hi 20 aia tam a ni thei lo
+msg_bad_schedule_price_in	'{part}'-ah schedule man dik lo
+msg_schedule_price_cannot_be_negative	Schedule man hi negative a ni thei lo
+msg_schedule_window_needs_a_time	Schedule window hian hun chin a ngai
+msg_schedule_needs_hh_mm_hh	'{part}'-ah schedule hian HH:MM-HH:MM a ngai
+msg_time_range_needs_hh_mm	Hun chin hian HH:MM-HH:MM a ngai, a lo lut '{s}'
+msg_bad_time_want_hh_mm	Hun dik lo '{s}' (HH:MM a ngai)
+msg_bad_day	Ni dik lo '{a}'
+msg_not_a_branch_snapshot	Branch snapshot a ni lo: {e}
+msg_not_a_plain_http_s	http(s) address pangngai a ni lo
+msg_a_development_build_talks_only	development build hian he machine emaw LAN chauh a be thei, {host} a be lo
+msg_a_release_build_talks_to	release build hian production chu https-ah chauh a be
+msg_a_release_build_never_talks	release build hian local emaw LAN address ({host}) a be ngai lo
+msg_type_a_range_like_d1	D1-D20 ang hian chin ziak rawh
+msg_quantity_required	Zat a ngai
+msg_quantity_must_be_a_number	Zat hi nambar a ni tur a ni
+msg_amount_required	Sum zat a ngai
+msg_invalid_amount	Sum zat dik lo
+msg_too_many_decimal_places	Decimal hnungah nambar a tam lutuk
+msg_invalid_percent	Percent dik lo
+msg_percent_must_be_between_0	Percent hi 0 leh 100 inkar a ni tur a ni
+msg_this_template_is_for_not	He template hi {app} atan a ni, Khaynjo atan a ni lo
+msg_this_template_needs_a_newer	He template hian Khaynjo thar zawk a ngai — app hi update hmasa rawh
+msg_windows_did_not_allow_it	Windows-in a phal lo (admin zawhna chu hnawl a ni)
+msg_the_firewall_rule_was_not	Firewall dan belh a ni lo — he PC admin account enkawltu zawt rawh
+msg_no_admin_prompt_on_this	He computer-ah admin zawhna a awm lo (pkexec: {e}) — a firewall-ah TCP {DEFAULT_PORT} leh UDP {DISCOVERY_PORT} hawng rawh
+msg_the_firewall_still_blocks_tcp	Firewall-in TCP {DEFAULT_PORT} a la dang — firewall setting-ah hawng rawh
+msg_could_not_free_port_for	He dawr atan port {DEFAULT_PORT} tihruak theih a ni lo — app hi restart rawh
+msg_shop_lan_is_starting_tap	Dawr LAN a in tan mek — Dawhkan dang phal hi khawih leh rawh
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} hman mek a ni — he computer-a dawr app dang khar la, chuan Dawhkan dang phal leh rawh ({e})
+msg_every_sent_dish_is_skipped	Chaw thawn tawh zawng zawng kaltlang a ni — Print-ah telh tih khawih la, print leh tur
+msg_missing_kot_id_send_a	KOT id a awm lo — KOT thawn hmasa la, chuan print leh rawh
+msg_kot_has_no_dishes_to	KOT {kot_no}-ah print tur chaw a awm lo
+msg_not_allowed_to_reprint_kitchen	Buh chhumna atan print leh phalna i nei lo: {name}
+msg_no_cancelled_dishes_on_this	He order hian chaw tihbo a nei lo
+msg_not_allowed_to_print_kitchen	Buh chhumna atan print phalna i nei lo: {name}
+msg_connection_closed_before_the_request	dilna a zo hmain connection a khar
+msg_customer_not_found_pick_an	Customer hmuh a ni lo — party awm sa thlang rawh
+msg_customer_required	Customer a ngai
+msg_bad_pay_method	pek dan dik lo
+msg_table_not_found_2	dawhkan hmuh a ni lo
+msg_needs_a_customer	{what} hian customer a ngai
+msg_multi_tender_sale_must_use	Pek dan tam hmanga zuar hian pek dan split a hmang tur a ni
+msg_amount_does_not_fit_in	Sum zat {value} hi 64-bit integer-ah a lut thei lo (a tam lutuk)
+msg_expected_a_whole_number_got	Nambar famkim a ngai, a lo lut {value}
+msg_could_not_build_bill_image	bill thlalak siam theih a ni lo
+msg_these_books_were_written_by	He lehkhabu hi Khaynjo thar zawkin a ziak (schema {from}). Hawng turin chu version chu install rawh — he build hian schema {SCHEMA_VERSION} leh a hlui zawk chauh a hawng thei. I file-te thlak a ni lo.
+msg_could_not_check_the_books	Lehkhabu en theih a ni lo: {e}
+msg_these_books_are_damaged_restore	He lehkhabu hi a chhia ({check}). Remkhawh → Backup atangin backup la kir leh rawh (emaw .sqlite3 tha chu backups folder-ah copy rawh). File hi upgrade a ni lo.
+msg_owner_pin_is_already_set	Neitu PIN siam tawh a ni
+msg_pin_must_be_4_12	PIN hi nambar 4–12 a ni tur a ni
+msg_owner_account_missing	Neitu account a awm lo
+msg_no_pin_reset_is_pending	PIN reset nghak a awm lo
+msg_choose_a_pin_other_than	0000 ni lo PIN thlang rawh
+msg_pairing_code_missing	pairing code a awm lo
+msg_server_address_required	Server address a ngai
+msg_server_id_missing	server id a awm lo
+msg_opening_credit_is_only_during	Ba tantirh hi setup laiin chauh a theih
+msg_only_the_owner_can_seed	Neitu chauhin ba tantirh a dah thei
+msg_opening_balance_must_be_0	Balance tantirh hi > 0 a ni tur a ni
+msg_table_name_required	Dawhkan hming a ngai
+msg_a_table_named_already_exists	{name} hming dawhkan a awm tawh
+msg_this_table_has_an_open	He dawhkan hian order hawng a nei — bill hmasa la, sawn emaw tihruak hmasa rawh
+msg_product_not_found	Thil hmuh a ni lo
+msg_no_printer_for_that_place	Chu hmun atan printer a awm lo — dawr device-ah pakhat ruat rawh
+msg_kitchen_no_station_does_not	Buh chhumna (station tel lo) hian a print lo
+msg_enter_at_least_one_payment	Pek zat tal pakhat ziak rawh
+msg_do_not_nest_mixed_pay	Pek chawhpawlh chhungah pek chawhpawlh dah suh
+msg_use_cash_upi_card_and	Sum, UPI, Card, leh/emaw Ba hmang rawh
+msg_each_tender_can_appear_only	Pek dan tin hi vawi khat chauh a lang thei
+msg_pick_a_customer_for_the	Ba chanvo atan customer thlang rawh
+msg_payment_parts_must_equal_bill	Pek chanvo-te ({sum}) hi bill ({charged}) nen a inmil tur a ni
+msg_a_0_bill_needs_one	₹0 bill hian ₹0-a pek dan pakhat a ngai
+msg_each_payment_amount_must_be	Pek zat tin hi > 0 a ni tur a ni
+msg_expense_must_be_0	Senso hi > 0 a ni tur a ni
+msg_not_allowed_to_log_expenses	Senso ziak phalna i nei lo
+msg_say_how_the_expense_was	Senso chu engtin nge pek a nih sawi rawh
+msg_payment_parts_must_equal_the	Pek chanvo-te ({sum}) hi senso ({amount_paise}) nen a inmil tur a ni
+msg_each_part_must_be_0	Chanvo tin hi > 0 a ni tur a ni, sum, bank, UPI/rail, emaw card-a pek
+msg_amount_must_be_0	Sum zat hi > 0 a ni tur a ni
+msg_not_allowed_to_post_bank	Bank sum kalna ziak phalna i nei lo
+msg_bank_movement_not_found	Bank sum kalna hmuh a ni lo
+msg_unknown_language	Tawng hriat loh
+msg_unknown_country_code	Ram code hriat loh "{code}"
+msg_tax_rate_name_required	Chhiah rate hming a ngai
+msg_tax_rate_must_be_between	Chhiah rate hi 0% leh 100% inkar a ni tur a ni
+msg_tax_rate_not_found	Chhiah rate hmuh a ni lo
+msg_no_tax_rate_named_type	"{typed}" hming chhiah rate a awm lo — hming emaw percent ziak rawh
+msg_tax_must_be_between_0	Chhiah % hi 0 leh 100 inkar a ni tur a ni
+msg_only_the_owner_can_change	Neitu chauhin till dang a thlak thei
+msg_only_the_owner_can_change_2	Neitu chauhin man awm lo zuarna a thlak thei
+msg_period_must_be_1_90	Hun chhung hi ni 1–90 a ni tur a ni
+msg_show_between_1_and_100	Thil 1 atanga 100 inkar lantir rawh
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png, emaw webp hmang rawh (WebP angin dah a ni)
+msg_business_name_required	Sumdawnna hming a ngai
+msg_active_branch_missing	Branch hman mek a awm lo
+msg_branch_name_required	Branch hming a ngai
+msg_branch_name_already_used	Branch hming hi hman tawh a ni
+msg_category_not_found	Category hmuh a ni lo
+msg_category_name_required	Category hming a ngai
+msg_station_name_required	Station hming a ngai
+msg_a_kitchen_station_named_already	{name} hming buh chhumna station a awm tawh
+msg_station_required	Station a ngai
+msg_stock_change_must_not_be	Stock danglamna hi zero a ni tur a ni lo
+msg_not_enough_stock_for_on	{item} stock a tawk lo: kutah {on_hand}
+msg_purchase_needs_at_least_one	Lei hian thil tal pakhat a ngai
+msg_on_account_purchase_needs_a	Ba-a lei hian supplier party a ngai
+msg_supplier_party_not_found	Supplier party hmuh a ni lo
+msg_purchase_quantity_must_be_0	Lei zat hi > 0 a ni tur a ni
+msg_unit_cost_cannot_be_negative	Unit man hi negative a ni thei lo
+msg_product_not_found_2	Thil hmuh a ni lo: {product_id}
+msg_type_delete_cloud_to_wipe	Cloud backup pawh paih turin DELETE CLOUD ziak rawh
+msg_snapshot_has_no_branch_id	Snapshot hian branch id a nei lo
+msg_that_snapshot_is_from_this	Chu snapshot chu he device branch ngei atanga lo kal a ni
+msg_type_the_variants_e_g	Variant-te ziak rawh, entir Half=120, Full=200
+msg_note_text_required	Note thu a ngai
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png, emaw webp hmang rawh
+msg_use_pdf_or_txt	pdf emaw txt hmang rawh
+msg_unknown_attachment_entity	Attachment neitu hriat loh
+msg_no_file_on_this_attachment	He attachment-ah hian file a awm lo
+msg_credit_limit_exceeded_outstanding_limit	Ba tawp a pel: ba {owed} / tawp {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} stock a tawk lo: kutah {on_hand}, bill-ah {qty}
+msg_voucher_balance_changed_clear_redeem	Voucher balance a danglam — redeem paih la, tum leh rawh
+msg_split_parts_must_equal_bill	Then chanvo-te ({sum}) hi bill ({total_paise}) nen a inmil tur a ni
+msg_amend_reason_required	Siamthatna chhan a ngai
+msg_only_completed_sales_can_be	Zuar zo tawh chauh siam that theih a ni
+msg_sale_not_found_or_not	Zuarna hmuh a ni lo emaw siam that theih a ni lo
+msg_not_allowed_to_void	Tihbo phalna i nei lo
+msg_void_reason_required	Tihbo chhan a ngai
+msg_sale_not_found_or_already	Zuarna hmuh a ni lo emaw tihbo tawh a ni
+msg_not_allowed_to_undo	Tihkir phalna i nei lo
+msg_sale_already_voided	Zuarna tihbo tawh a ni
+msg_too_late_to_undo_void	Tihkir hun a liam tawh — Ni lehkha atangin zuarna chu tihbo zawk rawh
+msg_only_the_seller_can_undo	Zuartu chauhin he zuarna hi a tihkir thei
+msg_not_allowed_to_refund	Sum kir phalna i nei lo
+msg_refund_reason_required	Sum kir chhan a ngai
+msg_sale_not_found_or_not_2	Zuarna hmuh a ni lo emaw sum kir theih a ni lo
+msg_only_the_owner_can_forget	Neitu chauhin device zawm tawh a theihnghilh thei
+msg_only_the_owner_can_change_3	Neitu chauhin pairing code a thlak thei
+msg_the_two_pins_do_not	PIN pahnih a inmil lo
+msg_emergency_pin_must_be_4	Harsatna PIN hi nambar 4–12 a ni tur a ni
+msg_choose_a_pin_that_is	Tu unlock PIN mah ni lo PIN thlang rawh (i ta pawh)
+msg_choose_a_pin_that_is_2	Tu login password mah ni lo PIN thlang rawh
+msg_emergency_server_login_needs_a	Harsatna server login hian username emaw email a ngai
+msg_the_two_passwords_do_not	Password pahnih a inmil lo
+msg_emergency_server_password_must_be	Harsatna server password hi hawrawp 6 tal a ni tur a ni
+msg_choose_a_password_that_is	Tu login password mah ni lo password thlang rawh
+msg_choose_a_password_that_is_2	Tu unlock PIN mah ni lo password thlang rawh
+msg_choose_a_username_that_is	Hnathawk login ni lo username thlang rawh
+msg_choose_a_username_that_is_2	I cloud email pangngai ni lo username thlang rawh
+msg_pick_staff_not_owner_for	He unlock kawng atan Hnathawk thlang rawh, Neitu ni lovin
+msg_owner_admin_or_manager_pin	Hei pawm turin Neitu, Admin, emaw Hotu PIN a ngai
+msg_that_pin_is_not_an	Chu PIN chu Neitu, Admin, emaw Hotu PIN a ni lo
+msg_could_not_allocate_a_free	Username ruak pek theih a ni lo
+msg_staff_name_required	Hnathawk hming a ngai
+msg_username_required	Username a ngai
+msg_username_is_already_used_pick	Username "{login_id}" hi hman tawh a ni — dang thlang rawh
+msg_not_allowed_to_manage_team	Pawl enkawl phalna i nei lo
+msg_cannot_create_or_assign_owner	Hetiang hian Neitu siam emaw ruat theih a ni lo
+msg_cannot_give_a_job_above	I hna aia sang hna i pe thei lo
+msg_cannot_grant_screens_you_do	I neih loh screen i pe thei lo
+msg_cannot_grant_rights_you_do	I neih loh thuneihna i pe thei lo
+msg_cannot_change_owner_this_way	Hetiang hian Neitu thlak theih a ni lo
+msg_only_the_owner_can_change_4	I hna aia sang mi chu Neitu chauhin a thlak thei
+msg_staff_not_found	Hnathawk hmuh a ni lo
+msg_cannot_change_owner_permissions_this	Hetiang hian Neitu phalnate thlak theih a ni lo
+msg_staff_not_found_or_is	Hnathawk hmuh a ni lo emaw Neitu a ni
+msg_cannot_change_owner_login_this	Hetiang hian Neitu login thlak theih a ni lo
+msg_password_must_be_at_least	Password hi hawrawp 4 tal a ni tur a ni
+msg_only_the_user_can_change	Hmangtu ngei chauhin an password an thlak thei
+msg_only_you_can_change_your	Nangmah chauhin i PIN i thlak thei
+msg_only_they_can_change_their	Anmahni chauhin an PIN an thlak thei
+msg_cannot_deactivate_yourself	Nangmah i in tithi thei lo
+msg_table_is_already_in_use	Dawhkan hi hman mek a ni
+msg_table_is_not_running	Dawhkan hi a thawk mek lo
+msg_this_table_has_an_open_2	He dawhkan hian bill hawng a nei — pek ziak hmasa rawh, chuan a zalen ang
+msg_not_allowed_for_kitchen	Buh chhumna tan phal a ni lo
+msg_ticket_already_finished	Ticket a zo tawh
+msg_only_a_finished_ticket_can	Ticket zo tawh chauh koh kir theih a ni
+msg_that_ticket_is_too_old	Chu ticket chu koh kir turin a hlui lutuk
+msg_cannot_recall_this_ticket	He ticket hi koh kir theih a ni lo
+msg_scheme_name_required	Scheme hming a ngai
+msg_party_name_required	Party hming a ngai
+msg_has_a_debtor_advance_balance	{name} hian ba/advance balance a nei — paih hmain rul emaw ziak bo rawh
+msg_has_a_creditor_ap_balance	{name} hian kan bat (AP) balance a nei — paih hmain pe emaw ziak bo rawh
+msg_not_allowed_to_collect_credit	Ba lak phalna i nei lo
+msg_use_cash_upi_rail_or	Sum, UPI/rail, emaw Card hmang rawh
+msg_only_owner_manager_can_write	Neitu/Hotu chauhin ba an ziak bo thei
+msg_nothing_to_write_off_balance	Ziak bo tur a awm lo — balance a fai tawh
+msg_write_off_needs_a_reason	Ziak bo hian chhan a ngai
+msg_nothing_payable_for_this_party	He party hi pek tur a awm lo
+msg_only_owner_manager_can_write_2	Neitu/Hotu chauhin pek tur an ziak bo thei
+msg_nothing_to_write_off	Ziak bo tur a awm lo
+msg_only_the_owner_can_change_5	Picker-a unit lang tur chu Neitu chauhin a thlak thei
+msg_unknown_unit	Unit hriat loh '{code}'
+msg_unit_code_and_name_required	Unit code leh hming a ngai
+msg_is_a_currency_not_a	'{code}' hi pawisa a ni, tehna unit a ni lo — pawisa hi rihna emaw sei ang in thlak ngai a ni lo
+msg_need_two_different_unit_codes	Unit code danglam pahnih a ngai
+msg_conversion_factor_must_be_0	Inthlakna factor hi > 0 a ni tur a ni
+msg_unit_does_not_exist_add	Unit '{code}' a awm lo — unit hi belh hmasa rawh
+msg_is_a_standard_unit_its	'{from_code}' hi unit pangngai a ni — a inthlakna te hi a nghet a, a inti thei. Unit dang zawk siam rawh (entir 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) hi {to_code} ({b}) nen zawm theih a ni lo — tehna chi danglam
+msg_that_would_make_a_loop	Chuan a inhel ang — '{to_code}' hian '{from_code}' lam a kir tawh
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) hi {to_code} ({to_family})-ah thlak theih a ni lo — tehna chi danglam
+msg_converted_quantity_is_too_large	Zat thlak hi a lian lutuk
+msg_could_not_write_the_backup	Backup hi {path}-ah ziak theih a ni lo: {e}
+msg_could_not_copy_the_backup	Backup hi {path}-ah copy theih a ni lo: {e}
+msg_no_backup_at	{path}-ah backup a awm lo
+msg_could_not_restore_the_books	La kir leh theih a ni lo — lehkhabu a buai; tum leh rawh
+msg_not_enough_stock_for_on_3	{name} stock a tawk lo: kutah {on_hand}, siamthatin {qty} a ngai
+msg_is_damaged_pick_another_backup	{file} hi a chhia ({check}) — backup dang thlang rawh
+msg_is_another_app_s_backup	{file} hi app dang backup a ni, he lehkhabu ta a ni lo
+msg_was_made_by_a_newer	{file} hi Khaynjo thar zawkin a siam (schema {n}); he build hian schema {SCHEMA_VERSION} thleng a hawng thei
+msg_bad_counter_draft	Counter draft dik lo: {e}
+msg_no_open_counter_draft_with	Chu id nei counter draft hawng a awm lo
+msg_nothing_to_park_add_items	Draft anga save tur engmah a awm lo — cart-ah thil dah belh rawh
+msg_that_counter_draft_is_no	Chu counter draft chu a hawng tawh lo
+msg_waitlist_entry_not_found_or	Nghakna list entry hmuh a ni lo emaw thuttir tawh a ni
+msg_waitlist_entry_not_found	Nghakna list entry hmuh a ni lo
+msg_only_unsent_lines_can_change	Tlar thawn loh chauhin buh chhumna an thlak thei
+msg_no_open_order_on_that	Chu dawhkanah order hawng a awm lo
+msg_no_open_bill	Bill hawng a awm lo
+msg_need_at_least_as_many	Inang taka then turin thil hi khual zat tal a ngai
+msg_assign_seat_numbers_on_at	Thil pawl pahnih tal-ah thutna nambar pe hmasa rawh
+msg_no_items_in_that_category	Chu category-ah thil a awm lo
+msg_price_cannot_be_negative	Man hi negative a ni thei lo
+msg_give_a_percent_or_a	Percent emaw sum zat ruat pe rawh
+msg_top_up_must_be_positive	Top-up hi positive a ni tur a ni
+msg_spend_must_be_positive	Hman zat hi positive a ni tur a ni
+msg_wallet_has_only	Wallet-ah {amount} chauh a awm
+msg_voucher_code_required	Voucher code a ngai
+msg_voucher_amount_must_be_positive	Voucher zat hi positive a ni tur a ni
+msg_voucher_not_found	Voucher hmuh a ni lo
+msg_wrong_pin	PIN dik lo
+msg_is_already_clocked_in	{name} hi clock in tawh a ni
+msg_is_not_clocked_in	{name} hi clock in a la ni lo
+msg_add_at_least_one_line	Tlar tal pakhat belh rawh
+msg_purchase_order_not_found	Lei order hmuh a ni lo
+msg_po_already_received_or_cancelled	PO hi dawn tawh emaw tihbo tawh a ni
+msg_unknown_product	Thil hriat loh {pid}
+msg_no_lines_to_transfer	Sawn tur tlar a awm lo
+msg_bad_transfer_file	Sawnna file dik lo: {e}
+msg_bad_aggregator_file	Aggregator file dik lo: {e}
+msg_at_most_dishes_at_a	Vawi khatah chaw {GUEST_ORDER_MAX_ITEMS} aia tam lo
+msg_no_owner_on_books	Lehkhabu-ah neitu a awm lo
+msg_that_dish_is_not_on	Chu chaw chu khual menu-ah a awm lo — engmah belh a ni lo
+msg_type_a_message_first	Thuchah ziak hmasa rawh
+msg_channel_must_be_sms_or	Channel hi sms emaw whatsapp a ni tur a ni
+msg_is_not_a_quantity	"{value}" hi zat a ni lo
+msg_must_be_more_than_0	"{value}" hi 0 aia tam a ni tur a ni
+msg_write_as_item_quantity_e	"{part}" hi Thil=zat angin ziak rawh, entir Buh=0.2
+msg_reorder_level_can_t_be	Order leh level hi negative a ni thei lo
+msg_missing_kot_id	KOT id a awm lo
+msg_unknown_kot	KOT hriat loh: {id}
+msg_use_numbers_like_1_to	1 atanga 20 ang nambar hmang rawh
+msg_add_at_most_200_tables	Vawi khatah dawhkan 200 aia tam belh suh
+msg_stock_move_missing_id	stock.move-ah id a awm lo
+msg_stock_ran_out_while_charging	{product_id} man lak laiin stock a tawp
+msg_read	Chhiar {path}: {e}
+msg_write	Ziak {path}: {e}
+msg_only_the_owner_can_export	Neitu chauhin dawr hi template angin a export thei
+msg_is_not_empty	{path} hi a ruak lo
+msg_scheme_names_an_item_that	Scheme {scheme} hian menu-a awm tawh lo thil a sawi
+msg_no_usable_template_json_in	{path}-ah template.json hman theih a awm lo: {e}
+msg_tax_rate_must_be_between_2	Chhiah rate {name}: 0% leh 100% inkar a ni tur a ni
+msg_recipe_names_not_in_this	{dish}: recipe hian {item} a sawi — he template-ah a awm lo
+msg_scheme_no_item_named	Scheme {scheme}: {name} hming thil a awm lo
+msg_shop_logo	Dawr logo: {e}
+msg_unknown_staff_role	Hnathawk role hriat loh '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json-ah kot_slip hriat loh '{other}'
+msg_write_thumb	Thumbnail ziak: {e}
+msg_type_the_amount_first	Sum zat ziak hmasa rawh
+msg_only_one_way_can_be	Kawng pakhat chauh ruak a dah theih (a bang chu a la)
+msg_each_way_needs_an_amount	Kawng tin hian zero aia tam sum zat a ngai
+msg_the_other_ways_already_cover	Kawng dangin sum zat an khuh tawh — a ruak hi paih rawh
+msg_the_ways_add_up_to	Kawng-te belh khawm chu {:.2} a ni, {:.2} a ni lo
 msg_no_table_named	"{name}" tih hming pu dawhkan a awm lo
 msg_cancelled_no_slip	{item} tihbo a ni — «Buh chhumna» screen-ah a lang; KOT print mahni tih thih a nih avangin tihbo lehkha a awm lo
 msg_cancelled_slip	{item} tihbo a ni — buh chhumna hian tihbo lehkha a dawng ang

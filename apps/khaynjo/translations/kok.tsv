@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — किचन चिठ्ठ्य
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} क CUPS raw रांग जाय वा host:9100 वापरात
 msg_set_your_price_then_add	{name} — तुमची किंमत घालात, मागीर «वस्त जोडात»
 msg_did_not_take_the_whole	{what} हाणें पुराय चिठ्ठी घेतली ना
+msg_empty_file	रिकामी फायल
+msg_unknown_guest_list	अज्ञात सोयऱ्यांची वळेरी '{other}'
+msg_party_not_found	पार्टी मेळ्ळी ना
+msg_unknown_menu_template	अज्ञात मेनू टेम्प्लेट '{template_id}'
+msg_csv_must_be_utf_8	CSV UTF-8 मजकूर आसूंक जाय
+msg_unknown_bank_movement	अज्ञात बँक हालचाल
+msg_branch_not_found	शाखा मेळ्ळी ना
+msg_only_owner_or_admin_can	फकत धनी वा एडमिन इतिहास साफ करूंक शकता
+msg_that_item_is_no_longer	ती वस्त आतां वस्तू हांगा ना
+msg_private_code_must_be_digits	खाजगी कोड {PRIVATE_CODE_LEN} आंकड्यांचो आसूंक जाय
+msg_private_code_must_be_digits_2	खाजगी कोडांत फकत आंकडे आसूंक जाय
+msg_unsupported_catalogue_index_schema_want	आधार नाशिल्ली कॅटलॉग सूची स्कीमा {n} (जाय {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	आधार नाशिल्ली कॅटलॉग मॅनिफेस्ट स्कीमा {n} (जाय {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	कॅटलॉग मॅनिफेस्टांत id ना
+msg_catalogue_manifest_missing_title	कॅटलॉग मॅनिफेस्टांत माथाळो ना
+msg_template_id_required	टेम्प्लेट id जाय
+msg_unsafe_catalogue_path	असुरक्षीत कॅटलॉग वाट '{rel}'
+msg_download_state	डाउनलोड स्थिती: {e}
+msg_checksum_mismatch	चेकसम जुळना: {rel}
+msg_unsupported_items_index_schema_want	आधार नाशिल्ली वस्तू सूची स्कीमा {n} (जाय {SCHEMA_V1})
+msg_shelf_packs_are_public_only	शेल्फ पॅक फकत सार्वजनीक आसतात
+msg_stub_template	तात्पुरतें टेम्प्लेट: {e}
+msg_catalogue_manifest_missing_template	कॅटलॉग मॅनिफेस्टांत टेम्प्लेट ना
+msg_template_checksum_mismatch	टेम्प्लेट चेकसम जुळना
+msg_no_template_json_in	{path} हातूंत template.json ना
+msg_currency_scale_overflow	चलनाचें प्रमाण मर्यादे भायर गेलें
+msg_amount_overflow	रक्कम मर्यादे भायर गेली
+msg_money_overflow	पयशांचो हिशेब मर्यादे भायर गेलो
+msg_bad_modifier_price_for	'{name}' खातीर चुकीचें मॉडिफायर मोल
+msg_modifier_price_cannot_be_negative	मॉडिफायर मोल उणें आसूंक शकना
+msg_option_group_needs_a_name	पर्याय गटाक नांव जाय (देख. Size*: Small=199 वा Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}' हातूंत + उपरांतचो चड चुकीचो — Toppings+3: वापरात
+msg_add_on_max_is_at	ॲड-ऑन चडांत चड 20
+msg_bad_schedule_price_in	'{part}' हातूंत चुकीचें वेळापत्रक मोल
+msg_schedule_price_cannot_be_negative	वेळापत्रक मोल उणें आसूंक शकना
+msg_schedule_window_needs_a_time	वेळापत्रकाक वेळाची मर्यादा जाय
+msg_schedule_needs_hh_mm_hh	'{part}' हातूंत वेळापत्रकाक HH:MM-HH:MM जाय
+msg_time_range_needs_hh_mm	वेळाची मर्यादा HH:MM-HH:MM जाय, मेळ्ळें '{s}'
+msg_bad_time_want_hh_mm	चुकीचो वेळ '{s}' (HH:MM जाय)
+msg_bad_day	चुकीचो दीस '{a}'
+msg_not_a_branch_snapshot	शाखेचो स्नॅपशॉट न्हय: {e}
+msg_not_a_plain_http_s	साधो http(s) पत्तो न्हय
+msg_a_development_build_talks_only	डेव्हलपमेंट बिल्ड फकत ह्या यंत्राकडेन वा LAN कडेन उलयता, {host} कडेन न्हय
+msg_a_release_build_talks_to	रिलीज बिल्ड फकत https वयल्यान प्रोडक्शनाकडेन उलयता
+msg_a_release_build_never_talks	रिलीज बिल्ड केन्नाच स्थानीक वा LAN पत्त्याकडेन ({host}) उलयना
+msg_type_a_range_like_d1	D1-D20 सारकी मर्यादा बरयात
+msg_quantity_required	संख्या जाय
+msg_quantity_must_be_a_number	संख्या आंकडो आसूंक जाय
+msg_amount_required	रक्कम जाय
+msg_invalid_amount	अमान्य रक्कम
+msg_too_many_decimal_places	दशांश जागो चड जाल्यो
+msg_invalid_percent	अमान्य टक्के
+msg_percent_must_be_between_0	टक्के 0 आनी 100 मदीं आसूंक जाय
+msg_this_template_is_for_not	हें टेम्प्लेट {app} खातीर, खायनजो खातीर न्हय
+msg_this_template_needs_a_newer	ह्या टेम्प्लेटाक नवें खायनजो जाय — पयलीं ॲप अपडेट करात
+msg_windows_did_not_allow_it	Windows न परवानगी दिली ना (एडमिन विचारणी नाकारली)
+msg_the_firewall_rule_was_not	फायरवॉल नेम जोडलो ना — ह्या PC चें एडमिन खातें चलोवपी मनशाक विचारात
+msg_no_admin_prompt_on_this	ह्या कॉम्प्युटराचेर एडमिन विचारणी ना (pkexec: {e}) — ताच्या फायरवॉलांत TCP {DEFAULT_PORT} आनी UDP {DISCOVERY_PORT} उगडात
+msg_the_firewall_still_blocks_tcp	फायरवॉल अजून TCP {DEFAULT_PORT} आडायता — फायरवॉल सेटिंग्जांत तो उगडात
+msg_could_not_free_port_for	ह्या दुकाना खातीर पोर्ट {DEFAULT_PORT} मोकळो करूंक जालो ना — ॲप परत सुरू करात
+msg_shop_lan_is_starting_tap	दुकान LAN सुरू जाता — अतिरिक्त टिल्स करपाक परवानगी दिवची परत दामात
+msg_port_is_busy_close_the	पोर्ट {DEFAULT_PORT} वापरांत आसा — ह्या कॉम्प्युटराचेर दुसरें दुकान ॲप बंद करात, मागीर अतिरिक्त टिल्स करपाक परवानगी दिवची परत दामात ({e})
+msg_every_sent_dish_is_skipped	धाडिल्लें दरेक पदार्थ सोडून दिलां — परत छापपाच्या पदार्थांचेर छापणीत दामात
+msg_missing_kot_id_send_a	KOT id ना — पयलीं KOT धाडात, मागीर परत छापात
+msg_kot_has_no_dishes_to	KOT {kot_no} हातूंत छापपाक पदार्थ नात
+msg_not_allowed_to_reprint_kitchen	किचनाक परत छापपाक परवानगी ना: {name}
+msg_no_cancelled_dishes_on_this	ह्या ऑर्डरींत रद्द केल्ले पदार्थ नात
+msg_not_allowed_to_print_kitchen	किचनाक छापपाक परवानगी ना: {name}
+msg_connection_closed_before_the_request	विनंती पुराय जावचे आदींच कनेक्शन बंद जालें
+msg_customer_not_found_pick_an	गिरायक मेळ्ळो ना — आशिल्ली पार्टी वेंचात
+msg_customer_required	गिरायक जाय
+msg_bad_pay_method	चुकीची फारीकणी पद्दत
+msg_table_not_found_2	टेबल मेळ्ळें ना
+msg_needs_a_customer	{what} खातीर गिरायक जाय
+msg_multi_tender_sale_must_use	एकापरस चड फारीकणी पद्दतींच्या विक्रीक split पद्दत वापरची पडटा
+msg_amount_does_not_fit_in	रक्कम {value} 64-बिट पूर्णांकांत मावना (ओव्हरफ्लो)
+msg_expected_a_whole_number_got	पुराय आंकडो अपेक्षीत, मेळ्ळो {value}
+msg_could_not_build_bill_image	बिलाचें चित्र तयार करूंक जालें ना
+msg_these_books_were_written_by	हीं पुस्तकां नव्या खायनजोन बरयल्यांत (स्कीमा {from}). तीं उगडपाक ती आवृत्ती इन्स्टॉल करात — हो बिल्ड फकत स्कीमा {SCHEMA_VERSION} आनी पोन्नीं उगडटा. तुमच्यो फायली बदलूंक नात.
+msg_could_not_check_the_books	पुस्तकां तपासूंक जालीं ना: {e}
+msg_these_books_are_damaged_restore	हीं पुस्तकां बिघडल्यांत ({check}). सेटिंग्ज → बॅकअप घेवप हांगासून बॅकअप परतून मेळयात (वा बरी .sqlite3 फायल backups फोल्डरांत कॉपी करात). फायल अपग्रेड जावंक ना.
+msg_owner_pin_is_already_set	धन्याचो PIN आदींच सेट जाला
+msg_pin_must_be_4_12	PIN 4–12 आंकड्यांचो आसूंक जाय
+msg_owner_account_missing	धन्याचें खातें ना
+msg_no_pin_reset_is_pending	खंयचोच PIN रिसेट प्रलंबीत ना
+msg_choose_a_pin_other_than	0000 सोडून हेर PIN वेंचात
+msg_pairing_code_missing	जोडणी कोड ना
+msg_server_address_required	सर्वराचो पत्तो जाय
+msg_server_id_missing	सर्वर id ना
+msg_opening_credit_is_only_during	सुरवातीचें क्रेडिट फकत सेटअप वेळार
+msg_only_the_owner_can_seed	फकत धनी सुरवातीचें क्रेडिट घालूंक शकता
+msg_opening_balance_must_be_0	सुरवातीची शिल्लक > 0 आसूंक जाय
+msg_table_name_required	टेबलाचें नांव जाय
+msg_a_table_named_already_exists	{name} नांवाचें टेबल आदींच आसा
+msg_this_table_has_an_open	ह्या टेबलाचेर उक्ती ऑर्डर आसा — पयलीं बिल करात, हालयात वा मोकळें करात
+msg_product_not_found	उत्पादन मेळ्ळें ना
+msg_no_printer_for_that_place	त्या जाग्या खातीर प्रिंटर ना — दुकानाच्या डिव्हायसाचेर एक नेमात
+msg_kitchen_no_station_does_not	किचन (स्टेशन नाशिल्लें) छापना
+msg_enter_at_least_one_payment	उण्यांत उणी एक फारीकणी रक्कम घालात
+msg_do_not_nest_mixed_pay	मिश्र फारीकणेंत मिश्र फारीकणी घालूं नाकात
+msg_use_cash_upi_card_and	रोख, UPI, कार्ड आनी/वा क्रेडिट वापरात
+msg_each_tender_can_appear_only	दरेक फारीकणी पद्दत फकत एकदांच येवंक शकता
+msg_pick_a_customer_for_the	क्रेडिट भागा खातीर गिरायक वेंचात
+msg_payment_parts_must_equal_bill	फारीकणी भाग ({sum}) बिला ({charged}) इतले आसूंक जाय
+msg_a_0_bill_needs_one	₹0 बिलाक ₹0 ची एक फारीकणी पद्दत जाय
+msg_each_payment_amount_must_be	दरेक फारीकणी रक्कम > 0 आसूंक जाय
+msg_expense_must_be_0	खर्च > 0 आसूंक जाय
+msg_not_allowed_to_log_expenses	खर्च नोंद करपाक परवानगी ना
+msg_say_how_the_expense_was	खर्च कसो फारीक केलो तें सांगात
+msg_payment_parts_must_equal_the	फारीकणी भाग ({sum}) खर्चा ({amount_paise}) इतले आसूंक जाय
+msg_each_part_must_be_0	दरेक भाग > 0 आसूंक जाय, रोख, बँक, UPI/rail वा कार्डान फारीक केल्लो
+msg_amount_must_be_0	रक्कम > 0 आसूंक जाय
+msg_not_allowed_to_post_bank	बँक हालचाली नोंद करपाक परवानगी ना
+msg_bank_movement_not_found	बँक हालचाल मेळ्ळी ना
+msg_unknown_language	अज्ञात भास
+msg_unknown_country_code	अज्ञात देश कोड "{code}"
+msg_tax_rate_name_required	कर दराचें नांव जाय
+msg_tax_rate_must_be_between	कर दर 0% आनी 100% मदीं आसूंक जाय
+msg_tax_rate_not_found	कर दर मेळ्ळो ना
+msg_no_tax_rate_named_type	"{typed}" नांवाचो कर दर ना — नांव वा टक्के बरयात
+msg_tax_must_be_between_0	कर % 0 आनी 100 मदीं आसूंक जाय
+msg_only_the_owner_can_change	फकत धनी अतिरिक्त टिल्स बदलूंक शकता
+msg_only_the_owner_can_change_2	फकत धनी शून्य मोलाची विक्री बदलूंक शकता
+msg_period_must_be_1_90	काळ 1–90 दीस आसूंक जाय
+msg_show_between_1_and_100	1 ते 100 वस्तू दाखयात
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png वा webp वापरात (WebP म्हूण सांबाळटात)
+msg_business_name_required	वेवसायाचें नांव जाय
+msg_active_branch_missing	सक्रीय शाखा ना
+msg_branch_name_required	शाखेचें नांव जाय
+msg_branch_name_already_used	शाखेचें नांव आदींच वापरलां
+msg_category_not_found	वर्ग मेळ्ळो ना
+msg_category_name_required	वर्गाचें नांव जाय
+msg_station_name_required	स्टेशनाचें नांव जाय
+msg_a_kitchen_station_named_already	{name} नांवाचें किचन स्टेशन आदींच आसा
+msg_station_required	स्टेशन जाय
+msg_stock_change_must_not_be	स्टॉक बदल शून्य आसूंक फावना
+msg_not_enough_stock_for_on	{item} खातीर पुरो स्टॉक ना: हातांत {on_hand}
+msg_purchase_needs_at_least_one	खरेदेक उण्यांत उणी एक वस्त जाय
+msg_on_account_purchase_needs_a	उदारेच्या खरेदेक पुरवणदार पार्टी जाय
+msg_supplier_party_not_found	पुरवणदार पार्टी मेळ्ळी ना
+msg_purchase_quantity_must_be_0	खरेदी संख्या > 0 आसूंक जाय
+msg_unit_cost_cannot_be_negative	एककाचो खर्च उणो आसूंक शकना
+msg_product_not_found_2	उत्पादन मेळ्ळें ना: {product_id}
+msg_type_delete_cloud_to_wipe	मेघ बॅकअप लेगीत पुसपाक DELETE CLOUD टायप करात
+msg_snapshot_has_no_branch_id	स्नॅपशॉटांत शाखा id ना
+msg_that_snapshot_is_from_this	तो स्नॅपशॉट ह्या डिव्हायसाच्या स्वताच्या शाखेचो
+msg_type_the_variants_e_g	प्रकार बरयात, देख. Half=120, Full=200
+msg_note_text_required	टिपणेचो मजकूर जाय
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png वा webp वापरात
+msg_use_pdf_or_txt	pdf वा txt वापरात
+msg_unknown_attachment_entity	अज्ञात जोडणी घटक
+msg_no_file_on_this_attachment	ह्या जोडणेंत फायल ना
+msg_credit_limit_exceeded_outstanding_limit	क्रेडिट मर्यादा चुकली: येणें {owed} / मर्यादा {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} खातीर पुरो स्टॉक ना: हातांत {on_hand}, बिलार {qty}
+msg_voucher_balance_changed_clear_redeem	व्हाऊचर शिल्लक बदलली — स्पश्ट रिडीम करप आनी परत यत्न करात
+msg_split_parts_must_equal_bill	वांटपाचे भाग ({sum}) बिला ({total_paise}) इतले आसूंक जाय
+msg_amend_reason_required	दुरुस्तीचें कारण जाय
+msg_only_completed_sales_can_be	फकत पुराय जाल्ली विक्री दुरुस्त करूंक जाता
+msg_sale_not_found_or_not	विक्री मेळ्ळी ना वा दुरुस्त करूंक जायना
+msg_not_allowed_to_void	रद्द करपाक परवानगी ना
+msg_void_reason_required	रद्द करपाचें कारण जाय
+msg_sale_not_found_or_already	विक्री मेळ्ळी ना वा आदींच रद्द जाल्या
+msg_not_allowed_to_undo	फाटीं घेवपाक परवानगी ना
+msg_sale_already_voided	विक्री आदींच रद्द जाल्या
+msg_too_late_to_undo_void	फाटीं घेवपाक उशीर जालो — ताचे बदला दिसाळी बही हांगासून विक्री रद्द करात
+msg_only_the_seller_can_undo	फकत विकपी ही विक्री फाटीं घेवंक शकता
+msg_not_allowed_to_refund	परतावो दिवपाक परवानगी ना
+msg_refund_reason_required	परताव्याचें कारण जाय
+msg_sale_not_found_or_not_2	विक्री मेळ्ळी ना वा परतावो दिवंक जायना
+msg_only_the_owner_can_forget	फकत धनी जोडिल्लें डिव्हायस विसरूंक शकता
+msg_only_the_owner_can_change_3	फकत धनी जोडणी कोड बदलूंक शकता
+msg_the_two_pins_do_not	दोनूय PIN जुळनात
+msg_emergency_pin_must_be_4	आपत्कालीन PIN 4–12 आंकड्यांचो आसूंक जाय
+msg_choose_a_pin_that_is	कोणाचोच अनलॉक PIN नाशिल्लो PIN वेंचात (तुमचो लेगीत)
+msg_choose_a_pin_that_is_2	कोणाचोच लॉगिन पासवर्ड नाशिल्लो PIN वेंचात
+msg_emergency_server_login_needs_a	आपत्कालीन सर्वर लॉगिनाक युजरनांव वा ईमेल जाय
+msg_the_two_passwords_do_not	दोनूय पासवर्ड जुळनात
+msg_emergency_server_password_must_be	आपत्कालीन सर्वर पासवर्ड उण्यांत उणो 6 अक्षरांचो आसूंक जाय
+msg_choose_a_password_that_is	कोणाचोच लॉगिन पासवर्ड नाशिल्लो पासवर्ड वेंचात
+msg_choose_a_password_that_is_2	कोणाचोच अनलॉक PIN नाशिल्लो पासवर्ड वेंचात
+msg_choose_a_username_that_is	कोणाचेंच कर्मचारी लॉगिन नाशिल्लें युजरनांव वेंचात
+msg_choose_a_username_that_is_2	तुमच्या सदच्या मेघ ईमेला परस वेगळें युजरनांव वेंचात
+msg_pick_staff_not_owner_for	ह्या अनलॉक वाटे खातीर धनी न्हय, कर्मचारीवर्ग वेंचात
+msg_owner_admin_or_manager_pin	हें मान्य करपाक धनी, एडमिन वा वेवस्थापक PIN जाय
+msg_that_pin_is_not_an	तो PIN धनी, एडमिन वा वेवस्थापक PIN न्हय
+msg_could_not_allocate_a_free	मोकळें युजरनांव दिवंक जालें ना
+msg_staff_name_required	कर्मचाऱ्याचें नांव जाय
+msg_username_required	युजरनांव जाय
+msg_username_is_already_used_pick	युजरनांव "{login_id}" आदींच वापरलां — दुसरें वेंचात
+msg_not_allowed_to_manage_team	पंगड सांबाळपाक परवानगी ना
+msg_cannot_create_or_assign_owner	अशे तरेन धनी तयार वा नेमूंक जायना
+msg_cannot_give_a_job_above	तुमच्या हुद्द्या परस वयलो हुद्दो दिवंक जायना
+msg_cannot_grant_screens_you_do	तुमचेकडेन नाशिल्लीं स्क्रीनां दिवंक जायनात
+msg_cannot_grant_rights_you_do	तुमचेकडेन नाशिल्ले हक्क दिवंक जायनात
+msg_cannot_change_owner_this_way	अशे तरेन धनी बदलूंक जायना
+msg_only_the_owner_can_change_4	तुमच्या हुद्द्या परस वयल्या कोणाकूय फकत धनी बदलूंक शकता
+msg_staff_not_found	कर्मचारी मेळ्ळो ना
+msg_cannot_change_owner_permissions_this	अशे तरेन धन्याच्यो परवानग्यो बदलूंक जायनात
+msg_staff_not_found_or_is	कर्मचारी मेळ्ळो ना वा तो धनी
+msg_cannot_change_owner_login_this	अशे तरेन धन्याचें लॉगिन बदलूंक जायना
+msg_password_must_be_at_least	पासवर्ड उण्यांत उणो 4 अक्षरांचो आसूंक जाय
+msg_only_the_user_can_change	फकत युजर स्वताचो पासवर्ड बदलूंक शकता
+msg_only_you_can_change_your	तुमचो PIN फकत तुमीच बदलूंक शकतात
+msg_only_they_can_change_their	तांचो PIN फकत तेच बदलूंक शकतात
+msg_cannot_deactivate_yourself	तुमी स्वताक निष्क्रीय करूंक शकनात
+msg_table_is_already_in_use	टेबल आदींच वापरांत आसा
+msg_table_is_not_running	टेबल चालू ना
+msg_this_table_has_an_open_2	ह्या टेबलाचेर उक्तें बिल आसा — पयलीं फारीकणी नोंद करात, मागीर तें मोकळें जाता
+msg_not_allowed_for_kitchen	किचना खातीर परवानगी ना
+msg_ticket_already_finished	तिकीट आदींच पुराय जालां
+msg_only_a_finished_ticket_can	फकत पुराय जाल्लें तिकीट परत आपोवंक जाता
+msg_that_ticket_is_too_old	तें तिकीट परत आपोवपाक खूब पोन्नें
+msg_cannot_recall_this_ticket	हें तिकीट परत आपोवंक जायना
+msg_scheme_name_required	येवजणेचें नांव जाय
+msg_party_name_required	पार्टीचें नांव जाय
+msg_has_a_debtor_advance_balance	{name} हाचेर देणेकार/आगाऊ शिल्लक आसा — काडचे आदीं ती फारीक करात वा माफ करात
+msg_has_a_creditor_ap_balance	{name} हाचेर येणेकार (AP) शिल्लक आसा — काडचे आदीं फारीक करात वा माफ करात
+msg_not_allowed_to_collect_credit	क्रेडिट वसूल करपाक परवानगी ना
+msg_use_cash_upi_rail_or	रोख, UPI/rail वा कार्ड वापरात
+msg_only_owner_manager_can_write	फकत धनी/वेवस्थापक क्रेडिट माफ करूंक शकता
+msg_nothing_to_write_off_balance	माफ करपाक कांयच ना — शिल्लक आदींच साफ आसा
+msg_write_off_needs_a_reason	माफ करपाक कारण जाय
+msg_nothing_payable_for_this_party	ह्या पार्टीक दिवपाचें कांयच ना
+msg_only_owner_manager_can_write_2	फकत धनी/वेवस्थापक देणीं माफ करूंक शकता
+msg_nothing_to_write_off	माफ करपाक कांयच ना
+msg_only_the_owner_can_change_5	वेंचणेंत खंयचीं एककां दिसतलीं तें फकत धनी बदलूंक शकता
+msg_unknown_unit	अज्ञात एकक '{code}'
+msg_unit_code_and_name_required	एककाचो कोड आनी नांव जाय
+msg_is_a_currency_not_a	'{code}' चलन, मापाचें एकक न्हय — पयशे केन्नाच वजन वा लांबाय सारके बदलनात
+msg_need_two_different_unit_codes	दोन वेगळे एकक कोड जाय
+msg_conversion_factor_must_be_0	रुपांतर गुणक > 0 आसूंक जाय
+msg_unit_does_not_exist_add	एकक '{code}' ना — पयलीं एकक जोडात
+msg_is_a_standard_unit_its	'{from_code}' प्रमाणीत एकक — ताचीं रुपांतरां थीर आनी आपसूक. ताचे बदला दुसरें एकक थारायात (देख. 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) हें {to_code} ({b}) कडेन जोडूंक जायना — मापाचे वेगवेगळे प्रकार
+msg_that_would_make_a_loop	हाका लागून फेरो जातलो — '{to_code}' आदींच '{from_code}' कडेन परत वता
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) हें {to_code} ({to_family}) हातूंत बदलूंक जायना — मापाचे वेगवेगळे प्रकार
+msg_converted_quantity_is_too_large	बदलिल्ली संख्या खूब व्हड
+msg_could_not_write_the_backup	{path} हांगा बॅकअप बरोवंक जालो ना: {e}
+msg_could_not_copy_the_backup	{path} हांगा बॅकअप कॉपी करूंक जालो ना: {e}
+msg_no_backup_at	{path} हांगा बॅकअप ना
+msg_could_not_restore_the_books	परतून मेळोवंक जालें ना — पुस्तकां वावरांत आशिल्लीं; परत यत्न करात
+msg_not_enough_stock_for_on_3	{name} खातीर पुरो स्टॉक ना: हातांत {on_hand}, दुरुस्तेक {qty} जाय
+msg_is_damaged_pick_another_backup	{file} बिघडल्या ({check}) — दुसरो बॅकअप वेंचात
+msg_is_another_app_s_backup	{file} दुसऱ्या ॲपाचो बॅकअप, हीं पुस्तकां न्हय
+msg_was_made_by_a_newer	{file} नव्या खायनजोन केल्लें (स्कीमा {n}); हो बिल्ड स्कीमा {SCHEMA_VERSION} मेरेनूच उगडटा
+msg_bad_counter_draft	चुकीचो काउंटर ड्राफ्ट: {e}
+msg_no_open_counter_draft_with	त्या id चो उक्तो काउंटर ड्राफ्ट ना
+msg_nothing_to_park_add_items	पार्क करपाक कांयच ना — कार्टांत वस्तू जोडात
+msg_that_counter_draft_is_no	तो काउंटर ड्राफ्ट आतां उक्तो ना
+msg_waitlist_entry_not_found_or	वेटलिस्ट नोंद मेळ्ळी ना वा आदींच बसयल्या
+msg_waitlist_entry_not_found	वेटलिस्ट नोंद मेळ्ळी ना
+msg_only_unsent_lines_can_change	फकत न धाडिल्ल्यो वळी किचन बदलूंक शकतात
+msg_no_open_order_on_that	त्या टेबलाचेर उक्ती ऑर्डर ना
+msg_no_open_bill	उक्तें बिल ना
+msg_need_at_least_as_many	समान वांटपाक सोयऱ्यां इतल्यो तरी वस्तू जाय
+msg_assign_seat_numbers_on_at	पयलीं उण्यांत उण्या दोन वस्तूंच्या गटांक आसन क्रमांक दियात
+msg_no_items_in_that_category	त्या वर्गांत वस्तू नात
+msg_price_cannot_be_negative	मोल उणें आसूंक शकना
+msg_give_a_percent_or_a	टक्के वा थारायल्ली रक्कम दियात
+msg_top_up_must_be_positive	टॉप-अप धन आसूंक जाय
+msg_spend_must_be_positive	खर्च धन आसूंक जाय
+msg_wallet_has_only	वॉलेटांत फकत {amount} आसा
+msg_voucher_code_required	व्हाऊचर कोड जाय
+msg_voucher_amount_must_be_positive	व्हाऊचर रक्कम धन आसूंक जाय
+msg_voucher_not_found	व्हाऊचर मेळ्ळो ना
+msg_wrong_pin	चुकीचो PIN
+msg_is_already_clocked_in	{name} आदींच क्लॉक इन जाला
+msg_is_not_clocked_in	{name} क्लॉक इन जावंक ना
+msg_add_at_least_one_line	उण्यांत उणी एक वळ जोडात
+msg_purchase_order_not_found	खरेदी ऑर्डर मेळ्ळी ना
+msg_po_already_received_or_cancelled	खरेदी ऑर्डर आदींच मेळ्ळ्या वा रद्द जाल्या
+msg_unknown_product	अज्ञात उत्पादन {pid}
+msg_no_lines_to_transfer	हस्तांतर करपाक वळी नात
+msg_bad_transfer_file	चुकीची हस्तांतर फायल: {e}
+msg_bad_aggregator_file	चुकीची एग्रीगेटर फायल: {e}
+msg_at_most_dishes_at_a	एके खेपे चडांत चड {GUEST_ORDER_MAX_ITEMS} पदार्थ
+msg_no_owner_on_books	पुस्तकांनी धनी ना
+msg_that_dish_is_not_on	तो पदार्थ सोयऱ्यांच्या मेनूचेर ना — कांयच जोडूंक ना
+msg_type_a_message_first	पयलीं संदेश बरयात
+msg_channel_must_be_sms_or	चॅनल sms वा whatsapp आसूंक जाय
+msg_is_not_a_quantity	"{value}" संख्या न्हय
+msg_must_be_more_than_0	"{value}" 0 परस चड आसूंक जाय
+msg_write_as_item_quantity_e	"{part}" वस्त=संख्या अशें बरयात, देख. Rice=0.2
+msg_reorder_level_can_t_be	परत ऑर्डर पातळी उणी आसूंक शकना
+msg_missing_kot_id	KOT id ना
+msg_unknown_kot	अज्ञात KOT: {id}
+msg_use_numbers_like_1_to	1 ते 20 सारके आंकडे वापरात
+msg_add_at_most_200_tables	एके खेपे चडांत चड 200 टेबलां जोडात
+msg_stock_move_missing_id	stock.move हातूंत id ना
+msg_stock_ran_out_while_charging	{product_id} चो आकार घेतना स्टॉक सोंपलो
+msg_read	वाच {path}: {e}
+msg_write	बरय {path}: {e}
+msg_only_the_owner_can_export	फकत धनी दुकान टेम्प्लेट म्हूण निर्यात करूंक शकता
+msg_is_not_empty	{path} रिकामें ना
+msg_scheme_names_an_item_that	येवजण {scheme} आतां मेनूचेर नाशिल्ल्या वस्तूचें नांव घेता
+msg_no_usable_template_json_in	{path} हातूंत वापरूंक जाता असो template.json ना: {e}
+msg_tax_rate_must_be_between_2	कर दर {name}: 0% आनी 100% मदीं आसूंक जाय
+msg_recipe_names_not_in_this	{dish}: रेसिपी {item} चें नांव घेता — ह्या टेम्प्लेटांत ना
+msg_scheme_no_item_named	येवजण {scheme}: {name} नांवाची वस्त ना
+msg_shop_logo	दुकानाचो लोगो: {e}
+msg_unknown_staff_role	अज्ञात कर्मचारी भुमिका '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json हातूंत अज्ञात kot_slip '{other}'
+msg_write_thumb	थंबनेल बरय: {e}
+msg_type_the_amount_first	पयलीं रक्कम बरयात
+msg_only_one_way_can_be	फकत एक पद्दत रिकामी दवरूं येता (उरिल्ली रक्कम ती घेता)
+msg_each_way_needs_an_amount	दरेक पद्दतीक शून्या परस चड रक्कम जाय
+msg_the_other_ways_already_cover	हेर पद्दती आदींच रक्कम भरतात — रिकामी पद्दत काडात
+msg_the_ways_add_up_to	पद्दतींची बेरीज {:.2}, {:.2} न्हय
 msg_no_table_named	“{name}” नांवाचें टेबल ना
 msg_cancelled_no_slip	{item} रद्द — «रांदचेकूड» स्क्रीनाचेर दिसतलें; KOT ऑटो-प्रिंट बंद आसा, देखून रद्द करपाची स्लिप ना
 msg_cancelled_slip	{item} रद्द — रांदचेकुडीक रद्द करपाची स्लिप मेळटली

@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — kosina ticket-pe g̃uarã iporãve
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} oikotevẽ CUPS raw fila térã eiporu host:9100
 msg_set_your_price_then_add	{name} — emoĩ nde repy, upéi Oñemoĩve mba’e
 msg_did_not_take_the_whole	{what} nombohasái ticket oĩmbáva
+msg_empty_file	Archivo nandi
+msg_unknown_guest_list	Mbohupa lista ojekuaa’ỹva '{other}'
+msg_party_not_found	Ñemu irũ ndojejuhúi
+msg_unknown_menu_template	Menú plantilla ojekuaa’ỹva '{template_id}'
+msg_csv_must_be_utf_8	CSV ha’eva’erã moñe’ẽrã UTF-8
+msg_unknown_bank_movement	Banco ñemongu’e ojekuaa’ỹva
+msg_branch_not_found	Sucursal ndojejuhúi
+msg_only_owner_or_admin_can	Ijára térã Admin añoite ikatu omopotĩ tembiasakue
+msg_that_item_is_no_longer	Upe mba’e ndaipóri véima «Mba’ekuéra»-pe
+msg_private_code_must_be_digits	Código ñemi ha’eva’erã {PRIVATE_CODE_LEN} papapy
+msg_private_code_must_be_digits_2	Código ñemi ha’eva’erã papapy añoite
+msg_unsupported_catalogue_index_schema_want	Catálogo índice esquema {n} ndojepytyvõi (oñeikotevẽ {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Catálogo manifiesto esquema {n} ndojepytyvõi (oñeikotevẽ {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Catálogo manifiesto ndoguerekói id
+msg_catalogue_manifest_missing_title	Catálogo manifiesto ndoguerekói título
+msg_template_id_required	Oñeikotevẽ plantilla id
+msg_unsafe_catalogue_path	Catálogo tape ndaha’éiva seguro '{rel}'
+msg_download_state	mboguejy rekotee: {e}
+msg_checksum_mismatch	Checksum ndojojoguái: {rel}
+msg_unsupported_items_index_schema_want	Mba’ekuéra índice esquema {n} ndojepytyvõi (oñeikotevẽ {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Estante paquete ha’e público añoite
+msg_stub_template	plantilla ndopáiva: {e}
+msg_catalogue_manifest_missing_template	Catálogo manifiesto ndoguerekói plantilla
+msg_template_checksum_mismatch	Plantilla checksum ndojojoguái
+msg_no_template_json_in	Ndaipóri template.json {path}-pe
+msg_currency_scale_overflow	Moneda escala ohasa iñipukukue
+msg_amount_overflow	Tepykue ohasa iñipukukue
+msg_money_overflow	Pirapire ohasa iñipukukue
+msg_bad_modifier_price_for	Modificador repy ndoikói '{name}'-pe g̃uarã
+msg_modifier_price_cannot_be_negative	Modificador repy ndaikatúi ha’e negativo
+msg_option_group_needs_a_name	Opción aty oikotevẽ téra (techapyrã: Tuichakue*: Michĩ=199 térã Toppings+3: …)
+msg_bad_max_after_in_use	Máximo ndoikói + rire '{raw}'-pe — ehai Toppings+3:
+msg_add_on_max_is_at	Add-on máximo ha’e 20 peve
+msg_bad_schedule_price_in	Horario repy ndoikói '{part}'-pe
+msg_schedule_price_cannot_be_negative	Horario repy ndaikatúi ha’e negativo
+msg_schedule_window_needs_a_time	Horario ventana oikotevẽ aravo pa’ũ
+msg_schedule_needs_hh_mm_hh	Horario oikotevẽ HH:MM-HH:MM '{part}'-pe
+msg_time_range_needs_hh_mm	Aravo pa’ũ oikotevẽ HH:MM-HH:MM, ou '{s}'
+msg_bad_time_want_hh_mm	Aravo ndoikói '{s}' (oñeikotevẽ HH:MM)
+msg_bad_day	Ára ndoikói '{a}'
+msg_not_a_branch_snapshot	Ndaha’éi sucursal snapshot: {e}
+msg_not_a_plain_http_s	ndaha’éi peteĩ http(s) dirección potĩ
+msg_a_development_build_talks_only	desarrollo build oñe’ẽ ko máquina térã LAN ndive añoite, ndaha’éi {host} ndive
+msg_a_release_build_talks_to	release build oñe’ẽ producción ndive https rupive añoite
+msg_a_release_build_never_talks	release build araka’eve ndoñe’ẽi dirección local térã LAN ({host}) ndive
+msg_type_a_range_like_d1	Ehai peteĩ pa’ũ ko’ãicha D1-D20
+msg_quantity_required	Oñeikotevẽ mboy
+msg_quantity_must_be_a_number	Mboy ha’eva’erã papapy
+msg_amount_required	Oñeikotevẽ tepykue
+msg_invalid_amount	Tepykue ndoikói
+msg_too_many_decimal_places	Heta rei decimal
+msg_invalid_percent	Porcentaje ndoikói
+msg_percent_must_be_between_0	Porcentaje ha’eva’erã 0 ha 100 mbytépe
+msg_this_template_is_for_not	Ko plantilla ha’e {app}-pe g̃uarã, ndaha’éi Khaynjo-pe g̃uarã
+msg_this_template_needs_a_newer	Ko plantilla oikotevẽ Khaynjo ipyahuvéva — embopyahu raẽ pe app
+msg_windows_did_not_allow_it	Windows nomoneĩri (admin porandu oñemboykéma)
+msg_the_firewall_rule_was_not	Firewall rembiapoukapy noñembojoapýi — eporandu oipuruvape ko PC admin cuenta
+msg_no_admin_prompt_on_this	Ndaipóri admin porandu ko computadora-pe (pkexec: {e}) — eipe’a TCP {DEFAULT_PORT} ha UDP {DISCOVERY_PORT} ifirewall-pe
+msg_the_firewall_still_blocks_tcp	Firewall ojoko gueteri TCP {DEFAULT_PORT} — eipe’a firewall ñembohekópe
+msg_could_not_free_port_for	Ndaikatúi oñemosãso puerto {DEFAULT_PORT} ko tendápe g̃uarã — emoñepyrũ jey pe app
+msg_shop_lan_is_starting_tap	Tenda LAN oñepyrũhína — eikutu jey «Ojeheja umi caja extra»
+msg_port_is_busy_close_the	Puerto {DEFAULT_PORT} ojepurúhína — emboty ambue tenda app ko computadora-pe, upéi eikutu jey «Ojeheja umi caja extra» ({e})
+msg_every_sent_dish_is_skipped	Opaite tembi’u ojeguerahavaekue ojepoi — eikutu «Impreso-pe» umi reimprimi jeyséva rehe
+msg_missing_kot_id_send_a	KOT id ndaipóri — emondo raẽ peteĩ KOT, upéi eimprimi jey
+msg_kot_has_no_dishes_to	KOT {kot_no} ndoguerekói tembi’u oñeimprimi hag̃ua
+msg_not_allowed_to_reprint_kitchen	Ndojehejái oñeimprimi jey kosinape: {name}
+msg_no_cancelled_dishes_on_this	Ndaipóri tembi’u oñemboykéva ko jerurépe
+msg_not_allowed_to_print_kitchen	Ndojehejái oñeimprimi kosinape: {name}
+msg_connection_closed_before_the_request	Conexión oñemboty pe jerure opa mboyve
+msg_customer_not_found_pick_an	Cliente ndojejuhúi — eiporavo peteĩ ñemu irũ oĩmava
+msg_customer_required	Oñeikotevẽ cliente
+msg_bad_pay_method	ñehepyme’ẽ tape ndoikói
+msg_table_not_found_2	mesa ndojejuhúi
+msg_needs_a_customer	{what} oikotevẽ peteĩ cliente
+msg_multi_tender_sale_must_use	Ñemu heta ñehepyme’ẽ reheve oipuru va’erã ñehepyme’ẽ tape «Oñemboja’o»
+msg_amount_does_not_fit_in	Tepykue {value} naiporãi peteĩ entero 64-bit-pe (ohasa iñipukukue)
+msg_expected_a_whole_number_got	Oñeha’arõ papapy entero, ou {value}
+msg_could_not_build_bill_image	ndaikatúi ojejapo factura ra’anga
+msg_these_books_were_written_by	Ko’ã aranduka ohai Khaynjo ipyahuvéva (esquema {from}). Emoĩ upe versión reipe’a hag̃ua — ko build oipe’a esquema {SCHEMA_VERSION} ha itujavéva añoite. Ne archivokuéra noñemoambuéi.
+msg_could_not_check_the_books	Ndaikatúi ojehecha aranduka: {e}
+msg_these_books_are_damaged_restore	Ko’ã aranduka oñembyai ({check}). Egueru jey peteĩ copia «Ñemboheko» → «Copia de seguridad rehegua» guive (térã ekopia peteĩ .sqlite3 iporãva backups carpeta-pe). Pe archivo noñembopyahúi.
+msg_owner_pin_is_already_set	Ijára PIN oñemoĩma
+msg_pin_must_be_4_12	PIN ha’eva’erã 4–12 papapy
+msg_owner_account_missing	Ijára cuenta ndaipóri
+msg_no_pin_reset_is_pending	Ndaipóri PIN ñemoĩ jey oha’arõva
+msg_choose_a_pin_other_than	Eiporavo peteĩ PIN ndaha’éiva 0000
+msg_pairing_code_missing	código ñembojoaju ndaipóri
+msg_server_address_required	Oñeikotevẽ servidor dirección
+msg_server_id_missing	servidor id ndaipóri
+msg_opening_credit_is_only_during	Crédito ñepyrũrã ojejapo ñemboheko aja añoite
+msg_only_the_owner_can_seed	Ijára añoite ikatu omoĩ crédito ñepyrũrã
+msg_opening_balance_must_be_0	Saldo ñepyrũrã ha’eva’erã > 0
+msg_table_name_required	Oñeikotevẽ mesa réra
+msg_a_table_named_already_exists	Oĩma peteĩ mesa hérava {name}
+msg_this_table_has_an_open	Ko mesa oguereko jerure ijurujáva — ejapo raẽ ifactura, emongu’e térã emosãso pe mesa
+msg_product_not_found	Mba’e ndojejuhúi
+msg_no_printer_for_that_place	Ndaipóri impresora upe tendápe g̃uarã — emoĩ peteĩ tenda tembipurúpe
+msg_kitchen_no_station_does_not	Kosina (estación’ỹre) noimprimíri
+msg_enter_at_least_one_payment	Emoinge mbovymi ramo peteĩ ñehepyme’ẽ tepykue
+msg_do_not_nest_mixed_pay	Ani remoinge ñehepyme’ẽ oñembojehe’áva ambue ñehepyme’ẽ oñembojehe’ávape
+msg_use_cash_upi_card_and	Eipuru Efectivo, UPI, Tarjeta, ha/térã Pe cuenta rehe
+msg_each_tender_can_appear_only	Peteĩteĩ ñehepyme’ẽ tape ikatu oĩ peteĩ jey añoite
+msg_pick_a_customer_for_the	Eiporavo peteĩ cliente pe cuenta rehe vore g̃uarã
+msg_payment_parts_must_equal_bill	Ñehepyme’ẽ vore ({sum}) ojojoguava’erã factura ({charged}) ndive
+msg_a_0_bill_needs_one	Factura ₹0 oikotevẽ peteĩ ñehepyme’ẽ tape ₹0-pe
+msg_each_payment_amount_must_be	Peteĩteĩ ñehepyme’ẽ tepykue ha’eva’erã > 0
+msg_expense_must_be_0	Gasto ha’eva’erã > 0
+msg_not_allowed_to_log_expenses	Ndojehejái ojehai gasto
+msg_say_how_the_expense_was	Ere mba’éichapa oñehepyme’ẽ pe gasto
+msg_payment_parts_must_equal_the	Ñehepyme’ẽ vore ({sum}) ojojoguava’erã gasto ({amount_paise}) ndive
+msg_each_part_must_be_0	Peteĩteĩ vore ha’eva’erã > 0, oñehepyme’ẽva efectivo, banco, UPI/rail térã tarjeta rupive
+msg_amount_must_be_0	Tepykue ha’eva’erã > 0
+msg_not_allowed_to_post_bank	Ndojehejái ojehai banco ñemongu’e
+msg_bank_movement_not_found	Banco ñemongu’e ndojejuhúi
+msg_unknown_language	Ñe’ẽ ojekuaa’ỹva
+msg_unknown_country_code	Tetã código ojekuaa’ỹva "{code}"
+msg_tax_rate_name_required	Oñeikotevẽ impuesto tasa réra
+msg_tax_rate_must_be_between	Impuesto tasa ha’eva’erã 0% ha 100% mbytépe
+msg_tax_rate_not_found	Impuesto tasa ndojejuhúi
+msg_no_tax_rate_named_type	Ndaipóri impuesto tasa hérava "{typed}" — ehai peteĩ téra térã porcentaje
+msg_tax_must_be_between_0	Impuesto % ha’eva’erã 0 ha 100 mbytépe
+msg_only_the_owner_can_change	Ijára añoite ikatu omoambue caja extra
+msg_only_the_owner_can_change_2	Ijára añoite ikatu omoambue ñemu hepy’ỹva
+msg_period_must_be_1_90	Período ha’eva’erã 1–90 ára
+msg_show_between_1_and_100	Ehechauka 1 ha 100 mba’e mbytépe
+msg_use_jpg_jpeg_png_or	Eipuru jpg, jpeg, png térã webp (oñeñongatu WebP ramo)
+msg_business_name_required	Oñeikotevẽ negocio réra
+msg_active_branch_missing	Sucursal oñemba’apóva ndaipóri
+msg_branch_name_required	Oñeikotevẽ sucursal réra
+msg_branch_name_already_used	Sucursal réra ojepurúma
+msg_category_not_found	Categoría ndojejuhúi
+msg_category_name_required	Oñeikotevẽ categoría réra
+msg_station_name_required	Oñeikotevẽ estación réra
+msg_a_kitchen_station_named_already	Oĩma peteĩ kosina estación hérava {name}
+msg_station_required	Oñeikotevẽ estación
+msg_stock_change_must_not_be	Stock ñemoambue ndaikatúi ha’e cero
+msg_not_enough_stock_for_on	Ndaipóri stock hetaite {item}-pe g̃uarã: {on_hand} oĩ
+msg_purchase_needs_at_least_one	Jejogua oikotevẽ mbovymi ramo peteĩ mba’e
+msg_on_account_purchase_needs_a	Jejogua cuenta rehe oikotevẽ peteĩ proveedor ñemu irũ
+msg_supplier_party_not_found	Proveedor ñemu irũ ndojejuhúi
+msg_purchase_quantity_must_be_0	Jejogua mboy ha’eva’erã > 0
+msg_unit_cost_cannot_be_negative	Unidad repy ndaikatúi ha’e negativo
+msg_product_not_found_2	Mba’e ndojejuhúi: {product_id}
+msg_type_delete_cloud_to_wipe	Ehai DELETE CLOUD reipe’a hag̃ua avei nube copia
+msg_snapshot_has_no_branch_id	Snapshot ndoguerekói sucursal id
+msg_that_snapshot_is_from_this	Upe snapshot ou ko tembipuru sucursal tee guive
+msg_type_the_variants_e_g	Ehai umi variante, techapyrã Mbyte=120, Henyhẽ=200
+msg_note_text_required	Oñeikotevẽ nota moñe’ẽrã
+msg_use_jpg_jpeg_png_or_2	Eipuru jpg, jpeg, png térã webp
+msg_use_pdf_or_txt	Eipuru pdf térã txt
+msg_unknown_attachment_entity	Adjunto entidad ojekuaa’ỹva
+msg_no_file_on_this_attachment	Ndaipóri archivo ko adjunto-pe
+msg_credit_limit_exceeded_outstanding_limit	Crédito límite ohasáma: ojedeve {owed} / límite {limit} (paise)
+msg_not_enough_stock_for_on_2	Ndaipóri stock hetaite {item}-pe g̃uarã: {on_hand} oĩ, {qty} facturape
+msg_voucher_balance_changed_clear_redeem	Vale saldo oñemoambue — emopotĩ canje ha eñeha’ã jey
+msg_split_parts_must_equal_bill	Ñemboja’o vore ({sum}) ojojoguava’erã factura ({total_paise}) ndive
+msg_amend_reason_required	Oñeikotevẽ ñemoambue mba’érepa
+msg_only_completed_sales_can_be	Ñemu opámava añoite ikatu oñemoambue
+msg_sale_not_found_or_not	Ñemu ndojejuhúi térã ndaikatúi oñemoambue
+msg_not_allowed_to_void	Ndojehejái oñeanula
+msg_void_reason_required	Oñeikotevẽ anulación mba’érepa
+msg_sale_not_found_or_already	Ñemu ndojejuhúi térã oñeanulamava
+msg_not_allowed_to_undo	Ndojehejái ojedeshace
+msg_sale_already_voided	Ñemu oñeanulama
+msg_too_late_to_undo_void	Tarde eterei ojedeshace hag̃ua — eanula pe ñemu «Ára aranduka» guive upéva rangue
+msg_only_the_seller_can_undo	Ovendéva añoite ikatu odeshace ko ñemu
+msg_not_allowed_to_refund	Ndojehejái ojejapo reembolso
+msg_refund_reason_required	Oñeikotevẽ reembolso mba’érepa
+msg_sale_not_found_or_not_2	Ñemu ndojejuhúi térã ndaikatúi oñereembolsa
+msg_only_the_owner_can_forget	Ijára añoite ikatu hesarái peteĩ tembipuru ojoajúvagui
+msg_only_the_owner_can_change_3	Ijára añoite ikatu omoambue código ñembojoaju
+msg_the_two_pins_do_not	Mokõive PIN ndojojoguái
+msg_emergency_pin_must_be_4	PIN emergencia ha’eva’erã 4–12 papapy
+msg_choose_a_pin_that_is	Eiporavo peteĩ PIN ndaha’éiva avave PIN ñemyandy (nde mba’e avei)
+msg_choose_a_pin_that_is_2	Eiporavo peteĩ PIN ndaha’éiva avave ñe’ẽñemi jeike
+msg_emergency_server_login_needs_a	Servidor jeike emergencia oikotevẽ puruhára réra térã correo
+msg_the_two_passwords_do_not	Mokõive ñe’ẽñemi ndojojoguái
+msg_emergency_server_password_must_be	Servidor ñe’ẽñemi emergencia ha’eva’erã 6 tai térã hetave
+msg_choose_a_password_that_is	Eiporavo peteĩ ñe’ẽñemi ndaha’éiva avave ñe’ẽñemi jeike
+msg_choose_a_password_that_is_2	Eiporavo peteĩ ñe’ẽñemi ndaha’éiva avave PIN ñemyandy
+msg_choose_a_username_that_is	Eiporavo peteĩ puruhára réra ndaha’éiva avave mba’apohára jeike
+msg_choose_a_username_that_is_2	Eiporavo peteĩ puruhára réra ndaha’éiva nde nube correo jepiguáva
+msg_pick_staff_not_owner_for	Eiporavo Mba’apoharakuéra, ndaha’éi Ijára, ko tape ñemyandýpe g̃uarã
+msg_owner_admin_or_manager_pin	Oñeikotevẽ Ijára, Admin térã Gerente PIN ojeguerohory hag̃ua kóva
+msg_that_pin_is_not_an	Upe PIN ndaha’éi Ijára, Admin térã Gerente PIN
+msg_could_not_allocate_a_free	Ndaikatúi oñeme’ẽ peteĩ puruhára réra sãsóva
+msg_staff_name_required	Oñeikotevẽ mba’apohára réra
+msg_username_required	Oñeikotevẽ puruhára réra
+msg_username_is_already_used_pick	Puruhára réra "{login_id}" ojepurúma — eiporavo ambue
+msg_not_allowed_to_manage_team	Ndojehejái oñeisambyhy equipo
+msg_cannot_create_or_assign_owner	Ndaikatúi ojejapo térã oñeme’ẽ Ijára ko’ãicha
+msg_cannot_give_a_job_above	Ndaikatúi reme’ẽ tembiapo yvateve nde mba’égui
+msg_cannot_grant_screens_you_do	Ndaikatúi reme’ẽ pantalla ndereguerekóiva
+msg_cannot_grant_rights_you_do	Ndaikatúi reme’ẽ derecho ndereguerekóiva
+msg_cannot_change_owner_this_way	Ndaikatúi oñemoambue Ijára ko’ãicha
+msg_only_the_owner_can_change_4	Ijára añoite ikatu omoambue oĩva yvateve nde tembiapógui
+msg_staff_not_found	Mba’apohára ndojejuhúi
+msg_cannot_change_owner_permissions_this	Ndaikatúi oñemoambue Ijára permiso ko’ãicha
+msg_staff_not_found_or_is	Mba’apohára ndojejuhúi térã ha’e Ijára
+msg_cannot_change_owner_login_this	Ndaikatúi oñemoambue Ijára jeike ko’ãicha
+msg_password_must_be_at_least	Ñe’ẽñemi ha’eva’erã 4 tai térã hetave
+msg_only_the_user_can_change	Puruhára añoite ikatu omoambue iñe’ẽñemi
+msg_only_you_can_change_your	Nde añoite ikatu remoambue nde PIN
+msg_only_they_can_change_their	Ha’ekuéra añoite ikatu omoambue ijupe PIN
+msg_cannot_deactivate_yourself	Ndaikatúi rejedesactiva nde jupe
+msg_table_is_already_in_use	Mesa ojepurúma
+msg_table_is_not_running	Mesa ndoikói
+msg_this_table_has_an_open_2	Ko mesa oguereko factura ijurujáva — ehai raẽ ñehepyme’ẽ, upéi oñemosãsóta
+msg_not_allowed_for_kitchen	Ndojehejái kosinape g̃uarã
+msg_ticket_already_finished	Ticket opáma
+msg_only_a_finished_ticket_can	Ticket opámava añoite ikatu ojegueru jey
+msg_that_ticket_is_too_old	Upe ticket tuja eterei ojegueru jey hag̃ua
+msg_cannot_recall_this_ticket	Ndaikatúi ojegueru jey ko ticket
+msg_scheme_name_required	Oñeikotevẽ esquema réra
+msg_party_name_required	Oñeikotevẽ ñemu irũ réra
+msg_has_a_debtor_advance_balance	{name} oguereko saldo deudor/anticipo — emohu’ã térã ehapa’o eipe’a mboyve
+msg_has_a_creditor_ap_balance	{name} oguereko saldo acreedor (AP) — ehepyme’ẽ térã ehapa’o eipe’a mboyve
+msg_not_allowed_to_collect_credit	Ndojehejái ojehupi crédito
+msg_use_cash_upi_rail_or	Eipuru Efectivo, UPI/rail térã Tarjeta
+msg_only_owner_manager_can_write	Ijára/Gerente añoite ikatu ohapa’o crédito
+msg_nothing_to_write_off_balance	Ndaipóri mba’e ojehapa’o hag̃ua — saldo ipotĩma
+msg_write_off_needs_a_reason	Ñehapa’o oikotevẽ mba’érepa
+msg_nothing_payable_for_this_party	Ndaipóri mba’eve oñehepyme’ẽva’erã ko ñemu irũme
+msg_only_owner_manager_can_write_2	Ijára/Gerente añoite ikatu ohapa’o umi ojehepyme’ẽva’erã
+msg_nothing_to_write_off	Ndaipóri mba’e ojehapa’o hag̃ua
+msg_only_the_owner_can_change_5	Ijára añoite ikatu omoambue mba’e unidad ojehechaukáva jeiporavópe
+msg_unknown_unit	Unidad ojekuaa’ỹva '{code}'
+msg_unit_code_and_name_required	Oñeikotevẽ unidad código ha téra
+msg_is_a_currency_not_a	'{code}' ha’e moneda, ndaha’éi unidad ñemiña — pirapire araka’eve noñemoambuéi pohyikue térã ipukukue ramo
+msg_need_two_different_unit_codes	Oñeikotevẽ mokõi unidad código iñambuéva
+msg_conversion_factor_must_be_0	Ñemoambue factor ha’eva’erã > 0
+msg_unit_does_not_exist_add	Unidad '{code}' ndaipóri — embojuaju raẽ pe unidad
+msg_is_a_standard_unit_its	'{from_code}' ha’e unidad estándar — iñemoambue oñemoĩmbáma ha automático. Emboheko ambue unidad upéva rangue (techapyrã 1 bolsa = 25 kg)
+msg_cannot_link_to_different_kinds	Ndaikatúi ojoaju {from_code} ({a}) {to_code} ({b}) ndive — ñemiña iñambuéva
+msg_that_would_make_a_loop	Upéva ojapóta peteĩ ñemboty’ỹ — '{to_code}' ogueraha jeýma '{from_code}'-pe
+msg_cannot_convert_to_different_kinds	Ndaikatúi oñemoambue {from_code} ({from_family}) {to_code} ({to_family})-pe — ñemiña iñambuéva
+msg_converted_quantity_is_too_large	Mboy oñemoambuéva tuicha eterei
+msg_could_not_write_the_backup	Ndaikatúi ojehai copia {path}-pe: {e}
+msg_could_not_copy_the_backup	Ndaikatúi ojekopia copia {path}-pe: {e}
+msg_no_backup_at	Ndaipóri copia {path}-pe
+msg_could_not_restore_the_books	Ndaikatúi ojegueru jey — aranduka oñemba’apóhína; eñeha’ã jey
+msg_not_enough_stock_for_on_3	Ndaipóri stock hetaite {name}-pe g̃uarã: {on_hand} oĩ, ñemoambue oikotevẽ {qty}
+msg_is_damaged_pick_another_backup	{file} oñembyai ({check}) — eiporavo ambue copia
+msg_is_another_app_s_backup	{file} ha’e ambue app copia, ndaha’éi ko’ã aranduka mba’e
+msg_was_made_by_a_newer	{file} ojapo Khaynjo ipyahuvéva (esquema {n}); ko build oipe’a esquema {SCHEMA_VERSION} peve
+msg_bad_counter_draft	Mostrador borrador ndoikói: {e}
+msg_no_open_counter_draft_with	Ndaipóri mostrador borrador ijurujáva upe id reheve
+msg_nothing_to_park_add_items	Ndaipóri mba’e oñeñongatu hag̃ua — embojuaju mba’e carrito-pe
+msg_that_counter_draft_is_no	Upe mostrador borrador ndaijurujái véima
+msg_waitlist_entry_not_found_or	Lista de espera jeike ndojejuhúi térã oguapýma
+msg_waitlist_entry_not_found	Lista de espera jeike ndojejuhúi
+msg_only_unsent_lines_can_change	Línea noñemondóiva añoite ikatu omoambue kosina
+msg_no_open_order_on_that	Ndaipóri jerure ijurujáva upe mesápe
+msg_no_open_bill	Ndaipóri factura ijurujáva
+msg_need_at_least_as_many	Oñeikotevẽ mbovymi ramo mba’e mbohupa papaháicha oñemboja’o joja hag̃ua
+msg_assign_seat_numbers_on_at	Emoĩ raẽ guapyha papapy mbovymi ramo mokõi mba’e aty rehe
+msg_no_items_in_that_category	Ndaipóri mba’e upe categoría-pe
+msg_price_cannot_be_negative	Repy ndaikatúi ha’e negativo
+msg_give_a_percent_or_a	Eme’ẽ peteĩ porcentaje térã tepykue oñemoĩva
+msg_top_up_must_be_positive	Recarga ha’eva’erã positivo
+msg_spend_must_be_positive	Gasto ha’eva’erã positivo
+msg_wallet_has_only	Billetera oguereko {amount} añoite
+msg_voucher_code_required	Oñeikotevẽ vale código
+msg_voucher_amount_must_be_positive	Vale tepykue ha’eva’erã positivo
+msg_voucher_not_found	Vale ndojejuhúi
+msg_wrong_pin	PIN oĩ vai
+msg_is_already_clocked_in	{name} ohaíma ijeike tembiapópe
+msg_is_not_clocked_in	{name} ndohaíri ijeike tembiapópe
+msg_add_at_least_one_line	Embojuaju mbovymi ramo peteĩ línea
+msg_purchase_order_not_found	Jejogua jerure ndojejuhúi
+msg_po_already_received_or_cancelled	PO ojeguerúma térã oñemboykéma
+msg_unknown_product	Mba’e ojekuaa’ỹva {pid}
+msg_no_lines_to_transfer	Ndaipóri línea oñembohasa hag̃ua
+msg_bad_transfer_file	Ñembohasa archivo ndoikói: {e}
+msg_bad_aggregator_file	Agregador archivo ndoikói: {e}
+msg_at_most_dishes_at_a	{GUEST_ORDER_MAX_ITEMS} tembi’u peve peteĩ jey
+msg_no_owner_on_books	Ndaipóri ijára aranduka-pe
+msg_that_dish_is_not_on	Upe tembi’u ndaipóri mbohupa menú-pe — mba’eve noñembojuajúi
+msg_type_a_message_first	Ehai raẽ peteĩ marandu
+msg_channel_must_be_sms_or	Canal ha’eva’erã sms térã whatsapp
+msg_is_not_a_quantity	"{value}" ndaha’éi mboy
+msg_must_be_more_than_0	"{value}" ha’eva’erã 0-gui hetave
+msg_write_as_item_quantity_e	Ehai "{part}" ko’ãicha Mba’e=mboy, techapyrã Arro=0.2
+msg_reorder_level_can_t_be	Jerure jey nivel ndaikatúi ha’e negativo
+msg_missing_kot_id	KOT id ndaipóri
+msg_unknown_kot	KOT ojekuaa’ỹva: {id}
+msg_use_numbers_like_1_to	Eipuru papapy ko’ãicha 1 guive 20 peve
+msg_add_at_most_200_tables	Embojuaju 200 mesa peve peteĩ jey
+msg_stock_move_missing_id	stock.move ndoguerekói id
+msg_stock_ran_out_while_charging	Stock opa oñecobra aja {product_id}
+msg_read	Moñe’ẽ {path}: {e}
+msg_write	Hai {path}: {e}
+msg_only_the_owner_can_export	Ijára añoite ikatu oguenohẽ tenda plantilla ramo
+msg_is_not_empty	{path} ndaha’éi nandi
+msg_scheme_names_an_item_that	Esquema {scheme} he’i peteĩ mba’e ndaipóriva véima menú-pe
+msg_no_usable_template_json_in	Ndaipóri template.json ojepurukuaáva {path}-pe: {e}
+msg_tax_rate_must_be_between_2	Impuesto tasa {name}: ha’eva’erã 0% ha 100% mbytépe
+msg_recipe_names_not_in_this	{dish}: receta he’i {item} — ndaipóriva ko plantilla-pe
+msg_scheme_no_item_named	Esquema {scheme}: ndaipóri mba’e hérava {name}
+msg_shop_logo	Tenda logo: {e}
+msg_unknown_staff_role	Mba’apohára rembiapo ojekuaa’ỹva '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip ojekuaa’ỹva '{other}' shop_defaults.json-pe
+msg_write_thumb	Hai ta’anga michĩ: {e}
+msg_type_the_amount_first	Ehai raẽ tepykue
+msg_only_one_way_can_be	Peteĩ tape añoite ikatu opyta nandi (ogueraha hembýva)
+msg_each_way_needs_an_amount	Peteĩteĩ tape oikotevẽ tepykue cero ári
+msg_the_other_ways_already_cover	Ambue tape ohupytýma tepykue — eipe’a pe nandi
+msg_the_ways_add_up_to	Umi tape oñembojoapy {:.2}, ndaha’éi {:.2}
 msg_no_table_named	Ndaipóri mesa hérava “{name}”
 msg_cancelled_no_slip	{item} ojeheja rei — oĩ «Kosina» pantalla-pe; KOT impresión automática oñembogue, upévare ndaipóri kuatia’i jeheja rei rehegua
 msg_cancelled_slip	{item} ojeheja rei — kosina ohupyty peteĩ kuatia’i jeheja rei rehegua

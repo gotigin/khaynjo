@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — köögitšekkide jaoks eelistage v
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} vajab CUPS raw-järjekorda või kasutage host:9100
 msg_set_your_price_then_add	{name} — määrake hind, seejärel «Lisa üksus»
 msg_did_not_take_the_whole	{what} ei võtnud kogu tšekki vastu
+msg_empty_file	Tühi fail
+msg_unknown_guest_list	Tundmatu külaliste nimekiri '{other}'
+msg_party_not_found	Osapoolt ei leitud
+msg_unknown_menu_template	Tundmatu menüümall '{template_id}'
+msg_csv_must_be_utf_8	CSV peab olema UTF-8 tekst
+msg_unknown_bank_movement	Tundmatu pangakanne
+msg_branch_not_found	Filiaali ei leitud
+msg_only_owner_or_admin_can	Ajalugu saab kustutada ainult omanik või admin
+msg_that_item_is_no_longer	Seda üksust pole enam jaotises «Üksused»
+msg_private_code_must_be_digits	Privaatkood peab olema {PRIVATE_CODE_LEN} numbrit
+msg_private_code_must_be_digits_2	Privaatkood tohib sisaldada ainult numbreid
+msg_unsupported_catalogue_index_schema_want	Toetamata kataloogi indeksi skeem {n} (oodati {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Toetamata kataloogi manifesti skeem {n} (oodati {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Kataloogi manifestis puudub id
+msg_catalogue_manifest_missing_title	Kataloogi manifestis puudub pealkiri
+msg_template_id_required	Malli id on nõutud
+msg_unsafe_catalogue_path	Ebaturvaline kataloogi tee '{rel}'
+msg_download_state	allalaadimise olek: {e}
+msg_checksum_mismatch	Kontrollsumma ei klapi: {rel}
+msg_unsupported_items_index_schema_want	Toetamata üksuste indeksi skeem {n} (oodati {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Riiulipaketid on ainult avalikud
+msg_stub_template	ajutine mall: {e}
+msg_catalogue_manifest_missing_template	Kataloogi manifestis puudub mall
+msg_template_checksum_mismatch	Malli kontrollsumma ei klapi
+msg_no_template_json_in	Kaustas {path} pole faili template.json
+msg_currency_scale_overflow	Valuuta skaala ületäitumine
+msg_amount_overflow	Summa ületäitumine
+msg_money_overflow	Rahasumma ületäitumine
+msg_bad_modifier_price_for	Vigane lisavaliku hind üksusele '{name}'
+msg_modifier_price_cannot_be_negative	Lisavaliku hind ei tohi olla negatiivne
+msg_option_group_needs_a_name	Valikurühm vajab nime (nt Suurus*: Väike=199 või Lisandid+3: …)
+msg_bad_max_after_in_use	Vigane maksimum + järel kohas '{raw}' — kasutage Lisandid+3:
+msg_add_on_max_is_at	Lisandite maksimum on kuni 20
+msg_bad_schedule_price_in	Vigane ajakava hind kohas '{part}'
+msg_schedule_price_cannot_be_negative	Ajakava hind ei tohi olla negatiivne
+msg_schedule_window_needs_a_time	Ajakava aken vajab ajavahemikku
+msg_schedule_needs_hh_mm_hh	Ajakava vajab kohas '{part}' kuju HH:MM-HH:MM
+msg_time_range_needs_hh_mm	Ajavahemik vajab kuju HH:MM-HH:MM, saadi '{s}'
+msg_bad_time_want_hh_mm	Vigane aeg '{s}' (oodati HH:MM)
+msg_bad_day	Vigane päev '{a}'
+msg_not_a_branch_snapshot	Pole filiaali hetktõmmis: {e}
+msg_not_a_plain_http_s	pole lihtne http(s) aadress
+msg_a_development_build_talks_only	arendusversioon suhtleb ainult selle arvuti või kohtvõrguga, mitte aadressiga {host}
+msg_a_release_build_talks_to	väljalaskeversioon suhtleb tootmisega ainult https kaudu
+msg_a_release_build_never_talks	väljalaskeversioon ei suhtle kunagi kohaliku ega kohtvõrgu aadressiga ({host})
+msg_type_a_range_like_d1	Sisestage vahemik, nt D1-D20
+msg_quantity_required	Kogus on nõutud
+msg_quantity_must_be_a_number	Kogus peab olema arv
+msg_amount_required	Summa on nõutud
+msg_invalid_amount	Vigane summa
+msg_too_many_decimal_places	Liiga palju komakohti
+msg_invalid_percent	Vigane protsent
+msg_percent_must_be_between_0	Protsent peab olema vahemikus 0 kuni 100
+msg_this_template_is_for_not	See mall on mõeldud rakendusele {app}, mitte Khaynjole
+msg_this_template_needs_a_newer	See mall vajab uuemat Khaynjot — uuendage esmalt rakendust
+msg_windows_did_not_allow_it	Windows ei lubanud seda (administraatori päring lükati tagasi)
+msg_the_firewall_rule_was_not	Tulemüüri reeglit ei lisatud — küsige selle arvuti administraatorikonto haldajalt
+msg_no_admin_prompt_on_this	Selles arvutis pole administraatori päringut (pkexec: {e}) — avage tulemüüris TCP {DEFAULT_PORT} ja UDP {DISCOVERY_PORT}
+msg_the_firewall_still_blocks_tcp	Tulemüür blokeerib endiselt TCP {DEFAULT_PORT} — avage see tulemüüri seadetes
+msg_could_not_free_port_for	Porti {DEFAULT_PORT} ei õnnestunud selle poe jaoks vabastada — taaskäivitage rakendus
+msg_shop_lan_is_starting_tap	Poe kohtvõrk käivitub — puudutage uuesti «Lubage lisakasse»
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} on hõivatud — sulgege selles arvutis teine poe rakendus ja seejärel uuesti «Lubage lisakasse» ({e})
+msg_every_sent_dish_is_skipped	Kõik saadetud road on vahele jäetud — puudutage uuesti prinditavatel «Trükis»
+msg_missing_kot_id_send_a	KOT id puudub — saatke esmalt KOT ja printige siis uuesti
+msg_kot_has_no_dishes_to	KOT {kot_no} ei sisalda prinditavaid roogi
+msg_not_allowed_to_reprint_kitchen	Kööki uuesti printimine pole lubatud: {name}
+msg_no_cancelled_dishes_on_this	Selles tellimuses pole tühistatud roogi
+msg_not_allowed_to_print_kitchen	Kööki printimine pole lubatud: {name}
+msg_connection_closed_before_the_request	ühendus suleti enne päringu lõpuleviimist
+msg_customer_not_found_pick_an	Klienti ei leitud — valige olemasolev osapool
+msg_customer_required	Klient on nõutud
+msg_bad_pay_method	vigane makseviis
+msg_table_not_found_2	lauda ei leitud
+msg_needs_a_customer	{what} vajab klienti
+msg_multi_tender_sale_must_use	Mitme makseviisiga müük peab kasutama jagatud makseviisi
+msg_amount_does_not_fit_in	Summa {value} ei mahu 64-bitisesse täisarvu (ületäitumine)
+msg_expected_a_whole_number_got	Oodati täisarvu, saadi {value}
+msg_could_not_build_bill_image	arve pilti ei õnnestunud koostada
+msg_these_books_were_written_by	Need raamatud on kirjutanud uuem Khaynjo (skeem {from}). Nende avamiseks paigaldage see versioon — see versioon avab ainult skeemi {SCHEMA_VERSION} ja vanemaid. Teie faile ei muudetud.
+msg_could_not_check_the_books	Raamatuid ei õnnestunud kontrollida: {e}
+msg_these_books_are_damaged_restore	Need raamatud on kahjustatud ({check}). Taastage varukoopia jaotisest Seaded → Varundamine (või kopeerige korras .sqlite3 varukoopiate kausta). Faili ei uuendatud.
+msg_owner_pin_is_already_set	Omaniku PIN on juba määratud
+msg_pin_must_be_4_12	PIN peab olema 4–12 numbrit
+msg_owner_account_missing	Omaniku konto puudub
+msg_no_pin_reset_is_pending	Ükski PIN-i lähtestamine pole ootel
+msg_choose_a_pin_other_than	Valige PIN, mis pole 0000
+msg_pairing_code_missing	sidumiskood puudub
+msg_server_address_required	Serveri aadress on nõutud
+msg_server_id_missing	serveri id puudub
+msg_opening_credit_is_only_during	Algkrediiti saab sisestada ainult seadistamise ajal
+msg_only_the_owner_can_seed	Algkrediiti saab sisestada ainult omanik
+msg_opening_balance_must_be_0	Algsaldo peab olema > 0
+msg_table_name_required	Laua nimi on nõutud
+msg_a_table_named_already_exists	Laud nimega {name} on juba olemas
+msg_this_table_has_an_open	Sellel laual on avatud tellimus — esitage arve, teisaldage või vabastage see esmalt
+msg_product_not_found	Toodet ei leitud
+msg_no_printer_for_that_place	Selle koha jaoks pole printerit — määrake see poe seadmes
+msg_kitchen_no_station_does_not	Köök (ilma jaamata) ei prindi
+msg_enter_at_least_one_payment	Sisestage vähemalt üks maksesumma
+msg_do_not_nest_mixed_pay	Ärge pange segamakset segamakse sisse
+msg_use_cash_upi_card_and	Kasutage Sularaha, UPI, Kaart ja/või Arvel
+msg_each_tender_can_appear_only	Iga makseviis võib esineda ainult korra
+msg_pick_a_customer_for_the	Valige Arvel osa jaoks klient
+msg_payment_parts_must_equal_bill	Makse osad ({sum}) peavad võrduma arvega ({charged})
+msg_a_0_bill_needs_one	₹0 arve vajab üht makseviisi summaga ₹0
+msg_each_payment_amount_must_be	Iga maksesumma peab olema > 0
+msg_expense_must_be_0	Kulu peab olema > 0
+msg_not_allowed_to_log_expenses	Kulude sisestamine pole lubatud
+msg_say_how_the_expense_was	Märkige, kuidas kulu tasuti
+msg_payment_parts_must_equal_the	Makse osad ({sum}) peavad võrduma kuluga ({amount_paise})
+msg_each_part_must_be_0	Iga osa peab olema > 0 ja tasutud sularahas, pangas, UPI/kiirmaksega või kaardiga
+msg_amount_must_be_0	Summa peab olema > 0
+msg_not_allowed_to_post_bank	Pangakannete sisestamine pole lubatud
+msg_bank_movement_not_found	Pangakannet ei leitud
+msg_unknown_language	Tundmatu keel
+msg_unknown_country_code	Tundmatu riigikood "{code}"
+msg_tax_rate_name_required	Maksumäära nimi on nõutud
+msg_tax_rate_must_be_between	Maksumäär peab olema vahemikus 0% kuni 100%
+msg_tax_rate_not_found	Maksumäära ei leitud
+msg_no_tax_rate_named_type	Maksumäära nimega "{typed}" pole — sisestage nimi või protsent
+msg_tax_must_be_between_0	Maks % peab olema vahemikus 0 kuni 100
+msg_only_the_owner_can_change	Lisakasse saab muuta ainult omanik
+msg_only_the_owner_can_change_2	Nullväärtusega müüke saab muuta ainult omanik
+msg_period_must_be_1_90	Periood peab olema 1–90 päeva
+msg_show_between_1_and_100	Näidake 1 kuni 100 üksust
+msg_use_jpg_jpeg_png_or	Kasutage jpg, jpeg, png või webp (salvestatakse WebP-na)
+msg_business_name_required	Ettevõtte nimi on nõutud
+msg_active_branch_missing	Aktiivne filiaal puudub
+msg_branch_name_required	Filiaali nimi on nõutud
+msg_branch_name_already_used	Filiaali nimi on juba kasutusel
+msg_category_not_found	Kategooriat ei leitud
+msg_category_name_required	Kategooria nimi on nõutud
+msg_station_name_required	Jaama nimi on nõutud
+msg_a_kitchen_station_named_already	Köögijaam nimega {name} on juba olemas
+msg_station_required	Jaam on nõutud
+msg_stock_change_must_not_be	Laomuutus ei tohi olla null
+msg_not_enough_stock_for_on	Üksust {item} pole laos piisavalt: käes {on_hand}
+msg_purchase_needs_at_least_one	Ost vajab vähemalt üht üksust
+msg_on_account_purchase_needs_a	Arvel ost vajab tarnijat
+msg_supplier_party_not_found	Tarnijat ei leitud
+msg_purchase_quantity_must_be_0	Ostukogus peab olema > 0
+msg_unit_cost_cannot_be_negative	Ühiku hind ei tohi olla negatiivne
+msg_product_not_found_2	Toodet ei leitud: {product_id}
+msg_type_delete_cloud_to_wipe	Sisestage DELETE CLOUD, et kustutada ka pilvevarukoopia
+msg_snapshot_has_no_branch_id	Hetktõmmisel pole filiaali id-d
+msg_that_snapshot_is_from_this	See hetktõmmis on selle seadme enda filiaalist
+msg_type_the_variants_e_g	Sisestage variandid, nt Pool=120, Täis=200
+msg_note_text_required	Märkme tekst on nõutud
+msg_use_jpg_jpeg_png_or_2	Kasutage jpg, jpeg, png või webp
+msg_use_pdf_or_txt	Kasutage pdf või txt
+msg_unknown_attachment_entity	Tundmatu manuse objekt
+msg_no_file_on_this_attachment	Sellel manusel pole faili
+msg_credit_limit_exceeded_outstanding_limit	Krediidilimiit ületatud: võlg {owed} / limiit {limit} (paise)
+msg_not_enough_stock_for_on_2	Üksust {item} pole laos piisavalt: käes {on_hand}, arvel {qty}
+msg_voucher_balance_changed_clear_redeem	Kinkekaardi saldo muutus — eemaldage lunastus ja proovige uuesti
+msg_split_parts_must_equal_bill	Jagatud osad ({sum}) peavad võrduma arvega ({total_paise})
+msg_amend_reason_required	Paranduse põhjus on nõutud
+msg_only_completed_sales_can_be	Parandada saab ainult lõpetatud müüke
+msg_sale_not_found_or_not	Müüki ei leitud või seda ei saa parandada
+msg_not_allowed_to_void	Tühistamine pole lubatud
+msg_void_reason_required	Tühistamise põhjus on nõutud
+msg_sale_not_found_or_already	Müüki ei leitud või see on juba tühistatud
+msg_not_allowed_to_undo	Tagasivõtmine pole lubatud
+msg_sale_already_voided	Müük on juba tühistatud
+msg_too_late_to_undo_void	Tagasivõtmiseks on liiga hilja — tühistage müük hoopis «Päevaraamat» kaudu
+msg_only_the_seller_can_undo	Selle müügi saab tagasi võtta ainult müüja
+msg_not_allowed_to_refund	Raha tagastamine pole lubatud
+msg_refund_reason_required	Tagastuse põhjus on nõutud
+msg_sale_not_found_or_not_2	Müüki ei leitud või see pole tagastatav
+msg_only_the_owner_can_forget	Seotud seadme saab unustada ainult omanik
+msg_only_the_owner_can_change_3	Sidumiskoodi saab muuta ainult omanik
+msg_the_two_pins_do_not	Kaks PIN-i ei ühti
+msg_emergency_pin_must_be_4	Hädaolukorra PIN peab olema 4–12 numbrit
+msg_choose_a_pin_that_is	Valige PIN, mis pole kellegi avamise PIN (ka mitte teie oma)
+msg_choose_a_pin_that_is_2	Valige PIN, mis pole kellegi sisselogimisparool
+msg_emergency_server_login_needs_a	Hädaolukorra serverisisselogimine vajab kasutajanime või e-posti
+msg_the_two_passwords_do_not	Kaks parooli ei ühti
+msg_emergency_server_password_must_be	Hädaolukorra serveriparool peab olema vähemalt 6 märki
+msg_choose_a_password_that_is	Valige parool, mis pole kellegi sisselogimisparool
+msg_choose_a_password_that_is_2	Valige parool, mis pole kellegi avamise PIN
+msg_choose_a_username_that_is	Valige kasutajanimi, mis pole ühegi töötaja sisselogimisnimi
+msg_choose_a_username_that_is_2	Valige kasutajanimi, mis pole teie tavaline pilve e-post
+msg_pick_staff_not_owner_for	Valige selle avamisviisi jaoks Personal, mitte Omanik
+msg_owner_admin_or_manager_pin	Selle kinnitamiseks on vaja omaniku, admini või juhi PIN-i
+msg_that_pin_is_not_an	See PIN pole omaniku, admini ega juhi PIN
+msg_could_not_allocate_a_free	Vaba kasutajanime ei õnnestunud eraldada
+msg_staff_name_required	Töötaja nimi on nõutud
+msg_username_required	Kasutajanimi on nõutud
+msg_username_is_already_used_pick	Kasutajanimi "{login_id}" on juba kasutusel — valige teine
+msg_not_allowed_to_manage_team	Meeskonna haldamine pole lubatud
+msg_cannot_create_or_assign_owner	Omanikku ei saa sel viisil luua ega määrata
+msg_cannot_give_a_job_above	Te ei saa anda teie omast kõrgemat ametikohta
+msg_cannot_grant_screens_you_do	Te ei saa anda kuvasid, mida teil endal pole
+msg_cannot_grant_rights_you_do	Te ei saa anda õigusi, mida teil endal pole
+msg_cannot_change_owner_this_way	Omanikku ei saa sel viisil muuta
+msg_only_the_owner_can_change_4	Teie ametikohast kõrgemal olevat isikut saab muuta ainult omanik
+msg_staff_not_found	Töötajat ei leitud
+msg_cannot_change_owner_permissions_this	Omaniku õigusi ei saa sel viisil muuta
+msg_staff_not_found_or_is	Töötajat ei leitud või on see omanik
+msg_cannot_change_owner_login_this	Omaniku sisselogimist ei saa sel viisil muuta
+msg_password_must_be_at_least	Parool peab olema vähemalt 4 märki
+msg_only_the_user_can_change	Oma parooli saab muuta ainult kasutaja ise
+msg_only_you_can_change_your	Oma PIN-i saate muuta ainult teie ise
+msg_only_they_can_change_their	Oma PIN-i saab muuta ainult see inimene ise
+msg_cannot_deactivate_yourself	Te ei saa iseennast deaktiveerida
+msg_table_is_already_in_use	Laud on juba kasutusel
+msg_table_is_not_running	Laud pole kasutusel
+msg_this_table_has_an_open_2	Sellel laual on avatud arve — sisestage esmalt makse, siis laud vabaneb
+msg_not_allowed_for_kitchen	Köögile pole lubatud
+msg_ticket_already_finished	Tellimussedel on juba valmis
+msg_only_a_finished_ticket_can	Tagasi saab kutsuda ainult valmis tellimussedeli
+msg_that_ticket_is_too_old	See tellimussedel on tagasikutsumiseks liiga vana
+msg_cannot_recall_this_ticket	Seda tellimussedelit ei saa tagasi kutsuda
+msg_scheme_name_required	Skeemi nimi on nõutud
+msg_party_name_required	Osapoole nimi on nõutud
+msg_has_a_debtor_advance_balance	Osapoolel {name} on deebitori/ettemaksu saldo — tasuge või kandke see enne kustutamist maha
+msg_has_a_creditor_ap_balance	Osapoolel {name} on kreeditori (võlgnevuse) saldo — makske või kandke see enne kustutamist maha
+msg_not_allowed_to_collect_credit	Krediidi sissenõudmine pole lubatud
+msg_use_cash_upi_rail_or	Kasutage Sularaha, UPI/kiirmakset või Kaart
+msg_only_owner_manager_can_write	Krediiti saab maha kanda ainult omanik/juht
+msg_nothing_to_write_off_balance	Pole midagi maha kanda — saldo on juba null
+msg_write_off_needs_a_reason	Mahakandmine vajab põhjust
+msg_nothing_payable_for_this_party	Sellele osapoolele pole midagi maksta
+msg_only_owner_manager_can_write_2	Võlgnevusi saab maha kanda ainult omanik/juht
+msg_nothing_to_write_off	Pole midagi maha kanda
+msg_only_the_owner_can_change_5	Valijates kuvatavaid ühikuid saab muuta ainult omanik
+msg_unknown_unit	Tundmatu ühik '{code}'
+msg_unit_code_and_name_required	Ühiku kood ja nimi on nõutud
+msg_is_a_currency_not_a	'{code}' on valuuta, mitte mõõtühik — raha ei teisendata kunagi nagu kaalu või pikkust
+msg_need_two_different_unit_codes	Vaja on kaht erinevat ühikukoodi
+msg_conversion_factor_must_be_0	Teisendustegur peab olema > 0
+msg_unit_does_not_exist_add	Ühikut '{code}' pole olemas — lisage esmalt ühik
+msg_is_a_standard_unit_its	'{from_code}' on standardühik — selle teisendused on fikseeritud ja automaatsed. Määratlege hoopis teine ühik (nt 1 kott = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ei saa siduda ühikuga {to_code} ({b}) — erinevad mõõtmisliigid
+msg_that_would_make_a_loop	See tekitaks ringi — '{to_code}' viib juba tagasi ühikuni '{from_code}'
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) ei saa teisendada ühikuks {to_code} ({to_family}) — erinevad mõõtmisliigid
+msg_converted_quantity_is_too_large	Teisendatud kogus on liiga suur
+msg_could_not_write_the_backup	Varukoopiat ei õnnestunud kirjutada asukohta {path}: {e}
+msg_could_not_copy_the_backup	Varukoopiat ei õnnestunud kopeerida asukohta {path}: {e}
+msg_no_backup_at	Asukohas {path} pole varukoopiat
+msg_could_not_restore_the_books	Taastamine ebaõnnestus — raamatud olid hõivatud; proovige uuesti
+msg_not_enough_stock_for_on_3	Üksust {name} pole laos piisavalt: käes {on_hand}, parandus vajab {qty}
+msg_is_damaged_pick_another_backup	{file} on kahjustatud ({check}) — valige teine varukoopia
+msg_is_another_app_s_backup	{file} on teise rakenduse varukoopia, mitte nende raamatute oma
+msg_was_made_by_a_newer	{file} on loodud uuema Khaynjoga (skeem {n}); see versioon avab kuni skeemini {SCHEMA_VERSION}
+msg_bad_counter_draft	Vigane leti mustand: {e}
+msg_no_open_counter_draft_with	Selle id-ga avatud leti mustandit pole
+msg_nothing_to_park_add_items	Pole midagi ootele panna — lisage ostukorvi üksusi
+msg_that_counter_draft_is_no	See leti mustand pole enam avatud
+msg_waitlist_entry_not_found_or	Ootenimekirja kirjet ei leitud või on külaline juba istuma pandud
+msg_waitlist_entry_not_found	Ootenimekirja kirjet ei leitud
+msg_only_unsent_lines_can_change	Kööki saab muuta ainult saatmata ridadel
+msg_no_open_order_on_that	Sellel laual pole avatud tellimust
+msg_no_open_bill	Avatud arvet pole
+msg_need_at_least_as_many	Võrdseks jagamiseks on vaja vähemalt sama palju üksusi kui külalisi
+msg_assign_seat_numbers_on_at	Määrake esmalt istekohtade numbrid vähemalt kahele üksuste rühmale
+msg_no_items_in_that_category	Selles kategoorias pole üksusi
+msg_price_cannot_be_negative	Hind ei tohi olla negatiivne
+msg_give_a_percent_or_a	Sisestage protsent või kindel summa
+msg_top_up_must_be_positive	Laadimissumma peab olema positiivne
+msg_spend_must_be_positive	Kulutus peab olema positiivne
+msg_wallet_has_only	Rahakotis on ainult {amount}
+msg_voucher_code_required	Kinkekaardi kood on nõutud
+msg_voucher_amount_must_be_positive	Kinkekaardi summa peab olema positiivne
+msg_voucher_not_found	Kinkekaarti ei leitud
+msg_wrong_pin	Vale PIN
+msg_is_already_clocked_in	{name} on juba tööle registreerunud
+msg_is_not_clocked_in	{name} pole tööle registreerunud
+msg_add_at_least_one_line	Lisage vähemalt üks rida
+msg_purchase_order_not_found	Ostutellimust ei leitud
+msg_po_already_received_or_cancelled	Ostutellimus on juba vastu võetud või tühistatud
+msg_unknown_product	Tundmatu toode {pid}
+msg_no_lines_to_transfer	Ülekantavaid ridu pole
+msg_bad_transfer_file	Vigane ülekandefail: {e}
+msg_bad_aggregator_file	Vigane tellimisplatvormi fail: {e}
+msg_at_most_dishes_at_a	Korraga kuni {GUEST_ORDER_MAX_ITEMS} rooga
+msg_no_owner_on_books	Raamatutes pole omanikku
+msg_that_dish_is_not_on	Seda rooga pole külaliste menüüs — midagi ei lisatud
+msg_type_a_message_first	Sisestage esmalt sõnum
+msg_channel_must_be_sms_or	Kanal peab olema sms või whatsapp
+msg_is_not_a_quantity	"{value}" pole kogus
+msg_must_be_more_than_0	"{value}" peab olema suurem kui 0
+msg_write_as_item_quantity_e	Kirjutage "{part}" kujul Üksus=kogus, nt Riis=0.2
+msg_reorder_level_can_t_be	Tellimispiir ei tohi olla negatiivne
+msg_missing_kot_id	KOT id puudub
+msg_unknown_kot	Tundmatu KOT: {id}
+msg_use_numbers_like_1_to	Kasutage numbreid, nt 1 kuni 20
+msg_add_at_most_200_tables	Lisage korraga kuni 200 lauda
+msg_stock_move_missing_id	stock.move id puudub
+msg_stock_ran_out_while_charging	Laovaru sai otsa toote {product_id} eest arveldamisel
+msg_read	Lugemine {path}: {e}
+msg_write	Kirjutamine {path}: {e}
+msg_only_the_owner_can_export	Poodi saab mallina eksportida ainult omanik
+msg_is_not_empty	{path} pole tühi
+msg_scheme_names_an_item_that	Skeem {scheme} viitab üksusele, mida pole enam menüüs
+msg_no_usable_template_json_in	Kaustas {path} pole kasutatavat faili template.json: {e}
+msg_tax_rate_must_be_between_2	Maksumäär {name}: peab olema vahemikus 0% kuni 100%
+msg_recipe_names_not_in_this	{dish}: retsept viitab üksusele {item} — seda pole selles mallis
+msg_scheme_no_item_named	Skeem {scheme}: üksust nimega {name} pole
+msg_shop_logo	Poe logo: {e}
+msg_unknown_staff_role	Tundmatu töötaja roll '{role}'
+msg_unknown_kot_slip_in_shop	Tundmatu kot_slip '{other}' failis shop_defaults.json
+msg_write_thumb	Pisipildi kirjutamine: {e}
+msg_type_the_amount_first	Sisestage esmalt summa
+msg_only_one_way_can_be	Tühjaks võib jätta ainult ühe viisi (see võtab ülejäänu)
+msg_each_way_needs_an_amount	Iga viis vajab nullist suuremat summat
+msg_the_other_ways_already_cover	Teised viisid katavad summa juba — eemaldage tühi
+msg_the_ways_add_up_to	Viiside summa on {:.2}, mitte {:.2}
 msg_no_table_named	Lauda nimega „{name}“ pole
 msg_cancelled_no_slip	{item} tühistatud — näha ekraanil «Köök»; KOT-i automaatne printimine on väljas, seega tühistamislehte ei prindita
 msg_cancelled_slip	{item} tühistatud — köök saab tühistamislehe

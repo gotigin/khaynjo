@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — mutfak fişleri için Ayarlar → 
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} için bir CUPS raw kuyruğu gerekir ya da host:9100 kullanın
 msg_set_your_price_then_add	{name} — fiyatınızı belirleyin, sonra «Öğe ekle»
 msg_did_not_take_the_whole	{what} fişin tamamını almadı
+msg_empty_file	Boş dosya
+msg_unknown_guest_list	Bilinmeyen misafir listesi '{other}'
+msg_party_not_found	Taraf bulunamadı
+msg_unknown_menu_template	Bilinmeyen menü şablonu '{template_id}'
+msg_csv_must_be_utf_8	CSV, UTF-8 metin olmalı
+msg_unknown_bank_movement	Bilinmeyen banka hareketi
+msg_branch_not_found	Şube bulunamadı
+msg_only_owner_or_admin_can	Geçmişi yalnızca Sahip veya Yönetici temizleyebilir
+msg_that_item_is_no_longer	Bu ürün artık Ürünler içinde değil
+msg_private_code_must_be_digits	Özel kod {PRIVATE_CODE_LEN} haneli olmalı
+msg_private_code_must_be_digits_2	Özel kod yalnızca rakamlardan oluşmalı
+msg_unsupported_catalogue_index_schema_want	Desteklenmeyen katalog dizini şeması {n} (beklenen {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Desteklenmeyen katalog bildirim şeması {n} (beklenen {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Katalog bildiriminde id eksik
+msg_catalogue_manifest_missing_title	Katalog bildiriminde başlık eksik
+msg_template_id_required	Şablon id gerekli
+msg_unsafe_catalogue_path	Güvensiz katalog yolu '{rel}'
+msg_download_state	indirme durumu: {e}
+msg_checksum_mismatch	Sağlama toplamı uyuşmuyor: {rel}
+msg_unsupported_items_index_schema_want	Desteklenmeyen ürün dizini şeması {n} (beklenen {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Raf paketleri yalnızca herkese açıktır
+msg_stub_template	taslak şablon: {e}
+msg_catalogue_manifest_missing_template	Katalog bildiriminde şablon eksik
+msg_template_checksum_mismatch	Şablon sağlama toplamı uyuşmuyor
+msg_no_template_json_in	{path} içinde template.json yok
+msg_currency_scale_overflow	Para birimi ölçeği taştı
+msg_amount_overflow	Tutar taştı
+msg_money_overflow	Para değeri taştı
+msg_bad_modifier_price_for	'{name}' için hatalı seçenek fiyatı
+msg_modifier_price_cannot_be_negative	Seçenek fiyatı negatif olamaz
+msg_option_group_needs_a_name	Seçenek grubunun bir adı olmalı (ör. Boy*: Küçük=199 veya Malzemeler+3: …)
+msg_bad_max_after_in_use	'{raw}' içinde + sonrasındaki üst sınır hatalı — Malzemeler+3: biçimini kullanın
+msg_add_on_max_is_at	Ek malzeme üst sınırı en fazla 20
+msg_bad_schedule_price_in	'{part}' içinde hatalı zamanlı fiyat
+msg_schedule_price_cannot_be_negative	Zamanlı fiyat negatif olamaz
+msg_schedule_window_needs_a_time	Zaman aralığı olmadan zamanlı fiyat olmaz
+msg_schedule_needs_hh_mm_hh	'{part}' içinde HH:MM-HH:MM biçimi gerekli
+msg_time_range_needs_hh_mm	Zaman aralığı HH:MM-HH:MM olmalı, gelen: '{s}'
+msg_bad_time_want_hh_mm	Hatalı saat '{s}' (beklenen HH:MM)
+msg_bad_day	Hatalı gün '{a}'
+msg_not_a_branch_snapshot	Şube anlık görüntüsü değil: {e}
+msg_not_a_plain_http_s	düz bir http(s) adresi değil
+msg_a_development_build_talks_only	geliştirme sürümü yalnızca bu makineyle veya LAN ile konuşur, {host} ile değil
+msg_a_release_build_talks_to	yayın sürümü üretim sunucusuyla yalnızca https üzerinden konuşur
+msg_a_release_build_never_talks	yayın sürümü asla yerel veya LAN adresiyle konuşmaz ({host})
+msg_type_a_range_like_d1	D1-D20 gibi bir aralık yazın
+msg_quantity_required	Miktar gerekli
+msg_quantity_must_be_a_number	Miktar bir sayı olmalı
+msg_amount_required	Tutar gerekli
+msg_invalid_amount	Geçersiz tutar
+msg_too_many_decimal_places	Çok fazla ondalık basamak
+msg_invalid_percent	Geçersiz yüzde
+msg_percent_must_be_between_0	Yüzde 0 ile 100 arasında olmalı
+msg_this_template_is_for_not	Bu şablon {app} içindir, Khaynjo için değil
+msg_this_template_needs_a_newer	Bu şablon daha yeni bir Khaynjo gerektirir — önce uygulamayı güncelleyin
+msg_windows_did_not_allow_it	Windows izin vermedi (yönetici istemi reddedildi)
+msg_the_firewall_rule_was_not	Güvenlik duvarı kuralı eklenmedi — bu bilgisayarın yönetici hesabını kullanan kişiye sorun
+msg_no_admin_prompt_on_this	Bu bilgisayarda yönetici istemi yok (pkexec: {e}) — güvenlik duvarında TCP {DEFAULT_PORT} ve UDP {DISCOVERY_PORT} bağlantı noktalarını açın
+msg_the_firewall_still_blocks_tcp	Güvenlik duvarı hâlâ TCP {DEFAULT_PORT} bağlantı noktasını engelliyor — güvenlik duvarı ayarlarından açın
+msg_could_not_free_port_for	{DEFAULT_PORT} bağlantı noktası bu dükkân için boşaltılamadı — uygulamayı yeniden başlatın
+msg_shop_lan_is_starting_tap	Dükkân LAN'ı başlıyor — Ek kasalara izin ver düğmesine yeniden dokunun
+msg_port_is_busy_close_the	{DEFAULT_PORT} bağlantı noktası meşgul — bu bilgisayardaki diğer dükkân uygulamasını kapatın, sonra yeniden Ek kasalara izin ver ({e})
+msg_every_sent_dish_is_skipped	Gönderilen tüm yemekler atlanıyor — yeniden yazdırılacak olanlarda Yazdırmada'ya dokunun
+msg_missing_kot_id_send_a	KOT id eksik — önce bir KOT gönderin, sonra yeniden yazdırın
+msg_kot_has_no_dishes_to	KOT {kot_no} içinde yazdırılacak yemek yok
+msg_not_allowed_to_reprint_kitchen	Mutfağa yeniden yazdırma izni yok: {name}
+msg_no_cancelled_dishes_on_this	Bu siparişte iptal edilmiş yemek yok
+msg_not_allowed_to_print_kitchen	Mutfağa yazdırma izni yok: {name}
+msg_connection_closed_before_the_request	bağlantı istek tamamlanmadan kapandı
+msg_customer_not_found_pick_an	Müşteri bulunamadı — mevcut bir taraf seçin
+msg_customer_required	Müşteri gerekli
+msg_bad_pay_method	hatalı ödeme yöntemi
+msg_table_not_found_2	masa bulunamadı
+msg_needs_a_customer	{what} için müşteri gerekli
+msg_multi_tender_sale_must_use	Çoklu ödemeli satışta ödeme yöntemi bölünmüş olmalı
+msg_amount_does_not_fit_in	{value} tutarı 64 bitlik bir tamsayıya sığmıyor (taşma)
+msg_expected_a_whole_number_got	Tam sayı bekleniyordu, gelen: {value}
+msg_could_not_build_bill_image	fiş görüntüsü oluşturulamadı
+msg_these_books_were_written_by	Bu defterler daha yeni bir Khaynjo ile yazılmış (şema {from}). Açmak için o sürümü kurun — bu sürüm yalnızca şema {SCHEMA_VERSION} ve öncesini açar. Dosyalarınız değiştirilmedi.
+msg_could_not_check_the_books	Defterler denetlenemedi: {e}
+msg_these_books_are_damaged_restore	Bu defterler hasarlı ({check}). Ayarlar → Yedek bölümünden bir yedeği geri yükleyin (veya sağlam bir .sqlite3 dosyasını yedekler klasörüne kopyalayın). Dosya yükseltilmedi.
+msg_owner_pin_is_already_set	Sahip PIN'i zaten ayarlı
+msg_pin_must_be_4_12	PIN 4–12 haneli olmalı
+msg_owner_account_missing	Sahip hesabı eksik
+msg_no_pin_reset_is_pending	Bekleyen PIN sıfırlama yok
+msg_choose_a_pin_other_than	0000 dışında bir PIN seçin
+msg_pairing_code_missing	eşleştirme kodu eksik
+msg_server_address_required	Sunucu adresi gerekli
+msg_server_id_missing	sunucu id eksik
+msg_opening_credit_is_only_during	Açılış alacağı yalnızca kurulum sırasında girilir
+msg_only_the_owner_can_seed	Açılış alacağını yalnızca Sahip girebilir
+msg_opening_balance_must_be_0	Açılış bakiyesi > 0 olmalı
+msg_table_name_required	Masa adı gerekli
+msg_a_table_named_already_exists	{name} adlı bir masa zaten var
+msg_this_table_has_an_open	Bu masada açık sipariş var — önce hesabını kesin, taşıyın veya boşaltın
+msg_product_not_found	Ürün bulunamadı
+msg_no_printer_for_that_place	O yer için yazıcı yok — dükkân cihazında bir yazıcı atayın
+msg_kitchen_no_station_does_not	Mutfak (istasyon yok) yazdırmaz
+msg_enter_at_least_one_payment	En az bir ödeme tutarı girin
+msg_do_not_nest_mixed_pay	Karma ödemeyi iç içe kullanmayın
+msg_use_cash_upi_card_and	Nakit, UPI, Kart ve/veya Veresiye kullanın
+msg_each_tender_can_appear_only	Her ödeme türü yalnızca bir kez yer alabilir
+msg_pick_a_customer_for_the	Veresiye kısmı için bir müşteri seçin
+msg_payment_parts_must_equal_bill	Ödeme kısımları ({sum}) hesaba ({charged}) eşit olmalı
+msg_a_0_bill_needs_one	₹0 hesap için ₹0 tutarında bir ödeme yolu gerekir
+msg_each_payment_amount_must_be	Her ödeme tutarı > 0 olmalı
+msg_expense_must_be_0	Gider > 0 olmalı
+msg_not_allowed_to_log_expenses	Gider kaydetme izni yok
+msg_say_how_the_expense_was	Giderin nasıl ödendiğini belirtin
+msg_payment_parts_must_equal_the	Ödeme kısımları ({sum}) gidere ({amount_paise}) eşit olmalı
+msg_each_part_must_be_0	Her kısım > 0 olmalı ve nakit, banka, UPI/rail veya kartla ödenmeli
+msg_amount_must_be_0	Tutar > 0 olmalı
+msg_not_allowed_to_post_bank	Banka hareketi kaydetme izni yok
+msg_bank_movement_not_found	Banka hareketi bulunamadı
+msg_unknown_language	Bilinmeyen dil
+msg_unknown_country_code	Bilinmeyen ülke kodu "{code}"
+msg_tax_rate_name_required	Vergi oranı adı gerekli
+msg_tax_rate_must_be_between	Vergi oranı %0 ile %100 arasında olmalı
+msg_tax_rate_not_found	Vergi oranı bulunamadı
+msg_no_tax_rate_named_type	"{typed}" adlı vergi oranı yok — bir ad veya yüzde yazın
+msg_tax_must_be_between_0	Vergi % değeri 0 ile 100 arasında olmalı
+msg_only_the_owner_can_change	Ek kasaları yalnızca Sahip değiştirebilir
+msg_only_the_owner_can_change_2	Sıfır tutarlı satışları yalnızca Sahip değiştirebilir
+msg_period_must_be_1_90	Dönem 1–90 gün olmalı
+msg_show_between_1_and_100	1 ile 100 arasında ürün gösterin
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png veya webp kullanın (WebP olarak saklanır)
+msg_business_name_required	İşletme adı gerekli
+msg_active_branch_missing	Etkin şube eksik
+msg_branch_name_required	Şube adı gerekli
+msg_branch_name_already_used	Şube adı zaten kullanılıyor
+msg_category_not_found	Kategori bulunamadı
+msg_category_name_required	Kategori adı gerekli
+msg_station_name_required	İstasyon adı gerekli
+msg_a_kitchen_station_named_already	{name} adlı bir mutfak istasyonu zaten var
+msg_station_required	İstasyon gerekli
+msg_stock_change_must_not_be	Stok değişikliği sıfır olamaz
+msg_not_enough_stock_for_on	{item} için yeterli stok yok: elde {on_hand}
+msg_purchase_needs_at_least_one	Alımda en az bir ürün olmalı
+msg_on_account_purchase_needs_a	Veresiye alım için tedarikçi taraf gerekli
+msg_supplier_party_not_found	Tedarikçi taraf bulunamadı
+msg_purchase_quantity_must_be_0	Alım miktarı > 0 olmalı
+msg_unit_cost_cannot_be_negative	Birim maliyet negatif olamaz
+msg_product_not_found_2	Ürün bulunamadı: {product_id}
+msg_type_delete_cloud_to_wipe	Bulut yedeğini de silmek için DELETE CLOUD yazın
+msg_snapshot_has_no_branch_id	Anlık görüntüde şube id yok
+msg_that_snapshot_is_from_this	Bu anlık görüntü bu cihazın kendi şubesine ait
+msg_type_the_variants_e_g	Çeşitleri yazın, ör. Yarım=120, Tam=200
+msg_note_text_required	Not metni gerekli
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png veya webp kullanın
+msg_use_pdf_or_txt	pdf veya txt kullanın
+msg_unknown_attachment_entity	Bilinmeyen ek türü
+msg_no_file_on_this_attachment	Bu ekte dosya yok
+msg_credit_limit_exceeded_outstanding_limit	Veresiye sınırı aşıldı: borç {owed} / sınır {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} için yeterli stok yok: elde {on_hand}, hesapta {qty}
+msg_voucher_balance_changed_clear_redeem	Kupon bakiyesi değişti — kullanımı temizleyip yeniden deneyin
+msg_split_parts_must_equal_bill	Bölünen kısımlar ({sum}) hesaba ({total_paise}) eşit olmalı
+msg_amend_reason_required	Düzeltme nedeni gerekli
+msg_only_completed_sales_can_be	Yalnızca tamamlanmış satışlar düzeltilebilir
+msg_sale_not_found_or_not	Satış bulunamadı veya düzeltilemez
+msg_not_allowed_to_void	İptal etme izni yok
+msg_void_reason_required	İptal nedeni gerekli
+msg_sale_not_found_or_already	Satış bulunamadı veya zaten iptal edilmiş
+msg_not_allowed_to_undo	Geri alma izni yok
+msg_sale_already_voided	Satış zaten iptal edilmiş
+msg_too_late_to_undo_void	Geri almak için çok geç — satışı bunun yerine Gün defteri üzerinden iptal edin
+msg_only_the_seller_can_undo	Bu satışı yalnızca satan kişi geri alabilir
+msg_not_allowed_to_refund	İade etme izni yok
+msg_refund_reason_required	İade nedeni gerekli
+msg_sale_not_found_or_not_2	Satış bulunamadı veya iade edilemez
+msg_only_the_owner_can_forget	Eşleştirilmiş bir cihazı yalnızca Sahip unutturabilir
+msg_only_the_owner_can_change_3	Eşleştirme kodunu yalnızca Sahip değiştirebilir
+msg_the_two_pins_do_not	İki PIN eşleşmiyor
+msg_emergency_pin_must_be_4	Acil durum PIN'i 4–12 haneli olmalı
+msg_choose_a_pin_that_is	Kimsenin kilit açma PIN'i olmayan bir PIN seçin (sizinki dahil)
+msg_choose_a_pin_that_is_2	Kimsenin giriş parolası olmayan bir PIN seçin
+msg_emergency_server_login_needs_a	Acil durum sunucu girişi için kullanıcı adı veya e-posta gerekli
+msg_the_two_passwords_do_not	İki parola eşleşmiyor
+msg_emergency_server_password_must_be	Acil durum sunucu parolası en az 6 karakter olmalı
+msg_choose_a_password_that_is	Kimsenin giriş parolası olmayan bir parola seçin
+msg_choose_a_password_that_is_2	Kimsenin kilit açma PIN'i olmayan bir parola seçin
+msg_choose_a_username_that_is	Hiçbir personelin giriş adı olmayan bir kullanıcı adı seçin
+msg_choose_a_username_that_is_2	Normal bulut e-postanız olmayan bir kullanıcı adı seçin
+msg_pick_staff_not_owner_for	Bu kilit açma yolu için Sahip değil, Personel seçin
+msg_owner_admin_or_manager_pin	Bunu onaylamak için Sahip veya Yönetici PIN'i gerekli
+msg_that_pin_is_not_an	Bu PIN bir Sahip veya Yönetici PIN'i değil
+msg_could_not_allocate_a_free	Boş bir kullanıcı adı ayrılamadı
+msg_staff_name_required	Personel adı gerekli
+msg_username_required	Kullanıcı adı gerekli
+msg_username_is_already_used_pick	"{login_id}" kullanıcı adı zaten kullanılıyor — başka birini seçin
+msg_not_allowed_to_manage_team	Ekibi yönetme izni yok
+msg_cannot_create_or_assign_owner	Sahip bu yolla oluşturulamaz veya atanamaz
+msg_cannot_give_a_job_above	Kendi görevinizden yüksek bir görev veremezsiniz
+msg_cannot_grant_screens_you_do	Sizde olmayan ekranlara yetki veremezsiniz
+msg_cannot_grant_rights_you_do	Sizde olmayan haklara yetki veremezsiniz
+msg_cannot_change_owner_this_way	Sahip bu yolla değiştirilemez
+msg_only_the_owner_can_change_4	Görevi sizinkinden yüksek birini yalnızca Sahip değiştirebilir
+msg_staff_not_found	Personel bulunamadı
+msg_cannot_change_owner_permissions_this	Sahip izinleri bu yolla değiştirilemez
+msg_staff_not_found_or_is	Personel bulunamadı veya Sahip
+msg_cannot_change_owner_login_this	Sahip girişi bu yolla değiştirilemez
+msg_password_must_be_at_least	Parola en az 4 karakter olmalı
+msg_only_the_user_can_change	Parolasını yalnızca kullanıcının kendisi değiştirebilir
+msg_only_you_can_change_your	PIN'inizi yalnızca siz değiştirebilirsiniz
+msg_only_they_can_change_their	PIN'lerini yalnızca kendileri değiştirebilir
+msg_cannot_deactivate_yourself	Kendinizi devre dışı bırakamazsınız
+msg_table_is_already_in_use	Masa zaten kullanımda
+msg_table_is_not_running	Masa açık değil
+msg_this_table_has_an_open_2	Bu masada açık hesap var — önce ödemeyi kaydedin, sonra masa boşalır
+msg_not_allowed_for_kitchen	Mutfak için izin verilmiyor
+msg_ticket_already_finished	Fiş zaten tamamlanmış
+msg_only_a_finished_ticket_can	Yalnızca tamamlanmış bir fiş geri çağrılabilir
+msg_that_ticket_is_too_old	O fiş geri çağrılamayacak kadar eski
+msg_cannot_recall_this_ticket	Bu fiş geri çağrılamıyor
+msg_scheme_name_required	Program adı gerekli
+msg_party_name_required	Taraf adı gerekli
+msg_has_a_debtor_advance_balance	{name} adlı tarafın borçlu/avans bakiyesi var — silmeden önce kapatın veya silin
+msg_has_a_creditor_ap_balance	{name} adlı tarafın alacaklı (borçlar) bakiyesi var — silmeden önce ödeyin veya silin
+msg_not_allowed_to_collect_credit	Veresiye tahsil etme izni yok
+msg_use_cash_upi_rail_or	Nakit, UPI/rail veya Kart kullanın
+msg_only_owner_manager_can_write	Veresiyeyi yalnızca Sahip/Yönetici silebilir
+msg_nothing_to_write_off_balance	Silinecek bir şey yok — bakiye zaten sıfır
+msg_write_off_needs_a_reason	Silme işlemi için bir neden gerekli
+msg_nothing_payable_for_this_party	Bu tarafa ödenecek bir şey yok
+msg_only_owner_manager_can_write_2	Borçları yalnızca Sahip/Yönetici silebilir
+msg_nothing_to_write_off	Silinecek bir şey yok
+msg_only_the_owner_can_change_5	Seçicilerde hangi birimlerin görüneceğini yalnızca Sahip değiştirebilir
+msg_unknown_unit	Bilinmeyen birim '{code}'
+msg_unit_code_and_name_required	Birim kodu ve adı gerekli
+msg_is_a_currency_not_a	'{code}' bir para birimidir, ölçü birimi değil — para, ağırlık veya uzunluk gibi asla çevrilmez
+msg_need_two_different_unit_codes	İki farklı birim kodu gerekli
+msg_conversion_factor_must_be_0	Çevrim katsayısı > 0 olmalı
+msg_unit_does_not_exist_add	'{code}' birimi yok — önce birimi ekleyin
+msg_is_a_standard_unit_its	'{from_code}' standart bir birimdir — çevrimleri sabit ve otomatiktir. Bunun yerine diğer birimi tanımlayın (ör. 1 çuval = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ile {to_code} ({b}) bağlanamaz — farklı ölçü türleri
+msg_that_would_make_a_loop	Bu bir döngü oluşturur — '{to_code}' zaten '{from_code}' birimine geri götürüyor
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) birimi {to_code} ({to_family}) birimine çevrilemez — farklı ölçü türleri
+msg_converted_quantity_is_too_large	Çevrilen miktar çok büyük
+msg_could_not_write_the_backup	Yedek {path} konumuna yazılamadı: {e}
+msg_could_not_copy_the_backup	Yedek {path} konumuna kopyalanamadı: {e}
+msg_no_backup_at	{path} konumunda yedek yok
+msg_could_not_restore_the_books	Geri yüklenemedi — defterler meşguldü; yeniden deneyin
+msg_not_enough_stock_for_on_3	{name} için yeterli stok yok: elde {on_hand}, düzeltme için {qty} gerekli
+msg_is_damaged_pick_another_backup	{file} hasarlı ({check}) — başka bir yedek seçin
+msg_is_another_app_s_backup	{file} başka bir uygulamanın yedeği, bu defterlerin değil
+msg_was_made_by_a_newer	{file} daha yeni bir Khaynjo ile yapılmış (şema {n}); bu sürüm en fazla şema {SCHEMA_VERSION} açar
+msg_bad_counter_draft	Hatalı tezgâh taslağı: {e}
+msg_no_open_counter_draft_with	Bu id ile açık tezgâh taslağı yok
+msg_nothing_to_park_add_items	Bekletilecek bir şey yok — sepete ürün ekleyin
+msg_that_counter_draft_is_no	O tezgâh taslağı artık açık değil
+msg_waitlist_entry_not_found_or	Bekleme listesi kaydı bulunamadı veya zaten oturtuldu
+msg_waitlist_entry_not_found	Bekleme listesi kaydı bulunamadı
+msg_only_unsent_lines_can_change	Yalnızca gönderilmemiş satırların mutfağı değişebilir
+msg_no_open_order_on_that	O masada açık sipariş yok
+msg_no_open_bill	Açık hesap yok
+msg_need_at_least_as_many	Eşit bölmek için en az misafir sayısı kadar ürün gerekli
+msg_assign_seat_numbers_on_at	Önce en az iki ürün grubuna koltuk numarası atayın
+msg_no_items_in_that_category	O kategoride ürün yok
+msg_price_cannot_be_negative	Fiyat negatif olamaz
+msg_give_a_percent_or_a	Bir yüzde veya sabit bir tutar girin
+msg_top_up_must_be_positive	Yükleme tutarı pozitif olmalı
+msg_spend_must_be_positive	Harcama pozitif olmalı
+msg_wallet_has_only	Cüzdanda yalnızca {amount} var
+msg_voucher_code_required	Kupon kodu gerekli
+msg_voucher_amount_must_be_positive	Kupon tutarı pozitif olmalı
+msg_voucher_not_found	Kupon bulunamadı
+msg_wrong_pin	Yanlış PIN
+msg_is_already_clocked_in	{name} zaten giriş yapmış (mesaide)
+msg_is_not_clocked_in	{name} giriş yapmamış (mesaide değil)
+msg_add_at_least_one_line	En az bir satır ekleyin
+msg_purchase_order_not_found	Satın alma siparişi bulunamadı
+msg_po_already_received_or_cancelled	Satın alma siparişi zaten teslim alındı veya iptal edildi
+msg_unknown_product	Bilinmeyen ürün {pid}
+msg_no_lines_to_transfer	Aktarılacak satır yok
+msg_bad_transfer_file	Hatalı aktarım dosyası: {e}
+msg_bad_aggregator_file	Hatalı aracı platform dosyası: {e}
+msg_at_most_dishes_at_a	Bir seferde en fazla {GUEST_ORDER_MAX_ITEMS} yemek
+msg_no_owner_on_books	Defterlerde sahip yok
+msg_that_dish_is_not_on	O yemek misafir menüsünde yok — hiçbir şey eklenmedi
+msg_type_a_message_first	Önce bir mesaj yazın
+msg_channel_must_be_sms_or	Kanal sms veya whatsapp olmalı
+msg_is_not_a_quantity	"{value}" bir miktar değil
+msg_must_be_more_than_0	"{value}" 0'dan büyük olmalı
+msg_write_as_item_quantity_e	"{part}" ifadesini Ürün=miktar biçiminde yazın, ör. Pirinç=0.2
+msg_reorder_level_can_t_be	Yeniden sipariş düzeyi negatif olamaz
+msg_missing_kot_id	KOT id eksik
+msg_unknown_kot	Bilinmeyen KOT: {id}
+msg_use_numbers_like_1_to	1 ile 20 gibi sayılar kullanın
+msg_add_at_most_200_tables	Bir seferde en fazla 200 masa ekleyin
+msg_stock_move_missing_id	stock.move kaydında id eksik
+msg_stock_ran_out_while_charging	{product_id} tahsil edilirken stok tükendi
+msg_read	Okuma {path}: {e}
+msg_write	Yazma {path}: {e}
+msg_only_the_owner_can_export	Dükkânı şablon olarak yalnızca Sahip dışa aktarabilir
+msg_is_not_empty	{path} boş değil
+msg_scheme_names_an_item_that	{scheme} programı artık menüde olmayan bir ürünü içeriyor
+msg_no_usable_template_json_in	{path} içinde kullanılabilir template.json yok: {e}
+msg_tax_rate_must_be_between_2	Vergi oranı {name}: %0 ile %100 arasında olmalı
+msg_recipe_names_not_in_this	{dish}: tarif {item} içeriyor — bu şablonda yok
+msg_scheme_no_item_named	{scheme} programı: {name} adlı ürün yok
+msg_shop_logo	Dükkân logosu: {e}
+msg_unknown_staff_role	Bilinmeyen personel rolü '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json içinde bilinmeyen kot_slip '{other}'
+msg_write_thumb	Küçük resim yazma: {e}
+msg_type_the_amount_first	Önce tutarı yazın
+msg_only_one_way_can_be	Yalnızca bir yol boş bırakılabilir (kalanı o alır)
+msg_each_way_needs_an_amount	Her yolun sıfırdan büyük bir tutarı olmalı
+msg_the_other_ways_already_cover	Diğer yollar tutarı zaten karşılıyor — boş olanı kaldırın
+msg_the_ways_add_up_to	Yolların toplamı {:.2}, {:.2} değil
 msg_no_table_named	«{name}» adında masa yok
 msg_cancelled_no_slip	{item} iptal edildi — Mutfak ekranında; KOT otomatik yazdırma kapalı, bu yüzden iptal fişi yok
 msg_cancelled_slip	{item} iptal edildi — mutfağa iptal fişi gider

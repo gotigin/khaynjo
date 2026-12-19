@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — لتذاكر المطبخ يُفض
 msg_usb_needs_a_cups_raw	{line} — يحتاج USB {vid}:{pid} طابور CUPS خاماً (raw) أو استخدم host:9100
 msg_set_your_price_then_add	{name} — حدّد سعرك، ثم «أضف صنفاً»
 msg_did_not_take_the_whole	لم يقبل {what} التذكرة كاملة
+msg_empty_file	الملف فارغ
+msg_unknown_guest_list	قائمة ضيوف غير معروفة «{other}»
+msg_party_not_found	لم يُعثر على الطرف
+msg_unknown_menu_template	قالب قائمة غير معروف «{template_id}»
+msg_csv_must_be_utf_8	يجب أن يكون ملف CSV نصاً بترميز UTF-8
+msg_unknown_bank_movement	حركة بنكية غير معروفة
+msg_branch_not_found	لم يُعثر على الفرع
+msg_only_owner_or_admin_can	لا يمكن مسح السجل إلا لـ«المالك» أو «إدارة»
+msg_that_item_is_no_longer	هذا الصنف لم يعد موجوداً في «العناصر»
+msg_private_code_must_be_digits	يجب أن يتكوّن الرمز الخاص من {PRIVATE_CODE_LEN} أرقام
+msg_private_code_must_be_digits_2	يجب أن يتكوّن الرمز الخاص من أرقام فقط
+msg_unsupported_catalogue_index_schema_want	مخطط فهرس الكتالوج {n} غير مدعوم (المطلوب {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	مخطط بيان الكتالوج {n} غير مدعوم (المطلوب {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	بيان الكتالوج بلا معرّف
+msg_catalogue_manifest_missing_title	بيان الكتالوج بلا عنوان
+msg_template_id_required	معرّف القالب مطلوب
+msg_unsafe_catalogue_path	مسار كتالوج غير آمن «{rel}»
+msg_download_state	حالة التنزيل: {e}
+msg_checksum_mismatch	المجموع الاختباري غير مطابق: {rel}
+msg_unsupported_items_index_schema_want	مخطط فهرس الأصناف {n} غير مدعوم (المطلوب {SCHEMA_V1})
+msg_shelf_packs_are_public_only	حزم الرف عامة فقط
+msg_stub_template	قالب مبدئي: {e}
+msg_catalogue_manifest_missing_template	بيان الكتالوج بلا قالب
+msg_template_checksum_mismatch	المجموع الاختباري للقالب غير مطابق
+msg_no_template_json_in	لا يوجد template.json في {path}
+msg_currency_scale_overflow	تجاوز في مقياس العملة
+msg_amount_overflow	تجاوز في المبلغ
+msg_money_overflow	تجاوز في القيمة المالية
+msg_bad_modifier_price_for	سعر إضافة غير صالح لـ«{name}»
+msg_modifier_price_cannot_be_negative	لا يمكن أن يكون سعر الإضافة سالباً
+msg_option_group_needs_a_name	مجموعة الخيارات تحتاج إلى اسم (مثلاً Size*: Small=199 أو Toppings+3: …)
+msg_bad_max_after_in_use	حد أقصى غير صالح بعد + في «{raw}» — استخدم Toppings+3:
+msg_add_on_max_is_at	الحد الأقصى للإضافات 20 على الأكثر
+msg_bad_schedule_price_in	سعر جدول غير صالح في «{part}»
+msg_schedule_price_cannot_be_negative	لا يمكن أن يكون سعر الجدول سالباً
+msg_schedule_window_needs_a_time	نافذة الجدول تحتاج إلى نطاق زمني
+msg_schedule_needs_hh_mm_hh	الجدول يحتاج إلى HH:MM-HH:MM في «{part}»
+msg_time_range_needs_hh_mm	النطاق الزمني يحتاج إلى HH:MM-HH:MM، والمُدخل «{s}»
+msg_bad_time_want_hh_mm	وقت غير صالح «{s}» (المطلوب HH:MM)
+msg_bad_day	يوم غير صالح «{a}»
+msg_not_a_branch_snapshot	ليست لقطة فرع: {e}
+msg_not_a_plain_http_s	ليس عنوان http(s) عادياً
+msg_a_development_build_talks_only	نسخة التطوير تتصل فقط بهذا الجهاز أو بالشبكة المحلية LAN، وليس بـ{host}
+msg_a_release_build_talks_to	نسخة الإصدار تتصل بخادم الإنتاج عبر https فقط
+msg_a_release_build_never_talks	نسخة الإصدار لا تتصل أبداً بعنوان محلي أو عنوان LAN ({host})
+msg_type_a_range_like_d1	اكتب نطاقاً مثل D1-D20
+msg_quantity_required	الكمية مطلوبة
+msg_quantity_must_be_a_number	يجب أن تكون الكمية رقماً
+msg_amount_required	المبلغ مطلوب
+msg_invalid_amount	مبلغ غير صالح
+msg_too_many_decimal_places	منازل عشرية كثيرة جداً
+msg_invalid_percent	نسبة مئوية غير صالحة
+msg_percent_must_be_between_0	يجب أن تكون النسبة بين 0 و100
+msg_this_template_is_for_not	هذا القالب مخصص لـ{app}، وليس لـKhaynjo
+msg_this_template_needs_a_newer	هذا القالب يحتاج إلى إصدار أحدث من Khaynjo — حدّث التطبيق أولاً
+msg_windows_did_not_allow_it	لم يسمح Windows بذلك (رُفض طلب صلاحيات المسؤول)
+msg_the_firewall_rule_was_not	لم تُضف قاعدة جدار الحماية — اسأل من يدير حساب المسؤول على هذا الكمبيوتر
+msg_no_admin_prompt_on_this	لا يوجد طلب صلاحيات مسؤول على هذا الكمبيوتر (pkexec: {e}) — افتح TCP {DEFAULT_PORT} وUDP {DISCOVERY_PORT} في جدار الحماية
+msg_the_firewall_still_blocks_tcp	جدار الحماية ما زال يحجب TCP {DEFAULT_PORT} — افتحه من إعدادات جدار الحماية
+msg_could_not_free_port_for	تعذّر تحرير المنفذ {DEFAULT_PORT} لهذا المتجر — أعد تشغيل التطبيق
+msg_shop_lan_is_starting_tap	شبكة LAN للمتجر قيد التشغيل — اضغط «اسمح بالكاونترات الإضافية» مرة أخرى
+msg_port_is_busy_close_the	المنفذ {DEFAULT_PORT} مشغول — أغلق تطبيق المتجر الآخر على هذا الكمبيوتر، ثم اضغط «اسمح بالكاونترات الإضافية» مرة أخرى ({e})
+msg_every_sent_dish_is_skipped	كل الأطباق المُرسلة مستبعدة — اضغط «في الطباعة» على ما تريد إعادة طباعته
+msg_missing_kot_id_send_a	معرّف KOT مفقود — أرسل KOT أولاً، ثم اطبع مجدداً
+msg_kot_has_no_dishes_to	لا توجد أطباق للطباعة في KOT {kot_no}
+msg_not_allowed_to_reprint_kitchen	غير مسموح بإعادة الطباعة للمطبخ: {name}
+msg_no_cancelled_dishes_on_this	لا توجد أطباق ملغاة في هذا الطلب
+msg_not_allowed_to_print_kitchen	غير مسموح بالطباعة للمطبخ: {name}
+msg_connection_closed_before_the_request	أُغلق الاتصال قبل اكتمال الطلب
+msg_customer_not_found_pick_an	لم يُعثر على العميل — اختر طرفاً موجوداً
+msg_customer_required	العميل مطلوب
+msg_bad_pay_method	طريقة دفع غير صالحة
+msg_table_not_found_2	لم يُعثر على الطاولة
+msg_needs_a_customer	{what} يحتاج إلى عميل
+msg_multi_tender_sale_must_use	البيع بعدة طرق دفع يجب أن يستخدم طريقة الدفع المقسّم
+msg_amount_does_not_fit_in	المبلغ {value} لا يتسع في عدد صحيح 64 بت (تجاوز)
+msg_expected_a_whole_number_got	المطلوب عدد صحيح، والمُدخل {value}
+msg_could_not_build_bill_image	تعذّر إنشاء صورة الفاتورة
+msg_these_books_were_written_by	هذه الدفاتر كتبها إصدار أحدث من Khaynjo (المخطط {from}). ثبّت ذلك الإصدار لفتحها — هذه النسخة تفتح المخطط {SCHEMA_VERSION} وما قبله فقط. لم تتغير ملفاتك.
+msg_could_not_check_the_books	تعذّر فحص الدفاتر: {e}
+msg_these_books_are_damaged_restore	هذه الدفاتر تالفة ({check}). استعد نسخة احتياطية من الإعدادات → نسخة احتياطية (أو انسخ ملف .sqlite3 سليماً إلى مجلد النسخ الاحتياطية). لم تتم ترقية الملف.
+msg_owner_pin_is_already_set	رمز PIN للمالك معيّن بالفعل
+msg_pin_must_be_4_12	يجب أن يتكوّن PIN من 4–12 رقماً
+msg_owner_account_missing	حساب المالك مفقود
+msg_no_pin_reset_is_pending	لا توجد إعادة تعيين PIN معلّقة
+msg_choose_a_pin_other_than	اختر PIN غير 0000
+msg_pairing_code_missing	رمز الإقران مفقود
+msg_server_address_required	عنوان الخادم مطلوب
+msg_server_id_missing	معرّف الخادم مفقود
+msg_opening_credit_is_only_during	الرصيد الافتتاحي الآجل يُدخل أثناء الإعداد فقط
+msg_only_the_owner_can_seed	لا يمكن إدخال الرصيد الافتتاحي الآجل إلا لـ«المالك»
+msg_opening_balance_must_be_0	يجب أن يكون الرصيد الافتتاحي > 0
+msg_table_name_required	اسم الطاولة مطلوب
+msg_a_table_named_already_exists	توجد بالفعل طاولة باسم {name}
+msg_this_table_has_an_open	على هذه الطاولة طلب مفتوح — أصدر فاتورته أو انقله أو حرّر الطاولة أولاً
+msg_product_not_found	لم يُعثر على المنتج
+msg_no_printer_for_that_place	لا توجد طابعة لذلك المكان — عيّن واحدة على جهاز المتجر
+msg_kitchen_no_station_does_not	المطبخ (بلا محطة) لا يطبع
+msg_enter_at_least_one_payment	أدخل مبلغ دفع واحداً على الأقل
+msg_do_not_nest_mixed_pay	لا تضع دفعاً مختلطاً داخل دفع مختلط
+msg_use_cash_upi_card_and	استخدم نقداً أو UPI أو بطاقة أو ائتمان، أو مزيجاً منها
+msg_each_tender_can_appear_only	كل طريقة دفع يمكن أن تظهر مرة واحدة فقط
+msg_pick_a_customer_for_the	اختر عميلاً لجزء «ائتمان»
+msg_payment_parts_must_equal_bill	يجب أن تساوي أجزاء الدفع ({sum}) الفاتورة ({charged})
+msg_a_0_bill_needs_one	الفاتورة بقيمة ₹0 تحتاج إلى طريقة دفع واحدة بقيمة ₹0
+msg_each_payment_amount_must_be	يجب أن يكون كل مبلغ دفع > 0
+msg_expense_must_be_0	يجب أن يكون المصروف > 0
+msg_not_allowed_to_log_expenses	غير مسموح بتسجيل المصروفات
+msg_say_how_the_expense_was	حدّد كيف دُفع المصروف
+msg_payment_parts_must_equal_the	يجب أن تساوي أجزاء الدفع ({sum}) المصروف ({amount_paise})
+msg_each_part_must_be_0	يجب أن يكون كل جزء > 0، مدفوعاً نقداً أو عبر البنك أو UPI/rail أو بالبطاقة
+msg_amount_must_be_0	يجب أن يكون المبلغ > 0
+msg_not_allowed_to_post_bank	غير مسموح بتسجيل الحركات البنكية
+msg_bank_movement_not_found	لم يُعثر على الحركة البنكية
+msg_unknown_language	لغة غير معروفة
+msg_unknown_country_code	رمز دولة غير معروف «{code}»
+msg_tax_rate_name_required	اسم نسبة الضريبة مطلوب
+msg_tax_rate_must_be_between	يجب أن تكون نسبة الضريبة بين 0% و100%
+msg_tax_rate_not_found	لم يُعثر على نسبة الضريبة
+msg_no_tax_rate_named_type	لا توجد نسبة ضريبة باسم «{typed}» — اكتب اسماً أو نسبة مئوية
+msg_tax_must_be_between_0	يجب أن تكون نسبة الضريبة % بين 0 و100
+msg_only_the_owner_can_change	لا يمكن تغيير الكاونترات الإضافية إلا لـ«المالك»
+msg_only_the_owner_can_change_2	لا يمكن تغيير المبيعات صفرية القيمة إلا لـ«المالك»
+msg_period_must_be_1_90	يجب أن تكون المدة 1–90 يوماً
+msg_show_between_1_and_100	اعرض بين 1 و100 صنف
+msg_use_jpg_jpeg_png_or	استخدم jpg أو jpeg أو png أو webp (تُحفظ بصيغة WebP)
+msg_business_name_required	اسم النشاط التجاري مطلوب
+msg_active_branch_missing	الفرع النشط مفقود
+msg_branch_name_required	اسم الفرع مطلوب
+msg_branch_name_already_used	اسم الفرع مستخدم بالفعل
+msg_category_not_found	لم يُعثر على الفئة
+msg_category_name_required	اسم الفئة مطلوب
+msg_station_name_required	اسم المحطة مطلوب
+msg_a_kitchen_station_named_already	توجد بالفعل محطة مطبخ باسم {name}
+msg_station_required	المحطة مطلوبة
+msg_stock_change_must_not_be	يجب ألا يكون تغيير المخزون صفراً
+msg_not_enough_stock_for_on	المخزون غير كافٍ لـ{item}: المتوفر {on_hand}
+msg_purchase_needs_at_least_one	الشراء يحتاج إلى صنف واحد على الأقل
+msg_on_account_purchase_needs_a	الشراء الآجل يحتاج إلى طرف مورّد
+msg_supplier_party_not_found	لم يُعثر على الطرف المورّد
+msg_purchase_quantity_must_be_0	يجب أن تكون كمية الشراء > 0
+msg_unit_cost_cannot_be_negative	لا يمكن أن تكون تكلفة الوحدة سالبة
+msg_product_not_found_2	لم يُعثر على المنتج: {product_id}
+msg_type_delete_cloud_to_wipe	اكتب DELETE CLOUD لمسح النسخة الاحتياطية السحابية أيضاً
+msg_snapshot_has_no_branch_id	اللقطة بلا معرّف فرع
+msg_that_snapshot_is_from_this	هذه اللقطة من فرع هذا الجهاز نفسه
+msg_type_the_variants_e_g	اكتب الأنواع، مثلاً نصف=120، كامل=200
+msg_note_text_required	نص الملاحظة مطلوب
+msg_use_jpg_jpeg_png_or_2	استخدم jpg أو jpeg أو png أو webp
+msg_use_pdf_or_txt	استخدم pdf أو txt
+msg_unknown_attachment_entity	كيان مرفق غير معروف
+msg_no_file_on_this_attachment	لا يوجد ملف في هذا المرفق
+msg_credit_limit_exceeded_outstanding_limit	تم تجاوز حد الائتمان: المستحق {owed} / الحد {limit} (paise)
+msg_not_enough_stock_for_on_2	المخزون غير كافٍ لـ{item}: المتوفر {on_hand}، وفي الفاتورة {qty}
+msg_voucher_balance_changed_clear_redeem	تغيّر رصيد القسيمة — امسح الاسترداد وحاول مجدداً
+msg_split_parts_must_equal_bill	يجب أن تساوي الأجزاء المقسّمة ({sum}) الفاتورة ({total_paise})
+msg_amend_reason_required	سبب التعديل مطلوب
+msg_only_completed_sales_can_be	لا يمكن تعديل إلا المبيعات المكتملة
+msg_sale_not_found_or_not	لم يُعثر على البيع أو لا يمكن تعديله
+msg_not_allowed_to_void	غير مسموح بالإلغاء
+msg_void_reason_required	سبب الإلغاء مطلوب
+msg_sale_not_found_or_already	لم يُعثر على البيع أو أُلغي بالفعل
+msg_not_allowed_to_undo	غير مسموح بالتراجع
+msg_sale_already_voided	البيع مُلغى بالفعل
+msg_too_late_to_undo_void	فات أوان التراجع — ألغِ البيع من «دفتر اليوم» بدلاً من ذلك
+msg_only_the_seller_can_undo	لا يمكن التراجع عن هذا البيع إلا للبائع
+msg_not_allowed_to_refund	غير مسموح بالاسترداد
+msg_refund_reason_required	سبب الاسترداد مطلوب
+msg_sale_not_found_or_not_2	لم يُعثر على البيع أو لا يمكن استرداده
+msg_only_the_owner_can_forget	لا يمكن نسيان جهاز مقترن إلا لـ«المالك»
+msg_only_the_owner_can_change_3	لا يمكن تغيير رمز الإقران إلا لـ«المالك»
+msg_the_two_pins_do_not	رمزا PIN غير متطابقين
+msg_emergency_pin_must_be_4	يجب أن يتكوّن PIN الطوارئ من 4–12 رقماً
+msg_choose_a_pin_that_is	اختر PIN ليس PIN فتح القفل لأي شخص (بما في ذلك PIN الخاص بك)
+msg_choose_a_pin_that_is_2	اختر PIN ليس كلمة مرور دخول لأي شخص
+msg_emergency_server_login_needs_a	دخول خادم الطوارئ يحتاج إلى اسم مستخدم أو بريد إلكتروني
+msg_the_two_passwords_do_not	كلمتا المرور غير متطابقتين
+msg_emergency_server_password_must_be	يجب أن تتكوّن كلمة مرور خادم الطوارئ من 6 أحرف على الأقل
+msg_choose_a_password_that_is	اختر كلمة مرور ليست كلمة مرور دخول لأي شخص
+msg_choose_a_password_that_is_2	اختر كلمة مرور ليست PIN فتح القفل لأي شخص
+msg_choose_a_username_that_is	اختر اسم مستخدم ليس معرّف دخول لأي موظف
+msg_choose_a_username_that_is_2	اختر اسم مستخدم غير بريدك السحابي المعتاد
+msg_pick_staff_not_owner_for	اختر «الموظفون» لا «المالك» لمسار فتح القفل هذا
+msg_owner_admin_or_manager_pin	يلزم PIN من «المالك» أو «إدارة» أو «المدير» للموافقة على هذا
+msg_that_pin_is_not_an	هذا الـPIN ليس لـ«المالك» أو «إدارة» أو «المدير»
+msg_could_not_allocate_a_free	تعذّر تخصيص اسم مستخدم متاح
+msg_staff_name_required	اسم الموظف مطلوب
+msg_username_required	اسم المستخدم مطلوب
+msg_username_is_already_used_pick	اسم المستخدم «{login_id}» مستخدم بالفعل — اختر غيره
+msg_not_allowed_to_manage_team	غير مسموح بإدارة الفريق
+msg_cannot_create_or_assign_owner	لا يمكن إنشاء «المالك» أو تعيينه بهذه الطريقة
+msg_cannot_give_a_job_above	لا يمكن منح وظيفة أعلى من وظيفتك
+msg_cannot_grant_screens_you_do	لا يمكن منح شاشات لا تملكها
+msg_cannot_grant_rights_you_do	لا يمكن منح صلاحيات لا تملكها
+msg_cannot_change_owner_this_way	لا يمكن تغيير «المالك» بهذه الطريقة
+msg_only_the_owner_can_change_4	لا يمكن تغيير شخص أعلى من وظيفتك إلا لـ«المالك»
+msg_staff_not_found	لم يُعثر على الموظف
+msg_cannot_change_owner_permissions_this	لا يمكن تغيير صلاحيات «المالك» بهذه الطريقة
+msg_staff_not_found_or_is	لم يُعثر على الموظف أو هو «المالك»
+msg_cannot_change_owner_login_this	لا يمكن تغيير دخول «المالك» بهذه الطريقة
+msg_password_must_be_at_least	يجب أن تتكوّن كلمة المرور من 4 أحرف على الأقل
+msg_only_the_user_can_change	لا يمكن تغيير كلمة المرور إلا لصاحبها
+msg_only_you_can_change_your	أنت فقط من يمكنه تغيير PIN الخاص بك
+msg_only_they_can_change_their	هم فقط من يمكنهم تغيير PIN الخاص بهم
+msg_cannot_deactivate_yourself	لا يمكنك تعطيل حسابك بنفسك
+msg_table_is_already_in_use	الطاولة قيد الاستخدام بالفعل
+msg_table_is_not_running	الطاولة ليست مفتوحة
+msg_this_table_has_an_open_2	على هذه الطاولة فاتورة مفتوحة — سجّل الدفع أولاً، ثم تتحرّر
+msg_not_allowed_for_kitchen	غير مسموح للمطبخ
+msg_ticket_already_finished	التذكرة منتهية بالفعل
+msg_only_a_finished_ticket_can	لا يمكن استرجاع إلا تذكرة منتهية
+msg_that_ticket_is_too_old	هذه التذكرة قديمة جداً لاسترجاعها
+msg_cannot_recall_this_ticket	لا يمكن استرجاع هذه التذكرة
+msg_scheme_name_required	اسم البرنامج مطلوب
+msg_party_name_required	اسم الطرف مطلوب
+msg_has_a_debtor_advance_balance	لدى {name} رصيد مدين/دفعة مقدمة — سوِّه أو اشطبه قبل الحذف
+msg_has_a_creditor_ap_balance	لدى {name} رصيد دائن (AP) — ادفعه أو اشطبه قبل الحذف
+msg_not_allowed_to_collect_credit	غير مسموح بتحصيل الآجل
+msg_use_cash_upi_rail_or	استخدم نقداً أو UPI/rail أو بطاقة
+msg_only_owner_manager_can_write	لا يمكن شطب الآجل إلا لـ«المالك»/«المدير»
+msg_nothing_to_write_off_balance	لا شيء للشطب — الرصيد مسدّد بالفعل
+msg_write_off_needs_a_reason	الشطب يحتاج إلى سبب
+msg_nothing_payable_for_this_party	لا يوجد مستحق دفع لهذا الطرف
+msg_only_owner_manager_can_write_2	لا يمكن شطب المستحقات الدائنة إلا لـ«المالك»/«المدير»
+msg_nothing_to_write_off	لا شيء للشطب
+msg_only_the_owner_can_change_5	لا يمكن تغيير الوحدات الظاهرة في القوائم المنسدلة إلا لـ«المالك»
+msg_unknown_unit	وحدة غير معروفة «{code}»
+msg_unit_code_and_name_required	رمز الوحدة واسمها مطلوبان
+msg_is_a_currency_not_a	«{code}» عملة وليست وحدة قياس — المال لا يُحوَّل أبداً كالوزن أو الطول
+msg_need_two_different_unit_codes	يلزم رمزا وحدة مختلفان
+msg_conversion_factor_must_be_0	يجب أن يكون معامل التحويل > 0
+msg_unit_does_not_exist_add	الوحدة «{code}» غير موجودة — أضف الوحدة أولاً
+msg_is_a_standard_unit_its	«{from_code}» وحدة قياسية — تحويلاتها ثابتة وتلقائية. عرّف الوحدة الأخرى بدلاً منها (مثلاً 1 كيس = 25 kg)
+msg_cannot_link_to_different_kinds	لا يمكن ربط {from_code} ({a}) بـ{to_code} ({b}) — نوعان مختلفان من القياس
+msg_that_would_make_a_loop	سيؤدي ذلك إلى حلقة — «{to_code}» يعود بالفعل إلى «{from_code}»
+msg_cannot_convert_to_different_kinds	لا يمكن تحويل {from_code} ({from_family}) إلى {to_code} ({to_family}) — نوعان مختلفان من القياس
+msg_converted_quantity_is_too_large	الكمية المحوّلة كبيرة جداً
+msg_could_not_write_the_backup	تعذّرت كتابة النسخة الاحتياطية إلى {path}: {e}
+msg_could_not_copy_the_backup	تعذّر نسخ النسخة الاحتياطية إلى {path}: {e}
+msg_no_backup_at	لا توجد نسخة احتياطية في {path}
+msg_could_not_restore_the_books	تعذّرت الاستعادة — الدفاتر كانت مشغولة؛ حاول مجدداً
+msg_not_enough_stock_for_on_3	المخزون غير كافٍ لـ{name}: المتوفر {on_hand}، والتعديل يحتاج {qty}
+msg_is_damaged_pick_another_backup	{file} تالف ({check}) — اختر نسخة احتياطية أخرى
+msg_is_another_app_s_backup	{file} نسخة احتياطية لتطبيق آخر، وليست لهذه الدفاتر
+msg_was_made_by_a_newer	أنشأ {file} إصدارٌ أحدث من Khaynjo (المخطط {n})؛ هذه النسخة تفتح حتى المخطط {SCHEMA_VERSION}
+msg_bad_counter_draft	مسودة كاونتر غير صالحة: {e}
+msg_no_open_counter_draft_with	لا توجد مسودة كاونتر مفتوحة بهذا المعرّف
+msg_nothing_to_park_add_items	لا شيء للتعليق — أضف أصنافاً إلى السلة
+msg_that_counter_draft_is_no	مسودة الكاونتر هذه لم تعد مفتوحة
+msg_waitlist_entry_not_found_or	لم يُعثر على مدخل قائمة الانتظار أو جلس الضيوف بالفعل
+msg_waitlist_entry_not_found	لم يُعثر على مدخل قائمة الانتظار
+msg_only_unsent_lines_can_change	لا يمكن تغيير المطبخ إلا للبنود غير المُرسلة
+msg_no_open_order_on_that	لا يوجد طلب مفتوح على تلك الطاولة
+msg_no_open_bill	لا توجد فاتورة مفتوحة
+msg_need_at_least_as_many	يلزم عدد من الأصناف لا يقل عن عدد الضيوف للتقسيم بالتساوي
+msg_assign_seat_numbers_on_at	عيّن أرقام المقاعد لمجموعتين من الأصناف على الأقل أولاً
+msg_no_items_in_that_category	لا توجد أصناف في تلك الفئة
+msg_price_cannot_be_negative	لا يمكن أن يكون السعر سالباً
+msg_give_a_percent_or_a	أدخل نسبة مئوية أو مبلغاً ثابتاً
+msg_top_up_must_be_positive	يجب أن يكون مبلغ الشحن موجباً
+msg_spend_must_be_positive	يجب أن يكون مبلغ الإنفاق موجباً
+msg_wallet_has_only	في المحفظة {amount} فقط
+msg_voucher_code_required	رمز القسيمة مطلوب
+msg_voucher_amount_must_be_positive	يجب أن يكون مبلغ القسيمة موجباً
+msg_voucher_not_found	لم يُعثر على القسيمة
+msg_wrong_pin	PIN غير صحيح
+msg_is_already_clocked_in	{name} سجّل حضوره بالفعل
+msg_is_not_clocked_in	{name} لم يسجّل حضوره
+msg_add_at_least_one_line	أضف بنداً واحداً على الأقل
+msg_purchase_order_not_found	لم يُعثر على أمر الشراء
+msg_po_already_received_or_cancelled	أمر الشراء مُستلم أو ملغى بالفعل
+msg_unknown_product	منتج غير معروف {pid}
+msg_no_lines_to_transfer	لا توجد بنود للنقل
+msg_bad_transfer_file	ملف نقل غير صالح: {e}
+msg_bad_aggregator_file	ملف منصة توصيل غير صالح: {e}
+msg_at_most_dishes_at_a	{GUEST_ORDER_MAX_ITEMS} أطباق كحد أقصى في المرة الواحدة
+msg_no_owner_on_books	لا يوجد مالك في الدفاتر
+msg_that_dish_is_not_on	هذا الطبق ليس في قائمة الضيوف — لم يُضف شيء
+msg_type_a_message_first	اكتب رسالة أولاً
+msg_channel_must_be_sms_or	يجب أن تكون القناة sms أو whatsapp
+msg_is_not_a_quantity	«{value}» ليست كمية
+msg_must_be_more_than_0	يجب أن تكون «{value}» أكبر من 0
+msg_write_as_item_quantity_e	اكتب «{part}» بصيغة صنف=كمية، مثلاً Rice=0.2
+msg_reorder_level_can_t_be	لا يمكن أن يكون حد إعادة الطلب سالباً
+msg_missing_kot_id	معرّف KOT مفقود
+msg_unknown_kot	KOT غير معروف: {id}
+msg_use_numbers_like_1_to	استخدم أرقاماً مثل 1 إلى 20
+msg_add_at_most_200_tables	أضف 200 طاولة كحد أقصى في المرة الواحدة
+msg_stock_move_missing_id	stock.move بلا معرّف
+msg_stock_ran_out_while_charging	نفد المخزون أثناء احتساب {product_id}
+msg_read	قراءة {path}: {e}
+msg_write	كتابة {path}: {e}
+msg_only_the_owner_can_export	لا يمكن تصدير المتجر كقالب إلا لـ«المالك»
+msg_is_not_empty	{path} ليس فارغاً
+msg_scheme_names_an_item_that	البرنامج {scheme} يذكر صنفاً لم يعد في القائمة
+msg_no_usable_template_json_in	لا يوجد template.json صالح للاستخدام في {path}: {e}
+msg_tax_rate_must_be_between_2	نسبة الضريبة {name}: يجب أن تكون بين 0% و100%
+msg_recipe_names_not_in_this	{dish}: الوصفة تذكر {item} — وهو ليس في هذا القالب
+msg_scheme_no_item_named	البرنامج {scheme}: لا يوجد صنف باسم {name}
+msg_shop_logo	شعار المتجر: {e}
+msg_unknown_staff_role	دور موظف غير معروف «{role}»
+msg_unknown_kot_slip_in_shop	kot_slip غير معروف «{other}» في shop_defaults.json
+msg_write_thumb	كتابة الصورة المصغّرة: {e}
+msg_type_the_amount_first	اكتب المبلغ أولاً
+msg_only_one_way_can_be	يمكن ترك طريقة دفع واحدة فقط فارغة (تأخذ الباقي)
+msg_each_way_needs_an_amount	كل طريقة دفع تحتاج إلى مبلغ أكبر من صفر
+msg_the_other_ways_already_cover	طرق الدفع الأخرى تغطي المبلغ بالفعل — احذف الفارغة
+msg_the_ways_add_up_to	مجموع طرق الدفع {:.2}، وليس {:.2}
 msg_no_table_named	لا توجد طاولة باسم “{name}”
 msg_cancelled_no_slip	أُلغي {item} — يظهر على شاشة «المطبخ»؛ طباعة KOT التلقائية متوقفة، لذا لا إشعار إلغاء
 msg_cancelled_slip	أُلغي {item} — سيتلقى المطبخ إشعار إلغاء

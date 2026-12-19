@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — para comandas de cocina es mejor u
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} necesita una cola CUPS raw, o use host:9100
 msg_set_your_price_then_add	{name} — fije su precio y luego pulse «Añadir artículo»
 msg_did_not_take_the_whole	{what} no aceptó la comanda completa
+msg_empty_file	Archivo vacío
+msg_unknown_guest_list	Lista de invitados desconocida '{other}'
+msg_party_not_found	Contacto no encontrado
+msg_unknown_menu_template	Plantilla de menú desconocida '{template_id}'
+msg_csv_must_be_utf_8	El CSV debe ser texto UTF-8
+msg_unknown_bank_movement	Movimiento bancario desconocido
+msg_branch_not_found	Sucursal no encontrada
+msg_only_owner_or_admin_can	Solo el Dueño o Administración puede borrar el historial
+msg_that_item_is_no_longer	Ese artículo ya no está en «Artículos»
+msg_private_code_must_be_digits	El código privado debe tener {PRIVATE_CODE_LEN} dígitos
+msg_private_code_must_be_digits_2	El código privado solo puede llevar dígitos
+msg_unsupported_catalogue_index_schema_want	Esquema de índice del catálogo no admitido {n} (se espera {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Esquema de manifiesto del catálogo no admitido {n} (se espera {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Falta el id en el manifiesto del catálogo
+msg_catalogue_manifest_missing_title	Falta el título en el manifiesto del catálogo
+msg_template_id_required	Se requiere el id de la plantilla
+msg_unsafe_catalogue_path	Ruta de catálogo no segura '{rel}'
+msg_download_state	estado de la descarga: {e}
+msg_checksum_mismatch	La suma de verificación no coincide: {rel}
+msg_unsupported_items_index_schema_want	Esquema de índice de artículos no admitido {n} (se espera {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Los paquetes de la estantería solo son públicos
+msg_stub_template	plantilla provisional: {e}
+msg_catalogue_manifest_missing_template	Falta la plantilla en el manifiesto del catálogo
+msg_template_checksum_mismatch	La suma de verificación de la plantilla no coincide
+msg_no_template_json_in	No hay template.json en {path}
+msg_currency_scale_overflow	Desbordamiento de la escala de moneda
+msg_amount_overflow	Desbordamiento del importe
+msg_money_overflow	Desbordamiento del dinero
+msg_bad_modifier_price_for	Precio de modificador no válido para '{name}'
+msg_modifier_price_cannot_be_negative	El precio del modificador no puede ser negativo
+msg_option_group_needs_a_name	El grupo de opciones necesita un nombre (p. ej. Tamaño*: Pequeño=199 o Extras+3: …)
+msg_bad_max_after_in_use	Máximo no válido tras + en '{raw}' — use Extras+3:
+msg_add_on_max_is_at	El máximo de extras es 20
+msg_bad_schedule_price_in	Precio de horario no válido en '{part}'
+msg_schedule_price_cannot_be_negative	El precio de horario no puede ser negativo
+msg_schedule_window_needs_a_time	La franja horaria necesita un rango de horas
+msg_schedule_needs_hh_mm_hh	El horario necesita HH:MM-HH:MM en '{part}'
+msg_time_range_needs_hh_mm	El rango de horas necesita HH:MM-HH:MM, se recibió '{s}'
+msg_bad_time_want_hh_mm	Hora no válida '{s}' (se espera HH:MM)
+msg_bad_day	Día no válido '{a}'
+msg_not_a_branch_snapshot	No es una instantánea de sucursal: {e}
+msg_not_a_plain_http_s	no es una dirección http(s) simple
+msg_a_development_build_talks_only	una versión de desarrollo solo se comunica con este equipo o la LAN, no con {host}
+msg_a_release_build_talks_to	una versión de lanzamiento se comunica con producción solo por https
+msg_a_release_build_never_talks	una versión de lanzamiento nunca se comunica con una dirección local o de la LAN ({host})
+msg_type_a_range_like_d1	Escriba un rango como D1-D20
+msg_quantity_required	Se requiere la cantidad
+msg_quantity_must_be_a_number	La cantidad debe ser un número
+msg_amount_required	Se requiere el importe
+msg_invalid_amount	Importe no válido
+msg_too_many_decimal_places	Demasiados decimales
+msg_invalid_percent	Porcentaje no válido
+msg_percent_must_be_between_0	El porcentaje debe estar entre 0 y 100
+msg_this_template_is_for_not	Esta plantilla es para {app}, no para Khaynjo
+msg_this_template_needs_a_newer	Esta plantilla necesita un Khaynjo más reciente — actualice primero la app
+msg_windows_did_not_allow_it	Windows no lo permitió (se rechazó la solicitud de administrador)
+msg_the_firewall_rule_was_not	No se añadió la regla del cortafuegos — pídalo a quien gestione la cuenta de administrador de este PC
+msg_no_admin_prompt_on_this	No hay solicitud de administrador en este equipo (pkexec: {e}) — abra TCP {DEFAULT_PORT} y UDP {DISCOVERY_PORT} en su cortafuegos
+msg_the_firewall_still_blocks_tcp	El cortafuegos sigue bloqueando TCP {DEFAULT_PORT} — ábralo en los ajustes del cortafuegos
+msg_could_not_free_port_for	No se pudo liberar el puerto {DEFAULT_PORT} para esta tienda — reinicie la app
+msg_shop_lan_is_starting_tap	La LAN de la tienda se está iniciando — toque «Permitir cajas extra» otra vez
+msg_port_is_busy_close_the	El puerto {DEFAULT_PORT} está ocupado — cierre la otra app de tienda en este equipo y luego «Permitir cajas extra» otra vez ({e})
+msg_every_sent_dish_is_skipped	Todos los platos enviados están omitidos — toque «En impresión» en los que quiera reimprimir
+msg_missing_kot_id_send_a	Falta el id del KOT — envíe primero un KOT y luego imprima de nuevo
+msg_kot_has_no_dishes_to	El KOT {kot_no} no tiene platos para imprimir
+msg_not_allowed_to_reprint_kitchen	No tiene permiso para reimprimir en cocina: {name}
+msg_no_cancelled_dishes_on_this	No hay platos cancelados en este pedido
+msg_not_allowed_to_print_kitchen	No tiene permiso para imprimir en cocina: {name}
+msg_connection_closed_before_the_request	la conexión se cerró antes de completar la solicitud
+msg_customer_not_found_pick_an	Cliente no encontrado — elija un contacto existente
+msg_customer_required	Se requiere un cliente
+msg_bad_pay_method	método de pago no válido
+msg_table_not_found_2	mesa no encontrada
+msg_needs_a_customer	{what} necesita un cliente
+msg_multi_tender_sale_must_use	Una venta con varios medios de pago debe usar el método de pago dividido
+msg_amount_does_not_fit_in	El importe {value} no cabe en un entero de 64 bits (desbordamiento)
+msg_expected_a_whole_number_got	Se esperaba un número entero, se recibió {value}
+msg_could_not_build_bill_image	no se pudo generar la imagen de la cuenta
+msg_these_books_were_written_by	Estos libros los escribió un Khaynjo más reciente (esquema {from}). Instale esa versión para abrirlos — esta versión solo abre el esquema {SCHEMA_VERSION} y anteriores. Sus archivos no se modificaron.
+msg_could_not_check_the_books	No se pudieron comprobar los libros: {e}
+msg_these_books_are_damaged_restore	Estos libros están dañados ({check}). Restaure una copia desde Ajustes → Copia de seguridad (o copie un .sqlite3 en buen estado a la carpeta de copias). El archivo no se actualizó.
+msg_owner_pin_is_already_set	El PIN del Dueño ya está configurado
+msg_pin_must_be_4_12	El PIN debe tener de 4 a 12 dígitos
+msg_owner_account_missing	Falta la cuenta del Dueño
+msg_no_pin_reset_is_pending	No hay ningún restablecimiento de PIN pendiente
+msg_choose_a_pin_other_than	Elija un PIN distinto de 0000
+msg_pairing_code_missing	falta el código de emparejamiento
+msg_server_address_required	Se requiere la dirección del servidor
+msg_server_id_missing	falta el id del servidor
+msg_opening_credit_is_only_during	El crédito inicial solo se puede poner durante la configuración
+msg_only_the_owner_can_seed	Solo el Dueño puede cargar el crédito inicial
+msg_opening_balance_must_be_0	El saldo inicial debe ser > 0
+msg_table_name_required	Se requiere el nombre de la mesa
+msg_a_table_named_already_exists	Ya existe una mesa llamada {name}
+msg_this_table_has_an_open	Esta mesa tiene un pedido abierto — cóbrelo, muévalo o libérelo primero
+msg_product_not_found	Producto no encontrado
+msg_no_printer_for_that_place	No hay impresora para ese lugar — asigne una en el dispositivo de la tienda
+msg_kitchen_no_station_does_not	Cocina (sin estación) no imprime
+msg_enter_at_least_one_payment	Introduzca al menos un importe de pago
+msg_do_not_nest_mixed_pay	No anide pagos mixtos
+msg_use_cash_upi_card_and	Use Efectivo, UPI, Tarjeta y/o Crédito
+msg_each_tender_can_appear_only	Cada medio de pago solo puede aparecer una vez
+msg_pick_a_customer_for_the	Elija un cliente para la parte a Crédito
+msg_payment_parts_must_equal_bill	Las partes del pago ({sum}) deben igualar la cuenta ({charged})
+msg_a_0_bill_needs_one	Una cuenta de ₹0 necesita una forma de pago de ₹0
+msg_each_payment_amount_must_be	Cada importe de pago debe ser > 0
+msg_expense_must_be_0	El gasto debe ser > 0
+msg_not_allowed_to_log_expenses	No tiene permiso para registrar gastos
+msg_say_how_the_expense_was	Indique cómo se pagó el gasto
+msg_payment_parts_must_equal_the	Las partes del pago ({sum}) deben igualar el gasto ({amount_paise})
+msg_each_part_must_be_0	Cada parte debe ser > 0, pagada en efectivo, banco, UPI/pago instantáneo o tarjeta
+msg_amount_must_be_0	El importe debe ser > 0
+msg_not_allowed_to_post_bank	No tiene permiso para registrar movimientos bancarios
+msg_bank_movement_not_found	Movimiento bancario no encontrado
+msg_unknown_language	Idioma desconocido
+msg_unknown_country_code	Código de país desconocido "{code}"
+msg_tax_rate_name_required	Se requiere el nombre del tipo de impuesto
+msg_tax_rate_must_be_between	El tipo de impuesto debe estar entre 0% y 100%
+msg_tax_rate_not_found	Tipo de impuesto no encontrado
+msg_no_tax_rate_named_type	No hay ningún tipo de impuesto llamado "{typed}" — escriba un nombre o un porcentaje
+msg_tax_must_be_between_0	El impuesto % debe estar entre 0 y 100
+msg_only_the_owner_can_change	Solo el Dueño puede cambiar las cajas extra
+msg_only_the_owner_can_change_2	Solo el Dueño puede cambiar las ventas de valor cero
+msg_period_must_be_1_90	El periodo debe ser de 1 a 90 días
+msg_show_between_1_and_100	Muestre entre 1 y 100 artículos
+msg_use_jpg_jpeg_png_or	Use jpg, jpeg, png o webp (se guarda como WebP)
+msg_business_name_required	Se requiere el nombre del negocio
+msg_active_branch_missing	Falta la sucursal activa
+msg_branch_name_required	Se requiere el nombre de la sucursal
+msg_branch_name_already_used	El nombre de la sucursal ya está en uso
+msg_category_not_found	Categoría no encontrada
+msg_category_name_required	Se requiere el nombre de la categoría
+msg_station_name_required	Se requiere el nombre de la estación
+msg_a_kitchen_station_named_already	Ya existe una estación de cocina llamada {name}
+msg_station_required	Se requiere una estación
+msg_stock_change_must_not_be	El cambio de existencias no puede ser cero
+msg_not_enough_stock_for_on	No hay existencias suficientes de {item}: {on_hand} disponibles
+msg_purchase_needs_at_least_one	La compra necesita al menos un artículo
+msg_on_account_purchase_needs_a	Una compra a cuenta necesita un proveedor
+msg_supplier_party_not_found	Proveedor no encontrado
+msg_purchase_quantity_must_be_0	La cantidad de compra debe ser > 0
+msg_unit_cost_cannot_be_negative	El coste unitario no puede ser negativo
+msg_product_not_found_2	Producto no encontrado: {product_id}
+msg_type_delete_cloud_to_wipe	Escriba DELETE CLOUD para borrar también la copia en la nube
+msg_snapshot_has_no_branch_id	La instantánea no tiene id de sucursal
+msg_that_snapshot_is_from_this	Esa instantánea es de la propia sucursal de este dispositivo
+msg_type_the_variants_e_g	Escriba las variantes, p. ej. Media=120, Entera=200
+msg_note_text_required	Se requiere el texto de la nota
+msg_use_jpg_jpeg_png_or_2	Use jpg, jpeg, png o webp
+msg_use_pdf_or_txt	Use pdf o txt
+msg_unknown_attachment_entity	Entidad de adjunto desconocida
+msg_no_file_on_this_attachment	Este adjunto no tiene archivo
+msg_credit_limit_exceeded_outstanding_limit	Límite de crédito superado: pendiente {owed} / límite {limit} (paise)
+msg_not_enough_stock_for_on_2	No hay existencias suficientes de {item}: {on_hand} disponibles, {qty} en la cuenta
+msg_voucher_balance_changed_clear_redeem	El saldo del vale cambió — quite el canje e inténtelo de nuevo
+msg_split_parts_must_equal_bill	Las partes divididas ({sum}) deben igualar la cuenta ({total_paise})
+msg_amend_reason_required	Se requiere el motivo de la corrección
+msg_only_completed_sales_can_be	Solo se pueden corregir ventas completadas
+msg_sale_not_found_or_not	Venta no encontrada o no se puede corregir
+msg_not_allowed_to_void	No tiene permiso para anular
+msg_void_reason_required	Se requiere el motivo de la anulación
+msg_sale_not_found_or_already	Venta no encontrada o ya anulada
+msg_not_allowed_to_undo	No tiene permiso para deshacer
+msg_sale_already_voided	La venta ya está anulada
+msg_too_late_to_undo_void	Demasiado tarde para deshacer — anule la venta desde «Libro del día»
+msg_only_the_seller_can_undo	Solo quien hizo la venta puede deshacerla
+msg_not_allowed_to_refund	No tiene permiso para reembolsar
+msg_refund_reason_required	Se requiere el motivo del reembolso
+msg_sale_not_found_or_not_2	Venta no encontrada o no reembolsable
+msg_only_the_owner_can_forget	Solo el Dueño puede olvidar un dispositivo emparejado
+msg_only_the_owner_can_change_3	Solo el Dueño puede cambiar el código de emparejamiento
+msg_the_two_pins_do_not	Los dos PIN no coinciden
+msg_emergency_pin_must_be_4	El PIN de emergencia debe tener de 4 a 12 dígitos
+msg_choose_a_pin_that_is	Elija un PIN que no sea el PIN de desbloqueo de nadie (incluido el suyo)
+msg_choose_a_pin_that_is_2	Elija un PIN que no sea la contraseña de inicio de sesión de nadie
+msg_emergency_server_login_needs_a	El acceso de emergencia al servidor necesita un usuario o correo electrónico
+msg_the_two_passwords_do_not	Las dos contraseñas no coinciden
+msg_emergency_server_password_must_be	La contraseña de emergencia del servidor debe tener al menos 6 caracteres
+msg_choose_a_password_that_is	Elija una contraseña que no sea la contraseña de inicio de sesión de nadie
+msg_choose_a_password_that_is_2	Elija una contraseña que no sea el PIN de desbloqueo de nadie
+msg_choose_a_username_that_is	Elija un nombre de usuario que no sea el inicio de sesión de ningún miembro del personal
+msg_choose_a_username_that_is_2	Elija un nombre de usuario que no sea su correo habitual de la nube
+msg_pick_staff_not_owner_for	Elija Personal, no Dueño, para esta vía de desbloqueo
+msg_owner_admin_or_manager_pin	Se requiere el PIN del Dueño, Administración o Gerente para aprobar esto
+msg_that_pin_is_not_an	Ese PIN no es de Dueño, Administración ni Gerente
+msg_could_not_allocate_a_free	No se pudo asignar un nombre de usuario libre
+msg_staff_name_required	Se requiere el nombre del empleado
+msg_username_required	Se requiere el nombre de usuario
+msg_username_is_already_used_pick	El nombre de usuario "{login_id}" ya está en uso — elija otro
+msg_not_allowed_to_manage_team	No tiene permiso para gestionar el equipo
+msg_cannot_create_or_assign_owner	No se puede crear ni asignar el Dueño de esta forma
+msg_cannot_give_a_job_above	No puede asignar un puesto superior al suyo
+msg_cannot_grant_screens_you_do	No puede conceder pantallas que usted no tiene
+msg_cannot_grant_rights_you_do	No puede conceder permisos que usted no tiene
+msg_cannot_change_owner_this_way	No se puede cambiar el Dueño de esta forma
+msg_only_the_owner_can_change_4	Solo el Dueño puede cambiar a alguien por encima de su puesto
+msg_staff_not_found	Empleado no encontrado
+msg_cannot_change_owner_permissions_this	No se pueden cambiar los permisos del Dueño de esta forma
+msg_staff_not_found_or_is	Empleado no encontrado o es el Dueño
+msg_cannot_change_owner_login_this	No se puede cambiar el acceso del Dueño de esta forma
+msg_password_must_be_at_least	La contraseña debe tener al menos 4 caracteres
+msg_only_the_user_can_change	Solo el propio usuario puede cambiar su contraseña
+msg_only_you_can_change_your	Solo usted puede cambiar su propio PIN
+msg_only_they_can_change_their	Solo esa persona puede cambiar su propio PIN
+msg_cannot_deactivate_yourself	No puede desactivarse a sí mismo
+msg_table_is_already_in_use	La mesa ya está en uso
+msg_table_is_not_running	La mesa no está en servicio
+msg_this_table_has_an_open_2	Esta mesa tiene una cuenta abierta — registre primero el pago y luego se libera
+msg_not_allowed_for_kitchen	No permitido para cocina
+msg_ticket_already_finished	El ticket ya está terminado
+msg_only_a_finished_ticket_can	Solo se puede recuperar un ticket terminado
+msg_that_ticket_is_too_old	Ese ticket es demasiado antiguo para recuperarlo
+msg_cannot_recall_this_ticket	No se puede recuperar este ticket
+msg_scheme_name_required	Se requiere el nombre del plan
+msg_party_name_required	Se requiere el nombre del contacto
+msg_has_a_debtor_advance_balance	{name} tiene un saldo deudor/anticipo — liquídelo o cancélelo antes de eliminar
+msg_has_a_creditor_ap_balance	{name} tiene un saldo acreedor (cuentas por pagar) — páguelo o cancélelo antes de eliminar
+msg_not_allowed_to_collect_credit	No tiene permiso para cobrar crédito
+msg_use_cash_upi_rail_or	Use Efectivo, UPI/pago instantáneo o Tarjeta
+msg_only_owner_manager_can_write	Solo el Dueño/Gerente puede cancelar crédito como incobrable
+msg_nothing_to_write_off_balance	Nada que cancelar — el saldo ya está saldado
+msg_write_off_needs_a_reason	La cancelación necesita un motivo
+msg_nothing_payable_for_this_party	Nada por pagar a este contacto
+msg_only_owner_manager_can_write_2	Solo el Dueño/Gerente puede cancelar cuentas por pagar
+msg_nothing_to_write_off	Nada que cancelar
+msg_only_the_owner_can_change_5	Solo el Dueño puede cambiar qué unidades aparecen en los selectores
+msg_unknown_unit	Unidad desconocida '{code}'
+msg_unit_code_and_name_required	Se requieren el código y el nombre de la unidad
+msg_is_a_currency_not_a	'{code}' es una moneda, no una unidad de medida — el dinero nunca se convierte como el peso o la longitud
+msg_need_two_different_unit_codes	Se necesitan dos códigos de unidad distintos
+msg_conversion_factor_must_be_0	El factor de conversión debe ser > 0
+msg_unit_does_not_exist_add	La unidad '{code}' no existe — añada primero la unidad
+msg_is_a_standard_unit_its	'{from_code}' es una unidad estándar — sus conversiones son fijas y automáticas. Defina la otra unidad en su lugar (p. ej. 1 saco = 25 kg)
+msg_cannot_link_to_different_kinds	No se puede vincular {from_code} ({a}) con {to_code} ({b}) — son tipos de medida distintos
+msg_that_would_make_a_loop	Eso crearía un bucle — '{to_code}' ya lleva de vuelta a '{from_code}'
+msg_cannot_convert_to_different_kinds	No se puede convertir {from_code} ({from_family}) a {to_code} ({to_family}) — son tipos de medida distintos
+msg_converted_quantity_is_too_large	La cantidad convertida es demasiado grande
+msg_could_not_write_the_backup	No se pudo escribir la copia de seguridad en {path}: {e}
+msg_could_not_copy_the_backup	No se pudo copiar la copia de seguridad a {path}: {e}
+msg_no_backup_at	No hay copia de seguridad en {path}
+msg_could_not_restore_the_books	No se pudo restaurar — los libros estaban ocupados; inténtelo de nuevo
+msg_not_enough_stock_for_on_3	No hay existencias suficientes de {name}: {on_hand} disponibles, la corrección necesita {qty}
+msg_is_damaged_pick_another_backup	{file} está dañado ({check}) — elija otra copia de seguridad
+msg_is_another_app_s_backup	{file} es la copia de seguridad de otra app, no de estos libros
+msg_was_made_by_a_newer	{file} lo creó un Khaynjo más reciente (esquema {n}); esta versión abre hasta el esquema {SCHEMA_VERSION}
+msg_bad_counter_draft	Borrador de mostrador no válido: {e}
+msg_no_open_counter_draft_with	No hay ningún borrador de mostrador abierto con ese id
+msg_nothing_to_park_add_items	Nada que aparcar — añada artículos al carrito
+msg_that_counter_draft_is_no	Ese borrador de mostrador ya no está abierto
+msg_waitlist_entry_not_found_or	Entrada de la lista de espera no encontrada o ya sentada
+msg_waitlist_entry_not_found	Entrada de la lista de espera no encontrada
+msg_only_unsent_lines_can_change	Solo las líneas no enviadas pueden cambiar de cocina
+msg_no_open_order_on_that	No hay ningún pedido abierto en esa mesa
+msg_no_open_bill	No hay ninguna cuenta abierta
+msg_need_at_least_as_many	Se necesitan al menos tantos artículos como comensales para dividir a partes iguales
+msg_assign_seat_numbers_on_at	Asigne primero números de asiento a al menos dos grupos de artículos
+msg_no_items_in_that_category	No hay artículos en esa categoría
+msg_price_cannot_be_negative	El precio no puede ser negativo
+msg_give_a_percent_or_a	Indique un porcentaje o un importe fijo
+msg_top_up_must_be_positive	La recarga debe ser positiva
+msg_spend_must_be_positive	El gasto debe ser positivo
+msg_wallet_has_only	El monedero solo tiene {amount}
+msg_voucher_code_required	Se requiere el código del vale
+msg_voucher_amount_must_be_positive	El importe del vale debe ser positivo
+msg_voucher_not_found	Vale no encontrado
+msg_wrong_pin	PIN incorrecto
+msg_is_already_clocked_in	{name} ya ha fichado la entrada
+msg_is_not_clocked_in	{name} no ha fichado la entrada
+msg_add_at_least_one_line	Añada al menos una línea
+msg_purchase_order_not_found	Orden de compra no encontrada
+msg_po_already_received_or_cancelled	La orden de compra ya se recibió o se canceló
+msg_unknown_product	Producto desconocido {pid}
+msg_no_lines_to_transfer	No hay líneas para transferir
+msg_bad_transfer_file	Archivo de transferencia no válido: {e}
+msg_bad_aggregator_file	Archivo de agregador no válido: {e}
+msg_at_most_dishes_at_a	Como máximo {GUEST_ORDER_MAX_ITEMS} platos a la vez
+msg_no_owner_on_books	No hay Dueño en los libros
+msg_that_dish_is_not_on	Ese plato no está en el menú para clientes — no se añadió nada
+msg_type_a_message_first	Escriba primero un mensaje
+msg_channel_must_be_sms_or	El canal debe ser sms o whatsapp
+msg_is_not_a_quantity	"{value}" no es una cantidad
+msg_must_be_more_than_0	"{value}" debe ser mayor que 0
+msg_write_as_item_quantity_e	Escriba "{part}" como Artículo=cantidad, p. ej. Arroz=0.2
+msg_reorder_level_can_t_be	El nivel de reposición no puede ser negativo
+msg_missing_kot_id	Falta el id del KOT
+msg_unknown_kot	KOT desconocido: {id}
+msg_use_numbers_like_1_to	Use números como 1 a 20
+msg_add_at_most_200_tables	Añada como máximo 200 mesas a la vez
+msg_stock_move_missing_id	falta el id de stock.move
+msg_stock_ran_out_while_charging	Se agotaron las existencias al cobrar {product_id}
+msg_read	Leer {path}: {e}
+msg_write	Escribir {path}: {e}
+msg_only_the_owner_can_export	Solo el Dueño puede exportar la tienda como plantilla
+msg_is_not_empty	{path} no está vacío
+msg_scheme_names_an_item_that	El plan {scheme} menciona un artículo que ya no está en el menú
+msg_no_usable_template_json_in	No hay ningún template.json utilizable en {path}: {e}
+msg_tax_rate_must_be_between_2	Tipo de impuesto {name}: debe estar entre 0% y 100%
+msg_recipe_names_not_in_this	{dish}: la receta menciona {item} — no está en esta plantilla
+msg_scheme_no_item_named	Plan {scheme}: no hay ningún artículo llamado {name}
+msg_shop_logo	Logotipo de la tienda: {e}
+msg_unknown_staff_role	Rol de personal desconocido '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip desconocido '{other}' en shop_defaults.json
+msg_write_thumb	Escribir miniatura: {e}
+msg_type_the_amount_first	Escriba primero el importe
+msg_only_one_way_can_be	Solo una forma puede quedar en blanco (se lleva el resto)
+msg_each_way_needs_an_amount	Cada forma necesita un importe mayor que cero
+msg_the_other_ways_already_cover	Las otras formas ya cubren el importe — quite la que está en blanco
+msg_the_ways_add_up_to	Las formas suman {:.2}, no {:.2}
 msg_no_table_named	No hay ninguna mesa llamada «{name}»
 msg_cancelled_no_slip	Se anuló {item} — aparece en la pantalla Cocina; la autoimpresión de KOT está apagada, así que no hay ticket de anulación
 msg_cancelled_slip	Se anuló {item} — la cocina recibe un ticket de anulación

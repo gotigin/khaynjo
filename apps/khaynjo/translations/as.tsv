@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — পাকঘৰৰ টিকটৰ
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid}ৰ বাবে CUPS raw কিউ লাগে বা host:9100 ব্যৱহাৰ কৰক
 msg_set_your_price_then_add	{name} — আপোনাৰ দাম ছেট কৰক, তাৰ পিছত «বস্তু যোগ কৰক»
 msg_did_not_take_the_whole	{what}-এ গোটেই টিকটখন গ্ৰহণ নকৰিলে
+msg_empty_file	খালী ফাইল
+msg_unknown_guest_list	অজ্ঞাত অতিথি তালিকা “{other}”
+msg_party_not_found	পাৰ্টি পোৱা নগ'ল
+msg_unknown_menu_template	অজ্ঞাত মেনু টেমপ্লেট “{template_id}”
+msg_csv_must_be_utf_8	CSV UTF-8 পাঠ হ'ব লাগিব
+msg_unknown_bank_movement	অজ্ঞাত বেংক লেনদেন
+msg_branch_not_found	শাখা পোৱা নগ'ল
+msg_only_owner_or_admin_can	কেৱল «মালিক» বা «এডমিন»এ ইতিহাস মচিব পাৰে
+msg_that_item_is_no_longer	সেই বস্তুটো এতিয়া «বস্তু»ত নাই
+msg_private_code_must_be_digits	ব্যক্তিগত ক'ড {PRIVATE_CODE_LEN}টা অংকৰ হ'ব লাগিব
+msg_private_code_must_be_digits_2	ব্যক্তিগত ক'ডত কেৱল অংক থাকিব লাগিব
+msg_unsupported_catalogue_index_schema_want	কেটালগ সূচীৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	কেটালগ মেনিফেষ্টৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	কেটালগ মেনিফেষ্টত id নাই
+msg_catalogue_manifest_missing_title	কেটালগ মেনিফেষ্টত শিৰোনাম নাই
+msg_template_id_required	টেমপ্লেট id লাগিব
+msg_unsafe_catalogue_path	অসুৰক্ষিত কেটালগ পথ “{rel}”
+msg_download_state	ডাউনলোডৰ অৱস্থা: {e}
+msg_checksum_mismatch	চেকছাম নিমিলে: {rel}
+msg_unsupported_items_index_schema_want	বস্তু সূচীৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
+msg_shelf_packs_are_public_only	শেলফ পেক কেৱল ৰাজহুৱা
+msg_stub_template	অস্থায়ী টেমপ্লেট: {e}
+msg_catalogue_manifest_missing_template	কেটালগ মেনিফেষ্টত টেমপ্লেট নাই
+msg_template_checksum_mismatch	টেমপ্লেটৰ চেকছাম নিমিলে
+msg_no_template_json_in	{path}ত template.json নাই
+msg_currency_scale_overflow	মুদ্ৰাৰ স্কেল সীমা পাৰ হ'ল
+msg_amount_overflow	পৰিমাণ সীমা পাৰ হ'ল
+msg_money_overflow	ধনৰ অংক সীমা পাৰ হ'ল
+msg_bad_modifier_price_for	“{name}”ৰ বিকল্পৰ দাম ভুল
+msg_modifier_price_cannot_be_negative	বিকল্পৰ দাম ঋণাত্মক হ'ব নোৱাৰে
+msg_option_group_needs_a_name	বিকল্প গোটৰ এটা নাম লাগে (যেনে Size*: Small=199 বা Toppings+3: …)
+msg_bad_max_after_in_use	“{raw}”ত + ৰ পিছৰ সৰ্বাধিক সংখ্যা ভুল — Toppings+3: ব্যৱহাৰ কৰক
+msg_add_on_max_is_at	এড-অনৰ সৰ্বাধিক সংখ্যা বেছি হ'লে 20
+msg_bad_schedule_price_in	“{part}”ত সময়সূচীৰ দাম ভুল
+msg_schedule_price_cannot_be_negative	সময়সূচীৰ দাম ঋণাত্মক হ'ব নোৱাৰে
+msg_schedule_window_needs_a_time	সময়সূচীৰ খিৰিকীৰ বাবে সময়ৰ পৰিসৰ লাগে
+msg_schedule_needs_hh_mm_hh	“{part}”ত সময়সূচীৰ বাবে HH:MM-HH:MM লাগে
+msg_time_range_needs_hh_mm	সময়ৰ পৰিসৰৰ বাবে HH:MM-HH:MM লাগে, পোৱা গ'ল “{s}”
+msg_bad_time_want_hh_mm	ভুল সময় “{s}” (লাগে HH:MM)
+msg_bad_day	ভুল দিন “{a}”
+msg_not_a_branch_snapshot	শাখাৰ স্নেপশ্বট নহয়: {e}
+msg_not_a_plain_http_s	সাধাৰণ http(s) ঠিকনা নহয়
+msg_a_development_build_talks_only	ডেভেলপমেণ্ট বিল্ডে কেৱল এই মেচিন বা LANৰ সৈতে কথা পাতে, {host}ৰ সৈতে নহয়
+msg_a_release_build_talks_to	ৰিলিজ বিল্ডে কেৱল https ৰে প্ৰডাকচনৰ সৈতে কথা পাতে
+msg_a_release_build_never_talks	ৰিলিজ বিল্ডে কেতিয়াও স্থানীয় বা LAN ঠিকনাৰ সৈতে কথা নাপাতে ({host})
+msg_type_a_range_like_d1	D1-D20 ৰ দৰে এটা পৰিসৰ লিখক
+msg_quantity_required	পৰিমাণ লাগিব
+msg_quantity_must_be_a_number	পৰিমাণ এটা সংখ্যা হ'ব লাগিব
+msg_amount_required	টকাৰ অংক লাগিব
+msg_invalid_amount	অবৈধ অংক
+msg_too_many_decimal_places	দশমিকৰ পিছত অতি বেছি অংক
+msg_invalid_percent	অবৈধ শতাংশ
+msg_percent_must_be_between_0	শতাংশ 0 আৰু 100 ৰ ভিতৰত হ'ব লাগিব
+msg_this_template_is_for_not	এই টেমপ্লেট {app}ৰ বাবে, Khaynjoৰ বাবে নহয়
+msg_this_template_needs_a_newer	এই টেমপ্লেটৰ বাবে নতুন Khaynjo লাগে — প্ৰথমে এপটো আপডেট কৰক
+msg_windows_did_not_allow_it	Windowsএ অনুমতি নিদিলে (এডমিনৰ অনুৰোধ নাকচ কৰা হ'ল)
+msg_the_firewall_rule_was_not	ফায়াৰৱালৰ নিয়ম যোগ নহ'ল — এই কম্পিউটাৰৰ এডমিন একাউণ্ট চলোৱা জনক সোধক
+msg_no_admin_prompt_on_this	এই কম্পিউটাৰত এডমিনৰ অনুৰোধ নাই (pkexec: {e}) — ইয়াৰ ফায়াৰৱালত TCP {DEFAULT_PORT} আৰু UDP {DISCOVERY_PORT} খোলক
+msg_the_firewall_still_blocks_tcp	ফায়াৰৱালে এতিয়াও TCP {DEFAULT_PORT} বন্ধ কৰি ৰাখিছে — ফায়াৰৱালৰ ছেটিংছত ইয়াক খোলক
+msg_could_not_free_port_for	এই দোকানৰ বাবে পৰ্ট {DEFAULT_PORT} খালী কৰিব পৰা নগ'ল — এপটো পুনৰ আৰম্ভ কৰক
+msg_shop_lan_is_starting_tap	দোকানৰ LAN আৰম্ভ হৈ আছে — «অতিৰিক্ত টিল অনুমতি দিয়ক» পুনৰ টিপক
+msg_port_is_busy_close_the	পৰ্ট {DEFAULT_PORT} ব্যস্ত — এই কম্পিউটাৰৰ আনটো দোকান এপ বন্ধ কৰক, তাৰ পিছত «অতিৰিক্ত টিল অনুমতি দিয়ক» পুনৰ টিপক ({e})
+msg_every_sent_dish_is_skipped	পঠোৱা সকলো ব্যঞ্জন এৰি দিয়া হৈছে — পুনৰ ছপা কৰিবলগীয়াবোৰত «ছপাত» টিপক
+msg_missing_kot_id_send_a	KOT id নাই — প্ৰথমে এখন KOT পঠিয়াওক, তাৰ পিছত পুনৰ ছপা কৰক
+msg_kot_has_no_dishes_to	KOT {kot_no}ত ছপা কৰিবলৈ কোনো ব্যঞ্জন নাই
+msg_not_allowed_to_reprint_kitchen	ৰন্ধনশালালৈ পুনৰ ছপা কৰাৰ অনুমতি নাই: {name}
+msg_no_cancelled_dishes_on_this	এই অৰ্ডাৰত বাতিল কৰা কোনো ব্যঞ্জন নাই
+msg_not_allowed_to_print_kitchen	ৰন্ধনশালালৈ ছপা কৰাৰ অনুমতি নাই: {name}
+msg_connection_closed_before_the_request	অনুৰোধ সম্পূৰ্ণ হোৱাৰ আগতেই সংযোগ বন্ধ হ'ল
+msg_customer_not_found_pick_an	গ্ৰাহক পোৱা নগ'ল — এটা থকা পাৰ্টি বাছক
+msg_customer_required	গ্ৰাহক লাগিব
+msg_bad_pay_method	ভুল পৰিশোধ পদ্ধতি
+msg_table_not_found_2	টেবুল পোৱা নগ'ল
+msg_needs_a_customer	{what}ৰ বাবে এজন গ্ৰাহক লাগে
+msg_multi_tender_sale_must_use	কেইবাটাও পদ্ধতিৰে পৰিশোধ কৰা বিক্ৰীত ভগোৱা পৰিশোধ পদ্ধতি ব্যৱহাৰ কৰিব লাগিব
+msg_amount_does_not_fit_in	অংক {value} 64-বিট পূৰ্ণসংখ্যাত নধৰে (সীমা পাৰ)
+msg_expected_a_whole_number_got	পূৰ্ণসংখ্যা লাগিছিল, পোৱা গ'ল {value}
+msg_could_not_build_bill_image	বিলৰ ছবি বনাব পৰা নগ'ল
+msg_these_books_were_written_by	এই বহীবোৰ নতুন Khaynjoএ লিখিছে (স্কিমা {from})। খুলিবলৈ সেই সংস্কৰণ ইনষ্টল কৰক — এই বিল্ডে কেৱল স্কিমা {SCHEMA_VERSION} আৰু তাতকৈ পুৰণিবোৰ খোলে। আপোনাৰ ফাইল সলনি কৰা হোৱা নাই।
+msg_could_not_check_the_books	বহী পৰীক্ষা কৰিব পৰা নগ'ল: {e}
+msg_these_books_are_damaged_restore	এই বহীবোৰ নষ্ট হৈছে ({check})। ছেটিংছ → বেকআপৰ পৰা এটা বেকআপ পুনৰুদ্ধাৰ কৰক (বা এটা ভাল .sqlite3 backups ফোল্ডাৰলৈ কপি কৰক)। ফাইলটো আপগ্ৰেড কৰা হোৱা নাই।
+msg_owner_pin_is_already_set	মালিকৰ PIN ইতিমধ্যে ছেট কৰা আছে
+msg_pin_must_be_4_12	PIN 4–12টা অংকৰ হ'ব লাগিব
+msg_owner_account_missing	মালিকৰ একাউণ্ট নাই
+msg_no_pin_reset_is_pending	কোনো PIN ৰিছেট বাকী নাই
+msg_choose_a_pin_other_than	0000 ৰ বাহিৰে আন এটা PIN বাছক
+msg_pairing_code_missing	যোৰ কৰাৰ ক'ড নাই
+msg_server_address_required	চাৰ্ভাৰৰ ঠিকনা লাগিব
+msg_server_id_missing	চাৰ্ভাৰ id নাই
+msg_opening_credit_is_only_during	আৰম্ভণিৰ বাকী কেৱল ছেটআপৰ সময়তহে দিব পাৰি
+msg_only_the_owner_can_seed	কেৱল «মালিক»এ আৰম্ভণিৰ বাকী দিব পাৰে
+msg_opening_balance_must_be_0	আৰম্ভণিৰ বেলেঞ্চ > 0 হ'ব লাগিব
+msg_table_name_required	টেবুলৰ নাম লাগিব
+msg_a_table_named_already_exists	{name} নামৰ টেবুল ইতিমধ্যে আছে
+msg_this_table_has_an_open	এই টেবুলত খোলা অৰ্ডাৰ আছে — প্ৰথমে বিল কৰক, স্থানান্তৰ কৰক বা খালী কৰক
+msg_product_not_found	সামগ্ৰী পোৱা নগ'ল
+msg_no_printer_for_that_place	সেই ঠাইৰ বাবে প্ৰিণ্টাৰ নাই — দোকানৰ ডিভাইচত এটা নিৰ্ধাৰণ কৰক
+msg_kitchen_no_station_does_not	ৰন্ধনশালা (ষ্টেচন নোহোৱা) ছপা নকৰে
+msg_enter_at_least_one_payment	অন্ততঃ এটা পৰিশোধৰ অংক দিয়ক
+msg_do_not_nest_mixed_pay	মিশ্ৰ পৰিশোধৰ ভিতৰত মিশ্ৰ পৰিশোধ নিদিব
+msg_use_cash_upi_card_and	নগদ, UPI, কাৰ্ড আৰু/বা বাকী ব্যৱহাৰ কৰক
+msg_each_tender_can_appear_only	প্ৰতিটো পৰিশোধ পদ্ধতি এবাৰহে থাকিব পাৰে
+msg_pick_a_customer_for_the	«বাকী» অংশৰ বাবে এজন গ্ৰাহক বাছক
+msg_payment_parts_must_equal_bill	পৰিশোধৰ অংশবোৰ ({sum}) বিলৰ ({charged}) সমান হ'ব লাগিব
+msg_a_0_bill_needs_one	₹0 বিলৰ বাবে ₹0 ত এটা পৰিশোধ পদ্ধতি লাগে
+msg_each_payment_amount_must_be	প্ৰতিটো পৰিশোধৰ অংক > 0 হ'ব লাগিব
+msg_expense_must_be_0	খৰচ > 0 হ'ব লাগিব
+msg_not_allowed_to_log_expenses	খৰচ লিখাৰ অনুমতি নাই
+msg_say_how_the_expense_was	খৰচ কেনেকৈ পৰিশোধ কৰা হ'ল কওক
+msg_payment_parts_must_equal_the	পৰিশোধৰ অংশবোৰ ({sum}) খৰচৰ ({amount_paise}) সমান হ'ব লাগিব
+msg_each_part_must_be_0	প্ৰতিটো অংশ > 0 হ'ব লাগিব, নগদ, বেংক, UPI/rail বা কাৰ্ডেৰে পৰিশোধ কৰা
+msg_amount_must_be_0	অংক > 0 হ'ব লাগিব
+msg_not_allowed_to_post_bank	বেংক লেনদেন লিখাৰ অনুমতি নাই
+msg_bank_movement_not_found	বেংক লেনদেন পোৱা নগ'ল
+msg_unknown_language	অজ্ঞাত ভাষা
+msg_unknown_country_code	অজ্ঞাত দেশ ক'ড “{code}”
+msg_tax_rate_name_required	কৰৰ হাৰৰ নাম লাগিব
+msg_tax_rate_must_be_between	কৰৰ হাৰ 0% আৰু 100% ৰ ভিতৰত হ'ব লাগিব
+msg_tax_rate_not_found	কৰৰ হাৰ পোৱা নগ'ল
+msg_no_tax_rate_named_type	“{typed}” নামৰ কোনো কৰৰ হাৰ নাই — এটা নাম বা শতাংশ লিখক
+msg_tax_must_be_between_0	কৰ % 0 আৰু 100 ৰ ভিতৰত হ'ব লাগিব
+msg_only_the_owner_can_change	কেৱল «মালিক»এ অতিৰিক্ত টিল সলনি কৰিব পাৰে
+msg_only_the_owner_can_change_2	কেৱল «মালিক»এ শূন্য মূল্যৰ বিক্ৰী সলনি কৰিব পাৰে
+msg_period_must_be_1_90	সময়সীমা 1–90 দিন হ'ব লাগিব
+msg_show_between_1_and_100	1 ৰ পৰা 100টা বস্তু দেখুৱাওক
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png বা webp ব্যৱহাৰ কৰক (WebP হিচাপে সাঁচি থোৱা হয়)
+msg_business_name_required	ব্যৱসায়ৰ নাম লাগিব
+msg_active_branch_missing	সক্ৰিয় শাখা নাই
+msg_branch_name_required	শাখাৰ নাম লাগিব
+msg_branch_name_already_used	শাখাৰ নাম ইতিমধ্যে ব্যৱহৃত
+msg_category_not_found	শ্ৰেণী পোৱা নগ'ল
+msg_category_name_required	শ্ৰেণীৰ নাম লাগিব
+msg_station_name_required	ষ্টেচনৰ নাম লাগিব
+msg_a_kitchen_station_named_already	{name} নামৰ ৰন্ধনশালা ষ্টেচন ইতিমধ্যে আছে
+msg_station_required	ষ্টেচন লাগিব
+msg_stock_change_must_not_be	ষ্টকৰ সলনি শূন্য হ'ব নোৱাৰে
+msg_not_enough_stock_for_on	{item}ৰ বাবে যথেষ্ট ষ্টক নাই: হাতত {on_hand}
+msg_purchase_needs_at_least_one	ক্ৰয়ত অন্ততঃ এটা বস্তু লাগে
+msg_on_account_purchase_needs_a	বাকীত ক্ৰয়ৰ বাবে যোগানধৰা পাৰ্টি লাগে
+msg_supplier_party_not_found	যোগানধৰা পাৰ্টি পোৱা নগ'ল
+msg_purchase_quantity_must_be_0	ক্ৰয়ৰ পৰিমাণ > 0 হ'ব লাগিব
+msg_unit_cost_cannot_be_negative	এককৰ দাম ঋণাত্মক হ'ব নোৱাৰে
+msg_product_not_found_2	সামগ্ৰী পোৱা নগ'ল: {product_id}
+msg_type_delete_cloud_to_wipe	ক্লাউড বেকআপো মচিবলৈ DELETE CLOUD টাইপ কৰক
+msg_snapshot_has_no_branch_id	স্নেপশ্বটত শাখাৰ id নাই
+msg_that_snapshot_is_from_this	সেই স্নেপশ্বট এই ডিভাইচৰ নিজৰ শাখাৰ
+msg_type_the_variants_e_g	প্ৰকাৰবোৰ লিখক, যেনে Half=120, Full=200
+msg_note_text_required	টোকাৰ পাঠ লাগিব
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png বা webp ব্যৱহাৰ কৰক
+msg_use_pdf_or_txt	pdf বা txt ব্যৱহাৰ কৰক
+msg_unknown_attachment_entity	অজ্ঞাত সংলগ্নৰ সত্তা
+msg_no_file_on_this_attachment	এই সংলগ্নত কোনো ফাইল নাই
+msg_credit_limit_exceeded_outstanding_limit	বাকীৰ সীমা পাৰ হ'ল: বাকী {owed} / সীমা {limit} (paise)
+msg_not_enough_stock_for_on_2	{item}ৰ বাবে যথেষ্ট ষ্টক নাই: হাতত {on_hand}, বিলত {qty}
+msg_voucher_balance_changed_clear_redeem	ভাউচাৰৰ বেলেঞ্চ সলনি হ'ল — ৰিডিম মচি পুনৰ চেষ্টা কৰক
+msg_split_parts_must_equal_bill	ভগোৱা অংশবোৰ ({sum}) বিলৰ ({total_paise}) সমান হ'ব লাগিব
+msg_amend_reason_required	সংশোধনৰ কাৰণ লাগিব
+msg_only_completed_sales_can_be	কেৱল সম্পূৰ্ণ বিক্ৰীহে সংশোধন কৰিব পাৰি
+msg_sale_not_found_or_not	বিক্ৰী পোৱা নগ'ল বা সংশোধন কৰিব নোৱাৰি
+msg_not_allowed_to_void	বাতিল কৰাৰ অনুমতি নাই
+msg_void_reason_required	বাতিলৰ কাৰণ লাগিব
+msg_sale_not_found_or_already	বিক্ৰী পোৱা নগ'ল বা ইতিমধ্যে বাতিল
+msg_not_allowed_to_undo	আনডু কৰাৰ অনুমতি নাই
+msg_sale_already_voided	বিক্ৰী ইতিমধ্যে বাতিল
+msg_too_late_to_undo_void	আনডু কৰিবলৈ পলম হ'ল — ইয়াৰ সলনি «দিন বহী»ৰ পৰা বিক্ৰী বাতিল কৰক
+msg_only_the_seller_can_undo	কেৱল বিক্ৰেতাইহে এই বিক্ৰী আনডু কৰিব পাৰে
+msg_not_allowed_to_refund	টকা ঘূৰাই দিয়াৰ অনুমতি নাই
+msg_refund_reason_required	ঘূৰাই দিয়াৰ কাৰণ লাগিব
+msg_sale_not_found_or_not_2	বিক্ৰী পোৱা নগ'ল বা ঘূৰাই দিব নোৱাৰি
+msg_only_the_owner_can_forget	কেৱল «মালিক»এ যোৰ কৰা ডিভাইচ পাহৰিব পাৰে
+msg_only_the_owner_can_change_3	কেৱল «মালিক»এ যোৰ কৰাৰ ক'ড সলনি কৰিব পাৰে
+msg_the_two_pins_do_not	দুয়োটা PIN নিমিলে
+msg_emergency_pin_must_be_4	জৰুৰীকালীন PIN 4–12টা অংকৰ হ'ব লাগিব
+msg_choose_a_pin_that_is	এনে এটা PIN বাছক যিটো কাৰো আনলক PIN নহয় (আপোনাৰো নহয়)
+msg_choose_a_pin_that_is_2	এনে এটা PIN বাছক যিটো কাৰো লগইন পাছৱৰ্ড নহয়
+msg_emergency_server_login_needs_a	জৰুৰীকালীন চাৰ্ভাৰ লগইনৰ বাবে ইউজাৰনেম বা ইমেইল লাগে
+msg_the_two_passwords_do_not	দুয়োটা পাছৱৰ্ড নিমিলে
+msg_emergency_server_password_must_be	জৰুৰীকালীন চাৰ্ভাৰ পাছৱৰ্ড অন্ততঃ 6টা আখৰৰ হ'ব লাগিব
+msg_choose_a_password_that_is	এনে এটা পাছৱৰ্ড বাছক যিটো কাৰো লগইন পাছৱৰ্ড নহয়
+msg_choose_a_password_that_is_2	এনে এটা পাছৱৰ্ড বাছক যিটো কাৰো আনলক PIN নহয়
+msg_choose_a_username_that_is	এনে এটা ইউজাৰনেম বাছক যিটো কাৰো কৰ্মচাৰী লগইন নহয়
+msg_choose_a_username_that_is_2	এনে এটা ইউজাৰনেম বাছক যিটো আপোনাৰ সাধাৰণ ক্লাউড ইমেইল নহয়
+msg_pick_staff_not_owner_for	এই আনলক পথৰ বাবে «মালিক» নহয়, «কৰ্মচাৰী» বাছক
+msg_owner_admin_or_manager_pin	এইটো অনুমোদন কৰিবলৈ «মালিক», «এডমিন» বা «মেনেজাৰ»ৰ PIN লাগিব
+msg_that_pin_is_not_an	সেই PIN «মালিক», «এডমিন» বা «মেনেজাৰ»ৰ PIN নহয়
+msg_could_not_allocate_a_free	খালী ইউজাৰনেম দিব পৰা নগ'ল
+msg_staff_name_required	কৰ্মচাৰীৰ নাম লাগিব
+msg_username_required	ইউজাৰনেম লাগিব
+msg_username_is_already_used_pick	ইউজাৰনেম “{login_id}” ইতিমধ্যে ব্যৱহৃত — আন এটা বাছক
+msg_not_allowed_to_manage_team	দল পৰিচালনাৰ অনুমতি নাই
+msg_cannot_create_or_assign_owner	এইদৰে «মালিক» সৃষ্টি বা নিযুক্ত কৰিব নোৱাৰি
+msg_cannot_give_a_job_above	নিজৰতকৈ ওপৰৰ পদ দিব নোৱাৰি
+msg_cannot_grant_screens_you_do	আপোনাৰ নথকা স্ক্ৰীণ দিব নোৱাৰি
+msg_cannot_grant_rights_you_do	আপোনাৰ নথকা অধিকাৰ দিব নোৱাৰি
+msg_cannot_change_owner_this_way	এইদৰে «মালিক» সলনি কৰিব নোৱাৰি
+msg_only_the_owner_can_change_4	আপোনাৰ পদতকৈ ওপৰৰ কাৰোবাক কেৱল «মালিক»এহে সলনি কৰিব পাৰে
+msg_staff_not_found	কৰ্মচাৰী পোৱা নগ'ল
+msg_cannot_change_owner_permissions_this	এইদৰে «মালিক»ৰ অনুমতি সলনি কৰিব নোৱাৰি
+msg_staff_not_found_or_is	কৰ্মচাৰী পোৱা নগ'ল বা তেওঁ «মালিক»
+msg_cannot_change_owner_login_this	এইদৰে «মালিক»ৰ লগইন সলনি কৰিব নোৱাৰি
+msg_password_must_be_at_least	পাছৱৰ্ড অন্ততঃ 4টা আখৰৰ হ'ব লাগিব
+msg_only_the_user_can_change	কেৱল ব্যৱহাৰকাৰীয়েহে নিজৰ পাছৱৰ্ড সলনি কৰিব পাৰে
+msg_only_you_can_change_your	কেৱল আপুনিহে নিজৰ PIN সলনি কৰিব পাৰে
+msg_only_they_can_change_their	কেৱল তেওঁলোকেহে নিজৰ PIN সলনি কৰিব পাৰে
+msg_cannot_deactivate_yourself	নিজকে নিষ্ক্ৰিয় কৰিব নোৱাৰি
+msg_table_is_already_in_use	টেবুলটো ইতিমধ্যে ব্যৱহাৰত আছে
+msg_table_is_not_running	টেবুলটো চলি থকা নাই
+msg_this_table_has_an_open_2	এই টেবুলত খোলা বিল আছে — প্ৰথমে পৰিশোধ লিখক, তাৰ পিছত ই খালী হ'ব
+msg_not_allowed_for_kitchen	ৰন্ধনশালাৰ বাবে অনুমতি নাই
+msg_ticket_already_finished	টিকট ইতিমধ্যে শেষ হৈছে
+msg_only_a_finished_ticket_can	কেৱল শেষ হোৱা টিকটহে ঘূৰাই আনিব পাৰি
+msg_that_ticket_is_too_old	সেই টিকট ঘূৰাই আনিবলৈ অতি পুৰণি
+msg_cannot_recall_this_ticket	এই টিকট ঘূৰাই আনিব নোৱাৰি
+msg_scheme_name_required	আঁচনিৰ নাম লাগিব
+msg_party_name_required	পাৰ্টিৰ নাম লাগিব
+msg_has_a_debtor_advance_balance	{name}ৰ ধাৰ/অগ্ৰিমৰ বেলেঞ্চ আছে — মচাৰ আগতে নিষ্পত্তি কৰক বা ৰাইট অফ কৰক
+msg_has_a_creditor_ap_balance	{name}ৰ পাওনাদাৰ (AP) বেলেঞ্চ আছে — মচাৰ আগতে পৰিশোধ কৰক বা ৰাইট অফ কৰক
+msg_not_allowed_to_collect_credit	বাকী আদায়ৰ অনুমতি নাই
+msg_use_cash_upi_rail_or	নগদ, UPI/rail বা কাৰ্ড ব্যৱহাৰ কৰক
+msg_only_owner_manager_can_write	কেৱল «মালিক»/«মেনেজাৰ»এ বাকী ৰাইট অফ কৰিব পাৰে
+msg_nothing_to_write_off_balance	ৰাইট অফ কৰিবলৈ একো নাই — বেলেঞ্চ ইতিমধ্যে পৰিষ্কাৰ
+msg_write_off_needs_a_reason	ৰাইট অফৰ বাবে কাৰণ লাগে
+msg_nothing_payable_for_this_party	এই পাৰ্টিক দিবলগীয়া একো নাই
+msg_only_owner_manager_can_write_2	কেৱল «মালিক»/«মেনেজাৰ»এ দিবলগীয়া ৰাইট অফ কৰিব পাৰে
+msg_nothing_to_write_off	ৰাইট অফ কৰিবলৈ একো নাই
+msg_only_the_owner_can_change_5	পিকাৰত কোনবোৰ একক দেখা যাব সেয়া কেৱল «মালিক»এ সলনি কৰিব পাৰে
+msg_unknown_unit	অজ্ঞাত একক “{code}”
+msg_unit_code_and_name_required	এককৰ ক'ড আৰু নাম লাগিব
+msg_is_a_currency_not_a	“{code}” এটা মুদ্ৰা, জোখৰ একক নহয় — ধন কেতিয়াও ওজন বা দৈৰ্ঘ্যৰ দৰে ৰূপান্তৰ নহয়
+msg_need_two_different_unit_codes	দুটা বেলেগ এককৰ ক'ড লাগিব
+msg_conversion_factor_must_be_0	ৰূপান্তৰ গুণক > 0 হ'ব লাগিব
+msg_unit_does_not_exist_add	একক “{code}” নাই — প্ৰথমে এককটো যোগ কৰক
+msg_is_a_standard_unit_its	“{from_code}” এটা মানক একক — ইয়াৰ ৰূপান্তৰ নিৰ্দিষ্ট আৰু স্বয়ংক্ৰিয়। ইয়াৰ সলনি আনটো একক সংজ্ঞায়িত কৰক (যেনে 1 বস্তা = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a})ক {to_code} ({b})ৰ সৈতে সংযোগ কৰিব নোৱাৰি — বেলেগ প্ৰকাৰৰ জোখ
+msg_that_would_make_a_loop	তেনে কৰিলে এটা চক্ৰ হ'ব — “{to_code}” ইতিমধ্যে “{from_code}”লৈ ঘূৰি যায়
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family})ক {to_code} ({to_family})লৈ ৰূপান্তৰ কৰিব নোৱাৰি — বেলেগ প্ৰকাৰৰ জোখ
+msg_converted_quantity_is_too_large	ৰূপান্তৰিত পৰিমাণ অতি ডাঙৰ
+msg_could_not_write_the_backup	{path}লৈ বেকআপ লিখিব পৰা নগ'ল: {e}
+msg_could_not_copy_the_backup	{path}লৈ বেকআপ কপি কৰিব পৰা নগ'ল: {e}
+msg_no_backup_at	{path}ত কোনো বেকআপ নাই
+msg_could_not_restore_the_books	পুনৰুদ্ধাৰ কৰিব পৰা নগ'ল — বহীবোৰ ব্যস্ত আছিল; পুনৰ চেষ্টা কৰক
+msg_not_enough_stock_for_on_3	{name}ৰ বাবে যথেষ্ট ষ্টক নাই: হাতত {on_hand}, সংশোধনত লাগে {qty}
+msg_is_damaged_pick_another_backup	{file} নষ্ট হৈছে ({check}) — আন এটা বেকআপ বাছক
+msg_is_another_app_s_backup	{file} আন এটা এপৰ বেকআপ, এই বহীৰ নহয়
+msg_was_made_by_a_newer	{file} নতুন Khaynjoএ বনাইছে (স্কিমা {n}); এই বিল্ডে স্কিমা {SCHEMA_VERSION} লৈকে খোলে
+msg_bad_counter_draft	ভুল কাউণ্টাৰ খচৰা: {e}
+msg_no_open_counter_draft_with	সেই id ৰ কোনো খোলা কাউণ্টাৰ খচৰা নাই
+msg_nothing_to_park_add_items	ৰাখিবলৈ একো নাই — কাৰ্টত বস্তু যোগ কৰক
+msg_that_counter_draft_is_no	সেই কাউণ্টাৰ খচৰা এতিয়া খোলা নাই
+msg_waitlist_entry_not_found_or	ৱেইটলিষ্টৰ প্ৰৱিষ্টি পোৱা নগ'ল বা ইতিমধ্যে বহুওৱা হৈছে
+msg_waitlist_entry_not_found	ৱেইটলিষ্টৰ প্ৰৱিষ্টি পোৱা নগ'ল
+msg_only_unsent_lines_can_change	কেৱল নপঠোৱা শাৰীবোৰৰহে ৰন্ধনশালা সলনি কৰিব পাৰি
+msg_no_open_order_on_that	সেই টেবুলত কোনো খোলা অৰ্ডাৰ নাই
+msg_no_open_bill	কোনো খোলা বিল নাই
+msg_need_at_least_as_many	সমানে ভগাবলৈ অন্ততঃ অতিথিৰ সমান সংখ্যক বস্তু লাগে
+msg_assign_seat_numbers_on_at	প্ৰথমে অন্ততঃ দুটা বস্তুৰ গোটত আসন নম্বৰ দিয়ক
+msg_no_items_in_that_category	সেই শ্ৰেণীত কোনো বস্তু নাই
+msg_price_cannot_be_negative	দাম ঋণাত্মক হ'ব নোৱাৰে
+msg_give_a_percent_or_a	এটা শতাংশ বা নিৰ্দিষ্ট অংক দিয়ক
+msg_top_up_must_be_positive	টপ-আপ ধনাত্মক হ'ব লাগিব
+msg_spend_must_be_positive	খৰচ ধনাত্মক হ'ব লাগিব
+msg_wallet_has_only	ৱালেটত মাত্ৰ {amount} আছে
+msg_voucher_code_required	ভাউচাৰ ক'ড লাগিব
+msg_voucher_amount_must_be_positive	ভাউচাৰৰ অংক ধনাত্মক হ'ব লাগিব
+msg_voucher_not_found	ভাউচাৰ পোৱা নগ'ল
+msg_wrong_pin	ভুল PIN
+msg_is_already_clocked_in	{name}এ ইতিমধ্যে হাজিৰা দিছে
+msg_is_not_clocked_in	{name}এ হাজিৰা দিয়া নাই
+msg_add_at_least_one_line	অন্ততঃ এটা শাৰী যোগ কৰক
+msg_purchase_order_not_found	ক্ৰয় অৰ্ডাৰ পোৱা নগ'ল
+msg_po_already_received_or_cancelled	ক্ৰয় অৰ্ডাৰ ইতিমধ্যে লোৱা হৈছে বা বাতিল হৈছে
+msg_unknown_product	অজ্ঞাত সামগ্ৰী {pid}
+msg_no_lines_to_transfer	স্থানান্তৰ কৰিবলৈ কোনো শাৰী নাই
+msg_bad_transfer_file	ভুল স্থানান্তৰ ফাইল: {e}
+msg_bad_aggregator_file	ভুল এগ্ৰিগেটৰ ফাইল: {e}
+msg_at_most_dishes_at_a	এবাৰত বেছি হ'লে {GUEST_ORDER_MAX_ITEMS}টা ব্যঞ্জন
+msg_no_owner_on_books	বহীত কোনো মালিক নাই
+msg_that_dish_is_not_on	সেই ব্যঞ্জন অতিথিৰ মেনুত নাই — একো যোগ কৰা নহ'ল
+msg_type_a_message_first	প্ৰথমে এটা বাৰ্তা লিখক
+msg_channel_must_be_sms_or	চেনেল sms বা whatsapp হ'ব লাগিব
+msg_is_not_a_quantity	“{value}” পৰিমাণ নহয়
+msg_must_be_more_than_0	“{value}” 0 তকৈ বেছি হ'ব লাগিব
+msg_write_as_item_quantity_e	“{part}”ক বস্তু=পৰিমাণ হিচাপে লিখক, যেনে Rice=0.2
+msg_reorder_level_can_t_be	পুনৰ অৰ্ডাৰৰ স্তৰ ঋণাত্মক হ'ব নোৱাৰে
+msg_missing_kot_id	KOT id নাই
+msg_unknown_kot	অজ্ঞাত KOT: {id}
+msg_use_numbers_like_1_to	1 ৰ পৰা 20 ৰ দৰে সংখ্যা ব্যৱহাৰ কৰক
+msg_add_at_most_200_tables	এবাৰত বেছি হ'লে 200খন টেবুল যোগ কৰক
+msg_stock_move_missing_id	stock.move ত id নাই
+msg_stock_ran_out_while_charging	{product_id}ৰ দাম লওঁতে ষ্টক শেষ হ'ল
+msg_read	পঢ়া {path}: {e}
+msg_write	লিখা {path}: {e}
+msg_only_the_owner_can_export	কেৱল «মালিক»এ দোকানখন টেমপ্লেট হিচাপে এক্সপৰ্ট কৰিব পাৰে
+msg_is_not_empty	{path} খালী নহয়
+msg_scheme_names_an_item_that	আঁচনি {scheme}ত এনে এটা বস্তুৰ নাম আছে যিটো এতিয়া মেনুত নাই
+msg_no_usable_template_json_in	{path}ত ব্যৱহাৰযোগ্য template.json নাই: {e}
+msg_tax_rate_must_be_between_2	কৰৰ হাৰ {name}: 0% আৰু 100% ৰ ভিতৰত হ'ব লাগিব
+msg_recipe_names_not_in_this	{dish}: ৰেচিপিত {item}ৰ নাম আছে — এই টেমপ্লেটত নাই
+msg_scheme_no_item_named	আঁচনি {scheme}: {name} নামৰ কোনো বস্তু নাই
+msg_shop_logo	দোকানৰ লোগো: {e}
+msg_unknown_staff_role	অজ্ঞাত কৰ্মচাৰীৰ ভূমিকা “{role}”
+msg_unknown_kot_slip_in_shop	shop_defaults.json ত অজ্ঞাত kot_slip “{other}”
+msg_write_thumb	থাম্বনেইল লিখা: {e}
+msg_type_the_amount_first	প্ৰথমে অংক লিখক
+msg_only_one_way_can_be	কেৱল এটা পৰিশোধ পদ্ধতিহে খালী ৰাখিব পাৰি (ই বাকীখিনি লয়)
+msg_each_way_needs_an_amount	প্ৰতিটো পৰিশোধ পদ্ধতিত শূন্যতকৈ বেছি অংক লাগে
+msg_the_other_ways_already_cover	আন পদ্ধতিবোৰে ইতিমধ্যে অংক পূৰণ কৰিছে — খালীটো আঁতৰাওক
+msg_the_ways_add_up_to	পদ্ধতিবোৰৰ যোগফল {:.2}, {:.2} নহয়
 msg_no_table_named	“{name}” নামৰ কোনো টেবুল নাই
 msg_cancelled_no_slip	{item} বাতিল — «ৰন্ধনশালা» স্ক্ৰীণত দেখা যাব; KOT অটো-প্ৰিণ্ট অফ, সেয়ে বাতিলৰ চিলিপ নাই
 msg_cancelled_slip	{item} বাতিল — পাকঘৰলৈ বাতিলৰ চিলিপ যাব

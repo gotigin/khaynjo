@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — për fletët e kuzhinës preferoni
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} kërkon një radhë CUPS raw, ose përdorni host:9100
 msg_set_your_price_then_add	{name} — caktoni çmimin tuaj, pastaj «Shto artikull»
 msg_did_not_take_the_whole	{what} nuk e pranoi fletën e plotë
+msg_empty_file	Skedar bosh
+msg_unknown_guest_list	Listë e panjohur të ftuarish “{other}”
+msg_party_not_found	Pala nuk u gjet
+msg_unknown_menu_template	Shabllon i panjohur menuje “{template_id}”
+msg_csv_must_be_utf_8	CSV duhet të jetë tekst UTF-8
+msg_unknown_bank_movement	Lëvizje bankare e panjohur
+msg_branch_not_found	Dega nuk u gjet
+msg_only_owner_or_admin_can	Historikun mund ta fshijë vetëm Pronari ose Administratori
+msg_that_item_is_no_longer	Ky artikull nuk është më te «Artikujt»
+msg_private_code_must_be_digits	Kodi privat duhet të ketë {PRIVATE_CODE_LEN} shifra
+msg_private_code_must_be_digits_2	Kodi privat duhet të ketë vetëm shifra
+msg_unsupported_catalogue_index_schema_want	Skemë e pambështetur e indeksit të katalogut {n} (pritej {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Skemë e pambështetur e manifestit të katalogut {n} (pritej {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Manifestit të katalogut i mungon id
+msg_catalogue_manifest_missing_title	Manifestit të katalogut i mungon titulli
+msg_template_id_required	Kërkohet id e shabllonit
+msg_unsafe_catalogue_path	Shteg i pasigurt në katalog “{rel}”
+msg_download_state	gjendja e shkarkimit: {e}
+msg_checksum_mismatch	Mospërputhje e shumës së kontrollit: {rel}
+msg_unsupported_items_index_schema_want	Skemë e pambështetur e indeksit të artikujve {n} (pritej {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Paketat e raftit janë vetëm publike
+msg_stub_template	shabllon i përkohshëm: {e}
+msg_catalogue_manifest_missing_template	Manifestit të katalogut i mungon shablloni
+msg_template_checksum_mismatch	Mospërputhje e shumës së kontrollit të shabllonit
+msg_no_template_json_in	Nuk ka template.json në {path}
+msg_currency_scale_overflow	Tejkalim i shkallës së monedhës
+msg_amount_overflow	Tejkalim i shumës
+msg_money_overflow	Tejkalim i vlerës monetare
+msg_bad_modifier_price_for	Çmim i gabuar shtese për “{name}”
+msg_modifier_price_cannot_be_negative	Çmimi i shtesës nuk mund të jetë negativ
+msg_option_group_needs_a_name	Grupi i opsioneve ka nevojë për emër (p.sh. Madhësia*: E vogël=199 ose Shtesa+3: …)
+msg_bad_max_after_in_use	Maksimum i gabuar pas + te “{raw}” — përdorni Shtesa+3:
+msg_add_on_max_is_at	Maksimumi i shtesave është 20
+msg_bad_schedule_price_in	Çmim orari i gabuar te “{part}”
+msg_schedule_price_cannot_be_negative	Çmimi i orarit nuk mund të jetë negativ
+msg_schedule_window_needs_a_time	Dritarja e orarit ka nevojë për një interval kohor
+msg_schedule_needs_hh_mm_hh	Orari ka nevojë për HH:MM-HH:MM te “{part}”
+msg_time_range_needs_hh_mm	Intervali kohor ka nevojë për HH:MM-HH:MM, u mor “{s}”
+msg_bad_time_want_hh_mm	Orë e gabuar “{s}” (pritej HH:MM)
+msg_bad_day	Ditë e gabuar “{a}”
+msg_not_a_branch_snapshot	Nuk është pamje e degës: {e}
+msg_not_a_plain_http_s	nuk është adresë e thjeshtë http(s)
+msg_a_development_build_talks_only	një version zhvillimi komunikon vetëm me këtë kompjuter ose me LAN, jo me {host}
+msg_a_release_build_talks_to	një version i publikuar komunikon me prodhimin vetëm përmes https
+msg_a_release_build_never_talks	një version i publikuar nuk komunikon kurrë me adresë lokale ose LAN ({host})
+msg_type_a_range_like_d1	Shkruani një interval si D1-D20
+msg_quantity_required	Kërkohet sasia
+msg_quantity_must_be_a_number	Sasia duhet të jetë numër
+msg_amount_required	Kërkohet shuma
+msg_invalid_amount	Shumë e pavlefshme
+msg_too_many_decimal_places	Shumë shifra dhjetore
+msg_invalid_percent	Përqindje e pavlefshme
+msg_percent_must_be_between_0	Përqindja duhet të jetë nga 0 deri në 100
+msg_this_template_is_for_not	Ky shabllon është për {app}, jo për Khaynjo
+msg_this_template_needs_a_newer	Ky shabllon kërkon një Khaynjo më të ri — përditësoni fillimisht aplikacionin
+msg_windows_did_not_allow_it	Windows nuk e lejoi (kërkesa e administratorit u refuzua)
+msg_the_firewall_rule_was_not	Rregulli i murit mbrojtës nuk u shtua — pyesni personin që menaxhon llogarinë e administratorit të këtij PC-je
+msg_no_admin_prompt_on_this	Nuk ka kërkesë administratori në këtë kompjuter (pkexec: {e}) — hapni TCP {DEFAULT_PORT} dhe UDP {DISCOVERY_PORT} në murin e tij mbrojtës
+msg_the_firewall_still_blocks_tcp	Muri mbrojtës ende bllokon TCP {DEFAULT_PORT} — hapeni te cilësimet e murit mbrojtës
+msg_could_not_free_port_for	Porta {DEFAULT_PORT} nuk u lirua dot për këtë dyqan — rinisni aplikacionin
+msg_shop_lan_is_starting_tap	LAN-i i dyqanit po niset — prekni përsëri «Lejo kasa shtesë»
+msg_port_is_busy_close_the	Porta {DEFAULT_PORT} është e zënë — mbyllni aplikacionin tjetër të dyqanit në këtë kompjuter, pastaj përsëri «Lejo kasa shtesë» ({e})
+msg_every_sent_dish_is_skipped	Çdo pjatë e dërguar është anashkaluar — prekni «Në shtypje» te ato që doni të rishtypen
+msg_missing_kot_id_send_a	Mungon id e KOT — dërgoni fillimisht një KOT, pastaj shtypni përsëri
+msg_kot_has_no_dishes_to	KOT {kot_no} nuk ka pjata për të shtypur
+msg_not_allowed_to_reprint_kitchen	Nuk lejohet rishtypja për kuzhinën: {name}
+msg_no_cancelled_dishes_on_this	Nuk ka pjata të anuluara në këtë porosi
+msg_not_allowed_to_print_kitchen	Nuk lejohet shtypja për kuzhinën: {name}
+msg_connection_closed_before_the_request	lidhja u mbyll para se kërkesa të përfundonte
+msg_customer_not_found_pick_an	Klienti nuk u gjet — zgjidhni një palë ekzistuese
+msg_customer_required	Kërkohet klienti
+msg_bad_pay_method	mënyrë pagese e gabuar
+msg_table_not_found_2	tavolina nuk u gjet
+msg_needs_a_customer	{what} ka nevojë për një klient
+msg_multi_tender_sale_must_use	Shitja me disa pagesa duhet të përdorë mënyrën e pagesës split
+msg_amount_does_not_fit_in	Shuma {value} nuk përshtatet në një numër të plotë 64-bit (tejkalim)
+msg_expected_a_whole_number_got	Pritej numër i plotë, u mor {value}
+msg_could_not_build_bill_image	imazhi i faturës nuk u krijua dot
+msg_these_books_were_written_by	Këta libra u shkruan nga një Khaynjo më i ri (skema {from}). Instaloni atë version për t’i hapur — ky version hap vetëm skemën {SCHEMA_VERSION} e më të vjetra. Skedarët tuaj nuk u ndryshuan.
+msg_could_not_check_the_books	Librat nuk u kontrolluan dot: {e}
+msg_these_books_are_damaged_restore	Këta libra janë të dëmtuar ({check}). Riktheni një kopje rezervë nga «Cilësimet → Kopje rezervë» (ose kopjoni një .sqlite3 të mirë në dosjen e kopjeve rezervë). Skedari nuk u përditësua.
+msg_owner_pin_is_already_set	PIN-i i Pronarit është vendosur tashmë
+msg_pin_must_be_4_12	PIN-i duhet të ketë 4–12 shifra
+msg_owner_account_missing	Mungon llogaria e Pronarit
+msg_no_pin_reset_is_pending	Nuk ka rivendosje PIN-i në pritje
+msg_choose_a_pin_other_than	Zgjidhni një PIN tjetër nga 0000
+msg_pairing_code_missing	mungon kodi i çiftimit
+msg_server_address_required	Kërkohet adresa e serverit
+msg_server_id_missing	mungon id e serverit
+msg_opening_credit_is_only_during	Kredia fillestare lejohet vetëm gjatë konfigurimit
+msg_only_the_owner_can_seed	Vetëm Pronari mund të fusë kredinë fillestare
+msg_opening_balance_must_be_0	Bilanci fillestar duhet të jetë > 0
+msg_table_name_required	Kërkohet emri i tavolinës
+msg_a_table_named_already_exists	Një tavolinë me emrin {name} ekziston tashmë
+msg_this_table_has_an_open	Kjo tavolinë ka një porosi të hapur — faturojeni, zhvendoseni ose lironi tavolinën fillimisht
+msg_product_not_found	Produkti nuk u gjet
+msg_no_printer_for_that_place	Nuk ka printer për atë vend — caktoni një në pajisjen e dyqanit
+msg_kitchen_no_station_does_not	Kuzhina (pa stacion) nuk shtyp
+msg_enter_at_least_one_payment	Shkruani të paktën një shumë pagese
+msg_do_not_nest_mixed_pay	Mos e fusni pagesën e përzier brenda një tjetre
+msg_use_cash_upi_card_and	Përdorni «Para në dorë», «UPI», «Kartë» dhe/ose «Kredi»
+msg_each_tender_can_appear_only	Çdo mënyrë pagese mund të shfaqet vetëm një herë
+msg_pick_a_customer_for_the	Zgjidhni një klient për pjesën «Kredi»
+msg_payment_parts_must_equal_bill	Pjesët e pagesës ({sum}) duhet të jenë të barabarta me faturën ({charged})
+msg_a_0_bill_needs_one	Një faturë ₹0 ka nevojë për një mënyrë pagese me ₹0
+msg_each_payment_amount_must_be	Çdo shumë pagese duhet të jetë > 0
+msg_expense_must_be_0	Shpenzimi duhet të jetë > 0
+msg_not_allowed_to_log_expenses	Nuk lejohet regjistrimi i shpenzimeve
+msg_say_how_the_expense_was	Tregoni si u pagua shpenzimi
+msg_payment_parts_must_equal_the	Pjesët e pagesës ({sum}) duhet të jenë të barabarta me shpenzimin ({amount_paise})
+msg_each_part_must_be_0	Çdo pjesë duhet të jetë > 0, e paguar me para në dorë, bankë, UPI/rail ose kartë
+msg_amount_must_be_0	Shuma duhet të jetë > 0
+msg_not_allowed_to_post_bank	Nuk lejohet regjistrimi i lëvizjeve bankare
+msg_bank_movement_not_found	Lëvizja bankare nuk u gjet
+msg_unknown_language	Gjuhë e panjohur
+msg_unknown_country_code	Kod i panjohur vendi “{code}”
+msg_tax_rate_name_required	Kërkohet emri i normës tatimore
+msg_tax_rate_must_be_between	Norma tatimore duhet të jetë nga 0% deri në 100%
+msg_tax_rate_not_found	Norma tatimore nuk u gjet
+msg_no_tax_rate_named_type	Nuk ka normë tatimore me emrin “{typed}” — shkruani një emër ose një përqindje
+msg_tax_must_be_between_0	Tatimi % duhet të jetë nga 0 deri në 100
+msg_only_the_owner_can_change	Vetëm Pronari mund të ndryshojë kasat shtesë
+msg_only_the_owner_can_change_2	Vetëm Pronari mund të ndryshojë shitjet me vlerë zero
+msg_period_must_be_1_90	Periudha duhet të jetë 1–90 ditë
+msg_show_between_1_and_100	Shfaqni nga 1 deri në 100 artikuj
+msg_use_jpg_jpeg_png_or	Përdorni jpg, jpeg, png ose webp (ruhet si WebP)
+msg_business_name_required	Kërkohet emri i biznesit
+msg_active_branch_missing	Mungon dega aktive
+msg_branch_name_required	Kërkohet emri i degës
+msg_branch_name_already_used	Emri i degës është përdorur tashmë
+msg_category_not_found	Kategoria nuk u gjet
+msg_category_name_required	Kërkohet emri i kategorisë
+msg_station_name_required	Kërkohet emri i stacionit
+msg_a_kitchen_station_named_already	Një stacion kuzhine me emrin {name} ekziston tashmë
+msg_station_required	Kërkohet stacioni
+msg_stock_change_must_not_be	Ndryshimi i stokut nuk mund të jetë zero
+msg_not_enough_stock_for_on	Stok i pamjaftueshëm për {item}: {on_hand} në magazinë
+msg_purchase_needs_at_least_one	Blerja ka nevojë për të paktën një artikull
+msg_on_account_purchase_needs_a	Blerja me kredi ka nevojë për një furnitor
+msg_supplier_party_not_found	Furnitori nuk u gjet
+msg_purchase_quantity_must_be_0	Sasia e blerjes duhet të jetë > 0
+msg_unit_cost_cannot_be_negative	Kostoja për njësi nuk mund të jetë negative
+msg_product_not_found_2	Produkti nuk u gjet: {product_id}
+msg_type_delete_cloud_to_wipe	Shkruani DELETE CLOUD për të fshirë edhe kopjen rezervë në re
+msg_snapshot_has_no_branch_id	Pamja nuk ka id dege
+msg_that_snapshot_is_from_this	Kjo pamje është nga dega e vetë kësaj pajisjeje
+msg_type_the_variants_e_g	Shkruani variantet, p.sh. Gjysmë=120, Plotë=200
+msg_note_text_required	Kërkohet teksti i shënimit
+msg_use_jpg_jpeg_png_or_2	Përdorni jpg, jpeg, png ose webp
+msg_use_pdf_or_txt	Përdorni pdf ose txt
+msg_unknown_attachment_entity	Objekt i panjohur bashkëngjitjeje
+msg_no_file_on_this_attachment	Kjo bashkëngjitje nuk ka skedar
+msg_credit_limit_exceeded_outstanding_limit	U tejkalua kufiri i kredisë: detyrim {owed} / kufi {limit} (paise)
+msg_not_enough_stock_for_on_2	Stok i pamjaftueshëm për {item}: {on_hand} në magazinë, {qty} në faturë
+msg_voucher_balance_changed_clear_redeem	Bilanci i kuponit ndryshoi — hiqni përdorimin dhe provoni përsëri
+msg_split_parts_must_equal_bill	Pjesët e ndarjes ({sum}) duhet të jenë të barabarta me faturën ({total_paise})
+msg_amend_reason_required	Kërkohet arsyeja e ndryshimit
+msg_only_completed_sales_can_be	Mund të ndryshohen vetëm shitjet e përfunduara
+msg_sale_not_found_or_not	Shitja nuk u gjet ose nuk mund të ndryshohet
+msg_not_allowed_to_void	Nuk lejohet anulimi
+msg_void_reason_required	Kërkohet arsyeja e anulimit
+msg_sale_not_found_or_already	Shitja nuk u gjet ose është anuluar tashmë
+msg_not_allowed_to_undo	Nuk lejohet zhbërja
+msg_sale_already_voided	Shitja është anuluar tashmë
+msg_too_late_to_undo_void	Është vonë për zhbërje — anulojeni shitjen te «Libri i ditës»
+msg_only_the_seller_can_undo	Vetëm shitësi mund ta zhbëjë këtë shitje
+msg_not_allowed_to_refund	Nuk lejohet rimbursimi
+msg_refund_reason_required	Kërkohet arsyeja e rimbursimit
+msg_sale_not_found_or_not_2	Shitja nuk u gjet ose nuk mund të rimbursohet
+msg_only_the_owner_can_forget	Vetëm Pronari mund të harrojë një pajisje të çiftuar
+msg_only_the_owner_can_change_3	Vetëm Pronari mund të ndryshojë kodin e çiftimit
+msg_the_two_pins_do_not	Dy PIN-et nuk përputhen
+msg_emergency_pin_must_be_4	PIN-i i urgjencës duhet të ketë 4–12 shifra
+msg_choose_a_pin_that_is	Zgjidhni një PIN që nuk është PIN shkyçjeje i askujt (as i juaji)
+msg_choose_a_pin_that_is_2	Zgjidhni një PIN që nuk është fjalëkalim hyrjeje i askujt
+msg_emergency_server_login_needs_a	Hyrja e urgjencës në server ka nevojë për emër përdoruesi ose email
+msg_the_two_passwords_do_not	Dy fjalëkalimet nuk përputhen
+msg_emergency_server_password_must_be	Fjalëkalimi i urgjencës së serverit duhet të ketë të paktën 6 karaktere
+msg_choose_a_password_that_is	Zgjidhni një fjalëkalim që nuk është fjalëkalim hyrjeje i askujt
+msg_choose_a_password_that_is_2	Zgjidhni një fjalëkalim që nuk është PIN shkyçjeje i askujt
+msg_choose_a_username_that_is	Zgjidhni një emër përdoruesi që nuk është hyrje e asnjë punonjësi
+msg_choose_a_username_that_is_2	Zgjidhni një emër përdoruesi që nuk është emaili juaj i zakonshëm në re
+msg_pick_staff_not_owner_for	Për këtë mënyrë shkyçjeje zgjidhni Stafin, jo Pronarin
+msg_owner_admin_or_manager_pin	Për ta miratuar kërkohet PIN-i i Pronarit, Administratorit ose Menaxherit
+msg_that_pin_is_not_an	Ky PIN nuk është PIN i Pronarit, Administratorit ose Menaxherit
+msg_could_not_allocate_a_free	Nuk u caktua dot një emër përdoruesi i lirë
+msg_staff_name_required	Kërkohet emri i punonjësit
+msg_username_required	Kërkohet emri i përdoruesit
+msg_username_is_already_used_pick	Emri i përdoruesit “{login_id}” është përdorur tashmë — zgjidhni një tjetër
+msg_not_allowed_to_manage_team	Nuk lejohet menaxhimi i ekipit
+msg_cannot_create_or_assign_owner	Pronari nuk mund të krijohet ose caktohet në këtë mënyrë
+msg_cannot_give_a_job_above	Nuk mund të jepni një rol më të lartë se i juaji
+msg_cannot_grant_screens_you_do	Nuk mund të jepni ekrane që nuk i keni vetë
+msg_cannot_grant_rights_you_do	Nuk mund të jepni të drejta që nuk i keni vetë
+msg_cannot_change_owner_this_way	Pronari nuk mund të ndryshohet në këtë mënyrë
+msg_only_the_owner_can_change_4	Vetëm Pronari mund të ndryshojë dikë mbi rolin tuaj
+msg_staff_not_found	Punonjësi nuk u gjet
+msg_cannot_change_owner_permissions_this	Lejet e Pronarit nuk mund të ndryshohen në këtë mënyrë
+msg_staff_not_found_or_is	Punonjësi nuk u gjet ose është Pronari
+msg_cannot_change_owner_login_this	Hyrja e Pronarit nuk mund të ndryshohet në këtë mënyrë
+msg_password_must_be_at_least	Fjalëkalimi duhet të ketë të paktën 4 karaktere
+msg_only_the_user_can_change	Vetëm vetë përdoruesi mund ta ndryshojë fjalëkalimin e tij
+msg_only_you_can_change_your	Vetëm ju mund ta ndryshoni PIN-in tuaj
+msg_only_they_can_change_their	Vetëm ai person mund ta ndryshojë PIN-in e vet
+msg_cannot_deactivate_yourself	Nuk mund ta çaktivizoni veten
+msg_table_is_already_in_use	Tavolina është tashmë në përdorim
+msg_table_is_not_running	Tavolina nuk është e hapur
+msg_this_table_has_an_open_2	Kjo tavolinë ka një faturë të hapur — regjistroni fillimisht pagesën, pastaj lirohet
+msg_not_allowed_for_kitchen	Nuk lejohet për kuzhinën
+msg_ticket_already_finished	Fleta është përfunduar tashmë
+msg_only_a_finished_ticket_can	Vetëm një fletë e përfunduar mund të rikthehet
+msg_that_ticket_is_too_old	Kjo fletë është shumë e vjetër për t’u rikthyer
+msg_cannot_recall_this_ticket	Kjo fletë nuk mund të rikthehet
+msg_scheme_name_required	Kërkohet emri i skemës
+msg_party_name_required	Kërkohet emri i palës
+msg_has_a_debtor_advance_balance	{name} ka bilanc debitor/paradhënie — shlyejeni ose fshijeni nga llogaria para se ta fshini
+msg_has_a_creditor_ap_balance	{name} ka bilanc kreditor (AP) — paguajeni ose fshijeni nga llogaria para se ta fshini
+msg_not_allowed_to_collect_credit	Nuk lejohet arkëtimi i kredisë
+msg_use_cash_upi_rail_or	Përdorni «Para në dorë», UPI/rail ose «Kartë»
+msg_only_owner_manager_can_write	Vetëm Pronari/Menaxheri mund ta fshijë kredinë nga llogaria
+msg_nothing_to_write_off_balance	Asgjë për të fshirë — bilanci është tashmë i shlyer
+msg_write_off_needs_a_reason	Fshirja nga llogaria ka nevojë për arsye
+msg_nothing_payable_for_this_party	Asgjë për t’u paguar për këtë palë
+msg_only_owner_manager_can_write_2	Vetëm Pronari/Menaxheri mund t’i fshijë detyrimet nga llogaria
+msg_nothing_to_write_off	Asgjë për të fshirë nga llogaria
+msg_only_the_owner_can_change_5	Vetëm Pronari mund të ndryshojë cilat njësi shfaqen në zgjedhës
+msg_unknown_unit	Njësi e panjohur “{code}”
+msg_unit_code_and_name_required	Kërkohen kodi dhe emri i njësisë
+msg_is_a_currency_not_a	“{code}” është monedhë, jo njësi matëse — paratë nuk konvertohen kurrë si pesha ose gjatësia
+msg_need_two_different_unit_codes	Duhen dy kode të ndryshme njësish
+msg_conversion_factor_must_be_0	Faktori i konvertimit duhet të jetë > 0
+msg_unit_does_not_exist_add	Njësia “{code}” nuk ekziston — shtoni fillimisht njësinë
+msg_is_a_standard_unit_its	“{from_code}” është njësi standarde — konvertimet e saj janë fikse dhe automatike. Përcaktoni më mirë njësinë tjetër (p.sh. 1 thes = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) nuk mund të lidhet me {to_code} ({b}) — lloje të ndryshme matjeje
+msg_that_would_make_a_loop	Kjo do të krijonte një cikël — “{to_code}” tashmë të çon përsëri te “{from_code}”
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) nuk mund të konvertohet në {to_code} ({to_family}) — lloje të ndryshme matjeje
+msg_converted_quantity_is_too_large	Sasia e konvertuar është shumë e madhe
+msg_could_not_write_the_backup	Kopja rezervë nuk u shkrua dot në {path}: {e}
+msg_could_not_copy_the_backup	Kopja rezervë nuk u kopjua dot në {path}: {e}
+msg_no_backup_at	Nuk ka kopje rezervë në {path}
+msg_could_not_restore_the_books	Rikthimi dështoi — librat ishin të zënë; provoni përsëri
+msg_not_enough_stock_for_on_3	Stok i pamjaftueshëm për {name}: {on_hand} në magazinë, ndryshimi kërkon {qty}
+msg_is_damaged_pick_another_backup	{file} është i dëmtuar ({check}) — zgjidhni një kopje tjetër rezervë
+msg_is_another_app_s_backup	{file} është kopje rezervë e një aplikacioni tjetër, jo e këtyre librave
+msg_was_made_by_a_newer	{file} u krijua nga një Khaynjo më i ri (skema {n}); ky version hap deri në skemën {SCHEMA_VERSION}
+msg_bad_counter_draft	Draft i gabuar banaku: {e}
+msg_no_open_counter_draft_with	Nuk ka draft të hapur banaku me atë id
+msg_nothing_to_park_add_items	Asgjë për të lënë mënjanë — shtoni artikuj në shportë
+msg_that_counter_draft_is_no	Ky draft banaku nuk është më i hapur
+msg_waitlist_entry_not_found_or	Hyrja në listën e pritjes nuk u gjet ose është ulur tashmë
+msg_waitlist_entry_not_found	Hyrja në listën e pritjes nuk u gjet
+msg_only_unsent_lines_can_change	Vetëm rreshtat e padërguar mund të ndryshojnë kuzhinën
+msg_no_open_order_on_that	Nuk ka porosi të hapur në atë tavolinë
+msg_no_open_bill	Nuk ka faturë të hapur
+msg_need_at_least_as_many	Për ndarje të barabartë duhen të paktën aq artikuj sa të ftuar
+msg_assign_seat_numbers_on_at	Caktoni fillimisht numrat e vendeve në të paktën dy grupe artikujsh
+msg_no_items_in_that_category	Nuk ka artikuj në atë kategori
+msg_price_cannot_be_negative	Çmimi nuk mund të jetë negativ
+msg_give_a_percent_or_a	Jepni një përqindje ose një shumë fikse
+msg_top_up_must_be_positive	Rimbushja duhet të jetë pozitive
+msg_spend_must_be_positive	Shpenzimi duhet të jetë pozitiv
+msg_wallet_has_only	Portofoli ka vetëm {amount}
+msg_voucher_code_required	Kërkohet kodi i kuponit
+msg_voucher_amount_must_be_positive	Shuma e kuponit duhet të jetë pozitive
+msg_voucher_not_found	Kuponi nuk u gjet
+msg_wrong_pin	PIN i gabuar
+msg_is_already_clocked_in	{name} e ka regjistruar tashmë hyrjen në punë
+msg_is_not_clocked_in	{name} nuk e ka regjistruar hyrjen në punë
+msg_add_at_least_one_line	Shtoni të paktën një rresht
+msg_purchase_order_not_found	Porosia e blerjes nuk u gjet
+msg_po_already_received_or_cancelled	Porosia e blerjes është marrë ose anuluar tashmë
+msg_unknown_product	Produkt i panjohur {pid}
+msg_no_lines_to_transfer	Nuk ka rreshta për transferim
+msg_bad_transfer_file	Skedar transferimi i gabuar: {e}
+msg_bad_aggregator_file	Skedar agregatori i gabuar: {e}
+msg_at_most_dishes_at_a	Më së shumti {GUEST_ORDER_MAX_ITEMS} pjata njëherësh
+msg_no_owner_on_books	Nuk ka Pronar në libra
+msg_that_dish_is_not_on	Kjo pjatë nuk është në menunë e të ftuarve — nuk u shtua asgjë
+msg_type_a_message_first	Shkruani fillimisht një mesazh
+msg_channel_must_be_sms_or	Kanali duhet të jetë sms ose whatsapp
+msg_is_not_a_quantity	“{value}” nuk është sasi
+msg_must_be_more_than_0	“{value}” duhet të jetë më shumë se 0
+msg_write_as_item_quantity_e	Shkruani “{part}” si Artikull=sasi, p.sh. Oriz=0.2
+msg_reorder_level_can_t_be	Niveli i riporositjes nuk mund të jetë negativ
+msg_missing_kot_id	Mungon id e KOT
+msg_unknown_kot	KOT i panjohur: {id}
+msg_use_numbers_like_1_to	Përdorni numra si 1 deri në 20
+msg_add_at_most_200_tables	Shtoni më së shumti 200 tavolina njëherësh
+msg_stock_move_missing_id	stock.move: mungon id
+msg_stock_ran_out_while_charging	Stoku mbaroi gjatë faturimit të {product_id}
+msg_read	Leximi i {path}: {e}
+msg_write	Shkrimi i {path}: {e}
+msg_only_the_owner_can_export	Vetëm Pronari mund ta eksportojë dyqanin si shabllon
+msg_is_not_empty	{path} nuk është bosh
+msg_scheme_names_an_item_that	Skema {scheme} përmend një artikull që nuk është më në menu
+msg_no_usable_template_json_in	Nuk ka template.json të përdorshëm në {path}: {e}
+msg_tax_rate_must_be_between_2	Norma tatimore {name}: duhet të jetë nga 0% deri në 100%
+msg_recipe_names_not_in_this	{dish}: receta përmend {item} — nuk është në këtë shabllon
+msg_scheme_no_item_named	Skema {scheme}: nuk ka artikull me emrin {name}
+msg_shop_logo	Logoja e dyqanit: {e}
+msg_unknown_staff_role	Rol i panjohur stafi “{role}”
+msg_unknown_kot_slip_in_shop	kot_slip i panjohur “{other}” në shop_defaults.json
+msg_write_thumb	Shkrimi i miniaturës: {e}
+msg_type_the_amount_first	Shkruani fillimisht shumën
+msg_only_one_way_can_be	Vetëm një mënyrë mund të lihet bosh (merr pjesën e mbetur)
+msg_each_way_needs_an_amount	Çdo mënyrë ka nevojë për një shumë mbi zero
+msg_the_other_ways_already_cover	Mënyrat e tjera e mbulojnë tashmë shumën — hiqni atë bosh
+msg_the_ways_add_up_to	Mënyrat mblidhen në {:.2}, jo {:.2}
 msg_no_table_named	Nuk ka tavolinë me emrin “{name}”
 msg_cancelled_no_slip	{item} u anulua — në ekranin «Kuzhina»; printimi automatik i KOT është i fikur, ndaj nuk ka fletë anulimi
 msg_cancelled_slip	{item} u anulua — kuzhina merr një fletë anulimi

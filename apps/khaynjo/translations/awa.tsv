@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — रसोई कै पर्च�
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} का CUPS raw कतार चाही, या host:9100 इस्तेमाल करौ
 msg_set_your_price_then_add	{name} — आपन दाम डारौ, फिर «सामान जोड़ौ»
 msg_did_not_take_the_whole	{what} पूरी पर्ची नाहीं लिहिस
+msg_empty_file	खाली फाइल
+msg_unknown_guest_list	अनजान मेहमान सूची "{other}"
+msg_party_not_found	पार्टी नाहीं मिली
+msg_unknown_menu_template	अनजान मेनू टेम्पलेट "{template_id}"
+msg_csv_must_be_utf_8	CSV कै UTF-8 पाठ होय का चाही
+msg_unknown_bank_movement	अनजान बैंक लेन-देन
+msg_branch_not_found	साखा नाहीं मिली
+msg_only_owner_or_admin_can	इतिहास बस «मालिक» या «एडमिन» मिटाय सकत हैं
+msg_that_item_is_no_longer	ऊ सामान अब «सामान» मा नाहीं है
+msg_private_code_must_be_digits	निजी कोड {PRIVATE_CODE_LEN} अंक कै होय का चाही
+msg_private_code_must_be_digits_2	निजी कोड मा बस अंक होय का चाही
+msg_unsupported_catalogue_index_schema_want	कैटलॉग सूची कै स्कीमा {n} नाहीं चलत (चाही {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	कैटलॉग मैनिफेस्ट कै स्कीमा {n} नाहीं चलत (चाही {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	कैटलॉग मैनिफेस्ट मा id नाहीं है
+msg_catalogue_manifest_missing_title	कैटलॉग मैनिफेस्ट मा सीर्षक नाहीं है
+msg_template_id_required	टेम्पलेट id चाही
+msg_unsafe_catalogue_path	असुरच्छित कैटलॉग रस्ता "{rel}"
+msg_download_state	डाउनलोड कै हाल: {e}
+msg_checksum_mismatch	चेकसम नाहीं मिलत: {rel}
+msg_unsupported_items_index_schema_want	सामान सूची कै स्कीमा {n} नाहीं चलत (चाही {SCHEMA_V1})
+msg_shelf_packs_are_public_only	सेल्फ पैक बस सार्वजनिक होत हैं
+msg_stub_template	कच्चा टेम्पलेट: {e}
+msg_catalogue_manifest_missing_template	कैटलॉग मैनिफेस्ट मा टेम्पलेट नाहीं है
+msg_template_checksum_mismatch	टेम्पलेट कै चेकसम नाहीं मिलत
+msg_no_template_json_in	{path} मा template.json नाहीं है
+msg_currency_scale_overflow	मुद्रा कै पैमाना हद से बाहर होइ गवा
+msg_amount_overflow	रकम हद से बाहर होइ गई
+msg_money_overflow	पइसा हद से बाहर होइ गवा
+msg_bad_modifier_price_for	"{name}" कै ऐड-ऑन दाम गलत है
+msg_modifier_price_cannot_be_negative	ऐड-ऑन कै दाम 0 से कम नाहीं होइ सकत
+msg_option_group_needs_a_name	विकल्प समूह कै नाम चाही (जइसे Size*: Small=199 या Toppings+3: …)
+msg_bad_max_after_in_use	"{raw}" मा + के बाद कै अधिकतम गलत है — Toppings+3: लिखौ
+msg_add_on_max_is_at	ऐड-ऑन कै अधिकतम जादा से जादा 20 है
+msg_bad_schedule_price_in	"{part}" मा समय वाला दाम गलत है
+msg_schedule_price_cannot_be_negative	समय वाला दाम 0 से कम नाहीं होइ सकत
+msg_schedule_window_needs_a_time	समय कै खिड़की मा समय कै दायरा चाही
+msg_schedule_needs_hh_mm_hh	"{part}" मा समय सारिणी खातिर HH:MM-HH:MM चाही
+msg_time_range_needs_hh_mm	समय कै दायरा खातिर HH:MM-HH:MM चाही, मिला "{s}"
+msg_bad_time_want_hh_mm	गलत समय "{s}" (चाही HH:MM)
+msg_bad_day	गलत दिन "{a}"
+msg_not_a_branch_snapshot	साखा कै स्नैपसॉट नाहीं है: {e}
+msg_not_a_plain_http_s	सादा http(s) पता नाहीं है
+msg_a_development_build_talks_only	डेवलपमेंट बिल्ड बस ई मसीन या LAN से बात करत है, {host} से नाहीं
+msg_a_release_build_talks_to	रिलीज बिल्ड प्रोडक्सन से बस https पै बात करत है
+msg_a_release_build_never_talks	रिलीज बिल्ड कबहूँ लोकल या LAN पता से बात नाहीं करत ({host})
+msg_type_a_range_like_d1	D1-D20 जइसन दायरा लिखौ
+msg_quantity_required	मात्रा चाही
+msg_quantity_must_be_a_number	मात्रा नंबर होय का चाही
+msg_amount_required	रकम चाही
+msg_invalid_amount	गलत रकम
+msg_too_many_decimal_places	दसमलव के बाद बहुत अंक हैं
+msg_invalid_percent	गलत प्रतिसत
+msg_percent_must_be_between_0	प्रतिसत 0 से 100 के बीच होय का चाही
+msg_this_template_is_for_not	ई टेम्पलेट {app} खातिर है, Khaynjo खातिर नाहीं
+msg_this_template_needs_a_newer	ई टेम्पलेट का नवा Khaynjo चाही — पहिले ऐप अपडेट करौ
+msg_windows_did_not_allow_it	Windows इजाजत नाहीं दिहिस (एडमिन कै पूछ मना कइ दीन गै)
+msg_the_firewall_rule_was_not	फायरवॉल कै नियम नाहीं जुड़ा — जे ई कंप्यूटर कै एडमिन खाता चलावत है ओसे पूछौ
+msg_no_admin_prompt_on_this	ई कंप्यूटर पै एडमिन कै पूछ नाहीं है (pkexec: {e}) — एकरे फायरवॉल मा TCP {DEFAULT_PORT} अउर UDP {DISCOVERY_PORT} खोलौ
+msg_the_firewall_still_blocks_tcp	फायरवॉल अबहूँ TCP {DEFAULT_PORT} रोकत है — फायरवॉल कै सेटिंग मा एका खोलौ
+msg_could_not_free_port_for	ई दुकान खातिर पोर्ट {DEFAULT_PORT} खाली नाहीं होइ पावा — ऐप फिर से सुरू करौ
+msg_shop_lan_is_starting_tap	दुकान कै LAN सुरू होत है — «अतिरिक्त टिल कै इजाजत देव» फिर दबावौ
+msg_port_is_busy_close_the	पोर्ट {DEFAULT_PORT} बिजी है — ई कंप्यूटर पै दूसर दुकान वाला ऐप बंद करौ, फिर «अतिरिक्त टिल कै इजाजत देव» दबावौ ({e})
+msg_every_sent_dish_is_skipped	भेजा सब बेंजन छोड़ा है — जउन फिर छापै का है ओह पै «छाप मा» दबावौ
+msg_missing_kot_id_send_a	KOT id नाहीं है — पहिले KOT भेजौ, फिर छापौ
+msg_kot_has_no_dishes_to	KOT {kot_no} मा छापै खातिर कौनौ बेंजन नाहीं
+msg_not_allowed_to_reprint_kitchen	रसोई खातिर फिर छापै कै इजाजत नाहीं: {name}
+msg_no_cancelled_dishes_on_this	ई ऑर्डर मा कौनौ रद्द बेंजन नाहीं
+msg_not_allowed_to_print_kitchen	रसोई खातिर छापै कै इजाजत नाहीं: {name}
+msg_connection_closed_before_the_request	अनुरोध पूरा होय से पहिले कनेक्सन बंद होइ गवा
+msg_customer_not_found_pick_an	ग्राहक नाहीं मिला — कौनौ मौजूदा पार्टी चुनौ
+msg_customer_required	ग्राहक चाही
+msg_bad_pay_method	गलत भुगतान तरीका
+msg_table_not_found_2	मेज नाहीं मिली
+msg_needs_a_customer	{what} खातिर ग्राहक चाही
+msg_multi_tender_sale_must_use	कई तरीका से भुगतान वाली बिक्री मा बँटा भुगतान तरीका लगावै का चाही
+msg_amount_does_not_fit_in	रकम {value} 64-बिट पूरा नंबर मा नाहीं समात (हद से बाहर)
+msg_expected_a_whole_number_got	पूरा नंबर चाही रहा, मिला {value}
+msg_could_not_build_bill_image	बिल कै फोटो नाहीं बन पाई
+msg_these_books_were_written_by	ई बही नवा Khaynjo से लिखी गै है (स्कीमा {from})। खोलै खातिर ऊ संस्करण इंस्टॉल करौ — ई बिल्ड बस स्कीमा {SCHEMA_VERSION} अउर पुरान खोलत है। आपकै फाइल नाहीं बदली गईं।
+msg_could_not_check_the_books	बही नाहीं जाँच पावा: {e}
+msg_these_books_are_damaged_restore	ई बही खराब होइ गै है ({check})। सेटिंग → बैकअप से बैकअप वापस लावौ (या कौनौ ठीक .sqlite3 backups फोल्डर मा कॉपी करौ)। फाइल अपग्रेड नाहीं भै।
+msg_owner_pin_is_already_set	मालिक कै PIN पहिले से सेट है
+msg_pin_must_be_4_12	PIN 4–12 अंक कै होय का चाही
+msg_owner_account_missing	मालिक कै खाता नाहीं है
+msg_no_pin_reset_is_pending	कौनौ PIN रीसेट बाकी नाहीं
+msg_choose_a_pin_other_than	0000 के अलावा कौनौ PIN चुनौ
+msg_pairing_code_missing	जोड़ै कै कोड नाहीं है
+msg_server_address_required	सर्वर कै पता चाही
+msg_server_id_missing	सर्वर id नाहीं है
+msg_opening_credit_is_only_during	सुरुआती उधार बस सेटअप के समय डारा जाइ सकत है
+msg_only_the_owner_can_seed	सुरुआती उधार बस «मालिक» डार सकत है
+msg_opening_balance_must_be_0	सुरुआती बकाया > 0 होय का चाही
+msg_table_name_required	मेज कै नाम चाही
+msg_a_table_named_already_exists	{name} नाम कै मेज पहिले से है
+msg_this_table_has_an_open	ई मेज पै खुला ऑर्डर है — पहिले बिल बनावौ, हटावौ या मेज खाली करौ
+msg_product_not_found	सामान नाहीं मिला
+msg_no_printer_for_that_place	ऊ जगह खातिर कौनौ प्रिंटर नाहीं — दुकान वाले डिवाइस पै एक लगावौ
+msg_kitchen_no_station_does_not	रसोई (बिना स्टेसन) नाहीं छापत
+msg_enter_at_least_one_payment	कम से कम एक भुगतान रकम डारौ
+msg_do_not_nest_mixed_pay	मिला-जुला भुगतान के भीतर मिला-जुला भुगतान न डारौ
+msg_use_cash_upi_card_and	नकद, UPI, कार्ड अउर/या उधार लगावौ
+msg_each_tender_can_appear_only	हर भुगतान तरीका बस एक बार आइ सकत है
+msg_pick_a_customer_for_the	«उधार» वाले हिस्सा खातिर ग्राहक चुनौ
+msg_payment_parts_must_equal_bill	भुगतान कै हिस्सा ({sum}) बिल ({charged}) के बराबर होय का चाही
+msg_a_0_bill_needs_one	₹0 कै बिल का ₹0 पै एक भुगतान तरीका चाही
+msg_each_payment_amount_must_be	हर भुगतान रकम > 0 होय का चाही
+msg_expense_must_be_0	खरचा > 0 होय का चाही
+msg_not_allowed_to_log_expenses	खरचा लिखै कै इजाजत नाहीं
+msg_say_how_the_expense_was	बतावौ खरचा कइसे चुकावा गवा
+msg_payment_parts_must_equal_the	भुगतान कै हिस्सा ({sum}) खरचा ({amount_paise}) के बराबर होय का चाही
+msg_each_part_must_be_0	हर हिस्सा > 0 होय का चाही, नकद, बैंक, UPI/rail या कार्ड से चुकावा
+msg_amount_must_be_0	रकम > 0 होय का चाही
+msg_not_allowed_to_post_bank	बैंक लेन-देन दरज करै कै इजाजत नाहीं
+msg_bank_movement_not_found	बैंक लेन-देन नाहीं मिला
+msg_unknown_language	अनजान भासा
+msg_unknown_country_code	अनजान देस कोड "{code}"
+msg_tax_rate_name_required	टैक्स दर कै नाम चाही
+msg_tax_rate_must_be_between	टैक्स दर 0% से 100% के बीच होय का चाही
+msg_tax_rate_not_found	टैक्स दर नाहीं मिली
+msg_no_tax_rate_named_type	"{typed}" नाम कै कौनौ टैक्स दर नाहीं — नाम या प्रतिसत लिखौ
+msg_tax_must_be_between_0	टैक्स % 0 से 100 के बीच होय का चाही
+msg_only_the_owner_can_change	अतिरिक्त टिल बस «मालिक» बदल सकत है
+msg_only_the_owner_can_change_2	सून्य दाम वाली बिक्री बस «मालिक» बदल सकत है
+msg_period_must_be_1_90	अवधि 1–90 दिन होय का चाही
+msg_show_between_1_and_100	1 से 100 सामान के बीच देखावौ
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png या webp लगावौ (WebP के रूप मा सहेजा जात है)
+msg_business_name_required	कारोबार कै नाम चाही
+msg_active_branch_missing	चालू साखा नाहीं है
+msg_branch_name_required	साखा कै नाम चाही
+msg_branch_name_already_used	साखा कै नाम पहिले से लगा है
+msg_category_not_found	स्रेनी नाहीं मिली
+msg_category_name_required	स्रेनी कै नाम चाही
+msg_station_name_required	स्टेसन कै नाम चाही
+msg_a_kitchen_station_named_already	{name} नाम कै रसोई स्टेसन पहिले से है
+msg_station_required	स्टेसन चाही
+msg_stock_change_must_not_be	स्टॉक कै बदलाव सून्य नाहीं होय का चाही
+msg_not_enough_stock_for_on	{item} खातिर पूरा स्टॉक नाहीं: हाथे मा {on_hand}
+msg_purchase_needs_at_least_one	खरीद मा कम से कम एक सामान चाही
+msg_on_account_purchase_needs_a	उधार खरीद खातिर सप्लायर पार्टी चाही
+msg_supplier_party_not_found	सप्लायर पार्टी नाहीं मिली
+msg_purchase_quantity_must_be_0	खरीद कै मात्रा > 0 होय का चाही
+msg_unit_cost_cannot_be_negative	एक इकाई कै लागत 0 से कम नाहीं होइ सकत
+msg_product_not_found_2	सामान नाहीं मिला: {product_id}
+msg_type_delete_cloud_to_wipe	क्लाउड बैकअप भी मिटावै खातिर DELETE CLOUD लिखौ
+msg_snapshot_has_no_branch_id	स्नैपसॉट मा साखा id नाहीं है
+msg_that_snapshot_is_from_this	ऊ स्नैपसॉट ई डिवाइस कै आपन साखा कै है
+msg_type_the_variants_e_g	किसिम लिखौ, जइसे Half=120, Full=200
+msg_note_text_required	नोट कै पाठ चाही
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png या webp लगावौ
+msg_use_pdf_or_txt	pdf या txt लगावौ
+msg_unknown_attachment_entity	अनजान अटैचमेंट इकाई
+msg_no_file_on_this_attachment	ई अटैचमेंट पै कौनौ फाइल नाहीं
+msg_credit_limit_exceeded_outstanding_limit	उधार कै हद पार: बकाया {owed} / हद {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} खातिर पूरा स्टॉक नाहीं: हाथे मा {on_hand}, बिल पै {qty}
+msg_voucher_balance_changed_clear_redeem	वाउचर कै बकाया बदल गवा — रिडीम हटाय कै फिर कोसिस करौ
+msg_split_parts_must_equal_bill	बँटा हिस्सा ({sum}) बिल ({total_paise}) के बराबर होय का चाही
+msg_amend_reason_required	सुधार कै कारन चाही
+msg_only_completed_sales_can_be	बस पूरी बिक्री मा सुधार होइ सकत है
+msg_sale_not_found_or_not	बिक्री नाहीं मिली या सुधार नाहीं होइ सकत
+msg_not_allowed_to_void	रद्द करै कै इजाजत नाहीं
+msg_void_reason_required	रद्द करै कै कारन चाही
+msg_sale_not_found_or_already	बिक्री नाहीं मिली या पहिले से रद्द है
+msg_not_allowed_to_undo	पलटै कै इजाजत नाहीं
+msg_sale_already_voided	बिक्री पहिले से रद्द है
+msg_too_late_to_undo_void	पलटै मा देर होइ गै — एकरे बदले «रोज कै बही» से बिक्री रद्द करौ
+msg_only_the_seller_can_undo	ई बिक्री बस बेचै वाला पलट सकत है
+msg_not_allowed_to_refund	पइसा वापसी कै इजाजत नाहीं
+msg_refund_reason_required	वापसी कै कारन चाही
+msg_sale_not_found_or_not_2	बिक्री नाहीं मिली या वापसी नाहीं होइ सकत
+msg_only_the_owner_can_forget	जोड़ा डिवाइस बस «मालिक» भुलाय सकत है
+msg_only_the_owner_can_change_3	जोड़ै कै कोड बस «मालिक» बदल सकत है
+msg_the_two_pins_do_not	दुनौ PIN नाहीं मिलत
+msg_emergency_pin_must_be_4	आपात PIN 4–12 अंक कै होय का चाही
+msg_choose_a_pin_that_is	अइसन PIN चुनौ जउन केहू कै अनलॉक PIN न होय (आपौ कै नाहीं)
+msg_choose_a_pin_that_is_2	अइसन PIN चुनौ जउन केहू कै लॉगिन पासवर्ड न होय
+msg_emergency_server_login_needs_a	आपात सर्वर लॉगिन खातिर उपयोगकर्ता नाम या ईमेल चाही
+msg_the_two_passwords_do_not	दुनौ पासवर्ड नाहीं मिलत
+msg_emergency_server_password_must_be	आपात सर्वर पासवर्ड कम से कम 6 अच्छर कै होय का चाही
+msg_choose_a_password_that_is	अइसन पासवर्ड चुनौ जउन केहू कै लॉगिन पासवर्ड न होय
+msg_choose_a_password_that_is_2	अइसन पासवर्ड चुनौ जउन केहू कै अनलॉक PIN न होय
+msg_choose_a_username_that_is	अइसन उपयोगकर्ता नाम चुनौ जउन केहू करमचारी कै लॉगिन न होय
+msg_choose_a_username_that_is_2	अइसन उपयोगकर्ता नाम चुनौ जउन आपकै आम क्लाउड ईमेल न होय
+msg_pick_staff_not_owner_for	ई अनलॉक रस्ता खातिर «मालिक» नाहीं, «करमचारी» चुनौ
+msg_owner_admin_or_manager_pin	एका मंजूर करै खातिर «मालिक», «एडमिन» या «मैनेजर» कै PIN चाही
+msg_that_pin_is_not_an	ऊ PIN «मालिक», «एडमिन» या «मैनेजर» कै PIN नाहीं है
+msg_could_not_allocate_a_free	खाली उपयोगकर्ता नाम नाहीं दिहा जाइ पावा
+msg_staff_name_required	करमचारी कै नाम चाही
+msg_username_required	उपयोगकर्ता नाम चाही
+msg_username_is_already_used_pick	उपयोगकर्ता नाम "{login_id}" पहिले से लगा है — दूसर चुनौ
+msg_not_allowed_to_manage_team	टीम संभारै कै इजाजत नाहीं
+msg_cannot_create_or_assign_owner	अइसे «मालिक» नाहीं बनाय या सौंप सकत
+msg_cannot_give_a_job_above	आपन से ऊँच पद नाहीं दइ सकत
+msg_cannot_grant_screens_you_do	जउन स्क्रीन आपके लगे नाहीं, ऊ नाहीं दइ सकत
+msg_cannot_grant_rights_you_do	जउन अधिकार आपके लगे नाहीं, ऊ नाहीं दइ सकत
+msg_cannot_change_owner_this_way	अइसे «मालिक» नाहीं बदल सकत
+msg_only_the_owner_can_change_4	आपके पद से ऊपर वाले का बस «मालिक» बदल सकत है
+msg_staff_not_found	करमचारी नाहीं मिला
+msg_cannot_change_owner_permissions_this	अइसे «मालिक» कै इजाजत नाहीं बदल सकत
+msg_staff_not_found_or_is	करमचारी नाहीं मिला या ऊ «मालिक» है
+msg_cannot_change_owner_login_this	अइसे «मालिक» कै लॉगिन नाहीं बदल सकत
+msg_password_must_be_at_least	पासवर्ड कम से कम 4 अच्छर कै होय का चाही
+msg_only_the_user_can_change	आपन पासवर्ड बस उपयोगकर्ता खुदै बदल सकत है
+msg_only_you_can_change_your	आपन PIN बस आप बदल सकत हैं
+msg_only_they_can_change_their	आपन PIN बस ऊ लोग खुदै बदल सकत हैं
+msg_cannot_deactivate_yourself	आप खुद का बंद नाहीं कइ सकत
+msg_table_is_already_in_use	मेज पहिले से लगी है
+msg_table_is_not_running	मेज चालू नाहीं है
+msg_this_table_has_an_open_2	ई मेज पै खुला बिल है — पहिले भुगतान दरज करौ, फिर मेज खाली होई
+msg_not_allowed_for_kitchen	रसोई खातिर इजाजत नाहीं
+msg_ticket_already_finished	टिकट पहिले से पूरा है
+msg_only_a_finished_ticket_can	बस पूरा टिकट वापस बुलावा जाइ सकत है
+msg_that_ticket_is_too_old	ऊ टिकट वापस बुलावै खातिर बहुत पुरान है
+msg_cannot_recall_this_ticket	ई टिकट वापस नाहीं बुलाय सकत
+msg_scheme_name_required	योजना कै नाम चाही
+msg_party_name_required	पार्टी कै नाम चाही
+msg_has_a_debtor_advance_balance	{name} कै देनदार/एडवांस बकाया है — मिटावै से पहिले चुकता करौ या बट्टे खाते डारौ
+msg_has_a_creditor_ap_balance	{name} कै लेनदार (AP) बकाया है — मिटावै से पहिले चुकावौ या बट्टे खाते डारौ
+msg_not_allowed_to_collect_credit	उधार वसूलै कै इजाजत नाहीं
+msg_use_cash_upi_rail_or	नकद, UPI/rail या कार्ड लगावौ
+msg_only_owner_manager_can_write	उधार बट्टे खाते बस «मालिक»/«मैनेजर» डार सकत हैं
+msg_nothing_to_write_off_balance	बट्टे खाते डारै का कुछ नाहीं — बकाया पहिले से साफ है
+msg_write_off_needs_a_reason	बट्टे खाते डारै खातिर कारन चाही
+msg_nothing_payable_for_this_party	ई पार्टी का देय कुछ नाहीं
+msg_only_owner_manager_can_write_2	देय रकम बट्टे खाते बस «मालिक»/«मैनेजर» डार सकत हैं
+msg_nothing_to_write_off	बट्टे खाते डारै का कुछ नाहीं
+msg_only_the_owner_can_change_5	चुनै वाली सूची मा कउन इकाई देखाई देई, ई बस «मालिक» बदल सकत है
+msg_unknown_unit	अनजान इकाई "{code}"
+msg_unit_code_and_name_required	इकाई कै कोड अउर नाम चाही
+msg_is_a_currency_not_a	"{code}" मुद्रा है, नाप कै इकाई नाहीं — पइसा कबहूँ वजन या लंबाई जइसे नाहीं बदला जात
+msg_need_two_different_unit_codes	दुइ अलग इकाई कोड चाही
+msg_conversion_factor_must_be_0	बदलाव गुणक > 0 होय का चाही
+msg_unit_does_not_exist_add	इकाई "{code}" नाहीं है — पहिले इकाई जोड़ौ
+msg_is_a_standard_unit_its	"{from_code}" मानक इकाई है — एकर बदलाव तय अउर अपने आप होत हैं। एकरे बदले दूसर इकाई बतावौ (जइसे 1 बोरी = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) का {to_code} ({b}) से नाहीं जोड़ सकत — अलग किसिम कै नाप
+msg_that_would_make_a_loop	अइसे घेरा बन जाई — "{to_code}" पहिले से "{from_code}" पै लौटत है
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) का {to_code} ({to_family}) मा नाहीं बदल सकत — अलग किसिम कै नाप
+msg_converted_quantity_is_too_large	बदली मात्रा बहुत बड़ी है
+msg_could_not_write_the_backup	बैकअप {path} पै नाहीं लिखा जाइ पावा: {e}
+msg_could_not_copy_the_backup	बैकअप {path} पै कॉपी नाहीं होइ पावा: {e}
+msg_no_backup_at	{path} पै कौनौ बैकअप नाहीं
+msg_could_not_restore_the_books	वापस नाहीं लाय पावा — बही बिजी रही; फिर कोसिस करौ
+msg_not_enough_stock_for_on_3	{name} खातिर पूरा स्टॉक नाहीं: हाथे मा {on_hand}, सुधार का {qty} चाही
+msg_is_damaged_pick_another_backup	{file} खराब है ({check}) — दूसर बैकअप चुनौ
+msg_is_another_app_s_backup	{file} कौनौ दूसर ऐप कै बैकअप है, ई बही कै नाहीं
+msg_was_made_by_a_newer	{file} नवा Khaynjo से बना है (स्कीमा {n}); ई बिल्ड स्कीमा {SCHEMA_VERSION} तक खोलत है
+msg_bad_counter_draft	गलत काउंटर ड्राफ्ट: {e}
+msg_no_open_counter_draft_with	ऊ id कै कौनौ खुला काउंटर ड्राफ्ट नाहीं
+msg_nothing_to_park_add_items	रखै का कुछ नाहीं — कार्ट मा सामान जोड़ौ
+msg_that_counter_draft_is_no	ऊ काउंटर ड्राफ्ट अब खुला नाहीं है
+msg_waitlist_entry_not_found_or	इंतजार सूची कै एंट्री नाहीं मिली या पहिले से बइठाय दीन गै
+msg_waitlist_entry_not_found	इंतजार सूची कै एंट्री नाहीं मिली
+msg_only_unsent_lines_can_change	बस न भेजी लाइन कै रसोई बदली जाइ सकत है
+msg_no_open_order_on_that	ऊ मेज पै कौनौ खुला ऑर्डर नाहीं
+msg_no_open_bill	कौनौ खुला बिल नाहीं
+msg_need_at_least_as_many	बराबर बाँटै खातिर कम से कम मेहमान जेतना सामान चाही
+msg_assign_seat_numbers_on_at	पहिले कम से कम दुइ सामान समूह पै सीट नंबर लगावौ
+msg_no_items_in_that_category	ऊ स्रेनी मा कौनौ सामान नाहीं
+msg_price_cannot_be_negative	दाम 0 से कम नाहीं होइ सकत
+msg_give_a_percent_or_a	प्रतिसत या तय रकम देव
+msg_top_up_must_be_positive	टॉप-अप 0 से जादा होय का चाही
+msg_spend_must_be_positive	खरचा 0 से जादा होय का चाही
+msg_wallet_has_only	वॉलेट मा बस {amount} है
+msg_voucher_code_required	वाउचर कोड चाही
+msg_voucher_amount_must_be_positive	वाउचर रकम 0 से जादा होय का चाही
+msg_voucher_not_found	वाउचर नाहीं मिला
+msg_wrong_pin	गलत PIN
+msg_is_already_clocked_in	{name} पहिले से हाजिरी लगाय चुका है
+msg_is_not_clocked_in	{name} हाजिरी नाहीं लगाइस
+msg_add_at_least_one_line	कम से कम एक लाइन जोड़ौ
+msg_purchase_order_not_found	खरीद ऑर्डर नाहीं मिला
+msg_po_already_received_or_cancelled	खरीद ऑर्डर पहिले से मिल गवा या रद्द है
+msg_unknown_product	अनजान सामान {pid}
+msg_no_lines_to_transfer	भेजै खातिर कौनौ लाइन नाहीं
+msg_bad_transfer_file	गलत ट्रांसफर फाइल: {e}
+msg_bad_aggregator_file	गलत एग्रीगेटर फाइल: {e}
+msg_at_most_dishes_at_a	एक बार मा जादा से जादा {GUEST_ORDER_MAX_ITEMS} बेंजन
+msg_no_owner_on_books	बही मा कौनौ मालिक नाहीं
+msg_that_dish_is_not_on	ऊ बेंजन मेहमान मेनू पै नाहीं — कुछ नाहीं जोड़ा गवा
+msg_type_a_message_first	पहिले संदेस लिखौ
+msg_channel_must_be_sms_or	चैनल sms या whatsapp होय का चाही
+msg_is_not_a_quantity	"{value}" मात्रा नाहीं है
+msg_must_be_more_than_0	"{value}" 0 से जादा होय का चाही
+msg_write_as_item_quantity_e	"{part}" का सामान=मात्रा के रूप मा लिखौ, जइसे Rice=0.2
+msg_reorder_level_can_t_be	फिर से मँगावै कै स्तर 0 से कम नाहीं होइ सकत
+msg_missing_kot_id	KOT id नाहीं है
+msg_unknown_kot	अनजान KOT: {id}
+msg_use_numbers_like_1_to	1 से 20 जइसन नंबर लगावौ
+msg_add_at_most_200_tables	एक बार मा जादा से जादा 200 मेज जोड़ौ
+msg_stock_move_missing_id	stock.move मा id नाहीं है
+msg_stock_ran_out_while_charging	{product_id} कै दाम लेत समय स्टॉक खतम होइ गवा
+msg_read	पढ़ौ {path}: {e}
+msg_write	लिखौ {path}: {e}
+msg_only_the_owner_can_export	दुकान का टेम्पलेट के रूप मा बस «मालिक» निकाल सकत है
+msg_is_not_empty	{path} खाली नाहीं है
+msg_scheme_names_an_item_that	योजना {scheme} मा अइसन सामान कै नाम है जउन अब मेनू पै नाहीं
+msg_no_usable_template_json_in	{path} मा काम लायक template.json नाहीं: {e}
+msg_tax_rate_must_be_between_2	टैक्स दर {name}: 0% से 100% के बीच होय का चाही
+msg_recipe_names_not_in_this	{dish}: बिधि मा {item} कै नाम है — ई टेम्पलेट मा नाहीं
+msg_scheme_no_item_named	योजना {scheme}: {name} नाम कै कौनौ सामान नाहीं
+msg_shop_logo	दुकान कै लोगो: {e}
+msg_unknown_staff_role	अनजान करमचारी भूमिका "{role}"
+msg_unknown_kot_slip_in_shop	shop_defaults.json मा अनजान kot_slip "{other}"
+msg_write_thumb	छोट फोटो लिखौ: {e}
+msg_type_the_amount_first	पहिले रकम लिखौ
+msg_only_one_way_can_be	बस एक तरीका खाली छोड़ा जाइ सकत है (ऊ बाकी रकम लेई)
+msg_each_way_needs_an_amount	हर तरीका मा सून्य से जादा रकम चाही
+msg_the_other_ways_already_cover	दूसर तरीका पहिले से रकम पूरा करत हैं — खाली वाला हटावौ
+msg_the_ways_add_up_to	तरीकन कै जोड़ {:.2} है, {:.2} नाहीं
 msg_no_table_named	"{name}" नाम कै कौनौ मेज नाहीं
 msg_cancelled_no_slip	{item} रद्द — “रसोई” स्क्रीन पै देखाई; KOT अपने आप छाप बंद है, एहसे रद्द पर्ची नाहीं
 msg_cancelled_slip	{item} रद्द — रसोई का रद्द पर्ची जाई

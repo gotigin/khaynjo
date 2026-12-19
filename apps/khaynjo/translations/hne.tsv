@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — रसोई टिकट बर �
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} बर CUPS raw कतार चाही या host:9100 बउरव
 msg_set_your_price_then_add	{name} — अपन दाम रखव, फेर «चीज जोड़व»
 msg_did_not_take_the_whole	{what} पूरा टिकट नइ लिस
+msg_empty_file	खाली फाइल
+msg_unknown_guest_list	अनजान पहुना सूची '{other}'
+msg_party_not_found	पार्टी नइ मिलिस
+msg_unknown_menu_template	अनजान मेनू टेम्पलेट '{template_id}'
+msg_csv_must_be_utf_8	CSV ह UTF-8 टेक्स्ट होना चाही
+msg_unknown_bank_movement	अनजान बैंक लेन-देन
+msg_branch_not_found	साखा नइ मिलिस
+msg_only_owner_or_admin_can	सिरिफ मालिक या एडमिन इतिहास साफ कर सकथें
+msg_that_item_is_no_longer	वो आइटम अब “आइटम” म नइ हे
+msg_private_code_must_be_digits	निजी कोड {PRIVATE_CODE_LEN} अंक के होना चाही
+msg_private_code_must_be_digits_2	निजी कोड म सिरिफ अंक होना चाही
+msg_unsupported_catalogue_index_schema_want	कैटलॉग इंडेक्स स्कीमा {n} नइ चलय (चाही {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	कैटलॉग मैनिफेस्ट स्कीमा {n} नइ चलय (चाही {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	कैटलॉग मैनिफेस्ट म id नइ हे
+msg_catalogue_manifest_missing_title	कैटलॉग मैनिफेस्ट म सीर्सक नइ हे
+msg_template_id_required	टेम्पलेट id जरूरी हे
+msg_unsafe_catalogue_path	असुरच्छित कैटलॉग पाथ '{rel}'
+msg_download_state	डाउनलोड के हालत: {e}
+msg_checksum_mismatch	चेकसम मेल नइ खावत: {rel}
+msg_unsupported_items_index_schema_want	आइटम इंडेक्स स्कीमा {n} नइ चलय (चाही {SCHEMA_V1})
+msg_shelf_packs_are_public_only	सेल्फ के पैक सिरिफ सार्वजनिक होथें
+msg_stub_template	अधूरा टेम्पलेट: {e}
+msg_catalogue_manifest_missing_template	कैटलॉग मैनिफेस्ट म टेम्पलेट नइ हे
+msg_template_checksum_mismatch	टेम्पलेट के चेकसम मेल नइ खावत
+msg_no_template_json_in	{path} म template.json नइ हे
+msg_currency_scale_overflow	मुद्रा स्केल ओवरफ्लो
+msg_amount_overflow	रकम ओवरफ्लो
+msg_money_overflow	पइसा ओवरफ्लो
+msg_bad_modifier_price_for	'{name}' बर मॉडिफायर के दाम गलत हे
+msg_modifier_price_cannot_be_negative	मॉडिफायर के दाम ऋणात्मक नइ हो सकय
+msg_option_group_needs_a_name	विकल्प समूह ल नाम चाही (जइसे आकार*: छोटे=199 या टॉपिंग+3: …)
+msg_bad_max_after_in_use	'{raw}' म + के बाद अधिकतम संख्या गलत हे — टॉपिंग+3: लिखव
+msg_add_on_max_is_at	ऐड-ऑन के अधिकतम संख्या 20 तक हो सकथे
+msg_bad_schedule_price_in	'{part}' म समय-सूची के दाम गलत हे
+msg_schedule_price_cannot_be_negative	समय-सूची के दाम ऋणात्मक नइ हो सकय
+msg_schedule_window_needs_a_time	समय-सूची के अवधि बर समय-सीमा चाही
+msg_schedule_needs_hh_mm_hh	'{part}' म समय-सूची बर HH:MM-HH:MM चाही
+msg_time_range_needs_hh_mm	समय-सीमा HH:MM-HH:MM म चाही, मिलिस '{s}'
+msg_bad_time_want_hh_mm	गलत समय '{s}' (HH:MM चाही)
+msg_bad_day	गलत दिन '{a}'
+msg_not_a_branch_snapshot	साखा के स्नैपशॉट नो हे: {e}
+msg_not_a_plain_http_s	सादा http(s) पता नो हे
+msg_a_development_build_talks_only	डेवलपमेंट बिल्ड सिरिफ इही मसीन या LAN ले गोठियाथे, {host} ले नइ
+msg_a_release_build_talks_to	रिलीज बिल्ड प्रोडक्सन ले सिरिफ https म गोठियाथे
+msg_a_release_build_never_talks	रिलीज बिल्ड कभू लोकल या LAN पता ({host}) ले नइ गोठियाय
+msg_type_a_range_like_d1	D1-D20 जइसे रेंज लिखव
+msg_quantity_required	मात्रा जरूरी हे
+msg_quantity_must_be_a_number	मात्रा ह संख्या होना चाही
+msg_amount_required	रकम जरूरी हे
+msg_invalid_amount	गलत रकम
+msg_too_many_decimal_places	दसमलव के बाद बहुत जादा अंक
+msg_invalid_percent	गलत प्रतिसत
+msg_percent_must_be_between_0	प्रतिसत 0 अउ 100 के बीच होना चाही
+msg_this_template_is_for_not	ए टेम्पलेट {app} बर हे, Khaynjo बर नइ
+msg_this_template_needs_a_newer	ए टेम्पलेट बर नवा Khaynjo चाही — पहिली ऐप ल अपडेट करव
+msg_windows_did_not_allow_it	Windows ह अनुमति नइ दिस (एडमिन प्रॉम्प्ट ल मना कर दे गिस)
+msg_the_firewall_rule_was_not	फायरवॉल नियम नइ जुड़िस — ए PC के एडमिन खाता चलइया ले कहव
+msg_no_admin_prompt_on_this	ए कंप्यूटर म एडमिन प्रॉम्प्ट नइ हे (pkexec: {e}) — एकर फायरवॉल म TCP {DEFAULT_PORT} अउ UDP {DISCOVERY_PORT} खोलव
+msg_the_firewall_still_blocks_tcp	फायरवॉल अभी घलो TCP {DEFAULT_PORT} ल रोकत हे — एला फायरवॉल सेटिंग म खोलव
+msg_could_not_free_port_for	ए दुकान बर पोर्ट {DEFAULT_PORT} खाली नइ हो सकिस — ऐप ल फेर ले चालू करव
+msg_shop_lan_is_starting_tap	दुकान के LAN चालू होवत हे — “अतिरिक्त टिल की अनुमति दें” ल फेर दबाव
+msg_port_is_busy_close_the	पोर्ट {DEFAULT_PORT} बिजी हे — ए कंप्यूटर म दूसर दुकान ऐप ल बंद करव, फेर “अतिरिक्त टिल की अनुमति दें” ल फेर दबाव ({e})
+msg_every_sent_dish_is_skipped	भेजे गे जम्मो व्यंजन छोड़ दे गे हें — जेन ल फेर छापना हे ओमन म “छाप म” दबाव
+msg_missing_kot_id_send_a	KOT id नइ हे — पहिली KOT भेजव, फेर दुबारा छापव
+msg_kot_has_no_dishes_to	KOT {kot_no} म छापे बर कोनो व्यंजन नइ हे
+msg_not_allowed_to_reprint_kitchen	रसोई म फेर छापे के अनुमति नइ: {name}
+msg_no_cancelled_dishes_on_this	ए ऑर्डर म कोनो रद्द व्यंजन नइ हे
+msg_not_allowed_to_print_kitchen	रसोई म छापे के अनुमति नइ: {name}
+msg_connection_closed_before_the_request	अनुरोध पूरा होए ले पहिली कनेक्सन बंद होगे
+msg_customer_not_found_pick_an	ग्राहक नइ मिलिस — कोनो पहिली ले बने पार्टी चुनव
+msg_customer_required	ग्राहक जरूरी हे
+msg_bad_pay_method	गलत भुगतान तरीका
+msg_table_not_found_2	टेबल नइ मिलिस
+msg_needs_a_customer	{what} बर ग्राहक चाही
+msg_multi_tender_sale_must_use	कई तरीका वाले बिक्री म भुगतान तरीका “बांटव” होना चाही
+msg_amount_does_not_fit_in	रकम {value} ह 64-बिट पूर्णांक म नइ समावय (ओवरफ्लो)
+msg_expected_a_whole_number_got	पूरा संख्या चाही रहिस, मिलिस {value}
+msg_could_not_build_bill_image	बिल के फोटू नइ बन सकिस
+msg_these_books_were_written_by	ए बही ल नवा Khaynjo (स्कीमा {from}) ह लिखे हे। एला खोले बर उही संस्करण इंस्टॉल करव — ए बिल्ड सिरिफ स्कीमा {SCHEMA_VERSION} अउ जुन्ना ल खोलथे। तुंहर फाइल नइ बदलिस।
+msg_could_not_check_the_books	बही ल जांचे नइ जा सकिस: {e}
+msg_these_books_are_damaged_restore	ए बही खराब हे ({check})। “सेटिंग” → “बैकअप” ले बैकअप वापस लावव (या कोनो सही .sqlite3 ल backups फोल्डर म कॉपी करव)। फाइल ल अपग्रेड नइ करे गिस।
+msg_owner_pin_is_already_set	मालिक के PIN पहिली ले सेट हे
+msg_pin_must_be_4_12	PIN 4–12 अंक के होना चाही
+msg_owner_account_missing	मालिक के खाता नइ हे
+msg_no_pin_reset_is_pending	कोनो PIN रीसेट बाकी नइ हे
+msg_choose_a_pin_other_than	0000 ल छोड़ के कोनो PIN चुनव
+msg_pairing_code_missing	पेयरिंग कोड नइ हे
+msg_server_address_required	सर्वर के पता जरूरी हे
+msg_server_id_missing	सर्वर id नइ हे
+msg_opening_credit_is_only_during	सुरुआती उधार सिरिफ सेटअप के बखत डारे जा सकथे
+msg_only_the_owner_can_seed	सिरिफ मालिक सुरुआती उधार डार सकथे
+msg_opening_balance_must_be_0	सुरुआती बकाया > 0 होना चाही
+msg_table_name_required	टेबल के नाम जरूरी हे
+msg_a_table_named_already_exists	{name} नाम के टेबल पहिली ले हे
+msg_this_table_has_an_open	ए टेबल म खुला ऑर्डर हे — पहिली ओकर बिल बनावव, ओला दूसर टेबल म ले जावव या टेबल खाली करव
+msg_product_not_found	आइटम नइ मिलिस
+msg_no_printer_for_that_place	ओ जगा बर कोनो प्रिंटर नइ हे — दुकान के डिवाइस म एक प्रिंटर लगावव
+msg_kitchen_no_station_does_not	रसोई (बिना स्टेसन) नइ छापय
+msg_enter_at_least_one_payment	कम से कम एक भुगतान रकम डारव
+msg_do_not_nest_mixed_pay	मिलवा भुगतान के भीतर फेर मिलवा भुगतान झन डारव
+msg_use_cash_upi_card_and	नकद, UPI, कार्ड अउ/या उधार बउरव
+msg_each_tender_can_appear_only	हर भुगतान तरीका सिरिफ एक बार आ सकथे
+msg_pick_a_customer_for_the	उधार वाले हिस्सा बर ग्राहक चुनव
+msg_payment_parts_must_equal_bill	भुगतान के हिस्सा ({sum}) बिल ({charged}) के बरोबर होना चाही
+msg_a_0_bill_needs_one	₹0 के बिल बर ₹0 के एक भुगतान तरीका चाही
+msg_each_payment_amount_must_be	हर भुगतान रकम > 0 होना चाही
+msg_expense_must_be_0	खरचा > 0 होना चाही
+msg_not_allowed_to_log_expenses	खरचा लिखे के अनुमति नइ
+msg_say_how_the_expense_was	बतावव के खरचा कइसे चुकाय गिस
+msg_payment_parts_must_equal_the	भुगतान के हिस्सा ({sum}) खरचा ({amount_paise}) के बरोबर होना चाही
+msg_each_part_must_be_0	हर हिस्सा > 0 होय अउ नकद, बैंक, UPI/rail या कार्ड ले चुकाय गे होय
+msg_amount_must_be_0	रकम > 0 होना चाही
+msg_not_allowed_to_post_bank	बैंक लेन-देन लिखे के अनुमति नइ
+msg_bank_movement_not_found	बैंक लेन-देन नइ मिलिस
+msg_unknown_language	अनजान भासा
+msg_unknown_country_code	अनजान देस कोड "{code}"
+msg_tax_rate_name_required	टैक्स दर के नाम जरूरी हे
+msg_tax_rate_must_be_between	टैक्स दर 0% अउ 100% के बीच होना चाही
+msg_tax_rate_not_found	टैक्स दर नइ मिलिस
+msg_no_tax_rate_named_type	"{typed}" नाम के कोनो टैक्स दर नइ हे — नाम या प्रतिसत लिखव
+msg_tax_must_be_between_0	टैक्स % 0 अउ 100 के बीच होना चाही
+msg_only_the_owner_can_change	सिरिफ मालिक अतिरिक्त टिल बदल सकथे
+msg_only_the_owner_can_change_2	सिरिफ मालिक सुन्ना-मूल्य बिक्री बदल सकथे
+msg_period_must_be_1_90	अवधि 1–90 दिन होना चाही
+msg_show_between_1_and_100	1 ले 100 आइटम के बीच देखावव
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png या webp बउरव (WebP के रूप म सहेजे जाथे)
+msg_business_name_required	बेवसाय के नाम जरूरी हे
+msg_active_branch_missing	चालू साखा नइ हे
+msg_branch_name_required	साखा के नाम जरूरी हे
+msg_branch_name_already_used	साखा के नाम पहिली ले बउरे जात हे
+msg_category_not_found	श्रेणी नइ मिलिस
+msg_category_name_required	श्रेणी के नाम जरूरी हे
+msg_station_name_required	स्टेसन के नाम जरूरी हे
+msg_a_kitchen_station_named_already	{name} नाम के रसोई स्टेसन पहिली ले हे
+msg_station_required	स्टेसन जरूरी हे
+msg_stock_change_must_not_be	स्टॉक बदलाव सुन्ना नइ हो सकय
+msg_not_enough_stock_for_on	{item} के स्टॉक पूरा नइ हे: {on_hand} हाथ म हे
+msg_purchase_needs_at_least_one	खरीदी म कम से कम एक आइटम चाही
+msg_on_account_purchase_needs_a	खाता म खरीदी बर सप्लायर पार्टी चाही
+msg_supplier_party_not_found	सप्लायर पार्टी नइ मिलिस
+msg_purchase_quantity_must_be_0	खरीदी मात्रा > 0 होना चाही
+msg_unit_cost_cannot_be_negative	इकाई लागत ऋणात्मक नइ हो सकय
+msg_product_not_found_2	आइटम नइ मिलिस: {product_id}
+msg_type_delete_cloud_to_wipe	क्लाउड बैकअप ल घलो मेटाय बर DELETE CLOUD लिखव
+msg_snapshot_has_no_branch_id	स्नैपशॉट म साखा id नइ हे
+msg_that_snapshot_is_from_this	वो स्नैपशॉट इही डिवाइस के अपन साखा के हे
+msg_type_the_variants_e_g	वेरिएंट लिखव, जइसे हाफ=120, फुल=200
+msg_note_text_required	नोट के टेक्स्ट जरूरी हे
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png या webp बउरव
+msg_use_pdf_or_txt	pdf या txt बउरव
+msg_unknown_attachment_entity	अनजान अटैचमेंट इकाई
+msg_no_file_on_this_attachment	ए अटैचमेंट म कोनो फाइल नइ हे
+msg_credit_limit_exceeded_outstanding_limit	उधार सीमा पार: बकाया {owed} / सीमा {limit} (पइसा)
+msg_not_enough_stock_for_on_2	{item} के स्टॉक पूरा नइ हे: {on_hand} हाथ म, बिल म {qty}
+msg_voucher_balance_changed_clear_redeem	वाउचर बैलेंस बदलगे — रिडीम हटावव अउ फेर कोसिस करव
+msg_split_parts_must_equal_bill	बंटवारा के हिस्सा ({sum}) बिल ({total_paise}) के बरोबर होना चाही
+msg_amend_reason_required	संशोधन के कारन जरूरी हे
+msg_only_completed_sales_can_be	सिरिफ पूरा होय बिक्री म संशोधन हो सकथे
+msg_sale_not_found_or_not	बिक्री नइ मिलिस या ओमा संशोधन नइ हो सकय
+msg_not_allowed_to_void	रद्द करे के अनुमति नइ
+msg_void_reason_required	रद्द करे के कारन जरूरी हे
+msg_sale_not_found_or_already	बिक्री नइ मिलिस या पहिली ले रद्द हे
+msg_not_allowed_to_undo	पहिली जइसन करे के अनुमति नइ
+msg_sale_already_voided	बिक्री पहिली ले रद्द हे
+msg_too_late_to_undo_void	पहिली जइसन करे बर बहुत देर होगे — एकर बदला “दिन बही” ले बिक्री रद्द करव
+msg_only_the_seller_can_undo	सिरिफ बेचइया ह ए बिक्री ल पहिली जइसन कर सकथे
+msg_not_allowed_to_refund	वापसी के अनुमति नइ
+msg_refund_reason_required	वापसी के कारन जरूरी हे
+msg_sale_not_found_or_not_2	बिक्री नइ मिलिस या वापसी लाइक नइ हे
+msg_only_the_owner_can_forget	सिरिफ मालिक जुड़े डिवाइस ल भुला सकथे
+msg_only_the_owner_can_change_3	सिरिफ मालिक पेयरिंग कोड बदल सकथे
+msg_the_two_pins_do_not	दूनों PIN मेल नइ खावत
+msg_emergency_pin_must_be_4	आपातकालीन PIN 4–12 अंक के होना चाही
+msg_choose_a_pin_that_is	अइसे PIN चुनव जेन कोनो के अनलॉक PIN झन होय (तुंहर घलो नइ)
+msg_choose_a_pin_that_is_2	अइसे PIN चुनव जेन कोनो के लॉगिन पासवर्ड झन होय
+msg_emergency_server_login_needs_a	आपातकालीन सर्वर लॉगिन बर यूजरनेम या ईमेल चाही
+msg_the_two_passwords_do_not	दूनों पासवर्ड मेल नइ खावत
+msg_emergency_server_password_must_be	आपातकालीन सर्वर पासवर्ड कम से कम 6 अक्छर के होना चाही
+msg_choose_a_password_that_is	अइसे पासवर्ड चुनव जेन कोनो के लॉगिन पासवर्ड झन होय
+msg_choose_a_password_that_is_2	अइसे पासवर्ड चुनव जेन कोनो के अनलॉक PIN झन होय
+msg_choose_a_username_that_is	अइसे यूजरनेम चुनव जेन कोनो कर्मचारी के लॉगिन झन होय
+msg_choose_a_username_that_is_2	अइसे यूजरनेम चुनव जेन तुंहर सामान्य क्लाउड ईमेल झन होय
+msg_pick_staff_not_owner_for	ए अनलॉक तरीका बर मालिक नइ, कर्मचारी चुनव
+msg_owner_admin_or_manager_pin	एला मंजूर करे बर मालिक, एडमिन या मैनेजर के PIN चाही
+msg_that_pin_is_not_an	वो PIN मालिक, एडमिन या मैनेजर के PIN नो हे
+msg_could_not_allocate_a_free	खाली यूजरनेम नइ मिल सकिस
+msg_staff_name_required	कर्मचारी के नाम जरूरी हे
+msg_username_required	यूजरनेम जरूरी हे
+msg_username_is_already_used_pick	यूजरनेम "{login_id}" पहिली ले बउरे जात हे — दूसर चुनव
+msg_not_allowed_to_manage_team	टीम सम्हाले के अनुमति नइ
+msg_cannot_create_or_assign_owner	अइसे मालिक नइ बनाय या सौंपे जा सकय
+msg_cannot_give_a_job_above	अपन ले ऊंच पद नइ दे सकव
+msg_cannot_grant_screens_you_do	जेन स्क्रीन तुंहर करा नइ हे, ओला नइ दे सकव
+msg_cannot_grant_rights_you_do	जेन अधिकार तुंहर करा नइ हे, ओला नइ दे सकव
+msg_cannot_change_owner_this_way	अइसे मालिक ल नइ बदले जा सकय
+msg_only_the_owner_can_change_4	तुंहर ले ऊंच पद वाले ल सिरिफ मालिक बदल सकथे
+msg_staff_not_found	कर्मचारी नइ मिलिस
+msg_cannot_change_owner_permissions_this	अइसे मालिक के अनुमति नइ बदले जा सकय
+msg_staff_not_found_or_is	कर्मचारी नइ मिलिस या वो मालिक हे
+msg_cannot_change_owner_login_this	अइसे मालिक के लॉगिन नइ बदले जा सकय
+msg_password_must_be_at_least	पासवर्ड कम से कम 4 अक्छर के होना चाही
+msg_only_the_user_can_change	सिरिफ उपयोगकर्ता ह अपन पासवर्ड बदल सकथे
+msg_only_you_can_change_your	सिरिफ तुमन अपन PIN बदल सकथव
+msg_only_they_can_change_their	अपन PIN ल सिरिफ उमन खुदे बदल सकथें
+msg_cannot_deactivate_yourself	तुमन खुद ल बंद नइ कर सकव
+msg_table_is_already_in_use	टेबल पहिली ले बउरे जात हे
+msg_table_is_not_running	टेबल चालू नइ हे
+msg_this_table_has_an_open_2	ए टेबल म खुला बिल हे — पहिली भुगतान लिखव, तेकर बाद टेबल खाली होही
+msg_not_allowed_for_kitchen	रसोई बर अनुमति नइ
+msg_ticket_already_finished	टिकट पहिली ले पूरा होगे हे
+msg_only_a_finished_ticket_can	सिरिफ पूरा होय टिकट ल वापस लाय जा सकथे
+msg_that_ticket_is_too_old	वो टिकट वापस लाय बर बहुत जुन्ना हे
+msg_cannot_recall_this_ticket	ए टिकट ल वापस नइ लाय जा सकय
+msg_scheme_name_required	स्कीम के नाम जरूरी हे
+msg_party_name_required	पार्टी के नाम जरूरी हे
+msg_has_a_debtor_advance_balance	{name} म देनदार/अग्रिम बकाया हे — मेटाय ले पहिली चुकता करव या बट्टा खाता म डारव
+msg_has_a_creditor_ap_balance	{name} के लेनदार (AP) बकाया हे — मेटाय ले पहिली भुगतान करव या बट्टा खाता म डारव
+msg_not_allowed_to_collect_credit	उधार वसूले के अनुमति नइ
+msg_use_cash_upi_rail_or	नकद, UPI/rail या कार्ड बउरव
+msg_only_owner_manager_can_write	सिरिफ मालिक/मैनेजर उधार ल बट्टा खाता म डार सकथें
+msg_nothing_to_write_off_balance	बट्टा खाता म डारे बर कुछु नइ — बकाया पहिली ले साफ हे
+msg_write_off_needs_a_reason	बट्टा खाता बर कारन चाही
+msg_nothing_payable_for_this_party	ए पार्टी ल कुछु देना नइ हे
+msg_only_owner_manager_can_write_2	सिरिफ मालिक/मैनेजर देनदारी ल बट्टा खाता म डार सकथें
+msg_nothing_to_write_off	बट्टा खाता म डारे बर कुछु नइ
+msg_only_the_owner_can_change_5	चुने के सूची म कोन इकाई दिखय, एला सिरिफ मालिक बदल सकथे
+msg_unknown_unit	अनजान इकाई '{code}'
+msg_unit_code_and_name_required	इकाई कोड अउ नाम जरूरी हे
+msg_is_a_currency_not_a	'{code}' एक मुद्रा हे, नाप के इकाई नो हे — पइसा ल कभू वजन या लंबाई जइसे नइ बदले जाय
+msg_need_two_different_unit_codes	दू अलग इकाई कोड चाही
+msg_conversion_factor_must_be_0	बदलाव गुणक > 0 होना चाही
+msg_unit_does_not_exist_add	इकाई '{code}' नइ हे — पहिली इकाई जोड़व
+msg_is_a_standard_unit_its	'{from_code}' मानक इकाई हे — एकर बदलाव तय अउ अपने-आप होथे। एकर बदला दूसर इकाई बनावव (जइसे 1 बोरी = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ल {to_code} ({b}) ले नइ जोड़ सकव — नाप के अलग किसम
+msg_that_would_make_a_loop	एकर ले चक्कर बन जाही — '{to_code}' पहिली ले '{from_code}' कोती लहुटथे
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) ल {to_code} ({to_family}) म नइ बदल सकव — नाप के अलग किसम
+msg_converted_quantity_is_too_large	बदले गे मात्रा बहुत बड़े हे
+msg_could_not_write_the_backup	बैकअप ल {path} म नइ लिखे जा सकिस: {e}
+msg_could_not_copy_the_backup	बैकअप ल {path} म कॉपी नइ करे जा सकिस: {e}
+msg_no_backup_at	{path} म कोनो बैकअप नइ हे
+msg_could_not_restore_the_books	वापस नइ लाय जा सकिस — बही बिजी रहिस; फेर कोसिस करव
+msg_not_enough_stock_for_on_3	{name} के स्टॉक पूरा नइ हे: {on_hand} हाथ म, संशोधन बर {qty} चाही
+msg_is_damaged_pick_another_backup	{file} खराब हे ({check}) — दूसर बैकअप चुनव
+msg_is_another_app_s_backup	{file} कोनो दूसर ऐप के बैकअप हे, ए बही के नइ
+msg_was_made_by_a_newer	{file} ल नवा Khaynjo (स्कीमा {n}) ह बनाय हे; ए बिल्ड स्कीमा {SCHEMA_VERSION} तक खोलथे
+msg_bad_counter_draft	गलत काउंटर ड्राफ्ट: {e}
+msg_no_open_counter_draft_with	ओ id के कोनो खुला काउंटर ड्राफ्ट नइ हे
+msg_nothing_to_park_add_items	रोक के रखे बर कुछु नइ — कार्ट म आइटम जोड़व
+msg_that_counter_draft_is_no	वो काउंटर ड्राफ्ट अब खुला नइ हे
+msg_waitlist_entry_not_found_or	वेटलिस्ट के एंट्री नइ मिलिस या पहिली ले बइठार दे गे हे
+msg_waitlist_entry_not_found	वेटलिस्ट के एंट्री नइ मिलिस
+msg_only_unsent_lines_can_change	सिरिफ नइ भेजे गे लाइन के रसोई बदल सकथे
+msg_no_open_order_on_that	ओ टेबल म कोनो खुला ऑर्डर नइ हे
+msg_no_open_bill	कोनो खुला बिल नइ हे
+msg_need_at_least_as_many	बरोबर बांटे बर कम से कम पहुना मन जतका आइटम चाही
+msg_assign_seat_numbers_on_at	पहिली कम से कम दू आइटम समूह म सीट नंबर लगावव
+msg_no_items_in_that_category	ओ श्रेणी म कोनो आइटम नइ हे
+msg_price_cannot_be_negative	दाम ऋणात्मक नइ हो सकय
+msg_give_a_percent_or_a	प्रतिसत या तय रकम देवव
+msg_top_up_must_be_positive	टॉप-अप धनात्मक होना चाही
+msg_spend_must_be_positive	खरचा धनात्मक होना चाही
+msg_wallet_has_only	वॉलेट म सिरिफ {amount} हे
+msg_voucher_code_required	वाउचर कोड जरूरी हे
+msg_voucher_amount_must_be_positive	वाउचर रकम धनात्मक होना चाही
+msg_voucher_not_found	वाउचर नइ मिलिस
+msg_wrong_pin	गलत PIN
+msg_is_already_clocked_in	{name} पहिली ले हाजिरी लगा चुके हे
+msg_is_not_clocked_in	{name} ह हाजिरी नइ लगाय हे
+msg_add_at_least_one_line	कम से कम एक लाइन जोड़व
+msg_purchase_order_not_found	खरीदी ऑर्डर नइ मिलिस
+msg_po_already_received_or_cancelled	PO पहिली ले मिल गे हे या रद्द होगे हे
+msg_unknown_product	अनजान आइटम {pid}
+msg_no_lines_to_transfer	ट्रांसफर करे बर कोनो लाइन नइ हे
+msg_bad_transfer_file	गलत ट्रांसफर फाइल: {e}
+msg_bad_aggregator_file	गलत एग्रीगेटर फाइल: {e}
+msg_at_most_dishes_at_a	एक बार म जादा ले जादा {GUEST_ORDER_MAX_ITEMS} व्यंजन
+msg_no_owner_on_books	बही म कोनो मालिक नइ हे
+msg_that_dish_is_not_on	वो व्यंजन पहुना मेनू म नइ हे — कुछु नइ जोड़े गिस
+msg_type_a_message_first	पहिली संदेस लिखव
+msg_channel_must_be_sms_or	चैनल sms या whatsapp होना चाही
+msg_is_not_a_quantity	"{value}" मात्रा नो हे
+msg_must_be_more_than_0	"{value}" 0 ले जादा होना चाही
+msg_write_as_item_quantity_e	"{part}" ल आइटम=मात्रा कस लिखव, जइसे चाउंर=0.2
+msg_reorder_level_can_t_be	रीऑर्डर स्तर ऋणात्मक नइ हो सकय
+msg_missing_kot_id	KOT id नइ हे
+msg_unknown_kot	अनजान KOT: {id}
+msg_use_numbers_like_1_to	1 ले 20 जइसे संख्या बउरव
+msg_add_at_most_200_tables	एक बार म जादा ले जादा 200 टेबल जोड़व
+msg_stock_move_missing_id	stock.move म id नइ हे
+msg_stock_ran_out_while_charging	{product_id} चार्ज करत बखत स्टॉक सिरागे
+msg_read	{path} पढ़ना: {e}
+msg_write	{path} लिखना: {e}
+msg_only_the_owner_can_export	सिरिफ मालिक दुकान ल टेम्पलेट के रूप म निर्यात कर सकथे
+msg_is_not_empty	{path} खाली नइ हे
+msg_scheme_names_an_item_that	स्कीम {scheme} म अइसे आइटम हे जेन अब मेनू म नइ हे
+msg_no_usable_template_json_in	{path} म काम के template.json नइ हे: {e}
+msg_tax_rate_must_be_between_2	टैक्स दर {name}: 0% अउ 100% के बीच होना चाही
+msg_recipe_names_not_in_this	{dish}: रेसिपी म {item} हे — जेन ए टेम्पलेट म नइ हे
+msg_scheme_no_item_named	स्कीम {scheme}: {name} नाम के कोनो आइटम नइ हे
+msg_shop_logo	दुकान के लोगो: {e}
+msg_unknown_staff_role	अनजान कर्मचारी भूमिका '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json म अनजान kot_slip '{other}'
+msg_write_thumb	थंबनेल लिखना: {e}
+msg_type_the_amount_first	पहिली रकम लिखव
+msg_only_one_way_can_be	सिरिफ एक तरीका खाली छोड़े जा सकथे (ओमा बाकी रकम जाथे)
+msg_each_way_needs_an_amount	हर तरीका म सुन्ना ले जादा रकम चाही
+msg_the_other_ways_already_cover	बाकी तरीका पहिली ले पूरा रकम भर देथें — खाली वाले ल हटावव
+msg_the_ways_add_up_to	तरीका मन के जोड़ {:.2} हे, {:.2} नइ
 msg_no_table_named	"{name}" नाम के कोनो मेज़ नइ हे
 msg_cancelled_no_slip	{item} रद्द — “रसोई” स्क्रीन म दिखही; KOT ऑटो-प्रिंट बंद हे, एकरे सेती रद्द पर्ची नइ छपय
 msg_cancelled_slip	{item} रद्द — रसोई ला रद्द पर्ची मिलही

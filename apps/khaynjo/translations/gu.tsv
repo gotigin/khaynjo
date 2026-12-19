@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — રસોડાની સ્લિ
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} ને CUPS raw કતાર જોઈએ, અથવા host:9100 વાપરો
 msg_set_your_price_then_add	{name} — તમારો ભાવ મૂકો, પછી «આઇટમ ઉમેરો»
 msg_did_not_take_the_whole	{what} એ આખી સ્લિપ સ્વીકારી નહીં
+msg_empty_file	ખાલી ફાઇલ
+msg_unknown_guest_list	અજાણી મહેમાન યાદી '{other}'
+msg_party_not_found	પાર્ટી મળી નહીં
+msg_unknown_menu_template	અજાણ્યું મેનૂ ટેમ્પ્લેટ '{template_id}'
+msg_csv_must_be_utf_8	CSV UTF-8 ટેક્સ્ટમાં હોવું જોઈએ
+msg_unknown_bank_movement	અજાણી બેંક લેવડદેવડ
+msg_branch_not_found	શાખા મળી નહીં
+msg_only_owner_or_admin_can	ફક્ત માલિક અથવા એડમિન ઇતિહાસ સાફ કરી શકે છે
+msg_that_item_is_no_longer	એ આઇટમ હવે «વસ્તુઓ»માં નથી
+msg_private_code_must_be_digits	ખાનગી કોડ {PRIVATE_CODE_LEN} અંકોનો હોવો જોઈએ
+msg_private_code_must_be_digits_2	ખાનગી કોડમાં ફક્ત અંકો જ હોવા જોઈએ
+msg_unsupported_catalogue_index_schema_want	અસમર્થિત કૅટલૉગ ઇન્ડેક્સ સ્કીમા {n} (જોઈએ {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	અસમર્થિત કૅટલૉગ મેનિફેસ્ટ સ્કીમા {n} (જોઈએ {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	કૅટલૉગ મેનિફેસ્ટમાં id નથી
+msg_catalogue_manifest_missing_title	કૅટલૉગ મેનિફેસ્ટમાં શીર્ષક નથી
+msg_template_id_required	ટેમ્પ્લેટ id જરૂરી છે
+msg_unsafe_catalogue_path	અસુરક્ષિત કૅટલૉગ પાથ '{rel}'
+msg_download_state	ડાઉનલોડની સ્થિતિ: {e}
+msg_checksum_mismatch	ચેકસમ મેળ ખાતો નથી: {rel}
+msg_unsupported_items_index_schema_want	અસમર્થિત આઇટમ ઇન્ડેક્સ સ્કીમા {n} (જોઈએ {SCHEMA_V1})
+msg_shelf_packs_are_public_only	શેલ્ફના પેક ફક્ત જાહેર જ હોય છે
+msg_stub_template	અધૂરું ટેમ્પ્લેટ: {e}
+msg_catalogue_manifest_missing_template	કૅટલૉગ મેનિફેસ્ટમાં ટેમ્પ્લેટ નથી
+msg_template_checksum_mismatch	ટેમ્પ્લેટનો ચેકસમ મેળ ખાતો નથી
+msg_no_template_json_in	{path}માં template.json નથી
+msg_currency_scale_overflow	ચલણ સ્કેલ ઓવરફ્લો
+msg_amount_overflow	રકમ ઓવરફ્લો
+msg_money_overflow	નાણાં ઓવરફ્લો
+msg_bad_modifier_price_for	'{name}' માટે મોડિફાયરનો ભાવ ખોટો છે
+msg_modifier_price_cannot_be_negative	મોડિફાયરનો ભાવ ઋણ ન હોઈ શકે
+msg_option_group_needs_a_name	વિકલ્પ જૂથને નામ જોઈએ (જેમ કે કદ*: નાનું=199 અથવા ટોપિંગ+3: …)
+msg_bad_max_after_in_use	'{raw}'માં + પછીની મહત્તમ સંખ્યા ખોટી છે — ટોપિંગ+3: લખો
+msg_add_on_max_is_at	ઍડ-ઑનની મહત્તમ સંખ્યા 20 સુધી હોઈ શકે
+msg_bad_schedule_price_in	'{part}'માં સમયપત્રકનો ભાવ ખોટો છે
+msg_schedule_price_cannot_be_negative	સમયપત્રકનો ભાવ ઋણ ન હોઈ શકે
+msg_schedule_window_needs_a_time	સમયપત્રકના ગાળા માટે સમયમર્યાદા જોઈએ
+msg_schedule_needs_hh_mm_hh	'{part}'માં સમયપત્રક માટે HH:MM-HH:MM જોઈએ
+msg_time_range_needs_hh_mm	સમયમર્યાદા HH:MM-HH:MMમાં જોઈએ, મળ્યું '{s}'
+msg_bad_time_want_hh_mm	ખોટો સમય '{s}' (HH:MM જોઈએ)
+msg_bad_day	ખોટો દિવસ '{a}'
+msg_not_a_branch_snapshot	શાખાનો સ્નેપશૉટ નથી: {e}
+msg_not_a_plain_http_s	સાદું http(s) સરનામું નથી
+msg_a_development_build_talks_only	ડેવલપમેન્ટ બિલ્ડ ફક્ત આ મશીન કે LAN સાથે વાત કરે છે, {host} સાથે નહીં
+msg_a_release_build_talks_to	રિલીઝ બિલ્ડ પ્રોડક્શન સાથે ફક્ત https પર વાત કરે છે
+msg_a_release_build_never_talks	રિલીઝ બિલ્ડ ક્યારેય લોકલ કે LAN સરનામા ({host}) સાથે વાત કરતું નથી
+msg_type_a_range_like_d1	D1-D20 જેવી રેન્જ લખો
+msg_quantity_required	જથ્થો જરૂરી છે
+msg_quantity_must_be_a_number	જથ્થો સંખ્યા હોવો જોઈએ
+msg_amount_required	રકમ જરૂરી છે
+msg_invalid_amount	અમાન્ય રકમ
+msg_too_many_decimal_places	દશાંશ પછી ઘણા વધુ અંકો
+msg_invalid_percent	અમાન્ય ટકા
+msg_percent_must_be_between_0	ટકા 0 અને 100 વચ્ચે હોવા જોઈએ
+msg_this_template_is_for_not	આ ટેમ્પ્લેટ {app} માટે છે, Khaynjo માટે નહીં
+msg_this_template_needs_a_newer	આ ટેમ્પ્લેટ માટે નવું Khaynjo જોઈએ — પહેલાં ઍપ અપડેટ કરો
+msg_windows_did_not_allow_it	Windows એ મંજૂરી ન આપી (એડમિન પ્રોમ્પ્ટ નકારાયો)
+msg_the_firewall_rule_was_not	ફાયરવૉલ નિયમ ઉમેરાયો નહીં — આ PCનું એડમિન ખાતું સંભાળનારને પૂછો
+msg_no_admin_prompt_on_this	આ કમ્પ્યુટર પર એડમિન પ્રોમ્પ્ટ નથી (pkexec: {e}) — તેના ફાયરવૉલમાં TCP {DEFAULT_PORT} અને UDP {DISCOVERY_PORT} ખોલો
+msg_the_firewall_still_blocks_tcp	ફાયરવૉલ હજી TCP {DEFAULT_PORT} રોકે છે — તેને ફાયરવૉલ સેટિંગ્સમાં ખોલો
+msg_could_not_free_port_for	આ દુકાન માટે પોર્ટ {DEFAULT_PORT} ખાલી ન થઈ શક્યો — ઍપ ફરી શરૂ કરો
+msg_shop_lan_is_starting_tap	દુકાનનું LAN શરૂ થઈ રહ્યું છે — «વધારાના ટિલની મંજૂરી આપો» ફરી દબાવો
+msg_port_is_busy_close_the	પોર્ટ {DEFAULT_PORT} વ્યસ્ત છે — આ કમ્પ્યુટર પરની બીજી દુકાન ઍપ બંધ કરો, પછી «વધારાના ટિલની મંજૂરી આપો» ફરી દબાવો ({e})
+msg_every_sent_dish_is_skipped	મોકલેલી બધી વાનગીઓ છોડી દેવાઈ છે — જે ફરી છાપવી હોય તેના પર «છાપમાં» દબાવો
+msg_missing_kot_id_send_a	KOT id નથી — પહેલાં KOT મોકલો, પછી ફરી છાપો
+msg_kot_has_no_dishes_to	KOT {kot_no}માં છાપવા માટે કોઈ વાનગી નથી
+msg_not_allowed_to_reprint_kitchen	રસોડામાં ફરી છાપવાની મંજૂરી નથી: {name}
+msg_no_cancelled_dishes_on_this	આ ઑર્ડરમાં કોઈ રદ વાનગી નથી
+msg_not_allowed_to_print_kitchen	રસોડામાં છાપવાની મંજૂરી નથી: {name}
+msg_connection_closed_before_the_request	વિનંતી પૂરી થાય તે પહેલાં કનેક્શન બંધ થઈ ગયું
+msg_customer_not_found_pick_an	ગ્રાહક મળ્યો નહીં — હાલની કોઈ પાર્ટી પસંદ કરો
+msg_customer_required	ગ્રાહક જરૂરી છે
+msg_bad_pay_method	ખોટી ચુકવણી રીત
+msg_table_not_found_2	ટેબલ મળ્યું નહીં
+msg_needs_a_customer	{what} માટે ગ્રાહક જોઈએ
+msg_multi_tender_sale_must_use	એકથી વધુ રીતે થયેલા વેચાણમાં ચુકવણી રીત «વહેંચો» હોવી જોઈએ
+msg_amount_does_not_fit_in	રકમ {value} 64-બિટ પૂર્ણાંકમાં સમાતી નથી (ઓવરફ્લો)
+msg_expected_a_whole_number_got	પૂર્ણ સંખ્યા અપેક્ષિત હતી, મળ્યું {value}
+msg_could_not_build_bill_image	બિલની છબી બની શકી નહીં
+msg_these_books_were_written_by	આ ખાતાં નવા Khaynjo (સ્કીમા {from}) દ્વારા લખાયાં છે. તેમને ખોલવા એ વર્ઝન ઇન્સ્ટોલ કરો — આ બિલ્ડ ફક્ત સ્કીમા {SCHEMA_VERSION} અને જૂનાં ખોલે છે. તમારી ફાઇલો બદલાઈ નથી.
+msg_could_not_check_the_books	ખાતાં તપાસી શકાયાં નહીં: {e}
+msg_these_books_are_damaged_restore	આ ખાતાં બગડેલાં છે ({check}). «સેટિંગ્સ» → «બૅકઅપ»માંથી બૅકઅપ પાછો લાવો (અથવા કોઈ સારી .sqlite3 backups ફોલ્ડરમાં કૉપિ કરો). ફાઇલ અપગ્રેડ કરાઈ નથી.
+msg_owner_pin_is_already_set	માલિકનો PIN પહેલેથી સેટ છે
+msg_pin_must_be_4_12	PIN 4–12 અંકોનો હોવો જોઈએ
+msg_owner_account_missing	માલિકનું ખાતું નથી
+msg_no_pin_reset_is_pending	કોઈ PIN રીસેટ બાકી નથી
+msg_choose_a_pin_other_than	0000 સિવાયનો PIN પસંદ કરો
+msg_pairing_code_missing	પેરિંગ કોડ નથી
+msg_server_address_required	સર્વરનું સરનામું જરૂરી છે
+msg_server_id_missing	સર્વર id નથી
+msg_opening_credit_is_only_during	શરૂઆતનું ઉધાર ફક્ત સેટઅપ દરમિયાન જ નાખી શકાય
+msg_only_the_owner_can_seed	ફક્ત માલિક શરૂઆતનું ઉધાર નાખી શકે છે
+msg_opening_balance_must_be_0	શરૂઆતની બાકી રકમ > 0 હોવી જોઈએ
+msg_table_name_required	ટેબલનું નામ જરૂરી છે
+msg_a_table_named_already_exists	{name} નામનું ટેબલ પહેલેથી છે
+msg_this_table_has_an_open	આ ટેબલ પર ખુલ્લો ઑર્ડર છે — પહેલાં તેનું બિલ બનાવો, તેને બીજા ટેબલ પર ખસેડો અથવા ટેબલ ખાલી કરો
+msg_product_not_found	આઇટમ મળી નહીં
+msg_no_printer_for_that_place	તે જગ્યા માટે કોઈ પ્રિન્ટર નથી — દુકાનના ઉપકરણ પર એક પ્રિન્ટર સોંપો
+msg_kitchen_no_station_does_not	રસોડું (સ્ટેશન વિના) છાપતું નથી
+msg_enter_at_least_one_payment	ઓછામાં ઓછી એક ચુકવણી રકમ નાખો
+msg_do_not_nest_mixed_pay	મિશ્ર ચુકવણીની અંદર ફરી મિશ્ર ચુકવણી ન નાખો
+msg_use_cash_upi_card_and	રોકડ, UPI, કાર્ડ અને/અથવા ઉધાર વાપરો
+msg_each_tender_can_appear_only	દરેક ચુકવણી રીત ફક્ત એક જ વાર આવી શકે
+msg_pick_a_customer_for_the	ઉધારવાળા ભાગ માટે ગ્રાહક પસંદ કરો
+msg_payment_parts_must_equal_bill	ચુકવણીના ભાગ ({sum}) બિલ ({charged}) જેટલા હોવા જોઈએ
+msg_a_0_bill_needs_one	₹0ના બિલ માટે ₹0ની એક ચુકવણી રીત જોઈએ
+msg_each_payment_amount_must_be	દરેક ચુકવણી રકમ > 0 હોવી જોઈએ
+msg_expense_must_be_0	ખર્ચ > 0 હોવો જોઈએ
+msg_not_allowed_to_log_expenses	ખર્ચ નોંધવાની મંજૂરી નથી
+msg_say_how_the_expense_was	ખર્ચ કેવી રીતે ચૂકવાયો તે જણાવો
+msg_payment_parts_must_equal_the	ચુકવણીના ભાગ ({sum}) ખર્ચ ({amount_paise}) જેટલા હોવા જોઈએ
+msg_each_part_must_be_0	દરેક ભાગ > 0 હોવો જોઈએ અને રોકડ, બેંક, UPI/rail કે કાર્ડથી ચૂકવાયેલો હોવો જોઈએ
+msg_amount_must_be_0	રકમ > 0 હોવી જોઈએ
+msg_not_allowed_to_post_bank	બેંક લેવડદેવડ નોંધવાની મંજૂરી નથી
+msg_bank_movement_not_found	બેંક લેવડદેવડ મળી નહીં
+msg_unknown_language	અજાણી ભાષા
+msg_unknown_country_code	અજાણ્યો દેશ કોડ "{code}"
+msg_tax_rate_name_required	ટેક્સ દરનું નામ જરૂરી છે
+msg_tax_rate_must_be_between	ટેક્સ દર 0% અને 100% વચ્ચે હોવો જોઈએ
+msg_tax_rate_not_found	ટેક્સ દર મળ્યો નહીં
+msg_no_tax_rate_named_type	"{typed}" નામનો કોઈ ટેક્સ દર નથી — નામ કે ટકા લખો
+msg_tax_must_be_between_0	ટેક્સ % 0 અને 100 વચ્ચે હોવો જોઈએ
+msg_only_the_owner_can_change	ફક્ત માલિક વધારાના ટિલ બદલી શકે છે
+msg_only_the_owner_can_change_2	ફક્ત માલિક શૂન્ય-કિંમત વેચાણ બદલી શકે છે
+msg_period_must_be_1_90	ગાળો 1–90 દિવસનો હોવો જોઈએ
+msg_show_between_1_and_100	1 થી 100 આઇટમ વચ્ચે બતાવો
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png અથવા webp વાપરો (WebP તરીકે સચવાય છે)
+msg_business_name_required	વ્યવસાયનું નામ જરૂરી છે
+msg_active_branch_missing	સક્રિય શાખા નથી
+msg_branch_name_required	શાખાનું નામ જરૂરી છે
+msg_branch_name_already_used	શાખાનું નામ પહેલેથી વપરાયેલું છે
+msg_category_not_found	શ્રેણી મળી નહીં
+msg_category_name_required	શ્રેણીનું નામ જરૂરી છે
+msg_station_name_required	સ્ટેશનનું નામ જરૂરી છે
+msg_a_kitchen_station_named_already	{name} નામનું રસોડા સ્ટેશન પહેલેથી છે
+msg_station_required	સ્ટેશન જરૂરી છે
+msg_stock_change_must_not_be	સ્ટૉક ફેરફાર શૂન્ય ન હોઈ શકે
+msg_not_enough_stock_for_on	{item} માટે પૂરતો સ્ટૉક નથી: {on_hand} હાથ પર
+msg_purchase_needs_at_least_one	ખરીદીમાં ઓછામાં ઓછી એક આઇટમ જોઈએ
+msg_on_account_purchase_needs_a	ખાતા પરની ખરીદી માટે સપ્લાયર પાર્ટી જોઈએ
+msg_supplier_party_not_found	સપ્લાયર પાર્ટી મળી નહીં
+msg_purchase_quantity_must_be_0	ખરીદીનો જથ્થો > 0 હોવો જોઈએ
+msg_unit_cost_cannot_be_negative	એકમ કિંમત ઋણ ન હોઈ શકે
+msg_product_not_found_2	આઇટમ મળી નહીં: {product_id}
+msg_type_delete_cloud_to_wipe	ક્લાઉડ બૅકઅપ પણ ભૂંસવા DELETE CLOUD લખો
+msg_snapshot_has_no_branch_id	સ્નેપશૉટમાં શાખા id નથી
+msg_that_snapshot_is_from_this	એ સ્નેપશૉટ આ ઉપકરણની પોતાની શાખાનો છે
+msg_type_the_variants_e_g	વેરિઅન્ટ લખો, જેમ કે હાફ=120, ફુલ=200
+msg_note_text_required	નોંધનો ટેક્સ્ટ જરૂરી છે
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png અથવા webp વાપરો
+msg_use_pdf_or_txt	pdf અથવા txt વાપરો
+msg_unknown_attachment_entity	અજાણી જોડાણ એન્ટિટી
+msg_no_file_on_this_attachment	આ જોડાણમાં કોઈ ફાઇલ નથી
+msg_credit_limit_exceeded_outstanding_limit	ઉધાર મર્યાદા વટાવી: બાકી {owed} / મર્યાદા {limit} (પૈસા)
+msg_not_enough_stock_for_on_2	{item} માટે પૂરતો સ્ટૉક નથી: {on_hand} હાથ પર, બિલ પર {qty}
+msg_voucher_balance_changed_clear_redeem	વાઉચર બૅલેન્સ બદલાયું — રિડીમ હટાવો અને ફરી પ્રયાસ કરો
+msg_split_parts_must_equal_bill	વહેંચણીના ભાગ ({sum}) બિલ ({total_paise}) જેટલા હોવા જોઈએ
+msg_amend_reason_required	સુધારાનું કારણ જરૂરી છે
+msg_only_completed_sales_can_be	ફક્ત પૂર્ણ થયેલાં વેચાણ જ સુધારી શકાય
+msg_sale_not_found_or_not	વેચાણ મળ્યું નહીં અથવા સુધારી શકાય તેમ નથી
+msg_not_allowed_to_void	રદ કરવાની મંજૂરી નથી
+msg_void_reason_required	રદ કરવાનું કારણ જરૂરી છે
+msg_sale_not_found_or_already	વેચાણ મળ્યું નહીં અથવા પહેલેથી રદ છે
+msg_not_allowed_to_undo	પૂર્વવત કરવાની મંજૂરી નથી
+msg_sale_already_voided	વેચાણ પહેલેથી રદ છે
+msg_too_late_to_undo_void	પૂર્વવત કરવામાં બહુ મોડું થયું — તેના બદલે «રોજમેળ»માંથી વેચાણ રદ કરો
+msg_only_the_seller_can_undo	ફક્ત વેચનાર જ આ વેચાણ પૂર્વવત કરી શકે છે
+msg_not_allowed_to_refund	પરત કરવાની મંજૂરી નથી
+msg_refund_reason_required	પરત કરવાનું કારણ જરૂરી છે
+msg_sale_not_found_or_not_2	વેચાણ મળ્યું નહીં અથવા પરત કરી શકાય તેમ નથી
+msg_only_the_owner_can_forget	ફક્ત માલિક જોડેલું ઉપકરણ ભૂલી શકે છે
+msg_only_the_owner_can_change_3	ફક્ત માલિક પેરિંગ કોડ બદલી શકે છે
+msg_the_two_pins_do_not	બંને PIN મેળ ખાતા નથી
+msg_emergency_pin_must_be_4	ઇમરજન્સી PIN 4–12 અંકોનો હોવો જોઈએ
+msg_choose_a_pin_that_is	એવો PIN પસંદ કરો જે કોઈનો અનલૉક PIN ન હોય (તમારો પણ નહીં)
+msg_choose_a_pin_that_is_2	એવો PIN પસંદ કરો જે કોઈનો લૉગિન પાસવર્ડ ન હોય
+msg_emergency_server_login_needs_a	ઇમરજન્સી સર્વર લૉગિન માટે યુઝરનેમ કે ઇમેઇલ જોઈએ
+msg_the_two_passwords_do_not	બંને પાસવર્ડ મેળ ખાતા નથી
+msg_emergency_server_password_must_be	ઇમરજન્સી સર્વર પાસવર્ડ ઓછામાં ઓછા 6 અક્ષરનો હોવો જોઈએ
+msg_choose_a_password_that_is	એવો પાસવર્ડ પસંદ કરો જે કોઈનો લૉગિન પાસવર્ડ ન હોય
+msg_choose_a_password_that_is_2	એવો પાસવર્ડ પસંદ કરો જે કોઈનો અનલૉક PIN ન હોય
+msg_choose_a_username_that_is	એવું યુઝરનેમ પસંદ કરો જે કોઈ કર્મચારીનું લૉગિન ન હોય
+msg_choose_a_username_that_is_2	એવું યુઝરનેમ પસંદ કરો જે તમારો સામાન્ય ક્લાઉડ ઇમેઇલ ન હોય
+msg_pick_staff_not_owner_for	આ અનલૉક રીત માટે માલિક નહીં, કર્મચારી પસંદ કરો
+msg_owner_admin_or_manager_pin	આ મંજૂર કરવા માલિક, એડમિન અથવા મેનેજરનો PIN જોઈએ
+msg_that_pin_is_not_an	એ PIN માલિક, એડમિન કે મેનેજરનો PIN નથી
+msg_could_not_allocate_a_free	ખાલી યુઝરનેમ ફાળવી શકાયું નહીં
+msg_staff_name_required	કર્મચારીનું નામ જરૂરી છે
+msg_username_required	યુઝરનેમ જરૂરી છે
+msg_username_is_already_used_pick	યુઝરનેમ "{login_id}" પહેલેથી વપરાયેલું છે — બીજું પસંદ કરો
+msg_not_allowed_to_manage_team	ટીમ સંભાળવાની મંજૂરી નથી
+msg_cannot_create_or_assign_owner	આ રીતે માલિક બનાવી કે સોંપી શકાતો નથી
+msg_cannot_give_a_job_above	તમારા પોતાના કરતાં ઊંચું પદ આપી શકાતું નથી
+msg_cannot_grant_screens_you_do	જે સ્ક્રીન તમારી પાસે નથી તે આપી શકાતી નથી
+msg_cannot_grant_rights_you_do	જે અધિકાર તમારી પાસે નથી તે આપી શકાતા નથી
+msg_cannot_change_owner_this_way	આ રીતે માલિક બદલી શકાતો નથી
+msg_only_the_owner_can_change_4	તમારાથી ઊંચા પદવાળાને ફક્ત માલિક જ બદલી શકે છે
+msg_staff_not_found	કર્મચારી મળ્યો નહીં
+msg_cannot_change_owner_permissions_this	આ રીતે માલિકની પરવાનગીઓ બદલી શકાતી નથી
+msg_staff_not_found_or_is	કર્મચારી મળ્યો નહીં અથવા તે માલિક છે
+msg_cannot_change_owner_login_this	આ રીતે માલિકનું લૉગિન બદલી શકાતું નથી
+msg_password_must_be_at_least	પાસવર્ડ ઓછામાં ઓછા 4 અક્ષરનો હોવો જોઈએ
+msg_only_the_user_can_change	ફક્ત વપરાશકર્તા જ પોતાનો પાસવર્ડ બદલી શકે છે
+msg_only_you_can_change_your	ફક્ત તમે જ તમારો PIN બદલી શકો છો
+msg_only_they_can_change_their	પોતાનો PIN ફક્ત તેઓ જ બદલી શકે છે
+msg_cannot_deactivate_yourself	તમે પોતાને નિષ્ક્રિય કરી શકતા નથી
+msg_table_is_already_in_use	ટેબલ પહેલેથી વપરાશમાં છે
+msg_table_is_not_running	ટેબલ ચાલુ નથી
+msg_this_table_has_an_open_2	આ ટેબલ પર ખુલ્લું બિલ છે — પહેલાં ચુકવણી નોંધો, પછી ટેબલ ખાલી થશે
+msg_not_allowed_for_kitchen	રસોડા માટે મંજૂરી નથી
+msg_ticket_already_finished	ટિકિટ પહેલેથી પૂરી થઈ ગઈ છે
+msg_only_a_finished_ticket_can	ફક્ત પૂરી થયેલી ટિકિટ જ પાછી લાવી શકાય
+msg_that_ticket_is_too_old	એ ટિકિટ પાછી લાવવા માટે બહુ જૂની છે
+msg_cannot_recall_this_ticket	આ ટિકિટ પાછી લાવી શકાતી નથી
+msg_scheme_name_required	સ્કીમનું નામ જરૂરી છે
+msg_party_name_required	પાર્ટીનું નામ જરૂરી છે
+msg_has_a_debtor_advance_balance	{name} પર દેવાદાર/ઍડવાન્સ બાકી છે — કાઢી નાખતાં પહેલાં ચૂકતે કરો અથવા માંડી વાળો
+msg_has_a_creditor_ap_balance	{name}નું લેણદાર (AP) બાકી છે — કાઢી નાખતાં પહેલાં ચૂકવો અથવા માંડી વાળો
+msg_not_allowed_to_collect_credit	ઉધાર વસૂલવાની મંજૂરી નથી
+msg_use_cash_upi_rail_or	રોકડ, UPI/rail અથવા કાર્ડ વાપરો
+msg_only_owner_manager_can_write	ફક્ત માલિક/મેનેજર ઉધાર માંડી વાળી શકે છે
+msg_nothing_to_write_off_balance	માંડી વાળવા જેવું કંઈ નથી — બાકી પહેલેથી ચોખ્ખું છે
+msg_write_off_needs_a_reason	માંડી વાળવા માટે કારણ જોઈએ
+msg_nothing_payable_for_this_party	આ પાર્ટીને કંઈ ચૂકવવાનું નથી
+msg_only_owner_manager_can_write_2	ફક્ત માલિક/મેનેજર ચૂકવવાપાત્ર રકમ માંડી વાળી શકે છે
+msg_nothing_to_write_off	માંડી વાળવા જેવું કંઈ નથી
+msg_only_the_owner_can_change_5	પસંદગી યાદીમાં કયા એકમ દેખાય તે ફક્ત માલિક બદલી શકે છે
+msg_unknown_unit	અજાણ્યો એકમ '{code}'
+msg_unit_code_and_name_required	એકમ કોડ અને નામ જરૂરી છે
+msg_is_a_currency_not_a	'{code}' ચલણ છે, માપનો એકમ નથી — નાણાં ક્યારેય વજન કે લંબાઈની જેમ રૂપાંતરિત થતાં નથી
+msg_need_two_different_unit_codes	બે અલગ એકમ કોડ જોઈએ
+msg_conversion_factor_must_be_0	રૂપાંતર ગુણાંક > 0 હોવો જોઈએ
+msg_unit_does_not_exist_add	એકમ '{code}' અસ્તિત્વમાં નથી — પહેલાં એકમ ઉમેરો
+msg_is_a_standard_unit_its	'{from_code}' પ્રમાણભૂત એકમ છે — તેનાં રૂપાંતર નક્કી અને આપમેળે છે. તેના બદલે બીજો એકમ વ્યાખ્યાયિત કરો (જેમ કે 1 થેલી = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ને {to_code} ({b}) સાથે જોડી શકાતો નથી — માપના અલગ પ્રકાર
+msg_that_would_make_a_loop	તેનાથી ચક્ર બનશે — '{to_code}' પહેલેથી '{from_code}' તરફ પાછો દોરી જાય છે
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) ને {to_code} ({to_family})માં રૂપાંતરિત કરી શકાતો નથી — માપના અલગ પ્રકાર
+msg_converted_quantity_is_too_large	રૂપાંતરિત જથ્થો બહુ મોટો છે
+msg_could_not_write_the_backup	બૅકઅપ {path} પર લખી શકાયો નહીં: {e}
+msg_could_not_copy_the_backup	બૅકઅપ {path} પર કૉપિ થઈ શક્યો નહીં: {e}
+msg_no_backup_at	{path} પર કોઈ બૅકઅપ નથી
+msg_could_not_restore_the_books	પાછું લાવી શકાયું નહીં — ખાતાં વ્યસ્ત હતાં; ફરી પ્રયાસ કરો
+msg_not_enough_stock_for_on_3	{name} માટે પૂરતો સ્ટૉક નથી: {on_hand} હાથ પર, સુધારા માટે {qty} જોઈએ
+msg_is_damaged_pick_another_backup	{file} બગડેલી છે ({check}) — બીજો બૅકઅપ પસંદ કરો
+msg_is_another_app_s_backup	{file} બીજી ઍપનો બૅકઅપ છે, આ ખાતાંનો નહીં
+msg_was_made_by_a_newer	{file} નવા Khaynjo (સ્કીમા {n}) દ્વારા બનાવાઈ છે; આ બિલ્ડ સ્કીમા {SCHEMA_VERSION} સુધી ખોલે છે
+msg_bad_counter_draft	ખોટો કાઉન્ટર ડ્રાફ્ટ: {e}
+msg_no_open_counter_draft_with	એ id સાથે કોઈ ખુલ્લો કાઉન્ટર ડ્રાફ્ટ નથી
+msg_nothing_to_park_add_items	રોકી રાખવા જેવું કંઈ નથી — કાર્ટમાં આઇટમ ઉમેરો
+msg_that_counter_draft_is_no	એ કાઉન્ટર ડ્રાફ્ટ હવે ખુલ્લો નથી
+msg_waitlist_entry_not_found_or	વેટલિસ્ટની એન્ટ્રી મળી નહીં અથવા પહેલેથી બેસાડી દેવાઈ છે
+msg_waitlist_entry_not_found	વેટલિસ્ટની એન્ટ્રી મળી નહીં
+msg_only_unsent_lines_can_change	ફક્ત ન મોકલેલી લાઇનનું રસોડું બદલી શકાય
+msg_no_open_order_on_that	એ ટેબલ પર કોઈ ખુલ્લો ઑર્ડર નથી
+msg_no_open_bill	કોઈ ખુલ્લું બિલ નથી
+msg_need_at_least_as_many	સરખું વહેંચવા માટે ઓછામાં ઓછી મહેમાનો જેટલી આઇટમ જોઈએ
+msg_assign_seat_numbers_on_at	પહેલાં ઓછામાં ઓછા બે આઇટમ જૂથ પર સીટ નંબર આપો
+msg_no_items_in_that_category	એ શ્રેણીમાં કોઈ આઇટમ નથી
+msg_price_cannot_be_negative	ભાવ ઋણ ન હોઈ શકે
+msg_give_a_percent_or_a	ટકા અથવા નક્કી રકમ આપો
+msg_top_up_must_be_positive	ટૉપ-અપ ધન હોવું જોઈએ
+msg_spend_must_be_positive	ખર્ચ ધન હોવો જોઈએ
+msg_wallet_has_only	વૉલેટમાં ફક્ત {amount} છે
+msg_voucher_code_required	વાઉચર કોડ જરૂરી છે
+msg_voucher_amount_must_be_positive	વાઉચર રકમ ધન હોવી જોઈએ
+msg_voucher_not_found	વાઉચર મળ્યું નહીં
+msg_wrong_pin	ખોટો PIN
+msg_is_already_clocked_in	{name} પહેલેથી હાજરી પૂરી ચૂક્યા છે
+msg_is_not_clocked_in	{name} એ હાજરી પૂરી નથી
+msg_add_at_least_one_line	ઓછામાં ઓછી એક લાઇન ઉમેરો
+msg_purchase_order_not_found	ખરીદી ઑર્ડર મળ્યો નહીં
+msg_po_already_received_or_cancelled	PO પહેલેથી મળી ગયો છે અથવા રદ થયો છે
+msg_unknown_product	અજાણી આઇટમ {pid}
+msg_no_lines_to_transfer	ટ્રાન્સફર કરવા કોઈ લાઇન નથી
+msg_bad_transfer_file	ખોટી ટ્રાન્સફર ફાઇલ: {e}
+msg_bad_aggregator_file	ખોટી એગ્રીગેટર ફાઇલ: {e}
+msg_at_most_dishes_at_a	એક વખતે વધુમાં વધુ {GUEST_ORDER_MAX_ITEMS} વાનગી
+msg_no_owner_on_books	ખાતાંમાં કોઈ માલિક નથી
+msg_that_dish_is_not_on	એ વાનગી મહેમાન મેનૂમાં નથી — કંઈ ઉમેરાયું નથી
+msg_type_a_message_first	પહેલાં સંદેશ લખો
+msg_channel_must_be_sms_or	ચૅનલ sms અથવા whatsapp હોવી જોઈએ
+msg_is_not_a_quantity	"{value}" જથ્થો નથી
+msg_must_be_more_than_0	"{value}" 0 થી વધુ હોવું જોઈએ
+msg_write_as_item_quantity_e	"{part}" ને આઇટમ=જથ્થો રીતે લખો, જેમ કે ચોખા=0.2
+msg_reorder_level_can_t_be	રીઑર્ડર સ્તર ઋણ ન હોઈ શકે
+msg_missing_kot_id	KOT id નથી
+msg_unknown_kot	અજાણ્યો KOT: {id}
+msg_use_numbers_like_1_to	1 થી 20 જેવી સંખ્યાઓ વાપરો
+msg_add_at_most_200_tables	એક વખતે વધુમાં વધુ 200 ટેબલ ઉમેરો
+msg_stock_move_missing_id	stock.move માં id નથી
+msg_stock_ran_out_while_charging	{product_id} ચાર્જ કરતી વખતે સ્ટૉક ખૂટી ગયો
+msg_read	{path} વાંચવું: {e}
+msg_write	{path} લખવું: {e}
+msg_only_the_owner_can_export	ફક્ત માલિક દુકાનને ટેમ્પ્લેટ તરીકે નિકાસ કરી શકે છે
+msg_is_not_empty	{path} ખાલી નથી
+msg_scheme_names_an_item_that	સ્કીમ {scheme}માં એવી આઇટમ છે જે હવે મેનૂમાં નથી
+msg_no_usable_template_json_in	{path}માં ઉપયોગી template.json નથી: {e}
+msg_tax_rate_must_be_between_2	ટેક્સ દર {name}: 0% અને 100% વચ્ચે હોવો જોઈએ
+msg_recipe_names_not_in_this	{dish}: રેસિપીમાં {item} છે — જે આ ટેમ્પ્લેટમાં નથી
+msg_scheme_no_item_named	સ્કીમ {scheme}: {name} નામની કોઈ આઇટમ નથી
+msg_shop_logo	દુકાનનો લોગો: {e}
+msg_unknown_staff_role	અજાણી કર્મચારી ભૂમિકા '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json માં અજાણ્યો kot_slip '{other}'
+msg_write_thumb	થંબનેલ લખવું: {e}
+msg_type_the_amount_first	પહેલાં રકમ લખો
+msg_only_one_way_can_be	ફક્ત એક જ રીત ખાલી છોડી શકાય (બાકીની રકમ તેમાં જાય છે)
+msg_each_way_needs_an_amount	દરેક રીતમાં શૂન્યથી વધુ રકમ જોઈએ
+msg_the_other_ways_already_cover	બાકીની રીતો પહેલેથી આખી રકમ આવરી લે છે — ખાલી રીત હટાવો
+msg_the_ways_add_up_to	રીતોનો સરવાળો {:.2} છે, {:.2} નહીં
 msg_no_table_named	“{name}” નામનું કોઈ ટેબલ નથી
 msg_cancelled_no_slip	{item} રદ — «રસોડું» સ્ક્રીન પર દેખાશે; KOT ઓટો-પ્રિન્ટ બંધ છે, એટલે રદ સ્લિપ નહીં છપાય
 msg_cancelled_slip	{item} રદ — રસોડાને રદ સ્લિપ મળશે

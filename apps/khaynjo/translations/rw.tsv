@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — ku matike y'igikoni, hitamo aderes
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} ikeneye umurongo wa CUPS raw cyangwa ukoreshe host:9100
 msg_set_your_price_then_add	{name} — shyiraho igiciro cyawe, hanyuma «Ongeraho ikintu»
 msg_did_not_take_the_whole	{what} ntiyakiriye itike yose
+msg_empty_file	Dosiye irimo ubusa
+msg_unknown_guest_list	Urutonde rw'abashyitsi rutazwi "{other}"
+msg_party_not_found	Umufatanyabikorwa ntiyabonetse
+msg_unknown_menu_template	Icyitegererezo cya menu kitazwi "{template_id}"
+msg_csv_must_be_utf_8	CSV igomba kuba inyandiko ya UTF-8
+msg_unknown_bank_movement	Igikorwa cya banki kitazwi
+msg_branch_not_found	Ishami ntiryabonetse
+msg_only_owner_or_admin_can	«Nyir'iduka» cyangwa «Umuyobozi» wenyine ni we ushobora gusiba amateka
+msg_that_item_is_no_longer	Icyo kintu ntikikiri muri «Ibintu»
+msg_private_code_must_be_digits	Kode bwite igomba kugira imibare {PRIVATE_CODE_LEN}
+msg_private_code_must_be_digits_2	Kode bwite igomba kuba imibare gusa
+msg_unsupported_catalogue_index_schema_want	Imiterere y'urutonde rwa katalogi itemewe {n} (hakenewe {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Imiterere y'inyandiko-sobanuro ya katalogi itemewe {n} (hakenewe {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Inyandiko-sobanuro ya katalogi ibuze id
+msg_catalogue_manifest_missing_title	Inyandiko-sobanuro ya katalogi ibuze umutwe
+msg_template_id_required	Id y'icyitegererezo irakenewe
+msg_unsafe_catalogue_path	Inzira ya katalogi idatekanye "{rel}"
+msg_download_state	uko gukurura bihagaze: {e}
+msg_checksum_mismatch	Checksum ntihura: {rel}
+msg_unsupported_items_index_schema_want	Imiterere y'urutonde rw'ibintu itemewe {n} (hakenewe {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Amapaki yo ku gipangu ni ay'abantu bose gusa
+msg_stub_template	icyitegererezo cy'agateganyo: {e}
+msg_catalogue_manifest_missing_template	Inyandiko-sobanuro ya katalogi ibuze icyitegererezo
+msg_template_checksum_mismatch	Checksum y'icyitegererezo ntihura
+msg_no_template_json_in	Nta template.json iri muri {path}
+msg_currency_scale_overflow	Igipimo cy'ifaranga kirenze urugero
+msg_amount_overflow	Amafaranga arenze urugero
+msg_money_overflow	Amafaranga arenze urugero rushoboka
+msg_bad_modifier_price_for	Igiciro cy'inyongera kitari cyo kuri "{name}"
+msg_modifier_price_cannot_be_negative	Igiciro cy'inyongera ntigishobora kuba munsi ya zeru
+msg_option_group_needs_a_name	Itsinda ry'amahitamo rikeneye izina (urugero Size*: Small=199 cyangwa Toppings+3: …)
+msg_bad_max_after_in_use	Umubare ntarengwa utari wo nyuma ya + muri "{raw}" — koresha Toppings+3:
+msg_add_on_max_is_at	Inyongera ntizirenga 20
+msg_bad_schedule_price_in	Igiciro cya gahunda kitari cyo muri "{part}"
+msg_schedule_price_cannot_be_negative	Igiciro cya gahunda ntigishobora kuba munsi ya zeru
+msg_schedule_window_needs_a_time	Igihe cya gahunda gikeneye amasaha atangira n'arangira
+msg_schedule_needs_hh_mm_hh	Gahunda ikeneye HH:MM-HH:MM muri "{part}"
+msg_time_range_needs_hh_mm	Igihe gikeneye HH:MM-HH:MM, habonetse "{s}"
+msg_bad_time_want_hh_mm	Isaha itari yo "{s}" (hakenewe HH:MM)
+msg_bad_day	Umunsi utari wo "{a}"
+msg_not_a_branch_snapshot	Si ifoto y'ishami: {e}
+msg_not_a_plain_http_s	si aderesi isanzwe ya http(s)
+msg_a_development_build_talks_only	verisiyo y'iterambere ivugana n'iyi mashini cyangwa LAN gusa, ntivugana na {host}
+msg_a_release_build_talks_to	verisiyo isohotse ivugana na seriveri nyamukuru binyuze kuri https gusa
+msg_a_release_build_never_talks	verisiyo isohotse ntijya ivugana na aderesi yo hafi cyangwa ya LAN ({host})
+msg_type_a_range_like_d1	Andika urutonde nka D1-D20
+msg_quantity_required	Ingano irakenewe
+msg_quantity_must_be_a_number	Ingano igomba kuba umubare
+msg_amount_required	Amafaranga arakenewe
+msg_invalid_amount	Amafaranga atari yo
+msg_too_many_decimal_places	Imibare nyuma y'akadomo ni myinshi cyane
+msg_invalid_percent	Ijanisha ritari ryo
+msg_percent_must_be_between_0	Ijanisha rigomba kuba hagati ya 0 na 100
+msg_this_template_is_for_not	Iki cyitegererezo ni icya {app}, si icya Khaynjo
+msg_this_template_needs_a_newer	Iki cyitegererezo gikeneye Khaynjo nshya — banza uvugurure porogaramu
+msg_windows_did_not_allow_it	Windows ntiyabyemeye (ubusabe bw'umuyobozi bwanzwe)
+msg_the_firewall_rule_was_not	Itegeko rya firewall ntiryongewemo — baza ufite konti y'umuyobozi w'iyi PC
+msg_no_admin_prompt_on_this	Nta busabe bw'umuyobozi kuri iyi mudasobwa (pkexec: {e}) — fungura TCP {DEFAULT_PORT} na UDP {DISCOVERY_PORT} muri firewall yayo
+msg_the_firewall_still_blocks_tcp	Firewall iracyafunga TCP {DEFAULT_PORT} — yifungure mu igenamiterere rya firewall
+msg_could_not_free_port_for	Ntibyashobotse kurekura port {DEFAULT_PORT} kuri iri duka — ongera utangize porogaramu
+msg_shop_lan_is_starting_tap	LAN y'iduka iratangira — ongera ukande «Emera kontwari zindi»
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} irakoreshwa — funga indi porogaramu y'iduka kuri iyi mudasobwa, hanyuma wongere ukande «Emera kontwari zindi» ({e})
+msg_every_sent_dish_is_skipped	Ibiryo byose byoherejwe birasimbukwa — kanda Mu gucapa ku byo wongera gucapa
+msg_missing_kot_id_send_a	Id ya KOT irabura — banza wohereze KOT, hanyuma wongere ucape
+msg_kot_has_no_dishes_to	KOT {kot_no} nta biryo byo gucapa ifite
+msg_not_allowed_to_reprint_kitchen	Ntiwemerewe kongera gucapa iby'igikoni: {name}
+msg_no_cancelled_dishes_on_this	Nta biryo byahagaritswe kuri iyi komande
+msg_not_allowed_to_print_kitchen	Ntiwemerewe gucapa iby'igikoni: {name}
+msg_connection_closed_before_the_request	ihuza ryafunzwe mbere y'uko ubusabe burangira
+msg_customer_not_found_pick_an	Umukiriya ntiyabonetse — hitamo umufatanyabikorwa usanzwe uhari
+msg_customer_required	Umukiriya arakenewe
+msg_bad_pay_method	uburyo bwo kwishyura butari bwo
+msg_table_not_found_2	ameza ntiyabonetse
+msg_needs_a_customer	{what} gikeneye umukiriya
+msg_multi_tender_sale_must_use	Igurisha ryishyuwe mu buryo bwinshi rigomba gukoresha uburyo split
+msg_amount_does_not_fit_in	Amafaranga {value} ntakwirwa mu mubare wuzuye wa 64-bit (birenze urugero)
+msg_expected_a_whole_number_got	Hari hategerejwe umubare wuzuye, habonetse {value}
+msg_could_not_build_bill_image	ntibyashobotse gukora ishusho ya fagitire
+msg_these_books_were_written_by	Ibi bitabo byanditswe na Khaynjo nshya (schema {from}). Shyiramo iyo verisiyo kugira ngo ubifungure — iyi verisiyo ifungura schema {SCHEMA_VERSION} n'izayibanjirije gusa. Dosiye zawe ntizahinduwe.
+msg_could_not_check_the_books	Ntibyashobotse kugenzura ibitabo: {e}
+msg_these_books_are_damaged_restore	Ibi bitabo byangiritse ({check}). Garura kopi muri «Igenamiterere → Kopi y'inyuma» (cyangwa ushyire dosiye nzima ya .sqlite3 mu bubiko bwa backups). Dosiye ntiyavuguruwe.
+msg_owner_pin_is_already_set	PIN ya Nyir'iduka yamaze gushyirwaho
+msg_pin_must_be_4_12	PIN igomba kugira imibare 4–12
+msg_owner_account_missing	Konti ya Nyir'iduka irabura
+msg_no_pin_reset_is_pending	Nta gusubizaho PIN gutegereje
+msg_choose_a_pin_other_than	Hitamo PIN itari 0000
+msg_pairing_code_missing	kode yo guhuza irabura
+msg_server_address_required	Aderesi ya seriveri irakenewe
+msg_server_id_missing	id ya seriveri irabura
+msg_opening_credit_is_only_during	Inguzanyo yo gutangiriraho ishyirwaho gusa mu gihe cyo gutunganya
+msg_only_the_owner_can_seed	«Nyir'iduka» wenyine ni we ushobora gushyiraho inguzanyo yo gutangiriraho
+msg_opening_balance_must_be_0	Amafaranga yo gutangiriraho agomba kuba > 0
+msg_table_name_required	Izina ry'ameza rirakenewe
+msg_a_table_named_already_exists	Ameza yitwa {name} asanzwe ahari
+msg_this_table_has_an_open	Aya meza afite komande ifunguye — banza uyishyuze, uyimure cyangwa uyarekure
+msg_product_not_found	Igicuruzwa ntikyabonetse
+msg_no_printer_for_that_place	Nta mucapyi w'aho hantu — shyiraho umwe ku gikoresho cy'iduka
+msg_kitchen_no_station_does_not	Igikoni (nta sitasiyo) ntigicapa
+msg_enter_at_least_one_payment	Andika byibuze amafaranga y'ubwishyu bumwe
+msg_do_not_nest_mixed_pay	Ntushyire ubwishyu buvanze mu bundi bwishyu buvanze
+msg_use_cash_upi_card_and	Koresha «Amafaranga mu ntoki», «UPI», «Ikarita» na/cyangwa «Inguzanyo»
+msg_each_tender_can_appear_only	Buri buryo bwo kwishyura bushobora kugaragara rimwe gusa
+msg_pick_a_customer_for_the	Hitamo umukiriya w'igice cya «Inguzanyo»
+msg_payment_parts_must_equal_bill	Ibice by'ubwishyu ({sum}) bigomba kungana na fagitire ({charged})
+msg_a_0_bill_needs_one	Fagitire ya ₹0 ikeneye uburyo bumwe bwo kwishyura bwa ₹0
+msg_each_payment_amount_must_be	Amafaranga ya buri bwishyu agomba kuba > 0
+msg_expense_must_be_0	Ikiguzi kigomba kuba > 0
+msg_not_allowed_to_log_expenses	Ntiwemerewe kwandika ibiguzi
+msg_say_how_the_expense_was	Vuga uko ikiguzi cyishyuwe
+msg_payment_parts_must_equal_the	Ibice by'ubwishyu ({sum}) bigomba kungana n'ikiguzi ({amount_paise})
+msg_each_part_must_be_0	Buri gice kigomba kuba > 0, cyishyuwe mu ntoki, kuri banki, UPI/rail cyangwa ikarita
+msg_amount_must_be_0	Amafaranga agomba kuba > 0
+msg_not_allowed_to_post_bank	Ntiwemerewe kwandika ibikorwa bya banki
+msg_bank_movement_not_found	Igikorwa cya banki ntikyabonetse
+msg_unknown_language	Ururimi rutazwi
+msg_unknown_country_code	Kode y'igihugu itazwi "{code}"
+msg_tax_rate_name_required	Izina ry'igipimo cy'umusoro rirakenewe
+msg_tax_rate_must_be_between	Igipimo cy'umusoro kigomba kuba hagati ya 0% na 100%
+msg_tax_rate_not_found	Igipimo cy'umusoro ntikyabonetse
+msg_no_tax_rate_named_type	Nta gipimo cy'umusoro cyitwa "{typed}" — andika izina cyangwa ijanisha
+msg_tax_must_be_between_0	Umusoro % ugomba kuba hagati ya 0 na 100
+msg_only_the_owner_can_change	«Nyir'iduka» wenyine ni we ushobora guhindura kontwari zindi
+msg_only_the_owner_can_change_2	«Nyir'iduka» wenyine ni we ushobora guhindura igurisha rya zeru
+msg_period_must_be_1_90	Igihe kigomba kuba iminsi 1–90
+msg_show_between_1_and_100	Erekana ibintu hagati ya 1 na 100
+msg_use_jpg_jpeg_png_or	Koresha jpg, jpeg, png cyangwa webp (bibikwa nka WebP)
+msg_business_name_required	Izina ry'ubucuruzi rirakenewe
+msg_active_branch_missing	Ishami rikora ntiriboneka
+msg_branch_name_required	Izina ry'ishami rirakenewe
+msg_branch_name_already_used	Izina ry'ishami risanzwe rikoreshwa
+msg_category_not_found	Icyiciro ntikyabonetse
+msg_category_name_required	Izina ry'icyiciro rirakenewe
+msg_station_name_required	Izina rya sitasiyo rirakenewe
+msg_a_kitchen_station_named_already	Sitasiyo y'igikoni yitwa {name} isanzwe ihari
+msg_station_required	Sitasiyo irakenewe
+msg_stock_change_must_not_be	Impinduka mu bubiko ntishobora kuba zeru
+msg_not_enough_stock_for_on	Ububiko budahagije bwa {item}: {on_hand} buhari
+msg_purchase_needs_at_least_one	Igura rikeneye byibuze ikintu kimwe
+msg_on_account_purchase_needs_a	Igura ku ideni rikeneye umufatanyabikorwa utanga ibicuruzwa
+msg_supplier_party_not_found	Umutanga ibicuruzwa ntiyabonetse
+msg_purchase_quantity_must_be_0	Ingano yaguzwe igomba kuba > 0
+msg_unit_cost_cannot_be_negative	Igiciro cya kimwe ntigishobora kuba munsi ya zeru
+msg_product_not_found_2	Igicuruzwa ntikyabonetse: {product_id}
+msg_type_delete_cloud_to_wipe	Andika DELETE CLOUD kugira ngo usibe na kopi y'inyuma yo kuri cloud
+msg_snapshot_has_no_branch_id	Ifoto ntigira id y'ishami
+msg_that_snapshot_is_from_this	Iyo foto ni iy'ishami ry'iki gikoresho ubwacyo
+msg_type_the_variants_e_g	Andika amoko, urugero Half=120, Full=200
+msg_note_text_required	Inyandiko y'icyitonderwa irakenewe
+msg_use_jpg_jpeg_png_or_2	Koresha jpg, jpeg, png cyangwa webp
+msg_use_pdf_or_txt	Koresha pdf cyangwa txt
+msg_unknown_attachment_entity	Icyometswe ku kintu kitazwi
+msg_no_file_on_this_attachment	Nta dosiye iri kuri iki cyometswe
+msg_credit_limit_exceeded_outstanding_limit	Inguzanyo yarenze urugero: ideni {owed} / urugero {limit} (paise)
+msg_not_enough_stock_for_on_2	Ububiko budahagije bwa {item}: {on_hand} buhari, {qty} kuri fagitire
+msg_voucher_balance_changed_clear_redeem	Amafaranga ari kuri voucher yahindutse — kuraho ikoreshwa hanyuma wongere ugerageze
+msg_split_parts_must_equal_bill	Ibice byagabanyijwe ({sum}) bigomba kungana na fagitire ({total_paise})
+msg_amend_reason_required	Impamvu yo gukosora irakenewe
+msg_only_completed_sales_can_be	Igurisha ryarangiye gusa ni ryo rishobora gukosorwa
+msg_sale_not_found_or_not	Igurisha ntiryabonetse cyangwa ntirishobora gukosorwa
+msg_not_allowed_to_void	Ntiwemerewe gusiba
+msg_void_reason_required	Impamvu yo gusiba irakenewe
+msg_sale_not_found_or_already	Igurisha ntiryabonetse cyangwa ryamaze gusibwa
+msg_not_allowed_to_undo	Ntiwemerewe gusubiza inyuma
+msg_sale_already_voided	Igurisha ryamaze gusibwa
+msg_too_late_to_undo_void	Bitinze gusubiza inyuma — siba igurisha muri «Igitabo cy'umunsi»
+msg_only_the_seller_can_undo	Uwagurishije wenyine ni we ushobora gusubiza inyuma iri gurisha
+msg_not_allowed_to_refund	Ntiwemerewe gusubiza amafaranga
+msg_refund_reason_required	Impamvu yo gusubiza amafaranga irakenewe
+msg_sale_not_found_or_not_2	Igurisha ntiryabonetse cyangwa ntirishobora gusubizwa amafaranga
+msg_only_the_owner_can_forget	«Nyir'iduka» wenyine ni we ushobora kwibagirwa igikoresho cyahujwe
+msg_only_the_owner_can_change_3	«Nyir'iduka» wenyine ni we ushobora guhindura kode yo guhuza
+msg_the_two_pins_do_not	PIN zombi ntizihura
+msg_emergency_pin_must_be_4	PIN y'ibyihutirwa igomba kugira imibare 4–12
+msg_choose_a_pin_that_is	Hitamo PIN itari PIN yo gufungura y'umuntu uwo ari we wese (harimo n'iyawe)
+msg_choose_a_pin_that_is_2	Hitamo PIN itari ijambo ry'ibanga ryo kwinjira ry'umuntu uwo ari we wese
+msg_emergency_server_login_needs_a	Kwinjira kuri seriveri mu byihutirwa bikeneye izina ry'ukoresha cyangwa email
+msg_the_two_passwords_do_not	Amagambo y'ibanga yombi ntahura
+msg_emergency_server_password_must_be	Ijambo ry'ibanga rya seriveri ry'ibyihutirwa rigomba kugira byibuze inyuguti 6
+msg_choose_a_password_that_is	Hitamo ijambo ry'ibanga ritari iryo kwinjira ry'umuntu uwo ari we wese
+msg_choose_a_password_that_is_2	Hitamo ijambo ry'ibanga ritari PIN yo gufungura y'umuntu uwo ari we wese
+msg_choose_a_username_that_is	Hitamo izina ry'ukoresha ritari iryo kwinjira ry'umukozi uwo ari we wese
+msg_choose_a_username_that_is_2	Hitamo izina ry'ukoresha ritari email yawe isanzwe ya cloud
+msg_pick_staff_not_owner_for	Hitamo «Abakozi», si «Nyir'iduka», kuri ubu buryo bwo gufungura
+msg_owner_admin_or_manager_pin	PIN ya «Nyir'iduka», «Umuyobozi» cyangwa «Umuyobozi w'igihe» irakenewe kugira ngo ibi byemezwe
+msg_that_pin_is_not_an	Iyo PIN si iya «Nyir'iduka», «Umuyobozi» cyangwa «Umuyobozi w'igihe»
+msg_could_not_allocate_a_free	Ntibyashobotse kubona izina ry'ukoresha ridakoreshwa
+msg_staff_name_required	Izina ry'umukozi rirakenewe
+msg_username_required	Izina ry'ukoresha rirakenewe
+msg_username_is_already_used_pick	Izina ry'ukoresha "{login_id}" risanzwe rikoreshwa — hitamo irindi
+msg_not_allowed_to_manage_team	Ntiwemerewe gucunga ikipe
+msg_cannot_create_or_assign_owner	Ntushobora kurema cyangwa gushyiraho «Nyir'iduka» muri ubu buryo
+msg_cannot_give_a_job_above	Ntushobora gutanga umwanya uri hejuru y'uwawe
+msg_cannot_grant_screens_you_do	Ntushobora gutanga amapaji udafite
+msg_cannot_grant_rights_you_do	Ntushobora gutanga uburenganzira udafite
+msg_cannot_change_owner_this_way	Ntushobora guhindura «Nyir'iduka» muri ubu buryo
+msg_only_the_owner_can_change_4	«Nyir'iduka» wenyine ni we ushobora guhindura umuntu uri hejuru y'umwanya wawe
+msg_staff_not_found	Umukozi ntiyabonetse
+msg_cannot_change_owner_permissions_this	Ntushobora guhindura uburenganzira bwa «Nyir'iduka» muri ubu buryo
+msg_staff_not_found_or_is	Umukozi ntiyabonetse cyangwa ni «Nyir'iduka»
+msg_cannot_change_owner_login_this	Ntushobora guhindura kwinjira kwa «Nyir'iduka» muri ubu buryo
+msg_password_must_be_at_least	Ijambo ry'ibanga rigomba kugira byibuze inyuguti 4
+msg_only_the_user_can_change	Ukoresha wenyine ni we ushobora guhindura ijambo rye ry'ibanga
+msg_only_you_can_change_your	Ni wowe wenyine ushobora guhindura PIN yawe
+msg_only_they_can_change_their	Nyirayo wenyine ni we ushobora guhindura PIN ye
+msg_cannot_deactivate_yourself	Ntushobora kwihagarika
+msg_table_is_already_in_use	Ameza asanzwe akoreshwa
+msg_table_is_not_running	Ameza ntakora
+msg_this_table_has_an_open_2	Aya meza afite fagitire ifunguye — banza wandike ubwishyu, hanyuma arekurwe
+msg_not_allowed_for_kitchen	Ntibyemewe ku gikoni
+msg_ticket_already_finished	Itike yamaze kurangira
+msg_only_a_finished_ticket_can	Itike yarangiye gusa ni yo ishobora kugarurwa
+msg_that_ticket_is_too_old	Iyo tike ishaje cyane ku buryo itagarurwa
+msg_cannot_recall_this_ticket	Ntushobora kugarura iyi tike
+msg_scheme_name_required	Izina rya gahunda rirakenewe
+msg_party_name_required	Izina ry'umufatanyabikorwa rirakenewe
+msg_has_a_debtor_advance_balance	{name} afite ideni cyangwa avansi — byishyure cyangwa ubikureho mbere yo gusiba
+msg_has_a_creditor_ap_balance	{name} afite amafaranga tumugomba (AP) — yishyure cyangwa uyakureho mbere yo gusiba
+msg_not_allowed_to_collect_credit	Ntiwemerewe kwishyuza inguzanyo
+msg_use_cash_upi_rail_or	Koresha «Amafaranga mu ntoki», UPI/rail cyangwa «Ikarita»
+msg_only_owner_manager_can_write	«Nyir'iduka»/«Umuyobozi w'igihe» wenyine ni we ushobora gukuraho inguzanyo
+msg_nothing_to_write_off_balance	Nta cyo gukuraho — nta deni risigaye
+msg_write_off_needs_a_reason	Gukuraho bikeneye impamvu
+msg_nothing_payable_for_this_party	Nta cyo tugomba uyu mufatanyabikorwa
+msg_only_owner_manager_can_write_2	«Nyir'iduka»/«Umuyobozi w'igihe» wenyine ni we ushobora gukuraho amafaranga tugomba
+msg_nothing_to_write_off	Nta cyo gukuraho
+msg_only_the_owner_can_change_5	«Nyir'iduka» wenyine ni we ushobora guhitamo ibipimo bigaragara mu mahitamo
+msg_unknown_unit	Igipimo kitazwi "{code}"
+msg_unit_code_and_name_required	Kode n'izina by'igipimo birakenewe
+msg_is_a_currency_not_a	"{code}" ni ifaranga, si igipimo — amafaranga ntahindurwa nk'uburemere cyangwa uburebure
+msg_need_two_different_unit_codes	Hakenewe kode ebyiri z'ibipimo zitandukanye
+msg_conversion_factor_must_be_0	Igipimo cyo guhindura kigomba kuba > 0
+msg_unit_does_not_exist_add	Igipimo "{code}" ntikibaho — banza ucyongeremo
+msg_is_a_standard_unit_its	"{from_code}" ni igipimo gisanzwe — uko gihindurwa ntigihinduka kandi bikorwa ubwabyo. Ahubwo sobanura ikindi gipimo (urugero umufuka 1 = 25 kg)
+msg_cannot_link_to_different_kinds	Ntushobora guhuza {from_code} ({a}) na {to_code} ({b}) — ni amoko atandukanye y'ibipimo
+msg_that_would_make_a_loop	Ibyo byakora uruziga — "{to_code}" isanzwe isubira kuri "{from_code}"
+msg_cannot_convert_to_different_kinds	Ntushobora guhindura {from_code} ({from_family}) muri {to_code} ({to_family}) — ni amoko atandukanye y'ibipimo
+msg_converted_quantity_is_too_large	Ingano yahinduwe ni nini cyane
+msg_could_not_write_the_backup	Ntibyashobotse kwandika kopi y'inyuma kuri {path}: {e}
+msg_could_not_copy_the_backup	Ntibyashobotse gukoporora kopi y'inyuma kuri {path}: {e}
+msg_no_backup_at	Nta kopi y'inyuma iri kuri {path}
+msg_could_not_restore_the_books	Ntibyashobotse kugarura — ibitabo byari bihuze; ongera ugerageze
+msg_not_enough_stock_for_on_3	Ububiko budahagije bwa {name}: {on_hand} buhari, gukosora bikeneye {qty}
+msg_is_damaged_pick_another_backup	{file} yangiritse ({check}) — hitamo indi kopi y'inyuma
+msg_is_another_app_s_backup	{file} ni kopi y'inyuma y'indi porogaramu, si iy'ibi bitabo
+msg_was_made_by_a_newer	{file} yakozwe na Khaynjo nshya (schema {n}); iyi verisiyo ifungura kugeza kuri schema {SCHEMA_VERSION}
+msg_bad_counter_draft	Umushinga wa kontwari utari wo: {e}
+msg_no_open_counter_draft_with	Nta mushinga wa kontwari ufunguye ufite iyo id
+msg_nothing_to_park_add_items	Nta cyo gushyira ku ruhande — ongeramo ibintu mu gitebo
+msg_that_counter_draft_is_no	Uwo mushinga wa kontwari ntukiri ufunguye
+msg_waitlist_entry_not_found_or	Uri ku rutonde rwo gutegereza ntiyabonetse cyangwa yamaze kwicazwa
+msg_waitlist_entry_not_found	Uri ku rutonde rwo gutegereza ntiyabonetse
+msg_only_unsent_lines_can_change	Imirongo itoherejwe gusa ni yo ishobora guhindura igikoni
+msg_no_open_order_on_that	Nta komande ifunguye kuri ayo meza
+msg_no_open_bill	Nta fagitire ifunguye
+msg_need_at_least_as_many	Kugira ngo ugabanye kimwe, hakenewe ibintu bingana byibuze n'abashyitsi
+msg_assign_seat_numbers_on_at	Banza ushyire nimero z'intebe ku matsinda abiri y'ibintu byibuze
+msg_no_items_in_that_category	Nta bintu biri muri icyo cyiciro
+msg_price_cannot_be_negative	Igiciro ntigishobora kuba munsi ya zeru
+msg_give_a_percent_or_a	Tanga ijanisha cyangwa amafaranga yagenwe
+msg_top_up_must_be_positive	Amafaranga yongerwamo agomba kuba arenze zeru
+msg_spend_must_be_positive	Amafaranga akoreshwa agomba kuba arenze zeru
+msg_wallet_has_only	Ikofi ifite {amount} gusa
+msg_voucher_code_required	Kode ya voucher irakenewe
+msg_voucher_amount_must_be_positive	Amafaranga ya voucher agomba kuba arenze zeru
+msg_voucher_not_found	Voucher ntiyabonetse
+msg_wrong_pin	PIN itari yo
+msg_is_already_clocked_in	{name} yamaze kwiyandikisha ko yaje ku kazi
+msg_is_not_clocked_in	{name} ntiyiyandikishije ko yaje ku kazi
+msg_add_at_least_one_line	Ongeramo byibuze umurongo umwe
+msg_purchase_order_not_found	Komande yo kugura ntiyabonetse
+msg_po_already_received_or_cancelled	Komande yo kugura yamaze kwakirwa cyangwa yahagaritswe
+msg_unknown_product	Igicuruzwa kitazwi {pid}
+msg_no_lines_to_transfer	Nta mirongo yo kwimura
+msg_bad_transfer_file	Dosiye yo kwimura itari yo: {e}
+msg_bad_aggregator_file	Dosiye y'umuhuza itari yo: {e}
+msg_at_most_dishes_at_a	Ibiryo bitarenze {GUEST_ORDER_MAX_ITEMS} icyarimwe
+msg_no_owner_on_books	Nta nyir'iduka uri mu bitabo
+msg_that_dish_is_not_on	Icyo kiryo ntikiri kuri menu y'abashyitsi — nta cyongeweho
+msg_type_a_message_first	Banza wandike ubutumwa
+msg_channel_must_be_sms_or	Umuyoboro ugomba kuba sms cyangwa whatsapp
+msg_is_not_a_quantity	"{value}" si ingano
+msg_must_be_more_than_0	"{value}" igomba kurenga 0
+msg_write_as_item_quantity_e	Andika "{part}" nka Ikintu=ingano, urugero Umuceri=0.2
+msg_reorder_level_can_t_be	Urugero rwo kongera gutumiza ntirushobora kuba munsi ya zeru
+msg_missing_kot_id	Id ya KOT irabura
+msg_unknown_kot	KOT itazwi: {id}
+msg_use_numbers_like_1_to	Koresha imibare nka 1 kugeza 20
+msg_add_at_most_200_tables	Ongeramo ameza atarenze 200 icyarimwe
+msg_stock_move_missing_id	stock.move ibuze id
+msg_stock_ran_out_while_charging	Ububiko bwashize mu gihe cyo kwishyuza {product_id}
+msg_read	Gusoma {path}: {e}
+msg_write	Kwandika {path}: {e}
+msg_only_the_owner_can_export	«Nyir'iduka» wenyine ni we ushobora kohereza iduka nk'icyitegererezo
+msg_is_not_empty	{path} ntirimo ubusa
+msg_scheme_names_an_item_that	Gahunda {scheme} ivuga ikintu kitakiri kuri menu
+msg_no_usable_template_json_in	Nta template.json ikoreshwa iri muri {path}: {e}
+msg_tax_rate_must_be_between_2	Igipimo cy'umusoro {name}: kigomba kuba hagati ya 0% na 100%
+msg_recipe_names_not_in_this	{dish}: resept ivuga {item} — ntikiri muri iki cyitegererezo
+msg_scheme_no_item_named	Gahunda {scheme}: nta kintu cyitwa {name}
+msg_shop_logo	Ikirango cy'iduka: {e}
+msg_unknown_staff_role	Umwanya w'umukozi utazwi "{role}"
+msg_unknown_kot_slip_in_shop	kot_slip itazwi "{other}" muri shop_defaults.json
+msg_write_thumb	Kwandika ishusho nto: {e}
+msg_type_the_amount_first	Banza wandike amafaranga
+msg_only_one_way_can_be	Uburyo bumwe gusa ni bwo bushobora gusigara ubusa (bufata asigaye)
+msg_each_way_needs_an_amount	Buri buryo bukeneye amafaranga arenze zeru
+msg_the_other_ways_already_cover	Ubundi buryo bumaze kwishyura amafaranga yose — kuraho ubusigaye ubusa
+msg_the_ways_add_up_to	Uburyo bwose hamwe ni {:.2}, si {:.2}
 msg_no_table_named	Nta meza yitwa "{name}"
 msg_cancelled_no_slip	{item} yahagaritswe — iri kuri «Igikoni»; gucapa KOT ubwabyo birazimye, nta rupapuro rwo guhagarika
 msg_cancelled_slip	{item} yahagaritswe — igikoni kibona urupapuro rwo guhagarika

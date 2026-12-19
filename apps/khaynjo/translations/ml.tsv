@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — അടുക്കള ടിക്
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} എന്നതിന് CUPS raw ക്യൂ വേണം, അല്ലെങ്കിൽ host:9100 ഉപയോഗിക്കുക
 msg_set_your_price_then_add	{name} — നിങ്ങളുടെ വില സജ്ജമാക്കുക, പിന്നെ «ഇനം ചേർക്കുക»
 msg_did_not_take_the_whole	{what} ടിക്കറ്റ് മുഴുവൻ സ്വീകരിച്ചില്ല
+msg_empty_file	ശൂന്യമായ ഫയൽ
+msg_unknown_guest_list	അജ്ഞാത അതിഥി പട്ടിക '{other}'
+msg_party_not_found	പാർട്ടിയെ കണ്ടെത്തിയില്ല
+msg_unknown_menu_template	അജ്ഞാത മെനു ടെംപ്ലേറ്റ് '{template_id}'
+msg_csv_must_be_utf_8	CSV, UTF-8 ടെക്സ്റ്റ് ആയിരിക്കണം
+msg_unknown_bank_movement	അജ്ഞാത ബാങ്ക് ഇടപാട്
+msg_branch_not_found	ശാഖ കണ്ടെത്തിയില്ല
+msg_only_owner_or_admin_can	ഉടമയ്ക്കോ അഡ്മിനോ മാത്രമേ ചരിത്രം മായ്ക്കാനാകൂ
+msg_that_item_is_no_longer	ആ ഇനം ഇപ്പോൾ «ഇനങ്ങൾ» എന്നതിൽ ഇല്ല
+msg_private_code_must_be_digits	സ്വകാര്യ കോഡ് {PRIVATE_CODE_LEN} അക്കങ്ങൾ ആയിരിക്കണം
+msg_private_code_must_be_digits_2	സ്വകാര്യ കോഡിൽ അക്കങ്ങൾ മാത്രമേ പാടുള്ളൂ
+msg_unsupported_catalogue_index_schema_want	പിന്തുണയില്ലാത്ത കാറ്റലോഗ് ഇൻഡക്സ് സ്കീമ {n} (വേണ്ടത് {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	പിന്തുണയില്ലാത്ത കാറ്റലോഗ് മാനിഫെസ്റ്റ് സ്കീമ {n} (വേണ്ടത് {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	കാറ്റലോഗ് മാനിഫെസ്റ്റിൽ id ഇല്ല
+msg_catalogue_manifest_missing_title	കാറ്റലോഗ് മാനിഫെസ്റ്റിൽ തലക്കെട്ട് ഇല്ല
+msg_template_id_required	ടെംപ്ലേറ്റ് id ആവശ്യമാണ്
+msg_unsafe_catalogue_path	സുരക്ഷിതമല്ലാത്ത കാറ്റലോഗ് പാത്ത് '{rel}'
+msg_download_state	ഡൗൺലോഡ് നില: {e}
+msg_checksum_mismatch	ചെക്ക്സം പൊരുത്തപ്പെടുന്നില്ല: {rel}
+msg_unsupported_items_index_schema_want	പിന്തുണയില്ലാത്ത ഇന ഇൻഡക്സ് സ്കീമ {n} (വേണ്ടത് {SCHEMA_V1})
+msg_shelf_packs_are_public_only	ഷെൽഫ് പാക്കുകൾ പൊതുവായവ മാത്രം
+msg_stub_template	പ്രാഥമിക ടെംപ്ലേറ്റ്: {e}
+msg_catalogue_manifest_missing_template	കാറ്റലോഗ് മാനിഫെസ്റ്റിൽ ടെംപ്ലേറ്റ് ഇല്ല
+msg_template_checksum_mismatch	ടെംപ്ലേറ്റ് ചെക്ക്സം പൊരുത്തപ്പെടുന്നില്ല
+msg_no_template_json_in	{path} എന്നതിൽ template.json ഇല്ല
+msg_currency_scale_overflow	കറൻസി സ്കെയിൽ പരിധി കവിഞ്ഞു
+msg_amount_overflow	തുക പരിധി കവിഞ്ഞു
+msg_money_overflow	പണം പരിധി കവിഞ്ഞു
+msg_bad_modifier_price_for	'{name}' എന്നതിന്റെ മോഡിഫയർ വില തെറ്റാണ്
+msg_modifier_price_cannot_be_negative	മോഡിഫയർ വില നെഗറ്റീവ് ആകരുത്
+msg_option_group_needs_a_name	ഓപ്ഷൻ ഗ്രൂപ്പിന് ഒരു പേര് വേണം (ഉദാ. Size*: Small=199 അല്ലെങ്കിൽ Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}' എന്നതിൽ + ന് ശേഷമുള്ള പരമാവധി തെറ്റാണ് — Toppings+3: എന്ന് ഉപയോഗിക്കുക
+msg_add_on_max_is_at	ആഡ്-ഓൺ പരമാവധി 20 വരെ മാത്രം
+msg_bad_schedule_price_in	'{part}' എന്നതിൽ ഷെഡ്യൂൾ വില തെറ്റാണ്
+msg_schedule_price_cannot_be_negative	ഷെഡ്യൂൾ വില നെഗറ്റീവ് ആകരുത്
+msg_schedule_window_needs_a_time	ഷെഡ്യൂൾ സമയത്തിന് ഒരു സമയ പരിധി വേണം
+msg_schedule_needs_hh_mm_hh	'{part}' എന്നതിൽ ഷെഡ്യൂളിന് HH:MM-HH:MM വേണം
+msg_time_range_needs_hh_mm	സമയ പരിധിക്ക് HH:MM-HH:MM വേണം, കിട്ടിയത് '{s}'
+msg_bad_time_want_hh_mm	തെറ്റായ സമയം '{s}' (HH:MM വേണം)
+msg_bad_day	തെറ്റായ ദിവസം '{a}'
+msg_not_a_branch_snapshot	ശാഖ സ്നാപ്പ്ഷോട്ട് അല്ല: {e}
+msg_not_a_plain_http_s	സാധാരണ http(s) വിലാസം അല്ല
+msg_a_development_build_talks_only	ഡെവലപ്‌മെന്റ് ബിൽഡ് ഈ മെഷീനുമായോ LAN-മായോ മാത്രമേ സംസാരിക്കൂ, {host} ഉമായി അല്ല
+msg_a_release_build_talks_to	റിലീസ് ബിൽഡ് പ്രൊഡക്ഷനുമായി https വഴി മാത്രമേ സംസാരിക്കൂ
+msg_a_release_build_never_talks	റിലീസ് ബിൽഡ് ഒരിക്കലും ലോക്കൽ അല്ലെങ്കിൽ LAN വിലാസവുമായി സംസാരിക്കില്ല ({host})
+msg_type_a_range_like_d1	D1-D20 പോലെ ഒരു പരിധി ടൈപ്പ് ചെയ്യുക
+msg_quantity_required	അളവ് ആവശ്യമാണ്
+msg_quantity_must_be_a_number	അളവ് ഒരു സംഖ്യ ആയിരിക്കണം
+msg_amount_required	തുക ആവശ്യമാണ്
+msg_invalid_amount	അസാധുവായ തുക
+msg_too_many_decimal_places	ദശാംശ സ്ഥാനങ്ങൾ കൂടുതലാണ്
+msg_invalid_percent	അസാധുവായ ശതമാനം
+msg_percent_must_be_between_0	ശതമാനം 0 നും 100 നും ഇടയിലായിരിക്കണം
+msg_this_template_is_for_not	ഈ ടെംപ്ലേറ്റ് {app} നുള്ളതാണ്, ഖായ്ൻജോയ്ക്കുള്ളതല്ല
+msg_this_template_needs_a_newer	ഈ ടെംപ്ലേറ്റിന് പുതിയ ഖായ്ൻജോ വേണം — ആദ്യം ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക
+msg_windows_did_not_allow_it	Windows അനുവദിച്ചില്ല (അഡ്മിൻ അഭ്യർത്ഥന നിരസിച്ചു)
+msg_the_firewall_rule_was_not	ഫയർവാൾ നിയമം ചേർത്തില്ല — ഈ PC-യുടെ അഡ്മിൻ അക്കൗണ്ട് കൈകാര്യം ചെയ്യുന്നയാളോട് ചോദിക്കുക
+msg_no_admin_prompt_on_this	ഈ കമ്പ്യൂട്ടറിൽ അഡ്മിൻ അഭ്യർത്ഥന ഇല്ല (pkexec: {e}) — അതിന്റെ ഫയർവാളിൽ TCP {DEFAULT_PORT} ഉം UDP {DISCOVERY_PORT} ഉം തുറക്കുക
+msg_the_firewall_still_blocks_tcp	ഫയർവാൾ ഇപ്പോഴും TCP {DEFAULT_PORT} തടയുന്നു — ഫയർവാൾ ക്രമീകരണങ്ങളിൽ അത് തുറക്കുക
+msg_could_not_free_port_for	ഈ കടയ്ക്കായി പോർട്ട് {DEFAULT_PORT} ഒഴിവാക്കാനായില്ല — ആപ്പ് പുനരാരംഭിക്കുക
+msg_shop_lan_is_starting_tap	കടയുടെ LAN ആരംഭിക്കുന്നു — വീണ്ടും «അധിക ടില്ലുകൾ അനുവദിക്കുക» അമർത്തുക
+msg_port_is_busy_close_the	പോർട്ട് {DEFAULT_PORT} തിരക്കിലാണ് — ഈ കമ്പ്യൂട്ടറിലെ മറ്റേ കട ആപ്പ് അടച്ച്, വീണ്ടും «അധിക ടില്ലുകൾ അനുവദിക്കുക» അമർത്തുക ({e})
+msg_every_sent_dish_is_skipped	അയച്ച എല്ലാ വിഭവങ്ങളും ഒഴിവാക്കിയിരിക്കുന്നു — വീണ്ടും അച്ചടിക്കേണ്ടവയിൽ «അച്ചടിയിൽ» അമർത്തുക
+msg_missing_kot_id_send_a	KOT id ഇല്ല — ആദ്യം ഒരു KOT അയച്ച്, വീണ്ടും പ്രിന്റ് ചെയ്യുക
+msg_kot_has_no_dishes_to	KOT {kot_no} ൽ പ്രിന്റ് ചെയ്യാൻ വിഭവങ്ങളില്ല
+msg_not_allowed_to_reprint_kitchen	അടുക്കളയ്ക്കായി വീണ്ടും പ്രിന്റ് ചെയ്യാൻ അനുമതിയില്ല: {name}
+msg_no_cancelled_dishes_on_this	ഈ ഓർഡറിൽ റദ്ദാക്കിയ വിഭവങ്ങളില്ല
+msg_not_allowed_to_print_kitchen	അടുക്കളയ്ക്കായി പ്രിന്റ് ചെയ്യാൻ അനുമതിയില്ല: {name}
+msg_connection_closed_before_the_request	അഭ്യർത്ഥന പൂർത്തിയാകുന്നതിന് മുമ്പ് കണക്ഷൻ അടഞ്ഞു
+msg_customer_not_found_pick_an	ഉപഭോക്താവിനെ കണ്ടെത്തിയില്ല — നിലവിലുള്ള ഒരു പാർട്ടിയെ തിരഞ്ഞെടുക്കുക
+msg_customer_required	ഉപഭോക്താവ് ആവശ്യമാണ്
+msg_bad_pay_method	തെറ്റായ പേയ്‌മെന്റ് രീതി
+msg_table_not_found_2	മേശ കണ്ടെത്തിയില്ല
+msg_needs_a_customer	{what} ന് ഒരു ഉപഭോക്താവ് വേണം
+msg_multi_tender_sale_must_use	പല രീതികളിൽ പണമടയ്ക്കുന്ന വിൽപ്പനയ്ക്ക് split പേയ്‌മെന്റ് രീതി ഉപയോഗിക്കണം
+msg_amount_does_not_fit_in	തുക {value} ഒരു 64-ബിറ്റ് പൂർണ്ണസംഖ്യയിൽ ഒതുങ്ങുന്നില്ല (ഓവർഫ്ലോ)
+msg_expected_a_whole_number_got	പൂർണ്ണസംഖ്യ പ്രതീക്ഷിച്ചു, കിട്ടിയത് {value}
+msg_could_not_build_bill_image	ബിൽ ചിത്രം നിർമ്മിക്കാനായില്ല
+msg_these_books_were_written_by	ഈ കണക്കുകൾ ഒരു പുതിയ ഖായ്ൻജോ എഴുതിയതാണ് (സ്കീമ {from}). അവ തുറക്കാൻ ആ പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക — ഈ ബിൽഡ് സ്കീമ {SCHEMA_VERSION} ഉം പഴയതും മാത്രമേ തുറക്കൂ. നിങ്ങളുടെ ഫയലുകൾ മാറ്റിയിട്ടില്ല.
+msg_could_not_check_the_books	കണക്കുകൾ പരിശോധിക്കാനായില്ല: {e}
+msg_these_books_are_damaged_restore	ഈ കണക്കുകൾ കേടായിരിക്കുന്നു ({check}). ക്രമീകരണങ്ങൾ → ബാക്കപ്പ് എന്നതിൽ നിന്ന് ഒരു ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക (അല്ലെങ്കിൽ നല്ലൊരു .sqlite3 ബാക്കപ്പ് ഫോൾഡറിലേക്ക് പകർത്തുക). ഫയൽ അപ്ഗ്രേഡ് ചെയ്തിട്ടില്ല.
+msg_owner_pin_is_already_set	ഉടമയുടെ PIN ഇതിനകം സജ്ജമാണ്
+msg_pin_must_be_4_12	PIN 4–12 അക്കങ്ങൾ ആയിരിക്കണം
+msg_owner_account_missing	ഉടമയുടെ അക്കൗണ്ട് ഇല്ല
+msg_no_pin_reset_is_pending	PIN പുനഃസജ്ജീകരണം ഒന്നും ബാക്കിയില്ല
+msg_choose_a_pin_other_than	0000 അല്ലാത്ത ഒരു PIN തിരഞ്ഞെടുക്കുക
+msg_pairing_code_missing	ജോടിയാക്കൽ കോഡ് ഇല്ല
+msg_server_address_required	സെർവർ വിലാസം ആവശ്യമാണ്
+msg_server_id_missing	സെർവർ id ഇല്ല
+msg_opening_credit_is_only_during	പ്രാരംഭ കടം സജ്ജീകരണ സമയത്ത് മാത്രം
+msg_only_the_owner_can_seed	ഉടമയ്ക്ക് മാത്രമേ പ്രാരംഭ കടം ചേർക്കാനാകൂ
+msg_opening_balance_must_be_0	പ്രാരംഭ ബാക്കി > 0 ആയിരിക്കണം
+msg_table_name_required	മേശയുടെ പേര് ആവശ്യമാണ്
+msg_a_table_named_already_exists	{name} എന്ന പേരിൽ ഒരു മേശ ഇതിനകം ഉണ്ട്
+msg_this_table_has_an_open	ഈ മേശയിൽ തുറന്ന ഓർഡർ ഉണ്ട് — ആദ്യം ബിൽ ചെയ്യുക, മാറ്റുക അല്ലെങ്കിൽ ഒഴിവാക്കുക
+msg_product_not_found	ഉൽപ്പന്നം കണ്ടെത്തിയില്ല
+msg_no_printer_for_that_place	ആ സ്ഥലത്തിന് പ്രിന്റർ ഇല്ല — കടയുടെ ഉപകരണത്തിൽ ഒന്ന് നൽകുക
+msg_kitchen_no_station_does_not	അടുക്കള (സ്റ്റേഷൻ ഇല്ല) പ്രിന്റ് ചെയ്യില്ല
+msg_enter_at_least_one_payment	കുറഞ്ഞത് ഒരു പേയ്‌മെന്റ് തുക നൽകുക
+msg_do_not_nest_mixed_pay	മിശ്ര പേയ്‌മെന്റിനുള്ളിൽ മിശ്ര പേയ്‌മെന്റ് ചേർക്കരുത്
+msg_use_cash_upi_card_and	പണം, UPI, കാർഡ്, കൂടാതെ/അല്ലെങ്കിൽ കടം ഉപയോഗിക്കുക
+msg_each_tender_can_appear_only	ഓരോ പേയ്‌മെന്റ് രീതിയും ഒരിക്കൽ മാത്രമേ വരാവൂ
+msg_pick_a_customer_for_the	കടം ഭാഗത്തിനായി ഒരു ഉപഭോക്താവിനെ തിരഞ്ഞെടുക്കുക
+msg_payment_parts_must_equal_bill	പേയ്‌മെന്റ് ഭാഗങ്ങൾ ({sum}) ബില്ലിന് ({charged}) തുല്യമായിരിക്കണം
+msg_a_0_bill_needs_one	₹0 ബില്ലിന് ₹0 ൽ ഒരു പേയ്‌മെന്റ് രീതി വേണം
+msg_each_payment_amount_must_be	ഓരോ പേയ്‌മെന്റ് തുകയും > 0 ആയിരിക്കണം
+msg_expense_must_be_0	ചെലവ് > 0 ആയിരിക്കണം
+msg_not_allowed_to_log_expenses	ചെലവുകൾ രേഖപ്പെടുത്താൻ അനുമതിയില്ല
+msg_say_how_the_expense_was	ചെലവ് എങ്ങനെ അടച്ചുവെന്ന് പറയുക
+msg_payment_parts_must_equal_the	പേയ്‌മെന്റ് ഭാഗങ്ങൾ ({sum}) ചെലവിന് ({amount_paise}) തുല്യമായിരിക്കണം
+msg_each_part_must_be_0	ഓരോ ഭാഗവും > 0 ആയിരിക്കണം, പണം, ബാങ്ക്, UPI/rail അല്ലെങ്കിൽ കാർഡ് വഴി അടച്ചത്
+msg_amount_must_be_0	തുക > 0 ആയിരിക്കണം
+msg_not_allowed_to_post_bank	ബാങ്ക് ഇടപാടുകൾ രേഖപ്പെടുത്താൻ അനുമതിയില്ല
+msg_bank_movement_not_found	ബാങ്ക് ഇടപാട് കണ്ടെത്തിയില്ല
+msg_unknown_language	അജ്ഞാത ഭാഷ
+msg_unknown_country_code	അജ്ഞാത രാജ്യ കോഡ് "{code}"
+msg_tax_rate_name_required	നികുതി നിരക്കിന്റെ പേര് ആവശ്യമാണ്
+msg_tax_rate_must_be_between	നികുതി നിരക്ക് 0% നും 100% നും ഇടയിലായിരിക്കണം
+msg_tax_rate_not_found	നികുതി നിരക്ക് കണ്ടെത്തിയില്ല
+msg_no_tax_rate_named_type	"{typed}" എന്ന പേരിൽ നികുതി നിരക്കില്ല — ഒരു പേരോ ശതമാനമോ ടൈപ്പ് ചെയ്യുക
+msg_tax_must_be_between_0	നികുതി % 0 നും 100 നും ഇടയിലായിരിക്കണം
+msg_only_the_owner_can_change	ഉടമയ്ക്ക് മാത്രമേ അധിക ടില്ലുകൾ മാറ്റാനാകൂ
+msg_only_the_owner_can_change_2	ഉടമയ്ക്ക് മാത്രമേ പൂജ്യം-മൂല്യ വിൽപ്പനകൾ മാറ്റാനാകൂ
+msg_period_must_be_1_90	കാലയളവ് 1–90 ദിവസം ആയിരിക്കണം
+msg_show_between_1_and_100	1 മുതൽ 100 വരെ ഇനങ്ങൾ കാണിക്കുക
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png അല്ലെങ്കിൽ webp ഉപയോഗിക്കുക (WebP ആയി സൂക്ഷിക്കും)
+msg_business_name_required	ബിസിനസ് പേര് ആവശ്യമാണ്
+msg_active_branch_missing	സജീവ ശാഖ ഇല്ല
+msg_branch_name_required	ശാഖയുടെ പേര് ആവശ്യമാണ്
+msg_branch_name_already_used	ശാഖയുടെ പേര് ഇതിനകം ഉപയോഗത്തിലുണ്ട്
+msg_category_not_found	വിഭാഗം കണ്ടെത്തിയില്ല
+msg_category_name_required	വിഭാഗത്തിന്റെ പേര് ആവശ്യമാണ്
+msg_station_name_required	സ്റ്റേഷന്റെ പേര് ആവശ്യമാണ്
+msg_a_kitchen_station_named_already	{name} എന്ന പേരിൽ ഒരു അടുക്കള സ്റ്റേഷൻ ഇതിനകം ഉണ്ട്
+msg_station_required	സ്റ്റേഷൻ ആവശ്യമാണ്
+msg_stock_change_must_not_be	സ്റ്റോക്ക് മാറ്റം പൂജ്യം ആകരുത്
+msg_not_enough_stock_for_on	{item} ന് ആവശ്യത്തിന് സ്റ്റോക്കില്ല: കൈവശം {on_hand}
+msg_purchase_needs_at_least_one	വാങ്ങലിൽ കുറഞ്ഞത് ഒരു ഇനം വേണം
+msg_on_account_purchase_needs_a	കടത്തിലുള്ള വാങ്ങലിന് ഒരു വിതരണക്കാരൻ പാർട്ടി വേണം
+msg_supplier_party_not_found	വിതരണക്കാരൻ പാർട്ടിയെ കണ്ടെത്തിയില്ല
+msg_purchase_quantity_must_be_0	വാങ്ങൽ അളവ് > 0 ആയിരിക്കണം
+msg_unit_cost_cannot_be_negative	യൂണിറ്റ് വില നെഗറ്റീവ് ആകരുത്
+msg_product_not_found_2	ഉൽപ്പന്നം കണ്ടെത്തിയില്ല: {product_id}
+msg_type_delete_cloud_to_wipe	ക്ലൗഡ് ബാക്കപ്പും മായ്ക്കാൻ DELETE CLOUD എന്ന് ടൈപ്പ് ചെയ്യുക
+msg_snapshot_has_no_branch_id	സ്നാപ്പ്ഷോട്ടിൽ ശാഖ id ഇല്ല
+msg_that_snapshot_is_from_this	ആ സ്നാപ്പ്ഷോട്ട് ഈ ഉപകരണത്തിന്റെ സ്വന്തം ശാഖയിൽ നിന്നാണ്
+msg_type_the_variants_e_g	വകഭേദങ്ങൾ ടൈപ്പ് ചെയ്യുക, ഉദാ. Half=120, Full=200
+msg_note_text_required	കുറിപ്പ് ടെക്സ്റ്റ് ആവശ്യമാണ്
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png അല്ലെങ്കിൽ webp ഉപയോഗിക്കുക
+msg_use_pdf_or_txt	pdf അല്ലെങ്കിൽ txt ഉപയോഗിക്കുക
+msg_unknown_attachment_entity	അജ്ഞാത അറ്റാച്ച്മെന്റ് ഘടകം
+msg_no_file_on_this_attachment	ഈ അറ്റാച്ച്മെന്റിൽ ഫയൽ ഇല്ല
+msg_credit_limit_exceeded_outstanding_limit	കടപരിധി കവിഞ്ഞു: ബാക്കി {owed} / പരിധി {limit} (പൈസ)
+msg_not_enough_stock_for_on_2	{item} ന് ആവശ്യത്തിന് സ്റ്റോക്കില്ല: കൈവശം {on_hand}, ബില്ലിൽ {qty}
+msg_voucher_balance_changed_clear_redeem	വൗച്ചർ ബാക്കി മാറി — «റിഡീം മായ്ക്കുക» അമർത്തി വീണ്ടും ശ്രമിക്കുക
+msg_split_parts_must_equal_bill	വിഭജന ഭാഗങ്ങൾ ({sum}) ബില്ലിന് ({total_paise}) തുല്യമായിരിക്കണം
+msg_amend_reason_required	തിരുത്തലിന്റെ കാരണം ആവശ്യമാണ്
+msg_only_completed_sales_can_be	പൂർത്തിയായ വിൽപ്പനകൾ മാത്രമേ തിരുത്താനാകൂ
+msg_sale_not_found_or_not	വിൽപ്പന കണ്ടെത്തിയില്ല അല്ലെങ്കിൽ തിരുത്താനാവില്ല
+msg_not_allowed_to_void	റദ്ദാക്കാൻ അനുമതിയില്ല
+msg_void_reason_required	റദ്ദാക്കലിന്റെ കാരണം ആവശ്യമാണ്
+msg_sale_not_found_or_already	വിൽപ്പന കണ്ടെത്തിയില്ല അല്ലെങ്കിൽ ഇതിനകം റദ്ദാക്കി
+msg_not_allowed_to_undo	പഴയപടിയാക്കാൻ അനുമതിയില്ല
+msg_sale_already_voided	വിൽപ്പന ഇതിനകം റദ്ദാക്കി
+msg_too_late_to_undo_void	പഴയപടിയാക്കാൻ വൈകി — പകരം «ദിന ബുക്ക്» എന്നതിൽ നിന്ന് വിൽപ്പന റദ്ദാക്കുക
+msg_only_the_seller_can_undo	വിറ്റയാൾക്ക് മാത്രമേ ഈ വിൽപ്പന പഴയപടിയാക്കാനാകൂ
+msg_not_allowed_to_refund	റീഫണ്ട് ചെയ്യാൻ അനുമതിയില്ല
+msg_refund_reason_required	റീഫണ്ടിന്റെ കാരണം ആവശ്യമാണ്
+msg_sale_not_found_or_not_2	വിൽപ്പന കണ്ടെത്തിയില്ല അല്ലെങ്കിൽ റീഫണ്ട് ചെയ്യാനാവില്ല
+msg_only_the_owner_can_forget	ഉടമയ്ക്ക് മാത്രമേ ജോടിയാക്കിയ ഉപകരണം മറക്കാനാകൂ
+msg_only_the_owner_can_change_3	ഉടമയ്ക്ക് മാത്രമേ ജോടിയാക്കൽ കോഡ് മാറ്റാനാകൂ
+msg_the_two_pins_do_not	രണ്ട് PIN-കളും പൊരുത്തപ്പെടുന്നില്ല
+msg_emergency_pin_must_be_4	അടിയന്തര PIN 4–12 അക്കങ്ങൾ ആയിരിക്കണം
+msg_choose_a_pin_that_is	ആരുടെയും അൺലോക്ക് PIN അല്ലാത്ത ഒരു PIN തിരഞ്ഞെടുക്കുക (നിങ്ങളുടേതുൾപ്പെടെ)
+msg_choose_a_pin_that_is_2	ആരുടെയും ലോഗിൻ പാസ്‌വേഡ് അല്ലാത്ത ഒരു PIN തിരഞ്ഞെടുക്കുക
+msg_emergency_server_login_needs_a	അടിയന്തര സെർവർ ലോഗിന് ഒരു ഉപയോക്തൃനാമമോ ഇമെയിലോ വേണം
+msg_the_two_passwords_do_not	രണ്ട് പാസ്‌വേഡുകളും പൊരുത്തപ്പെടുന്നില്ല
+msg_emergency_server_password_must_be	അടിയന്തര സെർവർ പാസ്‌വേഡിന് കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ വേണം
+msg_choose_a_password_that_is	ആരുടെയും ലോഗിൻ പാസ്‌വേഡ് അല്ലാത്ത ഒരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക
+msg_choose_a_password_that_is_2	ആരുടെയും അൺലോക്ക് PIN അല്ലാത്ത ഒരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക
+msg_choose_a_username_that_is	ആരുടെയും ജീവനക്കാരുടെ ലോഗിൻ അല്ലാത്ത ഒരു ഉപയോക്തൃനാമം തിരഞ്ഞെടുക്കുക
+msg_choose_a_username_that_is_2	നിങ്ങളുടെ സാധാരണ ക്ലൗഡ് ഇമെയിൽ അല്ലാത്ത ഒരു ഉപയോക്തൃനാമം തിരഞ്ഞെടുക്കുക
+msg_pick_staff_not_owner_for	ഈ അൺലോക്ക് വഴിക്ക് ഉടമയല്ല, ജീവനക്കാർ തിരഞ്ഞെടുക്കുക
+msg_owner_admin_or_manager_pin	ഇത് അംഗീകരിക്കാൻ ഉടമ, അഡ്മിൻ അല്ലെങ്കിൽ മാനേജർ PIN ആവശ്യമാണ്
+msg_that_pin_is_not_an	ആ PIN ഉടമ, അഡ്മിൻ അല്ലെങ്കിൽ മാനേജർ PIN അല്ല
+msg_could_not_allocate_a_free	ഒഴിവുള്ള ഉപയോക്തൃനാമം നൽകാനായില്ല
+msg_staff_name_required	ജീവനക്കാരന്റെ പേര് ആവശ്യമാണ്
+msg_username_required	ഉപയോക്തൃനാമം ആവശ്യമാണ്
+msg_username_is_already_used_pick	ഉപയോക്തൃനാമം "{login_id}" ഇതിനകം ഉപയോഗത്തിലുണ്ട് — മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക
+msg_not_allowed_to_manage_team	ടീം കൈകാര്യം ചെയ്യാൻ അനുമതിയില്ല
+msg_cannot_create_or_assign_owner	ഈ രീതിയിൽ ഉടമയെ സൃഷ്ടിക്കാനോ നിയോഗിക്കാനോ കഴിയില്ല
+msg_cannot_give_a_job_above	നിങ്ങളുടേതിനേക്കാൾ ഉയർന്ന പദവി നൽകാനാവില്ല
+msg_cannot_grant_screens_you_do	നിങ്ങൾക്കില്ലാത്ത സ്ക്രീനുകൾ നൽകാനാവില്ല
+msg_cannot_grant_rights_you_do	നിങ്ങൾക്കില്ലാത്ത അവകാശങ്ങൾ നൽകാനാവില്ല
+msg_cannot_change_owner_this_way	ഈ രീതിയിൽ ഉടമയെ മാറ്റാനാവില്ല
+msg_only_the_owner_can_change_4	നിങ്ങളുടെ പദവിക്ക് മുകളിലുള്ളവരെ ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_staff_not_found	ജീവനക്കാരനെ കണ്ടെത്തിയില്ല
+msg_cannot_change_owner_permissions_this	ഈ രീതിയിൽ ഉടമയുടെ അനുമതികൾ മാറ്റാനാവില്ല
+msg_staff_not_found_or_is	ജീവനക്കാരനെ കണ്ടെത്തിയില്ല അല്ലെങ്കിൽ അത് ഉടമയാണ്
+msg_cannot_change_owner_login_this	ഈ രീതിയിൽ ഉടമയുടെ ലോഗിൻ മാറ്റാനാവില്ല
+msg_password_must_be_at_least	പാസ്‌വേഡിന് കുറഞ്ഞത് 4 അക്ഷരങ്ങൾ വേണം
+msg_only_the_user_can_change	ഉപയോക്താവിന് മാത്രമേ സ്വന്തം പാസ്‌വേഡ് മാറ്റാനാകൂ
+msg_only_you_can_change_your	നിങ്ങൾക്ക് മാത്രമേ നിങ്ങളുടെ PIN മാറ്റാനാകൂ
+msg_only_they_can_change_their	അവർക്ക് മാത്രമേ അവരുടെ PIN മാറ്റാനാകൂ
+msg_cannot_deactivate_yourself	നിങ്ങളെത്തന്നെ നിർജ്ജീവമാക്കാനാവില്ല
+msg_table_is_already_in_use	മേശ ഇതിനകം ഉപയോഗത്തിലാണ്
+msg_table_is_not_running	മേശ പ്രവർത്തനത്തിലില്ല
+msg_this_table_has_an_open_2	ഈ മേശയിൽ തുറന്ന ബിൽ ഉണ്ട് — ആദ്യം പേയ്‌മെന്റ് രേഖപ്പെടുത്തുക, അപ്പോൾ അത് ഒഴിയും
+msg_not_allowed_for_kitchen	അടുക്കളയ്ക്ക് അനുമതിയില്ല
+msg_ticket_already_finished	ടിക്കറ്റ് ഇതിനകം പൂർത്തിയായി
+msg_only_a_finished_ticket_can	പൂർത്തിയായ ടിക്കറ്റ് മാത്രമേ തിരിച്ചുവിളിക്കാനാകൂ
+msg_that_ticket_is_too_old	ആ ടിക്കറ്റ് തിരിച്ചുവിളിക്കാൻ കഴിയാത്തത്ര പഴയതാണ്
+msg_cannot_recall_this_ticket	ഈ ടിക്കറ്റ് തിരിച്ചുവിളിക്കാനാവില്ല
+msg_scheme_name_required	സ്കീമിന്റെ പേര് ആവശ്യമാണ്
+msg_party_name_required	പാർട്ടിയുടെ പേര് ആവശ്യമാണ്
+msg_has_a_debtor_advance_balance	{name} ന് കിട്ടാനുള്ള/മുൻകൂർ ബാക്കി ഉണ്ട് — ഇല്ലാതാക്കുന്നതിന് മുമ്പ് തീർക്കുക അല്ലെങ്കിൽ എഴുതിത്തള്ളുക
+msg_has_a_creditor_ap_balance	{name} ന് കൊടുക്കാനുള്ള (AP) ബാക്കി ഉണ്ട് — ഇല്ലാതാക്കുന്നതിന് മുമ്പ് അടയ്ക്കുക അല്ലെങ്കിൽ എഴുതിത്തള്ളുക
+msg_not_allowed_to_collect_credit	കടം പിരിക്കാൻ അനുമതിയില്ല
+msg_use_cash_upi_rail_or	പണം, UPI/rail അല്ലെങ്കിൽ കാർഡ് ഉപയോഗിക്കുക
+msg_only_owner_manager_can_write	ഉടമ/മാനേജർക്ക് മാത്രമേ കടം എഴുതിത്തള്ളാനാകൂ
+msg_nothing_to_write_off_balance	എഴുതിത്തള്ളാൻ ഒന്നുമില്ല — ബാക്കി ഇതിനകം തീർന്നു
+msg_write_off_needs_a_reason	എഴുതിത്തള്ളലിന് ഒരു കാരണം വേണം
+msg_nothing_payable_for_this_party	ഈ പാർട്ടിക്ക് കൊടുക്കാനൊന്നുമില്ല
+msg_only_owner_manager_can_write_2	ഉടമ/മാനേജർക്ക് മാത്രമേ കൊടുക്കാനുള്ളവ എഴുതിത്തള്ളാനാകൂ
+msg_nothing_to_write_off	എഴുതിത്തള്ളാൻ ഒന്നുമില്ല
+msg_only_the_owner_can_change_5	തിരഞ്ഞെടുപ്പുകളിൽ ഏതൊക്കെ യൂണിറ്റുകൾ കാണിക്കണമെന്ന് ഉടമയ്ക്ക് മാത്രമേ മാറ്റാനാകൂ
+msg_unknown_unit	അജ്ഞാത യൂണിറ്റ് '{code}'
+msg_unit_code_and_name_required	യൂണിറ്റ് കോഡും പേരും ആവശ്യമാണ്
+msg_is_a_currency_not_a	'{code}' ഒരു കറൻസിയാണ്, അളവിന്റെ യൂണിറ്റ് അല്ല — പണം ഒരിക്കലും ഭാരം അല്ലെങ്കിൽ നീളം പോലെ മാറ്റില്ല
+msg_need_two_different_unit_codes	രണ്ട് വ്യത്യസ്ത യൂണിറ്റ് കോഡുകൾ വേണം
+msg_conversion_factor_must_be_0	പരിവർത്തന ഘടകം > 0 ആയിരിക്കണം
+msg_unit_does_not_exist_add	യൂണിറ്റ് '{code}' നിലവിലില്ല — ആദ്യം യൂണിറ്റ് ചേർക്കുക
+msg_is_a_standard_unit_its	'{from_code}' ഒരു സ്റ്റാൻഡേർഡ് യൂണിറ്റാണ് — അതിന്റെ പരിവർത്തനങ്ങൾ സ്ഥിരവും സ്വയമേവയുള്ളതുമാണ്. പകരം മറ്റേ യൂണിറ്റ് നിർവചിക്കുക (ഉദാ. 1 ചാക്ക് = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) നെ {to_code} ({b}) മായി ബന്ധിപ്പിക്കാനാവില്ല — വ്യത്യസ്ത തരം അളവുകൾ
+msg_that_would_make_a_loop	അത് ഒരു ചുറ്റ് ഉണ്ടാക്കും — '{to_code}' ഇതിനകം '{from_code}' ലേക്ക് തിരികെ നയിക്കുന്നു
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) നെ {to_code} ({to_family}) ആയി മാറ്റാനാവില്ല — വ്യത്യസ്ത തരം അളവുകൾ
+msg_converted_quantity_is_too_large	മാറ്റിയ അളവ് വളരെ വലുതാണ്
+msg_could_not_write_the_backup	ബാക്കപ്പ് {path} ലേക്ക് എഴുതാനായില്ല: {e}
+msg_could_not_copy_the_backup	ബാക്കപ്പ് {path} ലേക്ക് പകർത്താനായില്ല: {e}
+msg_no_backup_at	{path} ൽ ബാക്കപ്പ് ഇല്ല
+msg_could_not_restore_the_books	പുനഃസ്ഥാപിക്കാനായില്ല — കണക്കുകൾ തിരക്കിലായിരുന്നു; വീണ്ടും ശ്രമിക്കുക
+msg_not_enough_stock_for_on_3	{name} ന് ആവശ്യത്തിന് സ്റ്റോക്കില്ല: കൈവശം {on_hand}, തിരുത്തലിന് വേണ്ടത് {qty}
+msg_is_damaged_pick_another_backup	{file} കേടായിരിക്കുന്നു ({check}) — മറ്റൊരു ബാക്കപ്പ് തിരഞ്ഞെടുക്കുക
+msg_is_another_app_s_backup	{file} മറ്റൊരു ആപ്പിന്റെ ബാക്കപ്പാണ്, ഈ കണക്കുകളുടേതല്ല
+msg_was_made_by_a_newer	{file} ഒരു പുതിയ ഖായ്ൻജോ ഉണ്ടാക്കിയതാണ് (സ്കീമ {n}); ഈ ബിൽഡ് സ്കീമ {SCHEMA_VERSION} വരെ മാത്രമേ തുറക്കൂ
+msg_bad_counter_draft	തെറ്റായ കൗണ്ടർ ഡ്രാഫ്റ്റ്: {e}
+msg_no_open_counter_draft_with	ആ id ഉള്ള തുറന്ന കൗണ്ടർ ഡ്രാഫ്റ്റ് ഇല്ല
+msg_nothing_to_park_add_items	മാറ്റിവയ്ക്കാൻ ഒന്നുമില്ല — കാർട്ടിൽ ഇനങ്ങൾ ചേർക്കുക
+msg_that_counter_draft_is_no	ആ കൗണ്ടർ ഡ്രാഫ്റ്റ് ഇപ്പോൾ തുറന്നിട്ടില്ല
+msg_waitlist_entry_not_found_or	വെയ്റ്റ്‌ലിസ്റ്റ് എൻട്രി കണ്ടെത്തിയില്ല അല്ലെങ്കിൽ ഇതിനകം ഇരുത്തി
+msg_waitlist_entry_not_found	വെയ്റ്റ്‌ലിസ്റ്റ് എൻട്രി കണ്ടെത്തിയില്ല
+msg_only_unsent_lines_can_change	അയയ്ക്കാത്ത വരികൾക്ക് മാത്രമേ അടുക്കള മാറ്റാനാകൂ
+msg_no_open_order_on_that	ആ മേശയിൽ തുറന്ന ഓർഡർ ഇല്ല
+msg_no_open_bill	തുറന്ന ബിൽ ഇല്ല
+msg_need_at_least_as_many	തുല്യമായി വിഭജിക്കാൻ അതിഥികളുടെ അത്രയെങ്കിലും ഇനങ്ങൾ വേണം
+msg_assign_seat_numbers_on_at	ആദ്യം കുറഞ്ഞത് രണ്ട് ഇന ഗ്രൂപ്പുകൾക്ക് സീറ്റ് നമ്പറുകൾ നൽകുക
+msg_no_items_in_that_category	ആ വിഭാഗത്തിൽ ഇനങ്ങളില്ല
+msg_price_cannot_be_negative	വില നെഗറ്റീവ് ആകരുത്
+msg_give_a_percent_or_a	ഒരു ശതമാനമോ നിശ്ചിത തുകയോ നൽകുക
+msg_top_up_must_be_positive	ടോപ്പ്-അപ്പ് പോസിറ്റീവ് ആയിരിക്കണം
+msg_spend_must_be_positive	ചെലവഴിക്കൽ പോസിറ്റീവ് ആയിരിക്കണം
+msg_wallet_has_only	വാലറ്റിൽ {amount} മാത്രമേയുള്ളൂ
+msg_voucher_code_required	വൗച്ചർ കോഡ് ആവശ്യമാണ്
+msg_voucher_amount_must_be_positive	വൗച്ചർ തുക പോസിറ്റീവ് ആയിരിക്കണം
+msg_voucher_not_found	വൗച്ചർ കണ്ടെത്തിയില്ല
+msg_wrong_pin	തെറ്റായ PIN
+msg_is_already_clocked_in	{name} ഇതിനകം ഹാജർ രേഖപ്പെടുത്തിയിട്ടുണ്ട്
+msg_is_not_clocked_in	{name} ഹാജർ രേഖപ്പെടുത്തിയിട്ടില്ല
+msg_add_at_least_one_line	കുറഞ്ഞത് ഒരു വരി ചേർക്കുക
+msg_purchase_order_not_found	പർച്ചേസ് ഓർഡർ കണ്ടെത്തിയില്ല
+msg_po_already_received_or_cancelled	PO ഇതിനകം ലഭിച്ചു അല്ലെങ്കിൽ റദ്ദാക്കി
+msg_unknown_product	അജ്ഞാത ഉൽപ്പന്നം {pid}
+msg_no_lines_to_transfer	കൈമാറാൻ വരികളില്ല
+msg_bad_transfer_file	തെറ്റായ കൈമാറ്റ ഫയൽ: {e}
+msg_bad_aggregator_file	തെറ്റായ അഗ്രഗേറ്റർ ഫയൽ: {e}
+msg_at_most_dishes_at_a	ഒരേ സമയം പരമാവധി {GUEST_ORDER_MAX_ITEMS} വിഭവങ്ങൾ
+msg_no_owner_on_books	കണക്കുകളിൽ ഉടമയില്ല
+msg_that_dish_is_not_on	ആ വിഭവം അതിഥി മെനുവിൽ ഇല്ല — ഒന്നും ചേർത്തില്ല
+msg_type_a_message_first	ആദ്യം ഒരു സന്ദേശം ടൈപ്പ് ചെയ്യുക
+msg_channel_must_be_sms_or	ചാനൽ sms അല്ലെങ്കിൽ whatsapp ആയിരിക്കണം
+msg_is_not_a_quantity	"{value}" ഒരു അളവല്ല
+msg_must_be_more_than_0	"{value}" 0 നേക്കാൾ കൂടുതലായിരിക്കണം
+msg_write_as_item_quantity_e	"{part}" ഇനം=അളവ് എന്ന രീതിയിൽ എഴുതുക, ഉദാ. Rice=0.2
+msg_reorder_level_can_t_be	റീഓർഡർ നില നെഗറ്റീവ് ആകരുത്
+msg_missing_kot_id	KOT id ഇല്ല
+msg_unknown_kot	അജ്ഞാത KOT: {id}
+msg_use_numbers_like_1_to	1 മുതൽ 20 പോലുള്ള സംഖ്യകൾ ഉപയോഗിക്കുക
+msg_add_at_most_200_tables	ഒരേ സമയം പരമാവധി 200 മേശകൾ ചേർക്കുക
+msg_stock_move_missing_id	stock.move ൽ id ഇല്ല
+msg_stock_ran_out_while_charging	{product_id} ബിൽ ചെയ്യുമ്പോൾ സ്റ്റോക്ക് തീർന്നു
+msg_read	{path} വായിക്കാനായില്ല: {e}
+msg_write	{path} എഴുതാനായില്ല: {e}
+msg_only_the_owner_can_export	ഉടമയ്ക്ക് മാത്രമേ കടയെ ഒരു ടെംപ്ലേറ്റായി എക്സ്പോർട്ട് ചെയ്യാനാകൂ
+msg_is_not_empty	{path} ശൂന്യമല്ല
+msg_scheme_names_an_item_that	സ്കീം {scheme} മെനുവിൽ ഇപ്പോഴില്ലാത്ത ഒരു ഇനം പരാമർശിക്കുന്നു
+msg_no_usable_template_json_in	{path} ൽ ഉപയോഗിക്കാവുന്ന template.json ഇല്ല: {e}
+msg_tax_rate_must_be_between_2	നികുതി നിരക്ക് {name}: 0% നും 100% നും ഇടയിലായിരിക്കണം
+msg_recipe_names_not_in_this	{dish}: പാചകക്കുറിപ്പിൽ {item} ഉണ്ട് — അത് ഈ ടെംപ്ലേറ്റിൽ ഇല്ല
+msg_scheme_no_item_named	സ്കീം {scheme}: {name} എന്ന പേരിൽ ഇനമില്ല
+msg_shop_logo	കടയുടെ ലോഗോ: {e}
+msg_unknown_staff_role	അജ്ഞാത ജീവനക്കാരുടെ റോൾ '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json ൽ അജ്ഞാത kot_slip '{other}'
+msg_write_thumb	ലഘുചിത്രം എഴുതാനായില്ല: {e}
+msg_type_the_amount_first	ആദ്യം തുക ടൈപ്പ് ചെയ്യുക
+msg_only_one_way_can_be	ഒരു രീതി മാത്രമേ ശൂന്യമായി വിടാനാകൂ (ബാക്കി തുക അത് എടുക്കും)
+msg_each_way_needs_an_amount	ഓരോ രീതിക്കും പൂജ്യത്തിന് മുകളിലുള്ള തുക വേണം
+msg_the_other_ways_already_cover	മറ്റ് രീതികൾ ഇതിനകം തുക മുഴുവനാക്കുന്നു — ശൂന്യമായത് നീക്കം ചെയ്യുക
+msg_the_ways_add_up_to	രീതികളുടെ ആകെത്തുക {:.2} ആണ്, {:.2} അല്ല
 msg_no_table_named	“{name}” എന്ന പേരിൽ മേശ ഇല്ല
 msg_cancelled_no_slip	{item} റദ്ദാക്കി — «അടുക്കള» സ്ക്രീനിൽ കാണാം; KOT ഓട്ടോ-പ്രിന്റ് ഓഫ് ആയതിനാൽ റദ്ദാക്കൽ സ്ലിപ്പ് ഇല്ല
 msg_cancelled_slip	{item} റദ്ദാക്കി — അടുക്കളയ്ക്ക് റദ്ദാക്കൽ സ്ലിപ്പ് ലഭിക്കും

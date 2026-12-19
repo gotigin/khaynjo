@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — వంటగది టికెట
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid}కు CUPS raw క్యూ కావాలి, లేదా host:9100 వాడండి
 msg_set_your_price_then_add	{name} — మీ ధర సెట్ చేసి, ఆపై «ఐటమ్ జోడించు»
 msg_did_not_take_the_whole	{what} టికెట్ మొత్తాన్ని స్వీకరించలేదు
+msg_empty_file	ఖాళీ ఫైల్
+msg_unknown_guest_list	తెలియని అతిథి జాబితా '{other}'
+msg_party_not_found	పార్టీ కనబడలేదు
+msg_unknown_menu_template	తెలియని మెనూ టెంప్లేట్ '{template_id}'
+msg_csv_must_be_utf_8	CSV తప్పనిసరిగా UTF-8 టెక్స్ట్ అయి ఉండాలి
+msg_unknown_bank_movement	తెలియని బ్యాంక్ లావాదేవీ
+msg_branch_not_found	శాఖ కనబడలేదు
+msg_only_owner_or_admin_can	యజమాని లేదా అడ్మిన్ మాత్రమే చరిత్రను తుడిచివేయగలరు
+msg_that_item_is_no_longer	ఆ వస్తువు ఇప్పుడు వస్తువులు లో లేదు
+msg_private_code_must_be_digits	ప్రైవేట్ కోడ్ {PRIVATE_CODE_LEN} అంకెలు ఉండాలి
+msg_private_code_must_be_digits_2	ప్రైవేట్ కోడ్‌లో అంకెలు మాత్రమే ఉండాలి
+msg_unsupported_catalogue_index_schema_want	మద్దతు లేని కేటలాగ్ ఇండెక్స్ స్కీమా {n} (కావాల్సింది {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	మద్దతు లేని కేటలాగ్ మానిఫెస్ట్ స్కీమా {n} (కావాల్సింది {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	కేటలాగ్ మానిఫెస్ట్‌లో id లేదు
+msg_catalogue_manifest_missing_title	కేటలాగ్ మానిఫెస్ట్‌లో శీర్షిక లేదు
+msg_template_id_required	టెంప్లేట్ id అవసరం
+msg_unsafe_catalogue_path	సురక్షితం కాని కేటలాగ్ మార్గం '{rel}'
+msg_download_state	డౌన్‌లోడ్ స్థితి: {e}
+msg_checksum_mismatch	చెక్‌సమ్ సరిపోలలేదు: {rel}
+msg_unsupported_items_index_schema_want	మద్దతు లేని వస్తువుల ఇండెక్స్ స్కీమా {n} (కావాల్సింది {SCHEMA_V1})
+msg_shelf_packs_are_public_only	షెల్ఫ్ ప్యాక్‌లు పబ్లిక్ మాత్రమే
+msg_stub_template	తాత్కాలిక టెంప్లేట్: {e}
+msg_catalogue_manifest_missing_template	కేటలాగ్ మానిఫెస్ట్‌లో టెంప్లేట్ లేదు
+msg_template_checksum_mismatch	టెంప్లేట్ చెక్‌సమ్ సరిపోలలేదు
+msg_no_template_json_in	{path}లో template.json లేదు
+msg_currency_scale_overflow	కరెన్సీ స్కేల్ పరిమితి దాటింది
+msg_amount_overflow	మొత్తం పరిమితి దాటింది
+msg_money_overflow	డబ్బు పరిమితి దాటింది
+msg_bad_modifier_price_for	'{name}' కోసం అదనపు ఎంపిక ధర తప్పు
+msg_modifier_price_cannot_be_negative	అదనపు ఎంపిక ధర రుణాత్మకంగా ఉండకూడదు
+msg_option_group_needs_a_name	ఎంపికల గుంపుకు పేరు కావాలి (ఉదా. Size*: Small=199 లేదా Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}'లో + తర్వాత గరిష్ఠం తప్పు — Toppings+3: వాడండి
+msg_add_on_max_is_at	అదనపు చేర్పుల గరిష్ఠం 20 వరకే
+msg_bad_schedule_price_in	'{part}'లో షెడ్యూల్ ధర తప్పు
+msg_schedule_price_cannot_be_negative	షెడ్యూల్ ధర రుణాత్మకంగా ఉండకూడదు
+msg_schedule_window_needs_a_time	షెడ్యూల్ వ్యవధికి సమయ పరిధి కావాలి
+msg_schedule_needs_hh_mm_hh	'{part}'లో షెడ్యూల్‌కు HH:MM-HH:MM కావాలి
+msg_time_range_needs_hh_mm	సమయ పరిధికి HH:MM-HH:MM కావాలి, వచ్చింది '{s}'
+msg_bad_time_want_hh_mm	తప్పు సమయం '{s}' (HH:MM ఇవ్వండి)
+msg_bad_day	తప్పు రోజు '{a}'
+msg_not_a_branch_snapshot	ఇది శాఖ స్నాప్‌షాట్ కాదు: {e}
+msg_not_a_plain_http_s	ఇది సాధారణ http(s) చిరునామా కాదు
+msg_a_development_build_talks_only	డెవలప్‌మెంట్ బిల్డ్ ఈ కంప్యూటర్ లేదా LANతో మాత్రమే మాట్లాడుతుంది, {host}తో కాదు
+msg_a_release_build_talks_to	రిలీజ్ బిల్డ్ ప్రొడక్షన్‌తో https ద్వారా మాత్రమే మాట్లాడుతుంది
+msg_a_release_build_never_talks	రిలీజ్ బిల్డ్ లోకల్ లేదా LAN చిరునామాతో ఎప్పుడూ మాట్లాడదు ({host})
+msg_type_a_range_like_d1	D1-D20 లాంటి పరిధిని టైప్ చేయండి
+msg_quantity_required	పరిమాణం అవసరం
+msg_quantity_must_be_a_number	పరిమాణం సంఖ్య అయి ఉండాలి
+msg_amount_required	మొత్తం అవసరం
+msg_invalid_amount	చెల్లని మొత్తం
+msg_too_many_decimal_places	దశాంశ స్థానాలు చాలా ఎక్కువ
+msg_invalid_percent	చెల్లని శాతం
+msg_percent_must_be_between_0	శాతం 0 నుండి 100 మధ్య ఉండాలి
+msg_this_template_is_for_not	ఈ టెంప్లేట్ {app} కోసం, Khaynjo కోసం కాదు
+msg_this_template_needs_a_newer	ఈ టెంప్లేట్‌కు కొత్త Khaynjo కావాలి — ముందుగా యాప్‌ను అప్‌డేట్ చేయండి
+msg_windows_did_not_allow_it	Windows అనుమతించలేదు (అడ్మిన్ అనుమతి అభ్యర్థన తిరస్కరించబడింది)
+msg_the_firewall_rule_was_not	ఫైర్‌వాల్ నియమం జోడించబడలేదు — ఈ PC అడ్మిన్ ఖాతాను నడిపేవారిని అడగండి
+msg_no_admin_prompt_on_this	ఈ కంప్యూటర్‌లో అడ్మిన్ అనుమతి అభ్యర్థన లేదు (pkexec: {e}) — దాని ఫైర్‌వాల్‌లో TCP {DEFAULT_PORT} మరియు UDP {DISCOVERY_PORT} తెరవండి
+msg_the_firewall_still_blocks_tcp	ఫైర్‌వాల్ ఇంకా TCP {DEFAULT_PORT}ను అడ్డుకుంటోంది — ఫైర్‌వాల్ సెట్టింగ్‌లలో దాన్ని తెరవండి
+msg_could_not_free_port_for	ఈ షాప్ కోసం పోర్ట్ {DEFAULT_PORT}ను ఖాళీ చేయలేకపోయింది — యాప్‌ను మళ్లీ ప్రారంభించండి
+msg_shop_lan_is_starting_tap	షాప్ LAN ప్రారంభమవుతోంది — అదనపు టిల్‌లను అనుమతించు మళ్లీ నొక్కండి
+msg_port_is_busy_close_the	పోర్ట్ {DEFAULT_PORT} బిజీగా ఉంది — ఈ కంప్యూటర్‌లోని మరో షాప్ యాప్‌ను మూసి, మళ్లీ అదనపు టిల్‌లను అనుమతించు నొక్కండి ({e})
+msg_every_sent_dish_is_skipped	పంపిన ప్రతి వంటకం వదిలివేయబడింది — మళ్లీ ప్రింట్ చేయాల్సిన వాటిపై ప్రింట్‌లో నొక్కండి
+msg_missing_kot_id_send_a	KOT id లేదు — ముందు ఒక KOT పంపి, ఆపై మళ్లీ ప్రింట్ చేయండి
+msg_kot_has_no_dishes_to	KOT {kot_no}లో ప్రింట్ చేయడానికి వంటకాలు లేవు
+msg_not_allowed_to_reprint_kitchen	వంటగదికి మళ్లీ ప్రింట్ చేయడానికి అనుమతి లేదు: {name}
+msg_no_cancelled_dishes_on_this	ఈ ఆర్డర్‌లో రద్దయిన వంటకాలు లేవు
+msg_not_allowed_to_print_kitchen	వంటగదికి ప్రింట్ చేయడానికి అనుమతి లేదు: {name}
+msg_connection_closed_before_the_request	అభ్యర్థన పూర్తయ్యేలోపే కనెక్షన్ మూసుకుపోయింది
+msg_customer_not_found_pick_an	కస్టమర్ కనబడలేదు — ఇప్పటికే ఉన్న పార్టీని ఎంచుకోండి
+msg_customer_required	కస్టమర్ అవసరం
+msg_bad_pay_method	తప్పు చెల్లింపు పద్ధతి
+msg_table_not_found_2	టేబుల్ కనబడలేదు
+msg_needs_a_customer	{what}కు కస్టమర్ కావాలి
+msg_multi_tender_sale_must_use	బహుళ చెల్లింపు పద్ధతుల అమ్మకం విభజించిన చెల్లింపు పద్ధతిని వాడాలి
+msg_amount_does_not_fit_in	మొత్తం {value} 64-బిట్ పూర్ణాంకంలో సరిపోదు (పరిమితి దాటింది)
+msg_expected_a_whole_number_got	పూర్ణ సంఖ్య ఆశించబడింది, వచ్చింది {value}
+msg_could_not_build_bill_image	బిల్ చిత్రాన్ని తయారు చేయలేకపోయింది
+msg_these_books_were_written_by	ఈ ఖాతా పుస్తకాలు కొత్త Khaynjo ద్వారా రాయబడ్డాయి (స్కీమా {from}). వాటిని తెరవడానికి ఆ వెర్షన్‌ను ఇన్‌స్టాల్ చేయండి — ఈ బిల్డ్ స్కీమా {SCHEMA_VERSION} మరియు పాతవాటిని మాత్రమే తెరుస్తుంది. మీ ఫైళ్లు మారలేదు.
+msg_could_not_check_the_books	ఖాతా పుస్తకాలను తనిఖీ చేయలేకపోయింది: {e}
+msg_these_books_are_damaged_restore	ఈ ఖాతా పుస్తకాలు దెబ్బతిన్నాయి ({check}). సెట్టింగ్‌లు → బ్యాకప్ నుండి బ్యాకప్‌ను పునరుద్ధరించండి (లేదా మంచి .sqlite3ను backups ఫోల్డర్‌లోకి కాపీ చేయండి). ఫైల్ అప్‌గ్రేడ్ కాలేదు.
+msg_owner_pin_is_already_set	యజమాని PIN ఇప్పటికే సెట్ చేయబడింది
+msg_pin_must_be_4_12	PIN 4–12 అంకెలు ఉండాలి
+msg_owner_account_missing	యజమాని ఖాతా లేదు
+msg_no_pin_reset_is_pending	పెండింగ్‌లో PIN రీసెట్ ఏదీ లేదు
+msg_choose_a_pin_other_than	0000 కాకుండా వేరే PIN ఎంచుకోండి
+msg_pairing_code_missing	జత కోడ్ లేదు
+msg_server_address_required	సర్వర్ చిరునామా అవసరం
+msg_server_id_missing	సర్వర్ id లేదు
+msg_opening_credit_is_only_during	ప్రారంభ అప్పు సెటప్ సమయంలో మాత్రమే
+msg_only_the_owner_can_seed	యజమాని మాత్రమే ప్రారంభ అప్పును నమోదు చేయగలరు
+msg_opening_balance_must_be_0	ప్రారంభ నిల్వ > 0 ఉండాలి
+msg_table_name_required	టేబుల్ పేరు అవసరం
+msg_a_table_named_already_exists	{name} అనే పేరుతో టేబుల్ ఇప్పటికే ఉంది
+msg_this_table_has_an_open	ఈ టేబుల్‌పై తెరిచిన ఆర్డర్ ఉంది — ముందు బిల్ చేయండి, తరలించండి లేదా ఖాళీ చేయండి
+msg_product_not_found	ఉత్పత్తి కనబడలేదు
+msg_no_printer_for_that_place	ఆ స్థలానికి ప్రింటర్ లేదు — షాప్ పరికరంలో ఒకటి కేటాయించండి
+msg_kitchen_no_station_does_not	వంటగది (స్టేషన్ లేదు) ప్రింట్ చేయదు
+msg_enter_at_least_one_payment	కనీసం ఒక చెల్లింపు మొత్తం నమోదు చేయండి
+msg_do_not_nest_mixed_pay	మిశ్రమ చెల్లింపును ఒకదానిలో ఒకటి పెట్టవద్దు
+msg_use_cash_upi_card_and	నగదు, UPI, కార్డు మరియు/లేదా అప్పు వాడండి
+msg_each_tender_can_appear_only	ప్రతి చెల్లింపు పద్ధతి ఒక్కసారి మాత్రమే రావచ్చు
+msg_pick_a_customer_for_the	అప్పు భాగానికి కస్టమర్‌ను ఎంచుకోండి
+msg_payment_parts_must_equal_bill	చెల్లింపు భాగాలు ({sum}) బిల్‌కు ({charged}) సమానంగా ఉండాలి
+msg_a_0_bill_needs_one	₹0 బిల్‌కు ₹0 వద్ద ఒక చెల్లింపు పద్ధతి కావాలి
+msg_each_payment_amount_must_be	ప్రతి చెల్లింపు మొత్తం > 0 ఉండాలి
+msg_expense_must_be_0	ఖర్చు > 0 ఉండాలి
+msg_not_allowed_to_log_expenses	ఖర్చులను నమోదు చేయడానికి అనుమతి లేదు
+msg_say_how_the_expense_was	ఖర్చు ఎలా చెల్లించారో చెప్పండి
+msg_payment_parts_must_equal_the	చెల్లింపు భాగాలు ({sum}) ఖర్చుకు ({amount_paise}) సమానంగా ఉండాలి
+msg_each_part_must_be_0	ప్రతి భాగం > 0 ఉండాలి, నగదు, బ్యాంక్, UPI/rail లేదా కార్డు ద్వారా చెల్లించాలి
+msg_amount_must_be_0	మొత్తం > 0 ఉండాలి
+msg_not_allowed_to_post_bank	బ్యాంక్ లావాదేవీలను నమోదు చేయడానికి అనుమతి లేదు
+msg_bank_movement_not_found	బ్యాంక్ లావాదేవీ కనబడలేదు
+msg_unknown_language	తెలియని భాష
+msg_unknown_country_code	తెలియని దేశ కోడ్ "{code}"
+msg_tax_rate_name_required	పన్ను రేటు పేరు అవసరం
+msg_tax_rate_must_be_between	పన్ను రేటు 0% నుండి 100% మధ్య ఉండాలి
+msg_tax_rate_not_found	పన్ను రేటు కనబడలేదు
+msg_no_tax_rate_named_type	"{typed}" అనే పన్ను రేటు లేదు — పేరు లేదా శాతం టైప్ చేయండి
+msg_tax_must_be_between_0	పన్ను % 0 నుండి 100 మధ్య ఉండాలి
+msg_only_the_owner_can_change	యజమాని మాత్రమే అదనపు టిల్‌లను మార్చగలరు
+msg_only_the_owner_can_change_2	యజమాని మాత్రమే సున్నా విలువ అమ్మకాలను మార్చగలరు
+msg_period_must_be_1_90	వ్యవధి 1–90 రోజులు ఉండాలి
+msg_show_between_1_and_100	1 నుండి 100 వస్తువుల మధ్య చూపండి
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png లేదా webp వాడండి (WebPగా నిల్వ అవుతుంది)
+msg_business_name_required	వ్యాపారం పేరు అవసరం
+msg_active_branch_missing	సక్రియ శాఖ లేదు
+msg_branch_name_required	శాఖ పేరు అవసరం
+msg_branch_name_already_used	శాఖ పేరు ఇప్పటికే వాడుకలో ఉంది
+msg_category_not_found	వర్గం కనబడలేదు
+msg_category_name_required	వర్గం పేరు అవసరం
+msg_station_name_required	స్టేషన్ పేరు అవసరం
+msg_a_kitchen_station_named_already	{name} అనే పేరుతో వంటగది స్టేషన్ ఇప్పటికే ఉంది
+msg_station_required	స్టేషన్ అవసరం
+msg_stock_change_must_not_be	స్టాక్ మార్పు సున్నా కాకూడదు
+msg_not_enough_stock_for_on	{item}కు సరిపడా స్టాక్ లేదు: చేతిలో {on_hand}
+msg_purchase_needs_at_least_one	కొనుగోలుకు కనీసం ఒక వస్తువు కావాలి
+msg_on_account_purchase_needs_a	ఖాతాపై కొనుగోలుకు సరఫరాదారు పార్టీ కావాలి
+msg_supplier_party_not_found	సరఫరాదారు పార్టీ కనబడలేదు
+msg_purchase_quantity_must_be_0	కొనుగోలు పరిమాణం > 0 ఉండాలి
+msg_unit_cost_cannot_be_negative	యూనిట్ ధర రుణాత్మకంగా ఉండకూడదు
+msg_product_not_found_2	ఉత్పత్తి కనబడలేదు: {product_id}
+msg_type_delete_cloud_to_wipe	క్లౌడ్ బ్యాకప్‌ను కూడా తుడిచివేయడానికి DELETE CLOUD అని టైప్ చేయండి
+msg_snapshot_has_no_branch_id	స్నాప్‌షాట్‌లో శాఖ id లేదు
+msg_that_snapshot_is_from_this	ఆ స్నాప్‌షాట్ ఈ పరికరం స్వంత శాఖదే
+msg_type_the_variants_e_g	రకాలను టైప్ చేయండి, ఉదా. Half=120, Full=200
+msg_note_text_required	నోట్ టెక్స్ట్ అవసరం
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png లేదా webp వాడండి
+msg_use_pdf_or_txt	pdf లేదా txt వాడండి
+msg_unknown_attachment_entity	తెలియని అటాచ్‌మెంట్ అంశం
+msg_no_file_on_this_attachment	ఈ అటాచ్‌మెంట్‌లో ఫైల్ లేదు
+msg_credit_limit_exceeded_outstanding_limit	అప్పు పరిమితి దాటింది: బాకీ {owed} / పరిమితి {limit} (paise)
+msg_not_enough_stock_for_on_2	{item}కు సరిపడా స్టాక్ లేదు: చేతిలో {on_hand}, బిల్‌పై {qty}
+msg_voucher_balance_changed_clear_redeem	వోచర్ నిల్వ మారింది — రిడీమ్‌ను తొలగించి మళ్లీ ప్రయత్నించండి
+msg_split_parts_must_equal_bill	విభజించిన భాగాలు ({sum}) బిల్‌కు ({total_paise}) సమానంగా ఉండాలి
+msg_amend_reason_required	సవరణ కారణం అవసరం
+msg_only_completed_sales_can_be	పూర్తయిన అమ్మకాలను మాత్రమే సవరించవచ్చు
+msg_sale_not_found_or_not	అమ్మకం కనబడలేదు లేదా సవరించలేము
+msg_not_allowed_to_void	రద్దు చేయడానికి అనుమతి లేదు
+msg_void_reason_required	రద్దు కారణం అవసరం
+msg_sale_not_found_or_already	అమ్మకం కనబడలేదు లేదా ఇప్పటికే రద్దయింది
+msg_not_allowed_to_undo	వెనక్కి తీసుకోవడానికి అనుమతి లేదు
+msg_sale_already_voided	అమ్మకం ఇప్పటికే రద్దయింది
+msg_too_late_to_undo_void	వెనక్కి తీసుకోవడానికి ఆలస్యమైంది — బదులుగా రోజు పుస్తకం నుండి అమ్మకాన్ని రద్దు చేయండి
+msg_only_the_seller_can_undo	అమ్మినవారు మాత్రమే ఈ అమ్మకాన్ని వెనక్కి తీసుకోగలరు
+msg_not_allowed_to_refund	వాపసు ఇవ్వడానికి అనుమతి లేదు
+msg_refund_reason_required	వాపసు కారణం అవసరం
+msg_sale_not_found_or_not_2	అమ్మకం కనబడలేదు లేదా వాపసు ఇవ్వలేము
+msg_only_the_owner_can_forget	యజమాని మాత్రమే జత చేసిన పరికరాన్ని మరచిపోగలరు
+msg_only_the_owner_can_change_3	యజమాని మాత్రమే జత కోడ్‌ను మార్చగలరు
+msg_the_two_pins_do_not	రెండు PINలు సరిపోలలేదు
+msg_emergency_pin_must_be_4	అత్యవసర PIN 4–12 అంకెలు ఉండాలి
+msg_choose_a_pin_that_is	ఎవరి అన్‌లాక్ PIN కాని PIN ఎంచుకోండి (మీదితో సహా)
+msg_choose_a_pin_that_is_2	ఎవరి లాగిన్ పాస్‌వర్డ్ కాని PIN ఎంచుకోండి
+msg_emergency_server_login_needs_a	అత్యవసర సర్వర్ లాగిన్‌కు యూజర్‌నేమ్ లేదా ఇమెయిల్ కావాలి
+msg_the_two_passwords_do_not	రెండు పాస్‌వర్డ్‌లు సరిపోలలేదు
+msg_emergency_server_password_must_be	అత్యవసర సర్వర్ పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి
+msg_choose_a_password_that_is	ఎవరి లాగిన్ పాస్‌వర్డ్ కాని పాస్‌వర్డ్ ఎంచుకోండి
+msg_choose_a_password_that_is_2	ఎవరి అన్‌లాక్ PIN కాని పాస్‌వర్డ్ ఎంచుకోండి
+msg_choose_a_username_that_is	ఏ సిబ్బంది లాగిన్ కాని యూజర్‌నేమ్ ఎంచుకోండి
+msg_choose_a_username_that_is_2	మీ సాధారణ క్లౌడ్ ఇమెయిల్ కాని యూజర్‌నేమ్ ఎంచుకోండి
+msg_pick_staff_not_owner_for	ఈ అన్‌లాక్ మార్గానికి యజమాని కాదు, సిబ్బంది ఎంచుకోండి
+msg_owner_admin_or_manager_pin	దీన్ని ఆమోదించడానికి యజమాని, అడ్మిన్ లేదా మేనేజర్ PIN అవసరం
+msg_that_pin_is_not_an	ఆ PIN యజమాని, అడ్మిన్ లేదా మేనేజర్ PIN కాదు
+msg_could_not_allocate_a_free	ఖాళీ యూజర్‌నేమ్‌ను కేటాయించలేకపోయింది
+msg_staff_name_required	సిబ్బంది పేరు అవసరం
+msg_username_required	యూజర్‌నేమ్ అవసరం
+msg_username_is_already_used_pick	యూజర్‌నేమ్ "{login_id}" ఇప్పటికే వాడుకలో ఉంది — వేరొకటి ఎంచుకోండి
+msg_not_allowed_to_manage_team	బృందాన్ని నిర్వహించడానికి అనుమతి లేదు
+msg_cannot_create_or_assign_owner	ఈ విధంగా యజమానిని సృష్టించలేరు లేదా కేటాయించలేరు
+msg_cannot_give_a_job_above	మీ కంటే పై స్థాయి పనిని ఇవ్వలేరు
+msg_cannot_grant_screens_you_do	మీకు లేని స్క్రీన్‌లను ఇవ్వలేరు
+msg_cannot_grant_rights_you_do	మీకు లేని హక్కులను ఇవ్వలేరు
+msg_cannot_change_owner_this_way	ఈ విధంగా యజమానిని మార్చలేరు
+msg_only_the_owner_can_change_4	మీ పని కంటే పై స్థాయి వారిని యజమాని మాత్రమే మార్చగలరు
+msg_staff_not_found	సిబ్బంది కనబడలేదు
+msg_cannot_change_owner_permissions_this	ఈ విధంగా యజమాని అనుమతులను మార్చలేరు
+msg_staff_not_found_or_is	సిబ్బంది కనబడలేదు లేదా యజమాని
+msg_cannot_change_owner_login_this	ఈ విధంగా యజమాని లాగిన్‌ను మార్చలేరు
+msg_password_must_be_at_least	పాస్‌వర్డ్ కనీసం 4 అక్షరాలు ఉండాలి
+msg_only_the_user_can_change	వినియోగదారు మాత్రమే తమ పాస్‌వర్డ్‌ను మార్చగలరు
+msg_only_you_can_change_your	మీ PINను మీరు మాత్రమే మార్చగలరు
+msg_only_they_can_change_their	వారి PINను వారు మాత్రమే మార్చగలరు
+msg_cannot_deactivate_yourself	మిమ్మల్ని మీరే నిష్క్రియం చేసుకోలేరు
+msg_table_is_already_in_use	టేబుల్ ఇప్పటికే వాడుకలో ఉంది
+msg_table_is_not_running	టేబుల్ నడుస్తూ లేదు
+msg_this_table_has_an_open_2	ఈ టేబుల్‌పై తెరిచిన బిల్ ఉంది — ముందు చెల్లింపును నమోదు చేయండి, తర్వాత అది విడుదలవుతుంది
+msg_not_allowed_for_kitchen	వంటగదికి అనుమతి లేదు
+msg_ticket_already_finished	టికెట్ ఇప్పటికే పూర్తయింది
+msg_only_a_finished_ticket_can	పూర్తయిన టికెట్‌ను మాత్రమే వెనక్కి పిలవవచ్చు
+msg_that_ticket_is_too_old	ఆ టికెట్ వెనక్కి పిలవడానికి చాలా పాతది
+msg_cannot_recall_this_ticket	ఈ టికెట్‌ను వెనక్కి పిలవలేము
+msg_scheme_name_required	పథకం పేరు అవసరం
+msg_party_name_required	పార్టీ పేరు అవసరం
+msg_has_a_debtor_advance_balance	{name}కు రుణగ్రహీత/అడ్వాన్స్ నిల్వ ఉంది — తొలగించే ముందు సెటిల్ చేయండి లేదా రద్దు రాయండి
+msg_has_a_creditor_ap_balance	{name}కు రుణదాత (AP) నిల్వ ఉంది — తొలగించే ముందు చెల్లించండి లేదా రద్దు రాయండి
+msg_not_allowed_to_collect_credit	అప్పు వసూలు చేయడానికి అనుమతి లేదు
+msg_use_cash_upi_rail_or	నగదు, UPI/rail లేదా కార్డు వాడండి
+msg_only_owner_manager_can_write	యజమాని/మేనేజర్ మాత్రమే అప్పును రద్దు రాయగలరు
+msg_nothing_to_write_off_balance	రద్దు రాయడానికి ఏమీ లేదు — నిల్వ ఇప్పటికే సున్నా
+msg_write_off_needs_a_reason	రద్దు రాయడానికి కారణం కావాలి
+msg_nothing_payable_for_this_party	ఈ పార్టీకి చెల్లించాల్సింది ఏమీ లేదు
+msg_only_owner_manager_can_write_2	యజమాని/మేనేజర్ మాత్రమే చెల్లించాల్సిన బాకీలను రద్దు రాయగలరు
+msg_nothing_to_write_off	రద్దు రాయడానికి ఏమీ లేదు
+msg_only_the_owner_can_change_5	ఎంపిక జాబితాల్లో ఏ యూనిట్లు కనిపించాలో యజమాని మాత్రమే మార్చగలరు
+msg_unknown_unit	తెలియని యూనిట్ '{code}'
+msg_unit_code_and_name_required	యూనిట్ కోడ్ మరియు పేరు అవసరం
+msg_is_a_currency_not_a	'{code}' ఒక కరెన్సీ, కొలత యూనిట్ కాదు — డబ్బును బరువు లేదా పొడవులా ఎప్పుడూ మార్చరు
+msg_need_two_different_unit_codes	రెండు వేర్వేరు యూనిట్ కోడ్‌లు కావాలి
+msg_conversion_factor_must_be_0	మార్పిడి గుణకం > 0 ఉండాలి
+msg_unit_does_not_exist_add	యూనిట్ '{code}' లేదు — ముందు యూనిట్‌ను జోడించండి
+msg_is_a_standard_unit_its	'{from_code}' ప్రామాణిక యూనిట్ — దాని మార్పిడులు స్థిరమైనవి, ఆటోమేటిక్. బదులుగా మరో యూనిట్‌ను నిర్వచించండి (ఉదా. 1 బస్తా = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a})ను {to_code} ({b})తో లింక్ చేయలేరు — వేర్వేరు రకాల కొలతలు
+msg_that_would_make_a_loop	అది లూప్ అవుతుంది — '{to_code}' ఇప్పటికే '{from_code}'కు తిరిగి దారి తీస్తుంది
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family})ను {to_code} ({to_family})గా మార్చలేరు — వేర్వేరు రకాల కొలతలు
+msg_converted_quantity_is_too_large	మార్చిన పరిమాణం చాలా పెద్దది
+msg_could_not_write_the_backup	బ్యాకప్‌ను {path}కు రాయలేకపోయింది: {e}
+msg_could_not_copy_the_backup	బ్యాకప్‌ను {path}కు కాపీ చేయలేకపోయింది: {e}
+msg_no_backup_at	{path}లో బ్యాకప్ లేదు
+msg_could_not_restore_the_books	పునరుద్ధరించలేకపోయింది — ఖాతా పుస్తకాలు బిజీగా ఉన్నాయి; మళ్లీ ప్రయత్నించండి
+msg_not_enough_stock_for_on_3	{name}కు సరిపడా స్టాక్ లేదు: చేతిలో {on_hand}, సవరణకు {qty} కావాలి
+msg_is_damaged_pick_another_backup	{file} దెబ్బతింది ({check}) — మరో బ్యాకప్‌ను ఎంచుకోండి
+msg_is_another_app_s_backup	{file} మరో యాప్ బ్యాకప్, ఈ ఖాతా పుస్తకాలది కాదు
+msg_was_made_by_a_newer	{file}ను కొత్త Khaynjo తయారు చేసింది (స్కీమా {n}); ఈ బిల్డ్ స్కీమా {SCHEMA_VERSION} వరకు మాత్రమే తెరుస్తుంది
+msg_bad_counter_draft	తప్పు కౌంటర్ డ్రాఫ్ట్: {e}
+msg_no_open_counter_draft_with	ఆ idతో తెరిచిన కౌంటర్ డ్రాఫ్ట్ లేదు
+msg_nothing_to_park_add_items	పక్కన పెట్టడానికి ఏమీ లేదు — కార్ట్‌కు వస్తువులు జోడించండి
+msg_that_counter_draft_is_no	ఆ కౌంటర్ డ్రాఫ్ట్ ఇప్పుడు తెరిచి లేదు
+msg_waitlist_entry_not_found_or	వెయిట్‌లిస్ట్ నమోదు కనబడలేదు లేదా ఇప్పటికే కూర్చోబెట్టారు
+msg_waitlist_entry_not_found	వెయిట్‌లిస్ట్ నమోదు కనబడలేదు
+msg_only_unsent_lines_can_change	పంపని లైన్లు మాత్రమే వంటగదిని మార్చగలవు
+msg_no_open_order_on_that	ఆ టేబుల్‌పై తెరిచిన ఆర్డర్ లేదు
+msg_no_open_bill	తెరిచిన బిల్ లేదు
+msg_need_at_least_as_many	సమానంగా విభజించడానికి అతిథుల సంఖ్యకు తగ్గకుండా వస్తువులు కావాలి
+msg_assign_seat_numbers_on_at	ముందుగా కనీసం రెండు వస్తువుల గుంపులకు సీటు నంబర్లు కేటాయించండి
+msg_no_items_in_that_category	ఆ వర్గంలో వస్తువులు లేవు
+msg_price_cannot_be_negative	ధర రుణాత్మకంగా ఉండకూడదు
+msg_give_a_percent_or_a	శాతం లేదా నిర్ణీత మొత్తం ఇవ్వండి
+msg_top_up_must_be_positive	టాప్-అప్ ధనాత్మకంగా ఉండాలి
+msg_spend_must_be_positive	ఖర్చు ధనాత్మకంగా ఉండాలి
+msg_wallet_has_only	వాలెట్‌లో {amount} మాత్రమే ఉంది
+msg_voucher_code_required	వోచర్ కోడ్ అవసరం
+msg_voucher_amount_must_be_positive	వోచర్ మొత్తం ధనాత్మకంగా ఉండాలి
+msg_voucher_not_found	వోచర్ కనబడలేదు
+msg_wrong_pin	తప్పు PIN
+msg_is_already_clocked_in	{name} ఇప్పటికే హాజరు నమోదు చేశారు
+msg_is_not_clocked_in	{name} హాజరు నమోదు చేయలేదు
+msg_add_at_least_one_line	కనీసం ఒక లైన్ జోడించండి
+msg_purchase_order_not_found	కొనుగోలు ఆర్డర్ కనబడలేదు
+msg_po_already_received_or_cancelled	కొనుగోలు ఆర్డర్ ఇప్పటికే అందింది లేదా రద్దయింది
+msg_unknown_product	తెలియని ఉత్పత్తి {pid}
+msg_no_lines_to_transfer	బదిలీ చేయడానికి లైన్లు లేవు
+msg_bad_transfer_file	తప్పు బదిలీ ఫైల్: {e}
+msg_bad_aggregator_file	తప్పు డెలివరీ ప్లాట్‌ఫామ్ ఫైల్: {e}
+msg_at_most_dishes_at_a	ఒకేసారి గరిష్ఠంగా {GUEST_ORDER_MAX_ITEMS} వంటకాలు
+msg_no_owner_on_books	ఖాతా పుస్తకాల్లో యజమాని లేరు
+msg_that_dish_is_not_on	ఆ వంటకం అతిథి మెనూలో లేదు — ఏమీ జోడించబడలేదు
+msg_type_a_message_first	ముందుగా సందేశం టైప్ చేయండి
+msg_channel_must_be_sms_or	ఛానెల్ sms లేదా whatsapp అయి ఉండాలి
+msg_is_not_a_quantity	"{value}" పరిమాణం కాదు
+msg_must_be_more_than_0	"{value}" 0 కంటే ఎక్కువ ఉండాలి
+msg_write_as_item_quantity_e	"{part}"ను వస్తువు=పరిమాణం గా రాయండి, ఉదా. Rice=0.2
+msg_reorder_level_can_t_be	రీఆర్డర్ స్థాయి రుణాత్మకంగా ఉండకూడదు
+msg_missing_kot_id	KOT id లేదు
+msg_unknown_kot	తెలియని KOT: {id}
+msg_use_numbers_like_1_to	1 నుండి 20 లాంటి సంఖ్యలు వాడండి
+msg_add_at_most_200_tables	ఒకేసారి గరిష్ఠంగా 200 టేబుళ్లు జోడించండి
+msg_stock_move_missing_id	stock.moveలో id లేదు
+msg_stock_ran_out_while_charging	{product_id} ఛార్జ్ చేస్తుండగా స్టాక్ అయిపోయింది
+msg_read	చదువు {path}: {e}
+msg_write	రాయి {path}: {e}
+msg_only_the_owner_can_export	యజమాని మాత్రమే షాప్‌ను టెంప్లేట్‌గా ఎగుమతి చేయగలరు
+msg_is_not_empty	{path} ఖాళీగా లేదు
+msg_scheme_names_an_item_that	పథకం {scheme} ఇప్పుడు మెనూలో లేని వస్తువును పేర్కొంటోంది
+msg_no_usable_template_json_in	{path}లో వాడదగిన template.json లేదు: {e}
+msg_tax_rate_must_be_between_2	పన్ను రేటు {name}: 0% నుండి 100% మధ్య ఉండాలి
+msg_recipe_names_not_in_this	{dish}: రెసిపీ {item}ను పేర్కొంటోంది — ఇది ఈ టెంప్లేట్‌లో లేదు
+msg_scheme_no_item_named	పథకం {scheme}: {name} అనే వస్తువు లేదు
+msg_shop_logo	షాప్ లోగో: {e}
+msg_unknown_staff_role	తెలియని సిబ్బంది పాత్ర '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.jsonలో తెలియని kot_slip '{other}'
+msg_write_thumb	థంబ్‌నెయిల్ రాయి: {e}
+msg_type_the_amount_first	ముందుగా మొత్తం టైప్ చేయండి
+msg_only_one_way_can_be	ఒక్క పద్ధతిని మాత్రమే ఖాళీగా వదలవచ్చు (అది మిగిలినది తీసుకుంటుంది)
+msg_each_way_needs_an_amount	ప్రతి పద్ధతికి సున్నా కంటే ఎక్కువ మొత్తం కావాలి
+msg_the_other_ways_already_cover	ఇతర పద్ధతులు ఇప్పటికే మొత్తాన్ని కవర్ చేస్తున్నాయి — ఖాళీదాన్ని తీసివేయండి
+msg_the_ways_add_up_to	పద్ధతుల మొత్తం {:.2}, {:.2} కాదు
 msg_no_table_named	“{name}” పేరుతో టేబుల్ లేదు
 msg_cancelled_no_slip	{item} రద్దయింది — «వంటగది» స్క్రీన్‌లో కనిపిస్తుంది; KOT ఆటో-ప్రింట్ ఆఫ్‌లో ఉంది, కాబట్టి రద్దు స్లిప్ లేదు
 msg_cancelled_slip	{item} రద్దయింది — వంటగదికి రద్దు స్లిప్ వెళ్తుంది

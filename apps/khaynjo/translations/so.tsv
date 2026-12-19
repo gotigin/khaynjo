@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — tigidhada jikada waxaa ka wanaagsa
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} wuxuu u baahan yahay saf CUPS raw ama isticmaal host:9100
 msg_set_your_price_then_add	{name} — deji qiimahaaga, kadib «Ku dar alaab»
 msg_did_not_take_the_whole	{what} ma aqbalin tigidhka oo dhan
+msg_empty_file	Fayl madhan
+msg_unknown_guest_list	Liiska martida “{other}” lama yaqaan
+msg_party_not_found	Dhinaca lama helin
+msg_unknown_menu_template	Qaabka menu-ga “{template_id}” lama yaqaan
+msg_csv_must_be_utf_8	CSV waa inuu noqdaa qoraal UTF-8 ah
+msg_unknown_bank_movement	Dhaqdhaqaaq bangi oo aan la aqoon
+msg_branch_not_found	Laanta lama helin
+msg_only_owner_or_admin_can	Taariikhda waxaa tirtiri kara Milkiilaha ama Maamulka oo keliya
+msg_that_item_is_no_longer	Alaabtaas kuma jirto «Alaabta» mar dambe
+msg_private_code_must_be_digits	Koodhka gaarka ah waa inuu ahaadaa {PRIVATE_CODE_LEN} god
+msg_private_code_must_be_digits_2	Koodhka gaarka ah waa inuu ahaadaa god keliya
+msg_unsupported_catalogue_index_schema_want	Qorshaha tusaha kaatalooga {n} lama taageero (la filayo {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Qorshaha manifest-ka kaatalooga {n} lama taageero (la filayo {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Manifest-ka kaatalooga waxaa ka maqan id
+msg_catalogue_manifest_missing_title	Manifest-ka kaatalooga waxaa ka maqan cinwaan
+msg_template_id_required	Id-ga qaabka waa loo baahan yahay
+msg_unsafe_catalogue_path	Waddo kaataloog oo aan ammaan ahayn “{rel}”
+msg_download_state	xaaladda soo dejinta: {e}
+msg_checksum_mismatch	Checksum-ku isma waafaqsana: {rel}
+msg_unsupported_items_index_schema_want	Qorshaha tusaha alaabta {n} lama taageero (la filayo {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Xirmooyinka khaanadda waa kuwo guud oo keliya
+msg_stub_template	qaab ku-meel-gaar ah: {e}
+msg_catalogue_manifest_missing_template	Manifest-ka kaatalooga waxaa ka maqan qaab
+msg_template_checksum_mismatch	Checksum-ka qaabku isma waafaqsana
+msg_no_template_json_in	Ma jiro template.json gudaha {path}
+msg_currency_scale_overflow	Cabbirka lacagta ayaa buux dhaafay
+msg_amount_overflow	Qaddarku wuu buux dhaafay
+msg_money_overflow	Qiimaha lacagta ayaa buux dhaafay
+msg_bad_modifier_price_for	Qiimaha wax-ku-darka “{name}” waa khalad
+msg_modifier_price_cannot_be_negative	Qiimaha wax-ku-darku ma noqon karo taban
+msg_option_group_needs_a_name	Kooxda doorashooyinka waxay u baahan tahay magac (tusaale Cabbir*: Yar=199 ama Dul-saar+3: …)
+msg_bad_max_after_in_use	Ugu badnaanta ka dambeysa + ee “{raw}” waa khalad — isticmaal Dul-saar+3:
+msg_add_on_max_is_at	Wax-ku-darka ugu badan waa 20
+msg_bad_schedule_price_in	Qiimaha jadwalka ee “{part}” waa khalad
+msg_schedule_price_cannot_be_negative	Qiimaha jadwalku ma noqon karo taban
+msg_schedule_window_needs_a_time	Muddada jadwalku waxay u baahan tahay xilli waqti
+msg_schedule_needs_hh_mm_hh	Jadwalku wuxuu u baahan yahay HH:MM-HH:MM gudaha “{part}”
+msg_time_range_needs_hh_mm	Xilliga waqtigu wuxuu u baahan yahay HH:MM-HH:MM, waxaa la helay “{s}”
+msg_bad_time_want_hh_mm	Waqtiga “{s}” waa khalad (la filayo HH:MM)
+msg_bad_day	Maalinta “{a}” waa khalad
+msg_not_a_branch_snapshot	Ma aha sawir-xaaladeed laan: {e}
+msg_not_a_plain_http_s	ma aha cinwaan http(s) caadi ah
+msg_a_development_build_talks_only	nooca horumarinta wuxuu la xiriiraa kombiyuutarkan ama LAN-ka oo keliya, ma aha {host}
+msg_a_release_build_talks_to	nooca la sii daayay wuxuu la xiriiraa wax-soo-saarka https oo keliya
+msg_a_release_build_never_talks	nooca la sii daayay weligii lama xiriiro cinwaan maxalli ah ama LAN ({host})
+msg_type_a_range_like_d1	Qor xad sida D1-D20
+msg_quantity_required	Tirada waa loo baahan yahay
+msg_quantity_must_be_a_number	Tiradu waa inay noqotaa lambar
+msg_amount_required	Qaddarka waa loo baahan yahay
+msg_invalid_amount	Qaddar aan sax ahayn
+msg_too_many_decimal_places	Jajab tobanle aad u badan
+msg_invalid_percent	Boqolley aan sax ahayn
+msg_percent_must_be_between_0	Boqolleydu waa inay u dhexeysaa 0 iyo 100
+msg_this_template_is_for_not	Qaabkan waxaa loogu talagalay {app}, ma aha Khaynjo
+msg_this_template_needs_a_newer	Qaabkan wuxuu u baahan yahay Khaynjo ka cusub — marka hore cusbooneysii app-ka
+msg_windows_did_not_allow_it	Windows ma oggolaan (codsiga maamulaha waa la diiday)
+msg_the_firewall_rule_was_not	Xeerka firewall-ka lama darin — weydii qofka maamula akoonka maamulaha ee PC-gan
+msg_no_admin_prompt_on_this	Kombiyuutarkan ma laha codsi maamule (pkexec: {e}) — ka fur TCP {DEFAULT_PORT} iyo UDP {DISCOVERY_PORT} firewall-kiisa
+msg_the_firewall_still_blocks_tcp	Firewall-ku weli wuu xannibayaa TCP {DEFAULT_PORT} — ka fur dejinta firewall-ka
+msg_could_not_free_port_for	Lama sii dayn karin port {DEFAULT_PORT} dukaankan — dib u bilow app-ka
+msg_shop_lan_is_starting_tap	LAN-ka dukaanku wuu bilaabanayaa — mar kale taabo «Oggolow sanduuqyo dheeraad ah»
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} waa mashquul — xir app-ka kale ee dukaanka ee kombiyuutarkan, kadibna mar kale «Oggolow sanduuqyo dheeraad ah» ({e})
+msg_every_sent_dish_is_skipped	Cunto kasta oo la diray waa la booday — taabo «Ku jira daabacaadda» kuwa dib loo daabacayo
+msg_missing_kot_id_send_a	Id-ga KOT waa maqan yahay — marka hore dir KOT, kadibna mar kale daabac
+msg_kot_has_no_dishes_to	KOT {kot_no} ma laha cunto la daabaco
+msg_not_allowed_to_reprint_kitchen	Laguma oggola dib-u-daabacaadda jikada: {name}
+msg_no_cancelled_dishes_on_this	Dalabkan ma laha cunto la joojiyay
+msg_not_allowed_to_print_kitchen	Laguma oggola daabacaadda jikada: {name}
+msg_connection_closed_before_the_request	xiriirka ayaa xirmay ka hor intaan codsigu dhammaan
+msg_customer_not_found_pick_an	Macmiilka lama helin — dooro dhinac jira
+msg_customer_required	Macmiil waa loo baahan yahay
+msg_bad_pay_method	hab lacag-bixin oo khaldan
+msg_table_not_found_2	miiska lama helin
+msg_needs_a_customer	{what} wuxuu u baahan yahay macmiil
+msg_multi_tender_sale_must_use	Iibka lacag-bixinno badan waa inuu isticmaalaa habka lacag-bixinta split
+msg_amount_does_not_fit_in	Qaddarka {value} kuma eka tiro dhan oo 64-bit ah (buux dhaaf)
+msg_expected_a_whole_number_got	Waxaa la filayay tiro dhan, waxaa la helay {value}
+msg_could_not_build_bill_image	sawirka biilka lama samayn karin
+msg_these_books_were_written_by	Buugaagtan waxaa qoray Khaynjo ka cusub (qorshe {from}). Si aad u furto ku rakib noocaas — noocan wuxuu furaa qorshe {SCHEMA_VERSION} iyo kuwa ka duugsan oo keliya. Faylashaada lama beddelin.
+msg_could_not_check_the_books	Buugaagta lama hubin karin: {e}
+msg_these_books_are_damaged_restore	Buugaagtan waa dhaawacan yihiin ({check}). Kayd ka soo celi «Dejinta → Kayd» (ama koobbiyee .sqlite3 wanaagsan galka kaydadka). Faylka lama cusbooneysiin.
+msg_owner_pin_is_already_set	PIN-ka Milkiilaha horay ayaa loo dejiyay
+msg_pin_must_be_4_12	PIN-ku waa inuu ahaadaa 4–12 god
+msg_owner_account_missing	Akoonka Milkiilaha waa maqan yahay
+msg_no_pin_reset_is_pending	Ma jiro dib-u-dejin PIN oo sugaya
+msg_choose_a_pin_other_than	Dooro PIN aan ahayn 0000
+msg_pairing_code_missing	koodhka isku-xidhka waa maqan yahay
+msg_server_address_required	Cinwaanka server-ka waa loo baahan yahay
+msg_server_id_missing	id-ga server-ka waa maqan yahay
+msg_opening_credit_is_only_during	Deynta furitaanka waxaa la geli karaa inta lagu jiro dejinta oo keliya
+msg_only_the_owner_can_seed	Deynta furitaanka waxaa geli kara Milkiilaha oo keliya
+msg_opening_balance_must_be_0	Haraaga furitaanku waa inuu ahaadaa > 0
+msg_table_name_required	Magaca miiska waa loo baahan yahay
+msg_a_table_named_already_exists	Miis la yiraahdo {name} horay ayuu u jiraa
+msg_this_table_has_an_open	Miiskan wuxuu leeyahay dalab furan — marka hore biil u samee, wareeji ama sii daa
+msg_product_not_found	Badeecadda lama helin
+msg_no_printer_for_that_place	Meeshaas daabace ma leh — mid ugu qoondee qalabka dukaanka
+msg_kitchen_no_station_does_not	Jikada (goob la'aan) ma daabacdo
+msg_enter_at_least_one_payment	Geli ugu yaraan hal qaddar lacag-bixin
+msg_do_not_nest_mixed_pay	Lacag-bixin isku-dhafan ha gelin mid kale gudaheed
+msg_use_cash_upi_card_and	Isticmaal «Lacag caddaan», «UPI», «Kaar» iyo/ama «Deyn»
+msg_each_tender_can_appear_only	Hab lacag-bixin kasta hal mar oo keliya ayuu soo muuqan karaa
+msg_pick_a_customer_for_the	Dooro macmiil qaybta «Deyn»
+msg_payment_parts_must_equal_bill	Qaybaha lacag-bixinta ({sum}) waa inay la mid noqdaan biilka ({charged})
+msg_a_0_bill_needs_one	Biil ₹0 ah wuxuu u baahan yahay hal hab lacag-bixin oo ₹0 ah
+msg_each_payment_amount_must_be	Qaddar lacag-bixin kasta waa inuu ahaadaa > 0
+msg_expense_must_be_0	Kharashku waa inuu ahaadaa > 0
+msg_not_allowed_to_log_expenses	Laguma oggola diiwaangelinta kharashyada
+msg_say_how_the_expense_was	Sheeg sida kharashka loo bixiyay
+msg_payment_parts_must_equal_the	Qaybaha lacag-bixinta ({sum}) waa inay la mid noqdaan kharashka ({amount_paise})
+msg_each_part_must_be_0	Qayb kasta waa inay ahaataa > 0, lagu bixiyay lacag caddaan, bangi, UPI/rail ama kaar
+msg_amount_must_be_0	Qaddarku waa inuu ahaadaa > 0
+msg_not_allowed_to_post_bank	Laguma oggola diiwaangelinta dhaqdhaqaaqa bangiga
+msg_bank_movement_not_found	Dhaqdhaqaaqa bangiga lama helin
+msg_unknown_language	Luqad aan la aqoon
+msg_unknown_country_code	Koodhka waddanka “{code}” lama yaqaan
+msg_tax_rate_name_required	Magaca heerka canshuurta waa loo baahan yahay
+msg_tax_rate_must_be_between	Heerka canshuurtu waa inuu u dhexeeyaa 0% iyo 100%
+msg_tax_rate_not_found	Heerka canshuurta lama helin
+msg_no_tax_rate_named_type	Ma jiro heer canshuur la yiraahdo “{typed}” — qor magac ama boqolley
+msg_tax_must_be_between_0	Canshuurta % waa inay u dhexeysaa 0 iyo 100
+msg_only_the_owner_can_change	Sanduuqyada dheeraadka ah waxaa beddeli kara Milkiilaha oo keliya
+msg_only_the_owner_can_change_2	Iibka qiimaha eber ah waxaa beddeli kara Milkiilaha oo keliya
+msg_period_must_be_1_90	Muddadu waa inay ahaataa 1–90 maalmood
+msg_show_between_1_and_100	Muuji inta u dhexeysa 1 ilaa 100 alaab
+msg_use_jpg_jpeg_png_or	Isticmaal jpg, jpeg, png ama webp (waxaa loo kaydiyaa WebP)
+msg_business_name_required	Magaca ganacsiga waa loo baahan yahay
+msg_active_branch_missing	Laanta firfircoon waa maqan tahay
+msg_branch_name_required	Magaca laanta waa loo baahan yahay
+msg_branch_name_already_used	Magaca laanta horay ayaa loo isticmaalay
+msg_category_not_found	Qaybta lama helin
+msg_category_name_required	Magaca qaybta waa loo baahan yahay
+msg_station_name_required	Magaca goobta waa loo baahan yahay
+msg_a_kitchen_station_named_already	Goob jiko oo la yiraahdo {name} horay ayay u jirtaa
+msg_station_required	Goob waa loo baahan yahay
+msg_stock_change_must_not_be	Isbeddelka kaydka alaabtu ma noqon karo eber
+msg_not_enough_stock_for_on	Kayd ku filan uma jiro {item}: {on_hand} ayaa gacanta ku jira
+msg_purchase_needs_at_least_one	Iibsiga wuxuu u baahan yahay ugu yaraan hal alaab
+msg_on_account_purchase_needs_a	Iibsiga deynta ah wuxuu u baahan yahay alaab-qeybiye
+msg_supplier_party_not_found	Alaab-qeybiyaha lama helin
+msg_purchase_quantity_must_be_0	Tirada iibsigu waa inay ahaataa > 0
+msg_unit_cost_cannot_be_negative	Kharashka halbeegga ma noqon karo taban
+msg_product_not_found_2	Badeecadda lama helin: {product_id}
+msg_type_delete_cloud_to_wipe	Qor DELETE CLOUD si aad sidoo kale u tirtirto kaydka daruuraha
+msg_snapshot_has_no_branch_id	Sawir-xaaladeedku ma laha id laan
+msg_that_snapshot_is_from_this	Sawir-xaaladeedkaas wuxuu ka yimid laanta qalabkan laftiisa
+msg_type_the_variants_e_g	Qor noocyada, tusaale Badh=120, Buuxa=200
+msg_note_text_required	Qoraalka xusuus-qorka waa loo baahan yahay
+msg_use_jpg_jpeg_png_or_2	Isticmaal jpg, jpeg, png ama webp
+msg_use_pdf_or_txt	Isticmaal pdf ama txt
+msg_unknown_attachment_entity	Shayga lifaaqa lama yaqaan
+msg_no_file_on_this_attachment	Lifaaqan fayl ma leh
+msg_credit_limit_exceeded_outstanding_limit	Xadka deynta waa la dhaafay: lagu leeyahay {owed} / xad {limit} (paise)
+msg_not_enough_stock_for_on_2	Kayd ku filan uma jiro {item}: {on_hand} ayaa gacanta ku jira, {qty} ayaa biilka ku jira
+msg_voucher_balance_changed_clear_redeem	Haraaga foojarka wuu isbeddelay — ka saar isticmaalka oo isku day mar kale
+msg_split_parts_must_equal_bill	Qaybaha kala qaybinta ({sum}) waa inay la mid noqdaan biilka ({total_paise})
+msg_amend_reason_required	Sababta wax-ka-beddelka waa loo baahan yahay
+msg_only_completed_sales_can_be	Iibka la dhammeeyay oo keliya ayaa wax laga beddeli karaa
+msg_sale_not_found_or_not	Iibka lama helin ama wax lagama beddeli karo
+msg_not_allowed_to_void	Laguma oggola buriska
+msg_void_reason_required	Sababta buriska waa loo baahan yahay
+msg_sale_not_found_or_already	Iibka lama helin ama horay ayaa loo buriyay
+msg_not_allowed_to_undo	Laguma oggola dib-u-celinta
+msg_sale_already_voided	Iibka horay ayaa loo buriyay
+msg_too_late_to_undo_void	Waa goor dambe in dib loo celiyo — taa beddelkeeda iibka ka buri «Buugga maalinta»
+msg_only_the_seller_can_undo	Iibkan waxaa dib u celin kara iibiyaha oo keliya
+msg_not_allowed_to_refund	Laguma oggola lacag-celinta
+msg_refund_reason_required	Sababta lacag-celinta waa loo baahan yahay
+msg_sale_not_found_or_not_2	Iibka lama helin ama lacagta looma celin karo
+msg_only_the_owner_can_forget	Qalab isku-xidhan waxaa ilaawi kara Milkiilaha oo keliya
+msg_only_the_owner_can_change_3	Koodhka isku-xidhka waxaa beddeli kara Milkiilaha oo keliya
+msg_the_two_pins_do_not	Labada PIN isma waafaqsana
+msg_emergency_pin_must_be_4	PIN-ka degdegga waa inuu ahaadaa 4–12 god
+msg_choose_a_pin_that_is	Dooro PIN aan ahayn PIN-ka furitaanka qof kasta (adiga ay ku jirto)
+msg_choose_a_pin_that_is_2	Dooro PIN aan ahayn erayga sirta ah ee gelitaanka qof kasta
+msg_emergency_server_login_needs_a	Gelitaanka degdegga ee server-ku wuxuu u baahan yahay magac isticmaale ama email
+msg_the_two_passwords_do_not	Labada eray sir ah isma waafaqsana
+msg_emergency_server_password_must_be	Erayga sirta ah ee degdegga server-ku waa inuu ahaadaa ugu yaraan 6 xaraf
+msg_choose_a_password_that_is	Dooro eray sir ah oo aan ahayn erayga sirta ah ee gelitaanka qof kasta
+msg_choose_a_password_that_is_2	Dooro eray sir ah oo aan ahayn PIN-ka furitaanka qof kasta
+msg_choose_a_username_that_is	Dooro magac isticmaale oo aan ahayn gelitaanka shaqaale kasta
+msg_choose_a_username_that_is_2	Dooro magac isticmaale oo aan ahayn email-kaaga caadiga ah ee daruuraha
+msg_pick_staff_not_owner_for	Habkan furitaanka dooro Shaqaale, ma aha Milkiile
+msg_owner_admin_or_manager_pin	Si tan loo oggolaado waxaa loo baahan yahay PIN Milkiile, Maamul ama Maamule
+msg_that_pin_is_not_an	PIN-kaas ma aha PIN Milkiile, Maamul ama Maamule
+msg_could_not_allocate_a_free	Magac isticmaale bannaan lama qoondayn karin
+msg_staff_name_required	Magaca shaqaalaha waa loo baahan yahay
+msg_username_required	Magaca isticmaalaha waa loo baahan yahay
+msg_username_is_already_used_pick	Magaca isticmaalaha “{login_id}” horay ayaa loo isticmaalay — dooro mid kale
+msg_not_allowed_to_manage_team	Laguma oggola maareynta kooxda
+msg_cannot_create_or_assign_owner	Milkiile sidan looma abuuri karo lamana qoondayn karo
+msg_cannot_give_a_job_above	Ma bixin kartid shaqo ka sarreysa taada
+msg_cannot_grant_screens_you_do	Ma bixin kartid shaashado aanad adigu haysan
+msg_cannot_grant_rights_you_do	Ma bixin kartid xuquuq aanad adigu haysan
+msg_cannot_change_owner_this_way	Milkiilaha sidan looma beddeli karo
+msg_only_the_owner_can_change_4	Qof ka sarreeya shaqadaada waxaa beddeli kara Milkiilaha oo keliya
+msg_staff_not_found	Shaqaalaha lama helin
+msg_cannot_change_owner_permissions_this	Ogolaanshaha Milkiilaha sidan looma beddeli karo
+msg_staff_not_found_or_is	Shaqaalaha lama helin ama waa Milkiilaha
+msg_cannot_change_owner_login_this	Gelitaanka Milkiilaha sidan looma beddeli karo
+msg_password_must_be_at_least	Erayga sirta ah waa inuu ahaadaa ugu yaraan 4 xaraf
+msg_only_the_user_can_change	Isticmaalaha laftiisa oo keliya ayaa beddeli kara erayga sirta ah
+msg_only_you_can_change_your	Adiga oo keliya ayaa beddeli kara PIN-kaaga
+msg_only_they_can_change_their	Qofkaas oo keliya ayaa beddeli kara PIN-kiisa
+msg_cannot_deactivate_yourself	Naftaada ma joojin kartid
+msg_table_is_already_in_use	Miisku horay ayaa loo isticmaalayaa
+msg_table_is_not_running	Miisku ma furna
+msg_this_table_has_an_open_2	Miiskan wuxuu leeyahay biil furan — marka hore diiwaangeli lacag-bixinta, kadibna wuu xorowdaa
+msg_not_allowed_for_kitchen	Jikada looma oggola
+msg_ticket_already_finished	Tigidhku horay ayuu u dhammaaday
+msg_only_a_finished_ticket_can	Tigidh dhammaaday oo keliya ayaa dib loo soo celin karaa
+msg_that_ticket_is_too_old	Tigidhkaas aad buu u duugoobay in dib loo soo celiyo
+msg_cannot_recall_this_ticket	Tigidhkan dib looma soo celin karo
+msg_scheme_name_required	Magaca qorshaha waa loo baahan yahay
+msg_party_name_required	Magaca dhinaca waa loo baahan yahay
+msg_has_a_debtor_advance_balance	{name} wuxuu leeyahay haraa deyn/horudhac ah — xalli ama dhimis ku samee ka hor tirtirka
+msg_has_a_creditor_ap_balance	{name} wuxuu leeyahay haraa deyn-bixiye (AP) — bixi ama dhimis ku samee ka hor tirtirka
+msg_not_allowed_to_collect_credit	Laguma oggola ururinta deynta
+msg_use_cash_upi_rail_or	Isticmaal «Lacag caddaan», UPI/rail ama «Kaar»
+msg_only_owner_manager_can_write	Deynta waxaa dhimi kara Milkiilaha/Maamulaha oo keliya
+msg_nothing_to_write_off_balance	Wax la dhimo ma jiraan — haraagu horay ayuu u nadiif ahaa
+msg_write_off_needs_a_reason	Dhimistu waxay u baahan tahay sabab
+msg_nothing_payable_for_this_party	Dhinacan wax lagu leeyahay ma jiraan
+msg_only_owner_manager_can_write_2	Deymaha la bixinayo waxaa dhimi kara Milkiilaha/Maamulaha oo keliya
+msg_nothing_to_write_off	Wax la dhimo ma jiraan
+msg_only_the_owner_can_change_5	Halbeegyada ka muuqda doorashooyinka waxaa beddeli kara Milkiilaha oo keliya
+msg_unknown_unit	Halbeegga “{code}” lama yaqaan
+msg_unit_code_and_name_required	Koodhka iyo magaca halbeegga waa loo baahan yahay
+msg_is_a_currency_not_a	“{code}” waa lacag, ma aha halbeeg cabbir — lacagta weligeed looma beddelo sida miisaanka ama dhererka
+msg_need_two_different_unit_codes	Waxaa loo baahan yahay laba kood halbeeg oo kala duwan
+msg_conversion_factor_must_be_0	Isku-dhufaha beddelku waa inuu ahaadaa > 0
+msg_unit_does_not_exist_add	Halbeegga “{code}” ma jiro — marka hore ku dar halbeegga
+msg_is_a_standard_unit_its	“{from_code}” waa halbeeg caadi ah — beddelkiisu waa go'an yahay oo toos ah. Taa beddelkeeda qeex halbeegga kale (tusaale 1 kiish = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) laguma xiri karo {to_code} ({b}) — noocyo cabbir oo kala duwan
+msg_that_would_make_a_loop	Taasi waxay samayn lahayd wareeg — “{to_code}” horay ayuu ugu celinayaa “{from_code}”
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) looma beddeli karo {to_code} ({to_family}) — noocyo cabbir oo kala duwan
+msg_converted_quantity_is_too_large	Tirada la beddelay aad bay u badan tahay
+msg_could_not_write_the_backup	Kaydka laguma qori karin {path}: {e}
+msg_could_not_copy_the_backup	Kaydka looma koobbiyeyn karin {path}: {e}
+msg_no_backup_at	Kayd kuma jiro {path}
+msg_could_not_restore_the_books	Lama soo celin karin — buugaagtu way mashquul ahaayeen; isku day mar kale
+msg_not_enough_stock_for_on_3	Kayd ku filan uma jiro {name}: {on_hand} ayaa gacanta ku jira, wax-ka-beddelku wuxuu u baahan yahay {qty}
+msg_is_damaged_pick_another_backup	{file} waa dhaawacan yahay ({check}) — dooro kayd kale
+msg_is_another_app_s_backup	{file} waa kaydka app kale, ma aha buugaagtan
+msg_was_made_by_a_newer	{file} waxaa sameeyay Khaynjo ka cusub (qorshe {n}); noocan wuxuu furaa ilaa qorshe {SCHEMA_VERSION}
+msg_bad_counter_draft	Qabyo miiska-hore oo khaldan: {e}
+msg_no_open_counter_draft_with	Ma jiro qabyo miiska-hore oo furan oo leh id-gaas
+msg_nothing_to_park_add_items	Wax la dhigo ma jiraan — alaab ku dar gaadhiga
+msg_that_counter_draft_is_no	Qabyada miiska-hore ee taas mar dambe ma furna
+msg_waitlist_entry_not_found_or	Galitaanka liiska sugitaanka lama helin ama horay ayaa loo fadhiisiyay
+msg_waitlist_entry_not_found	Galitaanka liiska sugitaanka lama helin
+msg_only_unsent_lines_can_change	Khadadka aan la dirin oo keliya ayaa beddeli kara jikada
+msg_no_open_order_on_that	Miiskaas ma laha dalab furan
+msg_no_open_bill	Ma jiro biil furan
+msg_need_at_least_as_many	Si loo qaybiyo si siman waxaa loo baahan yahay alaab la eg ugu yaraan tirada martida
+msg_assign_seat_numbers_on_at	Marka hore u qoondee lambarada kursiyada ugu yaraan laba koox oo alaab ah
+msg_no_items_in_that_category	Qaybtaas alaab kuma jirto
+msg_price_cannot_be_negative	Qiimuhu ma noqon karo taban
+msg_give_a_percent_or_a	Bixi boqolley ama qaddar go'an
+msg_top_up_must_be_positive	Ku-shubiddu waa inay ahaataa togan
+msg_spend_must_be_positive	Kharashku waa inuu ahaadaa togan
+msg_wallet_has_only	Boorsadu waxay haysaa {amount} oo keliya
+msg_voucher_code_required	Koodhka foojarka waa loo baahan yahay
+msg_voucher_amount_must_be_positive	Qaddarka foojarku waa inuu ahaadaa togan
+msg_voucher_not_found	Foojarka lama helin
+msg_wrong_pin	PIN khaldan
+msg_is_already_clocked_in	{name} horay ayuu u diiwaangeliyay imaanshaha
+msg_is_not_clocked_in	{name} ma diiwaangelin imaanshaha
+msg_add_at_least_one_line	Ku dar ugu yaraan hal khad
+msg_purchase_order_not_found	Dalabka iibsiga lama helin
+msg_po_already_received_or_cancelled	Dalabka iibsiga horay ayaa loo helay ama waa la joojiyay
+msg_unknown_product	Badeecad aan la aqoon {pid}
+msg_no_lines_to_transfer	Ma jiraan khadad la wareejiyo
+msg_bad_transfer_file	Fayl wareejin oo khaldan: {e}
+msg_bad_aggregator_file	Fayl isu-geeye oo khaldan: {e}
+msg_at_most_dishes_at_a	Ugu badnaan {GUEST_ORDER_MAX_ITEMS} cunto hal mar
+msg_no_owner_on_books	Buugaagta Milkiile kuma jiro
+msg_that_dish_is_not_on	Cuntadaas kuma jirto menu-ga martida — waxba lama darin
+msg_type_a_message_first	Marka hore qor fariin
+msg_channel_must_be_sms_or	Kanaalku waa inuu ahaadaa sms ama whatsapp
+msg_is_not_a_quantity	“{value}” ma aha tiro
+msg_must_be_more_than_0	“{value}” waa inuu ka badnaadaa 0
+msg_write_as_item_quantity_e	U qor “{part}” sida Alaab=tiro, tusaale Bariis=0.2
+msg_reorder_level_can_t_be	Heerka dib-u-dalbashadu ma noqon karo taban
+msg_missing_kot_id	Id-ga KOT waa maqan yahay
+msg_unknown_kot	KOT aan la aqoon: {id}
+msg_use_numbers_like_1_to	Isticmaal lambaro sida 1 ilaa 20
+msg_add_at_most_200_tables	Hal mar ku dar ugu badnaan 200 miis
+msg_stock_move_missing_id	stock.move: id waa maqan yahay
+msg_stock_ran_out_while_charging	Kaydku wuu dhammaaday intii lagu jiray xisaabinta {product_id}
+msg_read	Akhrinta {path}: {e}
+msg_write	Qorista {path}: {e}
+msg_only_the_owner_can_export	Dukaanka qaab ahaan waxaa u dhoofin kara Milkiilaha oo keliya
+msg_is_not_empty	{path} ma madhna
+msg_scheme_names_an_item_that	Qorshaha {scheme} wuxuu sheegayaa alaab aan mar dambe ku jirin menu-ga
+msg_no_usable_template_json_in	Ma jiro template.json la isticmaali karo gudaha {path}: {e}
+msg_tax_rate_must_be_between_2	Heerka canshuurta {name}: waa inuu u dhexeeyaa 0% iyo 100%
+msg_recipe_names_not_in_this	{dish}: cunto-karintu waxay sheegaysaa {item} — kuma jirto qaabkan
+msg_scheme_no_item_named	Qorshaha {scheme}: ma jirto alaab la yiraahdo {name}
+msg_shop_logo	Astaanta dukaanka: {e}
+msg_unknown_staff_role	Doorka shaqaalaha “{role}” lama yaqaan
+msg_unknown_kot_slip_in_shop	kot_slip “{other}” oo aan la aqoon gudaha shop_defaults.json
+msg_write_thumb	Qorista sawirka yar: {e}
+msg_type_the_amount_first	Marka hore qor qaddarka
+msg_only_one_way_can_be	Hal hab oo keliya ayaa la dhaafi karaa isagoo madhan (wuxuu qaataa inta haray)
+msg_each_way_needs_an_amount	Hab kasta wuxuu u baahan yahay qaddar ka badan eber
+msg_the_other_ways_already_cover	Hababka kale horay ayay u daboolayaan qaddarka — ka saar kan madhan
+msg_the_ways_add_up_to	Hababku waxay isku noqdaan {:.2}, ma aha {:.2}
 msg_no_table_named	Ma jiro miis la yiraahdo “{name}”
 msg_cancelled_no_slip	{item} waa la joojiyay — waxay ku jirtaa shaashadda «Jiko»; daabacaadda tooska ah ee KOT waa dansan tahay, sidaas darteed warqad joojin ma jirto
 msg_cancelled_slip	{item} waa la joojiyay — jikadu waxay helaysaa warqad joojin

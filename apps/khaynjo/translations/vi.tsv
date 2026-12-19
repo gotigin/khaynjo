@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — với phiếu bếp, nên dùng đ
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} cần hàng đợi CUPS raw hoặc dùng host:9100
 msg_set_your_price_then_add	{name} — đặt giá của bạn, rồi bấm «Thêm mục»
 msg_did_not_take_the_whole	{what} không nhận toàn bộ phiếu
+msg_empty_file	Tệp trống
+msg_unknown_guest_list	Danh sách khách không xác định “{other}”
+msg_party_not_found	Không tìm thấy đối tác
+msg_unknown_menu_template	Mẫu thực đơn không xác định “{template_id}”
+msg_csv_must_be_utf_8	CSV phải là văn bản UTF-8
+msg_unknown_bank_movement	Giao dịch ngân hàng không xác định
+msg_branch_not_found	Không tìm thấy chi nhánh
+msg_only_owner_or_admin_can	Chỉ Chủ hoặc Quản trị viên mới xóa được lịch sử
+msg_that_item_is_no_longer	Món đó không còn trong «Món»
+msg_private_code_must_be_digits	Mã riêng phải gồm {PRIVATE_CODE_LEN} chữ số
+msg_private_code_must_be_digits_2	Mã riêng chỉ được gồm chữ số
+msg_unsupported_catalogue_index_schema_want	Lược đồ chỉ mục danh mục {n} không được hỗ trợ (cần {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Lược đồ bản kê danh mục {n} không được hỗ trợ (cần {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Bản kê danh mục thiếu id
+msg_catalogue_manifest_missing_title	Bản kê danh mục thiếu tiêu đề
+msg_template_id_required	Cần id mẫu
+msg_unsafe_catalogue_path	Đường dẫn danh mục không an toàn “{rel}”
+msg_download_state	trạng thái tải xuống: {e}
+msg_checksum_mismatch	Tổng kiểm không khớp: {rel}
+msg_unsupported_items_index_schema_want	Lược đồ chỉ mục món {n} không được hỗ trợ (cần {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Gói trên kệ chỉ có thể là công khai
+msg_stub_template	mẫu tạm: {e}
+msg_catalogue_manifest_missing_template	Bản kê danh mục thiếu mẫu
+msg_template_checksum_mismatch	Tổng kiểm của mẫu không khớp
+msg_no_template_json_in	Không có template.json trong {path}
+msg_currency_scale_overflow	Tràn số thập phân tiền tệ
+msg_amount_overflow	Tràn số tiền
+msg_money_overflow	Tràn giá trị tiền
+msg_bad_modifier_price_for	Giá tùy chọn thêm không hợp lệ cho “{name}”
+msg_modifier_price_cannot_be_negative	Giá tùy chọn thêm không được âm
+msg_option_group_needs_a_name	Nhóm tùy chọn cần có tên (vd. Size*: Small=199 hoặc Toppings+3: …)
+msg_bad_max_after_in_use	Giới hạn sau dấu + trong “{raw}” không hợp lệ — hãy dùng Toppings+3:
+msg_add_on_max_is_at	Giới hạn món thêm tối đa là 20
+msg_bad_schedule_price_in	Giá theo khung giờ trong “{part}” không hợp lệ
+msg_schedule_price_cannot_be_negative	Giá theo khung giờ không được âm
+msg_schedule_window_needs_a_time	Khung giờ cần có khoảng thời gian
+msg_schedule_needs_hh_mm_hh	Khung giờ trong “{part}” cần dạng HH:MM-HH:MM
+msg_time_range_needs_hh_mm	Khoảng thời gian cần dạng HH:MM-HH:MM, nhận được “{s}”
+msg_bad_time_want_hh_mm	Giờ “{s}” không hợp lệ (cần HH:MM)
+msg_bad_day	Ngày “{a}” không hợp lệ
+msg_not_a_branch_snapshot	Không phải ảnh chụp chi nhánh: {e}
+msg_not_a_plain_http_s	không phải địa chỉ http(s) thông thường
+msg_a_development_build_talks_only	bản phát triển chỉ kết nối với máy này hoặc mạng LAN, không phải {host}
+msg_a_release_build_talks_to	bản phát hành chỉ kết nối với máy chủ chính thức qua https
+msg_a_release_build_never_talks	bản phát hành không bao giờ kết nối với địa chỉ cục bộ hoặc LAN ({host})
+msg_type_a_range_like_d1	Nhập một khoảng, ví dụ D1-D20
+msg_quantity_required	Cần nhập số lượng
+msg_quantity_must_be_a_number	Số lượng phải là số
+msg_amount_required	Cần nhập số tiền
+msg_invalid_amount	Số tiền không hợp lệ
+msg_too_many_decimal_places	Quá nhiều chữ số thập phân
+msg_invalid_percent	Phần trăm không hợp lệ
+msg_percent_must_be_between_0	Phần trăm phải từ 0 đến 100
+msg_this_template_is_for_not	Mẫu này dành cho {app}, không phải Khaynjo
+msg_this_template_needs_a_newer	Mẫu này cần Khaynjo mới hơn — hãy cập nhật ứng dụng trước
+msg_windows_did_not_allow_it	Windows không cho phép (lời nhắc quản trị đã bị từ chối)
+msg_the_firewall_rule_was_not	Chưa thêm được quy tắc tường lửa — hãy hỏi người quản lý tài khoản quản trị của máy tính này
+msg_no_admin_prompt_on_this	Máy tính này không có lời nhắc quản trị (pkexec: {e}) — hãy mở TCP {DEFAULT_PORT} và UDP {DISCOVERY_PORT} trong tường lửa của máy
+msg_the_firewall_still_blocks_tcp	Tường lửa vẫn chặn TCP {DEFAULT_PORT} — hãy mở cổng này trong cài đặt tường lửa
+msg_could_not_free_port_for	Không giải phóng được cổng {DEFAULT_PORT} cho cửa hàng này — hãy khởi động lại ứng dụng
+msg_shop_lan_is_starting_tap	Mạng LAN cửa hàng đang khởi động — hãy chạm lại «Cho phép quầy phụ»
+msg_port_is_busy_close_the	Cổng {DEFAULT_PORT} đang bận — hãy đóng ứng dụng cửa hàng kia trên máy tính này, rồi chạm lại «Cho phép quầy phụ» ({e})
+msg_every_sent_dish_is_skipped	Mọi món đã gửi đều bị bỏ qua — chạm «Trong in» ở những món cần in lại
+msg_missing_kot_id_send_a	Thiếu id KOT — hãy gửi KOT trước, rồi in lại
+msg_kot_has_no_dishes_to	KOT {kot_no} không có món nào để in
+msg_not_allowed_to_reprint_kitchen	Không được phép in lại phiếu bếp: {name}
+msg_no_cancelled_dishes_on_this	Đơn này không có món nào bị hủy
+msg_not_allowed_to_print_kitchen	Không được phép in phiếu bếp: {name}
+msg_connection_closed_before_the_request	kết nối bị đóng trước khi yêu cầu hoàn tất
+msg_customer_not_found_pick_an	Không tìm thấy khách hàng — hãy chọn một đối tác có sẵn
+msg_customer_required	Cần chọn khách hàng
+msg_bad_pay_method	phương thức thanh toán không hợp lệ
+msg_table_not_found_2	không tìm thấy bàn
+msg_needs_a_customer	{what} cần có khách hàng
+msg_multi_tender_sale_must_use	Đơn thanh toán nhiều cách phải dùng phương thức chia
+msg_amount_does_not_fit_in	Số tiền {value} vượt quá số nguyên 64-bit (tràn số)
+msg_expected_a_whole_number_got	Cần một số nguyên, nhận được {value}
+msg_could_not_build_bill_image	không tạo được ảnh hóa đơn
+msg_these_books_were_written_by	Sổ sách này được ghi bởi Khaynjo mới hơn (lược đồ {from}). Hãy cài phiên bản đó để mở — bản này chỉ mở được lược đồ {SCHEMA_VERSION} trở xuống. Tệp của bạn không bị thay đổi.
+msg_could_not_check_the_books	Không kiểm tra được sổ sách: {e}
+msg_these_books_are_damaged_restore	Sổ sách này bị hỏng ({check}). Hãy khôi phục bản sao lưu từ «Cài đặt → Sao lưu» (hoặc chép một tệp .sqlite3 tốt vào thư mục backups). Tệp chưa được nâng cấp.
+msg_owner_pin_is_already_set	PIN của Chủ đã được đặt
+msg_pin_must_be_4_12	PIN phải gồm 4–12 chữ số
+msg_owner_account_missing	Thiếu tài khoản Chủ
+msg_no_pin_reset_is_pending	Không có yêu cầu đặt lại PIN nào đang chờ
+msg_choose_a_pin_other_than	Hãy chọn PIN khác 0000
+msg_pairing_code_missing	thiếu mã ghép nối
+msg_server_address_required	Cần nhập địa chỉ máy chủ
+msg_server_id_missing	thiếu id máy chủ
+msg_opening_credit_is_only_during	Ghi nợ đầu kỳ chỉ nhập được khi thiết lập
+msg_only_the_owner_can_seed	Chỉ Chủ mới nhập được ghi nợ đầu kỳ
+msg_opening_balance_must_be_0	Số dư đầu kỳ phải > 0
+msg_table_name_required	Cần nhập tên bàn
+msg_a_table_named_already_exists	Đã có bàn tên {name}
+msg_this_table_has_an_open	Bàn này có đơn đang mở — hãy tính tiền, chuyển hoặc giải phóng bàn trước
+msg_product_not_found	Không tìm thấy sản phẩm
+msg_no_printer_for_that_place	Chưa có máy in cho vị trí đó — hãy gán một máy trên thiết bị chính của cửa hàng
+msg_kitchen_no_station_does_not	Bếp (không có trạm) không in
+msg_enter_at_least_one_payment	Nhập ít nhất một khoản thanh toán
+msg_do_not_nest_mixed_pay	Không lồng thanh toán hỗn hợp vào nhau
+msg_use_cash_upi_card_and	Dùng «Tiền mặt», UPI, «Thẻ» và/hoặc «Ghi nợ»
+msg_each_tender_can_appear_only	Mỗi cách thanh toán chỉ được xuất hiện một lần
+msg_pick_a_customer_for_the	Chọn khách hàng cho phần «Ghi nợ»
+msg_payment_parts_must_equal_bill	Các phần thanh toán ({sum}) phải bằng hóa đơn ({charged})
+msg_a_0_bill_needs_one	Hóa đơn ₹0 cần một cách thanh toán với ₹0
+msg_each_payment_amount_must_be	Mỗi khoản thanh toán phải > 0
+msg_expense_must_be_0	Chi phí phải > 0
+msg_not_allowed_to_log_expenses	Không được phép ghi chi phí
+msg_say_how_the_expense_was	Hãy cho biết chi phí được trả bằng cách nào
+msg_payment_parts_must_equal_the	Các phần thanh toán ({sum}) phải bằng chi phí ({amount_paise})
+msg_each_part_must_be_0	Mỗi phần phải > 0, trả bằng tiền mặt, ngân hàng, UPI/rail hoặc thẻ
+msg_amount_must_be_0	Số tiền phải > 0
+msg_not_allowed_to_post_bank	Không được phép ghi giao dịch ngân hàng
+msg_bank_movement_not_found	Không tìm thấy giao dịch ngân hàng
+msg_unknown_language	Ngôn ngữ không xác định
+msg_unknown_country_code	Mã quốc gia không xác định “{code}”
+msg_tax_rate_name_required	Cần nhập tên thuế suất
+msg_tax_rate_must_be_between	Thuế suất phải từ 0% đến 100%
+msg_tax_rate_not_found	Không tìm thấy thuế suất
+msg_no_tax_rate_named_type	Không có thuế suất tên “{typed}” — hãy nhập tên hoặc phần trăm
+msg_tax_must_be_between_0	Thuế % phải từ 0 đến 100
+msg_only_the_owner_can_change	Chỉ Chủ mới thay đổi được quầy phụ
+msg_only_the_owner_can_change_2	Chỉ Chủ mới thay đổi được bán hàng giá 0
+msg_period_must_be_1_90	Khoảng thời gian phải từ 1–90 ngày
+msg_show_between_1_and_100	Hiển thị từ 1 đến 100 món
+msg_use_jpg_jpeg_png_or	Dùng jpg, jpeg, png hoặc webp (lưu dưới dạng WebP)
+msg_business_name_required	Cần nhập tên doanh nghiệp
+msg_active_branch_missing	Thiếu chi nhánh đang dùng
+msg_branch_name_required	Cần nhập tên chi nhánh
+msg_branch_name_already_used	Tên chi nhánh đã được dùng
+msg_category_not_found	Không tìm thấy danh mục
+msg_category_name_required	Cần nhập tên danh mục
+msg_station_name_required	Cần nhập tên trạm
+msg_a_kitchen_station_named_already	Đã có trạm bếp tên {name}
+msg_station_required	Cần chọn trạm
+msg_stock_change_must_not_be	Thay đổi tồn kho không được bằng 0
+msg_not_enough_stock_for_on	Không đủ tồn kho cho {item}: còn {on_hand}
+msg_purchase_needs_at_least_one	Phiếu mua cần ít nhất một mặt hàng
+msg_on_account_purchase_needs_a	Mua ghi nợ cần chọn đối tác nhà cung cấp
+msg_supplier_party_not_found	Không tìm thấy đối tác nhà cung cấp
+msg_purchase_quantity_must_be_0	Số lượng mua phải > 0
+msg_unit_cost_cannot_be_negative	Giá vốn đơn vị không được âm
+msg_product_not_found_2	Không tìm thấy sản phẩm: {product_id}
+msg_type_delete_cloud_to_wipe	Gõ DELETE CLOUD để xóa cả bản sao lưu trên đám mây
+msg_snapshot_has_no_branch_id	Ảnh chụp không có id chi nhánh
+msg_that_snapshot_is_from_this	Ảnh chụp đó là của chính chi nhánh thiết bị này
+msg_type_the_variants_e_g	Nhập các biến thể, ví dụ Half=120, Full=200
+msg_note_text_required	Cần nhập nội dung ghi chú
+msg_use_jpg_jpeg_png_or_2	Dùng jpg, jpeg, png hoặc webp
+msg_use_pdf_or_txt	Dùng pdf hoặc txt
+msg_unknown_attachment_entity	Đối tượng đính kèm không xác định
+msg_no_file_on_this_attachment	Tệp đính kèm này không có tệp
+msg_credit_limit_exceeded_outstanding_limit	Vượt hạn mức ghi nợ: còn nợ {owed} / hạn mức {limit} (paise)
+msg_not_enough_stock_for_on_2	Không đủ tồn kho cho {item}: còn {on_hand}, trên hóa đơn {qty}
+msg_voucher_balance_changed_clear_redeem	Số dư voucher đã thay đổi — hãy bỏ quy đổi rồi thử lại
+msg_split_parts_must_equal_bill	Các phần chia ({sum}) phải bằng hóa đơn ({total_paise})
+msg_amend_reason_required	Cần nhập lý do sửa
+msg_only_completed_sales_can_be	Chỉ sửa được đơn bán đã hoàn tất
+msg_sale_not_found_or_not	Không tìm thấy đơn bán hoặc không sửa được
+msg_not_allowed_to_void	Không được phép hủy đơn
+msg_void_reason_required	Cần nhập lý do hủy
+msg_sale_not_found_or_already	Không tìm thấy đơn bán hoặc đơn đã bị hủy
+msg_not_allowed_to_undo	Không được phép hoàn tác
+msg_sale_already_voided	Đơn bán đã bị hủy
+msg_too_late_to_undo_void	Đã quá muộn để hoàn tác — hãy hủy đơn từ «Sổ ngày»
+msg_only_the_seller_can_undo	Chỉ người bán mới hoàn tác được đơn này
+msg_not_allowed_to_refund	Không được phép hoàn tiền
+msg_refund_reason_required	Cần nhập lý do hoàn tiền
+msg_sale_not_found_or_not_2	Không tìm thấy đơn bán hoặc không hoàn tiền được
+msg_only_the_owner_can_forget	Chỉ Chủ mới gỡ được thiết bị đã ghép nối
+msg_only_the_owner_can_change_3	Chỉ Chủ mới đổi được mã ghép nối
+msg_the_two_pins_do_not	Hai PIN không khớp
+msg_emergency_pin_must_be_4	PIN khẩn cấp phải gồm 4–12 chữ số
+msg_choose_a_pin_that_is	Hãy chọn PIN không trùng PIN mở khóa của bất kỳ ai (kể cả của bạn)
+msg_choose_a_pin_that_is_2	Hãy chọn PIN không trùng mật khẩu đăng nhập của bất kỳ ai
+msg_emergency_server_login_needs_a	Đăng nhập máy chủ khẩn cấp cần tên người dùng hoặc email
+msg_the_two_passwords_do_not	Hai mật khẩu không khớp
+msg_emergency_server_password_must_be	Mật khẩu máy chủ khẩn cấp phải có ít nhất 6 ký tự
+msg_choose_a_password_that_is	Hãy chọn mật khẩu không trùng mật khẩu đăng nhập của bất kỳ ai
+msg_choose_a_password_that_is_2	Hãy chọn mật khẩu không trùng PIN mở khóa của bất kỳ ai
+msg_choose_a_username_that_is	Hãy chọn tên người dùng không trùng tên đăng nhập của nhân viên nào
+msg_choose_a_username_that_is_2	Hãy chọn tên người dùng khác email đám mây thường dùng của bạn
+msg_pick_staff_not_owner_for	Hãy chọn Nhân viên, không phải Chủ, cho cách mở khóa này
+msg_owner_admin_or_manager_pin	Cần PIN của Chủ, Quản trị viên hoặc Quản lý để duyệt việc này
+msg_that_pin_is_not_an	PIN đó không phải PIN của Chủ, Quản trị viên hay Quản lý
+msg_could_not_allocate_a_free	Không cấp được tên người dùng còn trống
+msg_staff_name_required	Cần nhập tên nhân viên
+msg_username_required	Cần nhập tên người dùng
+msg_username_is_already_used_pick	Tên người dùng “{login_id}” đã được dùng — hãy chọn tên khác
+msg_not_allowed_to_manage_team	Không được phép quản lý nhóm
+msg_cannot_create_or_assign_owner	Không thể tạo hoặc chỉ định Chủ theo cách này
+msg_cannot_give_a_job_above	Không thể giao chức vụ cao hơn của bạn
+msg_cannot_grant_screens_you_do	Không thể cấp màn hình mà bạn không có
+msg_cannot_grant_rights_you_do	Không thể cấp quyền mà bạn không có
+msg_cannot_change_owner_this_way	Không thể đổi Chủ theo cách này
+msg_only_the_owner_can_change_4	Chỉ Chủ mới thay đổi được người có chức vụ cao hơn bạn
+msg_staff_not_found	Không tìm thấy nhân viên
+msg_cannot_change_owner_permissions_this	Không thể đổi quyền của Chủ theo cách này
+msg_staff_not_found_or_is	Không tìm thấy nhân viên hoặc đó là Chủ
+msg_cannot_change_owner_login_this	Không thể đổi đăng nhập của Chủ theo cách này
+msg_password_must_be_at_least	Mật khẩu phải có ít nhất 4 ký tự
+msg_only_the_user_can_change	Chỉ chính người dùng mới đổi được mật khẩu của mình
+msg_only_you_can_change_your	Chỉ bạn mới đổi được PIN của chính mình
+msg_only_they_can_change_their	Chỉ chính họ mới đổi được PIN của họ
+msg_cannot_deactivate_yourself	Không thể tự vô hiệu hóa chính mình
+msg_table_is_already_in_use	Bàn đang được dùng
+msg_table_is_not_running	Bàn không đang phục vụ
+msg_this_table_has_an_open_2	Bàn này có hóa đơn đang mở — hãy ghi nhận thanh toán trước, rồi bàn sẽ được giải phóng
+msg_not_allowed_for_kitchen	Bếp không được phép làm việc này
+msg_ticket_already_finished	Phiếu đã xong
+msg_only_a_finished_ticket_can	Chỉ gọi lại được phiếu đã xong
+msg_that_ticket_is_too_old	Phiếu đó quá cũ để gọi lại
+msg_cannot_recall_this_ticket	Không thể gọi lại phiếu này
+msg_scheme_name_required	Cần nhập tên chương trình
+msg_party_name_required	Cần nhập tên đối tác
+msg_has_a_debtor_advance_balance	{name} còn số dư phải thu/tạm ứng — hãy tất toán hoặc xóa nợ trước khi xóa
+msg_has_a_creditor_ap_balance	{name} còn số dư phải trả (AP) — hãy trả hoặc xóa nợ trước khi xóa
+msg_not_allowed_to_collect_credit	Không được phép thu nợ
+msg_use_cash_upi_rail_or	Dùng «Tiền mặt», UPI/rail hoặc «Thẻ»
+msg_only_owner_manager_can_write	Chỉ Chủ/Quản lý mới xóa nợ được
+msg_nothing_to_write_off_balance	Không có gì để xóa nợ — số dư đã sạch
+msg_write_off_needs_a_reason	Xóa nợ cần có lý do
+msg_nothing_payable_for_this_party	Không có khoản phải trả nào cho đối tác này
+msg_only_owner_manager_can_write_2	Chỉ Chủ/Quản lý mới xóa được khoản phải trả
+msg_nothing_to_write_off	Không có gì để xóa nợ
+msg_only_the_owner_can_change_5	Chỉ Chủ mới thay đổi được các đơn vị hiện trong bộ chọn
+msg_unknown_unit	Đơn vị không xác định “{code}”
+msg_unit_code_and_name_required	Cần nhập mã và tên đơn vị
+msg_is_a_currency_not_a	“{code}” là tiền tệ, không phải đơn vị đo — tiền không bao giờ được quy đổi như khối lượng hay độ dài
+msg_need_two_different_unit_codes	Cần hai mã đơn vị khác nhau
+msg_conversion_factor_must_be_0	Hệ số quy đổi phải > 0
+msg_unit_does_not_exist_add	Đơn vị “{code}” không tồn tại — hãy thêm đơn vị trước
+msg_is_a_standard_unit_its	“{from_code}” là đơn vị chuẩn — quy đổi của nó cố định và tự động. Hãy định nghĩa đơn vị kia thay thế (vd. 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	Không thể liên kết {from_code} ({a}) với {to_code} ({b}) — khác loại đo lường
+msg_that_would_make_a_loop	Như vậy sẽ tạo vòng lặp — “{to_code}” đã dẫn ngược về “{from_code}”
+msg_cannot_convert_to_different_kinds	Không thể quy đổi {from_code} ({from_family}) sang {to_code} ({to_family}) — khác loại đo lường
+msg_converted_quantity_is_too_large	Số lượng sau quy đổi quá lớn
+msg_could_not_write_the_backup	Không ghi được bản sao lưu vào {path}: {e}
+msg_could_not_copy_the_backup	Không chép được bản sao lưu vào {path}: {e}
+msg_no_backup_at	Không có bản sao lưu tại {path}
+msg_could_not_restore_the_books	Không khôi phục được — sổ sách đang bận; hãy thử lại
+msg_not_enough_stock_for_on_3	Không đủ tồn kho cho {name}: còn {on_hand}, việc sửa cần {qty}
+msg_is_damaged_pick_another_backup	{file} bị hỏng ({check}) — hãy chọn bản sao lưu khác
+msg_is_another_app_s_backup	{file} là bản sao lưu của ứng dụng khác, không phải của sổ sách này
+msg_was_made_by_a_newer	{file} được tạo bởi Khaynjo mới hơn (lược đồ {n}); bản này chỉ mở được tới lược đồ {SCHEMA_VERSION}
+msg_bad_counter_draft	Bản nháp quầy không hợp lệ: {e}
+msg_no_open_counter_draft_with	Không có bản nháp quầy đang mở với id đó
+msg_nothing_to_park_add_items	Không có gì để tạm giữ — hãy thêm món vào giỏ
+msg_that_counter_draft_is_no	Bản nháp quầy đó không còn mở
+msg_waitlist_entry_not_found_or	Không tìm thấy lượt chờ hoặc khách đã được xếp chỗ
+msg_waitlist_entry_not_found	Không tìm thấy lượt chờ
+msg_only_unsent_lines_can_change	Chỉ dòng chưa gửi mới đổi được bếp
+msg_no_open_order_on_that	Bàn đó không có đơn đang mở
+msg_no_open_bill	Không có hóa đơn đang mở
+msg_need_at_least_as_many	Cần số món ít nhất bằng số khách để chia đều
+msg_assign_seat_numbers_on_at	Hãy gán số ghế cho ít nhất hai nhóm món trước
+msg_no_items_in_that_category	Danh mục đó không có món nào
+msg_price_cannot_be_negative	Giá không được âm
+msg_give_a_percent_or_a	Hãy nhập phần trăm hoặc một số tiền cố định
+msg_top_up_must_be_positive	Số tiền nạp phải lớn hơn 0
+msg_spend_must_be_positive	Số tiền chi tiêu phải lớn hơn 0
+msg_wallet_has_only	Ví chỉ còn {amount}
+msg_voucher_code_required	Cần nhập mã voucher
+msg_voucher_amount_must_be_positive	Số tiền voucher phải lớn hơn 0
+msg_voucher_not_found	Không tìm thấy voucher
+msg_wrong_pin	Sai PIN
+msg_is_already_clocked_in	{name} đã chấm công vào ca
+msg_is_not_clocked_in	{name} chưa chấm công vào ca
+msg_add_at_least_one_line	Hãy thêm ít nhất một dòng
+msg_purchase_order_not_found	Không tìm thấy đơn đặt hàng
+msg_po_already_received_or_cancelled	Đơn đặt hàng đã nhận hoặc đã hủy
+msg_unknown_product	Sản phẩm không xác định {pid}
+msg_no_lines_to_transfer	Không có dòng nào để chuyển
+msg_bad_transfer_file	Tệp chuyển kho không hợp lệ: {e}
+msg_bad_aggregator_file	Tệp nền tảng giao đồ ăn không hợp lệ: {e}
+msg_at_most_dishes_at_a	Tối đa {GUEST_ORDER_MAX_ITEMS} món mỗi lần
+msg_no_owner_on_books	Sổ sách không có Chủ
+msg_that_dish_is_not_on	Món đó không có trong thực đơn cho khách — chưa thêm gì
+msg_type_a_message_first	Hãy nhập tin nhắn trước
+msg_channel_must_be_sms_or	Kênh phải là sms hoặc whatsapp
+msg_is_not_a_quantity	“{value}” không phải là số lượng
+msg_must_be_more_than_0	“{value}” phải lớn hơn 0
+msg_write_as_item_quantity_e	Hãy viết “{part}” dạng Món=số lượng, vd. Rice=0.2
+msg_reorder_level_can_t_be	Mức đặt hàng lại không được âm
+msg_missing_kot_id	Thiếu id KOT
+msg_unknown_kot	KOT không xác định: {id}
+msg_use_numbers_like_1_to	Dùng số, ví dụ 1 đến 20
+msg_add_at_most_200_tables	Mỗi lần thêm tối đa 200 bàn
+msg_stock_move_missing_id	stock.move thiếu id
+msg_stock_ran_out_while_charging	Hết hàng khi đang tính tiền {product_id}
+msg_read	Đọc {path}: {e}
+msg_write	Ghi {path}: {e}
+msg_only_the_owner_can_export	Chỉ Chủ mới xuất được cửa hàng thành mẫu
+msg_is_not_empty	{path} không trống
+msg_scheme_names_an_item_that	Chương trình {scheme} nhắc tới một món không còn trong thực đơn
+msg_no_usable_template_json_in	Không có template.json dùng được trong {path}: {e}
+msg_tax_rate_must_be_between_2	Thuế suất {name}: phải từ 0% đến 100%
+msg_recipe_names_not_in_this	{dish}: công thức nhắc tới {item} — không có trong mẫu này
+msg_scheme_no_item_named	Chương trình {scheme}: không có món tên {name}
+msg_shop_logo	Logo cửa hàng: {e}
+msg_unknown_staff_role	Vai trò nhân viên không xác định “{role}”
+msg_unknown_kot_slip_in_shop	kot_slip không xác định “{other}” trong shop_defaults.json
+msg_write_thumb	Ghi ảnh thu nhỏ: {e}
+msg_type_the_amount_first	Hãy nhập số tiền trước
+msg_only_one_way_can_be	Chỉ được để trống một cách (nó nhận phần còn lại)
+msg_each_way_needs_an_amount	Mỗi cách cần một số tiền lớn hơn 0
+msg_the_other_ways_already_cover	Các cách khác đã đủ số tiền — hãy bỏ cách để trống
+msg_the_ways_add_up_to	Các cách cộng lại là {:.2}, không phải {:.2}
 msg_no_table_named	Không có bàn nào tên “{name}”
 msg_cancelled_no_slip	Đã hủy {item} — hiện trên màn hình Bếp; tự in KOT đang tắt nên không có phiếu hủy
 msg_cancelled_slip	Đã hủy {item} — bếp sẽ nhận phiếu hủy

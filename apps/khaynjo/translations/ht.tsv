@@ -1678,6 +1678,314 @@ msg_for_kitchen_tickets_prefer_a	{detail} — pou tikè kizin, pito yon adrès r
 msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} bezwen yon fil CUPS brit oswa sèvi ak host:9100
 msg_set_your_price_then_add	{name} — mete pri ou, epi «Ajoute atik»
 msg_did_not_take_the_whole	{what} pa pran tout tikè a
+msg_empty_file	Fichye a vid
+msg_unknown_guest_list	Lis envite enkoni '{other}'
+msg_party_not_found	Nou pa jwenn patnè a
+msg_unknown_menu_template	Modèl meni enkoni '{template_id}'
+msg_csv_must_be_utf_8	CSV a dwe yon tèks UTF-8
+msg_unknown_bank_movement	Mouvman labank enkoni
+msg_branch_not_found	Nou pa jwenn branch lan
+msg_only_owner_or_admin_can	Se sèlman Pwopriyetè oswa Admin ki ka efase istwa a
+msg_that_item_is_no_longer	Atik sa a pa nan «Atik» ankò
+msg_private_code_must_be_digits	Kòd prive a dwe gen {PRIVATE_CODE_LEN} chif
+msg_private_code_must_be_digits_2	Kòd prive a dwe gen chif sèlman
+msg_unsupported_catalogue_index_schema_want	Chema endèks katalòg {n} pa sipòte (nou bezwen {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Chema manifès katalòg {n} pa sipòte (nou bezwen {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Manifès katalòg la pa gen id
+msg_catalogue_manifest_missing_title	Manifès katalòg la pa gen tit
+msg_template_id_required	Fò gen id modèl la
+msg_unsafe_catalogue_path	Chemen katalòg ki pa an sekirite '{rel}'
+msg_download_state	eta telechajman: {e}
+msg_checksum_mismatch	Checksum la pa koresponn: {rel}
+msg_unsupported_items_index_schema_want	Chema endèks atik {n} pa sipòte (nou bezwen {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Pake etajè yo se piblik sèlman
+msg_stub_template	modèl tanporè: {e}
+msg_catalogue_manifest_missing_template	Manifès katalòg la pa gen modèl
+msg_template_checksum_mismatch	Checksum modèl la pa koresponn
+msg_no_template_json_in	Pa gen template.json nan {path}
+msg_currency_scale_overflow	Echèl lajan an depase limit
+msg_amount_overflow	Montan an depase limit
+msg_money_overflow	Lajan an depase limit
+msg_bad_modifier_price_for	Pri opsyon an pa bon pou '{name}'
+msg_modifier_price_cannot_be_negative	Pri opsyon an pa ka negatif
+msg_option_group_needs_a_name	Gwoup opsyon an bezwen yon non (egz. Gwosè*: Piti=199 oswa Garniti+3: …)
+msg_bad_max_after_in_use	Maksimòm apre + nan '{raw}' pa bon — sèvi ak Garniti+3:
+msg_add_on_max_is_at	Maksimòm siplemàn se 20
+msg_bad_schedule_price_in	Pri orè a pa bon nan '{part}'
+msg_schedule_price_cannot_be_negative	Pri orè a pa ka negatif
+msg_schedule_window_needs_a_time	Peryòd orè a bezwen yon entèval lè
+msg_schedule_needs_hh_mm_hh	Orè a bezwen HH:MM-HH:MM nan '{part}'
+msg_time_range_needs_hh_mm	Entèval lè a bezwen HH:MM-HH:MM, nou resevwa '{s}'
+msg_bad_time_want_hh_mm	Lè '{s}' pa bon (nou bezwen HH:MM)
+msg_bad_day	Jou '{a}' pa bon
+msg_not_a_branch_snapshot	Se pa yon foto branch: {e}
+msg_not_a_plain_http_s	se pa yon adrès http(s) senp
+msg_a_development_build_talks_only	yon vèsyon devlopman pale sèlman ak machin sa a oswa LAN an, pa ak {host}
+msg_a_release_build_talks_to	yon vèsyon piblik pale ak pwodiksyon sèlman atravè https
+msg_a_release_build_never_talks	yon vèsyon piblik pa janm pale ak yon adrès lokal oswa LAN ({host})
+msg_type_a_range_like_d1	Ekri yon entèval tankou D1-D20
+msg_quantity_required	Fò gen kantite a
+msg_quantity_must_be_a_number	Kantite a dwe yon nimewo
+msg_amount_required	Fò gen montan an
+msg_invalid_amount	Montan an pa valab
+msg_too_many_decimal_places	Twòp chif apre vigil
+msg_invalid_percent	Pousantaj la pa valab
+msg_percent_must_be_between_0	Pousantaj la dwe ant 0 ak 100
+msg_this_template_is_for_not	Modèl sa a se pou {app}, pa pou Khaynjo
+msg_this_template_needs_a_newer	Modèl sa a bezwen yon Khaynjo ki pi nouvo — mete aplikasyon an ajou anvan
+msg_windows_did_not_allow_it	Windows pa t pèmèt li (yo te refize demann admin nan)
+msg_the_firewall_rule_was_not	Règ firewall la pa t ajoute — mande moun ki jere kont admin PC sa a
+msg_no_admin_prompt_on_this	Pa gen demann admin sou òdinatè sa a (pkexec: {e}) — louvri TCP {DEFAULT_PORT} ak UDP {DISCOVERY_PORT} nan firewall li
+msg_the_firewall_still_blocks_tcp	Firewall la toujou bloke TCP {DEFAULT_PORT} — louvri l nan paramèt firewall la
+msg_could_not_free_port_for	Pa ka libere pò {DEFAULT_PORT} pou boutik sa a — rekòmanse aplikasyon an
+msg_shop_lan_is_starting_tap	LAN boutik la ap demare — peze «Pèmèt lòt kes» ankò
+msg_port_is_busy_close_the	Pò {DEFAULT_PORT} okipe — fèmen lòt aplikasyon boutik la sou òdinatè sa a, epi «Pèmèt lòt kes» ankò ({e})
+msg_every_sent_dish_is_skipped	Tout plat ki te voye yo sote — peze «Nan enpresyon» sou sa pou reenprime yo
+msg_missing_kot_id_send_a	Id KOT la manke — voye yon KOT anvan, epi enprime ankò
+msg_kot_has_no_dishes_to	KOT {kot_no} pa gen plat pou enprime
+msg_not_allowed_to_reprint_kitchen	Ou pa gen dwa reenprime pou kizin: {name}
+msg_no_cancelled_dishes_on_this	Pa gen plat anile nan kòmand sa a
+msg_not_allowed_to_print_kitchen	Ou pa gen dwa enprime pou kizin: {name}
+msg_connection_closed_before_the_request	koneksyon an fèmen anvan demann lan te fini
+msg_customer_not_found_pick_an	Nou pa jwenn kliyan an — chwazi yon patnè ki egziste deja
+msg_customer_required	Fò gen yon kliyan
+msg_bad_pay_method	metòd peman an pa bon
+msg_table_not_found_2	nou pa jwenn tab la
+msg_needs_a_customer	{what} bezwen yon kliyan
+msg_multi_tender_sale_must_use	Yon vant ak plizyè peman dwe sèvi ak metòd peman split
+msg_amount_does_not_fit_in	Montan {value} pa antre nan yon nonb antye 64 bit (depase limit)
+msg_expected_a_whole_number_got	Nou te tann yon nonb antye, nou resevwa {value}
+msg_could_not_build_bill_image	pa ka fè imaj kont lan
+msg_these_books_were_written_by	Liv sa yo te ekri pa yon Khaynjo ki pi nouvo (chema {from}). Enstale vèsyon sa a pou louvri yo — vèsyon sa a louvri sèlman chema {SCHEMA_VERSION} ak sa ki pi ansyen. Nou pa t chanje fichye ou yo.
+msg_could_not_check_the_books	Pa ka verifye liv yo: {e}
+msg_these_books_are_damaged_restore	Liv sa yo domaje ({check}). Retabli yon sovgad nan Paramèt → Sovgad (oswa kopye yon bon .sqlite3 nan dosye backups la). Nou pa t mete fichye a ajou.
+msg_owner_pin_is_already_set	PIN Pwopriyetè a deja mete
+msg_pin_must_be_4_12	PIN nan dwe gen 4–12 chif
+msg_owner_account_missing	Kont Pwopriyetè a manke
+msg_no_pin_reset_is_pending	Pa gen okenn reyinisyalizasyon PIN k ap tann
+msg_choose_a_pin_other_than	Chwazi yon PIN ki pa 0000
+msg_pairing_code_missing	kòd koneksyon an manke
+msg_server_address_required	Fò gen adrès sèvè a
+msg_server_id_missing	id sèvè a manke
+msg_opening_credit_is_only_during	Kredi kòmansman an se sèlman pandan konfigirasyon
+msg_only_the_owner_can_seed	Se sèlman Pwopriyetè a ki ka mete kredi kòmansman
+msg_opening_balance_must_be_0	Balans kòmansman an dwe > 0
+msg_table_name_required	Fò gen non tab la
+msg_a_table_named_already_exists	Gen yon tab ki rele {name} deja
+msg_this_table_has_an_open	Tab sa a gen yon kòmand ouvè — fè l peye, deplase l oswa libere l anvan
+msg_product_not_found	Nou pa jwenn pwodwi a
+msg_no_printer_for_that_place	Pa gen enprimant pou plas sa a — asiyen youn sou aparèy boutik la
+msg_kitchen_no_station_does_not	Kizin (san pòs) pa enprime
+msg_enter_at_least_one_payment	Antre omwen yon montan peman
+msg_do_not_nest_mixed_pay	Pa mete yon peman melanje andedan yon lòt
+msg_use_cash_upi_card_and	Sèvi ak Kach, UPI, Kat, epi/oswa Kredi
+msg_each_tender_can_appear_only	Chak mwayen peman ka parèt yon sèl fwa
+msg_pick_a_customer_for_the	Chwazi yon kliyan pou pati Kredi a
+msg_payment_parts_must_equal_bill	Pati peman yo ({sum}) dwe egal ak kont lan ({charged})
+msg_a_0_bill_needs_one	Yon kont ₹0 bezwen yon mwayen peman a ₹0
+msg_each_payment_amount_must_be	Chak montan peman dwe > 0
+msg_expense_must_be_0	Depans lan dwe > 0
+msg_not_allowed_to_log_expenses	Ou pa gen dwa anrejistre depans
+msg_say_how_the_expense_was	Di kijan depans lan te peye
+msg_payment_parts_must_equal_the	Pati peman yo ({sum}) dwe egal ak depans lan ({amount_paise})
+msg_each_part_must_be_0	Chak pati dwe > 0, peye an kach, labank, UPI/rail oswa kat
+msg_amount_must_be_0	Montan an dwe > 0
+msg_not_allowed_to_post_bank	Ou pa gen dwa anrejistre mouvman labank
+msg_bank_movement_not_found	Nou pa jwenn mouvman labank lan
+msg_unknown_language	Lang enkoni
+msg_unknown_country_code	Kòd peyi enkoni "{code}"
+msg_tax_rate_name_required	Fò gen non to taks la
+msg_tax_rate_must_be_between	To taks la dwe ant 0% ak 100%
+msg_tax_rate_not_found	Nou pa jwenn to taks la
+msg_no_tax_rate_named_type	Pa gen to taks ki rele "{typed}" — ekri yon non oswa yon pousantaj
+msg_tax_must_be_between_0	Taks % dwe ant 0 ak 100
+msg_only_the_owner_can_change	Se sèlman Pwopriyetè a ki ka chanje lòt kes yo
+msg_only_the_owner_can_change_2	Se sèlman Pwopriyetè a ki ka chanje vant ki vo zewo
+msg_period_must_be_1_90	Peryòd la dwe 1–90 jou
+msg_show_between_1_and_100	Montre ant 1 ak 100 atik
+msg_use_jpg_jpeg_png_or	Sèvi ak jpg, jpeg, png oswa webp (sove kòm WebP)
+msg_business_name_required	Fò gen non biznis lan
+msg_active_branch_missing	Branch aktif la manke
+msg_branch_name_required	Fò gen non branch lan
+msg_branch_name_already_used	Non branch sa a deja itilize
+msg_category_not_found	Nou pa jwenn kategori a
+msg_category_name_required	Fò gen non kategori a
+msg_station_name_required	Fò gen non pòs la
+msg_a_kitchen_station_named_already	Gen yon pòs kizin ki rele {name} deja
+msg_station_required	Fò gen yon pòs
+msg_stock_change_must_not_be	Chanjman estòk la pa ka zewo
+msg_not_enough_stock_for_on	Pa gen ase estòk pou {item}: {on_hand} disponib
+msg_purchase_needs_at_least_one	Acha a bezwen omwen yon atik
+msg_on_account_purchase_needs_a	Yon acha sou kont bezwen yon patnè founisè
+msg_supplier_party_not_found	Nou pa jwenn patnè founisè a
+msg_purchase_quantity_must_be_0	Kantite acha a dwe > 0
+msg_unit_cost_cannot_be_negative	Pri inite a pa ka negatif
+msg_product_not_found_2	Nou pa jwenn pwodwi a: {product_id}
+msg_type_delete_cloud_to_wipe	Ekri DELETE CLOUD pou efase sovgad nan nwaj la tou
+msg_snapshot_has_no_branch_id	Foto a pa gen id branch
+msg_that_snapshot_is_from_this	Foto sa a soti nan pwòp branch aparèy sa a
+msg_type_the_variants_e_g	Ekri varyant yo, egz. Mwatye=120, Plen=200
+msg_note_text_required	Fò gen tèks nòt la
+msg_use_jpg_jpeg_png_or_2	Sèvi ak jpg, jpeg, png oswa webp
+msg_use_pdf_or_txt	Sèvi ak pdf oswa txt
+msg_unknown_attachment_entity	Antite atachman enkoni
+msg_no_file_on_this_attachment	Pa gen fichye nan atachman sa a
+msg_credit_limit_exceeded_outstanding_limit	Limit kredi depase: dèt {owed} / limit {limit} (paise)
+msg_not_enough_stock_for_on_2	Pa gen ase estòk pou {item}: {on_hand} disponib, {qty} sou kont lan
+msg_voucher_balance_changed_clear_redeem	Balans bon an chanje — retire itilizasyon an epi eseye ankò
+msg_split_parts_must_equal_bill	Pati separe yo ({sum}) dwe egal ak kont lan ({total_paise})
+msg_amend_reason_required	Fò gen rezon modifikasyon an
+msg_only_completed_sales_can_be	Se sèlman vant ki fini ki ka modifye
+msg_sale_not_found_or_not	Nou pa jwenn vant lan oswa li pa ka modifye
+msg_not_allowed_to_void	Ou pa gen dwa anile
+msg_void_reason_required	Fò gen rezon anilasyon an
+msg_sale_not_found_or_already	Nou pa jwenn vant lan oswa li deja anile
+msg_not_allowed_to_undo	Ou pa gen dwa defèt
+msg_sale_already_voided	Vant lan deja anile
+msg_too_late_to_undo_void	Twò ta pou defèt — anile vant lan nan «Liv jounen» pito
+msg_only_the_seller_can_undo	Se sèlman vandè a ki ka defèt vant sa a
+msg_not_allowed_to_refund	Ou pa gen dwa ranbouse
+msg_refund_reason_required	Fò gen rezon ranbousman an
+msg_sale_not_found_or_not_2	Nou pa jwenn vant lan oswa li pa ka ranbouse
+msg_only_the_owner_can_forget	Se sèlman Pwopriyetè a ki ka bliye yon aparèy konekte
+msg_only_the_owner_can_change_3	Se sèlman Pwopriyetè a ki ka chanje kòd koneksyon an
+msg_the_two_pins_do_not	De PIN yo pa menm
+msg_emergency_pin_must_be_4	PIN ijans lan dwe gen 4–12 chif
+msg_choose_a_pin_that_is	Chwazi yon PIN ki pa PIN debloke pèsonn (ni pa w)
+msg_choose_a_pin_that_is_2	Chwazi yon PIN ki pa modpas koneksyon pèsonn
+msg_emergency_server_login_needs_a	Koneksyon ijans sou sèvè a bezwen yon non itilizatè oswa yon imèl
+msg_the_two_passwords_do_not	De modpas yo pa menm
+msg_emergency_server_password_must_be	Modpas ijans sèvè a dwe gen omwen 6 karaktè
+msg_choose_a_password_that_is	Chwazi yon modpas ki pa modpas koneksyon pèsonn
+msg_choose_a_password_that_is_2	Chwazi yon modpas ki pa PIN debloke pèsonn
+msg_choose_a_username_that_is	Chwazi yon non itilizatè ki pa koneksyon okenn anplwaye
+msg_choose_a_username_that_is_2	Chwazi yon non itilizatè ki pa imèl nwaj ou abityèl la
+msg_pick_staff_not_owner_for	Chwazi Anplwaye, pa Pwopriyetè, pou fason debloke sa a
+msg_owner_admin_or_manager_pin	Fò gen PIN Pwopriyetè, Admin oswa Manadjè pou apwouve sa
+msg_that_pin_is_not_an	PIN sa a se pa PIN Pwopriyetè, Admin oswa Manadjè
+msg_could_not_allocate_a_free	Pa ka bay yon non itilizatè ki lib
+msg_staff_name_required	Fò gen non anplwaye a
+msg_username_required	Fò gen non itilizatè a
+msg_username_is_already_used_pick	Non itilizatè "{login_id}" deja itilize — chwazi yon lòt
+msg_not_allowed_to_manage_team	Ou pa gen dwa jere ekip la
+msg_cannot_create_or_assign_owner	Pa ka kreye oswa asiyen Pwopriyetè konsa
+msg_cannot_give_a_job_above	Pa ka bay yon travay ki pi wo pase pa w
+msg_cannot_grant_screens_you_do	Pa ka bay ekran ou menm ou pa genyen
+msg_cannot_grant_rights_you_do	Pa ka bay dwa ou menm ou pa genyen
+msg_cannot_change_owner_this_way	Pa ka chanje Pwopriyetè konsa
+msg_only_the_owner_can_change_4	Se sèlman Pwopriyetè a ki ka chanje yon moun ki pi wo pase travay ou
+msg_staff_not_found	Nou pa jwenn anplwaye a
+msg_cannot_change_owner_permissions_this	Pa ka chanje pèmisyon Pwopriyetè a konsa
+msg_staff_not_found_or_is	Nou pa jwenn anplwaye a oswa se Pwopriyetè a
+msg_cannot_change_owner_login_this	Pa ka chanje koneksyon Pwopriyetè a konsa
+msg_password_must_be_at_least	Modpas la dwe gen omwen 4 karaktè
+msg_only_the_user_can_change	Se sèlman itilizatè a ki ka chanje pwòp modpas li
+msg_only_you_can_change_your	Se sèlman ou menm ki ka chanje PIN ou
+msg_only_they_can_change_their	Se sèlman moun nan ki ka chanje PIN pa l
+msg_cannot_deactivate_yourself	Ou pa ka dezaktive tèt ou
+msg_table_is_already_in_use	Tab la deja okipe
+msg_table_is_not_running	Tab la pa aktif
+msg_this_table_has_an_open_2	Tab sa a gen yon kont ouvè — anrejistre peman an anvan, epi l ap libere
+msg_not_allowed_for_kitchen	Pa pèmèt pou kizin
+msg_ticket_already_finished	Tikè a deja fini
+msg_only_a_finished_ticket_can	Se sèlman yon tikè ki fini ki ka rapèle
+msg_that_ticket_is_too_old	Tikè sa a twò ansyen pou rapèle
+msg_cannot_recall_this_ticket	Pa ka rapèle tikè sa a
+msg_scheme_name_required	Fò gen non pwogram lan
+msg_party_name_required	Fò gen non patnè a
+msg_has_a_debtor_advance_balance	{name} gen yon balans dèt/avans — regle l oswa radye l anvan ou efase
+msg_has_a_creditor_ap_balance	{name} gen yon balans kreyansye (AP) — peye l oswa radye l anvan ou efase
+msg_not_allowed_to_collect_credit	Ou pa gen dwa ranmase kredi
+msg_use_cash_upi_rail_or	Sèvi ak Kach, UPI/rail oswa Kat
+msg_only_owner_manager_can_write	Se sèlman Pwopriyetè/Manadjè ki ka radye kredi
+msg_nothing_to_write_off_balance	Pa gen anyen pou radye — balans lan deja regle
+msg_write_off_needs_a_reason	Radyasyon an bezwen yon rezon
+msg_nothing_payable_for_this_party	Pa gen anyen pou peye pou patnè sa a
+msg_only_owner_manager_can_write_2	Se sèlman Pwopriyetè/Manadjè ki ka radye dèt pou peye
+msg_nothing_to_write_off	Pa gen anyen pou radye
+msg_only_the_owner_can_change_5	Se sèlman Pwopriyetè a ki ka chanje ki inite ki parèt nan lis chwa yo
+msg_unknown_unit	Inite enkoni '{code}'
+msg_unit_code_and_name_required	Fò gen kòd ak non inite a
+msg_is_a_currency_not_a	'{code}' se yon lajan, pa yon inite mezi — lajan pa janm konvèti tankou pwa oswa longè
+msg_need_two_different_unit_codes	Fò gen de kòd inite diferan
+msg_conversion_factor_must_be_0	Faktè konvèsyon an dwe > 0
+msg_unit_does_not_exist_add	Inite '{code}' pa egziste — ajoute inite a anvan
+msg_is_a_standard_unit_its	'{from_code}' se yon inite estanda — konvèsyon li yo fiks epi otomatik. Defini lòt inite a pito (egz. 1 sak = 25 kg)
+msg_cannot_link_to_different_kinds	Pa ka konekte {from_code} ({a}) ak {to_code} ({b}) — kalite mezi diferan
+msg_that_would_make_a_loop	Sa ta fè yon bouk — '{to_code}' deja mennen tounen nan '{from_code}'
+msg_cannot_convert_to_different_kinds	Pa ka konvèti {from_code} ({from_family}) an {to_code} ({to_family}) — kalite mezi diferan
+msg_converted_quantity_is_too_large	Kantite konvèti a twò gwo
+msg_could_not_write_the_backup	Pa ka ekri sovgad la nan {path}: {e}
+msg_could_not_copy_the_backup	Pa ka kopye sovgad la nan {path}: {e}
+msg_no_backup_at	Pa gen sovgad nan {path}
+msg_could_not_restore_the_books	Pa ka retabli — liv yo te okipe; eseye ankò
+msg_not_enough_stock_for_on_3	Pa gen ase estòk pou {name}: {on_hand} disponib, modifikasyon an bezwen {qty}
+msg_is_damaged_pick_another_backup	{file} domaje ({check}) — chwazi yon lòt sovgad
+msg_is_another_app_s_backup	{file} se sovgad yon lòt aplikasyon, pa liv sa yo
+msg_was_made_by_a_newer	{file} te fèt pa yon Khaynjo ki pi nouvo (chema {n}); vèsyon sa a louvri jiska chema {SCHEMA_VERSION}
+msg_bad_counter_draft	Bouyon kontwa a pa bon: {e}
+msg_no_open_counter_draft_with	Pa gen bouyon kontwa ouvè ak id sa a
+msg_nothing_to_park_add_items	Pa gen anyen pou mete sou kote — ajoute atik nan panye a
+msg_that_counter_draft_is_no	Bouyon kontwa sa a pa ouvè ankò
+msg_waitlist_entry_not_found_or	Nou pa jwenn antre nan lis datant lan oswa moun nan deja chita
+msg_waitlist_entry_not_found	Nou pa jwenn antre nan lis datant lan
+msg_only_unsent_lines_can_change	Se sèlman liy ki poko voye ki ka chanje kizin
+msg_no_open_order_on_that	Pa gen kòmand ouvè sou tab sa a
+msg_no_open_bill	Pa gen kont ouvè
+msg_need_at_least_as_many	Fò gen omwen otan atik ke envite pou separe egalman
+msg_assign_seat_numbers_on_at	Bay nimewo plas pou omwen de gwoup atik anvan
+msg_no_items_in_that_category	Pa gen atik nan kategori sa a
+msg_price_cannot_be_negative	Pri a pa ka negatif
+msg_give_a_percent_or_a	Bay yon pousantaj oswa yon montan fiks
+msg_top_up_must_be_positive	Rechaj la dwe pozitif
+msg_spend_must_be_positive	Depans lan dwe pozitif
+msg_wallet_has_only	Bous la gen sèlman {amount}
+msg_voucher_code_required	Fò gen kòd bon an
+msg_voucher_amount_must_be_positive	Montan bon an dwe pozitif
+msg_voucher_not_found	Nou pa jwenn bon an
+msg_wrong_pin	PIN lan pa bon
+msg_is_already_clocked_in	{name} deja pointe antre
+msg_is_not_clocked_in	{name} poko pointe antre
+msg_add_at_least_one_line	Ajoute omwen yon liy
+msg_purchase_order_not_found	Nou pa jwenn bon kòmand lan
+msg_po_already_received_or_cancelled	Bon kòmand lan deja resevwa oswa anile
+msg_unknown_product	Pwodwi enkoni {pid}
+msg_no_lines_to_transfer	Pa gen liy pou transfere
+msg_bad_transfer_file	Fichye transfè a pa bon: {e}
+msg_bad_aggregator_file	Fichye agregatè a pa bon: {e}
+msg_at_most_dishes_at_a	Pou pi plis {GUEST_ORDER_MAX_ITEMS} plat alafwa
+msg_no_owner_on_books	Pa gen Pwopriyetè nan liv yo
+msg_that_dish_is_not_on	Plat sa a pa nan meni envite yo — anyen pa t ajoute
+msg_type_a_message_first	Ekri yon mesaj anvan
+msg_channel_must_be_sms_or	Kanal la dwe sms oswa whatsapp
+msg_is_not_a_quantity	"{value}" se pa yon kantite
+msg_must_be_more_than_0	"{value}" dwe plis pase 0
+msg_write_as_item_quantity_e	Ekri "{part}" kòm Atik=kantite, egz. Diri=0.2
+msg_reorder_level_can_t_be	Nivo pou rekòmande pa ka negatif
+msg_missing_kot_id	Id KOT la manke
+msg_unknown_kot	KOT enkoni: {id}
+msg_use_numbers_like_1_to	Sèvi ak nimewo tankou 1 a 20
+msg_add_at_most_200_tables	Ajoute pou pi plis 200 tab alafwa
+msg_stock_move_missing_id	stock.move pa gen id
+msg_stock_ran_out_while_charging	Estòk la fini pandan n ap fè peye {product_id}
+msg_read	Li {path}: {e}
+msg_write	Ekri {path}: {e}
+msg_only_the_owner_can_export	Se sèlman Pwopriyetè a ki ka ekspòte boutik la kòm modèl
+msg_is_not_empty	{path} pa vid
+msg_scheme_names_an_item_that	Pwogram {scheme} site yon atik ki pa nan meni an ankò
+msg_no_usable_template_json_in	Pa gen template.json ki ka itilize nan {path}: {e}
+msg_tax_rate_must_be_between_2	To taks {name}: dwe ant 0% ak 100%
+msg_recipe_names_not_in_this	{dish}: resèt la site {item} — li pa nan modèl sa a
+msg_scheme_no_item_named	Pwogram {scheme}: pa gen atik ki rele {name}
+msg_shop_logo	Logo boutik: {e}
+msg_unknown_staff_role	Wòl anplwaye enkoni '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip enkoni '{other}' nan shop_defaults.json
+msg_write_thumb	Ekri miniati: {e}
+msg_type_the_amount_first	Ekri montan an anvan
+msg_only_one_way_can_be	Se yon sèl mwayen ki ka rete vid (li pran rès la)
+msg_each_way_needs_an_amount	Chak mwayen bezwen yon montan ki plis pase zewo
+msg_the_other_ways_already_cover	Lòt mwayen yo deja kouvri montan an — retire sa ki vid la
+msg_the_ways_add_up_to	Mwayen yo bay {:.2} ansanm, pa {:.2}
 msg_no_table_named	Pa gen tab ki rele "{name}"
 msg_cancelled_no_slip	{item} anile — li parèt sou ekran «Kwizin»; enprime oto KOT eten, kidonk pa gen fich anilasyon
 msg_cancelled_slip	{item} anile — kwizin nan resevwa yon fich anilasyon
