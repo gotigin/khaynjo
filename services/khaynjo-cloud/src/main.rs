@@ -101,6 +101,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         tracing::info!("ops routes enabled (KHAYNJO_OPS_TOKEN set)");
     }
 
+    let cors = cors_layer(std::env::var("CORS_ALLOWED_ORIGINS").ok().as_deref())?;
+
     let state = Arc::new(AppState {
         pool,
         product_code: "khaynjo",
@@ -111,7 +113,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         ops_token,
     });
 
-    let app = app(state);
+    let app = app(state).layer(cors);
 
     let addr: SocketAddr = format!("{host}:{port}").parse()?;
     tracing::info!(%addr, product = "khaynjo", "khaynjo-cloud listening");
@@ -132,11 +134,123 @@ fn app(state: Arc<AppState>) -> Router {
         .fallback(api::no_such_route)
         .method_not_allowed_fallback(api::method_not_allowed)
         .layer(TraceLayer::new_for_http())
-        .layer(CorsLayer::permissive())
         .with_state(state)
 }
 
+/// Browsers may call the API only from the product's own website. The app
+/// is native and sends no `Origin`, so this does not touch it.
+///
+/// Release builds allow `CORS_ALLOWED_ORIGINS` (comma-separated, e.g.
+/// `https://khaynjo.com,https://www.khaynjo.com`), or those two when it is
+/// unset. Debug builds (the local stack: the site preview on a LAN address,
+/// the Auth Emulator) stay open to any origin unless the variable is set.
+fn cors_layer(configured: Option<&str>) -> Result<CorsLayer, String> {
+    let configured = configured.map(str::trim).filter(|s| !s.is_empty());
+    let list = match configured {
+        Some(list) => list,
+        None if cfg!(debug_assertions) => return Ok(CorsLayer::permissive()),
+        None => DEFAULT_ALLOWED_ORIGINS,
+    };
+    let origins = allowed_origins(list)?;
+    tracing::info!(origins = ?origins, "CORS allowed origins");
+    Ok(CorsLayer::new()
+        .allow_origin(origins)
+        .allow_methods(tower_http::cors::Any)
+        .allow_headers(tower_http::cors::Any)
+        .max_age(std::time::Duration::from_secs(3600)))
+}
+
+const DEFAULT_ALLOWED_ORIGINS: &str = "https://khaynjo.com,https://www.khaynjo.com";
+
+fn allowed_origins(list: &str) -> Result<Vec<axum::http::HeaderValue>, String> {
+    list.split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(|o| {
+            let o = o.trim_end_matches('/');
+            if o == "*" || !(o.starts_with("https://") || o.starts_with("http://")) {
+                return Err(format!("CORS_ALLOWED_ORIGINS: {o:?} is not an origin like https://khaynjo.com"));
+            }
+            axum::http::HeaderValue::from_str(o).map_err(|e| format!("CORS_ALLOWED_ORIGINS: {o:?}: {e}"))
+        })
+        .collect()
+}
+
+/// Ctrl+C locally; SIGTERM from ECS on a deploy or scale-in. The server is
+/// PID 1 in its container, where an unhandled SIGTERM is ignored: without
+/// this, every stop waited out ECS's timeout and was then killed mid-request.
+/// Now it stops taking connections and lets requests in flight finish.
 async fn shutdown_signal() {
-    let _ = tokio::signal::ctrl_c().await;
-    tracing::info!("shutdown");
+    let ctrl_c = async {
+        let _ = tokio::signal::ctrl_c().await;
+    };
+    #[cfg(unix)]
+    let term = async {
+        match tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
+            Ok(mut s) => {
+                s.recv().await;
+            }
+            Err(e) => {
+                tracing::warn!(%e, "cannot listen for SIGTERM");
+                std::future::pending::<()>().await
+            }
+        }
+    };
+    #[cfg(not(unix))]
+    let term = std::future::pending::<()>();
+    tokio::select! {
+        _ = ctrl_c => tracing::info!("shutdown (Ctrl+C)"),
+        _ = term => tracing::info!("shutdown (SIGTERM): finishing requests in flight"),
+    }
+}
+
+#[cfg(test)]
+mod cors_tests {
+    use super::*;
+
+    #[test]
+    fn origins_are_read_from_a_comma_list() {
+        let got = allowed_origins(" https://khaynjo.com/ , https://www.khaynjo.com,").unwrap();
+        assert_eq!(got, ["https://khaynjo.com", "https://www.khaynjo.com"]);
+    }
+
+    #[test]
+    fn a_wildcard_or_a_bare_host_is_refused() {
+        assert!(allowed_origins("*").is_err());
+        assert!(allowed_origins("khaynjo.com").is_err());
+    }
+
+    #[test]
+    fn the_default_list_is_valid() {
+        assert_eq!(allowed_origins(DEFAULT_ALLOWED_ORIGINS).unwrap().len(), 2);
+    }
+
+    /// A browser preflight from the product site is allowed; one from any
+    /// other site gets no `Access-Control-Allow-Origin`, so the browser
+    /// refuses to hand the answer to that page.
+    #[tokio::test]
+    async fn only_the_listed_site_may_call_from_a_browser() {
+        let cors = cors_layer(Some("https://khaynjo.com")).unwrap();
+        let app = Router::new()
+            .route("/v1/me", axum::routing::get(|| async { "ok" }))
+            .layer(cors);
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        let http = reqwest::Client::builder().no_proxy().build().unwrap();
+        let preflight = |origin: &'static str| {
+            http.request(reqwest::Method::OPTIONS, format!("{base}/v1/me"))
+                .header("Origin", origin)
+                .header("Access-Control-Request-Method", "GET")
+                .header("Access-Control-Request-Headers", "authorization")
+                .send()
+        };
+        let ok = preflight("https://khaynjo.com").await.unwrap();
+        assert_eq!(
+            ok.headers().get("access-control-allow-origin").map(|v| v.to_str().unwrap()),
+            Some("https://khaynjo.com")
+        );
+        let other = preflight("https://evil.example").await.unwrap();
+        assert!(other.headers().get("access-control-allow-origin").is_none());
+    }
 }

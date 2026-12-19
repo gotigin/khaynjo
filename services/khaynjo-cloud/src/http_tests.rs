@@ -1933,3 +1933,49 @@ async fn pg_ops_disabled_without_token() {
         "ops_disabled",
     );
 }
+
+/// A task whose database does not answer is not healthy: `/healthz` says so
+/// with a 503, so the load balancer stops sending it sign-in and sync.
+/// Needs no Postgres: the pool points at a port nothing listens on.
+#[tokio::test]
+async fn healthz_is_503_when_the_database_does_not_answer() {
+    let dead = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = dead.local_addr().unwrap().port();
+    drop(dead);
+    let pool = sqlx::postgres::PgPoolOptions::new()
+        .acquire_timeout(std::time::Duration::from_secs(1))
+        .connect_lazy(&format!("postgres://nobody@127.0.0.1:{port}/none"))
+        .unwrap();
+    let state = Arc::new(AppState {
+        pool,
+        product_code: "khaynjo",
+        firebase_project_id: "test-project".into(),
+        verifier: crate::auth::FirebaseVerifier::new("test-project".into()),
+        billing: None,
+        mail: MailConfig {
+            enabled: false,
+            from: "noreply@example.test".into(),
+            company_name: "Company".into(),
+            brand_name: "Brand".into(),
+            product_name: "Product".into(),
+            account_url: "http://127.0.0.1/account".into(),
+            smtp_url: None,
+        },
+        ops_token: None,
+    });
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, crate::app(state)).await.unwrap() });
+    let res = reqwest::Client::builder()
+        .no_proxy()
+        .build()
+        .unwrap()
+        .get(format!("{base}/healthz"))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(res.status().as_u16(), 503);
+    let body: Value = res.json().await.unwrap();
+    assert_eq!(body["ok"], false);
+    assert_eq!(body["database"], "unreachable");
+}

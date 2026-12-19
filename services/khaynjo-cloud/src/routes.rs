@@ -38,9 +38,26 @@ pub fn router() -> Router<Arc<AppState>> {
         )
 }
 
+/// Liveness for the load balancer. `ok` is false, with a 503, when the
+/// database does not answer within two seconds: a task that cannot reach its
+/// Postgres cannot serve sign-in, billing or sync, so it must not be counted
+/// healthy.
 async fn healthz(State(state): State<Arc<AppState>>) -> impl IntoResponse {
-    Json(serde_json::json!({
-        "ok": true,
+    let db_ok = matches!(
+        tokio::time::timeout(
+            std::time::Duration::from_secs(2),
+            sqlx::query("SELECT 1").execute(&state.pool),
+        )
+        .await,
+        Ok(Ok(_))
+    );
+    if !db_ok {
+        tracing::warn!("healthz: database did not answer");
+    }
+    let status = if db_ok { StatusCode::OK } else { StatusCode::SERVICE_UNAVAILABLE };
+    (status, Json(serde_json::json!({
+        "ok": db_ok,
+        "database": if db_ok { "ok" } else { "unreachable" },
         "product": "khaynjo",
         "service": "khaynjo-cloud",
         "billing_enabled": state.billing.as_ref().is_some_and(|b| b.enabled),
@@ -49,7 +66,7 @@ async fn healthz(State(state): State<Arc<AppState>>) -> impl IntoResponse {
             .as_ref()
             .map(|b| b.mode.as_str())
             .unwrap_or("off"),
-    }))
+    })))
 }
 
 #[derive(Serialize)]

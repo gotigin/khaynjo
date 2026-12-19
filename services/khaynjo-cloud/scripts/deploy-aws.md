@@ -38,6 +38,12 @@ Do **not** create RDS or App Runner until that smoke is green. Never set
 6. Migrations run automatically on API boot (`sqlx::migrate!`).
 7. Point a hostname later (e.g. `api.khaynjo.com`) at the API — optional for first smoke.
 
+Runtime behaviour the task definition relies on (2026-12-19):
+
+- **Browser origins.** A release build answers browser calls only from `CORS_ALLOWED_ORIGINS` (comma-separated), or `https://khaynjo.com,https://www.khaynjo.com` when unset. The app is native and is not affected. Add an origin here before a new site address calls the API. A value that is not an `https://…` origin stops the API at start.
+- **Health check.** `GET /healthz` runs `SELECT 1` against Postgres and answers **503** with `"ok": false` when the database does not answer within 2 s. Point the target group / container health check at it.
+- **Stopping.** The API stops on SIGTERM (ECS deploy, scale-in): it takes no new connections and finishes requests in flight. Keep the container `stopTimeout` at the default 30 s or more.
+
 Activate credits cover RDS + App Runner/EC2 while learning cost → price.
 
 **Do not** put Moklanjo data in this RDS or this API.
