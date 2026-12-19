@@ -533,6 +533,30 @@ async function main() {
     assert("entitlement is 10 GB / 2.5 Mbps", ent.quota_gb === 10 && Number(ent.speed_mbps) === 2.5, JSON.stringify(ent));
     assert("messaging_allowed is true", status.json?.messaging_allowed === true, JSON.stringify(status.json));
 
+    // The account page lists this shop with its own plan, and a Buy or
+    // renew button that opens the shop page for that shop.
+    await page.goto(`${SITE}/account`);
+    const shopsShown = await waitIn(
+      page,
+      () => document.getElementById("card-shops")?.hidden === false && document.querySelectorAll("#shop-list .plan-row").length > 0,
+      80
+    );
+    const shopsUi = await page.evaluate(() => ({
+      rows: [...document.querySelectorAll("#shop-list .plan-row")].map((r) => ({
+        text: r.textContent,
+        href: r.querySelector("a")?.getAttribute("href") || "",
+      })),
+      planRow: !!document.getElementById("session-cloud-plan"),
+    }));
+    assert("the account page lists the account's shops", shopsShown, JSON.stringify(shopsUi));
+    const ours = shopsUi.rows.find((r) => r.href.toLowerCase() === `/shop?books=${booksId}`);
+    assert(
+      "the paid shop shows its own plan and until date",
+      ours && /Live cloud · 10 GB · 2\.5 Mbps · until \d{4}-\d{2}-\d{2}/.test(ours.text) && /Buy or renew cloud/.test(ours.text),
+      JSON.stringify(shopsUi)
+    );
+    assert("no account-wide plan line is shown", !shopsUi.planRow);
+
     if (OPS_TOKEN) {
       // Gotigin owes the agent 20 % of the price for sales & support.
       const owed = await opsCall("GET", "/v1/ops/commissions?limit=500");
@@ -629,6 +653,11 @@ async function main() {
     assert(
       "unknown shop id checkout fails with a visible error",
       ghostUi.err.trim().length > 0,
+      JSON.stringify(ghostUi)
+    );
+    assert(
+      "the refusal says why: the shop is not linked to the cloud",
+      /not linked to the cloud yet/.test(ghostUi.err),
       JSON.stringify(ghostUi)
     );
     // Line stays when refused (account page should not remove it on refusal).

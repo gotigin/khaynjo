@@ -183,7 +183,6 @@ acct_signed_in_as	साइन इन किया गया अकाउंट
 acct_status	स्थिति
 acct_sign_in_methods	साइन-इन के तरीके
 acct_cloud_username	क्लाउड यूज़रनेम
-acct_plan	प्लान
 acct_resend_verify	पुष्टि ईमेल दोबारा भेजें
 acct_sign_out	साइन आउट
 acct_current_password	मौजूदा पासवर्ड
@@ -249,6 +248,21 @@ acct_pay_declined	भुगतान अस्वीकार हुआ या �
 acct_pay_failed_detail	{detail}। आपका प्लान नहीं बदला।
 acct_checkout_closed	चेकआउट बंद हुआ — कोई भुगतान पूरा नहीं हुआ। आपका प्लान वही है।
 acct_checkout_failed	चेकआउट विफल रहा
+acct_err_cloud_unreachable	क्लाउड सेवा से संपर्क नहीं हो पा रहा। इंटरनेट कनेक्शन जांचें और फिर कोशिश करें।
+acct_err_signed_out	आपका साइन-इन ख़त्म हो गया है। फिर से साइन इन करें, फिर दोबारा कोशिश करें।
+acct_err_shop_not_linked	यह शॉप अभी क्लाउड से नहीं जुड़ी है। ऐप में सेटिंग → खैंजो खाता खोलें और वहां साइन इन करें, फिर दोबारा कोशिश करें।
+acct_err_shop_other_account	यह शॉप किसी दूसरे अकाउंट से जुड़ी है। इसका भुगतान करने के लिए उसी अकाउंट से साइन इन करें।
+acct_err_shop_missing	इस पेज को पता नहीं कि किस शॉप का भुगतान करना है। अकाउंट पेज पर "आपकी शॉप" में शॉप चुनें, या ऐप में क्लाउड शॉप दबाएं (सेटिंग → खैंजो खाता)।
+acct_err_offer_gone	यह ऑफ़र बदल गया है। पेज रीलोड करें और फिर से चुनें।
+acct_err_out_of_range	यह कोटा या स्पीड नहीं खरीदी जा सकती। शॉप पेज पर फिर से चुनें।
+acct_err_payment_service	भुगतान शुरू नहीं हो सका। कुछ मिनट बाद फिर कोशिश करें।
+acct_shops_heading	आपकी शॉप
+acct_shops_none	इस अकाउंट से अभी कोई शॉप नहीं जुड़ी है। Khaynjo ऐप में सेटिंग → खैंजो खाता खोलें और वहां साइन इन करें।
+acct_shop_unnamed	शॉप {id}
+acct_shop_buy	क्लाउड खरीदें या रिन्यू करें
+acct_shop_grace	{plan} · {date} को ख़त्म · थोड़े समय तक सिंक जारी है — बनाए रखने के लिए रिन्यू करें
+acct_shop_retrieve_only	{plan} · {date} को ख़त्म · सिंक बंद; बैकअप अभी थोड़े समय तक वापस लाया जा सकता है
+acct_shop_ended	{plan} · {date} को ख़त्म
 acct_agent_heading	एजेंट (वैकल्पिक)
 acct_agent_hint	अगर किसी एजेंट ने आपकी मदद की है, तो उनकी एजेंट आईडी डालें। इससे उन्हें Gotigin की ओर से भुगतान मिलता है — आपके बिल में कुछ भी अतिरिक्त नहीं जुड़ता।
 acct_agent_id	एजेंट आईडी

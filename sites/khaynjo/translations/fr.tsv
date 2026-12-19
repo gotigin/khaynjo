@@ -183,7 +183,6 @@ acct_signed_in_as	Connecté en tant que
 acct_status	Statut
 acct_sign_in_methods	Méthodes de connexion
 acct_cloud_username	Nom d'utilisateur cloud
-acct_plan	Formule
 acct_resend_verify	Renvoyer l'e-mail de vérification
 acct_sign_out	Se déconnecter
 acct_current_password	Mot de passe actuel
@@ -249,6 +248,21 @@ acct_pay_declined	Le paiement a été refusé ou a échoué
 acct_pay_failed_detail	{detail}. Votre formule n'a pas changé.
 acct_checkout_closed	Paiement fermé — aucun paiement effectué. Votre formule est inchangée.
 acct_checkout_failed	Échec du paiement
+acct_err_cloud_unreachable	Impossible de joindre le service cloud. Vérifiez la connexion Internet et réessayez.
+acct_err_signed_out	Votre session a expiré. Reconnectez-vous, puis réessayez.
+acct_err_shop_not_linked	Cette boutique n’est pas encore liée au cloud. Dans l’app, ouvrez Réglages → Compte Khaynjo et connectez-vous-y, puis réessayez.
+acct_err_shop_other_account	Cette boutique est liée à un autre compte. Connectez-vous avec ce compte pour la payer.
+acct_err_shop_missing	Cette page ne sait pas pour quelle boutique payer. Choisissez la boutique sous « Vos boutiques » sur la page Compte, ou appuyez sur « Boutique cloud » dans l’app (Réglages → Compte Khaynjo).
+acct_err_offer_gone	Cette offre a changé. Rechargez la page et choisissez à nouveau.
+acct_err_out_of_range	Ce quota ou ce débit ne peut pas être acheté. Choisissez à nouveau sur la page Boutique.
+acct_err_payment_service	Le paiement n’a pas pu démarrer. Réessayez dans quelques minutes.
+acct_shops_heading	Vos boutiques
+acct_shops_none	Aucune boutique n’est encore liée à ce compte. Dans l’app Khaynjo, ouvrez Réglages → Compte Khaynjo et connectez-vous-y.
+acct_shop_unnamed	Boutique {id}
+acct_shop_buy	Acheter ou renouveler le cloud
+acct_shop_grace	{plan} · terminé le {date} · synchronise encore pendant peu de temps — renouvelez pour le garder
+acct_shop_retrieve_only	{plan} · terminé le {date} · ne synchronise plus ; la sauvegarde peut encore être restaurée pendant peu de temps
+acct_shop_ended	{plan} · terminé le {date}
 acct_agent_heading	Agent commercial (facultatif)
 acct_agent_hint	Si un agent commercial vous a aidé, saisissez son identifiant. Sa rémunération est versée par Gotigin — rien de plus sur votre facture.
 acct_agent_id	Identifiant de l'agent commercial

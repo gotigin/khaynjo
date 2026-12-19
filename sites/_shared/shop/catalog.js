@@ -808,3 +808,79 @@ export function mergeShopCartLine(lines, line) {
   kept.push({ offer: "support_only", priceInrPaise: line.priceInrPaise });
   return { ok: true, lines: kept };
 }
+
+/**
+ * What a person reads when the cloud refuses a checkout, or cannot be
+ * reached: `[key, English]` for the page's `T()`. `code` is the cloud's
+ * stable refusal code (`{"code": …}` in its answer; api.rs `code::*`),
+ * `null` when the request never got an answer. A code this page does not
+ * know keeps the old general "Checkout failed".
+ */
+export function checkoutRefusalText(code) {
+  switch (code) {
+    case null:
+    case undefined:
+      return ["acct_err_cloud_unreachable", "Can't reach the cloud service. Check the internet connection and try again."];
+    case "unauthorized":
+      return ["acct_err_signed_out", "Your sign-in has ended. Sign in again, then try again."];
+    case "billing_disabled":
+    case "provider_unavailable":
+      return ["acct_billing_off", "Billing is not enabled on the cloud API yet."];
+    case "books_not_registered":
+      return ["acct_err_shop_not_linked", "This shop is not linked to the cloud yet. In the app, open Settings → Khaynjo account and sign in there, then try again."];
+    case "books_other_account":
+      return ["acct_err_shop_other_account", "This shop is linked to another account. Sign in with that account to pay for it."];
+    case "books_id_required":
+    case "invalid_books_id":
+      return ["acct_err_shop_missing", "This page does not know which shop to pay for. Pick the shop under Your shops on the Account page, or press Cloud shop in the app (Settings → Khaynjo account)."];
+    case "unknown_offer":
+      return ["acct_err_offer_gone", "This offer has changed. Reload the page and choose again."];
+    case "price_out_of_range":
+      return ["acct_err_out_of_range", "That quota or speed cannot be bought. Choose again on the Shop page."];
+    case "gateway":
+    case "internal":
+      return ["acct_err_payment_service", "The payment could not be started. Try again in a few minutes."];
+    case "agent_not_found":
+      return ["acct_agent_not_found", "No active agent with that id."];
+    case "agent_role_not_allowed":
+      return ["acct_agent_no_roles", "This agent has no purchase role available for this shop."];
+    default:
+      return ["acct_checkout_failed", "Checkout failed"];
+  }
+}
+
+/**
+ * One row of the account's "Your shops" list, from a `/v1/sync/books` row:
+ * the shop's name (or its short id), its plan line as `[key, English,
+ * values]`, and the id the Shop page opens with. Never the account's plan:
+ * each shop pays for itself.
+ */
+export function shopRowView(row) {
+  const id = normalizeBooksId(row?.books_id) || "";
+  const name =
+    typeof row?.display_name === "string" && row.display_name.trim()
+      ? { key: null, text: row.display_name.trim() }
+      : { key: "acct_shop_unnamed", english: "Shop {id}", values: { id: id.slice(0, 8) } };
+  const ent = row?.entitlement;
+  if (!ent || !ent.includes_live_cloud) {
+    return { id, name, plan: ["plan_free_title", "Free forever", {}] };
+  }
+  const plan =
+    ent.quota_gb != null
+      ? { key: "shop_live_line", english: "Live cloud · {gb} GB · {mbps} Mbps", values: { gb: String(ent.quota_gb), mbps: String(ent.speed_mbps ?? "—") } }
+      : { key: "plan_live_cloud_title", english: "Live cloud", values: {} };
+  const date = typeof ent.ends_at === "string" ? ent.ends_at.slice(0, 10) : null;
+  const values = { plan, date: date || "—" };
+  switch (ent.state) {
+    case "grace":
+      return { id, name, plan: ["acct_shop_grace", "{plan} · ended {date} · still syncing for a short time — renew to keep it", values] };
+    case "retrieve_only":
+      return { id, name, plan: ["acct_shop_retrieve_only", "{plan} · ended {date} · not syncing; the backup can still be restored for a short time", values] };
+    case "ended":
+      return { id, name, plan: ["acct_shop_ended", "{plan} · ended {date}", values] };
+    default:
+      return date
+        ? { id, name, plan: ["acct_plan_until", "{plan} · until {date}", values] }
+        : { id, name, plan: [plan.key, plan.english, plan.values] };
+  }
+}

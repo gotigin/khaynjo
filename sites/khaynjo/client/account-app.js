@@ -41,6 +41,7 @@ import {
   checkoutMarkedBy,
   checkoutOpenElsewhere,
   checkoutPayload,
+  checkoutRefusalText,
   checkoutRequestFromSearch,
   clearCheckoutMark,
   lineOfPayload,
@@ -59,6 +60,7 @@ import {
   serializeCart,
   serializeCheckoutMarks,
   serializePendingConfirms,
+  shopRowView,
   withoutPendingConfirm,
 } from "../../_shared/shop/catalog.js";
 import {
@@ -79,6 +81,35 @@ const $ = (id) => document.getElementById(id);
  * English until the pack is here, and `site:i18n` repaints what was written. */
 const T = (key, english) => (window.siteT ? window.siteT(key, english) : english);
 
+/** A message as `[key, English, values]`: translated, then each `{hole}`
+ * filled. A value may itself be a message (`{key, english, values}`). */
+function M(key, english, values = {}) {
+  let text = T(key, english);
+  for (const [hole, value] of Object.entries(values)) {
+    const filled =
+      value && typeof value === "object" ? M(value.key, value.english, value.values || {}) : String(value);
+    text = text.split(`{${hole}}`).join(filled);
+  }
+  return text;
+}
+
+/** A refusal from the cloud, carrying its stable `code` (api.rs). */
+class CloudRefusal extends Error {
+  constructor(body, status, what) {
+    super((body && body.error) || `${what} HTTP ${status}`);
+    this.cloudCode = (body && typeof body.code === "string" && body.code) || `http_${status}`;
+  }
+}
+
+/** What the person reads for a checkout that did not start. The raw error
+ * stays in the console for developers. `fetch` rejects with a TypeError
+ * when no answer came (offline, DNS, CORS): that is "can't reach". */
+function checkoutFailedText(err) {
+  const code = err instanceof CloudRefusal ? err.cloudCode : err instanceof TypeError ? null : "unknown";
+  const [key, english] = checkoutRefusalText(code);
+  return T(key, english);
+}
+
 const els = {
   gate: $("auth-gate"),
   session: $("auth-session"),
@@ -98,7 +129,9 @@ const els = {
   userVerified: $("session-verified"),
   userProviders: $("session-providers"),
   cloudUser: $("session-cloud-user"),
-  cloudPlan: $("session-cloud-plan"),
+  cardShops: $("card-shops"),
+  shopsEmpty: $("shops-empty"),
+  shopList: $("shop-list"),
   cardCloudPlans: $("card-cloud-plans"),
   planList: $("plan-list"),
   billingHint: $("billing-hint"),
@@ -513,7 +546,7 @@ function paintPasswordCard(user) {
 
 function paintCloudPlaceholders() {
   if (els.cloudUser) els.cloudUser.textContent = "—";
-  if (els.cloudPlan) els.cloudPlan.textContent = "—";
+  if (els.cardShops) els.cardShops.hidden = true;
   if (els.cardCloudPlans) els.cardCloudPlans.hidden = true;
   if (els.planList) els.planList.innerHTML = "";
   if (els.billingStatus) els.billingStatus.textContent = "";
@@ -906,7 +939,7 @@ async function finishAgentGate(user, withAgent) {
   } catch (err) {
     console.warn("auto checkout:", err?.message || err);
     giveUpCheckoutMark(markedLine || line);
-    showError(T("acct_checkout_failed", "Checkout failed"));
+    showError(checkoutFailedText(err));
     setBusy(false);
   }
 }
@@ -928,7 +961,7 @@ async function autoCheckout(user, markedLine) {
     const cfgRes = await fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
       headers: { Authorization: `Bearer ${await user.getIdToken()}` },
     });
-    if (!cfgRes.ok) throw new Error(`Billing config HTTP ${cfgRes.status}`);
+    if (!cfgRes.ok) throw new CloudRefusal(await cfgRes.json().catch(() => ({})), cfgRes.status, "Billing config");
     const cfg = await cfgRes.json();
     if (!cfg.enabled) {
       giveUpCheckoutMark(line);
@@ -964,7 +997,7 @@ async function autoCheckout(user, markedLine) {
     // their language.
     console.warn("auto checkout:", err?.message || err);
     giveUpCheckoutMark(line);
-    showError(T("acct_checkout_failed", "Checkout failed"));
+    showError(checkoutFailedText(err));
     setBusy(false);
   }
 }
@@ -1129,7 +1162,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
     );
     // A shop id in a spelling that is not one is never sent (the cloud would
     // read it as a shop, the cart as none).
-    if (!payload) throw new Error("Checkout names a shop id that is not one");
+    if (!payload) throw new CloudRefusal({ error: "Checkout names a shop id that is not one", code: "invalid_books_id" }, 0, "Checkout");
     // What is being paid, as the shop's cart names it: offer, shop, and for
     // live cloud the quota and speed sent (a paid line leaves the cart only
     // as it was paid).
@@ -1157,7 +1190,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
     ]);
     const billingCfg = await cfgRes.json().catch(() => ({}));
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(body.error || `Checkout HTTP ${res.status}`);
+    if (!res.ok) throw new CloudRefusal(body, res.status, "Checkout");
     // Live cloud after standalone support: API already reduced price_inr_paise
     // to the remaining amount (full list minus unused support already paid).
     if (
@@ -1185,7 +1218,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
       const doneBody = await done.json().catch(() => ({}));
       if (!done.ok) {
         if (checkoutAnswerRefuses(done.status)) forgetCheckoutMark(paying);
-        throw new Error(doneBody.error || `Complete HTTP ${done.status}`);
+        throw new CloudRefusal(doneBody, done.status, "Complete");
       }
       forgetPaidCartLine(paying);
       forgetCheckoutMark(paying);
@@ -1210,7 +1243,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
   } catch (err) {
     console.warn("checkout:", err?.message || err);
     giveUpCheckoutMark(paying);
-    showError(T("acct_checkout_failed", "Checkout failed"));
+    showError(checkoutFailedText(err));
   } finally {
     setBusy(false);
   }
@@ -1236,7 +1269,40 @@ function providerName(id) {
   return { paddle: "Paddle", stripe: "Stripe", razorpay: "Razorpay" }[id] || id;
 }
 
-async function paintBillingPlans(user, idToken, currentPlanId) {
+/** "Your shops": every shop linked to this account, each with its own
+ * plan, and a way to buy or renew cloud for that shop. Each shop pays for
+ * itself, so the account has no plan of its own to show. */
+async function paintShops(idToken) {
+  if (!els.cardShops || !els.shopList) return;
+  const res = await fetch(`${CLOUD_API_BASE}/v1/sync/books`, {
+    headers: { Authorization: `Bearer ${idToken}` },
+  });
+  if (!res.ok) throw new CloudRefusal(await res.json().catch(() => ({})), res.status, "Shops");
+  const body = await res.json();
+  const rows = Array.isArray(body?.books) ? body.books.map(shopRowView).filter((r) => r.id) : [];
+  els.shopList.replaceChildren();
+  for (const row of rows) {
+    const line = document.createElement("div");
+    line.className = "plan-row";
+    const meta = document.createElement("div");
+    const name = document.createElement("strong");
+    // A shop's name is the owner's own text: only ever set as text.
+    name.textContent = row.name.key ? M(row.name.key, row.name.english, row.name.values) : row.name.text;
+    const plan = document.createElement("span");
+    plan.textContent = M(...row.plan);
+    meta.append(name, plan);
+    const buy = document.createElement("a");
+    buy.className = "btn btn-primary";
+    buy.href = `/shop?books=${encodeURIComponent(row.id)}`;
+    buy.textContent = T("acct_shop_buy", "Buy or renew cloud");
+    line.append(meta, buy);
+    els.shopList.appendChild(line);
+  }
+  if (els.shopsEmpty) els.shopsEmpty.hidden = rows.length > 0;
+  els.cardShops.hidden = false;
+}
+
+async function paintBillingPlans(user, idToken) {
   if (!els.cardCloudPlans || !els.planList) return;
   try {
     const [cfgRes, plansRes] = await Promise.all([
@@ -1342,38 +1408,16 @@ async function syncCloudAccount(user) {
     });
     if (!meRes.ok) {
       const body = await meRes.json().catch(() => ({}));
-      throw new Error(body.error || `Cloud HTTP ${meRes.status}`);
+      throw new CloudRefusal(body, meRes.status, "Cloud");
     }
     const me = await meRes.json();
     els.cloudUser.textContent = me.username || me.account_id || "—";
-    const subRes = await fetch(`${CLOUD_API_BASE}/v1/me/subscription`, {
-      headers: { Authorization: `Bearer ${idToken}` },
-    });
-    let currentPlanId = "free";
-    if (subRes.ok) {
-      const sub = await subRes.json();
-      currentPlanId = sub.plan_id || "free";
-      if (els.cloudPlan) {
-        let planName = sub.title || sub.plan_id || "—";
-        if (sub.plan_id === "live_cloud" && sub.quota_gb != null) {
-          planName = T("shop_live_line", "Live cloud · {gb} GB · {mbps} Mbps")
-            .replace("{gb}", String(sub.quota_gb))
-            .replace("{mbps}", String(sub.speed_mbps != null ? sub.speed_mbps : "—"));
-        }
-        els.cloudPlan.textContent = sub.ends_at
-          ? T("acct_plan_until", "{plan} · until {date}")
-              .replace("{plan}", planName)
-              .replace("{date}", String(sub.ends_at).slice(0, 10))
-          : planName;
-      }
-    } else if (els.cloudPlan) {
-      els.cloudPlan.textContent = T("plan_free_title", "Free forever");
-    }
-    await paintBillingPlans(user, idToken, currentPlanId);
+    await paintShops(idToken);
+    await paintBillingPlans(user, idToken);
     if (auto?.action === "start") await autoCheckout(user, auto.line);
   } catch (err) {
     if (els.cloudUser) els.cloudUser.textContent = T("acct_unavailable", "Unavailable");
-    if (els.cloudPlan) els.cloudPlan.textContent = "—";
+    if (els.cardShops) els.cardShops.hidden = true;
     if (els.cardCloudPlans) els.cardCloudPlans.hidden = true;
     // Soft-fail: Auth still works if the API host is down or CORS-blocked.
     console.warn("cloud sync:", err?.message || err);
@@ -1381,7 +1425,7 @@ async function syncCloudAccount(user) {
     // later by itself; the request stays, a reload asks again.
     if (auto?.action === "start") {
       if (judgeAutoCheckout(false).action === "failed") {
-        showError(T("acct_checkout_failed", "Checkout failed"));
+        showError(checkoutFailedText(err));
       }
       giveUpCheckoutMark(auto.line);
     }
