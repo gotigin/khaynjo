@@ -92,7 +92,20 @@ A device that dies takes on-device backups with it.
 
 | Version | Meaning |
 |--------:|---------|
-| **1** | First public Khaynjo books shape (restaurant / KOT / tables / books spine), shipped with product **1.0.0**. |
+| **1** | First public Khaynjo books shape (restaurant / KOT / tables / books spine), shipped with product **1.0.0** through **1.0.10**. |
+| **2** | `migrate_1_to_2`: the cloud `sync_inbox`. Not published yet: the first release with it must carry a new product version (rule 10). |
+
+**Proof on real books:** `tests/books_from_1_0_10.rs` opens
+`tests/fixtures/books-1.0.10.sqlite3.gz`, written by the 1.0.10 store itself
+(gotigin/kumkaj-monorepo `9734ac3`, the commit that set 1.0.10 / Play
+`version_code` 8; the generator is `tests/fixtures/make_books_1_0_10.rs`).
+It checks the pre-migrate snapshot (one, still schema 1, passes the restore
+checks), every sale with its lines, total and void / refund state, staff PINs,
+a credit balance, the reports, and that the shop keeps trading: a table left
+open under 1.0.10 is paid with the next invoice number, a dish picked and not
+sent goes to the kitchen once and is paid, the credit is settled, the day
+closes, and opening again upgrades and snapshots nothing more. Do not
+regenerate the fixture with a newer build: its worth is that 1.0.10 wrote it.
 
 Release index: [`RELEASE_1_0_0.md`](RELEASE_1_0_0.md). Publish: [`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md), [`PUBLISH_WINDOWS_STORE.md`](PUBLISH_WINDOWS_STORE.md), [`PUBLISH_AUR.md`](PUBLISH_AUR.md).
 
