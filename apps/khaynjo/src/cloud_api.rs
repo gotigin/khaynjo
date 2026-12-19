@@ -526,6 +526,13 @@ pub fn sync_pull_events(
     )
 }
 
+/// This shop's state at the cloud: its plan (`entitlement`, `null` when
+/// nothing was bought for it). Read for the plan line under the account in
+/// Settings → Khaynjo account (`cloud_sync::plan_line`).
+pub fn sync_status(id_token: &str, books_id: &str) -> Result<crate::cloud_sync::ShopStatus, CloudError> {
+    bearer_get(&format!("/v1/sync/books/{books_id}/status"), id_token)
+}
+
 /// Intentional Backup policy 3 only — destroy this books_id diary on the hub.
 pub fn sync_destroy_book(id_token: &str, books_id: &str) -> Result<serde_json::Value, CloudError> {
     bearer_delete_json(&format!("/v1/sync/books/{books_id}"), id_token)

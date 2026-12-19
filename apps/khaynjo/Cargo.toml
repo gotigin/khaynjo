@@ -63,10 +63,10 @@ flate2 = "1"
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
 
-# Desktop-only: neither crate builds for Android. There the clipboard goes
-# through `Cx::copy_to_clipboard` and files through Makepad's own picker.
+# Desktop-only: arboard does not build for Android. There the clipboard goes
+# through `Cx::copy_to_clipboard`. Files go through Makepad's own picker on
+# every OS.
 [target.'cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))'.dependencies]
-rfd = "0.15"
 arboard = "3"
 
 # The Windows API, called directly (print_win.rs): the standard way to

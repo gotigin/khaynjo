@@ -1825,14 +1825,21 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 .map(|s| {
                     // The account line, then what the last sync round of
                     // these books found (a toast goes; this stays).
-                    let line = s.cloud_link_line();
-                    match cloud_sync_line_for(s.db_path()) {
-                        // `\n\n`: a lone `\n` is a space in a WrapLabel (DEV.md §18).
-                        Some(sync) if !line.is_empty() => {
-                            format!("{line}\n\n{}", shown_cloud_sync_line(&st.locale.language, &sync))
-                        }
-                        _ => line,
+                    let mut line = s.cloud_link_line();
+                    if line.is_empty() {
+                        return line;
                     }
+                    // `\n\n`: a lone `\n` is a space in a WrapLabel (DEV.md §18).
+                    // Whether this shop is paid, and until when (W6).
+                    if let Some(plan) = cloud_plan_line_for(s.db_path()) {
+                        line.push_str("\n\n");
+                        line.push_str(&locale::shown_message(&st.locale.language, &plan).text);
+                    }
+                    if let Some(sync) = cloud_sync_line_for(s.db_path()) {
+                        line.push_str("\n\n");
+                        line.push_str(&shown_cloud_sync_line(&st.locale.language, &sync));
+                    }
+                    line
                 })
                 .unwrap_or_default();
             (

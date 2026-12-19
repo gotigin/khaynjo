@@ -305,6 +305,61 @@ fn remember_cloud_sync_line(path: &Path, what: String) {
     makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
 }
 
+/// Whether the shop's cloud is paid and until when (`cloud_sync::plan_line`),
+/// with when it was read: Settings → Khaynjo account shows it above the sync
+/// line. Read from the cloud at most hourly, after a round that synced.
+type PlanLineSlot = Mutex<Option<(PathBuf, Option<String>, std::time::Instant)>>;
+
+fn cloud_plan_line() -> &'static PlanLineSlot {
+    static LINE: OnceLock<PlanLineSlot> = OnceLock::new();
+    LINE.get_or_init(|| Mutex::new(None))
+}
+
+const CLOUD_PLAN_READ_SECS: u64 = 3600;
+
+/// After a round that synced: read this shop's plan when it was not read in
+/// the last hour (or was read for another shop). A failed read keeps what
+/// was there; it is not a sync failure.
+fn refresh_cloud_plan_line(path: &Path, store: &Store, id_token: &str) {
+    let fresh = cloud_plan_line()
+        .lock()
+        .unwrap()
+        .as_ref()
+        .is_some_and(|(p, _, at)| p == path && at.elapsed() < Duration::from_secs(CLOUD_PLAN_READ_SECS));
+    if fresh {
+        return;
+    }
+    let Ok(books_id) = store.books_id() else { return };
+    match cloud_api::sync_status(id_token, &books_id) {
+        Ok(status) => {
+            let line = cloud_sync::plan_line(status.entitlement.as_ref());
+            *cloud_plan_line().lock().unwrap() = Some((path.to_path_buf(), line, std::time::Instant::now()));
+            CLOUD_SYNC_LINE_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+        }
+        Err(e) => crate::diag::info(crate::diag::Cat::Sync, "cloud_plan_read", format!("{} {}", e.http, e.code)),
+    }
+}
+
+/// Forget the plan line of the books at `path` (signed out, or the cloud
+/// no longer syncs it: the round's own line says why).
+fn forget_cloud_plan_line(path: &Path) {
+    let mut line = cloud_plan_line().lock().unwrap();
+    if line.as_ref().is_some_and(|(p, _, _)| p == path) {
+        *line = None;
+    }
+}
+
+/// The plan line for the books at `path`, if one was read for them.
+fn cloud_plan_line_for(path: &Path) -> Option<String> {
+    cloud_plan_line()
+        .lock()
+        .unwrap()
+        .as_ref()
+        .filter(|(p, _, _)| p == path)
+        .and_then(|(_, line, _)| line.clone())
+}
+
 /// Did the loop write a new line since the UI last asked? UI thread only.
 fn cloud_sync_line_moved() -> bool {
     static SEEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -402,6 +457,8 @@ fn stop_cloud_sync_for(books: &Path) {
     if line.as_ref().is_some_and(|(path, _)| path == books) {
         *line = None;
     }
+    drop(line);
+    forget_cloud_plan_line(books);
 }
 
 /// After a books switch / Remove: workers must not keep opening the previous
@@ -503,6 +560,11 @@ fn run_cloud_sync_round(path: &Path) -> Result<bool, String> {
         Some(why) => why.clone(),
         None => cloud_sync::SyncStatusView::from_store(&store)?.note,
     };
+    if ask_again_later {
+        forget_cloud_plan_line(path);
+    } else {
+        refresh_cloud_plan_line(path, &store, &session.id_token);
+    }
     remember_cloud_sync_line(path, state.clone());
     let msg = if let Some(reason) = report.blocked_reason {
         Some(reason)

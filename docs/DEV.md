@@ -1616,9 +1616,9 @@ into `item_images` as `custom:…`; Clients pull missing photos over LAN
 lands, or when the Server itself has no file for the key. How to add a
 client template: `apps/khaynjo/assets/templates/README.md`.
 
-`arboard` and `rfd` are desktop-only dependencies — neither compiles for
-Android, and `arboard` being unconditional used to break the Android build
-outright.
+`arboard` is a desktop-only dependency — it does not compile for Android,
+and being unconditional it used to break the Android build outright. (`rfd`
+was dropped 2026-12-19: nothing used it; files go through Makepad's picker.)
 
 ## First-run unlock
 

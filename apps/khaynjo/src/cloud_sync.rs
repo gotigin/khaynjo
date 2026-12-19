@@ -341,6 +341,54 @@ pub fn changes_held_message(n: i64) -> String {
     format!("{n} change(s) could not be backed up: Khaynjo Cloud set them aside. They stay on this device; newer changes back up as usual.")
 }
 
+/// `GET /v1/sync/books/{id}/status`, the part the till shows.
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct ShopStatus {
+    #[serde(default)]
+    pub entitlement: Option<ShopEntitlement>,
+}
+
+/// What was bought for this shop (the cloud's `entitlement` object).
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct ShopEntitlement {
+    #[serde(default)]
+    pub includes_live_cloud: bool,
+    /// `live`, `grace`, `retrieve_only` or `ended`.
+    #[serde(default)]
+    pub state: String,
+    #[serde(default)]
+    pub ends_at: Option<String>,
+    #[serde(default)]
+    pub quota_gb: Option<i32>,
+    #[serde(default)]
+    pub speed_mbps: Option<f64>,
+}
+
+/// The line that says whether this shop's cloud is paid, and until when
+/// (`msg_cloud_plan_*`). `None` when there is nothing to add: no live cloud
+/// on the shop, its retrieve window or its end. The round's own refusal line
+/// says those (`NotEntitled::note`).
+pub fn plan_line(ent: Option<&ShopEntitlement>) -> Option<String> {
+    let ent = ent.filter(|e| e.includes_live_cloud)?;
+    let plan = match (ent.quota_gb, ent.speed_mbps) {
+        (Some(gb), Some(mbps)) => format!("Live cloud · {gb} GB · {mbps} Mbps"),
+        _ => "Live cloud".to_string(),
+    };
+    let date = ent
+        .ends_at
+        .as_deref()
+        .and_then(|t| chrono::DateTime::parse_from_rfc3339(t).ok())
+        .map(|t| t.with_timezone(&chrono::Local).format("%Y-%m-%d").to_string());
+    match (ent.state.as_str(), date) {
+        ("live", Some(date)) => Some(format!("This shop's cloud plan: {plan}, paid until {date}.")),
+        ("live", None) => Some(format!("This shop's cloud plan: {plan}.")),
+        ("grace", Some(date)) => Some(format!(
+            "This shop's cloud plan ended on {date}. It still backs up for a short time; renew it from Cloud shop."
+        )),
+        _ => None,
+    }
+}
+
 /// The message while a "Delete cloud too" wipe waits for the cloud
 /// (`msg_cloud_delete_pending`).
 pub fn cloud_delete_pending_message(why: &str) -> String {
@@ -997,5 +1045,86 @@ mod local_cloud_tests {
         bilateral_catch_up(&store, &token, true, false).expect("a later round");
         assert_eq!(store.today_totals().unwrap().sale_count, 0, "the cleared sale came back");
         let _ = std::fs::remove_file(path);
+    }
+}
+
+#[cfg(test)]
+mod plan_line_tests {
+    use super::*;
+
+    fn ent(state: &str, ends_at: Option<&str>) -> ShopEntitlement {
+        ShopEntitlement {
+            includes_live_cloud: true,
+            state: state.into(),
+            ends_at: ends_at.map(str::to_string),
+            quota_gb: Some(20),
+            speed_mbps: Some(2.5),
+        }
+    }
+
+    /// W6: the till says whether its shop is paid, until when, and reads it
+    /// in the person's language.
+    #[test]
+    fn the_plan_line_says_whether_this_shop_is_paid_and_until_when() {
+        let noon = "2027-03-01T12:00:00Z";
+        let day = chrono::DateTime::parse_from_rfc3339(noon)
+            .unwrap()
+            .with_timezone(&chrono::Local)
+            .format("%Y-%m-%d")
+            .to_string();
+        assert_eq!(
+            plan_line(Some(&ent("live", Some(noon)))).unwrap(),
+            format!("This shop's cloud plan: Live cloud · 20 GB · 2.5 Mbps, paid until {day}.")
+        );
+        assert_eq!(
+            plan_line(Some(&ent("live", None))).unwrap(),
+            "This shop's cloud plan: Live cloud · 20 GB · 2.5 Mbps."
+        );
+        assert!(plan_line(Some(&ent("grace", Some(noon)))).unwrap().starts_with(&format!(
+            "This shop's cloud plan ended on {day}. It still backs up"
+        )));
+        for quiet in ["retrieve_only", "ended"] {
+            assert_eq!(plan_line(Some(&ent(quiet, Some(noon)))), None, "{quiet}: the round's refusal says it");
+        }
+        assert_eq!(plan_line(None), None, "nothing bought");
+        let support = ShopEntitlement { includes_live_cloud: false, ..ent("live", Some(noon)) };
+        assert_eq!(plan_line(Some(&support)), None, "no live cloud on it");
+        let no_size = ShopEntitlement { quota_gb: None, ..ent("live", None) };
+        assert_eq!(plan_line(Some(&no_size)).unwrap(), "This shop's cloud plan: Live cloud.");
+
+        // In Hindi, the plan inside the line too.
+        let line = plan_line(Some(&ent("live", Some(noon)))).unwrap();
+        let shown = crate::locale::shown_message("hi", &line);
+        let plan_hi = crate::locale::t("hi", "msg_cloud_plan_live_size")
+            .replace("{gb}", "20")
+            .replace("{mbps}", "2.5");
+        assert_eq!(
+            shown.text,
+            crate::locale::t("hi", "msg_cloud_plan_paid_until")
+                .replace("{plan}", &plan_hi)
+                .replace("{date}", &day)
+        );
+    }
+
+    /// The lines a sync round leaves in Settings read in the person's
+    /// language, not English (L6).
+    #[test]
+    fn the_sync_lines_read_in_the_persons_language() {
+        for english in [
+            NotEntitled::NoPlan.note().to_string(),
+            NotEntitled::Ended.note().to_string(),
+            NotEntitled::SupportOnly.note().to_string(),
+            NotEntitled::RetrieveOnly.note().to_string(),
+            "Caught up with cloud.".to_string(),
+            "Sync in progress…".to_string(),
+            "Sync paused after wipe — Restore or Start fresh in Backup.".to_string(),
+            "3 changes not yet backed up.".to_string(),
+            "4 cloud changes waiting to apply.".to_string(),
+            "3 unsent locally, 4 waiting to apply from cloud.".to_string(),
+            "Cloud sync: sent 3 · received 4 · Caught up with cloud.".to_string(),
+        ] {
+            let shown = crate::locale::shown_message("hi", &english);
+            assert_ne!(shown.text, english, "still English in Hindi: {english}");
+        }
     }
 }
