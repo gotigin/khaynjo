@@ -302,6 +302,28 @@ impl StaffRole {
         matches!(self, Self::Admin)
     }
 
+    pub const ALL: [StaffRole; 6] = [
+        Self::Owner,
+        Self::Admin,
+        Self::Manager,
+        Self::Cashier,
+        Self::Waiter,
+        Self::Kitchen,
+    ];
+
+    /// The pack key of [`Self::default_title`]: a built-in role reads in
+    /// the person's language.
+    pub fn title_key(self) -> &'static str {
+        match self {
+            Self::Owner => "owner",
+            Self::Admin => "role_admin",
+            Self::Manager => "role_manager",
+            Self::Cashier => "role_cashier",
+            Self::Waiter => "role_waiter",
+            Self::Kitchen => "role_kitchen",
+        }
+    }
+
     /// Default label when `role_title` is empty.
     pub fn default_title(self) -> &'static str {
         match self {
@@ -1102,6 +1124,44 @@ impl StaffMember {
         }
     }
 
+    /// The role as the person sees it in `lang`: a built-in role (Owner,
+    /// Cashier…) in their language, a job title the shop typed ("Head
+    /// Chef", "मुख्य रसोइया") exactly as typed, in whatever language it was
+    /// typed.
+    pub fn role_in(&self, lang: &str) -> String {
+        let typed = self.role_title.trim();
+        if self.is_owner() || typed.is_empty() || typed == self.role.default_title() {
+            let key = if self.is_owner() { StaffRole::Owner.title_key() } else { self.role.title_key() };
+            crate::locale::t(lang, key)
+        } else {
+            typed.to_string()
+        }
+    }
+
+    /// [`Self::lock_label`] as the person sees it in `lang` (screens, pickers,
+    /// status lines). The books keep [`Self::lock_label`] in English as who
+    /// did what; a picker reads typed text against both
+    /// ([`Self::answers_to_label`]).
+    pub fn lock_label_in(&self, lang: &str) -> String {
+        self.label_with_role(&self.role_in(lang))
+    }
+
+    /// True when `typed` is this person's label, in English or in `lang`.
+    pub fn answers_to_label(&self, typed: &str, lang: &str, ignore_case: bool) -> bool {
+        let same = |label: String| if ignore_case { label.eq_ignore_ascii_case(typed) } else { label == typed };
+        same(self.lock_label()) || same(self.lock_label_in(lang))
+    }
+
+    fn label_with_role(&self, role: &str) -> String {
+        let who = format!("{} ({})", self.name.trim(), role);
+        let login = self.login_id.trim();
+        if login.is_empty() {
+            who
+        } else {
+            format!("{who} · {login}")
+        }
+    }
+
     /// Lock / Team / suggest line: same shape for every person —
     /// `Name (role) · username` when a username is set. Uniqueness among
     /// people is the username (`login_id`), not a short UUID.
@@ -1111,13 +1171,7 @@ impl StaffMember {
         } else {
             self.display_role()
         };
-        let who = format!("{} ({})", self.name.trim(), role);
-        let login = self.login_id.trim();
-        if login.is_empty() {
-            who
-        } else {
-            format!("{who} · {login}")
-        }
+        self.label_with_role(&role)
     }
 
     pub fn effective_features(&self) -> StaffFeatures {

@@ -29,14 +29,14 @@ impl App {
         if let Some(m) = st
             .staff
             .iter()
-            .find(|s| s.active && s.lock_label() == raw)
+            .find(|s| s.active && s.answers_to_label(raw, &st.locale.language, false))
         {
             return Ok(m.clone());
         }
         let by_label: Vec<_> = st
             .staff
             .iter()
-            .filter(|s| s.active && s.lock_label().eq_ignore_ascii_case(raw))
+            .filter(|s| s.active && s.answers_to_label(raw, &st.locale.language, true))
             .cloned()
             .collect();
         if by_label.len() == 1 {
@@ -63,6 +63,7 @@ impl App {
             .filter(|s| {
                 s.active
                     && (s.lock_label().to_lowercase().contains(&lower)
+                        || s.lock_label_in(&st.locale.language).to_lowercase().contains(&lower)
                         || s.name.to_lowercase().contains(&lower)
                         || (!s.login_id.is_empty()
                             && s.login_id.to_lowercase().contains(&lower)))
@@ -1932,7 +1933,7 @@ impl App {
                 st.lock_as_owner = true;
                 st.failed_unlocks = 0;
                 st.screen = unlocked_home_from(&mut st);
-                st.status = format!("New Owner PIN set — welcome back, {}", member.lock_label());
+                st.status = format!("New Owner PIN set — welcome back, {}", member.lock_label_in(&st.locale.language));
                 Ok(held)
             })();
             match result {
@@ -2153,15 +2154,15 @@ impl App {
                         st.nav_forward.clear();
                         st.nav_back.push(Screen::DeviceSetup);
                         st.screen = Screen::Onboard;
-                        st.status = format!("Welcome, {} — finish shop setup", member.lock_label());
+                        st.status = format!("Welcome, {} — finish shop setup", member.lock_label_in(&st.locale.language));
                     } else {
                         // Main till is a visit root — no Back into setup.
                         st.nav_back.clear();
                         st.nav_forward.clear();
                         st.screen = unlocked_home_from(&mut st);
                         st.status = match &note {
-                            Some(note) => format!("Welcome, {} · {note}", member.lock_label()),
-                            None => format!("Welcome, {}", member.lock_label()),
+                            Some(note) => format!("Welcome, {} · {note}", member.lock_label_in(&st.locale.language)),
+                            None => format!("Welcome, {}", member.lock_label_in(&st.locale.language)),
                         };
                     }
                     if st.device_role == DeviceRole::Client
@@ -2209,7 +2210,7 @@ impl App {
                                 .lock_staff_id
                                 .as_ref()
                                 .and_then(|id| st.staff.iter().find(|s| &s.id == id))
-                                .map(|s| s.lock_label())
+                                .map(|s| s.lock_label_in(&st.locale.language))
                                 .unwrap_or_else(|| "selected staff".into());
                             format!("Wrong PIN for {who} — {left} tries left")
                         })
@@ -2273,7 +2274,7 @@ impl App {
             } else {
                 unlocked_home_from(&mut st)
             };
-            st.status = format!("Welcome, {}", member.lock_label());
+            st.status = format!("Welcome, {}", member.lock_label_in(&st.locale.language));
             let _ = st.reload_all();
             if st.screen == Screen::Books {
                 let _ = st.refresh_books_overview();
@@ -2472,7 +2473,7 @@ impl App {
                     unlocked_home_from(&mut st)
                 };
                 // Tip-off safe: looks like a normal welcome.
-                st.status = format!("Welcome, {}", owner.lock_label());
+                st.status = format!("Welcome, {}", owner.lock_label_in(&st.locale.language));
                 let _ = st.reload_all();
                 Ok(())
             };
@@ -2887,7 +2888,7 @@ impl App {
                 .staff
                 .iter()
                 .filter(|s| !s.is_owner())
-                .map(|s| (s.id.clone(), s.lock_label()))
+                .map(|s| (s.id.clone(), s.lock_label_in(&st.locale.language)))
                 .collect();
             (staff, st.lock_staff_id.clone())
         };

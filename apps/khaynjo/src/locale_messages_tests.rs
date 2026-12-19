@@ -689,6 +689,47 @@ fn every_reports_line_reads_in_the_persons_language() {
     let _ = std::fs::remove_file(path);
 }
 
+/// A person's label reads its built-in role in the person's language and
+/// keeps a job title the shop typed, in whatever language it was typed.
+/// The books keep the English label as who did what; a picker still finds
+/// the person by either.
+#[test]
+fn a_staff_label_reads_its_built_in_role_in_the_persons_language() {
+    use crate::domain::{StaffFeatures, StaffMember, StaffRole};
+    let member = |name: &str, role: StaffRole| StaffMember {
+        id: name.into(),
+        name: name.into(),
+        role_title: String::new(),
+        role,
+        pin_hash: String::new(),
+        active: true,
+        login_id: String::new(),
+        password_hash: String::new(),
+        features: StaffFeatures::for_role(role),
+    };
+    let mut cashier = member("Asha", StaffRole::Cashier);
+    cashier.login_id = "asha".into();
+    assert_eq!(cashier.lock_label(), "Asha (Cashier) · asha");
+    let hindi = cashier.lock_label_in("hi");
+    assert_eq!(hindi, format!("Asha ({}) · asha", t("hi", "role_cashier")));
+    assert_ne!(hindi, cashier.lock_label());
+    assert!(cashier.answers_to_label(&hindi, "hi", false));
+    assert!(cashier.answers_to_label("asha (cashier) · asha", "hi", true));
+    // A typed job title is the shop's own word, in any language.
+    for typed in ["Head Chef", "मुख्य रसोइया"] {
+        cashier.role_title = typed.into();
+        assert_eq!(cashier.lock_label_in("hi"), format!("Asha ({typed}) · asha"));
+        assert_eq!(cashier.lock_label_in("ta"), format!("Asha ({typed}) · asha"));
+    }
+    let owner = member("Jahir", StaffRole::Owner);
+    assert_eq!(owner.lock_label_in("hi"), format!("Jahir ({})", t("hi", "owner")));
+    // Who sold on the Close day card, as the books wrote it.
+    let row = "Asha (Cashier) · 1 bill · ₹200.00";
+    let shown = report_sub_row("hi", "By staff", row);
+    assert!(shown.starts_with(&format!("Asha ({})", t("hi", "role_cashier"))), "{shown}");
+    assert_eq!(report_sub_row("hi", "By staff", "Asha (Head Chef) · 1 bill · ₹200.00").split(" · ").next(), Some("Asha (Head Chef)"));
+}
+
 /// A row's name in the person's language keeps the shop's own words (its
 /// word for credit, its tax, its name, the day); anything that is not a
 /// Close day row's name stays as written — a dish called "Cash" is a dish.

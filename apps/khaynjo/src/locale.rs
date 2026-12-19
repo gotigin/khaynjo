@@ -3456,6 +3456,7 @@ pub fn report_sub_row(lang: &str, section: &str, row: &str) -> String {
     static COUNTS: std::sync::OnceLock<Vec<Pattern>> = std::sync::OnceLock::new();
     let counts = COUNTS.get_or_init(|| ["dc_bills", "dc_one_bill"].iter().map(|key| pattern(key, &en(key))).collect());
     let by_type = section == en("dc_by_order_type");
+    let by_staff = section == en("dc_by_staff");
     row.split(" · ")
         .enumerate()
         .map(|(i, part)| {
@@ -3464,6 +3465,16 @@ pub fn report_sub_row(lang: &str, section: &str, row: &str) -> String {
                 && let Some(key) = ORDER_TYPES.iter().find(|key| en(key) == part)
             {
                 return t(lang, key);
+            }
+            // Who sold, "Name (Cashier)" as the books recorded it: a built-in
+            // role reads in the person's language; a job title the shop
+            // typed stays as typed.
+            if i == 0 && by_staff {
+                for role in crate::domain::StaffRole::ALL {
+                    if let Some(name) = part.strip_suffix(&format!(" ({})", role.default_title())) {
+                        return format!("{name} ({})", t(lang, role.title_key()));
+                    }
+                }
             }
             match best_match(counts, part) {
                 Some((found, values)) => {

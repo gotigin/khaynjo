@@ -1680,7 +1680,7 @@ impl AppState {
                     } else {
                         format!("{} · {login}", m.name)
                     };
-                    SuggestRow::new(m.lock_label(), sub)
+                    SuggestRow::new(m.lock_label_in(&self.locale.language), sub)
                 })
                 .collect(),
             // System printers found on this device (network address is typed).
@@ -1805,7 +1805,7 @@ impl AppState {
                     self.staff
                         .iter()
                         .filter(|m| m.active)
-                        .map(|m| SuggestRow::new(m.name.clone(), m.lock_label())),
+                        .map(|m| SuggestRow::new(m.name.clone(), m.lock_label_in(&self.locale.language))),
                 );
                 rows
             }
@@ -1841,7 +1841,7 @@ impl AppState {
                 .staff
                 .iter()
                 .filter(|m| m.active)
-                .map(|m| SuggestRow::new(m.name.clone(), m.lock_label()))
+                .map(|m| SuggestRow::new(m.name.clone(), m.lock_label_in(&self.locale.language)))
                 .collect(),
             SuggestField::BulkCat => self
                 .categories
