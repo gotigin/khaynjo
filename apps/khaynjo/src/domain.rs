@@ -3282,7 +3282,17 @@ impl Cart {
             return Err("Sale total cannot be negative".into());
         }
         let rounding = total.saturating_sub(lines_total);
-        let lines: Vec<SaleLine> = self.lines.iter().map(|l| sale_line_from_cart(l, l.is_sent())).collect();
+        // A table's bill names the order line each dish is, so the books can
+        // tell a bill that is still the table's order from one another till
+        // has moved on from (`Store::check_table_bill`).
+        let lines: Vec<SaleLine> = self
+            .lines
+            .iter()
+            .map(|l| SaleLine {
+                running_line_id: l.running_line_id.clone(),
+                ..sale_line_from_cart(l, l.is_sent())
+            })
+            .collect();
         // The bill discount comes off each line in proportion, so tax (by
         // line) is on what is really charged; the last charged line takes
         // the rounding remainder so the lines still add up exactly.
@@ -3381,6 +3391,9 @@ pub struct SaleLine {
     /// dish a second time. Empty for a dish not on a table's order yet, and
     /// on a ticket that has not caught up with its picks (an extra till
     /// whose pick is still on its way back): Send finds those by their dish.
+    /// On a table's bill it names the line each dish bills, so payment can
+    /// refuse a bill the order has moved on from (`Store::check_table_bill`);
+    /// never stored with the sale.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub running_line_id: String,
 }

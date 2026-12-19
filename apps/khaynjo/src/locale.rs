@@ -2070,6 +2070,7 @@ fn en(key: &str) -> String {
         "msg_several_items_called" => "More than one item is called \"{name}\" — pick it from the list.",
         "msg_pick_item_first" => "Pick an item first",
         "msg_item_no_longer_on_order" => "That item is no longer on the order",
+        "msg_table_order_changed" => "This table's order has changed — check it, then Take payment",
         "msg_no_table_named" => "No table named \"{name}\"",
         "msg_cancelled_no_slip" => "{item} cancelled — on the Kitchen screen; KOT auto-print is off, so no cancel slip",
         "msg_cancelled_slip" => "{item} cancelled — the kitchen gets a cancel slip",

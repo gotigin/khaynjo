@@ -9273,6 +9273,10 @@ impl Store {
             None
         };
         draft.assert_balanced()?;
+        // Paying closes the table's whole order: the bill must be that order.
+        if let Some(tid) = table_id.filter(|t| !t.trim().is_empty()) {
+            self.check_table_bill(tid, draft)?;
+        }
         if draft.total_paise == 0 && !self.allow_zero_sales()? {
             return Err("Zero-value sales are turned off in Settings".into());
         }

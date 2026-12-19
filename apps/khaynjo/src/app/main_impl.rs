@@ -867,10 +867,10 @@ impl App {
                         // An extra till may have written this table. Reload
                         // the open Order ticket; keep_ticket_writing keeps a
                         // note or options still being typed.
-                        if st.screen == Screen::Pos {
-                            if let Some(tid) = st.selected_table_id.clone() {
-                                let _ = st.load_table_cart(&tid);
-                            }
+                        if st.screen == Screen::Pos
+                            && let Some(tid) = st.selected_table_id.clone()
+                        {
+                            let _ = st.load_table_cart(&tid);
                         }
                     }
                     host

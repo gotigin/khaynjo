@@ -1814,6 +1814,9 @@ impl MatchEvent for App {
                 }
                 let mut draft = st.cart.to_sale_draft()?;
                 draft.money_lane = st.money_lane;
+                // Another till may have changed this table since the ticket
+                // reloaded: then it reloads and nothing is charged.
+                st.check_table_bill(&draft)?;
                 let charged = {
                     let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     store.preview_sale_total(&draft)?
