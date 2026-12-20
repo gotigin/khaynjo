@@ -536,7 +536,7 @@
      @Override
      public void onWindowFocusChanged(boolean hasFocus) {
          super.onWindowFocusChanged(hasFocus);
-@@ -1685,15 +1763,30 @@
+@@ -1685,15 +1763,36 @@
      // applyFullScreen(), because the legacy (pre-API-30) fullscreen path
      // rewrites the whole systemUiVisibility bitmask and would otherwise drop
      // the light-status/navigation-bar bits.
@@ -561,13 +561,19 @@
          if (Build.VERSION.SDK_INT >= 30) {
 +            // Force system bars visible (never sticky-immersive hide).
 +            window.setDecorFitsSystemWindows(true);
++            // onCreate calls this before setContentView, when the window has
++            // no DecorView yet. Some Android 15 builds (vivo V2311) then throw
++            // a NullPointerException inside getInsetsController() instead of
++            // returning null, and the app closes on launch. getDecorView()
++            // creates the decor first, so the controller is always there.
++            window.getDecorView();
              WindowInsetsController controller = window.getInsetsController();
              if (controller != null) {
 +                controller.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
                  int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                      | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                  controller.setSystemBarsAppearance(mSystemBarDarkIcons ? mask : 0, mask);
-@@ -1702,11 +1795,11 @@
+@@ -1702,11 +1801,11 @@
              View decorView = window.getDecorView();
              int lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
                  | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
@@ -582,7 +588,7 @@
              }
              decorView.setSystemUiVisibility(flags);
          }
-@@ -1880,6 +1973,12 @@
+@@ -1880,6 +1979,12 @@
          if (mSurfaceCoverOverlay == null || mSurfaceSnapshotOverlay == null) {
              return;
          }
@@ -595,7 +601,7 @@
  
          boolean wasRecoveryOverlayVisible = mSurfaceRecoveryOverlayVisible;
          if (visible && !hasRecoverySnapshotAvailable()) {
-@@ -1920,6 +2019,7 @@
+@@ -1920,6 +2025,7 @@
              return;
          }
  
@@ -603,7 +609,7 @@
          if (mSurfaceCoverOverlay.getVisibility() != View.VISIBLE
              && mSurfaceSnapshotOverlay.getVisibility() != View.VISIBLE) {
              mSurfaceCoverOverlay.setAlpha(1.0f);
-@@ -1991,68 +2091,81 @@
+@@ -1991,68 +2097,81 @@
  
      public void requestSurfaceSnapshotRefresh() {
          if (Looper.myLooper() == Looper.getMainLooper()) {
@@ -729,7 +735,7 @@
          if (view != null) {
              view.requestLayout();
          }
-@@ -2170,7 +2283,20 @@
+@@ -2170,7 +2289,20 @@
                      // constructor, which is not guaranteed.
                      view.requestFocus();
                      InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -751,7 +757,7 @@
                  } else {
                      // Hiding the IME via the legacy InputMethodManager
                      // .hideSoftInputFromWindow() is unreliable on modern Android:
-@@ -2217,7 +2343,7 @@
+@@ -2217,7 +2349,7 @@
          });
      }
  
@@ -760,7 +766,7 @@
      // Inserted before copyToClipboard by scripts/apply-android-activity-bridge.sh.
      public void shareText(final String text) {
          final String body = text == null ? "" : text;
-@@ -3007,21 +3133,27 @@
+@@ -3007,21 +3139,27 @@
          return applicationInfo.icon;
      }
  
@@ -794,7 +800,7 @@
  
                  // Start ActionMode with our callback
                  // Use TYPE_FLOATING (API 23+) to show near finger, falls back to primary for older versions
-@@ -3130,8 +3262,8 @@
+@@ -3130,8 +3268,8 @@
          MenuItem pasteItem = menu.findItem(android.R.id.paste);
  
          if (copyItem != null) copyItem.setVisible(hasSelection);
@@ -805,7 +811,7 @@
  
          return true;
      }
-@@ -3164,8 +3296,12 @@
+@@ -3164,8 +3302,12 @@
      }
  
      private void onDestroyActionModeInternal(ActionMode mode) {
@@ -820,7 +826,7 @@
      }
  
      private View.OnTouchListener createSelectionHandleDragListener(final int handleKind) {
-@@ -3475,12 +3611,14 @@
+@@ -3475,12 +3617,14 @@
                      MakepadNative.onLocationError(2, "no location service");
                      return;
                  }
