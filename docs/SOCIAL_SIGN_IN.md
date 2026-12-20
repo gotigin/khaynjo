@@ -11,8 +11,9 @@ Firebase project: `khaynjo-2b2a2`. Work in this order (least effort first).
 ## Where the values go
 
 - Client ids and switches: `apps/khaynjo/env/production.env` (in git).
-- Client secrets: `apps/khaynjo/env/production.local.env` on the machine that
-  builds the release packages. Git ignores it. The repo is public, and Google
+- Google: the downloaded client JSON at `local/khaynjo-desktop-client-secret.json`
+  (repo root), on the machine that builds the release packages.
+- Other client secrets: `apps/khaynjo/env/production.local.env` on that machine. Git ignores it. The repo is public, and Google
   and GitHub revoke secrets they find in public code. The build reads this
   file after `production.env`.
 
@@ -42,12 +43,12 @@ whom the token was issued to). That app's client id is
 1. Open <https://console.cloud.google.com/auth/clients?project=khaynjo-2b2a2>.
 2. Create client → Application type **Desktop app** → Name `Khaynjo app` →
    Create.
-3. Copy the **Client ID** and the **Client secret** now. Google may show the
-   secret only once; use Download JSON if offered.
-4. There are no redirect addresses to fill in: a Desktop client accepts
+3. Download the client's JSON right away, because Google may show the secret
+   only once. Save it as `local/khaynjo-desktop-client-secret.json` at the
+   repo root. Git ignores `local/`, and release builds read the client ID and
+   secret from that file. Nothing goes in `production.env`.
+4. You don't need to fill in any redirect addresses: a Desktop client accepts
    `http://127.0.0.1` on any port.
-5. `production.env`: `KHAYNJO_OAUTH_GOOGLE_CLIENT_ID=<client id>`.
-   `production.local.env`: `KHAYNJO_OAUTH_GOOGLE_CLIENT_SECRET=<secret>`.
 
 Firebase takes ID tokens from any client in its own project, so there is no
 Firebase step. The consent screen is the one the website already uses. Its

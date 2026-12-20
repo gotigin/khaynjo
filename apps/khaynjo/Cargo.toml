@@ -58,6 +58,7 @@ ab_glyph_rasterizer = { version = "0.1.8", path = "../../vendor/makepad/libs/ab_
 # build.rs deflates translations/<code>.tsv into the binary (bake_translations).
 [build-dependencies]
 flate2 = "1"
+serde_json = "1"
 
 # Free disk space for the owner's backup warning (statvfs).
 [target.'cfg(unix)'.dependencies]

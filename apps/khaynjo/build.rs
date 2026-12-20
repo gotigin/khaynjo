@@ -1,5 +1,7 @@
 //! Bake `env/development.env` or `env/production.env` (under this crate) into the binary,
-//! then `env/<env>.local.env` if present (git-ignored: values kept off the public repo).
+//! then `env/<env>.local.env` if present (git-ignored: values kept off the public repo),
+//! and in release builds Google's client JSON `local/khaynjo-desktop-client-secret.json`
+//! at the repo root (git-ignored too).
 //!
 //! Selection:
 //! - `KUMKAJ_ENV=development|production` if set (scripts export this)
@@ -76,6 +78,16 @@ fn main() {
     if let Ok(text) = fs::read_to_string(&local_path) {
         read_env_lines(&text, &mut vars);
     }
+    // Google's Desktop client as Google Cloud downloads it, in the repo's
+    // git-ignored `local/`. Release builds only: a development build has no
+    // Google sign-in.
+    let google_json = manifest_dir.join("../../local").join(GOOGLE_CLIENT_JSON);
+    println!("cargo:rerun-if-changed={}", google_json.display());
+    if kumkaj_env == "production" {
+        if let Ok(text) = fs::read_to_string(&google_json) {
+            read_google_client(&text, &mut vars);
+        }
+    }
 
     // Ensure ENV key matches the selected profile even if the file omits it.
     vars.insert("KUMKAJ_ENV".into(), kumkaj_env.clone());
@@ -100,6 +112,30 @@ fn main() {
 
     write_android_menu_assets_file_list(&manifest_dir);
     bake_translations(&manifest_dir);
+}
+
+/// Google Cloud's JSON for the app's "Desktop app" OAuth client.
+const GOOGLE_CLIENT_JSON: &str = "khaynjo-desktop-client-secret.json";
+
+/// Client id and secret from Google's downloaded client JSON
+/// (`{"installed": {"client_id", "client_secret", …}}`). A value already
+/// set in an env file wins.
+fn read_google_client(text: &str, vars: &mut HashMap<String, String>) {
+    let json: serde_json::Value = match serde_json::from_str(text) {
+        Ok(v) => v,
+        Err(e) => panic!("local/{GOOGLE_CLIENT_JSON} is not valid JSON: {e}"),
+    };
+    let Some(client) = json.get("installed") else {
+        panic!("local/{GOOGLE_CLIENT_JSON} is not a Desktop app client (no \"installed\"); download the Desktop client's JSON");
+    };
+    for (field, key) in [
+        ("client_id", "KHAYNJO_OAUTH_GOOGLE_CLIENT_ID"),
+        ("client_secret", "KHAYNJO_OAUTH_GOOGLE_CLIENT_SECRET"),
+    ] {
+        if let Some(v) = client.get(field).and_then(|v| v.as_str()).map(str::trim).filter(|v| !v.is_empty()) {
+            vars.entry(key.to_string()).or_insert_with(|| v.to_string());
+        }
+    }
 }
 
 /// `KEY=value` lines (blank lines and `#` comments skipped, quotes trimmed).
