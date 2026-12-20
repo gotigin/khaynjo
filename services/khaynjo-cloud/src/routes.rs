@@ -25,6 +25,8 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/agents/{agent_id}", get(agent_lookup))
         .route("/v1/ops/agents", post(ops_create_agent))
         .route("/v1/ops/commissions", get(ops_list_commissions))
+        .route("/v1/ops/entitlements/move", post(ops_move_entitlement))
+        .route("/v1/ops/entitlements/remove", post(ops_remove_entitlement))
         .route("/v1/billing/config", get(billing_config))
         .route("/v1/billing/checkout", post(billing_checkout))
         .route("/v1/billing/confirm", post(billing_confirm))
@@ -66,6 +68,11 @@ async fn healthz(State(state): State<Arc<AppState>>) -> impl IntoResponse {
             .as_ref()
             .map(|b| b.mode.as_str())
             .unwrap_or("off"),
+        // How a paid year is sold by this build: once, no automatic renewal
+        // (owner's decision 7). `scripts/live-billing-flip.sh` will not
+        // switch an API to live money without it — an older build sold a
+        // recurring yearly price that renewed without extending the shop.
+        "billing_year": "prepaid",
     })))
 }
 
@@ -231,6 +238,92 @@ struct OpsCreateAgentBody {
 struct OpsCommissionsQuery {
     #[serde(default)]
     limit: Option<i64>,
+}
+
+#[derive(Deserialize)]
+struct OpsMoveEntitlementBody {
+    from_books_id: String,
+    to_books_id: String,
+}
+
+#[derive(Deserialize)]
+struct OpsRemoveEntitlementBody {
+    books_id: String,
+}
+
+fn ops_books_id(raw: &str) -> Result<Uuid, Response> {
+    Uuid::parse_str(raw.trim()).map_err(|_| {
+        api::refuse(StatusCode::BAD_REQUEST, code::INVALID_BOOKS_ID, "books_id is not a shop id")
+    })
+}
+
+fn ops_entitlement_json(row: &db::ShopEntitlementRow) -> serde_json::Value {
+    serde_json::json!({
+        "books_id": row.books_id,
+        "account_id": row.account_id,
+        "plan_id": row.plan_id,
+        "status": row.status,
+        "started_at": row.started_at,
+        "ends_at": row.ends_at,
+        "quota_gb": row.quota_gb,
+        "speed_mbps": row.speed_mbps,
+    })
+}
+
+fn ops_entitlement_err(e: db::OpsEntitlementError) -> Response {
+    use db::OpsEntitlementError::*;
+    match e {
+        NotRegistered(id) => api::refuse(StatusCode::NOT_FOUND, code::BOOKS_NOT_REGISTERED, &format!("no shop {id} in the cloud")),
+        OtherAccount => api::refuse(StatusCode::BAD_REQUEST, code::BOOKS_OTHER_ACCOUNT, "the two shops belong to different accounts"),
+        NoEntitlement(id) => api::refuse(StatusCode::NOT_FOUND, code::NO_ENTITLEMENT, &format!("shop {id} has no entitlement")),
+        TargetHasEntitlement(id) => api::refuse(
+            StatusCode::CONFLICT,
+            code::ENTITLEMENT_EXISTS,
+            &format!("shop {id} has an entitlement already; remove it first if it should go"),
+        ),
+        SameShop => api::refuse(StatusCode::BAD_REQUEST, code::BAD_REQUEST, "from and to are the same shop"),
+        Db(e) => api::internal("move or remove a shop's entitlement", e),
+    }
+}
+
+/// `POST /v1/ops/entitlements/move` — support moves a shop's paid year to
+/// another shop of the same account (`db::ops_move_shop_entitlement`).
+async fn ops_move_entitlement(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    ApiJson(body): ApiJson<OpsMoveEntitlementBody>,
+) -> Response {
+    if let Err(resp) = require_ops(&state, &headers) {
+        return resp;
+    }
+    let (from, to) = match (ops_books_id(&body.from_books_id), ops_books_id(&body.to_books_id)) {
+        (Ok(f), Ok(t)) => (f, t),
+        (Err(r), _) | (_, Err(r)) => return r,
+    };
+    match db::ops_move_shop_entitlement(&state.pool, from, to).await {
+        Ok(row) => Json(serde_json::json!({ "ok": true, "moved": ops_entitlement_json(&row) })).into_response(),
+        Err(e) => ops_entitlement_err(e),
+    }
+}
+
+/// `POST /v1/ops/entitlements/remove` — support removes a shop's
+/// entitlement after a refund (`db::ops_remove_shop_entitlement`).
+async fn ops_remove_entitlement(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    ApiJson(body): ApiJson<OpsRemoveEntitlementBody>,
+) -> Response {
+    if let Err(resp) = require_ops(&state, &headers) {
+        return resp;
+    }
+    let books_id = match ops_books_id(&body.books_id) {
+        Ok(id) => id,
+        Err(r) => return r,
+    };
+    match db::ops_remove_shop_entitlement(&state.pool, books_id).await {
+        Ok(row) => Json(serde_json::json!({ "ok": true, "removed": ops_entitlement_json(&row) })).into_response(),
+        Err(e) => ops_entitlement_err(e),
+    }
 }
 
 fn require_ops(state: &AppState, headers: &HeaderMap) -> Result<(), Response> {

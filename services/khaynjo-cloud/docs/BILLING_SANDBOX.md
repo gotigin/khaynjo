@@ -15,8 +15,8 @@
 | Local/LAN full stack (`./khaynjo-dev`) | **Default** — Auth Emulator + Docker DB + Mailpit + **Paddle sandbox** checkout |
 | `/shop` configure UI | Done — quota (1 GB steps) + speed (0.5 Mbps steps); Custom quote (no self-serve support-only) |
 | `/account` checkout | Done — shop deep-link `?checkout=live_cloud&gb=&mbps=`; Paddle overlay / mock |
-| Paddle sandbox | Live cloud is **always** an ad-hoc yearly INR amount for its configuration against `PADDLE_PRODUCT_ID` (a `paddle_price_id` on the `live_cloud` row is ignored); min ≈ ₹10,000/yr ex-tax |
-| Live mode | Only after owner approval |
+| Paddle sandbox | Live cloud is **always** an ad-hoc one-off INR amount for a prepaid year for its configuration against `PADDLE_PRODUCT_ID` (a `paddle_price_id` on the `live_cloud` row is ignored); min ≈ ₹10,000/yr ex-tax |
+| Live mode | Only after owner approval — steps in [`docs/LIVE_BILLING.md`](../../../docs/LIVE_BILLING.md) |
 | Day-to-day AWS | **Left running.** Local dev does not start, stop, or pause the live API. |
 
 ## Modes — do not mix
@@ -107,9 +107,9 @@ payment activates.
   this service carries. `subscription.*`, another app's event
   (`custom_data.product` not `khaynjo`) and a payment no checkout carries
   are answered 200 and change nothing; the last is logged as a warning —
-  for a renewal Paddle charged by itself: **"renewal charged and NOT
-  applied"** (the term is not extended; auto-renewal is the owner's
-  decision).
+  for a renewal Paddle charged by itself (only a checkout made while the
+  price was still recurring): **"renewal charged and NOT applied"** —
+  cancel that subscription and refund it.
 - **`outcome`** in the answer of confirm and sandbox complete:
   - `activated`: the entitlement was written (and the plan mail sent);
   - `already_active`: activated before, nothing changed;
@@ -119,7 +119,10 @@ payment activates.
     latest checkout or paid while the account's plan has support in force
     (what checkout would refuse now). The checkout row says `superseded` and
     a warning is logged: credit or refund it by hand. No mail.
-- The amount Paddle charged is not compared with the checkout's price.
+- The amount Paddle charged is compared: INR, and the subtotal less any
+  discount at least the checkout's price; otherwise `superseded`.
+- A year is prepaid once (no recurring Paddle price). Buying again while the
+  year runs adds the new year onto its end.
 
 ## Local mock (API only)
 

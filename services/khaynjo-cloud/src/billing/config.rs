@@ -107,6 +107,58 @@ impl BillingConfig {
             && nonempty(&self.paddle_client_token)
     }
 
+    /// What is wrong with this setup for the mode it names; the API refuses
+    /// to start while anything is (`main`). Billing switched off has
+    /// nothing to check. Paddle's keys say which world they belong to: an
+    /// API key `pdl_live_…` or `pdl_sdbx_…`, a client token `live_…` or
+    /// `test_…`. A sandbox key on a live API would take no money (and a
+    /// live key on a sandbox API would take real money for test checkouts).
+    pub fn startup_problems(&self) -> Vec<String> {
+        let mut problems = Vec::new();
+        if !self.enabled {
+            return problems;
+        }
+        let key = self.paddle_api_key.as_deref().unwrap_or("");
+        let token = self.paddle_client_token.as_deref().unwrap_or("");
+        match self.mode {
+            BillingMode::Live => {
+                if !key.starts_with("pdl_live_") {
+                    problems.push("BILLING_MODE=live needs a live PADDLE_API_KEY (pdl_live_…)".into());
+                }
+                if !token.starts_with("live_") {
+                    problems.push("BILLING_MODE=live needs a live PADDLE_CLIENT_TOKEN (live_…)".into());
+                }
+                if !nonempty(&self.paddle_webhook_secret) {
+                    problems.push("BILLING_MODE=live needs PADDLE_WEBHOOK_SECRET (the live notification destination's secret)".into());
+                }
+                if !self.paddle_product_id.as_deref().is_some_and(|p| p.starts_with("pro_")) {
+                    problems.push("BILLING_MODE=live needs PADDLE_PRODUCT_ID (pro_…) of the live catalog's Khaynjo product".into());
+                }
+                if self.allow_mock {
+                    problems.push("BILLING_MODE=live refuses BILLING_ALLOW_MOCK=1".into());
+                }
+                for (name, url) in [
+                    ("BILLING_SUCCESS_URL", &self.success_url),
+                    ("BILLING_CANCEL_URL", &self.cancel_url),
+                    ("PUBLIC_API_BASE", &self.public_api_base),
+                ] {
+                    if !url.starts_with("https://") {
+                        problems.push(format!("BILLING_MODE=live needs an https:// {name} (it is {url:?})"));
+                    }
+                }
+            }
+            BillingMode::Sandbox => {
+                if key.starts_with("pdl_live_") {
+                    problems.push("a sandbox API refuses a live PADDLE_API_KEY (pdl_live_…)".into());
+                }
+                if token.starts_with("live_") {
+                    problems.push("a sandbox API refuses a live PADDLE_CLIENT_TOKEN (live_…)".into());
+                }
+            }
+        }
+        problems
+    }
+
     pub fn provider_enabled(&self, provider: Provider) -> bool {
         match provider {
             Provider::Mock => self.allow_mock && matches!(self.mode, BillingMode::Sandbox),
@@ -218,4 +270,66 @@ fn test_paddle_api_base(map: &Option<HashMap<String, String>>) -> Option<String>
 #[cfg(not(test))]
 fn test_paddle_api_base(_: &Option<HashMap<String, String>>) -> Option<String> {
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const LIVE: &[(&str, &str)] = &[
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "live"),
+        ("PADDLE_API_KEY", "pdl_live_apikey_01x"),
+        ("PADDLE_CLIENT_TOKEN", "live_0123"),
+        ("PADDLE_WEBHOOK_SECRET", "pdl_ntfset_01x"),
+        ("PADDLE_PRODUCT_ID", "pro_01khaynjo"),
+        ("BILLING_SUCCESS_URL", "https://khaynjo.com/account?billing=success"),
+        ("BILLING_CANCEL_URL", "https://khaynjo.com/account?billing=cancel"),
+        ("PUBLIC_API_BASE", "https://api.khaynjo.com"),
+    ];
+
+    fn with(changes: &[(&'static str, &'static str)]) -> BillingConfig {
+        let mut pairs: Vec<(&str, &str)> = LIVE.iter().copied().filter(|(k, _)| !changes.iter().any(|(c, _)| c == k)).collect();
+        pairs.extend(changes.iter().copied().filter(|(_, v)| !v.is_empty()));
+        BillingConfig::from_env_map(pairs)
+    }
+
+    #[test]
+    fn a_complete_live_setup_starts() {
+        assert_eq!(with(&[]).startup_problems(), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_live_api_refuses_to_start_with_anything_sandbox_or_missing() {
+        for (what, change) in [
+            ("a sandbox API key", ("PADDLE_API_KEY", "pdl_sdbx_apikey_01x")),
+            ("a sandbox client token", ("PADDLE_CLIENT_TOKEN", "test_0123")),
+            ("no webhook secret", ("PADDLE_WEBHOOK_SECRET", "")),
+            ("no product", ("PADDLE_PRODUCT_ID", "")),
+            ("the mock", ("BILLING_ALLOW_MOCK", "1")),
+            ("a local success page", ("BILLING_SUCCESS_URL", "http://127.0.0.1:8012/account?billing=success")),
+            ("no cancel page", ("BILLING_CANCEL_URL", "")),
+            ("a plain-http API base", ("PUBLIC_API_BASE", "http://api.khaynjo.com")),
+        ] {
+            let problems = with(&[change]).startup_problems();
+            assert!(!problems.is_empty(), "a live API with {what} would start");
+        }
+    }
+
+    #[test]
+    fn a_sandbox_api_refuses_live_keys_and_billing_off_checks_nothing() {
+        let sandbox = |key: &'static str, token: &'static str| {
+            BillingConfig::from_env_map([
+                ("BILLING_ENABLED", "1"),
+                ("BILLING_MODE", "sandbox"),
+                ("PADDLE_API_KEY", key),
+                ("PADDLE_CLIENT_TOKEN", token),
+            ])
+        };
+        assert!(sandbox("pdl_sdbx_apikey_01x", "test_0123").startup_problems().is_empty());
+        assert!(!sandbox("pdl_live_apikey_01x", "test_0123").startup_problems().is_empty());
+        assert!(!sandbox("pdl_sdbx_apikey_01x", "live_0123").startup_problems().is_empty());
+        let off = BillingConfig::from_env_map([("BILLING_MODE", "live"), ("PADDLE_API_KEY", "pdl_sdbx_apikey_01x")]);
+        assert!(off.startup_problems().is_empty(), "billing off has nothing to check");
+    }
 }

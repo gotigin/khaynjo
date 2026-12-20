@@ -448,7 +448,10 @@ async fn pg_every_refusal_is_json_with_a_code() {
         );
         refused(&format!("{method} {path} with a bad token"), got, 401, "unauthorized");
     }
-    assert_eq!(api.send("GET", "/healthz", None, None).await.0, 200);
+    let health = api.send("GET", "/healthz", None, None).await;
+    assert_eq!(health.0, 200);
+    let health: Value = serde_json::from_str(&health.1).unwrap();
+    assert_eq!(health["billing_year"], "prepaid", "the flip script looks for this: {health}");
 
     // --- No such route, wrong method.
     refused("unknown route", api.send("GET", "/v1/nothing", Some(owner), None).await, 404, "not_found");
@@ -1444,7 +1447,7 @@ async fn pg_a_paddle_payment_activates_its_checkout_as_made() {
         paddle_event(
             event_id,
             "transaction.completed",
-            json!({ "id": txn, "status": "completed", "subscription_id": "sub_01made", "custom_data": says_otherwise }),
+            json!({ "id": txn, "status": "completed", "subscription_id": "sub_01made", "custom_data": says_otherwise, "currency_code": "INR", "details": { "totals": { "subtotal": "1000005", "discount": "0", "tax": "180001" } } }),
         )
     };
     let got = api.webhook(secret, &paid(&new_event_id())).await;
@@ -1482,7 +1485,8 @@ async fn pg_confirm_asks_paddle_only_about_its_own_checkouts() {
     let (paddle, asked) = fake_paddle(json!({
         "status": "completed",
         "subscription_id": "sub_01confirmed",
-        "custom_data": { "plan_id": "support_only", "quota_gb": 1_000_000, "product": "khaynjo" }
+        "custom_data": { "plan_id": "support_only", "quota_gb": 1_000_000, "product": "khaynjo" },
+        "currency_code": "INR", "details": { "totals": { "subtotal": "1000005", "discount": "0", "tax": "180001" } }
     }))
     .await;
     let api = &Api::start(&paddle_with_dummy_keys(&paddle)).await;
@@ -1550,10 +1554,11 @@ async fn pg_another_apps_payment_is_not_ours() {
     }
 }
 
-/// Paddle renews a yearly item by itself. Whether a renewal extends the
-/// shop is the owner's decision, not made yet: until then a renewal is
-/// charged and NOT applied, and the log says so. It used to pass in silence
-/// as "already active".
+/// A year is prepaid once (owner's decision 7, 2026-12-20): checkouts carry
+/// no recurring price, so Paddle has nothing to renew. A checkout made
+/// before then did, and Paddle may still renew it: that renewal is charged
+/// and NOT applied, and the log says so, for a person to refund. It used to
+/// pass in silence as "already active".
 #[tokio::test]
 #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
 async fn pg_a_renewal_is_logged_and_not_applied() {
@@ -1572,7 +1577,7 @@ async fn pg_a_renewal_is_logged_and_not_applied() {
         paddle_event(
             &new_event_id(),
             "transaction.completed",
-            json!({ "id": txn, "status": "completed", "subscription_id": subscription, "custom_data": custom }),
+            json!({ "id": txn, "status": "completed", "subscription_id": subscription, "custom_data": custom, "currency_code": "INR", "details": { "totals": { "subtotal": "1000005", "discount": "0", "tax": "180001" } } }),
         )
     };
     assert_eq!(api.webhook(secret, &paid(&first, "sub_01yearly")).await.0, 200);
@@ -1978,4 +1983,66 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
     let body: Value = res.json().await.unwrap();
     assert_eq!(body["ok"], false);
     assert_eq!(body["database"], "unreachable");
+}
+
+/// A paid year stays with its shop id (owner's decision 8, 2026-12-20);
+/// support moves it to a new shop of the same account by hand, or removes
+/// it after a refund. Before, either meant editing the production database.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_support_moves_or_removes_a_paid_year() {
+    let secret = "pdl_ntfsec_test";
+    let api = &Api::start(&paddle_webhook_only(secret)).await;
+    let (owner, stranger) = (someone("owner"), someone("stranger"));
+    let (owner, stranger) = (owner.as_str(), stranger.as_str());
+    let account = api.account_id(owner).await;
+    api.account_id(stranger).await;
+    let old = api.shop(owner, Some("Old")).await;
+    let fresh = api.shop(owner, Some("Fresh")).await;
+    let theirs = api.shop(stranger, Some("Theirs")).await;
+    let txn = new_transaction_id();
+    api.paddle_checkout(account, old, &txn).await;
+    let paid = paddle_event(
+        &new_event_id(),
+        "transaction.completed",
+        json!({ "id": txn, "status": "completed", "currency_code": "INR",
+                "details": { "totals": { "subtotal": "1000005", "discount": "0" } } }),
+    );
+    assert_eq!(api.webhook(secret, &paid).await.0, 200);
+    let year = api.entitlement(owner, old).await;
+    assert!(year["ends_at"].is_string(), "{year}");
+
+    let mv = |from: Uuid, to: Uuid| json!({ "from_books_id": from, "to_books_id": to });
+    // Not to another account's shop, not onto itself, not from a shop with nothing.
+    refused("move to another account", api.ops("POST", "/v1/ops/entitlements/move", Some(mv(old, theirs))).await, 400, "books_other_account");
+    refused("move onto itself", api.ops("POST", "/v1/ops/entitlements/move", Some(mv(old, old))).await, 400, "bad_request");
+    refused("move from nothing", api.ops("POST", "/v1/ops/entitlements/move", Some(mv(fresh, old))).await, 404, "no_entitlement");
+    refused("move to an unknown shop", api.ops("POST", "/v1/ops/entitlements/move", Some(mv(old, Uuid::new_v4()))).await, 404, "books_not_registered");
+    // Without the ops token: nothing.
+    let anyone = api.send("POST", "/v1/ops/entitlements/move", Some(owner), Some(mv(old, fresh))).await;
+    assert_eq!(anyone.0, 401, "{}", anyone.1);
+    assert_eq!(api.entitlement(owner, fresh).await, Value::Null);
+
+    // Moved whole: the same plan, size and end; the old shop has nothing.
+    let got = api.ops_ok("POST", "/v1/ops/entitlements/move", Some(mv(old, fresh))).await;
+    assert_eq!(got["moved"]["books_id"], json!(fresh), "{got}");
+    let moved = api.entitlement(owner, fresh).await;
+    assert_eq!((&moved["plan_id"], &moved["quota_gb"], &moved["ends_at"]), (&year["plan_id"], &year["quota_gb"], &year["ends_at"]), "{moved}");
+    assert_eq!(api.entitlement(owner, old).await, Value::Null);
+    // Onto a shop with a year already: refused.
+    let back = api.ops_ok("POST", "/v1/ops/entitlements/move", Some(mv(fresh, old))).await;
+    assert_eq!(back["moved"]["books_id"], json!(old));
+    api.ops_ok("POST", "/v1/ops/entitlements/move", Some(mv(old, fresh))).await;
+    let txn2 = new_transaction_id();
+    api.paddle_checkout(account, old, &txn2).await;
+    let paid2 = paid.replace(&txn, &txn2).replace("evt_", "evt_2");
+    assert_eq!(api.webhook(secret, &paid2).await.0, 200);
+    refused("move onto a year", api.ops("POST", "/v1/ops/entitlements/move", Some(mv(old, fresh))).await, 409, "entitlement_exists");
+
+    // Removed after a refund: sync is refused as for a shop that never bought.
+    let gone = api.ops_ok("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": fresh }))).await;
+    assert_eq!(gone["removed"]["books_id"], json!(fresh), "{gone}");
+    assert_eq!(api.entitlement(owner, fresh).await, Value::Null);
+    refused("remove again", api.ops("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": fresh }))).await, 404, "no_entitlement");
+    refused("remove a non-id", api.ops("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": "x" }))).await, 400, "invalid_books_id");
 }

@@ -25,6 +25,7 @@ async fn send_activation_mail(
     state: &AppState,
     account_id: Uuid,
     plan_id: &str,
+    books_id: Option<Uuid>,
 ) -> Result<(), String> {
     let account = db::account_by_id(&state.pool, account_id)
         .await
@@ -35,7 +36,18 @@ async fn send_activation_mail(
         .await
         .map_err(|e| e.to_string())?;
     let title = plan.map(|p| p.title).unwrap_or_else(|| plan_id.to_string());
-    let ends = (chrono::Utc::now() + chrono::Duration::days(365)).to_rfc3339();
+    // The shop's own end: a year bought before the last one ended runs on
+    // from it, so it is not always a year from today.
+    let shop_end = match books_id {
+        Some(bid) => db::shop_entitlement_for(&state.pool, bid)
+            .await
+            .map_err(|e| e.to_string())?
+            .and_then(|e| e.ends_at),
+        None => None,
+    };
+    let ends = shop_end
+        .unwrap_or_else(|| chrono::Utc::now() + chrono::Duration::days(365))
+        .to_rfc3339();
     mail::send_plan_activated(&state.mail, &email, &title, &ends).await
 }
 
@@ -173,7 +185,7 @@ pub async fn handle_paddle_webhook(
     // that activated it mails — not a replay, not the confirm call, not a
     // superseded payment. Never fail the webhook on a mail error.
     if outcome == Activation::Activated {
-        if let Err(e) = send_activation_mail(state.as_ref(), checkout.account_id, &checkout.plan_id).await {
+        if let Err(e) = send_activation_mail(state.as_ref(), checkout.account_id, &checkout.plan_id, checkout.books_id).await {
             tracing::warn!(account_id = %checkout.account_id, error = %e, "plan confirmation email failed");
         }
     }
@@ -203,8 +215,9 @@ fn other_product(data: &Value) -> Option<String> {
 /// service did not make. It activates nothing. It is kept as handled — a
 /// replay is a no-op — and logged once for a person to look at; when it
 /// renews the subscription of one of this service's paid checkouts the line
-/// says it is a renewal that was charged and not applied (whether a renewal
-/// extends the shop is the owner's decision, not made yet).
+/// says it is a renewal that was charged and not applied (a year is prepaid
+/// once, so only a checkout made while the price was still recurring can
+/// renew; a person refunds it).
 async fn payment_no_checkout_carries(
     state: &AppState,
     event_id: &str,
@@ -242,7 +255,7 @@ async fn payment_no_checkout_carries(
             subscription_id = ?subscription_id,
             product = ?product,
             event_id,
-            "paddle: renewal charged and NOT applied — Paddle renewed the subscription of one of our paid checkouts by itself and the shop's term was not extended (auto-renewal is the owner's decision, not made yet): extend or refund it by hand"
+            "paddle: renewal charged and NOT applied — Paddle renewed the subscription of one of our paid checkouts by itself and the shop's term was not extended (a year is prepaid once; only a checkout made before the price became one-off can renew): cancel that subscription in Paddle and refund this payment"
         );
     } else {
         tracing::warn!(

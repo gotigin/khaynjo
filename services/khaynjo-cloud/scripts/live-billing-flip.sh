@@ -1,0 +1,181 @@
+#!/usr/bin/env bash
+# Switch Khaynjo Cloud billing on AWS from Paddle sandbox to Paddle live.
+# Steps and what each one needs: docs/LIVE_BILLING.md. Run from any folder,
+# on the owner's machine, signed in to AWS (`aws login --profile gotigin`).
+#
+#   ./live-billing-flip.sh check                     read-only: AWS, SES, ECS, the API
+#   ./live-billing-flip.sh paddle                    live product + webhook in Paddle, secrets into SSM
+#   ./live-billing-flip.sh ecs --cluster C --service S   new task definition revision, then deploy
+#
+# Secrets are typed at a hidden prompt and go straight into SSM SecureString
+# parameters; they are never printed, written to a file or put on a command
+# line that `ps` could show (the AWS CLI reads them from a temporary file
+# descriptor). Every step that changes something says what it will do and
+# asks first.
+set -euo pipefail
+
+: "${AWS_REGION:=ap-south-1}"
+export AWS_REGION
+export AWS_PROFILE="${AWS_PROFILE:-gotigin}"
+SSM_PREFIX="${SSM_PREFIX:-/khaynjo-cloud/live}"
+API_BASE="${API_BASE:-https://api.khaynjo.com}"
+SITE_BASE="${SITE_BASE:-https://khaynjo.com}"
+PADDLE_API="https://api.paddle.com"
+WEBHOOK_URL="$API_BASE/v1/billing/webhooks/paddle"
+TAX_CATEGORY="${TAX_CATEGORY:-saas}"
+
+die() { echo "ERROR: $*" >&2; exit 1; }
+note() { echo "== $*"; }
+need() { command -v "$1" >/dev/null || die "$1 is not installed"; }
+confirm() {
+  local answer
+  read -r -p "$1 Type yes to go on: " answer
+  [[ "$answer" == yes ]] || die "stopped, nothing more was changed"
+}
+secret_prompt() { # name, prefix it must start with -> prints nothing, sets REPLY
+  local value
+  read -r -s -p "$1 (hidden): " value
+  echo
+  [[ -n "$value" ]] || die "$1 is empty"
+  [[ -z "${2:-}" || "$value" == "$2"* ]] || die "$1 must start with $2 (a sandbox value here would take no money)"
+  REPLY="$value"
+}
+put_secret() { # parameter name, value — the value reaches the AWS CLI through a file descriptor
+  aws ssm put-parameter --cli-input-json "file://"<(jq -n --arg n "$1" --arg v "$2" \
+    '{Name:$n,Value:$v,Type:"SecureString",Overwrite:true}') >/dev/null
+  echo "   stored $1"
+}
+paddle_post() { # path, json body; API key in $PADDLE_KEY
+  curl -sS --fail-with-body -X POST "$PADDLE_API$1" \
+    -H "Content-Type: application/json" -H "Paddle-Version: 1" \
+    -K <(printf 'header = "Authorization: Bearer %s"\n' "$PADDLE_KEY") \
+    --data-binary "$2"
+}
+
+cmd_check() {
+  need aws; need curl; need jq
+  note "AWS identity"
+  aws sts get-caller-identity --query Account --output text || die "not signed in: aws login --profile $AWS_PROFILE"
+  note "SES in $AWS_REGION (plan mails from noreply@khaynjo.com)"
+  aws sesv2 get-account --query '{production_access:ProductionAccessEnabled,sending:SendingEnabled,max_per_day:SendQuota.Max24HourSend}' --output table || true
+  aws sesv2 get-email-identity --email-identity khaynjo.com \
+    --query '{verified:VerifiedForSendingStatus,dkim:DkimAttributes.Status}' --output table || echo "   khaynjo.com is not an SES identity"
+  note "SSM parameters under $SSM_PREFIX (names only)"
+  aws ssm get-parameters-by-path --path "$SSM_PREFIX" --query 'Parameters[].Name' --output text || true
+  note "The API"
+  curl -sS -m 10 "$API_BASE/healthz"; echo
+}
+
+cmd_paddle() {
+  need aws; need curl; need jq; need openssl
+  note "Paddle LIVE: create the Khaynjo product and the webhook destination, store the secrets in SSM"
+  echo "   Needs a live API key with product.write, notification_setting.write, transaction.read and"
+  echo "   transaction.write, and a live client-side token (docs/LIVE_BILLING.md step 2)."
+  secret_prompt "Paddle live API key" "pdl_live_"; PADDLE_KEY="$REPLY"
+  secret_prompt "Paddle live client-side token" "live_"; local client_token="$REPLY"
+
+  local product_id="${PADDLE_PRODUCT_ID:-}"
+  if [[ -z "$product_id" ]]; then
+    confirm "Create the live product 'Kumkaj · Khaynjo' (tax category $TAX_CATEGORY)?"
+    product_id="$(paddle_post /products "$(jq -n --arg t "$TAX_CATEGORY" \
+      '{name:"Kumkaj · Khaynjo",tax_category:$t,description:"Khaynjo Cloud: live cloud backup and sync for one shop, one year prepaid"}')" \
+      | jq -r '.data.id')" || die "Paddle refused the product (see above)"
+  fi
+  [[ "$product_id" == pro_* ]] || die "no product id came back"
+  echo "   product: $product_id"
+
+  confirm "Create the live webhook destination $WEBHOOK_URL (transaction.completed only)?"
+  local secret
+  secret="$(paddle_post /notification-settings "$(jq -n --arg d "$WEBHOOK_URL" \
+    '{description:"Khaynjo Cloud API (live)",type:"url",destination:$d,subscribed_events:["transaction.completed"],api_version:1}')" \
+    | jq -r '.data.endpoint_secret_key')" || die "Paddle refused the webhook destination (see above)"
+  [[ "$secret" == pdl_ntfset_* ]] || die "no webhook secret came back"
+  echo "   webhook destination created"
+
+  confirm "Store the API key, client token, webhook secret and product id in SSM under $SSM_PREFIX?"
+  put_secret "$SSM_PREFIX/PADDLE_API_KEY" "$PADDLE_KEY"
+  put_secret "$SSM_PREFIX/PADDLE_CLIENT_TOKEN" "$client_token"
+  put_secret "$SSM_PREFIX/PADDLE_WEBHOOK_SECRET" "$secret"
+  put_secret "$SSM_PREFIX/PADDLE_PRODUCT_ID" "$product_id"
+  if ! aws ssm get-parameter --name "$SSM_PREFIX/KHAYNJO_OPS_TOKEN" --query Parameter.Name --output text >/dev/null 2>&1; then
+    # Support's token for moving or removing a paid year (docs/LIVE_BILLING.md).
+    put_secret "$SSM_PREFIX/KHAYNJO_OPS_TOKEN" "$(openssl rand -hex 32)"
+  fi
+  unset PADDLE_KEY client_token secret
+  note "Done. Next: ./live-billing-flip.sh ecs --cluster <cluster> --service <service>"
+}
+
+# The task definition's container with billing switched to live: the
+# environment entries set below replace any of the same name, and the four
+# Paddle values and the ops token come from the SSM parameters `paddle`
+# stored.
+patch_task_definition() { # task definition JSON on stdin, account id
+  jq --arg prefix "$SSM_PREFIX" --arg region "$AWS_REGION" --arg account "$1" \
+     --arg site "$SITE_BASE" --arg api "$API_BASE" '
+    def setenv($pairs): (.environment // []) as $e
+      | .environment = ([$e[] | select(.name as $n | ($pairs | map(.name) | index($n)) | not)] + $pairs);
+    def setsecrets($pairs): (.secrets // []) as $s
+      | .secrets = ([$s[] | select(.name as $n | ($pairs | map(.name) | index($n)) | not)] + $pairs);
+    .taskDefinition
+    | {family, taskRoleArn, executionRoleArn, networkMode, containerDefinitions, volumes,
+       placementConstraints, requiresCompatibilities, cpu, memory, runtimePlatform,
+       ephemeralStorage, pidMode, ipcMode, proxyConfiguration, inferenceAccelerators}
+    | with_entries(select(.value != null))
+    | .containerDefinitions[0] |= (
+        setenv([
+          {name:"BILLING_ENABLED", value:"1"},
+          {name:"BILLING_MODE", value:"live"},
+          {name:"BILLING_DEFAULT_PROVIDER", value:"paddle"},
+          {name:"BILLING_ALLOW_MOCK", value:"0"},
+          {name:"BILLING_SUCCESS_URL", value:($site + "/account?billing=success")},
+          {name:"BILLING_CANCEL_URL", value:($site + "/account?billing=cancel")},
+          {name:"PUBLIC_API_BASE", value:$api}
+        ] )
+        | .environment |= map(select(.name | IN("PADDLE_API_KEY","PADDLE_CLIENT_TOKEN","PADDLE_WEBHOOK_SECRET","PADDLE_PRODUCT_ID","KHAYNJO_OPS_TOKEN","MAIL_SMTP_URL","DEV_AUTH_BYPASS") | not))
+        | setsecrets(["PADDLE_API_KEY","PADDLE_CLIENT_TOKEN","PADDLE_WEBHOOK_SECRET","PADDLE_PRODUCT_ID","KHAYNJO_OPS_TOKEN"]
+            | map({name: ., valueFrom: ("arn:aws:ssm:" + $region + ":" + $account + ":parameter" + $prefix + "/" + .)}))
+      )'
+}
+
+cmd_ecs() {
+  need aws; need jq
+  local cluster="" service=""
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --cluster) cluster="$2"; shift 2 ;;
+      --service) service="$2"; shift 2 ;;
+      *) die "unknown argument $1" ;;
+    esac
+  done
+  [[ -n "$cluster" && -n "$service" ]] || die "usage: ecs --cluster <cluster> --service <service> (aws ecs list-services --cluster <cluster>)"
+  local account current td patched health
+  health="$(curl -sS -m 10 "$API_BASE/healthz" || true)"
+  [[ "$(jq -r '.billing_year // empty' <<<"$health" 2>/dev/null)" == prepaid ]] \
+    || die "$API_BASE runs a build older than the prepaid-year one (healthz: $health). Deploy the current main in sandbox first (docs/LIVE_BILLING.md step 1)."
+  account="$(aws sts get-caller-identity --query Account --output text)"
+  current="$(aws ecs describe-services --cluster "$cluster" --services "$service" --query 'services[0].taskDefinition' --output text)"
+  [[ "$current" == arn:* ]] || die "service $service not found in $cluster"
+  note "Current task definition: $current"
+  td="$(aws ecs describe-task-definition --task-definition "$current")"
+  patched="$(printf '%s' "$td" | patch_task_definition "$account")"
+  note "Changes to the container (environment and secrets; secret values are not shown)"
+  diff <(printf '%s' "$td" | jq -S '.taskDefinition.containerDefinitions[0] | {environment: (.environment // [] | sort_by(.name)), secrets: (.secrets // [] | sort_by(.name))}') \
+       <(printf '%s' "$patched" | jq -S '.containerDefinitions[0] | {environment: (.environment // [] | sort_by(.name)), secrets: (.secrets // [] | sort_by(.name))}') || true
+  confirm "Register this as a new revision and deploy it to $service (real money from then on)?"
+  local new
+  new="$(aws ecs register-task-definition --cli-input-json "file://"<(printf '%s' "$patched") --query 'taskDefinition.taskDefinitionArn' --output text)"
+  aws ecs update-service --cluster "$cluster" --service "$service" --task-definition "$new" >/dev/null
+  note "Deploying $new. Waiting until the service is stable (a few minutes)…"
+  aws ecs wait services-stable --cluster "$cluster" --services "$service"
+  note "Back to the old revision if anything is wrong:"
+  echo "   aws ecs update-service --cluster $cluster --service $service --task-definition $current"
+  curl -sS -m 10 "$API_BASE/healthz"; echo
+}
+
+case "${1:-}" in
+  check) shift; cmd_check "$@" ;;
+  paddle) shift; cmd_paddle "$@" ;;
+  ecs) shift; cmd_ecs "$@" ;;
+  __patch) shift; patch_task_definition "$@" ;; # for scripts/test-live-billing-flip.sh only
+  *) sed -n '2,10p' "$0"; exit 2 ;;
+esac
