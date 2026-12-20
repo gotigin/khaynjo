@@ -40,6 +40,9 @@
 .env.*
 # Per-machine values baked into a build, never committed (apps/*/build.rs)
 **/env/*.local.env
+# OAuth client JSON as Google Cloud downloads it (holds the client secret); its home is /local/
+**/khaynjo-desktop-client-secret.json
+**/client_secret*.json
 !.env.example
 # Local Stripe/Paddle sandbox wiring (may contain whsec / helpers)
 Internal/stripe-sandbox-*.env
