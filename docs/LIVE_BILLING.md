@@ -35,7 +35,7 @@ a file in this repo, an `.env` here, a chat, or a commit.
 - **Paddle → Checkout → Checkout settings → Default payment link** is
   `https://khaynjo.com/account` in the live account (Paddle builds every
   checkout link from it; the sandbox one is already set).
-- AWS CLI signed in on your machine: `aws login --profile gotigin`
+- AWS CLI signed in on your machine with the default profile: `aws login`
   (the session there had expired on 2026-12-20). `jq` and `curl` installed.
 
 ## Steps

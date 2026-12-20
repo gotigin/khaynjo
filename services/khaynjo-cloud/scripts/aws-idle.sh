@@ -6,7 +6,7 @@
 khaynjo_aws_pick_profile() {
   export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-ap-south-1}"
   local p
-  for p in "${AWS_PROFILE:-}" default gotigin; do
+  for p in "${AWS_PROFILE:-}" default; do
     [[ -z "$p" ]] && continue
     if AWS_PROFILE="$p" aws sts get-caller-identity >/dev/null 2>&1; then
       export AWS_PROFILE="$p"

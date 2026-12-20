@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Switch Khaynjo Cloud billing on AWS from Paddle sandbox to Paddle live.
 # Steps and what each one needs: docs/LIVE_BILLING.md. Run from any folder,
-# on the owner's machine, signed in to AWS (`aws login --profile gotigin`).
+# on the owner's machine, signed in to AWS with the default profile (`aws login`).
 #
 #   ./live-billing-flip.sh check                     read-only: AWS, SES, ECS, the API
 #   ./live-billing-flip.sh paddle                    live product + webhook in Paddle, secrets into SSM
@@ -17,7 +17,6 @@ set -euo pipefail
 
 : "${AWS_REGION:=ap-south-1}"
 export AWS_REGION
-export AWS_PROFILE="${AWS_PROFILE:-gotigin}"
 SSM_PREFIX="${SSM_PREFIX:-/khaynjo-cloud/live}"
 API_BASE="${API_BASE:-https://api.khaynjo.com}"
 SITE_BASE="${SITE_BASE:-https://khaynjo.com}"
@@ -56,7 +55,7 @@ paddle_post() { # path, json body; API key in $PADDLE_KEY
 cmd_check() {
   need aws; need curl; need jq
   note "AWS identity"
-  aws sts get-caller-identity --query Account --output text || die "not signed in: aws login --profile $AWS_PROFILE"
+  aws sts get-caller-identity --query Account --output text || die "not signed in: aws login"
   note "SES in $AWS_REGION (plan mails from noreply@khaynjo.com)"
   aws sesv2 get-account --query '{production_access:ProductionAccessEnabled,sending:SendingEnabled,max_per_day:SendQuota.Max24HourSend}' --output table || true
   aws sesv2 get-email-identity --email-identity khaynjo.com \
@@ -111,7 +110,7 @@ cmd_paddle() {
 # (wadhu: apps/wadhu-connect/docs/INTEGRATOR.md § Client API).
 cmd_whatsapp() {
   need aws; need jq
-  aws sts get-caller-identity --query Account --output text >/dev/null || die "not signed in: aws login --profile $AWS_PROFILE"
+  aws sts get-caller-identity --query Account --output text >/dev/null || die "not signed in: aws login"
   note "Khaynjo's key for Wadhu Connect (at least 32 characters; e.g. openssl rand -hex 32)"
   secret_prompt "WADHU_CONNECT_KEY"
   [[ ${#REPLY} -ge 32 ]] || die "the key is shorter than 32 characters"
