@@ -40,9 +40,17 @@ secret_prompt() { # name, prefix it must start with -> prints nothing, sets REPL
   [[ -z "${2:-}" || "$value" == "$2"* ]] || die "$1 must start with $2 (a sandbox value here would take no money)"
   REPLY="$value"
 }
-put_secret() { # parameter name, value — the value reaches the AWS CLI through a file descriptor
-  aws ssm put-parameter --cli-input-json "file://"<(jq -n --arg n "$1" --arg v "$2" \
-    '{Name:$n,Value:$v,Type:"SecureString",Overwrite:true}') >/dev/null
+put_secret() { # parameter name, value — the value reaches the AWS CLI through a private file, never argv
+  # (A <(...) pipe does not work here: AWS CLI v2 reads file:// inputs more than once and sees it empty.)
+  local dir json
+  dir="$(umask 077 && mktemp -d)"
+  json="$dir/param.json"
+  (umask 077 && jq -n --arg n "$1" --arg v "$2" \
+    '{Name:$n,Value:$v,Type:"SecureString",Overwrite:true}' >"$json")
+  if ! aws ssm put-parameter --cli-input-json "file://$json" >/dev/null; then
+    rm -rf "$dir"; die "could not store $1 in SSM (see above)"
+  fi
+  rm -rf "$dir"
   echo "   stored $1"
 }
 paddle_post() { # path, json body; API key in $PADDLE_KEY
@@ -50,6 +58,12 @@ paddle_post() { # path, json body; API key in $PADDLE_KEY
     -H "Content-Type: application/json" -H "Paddle-Version: 1" \
     -K <(printf 'header = "Authorization: Bearer %s"\n' "$PADDLE_KEY") \
     --data-binary "$2"
+}
+
+paddle_get() { # path; API key in $PADDLE_KEY
+  curl -sS --fail-with-body "$PADDLE_API$1" \
+    -H "Paddle-Version: 1" \
+    -K <(printf 'header = "Authorization: Bearer %s"\n' "$PADDLE_KEY")
 }
 
 cmd_check() {
@@ -84,13 +98,33 @@ cmd_paddle() {
   [[ "$product_id" == pro_* ]] || die "no product id came back"
   echo "   product: $product_id"
 
-  confirm "Create the live webhook destination $WEBHOOK_URL (transaction.completed only)?"
-  local secret
-  secret="$(paddle_post /notification-settings "$(jq -n --arg d "$WEBHOOK_URL" \
-    '{description:"Khaynjo Cloud API (live)",type:"url",destination:$d,subscribed_events:["transaction.completed"],api_version:1}')" \
-    | jq -r '.data.endpoint_secret_key')" || die "Paddle refused the webhook destination (see above)"
+  # Rerun-safe: a destination for $WEBHOOK_URL that already exists is reused, never deleted or
+  # recreated (recreating one would rotate its secret).
+  local existing secret
+  existing="$(paddle_get "/notification-settings" \
+    | jq -c --arg d "$WEBHOOK_URL" '[.data[] | select(.destination == $d)]')" \
+    || die "could not list Paddle's webhook destinations (see above)"
+  case "$(jq 'length' <<<"$existing")" in
+    0)
+      confirm "Create the live webhook destination $WEBHOOK_URL (transaction.completed only)?"
+      secret="$(paddle_post /notification-settings "$(jq -n --arg d "$WEBHOOK_URL" \
+        '{description:"Khaynjo Cloud API (live)",type:"url",destination:$d,subscribed_events:["transaction.completed"],api_version:1}')" \
+        | jq -r '.data.endpoint_secret_key')" || die "Paddle refused the webhook destination (see above)"
+      echo "   webhook destination created"
+      ;;
+    1)
+      secret="$(jq -r '.[0].endpoint_secret_key' <<<"$existing")"
+      echo "   webhook destination already exists ($(jq -r '.[0].id' <<<"$existing")), reusing it"
+      jq -e '.[0].active == true' <<<"$existing" >/dev/null \
+        || echo "   NOTE: it is not active; turn it on in Paddle > Developer tools > Notifications"
+      jq -e '[.[0].subscribed_events[]? | (.name? // .)] | index("transaction.completed")' <<<"$existing" >/dev/null \
+        || echo "   NOTE: it is not subscribed to transaction.completed; add that event in Paddle"
+      ;;
+    *)
+      die "Paddle has more than one destination for $WEBHOOK_URL; leave one active and tell support which, nothing was changed"
+      ;;
+  esac
   [[ "$secret" == pdl_ntfset_* ]] || die "no webhook secret came back"
-  echo "   webhook destination created"
 
   confirm "Store the API key, client token, webhook secret and product id in SSM under $SSM_PREFIX?"
   put_secret "$SSM_PREFIX/PADDLE_API_KEY" "$PADDLE_KEY"
