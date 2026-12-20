@@ -61,6 +61,8 @@ pub mod code {
     pub const AGENT_ROLE_NOT_ALLOWED: &str = "agent_role_not_allowed";
     /// Ops routes need `KHAYNJO_OPS_TOKEN`; unset means not configured.
     pub const OPS_DISABLED: &str = "ops_disabled";
+    /// Ops: the shop a paid year would move to has an entitlement already.
+    pub const ENTITLEMENT_EXISTS: &str = "entitlement_exists";
 
     /// Every code there is (the README lists the same set; a test compares).
     #[cfg(test)]
@@ -98,6 +100,7 @@ pub mod code {
         AGENT_NOT_FOUND,
         AGENT_ROLE_NOT_ALLOWED,
         OPS_DISABLED,
+        ENTITLEMENT_EXISTS,
     ];
 }
 

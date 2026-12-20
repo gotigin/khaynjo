@@ -59,6 +59,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let pool = db::connect_and_migrate(&database_url).await?;
     let verifier = auth::FirebaseVerifier::new(firebase_project_id.clone());
     let billing_cfg = BillingConfig::from_env();
+    let billing_problems = billing_cfg.startup_problems();
+    if !billing_problems.is_empty() {
+        for problem in &billing_problems {
+            tracing::error!(%problem, "billing setup refused");
+        }
+        return Err(format!("billing setup refused: {}", billing_problems.join("; ")).into());
+    }
     if billing_cfg.enabled {
         tracing::info!(
             mode = billing_cfg.mode.as_str(),

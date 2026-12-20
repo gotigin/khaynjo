@@ -101,11 +101,19 @@ pub async fn create_checkout(
 }
 
 /// The transaction's `items` for Paddle. Live cloud is always an ad-hoc
-/// yearly INR amount — the price this service worked out for the ordered
+/// one-off INR amount for one prepaid year — the price this service worked out for the ordered
 /// configuration — against PADDLE_PRODUCT_ID; a `paddle_price_id` on its
 /// row is ignored (a catalog price is one fixed amount for every size).
 /// Support only is its fixed price id when the row has one, else an amount
 /// against the product.
+///
+/// The price has no billing cycle: a year is paid once and Paddle never
+/// charges the card again by itself (a recurring price made Paddle renew
+/// every year, and that renewal extended nothing). Buying again extends the
+/// shop's year from its current end (`activate_subscription`). The amount
+/// is tax exclusive (`external`): Paddle adds the tax on top, whatever the
+/// account's own setting says, so what Paddle reports as the subtotal is the
+/// price this service asked for (`payment_shortfall`).
 pub(crate) fn checkout_items(
     product_id: Option<&str>,
     plan: &PlanRow,
@@ -133,16 +141,51 @@ pub(crate) fn checkout_items(
         "quantity": 1,
         "price": {
             "name": name,
-            "description": "Khaynjo Cloud yearly (tax exclusive list; gateway adds tax)",
+            "description": "Khaynjo Cloud, one year prepaid (tax exclusive; tax added at checkout)",
             "product_id": product_id,
             "unit_price": {
                 "amount": price_inr_paise.to_string(),
                 "currency_code": "INR"
             },
-            "billing_cycle": { "interval": "year", "frequency": 1 },
-            "tax_mode": "account_setting"
+            "tax_mode": "external"
         }
     }]))
+}
+
+/// Why a completed Paddle transaction did not pay what its checkout asked:
+/// another currency than INR, or less than `expected_paise` before tax once
+/// any discount is taken off. `None`: it paid in full. `txn` is the
+/// transaction as Paddle's API or a webhook's `data` gives it. A
+/// transaction without readable totals has not shown that it paid, so it
+/// is short too.
+pub fn payment_shortfall(expected_paise: i64, txn: &serde_json::Value) -> Option<String> {
+    let currency = txn
+        .get("currency_code")
+        .or_else(|| txn.pointer("/details/totals/currency_code"))
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    if !currency.eq_ignore_ascii_case("INR") {
+        return Some(format!("paid in {:?}, not INR", currency));
+    }
+    let amount = |field: &str| -> Option<i64> {
+        let v = txn.pointer(&format!("/details/totals/{field}"))?;
+        match v {
+            serde_json::Value::String(s) => s.trim().parse().ok(),
+            serde_json::Value::Number(n) => n.as_i64(),
+            _ => None,
+        }
+    };
+    let Some(subtotal) = amount("subtotal") else {
+        return Some("the transaction has no readable subtotal".into());
+    };
+    let discount = amount("discount").unwrap_or(0);
+    let paid = subtotal - discount;
+    if paid < expected_paise {
+        return Some(format!(
+            "paid {paid} paise before tax, the checkout asked {expected_paise}"
+        ));
+    }
+    None
 }
 
 /// A Paddle transaction id as Paddle writes them: `txn_` and then letters and
@@ -317,7 +360,11 @@ mod tests {
         let price = &items[0]["price"];
         assert_eq!(price["product_id"], "pro_01khaynjo");
         assert_eq!(price["unit_price"], serde_json::json!({ "amount": "1234500", "currency_code": "INR" }));
-        assert_eq!(price["billing_cycle"], serde_json::json!({ "interval": "year", "frequency": 1 }));
+        assert!(
+            price.get("billing_cycle").is_none(),
+            "a recurring price lets Paddle charge the card again every year by itself: {items}"
+        );
+        assert_eq!(price["tax_mode"], "external", "the amount must be tax exclusive: {items}");
         assert_eq!(price["name"], "Live cloud · 40 GB · 7.5 Mbps");
 
         // Without the product it is not sold — never at the catalog price.
@@ -328,6 +375,31 @@ mod tests {
         // Support-only is no longer a self-serve offer; checkout must not
         // invent a catalog amount for it here either — callers refuse first.
         assert!(!pricing::is_self_serve_offer(pricing::OFFER_SUPPORT_ONLY));
+    }
+
+    #[test]
+    fn only_a_payment_in_full_and_in_inr_pays() {
+        let txn = |currency: &str, subtotal: serde_json::Value, discount: &str| {
+            serde_json::json!({
+                "id": "txn_01x",
+                "currency_code": currency,
+                "details": { "totals": { "subtotal": subtotal, "discount": discount, "tax": "180000", "total": "1180000" } }
+            })
+        };
+        let full = txn("INR", "1000000".into(), "0");
+        assert_eq!(payment_shortfall(1_000_000, &full), None);
+        // More than asked (a rounding upwards) is not short.
+        assert_eq!(payment_shortfall(999_999, &full), None);
+        for (what, t) in [
+            ("another currency", txn("USD", "1000000".into(), "0")),
+            ("a discount", txn("INR", "1000000".into(), "1")),
+            ("a lower amount", txn("INR", "999999".into(), "0")),
+            ("no subtotal", serde_json::json!({ "currency_code": "INR", "details": { "totals": {} } })),
+            ("no totals at all", serde_json::json!({ "currency_code": "INR" })),
+            ("no currency", serde_json::json!({ "details": { "totals": { "subtotal": "1000000" } } })),
+        ] {
+            assert!(payment_shortfall(1_000_000, &t).is_some(), "{what} was taken as paid in full");
+        }
     }
 
     #[test]

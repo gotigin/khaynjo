@@ -1392,6 +1392,104 @@ pub async fn book_owner(pool: &PgPool, books_id: Uuid) -> Result<Option<Uuid>, s
         .await
 }
 
+/// Why support could not move or remove a shop's paid year.
+#[derive(Debug)]
+pub enum OpsEntitlementError {
+    /// A shop id the cloud has never seen.
+    NotRegistered(Uuid),
+    /// The two shops belong to different accounts.
+    OtherAccount,
+    /// The shop has no entitlement to move or remove.
+    NoEntitlement(Uuid),
+    /// The shop it would move to has an entitlement row already.
+    TargetHasEntitlement(Uuid),
+    /// The same shop twice.
+    SameShop,
+    Db(sqlx::Error),
+}
+
+impl From<sqlx::Error> for OpsEntitlementError {
+    fn from(e: sqlx::Error) -> Self {
+        Self::Db(e)
+    }
+}
+
+/// The owner of a shop, its row locked (`FOR UPDATE`) for the transaction.
+async fn lock_book_owner(conn: &mut sqlx::PgConnection, books_id: Uuid) -> Result<Uuid, OpsEntitlementError> {
+    sqlx::query_scalar("SELECT account_id FROM books WHERE books_id = $1 FOR UPDATE")
+        .bind(books_id)
+        .fetch_optional(&mut *conn)
+        .await?
+        .ok_or(OpsEntitlementError::NotRegistered(books_id))
+}
+
+/// Support moves a shop's paid year to another shop of the same account
+/// (the owner started that shop afresh under a new id: owner's decision 8,
+/// 2026-12-20 — the year stays with its shop id and is moved only by hand).
+/// The row moves whole: plan, size, price and end date. The shop it moves to
+/// must have no entitlement row; remove that first if it should go.
+/// Locks as an activation does: the account's template row, then the shops
+/// (in id order).
+pub async fn ops_move_shop_entitlement(
+    pool: &PgPool,
+    from: Uuid,
+    to: Uuid,
+) -> Result<ShopEntitlementRow, OpsEntitlementError> {
+    if from == to {
+        return Err(OpsEntitlementError::SameShop);
+    }
+    let owner = book_owner(pool, from).await?.ok_or(OpsEntitlementError::NotRegistered(from))?;
+    let mut tx = pool.begin().await?;
+    lock_account_template(&mut tx, owner).await?;
+    let (first, second) = if from < to { (from, to) } else { (to, from) };
+    let a = lock_book_owner(&mut tx, first).await?;
+    let b = lock_book_owner(&mut tx, second).await?;
+    if a != owner || b != owner {
+        return Err(OpsEntitlementError::OtherAccount);
+    }
+    if shop_entitlement_for(&mut *tx, from).await?.is_none() {
+        return Err(OpsEntitlementError::NoEntitlement(from));
+    }
+    if shop_entitlement_for(&mut *tx, to).await?.is_some() {
+        return Err(OpsEntitlementError::TargetHasEntitlement(to));
+    }
+    sqlx::query("UPDATE shop_entitlements SET books_id = $2 WHERE books_id = $1")
+        .bind(from)
+        .bind(to)
+        .execute(&mut *tx)
+        .await?;
+    let moved = shop_entitlement_for(&mut *tx, to)
+        .await?
+        .ok_or(OpsEntitlementError::NoEntitlement(to))?;
+    tx.commit().await?;
+    tracing::warn!(%from, %to, account_id = %owner, "ops: a shop's paid year was moved to another shop");
+    Ok(moved)
+}
+
+/// Support removes a shop's entitlement (a refunded payment or a charge
+/// back: a refund in Paddle does not take the year away by itself). The
+/// shop's cloud copy stays; its sync is refused as for a shop that never
+/// bought, and it can buy again. Gives back the row that was removed.
+pub async fn ops_remove_shop_entitlement(
+    pool: &PgPool,
+    books_id: Uuid,
+) -> Result<ShopEntitlementRow, OpsEntitlementError> {
+    let owner = book_owner(pool, books_id).await?.ok_or(OpsEntitlementError::NotRegistered(books_id))?;
+    let mut tx = pool.begin().await?;
+    lock_account_template(&mut tx, owner).await?;
+    lock_book_owner(&mut tx, books_id).await?;
+    let row = shop_entitlement_for(&mut *tx, books_id)
+        .await?
+        .ok_or(OpsEntitlementError::NoEntitlement(books_id))?;
+    sqlx::query("DELETE FROM shop_entitlements WHERE books_id = $1")
+        .bind(books_id)
+        .execute(&mut *tx)
+        .await?;
+    tx.commit().await?;
+    tracing::warn!(%books_id, account_id = %owner, plan_id = %row.plan_id, ends_at = ?row.ends_at, "ops: a shop's entitlement was removed");
+    Ok(row)
+}
+
 /// Whether `account_id` owns the shop `books_id`.
 pub async fn book_owned_by(
     pool: &PgPool,
@@ -2512,7 +2610,7 @@ mod pg_tests {
             "quota_gb": 1_000_000, "speed_mbps": 100_000.0, "price_inr_paise": 100, "product": "khaynjo"
         });
         let paddle_says = |status: &str| {
-            serde_json::json!({ "id": txn, "status": status, "subscription_id": "sub_01made", "custom_data": lies })
+            serde_json::json!({ "id": txn, "status": status, "subscription_id": "sub_01made", "custom_data": lies, "currency_code": "INR", "details": { "totals": { "subtotal": "1000005", "discount": "0", "tax": "180001" } } })
         };
         let me = signed_in(owner);
 
@@ -2548,6 +2646,110 @@ mod pg_tests {
             .await
             .expect_err("another account confirmed this transaction");
         assert_eq!((err.status().as_u16(), err.code()), (403, "transaction_other_account"));
+    }
+
+    /// A Paddle payment pays its checkout only in full and in INR. Paddle's
+    /// amount was never compared: a payment in another currency, a discount
+    /// code, or any lower amount activated the year it was made for.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_a_payment_short_of_its_checkout_pays_nothing() {
+        let pool = pool().await;
+        let owner = signed_up(&pool).await;
+        let me = signed_in(owner);
+        let paid = |txn: &str, currency: &str, subtotal: &str, discount: &str| {
+            serde_json::json!({
+                "id": txn, "status": "completed", "currency_code": currency,
+                "details": { "totals": { "subtotal": subtotal, "discount": discount } }
+            })
+        };
+        for (what, currency, subtotal, discount) in [
+            ("another currency", "USD", "1000005", "0"),
+            ("a discount", "INR", "1000005", "500000"),
+            ("a lower amount", "INR", "1000004", "0"),
+        ] {
+            let shop = book(&pool, owner).await;
+            let txn = format!("txn_01{}", Uuid::new_v4().simple());
+            let made = paddle_checkout(&pool, owner, shop, &txn).await;
+            let (_, _, outcome) =
+                crate::billing::confirm_fetched_transaction(&pool, &me, &txn, &paid(&txn, currency, subtotal, discount))
+                    .await
+                    .unwrap();
+            assert_eq!(outcome, crate::billing::Activation::Superseded, "{what}");
+            assert!(shop_entitlement_for(&pool, shop).await.unwrap().is_none(), "{what} entitled the shop");
+            assert_eq!(checkout_by_id(&pool, made).await.unwrap().unwrap().status, "superseded", "{what}");
+        }
+        // The full price in INR pays.
+        let shop = book(&pool, owner).await;
+        let txn = format!("txn_01{}", Uuid::new_v4().simple());
+        paddle_checkout(&pool, owner, shop, &txn).await;
+        let (_, _, outcome) = crate::billing::confirm_fetched_transaction(&pool, &me, &txn, &paid(&txn, "INR", "1000005", "0"))
+            .await
+            .unwrap();
+        assert_eq!(outcome, crate::billing::Activation::Activated);
+    }
+
+    /// A year bought while the shop's year still runs starts where that year
+    /// ends (owner's decision 7, 2026-12-20), with the new size at once. It
+    /// used to restart the year on the day of payment: the days already paid
+    /// for were lost. A year bought after the term ended starts that day.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_buying_again_keeps_the_days_already_paid_for() {
+        let pool = pool().await;
+        let owner = signed_up(&pool).await;
+        let me = signed_in(owner);
+        let shop = book(&pool, owner).await;
+        let pay = |txn: String| {
+            let me = me.clone();
+            let pool = pool.clone();
+            async move {
+                let data = serde_json::json!({
+                    "id": txn, "status": "completed", "currency_code": "INR",
+                    "details": { "totals": { "subtotal": "1000005", "discount": "0" } }
+                });
+                crate::billing::confirm_fetched_transaction(&pool, &me, &txn, &data).await.unwrap()
+            }
+        };
+        let first = format!("txn_01{}", Uuid::new_v4().simple());
+        paddle_checkout(&pool, owner, shop, &first).await;
+        pay(first).await;
+        // 100 days of the first year are left.
+        let end = Utc::now() + Duration::days(100);
+        sqlx::query("UPDATE shop_entitlements SET ends_at = $2 WHERE books_id = $1")
+            .bind(shop)
+            .bind(end)
+            .execute(&pool)
+            .await
+            .unwrap();
+
+        let second = format!("txn_01{}", Uuid::new_v4().simple());
+        paddle_checkout(&pool, owner, shop, &second).await;
+        let (_, ends, outcome) = pay(second).await;
+        assert_eq!(outcome, crate::billing::Activation::Activated);
+        let row = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
+        let new_end = row.ends_at.unwrap();
+        assert!(
+            (new_end - (end + Duration::days(365))).num_seconds().abs() < 2,
+            "the second year did not start at the first one's end: {new_end} vs {end} + 365 days"
+        );
+        assert_eq!(ends, Some(new_end.to_rfc3339()), "confirm answered another end than the shop's");
+
+        // Ended (past its term): the next year starts on the day of payment.
+        sqlx::query("UPDATE shop_entitlements SET ends_at = $2 WHERE books_id = $1")
+            .bind(shop)
+            .bind(Utc::now() - Duration::days(3))
+            .execute(&pool)
+            .await
+            .unwrap();
+        let third = format!("txn_01{}", Uuid::new_v4().simple());
+        paddle_checkout(&pool, owner, shop, &third).await;
+        pay(third).await;
+        let after = shop_entitlement_for(&pool, shop).await.unwrap().unwrap().ends_at.unwrap();
+        assert!(
+            (after - (Utc::now() + Duration::days(365))).num_seconds().abs() < 5,
+            "a year bought after the term ended did not start today: {after}"
+        );
     }
 
     /// Support only bought for a shop after live cloud, both unpaid, both

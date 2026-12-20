@@ -86,6 +86,8 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/agents/{agent_id}` | — | signed-in lookup: agent type + `allowed_roles` (optional `?books_id=` for already-purchased filter) |
 | POST | `/v1/ops/agents` | — | **ops** (`X-Ops-Token` / `Bearer ops:…` = `KHAYNJO_OPS_TOKEN`): create an internal agent |
 | GET | `/v1/ops/commissions` | — | **ops**: pending/owed commission ledger (read-only; payouts later) |
+| POST | `/v1/ops/entitlements/move` | — | **ops**: move a shop's paid year to another shop of the same account `{from_books_id, to_books_id}` (the target must have none) |
+| POST | `/v1/ops/entitlements/remove` | — | **ops**: remove a shop's entitlement `{books_id}` (after a refund) |
 | GET | `/v1/billing/config` | — | sandbox/live + providers |
 | POST | `/v1/billing/checkout` | — | start Paddle (or mock): `plan_id`, and for `live_cloud` the shop's `books_id` (+ `quota_gb`, `speed_mbps`); optional `agent_id` + `purchase_role` |
 | POST | `/v1/billing/confirm` | — | activate after overlay pay: `transaction_id` of a checkout this account started here, then asked of Paddle's API; answers `ok`, `plan_id`, `ends_at`, `outcome` |
@@ -226,9 +228,25 @@ credit already taken off) — and nothing else. A Paddle transaction's
   is a no-op) and logged as a warning with its transaction id, subscription
   id and product. When its subscription is the one a paid checkout of this
   service started, the warning says it is a **renewal that was charged and
-  NOT applied**: Paddle renews the yearly item by itself and the shop's
-  term is not extended (auto-renewal is the owner's decision).
-- The amount Paddle charged is not compared with the checkout's price.
+  NOT applied**: only a checkout made while the price was still recurring
+  (before 2026-12-20) can renew; cancel that subscription in Paddle and
+  refund the payment.
+- **A year is prepaid once** (owner's decision 7, 2026-12-20): the Paddle
+  price has no billing cycle, so Paddle never charges the card again by
+  itself. A year bought while the shop's live cloud is still in its term
+  starts where that term ends (the days already paid for are kept) and the
+  new size applies at once; bought after the term ended, it starts that day.
+- **The amount is compared:** a Paddle payment pays its checkout only when
+  it was in INR and its subtotal less any discount (before tax) is at least
+  the checkout's price. The price is sent tax exclusive (`tax_mode:
+  external`), so that subtotal is the price. Otherwise the checkout is
+  `superseded` and a warning is logged (a person refunds or settles it).
+- **Startup guard:** with `BILLING_ENABLED=1`, the API refuses to start in
+  `BILLING_MODE=live` unless the Paddle API key is a live one
+  (`pdl_live_…`), the client token is live (`live_…`), the webhook secret
+  and `PADDLE_PRODUCT_ID` (`pro_…`) are set, `BILLING_ALLOW_MOCK` is off and
+  `BILLING_SUCCESS_URL`, `BILLING_CANCEL_URL` and `PUBLIC_API_BASE` are
+  `https://`. In sandbox it refuses live keys.
 - `outcome` in the answer of confirm and sandbox complete says what the call
   did: `activated` (the entitlement was written; the plan mail is sent),
   `already_active` (activated before; nothing changed), or `superseded`.
@@ -300,6 +318,7 @@ the client gets `internal` or `gateway`.
 | `agent_not_found` | 400 / 404 | checkout named an agent id that is unknown, suspended, or not an agent; lookup 404 when no active agent |
 | `agent_role_not_allowed` | 400 | purchase role not allowed for that agent type and shop state |
 | `ops_disabled` | 503 | ops routes need `KHAYNJO_OPS_TOKEN` (unset) |
+| `entitlement_exists` | 409 | ops: the shop a paid year would move to has an entitlement already |
 | `books_id_required` | 400 | `live_cloud` is bought for one shop: send its `books_id` |
 | `books_not_registered` | 400 | the shop is not registered yet (`POST /v1/sync/books` comes first) |
 | `invalid_books_id` | 400 | checkout: `books_id` is not a shop id |

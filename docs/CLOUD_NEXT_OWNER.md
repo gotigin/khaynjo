@@ -21,6 +21,8 @@
 
 ## Next — live flip (only after local/LAN green)
 
+**Runbook: [`LIVE_BILLING.md`](LIVE_BILLING.md)** (2026-12-20) — exact steps and the script that does them. The list below is the summary.
+
 1. Owner explicitly approves `BILLING_MODE=live`.
 2. Live catalog: quota/speed configure — min ₹10k/yr ex-tax (speed∶data 1∶2 at that floor); see [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 3. Live API key + client token + live notification URL → `/v1/billing/webhooks/paddle`.

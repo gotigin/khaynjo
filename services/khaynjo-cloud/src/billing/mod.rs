@@ -727,7 +727,27 @@ pub async fn activate_subscription(
         books_id,
         plan_id,
     };
+    // A Paddle payment pays its checkout only when it paid that checkout's
+    // price, in INR (before tax, any discount taken off). Otherwise nothing
+    // is written and a person settles it with the payer.
+    if provider == Provider::Paddle {
+        let txn = payload
+            .get("data")
+            .filter(|d| d.is_object())
+            .unwrap_or(&payload);
+        let asked = checkout.price_inr_paise.or(configured_price).unwrap_or(0);
+        if let Some(short) = paddle::payment_shortfall(asked, txn) {
+            tracing::warn!(%checkout_id, event_id, %short, "a Paddle payment did not pay its checkout's price");
+            return superseded
+                .record(tx, "the payment did not pay the checkout's price in INR")
+                .await;
+        }
+    }
     let now = Utc::now();
+    // A year bought while the shop's live cloud is still in its term starts
+    // where that term ends, so the days already paid for are kept (and the
+    // new size applies at once). After the term, it starts now.
+    let mut year_from = now;
     if let Some(bid) = books_id {
         if let Some(term) = db::lock_shop_term(&mut tx, bid).await? {
             // A checkout made before the shop's current entitlement began
@@ -749,10 +769,15 @@ pub async fn activate_subscription(
                     .record(tx, "support only for a shop whose live cloud is in force")
                     .await;
             }
+            if plan_id == pricing::OFFER_LIVE_CLOUD && term.includes_live_cloud && term.status == "active" {
+                if let Some(end) = term.ends_at.filter(|end| *end > now) {
+                    year_from = end;
+                }
+            }
         }
     }
 
-    let ends_at = now + Duration::days(365);
+    let ends_at = year_from + Duration::days(365);
     // Shop row first. Account subscription is only the latest checkout
     // template and must not be the thing that moves a sibling's entitlement.
     if let Some(bid) = books_id {
@@ -934,7 +959,7 @@ impl Superseded<'_> {
     async fn record(
         self,
         mut tx: sqlx::Transaction<'_, sqlx::Postgres>,
-        why: &'static str,
+        why: &str,
     ) -> Result<Activation, BillingError> {
         db::mark_checkout_superseded(&mut tx, self.checkout_id).await?;
         db::mark_billing_event_processed(&mut tx, self.provider.as_str(), self.event_id).await?;

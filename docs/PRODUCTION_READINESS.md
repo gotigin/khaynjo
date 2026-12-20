@@ -93,13 +93,13 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 | 4 Khaynjo's own-token WhatsApp panel vs Connect | W5; Phase 3a |
 | 5 WhatsApp through Connect: per shop or per account; included or priced; where sign-up happens | Phase 3a |
 | 6 Cloud SMS: provider, pricing model, DLT sender ids and templates, when local vs cloud, CRM campaigns by cloud | Phase 3c |
-| 7 Buying again before the year ends; yearly auto-renewal or a prepaid year | Cloud billing, live flip |
-| 8 A paid year when the shop's cloud copy is destroyed or the shop starts fresh | Cloud billing |
+| 7 ~~Buying again before the year ends; yearly auto-renewal or a prepaid year~~ **Decided 2026-12-20:** prepaid year, no auto-renewal; buying again starts the new year at the current end (`pg_buying_again_keeps_the_days_already_paid_for`) | Cloud billing, live flip |
+| 8 ~~A paid year when the shop's cloud copy is destroyed or the shop starts fresh~~ **Decided 2026-12-20:** the year stays with its shop id (a destroy keeps it); support moves it by hand on request (`POST /v1/ops/entitlements/move`, also `…/remove` after a refund; `pg_support_moves_or_removes_a_paid_year`) | Cloud billing |
 | 9 The three sibling clouds: now, or after Khaynjo is proven | Section 3.3 |
 | 10 Khaynjo copies the install's old shared printers into a shop that has none | Printers |
 | 11 The error bar covers the bottom button (worst in Moklanjo) | A UI fix |
 | 12 The Local SMS and WhatsApp settings icons are copies of the Alerts bell | New icons |
-| 13 Cloud items 23 and the 24-hour part of 24, the credit-hold rule, comparing the paid amount and currency | Cloud billing, live flip |
+| 13 ~~Cloud items 23 and the 24-hour part of 24, the credit-hold rule, comparing the paid amount and currency~~ **Closed 2026-12-20:** amount and currency are compared (C3); 23 and 24 are moot (C4) | Cloud billing, live flip |
 | 14 Relinking a shop to another account (47); item 51 (queued messages brought back by a restore) | Khaynjo sync; SMS |
 | 15 Site duplicate tabs (N5) | Site |
 | 16 A new site message while the Paddle overlay is open in another tab | Site |
@@ -143,10 +143,10 @@ Full text in [`MULTI_SERVER_MESSAGING_WAVE.md`](MULTI_SERVER_MESSAGING_WAVE.md)
 
 | # | Item | Who | Source / note |
 |---|---|---|---|
-| C1 | **Live billing flip**: only after local/LAN is green and the owner approves `BILLING_MODE=live`; live Paddle catalog (quota/speed, min ₹10,000/yr ex-tax; speed∶data 1∶2 at that floor), live API key, client token, notification URL to `/v1/billing/webhooks/paddle`, live `paddle_price_id`s, SSM secrets, `BILLING_ALLOW_MOCK=0`, SES production sending for `noreply@khaynjo.com` | Owner | ◇ `CLOUD_NEXT_OWNER.md` |
-| C2 | One real card end to end on `khaynjo.com` / `api.khaynjo.com` after the flip | Owner | ◇ |
-| C3 | Compare the paid amount and currency with the checkout's price (not compared on purpose until the owner decides) | Decide | Tracker item 21, decision 13 |
-| C4 | Cloud items 23 and 24 (retrieve-only month; credit hold) | Decide | Tracker decision 13 |
+| C1 | **Live billing flip**: only after local/LAN is green and the owner approves `BILLING_MODE=live`; live Paddle catalog (quota/speed, min ₹10,000/yr ex-tax; speed∶data 1∶2 at that floor), live API key, client token, notification URL to `/v1/billing/webhooks/paddle`, live `paddle_price_id`s, SSM secrets, `BILLING_ALLOW_MOCK=0`, SES production sending for `noreply@khaynjo.com` | Owner | ◇ Steps: [`LIVE_BILLING.md`](LIVE_BILLING.md) (2026-12-20: one script, `services/khaynjo-cloud/scripts/live-billing-flip.sh`, does the product, webhook, SSM secrets and ECS switch; the API refuses to start live with sandbox or missing settings). The deployed API is older than PR #9 and must be redeployed first |
+| C2 | One real card end to end on `khaynjo.com` / `api.khaynjo.com` after the flip | Owner | ◇ Final test stage; checks listed in [`LIVE_BILLING.md`](LIVE_BILLING.md) |
+| C3 | Compare the paid amount and currency with the checkout's price | Agent | **Done 2026-12-20:** a Paddle payment pays its checkout only in INR and at least its price before tax (prices sent tax exclusive, `tax_mode: external`); otherwise superseded and logged (`pg_a_payment_short_of_its_checkout_pays_nothing`) |
+| C4 | Cloud items 23 and 24 (retrieve-only month; credit hold) | — | **Moot since 2026-12-15:** support only is not sold and a support credit is ₹0, so neither can happen on a new purchase |
 | C5 | **Port per-shop entitlements, sync hardening and the error shape to Moklanjo, Kirano, Tabiyat clouds** (they still sell Steady / Swift / Priority per account); copy, then diverge | Decide, then Agent | Tracker decision 9 |
 | C6 | Hosted bring-up of the four clouds (AWS ECS, Postgres) and the dev stack after copying the owner's dev database | Owner | Tracker § Owner's test round 3; this wave never touched AWS |
 | C7 | The cloud's **Postgres suite, unit tests and shop smoke** stay green (unit 30, Postgres 41, smoke 97/97 on 2026-12-07): rerun before any deploy | Agent | **Re-run 2026-12-14:** unit 30 pass / 41 `#[ignore]` (Postgres needs Docker — not available on this host). Shop smoke not re-run (needs hosted stack). Re-run Postgres + smoke before any deploy. Agent attribution pg tests: `pg_agent_attribution_and_commission`, `pg_ops_disabled_without_token` (2026-12-16). **Re-run 2026-12-19 (main `fe23b84`):** `cargo test -- --include-ignored` against a throwaway local Postgres 16: **82 passed, 0 failed, 0 ignored** (unit and Postgres). Shop smoke against the debug API on that Postgres (no Docker here, so started by hand): it had gone stale — it still bought support only, which checkout refuses since that offer stopped being sold (`unknown_offer`), and wanted a floor and support price above 0, which are now folded into the unit rates. Updated to the rules in `pricing.rs` (support only refused for both shops, the stale checkout c1 is a live-cloud checkout at the minimum, A2 stays a shop with nothing bought: pull and push 402, `entitlement` null); **94 passed, 0 failed, 0 skipped**. Still to re-run before a deploy: the same against the hosted stack's build. |

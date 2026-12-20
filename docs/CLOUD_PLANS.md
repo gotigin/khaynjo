@@ -244,7 +244,10 @@ Rough stand at **minimum**: customer **₹10,000** vs infra **~₹6,350** → ab
 ## 4. Cancellation and refund (commercial)
 
 Prepaid cloud/support terms are not unwound mid-term as a normal path; next
-renewal is always the customer’s choice; exceptions go to
+renewal is always the customer’s choice (no card is charged automatically:
+each year is paid once, and a year bought before the current one ends starts
+where it ends, with a new size applying at once — owner's decision,
+2026-12-20); exceptions go to
 [support@gotigin.com](mailto:support@gotigin.com). Full policy stack:
 
 - Company: https://gotigin.com/cancellation  
