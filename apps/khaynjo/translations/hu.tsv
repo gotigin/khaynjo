@@ -213,15 +213,6 @@ sms_local_busy	A telefont már keresi
 sms_local_not_allowed	Az SMS párosítást nem szabad módosítani
 sms_local_not_answering	A telefon {time} óta nem válaszol. Az SMS a sorban marad: tartsa a telefont a bolt Wi-Fi-jén, az SMS Gateway legyen nyitva. Ha most más a címe, koppintson a «Telefon elfelejtése» gombra, majd párosítsa újra.
 sms_local_refused	A telefon már nem fogadja el ezt a kasszát (az SMS Gatewayt újratelepítették, vagy ezt a kasszát ott eltávolították). Az SMS a sorban marad: koppintson a «Telefon elfelejtése» gombra, majd párosítsa újra.
-whatsapp_cloud_help	Használja saját Meta WhatsApp Cloud API-ját. Hozzon létre System User tokent whatsapp_business_messaging jogosultsággal (az irányítópult ideiglenes tokenjei lejárnak). Az adatok csak ezen a Szerveren maradnak — az extra kasszákon soha. Az „Elfogadva” azt jelenti, hogy a Meta átvette a kérést, nem azt, hogy a vendég megkapta.
-whatsapp_phone_id_ph	Telefonszám-azonosító
-whatsapp_token_ph	Hozzáférési token (hagyja üresen a megtartáshoz)
-whatsapp_template_ph	Számlasablon neve (nem kötelező)
-whatsapp_template_lang_ph	Sablon nyelve (pl. en)
-whatsapp_enable	Engedélyezés
-whatsapp_disable	Ki
-whatsapp_save	WhatsApp mentése
-whatsapp_test	Kapcsolat tesztelése
 whatsapp_disconnect	Leválasztás
 whatsapp_send_bill	Küldés WhatsAppon
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Nem mértékegységsor
 msg_not_allowed	Nem engedélyezett
 msg_not_allowed_for_your_role	A szerepköre számára nem engedélyezett
 msg_not_allowed_to_change_whatsapp	Nincs jogosultsága a WhatsApp-hozzájárulás módosítására
-msg_not_allowed_to_change_whatsapp_2	Nincs jogosultsága a WhatsApp-beállítások módosítására
 msg_not_allowed_to_send_whatsapp	Nincs jogosultsága számlák küldésére WhatsAppon
-msg_not_allowed_to_test_whatsapp	Nincs jogosultsága a WhatsApp tesztelésére
 msg_not_base64	Nem base64
 msg_nothing_called_in_stock	Nincs „{item}” nevű tétel a készletben
 msg_nothing_to_attach	Nincs mit csatolni
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	Az USB {vid}:{pid} eszköznek nincs CUPS-sora — adja
 msg_unknown_booking_status	Ismeretlen foglalási állapot
 msg_unknown_picker_row	Ismeretlen választósor
 msg_unlock_as_owner_to_change	Oldja fel «Tulajdonos»-ként a márka módosításához
-msg_whatsapp_cloud_is_not_configured	A WhatsApp Cloud nincs beállítva a Szerveren
-msg_whatsapp_key_file_is_damaged	A WhatsApp kulcsfájlja sérült — «Leválasztás», majd csatlakoztassa újra
-msg_whatsapp_outcome_unknown_after_upload	A WhatsApp eredménye a feltöltés után ismeretlen — újrapróbálás előtt nézze meg a kimenő üzeneteket ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	A WhatsApp eredménye ismeretlen — újrapróbálás előtt nézze meg a kimenő üzeneteket ({m})
 msg_windows_does_not_know_the	A Windows nem ismeri a(z) „{name}” nyomtatót
 msg_write_webp	WebP írása: {e}
 msg_you_cannot_change_your_own	Saját képernyőit és jogait nem módosíthatja — kérje meg a «Tulajdonos»-t
@@ -1637,8 +1622,6 @@ msg_cannot_open	nem nyitható meg: {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	a(z) {mac} Bluetooth-nyomtató nem érhető el ({err}) — előbb párosítsa a rendszerbeállításokban
 msg_content_targets_exist_on_android	content:// célok csak Androidon léteznek
 msg_content_write_failed	a content:// írás sikertelen
-msg_decrypt_failed_reconnect_whatsapp_credential	a visszafejtés sikertelen — csatlakoztassa újra a WhatsApp hitelesítő adatait
-msg_encrypt_failed	a titkosítás sikertelen
 msg_full_patch_missing_books	a teljes csomagból hiányoznak a könyvek
 msg_held_job_could_not_be	a(z) {job} visszatartott feladat nem törölhető (Windows error {code}); olvasva: {read}
 msg_last_session_mode_must_be	az utolsó munkamenet módja csak szerver vagy kliens lehet
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	válassza ki a konyhai nyomtatót név szerint, 
 msg_print_worker_failed_to_start	a nyomtatási folyamat nem indult el ({e})
 msg_print_worker_stopped_restart_the	a nyomtatási folyamat leállt — indítsa újra az alkalmazást, majd próbálja újra
 msg_printing_is_not_supported_on	a nyomtatás ezen a rendszeren nem támogatott
-msg_secret_blob_too_short	a titkos adatblokk túl rövid
 msg_the_driver_of_did_not	a(z) „{name}” illesztőprogramja nem adta meg a beállításait
 msg_the_driver_of_did_not_2	a(z) „{name}” illesztőprogramja nem nyílt meg
 msg_the_driver_of_does_not	a(z) „{name}” illesztőprogramja nem jelzi, milyen papírra van állítva
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Pincérhívás
 msg_xtill_waitlist	Várólista
 msg_xtill_wallet_spend	Fizetés a tárcából
 msg_xtill_wallet_top_up	Tárca feltöltése
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud hitelesítő adatok
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud leválasztása
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud beállítások
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud teszt
 msg_xtill_whatsapp_bill_send	Számla küldése WhatsAppon
 msg_xtill_whatsapp_consent	WhatsApp-hozzájárulás
 msg_xtill_write_off_credit	Kintlévőség leírása
@@ -2397,3 +2375,21 @@ rp_total_assets	Eszközök összesen
 rp_creditors	Hitelezők (mi tartozunk nekik)
 rp_total_liabilities	Kötelezettségek összesen
 rp_net_position	Nettó pozíció (eszközök − kötelezettségek)
+wa_connect_help	Csatlakoztassa a bolt saját WhatsApp Business számát. A számlák ezután PDF-ként mennek az ügyfeleknek erről a számról. Egy év élő felhővel jár; a WhatsApp-üzenetek díját a Meta közvetlenül a boltnak számlázza.
+wa_connect	WhatsApp csatlakoztatása
+wa_check_again	Ellenőrzés újra
+wa_state_connected	Csatlakoztatva: {name} · {number}
+wa_state_not_connected	Még nincs csatlakoztatott WhatsApp-szám. Koppintson a WhatsApp csatlakoztatása gombra, és a böngészőben válassza ki vagy adja hozzá a bolt számát.
+wa_state_review	A Meta még ellenőrzi a számlaüzenetet. Amíg nem hagyja jóvá, a számla csak azokhoz az ügyfelekhez jut el, akik az elmúlt 24 órában írtak a boltnak.
+msg_wa_sign_in	Előbb jelentkezzen be Khaynjo-fiókjába a Beállításokban
+msg_wa_needs_live	A WhatsApp egy év élő felhővel jár. Ennek a boltnak most nincs ilyen.
+msg_wa_not_connected	Előbb a Beállításokban koppintson a WhatsApp csatlakoztatása gombra
+msg_wa_template_pending	A Meta még nem hagyta jóvá a számlaüzenetet. Próbálja újra később.
+msg_wa_refused	A WhatsApp nem fogadta el ezt a számlát. Ellenőrizze az ügyfél számát.
+msg_wa_unavailable	A WhatsApp most nem érhető el a Khaynjo-felhőből
+msg_wa_bill_already	Ezt a számlát már elküldték WhatsAppon
+msg_wa_bill_sent	Számla elküldve WhatsAppon
+msg_wa_bill_unknown	A WhatsApp nem válaszolt. Nézze meg az ügyféllel folytatott csevegést, mielőtt újra elküldi a számlát.
+msg_wa_link_opened	A WhatsApp-regisztráció megnyílt a böngészőben. Fejezze be ott, majd koppintson az Ellenőrzés újra gombra.
+msg_wa_disconnected	WhatsApp leválasztva
+msg_wa_busy	A WhatsApp foglalt. Próbálja újra egy pillanat múlva.

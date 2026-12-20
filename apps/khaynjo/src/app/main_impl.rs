@@ -304,6 +304,7 @@ impl App {
                 makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal()
             });
             print_share::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
+            wa_connect::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
             // What a printer's driver is set to is read on a worker (CUPS /
             // the Windows print API).
             os_paper::set_notify(makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal);
@@ -397,6 +398,9 @@ impl App {
                     }
                     None => {}
                 }
+            }
+            if wa_connect::answer_ready() {
+                self.take_whatsapp_answer(cx);
             }
             let phone = sms_gateway::take_phone_news();
             if phone != sms_gateway::PhoneNews::default() {

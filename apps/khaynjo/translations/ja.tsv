@@ -213,15 +213,6 @@ sms_local_busy	すでに電話を探しています
 sms_local_not_allowed	SMS の接続を変更できません
 sms_local_not_answering	電話から {time} 以降応答がありません。SMS は待ち行列のままです。電話を店の Wi-Fi につなぎ、SMS Gateway を開いたままにしてください。アドレスが変わった場合は、「電話を忘れる」を押してから再度接続してください。
 sms_local_refused	電話がこのレジを受け付けなくなりました（SMS Gateway が再インストールされたか、電話側でこのレジが削除されました）。SMS は待ち行列のままです。「電話を忘れる」を押してから再度接続してください。
-whatsapp_cloud_help	ご自身の Meta WhatsApp Cloud API を使います。whatsapp_business_messaging を持つ System User トークンを作成してください（ダッシュボードの一時トークンは期限切れになります）。認証情報はこのサーバーにのみ保存され、追加レジには保存されません。「受理」は Meta がリクエストを受け取ったという意味で、お客様に届いたという意味ではありません。
-whatsapp_phone_id_ph	電話番号 ID
-whatsapp_token_ph	アクセストークン（そのまま使う場合は空欄）
-whatsapp_template_ph	伝票テンプレート名（任意）
-whatsapp_template_lang_ph	テンプレートの言語（例: en）
-whatsapp_enable	有効にする
-whatsapp_disable	オフ
-whatsapp_save	WhatsApp を保存
-whatsapp_test	接続をテスト
 whatsapp_disconnect	切断
 whatsapp_send_bill	WhatsApp で送信
 whatsapp_consent	WhatsApp同意
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	単位の行ではありません
 msg_not_allowed	許可されていません
 msg_not_allowed_for_your_role	あなたの役割では許可されていません
 msg_not_allowed_to_change_whatsapp	WhatsApp の同意を変更する権限がありません
-msg_not_allowed_to_change_whatsapp_2	WhatsApp の設定を変更する権限がありません
 msg_not_allowed_to_send_whatsapp	WhatsApp で伝票を送る権限がありません
-msg_not_allowed_to_test_whatsapp	WhatsApp をテストする権限がありません
 msg_not_base64	base64 ではありません
 msg_nothing_called_in_stock	在庫に「{item}」という名前のものはありません
 msg_nothing_to_attach	添付するものがありません
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} に CUPS キューがありません �
 msg_unknown_booking_status	不明な予約状態です
 msg_unknown_picker_row	不明な選択リストの行です
 msg_unlock_as_owner_to_change	ブランドを変更するにはオーナーとしてロックを解除してください
-msg_whatsapp_cloud_is_not_configured	サーバーで WhatsApp Cloud が設定されていません
-msg_whatsapp_key_file_is_damaged	WhatsApp のキーファイルが壊れています — 「切断」してから接続し直してください
-msg_whatsapp_outcome_unknown_after_upload	アップロード後の WhatsApp の結果が不明です — 再試行の前に送信箱を確認してください（{m}）
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp の結果が不明です — 再試行の前に送信箱を確認してください（{m}）
 msg_windows_does_not_know_the	Windows はプリンター「{name}」を認識していません
 msg_write_webp	WebP の書き込み: {e}
 msg_you_cannot_change_your_own	自分の画面や権限は変更できません — オーナーに依頼してください
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} を開けません: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth プリンター {mac} に接続できません（{err}）— 先にシステム設定でペアリングしてください
 msg_content_targets_exist_on_android	content:// の宛先は Android にのみあります
 msg_content_write_failed	content:// への書き込みに失敗しました
-msg_decrypt_failed_reconnect_whatsapp_credential	復号に失敗しました — WhatsApp の認証情報を接続し直してください
-msg_encrypt_failed	暗号化に失敗しました
 msg_full_patch_missing_books	完全な更新データに帳簿がありません
 msg_held_job_could_not_be	保留中のジョブ {job} を削除できませんでした（Windows error {code}）。読み取り: {read}
 msg_last_session_mode_must_be	前回のセッションのモードは server または client でなければなりません
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	厨房プリンターを名前で選ぶか、設
 msg_print_worker_failed_to_start	印刷処理を起動できませんでした（{e}）
 msg_print_worker_stopped_restart_the	印刷処理が停止しました — アプリを再起動してから、もう一度お試しください
 msg_printing_is_not_supported_on	このシステムでは印刷に対応していません
-msg_secret_blob_too_short	秘密データが短すぎます
 msg_the_driver_of_did_not	「{name}」のドライバーが設定を返しませんでした
 msg_the_driver_of_did_not_2	「{name}」のドライバーを開けませんでした
 msg_the_driver_of_does_not	「{name}」のドライバーは、どの用紙に設定されているかを示していません
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	ウェイター呼び出し
 msg_xtill_waitlist	ウェイティングリスト
 msg_xtill_wallet_spend	ウォレット支払
 msg_xtill_wallet_top_up	ウォレット入金
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloudの認証情報
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloudの切断
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloudの設定
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloudのテスト
 msg_xtill_whatsapp_bill_send	WhatsAppでの伝票送信
 msg_xtill_whatsapp_consent	WhatsAppの同意
 msg_xtill_write_off_credit	掛けの貸倒処理
@@ -2397,3 +2375,21 @@ rp_total_assets	資産合計
 rp_creditors	買掛先（当方が支払う）
 rp_total_liabilities	負債合計
 rp_net_position	純資産（資産 − 負債）
+wa_connect_help	お店専用の WhatsApp Business 番号を接続します。接続後、伝票はその番号から PDF でお客様に送られます。ライブクラウド 1 年分に含まれます。WhatsApp メッセージの料金は Meta からお店に直接請求されます。
+wa_connect	WhatsApp を接続
+wa_check_again	再確認
+wa_state_connected	接続済み: {name} · {number}
+wa_state_not_connected	WhatsApp 番号はまだ接続されていません。「WhatsApp を接続」をタップして、ブラウザでお店の番号を選ぶか追加してください。
+wa_state_review	Meta が伝票メッセージをまだ審査中です。承認されるまでは、過去 24 時間以内にお店へメッセージを送ったお客様にしか伝票が届きません。
+msg_wa_sign_in	先に設定で Khaynjo アカウントにサインインしてください
+msg_wa_needs_live	WhatsApp はライブクラウド 1 年分に含まれます。このお店には現在ありません。
+msg_wa_not_connected	先に設定で「WhatsApp を接続」してください
+msg_wa_template_pending	Meta が伝票メッセージをまだ承認していません。しばらくしてからもう一度お試しください。
+msg_wa_refused	WhatsApp がこの伝票を受け付けませんでした。お客様の番号を確認してください。
+msg_wa_unavailable	現在 Khaynjo クラウドから WhatsApp を利用できません
+msg_wa_bill_already	この伝票は WhatsApp で送信済みです
+msg_wa_bill_sent	伝票を WhatsApp で送信しました
+msg_wa_bill_unknown	WhatsApp から応答がありません。伝票を再送する前に、お客様とのチャットを確認してください。
+msg_wa_link_opened	ブラウザで WhatsApp の登録ページを開きました。そこで完了してから「再確認」をタップしてください。
+msg_wa_disconnected	WhatsApp を切断しました
+msg_wa_busy	WhatsApp が混み合っています。少し待ってからもう一度お試しください。

@@ -213,15 +213,6 @@ sms_local_busy	Telefon jest już szukany
 sms_local_not_allowed	Nie wolno zmieniać parowania SMS
 sms_local_not_answering	Telefon nie odpowiada od {time}. SMS zostaje w kolejce: trzymaj telefon w Wi-Fi sklepu z otwartym SMS Gateway. Jeśli ma teraz inny adres, dotknij «Zapomnij telefon» i sparuj go ponownie.
 sms_local_refused	Telefon nie przyjmuje już tej kasy (SMS Gateway zainstalowano ponownie albo ta kasa została tam usunięta). SMS zostaje w kolejce: dotknij «Zapomnij telefon» i sparuj go ponownie.
-whatsapp_cloud_help	Użyj własnego Meta WhatsApp Cloud API. Utwórz token System User z whatsapp_business_messaging (tymczasowe tokeny z panelu wygasają). Dane zostają tylko na tym Serwerze — nigdy na dodatkowych kasach. „Przyjęto” oznacza, że Meta przyjęła żądanie, a nie że gość je otrzymał.
-whatsapp_phone_id_ph	ID numeru telefonu
-whatsapp_token_ph	Token dostępu (zostaw puste, aby zachować)
-whatsapp_template_ph	Nazwa szablonu rachunku (opcjonalnie)
-whatsapp_template_lang_ph	Język szablonu (np. en)
-whatsapp_enable	Włącz
-whatsapp_disable	Wył.
-whatsapp_save	Zapisz WhatsApp
-whatsapp_test	Testuj połączenie
 whatsapp_disconnect	Rozłącz
 whatsapp_send_bill	Wyślij przez WhatsApp
 whatsapp_consent	Zgoda WhatsApp
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	To nie jest wiersz jednostki
 msg_not_allowed	Niedozwolone
 msg_not_allowed_for_your_role	Niedozwolone dla Twojej roli
 msg_not_allowed_to_change_whatsapp	Brak uprawnień do zmiany zgody WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Brak uprawnień do zmiany ustawień WhatsApp
 msg_not_allowed_to_send_whatsapp	Brak uprawnień do wysyłania rachunków przez WhatsApp
-msg_not_allowed_to_test_whatsapp	Brak uprawnień do testowania WhatsApp
 msg_not_base64	To nie jest base64
 msg_nothing_called_in_stock	Brak w magazynie czegoś o nazwie „{item}”
 msg_nothing_to_attach	Nie ma czego dołączyć
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} nie ma kolejki CUPS — dodaj drukark�
 msg_unknown_booking_status	Nieznany status rezerwacji
 msg_unknown_picker_row	Nieznany wiersz wyboru
 msg_unlock_as_owner_to_change	Odblokuj jako Właściciel, aby zmienić markę
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud nie jest skonfigurowany na Serwerze
-msg_whatsapp_key_file_is_damaged	Plik klucza WhatsApp jest uszkodzony — «Rozłącz» i połącz ponownie
-msg_whatsapp_outcome_unknown_after_upload	Wynik WhatsApp nieznany po wysłaniu — sprawdź skrzynkę nadawczą przed ponowną próbą ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Wynik WhatsApp nieznany — sprawdź skrzynkę nadawczą przed ponowną próbą ({m})
 msg_windows_does_not_know_the	Windows nie zna drukarki „{name}”
 msg_write_webp	Zapis WebP: {e}
 msg_you_cannot_change_your_own	Nie możesz zmieniać własnych ekranów ani uprawnień — poproś Właściciela
@@ -1637,8 +1622,6 @@ msg_cannot_open	nie można otworzyć {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	brak połączenia z drukarką Bluetooth {mac} ({err}) — najpierw sparuj ją w ustawieniach systemu
 msg_content_targets_exist_on_android	cele content:// istnieją tylko na Androidzie
 msg_content_write_failed	zapis do content:// nie powiódł się
-msg_decrypt_failed_reconnect_whatsapp_credential	odszyfrowanie nie powiodło się — połącz ponownie dane logowania WhatsApp
-msg_encrypt_failed	szyfrowanie nie powiodło się
 msg_full_patch_missing_books	w pełnej poprawce brakuje ksiąg
 msg_held_job_could_not_be	nie udało się usunąć wstrzymanego zadania {job} (Windows error {code}); odczytano: {read}
 msg_last_session_mode_must_be	tryb ostatniej sesji musi być server lub client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	wybierz drukarkę kuchenną po nazwie lub użyj 
 msg_print_worker_failed_to_start	proces drukowania nie uruchomił się ({e})
 msg_print_worker_stopped_restart_the	proces drukowania zatrzymał się — uruchom ponownie aplikację i spróbuj jeszcze raz
 msg_printing_is_not_supported_on	drukowanie nie jest obsługiwane w tym systemie
-msg_secret_blob_too_short	tajny blok danych jest za krótki
 msg_the_driver_of_did_not	sterownik „{name}” nie podał swoich ustawień
 msg_the_driver_of_did_not_2	sterownik „{name}” nie otworzył się
 msg_the_driver_of_does_not	sterownik „{name}” nie podaje, jaki papier jest ustawiony
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Wezwanie kelnera
 msg_xtill_waitlist	Lista oczekujących
 msg_xtill_wallet_spend	Zapłać z portfela
 msg_xtill_wallet_top_up	Doładuj portfel
-msg_xtill_whatsapp_cloud_credentials	Dane logowania WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Odłącz WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Ustawienia WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Test WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Wyślij rachunek przez WhatsApp
 msg_xtill_whatsapp_consent	Zgoda WhatsApp
 msg_xtill_write_off_credit	Odpisz kredyt
@@ -2397,3 +2375,21 @@ rp_total_assets	Aktywa razem
 rp_creditors	Wierzyciele (jesteśmy im winni)
 rp_total_liabilities	Zobowiązania razem
 rp_net_position	Pozycja netto (aktywa − zobowiązania)
+wa_connect_help	Połącz własny numer WhatsApp Business sklepu. Rachunki trafiają wtedy do klientów jako PDF z tego numeru. W pakiecie z rokiem chmury na żywo; Meta nalicza opłaty za wiadomości WhatsApp bezpośrednio sklepowi.
+wa_connect	Połącz WhatsApp
+wa_check_again	Sprawdź ponownie
+wa_state_connected	Połączono: {name} · {number}
+wa_state_not_connected	Nie połączono jeszcze żadnego numeru WhatsApp. Dotknij Połącz WhatsApp, aby wybrać lub dodać numer sklepu w przeglądarce.
+wa_state_review	Meta wciąż sprawdza wiadomość z rachunkiem. Dopóki nie zostanie zatwierdzona, rachunek dotrze tylko do klientów, którzy napisali do sklepu w ciągu ostatnich 24 godzin.
+msg_wa_sign_in	Najpierw zaloguj się do konta Khaynjo w Ustawieniach
+msg_wa_needs_live	WhatsApp jest dostępny z rokiem chmury na żywo. Ten sklep teraz go nie ma.
+msg_wa_not_connected	Najpierw połącz WhatsApp w Ustawieniach
+msg_wa_template_pending	Meta jeszcze nie zatwierdziła wiadomości z rachunkiem. Spróbuj ponownie później.
+msg_wa_refused	WhatsApp nie przyjął tego rachunku. Sprawdź numer klienta.
+msg_wa_unavailable	WhatsApp jest teraz niedostępny w chmurze Khaynjo
+msg_wa_bill_already	Ten rachunek został już wysłany przez WhatsApp
+msg_wa_bill_sent	Rachunek wysłany przez WhatsApp
+msg_wa_bill_unknown	WhatsApp nie odpowiedział. Sprawdź czat z klientem, zanim wyślesz rachunek ponownie.
+msg_wa_link_opened	Rejestracja w WhatsApp otworzyła się w przeglądarce. Dokończ ją tam, a potem dotknij Sprawdź ponownie.
+msg_wa_disconnected	WhatsApp rozłączony
+msg_wa_busy	WhatsApp jest zajęty. Spróbuj ponownie za chwilę.

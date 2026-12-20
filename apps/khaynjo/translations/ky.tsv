@@ -213,15 +213,6 @@ sms_local_busy	Телефон изделып жатат
 sms_local_not_allowed	SMS туташуусун өзгөртүүгө болбойт
 sms_local_not_answering	Телефон {time} убактысынан бери жооп бербей жатат. SMS кезекте калат: телефонду дүкөндүн Wi-Fi тармагында, SMS Gateway ачык абалда кармаңыз. Эгер азыр анын башка дареги болсо, «Телефонду унутуу» баскычын басып, кайра туташтырыңыз.
 sms_local_refused	Телефон мындан ары бул кассаны кабыл албайт (SMS Gateway кайра орнотулду же бул касса ал жакта өчүрүлдү). SMS кезекте калат: «Телефонду унутуу» баскычын басып, кайра туташтырыңыз.
-whatsapp_cloud_help	Өзүңүздүн Meta WhatsApp Cloud API'ңизди колдонуңуз. whatsapp_business_messaging бар System User токенин түзүңүз (башкаруу тактасынын убактылуу токендеринин мөөнөтү бүтөт). Маалыматтар ушул Серверде гана калат — кошумча кассаларда эч качан эмес. «Кабыл алынды» дегени — Meta суроону кабыл алды, конок аны алды дегенди билдирбейт.
-whatsapp_phone_id_ph	Телефон номеринин ID'си
-whatsapp_token_ph	Кирүү токени (сактап калуу үчүн бош калтырыңыз)
-whatsapp_template_ph	Эсеп шаблонунун аталышы (милдеттүү эмес)
-whatsapp_template_lang_ph	Шаблондун тили (мисалы, en)
-whatsapp_enable	Иштетүү
-whatsapp_disable	Өчүрүү
-whatsapp_save	WhatsApp сактоо
-whatsapp_test	Туташууну текшерүү
 whatsapp_disconnect	Ажыратуу
 whatsapp_send_bill	WhatsApp аркылуу жөнөтүү
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Бул бирдик сабы эмес
 msg_not_allowed	Уруксат жок
 msg_not_allowed_for_your_role	Сиздин ролуңуз үчүн уруксат жок
 msg_not_allowed_to_change_whatsapp	WhatsApp макулдугун өзгөртүүгө уруксат жок
-msg_not_allowed_to_change_whatsapp_2	WhatsApp жөндөөлөрүн өзгөртүүгө уруксат жок
 msg_not_allowed_to_send_whatsapp	WhatsApp аркылуу эсеп жөнөтүүгө уруксат жок
-msg_not_allowed_to_test_whatsapp	WhatsApp'ты сынап көрүүгө уруксат жок
 msg_not_base64	Бул base64 эмес
 msg_nothing_called_in_stock	Кампада «{item}» деген эч нерсе жок
 msg_nothing_to_attach	Тиркей турган эч нерсе жок
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} үчүн CUPS кезеги жок — 
 msg_unknown_booking_status	Брондоонун белгисиз абалы
 msg_unknown_picker_row	Белгисиз тандоо сабы
 msg_unlock_as_owner_to_change	Брендди өзгөртүү үчүн Ээси катары кулпуну ачыңыз
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud Серверде жөндөлгөн эмес
-msg_whatsapp_key_file_is_damaged	WhatsApp ачкыч файлы бузулган — «Ажыратуу» баскычын басып, кайра туташтырыңыз
-msg_whatsapp_outcome_unknown_after_upload	Жүктөгөндөн кийин WhatsApp жыйынтыгы белгисиз — кайталоодон мурун чыгыш кутусун текшериңиз ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp жыйынтыгы белгисиз — кайталоодон мурун чыгыш кутусун текшериңиз ({m})
 msg_windows_does_not_know_the	Windows «{name}» принтерин тааныбайт
 msg_write_webp	WebP жазуу: {e}
 msg_you_cannot_change_your_own	Өз экрандарыңызды же укуктарыңызды өзгөртө албайсыз — Ээсинен сураңыз
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} ачылбай жатат: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth принтер {mac} жеткиликсиз ({err}) — адегенде аны системанын жөндөөлөрүндө туташтырыңыз
 msg_content_targets_exist_on_android	content:// максаттары Android'де гана бар
 msg_content_write_failed	content:// жазуу ишке ашкан жок
-msg_decrypt_failed_reconnect_whatsapp_credential	шифрди чечүү ишке ашкан жок — WhatsApp маалыматтарын кайра туташтырыңыз
-msg_encrypt_failed	шифрлөө ишке ашкан жок
 msg_full_patch_missing_books	толук патчта китептер жок
 msg_held_job_could_not_be	кармалган {job} тапшырмасы өчүрүлгөн жок (Windows error {code}); окулду: {read}
 msg_last_session_mode_must_be	акыркы сеанстын режими server же client болушу керек
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	ашкана принтерин аталышы �
 msg_print_worker_failed_to_start	басып чыгаруу процесси иштеп баштаган жок ({e})
 msg_print_worker_stopped_restart_the	басып чыгаруу процесси токтоду — колдонмону кайра иштетип, кайра аракет кылыңыз
 msg_printing_is_not_supported_on	бул системада басып чыгаруу колдоого алынбайт
-msg_secret_blob_too_short	жашыруун маалымат өтө кыска
 msg_the_driver_of_did_not	«{name}» драйвери өз жөндөөлөрүн берген жок
 msg_the_driver_of_did_not_2	«{name}» драйвери ачылган жок
 msg_the_driver_of_does_not	«{name}» драйвери кайсы кагазга коюлганын айтпайт
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Официантты чакыруу
 msg_xtill_waitlist	Күтүү тизмеси
 msg_xtill_wallet_spend	Капчыктан төлөө
 msg_xtill_wallet_top_up	Капчыкты толуктоо
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud кирүү маалыматтары
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud ажыратуу
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud жөндөөлөрү
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud сыноосу
 msg_xtill_whatsapp_bill_send	Конок эсебин WhatsApp аркылуу жөнөтүү
 msg_xtill_whatsapp_consent	WhatsApp макулдугу
 msg_xtill_write_off_credit	Насыяны эсептен чыгаруу
@@ -2397,3 +2375,21 @@ rp_total_assets	Жалпы активдер
 rp_creditors	Кредиторлор (биз карызбыз)
 rp_total_liabilities	Жалпы милдеттенмелер
 rp_net_position	Таза абал (активдер − милдеттенмелер)
+wa_connect_help	Дүкөндүн өз WhatsApp Business номерин туташтырыңыз. Андан кийин эсептер кардарларга ошол номерден PDF түрүндө барат. Бир жылдык жандуу булут менен кошо келет; WhatsApp билдирүүлөрү үчүн Meta дүкөнгө түз эсеп жиберет.
+wa_connect	WhatsApp'ты туташтыруу
+wa_check_again	Кайра текшерүү
+wa_state_connected	Туташкан: {name} · {number}
+wa_state_not_connected	Азырынча WhatsApp номери туташкан эмес. Браузериңизде дүкөндүн номерин тандоо же кошуу үчүн «WhatsApp'ты туташтыруу» баскычын басыңыз.
+wa_state_review	Meta эсеп билдирүүсүн дагы эле карап жатат. Ал жактырылганга чейин эсеп акыркы 24 саатта дүкөнгө жазган кардарларга гана жетет.
+msg_wa_sign_in	Адегенде Орнотуулардан Khaynjo аккаунтуңузга кириңиз
+msg_wa_needs_live	WhatsApp бир жылдык жандуу булут менен кошо келет. Бул дүкөндө азыр ал жок.
+msg_wa_not_connected	Адегенде Орнотуулардан WhatsApp'ты туташтырыңыз
+msg_wa_template_pending	Meta эсеп билдирүүсүн азырынча жактыра элек. Кийинчерээк кайра аракет кылыңыз.
+msg_wa_refused	WhatsApp бул эсепти кабыл алган жок. Кардардын номерин текшериңиз.
+msg_wa_unavailable	Азыр Khaynjo булутунан WhatsApp жеткиликсиз
+msg_wa_bill_already	Бул эсеп WhatsApp аркылуу мурунтан эле жөнөтүлгөн
+msg_wa_bill_sent	Эсеп WhatsApp аркылуу жөнөтүлдү
+msg_wa_bill_unknown	WhatsApp жооп берген жок. Эсепти кайра жөнөтүүдөн мурун кардардын чатын текшериңиз.
+msg_wa_link_opened	WhatsApp'ка катталуу браузериңизде ачылды. Ошол жерде бүтүрүп, андан кийин «Кайра текшерүү» баскычын басыңыз.
+msg_wa_disconnected	WhatsApp ажыратылды
+msg_wa_busy	WhatsApp бош эмес. Бир аздан кийин кайра аракет кылыңыз.

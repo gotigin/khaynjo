@@ -213,15 +213,6 @@ sms_local_busy	It-telefon diġà qed jiġi mfittx
 sms_local_not_allowed	Ma tistax tbiddel it-tqabbid tal-SMS
 sms_local_not_answering	It-telefon ma wieġebx minn {time}. L-SMS jibqa' fil-kju: żomm it-telefon fuq il-Wi-Fi tal-ħanut b'SMS Gateway miftuħ. Jekk issa għandu indirizz ieħor, «Insa t-telefon» u erġa' qabbdu.
 sms_local_refused	It-telefon m'għadux jaċċetta din il-kassa (SMS Gateway ġie installat mill-ġdid, jew din il-kassa tneħħiet minn hemm). L-SMS jibqa' fil-kju: «Insa t-telefon» u erġa' qabbdu.
-whatsapp_cloud_help	Uża l-Meta WhatsApp Cloud API tiegħek stess. Oħloq token System User b'whatsapp_business_messaging (it-tokens temporanji tad-dashboard jiskadu). Id-dettalji jibqgħu biss fuq dan is-Server — qatt fuq il-kaxxi żejda. “Aċċettat” ifisser li Meta ħadet it-talba, mhux li l-mistieden irċeviha.
-whatsapp_phone_id_ph	ID tan-numru tat-telefon
-whatsapp_token_ph	Token ta' aċċess (ħallih vojt biex iżżommu)
-whatsapp_template_ph	Isem tal-mudell tal-kont (mhux obbligatorju)
-whatsapp_template_lang_ph	Lingwa tal-mudell (eż. en)
-whatsapp_enable	Ippermetti
-whatsapp_disable	Mitfi
-whatsapp_save	Salva WhatsApp
-whatsapp_test	Ittestja l-konnessjoni
 whatsapp_disconnect	Skonnettja
 whatsapp_send_bill	Ibgħat permezz tal-WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Mhix ringiela ta' unità
 msg_not_allowed	Mhux permess
 msg_not_allowed_for_your_role	Mhux permess għar-rwol tiegħek
 msg_not_allowed_to_change_whatsapp	M'għandekx permess tibdel il-kunsens ta' WhatsApp
-msg_not_allowed_to_change_whatsapp_2	M'għandekx permess tibdel l-għażliet ta' WhatsApp
 msg_not_allowed_to_send_whatsapp	M'għandekx permess tibgħat kontijiet fuq WhatsApp
-msg_not_allowed_to_test_whatsapp	M'għandekx permess tittestja WhatsApp
 msg_not_base64	Mhux base64
 msg_nothing_called_in_stock	M'hemm xejn jismu “{item}” fl-istokk
 msg_nothing_to_attach	M'hemm xejn x'tehmeż
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} m'għandux kju CUPS — żid l-istampa
 msg_unknown_booking_status	Status tal-booking mhux magħruf
 msg_unknown_picker_row	Ringiela tal-għażla mhix magħrufa
 msg_unlock_as_owner_to_change	Iftaħ bħala Sid biex tibdel il-marka
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud mhux ikkonfigurat fuq is-Server
-msg_whatsapp_key_file_is_damaged	Il-fajl taċ-ċavetta ta' WhatsApp huwa bil-ħsara — “Skonnettja” u erġa' qabbad
-msg_whatsapp_outcome_unknown_after_upload	Ir-riżultat ta' WhatsApp mhux magħruf wara t-tlugħ — iċċekkja l-outbox qabel ma terġa' tipprova ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Ir-riżultat ta' WhatsApp mhux magħruf — iċċekkja l-outbox qabel ma terġa' tipprova ({m})
 msg_windows_does_not_know_the	Windows ma jagħrafx l-istampatur “{name}”
 msg_write_webp	Ikteb WebP: {e}
 msg_you_cannot_change_your_own	Ma tistax tibdel l-iskrins jew id-drittijiet tiegħek — staqsi lis-Sid
@@ -1637,8 +1622,6 @@ msg_cannot_open	ma jistax jinfetaħ {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	ma jistax jintlaħaq l-istampatur Bluetooth {mac} ({err}) — qabbdu l-ewwel fis-settings tas-sistema
 msg_content_targets_exist_on_android	destinazzjonijiet content:// jeżistu biss fuq Android
 msg_content_write_failed	il-kitba fuq content:// falliet
-msg_decrypt_failed_reconnect_whatsapp_credential	id-decryption falla — erġa' qabbad il-kredenzjali ta' WhatsApp
-msg_encrypt_failed	l-encryption falla
 msg_full_patch_missing_books	il-patch sħiħ m'għandux il-kotba
 msg_held_job_could_not_be	ix-xogħol miżmum {job} ma setax jitħassar (Windows error {code}); moqri: {read}
 msg_last_session_mode_must_be	il-mod tal-aħħar sessjoni jrid ikun server jew client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	agħżel l-istampatur tal-kċina bl-isem, jew u�
 msg_print_worker_failed_to_start	il-proċess tal-istampar ma bediex ({e})
 msg_print_worker_stopped_restart_the	il-proċess tal-istampar waqaf — erġa' ibda l-app, imbagħad erġa' pprova
 msg_printing_is_not_supported_on	l-istampar mhux appoġġjat fuq din is-sistema
-msg_secret_blob_too_short	il-blob sigriet qasir wisq
 msg_the_driver_of_did_not	id-driver ta' “{name}” ma tax is-settings tiegħu
 msg_the_driver_of_did_not_2	id-driver ta' “{name}” ma nfetaħx
 msg_the_driver_of_does_not	id-driver ta' “{name}” ma jgħidx għal liema karta huwa ssettjat
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Sejħa għall-wejter
 msg_xtill_waitlist	Lista ta' stennija
 msg_xtill_wallet_spend	Nefqa mill-kartiera
 msg_xtill_wallet_top_up	Iċċarġja l-kartiera
-msg_xtill_whatsapp_cloud_credentials	Kredenzjali ta' WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Skonnettja WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Settings ta' WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Test ta' WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Bgħit tal-kont bil-WhatsApp
 msg_xtill_whatsapp_consent	Kunsens għal WhatsApp
 msg_xtill_write_off_credit	Ikkanċella kreditu
@@ -2397,3 +2375,21 @@ rp_total_assets	Total tal-assi
 rp_creditors	Kredituri (għandna nagħtuhom)
 rp_total_liabilities	Total tal-obbligazzjonijiet
 rp_net_position	Pożizzjoni netta (assi − obbligazzjonijiet)
+wa_connect_help	Qabbad in-numru tal-WhatsApp Business tal-ħanut stess. Il-kontijiet imbagħad jaslu għand il-klijenti bħala PDF minn dak in-numru. Jiġi ma' sena ta' cloud dirett; Meta tibgħat il-kont tal-messaġġi tal-WhatsApp direttament lill-ħanut.
+wa_connect	Qabbad WhatsApp
+wa_check_again	Iċċekkja mill-ġdid
+wa_state_connected	Konness: {name} · {number}
+wa_state_not_connected	L-ebda numru tal-WhatsApp għadu mhu konness. Agħfas Qabbad WhatsApp biex tagħżel jew iżżid in-numru tal-ħanut fil-browser tiegħek.
+wa_state_review	Meta għadha qed tirrevedi l-messaġġ tal-kont. Sakemm jiġi approvat, kont jasal biss għand klijenti li kitbu lill-ħanut fl-aħħar 24 siegħa.
+msg_wa_sign_in	L-ewwel idħol fil-kont Khaynjo tiegħek f'Għażliet
+msg_wa_needs_live	WhatsApp jiġi ma' sena ta' cloud dirett. Dan il-ħanut m'għandux waħda issa.
+msg_wa_not_connected	L-ewwel qabbad WhatsApp f'Għażliet
+msg_wa_template_pending	Meta għadha ma approvatx il-messaġġ tal-kont. Erġa' pprova aktar tard.
+msg_wa_refused	WhatsApp ma aċċettax dan il-kont. Iċċekkja n-numru tal-klijent.
+msg_wa_unavailable	WhatsApp mhux disponibbli mill-cloud ta' Khaynjo bħalissa
+msg_wa_bill_already	Dan il-kont diġà ntbagħat fuq WhatsApp
+msg_wa_bill_sent	Il-kont intbagħat fuq WhatsApp
+msg_wa_bill_unknown	WhatsApp ma weġibx. Iċċekkja ċ-chat tal-klijent qabel ma terġa' tibgħat il-kont.
+msg_wa_link_opened	Ir-reġistrazzjoni tal-WhatsApp infetħet fil-browser tiegħek. Lesti hemmhekk, imbagħad agħfas Iċċekkja mill-ġdid.
+msg_wa_disconnected	WhatsApp skonnettjat
+msg_wa_busy	WhatsApp okkupat. Erġa' pprova fi ftit mumenti.

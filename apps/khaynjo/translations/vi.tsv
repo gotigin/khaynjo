@@ -213,15 +213,6 @@ sms_local_busy	Điện thoại đang được tìm
 sms_local_not_allowed	Không được đổi ghép nối SMS
 sms_local_not_answering	Điện thoại không phản hồi từ {time}. SMS nằm trong hàng đợi: giữ điện thoại trên Wi-Fi của cửa hàng và để SMS Gateway mở. Nếu giờ nó có địa chỉ khác, hãy «Quên điện thoại» rồi ghép lại.
 sms_local_refused	Điện thoại không còn chấp nhận quầy này (SMS Gateway đã được cài lại, hoặc quầy này đã bị xóa ở đó). SMS nằm trong hàng đợi: hãy «Quên điện thoại» rồi ghép lại.
-whatsapp_cloud_help	Dùng Meta WhatsApp Cloud API của riêng bạn. Tạo mã System User có whatsapp_business_messaging (mã tạm thời trên bảng điều khiển sẽ hết hạn). Thông tin chỉ nằm trên Máy chủ này — không bao giờ ở các quầy phụ. “Đã chấp nhận” nghĩa là Meta đã nhận yêu cầu, không phải khách đã nhận được.
-whatsapp_phone_id_ph	ID số điện thoại
-whatsapp_token_ph	Mã truy cập (để trống để giữ nguyên)
-whatsapp_template_ph	Tên mẫu hóa đơn (tùy chọn)
-whatsapp_template_lang_ph	Ngôn ngữ của mẫu (ví dụ en)
-whatsapp_enable	Bật
-whatsapp_disable	Tắt
-whatsapp_save	Lưu WhatsApp
-whatsapp_test	Kiểm tra kết nối
 whatsapp_disconnect	Ngắt kết nối
 whatsapp_send_bill	Gửi qua WhatsApp
 whatsapp_consent	Đồng ý WhatsApp
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Không phải dòng đơn vị
 msg_not_allowed	Không được phép
 msg_not_allowed_for_your_role	Vai trò của bạn không được phép
 msg_not_allowed_to_change_whatsapp	Không được phép đổi sự đồng ý WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Không được phép đổi cài đặt WhatsApp
 msg_not_allowed_to_send_whatsapp	Không được phép gửi hóa đơn qua WhatsApp
-msg_not_allowed_to_test_whatsapp	Không được phép thử WhatsApp
 msg_not_base64	Không phải base64
 msg_nothing_called_in_stock	Trong kho không có mặt hàng nào tên "{item}"
 msg_nothing_to_attach	Không có gì để đính kèm
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} chưa có hàng đợi CUPS — thêm 
 msg_unknown_booking_status	Trạng thái đặt bàn không xác định
 msg_unknown_picker_row	Dòng danh sách chọn không xác định
 msg_unlock_as_owner_to_change	Mở khóa với tư cách «Chủ» để đổi thương hiệu
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud chưa được cấu hình trên «Máy chủ»
-msg_whatsapp_key_file_is_damaged	Tệp khóa WhatsApp bị hỏng — hãy «Ngắt kết nối» rồi kết nối lại
-msg_whatsapp_outcome_unknown_after_upload	Chưa rõ kết quả WhatsApp sau khi tải lên — kiểm tra hộp thư đi trước khi thử lại ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Chưa rõ kết quả WhatsApp — kiểm tra hộp thư đi trước khi thử lại ({m})
 msg_windows_does_not_know_the	Windows không biết máy in "{name}"
 msg_write_webp	Ghi WebP: {e}
 msg_you_cannot_change_your_own	Bạn không thể tự đổi màn hình hay quyền của mình — hãy hỏi «Chủ»
@@ -1637,8 +1622,6 @@ msg_cannot_open	không mở được {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	không kết nối được máy in Bluetooth {mac} ({err}) — hãy ghép đôi trong cài đặt hệ thống trước
 msg_content_targets_exist_on_android	đích content:// chỉ có trên Android
 msg_content_write_failed	ghi content:// thất bại
-msg_decrypt_failed_reconnect_whatsapp_credential	giải mã thất bại — hãy kết nối lại thông tin đăng nhập WhatsApp
-msg_encrypt_failed	mã hóa thất bại
 msg_full_patch_missing_books	bản vá đầy đủ thiếu sổ
 msg_held_job_could_not_be	không xóa được lệnh in đang giữ {job} (Windows error {code}); đọc: {read}
 msg_last_session_mode_must_be	chế độ phiên trước phải là server hoặc client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	hãy chọn máy in bếp theo tên, hoặc dùn
 msg_print_worker_failed_to_start	tiến trình in không khởi động được ({e})
 msg_print_worker_stopped_restart_the	tiến trình in đã dừng — hãy khởi động lại ứng dụng rồi thử lại
 msg_printing_is_not_supported_on	hệ thống này không hỗ trợ in
-msg_secret_blob_too_short	khối bí mật quá ngắn
 msg_the_driver_of_did_not	trình điều khiển của "{name}" không cung cấp cài đặt
 msg_the_driver_of_did_not_2	trình điều khiển của "{name}" không mở được
 msg_the_driver_of_does_not	trình điều khiển của "{name}" không cho biết đang đặt khổ giấy nào
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Gọi phục vụ
 msg_xtill_waitlist	Danh sách chờ
 msg_xtill_wallet_spend	Chi từ ví
 msg_xtill_wallet_top_up	Nạp ví
-msg_xtill_whatsapp_cloud_credentials	Thông tin đăng nhập WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Ngắt kết nối WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Cài đặt WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Thử WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Gửi hóa đơn qua WhatsApp
 msg_xtill_whatsapp_consent	Đồng ý nhận WhatsApp
 msg_xtill_write_off_credit	Xóa nợ khó đòi
@@ -2397,3 +2375,21 @@ rp_total_assets	Tổng tài sản
 rp_creditors	Chủ nợ (ta nợ họ)
 rp_total_liabilities	Tổng nợ phải trả
 rp_net_position	Vị thế ròng (tài sản − nợ phải trả)
+wa_connect_help	Kết nối số WhatsApp Business riêng của cửa hàng. Khi đó hóa đơn được gửi đến khách dưới dạng PDF từ số đó. Đi kèm một năm đám mây trực tiếp; Meta tính phí tin nhắn WhatsApp trực tiếp cho cửa hàng.
+wa_connect	Kết nối WhatsApp
+wa_check_again	Kiểm tra lại
+wa_state_connected	Đã kết nối: {name} · {number}
+wa_state_not_connected	Chưa kết nối số WhatsApp nào. Chạm Kết nối WhatsApp để chọn hoặc thêm số của cửa hàng trong trình duyệt.
+wa_state_review	Meta vẫn đang duyệt tin nhắn hóa đơn. Cho đến khi được duyệt, hóa đơn chỉ đến được những khách đã nhắn cho cửa hàng trong 24 giờ qua.
+msg_wa_sign_in	Hãy đăng nhập tài khoản Khaynjo trong Cài đặt trước
+msg_wa_needs_live	WhatsApp đi kèm một năm đám mây trực tiếp. Cửa hàng này hiện không có.
+msg_wa_not_connected	Hãy kết nối WhatsApp trong Cài đặt trước
+msg_wa_template_pending	Meta chưa duyệt tin nhắn hóa đơn. Hãy thử lại sau.
+msg_wa_refused	WhatsApp không nhận hóa đơn này. Hãy kiểm tra số của khách.
+msg_wa_unavailable	Hiện không dùng được WhatsApp qua Khaynjo Cloud
+msg_wa_bill_already	Hóa đơn này đã được gửi qua WhatsApp
+msg_wa_bill_sent	Đã gửi hóa đơn qua WhatsApp
+msg_wa_bill_unknown	WhatsApp không phản hồi. Hãy xem đoạn chat với khách trước khi gửi lại hóa đơn.
+msg_wa_link_opened	Đã mở trang đăng ký WhatsApp trong trình duyệt. Hoàn tất ở đó, rồi chạm Kiểm tra lại.
+msg_wa_disconnected	Đã ngắt kết nối WhatsApp
+msg_wa_busy	WhatsApp đang bận. Hãy thử lại sau giây lát.

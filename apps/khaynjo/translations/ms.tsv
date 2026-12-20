@@ -213,15 +213,6 @@ sms_local_busy	Telefon sudah dicari
 sms_local_not_allowed	Tidak dibenarkan mengubah gandingan SMS
 sms_local_not_answering	Telefon tidak menjawab sejak {time}. SMS kekal dalam barisan: pastikan telefon pada Wi-Fi kedai dengan SMS Gateway dibuka. Jika telefon kini ada alamat lain, «Lupakan telefon» dan pasangkan semula.
 sms_local_refused	Telefon tidak lagi menerima kaunter ini (SMS Gateway diinstal semula, atau kaunter ini dibuang di sana). SMS kekal dalam barisan: «Lupakan telefon» dan pasangkan semula.
-whatsapp_cloud_help	Gunakan Meta WhatsApp Cloud API anda sendiri. Cipta token System User dengan whatsapp_business_messaging (token sementara papan pemuka akan tamat tempoh). Butiran hanya kekal pada Pelayan ini — tidak sekali-kali pada kaunter tambahan. “Diterima” bermaksud Meta telah mengambil permintaan itu, bukan tetamu telah menerimanya.
-whatsapp_phone_id_ph	ID nombor telefon
-whatsapp_token_ph	Token akses (biarkan kosong untuk mengekalkannya)
-whatsapp_template_ph	Nama templat bil (pilihan)
-whatsapp_template_lang_ph	Bahasa templat (cth. en)
-whatsapp_enable	Dayakan
-whatsapp_disable	Mati
-whatsapp_save	Simpan WhatsApp
-whatsapp_test	Uji sambungan
 whatsapp_disconnect	Putuskan sambungan
 whatsapp_send_bill	Hantar melalui WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Bukan baris unit
 msg_not_allowed	Tidak dibenarkan
 msg_not_allowed_for_your_role	Tidak dibenarkan untuk peranan anda
 msg_not_allowed_to_change_whatsapp	Tidak dibenarkan mengubah persetujuan WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Tidak dibenarkan mengubah tetapan WhatsApp
 msg_not_allowed_to_send_whatsapp	Tidak dibenarkan menghantar bil WhatsApp
-msg_not_allowed_to_test_whatsapp	Tidak dibenarkan menguji WhatsApp
 msg_not_base64	Bukan base64
 msg_nothing_called_in_stock	Tiada apa-apa bernama "{item}" dalam stok
 msg_nothing_to_attach	Tiada apa-apa untuk dilampirkan
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} tiada baris gilir CUPS — tambah penc
 msg_unknown_booking_status	Status tempahan tidak diketahui
 msg_unknown_picker_row	Baris pemilih tidak diketahui
 msg_unlock_as_owner_to_change	Buka kunci sebagai «Pemilik» untuk mengubah jenama
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud belum dikonfigurasi pada «Peranti pelayan»
-msg_whatsapp_key_file_is_damaged	Fail kunci WhatsApp rosak — «Putuskan sambungan» dan sambung semula
-msg_whatsapp_outcome_unknown_after_upload	Hasil WhatsApp tidak diketahui selepas muat naik — semak peti keluar sebelum cuba semula ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Hasil WhatsApp tidak diketahui — semak peti keluar sebelum cuba semula ({m})
 msg_windows_does_not_know_the	Windows tidak mengenali pencetak "{name}"
 msg_write_webp	Tulis WebP: {e}
 msg_you_cannot_change_your_own	Anda tidak boleh mengubah skrin atau hak anda sendiri — minta «Pemilik»
@@ -1637,8 +1622,6 @@ msg_cannot_open	tidak dapat membuka {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	tidak dapat mencapai pencetak Bluetooth {mac} ({err}) — pasangkannya dalam tetapan sistem dahulu
 msg_content_targets_exist_on_android	sasaran content:// hanya wujud pada Android
 msg_content_write_failed	tulis content:// gagal
-msg_decrypt_failed_reconnect_whatsapp_credential	nyahsulit gagal — sambung semula kelayakan WhatsApp
-msg_encrypt_failed	penyulitan gagal
 msg_full_patch_missing_books	tampalan penuh tiada lejar
 msg_held_job_could_not_be	kerja tertahan {job} tidak dapat dipadam (Windows error {code}); baca: {read}
 msg_last_session_mode_must_be	mod sesi terakhir mesti server atau client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	pilih pencetak dapur mengikut nama, atau gunakan
 msg_print_worker_failed_to_start	pekerja cetak gagal bermula ({e})
 msg_print_worker_stopped_restart_the	pekerja cetak berhenti — mulakan semula apl, kemudian cuba lagi
 msg_printing_is_not_supported_on	pencetakan tidak disokong pada sistem ini
-msg_secret_blob_too_short	blob rahsia terlalu pendek
 msg_the_driver_of_did_not	pemacu "{name}" tidak memberikan tetapannya
 msg_the_driver_of_did_not_2	pemacu "{name}" tidak dibuka
 msg_the_driver_of_does_not	pemacu "{name}" tidak menyatakan kertas yang ditetapkan
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Panggilan pelayan
 msg_xtill_waitlist	Senarai tunggu
 msg_xtill_wallet_spend	Perbelanjaan dompet
 msg_xtill_wallet_top_up	Tambah nilai dompet
-msg_xtill_whatsapp_cloud_credentials	Kelayakan WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Putuskan sambungan WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Tetapan WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Ujian WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Penghantaran bil WhatsApp
 msg_xtill_whatsapp_consent	Persetujuan WhatsApp
 msg_xtill_write_off_credit	Hapus kira kredit
@@ -2397,3 +2375,21 @@ rp_total_assets	Jumlah aset
 rp_creditors	Pemiutang (kita berhutang)
 rp_total_liabilities	Jumlah liabiliti
 rp_net_position	Kedudukan bersih (aset − liabiliti)
+wa_connect_help	Sambungkan nombor WhatsApp Business milik kedai sendiri. Bil kemudian dihantar kepada pelanggan sebagai PDF daripada nombor itu. Disertakan dengan setahun awan langsung; Meta mengebil mesej WhatsApp terus kepada kedai.
+wa_connect	Sambung WhatsApp
+wa_check_again	Semak semula
+wa_state_connected	Disambungkan: {name} · {number}
+wa_state_not_connected	Belum ada nombor WhatsApp disambungkan. Ketik Sambung WhatsApp untuk memilih atau menambah nombor kedai dalam pelayar anda.
+wa_state_review	Meta masih menyemak mesej bil. Sehingga ia diluluskan, bil hanya sampai kepada pelanggan yang menulis kepada kedai dalam 24 jam yang lalu.
+msg_wa_sign_in	Log masuk ke akaun Khaynjo anda di tetapan dahulu
+msg_wa_needs_live	WhatsApp disertakan dengan setahun awan langsung. Kedai ini tiada sekarang.
+msg_wa_not_connected	Sambung WhatsApp di tetapan dahulu
+msg_wa_template_pending	Meta belum meluluskan mesej bil. Cuba lagi nanti.
+msg_wa_refused	WhatsApp tidak menerima bil ini. Semak nombor pelanggan.
+msg_wa_unavailable	WhatsApp tidak tersedia daripada awan Khaynjo sekarang
+msg_wa_bill_already	Bil ini sudah dihantar melalui WhatsApp
+msg_wa_bill_sent	Bil dihantar melalui WhatsApp
+msg_wa_bill_unknown	WhatsApp tidak menjawab. Semak sembang pelanggan sebelum menghantar bil sekali lagi.
+msg_wa_link_opened	Pendaftaran WhatsApp dibuka dalam pelayar anda. Selesaikan di sana, kemudian ketik Semak semula.
+msg_wa_disconnected	Sambungan WhatsApp diputuskan
+msg_wa_busy	WhatsApp sibuk. Cuba lagi sebentar lagi.

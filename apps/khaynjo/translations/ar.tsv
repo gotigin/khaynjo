@@ -213,15 +213,6 @@ sms_local_busy	البحث عن الهاتف جارٍ بالفعل
 sms_local_not_allowed	غير مسموح بتغيير إقران الرسائل
 sms_local_not_answering	لم يردّ الهاتف منذ {time}. تبقى الرسائل في الانتظار: أبقِ الهاتف على شبكة Wi-Fi المتجر مع فتح SMS Gateway. إذا صار له عنوان آخر، فاضغط «نسيان الهاتف» ثم أعد إقرانه.
 sms_local_refused	لم يعد الهاتف يقبل هذا الكاونتر (أُعيد تثبيت SMS Gateway، أو أُزيل هذا الكاونتر هناك). تبقى الرسائل في الانتظار: اضغط «نسيان الهاتف» ثم أعد إقرانه.
-whatsapp_cloud_help	استخدم واجهة Meta WhatsApp Cloud API الخاصة بك. أنشئ رمز System User يتضمن whatsapp_business_messaging (رموز لوحة التحكم المؤقتة تنتهي صلاحيتها). تبقى هذه البيانات على هذا الخادم فقط — وليس على الكاونترات الإضافية أبداً. “مقبول” يعني أن Meta استلمت الطلب، لا أن الضيف استلم الرسالة.
-whatsapp_phone_id_ph	معرّف رقم الهاتف
-whatsapp_token_ph	رمز الوصول (اتركه فارغاً للإبقاء عليه)
-whatsapp_template_ph	اسم قالب الفاتورة (اختياري)
-whatsapp_template_lang_ph	لغة القالب (مثلاً en)
-whatsapp_enable	تمكين
-whatsapp_disable	إيقاف
-whatsapp_save	حفظ WhatsApp
-whatsapp_test	اختبار الاتصال
 whatsapp_disconnect	قطع الاتصال
 whatsapp_send_bill	إرسال عبر WhatsApp
 whatsapp_consent	WhatsApp حسناً
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	ليس صف وحدة
 msg_not_allowed	غير مسموح
 msg_not_allowed_for_your_role	غير مسموح لدورك
 msg_not_allowed_to_change_whatsapp	غير مسموح لك بتغيير موافقة WhatsApp
-msg_not_allowed_to_change_whatsapp_2	غير مسموح لك بتغيير إعدادات WhatsApp
 msg_not_allowed_to_send_whatsapp	غير مسموح لك بإرسال الفواتير عبر WhatsApp
-msg_not_allowed_to_test_whatsapp	غير مسموح لك باختبار WhatsApp
 msg_not_base64	ليس base64
 msg_nothing_called_in_stock	لا يوجد شيء باسم “{item}” في المخزون
 msg_nothing_to_attach	لا شيء لإرفاقه
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	لا يوجد طابور CUPS لـ USB {vid}:{pid} —
 msg_unknown_booking_status	حالة حجز غير معروفة
 msg_unknown_picker_row	صف اختيار غير معروف
 msg_unlock_as_owner_to_change	افتح القفل بصفتك المالك لتغيير العلامة
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud غير مُعدّ على الخادم
-msg_whatsapp_key_file_is_damaged	ملف مفاتيح WhatsApp تالف — «قطع الاتصال» ثم أعد الاتصال
-msg_whatsapp_outcome_unknown_after_upload	نتيجة WhatsApp غير معروفة بعد الرفع — افحص صندوق الصادر قبل إعادة المحاولة ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	نتيجة WhatsApp غير معروفة — افحص صندوق الصادر قبل إعادة المحاولة ({m})
 msg_windows_does_not_know_the	لا يعرف Windows الطابعة “{name}”
 msg_write_webp	كتابة WebP: {e}
 msg_you_cannot_change_your_own	لا يمكنك تغيير شاشاتك أو صلاحياتك بنفسك — اطلب من المالك
@@ -1637,8 +1622,6 @@ msg_cannot_open	تعذّر فتح {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	تعذّر الوصول إلى طابعة Bluetooth {mac} ({err}) — اقرنها في إعدادات النظام أولاً
 msg_content_targets_exist_on_android	وجهات content:// موجودة على Android فقط
 msg_content_write_failed	فشلت الكتابة إلى content://
-msg_decrypt_failed_reconnect_whatsapp_credential	فشل فك التشفير — أعد ربط بيانات اعتماد WhatsApp
-msg_encrypt_failed	فشل التشفير
 msg_full_patch_missing_books	التحديث الكامل ينقصه الدفاتر
 msg_held_job_could_not_be	تعذّر حذف المهمة المحتجزة {job} (Windows error {code})؛ المقروء: {read}
 msg_last_session_mode_must_be	يجب أن يكون وضع الجلسة الأخيرة خادماً أو عميلاً
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	اختر طابعة المطبخ بالاسم، 
 msg_print_worker_failed_to_start	فشل بدء عامل الطباعة ({e})
 msg_print_worker_stopped_restart_the	توقف عامل الطباعة — أعد تشغيل التطبيق ثم حاول مجدداً
 msg_printing_is_not_supported_on	الطباعة غير مدعومة على هذا النظام
-msg_secret_blob_too_short	الكتلة السرية قصيرة جداً
 msg_the_driver_of_did_not	لم يقدّم برنامج تشغيل “{name}” إعداداته
 msg_the_driver_of_did_not_2	لم يُفتح برنامج تشغيل “{name}”
 msg_the_driver_of_does_not	لا يذكر برنامج تشغيل “{name}” الورق المضبوط عليه
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	استدعاء النادل
 msg_xtill_waitlist	قائمة الانتظار
 msg_xtill_wallet_spend	الصرف من المحفظة
 msg_xtill_wallet_top_up	شحن المحفظة
-msg_xtill_whatsapp_cloud_credentials	بيانات اعتماد WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	فصل WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	إعدادات WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	اختبار WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	إرسال الفاتورة عبر WhatsApp
 msg_xtill_whatsapp_consent	موافقة WhatsApp
 msg_xtill_write_off_credit	شطب الآجل
@@ -2397,3 +2375,21 @@ rp_total_assets	إجمالي الأصول
 rp_creditors	الدائنون (ندين لهم)
 rp_total_liabilities	إجمالي الخصوم
 rp_net_position	صافي المركز (الأصول − الخصوم)
+wa_connect_help	اربط رقم WhatsApp Business الخاص بالمتجر. بعدها تصل الفواتير إلى العملاء بصيغة PDF من ذلك الرقم. يأتي مع سنة من السحابة المباشرة؛ وتحاسب Meta المتجر مباشرة على رسائل WhatsApp.
+wa_connect	ربط WhatsApp
+wa_check_again	تحقّق مجددًا
+wa_state_connected	متصل: {name} · {number}
+wa_state_not_connected	لم يُربط أي رقم WhatsApp بعد. اضغط «ربط WhatsApp» لاختيار رقم المتجر أو إضافته في متصفحك.
+wa_state_review	لا تزال Meta تراجع رسالة الفاتورة. حتى تتم الموافقة عليها، لا تصل الفاتورة إلا إلى العملاء الذين راسلوا المتجر خلال آخر 24 ساعة.
+msg_wa_sign_in	سجّل الدخول إلى حساب Khaynjo في الإعدادات أولًا
+msg_wa_needs_live	يأتي WhatsApp مع سنة من السحابة المباشرة. لا يملك هذا المتجر ذلك الآن.
+msg_wa_not_connected	اربط WhatsApp في الإعدادات أولًا
+msg_wa_template_pending	لم توافق Meta على رسالة الفاتورة بعد. حاول مرة أخرى لاحقًا.
+msg_wa_refused	لم يقبل WhatsApp هذه الفاتورة. تحقّق من رقم العميل.
+msg_wa_unavailable	WhatsApp غير متاح من سحابة Khaynjo حاليًا
+msg_wa_bill_already	أُرسلت هذه الفاتورة على WhatsApp من قبل
+msg_wa_bill_sent	أُرسلت الفاتورة على WhatsApp
+msg_wa_bill_unknown	لم يردّ WhatsApp. تحقّق من محادثة العميل قبل إرسال الفاتورة مرة أخرى.
+msg_wa_link_opened	فُتح تسجيل WhatsApp في متصفحك. أكمِل هناك، ثم اضغط «تحقّق مجددًا».
+msg_wa_disconnected	تم قطع الاتصال بـ WhatsApp
+msg_wa_busy	WhatsApp مشغول. حاول مرة أخرى بعد لحظة.

@@ -213,15 +213,6 @@ sms_local_busy	De telefoon wordt al gezocht
 sms_local_not_allowed	SMS-koppeling mag niet worden gewijzigd
 sms_local_not_answering	De telefoon heeft sinds {time} niet geantwoord. SMS blijft in de wachtrij: houd de telefoon op het Wi-Fi van de winkel met SMS Gateway open. Heeft hij nu een ander adres, tik dan op «Telefoon vergeten» en koppel hem opnieuw.
 sms_local_refused	De telefoon accepteert deze kassa niet meer (SMS Gateway is opnieuw geïnstalleerd, of deze kassa is daar verwijderd). SMS blijft in de wachtrij: tik op «Telefoon vergeten» en koppel hem opnieuw.
-whatsapp_cloud_help	Gebruik je eigen Meta WhatsApp Cloud API. Maak een System User-token met whatsapp_business_messaging (tijdelijke dashboardtokens verlopen). De gegevens blijven alleen op deze Server — nooit op extra kassa's. ‘Geaccepteerd’ betekent dat Meta het verzoek heeft aangenomen, niet dat de gast het heeft ontvangen.
-whatsapp_phone_id_ph	ID van telefoonnummer
-whatsapp_token_ph	Toegangstoken (leeg laten om te behouden)
-whatsapp_template_ph	Naam rekeningsjabloon (optioneel)
-whatsapp_template_lang_ph	Taal van sjabloon (bijv. en)
-whatsapp_enable	Inschakelen
-whatsapp_disable	Uit
-whatsapp_save	WhatsApp opslaan
-whatsapp_test	Verbinding testen
 whatsapp_disconnect	Verbinding verbreken
 whatsapp_send_bill	Verzenden via WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Geen eenheidsregel
 msg_not_allowed	Niet toegestaan
 msg_not_allowed_for_your_role	Niet toegestaan voor uw rol
 msg_not_allowed_to_change_whatsapp	U mag de WhatsApp-toestemming niet wijzigen
-msg_not_allowed_to_change_whatsapp_2	U mag de WhatsApp-instellingen niet wijzigen
 msg_not_allowed_to_send_whatsapp	U mag geen rekeningen via WhatsApp versturen
-msg_not_allowed_to_test_whatsapp	U mag WhatsApp niet testen
 msg_not_base64	Geen base64
 msg_nothing_called_in_stock	Niets met de naam “{item}” in voorraad
 msg_nothing_to_attach	Niets om bij te voegen
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} heeft geen CUPS-wachtrij — voeg de p
 msg_unknown_booking_status	Onbekende reserveringsstatus
 msg_unknown_picker_row	Onbekende keuzelijstregel
 msg_unlock_as_owner_to_change	Ontgrendel als eigenaar om het merk te wijzigen
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud is niet ingesteld op de server
-msg_whatsapp_key_file_is_damaged	Het WhatsApp-sleutelbestand is beschadigd — «Verbinding verbreken» en opnieuw verbinden
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp-resultaat onbekend na uploaden — controleer de outbox voor u het opnieuw probeert ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-resultaat onbekend — controleer de outbox voor u het opnieuw probeert ({m})
 msg_windows_does_not_know_the	Windows kent de printer “{name}” niet
 msg_write_webp	WebP schrijven: {e}
 msg_you_cannot_change_your_own	U kunt uw eigen schermen of rechten niet wijzigen — vraag het de eigenaar
@@ -1637,8 +1622,6 @@ msg_cannot_open	kan {port} niet openen: {e}
 msg_cannot_reach_bluetooth_printer_pair	kan Bluetooth-printer {mac} niet bereiken ({err}) — koppel hem eerst in de systeeminstellingen
 msg_content_targets_exist_on_android	content://-doelen bestaan alleen op Android
 msg_content_write_failed	schrijven naar content:// mislukt
-msg_decrypt_failed_reconnect_whatsapp_credential	ontsleutelen mislukt — verbind de WhatsApp-gegevens opnieuw
-msg_encrypt_failed	versleutelen mislukt
 msg_full_patch_missing_books	volledige patch mist de boeken
 msg_held_job_could_not_be	vastgehouden opdracht {job} kon niet worden verwijderd (Windows error {code}); gelezen: {read}
 msg_last_session_mode_must_be	modus van de laatste sessie moet server of client zijn
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	kies de keukenprinter op naam, of gebruik een ne
 msg_print_worker_failed_to_start	printproces kon niet starten ({e})
 msg_print_worker_stopped_restart_the	printproces gestopt — start de app opnieuw en probeer het nog eens
 msg_printing_is_not_supported_on	printen wordt op dit systeem niet ondersteund
-msg_secret_blob_too_short	geheime blob te kort
 msg_the_driver_of_did_not	het stuurprogramma van “{name}” gaf zijn instellingen niet
 msg_the_driver_of_did_not_2	het stuurprogramma van “{name}” ging niet open
 msg_the_driver_of_does_not	het stuurprogramma van “{name}” zegt niet op welk papier het is ingesteld
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Oberoproep
 msg_xtill_waitlist	Wachtlijst
 msg_xtill_wallet_spend	Betalen uit portemonnee
 msg_xtill_wallet_top_up	Portemonnee opwaarderen
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud-inloggegevens
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud ontkoppelen
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud-instellingen
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud testen
 msg_xtill_whatsapp_bill_send	Rekening via WhatsApp sturen
 msg_xtill_whatsapp_consent	WhatsApp-toestemming
 msg_xtill_write_off_credit	Krediet afschrijven
@@ -2397,3 +2375,21 @@ rp_total_assets	Totaal activa
 rp_creditors	Crediteuren (wij zijn hun schuldig)
 rp_total_liabilities	Totaal passiva
 rp_net_position	Nettopositie (activa − passiva)
+wa_connect_help	Koppel het eigen WhatsApp Business-nummer van de winkel. Rekeningen gaan dan als PDF vanaf dat nummer naar klanten. Hoort bij een jaar live-cloud; Meta brengt WhatsApp-berichten rechtstreeks bij de winkel in rekening.
+wa_connect	WhatsApp koppelen
+wa_check_again	Opnieuw controleren
+wa_state_connected	Gekoppeld: {name} · {number}
+wa_state_not_connected	Nog geen WhatsApp-nummer gekoppeld. Tik op WhatsApp koppelen om het nummer van de winkel in je browser te kiezen of toe te voegen.
+wa_state_review	Meta beoordeelt het rekeningbericht nog. Tot het is goedgekeurd, komt een rekening alleen aan bij klanten die de winkel in de afgelopen 24 uur een bericht hebben gestuurd.
+msg_wa_sign_in	Meld je eerst aan bij je Khaynjo-account in Instellingen
+msg_wa_needs_live	WhatsApp hoort bij een jaar live-cloud. Deze winkel heeft dat nu niet.
+msg_wa_not_connected	Koppel eerst WhatsApp in Instellingen
+msg_wa_template_pending	Meta heeft het rekeningbericht nog niet goedgekeurd. Probeer het later opnieuw.
+msg_wa_refused	WhatsApp heeft deze rekening niet aangenomen. Controleer het nummer van de klant.
+msg_wa_unavailable	WhatsApp is nu niet beschikbaar via de Khaynjo-cloud
+msg_wa_bill_already	Deze rekening is al via WhatsApp verzonden
+msg_wa_bill_sent	Rekening verzonden via WhatsApp
+msg_wa_bill_unknown	WhatsApp gaf geen antwoord. Controleer de chat met de klant voordat je de rekening opnieuw verstuurt.
+msg_wa_link_opened	Aanmelden voor WhatsApp is geopend in je browser. Rond het daar af en tik dan op Opnieuw controleren.
+msg_wa_disconnected	WhatsApp-verbinding verbroken
+msg_wa_busy	WhatsApp is bezet. Probeer het zo opnieuw.

@@ -30,8 +30,6 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 uuid = { version = "1", features = ["v4", "serde"] }
 ureq = { version = "2", features = ["json", "gzip"] }
-# WhatsApp Cloud API token at rest on the Server (AES-256-GCM).
-aes-gcm = "0.10"
 # LAN realtime duplex on the same TCP port as HTTP (`/ws`). No TLS — shop
 # Wi‑Fi trust model (docs/DEV.md § LAN). Handshake-only feature set.
 tungstenite = { version = "0.24", default-features = false, features = ["handshake"] }

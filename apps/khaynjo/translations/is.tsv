@@ -213,15 +213,6 @@ sms_local_busy	Verið er þegar að leita að símanum
 sms_local_not_allowed	Ekki má breyta SMS-pörun
 sms_local_not_answering	Síminn hefur ekki svarað síðan {time}. SMS situr í biðröð: hafðu símann á Wi-Fi verslunarinnar með SMS Gateway opið. Ef hann er nú með annað vistfang, ýttu á «Gleyma síma» og paraðu hann aftur.
 sms_local_refused	Síminn tekur ekki lengur við þessum kassa (SMS Gateway var sett upp aftur, eða þessi kassi var fjarlægður þar). SMS situr í biðröð: ýttu á «Gleyma síma» og paraðu hann aftur.
-whatsapp_cloud_help	Notaðu þitt eigið Meta WhatsApp Cloud API. Búðu til System User-lykil með whatsapp_business_messaging (tímabundnir lyklar úr stjórnborðinu renna út). Upplýsingarnar eru aðeins á þessum miðlara — aldrei á aukakössum. „Samþykkt“ þýðir að Meta tók við beiðninni, ekki að gesturinn hafi fengið hana.
-whatsapp_phone_id_ph	Auðkenni símanúmers
-whatsapp_token_ph	Aðgangslykill (skildu eftir autt til að halda honum)
-whatsapp_template_ph	Heiti reikningssniðmáts (valfrjálst)
-whatsapp_template_lang_ph	Tungumál sniðmáts (t.d. en)
-whatsapp_enable	Virkja
-whatsapp_disable	Af
-whatsapp_save	Vista WhatsApp
-whatsapp_test	Prófa tengingu
 whatsapp_disconnect	Aftengja
 whatsapp_send_bill	Senda með WhatsApp
 whatsapp_consent	WhatsApp Allt í lagi
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Ekki einingalína
 msg_not_allowed	Ekki leyft
 msg_not_allowed_for_your_role	Ekki leyft fyrir þitt hlutverk
 msg_not_allowed_to_change_whatsapp	Þú mátt ekki breyta WhatsApp-samþykki
-msg_not_allowed_to_change_whatsapp_2	Þú mátt ekki breyta WhatsApp-stillingum
 msg_not_allowed_to_send_whatsapp	Þú mátt ekki senda reikninga með WhatsApp
-msg_not_allowed_to_test_whatsapp	Þú mátt ekki prófa WhatsApp
 msg_not_base64	Ekki base64
 msg_nothing_called_in_stock	Ekkert sem heitir „{item}“ er á lager
 msg_nothing_to_attach	Ekkert til að hengja við
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} hefur enga CUPS-prentröð — bættu 
 msg_unknown_booking_status	Óþekkt staða bókunar
 msg_unknown_picker_row	Óþekkt lína í vallista
 msg_unlock_as_owner_to_change	Opnaðu sem eigandi til að breyta vörumerki
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud er ekki sett upp á miðlaranum
-msg_whatsapp_key_file_is_damaged	Lykilskrá WhatsApp er skemmd — ýttu á «Aftengja» og tengdu aftur
-msg_whatsapp_outcome_unknown_after_upload	Niðurstaða WhatsApp óþekkt eftir upphleðslu — skoðaðu úthólfið áður en reynt er aftur ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Niðurstaða WhatsApp óþekkt — skoðaðu úthólfið áður en reynt er aftur ({m})
 msg_windows_does_not_know_the	Windows þekkir ekki prentarann „{name}“
 msg_write_webp	Ritun WebP: {e}
 msg_you_cannot_change_your_own	Þú getur ekki breytt eigin skjám eða réttindum — spyrðu eigandann
@@ -1637,8 +1622,6 @@ msg_cannot_open	ekki hægt að opna {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	næ ekki í Bluetooth-prentara {mac} ({err}) — paraðu hann fyrst í kerfisstillingum
 msg_content_targets_exist_on_android	content://-áfangastaðir eru aðeins til á Android
 msg_content_write_failed	ritun í content:// mistókst
-msg_decrypt_failed_reconnect_whatsapp_credential	afkóðun mistókst — tengdu WhatsApp-auðkenni aftur
-msg_encrypt_failed	dulkóðun mistókst
 msg_full_patch_missing_books	bókhald vantar í heildarpakkann
 msg_held_job_could_not_be	ekki tókst að eyða verki {job} í bið (Windows error {code}); lesið: {read}
 msg_last_session_mode_must_be	háttur síðustu lotu verður að vera server eða client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	veldu eldhúsprentarann eftir nafni, eða notað
 msg_print_worker_failed_to_start	prentþjónninn ræstist ekki ({e})
 msg_print_worker_stopped_restart_the	prentþjónninn stöðvaðist — endurræstu appið og reyndu aftur
 msg_printing_is_not_supported_on	prentun er ekki studd á þessu kerfi
-msg_secret_blob_too_short	leynigögnin eru of stutt
 msg_the_driver_of_did_not	rekill „{name}“ gaf ekki upp stillingar sínar
 msg_the_driver_of_did_not_2	rekill „{name}“ opnaðist ekki
 msg_the_driver_of_does_not	rekill „{name}“ segir ekki hvaða pappír hann er stilltur á
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Kalla á þjón
 msg_xtill_waitlist	Biðlisti
 msg_xtill_wallet_spend	Greiða úr veski
 msg_xtill_wallet_top_up	Fylla á veski
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud-aðgangsupplýsingar
-msg_xtill_whatsapp_cloud_disconnect	Aftengja WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud-stillingar
-msg_xtill_whatsapp_cloud_test	Prófa WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Senda reikning með WhatsApp
 msg_xtill_whatsapp_consent	WhatsApp-samþykki
 msg_xtill_write_off_credit	Afskrifa inneign
@@ -2397,3 +2375,21 @@ rp_total_assets	Eignir alls
 rp_creditors	Lánardrottnar (við skuldum þeim)
 rp_total_liabilities	Skuldir alls
 rp_net_position	Nettóstaða (eignir − skuldir)
+wa_connect_help	Tengdu eigið WhatsApp Business-númer verslunarinnar. Reikningar fara þá til viðskiptavina sem PDF frá því númeri. Fylgir ári af lifandi skýi; Meta rukkar verslunina beint fyrir WhatsApp-skilaboð.
+wa_connect	Tengja WhatsApp
+wa_check_again	Athuga aftur
+wa_state_connected	Tengt: {name} · {number}
+wa_state_not_connected	Ekkert WhatsApp-númer er tengt enn. Ýttu á Tengja WhatsApp til að velja eða bæta við númeri verslunarinnar í vafranum.
+wa_state_review	Meta er enn að yfirfara reikningsskilaboðin. Þar til þau eru samþykkt berst reikningur aðeins til viðskiptavina sem skrifuðu versluninni á síðustu 24 klukkustundum.
+msg_wa_sign_in	Skráðu þig fyrst inn á Khaynjo-reikninginn þinn í Stillingum
+msg_wa_needs_live	WhatsApp fylgir ári af lifandi skýi. Þessi verslun er ekki með það núna.
+msg_wa_not_connected	Ýttu fyrst á Tengja WhatsApp í Stillingum
+msg_wa_template_pending	Meta hefur ekki enn samþykkt reikningsskilaboðin. Reyndu aftur síðar.
+msg_wa_refused	WhatsApp tók ekki við þessum reikningi. Athugaðu númer viðskiptavinarins.
+msg_wa_unavailable	WhatsApp er ekki í boði frá Khaynjo-skýinu núna
+msg_wa_bill_already	Þessi reikningur var þegar sendur á WhatsApp
+msg_wa_bill_sent	Reikningur sendur á WhatsApp
+msg_wa_bill_unknown	WhatsApp svaraði ekki. Athugaðu spjallið við viðskiptavininn áður en þú sendir reikninginn aftur.
+msg_wa_link_opened	WhatsApp-skráning opnaðist í vafranum. Ljúktu henni þar og ýttu svo á Athuga aftur.
+msg_wa_disconnected	WhatsApp aftengt
+msg_wa_busy	WhatsApp er upptekið. Reyndu aftur eftir smástund.

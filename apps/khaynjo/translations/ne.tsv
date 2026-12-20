@@ -213,15 +213,6 @@ sms_local_busy	फोन पहिले नै खोजिँदै छ
 sms_local_not_allowed	SMS जोडाई बदल्न अनुमति छैन
 sms_local_not_answering	{time} देखि फोनले जवाफ दिएको छैन। SMS लाममा रहन्छ: SMS Gateway खुला राखेर फोनलाई पसलको Wi-Fi मा राख्नुहोस्। अहिले यसको ठेगाना अर्कै छ भने, «फोन बिर्सनुहोस्» र फेरि जोड्नुहोस्।
 sms_local_refused	फोनले अब यो काउन्टर स्वीकार गर्दैन (SMS Gateway फेरि इन्स्टल गरियो, वा त्यहाँबाट यो काउन्टर हटाइयो)। SMS लाममा रहन्छ: «फोन बिर्सनुहोस्» र फेरि जोड्नुहोस्।
-whatsapp_cloud_help	आफ्नै Meta WhatsApp Cloud API प्रयोग गर्नुहोस्। whatsapp_business_messaging भएको System User टोकन बनाउनुहोस् (ड्यासबोर्डका अस्थायी टोकनको म्याद सकिन्छ)। यो जानकारी यही सर्भरमा मात्र रहन्छ — थप टिलमा कहिल्यै होइन। “स्वीकृत” भनेको Meta ले अनुरोध लियो भन्ने हो, पाहुनाले सन्देश पाए भन्ने होइन।
-whatsapp_phone_id_ph	फोन नम्बर ID
-whatsapp_token_ph	एक्सेस टोकन (उही राख्न खाली छोड्नुहोस्)
-whatsapp_template_ph	बिल टेम्प्लेटको नाम (ऐच्छिक)
-whatsapp_template_lang_ph	टेम्प्लेटको भाषा (जस्तै en)
-whatsapp_enable	चालु गर्नुहोस्
-whatsapp_disable	बन्द
-whatsapp_save	WhatsApp सुरक्षित गर्नुहोस्
-whatsapp_test	जडान जाँच्नुहोस्
 whatsapp_disconnect	जडान हटाउनुहोस्
 whatsapp_send_bill	WhatsApp बाट पठाउनुहोस्
 whatsapp_consent	WhatsApp ठीक छ
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	यो एकाइ पङ्क्ति होइन
 msg_not_allowed	अनुमति छैन
 msg_not_allowed_for_your_role	तपाईंको भूमिकाका लागि अनुमति छैन
 msg_not_allowed_to_change_whatsapp	WhatsApp सहमति बदल्ने अनुमति छैन
-msg_not_allowed_to_change_whatsapp_2	WhatsApp सेटिङ बदल्ने अनुमति छैन
 msg_not_allowed_to_send_whatsapp	WhatsApp बिल पठाउने अनुमति छैन
-msg_not_allowed_to_test_whatsapp	WhatsApp परीक्षण गर्ने अनुमति छैन
 msg_not_base64	base64 होइन
 msg_nothing_called_in_stock	मौज्दातमा “{item}” नामको केही छैन
 msg_nothing_to_attach	जोड्ने केही छैन
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} को CUPS लाइन छैन —
 msg_unknown_booking_status	अज्ञात बुकिङ स्थिति
 msg_unknown_picker_row	अज्ञात छनोट पङ्क्ति
 msg_unlock_as_owner_to_change	ब्रान्ड बदल्न मालिकको रूपमा अनलक गर्नुहोस्
-msg_whatsapp_cloud_is_not_configured	सर्भरमा WhatsApp Cloud मिलाइएको छैन
-msg_whatsapp_key_file_is_damaged	WhatsApp कुञ्जी फाइल बिग्रेको छ — «जडान हटाउनुहोस्» र फेरि जोड्नुहोस्
-msg_whatsapp_outcome_unknown_after_upload	अपलोडपछि WhatsApp नतिजा अज्ञात — फेरि प्रयास गर्नुअघि आउटबक्स जाँच्नुहोस् ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp नतिजा अज्ञात — फेरि प्रयास गर्नुअघि आउटबक्स जाँच्नुहोस् ({m})
 msg_windows_does_not_know_the	Windows ले प्रिन्टर “{name}” चिन्दैन
 msg_write_webp	WebP लेख्नुहोस्: {e}
 msg_you_cannot_change_your_own	तपाईं आफ्नै स्क्रिन वा अधिकार बदल्न सक्नुहुन्न — मालिकलाई सोध्नुहोस्
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} खोल्न सकिँदैन: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth प्रिन्टर {mac} सम्म पुग्न सकिएन ({err}) — पहिले सिस्टम सेटिङमा जोड्नुहोस्
 msg_content_targets_exist_on_android	content:// गन्तव्य Android मा मात्र हुन्छन्
 msg_content_write_failed	content:// लेखन असफल
-msg_decrypt_failed_reconnect_whatsapp_credential	डिक्रिप्ट असफल — WhatsApp प्रमाणपत्र फेरि जोड्नुहोस्
-msg_encrypt_failed	इन्क्रिप्ट असफल
 msg_full_patch_missing_books	पूरा प्याचमा खाता छैन
 msg_held_job_could_not_be	रोकिएको काम {job} मेटाउन सकिएन (Windows error {code}); पढियो: {read}
 msg_last_session_mode_must_be	अन्तिम सत्र मोड server वा client हुनुपर्छ
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	भान्साको प्रिन्ट�
 msg_print_worker_failed_to_start	छपाइ कार्यकर्ता सुरु भएन ({e})
 msg_print_worker_stopped_restart_the	छपाइ कार्यकर्ता रोकियो — एप फेरि सुरु गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्
 msg_printing_is_not_supported_on	यो सिस्टममा छपाइ समर्थित छैन
-msg_secret_blob_too_short	गोप्य डाटा धेरै छोटो छ
 msg_the_driver_of_did_not	“{name}” को ड्राइभरले आफ्नो सेटिङ दिएन
 msg_the_driver_of_did_not_2	“{name}” को ड्राइभर खुलेन
 msg_the_driver_of_does_not	“{name}” को ड्राइभरले कुन कागजमा सेट छ भन्दैन
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	वेटर बोलावट
 msg_xtill_waitlist	पर्खाइ सूची
 msg_xtill_wallet_spend	वालेट खर्च
 msg_xtill_wallet_top_up	वालेट रिचार्ज
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud प्रमाणपत्र
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud विच्छेद
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud सेटिङ
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud परीक्षण
 msg_xtill_whatsapp_bill_send	WhatsApp बिल पठाइ
 msg_xtill_whatsapp_consent	WhatsApp सहमति
 msg_xtill_write_off_credit	उधारो मिनाहा गर्नुहोस्
@@ -2397,3 +2375,21 @@ rp_total_assets	कुल सम्पत्ति
 rp_creditors	साहू (हामीले तिर्नुपर्ने)
 rp_total_liabilities	कुल दायित्व
 rp_net_position	खुद स्थिति (सम्पत्ति − दायित्व)
+wa_connect_help	पसलको आफ्नै WhatsApp Business नम्बर जोड्नुहोस्। त्यसपछि बिलहरू त्यही नम्बरबाट ग्राहकलाई PDF को रूपमा जान्छन्। यो एक वर्षको लाइभ क्लाउडसँग आउँछ; Meta ले WhatsApp सन्देशको शुल्क सिधै पसललाई लगाउँछ।
+wa_connect	WhatsApp जोड्नुहोस्
+wa_check_again	फेरि जाँच्नुहोस्
+wa_state_connected	जोडिएको: {name} · {number}
+wa_state_not_connected	अहिलेसम्म कुनै WhatsApp नम्बर जोडिएको छैन। आफ्नो ब्राउजरमा पसलको नम्बर छान्न वा थप्न WhatsApp जोड्नुहोस् थिच्नुहोस्।
+wa_state_review	Meta ले अझै बिल सन्देश जाँच्दैछ। स्वीकृत नभएसम्म, बिल पछिल्लो २४ घण्टामा पसललाई लेख्ने ग्राहकहरूलाई मात्र पुग्छ।
+msg_wa_sign_in	पहिले सेटिङमा आफ्नो Khaynjo खातामा साइन इन गर्नुहोस्
+msg_wa_needs_live	WhatsApp एक वर्षको लाइभ क्लाउडसँग आउँछ। यो पसलसँग अहिले त्यो छैन।
+msg_wa_not_connected	पहिले सेटिङमा WhatsApp जोड्नुहोस्
+msg_wa_template_pending	Meta ले अझै बिल सन्देश स्वीकृत गरेको छैन। पछि फेरि प्रयास गर्नुहोस्।
+msg_wa_refused	WhatsApp ले यो बिल लिएन। ग्राहकको नम्बर जाँच्नुहोस्।
+msg_wa_unavailable	अहिले Khaynjo क्लाउडबाट WhatsApp उपलब्ध छैन
+msg_wa_bill_already	यो बिल पहिले नै WhatsApp मा पठाइसकिएको छ
+msg_wa_bill_sent	बिल WhatsApp मा पठाइयो
+msg_wa_bill_unknown	WhatsApp ले जवाफ दिएन। बिल फेरि पठाउनु अघि ग्राहकको च्याट जाँच्नुहोस्।
+msg_wa_link_opened	WhatsApp साइन अप तपाईंको ब्राउजरमा खुल्यो। त्यहाँ पूरा गर्नुहोस्, अनि फेरि जाँच्नुहोस् थिच्नुहोस्।
+msg_wa_disconnected	WhatsApp को जडान हटाइयो
+msg_wa_busy	WhatsApp व्यस्त छ। केही बेरमा फेरि प्रयास गर्नुहोस्।

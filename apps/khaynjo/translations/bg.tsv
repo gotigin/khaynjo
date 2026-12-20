@@ -213,15 +213,6 @@ sms_local_busy	Телефонът вече се търси
 sms_local_not_allowed	Нямате право да сменяте SMS връзката
 sms_local_not_answering	Телефонът не е отговорил от {time}. SMS остава на опашка: дръжте телефона в Wi-Fi мрежата на магазина с отворен SMS Gateway. Ако вече има друг адрес, натиснете „Забрави телефона“ и го свържете отново.
 sms_local_refused	Телефонът вече не приема тази каса (SMS Gateway е преинсталиран или тази каса е премахната там). SMS остава на опашка: натиснете „Забрави телефона“ и го свържете отново.
-whatsapp_cloud_help	Използвайте собствения си Meta WhatsApp Cloud API. Създайте System User токен с whatsapp_business_messaging (временните токени от таблото изтичат). Данните остават само на този Сървър — никога на допълнителните каси. „Прието“ означава, че Meta е приела заявката, а не че гостът я е получил.
-whatsapp_phone_id_ph	ID на телефонния номер
-whatsapp_token_ph	Токен за достъп (оставете празно, за да се запази)
-whatsapp_template_ph	Име на шаблона за сметка (по избор)
-whatsapp_template_lang_ph	Език на шаблона (напр. en)
-whatsapp_enable	Включи
-whatsapp_disable	Изкл.
-whatsapp_save	Запази WhatsApp
-whatsapp_test	Тествай връзката
 whatsapp_disconnect	Прекъсни връзката
 whatsapp_send_bill	Изпрати през WhatsApp
 whatsapp_consent	WhatsApp ОК
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Това не е ред с мерна единица
 msg_not_allowed	Не е позволено
 msg_not_allowed_for_your_role	Не е позволено за вашата роля
 msg_not_allowed_to_change_whatsapp	Нямате право да променяте съгласието за WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Нямате право да променяте настройките на WhatsApp
 msg_not_allowed_to_send_whatsapp	Нямате право да изпращате сметки по WhatsApp
-msg_not_allowed_to_test_whatsapp	Нямате право да тествате WhatsApp
 msg_not_base64	Не е base64
 msg_nothing_called_in_stock	В наличност няма нищо с име „{item}“
 msg_nothing_to_attach	Няма какво да се прикачи
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} няма опашка в CUPS — до
 msg_unknown_booking_status	Неизвестен статус на резервацията
 msg_unknown_picker_row	Неизвестен ред от списъка за избор
 msg_unlock_as_owner_to_change	Отключете като Собственик, за да промените марката
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud не е настроен на сървъра
-msg_whatsapp_key_file_is_damaged	Файлът с ключа за WhatsApp е повреден — натиснете „Прекъсни връзката“ и се свържете отново
-msg_whatsapp_outcome_unknown_after_upload	Резултатът в WhatsApp е неизвестен след качването — проверете изходящите преди нов опит ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Резултатът в WhatsApp е неизвестен — проверете изходящите преди нов опит ({m})
 msg_windows_does_not_know_the	Windows не познава принтера „{name}“
 msg_write_webp	Запис на WebP: {e}
 msg_you_cannot_change_your_own	Не можете да променяте собствените си екрани или права — попитайте Собственика
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} не може да се отвори: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth принтерът {mac} е недостъпен ({err}) — първо го сдвоете в системните настройки
 msg_content_targets_exist_on_android	целите content:// съществуват само на Android
 msg_content_write_failed	записът в content:// не успя
-msg_decrypt_failed_reconnect_whatsapp_credential	дешифрирането не успя — свържете отново данните за WhatsApp
-msg_encrypt_failed	шифрирането не успя
 msg_full_patch_missing_books	в пълната корекция липсват книгите
 msg_held_job_could_not_be	задържаното задание {job} не можа да се изтрие (Windows error {code}); прочетено: {read}
 msg_last_session_mode_must_be	режимът на последната сесия трябва да е сървър или клиент
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	изберете кухненския принт
 msg_print_worker_failed_to_start	процесът за печат не стартира ({e})
 msg_print_worker_stopped_restart_the	процесът за печат спря — рестартирайте приложението и опитайте отново
 msg_printing_is_not_supported_on	печатът не се поддържа на тази система
-msg_secret_blob_too_short	тайният блок е твърде къс
 msg_the_driver_of_did_not	драйверът на „{name}“ не даде настройките си
 msg_the_driver_of_did_not_2	драйверът на „{name}“ не се отвори
 msg_the_driver_of_does_not	драйверът на „{name}“ не казва на каква хартия е настроен
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Повикване на сервитьор
 msg_xtill_waitlist	Лист на чакащи
 msg_xtill_wallet_spend	Плащане от портфейла
 msg_xtill_wallet_top_up	Зареждане на портфейла
-msg_xtill_whatsapp_cloud_credentials	Данни за достъп до WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Изключване на WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Настройки на WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Тест на WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Изпращане на сметка по WhatsApp
 msg_xtill_whatsapp_consent	Съгласие за WhatsApp
 msg_xtill_write_off_credit	Отписване на кредит
@@ -2397,3 +2375,21 @@ rp_total_assets	Общо активи
 rp_creditors	Кредитори (ние им дължим)
 rp_total_liabilities	Общо пасиви
 rp_net_position	Нетна позиция (активи − пасиви)
+wa_connect_help	Свържете собствения WhatsApp Business номер на заведението. След това сметките отиват при клиентите като PDF от този номер. Идва с една година облак на живо; Meta таксува съобщенията в WhatsApp директно на заведението.
+wa_connect	Свържи WhatsApp
+wa_check_again	Провери отново
+wa_state_connected	Свързано: {name} · {number}
+wa_state_not_connected	Все още няма свързан WhatsApp номер. Докоснете „Свържи WhatsApp“, за да изберете или добавите номера на заведението в браузъра си.
+wa_state_review	Meta все още преглежда съобщението със сметката. Докато не бъде одобрено, сметката стига само до клиенти, писали на заведението през последните 24 часа.
+msg_wa_sign_in	Първо влезте в акаунта си в Khaynjo от Настройки
+msg_wa_needs_live	WhatsApp идва с една година облак на живо. Това заведение в момента няма такава.
+msg_wa_not_connected	Първо свържете WhatsApp от Настройки
+msg_wa_template_pending	Meta още не е одобрила съобщението със сметката. Опитайте отново по-късно.
+msg_wa_refused	WhatsApp не прие тази сметка. Проверете номера на клиента.
+msg_wa_unavailable	WhatsApp в момента не е достъпен през облака на Khaynjo
+msg_wa_bill_already	Тази сметка вече е изпратена в WhatsApp
+msg_wa_bill_sent	Сметката е изпратена в WhatsApp
+msg_wa_bill_unknown	WhatsApp не отговори. Проверете чата с клиента, преди да изпратите сметката отново.
+msg_wa_link_opened	Регистрацията в WhatsApp се отвори в браузъра ви. Завършете там, после докоснете „Провери отново“.
+msg_wa_disconnected	Връзката с WhatsApp е прекъсната
+msg_wa_busy	WhatsApp е зает. Опитайте отново след малко.

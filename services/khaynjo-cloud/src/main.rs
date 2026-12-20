@@ -12,6 +12,7 @@ mod mail;
 mod pricing;
 mod routes;
 mod sync;
+mod whatsapp;
 
 #[cfg(test)]
 mod http_tests;
@@ -36,6 +37,8 @@ pub struct AppState {
     pub mail: MailConfig,
     /// Shared secret for interim ops routes (`KHAYNJO_OPS_TOKEN`). Plane B Auth later.
     pub ops_token: Option<String>,
+    /// Wadhu Connect (`WADHU_CONNECT_KEY`, `WADHU_CONNECT_URL`); `None`: WhatsApp off.
+    pub connect: Option<whatsapp::Connect>,
 }
 
 #[tokio::main]
@@ -108,6 +111,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         tracing::info!("ops routes enabled (KHAYNJO_OPS_TOKEN set)");
     }
 
+    let connect = whatsapp::Connect::from_env();
+    match &connect {
+        Some(c) => {
+            tracing::info!(connect = c.base(), "WhatsApp through Wadhu Connect on");
+            tokio::spawn(whatsapp::run_poller(pool.clone(), c.clone()));
+        }
+        None => tracing::info!("WhatsApp off (set WADHU_CONNECT_KEY to turn it on)"),
+    }
+
     let cors = cors_layer(std::env::var("CORS_ALLOWED_ORIGINS").ok().as_deref())?;
 
     let state = Arc::new(AppState {
@@ -118,6 +130,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         billing: Some(billing_cfg),
         mail,
         ops_token,
+        connect,
     });
 
     let app = app(state).layer(cors);
@@ -137,6 +150,7 @@ fn app(state: Arc<AppState>) -> Router {
     Router::new()
         .merge(routes::router())
         .merge(sync::router())
+        .merge(whatsapp::router())
         // Even "no such route" answers in the contract's refusal body.
         .fallback(api::no_such_route)
         .method_not_allowed_fallback(api::method_not_allowed)

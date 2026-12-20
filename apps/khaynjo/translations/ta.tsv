@@ -213,15 +213,6 @@ sms_local_busy	தொலைபேசி ஏற்கெனவே தேடப்
 sms_local_not_allowed	SMS இணைப்பை மாற்ற அனுமதி இல்லை
 sms_local_not_answering	{time} முதல் தொலைபேசி பதிலளிக்கவில்லை. SMS வரிசையில் இருக்கும்: SMS Gateway திறந்த நிலையில் தொலைபேசியைக் கடையின் Wi-Fi-இல் வைத்திருங்கள். இப்போது அதற்கு வேறு முகவரி இருந்தால், «தொலைபேசியை மற» அழுத்தி, மீண்டும் இணைக்கவும்.
 sms_local_refused	தொலைபேசி இனி இந்த டில்லை ஏற்கவில்லை (SMS Gateway மீண்டும் நிறுவப்பட்டது, அல்லது அங்கே இந்த டில் நீக்கப்பட்டது). SMS வரிசையில் இருக்கும்: «தொலைபேசியை மற» அழுத்தி, மீண்டும் இணைக்கவும்.
-whatsapp_cloud_help	உங்கள் சொந்த Meta WhatsApp Cloud API-ஐப் பயன்படுத்தவும். whatsapp_business_messaging உள்ள System User டோக்கனை உருவாக்கவும் (டாஷ்போர்டின் தற்காலிக டோக்கன்கள் காலாவதியாகும்). இந்த விவரங்கள் இந்தச் சேவையகத்தில் மட்டுமே இருக்கும் — கூடுதல் கவுண்டர்களில் ஒருபோதும் இல்லை. “ஏற்கப்பட்டது” என்றால் Meta கோரிக்கையை எடுத்துக்கொண்டது என்று பொருள்; விருந்தினருக்குச் செய்தி கிடைத்தது என்று அல்ல.
-whatsapp_phone_id_ph	தொலைபேசி எண் ID
-whatsapp_token_ph	அணுகல் டோக்கன் (அதையே வைத்திருக்க காலியாக விடவும்)
-whatsapp_template_ph	பில் வார்ப்புருவின் பெயர் (விருப்பம்)
-whatsapp_template_lang_ph	வார்ப்புருவின் மொழி (எ.கா. en)
-whatsapp_enable	இயக்கு
-whatsapp_disable	முடக்கு
-whatsapp_save	WhatsApp-ஐச் சேமி
-whatsapp_test	இணைப்பைச் சோதி
 whatsapp_disconnect	இணைப்பைத் துண்டி
 whatsapp_send_bill	WhatsApp வழியாக அனுப்பு
 whatsapp_consent	WhatsApp சரி
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	இது அலகு வரிசை அல்ல
 msg_not_allowed	அனுமதி இல்லை
 msg_not_allowed_for_your_role	உங்கள் பொறுப்புக்கு அனுமதி இல்லை
 msg_not_allowed_to_change_whatsapp	WhatsApp ஒப்புதலை மாற்ற அனுமதி இல்லை
-msg_not_allowed_to_change_whatsapp_2	WhatsApp அமைப்புகளை மாற்ற அனுமதி இல்லை
 msg_not_allowed_to_send_whatsapp	WhatsApp பில்களை அனுப்ப அனுமதி இல்லை
-msg_not_allowed_to_test_whatsapp	WhatsApp-ஐச் சோதிக்க அனுமதி இல்லை
 msg_not_base64	base64 அல்ல
 msg_nothing_called_in_stock	கையிருப்பில் «{item}» என்று எதுவும் இல்லை
 msg_nothing_to_attach	இணைக்க எதுவும் இல்லை
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid}-க்கு CUPS வரிசை இ�
 msg_unknown_booking_status	தெரியாத முன்பதிவு நிலை
 msg_unknown_picker_row	தெரியாத தேர்வு வரிசை
 msg_unlock_as_owner_to_change	பிராண்டை மாற்ற உரிமையாளராகத் திறக்கவும்
-msg_whatsapp_cloud_is_not_configured	சேவையகத்தில் WhatsApp Cloud அமைக்கப்படவில்லை
-msg_whatsapp_key_file_is_damaged	WhatsApp திறவுகோல் கோப்பு சேதமடைந்துள்ளது — «இணைப்பைத் துண்டி» செய்து மீண்டும் இணைக்கவும்
-msg_whatsapp_outcome_unknown_after_upload	பதிவேற்றத்துக்குப் பின் WhatsApp முடிவு தெரியவில்லை — மீண்டும் முயலும் முன் அனுப்புதல் பெட்டியைச் சரிபார்க்கவும் ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp முடிவு தெரியவில்லை — மீண்டும் முயலும் முன் அனுப்புதல் பெட்டியைச் சரிபார்க்கவும் ({m})
 msg_windows_does_not_know_the	«{name}» என்ற அச்சுப்பொறி Windows-க்குத் தெரியாது
 msg_write_webp	WebP எழுது: {e}
 msg_you_cannot_change_your_own	உங்கள் சொந்தத் திரைகளையோ உரிமைகளையோ மாற்ற முடியாது — உரிமையாளரிடம் கேளுங்கள்
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port}-ஐத் திறக்க முடியவில்�
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth அச்சுப்பொறி {mac}-ஐ அடைய முடியவில்லை ({err}) — முதலில் கணினி அமைப்புகளில் அதை இணைக்கவும்
 msg_content_targets_exist_on_android	content:// இலக்குகள் Android-இல் மட்டுமே உள்ளன
 msg_content_write_failed	content:// எழுதுதல் தோல்வி
-msg_decrypt_failed_reconnect_whatsapp_credential	மறைவிலக்கம் தோல்வி — WhatsApp சான்றுகளை மீண்டும் இணைக்கவும்
-msg_encrypt_failed	மறையாக்கம் தோல்வி
 msg_full_patch_missing_books	முழு பேட்சில் கணக்குகள் இல்லை
 msg_held_job_could_not_be	நிறுத்திவைத்த அச்சுப் பணி {job}-ஐ நீக்க முடியவில்லை (Windows error {code}); படித்தது: {read}
 msg_last_session_mode_must_be	கடைசி அமர்வு முறை server அல்லது client ஆக இருக்க வேண்டும்
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	சமையலறை அச்சுப்ப�
 msg_print_worker_failed_to_start	அச்சுச் செயல்முறை தொடங்கவில்லை ({e})
 msg_print_worker_stopped_restart_the	அச்சுச் செயல்முறை நின்றுவிட்டது — செயலியை மறுதொடக்கம் செய்து மீண்டும் முயலவும்
 msg_printing_is_not_supported_on	இந்தக் கணினியில் அச்சிடல் ஆதரிக்கப்படவில்லை
-msg_secret_blob_too_short	ரகசியத் தரவுத் தொகுதி மிகக் குறுகியது
 msg_the_driver_of_did_not	«{name}»-இன் இயக்கி அதன் அமைப்புகளைத் தரவில்லை
 msg_the_driver_of_did_not_2	«{name}»-இன் இயக்கி திறக்கவில்லை
 msg_the_driver_of_does_not	«{name}»-இன் இயக்கி எந்தத் தாளுக்கு அமைக்கப்பட்டுள்ளது எனச் சொல்லவில்லை
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	வெயிட்டர் அழைப்பைக் �
 msg_xtill_waitlist	காத்திருப்புப் பட்டியலை நிர்வகி
 msg_xtill_wallet_spend	வாலட்டிலிருந்து செலவிடு
 msg_xtill_wallet_top_up	வாலட் நிரப்பு
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud சான்றுகளை மாற்று
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud இணைப்பைத் துண்டி
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud அமைப்புகளை மாற்று
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud-ஐச் சோதி
 msg_xtill_whatsapp_bill_send	WhatsApp-ல் பில் அனுப்பு
 msg_xtill_whatsapp_consent	WhatsApp ஒப்புதலை மாற்று
 msg_xtill_write_off_credit	கடனைத் தள்ளுபடி செய்
@@ -2397,3 +2375,21 @@ rp_total_assets	மொத்த சொத்துகள்
 rp_creditors	கடன் கொடுத்தோர் (நாம் தர வேண்டும்)
 rp_total_liabilities	மொத்தப் பொறுப்புகள்
 rp_net_position	நிகர நிலை (சொத்துகள் − பொறுப்புகள்)
+wa_connect_help	கடையின் சொந்த WhatsApp Business எண்ணை இணைக்கவும். பின்னர் பில்கள் அந்த எண்ணிலிருந்து வாடிக்கையாளர்களுக்கு PDF ஆகச் செல்லும். ஒரு வருட நேரலை கிளவுட்டுடன் வருகிறது; WhatsApp செய்திகளுக்கான கட்டணத்தை Meta நேரடியாகக் கடையிடம் வசூலிக்கும்.
+wa_connect	WhatsApp-ஐ இணை
+wa_check_again	மீண்டும் சரிபார்
+wa_state_connected	இணைக்கப்பட்டது: {name} · {number}
+wa_state_not_connected	இன்னும் WhatsApp எண் எதுவும் இணைக்கப்படவில்லை. உங்கள் உலாவியில் கடையின் எண்ணைத் தேர்ந்தெடுக்க அல்லது சேர்க்க WhatsApp-ஐ இணை என்பதைத் தட்டவும்.
+wa_state_review	Meta இன்னும் பில் செய்தியைப் பரிசீலித்து வருகிறது. அது அங்கீகரிக்கப்படும் வரை, கடந்த 24 மணிநேரத்தில் கடைக்கு எழுதிய வாடிக்கையாளர்களுக்கு மட்டுமே பில் சென்றடையும்.
+msg_wa_sign_in	முதலில் அமைப்புகளில் உங்கள் Khaynjo கணக்கில் உள்நுழையவும்
+msg_wa_needs_live	WhatsApp ஒரு வருட நேரலை கிளவுட்டுடன் வருகிறது. இந்தக் கடைக்கு இப்போது அது இல்லை.
+msg_wa_not_connected	முதலில் அமைப்புகளில் WhatsApp-ஐ இணைக்கவும்
+msg_wa_template_pending	Meta இன்னும் பில் செய்தியை அங்கீகரிக்கவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.
+msg_wa_refused	WhatsApp இந்த பில்லை ஏற்கவில்லை. வாடிக்கையாளரின் எண்ணைச் சரிபார்க்கவும்.
+msg_wa_unavailable	தற்போது Khaynjo Cloud வழியாக WhatsApp கிடைக்கவில்லை
+msg_wa_bill_already	இந்த பில் ஏற்கனவே WhatsApp-இல் அனுப்பப்பட்டது
+msg_wa_bill_sent	பில் WhatsApp-இல் அனுப்பப்பட்டது
+msg_wa_bill_unknown	WhatsApp பதிலளிக்கவில்லை. பில்லை மீண்டும் அனுப்பும் முன் வாடிக்கையாளரின் அரட்டையைச் சரிபார்க்கவும்.
+msg_wa_link_opened	WhatsApp பதிவு உங்கள் உலாவியில் திறக்கப்பட்டது. அங்கே முடித்துவிட்டு, மீண்டும் சரிபார் என்பதைத் தட்டவும்.
+msg_wa_disconnected	WhatsApp இணைப்பு துண்டிக்கப்பட்டது
+msg_wa_busy	WhatsApp பிஸியாக உள்ளது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.

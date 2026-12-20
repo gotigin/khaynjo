@@ -1893,36 +1893,35 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.paint_cloud_auth_busy_chrome(cx);
     }
 
-    /// Settings → WhatsApp Cloud API (Server credentials).
+    /// Settings → WhatsApp: the shop's number connected through Khaynjo
+    /// Cloud, and Connect / Check again / Disconnect. Shop device only.
     fn paint_whatsapp_panel(&mut self, cx: &mut Cx) {
-        let (title, help, pub_cfg, is_client, enable_on, labels) = {
+        let (title, help, hint, is_client, cache, note, labels) = {
             let st = app_state().lock().unwrap();
-            let pub_cfg = st
+            let cache = st
                 .store
                 .as_ref()
-                .and_then(|s| s.whatsapp_cloud_public().ok())
+                .map(|s| s.whatsapp_cache())
                 .unwrap_or_default();
             let labels = (
-                st.t("whatsapp_phone_id_ph"),
-                st.t("whatsapp_token_ph"),
-                st.t("whatsapp_template_ph"),
-                st.t("whatsapp_template_lang_ph"),
-                st.t("whatsapp_save"),
-                st.t("whatsapp_test"),
+                st.t("wa_connect"),
+                st.t("wa_check_again"),
                 st.t("whatsapp_disconnect"),
-                st.t("whatsapp_server_only"),
-                st.t("whatsapp_enable"),
-                st.t("whatsapp_disable"),
+                st.t("wa_state_connected"),
+                st.t("wa_state_not_connected"),
+                st.t("wa_state_review"),
             );
             (
                 st.t("settings_sec_whatsapp"),
-                st.t("whatsapp_cloud_help"),
-                pub_cfg,
+                st.t("wa_connect_help"),
+                st.t("whatsapp_server_only"),
                 st.device_role == DeviceRole::Client,
-                st.wa_cloud_enabled,
+                cache,
+                st.wa_note.clone(),
                 labels,
             )
         };
+        let (connect, check, disconnect, connected_tpl, not_connected, review) = labels;
         self.ui
             .widget(cx, ids!(h_whatsapp))
             .set_text(cx, &plain_display_text(&title));
@@ -1932,62 +1931,185 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         self.ui
             .widget(cx, ids!(whatsapp_server_hint))
-            .set_text(cx, &plain_display_text(&labels.7));
+            .set_text(cx, &plain_display_text(&hint));
         self.ui
             .widget(cx, ids!(whatsapp_server_hint))
             .set_visible(cx, is_client);
-        self.paint_choice_pair(
+        // A name and a number Meta gave: shown as they are, never translated.
+        let line = match &note {
+            Some(why) => app_shown(&why.message()).text,
+            None if cache.connected => connected_tpl
+                .replace("{name}", cache.name.trim())
+                .replace("{number}", cache.number.trim()),
+            None => not_connected,
+        };
+        self.ui
+            .widget(cx, ids!(wa_status_label))
+            .set_text(cx, &plain_display_text(&line));
+        self.ui.widget(cx, ids!(wa_status_label)).set_visible(cx, !is_client);
+        self.ui
+            .widget(cx, ids!(wa_review_label))
+            .set_text(cx, &plain_display_text(&review));
+        self.ui.widget(cx, ids!(wa_review_label)).set_visible(
             cx,
-            ids!(wa_enable_off),
-            ids!(wa_enable_off_on),
-            !enable_on,
+            !is_client && note.is_none() && cache.connected && !cache.template_approved(),
         );
-        self.paint_choice_pair(cx, ids!(wa_enable_on), ids!(wa_enable_on_on), enable_on);
+        self.ui.button(cx, ids!(wa_connect_btn)).set_text(cx, &connect);
+        self.ui.button(cx, ids!(wa_check_btn)).set_text(cx, &check);
+        self.ui.button(cx, ids!(wa_disconnect_btn)).set_text(cx, &disconnect);
         self.ui
-            .button(cx, ids!(wa_enable_off))
-            .set_text(cx, &labels.9);
+            .button(cx, ids!(wa_connect_btn))
+            .set_visible(cx, !is_client && !cache.connected);
+        self.ui.button(cx, ids!(wa_check_btn)).set_visible(cx, !is_client);
         self.ui
-            .button(cx, ids!(wa_enable_off_on))
-            .set_text(cx, &labels.9);
-        self.ui
-            .button(cx, ids!(wa_enable_on))
-            .set_text(cx, &labels.8);
-        self.ui
-            .button(cx, ids!(wa_enable_on_on))
-            .set_text(cx, &labels.8);
+            .button(cx, ids!(wa_disconnect_btn))
+            .set_visible(cx, !is_client && cache.connected);
+    }
 
-        let phone_field = self.ui.text_input(cx, ids!(wa_phone_id_input));
-        phone_field.set_empty_text(cx, labels.0.clone());
-        if !cx.field_has_focus(phone_field.area()) && !is_client {
-            phone_field.set_text(cx, &pub_cfg.phone_number_id);
+    /// A WhatsApp call to the cloud ended: keep what it learned, and say how
+    /// it went when the person asked (never for another shop than the open
+    /// one, except that a bill's outcome is written to its own shop's outbox).
+    fn take_whatsapp_answer(&mut self, cx: &mut Cx) {
+        let Some((path, answer)) = wa_connect::take_answer() else {
+            return;
+        };
+        let (open, quiet) = {
+            let st = app_state().lock().unwrap();
+            let open = st.store.as_ref().is_some_and(|s| s.db_path() == path.as_path());
+            (open, st.wa_quiet_check)
+        };
+        if let wa_connect::Answer::Bill { row_id, outcome } = &answer {
+            let kept = if open {
+                let st = app_state().lock().unwrap();
+                st.store.as_ref().map(|s| s.finish_whatsapp_bill(row_id, outcome))
+            } else {
+                Store::open_path(&path).ok().map(|s| s.finish_whatsapp_bill(row_id, outcome))
+            };
+            if let Some(Err(e)) = kept {
+                diag::warn(diag::Cat::Store, "whatsapp_bill_row", e);
+            }
         }
-        let token_field = self.ui.text_input(cx, ids!(wa_token_input));
-        token_field.set_empty_text(cx, labels.1.clone());
-        // Never paint the access token into the field.
-        if !cx.field_has_focus(token_field.area()) {
-            token_field.set_text(cx, "");
+        if !open {
+            return;
         }
-        let tmpl = self.ui.text_input(cx, ids!(wa_template_input));
-        tmpl.set_empty_text(cx, labels.2.clone());
-        if !cx.field_has_focus(tmpl.area()) && !is_client {
-            tmpl.set_text(cx, &pub_cfg.template_name);
+        self.clear_stale_work_status(cx);
+        // What the cloud said about the shop's number, kept for the panel and
+        // the bill button.
+        let learned = |cache: Option<wa_connect::WaCache>, note: Option<wa_connect::Fail>| {
+            let mut st = app_state().lock().unwrap();
+            st.wa_note = note;
+            if let (Some(cache), Some(store)) = (cache, st.store.as_ref()) {
+                let _ = store.set_whatsapp_cache(&cache);
+            }
+        };
+        let panel_note = |f: &wa_connect::Fail| {
+            matches!(
+                f,
+                wa_connect::Fail::SignIn | wa_connect::Fail::NotAllowed | wa_connect::Fail::Unavailable
+            )
+            .then(|| f.clone())
+        };
+        match answer {
+            wa_connect::Answer::State(Ok(state)) => {
+                let note = if !state.available {
+                    Some(wa_connect::Fail::Unavailable)
+                } else if !state.messaging_allowed && !state.connected {
+                    Some(wa_connect::Fail::NotAllowed)
+                } else {
+                    None
+                };
+                learned(Some(wa_connect::WaCache::from_state(&state)), note);
+            }
+            wa_connect::Answer::State(Err(f)) => {
+                learned(None, panel_note(&f));
+                if !quiet {
+                    self.show_refusal(cx, app_shown(&f.message()).text);
+                }
+            }
+            wa_connect::Answer::Link(Ok(url)) => {
+                if cloud_auth::open_url(&url).is_ok() {
+                    self.set_status(
+                        cx,
+                        "WhatsApp sign-up opened in your browser. Finish there, then tap Check again.",
+                    );
+                } else {
+                    self.copy_text_to_clipboard(cx, &url);
+                    self.set_status(cx, cloud_auth::shop_link_copied_status(&url));
+                }
+            }
+            wa_connect::Answer::Link(Err(f)) | wa_connect::Answer::Disconnected(Err(f)) => {
+                if let Some(note) = panel_note(&f) {
+                    learned(None, Some(note));
+                }
+                self.show_refusal(cx, app_shown(&f.message()).text);
+            }
+            wa_connect::Answer::Disconnected(Ok(())) => {
+                learned(Some(wa_connect::WaCache::default()), None);
+                self.set_status(cx, "WhatsApp disconnected");
+            }
+            wa_connect::Answer::Bill { outcome, .. } => match outcome {
+                wa_connect::BillOutcome::Accepted { repeat: false, .. } => {
+                    self.set_status(cx, "Bill sent on WhatsApp");
+                }
+                wa_connect::BillOutcome::Accepted { repeat: true, .. } => {
+                    self.set_status(cx, "This bill was already sent on WhatsApp");
+                }
+                wa_connect::BillOutcome::Unknown => {
+                    self.set_status(
+                        cx,
+                        "WhatsApp did not answer. Check the customer's chat before sending the bill again.",
+                    );
+                }
+                wa_connect::BillOutcome::Failed(f) => {
+                    if f == wa_connect::Fail::NotConnected {
+                        learned(Some(wa_connect::WaCache::default()), None);
+                    }
+                    if !f.message().is_empty() {
+                        self.show_refusal(cx, app_shown(&f.message()).text);
+                    }
+                }
+            },
         }
-        let lang = self.ui.text_input(cx, ids!(wa_template_lang_input));
-        lang.set_empty_text(cx, labels.3.clone());
-        if !cx.field_has_focus(lang.area()) && !is_client {
-            lang.set_text(cx, &pub_cfg.template_lang);
+        if app_state().lock().unwrap().settings_panel == Some("whatsapp") {
+            self.paint_whatsapp_panel(cx);
         }
-        self.ui.button(cx, ids!(wa_save_btn)).set_text(cx, &labels.4);
-        self.ui.button(cx, ids!(wa_test_btn)).set_text(cx, &labels.5);
-        self.ui
-            .button(cx, ids!(wa_disconnect_btn))
-            .set_text(cx, &labels.6);
-        let editable = !is_client;
-        self.ui.button(cx, ids!(wa_save_btn)).set_visible(cx, editable);
-        self.ui.button(cx, ids!(wa_test_btn)).set_visible(cx, editable);
-        self.ui
-            .button(cx, ids!(wa_disconnect_btn))
-            .set_visible(cx, editable);
+        self.sync_chrome(cx);
+    }
+
+    /// Start a WhatsApp call to the cloud for the open shop. `quiet`: a look
+    /// started by opening the panel (its answer only repaints the panel).
+    /// False when nothing started (a Client, no shop, or a call under way).
+    fn begin_whatsapp(&mut self, cx: &mut Cx, job: wa_connect::Job, quiet: bool) -> bool {
+        let ready = {
+            let st = app_state().lock().unwrap();
+            if st.device_role == DeviceRole::Client {
+                Err(st.t("whatsapp_server_only"))
+            } else {
+                match st.store.as_ref() {
+                    None => Err("Storage not ready".to_string()),
+                    Some(store) => store
+                        .books_id()
+                        .map(|id| (store.db_path().to_path_buf(), id)),
+                }
+            }
+        };
+        let (path, books_id) = match ready {
+            Ok(r) => r,
+            Err(e) => {
+                if !quiet {
+                    self.show_refusal(cx, app_shown(&e).text);
+                }
+                return false;
+            }
+        };
+        if !wa_connect::begin(path, books_id, job) {
+            if !quiet {
+                self.set_status(cx, "WhatsApp is busy. Try again in a moment.");
+            }
+            return false;
+        }
+        app_state().lock().unwrap().wa_quiet_check = quiet;
+        true
     }
 
     /// Settings → Local SMS: discover the shop phone and enter its Allow code.
@@ -2119,13 +2241,16 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         if panel == Some("whatsapp") {
             {
-                let mut st = app_state().lock().unwrap();
-                if let Some(store) = st.store.as_ref()
-                    && let Ok(p) = store.whatsapp_cloud_public() {
-                        st.wa_cloud_enabled = p.enabled;
-                    }
+                let st = app_state().lock().unwrap();
+                if st.device_role != DeviceRole::Client
+                    && let Some(store) = st.store.as_ref()
+                {
+                    store.drop_old_whatsapp_token();
+                }
             }
             self.paint_whatsapp_panel(cx);
+            // Fresh from the cloud each time the panel opens.
+            self.begin_whatsapp(cx, wa_connect::Job::Check, true);
         }
         if panel == Some("sms") {
             self.paint_sms_panel(cx);

@@ -213,15 +213,6 @@ sms_local_busy	Tālrunis jau tiek meklēts
 sms_local_not_allowed	SMS savienojumu nedrīkst mainīt
 sms_local_not_answering	Tālrunis nav atbildējis kopš {time}. SMS paliek rindā: turiet tālruni veikala Wi-Fi tīklā ar atvērtu SMS Gateway. Ja tam tagad ir cita adrese, nospiediet «Aizmirst tālruni» un savienojiet to vēlreiz.
 sms_local_refused	Tālrunis vairs nepieņem šo kasi (SMS Gateway tika pārinstalēts vai šī kase tur tika noņemta). SMS paliek rindā: nospiediet «Aizmirst tālruni» un savienojiet to vēlreiz.
-whatsapp_cloud_help	Izmantojiet savu Meta WhatsApp Cloud API. Izveidojiet System User pilnvaru ar whatsapp_business_messaging (pagaidu pilnvarām no paneļa beidzas termiņš). Dati paliek tikai šajā Serverī — nekad papildu kasēs. “Pieņemts” nozīmē, ka Meta pieņēma pieprasījumu, nevis ka viesis to saņēma.
-whatsapp_phone_id_ph	Tālruņa numura ID
-whatsapp_token_ph	Piekļuves pilnvara (atstājiet tukšu, lai saglabātu)
-whatsapp_template_ph	Rēķina veidnes nosaukums (nav obligāts)
-whatsapp_template_lang_ph	Veidnes valoda (piem., en)
-whatsapp_enable	Ieslēgt
-whatsapp_disable	Izslēgts
-whatsapp_save	Saglabāt WhatsApp
-whatsapp_test	Pārbaudīt savienojumu
 whatsapp_disconnect	Atvienot
 whatsapp_send_bill	Sūtīt ar WhatsApp
 whatsapp_consent	WhatsApp Labi
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Nav mērvienības rinda
 msg_not_allowed	Nav atļauts
 msg_not_allowed_for_your_role	Jūsu lomai nav atļauts
 msg_not_allowed_to_change_whatsapp	Nav atļauts mainīt WhatsApp piekrišanu
-msg_not_allowed_to_change_whatsapp_2	Nav atļauts mainīt WhatsApp iestatījumus
 msg_not_allowed_to_send_whatsapp	Nav atļauts sūtīt rēķinus pa WhatsApp
-msg_not_allowed_to_test_whatsapp	Nav atļauts testēt WhatsApp
 msg_not_base64	Nav base64
 msg_nothing_called_in_stock	Krājumā nav nekā ar nosaukumu “{item}”
 msg_nothing_to_attach	Nav ko pievienot
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} nav CUPS rindas — pievienojiet print
 msg_unknown_booking_status	Nezināms rezervācijas statuss
 msg_unknown_picker_row	Nezināma izvēles rinda
 msg_unlock_as_owner_to_change	Atbloķējiet kā «Īpašnieks», lai mainītu zīmolu
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud nav iestatīts serverī
-msg_whatsapp_key_file_is_damaged	WhatsApp atslēgas fails ir bojāts — «Atvienot» un savienojiet no jauna
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp rezultāts pēc augšupielādes nav zināms — pirms atkārtošanas pārbaudiet izsūtni ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp rezultāts nav zināms — pirms atkārtošanas pārbaudiet izsūtni ({m})
 msg_windows_does_not_know_the	Windows nepazīst printeri “{name}”
 msg_write_webp	WebP rakstīšana: {e}
 msg_you_cannot_change_your_own	Jūs nevarat mainīt savus ekrānus vai tiesības — palūdziet «Īpašnieks»
@@ -1637,8 +1622,6 @@ msg_cannot_open	nevar atvērt {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	nevar sasniegt Bluetooth printeri {mac} ({err}) — vispirms savienojiet to pārī sistēmas iestatījumos
 msg_content_targets_exist_on_android	content:// mērķi pastāv tikai Android ierīcēs
 msg_content_write_failed	content:// rakstīšana neizdevās
-msg_decrypt_failed_reconnect_whatsapp_credential	atšifrēšana neizdevās — atkārtoti pievienojiet WhatsApp akreditācijas datus
-msg_encrypt_failed	šifrēšana neizdevās
 msg_full_patch_missing_books	pilnajā pakotnē trūkst grāmatu
 msg_held_job_could_not_be	aizturēto darbu {job} neizdevās dzēst (Windows error {code}); nolasīts: {read}
 msg_last_session_mode_must_be	pēdējās sesijas režīmam jābūt serveris vai klients
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	izvēlieties virtuves printeri pēc nosaukuma va
 msg_print_worker_failed_to_start	drukas process nepalaidās ({e})
 msg_print_worker_stopped_restart_the	drukas process apstājās — restartējiet lietotni un mēģiniet vēlreiz
 msg_printing_is_not_supported_on	drukāšana šajā sistēmā netiek atbalstīta
-msg_secret_blob_too_short	slepenais datu bloks ir par īsu
 msg_the_driver_of_did_not	“{name}” draiveris nesniedza savus iestatījumus
 msg_the_driver_of_did_not_2	“{name}” draiveris neatvērās
 msg_the_driver_of_does_not	“{name}” draiveris nenorāda, kādam papīram tas iestatīts
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Viesmīļa izsaukums
 msg_xtill_waitlist	Gaidīšanas saraksts
 msg_xtill_wallet_spend	Maka tēriņš
 msg_xtill_wallet_top_up	Maka papildināšana
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud piekļuves dati
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud atvienošana
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud iestatījumi
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud tests
 msg_xtill_whatsapp_bill_send	Rēķina sūtīšana WhatsApp
 msg_xtill_whatsapp_consent	WhatsApp piekrišana
 msg_xtill_write_off_credit	Norakstīt kredītu
@@ -2397,3 +2375,21 @@ rp_total_assets	Aktīvi kopā
 rp_creditors	Kreditori (mēs viņiem parādā)
 rp_total_liabilities	Saistības kopā
 rp_net_position	Neto stāvoklis (aktīvi − saistības)
+wa_connect_help	Pievienojiet veikala paša WhatsApp Business numuru. Tad rēķini nonāk pie klientiem kā PDF no šī numura. Pieejams ar aktīvu mākoņa gadu; Meta par WhatsApp ziņām izraksta rēķinu tieši veikalam.
+wa_connect	Pievienot WhatsApp
+wa_check_again	Pārbaudīt vēlreiz
+wa_state_connected	Pievienots: {name} · {number}
+wa_state_not_connected	WhatsApp numurs vēl nav pievienots. Pieskarieties „Pievienot WhatsApp”, lai pārlūkā izvēlētos vai pievienotu veikala numuru.
+wa_state_review	Meta vēl pārskata rēķina ziņu. Kamēr tā nav apstiprināta, rēķins nonāk tikai pie klientiem, kas veikalam rakstījuši pēdējo 24 stundu laikā.
+msg_wa_sign_in	Vispirms pierakstieties savā Khaynjo kontā sadaļā Iestatījumi
+msg_wa_needs_live	WhatsApp ir pieejams ar aktīvu mākoņa gadu. Šim veikalam pašlaik tāda nav.
+msg_wa_not_connected	Vispirms pievienojiet WhatsApp sadaļā Iestatījumi
+msg_wa_template_pending	Meta vēl nav apstiprinājusi rēķina ziņu. Mēģiniet vēlāk vēlreiz.
+msg_wa_refused	WhatsApp nepieņēma šo rēķinu. Pārbaudiet klienta numuru.
+msg_wa_unavailable	WhatsApp pašlaik nav pieejams no Khaynjo mākoņa
+msg_wa_bill_already	Šis rēķins jau tika nosūtīts WhatsApp
+msg_wa_bill_sent	Rēķins nosūtīts WhatsApp
+msg_wa_bill_unknown	WhatsApp neatbildēja. Pirms rēķina sūtīšanas vēlreiz pārbaudiet saraksti ar klientu.
+msg_wa_link_opened	WhatsApp reģistrācija atvērta jūsu pārlūkā. Pabeidziet to tur, tad pieskarieties „Pārbaudīt vēlreiz”.
+msg_wa_disconnected	WhatsApp atvienots
+msg_wa_busy	WhatsApp ir aizņemts. Pēc brīža mēģiniet vēlreiz.

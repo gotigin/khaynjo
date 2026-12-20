@@ -12603,7 +12603,7 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             align: Align{y: 0.5}
                                             h_whatsapp := WrapLabel{width: Fit body: "WhatsApp" font_color: #x260B08 font_size: 16.}
                                             h_whatsapp_help := InfoHelp{
-                                                tip: "Use your own Meta WhatsApp Cloud API. System User token with whatsapp_business_messaging. Credentials stay on this Server only."
+                                                tip: "Connect the shop's own WhatsApp Business number. Bills then go to customers as a PDF from that number. Comes with a live cloud year; Meta bills WhatsApp messages to the shop directly."
                                             }
                                         }
                                         whatsapp_server_hint := WrapLabel{
@@ -12613,26 +12613,23 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             font_size: 13.
                                             visible: false
                                         }
-                                        View{
-                                            width: Fill height: Fit
-                                            flow: Right spacing: 6
-                                            View{width: Fill height: Fit flow: Overlay
-                                                wa_enable_off := SegBtn{text: "Off"}
-                                                wa_enable_off_on := SegBtnOn{text: "Off" visible: false}
-                                            }
-                                            View{width: Fill height: Fit flow: Overlay
-                                                wa_enable_on := SegBtn{text: "Enable"}
-                                                wa_enable_on_on := SegBtnOn{text: "Enable" visible: false}
-                                            }
+                                        wa_status_label := WrapLabel{
+                                            width: Fill
+                                            body: ""
+                                            font_color: #x260B08
+                                            font_size: 14.
                                         }
-                                        wa_phone_id_input := FieldInput{empty_text: "Phone Number ID"}
-                                        wa_token_input := FieldInput{empty_text: "Access Token (leave blank to keep)" is_password: true}
-                                        wa_template_input := FieldInput{empty_text: "Bill template name (optional)"}
-                                        wa_template_lang_input := FieldInput{empty_text: "Template language (e.g. en)"}
+                                        wa_review_label := WrapLabel{
+                                            width: Fill
+                                            body: ""
+                                            font_color: #x6B4A3F
+                                            font_size: 13.
+                                            visible: false
+                                        }
                                         ActionStack{
-                                            wa_save_btn := StackPrimaryBtn{text: "Save WhatsApp"}
-                                            wa_test_btn := StackSecondaryBtn{text: "Test connection"}
-                                            wa_disconnect_btn := DangerBtn{text: "Disconnect"}
+                                            wa_connect_btn := StackPrimaryBtn{text: "Connect WhatsApp"}
+                                            wa_check_btn := StackSecondaryBtn{text: "Check again"}
+                                            wa_disconnect_btn := DangerBtn{text: "Disconnect" visible: false}
                                         }
                                     }
                                 }

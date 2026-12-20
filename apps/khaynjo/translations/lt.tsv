@@ -213,15 +213,6 @@ sms_local_busy	Telefonas jau ieškomas
 sms_local_not_allowed	SMS susiejimo keisti negalima
 sms_local_not_answering	Telefonas neatsako nuo {time}. SMS lieka eilėje: laikykite telefoną parduotuvės Wi-Fi tinkle su atidaryta SMS Gateway. Jei dabar jo adresas kitas, spauskite «Pamiršti telefoną» ir susiekite jį iš naujo.
 sms_local_refused	Telefonas nebepriima šios kasos (SMS Gateway buvo įdiegta iš naujo arba ši kasa ten buvo pašalinta). SMS lieka eilėje: spauskite «Pamiršti telefoną» ir susiekite jį iš naujo.
-whatsapp_cloud_help	Naudokite savo Meta WhatsApp Cloud API. Sukurkite System User raktą su whatsapp_business_messaging (laikini skydelio raktai nustoja galioti). Duomenys lieka tik šiame Serveryje — niekada papildomose kasose. „Priimta“ reiškia, kad Meta priėmė užklausą, o ne kad svečias ją gavo.
-whatsapp_phone_id_ph	Telefono numerio ID
-whatsapp_token_ph	Prieigos raktas (palikite tuščią, kad išliktų)
-whatsapp_template_ph	Sąskaitos šablono pavadinimas (nebūtina)
-whatsapp_template_lang_ph	Šablono kalba (pvz., en)
-whatsapp_enable	Įjungti
-whatsapp_disable	Išjungta
-whatsapp_save	Išsaugoti WhatsApp
-whatsapp_test	Tikrinti ryšį
 whatsapp_disconnect	Atjungti
 whatsapp_send_bill	Siųsti per WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Tai ne vieneto eilutė
 msg_not_allowed	Neleidžiama
 msg_not_allowed_for_your_role	Jūsų vaidmeniui neleidžiama
 msg_not_allowed_to_change_whatsapp	Neleidžiama keisti WhatsApp sutikimo
-msg_not_allowed_to_change_whatsapp_2	Neleidžiama keisti WhatsApp nustatymų
 msg_not_allowed_to_send_whatsapp	Neleidžiama siųsti sąskaitų per WhatsApp
-msg_not_allowed_to_test_whatsapp	Neleidžiama tikrinti WhatsApp
 msg_not_base64	Ne base64
 msg_nothing_called_in_stock	Sandėlyje nėra nieko pavadinimu „{item}“
 msg_nothing_to_attach	Nėra ką pridėti
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} neturi CUPS eilės — pridėkite spau
 msg_unknown_booking_status	Nežinoma rezervacijos būsena
 msg_unknown_picker_row	Nežinoma parinkties eilutė
 msg_unlock_as_owner_to_change	Atrakinkite kaip Savininkas, kad pakeistumėte prekės ženklą
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud nesukonfigūruotas Serveryje
-msg_whatsapp_key_file_is_damaged	WhatsApp rakto failas sugadintas — «Atjungti» ir prijunkite iš naujo
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp rezultatas po įkėlimo nežinomas — prieš kartodami patikrinkite siunčiamųjų dėžutę ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp rezultatas nežinomas — prieš kartodami patikrinkite siunčiamųjų dėžutę ({m})
 msg_windows_does_not_know_the	Windows nežino spausdintuvo „{name}“
 msg_write_webp	WebP įrašymas: {e}
 msg_you_cannot_change_your_own	Negalite keisti savo ekranų ar teisių — paprašykite Savininko
@@ -1637,8 +1622,6 @@ msg_cannot_open	nepavyksta atidaryti {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	nepavyksta pasiekti Bluetooth spausdintuvo {mac} ({err}) — pirmiausia susiekite jį sistemos nustatymuose
 msg_content_targets_exist_on_android	content:// paskirties vietos yra tik Android sistemoje
 msg_content_write_failed	nepavyko įrašyti į content://
-msg_decrypt_failed_reconnect_whatsapp_credential	nepavyko iššifruoti — iš naujo prijunkite WhatsApp prisijungimo duomenis
-msg_encrypt_failed	nepavyko užšifruoti
 msg_full_patch_missing_books	pilnam pataisymui trūksta knygų
 msg_held_job_could_not_be	sulaikytos užduoties {job} ištrinti nepavyko (Windows error {code}); perskaityta: {read}
 msg_last_session_mode_must_be	paskutinės sesijos režimas turi būti server arba client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	pasirinkite virtuvės spausdintuvą pagal pavadi
 msg_print_worker_failed_to_start	spausdinimo procesas nepasileido ({e})
 msg_print_worker_stopped_restart_the	spausdinimo procesas sustojo — paleiskite programą iš naujo ir bandykite dar kartą
 msg_printing_is_not_supported_on	spausdinimas šioje sistemoje nepalaikomas
-msg_secret_blob_too_short	slaptas duomenų blokas per trumpas
 msg_the_driver_of_did_not	„{name}“ tvarkyklė nepateikė savo nustatymų
 msg_the_driver_of_did_not_2	„{name}“ tvarkyklė neatsidarė
 msg_the_driver_of_does_not	„{name}“ tvarkyklė nenurodo, koks popierius nustatytas
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Padavėjo iškvietimas
 msg_xtill_waitlist	Laukiančiųjų sąrašas
 msg_xtill_wallet_spend	Mokėjimas iš piniginės
 msg_xtill_wallet_top_up	Papildyti piniginę
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud prisijungimo duomenys
-msg_xtill_whatsapp_cloud_disconnect	Atjungti WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud nustatymai
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud bandymas
 msg_xtill_whatsapp_bill_send	Siųsti sąskaitą per WhatsApp
 msg_xtill_whatsapp_consent	WhatsApp sutikimas
 msg_xtill_write_off_credit	Nurašyti skolą
@@ -2397,3 +2375,21 @@ rp_total_assets	Iš viso turto
 rp_creditors	Kreditoriai (mes skolingi jiems)
 rp_total_liabilities	Iš viso įsipareigojimų
 rp_net_position	Grynoji pozicija (turtas − įsipareigojimai)
+wa_connect_help	Prijunkite parduotuvės WhatsApp Business numerį. Tada sąskaitos klientams bus siunčiamos kaip PDF iš to numerio. Kartu suteikiami vieneri tiesioginio debesies metai; už WhatsApp žinutes Meta sąskaitas išrašo tiesiai parduotuvei.
+wa_connect	Prijungti WhatsApp
+wa_check_again	Tikrinti dar kartą
+wa_state_connected	Prijungta: {name} · {number}
+wa_state_not_connected	Dar neprijungtas joks WhatsApp numeris. Bakstelėkite „Prijungti WhatsApp“, kad naršyklėje pasirinktumėte arba pridėtumėte parduotuvės numerį.
+wa_state_review	Meta dar peržiūri sąskaitos žinutę. Kol ji nepatvirtinta, sąskaita pasiekia tik tuos klientus, kurie per pastarąsias 24 valandas rašė parduotuvei.
+msg_wa_sign_in	Pirmiausia prisijunkite prie savo Khaynjo paskyros skiltyje Nustatymai
+msg_wa_needs_live	WhatsApp suteikiamas kartu su tiesioginio debesies metais. Ši parduotuvė jų dabar neturi.
+msg_wa_not_connected	Pirmiausia prijunkite WhatsApp skiltyje Nustatymai
+msg_wa_template_pending	Meta dar nepatvirtino sąskaitos žinutės. Bandykite vėliau.
+msg_wa_refused	WhatsApp nepriėmė šios sąskaitos. Patikrinkite kliento numerį.
+msg_wa_unavailable	WhatsApp šiuo metu nepasiekiamas per Khaynjo debesį
+msg_wa_bill_already	Ši sąskaita jau išsiųsta per WhatsApp
+msg_wa_bill_sent	Sąskaita išsiųsta per WhatsApp
+msg_wa_bill_unknown	WhatsApp neatsakė. Prieš siųsdami sąskaitą dar kartą, patikrinkite pokalbį su klientu.
+msg_wa_link_opened	WhatsApp registracija atidaryta jūsų naršyklėje. Užbaikite ten, tada bakstelėkite „Tikrinti dar kartą“.
+msg_wa_disconnected	WhatsApp atjungtas
+msg_wa_busy	WhatsApp užimtas. Bandykite dar kartą po akimirkos.

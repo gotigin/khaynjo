@@ -213,15 +213,6 @@ sms_local_busy	Тэлефон ужо шукаецца
 sms_local_not_allowed	Нельга змяняць звязку SMS
 sms_local_not_answering	Тэлефон не адказвае з {time}. SMS застаецца ў чарзе: трымайце тэлефон у Wi-Fi крамы з адкрытым SMS Gateway. Калі ў яго цяпер іншы адрас, націсніце «Забыць тэлефон» і звяжыце яго зноў.
 sms_local_refused	Тэлефон больш не прымае гэтую касу (SMS Gateway пераўсталявалі або гэтую касу там выдалілі). SMS застаецца ў чарзе: націсніце «Забыць тэлефон» і звяжыце яго зноў.
-whatsapp_cloud_help	Выкарыстоўвайце ўласны Meta WhatsApp Cloud API. Стварыце токен System User з whatsapp_business_messaging (часовыя токены з панэлі заканчваюцца). Даныя застаюцца толькі на гэтым Серверы — ніколі на дадатковых касах. «Прынята» азначае, што Meta прыняла запыт, а не што госць яго атрымаў.
-whatsapp_phone_id_ph	ID нумара тэлефона
-whatsapp_token_ph	Токен доступу (пакіньце пустым, каб захаваць)
-whatsapp_template_ph	Назва шаблону рахунку (неабавязкова)
-whatsapp_template_lang_ph	Мова шаблону (напрыклад, en)
-whatsapp_enable	Уключыць
-whatsapp_disable	Выкл.
-whatsapp_save	Захаваць WhatsApp
-whatsapp_test	Праверыць злучэнне
 whatsapp_disconnect	Адключыць
 whatsapp_send_bill	Адправіць праз WhatsApp
 whatsapp_consent	WhatsApp добра
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Гэта не радок адзінкі
 msg_not_allowed	Не дазволена
 msg_not_allowed_for_your_role	Не дазволена для вашай ролі
 msg_not_allowed_to_change_whatsapp	Вам не дазволена змяняць згоду на WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Вам не дазволена змяняць налады WhatsApp
 msg_not_allowed_to_send_whatsapp	Вам не дазволена адпраўляць рахункі праз WhatsApp
-msg_not_allowed_to_test_whatsapp	Вам не дазволена правяраць WhatsApp
 msg_not_base64	Не base64
 msg_nothing_called_in_stock	На складзе няма нічога з назвай «{item}»
 msg_nothing_to_attach	Няма чаго прымацаваць
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} не мае чаргі CUPS — дад
 msg_unknown_booking_status	Невядомы стан браніравання
 msg_unknown_picker_row	Невядомы радок выбару
 msg_unlock_as_owner_to_change	Разблакуйце як Уладальнік, каб змяніць брэнд
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud не наладжаны на Серверы
-msg_whatsapp_key_file_is_damaged	Файл ключа WhatsApp пашкоджаны — «Адключыць» і падключыце зноў
-msg_whatsapp_outcome_unknown_after_upload	Вынік WhatsApp невядомы пасля загрузкі — праверце выходныя перад паўторам ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Вынік WhatsApp невядомы — праверце выходныя перад паўторам ({m})
 msg_windows_does_not_know_the	Windows не ведае прынтара «{name}»
 msg_write_webp	Запіс WebP: {e}
 msg_you_cannot_change_your_own	Вы не можаце змяняць уласныя экраны ці правы — звярніцеся да Уладальніка
@@ -1637,8 +1622,6 @@ msg_cannot_open	не ўдаецца адкрыць {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth-прынтар {mac} недаступны ({err}) — спачатку спалучыце яго ў сістэмных наладах
 msg_content_targets_exist_on_android	мэты content:// ёсць толькі на Android
 msg_content_write_failed	не ўдалося запісаць content://
-msg_decrypt_failed_reconnect_whatsapp_credential	не ўдалося расшыфраваць — падключыце ўліковыя даныя WhatsApp зноў
-msg_encrypt_failed	не ўдалося зашыфраваць
 msg_full_patch_missing_books	у поўным абнаўленні не хапае кніг
 msg_held_job_could_not_be	затрыманае заданне {job} не ўдалося выдаліць (Windows error {code}); прачытана: {read}
 msg_last_session_mode_must_be	рэжым апошняга сеанса павінен быць server або client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	выберыце кухонны прынтар �
 msg_print_worker_failed_to_start	працэс друку не запусціўся ({e})
 msg_print_worker_stopped_restart_the	працэс друку спыніўся — перазапусціце праграму і паспрабуйце зноў
 msg_printing_is_not_supported_on	друк у гэтай сістэме не падтрымліваецца
-msg_secret_blob_too_short	сакрэтны блок занадта кароткі
 msg_the_driver_of_did_not	драйвер «{name}» не перадаў сваіх налад
 msg_the_driver_of_did_not_2	драйвер «{name}» не адкрыўся
 msg_the_driver_of_does_not	драйвер «{name}» не паведамляе, якая папера ў ім выбрана
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Выклік афіцыянта
 msg_xtill_waitlist	Спіс чакання
 msg_xtill_wallet_spend	Аплата з кашалька
 msg_xtill_wallet_top_up	Папоўніць кашалёк
-msg_xtill_whatsapp_cloud_credentials	Уліковыя даныя WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Адключыць WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Налады WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Тэст WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Адправіць рахунак у WhatsApp
 msg_xtill_whatsapp_consent	Згода на WhatsApp
 msg_xtill_write_off_credit	Спісаць крэдыт
@@ -2397,3 +2375,21 @@ rp_total_assets	Усяго актываў
 rp_creditors	Крэдыторы (мы вінны ім)
 rp_total_liabilities	Усяго абавязацельстваў
 rp_net_position	Чыстая пазіцыя (актывы − абавязацельствы)
+wa_connect_help	Падключыце ўласны нумар WhatsApp Business крамы. Тады рахункі будуць ісці кліентам у PDF з гэтага нумара. Ідзе разам з годам жывога воблака; Meta выстаўляе рахункі за паведамленні WhatsApp непасрэдна краме.
+wa_connect	Падключыць WhatsApp
+wa_check_again	Праверыць зноў
+wa_state_connected	Падключана: {name} · {number}
+wa_state_not_connected	Нумар WhatsApp яшчэ не падключаны. Націсніце «Падключыць WhatsApp», каб выбраць або дадаць нумар крамы ў браўзеры.
+wa_state_review	Meta яшчэ правярае паведамленне з рахункам. Пакуль яго не ўхвалілі, рахунак дойдзе толькі да кліентаў, якія пісалі краме за апошнія 24 гадзіны.
+msg_wa_sign_in	Спачатку ўвайдзіце ва ўліковы запіс Khaynjo у Наладах
+msg_wa_needs_live	WhatsApp ідзе разам з годам жывога воблака. У гэтай крамы зараз яго няма.
+msg_wa_not_connected	Спачатку падключыце WhatsApp у Наладах
+msg_wa_template_pending	Meta яшчэ не ўхваліла паведамленне з рахункам. Паспрабуйце пазней.
+msg_wa_refused	WhatsApp не прыняў гэты рахунак. Праверце нумар кліента.
+msg_wa_unavailable	WhatsApp зараз недаступны праз воблака Khaynjo
+msg_wa_bill_already	Гэты рахунак ужо адпраўлены ў WhatsApp
+msg_wa_bill_sent	Рахунак адпраўлены ў WhatsApp
+msg_wa_bill_unknown	WhatsApp не адказаў. Праверце чат з кліентам, перш чым адпраўляць рахунак зноў.
+msg_wa_link_opened	Рэгістрацыя WhatsApp адкрылася ў браўзеры. Завяршыце там, потым націсніце «Праверыць зноў».
+msg_wa_disconnected	WhatsApp адключаны
+msg_wa_busy	WhatsApp заняты. Паспрабуйце крыху пазней.

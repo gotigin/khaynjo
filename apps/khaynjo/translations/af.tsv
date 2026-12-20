@@ -213,15 +213,6 @@ sms_local_busy	Die foon word reeds gesoek
 sms_local_not_allowed	Jy mag nie SMS-koppeling verander nie
 sms_local_not_answering	Die foon het sedert {time} nie geantwoord nie. SMS bly in die ry: hou die foon op die winkel se Wi-Fi met SMS Gateway oop. As dit nou 'n ander adres het, tik “Vergeet foon” en koppel dit weer.
 sms_local_refused	Die foon aanvaar nie meer hierdie kas nie (SMS Gateway is herinstalleer, of hierdie kas is daar verwyder). SMS bly in die ry: tik “Vergeet foon” en koppel dit weer.
-whatsapp_cloud_help	Gebruik jou eie Meta WhatsApp Cloud API. Skep ’n System User-teken met whatsapp_business_messaging (tydelike tekens van die paneelbord verval). Die besonderhede bly net op hierdie Bediener — nooit op bykomende kasregisters nie. “Aanvaar” beteken Meta het die versoek geneem, nie dat die gas dit ontvang het nie.
-whatsapp_phone_id_ph	Telefoonnommer-ID
-whatsapp_token_ph	Toegangsteken (laat leeg om dit te behou)
-whatsapp_template_ph	Naam van rekeningsjabloon (opsioneel)
-whatsapp_template_lang_ph	Sjabloontaal (bv. en)
-whatsapp_enable	Aktiveer
-whatsapp_disable	Af
-whatsapp_save	Stoor WhatsApp
-whatsapp_test	Toets verbinding
 whatsapp_disconnect	Ontkoppel
 whatsapp_send_bill	Stuur via WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Nie 'n eenheidsry nie
 msg_not_allowed	Nie toegelaat nie
 msg_not_allowed_for_your_role	Nie toegelaat vir jou rol nie
 msg_not_allowed_to_change_whatsapp	Nie toegelaat om WhatsApp-toestemming te verander nie
-msg_not_allowed_to_change_whatsapp_2	Nie toegelaat om WhatsApp-instellings te verander nie
 msg_not_allowed_to_send_whatsapp	Nie toegelaat om rekeninge per WhatsApp te stuur nie
-msg_not_allowed_to_test_whatsapp	Nie toegelaat om WhatsApp te toets nie
 msg_not_base64	Nie base64 nie
 msg_nothing_called_in_stock	Niks genaamd "{item}" in voorraad nie
 msg_nothing_to_attach	Niks om aan te heg nie
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} het geen CUPS-ry nie — voeg die druk
 msg_unknown_booking_status	Onbekende besprekingstatus
 msg_unknown_picker_row	Onbekende keuseryl
 msg_unlock_as_owner_to_change	Ontgrendel as Eienaar om die handelsmerk te verander
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud is nie op die Bediener opgestel nie
-msg_whatsapp_key_file_is_damaged	WhatsApp-sleutellêer is beskadig — “Ontkoppel” en koppel weer
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp-uitslag onbekend ná oplaai — kyk na die uitkassie voor jy weer probeer ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-uitslag onbekend — kyk na die uitkassie voor jy weer probeer ({m})
 msg_windows_does_not_know_the	Windows ken nie die drukker "{name}" nie
 msg_write_webp	Skryf WebP: {e}
 msg_you_cannot_change_your_own	Jy kan nie jou eie skerms of regte verander nie — vra die Eienaar
@@ -1637,8 +1622,6 @@ msg_cannot_open	kan nie {port} oopmaak nie: {e}
 msg_cannot_reach_bluetooth_printer_pair	kan nie Bluetooth-drukker {mac} bereik nie ({err}) — koppel dit eers in die stelselinstellings
 msg_content_targets_exist_on_android	content://-teikens bestaan net op Android
 msg_content_write_failed	content://-skryf het misluk
-msg_decrypt_failed_reconnect_whatsapp_credential	ontsleuteling het misluk — koppel WhatsApp-besonderhede weer
-msg_encrypt_failed	versleuteling het misluk
 msg_full_patch_missing_books	volledige pakket sonder boeke
 msg_held_job_could_not_be	teruggehoue taak {job} kon nie uitgevee word nie (Windows error {code}); gelees: {read}
 msg_last_session_mode_must_be	laaste sessiemodus moet bediener of kliënt wees
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	kies die kombuisdrukker op naam, of gebruik 'n n
 msg_print_worker_failed_to_start	drukwerker kon nie begin nie ({e})
 msg_print_worker_stopped_restart_the	drukwerker het gestop — herbegin die app en probeer dan weer
 msg_printing_is_not_supported_on	drukwerk word nie op hierdie stelsel ondersteun nie
-msg_secret_blob_too_short	geheime blok te kort
 msg_the_driver_of_did_not	die drywer van "{name}" het nie sy instellings gegee nie
 msg_the_driver_of_did_not_2	die drywer van "{name}" het nie oopgemaak nie
 msg_the_driver_of_does_not	die drywer van "{name}" sê nie op watter papier dit gestel is nie
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Kelneroproep
 msg_xtill_waitlist	Wagtelys
 msg_xtill_wallet_spend	Beursie-besteding
 msg_xtill_wallet_top_up	Beursie aanvul
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud-geloofsbriewe
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud ontkoppel
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud-instellings
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud-toets
 msg_xtill_whatsapp_bill_send	Rekening via WhatsApp stuur
 msg_xtill_whatsapp_consent	WhatsApp-toestemming
 msg_xtill_write_off_credit	Krediet afskryf
@@ -2397,3 +2375,21 @@ rp_total_assets	Totale bates
 rp_creditors	Krediteure (ons skuld hulle)
 rp_total_liabilities	Totale laste
 rp_net_position	Netto posisie (bates − laste)
+wa_connect_help	Koppel die winkel se eie WhatsApp Business-nommer. Fakture gaan dan as 'n PDF van daardie nommer na kliënte. Kom met 'n jaar lewendige wolk; Meta faktureer WhatsApp-boodskappe direk aan die winkel.
+wa_connect	Koppel WhatsApp
+wa_check_again	Kyk weer
+wa_state_connected	Gekoppel: {name} · {number}
+wa_state_not_connected	Nog geen WhatsApp-nommer gekoppel nie. Tik Koppel WhatsApp om die winkel se nommer in jou blaaier te kies of by te voeg.
+wa_state_review	Meta hersien nog die faktuurboodskap. Totdat dit goedgekeur is, bereik 'n faktuur net kliënte wat in die laaste 24 uur aan die winkel geskryf het.
+msg_wa_sign_in	Meld eers in Instellings by jou Khaynjo-rekening aan
+msg_wa_needs_live	WhatsApp kom met 'n jaar lewendige wolk. Hierdie winkel het tans geen nie.
+msg_wa_not_connected	Koppel eers WhatsApp in Instellings
+msg_wa_template_pending	Meta het die faktuurboodskap nog nie goedgekeur nie. Probeer later weer.
+msg_wa_refused	WhatsApp het hierdie faktuur nie aanvaar nie. Kontroleer die kliënt se nommer.
+msg_wa_unavailable	WhatsApp is nou nie via die Khaynjo-wolk beskikbaar nie
+msg_wa_bill_already	Hierdie faktuur is reeds op WhatsApp gestuur
+msg_wa_bill_sent	Faktuur op WhatsApp gestuur
+msg_wa_bill_unknown	WhatsApp het nie geantwoord nie. Kyk na die kliënt se klets voordat jy die faktuur weer stuur.
+msg_wa_link_opened	WhatsApp-registrasie is in jou blaaier oopgemaak. Voltooi dit daar en tik dan Kyk weer.
+msg_wa_disconnected	WhatsApp ontkoppel
+msg_wa_busy	WhatsApp is besig. Probeer oor 'n oomblik weer.

@@ -678,6 +678,16 @@ impl App {
                 self.smoke_mark(cx, "108_settings_printer_head_width");
                 false
             }
+            12 => {
+                // Settings → WhatsApp (Connect) on the shop device. Not signed
+                // in to a Khaynjo account here: it says to sign in first, and
+                // no call leaves the machine.
+                self.go_peer(cx, Screen::Settings);
+                self.open_settings_panel(cx, Some("whatsapp"));
+                self.sync_chrome(cx);
+                self.smoke_mark(cx, "109_settings_whatsapp");
+                false
+            }
             _ => true,
         }
     }

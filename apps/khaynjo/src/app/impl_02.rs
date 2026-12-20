@@ -1542,12 +1542,10 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             };
             self.ui.text_input(cx, ids!(menu_price_input)).set_empty_text(cx, price_ph);
             self.ui.view(cx, ids!(sale_detail)).set_visible(cx, st.selected_sale_id.is_some());
-            let wa_cloud_on = st
-                .store
-                .as_ref()
-                .and_then(|s| s.whatsapp_cloud_public().ok())
-                .map(|p| p.enabled && p.has_token && !p.phone_number_id.is_empty())
-                .unwrap_or(false);
+            // Bills go on WhatsApp from the shop device, once its number is
+            // connected (Settings → WhatsApp).
+            let wa_cloud_on = st.device_role != DeviceRole::Client
+                && st.store.as_ref().is_some_and(|s| s.whatsapp_cache().connected);
             self.ui
                 .button(cx, ids!(receipt_whatsapp_cloud_btn))
                 .set_visible(cx, st.selected_sale_id.is_some() && wa_cloud_on);

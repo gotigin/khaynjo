@@ -213,15 +213,6 @@ sms_local_busy	ఫోన్ ఇప్పటికే వెతుకుతున
 sms_local_not_allowed	SMS జతను మార్చే అనుమతి లేదు
 sms_local_not_answering	{time} నుండి ఫోన్ స్పందించలేదు. SMS వరుసలో ఉంటుంది: SMS Gateway తెరిచి ఉంచి, ఫోనును దుకాణం Wi-Fi లో ఉంచండి. ఇప్పుడు దానికి వేరే చిరునామా ఉంటే, «ఫోన్ మర్చిపో» నొక్కి, మళ్లీ జతచేయండి.
 sms_local_refused	ఫోన్ ఇకపై ఈ టిల్ను అంగీకరించదు (SMS Gateway మళ్లీ ఇన్స్టాల్ చేశారు, లేదా అక్కడ ఈ టిల్ను తీసివేశారు). SMS వరుసలో ఉంటుంది: «ఫోన్ మర్చిపో» నొక్కి, మళ్లీ జతచేయండి.
-whatsapp_cloud_help	మీ సొంత Meta WhatsApp Cloud API‌ని ఉపయోగించండి. whatsapp_business_messaging ఉన్న System User టోకెన్‌ను సృష్టించండి (డ్యాష్‌బోర్డ్ తాత్కాలిక టోకెన్‌ల గడువు ముగుస్తుంది). ఈ వివరాలు ఈ సర్వర్‌లో మాత్రమే ఉంటాయి — అదనపు టిల్‌లలో ఎప్పుడూ ఉండవు. “అంగీకరించబడింది” అంటే Meta అభ్యర్థనను తీసుకుంది అని అర్థం, అతిథికి సందేశం అందింది అని కాదు.
-whatsapp_phone_id_ph	ఫోన్ నంబర్ ID
-whatsapp_token_ph	యాక్సెస్ టోకెన్ (అదే ఉంచడానికి ఖాళీగా వదిలేయండి)
-whatsapp_template_ph	బిల్ టెంప్లేట్ పేరు (ఐచ్ఛికం)
-whatsapp_template_lang_ph	టెంప్లేట్ భాష (ఉదా. en)
-whatsapp_enable	ఆన్ చేయి
-whatsapp_disable	ఆఫ్
-whatsapp_save	WhatsApp సేవ్ చేయి
-whatsapp_test	కనెక్షన్ పరీక్షించు
 whatsapp_disconnect	డిస్‌కనెక్ట్ చేయి
 whatsapp_send_bill	WhatsApp ద్వారా పంపు
 whatsapp_consent	WhatsApp సరే
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	ఇది యూనిట్ వరుస కాదు
 msg_not_allowed	అనుమతి లేదు
 msg_not_allowed_for_your_role	మీ పాత్రకు అనుమతి లేదు
 msg_not_allowed_to_change_whatsapp	WhatsApp సమ్మతిని మార్చడానికి అనుమతి లేదు
-msg_not_allowed_to_change_whatsapp_2	WhatsApp సెట్టింగ్‌లు మార్చడానికి అనుమతి లేదు
 msg_not_allowed_to_send_whatsapp	WhatsAppలో బిల్లులు పంపడానికి అనుమతి లేదు
-msg_not_allowed_to_test_whatsapp	WhatsApp పరీక్షించడానికి అనుమతి లేదు
 msg_not_base64	base64 కాదు
 msg_nothing_called_in_stock	స్టాక్‌లో "{item}" అనే పేరుతో ఏదీ లేదు
 msg_nothing_to_attach	జతచేయడానికి ఏమీ లేదు
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid}కు CUPS క్యూ లేదు �
 msg_unknown_booking_status	తెలియని బుకింగ్ స్థితి
 msg_unknown_picker_row	తెలియని ఎంపిక వరుస
 msg_unlock_as_owner_to_change	బ్రాండ్ మార్చడానికి «యజమాని»గా అన్‌లాక్ చేయండి
-msg_whatsapp_cloud_is_not_configured	సర్వర్‌లో WhatsApp Cloud కాన్ఫిగర్ చేయలేదు
-msg_whatsapp_key_file_is_damaged	WhatsApp కీ ఫైల్ పాడైంది — «డిస్‌కనెక్ట్ చేయి» నొక్కి మళ్లీ కనెక్ట్ చేయండి
-msg_whatsapp_outcome_unknown_after_upload	అప్‌లోడ్ తర్వాత WhatsApp ఫలితం తెలియదు — మళ్లీ ప్రయత్నించే ముందు అవుట్‌బాక్స్ చూడండి ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp ఫలితం తెలియదు — మళ్లీ ప్రయత్నించే ముందు అవుట్‌బాక్స్ చూడండి ({m})
 msg_windows_does_not_know_the	Windowsకు "{name}" ప్రింటర్ తెలియదు
 msg_write_webp	WebP రాయడం: {e}
 msg_you_cannot_change_your_own	మీ సొంత స్క్రీన్‌లు లేదా హక్కులను మీరు మార్చలేరు — «యజమాని»ని అడగండి
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} తెరవలేకపోయింది: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth ప్రింటర్ {mac}ను చేరలేకపోయింది ({err}) — ముందుగా సిస్టమ్ సెట్టింగ్‌లలో దాన్ని జత చేయండి
 msg_content_targets_exist_on_android	content:// గమ్యాలు Androidలో మాత్రమే ఉంటాయి
 msg_content_write_failed	content:// రాయడం విఫలమైంది
-msg_decrypt_failed_reconnect_whatsapp_credential	డీక్రిప్ట్ విఫలమైంది — WhatsApp ఆధారాలను మళ్లీ కనెక్ట్ చేయండి
-msg_encrypt_failed	ఎన్‌క్రిప్ట్ విఫలమైంది
 msg_full_patch_missing_books	పూర్తి ప్యాచ్‌లో పుస్తకాలు లేవు
 msg_held_job_could_not_be	నిలిపిన పని {job}ను తొలగించలేకపోయింది (Windows error {code}); చదివింది: {read}
 msg_last_session_mode_must_be	చివరి సెషన్ మోడ్ సర్వర్ లేదా క్లయింట్ అయి ఉండాలి
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	వంటగది ప్రింటర్‌�
 msg_print_worker_failed_to_start	ప్రింట్ వర్కర్ ప్రారంభం కాలేదు ({e})
 msg_print_worker_stopped_restart_the	ప్రింట్ వర్కర్ ఆగిపోయింది — యాప్‌ను రీస్టార్ట్ చేసి, మళ్లీ ప్రయత్నించండి
 msg_printing_is_not_supported_on	ఈ సిస్టమ్‌లో ప్రింటింగ్‌కు మద్దతు లేదు
-msg_secret_blob_too_short	రహస్య డేటా బ్లాక్ చాలా చిన్నది
 msg_the_driver_of_did_not	"{name}" డ్రైవర్ దాని సెట్టింగ్‌లు ఇవ్వలేదు
 msg_the_driver_of_did_not_2	"{name}" డ్రైవర్ తెరుచుకోలేదు
 msg_the_driver_of_does_not	"{name}" డ్రైవర్ ఏ కాగితానికి సెట్ అయిందో చెప్పడం లేదు
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	వెయిటర్ కాల్‌ను చూసు�
 msg_xtill_waitlist	వెయిట్‌లిస్ట్ నిర్వహించు
 msg_xtill_wallet_spend	వాలెట్ నుండి ఖర్చు చేయి
 msg_xtill_wallet_top_up	వాలెట్ టాప్-అప్ చేయి
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud క్రెడెన్షియల్స్ మార్చు
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud డిస్‌కనెక్ట్ చేయి
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud సెట్టింగ్‌లు మార్చు
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud టెస్ట్ చేయి
 msg_xtill_whatsapp_bill_send	WhatsApp లో బిల్లు పంపు
 msg_xtill_whatsapp_consent	WhatsApp సమ్మతి మార్చు
 msg_xtill_write_off_credit	క్రెడిట్ రైట్-ఆఫ్ చేయి
@@ -2397,3 +2375,21 @@ rp_total_assets	మొత్తం ఆస్తులు
 rp_creditors	రుణదాతలు (మనం బాకీ)
 rp_total_liabilities	మొత్తం అప్పులు
 rp_net_position	నికర స్థితి (ఆస్తులు − అప్పులు)
+wa_connect_help	షాప్ సొంత WhatsApp Business నంబర్‌ను కనెక్ట్ చేయండి. తర్వాత బిల్లులు ఆ నంబర్ నుండి కస్టమర్లకు PDF గా వెళ్తాయి. ఒక సంవత్సరం లైవ్ క్లౌడ్‌తో వస్తుంది; WhatsApp సందేశాల ఛార్జీలను Meta నేరుగా షాప్‌కే బిల్ చేస్తుంది.
+wa_connect	WhatsApp కనెక్ట్ చేయి
+wa_check_again	మళ్లీ తనిఖీ చేయి
+wa_state_connected	కనెక్ట్ అయింది: {name} · {number}
+wa_state_not_connected	ఇంకా WhatsApp నంబర్ ఏదీ కనెక్ట్ కాలేదు. మీ బ్రౌజర్‌లో షాప్ నంబర్‌ను ఎంచుకోవడానికి లేదా జోడించడానికి WhatsApp కనెక్ట్ చేయి నొక్కండి.
+wa_state_review	Meta ఇంకా బిల్ సందేశాన్ని సమీక్షిస్తోంది. అది ఆమోదం పొందే వరకు, గత 24 గంటల్లో షాప్‌కు మెసేజ్ చేసిన కస్టమర్లకు మాత్రమే బిల్ చేరుతుంది.
+msg_wa_sign_in	ముందుగా సెట్టింగ్‌లలో మీ Khaynjo ఖాతాకు సైన్ ఇన్ చేయండి
+msg_wa_needs_live	WhatsApp ఒక సంవత్సరం లైవ్ క్లౌడ్‌తో వస్తుంది. ఈ షాప్‌కు ఇప్పుడు అది లేదు.
+msg_wa_not_connected	ముందుగా సెట్టింగ్‌లలో WhatsApp కనెక్ట్ చేయండి
+msg_wa_template_pending	Meta ఇంకా బిల్ సందేశాన్ని ఆమోదించలేదు. తర్వాత మళ్లీ ప్రయత్నించండి.
+msg_wa_refused	WhatsApp ఈ బిల్‌ను స్వీకరించలేదు. కస్టమర్ నంబర్‌ను తనిఖీ చేయండి.
+msg_wa_unavailable	ప్రస్తుతం Khaynjo Cloud నుండి WhatsApp అందుబాటులో లేదు
+msg_wa_bill_already	ఈ బిల్ ఇప్పటికే WhatsApp లో పంపబడింది
+msg_wa_bill_sent	బిల్ WhatsApp లో పంపబడింది
+msg_wa_bill_unknown	WhatsApp స్పందించలేదు. బిల్‌ను మళ్లీ పంపే ముందు కస్టమర్ చాట్‌ను తనిఖీ చేయండి.
+msg_wa_link_opened	WhatsApp సైన్-అప్ మీ బ్రౌజర్‌లో తెరవబడింది. అక్కడ పూర్తి చేసి, ఆపై మళ్లీ తనిఖీ చేయి నొక్కండి.
+msg_wa_disconnected	WhatsApp డిస్‌కనెక్ట్ అయింది
+msg_wa_busy	WhatsApp బిజీగా ఉంది. కాసేపట్లో మళ్లీ ప్రయత్నించండి.

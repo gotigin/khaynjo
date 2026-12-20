@@ -213,15 +213,6 @@ sms_local_busy	Telefon se već traži
 sms_local_not_allowed	Nije dopušteno mijenjati SMS uparivanje
 sms_local_not_answering	Telefon se nije javio od {time}. SMS ostaje u redu: držite telefon na Wi-Fi mreži trgovine s otvorenom aplikacijom SMS Gateway. Ako sada ima drugu adresu, dodirnite «Zaboravi telefon» i ponovno ga uparite.
 sms_local_refused	Telefon više ne prihvaća ovu blagajnu (SMS Gateway je ponovno instaliran ili je ova blagajna tamo uklonjena). SMS ostaje u redu: dodirnite «Zaboravi telefon» i ponovno ga uparite.
-whatsapp_cloud_help	Koristite vlastiti Meta WhatsApp Cloud API. Izradite System User token s whatsapp_business_messaging (privremeni tokeni s nadzorne ploče istječu). Podaci ostaju samo na ovom Serveru — nikad na dodatnim blagajnama. „Prihvaćeno” znači da je Meta preuzela zahtjev, a ne da ga je gost primio.
-whatsapp_phone_id_ph	ID telefonskog broja
-whatsapp_token_ph	Pristupni token (ostavite prazno da ostane isti)
-whatsapp_template_ph	Naziv predloška računa (nije obavezno)
-whatsapp_template_lang_ph	Jezik predloška (npr. en)
-whatsapp_enable	Uključi
-whatsapp_disable	Isključeno
-whatsapp_save	Spremi WhatsApp
-whatsapp_test	Testiraj vezu
 whatsapp_disconnect	Prekini vezu
 whatsapp_send_bill	Pošalji putem WhatsAppa
 whatsapp_consent	WhatsApp U redu
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Nije redak jedinice
 msg_not_allowed	Nije dopušteno
 msg_not_allowed_for_your_role	Nije dopušteno za vašu ulogu
 msg_not_allowed_to_change_whatsapp	Nemate dopuštenje mijenjati WhatsApp pristanak
-msg_not_allowed_to_change_whatsapp_2	Nemate dopuštenje mijenjati WhatsApp postavke
 msg_not_allowed_to_send_whatsapp	Nemate dopuštenje slati račune WhatsAppom
-msg_not_allowed_to_test_whatsapp	Nemate dopuštenje testirati WhatsApp
 msg_not_base64	Nije base64
 msg_nothing_called_in_stock	Na zalihi nema ničega naziva „{item}”
 msg_nothing_to_attach	Nema ničega za priložiti
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} nema CUPS red — dodajte pisač u Pos
 msg_unknown_booking_status	Nepoznat status rezervacije
 msg_unknown_picker_row	Nepoznat redak odabira
 msg_unlock_as_owner_to_change	Otključajte kao Vlasnik da biste promijenili brend
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud nije postavljen na Serveru
-msg_whatsapp_key_file_is_damaged	Datoteka ključa za WhatsApp je oštećena — «Prekini vezu» i ponovno se povežite
-msg_whatsapp_outcome_unknown_after_upload	Ishod WhatsAppa nepoznat nakon prijenosa — provjerite izlazni spremnik prije ponovnog pokušaja ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Ishod WhatsAppa nepoznat — provjerite izlazni spremnik prije ponovnog pokušaja ({m})
 msg_windows_does_not_know_the	Windows ne poznaje pisač „{name}”
 msg_write_webp	Zapisivanje WebP: {e}
 msg_you_cannot_change_your_own	Ne možete mijenjati vlastite zaslone ni prava — pitajte Vlasnika
@@ -1637,8 +1622,6 @@ msg_cannot_open	nije moguće otvoriti {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth pisač {mac} nije dostupan ({err}) — najprije ga uparite u postavkama sustava
 msg_content_targets_exist_on_android	content:// odredišta postoje samo na Androidu
 msg_content_write_failed	zapis u content:// nije uspio
-msg_decrypt_failed_reconnect_whatsapp_credential	dešifriranje nije uspjelo — ponovno povežite WhatsApp vjerodajnice
-msg_encrypt_failed	šifriranje nije uspjelo
 msg_full_patch_missing_books	potpunoj zakrpi nedostaju knjige
 msg_held_job_could_not_be	zadržani zadatak {job} nije se mogao izbrisati (Windows error {code}); pročitano: {read}
 msg_last_session_mode_must_be	način zadnje sesije mora biti server ili client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	odaberite kuhinjski pisač po nazivu ili koristi
 msg_print_worker_failed_to_start	proces ispisa nije se pokrenuo ({e})
 msg_print_worker_stopped_restart_the	proces ispisa je zaustavljen — ponovno pokrenite aplikaciju pa pokušajte opet
 msg_printing_is_not_supported_on	ispis nije podržan na ovom sustavu
-msg_secret_blob_too_short	tajni blok podataka je prekratak
 msg_the_driver_of_did_not	upravljački program za „{name}” nije dao svoje postavke
 msg_the_driver_of_did_not_2	upravljački program za „{name}” nije se otvorio
 msg_the_driver_of_does_not	upravljački program za „{name}” ne kaže na koji je papir postavljen
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Poziv konobaru
 msg_xtill_waitlist	Lista čekanja
 msg_xtill_wallet_spend	Plaćanje iz novčanika
 msg_xtill_wallet_top_up	Nadoplata novčanika
-msg_xtill_whatsapp_cloud_credentials	Vjerodajnice za WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Odspajanje WhatsApp Clouda
-msg_xtill_whatsapp_cloud_settings	Postavke za WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Test za WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Slanje računa putem WhatsAppa
 msg_xtill_whatsapp_consent	Privola za WhatsApp
 msg_xtill_write_off_credit	Otpis potraživanja
@@ -2397,3 +2375,21 @@ rp_total_assets	Ukupna imovina
 rp_creditors	Vjerovnici (mi dugujemo)
 rp_total_liabilities	Ukupne obveze
 rp_net_position	Neto stanje (imovina − obveze)
+wa_connect_help	Povežite vlastiti WhatsApp Business broj trgovine. Računi tada kupcima stižu kao PDF s tog broja. Dolazi uz godinu živog oblaka; Meta naplaćuje WhatsApp poruke izravno trgovini.
+wa_connect	Poveži WhatsApp
+wa_check_again	Provjeri ponovno
+wa_state_connected	Povezano: {name} · {number}
+wa_state_not_connected	Još nije povezan nijedan WhatsApp broj. Dodirnite Poveži WhatsApp da u pregledniku odaberete ili dodate broj trgovine.
+wa_state_review	Meta još pregledava poruku s računom. Dok ne bude odobrena, račun stiže samo kupcima koji su trgovini pisali u zadnja 24 sata.
+msg_wa_sign_in	Najprije se prijavite u svoj Khaynjo račun u Postavkama
+msg_wa_needs_live	WhatsApp dolazi uz godinu živog oblaka. Ova trgovina je trenutno nema.
+msg_wa_not_connected	Najprije u Postavkama dodirnite Poveži WhatsApp
+msg_wa_template_pending	Meta još nije odobrila poruku s računom. Pokušajte ponovno kasnije.
+msg_wa_refused	WhatsApp nije prihvatio ovaj račun. Provjerite broj kupca.
+msg_wa_unavailable	WhatsApp trenutno nije dostupan iz Khaynjo oblaka
+msg_wa_bill_already	Ovaj račun je već poslan na WhatsApp
+msg_wa_bill_sent	Račun poslan na WhatsApp
+msg_wa_bill_unknown	WhatsApp nije odgovorio. Provjerite razgovor s kupcem prije ponovnog slanja računa.
+msg_wa_link_opened	Prijava za WhatsApp otvorena je u pregledniku. Dovršite je tamo, zatim dodirnite Provjeri ponovno.
+msg_wa_disconnected	Veza s WhatsAppom prekinuta
+msg_wa_busy	WhatsApp je zauzet. Pokušajte ponovno za trenutak.

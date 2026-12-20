@@ -213,15 +213,6 @@ sms_local_busy	Telefonen söks redan
 sms_local_not_allowed	SMS-parkopplingen får inte ändras
 sms_local_not_answering	Telefonen har inte svarat sedan {time}. SMS stannar i kön: håll telefonen på butikens Wi-Fi med SMS Gateway öppen. Har den fått en annan adress, tryck på «Glöm telefon» och parkoppla den igen.
 sms_local_refused	Telefonen godtar inte längre den här kassan (SMS Gateway installerades om, eller så togs den här kassan bort där). SMS stannar i kön: tryck på «Glöm telefon» och parkoppla den igen.
-whatsapp_cloud_help	Använd ditt eget Meta WhatsApp Cloud API. Skapa en System User-token med whatsapp_business_messaging (tillfälliga tokens från instrumentpanelen går ut). Uppgifterna stannar bara på den här Servern — aldrig på extra kassor. ”Accepterad” betyder att Meta tog emot begäran, inte att gästen fick den.
-whatsapp_phone_id_ph	Telefonnummer-ID
-whatsapp_token_ph	Åtkomsttoken (lämna tomt för att behålla)
-whatsapp_template_ph	Namn på notamall (valfritt)
-whatsapp_template_lang_ph	Mallens språk (t.ex. en)
-whatsapp_enable	Aktivera
-whatsapp_disable	Av
-whatsapp_save	Spara WhatsApp
-whatsapp_test	Testa anslutning
 whatsapp_disconnect	Koppla från
 whatsapp_send_bill	Skicka via WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Inte en enhetsrad
 msg_not_allowed	Inte tillåtet
 msg_not_allowed_for_your_role	Inte tillåtet för din roll
 msg_not_allowed_to_change_whatsapp	Du får inte ändra samtycke till WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Du får inte ändra WhatsApp-inställningar
 msg_not_allowed_to_send_whatsapp	Du får inte skicka notor via WhatsApp
-msg_not_allowed_to_test_whatsapp	Du får inte testa WhatsApp
 msg_not_base64	Inte base64
 msg_nothing_called_in_stock	Inget som heter ”{item}” i lager
 msg_nothing_to_attach	Inget att bifoga
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} har ingen CUPS-kö — lägg till skri
 msg_unknown_booking_status	Okänd bokningsstatus
 msg_unknown_picker_row	Okänd väljarrad
 msg_unlock_as_owner_to_change	Lås upp som ägare för att ändra varumärket
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud är inte konfigurerat på Servern
-msg_whatsapp_key_file_is_damaged	WhatsApp-nyckelfilen är skadad — tryck «Koppla från» och anslut igen
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp-resultatet okänt efter uppladdning — granska utkorgen innan du försöker igen ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-resultatet okänt — granska utkorgen innan du försöker igen ({m})
 msg_windows_does_not_know_the	Windows känner inte till skrivaren ”{name}”
 msg_write_webp	Skriv WebP: {e}
 msg_you_cannot_change_your_own	Du kan inte ändra dina egna skärmar eller rättigheter — fråga ägaren
@@ -1637,8 +1622,6 @@ msg_cannot_open	kan inte öppna {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	når inte Bluetooth-skrivaren {mac} ({err}) — parkoppla den i systeminställningarna först
 msg_content_targets_exist_on_android	content://-mål finns bara på Android
 msg_content_write_failed	skrivning till content:// misslyckades
-msg_decrypt_failed_reconnect_whatsapp_credential	dekryptering misslyckades — anslut WhatsApp-uppgifterna igen
-msg_encrypt_failed	kryptering misslyckades
 msg_full_patch_missing_books	fullständig patch saknar böcker
 msg_held_job_could_not_be	det pausade jobbet {job} kunde inte raderas (Windows error {code}); läst: {read}
 msg_last_session_mode_must_be	senaste sessionsläge måste vara server eller klient
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	välj köksskrivaren efter namn, eller använd e
 msg_print_worker_failed_to_start	utskriftsprocessen kunde inte starta ({e})
 msg_print_worker_stopped_restart_the	utskriftsprocessen stoppades — starta om appen och försök igen
 msg_printing_is_not_supported_on	utskrift stöds inte på det här systemet
-msg_secret_blob_too_short	hemlig data för kort
 msg_the_driver_of_did_not	drivrutinen för ”{name}” gav inte sina inställningar
 msg_the_driver_of_did_not_2	drivrutinen för ”{name}” öppnades inte
 msg_the_driver_of_does_not	drivrutinen för ”{name}” anger inte vilket papper den är inställd på
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Hantera servitörsanrop
 msg_xtill_waitlist	Hantera väntelistan
 msg_xtill_wallet_spend	Betala med plånboken
 msg_xtill_wallet_top_up	Fyll på plånboken
-msg_xtill_whatsapp_cloud_credentials	Ändra WhatsApp Cloud-uppgifter
-msg_xtill_whatsapp_cloud_disconnect	Koppla från WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Ändra WhatsApp Cloud-inställningar
-msg_xtill_whatsapp_cloud_test	Testa WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Skicka räkningen via WhatsApp
 msg_xtill_whatsapp_consent	Ändra WhatsApp-samtycke
 msg_xtill_write_off_credit	Skriv av kredit
@@ -2397,3 +2375,21 @@ rp_total_assets	Summa tillgångar
 rp_creditors	Leverantörsskulder (vi är skyldiga dem)
 rp_total_liabilities	Summa skulder
 rp_net_position	Nettoposition (tillgångar − skulder)
+wa_connect_help	Anslut butikens eget WhatsApp Business-nummer. Kvitton går sedan till kunderna som PDF från det numret. Ingår med ett år live-molntjänst; Meta fakturerar WhatsApp-meddelanden direkt till butiken.
+wa_connect	Anslut WhatsApp
+wa_check_again	Kontrollera igen
+wa_state_connected	Ansluten: {name} · {number}
+wa_state_not_connected	Inget WhatsApp-nummer är anslutet än. Tryck på Anslut WhatsApp för att välja eller lägga till butikens nummer i webbläsaren.
+wa_state_review	Meta granskar fortfarande kvittomeddelandet. Tills det är godkänt når ett kvitto bara kunder som har skrivit till butiken de senaste 24 timmarna.
+msg_wa_sign_in	Logga först in på ditt Khaynjo-konto i Inställningar
+msg_wa_needs_live	WhatsApp ingår med ett år live-molntjänst. Den här butiken har ingen nu.
+msg_wa_not_connected	Anslut WhatsApp i Inställningar först
+msg_wa_template_pending	Meta har inte godkänt kvittomeddelandet än. Försök igen senare.
+msg_wa_refused	WhatsApp tog inte emot det här kvittot. Kontrollera kundens nummer.
+msg_wa_unavailable	WhatsApp är inte tillgängligt från Khaynjo Cloud just nu
+msg_wa_bill_already	Det här kvittot har redan skickats på WhatsApp
+msg_wa_bill_sent	Kvittot skickat på WhatsApp
+msg_wa_bill_unknown	WhatsApp svarade inte. Kontrollera chatten med kunden innan du skickar kvittot igen.
+msg_wa_link_opened	WhatsApp-registreringen öppnades i webbläsaren. Slutför där och tryck sedan på Kontrollera igen.
+msg_wa_disconnected	WhatsApp frånkopplat
+msg_wa_busy	WhatsApp är upptaget. Försök igen om en stund.

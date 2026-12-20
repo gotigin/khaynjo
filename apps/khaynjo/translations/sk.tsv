@@ -213,15 +213,6 @@ sms_local_busy	Telefón sa už hľadá
 sms_local_not_allowed	SMS párovanie nesmiete meniť
 sms_local_not_answering	Telefón neodpovedá od {time}. SMS ostáva v rade: nechajte telefón na Wi-Fi obchodu s otvorenou SMS Gateway. Ak má teraz inú adresu, ťuknite na «Zabudnúť telefón» a spárujte ho znova.
 sms_local_refused	Telefón už neprijíma túto pokladňu (SMS Gateway bola preinštalovaná alebo táto pokladňa tam bola odstránená). SMS ostáva v rade: ťuknite na «Zabudnúť telefón» a spárujte ho znova.
-whatsapp_cloud_help	Použite vlastné Meta WhatsApp Cloud API. Vytvorte token System User s whatsapp_business_messaging (dočasné tokeny z panela vypršia). Údaje zostávajú len na tomto Serveri — nikdy na extra pokladniach. „Prijaté“ znamená, že Meta požiadavku prevzala, nie že ju hosť dostal.
-whatsapp_phone_id_ph	ID telefónneho čísla
-whatsapp_token_ph	Prístupový token (ponechajte prázdne, ak ho chcete zachovať)
-whatsapp_template_ph	Názov šablóny účtu (voliteľné)
-whatsapp_template_lang_ph	Jazyk šablóny (napr. en)
-whatsapp_enable	Povoliť
-whatsapp_disable	Vyp
-whatsapp_save	Uložiť WhatsApp
-whatsapp_test	Otestovať pripojenie
 whatsapp_disconnect	Odpojiť
 whatsapp_send_bill	Odoslať cez WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Nie je to riadok jednotky
 msg_not_allowed	Nepovolené
 msg_not_allowed_for_your_role	Pre vašu rolu nepovolené
 msg_not_allowed_to_change_whatsapp	Nemáte povolenie meniť súhlas s WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Nemáte povolenie meniť nastavenia WhatsApp
 msg_not_allowed_to_send_whatsapp	Nemáte povolenie posielať účty cez WhatsApp
-msg_not_allowed_to_test_whatsapp	Nemáte povolenie testovať WhatsApp
 msg_not_base64	Nie je base64
 msg_nothing_called_in_stock	Na sklade nie je nič s názvom „{item}“
 msg_nothing_to_attach	Nie je čo pripojiť
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} nemá front CUPS — pridajte tlačiar
 msg_unknown_booking_status	Neznámy stav rezervácie
 msg_unknown_picker_row	Neznámy riadok výberu
 msg_unlock_as_owner_to_change	Na zmenu značky odomknite ako vlastník
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud nie je na serveri nastavený
-msg_whatsapp_key_file_is_damaged	Súbor kľúča WhatsApp je poškodený — „Odpojiť“ a znova pripojiť
-msg_whatsapp_outcome_unknown_after_upload	Výsledok WhatsApp po nahraní nie je známy — pred opakovaním skontrolujte odoslané ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Výsledok WhatsApp nie je známy — pred opakovaním skontrolujte odoslané ({m})
 msg_windows_does_not_know_the	Windows nepozná tlačiareň „{name}“
 msg_write_webp	Zápis WebP: {e}
 msg_you_cannot_change_your_own	Nemôžete meniť vlastné obrazovky ani práva — požiadajte vlastníka
@@ -1637,8 +1622,6 @@ msg_cannot_open	nedá sa otvoriť {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth tlačiareň {mac} je nedostupná ({err}) — najprv ju spárujte v nastaveniach systému
 msg_content_targets_exist_on_android	ciele content:// existujú iba v systéme Android
 msg_content_write_failed	zápis do content:// zlyhal
-msg_decrypt_failed_reconnect_whatsapp_credential	dešifrovanie zlyhalo — znova pripojte prihlasovacie údaje WhatsApp
-msg_encrypt_failed	šifrovanie zlyhalo
 msg_full_patch_missing_books	úplnej oprave chýbajú knihy
 msg_held_job_could_not_be	pozdržanú úlohu {job} sa nepodarilo odstrániť (Windows error {code}); prečítané: {read}
 msg_last_session_mode_must_be	režim poslednej relácie musí byť server alebo klient
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	vyberte kuchynskú tlačiareň podľa názvu ale
 msg_print_worker_failed_to_start	tlačový proces sa nespustil ({e})
 msg_print_worker_stopped_restart_the	tlačový proces sa zastavil — reštartujte aplikáciu a skúste to znova
 msg_printing_is_not_supported_on	tlač nie je v tomto systéme podporovaná
-msg_secret_blob_too_short	tajný blok je príliš krátky
 msg_the_driver_of_did_not	ovládač „{name}“ neposkytol svoje nastavenia
 msg_the_driver_of_did_not_2	ovládač „{name}“ sa neotvoril
 msg_the_driver_of_does_not	ovládač „{name}“ neuvádza, aký papier je nastavený
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Vybaviť volanie čašníka
 msg_xtill_waitlist	Spravovať zoznam čakateľov
 msg_xtill_wallet_spend	Platiť z peňaženky
 msg_xtill_wallet_top_up	Dobiť peňaženku
-msg_xtill_whatsapp_cloud_credentials	Zmeniť prihlasovacie údaje WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Odpojiť WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Zmeniť nastavenia WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Otestovať WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Poslať účet cez WhatsApp
 msg_xtill_whatsapp_consent	Zmeniť súhlas s WhatsApp
 msg_xtill_write_off_credit	Odpísať kredit
@@ -2397,3 +2375,21 @@ rp_total_assets	Aktíva spolu
 rp_creditors	Veritelia (dlžíme im)
 rp_total_liabilities	Záväzky spolu
 rp_net_position	Čistá pozícia (aktíva − záväzky)
+wa_connect_help	Pripojte vlastné číslo WhatsApp Business obchodu. Účty potom chodia zákazníkom ako PDF z tohto čísla. Je súčasťou roka živého cloudu; Meta účtuje správy WhatsApp priamo obchodu.
+wa_connect	Pripojiť WhatsApp
+wa_check_again	Skontrolovať znova
+wa_state_connected	Pripojené: {name} · {number}
+wa_state_not_connected	Zatiaľ nie je pripojené žiadne číslo WhatsApp. Ťuknite na Pripojiť WhatsApp a v prehliadači vyberte alebo pridajte číslo obchodu.
+wa_state_review	Meta ešte kontroluje správu s účtom. Kým ju neschváli, účet dostanú len zákazníci, ktorí obchodu napísali za posledných 24 hodín.
+msg_wa_sign_in	Najprv sa prihláste do účtu Khaynjo v Nastaveniach
+msg_wa_needs_live	WhatsApp je súčasťou roka živého cloudu. Tento obchod ho teraz nemá.
+msg_wa_not_connected	Najprv pripojte WhatsApp v Nastaveniach
+msg_wa_template_pending	Meta ešte neschválila správu s účtom. Skúste to neskôr.
+msg_wa_refused	WhatsApp tento účet neprijal. Skontrolujte číslo zákazníka.
+msg_wa_unavailable	WhatsApp teraz nie je dostupný cez Khaynjo Cloud
+msg_wa_bill_already	Tento účet už bol odoslaný cez WhatsApp
+msg_wa_bill_sent	Účet odoslaný cez WhatsApp
+msg_wa_bill_unknown	WhatsApp neodpovedal. Pred ďalším odoslaním účtu skontrolujte čet so zákazníkom.
+msg_wa_link_opened	Registrácia WhatsApp sa otvorila v prehliadači. Dokončite ju tam a potom ťuknite na Skontrolovať znova.
+msg_wa_disconnected	WhatsApp odpojený
+msg_wa_busy	WhatsApp je zaneprázdnený. Skúste to o chvíľu znova.

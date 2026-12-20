@@ -213,15 +213,6 @@ sms_local_busy	Telefon se už hledá
 sms_local_not_allowed	SMS párování nesmíte měnit
 sms_local_not_answering	Telefon neodpovídá od {time}. SMS zůstává ve frontě: nechte telefon na Wi-Fi obchodu s otevřenou aplikací SMS Gateway. Pokud má teď jinou adresu, klepněte na «Zapomenout telefon» a spárujte ho znovu.
 sms_local_refused	Telefon už tuto pokladnu nepřijímá (SMS Gateway byla přeinstalována nebo tam byla tato pokladna odebrána). SMS zůstává ve frontě: klepněte na «Zapomenout telefon» a spárujte ho znovu.
-whatsapp_cloud_help	Použijte vlastní Meta WhatsApp Cloud API. Vytvořte token System User s whatsapp_business_messaging (dočasné tokeny z panelu vyprší). Údaje zůstávají jen na tomto Serveru — nikdy na extra pokladnách. „Přijato“ znamená, že Meta požadavek převzala, ne že ho host obdržel.
-whatsapp_phone_id_ph	ID telefonního čísla
-whatsapp_token_ph	Přístupový token (ponechte prázdné pro zachování)
-whatsapp_template_ph	Název šablony účtu (volitelné)
-whatsapp_template_lang_ph	Jazyk šablony (např. en)
-whatsapp_enable	Povolit
-whatsapp_disable	Vyp
-whatsapp_save	Uložit WhatsApp
-whatsapp_test	Otestovat připojení
 whatsapp_disconnect	Odpojit
 whatsapp_send_bill	Odeslat přes WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Toto není řádek jednotky
 msg_not_allowed	Nepovoleno
 msg_not_allowed_for_your_role	Pro vaši roli nepovoleno
 msg_not_allowed_to_change_whatsapp	Souhlas s WhatsApp nesmíte měnit
-msg_not_allowed_to_change_whatsapp_2	Nastavení WhatsApp nesmíte měnit
 msg_not_allowed_to_send_whatsapp	Účty přes WhatsApp nesmíte posílat
-msg_not_allowed_to_test_whatsapp	WhatsApp nesmíte testovat
 msg_not_base64	Není to base64
 msg_nothing_called_in_stock	Na skladě není nic s názvem „{item}“
 msg_nothing_to_attach	Není co připojit
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} nemá frontu CUPS — přidejte tiská
 msg_unknown_booking_status	Neznámý stav rezervace
 msg_unknown_picker_row	Neznámý řádek výběru
 msg_unlock_as_owner_to_change	Pro změnu značky odemkněte jako vlastník
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud není na serveru nastaven
-msg_whatsapp_key_file_is_damaged	Soubor klíče WhatsApp je poškozen — klepněte na «Odpojit» a připojte se znovu
-msg_whatsapp_outcome_unknown_after_upload	Výsledek WhatsApp po nahrání není znám — před opakováním zkontrolujte odchozí frontu ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Výsledek WhatsApp není znám — před opakováním zkontrolujte odchozí frontu ({m})
 msg_windows_does_not_know_the	Windows nezná tiskárnu „{name}“
 msg_write_webp	Zápis WebP: {e}
 msg_you_cannot_change_your_own	Své vlastní obrazovky ani práva měnit nemůžete — požádejte vlastníka
@@ -1637,8 +1622,6 @@ msg_cannot_open	nelze otevřít {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	tiskárna Bluetooth {mac} je nedostupná ({err}) — nejprve ji spárujte v nastavení systému
 msg_content_targets_exist_on_android	cíle content:// existují jen v systému Android
 msg_content_write_failed	zápis do content:// selhal
-msg_decrypt_failed_reconnect_whatsapp_credential	dešifrování selhalo — znovu připojte přihlašovací údaje WhatsApp
-msg_encrypt_failed	šifrování selhalo
 msg_full_patch_missing_books	v úplné opravě chybí knihy
 msg_held_job_could_not_be	pozdrženou úlohu {job} nelze smazat (Windows error {code}); přečteno: {read}
 msg_last_session_mode_must_be	režim poslední relace musí být server, nebo klient
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	vyberte kuchyňskou tiskárnu podle názvu, nebo
 msg_print_worker_failed_to_start	tiskový proces se nespustil ({e})
 msg_print_worker_stopped_restart_the	tiskový proces se zastavil — restartujte aplikaci a zkuste to znovu
 msg_printing_is_not_supported_on	tisk není v tomto systému podporován
-msg_secret_blob_too_short	tajný blok je příliš krátký
 msg_the_driver_of_did_not	ovladač tiskárny „{name}“ nevrátil svá nastavení
 msg_the_driver_of_did_not_2	ovladač tiskárny „{name}“ se neotevřel
 msg_the_driver_of_does_not	ovladač tiskárny „{name}“ neuvádí, na jaký papír je nastaven
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Přivolání číšníka
 msg_xtill_waitlist	Čekací listina
 msg_xtill_wallet_spend	Platba z peněženky
 msg_xtill_wallet_top_up	Dobití peněženky
-msg_xtill_whatsapp_cloud_credentials	Přihlašovací údaje WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Odpojení WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Nastavení WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Test WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Odeslání účtu přes WhatsApp
 msg_xtill_whatsapp_consent	Souhlas s WhatsApp
 msg_xtill_write_off_credit	Odepsat úvěr
@@ -2397,3 +2375,21 @@ rp_total_assets	Aktiva celkem
 rp_creditors	Věřitelé (dlužíme jim)
 rp_total_liabilities	Pasiva celkem
 rp_net_position	Čistá pozice (aktiva − pasiva)
+wa_connect_help	Připojte vlastní číslo WhatsApp Business obchodu. Účty pak chodí zákazníkům jako PDF z tohoto čísla. Je součástí roku živého cloudu; zprávy WhatsApp účtuje Meta přímo obchodu.
+wa_connect	Připojit WhatsApp
+wa_check_again	Zkontrolovat znovu
+wa_state_connected	Připojeno: {name} · {number}
+wa_state_not_connected	Zatím není připojeno žádné číslo WhatsApp. Klepněte na Připojit WhatsApp a v prohlížeči vyberte nebo přidejte číslo obchodu.
+wa_state_review	Meta zprávu s účtem stále kontroluje. Dokud ji neschválí, dorazí účet jen zákazníkům, kteří obchodu napsali za posledních 24 hodin.
+msg_wa_sign_in	Nejprve se v Nastavení přihlaste ke svému účtu Khaynjo
+msg_wa_needs_live	WhatsApp je součástí roku živého cloudu. Tento obchod ho teď nemá.
+msg_wa_not_connected	Nejprve připojte WhatsApp v Nastavení
+msg_wa_template_pending	Meta zprávu s účtem zatím neschválila. Zkuste to později.
+msg_wa_refused	WhatsApp tento účet nepřijal. Zkontrolujte číslo zákazníka.
+msg_wa_unavailable	WhatsApp teď není přes Khaynjo Cloud dostupný
+msg_wa_bill_already	Tento účet už byl odeslán přes WhatsApp
+msg_wa_bill_sent	Účet odeslán přes WhatsApp
+msg_wa_bill_unknown	WhatsApp neodpověděl. Než účet pošlete znovu, zkontrolujte chat se zákazníkem.
+msg_wa_link_opened	Registrace WhatsApp se otevřela v prohlížeči. Dokončete ji tam a pak klepněte na Zkontrolovat znovu.
+msg_wa_disconnected	WhatsApp odpojen
+msg_wa_busy	WhatsApp je zaneprázdněn. Zkuste to za chvíli znovu.

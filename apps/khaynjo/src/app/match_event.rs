@@ -519,67 +519,20 @@ impl MatchEvent for App {
             }
             self.sync_chrome(cx);
         }
-        if self.ui.button(cx, ids!(wa_enable_on)).clicked(actions)
-            || self.ui.button(cx, ids!(wa_enable_on_on)).clicked(actions)
+        if self.ui.button(cx, ids!(wa_connect_btn)).clicked(actions)
+            && self.begin_whatsapp(cx, wa_connect::Job::Link, false)
         {
-            app_state().lock().unwrap().wa_cloud_enabled = true;
-            self.paint_whatsapp_panel(cx);
-        }
-        if self.ui.button(cx, ids!(wa_enable_off)).clicked(actions)
-            || self.ui.button(cx, ids!(wa_enable_off_on)).clicked(actions)
-        {
-            app_state().lock().unwrap().wa_cloud_enabled = false;
-            self.paint_whatsapp_panel(cx);
-        }
-        if self.ui.button(cx, ids!(wa_save_btn)).clicked(actions) {
-            let phone_id = self.ui.text_input(cx, ids!(wa_phone_id_input)).text();
-            let token = self.ui.text_input(cx, ids!(wa_token_input)).text();
-            let template = self.ui.text_input(cx, ids!(wa_template_input)).text();
-            let lang = self.ui.text_input(cx, ids!(wa_template_lang_input)).text();
-            let enabled = app_state().lock().unwrap().wa_cloud_enabled;
-            let result = {
-                let mut st = app_state().lock().unwrap();
-                st.books_op(BooksOp::SetWhatsappCloud {
-                    enabled,
-                    phone_number_id: phone_id,
-                    access_token: token,
-                    template_name: template,
-                    template_lang: lang,
-                })
-            };
-            match result {
-                Ok(msg) => {
-                    self.ui.text_input(cx, ids!(wa_token_input)).set_text(cx, "");
-                    self.set_status(cx, msg);
-                }
-                Err(e) => self.set_status(cx, e),
-            }
-            self.paint_whatsapp_panel(cx);
-        }
-        if self.ui.button(cx, ids!(wa_test_btn)).clicked(actions) {
             self.show_work_status(cx, "Checking WhatsApp…");
-            let result = {
-                let mut st = app_state().lock().unwrap();
-                st.books_op(BooksOp::TestWhatsappCloud)
-            };
-            match result {
-                Ok(msg) => self.set_status(cx, msg),
-                Err(e) => self.set_status(cx, e),
-            }
         }
-        if self.ui.button(cx, ids!(wa_disconnect_btn)).clicked(actions) {
-            let result = {
-                let mut st = app_state().lock().unwrap();
-                st.books_op(BooksOp::DisconnectWhatsappCloud)
-            };
-            match result {
-                Ok(msg) => {
-                    app_state().lock().unwrap().wa_cloud_enabled = false;
-                    self.set_status(cx, msg);
-                }
-                Err(e) => self.set_status(cx, e),
-            }
-            self.paint_whatsapp_panel(cx);
+        if self.ui.button(cx, ids!(wa_check_btn)).clicked(actions)
+            && self.begin_whatsapp(cx, wa_connect::Job::Check, false)
+        {
+            self.show_work_status(cx, "Checking WhatsApp…");
+        }
+        if self.ui.button(cx, ids!(wa_disconnect_btn)).clicked(actions)
+            && self.begin_whatsapp(cx, wa_connect::Job::Disconnect, false)
+        {
+            self.show_work_status(cx, "Checking WhatsApp…");
         }
         if self.ui.button(cx, ids!(sms_pair_btn)).clicked(actions) {
             let typed = self.ui.text_input(cx, ids!(sms_code_input)).text();
@@ -8643,17 +8596,33 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(receipt_whatsapp_cloud_btn)).clicked(actions) {
             let sale_id = app_state().lock().unwrap().selected_sale_id.clone();
             if let Some(sale_id) = sale_id {
-                self.show_work_status(cx, "Sending bill on WhatsApp…");
-                let result = {
-                    let mut st = app_state().lock().unwrap();
-                    st.books_op(BooksOp::SendWhatsappBill {
-                        sale_id,
-                        force_retry: false,
-                    })
-                };
-                match result {
-                    Ok(msg) => self.set_status(cx, msg),
-                    Err(e) => self.set_status(cx, e),
+                if wa_connect::is_busy() {
+                    self.set_status(cx, "WhatsApp is busy. Try again in a moment.");
+                } else {
+                    // Checks, the PDF and the outbox row here; the send on
+                    // the WhatsApp worker.
+                    let ready = {
+                        let st = app_state().lock().unwrap();
+                        st.actor().and_then(|actor| {
+                            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+                            store.prepare_whatsapp_bill(&sale_id, &actor)
+                        })
+                    };
+                    match ready {
+                        Ok(bill) => {
+                            let row_id = bill.row_id.clone();
+                            if self.begin_whatsapp(cx, wa_connect::Job::Bill(bill), false) {
+                                self.show_work_status(cx, "Sending bill on WhatsApp…");
+                            } else if let Some(store) = app_state().lock().unwrap().store.as_ref() {
+                                // Nothing left: the row must not block a later try.
+                                let _ = store.finish_whatsapp_bill(
+                                    &row_id,
+                                    &wa_connect::BillOutcome::Failed(wa_connect::Fail::Said(String::new())),
+                                );
+                            }
+                        }
+                        Err(e) => self.show_refusal(cx, app_shown(&e).text),
+                    }
                 }
             } else {
                 self.set_status(cx, "Select a sale first");

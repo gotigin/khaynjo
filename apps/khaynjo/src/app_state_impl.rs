@@ -107,7 +107,8 @@ impl AppState {
             lock_epoch: 0,
             lock_cloud_password_stale: false,
             lock_cloud_fields_stale: false,
-            wa_cloud_enabled: false,
+            wa_note: None,
+            wa_quiet_check: false,
             live_timer: Timer::empty(),
             pin_buffer: String::new(),
             pin_visible: false,
@@ -2890,7 +2891,7 @@ impl AppState {
         self.app_template_wipe_pending = None;
         self.settings_app_template_selected_id = None;
         self.catalogue_selected_public_id = None;
-        self.wa_cloud_enabled = false;
+        self.wa_note = None;
         self.today_cache.replace(None);
     }
 

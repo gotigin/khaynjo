@@ -213,15 +213,6 @@ sms_local_busy	දුරකථනය දැනටමත් සොයමින්
 sms_local_not_allowed	SMS බැඳීම වෙනස් කළ නොහැක
 sms_local_not_answering	{time} සිට දුරකථනය පිළිතුරු දී නැත. SMS පෝලිමේ රැඳේ: SMS Gateway විවෘතව තබා දුරකථනය සාප්පුවේ Wi-Fi හි තබන්න. දැන් එයට වෙනත් ලිපිනයක් ඇත්නම්, «දුරකථනය අමතක කරන්න», පසුව එය නැවත බඳින්න.
 sms_local_refused	දුරකථනය තවදුරටත් මෙම කවුන්ටරය පිළිගන්නේ නැත (SMS Gateway නැවත ස්ථාපනය කර ඇත, නැතහොත් එහිදී මෙම කවුන්ටරය ඉවත් කර ඇත). SMS පෝලිමේ රැඳේ: «දුරකථනය අමතක කරන්න», පසුව එය නැවත බඳින්න.
-whatsapp_cloud_help	ඔබේම Meta WhatsApp Cloud API භාවිත කරන්න. whatsapp_business_messaging සහිත System User ටෝකනයක් සාදන්න (ඩෑෂ්බෝඩ් එකේ තාවකාලික ටෝකන කල් ඉකුත් වේ). මෙම තොරතුරු මෙම සේවාදායකයේ පමණක් පවතී — අමතර මුදල් රෙජිස්ටර්වල කිසි විටෙකත් නැත. “පිළිගත්තා” යනු Meta ඉල්ලීම භාර ගත් බවයි, අමුත්තාට පණිවිඩය ලැබුණු බව නොවේ.
-whatsapp_phone_id_ph	දුරකථන අංක ID
-whatsapp_token_ph	ප්‍රවේශ ටෝකනය (එයම තබා ගැනීමට හිස්ව තබන්න)
-whatsapp_template_ph	බිල්පත් සැකිල්ලේ නම (විකල්ප)
-whatsapp_template_lang_ph	සැකිල්ලේ භාෂාව (උදා. en)
-whatsapp_enable	සබල කරන්න
-whatsapp_disable	අක්රියයි
-whatsapp_save	WhatsApp සුරකින්න
-whatsapp_test	සම්බන්ධතාවය පරීක්ෂා කරන්න
 whatsapp_disconnect	විසන්ධි කරන්න
 whatsapp_send_bill	WhatsApp හරහා යවන්න
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	මෙය ඒකක පේළියක් නොවේ
 msg_not_allowed	අවසර නැත
 msg_not_allowed_for_your_role	ඔබේ භූමිකාවට අවසර නැත
 msg_not_allowed_to_change_whatsapp	WhatsApp එකඟතාව වෙනස් කිරීමට අවසර නැත
-msg_not_allowed_to_change_whatsapp_2	WhatsApp සැකසීම් වෙනස් කිරීමට අවසර නැත
 msg_not_allowed_to_send_whatsapp	WhatsApp බිල්පත් යැවීමට අවසර නැත
-msg_not_allowed_to_test_whatsapp	WhatsApp පරීක්ෂා කිරීමට අවසර නැත
 msg_not_base64	base64 නොවේ
 msg_nothing_called_in_stock	තොගයේ "{item}" නමින් කිසිවක් නැත
 msg_nothing_to_attach	අමුණන්න කිසිවක් නැත
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} සඳහා CUPS පෝලිමක�
 msg_unknown_booking_status	නොදන්නා වෙන් කිරීම් තත්ත්වය
 msg_unknown_picker_row	නොදන්නා තේරීම් පේළිය
 msg_unlock_as_owner_to_change	වෙළඳ නාමය වෙනස් කිරීමට «හිමිකරු» ලෙස අගුළු හරින්න
-msg_whatsapp_cloud_is_not_configured	«සේවාදායක උපාංගය» මත WhatsApp Cloud වින්‍යාස කර නැත
-msg_whatsapp_key_file_is_damaged	WhatsApp යතුරු ගොනුව හානි වී ඇත — «විසන්ධි කරන්න» සහ නැවත සම්බන්ධ කරන්න
-msg_whatsapp_outcome_unknown_after_upload	උඩුගත කිරීමෙන් පසු WhatsApp ප්‍රතිඵලය නොදනී — නැවත උත්සාහ කිරීමට පෙර පිටතට යන පෙට්ටිය පරීක්ෂා කරන්න ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp ප්‍රතිඵලය නොදනී — නැවත උත්සාහ කිරීමට පෙර පිටතට යන පෙට්ටිය පරීක්ෂා කරන්න ({m})
 msg_windows_does_not_know_the	Windows "{name}" මුද්‍රණ යන්ත්‍රය හඳුනන්නේ නැත
 msg_write_webp	WebP ලිවීම: {e}
 msg_you_cannot_change_your_own	ඔබට ඔබේම තිර හෝ අයිතිවාසිකම් වෙනස් කළ නොහැක — «හිමිකරු» ගෙන් අසන්න
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} විවෘත කළ නොහැක: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth මුද්‍රණ යන්ත්‍රය {mac} වෙත ළඟා විය නොහැක ({err}) — පළමුව පද්ධති සැකසීම් තුළ එය යුගල කරන්න
 msg_content_targets_exist_on_android	content:// ඉලක්ක ඇත්තේ Android මත පමණි
 msg_content_write_failed	content:// ලිවීම අසාර්ථකයි
-msg_decrypt_failed_reconnect_whatsapp_credential	විකේතනය අසාර්ථකයි — WhatsApp අක්තපත්‍ර නැවත සම්බන්ධ කරන්න
-msg_encrypt_failed	සංකේතනය අසාර්ථකයි
 msg_full_patch_missing_books	සම්පූර්ණ පැච් එකේ ලෙජර් නැත
 msg_held_job_could_not_be	රඳවා ගත් කාර්යය {job} මැකිය නොහැකි විය (Windows error {code}); කියවූයේ: {read}
 msg_last_session_mode_must_be	අවසාන සැසි මාදිලිය server හෝ client විය යුතුය
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	කුස්සි මුද්‍රණ යන�
 msg_print_worker_failed_to_start	මුද්‍රණ ක්‍රියාවලිය ආරම්භ වීමට අසමත් විය ({e})
 msg_print_worker_stopped_restart_the	මුද්‍රණ ක්‍රියාවලිය නතර විය — යෙදුම නැවත ආරම්භ කර නැවත උත්සාහ කරන්න
 msg_printing_is_not_supported_on	මෙම පද්ධතියේ මුද්‍රණයට සහාය නැත
-msg_secret_blob_too_short	රහස් බ්ලොබ් එක ඉතා කෙටියි
 msg_the_driver_of_did_not	"{name}" හි ධාවකය එහි සැකසීම් ලබා දුන්නේ නැත
 msg_the_driver_of_did_not_2	"{name}" හි ධාවකය විවෘත වූයේ නැත
 msg_the_driver_of_does_not	"{name}" හි ධාවකය සකසා ඇති කඩදාසිය කුමක්දැයි නොකියයි
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	වේටර් ඇමතුමට ප්‍රතිච�
 msg_xtill_waitlist	පොරොත්තු ලැයිස්තුව කළමනාකරණය කරන්න
 msg_xtill_wallet_spend	මුදල් පසුම්බියෙන් වියදම් කරන්න
 msg_xtill_wallet_top_up	මුදල් පසුම්බිය පුරවන්න
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud අක්තපත්‍ර වෙනස් කරන්න
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud විසන්ධි කරන්න
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud සැකසුම් වෙනස් කරන්න
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud පරීක්ෂා කරන්න
 msg_xtill_whatsapp_bill_send	WhatsApp හරහා බිල්පත යවන්න
 msg_xtill_whatsapp_consent	WhatsApp කැමැත්ත වෙනස් කරන්න
 msg_xtill_write_off_credit	ණය කපා හරින්න
@@ -2397,3 +2375,21 @@ rp_total_assets	මුළු වත්කම්
 rp_creditors	ණයහිමියන් (අපි ඔවුන්ට ණය)
 rp_total_liabilities	මුළු වගකීම්
 rp_net_position	ශුද්ධ තත්ත්වය (වත්කම් − වගකීම්)
+wa_connect_help	සාප්පුවේම WhatsApp Business අංකය සම්බන්ධ කරන්න. එවිට බිල්පත් එම අංකයෙන් PDF ලෙස පාරිභෝගිකයන්ට යයි. මෙය සජීවී වලාකුළු වසරක් සමඟ ලැබේ; Meta WhatsApp පණිවිඩ සඳහා සාප්පුවෙන් සෘජුවම අය කරයි.
+wa_connect	WhatsApp සම්බන්ධ කරන්න
+wa_check_again	නැවත පරීක්ෂා කරන්න
+wa_state_connected	සම්බන්ධයි: {name} · {number}
+wa_state_not_connected	තවම WhatsApp අංකයක් සම්බන්ධ කර නැත. ඔබේ බ්‍රවුසරයේ සාප්පුවේ අංකය තෝරා ගැනීමට හෝ එක් කිරීමට WhatsApp සම්බන්ධ කරන්න තට්ටු කරන්න.
+wa_state_review	Meta තවම බිල් පණිවිඩය පරීක්ෂා කරමින් සිටී. එය අනුමත වන තුරු, බිල්පත ලැබෙන්නේ පසුගිය පැය 24 තුළ සාප්පුවට ලියූ පාරිභෝගිකයන්ට පමණි.
+msg_wa_sign_in	පළමුව සැකසීම් තුළ ඔබේ Khaynjo ගිණුමට පුරන්න
+msg_wa_needs_live	WhatsApp සජීවී වලාකුළු වසරක් සමඟ ලැබේ. මෙම සාප්පුවට දැන් එය නැත.
+msg_wa_not_connected	පළමුව සැකසීම් තුළ WhatsApp සම්බන්ධ කරන්න
+msg_wa_template_pending	Meta තවම බිල් පණිවිඩය අනුමත කර නැත. පසුව නැවත උත්සාහ කරන්න.
+msg_wa_refused	WhatsApp මෙම බිල්පත භාර ගත්තේ නැත. පාරිභෝගිකයාගේ අංකය පරීක්ෂා කරන්න.
+msg_wa_unavailable	දැන් Khaynjo Cloud හරහා WhatsApp ලබා ගත නොහැක
+msg_wa_bill_already	මෙම බිල්පත දැනටමත් WhatsApp හරහා යවා ඇත
+msg_wa_bill_sent	බිල්පත WhatsApp හරහා යවන ලදී
+msg_wa_bill_unknown	WhatsApp පිළිතුරු දුන්නේ නැත. බිල්පත නැවත යැවීමට පෙර පාරිභෝගිකයාගේ චැට් එක පරීක්ෂා කරන්න.
+msg_wa_link_opened	WhatsApp ලියාපදිංචිය ඔබේ බ්‍රවුසරයේ විවෘත විය. එහි අවසන් කර, පසුව නැවත පරීක්ෂා කරන්න තට්ටු කරන්න.
+msg_wa_disconnected	WhatsApp විසන්ධි විය
+msg_wa_busy	WhatsApp කාර්යබහුලයි. මොහොතකින් නැවත උත්සාහ කරන්න.

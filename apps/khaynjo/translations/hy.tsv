@@ -213,15 +213,6 @@ sms_local_busy	Հեռախոսն արդեն որոնվում է
 sms_local_not_allowed	SMS կապը փոխել չի թույլատրվում
 sms_local_not_answering	Հեռախոսը {time}-ից ի վեր չի պատասխանում։ SMS-ը մնում է հերթում. պահեք հեռախոսը խանութի Wi-Fi-ում՝ SMS Gateway-ը բաց։ Եթե այն հիմա այլ հասցե ունի, սեղմեք «Մոռանալ հեռախոսը» և նորից կապեք այն։
 sms_local_refused	Հեռախոսն այլևս չի ընդունում այս դրամարկղը (SMS Gateway-ը վերատեղադրվել է, կամ այս դրամարկղն այնտեղ հեռացվել է)։ SMS-ը մնում է հերթում. սեղմեք «Մոռանալ հեռախոսը» և նորից կապեք այն։
-whatsapp_cloud_help	Օգտագործեք ձեր սեփական Meta WhatsApp Cloud API-ն։ Ստեղծեք System User թոքեն whatsapp_business_messaging-ով (կառավարման վահանակի ժամանակավոր թոքենների ժամկետը լրանում է)։ Տվյալները մնում են միայն այս Սերվերում — երբեք լրացուցիչ դրամարկղներում։ «Ընդունված է» նշանակում է, որ Meta-ն ընդունել է հարցումը, ոչ թե որ հյուրը ստացել է այն։
-whatsapp_phone_id_ph	Հեռախոսահամարի ID
-whatsapp_token_ph	Մուտքի թոքեն (պահպանելու համար թողեք դատարկ)
-whatsapp_template_ph	Հաշվի ձևանմուշի անունը (ըստ ցանկության)
-whatsapp_template_lang_ph	Ձևանմուշի լեզուն (օր.՝ en)
-whatsapp_enable	Միացնել
-whatsapp_disable	Անջատված
-whatsapp_save	Պահել WhatsApp-ը
-whatsapp_test	Ստուգել կապը
 whatsapp_disconnect	Անջատել կապը
 whatsapp_send_bill	Ուղարկել WhatsApp-ով
 whatsapp_consent	WhatsApp լավ
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Միավորի տող չէ
 msg_not_allowed	Թույլատրված չէ
 msg_not_allowed_for_your_role	Ձեր դերի համար թույլատրված չէ
 msg_not_allowed_to_change_whatsapp	WhatsApp-ի համաձայնությունը փոխելը թույլատրված չէ
-msg_not_allowed_to_change_whatsapp_2	WhatsApp-ի կարգավորումները փոխելը թույլատրված չէ
 msg_not_allowed_to_send_whatsapp	WhatsApp-ով հաշիվներ ուղարկելը թույլատրված չէ
-msg_not_allowed_to_test_whatsapp	WhatsApp-ը փորձարկելը թույլատրված չէ
 msg_not_base64	base64 չէ
 msg_nothing_called_in_stock	Պահեստում «{item}» անունով ոչինչ չկա
 msg_nothing_to_attach	Կցելու բան չկա
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid}-ը CUPS հերթ չունի — ավե
 msg_unknown_booking_status	Ամրագրման անհայտ կարգավիճակ
 msg_unknown_picker_row	Անհայտ ընտրության տող
 msg_unlock_as_owner_to_change	Ապակողպեք որպես Սեփականատեր՝ ապրանքանիշը փոխելու համար
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud-ը կարգավորված չէ Սերվերում
-msg_whatsapp_key_file_is_damaged	WhatsApp-ի բանալու ֆայլը վնասված է — «Անջատել կապը» և նորից միացեք
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp-ի արդյունքն անհայտ է վերբեռնումից հետո — ստուգեք ելքայինները նախքան կրկնելը ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-ի արդյունքն անհայտ է — ստուգեք ելքայինները նախքան կրկնելը ({m})
 msg_windows_does_not_know_the	Windows-ը չի ճանաչում «{name}» տպիչը
 msg_write_webp	WebP-ի գրառում՝ {e}
 msg_you_cannot_change_your_own	Դուք չեք կարող փոխել ձեր սեփական էկրաններն ու իրավունքները — դիմեք Սեփականատիրոջը
@@ -1637,8 +1622,6 @@ msg_cannot_open	չհաջողվեց բացել {port}-ը՝ {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth տպիչ {mac}-ը հասանելի չէ ({err}) — նախ զուգակցեք այն համակարգի կարգավորումներում
 msg_content_targets_exist_on_android	content:// նպատակակետերը կան միայն Android-ում
 msg_content_write_failed	content:// գրառումը ձախողվեց
-msg_decrypt_failed_reconnect_whatsapp_credential	վերծանումը ձախողվեց — նորից միացրեք WhatsApp-ի մուտքի տվյալները
-msg_encrypt_failed	գաղտնագրումը ձախողվեց
 msg_full_patch_missing_books	լրիվ թարմացման մեջ մատյանները բացակայում են
 msg_held_job_could_not_be	պահված {job} առաջադրանքը չհաջողվեց ջնջել (Windows error {code}), ընթերցում՝ {read}
 msg_last_session_mode_must_be	վերջին սեսիայի ռեժիմը պետք է լինի server կամ client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	ընտրեք խոհանոցի տպիչն անո�
 msg_print_worker_failed_to_start	տպման գործընթացը չմեկնարկեց ({e})
 msg_print_worker_stopped_restart_the	տպման գործընթացը կանգ առավ — վերագործարկեք հավելվածը, ապա նորից փորձեք
 msg_printing_is_not_supported_on	տպումն այս համակարգում չի աջակցվում
-msg_secret_blob_too_short	գաղտնի blob-ը չափազանց կարճ է
 msg_the_driver_of_did_not	«{name}»-ի դրայվերը չտվեց իր կարգավորումները
 msg_the_driver_of_did_not_2	«{name}»-ի դրայվերը չբացվեց
 msg_the_driver_of_does_not	«{name}»-ի դրայվերը չի նշում, թե որ թղթին է կարգավորված
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Մատուցողի կանչ
 msg_xtill_waitlist	Սպասման ցուցակ
 msg_xtill_wallet_spend	Ծախս դրամապանակից
 msg_xtill_wallet_top_up	Դրամապանակի համալրում
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud-ի մուտքի տվյալներ
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud-ի անջատում
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud-ի կարգավորումներ
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud-ի ստուգում
 msg_xtill_whatsapp_bill_send	Հաշվի ուղարկում WhatsApp-ով
 msg_xtill_whatsapp_consent	WhatsApp-ի համաձայնություն
 msg_xtill_write_off_credit	Պարտքի դուրսգրում
@@ -2397,3 +2375,21 @@ rp_total_assets	Ընդհանուր ակտիվներ
 rp_creditors	Կրեդիտորներ (մենք պարտք ենք)
 rp_total_liabilities	Ընդհանուր պարտավորություններ
 rp_net_position	Զուտ դիրք (ակտիվներ − պարտավորություններ)
+wa_connect_help	Միացրեք խանութի սեփական WhatsApp Business համարը։ Դրանից հետո հաշիվները հաճախորդներին կուղարկվեն PDF-ով այդ համարից։ Ներառված է կենդանի ամպի մեկ տարով. Meta ընկերությունը WhatsApp հաղորդագրությունների վճարը գանձում է անմիջապես խանութից։
+wa_connect	Միացնել WhatsApp-ը
+wa_check_again	Նորից ստուգել
+wa_state_connected	Միացված է՝ {name} · {number}
+wa_state_not_connected	WhatsApp համար դեռ միացված չէ։ Սեղմեք «Միացնել WhatsApp-ը»՝ բրաուզերում խանութի համարն ընտրելու կամ ավելացնելու համար։
+wa_state_review	Meta-ն դեռ ստուգում է հաշվի հաղորդագրությունը։ Մինչև այն հաստատվի, հաշիվը կհասնի միայն այն հաճախորդներին, ովքեր վերջին 24 ժամում գրել են խանութին։
+msg_wa_sign_in	Նախ մուտք գործեք ձեր Khaynjo հաշիվ Կարգավորումներում
+msg_wa_needs_live	WhatsApp-ը ներառված է կենդանի ամպի մեկ տարով։ Այս խանութը հիմա այն չունի։
+msg_wa_not_connected	Նախ Կարգավորումներում սեղմեք «Միացնել WhatsApp-ը»
+msg_wa_template_pending	Meta-ն դեռ չի հաստատել հաշվի հաղորդագրությունը։ Փորձեք ավելի ուշ։
+msg_wa_refused	WhatsApp-ը չընդունեց այս հաշիվը։ Ստուգեք հաճախորդի համարը։
+msg_wa_unavailable	WhatsApp-ը հիմա հասանելի չէ Khaynjo ամպից
+msg_wa_bill_already	Այս հաշիվն արդեն ուղարկվել է WhatsApp-ով
+msg_wa_bill_sent	Հաշիվն ուղարկվեց WhatsApp-ով
+msg_wa_bill_unknown	WhatsApp-ը չպատասխանեց։ Ստուգեք հաճախորդի զրույցը՝ նախքան հաշիվը կրկին ուղարկելը։
+msg_wa_link_opened	WhatsApp-ի գրանցումը բացվեց ձեր բրաուզերում։ Ավարտեք այնտեղ, ապա սեղմեք «Նորից ստուգել»։
+msg_wa_disconnected	WhatsApp-ի կապն անջատվեց
+msg_wa_busy	WhatsApp-ը զբաղված է։ Փորձեք մի պահից։

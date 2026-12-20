@@ -5,6 +5,7 @@
 #
 #   ./live-billing-flip.sh check                     read-only: AWS, SES, ECS, the API
 #   ./live-billing-flip.sh paddle                    live product + webhook in Paddle, secrets into SSM
+#   ./live-billing-flip.sh whatsapp                  Wadhu Connect product key into SSM (WhatsApp on)
 #   ./live-billing-flip.sh ecs --cluster C --service S   new task definition revision, then deploy
 #
 # Secrets are typed at a hidden prompt and go straight into SSM SecureString
@@ -105,13 +106,28 @@ cmd_paddle() {
   note "Done. Next: ./live-billing-flip.sh ecs --cluster <cluster> --service <service>"
 }
 
+# WhatsApp through Wadhu Connect: Khaynjo's product key for Connect. The same
+# value goes into Connect's .env as CONNECT_PRODUCT_KEYS=khaynjo=<key>
+# (wadhu: apps/wadhu-connect/docs/INTEGRATOR.md § Client API).
+cmd_whatsapp() {
+  need aws; need jq
+  aws sts get-caller-identity --query Account --output text >/dev/null || die "not signed in: aws login --profile $AWS_PROFILE"
+  note "Khaynjo's key for Wadhu Connect (at least 32 characters; e.g. openssl rand -hex 32)"
+  secret_prompt "WADHU_CONNECT_KEY"
+  [[ ${#REPLY} -ge 32 ]] || die "the key is shorter than 32 characters"
+  confirm "Store it as $SSM_PREFIX/WADHU_CONNECT_KEY?"
+  put_secret "$SSM_PREFIX/WADHU_CONNECT_KEY" "$REPLY"
+  unset REPLY
+  note "Done. Put the same key in Connect's .env (CONNECT_PRODUCT_KEYS=khaynjo=<key>) and deploy Connect; then ./live-billing-flip.sh ecs …"
+}
+
 # The task definition's container with billing switched to live: the
 # environment entries set below replace any of the same name, and the four
 # Paddle values and the ops token come from the SSM parameters `paddle`
-# stored.
-patch_task_definition() { # task definition JSON on stdin, account id
+# stored; with `1` as the second argument, also WADHU_CONNECT_KEY (`whatsapp`).
+patch_task_definition() { # task definition JSON on stdin, account id, whatsapp 1|0
   jq --arg prefix "$SSM_PREFIX" --arg region "$AWS_REGION" --arg account "$1" \
-     --arg site "$SITE_BASE" --arg api "$API_BASE" '
+     --arg site "$SITE_BASE" --arg api "$API_BASE" --arg wa "${2:-0}" '
     def setenv($pairs): (.environment // []) as $e
       | .environment = ([$e[] | select(.name as $n | ($pairs | map(.name) | index($n)) | not)] + $pairs);
     def setsecrets($pairs): (.secrets // []) as $s
@@ -131,8 +147,9 @@ patch_task_definition() { # task definition JSON on stdin, account id
           {name:"BILLING_CANCEL_URL", value:($site + "/account?billing=cancel")},
           {name:"PUBLIC_API_BASE", value:$api}
         ] )
-        | .environment |= map(select(.name | IN("PADDLE_API_KEY","PADDLE_CLIENT_TOKEN","PADDLE_WEBHOOK_SECRET","PADDLE_PRODUCT_ID","KHAYNJO_OPS_TOKEN","MAIL_SMTP_URL","DEV_AUTH_BYPASS") | not))
+        | .environment |= map(select(.name | IN("PADDLE_API_KEY","PADDLE_CLIENT_TOKEN","PADDLE_WEBHOOK_SECRET","PADDLE_PRODUCT_ID","KHAYNJO_OPS_TOKEN","WADHU_CONNECT_KEY","MAIL_SMTP_URL","DEV_AUTH_BYPASS") | not))
         | setsecrets(["PADDLE_API_KEY","PADDLE_CLIENT_TOKEN","PADDLE_WEBHOOK_SECRET","PADDLE_PRODUCT_ID","KHAYNJO_OPS_TOKEN"]
+            + (if $wa == "1" then ["WADHU_CONNECT_KEY"] else [] end)
             | map({name: ., valueFrom: ("arn:aws:ssm:" + $region + ":" + $account + ":parameter" + $prefix + "/" + .)}))
       )'
 }
@@ -157,7 +174,14 @@ cmd_ecs() {
   [[ "$current" == arn:* ]] || die "service $service not found in $cluster"
   note "Current task definition: $current"
   td="$(aws ecs describe-task-definition --task-definition "$current")"
-  patched="$(printf '%s' "$td" | patch_task_definition "$account")"
+  local wa=0
+  if aws ssm get-parameter --name "$SSM_PREFIX/WADHU_CONNECT_KEY" --query Parameter.Name --output text >/dev/null 2>&1; then
+    wa=1
+    note "WhatsApp: $SSM_PREFIX/WADHU_CONNECT_KEY found, the API will use Wadhu Connect"
+  else
+    note "WhatsApp stays off: no $SSM_PREFIX/WADHU_CONNECT_KEY (./live-billing-flip.sh whatsapp)"
+  fi
+  patched="$(printf '%s' "$td" | patch_task_definition "$account" "$wa")"
   note "Changes to the container (environment and secrets; secret values are not shown)"
   diff <(printf '%s' "$td" | jq -S '.taskDefinition.containerDefinitions[0] | {environment: (.environment // [] | sort_by(.name)), secrets: (.secrets // [] | sort_by(.name))}') \
        <(printf '%s' "$patched" | jq -S '.containerDefinitions[0] | {environment: (.environment // [] | sort_by(.name)), secrets: (.secrets // [] | sort_by(.name))}') || true
@@ -175,7 +199,8 @@ cmd_ecs() {
 case "${1:-}" in
   check) shift; cmd_check "$@" ;;
   paddle) shift; cmd_paddle "$@" ;;
+  whatsapp) shift; cmd_whatsapp "$@" ;;
   ecs) shift; cmd_ecs "$@" ;;
   __patch) shift; patch_task_definition "$@" ;; # for scripts/test-live-billing-flip.sh only
-  *) sed -n '2,10p' "$0"; exit 2 ;;
+  *) sed -n '2,11p' "$0"; exit 2 ;;
 esac
