@@ -838,6 +838,19 @@ the reviewed website packs for that language. Apostrophe glyph variants are
 normalized. Help sentences are not compared. Run the glossary script alone when
 debugging a single code.
 
+**Pack word fixes (2026-12-20).** Found while using these packs as a glossary for
+Ghal Bol (see Ghalbol `docs/I18N_REVIEW.md`), fixed on `main`: sr backup «Бацкуп»
+(letter-by-letter) → Резервна копија (and the Settings paths that named it); ps
+`nav_lock` تاالشي → قلف; ms `back` belakang ("behind") → Kembali; tk Uptiýaçlyk →
+Ätiýaçlyk; si `unlock` අනලොක් → අගුළු හරින්න and `clear` පැහැදිලියි ("is obvious") →
+හිස් කරන්න; trp letter-by-letter English (বাচকুপ, পাসুওরদ, সিগন-ইন, সচরেএন, রিঘতস) →
+ব্যাকআপ, পাসওয়ার্ড, সাইন-ইন, স্ক্রিন, অধিকার; bho/awa/mai/kok `unlock` used the word
+for Open → अनलॉक … (and `msg_pin_min_digits` that quotes it). **Still open:** kha
+`back` «Badien» (may mean "after"; needs a Khasi speaker) and yo (no tone marks in
+the whole pack; needs a full rewrite). All packs are machine-written: a native read
+of every language is still owed. trp has more letter-by-letter English than the
+words above.
+
 **Pack quality (2026-11-17).** The major languages were written with care;
 the rarer ones (Georgian, Guarani, Quechua, Sinhala, Dogri, Sanskrit,
 Konkani, Rajasthani, Kashmiri, Sindhi, Pashto, Dhivehi, Tibetan, Santali,
