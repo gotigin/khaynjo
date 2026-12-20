@@ -730,6 +730,30 @@ fn a_staff_label_reads_its_built_in_role_in_the_persons_language() {
     assert_eq!(report_sub_row("hi", "By staff", "Asha (Head Chef) · 1 bill · ₹200.00").split(" · ").next(), Some("Asha (Head Chef)"));
 }
 
+/// "{what} on the shop device — this is an extra till" names what was
+/// refused in the person's language too: every action the books refuse on
+/// an extra till (`assert_server_writer`) has its own key.
+#[test]
+fn an_extra_till_refusal_names_the_action_in_the_persons_language() {
+    let english: std::collections::HashSet<String> = message_keys().into_iter().map(|(_, e)| e).collect();
+    let mut actions = Vec::new();
+    for (file, text) in app_sources() {
+        for (i, _) in text.match_indices("assert_server_writer(\"") {
+            let rest = &text[i + "assert_server_writer(\"".len()..];
+            let what = &rest[..rest.find('"').unwrap()];
+            assert!(english.contains(what), "{file}: \"{what}\" has no msg_ key, so it shows in English only");
+            actions.push(what.to_string());
+        }
+    }
+    assert!(actions.len() > 100, "{}", actions.len());
+    let refused = "Add items on the shop device — this is an extra till";
+    let shown = shown_message("hi", refused);
+    assert_eq!(shown.english, refused);
+    let add_items = t("hi", "msg_xtill_add_items");
+    assert_ne!(add_items, "Add items");
+    assert_eq!(shown.text, t("hi", "msg_extra_till_refused").replace("{what}", &add_items));
+}
+
 /// A row's name in the person's language keeps the shop's own words (its
 /// word for credit, its tax, its name, the day); anything that is not a
 /// Close day row's name stays as written — a dish called "Cash" is a dish.
