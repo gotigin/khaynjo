@@ -2163,9 +2163,15 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.ui
             .text_input(cx, ids!(credit_add_birthday))
             .set_empty_text(cx, s("birthday_ph"));
+        // The birthday groups get the birthday sample; every other group a
+        // neutral one (the box said "Birthday message" for all of them).
+        let crm_hint = match app_state().lock().unwrap().crm_segment {
+            store::CrmSegment::BirthdayThisWeek | store::CrmSegment::BirthdayThisMonth => "crm_message_ph",
+            _ => "crm_message_any_ph",
+        };
         self.ui
             .text_input(cx, ids!(crm_message_input))
-            .set_empty_text(cx, s("crm_message_ph"));
+            .set_empty_text(cx, s(crm_hint));
         self.ui
             .button(cx, ids!(till_apply_redeem))
             .set_text(cx, &s("till_apply_redeem"));

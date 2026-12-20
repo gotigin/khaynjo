@@ -1062,6 +1062,7 @@ fn en(key: &str) -> String {
         // Short: long form crops inside FieldInput on phone (no wrap on empty_text).
         "birthday_ph" => "Birthday (MM-DD)",
         "crm_message_ph" => "Birthday message ({name}, {points}…)",
+        "crm_message_any_ph" => "Message ({name}, {points}…)",
         "till_apply_redeem" => "Apply on bill",
         "till_clear_redeem" => "Clear redeem",
         "till_wallet_topup" => "Top up wallet",
