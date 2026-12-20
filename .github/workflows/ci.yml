@@ -70,6 +70,19 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Product cert (fast tier)
         run: ./scripts/product-cert.sh --tier=fast
+      - name: Show the failing cert log
+        if: failure()
+        run: |
+          for f in local/product-cert/*/*/*.FAIL; do
+            [ -e "$f" ] || continue
+            log="$(dirname "$f")/$(basename "$f" .FAIL)/log.txt"
+            echo "::group::$log (failures)"
+            grep -nE "FAILED|panicked|failures:|^---- |error(\[|:)|test result" "$log" | head -80 || true
+            echo "::endgroup::"
+            echo "::group::$log (last 120 lines)"
+            tail -n 120 "$log"
+            echo "::endgroup::"
+          done
       - name: Site tests
         run: cargo test -p khaynjo-site
       - name: Shop page checks

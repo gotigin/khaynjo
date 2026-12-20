@@ -2,11 +2,8 @@
 
 Ops login: Gotigin AWS account (`mearaj@gotigin.com`, browser profile **MEARAJ (Gotigin)**).
 
-```bash
-aws configure --profile gotigin
-# region suggestion: ap-south-1 (Mumbai) unless you already standardized elsewhere
-export AWS_PROFILE=gotigin
-```
+The AWS CLI's default profile is used for everything (there is no separate
+named profile). Sign in with `aws login`; region `ap-south-1` (Mumbai).
 
 ## Two services (required)
 
