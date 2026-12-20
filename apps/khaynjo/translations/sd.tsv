@@ -1447,6 +1447,545 @@ msg_table_order_changed	هن ٽيبل جو آرڊر بدلجي ويو آهي —
 msg_cloud_delete_pending	ڪلائوڊ بيڪ اپ اڃا ڊليٽ نه ٿيو آهي ({why}). ڊليٽ ٿيڻ تائين ڪلائوڊ سنڪ بند رهندو؛ کهائن جو ڪوشش ڪندو رهي ٿو.
 msg_cloud_sign_in_ended	توهان جو کهائن جو ڪلائوڊ سائن ان ختم ٿي ويو آهي، تنهنڪري هن دڪان جو بيڪ اپ نه ٿي رهيو آهي. سيٽنگون → کهائن جو اڪائونٽ ۾ ٻيهر سائن ان ڪريو.
 msg_cloud_changes_held	{n} تبديلين جو بيڪ اپ نه ٿي سگهيو: کهائن جو ڪلائوڊ انهن کي هڪ پاسي رکيو آهي. اهي هن ڊوائيس تي رهنديون آهن؛ نيون تبديليون معمول مطابق بيڪ اپ ٿين ٿيون.
+msg_cloud_no_plan	هن دڪان وٽ ڪو به فعال لائيو ڪلائوڊ پلان ناهي — ڪلائوڊ تي ڪنهن به شيءِ جو بيڪ اپ نه ٿي رهيو آهي. ڪيش ڪائونٽر اڳ وانگر ڪم ڪري ٿو.
+msg_cloud_plan_ended	هن دڪان جو ڪلائوڊ پلان ختم ٿي ويو آهي — ڪلائوڊ تي ڪنهن به شيءِ جو بيڪ اپ نه ٿي رهيو آهي. ڪيش ڪائونٽر اڳ وانگر ڪم ڪري ٿو.
+msg_cloud_support_only	هن دڪان جو پلان صرف سپورٽ جو آهي — ڪلائوڊ بيڪ اپ ان ۾ شامل ناهي.
+msg_cloud_retrieve_only	هن دڪان جو ڪلائوڊ پلان ختم ٿي ويو آهي. ان جي ڪلائوڊ ڪاپي اڃا به حاصل ڪري سگهجي ٿي؛ نين تبديلين جو بيڪ اپ نٿو ٿئي.
+msg_cloud_caught_up	ڪلائوڊ سان هم وقت ٿي چڪو.
+msg_cloud_sync_in_progress	هم وقت سازي جاري آهي…
+msg_cloud_paused_after_wipe	صفائي کان پوءِ هم وقت سازي روڪيل آهي — "بيڪ اپ" ۾ "ري اسٽور" يا "نئون شروع ڪريو" چونڊيو.
+msg_cloud_not_backed_up	{n} تبديلين جو اڃا بيڪ اپ نه ٿيو آهي.
+msg_cloud_waiting_to_apply	ڪلائوڊ جون {n} تبديليون لاڳو ٿيڻ جو انتظار ڪري رهيون آهن.
+msg_cloud_unsent_and_waiting	هن ڊوائيس تان {unsent} تبديليون نه موڪليون ويون، ڪلائوڊ مان {n} لاڳو ٿيڻ جو انتظار ڪري رهيون آهن.
+msg_cloud_sync_sent_received	ڪلائوڊ هم وقت سازي: موڪليون {n} · مليون {total} · {state}
+msg_cloud_plan_live_size	لائيو ڪلائوڊ · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	لائيو ڪلائوڊ
+msg_cloud_plan_paid_until	هن دڪان جو ڪلائوڊ پلان: {plan}، {date} تائين ادا ٿيل.
+msg_cloud_plan_open_ended	هن دڪان جو ڪلائوڊ پلان: {plan}.
+msg_cloud_plan_in_grace	هن دڪان جو ڪلائوڊ پلان {date} تي ختم ٿي ويو. اهو اڃا ٿوري وقت لاءِ بيڪ اپ ڪري ٿو؛ ان کي "ڪلائوڊ دڪان" مان نئون ڪريو.
+msg_did_not_finish_a_page	«{name}» صفحو پورو نه ڪيو
+msg_did_not_finish_the_job	«{name}» ڇپائي پوري نه ڪئي
+msg_did_not_start_a_page	«{name}» صفحو شروع نه ڪيو
+msg_did_not_take_the_job	«{name}» ڇپائي قبول نه ڪئي
+msg_did_not_take_the_page	«{name}» صفحو قبول نه ڪيو
+msg_took_none_of_the_job	«{printer}» ڇپائيءَ مان ڪجهه به قبول نه ڪيو
+msg_amount_cannot_be_negative	رقم صفر کان گهٽ نٿي ٿي سگهي
+msg_android_printmanager_refused_the_image	Android PrintManager تصوير جي ڇپائي رد ڪري ڇڏي
+msg_android_printmanager_refused_the_job	Android PrintManager ڇپائي رد ڪري ڇڏي
+msg_android_has_no_system_printer	Android ۾ باورچي خاني جي سلپن لاءِ سسٽم پرنٽر ڊرائيور ناهن — سيٽنگون → پرنٽر ۾ نيٽ ورڪ پتو (host:9100) استعمال ڪريو
+msg_android_print_service_is_only	Android ڇپائي سروس رڳو Android تي آهي
+msg_app_template_is_not_offered	هي ايپ ٽيمپليٽ هن وقت موجود ناهي
+msg_area_order_saved	علائقن جي ترتيب محفوظ ٿي وئي
+msg_at_most_custom_bill_lines	وڌ ۾ وڌ {n} پنهنجون بل لائينون
+msg_at_most_custom_kot_lines	وڌ ۾ وڌ {n} پنهنجون KOT لائينون
+msg_backup_created	بيڪ اپ ٺهي ويو
+msg_bluetooth_address_must_be_six	Bluetooth پتو ڇهن بائيٽن جو هجڻ گهرجي (مليو {s}) — bt:AA:BB:CC:DD:EE:FF استعمال ڪريو
+msg_bluetooth_printing_is_not_supported	هن سسٽم تي Bluetooth ڇپائي نٿي هلي
+msg_bluetooth_write_failed_for_pair	{mac} ڏانهن Bluetooth ذريعي موڪلڻ ناڪام — پرنٽر ڳنڍيو، ۽ جيڪڏهن Android «ويجهي ڊوائيسز» جي اجازت گهري ته اجازت ڏيو ۽ ٻيهر ڇاپيو
+msg_book_selected_add_opening_items	ڪتاب چونڊيو ويو — هيٺ شروعاتي شيون / ڪريڊٽ شامل ڪريو، پوءِ «ڪَم مڪمل — ڪتاب کوليو»
+msg_booking_not_found	بڪنگ نه ملي
+msg_busy	مصروف
+msg_cancelled	منسوخ ٿيو
+msg_cannot_change_owner_setup_this	«مالڪ» جي سيٽ اپ کي هن طريقي سان تبديل نٿو ڪري سگهجي
+msg_category_set_to_add_or	درجو {category} مقرر ٿيو — شيءِ کي اتي رکڻ لاءِ «شيءَ شامل ڪريو» يا «محفوظ ڪريو» دٻايو
+msg_checking_whatsapp	WhatsApp جانچي رهيا آهيون…
+msg_could_not_read_that_backup	اهو بيڪ اپ پڙهي نه سگهياسين
+msg_could_not_read_that_photo	اهو فوٽو پڙهي نه سگهياسين
+msg_could_not_read_the_category	درجي جو فوٽو پڙهي نه سگهياسين: {e}
+msg_could_not_read_the_file	فائل پڙهي نه سگهياسين: {e}
+msg_could_not_read_the_icon	آئڪن پڙهي نه سگهياسين: {e}
+msg_could_not_read_the_photo	فوٽو پڙهي نه سگهياسين: {e}
+msg_could_not_read_the_picture	تصوير پڙهي نه سگهياسين: {e}
+msg_could_not_remove_they_are	{removed_name} کي هٽائي نه سگهياسين — اهي اڃا ٽيم ۾ آهن
+msg_could_not_start_the_copy	ڪاپي شروع نه ٿي سگهي
+msg_count_the_drawer_and_type	دراز ۾ رقم ڳڻيو ۽ نقد لکو
+msg_counted_cash_cannot_be_negative	ڳڻيل نقد صفر کان گهٽ نٿي ٿي سگهي
+msg_creating_backup	بيڪ اپ ٺهي رهيو آهي…
+msg_currency	ڪرنسي: {code}
+msg_customer_has_no_phone_number	گراهڪ جو فون نمبر ناهي
+msg_customer_has_not_consented_to	گراهڪ WhatsApp پيغامن لاءِ رضامندي نه ڏني آهي
+msg_days_must_be_a_number	ڏينهن انگ هجڻ گهرجن (1–90)
+msg_decode_image	تصوير کولڻ: {e}
+msg_deleting_cloud_backup	ڪلائوڊ بيڪ اپ ختم ٿي رهيو آهي…
+msg_device_gone	ڊوائيس غائب ٿي وئي
+msg_diagnostics_level	تشخيص جو سطح: {level}
+msg_diagnostics_not_ready	تشخيص اڃا تيار ناهي
+msg_downloaded_shelf_is_empty	ڊائونلوڊ ٿيل شيلف خالي آهي
+msg_encode_webp	WebP ٺاهڻ: {e}
+msg_enter_seconds_as_a_number	سيڪنڊ انگ ۾ لکو (3–60)
+msg_factor_must_be_a_number	فيڪٽر 0 کان وڏو انگ هجڻ گهرجي
+msg_finish_owner_pin_setup_before	عملو شامل ڪرڻ کان اڳ «مالڪ» جو PIN سيٽ اپ پورو ڪريو
+msg_gateway_address_or_token_is	گيٽ وي جو پتو يا ٽوڪن خالي آهي
+msg_guest_name_required	مهمان جو نالو ضروري آهي
+msg_guests_can_t_be_negative	مهمانن جو تعداد صفر کان گهٽ نٿو ٿي سگهي
+msg_guests_must_be_a_whole	مهمانن جو تعداد پورو انگ هجڻ گهرجي
+msg_icon_selected_tap_save_brand	آئڪن چونڊيو ويو — «برانڊ محفوظ ڪريو» دٻايو
+msg_importing_the_menu_template_on	دڪان جي ڊوائيس تي مينيو ٽيمپليٽ درآمد ٿي رهيو آهي…
+msg_items_must_be_a_number	شين جو تعداد انگ هجڻ گهرجي (1–100)
+msg_local_wipe_done_cloud_delete	مقامي صفائي ٿي وئي؛ ڪلائوڊ مان ختم ڪرڻ لاءِ سائن ان ٿيل سيشن گهرجي
+msg_login_saved_for	{who} لاءِ لاگ ان محفوظ ٿيو
+msg_making_backup_copy	بيڪ اپ ڪاپي ٺهي رهي آهي…
+msg_menu_photos_ready	مينيو جا فوٽو تيار ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json نه مليو
+msg_missing_product	پراڊڪٽ نه ملي
+msg_name_required	نالو ضروري آهي
+msg_new_pairing_code_devices_already	نئون جوڙي ڪوڊ {code} — اڳ ۾ ڳنڍيل ڊوائيسز ڪم ڪنديون رهنديون
+msg_new_party_form_cleared	نئين ڌر — فارم خالي ٿيو
+msg_no_autostart_folder_on_this	هن سسٽم تي آٽو اسٽارٽ فولڊر ناهي
+msg_no_books_open	ڪو به ڪتاب کليل ناهي
+msg_no_branch_matches	«{branch}» سان ملندڙ ڪا شاخ ناهي
+msg_no_home_folder_on_this	هن سسٽم تي هوم فولڊر ناهي
+msg_no_local_server_tests_use	ڪو مقامي سرور ناهي (ٽيسٽ پنهنجا ڪتاب استعمال ڪن ٿا)
+msg_no_local_server_yet_choose	اڃا ڪو مقامي سرور ناهي — «Server» چونڊيو
+msg_no_menu_item_named	«{name}» نالي ڪا مينيو شيءِ ناهي
+msg_no_store_path_to_save	پرنٽر محفوظ ڪرڻ لاءِ ڪو اسٽوريج رستو ناهي
+msg_no_such_uncleared_movement	اهڙي ڪا غير صاف ٿيل منتقلي ناهي
+msg_not_a_picker_row	هي چونڊ لسٽ جي قطار ناهي
+msg_not_a_unit_row	هي يونٽ جي قطار ناهي
+msg_not_allowed	اجازت ناهي
+msg_not_allowed_for_your_role	توهان جي ڪردار لاءِ اجازت ناهي
+msg_not_allowed_to_change_whatsapp	WhatsApp رضامندي بدلائڻ جي اجازت ناهي
+msg_not_allowed_to_change_whatsapp_2	WhatsApp سيٽنگون بدلائڻ جي اجازت ناهي
+msg_not_allowed_to_send_whatsapp	WhatsApp تي بل موڪلڻ جي اجازت ناهي
+msg_not_allowed_to_test_whatsapp	WhatsApp جانچڻ جي اجازت ناهي
+msg_not_base64	هي base64 ناهي
+msg_nothing_called_in_stock	اسٽاڪ ۾ «{item}» نالي ڪا شيءِ ناهي
+msg_nothing_to_attach	ڳنڍڻ لاءِ ڪجهه ناهي
+msg_os_document_needs_a_system	«او ايس دستاويز» لاءِ سسٽم ڇپائي قطار گهرجي — هي سڌي ڊوائيس آهي. ESC/POS چونڊيو، يا نالي واري قطار استعمال ڪريو.
+msg_only_owner_can_add_branches	رڳو «مالڪ» شاخون شامل ڪري سگهي ٿو
+msg_only_owner_can_change_in	رڳو «مالڪ» ايپ ۾ برانڊ بدلائي سگهي ٿو
+msg_only_owner_can_export_a	رڳو «مالڪ» شاخ جو ڏينهن برآمد ڪري سگهي ٿو
+msg_only_owner_can_import_a	رڳو «مالڪ» شاخ جو ڏينهن درآمد ڪري سگهي ٿو
+msg_only_owner_can_see_the	رڳو «مالڪ» رول-اپ ڏسي سگهي ٿو
+msg_only_owner_can_switch_branch	رڳو «مالڪ» شاخ بدلائي سگهي ٿو
+msg_opening_csv_picker	CSV چونڊيندڙ کلي رهيو آهي…
+msg_opening_cash_cannot_be_negative	شروعاتي نقد صفر کان گهٽ نٿي ٿي سگهي
+msg_opening_cloud_shop	ڪلائوڊ دڪان کلي رهيو آهي…
+msg_opening_credit_for	{party} لاءِ شروعاتي ڪريڊٽ
+msg_opening_file_picker	فائل چونڊيندڙ کلي رهيو آهي…
+msg_opening_icon_picker	آئڪن چونڊيندڙ کلي رهيو آهي…
+msg_opening_image_picker	تصوير چونڊيندڙ کلي رهيو آهي…
+msg_opening_logo_picker	لوگو چونڊيندڙ کلي رهيو آهي…
+msg_opening_photo_picker	فوٽو چونڊيندڙ کلي رهيو آهي…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	پهريان هن اضافي ٽل کي دڪان جي ڊوائيس سان ڳنڍيو
+msg_payment_qr_cleared	ادائگي QR هٽايو ويو
+msg_photo_selected	فوٽو چونڊيو ويو: {file}
+msg_pick_a_category_first	پهريان درجو چونڊيو
+msg_pick_a_party_first_parties	پهريان ڌر چونڊيو («ڌريون» ٽيب)
+msg_pick_a_public_template	ڪو عوامي ٽيمپليٽ چونڊيو
+msg_pick_a_staff_member_to	ڪاپي ڪرڻ لاءِ عملي جو ميمبر چونڊيو — «مالڪ» نه
+msg_pick_a_template	ٽيمپليٽ چونڊيو
+msg_pick_who_to_edit_first	پهريان چونڊيو ته ڪنهن کي بدلائڻو آهي — پوءِ «منتخب ڪيل هٽايو»
+msg_picker_cancelled	چونڊ منسوخ ٿي
+msg_preset	اڳواٽ مقرر: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	مقدار پورو انگ هجڻ گهرجي
+msg_quantity_must_be_more_than	مقدار صفر کان وڌيڪ هجڻ گهرجي
+msg_read_image	تصوير پڙهڻ: {e}
+msg_receipt_copied_file_not_saved	رسيد ڪاپي ٿي · فائل محفوظ نه ٿي ({e})
+msg_reorder_level_must_be_a	ٻيهر آرڊر جي سطح پورو انگ هجڻ گهرجي
+msg_restored_from_the_books_before	{backup} مان بحال ٿيو — ان کان اڳ وارا ڪتاب {saved} طور محفوظ آهن
+msg_restoring_backup	بيڪ اپ بحال ٿي رهيو آهي…
+msg_restoring_from_cloud	ڪلائوڊ مان بحال ٿي رهيو آهي…
+msg_roll_up_ready	رول-اپ تيار
+msg_select_an_entry_first	پهريان ڪا داخلا چونڊيو
+msg_server_database_missing	سرور جو ڊيٽابيس نه مليو
+msg_server_not_found	سرور نه مليو
+msg_set_a_upi_id_vpa	سيٽنگون → بل جو فارميٽ ۾ UPI ID (VPA) مقرر ڪريو
+msg_set_amount_must_be_a	مقرر رقم انگ هجڻ گهرجي
+msg_set_up_owner_first_then	پهريان «مالڪ» سيٽ ڪريو، پوءِ «ٽيم» ۾ عملو شامل ڪريو
+msg_sign_in_required	سائن ان ضروري آهي
+msg_sign_in_to_cloud_to	بيڪ اپ ختم ڪرڻ لاءِ ڪلائوڊ ۾ سائن ان ڪريو
+msg_sign_in_to_cloud_to_2	بحال ڪرڻ لاءِ ڪلائوڊ ۾ سائن ان ڪريو
+msg_stamp_cleared	اسٽيمپ هٽايو ويو
+msg_starting_with_this_computer_is	هن ڪمپيوٽر سان گڏ شروع ٿيڻ هتي موجود ناهي
+msg_station_not_found	اسٽيشن نه ملي
+msg_storage_error	اسٽوريج جي غلطي: {e}
+msg_that_booking_is_no_longer	اها بڪنگ هاڻي کليل ناهي
+msg_this_bill_has_no_customer	هن بل تي ڪو گراهڪ ناهي — فون ۽ رضامندي واري ڌر چونڊيو
+msg_this_install_already_has_a	هن انسٽال ۾ اڳ ۾ ئي دڪان جو سرور آهي — سيٽنگون → بيڪ اپ → بيڪ اپ بحال ڪريو استعمال ڪريو.
+msg_type_a_new_pin_a	نئون PIN، نئون پاسورڊ، يا ٻئي لکو
+msg_type_an_area_name_e	علائقي جو نالو لکو (مثال AC)
+msg_type_like_buy_2_thali	هن طرح لکو: Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	جنهن شاخ ڏانهن وڃڻو آهي ان جو نالو لکو
+msg_type_the_uncleared_from_the	لسٽ مان غير صاف ٿيل # لکو
+msg_usb_printer_not_found_plug	USB پرنٽر {vid}:{pid} نه مليو — ان کي لڳايو (OTG/هوسٽ) يا host:9100 استعمال ڪريو
+msg_usb_printer_not_found_plug_2	USB پرنٽر {vid}:{pid} نه مليو — ان کي لڳايو يا host:9100 استعمال ڪريو
+msg_usb_printing_is_not_supported	هن سسٽم تي USB ڇپائي نٿي هلي
+msg_usb_write_failed_for_usb	usb:{key} ڏانهن USB ذريعي موڪلڻ ناڪام — OTG سان لڳايو ۽ USB اجازت ڏيو
+msg_usb_has_no_cups_queue	USB {vid}:{pid} جي ڪا CUPS قطار ناهي — سسٽم سيٽنگون → پرنٽر ۾ پرنٽر شامل ڪريو، يا host:9100 استعمال ڪريو
+msg_unknown_booking_status	بڪنگ جي اڻڄاتل حالت
+msg_unknown_picker_row	چونڊ لسٽ جي اڻڄاتل قطار
+msg_unlock_as_owner_to_change	برانڊ بدلائڻ لاءِ «مالڪ» طور ان لاڪ ڪريو
+msg_whatsapp_cloud_is_not_configured	Server تي WhatsApp Cloud سيٽ ٿيل ناهي
+msg_whatsapp_key_file_is_damaged	WhatsApp جي ڪنجي واري فائل خراب آهي — «ڳانڍاپو ختم ڪريو» ۽ ٻيهر ڳنڍيو
+msg_whatsapp_outcome_unknown_after_upload	اپلوڊ کان پوءِ WhatsApp جو نتيجو اڻڄاتل — ٻيهر ڪوشش کان اڳ آئوٽ باڪس جانچيو ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp جو نتيجو اڻڄاتل — ٻيهر ڪوشش کان اڳ آئوٽ باڪس جانچيو ({m})
+msg_windows_does_not_know_the	Windows «{name}» پرنٽر کي نٿو سڃاڻي
+msg_write_webp	WebP لکڻ: {e}
+msg_you_cannot_change_your_own	توهان پنهنجيون اسڪرينون يا حق بدلائي نٿا سگهو — «مالڪ» کان پڇو
+msg_a_slip_could_not_be	هڪ سلپ ٺاهي يا موڪلي نه سگهياسين (اندروني غلطي) — ان کي ٻيهر ڇاپيو
+msg_bad_bluetooth_address	غلط Bluetooth پتو {mac}
+msg_bad_usb_id	غلط USB id
+msg_bad_usb_id_use_usb	غلط USB id {raw} — usb:VID:PID استعمال ڪريو
+msg_cannot_open_bluetooth_socket_is	Bluetooth ساڪٽ کولي نٿو سگهجي — ڇا BlueZ انسٽال آهي ۽ Bluetooth چالو آهي؟
+msg_cannot_open_usb_printer_windows	USB پرنٽر {vid}:{pid} کولي نٿو سگهجي (Windows error {code})
+msg_cannot_open_for_windows_error	{what} لاءِ {port} کولي نٿو سگهجي (Windows error {code}) — ڇا اهو چالو ۽ پهچ ۾ آهي؟
+msg_cannot_open	{port} کولي نٿو سگهجي: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth پرنٽر {mac} تائين پهچي نٿو سگهجي ({err}) — پهريان سسٽم سيٽنگن ۾ ان کي ڳنڍيو
+msg_content_targets_exist_on_android	content:// منزلون رڳو Android تي هونديون آهن
+msg_content_write_failed	content:// تي لکڻ ناڪام
+msg_decrypt_failed_reconnect_whatsapp_credential	ڊي ڪرپٽ ناڪام — WhatsApp سندون ٻيهر ڳنڍيو
+msg_encrypt_failed	انڪرپٽ ناڪام
+msg_full_patch_missing_books	مڪمل پيچ ۾ ڪتاب ناهن
+msg_held_job_could_not_be	روڪيل ڇپائي {job} ختم نه ٿي سگهي (Windows error {code})؛ پڙهيو: {read}
+msg_last_session_mode_must_be	آخري سيشن جو موڊ سرور يا ڪلائنٽ هجڻ گهرجي
+msg_lp_did_not_start	lp شروع نه ٿيو ({e})
+msg_lpstat_did_not_start	lpstat شروع نه ٿيو ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key ناهي
+msg_no_bluetooth_com_port_for	{mac} لاءِ ڪو Bluetooth COM پورٽ ناهي — پرنٽر ڳنڍيو ۽ سيريل پورٽ چالو ڪريو
+msg_no_bluetooth_serial_device_for	{mac} لاءِ ڪا Bluetooth سيريل ڊوائيس ناهي — سسٽم سيٽنگن ۾ پرنٽر ڳنڍيو
+msg_no_printing_system_cups_add	ڪو ڇپائي سسٽم (CUPS) ناهي — سيٽنگون → پرنٽر ۾ باورچي خاني جو پرنٽر host:9100 طور شامل ڪريو
+msg_pick_a_real_printer	اصلي پرنٽر چونڊيو
+msg_pick_the_kitchen_printer_by	باورچي خاني جو پرنٽر نالي سان چونڊيو، يا سيٽنگون → پرنٽر ۾ نيٽ ورڪ پتو (host:9100) استعمال ڪريو
+msg_print_worker_failed_to_start	ڇپائي سروس شروع نه ٿي ({e})
+msg_print_worker_stopped_restart_the	ڇپائي سروس بند ٿي وئي — ايپ ٻيهر شروع ڪريو، پوءِ ٻيهر ڪوشش ڪريو
+msg_printing_is_not_supported_on	هن سسٽم تي ڇپائي نٿي هلي
+msg_secret_blob_too_short	ڳجهو ڊيٽا تمام ننڍو آهي
+msg_the_driver_of_did_not	«{name}» جي ڊرائيور پنهنجون سيٽنگون نه ڏنيون
+msg_the_driver_of_did_not_2	«{name}» جو ڊرائيور نه کليو
+msg_the_driver_of_does_not	«{name}» جو ڊرائيور نٿو ٻڌائي ته ڪهڙو ڪاغذ مقرر آهي
+msg_the_driver_of_does_not_2	{queue} جو ڊرائيور نٿو ٻڌائي ته ڪهڙو ڪاغذ مقرر آهي
+msg_the_driver_of_lists_no	{queue} جو ڊرائيور ڪاغذ جي ڪا به ماپ نٿو ڏيکاري
+msg_the_job_could_not_be	ڇپائي روڪي نه سگهياسين (Windows error {code})
+msg_the_job_s_size_could	ڇپائيءَ جي ماپ پڙهي نه سگهياسين (Windows error {code})
+msg_the_paper_is_chosen_in	ڪاغذ سسٽم جي ڇپائي ونڊو ۾ چونڊيو ويندو آهي
+msg_the_paper_sizes_of_could	{queue} جون ڪاغذ ماپون پڙهي نه سگهياسين ({e})
+msg_the_slip_could_not_be	سلپ ٺاهي نه سگهياسين
+msg_the_spooled_job_could_not	قطار واري ڇپائي پڙهي نه سگهياسين (Windows error {code})؛ ماپ {size}
+msg_thermal_bytes_need_network_bluetooth	ٿرمل بائيٽن لاءِ نيٽ ورڪ، Bluetooth، USB، يا نالي واري قطار گهرجي — Android ڇپائي «او ايس دستاويز» لاءِ آهي
+msg_this_computer_has_no_default	هن ڪمپيوٽر ۾ ڪو ڊفالٽ پرنٽر ناهي
+msg_this_computer_has_no_printing	هن ڪمپيوٽر ۾ ڇپائي سسٽم (CUPS) ناهي — ان بدران سلپ کولي وئي
+msg_ws_closed	ws بند ٿيو
+msg_ws_handshake_closed	ws هينڊ شيڪ بند ٿيو
+msg_ws_handshake_too_large	ws هينڊ شيڪ تمام وڏو آهي
+msg_ws_send_failed	ws تي موڪلڻ ناڪام
+msg_ws_silent	ws خاموش آهي
+msg_ws_upgrade_refused	ws اپ گريڊ رد ٿيو: {why}
+msg_is_not_a_printer_address	{addr} پرنٽر جو پتو ناهي
+msg_for_kitchen_tickets_prefer_a	{detail} — باورچي خاني جي سلپن لاءِ سيٽنگون → پرنٽر ۾ نيٽ ورڪ پتو (host:9100) بهتر آهي
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} لاءِ CUPS raw قطار گهرجي، يا host:9100 استعمال ڪريو
+msg_set_your_price_then_add	{name} — پنهنجي قيمت مقرر ڪريو، پوءِ «شيءَ شامل ڪريو»
+msg_did_not_take_the_whole	{what} پوري سلپ قبول نه ڪئي
+msg_empty_file	خالي فائل
+msg_unknown_guest_list	اڻڄاتل مهمانن جي لسٽ “{other}”
+msg_party_not_found	پارٽي نه ملي
+msg_unknown_menu_template	اڻڄاتل مينيو ٽيمپليٽ “{template_id}”
+msg_csv_must_be_utf_8	CSV لازمي طور UTF-8 متن هجڻ گهرجي
+msg_unknown_bank_movement	اڻڄاتل بينڪ لين دين
+msg_branch_not_found	شاخ نه ملي
+msg_only_owner_or_admin_can	تاريخ صرف مالڪ يا ايڊمن صاف ڪري سگهي ٿو
+msg_that_item_is_no_longer	اها شيءِ هاڻي «شيون» ۾ ناهي
+msg_private_code_must_be_digits	ذاتي ڪوڊ {PRIVATE_CODE_LEN} انگن جو هجڻ گهرجي
+msg_private_code_must_be_digits_2	ذاتي ڪوڊ ۾ صرف انگ هجڻ گهرجن
+msg_unsupported_catalogue_index_schema_want	ڪيٽلاگ انڊيڪس جو اسڪيما {n} سهائتا ٿيل ناهي (گهربل {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	ڪيٽلاگ مينيفيسٽ جو اسڪيما {n} سهائتا ٿيل ناهي (گهربل {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	ڪيٽلاگ مينيفيسٽ ۾ id ناهي
+msg_catalogue_manifest_missing_title	ڪيٽلاگ مينيفيسٽ ۾ عنوان ناهي
+msg_template_id_required	ٽيمپليٽ id گهربل آهي
+msg_unsafe_catalogue_path	ڪيٽلاگ جو غير محفوظ رستو “{rel}”
+msg_download_state	ڊائون لوڊ جي حالت: {e}
+msg_checksum_mismatch	چيڪ سم نٿو ملي: {rel}
+msg_unsupported_items_index_schema_want	شين جي انڊيڪس جو اسڪيما {n} سهائتا ٿيل ناهي (گهربل {SCHEMA_V1})
+msg_shelf_packs_are_public_only	شيلف پيڪ صرف عوامي آهن
+msg_stub_template	عارضي ٽيمپليٽ: {e}
+msg_catalogue_manifest_missing_template	ڪيٽلاگ مينيفيسٽ ۾ ٽيمپليٽ ناهي
+msg_template_checksum_mismatch	ٽيمپليٽ جو چيڪ سم نٿو ملي
+msg_no_template_json_in	{path} ۾ template.json ناهي
+msg_currency_scale_overflow	ڪرنسي جي ڊيسيمل اسڪيل حد کان وڌي وئي
+msg_amount_overflow	رقم حد کان وڌي وئي
+msg_money_overflow	پئسن جي قيمت حد کان وڌي وئي
+msg_bad_modifier_price_for	“{name}” لاءِ اضافي شيءِ جي قيمت غلط آهي
+msg_modifier_price_cannot_be_negative	اضافي شيءِ جي قيمت منفي نٿي ٿي سگهي
+msg_option_group_needs_a_name	آپشن گروپ کي نالو گهرجي (مثال طور سائز*: ننڍو=199 يا ٽاپنگ+3: …)
+msg_bad_max_after_in_use	“{raw}” ۾ + کان پوءِ وڌ ۾ وڌ غلط آهي — ٽاپنگ+3: استعمال ڪريو
+msg_add_on_max_is_at	اضافي شين جي وڌ ۾ وڌ حد 20 آهي
+msg_bad_schedule_price_in	“{part}” ۾ شيڊول قيمت غلط آهي
+msg_schedule_price_cannot_be_negative	شيڊول قيمت منفي نٿي ٿي سگهي
+msg_schedule_window_needs_a_time	شيڊول ونڊو کي وقت جي حد گهرجي
+msg_schedule_needs_hh_mm_hh	“{part}” ۾ شيڊول کي HH:MM-HH:MM گهرجي
+msg_time_range_needs_hh_mm	وقت جي حد کي HH:MM-HH:MM گهرجي، مليو “{s}”
+msg_bad_time_want_hh_mm	غلط وقت “{s}” (گهربل HH:MM)
+msg_bad_day	غلط ڏينهن “{a}”
+msg_not_a_branch_snapshot	شاخ جو اسنيپ شاٽ ناهي: {e}
+msg_not_a_plain_http_s	سادو http(s) پتو ناهي
+msg_a_development_build_talks_only	ڊولپمينٽ بلڊ صرف هن مشين يا LAN سان ڳالهائي ٿو، {host} سان نه
+msg_a_release_build_talks_to	رليز بلڊ پروڊڪشن سان صرف https ذريعي ڳالهائي ٿو
+msg_a_release_build_never_talks	رليز بلڊ ڪڏهن به مقامي يا LAN پتي ({host}) سان نٿو ڳالهائي
+msg_type_a_range_like_d1	D1-D20 جهڙي حد ٽائپ ڪريو
+msg_quantity_required	مقدار گهربل آهي
+msg_quantity_must_be_a_number	مقدار انگ هجڻ گهرجي
+msg_amount_required	رقم گهربل آهي
+msg_invalid_amount	غلط رقم
+msg_too_many_decimal_places	ڊيسيمل جا انگ تمام گهڻا آهن
+msg_invalid_percent	غلط سيڪڙو
+msg_percent_must_be_between_0	سيڪڙو 0 ۽ 100 جي وچ ۾ هجڻ گهرجي
+msg_this_template_is_for_not	هي ٽيمپليٽ {app} لاءِ آهي، Khaynjo لاءِ نه
+msg_this_template_needs_a_newer	هن ٽيمپليٽ کي نئون Khaynjo گهرجي — پهريان ايپ اپڊيٽ ڪريو
+msg_windows_did_not_allow_it	Windows اجازت نه ڏني (ايڊمن جي درخواست رد ڪئي وئي)
+msg_the_firewall_rule_was_not	فائر وال جو اصول شامل نه ٿيو — هن PC جو ايڊمن اڪائونٽ هلائيندڙ کان پڇو
+msg_no_admin_prompt_on_this	هن ڪمپيوٽر تي ايڊمن درخواست ناهي (pkexec: {e}) — ان جي فائر وال ۾ TCP {DEFAULT_PORT} ۽ UDP {DISCOVERY_PORT} کوليو
+msg_the_firewall_still_blocks_tcp	فائر وال اڃا TCP {DEFAULT_PORT} کي روڪي رهي آهي — فائر وال سيٽنگن ۾ ان کي کوليو
+msg_could_not_free_port_for	هن دڪان لاءِ پورٽ {DEFAULT_PORT} خالي نه ٿي سگهيو — ايپ ٻيهر شروع ڪريو
+msg_shop_lan_is_starting_tap	دڪان جو LAN شروع ٿي رهيو آهي — ٻيهر «اضافي ڪيش ڪائونٽر جي اجازت ڏيو» تي ٽيپ ڪريو
+msg_port_is_busy_close_the	پورٽ {DEFAULT_PORT} مصروف آهي — هن ڪمپيوٽر تي ٻي دڪان ايپ بند ڪريو، پوءِ ٻيهر «اضافي ڪيش ڪائونٽر جي اجازت ڏيو» ({e})
+msg_every_sent_dish_is_skipped	هر موڪليل ڊش ڇڏي وئي آهي — جيڪي ٻيهر ڇپائڻيون آهن انهن تي «ڇپائي ۾» ٽيپ ڪريو
+msg_missing_kot_id_send_a	KOT id ناهي — پهريان KOT موڪليو، پوءِ ٻيهر ڇپايو
+msg_kot_has_no_dishes_to	KOT {kot_no} ۾ ڇپائڻ لاءِ ڪا ڊش ناهي
+msg_not_allowed_to_reprint_kitchen	باورچي خاني لاءِ ٻيهر ڇپائڻ جي اجازت ناهي: {name}
+msg_no_cancelled_dishes_on_this	هن آرڊر تي ڪا منسوخ ٿيل ڊش ناهي
+msg_not_allowed_to_print_kitchen	باورچي خاني لاءِ ڇپائڻ جي اجازت ناهي: {name}
+msg_connection_closed_before_the_request	درخواست مڪمل ٿيڻ کان اڳ ڪنيڪشن بند ٿي ويو
+msg_customer_not_found_pick_an	گراهڪ نه مليو — موجود پارٽي چونڊيو
+msg_customer_required	گراهڪ گهربل آهي
+msg_bad_pay_method	غلط ادائگي جو طريقو
+msg_table_not_found_2	ٽيبل نه ملي
+msg_needs_a_customer	{what} کي گراهڪ گهرجي
+msg_multi_tender_sale_must_use	ڪيترن طريقن سان ادائگي واري وڪري ۾ split ادائگي جو طريقو استعمال ٿيڻ گهرجي
+msg_amount_does_not_fit_in	رقم {value} 64-bit پوري انگ ۾ نٿي سمائجي (حد کان وڌيڪ)
+msg_expected_a_whole_number_got	پورو انگ گهربل هو، مليو {value}
+msg_could_not_build_bill_image	بل جي تصوير نه ٺهي سگهي
+msg_these_books_were_written_by	اهي کاتا نئين Khaynjo لکيا آهن (اسڪيما {from}). انهن کي کولڻ لاءِ اهو ورزن انسٽال ڪريو — هي بلڊ صرف اسڪيما {SCHEMA_VERSION} ۽ ان کان پراڻا کولي ٿو. توهان جون فائلون تبديل نه ٿيون.
+msg_could_not_check_the_books	کاتا چيڪ نه ٿي سگهيا: {e}
+msg_these_books_are_damaged_restore	اهي کاتا خراب آهن ({check}). «سيٽنگون → بيڪ اپ» مان بيڪ اپ بحال ڪريو (يا ڪا سٺي .sqlite3 بيڪ اپ فولڊر ۾ ڪاپي ڪريو). فائل اپگريڊ نه ڪئي وئي.
+msg_owner_pin_is_already_set	مالڪ جو PIN اڳ ۾ ئي مقرر آهي
+msg_pin_must_be_4_12	PIN 4–12 انگن جو هجڻ گهرجي
+msg_owner_account_missing	مالڪ جو اڪائونٽ ناهي
+msg_no_pin_reset_is_pending	ڪو PIN ري سيٽ التوا ۾ ناهي
+msg_choose_a_pin_other_than	0000 کان سواءِ ٻيو PIN چونڊيو
+msg_pairing_code_missing	جوڙڻ جو ڪوڊ ناهي
+msg_server_address_required	سرور جو پتو گهربل آهي
+msg_server_id_missing	سرور id ناهي
+msg_opening_credit_is_only_during	شروعاتي ڪريڊٽ صرف سيٽ اپ دوران ٿي سگهي ٿو
+msg_only_the_owner_can_seed	شروعاتي ڪريڊٽ صرف مالڪ داخل ڪري سگهي ٿو
+msg_opening_balance_must_be_0	شروعاتي بيلنس > 0 هجڻ گهرجي
+msg_table_name_required	ٽيبل جو نالو گهربل آهي
+msg_a_table_named_already_exists	{name} نالي ٽيبل اڳ ۾ ئي موجود آهي
+msg_this_table_has_an_open	هن ٽيبل تي کليل آرڊر آهي — پهريان بل ڪريو، منتقل ڪريو يا ٽيبل خالي ڪريو
+msg_product_not_found	پراڊڪٽ نه مليو
+msg_no_printer_for_that_place	ان جاءِ لاءِ ڪو پرنٽر ناهي — دڪان جي ڊوائيس تي هڪ مقرر ڪريو
+msg_kitchen_no_station_does_not	باورچي خانو (بنا اسٽيشن) نٿو ڇپائي
+msg_enter_at_least_one_payment	گهٽ ۾ گهٽ هڪ ادائگي جي رقم داخل ڪريو
+msg_do_not_nest_mixed_pay	ملايل ادائگي کي ٻي اندر نه رکو
+msg_use_cash_upi_card_and	«نقد»، «UPI»، «ڪارڊ» ۽/يا «ڪريڊٽ» استعمال ڪريو
+msg_each_tender_can_appear_only	هر ادائگي جو طريقو صرف هڪ ڀيرو اچي سگهي ٿو
+msg_pick_a_customer_for_the	«ڪريڊٽ» واري حصي لاءِ گراهڪ چونڊيو
+msg_payment_parts_must_equal_bill	ادائگي جا حصا ({sum}) بل ({charged}) جي برابر هجڻ گهرجن
+msg_a_0_bill_needs_one	₹0 جي بل کي ₹0 تي هڪ ادائگي جو طريقو گهرجي
+msg_each_payment_amount_must_be	هر ادائگي جي رقم > 0 هجڻ گهرجي
+msg_expense_must_be_0	خرچ > 0 هجڻ گهرجي
+msg_not_allowed_to_log_expenses	خرچ درج ڪرڻ جي اجازت ناهي
+msg_say_how_the_expense_was	ٻڌايو ته خرچ ڪيئن ادا ٿيو
+msg_payment_parts_must_equal_the	ادائگي جا حصا ({sum}) خرچ ({amount_paise}) جي برابر هجڻ گهرجن
+msg_each_part_must_be_0	هر حصو > 0 هجڻ گهرجي، نقد، بينڪ، UPI/rail يا ڪارڊ سان ادا ٿيل
+msg_amount_must_be_0	رقم > 0 هجڻ گهرجي
+msg_not_allowed_to_post_bank	بينڪ لين دين درج ڪرڻ جي اجازت ناهي
+msg_bank_movement_not_found	بينڪ لين دين نه مليو
+msg_unknown_language	اڻڄاتل ٻولي
+msg_unknown_country_code	اڻڄاتل ملڪ ڪوڊ “{code}”
+msg_tax_rate_name_required	ٽيڪس جي شرح جو نالو گهربل آهي
+msg_tax_rate_must_be_between	ٽيڪس جي شرح 0% ۽ 100% جي وچ ۾ هجڻ گهرجي
+msg_tax_rate_not_found	ٽيڪس جي شرح نه ملي
+msg_no_tax_rate_named_type	“{typed}” نالي ڪا ٽيڪس شرح ناهي — نالو يا سيڪڙو ٽائپ ڪريو
+msg_tax_must_be_between_0	ٽيڪس % 0 ۽ 100 جي وچ ۾ هجڻ گهرجي
+msg_only_the_owner_can_change	اضافي ڪيش ڪائونٽر صرف مالڪ بدلائي سگهي ٿو
+msg_only_the_owner_can_change_2	صفر قيمت وارا وڪرا صرف مالڪ بدلائي سگهي ٿو
+msg_period_must_be_1_90	مدت 1–90 ڏينهن هجڻ گهرجي
+msg_show_between_1_and_100	1 کان 100 تائين شيون ڏيکاريو
+msg_use_jpg_jpeg_png_or	jpg، jpeg، png يا webp استعمال ڪريو (WebP طور محفوظ ٿيندي)
+msg_business_name_required	ڪاروبار جو نالو گهربل آهي
+msg_active_branch_missing	فعال شاخ ناهي
+msg_branch_name_required	شاخ جو نالو گهربل آهي
+msg_branch_name_already_used	شاخ جو نالو اڳ ۾ ئي استعمال ٿيل آهي
+msg_category_not_found	ڪيٽيگري نه ملي
+msg_category_name_required	ڪيٽيگري جو نالو گهربل آهي
+msg_station_name_required	اسٽيشن جو نالو گهربل آهي
+msg_a_kitchen_station_named_already	{name} نالي باورچي خاني جي اسٽيشن اڳ ۾ ئي موجود آهي
+msg_station_required	اسٽيشن گهربل آهي
+msg_stock_change_must_not_be	اسٽاڪ جي تبديلي صفر نه هجڻ گهرجي
+msg_not_enough_stock_for_on	{item} لاءِ ڪافي اسٽاڪ ناهي: هٿ ۾ {on_hand}
+msg_purchase_needs_at_least_one	خريداري ۾ گهٽ ۾ گهٽ هڪ شيءِ گهرجي
+msg_on_account_purchase_needs_a	اُڌار خريداري کي سپلائر پارٽي گهرجي
+msg_supplier_party_not_found	سپلائر پارٽي نه ملي
+msg_purchase_quantity_must_be_0	خريداري جو مقدار > 0 هجڻ گهرجي
+msg_unit_cost_cannot_be_negative	في يونٽ قيمت منفي نٿي ٿي سگهي
+msg_product_not_found_2	پراڊڪٽ نه مليو: {product_id}
+msg_type_delete_cloud_to_wipe	ڪلائوڊ بيڪ اپ به ڊليٽ ڪرڻ لاءِ DELETE CLOUD ٽائپ ڪريو
+msg_snapshot_has_no_branch_id	اسنيپ شاٽ ۾ شاخ id ناهي
+msg_that_snapshot_is_from_this	اهو اسنيپ شاٽ هن ڊوائيس جي پنهنجي شاخ جو آهي
+msg_type_the_variants_e_g	قسم ٽائپ ڪريو، مثال طور اڌ=120، مڪمل=200
+msg_note_text_required	نوٽ جو متن گهربل آهي
+msg_use_jpg_jpeg_png_or_2	jpg، jpeg، png يا webp استعمال ڪريو
+msg_use_pdf_or_txt	pdf يا txt استعمال ڪريو
+msg_unknown_attachment_entity	اڻڄاتل منسلڪ شيءِ
+msg_no_file_on_this_attachment	هن منسلڪ ۾ ڪا فائل ناهي
+msg_credit_limit_exceeded_outstanding_limit	ڪريڊٽ حد کان وڌي وئي: بقايا {owed} / حد {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} لاءِ ڪافي اسٽاڪ ناهي: هٿ ۾ {on_hand}، بل تي {qty}
+msg_voucher_balance_changed_clear_redeem	واؤچر جو بيلنس بدلجي ويو — ريڊيم صاف ڪري ٻيهر ڪوشش ڪريو
+msg_split_parts_must_equal_bill	ورهايل حصا ({sum}) بل ({total_paise}) جي برابر هجڻ گهرجن
+msg_amend_reason_required	ترميم جو سبب گهربل آهي
+msg_only_completed_sales_can_be	صرف مڪمل ٿيل وڪرن ۾ ترميم ٿي سگهي ٿي
+msg_sale_not_found_or_not	وڪرو نه مليو يا ترميم لائق ناهي
+msg_not_allowed_to_void	منسوخ ڪرڻ جي اجازت ناهي
+msg_void_reason_required	منسوخي جو سبب گهربل آهي
+msg_sale_not_found_or_already	وڪرو نه مليو يا اڳ ۾ ئي منسوخ ٿيل آهي
+msg_not_allowed_to_undo	واپس ڪرڻ جي اجازت ناهي
+msg_sale_already_voided	وڪرو اڳ ۾ ئي منسوخ ٿيل آهي
+msg_too_late_to_undo_void	واپس ڪرڻ ۾ دير ٿي وئي — ان بدران وڪرو «روزنامچو» مان منسوخ ڪريو
+msg_only_the_seller_can_undo	هي وڪرو صرف وڪڻندڙ واپس ڪري سگهي ٿو
+msg_not_allowed_to_refund	رقم واپس ڪرڻ جي اجازت ناهي
+msg_refund_reason_required	رقم واپسي جو سبب گهربل آهي
+msg_sale_not_found_or_not_2	وڪرو نه مليو يا رقم واپسي لائق ناهي
+msg_only_the_owner_can_forget	جوڙيل ڊوائيس کي صرف مالڪ وساري سگهي ٿو
+msg_only_the_owner_can_change_3	جوڙڻ جو ڪوڊ صرف مالڪ بدلائي سگهي ٿو
+msg_the_two_pins_do_not	ٻئي PIN پاڻ ۾ نٿا ملن
+msg_emergency_pin_must_be_4	ايمرجنسي PIN 4–12 انگن جو هجڻ گهرجي
+msg_choose_a_pin_that_is	اهڙو PIN چونڊيو جيڪو ڪنهن جو به انلاڪ PIN نه هجي (توهان جو به نه)
+msg_choose_a_pin_that_is_2	اهڙو PIN چونڊيو جيڪو ڪنهن جو به لاگ ان پاسورڊ نه هجي
+msg_emergency_server_login_needs_a	ايمرجنسي سرور لاگ ان کي يوزرنيم يا اي ميل گهرجي
+msg_the_two_passwords_do_not	ٻئي پاسورڊ پاڻ ۾ نٿا ملن
+msg_emergency_server_password_must_be	ايمرجنسي سرور پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو هجڻ گهرجي
+msg_choose_a_password_that_is	اهڙو پاسورڊ چونڊيو جيڪو ڪنهن جو به لاگ ان پاسورڊ نه هجي
+msg_choose_a_password_that_is_2	اهڙو پاسورڊ چونڊيو جيڪو ڪنهن جو به انلاڪ PIN نه هجي
+msg_choose_a_username_that_is	اهڙو يوزرنيم چونڊيو جيڪو ڪنهن به عملي جو لاگ ان نه هجي
+msg_choose_a_username_that_is_2	اهڙو يوزرنيم چونڊيو جيڪو توهان جي عام ڪلائوڊ اي ميل نه هجي
+msg_pick_staff_not_owner_for	هن انلاڪ طريقي لاءِ عملو چونڊيو، مالڪ نه
+msg_owner_admin_or_manager_pin	هن کي منظور ڪرڻ لاءِ مالڪ، ايڊمن يا مئنيجر جو PIN گهربل آهي
+msg_that_pin_is_not_an	اهو PIN مالڪ، ايڊمن يا مئنيجر جو PIN ناهي
+msg_could_not_allocate_a_free	ڪو خالي يوزرنيم مقرر نه ٿي سگهيو
+msg_staff_name_required	عملي جو نالو گهربل آهي
+msg_username_required	يوزرنيم گهربل آهي
+msg_username_is_already_used_pick	يوزرنيم “{login_id}” اڳ ۾ ئي استعمال ٿيل آهي — ٻيو چونڊيو
+msg_not_allowed_to_manage_team	ٽيم سنڀالڻ جي اجازت ناهي
+msg_cannot_create_or_assign_owner	هن طريقي سان مالڪ ٺاهي يا مقرر نٿو ڪري سگهجي
+msg_cannot_give_a_job_above	پنهنجي عهدي کان مٿيون عهدو نٿا ڏئي سگهو
+msg_cannot_grant_screens_you_do	اهي اسڪرينون نٿا ڏئي سگهو جيڪي توهان وٽ ناهن
+msg_cannot_grant_rights_you_do	اهي حق نٿا ڏئي سگهو جيڪي توهان وٽ ناهن
+msg_cannot_change_owner_this_way	هن طريقي سان مالڪ بدلائي نٿو سگهجي
+msg_only_the_owner_can_change_4	توهان جي عهدي کان مٿي ڪنهن کي صرف مالڪ بدلائي سگهي ٿو
+msg_staff_not_found	عملي جو ميمبر نه مليو
+msg_cannot_change_owner_permissions_this	هن طريقي سان مالڪ جون اجازتون بدلائي نٿيون سگهجن
+msg_staff_not_found_or_is	عملي جو ميمبر نه مليو يا مالڪ آهي
+msg_cannot_change_owner_login_this	هن طريقي سان مالڪ جو لاگ ان بدلائي نٿو سگهجي
+msg_password_must_be_at_least	پاسورڊ گهٽ ۾ گهٽ 4 اکرن جو هجڻ گهرجي
+msg_only_the_user_can_change	پنهنجو پاسورڊ صرف يوزر پاڻ بدلائي سگهي ٿو
+msg_only_you_can_change_your	پنهنجو PIN صرف توهان بدلائي سگهو ٿا
+msg_only_they_can_change_their	سندن PIN صرف اهي پاڻ بدلائي سگهن ٿا
+msg_cannot_deactivate_yourself	پاڻ کي غير فعال نٿا ڪري سگهو
+msg_table_is_already_in_use	ٽيبل اڳ ۾ ئي استعمال ۾ آهي
+msg_table_is_not_running	ٽيبل کليل ناهي
+msg_this_table_has_an_open_2	هن ٽيبل تي کليل بل آهي — پهريان ادائگي درج ڪريو، پوءِ اها خالي ٿيندي
+msg_not_allowed_for_kitchen	باورچي خاني لاءِ اجازت ناهي
+msg_ticket_already_finished	ٽڪيٽ اڳ ۾ ئي مڪمل آهي
+msg_only_a_finished_ticket_can	صرف مڪمل ٽڪيٽ واپس سڏي سگهجي ٿي
+msg_that_ticket_is_too_old	اها ٽڪيٽ واپس سڏڻ لاءِ تمام پراڻي آهي
+msg_cannot_recall_this_ticket	هيءَ ٽڪيٽ واپس نٿي سڏي سگهجي
+msg_scheme_name_required	اسڪيم جو نالو گهربل آهي
+msg_party_name_required	پارٽي جو نالو گهربل آهي
+msg_has_a_debtor_advance_balance	{name} جو قرضدار/ايڊوانس بيلنس آهي — ڊليٽ ڪرڻ کان اڳ ان کي چڪايو يا رائيٽ آف ڪريو
+msg_has_a_creditor_ap_balance	{name} جو قرض خواهه (AP) بيلنس آهي — ڊليٽ ڪرڻ کان اڳ ان کي ادا ڪريو يا رائيٽ آف ڪريو
+msg_not_allowed_to_collect_credit	ڪريڊٽ وصول ڪرڻ جي اجازت ناهي
+msg_use_cash_upi_rail_or	«نقد»، UPI/rail يا «ڪارڊ» استعمال ڪريو
+msg_only_owner_manager_can_write	ڪريڊٽ صرف مالڪ/مئنيجر رائيٽ آف ڪري سگهي ٿو
+msg_nothing_to_write_off_balance	رائيٽ آف ڪرڻ لاءِ ڪجهه ناهي — بيلنس اڳ ۾ ئي صاف آهي
+msg_write_off_needs_a_reason	رائيٽ آف کي سبب گهرجي
+msg_nothing_payable_for_this_party	هن پارٽي کي ڪجهه به ادا ڪرڻو ناهي
+msg_only_owner_manager_can_write_2	ادائگيون صرف مالڪ/مئنيجر رائيٽ آف ڪري سگهي ٿو
+msg_nothing_to_write_off	رائيٽ آف ڪرڻ لاءِ ڪجهه ناهي
+msg_only_the_owner_can_change_5	چونڊ ۾ ڪهڙا يونٽ نظر اچن، اهو صرف مالڪ بدلائي سگهي ٿو
+msg_unknown_unit	اڻڄاتل يونٽ “{code}”
+msg_unit_code_and_name_required	يونٽ جو ڪوڊ ۽ نالو گهربل آهن
+msg_is_a_currency_not_a	“{code}” ڪرنسي آهي، ماپ جو يونٽ ناهي — پئسا ڪڏهن به وزن يا ڊيگهه وانگر تبديل نٿا ٿين
+msg_need_two_different_unit_codes	ٻه مختلف يونٽ ڪوڊ گهربل آهن
+msg_conversion_factor_must_be_0	تبديلي جو فيڪٽر > 0 هجڻ گهرجي
+msg_unit_does_not_exist_add	يونٽ “{code}” موجود ناهي — پهريان يونٽ شامل ڪريو
+msg_is_a_standard_unit_its	“{from_code}” معياري يونٽ آهي — ان جون تبديليون مقرر ۽ خودڪار آهن. ان بدران ٻيو يونٽ بيان ڪريو (مثال طور 1 ٻورو = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) کي {to_code} ({b}) سان ڳنڍي نٿو سگهجي — ماپ جا مختلف قسم
+msg_that_would_make_a_loop	ان سان چڪر ٺهي پوندو — “{to_code}” اڳ ۾ ئي واپس “{from_code}” ڏانهن وڃي ٿو
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) کي {to_code} ({to_family}) ۾ تبديل نٿو ڪري سگهجي — ماپ جا مختلف قسم
+msg_converted_quantity_is_too_large	تبديل ٿيل مقدار تمام وڏو آهي
+msg_could_not_write_the_backup	بيڪ اپ {path} ۾ لکي نه سگهيو: {e}
+msg_could_not_copy_the_backup	بيڪ اپ {path} ۾ ڪاپي نه ٿي سگهيو: {e}
+msg_no_backup_at	{path} تي ڪو بيڪ اپ ناهي
+msg_could_not_restore_the_books	بحال نه ٿي سگهيو — کاتا مصروف هئا؛ ٻيهر ڪوشش ڪريو
+msg_not_enough_stock_for_on_3	{name} لاءِ ڪافي اسٽاڪ ناهي: هٿ ۾ {on_hand}، ترميم کي {qty} گهرجي
+msg_is_damaged_pick_another_backup	{file} خراب آهي ({check}) — ٻيو بيڪ اپ چونڊيو
+msg_is_another_app_s_backup	{file} ڪنهن ٻي ايپ جو بيڪ اپ آهي، انهن کاتن جو نه
+msg_was_made_by_a_newer	{file} نئين Khaynjo ٺاهيو (اسڪيما {n})؛ هي بلڊ اسڪيما {SCHEMA_VERSION} تائين کولي ٿو
+msg_bad_counter_draft	ڪائونٽر ڊرافٽ غلط آهي: {e}
+msg_no_open_counter_draft_with	ان id سان ڪو کليل ڪائونٽر ڊرافٽ ناهي
+msg_nothing_to_park_add_items	پاسي رکڻ لاءِ ڪجهه ناهي — ڪارٽ ۾ شيون شامل ڪريو
+msg_that_counter_draft_is_no	اهو ڪائونٽر ڊرافٽ هاڻي کليل ناهي
+msg_waitlist_entry_not_found_or	انتظار لسٽ جي داخلا نه ملي يا اڳ ۾ ئي ويهاريل آهي
+msg_waitlist_entry_not_found	انتظار لسٽ جي داخلا نه ملي
+msg_only_unsent_lines_can_change	صرف نه موڪليل لائينون باورچي خانو بدلائي سگهن ٿيون
+msg_no_open_order_on_that	ان ٽيبل تي ڪو کليل آرڊر ناهي
+msg_no_open_bill	ڪو کليل بل ناهي
+msg_need_at_least_as_many	برابر ورهائڻ لاءِ گهٽ ۾ گهٽ مهمانن جيتريون شيون گهرجن
+msg_assign_seat_numbers_on_at	پهريان گهٽ ۾ گهٽ شين جي ٻن گروپن تي سيٽ نمبر مقرر ڪريو
+msg_no_items_in_that_category	ان ڪيٽيگري ۾ ڪي شيون ناهن
+msg_price_cannot_be_negative	قيمت منفي نٿي ٿي سگهي
+msg_give_a_percent_or_a	سيڪڙو يا مقرر رقم ڏيو
+msg_top_up_must_be_positive	ٽاپ اپ مثبت هجڻ گهرجي
+msg_spend_must_be_positive	خرچ مثبت هجڻ گهرجي
+msg_wallet_has_only	والٽ ۾ صرف {amount} آهي
+msg_voucher_code_required	واؤچر ڪوڊ گهربل آهي
+msg_voucher_amount_must_be_positive	واؤچر جي رقم مثبت هجڻ گهرجي
+msg_voucher_not_found	واؤچر نه مليو
+msg_wrong_pin	غلط PIN
+msg_is_already_clocked_in	{name} جي حاضري اڳ ۾ ئي لڳل آهي
+msg_is_not_clocked_in	{name} جي حاضري لڳل ناهي
+msg_add_at_least_one_line	گهٽ ۾ گهٽ هڪ لائين شامل ڪريو
+msg_purchase_order_not_found	خريداري آرڊر نه مليو
+msg_po_already_received_or_cancelled	خريداري آرڊر اڳ ۾ ئي وصول يا منسوخ ٿيل آهي
+msg_unknown_product	اڻڄاتل پراڊڪٽ {pid}
+msg_no_lines_to_transfer	منتقل ڪرڻ لاءِ ڪا لائين ناهي
+msg_bad_transfer_file	منتقلي فائل غلط آهي: {e}
+msg_bad_aggregator_file	ايگريگيٽر فائل غلط آهي: {e}
+msg_at_most_dishes_at_a	هڪ ڀيري وڌ ۾ وڌ {GUEST_ORDER_MAX_ITEMS} ڊشون
+msg_no_owner_on_books	کاتن ۾ ڪو مالڪ ناهي
+msg_that_dish_is_not_on	اها ڊش مهمانن جي مينيو ۾ ناهي — ڪجهه به شامل نه ٿيو
+msg_type_a_message_first	پهريان پيغام ٽائپ ڪريو
+msg_channel_must_be_sms_or	چينل sms يا whatsapp هجڻ گهرجي
+msg_is_not_a_quantity	“{value}” مقدار ناهي
+msg_must_be_more_than_0	“{value}” 0 کان وڌيڪ هجڻ گهرجي
+msg_write_as_item_quantity_e	“{part}” کي شيءِ=مقدار طور لکو، مثال طور چانور=0.2
+msg_reorder_level_can_t_be	ٻيهر آرڊر جي سطح منفي نٿي ٿي سگهي
+msg_missing_kot_id	KOT id ناهي
+msg_unknown_kot	اڻڄاتل KOT: {id}
+msg_use_numbers_like_1_to	1 کان 20 جهڙا انگ استعمال ڪريو
+msg_add_at_most_200_tables	هڪ ڀيري وڌ ۾ وڌ 200 ٽيبلون شامل ڪريو
+msg_stock_move_missing_id	stock.move: id ناهي
+msg_stock_ran_out_while_charging	{product_id} جو بل ٺاهيندي اسٽاڪ ختم ٿي ويو
+msg_read	{path} پڙهڻ: {e}
+msg_write	{path} لکڻ: {e}
+msg_only_the_owner_can_export	دڪان کي ٽيمپليٽ طور صرف مالڪ ايڪسپورٽ ڪري سگهي ٿو
+msg_is_not_empty	{path} خالي ناهي
+msg_scheme_names_an_item_that	اسڪيم {scheme} ۾ اهڙي شيءِ آهي جيڪا هاڻي مينيو ۾ ناهي
+msg_no_usable_template_json_in	{path} ۾ ڪم لائق template.json ناهي: {e}
+msg_tax_rate_must_be_between_2	ٽيڪس شرح {name}: 0% ۽ 100% جي وچ ۾ هجڻ گهرجي
+msg_recipe_names_not_in_this	{dish}: ترڪيب ۾ {item} آهي — جيڪو هن ٽيمپليٽ ۾ ناهي
+msg_scheme_no_item_named	اسڪيم {scheme}: {name} نالي ڪا شيءِ ناهي
+msg_shop_logo	دڪان جو لوگو: {e}
+msg_unknown_staff_role	عملي جو اڻڄاتل ڪردار “{role}”
+msg_unknown_kot_slip_in_shop	shop_defaults.json ۾ اڻڄاتل kot_slip “{other}”
+msg_write_thumb	ننڍي تصوير لکڻ: {e}
+msg_type_the_amount_first	پهريان رقم ٽائپ ڪريو
+msg_only_one_way_can_be	صرف هڪ طريقو خالي ڇڏي سگهجي ٿو (اهو باقي رقم وٺي ٿو)
+msg_each_way_needs_an_amount	هر طريقي کي صفر کان وڌيڪ رقم گهرجي
+msg_the_other_ways_already_cover	ٻيا طريقا اڳ ۾ ئي رقم پوري ڪن ٿا — خالي وارو هٽايو
+msg_the_ways_add_up_to	طريقن جو جوڙ {:.2} آهي، {:.2} نه
 msg_no_table_named	“{name}” نالي جي ڪا ٽيبل ناهي
 msg_cancelled_no_slip	{item} منسوخ — «باورچی خانو» اسڪرين تي ڏسبو؛ KOT آٽو پرنٽ بند آهي، تنهنڪري منسوخي سلپ نه ڇپبي
 msg_cancelled_slip	{item} منسوخ — ڪچن کي منسوخي سلپ ملندي
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	آرڊر هاڻي «بل» تي آهي؛ ٻيهر ڇاپ
 msg_no_bill_printer	بل پرنٽ نه ٿيو — بل جو ڪو پرنٽر ناهي. سيٽنگون → بل ۽ KOT فارميٽ → بل → بل لاءِ پرنٽر
 dc_bills	{n} بل
 dc_one_bill	1 بل
+rp_today_by_close	اڄ (ڏينهن جي اختتام موجب)
+rp_today_by_midnight	اڄ (اڌ رات تائين)
+rp_outstanding_pack	بقايا / ڊيبٽ–ڪريڊٽ
+rp_debit_credit	ڊيبٽ / ڪريڊٽ (ڌرين جا کاتا)
+rp_party_aging	ڌرين جو بقايا (عمر)
+rp_whom_we_owe	اسان ڪنهن جا قرضدار آهيون (ادائگيون)
+rp_party_net	ڌر جي خالص پوزيشن
+rp_balance_sheet_title	{venue} — بيلنس شيٽ (ڪاروباري)
+rp_assets	اثاثا
+rp_liabilities	ذميواريون
+rp_recent_bank	تازو بئنڪ / نقد ڪتاب
+rp_period_books	عرصي جا ڪتاب {from} → {to}
+rp_dr_row	ڊيبٽ {party} · {amount}
+rp_cr_row	ڪريڊٽ {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} ڏينهن · هلندڙ
+rp_aging_due	{party} · {amount} · {n} ڏينهن · واجب
+rp_aging_overdue	{party} · {amount} · {n} ڏينهن · دير سان
+rp_aging_advance	{party} · {amount} · ايڊوانس
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} ڏينهن · هلندڙ
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} ڏينهن · واجب
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} ڏينهن · دير سان
+rp_net_they_owe	{party} · وصولي {ar} · ادائگي {ap} · نيٽ {net} (اهي اسان جا قرضدار)
+rp_net_we_owe	{party} · وصولي {ar} · ادائگي {ap} · نيٽ {net} (اسين انهن جا قرضدار)
+rp_net_squared	{party} · وصولي {ar} · ادائگي {ap} · نيٽ {net} (برابر)
+rp_as_of	{date} تائين
+rp_no_balances	ڪو بيلنس ناهي.
+rp_no_open_balances	ڪو کليل بيلنس ناهي.
+rp_no_open_payables	ڪا کليل ادائگي ناهي.
+rp_no_ar_ap	ڪو وصولي/ادائگي بيلنس ناهي.
+rp_no_bank_posts	اڃا ڪا بئنڪ داخلا ناهي.
+rp_move_till_to_bank	{day} دراز → بئنڪ {amount}
+rp_move_bank_to_till	{day} بئنڪ → دراز {amount}
+rp_move_bank_in	{day} اندر بئنڪ {amount}
+rp_move_bank_out	{day} بئنڪ ٻاهر {amount}
+rp_bills	بل
+rp_items_sold	وڪرو ٿيل شيون
+rp_revenue	آمدني
+rp_cogs	وڪرو ٿيل مال جي قيمت
+rp_gross	مجموعي (آمدني − مال جي قيمت)
+rp_net_after_expenses	نيٽ (مجموعي − خرچ)
+rp_bank_balance_now	هاڻوڪو بئنڪ بيلنس
+rp_they_owe_us	اهي اسان جا قرضدار (ڊيبٽ / وصولي)
+rp_we_owe_them	اسين انهن جا قرضدار (ڪريڊٽ / ادائگي)
+rp_total_debit	ڪل ڊيبٽ (وصولي)
+rp_total_credit	ڪل ڪريڊٽ (ادائگي)
+rp_age_0_7	0–7 ڏينهن
+rp_age_8_30	8–30 ڏينهن
+rp_age_31	31+ ڏينهن
+rp_advances_held	مليل ايڊوانس
+rp_total_we_owe	ڪل جيڪو اسان ڏيڻو آهي
+rp_cash_in_hand	هٿ ۾ نقد (دراز)
+rp_debtors	وصولي وارا (اهي اسان جا قرضدار)
+rp_total_assets	ڪل اثاثا
+rp_creditors	قرض ڏيندڙ (اسين انهن جا قرضدار)
+rp_total_liabilities	ڪل ذميواريون
+rp_net_position	خالص پوزيشن (اثاثا − ذميواريون)

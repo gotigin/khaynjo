@@ -1447,6 +1447,545 @@ msg_table_order_changed	এই টেবুলৰ অৰ্ডাৰ সলন�
 msg_cloud_delete_pending	ক্লাউড বেকআপ এতিয়াও মচা হোৱা নাই ({why})। মচা নোহোৱালৈকে ক্লাউড ছিংক বন্ধ থাকিব; খায়নজোৱে চেষ্টা কৰি থাকিব।
 msg_cloud_sign_in_ended	আপোনাৰ খায়নজো ক্লাউড চাইন ইন শেষ হৈছে, সেয়ে এই দোকানখনৰ বেকআপ হোৱা নাই। আকৌ চাইন ইন কৰক: ছেটিংছ → খায়নজো একাউণ্ট।
 msg_cloud_changes_held	{n}টা সলনিৰ বেকআপ কৰিব পৰা নগ'ল: খায়নজো ক্লাউডে সেইবোৰ সুকীয়াকৈ থৈছে। সেইবোৰ এই ডিভাইচতে থাকিব; নতুন সলনিবোৰৰ বেকআপ আগৰ দৰেই হ'ব।
+msg_cloud_no_plan	এই দোকানখনৰ কোনো লাইভ ক্লাউড পৰিকল্পনা নাই — ক্লাউডত একোৰে বেকআপ হোৱা নাই। টিলটো আগৰ দৰেই চলি থাকিব।
+msg_cloud_plan_ended	এই দোকানখনৰ ক্লাউড পৰিকল্পনা শেষ হৈছে — ক্লাউডত একোৰে বেকআপ হোৱা নাই। টিলটো আগৰ দৰেই চলি থাকিব।
+msg_cloud_support_only	এই দোকানখনৰ পৰিকল্পনা কেৱল সহায়ৰ বাবে — ক্লাউড বেকআপ ইয়াৰ অংশ নহয়।
+msg_cloud_retrieve_only	এই দোকানখনৰ ক্লাউড পৰিকল্পনা শেষ হৈছে। ইয়াৰ ক্লাউড কপি এতিয়াও আনিব পাৰি; নতুন সলনিবোৰৰ বেকআপ হোৱা নাই।
+msg_cloud_caught_up	ক্লাউডৰ সৈতে সম্পূৰ্ণ মিলিছে।
+msg_cloud_sync_in_progress	ছিংক চলি আছে…
+msg_cloud_paused_after_wipe	মচাৰ পিছত ছিংক ৰখোৱা হৈছে — «বেকআপ»ত «পুনৰুদ্ধাৰ কৰক» বা «নতুনকৈ আৰম্ভ কৰক» বাছক।
+msg_cloud_not_backed_up	{n}টা সলনিৰ এতিয়াও বেকআপ হোৱা নাই।
+msg_cloud_waiting_to_apply	ক্লাউডৰ {n}টা সলনি প্ৰয়োগৰ অপেক্ষাত আছে।
+msg_cloud_unsent_and_waiting	ইয়াত {unsent}টা পঠোৱা হোৱা নাই, ক্লাউডৰ পৰা {n}টা প্ৰয়োগৰ অপেক্ষাত।
+msg_cloud_sync_sent_received	ক্লাউড ছিংক: পঠোৱা {n} · পোৱা {total} · {state}
+msg_cloud_plan_live_size	লাইভ ক্লাউড · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	লাইভ ক্লাউড
+msg_cloud_plan_paid_until	এই দোকানখনৰ ক্লাউড পৰিকল্পনা: {plan}, {date} লৈকে পৰিশোধ কৰা হৈছে।
+msg_cloud_plan_open_ended	এই দোকানখনৰ ক্লাউড পৰিকল্পনা: {plan}।
+msg_cloud_plan_in_grace	এই দোকানখনৰ ক্লাউড পৰিকল্পনা {date} তাৰিখে শেষ হৈছে। অলপ সময়লৈ ই এতিয়াও বেকআপ লয়; «ক্লাউড দোকান»ৰ পৰা ইয়াক নবীকৰণ কৰক।
+msg_did_not_finish_a_page	“{name}”-এ এটা পৃষ্ঠা শেষ নকৰিলে
+msg_did_not_finish_the_job	“{name}”-এ কামটো শেষ নকৰিলে
+msg_did_not_start_a_page	“{name}”-এ এটা পৃষ্ঠা আৰম্ভ নকৰিলে
+msg_did_not_take_the_job	“{name}”-এ কামটো গ্ৰহণ নকৰিলে
+msg_did_not_take_the_page	“{name}”-এ পৃষ্ঠাটো গ্ৰহণ নকৰিলে
+msg_took_none_of_the_job	“{printer}”-এ কামটোৰ একো অংশ গ্ৰহণ নকৰিলে
+msg_amount_cannot_be_negative	পৰিমাণ ঋণাত্মক হ'ব নোৱাৰে
+msg_android_printmanager_refused_the_image	Android PrintManager-এ ছবিৰ কামটো অগ্ৰাহ্য কৰিলে
+msg_android_printmanager_refused_the_job	Android PrintManager-এ কামটো অগ্ৰাহ্য কৰিলে
+msg_android_has_no_system_printer	পাকঘৰৰ টিকটৰ বাবে Android-ত ছিষ্টেম প্ৰিণ্টাৰ ড্ৰাইভাৰ নাই — ছেটিংছ → প্ৰিণ্টাৰত এটা নেটৱৰ্ক ঠিকনা (host:9100) ব্যৱহাৰ কৰক
+msg_android_print_service_is_only	Android প্ৰিণ্ট সেৱা কেৱল Android-তহে আছে
+msg_app_template_is_not_offered	এপৰ টেমপ্লেট এতিয়া উপলব্ধ নহয়
+msg_area_order_saved	অঞ্চলৰ ক্ৰম সংৰক্ষণ কৰা হ'ল
+msg_at_most_custom_bill_lines	বিলত সৰ্বাধিক {n}টা নিজা শাৰী
+msg_at_most_custom_kot_lines	KOT-ত সৰ্বাধিক {n}টা নিজা শাৰী
+msg_backup_created	বেকআপ সৃষ্টি কৰা হ'ল
+msg_bluetooth_address_must_be_six	Bluetooth ঠিকনা ছটা বাইটৰ হ'ব লাগিব (পোৱা গ'ল {s}) — bt:AA:BB:CC:DD:EE:FF ব্যৱহাৰ কৰক
+msg_bluetooth_printing_is_not_supported	এই ছিষ্টেমত Bluetooth-ৰে ছপা সমৰ্থিত নহয়
+msg_bluetooth_write_failed_for_pair	{mac}-লৈ Bluetooth লিখা বিফল হ'ল — প্ৰিণ্টাৰটো যোৰ কৰক, আৰু Android-এ “নিকটৱৰ্তী ডিভাইচ”ৰ অনুমতি বিচাৰিলে অনুমতি দি পুনৰ ছপা কৰক
+msg_book_selected_add_opening_items	বহী বাছনি কৰা হ'ল — তলত আৰম্ভণিৰ বস্তু / ধাৰ যোগ কৰক, তাৰ পিছত «হ’ল — বহী খোলক»
+msg_booking_not_found	বুকিং পোৱা নগ'ল
+msg_busy	ব্যস্ত
+msg_cancelled	বাতিল কৰা হ'ল
+msg_cannot_change_owner_setup_this	মালিকৰ ছেটআপ এইদৰে সলনি কৰিব নোৱাৰি
+msg_category_set_to_add_or	শ্ৰেণী {category} কৰা হ'ল — তাত ৰাখিবলৈ বস্তুটো যোগ বা সংৰক্ষণ কৰক
+msg_checking_whatsapp	WhatsApp পৰীক্ষা কৰা হৈছে…
+msg_could_not_read_that_backup	সেই বেকআপটো পঢ়িব পৰা নগ'ল
+msg_could_not_read_that_photo	সেই ফটোখন পঢ়িব পৰা নগ'ল
+msg_could_not_read_the_category	শ্ৰেণীৰ ফটো পঢ়িব পৰা নগ'ল: {e}
+msg_could_not_read_the_file	ফাইলটো পঢ়িব পৰা নগ'ল: {e}
+msg_could_not_read_the_icon	আইকনটো পঢ়িব পৰা নগ'ল: {e}
+msg_could_not_read_the_photo	ফটোখন পঢ়িব পৰা নগ'ল: {e}
+msg_could_not_read_the_picture	ছবিখন পঢ়িব পৰা নগ'ল: {e}
+msg_could_not_remove_they_are	{removed_name}ক আঁতৰাব পৰা নগ'ল — তেওঁ এতিয়াও দলত আছে
+msg_could_not_start_the_copy	কপি কৰা আৰম্ভ কৰিব পৰা নগ'ল
+msg_count_the_drawer_and_type	ড্ৰয়াৰটো গণনা কৰি নগদ ধনৰ পৰিমাণ লিখক
+msg_counted_cash_cannot_be_negative	গণনা কৰা নগদ ধন ঋণাত্মক হ'ব নোৱাৰে
+msg_creating_backup	বেকআপ সৃষ্টি কৰা হৈছে…
+msg_currency	মুদ্ৰা: {code}
+msg_customer_has_no_phone_number	গ্ৰাহকৰ ফোন নম্বৰ নাই
+msg_customer_has_not_consented_to	গ্ৰাহকে WhatsApp বাৰ্তাৰ বাবে সন্মতি দিয়া নাই
+msg_days_must_be_a_number	দিনৰ সংখ্যা এটা নম্বৰ হ'ব লাগিব (1–90)
+msg_decode_image	ছবি ডিকোড: {e}
+msg_deleting_cloud_backup	ক্লাউড বেকআপ মচা হৈছে…
+msg_device_gone	ডিভাইচটো আৰু নাই
+msg_diagnostics_level	ডায়গনষ্টিকৰ স্তৰ: {level}
+msg_diagnostics_not_ready	ডায়গনষ্টিক সাজু নহয়
+msg_downloaded_shelf_is_empty	ডাউনলোড কৰা তাক খালী
+msg_encode_webp	WebP এনক'ড: {e}
+msg_enter_seconds_as_a_number	ছেকেণ্ড এটা নম্বৰ হিচাপে দিয়ক (3–60)
+msg_factor_must_be_a_number	গুণক এটা নম্বৰ হ'ব লাগিব > 0
+msg_finish_owner_pin_setup_before	কৰ্মচাৰী যোগ কৰাৰ আগতে মালিকৰ PIN ছেটআপ সম্পূৰ্ণ কৰক
+msg_gateway_address_or_token_is	গেটৱেৰ ঠিকনা বা টোকেন খালী
+msg_guest_name_required	অতিথিৰ নাম প্ৰয়োজন
+msg_guests_can_t_be_negative	অতিথিৰ সংখ্যা ঋণাত্মক হ'ব নোৱাৰে
+msg_guests_must_be_a_whole	অতিথিৰ সংখ্যা এটা পূৰ্ণ সংখ্যা হ'ব লাগিব
+msg_icon_selected_tap_save_brand	আইকন বাছনি কৰা হ'ল — «ব্ৰেণ্ড সংৰক্ষণ কৰক» টিপক
+msg_importing_the_menu_template_on	দোকানৰ ডিভাইচত মেনু টেমপ্লেট আমদানি কৰা হৈছে…
+msg_items_must_be_a_number	বস্তুৰ সংখ্যা এটা নম্বৰ হ'ব লাগিব (1–100)
+msg_local_wipe_done_cloud_delete	স্থানীয়ভাৱে মচা হ'ল; ক্লাউডত মচিবলৈ ছাইন ইন কৰা ছেছন লাগিব
+msg_login_saved_for	{who}ৰ বাবে লগইন সংৰক্ষণ কৰা হ'ল
+msg_making_backup_copy	বেকআপ কপি বনোৱা হৈছে…
+msg_menu_photos_ready	মেনুৰ ফটো সাজু ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json নাই
+msg_missing_product	সামগ্ৰী নাই
+msg_name_required	নাম প্ৰয়োজন
+msg_new_pairing_code_devices_already	নতুন যোৰ কৰা ক'ড {code} — আগতে যোৰ কৰা ডিভাইচবোৰে কাম কৰি থাকিব
+msg_new_party_form_cleared	নতুন পাৰ্টি — ফৰ্ম খালী কৰা হ'ল
+msg_no_autostart_folder_on_this	এই ছিষ্টেমত অটোষ্টাৰ্ট ফ'ল্ডাৰ নাই
+msg_no_books_open	কোনো বহী খোলা নাই
+msg_no_branch_matches	“{branch}”ৰ সৈতে কোনো শাখা নিমিলে
+msg_no_home_folder_on_this	এই ছিষ্টেমত হোম ফ'ল্ডাৰ নাই
+msg_no_local_server_tests_use	স্থানীয় চাৰ্ভাৰ নাই (পৰীক্ষাবোৰে নিজৰ বহী ব্যৱহাৰ কৰে)
+msg_no_local_server_yet_choose	এতিয়ালৈকে স্থানীয় চাৰ্ভাৰ নাই — «চাৰ্ভাৰ মোড» বাছক
+msg_no_menu_item_named	‘{name}’ নামৰ কোনো মেনু বস্তু নাই
+msg_no_store_path_to_save	প্ৰিণ্টাৰ সংৰক্ষণ কৰিবলৈ কোনো ষ্ট'ৰ পথ নাই
+msg_no_such_uncleared_movement	এনে কোনো অমীমাংসিত লেনদেন নাই
+msg_not_a_picker_row	এইটো বাছনিৰ শাৰী নহয়
+msg_not_a_unit_row	এইটো এককৰ শাৰী নহয়
+msg_not_allowed	অনুমতি নাই
+msg_not_allowed_for_your_role	আপোনাৰ ভূমিকাৰ বাবে অনুমতি নাই
+msg_not_allowed_to_change_whatsapp	WhatsApp সন্মতি সলনি কৰাৰ অনুমতি নাই
+msg_not_allowed_to_change_whatsapp_2	WhatsApp ছেটিংছ সলনি কৰাৰ অনুমতি নাই
+msg_not_allowed_to_send_whatsapp	WhatsApp-ত বিল পঠিওৱাৰ অনুমতি নাই
+msg_not_allowed_to_test_whatsapp	WhatsApp পৰীক্ষা কৰাৰ অনুমতি নাই
+msg_not_base64	base64 নহয়
+msg_nothing_called_in_stock	ষ্টকত “{item}” নামৰ একো নাই
+msg_nothing_to_attach	সংলগ্ন কৰিবলৈ একো নাই
+msg_os_document_needs_a_system	OS নথিৰ বাবে ছিষ্টেমৰ প্ৰিণ্ট কিউ লাগে — এইটো এটা পোনপটীয়া ডিভাইচ। ESC/POS বাছক, বা নাম থকা কিউ ব্যৱহাৰ কৰক।
+msg_only_owner_can_add_branches	কেৱল মালিকেহে শাখা যোগ কৰিব পাৰে
+msg_only_owner_can_change_in	কেৱল মালিকেহে এপৰ ভিতৰৰ ব্ৰেণ্ড সলনি কৰিব পাৰে
+msg_only_owner_can_export_a	কেৱল মালিকেহে শাখাৰ এদিনৰ হিচাপ ৰপ্তানি কৰিব পাৰে
+msg_only_owner_can_import_a	কেৱল মালিকেহে শাখাৰ এদিনৰ হিচাপ আমদানি কৰিব পাৰে
+msg_only_owner_can_see_the	কেৱল মালিকেহে সমষ্টি চাব পাৰে
+msg_only_owner_can_switch_branch	কেৱল মালিকেহে শাখা সলনি কৰিব পাৰে
+msg_opening_csv_picker	CSV বাছনি খোলা হৈছে…
+msg_opening_cash_cannot_be_negative	আৰম্ভণিৰ নগদ ধন ঋণাত্মক হ'ব নোৱাৰে
+msg_opening_cloud_shop	ক্লাউড দোকান খোলা হৈছে…
+msg_opening_credit_for	{party}ৰ বাবে আৰম্ভণিৰ ধাৰ
+msg_opening_file_picker	ফাইল বাছনি খোলা হৈছে…
+msg_opening_icon_picker	আইকন বাছনি খোলা হৈছে…
+msg_opening_image_picker	ছবি বাছনি খোলা হৈছে…
+msg_opening_logo_picker	ল'গ' বাছনি খোলা হৈছে…
+msg_opening_photo_picker	ফটো বাছনি খোলা হৈছে…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	প্ৰথমে এই অতিৰিক্ত টিলটো দোকানৰ ডিভাইচৰ সৈতে যোৰ কৰক
+msg_payment_qr_cleared	পৰিশোধৰ QR আঁতৰোৱা হ'ল
+msg_photo_selected	ফটো বাছনি কৰা হ'ল: {file}
+msg_pick_a_category_first	প্ৰথমে এটা শ্ৰেণী বাছক
+msg_pick_a_party_first_parties	প্ৰথমে এটা পাৰ্টি বাছক («পাৰ্টি» টেব)
+msg_pick_a_public_template	এটা ৰাজহুৱা টেমপ্লেট বাছক
+msg_pick_a_staff_member_to	কপি কৰিবলৈ এজন কৰ্মচাৰী বাছক — মালিক নহয়
+msg_pick_a_template	এটা টেমপ্লেট বাছক
+msg_pick_who_to_edit_first	প্ৰথমে কাক সম্পাদনা কৰিব বাছক — তাৰ পিছত «বাছনি কৰা আঁতৰাওক»
+msg_picker_cancelled	বাছনি বাতিল কৰা হ'ল
+msg_preset	প্ৰিছেট: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	পৰিমাণ এটা পূৰ্ণ সংখ্যা হ'ব লাগিব
+msg_quantity_must_be_more_than	পৰিমাণ শূন্যতকৈ বেছি হ'ব লাগিব
+msg_read_image	ছবি পঢ়া: {e}
+msg_receipt_copied_file_not_saved	ৰচিদ কপি কৰা হ'ল · ফাইল সংৰক্ষণ কৰা নহ'ল ({e})
+msg_reorder_level_must_be_a	পুনৰ অৰ্ডাৰৰ স্তৰ এটা পূৰ্ণ সংখ্যা হ'ব লাগিব
+msg_restored_from_the_books_before	{backup}ৰ পৰা পুনৰুদ্ধাৰ কৰা হ'ল — আগৰ বহী {saved} হিচাপে সংৰক্ষিত
+msg_restoring_backup	বেকআপ পুনৰুদ্ধাৰ কৰা হৈছে…
+msg_restoring_from_cloud	ক্লাউডৰ পৰা পুনৰুদ্ধাৰ কৰা হৈছে…
+msg_roll_up_ready	সমষ্টি সাজু
+msg_select_an_entry_first	প্ৰথমে এটা প্ৰৱিষ্টি বাছক
+msg_server_database_missing	চাৰ্ভাৰৰ ডাটাবেছ নাই
+msg_server_not_found	চাৰ্ভাৰ পোৱা নগ'ল
+msg_set_a_upi_id_vpa	ছেটিংছ → বিলৰ ফৰ্মেটত এটা UPI ID (VPA) দিয়ক
+msg_set_amount_must_be_a	নিৰ্ধাৰিত পৰিমাণ এটা নম্বৰ হ'ব লাগিব
+msg_set_up_owner_first_then	প্ৰথমে মালিক ছেট কৰক, তাৰ পিছত «দল»ত কৰ্মচাৰী যোগ কৰক
+msg_sign_in_required	ছাইন ইন প্ৰয়োজন
+msg_sign_in_to_cloud_to	বেকআপ মচিবলৈ ক্লাউডত ছাইন ইন কৰক
+msg_sign_in_to_cloud_to_2	পুনৰুদ্ধাৰ কৰিবলৈ ক্লাউডত ছাইন ইন কৰক
+msg_stamp_cleared	ষ্টাম্প আঁতৰোৱা হ'ল
+msg_starting_with_this_computer_is	এই কম্পিউটাৰৰ সৈতে আৰম্ভ কৰাটো ইয়াত উপলব্ধ নহয়
+msg_station_not_found	ষ্টেচন পোৱা নগ'ল
+msg_storage_error	ষ্ট'ৰেজ ত্ৰুটি: {e}
+msg_that_booking_is_no_longer	সেই বুকিং আৰু খোলা নাই
+msg_this_bill_has_no_customer	এই বিলত কোনো গ্ৰাহক নাই — ফোন আৰু সন্মতি থকা এটা পাৰ্টি বাছক
+msg_this_install_already_has_a	এই ইনষ্টলত ইতিমধ্যে দোকানৰ চাৰ্ভাৰ আছে — ছেটিংছ → বেকআপ → বেকআপ পুনৰুদ্ধাৰ কৰক ব্যৱহাৰ কৰক।
+msg_type_a_new_pin_a	নতুন PIN, নতুন পাছৱৰ্ড, বা দুয়োটা লিখক
+msg_type_an_area_name_e	এটা অঞ্চলৰ নাম লিখক (যেনে AC)
+msg_type_like_buy_2_thali	এনেদৰে লিখক: Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	যি শাখালৈ যাব তাৰ নাম লিখক
+msg_type_the_uncleared_from_the	তালিকাৰ পৰা অমীমাংসিত লেনদেনৰ # লিখক
+msg_usb_printer_not_found_plug	USB প্ৰিণ্টাৰ {vid}:{pid} পোৱা নগ'ল — সংযোগ কৰক (OTG/host) বা host:9100 ব্যৱহাৰ কৰক
+msg_usb_printer_not_found_plug_2	USB প্ৰিণ্টাৰ {vid}:{pid} পোৱা নগ'ল — সংযোগ কৰক বা host:9100 ব্যৱহাৰ কৰক
+msg_usb_printing_is_not_supported	এই ছিষ্টেমত USB-ৰে ছপা সমৰ্থিত নহয়
+msg_usb_write_failed_for_usb	usb:{key}-লৈ USB লিখা বিফল হ'ল — OTG-ৰে সংযোগ কৰি USB অনুমতি দিয়ক
+msg_usb_has_no_cups_queue	USB {vid}:{pid}ৰ কোনো CUPS কিউ নাই — ছিষ্টেম ছেটিংছ → প্ৰিণ্টাৰত প্ৰিণ্টাৰটো যোগ কৰক, বা host:9100 ব্যৱহাৰ কৰক
+msg_unknown_booking_status	অজ্ঞাত বুকিং স্থিতি
+msg_unknown_picker_row	অজ্ঞাত বাছনিৰ শাৰী
+msg_unlock_as_owner_to_change	ব্ৰেণ্ড সলনি কৰিবলৈ মালিক হিচাপে আনলক কৰক
+msg_whatsapp_cloud_is_not_configured	চাৰ্ভাৰত WhatsApp Cloud কনফিগাৰ কৰা নাই
+msg_whatsapp_key_file_is_damaged	WhatsApp কী ফাইল ক্ষতিগ্ৰস্ত — «সংযোগ বিচ্ছিন্ন কৰক» আৰু পুনৰ সংযোগ কৰক
+msg_whatsapp_outcome_unknown_after_upload	আপলোডৰ পিছত WhatsAppৰ ফলাফল অজ্ঞাত — পুনৰ চেষ্টা কৰাৰ আগতে আউটবক্স চাওক ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsAppৰ ফলাফল অজ্ঞাত — পুনৰ চেষ্টা কৰাৰ আগতে আউটবক্স চাওক ({m})
+msg_windows_does_not_know_the	Windows-এ “{name}” প্ৰিণ্টাৰটো নাজানে
+msg_write_webp	WebP লিখা: {e}
+msg_you_cannot_change_your_own	আপুনি নিজৰ স্ক্ৰীণ বা অধিকাৰ সলনি কৰিব নোৱাৰে — মালিকক সোধক
+msg_a_slip_could_not_be	এখন স্লিপ অংকন বা পঠিয়াব পৰা নগ'ল (ভিতৰুৱা ত্ৰুটি) — পুনৰ ছপা কৰক
+msg_bad_bluetooth_address	ভুল Bluetooth ঠিকনা {mac}
+msg_bad_usb_id	ভুল USB id
+msg_bad_usb_id_use_usb	ভুল USB id {raw} — usb:VID:PID ব্যৱহাৰ কৰক
+msg_cannot_open_bluetooth_socket_is	Bluetooth ছকেট খুলিব নোৱাৰি — BlueZ ইনষ্টল কৰা আছে আৰু Bluetooth অন আছে নে?
+msg_cannot_open_usb_printer_windows	USB প্ৰিণ্টাৰ {vid}:{pid} খুলিব নোৱাৰি (Windows error {code})
+msg_cannot_open_for_windows_error	{what}ৰ বাবে {port} খুলিব নোৱাৰি (Windows error {code}) — এইটো অন আছে আৰু নাগালৰ ভিতৰত আছে নে?
+msg_cannot_open	{port} খুলিব নোৱাৰি: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth প্ৰিণ্টাৰ {mac}ৰ সৈতে সংযোগ হোৱা নাই ({err}) — প্ৰথমে ছিষ্টেম ছেটিংছত যোৰ কৰক
+msg_content_targets_exist_on_android	content:// গন্তব্য কেৱল Android-তহে থাকে
+msg_content_write_failed	content:// লিখা বিফল হ'ল
+msg_decrypt_failed_reconnect_whatsapp_credential	ডিক্ৰিপ্ট বিফল হ'ল — WhatsAppৰ প্ৰমাণপত্ৰ পুনৰ সংযোগ কৰক
+msg_encrypt_failed	এনক্ৰিপ্ট বিফল হ'ল
+msg_full_patch_missing_books	সম্পূৰ্ণ পেচত বহী নাই
+msg_held_job_could_not_be	ধৰি ৰখা কাম {job} মচিব পৰা নগ'ল (Windows error {code}); পঢ়া: {read}
+msg_last_session_mode_must_be	শেষ ছেছনৰ মোড server বা client হ'ব লাগিব
+msg_lp_did_not_start	lp আৰম্ভ নহ'ল ({e})
+msg_lpstat_did_not_start	lpstat আৰম্ভ নহ'ল ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key নাই
+msg_no_bluetooth_com_port_for	{mac}ৰ বাবে কোনো Bluetooth COM প'ৰ্ট নাই — প্ৰিণ্টাৰটো যোৰ কৰি এটা ছিৰিয়েল প'ৰ্ট সক্ৰিয় কৰক
+msg_no_bluetooth_serial_device_for	{mac}ৰ বাবে কোনো Bluetooth ছিৰিয়েল ডিভাইচ নাই — ছিষ্টেম ছেটিংছত প্ৰিণ্টাৰটো যোৰ কৰক
+msg_no_printing_system_cups_add	কোনো ছপা ব্যৱস্থা (CUPS) নাই — ছেটিংছ → প্ৰিণ্টাৰত পাকঘৰৰ প্ৰিণ্টাৰ host:9100 হিচাপে যোগ কৰক
+msg_pick_a_real_printer	এটা প্ৰকৃত প্ৰিণ্টাৰ বাছক
+msg_pick_the_kitchen_printer_by	পাকঘৰৰ প্ৰিণ্টাৰ নামেৰে বাছক, বা ছেটিংছ → প্ৰিণ্টাৰত এটা নেটৱৰ্ক ঠিকনা (host:9100) ব্যৱহাৰ কৰক
+msg_print_worker_failed_to_start	ছপাৰ প্ৰক্ৰিয়া আৰম্ভ হোৱাত বিফল ({e})
+msg_print_worker_stopped_restart_the	ছপাৰ প্ৰক্ৰিয়া বন্ধ হ'ল — এপটো পুনৰ আৰম্ভ কৰি আকৌ চেষ্টা কৰক
+msg_printing_is_not_supported_on	এই ছিষ্টেমত ছপা সমৰ্থিত নহয়
+msg_secret_blob_too_short	গোপন ব্লব অতি চুটি
+msg_the_driver_of_did_not	“{name}”ৰ ড্ৰাইভাৰে ইয়াৰ ছেটিংছ নিদিলে
+msg_the_driver_of_did_not_2	“{name}”ৰ ড্ৰাইভাৰ খোলা নহ'ল
+msg_the_driver_of_does_not	“{name}”ৰ ড্ৰাইভাৰে কোন কাগজ ছেট কৰা আছে নকয়
+msg_the_driver_of_does_not_2	{queue}ৰ ড্ৰাইভাৰে কোন কাগজ ছেট কৰা আছে নকয়
+msg_the_driver_of_lists_no	{queue}ৰ ড্ৰাইভাৰে কোনো কাগজৰ আকাৰ তালিকাভুক্ত নকৰে
+msg_the_job_could_not_be	কামটো ধৰি ৰাখিব পৰা নগ'ল (Windows error {code})
+msg_the_job_s_size_could	কামটোৰ আকাৰ পঢ়িব পৰা নগ'ল (Windows error {code})
+msg_the_paper_is_chosen_in	কাগজ ছিষ্টেমৰ ছপা ডায়েলগত বাছনি কৰা হয়
+msg_the_paper_sizes_of_could	{queue}ৰ কাগজৰ আকাৰ পঢ়িব পৰা নগ'ল ({e})
+msg_the_slip_could_not_be	স্লিপখন অংকন কৰিব পৰা নগ'ল
+msg_the_spooled_job_could_not	কিউত থকা কামটো পঢ়িব পৰা নগ'ল (Windows error {code}); আকাৰ {size}
+msg_thermal_bytes_need_network_bluetooth	থাৰ্মেল বাইটৰ বাবে নেটৱৰ্ক, Bluetooth, USB, বা নাম থকা কিউ লাগে — Android ছপা OS নথিৰ বাবে
+msg_this_computer_has_no_default	এই কম্পিউটাৰত ডিফল্ট প্ৰিণ্টাৰ নাই
+msg_this_computer_has_no_printing	এই কম্পিউটাৰত ছপা ব্যৱস্থা (CUPS) নাই — তাৰ সলনি স্লিপখন খোলা হ'ল
+msg_ws_closed	ws বন্ধ হ'ল
+msg_ws_handshake_closed	ws হেণ্ডশ্বেক বন্ধ হ'ল
+msg_ws_handshake_too_large	ws হেণ্ডশ্বেক অতি ডাঙৰ
+msg_ws_send_failed	ws পঠিওৱা বিফল হ'ল
+msg_ws_silent	ws নিমাত
+msg_ws_upgrade_refused	ws আপগ্ৰেড অগ্ৰাহ্য: {why}
+msg_is_not_a_printer_address	{addr} প্ৰিণ্টাৰৰ ঠিকনা নহয়
+msg_for_kitchen_tickets_prefer_a	{detail} — পাকঘৰৰ টিকটৰ বাবে ছেটিংছ → প্ৰিণ্টাৰত নেটৱৰ্ক ঠিকনা (host:9100) ব্যৱহাৰ কৰাটো ভাল
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid}ৰ বাবে CUPS raw কিউ লাগে বা host:9100 ব্যৱহাৰ কৰক
+msg_set_your_price_then_add	{name} — আপোনাৰ দাম ছেট কৰক, তাৰ পিছত «বস্তু যোগ কৰক»
+msg_did_not_take_the_whole	{what}-এ গোটেই টিকটখন গ্ৰহণ নকৰিলে
+msg_empty_file	খালী ফাইল
+msg_unknown_guest_list	অজ্ঞাত অতিথি তালিকা “{other}”
+msg_party_not_found	পাৰ্টি পোৱা নগ'ল
+msg_unknown_menu_template	অজ্ঞাত মেনু টেমপ্লেট “{template_id}”
+msg_csv_must_be_utf_8	CSV UTF-8 পাঠ হ'ব লাগিব
+msg_unknown_bank_movement	অজ্ঞাত বেংক লেনদেন
+msg_branch_not_found	শাখা পোৱা নগ'ল
+msg_only_owner_or_admin_can	কেৱল «মালিক» বা «এডমিন»এ ইতিহাস মচিব পাৰে
+msg_that_item_is_no_longer	সেই বস্তুটো এতিয়া «বস্তু»ত নাই
+msg_private_code_must_be_digits	ব্যক্তিগত ক'ড {PRIVATE_CODE_LEN}টা অংকৰ হ'ব লাগিব
+msg_private_code_must_be_digits_2	ব্যক্তিগত ক'ডত কেৱল অংক থাকিব লাগিব
+msg_unsupported_catalogue_index_schema_want	কেটালগ সূচীৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	কেটালগ মেনিফেষ্টৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	কেটালগ মেনিফেষ্টত id নাই
+msg_catalogue_manifest_missing_title	কেটালগ মেনিফেষ্টত শিৰোনাম নাই
+msg_template_id_required	টেমপ্লেট id লাগিব
+msg_unsafe_catalogue_path	অসুৰক্ষিত কেটালগ পথ “{rel}”
+msg_download_state	ডাউনলোডৰ অৱস্থা: {e}
+msg_checksum_mismatch	চেকছাম নিমিলে: {rel}
+msg_unsupported_items_index_schema_want	বস্তু সূচীৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
+msg_shelf_packs_are_public_only	শেলফ পেক কেৱল ৰাজহুৱা
+msg_stub_template	অস্থায়ী টেমপ্লেট: {e}
+msg_catalogue_manifest_missing_template	কেটালগ মেনিফেষ্টত টেমপ্লেট নাই
+msg_template_checksum_mismatch	টেমপ্লেটৰ চেকছাম নিমিলে
+msg_no_template_json_in	{path}ত template.json নাই
+msg_currency_scale_overflow	মুদ্ৰাৰ স্কেল সীমা পাৰ হ'ল
+msg_amount_overflow	পৰিমাণ সীমা পাৰ হ'ল
+msg_money_overflow	ধনৰ অংক সীমা পাৰ হ'ল
+msg_bad_modifier_price_for	“{name}”ৰ বিকল্পৰ দাম ভুল
+msg_modifier_price_cannot_be_negative	বিকল্পৰ দাম ঋণাত্মক হ'ব নোৱাৰে
+msg_option_group_needs_a_name	বিকল্প গোটৰ এটা নাম লাগে (যেনে Size*: Small=199 বা Toppings+3: …)
+msg_bad_max_after_in_use	“{raw}”ত + ৰ পিছৰ সৰ্বাধিক সংখ্যা ভুল — Toppings+3: ব্যৱহাৰ কৰক
+msg_add_on_max_is_at	এড-অনৰ সৰ্বাধিক সংখ্যা বেছি হ'লে 20
+msg_bad_schedule_price_in	“{part}”ত সময়সূচীৰ দাম ভুল
+msg_schedule_price_cannot_be_negative	সময়সূচীৰ দাম ঋণাত্মক হ'ব নোৱাৰে
+msg_schedule_window_needs_a_time	সময়সূচীৰ খিৰিকীৰ বাবে সময়ৰ পৰিসৰ লাগে
+msg_schedule_needs_hh_mm_hh	“{part}”ত সময়সূচীৰ বাবে HH:MM-HH:MM লাগে
+msg_time_range_needs_hh_mm	সময়ৰ পৰিসৰৰ বাবে HH:MM-HH:MM লাগে, পোৱা গ'ল “{s}”
+msg_bad_time_want_hh_mm	ভুল সময় “{s}” (লাগে HH:MM)
+msg_bad_day	ভুল দিন “{a}”
+msg_not_a_branch_snapshot	শাখাৰ স্নেপশ্বট নহয়: {e}
+msg_not_a_plain_http_s	সাধাৰণ http(s) ঠিকনা নহয়
+msg_a_development_build_talks_only	ডেভেলপমেণ্ট বিল্ডে কেৱল এই মেচিন বা LANৰ সৈতে কথা পাতে, {host}ৰ সৈতে নহয়
+msg_a_release_build_talks_to	ৰিলিজ বিল্ডে কেৱল https ৰে প্ৰডাকচনৰ সৈতে কথা পাতে
+msg_a_release_build_never_talks	ৰিলিজ বিল্ডে কেতিয়াও স্থানীয় বা LAN ঠিকনাৰ সৈতে কথা নাপাতে ({host})
+msg_type_a_range_like_d1	D1-D20 ৰ দৰে এটা পৰিসৰ লিখক
+msg_quantity_required	পৰিমাণ লাগিব
+msg_quantity_must_be_a_number	পৰিমাণ এটা সংখ্যা হ'ব লাগিব
+msg_amount_required	টকাৰ অংক লাগিব
+msg_invalid_amount	অবৈধ অংক
+msg_too_many_decimal_places	দশমিকৰ পিছত অতি বেছি অংক
+msg_invalid_percent	অবৈধ শতাংশ
+msg_percent_must_be_between_0	শতাংশ 0 আৰু 100 ৰ ভিতৰত হ'ব লাগিব
+msg_this_template_is_for_not	এই টেমপ্লেট {app}ৰ বাবে, Khaynjoৰ বাবে নহয়
+msg_this_template_needs_a_newer	এই টেমপ্লেটৰ বাবে নতুন Khaynjo লাগে — প্ৰথমে এপটো আপডেট কৰক
+msg_windows_did_not_allow_it	Windowsএ অনুমতি নিদিলে (এডমিনৰ অনুৰোধ নাকচ কৰা হ'ল)
+msg_the_firewall_rule_was_not	ফায়াৰৱালৰ নিয়ম যোগ নহ'ল — এই কম্পিউটাৰৰ এডমিন একাউণ্ট চলোৱা জনক সোধক
+msg_no_admin_prompt_on_this	এই কম্পিউটাৰত এডমিনৰ অনুৰোধ নাই (pkexec: {e}) — ইয়াৰ ফায়াৰৱালত TCP {DEFAULT_PORT} আৰু UDP {DISCOVERY_PORT} খোলক
+msg_the_firewall_still_blocks_tcp	ফায়াৰৱালে এতিয়াও TCP {DEFAULT_PORT} বন্ধ কৰি ৰাখিছে — ফায়াৰৱালৰ ছেটিংছত ইয়াক খোলক
+msg_could_not_free_port_for	এই দোকানৰ বাবে পৰ্ট {DEFAULT_PORT} খালী কৰিব পৰা নগ'ল — এপটো পুনৰ আৰম্ভ কৰক
+msg_shop_lan_is_starting_tap	দোকানৰ LAN আৰম্ভ হৈ আছে — «অতিৰিক্ত টিল অনুমতি দিয়ক» পুনৰ টিপক
+msg_port_is_busy_close_the	পৰ্ট {DEFAULT_PORT} ব্যস্ত — এই কম্পিউটাৰৰ আনটো দোকান এপ বন্ধ কৰক, তাৰ পিছত «অতিৰিক্ত টিল অনুমতি দিয়ক» পুনৰ টিপক ({e})
+msg_every_sent_dish_is_skipped	পঠোৱা সকলো ব্যঞ্জন এৰি দিয়া হৈছে — পুনৰ ছপা কৰিবলগীয়াবোৰত «ছপাত» টিপক
+msg_missing_kot_id_send_a	KOT id নাই — প্ৰথমে এখন KOT পঠিয়াওক, তাৰ পিছত পুনৰ ছপা কৰক
+msg_kot_has_no_dishes_to	KOT {kot_no}ত ছপা কৰিবলৈ কোনো ব্যঞ্জন নাই
+msg_not_allowed_to_reprint_kitchen	ৰন্ধনশালালৈ পুনৰ ছপা কৰাৰ অনুমতি নাই: {name}
+msg_no_cancelled_dishes_on_this	এই অৰ্ডাৰত বাতিল কৰা কোনো ব্যঞ্জন নাই
+msg_not_allowed_to_print_kitchen	ৰন্ধনশালালৈ ছপা কৰাৰ অনুমতি নাই: {name}
+msg_connection_closed_before_the_request	অনুৰোধ সম্পূৰ্ণ হোৱাৰ আগতেই সংযোগ বন্ধ হ'ল
+msg_customer_not_found_pick_an	গ্ৰাহক পোৱা নগ'ল — এটা থকা পাৰ্টি বাছক
+msg_customer_required	গ্ৰাহক লাগিব
+msg_bad_pay_method	ভুল পৰিশোধ পদ্ধতি
+msg_table_not_found_2	টেবুল পোৱা নগ'ল
+msg_needs_a_customer	{what}ৰ বাবে এজন গ্ৰাহক লাগে
+msg_multi_tender_sale_must_use	কেইবাটাও পদ্ধতিৰে পৰিশোধ কৰা বিক্ৰীত ভগোৱা পৰিশোধ পদ্ধতি ব্যৱহাৰ কৰিব লাগিব
+msg_amount_does_not_fit_in	অংক {value} 64-বিট পূৰ্ণসংখ্যাত নধৰে (সীমা পাৰ)
+msg_expected_a_whole_number_got	পূৰ্ণসংখ্যা লাগিছিল, পোৱা গ'ল {value}
+msg_could_not_build_bill_image	বিলৰ ছবি বনাব পৰা নগ'ল
+msg_these_books_were_written_by	এই বহীবোৰ নতুন Khaynjoএ লিখিছে (স্কিমা {from})। খুলিবলৈ সেই সংস্কৰণ ইনষ্টল কৰক — এই বিল্ডে কেৱল স্কিমা {SCHEMA_VERSION} আৰু তাতকৈ পুৰণিবোৰ খোলে। আপোনাৰ ফাইল সলনি কৰা হোৱা নাই।
+msg_could_not_check_the_books	বহী পৰীক্ষা কৰিব পৰা নগ'ল: {e}
+msg_these_books_are_damaged_restore	এই বহীবোৰ নষ্ট হৈছে ({check})। ছেটিংছ → বেকআপৰ পৰা এটা বেকআপ পুনৰুদ্ধাৰ কৰক (বা এটা ভাল .sqlite3 backups ফোল্ডাৰলৈ কপি কৰক)। ফাইলটো আপগ্ৰেড কৰা হোৱা নাই।
+msg_owner_pin_is_already_set	মালিকৰ PIN ইতিমধ্যে ছেট কৰা আছে
+msg_pin_must_be_4_12	PIN 4–12টা অংকৰ হ'ব লাগিব
+msg_owner_account_missing	মালিকৰ একাউণ্ট নাই
+msg_no_pin_reset_is_pending	কোনো PIN ৰিছেট বাকী নাই
+msg_choose_a_pin_other_than	0000 ৰ বাহিৰে আন এটা PIN বাছক
+msg_pairing_code_missing	যোৰ কৰাৰ ক'ড নাই
+msg_server_address_required	চাৰ্ভাৰৰ ঠিকনা লাগিব
+msg_server_id_missing	চাৰ্ভাৰ id নাই
+msg_opening_credit_is_only_during	আৰম্ভণিৰ বাকী কেৱল ছেটআপৰ সময়তহে দিব পাৰি
+msg_only_the_owner_can_seed	কেৱল «মালিক»এ আৰম্ভণিৰ বাকী দিব পাৰে
+msg_opening_balance_must_be_0	আৰম্ভণিৰ বেলেঞ্চ > 0 হ'ব লাগিব
+msg_table_name_required	টেবুলৰ নাম লাগিব
+msg_a_table_named_already_exists	{name} নামৰ টেবুল ইতিমধ্যে আছে
+msg_this_table_has_an_open	এই টেবুলত খোলা অৰ্ডাৰ আছে — প্ৰথমে বিল কৰক, স্থানান্তৰ কৰক বা খালী কৰক
+msg_product_not_found	সামগ্ৰী পোৱা নগ'ল
+msg_no_printer_for_that_place	সেই ঠাইৰ বাবে প্ৰিণ্টাৰ নাই — দোকানৰ ডিভাইচত এটা নিৰ্ধাৰণ কৰক
+msg_kitchen_no_station_does_not	ৰন্ধনশালা (ষ্টেচন নোহোৱা) ছপা নকৰে
+msg_enter_at_least_one_payment	অন্ততঃ এটা পৰিশোধৰ অংক দিয়ক
+msg_do_not_nest_mixed_pay	মিশ্ৰ পৰিশোধৰ ভিতৰত মিশ্ৰ পৰিশোধ নিদিব
+msg_use_cash_upi_card_and	নগদ, UPI, কাৰ্ড আৰু/বা বাকী ব্যৱহাৰ কৰক
+msg_each_tender_can_appear_only	প্ৰতিটো পৰিশোধ পদ্ধতি এবাৰহে থাকিব পাৰে
+msg_pick_a_customer_for_the	«বাকী» অংশৰ বাবে এজন গ্ৰাহক বাছক
+msg_payment_parts_must_equal_bill	পৰিশোধৰ অংশবোৰ ({sum}) বিলৰ ({charged}) সমান হ'ব লাগিব
+msg_a_0_bill_needs_one	₹0 বিলৰ বাবে ₹0 ত এটা পৰিশোধ পদ্ধতি লাগে
+msg_each_payment_amount_must_be	প্ৰতিটো পৰিশোধৰ অংক > 0 হ'ব লাগিব
+msg_expense_must_be_0	খৰচ > 0 হ'ব লাগিব
+msg_not_allowed_to_log_expenses	খৰচ লিখাৰ অনুমতি নাই
+msg_say_how_the_expense_was	খৰচ কেনেকৈ পৰিশোধ কৰা হ'ল কওক
+msg_payment_parts_must_equal_the	পৰিশোধৰ অংশবোৰ ({sum}) খৰচৰ ({amount_paise}) সমান হ'ব লাগিব
+msg_each_part_must_be_0	প্ৰতিটো অংশ > 0 হ'ব লাগিব, নগদ, বেংক, UPI/rail বা কাৰ্ডেৰে পৰিশোধ কৰা
+msg_amount_must_be_0	অংক > 0 হ'ব লাগিব
+msg_not_allowed_to_post_bank	বেংক লেনদেন লিখাৰ অনুমতি নাই
+msg_bank_movement_not_found	বেংক লেনদেন পোৱা নগ'ল
+msg_unknown_language	অজ্ঞাত ভাষা
+msg_unknown_country_code	অজ্ঞাত দেশ ক'ড “{code}”
+msg_tax_rate_name_required	কৰৰ হাৰৰ নাম লাগিব
+msg_tax_rate_must_be_between	কৰৰ হাৰ 0% আৰু 100% ৰ ভিতৰত হ'ব লাগিব
+msg_tax_rate_not_found	কৰৰ হাৰ পোৱা নগ'ল
+msg_no_tax_rate_named_type	“{typed}” নামৰ কোনো কৰৰ হাৰ নাই — এটা নাম বা শতাংশ লিখক
+msg_tax_must_be_between_0	কৰ % 0 আৰু 100 ৰ ভিতৰত হ'ব লাগিব
+msg_only_the_owner_can_change	কেৱল «মালিক»এ অতিৰিক্ত টিল সলনি কৰিব পাৰে
+msg_only_the_owner_can_change_2	কেৱল «মালিক»এ শূন্য মূল্যৰ বিক্ৰী সলনি কৰিব পাৰে
+msg_period_must_be_1_90	সময়সীমা 1–90 দিন হ'ব লাগিব
+msg_show_between_1_and_100	1 ৰ পৰা 100টা বস্তু দেখুৱাওক
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png বা webp ব্যৱহাৰ কৰক (WebP হিচাপে সাঁচি থোৱা হয়)
+msg_business_name_required	ব্যৱসায়ৰ নাম লাগিব
+msg_active_branch_missing	সক্ৰিয় শাখা নাই
+msg_branch_name_required	শাখাৰ নাম লাগিব
+msg_branch_name_already_used	শাখাৰ নাম ইতিমধ্যে ব্যৱহৃত
+msg_category_not_found	শ্ৰেণী পোৱা নগ'ল
+msg_category_name_required	শ্ৰেণীৰ নাম লাগিব
+msg_station_name_required	ষ্টেচনৰ নাম লাগিব
+msg_a_kitchen_station_named_already	{name} নামৰ ৰন্ধনশালা ষ্টেচন ইতিমধ্যে আছে
+msg_station_required	ষ্টেচন লাগিব
+msg_stock_change_must_not_be	ষ্টকৰ সলনি শূন্য হ'ব নোৱাৰে
+msg_not_enough_stock_for_on	{item}ৰ বাবে যথেষ্ট ষ্টক নাই: হাতত {on_hand}
+msg_purchase_needs_at_least_one	ক্ৰয়ত অন্ততঃ এটা বস্তু লাগে
+msg_on_account_purchase_needs_a	বাকীত ক্ৰয়ৰ বাবে যোগানধৰা পাৰ্টি লাগে
+msg_supplier_party_not_found	যোগানধৰা পাৰ্টি পোৱা নগ'ল
+msg_purchase_quantity_must_be_0	ক্ৰয়ৰ পৰিমাণ > 0 হ'ব লাগিব
+msg_unit_cost_cannot_be_negative	এককৰ দাম ঋণাত্মক হ'ব নোৱাৰে
+msg_product_not_found_2	সামগ্ৰী পোৱা নগ'ল: {product_id}
+msg_type_delete_cloud_to_wipe	ক্লাউড বেকআপো মচিবলৈ DELETE CLOUD টাইপ কৰক
+msg_snapshot_has_no_branch_id	স্নেপশ্বটত শাখাৰ id নাই
+msg_that_snapshot_is_from_this	সেই স্নেপশ্বট এই ডিভাইচৰ নিজৰ শাখাৰ
+msg_type_the_variants_e_g	প্ৰকাৰবোৰ লিখক, যেনে Half=120, Full=200
+msg_note_text_required	টোকাৰ পাঠ লাগিব
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png বা webp ব্যৱহাৰ কৰক
+msg_use_pdf_or_txt	pdf বা txt ব্যৱহাৰ কৰক
+msg_unknown_attachment_entity	অজ্ঞাত সংলগ্নৰ সত্তা
+msg_no_file_on_this_attachment	এই সংলগ্নত কোনো ফাইল নাই
+msg_credit_limit_exceeded_outstanding_limit	বাকীৰ সীমা পাৰ হ'ল: বাকী {owed} / সীমা {limit} (paise)
+msg_not_enough_stock_for_on_2	{item}ৰ বাবে যথেষ্ট ষ্টক নাই: হাতত {on_hand}, বিলত {qty}
+msg_voucher_balance_changed_clear_redeem	ভাউচাৰৰ বেলেঞ্চ সলনি হ'ল — ৰিডিম মচি পুনৰ চেষ্টা কৰক
+msg_split_parts_must_equal_bill	ভগোৱা অংশবোৰ ({sum}) বিলৰ ({total_paise}) সমান হ'ব লাগিব
+msg_amend_reason_required	সংশোধনৰ কাৰণ লাগিব
+msg_only_completed_sales_can_be	কেৱল সম্পূৰ্ণ বিক্ৰীহে সংশোধন কৰিব পাৰি
+msg_sale_not_found_or_not	বিক্ৰী পোৱা নগ'ল বা সংশোধন কৰিব নোৱাৰি
+msg_not_allowed_to_void	বাতিল কৰাৰ অনুমতি নাই
+msg_void_reason_required	বাতিলৰ কাৰণ লাগিব
+msg_sale_not_found_or_already	বিক্ৰী পোৱা নগ'ল বা ইতিমধ্যে বাতিল
+msg_not_allowed_to_undo	আনডু কৰাৰ অনুমতি নাই
+msg_sale_already_voided	বিক্ৰী ইতিমধ্যে বাতিল
+msg_too_late_to_undo_void	আনডু কৰিবলৈ পলম হ'ল — ইয়াৰ সলনি «দিন বহী»ৰ পৰা বিক্ৰী বাতিল কৰক
+msg_only_the_seller_can_undo	কেৱল বিক্ৰেতাইহে এই বিক্ৰী আনডু কৰিব পাৰে
+msg_not_allowed_to_refund	টকা ঘূৰাই দিয়াৰ অনুমতি নাই
+msg_refund_reason_required	ঘূৰাই দিয়াৰ কাৰণ লাগিব
+msg_sale_not_found_or_not_2	বিক্ৰী পোৱা নগ'ল বা ঘূৰাই দিব নোৱাৰি
+msg_only_the_owner_can_forget	কেৱল «মালিক»এ যোৰ কৰা ডিভাইচ পাহৰিব পাৰে
+msg_only_the_owner_can_change_3	কেৱল «মালিক»এ যোৰ কৰাৰ ক'ড সলনি কৰিব পাৰে
+msg_the_two_pins_do_not	দুয়োটা PIN নিমিলে
+msg_emergency_pin_must_be_4	জৰুৰীকালীন PIN 4–12টা অংকৰ হ'ব লাগিব
+msg_choose_a_pin_that_is	এনে এটা PIN বাছক যিটো কাৰো আনলক PIN নহয় (আপোনাৰো নহয়)
+msg_choose_a_pin_that_is_2	এনে এটা PIN বাছক যিটো কাৰো লগইন পাছৱৰ্ড নহয়
+msg_emergency_server_login_needs_a	জৰুৰীকালীন চাৰ্ভাৰ লগইনৰ বাবে ইউজাৰনেম বা ইমেইল লাগে
+msg_the_two_passwords_do_not	দুয়োটা পাছৱৰ্ড নিমিলে
+msg_emergency_server_password_must_be	জৰুৰীকালীন চাৰ্ভাৰ পাছৱৰ্ড অন্ততঃ 6টা আখৰৰ হ'ব লাগিব
+msg_choose_a_password_that_is	এনে এটা পাছৱৰ্ড বাছক যিটো কাৰো লগইন পাছৱৰ্ড নহয়
+msg_choose_a_password_that_is_2	এনে এটা পাছৱৰ্ড বাছক যিটো কাৰো আনলক PIN নহয়
+msg_choose_a_username_that_is	এনে এটা ইউজাৰনেম বাছক যিটো কাৰো কৰ্মচাৰী লগইন নহয়
+msg_choose_a_username_that_is_2	এনে এটা ইউজাৰনেম বাছক যিটো আপোনাৰ সাধাৰণ ক্লাউড ইমেইল নহয়
+msg_pick_staff_not_owner_for	এই আনলক পথৰ বাবে «মালিক» নহয়, «কৰ্মচাৰী» বাছক
+msg_owner_admin_or_manager_pin	এইটো অনুমোদন কৰিবলৈ «মালিক», «এডমিন» বা «মেনেজাৰ»ৰ PIN লাগিব
+msg_that_pin_is_not_an	সেই PIN «মালিক», «এডমিন» বা «মেনেজাৰ»ৰ PIN নহয়
+msg_could_not_allocate_a_free	খালী ইউজাৰনেম দিব পৰা নগ'ল
+msg_staff_name_required	কৰ্মচাৰীৰ নাম লাগিব
+msg_username_required	ইউজাৰনেম লাগিব
+msg_username_is_already_used_pick	ইউজাৰনেম “{login_id}” ইতিমধ্যে ব্যৱহৃত — আন এটা বাছক
+msg_not_allowed_to_manage_team	দল পৰিচালনাৰ অনুমতি নাই
+msg_cannot_create_or_assign_owner	এইদৰে «মালিক» সৃষ্টি বা নিযুক্ত কৰিব নোৱাৰি
+msg_cannot_give_a_job_above	নিজৰতকৈ ওপৰৰ পদ দিব নোৱাৰি
+msg_cannot_grant_screens_you_do	আপোনাৰ নথকা স্ক্ৰীণ দিব নোৱাৰি
+msg_cannot_grant_rights_you_do	আপোনাৰ নথকা অধিকাৰ দিব নোৱাৰি
+msg_cannot_change_owner_this_way	এইদৰে «মালিক» সলনি কৰিব নোৱাৰি
+msg_only_the_owner_can_change_4	আপোনাৰ পদতকৈ ওপৰৰ কাৰোবাক কেৱল «মালিক»এহে সলনি কৰিব পাৰে
+msg_staff_not_found	কৰ্মচাৰী পোৱা নগ'ল
+msg_cannot_change_owner_permissions_this	এইদৰে «মালিক»ৰ অনুমতি সলনি কৰিব নোৱাৰি
+msg_staff_not_found_or_is	কৰ্মচাৰী পোৱা নগ'ল বা তেওঁ «মালিক»
+msg_cannot_change_owner_login_this	এইদৰে «মালিক»ৰ লগইন সলনি কৰিব নোৱাৰি
+msg_password_must_be_at_least	পাছৱৰ্ড অন্ততঃ 4টা আখৰৰ হ'ব লাগিব
+msg_only_the_user_can_change	কেৱল ব্যৱহাৰকাৰীয়েহে নিজৰ পাছৱৰ্ড সলনি কৰিব পাৰে
+msg_only_you_can_change_your	কেৱল আপুনিহে নিজৰ PIN সলনি কৰিব পাৰে
+msg_only_they_can_change_their	কেৱল তেওঁলোকেহে নিজৰ PIN সলনি কৰিব পাৰে
+msg_cannot_deactivate_yourself	নিজকে নিষ্ক্ৰিয় কৰিব নোৱাৰি
+msg_table_is_already_in_use	টেবুলটো ইতিমধ্যে ব্যৱহাৰত আছে
+msg_table_is_not_running	টেবুলটো চলি থকা নাই
+msg_this_table_has_an_open_2	এই টেবুলত খোলা বিল আছে — প্ৰথমে পৰিশোধ লিখক, তাৰ পিছত ই খালী হ'ব
+msg_not_allowed_for_kitchen	ৰন্ধনশালাৰ বাবে অনুমতি নাই
+msg_ticket_already_finished	টিকট ইতিমধ্যে শেষ হৈছে
+msg_only_a_finished_ticket_can	কেৱল শেষ হোৱা টিকটহে ঘূৰাই আনিব পাৰি
+msg_that_ticket_is_too_old	সেই টিকট ঘূৰাই আনিবলৈ অতি পুৰণি
+msg_cannot_recall_this_ticket	এই টিকট ঘূৰাই আনিব নোৱাৰি
+msg_scheme_name_required	আঁচনিৰ নাম লাগিব
+msg_party_name_required	পাৰ্টিৰ নাম লাগিব
+msg_has_a_debtor_advance_balance	{name}ৰ ধাৰ/অগ্ৰিমৰ বেলেঞ্চ আছে — মচাৰ আগতে নিষ্পত্তি কৰক বা ৰাইট অফ কৰক
+msg_has_a_creditor_ap_balance	{name}ৰ পাওনাদাৰ (AP) বেলেঞ্চ আছে — মচাৰ আগতে পৰিশোধ কৰক বা ৰাইট অফ কৰক
+msg_not_allowed_to_collect_credit	বাকী আদায়ৰ অনুমতি নাই
+msg_use_cash_upi_rail_or	নগদ, UPI/rail বা কাৰ্ড ব্যৱহাৰ কৰক
+msg_only_owner_manager_can_write	কেৱল «মালিক»/«মেনেজাৰ»এ বাকী ৰাইট অফ কৰিব পাৰে
+msg_nothing_to_write_off_balance	ৰাইট অফ কৰিবলৈ একো নাই — বেলেঞ্চ ইতিমধ্যে পৰিষ্কাৰ
+msg_write_off_needs_a_reason	ৰাইট অফৰ বাবে কাৰণ লাগে
+msg_nothing_payable_for_this_party	এই পাৰ্টিক দিবলগীয়া একো নাই
+msg_only_owner_manager_can_write_2	কেৱল «মালিক»/«মেনেজাৰ»এ দিবলগীয়া ৰাইট অফ কৰিব পাৰে
+msg_nothing_to_write_off	ৰাইট অফ কৰিবলৈ একো নাই
+msg_only_the_owner_can_change_5	পিকাৰত কোনবোৰ একক দেখা যাব সেয়া কেৱল «মালিক»এ সলনি কৰিব পাৰে
+msg_unknown_unit	অজ্ঞাত একক “{code}”
+msg_unit_code_and_name_required	এককৰ ক'ড আৰু নাম লাগিব
+msg_is_a_currency_not_a	“{code}” এটা মুদ্ৰা, জোখৰ একক নহয় — ধন কেতিয়াও ওজন বা দৈৰ্ঘ্যৰ দৰে ৰূপান্তৰ নহয়
+msg_need_two_different_unit_codes	দুটা বেলেগ এককৰ ক'ড লাগিব
+msg_conversion_factor_must_be_0	ৰূপান্তৰ গুণক > 0 হ'ব লাগিব
+msg_unit_does_not_exist_add	একক “{code}” নাই — প্ৰথমে এককটো যোগ কৰক
+msg_is_a_standard_unit_its	“{from_code}” এটা মানক একক — ইয়াৰ ৰূপান্তৰ নিৰ্দিষ্ট আৰু স্বয়ংক্ৰিয়। ইয়াৰ সলনি আনটো একক সংজ্ঞায়িত কৰক (যেনে 1 বস্তা = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a})ক {to_code} ({b})ৰ সৈতে সংযোগ কৰিব নোৱাৰি — বেলেগ প্ৰকাৰৰ জোখ
+msg_that_would_make_a_loop	তেনে কৰিলে এটা চক্ৰ হ'ব — “{to_code}” ইতিমধ্যে “{from_code}”লৈ ঘূৰি যায়
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family})ক {to_code} ({to_family})লৈ ৰূপান্তৰ কৰিব নোৱাৰি — বেলেগ প্ৰকাৰৰ জোখ
+msg_converted_quantity_is_too_large	ৰূপান্তৰিত পৰিমাণ অতি ডাঙৰ
+msg_could_not_write_the_backup	{path}লৈ বেকআপ লিখিব পৰা নগ'ল: {e}
+msg_could_not_copy_the_backup	{path}লৈ বেকআপ কপি কৰিব পৰা নগ'ল: {e}
+msg_no_backup_at	{path}ত কোনো বেকআপ নাই
+msg_could_not_restore_the_books	পুনৰুদ্ধাৰ কৰিব পৰা নগ'ল — বহীবোৰ ব্যস্ত আছিল; পুনৰ চেষ্টা কৰক
+msg_not_enough_stock_for_on_3	{name}ৰ বাবে যথেষ্ট ষ্টক নাই: হাতত {on_hand}, সংশোধনত লাগে {qty}
+msg_is_damaged_pick_another_backup	{file} নষ্ট হৈছে ({check}) — আন এটা বেকআপ বাছক
+msg_is_another_app_s_backup	{file} আন এটা এপৰ বেকআপ, এই বহীৰ নহয়
+msg_was_made_by_a_newer	{file} নতুন Khaynjoএ বনাইছে (স্কিমা {n}); এই বিল্ডে স্কিমা {SCHEMA_VERSION} লৈকে খোলে
+msg_bad_counter_draft	ভুল কাউণ্টাৰ খচৰা: {e}
+msg_no_open_counter_draft_with	সেই id ৰ কোনো খোলা কাউণ্টাৰ খচৰা নাই
+msg_nothing_to_park_add_items	ৰাখিবলৈ একো নাই — কাৰ্টত বস্তু যোগ কৰক
+msg_that_counter_draft_is_no	সেই কাউণ্টাৰ খচৰা এতিয়া খোলা নাই
+msg_waitlist_entry_not_found_or	ৱেইটলিষ্টৰ প্ৰৱিষ্টি পোৱা নগ'ল বা ইতিমধ্যে বহুওৱা হৈছে
+msg_waitlist_entry_not_found	ৱেইটলিষ্টৰ প্ৰৱিষ্টি পোৱা নগ'ল
+msg_only_unsent_lines_can_change	কেৱল নপঠোৱা শাৰীবোৰৰহে ৰন্ধনশালা সলনি কৰিব পাৰি
+msg_no_open_order_on_that	সেই টেবুলত কোনো খোলা অৰ্ডাৰ নাই
+msg_no_open_bill	কোনো খোলা বিল নাই
+msg_need_at_least_as_many	সমানে ভগাবলৈ অন্ততঃ অতিথিৰ সমান সংখ্যক বস্তু লাগে
+msg_assign_seat_numbers_on_at	প্ৰথমে অন্ততঃ দুটা বস্তুৰ গোটত আসন নম্বৰ দিয়ক
+msg_no_items_in_that_category	সেই শ্ৰেণীত কোনো বস্তু নাই
+msg_price_cannot_be_negative	দাম ঋণাত্মক হ'ব নোৱাৰে
+msg_give_a_percent_or_a	এটা শতাংশ বা নিৰ্দিষ্ট অংক দিয়ক
+msg_top_up_must_be_positive	টপ-আপ ধনাত্মক হ'ব লাগিব
+msg_spend_must_be_positive	খৰচ ধনাত্মক হ'ব লাগিব
+msg_wallet_has_only	ৱালেটত মাত্ৰ {amount} আছে
+msg_voucher_code_required	ভাউচাৰ ক'ড লাগিব
+msg_voucher_amount_must_be_positive	ভাউচাৰৰ অংক ধনাত্মক হ'ব লাগিব
+msg_voucher_not_found	ভাউচাৰ পোৱা নগ'ল
+msg_wrong_pin	ভুল PIN
+msg_is_already_clocked_in	{name}এ ইতিমধ্যে হাজিৰা দিছে
+msg_is_not_clocked_in	{name}এ হাজিৰা দিয়া নাই
+msg_add_at_least_one_line	অন্ততঃ এটা শাৰী যোগ কৰক
+msg_purchase_order_not_found	ক্ৰয় অৰ্ডাৰ পোৱা নগ'ল
+msg_po_already_received_or_cancelled	ক্ৰয় অৰ্ডাৰ ইতিমধ্যে লোৱা হৈছে বা বাতিল হৈছে
+msg_unknown_product	অজ্ঞাত সামগ্ৰী {pid}
+msg_no_lines_to_transfer	স্থানান্তৰ কৰিবলৈ কোনো শাৰী নাই
+msg_bad_transfer_file	ভুল স্থানান্তৰ ফাইল: {e}
+msg_bad_aggregator_file	ভুল এগ্ৰিগেটৰ ফাইল: {e}
+msg_at_most_dishes_at_a	এবাৰত বেছি হ'লে {GUEST_ORDER_MAX_ITEMS}টা ব্যঞ্জন
+msg_no_owner_on_books	বহীত কোনো মালিক নাই
+msg_that_dish_is_not_on	সেই ব্যঞ্জন অতিথিৰ মেনুত নাই — একো যোগ কৰা নহ'ল
+msg_type_a_message_first	প্ৰথমে এটা বাৰ্তা লিখক
+msg_channel_must_be_sms_or	চেনেল sms বা whatsapp হ'ব লাগিব
+msg_is_not_a_quantity	“{value}” পৰিমাণ নহয়
+msg_must_be_more_than_0	“{value}” 0 তকৈ বেছি হ'ব লাগিব
+msg_write_as_item_quantity_e	“{part}”ক বস্তু=পৰিমাণ হিচাপে লিখক, যেনে Rice=0.2
+msg_reorder_level_can_t_be	পুনৰ অৰ্ডাৰৰ স্তৰ ঋণাত্মক হ'ব নোৱাৰে
+msg_missing_kot_id	KOT id নাই
+msg_unknown_kot	অজ্ঞাত KOT: {id}
+msg_use_numbers_like_1_to	1 ৰ পৰা 20 ৰ দৰে সংখ্যা ব্যৱহাৰ কৰক
+msg_add_at_most_200_tables	এবাৰত বেছি হ'লে 200খন টেবুল যোগ কৰক
+msg_stock_move_missing_id	stock.move ত id নাই
+msg_stock_ran_out_while_charging	{product_id}ৰ দাম লওঁতে ষ্টক শেষ হ'ল
+msg_read	পঢ়া {path}: {e}
+msg_write	লিখা {path}: {e}
+msg_only_the_owner_can_export	কেৱল «মালিক»এ দোকানখন টেমপ্লেট হিচাপে এক্সপৰ্ট কৰিব পাৰে
+msg_is_not_empty	{path} খালী নহয়
+msg_scheme_names_an_item_that	আঁচনি {scheme}ত এনে এটা বস্তুৰ নাম আছে যিটো এতিয়া মেনুত নাই
+msg_no_usable_template_json_in	{path}ত ব্যৱহাৰযোগ্য template.json নাই: {e}
+msg_tax_rate_must_be_between_2	কৰৰ হাৰ {name}: 0% আৰু 100% ৰ ভিতৰত হ'ব লাগিব
+msg_recipe_names_not_in_this	{dish}: ৰেচিপিত {item}ৰ নাম আছে — এই টেমপ্লেটত নাই
+msg_scheme_no_item_named	আঁচনি {scheme}: {name} নামৰ কোনো বস্তু নাই
+msg_shop_logo	দোকানৰ লোগো: {e}
+msg_unknown_staff_role	অজ্ঞাত কৰ্মচাৰীৰ ভূমিকা “{role}”
+msg_unknown_kot_slip_in_shop	shop_defaults.json ত অজ্ঞাত kot_slip “{other}”
+msg_write_thumb	থাম্বনেইল লিখা: {e}
+msg_type_the_amount_first	প্ৰথমে অংক লিখক
+msg_only_one_way_can_be	কেৱল এটা পৰিশোধ পদ্ধতিহে খালী ৰাখিব পাৰি (ই বাকীখিনি লয়)
+msg_each_way_needs_an_amount	প্ৰতিটো পৰিশোধ পদ্ধতিত শূন্যতকৈ বেছি অংক লাগে
+msg_the_other_ways_already_cover	আন পদ্ধতিবোৰে ইতিমধ্যে অংক পূৰণ কৰিছে — খালীটো আঁতৰাওক
+msg_the_ways_add_up_to	পদ্ধতিবোৰৰ যোগফল {:.2}, {:.2} নহয়
 msg_no_table_named	“{name}” নামৰ কোনো টেবুল নাই
 msg_cancelled_no_slip	{item} বাতিল — «ৰন্ধনশালা» স্ক্ৰীণত দেখা যাব; KOT অটো-প্ৰিণ্ট অফ, সেয়ে বাতিলৰ চিলিপ নাই
 msg_cancelled_slip	{item} বাতিল — পাকঘৰলৈ বাতিলৰ চিলিপ যাব
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	অৰ্ডাৰ এতিয়া «বিল»ত �
 msg_no_bill_printer	বিল ছপা নহ'ল — কোনো বিল প্ৰিণ্টাৰ নাই। ছেটিংছ → বিল আৰু KOT বিন্যাস → বিল → বিলৰ প্ৰিণ্টাৰ
 dc_bills	{n}খন বিল
 dc_one_bill	1খন বিল
+rp_today_by_close	আজি (দিন বন্ধ অনুসৰি)
+rp_today_by_midnight	আজি (মাজনিশালৈ)
+rp_outstanding_pack	বাকী / ডেবিট–ক্ৰেডিট
+rp_debit_credit	ডেবিট / ক্ৰেডিট (পক্ষৰ বহী)
+rp_party_aging	পক্ষৰ বাকী (বয়স অনুসৰি)
+rp_whom_we_owe	আমি কাক দিবলগীয়া (AP)
+rp_party_net	পক্ষৰ নেট অৱস্থা
+rp_balance_sheet_title	{venue} — উদ্বৃত্ত পত্ৰ (পৰিচালন)
+rp_assets	সম্পত্তি
+rp_liabilities	দায়
+rp_recent_bank	শেহতীয়া বেংক / নগদ বহী
+rp_period_books	সময়ৰ বহী {from} → {to}
+rp_dr_row	ডেবিট {party} · {amount}
+rp_cr_row	ক্ৰেডিট {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} দিন · চলিত
+rp_aging_due	{party} · {amount} · {n} দিন · দেয়
+rp_aging_overdue	{party} · {amount} · {n} দিন · ম্যাদ উকলা
+rp_aging_advance	{party} · {amount} · অগ্ৰিম
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} দিন · চলিত
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} দিন · দেয়
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} দিন · ম্যাদ উকলা
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · নেট {net} (তেওঁলোকে আমাক দিবলগীয়া)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · নেট {net} (আমি তেওঁলোকক দিবলগীয়া)
+rp_net_squared	{party} · AR {ar} · AP {ap} · নেট {net} (মিলিল)
+rp_as_of	{date} পৰ্যন্ত
+rp_no_balances	কোনো জেৰ নাই।
+rp_no_open_balances	কোনো মুকলি জেৰ নাই।
+rp_no_open_payables	কোনো মুকলি দেয় নাই।
+rp_no_ar_ap	কোনো AR/AP জেৰ নাই।
+rp_no_bank_posts	এতিয়ালৈকে কোনো বেংক এন্ট্ৰি নাই।
+rp_move_till_to_bank	{day} টিল → বেংক {amount}
+rp_move_bank_to_till	{day} বেংক → টিল {amount}
+rp_move_bank_in	{day} বেংকত জমা {amount}
+rp_move_bank_out	{day} বেংকৰ পৰা উলিওৱা {amount}
+rp_bills	বিল
+rp_items_sold	বিক্ৰী হোৱা সামগ্ৰী
+rp_revenue	আয়
+rp_cogs	বিক্ৰীত সামগ্ৰীৰ খৰচ
+rp_gross	মুঠ (আয় − সামগ্ৰীৰ খৰচ)
+rp_net_after_expenses	নেট (মুঠ − খৰচ)
+rp_bank_balance_now	এতিয়াৰ বেংক জেৰ
+rp_they_owe_us	তেওঁলোকে আমাক দিবলগীয়া (ডেবিট / AR)
+rp_we_owe_them	আমি তেওঁলোকক দিবলগীয়া (ক্ৰেডিট / AP)
+rp_total_debit	মুঠ ডেবিট (AR)
+rp_total_credit	মুঠ ক্ৰেডিট (AP)
+rp_age_0_7	0–7 দিন
+rp_age_8_30	8–30 দিন
+rp_age_31	31+ দিন
+rp_advances_held	ৰখা অগ্ৰিম
+rp_total_we_owe	আমি দিবলগীয়া মুঠ
+rp_cash_in_hand	হাতত নগদ (টিল)
+rp_debtors	দেনাদাৰ (তেওঁলোকে আমাক দিবলগীয়া)
+rp_total_assets	মুঠ সম্পত্তি
+rp_creditors	পাওনাদাৰ (আমি তেওঁলোকক দিবলগীয়া)
+rp_total_liabilities	মুঠ দায়
+rp_net_position	নেট অৱস্থা (সম্পত্তি − দায়)

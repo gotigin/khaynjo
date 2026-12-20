@@ -123,7 +123,10 @@ fn an_amount_hole_takes_only_a_number() {
     let reason = "Each part must be > 0, paid by cash, bank, UPI/rail, or card";
     for lang in ["de", "ha", "ko", "hi", "ur"] {
         let shown = shown_message(lang, reason);
-        assert_eq!((shown.english.as_str(), shown.text.as_str()), (reason, reason), "{lang}");
+        // It reads as its own message, not as "{who} paid {amount}".
+        let own = t(lang, "msg_each_part_must_be_0");
+        assert_ne!(own, reason, "{lang}");
+        assert_eq!((shown.english.as_str(), shown.text.as_str()), (reason, own.as_str()), "{lang}");
         assert_eq!(
             shown_message(lang, "AP paid ₹500").text,
             t(lang, "msg_ap_paid").replace("{amount}", "₹500"),
@@ -450,57 +453,25 @@ fn reads_as_english(text: &str) -> bool {
 /// needed at all when an existing one says it. When a file goes down, lower
 /// its number here.
 const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
-    ("app/impl_01.rs", 1),
-    ("app/impl_04.rs", 22),
-    ("app/impl_05.rs", 2),
-    ("app/impl_06.rs", 8),
-    ("app/impl_07.rs", 6),
-    ("app/impl_08.rs", 20),
-    ("app/main_impl.rs", 3),
-    ("app/match_event.rs", 66),
-    ("app_state_impl.rs", 2),
-    ("books_op.rs", 16),
-    ("catalogue_remote.rs", 54),
+    ("app/impl_08.rs", 1),
+    ("catalogue_remote.rs", 19),
     ("cloud_auth.rs", 2),
     ("cloud_auth_inapp.rs", 3),
     ("diag.rs", 5),
-    ("domain.rs", 21),
-    ("endpoints.rs", 4),
-    ("helpers.rs", 5),
-    ("lan_ws.rs", 8),
-    ("local_servers.rs", 9),
-    ("locale.rs", 8),
-    ("media.rs", 10),
+    ("domain.rs", 3),
     ("menu_images.rs", 1),
-    ("menu_templates.rs", 4),
-    ("net.rs", 49),
-    ("os_paper.rs", 5),
-    ("precise.rs", 4),
-    ("print_android.rs", 4),
-    ("print_bt.rs", 8),
-    ("print_share.rs", 19),
-    ("print_usb.rs", 8),
-    ("print_win.rs", 22),
-    ("receipt_raster.rs", 2),
-    ("runtime.rs", 27),
+    ("menu_templates.rs", 2),
+    ("net.rs", 25),
+    ("receipt_raster.rs", 1),
     ("smoke_script.rs", 13),
-    ("sms_gateway.rs", 1),
-    ("startup.rs", 3),
-    ("store.rs", 243),
-    ("store_counter_drafts.rs", 7),
-    ("store_ops.rs", 37),
-    ("store_recipes.rs", 7),
-    ("store_running.rs", 4),
-    ("store_service.rs", 6),
-    ("store_stock_sync.rs", 4),
+    ("store.rs", 17),
+    ("store_counter_drafts.rs", 2),
+    ("store_ops.rs", 1),
+    ("store_recipes.rs", 3),
+    ("store_stock_sync.rs", 2),
     ("store_sync_money.rs", 2),
-    ("store_template.rs", 18),
-    ("store_whatsapp.rs", 12),
-    ("template_cli.rs", 4),
-    ("thumbs.rs", 5),
-    ("types.rs", 5),
-    ("upi_qr.rs", 4),
-    ("whatsapp_cloud.rs", 3),
+    ("store_template.rs", 3),
+    ("template_cli.rs", 3),
 ];
 
 #[test]
@@ -637,6 +608,126 @@ fn every_close_day_row_name_reads_in_the_persons_language() {
         assert!(best_match(&patterns, name).is_some(), "{name}");
     }
     let _ = std::fs::remove_file(path);
+}
+
+/// Every line of the Reports screen (Today, This month, Outstanding,
+/// Balance sheet) reads in the person's language: a heading, a line or a
+/// figure's name. The books write the reports in English; a new line needs
+/// its key in `REPORT_LABEL_KEYS`, or it shows in English only.
+#[test]
+fn every_reports_line_reads_in_the_persons_language() {
+    use crate::domain::{new_id, Cart, MoneyMoveKind, Money, PayMethod, Product};
+    let path = crate::test_dirs::run_root().join(format!("khaynjo-reports-{}.sqlite3", new_id()));
+    let store = crate::store::Store::open_path(&path).unwrap();
+    let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+    store
+        .upsert_product(&Product::new_basic(new_id(), "Thali", Money::from_rupees(200)))
+        .unwrap();
+    let thali = store.list_products(false).unwrap().remove(0);
+    let party = store.add_customer_kind("Sharma Family", "", "Customer").unwrap();
+    let supplier = store.add_customer_kind("Ravi Dairy", "", "Supplier").unwrap();
+    let mut cart = Cart::default();
+    cart.add_or_bump(&thali);
+    let draft = cart.to_sale_draft().unwrap();
+    store.finalize_sale(&draft, PayMethod::Credit, None, Some(&party.id), &owner).unwrap();
+    store.finalize_sale(&draft, PayMethod::Cash, None, None, &owner).unwrap();
+    store
+        .record_purchase_ex("Ravi Dairy", &supplier.id, true, &[(thali.id.clone(), 1000, 5000)], "", &owner)
+        .unwrap();
+    store.add_expense(3000, "Gas", "", &owner).unwrap();
+    store.post_money_movement(MoneyMoveKind::TillToBank, 10_000, "evening", &owner).unwrap();
+    // The shop's own word for its pay rail ("UPI", "Raast") is its own.
+    let digital = store.fiscal_settings().unwrap().digital_pay_label().to_string();
+    let patterns: Vec<Pattern> = REPORT_LABEL_KEYS.iter().map(|key| pattern(key, &en(key))).collect();
+    let reads = |text: &str| text == digital || best_match(&patterns, text).is_some();
+    // A figure's name: the words before ": 2" or before its amount.
+    let name_of = |part: &str| -> String {
+        if let Some((name, _)) = part.split_once(": ") {
+            return name.trim().to_string();
+        }
+        let words: Vec<&str> = part.split(' ').collect();
+        let cut = words
+            .iter()
+            .position(|w| {
+                w.starts_with('₹') || w.trim_matches(['(', ')']).chars().all(|c| c.is_ascii_digit() || c == '.')
+            })
+            .unwrap_or(words.len());
+        words[..cut].join(" ")
+    };
+    let mut read = 0;
+    for text in [
+        store.books_report_today_for_mode(crate::business_day::BusinessDayMode::UntilDayClose).unwrap(),
+        store.books_report_today_for_mode(crate::business_day::BusinessDayMode::CalendarMidnight).unwrap(),
+        store.books_report_text("month").unwrap(),
+        store.outstanding_pack_text().unwrap(),
+        store.balance_sheet_text().unwrap(),
+    ] {
+        for line in text.lines() {
+            let line = line.trim().trim_matches('=').trim().trim_end_matches(':');
+            if line.is_empty() || line.chars().all(|c| c == '—') {
+                continue;
+            }
+            // "Ravi Dairy · Supplier — ₹50.00" is the shop's own words and a figure.
+            if line.starts_with("Ravi Dairy") && line.contains(" — ") {
+                continue;
+            }
+            let whole = reads(line);
+            let parts = || line.split(" · ").map(name_of).filter(|n| n.chars().any(char::is_alphabetic));
+            assert!(
+                whole || parts().all(|n| reads(&n)),
+                "\"{line}\" reads in English only ({:?}):\n{text}",
+                parts().filter(|n| !reads(n)).collect::<Vec<_>>()
+            );
+            read += 1;
+        }
+    }
+    assert!(read > 80, "{read}");
+    // In Hindi, a line keeps the shop's words and its figures.
+    let dr = report_label("hi", "Dr Sharma Family · Customer · ₹200.00");
+    assert!(dr.contains("Sharma Family · Customer") && dr.contains("₹200.00") && !dr.starts_with("Dr "), "{dr}");
+    assert_eq!(report_label("hi", "Revenue"), t("hi", "rp_revenue"));
+    let _ = std::fs::remove_file(path);
+}
+
+/// A person's label reads its built-in role in the person's language and
+/// keeps a job title the shop typed, in whatever language it was typed.
+/// The books keep the English label as who did what; a picker still finds
+/// the person by either.
+#[test]
+fn a_staff_label_reads_its_built_in_role_in_the_persons_language() {
+    use crate::domain::{StaffFeatures, StaffMember, StaffRole};
+    let member = |name: &str, role: StaffRole| StaffMember {
+        id: name.into(),
+        name: name.into(),
+        role_title: String::new(),
+        role,
+        pin_hash: String::new(),
+        active: true,
+        login_id: String::new(),
+        password_hash: String::new(),
+        features: StaffFeatures::for_role(role),
+    };
+    let mut cashier = member("Asha", StaffRole::Cashier);
+    cashier.login_id = "asha".into();
+    assert_eq!(cashier.lock_label(), "Asha (Cashier) · asha");
+    let hindi = cashier.lock_label_in("hi");
+    assert_eq!(hindi, format!("Asha ({}) · asha", t("hi", "role_cashier")));
+    assert_ne!(hindi, cashier.lock_label());
+    assert!(cashier.answers_to_label(&hindi, "hi", false));
+    assert!(cashier.answers_to_label("asha (cashier) · asha", "hi", true));
+    // A typed job title is the shop's own word, in any language.
+    for typed in ["Head Chef", "मुख्य रसोइया"] {
+        cashier.role_title = typed.into();
+        assert_eq!(cashier.lock_label_in("hi"), format!("Asha ({typed}) · asha"));
+        assert_eq!(cashier.lock_label_in("ta"), format!("Asha ({typed}) · asha"));
+    }
+    let owner = member("Jahir", StaffRole::Owner);
+    assert_eq!(owner.lock_label_in("hi"), format!("Jahir ({})", t("hi", "owner")));
+    // Who sold on the Close day card, as the books wrote it.
+    let row = "Asha (Cashier) · 1 bill · ₹200.00";
+    let shown = report_sub_row("hi", "By staff", row);
+    assert!(shown.starts_with(&format!("Asha ({})", t("hi", "role_cashier"))), "{shown}");
+    assert_eq!(report_sub_row("hi", "By staff", "Asha (Head Chef) · 1 bill · ₹200.00").split(" · ").next(), Some("Asha (Head Chef)"));
 }
 
 /// A row's name in the person's language keeps the shop's own words (its

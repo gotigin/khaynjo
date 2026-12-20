@@ -1447,6 +1447,545 @@ msg_table_order_changed	Objednávka tohoto stolu se změnila — zkontrolujte ji
 msg_cloud_delete_pending	Záloha v cloudu ještě není smazaná ({why}). Synchronizace s cloudem zůstane vypnutá, dokud nebude smazaná; Khaynjo to dál zkouší.
 msg_cloud_sign_in_ended	Vaše přihlášení ke Khaynjo cloudu skončilo, takže se tento obchod nezálohuje. Přihlaste se znovu v Nastavení → Khaynjo účet.
 msg_cloud_changes_held	Nepodařilo se zálohovat změny: {n}. Khaynjo cloud je odložil stranou. Zůstávají na tomto zařízení; novější změny se zálohují jako obvykle.
+msg_cloud_no_plan	Tento obchod nemá žádný tarif živého cloudu — do cloudu se nic nezálohuje. Pokladna funguje jako dřív.
+msg_cloud_plan_ended	Cloudový tarif tohoto obchodu skončil — do cloudu se nic nezálohuje. Pokladna funguje jako dřív.
+msg_cloud_support_only	Tarif tohoto obchodu zahrnuje jen podporu — zálohování do cloudu jeho součástí není.
+msg_cloud_retrieve_only	Cloudový tarif tohoto obchodu skončil. Jeho kopii v cloudu lze stále stáhnout; nové změny se nezálohují.
+msg_cloud_caught_up	Synchronizováno s cloudem.
+msg_cloud_sync_in_progress	Probíhá synchronizace…
+msg_cloud_paused_after_wipe	Synchronizace pozastavena po vymazání — zvolte «Obnovit» nebo «Začněte znovu» v sekci «Zálohování».
+msg_cloud_not_backed_up	Změny, které ještě nejsou zálohované: {n}.
+msg_cloud_waiting_to_apply	Změny z cloudu čekající na použití: {n}.
+msg_cloud_unsent_and_waiting	Neodesláno místně: {unsent}, čeká na použití z cloudu: {n}.
+msg_cloud_sync_sent_received	Synchronizace cloudu: odesláno {n} · přijato {total} · {state}
+msg_cloud_plan_live_size	Živý cloud · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Živý cloud
+msg_cloud_plan_paid_until	Cloudový tarif tohoto obchodu: {plan}, zaplaceno do {date}.
+msg_cloud_plan_open_ended	Cloudový tarif tohoto obchodu: {plan}.
+msg_cloud_plan_in_grace	Cloudový tarif tohoto obchodu skončil {date}. Ještě krátce se zálohuje; obnovte ho v sekci «Cloudový obchod».
+msg_did_not_finish_a_page	Tiskárna „{name}“ nedokončila stránku
+msg_did_not_finish_the_job	Tiskárna „{name}“ nedokončila úlohu
+msg_did_not_start_a_page	Tiskárna „{name}“ nezačala tisknout stránku
+msg_did_not_take_the_job	Tiskárna „{name}“ úlohu nepřevzala
+msg_did_not_take_the_page	Tiskárna „{name}“ stránku nepřevzala
+msg_took_none_of_the_job	Tiskárna „{printer}“ nepřevzala nic z úlohy
+msg_amount_cannot_be_negative	Částka nemůže být záporná
+msg_android_printmanager_refused_the_image	Android PrintManager odmítl tiskovou úlohu s obrázkem
+msg_android_printmanager_refused_the_job	Android PrintManager odmítl tiskovou úlohu
+msg_android_has_no_system_printer	Android nemá systémové ovladače tiskáren pro kuchyňské lístky — použijte síťovou adresu (host:9100) v Nastavení → Tiskárny
+msg_android_print_service_is_only	Tisková služba Android funguje jen v systému Android
+msg_app_template_is_not_offered	Šablona aplikace teď není k dispozici
+msg_area_order_saved	Pořadí oblastí uloženo
+msg_at_most_custom_bill_lines	Nejvýše {n} vlastních řádků účtu
+msg_at_most_custom_kot_lines	Nejvýše {n} vlastních řádků KOT
+msg_backup_created	Záloha vytvořena
+msg_bluetooth_address_must_be_six	Adresa Bluetooth musí mít šest bajtů (zadáno {s}) — použijte bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Tisk přes Bluetooth není v tomto systému podporován
+msg_bluetooth_write_failed_for_pair	Zápis přes Bluetooth na {mac} selhal — spárujte tiskárnu, a pokud Android požádá o povolení „Zařízení v okolí“, povolte ho a tiskněte znovu
+msg_book_selected_add_opening_items	Kniha vybrána — níže přidejte počáteční položky / zápočet, pak «Hotovo — otevřené knihy»
+msg_booking_not_found	Rezervace nenalezena
+msg_busy	Zaneprázdněno
+msg_cancelled	Zrušeno
+msg_cannot_change_owner_setup_this	Nastavení vlastníka nelze tímto způsobem měnit
+msg_category_set_to_add_or	Kategorie nastavena na {category} — položku do ní zařadíte pomocí «Přidat položku» nebo «Uložit»
+msg_checking_whatsapp	Kontroluji WhatsApp…
+msg_could_not_read_that_backup	Tuto zálohu se nepodařilo přečíst
+msg_could_not_read_that_photo	Tuto fotku se nepodařilo přečíst
+msg_could_not_read_the_category	Fotku kategorie se nepodařilo přečíst: {e}
+msg_could_not_read_the_file	Soubor se nepodařilo přečíst: {e}
+msg_could_not_read_the_icon	Ikonu se nepodařilo přečíst: {e}
+msg_could_not_read_the_photo	Fotku se nepodařilo přečíst: {e}
+msg_could_not_read_the_picture	Obrázek se nepodařilo přečíst: {e}
+msg_could_not_remove_they_are	{removed_name} nelze odebrat — je stále v týmu
+msg_could_not_start_the_copy	Kopírování se nepodařilo spustit
+msg_count_the_drawer_and_type	Spočítejte hotovost v zásuvce a zadejte ji
+msg_counted_cash_cannot_be_negative	Spočítaná hotovost nemůže být záporná
+msg_creating_backup	Vytvářím zálohu…
+msg_currency	Měna: {code}
+msg_customer_has_no_phone_number	Zákazník nemá telefonní číslo
+msg_customer_has_not_consented_to	Zákazník nedal souhlas se zprávami přes WhatsApp
+msg_days_must_be_a_number	Počet dní musí být číslo (1–90)
+msg_decode_image	Dekódování obrázku: {e}
+msg_deleting_cloud_backup	Mažu zálohu v cloudu…
+msg_device_gone	Zařízení už není dostupné
+msg_diagnostics_level	Úroveň diagnostiky: {level}
+msg_diagnostics_not_ready	Diagnostika není připravena
+msg_downloaded_shelf_is_empty	Police stažených je prázdná
+msg_encode_webp	Kódování WebP: {e}
+msg_enter_seconds_as_a_number	Zadejte sekundy jako číslo (3–60)
+msg_factor_must_be_a_number	Koeficient musí být číslo > 0
+msg_finish_owner_pin_setup_before	Před přidáním personálu dokončete nastavení PIN vlastníka
+msg_gateway_address_or_token_is	Adresa brány nebo token chybí
+msg_guest_name_required	Je třeba zadat jméno hosta
+msg_guests_can_t_be_negative	Počet hostů nemůže být záporný
+msg_guests_must_be_a_whole	Počet hostů musí být celé číslo
+msg_icon_selected_tap_save_brand	Ikona vybrána — klepněte na «Uložit značku»
+msg_importing_the_menu_template_on	Importuji šablonu menu na zařízení obchodu…
+msg_items_must_be_a_number	Počet položek musí být číslo (1–100)
+msg_local_wipe_done_cloud_delete	Místní data vymazána; smazání v cloudu vyžaduje přihlášení
+msg_login_saved_for	Přihlašovací údaje uloženy pro {who}
+msg_making_backup_copy	Vytvářím záložní kopii…
+msg_menu_photos_ready	Fotky menu připraveny ({n})
+msg_missing_backups_import_branch_snapshot	Chybí backups/import_branch_snapshot.json
+msg_missing_product	Chybí produkt
+msg_name_required	Je třeba zadat jméno
+msg_new_pairing_code_devices_already	Nový párovací kód {code} — již spárovaná zařízení fungují dál
+msg_new_party_form_cleared	Nová strana — formulář vymazán
+msg_no_autostart_folder_on_this	V tomto systému není složka automatického spouštění
+msg_no_books_open	Nejsou otevřené žádné knihy
+msg_no_branch_matches	Žádná pobočka neodpovídá „{branch}“
+msg_no_home_folder_on_this	V tomto systému není domovská složka
+msg_no_local_server_tests_use	Žádný místní server (testy používají vlastní knihy)
+msg_no_local_server_yet_choose	Zatím žádný místní server — zvolte «Režim serveru»
+msg_no_menu_item_named	V menu není položka „{name}“
+msg_no_store_path_to_save	Chybí cesta k úložišti pro uložení tiskáren
+msg_no_such_uncleared_movement	Takový nevyrovnaný pohyb neexistuje
+msg_not_a_picker_row	Toto není řádek výběru
+msg_not_a_unit_row	Toto není řádek jednotky
+msg_not_allowed	Nepovoleno
+msg_not_allowed_for_your_role	Pro vaši roli nepovoleno
+msg_not_allowed_to_change_whatsapp	Souhlas s WhatsApp nesmíte měnit
+msg_not_allowed_to_change_whatsapp_2	Nastavení WhatsApp nesmíte měnit
+msg_not_allowed_to_send_whatsapp	Účty přes WhatsApp nesmíte posílat
+msg_not_allowed_to_test_whatsapp	WhatsApp nesmíte testovat
+msg_not_base64	Není to base64
+msg_nothing_called_in_stock	Na skladě není nic s názvem „{item}“
+msg_nothing_to_attach	Není co připojit
+msg_os_document_needs_a_system	Dokument OS potřebuje systémovou tiskovou frontu — toto je přímé zařízení. Zvolte ESC/POS, nebo použijte pojmenovanou frontu.
+msg_only_owner_can_add_branches	Pobočky může přidávat jen vlastník
+msg_only_owner_can_change_in	Značku v aplikaci může měnit jen vlastník
+msg_only_owner_can_export_a	Den pobočky může exportovat jen vlastník
+msg_only_owner_can_import_a	Den pobočky může importovat jen vlastník
+msg_only_owner_can_see_the	Souhrn může vidět jen vlastník
+msg_only_owner_can_switch_branch	Pobočku může přepnout jen vlastník
+msg_opening_csv_picker	Otevírám výběr souboru CSV…
+msg_opening_cash_cannot_be_negative	Počáteční hotovost nemůže být záporná
+msg_opening_cloud_shop	Otevírám obchod v cloudu…
+msg_opening_credit_for	Otevírací zápočet pro {party}
+msg_opening_file_picker	Otevírám výběr souboru…
+msg_opening_icon_picker	Otevírám výběr ikony…
+msg_opening_image_picker	Otevírám výběr obrázku…
+msg_opening_logo_picker	Otevírám výběr loga…
+msg_opening_photo_picker	Otevírám výběr fotky…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Nejprve spárujte tuto další pokladnu se zařízením obchodu
+msg_payment_qr_cleared	QR pro platbu odstraněn
+msg_photo_selected	Vybraná fotka: {file}
+msg_pick_a_category_first	Nejprve vyberte kategorii
+msg_pick_a_party_first_parties	Nejprve vyberte stranu (karta «Strany»)
+msg_pick_a_public_template	Vyberte veřejnou šablonu
+msg_pick_a_staff_member_to	Vyberte zaměstnance ke zkopírování — ne vlastníka
+msg_pick_a_template	Vyberte šablonu
+msg_pick_who_to_edit_first	Nejprve vyberte, koho upravit — pak «Odebrat vybrané»
+msg_picker_cancelled	Výběr zrušen
+msg_preset	Předvolba: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Množství musí být celé číslo
+msg_quantity_must_be_more_than	Množství musí být větší než nula
+msg_read_image	Čtení obrázku: {e}
+msg_receipt_copied_file_not_saved	Účtenka zkopírována · soubor neuložen ({e})
+msg_reorder_level_must_be_a	Úroveň pro doobjednání musí být celé číslo
+msg_restored_from_the_books_before	Obnoveno z {backup} — knihy před obnovou jsou uloženy jako {saved}
+msg_restoring_backup	Obnovuji zálohu…
+msg_restoring_from_cloud	Obnovuji z cloudu…
+msg_roll_up_ready	Souhrn připraven
+msg_select_an_entry_first	Nejprve vyberte záznam
+msg_server_database_missing	Chybí databáze serveru
+msg_server_not_found	Server nenalezen
+msg_set_a_upi_id_vpa	Nastavte UPI ID (VPA) v Nastavení → Formát faktury
+msg_set_amount_must_be_a	Nastavená částka musí být číslo
+msg_set_up_owner_first_then	Nejprve nastavte vlastníka, pak přidejte personál v části «Tým»
+msg_sign_in_required	Je třeba se přihlásit
+msg_sign_in_to_cloud_to	Pro smazání zálohy se přihlaste do cloudu
+msg_sign_in_to_cloud_to_2	Pro obnovení se přihlaste do cloudu
+msg_stamp_cleared	Razítko odstraněno
+msg_starting_with_this_computer_is	«Začněte s tímto počítačem» tu není k dispozici
+msg_station_not_found	Stanice nenalezena
+msg_storage_error	Chyba úložiště: {e}
+msg_that_booking_is_no_longer	Tato rezervace už není otevřená
+msg_this_bill_has_no_customer	Tento účet nemá zákazníka — vyberte stranu s telefonem a souhlasem
+msg_this_install_already_has_a	Tato instalace už má server obchodu — použijte Nastavení → Zálohování → Obnovit zálohu.
+msg_type_a_new_pin_a	Zadejte nový PIN, nové heslo, nebo obojí
+msg_type_an_area_name_e	Zadejte název oblasti (např. AC)
+msg_type_like_buy_2_thali	Pište ve tvaru: Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	Zadejte název pobočky, na kterou chcete přepnout
+msg_type_the_uncleared_from_the	Zadejte číslo (#) nevyrovnaného pohybu ze seznamu
+msg_usb_printer_not_found_plug	USB tiskárna {vid}:{pid} nenalezena — připojte ji (OTG/host), nebo použijte host:9100
+msg_usb_printer_not_found_plug_2	USB tiskárna {vid}:{pid} nenalezena — připojte ji, nebo použijte host:9100
+msg_usb_printing_is_not_supported	Tisk přes USB není v tomto systému podporován
+msg_usb_write_failed_for_usb	Zápis přes USB na usb:{key} selhal — připojte přes OTG a povolte přístup k USB
+msg_usb_has_no_cups_queue	USB {vid}:{pid} nemá frontu CUPS — přidejte tiskárnu v Nastavení systému → Tiskárny, nebo použijte host:9100
+msg_unknown_booking_status	Neznámý stav rezervace
+msg_unknown_picker_row	Neznámý řádek výběru
+msg_unlock_as_owner_to_change	Pro změnu značky odemkněte jako vlastník
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud není na serveru nastaven
+msg_whatsapp_key_file_is_damaged	Soubor klíče WhatsApp je poškozen — klepněte na «Odpojit» a připojte se znovu
+msg_whatsapp_outcome_unknown_after_upload	Výsledek WhatsApp po nahrání není znám — před opakováním zkontrolujte odchozí frontu ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Výsledek WhatsApp není znám — před opakováním zkontrolujte odchozí frontu ({m})
+msg_windows_does_not_know_the	Windows nezná tiskárnu „{name}“
+msg_write_webp	Zápis WebP: {e}
+msg_you_cannot_change_your_own	Své vlastní obrazovky ani práva měnit nemůžete — požádejte vlastníka
+msg_a_slip_could_not_be	lístek se nepodařilo vykreslit ani odeslat (vnitřní chyba) — vytiskněte ho znovu
+msg_bad_bluetooth_address	chybná adresa Bluetooth {mac}
+msg_bad_usb_id	chybné USB ID
+msg_bad_usb_id_use_usb	chybné USB ID {raw} — použijte usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	nelze otevřít socket Bluetooth — je nainstalován BlueZ a zapnutý Bluetooth?
+msg_cannot_open_usb_printer_windows	nelze otevřít USB tiskárnu {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	nelze otevřít {port} pro {what} (Windows error {code}) — je zapnutá a v dosahu?
+msg_cannot_open	nelze otevřít {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	tiskárna Bluetooth {mac} je nedostupná ({err}) — nejprve ji spárujte v nastavení systému
+msg_content_targets_exist_on_android	cíle content:// existují jen v systému Android
+msg_content_write_failed	zápis do content:// selhal
+msg_decrypt_failed_reconnect_whatsapp_credential	dešifrování selhalo — znovu připojte přihlašovací údaje WhatsApp
+msg_encrypt_failed	šifrování selhalo
+msg_full_patch_missing_books	v úplné opravě chybí knihy
+msg_held_job_could_not_be	pozdrženou úlohu {job} nelze smazat (Windows error {code}); přečteno: {read}
+msg_last_session_mode_must_be	režim poslední relace musí být server, nebo klient
+msg_lp_did_not_start	lp se nespustil ({e})
+msg_lpstat_did_not_start	lpstat se nespustil ({e})
+msg_missing_sec_websocket_key	chybí Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	pro {mac} není port COM Bluetooth — spárujte tiskárnu a zapněte sériový port
+msg_no_bluetooth_serial_device_for	pro {mac} není sériové zařízení Bluetooth — spárujte tiskárnu v Nastavení systému
+msg_no_printing_system_cups_add	žádný tiskový systém (CUPS) — přidejte kuchyňskou tiskárnu jako host:9100 v Nastavení → Tiskárny
+msg_pick_a_real_printer	vyberte skutečnou tiskárnu
+msg_pick_the_kitchen_printer_by	vyberte kuchyňskou tiskárnu podle názvu, nebo použijte síťovou adresu (host:9100) v Nastavení → Tiskárny
+msg_print_worker_failed_to_start	tiskový proces se nespustil ({e})
+msg_print_worker_stopped_restart_the	tiskový proces se zastavil — restartujte aplikaci a zkuste to znovu
+msg_printing_is_not_supported_on	tisk není v tomto systému podporován
+msg_secret_blob_too_short	tajný blok je příliš krátký
+msg_the_driver_of_did_not	ovladač tiskárny „{name}“ nevrátil svá nastavení
+msg_the_driver_of_did_not_2	ovladač tiskárny „{name}“ se neotevřel
+msg_the_driver_of_does_not	ovladač tiskárny „{name}“ neuvádí, na jaký papír je nastaven
+msg_the_driver_of_does_not_2	ovladač fronty {queue} neuvádí, na jaký papír je nastaven
+msg_the_driver_of_lists_no	ovladač fronty {queue} neuvádí žádné velikosti papíru
+msg_the_job_could_not_be	úlohu nelze pozdržet (Windows error {code})
+msg_the_job_s_size_could	velikost úlohy nelze přečíst (Windows error {code})
+msg_the_paper_is_chosen_in	papír se volí v systémovém dialogu tisku
+msg_the_paper_sizes_of_could	velikosti papíru fronty {queue} nelze přečíst ({e})
+msg_the_slip_could_not_be	lístek nelze vykreslit
+msg_the_spooled_job_could_not	úlohu ve frontě nelze přečíst (Windows error {code}); velikost {size}
+msg_thermal_bytes_need_network_bluetooth	termální data potřebují síť, Bluetooth, USB, nebo pojmenovanou frontu — tisk Android je pro dokument OS
+msg_this_computer_has_no_default	tento počítač nemá výchozí tiskárnu
+msg_this_computer_has_no_printing	tento počítač nemá tiskový systém (CUPS) — místo toho se otevřel lístek
+msg_ws_closed	ws uzavřeno
+msg_ws_handshake_closed	ws handshake uzavřen
+msg_ws_handshake_too_large	ws handshake je příliš velký
+msg_ws_send_failed	ws odeslání selhalo
+msg_ws_silent	ws mlčí
+msg_ws_upgrade_refused	ws upgrade odmítnut: {why}
+msg_is_not_a_printer_address	{addr} není adresa tiskárny
+msg_for_kitchen_tickets_prefer_a	{detail} — pro kuchyňské lístky raději použijte síťovou adresu (host:9100) v Nastavení → Tiskárny
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} potřebuje frontu CUPS typu raw, nebo použijte host:9100
+msg_set_your_price_then_add	{name} — nastavte cenu, pak «Přidat položku»
+msg_did_not_take_the_whole	{what} nepřevzal celý lístek
+msg_empty_file	Prázdný soubor
+msg_unknown_guest_list	Neznámý seznam hostů „{other}“
+msg_party_not_found	Strana nenalezena
+msg_unknown_menu_template	Neznámá šablona menu „{template_id}“
+msg_csv_must_be_utf_8	CSV musí být text v UTF-8
+msg_unknown_bank_movement	Neznámý bankovní pohyb
+msg_branch_not_found	Pobočka nenalezena
+msg_only_owner_or_admin_can	Historii může vymazat jen vlastník nebo Admin
+msg_that_item_is_no_longer	Tato položka už není v části «Položky»
+msg_private_code_must_be_digits	Soukromý kód musí mít {PRIVATE_CODE_LEN} číslic
+msg_private_code_must_be_digits_2	Soukromý kód smí obsahovat jen číslice
+msg_unsupported_catalogue_index_schema_want	Nepodporované schéma indexu katalogu {n} (očekáváno {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Nepodporované schéma manifestu katalogu {n} (očekáváno {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	V manifestu katalogu chybí id
+msg_catalogue_manifest_missing_title	V manifestu katalogu chybí název
+msg_template_id_required	Je nutné id šablony
+msg_unsafe_catalogue_path	Nebezpečná cesta v katalogu „{rel}“
+msg_download_state	stav stahování: {e}
+msg_checksum_mismatch	Kontrolní součet nesouhlasí: {rel}
+msg_unsupported_items_index_schema_want	Nepodporované schéma indexu položek {n} (očekáváno {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Balíčky z police jsou jen veřejné
+msg_stub_template	zástupná šablona: {e}
+msg_catalogue_manifest_missing_template	V manifestu katalogu chybí šablona
+msg_template_checksum_mismatch	Kontrolní součet šablony nesouhlasí
+msg_no_template_json_in	Žádný template.json v {path}
+msg_currency_scale_overflow	Přetečení měřítka měny
+msg_amount_overflow	Přetečení částky
+msg_money_overflow	Přetečení peněžní hodnoty
+msg_bad_modifier_price_for	Neplatná cena příplatku pro „{name}“
+msg_modifier_price_cannot_be_negative	Cena příplatku nesmí být záporná
+msg_option_group_needs_a_name	Skupina možností potřebuje název (např. Velikost*: Malá=199 nebo Přísady+3: …)
+msg_bad_max_after_in_use	Neplatné maximum za + v „{raw}“ — použijte Přísady+3:
+msg_add_on_max_is_at	Doplňků smí být nejvýše 20
+msg_bad_schedule_price_in	Neplatná cena podle rozvrhu v „{part}“
+msg_schedule_price_cannot_be_negative	Cena podle rozvrhu nesmí být záporná
+msg_schedule_window_needs_a_time	Časové okno rozvrhu potřebuje časový rozsah
+msg_schedule_needs_hh_mm_hh	Rozvrh potřebuje HH:MM-HH:MM v „{part}“
+msg_time_range_needs_hh_mm	Časový rozsah musí být HH:MM-HH:MM, zadáno „{s}“
+msg_bad_time_want_hh_mm	Neplatný čas „{s}“ (očekáváno HH:MM)
+msg_bad_day	Neplatný den „{a}“
+msg_not_a_branch_snapshot	Není to snímek pobočky: {e}
+msg_not_a_plain_http_s	není to obyčejná adresa http(s)
+msg_a_development_build_talks_only	vývojová verze komunikuje jen s tímto počítačem nebo LAN, ne s {host}
+msg_a_release_build_talks_to	produkční verze komunikuje s produkcí jen přes https
+msg_a_release_build_never_talks	produkční verze nikdy nekomunikuje s místní ani LAN adresou ({host})
+msg_type_a_range_like_d1	Zadejte rozsah, např. D1-D20
+msg_quantity_required	Je nutné množství
+msg_quantity_must_be_a_number	Množství musí být číslo
+msg_amount_required	Je nutná částka
+msg_invalid_amount	Neplatná částka
+msg_too_many_decimal_places	Příliš mnoho desetinných míst
+msg_invalid_percent	Neplatné procento
+msg_percent_must_be_between_0	Procento musí být mezi 0 a 100
+msg_this_template_is_for_not	Tato šablona je pro {app}, ne pro Khaynjo
+msg_this_template_needs_a_newer	Tato šablona vyžaduje novější Khaynjo — nejdřív aktualizujte aplikaci
+msg_windows_did_not_allow_it	Windows to nepovolil (výzva správce byla odmítnuta)
+msg_the_firewall_rule_was_not	Pravidlo brány firewall nebylo přidáno — zeptejte se toho, kdo spravuje účet správce tohoto počítače
+msg_no_admin_prompt_on_this	Na tomto počítači není výzva správce (pkexec: {e}) — otevřete TCP {DEFAULT_PORT} a UDP {DISCOVERY_PORT} v jeho firewallu
+msg_the_firewall_still_blocks_tcp	Firewall stále blokuje TCP {DEFAULT_PORT} — otevřete ho v nastavení firewallu
+msg_could_not_free_port_for	Port {DEFAULT_PORT} se pro tento obchod nepodařilo uvolnit — restartujte aplikaci
+msg_shop_lan_is_starting_tap	LAN obchodu se spouští — znovu klepněte na «Povolit další pokladny»
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} je obsazený — zavřete druhou aplikaci obchodu na tomto počítači a pak znovu «Povolit další pokladny» ({e})
+msg_every_sent_dish_is_skipped	Všechna odeslaná jídla se přeskakují — u těch, která chcete vytisknout znovu, klepněte na «V tisku»
+msg_missing_kot_id_send_a	Chybí id KOT — nejdřív odešlete KOT, pak tiskněte znovu
+msg_kot_has_no_dishes_to	KOT {kot_no} nemá žádná jídla k tisku
+msg_not_allowed_to_reprint_kitchen	Nemá oprávnění znovu tisknout do kuchyně: {name}
+msg_no_cancelled_dishes_on_this	Na této objednávce nejsou žádná zrušená jídla
+msg_not_allowed_to_print_kitchen	Nemá oprávnění tisknout do kuchyně: {name}
+msg_connection_closed_before_the_request	spojení bylo ukončeno dřív, než byl požadavek kompletní
+msg_customer_not_found_pick_an	Zákazník nenalezen — vyberte existující stranu
+msg_customer_required	Je nutný zákazník
+msg_bad_pay_method	neplatný způsob platby
+msg_table_not_found_2	stůl nenalezen
+msg_needs_a_customer	{what} potřebuje zákazníka
+msg_multi_tender_sale_must_use	Prodej s více platidly musí používat způsob platby split
+msg_amount_does_not_fit_in	Částka {value} se nevejde do 64bitového celého čísla (přetečení)
+msg_expected_a_whole_number_got	Očekáváno celé číslo, zadáno {value}
+msg_could_not_build_bill_image	nepodařilo se vytvořit obrázek účtu
+msg_these_books_were_written_by	Tyto knihy zapsala novější verze Khaynjo (schéma {from}). K jejich otevření nainstalujte tu verzi — tato verze otevírá jen schéma {SCHEMA_VERSION} a starší. Vaše soubory nebyly změněny.
+msg_could_not_check_the_books	Knihy se nepodařilo zkontrolovat: {e}
+msg_these_books_are_damaged_restore	Tyto knihy jsou poškozené ({check}). Obnovte zálohu v Nastavení → Zálohování (nebo zkopírujte dobrý soubor .sqlite3 do složky záloh). Soubor nebyl aktualizován.
+msg_owner_pin_is_already_set	PIN vlastníka už je nastaven
+msg_pin_must_be_4_12	PIN musí mít 4–12 číslic
+msg_owner_account_missing	Chybí účet vlastníka
+msg_no_pin_reset_is_pending	Žádné obnovení PIN nečeká
+msg_choose_a_pin_other_than	Zvolte jiný PIN než 0000
+msg_pairing_code_missing	chybí párovací kód
+msg_server_address_required	Je nutná adresa serveru
+msg_server_id_missing	chybí id serveru
+msg_opening_credit_is_only_during	Počáteční úvěr lze zadat jen při nastavení
+msg_only_the_owner_can_seed	Počáteční úvěr může zadat jen vlastník
+msg_opening_balance_must_be_0	Počáteční zůstatek musí být > 0
+msg_table_name_required	Je nutný název stolu
+msg_a_table_named_already_exists	Stůl s názvem {name} už existuje
+msg_this_table_has_an_open	Tento stůl má otevřenou objednávku — nejdřív ji vyúčtujte, přesuňte nebo uvolněte
+msg_product_not_found	Produkt nenalezen
+msg_no_printer_for_that_place	Pro toto místo není tiskárna — přiřaďte ji na zařízení obchodu
+msg_kitchen_no_station_does_not	«Kuchyň (bez stanice)» netiskne
+msg_enter_at_least_one_payment	Zadejte aspoň jednu částku platby
+msg_do_not_nest_mixed_pay	Smíšenou platbu nevnořujte
+msg_use_cash_upi_card_and	Použijte «Hotovost», «UPI», «Karta» a/nebo «Na účet»
+msg_each_tender_can_appear_only	Každé platidlo se smí objevit jen jednou
+msg_pick_a_customer_for_the	Vyberte zákazníka pro část «Na účet»
+msg_payment_parts_must_equal_bill	Části platby ({sum}) se musí rovnat účtu ({charged})
+msg_a_0_bill_needs_one	Účet na ₹0 potřebuje jeden způsob platby na ₹0
+msg_each_payment_amount_must_be	Každá částka platby musí být > 0
+msg_expense_must_be_0	Výdaj musí být > 0
+msg_not_allowed_to_log_expenses	Nemá oprávnění zapisovat výdaje
+msg_say_how_the_expense_was	Uveďte, jak byl výdaj zaplacen
+msg_payment_parts_must_equal_the	Části platby ({sum}) se musí rovnat výdaji ({amount_paise})
+msg_each_part_must_be_0	Každá část musí být > 0, placená hotově, bankou, UPI/rail nebo kartou
+msg_amount_must_be_0	Částka musí být > 0
+msg_not_allowed_to_post_bank	Nemá oprávnění účtovat bankovní pohyby
+msg_bank_movement_not_found	Bankovní pohyb nenalezen
+msg_unknown_language	Neznámý jazyk
+msg_unknown_country_code	Neznámý kód země „{code}“
+msg_tax_rate_name_required	Je nutný název daňové sazby
+msg_tax_rate_must_be_between	Daňová sazba musí být mezi 0 % a 100 %
+msg_tax_rate_not_found	Daňová sazba nenalezena
+msg_no_tax_rate_named_type	Žádná daňová sazba s názvem „{typed}“ — zadejte název nebo procento
+msg_tax_must_be_between_0	Daň % musí být mezi 0 a 100
+msg_only_the_owner_can_change	Další pokladny může měnit jen vlastník
+msg_only_the_owner_can_change_2	Prodeje s nulovou hodnotou může měnit jen vlastník
+msg_period_must_be_1_90	Období musí být 1–90 dní
+msg_show_between_1_and_100	Zobrazit 1 až 100 položek
+msg_use_jpg_jpeg_png_or	Použijte jpg, jpeg, png nebo webp (uloží se jako WebP)
+msg_business_name_required	Je nutný název firmy
+msg_active_branch_missing	Chybí aktivní pobočka
+msg_branch_name_required	Je nutný název pobočky
+msg_branch_name_already_used	Název pobočky už je použit
+msg_category_not_found	Kategorie nenalezena
+msg_category_name_required	Je nutný název kategorie
+msg_station_name_required	Je nutný název stanice
+msg_a_kitchen_station_named_already	Kuchyňská stanice s názvem {name} už existuje
+msg_station_required	Je nutná stanice
+msg_stock_change_must_not_be	Změna zásob nesmí být nulová
+msg_not_enough_stock_for_on	Nedostatek zásob pro {item}: skladem {on_hand}
+msg_purchase_needs_at_least_one	Nákup potřebuje aspoň jednu položku
+msg_on_account_purchase_needs_a	Nákup na účet potřebuje stranu dodavatele
+msg_supplier_party_not_found	Strana dodavatele nenalezena
+msg_purchase_quantity_must_be_0	Nakupované množství musí být > 0
+msg_unit_cost_cannot_be_negative	Jednotková cena nesmí být záporná
+msg_product_not_found_2	Produkt nenalezen: {product_id}
+msg_type_delete_cloud_to_wipe	Zadejte DELETE CLOUD, chcete-li smazat i zálohu v cloudu
+msg_snapshot_has_no_branch_id	Snímek nemá id pobočky
+msg_that_snapshot_is_from_this	Tento snímek je z vlastní pobočky tohoto zařízení
+msg_type_the_variants_e_g	Zadejte varianty, např. Poloviční=120, Celá=200
+msg_note_text_required	Je nutný text poznámky
+msg_use_jpg_jpeg_png_or_2	Použijte jpg, jpeg, png nebo webp
+msg_use_pdf_or_txt	Použijte pdf nebo txt
+msg_unknown_attachment_entity	Neznámý typ přílohy
+msg_no_file_on_this_attachment	V této příloze není žádný soubor
+msg_credit_limit_exceeded_outstanding_limit	Úvěrový limit překročen: dluží {owed} / limit {limit} (paise)
+msg_not_enough_stock_for_on_2	Nedostatek zásob pro {item}: skladem {on_hand}, na účtu {qty}
+msg_voucher_balance_changed_clear_redeem	Zůstatek poukazu se změnil — zrušte uplatnění a zkuste to znovu
+msg_split_parts_must_equal_bill	Části rozdělení ({sum}) se musí rovnat účtu ({total_paise})
+msg_amend_reason_required	Je nutný důvod úpravy
+msg_only_completed_sales_can_be	Upravit lze jen dokončené prodeje
+msg_sale_not_found_or_not	Prodej nenalezen nebo jej nelze upravit
+msg_not_allowed_to_void	Nemá oprávnění stornovat
+msg_void_reason_required	Je nutný důvod storna
+msg_sale_not_found_or_already	Prodej nenalezen nebo už stornován
+msg_not_allowed_to_undo	Nemá oprávnění vracet zpět
+msg_sale_already_voided	Prodej už byl stornován
+msg_too_late_to_undo_void	Na vrácení zpět je pozdě — stornujte prodej raději v «Denní kniha»
+msg_only_the_seller_can_undo	Tento prodej může vrátit zpět jen prodávající
+msg_not_allowed_to_refund	Nemá oprávnění vracet peníze
+msg_refund_reason_required	Je nutný důvod vrácení peněz
+msg_sale_not_found_or_not_2	Prodej nenalezen nebo jej nelze refundovat
+msg_only_the_owner_can_forget	Spárované zařízení může zapomenout jen vlastník
+msg_only_the_owner_can_change_3	Párovací kód může změnit jen vlastník
+msg_the_two_pins_do_not	Oba PINy se neshodují
+msg_emergency_pin_must_be_4	Nouzový PIN musí mít 4–12 číslic
+msg_choose_a_pin_that_is	Zvolte PIN, který není ničí odemykací PIN (ani váš)
+msg_choose_a_pin_that_is_2	Zvolte PIN, který není ničí přihlašovací heslo
+msg_emergency_server_login_needs_a	Nouzové přihlášení k serveru potřebuje uživatelské jméno nebo e-mail
+msg_the_two_passwords_do_not	Obě hesla se neshodují
+msg_emergency_server_password_must_be	Nouzové heslo serveru musí mít aspoň 6 znaků
+msg_choose_a_password_that_is	Zvolte heslo, které není ničí přihlašovací heslo
+msg_choose_a_password_that_is_2	Zvolte heslo, které není ničí odemykací PIN
+msg_choose_a_username_that_is	Zvolte uživatelské jméno, které není ničí přihlašovací jméno zaměstnance
+msg_choose_a_username_that_is_2	Zvolte uživatelské jméno, které není váš běžný cloudový e-mail
+msg_pick_staff_not_owner_for	Pro tento způsob odemknutí vyberte «Zaměstnanci», ne «vlastník»
+msg_owner_admin_or_manager_pin	Ke schválení je nutný PIN vlastníka, Admina nebo manažera
+msg_that_pin_is_not_an	Tento PIN není PIN vlastníka, Admina ani manažera
+msg_could_not_allocate_a_free	Nepodařilo se přidělit volné uživatelské jméno
+msg_staff_name_required	Je nutné jméno zaměstnance
+msg_username_required	Je nutné uživatelské jméno
+msg_username_is_already_used_pick	Uživatelské jméno „{login_id}“ už je použito — zvolte jiné
+msg_not_allowed_to_manage_team	Nemá oprávnění spravovat tým
+msg_cannot_create_or_assign_owner	Takto nelze vytvořit ani přiřadit vlastníka
+msg_cannot_give_a_job_above	Nelze přidělit pozici vyšší než vaši
+msg_cannot_grant_screens_you_do	Nelze udělit obrazovky, které sami nemáte
+msg_cannot_grant_rights_you_do	Nelze udělit práva, která sami nemáte
+msg_cannot_change_owner_this_way	Takto nelze změnit vlastníka
+msg_only_the_owner_can_change_4	Někoho nad vaší pozicí může změnit jen vlastník
+msg_staff_not_found	Zaměstnanec nenalezen
+msg_cannot_change_owner_permissions_this	Takto nelze změnit oprávnění vlastníka
+msg_staff_not_found_or_is	Zaměstnanec nenalezen nebo je vlastník
+msg_cannot_change_owner_login_this	Takto nelze změnit přihlášení vlastníka
+msg_password_must_be_at_least	Heslo musí mít aspoň 4 znaky
+msg_only_the_user_can_change	Své heslo může změnit jen sám uživatel
+msg_only_you_can_change_your	Svůj PIN můžete změnit jen vy
+msg_only_they_can_change_their	Svůj PIN si může změnit jen ten člověk sám
+msg_cannot_deactivate_yourself	Nemůžete deaktivovat sami sebe
+msg_table_is_already_in_use	Stůl je už obsazený
+msg_table_is_not_running	Stůl není aktivní
+msg_this_table_has_an_open_2	Tento stůl má otevřený účet — nejdřív zaznamenejte platbu, pak se uvolní
+msg_not_allowed_for_kitchen	Pro kuchyň není povoleno
+msg_ticket_already_finished	Lístek je už hotový
+msg_only_a_finished_ticket_can	Odvolat lze jen hotový lístek
+msg_that_ticket_is_too_old	Tento lístek je příliš starý na odvolání
+msg_cannot_recall_this_ticket	Tento lístek nelze odvolat
+msg_scheme_name_required	Je nutný název nabídky
+msg_party_name_required	Je nutný název strany
+msg_has_a_debtor_advance_balance	{name} má zůstatek dlužníka/zálohy — před smazáním jej vyrovnejte nebo odepište
+msg_has_a_creditor_ap_balance	{name} má zůstatek věřitele (závazky) — před smazáním jej zaplaťte nebo odepište
+msg_not_allowed_to_collect_credit	Nemá oprávnění vybírat úvěr
+msg_use_cash_upi_rail_or	Použijte «Hotovost», UPI/rail nebo «Karta»
+msg_only_owner_manager_can_write	Úvěr může odepsat jen vlastník/manažer
+msg_nothing_to_write_off_balance	Není co odepsat — zůstatek je už vyrovnaný
+msg_write_off_needs_a_reason	Odpis potřebuje důvod
+msg_nothing_payable_for_this_party	Této straně není co platit
+msg_only_owner_manager_can_write_2	Závazky může odepsat jen vlastník/manažer
+msg_nothing_to_write_off	Není co odepsat
+msg_only_the_owner_can_change_5	Které jednotky se zobrazují ve výběrech, může měnit jen vlastník
+msg_unknown_unit	Neznámá jednotka „{code}“
+msg_unit_code_and_name_required	Je nutný kód a název jednotky
+msg_is_a_currency_not_a	„{code}“ je měna, ne měrná jednotka — peníze se nikdy nepřevádějí jako hmotnost nebo délka
+msg_need_two_different_unit_codes	Jsou nutné dva různé kódy jednotek
+msg_conversion_factor_must_be_0	Převodní koeficient musí být > 0
+msg_unit_does_not_exist_add	Jednotka „{code}“ neexistuje — nejdřív ji přidejte
+msg_is_a_standard_unit_its	„{from_code}“ je standardní jednotka — její převody jsou pevné a automatické. Definujte místo toho druhou jednotku (např. 1 pytel = 25 kg)
+msg_cannot_link_to_different_kinds	Nelze propojit {from_code} ({a}) s {to_code} ({b}) — různé druhy míry
+msg_that_would_make_a_loop	Vznikla by smyčka — „{to_code}“ už vede zpět k „{from_code}“
+msg_cannot_convert_to_different_kinds	Nelze převést {from_code} ({from_family}) na {to_code} ({to_family}) — různé druhy míry
+msg_converted_quantity_is_too_large	Převedené množství je příliš velké
+msg_could_not_write_the_backup	Zálohu se nepodařilo zapsat do {path}: {e}
+msg_could_not_copy_the_backup	Zálohu se nepodařilo zkopírovat do {path}: {e}
+msg_no_backup_at	Žádná záloha v {path}
+msg_could_not_restore_the_books	Obnova se nepodařila — knihy byly zaneprázdněné; zkuste to znovu
+msg_not_enough_stock_for_on_3	Nedostatek zásob pro {name}: skladem {on_hand}, úprava potřebuje {qty}
+msg_is_damaged_pick_another_backup	{file} je poškozený ({check}) — vyberte jinou zálohu
+msg_is_another_app_s_backup	{file} je záloha jiné aplikace, ne těchto knih
+msg_was_made_by_a_newer	{file} vytvořila novější verze Khaynjo (schéma {n}); tato verze otevírá schéma až do {SCHEMA_VERSION}
+msg_bad_counter_draft	Neplatný koncept pokladny: {e}
+msg_no_open_counter_draft_with	Žádný otevřený koncept pokladny s tímto id
+msg_nothing_to_park_add_items	Není co odložit — přidejte položky do košíku
+msg_that_counter_draft_is_no	Tento koncept pokladny už není otevřený
+msg_waitlist_entry_not_found_or	Záznam čekací listiny nenalezen nebo už usazen
+msg_waitlist_entry_not_found	Záznam čekací listiny nenalezen
+msg_only_unsent_lines_can_change	Kuchyň lze změnit jen u neodeslaných řádků
+msg_no_open_order_on_that	Na tomto stole není otevřená objednávka
+msg_no_open_bill	Žádný otevřený účet
+msg_need_at_least_as_many	Pro rovnoměrné rozdělení je třeba aspoň tolik položek jako hostů
+msg_assign_seat_numbers_on_at	Nejdřív přiřaďte čísla míst aspoň dvěma skupinám položek
+msg_no_items_in_that_category	V této kategorii nejsou žádné položky
+msg_price_cannot_be_negative	Cena nesmí být záporná
+msg_give_a_percent_or_a	Zadejte procento nebo pevnou částku
+msg_top_up_must_be_positive	Dobití musí být kladné
+msg_spend_must_be_positive	Útrata musí být kladná
+msg_wallet_has_only	V peněžence je jen {amount}
+msg_voucher_code_required	Je nutný kód poukazu
+msg_voucher_amount_must_be_positive	Částka poukazu musí být kladná
+msg_voucher_not_found	Poukaz nenalezen
+msg_wrong_pin	Špatný PIN
+msg_is_already_clocked_in	{name} už je přihlášen na směnu
+msg_is_not_clocked_in	{name} není přihlášen na směnu
+msg_add_at_least_one_line	Přidejte aspoň jeden řádek
+msg_purchase_order_not_found	Objednávka u dodavatele nenalezena
+msg_po_already_received_or_cancelled	Objednávka u dodavatele je už přijatá nebo zrušená
+msg_unknown_product	Neznámý produkt {pid}
+msg_no_lines_to_transfer	Žádné řádky k převodu
+msg_bad_transfer_file	Neplatný soubor převodu: {e}
+msg_bad_aggregator_file	Neplatný soubor agregátoru: {e}
+msg_at_most_dishes_at_a	Nejvýše {GUEST_ORDER_MAX_ITEMS} jídel najednou
+msg_no_owner_on_books	V knihách není vlastník
+msg_that_dish_is_not_on	Toto jídlo není v menu pro hosty — nic nebylo přidáno
+msg_type_a_message_first	Nejdřív napište zprávu
+msg_channel_must_be_sms_or	Kanál musí být sms nebo whatsapp
+msg_is_not_a_quantity	„{value}“ není množství
+msg_must_be_more_than_0	„{value}“ musí být víc než 0
+msg_write_as_item_quantity_e	Zapište „{part}“ jako Položka=množství, např. Rýže=0.2
+msg_reorder_level_can_t_be	Úroveň pro doobjednání nesmí být záporná
+msg_missing_kot_id	Chybí id KOT
+msg_unknown_kot	Neznámý KOT: {id}
+msg_use_numbers_like_1_to	Použijte čísla jako 1 až 20
+msg_add_at_most_200_tables	Přidejte najednou nejvýše 200 stolů
+msg_stock_move_missing_id	stock.move nemá id
+msg_stock_ran_out_while_charging	Při účtování {product_id} došly zásoby
+msg_read	Čtení {path}: {e}
+msg_write	Zápis {path}: {e}
+msg_only_the_owner_can_export	Obchod jako šablonu může exportovat jen vlastník
+msg_is_not_empty	{path} není prázdný
+msg_scheme_names_an_item_that	Nabídka {scheme} uvádí položku, která už není v menu
+msg_no_usable_template_json_in	Žádný použitelný template.json v {path}: {e}
+msg_tax_rate_must_be_between_2	Daňová sazba {name}: musí být mezi 0 % a 100 %
+msg_recipe_names_not_in_this	{dish}: recept uvádí {item} — není v této šabloně
+msg_scheme_no_item_named	Nabídka {scheme}: žádná položka s názvem {name}
+msg_shop_logo	Logo obchodu: {e}
+msg_unknown_staff_role	Neznámá role zaměstnance „{role}“
+msg_unknown_kot_slip_in_shop	Neznámý kot_slip „{other}“ v shop_defaults.json
+msg_write_thumb	Zápis náhledu: {e}
+msg_type_the_amount_first	Nejdřív zadejte částku
+msg_only_one_way_can_be	Prázdný smí zůstat jen jeden způsob (vezme zbytek)
+msg_each_way_needs_an_amount	Každý způsob potřebuje částku vyšší než nula
+msg_the_other_ways_already_cover	Ostatní způsoby už částku pokrývají — odeberte ten prázdný
+msg_the_ways_add_up_to	Způsoby dávají dohromady {:.2}, ne {:.2}
 msg_no_table_named	Stůl s názvem „{name}“ neexistuje
 msg_cancelled_no_slip	Zrušeno: {item} — vidět je to na obrazovce «Kuchyně»; automatický tisk KOT je vypnutý, takže storno lístek nebude
 msg_cancelled_slip	Zrušeno: {item} — kuchyně dostane storno lístek
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	objednávka je teď ve stavu «Účet»; další tisk se
 msg_no_bill_printer	Účet nebyl vytištěn — není nastavena tiskárna účtů. Nastavení → Formát účtu a KOT → Účet → Tiskárny na účet
 dc_bills	účty: {n}
 dc_one_bill	1 účet
+rp_today_by_close	Dnes (podle uzávěrky dne)
+rp_today_by_midnight	Dnes (do půlnoci)
+rp_outstanding_pack	Nesplacené / má dáti–dal
+rp_debit_credit	Má dáti / dal (knihy partnerů)
+rp_party_aging	Nesplacené u partnerů (stáří)
+rp_whom_we_owe	Komu dlužíme (závazky)
+rp_party_net	Čistá pozice partnera
+rp_balance_sheet_title	{venue} — rozvaha (provozní)
+rp_assets	Aktiva
+rp_liabilities	Pasiva
+rp_recent_bank	Poslední banka / pokladní kniha
+rp_period_books	Účetní období {from} → {to}
+rp_dr_row	MD {party} · {amount}
+rp_cr_row	D {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} d · běžné
+rp_aging_due	{party} · {amount} · {n} d · splatné
+rp_aging_overdue	{party} · {amount} · {n} d · po splatnosti
+rp_aging_advance	{party} · {amount} · záloha
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} d · běžné
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} d · splatné
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} d · po splatnosti
+rp_net_they_owe	{party} · pohl. {ar} · záv. {ap} · čistě {net} (dluží nám)
+rp_net_we_owe	{party} · pohl. {ar} · záv. {ap} · čistě {net} (dlužíme jim)
+rp_net_squared	{party} · pohl. {ar} · záv. {ap} · čistě {net} (vyrovnáno)
+rp_as_of	K {date}
+rp_no_balances	Žádné zůstatky.
+rp_no_open_balances	Žádné otevřené zůstatky.
+rp_no_open_payables	Žádné otevřené závazky.
+rp_no_ar_ap	Žádné pohledávky ani závazky.
+rp_no_bank_posts	Zatím žádné bankovní pohyby.
+rp_move_till_to_bank	{day} Pokladna → banka {amount}
+rp_move_bank_to_till	{day} Banka → pokladna {amount}
+rp_move_bank_in	{day} Do banky {amount}
+rp_move_bank_out	{day} Z banky {amount}
+rp_bills	Účtenky
+rp_items_sold	Prodané položky
+rp_revenue	Tržby
+rp_cogs	Náklady na prodané zboží
+rp_gross	Hrubý zisk (tržby − náklady)
+rp_net_after_expenses	Čistý zisk (hrubý − výdaje)
+rp_bank_balance_now	Zůstatek v bance nyní
+rp_they_owe_us	Dluží nám (MD / pohledávky)
+rp_we_owe_them	Dlužíme jim (D / závazky)
+rp_total_debit	Celkem MD (pohledávky)
+rp_total_credit	Celkem D (závazky)
+rp_age_0_7	0–7 d
+rp_age_8_30	8–30 d
+rp_age_31	31+ d
+rp_advances_held	Přijaté zálohy
+rp_total_we_owe	Celkem dlužíme
+rp_cash_in_hand	Hotovost v pokladně
+rp_debtors	Dlužníci (dluží nám)
+rp_total_assets	Aktiva celkem
+rp_creditors	Věřitelé (dlužíme jim)
+rp_total_liabilities	Pasiva celkem
+rp_net_position	Čistá pozice (aktiva − pasiva)

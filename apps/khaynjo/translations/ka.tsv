@@ -1447,6 +1447,545 @@ msg_table_order_changed	ამ მაგიდის შეკვეთა შ�
 msg_cloud_delete_pending	ღრუბლის სარეზერვო ასლი ჯერ არ წაშლილა ({why}). ღრუბლის სინქრონიზაცია გამორთული დარჩება, სანამ არ წაიშლება; Khaynjo ცდას აგრძელებს.
 msg_cloud_sign_in_ended	თქვენი შესვლა Khaynjo ღრუბელში დასრულდა, ამიტომ ამ მაღაზიის სარეზერვო ასლი არ იქმნება. ხელახლა შედით: პარამეტრები → Khaynjo ანგარიში.
 msg_cloud_changes_held	{n} ცვლილების სარეზერვო ასლი ვერ შეიქმნა: Khaynjo ღრუბელმა ისინი გვერდზე გადადო. ისინი ამ მოწყობილობაზე რჩება; ახალი ცვლილებების სარეზერვო ასლი ჩვეულებრივად იქმნება.
+msg_cloud_no_plan	ამ მაღაზიას ცოცხალი ღრუბლის გეგმა არ აქვს — ღრუბელში არაფრის სარეზერვო ასლი არ იქმნება. სალარო ისევე მუშაობს, როგორც ადრე.
+msg_cloud_plan_ended	ამ მაღაზიის ღრუბლის გეგმა დასრულდა — ღრუბელში არაფრის სარეზერვო ასლი არ იქმნება. სალარო ისევე მუშაობს, როგორც ადრე.
+msg_cloud_support_only	ამ მაღაზიის გეგმა მხოლოდ მხარდაჭერას მოიცავს — ღრუბლის სარეზერვო ასლი მასში არ შედის.
+msg_cloud_retrieve_only	ამ მაღაზიის ღრუბლის გეგმა დასრულდა. მისი ღრუბლის ასლის ჩამოტვირთვა ჯერ კიდევ შესაძლებელია; ახალი ცვლილებების სარეზერვო ასლი არ იქმნება.
+msg_cloud_caught_up	ღრუბელთან სინქრონიზებულია.
+msg_cloud_sync_in_progress	სინქრონიზაცია მიმდინარეობს…
+msg_cloud_paused_after_wipe	სინქრონიზაცია შეჩერდა წაშლის შემდეგ — „დაბრუნება“ ან „დაიწყეთ ახალი“ განყოფილებაში „სარეზერვო“.
+msg_cloud_not_backed_up	ცვლილებები, რომელთა სარეზერვო ასლი ჯერ არ შექმნილა: {n}.
+msg_cloud_waiting_to_apply	ღრუბლის ცვლილებები, რომლებიც გამოყენებას ელოდება: {n}.
+msg_cloud_unsent_and_waiting	ადგილობრივად გაუგზავნელი: {unsent}, ღრუბლიდან გამოყენებას ელოდება: {n}.
+msg_cloud_sync_sent_received	ღრუბლის სინქრონიზაცია: გაგზავნილი {n} · მიღებული {total} · {state}
+msg_cloud_plan_live_size	ცოცხალი ღრუბელი · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	ცოცხალი ღრუბელი
+msg_cloud_plan_paid_until	ამ მაღაზიის ღრუბლის გეგმა: {plan}, გადახდილია {date}-მდე.
+msg_cloud_plan_open_ended	ამ მაღაზიის ღრუბლის გეგმა: {plan}.
+msg_cloud_plan_in_grace	ამ მაღაზიის ღრუბლის გეგმა დასრულდა {date}-ს. ის კიდევ მცირე ხნით ქმნის სარეზერვო ასლს; განაახლეთ იგი განყოფილებიდან „ღრუბლის მაღაზია“.
+msg_did_not_finish_a_page	„{name}“-მა გვერდი ვერ დაასრულა
+msg_did_not_finish_the_job	„{name}“-მა დავალება ვერ დაასრულა
+msg_did_not_start_a_page	„{name}“-მა გვერდი ვერ დაიწყო
+msg_did_not_take_the_job	„{name}“-მა დავალება არ მიიღო
+msg_did_not_take_the_page	„{name}“-მა გვერდი არ მიიღო
+msg_took_none_of_the_job	„{printer}“-მა დავალებიდან არაფერი მიიღო
+msg_amount_cannot_be_negative	თანხა არ შეიძლება იყოს უარყოფითი
+msg_android_printmanager_refused_the_image	Android PrintManager-მა სურათის დავალება უარყო
+msg_android_printmanager_refused_the_job	Android PrintManager-მა დავალება უარყო
+msg_android_has_no_system_printer	Android-ს არ აქვს სისტემური პრინტერის დრაივერები სამზარეულოს ტალონებისთვის — გამოიყენეთ ქსელის მისამართი (host:9100) აქ: პარამეტრები → პრინტერები
+msg_android_print_service_is_only	Android-ის ბეჭდვის სერვისი მხოლოდ Android-ზეა
+msg_app_template_is_not_offered	აპის შაბლონი ახლა ხელმისაწვდომი არ არის
+msg_area_order_saved	ზონების რიგი შენახულია
+msg_at_most_custom_bill_lines	ანგარიშში მაქსიმუმ {n} საკუთარი სტრიქონი
+msg_at_most_custom_kot_lines	KOT-ში მაქსიმუმ {n} საკუთარი სტრიქონი
+msg_backup_created	სარეზერვო ასლი შეიქმნა
+msg_bluetooth_address_must_be_six	Bluetooth მისამართი ექვსი ბაიტი უნდა იყოს (მიღებულია {s}) — გამოიყენეთ bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Bluetooth-ით ბეჭდვა ამ სისტემაზე არ არის მხარდაჭერილი
+msg_bluetooth_write_failed_for_pair	Bluetooth-ით ჩაწერა ვერ მოხერხდა {mac}-ზე — დააწყვილეთ პრინტერი და თუ Android „ახლომდებარე მოწყობილობების“ ნებართვას ითხოვს, დართეთ ნება და ხელახლა დაბეჭდეთ
+msg_book_selected_add_opening_items	წიგნი არჩეულია — ქვემოთ დაამატეთ საწყისი პოზიციები / კრედიტი, შემდეგ „შესრულებულია - ღია წიგნები“
+msg_booking_not_found	ჯავშანი ვერ მოიძებნა
+msg_busy	დაკავებულია
+msg_cancelled	გაუქმდა
+msg_cannot_change_owner_setup_this	მფლობელის პარამეტრებს ასე ვერ შეცვლით
+msg_category_set_to_add_or	კატეგორია: {category} — დააჭირეთ „პოზიციის დამატება“ ან „შენახვა“, რომ პოზიცია იქ მოხვდეს
+msg_checking_whatsapp	WhatsApp მოწმდება…
+msg_could_not_read_that_backup	ამ სარეზერვო ასლის წაკითხვა ვერ მოხერხდა
+msg_could_not_read_that_photo	ამ ფოტოს წაკითხვა ვერ მოხერხდა
+msg_could_not_read_the_category	კატეგორიის ფოტოს წაკითხვა ვერ მოხერხდა: {e}
+msg_could_not_read_the_file	ფაილის წაკითხვა ვერ მოხერხდა: {e}
+msg_could_not_read_the_icon	ხატულის წაკითხვა ვერ მოხერხდა: {e}
+msg_could_not_read_the_photo	ფოტოს წაკითხვა ვერ მოხერხდა: {e}
+msg_could_not_read_the_picture	სურათის წაკითხვა ვერ მოხერხდა: {e}
+msg_could_not_remove_they_are	{removed_name} ვერ წაიშალა — ისევ გუნდშია
+msg_could_not_start_the_copy	კოპირება ვერ დაიწყო
+msg_count_the_drawer_and_type	დათვალეთ სალარო უჯრა და შეიყვანეთ ნაღდი ფული
+msg_counted_cash_cannot_be_negative	დათვლილი ნაღდი ფული არ შეიძლება იყოს უარყოფითი
+msg_creating_backup	სარეზერვო ასლი იქმნება…
+msg_currency	ვალუტა: {code}
+msg_customer_has_no_phone_number	კლიენტს ტელეფონის ნომერი არ აქვს
+msg_customer_has_not_consented_to	კლიენტს არ აქვს თანხმობა მიცემული WhatsApp შეტყობინებებზე
+msg_days_must_be_a_number	დღეები რიცხვი უნდა იყოს (1–90)
+msg_decode_image	სურათის დეკოდირება: {e}
+msg_deleting_cloud_backup	ღრუბლის სარეზერვო ასლი იშლება…
+msg_device_gone	მოწყობილობა გაქრა
+msg_diagnostics_level	დიაგნოსტიკის დონე: {level}
+msg_diagnostics_not_ready	დიაგნოსტიკა მზად არ არის
+msg_downloaded_shelf_is_empty	ჩამოტვირთული თარო ცარიელია
+msg_encode_webp	WebP-ის კოდირება: {e}
+msg_enter_seconds_as_a_number	შეიყვანეთ წამები რიცხვით (3–60)
+msg_factor_must_be_a_number	კოეფიციენტი უნდა იყოს 0-ზე მეტი რიცხვი
+msg_finish_owner_pin_setup_before	პერსონალის დამატებამდე დაასრულეთ მფლობელის PIN-ის დაყენება
+msg_gateway_address_or_token_is	კარიბჭის მისამართი ან ტოკენი ცარიელია
+msg_guest_name_required	სტუმრის სახელი აუცილებელია
+msg_guests_can_t_be_negative	სტუმრების რაოდენობა არ შეიძლება იყოს უარყოფითი
+msg_guests_must_be_a_whole	სტუმრების რაოდენობა მთელი რიცხვი უნდა იყოს
+msg_icon_selected_tap_save_brand	ხატულა არჩეულია — დააჭირეთ „შეინახეთ ბრენდი“
+msg_importing_the_menu_template_on	მენიუს შაბლონი იტვირთება მაღაზიის მოწყობილობაზე…
+msg_items_must_be_a_number	პოზიციები რიცხვი უნდა იყოს (1–100)
+msg_local_wipe_done_cloud_delete	ადგილობრივი წაშლა დასრულდა; ღრუბელში წასაშლელად საჭიროა შესული სესია
+msg_login_saved_for	შესვლის მონაცემები შენახულია: {who}
+msg_making_backup_copy	სარეზერვო ასლი კეთდება…
+msg_menu_photos_ready	მენიუს ფოტოები მზადაა ({n})
+msg_missing_backups_import_branch_snapshot	აკლია backups/import_branch_snapshot.json
+msg_missing_product	პროდუქტი აკლია
+msg_name_required	სახელი აუცილებელია
+msg_new_pairing_code_devices_already	ახალი დაწყვილების კოდი {code} — უკვე დაწყვილებული მოწყობილობები ისევ იმუშავებს
+msg_new_party_form_cleared	ახალი მხარე — ფორმა გასუფთავდა
+msg_no_autostart_folder_on_this	ამ სისტემაზე ავტოგაშვების საქაღალდე არ არის
+msg_no_books_open	ღია წიგნი არ არის
+msg_no_branch_matches	„{branch}“-ს არცერთი ფილიალი არ ემთხვევა
+msg_no_home_folder_on_this	ამ სისტემაზე სახლის საქაღალდე არ არის
+msg_no_local_server_tests_use	ადგილობრივი სერვერი არ არის (ტესტები საკუთარ წიგნებს იყენებს)
+msg_no_local_server_yet_choose	ადგილობრივი სერვერი ჯერ არ არის — აირჩიეთ „სერვერის რეჟიმი“
+msg_no_menu_item_named	მენიუში „{name}“ სახელით პოზიცია არ არის
+msg_no_store_path_to_save	პრინტერების შესანახად მეხსიერების გზა არ არის
+msg_no_such_uncleared_movement	ასეთი დაუფარავი მოძრაობა არ არსებობს
+msg_not_a_picker_row	ეს არჩევის სიის სტრიქონი არ არის
+msg_not_a_unit_row	ეს ერთეულის სტრიქონი არ არის
+msg_not_allowed	არ არის ნებადართული
+msg_not_allowed_for_your_role	თქვენი როლისთვის არ არის ნებადართული
+msg_not_allowed_to_change_whatsapp	WhatsApp-ის თანხმობის შეცვლის უფლება არ გაქვთ
+msg_not_allowed_to_change_whatsapp_2	WhatsApp-ის პარამეტრების შეცვლის უფლება არ გაქვთ
+msg_not_allowed_to_send_whatsapp	WhatsApp-ით ანგარიშების გაგზავნის უფლება არ გაქვთ
+msg_not_allowed_to_test_whatsapp	WhatsApp-ის შემოწმების უფლება არ გაქვთ
+msg_not_base64	ეს base64 არ არის
+msg_nothing_called_in_stock	მარაგში „{item}“ არ არის
+msg_nothing_to_attach	მისამაგრებელი არაფერია
+msg_os_document_needs_a_system	OS-ის დოკუმენტს სისტემური ბეჭდვის რიგი სჭირდება — ეს პირდაპირი მოწყობილობაა. აირჩიეთ ESC/POS ან გამოიყენეთ დასახელებული რიგი.
+msg_only_owner_can_add_branches	ფილიალების დამატება მხოლოდ მფლობელს შეუძლია
+msg_only_owner_can_change_in	აპის ბრენდის შეცვლა მხოლოდ მფლობელს შეუძლია
+msg_only_owner_can_export_a	ფილიალის დღის ექსპორტი მხოლოდ მფლობელს შეუძლია
+msg_only_owner_can_import_a	ფილიალის დღის იმპორტი მხოლოდ მფლობელს შეუძლია
+msg_only_owner_can_see_the	შემაჯამებელი შეკრების ნახვა მხოლოდ მფლობელს შეუძლია
+msg_only_owner_can_switch_branch	ფილიალის გადართვა მხოლოდ მფლობელს შეუძლია
+msg_opening_csv_picker	CSV-ის არჩევა იხსნება…
+msg_opening_cash_cannot_be_negative	საწყისი ნაღდი ფული არ შეიძლება იყოს უარყოფითი
+msg_opening_cloud_shop	ღრუბლის მაღაზია იხსნება…
+msg_opening_credit_for	საწყისი კრედიტი: {party}
+msg_opening_file_picker	ფაილის არჩევა იხსნება…
+msg_opening_icon_picker	ხატულის არჩევა იხსნება…
+msg_opening_image_picker	სურათის არჩევა იხსნება…
+msg_opening_logo_picker	ლოგოს არჩევა იხსნება…
+msg_opening_photo_picker	ფოტოს არჩევა იხსნება…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	ჯერ დააწყვილეთ ეს დამატებითი სალარო მაღაზიის მოწყობილობასთან
+msg_payment_qr_cleared	გადახდის QR გასუფთავდა
+msg_photo_selected	არჩეული ფოტო: {file}
+msg_pick_a_category_first	ჯერ აირჩიეთ კატეგორია
+msg_pick_a_party_first_parties	ჯერ აირჩიეთ მხარე („მხარეები“ ჩანართი)
+msg_pick_a_public_template	აირჩიეთ საჯარო შაბლონი
+msg_pick_a_staff_member_to	აირჩიეთ დასაკოპირებელი თანამშრომელი — არა მფლობელი
+msg_pick_a_template	აირჩიეთ შაბლონი
+msg_pick_who_to_edit_first	ჯერ აირჩიეთ, ვის არედაქტირებთ — შემდეგ „არჩეულის წაშლა“
+msg_picker_cancelled	არჩევა გაუქმდა
+msg_preset	წინასწარი პარამეტრი: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	რაოდენობა მთელი რიცხვი უნდა იყოს
+msg_quantity_must_be_more_than	რაოდენობა ნულზე მეტი უნდა იყოს
+msg_read_image	სურათის წაკითხვა: {e}
+msg_receipt_copied_file_not_saved	ქვითარი დაკოპირდა · ფაილი არ შეინახა ({e})
+msg_reorder_level_must_be_a	ხელახალი შეკვეთის დონე მთელი რიცხვი უნდა იყოს
+msg_restored_from_the_books_before	აღდგენილია {backup}-დან — მანამდელი წიგნები შენახულია როგორც {saved}
+msg_restoring_backup	სარეზერვო ასლი აღდგება…
+msg_restoring_from_cloud	აღდგენა ღრუბლიდან…
+msg_roll_up_ready	შემაჯამებელი შეკრება მზადაა
+msg_select_an_entry_first	ჯერ აირჩიეთ ჩანაწერი
+msg_server_database_missing	სერვერის მონაცემთა ბაზა აკლია
+msg_server_not_found	სერვერი ვერ მოიძებნა
+msg_set_a_upi_id_vpa	მიუთითეთ UPI ID (VPA) აქ: პარამეტრები → ანგარიშის ფორმატი
+msg_set_amount_must_be_a	მითითებული თანხა რიცხვი უნდა იყოს
+msg_set_up_owner_first_then	ჯერ დააყენეთ მფლობელი, შემდეგ დაამატეთ პერსონალი „გუნდი“ განყოფილებაში
+msg_sign_in_required	საჭიროა შესვლა
+msg_sign_in_to_cloud_to	სარეზერვო ასლის წასაშლელად შედით ღრუბელში
+msg_sign_in_to_cloud_to_2	აღსადგენად შედით ღრუბელში
+msg_stamp_cleared	ბეჭედი გასუფთავდა
+msg_starting_with_this_computer_is	ამ კომპიუტერით დაწყება აქ ხელმისაწვდომი არ არის
+msg_station_not_found	სადგური ვერ მოიძებნა
+msg_storage_error	მეხსიერების შეცდომა: {e}
+msg_that_booking_is_no_longer	ეს ჯავშანი აღარ არის ღია
+msg_this_bill_has_no_customer	ამ ანგარიშს კლიენტი არ აქვს — აირჩიეთ მხარე ტელეფონით და თანხმობით
+msg_this_install_already_has_a	ამ ინსტალაციას უკვე აქვს მაღაზიის სერვერი — გამოიყენეთ პარამეტრები → სარეზერვო → სარეზერვო ასლის აღდგენა.
+msg_type_a_new_pin_a	შეიყვანეთ ახალი PIN, ახალი პაროლი ან ორივე
+msg_type_an_area_name_e	შეიყვანეთ ზონის სახელი (მაგ. AC)
+msg_type_like_buy_2_thali	ჩაწერეთ ასე: იყიდე 2 Thali, მიიღე 1 Chaas
+msg_type_the_branch_name_to	ჩაწერეთ ფილიალის სახელი, რომელზეც გსურთ გადართვა
+msg_type_the_uncleared_from_the	ჩაწერეთ დაუფარავის № სიიდან
+msg_usb_printer_not_found_plug	USB პრინტერი {vid}:{pid} ვერ მოიძებნა — შეაერთეთ (OTG/host) ან გამოიყენეთ host:9100
+msg_usb_printer_not_found_plug_2	USB პრინტერი {vid}:{pid} ვერ მოიძებნა — შეაერთეთ ან გამოიყენეთ host:9100
+msg_usb_printing_is_not_supported	USB-ით ბეჭდვა ამ სისტემაზე არ არის მხარდაჭერილი
+msg_usb_write_failed_for_usb	USB-ით ჩაწერა ვერ მოხერხდა usb:{key}-ზე — შეაერთეთ OTG-ით და მიეცით USB-ის ნებართვა
+msg_usb_has_no_cups_queue	USB {vid}:{pid}-ს CUPS-ის რიგი არ აქვს — დაამატეთ პრინტერი სისტემის პარამეტრებში → პრინტერები, ან გამოიყენეთ host:9100
+msg_unknown_booking_status	ჯავშნის უცნობი სტატუსი
+msg_unknown_picker_row	არჩევის სიის უცნობი სტრიქონი
+msg_unlock_as_owner_to_change	ბრენდის შესაცვლელად განბლოკეთ როგორც მფლობელმა
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud სერვერზე არ არის დაყენებული
+msg_whatsapp_key_file_is_damaged	WhatsApp-ის გასაღების ფაილი დაზიანებულია — დააჭირეთ „კავშირის გაწყვეტა“ და ხელახლა დაუკავშირდით
+msg_whatsapp_outcome_unknown_after_upload	WhatsApp-ის შედეგი ატვირთვის შემდეგ უცნობია — ხელახლა ცდამდე შეამოწმეთ გამავალი ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-ის შედეგი უცნობია — ხელახლა ცდამდე შეამოწმეთ გამავალი ({m})
+msg_windows_does_not_know_the	Windows-მა არ იცის პრინტერი „{name}“
+msg_write_webp	WebP-ის ჩაწერა: {e}
+msg_you_cannot_change_your_own	საკუთარ ეკრანებს ან უფლებებს ვერ შეცვლით — მიმართეთ მფლობელს
+msg_a_slip_could_not_be	ტალონი ვერ შედგა ან ვერ გაიგზავნა (შიდა შეცდომა) — ხელახლა დაბეჭდეთ
+msg_bad_bluetooth_address	არასწორი Bluetooth მისამართი {mac}
+msg_bad_usb_id	არასწორი USB id
+msg_bad_usb_id_use_usb	არასწორი USB id {raw} — გამოიყენეთ usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	Bluetooth სოკეტი ვერ გაიხსნა — დაყენებულია BlueZ და ჩართულია Bluetooth?
+msg_cannot_open_usb_printer_windows	USB პრინტერი {vid}:{pid} ვერ გაიხსნა (Windows error {code})
+msg_cannot_open_for_windows_error	{port} ვერ გაიხსნა {what}-ისთვის (Windows error {code}) — ჩართულია და მისაწვდომ მანძილზეა?
+msg_cannot_open	{port} ვერ გაიხსნა: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth პრინტერი {mac} მიუწვდომელია ({err}) — ჯერ დააწყვილეთ სისტემის პარამეტრებში
+msg_content_targets_exist_on_android	content:// სამიზნეები მხოლოდ Android-ზე არსებობს
+msg_content_write_failed	content://-ში ჩაწერა ვერ მოხერხდა
+msg_decrypt_failed_reconnect_whatsapp_credential	გაშიფვრა ვერ მოხერხდა — ხელახლა დააკავშირეთ WhatsApp-ის მონაცემები
+msg_encrypt_failed	დაშიფვრა ვერ მოხერხდა
+msg_full_patch_missing_books	სრულ პატჩს წიგნები აკლია
+msg_held_job_could_not_be	შეჩერებული დავალება {job} ვერ წაიშალა (Windows error {code}); წაკითხული: {read}
+msg_last_session_mode_must_be	ბოლო სესიის რეჟიმი უნდა იყოს სერვერი ან კლიენტი
+msg_lp_did_not_start	lp ვერ გაეშვა ({e})
+msg_lpstat_did_not_start	lpstat ვერ გაეშვა ({e})
+msg_missing_sec_websocket_key	აკლია Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	{mac}-ისთვის Bluetooth COM პორტი არ არის — დააწყვილეთ პრინტერი და ჩართეთ სერიული პორტი
+msg_no_bluetooth_serial_device_for	{mac}-ისთვის Bluetooth სერიული მოწყობილობა არ არის — დააწყვილეთ პრინტერი სისტემის პარამეტრებში
+msg_no_printing_system_cups_add	ბეჭდვის სისტემა (CUPS) არ არის — დაამატეთ სამზარეულოს პრინტერი როგორც host:9100 აქ: პარამეტრები → პრინტერები
+msg_pick_a_real_printer	აირჩიეთ ნამდვილი პრინტერი
+msg_pick_the_kitchen_printer_by	აირჩიეთ სამზარეულოს პრინტერი სახელით, ან გამოიყენეთ ქსელის მისამართი (host:9100) აქ: პარამეტრები → პრინტერები
+msg_print_worker_failed_to_start	ბეჭდვის პროცესი ვერ გაეშვა ({e})
+msg_print_worker_stopped_restart_the	ბეჭდვის პროცესი გაჩერდა — გადატვირთეთ აპი და ისევ სცადეთ
+msg_printing_is_not_supported_on	ბეჭდვა ამ სისტემაზე არ არის მხარდაჭერილი
+msg_secret_blob_too_short	საიდუმლო ბლოკი ძალიან მოკლეა
+msg_the_driver_of_did_not	„{name}“-ის დრაივერმა პარამეტრები არ მოგვცა
+msg_the_driver_of_did_not_2	„{name}“-ის დრაივერი ვერ გაიხსნა
+msg_the_driver_of_does_not	„{name}“-ის დრაივერი არ ამბობს, რომელ ქაღალდზეა დაყენებული
+msg_the_driver_of_does_not_2	{queue}-ის დრაივერი არ ამბობს, რომელ ქაღალდზეა დაყენებული
+msg_the_driver_of_lists_no	{queue}-ის დრაივერი ქაღალდის ზომებს არ ჩამოთვლის
+msg_the_job_could_not_be	დავალების შეჩერება ვერ მოხერხდა (Windows error {code})
+msg_the_job_s_size_could	დავალების ზომის წაკითხვა ვერ მოხერხდა (Windows error {code})
+msg_the_paper_is_chosen_in	ქაღალდი სისტემის ბეჭდვის ფანჯარაში აირჩევა
+msg_the_paper_sizes_of_could	{queue}-ის ქაღალდის ზომების წაკითხვა ვერ მოხერხდა ({e})
+msg_the_slip_could_not_be	ტალონი ვერ შედგა
+msg_the_spooled_job_could_not	რიგში ჩაყენებული დავალების წაკითხვა ვერ მოხერხდა (Windows error {code}); ზომა {size}
+msg_thermal_bytes_need_network_bluetooth	თერმულ ბაიტებს სჭირდება ქსელი, Bluetooth, USB ან დასახელებული რიგი — Android-ის ბეჭდვა OS-ის დოკუმენტისთვისაა
+msg_this_computer_has_no_default	ამ კომპიუტერს ნაგულისხმევი პრინტერი არ აქვს
+msg_this_computer_has_no_printing	ამ კომპიუტერს ბეჭდვის სისტემა (CUPS) არ აქვს — სანაცვლოდ ტალონი გაიხსნა
+msg_ws_closed	ws დაიხურა
+msg_ws_handshake_closed	ws ხელის ჩამორთმევა დაიხურა
+msg_ws_handshake_too_large	ws ხელის ჩამორთმევა ძალიან დიდია
+msg_ws_send_failed	ws გაგზავნა ვერ მოხერხდა
+msg_ws_silent	ws დუმს
+msg_ws_upgrade_refused	ws განახლება უარყოფილია: {why}
+msg_is_not_a_printer_address	{addr} პრინტერის მისამართი არ არის
+msg_for_kitchen_tickets_prefer_a	{detail} — სამზარეულოს ტალონებისთვის სჯობს ქსელის მისამართი (host:9100) აქ: პარამეტრები → პრინტერები
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid}-ს სჭირდება CUPS-ის raw რიგი, ან გამოიყენეთ host:9100
+msg_set_your_price_then_add	{name} — მიუთითეთ ფასი, შემდეგ „პოზიციის დამატება“
+msg_did_not_take_the_whole	{what}-მა მთელი ტალონი არ მიიღო
+msg_empty_file	ფაილი ცარიელია
+msg_unknown_guest_list	უცნობი სტუმრების სია '{other}'
+msg_party_not_found	კონტრაგენტი ვერ მოიძებნა
+msg_unknown_menu_template	უცნობი მენიუს შაბლონი '{template_id}'
+msg_csv_must_be_utf_8	CSV უნდა იყოს UTF-8 ტექსტი
+msg_unknown_bank_movement	უცნობი საბანკო ოპერაცია
+msg_branch_not_found	ფილიალი ვერ მოიძებნა
+msg_only_owner_or_admin_can	ისტორიის გასუფთავება მხოლოდ მფლობელს ან ადმინისტრატორს შეუძლია
+msg_that_item_is_no_longer	ეს პოზიცია აღარ არის «მენიუს პოზიციები»-ში
+msg_private_code_must_be_digits	პირადი კოდი უნდა იყოს {PRIVATE_CODE_LEN} ციფრი
+msg_private_code_must_be_digits_2	პირადი კოდი მხოლოდ ციფრებისგან უნდა შედგებოდეს
+msg_unsupported_catalogue_index_schema_want	კატალოგის ინდექსის სქემა {n} არ არის მხარდაჭერილი (საჭიროა {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	კატალოგის მანიფესტის სქემა {n} არ არის მხარდაჭერილი (საჭიროა {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	კატალოგის მანიფესტს id აკლია
+msg_catalogue_manifest_missing_title	კატალოგის მანიფესტს სათაური აკლია
+msg_template_id_required	შაბლონის id სავალდებულოა
+msg_unsafe_catalogue_path	კატალოგის სახიფათო გზა '{rel}'
+msg_download_state	ჩამოტვირთვის მდგომარეობა: {e}
+msg_checksum_mismatch	საკონტროლო ჯამი არ ემთხვევა: {rel}
+msg_unsupported_items_index_schema_want	პოზიციების ინდექსის სქემა {n} არ არის მხარდაჭერილი (საჭიროა {SCHEMA_V1})
+msg_shelf_packs_are_public_only	თაროს პაკეტები მხოლოდ საჯაროა
+msg_stub_template	დროებითი შაბლონი: {e}
+msg_catalogue_manifest_missing_template	კატალოგის მანიფესტს შაბლონი აკლია
+msg_template_checksum_mismatch	შაბლონის საკონტროლო ჯამი არ ემთხვევა
+msg_no_template_json_in	{path}-ში template.json არ არის
+msg_currency_scale_overflow	ვალუტის მასშტაბის გადავსება
+msg_amount_overflow	თანხა ძალიან დიდია (გადავსება)
+msg_money_overflow	ფულადი თანხა ძალიან დიდია (გადავსება)
+msg_bad_modifier_price_for	დანამატის არასწორი ფასი '{name}'-სთვის
+msg_modifier_price_cannot_be_negative	დანამატის ფასი არ შეიძლება იყოს უარყოფითი
+msg_option_group_needs_a_name	ოფციების ჯგუფს სახელი სჭირდება (მაგ. Size*: Small=199 ან Toppings+3: …)
+msg_bad_max_after_in_use	არასწორი მაქსიმუმი + -ის შემდეგ '{raw}'-ში — გამოიყენეთ Toppings+3:
+msg_add_on_max_is_at	დანამატების მაქსიმუმი არის 20
+msg_bad_schedule_price_in	არასწორი საათობრივი ფასი '{part}'-ში
+msg_schedule_price_cannot_be_negative	საათობრივი ფასი არ შეიძლება იყოს უარყოფითი
+msg_schedule_window_needs_a_time	დროის ფანჯარას დროის შუალედი სჭირდება
+msg_schedule_needs_hh_mm_hh	განრიგს სჭირდება HH:MM-HH:MM '{part}'-ში
+msg_time_range_needs_hh_mm	დროის შუალედს სჭირდება HH:MM-HH:MM, მიღებულია '{s}'
+msg_bad_time_want_hh_mm	არასწორი დრო '{s}' (საჭიროა HH:MM)
+msg_bad_day	არასწორი დღე '{a}'
+msg_not_a_branch_snapshot	ეს არ არის ფილიალის სნეპშოტი: {e}
+msg_not_a_plain_http_s	ეს არ არის ჩვეულებრივი http(s) მისამართი
+msg_a_development_build_talks_only	დეველოპერული ვერსია უკავშირდება მხოლოდ ამ კომპიუტერს ან LAN-ს და არა {host}-ს
+msg_a_release_build_talks_to	საბოლოო ვერსია სამუშაო სერვერს მხოლოდ https-ით უკავშირდება
+msg_a_release_build_never_talks	საბოლოო ვერსია არასდროს უკავშირდება ლოკალურ ან LAN მისამართს ({host})
+msg_type_a_range_like_d1	აკრიფეთ დიაპაზონი, მაგალითად D1-D20
+msg_quantity_required	რაოდენობა სავალდებულოა
+msg_quantity_must_be_a_number	რაოდენობა რიცხვი უნდა იყოს
+msg_amount_required	თანხა სავალდებულოა
+msg_invalid_amount	არასწორი თანხა
+msg_too_many_decimal_places	ათწილადის ძალიან ბევრი ნიშანი
+msg_invalid_percent	არასწორი პროცენტი
+msg_percent_must_be_between_0	პროცენტი უნდა იყოს 0-დან 100-მდე
+msg_this_template_is_for_not	ეს შაბლონი განკუთვნილია {app}-ისთვის და არა Khaynjo-სთვის
+msg_this_template_needs_a_newer	ამ შაბლონს უფრო ახალი Khaynjo სჭირდება — ჯერ განაახლეთ აპი
+msg_windows_did_not_allow_it	Windows-მა ეს არ დაუშვა (ადმინისტრატორის მოთხოვნა უარყოფილია)
+msg_the_firewall_rule_was_not	ფაირვოლის წესი არ დაემატა — მიმართეთ ამ კომპიუტერის ადმინისტრატორის ანგარიშის მფლობელს
+msg_no_admin_prompt_on_this	ამ კომპიუტერზე ადმინისტრატორის მოთხოვნა არ არის (pkexec: {e}) — გახსენით TCP {DEFAULT_PORT} და UDP {DISCOVERY_PORT} მის ფაირვოლში
+msg_the_firewall_still_blocks_tcp	ფაირვოლი კვლავ ბლოკავს TCP {DEFAULT_PORT}-ს — გახსენით ფაირვოლის პარამეტრებში
+msg_could_not_free_port_for	ამ მაღაზიისთვის პორტი {DEFAULT_PORT} ვერ გათავისუფლდა — გადატვირთეთ აპი
+msg_shop_lan_is_starting_tap	მაღაზიის LAN ირთვება — კვლავ შეეხეთ «დაუშვით დამატებითი სალარო აპარატები»
+msg_port_is_busy_close_the	პორტი {DEFAULT_PORT} დაკავებულია — დახურეთ მაღაზიის სხვა აპი ამ კომპიუტერზე, შემდეგ კვლავ «დაუშვით დამატებითი სალარო აპარატები» ({e})
+msg_every_sent_dish_is_skipped	ყველა გაგზავნილი კერძი გამოტოვებულია — შეეხეთ «ბეჭდვაში» იმათზე, რომლებიც ხელახლა უნდა დაიბეჭდოს
+msg_missing_kot_id_send_a	KOT-ის id აკლია — ჯერ გაგზავნეთ KOT, შემდეგ კვლავ დაბეჭდეთ
+msg_kot_has_no_dishes_to	KOT {kot_no}-ს დასაბეჭდი კერძები არ აქვს
+msg_not_allowed_to_reprint_kitchen	სამზარეულოსთვის ხელახლა დაბეჭდვის უფლება არ გაქვთ: {name}
+msg_no_cancelled_dishes_on_this	ამ შეკვეთაში გაუქმებული კერძები არ არის
+msg_not_allowed_to_print_kitchen	სამზარეულოსთვის დაბეჭდვის უფლება არ გაქვთ: {name}
+msg_connection_closed_before_the_request	კავშირი დაიხურა მოთხოვნის დასრულებამდე
+msg_customer_not_found_pick_an	მომხმარებელი ვერ მოიძებნა — აირჩიეთ არსებული კონტრაგენტი
+msg_customer_required	მომხმარებელი სავალდებულოა
+msg_bad_pay_method	არასწორი გადახდის მეთოდი
+msg_table_not_found_2	მაგიდა ვერ მოიძებნა
+msg_needs_a_customer	{what}-ს მომხმარებელი სჭირდება
+msg_multi_tender_sale_must_use	რამდენიმე გადახდის მეთოდით გაყიდვამ უნდა გამოიყენოს გაყოფილი გადახდა
+msg_amount_does_not_fit_in	თანხა {value} არ თავსდება 64-ბიტიან მთელ რიცხვში (გადავსება)
+msg_expected_a_whole_number_got	მოსალოდნელი იყო მთელი რიცხვი, მიღებულია {value}
+msg_could_not_build_bill_image	ანგარიშის სურათის შექმნა ვერ მოხერხდა
+msg_these_books_were_written_by	ეს წიგნები უფრო ახალმა Khaynjo-მ ჩაწერა (სქემა {from}). მათ გასახსნელად დააინსტალირეთ ის ვერსია — ეს ვერსია ხსნის მხოლოდ სქემა {SCHEMA_VERSION}-ს და უფრო ძველს. თქვენი ფაილები არ შეცვლილა.
+msg_could_not_check_the_books	წიგნების შემოწმება ვერ მოხერხდა: {e}
+msg_these_books_are_damaged_restore	ეს წიგნები დაზიანებულია ({check}). აღადგინეთ სარეზერვო ასლი აქედან: პარამეტრები → «სარეზერვო ასლი და აღდგენა» (ან დააკოპირეთ გამართული .sqlite3 სარეზერვო ასლების საქაღალდეში). ფაილი არ განახლებულა.
+msg_owner_pin_is_already_set	მფლობელის PIN უკვე დაყენებულია
+msg_pin_must_be_4_12	PIN უნდა იყოს 4–12 ციფრი
+msg_owner_account_missing	მფლობელის ანგარიში აკლია
+msg_no_pin_reset_is_pending	PIN-ის აღდგენა არ ელოდება
+msg_choose_a_pin_other_than	აირჩიეთ 0000-ისგან განსხვავებული PIN
+msg_pairing_code_missing	დაწყვილების კოდი აკლია
+msg_server_address_required	სერვერის მისამართი სავალდებულოა
+msg_server_id_missing	სერვერის id აკლია
+msg_opening_credit_is_only_during	საწყისი ვალი შეიტანება მხოლოდ დაყენებისას
+msg_only_the_owner_can_seed	საწყისი ვალის შეტანა მხოლოდ მფლობელს შეუძლია
+msg_opening_balance_must_be_0	საწყისი ნაშთი უნდა იყოს > 0
+msg_table_name_required	მაგიდის სახელი სავალდებულოა
+msg_a_table_named_already_exists	მაგიდა სახელით {name} უკვე არსებობს
+msg_this_table_has_an_open	ამ მაგიდას ღია შეკვეთა აქვს — ჯერ გამოწერეთ ანგარიში, გადაიტანეთ ან გაათავისუფლეთ
+msg_product_not_found	პროდუქტი ვერ მოიძებნა
+msg_no_printer_for_that_place	ამ ადგილისთვის პრინტერი არ არის — მიანიჭეთ მაღაზიის მოწყობილობაზე
+msg_kitchen_no_station_does_not	«სამზარეულო (სადგურის გარეშე)» არ ბეჭდავს
+msg_enter_at_least_one_payment	შეიყვანეთ გადახდის ერთი თანხა მაინც
+msg_do_not_nest_mixed_pay	შერეულ გადახდაში შერეულ გადახდას ნუ ჩასვამთ
+msg_use_cash_upi_card_and	გამოიყენეთ ნაღდი, UPI, ბარათი და/ან ანგარიშზე
+msg_each_tender_can_appear_only	თითოეული გადახდის მეთოდი მხოლოდ ერთხელ შეიძლება იყოს
+msg_pick_a_customer_for_the	აირჩიეთ მომხმარებელი «ანგარიშზე» ნაწილისთვის
+msg_payment_parts_must_equal_bill	გადახდის ნაწილები ({sum}) უნდა უდრიდეს ანგარიშს ({charged})
+msg_a_0_bill_needs_one	₹0-იან ანგარიშს სჭირდება ერთი გადახდის მეთოდი ₹0-ით
+msg_each_payment_amount_must_be	გადახდის თითოეული თანხა უნდა იყოს > 0
+msg_expense_must_be_0	ხარჯი უნდა იყოს > 0
+msg_not_allowed_to_log_expenses	ხარჯების ჩაწერის უფლება არ გაქვთ
+msg_say_how_the_expense_was	მიუთითეთ, როგორ გადაიხადეს ხარჯი
+msg_payment_parts_must_equal_the	გადახდის ნაწილები ({sum}) უნდა უდრიდეს ხარჯს ({amount_paise})
+msg_each_part_must_be_0	თითოეული ნაწილი უნდა იყოს > 0 და გადახდილი ნაღდით, ბანკით, UPI/rail-ით ან ბარათით
+msg_amount_must_be_0	თანხა უნდა იყოს > 0
+msg_not_allowed_to_post_bank	საბანკო ოპერაციების გატარების უფლება არ გაქვთ
+msg_bank_movement_not_found	საბანკო ოპერაცია ვერ მოიძებნა
+msg_unknown_language	უცნობი ენა
+msg_unknown_country_code	უცნობი ქვეყნის კოდი "{code}"
+msg_tax_rate_name_required	საგადასახადო განაკვეთის სახელი სავალდებულოა
+msg_tax_rate_must_be_between	საგადასახადო განაკვეთი უნდა იყოს 0%-დან 100%-მდე
+msg_tax_rate_not_found	საგადასახადო განაკვეთი ვერ მოიძებნა
+msg_no_tax_rate_named_type	საგადასახადო განაკვეთი სახელით "{typed}" არ არის — აკრიფეთ სახელი ან პროცენტი
+msg_tax_must_be_between_0	გადასახადის % უნდა იყოს 0-დან 100-მდე
+msg_only_the_owner_can_change	დამატებითი სალაროების შეცვლა მხოლოდ მფლობელს შეუძლია
+msg_only_the_owner_can_change_2	ნულოვანი ღირებულების გაყიდვების შეცვლა მხოლოდ მფლობელს შეუძლია
+msg_period_must_be_1_90	პერიოდი უნდა იყოს 1–90 დღე
+msg_show_between_1_and_100	აჩვენეთ 1-დან 100-მდე პოზიცია
+msg_use_jpg_jpeg_png_or	გამოიყენეთ jpg, jpeg, png ან webp (ინახება როგორც WebP)
+msg_business_name_required	ბიზნესის სახელი სავალდებულოა
+msg_active_branch_missing	აქტიური ფილიალი აკლია
+msg_branch_name_required	ფილიალის სახელი სავალდებულოა
+msg_branch_name_already_used	ფილიალის სახელი უკვე გამოყენებულია
+msg_category_not_found	კატეგორია ვერ მოიძებნა
+msg_category_name_required	კატეგორიის სახელი სავალდებულოა
+msg_station_name_required	სადგურის სახელი სავალდებულოა
+msg_a_kitchen_station_named_already	სამზარეულოს სადგური სახელით {name} უკვე არსებობს
+msg_station_required	სადგური სავალდებულოა
+msg_stock_change_must_not_be	მარაგის ცვლილება არ შეიძლება იყოს ნული
+msg_not_enough_stock_for_on	{item}-ის მარაგი არ არის საკმარისი: მარაგშია {on_hand}
+msg_purchase_needs_at_least_one	შესყიდვას ერთი პოზიცია მაინც სჭირდება
+msg_on_account_purchase_needs_a	ნისიად შესყიდვას მომწოდებელი კონტრაგენტი სჭირდება
+msg_supplier_party_not_found	მომწოდებელი ვერ მოიძებნა
+msg_purchase_quantity_must_be_0	შესყიდვის რაოდენობა უნდა იყოს > 0
+msg_unit_cost_cannot_be_negative	ერთეულის ღირებულება არ შეიძლება იყოს უარყოფითი
+msg_product_not_found_2	პროდუქტი ვერ მოიძებნა: {product_id}
+msg_type_delete_cloud_to_wipe	აკრიფეთ DELETE CLOUD, რომ ღრუბლის სარეზერვო ასლიც წაიშალოს
+msg_snapshot_has_no_branch_id	სნეპშოტს ფილიალის id არ აქვს
+msg_that_snapshot_is_from_this	ეს სნეპშოტი ამავე მოწყობილობის ფილიალიდანაა
+msg_type_the_variants_e_g	აკრიფეთ ვარიანტები, მაგ. Half=120, Full=200
+msg_note_text_required	შენიშვნის ტექსტი სავალდებულოა
+msg_use_jpg_jpeg_png_or_2	გამოიყენეთ jpg, jpeg, png ან webp
+msg_use_pdf_or_txt	გამოიყენეთ pdf ან txt
+msg_unknown_attachment_entity	დანართის უცნობი ობიექტი
+msg_no_file_on_this_attachment	ამ დანართს ფაილი არ აქვს
+msg_credit_limit_exceeded_outstanding_limit	ვალის ლიმიტი გადაჭარბებულია: დავალიანება {owed} / ლიმიტი {limit} (პაისა)
+msg_not_enough_stock_for_on_2	{item}-ის მარაგი არ არის საკმარისი: მარაგშია {on_hand}, ანგარიშზეა {qty}
+msg_voucher_balance_changed_clear_redeem	ვაუჩერის ნაშთი შეიცვალა — გააუქმეთ გამოყენება და სცადეთ ხელახლა
+msg_split_parts_must_equal_bill	გაყოფილი ნაწილები ({sum}) უნდა უდრიდეს ანგარიშს ({total_paise})
+msg_amend_reason_required	შესწორების მიზეზი სავალდებულოა
+msg_only_completed_sales_can_be	შესწორება მხოლოდ დასრულებულ გაყიდვებს შეიძლება
+msg_sale_not_found_or_not	გაყიდვა ვერ მოიძებნა ან მისი შესწორება შეუძლებელია
+msg_not_allowed_to_void	გაუქმების უფლება არ გაქვთ
+msg_void_reason_required	გაუქმების მიზეზი სავალდებულოა
+msg_sale_not_found_or_already	გაყიდვა ვერ მოიძებნა ან უკვე გაუქმებულია
+msg_not_allowed_to_undo	დაბრუნების უფლება არ გაქვთ
+msg_sale_already_voided	გაყიდვა უკვე გაუქმებულია
+msg_too_late_to_undo_void	დაბრუნებისთვის უკვე გვიანია — სანაცვლოდ გააუქმეთ გაყიდვა «დღის წიგნი»-დან
+msg_only_the_seller_can_undo	ამ გაყიდვის დაბრუნება მხოლოდ გამყიდველს შეუძლია
+msg_not_allowed_to_refund	თანხის დაბრუნების უფლება არ გაქვთ
+msg_refund_reason_required	თანხის დაბრუნების მიზეზი სავალდებულოა
+msg_sale_not_found_or_not_2	გაყიდვა ვერ მოიძებნა ან თანხის დაბრუნება შეუძლებელია
+msg_only_the_owner_can_forget	დაწყვილებული მოწყობილობის დავიწყება მხოლოდ მფლობელს შეუძლია
+msg_only_the_owner_can_change_3	დაწყვილების კოდის შეცვლა მხოლოდ მფლობელს შეუძლია
+msg_the_two_pins_do_not	ორი PIN არ ემთხვევა
+msg_emergency_pin_must_be_4	საგანგებო PIN უნდა იყოს 4–12 ციფრი
+msg_choose_a_pin_that_is	აირჩიეთ PIN, რომელიც არავის განბლოკვის PIN არ არის (თქვენი ჩათვლით)
+msg_choose_a_pin_that_is_2	აირჩიეთ PIN, რომელიც არავის შესვლის პაროლი არ არის
+msg_emergency_server_login_needs_a	სერვერზე საგანგებო შესვლას მომხმარებლის სახელი ან ელფოსტა სჭირდება
+msg_the_two_passwords_do_not	ორი პაროლი არ ემთხვევა
+msg_emergency_server_password_must_be	სერვერის საგანგებო პაროლი მინიმუმ 6 სიმბოლო უნდა იყოს
+msg_choose_a_password_that_is	აირჩიეთ პაროლი, რომელიც არავის შესვლის პაროლი არ არის
+msg_choose_a_password_that_is_2	აირჩიეთ პაროლი, რომელიც არავის განბლოკვის PIN არ არის
+msg_choose_a_username_that_is	აირჩიეთ მომხმარებლის სახელი, რომელიც არცერთი თანამშრომლის ლოგინი არ არის
+msg_choose_a_username_that_is_2	აირჩიეთ მომხმარებლის სახელი, რომელიც თქვენი ჩვეული ღრუბლის ელფოსტა არ არის
+msg_pick_staff_not_owner_for	განბლოკვის ამ გზისთვის აირჩიეთ «პერსონალი» და არა «მფლობელი»
+msg_owner_admin_or_manager_pin	ამის დასამტკიცებლად საჭიროა მფლობელის, ადმინისტრატორის ან მენეჯერის PIN
+msg_that_pin_is_not_an	ეს PIN არ ეკუთვნის მფლობელს, ადმინისტრატორს ან მენეჯერს
+msg_could_not_allocate_a_free	თავისუფალი მომხმარებლის სახელის მინიჭება ვერ მოხერხდა
+msg_staff_name_required	თანამშრომლის სახელი სავალდებულოა
+msg_username_required	მომხმარებლის სახელი სავალდებულოა
+msg_username_is_already_used_pick	მომხმარებლის სახელი "{login_id}" უკვე გამოყენებულია — აირჩიეთ სხვა
+msg_not_allowed_to_manage_team	გუნდის მართვის უფლება არ გაქვთ
+msg_cannot_create_or_assign_owner	ამ გზით მფლობელის შექმნა ან მინიჭება შეუძლებელია
+msg_cannot_give_a_job_above	საკუთარზე მაღალ თანამდებობას ვერ მიანიჭებთ
+msg_cannot_grant_screens_you_do	ვერ მიანიჭებთ ეკრანებს, რომლებიც თქვენ არ გაქვთ
+msg_cannot_grant_rights_you_do	ვერ მიანიჭებთ უფლებებს, რომლებიც თქვენ არ გაქვთ
+msg_cannot_change_owner_this_way	ამ გზით მფლობელის შეცვლა შეუძლებელია
+msg_only_the_owner_can_change_4	თქვენზე მაღალი თანამდებობის პირის შეცვლა მხოლოდ მფლობელს შეუძლია
+msg_staff_not_found	თანამშრომელი ვერ მოიძებნა
+msg_cannot_change_owner_permissions_this	ამ გზით მფლობელის ნებართვების შეცვლა შეუძლებელია
+msg_staff_not_found_or_is	თანამშრომელი ვერ მოიძებნა ან ის მფლობელია
+msg_cannot_change_owner_login_this	ამ გზით მფლობელის ლოგინის შეცვლა შეუძლებელია
+msg_password_must_be_at_least	პაროლი მინიმუმ 4 სიმბოლო უნდა იყოს
+msg_only_the_user_can_change	საკუთარი პაროლის შეცვლა მხოლოდ თავად მომხმარებელს შეუძლია
+msg_only_you_can_change_your	თქვენი PIN-ის შეცვლა მხოლოდ თქვენ შეგიძლიათ
+msg_only_they_can_change_their	საკუთარი PIN-ის შეცვლა მხოლოდ თავად მათ შეუძლიათ
+msg_cannot_deactivate_yourself	საკუთარი თავის დეაქტივაცია შეუძლებელია
+msg_table_is_already_in_use	მაგიდა უკვე დაკავებულია
+msg_table_is_not_running	მაგიდა არ არის აქტიური
+msg_this_table_has_an_open_2	ამ მაგიდას ღია ანგარიში აქვს — ჯერ ჩაწერეთ გადახდა, შემდეგ ის გათავისუფლდება
+msg_not_allowed_for_kitchen	სამზარეულოსთვის დაუშვებელია
+msg_ticket_already_finished	ბილეთი უკვე დასრულებულია
+msg_only_a_finished_ticket_can	უკან დაბრუნება მხოლოდ დასრულებულ ბილეთს შეიძლება
+msg_that_ticket_is_too_old	ეს ბილეთი ძალიან ძველია უკან დასაბრუნებლად
+msg_cannot_recall_this_ticket	ამ ბილეთის უკან დაბრუნება შეუძლებელია
+msg_scheme_name_required	აქციის სახელი სავალდებულოა
+msg_party_name_required	კონტრაგენტის სახელი სავალდებულოა
+msg_has_a_debtor_advance_balance	{name}-ს აქვს დებიტორული/ავანსის ნაშთი — წაშლამდე დაფარეთ ან ჩამოწერეთ
+msg_has_a_creditor_ap_balance	{name}-ს აქვს კრედიტორული (AP) ნაშთი — წაშლამდე გადაიხადეთ ან ჩამოწერეთ
+msg_not_allowed_to_collect_credit	ვალის ამოღების უფლება არ გაქვთ
+msg_use_cash_upi_rail_or	გამოიყენეთ ნაღდი, UPI/rail ან ბარათი
+msg_only_owner_manager_can_write	ვალის ჩამოწერა მხოლოდ მფლობელს/მენეჯერს შეუძლია
+msg_nothing_to_write_off_balance	ჩამოსაწერი არაფერია — ნაშთი უკვე ნულია
+msg_write_off_needs_a_reason	ჩამოწერას მიზეზი სჭირდება
+msg_nothing_payable_for_this_party	ამ კონტრაგენტისთვის გადასახდელი არაფერია
+msg_only_owner_manager_can_write_2	გადასახდელების ჩამოწერა მხოლოდ მფლობელს/მენეჯერს შეუძლია
+msg_nothing_to_write_off	ჩამოსაწერი არაფერია
+msg_only_the_owner_can_change_5	არჩევის სიებში რომელი ერთეულები გამოჩნდება, მხოლოდ მფლობელს შეუძლია შეცვალოს
+msg_unknown_unit	უცნობი ერთეული '{code}'
+msg_unit_code_and_name_required	ერთეულის კოდი და სახელი სავალდებულოა
+msg_is_a_currency_not_a	'{code}' ვალუტაა და არა საზომი ერთეული — ფული არასდროს გადაიყვანება წონის ან სიგრძის მსგავსად
+msg_need_two_different_unit_codes	საჭიროა ერთეულის ორი განსხვავებული კოდი
+msg_conversion_factor_must_be_0	გადაყვანის კოეფიციენტი უნდა იყოს > 0
+msg_unit_does_not_exist_add	ერთეული '{code}' არ არსებობს — ჯერ დაამატეთ ერთეული
+msg_is_a_standard_unit_its	'{from_code}' სტანდარტული ერთეულია — მისი გადაყვანები ფიქსირებული და ავტომატურია. სანაცვლოდ განსაზღვრეთ მეორე ერთეული (მაგ. 1 ტომარა = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ვერ დაუკავშირდება {to_code}-ს ({b}) — სხვადასხვა სახის საზომი
+msg_that_would_make_a_loop	ეს ციკლს შექმნის — '{to_code}' უკვე მიდის უკან '{from_code}'-მდე
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) ვერ გადაიყვანება {to_code}-ში ({to_family}) — სხვადასხვა სახის საზომი
+msg_converted_quantity_is_too_large	გადაყვანილი რაოდენობა ძალიან დიდია
+msg_could_not_write_the_backup	სარეზერვო ასლის ჩაწერა {path}-ში ვერ მოხერხდა: {e}
+msg_could_not_copy_the_backup	სარეზერვო ასლის კოპირება {path}-ში ვერ მოხერხდა: {e}
+msg_no_backup_at	{path}-ში სარეზერვო ასლი არ არის
+msg_could_not_restore_the_books	აღდგენა ვერ მოხერხდა — წიგნები დაკავებული იყო; სცადეთ ხელახლა
+msg_not_enough_stock_for_on_3	{name}-ის მარაგი არ არის საკმარისი: მარაგშია {on_hand}, შესწორებას სჭირდება {qty}
+msg_is_damaged_pick_another_backup	{file} დაზიანებულია ({check}) — აირჩიეთ სხვა სარეზერვო ასლი
+msg_is_another_app_s_backup	{file} სხვა აპის სარეზერვო ასლია და არა ამ წიგნების
+msg_was_made_by_a_newer	{file} შექმნა უფრო ახალმა Khaynjo-მ (სქემა {n}); ეს ვერსია ხსნის სქემა {SCHEMA_VERSION}-მდე
+msg_bad_counter_draft	დახლის არასწორი მონახაზი: {e}
+msg_no_open_counter_draft_with	ამ id-ით დახლის ღია მონახაზი არ არის
+msg_nothing_to_park_add_items	გადასადები არაფერია — დაამატეთ პროდუქტები კალათაში
+msg_that_counter_draft_is_no	დახლის ეს მონახაზი აღარ არის ღია
+msg_waitlist_entry_not_found_or	ლოდინის სიის ჩანაწერი ვერ მოიძებნა ან სტუმარი უკვე დასვეს
+msg_waitlist_entry_not_found	ლოდინის სიის ჩანაწერი ვერ მოიძებნა
+msg_only_unsent_lines_can_change	სამზარეულოს შეცვლა მხოლოდ გაუგზავნელ სტრიქონებს შეუძლიათ
+msg_no_open_order_on_that	ამ მაგიდაზე ღია შეკვეთა არ არის
+msg_no_open_bill	ღია ანგარიში არ არის
+msg_need_at_least_as_many	თანაბრად გასაყოფად საჭიროა სტუმრების რაოდენობის ტოლი პოზიციები მაინც
+msg_assign_seat_numbers_on_at	ჯერ მიანიჭეთ ადგილის ნომრები პოზიციების ორ ჯგუფს მაინც
+msg_no_items_in_that_category	ამ კატეგორიაში პოზიციები არ არის
+msg_price_cannot_be_negative	ფასი არ შეიძლება იყოს უარყოფითი
+msg_give_a_percent_or_a	მიუთითეთ პროცენტი ან ფიქსირებული თანხა
+msg_top_up_must_be_positive	შევსება დადებითი უნდა იყოს
+msg_spend_must_be_positive	დახარჯული თანხა დადებითი უნდა იყოს
+msg_wallet_has_only	საფულეში მხოლოდ {amount} არის
+msg_voucher_code_required	ვაუჩერის კოდი სავალდებულოა
+msg_voucher_amount_must_be_positive	ვაუჩერის თანხა დადებითი უნდა იყოს
+msg_voucher_not_found	ვაუჩერი ვერ მოიძებნა
+msg_wrong_pin	არასწორი PIN
+msg_is_already_clocked_in	{name} უკვე აღრიცხულია სამუშაოზე
+msg_is_not_clocked_in	{name} არ არის აღრიცხული სამუშაოზე
+msg_add_at_least_one_line	დაამატეთ ერთი სტრიქონი მაინც
+msg_purchase_order_not_found	შესყიდვის შეკვეთა ვერ მოიძებნა
+msg_po_already_received_or_cancelled	შესყიდვის შეკვეთა უკვე მიღებულია ან გაუქმებულია
+msg_unknown_product	უცნობი პროდუქტი {pid}
+msg_no_lines_to_transfer	გადასატანი სტრიქონები არ არის
+msg_bad_transfer_file	გადატანის არასწორი ფაილი: {e}
+msg_bad_aggregator_file	აგრეგატორის არასწორი ფაილი: {e}
+msg_at_most_dishes_at_a	ერთდროულად მაქსიმუმ {GUEST_ORDER_MAX_ITEMS} კერძი
+msg_no_owner_on_books	წიგნებში მფლობელი არ არის
+msg_that_dish_is_not_on	ეს კერძი სტუმრის მენიუში არ არის — არაფერი დამატებულა
+msg_type_a_message_first	ჯერ დაწერეთ შეტყობინება
+msg_channel_must_be_sms_or	არხი უნდა იყოს sms ან whatsapp
+msg_is_not_a_quantity	"{value}" არ არის რაოდენობა
+msg_must_be_more_than_0	"{value}" უნდა იყოს 0-ზე მეტი
+msg_write_as_item_quantity_e	დაწერეთ "{part}" როგორც პოზიცია=რაოდენობა, მაგ. Rice=0.2
+msg_reorder_level_can_t_be	ხელახალი შეკვეთის დონე არ შეიძლება იყოს უარყოფითი
+msg_missing_kot_id	KOT-ის id აკლია
+msg_unknown_kot	უცნობი KOT: {id}
+msg_use_numbers_like_1_to	გამოიყენეთ რიცხვები, მაგალითად 1-დან 20-მდე
+msg_add_at_most_200_tables	ერთდროულად დაამატეთ მაქსიმუმ 200 მაგიდა
+msg_stock_move_missing_id	stock.move-ს id აკლია
+msg_stock_ran_out_while_charging	{product_id}-ის გატარებისას მარაგი ამოიწურა
+msg_read	წაკითხვა {path}: {e}
+msg_write	ჩაწერა {path}: {e}
+msg_only_the_owner_can_export	მაღაზიის შაბლონად ექსპორტი მხოლოდ მფლობელს შეუძლია
+msg_is_not_empty	{path} ცარიელი არ არის
+msg_scheme_names_an_item_that	აქცია {scheme} ასახელებს პოზიციას, რომელიც მენიუში აღარ არის
+msg_no_usable_template_json_in	{path}-ში გამოსადეგი template.json არ არის: {e}
+msg_tax_rate_must_be_between_2	საგადასახადო განაკვეთი {name}: უნდა იყოს 0%-დან 100%-მდე
+msg_recipe_names_not_in_this	{dish}: რეცეპტი ასახელებს {item}-ს — ამ შაბლონში არ არის
+msg_scheme_no_item_named	აქცია {scheme}: პოზიცია სახელით {name} არ არის
+msg_shop_logo	მაღაზიის ლოგო: {e}
+msg_unknown_staff_role	პერსონალის უცნობი როლი '{role}'
+msg_unknown_kot_slip_in_shop	უცნობი kot_slip '{other}' ფაილში shop_defaults.json
+msg_write_thumb	მინიატურის ჩაწერა: {e}
+msg_type_the_amount_first	ჯერ აკრიფეთ თანხა
+msg_only_one_way_can_be	მხოლოდ ერთი მეთოდი შეიძლება დარჩეს ცარიელი (ის დანარჩენს იღებს)
+msg_each_way_needs_an_amount	თითოეულ მეთოდს ნულზე მეტი თანხა სჭირდება
+msg_the_other_ways_already_cover	დანარჩენი მეთოდები უკვე ფარავს თანხას — წაშალეთ ცარიელი
+msg_the_ways_add_up_to	მეთოდების ჯამია {:.2} და არა {:.2}
 msg_no_table_named	„{name}“ სახელით მაგიდა არ არსებობს
 msg_cancelled_no_slip	{item} გაუქმდა — ჩანს „სამზარეულო“ ეკრანზე; KOT-ის ავტომატური ბეჭდვა გამორთულია, ამიტომ გაუქმების ქვითარი არ დაიბეჭდება
 msg_cancelled_slip	{item} გაუქმდა — სამზარეულო მიიღებს გაუქმების ქვითარს
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	შეკვეთა ახლა „ანგარი
 msg_no_bill_printer	ანგარიში ვერ დაიბეჭდა — ანგარიშის პრინტერი არ არის. პარამეტრები → ანგარიშისა და KOT-ის ფორმატი → ანგარიში → პრინტერები სტუმრის ანგარიშისთვის
 dc_bills	{n} ანგარიში
 dc_one_bill	1 ანგარიში
+rp_today_by_close	დღეს (დღის დახურვამდე)
+rp_today_by_midnight	დღეს (შუაღამემდე)
+rp_outstanding_pack	დავალიანებები / დებეტი–კრედიტი
+rp_debit_credit	დებეტი / კრედიტი (მხარეების წიგნები)
+rp_party_aging	მხარეების დავალიანება (ხანდაზმულობა)
+rp_whom_we_owe	ვის ვმართებთ (გადასახდელი)
+rp_party_net	მხარის წმინდა პოზიცია
+rp_balance_sheet_title	{venue} — ბალანსი (საოპერაციო)
+rp_assets	აქტივები
+rp_liabilities	ვალდებულებები
+rp_recent_bank	ბოლო ბანკი / სალაროს წიგნი
+rp_period_books	პერიოდის წიგნები {from} → {to}
+rp_dr_row	დებეტი {party} · {amount}
+rp_cr_row	კრედიტი {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} დღე · მიმდინარე
+rp_aging_due	{party} · {amount} · {n} დღე · ვადიანი
+rp_aging_overdue	{party} · {amount} · {n} დღე · ვადაგადაცილებული
+rp_aging_advance	{party} · {amount} · ავანსი
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} დღე · მიმდინარე
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} დღე · ვადიანი
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} დღე · ვადაგადაცილებული
+rp_net_they_owe	{party} · მისაღები {ar} · გადასახდელი {ap} · წმინდა {net} (გვმართებენ)
+rp_net_we_owe	{party} · მისაღები {ar} · გადასახდელი {ap} · წმინდა {net} (ვმართებთ)
+rp_net_squared	{party} · მისაღები {ar} · გადასახდელი {ap} · წმინდა {net} (გასწორებული)
+rp_as_of	{date}-ის მდგომარეობით
+rp_no_balances	ნაშთები არ არის.
+rp_no_open_balances	ღია ნაშთები არ არის.
+rp_no_open_payables	ღია გადასახდელები არ არის.
+rp_no_ar_ap	მისაღები/გადასახდელი ნაშთები არ არის.
+rp_no_bank_posts	საბანკო ჩანაწერები ჯერ არ არის.
+rp_move_till_to_bank	{day} სალარო → ბანკი {amount}
+rp_move_bank_to_till	{day} ბანკი → სალარო {amount}
+rp_move_bank_in	{day} ბანკში შეტანა {amount}
+rp_move_bank_out	{day} ბანკიდან გატანა {amount}
+rp_bills	ჩეკები
+rp_items_sold	გაყიდული პროდუქცია
+rp_revenue	შემოსავალი
+rp_cogs	თვითღირებულება
+rp_gross	მთლიანი მოგება (შემოსავალი − თვითღირებულება)
+rp_net_after_expenses	წმინდა (მთლიანი − ხარჯები)
+rp_bank_balance_now	ბანკის ნაშთი ახლა
+rp_they_owe_us	გვმართებენ (დებეტი / მისაღები)
+rp_we_owe_them	ვმართებთ (კრედიტი / გადასახდელი)
+rp_total_debit	სულ დებეტი (მისაღები)
+rp_total_credit	სულ კრედიტი (გადასახდელი)
+rp_age_0_7	0–7 დღე
+rp_age_8_30	8–30 დღე
+rp_age_31	31+ დღე
+rp_advances_held	მიღებული ავანსები
+rp_total_we_owe	სულ ჩვენი ვალი
+rp_cash_in_hand	ნაღდი სალაროში
+rp_debtors	დებიტორები (გვმართებენ)
+rp_total_assets	სულ აქტივები
+rp_creditors	კრედიტორები (ვმართებთ)
+rp_total_liabilities	სულ ვალდებულებები
+rp_net_position	წმინდა პოზიცია (აქტივები − ვალდებულებები)

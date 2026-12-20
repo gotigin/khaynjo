@@ -1447,6 +1447,545 @@ msg_table_order_changed	Այս սեղանի պատվերը փոխվել է — �
 msg_cloud_delete_pending	Ամպային պահուստը դեռ ջնջված չէ ({why})։ Ամպի համաժամացումն անջատված կմնա, մինչև այն ջնջվի; Khaynjo-ն շարունակում է փորձել։
 msg_cloud_sign_in_ended	Ձեր Khaynjo ամպի մուտքն ավարտվել է, ուստի այս խանութը պահուստ չի ստեղծում։ Կրկին մուտք գործեք՝ Կարգավորումներ → Khaynjo հաշիվ։
 msg_cloud_changes_held	Չհաջողվեց պահուստել {n} փոփոխություն՝ Khaynjo ամպը դրանք մի կողմ է դրել։ Դրանք մնում են այս սարքում; ավելի նոր փոփոխությունները պահուստվում են սովորականի պես։
+msg_cloud_no_plan	Այս խանութը կենդանի ամպի պլան չունի — ամպում ոչինչ չի պահուստվում։ Դրամարկղն աշխատում է նախկինի պես։
+msg_cloud_plan_ended	Այս խանութի ամպային պլանն ավարտվել է — ամպում ոչինչ չի պահուստվում։ Դրամարկղն աշխատում է նախկինի պես։
+msg_cloud_support_only	Այս խանութի պլանը միայն աջակցություն է — ամպային պահուստը դրա մեջ չի մտնում։
+msg_cloud_retrieve_only	Այս խանութի ամպային պլանն ավարտվել է։ Նրա ամպային պատճենը դեռ կարելի է ստանալ; նոր փոփոխությունները չեն պահուստվում։
+msg_cloud_caught_up	Համաժամացված է ամպի հետ։
+msg_cloud_sync_in_progress	Համաժամացումն ընթացքում է…
+msg_cloud_paused_after_wipe	Համաժամացումը դադարեցված է ջնջումից հետո — «Վերականգնել» կամ «Սկսել մաքուր» «Պահուստ» բաժնում։
+msg_cloud_not_backed_up	Դեռ չպահուստված փոփոխություններ՝ {n}։
+msg_cloud_waiting_to_apply	Կիրառման սպասող ամպային փոփոխություններ՝ {n}։
+msg_cloud_unsent_and_waiting	Տեղում չուղարկված՝ {unsent}, ամպից կիրառման սպասող՝ {n}։
+msg_cloud_sync_sent_received	Ամպի համաժամացում. ուղարկված՝ {n} · ստացված՝ {total} · {state}
+msg_cloud_plan_live_size	Կենդանի ամպ · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Կենդանի ամպ
+msg_cloud_plan_paid_until	Այս խանութի ամպային պլանը՝ {plan}, վճարված է մինչև {date}։
+msg_cloud_plan_open_ended	Այս խանութի ամպային պլանը՝ {plan}։
+msg_cloud_plan_in_grace	Այս խանութի ամպային պլանն ավարտվել է {date}-ին։ Այն դեռ կարճ ժամանակ պահուստ է ստեղծում; թարմացրեք այն «Ամպային խանութ» բաժնից։
+msg_did_not_finish_a_page	«{name}»-ը չավարտեց էջը
+msg_did_not_finish_the_job	«{name}»-ը չավարտեց առաջադրանքը
+msg_did_not_start_a_page	«{name}»-ը չսկսեց էջը
+msg_did_not_take_the_job	«{name}»-ը չընդունեց առաջադրանքը
+msg_did_not_take_the_page	«{name}»-ը չընդունեց էջը
+msg_took_none_of_the_job	«{printer}»-ը առաջադրանքից ոչինչ չընդունեց
+msg_amount_cannot_be_negative	Գումարը չի կարող բացասական լինել
+msg_android_printmanager_refused_the_image	Android PrintManager-ը մերժեց պատկերի առաջադրանքը
+msg_android_printmanager_refused_the_job	Android PrintManager-ը մերժեց առաջադրանքը
+msg_android_has_no_system_printer	Android-ը խոհանոցի տոմսերի համար համակարգային տպիչի դրայվերներ չունի — օգտագործեք ցանցային հասցե (host:9100)՝ Կարգավորումներ → Տպիչներ
+msg_android_print_service_is_only	Android-ի տպման ծառայությունը կա միայն Android-ում
+msg_app_template_is_not_offered	Հավելվածի ձևանմուշն այժմ հասանելի չէ
+msg_area_order_saved	Տարածքների հերթականությունը պահվեց
+msg_at_most_custom_bill_lines	Առավելագույնը {n} հատուկ տող հաշվում
+msg_at_most_custom_kot_lines	Առավելագույնը {n} հատուկ տող KOT-ում
+msg_backup_created	Պահուստը ստեղծվեց
+msg_bluetooth_address_must_be_six	Bluetooth հասցեն պետք է լինի վեց բայթ (ստացվել է {s}) — օգտագործեք bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Bluetooth-ով տպումը այս համակարգում չի աջակցվում
+msg_bluetooth_write_failed_for_pair	Bluetooth-ով գրառումը ձախողվեց {mac}-ի համար — զուգակցեք տպիչը, և եթե Android-ը խնդրի թույլատրել «Մոտակա սարքերը», թույլատրեք և նորից տպեք
+msg_book_selected_add_opening_items	Մատյանն ընտրված է — ներքևում ավելացրեք սկզբնական ապրանքները / ապառիկը, ապա «Արված է — բացիր մատյանները»
+msg_booking_not_found	Ամրագրումը չի գտնվել
+msg_busy	Զբաղված է
+msg_cancelled	Չեղարկվեց
+msg_cannot_change_owner_setup_this	Սեփականատիրոջ կարգավորումն այս կերպ չի կարելի փոխել
+msg_category_set_to_add_or	Կատեգորիան դարձավ {category} — ավելացրեք կամ պահեք ապրանքը, որ այն այնտեղ գրանցվի
+msg_checking_whatsapp	WhatsApp-ը ստուգվում է…
+msg_could_not_read_that_backup	Չհաջողվեց կարդալ այդ պահուստը
+msg_could_not_read_that_photo	Չհաջողվեց կարդալ այդ լուսանկարը
+msg_could_not_read_the_category	Չհաջողվեց կարդալ կատեգորիայի լուսանկարը՝ {e}
+msg_could_not_read_the_file	Չհաջողվեց կարդալ ֆայլը՝ {e}
+msg_could_not_read_the_icon	Չհաջողվեց կարդալ պատկերակը՝ {e}
+msg_could_not_read_the_photo	Չհաջողվեց կարդալ լուսանկարը՝ {e}
+msg_could_not_read_the_picture	Չհաջողվեց կարդալ պատկերը՝ {e}
+msg_could_not_remove_they_are	Չհաջողվեց հեռացնել {removed_name}-ին — նա դեռ թիմում է
+msg_could_not_start_the_copy	Չհաջողվեց սկսել պատճենումը
+msg_count_the_drawer_and_type	Հաշվեք դրամարկղը և մուտքագրեք կանխիկը
+msg_counted_cash_cannot_be_negative	Հաշված կանխիկը չի կարող բացասական լինել
+msg_creating_backup	Պահուստը ստեղծվում է…
+msg_currency	Արժույթ՝ {code}
+msg_customer_has_no_phone_number	Հաճախորդը հեռախոսահամար չունի
+msg_customer_has_not_consented_to	Հաճախորդը համաձայնություն չի տվել WhatsApp հաղորդագրությունների
+msg_days_must_be_a_number	Օրերը պետք է լինեն թիվ (1–90)
+msg_decode_image	Պատկերի ապակոդավորում՝ {e}
+msg_deleting_cloud_backup	Ամպային պահուստը ջնջվում է…
+msg_device_gone	Սարքն անհետացավ
+msg_diagnostics_level	Ախտորոշման մակարդակ՝ {level}
+msg_diagnostics_not_ready	Ախտորոշումը պատրաստ չէ
+msg_downloaded_shelf_is_empty	Ներբեռնվածների դարակը դատարկ է
+msg_encode_webp	WebP կոդավորում՝ {e}
+msg_enter_seconds_as_a_number	Մուտքագրեք վայրկյանները թվով (3–60)
+msg_factor_must_be_a_number	Գործակիցը պետք է լինի թիվ > 0
+msg_finish_owner_pin_setup_before	Ավարտեք Սեփականատիրոջ PIN-ի կարգավորումը՝ նախքան անձնակազմ ավելացնելը
+msg_gateway_address_or_token_is	Դարպասի հասցեն կամ թոքենը դատարկ է
+msg_guest_name_required	Հյուրի անունը պարտադիր է
+msg_guests_can_t_be_negative	Հյուրերի թիվը չի կարող բացասական լինել
+msg_guests_must_be_a_whole	Հյուրերի թիվը պետք է լինի ամբողջ թիվ
+msg_icon_selected_tap_save_brand	Պատկերակն ընտրված է — սեղմեք «Պահել ապրանքանիշը»
+msg_importing_the_menu_template_on	Մենյուի ձևանմուշը ներմուծվում է խանութի սարքում…
+msg_items_must_be_a_number	Ապրանքների քանակը պետք է լինի թիվ (1–100)
+msg_local_wipe_done_cloud_delete	Տեղային մաքրումն արված է, ամպում ջնջելու համար անհրաժեշտ է մուտք գործած սեսիա
+msg_login_saved_for	Մուտքի տվյալները պահվեցին {who}-ի համար
+msg_making_backup_copy	Պահուստային պատճեն է ստեղծվում…
+msg_menu_photos_ready	Մենյուի լուսանկարները պատրաստ են ({n})
+msg_missing_backups_import_branch_snapshot	Բացակայում է backups/import_branch_snapshot.json
+msg_missing_product	Ապրանքը բացակայում է
+msg_name_required	Անունը պարտադիր է
+msg_new_pairing_code_devices_already	Նոր զուգակցման կոդ՝ {code} — արդեն զուգակցված սարքերը շարունակում են աշխատել
+msg_new_party_form_cleared	Նոր գործընկեր — ձևը մաքրվեց
+msg_no_autostart_folder_on_this	Այս համակարգում ինքնագործարկման թղթապանակ չկա
+msg_no_books_open	Բաց մատյաններ չկան
+msg_no_branch_matches	«{branch}»-ին համապատասխանող մասնաճյուղ չկա
+msg_no_home_folder_on_this	Այս համակարգում տնային թղթապանակ չկա
+msg_no_local_server_tests_use	Տեղային սերվեր չկա (թեստերն օգտագործում են իրենց մատյանները)
+msg_no_local_server_yet_choose	Տեղային սերվեր դեռ չկա — ընտրեք Սերվերի ռեժիմը
+msg_no_menu_item_named	«{name}» անունով մենյուի ապրանք չկա
+msg_no_store_path_to_save	Տպիչները պահելու ուղի չկա
+msg_no_such_uncleared_movement	Այդպիսի չմաքրված շարժ չկա
+msg_not_a_picker_row	Ընտրության տող չէ
+msg_not_a_unit_row	Միավորի տող չէ
+msg_not_allowed	Թույլատրված չէ
+msg_not_allowed_for_your_role	Ձեր դերի համար թույլատրված չէ
+msg_not_allowed_to_change_whatsapp	WhatsApp-ի համաձայնությունը փոխելը թույլատրված չէ
+msg_not_allowed_to_change_whatsapp_2	WhatsApp-ի կարգավորումները փոխելը թույլատրված չէ
+msg_not_allowed_to_send_whatsapp	WhatsApp-ով հաշիվներ ուղարկելը թույլատրված չէ
+msg_not_allowed_to_test_whatsapp	WhatsApp-ը փորձարկելը թույլատրված չէ
+msg_not_base64	base64 չէ
+msg_nothing_called_in_stock	Պահեստում «{item}» անունով ոչինչ չկա
+msg_nothing_to_attach	Կցելու բան չկա
+msg_os_document_needs_a_system	«ՕՀ փաստաթուղթ»-ին անհրաժեշտ է համակարգային տպման հերթ — սա ուղիղ սարք է։ Ընտրեք ESC/POS կամ օգտագործեք անվանված հերթ։
+msg_only_owner_can_add_branches	Միայն Սեփականատերը կարող է մասնաճյուղեր ավելացնել
+msg_only_owner_can_change_in	Միայն Սեփականատերը կարող է փոխել հավելվածի ապրանքանիշը
+msg_only_owner_can_export_a	Միայն Սեփականատերը կարող է արտահանել մասնաճյուղի օրը
+msg_only_owner_can_import_a	Միայն Սեփականատերը կարող է ներմուծել մասնաճյուղի օրը
+msg_only_owner_can_see_the	Միայն Սեփականատերը կարող է տեսնել Ամփոփումը
+msg_only_owner_can_switch_branch	Միայն Սեփականատերը կարող է փոխել մասնաճյուղը
+msg_opening_csv_picker	CSV ընտրիչը բացվում է…
+msg_opening_cash_cannot_be_negative	Սկզբնական կանխիկը չի կարող բացասական լինել
+msg_opening_cloud_shop	Ամպային խանութը բացվում է…
+msg_opening_credit_for	Սկզբնական ապառիկ {party}-ի համար
+msg_opening_file_picker	Ֆայլի ընտրիչը բացվում է…
+msg_opening_icon_picker	Պատկերակի ընտրիչը բացվում է…
+msg_opening_image_picker	Պատկերի ընտրիչը բացվում է…
+msg_opening_logo_picker	Լոգոյի ընտրիչը բացվում է…
+msg_opening_photo_picker	Լուսանկարի ընտրիչը բացվում է…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Նախ զուգակցեք այս լրացուցիչ դրամարկղը խանութի սարքի հետ
+msg_payment_qr_cleared	Վճարման QR-ը մաքրվեց
+msg_photo_selected	Լուսանկարն ընտրված է՝ {file}
+msg_pick_a_category_first	Նախ ընտրեք կատեգորիա
+msg_pick_a_party_first_parties	Նախ ընտրեք գործընկեր («Գործընկերներ» ներդիր)
+msg_pick_a_public_template	Ընտրեք հանրային ձևանմուշ
+msg_pick_a_staff_member_to	Ընտրեք պատճենելու աշխատակցին — ոչ Սեփականատիրոջը
+msg_pick_a_template	Ընտրեք ձևանմուշ
+msg_pick_who_to_edit_first	Նախ ընտրեք, թե ում եք խմբագրում — ապա «Հեռացնել ընտրվածը»
+msg_picker_cancelled	Ընտրությունը չեղարկվեց
+msg_preset	Նախադրված՝ {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Քանակը պետք է լինի ամբողջ թիվ
+msg_quantity_must_be_more_than	Քանակը պետք է լինի զրոյից մեծ
+msg_read_image	Պատկերի ընթերցում՝ {e}
+msg_receipt_copied_file_not_saved	Կտրոնը պատճենվեց · ֆայլը չպահվեց ({e})
+msg_reorder_level_must_be_a	Վերապատվիրման մակարդակը պետք է լինի ամբողջ թիվ
+msg_restored_from_the_books_before	Վերականգնվեց {backup}-ից — նախորդ մատյանները պահվեցին որպես {saved}
+msg_restoring_backup	Պահուստը վերականգնվում է…
+msg_restoring_from_cloud	Վերականգնվում է ամպից…
+msg_roll_up_ready	Ամփոփումը պատրաստ է
+msg_select_an_entry_first	Նախ ընտրեք գրառում
+msg_server_database_missing	Սերվերի տվյալների բազան բացակայում է
+msg_server_not_found	Սերվերը չի գտնվել
+msg_set_a_upi_id_vpa	Սահմանեք UPI ID (VPA)՝ Կարգավորումներ → Հաշվի ձևաչափ
+msg_set_amount_must_be_a	Սահմանված գումարը պետք է լինի թիվ
+msg_set_up_owner_first_then	Նախ կարգավորեք Սեփականատիրոջը, ապա անձնակազմ ավելացրեք «Թիմ» բաժնում
+msg_sign_in_required	Պահանջվում է մուտք
+msg_sign_in_to_cloud_to	Մուտք գործեք ամպ՝ պահուստը ջնջելու համար
+msg_sign_in_to_cloud_to_2	Մուտք գործեք ամպ՝ վերականգնելու համար
+msg_stamp_cleared	Կնիքը մաքրվեց
+msg_starting_with_this_computer_is	Այս համակարգչով սկսելն այստեղ հասանելի չէ
+msg_station_not_found	Կայանը չի գտնվել
+msg_storage_error	Պահոցի սխալ՝ {e}
+msg_that_booking_is_no_longer	Այդ ամրագրումն այլևս բաց չէ
+msg_this_bill_has_no_customer	Այս հաշիվը հաճախորդ չունի — ընտրեք հեռախոսով և համաձայնությամբ գործընկեր
+msg_this_install_already_has_a	Այս տեղադրումն արդեն ունի խանութի սերվեր — օգտագործեք Կարգավորումներ → Պահուստ → Վերականգնել պահուստից։
+msg_type_a_new_pin_a	Մուտքագրեք նոր PIN, նոր գաղտնաբառ կամ երկուսն էլ
+msg_type_an_area_name_e	Մուտքագրեք տարածքի անուն (օր.՝ AC)
+msg_type_like_buy_2_thali	Գրեք այսպես՝ Գնիր 2 Thali ստացիր 1 Chaas
+msg_type_the_branch_name_to	Մուտքագրեք այն մասնաճյուղի անունը, որին անցնում եք
+msg_type_the_uncleared_from_the	Մուտքագրեք չմաքրված շարժի #-ը ցանկից
+msg_usb_printer_not_found_plug	USB տպիչ {vid}:{pid} չի գտնվել — միացրեք այն (OTG/host) կամ օգտագործեք host:9100
+msg_usb_printer_not_found_plug_2	USB տպիչ {vid}:{pid} չի գտնվել — միացրեք այն կամ օգտագործեք host:9100
+msg_usb_printing_is_not_supported	USB-ով տպումը այս համակարգում չի աջակցվում
+msg_usb_write_failed_for_usb	USB-ով գրառումը ձախողվեց usb:{key}-ի համար — միացրեք OTG-ով և տվեք USB թույլտվություն
+msg_usb_has_no_cups_queue	USB {vid}:{pid}-ը CUPS հերթ չունի — ավելացրեք տպիչը Համակարգի կարգավորումներ → Տպիչներ բաժնում կամ օգտագործեք host:9100
+msg_unknown_booking_status	Ամրագրման անհայտ կարգավիճակ
+msg_unknown_picker_row	Անհայտ ընտրության տող
+msg_unlock_as_owner_to_change	Ապակողպեք որպես Սեփականատեր՝ ապրանքանիշը փոխելու համար
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud-ը կարգավորված չէ Սերվերում
+msg_whatsapp_key_file_is_damaged	WhatsApp-ի բանալու ֆայլը վնասված է — «Անջատել կապը» և նորից միացեք
+msg_whatsapp_outcome_unknown_after_upload	WhatsApp-ի արդյունքն անհայտ է վերբեռնումից հետո — ստուգեք ելքայինները նախքան կրկնելը ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-ի արդյունքն անհայտ է — ստուգեք ելքայինները նախքան կրկնելը ({m})
+msg_windows_does_not_know_the	Windows-ը չի ճանաչում «{name}» տպիչը
+msg_write_webp	WebP-ի գրառում՝ {e}
+msg_you_cannot_change_your_own	Դուք չեք կարող փոխել ձեր սեփական էկրաններն ու իրավունքները — դիմեք Սեփականատիրոջը
+msg_a_slip_could_not_be	կտրոնը չհաջողվեց գծել կամ ուղարկել (ներքին սխալ) — տպեք այն նորից
+msg_bad_bluetooth_address	սխալ Bluetooth հասցե {mac}
+msg_bad_usb_id	սխալ USB id
+msg_bad_usb_id_use_usb	սխալ USB id {raw} — օգտագործեք usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	չհաջողվեց բացել Bluetooth սոկետը — տեղադրվա՞ծ է BlueZ-ը և միացվա՞ծ է Bluetooth-ը
+msg_cannot_open_usb_printer_windows	չհաջողվեց բացել USB տպիչ {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	չհաջողվեց բացել {port}-ը {what}-ի համար (Windows error {code}) — միացվա՞ծ է և հասանելիության սահմաննե՞րում է
+msg_cannot_open	չհաջողվեց բացել {port}-ը՝ {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth տպիչ {mac}-ը հասանելի չէ ({err}) — նախ զուգակցեք այն համակարգի կարգավորումներում
+msg_content_targets_exist_on_android	content:// նպատակակետերը կան միայն Android-ում
+msg_content_write_failed	content:// գրառումը ձախողվեց
+msg_decrypt_failed_reconnect_whatsapp_credential	վերծանումը ձախողվեց — նորից միացրեք WhatsApp-ի մուտքի տվյալները
+msg_encrypt_failed	գաղտնագրումը ձախողվեց
+msg_full_patch_missing_books	լրիվ թարմացման մեջ մատյանները բացակայում են
+msg_held_job_could_not_be	պահված {job} առաջադրանքը չհաջողվեց ջնջել (Windows error {code}), ընթերցում՝ {read}
+msg_last_session_mode_must_be	վերջին սեսիայի ռեժիմը պետք է լինի server կամ client
+msg_lp_did_not_start	lp-ն չմեկնարկեց ({e})
+msg_lpstat_did_not_start	lpstat-ը չմեկնարկեց ({e})
+msg_missing_sec_websocket_key	բացակայում է Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	{mac}-ի համար Bluetooth COM պորտ չկա — զուգակցեք տպիչը և միացրեք սերիական պորտ
+msg_no_bluetooth_serial_device_for	{mac}-ի համար Bluetooth սերիական սարք չկա — զուգակցեք տպիչը Համակարգի կարգավորումներում
+msg_no_printing_system_cups_add	տպման համակարգ (CUPS) չկա — ավելացրեք խոհանոցի տպիչը որպես host:9100՝ Կարգավորումներ → Տպիչներ
+msg_pick_a_real_printer	ընտրեք իրական տպիչ
+msg_pick_the_kitchen_printer_by	ընտրեք խոհանոցի տպիչն անունով կամ օգտագործեք ցանցային հասցե (host:9100)՝ Կարգավորումներ → Տպիչներ
+msg_print_worker_failed_to_start	տպման գործընթացը չմեկնարկեց ({e})
+msg_print_worker_stopped_restart_the	տպման գործընթացը կանգ առավ — վերագործարկեք հավելվածը, ապա նորից փորձեք
+msg_printing_is_not_supported_on	տպումն այս համակարգում չի աջակցվում
+msg_secret_blob_too_short	գաղտնի blob-ը չափազանց կարճ է
+msg_the_driver_of_did_not	«{name}»-ի դրայվերը չտվեց իր կարգավորումները
+msg_the_driver_of_did_not_2	«{name}»-ի դրայվերը չբացվեց
+msg_the_driver_of_does_not	«{name}»-ի դրայվերը չի նշում, թե որ թղթին է կարգավորված
+msg_the_driver_of_does_not_2	{queue} հերթի դրայվերը չի նշում, թե որ թղթին է կարգավորված
+msg_the_driver_of_lists_no	{queue} հերթի դրայվերը թղթի չափսեր չի նշում
+msg_the_job_could_not_be	առաջադրանքը չհաջողվեց պահել (Windows error {code})
+msg_the_job_s_size_could	առաջադրանքի չափը չհաջողվեց կարդալ (Windows error {code})
+msg_the_paper_is_chosen_in	թուղթն ընտրվում է համակարգի տպման պատուհանում
+msg_the_paper_sizes_of_could	{queue} հերթի թղթի չափսերը չհաջողվեց կարդալ ({e})
+msg_the_slip_could_not_be	կտրոնը չհաջողվեց գծել
+msg_the_spooled_job_could_not	հերթում դրված առաջադրանքը չհաջողվեց կարդալ (Windows error {code}), չափ՝ {size}
+msg_thermal_bytes_need_network_bluetooth	ջերմային բայթերին անհրաժեշտ է Ցանց, Bluetooth, USB կամ անվանված հերթ — Android-ի տպումը «ՕՀ փաստաթուղթ»-ի համար է
+msg_this_computer_has_no_default	այս համակարգիչը լռելյայն տպիչ չունի
+msg_this_computer_has_no_printing	այս համակարգիչը տպման համակարգ (CUPS) չունի — փոխարենը բացվեց կտրոնը
+msg_ws_closed	ws-ը փակվեց
+msg_ws_handshake_closed	ws ձեռքսեղմումը փակվեց
+msg_ws_handshake_too_large	ws ձեռքսեղմումը չափազանց մեծ է
+msg_ws_send_failed	ws ուղարկումը ձախողվեց
+msg_ws_silent	ws-ը լռում է
+msg_ws_upgrade_refused	ws թարմացումը մերժվեց՝ {why}
+msg_is_not_a_printer_address	{addr}-ը տպիչի հասցե չէ
+msg_for_kitchen_tickets_prefer_a	{detail} — խոհանոցի տոմսերի համար նախընտրեք ցանցային հասցե (host:9100)՝ Կարգավորումներ → Տպիչներ
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid}-ին անհրաժեշտ է CUPS raw հերթ, կամ օգտագործեք host:9100
+msg_set_your_price_then_add	{name} — սահմանեք ձեր գինը, ապա «Ավելացնել ապրանք»
+msg_did_not_take_the_whole	{what}-ը չընդունեց ամբողջ տոմսը
+msg_empty_file	Ֆայլը դատարկ է
+msg_unknown_guest_list	Անհայտ հյուրերի ցուցակ '{other}'
+msg_party_not_found	Գործընկերը չի գտնվել
+msg_unknown_menu_template	Անհայտ մենյուի ձևանմուշ '{template_id}'
+msg_csv_must_be_utf_8	CSV-ն պետք է լինի UTF-8 տեքստ
+msg_unknown_bank_movement	Անհայտ բանկային գործարք
+msg_branch_not_found	Մասնաճյուղը չի գտնվել
+msg_only_owner_or_admin_can	Պատմությունը կարող է մաքրել միայն Սեփականատերը կամ Ադմինը
+msg_that_item_is_no_longer	Այդ ապրանքն այլևս «Ապրանքներ» բաժնում չէ
+msg_private_code_must_be_digits	Անձնական կոդը պետք է լինի {PRIVATE_CODE_LEN} թվանշան
+msg_private_code_must_be_digits_2	Անձնական կոդը պետք է պարունակի միայն թվանշաններ
+msg_unsupported_catalogue_index_schema_want	Կատալոգի ինդեքսի {n} սխեման չի աջակցվում (պետք է {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Կատալոգի մանիֆեստի {n} սխեման չի աջակցվում (պետք է {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Կատալոգի մանիֆեստում id չկա
+msg_catalogue_manifest_missing_title	Կատալոգի մանիֆեստում վերնագիր չկա
+msg_template_id_required	Ձևանմուշի id-ն պարտադիր է
+msg_unsafe_catalogue_path	Կատալոգի անապահով ուղի '{rel}'
+msg_download_state	ներբեռնման վիճակ՝ {e}
+msg_checksum_mismatch	Ստուգիչ գումարը չի համընկնում՝ {rel}
+msg_unsupported_items_index_schema_want	Ապրանքների ինդեքսի {n} սխեման չի աջակցվում (պետք է {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Դարակի փաթեթները միայն հանրային են
+msg_stub_template	ժամանակավոր ձևանմուշ՝ {e}
+msg_catalogue_manifest_missing_template	Կատալոգի մանիֆեստում ձևանմուշ չկա
+msg_template_checksum_mismatch	Ձևանմուշի ստուգիչ գումարը չի համընկնում
+msg_no_template_json_in	{path}-ում template.json չկա
+msg_currency_scale_overflow	Արժույթի մասշտաբի գերհոսք
+msg_amount_overflow	Գումարի գերհոսք
+msg_money_overflow	Դրամական գումարի գերհոսք
+msg_bad_modifier_price_for	Սխալ հավելման գին '{name}'-ի համար
+msg_modifier_price_cannot_be_negative	Հավելման գինը չի կարող բացասական լինել
+msg_option_group_needs_a_name	Ընտրանքների խմբին անուն է պետք (օր.՝ Չափս*: Փոքր=199 կամ Հավելումներ+3: …)
+msg_bad_max_after_in_use	Սխալ առավելագույն + նշանից հետո '{raw}'-ում — գրեք Հավելումներ+3:
+msg_add_on_max_is_at	Հավելումների առավելագույնը 20 է
+msg_bad_schedule_price_in	Սխալ ժամանակացույցի գին '{part}'-ում
+msg_schedule_price_cannot_be_negative	Ժամանակացույցի գինը չի կարող բացասական լինել
+msg_schedule_window_needs_a_time	Ժամանակացույցի միջակայքին ժամային տիրույթ է պետք
+msg_schedule_needs_hh_mm_hh	Ժամանակացույցին HH:MM-HH:MM է պետք '{part}'-ում
+msg_time_range_needs_hh_mm	Ժամային տիրույթին HH:MM-HH:MM է պետք, ստացվել է '{s}'
+msg_bad_time_want_hh_mm	Սխալ ժամ '{s}' (պետք է HH:MM)
+msg_bad_day	Սխալ օր '{a}'
+msg_not_a_branch_snapshot	Մասնաճյուղի պատկեր չէ՝ {e}
+msg_not_a_plain_http_s	պարզ http(s) հասցե չէ
+msg_a_development_build_talks_only	մշակման տարբերակը կապվում է միայն այս մեքենայի կամ LAN-ի հետ, ոչ թե {host}-ի
+msg_a_release_build_talks_to	թողարկման տարբերակը կապվում է արտադրական համակարգի հետ միայն https-ով
+msg_a_release_build_never_talks	թողարկման տարբերակը երբեք չի կապվում տեղային կամ LAN հասցեի հետ ({host})
+msg_type_a_range_like_d1	Մուտքագրեք տիրույթ, օրինակ՝ D1-D20
+msg_quantity_required	Քանակը պարտադիր է
+msg_quantity_must_be_a_number	Քանակը պետք է թիվ լինի
+msg_amount_required	Գումարը պարտադիր է
+msg_invalid_amount	Անվավեր գումար
+msg_too_many_decimal_places	Չափազանց շատ տասնորդական նիշեր
+msg_invalid_percent	Անվավեր տոկոս
+msg_percent_must_be_between_0	Տոկոսը պետք է լինի 0-ից 100
+msg_this_template_is_for_not	Այս ձևանմուշը {app}-ի համար է, ոչ թե Khaynjo-ի
+msg_this_template_needs_a_newer	Այս ձևանմուշին ավելի նոր Khaynjo է պետք — նախ թարմացրեք հավելվածը
+msg_windows_did_not_allow_it	Windows-ը թույլ չտվեց (ադմինի հարցումը մերժվեց)
+msg_the_firewall_rule_was_not	Firewall-ի կանոնը չավելացվեց — դիմեք այն մարդուն, ով կառավարում է այս համակարգչի ադմինի հաշիվը
+msg_no_admin_prompt_on_this	Այս համակարգչում ադմինի հարցում չկա (pkexec՝ {e}) — բացեք TCP {DEFAULT_PORT} և UDP {DISCOVERY_PORT} դրա firewall-ում
+msg_the_firewall_still_blocks_tcp	Firewall-ը դեռ արգելափակում է TCP {DEFAULT_PORT}-ը — բացեք այն firewall-ի կարգավորումներում
+msg_could_not_free_port_for	Չհաջողվեց ազատել {DEFAULT_PORT} պորտը այս խանութի համար — վերագործարկեք հավելվածը
+msg_shop_lan_is_starting_tap	Խանութի LAN-ը միանում է — կրկին հպեք «Թույլատրել լրացուցիչ դրամարկղներ»
+msg_port_is_busy_close_the	{DEFAULT_PORT} պորտը զբաղված է — փակեք խանութի մյուս հավելվածն այս համակարգչում, ապա կրկին «Թույլատրել լրացուցիչ դրամարկղներ» ({e})
+msg_every_sent_dish_is_skipped	Ուղարկված բոլոր ուտեստները բաց են թողնված — հպեք «Տպագրության մեջ» նրանց վրա, որոնք պետք է վերատպել
+msg_missing_kot_id_send_a	KOT-ի id-ն բացակայում է — նախ ուղարկեք KOT, ապա կրկին տպեք
+msg_kot_has_no_dishes_to	KOT {kot_no}-ում տպելու ուտեստ չկա
+msg_not_allowed_to_reprint_kitchen	Խոհանոցի համար վերատպելն արգելված է՝ {name}
+msg_no_cancelled_dishes_on_this	Այս պատվերում չեղարկված ուտեստներ չկան
+msg_not_allowed_to_print_kitchen	Խոհանոցի համար տպելն արգելված է՝ {name}
+msg_connection_closed_before_the_request	կապը փակվեց մինչև հարցման ավարտը
+msg_customer_not_found_pick_an	Հաճախորդը չի գտնվել — ընտրեք առկա գործընկեր
+msg_customer_required	Հաճախորդը պարտադիր է
+msg_bad_pay_method	սխալ վճարման եղանակ
+msg_table_not_found_2	սեղանը չի գտնվել
+msg_needs_a_customer	{what}-ին հաճախորդ է պետք
+msg_multi_tender_sale_must_use	Մի քանի վճարման եղանակով վաճառքը պետք է օգտագործի split վճարման եղանակը
+msg_amount_does_not_fit_in	{value} գումարը չի տեղավորվում 64-բիթանոց ամբողջ թվում (գերհոսք)
+msg_expected_a_whole_number_got	Սպասվում էր ամբողջ թիվ, ստացվել է {value}
+msg_could_not_build_bill_image	չհաջողվեց ստեղծել հաշվի պատկերը
+msg_these_books_were_written_by	Այս մատյանները գրվել են ավելի նոր Khaynjo-ով (սխեմա {from})։ Տեղադրեք այդ տարբերակը դրանք բացելու համար — այս տարբերակը բացում է միայն {SCHEMA_VERSION} և ավելի հին սխեմաները։ Ձեր ֆայլերը չեն փոխվել։
+msg_could_not_check_the_books	Չհաջողվեց ստուգել մատյանները՝ {e}
+msg_these_books_are_damaged_restore	Այս մատյանները վնասված են ({check})։ Վերականգնեք պահուստը՝ Կարգավորումներ → Պահուստ (կամ պատճենեք լավ .sqlite3 backups թղթապանակ)։ Ֆայլը չի թարմացվել։
+msg_owner_pin_is_already_set	Սեփականատիրոջ PIN-ն արդեն սահմանված է
+msg_pin_must_be_4_12	PIN-ը պետք է լինի 4–12 թվանշան
+msg_owner_account_missing	Սեփականատիրոջ հաշիվը բացակայում է
+msg_no_pin_reset_is_pending	PIN-ի վերակայման սպասվող հարցում չկա
+msg_choose_a_pin_other_than	Ընտրեք 0000-ից տարբեր PIN
+msg_pairing_code_missing	զուգակցման կոդը բացակայում է
+msg_server_address_required	Սերվերի հասցեն պարտադիր է
+msg_server_id_missing	սերվերի id-ն բացակայում է
+msg_opening_credit_is_only_during	Սկզբնական կրեդիտը հնարավոր է միայն կարգավորման ժամանակ
+msg_only_the_owner_can_seed	Սկզբնական կրեդիտ կարող է մուտքագրել միայն Սեփականատերը
+msg_opening_balance_must_be_0	Սկզբնական մնացորդը պետք է լինի > 0
+msg_table_name_required	Սեղանի անունը պարտադիր է
+msg_a_table_named_already_exists	{name} անունով սեղան արդեն կա
+msg_this_table_has_an_open	Այս սեղանն ունի բաց պատվեր — նախ հաշվարկեք, տեղափոխեք կամ ազատեք այն
+msg_product_not_found	Ապրանքը չի գտնվել
+msg_no_printer_for_that_place	Այդ վայրի համար տպիչ չկա — նշանակեք մեկը խանութի սարքում
+msg_kitchen_no_station_does_not	Խոհանոցը (առանց կայանի) չի տպում
+msg_enter_at_least_one_payment	Մուտքագրեք առնվազն մեկ վճարման գումար
+msg_do_not_nest_mixed_pay	Մի ներդրեք խառը վճարումը մեկ այլի մեջ
+msg_use_cash_upi_card_and	Օգտագործեք Կանխիկ, UPI, Քարտ և/կամ Կրեդիտ
+msg_each_tender_can_appear_only	Վճարման յուրաքանչյուր եղանակ կարող է լինել միայն մեկ անգամ
+msg_pick_a_customer_for_the	Ընտրեք հաճախորդ Կրեդիտ մասի համար
+msg_payment_parts_must_equal_bill	Վճարման մասերը ({sum}) պետք է հավասար լինեն հաշվին ({charged})
+msg_a_0_bill_needs_one	₹0 հաշվին պետք է մեկ վճարման եղանակ ₹0-ով
+msg_each_payment_amount_must_be	Յուրաքանչյուր վճարման գումար պետք է լինի > 0
+msg_expense_must_be_0	Ծախսը պետք է լինի > 0
+msg_not_allowed_to_log_expenses	Ծախսեր գրանցելն արգելված է
+msg_say_how_the_expense_was	Նշեք, թե ինչպես է վճարվել ծախսը
+msg_payment_parts_must_equal_the	Վճարման մասերը ({sum}) պետք է հավասար լինեն ծախսին ({amount_paise})
+msg_each_part_must_be_0	Յուրաքանչյուր մաս պետք է լինի > 0՝ վճարված կանխիկով, բանկով, UPI/rail-ով կամ քարտով
+msg_amount_must_be_0	Գումարը պետք է լինի > 0
+msg_not_allowed_to_post_bank	Բանկային գործարքներ գրանցելն արգելված է
+msg_bank_movement_not_found	Բանկային գործարքը չի գտնվել
+msg_unknown_language	Անհայտ լեզու
+msg_unknown_country_code	Անհայտ երկրի կոդ «{code}»
+msg_tax_rate_name_required	Հարկադրույքի անունը պարտադիր է
+msg_tax_rate_must_be_between	Հարկադրույքը պետք է լինի 0%-ից 100%
+msg_tax_rate_not_found	Հարկադրույքը չի գտնվել
+msg_no_tax_rate_named_type	«{typed}» անունով հարկադրույք չկա — մուտքագրեք անուն կամ տոկոս
+msg_tax_must_be_between_0	Հարկի %-ը պետք է լինի 0-ից 100
+msg_only_the_owner_can_change	Լրացուցիչ դրամարկղները կարող է փոխել միայն Սեփականատերը
+msg_only_the_owner_can_change_2	Զրոյական արժեքով վաճառքները կարող է փոխել միայն Սեփականատերը
+msg_period_must_be_1_90	Ժամանակահատվածը պետք է լինի 1–90 օր
+msg_show_between_1_and_100	Ցույց տվեք 1-ից 100 ապրանք
+msg_use_jpg_jpeg_png_or	Օգտագործեք jpg, jpeg, png կամ webp (պահվում է որպես WebP)
+msg_business_name_required	Բիզնեսի անունը պարտադիր է
+msg_active_branch_missing	Ակտիվ մասնաճյուղը բացակայում է
+msg_branch_name_required	Մասնաճյուղի անունը պարտադիր է
+msg_branch_name_already_used	Մասնաճյուղի այս անունն արդեն օգտագործված է
+msg_category_not_found	Կատեգորիան չի գտնվել
+msg_category_name_required	Կատեգորիայի անունը պարտադիր է
+msg_station_name_required	Կայանի անունը պարտադիր է
+msg_a_kitchen_station_named_already	{name} անունով խոհանոցային կայան արդեն կա
+msg_station_required	Կայանը պարտադիր է
+msg_stock_change_must_not_be	Պաշարի փոփոխությունը չի կարող զրո լինել
+msg_not_enough_stock_for_on	{item}-ի պաշարը բավարար չէ՝ առկա է {on_hand}
+msg_purchase_needs_at_least_one	Գնմանը պետք է առնվազն մեկ ապրանք
+msg_on_account_purchase_needs_a	Հաշվին գնմանը մատակարար գործընկեր է պետք
+msg_supplier_party_not_found	Մատակարար գործընկերը չի գտնվել
+msg_purchase_quantity_must_be_0	Գնման քանակը պետք է լինի > 0
+msg_unit_cost_cannot_be_negative	Միավորի արժեքը չի կարող բացասական լինել
+msg_product_not_found_2	Ապրանքը չի գտնվել՝ {product_id}
+msg_type_delete_cloud_to_wipe	Մուտքագրեք DELETE CLOUD՝ ամպային պահուստը նույնպես ջնջելու համար
+msg_snapshot_has_no_branch_id	Պատկերը մասնաճյուղի id չունի
+msg_that_snapshot_is_from_this	Այդ պատկերն այս սարքի սեփական մասնաճյուղից է
+msg_type_the_variants_e_g	Մուտքագրեք տարբերակները, օր.՝ Կես=120, Լրիվ=200
+msg_note_text_required	Նշման տեքստը պարտադիր է
+msg_use_jpg_jpeg_png_or_2	Օգտագործեք jpg, jpeg, png կամ webp
+msg_use_pdf_or_txt	Օգտագործեք pdf կամ txt
+msg_unknown_attachment_entity	Կցորդի անհայտ օբյեկտ
+msg_no_file_on_this_attachment	Այս կցորդում ֆայլ չկա
+msg_credit_limit_exceeded_outstanding_limit	Կրեդիտի սահմանաչափը գերազանցված է՝ պարտք {owed} / սահման {limit} (paise)
+msg_not_enough_stock_for_on_2	{item}-ի պաշարը բավարար չէ՝ առկա է {on_hand}, հաշվում՝ {qty}
+msg_voucher_balance_changed_clear_redeem	Վաուչերի մնացորդը փոխվել է — մաքրեք մարումը և նորից փորձեք
+msg_split_parts_must_equal_bill	Բաժանված մասերը ({sum}) պետք է հավասար լինեն հաշվին ({total_paise})
+msg_amend_reason_required	Փոփոխման պատճառը պարտադիր է
+msg_only_completed_sales_can_be	Փոփոխել կարելի է միայն ավարտված վաճառքները
+msg_sale_not_found_or_not	Վաճառքը չի գտնվել կամ հնարավոր չէ փոփոխել
+msg_not_allowed_to_void	Չեղարկելն արգելված է
+msg_void_reason_required	Չեղարկման պատճառը պարտադիր է
+msg_sale_not_found_or_already	Վաճառքը չի գտնվել կամ արդեն չեղարկված է
+msg_not_allowed_to_undo	Հետարկելն արգելված է
+msg_sale_already_voided	Վաճառքն արդեն չեղարկված է
+msg_too_late_to_undo_void	Հետարկելու համար ուշ է — փոխարենը չեղարկեք վաճառքը «Օրվա մատյան»-ից
+msg_only_the_seller_can_undo	Այս վաճառքը կարող է հետարկել միայն վաճառողը
+msg_not_allowed_to_refund	Վերադարձնելն արգելված է
+msg_refund_reason_required	Վերադարձի պատճառը պարտադիր է
+msg_sale_not_found_or_not_2	Վաճառքը չի գտնվել կամ հնարավոր չէ վերադարձնել
+msg_only_the_owner_can_forget	Զուգակցված սարքը կարող է մոռանալ միայն Սեփականատերը
+msg_only_the_owner_can_change_3	Զուգակցման կոդը կարող է փոխել միայն Սեփականատերը
+msg_the_two_pins_do_not	Երկու PIN-երը չեն համընկնում
+msg_emergency_pin_must_be_4	Արտակարգ PIN-ը պետք է լինի 4–12 թվանշան
+msg_choose_a_pin_that_is	Ընտրեք PIN, որը ոչ մեկի բացման PIN-ը չէ (ներառյալ ձերը)
+msg_choose_a_pin_that_is_2	Ընտրեք PIN, որը ոչ մեկի մուտքի գաղտնաբառը չէ
+msg_emergency_server_login_needs_a	Սերվերի արտակարգ մուտքին օգտանուն կամ էլ. փոստ է պետք
+msg_the_two_passwords_do_not	Երկու գաղտնաբառերը չեն համընկնում
+msg_emergency_server_password_must_be	Սերվերի արտակարգ գաղտնաբառը պետք է լինի առնվազն 6 նիշ
+msg_choose_a_password_that_is	Ընտրեք գաղտնաբառ, որը ոչ մեկի մուտքի գաղտնաբառը չէ
+msg_choose_a_password_that_is_2	Ընտրեք գաղտնաբառ, որը ոչ մեկի բացման PIN-ը չէ
+msg_choose_a_username_that_is	Ընտրեք օգտանուն, որը ոչ մի աշխատակցի մուտքանունը չէ
+msg_choose_a_username_that_is_2	Ընտրեք օգտանուն, որը ձեր սովորական ամպային էլ. փոստը չէ
+msg_pick_staff_not_owner_for	Բացման այս եղանակի համար ընտրեք Անձնակազմ, ոչ թե Սեփականատեր
+msg_owner_admin_or_manager_pin	Սա հաստատելու համար պետք է Սեփականատիրոջ, Ադմինի կամ Կառավարչի PIN
+msg_that_pin_is_not_an	Այդ PIN-ը Սեփականատիրոջ, Ադմինի կամ Կառավարչի PIN չէ
+msg_could_not_allocate_a_free	Չհաջողվեց հատկացնել ազատ օգտանուն
+msg_staff_name_required	Աշխատակցի անունը պարտադիր է
+msg_username_required	Օգտանունը պարտադիր է
+msg_username_is_already_used_pick	«{login_id}» օգտանունն արդեն օգտագործված է — ընտրեք այլ
+msg_not_allowed_to_manage_team	Թիմը կառավարելն արգելված է
+msg_cannot_create_or_assign_owner	Այս կերպ հնարավոր չէ ստեղծել կամ նշանակել Սեփականատեր
+msg_cannot_give_a_job_above	Չեք կարող տալ ձերից բարձր պաշտոն
+msg_cannot_grant_screens_you_do	Չեք կարող տալ էկրաններ, որոնք դուք չունեք
+msg_cannot_grant_rights_you_do	Չեք կարող տալ իրավունքներ, որոնք դուք չունեք
+msg_cannot_change_owner_this_way	Այս կերպ հնարավոր չէ փոխել Սեփականատիրոջը
+msg_only_the_owner_can_change_4	Ձեր պաշտոնից բարձր մեկին կարող է փոխել միայն Սեփականատերը
+msg_staff_not_found	Աշխատակիցը չի գտնվել
+msg_cannot_change_owner_permissions_this	Այս կերպ հնարավոր չէ փոխել Սեփականատիրոջ թույլտվությունները
+msg_staff_not_found_or_is	Աշխատակիցը չի գտնվել կամ Սեփականատերն է
+msg_cannot_change_owner_login_this	Այս կերպ հնարավոր չէ փոխել Սեփականատիրոջ մուտքը
+msg_password_must_be_at_least	Գաղտնաբառը պետք է լինի առնվազն 4 նիշ
+msg_only_the_user_can_change	Միայն օգտատերը կարող է փոխել իր գաղտնաբառը
+msg_only_you_can_change_your	Միայն դուք կարող եք փոխել ձեր PIN-ը
+msg_only_they_can_change_their	Միայն իրենք կարող են փոխել իրենց PIN-ը
+msg_cannot_deactivate_yourself	Չեք կարող ապաակտիվացնել ինքներդ ձեզ
+msg_table_is_already_in_use	Սեղանն արդեն զբաղված է
+msg_table_is_not_running	Սեղանն ակտիվ չէ
+msg_this_table_has_an_open_2	Այս սեղանն ունի բաց հաշիվ — նախ գրանցեք վճարումը, ապա այն կազատվի
+msg_not_allowed_for_kitchen	Խոհանոցի համար արգելված է
+msg_ticket_already_finished	Տոմսն արդեն ավարտված է
+msg_only_a_finished_ticket_can	Վերադարձնել կարելի է միայն ավարտված տոմսը
+msg_that_ticket_is_too_old	Այդ տոմսը չափազանց հին է վերադարձնելու համար
+msg_cannot_recall_this_ticket	Հնարավոր չէ վերադարձնել այս տոմսը
+msg_scheme_name_required	Ծրագրի անունը պարտադիր է
+msg_party_name_required	Գործընկերոջ անունը պարտադիր է
+msg_has_a_debtor_advance_balance	{name}-ն ունի դեբիտորական/կանխավճարային մնացորդ — նախքան ջնջելը մարեք կամ դուրս գրեք այն
+msg_has_a_creditor_ap_balance	{name}-ն ունի կրեդիտորական (AP) մնացորդ — նախքան ջնջելը վճարեք կամ դուրս գրեք այն
+msg_not_allowed_to_collect_credit	Կրեդիտ հավաքելն արգելված է
+msg_use_cash_upi_rail_or	Օգտագործեք Կանխիկ, UPI/rail կամ Քարտ
+msg_only_owner_manager_can_write	Կրեդիտը կարող է դուրս գրել միայն Սեփականատերը/Կառավարիչը
+msg_nothing_to_write_off_balance	Դուրս գրելու բան չկա — մնացորդն արդեն զրոյական է
+msg_write_off_needs_a_reason	Դուրսգրմանը պատճառ է պետք
+msg_nothing_payable_for_this_party	Այս գործընկերոջը վճարելու բան չկա
+msg_only_owner_manager_can_write_2	Վճարվելիքները կարող է դուրս գրել միայն Սեփականատերը/Կառավարիչը
+msg_nothing_to_write_off	Դուրս գրելու բան չկա
+msg_only_the_owner_can_change_5	Միայն Սեփականատերը կարող է փոխել, թե որ միավորներն են երևում ընտրիչներում
+msg_unknown_unit	Անհայտ միավոր '{code}'
+msg_unit_code_and_name_required	Միավորի կոդը և անունը պարտադիր են
+msg_is_a_currency_not_a	'{code}'-ն արժույթ է, ոչ թե չափման միավոր — փողը երբեք չի փոխարկվում քաշի կամ երկարության պես
+msg_need_two_different_unit_codes	Պետք են միավորների երկու տարբեր կոդեր
+msg_conversion_factor_must_be_0	Փոխարկման գործակիցը պետք է լինի > 0
+msg_unit_does_not_exist_add	'{code}' միավորը գոյություն չունի — նախ ավելացրեք միավորը
+msg_is_a_standard_unit_its	'{from_code}'-ն ստանդարտ միավոր է — դրա փոխարկումները ֆիքսված են և ավտոմատ։ Փոխարենը սահմանեք մյուս միավորը (օր.՝ 1 պարկ = 25 կգ)
+msg_cannot_link_to_different_kinds	Հնարավոր չէ կապել {from_code}-ը ({a}) {to_code}-ին ({b}) — չափման տարբեր տեսակներ
+msg_that_would_make_a_loop	Դա օղակ կստեղծի — '{to_code}'-ն արդեն հետ է տանում դեպի '{from_code}'
+msg_cannot_convert_to_different_kinds	Հնարավոր չէ փոխարկել {from_code}-ը ({from_family}) {to_code}-ի ({to_family}) — չափման տարբեր տեսակներ
+msg_converted_quantity_is_too_large	Փոխարկված քանակը չափազանց մեծ է
+msg_could_not_write_the_backup	Չհաջողվեց գրել պահուստը {path}-ում՝ {e}
+msg_could_not_copy_the_backup	Չհաջողվեց պատճենել պահուստը {path}-ում՝ {e}
+msg_no_backup_at	{path}-ում պահուստ չկա
+msg_could_not_restore_the_books	Չհաջողվեց վերականգնել — մատյանները զբաղված էին. նորից փորձեք
+msg_not_enough_stock_for_on_3	{name}-ի պաշարը բավարար չէ՝ առկա է {on_hand}, փոփոխմանը պետք է {qty}
+msg_is_damaged_pick_another_backup	{file}-ը վնասված է ({check}) — ընտրեք այլ պահուստ
+msg_is_another_app_s_backup	{file}-ը այլ հավելվածի պահուստ է, ոչ թե այս մատյանների
+msg_was_made_by_a_newer	{file}-ը ստեղծվել է ավելի նոր Khaynjo-ով (սխեմա {n}). այս տարբերակը բացում է մինչև {SCHEMA_VERSION} սխեման
+msg_bad_counter_draft	Վաճառասեղանի սխալ սևագիր՝ {e}
+msg_no_open_counter_draft_with	Այդ id-ով բաց վաճառասեղանի սևագիր չկա
+msg_nothing_to_park_add_items	Պահելու բան չկա — ավելացրեք ապրանքներ զամբյուղում
+msg_that_counter_draft_is_no	Վաճառասեղանի այդ սևագիրն այլևս բաց չէ
+msg_waitlist_entry_not_found_or	Սպասման ցուցակի գրառումը չի գտնվել կամ արդեն նստեցված է
+msg_waitlist_entry_not_found	Սպասման ցուցակի գրառումը չի գտնվել
+msg_only_unsent_lines_can_change	Խոհանոցը կարելի է փոխել միայն չուղարկված տողերի համար
+msg_no_open_order_on_that	Այդ սեղանին բաց պատվեր չկա
+msg_no_open_bill	Բաց հաշիվ չկա
+msg_need_at_least_as_many	Հավասար բաժանելու համար պետք է առնվազն այնքան ապրանք, որքան հյուր
+msg_assign_seat_numbers_on_at	Նախ նշանակեք նստատեղերի համարներ ապրանքների առնվազն երկու խմբի
+msg_no_items_in_that_category	Այդ կատեգորիայում ապրանքներ չկան
+msg_price_cannot_be_negative	Գինը չի կարող բացասական լինել
+msg_give_a_percent_or_a	Նշեք տոկոս կամ ֆիքսված գումար
+msg_top_up_must_be_positive	Լիցքավորումը պետք է դրական լինի
+msg_spend_must_be_positive	Ծախսը պետք է դրական լինի
+msg_wallet_has_only	Դրամապանակում կա միայն {amount}
+msg_voucher_code_required	Վաուչերի կոդը պարտադիր է
+msg_voucher_amount_must_be_positive	Վաուչերի գումարը պետք է դրական լինի
+msg_voucher_not_found	Վաուչերը չի գտնվել
+msg_wrong_pin	Սխալ PIN
+msg_is_already_clocked_in	{name}-ն արդեն գրանցվել է հերթափոխին
+msg_is_not_clocked_in	{name}-ը հերթափոխին գրանցված չէ
+msg_add_at_least_one_line	Ավելացրեք առնվազն մեկ տող
+msg_purchase_order_not_found	Գնման պատվերը չի գտնվել
+msg_po_already_received_or_cancelled	Գնման պատվերն արդեն ստացված կամ չեղարկված է
+msg_unknown_product	Անհայտ ապրանք {pid}
+msg_no_lines_to_transfer	Փոխանցելու տողեր չկան
+msg_bad_transfer_file	Փոխանցման սխալ ֆայլ՝ {e}
+msg_bad_aggregator_file	Ագրեգատորի սխալ ֆայլ՝ {e}
+msg_at_most_dishes_at_a	Միաժամանակ առավելագույնը {GUEST_ORDER_MAX_ITEMS} ուտեստ
+msg_no_owner_on_books	Մատյաններում Սեփականատեր չկա
+msg_that_dish_is_not_on	Այդ ուտեստը հյուրերի մենյուում չէ — ոչինչ չավելացվեց
+msg_type_a_message_first	Նախ մուտքագրեք հաղորդագրություն
+msg_channel_must_be_sms_or	Ալիքը պետք է լինի sms կամ whatsapp
+msg_is_not_a_quantity	«{value}»-ն քանակ չէ
+msg_must_be_more_than_0	«{value}»-ն պետք է 0-ից մեծ լինի
+msg_write_as_item_quantity_e	Գրեք «{part}»-ը որպես Ապրանք=քանակ, օր.՝ Բրինձ=0.2
+msg_reorder_level_can_t_be	Վերապատվիրման մակարդակը չի կարող բացասական լինել
+msg_missing_kot_id	KOT-ի id-ն բացակայում է
+msg_unknown_kot	Անհայտ KOT՝ {id}
+msg_use_numbers_like_1_to	Օգտագործեք թվեր, օրինակ՝ 1-ից 20
+msg_add_at_most_200_tables	Միաժամանակ ավելացրեք առավելագույնը 200 սեղան
+msg_stock_move_missing_id	stock.move-ում id չկա
+msg_stock_ran_out_while_charging	Պաշարը սպառվեց {product_id}-ի գանձման ընթացքում
+msg_read	Կարդալ {path}՝ {e}
+msg_write	Գրել {path}՝ {e}
+msg_only_the_owner_can_export	Խանութը որպես ձևանմուշ կարող է արտահանել միայն Սեփականատերը
+msg_is_not_empty	{path}-ը դատարկ չէ
+msg_scheme_names_an_item_that	{scheme} ծրագիրը նշում է ապրանք, որն այլևս մենյուում չէ
+msg_no_usable_template_json_in	{path}-ում օգտագործելի template.json չկա՝ {e}
+msg_tax_rate_must_be_between_2	{name} հարկադրույք՝ պետք է լինի 0%-ից 100%
+msg_recipe_names_not_in_this	{dish}՝ բաղադրատոմսը նշում է {item} — այս ձևանմուշում չկա
+msg_scheme_no_item_named	{scheme} ծրագիր՝ {name} անունով ապրանք չկա
+msg_shop_logo	Խանութի լոգո՝ {e}
+msg_unknown_staff_role	Անձնակազմի անհայտ դեր '{role}'
+msg_unknown_kot_slip_in_shop	Անհայտ kot_slip '{other}' shop_defaults.json-ում
+msg_write_thumb	Մանրապատկերի գրառում՝ {e}
+msg_type_the_amount_first	Նախ մուտքագրեք գումարը
+msg_only_one_way_can_be	Միայն մեկ եղանակ կարող է դատարկ մնալ (այն վերցնում է մնացածը)
+msg_each_way_needs_an_amount	Յուրաքանչյուր եղանակի պետք է զրոյից մեծ գումար
+msg_the_other_ways_already_cover	Մյուս եղանակներն արդեն ծածկում են գումարը — հեռացրեք դատարկը
+msg_the_ways_add_up_to	Եղանակների գումարը {:.2} է, ոչ թե {:.2}
 msg_no_table_named	«{name}» անունով սեղան չկա
 msg_cancelled_no_slip	{item} — չեղարկվեց (ցուցադրվում է «Խոհանոց» էկրանին)։ KOT-ի ավտոտպումն անջատված է, ուստի չեղարկման թերթիկ չկա
 msg_cancelled_slip	{item} — չեղարկվեց, խոհանոցը կստանա չեղարկման թերթիկ
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	պատվերն այժմ «Հաշիվ» վիճակում 
 msg_no_bill_printer	Հաշիվը չտպվեց — հաշվի տպիչ չկա։ Կարգավորումներ → Հաշվի և KOT ձևաչափ → Հաշիվ → Տպիչներ հաշվի համար
 dc_bills	{n} հաշիվ
 dc_one_bill	1 հաշիվ
+rp_today_by_close	Այսօր (ըստ օրվա փակման)
+rp_today_by_midnight	Այսօր (մինչև կեսգիշեր)
+rp_outstanding_pack	Չմարված / դեբետ–կրեդիտ
+rp_debit_credit	Դեբետ / կրեդիտ (գործընկերների հաշիվներ)
+rp_party_aging	Գործընկերների չմարվածը (ծերացում)
+rp_whom_we_owe	Ում ենք պարտք (AP)
+rp_party_net	Գործընկերների զուտ դիրքը
+rp_balance_sheet_title	{venue} — հաշվեկշիռ (գործառնական)
+rp_assets	Ակտիվներ
+rp_liabilities	Պարտավորություններ
+rp_recent_bank	Վերջին բանկ / դրամարկղ
+rp_period_books	Ժամանակաշրջանի մատյաններ {from} → {to}
+rp_dr_row	Դտ {party} · {amount}
+rp_cr_row	Կտ {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} օր · ընթացիկ
+rp_aging_due	{party} · {amount} · {n} օր · վճարման ենթակա
+rp_aging_overdue	{party} · {amount} · {n} օր · ժամկետանց
+rp_aging_advance	{party} · {amount} · կանխավճար
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} օր · ընթացիկ
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} օր · վճարման ենթակա
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} օր · ժամկետանց
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · զուտ {net} (մեզ պարտք են)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · զուտ {net} (մենք պարտք ենք)
+rp_net_squared	{party} · AR {ar} · AP {ap} · զուտ {net} (մարված)
+rp_as_of	{date} դրությամբ
+rp_no_balances	Մնացորդներ չկան։
+rp_no_open_balances	Բաց մնացորդներ չկան։
+rp_no_open_payables	Բաց վճարվելիքներ չկան։
+rp_no_ar_ap	AR/AP մնացորդներ չկան։
+rp_no_bank_posts	Բանկային գրառումներ դեռ չկան։
+rp_move_till_to_bank	{day} Դրամարկղ → բանկ {amount}
+rp_move_bank_to_till	{day} Բանկ → դրամարկղ {amount}
+rp_move_bank_in	{day} Բանկ մուտք {amount}
+rp_move_bank_out	{day} Բանկից ելք {amount}
+rp_bills	Հաշիվներ
+rp_items_sold	Վաճառված ապրանքներ
+rp_revenue	Հասույթ
+rp_cogs	Վաճառքի ինքնարժեք
+rp_gross	Համախառն (հասույթ − ինքնարժեք)
+rp_net_after_expenses	Զուտ (համախառն − ծախսեր)
+rp_bank_balance_now	Բանկի մնացորդը հիմա
+rp_they_owe_us	Մեզ պարտք են (դեբետ / AR)
+rp_we_owe_them	Մենք պարտք ենք (կրեդիտ / AP)
+rp_total_debit	Ընդհանուր դեբետ (AR)
+rp_total_credit	Ընդհանուր կրեդիտ (AP)
+rp_age_0_7	0–7 օր
+rp_age_8_30	8–30 օր
+rp_age_31	31+ օր
+rp_advances_held	Ստացված կանխավճարներ
+rp_total_we_owe	Ընդհանուր մեր պարտքը
+rp_cash_in_hand	Կանխիկ դրամարկղում
+rp_debtors	Դեբիտորներ (մեզ պարտք են)
+rp_total_assets	Ընդհանուր ակտիվներ
+rp_creditors	Կրեդիտորներ (մենք պարտք ենք)
+rp_total_liabilities	Ընդհանուր պարտավորություններ
+rp_net_position	Զուտ դիրք (ակտիվներ − պարտավորություններ)

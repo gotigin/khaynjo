@@ -1447,6 +1447,545 @@ msg_table_order_changed	此桌臺的訂單已變更 — 請先核對，再點「
 msg_cloud_delete_pending	雲端備份尚未刪除（{why}）。刪除前雲端同步保持關閉；Khaynjo 會繼續嘗試。
 msg_cloud_sign_in_ended	您的 Khaynjo 雲端登入已結束，因此此店鋪目前沒有備份。請在設置 → Khaynjo 帳戶中重新登入。
 msg_cloud_changes_held	{n} 項變動未能備份：Khaynjo 雲端已將它們擱置。它們仍保留在本設備上；較新的變動照常備份。
+msg_cloud_no_plan	此店鋪沒有即時雲端方案 — 沒有任何資料備份到雲端。收銀機照常運作。
+msg_cloud_plan_ended	此店鋪的雲端方案已結束 — 沒有任何資料備份到雲端。收銀機照常運作。
+msg_cloud_support_only	此店鋪的方案僅含支援 — 不包含雲端備份。
+msg_cloud_retrieve_only	此店鋪的雲端方案已結束。仍可取回其雲端副本；新的變動不會備份。
+msg_cloud_caught_up	已與雲端同步完成。
+msg_cloud_sync_in_progress	同步中…
+msg_cloud_paused_after_wipe	抹除後同步已暫停 — 請在「備份」中選擇「恢復」或「從頭開始」。
+msg_cloud_not_backed_up	{n} 項變動尚未備份。
+msg_cloud_waiting_to_apply	{n} 項雲端變動等待套用。
+msg_cloud_unsent_and_waiting	本機尚有 {unsent} 項未傳送，雲端有 {n} 項等待套用。
+msg_cloud_sync_sent_received	雲端同步：已傳送 {n} · 已接收 {total} · {state}
+msg_cloud_plan_live_size	即時雲端 · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	即時雲端
+msg_cloud_plan_paid_until	此店鋪的雲端方案：{plan}，已付費至 {date}。
+msg_cloud_plan_open_ended	此店鋪的雲端方案：{plan}。
+msg_cloud_plan_in_grace	此店鋪的雲端方案已於 {date} 結束。短時間內仍會備份；請在「雲端商店」續訂。
+msg_did_not_finish_a_page	「{name}」未完成一頁
+msg_did_not_finish_the_job	「{name}」未完成工作
+msg_did_not_start_a_page	「{name}」未開始一頁
+msg_did_not_take_the_job	「{name}」未接收工作
+msg_did_not_take_the_page	「{name}」未接收此頁
+msg_took_none_of_the_job	「{printer}」完全未接收工作
+msg_amount_cannot_be_negative	金額不能為負數
+msg_android_printmanager_refused_the_image	Android PrintManager 拒絕了圖片工作
+msg_android_printmanager_refused_the_job	Android PrintManager 拒絕了工作
+msg_android_has_no_system_printer	Android 沒有廚房單的系統打印機驅動程式 — 請在 設置 → 打印機 中使用網路位址（host:9100）
+msg_android_print_service_is_only	Android 列印服務只在 Android 上提供
+msg_app_template_is_not_offered	目前不提供應用範本
+msg_area_order_saved	區域順序已儲存
+msg_at_most_custom_bill_lines	自訂帳單行最多 {n} 行
+msg_at_most_custom_kot_lines	自訂 KOT 行最多 {n} 行
+msg_backup_created	備份已建立
+msg_bluetooth_address_must_be_six	Bluetooth 位址必須是六個位元組（收到 {s}）— 請使用 bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	此系統不支援 Bluetooth 列印
+msg_bluetooth_write_failed_for_pair	{mac} 的 Bluetooth 寫入失敗 — 請配對打印機；若 Android 要求允許「附近的裝置」，請允許後再列印
+msg_book_selected_add_opening_items	已選帳本 — 在下方加入期初項目 / 賒帳，然後點「完成 — 打開帳本」
+msg_booking_not_found	找不到預訂
+msg_busy	忙碌中
+msg_cancelled	已取消
+msg_cannot_change_owner_setup_this	無法以此方式變更店主設定
+msg_category_set_to_add_or	分類已設為 {category} — 點「添加項目」或「保存」把項目歸入此分類
+msg_checking_whatsapp	正在檢查 WhatsApp…
+msg_could_not_read_that_backup	無法讀取該備份
+msg_could_not_read_that_photo	無法讀取該照片
+msg_could_not_read_the_category	無法讀取分類照片：{e}
+msg_could_not_read_the_file	無法讀取檔案：{e}
+msg_could_not_read_the_icon	無法讀取圖示：{e}
+msg_could_not_read_the_photo	無法讀取照片：{e}
+msg_could_not_read_the_picture	無法讀取圖片：{e}
+msg_could_not_remove_they_are	無法移除 {removed_name} — 此人仍在團隊中
+msg_could_not_start_the_copy	無法開始複製
+msg_count_the_drawer_and_type	請清點錢箱並輸入現金
+msg_counted_cash_cannot_be_negative	清點的現金不能為負數
+msg_creating_backup	正在建立備份…
+msg_currency	貨幣：{code}
+msg_customer_has_no_phone_number	顧客沒有電話號碼
+msg_customer_has_not_consented_to	顧客未同意接收 WhatsApp 訊息
+msg_days_must_be_a_number	天數必須是數字（1–90）
+msg_decode_image	解碼圖片：{e}
+msg_deleting_cloud_backup	正在刪除雲端備份…
+msg_device_gone	裝置已離線
+msg_diagnostics_level	診斷等級：{level}
+msg_diagnostics_not_ready	診斷尚未就緒
+msg_downloaded_shelf_is_empty	已下載的架子是空的
+msg_encode_webp	編碼 WebP：{e}
+msg_enter_seconds_as_a_number	請以數字輸入秒數（3–60）
+msg_factor_must_be_a_number	倍數必須是 > 0 的數字
+msg_finish_owner_pin_setup_before	新增員工前請先完成店主 PIN 設定
+msg_gateway_address_or_token_is	閘道位址或權杖為空
+msg_guest_name_required	需要客人姓名
+msg_guests_can_t_be_negative	人數不能為負數
+msg_guests_must_be_a_whole	人數必須是整數
+msg_icon_selected_tap_save_brand	已選圖示 — 請點「保存品牌」
+msg_importing_the_menu_template_on	正在店舖裝置上匯入菜單範本…
+msg_items_must_be_a_number	項目數必須是數字（1–100）
+msg_local_wipe_done_cloud_delete	本機清除完成；雲端刪除需要已登入的工作階段
+msg_login_saved_for	已為 {who} 儲存登入
+msg_making_backup_copy	正在製作備份副本…
+msg_menu_photos_ready	菜單照片已就緒（{n}）
+msg_missing_backups_import_branch_snapshot	缺少 backups/import_branch_snapshot.json
+msg_missing_product	缺少商品
+msg_name_required	需要名稱
+msg_new_pairing_code_devices_already	新配對碼 {code} — 已配對的裝置仍可繼續使用
+msg_new_party_form_cleared	新往來方 — 表單已清空
+msg_no_autostart_folder_on_this	此系統沒有自動啟動資料夾
+msg_no_books_open	沒有打開的帳本
+msg_no_branch_matches	沒有符合「{branch}」的分店
+msg_no_home_folder_on_this	此系統沒有主資料夾
+msg_no_local_server_tests_use	沒有本機伺服器（測試使用各自的帳本）
+msg_no_local_server_yet_choose	尚無本機伺服器 — 請選擇「服務器模式」
+msg_no_menu_item_named	沒有名為「{name}」的菜單項目
+msg_no_store_path_to_save	沒有可儲存打印機的存放路徑
+msg_no_such_uncleared_movement	沒有這筆未清算的往來
+msg_not_a_picker_row	不是選單列
+msg_not_a_unit_row	不是單位列
+msg_not_allowed	不允許
+msg_not_allowed_for_your_role	您的角色不允許此操作
+msg_not_allowed_to_change_whatsapp	無權變更 WhatsApp 同意設定
+msg_not_allowed_to_change_whatsapp_2	無權變更 WhatsApp 設定
+msg_not_allowed_to_send_whatsapp	無權傳送 WhatsApp 帳單
+msg_not_allowed_to_test_whatsapp	無權測試 WhatsApp
+msg_not_base64	不是 base64
+msg_nothing_called_in_stock	庫存中沒有名為「{item}」的項目
+msg_nothing_to_attach	沒有可附加的內容
+msg_os_document_needs_a_system	OS 文件需要系統列印佇列 — 這是直連裝置。請選擇 ESC/POS，或使用具名佇列。
+msg_only_owner_can_add_branches	只有店主可以新增分店
+msg_only_owner_can_change_in	只有店主可以變更應用內品牌
+msg_only_owner_can_export_a	只有店主可以匯出分店的一天
+msg_only_owner_can_import_a	只有店主可以匯入分店的一天
+msg_only_owner_can_see_the	只有店主可以查看彙總
+msg_only_owner_can_switch_branch	只有店主可以切換分店
+msg_opening_csv_picker	正在開啟 CSV 選擇器…
+msg_opening_cash_cannot_be_negative	期初現金不能為負數
+msg_opening_cloud_shop	正在開啟雲端店舖…
+msg_opening_credit_for	{party} 的期初賒帳
+msg_opening_file_picker	正在開啟檔案選擇器…
+msg_opening_icon_picker	正在開啟圖示選擇器…
+msg_opening_image_picker	正在開啟圖片選擇器…
+msg_opening_logo_picker	正在開啟標誌選擇器…
+msg_opening_photo_picker	正在開啟照片選擇器…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	請先將這台額外收銀機與店舖裝置配對
+msg_payment_qr_cleared	付款 QR 已清除
+msg_photo_selected	已選照片：{file}
+msg_pick_a_category_first	請先選擇分類
+msg_pick_a_party_first_parties	請先選擇往來方（「往來方」分頁）
+msg_pick_a_public_template	請選擇公開範本
+msg_pick_a_staff_member_to	請選擇要複製的員工 — 不能是店主
+msg_pick_a_template	請選擇範本
+msg_pick_who_to_edit_first	請先選擇要編輯的人 — 然後點「刪除所選」
+msg_picker_cancelled	已取消選擇
+msg_preset	預設：{label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	數量必須是整數
+msg_quantity_must_be_more_than	數量必須大於零
+msg_read_image	讀取圖片：{e}
+msg_receipt_copied_file_not_saved	收據已複製 · 檔案未儲存（{e}）
+msg_reorder_level_must_be_a	補貨水準必須是整數
+msg_restored_from_the_books_before	已從 {backup} 恢復 — 之前的帳本已另存為 {saved}
+msg_restoring_backup	正在恢復備份…
+msg_restoring_from_cloud	正在從雲端恢復…
+msg_roll_up_ready	彙總已就緒
+msg_select_an_entry_first	請先選擇一筆記錄
+msg_server_database_missing	缺少伺服器資料庫
+msg_server_not_found	找不到伺服器
+msg_set_a_upi_id_vpa	請在 設置 → 帳單格式 中設定 UPI ID（VPA）
+msg_set_amount_must_be_a	設定金額必須是數字
+msg_set_up_owner_first_then	請先設定店主，然後在「團隊」中新增員工
+msg_sign_in_required	需要登入
+msg_sign_in_to_cloud_to	請登入雲端以刪除備份
+msg_sign_in_to_cloud_to_2	請登入雲端以恢復
+msg_stamp_cleared	印章已清除
+msg_starting_with_this_computer_is	此處無法以這台電腦開始
+msg_station_not_found	找不到工作站
+msg_storage_error	儲存錯誤：{e}
+msg_that_booking_is_no_longer	該預訂已不再開放
+msg_this_bill_has_no_customer	此帳單沒有顧客 — 請選擇有電話且已同意的往來方
+msg_this_install_already_has_a	此安裝已有店舖伺服器 — 請使用 設置 → 備份 → 恢復備份。
+msg_type_a_new_pin_a	請輸入新 PIN、新密碼，或兩者皆輸入
+msg_type_an_area_name_e	請輸入區域名稱（例如 AC）
+msg_type_like_buy_2_thali	請以英文這樣輸入：Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	請輸入要切換到的分店名稱
+msg_type_the_uncleared_from_the	請輸入清單中的未清算編號 #
+msg_usb_printer_not_found_plug	找不到 USB 打印機 {vid}:{pid} — 請插上（OTG/host）或使用 host:9100
+msg_usb_printer_not_found_plug_2	找不到 USB 打印機 {vid}:{pid} — 請插上或使用 host:9100
+msg_usb_printing_is_not_supported	此系統不支援 USB 列印
+msg_usb_write_failed_for_usb	usb:{key} 的 USB 寫入失敗 — 請用 OTG 連接並授予 USB 權限
+msg_usb_has_no_cups_queue	USB {vid}:{pid} 沒有 CUPS 佇列 — 請在 系統設定 → 打印機 中加入打印機，或使用 host:9100
+msg_unknown_booking_status	未知的預訂狀態
+msg_unknown_picker_row	未知的選單列
+msg_unlock_as_owner_to_change	請以店主身分解鎖以變更品牌
+msg_whatsapp_cloud_is_not_configured	服務器上尚未設定 WhatsApp Cloud
+msg_whatsapp_key_file_is_damaged	WhatsApp 金鑰檔案已損壞 — 請點「中斷連接」後重新連接
+msg_whatsapp_outcome_unknown_after_upload	上傳後 WhatsApp 結果不明 — 重試前請檢查寄件匣（{m}）
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp 結果不明 — 重試前請檢查寄件匣（{m}）
+msg_windows_does_not_know_the	Windows 不認得打印機「{name}」
+msg_write_webp	寫入 WebP：{e}
+msg_you_cannot_change_your_own	您不能變更自己的畫面或權限 — 請詢問店主
+msg_a_slip_could_not_be	單據無法繪製或傳送（內部錯誤）— 請再列印一次
+msg_bad_bluetooth_address	無效的 Bluetooth 位址 {mac}
+msg_bad_usb_id	無效的 USB ID
+msg_bad_usb_id_use_usb	無效的 USB ID {raw} — 請使用 usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	無法開啟 Bluetooth 通訊端 — 是否已安裝 BlueZ 並開啟 Bluetooth？
+msg_cannot_open_usb_printer_windows	無法開啟 USB 打印機 {vid}:{pid}（Windows error {code}）
+msg_cannot_open_for_windows_error	無法為 {what} 開啟 {port}（Windows error {code}）— 是否已開機且在範圍內？
+msg_cannot_open	無法開啟 {port}：{e}
+msg_cannot_reach_bluetooth_printer_pair	無法連上 Bluetooth 打印機 {mac}（{err}）— 請先在系統設定中配對
+msg_content_targets_exist_on_android	content:// 目標只存在於 Android
+msg_content_write_failed	content:// 寫入失敗
+msg_decrypt_failed_reconnect_whatsapp_credential	解密失敗 — 請重新連接 WhatsApp 憑證
+msg_encrypt_failed	加密失敗
+msg_full_patch_missing_books	完整修補缺少帳本
+msg_held_job_could_not_be	無法刪除保留的工作 {job}（Windows error {code}）；已讀取：{read}
+msg_last_session_mode_must_be	上次工作階段模式必須是 server 或 client
+msg_lp_did_not_start	lp 未啟動（{e}）
+msg_lpstat_did_not_start	lpstat 未啟動（{e}）
+msg_missing_sec_websocket_key	缺少 Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	{mac} 沒有 Bluetooth COM 埠 — 請配對打印機並啟用序列埠
+msg_no_bluetooth_serial_device_for	{mac} 沒有 Bluetooth 序列裝置 — 請在系統設定中配對打印機
+msg_no_printing_system_cups_add	沒有列印系統（CUPS）— 請在 設置 → 打印機 中將廚房打印機加為 host:9100
+msg_pick_a_real_printer	請選擇實際的打印機
+msg_pick_the_kitchen_printer_by	請依名稱選擇廚房打印機，或在 設置 → 打印機 中使用網路位址（host:9100）
+msg_print_worker_failed_to_start	列印程序未能啟動（{e}）
+msg_print_worker_stopped_restart_the	列印程序已停止 — 請重新啟動應用，然後再試一次
+msg_printing_is_not_supported_on	此系統不支援列印
+msg_secret_blob_too_short	機密資料太短
+msg_the_driver_of_did_not	「{name}」的驅動程式未提供其設定
+msg_the_driver_of_did_not_2	「{name}」的驅動程式未開啟
+msg_the_driver_of_does_not	「{name}」的驅動程式未說明設定的紙張
+msg_the_driver_of_does_not_2	{queue} 的驅動程式未說明設定的紙張
+msg_the_driver_of_lists_no	{queue} 的驅動程式未列出任何紙張尺寸
+msg_the_job_could_not_be	無法保留工作（Windows error {code}）
+msg_the_job_s_size_could	無法讀取工作大小（Windows error {code}）
+msg_the_paper_is_chosen_in	紙張在系統列印對話框中選擇
+msg_the_paper_sizes_of_could	無法讀取 {queue} 的紙張尺寸（{e}）
+msg_the_slip_could_not_be	無法繪製單據
+msg_the_spooled_job_could_not	無法讀取排存的工作（Windows error {code}）；大小 {size}
+msg_thermal_bytes_need_network_bluetooth	熱感資料需要網路、Bluetooth、USB 或具名佇列 — Android 列印用於 OS 文件
+msg_this_computer_has_no_default	這台電腦沒有預設打印機
+msg_this_computer_has_no_printing	這台電腦沒有列印系統（CUPS）— 已改為開啟單據
+msg_ws_closed	ws 已關閉
+msg_ws_handshake_closed	ws 握手已關閉
+msg_ws_handshake_too_large	ws 握手過大
+msg_ws_send_failed	ws 傳送失敗
+msg_ws_silent	ws 無回應
+msg_ws_upgrade_refused	ws 升級被拒：{why}
+msg_is_not_a_printer_address	{addr} 不是打印機位址
+msg_for_kitchen_tickets_prefer_a	{detail} — 廚房單建議在 設置 → 打印機 中使用網路位址（host:9100）
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} 需要 CUPS raw 佇列，或使用 host:9100
+msg_set_your_price_then_add	{name} — 設定您的價格，然後點「添加項目」
+msg_did_not_take_the_whole	{what} 未接收整張單
+msg_empty_file	檔案是空的
+msg_unknown_guest_list	未知的賓客名單「{other}」
+msg_party_not_found	找不到往來方
+msg_unknown_menu_template	未知的菜單範本「{template_id}」
+msg_csv_must_be_utf_8	CSV 必須是 UTF-8 文字
+msg_unknown_bank_movement	未知的銀行收支記錄
+msg_branch_not_found	找不到分店
+msg_only_owner_or_admin_can	只有店主或管理員可以清除歷史記錄
+msg_that_item_is_no_longer	該菜品已不在「項目」中
+msg_private_code_must_be_digits	私人代碼必須是 {PRIVATE_CODE_LEN} 位數字
+msg_private_code_must_be_digits_2	私人代碼只能包含數字
+msg_unsupported_catalogue_index_schema_want	不支援的目錄索引架構 {n}（需要 {SCHEMA_V1}）
+msg_unsupported_catalogue_manifest_schema_want	不支援的目錄清單架構 {n}（需要 {SCHEMA_V1}）
+msg_catalogue_manifest_missing_id	目錄清單缺少 id
+msg_catalogue_manifest_missing_title	目錄清單缺少標題
+msg_template_id_required	需要範本 id
+msg_unsafe_catalogue_path	不安全的目錄路徑「{rel}」
+msg_download_state	下載狀態：{e}
+msg_checksum_mismatch	校驗和不符：{rel}
+msg_unsupported_items_index_schema_want	不支援的菜品索引架構 {n}（需要 {SCHEMA_V1}）
+msg_shelf_packs_are_public_only	貨架包只能是公開的
+msg_stub_template	佔位範本：{e}
+msg_catalogue_manifest_missing_template	目錄清單缺少範本
+msg_template_checksum_mismatch	範本校驗和不符
+msg_no_template_json_in	{path} 中沒有 template.json
+msg_currency_scale_overflow	貨幣精度溢位
+msg_amount_overflow	金額溢位
+msg_money_overflow	金額溢位（貨幣）
+msg_bad_modifier_price_for	「{name}」的附加選項價格無效
+msg_modifier_price_cannot_be_negative	附加選項價格不能為負數
+msg_option_group_needs_a_name	選項組需要名稱（例如 Size*: Small=199 或 Toppings+3: …）
+msg_bad_max_after_in_use	「{raw}」中 + 後的上限無效 — 請寫成 Toppings+3:
+msg_add_on_max_is_at	加料上限最多為 20
+msg_bad_schedule_price_in	「{part}」中的時段價格無效
+msg_schedule_price_cannot_be_negative	時段價格不能為負數
+msg_schedule_window_needs_a_time	時段需要一個時間範圍
+msg_schedule_needs_hh_mm_hh	「{part}」中的時段需要 HH:MM-HH:MM 格式
+msg_time_range_needs_hh_mm	時間範圍需要 HH:MM-HH:MM 格式，收到的是「{s}」
+msg_bad_time_want_hh_mm	時間「{s}」無效（應為 HH:MM）
+msg_bad_day	星期「{a}」無效
+msg_not_a_branch_snapshot	不是分店快照：{e}
+msg_not_a_plain_http_s	不是一般的 http(s) 位址
+msg_a_development_build_talks_only	開發版只連線本機或區域網路，不能連線 {host}
+msg_a_release_build_talks_to	正式版只透過 https 連線正式伺服器
+msg_a_release_build_never_talks	正式版從不連線本機或區域網路位址（{host}）
+msg_type_a_range_like_d1	請輸入範圍，例如 D1-D20
+msg_quantity_required	請填寫數量
+msg_quantity_must_be_a_number	數量必須是數字
+msg_amount_required	請填寫金額
+msg_invalid_amount	金額無效
+msg_too_many_decimal_places	小數位數過多
+msg_invalid_percent	百分比無效
+msg_percent_must_be_between_0	百分比必須介於 0 到 100 之間
+msg_this_template_is_for_not	此範本適用於 {app}，不適用於 Khaynjo
+msg_this_template_needs_a_newer	此範本需要較新版本的 Khaynjo — 請先更新應用程式
+msg_windows_did_not_allow_it	Windows 不允許此操作（管理員提示被拒絕）
+msg_the_firewall_rule_was_not	未新增防火牆規則 — 請聯絡負責這台電腦管理員帳戶的人
+msg_no_admin_prompt_on_this	這台電腦上沒有管理員提示（pkexec：{e}）— 請在其防火牆中開放 TCP {DEFAULT_PORT} 和 UDP {DISCOVERY_PORT}
+msg_the_firewall_still_blocks_tcp	防火牆仍在封鎖 TCP {DEFAULT_PORT} — 請在防火牆設定中開放它
+msg_could_not_free_port_for	無法為本店釋放連接埠 {DEFAULT_PORT} — 請重新啟動應用程式
+msg_shop_lan_is_starting_tap	店內區域網路正在啟動 — 請再點一次「允許額外櫃檯」
+msg_port_is_busy_close_the	連接埠 {DEFAULT_PORT} 被佔用 — 請關閉這台電腦上的另一個店鋪應用程式，然後再點「允許額外櫃檯」（{e}）
+msg_every_sent_dish_is_skipped	所有已發送的菜品都被略過了 — 請在要重新打印的菜品上點「列入打印」
+msg_missing_kot_id_send_a	缺少 KOT id — 請先發送 KOT，再重新打印
+msg_kot_has_no_dishes_to	KOT {kot_no} 沒有可打印的菜品
+msg_not_allowed_to_reprint_kitchen	無權重新打印廚房單：{name}
+msg_no_cancelled_dishes_on_this	此訂單沒有已取消的菜品
+msg_not_allowed_to_print_kitchen	無權打印廚房單：{name}
+msg_connection_closed_before_the_request	請求完成前連線已關閉
+msg_customer_not_found_pick_an	找不到顧客 — 請選擇已有的往來方
+msg_customer_required	請選擇顧客
+msg_bad_pay_method	付款方式無效
+msg_table_not_found_2	找不到桌臺
+msg_needs_a_customer	{what} 需要選擇顧客
+msg_multi_tender_sale_must_use	多種方式付款的銷售必須使用拆分付款方式
+msg_amount_does_not_fit_in	金額 {value} 超出 64 位元整數範圍（溢位）
+msg_expected_a_whole_number_got	應為整數，收到的是 {value}
+msg_could_not_build_bill_image	無法產生帳單圖片
+msg_these_books_were_written_by	這些帳本由較新版本的 Khaynjo 寫入（架構 {from}）。請安裝該版本來開啟 — 此版本只能開啟架構 {SCHEMA_VERSION} 及更早的帳本。您的檔案未被變更。
+msg_could_not_check_the_books	無法檢查帳本：{e}
+msg_these_books_are_damaged_restore	這些帳本已損壞（{check}）。請在「設置 → 備份」中還原備份（或將完好的 .sqlite3 複製到 backups 資料夾）。檔案未被升級。
+msg_owner_pin_is_already_set	店主 PIN 已設定
+msg_pin_must_be_4_12	PIN 必須是 4–12 位數字
+msg_owner_account_missing	缺少店主帳戶
+msg_no_pin_reset_is_pending	沒有待處理的 PIN 重設
+msg_choose_a_pin_other_than	請選擇 0000 以外的 PIN
+msg_pairing_code_missing	缺少配對碼
+msg_server_address_required	請填寫伺服器位址
+msg_server_id_missing	缺少伺服器 id
+msg_opening_credit_is_only_during	期初賒帳只能在初始設定時錄入
+msg_only_the_owner_can_seed	只有店主可以錄入期初賒帳
+msg_opening_balance_must_be_0	期初餘額必須 > 0
+msg_table_name_required	請填寫桌臺名稱
+msg_a_table_named_already_exists	名為 {name} 的桌臺已存在
+msg_this_table_has_an_open	此桌臺有未結訂單 — 請先結帳、換桌或清桌
+msg_product_not_found	找不到商品
+msg_no_printer_for_that_place	該位置沒有打印機 — 請在店鋪主裝置上指派一台
+msg_kitchen_no_station_does_not	廚房（無檔口）不打印
+msg_enter_at_least_one_payment	請至少輸入一筆付款金額
+msg_do_not_nest_mixed_pay	混合付款不能巢狀使用
+msg_use_cash_upi_card_and	請使用「現金」、UPI、「銀行卡」和/或「賒帳」
+msg_each_tender_can_appear_only	每種付款方式只能出現一次
+msg_pick_a_customer_for_the	請為「賒帳」部分選擇顧客
+msg_payment_parts_must_equal_bill	各付款部分（{sum}）必須等於帳單金額（{charged}）
+msg_a_0_bill_needs_one	₹0 帳單需要一種付款方式，金額為 ₹0
+msg_each_payment_amount_must_be	每筆付款金額必須 > 0
+msg_expense_must_be_0	支出必須 > 0
+msg_not_allowed_to_log_expenses	無權記錄支出
+msg_say_how_the_expense_was	請說明支出的付款方式
+msg_payment_parts_must_equal_the	各付款部分（{sum}）必須等於支出金額（{amount_paise}）
+msg_each_part_must_be_0	每部分必須 > 0，並以現金、銀行、UPI/rail 或銀行卡支付
+msg_amount_must_be_0	金額必須 > 0
+msg_not_allowed_to_post_bank	無權記錄銀行收支
+msg_bank_movement_not_found	找不到銀行收支記錄
+msg_unknown_language	未知語言
+msg_unknown_country_code	未知國家代碼「{code}」
+msg_tax_rate_name_required	請填寫稅率名稱
+msg_tax_rate_must_be_between	稅率必須介於 0% 到 100% 之間
+msg_tax_rate_not_found	找不到稅率
+msg_no_tax_rate_named_type	沒有名為「{typed}」的稅率 — 請輸入名稱或百分比
+msg_tax_must_be_between_0	稅 % 必須介於 0 到 100 之間
+msg_only_the_owner_can_change	只有店主可以變更額外櫃檯
+msg_only_the_owner_can_change_2	只有店主可以變更零金額銷售設定
+msg_period_must_be_1_90	期間必須為 1–90 天
+msg_show_between_1_and_100	顯示 1 到 100 個菜品
+msg_use_jpg_jpeg_png_or	請使用 jpg、jpeg、png 或 webp（以 WebP 格式儲存）
+msg_business_name_required	請填寫商家名稱
+msg_active_branch_missing	缺少目前分店
+msg_branch_name_required	請填寫分店名稱
+msg_branch_name_already_used	分店名稱已被使用
+msg_category_not_found	找不到分類
+msg_category_name_required	請填寫分類名稱
+msg_station_name_required	請填寫檔口名稱
+msg_a_kitchen_station_named_already	名為 {name} 的廚房檔口已存在
+msg_station_required	請選擇檔口
+msg_stock_change_must_not_be	庫存變動不能為零
+msg_not_enough_stock_for_on	{item} 庫存不足：現有 {on_hand}
+msg_purchase_needs_at_least_one	採購至少需要一項商品
+msg_on_account_purchase_needs_a	掛帳採購需要選擇供應商往來方
+msg_supplier_party_not_found	找不到供應商往來方
+msg_purchase_quantity_must_be_0	採購數量必須 > 0
+msg_unit_cost_cannot_be_negative	單位成本不能為負數
+msg_product_not_found_2	找不到商品：{product_id}
+msg_type_delete_cloud_to_wipe	輸入 DELETE CLOUD 以同時清除雲端備份
+msg_snapshot_has_no_branch_id	快照沒有分店 id
+msg_that_snapshot_is_from_this	該快照來自本裝置所屬的分店
+msg_type_the_variants_e_g	請輸入規格，例如 Half=120, Full=200
+msg_note_text_required	請填寫備註內容
+msg_use_jpg_jpeg_png_or_2	請使用 jpg、jpeg、png 或 webp
+msg_use_pdf_or_txt	請使用 pdf 或 txt
+msg_unknown_attachment_entity	未知的附件對象
+msg_no_file_on_this_attachment	此附件沒有檔案
+msg_credit_limit_exceeded_outstanding_limit	超出賒帳額度：未結 {owed} / 額度 {limit}（paise）
+msg_not_enough_stock_for_on_2	{item} 庫存不足：現有 {on_hand}，帳單上 {qty}
+msg_voucher_balance_changed_clear_redeem	代金券餘額已變動 — 請清除兌換後重試
+msg_split_parts_must_equal_bill	拆分部分（{sum}）必須等於帳單金額（{total_paise}）
+msg_amend_reason_required	請填寫修改原因
+msg_only_completed_sales_can_be	只有已完成的銷售可以修改
+msg_sale_not_found_or_not	找不到銷售或該銷售不可修改
+msg_not_allowed_to_void	無權作廢
+msg_void_reason_required	請填寫作廢原因
+msg_sale_not_found_or_already	找不到銷售或已作廢
+msg_not_allowed_to_undo	無權撤銷
+msg_sale_already_voided	該銷售已作廢
+msg_too_late_to_undo_void	已來不及撤銷 — 請改在「日記帳」中作廢該銷售
+msg_only_the_seller_can_undo	只有開單人可以撤銷這筆銷售
+msg_not_allowed_to_refund	無權退款
+msg_refund_reason_required	請填寫退款原因
+msg_sale_not_found_or_not_2	找不到銷售或該銷售不可退款
+msg_only_the_owner_can_forget	只有店主可以移除已配對的裝置
+msg_only_the_owner_can_change_3	只有店主可以變更配對碼
+msg_the_two_pins_do_not	兩次輸入的 PIN 不一致
+msg_emergency_pin_must_be_4	緊急 PIN 必須是 4–12 位數字
+msg_choose_a_pin_that_is	請選擇一個不是任何人解鎖 PIN 的 PIN（包括您自己的）
+msg_choose_a_pin_that_is_2	請選擇一個不是任何人登入密碼的 PIN
+msg_emergency_server_login_needs_a	緊急伺服器登入需要使用者名稱或電子郵件
+msg_the_two_passwords_do_not	兩次輸入的密碼不一致
+msg_emergency_server_password_must_be	緊急伺服器密碼至少需要 6 個字元
+msg_choose_a_password_that_is	請選擇一個不是任何人登入密碼的密碼
+msg_choose_a_password_that_is_2	請選擇一個不是任何人解鎖 PIN 的密碼
+msg_choose_a_username_that_is	請選擇一個不是任何員工登入名稱的使用者名稱
+msg_choose_a_username_that_is_2	請選擇一個不是您常用雲端電子郵件的使用者名稱
+msg_pick_staff_not_owner_for	此解鎖方式請選擇員工，而不是店主
+msg_owner_admin_or_manager_pin	核准此操作需要店主、管理員或經理的 PIN
+msg_that_pin_is_not_an	該 PIN 不是店主、管理員或經理的 PIN
+msg_could_not_allocate_a_free	無法分配可用的使用者名稱
+msg_staff_name_required	請填寫員工姓名
+msg_username_required	請填寫使用者名稱
+msg_username_is_already_used_pick	使用者名稱「{login_id}」已被使用 — 請換一個
+msg_not_allowed_to_manage_team	無權管理團隊
+msg_cannot_create_or_assign_owner	不能用這種方式建立或指定店主
+msg_cannot_give_a_job_above	不能指派高於您自己的職位
+msg_cannot_grant_screens_you_do	不能授予您自己沒有的畫面
+msg_cannot_grant_rights_you_do	不能授予您自己沒有的權限
+msg_cannot_change_owner_this_way	不能用這種方式變更店主
+msg_only_the_owner_can_change_4	只有店主可以變更職位高於您的人
+msg_staff_not_found	找不到員工
+msg_cannot_change_owner_permissions_this	不能用這種方式變更店主權限
+msg_staff_not_found_or_is	找不到員工，或對方是店主
+msg_cannot_change_owner_login_this	不能用這種方式變更店主登入
+msg_password_must_be_at_least	密碼至少需要 4 個字元
+msg_only_the_user_can_change	只有使用者本人可以變更自己的密碼
+msg_only_you_can_change_your	只有您本人可以變更自己的 PIN
+msg_only_they_can_change_their	只有對方本人可以變更自己的 PIN
+msg_cannot_deactivate_yourself	不能停用您自己
+msg_table_is_already_in_use	桌臺已在使用中
+msg_table_is_not_running	桌臺未在使用中
+msg_this_table_has_an_open_2	此桌臺有未結帳單 — 請先記錄付款，之後桌臺會自動釋放
+msg_not_allowed_for_kitchen	廚房無權執行此操作
+msg_ticket_already_finished	單據已完成
+msg_only_a_finished_ticket_can	只有已完成的單據可以召回
+msg_that_ticket_is_too_old	該單據太久，無法召回
+msg_cannot_recall_this_ticket	無法召回此單據
+msg_scheme_name_required	請填寫方案名稱
+msg_party_name_required	請填寫往來方名稱
+msg_has_a_debtor_advance_balance	{name} 有應收/預付餘額 — 刪除前請先結清或沖銷
+msg_has_a_creditor_ap_balance	{name} 有應付（AP）餘額 — 刪除前請先付清或沖銷
+msg_not_allowed_to_collect_credit	無權收取賒帳
+msg_use_cash_upi_rail_or	請使用「現金」、UPI/rail 或「銀行卡」
+msg_only_owner_manager_can_write	只有店主/經理可以沖銷賒帳
+msg_nothing_to_write_off_balance	沒有可沖銷的 — 餘額已結清
+msg_write_off_needs_a_reason	沖銷需要填寫原因
+msg_nothing_payable_for_this_party	此往來方沒有應付款
+msg_only_owner_manager_can_write_2	只有店主/經理可以沖銷應付款
+msg_nothing_to_write_off	沒有可沖銷的
+msg_only_the_owner_can_change_5	只有店主可以變更選擇器中顯示哪些單位
+msg_unknown_unit	未知單位「{code}」
+msg_unit_code_and_name_required	請填寫單位代碼和名稱
+msg_is_a_currency_not_a	「{code}」是貨幣，不是計量單位 — 金額從不像重量或長度那樣換算
+msg_need_two_different_unit_codes	需要兩個不同的單位代碼
+msg_conversion_factor_must_be_0	換算係數必須 > 0
+msg_unit_does_not_exist_add	單位「{code}」不存在 — 請先新增該單位
+msg_is_a_standard_unit_its	「{from_code}」是標準單位 — 它的換算是固定且自動的。請改為定義另一個單位（例如 1 bag = 25 kg）
+msg_cannot_link_to_different_kinds	無法將 {from_code}（{a}）連結到 {to_code}（{b}）— 計量類型不同
+msg_that_would_make_a_loop	這會形成循環 — 「{to_code}」已經能換算回「{from_code}」
+msg_cannot_convert_to_different_kinds	無法將 {from_code}（{from_family}）換算為 {to_code}（{to_family}）— 計量類型不同
+msg_converted_quantity_is_too_large	換算後的數量過大
+msg_could_not_write_the_backup	無法將備份寫入 {path}：{e}
+msg_could_not_copy_the_backup	無法將備份複製到 {path}：{e}
+msg_no_backup_at	{path} 處沒有備份
+msg_could_not_restore_the_books	無法還原 — 帳本正忙，請重試
+msg_not_enough_stock_for_on_3	{name} 庫存不足：現有 {on_hand}，修改需要 {qty}
+msg_is_damaged_pick_another_backup	{file} 已損壞（{check}）— 請選擇另一個備份
+msg_is_another_app_s_backup	{file} 是另一個應用程式的備份，不是這些帳本的
+msg_was_made_by_a_newer	{file} 由較新版本的 Khaynjo 建立（架構 {n}）；此版本最多只能開啟架構 {SCHEMA_VERSION}
+msg_bad_counter_draft	櫃檯草稿無效：{e}
+msg_no_open_counter_draft_with	沒有該 id 的未結櫃檯草稿
+msg_nothing_to_park_add_items	沒有可暫存的內容 — 請先在購物車中新增菜品
+msg_that_counter_draft_is_no	該櫃檯草稿已不再處於未結狀態
+msg_waitlist_entry_not_found_or	找不到候位記錄，或已入座
+msg_waitlist_entry_not_found	找不到候位記錄
+msg_only_unsent_lines_can_change	只有未發送的菜品行可以更換廚房
+msg_no_open_order_on_that	該桌臺沒有未結訂單
+msg_no_open_bill	沒有未結帳單
+msg_need_at_least_as_many	要平均拆分，菜品數量至少要和客人數量一樣多
+msg_assign_seat_numbers_on_at	請先為至少兩組菜品指派座位號
+msg_no_items_in_that_category	該分類中沒有菜品
+msg_price_cannot_be_negative	價格不能為負數
+msg_give_a_percent_or_a	請填寫百分比或固定金額
+msg_top_up_must_be_positive	儲值金額必須為正數
+msg_spend_must_be_positive	消費金額必須為正數
+msg_wallet_has_only	錢包只有 {amount}
+msg_voucher_code_required	請填寫代金券代碼
+msg_voucher_amount_must_be_positive	代金券金額必須為正數
+msg_voucher_not_found	找不到代金券
+msg_wrong_pin	PIN 錯誤
+msg_is_already_clocked_in	{name} 已經打卡上班
+msg_is_not_clocked_in	{name} 尚未打卡上班
+msg_add_at_least_one_line	請至少新增一行
+msg_purchase_order_not_found	找不到採購單
+msg_po_already_received_or_cancelled	採購單已收貨或已取消
+msg_unknown_product	未知商品 {pid}
+msg_no_lines_to_transfer	沒有可調撥的行
+msg_bad_transfer_file	調撥檔案無效：{e}
+msg_bad_aggregator_file	外送平台檔案無效：{e}
+msg_at_most_dishes_at_a	每次最多 {GUEST_ORDER_MAX_ITEMS} 道菜
+msg_no_owner_on_books	帳本中沒有店主
+msg_that_dish_is_not_on	該菜品不在賓客菜單上 — 未新增任何內容
+msg_type_a_message_first	請先輸入訊息
+msg_channel_must_be_sms_or	管道必須是 sms 或 whatsapp
+msg_is_not_a_quantity	「{value}」不是數量
+msg_must_be_more_than_0	「{value}」必須大於 0
+msg_write_as_item_quantity_e	請將「{part}」寫成 菜品=數量，例如 Rice=0.2
+msg_reorder_level_can_t_be	補貨水準不能為負數
+msg_missing_kot_id	缺少 KOT id
+msg_unknown_kot	未知 KOT：{id}
+msg_use_numbers_like_1_to	請使用數字，例如 1 到 20
+msg_add_at_most_200_tables	每次最多新增 200 張桌臺
+msg_stock_move_missing_id	stock.move 缺少 id
+msg_stock_ran_out_while_charging	收款時 {product_id} 庫存用完了
+msg_read	讀取 {path}：{e}
+msg_write	寫入 {path}：{e}
+msg_only_the_owner_can_export	只有店主可以將店鋪匯出為範本
+msg_is_not_empty	{path} 不是空的
+msg_scheme_names_an_item_that	方案 {scheme} 引用了一個已不在菜單上的菜品
+msg_no_usable_template_json_in	{path} 中沒有可用的 template.json：{e}
+msg_tax_rate_must_be_between_2	稅率 {name}：必須介於 0% 到 100% 之間
+msg_recipe_names_not_in_this	{dish}：配方引用了 {item} — 不在此範本中
+msg_scheme_no_item_named	方案 {scheme}：沒有名為 {name} 的菜品
+msg_shop_logo	店鋪標誌：{e}
+msg_unknown_staff_role	未知員工角色「{role}」
+msg_unknown_kot_slip_in_shop	shop_defaults.json 中有未知的 kot_slip「{other}」
+msg_write_thumb	寫入縮圖：{e}
+msg_type_the_amount_first	請先輸入金額
+msg_only_one_way_can_be	只能有一種方式留空（它承擔剩餘金額）
+msg_each_way_needs_an_amount	每種方式都需要大於零的金額
+msg_the_other_ways_already_cover	其他方式已涵蓋全部金額 — 請刪除留空的那一項
+msg_the_ways_add_up_to	各方式合計為 {:.2}，而不是 {:.2}
 msg_no_table_named	沒有名為「{name}」的桌臺
 msg_cancelled_no_slip	{item} 已取消 — 顯示在廚房屏幕上；KOT 自動打印已關閉，因此不打印取消單
 msg_cancelled_slip	{item} 已取消 — 廚房會收到取消單
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	訂單現處於「結帳」狀態；再次打印將計�
 msg_no_bill_printer	帳單未打印 — 沒有帳單打印機。設置 → 帳單與 KOT 格式 → 帳單 → 帳單打印機
 dc_bills	{n} 張帳單
 dc_one_bill	1 張帳單
+rp_today_by_close	今天（按日結）
+rp_today_by_midnight	今天（按午夜）
+rp_outstanding_pack	未結 / 借貸
+rp_debit_credit	借方 / 貸方（往來帳）
+rp_party_aging	往來未結（帳齡）
+rp_whom_we_owe	我們欠誰（應付）
+rp_party_net	往來淨額
+rp_balance_sheet_title	{venue} — 資產負債表（營運）
+rp_assets	資產
+rp_liabilities	負債
+rp_recent_bank	近期銀行 / 現金日記帳
+rp_period_books	期間帳簿 {from} → {to}
+rp_dr_row	借 {party} · {amount}
+rp_cr_row	貸 {party} · {amount}
+rp_aging_current	{party} · {amount} · {n}天 · 未到期
+rp_aging_due	{party} · {amount} · {n}天 · 到期
+rp_aging_overdue	{party} · {amount} · {n}天 · 逾期
+rp_aging_advance	{party} · {amount} · 預收
+rp_aging_current_kind	{party} · {kind} · {amount} · {n}天 · 未到期
+rp_aging_due_kind	{party} · {kind} · {amount} · {n}天 · 到期
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n}天 · 逾期
+rp_net_they_owe	{party} · 應收 {ar} · 應付 {ap} · 淨額 {net} （對方欠我們）
+rp_net_we_owe	{party} · 應收 {ar} · 應付 {ap} · 淨額 {net} （我們欠對方）
+rp_net_squared	{party} · 應收 {ar} · 應付 {ap} · 淨額 {net} （已結清）
+rp_as_of	截至 {date}
+rp_no_balances	沒有餘額。
+rp_no_open_balances	沒有未結餘額。
+rp_no_open_payables	沒有未結應付。
+rp_no_ar_ap	沒有應收/應付餘額。
+rp_no_bank_posts	尚無銀行記錄。
+rp_move_till_to_bank	{day} 錢箱 → 銀行 {amount}
+rp_move_bank_to_till	{day} 銀行 → 錢箱 {amount}
+rp_move_bank_in	{day} 存入銀行 {amount}
+rp_move_bank_out	{day} 從銀行取出 {amount}
+rp_bills	帳單
+rp_items_sold	售出商品
+rp_revenue	收入
+rp_cogs	銷貨成本
+rp_gross	毛利（收入 − 銷貨成本）
+rp_net_after_expenses	淨額（毛利 − 費用）
+rp_bank_balance_now	目前銀行餘額
+rp_they_owe_us	對方欠我們（借方 / 應收）
+rp_we_owe_them	我們欠對方（貸方 / 應付）
+rp_total_debit	借方合計（應收）
+rp_total_credit	貸方合計（應付）
+rp_age_0_7	0–7天
+rp_age_8_30	8–30天
+rp_age_31	31+天
+rp_advances_held	持有預收款
+rp_total_we_owe	我們欠款合計
+rp_cash_in_hand	庫存現金（錢箱）
+rp_debtors	債務人（對方欠我們）
+rp_total_assets	資產合計
+rp_creditors	債權人（我們欠對方）
+rp_total_liabilities	負債合計
+rp_net_position	淨值（資產 − 負債）

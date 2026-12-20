@@ -183,7 +183,6 @@ acct_signed_in_as	当前登录账户
 acct_status	状态
 acct_sign_in_methods	登录方式
 acct_cloud_username	云用户名
-acct_plan	套餐
 acct_resend_verify	重新发送验证邮件
 acct_sign_out	退出登录
 acct_current_password	当前密码
@@ -249,6 +248,21 @@ acct_pay_declined	付款被拒或失败
 acct_pay_failed_detail	{detail}。您的套餐未变更。
 acct_checkout_closed	结账已关闭——未完成付款。您的套餐保持不变。
 acct_checkout_failed	结账失败
+acct_err_cloud_unreachable	无法连接云服务。请检查网络连接后重试。
+acct_err_signed_out	您的登录已过期。请重新登录后再试。
+acct_err_shop_not_linked	此商店尚未关联到云端。请在应用中打开“设置 → Khaynjo 账户”并在那里登录，然后重试。
+acct_err_shop_other_account	此商店已关联到另一个账户。请使用该账户登录后为其付款。
+acct_err_shop_missing	此页面不知道要为哪个商店付款。请在账户页面的“您的商店”下选择商店，或在应用中点按“云商店”（设置 → Khaynjo 账户）。
+acct_err_offer_gone	此优惠已变更。请重新加载页面并重新选择。
+acct_err_out_of_range	无法购买该配额或速度。请在商店页面重新选择。
+acct_err_payment_service	无法发起付款。请几分钟后重试。
+acct_shops_heading	您的商店
+acct_shops_none	此账户尚未关联任何商店。请在 Khaynjo 应用中打开“设置 → Khaynjo 账户”并在那里登录。
+acct_shop_unnamed	商店 {id}
+acct_shop_buy	购买或续订云服务
+acct_shop_grace	{plan} · 已于 {date} 结束 · 仍会短暂同步 — 续订以保留
+acct_shop_retrieve_only	{plan} · 已于 {date} 结束 · 已停止同步；备份仍可在短时间内恢复
+acct_shop_ended	{plan} · 已于 {date} 结束
 acct_agent_heading	代理（可选）
 acct_agent_hint	如果有代理协助过您，请输入该代理的编号。这样由 Gotigin 向代理付款——您的账单不会增加任何费用。
 acct_agent_id	代理编号

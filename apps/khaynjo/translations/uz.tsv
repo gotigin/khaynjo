@@ -1447,6 +1447,545 @@ msg_table_order_changed	Bu stolning buyurtmasi oʻzgardi — uni tekshiring, so�
 msg_cloud_delete_pending	Bulutdagi zaxira nusxa hali oʻchirilmadi ({why}). U oʻchirilmaguncha bulut sinxronlash toʻxtab turadi; Khaynjo urinishda davom etadi.
 msg_cloud_sign_in_ended	Khaynjo bulutiga kirishingiz tugadi, shuning uchun bu doʻkon zaxira nusxa olmayapti. Sozlamalar → Khaynjo hisobi boʻlimida qayta kiring.
 msg_cloud_changes_held	{n} ta oʻzgarishning zaxira nusxasini olib boʻlmadi: Khaynjo buluti ularni chetga olib qoʻydi. Ular shu qurilmada qoladi; yangi oʻzgarishlarning zaxira nusxasi odatdagidek olinadi.
+msg_cloud_no_plan	Bu doʻkonda faol bulut tarifi yoʻq — bulutga hech narsaning zaxira nusxasi olinmaydi. Kassa avvalgidek ishlaydi.
+msg_cloud_plan_ended	Bu doʻkonning bulut tarifi tugadi — bulutga hech narsaning zaxira nusxasi olinmaydi. Kassa avvalgidek ishlaydi.
+msg_cloud_support_only	Bu doʻkonning tarifi faqat qoʻllab-quvvatlash uchun — bulutga zaxira nusxa olish unga kirmaydi.
+msg_cloud_retrieve_only	Bu doʻkonning bulut tarifi tugadi. Uning bulutdagi nusxasini hali ham olish mumkin; yangi oʻzgarishlarning zaxira nusxasi olinmaydi.
+msg_cloud_caught_up	Bulut bilan sinxronlangan.
+msg_cloud_sync_in_progress	Sinxronlash davom etmoqda…
+msg_cloud_paused_after_wipe	Tozalashdan keyin sinxronlash toʻxtatildi — Zaxira nusxa boʻlimida Tiklash yoki Yangidan boshlash ni tanlang.
+msg_cloud_not_backed_up	Hali zaxira nusxasi olinmagan oʻzgarishlar: {n}.
+msg_cloud_waiting_to_apply	Qoʻllanishini kutayotgan bulut oʻzgarishlari: {n}.
+msg_cloud_unsent_and_waiting	Mahalliy yuborilmagan: {unsent}, bulutdan qoʻllanishini kutmoqda: {n}.
+msg_cloud_sync_sent_received	Bulut sinxronlash: yuborildi {n} · qabul qilindi {total} · {state}
+msg_cloud_plan_live_size	Jonli bulut · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Jonli bulut
+msg_cloud_plan_paid_until	Bu doʻkonning bulut tarifi: {plan}, {date} gacha toʻlangan.
+msg_cloud_plan_open_ended	Bu doʻkonning bulut tarifi: {plan}.
+msg_cloud_plan_in_grace	Bu doʻkonning bulut tarifi {date} kuni tugadi. U yana qisqa vaqt zaxira nusxa oladi; uni Bulut doʻkoni boʻlimida yangilang.
+msg_did_not_finish_a_page	«{name}» sahifani tugatmadi
+msg_did_not_finish_the_job	«{name}» chop etishni tugatmadi
+msg_did_not_start_a_page	«{name}» sahifani boshlamadi
+msg_did_not_take_the_job	«{name}» chop etish vazifasini qabul qilmadi
+msg_did_not_take_the_page	«{name}» sahifani qabul qilmadi
+msg_took_none_of_the_job	«{printer}» vazifadan hech narsani qabul qilmadi
+msg_amount_cannot_be_negative	Summa manfiy boʻlishi mumkin emas
+msg_android_printmanager_refused_the_image	Android PrintManager rasmni chop etishni rad etdi
+msg_android_printmanager_refused_the_job	Android PrintManager chop etishni rad etdi
+msg_android_has_no_system_printer	Android’da oshxona cheklari uchun tizim printer drayverlari yoʻq — Sozlamalar → Printerlar boʻlimida tarmoq manzilidan (host:9100) foydalaning
+msg_android_print_service_is_only	Android chop etish xizmati faqat Android’da bor
+msg_app_template_is_not_offered	Bu ilova shabloni hozir taklif qilinmaydi
+msg_area_order_saved	Hududlar tartibi saqlandi
+msg_at_most_custom_bill_lines	Koʻpi bilan {n} ta maxsus hisob qatori
+msg_at_most_custom_kot_lines	Koʻpi bilan {n} ta maxsus KOT qatori
+msg_backup_created	Zaxira nusxa yaratildi
+msg_bluetooth_address_must_be_six	Bluetooth manzili olti baytdan iborat boʻlishi kerak (kelgani: {s}) — bt:AA:BB:CC:DD:EE:FF dan foydalaning
+msg_bluetooth_printing_is_not_supported	Bu tizimda Bluetooth orqali chop etish qoʻllab-quvvatlanmaydi
+msg_bluetooth_write_failed_for_pair	{mac} ga Bluetooth orqali yuborib boʻlmadi — printerni juftlang, Android «Yaqin-atrofdagi qurilmalar» uchun ruxsat soʻrasa, ruxsat bering va qayta chop eting
+msg_book_selected_add_opening_items	Daftar tanlandi — quyida boshlangʻich mahsulotlar / kreditni qoʻshing, soʻng «Tayyor — daftarlarni ochish»
+msg_booking_not_found	Bron topilmadi
+msg_busy	Band
+msg_cancelled	Bekor qilindi
+msg_cannot_change_owner_setup_this	«Egasi» sozlamasini bu yoʻl bilan oʻzgartirib boʻlmaydi
+msg_category_set_to_add_or	Toifa {category} qilib belgilandi — mahsulotni u yerga joylash uchun «Mahsulot qoʻshish» yoki «Saqlash» tugmasini bosing
+msg_checking_whatsapp	WhatsApp tekshirilmoqda…
+msg_could_not_read_that_backup	Bu zaxira nusxani oʻqib boʻlmadi
+msg_could_not_read_that_photo	Bu rasmni oʻqib boʻlmadi
+msg_could_not_read_the_category	Toifa rasmini oʻqib boʻlmadi: {e}
+msg_could_not_read_the_file	Faylni oʻqib boʻlmadi: {e}
+msg_could_not_read_the_icon	Belgini oʻqib boʻlmadi: {e}
+msg_could_not_read_the_photo	Rasmni oʻqib boʻlmadi: {e}
+msg_could_not_read_the_picture	Tasvirni oʻqib boʻlmadi: {e}
+msg_could_not_remove_they_are	{removed_name} olib tashlanmadi — u hali jamoada
+msg_could_not_start_the_copy	Nusxalashni boshlab boʻlmadi
+msg_count_the_drawer_and_type	Kassa qutisini sanang va naqd pulni kiriting
+msg_counted_cash_cannot_be_negative	Sanalgan naqd pul manfiy boʻlishi mumkin emas
+msg_creating_backup	Zaxira nusxa yaratilmoqda…
+msg_currency	Valyuta: {code}
+msg_customer_has_no_phone_number	Mijozning telefon raqami yoʻq
+msg_customer_has_not_consented_to	Mijoz WhatsApp xabarlariga rozilik bermagan
+msg_days_must_be_a_number	Kunlar son boʻlishi kerak (1–90)
+msg_decode_image	Rasmni ochish: {e}
+msg_deleting_cloud_backup	Bulutdagi zaxira nusxa oʻchirilmoqda…
+msg_device_gone	Qurilma yoʻqoldi
+msg_diagnostics_level	Diagnostika darajasi: {level}
+msg_diagnostics_not_ready	Diagnostika hali tayyor emas
+msg_downloaded_shelf_is_empty	Yuklab olinganlar javoni boʻsh
+msg_encode_webp	WebP kodlash: {e}
+msg_enter_seconds_as_a_number	Soniyalarni son bilan kiriting (3–60)
+msg_factor_must_be_a_number	Koeffitsiyent 0 dan katta son boʻlishi kerak
+msg_finish_owner_pin_setup_before	Xodim qoʻshishdan oldin «Egasi» PIN sozlamasini tugating
+msg_gateway_address_or_token_is	Shlyuz manzili yoki tokeni boʻsh
+msg_guest_name_required	Mehmon ismi kerak
+msg_guests_can_t_be_negative	Mehmonlar soni manfiy boʻlishi mumkin emas
+msg_guests_must_be_a_whole	Mehmonlar soni butun son boʻlishi kerak
+msg_icon_selected_tap_save_brand	Belgi tanlandi — «Brendni saqlash» tugmasini bosing
+msg_importing_the_menu_template_on	Doʻkon qurilmasida menyu shabloni import qilinmoqda…
+msg_items_must_be_a_number	Mahsulotlar soni son boʻlishi kerak (1–100)
+msg_local_wipe_done_cloud_delete	Mahalliy tozalash bajarildi; bulutdan oʻchirish uchun tizimga kirilgan seans kerak
+msg_login_saved_for	{who} uchun login saqlandi
+msg_making_backup_copy	Zaxira nusxa tayyorlanmoqda…
+msg_menu_photos_ready	Menyu rasmlari tayyor ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json topilmadi
+msg_missing_product	Mahsulot topilmadi
+msg_name_required	Ism kerak
+msg_new_pairing_code_devices_already	Yangi juftlash kodi {code} — avval juftlangan qurilmalar ishlashda davom etadi
+msg_new_party_form_cleared	Yangi kontragent — shakl tozalandi
+msg_no_autostart_folder_on_this	Bu tizimda avtoishga tushirish jildi yoʻq
+msg_no_books_open	Hech qanday daftar ochiq emas
+msg_no_branch_matches	«{branch}» ga mos filial yoʻq
+msg_no_home_folder_on_this	Bu tizimda uy jildi yoʻq
+msg_no_local_server_tests_use	Mahalliy server yoʻq (testlar oʻz daftarlaridan foydalanadi)
+msg_no_local_server_yet_choose	Hali mahalliy server yoʻq — «Server» ni tanlang
+msg_no_menu_item_named	«{name}» nomli menyu mahsuloti yoʻq
+msg_no_store_path_to_save	Printerlarni saqlash uchun saqlash yoʻli yoʻq
+msg_no_such_uncleared_movement	Bunday tozalanmagan harakat yoʻq
+msg_not_a_picker_row	Bu tanlash roʻyxati qatori emas
+msg_not_a_unit_row	Bu birlik qatori emas
+msg_not_allowed	Ruxsat yoʻq
+msg_not_allowed_for_your_role	Rolingiz uchun ruxsat yoʻq
+msg_not_allowed_to_change_whatsapp	WhatsApp roziligini oʻzgartirishga ruxsat yoʻq
+msg_not_allowed_to_change_whatsapp_2	WhatsApp sozlamalarini oʻzgartirishga ruxsat yoʻq
+msg_not_allowed_to_send_whatsapp	WhatsApp orqali hisob yuborishga ruxsat yoʻq
+msg_not_allowed_to_test_whatsapp	WhatsApp’ni sinashga ruxsat yoʻq
+msg_not_base64	Bu base64 emas
+msg_nothing_called_in_stock	Omborda «{item}» degan narsa yoʻq
+msg_nothing_to_attach	Biriktiradigan narsa yoʻq
+msg_os_document_needs_a_system	«OT hujjati» uchun tizim chop etish navbati kerak — bu toʻgʻridan-toʻgʻri qurilma. ESC/POS ni tanlang yoki nomli navbatdan foydalaning.
+msg_only_owner_can_add_branches	Faqat «Egasi» filial qoʻsha oladi
+msg_only_owner_can_change_in	Faqat «Egasi» ilova ichidagi brendni oʻzgartira oladi
+msg_only_owner_can_export_a	Faqat «Egasi» filial kunini eksport qila oladi
+msg_only_owner_can_import_a	Faqat «Egasi» filial kunini import qila oladi
+msg_only_owner_can_see_the	Faqat «Egasi» jamlamani koʻra oladi
+msg_only_owner_can_switch_branch	Faqat «Egasi» filialni almashtira oladi
+msg_opening_csv_picker	CSV tanlash oynasi ochilmoqda…
+msg_opening_cash_cannot_be_negative	Boshlangʻich naqd pul manfiy boʻlishi mumkin emas
+msg_opening_cloud_shop	Bulutdagi doʻkon ochilmoqda…
+msg_opening_credit_for	{party} uchun boshlangʻich kredit
+msg_opening_file_picker	Fayl tanlash oynasi ochilmoqda…
+msg_opening_icon_picker	Belgi tanlash oynasi ochilmoqda…
+msg_opening_image_picker	Tasvir tanlash oynasi ochilmoqda…
+msg_opening_logo_picker	Logotip tanlash oynasi ochilmoqda…
+msg_opening_photo_picker	Rasm tanlash oynasi ochilmoqda…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Avval bu qoʻshimcha kassani doʻkon qurilmasiga juftlang
+msg_payment_qr_cleared	Toʻlov QR olib tashlandi
+msg_photo_selected	Rasm tanlandi: {file}
+msg_pick_a_category_first	Avval toifani tanlang
+msg_pick_a_party_first_parties	Avval kontragentni tanlang («Kontragentlar» boʻlimi)
+msg_pick_a_public_template	Ochiq shablonni tanlang
+msg_pick_a_staff_member_to	Nusxalash uchun xodimni tanlang — «Egasi» emas
+msg_pick_a_template	Shablonni tanlang
+msg_pick_who_to_edit_first	Avval kimni tahrirlashni tanlang — soʻng «Tanlanganni olib tashlash»
+msg_picker_cancelled	Tanlash bekor qilindi
+msg_preset	Andoza: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Miqdor butun son boʻlishi kerak
+msg_quantity_must_be_more_than	Miqdor noldan katta boʻlishi kerak
+msg_read_image	Rasmni oʻqish: {e}
+msg_receipt_copied_file_not_saved	Chek nusxalandi · fayl saqlanmadi ({e})
+msg_reorder_level_must_be_a	Qayta buyurtma darajasi butun son boʻlishi kerak
+msg_restored_from_the_books_before	{backup} dan tiklandi — undan oldingi daftarlar {saved} sifatida saqlangan
+msg_restoring_backup	Zaxira nusxa tiklanmoqda…
+msg_restoring_from_cloud	Bulutdan tiklanmoqda…
+msg_roll_up_ready	Jamlama tayyor
+msg_select_an_entry_first	Avval yozuvni tanlang
+msg_server_database_missing	Server maʼlumotlar bazasi topilmadi
+msg_server_not_found	Server topilmadi
+msg_set_a_upi_id_vpa	Sozlamalar → Hisob formati boʻlimida UPI ID (VPA) kiriting
+msg_set_amount_must_be_a	Belgilangan summa son boʻlishi kerak
+msg_set_up_owner_first_then	Avval «Egasi» ni sozlang, soʻng «Jamoa» boʻlimida xodim qoʻshing
+msg_sign_in_required	Tizimga kirish kerak
+msg_sign_in_to_cloud_to	Zaxira nusxani oʻchirish uchun bulutga kiring
+msg_sign_in_to_cloud_to_2	Tiklash uchun bulutga kiring
+msg_stamp_cleared	Muhr olib tashlandi
+msg_starting_with_this_computer_is	Bu kompyuter bilan birga ishga tushish bu yerda mavjud emas
+msg_station_not_found	Stansiya topilmadi
+msg_storage_error	Saqlash xatosi: {e}
+msg_that_booking_is_no_longer	Bu bron endi ochiq emas
+msg_this_bill_has_no_customer	Bu hisobda mijoz yoʻq — telefoni va roziligi bor kontragentni tanlang
+msg_this_install_already_has_a	Bu oʻrnatishda allaqachon doʻkon serveri bor — Sozlamalar → Zaxira nusxa → Zaxira nusxadan tiklash dan foydalaning.
+msg_type_a_new_pin_a	Yangi PIN, yangi parol yoki ikkalasini kiriting
+msg_type_an_area_name_e	Hudud nomini kiriting (masalan, AC)
+msg_type_like_buy_2_thali	Shunday yozing: Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	Oʻtmoqchi boʻlgan filial nomini kiriting
+msg_type_the_uncleared_from_the	Roʻyxatdagi tozalanmagan № ni kiriting
+msg_usb_printer_not_found_plug	USB printer {vid}:{pid} topilmadi — uni ulang (OTG/host) yoki host:9100 dan foydalaning
+msg_usb_printer_not_found_plug_2	USB printer {vid}:{pid} topilmadi — uni ulang yoki host:9100 dan foydalaning
+msg_usb_printing_is_not_supported	Bu tizimda USB orqali chop etish qoʻllab-quvvatlanmaydi
+msg_usb_write_failed_for_usb	usb:{key} ga USB orqali yuborib boʻlmadi — OTG orqali ulang va USB ruxsatini bering
+msg_usb_has_no_cups_queue	USB {vid}:{pid} uchun CUPS navbati yoʻq — printerni Tizim sozlamalari → Printerlar boʻlimida qoʻshing yoki host:9100 dan foydalaning
+msg_unknown_booking_status	Nomaʼlum bron holati
+msg_unknown_picker_row	Nomaʼlum tanlash roʻyxati qatori
+msg_unlock_as_owner_to_change	Brendni oʻzgartirish uchun «Egasi» sifatida qulfni oching
+msg_whatsapp_cloud_is_not_configured	Serverda WhatsApp Cloud sozlanmagan
+msg_whatsapp_key_file_is_damaged	WhatsApp kalit fayli buzilgan — «Uzish» ni bosing va qayta ulang
+msg_whatsapp_outcome_unknown_after_upload	Yuklashdan keyin WhatsApp natijasi nomaʼlum — qayta urinishdan oldin chiquvchi xabarlarni tekshiring ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp natijasi nomaʼlum — qayta urinishdan oldin chiquvchi xabarlarni tekshiring ({m})
+msg_windows_does_not_know_the	Windows «{name}» printerini tanimaydi
+msg_write_webp	WebP yozish: {e}
+msg_you_cannot_change_your_own	Oʻz ekranlaringiz yoki huquqlaringizni oʻzgartira olmaysiz — «Egasi» dan soʻrang
+msg_a_slip_could_not_be	chekni chizib yoki yuborib boʻlmadi (ichki xato) — uni qayta chop eting
+msg_bad_bluetooth_address	notoʻgʻri Bluetooth manzili {mac}
+msg_bad_usb_id	notoʻgʻri USB ID
+msg_bad_usb_id_use_usb	notoʻgʻri USB ID {raw} — usb:VID:PID dan foydalaning
+msg_cannot_open_bluetooth_socket_is	Bluetooth soketini ochib boʻlmadi — BlueZ oʻrnatilganmi va Bluetooth yoqilganmi?
+msg_cannot_open_usb_printer_windows	USB printer {vid}:{pid} ni ochib boʻlmadi (Windows error {code})
+msg_cannot_open_for_windows_error	{what} uchun {port} ni ochib boʻlmadi (Windows error {code}) — u yoqilganmi va yaqindami?
+msg_cannot_open	{port} ni ochib boʻlmadi: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth printer {mac} ga ulanib boʻlmadi ({err}) — avval uni tizim sozlamalarida juftlang
+msg_content_targets_exist_on_android	content:// manzillari faqat Android’da mavjud
+msg_content_write_failed	content:// ga yozib boʻlmadi
+msg_decrypt_failed_reconnect_whatsapp_credential	shifrni ochib boʻlmadi — WhatsApp hisob maʼlumotlarini qayta ulang
+msg_encrypt_failed	shifrlab boʻlmadi
+msg_full_patch_missing_books	toʻliq yamoqda daftarlar yoʻq
+msg_held_job_could_not_be	toʻxtatilgan {job} vazifasini oʻchirib boʻlmadi (Windows error {code}); oʻqildi: {read}
+msg_last_session_mode_must_be	oxirgi seans rejimi server yoki client boʻlishi kerak
+msg_lp_did_not_start	lp ishga tushmadi ({e})
+msg_lpstat_did_not_start	lpstat ishga tushmadi ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key yoʻq
+msg_no_bluetooth_com_port_for	{mac} uchun Bluetooth COM porti yoʻq — printerni juftlang va ketma-ket portni yoqing
+msg_no_bluetooth_serial_device_for	{mac} uchun Bluetooth ketma-ket qurilmasi yoʻq — printerni Tizim sozlamalarida juftlang
+msg_no_printing_system_cups_add	chop etish tizimi (CUPS) yoʻq — oshxona printerini Sozlamalar → Printerlar boʻlimida host:9100 sifatida qoʻshing
+msg_pick_a_real_printer	haqiqiy printerni tanlang
+msg_pick_the_kitchen_printer_by	oshxona printerini nomi boʻyicha tanlang yoki Sozlamalar → Printerlar boʻlimida tarmoq manzilidan (host:9100) foydalaning
+msg_print_worker_failed_to_start	chop etish xizmati ishga tushmadi ({e})
+msg_print_worker_stopped_restart_the	chop etish xizmati toʻxtadi — ilovani qayta ishga tushiring, soʻng yana urinib koʻring
+msg_printing_is_not_supported_on	bu tizimda chop etish qoʻllab-quvvatlanmaydi
+msg_secret_blob_too_short	maxfiy maʼlumot juda qisqa
+msg_the_driver_of_did_not	«{name}» drayveri oʻz sozlamalarini bermadi
+msg_the_driver_of_did_not_2	«{name}» drayveri ochilmadi
+msg_the_driver_of_does_not	«{name}» drayveri qaysi qogʻoz tanlanganini aytmaydi
+msg_the_driver_of_does_not_2	{queue} drayveri qaysi qogʻoz tanlanganini aytmaydi
+msg_the_driver_of_lists_no	{queue} drayverida qogʻoz oʻlchamlari roʻyxati yoʻq
+msg_the_job_could_not_be	vazifani toʻxtatib boʻlmadi (Windows error {code})
+msg_the_job_s_size_could	vazifa hajmini oʻqib boʻlmadi (Windows error {code})
+msg_the_paper_is_chosen_in	qogʻoz tizimning chop etish oynasida tanlanadi
+msg_the_paper_sizes_of_could	{queue} qogʻoz oʻlchamlarini oʻqib boʻlmadi ({e})
+msg_the_slip_could_not_be	chekni chizib boʻlmadi
+msg_the_spooled_job_could_not	navbatdagi vazifani oʻqib boʻlmadi (Windows error {code}); hajmi {size}
+msg_thermal_bytes_need_network_bluetooth	termal baytlar uchun Tarmoq, Bluetooth, USB yoki nomli navbat kerak — Android chop etishi «OT hujjati» uchun
+msg_this_computer_has_no_default	bu kompyuterda standart printer yoʻq
+msg_this_computer_has_no_printing	bu kompyuterda chop etish tizimi (CUPS) yoʻq — uning oʻrniga chek ochildi
+msg_ws_closed	ws yopildi
+msg_ws_handshake_closed	ws ulanish kelishuvi yopildi
+msg_ws_handshake_too_large	ws ulanish kelishuvi juda katta
+msg_ws_send_failed	ws orqali yuborib boʻlmadi
+msg_ws_silent	ws jim
+msg_ws_upgrade_refused	ws ga oʻtish rad etildi: {why}
+msg_is_not_a_printer_address	{addr} printer manzili emas
+msg_for_kitchen_tickets_prefer_a	{detail} — oshxona cheklari uchun Sozlamalar → Printerlar boʻlimida tarmoq manzilini (host:9100) afzal koʻring
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} uchun CUPS raw navbati kerak yoki host:9100 dan foydalaning
+msg_set_your_price_then_add	{name} — narxingizni qoʻying, soʻng «Mahsulot qoʻshish»
+msg_did_not_take_the_whole	{what} butun chekni qabul qilmadi
+msg_empty_file	Fayl boʻsh
+msg_unknown_guest_list	Nomaʼlum mehmonlar roʻyxati «{other}»
+msg_party_not_found	Kontragent topilmadi
+msg_unknown_menu_template	Nomaʼlum menyu shabloni «{template_id}»
+msg_csv_must_be_utf_8	CSV UTF-8 matn boʻlishi kerak
+msg_unknown_bank_movement	Nomaʼlum bank harakati
+msg_branch_not_found	Filial topilmadi
+msg_only_owner_or_admin_can	Tarixni faqat Egasi yoki Maʼmur tozalay oladi
+msg_that_item_is_no_longer	Bu mahsulot endi «Mahsulotlar» boʻlimida yoʻq
+msg_private_code_must_be_digits	Shaxsiy kod {PRIVATE_CODE_LEN} ta raqamdan iborat boʻlishi kerak
+msg_private_code_must_be_digits_2	Shaxsiy kod faqat raqamlardan iborat boʻlishi kerak
+msg_unsupported_catalogue_index_schema_want	Katalog indeksining {n}-sxemasi qoʻllab-quvvatlanmaydi ({SCHEMA_V1} kerak)
+msg_unsupported_catalogue_manifest_schema_want	Katalog manifestining {n}-sxemasi qoʻllab-quvvatlanmaydi ({SCHEMA_V1} kerak)
+msg_catalogue_manifest_missing_id	Katalog manifestida id yoʻq
+msg_catalogue_manifest_missing_title	Katalog manifestida sarlavha yoʻq
+msg_template_id_required	Shablon id si kerak
+msg_unsafe_catalogue_path	Xavfli katalog yoʻli «{rel}»
+msg_download_state	yuklab olish holati: {e}
+msg_checksum_mismatch	Nazorat yigʻindisi mos kelmadi: {rel}
+msg_unsupported_items_index_schema_want	Mahsulotlar indeksining {n}-sxemasi qoʻllab-quvvatlanmaydi ({SCHEMA_V1} kerak)
+msg_shelf_packs_are_public_only	Javon paketlari faqat ommaviy boʻladi
+msg_stub_template	vaqtinchalik shablon: {e}
+msg_catalogue_manifest_missing_template	Katalog manifestida shablon yoʻq
+msg_template_checksum_mismatch	Shablon nazorat yigʻindisi mos kelmadi
+msg_no_template_json_in	{path} ichida template.json yoʻq
+msg_currency_scale_overflow	Valyuta aniqligi toʻlib ketdi
+msg_amount_overflow	Summa toʻlib ketdi
+msg_money_overflow	Pul qiymati toʻlib ketdi
+msg_bad_modifier_price_for	«{name}» uchun qoʻshimcha narxi notoʻgʻri
+msg_modifier_price_cannot_be_negative	Qoʻshimcha narxi manfiy boʻlishi mumkin emas
+msg_option_group_needs_a_name	Variantlar guruhiga nom kerak (masalan, Size*: Small=199 yoki Toppings+3: …)
+msg_bad_max_after_in_use	«{raw}» ichida + dan keyingi chegara notoʻgʻri — Toppings+3: shaklida yozing
+msg_add_on_max_is_at	Qoʻshimchalar chegarasi koʻpi bilan 20
+msg_bad_schedule_price_in	«{part}» ichidagi jadval narxi notoʻgʻri
+msg_schedule_price_cannot_be_negative	Jadval narxi manfiy boʻlishi mumkin emas
+msg_schedule_window_needs_a_time	Jadval oraligʻiga vaqt diapazoni kerak
+msg_schedule_needs_hh_mm_hh	«{part}» ichidagi jadval HH:MM-HH:MM shaklida boʻlishi kerak
+msg_time_range_needs_hh_mm	Vaqt diapazoni HH:MM-HH:MM shaklida boʻlishi kerak, kelgani: «{s}»
+msg_bad_time_want_hh_mm	Vaqt «{s}» notoʻgʻri (HH:MM kerak)
+msg_bad_day	Kun «{a}» notoʻgʻri
+msg_not_a_branch_snapshot	Filial surati emas: {e}
+msg_not_a_plain_http_s	oddiy http(s) manzil emas
+msg_a_development_build_talks_only	ishlab chiqish versiyasi faqat shu kompyuter yoki LAN bilan bogʻlanadi, {host} bilan emas
+msg_a_release_build_talks_to	reliz versiyasi asosiy serverga faqat https orqali bogʻlanadi
+msg_a_release_build_never_talks	reliz versiyasi hech qachon mahalliy yoki LAN manzilga ({host}) bogʻlanmaydi
+msg_type_a_range_like_d1	Oraliqni kiriting, masalan D1-D20
+msg_quantity_required	Miqdor kerak
+msg_quantity_must_be_a_number	Miqdor son boʻlishi kerak
+msg_amount_required	Summa kerak
+msg_invalid_amount	Summa notoʻgʻri
+msg_too_many_decimal_places	Kasr xonalari juda koʻp
+msg_invalid_percent	Foiz notoʻgʻri
+msg_percent_must_be_between_0	Foiz 0 dan 100 gacha boʻlishi kerak
+msg_this_template_is_for_not	Bu shablon {app} uchun, Khaynjo uchun emas
+msg_this_template_needs_a_newer	Bu shablonga yangiroq Khaynjo kerak — avval ilovani yangilang
+msg_windows_did_not_allow_it	Windows ruxsat bermadi (administrator soʻrovi rad etildi)
+msg_the_firewall_rule_was_not	Fayrvol qoidasi qoʻshilmadi — bu kompyuterning administrator hisobini boshqaradigan odamdan soʻrang
+msg_no_admin_prompt_on_this	Bu kompyuterda administrator soʻrovi yoʻq (pkexec: {e}) — uning fayrvolida TCP {DEFAULT_PORT} va UDP {DISCOVERY_PORT} ni oching
+msg_the_firewall_still_blocks_tcp	Fayrvol hali ham TCP {DEFAULT_PORT} ni toʻsmoqda — uni fayrvol sozlamalarida oching
+msg_could_not_free_port_for	Bu doʻkon uchun {DEFAULT_PORT} portini boʻshatib boʻlmadi — ilovani qayta ishga tushiring
+msg_shop_lan_is_starting_tap	Doʻkon LAN tarmogʻi ishga tushmoqda — «Qoʻshimcha kassalarga ruxsat» tugmasini yana bosing
+msg_port_is_busy_close_the	{DEFAULT_PORT} porti band — bu kompyuterdagi boshqa doʻkon ilovasini yoping, soʻng yana «Qoʻshimcha kassalarga ruxsat» ({e})
+msg_every_sent_dish_is_skipped	Yuborilgan barcha taomlar oʻtkazib yuborildi — qayta chop etiladiganlarida «Chop etishda» ni bosing
+msg_missing_kot_id_send_a	KOT id si yoʻq — avval KOT yuboring, soʻng qayta chop eting
+msg_kot_has_no_dishes_to	KOT {kot_no} da chop etiladigan taom yoʻq
+msg_not_allowed_to_reprint_kitchen	Oshxona chekini qayta chop etishga ruxsat yoʻq: {name}
+msg_no_cancelled_dishes_on_this	Bu buyurtmada bekor qilingan taom yoʻq
+msg_not_allowed_to_print_kitchen	Oshxona chekini chop etishga ruxsat yoʻq: {name}
+msg_connection_closed_before_the_request	soʻrov tugashidan oldin ulanish yopildi
+msg_customer_not_found_pick_an	Mijoz topilmadi — mavjud kontragentni tanlang
+msg_customer_required	Mijoz kerak
+msg_bad_pay_method	toʻlov usuli notoʻgʻri
+msg_table_not_found_2	stol topilmadi
+msg_needs_a_customer	{what} uchun mijoz kerak
+msg_multi_tender_sale_must_use	Bir necha usulda toʻlangan savdo boʻlingan toʻlov usulidan foydalanishi kerak
+msg_amount_does_not_fit_in	{value} summasi 64-bitli butun songa sigʻmaydi (toʻlib ketish)
+msg_expected_a_whole_number_got	Butun son kutilgan edi, kelgani: {value}
+msg_could_not_build_bill_image	hisob rasmini yaratib boʻlmadi
+msg_these_books_were_written_by	Bu kitoblarni yangiroq Khaynjo yozgan ({from}-sxema). Ochish uchun oʻsha versiyani oʻrnating — bu versiya faqat {SCHEMA_VERSION}-sxema va undan eskisini ochadi. Fayllaringiz oʻzgartirilmadi.
+msg_could_not_check_the_books	Kitoblarni tekshirib boʻlmadi: {e}
+msg_these_books_are_damaged_restore	Bu kitoblar shikastlangan ({check}). «Sozlamalar → Zaxira nusxa» dan zaxira nusxani tiklang (yoki yaxshi .sqlite3 faylini backups jildiga nusxalang). Fayl yangilanmadi.
+msg_owner_pin_is_already_set	Egasi PIN i allaqachon oʻrnatilgan
+msg_pin_must_be_4_12	PIN 4–12 ta raqamdan iborat boʻlishi kerak
+msg_owner_account_missing	Egasi hisobi yoʻq
+msg_no_pin_reset_is_pending	Kutilayotgan PIN tiklash yoʻq
+msg_choose_a_pin_other_than	0000 dan boshqa PIN tanlang
+msg_pairing_code_missing	ulash kodi yoʻq
+msg_server_address_required	Server manzili kerak
+msg_server_id_missing	server id si yoʻq
+msg_opening_credit_is_only_during	Boshlangʻich qarz faqat sozlash paytida kiritiladi
+msg_only_the_owner_can_seed	Boshlangʻich qarzni faqat Egasi kirita oladi
+msg_opening_balance_must_be_0	Boshlangʻich qoldiq > 0 boʻlishi kerak
+msg_table_name_required	Stol nomi kerak
+msg_a_table_named_already_exists	{name} nomli stol allaqachon bor
+msg_this_table_has_an_open	Bu stolda ochiq buyurtma bor — avval hisobini yoping, koʻchiring yoki stolni boʻshating
+msg_product_not_found	Mahsulot topilmadi
+msg_no_printer_for_that_place	Bu joy uchun printer yoʻq — doʻkonning asosiy qurilmasida printer biriktiring
+msg_kitchen_no_station_does_not	Oshxona (sexsiz) chop etmaydi
+msg_enter_at_least_one_payment	Kamida bitta toʻlov summasini kiriting
+msg_do_not_nest_mixed_pay	Aralash toʻlov ichiga aralash toʻlov qoʻymang
+msg_use_cash_upi_card_and	«Naqd», UPI, «Karta» va/yoki «Kredit» dan foydalaning
+msg_each_tender_can_appear_only	Har bir toʻlov usuli faqat bir marta boʻlishi mumkin
+msg_pick_a_customer_for_the	«Kredit» qismi uchun mijozni tanlang
+msg_payment_parts_must_equal_bill	Toʻlov qismlari ({sum}) hisobga ({charged}) teng boʻlishi kerak
+msg_a_0_bill_needs_one	₹0 lik hisobga ₹0 lik bitta toʻlov usuli kerak
+msg_each_payment_amount_must_be	Har bir toʻlov summasi > 0 boʻlishi kerak
+msg_expense_must_be_0	Xarajat > 0 boʻlishi kerak
+msg_not_allowed_to_log_expenses	Xarajat yozishga ruxsat yoʻq
+msg_say_how_the_expense_was	Xarajat qanday toʻlanganini koʻrsating
+msg_payment_parts_must_equal_the	Toʻlov qismlari ({sum}) xarajatga ({amount_paise}) teng boʻlishi kerak
+msg_each_part_must_be_0	Har bir qism > 0 boʻlishi va naqd, bank, UPI/rail yoki karta bilan toʻlanishi kerak
+msg_amount_must_be_0	Summa > 0 boʻlishi kerak
+msg_not_allowed_to_post_bank	Bank harakatlarini yozishga ruxsat yoʻq
+msg_bank_movement_not_found	Bank harakati topilmadi
+msg_unknown_language	Nomaʼlum til
+msg_unknown_country_code	Nomaʼlum mamlakat kodi «{code}»
+msg_tax_rate_name_required	Soliq stavkasi nomi kerak
+msg_tax_rate_must_be_between	Soliq stavkasi 0% dan 100% gacha boʻlishi kerak
+msg_tax_rate_not_found	Soliq stavkasi topilmadi
+msg_no_tax_rate_named_type	«{typed}» nomli soliq stavkasi yoʻq — nom yoki foiz kiriting
+msg_tax_must_be_between_0	Soliq % 0 dan 100 gacha boʻlishi kerak
+msg_only_the_owner_can_change	Qoʻshimcha kassalarni faqat Egasi oʻzgartira oladi
+msg_only_the_owner_can_change_2	Nol qiymatli savdolarni faqat Egasi oʻzgartira oladi
+msg_period_must_be_1_90	Davr 1–90 kun boʻlishi kerak
+msg_show_between_1_and_100	1 dan 100 gacha mahsulot koʻrsating
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png yoki webp dan foydalaning (WebP sifatida saqlanadi)
+msg_business_name_required	Biznes nomi kerak
+msg_active_branch_missing	Faol filial yoʻq
+msg_branch_name_required	Filial nomi kerak
+msg_branch_name_already_used	Bu filial nomi allaqachon band
+msg_category_not_found	Kategoriya topilmadi
+msg_category_name_required	Kategoriya nomi kerak
+msg_station_name_required	Sex nomi kerak
+msg_a_kitchen_station_named_already	{name} nomli oshxona sexi allaqachon bor
+msg_station_required	Sex kerak
+msg_stock_change_must_not_be	Zaxira oʻzgarishi nol boʻlmasligi kerak
+msg_not_enough_stock_for_on	{item} zaxirasi yetarli emas: {on_hand} bor
+msg_purchase_needs_at_least_one	Xaridda kamida bitta mahsulot boʻlishi kerak
+msg_on_account_purchase_needs_a	Qarzga xarid uchun yetkazib beruvchi kontragent kerak
+msg_supplier_party_not_found	Yetkazib beruvchi kontragent topilmadi
+msg_purchase_quantity_must_be_0	Xarid miqdori > 0 boʻlishi kerak
+msg_unit_cost_cannot_be_negative	Birlik tannarxi manfiy boʻlishi mumkin emas
+msg_product_not_found_2	Mahsulot topilmadi: {product_id}
+msg_type_delete_cloud_to_wipe	Bulutdagi zaxira nusxani ham oʻchirish uchun DELETE CLOUD deb yozing
+msg_snapshot_has_no_branch_id	Suratda filial id si yoʻq
+msg_that_snapshot_is_from_this	Bu surat shu qurilmaning oʻz filialidan
+msg_type_the_variants_e_g	Variantlarni kiriting, masalan Half=120, Full=200
+msg_note_text_required	Izoh matni kerak
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png yoki webp dan foydalaning
+msg_use_pdf_or_txt	pdf yoki txt dan foydalaning
+msg_unknown_attachment_entity	Nomaʼlum ilova obyekti
+msg_no_file_on_this_attachment	Bu ilovada fayl yoʻq
+msg_credit_limit_exceeded_outstanding_limit	Kredit limiti oshdi: qarz {owed} / limit {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} zaxirasi yetarli emas: {on_hand} bor, hisobda {qty}
+msg_voucher_balance_changed_clear_redeem	Vaucher qoldigʻi oʻzgardi — yechishni tozalab, qayta urinib koʻring
+msg_split_parts_must_equal_bill	Boʻlingan qismlar ({sum}) hisobga ({total_paise}) teng boʻlishi kerak
+msg_amend_reason_required	Tuzatish sababi kerak
+msg_only_completed_sales_can_be	Faqat yakunlangan savdolarni tuzatish mumkin
+msg_sale_not_found_or_not	Savdo topilmadi yoki uni tuzatib boʻlmaydi
+msg_not_allowed_to_void	Bekor qilishga ruxsat yoʻq
+msg_void_reason_required	Bekor qilish sababi kerak
+msg_sale_not_found_or_already	Savdo topilmadi yoki allaqachon bekor qilingan
+msg_not_allowed_to_undo	Qaytarishga ruxsat yoʻq
+msg_sale_already_voided	Savdo allaqachon bekor qilingan
+msg_too_late_to_undo_void	Qaytarish uchun kech — savdoni «Kunlik daftar» dan bekor qiling
+msg_only_the_seller_can_undo	Bu savdoni faqat sotuvchi qaytara oladi
+msg_not_allowed_to_refund	Pulni qaytarishga ruxsat yoʻq
+msg_refund_reason_required	Pulni qaytarish sababi kerak
+msg_sale_not_found_or_not_2	Savdo topilmadi yoki pulini qaytarib boʻlmaydi
+msg_only_the_owner_can_forget	Ulangan qurilmani faqat Egasi unuta oladi
+msg_only_the_owner_can_change_3	Ulash kodini faqat Egasi oʻzgartira oladi
+msg_the_two_pins_do_not	Ikki PIN mos emas
+msg_emergency_pin_must_be_4	Favqulodda PIN 4–12 ta raqamdan iborat boʻlishi kerak
+msg_choose_a_pin_that_is	Hech kimning qulf ochish PIN iga (jumladan sizniki) mos kelmaydigan PIN tanlang
+msg_choose_a_pin_that_is_2	Hech kimning kirish paroliga mos kelmaydigan PIN tanlang
+msg_emergency_server_login_needs_a	Favqulodda server kirishi uchun foydalanuvchi nomi yoki email kerak
+msg_the_two_passwords_do_not	Ikki parol mos emas
+msg_emergency_server_password_must_be	Favqulodda server paroli kamida 6 ta belgidan iborat boʻlishi kerak
+msg_choose_a_password_that_is	Hech kimning kirish paroliga mos kelmaydigan parol tanlang
+msg_choose_a_password_that_is_2	Hech kimning qulf ochish PIN iga mos kelmaydigan parol tanlang
+msg_choose_a_username_that_is	Hech bir xodimning login nomiga mos kelmaydigan foydalanuvchi nomini tanlang
+msg_choose_a_username_that_is_2	Oddiy bulut emailingizdan farqli foydalanuvchi nomini tanlang
+msg_pick_staff_not_owner_for	Bu qulf ochish usuli uchun Egasini emas, Xodimlarni tanlang
+msg_owner_admin_or_manager_pin	Buni tasdiqlash uchun Egasi, Maʼmur yoki Menejer PIN i kerak
+msg_that_pin_is_not_an	Bu PIN Egasi, Maʼmur yoki Menejer PIN i emas
+msg_could_not_allocate_a_free	Boʻsh foydalanuvchi nomini ajratib boʻlmadi
+msg_staff_name_required	Xodim ismi kerak
+msg_username_required	Foydalanuvchi nomi kerak
+msg_username_is_already_used_pick	«{login_id}» foydalanuvchi nomi band — boshqasini tanlang
+msg_not_allowed_to_manage_team	Jamoani boshqarishga ruxsat yoʻq
+msg_cannot_create_or_assign_owner	Egasini bu yoʻl bilan yaratib yoki tayinlab boʻlmaydi
+msg_cannot_give_a_job_above	Oʻzingiznikidan yuqori lavozim berib boʻlmaydi
+msg_cannot_grant_screens_you_do	Oʻzingizda yoʻq ekranlarni berib boʻlmaydi
+msg_cannot_grant_rights_you_do	Oʻzingizda yoʻq huquqlarni berib boʻlmaydi
+msg_cannot_change_owner_this_way	Egasini bu yoʻl bilan oʻzgartirib boʻlmaydi
+msg_only_the_owner_can_change_4	Sizdan yuqori lavozimdagi odamni faqat Egasi oʻzgartira oladi
+msg_staff_not_found	Xodim topilmadi
+msg_cannot_change_owner_permissions_this	Egasi ruxsatlarini bu yoʻl bilan oʻzgartirib boʻlmaydi
+msg_staff_not_found_or_is	Xodim topilmadi yoki u Egasi
+msg_cannot_change_owner_login_this	Egasi loginini bu yoʻl bilan oʻzgartirib boʻlmaydi
+msg_password_must_be_at_least	Parol kamida 4 ta belgidan iborat boʻlishi kerak
+msg_only_the_user_can_change	Parolni faqat foydalanuvchining oʻzi oʻzgartira oladi
+msg_only_you_can_change_your	PIN ingizni faqat oʻzingiz oʻzgartira olasiz
+msg_only_they_can_change_their	PIN ini faqat uning oʻzi oʻzgartira oladi
+msg_cannot_deactivate_yourself	Oʻzingizni oʻchirib qoʻya olmaysiz
+msg_table_is_already_in_use	Stol allaqachon band
+msg_table_is_not_running	Stol band emas
+msg_this_table_has_an_open_2	Bu stolda ochiq hisob bor — avval toʻlovni yozing, soʻng stol boʻshaydi
+msg_not_allowed_for_kitchen	Oshxona uchun ruxsat yoʻq
+msg_ticket_already_finished	Chek allaqachon tayyor
+msg_only_a_finished_ticket_can	Faqat tayyor chekni qaytarib chaqirish mumkin
+msg_that_ticket_is_too_old	Bu chek qaytarib chaqirish uchun juda eski
+msg_cannot_recall_this_ticket	Bu chekni qaytarib chaqirib boʻlmaydi
+msg_scheme_name_required	Dastur nomi kerak
+msg_party_name_required	Kontragent nomi kerak
+msg_has_a_debtor_advance_balance	{name} da debitor/avans qoldigʻi bor — oʻchirishdan oldin uni yoping yoki hisobdan chiqaring
+msg_has_a_creditor_ap_balance	{name} da kreditor (AP) qoldigʻi bor — oʻchirishdan oldin uni toʻlang yoki hisobdan chiqaring
+msg_not_allowed_to_collect_credit	Qarzni undirishga ruxsat yoʻq
+msg_use_cash_upi_rail_or	«Naqd», UPI/rail yoki «Karta» dan foydalaning
+msg_only_owner_manager_can_write	Qarzni faqat Egasi/Menejer hisobdan chiqara oladi
+msg_nothing_to_write_off_balance	Hisobdan chiqarish uchun hech narsa yoʻq — qoldiq allaqachon nol
+msg_write_off_needs_a_reason	Hisobdan chiqarish uchun sabab kerak
+msg_nothing_payable_for_this_party	Bu kontragentga toʻlanadigan narsa yoʻq
+msg_only_owner_manager_can_write_2	Toʻlanadigan qarzlarni faqat Egasi/Menejer hisobdan chiqara oladi
+msg_nothing_to_write_off	Hisobdan chiqarish uchun hech narsa yoʻq
+msg_only_the_owner_can_change_5	Tanlash roʻyxatlarida qaysi birliklar chiqishini faqat Egasi oʻzgartira oladi
+msg_unknown_unit	Nomaʼlum birlik «{code}»
+msg_unit_code_and_name_required	Birlik kodi va nomi kerak
+msg_is_a_currency_not_a	«{code}» — valyuta, oʻlchov birligi emas — pul hech qachon ogʻirlik yoki uzunlik kabi aylantirilmaydi
+msg_need_two_different_unit_codes	Ikki xil birlik kodi kerak
+msg_conversion_factor_must_be_0	Aylantirish koeffitsiyenti > 0 boʻlishi kerak
+msg_unit_does_not_exist_add	«{code}» birligi mavjud emas — avval birlikni qoʻshing
+msg_is_a_standard_unit_its	«{from_code}» — standart birlik — uning aylantirishlari qatʼiy va avtomatik. Oʻrniga boshqa birlikni belgilang (masalan, 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ni {to_code} ({b}) bilan bogʻlab boʻlmaydi — oʻlchov turlari har xil
+msg_that_would_make_a_loop	Bu halqa hosil qiladi — «{to_code}» allaqachon «{from_code}» ga qaytadi
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) ni {to_code} ({to_family}) ga aylantirib boʻlmaydi — oʻlchov turlari har xil
+msg_converted_quantity_is_too_large	Aylantirilgan miqdor juda katta
+msg_could_not_write_the_backup	Zaxira nusxani {path} ga yozib boʻlmadi: {e}
+msg_could_not_copy_the_backup	Zaxira nusxani {path} ga nusxalab boʻlmadi: {e}
+msg_no_backup_at	{path} da zaxira nusxa yoʻq
+msg_could_not_restore_the_books	Tiklab boʻlmadi — kitoblar band edi; qayta urinib koʻring
+msg_not_enough_stock_for_on_3	{name} zaxirasi yetarli emas: {on_hand} bor, tuzatish uchun {qty} kerak
+msg_is_damaged_pick_another_backup	{file} shikastlangan ({check}) — boshqa zaxira nusxani tanlang
+msg_is_another_app_s_backup	{file} boshqa ilovaning zaxira nusxasi, bu kitoblarniki emas
+msg_was_made_by_a_newer	{file} yangiroq Khaynjo tomonidan yaratilgan ({n}-sxema); bu versiya {SCHEMA_VERSION}-sxemagacha ochadi
+msg_bad_counter_draft	Kassa qoralamasi notoʻgʻri: {e}
+msg_no_open_counter_draft_with	Bu id bilan ochiq kassa qoralamasi yoʻq
+msg_nothing_to_park_add_items	Kechiktirishga hech narsa yoʻq — savatga mahsulot qoʻshing
+msg_that_counter_draft_is_no	Bu kassa qoralamasi endi ochiq emas
+msg_waitlist_entry_not_found_or	Navbat yozuvi topilmadi yoki mehmon allaqachon oʻtqazilgan
+msg_waitlist_entry_not_found	Navbat yozuvi topilmadi
+msg_only_unsent_lines_can_change	Faqat yuborilmagan qatorlarning oshxonasini oʻzgartirish mumkin
+msg_no_open_order_on_that	Bu stolda ochiq buyurtma yoʻq
+msg_no_open_bill	Ochiq hisob yoʻq
+msg_need_at_least_as_many	Teng boʻlish uchun mahsulotlar kamida mehmonlar soncha boʻlishi kerak
+msg_assign_seat_numbers_on_at	Avval kamida ikki guruh mahsulotga oʻrindiq raqamini bering
+msg_no_items_in_that_category	Bu kategoriyada mahsulot yoʻq
+msg_price_cannot_be_negative	Narx manfiy boʻlishi mumkin emas
+msg_give_a_percent_or_a	Foiz yoki aniq summa kiriting
+msg_top_up_must_be_positive	Toʻldirish summasi musbat boʻlishi kerak
+msg_spend_must_be_positive	Sarf summasi musbat boʻlishi kerak
+msg_wallet_has_only	Hamyonda faqat {amount} bor
+msg_voucher_code_required	Vaucher kodi kerak
+msg_voucher_amount_must_be_positive	Vaucher summasi musbat boʻlishi kerak
+msg_voucher_not_found	Vaucher topilmadi
+msg_wrong_pin	Notoʻgʻri PIN
+msg_is_already_clocked_in	{name} allaqachon ishga kelganini qayd etgan
+msg_is_not_clocked_in	{name} ishga kelganini qayd etmagan
+msg_add_at_least_one_line	Kamida bitta qator qoʻshing
+msg_purchase_order_not_found	Xarid buyurtmasi topilmadi
+msg_po_already_received_or_cancelled	Xarid buyurtmasi allaqachon qabul qilingan yoki bekor qilingan
+msg_unknown_product	Nomaʼlum mahsulot {pid}
+msg_no_lines_to_transfer	Koʻchirish uchun qator yoʻq
+msg_bad_transfer_file	Koʻchirish fayli notoʻgʻri: {e}
+msg_bad_aggregator_file	Agregator fayli notoʻgʻri: {e}
+msg_at_most_dishes_at_a	Bir martada koʻpi bilan {GUEST_ORDER_MAX_ITEMS} ta taom
+msg_no_owner_on_books	Kitoblarda Egasi yoʻq
+msg_that_dish_is_not_on	Bu taom mehmonlar menyusida yoʻq — hech narsa qoʻshilmadi
+msg_type_a_message_first	Avval xabar yozing
+msg_channel_must_be_sms_or	Kanal sms yoki whatsapp boʻlishi kerak
+msg_is_not_a_quantity	«{value}» miqdor emas
+msg_must_be_more_than_0	«{value}» 0 dan katta boʻlishi kerak
+msg_write_as_item_quantity_e	«{part}» ni Mahsulot=miqdor shaklida yozing, masalan Rice=0.2
+msg_reorder_level_can_t_be	Qayta buyurtma darajasi manfiy boʻlishi mumkin emas
+msg_missing_kot_id	KOT id si yoʻq
+msg_unknown_kot	Nomaʼlum KOT: {id}
+msg_use_numbers_like_1_to	Raqamlardan foydalaning, masalan 1 dan 20 gacha
+msg_add_at_most_200_tables	Bir martada koʻpi bilan 200 ta stol qoʻshing
+msg_stock_move_missing_id	stock.move da id yoʻq
+msg_stock_ran_out_while_charging	{product_id} uchun toʻlov olinayotganda zaxira tugadi
+msg_read	{path} ni oʻqib boʻlmadi: {e}
+msg_write	{path} ga yozib boʻlmadi: {e}
+msg_only_the_owner_can_export	Doʻkonni shablon sifatida faqat Egasi eksport qila oladi
+msg_is_not_empty	{path} boʻsh emas
+msg_scheme_names_an_item_that	{scheme} dasturida endi menyuda boʻlmagan mahsulot bor
+msg_no_usable_template_json_in	{path} ichida yaroqli template.json yoʻq: {e}
+msg_tax_rate_must_be_between_2	{name} soliq stavkasi: 0% dan 100% gacha boʻlishi kerak
+msg_recipe_names_not_in_this	{dish}: retseptda {item} bor — bu shablonda yoʻq
+msg_scheme_no_item_named	{scheme} dasturi: {name} nomli mahsulot yoʻq
+msg_shop_logo	Doʻkon logotipi: {e}
+msg_unknown_staff_role	Nomaʼlum xodim roli «{role}»
+msg_unknown_kot_slip_in_shop	shop_defaults.json ichida nomaʼlum kot_slip «{other}»
+msg_write_thumb	Eskizni yozib boʻlmadi: {e}
+msg_type_the_amount_first	Avval summani kiriting
+msg_only_one_way_can_be	Faqat bitta usul boʻsh qolishi mumkin (u qolgan summani oladi)
+msg_each_way_needs_an_amount	Har bir usulga noldan katta summa kerak
+msg_the_other_ways_already_cover	Boshqa usullar summani allaqachon qoplaydi — boʻsh usulni olib tashlang
+msg_the_ways_add_up_to	Usullar yigʻindisi {:.2}, {:.2} emas
 msg_no_table_named	«{name}» nomli stol yoʻq
 msg_cancelled_no_slip	{item} bekor qilindi — Oshxona ekranida; KOT avto chop etish oʻchiq, shuning uchun bekor varaq yoʻq
 msg_cancelled_slip	{item} bekor qilindi — oshxona bekor varaq oladi
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	buyurtma endi «Hisob» holatida; yana chop etilsa, qayt
 msg_no_bill_printer	Hisob chop etilmadi — hisob printeri yoʻq. Sozlamalar → Hisob va KOT formati → Hisob → Hisob printerlari
 dc_bills	{n} ta hisob
 dc_one_bill	1 ta hisob
+rp_today_by_close	Bugun (kunni yopish boʻyicha)
+rp_today_by_midnight	Bugun (yarim tungacha)
+rp_outstanding_pack	Qarzdorlik / debet–kredit
+rp_debit_credit	Debet / kredit (kontragentlar)
+rp_party_aging	Kontragentlar qarzi (muddat boʻyicha)
+rp_whom_we_owe	Kimga qarzdormiz (kreditorlik)
+rp_party_net	Kontragentlarning sof holati
+rp_balance_sheet_title	{venue} — balans (operatsion)
+rp_assets	Aktivlar
+rp_liabilities	Majburiyatlar
+rp_recent_bank	Soʻnggi bank / kassa daftari
+rp_period_books	Davr daftari {from} → {to}
+rp_dr_row	Dt {party} · {amount}
+rp_cr_row	Kt {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} kun · joriy
+rp_aging_due	{party} · {amount} · {n} kun · muddati keldi
+rp_aging_overdue	{party} · {amount} · {n} kun · muddati oʻtgan
+rp_aging_advance	{party} · {amount} · avans
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} kun · joriy
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} kun · muddati keldi
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} kun · muddati oʻtgan
+rp_net_they_owe	{party} · Debitorlik {ar} · Kreditorlik {ap} · sof {net} (ular bizga qarzdor)
+rp_net_we_owe	{party} · Debitorlik {ar} · Kreditorlik {ap} · sof {net} (biz ularga qarzdormiz)
+rp_net_squared	{party} · Debitorlik {ar} · Kreditorlik {ap} · sof {net} (teng)
+rp_as_of	{date} holatiga
+rp_no_balances	Qoldiq yoʻq.
+rp_no_open_balances	Ochiq qoldiq yoʻq.
+rp_no_open_payables	Ochiq kreditorlik yoʻq.
+rp_no_ar_ap	Debitorlik/kreditorlik qoldigʻi yoʻq.
+rp_no_bank_posts	Hali bank yozuvlari yoʻq.
+rp_move_till_to_bank	{day} Kassa → bank {amount}
+rp_move_bank_to_till	{day} Bank → kassa {amount}
+rp_move_bank_in	{day} Bankka kirim {amount}
+rp_move_bank_out	{day} Bankdan chiqim {amount}
+rp_bills	Cheklar
+rp_items_sold	Sotilgan mahsulotlar
+rp_revenue	Tushum
+rp_cogs	Tannarx
+rp_gross	Yalpi (tushum − tannarx)
+rp_net_after_expenses	Sof (yalpi − xarajatlar)
+rp_bank_balance_now	Hozirgi bank qoldigʻi
+rp_they_owe_us	Ular bizga qarzdor (debet / debitorlik)
+rp_we_owe_them	Biz ularga qarzdormiz (kredit / kreditorlik)
+rp_total_debit	Jami debet (debitorlik)
+rp_total_credit	Jami kredit (kreditorlik)
+rp_age_0_7	0–7 kun
+rp_age_8_30	8–30 kun
+rp_age_31	31+ kun
+rp_advances_held	Olingan avanslar
+rp_total_we_owe	Jami qarzimiz
+rp_cash_in_hand	Qoʻldagi naqd (kassa)
+rp_debtors	Debitorlar (ular bizga qarzdor)
+rp_total_assets	Jami aktivlar
+rp_creditors	Kreditorlar (biz ularga qarzdormiz)
+rp_total_liabilities	Jami majburiyatlar
+rp_net_position	Sof holat (aktivlar − majburiyatlar)

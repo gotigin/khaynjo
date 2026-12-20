@@ -1447,6 +1447,545 @@ msg_table_order_changed	Mae archeb y bwrdd hwn wedi newid — gwiriwch hi, yna �
 msg_cloud_delete_pending	Nid yw copi wrth gefn y cwmwl wedi'i ddileu eto ({why}). Mae cysoni â'r cwmwl yn aros i ffwrdd nes iddo gael ei ddileu; mae Khaynjo yn dal i geisio.
 msg_cloud_sign_in_ended	Mae eich mewngofnod i gwmwl Khaynjo wedi dod i ben, felly nid yw'r siop hon yn gwneud copi wrth gefn. Mewngofnodwch eto: Gosodiadau → cyfrif Khaynjo.
 msg_cloud_changes_held	Doedd dim modd gwneud copi wrth gefn o {n} newid: mae cwmwl Khaynjo wedi'u rhoi o'r neilltu. Maen nhw'n aros ar y ddyfais hon; mae newidiadau mwy newydd yn cael copi wrth gefn fel arfer.
+msg_cloud_no_plan	Does gan y siop hon ddim cynllun cwmwl byw — does dim byd yn cael copi wrth gefn yn y cwmwl. Mae'r til yn gweithio fel o'r blaen.
+msg_cloud_plan_ended	Mae cynllun cwmwl y siop hon wedi dod i ben — does dim byd yn cael copi wrth gefn yn y cwmwl. Mae'r til yn gweithio fel o'r blaen.
+msg_cloud_support_only	Cymorth yn unig yw cynllun y siop hon — dydy copi wrth gefn yn y cwmwl ddim yn rhan ohono.
+msg_cloud_retrieve_only	Mae cynllun cwmwl y siop hon wedi dod i ben. Mae modd nôl ei chopi yn y cwmwl o hyd; dydy newidiadau newydd ddim yn cael copi wrth gefn.
+msg_cloud_caught_up	Yn gyfredol â'r cwmwl.
+msg_cloud_sync_in_progress	Wrthi'n cysoni…
+msg_cloud_paused_after_wipe	Cysoni wedi'i oedi ar ôl dileu — “Adfer” neu “Dechrau o'r newydd” yn “Copi wrth gefn”.
+msg_cloud_not_backed_up	{n} newid heb gopi wrth gefn eto.
+msg_cloud_waiting_to_apply	{n} newid o'r cwmwl yn aros i'w rhoi ar waith.
+msg_cloud_unsent_and_waiting	{unsent} heb eu hanfon yn lleol, {n} yn aros i'w rhoi ar waith o'r cwmwl.
+msg_cloud_sync_sent_received	Cysoni â'r cwmwl: anfonwyd {n} · derbyniwyd {total} · {state}
+msg_cloud_plan_live_size	Cwmwl byw · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Cwmwl byw
+msg_cloud_plan_paid_until	Cynllun cwmwl y siop hon: {plan}, wedi'i dalu tan {date}.
+msg_cloud_plan_open_ended	Cynllun cwmwl y siop hon: {plan}.
+msg_cloud_plan_in_grace	Daeth cynllun cwmwl y siop hon i ben ar {date}. Mae'n dal i wneud copi wrth gefn am ychydig; adnewyddwch ef o “Siop y cwmwl”.
+msg_did_not_finish_a_page	Ni orffennodd “{name}” dudalen
+msg_did_not_finish_the_job	Ni orffennodd “{name}” y gwaith
+msg_did_not_start_a_page	Ni ddechreuodd “{name}” dudalen
+msg_did_not_take_the_job	Ni dderbyniodd “{name}” y gwaith
+msg_did_not_take_the_page	Ni dderbyniodd “{name}” y dudalen
+msg_took_none_of_the_job	Ni dderbyniodd “{printer}” ddim o'r gwaith
+msg_amount_cannot_be_negative	Ni all y swm fod yn negyddol
+msg_android_printmanager_refused_the_image	Gwrthododd Android PrintManager y gwaith delwedd
+msg_android_printmanager_refused_the_job	Gwrthododd Android PrintManager y gwaith
+msg_android_has_no_system_printer	Nid oes gan Android yrwyr argraffu system ar gyfer tocynnau cegin — defnyddiwch gyfeiriad rhwydwaith (host:9100) yn Gosodiadau → Argraffwyr
+msg_android_print_service_is_only	Dim ond ar Android y mae gwasanaeth argraffu Android
+msg_app_template_is_not_offered	Nid yw templed yr ap ar gael nawr
+msg_area_order_saved	Trefn yr ardaloedd wedi'i chadw
+msg_at_most_custom_bill_lines	Uchafswm o {n} llinell bil bersonol
+msg_at_most_custom_kot_lines	Uchafswm o {n} llinell KOT bersonol
+msg_backup_created	Copi wrth gefn wedi'i greu
+msg_bluetooth_address_must_be_six	Rhaid i gyfeiriad Bluetooth fod yn chwe beit (cafwyd {s}) — defnyddiwch bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Nid yw argraffu Bluetooth yn cael ei gefnogi ar y system hon
+msg_bluetooth_write_failed_for_pair	Methodd ysgrifennu Bluetooth ar gyfer {mac} — parwch yr argraffydd, ac os yw Android yn gofyn am ganiatáu “Dyfeisiau cyfagos”, caniatewch hynny ac argraffu eto
+msg_book_selected_add_opening_items	Llyfr wedi'i ddewis — ychwanegwch eitemau / credyd agoriadol isod, yna “Wedi gorffen — agor llyfrau”
+msg_booking_not_found	Heb ddod o hyd i'r archeb
+msg_busy	Prysur
+msg_cancelled	Wedi'i ganslo
+msg_cannot_change_owner_setup_this	Ni ellir newid gosodiad y Perchennog fel hyn
+msg_category_set_to_add_or	Categori wedi'i osod i {category} — ychwanegwch neu cadwch yr eitem i'w ffeilio yno
+msg_checking_whatsapp	Yn gwirio WhatsApp…
+msg_could_not_read_that_backup	Methu darllen y copi wrth gefn hwnnw
+msg_could_not_read_that_photo	Methu darllen y llun hwnnw
+msg_could_not_read_the_category	Methu darllen llun y categori: {e}
+msg_could_not_read_the_file	Methu darllen y ffeil: {e}
+msg_could_not_read_the_icon	Methu darllen yr eicon: {e}
+msg_could_not_read_the_photo	Methu darllen y llun: {e}
+msg_could_not_read_the_picture	Methu darllen y ddelwedd: {e}
+msg_could_not_remove_they_are	Methu tynnu {removed_name} — maen nhw'n dal ar y tîm
+msg_could_not_start_the_copy	Methu dechrau'r copi
+msg_count_the_drawer_and_type	Cyfrwch y drôr a theipiwch yr arian parod
+msg_counted_cash_cannot_be_negative	Ni all yr arian a gyfrifwyd fod yn negyddol
+msg_creating_backup	Yn creu copi wrth gefn…
+msg_currency	Arian cyfred: {code}
+msg_customer_has_no_phone_number	Nid oes gan y cwsmer rif ffôn
+msg_customer_has_not_consented_to	Nid yw'r cwsmer wedi cydsynio i negeseuon WhatsApp
+msg_days_must_be_a_number	Rhaid i'r dyddiau fod yn rhif (1–90)
+msg_decode_image	Datgodio delwedd: {e}
+msg_deleting_cloud_backup	Yn dileu'r copi wrth gefn yn y cwmwl…
+msg_device_gone	Mae'r ddyfais wedi mynd
+msg_diagnostics_level	Lefel diagnosteg: {level}
+msg_diagnostics_not_ready	Nid yw'r diagnosteg yn barod
+msg_downloaded_shelf_is_empty	Mae'r silff lawrlwythiadau'n wag
+msg_encode_webp	Amgodio WebP: {e}
+msg_enter_seconds_as_a_number	Rhowch yr eiliadau fel rhif (3–60)
+msg_factor_must_be_a_number	Rhaid i'r ffactor fod yn rhif > 0
+msg_finish_owner_pin_setup_before	Gorffennwch osod PIN y Perchennog cyn ychwanegu staff
+msg_gateway_address_or_token_is	Mae cyfeiriad neu docyn y porth yn wag
+msg_guest_name_required	Mae angen enw'r gwestai
+msg_guests_can_t_be_negative	Ni all nifer y gwesteion fod yn negyddol
+msg_guests_must_be_a_whole	Rhaid i nifer y gwesteion fod yn rhif cyfan
+msg_icon_selected_tap_save_brand	Eicon wedi'i ddewis — tapiwch “Cadw brand”
+msg_importing_the_menu_template_on	Yn mewnforio templed y fwydlen ar ddyfais y siop…
+msg_items_must_be_a_number	Rhaid i'r eitemau fod yn rhif (1–100)
+msg_local_wipe_done_cloud_delete	Clirio lleol wedi'i wneud; mae dileu yn y cwmwl angen sesiwn wedi mewngofnodi
+msg_login_saved_for	Mewngofnod wedi'i gadw ar gyfer {who}
+msg_making_backup_copy	Yn gwneud copi wrth gefn…
+msg_menu_photos_ready	Lluniau'r fwydlen yn barod ({n})
+msg_missing_backups_import_branch_snapshot	Ar goll: backups/import_branch_snapshot.json
+msg_missing_product	Cynnyrch ar goll
+msg_name_required	Mae angen enw
+msg_new_pairing_code_devices_already	Cod paru newydd {code} — mae dyfeisiau sydd eisoes wedi paru yn dal i weithio
+msg_new_party_form_cleared	Parti newydd — ffurflen wedi'i chlirio
+msg_no_autostart_folder_on_this	Dim ffolder cychwyn awtomatig ar y system hon
+msg_no_books_open	Dim llyfrau ar agor
+msg_no_branch_matches	Dim cangen yn cyfateb i “{branch}”
+msg_no_home_folder_on_this	Dim ffolder cartref ar y system hon
+msg_no_local_server_tests_use	Dim gweinydd lleol (mae profion yn defnyddio eu llyfrau eu hunain)
+msg_no_local_server_yet_choose	Dim gweinydd lleol eto — dewiswch “Gweinydd”
+msg_no_menu_item_named	Dim eitem ar y fwydlen o'r enw “{name}”
+msg_no_store_path_to_save	Dim llwybr storio i gadw argraffwyr
+msg_no_such_uncleared_movement	Dim symudiad heb ei glirio o'r fath
+msg_not_a_picker_row	Nid rhes dewisydd yw hon
+msg_not_a_unit_row	Nid rhes uned yw hon
+msg_not_allowed	Ni chaniateir
+msg_not_allowed_for_your_role	Ni chaniateir i'ch rôl chi
+msg_not_allowed_to_change_whatsapp	Ni chaniateir i chi newid caniatâd WhatsApp
+msg_not_allowed_to_change_whatsapp_2	Ni chaniateir i chi newid gosodiadau WhatsApp
+msg_not_allowed_to_send_whatsapp	Ni chaniateir i chi anfon biliau WhatsApp
+msg_not_allowed_to_test_whatsapp	Ni chaniateir i chi brofi WhatsApp
+msg_not_base64	Nid yw'n base64
+msg_nothing_called_in_stock	Dim byd o'r enw “{item}” mewn stoc
+msg_nothing_to_attach	Dim i'w atodi
+msg_os_document_needs_a_system	Mae dogfen OS angen ciw argraffu system — dyfais uniongyrchol yw hon. Dewiswch ESC/POS, neu defnyddiwch giw ag enw.
+msg_only_owner_can_add_branches	Dim ond y Perchennog all ychwanegu canghennau
+msg_only_owner_can_change_in	Dim ond y Perchennog all newid y brand yn yr ap
+msg_only_owner_can_export_a	Dim ond y Perchennog all allforio diwrnod cangen
+msg_only_owner_can_import_a	Dim ond y Perchennog all fewnforio diwrnod cangen
+msg_only_owner_can_see_the	Dim ond y Perchennog all weld y crynhoad
+msg_only_owner_can_switch_branch	Dim ond y Perchennog all newid cangen
+msg_opening_csv_picker	Yn agor y dewisydd CSV…
+msg_opening_cash_cannot_be_negative	Ni all yr arian parod agoriadol fod yn negyddol
+msg_opening_cloud_shop	Yn agor y siop yn y cwmwl…
+msg_opening_credit_for	Credyd agoriadol ar gyfer {party}
+msg_opening_file_picker	Yn agor y dewisydd ffeiliau…
+msg_opening_icon_picker	Yn agor y dewisydd eiconau…
+msg_opening_image_picker	Yn agor y dewisydd delweddau…
+msg_opening_logo_picker	Yn agor y dewisydd logo…
+msg_opening_photo_picker	Yn agor y dewisydd lluniau…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Parwch y til ychwanegol hwn â dyfais y siop yn gyntaf
+msg_payment_qr_cleared	QR talu wedi'i glirio
+msg_photo_selected	Llun wedi'i ddewis: {file}
+msg_pick_a_category_first	Dewiswch gategori yn gyntaf
+msg_pick_a_party_first_parties	Dewiswch barti yn gyntaf (tab Partïon)
+msg_pick_a_public_template	Dewiswch dempled cyhoeddus
+msg_pick_a_staff_member_to	Dewiswch aelod o staff i'w gopïo — nid y Perchennog
+msg_pick_a_template	Dewiswch dempled
+msg_pick_who_to_edit_first	Dewiswch pwy i'w olygu yn gyntaf — yna “Tynnu'r dewisedig”
+msg_picker_cancelled	Dewisydd wedi'i ganslo
+msg_preset	Rhagosodiad: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Rhaid i'r nifer fod yn rhif cyfan
+msg_quantity_must_be_more_than	Rhaid i'r nifer fod yn fwy na sero
+msg_read_image	Darllen delwedd: {e}
+msg_receipt_copied_file_not_saved	Derbynneb wedi'i chopïo · ffeil heb ei chadw ({e})
+msg_reorder_level_must_be_a	Rhaid i'r lefel ail-archebu fod yn rhif cyfan
+msg_restored_from_the_books_before	Wedi adfer o {backup} — mae'r llyfrau cyn hynny wedi'u cadw fel {saved}
+msg_restoring_backup	Yn adfer copi wrth gefn…
+msg_restoring_from_cloud	Yn adfer o'r cwmwl…
+msg_roll_up_ready	Crynhoad yn barod
+msg_select_an_entry_first	Dewiswch gofnod yn gyntaf
+msg_server_database_missing	Cronfa ddata'r gweinydd ar goll
+msg_server_not_found	Heb ddod o hyd i'r gweinydd
+msg_set_a_upi_id_vpa	Gosodwch ID UPI (VPA) yn Gosodiadau → Fformat bil
+msg_set_amount_must_be_a	Rhaid i'r swm penodol fod yn rhif
+msg_set_up_owner_first_then	Gosodwch y Perchennog yn gyntaf, yna ychwanegwch staff yn Tîm
+msg_sign_in_required	Rhaid mewngofnodi
+msg_sign_in_to_cloud_to	Mewngofnodwch i'r cwmwl i ddileu'r copi wrth gefn
+msg_sign_in_to_cloud_to_2	Mewngofnodwch i'r cwmwl i adfer
+msg_stamp_cleared	Stamp wedi'i glirio
+msg_starting_with_this_computer_is	Nid yw dechrau gyda'r cyfrifiadur hwn ar gael yma
+msg_station_not_found	Heb ddod o hyd i'r orsaf
+msg_storage_error	Gwall storio: {e}
+msg_that_booking_is_no_longer	Nid yw'r archeb honno ar agor mwyach
+msg_this_bill_has_no_customer	Nid oes cwsmer ar y bil hwn — dewiswch barti gyda ffôn a chaniatâd
+msg_this_install_already_has_a	Mae gan y gosodiad hwn weinydd siop eisoes — defnyddiwch Gosodiadau → Copi wrth gefn → Adfer copi wrth gefn.
+msg_type_a_new_pin_a	Teipiwch PIN newydd, cyfrinair newydd, neu'r ddau
+msg_type_an_area_name_e	Teipiwch enw ardal (e.e. AC)
+msg_type_like_buy_2_thali	Teipiwch fel hyn: Prynu 2 Thali cael 1 Chaas
+msg_type_the_branch_name_to	Teipiwch enw'r gangen i newid iddi
+msg_type_the_uncleared_from_the	Teipiwch y # heb ei glirio o'r rhestr
+msg_usb_printer_not_found_plug	Heb ddod o hyd i argraffydd USB {vid}:{pid} — plygiwch ef i mewn (OTG/host) neu defnyddiwch host:9100
+msg_usb_printer_not_found_plug_2	Heb ddod o hyd i argraffydd USB {vid}:{pid} — plygiwch ef i mewn neu defnyddiwch host:9100
+msg_usb_printing_is_not_supported	Nid yw argraffu USB yn cael ei gefnogi ar y system hon
+msg_usb_write_failed_for_usb	Methodd ysgrifennu USB ar gyfer usb:{key} — plygiwch i mewn gydag OTG a rhowch ganiatâd USB
+msg_usb_has_no_cups_queue	Nid oes gan USB {vid}:{pid} giw CUPS — ychwanegwch yr argraffydd yng Ngosodiadau'r System → Argraffwyr, neu defnyddiwch host:9100
+msg_unknown_booking_status	Statws archeb anhysbys
+msg_unknown_picker_row	Rhes dewisydd anhysbys
+msg_unlock_as_owner_to_change	Datglowch fel Perchennog i newid y brand
+msg_whatsapp_cloud_is_not_configured	Nid yw WhatsApp Cloud wedi'i ffurfweddu ar y Gweinydd
+msg_whatsapp_key_file_is_damaged	Mae ffeil allwedd WhatsApp wedi'i difrodi — “Datgysylltu” a chysylltu eto
+msg_whatsapp_outcome_unknown_after_upload	Canlyniad WhatsApp yn anhysbys ar ôl llwytho i fyny — gwiriwch yr allflwch cyn ailgynnig ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Canlyniad WhatsApp yn anhysbys — gwiriwch yr allflwch cyn ailgynnig ({m})
+msg_windows_does_not_know_the	Nid yw Windows yn adnabod yr argraffydd “{name}”
+msg_write_webp	Ysgrifennu WebP: {e}
+msg_you_cannot_change_your_own	Ni allwch newid eich sgriniau neu'ch hawliau eich hun — gofynnwch i'r Perchennog
+msg_a_slip_could_not_be	methwyd lluniadu neu anfon slip (gwall mewnol) — argraffwch ef eto
+msg_bad_bluetooth_address	cyfeiriad Bluetooth annilys {mac}
+msg_bad_usb_id	ID USB annilys
+msg_bad_usb_id_use_usb	ID USB annilys {raw} — defnyddiwch usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	methu agor soced Bluetooth — ydy BlueZ wedi'i osod a Bluetooth ymlaen?
+msg_cannot_open_usb_printer_windows	methu agor argraffydd USB {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	methu agor {port} ar gyfer {what} (Windows error {code}) — ydy e ymlaen ac o fewn cyrraedd?
+msg_cannot_open	methu agor {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	methu cyrraedd argraffydd Bluetooth {mac} ({err}) — parwch ef yng ngosodiadau'r system yn gyntaf
+msg_content_targets_exist_on_android	dim ond ar Android y mae targedau content:// yn bodoli
+msg_content_write_failed	methodd ysgrifennu content://
+msg_decrypt_failed_reconnect_whatsapp_credential	methodd dadgryptio — ailgysylltwch fanylion WhatsApp
+msg_encrypt_failed	methodd amgryptio
+msg_full_patch_missing_books	llyfrau ar goll o'r clwt llawn
+msg_held_job_could_not_be	methwyd dileu'r gwaith a ddaliwyd {job} (Windows error {code}); darllenwyd: {read}
+msg_last_session_mode_must_be	rhaid i fodd y sesiwn ddiwethaf fod yn server neu client
+msg_lp_did_not_start	ni ddechreuodd lp ({e})
+msg_lpstat_did_not_start	ni ddechreuodd lpstat ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key ar goll
+msg_no_bluetooth_com_port_for	dim porth COM Bluetooth ar gyfer {mac} — parwch yr argraffydd a galluogwch borth cyfresol
+msg_no_bluetooth_serial_device_for	dim dyfais gyfresol Bluetooth ar gyfer {mac} — parwch yr argraffydd yng Ngosodiadau'r System
+msg_no_printing_system_cups_add	dim system argraffu (CUPS) — ychwanegwch argraffydd y gegin fel host:9100 yn Gosodiadau → Argraffwyr
+msg_pick_a_real_printer	dewiswch argraffydd go iawn
+msg_pick_the_kitchen_printer_by	dewiswch argraffydd y gegin wrth ei enw, neu defnyddiwch gyfeiriad rhwydwaith (host:9100) yn Gosodiadau → Argraffwyr
+msg_print_worker_failed_to_start	methodd y gweithiwr argraffu ddechrau ({e})
+msg_print_worker_stopped_restart_the	mae'r gweithiwr argraffu wedi stopio — ailgychwynnwch yr ap, yna rhowch gynnig arall
+msg_printing_is_not_supported_on	nid yw argraffu yn cael ei gefnogi ar y system hon
+msg_secret_blob_too_short	blob cyfrinachol yn rhy fyr
+msg_the_driver_of_did_not	ni roddodd gyrrwr “{name}” ei osodiadau
+msg_the_driver_of_did_not_2	ni agorodd gyrrwr “{name}”
+msg_the_driver_of_does_not	nid yw gyrrwr “{name}” yn dweud pa bapur y mae wedi'i osod iddo
+msg_the_driver_of_does_not_2	nid yw gyrrwr {queue} yn dweud pa bapur y mae wedi'i osod iddo
+msg_the_driver_of_lists_no	nid yw gyrrwr {queue} yn rhestru unrhyw feintiau papur
+msg_the_job_could_not_be	methwyd dal y gwaith (Windows error {code})
+msg_the_job_s_size_could	methwyd darllen maint y gwaith (Windows error {code})
+msg_the_paper_is_chosen_in	dewisir y papur yn neialog argraffu'r system
+msg_the_paper_sizes_of_could	methwyd darllen meintiau papur {queue} ({e})
+msg_the_slip_could_not_be	methwyd lluniadu'r slip
+msg_the_spooled_job_could_not	methwyd darllen y gwaith yn y ciw (Windows error {code}); maint {size}
+msg_thermal_bytes_need_network_bluetooth	mae beitiau thermol angen Rhwydwaith, Bluetooth, USB, neu giw ag enw — mae argraffu Android ar gyfer dogfen OS
+msg_this_computer_has_no_default	nid oes gan y cyfrifiadur hwn argraffydd rhagosodedig
+msg_this_computer_has_no_printing	nid oes gan y cyfrifiadur hwn system argraffu (CUPS) — agorwyd y slip yn lle hynny
+msg_ws_closed	ws ar gau
+msg_ws_handshake_closed	ysgwyd llaw ws ar gau
+msg_ws_handshake_too_large	ysgwyd llaw ws yn rhy fawr
+msg_ws_send_failed	methodd anfon ws
+msg_ws_silent	ws yn dawel
+msg_ws_upgrade_refused	gwrthodwyd uwchraddio ws: {why}
+msg_is_not_a_printer_address	nid yw {addr} yn gyfeiriad argraffydd
+msg_for_kitchen_tickets_prefer_a	{detail} — ar gyfer tocynnau cegin, gwell defnyddio cyfeiriad rhwydwaith (host:9100) yn Gosodiadau → Argraffwyr
+msg_usb_needs_a_cups_raw	{line} — mae USB {vid}:{pid} angen ciw CUPS crai, neu defnyddiwch host:9100
+msg_set_your_price_then_add	{name} — gosodwch eich pris, yna “Ychwanegu eitem”
+msg_did_not_take_the_whole	Ni dderbyniodd {what} y tocyn cyfan
+msg_empty_file	Ffeil wag
+msg_unknown_guest_list	Rhestr westeion anhysbys “{other}”
+msg_party_not_found	Heb ddod o hyd i'r parti
+msg_unknown_menu_template	Templed bwydlen anhysbys “{template_id}”
+msg_csv_must_be_utf_8	Rhaid i'r CSV fod yn destun UTF-8
+msg_unknown_bank_movement	Symudiad banc anhysbys
+msg_branch_not_found	Heb ddod o hyd i'r gangen
+msg_only_owner_or_admin_can	Dim ond y Perchennog neu Weinyddwr all glirio'r hanes
+msg_that_item_is_no_longer	Nid yw'r eitem honno yn “Eitemau” bellach
+msg_private_code_must_be_digits	Rhaid i'r cod preifat fod yn {PRIVATE_CODE_LEN} digid
+msg_private_code_must_be_digits_2	Rhaid i'r cod preifat fod yn ddigidau yn unig
+msg_unsupported_catalogue_index_schema_want	Sgema mynegai catalog {n} heb ei gefnogi (disgwyl {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Sgema maniffest catalog {n} heb ei gefnogi (disgwyl {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Mae'r id ar goll o'r maniffest catalog
+msg_catalogue_manifest_missing_title	Mae'r teitl ar goll o'r maniffest catalog
+msg_template_id_required	Mae angen id templed
+msg_unsafe_catalogue_path	Llwybr catalog anniogel “{rel}”
+msg_download_state	cyflwr llwytho i lawr: {e}
+msg_checksum_mismatch	Nid yw'r swm gwirio'n cyfateb: {rel}
+msg_unsupported_items_index_schema_want	Sgema mynegai eitemau {n} heb ei gefnogi (disgwyl {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Mae pecynnau'r silff yn gyhoeddus yn unig
+msg_stub_template	templed dros dro: {e}
+msg_catalogue_manifest_missing_template	Mae'r templed ar goll o'r maniffest catalog
+msg_template_checksum_mismatch	Nid yw swm gwirio'r templed yn cyfateb
+msg_no_template_json_in	Dim template.json yn {path}
+msg_currency_scale_overflow	Gorlif graddfa arian cyfred
+msg_amount_overflow	Gorlif swm
+msg_money_overflow	Gorlif arian
+msg_bad_modifier_price_for	Pris ychwanegiad gwael ar gyfer “{name}”
+msg_modifier_price_cannot_be_negative	Ni all pris ychwanegiad fod yn negatif
+msg_option_group_needs_a_name	Mae angen enw ar y grŵp dewisiadau (e.e. Maint*: Bach=199 neu Ychwanegion+3: …)
+msg_bad_max_after_in_use	Uchafswm gwael ar ôl + yn “{raw}” — defnyddiwch Ychwanegion+3:
+msg_add_on_max_is_at	Mae uchafswm ychwanegion yn 20 ar y mwyaf
+msg_bad_schedule_price_in	Pris amserlen gwael yn “{part}”
+msg_schedule_price_cannot_be_negative	Ni all pris amserlen fod yn negatif
+msg_schedule_window_needs_a_time	Mae angen ystod amser ar ffenestr yr amserlen
+msg_schedule_needs_hh_mm_hh	Mae angen HH:MM-HH:MM ar yr amserlen yn “{part}”
+msg_time_range_needs_hh_mm	Mae angen HH:MM-HH:MM ar yr ystod amser, cafwyd “{s}”
+msg_bad_time_want_hh_mm	Amser gwael “{s}” (disgwyl HH:MM)
+msg_bad_day	Diwrnod gwael “{a}”
+msg_not_a_branch_snapshot	Nid yw'n giplun cangen: {e}
+msg_not_a_plain_http_s	nid yw'n gyfeiriad http(s) plaen
+msg_a_development_build_talks_only	dim ond â'r peiriant hwn neu'r LAN y mae fersiwn datblygu'n siarad, nid â {host}
+msg_a_release_build_talks_to	mae fersiwn rhyddhau'n siarad â'r system fyw dros https yn unig
+msg_a_release_build_never_talks	nid yw fersiwn rhyddhau byth yn siarad â chyfeiriad lleol neu LAN ({host})
+msg_type_a_range_like_d1	Teipiwch ystod fel D1-D20
+msg_quantity_required	Mae angen nifer
+msg_quantity_must_be_a_number	Rhaid i'r nifer fod yn rhif
+msg_amount_required	Mae angen swm
+msg_invalid_amount	Swm annilys
+msg_too_many_decimal_places	Gormod o leoedd degol
+msg_invalid_percent	Canran annilys
+msg_percent_must_be_between_0	Rhaid i'r ganran fod rhwng 0 a 100
+msg_this_template_is_for_not	Mae'r templed hwn ar gyfer {app}, nid Khaynjo
+msg_this_template_needs_a_newer	Mae angen Khaynjo mwy newydd ar y templed hwn — diweddarwch yr ap yn gyntaf
+msg_windows_did_not_allow_it	Ni wnaeth Windows ei ganiatáu (gwrthodwyd cais y gweinyddwr)
+msg_the_firewall_rule_was_not	Ni ychwanegwyd rheol y wal dân — gofynnwch i bwy bynnag sy'n rhedeg cyfrif gweinyddwr y PC hwn
+msg_no_admin_prompt_on_this	Dim cais gweinyddwr ar y cyfrifiadur hwn (pkexec: {e}) — agorwch TCP {DEFAULT_PORT} ac UDP {DISCOVERY_PORT} yn ei wal dân
+msg_the_firewall_still_blocks_tcp	Mae'r wal dân yn dal i rwystro TCP {DEFAULT_PORT} — agorwch ef yng ngosodiadau'r wal dân
+msg_could_not_free_port_for	Methu rhyddhau porth {DEFAULT_PORT} ar gyfer y siop hon — ailgychwynnwch yr ap
+msg_shop_lan_is_starting_tap	Mae LAN y siop yn cychwyn — tapiwch “Caniatáu tiliau ychwanegol” eto
+msg_port_is_busy_close_the	Mae porth {DEFAULT_PORT} yn brysur — caewch ap siop arall ar y cyfrifiadur hwn, yna “Caniatáu tiliau ychwanegol” eto ({e})
+msg_every_sent_dish_is_skipped	Mae pob saig a anfonwyd yn cael ei hepgor — tapiwch “Mewn print” ar y rhai i'w hailargraffu
+msg_missing_kot_id_send_a	Mae id y KOT ar goll — anfonwch KOT yn gyntaf, yna argraffwch eto
+msg_kot_has_no_dishes_to	Nid oes gan KOT {kot_no} seigiau i'w hargraffu
+msg_not_allowed_to_reprint_kitchen	Dim caniatâd i ailargraffu i'r gegin: {name}
+msg_no_cancelled_dishes_on_this	Dim seigiau wedi'u canslo ar yr archeb hon
+msg_not_allowed_to_print_kitchen	Dim caniatâd i argraffu i'r gegin: {name}
+msg_connection_closed_before_the_request	caewyd y cysylltiad cyn i'r cais fod yn gyflawn
+msg_customer_not_found_pick_an	Heb ddod o hyd i'r cwsmer — dewiswch barti sy'n bodoli
+msg_customer_required	Mae angen cwsmer
+msg_bad_pay_method	dull talu gwael
+msg_table_not_found_2	heb ddod o hyd i'r bwrdd
+msg_needs_a_customer	Mae angen cwsmer ar {what}
+msg_multi_tender_sale_must_use	Rhaid i werthiant aml-dâl ddefnyddio'r dull talu split
+msg_amount_does_not_fit_in	Nid yw'r swm {value} yn ffitio mewn cyfanrif 64-did (gorlif)
+msg_expected_a_whole_number_got	Disgwyl rhif cyfan, cafwyd {value}
+msg_could_not_build_bill_image	methu creu delwedd y bil
+msg_these_books_were_written_by	Ysgrifennwyd y llyfrau hyn gan Khaynjo mwy newydd (sgema {from}). Gosodwch y fersiwn honno i'w hagor — dim ond sgema {SCHEMA_VERSION} a hŷn y mae'r fersiwn hon yn eu hagor. Ni newidiwyd eich ffeiliau.
+msg_could_not_check_the_books	Methu gwirio'r llyfrau: {e}
+msg_these_books_are_damaged_restore	Mae'r llyfrau hyn wedi'u difrodi ({check}). Adferwch gopi wrth gefn o Gosodiadau → Copi wrth gefn (neu copïwch .sqlite3 da i'r ffolder copïau wrth gefn). Ni uwchraddiwyd y ffeil.
+msg_owner_pin_is_already_set	Mae PIN y Perchennog wedi'i osod eisoes
+msg_pin_must_be_4_12	Rhaid i'r PIN fod yn 4–12 digid
+msg_owner_account_missing	Mae cyfrif y Perchennog ar goll
+msg_no_pin_reset_is_pending	Does dim ailosod PIN yn aros
+msg_choose_a_pin_other_than	Dewiswch PIN heblaw 0000
+msg_pairing_code_missing	cod paru ar goll
+msg_server_address_required	Mae angen cyfeiriad y gweinydd
+msg_server_id_missing	id y gweinydd ar goll
+msg_opening_credit_is_only_during	Dim ond wrth osod y mae credyd agoriadol
+msg_only_the_owner_can_seed	Dim ond y Perchennog all roi credyd agoriadol
+msg_opening_balance_must_be_0	Rhaid i'r balans agoriadol fod > 0
+msg_table_name_required	Mae angen enw'r bwrdd
+msg_a_table_named_already_exists	Mae bwrdd o'r enw {name} yn bodoli eisoes
+msg_this_table_has_an_open	Mae archeb agored ar y bwrdd hwn — biliwch hi, symudwch hi neu rhyddhewch hi yn gyntaf
+msg_product_not_found	Heb ddod o hyd i'r cynnyrch
+msg_no_printer_for_that_place	Dim argraffydd ar gyfer y lle hwnnw — neilltuwch un ar ddyfais y siop
+msg_kitchen_no_station_does_not	Nid yw “Cegin (dim gorsaf)” yn argraffu
+msg_enter_at_least_one_payment	Rhowch o leiaf un swm talu
+msg_do_not_nest_mixed_pay	Peidiwch â nythu tâl cymysg
+msg_use_cash_upi_card_and	Defnyddiwch “Arian parod”, “UPI”, “Cerdyn” a/neu “Credyd”
+msg_each_tender_can_appear_only	Dim ond unwaith y gall pob dull talu ymddangos
+msg_pick_a_customer_for_the	Dewiswch gwsmer ar gyfer y rhan “Credyd”
+msg_payment_parts_must_equal_bill	Rhaid i'r rhannau talu ({sum}) fod yn hafal i'r bil ({charged})
+msg_a_0_bill_needs_one	Mae angen un dull talu ar ₹0 ar fil ₹0
+msg_each_payment_amount_must_be	Rhaid i bob swm talu fod > 0
+msg_expense_must_be_0	Rhaid i'r gwariant fod > 0
+msg_not_allowed_to_log_expenses	Dim caniatâd i gofnodi treuliau
+msg_say_how_the_expense_was	Dywedwch sut y talwyd y gwariant
+msg_payment_parts_must_equal_the	Rhaid i'r rhannau talu ({sum}) fod yn hafal i'r gwariant ({amount_paise})
+msg_each_part_must_be_0	Rhaid i bob rhan fod > 0, wedi'i thalu ag arian parod, banc, UPI/rail neu gerdyn
+msg_amount_must_be_0	Rhaid i'r swm fod > 0
+msg_not_allowed_to_post_bank	Dim caniatâd i bostio symudiadau banc
+msg_bank_movement_not_found	Heb ddod o hyd i'r symudiad banc
+msg_unknown_language	Iaith anhysbys
+msg_unknown_country_code	Cod gwlad anhysbys “{code}”
+msg_tax_rate_name_required	Mae angen enw'r gyfradd dreth
+msg_tax_rate_must_be_between	Rhaid i'r gyfradd dreth fod rhwng 0% a 100%
+msg_tax_rate_not_found	Heb ddod o hyd i'r gyfradd dreth
+msg_no_tax_rate_named_type	Dim cyfradd dreth o'r enw “{typed}” — teipiwch enw neu ganran
+msg_tax_must_be_between_0	Rhaid i % y dreth fod rhwng 0 a 100
+msg_only_the_owner_can_change	Dim ond y Perchennog all newid tiliau ychwanegol
+msg_only_the_owner_can_change_2	Dim ond y Perchennog all newid gwerthiannau gwerth sero
+msg_period_must_be_1_90	Rhaid i'r cyfnod fod yn 1–90 diwrnod
+msg_show_between_1_and_100	Dangos rhwng 1 a 100 o eitemau
+msg_use_jpg_jpeg_png_or	Defnyddiwch jpg, jpeg, png neu webp (cedwir fel WebP)
+msg_business_name_required	Mae angen enw'r busnes
+msg_active_branch_missing	Mae'r gangen weithredol ar goll
+msg_branch_name_required	Mae angen enw'r gangen
+msg_branch_name_already_used	Mae enw'r gangen yn cael ei ddefnyddio eisoes
+msg_category_not_found	Heb ddod o hyd i'r categori
+msg_category_name_required	Mae angen enw'r categori
+msg_station_name_required	Mae angen enw'r orsaf
+msg_a_kitchen_station_named_already	Mae gorsaf gegin o'r enw {name} yn bodoli eisoes
+msg_station_required	Mae angen gorsaf
+msg_stock_change_must_not_be	Ni ddylai'r newid stoc fod yn sero
+msg_not_enough_stock_for_on	Dim digon o stoc o {item}: {on_hand} mewn llaw
+msg_purchase_needs_at_least_one	Mae angen o leiaf un eitem ar y pryniant
+msg_on_account_purchase_needs_a	Mae angen parti cyflenwr ar bryniant ar gyfrif
+msg_supplier_party_not_found	Heb ddod o hyd i'r parti cyflenwr
+msg_purchase_quantity_must_be_0	Rhaid i nifer y pryniant fod > 0
+msg_unit_cost_cannot_be_negative	Ni all cost yr uned fod yn negatif
+msg_product_not_found_2	Heb ddod o hyd i'r cynnyrch: {product_id}
+msg_type_delete_cloud_to_wipe	Teipiwch DELETE CLOUD i ddileu'r copi wrth gefn yn y cwmwl hefyd
+msg_snapshot_has_no_branch_id	Does dim id cangen yn y ciplun
+msg_that_snapshot_is_from_this	Mae'r ciplun hwnnw o gangen y ddyfais hon ei hun
+msg_type_the_variants_e_g	Teipiwch yr amrywiadau, e.e. Hanner=120, Llawn=200
+msg_note_text_required	Mae angen testun y nodyn
+msg_use_jpg_jpeg_png_or_2	Defnyddiwch jpg, jpeg, png neu webp
+msg_use_pdf_or_txt	Defnyddiwch pdf neu txt
+msg_unknown_attachment_entity	Math o atodiad anhysbys
+msg_no_file_on_this_attachment	Dim ffeil ar yr atodiad hwn
+msg_credit_limit_exceeded_outstanding_limit	Aethpwyd dros y terfyn credyd: yn ddyledus {owed} / terfyn {limit} (paise)
+msg_not_enough_stock_for_on_2	Dim digon o stoc o {item}: {on_hand} mewn llaw, {qty} ar y bil
+msg_voucher_balance_changed_clear_redeem	Mae balans y daleb wedi newid — cliriwch yr adbrynu a rhowch gynnig arall arni
+msg_split_parts_must_equal_bill	Rhaid i'r rhannau ({sum}) fod yn hafal i'r bil ({total_paise})
+msg_amend_reason_required	Mae angen rheswm dros ddiwygio
+msg_only_completed_sales_can_be	Dim ond gwerthiannau wedi'u cwblhau y gellir eu diwygio
+msg_sale_not_found_or_not	Heb ddod o hyd i'r gwerthiant neu ni ellir ei ddiwygio
+msg_not_allowed_to_void	Dim caniatâd i ddiddymu
+msg_void_reason_required	Mae angen rheswm dros ddiddymu
+msg_sale_not_found_or_already	Heb ddod o hyd i'r gwerthiant neu mae wedi'i ddiddymu eisoes
+msg_not_allowed_to_undo	Dim caniatâd i ddadwneud
+msg_sale_already_voided	Mae'r gwerthiant wedi'i ddiddymu eisoes
+msg_too_late_to_undo_void	Rhy hwyr i ddadwneud — diddymwch y gwerthiant o “Llyfr y dydd” yn lle hynny
+msg_only_the_seller_can_undo	Dim ond y gwerthwr all ddadwneud y gwerthiant hwn
+msg_not_allowed_to_refund	Dim caniatâd i ad-dalu
+msg_refund_reason_required	Mae angen rheswm dros ad-dalu
+msg_sale_not_found_or_not_2	Heb ddod o hyd i'r gwerthiant neu ni ellir ei ad-dalu
+msg_only_the_owner_can_forget	Dim ond y Perchennog all anghofio dyfais wedi'i pharu
+msg_only_the_owner_can_change_3	Dim ond y Perchennog all newid y cod paru
+msg_the_two_pins_do_not	Nid yw'r ddau PIN yn cyfateb
+msg_emergency_pin_must_be_4	Rhaid i'r PIN argyfwng fod yn 4–12 digid
+msg_choose_a_pin_that_is	Dewiswch PIN nad yw'n PIN datgloi i neb (gan gynnwys chi)
+msg_choose_a_pin_that_is_2	Dewiswch PIN nad yw'n gyfrinair mewngofnodi i neb
+msg_emergency_server_login_needs_a	Mae angen enw defnyddiwr neu e-bost ar fewngofnod argyfwng y gweinydd
+msg_the_two_passwords_do_not	Nid yw'r ddau gyfrinair yn cyfateb
+msg_emergency_server_password_must_be	Rhaid i gyfrinair argyfwng y gweinydd fod o leiaf 6 nod
+msg_choose_a_password_that_is	Dewiswch gyfrinair nad yw'n gyfrinair mewngofnodi i neb
+msg_choose_a_password_that_is_2	Dewiswch gyfrinair nad yw'n PIN datgloi i neb
+msg_choose_a_username_that_is	Dewiswch enw defnyddiwr nad yw'n fewngofnod staff i neb
+msg_choose_a_username_that_is_2	Dewiswch enw defnyddiwr nad yw'n e-bost cwmwl arferol i chi
+msg_pick_staff_not_owner_for	Dewiswch “Gweithwyr”, nid “Perchennog”, ar gyfer y llwybr datgloi hwn
+msg_owner_admin_or_manager_pin	Mae angen PIN Perchennog, Gweinyddwr neu Reolwr i gymeradwyo hyn
+msg_that_pin_is_not_an	Nid yw'r PIN hwnnw'n PIN Perchennog, Gweinyddwr na Rheolwr
+msg_could_not_allocate_a_free	Methu neilltuo enw defnyddiwr rhydd
+msg_staff_name_required	Mae angen enw'r aelod staff
+msg_username_required	Mae angen enw defnyddiwr
+msg_username_is_already_used_pick	Mae'r enw defnyddiwr “{login_id}” yn cael ei ddefnyddio eisoes — dewiswch un arall
+msg_not_allowed_to_manage_team	Dim caniatâd i reoli'r tîm
+msg_cannot_create_or_assign_owner	Ni ellir creu na neilltuo Perchennog fel hyn
+msg_cannot_give_a_job_above	Ni allwch roi swydd uwch na'ch un chi
+msg_cannot_grant_screens_you_do	Ni allwch roi sgriniau nad oes gennych chi
+msg_cannot_grant_rights_you_do	Ni allwch roi hawliau nad oes gennych chi
+msg_cannot_change_owner_this_way	Ni ellir newid y Perchennog fel hyn
+msg_only_the_owner_can_change_4	Dim ond y Perchennog all newid rhywun uwch na'ch swydd chi
+msg_staff_not_found	Heb ddod o hyd i'r aelod staff
+msg_cannot_change_owner_permissions_this	Ni ellir newid caniatâd y Perchennog fel hyn
+msg_staff_not_found_or_is	Heb ddod o hyd i'r aelod staff neu'r Perchennog ydyw
+msg_cannot_change_owner_login_this	Ni ellir newid mewngofnod y Perchennog fel hyn
+msg_password_must_be_at_least	Rhaid i'r cyfrinair fod o leiaf 4 nod
+msg_only_the_user_can_change	Dim ond y defnyddiwr all newid ei gyfrinair ei hun
+msg_only_you_can_change_your	Dim ond chi all newid eich PIN eich hun
+msg_only_they_can_change_their	Dim ond nhw all newid eu PIN eu hunain
+msg_cannot_deactivate_yourself	Ni allwch eich dadactifadu eich hun
+msg_table_is_already_in_use	Mae'r bwrdd yn cael ei ddefnyddio eisoes
+msg_table_is_not_running	Nid yw'r bwrdd ar waith
+msg_this_table_has_an_open_2	Mae bil agored ar y bwrdd hwn — cofnodwch y taliad yn gyntaf, yna caiff ei ryddhau
+msg_not_allowed_for_kitchen	Dim caniatâd i'r gegin
+msg_ticket_already_finished	Mae'r tocyn wedi'i orffen eisoes
+msg_only_a_finished_ticket_can	Dim ond tocyn wedi'i orffen y gellir ei alw'n ôl
+msg_that_ticket_is_too_old	Mae'r tocyn hwnnw'n rhy hen i'w alw'n ôl
+msg_cannot_recall_this_ticket	Ni ellir galw'r tocyn hwn yn ôl
+msg_scheme_name_required	Mae angen enw'r cynllun
+msg_party_name_required	Mae angen enw'r parti
+msg_has_a_debtor_advance_balance	Mae gan {name} falans dyledwr/blaendal — setlwch ef neu ei ddileu cyn dileu'r parti
+msg_has_a_creditor_ap_balance	Mae gan {name} falans credydwr (taladwy) — talwch ef neu ei ddileu cyn dileu'r parti
+msg_not_allowed_to_collect_credit	Dim caniatâd i gasglu credyd
+msg_use_cash_upi_rail_or	Defnyddiwch “Arian parod”, UPI/rail neu “Cerdyn”
+msg_only_owner_manager_can_write	Dim ond Perchennog/Rheolwr all ddileu credyd
+msg_nothing_to_write_off_balance	Dim i'w ddileu — mae'r balans yn glir eisoes
+msg_write_off_needs_a_reason	Mae angen rheswm dros ddileu
+msg_nothing_payable_for_this_party	Dim byd yn daladwy i'r parti hwn
+msg_only_owner_manager_can_write_2	Dim ond Perchennog/Rheolwr all ddileu symiau taladwy
+msg_nothing_to_write_off	Dim i'w ddileu
+msg_only_the_owner_can_change_5	Dim ond y Perchennog all newid pa unedau sy'n ymddangos yn y dewisyddion
+msg_unknown_unit	Uned anhysbys “{code}”
+msg_unit_code_and_name_required	Mae angen cod ac enw'r uned
+msg_is_a_currency_not_a	Arian cyfred yw “{code}”, nid uned fesur — ni chaiff arian byth ei drosi fel pwysau neu hyd
+msg_need_two_different_unit_codes	Mae angen dau god uned gwahanol
+msg_conversion_factor_must_be_0	Rhaid i'r ffactor trosi fod > 0
+msg_unit_does_not_exist_add	Nid yw'r uned “{code}” yn bodoli — ychwanegwch yr uned yn gyntaf
+msg_is_a_standard_unit_its	Uned safonol yw “{from_code}” — mae ei throsiadau'n sefydlog ac awtomatig. Diffiniwch yr uned arall yn lle hynny (e.e. 1 sach = 25 kg)
+msg_cannot_link_to_different_kinds	Methu cysylltu {from_code} ({a}) â {to_code} ({b}) — mathau gwahanol o fesur
+msg_that_would_make_a_loop	Byddai hynny'n creu dolen — mae “{to_code}” eisoes yn arwain yn ôl at “{from_code}”
+msg_cannot_convert_to_different_kinds	Methu trosi {from_code} ({from_family}) i {to_code} ({to_family}) — mathau gwahanol o fesur
+msg_converted_quantity_is_too_large	Mae'r nifer wedi'i drosi'n rhy fawr
+msg_could_not_write_the_backup	Methu ysgrifennu'r copi wrth gefn i {path}: {e}
+msg_could_not_copy_the_backup	Methu copïo'r copi wrth gefn i {path}: {e}
+msg_no_backup_at	Dim copi wrth gefn yn {path}
+msg_could_not_restore_the_books	Methu adfer — roedd y llyfrau'n brysur; rhowch gynnig arall arni
+msg_not_enough_stock_for_on_3	Dim digon o stoc o {name}: {on_hand} mewn llaw, mae'r diwygiad angen {qty}
+msg_is_damaged_pick_another_backup	Mae {file} wedi'i ddifrodi ({check}) — dewiswch gopi wrth gefn arall
+msg_is_another_app_s_backup	Copi wrth gefn ap arall yw {file}, nid y llyfrau hyn
+msg_was_made_by_a_newer	Gwnaed {file} gan Khaynjo mwy newydd (sgema {n}); mae'r fersiwn hon yn agor hyd at sgema {SCHEMA_VERSION}
+msg_bad_counter_draft	Drafft cownter gwael: {e}
+msg_no_open_counter_draft_with	Dim drafft cownter agored gyda'r id hwnnw
+msg_nothing_to_park_add_items	Dim i'w barcio — ychwanegwch eitemau i'r fasged
+msg_that_counter_draft_is_no	Nid yw'r drafft cownter hwnnw ar agor bellach
+msg_waitlist_entry_not_found_or	Heb ddod o hyd i'r cofnod ar y rhestr aros neu mae eisoes wedi'i osod wrth fwrdd
+msg_waitlist_entry_not_found	Heb ddod o hyd i'r cofnod ar y rhestr aros
+msg_only_unsent_lines_can_change	Dim ond llinellau heb eu hanfon all newid cegin
+msg_no_open_order_on_that	Dim archeb agored ar y bwrdd hwnnw
+msg_no_open_bill	Dim bil agored
+msg_need_at_least_as_many	Mae angen o leiaf cymaint o eitemau â gwesteion i rannu'n gyfartal
+msg_assign_seat_numbers_on_at	Neilltuwch rifau sedd i o leiaf ddau grŵp o eitemau yn gyntaf
+msg_no_items_in_that_category	Dim eitemau yn y categori hwnnw
+msg_price_cannot_be_negative	Ni all y pris fod yn negatif
+msg_give_a_percent_or_a	Rhowch ganran neu swm penodol
+msg_top_up_must_be_positive	Rhaid i'r ychwanegiad fod yn bositif
+msg_spend_must_be_positive	Rhaid i'r gwariant fod yn bositif
+msg_wallet_has_only	Dim ond {amount} sydd yn y waled
+msg_voucher_code_required	Mae angen cod y daleb
+msg_voucher_amount_must_be_positive	Rhaid i swm y daleb fod yn bositif
+msg_voucher_not_found	Heb ddod o hyd i'r daleb
+msg_wrong_pin	PIN anghywir
+msg_is_already_clocked_in	Mae {name} wedi clocio i mewn eisoes
+msg_is_not_clocked_in	Nid yw {name} wedi clocio i mewn
+msg_add_at_least_one_line	Ychwanegwch o leiaf un llinell
+msg_purchase_order_not_found	Heb ddod o hyd i'r archeb brynu
+msg_po_already_received_or_cancelled	Mae'r archeb brynu wedi'i derbyn neu ei chanslo eisoes
+msg_unknown_product	Cynnyrch anhysbys {pid}
+msg_no_lines_to_transfer	Dim llinellau i'w trosglwyddo
+msg_bad_transfer_file	Ffeil trosglwyddo wael: {e}
+msg_bad_aggregator_file	Ffeil cydgasglwr wael: {e}
+msg_at_most_dishes_at_a	Dim mwy na {GUEST_ORDER_MAX_ITEMS} saig ar y tro
+msg_no_owner_on_books	Dim perchennog yn y llyfrau
+msg_that_dish_is_not_on	Nid yw'r saig honno ar fwydlen y gwesteion — ni ychwanegwyd dim
+msg_type_a_message_first	Teipiwch neges yn gyntaf
+msg_channel_must_be_sms_or	Rhaid i'r sianel fod yn sms neu whatsapp
+msg_is_not_a_quantity	Nid yw “{value}” yn nifer
+msg_must_be_more_than_0	Rhaid i “{value}” fod yn fwy na 0
+msg_write_as_item_quantity_e	Ysgrifennwch “{part}” fel Eitem=nifer, e.e. Reis=0.2
+msg_reorder_level_can_t_be	Ni all y lefel ailarchebu fod yn negatif
+msg_missing_kot_id	Mae id y KOT ar goll
+msg_unknown_kot	KOT anhysbys: {id}
+msg_use_numbers_like_1_to	Defnyddiwch rifau fel 1 i 20
+msg_add_at_most_200_tables	Ychwanegwch 200 o fyrddau ar y mwyaf ar y tro
+msg_stock_move_missing_id	Mae'r id ar goll o stock.move
+msg_stock_ran_out_while_charging	Daeth y stoc i ben wrth godi tâl am {product_id}
+msg_read	Darllen {path}: {e}
+msg_write	Ysgrifennu {path}: {e}
+msg_only_the_owner_can_export	Dim ond y Perchennog all allforio'r siop fel templed
+msg_is_not_empty	Nid yw {path} yn wag
+msg_scheme_names_an_item_that	Mae'r cynllun {scheme} yn enwi eitem nad yw ar y fwydlen bellach
+msg_no_usable_template_json_in	Dim template.json defnyddiadwy yn {path}: {e}
+msg_tax_rate_must_be_between_2	Cyfradd dreth {name}: rhaid iddi fod rhwng 0% a 100%
+msg_recipe_names_not_in_this	{dish}: mae'r rysáit yn enwi {item} — nid yw yn y templed hwn
+msg_scheme_no_item_named	Cynllun {scheme}: dim eitem o'r enw {name}
+msg_shop_logo	Logo'r siop: {e}
+msg_unknown_staff_role	Rôl staff anhysbys “{role}”
+msg_unknown_kot_slip_in_shop	kot_slip anhysbys “{other}” yn shop_defaults.json
+msg_write_thumb	Ysgrifennu mân-lun: {e}
+msg_type_the_amount_first	Teipiwch y swm yn gyntaf
+msg_only_one_way_can_be	Dim ond un dull all gael ei adael yn wag (mae'n cymryd y gweddill)
+msg_each_way_needs_an_amount	Mae angen swm uwch na sero ar bob dull
+msg_the_other_ways_already_cover	Mae'r dulliau eraill eisoes yn talu'r swm — tynnwch yr un gwag
+msg_the_ways_add_up_to	Mae'r dulliau'n dod i {:.2}, nid {:.2}
 msg_no_table_named	Dim bwrdd o'r enw “{name}”
 msg_cancelled_no_slip	{item} wedi'i ganslo — ar sgrin y Gegin; mae awto-argraffu KOT i ffwrdd, felly dim slip canslo
 msg_cancelled_slip	{item} wedi'i ganslo — bydd y gegin yn cael slip canslo
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	mae'r archeb ar “Bil” nawr; mae argraffu'r bil eto y
 msg_no_bill_printer	Bil heb ei argraffu — dim argraffydd bil. Gosodiadau → Fformat bil a KOT → Bil → Argraffwyr ar gyfer y bil
 dc_bills	{n} bil
 dc_one_bill	1 bil
+rp_today_by_close	Heddiw (yn ôl cau diwrnod)
+rp_today_by_midnight	Heddiw (hyd hanner nos)
+rp_outstanding_pack	Heb eu talu / debyd–credyd
+rp_debit_credit	Debyd / credyd (llyfrau partïon)
+rp_party_aging	Dyledion partïon (oedran)
+rp_whom_we_owe	I bwy mae arnom ddyled (AP)
+rp_party_net	Safle net partïon
+rp_balance_sheet_title	{venue} — mantolen (gweithredol)
+rp_assets	Asedau
+rp_liabilities	Rhwymedigaethau
+rp_recent_bank	Banc / llyfr arian diweddar
+rp_period_books	Llyfrau'r cyfnod {from} → {to}
+rp_dr_row	Deb {party} · {amount}
+rp_cr_row	Cred {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} diwrnod · cyfredol
+rp_aging_due	{party} · {amount} · {n} diwrnod · yn ddyledus
+rp_aging_overdue	{party} · {amount} · {n} diwrnod · hwyr
+rp_aging_advance	{party} · {amount} · blaendal
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} diwrnod · cyfredol
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} diwrnod · yn ddyledus
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} diwrnod · hwyr
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · net {net} (mae arnynt i ni)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · net {net} (mae arnom iddynt)
+rp_net_squared	{party} · AR {ar} · AP {ap} · net {net} (wedi setlo)
+rp_as_of	Ar {date}
+rp_no_balances	Dim balansau.
+rp_no_open_balances	Dim balansau agored.
+rp_no_open_payables	Dim dyledion agored i'w talu.
+rp_no_ar_ap	Dim balansau AR/AP.
+rp_no_bank_posts	Dim cofnodion banc eto.
+rp_move_till_to_bank	{day} Til → banc {amount}
+rp_move_bank_to_till	{day} Banc → til {amount}
+rp_move_bank_in	{day} Banc i mewn {amount}
+rp_move_bank_out	{day} Banc allan {amount}
+rp_bills	Biliau
+rp_items_sold	Eitemau a werthwyd
+rp_revenue	Refeniw
+rp_cogs	Cost nwyddau a werthwyd
+rp_gross	Elw gros (refeniw − cost)
+rp_net_after_expenses	Net (gros − treuliau)
+rp_bank_balance_now	Balans banc nawr
+rp_they_owe_us	Mae arnynt ddyled i ni (debyd / AR)
+rp_we_owe_them	Mae arnom ddyled iddynt (credyd / AP)
+rp_total_debit	Cyfanswm debyd (AR)
+rp_total_credit	Cyfanswm credyd (AP)
+rp_age_0_7	0–7 diwrnod
+rp_age_8_30	8–30 diwrnod
+rp_age_31	31+ diwrnod
+rp_advances_held	Blaendaliadau a ddelir
+rp_total_we_owe	Cyfanswm sydd arnom
+rp_cash_in_hand	Arian parod mewn llaw (til)
+rp_debtors	Dyledwyr (mae arnynt ddyled i ni)
+rp_total_assets	Cyfanswm asedau
+rp_creditors	Credydwyr (mae arnom ddyled iddynt)
+rp_total_liabilities	Cyfanswm rhwymedigaethau
+rp_net_position	Safle net (asedau − rhwymedigaethau)

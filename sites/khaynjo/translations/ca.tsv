@@ -183,7 +183,6 @@ acct_signed_in_as	Sessió iniciada com a
 acct_status	Estat
 acct_sign_in_methods	Mètodes d’inici de sessió
 acct_cloud_username	Nom d’usuari al núvol
-acct_plan	Pla
 acct_resend_verify	Torna a enviar el correu de verificació
 acct_sign_out	Tanca la sessió
 acct_current_password	Contrasenya actual
@@ -249,6 +248,21 @@ acct_pay_declined	El pagament s’ha rebutjat o ha fallat
 acct_pay_failed_detail	{detail}. El teu pla no ha canviat.
 acct_checkout_closed	S’ha tancat la compra — no s’ha completat cap pagament. El teu pla no ha canviat.
 acct_checkout_failed	La compra ha fallat
+acct_err_cloud_unreachable	No es pot connectar amb el servei del núvol. Comprova la connexió a internet i torna-ho a provar.
+acct_err_signed_out	La teva sessió ha caducat. Torna a iniciar la sessió i després torna-ho a provar.
+acct_err_shop_not_linked	Aquesta botiga encara no està vinculada al núvol. A l'aplicació, obre Ajustos → Compte de Khaynjo i inicia la sessió allà; després torna-ho a provar.
+acct_err_shop_other_account	Aquesta botiga està vinculada a un altre compte. Inicia la sessió amb aquest compte per pagar-la.
+acct_err_shop_missing	Aquesta pàgina no sap per a quina botiga has de pagar. Tria la botiga a Les teves botigues de la pàgina Compte, o prem Botiga del núvol a l'aplicació (Ajustos → Compte de Khaynjo).
+acct_err_offer_gone	Aquesta oferta ha canviat. Torna a carregar la pàgina i torna a triar.
+acct_err_out_of_range	Aquesta quota o velocitat no es pot comprar. Torna a triar a la pàgina Botiga.
+acct_err_payment_service	No s'ha pogut iniciar el pagament. Torna-ho a provar d'aquí a uns minuts.
+acct_shops_heading	Les teves botigues
+acct_shops_none	Encara no hi ha cap botiga vinculada a aquest compte. A l'aplicació Khaynjo, obre Ajustos → Compte de Khaynjo i inicia la sessió allà.
+acct_shop_unnamed	Botiga {id}
+acct_shop_buy	Compra o renova el núvol
+acct_shop_grace	{plan} · va acabar el {date} · encara sincronitza durant poc temps — renova'l per mantenir-lo
+acct_shop_retrieve_only	{plan} · va acabar el {date} · ja no sincronitza; la còpia de seguretat encara es pot restaurar durant poc temps
+acct_shop_ended	{plan} · va acabar el {date}
 acct_agent_heading	Agent comercial (opcional)
 acct_agent_hint	Si t’ha ajudat un agent comercial, introdueix el seu identificador. Gotigin s’encarrega de pagar-li — res de més a la teva factura.
 acct_agent_id	Identificador de l’agent comercial

@@ -1447,6 +1447,545 @@ msg_table_order_changed	Tämän pöydän tilaus on muuttunut — tarkista se, si
 msg_cloud_delete_pending	Pilven varmuuskopiota ei ole vielä poistettu ({why}). Pilvisynkronointi pysyy pois päältä, kunnes se on poistettu; Khaynjo yrittää edelleen.
 msg_cloud_sign_in_ended	Kirjautumisesi Khaynjo-pilveen on päättynyt, joten tätä kauppaa ei varmuuskopioida. Kirjaudu uudelleen: Asetukset → Khaynjo tili.
 msg_cloud_changes_held	Muutoksia ei voitu varmuuskopioida: {n}. Khaynjo-pilvi siirsi ne sivuun. Ne pysyvät tällä laitteella; uudemmat muutokset varmuuskopioidaan tavalliseen tapaan.
+msg_cloud_no_plan	Tällä kaupalla ei ole voimassa olevaa pilvipakettia — mitään ei varmuuskopioida pilveen. Kassa toimii kuten ennenkin.
+msg_cloud_plan_ended	Tämän kaupan pilvipaketti on päättynyt — mitään ei varmuuskopioida pilveen. Kassa toimii kuten ennenkin.
+msg_cloud_support_only	Tämän kaupan paketti sisältää vain tuen — pilvivarmuuskopiointi ei kuulu siihen.
+msg_cloud_retrieve_only	Tämän kaupan pilvipaketti on päättynyt. Sen pilvikopion voi yhä noutaa; uusia muutoksia ei varmuuskopioida.
+msg_cloud_caught_up	Ajan tasalla pilven kanssa.
+msg_cloud_sync_in_progress	Synkronointi käynnissä…
+msg_cloud_paused_after_wipe	Synkronointi keskeytetty tyhjennyksen jälkeen — valitse Palauta tai Aloita tyhjästä kohdassa Varmuuskopio.
+msg_cloud_not_backed_up	Muutoksia, joita ei ole vielä varmuuskopioitu: {n}.
+msg_cloud_waiting_to_apply	Pilven muutoksia odottaa käyttöönottoa: {n}.
+msg_cloud_unsent_and_waiting	Lähettämättä paikallisesti: {unsent}, pilvestä odottaa käyttöönottoa: {n}.
+msg_cloud_sync_sent_received	Pilvisynkronointi: lähetetty {n} · vastaanotettu {total} · {state}
+msg_cloud_plan_live_size	Reaaliaikainen pilvi · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Reaaliaikainen pilvi
+msg_cloud_plan_paid_until	Tämän kaupan pilvipaketti: {plan}, maksettu {date} asti.
+msg_cloud_plan_open_ended	Tämän kaupan pilvipaketti: {plan}.
+msg_cloud_plan_in_grace	Tämän kaupan pilvipaketti päättyi {date}. Se varmuuskopioi vielä hetken; uusi se kohdassa Pilvikauppa.
+msg_did_not_finish_a_page	”{name}” ei saanut sivua valmiiksi
+msg_did_not_finish_the_job	”{name}” ei saanut työtä valmiiksi
+msg_did_not_start_a_page	”{name}” ei aloittanut sivua
+msg_did_not_take_the_job	”{name}” ei ottanut työtä vastaan
+msg_did_not_take_the_page	”{name}” ei ottanut sivua vastaan
+msg_took_none_of_the_job	”{printer}” ei ottanut työstä mitään vastaan
+msg_amount_cannot_be_negative	Summa ei voi olla negatiivinen
+msg_android_printmanager_refused_the_image	Android PrintManager hylkäsi kuvatyön
+msg_android_printmanager_refused_the_job	Android PrintManager hylkäsi työn
+msg_android_has_no_system_printer	Androidissa ei ole järjestelmän tulostinajureita keittiölipuille — käytä verkko-osoitetta (host:9100) kohdassa Asetukset → Tulostimet
+msg_android_print_service_is_only	Androidin tulostuspalvelu on vain Androidissa
+msg_app_template_is_not_offered	Sovelluksen mallia ei nyt tarjota
+msg_area_order_saved	Alueiden järjestys tallennettu
+msg_at_most_custom_bill_lines	Enintään {n} omaa laskun riviä
+msg_at_most_custom_kot_lines	Enintään {n} omaa KOT-riviä
+msg_backup_created	Varmuuskopio luotu
+msg_bluetooth_address_must_be_six	Bluetooth-osoitteen on oltava kuusi tavua (saatiin {s}) — käytä muotoa bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Bluetooth-tulostusta ei tueta tässä järjestelmässä
+msg_bluetooth_write_failed_for_pair	Bluetooth-kirjoitus epäonnistui laitteelle {mac} — parita tulostin, ja jos Android pyytää sallimaan ”Lähellä olevat laitteet”, salli se ja tulosta uudelleen
+msg_book_selected_add_opening_items	Kirja valittu — lisää avaavat tuotteet / luotto alle, sitten ”Valmis — avaa kirjat”
+msg_booking_not_found	Varausta ei löytynyt
+msg_busy	Varattu
+msg_cancelled	Peruttu
+msg_cannot_change_owner_setup_this	Omistaja-asetuksia ei voi muuttaa näin
+msg_category_set_to_add_or	Luokaksi asetettu {category} — lisää tai tallenna tuote, niin se menee sinne
+msg_checking_whatsapp	Tarkistetaan WhatsAppia…
+msg_could_not_read_that_backup	Varmuuskopiota ei voitu lukea
+msg_could_not_read_that_photo	Kuvaa ei voitu lukea
+msg_could_not_read_the_category	Luokan kuvaa ei voitu lukea: {e}
+msg_could_not_read_the_file	Tiedostoa ei voitu lukea: {e}
+msg_could_not_read_the_icon	Kuvaketta ei voitu lukea: {e}
+msg_could_not_read_the_photo	Valokuvaa ei voitu lukea: {e}
+msg_could_not_read_the_picture	Kuvaa ei voitu lukea: {e}
+msg_could_not_remove_they_are	Henkilöä {removed_name} ei voitu poistaa — hän on yhä tiimissä
+msg_could_not_start_the_copy	Kopiointia ei voitu aloittaa
+msg_count_the_drawer_and_type	Laske kassalaatikko ja kirjoita käteissumma
+msg_counted_cash_cannot_be_negative	Laskettu käteinen ei voi olla negatiivinen
+msg_creating_backup	Luodaan varmuuskopiota…
+msg_currency	Valuutta: {code}
+msg_customer_has_no_phone_number	Asiakkaalla ei ole puhelinnumeroa
+msg_customer_has_not_consented_to	Asiakas ei ole antanut suostumusta WhatsApp-viesteihin
+msg_days_must_be_a_number	Päivien on oltava luku (1–90)
+msg_decode_image	Kuvan purku: {e}
+msg_deleting_cloud_backup	Poistetaan pilvivarmuuskopiota…
+msg_device_gone	Laite poissa
+msg_diagnostics_level	Diagnostiikkataso: {level}
+msg_diagnostics_not_ready	Diagnostiikka ei ole valmis
+msg_downloaded_shelf_is_empty	Ladattujen hylly on tyhjä
+msg_encode_webp	WebP-koodaus: {e}
+msg_enter_seconds_as_a_number	Anna sekunnit lukuna (3–60)
+msg_factor_must_be_a_number	Kertoimen on oltava luku > 0
+msg_finish_owner_pin_setup_before	Viimeistele Omistajan PIN ennen henkilökunnan lisäämistä
+msg_gateway_address_or_token_is	Yhdyskäytävän osoite tai tunnus on tyhjä
+msg_guest_name_required	Vieraan nimi vaaditaan
+msg_guests_can_t_be_negative	Vieraiden määrä ei voi olla negatiivinen
+msg_guests_must_be_a_whole	Vieraiden määrän on oltava kokonaisluku
+msg_icon_selected_tap_save_brand	Kuvake valittu — napauta ”Tallenna merkki”
+msg_importing_the_menu_template_on	Tuodaan ruokalistan mallia kaupan laitteelle…
+msg_items_must_be_a_number	Tuotteiden määrän on oltava luku (1–100)
+msg_local_wipe_done_cloud_delete	Paikallinen tyhjennys tehty; pilvestä poisto vaatii kirjautuneen istunnon
+msg_login_saved_for	Kirjautumistiedot tallennettu: {who}
+msg_making_backup_copy	Tehdään varmuuskopiota…
+msg_menu_photos_ready	Ruokalistan kuvat valmiina ({n})
+msg_missing_backups_import_branch_snapshot	Puuttuu backups/import_branch_snapshot.json
+msg_missing_product	Tuote puuttuu
+msg_name_required	Nimi vaaditaan
+msg_new_pairing_code_devices_already	Uusi parituskoodi {code} — jo paritetut laitteet toimivat edelleen
+msg_new_party_form_cleared	Uusi osapuoli — lomake tyhjennetty
+msg_no_autostart_folder_on_this	Tässä järjestelmässä ei ole automaattikäynnistyksen kansiota
+msg_no_books_open	Kirjoja ei ole avattu
+msg_no_branch_matches	Mikään toimipiste ei vastaa hakua ”{branch}”
+msg_no_home_folder_on_this	Tässä järjestelmässä ei ole kotikansiota
+msg_no_local_server_tests_use	Ei paikallista palvelinta (testit käyttävät omia kirjojaan)
+msg_no_local_server_yet_choose	Ei vielä paikallista palvelinta — valitse ”Palvelin”-tila
+msg_no_menu_item_named	Ruokalistalla ei ole tuotetta nimeltä ’{name}’
+msg_no_store_path_to_save	Ei tallennuspolkua tulostimien tallentamiseen
+msg_no_such_uncleared_movement	Tällaista selvittämätöntä tapahtumaa ei ole
+msg_not_a_picker_row	Ei valitsimen rivi
+msg_not_a_unit_row	Ei yksikkörivi
+msg_not_allowed	Ei sallittu
+msg_not_allowed_for_your_role	Ei sallittu roolillesi
+msg_not_allowed_to_change_whatsapp	Et saa muuttaa WhatsApp-suostumusta
+msg_not_allowed_to_change_whatsapp_2	Et saa muuttaa WhatsApp-asetuksia
+msg_not_allowed_to_send_whatsapp	Et saa lähettää laskuja WhatsAppilla
+msg_not_allowed_to_test_whatsapp	Et saa testata WhatsAppia
+msg_not_base64	Ei base64-muotoa
+msg_nothing_called_in_stock	Varastossa ei ole mitään nimeltä ”{item}”
+msg_nothing_to_attach	Ei mitään liitettävää
+msg_os_document_needs_a_system	Käyttöjärjestelmän asiakirja tarvitsee järjestelmän tulostusjonon — tämä on suora laite. Valitse ESC/POS tai käytä nimettyä jonoa.
+msg_only_owner_can_add_branches	Vain Omistaja voi lisätä toimipisteitä
+msg_only_owner_can_change_in	Vain Omistaja voi muuttaa sovelluksen brändiä
+msg_only_owner_can_export_a	Vain Omistaja voi viedä toimipisteen päivän
+msg_only_owner_can_import_a	Vain Omistaja voi tuoda toimipisteen päivän
+msg_only_owner_can_see_the	Vain Omistaja näkee koosteen
+msg_only_owner_can_switch_branch	Vain Omistaja voi vaihtaa toimipistettä
+msg_opening_csv_picker	Avataan CSV-valitsinta…
+msg_opening_cash_cannot_be_negative	Alkukassa ei voi olla negatiivinen
+msg_opening_cloud_shop	Avataan pilvikauppaa…
+msg_opening_credit_for	Alkuluotto: {party}
+msg_opening_file_picker	Avataan tiedostovalitsinta…
+msg_opening_icon_picker	Avataan kuvakevalitsinta…
+msg_opening_image_picker	Avataan kuvavalitsinta…
+msg_opening_logo_picker	Avataan logovalitsinta…
+msg_opening_photo_picker	Avataan valokuvavalitsinta…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Parita tämä lisäkassa ensin kaupan laitteeseen
+msg_payment_qr_cleared	Maksun QR tyhjennetty
+msg_photo_selected	Kuva valittu: {file}
+msg_pick_a_category_first	Valitse ensin luokka
+msg_pick_a_party_first_parties	Valitse ensin osapuoli (”Osapuolet”-välilehti)
+msg_pick_a_public_template	Valitse julkinen malli
+msg_pick_a_staff_member_to	Valitse kopioitava työntekijä — ei Omistajaa
+msg_pick_a_template	Valitse malli
+msg_pick_who_to_edit_first	Valitse ensin muokattava henkilö — sitten ”Poista valittu”
+msg_picker_cancelled	Valinta peruttu
+msg_preset	Esiasetus: {label}
+msg_qr	QR-koodi: {e}
+msg_quantity_must_be_a_whole	Määrän on oltava kokonaisluku
+msg_quantity_must_be_more_than	Määrän on oltava yli nolla
+msg_read_image	Kuvan luku: {e}
+msg_receipt_copied_file_not_saved	Kuitti kopioitu · tiedostoa ei tallennettu ({e})
+msg_reorder_level_must_be_a	Tilausrajan on oltava kokonaisluku
+msg_restored_from_the_books_before	Palautettu varmuuskopiosta {backup} — sitä edeltävät kirjat on tallennettu nimellä {saved}
+msg_restoring_backup	Palautetaan varmuuskopiota…
+msg_restoring_from_cloud	Palautetaan pilvestä…
+msg_roll_up_ready	Kooste valmis
+msg_select_an_entry_first	Valitse ensin merkintä
+msg_server_database_missing	Palvelimen tietokanta puuttuu
+msg_server_not_found	Palvelinta ei löytynyt
+msg_set_a_upi_id_vpa	Aseta UPI-tunnus (VPA) kohdassa Asetukset → Laskun muoto
+msg_set_amount_must_be_a	Asetetun summan on oltava luku
+msg_set_up_owner_first_then	Määritä ensin Omistaja, lisää sitten henkilökunta kohdassa ”Tiimi”
+msg_sign_in_required	Kirjautuminen vaaditaan
+msg_sign_in_to_cloud_to	Kirjaudu pilveen poistaaksesi varmuuskopion
+msg_sign_in_to_cloud_to_2	Kirjaudu pilveen palauttaaksesi
+msg_stamp_cleared	Leima tyhjennetty
+msg_starting_with_this_computer_is	Käynnistys tämän tietokoneen kanssa ei ole käytettävissä täällä
+msg_station_not_found	Asemaa ei löytynyt
+msg_storage_error	Tallennusvirhe: {e}
+msg_that_booking_is_no_longer	Varaus ei ole enää avoinna
+msg_this_bill_has_no_customer	Tällä laskulla ei ole asiakasta — valitse osapuoli, jolla on puhelinnumero ja suostumus
+msg_this_install_already_has_a	Tässä asennuksessa on jo kaupan palvelin — käytä kohtaa Asetukset → Varmuuskopio → Palauta varmuuskopio.
+msg_type_a_new_pin_a	Kirjoita uusi PIN, uusi salasana tai molemmat
+msg_type_an_area_name_e	Kirjoita alueen nimi (esim. AC)
+msg_type_like_buy_2_thali	Kirjoita esimerkiksi: Osta 2 Thali saat 1 Chaas
+msg_type_the_branch_name_to	Kirjoita toimipisteen nimi, johon vaihdetaan
+msg_type_the_uncleared_from_the	Kirjoita selvittämättömän numero (#) luettelosta
+msg_usb_printer_not_found_plug	USB-tulostinta {vid}:{pid} ei löytynyt — kytke se (OTG/host) tai käytä host:9100
+msg_usb_printer_not_found_plug_2	USB-tulostinta {vid}:{pid} ei löytynyt — kytke se tai käytä host:9100
+msg_usb_printing_is_not_supported	USB-tulostusta ei tueta tässä järjestelmässä
+msg_usb_write_failed_for_usb	USB-kirjoitus epäonnistui laitteelle usb:{key} — kytke OTG:llä ja anna USB-lupa
+msg_usb_has_no_cups_queue	USB-laitteella {vid}:{pid} ei ole CUPS-jonoa — lisää tulostin kohdassa Järjestelmäasetukset → Tulostimet tai käytä host:9100
+msg_unknown_booking_status	Tuntematon varauksen tila
+msg_unknown_picker_row	Tuntematon valitsimen rivi
+msg_unlock_as_owner_to_change	Avaa lukitus Omistajana muuttaaksesi brändiä
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloudia ei ole määritetty Palvelimelle
+msg_whatsapp_key_file_is_damaged	WhatsAppin avaintiedosto on vioittunut — ”Katkaise yhteys” ja yhdistä uudelleen
+msg_whatsapp_outcome_unknown_after_upload	WhatsAppin tulos tuntematon latauksen jälkeen — tarkista lähtevät ennen uutta yritystä ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsAppin tulos tuntematon — tarkista lähtevät ennen uutta yritystä ({m})
+msg_windows_does_not_know_the	Windows ei tunne tulostinta ”{name}”
+msg_write_webp	WebP-kirjoitus: {e}
+msg_you_cannot_change_your_own	Et voi muuttaa omia näkymiäsi tai oikeuksiasi — pyydä Omistajaa
+msg_a_slip_could_not_be	kuittia ei voitu piirtää tai lähettää (sisäinen virhe) — tulosta se uudelleen
+msg_bad_bluetooth_address	virheellinen Bluetooth-osoite {mac}
+msg_bad_usb_id	virheellinen USB-tunnus
+msg_bad_usb_id_use_usb	virheellinen USB-tunnus {raw} — käytä muotoa usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	Bluetooth-pistoketta ei voi avata — onko BlueZ asennettu ja Bluetooth päällä?
+msg_cannot_open_usb_printer_windows	USB-tulostinta {vid}:{pid} ei voi avata (Windows error {code})
+msg_cannot_open_for_windows_error	porttia {port} ei voi avata kohteelle {what} (Windows error {code}) — onko se päällä ja kantaman sisällä?
+msg_cannot_open	porttia {port} ei voi avata: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth-tulostinta {mac} ei tavoiteta ({err}) — parita se ensin järjestelmäasetuksissa
+msg_content_targets_exist_on_android	content://-kohteita on vain Androidissa
+msg_content_write_failed	content://-kirjoitus epäonnistui
+msg_decrypt_failed_reconnect_whatsapp_credential	salauksen purku epäonnistui — yhdistä WhatsApp-tunnukset uudelleen
+msg_encrypt_failed	salaus epäonnistui
+msg_full_patch_missing_books	täydestä päivityksestä puuttuvat kirjat
+msg_held_job_could_not_be	pidätettyä työtä {job} ei voitu poistaa (Windows error {code}); luettu: {read}
+msg_last_session_mode_must_be	edellisen istunnon tilan on oltava palvelin tai pääte
+msg_lp_did_not_start	lp ei käynnistynyt ({e})
+msg_lpstat_did_not_start	lpstat ei käynnistynyt ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key puuttuu
+msg_no_bluetooth_com_port_for	laitteelle {mac} ei ole Bluetooth COM -porttia — parita tulostin ja ota sarjaportti käyttöön
+msg_no_bluetooth_serial_device_for	laitteelle {mac} ei ole Bluetooth-sarjalaitetta — parita tulostin kohdassa Järjestelmäasetukset
+msg_no_printing_system_cups_add	ei tulostusjärjestelmää (CUPS) — lisää keittiön tulostin muodossa host:9100 kohdassa Asetukset → Tulostimet
+msg_pick_a_real_printer	valitse oikea tulostin
+msg_pick_the_kitchen_printer_by	valitse keittiön tulostin nimellä tai käytä verkko-osoitetta (host:9100) kohdassa Asetukset → Tulostimet
+msg_print_worker_failed_to_start	tulostustyöntekijä ei käynnistynyt ({e})
+msg_print_worker_stopped_restart_the	tulostustyöntekijä pysähtyi — käynnistä sovellus uudelleen ja yritä sitten uudelleen
+msg_printing_is_not_supported_on	tulostusta ei tueta tässä järjestelmässä
+msg_secret_blob_too_short	salainen data on liian lyhyt
+msg_the_driver_of_did_not	tulostimen ”{name}” ajuri ei antanut asetuksiaan
+msg_the_driver_of_did_not_2	tulostimen ”{name}” ajuri ei avautunut
+msg_the_driver_of_does_not	tulostimen ”{name}” ajuri ei kerro, mille paperille se on asetettu
+msg_the_driver_of_does_not_2	jonon {queue} ajuri ei kerro, mille paperille se on asetettu
+msg_the_driver_of_lists_no	jonon {queue} ajuri ei luettele paperikokoja
+msg_the_job_could_not_be	työtä ei voitu pidättää (Windows error {code})
+msg_the_job_s_size_could	työn kokoa ei voitu lukea (Windows error {code})
+msg_the_paper_is_chosen_in	paperi valitaan järjestelmän tulostusikkunassa
+msg_the_paper_sizes_of_could	jonon {queue} paperikokoja ei voitu lukea ({e})
+msg_the_slip_could_not_be	kuittia ei voitu piirtää
+msg_the_spooled_job_could_not	jonossa olevaa työtä ei voitu lukea (Windows error {code}); koko {size}
+msg_thermal_bytes_need_network_bluetooth	lämpötulostimen tavut tarvitsevat verkon, Bluetoothin, USB:n tai nimetyn jonon — Androidin tulostus on käyttöjärjestelmän asiakirjalle
+msg_this_computer_has_no_default	tällä tietokoneella ei ole oletustulostinta
+msg_this_computer_has_no_printing	tällä tietokoneella ei ole tulostusjärjestelmää (CUPS) — kuitti avattiin sen sijaan
+msg_ws_closed	ws suljettu
+msg_ws_handshake_closed	ws-kättely suljettu
+msg_ws_handshake_too_large	ws-kättely liian suuri
+msg_ws_send_failed	ws-lähetys epäonnistui
+msg_ws_silent	ws hiljaa
+msg_ws_upgrade_refused	ws-päivitys hylätty: {why}
+msg_is_not_a_printer_address	{addr} ei ole tulostimen osoite
+msg_for_kitchen_tickets_prefer_a	{detail} — keittiölipuille suosi verkko-osoitetta (host:9100) kohdassa Asetukset → Tulostimet
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} tarvitsee CUPS raw -jonon, tai käytä host:9100
+msg_set_your_price_then_add	{name} — aseta hintasi, sitten ”Lisää tuote”
+msg_did_not_take_the_whole	{what} ei ottanut koko lippua vastaan
+msg_empty_file	Tyhjä tiedosto
+msg_unknown_guest_list	Tuntematon vieraslista '{other}'
+msg_party_not_found	Osapuolta ei löytynyt
+msg_unknown_menu_template	Tuntematon ruokalistapohja '{template_id}'
+msg_csv_must_be_utf_8	CSV:n on oltava UTF-8-tekstiä
+msg_unknown_bank_movement	Tuntematon pankkitapahtuma
+msg_branch_not_found	Toimipistettä ei löytynyt
+msg_only_owner_or_admin_can	Vain Omistaja tai Ylläpitäjä voi tyhjentää historian
+msg_that_item_is_no_longer	Tuote ei ole enää kohdassa Tuotteet
+msg_private_code_must_be_digits	Yksityisessä koodissa on oltava {PRIVATE_CODE_LEN} numeroa
+msg_private_code_must_be_digits_2	Yksityisessä koodissa saa olla vain numeroita
+msg_unsupported_catalogue_index_schema_want	Luettelon hakemiston skeemaa {n} ei tueta (odotettiin {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Luettelon manifestin skeemaa {n} ei tueta (odotettiin {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Luettelon manifestista puuttuu tunniste
+msg_catalogue_manifest_missing_title	Luettelon manifestista puuttuu otsikko
+msg_template_id_required	Pohjan tunniste vaaditaan
+msg_unsafe_catalogue_path	Vaarallinen luettelopolku '{rel}'
+msg_download_state	latauksen tila: {e}
+msg_checksum_mismatch	Tarkistussumma ei täsmää: {rel}
+msg_unsupported_items_index_schema_want	Tuotehakemiston skeemaa {n} ei tueta (odotettiin {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Hyllypaketit ovat vain julkisia
+msg_stub_template	runkopohja: {e}
+msg_catalogue_manifest_missing_template	Luettelon manifestista puuttuu pohja
+msg_template_checksum_mismatch	Pohjan tarkistussumma ei täsmää
+msg_no_template_json_in	Kohteessa {path} ei ole template.json-tiedostoa
+msg_currency_scale_overflow	Valuutan mittakaavan ylivuoto
+msg_amount_overflow	Summan ylivuoto
+msg_money_overflow	Rahamäärän ylivuoto
+msg_bad_modifier_price_for	Virheellinen lisävalinnan hinta kohteelle '{name}'
+msg_modifier_price_cannot_be_negative	Lisävalinnan hinta ei voi olla negatiivinen
+msg_option_group_needs_a_name	Valintaryhmä tarvitsee nimen (esim. Size*: Small=199 tai Toppings+3: …)
+msg_bad_max_after_in_use	Virheellinen enimmäismäärä +-merkin jälkeen kohdassa '{raw}' — käytä muotoa Toppings+3:
+msg_add_on_max_is_at	Lisukkeita enintään 20
+msg_bad_schedule_price_in	Virheellinen aikataulun hinta kohdassa '{part}'
+msg_schedule_price_cannot_be_negative	Aikataulun hinta ei voi olla negatiivinen
+msg_schedule_window_needs_a_time	Aikaikkuna tarvitsee aikavälin
+msg_schedule_needs_hh_mm_hh	Aikataulu tarvitsee muodon HH:MM-HH:MM kohdassa '{part}'
+msg_time_range_needs_hh_mm	Aikaväli tarvitsee muodon HH:MM-HH:MM, saatiin '{s}'
+msg_bad_time_want_hh_mm	Virheellinen aika '{s}' (muoto HH:MM)
+msg_bad_day	Virheellinen päivä '{a}'
+msg_not_a_branch_snapshot	Ei toimipisteen tilannevedos: {e}
+msg_not_a_plain_http_s	ei pelkkä http(s)-osoite
+msg_a_development_build_talks_only	kehitysversio keskustelee vain tämän koneen tai lähiverkon kanssa, ei kohteen {host} kanssa
+msg_a_release_build_talks_to	julkaisuversio keskustelee tuotannon kanssa vain https:n kautta
+msg_a_release_build_never_talks	julkaisuversio ei koskaan keskustele paikallisen tai lähiverkon osoitteen kanssa ({host})
+msg_type_a_range_like_d1	Kirjoita väli, esim. D1-D20
+msg_quantity_required	Määrä vaaditaan
+msg_quantity_must_be_a_number	Määrän on oltava numero
+msg_amount_required	Summa vaaditaan
+msg_invalid_amount	Virheellinen summa
+msg_too_many_decimal_places	Liikaa desimaaleja
+msg_invalid_percent	Virheellinen prosentti
+msg_percent_must_be_between_0	Prosentin on oltava välillä 0–100
+msg_this_template_is_for_not	Tämä pohja on sovellukselle {app}, ei Khaynjolle
+msg_this_template_needs_a_newer	Tämä pohja vaatii uudemman Khaynjon — päivitä sovellus ensin
+msg_windows_did_not_allow_it	Windows ei sallinut sitä (järjestelmänvalvojan kehote hylättiin)
+msg_the_firewall_rule_was_not	Palomuurisääntöä ei lisätty — pyydä apua tämän PC:n järjestelmänvalvojatilin haltijalta
+msg_no_admin_prompt_on_this	Tällä tietokoneella ei ole järjestelmänvalvojan kehotetta (pkexec: {e}) — avaa TCP {DEFAULT_PORT} ja UDP {DISCOVERY_PORT} sen palomuurissa
+msg_the_firewall_still_blocks_tcp	Palomuuri estää yhä TCP {DEFAULT_PORT} -portin — avaa se palomuurin asetuksista
+msg_could_not_free_port_for	Porttia {DEFAULT_PORT} ei voitu vapauttaa tälle liikkeelle — käynnistä sovellus uudelleen
+msg_shop_lan_is_starting_tap	Liikkeen lähiverkko käynnistyy — napauta uudelleen Salli lisäkassat
+msg_port_is_busy_close_the	Portti {DEFAULT_PORT} on varattu — sulje toinen kassasovellus tältä tietokoneelta ja napauta uudelleen Salli lisäkassat ({e})
+msg_every_sent_dish_is_skipped	Jokainen lähetetty annos on ohitettu — napauta Tulosteessa niitä, jotka tulostetaan uudelleen
+msg_missing_kot_id_send_a	KOT-tunniste puuttuu — lähetä ensin KOT ja tulosta sitten uudelleen
+msg_kot_has_no_dishes_to	KOT {kot_no}: ei tulostettavia annoksia
+msg_not_allowed_to_reprint_kitchen	Ei oikeutta tulostaa keittiöön uudelleen: {name}
+msg_no_cancelled_dishes_on_this	Tässä tilauksessa ei ole peruttuja annoksia
+msg_not_allowed_to_print_kitchen	Ei oikeutta tulostaa keittiöön: {name}
+msg_connection_closed_before_the_request	yhteys katkesi ennen kuin pyyntö valmistui
+msg_customer_not_found_pick_an	Asiakasta ei löytynyt — valitse olemassa oleva osapuoli
+msg_customer_required	Asiakas vaaditaan
+msg_bad_pay_method	virheellinen maksutapa
+msg_table_not_found_2	pöytää ei löytynyt
+msg_needs_a_customer	{what} vaatii asiakkaan
+msg_multi_tender_sale_must_use	Usean maksutavan myynnissä on käytettävä maksutapaa Jaa
+msg_amount_does_not_fit_in	Summa {value} ei mahdu 64-bittiseen kokonaislukuun (ylivuoto)
+msg_expected_a_whole_number_got	Odotettiin kokonaislukua, saatiin {value}
+msg_could_not_build_bill_image	laskun kuvaa ei voitu luoda
+msg_these_books_were_written_by	Nämä kirjat on kirjoittanut uudempi Khaynjo (skeema {from}). Asenna se versio avataksesi ne — tämä versio avaa vain skeeman {SCHEMA_VERSION} ja vanhemmat. Tiedostojasi ei muutettu.
+msg_could_not_check_the_books	Kirjoja ei voitu tarkistaa: {e}
+msg_these_books_are_damaged_restore	Nämä kirjat ovat vahingoittuneet ({check}). Palauta varmuuskopio kohdasta Asetukset → Varmuuskopio (tai kopioi ehjä .sqlite3 varmuuskopiokansioon). Tiedostoa ei päivitetty.
+msg_owner_pin_is_already_set	Omistajan PIN on jo asetettu
+msg_pin_must_be_4_12	PIN-koodissa on oltava 4–12 numeroa
+msg_owner_account_missing	Omistajan tili puuttuu
+msg_no_pin_reset_is_pending	PIN-koodin nollausta ei ole odottamassa
+msg_choose_a_pin_other_than	Valitse jokin muu PIN kuin 0000
+msg_pairing_code_missing	parituskoodi puuttuu
+msg_server_address_required	Palvelimen osoite vaaditaan
+msg_server_id_missing	palvelimen tunniste puuttuu
+msg_opening_credit_is_only_during	Avausluoton voi kirjata vain käyttöönoton aikana
+msg_only_the_owner_can_seed	Vain Omistaja voi kirjata avausluoton
+msg_opening_balance_must_be_0	Avaussaldon on oltava > 0
+msg_table_name_required	Pöydän nimi vaaditaan
+msg_a_table_named_already_exists	Pöytä nimeltä {name} on jo olemassa
+msg_this_table_has_an_open	Tällä pöydällä on avoin tilaus — laskuta, siirrä tai vapauta se ensin
+msg_product_not_found	Tuotetta ei löytynyt
+msg_no_printer_for_that_place	Paikalle ei ole tulostinta — määritä tulostin liikkeen laitteella
+msg_kitchen_no_station_does_not	Keittiö (ei asemaa) ei tulosta
+msg_enter_at_least_one_payment	Syötä vähintään yksi maksusumma
+msg_do_not_nest_mixed_pay	Älä sisäkkäistä yhdistelmämaksuja
+msg_use_cash_upi_card_and	Käytä maksutapoja Käteinen, UPI, Kortti ja/tai Luotto
+msg_each_tender_can_appear_only	Kukin maksutapa voi esiintyä vain kerran
+msg_pick_a_customer_for_the	Valitse asiakas Luotto-osuudelle
+msg_payment_parts_must_equal_bill	Maksuosuuksien ({sum}) on vastattava laskua ({charged})
+msg_a_0_bill_needs_one	₹0:n lasku tarvitsee yhden maksutavan summalla ₹0
+msg_each_payment_amount_must_be	Jokaisen maksusumman on oltava > 0
+msg_expense_must_be_0	Kulun on oltava > 0
+msg_not_allowed_to_log_expenses	Ei oikeutta kirjata kuluja
+msg_say_how_the_expense_was	Kerro, miten kulu maksettiin
+msg_payment_parts_must_equal_the	Maksuosuuksien ({sum}) on vastattava kulua ({amount_paise})
+msg_each_part_must_be_0	Jokaisen osuuden on oltava > 0 ja maksettu käteisellä, pankilla, UPI/rail-maksuna tai kortilla
+msg_amount_must_be_0	Summan on oltava > 0
+msg_not_allowed_to_post_bank	Ei oikeutta kirjata pankkitapahtumia
+msg_bank_movement_not_found	Pankkitapahtumaa ei löytynyt
+msg_unknown_language	Tuntematon kieli
+msg_unknown_country_code	Tuntematon maakoodi "{code}"
+msg_tax_rate_name_required	Verokannan nimi vaaditaan
+msg_tax_rate_must_be_between	Verokannan on oltava välillä 0–100 %
+msg_tax_rate_not_found	Verokantaa ei löytynyt
+msg_no_tax_rate_named_type	Verokantaa nimeltä "{typed}" ei ole — kirjoita nimi tai prosentti
+msg_tax_must_be_between_0	Veron % on oltava välillä 0–100
+msg_only_the_owner_can_change	Vain Omistaja voi muuttaa lisäkassoja
+msg_only_the_owner_can_change_2	Vain Omistaja voi muuttaa nollasummaisia myyntejä
+msg_period_must_be_1_90	Jakson on oltava 1–90 päivää
+msg_show_between_1_and_100	Näytä 1–100 tuotetta
+msg_use_jpg_jpeg_png_or	Käytä jpg-, jpeg-, png- tai webp-muotoa (tallennetaan WebP-muodossa)
+msg_business_name_required	Yrityksen nimi vaaditaan
+msg_active_branch_missing	Aktiivinen toimipiste puuttuu
+msg_branch_name_required	Toimipisteen nimi vaaditaan
+msg_branch_name_already_used	Toimipisteen nimi on jo käytössä
+msg_category_not_found	Luokkaa ei löytynyt
+msg_category_name_required	Luokan nimi vaaditaan
+msg_station_name_required	Aseman nimi vaaditaan
+msg_a_kitchen_station_named_already	Keittiöasema nimeltä {name} on jo olemassa
+msg_station_required	Asema vaaditaan
+msg_stock_change_must_not_be	Varastomuutos ei saa olla nolla
+msg_not_enough_stock_for_on	Varastoa ei ole tarpeeksi tuotteelle {item}: varastossa {on_hand}
+msg_purchase_needs_at_least_one	Ostossa on oltava vähintään yksi tuote
+msg_on_account_purchase_needs_a	Tililtä tehtävä osto vaatii toimittajaosapuolen
+msg_supplier_party_not_found	Toimittajaosapuolta ei löytynyt
+msg_purchase_quantity_must_be_0	Ostomäärän on oltava > 0
+msg_unit_cost_cannot_be_negative	Yksikköhinta ei voi olla negatiivinen
+msg_product_not_found_2	Tuotetta ei löytynyt: {product_id}
+msg_type_delete_cloud_to_wipe	Kirjoita DELETE CLOUD, niin myös pilvivarmuuskopio poistetaan
+msg_snapshot_has_no_branch_id	Tilannevedoksessa ei ole toimipisteen tunnistetta
+msg_that_snapshot_is_from_this	Tilannevedos on tämän laitteen omasta toimipisteestä
+msg_type_the_variants_e_g	Kirjoita vaihtoehdot, esim. Half=120, Full=200
+msg_note_text_required	Muistiinpanon teksti vaaditaan
+msg_use_jpg_jpeg_png_or_2	Käytä jpg-, jpeg-, png- tai webp-muotoa
+msg_use_pdf_or_txt	Käytä pdf- tai txt-muotoa
+msg_unknown_attachment_entity	Tuntematon liitteen kohde
+msg_no_file_on_this_attachment	Tässä liitteessä ei ole tiedostoa
+msg_credit_limit_exceeded_outstanding_limit	Luottoraja ylittyi: avoinna {owed} / raja {limit} (paise)
+msg_not_enough_stock_for_on_2	Varastoa ei ole tarpeeksi tuotteelle {item}: varastossa {on_hand}, laskulla {qty}
+msg_voucher_balance_changed_clear_redeem	Lahjakortin saldo muuttui — poista lunastus ja yritä uudelleen
+msg_split_parts_must_equal_bill	Jaon osuuksien ({sum}) on vastattava laskua ({total_paise})
+msg_amend_reason_required	Oikaisun syy vaaditaan
+msg_only_completed_sales_can_be	Vain valmiita myyntejä voi oikaista
+msg_sale_not_found_or_not	Myyntiä ei löytynyt tai sitä ei voi oikaista
+msg_not_allowed_to_void	Ei oikeutta mitätöidä
+msg_void_reason_required	Mitätöinnin syy vaaditaan
+msg_sale_not_found_or_already	Myyntiä ei löytynyt tai se on jo mitätöity
+msg_not_allowed_to_undo	Ei oikeutta kumota
+msg_sale_already_voided	Myynti on jo mitätöity
+msg_too_late_to_undo_void	Liian myöhäistä kumota — mitätöi myynti sen sijaan Päiväkirjasta
+msg_only_the_seller_can_undo	Vain myyjä voi kumota tämän myynnin
+msg_not_allowed_to_refund	Ei oikeutta hyvittää
+msg_refund_reason_required	Hyvityksen syy vaaditaan
+msg_sale_not_found_or_not_2	Myyntiä ei löytynyt tai sitä ei voi hyvittää
+msg_only_the_owner_can_forget	Vain Omistaja voi unohtaa paritetun laitteen
+msg_only_the_owner_can_change_3	Vain Omistaja voi vaihtaa parituskoodin
+msg_the_two_pins_do_not	PIN-koodit eivät täsmää
+msg_emergency_pin_must_be_4	Hätä-PIN-koodissa on oltava 4–12 numeroa
+msg_choose_a_pin_that_is	Valitse PIN, joka ei ole kenenkään lukituksen avaus-PIN (ei myöskään omasi)
+msg_choose_a_pin_that_is_2	Valitse PIN, joka ei ole kenenkään kirjautumissalasana
+msg_emergency_server_login_needs_a	Palvelimen hätäkirjautuminen vaatii käyttäjänimen tai sähköpostin
+msg_the_two_passwords_do_not	Salasanat eivät täsmää
+msg_emergency_server_password_must_be	Palvelimen hätäsalasanassa on oltava vähintään 6 merkkiä
+msg_choose_a_password_that_is	Valitse salasana, joka ei ole kenenkään kirjautumissalasana
+msg_choose_a_password_that_is_2	Valitse salasana, joka ei ole kenenkään lukituksen avaus-PIN
+msg_choose_a_username_that_is	Valitse käyttäjänimi, joka ei ole kenenkään henkilöstön kirjautumistunnus
+msg_choose_a_username_that_is_2	Valitse käyttäjänimi, joka ei ole tavallinen pilvisähköpostisi
+msg_pick_staff_not_owner_for	Valitse tälle avaustavalle Henkilöstö, ei Omistaja
+msg_owner_admin_or_manager_pin	Hyväksyntään tarvitaan Omistajan, Ylläpitäjän tai Päällikön PIN
+msg_that_pin_is_not_an	Tämä PIN ei ole Omistajan, Ylläpitäjän eikä Päällikön PIN
+msg_could_not_allocate_a_free	Vapaata käyttäjänimeä ei voitu varata
+msg_staff_name_required	Työntekijän nimi vaaditaan
+msg_username_required	Käyttäjänimi vaaditaan
+msg_username_is_already_used_pick	Käyttäjänimi "{login_id}" on jo käytössä — valitse toinen
+msg_not_allowed_to_manage_team	Ei oikeutta hallita tiimiä
+msg_cannot_create_or_assign_owner	Omistajaa ei voi luoda tai määrittää näin
+msg_cannot_give_a_job_above	Et voi antaa omaasi ylempää tehtävää
+msg_cannot_grant_screens_you_do	Et voi myöntää näkymiä, joita sinulla ei ole
+msg_cannot_grant_rights_you_do	Et voi myöntää oikeuksia, joita sinulla ei ole
+msg_cannot_change_owner_this_way	Omistajaa ei voi muuttaa näin
+msg_only_the_owner_can_change_4	Vain Omistaja voi muuttaa sinua ylemmässä tehtävässä olevaa
+msg_staff_not_found	Työntekijää ei löytynyt
+msg_cannot_change_owner_permissions_this	Omistajan oikeuksia ei voi muuttaa näin
+msg_staff_not_found_or_is	Työntekijää ei löytynyt tai hän on Omistaja
+msg_cannot_change_owner_login_this	Omistajan kirjautumista ei voi muuttaa näin
+msg_password_must_be_at_least	Salasanassa on oltava vähintään 4 merkkiä
+msg_only_the_user_can_change	Vain käyttäjä itse voi vaihtaa oman salasanansa
+msg_only_you_can_change_your	Vain sinä voit vaihtaa oman PIN-koodisi
+msg_only_they_can_change_their	Vain henkilö itse voi vaihtaa oman PIN-koodinsa
+msg_cannot_deactivate_yourself	Et voi poistaa itseäsi käytöstä
+msg_table_is_already_in_use	Pöytä on jo käytössä
+msg_table_is_not_running	Pöytä ei ole käynnissä
+msg_this_table_has_an_open_2	Tällä pöydällä on avoin lasku — kirjaa maksu ensin, sitten pöytä vapautuu
+msg_not_allowed_for_kitchen	Ei sallittu keittiölle
+msg_ticket_already_finished	Lappu on jo valmis
+msg_only_a_finished_ticket_can	Vain valmiin lapun voi palauttaa
+msg_that_ticket_is_too_old	Lappu on liian vanha palautettavaksi
+msg_cannot_recall_this_ticket	Tätä lappua ei voi palauttaa
+msg_scheme_name_required	Kampanjan nimi vaaditaan
+msg_party_name_required	Osapuolen nimi vaaditaan
+msg_has_a_debtor_advance_balance	Osapuolella {name} on velallis-/ennakkosaldo — tasaa tai kirjaa se pois ennen poistamista
+msg_has_a_creditor_ap_balance	Osapuolella {name} on velkojasaldo (ostovelka) — maksa tai kirjaa se pois ennen poistamista
+msg_not_allowed_to_collect_credit	Ei oikeutta periä luottoa
+msg_use_cash_upi_rail_or	Käytä maksutapoja Käteinen, UPI/rail tai Kortti
+msg_only_owner_manager_can_write	Vain Omistaja/Päällikkö voi kirjata luottoa pois
+msg_nothing_to_write_off_balance	Ei mitään kirjattavaa pois — saldo on jo nolla
+msg_write_off_needs_a_reason	Poistokirjaus vaatii syyn
+msg_nothing_payable_for_this_party	Tälle osapuolelle ei ole mitään maksettavaa
+msg_only_owner_manager_can_write_2	Vain Omistaja/Päällikkö voi kirjata ostovelkoja pois
+msg_nothing_to_write_off	Ei mitään kirjattavaa pois
+msg_only_the_owner_can_change_5	Vain Omistaja voi muuttaa, mitkä yksiköt näkyvät valitsimissa
+msg_unknown_unit	Tuntematon yksikkö '{code}'
+msg_unit_code_and_name_required	Yksikön koodi ja nimi vaaditaan
+msg_is_a_currency_not_a	'{code}' on valuutta, ei mittayksikkö — rahaa ei koskaan muunneta kuten painoa tai pituutta
+msg_need_two_different_unit_codes	Tarvitaan kaksi eri yksikkökoodia
+msg_conversion_factor_must_be_0	Muuntokertoimen on oltava > 0
+msg_unit_does_not_exist_add	Yksikköä '{code}' ei ole — lisää yksikkö ensin
+msg_is_a_standard_unit_its	'{from_code}' on vakioyksikkö — sen muunnokset ovat kiinteitä ja automaattisia. Määritä sen sijaan toinen yksikkö (esim. 1 säkki = 25 kg)
+msg_cannot_link_to_different_kinds	Yksikköä {from_code} ({a}) ei voi linkittää yksikköön {to_code} ({b}) — eri mittalajit
+msg_that_would_make_a_loop	Siitä tulisi silmukka — '{to_code}' johtaa jo takaisin yksikköön '{from_code}'
+msg_cannot_convert_to_different_kinds	Yksikköä {from_code} ({from_family}) ei voi muuntaa yksiköksi {to_code} ({to_family}) — eri mittalajit
+msg_converted_quantity_is_too_large	Muunnettu määrä on liian suuri
+msg_could_not_write_the_backup	Varmuuskopiota ei voitu kirjoittaa kohteeseen {path}: {e}
+msg_could_not_copy_the_backup	Varmuuskopiota ei voitu kopioida kohteeseen {path}: {e}
+msg_no_backup_at	Kohteessa {path} ei ole varmuuskopiota
+msg_could_not_restore_the_books	Palautus ei onnistunut — kirjat olivat varattuina; yritä uudelleen
+msg_not_enough_stock_for_on_3	Varastoa ei ole tarpeeksi tuotteelle {name}: varastossa {on_hand}, oikaisu tarvitsee {qty}
+msg_is_damaged_pick_another_backup	{file} on vahingoittunut ({check}) — valitse toinen varmuuskopio
+msg_is_another_app_s_backup	{file} on toisen sovelluksen varmuuskopio, ei näiden kirjojen
+msg_was_made_by_a_newer	{file} on tehty uudemmalla Khaynjolla (skeema {n}); tämä versio avaa skeemaan {SCHEMA_VERSION} asti
+msg_bad_counter_draft	Virheellinen tiskiluonnos: {e}
+msg_no_open_counter_draft_with	Tällä tunnisteella ei ole avointa tiskiluonnosta
+msg_nothing_to_park_add_items	Ei mitään siirrettävää sivuun — lisää tuotteita koriin
+msg_that_counter_draft_is_no	Tiskiluonnos ei ole enää avoinna
+msg_waitlist_entry_not_found_or	Odotuslistan merkintää ei löytynyt tai se on jo istutettu
+msg_waitlist_entry_not_found	Odotuslistan merkintää ei löytynyt
+msg_only_unsent_lines_can_change	Vain lähettämättömien rivien keittiötä voi vaihtaa
+msg_no_open_order_on_that	Pöydällä ei ole avointa tilausta
+msg_no_open_bill	Ei avointa laskua
+msg_need_at_least_as_many	Tasajakoon tarvitaan vähintään yhtä monta tuotetta kuin vieraita
+msg_assign_seat_numbers_on_at	Anna ensin paikkanumerot vähintään kahdelle tuoteryhmälle
+msg_no_items_in_that_category	Luokassa ei ole tuotteita
+msg_price_cannot_be_negative	Hinta ei voi olla negatiivinen
+msg_give_a_percent_or_a	Anna prosentti tai kiinteä summa
+msg_top_up_must_be_positive	Latauksen on oltava positiivinen
+msg_spend_must_be_positive	Käytön on oltava positiivinen
+msg_wallet_has_only	Lompakossa on vain {amount}
+msg_voucher_code_required	Lahjakortin koodi vaaditaan
+msg_voucher_amount_must_be_positive	Lahjakortin summan on oltava positiivinen
+msg_voucher_not_found	Lahjakorttia ei löytynyt
+msg_wrong_pin	Väärä PIN
+msg_is_already_clocked_in	{name} on jo leimannut sisään
+msg_is_not_clocked_in	{name} ei ole leimannut sisään
+msg_add_at_least_one_line	Lisää vähintään yksi rivi
+msg_purchase_order_not_found	Ostotilausta ei löytynyt
+msg_po_already_received_or_cancelled	Ostotilaus on jo vastaanotettu tai peruttu
+msg_unknown_product	Tuntematon tuote {pid}
+msg_no_lines_to_transfer	Ei siirrettäviä rivejä
+msg_bad_transfer_file	Virheellinen siirtotiedosto: {e}
+msg_bad_aggregator_file	Virheellinen välityspalvelun tiedosto: {e}
+msg_at_most_dishes_at_a	Enintään {GUEST_ORDER_MAX_ITEMS} annosta kerrallaan
+msg_no_owner_on_books	Kirjoissa ei ole omistajaa
+msg_that_dish_is_not_on	Annos ei ole vieraiden ruokalistalla — mitään ei lisätty
+msg_type_a_message_first	Kirjoita ensin viesti
+msg_channel_must_be_sms_or	Kanavan on oltava sms tai whatsapp
+msg_is_not_a_quantity	"{value}" ei ole määrä
+msg_must_be_more_than_0	"{value}" on oltava suurempi kuin 0
+msg_write_as_item_quantity_e	Kirjoita "{part}" muodossa Tuote=määrä, esim. Rice=0.2
+msg_reorder_level_can_t_be	Tilausraja ei voi olla negatiivinen
+msg_missing_kot_id	KOT-tunniste puuttuu
+msg_unknown_kot	Tuntematon KOT: {id}
+msg_use_numbers_like_1_to	Käytä numeroita, esim. 1–20
+msg_add_at_most_200_tables	Lisää enintään 200 pöytää kerrallaan
+msg_stock_move_missing_id	stock.move-tietueesta puuttuu tunniste
+msg_stock_ran_out_while_charging	Varasto loppui veloitettaessa tuotetta {product_id}
+msg_read	Luku {path}: {e}
+msg_write	Kirjoitus {path}: {e}
+msg_only_the_owner_can_export	Vain Omistaja voi viedä liikkeen pohjaksi
+msg_is_not_empty	{path} ei ole tyhjä
+msg_scheme_names_an_item_that	Kampanja {scheme} mainitsee tuotteen, joka ei ole enää ruokalistalla
+msg_no_usable_template_json_in	Kohteessa {path} ei ole käyttökelpoista template.json-tiedostoa: {e}
+msg_tax_rate_must_be_between_2	Verokanta {name}: oltava välillä 0–100 %
+msg_recipe_names_not_in_this	{dish}: resepti mainitsee tuotteen {item} — ei tässä pohjassa
+msg_scheme_no_item_named	Kampanja {scheme}: ei tuotetta nimeltä {name}
+msg_shop_logo	Liikkeen logo: {e}
+msg_unknown_staff_role	Tuntematon henkilöstön rooli '{role}'
+msg_unknown_kot_slip_in_shop	Tuntematon kot_slip '{other}' tiedostossa shop_defaults.json
+msg_write_thumb	Pikkukuvan kirjoitus: {e}
+msg_type_the_amount_first	Kirjoita ensin summa
+msg_only_one_way_can_be	Vain yhden tavan voi jättää tyhjäksi (se saa loput)
+msg_each_way_needs_an_amount	Jokainen tapa tarvitsee nollaa suuremman summan
+msg_the_other_ways_already_cover	Muut tavat kattavat jo summan — poista tyhjä
+msg_the_ways_add_up_to	Tapojen summa on {:.2}, ei {:.2}
 msg_no_table_named	Ei pöytää nimeltä ”{name}”
 msg_cancelled_no_slip	{item} peruttu — näkyy «Keittiö»-näytöllä; KOT:n automaattitulostus on pois päältä, joten peruutuslipuketta ei tulosteta
 msg_cancelled_slip	{item} peruttu — keittiö saa peruutuslipukkeen
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	tilaus on nyt tilassa «Lasku»; uusi tulostus lasketaan
 msg_no_bill_printer	Laskua ei tulostettu — laskutulostinta ei ole. Asetukset → Laskun ja KOT:n muoto → Lasku → Tulostimet laskulle
 dc_bills	{n} laskua
 dc_one_bill	1 lasku
+rp_today_by_close	Tänään (päivän sulun mukaan)
+rp_today_by_midnight	Tänään (keskiyöhön)
+rp_outstanding_pack	Avoimet / debet–kredit
+rp_debit_credit	Debet / kredit (osapuolten kirjat)
+rp_party_aging	Osapuolten avoimet (ikä)
+rp_whom_we_owe	Kenelle olemme velkaa (ostovelat)
+rp_party_net	Osapuolen nettoasema
+rp_balance_sheet_title	{venue} — tase (liiketoiminta)
+rp_assets	Varat
+rp_liabilities	Velat
+rp_recent_bank	Viimeisimmät pankki / kassakirja
+rp_period_books	Kauden kirjat {from} → {to}
+rp_dr_row	D {party} · {amount}
+rp_cr_row	K {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} pv · ajallaan
+rp_aging_due	{party} · {amount} · {n} pv · erääntyvä
+rp_aging_overdue	{party} · {amount} · {n} pv · erääntynyt
+rp_aging_advance	{party} · {amount} · ennakko
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} pv · ajallaan
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} pv · erääntyvä
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} pv · erääntynyt
+rp_net_they_owe	{party} · Saam. {ar} · Velat {ap} · netto {net} (velkaa meille)
+rp_net_we_owe	{party} · Saam. {ar} · Velat {ap} · netto {net} (olemme velkaa)
+rp_net_squared	{party} · Saam. {ar} · Velat {ap} · netto {net} (tasattu)
+rp_as_of	Tilanne {date}
+rp_no_balances	Ei saldoja.
+rp_no_open_balances	Ei avoimia saldoja.
+rp_no_open_payables	Ei avoimia ostovelkoja.
+rp_no_ar_ap	Ei myyntisaamisia tai ostovelkoja.
+rp_no_bank_posts	Ei vielä pankkikirjauksia.
+rp_move_till_to_bank	{day} Kassa → pankki {amount}
+rp_move_bank_to_till	{day} Pankki → kassa {amount}
+rp_move_bank_in	{day} Pankkiin {amount}
+rp_move_bank_out	{day} Pankista {amount}
+rp_bills	Laskut
+rp_items_sold	Myydyt tuotteet
+rp_revenue	Liikevaihto
+rp_cogs	Myydyn hankintameno
+rp_gross	Brutto (myynti − hankinta)
+rp_net_after_expenses	Netto (brutto − kulut)
+rp_bank_balance_now	Pankkisaldo nyt
+rp_they_owe_us	Velkaa meille (debet / saamiset)
+rp_we_owe_them	Olemme velkaa (kredit / ostovelat)
+rp_total_debit	Debet yhteensä (saamiset)
+rp_total_credit	Kredit yhteensä (ostovelat)
+rp_age_0_7	0–7 pv
+rp_age_8_30	8–30 pv
+rp_age_31	31+ pv
+rp_advances_held	Saadut ennakot
+rp_total_we_owe	Velkaa yhteensä
+rp_cash_in_hand	Käteinen kassassa
+rp_debtors	Velalliset (velkaa meille)
+rp_total_assets	Varat yhteensä
+rp_creditors	Velkojat (olemme velkaa)
+rp_total_liabilities	Velat yhteensä
+rp_net_position	Nettoasema (varat − velat)

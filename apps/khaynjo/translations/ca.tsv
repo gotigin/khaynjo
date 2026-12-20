@@ -1447,6 +1447,545 @@ msg_table_order_changed	La comanda d'aquesta taula ha canviat — reviseu-la i d
 msg_cloud_delete_pending	La còpia del núvol encara no s'ha esborrat ({why}). La sincronització al núvol queda desactivada fins que s'esborri; Khaynjo continua intentant-ho.
 msg_cloud_sign_in_ended	La vostra sessió al núvol de Khaynjo ha acabat, així que aquesta botiga no fa còpies. Torneu a iniciar la sessió a Ajustos → Compte de Khaynjo.
 msg_cloud_changes_held	No s'ha pogut fer còpia de {n} canvi(s): el núvol de Khaynjo els ha apartat. Es queden en aquest dispositiu; els canvis més nous es copien com sempre.
+msg_cloud_no_plan	Aquesta botiga no té cap pla de núvol actiu — no es fa cap còpia al núvol. La caixa funciona com abans.
+msg_cloud_plan_ended	El pla de núvol d'aquesta botiga ha acabat — no es fa cap còpia al núvol. La caixa funciona com abans.
+msg_cloud_support_only	El pla d'aquesta botiga és només de suport — no inclou la còpia al núvol.
+msg_cloud_retrieve_only	El pla de núvol d'aquesta botiga ha acabat. La seva còpia al núvol encara es pot recuperar; dels canvis nous no se'n fa còpia.
+msg_cloud_caught_up	Al dia amb el núvol.
+msg_cloud_sync_in_progress	Sincronització en curs…
+msg_cloud_paused_after_wipe	Sincronització en pausa després de l'esborrat — trieu Restaura o Comença de zero a Còpia.
+msg_cloud_not_backed_up	Canvis encara sense còpia: {n}.
+msg_cloud_waiting_to_apply	Canvis del núvol pendents d'aplicar: {n}.
+msg_cloud_unsent_and_waiting	{unsent} sense enviar en local, {n} pendents d'aplicar des del núvol.
+msg_cloud_sync_sent_received	Sincronització del núvol: enviats {n} · rebuts {total} · {state}
+msg_cloud_plan_live_size	Núvol en directe · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Núvol en directe
+msg_cloud_plan_paid_until	Pla de núvol d'aquesta botiga: {plan}, pagat fins al {date}.
+msg_cloud_plan_open_ended	Pla de núvol d'aquesta botiga: {plan}.
+msg_cloud_plan_in_grace	El pla de núvol d'aquesta botiga va acabar el {date}. Encara fa còpia durant poc temps; renoveu-lo a Botiga del núvol.
+msg_did_not_finish_a_page	«{name}» no ha acabat una pàgina
+msg_did_not_finish_the_job	«{name}» no ha acabat la impressió
+msg_did_not_start_a_page	«{name}» no ha començat una pàgina
+msg_did_not_take_the_job	«{name}» no ha acceptat la impressió
+msg_did_not_take_the_page	«{name}» no ha acceptat la pàgina
+msg_took_none_of_the_job	«{printer}» no ha acceptat res de la impressió
+msg_amount_cannot_be_negative	L'import no pot ser negatiu
+msg_android_printmanager_refused_the_image	Android PrintManager ha rebutjat la impressió de la imatge
+msg_android_printmanager_refused_the_job	Android PrintManager ha rebutjat la impressió
+msg_android_has_no_system_printer	Android no té controladors d'impressora del sistema per als tiquets de cuina — feu servir una adreça de xarxa (host:9100) a Ajustos → Impressores
+msg_android_print_service_is_only	El servei d'impressió d'Android només existeix a Android
+msg_app_template_is_not_offered	Aquesta plantilla d'app no s'ofereix ara
+msg_area_order_saved	Ordre de les zones desat
+msg_at_most_custom_bill_lines	Com a màxim {n} línies pròpies al compte
+msg_at_most_custom_kot_lines	Com a màxim {n} línies pròpies al KOT
+msg_backup_created	Còpia de seguretat creada
+msg_bluetooth_address_must_be_six	L'adreça Bluetooth ha de tenir sis bytes (s'ha rebut {s}) — feu servir bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	La impressió per Bluetooth no és compatible amb aquest sistema
+msg_bluetooth_write_failed_for_pair	Ha fallat l'escriptura per Bluetooth a {mac} — aparelleu la impressora i, si Android demana permetre «Dispositius propers», permeteu-ho i torneu a imprimir
+msg_book_selected_add_opening_items	Llibre triat — afegiu a sota els articles / crèdit d'obertura i després «Fet — obre els llibres»
+msg_booking_not_found	No s'ha trobat la reserva
+msg_busy	Ocupat
+msg_cancelled	Cancel·lat
+msg_cannot_change_owner_setup_this	La configuració del propietari no es pot canviar així
+msg_category_set_to_add_or	Categoria establerta a {category} — afegiu o deseu l'article perquè hi quedi classificat
+msg_checking_whatsapp	S'està comprovant WhatsApp…
+msg_could_not_read_that_backup	No s'ha pogut llegir aquesta còpia
+msg_could_not_read_that_photo	No s'ha pogut llegir aquesta foto
+msg_could_not_read_the_category	No s'ha pogut llegir la foto de la categoria: {e}
+msg_could_not_read_the_file	No s'ha pogut llegir el fitxer: {e}
+msg_could_not_read_the_icon	No s'ha pogut llegir la icona: {e}
+msg_could_not_read_the_photo	No s'ha pogut llegir la foto: {e}
+msg_could_not_read_the_picture	No s'ha pogut llegir la imatge: {e}
+msg_could_not_remove_they_are	No s'ha pogut treure {removed_name} — encara és a l'equip
+msg_could_not_start_the_copy	No s'ha pogut començar la còpia
+msg_count_the_drawer_and_type	Compteu el calaix i escriviu l'efectiu
+msg_counted_cash_cannot_be_negative	L'efectiu comptat no pot ser negatiu
+msg_creating_backup	S'està creant la còpia…
+msg_currency	Moneda: {code}
+msg_customer_has_no_phone_number	El client no té número de telèfon
+msg_customer_has_not_consented_to	El client no ha donat el consentiment per a missatges de WhatsApp
+msg_days_must_be_a_number	Els dies han de ser un nombre (1–90)
+msg_decode_image	Descodifica la imatge: {e}
+msg_deleting_cloud_backup	S'està esborrant la còpia al núvol…
+msg_device_gone	El dispositiu ha desaparegut
+msg_diagnostics_level	Nivell de diagnòstic: {level}
+msg_diagnostics_not_ready	El diagnòstic no està a punt
+msg_downloaded_shelf_is_empty	El prestatge de baixades és buit
+msg_encode_webp	Codifica WebP: {e}
+msg_enter_seconds_as_a_number	Introduïu els segons com a nombre (3–60)
+msg_factor_must_be_a_number	El factor ha de ser un nombre > 0
+msg_finish_owner_pin_setup_before	Acabeu de configurar el PIN del propietari abans d'afegir personal
+msg_gateway_address_or_token_is	L'adreça o el testimoni de la passarel·la és buit
+msg_guest_name_required	Cal el nom del convidat
+msg_guests_can_t_be_negative	Els convidats no poden ser negatius
+msg_guests_must_be_a_whole	Els convidats han de ser un nombre enter
+msg_icon_selected_tap_save_brand	Icona triada — toqueu «Desa la marca»
+msg_importing_the_menu_template_on	S'està important la plantilla de menú al dispositiu de la botiga…
+msg_items_must_be_a_number	Els articles han de ser un nombre (1–100)
+msg_local_wipe_done_cloud_delete	Esborrat local fet; per esborrar al núvol cal una sessió iniciada
+msg_login_saved_for	Inici de sessió desat per a {who}
+msg_making_backup_copy	S'està fent la còpia de seguretat…
+msg_menu_photos_ready	Fotos del menú a punt ({n})
+msg_missing_backups_import_branch_snapshot	Falta backups/import_branch_snapshot.json
+msg_missing_product	Falta el producte
+msg_name_required	Cal el nom
+msg_new_pairing_code_devices_already	Codi d'aparellament nou {code} — els dispositius ja aparellats continuen funcionant
+msg_new_party_form_cleared	Part nova — formulari buidat
+msg_no_autostart_folder_on_this	No hi ha carpeta d'inici automàtic en aquest sistema
+msg_no_books_open	No hi ha llibres oberts
+msg_no_branch_matches	Cap sucursal coincideix amb «{branch}»
+msg_no_home_folder_on_this	No hi ha carpeta personal en aquest sistema
+msg_no_local_server_tests_use	No hi ha servidor local (les proves fan servir els seus propis llibres)
+msg_no_local_server_yet_choose	Encara no hi ha servidor local — trieu «Servidor»
+msg_no_menu_item_named	No hi ha cap article del menú anomenat «{name}»
+msg_no_store_path_to_save	No hi ha ruta d'emmagatzematge per desar les impressores
+msg_no_such_uncleared_movement	No existeix aquest moviment pendent de liquidar
+msg_not_a_picker_row	No és una fila del selector
+msg_not_a_unit_row	No és una fila d'unitat
+msg_not_allowed	No es permet
+msg_not_allowed_for_your_role	No es permet per al vostre rol
+msg_not_allowed_to_change_whatsapp	No teniu permís per canviar el consentiment de WhatsApp
+msg_not_allowed_to_change_whatsapp_2	No teniu permís per canviar els ajustos de WhatsApp
+msg_not_allowed_to_send_whatsapp	No teniu permís per enviar comptes per WhatsApp
+msg_not_allowed_to_test_whatsapp	No teniu permís per provar WhatsApp
+msg_not_base64	No és base64
+msg_nothing_called_in_stock	No hi ha res anomenat «{item}» a l'estoc
+msg_nothing_to_attach	No hi ha res per adjuntar
+msg_os_document_needs_a_system	Un document de l'OS necessita una cua d'impressió del sistema — aquest és un dispositiu directe. Trieu ESC/POS o feu servir una cua amb nom.
+msg_only_owner_can_add_branches	Només el propietari pot afegir sucursals
+msg_only_owner_can_change_in	Només el propietari pot canviar la marca de l'app
+msg_only_owner_can_export_a	Només el propietari pot exportar un dia d'una sucursal
+msg_only_owner_can_import_a	Només el propietari pot importar un dia d'una sucursal
+msg_only_owner_can_see_the	Només el propietari pot veure l'acumulat
+msg_only_owner_can_switch_branch	Només el propietari pot canviar de sucursal
+msg_opening_csv_picker	S'està obrint el selector de CSV…
+msg_opening_cash_cannot_be_negative	L'efectiu d'obertura no pot ser negatiu
+msg_opening_cloud_shop	S'està obrint la botiga al núvol…
+msg_opening_credit_for	Crèdit d'obertura per a {party}
+msg_opening_file_picker	S'està obrint el selector de fitxers…
+msg_opening_icon_picker	S'està obrint el selector d'icones…
+msg_opening_image_picker	S'està obrint el selector d'imatges…
+msg_opening_logo_picker	S'està obrint el selector de logotips…
+msg_opening_photo_picker	S'està obrint el selector de fotos…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Primer aparelleu aquesta caixa extra amb el dispositiu de la botiga
+msg_payment_qr_cleared	QR de pagament esborrat
+msg_photo_selected	Foto triada: {file}
+msg_pick_a_category_first	Primer trieu una categoria
+msg_pick_a_party_first_parties	Primer trieu una part (pestanya «Parts»)
+msg_pick_a_public_template	Trieu una plantilla pública
+msg_pick_a_staff_member_to	Trieu algú del personal per copiar — no el propietari
+msg_pick_a_template	Trieu una plantilla
+msg_pick_who_to_edit_first	Primer trieu qui voleu editar — després «Treu la selecció»
+msg_picker_cancelled	Selector cancel·lat
+msg_preset	Predefinit: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	La quantitat ha de ser un nombre enter
+msg_quantity_must_be_more_than	La quantitat ha de ser més gran que zero
+msg_read_image	Llegeix la imatge: {e}
+msg_receipt_copied_file_not_saved	Rebut copiat · fitxer no desat ({e})
+msg_reorder_level_must_be_a	El nivell de reposició ha de ser un nombre enter
+msg_restored_from_the_books_before	Restaurat des de {backup} — els llibres d'abans s'han desat com a {saved}
+msg_restoring_backup	S'està restaurant la còpia…
+msg_restoring_from_cloud	S'està restaurant des del núvol…
+msg_roll_up_ready	Acumulat a punt
+msg_select_an_entry_first	Primer trieu una entrada
+msg_server_database_missing	Falta la base de dades del servidor
+msg_server_not_found	No s'ha trobat el servidor
+msg_set_a_upi_id_vpa	Definiu un identificador UPI (VPA) a Ajustos → Format del compte
+msg_set_amount_must_be_a	L'import fix ha de ser un nombre
+msg_set_up_owner_first_then	Primer configureu el propietari i després afegiu personal a «Equip»
+msg_sign_in_required	Cal iniciar la sessió
+msg_sign_in_to_cloud_to	Inicieu la sessió al núvol per esborrar la còpia
+msg_sign_in_to_cloud_to_2	Inicieu la sessió al núvol per restaurar
+msg_stamp_cleared	Segell esborrat
+msg_starting_with_this_computer_is	Començar amb aquest ordinador no està disponible aquí
+msg_station_not_found	No s'ha trobat l'estació
+msg_storage_error	Error d'emmagatzematge: {e}
+msg_that_booking_is_no_longer	Aquesta reserva ja no és oberta
+msg_this_bill_has_no_customer	Aquest compte no té client — trieu una part amb telèfon i consentiment
+msg_this_install_already_has_a	Aquesta instal·lació ja té un servidor de botiga — feu servir Ajustos → Còpia → Restaura la còpia.
+msg_type_a_new_pin_a	Escriviu un PIN nou, una contrasenya nova o tots dos
+msg_type_an_area_name_e	Escriviu el nom d'una zona (p. ex. AC)
+msg_type_like_buy_2_thali	Escriviu com ara: Compra 2 Thali i emporta't 1 Chaas
+msg_type_the_branch_name_to	Escriviu el nom de la sucursal a la qual voleu canviar
+msg_type_the_uncleared_from_the	Escriviu el número (#) del moviment pendent de la llista
+msg_usb_printer_not_found_plug	No s'ha trobat la impressora USB {vid}:{pid} — connecteu-la (OTG/host) o feu servir host:9100
+msg_usb_printer_not_found_plug_2	No s'ha trobat la impressora USB {vid}:{pid} — connecteu-la o feu servir host:9100
+msg_usb_printing_is_not_supported	La impressió per USB no és compatible amb aquest sistema
+msg_usb_write_failed_for_usb	Ha fallat l'escriptura per USB a usb:{key} — connecteu amb OTG i doneu permís d'USB
+msg_usb_has_no_cups_queue	USB {vid}:{pid} no té cua de CUPS — afegiu la impressora a Configuració del sistema → Impressores, o feu servir host:9100
+msg_unknown_booking_status	Estat de la reserva desconegut
+msg_unknown_picker_row	Fila del selector desconeguda
+msg_unlock_as_owner_to_change	Desbloquegeu com a propietari per canviar la marca
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud no està configurat al servidor
+msg_whatsapp_key_file_is_damaged	El fitxer de claus de WhatsApp està malmès — «Desconnecta» i torneu-vos a connectar
+msg_whatsapp_outcome_unknown_after_upload	Resultat de WhatsApp desconegut després de pujar — reviseu la safata de sortida abans de tornar-ho a provar ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Resultat de WhatsApp desconegut — reviseu la safata de sortida abans de tornar-ho a provar ({m})
+msg_windows_does_not_know_the	Windows no coneix la impressora «{name}»
+msg_write_webp	Escriu WebP: {e}
+msg_you_cannot_change_your_own	No podeu canviar les vostres pròpies pantalles o permisos — demaneu-ho al propietari
+msg_a_slip_could_not_be	no s'ha pogut generar o enviar un tiquet (error intern) — torneu-lo a imprimir
+msg_bad_bluetooth_address	adreça Bluetooth no vàlida {mac}
+msg_bad_usb_id	identificador USB no vàlid
+msg_bad_usb_id_use_usb	identificador USB no vàlid {raw} — feu servir usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	no es pot obrir el sòcol Bluetooth — teniu BlueZ instal·lat i el Bluetooth activat?
+msg_cannot_open_usb_printer_windows	no es pot obrir la impressora USB {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	no es pot obrir {port} per a {what} (Windows error {code}) — està engegada i a l'abast?
+msg_cannot_open	no es pot obrir {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	no s'arriba a la impressora Bluetooth {mac} ({err}) — primer aparelleu-la als ajustos del sistema
+msg_content_targets_exist_on_android	les destinacions content:// només existeixen a Android
+msg_content_write_failed	ha fallat l'escriptura a content://
+msg_decrypt_failed_reconnect_whatsapp_credential	ha fallat el desxifratge — torneu a connectar les credencials de WhatsApp
+msg_encrypt_failed	ha fallat el xifratge
+msg_full_patch_missing_books	al pedaç complet li falten els llibres
+msg_held_job_could_not_be	no s'ha pogut esborrar la impressió retinguda {job} (Windows error {code}); llegit: {read}
+msg_last_session_mode_must_be	el mode de l'última sessió ha de ser server o client
+msg_lp_did_not_start	lp no s'ha iniciat ({e})
+msg_lpstat_did_not_start	lpstat no s'ha iniciat ({e})
+msg_missing_sec_websocket_key	falta Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	no hi ha port COM Bluetooth per a {mac} — aparelleu la impressora i activeu un port sèrie
+msg_no_bluetooth_serial_device_for	no hi ha dispositiu sèrie Bluetooth per a {mac} — aparelleu la impressora a Configuració del sistema
+msg_no_printing_system_cups_add	no hi ha sistema d'impressió (CUPS) — afegiu la impressora de cuina com a host:9100 a Ajustos → Impressores
+msg_pick_a_real_printer	trieu una impressora real
+msg_pick_the_kitchen_printer_by	trieu la impressora de cuina pel nom, o feu servir una adreça de xarxa (host:9100) a Ajustos → Impressores
+msg_print_worker_failed_to_start	el procés d'impressió no s'ha pogut iniciar ({e})
+msg_print_worker_stopped_restart_the	el procés d'impressió s'ha aturat — reinicieu l'app i torneu-ho a provar
+msg_printing_is_not_supported_on	la impressió no és compatible amb aquest sistema
+msg_secret_blob_too_short	el bloc secret és massa curt
+msg_the_driver_of_did_not	el controlador de «{name}» no ha donat la seva configuració
+msg_the_driver_of_did_not_2	el controlador de «{name}» no s'ha obert
+msg_the_driver_of_does_not	el controlador de «{name}» no diu quin paper té configurat
+msg_the_driver_of_does_not_2	el controlador de {queue} no diu quin paper té configurat
+msg_the_driver_of_lists_no	el controlador de {queue} no indica cap mida de paper
+msg_the_job_could_not_be	no s'ha pogut retenir la impressió (Windows error {code})
+msg_the_job_s_size_could	no s'ha pogut llegir la mida de la impressió (Windows error {code})
+msg_the_paper_is_chosen_in	el paper es tria al diàleg d'impressió del sistema
+msg_the_paper_sizes_of_could	no s'han pogut llegir les mides de paper de {queue} ({e})
+msg_the_slip_could_not_be	no s'ha pogut generar el tiquet
+msg_the_spooled_job_could_not	no s'ha pogut llegir la impressió a la cua (Windows error {code}); mida {size}
+msg_thermal_bytes_need_network_bluetooth	els bytes tèrmics necessiten Xarxa, Bluetooth, USB o una cua amb nom — la impressió d'Android és per a documents de l'OS
+msg_this_computer_has_no_default	aquest ordinador no té impressora per defecte
+msg_this_computer_has_no_printing	aquest ordinador no té sistema d'impressió (CUPS) — s'ha obert el tiquet en lloc d'imprimir-lo
+msg_ws_closed	ws tancat
+msg_ws_handshake_closed	encaixada ws tancada
+msg_ws_handshake_too_large	encaixada ws massa gran
+msg_ws_send_failed	ha fallat l'enviament ws
+msg_ws_silent	ws en silenci
+msg_ws_upgrade_refused	actualització ws rebutjada: {why}
+msg_is_not_a_printer_address	{addr} no és una adreça d'impressora
+msg_for_kitchen_tickets_prefer_a	{detail} — per als tiquets de cuina, millor una adreça de xarxa (host:9100) a Ajustos → Impressores
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} necessita una cua en brut de CUPS, o feu servir host:9100
+msg_set_your_price_then_add	{name} — poseu el vostre preu i després «Afegeix article»
+msg_did_not_take_the_whole	{what} no ha acceptat el tiquet sencer
+msg_empty_file	Fitxer buit
+msg_unknown_guest_list	Llista de convidats desconeguda «{other}»
+msg_party_not_found	No s'ha trobat la part
+msg_unknown_menu_template	Plantilla de menú desconeguda «{template_id}»
+msg_csv_must_be_utf_8	El CSV ha de ser text UTF-8
+msg_unknown_bank_movement	Moviment bancari desconegut
+msg_branch_not_found	No s'ha trobat la sucursal
+msg_only_owner_or_admin_can	Només el Propietari o l'Admin poden netejar l'historial
+msg_that_item_is_no_longer	Aquest article ja no és a «Articles»
+msg_private_code_must_be_digits	El codi privat ha de tenir {PRIVATE_CODE_LEN} dígits
+msg_private_code_must_be_digits_2	El codi privat només pot tenir dígits
+msg_unsupported_catalogue_index_schema_want	Esquema d'índex del catàleg {n} no compatible (s'esperava {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Esquema de manifest del catàleg {n} no compatible (s'esperava {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Al manifest del catàleg li falta l'id
+msg_catalogue_manifest_missing_title	Al manifest del catàleg li falta el títol
+msg_template_id_required	Cal l'id de la plantilla
+msg_unsafe_catalogue_path	Camí del catàleg no segur «{rel}»
+msg_download_state	estat de la baixada: {e}
+msg_checksum_mismatch	La suma de verificació no coincideix: {rel}
+msg_unsupported_items_index_schema_want	Esquema d'índex d'articles {n} no compatible (s'esperava {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Els paquets del prestatge només són públics
+msg_stub_template	plantilla provisional: {e}
+msg_catalogue_manifest_missing_template	Al manifest del catàleg li falta la plantilla
+msg_template_checksum_mismatch	La suma de verificació de la plantilla no coincideix
+msg_no_template_json_in	No hi ha template.json a {path}
+msg_currency_scale_overflow	Desbordament de l'escala de la moneda
+msg_amount_overflow	Desbordament de l'import
+msg_money_overflow	Desbordament de diners
+msg_bad_modifier_price_for	Preu de suplement no vàlid per a «{name}»
+msg_modifier_price_cannot_be_negative	El preu del suplement no pot ser negatiu
+msg_option_group_needs_a_name	El grup d'opcions necessita un nom (p. ex. Mida*: Petita=199 o Ingredients+3: …)
+msg_bad_max_after_in_use	Màxim no vàlid després de + a «{raw}» — feu servir Ingredients+3:
+msg_add_on_max_is_at	Els extres poden ser com a màxim 20
+msg_bad_schedule_price_in	Preu d'horari no vàlid a «{part}»
+msg_schedule_price_cannot_be_negative	El preu d'horari no pot ser negatiu
+msg_schedule_window_needs_a_time	La franja de l'horari necessita un interval d'hores
+msg_schedule_needs_hh_mm_hh	L'horari necessita HH:MM-HH:MM a «{part}»
+msg_time_range_needs_hh_mm	L'interval d'hores ha de ser HH:MM-HH:MM, s'ha rebut «{s}»
+msg_bad_time_want_hh_mm	Hora no vàlida «{s}» (s'esperava HH:MM)
+msg_bad_day	Dia no vàlid «{a}»
+msg_not_a_branch_snapshot	No és una instantània de sucursal: {e}
+msg_not_a_plain_http_s	no és una adreça http(s) simple
+msg_a_development_build_talks_only	una versió de desenvolupament només parla amb aquesta màquina o la LAN, no amb {host}
+msg_a_release_build_talks_to	una versió publicada parla amb producció només per https
+msg_a_release_build_never_talks	una versió publicada mai no parla amb una adreça local o de LAN ({host})
+msg_type_a_range_like_d1	Escriviu un interval com D1-D20
+msg_quantity_required	Cal la quantitat
+msg_quantity_must_be_a_number	La quantitat ha de ser un número
+msg_amount_required	Cal l'import
+msg_invalid_amount	Import no vàlid
+msg_too_many_decimal_places	Massa decimals
+msg_invalid_percent	Percentatge no vàlid
+msg_percent_must_be_between_0	El percentatge ha d'estar entre 0 i 100
+msg_this_template_is_for_not	Aquesta plantilla és per a {app}, no per a Khaynjo
+msg_this_template_needs_a_newer	Aquesta plantilla necessita un Khaynjo més nou — actualitzeu l'app primer
+msg_windows_did_not_allow_it	Windows no ho ha permès (s'ha rebutjat la petició d'administrador)
+msg_the_firewall_rule_was_not	No s'ha afegit la regla del tallafoc — pregunteu a qui porti el compte d'administrador d'aquest PC
+msg_no_admin_prompt_on_this	No hi ha petició d'administrador en aquest ordinador (pkexec: {e}) — obriu TCP {DEFAULT_PORT} i UDP {DISCOVERY_PORT} al seu tallafoc
+msg_the_firewall_still_blocks_tcp	El tallafoc encara bloqueja TCP {DEFAULT_PORT} — obriu-lo a la configuració del tallafoc
+msg_could_not_free_port_for	No s'ha pogut alliberar el port {DEFAULT_PORT} per a aquesta botiga — reinicieu l'app
+msg_shop_lan_is_starting_tap	La LAN de la botiga s'està iniciant — toqueu «Permet caixes extra» de nou
+msg_port_is_busy_close_the	El port {DEFAULT_PORT} està ocupat — tanqueu l'altra app de botiga d'aquest ordinador i després «Permet caixes extra» de nou ({e})
+msg_every_sent_dish_is_skipped	S'omet cada plat enviat — toqueu «A la impressió» als que voleu reimprimir
+msg_missing_kot_id_send_a	Falta l'id del KOT — envieu primer un KOT i després torneu a imprimir
+msg_kot_has_no_dishes_to	El KOT {kot_no} no té plats per imprimir
+msg_not_allowed_to_reprint_kitchen	No té permís per reimprimir a cuina: {name}
+msg_no_cancelled_dishes_on_this	No hi ha plats cancel·lats en aquesta comanda
+msg_not_allowed_to_print_kitchen	No té permís per imprimir a cuina: {name}
+msg_connection_closed_before_the_request	la connexió s'ha tancat abans que la petició fos completa
+msg_customer_not_found_pick_an	No s'ha trobat el client — trieu una part existent
+msg_customer_required	Cal un client
+msg_bad_pay_method	forma de pagament no vàlida
+msg_table_not_found_2	no s'ha trobat la taula
+msg_needs_a_customer	{what} necessita un client
+msg_multi_tender_sale_must_use	Una venda amb diversos mitjans de pagament ha d'usar la forma de pagament split
+msg_amount_does_not_fit_in	L'import {value} no cap en un enter de 64 bits (desbordament)
+msg_expected_a_whole_number_got	S'esperava un nombre enter, s'ha rebut {value}
+msg_could_not_build_bill_image	no s'ha pogut generar la imatge del compte
+msg_these_books_were_written_by	Aquests llibres els ha escrit un Khaynjo més nou (esquema {from}). Instal·leu aquella versió per obrir-los — aquesta versió només obre l'esquema {SCHEMA_VERSION} i anteriors. Els vostres fitxers no s'han modificat.
+msg_could_not_check_the_books	No s'han pogut comprovar els llibres: {e}
+msg_these_books_are_damaged_restore	Aquests llibres estan malmesos ({check}). Restaureu una còpia des d'Ajustos → Còpia (o copieu un .sqlite3 bo a la carpeta de còpies). El fitxer no s'ha actualitzat.
+msg_owner_pin_is_already_set	El PIN del Propietari ja està definit
+msg_pin_must_be_4_12	El PIN ha de tenir 4–12 dígits
+msg_owner_account_missing	Falta el compte del Propietari
+msg_no_pin_reset_is_pending	No hi ha cap restabliment de PIN pendent
+msg_choose_a_pin_other_than	Trieu un PIN diferent de 0000
+msg_pairing_code_missing	falta el codi d'aparellament
+msg_server_address_required	Cal l'adreça del servidor
+msg_server_id_missing	falta l'id del servidor
+msg_opening_credit_is_only_during	El crèdit inicial només es pot posar durant la configuració
+msg_only_the_owner_can_seed	Només el Propietari pot introduir el crèdit inicial
+msg_opening_balance_must_be_0	El saldo inicial ha de ser > 0
+msg_table_name_required	Cal el nom de la taula
+msg_a_table_named_already_exists	Ja existeix una taula anomenada {name}
+msg_this_table_has_an_open	Aquesta taula té una comanda oberta — cobreu-la, moveu-la o allibereu-la primer
+msg_product_not_found	No s'ha trobat el producte
+msg_no_printer_for_that_place	No hi ha impressora per a aquest lloc — assigneu-ne una al dispositiu de la botiga
+msg_kitchen_no_station_does_not	«Cuina (sense estació)» no imprimeix
+msg_enter_at_least_one_payment	Introduïu almenys un import de pagament
+msg_do_not_nest_mixed_pay	No niueu el pagament mixt
+msg_use_cash_upi_card_and	Feu servir «Efectiu», «UPI», «Targeta» i/o «Crèdit»
+msg_each_tender_can_appear_only	Cada mitjà de pagament només pot aparèixer una vegada
+msg_pick_a_customer_for_the	Trieu un client per a la part de «Crèdit»
+msg_payment_parts_must_equal_bill	Les parts del pagament ({sum}) han de ser iguals al compte ({charged})
+msg_a_0_bill_needs_one	Un compte de ₹0 necessita una forma de pagament de ₹0
+msg_each_payment_amount_must_be	Cada import de pagament ha de ser > 0
+msg_expense_must_be_0	La despesa ha de ser > 0
+msg_not_allowed_to_log_expenses	No té permís per registrar despeses
+msg_say_how_the_expense_was	Indiqueu com s'ha pagat la despesa
+msg_payment_parts_must_equal_the	Les parts del pagament ({sum}) han de ser iguals a la despesa ({amount_paise})
+msg_each_part_must_be_0	Cada part ha de ser > 0, pagada en efectiu, per banc, UPI/rail o targeta
+msg_amount_must_be_0	L'import ha de ser > 0
+msg_not_allowed_to_post_bank	No té permís per registrar moviments bancaris
+msg_bank_movement_not_found	No s'ha trobat el moviment bancari
+msg_unknown_language	Idioma desconegut
+msg_unknown_country_code	Codi de país desconegut «{code}»
+msg_tax_rate_name_required	Cal el nom del tipus d'impost
+msg_tax_rate_must_be_between	El tipus d'impost ha d'estar entre el 0% i el 100%
+msg_tax_rate_not_found	No s'ha trobat el tipus d'impost
+msg_no_tax_rate_named_type	No hi ha cap tipus d'impost anomenat «{typed}» — escriviu un nom o un percentatge
+msg_tax_must_be_between_0	L'impost % ha d'estar entre 0 i 100
+msg_only_the_owner_can_change	Només el Propietari pot canviar les caixes extra
+msg_only_the_owner_can_change_2	Només el Propietari pot canviar les vendes de valor zero
+msg_period_must_be_1_90	El període ha de ser d'1–90 dies
+msg_show_between_1_and_100	Mostra entre 1 i 100 articles
+msg_use_jpg_jpeg_png_or	Feu servir jpg, jpeg, png o webp (es desa com a WebP)
+msg_business_name_required	Cal el nom del negoci
+msg_active_branch_missing	Falta la sucursal activa
+msg_branch_name_required	Cal el nom de la sucursal
+msg_branch_name_already_used	El nom de la sucursal ja s'utilitza
+msg_category_not_found	No s'ha trobat la categoria
+msg_category_name_required	Cal el nom de la categoria
+msg_station_name_required	Cal el nom de l'estació
+msg_a_kitchen_station_named_already	Ja existeix una estació de cuina anomenada {name}
+msg_station_required	Cal l'estació
+msg_stock_change_must_not_be	El canvi d'estoc no pot ser zero
+msg_not_enough_stock_for_on	No hi ha prou estoc de {item}: {on_hand} disponibles
+msg_purchase_needs_at_least_one	La compra necessita almenys un article
+msg_on_account_purchase_needs_a	Una compra a compte necessita una part proveïdora
+msg_supplier_party_not_found	No s'ha trobat la part proveïdora
+msg_purchase_quantity_must_be_0	La quantitat de compra ha de ser > 0
+msg_unit_cost_cannot_be_negative	El cost unitari no pot ser negatiu
+msg_product_not_found_2	No s'ha trobat el producte: {product_id}
+msg_type_delete_cloud_to_wipe	Escriviu DELETE CLOUD per esborrar també la còpia del núvol
+msg_snapshot_has_no_branch_id	La instantània no té id de sucursal
+msg_that_snapshot_is_from_this	Aquesta instantània és de la sucursal pròpia d'aquest dispositiu
+msg_type_the_variants_e_g	Escriviu les variants, p. ex. Mitja=120, Sencera=200
+msg_note_text_required	Cal el text de la nota
+msg_use_jpg_jpeg_png_or_2	Feu servir jpg, jpeg, png o webp
+msg_use_pdf_or_txt	Feu servir pdf o txt
+msg_unknown_attachment_entity	Tipus d'adjunt desconegut
+msg_no_file_on_this_attachment	Aquest adjunt no té cap fitxer
+msg_credit_limit_exceeded_outstanding_limit	S'ha superat el límit de crèdit: pendent {owed} / límit {limit} (paise)
+msg_not_enough_stock_for_on_2	No hi ha prou estoc de {item}: {on_hand} disponibles, {qty} al compte
+msg_voucher_balance_changed_clear_redeem	El saldo del val ha canviat — esborreu el bescanvi i torneu-ho a provar
+msg_split_parts_must_equal_bill	Les parts de la divisió ({sum}) han de ser iguals al compte ({total_paise})
+msg_amend_reason_required	Cal el motiu de l'esmena
+msg_only_completed_sales_can_be	Només es poden esmenar vendes completades
+msg_sale_not_found_or_not	No s'ha trobat la venda o no es pot esmenar
+msg_not_allowed_to_void	No té permís per anul·lar
+msg_void_reason_required	Cal el motiu de l'anul·lació
+msg_sale_not_found_or_already	No s'ha trobat la venda o ja està anul·lada
+msg_not_allowed_to_undo	No té permís per desfer
+msg_sale_already_voided	La venda ja està anul·lada
+msg_too_late_to_undo_void	Massa tard per desfer — anul·leu la venda des del «Llibre del dia»
+msg_only_the_seller_can_undo	Només el venedor pot desfer aquesta venda
+msg_not_allowed_to_refund	No té permís per fer devolucions
+msg_refund_reason_required	Cal el motiu de la devolució
+msg_sale_not_found_or_not_2	No s'ha trobat la venda o no es pot retornar
+msg_only_the_owner_can_forget	Només el Propietari pot oblidar un dispositiu aparellat
+msg_only_the_owner_can_change_3	Només el Propietari pot canviar el codi d'aparellament
+msg_the_two_pins_do_not	Els dos PIN no coincideixen
+msg_emergency_pin_must_be_4	El PIN d'emergència ha de tenir 4–12 dígits
+msg_choose_a_pin_that_is	Trieu un PIN que no sigui el PIN de desbloqueig de ningú (tampoc el vostre)
+msg_choose_a_pin_that_is_2	Trieu un PIN que no sigui la contrasenya d'inici de sessió de ningú
+msg_emergency_server_login_needs_a	L'inici de sessió d'emergència al servidor necessita un nom d'usuari o un correu
+msg_the_two_passwords_do_not	Les dues contrasenyes no coincideixen
+msg_emergency_server_password_must_be	La contrasenya d'emergència del servidor ha de tenir almenys 6 caràcters
+msg_choose_a_password_that_is	Trieu una contrasenya que no sigui la contrasenya d'inici de sessió de ningú
+msg_choose_a_password_that_is_2	Trieu una contrasenya que no sigui el PIN de desbloqueig de ningú
+msg_choose_a_username_that_is	Trieu un nom d'usuari que no sigui l'accés de cap membre del personal
+msg_choose_a_username_that_is_2	Trieu un nom d'usuari que no sigui el vostre correu habitual del núvol
+msg_pick_staff_not_owner_for	Trieu «Personal», no «Propietari», per a aquesta via de desbloqueig
+msg_owner_admin_or_manager_pin	Cal el PIN del Propietari, l'Admin o l'Encarregat per aprovar-ho
+msg_that_pin_is_not_an	Aquest PIN no és de Propietari, Admin ni Encarregat
+msg_could_not_allocate_a_free	No s'ha pogut assignar un nom d'usuari lliure
+msg_staff_name_required	Cal el nom de la persona
+msg_username_required	Cal el nom d'usuari
+msg_username_is_already_used_pick	El nom d'usuari «{login_id}» ja s'utilitza — trieu-ne un altre
+msg_not_allowed_to_manage_team	No té permís per gestionar l'equip
+msg_cannot_create_or_assign_owner	No es pot crear ni assignar el Propietari d'aquesta manera
+msg_cannot_give_a_job_above	No podeu donar un càrrec superior al vostre
+msg_cannot_grant_screens_you_do	No podeu concedir pantalles que no teniu
+msg_cannot_grant_rights_you_do	No podeu concedir permisos que no teniu
+msg_cannot_change_owner_this_way	No es pot canviar el Propietari d'aquesta manera
+msg_only_the_owner_can_change_4	Només el Propietari pot canviar algú per sobre del vostre càrrec
+msg_staff_not_found	No s'ha trobat la persona
+msg_cannot_change_owner_permissions_this	No es poden canviar els permisos del Propietari d'aquesta manera
+msg_staff_not_found_or_is	No s'ha trobat la persona o és el Propietari
+msg_cannot_change_owner_login_this	No es pot canviar l'accés del Propietari d'aquesta manera
+msg_password_must_be_at_least	La contrasenya ha de tenir almenys 4 caràcters
+msg_only_the_user_can_change	Només l'usuari pot canviar la seva contrasenya
+msg_only_you_can_change_your	Només vós podeu canviar el vostre PIN
+msg_only_they_can_change_their	Només aquesta persona pot canviar el seu PIN
+msg_cannot_deactivate_yourself	No us podeu desactivar a vós mateix
+msg_table_is_already_in_use	La taula ja està ocupada
+msg_table_is_not_running	La taula no està en marxa
+msg_this_table_has_an_open_2	Aquesta taula té un compte obert — registreu primer el pagament i després s'allibera
+msg_not_allowed_for_kitchen	No permès per a cuina
+msg_ticket_already_finished	El tiquet ja està acabat
+msg_only_a_finished_ticket_can	Només es pot recuperar un tiquet acabat
+msg_that_ticket_is_too_old	Aquest tiquet és massa antic per recuperar-lo
+msg_cannot_recall_this_ticket	No es pot recuperar aquest tiquet
+msg_scheme_name_required	Cal el nom de la promoció
+msg_party_name_required	Cal el nom de la part
+msg_has_a_debtor_advance_balance	{name} té un saldo deutor/d'avançament — liquideu-lo o doneu-lo de baixa abans d'esborrar
+msg_has_a_creditor_ap_balance	{name} té un saldo creditor (a pagar) — pagueu-lo o doneu-lo de baixa abans d'esborrar
+msg_not_allowed_to_collect_credit	No té permís per cobrar crèdit
+msg_use_cash_upi_rail_or	Feu servir «Efectiu», UPI/rail o «Targeta»
+msg_only_owner_manager_can_write	Només el Propietari/Encarregat pot donar de baixa crèdit
+msg_nothing_to_write_off_balance	No hi ha res a donar de baixa — el saldo ja està liquidat
+msg_write_off_needs_a_reason	La baixa necessita un motiu
+msg_nothing_payable_for_this_party	No hi ha res a pagar a aquesta part
+msg_only_owner_manager_can_write_2	Només el Propietari/Encarregat pot donar de baixa deutes a pagar
+msg_nothing_to_write_off	No hi ha res a donar de baixa
+msg_only_the_owner_can_change_5	Només el Propietari pot canviar quines unitats surten als selectors
+msg_unknown_unit	Unitat desconeguda «{code}»
+msg_unit_code_and_name_required	Calen el codi i el nom de la unitat
+msg_is_a_currency_not_a	«{code}» és una moneda, no una unitat de mesura — els diners mai no es converteixen com el pes o la longitud
+msg_need_two_different_unit_codes	Calen dos codis d'unitat diferents
+msg_conversion_factor_must_be_0	El factor de conversió ha de ser > 0
+msg_unit_does_not_exist_add	La unitat «{code}» no existeix — afegiu primer la unitat
+msg_is_a_standard_unit_its	«{from_code}» és una unitat estàndard — les seves conversions són fixes i automàtiques. Definiu l'altra unitat (p. ex. 1 sac = 25 kg)
+msg_cannot_link_to_different_kinds	No es pot enllaçar {from_code} ({a}) amb {to_code} ({b}) — tipus de mesura diferents
+msg_that_would_make_a_loop	Això faria un bucle — «{to_code}» ja porta de tornada a «{from_code}»
+msg_cannot_convert_to_different_kinds	No es pot convertir {from_code} ({from_family}) a {to_code} ({to_family}) — tipus de mesura diferents
+msg_converted_quantity_is_too_large	La quantitat convertida és massa gran
+msg_could_not_write_the_backup	No s'ha pogut escriure la còpia a {path}: {e}
+msg_could_not_copy_the_backup	No s'ha pogut copiar la còpia a {path}: {e}
+msg_no_backup_at	No hi ha cap còpia a {path}
+msg_could_not_restore_the_books	No s'ha pogut restaurar — els llibres estaven ocupats; torneu-ho a provar
+msg_not_enough_stock_for_on_3	No hi ha prou estoc de {name}: {on_hand} disponibles, l'esmena en necessita {qty}
+msg_is_damaged_pick_another_backup	{file} està malmès ({check}) — trieu una altra còpia
+msg_is_another_app_s_backup	{file} és la còpia d'una altra app, no d'aquests llibres
+msg_was_made_by_a_newer	{file} l'ha fet un Khaynjo més nou (esquema {n}); aquesta versió obre fins a l'esquema {SCHEMA_VERSION}
+msg_bad_counter_draft	Esborrany de caixa no vàlid: {e}
+msg_no_open_counter_draft_with	No hi ha cap esborrany de caixa obert amb aquest id
+msg_nothing_to_park_add_items	No hi ha res a aparcar — afegiu articles a la cistella
+msg_that_counter_draft_is_no	Aquest esborrany de caixa ja no està obert
+msg_waitlist_entry_not_found_or	No s'ha trobat l'entrada de la llista d'espera o ja està asseguda
+msg_waitlist_entry_not_found	No s'ha trobat l'entrada de la llista d'espera
+msg_only_unsent_lines_can_change	Només les línies no enviades poden canviar de cuina
+msg_no_open_order_on_that	No hi ha cap comanda oberta en aquesta taula
+msg_no_open_bill	No hi ha cap compte obert
+msg_need_at_least_as_many	Per dividir a parts iguals calen almenys tants articles com convidats
+msg_assign_seat_numbers_on_at	Assigneu primer números de seient a almenys dos grups d'articles
+msg_no_items_in_that_category	No hi ha articles en aquesta categoria
+msg_price_cannot_be_negative	El preu no pot ser negatiu
+msg_give_a_percent_or_a	Indiqueu un percentatge o un import fix
+msg_top_up_must_be_positive	La recàrrega ha de ser positiva
+msg_spend_must_be_positive	La despesa ha de ser positiva
+msg_wallet_has_only	El moneder només té {amount}
+msg_voucher_code_required	Cal el codi del val
+msg_voucher_amount_must_be_positive	L'import del val ha de ser positiu
+msg_voucher_not_found	No s'ha trobat el val
+msg_wrong_pin	PIN incorrecte
+msg_is_already_clocked_in	{name} ja ha fitxat l'entrada
+msg_is_not_clocked_in	{name} no ha fitxat l'entrada
+msg_add_at_least_one_line	Afegiu almenys una línia
+msg_purchase_order_not_found	No s'ha trobat la comanda de compra
+msg_po_already_received_or_cancelled	La comanda de compra ja s'ha rebut o cancel·lat
+msg_unknown_product	Producte desconegut {pid}
+msg_no_lines_to_transfer	No hi ha línies per transferir
+msg_bad_transfer_file	Fitxer de transferència no vàlid: {e}
+msg_bad_aggregator_file	Fitxer d'agregador no vàlid: {e}
+msg_at_most_dishes_at_a	Com a màxim {GUEST_ORDER_MAX_ITEMS} plats alhora
+msg_no_owner_on_books	No hi ha propietari als llibres
+msg_that_dish_is_not_on	Aquest plat no és al menú de convidats — no s'ha afegit res
+msg_type_a_message_first	Escriviu primer un missatge
+msg_channel_must_be_sms_or	El canal ha de ser sms o whatsapp
+msg_is_not_a_quantity	«{value}» no és una quantitat
+msg_must_be_more_than_0	«{value}» ha de ser més de 0
+msg_write_as_item_quantity_e	Escriviu «{part}» com a Article=quantitat, p. ex. Arròs=0.2
+msg_reorder_level_can_t_be	El nivell de reposició no pot ser negatiu
+msg_missing_kot_id	Falta l'id del KOT
+msg_unknown_kot	KOT desconegut: {id}
+msg_use_numbers_like_1_to	Feu servir números com de l'1 al 20
+msg_add_at_most_200_tables	Afegiu com a màxim 200 taules alhora
+msg_stock_move_missing_id	A stock.move li falta l'id
+msg_stock_ran_out_while_charging	L'estoc s'ha esgotat en cobrar {product_id}
+msg_read	Lectura de {path}: {e}
+msg_write	Escriptura de {path}: {e}
+msg_only_the_owner_can_export	Només el Propietari pot exportar la botiga com a plantilla
+msg_is_not_empty	{path} no és buit
+msg_scheme_names_an_item_that	La promoció {scheme} esmenta un article que ja no és al menú
+msg_no_usable_template_json_in	No hi ha cap template.json utilitzable a {path}: {e}
+msg_tax_rate_must_be_between_2	Tipus d'impost {name}: ha d'estar entre el 0% i el 100%
+msg_recipe_names_not_in_this	{dish}: la recepta esmenta {item} — no és en aquesta plantilla
+msg_scheme_no_item_named	Promoció {scheme}: cap article anomenat {name}
+msg_shop_logo	Logotip de la botiga: {e}
+msg_unknown_staff_role	Rol de personal desconegut «{role}»
+msg_unknown_kot_slip_in_shop	kot_slip desconegut «{other}» a shop_defaults.json
+msg_write_thumb	Escriptura de la miniatura: {e}
+msg_type_the_amount_first	Escriviu primer l'import
+msg_only_one_way_can_be	Només una forma pot quedar en blanc (s'emporta la resta)
+msg_each_way_needs_an_amount	Cada forma necessita un import superior a zero
+msg_the_other_ways_already_cover	Les altres formes ja cobreixen l'import — traieu la que està en blanc
+msg_the_ways_add_up_to	Les formes sumen {:.2}, no {:.2}
 msg_no_table_named	No hi ha cap taula anomenada «{name}»
 msg_cancelled_no_slip	S'ha anul·lat {item} — surt a la pantalla Cuina; la impressió automàtica de KOT està desactivada, així que no hi ha tiquet d'anul·lació
 msg_cancelled_slip	S'ha anul·lat {item} — la cuina rep un tiquet d'anul·lació
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	la comanda ara és a «Compte»; cada nova impressió es
 msg_no_bill_printer	No s'ha imprès el compte — no hi ha cap impressora de comptes. Ajustos → Format de compte i KOT → Compte → Impressores del compte
 dc_bills	{n} comptes
 dc_one_bill	1 compte
+rp_today_by_close	Avui (per tancament del dia)
+rp_today_by_midnight	Avui (fins a mitjanit)
+rp_outstanding_pack	Pendents / deure–haver
+rp_debit_credit	Deure / haver (llibres de tercers)
+rp_party_aging	Pendents de tercers (antiguitat)
+rp_whom_we_owe	A qui devem (AP)
+rp_party_net	Posició neta per tercer
+rp_balance_sheet_title	{venue} — balanç de situació (operatiu)
+rp_assets	Actius
+rp_liabilities	Passius
+rp_recent_bank	Banc recent / llibre de caixa
+rp_period_books	Llibres del període {from} → {to}
+rp_dr_row	D {party} · {amount}
+rp_cr_row	H {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} d · corrent
+rp_aging_due	{party} · {amount} · {n} d · vençut
+rp_aging_overdue	{party} · {amount} · {n} d · endarrerit
+rp_aging_advance	{party} · {amount} · bestreta
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} d · corrent
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} d · vençut
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} d · endarrerit
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · net {net} (ens deuen)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · net {net} (els devem)
+rp_net_squared	{party} · AR {ar} · AP {ap} · net {net} (saldat)
+rp_as_of	A data de {date}
+rp_no_balances	Sense saldos.
+rp_no_open_balances	Sense saldos oberts.
+rp_no_open_payables	Sense pagaments pendents.
+rp_no_ar_ap	Sense saldos AR/AP.
+rp_no_bank_posts	Encara no hi ha moviments bancaris.
+rp_move_till_to_bank	{day} Caixa → banc {amount}
+rp_move_bank_to_till	{day} Banc → caixa {amount}
+rp_move_bank_in	{day} Entrada a banc {amount}
+rp_move_bank_out	{day} Sortida de banc {amount}
+rp_bills	Comptes
+rp_items_sold	Articles venuts
+rp_revenue	Ingressos
+rp_cogs	Cost de vendes
+rp_gross	Brut (ingressos − cost de vendes)
+rp_net_after_expenses	Net (brut − despeses)
+rp_bank_balance_now	Saldo bancari actual
+rp_they_owe_us	Ens deuen (deure / AR)
+rp_we_owe_them	Els devem (haver / AP)
+rp_total_debit	Total deure (AR)
+rp_total_credit	Total haver (AP)
+rp_age_0_7	0–7 d
+rp_age_8_30	8–30 d
+rp_age_31	31+ d
+rp_advances_held	Bestretes rebudes
+rp_total_we_owe	Total que devem
+rp_cash_in_hand	Efectiu en caixa
+rp_debtors	Deutors (ens deuen)
+rp_total_assets	Total actius
+rp_creditors	Creditors (els devem)
+rp_total_liabilities	Total passius
+rp_net_position	Posició neta (actius − passius)

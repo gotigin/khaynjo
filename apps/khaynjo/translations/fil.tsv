@@ -1447,6 +1447,545 @@ msg_table_order_changed	Nagbago ang order ng mesang ito — suriin muna ito, sak
 msg_cloud_delete_pending	Hindi pa nabubura ang backup sa cloud ({why}). Mananatiling naka-off ang cloud sync hanggang mabura ito; patuloy na sumusubok ang Khaynjo.
 msg_cloud_sign_in_ended	Natapos na ang pag-sign in mo sa Khaynjo cloud, kaya hindi nagba-back up ang tindahang ito. Mag-sign in ulit sa Mga setting → Khaynjo account.
 msg_cloud_changes_held	Hindi ma-back up ang {n} pagbabago: itinabi ang mga ito ng Khaynjo cloud. Nananatili ang mga ito sa device na ito; nagba-back up gaya ng dati ang mga mas bagong pagbabago.
+msg_cloud_no_plan	Walang plan ng aktibong cloud ang tindahang ito — walang nai-back up sa cloud. Gumagana ang kahera gaya ng dati.
+msg_cloud_plan_ended	Natapos na ang cloud plan ng tindahang ito — walang nai-back up sa cloud. Gumagana ang kahera gaya ng dati.
+msg_cloud_support_only	Suporta lang ang plan ng tindahang ito — hindi kasama rito ang pag-back up sa cloud.
+msg_cloud_retrieve_only	Natapos na ang cloud plan ng tindahang ito. Makukuha pa rin ang kopya nito sa cloud; hindi na nai-back up ang mga bagong pagbabago.
+msg_cloud_caught_up	Napapanahon sa cloud.
+msg_cloud_sync_in_progress	Nagsi-sync…
+msg_cloud_paused_after_wipe	Naka-pause ang sync matapos ang pagbura — «Ibalik» o «Magsimula ng bago» sa «Reserbang kopya».
+msg_cloud_not_backed_up	{n} pagbabago ang hindi pa nai-back up.
+msg_cloud_waiting_to_apply	{n} pagbabago mula sa cloud ang naghihintay na mailapat.
+msg_cloud_unsent_and_waiting	{unsent} ang hindi pa naipapadala rito, {n} ang naghihintay na mailapat mula sa cloud.
+msg_cloud_sync_sent_received	Cloud sync: naipadala {n} · natanggap {total} · {state}
+msg_cloud_plan_live_size	Aktibong cloud · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Aktibong cloud
+msg_cloud_plan_paid_until	Cloud plan ng tindahang ito: {plan}, bayad hanggang {date}.
+msg_cloud_plan_open_ended	Cloud plan ng tindahang ito: {plan}.
+msg_cloud_plan_in_grace	Natapos ang cloud plan ng tindahang ito noong {date}. Nagba-back up pa ito nang sandali; i-renew ito mula sa «Tindahan sa cloud».
+msg_did_not_finish_a_page	Hindi natapos ng "{name}" ang isang pahina
+msg_did_not_finish_the_job	Hindi natapos ng "{name}" ang job
+msg_did_not_start_a_page	Hindi nasimulan ng "{name}" ang isang pahina
+msg_did_not_take_the_job	Hindi tinanggap ng "{name}" ang job
+msg_did_not_take_the_page	Hindi tinanggap ng "{name}" ang pahina
+msg_took_none_of_the_job	Walang tinanggap ang "{printer}" sa job
+msg_amount_cannot_be_negative	Hindi puwedeng negatibo ang halaga
+msg_android_printmanager_refused_the_image	Tinanggihan ng Android PrintManager ang image job
+msg_android_printmanager_refused_the_job	Tinanggihan ng Android PrintManager ang job
+msg_android_has_no_system_printer	Walang system printer driver ang Android para sa kitchen ticket — gumamit ng network address (host:9100) sa Mga setting → Mga Printer
+msg_android_print_service_is_only	Nasa Android lang ang print service ng Android
+msg_app_template_is_not_offered	Hindi inaalok ngayon ang app template
+msg_area_order_saved	Na-save ang pagkakasunod-sunod ng mga area
+msg_at_most_custom_bill_lines	Hanggang {n} sariling linya lang sa bill
+msg_at_most_custom_kot_lines	Hanggang {n} sariling linya lang sa KOT
+msg_backup_created	Nagawa ang backup
+msg_bluetooth_address_must_be_six	Dapat anim na byte ang Bluetooth address (natanggap: {s}) — gamitin ang bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Hindi suportado ang pag-print sa Bluetooth sa system na ito
+msg_bluetooth_write_failed_for_pair	Pumalya ang pagsulat sa Bluetooth para sa {mac} — i-pair ang printer, at kung humingi ang Android ng pahintulot para sa "Nearby devices", payagan ito at i-print ulit
+msg_book_selected_add_opening_items	Napili ang ledger — idagdag sa ibaba ang mga panimulang item / credit, saka «Tapos na — buksan ang mga ledger»
+msg_booking_not_found	Hindi nakita ang booking
+msg_busy	Abala
+msg_cancelled	Kinansela
+msg_cannot_change_owner_setup_this	Hindi mababago nang ganito ang setup ng May-ari
+msg_category_set_to_add_or	Nakatakda ang kategorya sa {category} — pindutin ang «Magdagdag ng item sa menu» o «I-save» para doon ito ilagay
+msg_checking_whatsapp	Sinusuri ang WhatsApp…
+msg_could_not_read_that_backup	Hindi mabasa ang backup na iyon
+msg_could_not_read_that_photo	Hindi mabasa ang larawang iyon
+msg_could_not_read_the_category	Hindi mabasa ang larawan ng kategorya: {e}
+msg_could_not_read_the_file	Hindi mabasa ang file: {e}
+msg_could_not_read_the_icon	Hindi mabasa ang icon: {e}
+msg_could_not_read_the_photo	Hindi mabasa ang larawan: {e}
+msg_could_not_read_the_picture	Hindi mabasa ang larawan: {e}
+msg_could_not_remove_they_are	Hindi maalis si {removed_name} — nasa koponan pa siya
+msg_could_not_start_the_copy	Hindi masimulan ang pagkopya
+msg_count_the_drawer_and_type	Bilangin ang laman ng drawer at i-type ang cash
+msg_counted_cash_cannot_be_negative	Hindi puwedeng negatibo ang nabilang na cash
+msg_creating_backup	Gumagawa ng backup…
+msg_currency	Pera: {code}
+msg_customer_has_no_phone_number	Walang numero ng telepono ang customer
+msg_customer_has_not_consented_to	Hindi pumayag ang customer sa mga mensahe sa WhatsApp
+msg_days_must_be_a_number	Dapat numero ang mga araw (1–90)
+msg_decode_image	Pag-decode ng larawan: {e}
+msg_deleting_cloud_backup	Binubura ang backup sa cloud…
+msg_device_gone	Nawala ang device
+msg_diagnostics_level	Antas ng diagnostics: {level}
+msg_diagnostics_not_ready	Hindi pa handa ang diagnostics
+msg_downloaded_shelf_is_empty	Walang laman ang na-download na shelf
+msg_encode_webp	Pag-encode ng WebP: {e}
+msg_enter_seconds_as_a_number	Ilagay ang segundo bilang numero (3–60)
+msg_factor_must_be_a_number	Dapat numerong higit sa 0 ang factor
+msg_finish_owner_pin_setup_before	Tapusin muna ang setup ng PIN ng May-ari bago magdagdag ng staff
+msg_gateway_address_or_token_is	Walang laman ang address o token ng gateway
+msg_guest_name_required	Kailangan ang pangalan ng bisita
+msg_guests_can_t_be_negative	Hindi puwedeng negatibo ang bilang ng bisita
+msg_guests_must_be_a_whole	Dapat buong numero ang bilang ng bisita
+msg_icon_selected_tap_save_brand	Napili ang icon — pindutin ang «I-save ang tatak»
+msg_importing_the_menu_template_on	Ini-import ang menu template sa device ng tindahan…
+msg_items_must_be_a_number	Dapat numero ang mga item (1–100)
+msg_local_wipe_done_cloud_delete	Tapos na ang lokal na pagbura; kailangan ng naka-sign in na session para burahin sa cloud
+msg_login_saved_for	Na-save ang login para kay {who}
+msg_making_backup_copy	Gumagawa ng backup copy…
+msg_menu_photos_ready	Handa na ang mga larawan ng menu ({n})
+msg_missing_backups_import_branch_snapshot	Nawawala ang backups/import_branch_snapshot.json
+msg_missing_product	Nawawala ang produkto
+msg_name_required	Kailangan ang pangalan
+msg_new_pairing_code_devices_already	Bagong pairing code {code} — gagana pa rin ang mga device na naka-pair na
+msg_new_party_form_cleared	Bagong account — na-clear ang form
+msg_no_autostart_folder_on_this	Walang autostart folder sa system na ito
+msg_no_books_open	Walang bukas na ledger
+msg_no_branch_matches	Walang branch na tugma sa "{branch}"
+msg_no_home_folder_on_this	Walang home folder sa system na ito
+msg_no_local_server_tests_use	Walang lokal na server (may sariling ledger ang mga test)
+msg_no_local_server_yet_choose	Wala pang lokal na server — piliin ang «Server mode»
+msg_no_menu_item_named	Walang item sa menu na nagngangalang "{name}"
+msg_no_store_path_to_save	Walang store path para i-save ang mga printer
+msg_no_such_uncleared_movement	Walang ganoong uncleared na galaw
+msg_not_a_picker_row	Hindi ito row ng picker
+msg_not_a_unit_row	Hindi ito row ng unit
+msg_not_allowed	Hindi pinapayagan
+msg_not_allowed_for_your_role	Hindi pinapayagan para sa iyong tungkulin
+msg_not_allowed_to_change_whatsapp	Hindi ka pinapayagang baguhin ang pahintulot sa WhatsApp
+msg_not_allowed_to_change_whatsapp_2	Hindi ka pinapayagang baguhin ang mga setting ng WhatsApp
+msg_not_allowed_to_send_whatsapp	Hindi ka pinapayagang magpadala ng bill sa WhatsApp
+msg_not_allowed_to_test_whatsapp	Hindi ka pinapayagang subukan ang WhatsApp
+msg_not_base64	Hindi base64
+msg_nothing_called_in_stock	Walang "{item}" sa stock
+msg_nothing_to_attach	Walang maikakabit
+msg_os_document_needs_a_system	Kailangan ng OS document ng system print queue — direktang device ito. Piliin ang ESC/POS, o gumamit ng queue na may pangalan.
+msg_only_owner_can_add_branches	Ang May-ari lang ang puwedeng magdagdag ng branch
+msg_only_owner_can_change_in	Ang May-ari lang ang puwedeng magbago ng tatak sa app
+msg_only_owner_can_export_a	Ang May-ari lang ang puwedeng mag-export ng araw ng branch
+msg_only_owner_can_import_a	Ang May-ari lang ang puwedeng mag-import ng araw ng branch
+msg_only_owner_can_see_the	Ang May-ari lang ang puwedeng makakita ng rollup
+msg_only_owner_can_switch_branch	Ang May-ari lang ang puwedeng magpalit ng branch
+msg_opening_csv_picker	Binubuksan ang pagpili ng CSV…
+msg_opening_cash_cannot_be_negative	Hindi puwedeng negatibo ang panimulang cash
+msg_opening_cloud_shop	Binubuksan ang tindahan sa cloud…
+msg_opening_credit_for	Panimulang credit para kay {party}
+msg_opening_file_picker	Binubuksan ang pagpili ng file…
+msg_opening_icon_picker	Binubuksan ang pagpili ng icon…
+msg_opening_image_picker	Binubuksan ang pagpili ng larawan…
+msg_opening_logo_picker	Binubuksan ang pagpili ng logo…
+msg_opening_photo_picker	Binubuksan ang pagpili ng litrato…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	I-pair muna ang dagdag na till na ito sa device ng tindahan
+msg_payment_qr_cleared	Na-clear ang QR ng bayad
+msg_photo_selected	Napiling larawan: {file}
+msg_pick_a_category_first	Pumili muna ng kategorya
+msg_pick_a_party_first_parties	Pumili muna ng account (tab na «Mga account»)
+msg_pick_a_public_template	Pumili ng pampublikong template
+msg_pick_a_staff_member_to	Pumili ng staff na kokopyahin — hindi ang May-ari
+msg_pick_a_template	Pumili ng template
+msg_pick_who_to_edit_first	Piliin muna kung sino ang ie-edit — saka «Alisin ang napili»
+msg_picker_cancelled	Kinansela ang pagpili
+msg_preset	Napiling preset: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Dapat buong numero ang dami
+msg_quantity_must_be_more_than	Dapat higit sa zero ang dami
+msg_read_image	Pagbasa ng larawan: {e}
+msg_receipt_copied_file_not_saved	Nakopya ang resibo · hindi na-save ang file ({e})
+msg_reorder_level_must_be_a	Dapat buong numero ang reorder level
+msg_restored_from_the_books_before	Naibalik mula sa {backup} — naka-save bilang {saved} ang mga ledger bago nito
+msg_restoring_backup	Ibinabalik ang backup…
+msg_restoring_from_cloud	Ibinabalik mula sa cloud…
+msg_roll_up_ready	Handa na ang rollup
+msg_select_an_entry_first	Pumili muna ng entry
+msg_server_database_missing	Nawawala ang database ng server
+msg_server_not_found	Hindi nakita ang server
+msg_set_a_upi_id_vpa	Magtakda ng UPI ID (VPA) sa Mga setting → Format ng bill
+msg_set_amount_must_be_a	Dapat numero ang itinakdang halaga
+msg_set_up_owner_first_then	I-set up muna ang May-ari, saka magdagdag ng staff sa «Koponan»
+msg_sign_in_required	Kailangang mag-sign in
+msg_sign_in_to_cloud_to	Mag-sign in sa cloud para burahin ang backup
+msg_sign_in_to_cloud_to_2	Mag-sign in sa cloud para mag-restore
+msg_stamp_cleared	Na-clear ang tatak
+msg_starting_with_this_computer_is	Hindi available dito ang pagsisimula gamit ang computer na ito
+msg_station_not_found	Hindi nakita ang station
+msg_storage_error	Error sa storage: {e}
+msg_that_booking_is_no_longer	Hindi na bukas ang booking na iyon
+msg_this_bill_has_no_customer	Walang customer ang bill na ito — pumili ng account na may telepono at pahintulot
+msg_this_install_already_has_a	May shop server na ang install na ito — gamitin ang Mga setting → Reserbang kopya → Ibalik ang backup.
+msg_type_a_new_pin_a	Mag-type ng bagong PIN, bagong password, o pareho
+msg_type_an_area_name_e	Mag-type ng pangalan ng area (hal. AC)
+msg_type_like_buy_2_thali	Mag-type nang ganito: Bumili ng 2 Thali, may libreng 1 Chaas
+msg_type_the_branch_name_to	I-type ang pangalan ng branch na lilipatan
+msg_type_the_uncleared_from_the	I-type ang # ng uncleared mula sa listahan
+msg_usb_printer_not_found_plug	Hindi nakita ang USB printer {vid}:{pid} — isaksak ito (OTG/host) o gamitin ang host:9100
+msg_usb_printer_not_found_plug_2	Hindi nakita ang USB printer {vid}:{pid} — isaksak ito o gamitin ang host:9100
+msg_usb_printing_is_not_supported	Hindi suportado ang pag-print sa USB sa system na ito
+msg_usb_write_failed_for_usb	Pumalya ang pagsulat sa USB para sa usb:{key} — isaksak gamit ang OTG at ibigay ang pahintulot sa USB
+msg_usb_has_no_cups_queue	Walang CUPS queue ang USB {vid}:{pid} — idagdag ang printer sa System Settings → Printers, o gamitin ang host:9100
+msg_unknown_booking_status	Hindi kilalang status ng booking
+msg_unknown_picker_row	Hindi kilalang row ng picker
+msg_unlock_as_owner_to_change	Mag-unlock bilang May-ari para baguhin ang tatak
+msg_whatsapp_cloud_is_not_configured	Hindi naka-configure ang WhatsApp Cloud sa server
+msg_whatsapp_key_file_is_damaged	Sira ang key file ng WhatsApp — pindutin ang «Idiskonekta» at kumonekta ulit
+msg_whatsapp_outcome_unknown_after_upload	Hindi alam ang resulta sa WhatsApp matapos ang upload — tingnan ang outbox bago subukang muli ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Hindi alam ang resulta sa WhatsApp — tingnan ang outbox bago subukang muli ({m})
+msg_windows_does_not_know_the	Hindi kilala ng Windows ang printer na "{name}"
+msg_write_webp	Pagsulat ng WebP: {e}
+msg_you_cannot_change_your_own	Hindi mo mababago ang sarili mong mga screen o karapatan — magtanong sa May-ari
+msg_a_slip_could_not_be	may slip na hindi nagawa o naipadala (internal error) — i-print ito ulit
+msg_bad_bluetooth_address	maling Bluetooth address {mac}
+msg_bad_usb_id	maling USB id
+msg_bad_usb_id_use_usb	maling USB id {raw} — gamitin ang usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	hindi mabuksan ang Bluetooth socket — naka-install ba ang BlueZ at naka-on ang Bluetooth?
+msg_cannot_open_usb_printer_windows	hindi mabuksan ang USB printer {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	hindi mabuksan ang {port} para sa {what} (Windows error {code}) — naka-on ba ito at abot?
+msg_cannot_open	hindi mabuksan ang {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	hindi maabot ang Bluetooth printer {mac} ({err}) — i-pair muna ito sa system settings
+msg_content_targets_exist_on_android	sa Android lang mayroong content:// na target
+msg_content_write_failed	pumalya ang pagsulat sa content://
+msg_decrypt_failed_reconnect_whatsapp_credential	pumalya ang decrypt — ikonekta ulit ang mga credential ng WhatsApp
+msg_encrypt_failed	pumalya ang encrypt
+msg_full_patch_missing_books	walang ledger ang buong patch
+msg_held_job_could_not_be	hindi mabura ang naka-hold na job {job} (Windows error {code}); nabasa: {read}
+msg_last_session_mode_must_be	dapat server o client ang mode ng huling session
+msg_lp_did_not_start	hindi nagsimula ang lp ({e})
+msg_lpstat_did_not_start	hindi nagsimula ang lpstat ({e})
+msg_missing_sec_websocket_key	nawawala ang Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	walang Bluetooth COM port para sa {mac} — i-pair ang printer at i-enable ang serial port
+msg_no_bluetooth_serial_device_for	walang Bluetooth serial device para sa {mac} — i-pair ang printer sa System Settings
+msg_no_printing_system_cups_add	walang printing system (CUPS) — idagdag ang kitchen printer bilang host:9100 sa Mga setting → Mga Printer
+msg_pick_a_real_printer	pumili ng totoong printer
+msg_pick_the_kitchen_printer_by	piliin ang kitchen printer ayon sa pangalan, o gumamit ng network address (host:9100) sa Mga setting → Mga Printer
+msg_print_worker_failed_to_start	hindi nagsimula ang print worker ({e})
+msg_print_worker_stopped_restart_the	huminto ang print worker — i-restart ang app, saka subukang muli
+msg_printing_is_not_supported_on	hindi suportado ang pag-print sa system na ito
+msg_secret_blob_too_short	masyadong maikli ang secret blob
+msg_the_driver_of_did_not	hindi ibinigay ng driver ng "{name}" ang mga setting nito
+msg_the_driver_of_did_not_2	hindi bumukas ang driver ng "{name}"
+msg_the_driver_of_does_not	hindi sinasabi ng driver ng "{name}" kung anong papel ang nakatakda
+msg_the_driver_of_does_not_2	hindi sinasabi ng driver ng {queue} kung anong papel ang nakatakda
+msg_the_driver_of_lists_no	walang nakalistang laki ng papel ang driver ng {queue}
+msg_the_job_could_not_be	hindi ma-hold ang job (Windows error {code})
+msg_the_job_s_size_could	hindi mabasa ang laki ng job (Windows error {code})
+msg_the_paper_is_chosen_in	pinipili ang papel sa print dialog ng system
+msg_the_paper_sizes_of_could	hindi mabasa ang mga laki ng papel ng {queue} ({e})
+msg_the_slip_could_not_be	hindi magawa ang slip
+msg_the_spooled_job_could_not	hindi mabasa ang naka-spool na job (Windows error {code}); laki {size}
+msg_thermal_bytes_need_network_bluetooth	kailangan ng thermal bytes ng Network, Bluetooth, USB, o queue na may pangalan — para sa OS document ang Android print
+msg_this_computer_has_no_default	walang default printer ang computer na ito
+msg_this_computer_has_no_printing	walang printing system (CUPS) ang computer na ito — binuksan na lang ang slip
+msg_ws_closed	sarado ang ws
+msg_ws_handshake_closed	nagsara ang ws handshake
+msg_ws_handshake_too_large	masyadong malaki ang ws handshake
+msg_ws_send_failed	pumalya ang pagpapadala sa ws
+msg_ws_silent	tahimik ang ws
+msg_ws_upgrade_refused	tinanggihan ang ws upgrade: {why}
+msg_is_not_a_printer_address	Hindi printer address ang {addr}
+msg_for_kitchen_tickets_prefer_a	{detail} — para sa kitchen ticket, mas mainam ang network address (host:9100) sa Mga setting → Mga Printer
+msg_usb_needs_a_cups_raw	{line} — kailangan ng USB {vid}:{pid} ng CUPS raw queue, o gamitin ang host:9100
+msg_set_your_price_then_add	{name} — itakda ang presyo, saka «Magdagdag ng item sa menu»
+msg_did_not_take_the_whole	Hindi tinanggap ng {what} ang buong ticket
+msg_empty_file	Walang laman ang file
+msg_unknown_guest_list	Hindi kilalang listahan ng bisita '{other}'
+msg_party_not_found	Hindi nahanap ang account
+msg_unknown_menu_template	Hindi kilalang template ng menu '{template_id}'
+msg_csv_must_be_utf_8	Dapat UTF-8 na teksto ang CSV
+msg_unknown_bank_movement	Hindi kilalang galaw sa bangko
+msg_branch_not_found	Hindi nahanap ang sangay
+msg_only_owner_or_admin_can	Ang May-ari o Admin lang ang makakapagbura ng kasaysayan
+msg_that_item_is_no_longer	Wala na ang item na iyon sa Mga item
+msg_private_code_must_be_digits	Dapat {PRIVATE_CODE_LEN} digit ang pribadong code
+msg_private_code_must_be_digits_2	Mga digit lang dapat ang pribadong code
+msg_unsupported_catalogue_index_schema_want	Hindi suportado ang schema {n} ng index ng katalogo (kailangan ang {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Hindi suportado ang schema {n} ng manifest ng katalogo (kailangan ang {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Walang id ang manifest ng katalogo
+msg_catalogue_manifest_missing_title	Walang pamagat ang manifest ng katalogo
+msg_template_id_required	Kailangan ang id ng template
+msg_unsafe_catalogue_path	Hindi ligtas na path ng katalogo '{rel}'
+msg_download_state	estado ng pag-download: {e}
+msg_checksum_mismatch	Hindi tugma ang checksum: {rel}
+msg_unsupported_items_index_schema_want	Hindi suportado ang schema {n} ng index ng mga item (kailangan ang {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Pampubliko lang ang mga pack sa estante
+msg_stub_template	pansamantalang template: {e}
+msg_catalogue_manifest_missing_template	Walang template ang manifest ng katalogo
+msg_template_checksum_mismatch	Hindi tugma ang checksum ng template
+msg_no_template_json_in	Walang template.json sa {path}
+msg_currency_scale_overflow	Lumampas ang sukat ng pera
+msg_amount_overflow	Lumampas ang halaga
+msg_money_overflow	Lumampas ang pera
+msg_bad_modifier_price_for	Maling presyo ng modifier para sa '{name}'
+msg_modifier_price_cannot_be_negative	Hindi puwedeng negatibo ang presyo ng modifier
+msg_option_group_needs_a_name	Kailangan ng pangalan ang grupo ng opsyon (hal. Size*: Small=199 o Toppings+3: …)
+msg_bad_max_after_in_use	Maling max pagkatapos ng + sa '{raw}' — gamitin ang Toppings+3:
+msg_add_on_max_is_at	Hanggang 20 lang ang max ng add-on
+msg_bad_schedule_price_in	Maling presyo ng iskedyul sa '{part}'
+msg_schedule_price_cannot_be_negative	Hindi puwedeng negatibo ang presyo ng iskedyul
+msg_schedule_window_needs_a_time	Kailangan ng saklaw ng oras ang iskedyul
+msg_schedule_needs_hh_mm_hh	Kailangan ng iskedyul ang HH:MM-HH:MM sa '{part}'
+msg_time_range_needs_hh_mm	Kailangan ng saklaw ng oras ang HH:MM-HH:MM, natanggap ang '{s}'
+msg_bad_time_want_hh_mm	Maling oras '{s}' (dapat HH:MM)
+msg_bad_day	Maling araw '{a}'
+msg_not_a_branch_snapshot	Hindi snapshot ng sangay: {e}
+msg_not_a_plain_http_s	hindi simpleng http(s) na address
+msg_a_development_build_talks_only	ang development build ay kumakausap lang sa makinang ito o sa LAN, hindi sa {host}
+msg_a_release_build_talks_to	ang release build ay kumakausap sa production sa https lang
+msg_a_release_build_never_talks	ang release build ay hindi kailanman kumakausap sa lokal o LAN na address ({host})
+msg_type_a_range_like_d1	Mag-type ng saklaw tulad ng D1-D20
+msg_quantity_required	Kailangan ang dami
+msg_quantity_must_be_a_number	Dapat numero ang dami
+msg_amount_required	Kailangan ang halaga
+msg_invalid_amount	Hindi wastong halaga
+msg_too_many_decimal_places	Masyadong maraming decimal
+msg_invalid_percent	Hindi wastong porsiyento
+msg_percent_must_be_between_0	Dapat nasa pagitan ng 0 at 100 ang porsiyento
+msg_this_template_is_for_not	Para sa {app} ang template na ito, hindi sa Khaynjo
+msg_this_template_needs_a_newer	Kailangan ng template na ito ang mas bagong Khaynjo — i-update muna ang app
+msg_windows_did_not_allow_it	Hindi ito pinayagan ng Windows (tinanggihan ang admin prompt)
+msg_the_firewall_rule_was_not	Hindi naidagdag ang patakaran ng firewall — tanungin ang may hawak ng admin account ng PC na ito
+msg_no_admin_prompt_on_this	Walang admin prompt sa computer na ito (pkexec: {e}) — buksan ang TCP {DEFAULT_PORT} at UDP {DISCOVERY_PORT} sa firewall nito
+msg_the_firewall_still_blocks_tcp	Hinaharangan pa rin ng firewall ang TCP {DEFAULT_PORT} — buksan ito sa mga setting ng firewall
+msg_could_not_free_port_for	Hindi mapalaya ang port {DEFAULT_PORT} para sa shop na ito — i-restart ang app
+msg_shop_lan_is_starting_tap	Nagsisimula ang LAN ng shop — i-tap muli ang Payagan ang mga dagdag na kahera
+msg_port_is_busy_close_the	Abala ang port {DEFAULT_PORT} — isara ang ibang shop app sa computer na ito, saka i-tap muli ang Payagan ang mga dagdag na kahera ({e})
+msg_every_sent_dish_is_skipped	Nilaktawan ang bawat ipinadalang ulam — i-tap ang Sa print sa mga ipi-print muli
+msg_missing_kot_id_send_a	Walang KOT id — magpadala muna ng KOT, saka mag-print muli
+msg_kot_has_no_dishes_to	Walang ulam na ipi-print ang KOT {kot_no}
+msg_not_allowed_to_reprint_kitchen	Hindi pinapayagang mag-print muli sa kusina: {name}
+msg_no_cancelled_dishes_on_this	Walang nakanselang pagkain sa order na ito
+msg_not_allowed_to_print_kitchen	Hindi pinapayagang mag-print sa kusina: {name}
+msg_connection_closed_before_the_request	nagsara ang koneksyon bago natapos ang request
+msg_customer_not_found_pick_an	Hindi nahanap ang customer — pumili ng umiiral na account
+msg_customer_required	Kailangan ang customer
+msg_bad_pay_method	maling paraan ng bayad
+msg_table_not_found_2	hindi nahanap ang mesa
+msg_needs_a_customer	Kailangan ng customer ang {what}
+msg_multi_tender_sale_must_use	Dapat gamitin ng bentang may maraming bayad ang paraan ng bayad na Hatiin
+msg_amount_does_not_fit_in	Hindi kasya ang halagang {value} sa 64-bit na integer (overflow)
+msg_expected_a_whole_number_got	Inaasahan ang buong numero, natanggap ang {value}
+msg_could_not_build_bill_image	hindi magawa ang larawan ng bill
+msg_these_books_were_written_by	Isinulat ang mga librong ito ng mas bagong Khaynjo (schema {from}). I-install ang bersyong iyon para mabuksan ang mga ito — ang build na ito ay nagbubukas lang ng schema {SCHEMA_VERSION} at mas luma. Hindi binago ang iyong mga file.
+msg_could_not_check_the_books	Hindi masuri ang mga libro: {e}
+msg_these_books_are_damaged_restore	Sira ang mga librong ito ({check}). Mag-restore ng reserbang kopya mula sa Mga setting → Reserbang kopya (o kopyahin ang maayos na .sqlite3 sa folder ng mga reserbang kopya). Hindi na-upgrade ang file.
+msg_owner_pin_is_already_set	Nakatakda na ang PIN ng May-ari
+msg_pin_must_be_4_12	Dapat 4–12 digit ang PIN
+msg_owner_account_missing	Nawawala ang account ng May-ari
+msg_no_pin_reset_is_pending	Walang nakabinbing pag-reset ng PIN
+msg_choose_a_pin_other_than	Pumili ng PIN na hindi 0000
+msg_pairing_code_missing	walang code ng pagpapares
+msg_server_address_required	Kailangan ang address ng server
+msg_server_id_missing	walang id ng server
+msg_opening_credit_is_only_during	Sa pag-setup lang puwede ang panimulang utang
+msg_only_the_owner_can_seed	Ang May-ari lang ang makakapaglagay ng panimulang utang
+msg_opening_balance_must_be_0	Dapat > 0 ang panimulang balanse
+msg_table_name_required	Kailangan ang pangalan ng mesa
+msg_a_table_named_already_exists	May mesa nang pinangalanang {name}
+msg_this_table_has_an_open	May bukas na order ang mesang ito — singilin, ilipat o palayain muna ito
+msg_product_not_found	Hindi nahanap ang produkto
+msg_no_printer_for_that_place	Walang printer para sa lugar na iyon — magtalaga ng isa sa device ng shop
+msg_kitchen_no_station_does_not	Hindi nagpi-print ang Kusina (walang istasyon)
+msg_enter_at_least_one_payment	Maglagay ng kahit isang halaga ng bayad
+msg_do_not_nest_mixed_pay	Huwag ipaloob ang halo-halong bayad
+msg_use_cash_upi_card_and	Gamitin ang Cash, UPI, Kard, at/o Sa account
+msg_each_tender_can_appear_only	Isang beses lang puwedeng lumabas ang bawat paraan ng bayad
+msg_pick_a_customer_for_the	Pumili ng customer para sa bahaging Sa account
+msg_payment_parts_must_equal_bill	Dapat katumbas ng bill ({charged}) ang mga bahagi ng bayad ({sum})
+msg_a_0_bill_needs_one	Kailangan ng ₹0 na bill ang isang paraan ng bayad na ₹0
+msg_each_payment_amount_must_be	Dapat > 0 ang bawat halaga ng bayad
+msg_expense_must_be_0	Dapat > 0 ang gastos
+msg_not_allowed_to_log_expenses	Hindi pinapayagang magtala ng gastos
+msg_say_how_the_expense_was	Sabihin kung paano binayaran ang gastos
+msg_payment_parts_must_equal_the	Dapat katumbas ng gastos ({amount_paise}) ang mga bahagi ng bayad ({sum})
+msg_each_part_must_be_0	Dapat > 0 ang bawat bahagi, binayaran ng cash, bangko, UPI/rail, o kard
+msg_amount_must_be_0	Dapat > 0 ang halaga
+msg_not_allowed_to_post_bank	Hindi pinapayagang magtala ng mga galaw sa bangko
+msg_bank_movement_not_found	Hindi nahanap ang galaw sa bangko
+msg_unknown_language	Hindi kilalang wika
+msg_unknown_country_code	Hindi kilalang country code na "{code}"
+msg_tax_rate_name_required	Kailangan ang pangalan ng tax rate
+msg_tax_rate_must_be_between	Dapat nasa pagitan ng 0% at 100% ang tax rate
+msg_tax_rate_not_found	Hindi nahanap ang tax rate
+msg_no_tax_rate_named_type	Walang tax rate na pinangalanang "{typed}" — mag-type ng pangalan o porsiyento
+msg_tax_must_be_between_0	Dapat nasa pagitan ng 0 at 100 ang buwis %
+msg_only_the_owner_can_change	Ang May-ari lang ang makakapagbago ng mga dagdag na kahera
+msg_only_the_owner_can_change_2	Ang May-ari lang ang makakapagbago ng mga bentang walang halaga
+msg_period_must_be_1_90	Dapat 1–90 araw ang panahon
+msg_show_between_1_and_100	Magpakita ng 1 hanggang 100 item
+msg_use_jpg_jpeg_png_or	Gumamit ng jpg, jpeg, png, o webp (iniimbak bilang WebP)
+msg_business_name_required	Kailangan ang pangalan ng negosyo
+msg_active_branch_missing	Nawawala ang aktibong sangay
+msg_branch_name_required	Kailangan ang pangalan ng sangay
+msg_branch_name_already_used	Gamit na ang pangalan ng sangay
+msg_category_not_found	Hindi nahanap ang kategorya
+msg_category_name_required	Kailangan ang pangalan ng kategorya
+msg_station_name_required	Kailangan ang pangalan ng istasyon
+msg_a_kitchen_station_named_already	May istasyon ng kusina nang pinangalanang {name}
+msg_station_required	Kailangan ang istasyon
+msg_stock_change_must_not_be	Hindi dapat zero ang pagbabago sa stock
+msg_not_enough_stock_for_on	Kulang ang stock ng {item}: {on_hand} ang nasa kamay
+msg_purchase_needs_at_least_one	Kailangan ng kahit isang item ang pagbili
+msg_on_account_purchase_needs_a	Kailangan ng supplier na account ang pagbiling naka-account
+msg_supplier_party_not_found	Hindi nahanap ang supplier na account
+msg_purchase_quantity_must_be_0	Dapat > 0 ang dami ng binili
+msg_unit_cost_cannot_be_negative	Hindi puwedeng negatibo ang halaga bawat yunit
+msg_product_not_found_2	Hindi nahanap ang produkto: {product_id}
+msg_type_delete_cloud_to_wipe	I-type ang DELETE CLOUD para burahin din ang reserbang kopya sa cloud
+msg_snapshot_has_no_branch_id	Walang id ng sangay ang snapshot
+msg_that_snapshot_is_from_this	Galing sa sariling sangay ng device na ito ang snapshot na iyon
+msg_type_the_variants_e_g	I-type ang mga variant, hal. Half=120, Full=200
+msg_note_text_required	Kailangan ang teksto ng tala
+msg_use_jpg_jpeg_png_or_2	Gumamit ng jpg, jpeg, png, o webp
+msg_use_pdf_or_txt	Gumamit ng pdf o txt
+msg_unknown_attachment_entity	Hindi kilalang entity ng attachment
+msg_no_file_on_this_attachment	Walang file sa attachment na ito
+msg_credit_limit_exceeded_outstanding_limit	Lumampas sa limitasyon ng utang: utang {owed} / limitasyon {limit} (paise)
+msg_not_enough_stock_for_on_2	Kulang ang stock ng {item}: {on_hand} ang nasa kamay, {qty} sa bill
+msg_voucher_balance_changed_clear_redeem	Nagbago ang balanse ng voucher — alisin ang redeem at subukan muli
+msg_split_parts_must_equal_bill	Dapat katumbas ng bill ({total_paise}) ang mga hati ({sum})
+msg_amend_reason_required	Kailangan ang dahilan ng pagbabago
+msg_only_completed_sales_can_be	Ang mga tapos na benta lang ang puwedeng baguhin
+msg_sale_not_found_or_not	Hindi nahanap ang benta o hindi ito mababago
+msg_not_allowed_to_void	Hindi pinapayagang mag-void
+msg_void_reason_required	Kailangan ang dahilan ng pag-void
+msg_sale_not_found_or_already	Hindi nahanap ang benta o na-void na ito
+msg_not_allowed_to_undo	Hindi pinapayagang i-undo
+msg_sale_already_voided	Na-void na ang benta
+msg_too_late_to_undo_void	Huli na para i-undo — i-void na lang ang benta mula sa Day ledger
+msg_only_the_seller_can_undo	Ang nagbenta lang ang makakapag-undo ng bentang ito
+msg_not_allowed_to_refund	Hindi pinapayagang mag-refund
+msg_refund_reason_required	Kailangan ang dahilan ng refund
+msg_sale_not_found_or_not_2	Hindi nahanap ang benta o hindi ito mare-refund
+msg_only_the_owner_can_forget	Ang May-ari lang ang makakapagtanggal ng nakapares na device
+msg_only_the_owner_can_change_3	Ang May-ari lang ang makakapagpalit ng code ng pagpapares
+msg_the_two_pins_do_not	Hindi magkatugma ang dalawang PIN
+msg_emergency_pin_must_be_4	Dapat 4–12 digit ang emergency PIN
+msg_choose_a_pin_that_is	Pumili ng PIN na hindi unlock PIN ng sinuman (kasama ang sa iyo)
+msg_choose_a_pin_that_is_2	Pumili ng PIN na hindi login password ng sinuman
+msg_emergency_server_login_needs_a	Kailangan ng username o email ang emergency login sa server
+msg_the_two_passwords_do_not	Hindi magkatugma ang dalawang password
+msg_emergency_server_password_must_be	Dapat hindi bababa sa 6 na character ang emergency password ng server
+msg_choose_a_password_that_is	Pumili ng password na hindi login password ng sinuman
+msg_choose_a_password_that_is_2	Pumili ng password na hindi unlock PIN ng sinuman
+msg_choose_a_username_that_is	Pumili ng username na hindi login ng sinumang tauhan
+msg_choose_a_username_that_is_2	Pumili ng username na hindi ang karaniwan mong cloud email
+msg_pick_staff_not_owner_for	Piliin ang Mga tauhan, hindi May-ari, para sa paraang ito ng pag-unlock
+msg_owner_admin_or_manager_pin	Kailangan ang PIN ng May-ari, Admin, o Tagapamahala para aprubahan ito
+msg_that_pin_is_not_an	Hindi PIN ng May-ari, Admin, o Tagapamahala ang PIN na iyon
+msg_could_not_allocate_a_free	Hindi makapagbigay ng bakanteng username
+msg_staff_name_required	Kailangan ang pangalan ng tauhan
+msg_username_required	Kailangan ang username
+msg_username_is_already_used_pick	Gamit na ang username na "{login_id}" — pumili ng iba
+msg_not_allowed_to_manage_team	Hindi pinapayagang mamahala ng koponan
+msg_cannot_create_or_assign_owner	Hindi puwedeng gumawa o magtalaga ng May-ari sa ganitong paraan
+msg_cannot_give_a_job_above	Hindi puwedeng magbigay ng trabahong mas mataas sa sarili mo
+msg_cannot_grant_screens_you_do	Hindi puwedeng magbigay ng mga screen na wala sa iyo
+msg_cannot_grant_rights_you_do	Hindi puwedeng magbigay ng mga karapatang wala sa iyo
+msg_cannot_change_owner_this_way	Hindi puwedeng baguhin ang May-ari sa ganitong paraan
+msg_only_the_owner_can_change_4	Ang May-ari lang ang makakapagbago ng taong mas mataas sa trabaho mo
+msg_staff_not_found	Hindi nahanap ang tauhan
+msg_cannot_change_owner_permissions_this	Hindi puwedeng baguhin ang mga pahintulot ng May-ari sa ganitong paraan
+msg_staff_not_found_or_is	Hindi nahanap ang tauhan o May-ari ito
+msg_cannot_change_owner_login_this	Hindi puwedeng baguhin ang login ng May-ari sa ganitong paraan
+msg_password_must_be_at_least	Dapat hindi bababa sa 4 na character ang password
+msg_only_the_user_can_change	Ang user lang ang makakapagpalit ng sarili niyang password
+msg_only_you_can_change_your	Ikaw lang ang makakapagpalit ng sarili mong PIN
+msg_only_they_can_change_their	Sila lang ang makakapagpalit ng sarili nilang PIN
+msg_cannot_deactivate_yourself	Hindi mo puwedeng i-deactivate ang sarili mo
+msg_table_is_already_in_use	Ginagamit na ang mesa
+msg_table_is_not_running	Hindi tumatakbo ang mesa
+msg_this_table_has_an_open_2	May bukas na bill ang mesang ito — itala muna ang bayad, saka ito mapapalaya
+msg_not_allowed_for_kitchen	Hindi pinapayagan para sa kusina
+msg_ticket_already_finished	Tapos na ang ticket
+msg_only_a_finished_ticket_can	Ang tapos na ticket lang ang puwedeng ibalik
+msg_that_ticket_is_too_old	Masyadong luma ang ticket na iyon para ibalik
+msg_cannot_recall_this_ticket	Hindi maibabalik ang ticket na ito
+msg_scheme_name_required	Kailangan ang pangalan ng scheme
+msg_party_name_required	Kailangan ang pangalan ng account
+msg_has_a_debtor_advance_balance	May balanse ng utang/advance si {name} — ayusin o i-write off ito bago burahin
+msg_has_a_creditor_ap_balance	May balanse ng pagkakautang (AP) si {name} — bayaran o i-write off ito bago burahin
+msg_not_allowed_to_collect_credit	Hindi pinapayagang maningil ng utang
+msg_use_cash_upi_rail_or	Gamitin ang Cash, UPI/rail, o Kard
+msg_only_owner_manager_can_write	Ang May-ari/Tagapamahala lang ang makakapag-write off ng utang
+msg_nothing_to_write_off_balance	Walang i-write off — wala nang balanse
+msg_write_off_needs_a_reason	Kailangan ng dahilan ang write-off
+msg_nothing_payable_for_this_party	Walang babayaran para sa account na ito
+msg_only_owner_manager_can_write_2	Ang May-ari/Tagapamahala lang ang makakapag-write off ng mga babayaran
+msg_nothing_to_write_off	Walang i-write off
+msg_only_the_owner_can_change_5	Ang May-ari lang ang makakapagbago kung aling mga yunit ang lalabas sa mga pagpipilian
+msg_unknown_unit	Hindi kilalang yunit '{code}'
+msg_unit_code_and_name_required	Kailangan ang code at pangalan ng yunit
+msg_is_a_currency_not_a	Pera ang '{code}', hindi yunit ng sukat — hindi kailanman kino-convert ang pera tulad ng timbang o haba
+msg_need_two_different_unit_codes	Kailangan ng dalawang magkaibang code ng yunit
+msg_conversion_factor_must_be_0	Dapat > 0 ang conversion factor
+msg_unit_does_not_exist_add	Walang yunit na '{code}' — idagdag muna ang yunit
+msg_is_a_standard_unit_its	Karaniwang yunit ang '{from_code}' — nakapirmi at awtomatiko ang mga conversion nito. Ang kabilang yunit na lang ang tukuyin (hal. 1 sako = 25 kg)
+msg_cannot_link_to_different_kinds	Hindi maiuugnay ang {from_code} ({a}) sa {to_code} ({b}) — magkaibang uri ng sukat
+msg_that_would_make_a_loop	Magiging paikot iyon — bumabalik na ang '{to_code}' sa '{from_code}'
+msg_cannot_convert_to_different_kinds	Hindi ma-convert ang {from_code} ({from_family}) sa {to_code} ({to_family}) — magkaibang uri ng sukat
+msg_converted_quantity_is_too_large	Masyadong malaki ang na-convert na dami
+msg_could_not_write_the_backup	Hindi maisulat ang reserbang kopya sa {path}: {e}
+msg_could_not_copy_the_backup	Hindi makopya ang reserbang kopya sa {path}: {e}
+msg_no_backup_at	Walang reserbang kopya sa {path}
+msg_could_not_restore_the_books	Hindi ma-restore — abala ang mga libro; subukan muli
+msg_not_enough_stock_for_on_3	Kulang ang stock ng {name}: {on_hand} ang nasa kamay, {qty} ang kailangan ng pagbabago
+msg_is_damaged_pick_another_backup	Sira ang {file} ({check}) — pumili ng ibang reserbang kopya
+msg_is_another_app_s_backup	Reserbang kopya ng ibang app ang {file}, hindi ng mga librong ito
+msg_was_made_by_a_newer	Ginawa ang {file} ng mas bagong Khaynjo (schema {n}); hanggang schema {SCHEMA_VERSION} lang ang nabubuksan ng build na ito
+msg_bad_counter_draft	Maling draft sa kahera: {e}
+msg_no_open_counter_draft_with	Walang bukas na draft sa kahera na may ganoong id
+msg_nothing_to_park_add_items	Walang maitatabi — magdagdag ng mga item sa cart
+msg_that_counter_draft_is_no	Hindi na bukas ang draft na iyon sa kahera
+msg_waitlist_entry_not_found_or	Hindi nahanap ang nasa listahan ng naghihintay o nakaupo na
+msg_waitlist_entry_not_found	Hindi nahanap ang nasa listahan ng naghihintay
+msg_only_unsent_lines_can_change	Ang mga hindi pa naipadalang linya lang ang puwedeng magpalit ng kusina
+msg_no_open_order_on_that	Walang bukas na order sa mesang iyon
+msg_no_open_bill	Walang bukas na bill
+msg_need_at_least_as_many	Kailangang kasindami man lang ng mga bisita ang mga item para hatiin nang pantay
+msg_assign_seat_numbers_on_at	Magtalaga muna ng numero ng upuan sa kahit dalawang grupo ng item
+msg_no_items_in_that_category	Walang item sa kategoryang iyon
+msg_price_cannot_be_negative	Hindi puwedeng negatibo ang presyo
+msg_give_a_percent_or_a	Magbigay ng porsiyento o tiyak na halaga
+msg_top_up_must_be_positive	Dapat positibo ang top-up
+msg_spend_must_be_positive	Dapat positibo ang gagastusin
+msg_wallet_has_only	{amount} lang ang laman ng wallet
+msg_voucher_code_required	Kailangan ang code ng voucher
+msg_voucher_amount_must_be_positive	Dapat positibo ang halaga ng voucher
+msg_voucher_not_found	Hindi nahanap ang voucher
+msg_wrong_pin	Maling PIN
+msg_is_already_clocked_in	Naka-clock in na si {name}
+msg_is_not_clocked_in	Hindi naka-clock in si {name}
+msg_add_at_least_one_line	Magdagdag ng kahit isang linya
+msg_purchase_order_not_found	Hindi nahanap ang purchase order
+msg_po_already_received_or_cancelled	Natanggap na o nakansela na ang PO
+msg_unknown_product	Hindi kilalang produkto {pid}
+msg_no_lines_to_transfer	Walang linyang ililipat
+msg_bad_transfer_file	Maling file ng paglilipat: {e}
+msg_bad_aggregator_file	Maling file ng aggregator: {e}
+msg_at_most_dishes_at_a	Hanggang {GUEST_ORDER_MAX_ITEMS} ulam lang bawat pagkakataon
+msg_no_owner_on_books	Walang may-ari sa mga libro
+msg_that_dish_is_not_on	Wala sa menu ng bisita ang ulam na iyon — walang naidagdag
+msg_type_a_message_first	Mag-type muna ng mensahe
+msg_channel_must_be_sms_or	Dapat sms o whatsapp ang channel
+msg_is_not_a_quantity	Hindi dami ang "{value}"
+msg_must_be_more_than_0	Dapat higit sa 0 ang "{value}"
+msg_write_as_item_quantity_e	Isulat ang "{part}" bilang Item=dami, hal. Rice=0.2
+msg_reorder_level_can_t_be	Hindi puwedeng negatibo ang antas ng muling pag-order
+msg_missing_kot_id	Walang KOT id
+msg_unknown_kot	Hindi kilalang KOT: {id}
+msg_use_numbers_like_1_to	Gumamit ng mga numero tulad ng 1 hanggang 20
+msg_add_at_most_200_tables	Hanggang 200 mesa lang ang maidadagdag bawat pagkakataon
+msg_stock_move_missing_id	walang id ang stock.move
+msg_stock_ran_out_while_charging	Naubos ang stock habang sinisingil ang {product_id}
+msg_read	Pagbasa ng {path}: {e}
+msg_write	Pagsulat ng {path}: {e}
+msg_only_the_owner_can_export	Ang May-ari lang ang makakapag-export ng shop bilang template
+msg_is_not_empty	Hindi walang laman ang {path}
+msg_scheme_names_an_item_that	Bumabanggit ang scheme na {scheme} ng item na wala na sa menu
+msg_no_usable_template_json_in	Walang magagamit na template.json sa {path}: {e}
+msg_tax_rate_must_be_between_2	Tax rate na {name}: dapat nasa pagitan ng 0% at 100%
+msg_recipe_names_not_in_this	{dish}: binabanggit ng recipe ang {item} — wala sa template na ito
+msg_scheme_no_item_named	Scheme na {scheme}: walang item na pinangalanang {name}
+msg_shop_logo	Logo ng shop: {e}
+msg_unknown_staff_role	Hindi kilalang tungkulin ng tauhan '{role}'
+msg_unknown_kot_slip_in_shop	Hindi kilalang kot_slip '{other}' sa shop_defaults.json
+msg_write_thumb	Pagsulat ng thumbnail: {e}
+msg_type_the_amount_first	I-type muna ang halaga
+msg_only_one_way_can_be	Isang paraan lang ang puwedeng iwanang blangko (ito ang kukuha ng natitira)
+msg_each_way_needs_an_amount	Kailangan ng bawat paraan ng halagang higit sa zero
+msg_the_other_ways_already_cover	Saklaw na ng ibang paraan ang halaga — alisin ang blangko
+msg_the_ways_add_up_to	Ang kabuuan ng mga paraan ay {:.2}, hindi {:.2}
 msg_no_table_named	Walang mesang may pangalang "{name}"
 msg_cancelled_no_slip	Kinansela ang {item} — makikita sa screen ng «Kusina»; naka-off ang auto-print ng KOT, kaya walang cancel slip
 msg_cancelled_slip	Kinansela ang {item} — makakatanggap ang kusina ng cancel slip
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	nasa «Resibo» na ang order; kapag ipi-print ulit, bibi
 msg_no_bill_printer	Hindi na-print ang bill — walang printer para sa bill. Mga setting → Bill at KOT na format → Resibo → Mga printer para sa bill
 dc_bills	{n} resibo
 dc_one_bill	1 resibo
+rp_today_by_close	Ngayon (ayon sa pagsasara ng araw)
+rp_today_by_midnight	Ngayon (hanggang hatinggabi)
+rp_outstanding_pack	Mga utang / debit–credit
+rp_debit_credit	Debit / credit (libro ng mga partido)
+rp_party_aging	Utang ng mga partido (edad)
+rp_whom_we_owe	Kanino tayo may utang (AP)
+rp_party_net	Netong posisyon ng partido
+rp_balance_sheet_title	{venue} — balance sheet (operasyon)
+rp_assets	Mga ari-arian
+rp_liabilities	Mga pananagutan
+rp_recent_bank	Kamakailang bangko / cashbook
+rp_period_books	Mga libro ng panahon {from} → {to}
+rp_dr_row	Debit {party} · {amount}
+rp_cr_row	Credit {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} araw · kasalukuyan
+rp_aging_due	{party} · {amount} · {n} araw · dapat bayaran
+rp_aging_overdue	{party} · {amount} · {n} araw · atrasado
+rp_aging_advance	{party} · {amount} · paunang bayad
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} araw · kasalukuyan
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} araw · dapat bayaran
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} araw · atrasado
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · neto {net} (may utang sila sa atin)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · neto {net} (may utang tayo sa kanila)
+rp_net_squared	{party} · AR {ar} · AP {ap} · neto {net} (bayad na)
+rp_as_of	Hanggang {date}
+rp_no_balances	Walang balanse.
+rp_no_open_balances	Walang bukas na balanse.
+rp_no_open_payables	Walang bukas na babayaran.
+rp_no_ar_ap	Walang balanse ng AR/AP.
+rp_no_bank_posts	Wala pang bank post.
+rp_move_till_to_bank	{day} Kaha → bangko {amount}
+rp_move_bank_to_till	{day} Bangko → kaha {amount}
+rp_move_bank_in	{day} Pasok sa bangko {amount}
+rp_move_bank_out	{day} Cash out sa bangko {amount}
+rp_bills	Mga bill
+rp_items_sold	Mga nabentang item
+rp_revenue	Benta
+rp_cogs	Gastos sa paninda (COGS)
+rp_gross	Gross (benta − COGS)
+rp_net_after_expenses	Neto (gross − gastos)
+rp_bank_balance_now	Balanse sa bangko ngayon
+rp_they_owe_us	May utang sila sa atin (debit / AR)
+rp_we_owe_them	May utang tayo sa kanila (credit / AP)
+rp_total_debit	Kabuuang debit (AR)
+rp_total_credit	Kabuuang credit (AP)
+rp_age_0_7	0–7 araw
+rp_age_8_30	8–30 araw
+rp_age_31	31+ araw
+rp_advances_held	Hawak na paunang bayad
+rp_total_we_owe	Kabuuang utang natin
+rp_cash_in_hand	Cash sa kamay (kaha)
+rp_debtors	Mga may utang (may utang sila sa atin)
+rp_total_assets	Kabuuang ari-arian
+rp_creditors	Mga pinagkakautangan (may utang tayo sa kanila)
+rp_total_liabilities	Kabuuang pananagutan
+rp_net_position	Netong posisyon (ari-arian − pananagutan)

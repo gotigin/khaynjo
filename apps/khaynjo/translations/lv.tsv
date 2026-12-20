@@ -1447,6 +1447,545 @@ msg_table_order_changed	Šī galda pasūtījums ir mainījies — pārbaudiet to
 msg_cloud_delete_pending	Mākoņa dublējums vēl nav izdzēsts ({why}). Mākoņa sinhronizācija paliek izslēgta, līdz tas būs izdzēsts; Khaynjo turpina mēģināt.
 msg_cloud_sign_in_ended	Jūsu pieteikšanās Khaynjo mākonī ir beigusies, tāpēc šim veikalam netiek veidoti dublējumi. Piesakieties vēlreiz sadaļā Iestatījumi → Khaynjo konts.
 msg_cloud_changes_held	Neizdevās dublēt izmaiņas: {n}. Khaynjo mākonis tās nolika malā. Tās paliek šajā ierīcē; jaunākās izmaiņas tiek dublētas kā parasti.
+msg_cloud_no_plan	Šim veikalam nav tiešsaistes mākoņa plāna — mākonī nekas netiek dublēts. Kase darbojas kā iepriekš.
+msg_cloud_plan_ended	Šī veikala mākoņa plāns ir beidzies — mākonī nekas netiek dublēts. Kase darbojas kā iepriekš.
+msg_cloud_support_only	Šī veikala plāns ietver tikai atbalstu — mākoņa dublēšana tajā nav iekļauta.
+msg_cloud_retrieve_only	Šī veikala mākoņa plāns ir beidzies. Tā mākoņa kopiju vēl var iegūt; jaunas izmaiņas netiek dublētas.
+msg_cloud_caught_up	Sinhronizēts ar mākoni.
+msg_cloud_sync_in_progress	Notiek sinhronizācija…
+msg_cloud_paused_after_wipe	Sinhronizācija apturēta pēc dzēšanas — «Atjaunot» vai «Sākt no jauna» sadaļā «Dublējums».
+msg_cloud_not_backed_up	Vēl nedublētas izmaiņas: {n}.
+msg_cloud_waiting_to_apply	Mākoņa izmaiņas, kas gaida lietošanu: {n}.
+msg_cloud_unsent_and_waiting	Lokāli nenosūtītas: {unsent}, no mākoņa gaida lietošanu: {n}.
+msg_cloud_sync_sent_received	Mākoņa sinhronizācija: nosūtīts {n} · saņemts {total} · {state}
+msg_cloud_plan_live_size	Tiešsaistes mākonis · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Tiešsaistes mākonis
+msg_cloud_plan_paid_until	Šī veikala mākoņa plāns: {plan}, apmaksāts līdz {date}.
+msg_cloud_plan_open_ended	Šī veikala mākoņa plāns: {plan}.
+msg_cloud_plan_in_grace	Šī veikala mākoņa plāns beidzās {date}. Vēl īsu laiku tas veido dublējumus; atjaunojiet to sadaļā «Mākoņa veikals».
+msg_did_not_finish_a_page	“{name}” nepabeidza lapu
+msg_did_not_finish_the_job	“{name}” nepabeidza darbu
+msg_did_not_start_a_page	“{name}” nesāka lapu
+msg_did_not_take_the_job	“{name}” nepieņēma darbu
+msg_did_not_take_the_page	“{name}” nepieņēma lapu
+msg_took_none_of_the_job	“{printer}” nepieņēma nevienu darba daļu
+msg_amount_cannot_be_negative	Summa nevar būt negatīva
+msg_android_printmanager_refused_the_image	Android PrintManager noraidīja attēla darbu
+msg_android_printmanager_refused_the_job	Android PrintManager noraidīja darbu
+msg_android_has_no_system_printer	Android nav sistēmas printeru draiveru virtuves biļetēm — izmantojiet tīkla adresi (host:9100) sadaļā «Iestatījumi» → «Printeri»
+msg_android_print_service_is_only	Android drukas pakalpojums ir pieejams tikai Android ierīcēs
+msg_app_template_is_not_offered	Lietotnes veidne pašlaik netiek piedāvāta
+msg_area_order_saved	Zonu secība saglabāta
+msg_at_most_custom_bill_lines	Ne vairāk kā {n} pielāgotas rēķina rindas
+msg_at_most_custom_kot_lines	Ne vairāk kā {n} pielāgotas KOT rindas
+msg_backup_created	Dublējums izveidots
+msg_bluetooth_address_must_be_six	Bluetooth adresei jābūt sešiem baitiem (saņemts {s}) — izmantojiet bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Bluetooth drukāšana šajā sistēmā netiek atbalstīta
+msg_bluetooth_write_failed_for_pair	Bluetooth rakstīšana neizdevās ierīcei {mac} — savienojiet printeri pārī un, ja Android prasa atļaut «Tuvumā esošās ierīces», atļaujiet un drukājiet vēlreiz
+msg_book_selected_add_opening_items	Grāmata izvēlēta — zemāk pievienojiet sākuma pozīcijas / kredītu, tad «Gatavs — atvērt grāmatas»
+msg_booking_not_found	Rezervācija nav atrasta
+msg_busy	Aizņemts
+msg_cancelled	Atcelts
+msg_cannot_change_owner_setup_this	«Īpašnieks» iestatījumus šādi mainīt nevar
+msg_category_set_to_add_or	Kategorija iestatīta uz {category} — «Pievienot pozīciju» vai saglabājiet pozīciju, lai to tur ievietotu
+msg_checking_whatsapp	Pārbauda WhatsApp…
+msg_could_not_read_that_backup	Neizdevās nolasīt šo dublējumu
+msg_could_not_read_that_photo	Neizdevās nolasīt šo foto
+msg_could_not_read_the_category	Neizdevās nolasīt kategorijas foto: {e}
+msg_could_not_read_the_file	Neizdevās nolasīt failu: {e}
+msg_could_not_read_the_icon	Neizdevās nolasīt ikonu: {e}
+msg_could_not_read_the_photo	Neizdevās nolasīt foto: {e}
+msg_could_not_read_the_picture	Neizdevās nolasīt attēlu: {e}
+msg_could_not_remove_they_are	Neizdevās noņemt {removed_name} — joprojām ir komandā
+msg_could_not_start_the_copy	Neizdevās sākt kopēšanu
+msg_count_the_drawer_and_type	Saskaitiet atvilktni un ierakstiet skaidrās naudas summu
+msg_counted_cash_cannot_be_negative	Saskaitītā skaidrā nauda nevar būt negatīva
+msg_creating_backup	Veido dublējumu…
+msg_currency	Valūta: {code}
+msg_customer_has_no_phone_number	Klientam nav tālruņa numura
+msg_customer_has_not_consented_to	Klients nav piekritis WhatsApp ziņām
+msg_days_must_be_a_number	Dienām jābūt skaitlim (1–90)
+msg_decode_image	Attēla dekodēšana: {e}
+msg_deleting_cloud_backup	Dzēš mākoņa dublējumu…
+msg_device_gone	Ierīce pazudusi
+msg_diagnostics_level	Diagnostikas līmenis: {level}
+msg_diagnostics_not_ready	Diagnostika nav gatava
+msg_downloaded_shelf_is_empty	Lejupielādēto plaukts ir tukšs
+msg_encode_webp	WebP kodēšana: {e}
+msg_enter_seconds_as_a_number	Ievadiet sekundes kā skaitli (3–60)
+msg_factor_must_be_a_number	Koeficientam jābūt skaitlim > 0
+msg_finish_owner_pin_setup_before	Pabeidziet «Īpašnieks» PIN iestatīšanu, pirms pievienojat personālu
+msg_gateway_address_or_token_is	Vārtejas adrese vai pilnvara ir tukša
+msg_guest_name_required	Nepieciešams viesa vārds
+msg_guests_can_t_be_negative	Viesu skaits nevar būt negatīvs
+msg_guests_must_be_a_whole	Viesu skaitam jābūt veselam skaitlim
+msg_icon_selected_tap_save_brand	Ikona izvēlēta — pieskarieties «Saglabāt zīmolu»
+msg_importing_the_menu_template_on	Importē ēdienkartes veidni veikala ierīcē…
+msg_items_must_be_a_number	Pozīcijām jābūt skaitlim (1–100)
+msg_local_wipe_done_cloud_delete	Lokālā dzēšana pabeigta; mākoņa dzēšanai vajag sesiju ar pieteikšanos
+msg_login_saved_for	Pieteikšanās saglabāta: {who}
+msg_making_backup_copy	Veido dublējuma kopiju…
+msg_menu_photos_ready	Ēdienkartes foto gatavi ({n})
+msg_missing_backups_import_branch_snapshot	Trūkst backups/import_branch_snapshot.json
+msg_missing_product	Trūkst produkta
+msg_name_required	Nepieciešams nosaukums
+msg_new_pairing_code_devices_already	Jauns pāra kods {code} — jau savienotās ierīces turpina darboties
+msg_new_party_form_cleared	Jauna puse — veidlapa notīrīta
+msg_no_autostart_folder_on_this	Šajā sistēmā nav automātiskās palaišanas mapes
+msg_no_books_open	Nav atvērtu grāmatu
+msg_no_branch_matches	Neviena filiāle neatbilst “{branch}”
+msg_no_home_folder_on_this	Šajā sistēmā nav mājas mapes
+msg_no_local_server_tests_use	Nav lokālā servera (testi izmanto savas grāmatas)
+msg_no_local_server_yet_choose	Vēl nav lokālā servera — izvēlieties «Serveris»
+msg_no_menu_item_named	Nav ēdienkartes pozīcijas ar nosaukumu '{name}'
+msg_no_store_path_to_save	Nav glabāšanas ceļa printeru saglabāšanai
+msg_no_such_uncleared_movement	Šādas nenokārtotas kustības nav
+msg_not_a_picker_row	Nav izvēles rinda
+msg_not_a_unit_row	Nav mērvienības rinda
+msg_not_allowed	Nav atļauts
+msg_not_allowed_for_your_role	Jūsu lomai nav atļauts
+msg_not_allowed_to_change_whatsapp	Nav atļauts mainīt WhatsApp piekrišanu
+msg_not_allowed_to_change_whatsapp_2	Nav atļauts mainīt WhatsApp iestatījumus
+msg_not_allowed_to_send_whatsapp	Nav atļauts sūtīt rēķinus pa WhatsApp
+msg_not_allowed_to_test_whatsapp	Nav atļauts testēt WhatsApp
+msg_not_base64	Nav base64
+msg_nothing_called_in_stock	Krājumā nav nekā ar nosaukumu “{item}”
+msg_nothing_to_attach	Nav ko pievienot
+msg_os_document_needs_a_system	OS dokumentam vajag sistēmas drukas rindu — šī ir tieša ierīce. Izvēlieties ESC/POS vai izmantojiet nosauktu rindu.
+msg_only_owner_can_add_branches	Tikai «Īpašnieks» var pievienot filiāles
+msg_only_owner_can_change_in	Tikai «Īpašnieks» var mainīt zīmolu lietotnē
+msg_only_owner_can_export_a	Tikai «Īpašnieks» var eksportēt filiāles dienu
+msg_only_owner_can_import_a	Tikai «Īpašnieks» var importēt filiāles dienu
+msg_only_owner_can_see_the	Tikai «Īpašnieks» var redzēt kopsavilkumu
+msg_only_owner_can_switch_branch	Tikai «Īpašnieks» var pārslēgt filiāli
+msg_opening_csv_picker	Atver CSV atlasītāju…
+msg_opening_cash_cannot_be_negative	Sākuma skaidrā nauda nevar būt negatīva
+msg_opening_cloud_shop	Atver mākoņa veikalu…
+msg_opening_credit_for	Sākuma kredīts: {party}
+msg_opening_file_picker	Atver failu atlasītāju…
+msg_opening_icon_picker	Atver ikonu atlasītāju…
+msg_opening_image_picker	Atver attēlu atlasītāju…
+msg_opening_logo_picker	Atver logotipa atlasītāju…
+msg_opening_photo_picker	Atver foto atlasītāju…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Vispirms savienojiet šo papildu kasi pārī ar veikala ierīci
+msg_payment_qr_cleared	Maksājuma QR notīrīts
+msg_photo_selected	Foto izvēlēts: {file}
+msg_pick_a_category_first	Vispirms izvēlieties kategoriju
+msg_pick_a_party_first_parties	Vispirms izvēlieties pusi (cilne «Puses»)
+msg_pick_a_public_template	Izvēlieties publisku veidni
+msg_pick_a_staff_member_to	Izvēlieties darbinieku, ko kopēt — ne «Īpašnieks»
+msg_pick_a_template	Izvēlieties veidni
+msg_pick_who_to_edit_first	Vispirms izvēlieties, ko labot — tad «Noņemt atlasīto»
+msg_picker_cancelled	Atlase atcelta
+msg_preset	Sagatave: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Daudzumam jābūt veselam skaitlim
+msg_quantity_must_be_more_than	Daudzumam jābūt lielākam par nulli
+msg_read_image	Attēla nolasīšana: {e}
+msg_receipt_copied_file_not_saved	Čeks nokopēts · fails nav saglabāts ({e})
+msg_reorder_level_must_be_a	Pasūtīšanas līmenim jābūt veselam skaitlim
+msg_restored_from_the_books_before	Atjaunots no {backup} — iepriekšējās grāmatas saglabātas kā {saved}
+msg_restoring_backup	Atjauno dublējumu…
+msg_restoring_from_cloud	Atjauno no mākoņa…
+msg_roll_up_ready	Kopsavilkums gatavs
+msg_select_an_entry_first	Vispirms atlasiet ierakstu
+msg_server_database_missing	Trūkst servera datubāzes
+msg_server_not_found	Serveris nav atrasts
+msg_set_a_upi_id_vpa	Iestatiet UPI ID (VPA) sadaļā «Iestatījumi» → «Rēķina formāts»
+msg_set_amount_must_be_a	Iestatītajai summai jābūt skaitlim
+msg_set_up_owner_first_then	Vispirms iestatiet «Īpašnieks», tad pievienojiet personālu sadaļā «Komanda»
+msg_sign_in_required	Nepieciešama pieteikšanās
+msg_sign_in_to_cloud_to	Piesakieties mākonī, lai dzēstu dublējumu
+msg_sign_in_to_cloud_to_2	Piesakieties mākonī, lai atjaunotu
+msg_stamp_cleared	Zīmogs notīrīts
+msg_starting_with_this_computer_is	Palaišana kopā ar šo datoru šeit nav pieejama
+msg_station_not_found	Stacija nav atrasta
+msg_storage_error	Glabāšanas kļūda: {e}
+msg_that_booking_is_no_longer	Šī rezervācija vairs nav atvērta
+msg_this_bill_has_no_customer	Šim rēķinam nav klienta — izvēlieties pusi ar tālruni un piekrišanu
+msg_this_install_already_has_a	Šai instalācijai jau ir veikala serveris — izmantojiet «Iestatījumi» → «Dublējums» → «Atjaunot dublējumu».
+msg_type_a_new_pin_a	Ierakstiet jaunu PIN, jaunu paroli vai abus
+msg_type_an_area_name_e	Ierakstiet zonas nosaukumu (piem., AC)
+msg_type_like_buy_2_thali	Rakstiet šādi: Pērc 2 Thali, saņem 1 Chaas
+msg_type_the_branch_name_to	Ierakstiet filiāles nosaukumu, uz kuru pārslēgties
+msg_type_the_uncleared_from_the	Ierakstiet nenokārtotā ieraksta # no saraksta
+msg_usb_printer_not_found_plug	USB printeris {vid}:{pid} nav atrasts — pievienojiet to (OTG/host) vai izmantojiet host:9100
+msg_usb_printer_not_found_plug_2	USB printeris {vid}:{pid} nav atrasts — pievienojiet to vai izmantojiet host:9100
+msg_usb_printing_is_not_supported	USB drukāšana šajā sistēmā netiek atbalstīta
+msg_usb_write_failed_for_usb	USB rakstīšana neizdevās ierīcei usb:{key} — pievienojiet ar OTG un piešķiriet USB atļauju
+msg_usb_has_no_cups_queue	USB {vid}:{pid} nav CUPS rindas — pievienojiet printeri sistēmas iestatījumos → Printeri vai izmantojiet host:9100
+msg_unknown_booking_status	Nezināms rezervācijas statuss
+msg_unknown_picker_row	Nezināma izvēles rinda
+msg_unlock_as_owner_to_change	Atbloķējiet kā «Īpašnieks», lai mainītu zīmolu
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud nav iestatīts serverī
+msg_whatsapp_key_file_is_damaged	WhatsApp atslēgas fails ir bojāts — «Atvienot» un savienojiet no jauna
+msg_whatsapp_outcome_unknown_after_upload	WhatsApp rezultāts pēc augšupielādes nav zināms — pirms atkārtošanas pārbaudiet izsūtni ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp rezultāts nav zināms — pirms atkārtošanas pārbaudiet izsūtni ({m})
+msg_windows_does_not_know_the	Windows nepazīst printeri “{name}”
+msg_write_webp	WebP rakstīšana: {e}
+msg_you_cannot_change_your_own	Jūs nevarat mainīt savus ekrānus vai tiesības — palūdziet «Īpašnieks»
+msg_a_slip_could_not_be	čeku neizdevās uzzīmēt vai nosūtīt (iekšēja kļūda) — drukājiet to vēlreiz
+msg_bad_bluetooth_address	nederīga Bluetooth adrese {mac}
+msg_bad_usb_id	nederīgs USB ID
+msg_bad_usb_id_use_usb	nederīgs USB ID {raw} — izmantojiet usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	nevar atvērt Bluetooth ligzdu — vai BlueZ ir instalēts un Bluetooth ieslēgts?
+msg_cannot_open_usb_printer_windows	nevar atvērt USB printeri {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	nevar atvērt {port} darbībai {what} (Windows error {code}) — vai tas ir ieslēgts un sasniedzams?
+msg_cannot_open	nevar atvērt {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	nevar sasniegt Bluetooth printeri {mac} ({err}) — vispirms savienojiet to pārī sistēmas iestatījumos
+msg_content_targets_exist_on_android	content:// mērķi pastāv tikai Android ierīcēs
+msg_content_write_failed	content:// rakstīšana neizdevās
+msg_decrypt_failed_reconnect_whatsapp_credential	atšifrēšana neizdevās — atkārtoti pievienojiet WhatsApp akreditācijas datus
+msg_encrypt_failed	šifrēšana neizdevās
+msg_full_patch_missing_books	pilnajā pakotnē trūkst grāmatu
+msg_held_job_could_not_be	aizturēto darbu {job} neizdevās dzēst (Windows error {code}); nolasīts: {read}
+msg_last_session_mode_must_be	pēdējās sesijas režīmam jābūt serveris vai klients
+msg_lp_did_not_start	lp nepalaidās ({e})
+msg_lpstat_did_not_start	lpstat nepalaidās ({e})
+msg_missing_sec_websocket_key	trūkst Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	nav Bluetooth COM porta ierīcei {mac} — savienojiet printeri pārī un iespējojiet seriālo portu
+msg_no_bluetooth_serial_device_for	nav Bluetooth seriālās ierīces {mac} — savienojiet printeri pārī sistēmas iestatījumos
+msg_no_printing_system_cups_add	nav drukas sistēmas (CUPS) — pievienojiet virtuves printeri kā host:9100 sadaļā «Iestatījumi» → «Printeri»
+msg_pick_a_real_printer	izvēlieties īstu printeri
+msg_pick_the_kitchen_printer_by	izvēlieties virtuves printeri pēc nosaukuma vai izmantojiet tīkla adresi (host:9100) sadaļā «Iestatījumi» → «Printeri»
+msg_print_worker_failed_to_start	drukas process nepalaidās ({e})
+msg_print_worker_stopped_restart_the	drukas process apstājās — restartējiet lietotni un mēģiniet vēlreiz
+msg_printing_is_not_supported_on	drukāšana šajā sistēmā netiek atbalstīta
+msg_secret_blob_too_short	slepenais datu bloks ir par īsu
+msg_the_driver_of_did_not	“{name}” draiveris nesniedza savus iestatījumus
+msg_the_driver_of_did_not_2	“{name}” draiveris neatvērās
+msg_the_driver_of_does_not	“{name}” draiveris nenorāda, kādam papīram tas iestatīts
+msg_the_driver_of_does_not_2	{queue} draiveris nenorāda, kādam papīram tas iestatīts
+msg_the_driver_of_lists_no	{queue} draiveris neuzrāda nevienu papīra izmēru
+msg_the_job_could_not_be	darbu neizdevās aizturēt (Windows error {code})
+msg_the_job_s_size_could	darba izmēru neizdevās nolasīt (Windows error {code})
+msg_the_paper_is_chosen_in	papīru izvēlas sistēmas drukas dialogā
+msg_the_paper_sizes_of_could	{queue} papīra izmērus neizdevās nolasīt ({e})
+msg_the_slip_could_not_be	čeku neizdevās uzzīmēt
+msg_the_spooled_job_could_not	rindā ievietoto darbu neizdevās nolasīt (Windows error {code}); izmērs {size}
+msg_thermal_bytes_need_network_bluetooth	termodrukas baitiem vajag Tīklu, Bluetooth, USB vai nosauktu rindu — Android druka ir paredzēta OS dokumentam
+msg_this_computer_has_no_default	šim datoram nav noklusējuma printera
+msg_this_computer_has_no_printing	šim datoram nav drukas sistēmas (CUPS) — tā vietā tika atvērts čeks
+msg_ws_closed	ws aizvērts
+msg_ws_handshake_closed	ws rokasspiediens aizvērts
+msg_ws_handshake_too_large	ws rokasspiediens par lielu
+msg_ws_send_failed	ws sūtīšana neizdevās
+msg_ws_silent	ws klusē
+msg_ws_upgrade_refused	ws jaunināšana noraidīta: {why}
+msg_is_not_a_printer_address	{addr} nav printera adrese
+msg_for_kitchen_tickets_prefer_a	{detail} — virtuves biļetēm labāk izmantojiet tīkla adresi (host:9100) sadaļā «Iestatījumi» → «Printeri»
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} vajag CUPS raw rindu, vai izmantojiet host:9100
+msg_set_your_price_then_add	{name} — iestatiet savu cenu, tad «Pievienot pozīciju»
+msg_did_not_take_the_whole	{what} nepieņēma visu biļeti
+msg_empty_file	Tukšs fails
+msg_unknown_guest_list	Nezināms viesu saraksts '{other}'
+msg_party_not_found	Puse nav atrasta
+msg_unknown_menu_template	Nezināma ēdienkartes veidne '{template_id}'
+msg_csv_must_be_utf_8	CSV jābūt UTF-8 tekstam
+msg_unknown_bank_movement	Nezināma bankas kustība
+msg_branch_not_found	Filiāle nav atrasta
+msg_only_owner_or_admin_can	Vēsturi notīrīt var tikai Īpašnieks vai Administrators
+msg_that_item_is_no_longer	Šīs pozīcijas vairs nav sadaļā Pozīcijas
+msg_private_code_must_be_digits	Privātajam kodam jābūt {PRIVATE_CODE_LEN} ciparu garam
+msg_private_code_must_be_digits_2	Privātajā kodā drīkst būt tikai cipari
+msg_unsupported_catalogue_index_schema_want	Neatbalstīta kataloga indeksa shēma {n} (vajag {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Neatbalstīta kataloga manifesta shēma {n} (vajag {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Kataloga manifestā trūkst id
+msg_catalogue_manifest_missing_title	Kataloga manifestā trūkst nosaukuma
+msg_template_id_required	Nepieciešams veidnes id
+msg_unsafe_catalogue_path	Nedrošs kataloga ceļš '{rel}'
+msg_download_state	lejupielādes stāvoklis: {e}
+msg_checksum_mismatch	Kontrolsumma nesakrīt: {rel}
+msg_unsupported_items_index_schema_want	Neatbalstīta pozīciju indeksa shēma {n} (vajag {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Plaukta pakas ir tikai publiskas
+msg_stub_template	veidnes sagatave: {e}
+msg_catalogue_manifest_missing_template	Kataloga manifestā trūkst veidnes
+msg_template_checksum_mismatch	Veidnes kontrolsumma nesakrīt
+msg_no_template_json_in	Mapē {path} nav template.json
+msg_currency_scale_overflow	Valūtas mēroga pārpilde
+msg_amount_overflow	Summas pārpilde
+msg_money_overflow	Naudas summas pārpilde
+msg_bad_modifier_price_for	Nederīga modifikatora cena '{name}'
+msg_modifier_price_cannot_be_negative	Modifikatora cena nevar būt negatīva
+msg_option_group_needs_a_name	Opciju grupai vajag nosaukumu (piem., Size*: Small=199 vai Toppings+3: …)
+msg_bad_max_after_in_use	Nederīgs maksimums pēc + rindā '{raw}' — rakstiet Toppings+3:
+msg_add_on_max_is_at	Piedevu maksimums ir ne vairāk kā 20
+msg_bad_schedule_price_in	Nederīga grafika cena daļā '{part}'
+msg_schedule_price_cannot_be_negative	Grafika cena nevar būt negatīva
+msg_schedule_window_needs_a_time	Grafika logam vajag laika intervālu
+msg_schedule_needs_hh_mm_hh	Grafikam vajag HH:MM-HH:MM daļā '{part}'
+msg_time_range_needs_hh_mm	Laika intervālam vajag HH:MM-HH:MM, saņemts '{s}'
+msg_bad_time_want_hh_mm	Nederīgs laiks '{s}' (vajag HH:MM)
+msg_bad_day	Nederīga diena '{a}'
+msg_not_a_branch_snapshot	Nav filiāles momentuzņēmums: {e}
+msg_not_a_plain_http_s	nav vienkārša http(s) adrese
+msg_a_development_build_talks_only	izstrādes versija sazinās tikai ar šo datoru vai LAN, nevis {host}
+msg_a_release_build_talks_to	laidiena versija sazinās ar ražošanas serveri tikai caur https
+msg_a_release_build_never_talks	laidiena versija nekad nesazinās ar lokālu vai LAN adresi ({host})
+msg_type_a_range_like_d1	Ievadiet diapazonu, piem., D1-D20
+msg_quantity_required	Nepieciešams daudzums
+msg_quantity_must_be_a_number	Daudzumam jābūt skaitlim
+msg_amount_required	Nepieciešama summa
+msg_invalid_amount	Nederīga summa
+msg_too_many_decimal_places	Pārāk daudz zīmju aiz komata
+msg_invalid_percent	Nederīgs procents
+msg_percent_must_be_between_0	Procentam jābūt no 0 līdz 100
+msg_this_template_is_for_not	Šī veidne ir paredzēta {app}, nevis Khaynjo
+msg_this_template_needs_a_newer	Šai veidnei vajag jaunāku Khaynjo — vispirms atjauniniet lietotni
+msg_windows_did_not_allow_it	Windows to neatļāva (administratora uzaicinājums tika noraidīts)
+msg_the_firewall_rule_was_not	Ugunsmūra noteikums netika pievienots — jautājiet tam, kurš pārvalda šī datora administratora kontu
+msg_no_admin_prompt_on_this	Šajā datorā nav administratora uzaicinājuma (pkexec: {e}) — atveriet TCP {DEFAULT_PORT} un UDP {DISCOVERY_PORT} tā ugunsmūrī
+msg_the_firewall_still_blocks_tcp	Ugunsmūris joprojām bloķē TCP {DEFAULT_PORT} — atveriet to ugunsmūra iestatījumos
+msg_could_not_free_port_for	Neizdevās atbrīvot portu {DEFAULT_PORT} šim veikalam — restartējiet lietotni
+msg_shop_lan_is_starting_tap	Veikala LAN tiek palaists — vēlreiz pieskarieties Atļaut papildu kases
+msg_port_is_busy_close_the	Ports {DEFAULT_PORT} ir aizņemts — aizveriet otru veikala lietotni šajā datorā, tad vēlreiz Atļaut papildu kases ({e})
+msg_every_sent_dish_is_skipped	Katrs nosūtītais ēdiens ir izlaists — pieskarieties Drukā tiem, ko drukāt vēlreiz
+msg_missing_kot_id_send_a	Trūkst KOT id — vispirms nosūtiet KOT, tad drukājiet vēlreiz
+msg_kot_has_no_dishes_to	KOT {kot_no} nav ēdienu, ko drukāt
+msg_not_allowed_to_reprint_kitchen	Nav atļauts atkārtoti drukāt virtuvei: {name}
+msg_no_cancelled_dishes_on_this	Šajā pasūtījumā nav atceltu ēdienu
+msg_not_allowed_to_print_kitchen	Nav atļauts drukāt virtuvei: {name}
+msg_connection_closed_before_the_request	savienojums aizvērās, pirms pieprasījums tika pabeigts
+msg_customer_not_found_pick_an	Klients nav atrasts — izvēlieties esošu pusi
+msg_customer_required	Nepieciešams klients
+msg_bad_pay_method	nederīgs maksājuma veids
+msg_table_not_found_2	galds nav atrasts
+msg_needs_a_customer	{what}: nepieciešams klients
+msg_multi_tender_sale_must_use	Pārdošanai ar vairākiem maksājuma veidiem jāizmanto maksājuma veids split
+msg_amount_does_not_fit_in	Summa {value} neietilpst 64 bitu veselā skaitlī (pārpilde)
+msg_expected_a_whole_number_got	Gaidīts vesels skaitlis, saņemts {value}
+msg_could_not_build_bill_image	neizdevās izveidot rēķina attēlu
+msg_these_books_were_written_by	Šīs grāmatas ierakstīja jaunāks Khaynjo (shēma {from}). Instalējiet to versiju, lai tās atvērtu — šī versija atver tikai shēmu {SCHEMA_VERSION} un vecākas. Jūsu faili netika mainīti.
+msg_could_not_check_the_books	Neizdevās pārbaudīt grāmatas: {e}
+msg_these_books_are_damaged_restore	Šīs grāmatas ir bojātas ({check}). Atjaunojiet dublējumu sadaļā Iestatījumi → Dublējums (vai iekopējiet labu .sqlite3 dublējumu mapē). Fails netika atjaunināts.
+msg_owner_pin_is_already_set	Īpašnieka PIN jau ir iestatīts
+msg_pin_must_be_4_12	PIN jābūt 4–12 cipariem
+msg_owner_account_missing	Trūkst īpašnieka konta
+msg_no_pin_reset_is_pending	Nav gaidoša PIN atiestatīšanas
+msg_choose_a_pin_other_than	Izvēlieties PIN, kas nav 0000
+msg_pairing_code_missing	trūkst savienošanas koda
+msg_server_address_required	Nepieciešama servera adrese
+msg_server_id_missing	trūkst servera id
+msg_opening_credit_is_only_during	Sākuma parādu var ievadīt tikai iestatīšanas laikā
+msg_only_the_owner_can_seed	Sākuma parādu ievadīt var tikai Īpašnieks
+msg_opening_balance_must_be_0	Sākuma atlikumam jābūt > 0
+msg_table_name_required	Nepieciešams galda nosaukums
+msg_a_table_named_already_exists	Galds ar nosaukumu {name} jau pastāv
+msg_this_table_has_an_open	Šim galdam ir atvērts pasūtījums — vispirms izrakstiet rēķinu, pārvietojiet vai atbrīvojiet to
+msg_product_not_found	Produkts nav atrasts
+msg_no_printer_for_that_place	Šai vietai nav printera — piešķiriet to veikala ierīcē
+msg_kitchen_no_station_does_not	Virtuve (bez stacijas) nedrukā
+msg_enter_at_least_one_payment	Ievadiet vismaz vienu maksājuma summu
+msg_do_not_nest_mixed_pay	Jaukto maksājumu nedrīkst ievietot citā jauktajā maksājumā
+msg_use_cash_upi_card_and	Izmantojiet Skaidra nauda, UPI, Karte un/vai Kredīts
+msg_each_tender_can_appear_only	Katrs maksājuma veids var parādīties tikai vienreiz
+msg_pick_a_customer_for_the	Izvēlieties klientu daļai Kredīts
+msg_payment_parts_must_equal_bill	Maksājuma daļām ({sum}) jāsakrīt ar rēķinu ({charged})
+msg_a_0_bill_needs_one	₹0 rēķinam vajag vienu maksājuma veidu ar ₹0
+msg_each_payment_amount_must_be	Katrai maksājuma summai jābūt > 0
+msg_expense_must_be_0	Izdevumam jābūt > 0
+msg_not_allowed_to_log_expenses	Nav atļauts reģistrēt izdevumus
+msg_say_how_the_expense_was	Norādiet, kā izdevums tika apmaksāts
+msg_payment_parts_must_equal_the	Maksājuma daļām ({sum}) jāsakrīt ar izdevumu ({amount_paise})
+msg_each_part_must_be_0	Katrai daļai jābūt > 0, apmaksātai skaidrā naudā, caur banku, UPI/rail vai ar karti
+msg_amount_must_be_0	Summai jābūt > 0
+msg_not_allowed_to_post_bank	Nav atļauts grāmatot bankas kustības
+msg_bank_movement_not_found	Bankas kustība nav atrasta
+msg_unknown_language	Nezināma valoda
+msg_unknown_country_code	Nezināms valsts kods “{code}”
+msg_tax_rate_name_required	Nepieciešams nodokļa likmes nosaukums
+msg_tax_rate_must_be_between	Nodokļa likmei jābūt no 0% līdz 100%
+msg_tax_rate_not_found	Nodokļa likme nav atrasta
+msg_no_tax_rate_named_type	Nav nodokļa likmes “{typed}” — ievadiet nosaukumu vai procentu
+msg_tax_must_be_between_0	Nodoklim % jābūt no 0 līdz 100
+msg_only_the_owner_can_change	Papildu kases mainīt var tikai Īpašnieks
+msg_only_the_owner_can_change_2	Nulles vērtības pārdošanu mainīt var tikai Īpašnieks
+msg_period_must_be_1_90	Periodam jābūt 1–90 dienām
+msg_show_between_1_and_100	Rādīt no 1 līdz 100 pozīcijām
+msg_use_jpg_jpeg_png_or	Izmantojiet jpg, jpeg, png vai webp (saglabā kā WebP)
+msg_business_name_required	Nepieciešams uzņēmuma nosaukums
+msg_active_branch_missing	Trūkst aktīvās filiāles
+msg_branch_name_required	Nepieciešams filiāles nosaukums
+msg_branch_name_already_used	Filiāles nosaukums jau tiek izmantots
+msg_category_not_found	Kategorija nav atrasta
+msg_category_name_required	Nepieciešams kategorijas nosaukums
+msg_station_name_required	Nepieciešams stacijas nosaukums
+msg_a_kitchen_station_named_already	Virtuves stacija ar nosaukumu {name} jau pastāv
+msg_station_required	Nepieciešama stacija
+msg_stock_change_must_not_be	Krājumu izmaiņa nedrīkst būt nulle
+msg_not_enough_stock_for_on	Nepietiek krājumu: {item} — pieejams {on_hand}
+msg_purchase_needs_at_least_one	Pirkumam vajag vismaz vienu pozīciju
+msg_on_account_purchase_needs_a	Pirkumam uz parāda vajag piegādātāja pusi
+msg_supplier_party_not_found	Piegādātāja puse nav atrasta
+msg_purchase_quantity_must_be_0	Pirkuma daudzumam jābūt > 0
+msg_unit_cost_cannot_be_negative	Vienības izmaksas nevar būt negatīvas
+msg_product_not_found_2	Produkts nav atrasts: {product_id}
+msg_type_delete_cloud_to_wipe	Ievadiet DELETE CLOUD, lai dzēstu arī mākoņa dublējumu
+msg_snapshot_has_no_branch_id	Momentuzņēmumam nav filiāles id
+msg_that_snapshot_is_from_this	Šis momentuzņēmums ir no šīs ierīces pašas filiāles
+msg_type_the_variants_e_g	Ievadiet variantus, piem., Half=120, Full=200
+msg_note_text_required	Nepieciešams piezīmes teksts
+msg_use_jpg_jpeg_png_or_2	Izmantojiet jpg, jpeg, png vai webp
+msg_use_pdf_or_txt	Izmantojiet pdf vai txt
+msg_unknown_attachment_entity	Nezināms pielikuma objekts
+msg_no_file_on_this_attachment	Šim pielikumam nav faila
+msg_credit_limit_exceeded_outstanding_limit	Kredīta limits pārsniegts: parāds {owed} / limits {limit} (paise)
+msg_not_enough_stock_for_on_2	Nepietiek krājumu: {item} — pieejams {on_hand}, rēķinā {qty}
+msg_voucher_balance_changed_clear_redeem	Kupona atlikums mainījās — notīriet izmantošanu un mēģiniet vēlreiz
+msg_split_parts_must_equal_bill	Sadalītajām daļām ({sum}) jāsakrīt ar rēķinu ({total_paise})
+msg_amend_reason_required	Nepieciešams labojuma iemesls
+msg_only_completed_sales_can_be	Labot var tikai pabeigtas pārdošanas
+msg_sale_not_found_or_not	Pārdošana nav atrasta vai nav labojama
+msg_not_allowed_to_void	Nav atļauts anulēt
+msg_void_reason_required	Nepieciešams anulēšanas iemesls
+msg_sale_not_found_or_already	Pārdošana nav atrasta vai jau anulēta
+msg_not_allowed_to_undo	Nav atļauts atsaukt
+msg_sale_already_voided	Pārdošana jau anulēta
+msg_too_late_to_undo_void	Par vēlu atsaukt — tā vietā anulējiet pārdošanu sadaļā Dienas grāmata
+msg_only_the_seller_can_undo	Šo pārdošanu atsaukt var tikai pārdevējs
+msg_not_allowed_to_refund	Nav atļauts atmaksāt
+msg_refund_reason_required	Nepieciešams atmaksas iemesls
+msg_sale_not_found_or_not_2	Pārdošana nav atrasta vai nav atmaksājama
+msg_only_the_owner_can_forget	Savienotu ierīci aizmirst var tikai Īpašnieks
+msg_only_the_owner_can_change_3	Savienošanas kodu mainīt var tikai Īpašnieks
+msg_the_two_pins_do_not	Abi PIN nesakrīt
+msg_emergency_pin_must_be_4	Avārijas PIN jābūt 4–12 cipariem
+msg_choose_a_pin_that_is	Izvēlieties PIN, kas nav neviena atbloķēšanas PIN (arī jūsu)
+msg_choose_a_pin_that_is_2	Izvēlieties PIN, kas nav neviena pieteikšanās parole
+msg_emergency_server_login_needs_a	Avārijas servera pieteikšanās vajag lietotājvārdu vai e-pastu
+msg_the_two_passwords_do_not	Abas paroles nesakrīt
+msg_emergency_server_password_must_be	Avārijas servera parolei jābūt vismaz 6 rakstzīmēm
+msg_choose_a_password_that_is	Izvēlieties paroli, kas nav neviena pieteikšanās parole
+msg_choose_a_password_that_is_2	Izvēlieties paroli, kas nav neviena atbloķēšanas PIN
+msg_choose_a_username_that_is	Izvēlieties lietotājvārdu, kas nav neviena personāla pieteikšanās vārds
+msg_choose_a_username_that_is_2	Izvēlieties lietotājvārdu, kas nav jūsu parastais mākoņa e-pasts
+msg_pick_staff_not_owner_for	Šim atbloķēšanas ceļam izvēlieties Personāls, nevis Īpašnieks
+msg_owner_admin_or_manager_pin	Lai to apstiprinātu, vajag Īpašnieka, Administratora vai Vadītāja PIN
+msg_that_pin_is_not_an	Šis PIN nav Īpašnieka, Administratora vai Vadītāja PIN
+msg_could_not_allocate_a_free	Neizdevās piešķirt brīvu lietotājvārdu
+msg_staff_name_required	Nepieciešams darbinieka vārds
+msg_username_required	Nepieciešams lietotājvārds
+msg_username_is_already_used_pick	Lietotājvārds “{login_id}” jau tiek izmantots — izvēlieties citu
+msg_not_allowed_to_manage_team	Nav atļauts pārvaldīt komandu
+msg_cannot_create_or_assign_owner	Šādi nevar izveidot vai piešķirt Īpašnieku
+msg_cannot_give_a_job_above	Nevar piešķirt amatu, kas augstāks par jūsējo
+msg_cannot_grant_screens_you_do	Nevar piešķirt ekrānus, kuru jums nav
+msg_cannot_grant_rights_you_do	Nevar piešķirt tiesības, kuru jums nav
+msg_cannot_change_owner_this_way	Šādi nevar mainīt Īpašnieku
+msg_only_the_owner_can_change_4	Personu ar augstāku amatu par jūsējo mainīt var tikai Īpašnieks
+msg_staff_not_found	Darbinieks nav atrasts
+msg_cannot_change_owner_permissions_this	Šādi nevar mainīt Īpašnieka atļaujas
+msg_staff_not_found_or_is	Darbinieks nav atrasts vai ir Īpašnieks
+msg_cannot_change_owner_login_this	Šādi nevar mainīt Īpašnieka pieteikšanos
+msg_password_must_be_at_least	Parolei jābūt vismaz 4 rakstzīmēm
+msg_only_the_user_can_change	Savu paroli mainīt var tikai pats lietotājs
+msg_only_you_can_change_your	Savu PIN mainīt varat tikai jūs
+msg_only_they_can_change_their	Savu PIN mainīt var tikai viņi paši
+msg_cannot_deactivate_yourself	Nevar deaktivizēt sevi
+msg_table_is_already_in_use	Galds jau ir aizņemts
+msg_table_is_not_running	Galds nav aktīvs
+msg_this_table_has_an_open_2	Šim galdam ir atvērts rēķins — vispirms reģistrējiet maksājumu, tad tas atbrīvosies
+msg_not_allowed_for_kitchen	Virtuvei nav atļauts
+msg_ticket_already_finished	Biļete jau pabeigta
+msg_only_a_finished_ticket_can	Atsaukt var tikai pabeigtu biļeti
+msg_that_ticket_is_too_old	Šī biļete ir par vecu, lai to atsauktu
+msg_cannot_recall_this_ticket	Šo biļeti nevar atsaukt
+msg_scheme_name_required	Nepieciešams shēmas nosaukums
+msg_party_name_required	Nepieciešams puses nosaukums
+msg_has_a_debtor_advance_balance	{name} ir debitora/avansa atlikums — pirms dzēšanas nokārtojiet vai norakstiet to
+msg_has_a_creditor_ap_balance	{name} ir kreditora (maksājamo summu) atlikums — pirms dzēšanas samaksājiet vai norakstiet to
+msg_not_allowed_to_collect_credit	Nav atļauts iekasēt parādus
+msg_use_cash_upi_rail_or	Izmantojiet Skaidra nauda, UPI/rail vai Karte
+msg_only_owner_manager_can_write	Parādus norakstīt var tikai Īpašnieks/Vadītājs
+msg_nothing_to_write_off_balance	Nav ko norakstīt — atlikums jau ir nokārtots
+msg_write_off_needs_a_reason	Norakstīšanai vajag iemeslu
+msg_nothing_payable_for_this_party	Šai pusei nav maksājamu summu
+msg_only_owner_manager_can_write_2	Maksājamās summas norakstīt var tikai Īpašnieks/Vadītājs
+msg_nothing_to_write_off	Nav ko norakstīt
+msg_only_the_owner_can_change_5	Kuras mērvienības redzamas izvēlnēs, mainīt var tikai Īpašnieks
+msg_unknown_unit	Nezināma mērvienība '{code}'
+msg_unit_code_and_name_required	Nepieciešams mērvienības kods un nosaukums
+msg_is_a_currency_not_a	'{code}' ir valūta, nevis mērvienība — naudu nekad nepārrēķina kā svaru vai garumu
+msg_need_two_different_unit_codes	Vajag divus dažādus mērvienību kodus
+msg_conversion_factor_must_be_0	Pārrēķina koeficientam jābūt > 0
+msg_unit_does_not_exist_add	Mērvienība '{code}' nepastāv — vispirms pievienojiet mērvienību
+msg_is_a_standard_unit_its	'{from_code}' ir standarta mērvienība — tās pārrēķini ir fiksēti un automātiski. Tā vietā definējiet otru mērvienību (piem., 1 maiss = 25 kg)
+msg_cannot_link_to_different_kinds	Nevar sasaistīt {from_code} ({a}) ar {to_code} ({b}) — dažādi mērījumu veidi
+msg_that_would_make_a_loop	Tā rastos cilpa — '{to_code}' jau ved atpakaļ uz '{from_code}'
+msg_cannot_convert_to_different_kinds	Nevar pārrēķināt {from_code} ({from_family}) uz {to_code} ({to_family}) — dažādi mērījumu veidi
+msg_converted_quantity_is_too_large	Pārrēķinātais daudzums ir par lielu
+msg_could_not_write_the_backup	Neizdevās ierakstīt dublējumu vietā {path}: {e}
+msg_could_not_copy_the_backup	Neizdevās nokopēt dublējumu uz {path}: {e}
+msg_no_backup_at	Vietā {path} nav dublējuma
+msg_could_not_restore_the_books	Neizdevās atjaunot — grāmatas bija aizņemtas; mēģiniet vēlreiz
+msg_not_enough_stock_for_on_3	Nepietiek krājumu: {name} — pieejams {on_hand}, labojumam vajag {qty}
+msg_is_damaged_pick_another_backup	{file} ir bojāts ({check}) — izvēlieties citu dublējumu
+msg_is_another_app_s_backup	{file} ir citas lietotnes dublējums, nevis šo grāmatu
+msg_was_made_by_a_newer	{file} izveidoja jaunāks Khaynjo (shēma {n}); šī versija atver līdz shēmai {SCHEMA_VERSION}
+msg_bad_counter_draft	Nederīgs letes melnraksts: {e}
+msg_no_open_counter_draft_with	Nav atvērta letes melnraksta ar šādu id
+msg_nothing_to_park_add_items	Nav ko atlikt — pievienojiet pozīcijas grozam
+msg_that_counter_draft_is_no	Šis letes melnraksts vairs nav atvērts
+msg_waitlist_entry_not_found_or	Gaidīšanas saraksta ieraksts nav atrasts vai jau apsēdināts
+msg_waitlist_entry_not_found	Gaidīšanas saraksta ieraksts nav atrasts
+msg_only_unsent_lines_can_change	Virtuvi var mainīt tikai nenosūtītām rindām
+msg_no_open_order_on_that	Šim galdam nav atvērta pasūtījuma
+msg_no_open_bill	Nav atvērta rēķina
+msg_need_at_least_as_many	Lai dalītu vienādi, pozīciju jābūt vismaz tikpat, cik viesu
+msg_assign_seat_numbers_on_at	Vispirms piešķiriet vietu numurus vismaz divām pozīciju grupām
+msg_no_items_in_that_category	Šajā kategorijā nav pozīciju
+msg_price_cannot_be_negative	Cena nevar būt negatīva
+msg_give_a_percent_or_a	Norādiet procentu vai fiksētu summu
+msg_top_up_must_be_positive	Papildinājumam jābūt pozitīvam
+msg_spend_must_be_positive	Tērējamai summai jābūt pozitīvai
+msg_wallet_has_only	Makā ir tikai {amount}
+msg_voucher_code_required	Nepieciešams kupona kods
+msg_voucher_amount_must_be_positive	Kupona summai jābūt pozitīvai
+msg_voucher_not_found	Kupons nav atrasts
+msg_wrong_pin	Nepareizs PIN
+msg_is_already_clocked_in	{name} jau ir atzīmējies ierašanos
+msg_is_not_clocked_in	{name} nav atzīmējies ierašanos
+msg_add_at_least_one_line	Pievienojiet vismaz vienu rindu
+msg_purchase_order_not_found	Pirkuma pasūtījums nav atrasts
+msg_po_already_received_or_cancelled	Pirkuma pasūtījums jau saņemts vai atcelts
+msg_unknown_product	Nezināms produkts {pid}
+msg_no_lines_to_transfer	Nav rindu, ko pārvietot
+msg_bad_transfer_file	Nederīgs pārvietošanas fails: {e}
+msg_bad_aggregator_file	Nederīgs agregatora fails: {e}
+msg_at_most_dishes_at_a	Ne vairāk kā {GUEST_ORDER_MAX_ITEMS} ēdieni vienlaikus
+msg_no_owner_on_books	Grāmatās nav īpašnieka
+msg_that_dish_is_not_on	Šī ēdiena nav viesu ēdienkartē — nekas netika pievienots
+msg_type_a_message_first	Vispirms ievadiet ziņu
+msg_channel_must_be_sms_or	Kanālam jābūt sms vai whatsapp
+msg_is_not_a_quantity	“{value}” nav daudzums
+msg_must_be_more_than_0	“{value}” jābūt lielākam par 0
+msg_write_as_item_quantity_e	Rakstiet “{part}” kā Pozīcija=daudzums, piem., Rīsi=0.2
+msg_reorder_level_can_t_be	Atkārtota pasūtījuma līmenis nevar būt negatīvs
+msg_missing_kot_id	Trūkst KOT id
+msg_unknown_kot	Nezināms KOT: {id}
+msg_use_numbers_like_1_to	Izmantojiet skaitļus, piem., no 1 līdz 20
+msg_add_at_most_200_tables	Pievienojiet ne vairāk kā 200 galdus vienlaikus
+msg_stock_move_missing_id	stock.move trūkst id
+msg_stock_ran_out_while_charging	Krājumi beidzās, iekasējot par {product_id}
+msg_read	Lasīt {path}: {e}
+msg_write	Rakstīt {path}: {e}
+msg_only_the_owner_can_export	Veikalu kā veidni eksportēt var tikai Īpašnieks
+msg_is_not_empty	{path} nav tukšs
+msg_scheme_names_an_item_that	Shēma {scheme} min pozīciju, kuras vairs nav ēdienkartē
+msg_no_usable_template_json_in	Mapē {path} nav lietojama template.json: {e}
+msg_tax_rate_must_be_between_2	Nodokļa likme {name}: jābūt no 0% līdz 100%
+msg_recipe_names_not_in_this	{dish}: recepte min {item} — šajā veidnē tās nav
+msg_scheme_no_item_named	Shēma {scheme}: nav pozīcijas ar nosaukumu {name}
+msg_shop_logo	Veikala logotips: {e}
+msg_unknown_staff_role	Nezināma personāla loma '{role}'
+msg_unknown_kot_slip_in_shop	Nezināms kot_slip '{other}' failā shop_defaults.json
+msg_write_thumb	Rakstīt sīktēlu: {e}
+msg_type_the_amount_first	Vispirms ievadiet summu
+msg_only_one_way_can_be	Tukšu var atstāt tikai vienu veidu (tas paņem atlikumu)
+msg_each_way_needs_an_amount	Katram veidam vajag summu, kas lielāka par nulli
+msg_the_other_ways_already_cover	Pārējie veidi jau sedz summu — noņemiet tukšo
+msg_the_ways_add_up_to	Veidu summa ir {:.2}, nevis {:.2}
 msg_no_table_named	Nav galda ar nosaukumu “{name}”
 msg_cancelled_no_slip	Atcelts: {item} — redzams ekrānā «Virtuve»; KOT automātiskā druka ir izslēgta, tāpēc atcelšanas lapa netiek drukāta
 msg_cancelled_slip	Atcelts: {item} — virtuve saņem atcelšanas lapu
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	pasūtījums tagad ir stāvoklī «Rēķins»; vēlreiz 
 msg_no_bill_printer	Rēķins netika izdrukāts — nav rēķinu printera. Iestatījumi → Rēķina un KOT formāts → Rēķins → Printeri rēķinam
 dc_bills	rēķini: {n}
 dc_one_bill	1 rēķins
+rp_today_by_close	Šodien (līdz dienas slēgšanai)
+rp_today_by_midnight	Šodien (līdz pusnaktij)
+rp_outstanding_pack	Neapmaksāts / debets–kredīts
+rp_debit_credit	Debets / kredīts (pušu grāmatas)
+rp_party_aging	Pušu parādi (novecošana)
+rp_whom_we_owe	Kam esam parādā (kreditori)
+rp_party_net	Pušu neto stāvoklis
+rp_balance_sheet_title	{venue} — bilance (darbības)
+rp_assets	Aktīvi
+rp_liabilities	Saistības
+rp_recent_bank	Pēdējie bankas / kases ieraksti
+rp_period_books	Perioda grāmatas {from} → {to}
+rp_dr_row	Deb. {party} · {amount}
+rp_cr_row	Kred. {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} d. · kārtējs
+rp_aging_due	{party} · {amount} · {n} d. · termiņš
+rp_aging_overdue	{party} · {amount} · {n} d. · kavēts
+rp_aging_advance	{party} · {amount} · avanss
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} d. · kārtējs
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} d. · termiņš
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} d. · kavēts
+rp_net_they_owe	{party} · Debitori {ar} · Kreditori {ap} · neto {net} (viņi mums parādā)
+rp_net_we_owe	{party} · Debitori {ar} · Kreditori {ap} · neto {net} (mēs viņiem parādā)
+rp_net_squared	{party} · Debitori {ar} · Kreditori {ap} · neto {net} (nokārtots)
+rp_as_of	Uz {date}
+rp_no_balances	Nav atlikumu.
+rp_no_open_balances	Nav neapmaksātu atlikumu.
+rp_no_open_payables	Nav neapmaksātu saistību.
+rp_no_ar_ap	Nav debitoru/kreditoru atlikumu.
+rp_no_bank_posts	Vēl nav bankas ierakstu.
+rp_move_till_to_bank	{day} Kase → banka {amount}
+rp_move_bank_to_till	{day} Banka → kase {amount}
+rp_move_bank_in	{day} Uz banku {amount}
+rp_move_bank_out	{day} No bankas {amount}
+rp_bills	Rēķini
+rp_items_sold	Pārdotās pozīcijas
+rp_revenue	Ieņēmumi
+rp_cogs	Pašizmaksa
+rp_gross	Bruto (ieņēmumi − pašizmaksa)
+rp_net_after_expenses	Neto (bruto − izdevumi)
+rp_bank_balance_now	Bankas atlikums tagad
+rp_they_owe_us	Viņi mums parādā (debets / debitori)
+rp_we_owe_them	Mēs viņiem parādā (kredīts / kreditori)
+rp_total_debit	Debets kopā (debitori)
+rp_total_credit	Kredīts kopā (kreditori)
+rp_age_0_7	0–7 d.
+rp_age_8_30	8–30 d.
+rp_age_31	31+ d.
+rp_advances_held	Saņemtie avansi
+rp_total_we_owe	Kopā esam parādā
+rp_cash_in_hand	Skaidra nauda (kase)
+rp_debtors	Debitori (viņi mums parādā)
+rp_total_assets	Aktīvi kopā
+rp_creditors	Kreditori (mēs viņiem parādā)
+rp_total_liabilities	Saistības kopā
+rp_net_position	Neto stāvoklis (aktīvi − saistības)

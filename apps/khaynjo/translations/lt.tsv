@@ -1447,6 +1447,545 @@ msg_table_order_changed	Šio stalo užsakymas pasikeitė — patikrinkite jį, t
 msg_cloud_delete_pending	Atsarginė kopija debesyje dar neištrinta ({why}). Debesies sinchronizavimas lieka išjungtas, kol ji bus ištrinta; Khaynjo bando toliau.
 msg_cloud_sign_in_ended	Jūsų prisijungimas prie Khaynjo debesies baigėsi, todėl šios parduotuvės atsarginės kopijos nedaromos. Prisijunkite dar kartą skiltyje Nustatymai → Khaynjo paskyra.
 msg_cloud_changes_held	Pakeitimai, kurių nepavyko nukopijuoti: {n}. Khaynjo debesis juos atidėjo į šalį. Jie lieka šiame įrenginyje; naujesni pakeitimai kopijuojami kaip įprasta.
+msg_cloud_no_plan	Ši parduotuvė neturi galiojančio debesies plano — į debesį niekas nekopijuojama. Kasa veikia kaip anksčiau.
+msg_cloud_plan_ended	Šios parduotuvės debesies planas baigėsi — į debesį niekas nekopijuojama. Kasa veikia kaip anksčiau.
+msg_cloud_support_only	Šios parduotuvės planas apima tik pagalbą — atsarginės kopijos debesyje į jį neįeina.
+msg_cloud_retrieve_only	Šios parduotuvės debesies planas baigėsi. Jos kopiją debesyje dar galima parsisiųsti; nauji pakeitimai nekopijuojami.
+msg_cloud_caught_up	Sinchronizuota su debesimi.
+msg_cloud_sync_in_progress	Sinchronizuojama…
+msg_cloud_paused_after_wipe	Sinchronizavimas pristabdytas po išvalymo — pasirinkite Atkurti arba Pradėti iš naujo skiltyje Atsarginė kopija.
+msg_cloud_not_backed_up	Dar nenukopijuotų pakeitimų: {n}.
+msg_cloud_waiting_to_apply	Debesies pakeitimų, laukiančių pritaikymo: {n}.
+msg_cloud_unsent_and_waiting	Neišsiųsta vietoje: {unsent}, laukia pritaikymo iš debesies: {n}.
+msg_cloud_sync_sent_received	Debesies sinchronizavimas: išsiųsta {n} · gauta {total} · {state}
+msg_cloud_plan_live_size	Tiesioginis debesis · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Tiesioginis debesis
+msg_cloud_plan_paid_until	Šios parduotuvės debesies planas: {plan}, apmokėta iki {date}.
+msg_cloud_plan_open_ended	Šios parduotuvės debesies planas: {plan}.
+msg_cloud_plan_in_grace	Šios parduotuvės debesies planas baigėsi {date}. Atsarginės kopijos dar trumpai daromos; atnaujinkite jį skiltyje Debesies parduotuvė.
+msg_did_not_finish_a_page	„{name}“ nebaigė puslapio
+msg_did_not_finish_the_job	„{name}“ nebaigė užduoties
+msg_did_not_start_a_page	„{name}“ nepradėjo puslapio
+msg_did_not_take_the_job	„{name}“ nepriėmė užduoties
+msg_did_not_take_the_page	„{name}“ nepriėmė puslapio
+msg_took_none_of_the_job	„{printer}“ nepriėmė jokios užduoties dalies
+msg_amount_cannot_be_negative	Suma negali būti neigiama
+msg_android_printmanager_refused_the_image	Android PrintManager atmetė vaizdo užduotį
+msg_android_printmanager_refused_the_job	Android PrintManager atmetė užduotį
+msg_android_has_no_system_printer	Android neturi sistemos spausdintuvų tvarkyklių virtuvės lapeliams — naudokite tinklo adresą (host:9100) skiltyje Nustatymai → Spausdintuvai
+msg_android_print_service_is_only	Android spausdinimo paslauga yra tik Android sistemoje
+msg_app_template_is_not_offered	Programos šablonas dabar nesiūlomas
+msg_area_order_saved	Zonų tvarka išsaugota
+msg_at_most_custom_bill_lines	Ne daugiau kaip {n} savų sąskaitos eilučių
+msg_at_most_custom_kot_lines	Ne daugiau kaip {n} savų KOT eilučių
+msg_backup_created	Atsarginė kopija sukurta
+msg_bluetooth_address_must_be_six	Bluetooth adresas turi būti šešių baitų (gauta {s}) — naudokite bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Bluetooth spausdinimas šioje sistemoje nepalaikomas
+msg_bluetooth_write_failed_for_pair	Nepavyko įrašyti per Bluetooth į {mac} — susiekite spausdintuvą, o jei Android prašo leisti „Įrenginiai netoliese“, leiskite ir spausdinkite dar kartą
+msg_book_selected_add_opening_items	Knyga pasirinkta — žemiau pridėkite pradinius įrašus / kreditą, tada «Atlikta — atidaryti knygas»
+msg_booking_not_found	Rezervacija nerasta
+msg_busy	Užimta
+msg_cancelled	Atšaukta
+msg_cannot_change_owner_setup_this	Savininko sąrankos taip pakeisti negalima
+msg_category_set_to_add_or	Kategorija nustatyta į {category} — pridėkite arba išsaugokite prekę, kad ji ten atsidurtų
+msg_checking_whatsapp	Tikrinamas WhatsApp…
+msg_could_not_read_that_backup	Nepavyko perskaityti tos atsarginės kopijos
+msg_could_not_read_that_photo	Nepavyko perskaityti tos nuotraukos
+msg_could_not_read_the_category	Nepavyko perskaityti kategorijos nuotraukos: {e}
+msg_could_not_read_the_file	Nepavyko perskaityti failo: {e}
+msg_could_not_read_the_icon	Nepavyko perskaityti piktogramos: {e}
+msg_could_not_read_the_photo	Nepavyko perskaityti nuotraukos: {e}
+msg_could_not_read_the_picture	Nepavyko perskaityti paveikslėlio: {e}
+msg_could_not_remove_they_are	Nepavyko pašalinti {removed_name} — asmuo vis dar komandoje
+msg_could_not_start_the_copy	Nepavyko pradėti kopijavimo
+msg_count_the_drawer_and_type	Suskaičiuokite stalčių ir įveskite grynuosius
+msg_counted_cash_cannot_be_negative	Suskaičiuoti grynieji negali būti neigiami
+msg_creating_backup	Kuriama atsarginė kopija…
+msg_currency	Valiuta: {code}
+msg_customer_has_no_phone_number	Klientas neturi telefono numerio
+msg_customer_has_not_consented_to	Klientas nesutiko gauti WhatsApp žinučių
+msg_days_must_be_a_number	Dienos turi būti skaičius (1–90)
+msg_decode_image	Vaizdo dekodavimas: {e}
+msg_deleting_cloud_backup	Trinama atsarginė kopija debesyje…
+msg_device_gone	Įrenginio nebėra
+msg_diagnostics_level	Diagnostikos lygis: {level}
+msg_diagnostics_not_ready	Diagnostika neparuošta
+msg_downloaded_shelf_is_empty	Atsisiųsta lentyna tuščia
+msg_encode_webp	WebP kodavimas: {e}
+msg_enter_seconds_as_a_number	Įveskite sekundes skaičiumi (3–60)
+msg_factor_must_be_a_number	Koeficientas turi būti skaičius > 0
+msg_finish_owner_pin_setup_before	Prieš pridėdami personalą užbaikite Savininko PIN sąranką
+msg_gateway_address_or_token_is	Tinklų sietuvo adresas arba prieigos raktas tuščias
+msg_guest_name_required	Reikia svečio vardo
+msg_guests_can_t_be_negative	Svečių skaičius negali būti neigiamas
+msg_guests_must_be_a_whole	Svečių skaičius turi būti sveikasis skaičius
+msg_icon_selected_tap_save_brand	Piktograma pasirinkta — bakstelėkite «Išsaugoti prekės ženklą»
+msg_importing_the_menu_template_on	Meniu šablonas importuojamas parduotuvės įrenginyje…
+msg_items_must_be_a_number	Prekės turi būti skaičius (1–100)
+msg_local_wipe_done_cloud_delete	Vietiniai duomenys ištrinti; ištrinti debesyje reikia prisijungusios sesijos
+msg_login_saved_for	Prisijungimas išsaugotas: {who}
+msg_making_backup_copy	Daroma atsarginė kopija…
+msg_menu_photos_ready	Meniu nuotraukos paruoštos ({n})
+msg_missing_backups_import_branch_snapshot	Trūksta backups/import_branch_snapshot.json
+msg_missing_product	Trūksta produkto
+msg_name_required	Reikia pavadinimo
+msg_new_pairing_code_devices_already	Naujas susiejimo kodas {code} — jau susieti įrenginiai veikia toliau
+msg_new_party_form_cleared	Nauja šalis — forma išvalyta
+msg_no_autostart_folder_on_this	Šioje sistemoje nėra automatinio paleidimo aplanko
+msg_no_books_open	Neatidaryta jokių knygų
+msg_no_branch_matches	Joks filialas neatitinka „{branch}“
+msg_no_home_folder_on_this	Šioje sistemoje nėra namų aplanko
+msg_no_local_server_tests_use	Nėra vietinio serverio (testai naudoja savo knygas)
+msg_no_local_server_yet_choose	Dar nėra vietinio serverio — pasirinkite «Serveris»
+msg_no_menu_item_named	Nėra meniu prekės pavadinimu „{name}“
+msg_no_store_path_to_save	Nėra saugyklos kelio spausdintuvams išsaugoti
+msg_no_such_uncleared_movement	Tokio nesutikrinto judėjimo nėra
+msg_not_a_picker_row	Tai ne parinkties eilutė
+msg_not_a_unit_row	Tai ne vieneto eilutė
+msg_not_allowed	Neleidžiama
+msg_not_allowed_for_your_role	Jūsų vaidmeniui neleidžiama
+msg_not_allowed_to_change_whatsapp	Neleidžiama keisti WhatsApp sutikimo
+msg_not_allowed_to_change_whatsapp_2	Neleidžiama keisti WhatsApp nustatymų
+msg_not_allowed_to_send_whatsapp	Neleidžiama siųsti sąskaitų per WhatsApp
+msg_not_allowed_to_test_whatsapp	Neleidžiama tikrinti WhatsApp
+msg_not_base64	Ne base64
+msg_nothing_called_in_stock	Sandėlyje nėra nieko pavadinimu „{item}“
+msg_nothing_to_attach	Nėra ką pridėti
+msg_os_document_needs_a_system	OS dokumentui reikia sistemos spausdinimo eilės — tai tiesioginis įrenginys. Pasirinkite ESC/POS arba naudokite pavadintą eilę.
+msg_only_owner_can_add_branches	Tik Savininkas gali pridėti filialus
+msg_only_owner_can_change_in	Tik Savininkas gali keisti prekės ženklą programoje
+msg_only_owner_can_export_a	Tik Savininkas gali eksportuoti filialo dieną
+msg_only_owner_can_import_a	Tik Savininkas gali importuoti filialo dieną
+msg_only_owner_can_see_the	Tik Savininkas gali matyti suvestinę
+msg_only_owner_can_switch_branch	Tik Savininkas gali perjungti filialą
+msg_opening_csv_picker	Atidaromas CSV pasirinkimas…
+msg_opening_cash_cannot_be_negative	Pradiniai grynieji negali būti neigiami
+msg_opening_cloud_shop	Atidaroma parduotuvė debesyje…
+msg_opening_credit_for	Pradinis kreditas: {party}
+msg_opening_file_picker	Atidaromas failo pasirinkimas…
+msg_opening_icon_picker	Atidaromas piktogramos pasirinkimas…
+msg_opening_image_picker	Atidaromas vaizdo pasirinkimas…
+msg_opening_logo_picker	Atidaromas logotipo pasirinkimas…
+msg_opening_photo_picker	Atidaromas nuotraukos pasirinkimas…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Pirmiausia susiekite šią papildomą kasą su parduotuvės įrenginiu
+msg_payment_qr_cleared	Mokėjimo QR pašalintas
+msg_photo_selected	Nuotrauka pasirinkta: {file}
+msg_pick_a_category_first	Pirmiausia pasirinkite kategoriją
+msg_pick_a_party_first_parties	Pirmiausia pasirinkite šalį (skirtukas «Šalys»)
+msg_pick_a_public_template	Pasirinkite viešą šabloną
+msg_pick_a_staff_member_to	Pasirinkite darbuotoją kopijuoti — ne Savininką
+msg_pick_a_template	Pasirinkite šabloną
+msg_pick_who_to_edit_first	Pirmiausia pasirinkite, ką redaguoti — tada «Pašalinti pasirinktą»
+msg_picker_cancelled	Pasirinkimas atšauktas
+msg_preset	Ruošinys: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Kiekis turi būti sveikasis skaičius
+msg_quantity_must_be_more_than	Kiekis turi būti didesnis už nulį
+msg_read_image	Vaizdo skaitymas: {e}
+msg_receipt_copied_file_not_saved	Kvitas nukopijuotas · failas neišsaugotas ({e})
+msg_reorder_level_must_be_a	Pakartotinio užsakymo lygis turi būti sveikasis skaičius
+msg_restored_from_the_books_before	Atkurta iš {backup} — ankstesnės knygos išsaugotos kaip {saved}
+msg_restoring_backup	Atkuriama atsarginė kopija…
+msg_restoring_from_cloud	Atkuriama iš debesies…
+msg_roll_up_ready	Suvestinė paruošta
+msg_select_an_entry_first	Pirmiausia pasirinkite įrašą
+msg_server_database_missing	Trūksta serverio duomenų bazės
+msg_server_not_found	Serveris nerastas
+msg_set_a_upi_id_vpa	Nustatykite UPI ID (VPA) skiltyje Nustatymai → Sąskaitos formatas
+msg_set_amount_must_be_a	Nustatyta suma turi būti skaičius
+msg_set_up_owner_first_then	Pirmiausia nustatykite Savininką, tada pridėkite personalą skiltyje «Komanda»
+msg_sign_in_required	Reikia prisijungti
+msg_sign_in_to_cloud_to	Prisijunkite prie debesies, kad ištrintumėte atsarginę kopiją
+msg_sign_in_to_cloud_to_2	Prisijunkite prie debesies, kad atkurtumėte
+msg_stamp_cleared	Antspaudas pašalintas
+msg_starting_with_this_computer_is	«Pradėti su šiuo kompiuteriu» čia negalima
+msg_station_not_found	Stotis nerasta
+msg_storage_error	Saugyklos klaida: {e}
+msg_that_booking_is_no_longer	Ta rezervacija nebeatvira
+msg_this_bill_has_no_customer	Šioje sąskaitoje nėra kliento — pasirinkite šalį su telefonu ir sutikimu
+msg_this_install_already_has_a	Šis diegimas jau turi parduotuvės serverį — naudokite Nustatymai → Atsarginė kopija → Atkurti iš atsarginės kopijos.
+msg_type_a_new_pin_a	Įveskite naują PIN, naują slaptažodį arba abu
+msg_type_an_area_name_e	Įveskite zonos pavadinimą (pvz. AC)
+msg_type_like_buy_2_thali	Įveskite taip: Pirk 2 Thali, gauk 1 Chaas
+msg_type_the_branch_name_to	Įveskite filialo, į kurį perjungiama, pavadinimą
+msg_type_the_uncleared_from_the	Įveskite nesutikrinto įrašo numerį (#) iš sąrašo
+msg_usb_printer_not_found_plug	USB spausdintuvas {vid}:{pid} nerastas — prijunkite jį (OTG/host) arba naudokite host:9100
+msg_usb_printer_not_found_plug_2	USB spausdintuvas {vid}:{pid} nerastas — prijunkite jį arba naudokite host:9100
+msg_usb_printing_is_not_supported	USB spausdinimas šioje sistemoje nepalaikomas
+msg_usb_write_failed_for_usb	Nepavyko įrašyti per USB į usb:{key} — prijunkite per OTG ir suteikite USB leidimą
+msg_usb_has_no_cups_queue	USB {vid}:{pid} neturi CUPS eilės — pridėkite spausdintuvą Sistemos nustatymai → Spausdintuvai arba naudokite host:9100
+msg_unknown_booking_status	Nežinoma rezervacijos būsena
+msg_unknown_picker_row	Nežinoma parinkties eilutė
+msg_unlock_as_owner_to_change	Atrakinkite kaip Savininkas, kad pakeistumėte prekės ženklą
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud nesukonfigūruotas Serveryje
+msg_whatsapp_key_file_is_damaged	WhatsApp rakto failas sugadintas — «Atjungti» ir prijunkite iš naujo
+msg_whatsapp_outcome_unknown_after_upload	WhatsApp rezultatas po įkėlimo nežinomas — prieš kartodami patikrinkite siunčiamųjų dėžutę ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp rezultatas nežinomas — prieš kartodami patikrinkite siunčiamųjų dėžutę ({m})
+msg_windows_does_not_know_the	Windows nežino spausdintuvo „{name}“
+msg_write_webp	WebP įrašymas: {e}
+msg_you_cannot_change_your_own	Negalite keisti savo ekranų ar teisių — paprašykite Savininko
+msg_a_slip_could_not_be	lapelio nepavyko nupiešti ar išsiųsti (vidinė klaida) — spausdinkite dar kartą
+msg_bad_bluetooth_address	netinkamas Bluetooth adresas {mac}
+msg_bad_usb_id	netinkamas USB id
+msg_bad_usb_id_use_usb	netinkamas USB id {raw} — naudokite usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	nepavyksta atidaryti Bluetooth lizdo — ar įdiegtas BlueZ ir įjungtas Bluetooth?
+msg_cannot_open_usb_printer_windows	nepavyksta atidaryti USB spausdintuvo {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	nepavyksta atidaryti {port} tikslui {what} (Windows error {code}) — ar jis įjungtas ir pasiekiamas?
+msg_cannot_open	nepavyksta atidaryti {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	nepavyksta pasiekti Bluetooth spausdintuvo {mac} ({err}) — pirmiausia susiekite jį sistemos nustatymuose
+msg_content_targets_exist_on_android	content:// paskirties vietos yra tik Android sistemoje
+msg_content_write_failed	nepavyko įrašyti į content://
+msg_decrypt_failed_reconnect_whatsapp_credential	nepavyko iššifruoti — iš naujo prijunkite WhatsApp prisijungimo duomenis
+msg_encrypt_failed	nepavyko užšifruoti
+msg_full_patch_missing_books	pilnam pataisymui trūksta knygų
+msg_held_job_could_not_be	sulaikytos užduoties {job} ištrinti nepavyko (Windows error {code}); perskaityta: {read}
+msg_last_session_mode_must_be	paskutinės sesijos režimas turi būti server arba client
+msg_lp_did_not_start	lp nepasileido ({e})
+msg_lpstat_did_not_start	lpstat nepasileido ({e})
+msg_missing_sec_websocket_key	trūksta Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	nėra Bluetooth COM prievado įrenginiui {mac} — susiekite spausdintuvą ir įjunkite nuoseklųjį prievadą
+msg_no_bluetooth_serial_device_for	nėra Bluetooth nuosekliojo įrenginio {mac} — susiekite spausdintuvą Sistemos nustatymuose
+msg_no_printing_system_cups_add	nėra spausdinimo sistemos (CUPS) — pridėkite virtuvės spausdintuvą kaip host:9100 skiltyje Nustatymai → Spausdintuvai
+msg_pick_a_real_printer	pasirinkite tikrą spausdintuvą
+msg_pick_the_kitchen_printer_by	pasirinkite virtuvės spausdintuvą pagal pavadinimą arba naudokite tinklo adresą (host:9100) skiltyje Nustatymai → Spausdintuvai
+msg_print_worker_failed_to_start	spausdinimo procesas nepasileido ({e})
+msg_print_worker_stopped_restart_the	spausdinimo procesas sustojo — paleiskite programą iš naujo ir bandykite dar kartą
+msg_printing_is_not_supported_on	spausdinimas šioje sistemoje nepalaikomas
+msg_secret_blob_too_short	slaptas duomenų blokas per trumpas
+msg_the_driver_of_did_not	„{name}“ tvarkyklė nepateikė savo nustatymų
+msg_the_driver_of_did_not_2	„{name}“ tvarkyklė neatsidarė
+msg_the_driver_of_does_not	„{name}“ tvarkyklė nenurodo, koks popierius nustatytas
+msg_the_driver_of_does_not_2	eilės {queue} tvarkyklė nenurodo, koks popierius nustatytas
+msg_the_driver_of_lists_no	eilės {queue} tvarkyklė nepateikia jokių popieriaus dydžių
+msg_the_job_could_not_be	užduoties nepavyko sulaikyti (Windows error {code})
+msg_the_job_s_size_could	nepavyko perskaityti užduoties dydžio (Windows error {code})
+msg_the_paper_is_chosen_in	popierius pasirenkamas sistemos spausdinimo lange
+msg_the_paper_sizes_of_could	nepavyko perskaityti eilės {queue} popieriaus dydžių ({e})
+msg_the_slip_could_not_be	lapelio nepavyko nupiešti
+msg_the_spooled_job_could_not	eilėje esančios užduoties nepavyko perskaityti (Windows error {code}); dydis {size}
+msg_thermal_bytes_need_network_bluetooth	terminiams duomenims reikia tinklo, Bluetooth, USB arba pavadintos eilės — Android spausdinimas skirtas OS dokumentui
+msg_this_computer_has_no_default	šis kompiuteris neturi numatytojo spausdintuvo
+msg_this_computer_has_no_printing	šis kompiuteris neturi spausdinimo sistemos (CUPS) — vietoj to lapelis atidarytas
+msg_ws_closed	ws uždarytas
+msg_ws_handshake_closed	ws rankos paspaudimas nutrauktas
+msg_ws_handshake_too_large	ws rankos paspaudimas per didelis
+msg_ws_send_failed	ws siuntimas nepavyko
+msg_ws_silent	ws neatsako
+msg_ws_upgrade_refused	ws atnaujinimas atmestas: {why}
+msg_is_not_a_printer_address	{addr} nėra spausdintuvo adresas
+msg_for_kitchen_tickets_prefer_a	{detail} — virtuvės lapeliams geriau naudokite tinklo adresą (host:9100) skiltyje Nustatymai → Spausdintuvai
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} reikia CUPS raw eilės arba naudokite host:9100
+msg_set_your_price_then_add	{name} — nustatykite kainą, tada «Pridėti prekę»
+msg_did_not_take_the_whole	{what} nepriėmė viso lapelio
+msg_empty_file	Tuščias failas
+msg_unknown_guest_list	Nežinomas svečių sąrašas '{other}'
+msg_party_not_found	Šalis nerasta
+msg_unknown_menu_template	Nežinomas meniu šablonas '{template_id}'
+msg_csv_must_be_utf_8	CSV turi būti UTF-8 tekstas
+msg_unknown_bank_movement	Nežinoma banko operacija
+msg_branch_not_found	Filialas nerastas
+msg_only_owner_or_admin_can	Istoriją išvalyti gali tik Savininkas arba Administratorius
+msg_that_item_is_no_longer	Šios prekės nebėra skiltyje Prekės
+msg_private_code_must_be_digits	Privatus kodas turi būti iš {PRIVATE_CODE_LEN} skaitmenų
+msg_private_code_must_be_digits_2	Privatus kodas turi būti tik iš skaitmenų
+msg_unsupported_catalogue_index_schema_want	Nepalaikoma katalogo indekso schema {n} (reikia {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Nepalaikoma katalogo manifesto schema {n} (reikia {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Katalogo manifeste trūksta id
+msg_catalogue_manifest_missing_title	Katalogo manifeste trūksta pavadinimo
+msg_template_id_required	Reikia šablono id
+msg_unsafe_catalogue_path	Nesaugus katalogo kelias '{rel}'
+msg_download_state	atsisiuntimo būsena: {e}
+msg_checksum_mismatch	Kontrolinė suma nesutampa: {rel}
+msg_unsupported_items_index_schema_want	Nepalaikoma prekių indekso schema {n} (reikia {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Lentynos paketai būna tik vieši
+msg_stub_template	šablono ruošinys: {e}
+msg_catalogue_manifest_missing_template	Katalogo manifeste trūksta šablono
+msg_template_checksum_mismatch	Šablono kontrolinė suma nesutampa
+msg_no_template_json_in	Nėra template.json kataloge {path}
+msg_currency_scale_overflow	Valiutos skalės perpildymas
+msg_amount_overflow	Sumos perpildymas
+msg_money_overflow	Pinigų sumos perpildymas
+msg_bad_modifier_price_for	Bloga modifikatoriaus kaina '{name}'
+msg_modifier_price_cannot_be_negative	Modifikatoriaus kaina negali būti neigiama
+msg_option_group_needs_a_name	Parinkčių grupei reikia pavadinimo (pvz., Size*: Small=199 arba Toppings+3: …)
+msg_bad_max_after_in_use	Blogas maksimumas po + eilutėje '{raw}' — rašykite Toppings+3:
+msg_add_on_max_is_at	Priedų maksimumas – ne daugiau kaip 20
+msg_bad_schedule_price_in	Bloga grafiko kaina dalyje '{part}'
+msg_schedule_price_cannot_be_negative	Grafiko kaina negali būti neigiama
+msg_schedule_window_needs_a_time	Grafiko langui reikia laiko intervalo
+msg_schedule_needs_hh_mm_hh	Grafikui reikia HH:MM-HH:MM dalyje '{part}'
+msg_time_range_needs_hh_mm	Laiko intervalui reikia HH:MM-HH:MM, gauta '{s}'
+msg_bad_time_want_hh_mm	Blogas laikas '{s}' (reikia HH:MM)
+msg_bad_day	Bloga diena '{a}'
+msg_not_a_branch_snapshot	Tai ne filialo momentinė kopija: {e}
+msg_not_a_plain_http_s	tai ne paprastas http(s) adresas
+msg_a_development_build_talks_only	kūrimo versija jungiasi tik prie šio kompiuterio arba LAN, ne prie {host}
+msg_a_release_build_talks_to	leidimo versija jungiasi prie gamybinio serverio tik per https
+msg_a_release_build_never_talks	leidimo versija niekada nesijungia prie vietinio ar LAN adreso ({host})
+msg_type_a_range_like_d1	Įveskite intervalą, pvz., D1-D20
+msg_quantity_required	Reikia kiekio
+msg_quantity_must_be_a_number	Kiekis turi būti skaičius
+msg_amount_required	Reikia sumos
+msg_invalid_amount	Neteisinga suma
+msg_too_many_decimal_places	Per daug skaitmenų po kablelio
+msg_invalid_percent	Neteisingas procentas
+msg_percent_must_be_between_0	Procentas turi būti nuo 0 iki 100
+msg_this_template_is_for_not	Šis šablonas skirtas {app}, ne Khaynjo
+msg_this_template_needs_a_newer	Šiam šablonui reikia naujesnės Khaynjo versijos — pirmiausia atnaujinkite programą
+msg_windows_did_not_allow_it	Windows to neleido (administratoriaus užklausa atmesta)
+msg_the_firewall_rule_was_not	Ugniasienės taisyklė nepridėta — kreipkitės į šio kompiuterio administratoriaus paskyros valdytoją
+msg_no_admin_prompt_on_this	Šiame kompiuteryje nėra administratoriaus užklausos (pkexec: {e}) — atverkite TCP {DEFAULT_PORT} ir UDP {DISCOVERY_PORT} jo ugniasienėje
+msg_the_firewall_still_blocks_tcp	Ugniasienė vis dar blokuoja TCP {DEFAULT_PORT} — atverkite jį ugniasienės nustatymuose
+msg_could_not_free_port_for	Nepavyko atlaisvinti prievado {DEFAULT_PORT} šiai parduotuvei — paleiskite programą iš naujo
+msg_shop_lan_is_starting_tap	Parduotuvės LAN paleidžiamas — dar kartą bakstelėkite Leisti papildomas kasas
+msg_port_is_busy_close_the	Prievadas {DEFAULT_PORT} užimtas — uždarykite kitą parduotuvės programą šiame kompiuteryje, tada vėl Leisti papildomas kasas ({e})
+msg_every_sent_dish_is_skipped	Kiekvienas išsiųstas patiekalas praleistas — bakstelėkite Spausdinime tuos, kuriuos spausdinti dar kartą
+msg_missing_kot_id_send_a	Trūksta KOT id — pirmiausia išsiųskite KOT, tada spausdinkite dar kartą
+msg_kot_has_no_dishes_to	KOT {kot_no} neturi patiekalų spausdinti
+msg_not_allowed_to_reprint_kitchen	Neleidžiama pakartotinai spausdinti virtuvei: {name}
+msg_no_cancelled_dishes_on_this	Šiame užsakyme nėra atšauktų patiekalų
+msg_not_allowed_to_print_kitchen	Neleidžiama spausdinti virtuvei: {name}
+msg_connection_closed_before_the_request	ryšys nutrūko, kol užklausa nebuvo baigta
+msg_customer_not_found_pick_an	Klientas nerastas — pasirinkite esamą šalį
+msg_customer_required	Reikia kliento
+msg_bad_pay_method	blogas mokėjimo būdas
+msg_table_not_found_2	staliukas nerastas
+msg_needs_a_customer	{what}: reikia kliento
+msg_multi_tender_sale_must_use	Pardavimui keliais mokėjimo būdais reikia mokėjimo būdo split
+msg_amount_does_not_fit_in	Suma {value} netelpa į 64 bitų sveikąjį skaičių (perpildymas)
+msg_expected_a_whole_number_got	Tikėtasi sveikojo skaičiaus, gauta {value}
+msg_could_not_build_bill_image	nepavyko sukurti sąskaitos paveikslėlio
+msg_these_books_were_written_by	Šias knygas įrašė naujesnė Khaynjo versija (schema {from}). Įdiekite tą versiją, kad jas atidarytumėte — ši versija atidaro tik schemą {SCHEMA_VERSION} ir senesnes. Jūsų failai nepakeisti.
+msg_could_not_check_the_books	Nepavyko patikrinti knygų: {e}
+msg_these_books_are_damaged_restore	Šios knygos sugadintos ({check}). Atkurkite atsarginę kopiją per Nustatymai → Atsarginė kopija (arba nukopijuokite gerą .sqlite3 į atsarginių kopijų aplanką). Failas neatnaujintas.
+msg_owner_pin_is_already_set	Savininko PIN jau nustatytas
+msg_pin_must_be_4_12	PIN turi būti iš 4–12 skaitmenų
+msg_owner_account_missing	Trūksta savininko paskyros
+msg_no_pin_reset_is_pending	Nėra laukiančio PIN atstatymo
+msg_choose_a_pin_other_than	Pasirinkite kitą PIN nei 0000
+msg_pairing_code_missing	trūksta susiejimo kodo
+msg_server_address_required	Reikia serverio adreso
+msg_server_id_missing	trūksta serverio id
+msg_opening_credit_is_only_during	Pradinė skola įvedama tik sąrankos metu
+msg_only_the_owner_can_seed	Pradinę skolą įvesti gali tik Savininkas
+msg_opening_balance_must_be_0	Pradinis likutis turi būti > 0
+msg_table_name_required	Reikia staliuko pavadinimo
+msg_a_table_named_already_exists	Staliukas pavadinimu {name} jau yra
+msg_this_table_has_an_open	Prie šio staliuko yra atviras užsakymas — pirmiausia išrašykite sąskaitą, perkelkite arba atlaisvinkite jį
+msg_product_not_found	Prekė nerasta
+msg_no_printer_for_that_place	Šiai vietai nėra spausdintuvo — priskirkite jį parduotuvės įrenginyje
+msg_kitchen_no_station_does_not	Virtuvė (be stoties) nespausdina
+msg_enter_at_least_one_payment	Įveskite bent vieną mokėjimo sumą
+msg_do_not_nest_mixed_pay	Mišraus mokėjimo negalima dėti į kitą mišrų mokėjimą
+msg_use_cash_upi_card_and	Naudokite Grynais, UPI, Kortelė ir (arba) Kreditas
+msg_each_tender_can_appear_only	Kiekvienas mokėjimo būdas gali būti tik kartą
+msg_pick_a_customer_for_the	Pasirinkite klientą daliai Kreditas
+msg_payment_parts_must_equal_bill	Mokėjimo dalys ({sum}) turi sutapti su sąskaita ({charged})
+msg_a_0_bill_needs_one	₹0 sąskaitai reikia vieno mokėjimo būdo su ₹0
+msg_each_payment_amount_must_be	Kiekviena mokėjimo suma turi būti > 0
+msg_expense_must_be_0	Išlaida turi būti > 0
+msg_not_allowed_to_log_expenses	Neleidžiama registruoti išlaidų
+msg_say_how_the_expense_was	Nurodykite, kaip išlaida buvo apmokėta
+msg_payment_parts_must_equal_the	Mokėjimo dalys ({sum}) turi sutapti su išlaida ({amount_paise})
+msg_each_part_must_be_0	Kiekviena dalis turi būti > 0, apmokėta grynaisiais, per banką, UPI/rail arba kortele
+msg_amount_must_be_0	Suma turi būti > 0
+msg_not_allowed_to_post_bank	Neleidžiama registruoti banko operacijų
+msg_bank_movement_not_found	Banko operacija nerasta
+msg_unknown_language	Nežinoma kalba
+msg_unknown_country_code	Nežinomas šalies kodas „{code}“
+msg_tax_rate_name_required	Reikia mokesčio tarifo pavadinimo
+msg_tax_rate_must_be_between	Mokesčio tarifas turi būti nuo 0% iki 100%
+msg_tax_rate_not_found	Mokesčio tarifas nerastas
+msg_no_tax_rate_named_type	Nėra mokesčio tarifo „{typed}“ — įveskite pavadinimą arba procentą
+msg_tax_must_be_between_0	Mokestis % turi būti nuo 0 iki 100
+msg_only_the_owner_can_change	Papildomas kasas keisti gali tik Savininkas
+msg_only_the_owner_can_change_2	Nulinės vertės pardavimus keisti gali tik Savininkas
+msg_period_must_be_1_90	Laikotarpis turi būti 1–90 dienų
+msg_show_between_1_and_100	Rodyti nuo 1 iki 100 prekių
+msg_use_jpg_jpeg_png_or	Naudokite jpg, jpeg, png arba webp (saugoma kaip WebP)
+msg_business_name_required	Reikia įmonės pavadinimo
+msg_active_branch_missing	Trūksta aktyvaus filialo
+msg_branch_name_required	Reikia filialo pavadinimo
+msg_branch_name_already_used	Filialo pavadinimas jau naudojamas
+msg_category_not_found	Kategorija nerasta
+msg_category_name_required	Reikia kategorijos pavadinimo
+msg_station_name_required	Reikia stoties pavadinimo
+msg_a_kitchen_station_named_already	Virtuvės stotis pavadinimu {name} jau yra
+msg_station_required	Reikia stoties
+msg_stock_change_must_not_be	Atsargų pokytis negali būti nulis
+msg_not_enough_stock_for_on	Nepakanka atsargų: {item} — turima {on_hand}
+msg_purchase_needs_at_least_one	Pirkimui reikia bent vienos prekės
+msg_on_account_purchase_needs_a	Pirkimui į sąskaitą reikia tiekėjo šalies
+msg_supplier_party_not_found	Tiekėjo šalis nerasta
+msg_purchase_quantity_must_be_0	Pirkimo kiekis turi būti > 0
+msg_unit_cost_cannot_be_negative	Vieneto savikaina negali būti neigiama
+msg_product_not_found_2	Prekė nerasta: {product_id}
+msg_type_delete_cloud_to_wipe	Įveskite DELETE CLOUD, kad ištrintumėte ir debesies atsarginę kopiją
+msg_snapshot_has_no_branch_id	Momentinė kopija neturi filialo id
+msg_that_snapshot_is_from_this	Ši momentinė kopija yra iš paties šio įrenginio filialo
+msg_type_the_variants_e_g	Įveskite variantus, pvz., Half=120, Full=200
+msg_note_text_required	Reikia pastabos teksto
+msg_use_jpg_jpeg_png_or_2	Naudokite jpg, jpeg, png arba webp
+msg_use_pdf_or_txt	Naudokite pdf arba txt
+msg_unknown_attachment_entity	Nežinomas priedo objektas
+msg_no_file_on_this_attachment	Šiame priede nėra failo
+msg_credit_limit_exceeded_outstanding_limit	Viršytas kredito limitas: skola {owed} / limitas {limit} (paise)
+msg_not_enough_stock_for_on_2	Nepakanka atsargų: {item} — turima {on_hand}, sąskaitoje {qty}
+msg_voucher_balance_changed_clear_redeem	Kupono likutis pasikeitė — išvalykite panaudojimą ir bandykite dar kartą
+msg_split_parts_must_equal_bill	Padalytos dalys ({sum}) turi sutapti su sąskaita ({total_paise})
+msg_amend_reason_required	Reikia pataisymo priežasties
+msg_only_completed_sales_can_be	Taisyti galima tik užbaigtus pardavimus
+msg_sale_not_found_or_not	Pardavimas nerastas arba jo taisyti negalima
+msg_not_allowed_to_void	Neleidžiama anuliuoti
+msg_void_reason_required	Reikia anuliavimo priežasties
+msg_sale_not_found_or_already	Pardavimas nerastas arba jau anuliuotas
+msg_not_allowed_to_undo	Neleidžiama atšaukti
+msg_sale_already_voided	Pardavimas jau anuliuotas
+msg_too_late_to_undo_void	Per vėlu atšaukti — verčiau anuliuokite pardavimą per Dienos knyga
+msg_only_the_seller_can_undo	Šį pardavimą atšaukti gali tik pardavėjas
+msg_not_allowed_to_refund	Neleidžiama grąžinti pinigų
+msg_refund_reason_required	Reikia grąžinimo priežasties
+msg_sale_not_found_or_not_2	Pardavimas nerastas arba jo grąžinti negalima
+msg_only_the_owner_can_forget	Susietą įrenginį pamiršti gali tik Savininkas
+msg_only_the_owner_can_change_3	Susiejimo kodą keisti gali tik Savininkas
+msg_the_two_pins_do_not	Abu PIN nesutampa
+msg_emergency_pin_must_be_4	Avarinis PIN turi būti iš 4–12 skaitmenų
+msg_choose_a_pin_that_is	Pasirinkite PIN, kuris nėra niekieno atrakinimo PIN (ir jūsų)
+msg_choose_a_pin_that_is_2	Pasirinkite PIN, kuris nėra niekieno prisijungimo slaptažodis
+msg_emergency_server_login_needs_a	Avariniam prisijungimui prie serverio reikia vartotojo vardo arba el. pašto
+msg_the_two_passwords_do_not	Abu slaptažodžiai nesutampa
+msg_emergency_server_password_must_be	Avarinis serverio slaptažodis turi būti bent 6 simbolių
+msg_choose_a_password_that_is	Pasirinkite slaptažodį, kuris nėra niekieno prisijungimo slaptažodis
+msg_choose_a_password_that_is_2	Pasirinkite slaptažodį, kuris nėra niekieno atrakinimo PIN
+msg_choose_a_username_that_is	Pasirinkite vartotojo vardą, kuris nėra niekieno personalo prisijungimas
+msg_choose_a_username_that_is_2	Pasirinkite vartotojo vardą, kuris nėra jūsų įprastas debesies el. paštas
+msg_pick_staff_not_owner_for	Šiam atrakinimo būdui pasirinkite Personalas, ne Savininkas
+msg_owner_admin_or_manager_pin	Tam patvirtinti reikia Savininko, Administratoriaus arba Vadybininko PIN
+msg_that_pin_is_not_an	Šis PIN nėra Savininko, Administratoriaus ar Vadybininko PIN
+msg_could_not_allocate_a_free	Nepavyko parinkti laisvo vartotojo vardo
+msg_staff_name_required	Reikia darbuotojo vardo
+msg_username_required	Reikia vartotojo vardo
+msg_username_is_already_used_pick	Vartotojo vardas „{login_id}“ jau naudojamas — pasirinkite kitą
+msg_not_allowed_to_manage_team	Neleidžiama valdyti komandos
+msg_cannot_create_or_assign_owner	Taip negalima sukurti ar priskirti Savininko
+msg_cannot_give_a_job_above	Negalima suteikti pareigų, aukštesnių už jūsų
+msg_cannot_grant_screens_you_do	Negalima suteikti ekranų, kurių patys neturite
+msg_cannot_grant_rights_you_do	Negalima suteikti teisių, kurių patys neturite
+msg_cannot_change_owner_this_way	Taip negalima pakeisti Savininko
+msg_only_the_owner_can_change_4	Aukštesnes už jūsų pareigas einantį asmenį keisti gali tik Savininkas
+msg_staff_not_found	Darbuotojas nerastas
+msg_cannot_change_owner_permissions_this	Taip negalima keisti Savininko teisių
+msg_staff_not_found_or_is	Darbuotojas nerastas arba yra Savininkas
+msg_cannot_change_owner_login_this	Taip negalima keisti Savininko prisijungimo
+msg_password_must_be_at_least	Slaptažodis turi būti bent 4 simbolių
+msg_only_the_user_can_change	Savo slaptažodį keisti gali tik pats vartotojas
+msg_only_you_can_change_your	Savo PIN keisti galite tik jūs
+msg_only_they_can_change_their	Savo PIN keisti gali tik jie patys
+msg_cannot_deactivate_yourself	Negalite išjungti savęs
+msg_table_is_already_in_use	Staliukas jau užimtas
+msg_table_is_not_running	Staliukas neaktyvus
+msg_this_table_has_an_open_2	Prie šio staliuko yra atvira sąskaita — pirmiausia užregistruokite mokėjimą, tada jis atsilaisvins
+msg_not_allowed_for_kitchen	Virtuvei neleidžiama
+msg_ticket_already_finished	Lapelis jau užbaigtas
+msg_only_a_finished_ticket_can	Grąžinti galima tik užbaigtą lapelį
+msg_that_ticket_is_too_old	Šis lapelis per senas, kad būtų grąžintas
+msg_cannot_recall_this_ticket	Šio lapelio grąžinti negalima
+msg_scheme_name_required	Reikia schemos pavadinimo
+msg_party_name_required	Reikia šalies pavadinimo
+msg_has_a_debtor_advance_balance	{name} turi skolininko / avanso likutį — prieš trindami padenkite arba nurašykite jį
+msg_has_a_creditor_ap_balance	{name} turi kreditoriaus (mokėtinų sumų) likutį — prieš trindami sumokėkite arba nurašykite jį
+msg_not_allowed_to_collect_credit	Neleidžiama surinkti skolų
+msg_use_cash_upi_rail_or	Naudokite Grynais, UPI/rail arba Kortelė
+msg_only_owner_manager_can_write	Skolas nurašyti gali tik Savininkas / Vadybininkas
+msg_nothing_to_write_off_balance	Nėra ko nurašyti — likutis jau padengtas
+msg_write_off_needs_a_reason	Nurašymui reikia priežasties
+msg_nothing_payable_for_this_party	Šiai šaliai nėra mokėtinų sumų
+msg_only_owner_manager_can_write_2	Mokėtinas sumas nurašyti gali tik Savininkas / Vadybininkas
+msg_nothing_to_write_off	Nėra ko nurašyti
+msg_only_the_owner_can_change_5	Kurie vienetai rodomi pasirinkimuose, keisti gali tik Savininkas
+msg_unknown_unit	Nežinomas vienetas '{code}'
+msg_unit_code_and_name_required	Reikia vieneto kodo ir pavadinimo
+msg_is_a_currency_not_a	'{code}' yra valiuta, ne matavimo vienetas — pinigai niekada neperskaičiuojami kaip svoris ar ilgis
+msg_need_two_different_unit_codes	Reikia dviejų skirtingų vienetų kodų
+msg_conversion_factor_must_be_0	Perskaičiavimo koeficientas turi būti > 0
+msg_unit_does_not_exist_add	Vieneto '{code}' nėra — pirmiausia pridėkite vienetą
+msg_is_a_standard_unit_its	'{from_code}' yra standartinis vienetas — jo perskaičiavimai fiksuoti ir automatiniai. Verčiau apibrėžkite kitą vienetą (pvz., 1 maišas = 25 kg)
+msg_cannot_link_to_different_kinds	Negalima susieti {from_code} ({a}) su {to_code} ({b}) — skirtingos matavimo rūšys
+msg_that_would_make_a_loop	Taip susidarytų ciklas — '{to_code}' jau veda atgal į '{from_code}'
+msg_cannot_convert_to_different_kinds	Negalima perskaičiuoti {from_code} ({from_family}) į {to_code} ({to_family}) — skirtingos matavimo rūšys
+msg_converted_quantity_is_too_large	Perskaičiuotas kiekis per didelis
+msg_could_not_write_the_backup	Nepavyko įrašyti atsarginės kopijos į {path}: {e}
+msg_could_not_copy_the_backup	Nepavyko nukopijuoti atsarginės kopijos į {path}: {e}
+msg_no_backup_at	Nėra atsarginės kopijos vietoje {path}
+msg_could_not_restore_the_books	Nepavyko atkurti — knygos buvo užimtos; bandykite dar kartą
+msg_not_enough_stock_for_on_3	Nepakanka atsargų: {name} — turima {on_hand}, pataisymui reikia {qty}
+msg_is_damaged_pick_another_backup	{file} sugadintas ({check}) — pasirinkite kitą atsarginę kopiją
+msg_is_another_app_s_backup	{file} yra kitos programos atsarginė kopija, ne šių knygų
+msg_was_made_by_a_newer	{file} sukūrė naujesnė Khaynjo versija (schema {n}); ši versija atidaro iki schemos {SCHEMA_VERSION}
+msg_bad_counter_draft	Blogas prekystalio juodraštis: {e}
+msg_no_open_counter_draft_with	Nėra atviro prekystalio juodraščio su tokiu id
+msg_nothing_to_park_add_items	Nėra ko atidėti — įdėkite prekių į krepšelį
+msg_that_counter_draft_is_no	Šis prekystalio juodraštis nebėra atviras
+msg_waitlist_entry_not_found_or	Laukiančiųjų įrašas nerastas arba jau pasodintas
+msg_waitlist_entry_not_found	Laukiančiųjų įrašas nerastas
+msg_only_unsent_lines_can_change	Virtuvę keisti galima tik neišsiųstoms eilutėms
+msg_no_open_order_on_that	Prie šio staliuko nėra atviro užsakymo
+msg_no_open_bill	Nėra atviros sąskaitos
+msg_need_at_least_as_many	Norint padalyti po lygiai, prekių reikia bent tiek, kiek svečių
+msg_assign_seat_numbers_on_at	Pirmiausia priskirkite vietų numerius bent dviem prekių grupėms
+msg_no_items_in_that_category	Šioje kategorijoje nėra prekių
+msg_price_cannot_be_negative	Kaina negali būti neigiama
+msg_give_a_percent_or_a	Nurodykite procentą arba fiksuotą sumą
+msg_top_up_must_be_positive	Papildymas turi būti teigiamas
+msg_spend_must_be_positive	Išleidžiama suma turi būti teigiama
+msg_wallet_has_only	Piniginėje yra tik {amount}
+msg_voucher_code_required	Reikia kupono kodo
+msg_voucher_amount_must_be_positive	Kupono suma turi būti teigiama
+msg_voucher_not_found	Kuponas nerastas
+msg_wrong_pin	Neteisingas PIN
+msg_is_already_clocked_in	{name} jau pažymėjo atvykimą
+msg_is_not_clocked_in	{name} nepažymėjo atvykimo
+msg_add_at_least_one_line	Pridėkite bent vieną eilutę
+msg_purchase_order_not_found	Pirkimo užsakymas nerastas
+msg_po_already_received_or_cancelled	Pirkimo užsakymas jau gautas arba atšauktas
+msg_unknown_product	Nežinoma prekė {pid}
+msg_no_lines_to_transfer	Nėra eilučių perkelti
+msg_bad_transfer_file	Blogas perkėlimo failas: {e}
+msg_bad_aggregator_file	Blogas agregatoriaus failas: {e}
+msg_at_most_dishes_at_a	Ne daugiau kaip {GUEST_ORDER_MAX_ITEMS} patiekalų vienu metu
+msg_no_owner_on_books	Knygose nėra savininko
+msg_that_dish_is_not_on	Šio patiekalo nėra svečių meniu — nieko nepridėta
+msg_type_a_message_first	Pirmiausia įveskite žinutę
+msg_channel_must_be_sms_or	Kanalas turi būti sms arba whatsapp
+msg_is_not_a_quantity	„{value}“ nėra kiekis
+msg_must_be_more_than_0	„{value}“ turi būti daugiau nei 0
+msg_write_as_item_quantity_e	Rašykite „{part}“ kaip Prekė=kiekis, pvz., Ryžiai=0.2
+msg_reorder_level_can_t_be	Pakartotinio užsakymo lygis negali būti neigiamas
+msg_missing_kot_id	Trūksta KOT id
+msg_unknown_kot	Nežinomas KOT: {id}
+msg_use_numbers_like_1_to	Naudokite skaičius, pvz., nuo 1 iki 20
+msg_add_at_most_200_tables	Vienu metu pridėkite ne daugiau kaip 200 staliukų
+msg_stock_move_missing_id	stock.move trūksta id
+msg_stock_ran_out_while_charging	Apmokestinant {product_id} pritrūko atsargų
+msg_read	Skaityti {path}: {e}
+msg_write	Rašyti {path}: {e}
+msg_only_the_owner_can_export	Parduotuvę kaip šabloną eksportuoti gali tik Savininkas
+msg_is_not_empty	{path} nėra tuščias
+msg_scheme_names_an_item_that	Schema {scheme} nurodo prekę, kurios nebėra meniu
+msg_no_usable_template_json_in	Nėra tinkamo template.json kataloge {path}: {e}
+msg_tax_rate_must_be_between_2	Mokesčio tarifas {name}: turi būti nuo 0% iki 100%
+msg_recipe_names_not_in_this	{dish}: receptas nurodo {item} — šiame šablone jo nėra
+msg_scheme_no_item_named	Schema {scheme}: nėra prekės pavadinimu {name}
+msg_shop_logo	Parduotuvės logotipas: {e}
+msg_unknown_staff_role	Nežinomas personalo vaidmuo '{role}'
+msg_unknown_kot_slip_in_shop	Nežinomas kot_slip '{other}' faile shop_defaults.json
+msg_write_thumb	Rašyti miniatiūrą: {e}
+msg_type_the_amount_first	Pirmiausia įveskite sumą
+msg_only_one_way_can_be	Tuščias gali likti tik vienas būdas (jis paima likutį)
+msg_each_way_needs_an_amount	Kiekvienam būdui reikia sumos, didesnės už nulį
+msg_the_other_ways_already_cover	Kiti būdai jau padengia sumą — pašalinkite tuščiąjį
+msg_the_ways_add_up_to	Būdų suma yra {:.2}, o ne {:.2}
 msg_no_table_named	Nėra stalo pavadinimu „{name}“
 msg_cancelled_no_slip	Atšaukta: {item} — matoma «Virtuvė» ekrane; automatinis KOT spausdinimas išjungtas, todėl atšaukimo lapelis nespausdinamas
 msg_cancelled_slip	Atšaukta: {item} — virtuvė gauna atšaukimo lapelį
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	užsakymas dabar būsenoje «Sąskaita»; spausdinant da
 msg_no_bill_printer	Sąskaita neatspausdinta — nėra sąskaitų spausdintuvo. Nustatymai → Sąskaitos ir KOT formatas → Sąskaita → Sąskaitos spausdintuvai
 dc_bills	sąskaitos: {n}
 dc_one_bill	1 sąskaita
+rp_today_by_close	Šiandien (iki dienos uždarymo)
+rp_today_by_midnight	Šiandien (iki vidurnakčio)
+rp_outstanding_pack	Įsiskolinimai / debetas–kreditas
+rp_debit_credit	Debetas / kreditas (partnerių knygos)
+rp_party_aging	Partnerių įsiskolinimai (pagal senumą)
+rp_whom_we_owe	Kam esame skolingi (mokėtinos sumos)
+rp_party_net	Partnerio grynoji pozicija
+rp_balance_sheet_title	{venue} — balansas (veiklos)
+rp_assets	Turtas
+rp_liabilities	Įsipareigojimai
+rp_recent_bank	Naujausi banko / kasos įrašai
+rp_period_books	Laikotarpio knygos {from} → {to}
+rp_dr_row	Debetas {party} · {amount}
+rp_cr_row	Kreditas {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} d. · einamoji
+rp_aging_due	{party} · {amount} · {n} d. · mokėtina
+rp_aging_overdue	{party} · {amount} · {n} d. · pradelsta
+rp_aging_advance	{party} · {amount} · avansas
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} d. · einamoji
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} d. · mokėtina
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} d. · pradelsta
+rp_net_they_owe	{party} · Gautinos {ar} · Mokėtinos {ap} · grynoji {net} (jie skolingi mums)
+rp_net_we_owe	{party} · Gautinos {ar} · Mokėtinos {ap} · grynoji {net} (mes skolingi jiems)
+rp_net_squared	{party} · Gautinos {ar} · Mokėtinos {ap} · grynoji {net} (padengta)
+rp_as_of	{date} duomenimis
+rp_no_balances	Likučių nėra.
+rp_no_open_balances	Atvirų likučių nėra.
+rp_no_open_payables	Atvirų mokėtinų sumų nėra.
+rp_no_ar_ap	Gautinų/mokėtinų likučių nėra.
+rp_no_bank_posts	Banko įrašų dar nėra.
+rp_move_till_to_bank	{day} Kasa → bankas {amount}
+rp_move_bank_to_till	{day} Bankas → kasa {amount}
+rp_move_bank_in	{day} Į banką {amount}
+rp_move_bank_out	{day} Iš banko {amount}
+rp_bills	Sąskaitos
+rp_items_sold	Parduotos prekės
+rp_revenue	Pajamos
+rp_cogs	Pardavimų savikaina
+rp_gross	Bendrasis pelnas (pajamos − savikaina)
+rp_net_after_expenses	Grynasis (bendrasis − išlaidos)
+rp_bank_balance_now	Banko likutis dabar
+rp_they_owe_us	Jie skolingi mums (debetas / gautinos)
+rp_we_owe_them	Mes skolingi jiems (kreditas / mokėtinos)
+rp_total_debit	Iš viso debeto (gautinos)
+rp_total_credit	Iš viso kredito (mokėtinos)
+rp_age_0_7	0–7 d.
+rp_age_8_30	8–30 d.
+rp_age_31	31+ d.
+rp_advances_held	Gauti avansai
+rp_total_we_owe	Iš viso esame skolingi
+rp_cash_in_hand	Grynieji kasoje
+rp_debtors	Debitoriai (jie skolingi mums)
+rp_total_assets	Iš viso turto
+rp_creditors	Kreditoriai (mes skolingi jiems)
+rp_total_liabilities	Iš viso įsipareigojimų
+rp_net_position	Grynoji pozicija (turtas − įsipareigojimai)

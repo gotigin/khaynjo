@@ -1447,6 +1447,545 @@ msg_table_order_changed	Ennek az asztalnak a rendelése megváltozott — ellen�
 msg_cloud_delete_pending	A felhőbeli biztonsági mentés még nincs törölve ({why}). A felhőszinkron addig kikapcsolva marad, amíg nem törlődik; a Khaynjo tovább próbálkozik.
 msg_cloud_sign_in_ended	A Khaynjo-felhőbe való bejelentkezése véget ért, ezért ez a bolt nem készít biztonsági mentést. Jelentkezzen be újra: Beállítások → Khaynjo-fiók.
 msg_cloud_changes_held	{n} változásról nem sikerült biztonsági mentést készíteni: a Khaynjo-felhő félretette őket. Ezen az eszközön maradnak; az újabb változásokról a szokásos módon készül biztonsági mentés.
+msg_cloud_no_plan	Ennek a boltnak nincs élőfelhő-csomagja — semmiről nem készül biztonsági mentés a felhőbe. A kassza ugyanúgy működik, mint eddig.
+msg_cloud_plan_ended	A bolt felhőcsomagja lejárt — semmiről nem készül biztonsági mentés a felhőbe. A kassza ugyanúgy működik, mint eddig.
+msg_cloud_support_only	A bolt csomagja csak támogatást tartalmaz — a felhőbe készülő biztonsági mentés nem része.
+msg_cloud_retrieve_only	A bolt felhőcsomagja lejárt. A felhőben lévő másolata még letölthető; az új változásokról nem készül biztonsági mentés.
+msg_cloud_caught_up	Naprakész a felhővel.
+msg_cloud_sync_in_progress	Szinkronizálás folyamatban…
+msg_cloud_paused_after_wipe	A szinkronizálás szünetel a törlés után — «Visszaállítás» vagy «Kezdje frissen» itt: «Biztonsági mentés».
+msg_cloud_not_backed_up	{n} változásról még nem készült biztonsági mentés.
+msg_cloud_waiting_to_apply	{n} felhőbeli változás vár alkalmazásra.
+msg_cloud_unsent_and_waiting	{unsent} helyben el nem küldött, {n} a felhőből alkalmazásra vár.
+msg_cloud_sync_sent_received	Felhőszinkron: elküldve {n} · fogadva {total} · {state}
+msg_cloud_plan_live_size	Élő felhő · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Élő felhő
+msg_cloud_plan_paid_until	A bolt felhőcsomagja: {plan}, kifizetve eddig: {date}.
+msg_cloud_plan_open_ended	A bolt felhőcsomagja: {plan}.
+msg_cloud_plan_in_grace	A bolt felhőcsomagja lejárt ekkor: {date}. Még rövid ideig készít biztonsági mentést; újítsa meg itt: «Felhőbolt».
+msg_did_not_finish_a_page	„{name}” nem fejezett be egy oldalt
+msg_did_not_finish_the_job	„{name}” nem fejezte be a feladatot
+msg_did_not_start_a_page	„{name}” nem kezdett el egy oldalt
+msg_did_not_take_the_job	„{name}” nem fogadta el a feladatot
+msg_did_not_take_the_page	„{name}” nem fogadta el az oldalt
+msg_took_none_of_the_job	„{printer}” semmit sem fogadott el a feladatból
+msg_amount_cannot_be_negative	Az összeg nem lehet negatív
+msg_android_printmanager_refused_the_image	Az Android PrintManager elutasította a képes feladatot
+msg_android_printmanager_refused_the_job	Az Android PrintManager elutasította a feladatot
+msg_android_has_no_system_printer	Az Androidon nincsenek rendszer-nyomtatóillesztők konyhai jegyekhez — adjon meg hálózati címet (host:9100) itt: «Beállítások» → «Nyomtatók»
+msg_android_print_service_is_only	Az Android nyomtatási szolgáltatás csak Androidon érhető el
+msg_app_template_is_not_offered	Az alkalmazássablon most nem érhető el
+msg_area_order_saved	A területek sorrendje mentve
+msg_at_most_custom_bill_lines	Legfeljebb {n} egyéni számlasor
+msg_at_most_custom_kot_lines	Legfeljebb {n} egyéni KOT-sor
+msg_backup_created	Biztonsági mentés elkészült
+msg_bluetooth_address_must_be_six	A Bluetooth-címnek hat bájtosnak kell lennie (kapott: {s}) — használja ezt: bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	A Bluetooth-nyomtatás ezen a rendszeren nem támogatott
+msg_bluetooth_write_failed_for_pair	A Bluetooth-írás sikertelen: {mac} — párosítsa a nyomtatót, és ha az Android a «Közeli eszközök» engedélyezését kéri, engedélyezze, majd nyomtasson újra
+msg_book_selected_add_opening_items	Könyv kiválasztva — adja meg lent a nyitó tételeket / hitelt, majd «Kész – nyitott könyvek»
+msg_booking_not_found	A foglalás nem található
+msg_busy	Foglalt
+msg_cancelled	Megszakítva
+msg_cannot_change_owner_setup_this	A «Tulajdonos» beállítása így nem módosítható
+msg_category_set_to_add_or	Kategória beállítva: {category} — «Elem hozzáadása» vagy mentse az elemet, hogy oda kerüljön
+msg_checking_whatsapp	WhatsApp ellenőrzése…
+msg_could_not_read_that_backup	Nem sikerült beolvasni azt a biztonsági mentést
+msg_could_not_read_that_photo	Nem sikerült beolvasni azt a fényképet
+msg_could_not_read_the_category	Nem sikerült beolvasni a kategória fényképét: {e}
+msg_could_not_read_the_file	Nem sikerült beolvasni a fájlt: {e}
+msg_could_not_read_the_icon	Nem sikerült beolvasni az ikont: {e}
+msg_could_not_read_the_photo	Nem sikerült beolvasni a fényképet: {e}
+msg_could_not_read_the_picture	Nem sikerült beolvasni a képet: {e}
+msg_could_not_remove_they_are	{removed_name} nem távolítható el — még a csapat tagja
+msg_could_not_start_the_copy	Nem sikerült elindítani a másolást
+msg_count_the_drawer_and_type	Számolja meg a fiókot, és írja be a készpénzt
+msg_counted_cash_cannot_be_negative	A megszámolt készpénz nem lehet negatív
+msg_creating_backup	Biztonsági mentés készítése…
+msg_currency	Pénznem: {code}
+msg_customer_has_no_phone_number	A vendégnek nincs telefonszáma
+msg_customer_has_not_consented_to	A vendég nem járult hozzá a WhatsApp-üzenetekhez
+msg_days_must_be_a_number	A napok száma szám legyen (1–90)
+msg_decode_image	Kép dekódolása: {e}
+msg_deleting_cloud_backup	Felhős biztonsági mentés törlése…
+msg_device_gone	Az eszköz eltűnt
+msg_diagnostics_level	Diagnosztikai szint: {level}
+msg_diagnostics_not_ready	A diagnosztika nem áll készen
+msg_downloaded_shelf_is_empty	A letöltött polc üres
+msg_encode_webp	WebP kódolása: {e}
+msg_enter_seconds_as_a_number	A másodperceket számként adja meg (3–60)
+msg_factor_must_be_a_number	A szorzó 0-nál nagyobb szám legyen
+msg_finish_owner_pin_setup_before	Fejezze be a «Tulajdonos» PIN-beállítását, mielőtt személyzetet ad hozzá
+msg_gateway_address_or_token_is	Az átjáró címe vagy tokenje üres
+msg_guest_name_required	A vendég neve kötelező
+msg_guests_can_t_be_negative	A vendégek száma nem lehet negatív
+msg_guests_must_be_a_whole	A vendégek száma egész szám legyen
+msg_icon_selected_tap_save_brand	Ikon kiválasztva — koppintson: «Mentse a márkát»
+msg_importing_the_menu_template_on	Menüsablon importálása a bolt eszközén…
+msg_items_must_be_a_number	A tételek száma szám legyen (1–100)
+msg_local_wipe_done_cloud_delete	A helyi törlés kész; a felhős törléshez bejelentkezett munkamenet kell
+msg_login_saved_for	Bejelentkezés mentve: {who}
+msg_making_backup_copy	Biztonsági másolat készítése…
+msg_menu_photos_ready	A menüfotók készen állnak ({n})
+msg_missing_backups_import_branch_snapshot	Hiányzik: backups/import_branch_snapshot.json
+msg_missing_product	Hiányzó termék
+msg_name_required	A név kötelező
+msg_new_pairing_code_devices_already	Új párosítási kód: {code} — a már párosított eszközök tovább működnek
+msg_new_party_form_cleared	Új fél — űrlap kiürítve
+msg_no_autostart_folder_on_this	Ezen a rendszeren nincs automatikus indítási mappa
+msg_no_books_open	Nincs nyitott könyv
+msg_no_branch_matches	Egyik ág sem egyezik ezzel: „{branch}”
+msg_no_home_folder_on_this	Ezen a rendszeren nincs saját mappa
+msg_no_local_server_tests_use	Nincs helyi szerver (a tesztek saját könyveket használnak)
+msg_no_local_server_yet_choose	Még nincs helyi szerver — válassza ezt: «Szerver mód»
+msg_no_menu_item_named	Nincs „{name}” nevű menüelem
+msg_no_store_path_to_save	Nincs tárolási útvonal a nyomtatók mentéséhez
+msg_no_such_uncleared_movement	Nincs ilyen rendezetlen mozgás
+msg_not_a_picker_row	Nem választósor
+msg_not_a_unit_row	Nem mértékegységsor
+msg_not_allowed	Nem engedélyezett
+msg_not_allowed_for_your_role	A szerepköre számára nem engedélyezett
+msg_not_allowed_to_change_whatsapp	Nincs jogosultsága a WhatsApp-hozzájárulás módosítására
+msg_not_allowed_to_change_whatsapp_2	Nincs jogosultsága a WhatsApp-beállítások módosítására
+msg_not_allowed_to_send_whatsapp	Nincs jogosultsága számlák küldésére WhatsAppon
+msg_not_allowed_to_test_whatsapp	Nincs jogosultsága a WhatsApp tesztelésére
+msg_not_base64	Nem base64
+msg_nothing_called_in_stock	Nincs „{item}” nevű tétel a készletben
+msg_nothing_to_attach	Nincs mit csatolni
+msg_os_document_needs_a_system	Az OS dokumentumhoz rendszer-nyomtatási sor kell — ez közvetlen eszköz. Válassza az ESC/POS-t, vagy használjon elnevezett sort.
+msg_only_owner_can_add_branches	Csak a «Tulajdonos» adhat hozzá ágakat
+msg_only_owner_can_change_in	Csak a «Tulajdonos» módosíthatja az alkalmazáson belüli márkát
+msg_only_owner_can_export_a	Csak a «Tulajdonos» exportálhatja egy ág napját
+msg_only_owner_can_import_a	Csak a «Tulajdonos» importálhatja egy ág napját
+msg_only_owner_can_see_the	Csak a «Tulajdonos» láthatja az összesítést
+msg_only_owner_can_switch_branch	Csak a «Tulajdonos» válthat ágat
+msg_opening_csv_picker	CSV-választó megnyitása…
+msg_opening_cash_cannot_be_negative	A nyitó készpénz nem lehet negatív
+msg_opening_cloud_shop	Felhős bolt megnyitása…
+msg_opening_credit_for	Nyitó hitel: {party}
+msg_opening_file_picker	Fájlválasztó megnyitása…
+msg_opening_icon_picker	Ikonválasztó megnyitása…
+msg_opening_image_picker	Képválasztó megnyitása…
+msg_opening_logo_picker	Logóválasztó megnyitása…
+msg_opening_photo_picker	Fényképválasztó megnyitása…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Előbb párosítsa ezt az extra kasszát a bolt eszközével
+msg_payment_qr_cleared	Fizetési QR törölve
+msg_photo_selected	Fénykép kiválasztva: {file}
+msg_pick_a_category_first	Előbb válasszon kategóriát
+msg_pick_a_party_first_parties	Előbb válasszon felet («Felek» lap)
+msg_pick_a_public_template	Válasszon nyilvános sablont
+msg_pick_a_staff_member_to	Válassza ki a másolandó munkatársat — ne a «Tulajdonos»-t
+msg_pick_a_template	Válasszon sablont
+msg_pick_who_to_edit_first	Előbb válassza ki, kit szerkeszt — majd «A kiválasztott eltávolítása»
+msg_picker_cancelled	Választás megszakítva
+msg_preset	Előbeállítás: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	A mennyiség egész szám legyen
+msg_quantity_must_be_more_than	A mennyiség nullánál nagyobb legyen
+msg_read_image	Kép beolvasása: {e}
+msg_receipt_copied_file_not_saved	Nyugta másolva · a fájl nincs mentve ({e})
+msg_reorder_level_must_be_a	Az újrarendelési szint egész szám legyen
+msg_restored_from_the_books_before	Visszaállítva innen: {backup} — az előző könyvek mentve ezen a néven: {saved}
+msg_restoring_backup	Biztonsági mentés visszaállítása…
+msg_restoring_from_cloud	Visszaállítás a felhőből…
+msg_roll_up_ready	Az összesítés kész
+msg_select_an_entry_first	Előbb válasszon egy bejegyzést
+msg_server_database_missing	Hiányzik a szerver adatbázisa
+msg_server_not_found	Szerver nem található
+msg_set_a_upi_id_vpa	Adjon meg UPI-azonosítót (VPA) itt: «Beállítások» → «Számlaformátum»
+msg_set_amount_must_be_a	A beállított összeg szám legyen
+msg_set_up_owner_first_then	Előbb állítsa be a «Tulajdonos»-t, majd adjon hozzá személyzetet itt: «Csapat»
+msg_sign_in_required	Bejelentkezés szükséges
+msg_sign_in_to_cloud_to	Jelentkezzen be a felhőbe a biztonsági mentés törléséhez
+msg_sign_in_to_cloud_to_2	Jelentkezzen be a felhőbe a visszaállításhoz
+msg_stamp_cleared	Bélyegző törölve
+msg_starting_with_this_computer_is	Az indítás ezzel a számítógéppel itt nem érhető el
+msg_station_not_found	Állomás nem található
+msg_storage_error	Tárolási hiba: {e}
+msg_that_booking_is_no_longer	Az a foglalás már nincs nyitva
+msg_this_bill_has_no_customer	Ennek a számlának nincs vendége — válasszon felet telefonszámmal és hozzájárulással
+msg_this_install_already_has_a	Ennek a telepítésnek már van bolti szervere — használja ezt: «Beállítások» → «Biztonsági mentés» → «Biztonsági másolat visszaállítása».
+msg_type_a_new_pin_a	Írjon be új PIN-t, új jelszót vagy mindkettőt
+msg_type_an_area_name_e	Írja be egy terület nevét (pl. AC)
+msg_type_like_buy_2_thali	Írja így: 2 Thali vásárlása mellé 1 Chaas
+msg_type_the_branch_name_to	Írja be annak az ágnak a nevét, amelyre váltani szeretne
+msg_type_the_uncleared_from_the	Írja be a rendezetlen tétel #-át a listából
+msg_usb_printer_not_found_plug	A(z) {vid}:{pid} USB-nyomtató nem található — csatlakoztassa (OTG/host), vagy használja ezt: host:9100
+msg_usb_printer_not_found_plug_2	A(z) {vid}:{pid} USB-nyomtató nem található — csatlakoztassa, vagy használja ezt: host:9100
+msg_usb_printing_is_not_supported	Az USB-nyomtatás ezen a rendszeren nem támogatott
+msg_usb_write_failed_for_usb	Az USB-írás sikertelen: usb:{key} — csatlakoztassa OTG-vel, és adjon USB-engedélyt
+msg_usb_has_no_cups_queue	Az USB {vid}:{pid} eszköznek nincs CUPS-sora — adja hozzá a nyomtatót a Rendszerbeállítások → Nyomtatók részben, vagy használja ezt: host:9100
+msg_unknown_booking_status	Ismeretlen foglalási állapot
+msg_unknown_picker_row	Ismeretlen választósor
+msg_unlock_as_owner_to_change	Oldja fel «Tulajdonos»-ként a márka módosításához
+msg_whatsapp_cloud_is_not_configured	A WhatsApp Cloud nincs beállítva a Szerveren
+msg_whatsapp_key_file_is_damaged	A WhatsApp kulcsfájlja sérült — «Leválasztás», majd csatlakoztassa újra
+msg_whatsapp_outcome_unknown_after_upload	A WhatsApp eredménye a feltöltés után ismeretlen — újrapróbálás előtt nézze meg a kimenő üzeneteket ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	A WhatsApp eredménye ismeretlen — újrapróbálás előtt nézze meg a kimenő üzeneteket ({m})
+msg_windows_does_not_know_the	A Windows nem ismeri a(z) „{name}” nyomtatót
+msg_write_webp	WebP írása: {e}
+msg_you_cannot_change_your_own	Saját képernyőit és jogait nem módosíthatja — kérje meg a «Tulajdonos»-t
+msg_a_slip_could_not_be	egy szelvényt nem sikerült megrajzolni vagy elküldeni (belső hiba) — nyomtassa ki újra
+msg_bad_bluetooth_address	hibás Bluetooth-cím: {mac}
+msg_bad_usb_id	hibás USB-azonosító
+msg_bad_usb_id_use_usb	hibás USB-azonosító: {raw} — használja ezt: usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	nem nyitható meg a Bluetooth-socket — telepítve van a BlueZ, és be van kapcsolva a Bluetooth?
+msg_cannot_open_usb_printer_windows	nem nyitható meg a(z) {vid}:{pid} USB-nyomtató (Windows error {code})
+msg_cannot_open_for_windows_error	nem nyitható meg: {port}, ehhez: {what} (Windows error {code}) — be van kapcsolva és elérhető közelségben van?
+msg_cannot_open	nem nyitható meg: {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	a(z) {mac} Bluetooth-nyomtató nem érhető el ({err}) — előbb párosítsa a rendszerbeállításokban
+msg_content_targets_exist_on_android	content:// célok csak Androidon léteznek
+msg_content_write_failed	a content:// írás sikertelen
+msg_decrypt_failed_reconnect_whatsapp_credential	a visszafejtés sikertelen — csatlakoztassa újra a WhatsApp hitelesítő adatait
+msg_encrypt_failed	a titkosítás sikertelen
+msg_full_patch_missing_books	a teljes csomagból hiányoznak a könyvek
+msg_held_job_could_not_be	a(z) {job} visszatartott feladat nem törölhető (Windows error {code}); olvasva: {read}
+msg_last_session_mode_must_be	az utolsó munkamenet módja csak szerver vagy kliens lehet
+msg_lp_did_not_start	az lp nem indult el ({e})
+msg_lpstat_did_not_start	az lpstat nem indult el ({e})
+msg_missing_sec_websocket_key	hiányzik a Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	nincs Bluetooth COM-port ehhez: {mac} — párosítsa a nyomtatót, és engedélyezzen soros portot
+msg_no_bluetooth_serial_device_for	nincs Bluetooth soros eszköz ehhez: {mac} — párosítsa a nyomtatót a Rendszerbeállításokban
+msg_no_printing_system_cups_add	nincs nyomtatórendszer (CUPS) — adja hozzá a konyhai nyomtatót host:9100 címmel itt: «Beállítások» → «Nyomtatók»
+msg_pick_a_real_printer	válasszon valódi nyomtatót
+msg_pick_the_kitchen_printer_by	válassza ki a konyhai nyomtatót név szerint, vagy adjon meg hálózati címet (host:9100) itt: «Beállítások» → «Nyomtatók»
+msg_print_worker_failed_to_start	a nyomtatási folyamat nem indult el ({e})
+msg_print_worker_stopped_restart_the	a nyomtatási folyamat leállt — indítsa újra az alkalmazást, majd próbálja újra
+msg_printing_is_not_supported_on	a nyomtatás ezen a rendszeren nem támogatott
+msg_secret_blob_too_short	a titkos adatblokk túl rövid
+msg_the_driver_of_did_not	a(z) „{name}” illesztőprogramja nem adta meg a beállításait
+msg_the_driver_of_did_not_2	a(z) „{name}” illesztőprogramja nem nyílt meg
+msg_the_driver_of_does_not	a(z) „{name}” illesztőprogramja nem jelzi, milyen papírra van állítva
+msg_the_driver_of_does_not_2	a(z) {queue} illesztőprogramja nem jelzi, milyen papírra van állítva
+msg_the_driver_of_lists_no	a(z) {queue} illesztőprogramja nem sorol fel papírméretet
+msg_the_job_could_not_be	a feladatot nem sikerült visszatartani (Windows error {code})
+msg_the_job_s_size_could	a feladat méretét nem sikerült beolvasni (Windows error {code})
+msg_the_paper_is_chosen_in	a papírt a rendszer nyomtatási párbeszédablakában kell kiválasztani
+msg_the_paper_sizes_of_could	a(z) {queue} papírméreteit nem sikerült beolvasni ({e})
+msg_the_slip_could_not_be	a szelvényt nem sikerült megrajzolni
+msg_the_spooled_job_could_not	a sorba állított feladatot nem sikerült beolvasni (Windows error {code}); méret: {size}
+msg_thermal_bytes_need_network_bluetooth	a hőnyomtatós bájtokhoz Hálózat, Bluetooth, USB vagy elnevezett sor kell — az Android-nyomtatás az OS dokumentumhoz való
+msg_this_computer_has_no_default	ennek a számítógépnek nincs alapértelmezett nyomtatója
+msg_this_computer_has_no_printing	ezen a számítógépen nincs nyomtatórendszer (CUPS) — helyette megnyílt a szelvény
+msg_ws_closed	ws lezárva
+msg_ws_handshake_closed	ws kézfogás lezárva
+msg_ws_handshake_too_large	ws kézfogás túl nagy
+msg_ws_send_failed	ws küldés sikertelen
+msg_ws_silent	ws néma
+msg_ws_upgrade_refused	ws frissítés elutasítva: {why}
+msg_is_not_a_printer_address	{addr} nem nyomtatócím
+msg_for_kitchen_tickets_prefer_a	{detail} — konyhai jegyekhez inkább hálózati címet (host:9100) adjon meg itt: «Beállítások» → «Nyomtatók»
+msg_usb_needs_a_cups_raw	{line} — az USB {vid}:{pid} eszköznek nyers CUPS-sor kell, vagy használja ezt: host:9100
+msg_set_your_price_then_add	{name} — adja meg az árát, majd «Elem hozzáadása»
+msg_did_not_take_the_whole	{what} nem fogadta el a teljes jegyet
+msg_empty_file	Üres fájl
+msg_unknown_guest_list	Ismeretlen vendéglista: '{other}'
+msg_party_not_found	A partner nem található
+msg_unknown_menu_template	Ismeretlen menüsablon: '{template_id}'
+msg_csv_must_be_utf_8	A CSV-nek UTF-8 szövegnek kell lennie
+msg_unknown_bank_movement	Ismeretlen banki tétel
+msg_branch_not_found	A fiók nem található
+msg_only_owner_or_admin_can	Csak a Tulajdonos vagy az Admin törölheti az előzményeket
+msg_that_item_is_no_longer	Ez a tétel már nem szerepel itt: «Tételek»
+msg_private_code_must_be_digits	A privát kódnak {PRIVATE_CODE_LEN} számjegyből kell állnia
+msg_private_code_must_be_digits_2	A privát kód csak számjegyeket tartalmazhat
+msg_unsupported_catalogue_index_schema_want	Nem támogatott katalógusindex-séma: {n} (várt: {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Nem támogatott katalógusjegyzék-séma: {n} (várt: {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	A katalógusjegyzékből hiányzik az azonosító
+msg_catalogue_manifest_missing_title	A katalógusjegyzékből hiányzik a cím
+msg_template_id_required	Sablonazonosító szükséges
+msg_unsafe_catalogue_path	Nem biztonságos katalógusútvonal: '{rel}'
+msg_download_state	letöltési állapot: {e}
+msg_checksum_mismatch	Ellenőrzőösszeg-eltérés: {rel}
+msg_unsupported_items_index_schema_want	Nem támogatott tételindex-séma: {n} (várt: {SCHEMA_V1})
+msg_shelf_packs_are_public_only	A polccsomagok csak nyilvánosak lehetnek
+msg_stub_template	ideiglenes sablon: {e}
+msg_catalogue_manifest_missing_template	A katalógusjegyzékből hiányzik a sablon
+msg_template_checksum_mismatch	A sablon ellenőrzőösszege nem egyezik
+msg_no_template_json_in	Nincs template.json itt: {path}
+msg_currency_scale_overflow	Pénznemskála-túlcsordulás
+msg_amount_overflow	Összegtúlcsordulás
+msg_money_overflow	Pénzösszeg-túlcsordulás
+msg_bad_modifier_price_for	Hibás módosítóár ehhez: '{name}'
+msg_modifier_price_cannot_be_negative	A módosító ára nem lehet negatív
+msg_option_group_needs_a_name	Az opciócsoportnak név kell (pl. Méret*: Kicsi=199 vagy Feltétek+3: …)
+msg_bad_max_after_in_use	Hibás maximum a + után itt: '{raw}' — így írja: Feltétek+3:
+msg_add_on_max_is_at	Legfeljebb 20 feltét adható meg
+msg_bad_schedule_price_in	Hibás időzített ár itt: '{part}'
+msg_schedule_price_cannot_be_negative	Az időzített ár nem lehet negatív
+msg_schedule_window_needs_a_time	Az időablakhoz időtartomány kell
+msg_schedule_needs_hh_mm_hh	Az időzítéshez HH:MM-HH:MM formátum kell itt: '{part}'
+msg_time_range_needs_hh_mm	Az időtartomány formátuma HH:MM-HH:MM, kapott érték: '{s}'
+msg_bad_time_want_hh_mm	Hibás idő: '{s}' (várt: HH:MM)
+msg_bad_day	Hibás nap: '{a}'
+msg_not_a_branch_snapshot	Nem fiókpillanatkép: {e}
+msg_not_a_plain_http_s	nem egyszerű http(s) cím
+msg_a_development_build_talks_only	a fejlesztői változat csak ezzel a géppel vagy a LAN-nal kommunikál, nem ezzel: {host}
+msg_a_release_build_talks_to	a kiadott változat csak https-en keresztül kommunikál az éles rendszerrel
+msg_a_release_build_never_talks	a kiadott változat soha nem kommunikál helyi vagy LAN-címmel ({host})
+msg_type_a_range_like_d1	Adjon meg egy tartományt, pl. D1-D20
+msg_quantity_required	Mennyiség szükséges
+msg_quantity_must_be_a_number	A mennyiségnek számnak kell lennie
+msg_amount_required	Összeg szükséges
+msg_invalid_amount	Érvénytelen összeg
+msg_too_many_decimal_places	Túl sok tizedesjegy
+msg_invalid_percent	Érvénytelen százalék
+msg_percent_must_be_between_0	A százaléknak 0 és 100 között kell lennie
+msg_this_template_is_for_not	Ez a sablon ehhez készült: {app}, nem a Khaynjo-hoz
+msg_this_template_needs_a_newer	Ehhez a sablonhoz újabb Khaynjo kell — először frissítse az alkalmazást
+msg_windows_did_not_allow_it	A Windows nem engedélyezte (a rendszergazdai kérést elutasították)
+msg_the_firewall_rule_was_not	A tűzfalszabály nem lett hozzáadva — kérdezze meg, ki kezeli a gép rendszergazdai fiókját
+msg_no_admin_prompt_on_this	Ezen a gépen nincs rendszergazdai kérés (pkexec: {e}) — nyissa meg a TCP {DEFAULT_PORT} és UDP {DISCOVERY_PORT} portot a tűzfalában
+msg_the_firewall_still_blocks_tcp	A tűzfal még mindig blokkolja a TCP {DEFAULT_PORT} portot — nyissa meg a tűzfal beállításaiban
+msg_could_not_free_port_for	Nem sikerült felszabadítani a(z) {DEFAULT_PORT} portot ennek az üzletnek — indítsa újra az alkalmazást
+msg_shop_lan_is_starting_tap	Az üzlet LAN-ja indul — koppintson újra erre: «Hagyjon extra kasszát»
+msg_port_is_busy_close_the	A(z) {DEFAULT_PORT} port foglalt — zárja be a másik üzleti alkalmazást ezen a gépen, majd ismét: «Hagyjon extra kasszát» ({e})
+msg_every_sent_dish_is_skipped	Minden elküldött étel ki van hagyva — koppintson erre: «Nyomtatásban» az újranyomtatandóknál
+msg_missing_kot_id_send_a	Hiányzik a KOT azonosító — először küldjön egy KOT-ot, majd nyomtasson újra
+msg_kot_has_no_dishes_to	A(z) {kot_no}. KOT-on nincs nyomtatandó étel
+msg_not_allowed_to_reprint_kitchen	Nem nyomtathat újra konyhai jegyet: {name}
+msg_no_cancelled_dishes_on_this	Ezen a rendelésen nincs törölt étel
+msg_not_allowed_to_print_kitchen	Nem nyomtathat konyhai jegyet: {name}
+msg_connection_closed_before_the_request	a kapcsolat megszakadt, mielőtt a kérés befejeződött
+msg_customer_not_found_pick_an	A vevő nem található — válasszon meglévő partnert
+msg_customer_required	Vevő szükséges
+msg_bad_pay_method	hibás fizetési mód
+msg_table_not_found_2	az asztal nem található
+msg_needs_a_customer	{what} esetén vevő szükséges
+msg_multi_tender_sale_must_use	A több fizetési módos eladáshoz a split fizetési módot kell használni
+msg_amount_does_not_fit_in	A(z) {value} összeg nem fér el egy 64 bites egész számban (túlcsordulás)
+msg_expected_a_whole_number_got	Egész számot vártunk, ezt kaptuk: {value}
+msg_could_not_build_bill_image	nem sikerült elkészíteni a számla képét
+msg_these_books_were_written_by	Ezeket a könyveket egy újabb Khaynjo írta ({from}. séma). Telepítse azt a verziót a megnyitásukhoz — ez a változat csak a(z) {SCHEMA_VERSION}. és régebbi sémát nyitja meg. A fájljai nem változtak.
+msg_could_not_check_the_books	Nem sikerült ellenőrizni a könyveket: {e}
+msg_these_books_are_damaged_restore	Ezek a könyvek sérültek ({check}). Állítson vissza egy mentést itt: «Beállítások» → «Biztonsági mentés» (vagy másoljon egy jó .sqlite3 fájlt a backups mappába). A fájl nem lett frissítve.
+msg_owner_pin_is_already_set	A Tulajdonos PIN-kódja már be van állítva
+msg_pin_must_be_4_12	A PIN-kód 4–12 számjegyből álljon
+msg_owner_account_missing	Hiányzik a Tulajdonos fiókja
+msg_no_pin_reset_is_pending	Nincs függőben lévő PIN-visszaállítás
+msg_choose_a_pin_other_than	Válasszon 0000-tól eltérő PIN-kódot
+msg_pairing_code_missing	hiányzik a párosítási kód
+msg_server_address_required	Szervercím szükséges
+msg_server_id_missing	hiányzik a szerverazonosító
+msg_opening_credit_is_only_during	Nyitó hitel csak a beállítás során adható meg
+msg_only_the_owner_can_seed	Csak a Tulajdonos adhat meg nyitó hitelt
+msg_opening_balance_must_be_0	A nyitó egyenlegnek > 0-nak kell lennie
+msg_table_name_required	Asztalnév szükséges
+msg_a_table_named_already_exists	Már létezik {name} nevű asztal
+msg_this_table_has_an_open	Ennél az asztalnál nyitott rendelés van — előbb számlázza ki, helyezze át vagy szabadítsa fel
+msg_product_not_found	A termék nem található
+msg_no_printer_for_that_place	Ehhez a helyhez nincs nyomtató — rendeljen hozzá egyet az üzlet eszközén
+msg_kitchen_no_station_does_not	A konyha (állomás nélkül) nem nyomtat
+msg_enter_at_least_one_payment	Adjon meg legalább egy fizetési összeget
+msg_do_not_nest_mixed_pay	Ne ágyazzon egymásba vegyes fizetést
+msg_use_cash_upi_card_and	Használja ezeket: Készpénz, UPI, kártya és/vagy Számlára
+msg_each_tender_can_appear_only	Minden fizetési mód csak egyszer szerepelhet
+msg_pick_a_customer_for_the	Válasszon vevőt a Számlára rész számára
+msg_payment_parts_must_equal_bill	A fizetési részek ({sum}) összegének meg kell egyeznie a számlával ({charged})
+msg_a_0_bill_needs_one	A ₹0 összegű számlához egy ₹0 összegű fizetési mód kell
+msg_each_payment_amount_must_be	Minden fizetési összegnek > 0-nak kell lennie
+msg_expense_must_be_0	A kiadásnak > 0-nak kell lennie
+msg_not_allowed_to_log_expenses	Nem rögzíthet kiadásokat
+msg_say_how_the_expense_was	Adja meg, hogyan fizették a kiadást
+msg_payment_parts_must_equal_the	A fizetési részek ({sum}) összegének meg kell egyeznie a kiadással ({amount_paise})
+msg_each_part_must_be_0	Minden résznek > 0-nak kell lennie, készpénzzel, bankkal, UPI/rail módon vagy kártyával fizetve
+msg_amount_must_be_0	Az összegnek > 0-nak kell lennie
+msg_not_allowed_to_post_bank	Nem könyvelhet banki tételeket
+msg_bank_movement_not_found	A banki tétel nem található
+msg_unknown_language	Ismeretlen nyelv
+msg_unknown_country_code	Ismeretlen országkód: „{code}”
+msg_tax_rate_name_required	Adókulcsnév szükséges
+msg_tax_rate_must_be_between	Az adókulcsnak 0% és 100% között kell lennie
+msg_tax_rate_not_found	Az adókulcs nem található
+msg_no_tax_rate_named_type	Nincs „{typed}” nevű adókulcs — írjon be egy nevet vagy egy százalékot
+msg_tax_must_be_between_0	Az adó %-nak 0 és 100 között kell lennie
+msg_only_the_owner_can_change	Csak a Tulajdonos módosíthatja az extra kasszákat
+msg_only_the_owner_can_change_2	Csak a Tulajdonos módosíthatja a nulla értékű eladásokat
+msg_period_must_be_1_90	Az időszak 1–90 nap lehet
+msg_show_between_1_and_100	1 és 100 közötti tételt jelenítsen meg
+msg_use_jpg_jpeg_png_or	Használjon jpg, jpeg, png vagy webp fájlt (WebP-ként tároljuk)
+msg_business_name_required	Vállalkozásnév szükséges
+msg_active_branch_missing	Hiányzik az aktív fiók
+msg_branch_name_required	Fióknév szükséges
+msg_branch_name_already_used	Ez a fióknév már foglalt
+msg_category_not_found	A kategória nem található
+msg_category_name_required	Kategórianév szükséges
+msg_station_name_required	Állomásnév szükséges
+msg_a_kitchen_station_named_already	Már létezik {name} nevű konyhai állomás
+msg_station_required	Állomás szükséges
+msg_stock_change_must_not_be	A készletváltozás nem lehet nulla
+msg_not_enough_stock_for_on	Nincs elég készlet ebből: {item} — készleten: {on_hand}
+msg_purchase_needs_at_least_one	A beszerzéshez legalább egy tétel kell
+msg_on_account_purchase_needs_a	A hitelre történő beszerzéshez szállító partner kell
+msg_supplier_party_not_found	A szállító partner nem található
+msg_purchase_quantity_must_be_0	A beszerzési mennyiségnek > 0-nak kell lennie
+msg_unit_cost_cannot_be_negative	Az egységár nem lehet negatív
+msg_product_not_found_2	A termék nem található: {product_id}
+msg_type_delete_cloud_to_wipe	Írja be: DELETE CLOUD, hogy a felhőbeli mentést is törölje
+msg_snapshot_has_no_branch_id	A pillanatképnek nincs fiókazonosítója
+msg_that_snapshot_is_from_this	Ez a pillanatkép az eszköz saját fiókjából származik
+msg_type_the_variants_e_g	Adja meg a változatokat, pl. Fél=120, Egész=200
+msg_note_text_required	A megjegyzés szövege szükséges
+msg_use_jpg_jpeg_png_or_2	Használjon jpg, jpeg, png vagy webp fájlt
+msg_use_pdf_or_txt	Használjon pdf vagy txt fájlt
+msg_unknown_attachment_entity	Ismeretlen melléklet-entitás
+msg_no_file_on_this_attachment	Ehhez a melléklethez nincs fájl
+msg_credit_limit_exceeded_outstanding_limit	Hitelkeret túllépve: tartozás {owed} / keret {limit} (paise)
+msg_not_enough_stock_for_on_2	Nincs elég készlet ebből: {item} — készleten: {on_hand}, a számlán: {qty}
+msg_voucher_balance_changed_clear_redeem	Az utalvány egyenlege megváltozott — törölje a beváltást, és próbálja újra
+msg_split_parts_must_equal_bill	A felosztott részek ({sum}) összegének meg kell egyeznie a számlával ({total_paise})
+msg_amend_reason_required	A módosítás oka szükséges
+msg_only_completed_sales_can_be	Csak lezárt eladás módosítható
+msg_sale_not_found_or_not	Az eladás nem található, vagy nem módosítható
+msg_not_allowed_to_void	Nem sztornózhat
+msg_void_reason_required	A sztornó oka szükséges
+msg_sale_not_found_or_already	Az eladás nem található, vagy már sztornózták
+msg_not_allowed_to_undo	Nem vonhatja vissza
+msg_sale_already_voided	Az eladást már sztornózták
+msg_too_late_to_undo_void	Túl késő a visszavonáshoz — inkább sztornózza az eladást itt: «Napi könyv»
+msg_only_the_seller_can_undo	Csak az eladó vonhatja vissza ezt az eladást
+msg_not_allowed_to_refund	Nem téríthet vissza
+msg_refund_reason_required	A visszatérítés oka szükséges
+msg_sale_not_found_or_not_2	Az eladás nem található, vagy nem téríthető vissza
+msg_only_the_owner_can_forget	Csak a Tulajdonos felejthet el párosított eszközt
+msg_only_the_owner_can_change_3	Csak a Tulajdonos módosíthatja a párosítási kódot
+msg_the_two_pins_do_not	A két PIN-kód nem egyezik
+msg_emergency_pin_must_be_4	A vészhelyzeti PIN-kód 4–12 számjegyből álljon
+msg_choose_a_pin_that_is	Olyan PIN-kódot válasszon, amely senkinek sem feloldó PIN-kódja (az Önét is beleértve)
+msg_choose_a_pin_that_is_2	Olyan PIN-kódot válasszon, amely senkinek sem bejelentkezési jelszava
+msg_emergency_server_login_needs_a	A vészhelyzeti szerverbelépéshez felhasználónév vagy e-mail-cím kell
+msg_the_two_passwords_do_not	A két jelszó nem egyezik
+msg_emergency_server_password_must_be	A vészhelyzeti szerverjelszó legalább 6 karakter legyen
+msg_choose_a_password_that_is	Olyan jelszót válasszon, amely senkinek sem bejelentkezési jelszava
+msg_choose_a_password_that_is_2	Olyan jelszót válasszon, amely senkinek sem feloldó PIN-kódja
+msg_choose_a_username_that_is	Olyan felhasználónevet válasszon, amely egyetlen munkatárs belépési neve sem
+msg_choose_a_username_that_is_2	Olyan felhasználónevet válasszon, amely nem a szokásos felhős e-mail-címe
+msg_pick_staff_not_owner_for	Ehhez a feloldási módhoz Személyzet szerepet válasszon, ne Tulajdonost
+msg_owner_admin_or_manager_pin	A jóváhagyáshoz Tulajdonos, Admin vagy Menedzser PIN-kód szükséges
+msg_that_pin_is_not_an	Ez a PIN-kód nem Tulajdonos, Admin vagy Menedzser PIN-kódja
+msg_could_not_allocate_a_free	Nem sikerült szabad felhasználónevet kiosztani
+msg_staff_name_required	A munkatárs neve szükséges
+msg_username_required	Felhasználónév szükséges
+msg_username_is_already_used_pick	A(z) „{login_id}” felhasználónév már foglalt — válasszon másikat
+msg_not_allowed_to_manage_team	Nem kezelheti a csapatot
+msg_cannot_create_or_assign_owner	Így nem hozható létre és nem rendelhető hozzá Tulajdonos
+msg_cannot_give_a_job_above	Nem adhat a sajátjánál magasabb munkakört
+msg_cannot_grant_screens_you_do	Nem adhat olyan képernyőket, amelyekhez Önnek sincs hozzáférése
+msg_cannot_grant_rights_you_do	Nem adhat olyan jogokat, amelyekkel Ön sem rendelkezik
+msg_cannot_change_owner_this_way	A Tulajdonos így nem módosítható
+msg_only_the_owner_can_change_4	Csak a Tulajdonos módosíthat valakit, aki az Ön munkaköre felett áll
+msg_staff_not_found	A munkatárs nem található
+msg_cannot_change_owner_permissions_this	A Tulajdonos jogosultságai így nem módosíthatók
+msg_staff_not_found_or_is	A munkatárs nem található, vagy ő a Tulajdonos
+msg_cannot_change_owner_login_this	A Tulajdonos bejelentkezése így nem módosítható
+msg_password_must_be_at_least	A jelszó legalább 4 karakter legyen
+msg_only_the_user_can_change	Csak a felhasználó módosíthatja a saját jelszavát
+msg_only_you_can_change_your	Csak Ön módosíthatja a saját PIN-kódját
+msg_only_they_can_change_their	Csak ő maga módosíthatja a saját PIN-kódját
+msg_cannot_deactivate_yourself	Saját magát nem kapcsolhatja ki
+msg_table_is_already_in_use	Az asztal már foglalt
+msg_table_is_not_running	Az asztal nincs használatban
+msg_this_table_has_an_open_2	Ennél az asztalnál nyitott számla van — előbb rögzítse a fizetést, utána felszabadul
+msg_not_allowed_for_kitchen	A konyha számára nem engedélyezett
+msg_ticket_already_finished	A jegy már elkészült
+msg_only_a_finished_ticket_can	Csak elkészült jegy hívható vissza
+msg_that_ticket_is_too_old	Ez a jegy túl régi a visszahíváshoz
+msg_cannot_recall_this_ticket	Ez a jegy nem hívható vissza
+msg_scheme_name_required	A program neve szükséges
+msg_party_name_required	A partner neve szükséges
+msg_has_a_debtor_advance_balance	{name} adós/előleg egyenleggel rendelkezik — törlés előtt rendezze vagy írja le
+msg_has_a_creditor_ap_balance	{name} hitelezői (AP) egyenleggel rendelkezik — törlés előtt fizesse ki vagy írja le
+msg_not_allowed_to_collect_credit	Nem szedhet be hitelt
+msg_use_cash_upi_rail_or	Használja ezeket: Készpénz, UPI/rail vagy kártya
+msg_only_owner_manager_can_write	Csak a Tulajdonos/Menedzser írhat le hitelt
+msg_nothing_to_write_off_balance	Nincs mit leírni — az egyenleg már rendezett
+msg_write_off_needs_a_reason	A leíráshoz ok szükséges
+msg_nothing_payable_for_this_party	Ennek a partnernek nincs fizetendő tartozás
+msg_only_owner_manager_can_write_2	Csak a Tulajdonos/Menedzser írhat le kötelezettségeket
+msg_nothing_to_write_off	Nincs mit leírni
+msg_only_the_owner_can_change_5	Csak a Tulajdonos módosíthatja, mely egységek jelennek meg a választókban
+msg_unknown_unit	Ismeretlen egység: '{code}'
+msg_unit_code_and_name_required	Az egység kódja és neve szükséges
+msg_is_a_currency_not_a	A(z) '{code}' pénznem, nem mértékegység — a pénzt soha nem váltjuk át úgy, mint a tömeget vagy a hosszt
+msg_need_two_different_unit_codes	Két különböző egységkód szükséges
+msg_conversion_factor_must_be_0	Az átváltási tényezőnek > 0-nak kell lennie
+msg_unit_does_not_exist_add	A(z) '{code}' egység nem létezik — előbb adja hozzá az egységet
+msg_is_a_standard_unit_its	A(z) '{from_code}' szabványos egység — átváltásai rögzítettek és automatikusak. Inkább a másik egységet határozza meg (pl. 1 zsák = 25 kg)
+msg_cannot_link_to_different_kinds	A(z) {from_code} ({a}) nem kapcsolható ehhez: {to_code} ({b}) — eltérő mértékfajták
+msg_that_would_make_a_loop	Ez hurkot hozna létre — a(z) '{to_code}' már visszavezet ide: '{from_code}'
+msg_cannot_convert_to_different_kinds	A(z) {from_code} ({from_family}) nem váltható át erre: {to_code} ({to_family}) — eltérő mértékfajták
+msg_converted_quantity_is_too_large	Az átváltott mennyiség túl nagy
+msg_could_not_write_the_backup	Nem sikerült a mentést ide írni: {path}: {e}
+msg_could_not_copy_the_backup	Nem sikerült a mentést ide másolni: {path}: {e}
+msg_no_backup_at	Nincs mentés itt: {path}
+msg_could_not_restore_the_books	A visszaállítás nem sikerült — a könyvek foglaltak voltak; próbálja újra
+msg_not_enough_stock_for_on_3	Nincs elég készlet ebből: {name} — készleten: {on_hand}, a módosításhoz kell: {qty}
+msg_is_damaged_pick_another_backup	A(z) {file} sérült ({check}) — válasszon másik mentést
+msg_is_another_app_s_backup	A(z) {file} egy másik alkalmazás mentése, nem ezeké a könyveké
+msg_was_made_by_a_newer	A(z) {file} egy újabb Khaynjo-val készült ({n}. séma); ez a változat legfeljebb a(z) {SCHEMA_VERSION}. sémát nyitja meg
+msg_bad_counter_draft	Hibás pulti piszkozat: {e}
+msg_no_open_counter_draft_with	Nincs nyitott pulti piszkozat ezzel az azonosítóval
+msg_nothing_to_park_add_items	Nincs mit félretenni — tegyen tételeket a kosárba
+msg_that_counter_draft_is_no	Ez a pulti piszkozat már nincs nyitva
+msg_waitlist_entry_not_found_or	A várólista-bejegyzés nem található, vagy már leültették
+msg_waitlist_entry_not_found	A várólista-bejegyzés nem található
+msg_only_unsent_lines_can_change	Csak az el nem küldött sorok konyhája módosítható
+msg_no_open_order_on_that	Ennél az asztalnál nincs nyitott rendelés
+msg_no_open_bill	Nincs nyitott számla
+msg_need_at_least_as_many	Az egyenlő felosztáshoz legalább annyi tétel kell, ahány vendég van
+msg_assign_seat_numbers_on_at	Előbb adjon ülésszámot legalább két tételcsoportnak
+msg_no_items_in_that_category	Ebben a kategóriában nincs tétel
+msg_price_cannot_be_negative	Az ár nem lehet negatív
+msg_give_a_percent_or_a	Adjon meg egy százalékot vagy egy fix összeget
+msg_top_up_must_be_positive	A feltöltésnek pozitívnak kell lennie
+msg_spend_must_be_positive	A költésnek pozitívnak kell lennie
+msg_wallet_has_only	A pénztárcában csak {amount} van
+msg_voucher_code_required	Utalványkód szükséges
+msg_voucher_amount_must_be_positive	Az utalvány összegének pozitívnak kell lennie
+msg_voucher_not_found	Az utalvány nem található
+msg_wrong_pin	Hibás PIN-kód
+msg_is_already_clocked_in	{name} már bejelentkezett a műszakba
+msg_is_not_clocked_in	{name} nincs bejelentkezve a műszakba
+msg_add_at_least_one_line	Adjon hozzá legalább egy sort
+msg_purchase_order_not_found	A beszerzési rendelés nem található
+msg_po_already_received_or_cancelled	A beszerzési rendelés már beérkezett vagy törölve lett
+msg_unknown_product	Ismeretlen termék: {pid}
+msg_no_lines_to_transfer	Nincs átadandó sor
+msg_bad_transfer_file	Hibás átadási fájl: {e}
+msg_bad_aggregator_file	Hibás aggregátorfájl: {e}
+msg_at_most_dishes_at_a	Egyszerre legfeljebb {GUEST_ORDER_MAX_ITEMS} étel
+msg_no_owner_on_books	A könyvekben nincs Tulajdonos
+msg_that_dish_is_not_on	Ez az étel nincs a vendégmenün — semmi sem került hozzáadásra
+msg_type_a_message_first	Előbb írjon üzenetet
+msg_channel_must_be_sms_or	A csatorna csak sms vagy whatsapp lehet
+msg_is_not_a_quantity	A(z) „{value}” nem mennyiség
+msg_must_be_more_than_0	A(z) „{value}” értéknek 0-nál nagyobbnak kell lennie
+msg_write_as_item_quantity_e	A(z) „{part}” részt Tétel=mennyiség alakban írja, pl. Rizs=0.2
+msg_reorder_level_can_t_be	Az újrarendelési szint nem lehet negatív
+msg_missing_kot_id	Hiányzik a KOT azonosító
+msg_unknown_kot	Ismeretlen KOT: {id}
+msg_use_numbers_like_1_to	Használjon számokat, pl. 1-től 20-ig
+msg_add_at_most_200_tables	Egyszerre legfeljebb 200 asztalt adjon hozzá
+msg_stock_move_missing_id	a stock.move azonosítója hiányzik
+msg_stock_ran_out_while_charging	A készlet elfogyott a(z) {product_id} terhelése közben
+msg_read	Olvasás: {path}: {e}
+msg_write	Írás: {path}: {e}
+msg_only_the_owner_can_export	Csak a Tulajdonos exportálhatja az üzletet sablonként
+msg_is_not_empty	A(z) {path} nem üres
+msg_scheme_names_an_item_that	A(z) {scheme} program olyan tételt említ, amely már nincs a menün
+msg_no_usable_template_json_in	Nincs használható template.json itt: {path}: {e}
+msg_tax_rate_must_be_between_2	{name} adókulcs: 0% és 100% között kell lennie
+msg_recipe_names_not_in_this	{dish}: a recept ezt említi: {item} — nincs ebben a sablonban
+msg_scheme_no_item_named	{scheme} program: nincs {name} nevű tétel
+msg_shop_logo	Üzlet logója: {e}
+msg_unknown_staff_role	Ismeretlen személyzeti szerep: '{role}'
+msg_unknown_kot_slip_in_shop	Ismeretlen kot_slip: '{other}' a shop_defaults.json fájlban
+msg_write_thumb	Bélyegkép írása: {e}
+msg_type_the_amount_first	Előbb írja be az összeget
+msg_only_one_way_can_be	Csak egy mód maradhat üresen (az kapja a maradékot)
+msg_each_way_needs_an_amount	Minden módhoz nullánál nagyobb összeg kell
+msg_the_other_ways_already_cover	A többi mód már fedezi az összeget — távolítsa el az üreset
+msg_the_ways_add_up_to	A módok összege {:.2}, nem {:.2}
 msg_no_table_named	Nincs „{name}” nevű asztal
 msg_cancelled_no_slip	{item} lemondva — a «Konyha» képernyőn látható; a KOT automatikus nyomtatása ki van kapcsolva, így nincs lemondási cédula
 msg_cancelled_slip	{item} lemondva — a konyha lemondási cédulát kap
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	a rendelés most «Számla» állapotban van; az újabb 
 msg_no_bill_printer	A számla nincs kinyomtatva — nincs beállítva számlanyomtató. Beállítások → Számla és KOT formátum → Számla → Nyomtatók a számlához
 dc_bills	{n} számla
 dc_one_bill	1 számla
+rp_today_by_close	Ma (napzárás szerint)
+rp_today_by_midnight	Ma (éjfélig)
+rp_outstanding_pack	Nyitott / tartozik–követel
+rp_debit_credit	Tartozik / követel (partnerkartonok)
+rp_party_aging	Partnerek nyitott tételei (korosítás)
+rp_whom_we_owe	Kinek tartozunk (szállítók)
+rp_party_net	Partnerek nettó pozíciója
+rp_balance_sheet_title	{venue} — mérleg (működési)
+rp_assets	Eszközök
+rp_liabilities	Kötelezettségek
+rp_recent_bank	Legutóbbi bank / pénztárkönyv
+rp_period_books	Időszaki könyvek {from} → {to}
+rp_dr_row	Tartozik {party} · {amount}
+rp_cr_row	Követel {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} nap · nem esedékes
+rp_aging_due	{party} · {amount} · {n} nap · esedékes
+rp_aging_overdue	{party} · {amount} · {n} nap · lejárt
+rp_aging_advance	{party} · {amount} · előleg
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} nap · nem esedékes
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} nap · esedékes
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} nap · lejárt
+rp_net_they_owe	{party} · vevő {ar} · szállító {ap} · nettó {net} (ők tartoznak nekünk)
+rp_net_we_owe	{party} · vevő {ar} · szállító {ap} · nettó {net} (mi tartozunk nekik)
+rp_net_squared	{party} · vevő {ar} · szállító {ap} · nettó {net} (rendezve)
+rp_as_of	{date} állapot
+rp_no_balances	Nincs egyenleg.
+rp_no_open_balances	Nincs nyitott egyenleg.
+rp_no_open_payables	Nincs nyitott tartozás.
+rp_no_ar_ap	Nincs vevő/szállító egyenleg.
+rp_no_bank_posts	Még nincs banki tétel.
+rp_move_till_to_bank	{day} Kassza → bank {amount}
+rp_move_bank_to_till	{day} Bank → kassza {amount}
+rp_move_bank_in	{day} Bank be {amount}
+rp_move_bank_out	{day} Bank ki {amount}
+rp_bills	Számlák
+rp_items_sold	Eladott tételek
+rp_revenue	Árbevétel
+rp_cogs	ELÁBÉ
+rp_gross	Bruttó (bevétel − ELÁBÉ)
+rp_net_after_expenses	Nettó (bruttó − költségek)
+rp_bank_balance_now	Banki egyenleg most
+rp_they_owe_us	Ők tartoznak nekünk (tartozik / vevők)
+rp_we_owe_them	Mi tartozunk nekik (követel / szállítók)
+rp_total_debit	Tartozik összesen (vevők)
+rp_total_credit	Követel összesen (szállítók)
+rp_age_0_7	0–7 nap
+rp_age_8_30	8–30 nap
+rp_age_31	31+ nap
+rp_advances_held	Kapott előlegek
+rp_total_we_owe	Összes tartozásunk
+rp_cash_in_hand	Készpénz (kassza)
+rp_debtors	Adósok (ők tartoznak nekünk)
+rp_total_assets	Eszközök összesen
+rp_creditors	Hitelezők (mi tartozunk nekik)
+rp_total_liabilities	Kötelezettségek összesen
+rp_net_position	Nettó pozíció (eszközök − kötelezettségek)

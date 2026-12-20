@@ -183,7 +183,6 @@ acct_signed_in_as	Bejelentkezve mint
 acct_status	Állapot
 acct_sign_in_methods	Bejelentkezési módok
 acct_cloud_username	Felhős felhasználónév
-acct_plan	Előfizetés
 acct_resend_verify	Megerősítő e-mail újraküldése
 acct_sign_out	Kijelentkezés
 acct_current_password	Jelenlegi jelszó
@@ -249,6 +248,21 @@ acct_pay_declined	A fizetést elutasították, vagy sikertelen volt
 acct_pay_failed_detail	{detail}. Az előfizetése nem változott.
 acct_checkout_closed	A fizetés bezárult — nem történt fizetés. Az előfizetése változatlan.
 acct_checkout_failed	A fizetés nem sikerült
+acct_err_cloud_unreachable	A felhőszolgáltatás nem érhető el. Ellenőrizze az internetkapcsolatot, és próbálja újra.
+acct_err_signed_out	A bejelentkezése lejárt. Jelentkezzen be újra, majd próbálja újra.
+acct_err_shop_not_linked	Ez a bolt még nincs a felhőhöz kapcsolva. Az alkalmazásban nyissa meg a Beállítások → Khaynjo-fiók menüt, jelentkezzen be ott, majd próbálja újra.
+acct_err_shop_other_account	Ez a bolt egy másik fiókhoz van kapcsolva. A fizetéshez jelentkezzen be azzal a fiókkal.
+acct_err_shop_missing	Ez az oldal nem tudja, melyik boltért kell fizetni. Válassza ki a boltot a Fiók oldal Saját boltjai részében, vagy nyomja meg a Felhőbolt gombot az alkalmazásban (Beállítások → Khaynjo-fiók).
+acct_err_offer_gone	Ez az ajánlat megváltozott. Töltse be újra az oldalt, és válasszon újra.
+acct_err_out_of_range	Ez a kvóta vagy sebesség nem vásárolható meg. Válasszon újra a Bolt oldalon.
+acct_err_payment_service	A fizetést nem sikerült elindítani. Próbálja újra néhány perc múlva.
+acct_shops_heading	Saját boltjai
+acct_shops_none	Ehhez a fiókhoz még nincs bolt kapcsolva. A Khaynjo alkalmazásban nyissa meg a Beállítások → Khaynjo-fiók menüt, és jelentkezzen be ott.
+acct_shop_unnamed	{id} bolt
+acct_shop_buy	Felhő vásárlása vagy megújítása
+acct_shop_grace	{plan} · lejárt: {date} · még rövid ideig szinkronizál — újítsa meg, hogy megtartsa
+acct_shop_retrieve_only	{plan} · lejárt: {date} · nem szinkronizál; a biztonsági mentés még rövid ideig visszaállítható
+acct_shop_ended	{plan} · lejárt: {date}
 acct_agent_heading	Kereskedelmi képviselő (nem kötelező)
 acct_agent_hint	Ha egy képviselő segített Önnek, adja meg az azonosítóját. Őt a Gotigin fizeti — az Ön számlája ettől nem lesz magasabb.
 acct_agent_id	Képviselői azonosító

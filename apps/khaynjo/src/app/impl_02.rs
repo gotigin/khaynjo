@@ -1090,7 +1090,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         ) = {
             let mut st = app_state().lock().unwrap();
             let session = match &st.session {
-                Some(s) => s.lock_label(),
+                Some(s) => s.lock_label_in(&st.locale.language),
                 None => locale::t(&st.locale.language, "locked_word"),
             };
             // Header second line: the business name the owner saved (none
@@ -1161,7 +1161,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             let staff_rows = st
                 .staff
                 .iter()
-                .map(|s| ReportRow::Line(s.lock_label()))
+                .map(|s| ReportRow::Line(s.lock_label_in(&st.locale.language)))
                 .collect::<Vec<_>>();
             let locale_line = st.locale_card_line();
             // Short state only; the button beside it opens Menu (the English-only
@@ -1199,7 +1199,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             let pin_visible = st.pin_visible;
             let pin_reveal_glyph = eye_glyph(pin_visible);
             let session_chip = match &st.session {
-                Some(s) => s.lock_label(),
+                Some(s) => s.lock_label_in(&st.locale.language),
                 None => locale::t(&st.locale.language, "locked_word"),
             };
             let has_staff = st.staff.iter().any(|s| !s.is_owner());
@@ -1248,12 +1248,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     .iter()
                     .filter(|s| !s.is_owner())
                     .find(|s| Some(&s.id) == st.lock_staff_id.as_ref())
-                    .map(|s| s.lock_label())
+                    .map(|s| s.lock_label_in(&st.locale.language))
                     .or_else(|| {
                         st.staff
                             .iter()
                             .find(|s| !s.is_owner())
-                            .map(|s| s.lock_label())
+                            .map(|s| s.lock_label_in(&st.locale.language))
                     })
                     .unwrap_or_else(|| {
                         locale::t(&st.locale.language, "no_staff_yet")
@@ -3061,7 +3061,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 let editing_owner = member.is_some_and(|s| s.is_owner());
                 let needs_pin = member.is_some_and(|s| !s.is_owner() && !s.has_pin());
                 let selected = member
-                    .map(|s| format!("{}: {}", st.t("editing_staff"), s.lock_label()))
+                    .map(|s| format!("{}: {}", st.t("editing_staff"), s.lock_label_in(&st.locale.language)))
                     .unwrap_or_else(|| " ".to_string());
                 let self_tip = !manage_team;
                 (

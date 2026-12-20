@@ -1447,6 +1447,545 @@ msg_table_order_changed	Bu masanın sifarişi dəyişib — yoxlayın, sonra «�
 msg_cloud_delete_pending	Bulud ehtiyat nüsxəsi hələ silinməyib ({why}). Silinənədək bulud sinxronizasiyası söndürülü qalır; Khaynjo cəhd etməyə davam edir.
 msg_cloud_sign_in_ended	Khaynjo buludundakı girişiniz başa çatıb, ona görə bu mağazanın ehtiyat nüsxəsi çıxarılmır. Yenidən daxil olun: Ayarlar → Khaynjo hesabı.
 msg_cloud_changes_held	{n} dəyişikliyin ehtiyat nüsxəsi çıxarıla bilmədi: Khaynjo buludu onları kənara qoydu. Onlar bu cihazda qalır; yeni dəyişikliklərin ehtiyat nüsxəsi həmişəki kimi çıxarılır.
+msg_cloud_no_plan	Bu mağazanın canlı bulud planı yoxdur — buluda heç nəyin ehtiyat nüsxəsi çıxarılmır. Kassa əvvəlki kimi işləyir.
+msg_cloud_plan_ended	Bu mağazanın bulud planı başa çatıb — buluda heç nəyin ehtiyat nüsxəsi çıxarılmır. Kassa əvvəlki kimi işləyir.
+msg_cloud_support_only	Bu mağazanın planı yalnız dəstəkdir — bulud ehtiyat nüsxəsi ona daxil deyil.
+msg_cloud_retrieve_only	Bu mağazanın bulud planı başa çatıb. Onun buluddakı nüsxəsini hələ də götürmək olar; yeni dəyişikliklərin ehtiyat nüsxəsi çıxarılmır.
+msg_cloud_caught_up	Buludla tam uyğunlaşdırılıb.
+msg_cloud_sync_in_progress	Sinxronizasiya gedir…
+msg_cloud_paused_after_wipe	Silinmədən sonra sinxronizasiya dayandırılıb — «Ehtiyat nüsxə» bölməsində «Bərpa et» və ya «Sıfırdan başla» seçin.
+msg_cloud_not_backed_up	{n} dəyişikliyin hələ ehtiyat nüsxəsi çıxarılmayıb.
+msg_cloud_waiting_to_apply	{n} bulud dəyişikliyi tətbiq olunmağı gözləyir.
+msg_cloud_unsent_and_waiting	{unsent} dəyişiklik yerli olaraq göndərilməyib, buluddan {n} dəyişiklik tətbiq olunmağı gözləyir.
+msg_cloud_sync_sent_received	Bulud sinxronizasiyası: göndərildi {n} · alındı {total} · {state}
+msg_cloud_plan_live_size	Canlı bulud · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Canlı bulud
+msg_cloud_plan_paid_until	Bu mağazanın bulud planı: {plan}, {date} tarixinədək ödənilib.
+msg_cloud_plan_open_ended	Bu mağazanın bulud planı: {plan}.
+msg_cloud_plan_in_grace	Bu mağazanın bulud planı {date} tarixində başa çatıb. Qısa müddət hələ ehtiyat nüsxə çıxarır; onu «Bulud mağazası» bölməsindən yeniləyin.
+msg_did_not_finish_a_page	«{name}» səhifəni bitirmədi
+msg_did_not_finish_the_job	«{name}» işi bitirmədi
+msg_did_not_start_a_page	«{name}» səhifəyə başlamadı
+msg_did_not_take_the_job	«{name}» işi qəbul etmədi
+msg_did_not_take_the_page	«{name}» səhifəni qəbul etmədi
+msg_took_none_of_the_job	«{printer}» işin heç bir hissəsini qəbul etmədi
+msg_amount_cannot_be_negative	Məbləğ mənfi ola bilməz
+msg_android_printmanager_refused_the_image	Android PrintManager şəkil çapını rədd etdi
+msg_android_printmanager_refused_the_job	Android PrintManager çap işini rədd etdi
+msg_android_has_no_system_printer	Android-də mətbəx biletləri üçün sistem printer drayverləri yoxdur — «Ayarlar → Printerlər» bölməsində şəbəkə ünvanından (host:9100) istifadə edin
+msg_android_print_service_is_only	Android çap xidməti yalnız Android-də var
+msg_app_template_is_not_offered	Tətbiq şablonu hazırda təklif olunmur
+msg_area_order_saved	Zonaların sırası saxlandı
+msg_at_most_custom_bill_lines	Ən çoxu {n} xüsusi hesab sətri
+msg_at_most_custom_kot_lines	Ən çoxu {n} xüsusi KOT sətri
+msg_backup_created	Ehtiyat nüsxə yaradıldı
+msg_bluetooth_address_must_be_six	Bluetooth ünvanı altı bayt olmalıdır ({s} alındı) — bt:AA:BB:CC:DD:EE:FF yazın
+msg_bluetooth_printing_is_not_supported	Bu sistemdə Bluetooth çapı dəstəklənmir
+msg_bluetooth_write_failed_for_pair	{mac} üçün Bluetooth yazısı alınmadı — printeri cütləşdirin, Android «Yaxınlıqdakı cihazlar» icazəsini soruşsa, icazə verin və yenidən çap edin
+msg_book_selected_add_opening_items	Kitab seçildi — aşağıda açılış məhsullarını / kreditini əlavə edin, sonra «Bitdi — kitabları aç»
+msg_booking_not_found	Rezerv tapılmadı
+msg_busy	Məşğuldur
+msg_cancelled	Ləğv edildi
+msg_cannot_change_owner_setup_this	«Sahib» ayarını bu yolla dəyişmək olmaz
+msg_category_set_to_add_or	Kateqoriya {category} təyin edildi — məhsulu ora yerləşdirmək üçün əlavə edin və ya saxlayın
+msg_checking_whatsapp	WhatsApp yoxlanılır…
+msg_could_not_read_that_backup	O ehtiyat nüsxəni oxumaq olmadı
+msg_could_not_read_that_photo	O şəkli oxumaq olmadı
+msg_could_not_read_the_category	Kateqoriya şəklini oxumaq olmadı: {e}
+msg_could_not_read_the_file	Faylı oxumaq olmadı: {e}
+msg_could_not_read_the_icon	İkonu oxumaq olmadı: {e}
+msg_could_not_read_the_photo	Şəkli oxumaq olmadı: {e}
+msg_could_not_read_the_picture	Təsviri oxumaq olmadı: {e}
+msg_could_not_remove_they_are	{removed_name} silinmədi — hələ də heyətdədir
+msg_could_not_start_the_copy	Kopyalamağa başlamaq olmadı
+msg_count_the_drawer_and_type	Kassa qutusunu sayın və nağd məbləği yazın
+msg_counted_cash_cannot_be_negative	Sayılmış nağd mənfi ola bilməz
+msg_creating_backup	Ehtiyat nüsxə yaradılır…
+msg_currency	Valyuta: {code}
+msg_customer_has_no_phone_number	Müştərinin telefon nömrəsi yoxdur
+msg_customer_has_not_consented_to	Müştəri WhatsApp mesajlarına razılıq verməyib
+msg_days_must_be_a_number	Günlər rəqəm olmalıdır (1–90)
+msg_decode_image	Şəkli açmaq: {e}
+msg_deleting_cloud_backup	Bulud ehtiyat nüsxəsi silinir…
+msg_device_gone	Cihaz yoxa çıxdı
+msg_diagnostics_level	Diaqnostika səviyyəsi: {level}
+msg_diagnostics_not_ready	Diaqnostika hazır deyil
+msg_downloaded_shelf_is_empty	Endirilənlər rəfi boşdur
+msg_encode_webp	WebP kodlamaq: {e}
+msg_enter_seconds_as_a_number	Saniyələri rəqəmlə yazın (3–60)
+msg_factor_must_be_a_number	Əmsal 0-dan böyük rəqəm olmalıdır
+msg_finish_owner_pin_setup_before	İşçi əlavə etməzdən əvvəl «Sahib» PIN ayarını bitirin
+msg_gateway_address_or_token_is	Şlüz ünvanı və ya token boşdur
+msg_guest_name_required	Qonağın adı lazımdır
+msg_guests_can_t_be_negative	Qonaq sayı mənfi ola bilməz
+msg_guests_must_be_a_whole	Qonaq sayı tam ədəd olmalıdır
+msg_icon_selected_tap_save_brand	İkon seçildi — «Brendi saxla» düyməsinə toxunun
+msg_importing_the_menu_template_on	Menyu şablonu mağaza cihazına idxal olunur…
+msg_items_must_be_a_number	Məhsul sayı rəqəm olmalıdır (1–100)
+msg_local_wipe_done_cloud_delete	Yerli silmə bitdi; buludda silmək üçün daxil olmuş sessiya lazımdır
+msg_login_saved_for	{who} üçün giriş saxlandı
+msg_making_backup_copy	Ehtiyat nüsxə hazırlanır…
+msg_menu_photos_ready	Menyu şəkilləri hazırdır ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json yoxdur
+msg_missing_product	Məhsul yoxdur
+msg_name_required	Ad lazımdır
+msg_new_pairing_code_devices_already	Yeni cütləşmə kodu {code} — artıq cütləşmiş cihazlar işləməyə davam edir
+msg_new_party_form_cleared	Yeni tərəf — forma təmizləndi
+msg_no_autostart_folder_on_this	Bu sistemdə avtomatik başlama qovluğu yoxdur
+msg_no_books_open	Açıq kitab yoxdur
+msg_no_branch_matches	«{branch}» ilə uyğun filial yoxdur
+msg_no_home_folder_on_this	Bu sistemdə ev qovluğu yoxdur
+msg_no_local_server_tests_use	Yerli server yoxdur (testlər öz kitablarından istifadə edir)
+msg_no_local_server_yet_choose	Hələ yerli server yoxdur — «Server» rejimini seçin
+msg_no_menu_item_named	«{name}» adlı menyu məhsulu yoxdur
+msg_no_store_path_to_save	Printerləri saxlamaq üçün anbar yolu yoxdur
+msg_no_such_uncleared_movement	Belə təsdiqlənməmiş hərəkət yoxdur
+msg_not_a_picker_row	Seçim sətri deyil
+msg_not_a_unit_row	Vahid sətri deyil
+msg_not_allowed	İcazə yoxdur
+msg_not_allowed_for_your_role	Rolunuz üçün icazə yoxdur
+msg_not_allowed_to_change_whatsapp	WhatsApp razılığını dəyişməyə icazəniz yoxdur
+msg_not_allowed_to_change_whatsapp_2	WhatsApp ayarlarını dəyişməyə icazəniz yoxdur
+msg_not_allowed_to_send_whatsapp	WhatsApp ilə hesab göndərməyə icazəniz yoxdur
+msg_not_allowed_to_test_whatsapp	WhatsApp-ı yoxlamağa icazəniz yoxdur
+msg_not_base64	base64 deyil
+msg_nothing_called_in_stock	Anbarda «{item}» adlı heç nə yoxdur
+msg_nothing_to_attach	Əlavə ediləcək heç nə yoxdur
+msg_os_document_needs_a_system	«ƏS sənədi» üçün sistem çap növbəsi lazımdır — bu birbaşa cihazdır. ESC/POS seçin və ya adlı növbədən istifadə edin.
+msg_only_owner_can_add_branches	Filialları yalnız «Sahib» əlavə edə bilər
+msg_only_owner_can_change_in	Tətbiqdaxili brendi yalnız «Sahib» dəyişə bilər
+msg_only_owner_can_export_a	Filial gününü yalnız «Sahib» ixrac edə bilər
+msg_only_owner_can_import_a	Filial gününü yalnız «Sahib» idxal edə bilər
+msg_only_owner_can_see_the	Cəmləməni yalnız «Sahib» görə bilər
+msg_only_owner_can_switch_branch	Filialı yalnız «Sahib» dəyişə bilər
+msg_opening_csv_picker	CSV seçimi açılır…
+msg_opening_cash_cannot_be_negative	Açılış nağdı mənfi ola bilməz
+msg_opening_cloud_shop	Bulud mağazası açılır…
+msg_opening_credit_for	{party} üçün açılış krediti
+msg_opening_file_picker	Fayl seçimi açılır…
+msg_opening_icon_picker	İkon seçimi açılır…
+msg_opening_image_picker	Şəkil seçimi açılır…
+msg_opening_logo_picker	Loqo seçimi açılır…
+msg_opening_photo_picker	Foto seçimi açılır…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Əvvəlcə bu əlavə kassanı mağaza cihazı ilə cütləşdirin
+msg_payment_qr_cleared	Ödəniş QR-ı silindi
+msg_photo_selected	Şəkil seçildi: {file}
+msg_pick_a_category_first	Əvvəlcə kateqoriya seçin
+msg_pick_a_party_first_parties	Əvvəlcə tərəf seçin («Tərəflər» bölməsi)
+msg_pick_a_public_template	Açıq şablon seçin
+msg_pick_a_staff_member_to	Kopyalamaq üçün işçi seçin — «Sahib» yox
+msg_pick_a_template	Şablon seçin
+msg_pick_who_to_edit_first	Əvvəlcə kimi redaktə edəcəyinizi seçin — sonra «Seçilmişi sil»
+msg_picker_cancelled	Seçim ləğv edildi
+msg_preset	Hazır ayar: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Miqdar tam ədəd olmalıdır
+msg_quantity_must_be_more_than	Miqdar sıfırdan çox olmalıdır
+msg_read_image	Şəkli oxumaq: {e}
+msg_receipt_copied_file_not_saved	Çek kopyalandı · fayl saxlanmadı ({e})
+msg_reorder_level_must_be_a	Yenidən sifariş səviyyəsi tam ədəd olmalıdır
+msg_restored_from_the_books_before	{backup} nüsxəsindən bərpa edildi — əvvəlki kitablar {saved} kimi saxlanıb
+msg_restoring_backup	Ehtiyat nüsxə bərpa olunur…
+msg_restoring_from_cloud	Buluddan bərpa olunur…
+msg_roll_up_ready	Cəmləmə hazırdır
+msg_select_an_entry_first	Əvvəlcə bir qeyd seçin
+msg_server_database_missing	Server verilənlər bazası yoxdur
+msg_server_not_found	Server tapılmadı
+msg_set_a_upi_id_vpa	«Ayarlar → Hesab formatı» bölməsində UPI ID (VPA) təyin edin
+msg_set_amount_must_be_a	Təyin olunan məbləğ rəqəm olmalıdır
+msg_set_up_owner_first_then	Əvvəlcə «Sahib»i qurun, sonra «Heyət» bölməsində işçi əlavə edin
+msg_sign_in_required	Daxil olmaq lazımdır
+msg_sign_in_to_cloud_to	Ehtiyat nüsxəni silmək üçün buluda daxil olun
+msg_sign_in_to_cloud_to_2	Bərpa etmək üçün buluda daxil olun
+msg_stamp_cleared	Möhür silindi
+msg_starting_with_this_computer_is	Bu kompüterlə başlamaq burada mümkün deyil
+msg_station_not_found	Stansiya tapılmadı
+msg_storage_error	Saxlama xətası: {e}
+msg_that_booking_is_no_longer	O rezerv artıq açıq deyil
+msg_this_bill_has_no_customer	Bu hesabda müştəri yoxdur — telefonu və razılığı olan tərəf seçin
+msg_this_install_already_has_a	Bu quraşdırmada artıq mağaza serveri var — «Ayarlar → Ehtiyat nüsxə → Ehtiyat nüsxəni bərpa et» istifadə edin.
+msg_type_a_new_pin_a	Yeni PIN, yeni parol və ya hər ikisini yazın
+msg_type_an_area_name_e	Zona adını yazın (məs. AC)
+msg_type_like_buy_2_thali	Belə yazın: 2 Thali al, 1 Chaas hədiyyə
+msg_type_the_branch_name_to	Keçmək istədiyiniz filialın adını yazın
+msg_type_the_uncleared_from_the	Siyahıdan təsdiqlənməmiş № yazın
+msg_usb_printer_not_found_plug	USB printer {vid}:{pid} tapılmadı — onu qoşun (OTG/host) və ya host:9100 istifadə edin
+msg_usb_printer_not_found_plug_2	USB printer {vid}:{pid} tapılmadı — onu qoşun və ya host:9100 istifadə edin
+msg_usb_printing_is_not_supported	Bu sistemdə USB çapı dəstəklənmir
+msg_usb_write_failed_for_usb	usb:{key} üçün USB yazısı alınmadı — OTG ilə qoşun və USB icazəsi verin
+msg_usb_has_no_cups_queue	USB {vid}:{pid} üçün CUPS növbəsi yoxdur — printeri Sistem Ayarları → Printerlər bölməsində əlavə edin və ya host:9100 istifadə edin
+msg_unknown_booking_status	Naməlum rezerv statusu
+msg_unknown_picker_row	Naməlum seçim sətri
+msg_unlock_as_owner_to_change	Brendi dəyişmək üçün «Sahib» kimi kilidi açın
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud Serverdə qurulmayıb
+msg_whatsapp_key_file_is_damaged	WhatsApp açar faylı zədələnib — «Əlaqəni kəs» və yenidən qoşulun
+msg_whatsapp_outcome_unknown_after_upload	Yükləmədən sonra WhatsApp nəticəsi naməlumdur — təkrar cəhddən əvvəl göndərilənlər qutusunu yoxlayın ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp nəticəsi naməlumdur — təkrar cəhddən əvvəl göndərilənlər qutusunu yoxlayın ({m})
+msg_windows_does_not_know_the	Windows «{name}» printerini tanımır
+msg_write_webp	WebP yazmaq: {e}
+msg_you_cannot_change_your_own	Öz ekranlarınızı və ya hüquqlarınızı dəyişə bilməzsiniz — «Sahib»dən soruşun
+msg_a_slip_could_not_be	slip çəkilə və ya göndərilə bilmədi (daxili xəta) — yenidən çap edin
+msg_bad_bluetooth_address	yanlış Bluetooth ünvanı {mac}
+msg_bad_usb_id	yanlış USB id
+msg_bad_usb_id_use_usb	yanlış USB id {raw} — usb:VID:PID yazın
+msg_cannot_open_bluetooth_socket_is	Bluetooth soketi açılmır — BlueZ quraşdırılıb və Bluetooth açıqdır?
+msg_cannot_open_usb_printer_windows	USB printer {vid}:{pid} açılmır (Windows error {code})
+msg_cannot_open_for_windows_error	{what} üçün {port} açılmır (Windows error {code}) — yanılıdır və əl çatandadır?
+msg_cannot_open	{port} açılmır: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth printer {mac} ilə əlaqə yoxdur ({err}) — əvvəlcə onu sistem ayarlarında cütləşdirin
+msg_content_targets_exist_on_android	content:// hədəfləri yalnız Android-də var
+msg_content_write_failed	content:// yazısı alınmadı
+msg_decrypt_failed_reconnect_whatsapp_credential	şifrəni açmaq alınmadı — WhatsApp məlumatlarını yenidən qoşun
+msg_encrypt_failed	şifrələmə alınmadı
+msg_full_patch_missing_books	tam yamada kitablar yoxdur
+msg_held_job_could_not_be	saxlanılan iş {job} silinmədi (Windows error {code}); oxunan: {read}
+msg_last_session_mode_must_be	son sessiya rejimi server və ya client olmalıdır
+msg_lp_did_not_start	lp başlamadı ({e})
+msg_lpstat_did_not_start	lpstat başlamadı ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key yoxdur
+msg_no_bluetooth_com_port_for	{mac} üçün Bluetooth COM portu yoxdur — printeri cütləşdirin və serial portu aktiv edin
+msg_no_bluetooth_serial_device_for	{mac} üçün Bluetooth serial cihazı yoxdur — printeri Sistem Ayarlarında cütləşdirin
+msg_no_printing_system_cups_add	çap sistemi (CUPS) yoxdur — mətbəx printerini «Ayarlar → Printerlər» bölməsində host:9100 kimi əlavə edin
+msg_pick_a_real_printer	həqiqi printer seçin
+msg_pick_the_kitchen_printer_by	mətbəx printerini adla seçin və ya «Ayarlar → Printerlər» bölməsində şəbəkə ünvanından (host:9100) istifadə edin
+msg_print_worker_failed_to_start	çap prosesi başlamadı ({e})
+msg_print_worker_stopped_restart_the	çap prosesi dayandı — tətbiqi yenidən başladın, sonra yenidən cəhd edin
+msg_printing_is_not_supported_on	bu sistemdə çap dəstəklənmir
+msg_secret_blob_too_short	gizli blok çox qısadır
+msg_the_driver_of_did_not	«{name}» drayveri ayarlarını vermədi
+msg_the_driver_of_did_not_2	«{name}» drayveri açılmadı
+msg_the_driver_of_does_not	«{name}» drayveri hansı kağıza ayarlandığını demir
+msg_the_driver_of_does_not_2	{queue} drayveri hansı kağıza ayarlandığını demir
+msg_the_driver_of_lists_no	{queue} drayverində kağız ölçüləri yoxdur
+msg_the_job_could_not_be	iş saxlanıla bilmədi (Windows error {code})
+msg_the_job_s_size_could	işin ölçüsü oxuna bilmədi (Windows error {code})
+msg_the_paper_is_chosen_in	kağız sistemin çap pəncərəsində seçilir
+msg_the_paper_sizes_of_could	{queue} kağız ölçüləri oxuna bilmədi ({e})
+msg_the_slip_could_not_be	slip çəkilə bilmədi
+msg_the_spooled_job_could_not	növbədəki iş oxuna bilmədi (Windows error {code}); ölçü {size}
+msg_thermal_bytes_need_network_bluetooth	termal baytlar üçün Şəbəkə, Bluetooth, USB və ya adlı növbə lazımdır — Android çapı «ƏS sənədi» üçündür
+msg_this_computer_has_no_default	bu kompüterdə defolt printer yoxdur
+msg_this_computer_has_no_printing	bu kompüterdə çap sistemi (CUPS) yoxdur — əvəzində slip açıldı
+msg_ws_closed	ws bağlandı
+msg_ws_handshake_closed	ws əlaqə qurulması bağlandı
+msg_ws_handshake_too_large	ws əlaqə qurulması çox böyükdür
+msg_ws_send_failed	ws göndərişi alınmadı
+msg_ws_silent	ws səssizdir
+msg_ws_upgrade_refused	ws yüksəldilməsi rədd edildi: {why}
+msg_is_not_a_printer_address	{addr} printer ünvanı deyil
+msg_for_kitchen_tickets_prefer_a	{detail} — mətbəx biletləri üçün «Ayarlar → Printerlər» bölməsində şəbəkə ünvanı (host:9100) daha yaxşıdır
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} üçün CUPS raw növbəsi lazımdır və ya host:9100 istifadə edin
+msg_set_your_price_then_add	{name} — qiymətinizi təyin edin, sonra «Məhsul əlavə et»
+msg_did_not_take_the_whole	{what} bütün bileti qəbul etmədi
+msg_empty_file	Boş fayl
+msg_unknown_guest_list	Naməlum qonaq siyahısı «{other}»
+msg_party_not_found	Tərəf tapılmadı
+msg_unknown_menu_template	Naməlum menyu şablonu «{template_id}»
+msg_csv_must_be_utf_8	CSV UTF-8 mətni olmalıdır
+msg_unknown_bank_movement	Naməlum bank əməliyyatı
+msg_branch_not_found	Filial tapılmadı
+msg_only_owner_or_admin_can	Tarixçəni yalnız «Sahib» və ya «Admin» silə bilər
+msg_that_item_is_no_longer	Bu məhsul artıq «Məhsullar» bölməsində yoxdur
+msg_private_code_must_be_digits	Şəxsi kod {PRIVATE_CODE_LEN} rəqəm olmalıdır
+msg_private_code_must_be_digits_2	Şəxsi kod yalnız rəqəmlərdən ibarət olmalıdır
+msg_unsupported_catalogue_index_schema_want	Kataloq indeksinin {n} sxemi dəstəklənmir (gözlənilən {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Kataloq manifestinin {n} sxemi dəstəklənmir (gözlənilən {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Kataloq manifestində id yoxdur
+msg_catalogue_manifest_missing_title	Kataloq manifestində başlıq yoxdur
+msg_template_id_required	Şablon id-si tələb olunur
+msg_unsafe_catalogue_path	Təhlükəli kataloq yolu «{rel}»
+msg_download_state	yükləmə vəziyyəti: {e}
+msg_checksum_mismatch	Yoxlama cəmi uyğun gəlmir: {rel}
+msg_unsupported_items_index_schema_want	Məhsul indeksinin {n} sxemi dəstəklənmir (gözlənilən {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Rəf paketləri yalnız ictimaidir
+msg_stub_template	boş şablon: {e}
+msg_catalogue_manifest_missing_template	Kataloq manifestində şablon yoxdur
+msg_template_checksum_mismatch	Şablonun yoxlama cəmi uyğun gəlmir
+msg_no_template_json_in	{path} daxilində template.json yoxdur
+msg_currency_scale_overflow	Valyuta miqyası həddi aşdı
+msg_amount_overflow	Məbləğ həddi aşdı
+msg_money_overflow	Pul məbləği həddi aşdı
+msg_bad_modifier_price_for	«{name}» üçün əlavənin qiyməti yanlışdır
+msg_modifier_price_cannot_be_negative	Əlavənin qiyməti mənfi ola bilməz
+msg_option_group_needs_a_name	Seçim qrupunun adı olmalıdır (məs. Size*: Small=199 və ya Toppings+3: …)
+msg_bad_max_after_in_use	«{raw}» daxilində + işarəsindən sonrakı maksimum yanlışdır — Toppings+3: yazın
+msg_add_on_max_is_at	Əlavələrin maksimumu ən çox 20-dir
+msg_bad_schedule_price_in	«{part}» daxilində cədvəl qiyməti yanlışdır
+msg_schedule_price_cannot_be_negative	Cədvəl qiyməti mənfi ola bilməz
+msg_schedule_window_needs_a_time	Cədvəl pəncərəsi üçün vaxt aralığı lazımdır
+msg_schedule_needs_hh_mm_hh	«{part}» daxilində cədvəl üçün HH:MM-HH:MM lazımdır
+msg_time_range_needs_hh_mm	Vaxt aralığı üçün HH:MM-HH:MM lazımdır, alındı «{s}»
+msg_bad_time_want_hh_mm	Yanlış vaxt «{s}» (gözlənilən HH:MM)
+msg_bad_day	Yanlış gün «{a}»
+msg_not_a_branch_snapshot	Filial snapşotu deyil: {e}
+msg_not_a_plain_http_s	sadə http(s) ünvanı deyil
+msg_a_development_build_talks_only	inkişaf versiyası yalnız bu maşınla və ya LAN ilə əlaqə saxlayır, {host} ilə yox
+msg_a_release_build_talks_to	buraxılış versiyası istehsal serveri ilə yalnız https üzərindən əlaqə saxlayır
+msg_a_release_build_never_talks	buraxılış versiyası heç vaxt yerli və ya LAN ünvanı ilə əlaqə saxlamır ({host})
+msg_type_a_range_like_d1	D1-D20 kimi aralıq yazın
+msg_quantity_required	Miqdar tələb olunur
+msg_quantity_must_be_a_number	Miqdar rəqəm olmalıdır
+msg_amount_required	Məbləğ tələb olunur
+msg_invalid_amount	Yanlış məbləğ
+msg_too_many_decimal_places	Onluq rəqəmlər çox çoxdur
+msg_invalid_percent	Yanlış faiz
+msg_percent_must_be_between_0	Faiz 0 ilə 100 arasında olmalıdır
+msg_this_template_is_for_not	Bu şablon {app} üçündür, Khaynjo üçün deyil
+msg_this_template_needs_a_newer	Bu şablon üçün daha yeni Khaynjo lazımdır — əvvəlcə tətbiqi yeniləyin
+msg_windows_did_not_allow_it	Windows buna icazə vermədi (administrator sorğusu rədd edildi)
+msg_the_firewall_rule_was_not	Firewall qaydası əlavə edilmədi — bu kompüterin administrator hesabını idarə edən şəxsdən soruşun
+msg_no_admin_prompt_on_this	Bu kompüterdə administrator sorğusu yoxdur (pkexec: {e}) — onun firewall-unda TCP {DEFAULT_PORT} və UDP {DISCOVERY_PORT} portlarını açın
+msg_the_firewall_still_blocks_tcp	Firewall hələ də TCP {DEFAULT_PORT} portunu bloklayır — onu firewall ayarlarında açın
+msg_could_not_free_port_for	Bu mağaza üçün {DEFAULT_PORT} portunu boşaltmaq mümkün olmadı — tətbiqi yenidən başladın
+msg_shop_lan_is_starting_tap	Mağazanın LAN şəbəkəsi işə düşür — «Əlavə kassalara icazə ver» düyməsinə yenidən toxunun
+msg_port_is_busy_close_the	{DEFAULT_PORT} portu məşğuldur — bu kompüterdəki digər mağaza tətbiqini bağlayın, sonra «Əlavə kassalara icazə ver» düyməsinə yenidən toxunun ({e})
+msg_every_sent_dish_is_skipped	Göndərilmiş hər yemək keçilir — yenidən çap ediləcəklərdə «Çapda» düyməsinə toxunun
+msg_missing_kot_id_send_a	KOT id-si yoxdur — əvvəlcə KOT göndərin, sonra yenidən çap edin
+msg_kot_has_no_dishes_to	KOT {kot_no} üçün çap ediləcək yemək yoxdur
+msg_not_allowed_to_reprint_kitchen	Mətbəx üçün yenidən çapa icazə yoxdur: {name}
+msg_no_cancelled_dishes_on_this	Bu sifarişdə ləğv edilmiş yemək yoxdur
+msg_not_allowed_to_print_kitchen	Mətbəx üçün çapa icazə yoxdur: {name}
+msg_connection_closed_before_the_request	sorğu tamamlanmadan əlaqə bağlandı
+msg_customer_not_found_pick_an	Müştəri tapılmadı — mövcud tərəfi seçin
+msg_customer_required	Müştəri tələb olunur
+msg_bad_pay_method	yanlış ödəniş üsulu
+msg_table_not_found_2	masa tapılmadı
+msg_needs_a_customer	{what} üçün müştəri lazımdır
+msg_multi_tender_sale_must_use	Bir neçə üsulla ödənilən satış bölünmüş ödəniş üsulundan istifadə etməlidir
+msg_amount_does_not_fit_in	{value} məbləği 64-bit tam ədədə sığmır (həddi aşma)
+msg_expected_a_whole_number_got	Tam ədəd gözlənilirdi, alındı {value}
+msg_could_not_build_bill_image	hesabın şəklini yaratmaq mümkün olmadı
+msg_these_books_were_written_by	Bu kitablar daha yeni Khaynjo tərəfindən yazılıb (sxem {from}). Onları açmaq üçün həmin versiyanı quraşdırın — bu versiya yalnız {SCHEMA_VERSION} və daha köhnə sxemləri açır. Fayllarınız dəyişdirilmədi.
+msg_could_not_check_the_books	Kitabları yoxlamaq mümkün olmadı: {e}
+msg_these_books_are_damaged_restore	Bu kitablar zədələnib ({check}). Ayarlar → Ehtiyat nüsxə bölməsindən ehtiyat nüsxəni bərpa edin (və ya sağlam .sqlite3 faylını backups qovluğuna kopyalayın). Fayl yenilənmədi.
+msg_owner_pin_is_already_set	Sahibin PIN-i artıq təyin edilib
+msg_pin_must_be_4_12	PIN 4–12 rəqəm olmalıdır
+msg_owner_account_missing	Sahibin hesabı yoxdur
+msg_no_pin_reset_is_pending	Gözləmədə olan PIN sıfırlaması yoxdur
+msg_choose_a_pin_other_than	0000-dan fərqli PIN seçin
+msg_pairing_code_missing	qoşulma kodu yoxdur
+msg_server_address_required	Server ünvanı tələb olunur
+msg_server_id_missing	server id-si yoxdur
+msg_opening_credit_is_only_during	İlkin kredit yalnız quraşdırma zamanı daxil edilir
+msg_only_the_owner_can_seed	İlkin krediti yalnız «Sahib» daxil edə bilər
+msg_opening_balance_must_be_0	İlkin balans > 0 olmalıdır
+msg_table_name_required	Masanın adı tələb olunur
+msg_a_table_named_already_exists	{name} adlı masa artıq mövcuddur
+msg_this_table_has_an_open	Bu masanın açıq sifarişi var — əvvəlcə hesab kəsin, köçürün və ya masanı boşaldın
+msg_product_not_found	Məhsul tapılmadı
+msg_no_printer_for_that_place	Bu yer üçün printer yoxdur — mağaza cihazında birini təyin edin
+msg_kitchen_no_station_does_not	Mətbəx (stansiyasız) çap etmir
+msg_enter_at_least_one_payment	Ən azı bir ödəniş məbləği daxil edin
+msg_do_not_nest_mixed_pay	Qarışıq ödənişin içində qarışıq ödəniş olmaz
+msg_use_cash_upi_card_and	Nağd, UPI, Kart və/və ya Kredit istifadə edin
+msg_each_tender_can_appear_only	Hər ödəniş üsulu yalnız bir dəfə ola bilər
+msg_pick_a_customer_for_the	«Kredit» hissəsi üçün müştəri seçin
+msg_payment_parts_must_equal_bill	Ödəniş hissələri ({sum}) hesaba ({charged}) bərabər olmalıdır
+msg_a_0_bill_needs_one	₹0 hesab üçün ₹0 məbləğində bir ödəniş üsulu lazımdır
+msg_each_payment_amount_must_be	Hər ödəniş məbləği > 0 olmalıdır
+msg_expense_must_be_0	Xərc > 0 olmalıdır
+msg_not_allowed_to_log_expenses	Xərcləri qeyd etməyə icazə yoxdur
+msg_say_how_the_expense_was	Xərcin necə ödənildiyini göstərin
+msg_payment_parts_must_equal_the	Ödəniş hissələri ({sum}) xərcə ({amount_paise}) bərabər olmalıdır
+msg_each_part_must_be_0	Hər hissə > 0 olmalı və nağd, bank, UPI/rail və ya kartla ödənilməlidir
+msg_amount_must_be_0	Məbləğ > 0 olmalıdır
+msg_not_allowed_to_post_bank	Bank əməliyyatlarını qeyd etməyə icazə yoxdur
+msg_bank_movement_not_found	Bank əməliyyatı tapılmadı
+msg_unknown_language	Naməlum dil
+msg_unknown_country_code	Naməlum ölkə kodu «{code}»
+msg_tax_rate_name_required	Vergi dərəcəsinin adı tələb olunur
+msg_tax_rate_must_be_between	Vergi dərəcəsi 0% ilə 100% arasında olmalıdır
+msg_tax_rate_not_found	Vergi dərəcəsi tapılmadı
+msg_no_tax_rate_named_type	«{typed}» adlı vergi dərəcəsi yoxdur — ad və ya faiz yazın
+msg_tax_must_be_between_0	Vergi % 0 ilə 100 arasında olmalıdır
+msg_only_the_owner_can_change	Əlavə kassaları yalnız «Sahib» dəyişə bilər
+msg_only_the_owner_can_change_2	Sıfır dəyərli satışları yalnız «Sahib» dəyişə bilər
+msg_period_must_be_1_90	Müddət 1–90 gün olmalıdır
+msg_show_between_1_and_100	1 ilə 100 arasında məhsul göstərin
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png və ya webp istifadə edin (WebP kimi saxlanılır)
+msg_business_name_required	Biznesin adı tələb olunur
+msg_active_branch_missing	Aktiv filial yoxdur
+msg_branch_name_required	Filialın adı tələb olunur
+msg_branch_name_already_used	Filialın adı artıq istifadə olunub
+msg_category_not_found	Kateqoriya tapılmadı
+msg_category_name_required	Kateqoriyanın adı tələb olunur
+msg_station_name_required	Stansiyanın adı tələb olunur
+msg_a_kitchen_station_named_already	{name} adlı mətbəx stansiyası artıq mövcuddur
+msg_station_required	Stansiya tələb olunur
+msg_stock_change_must_not_be	Stok dəyişikliyi sıfır olmamalıdır
+msg_not_enough_stock_for_on	{item} üçün kifayət qədər stok yoxdur: əldə {on_hand}
+msg_purchase_needs_at_least_one	Alış üçün ən azı bir məhsul lazımdır
+msg_on_account_purchase_needs_a	Nisyə alış üçün təchizatçı tərəf lazımdır
+msg_supplier_party_not_found	Təchizatçı tərəf tapılmadı
+msg_purchase_quantity_must_be_0	Alış miqdarı > 0 olmalıdır
+msg_unit_cost_cannot_be_negative	Vahid dəyəri mənfi ola bilməz
+msg_product_not_found_2	Məhsul tapılmadı: {product_id}
+msg_type_delete_cloud_to_wipe	Bulud ehtiyat nüsxəsini də silmək üçün DELETE CLOUD yazın
+msg_snapshot_has_no_branch_id	Snapşotda filial id-si yoxdur
+msg_that_snapshot_is_from_this	Bu snapşot bu cihazın öz filialındandır
+msg_type_the_variants_e_g	Variantları yazın, məs. Half=120, Full=200
+msg_note_text_required	Qeydin mətni tələb olunur
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png və ya webp istifadə edin
+msg_use_pdf_or_txt	pdf və ya txt istifadə edin
+msg_unknown_attachment_entity	Naməlum qoşma obyekti
+msg_no_file_on_this_attachment	Bu qoşmada fayl yoxdur
+msg_credit_limit_exceeded_outstanding_limit	Kredit limiti aşıldı: borc {owed} / limit {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} üçün kifayət qədər stok yoxdur: əldə {on_hand}, hesabda {qty}
+msg_voucher_balance_changed_clear_redeem	Vauçer balansı dəyişdi — istifadəni təmizləyib yenidən cəhd edin
+msg_split_parts_must_equal_bill	Bölünmüş hissələr ({sum}) hesaba ({total_paise}) bərabər olmalıdır
+msg_amend_reason_required	Düzəlişin səbəbi tələb olunur
+msg_only_completed_sales_can_be	Yalnız tamamlanmış satışlara düzəliş etmək olar
+msg_sale_not_found_or_not	Satış tapılmadı və ya ona düzəliş etmək olmaz
+msg_not_allowed_to_void	Etibarsız etməyə icazə yoxdur
+msg_void_reason_required	Etibarsız etmənin səbəbi tələb olunur
+msg_sale_not_found_or_already	Satış tapılmadı və ya artıq etibarsız edilib
+msg_not_allowed_to_undo	Geri qaytarmağa icazə yoxdur
+msg_sale_already_voided	Satış artıq etibarsız edilib
+msg_too_late_to_undo_void	Geri qaytarmaq üçün gecdir — əvəzində satışı «Günün kitabı» bölməsindən etibarsız edin
+msg_only_the_seller_can_undo	Bu satışı yalnız satıcı geri qaytara bilər
+msg_not_allowed_to_refund	Pulu qaytarmağa icazə yoxdur
+msg_refund_reason_required	Qaytarmanın səbəbi tələb olunur
+msg_sale_not_found_or_not_2	Satış tapılmadı və ya pulu qaytarıla bilməz
+msg_only_the_owner_can_forget	Qoşulmuş cihazı yalnız «Sahib» unuda bilər
+msg_only_the_owner_can_change_3	Qoşulma kodunu yalnız «Sahib» dəyişə bilər
+msg_the_two_pins_do_not	İki PIN uyğun gəlmir
+msg_emergency_pin_must_be_4	Təcili PIN 4–12 rəqəm olmalıdır
+msg_choose_a_pin_that_is	Heç kimin kilid açma PIN-i olmayan PIN seçin (sizinki də daxil olmaqla)
+msg_choose_a_pin_that_is_2	Heç kimin giriş parolu olmayan PIN seçin
+msg_emergency_server_login_needs_a	Təcili server girişi üçün istifadəçi adı və ya e-poçt lazımdır
+msg_the_two_passwords_do_not	İki parol uyğun gəlmir
+msg_emergency_server_password_must_be	Təcili server parolu ən azı 6 simvol olmalıdır
+msg_choose_a_password_that_is	Heç kimin giriş parolu olmayan parol seçin
+msg_choose_a_password_that_is_2	Heç kimin kilid açma PIN-i olmayan parol seçin
+msg_choose_a_username_that_is	Heç bir işçinin girişi olmayan istifadəçi adı seçin
+msg_choose_a_username_that_is_2	Adi bulud e-poçtunuz olmayan istifadəçi adı seçin
+msg_pick_staff_not_owner_for	Bu kilid açma yolu üçün «Sahib» yox, «Heyət» seçin
+msg_owner_admin_or_manager_pin	Bunu təsdiqləmək üçün «Sahib», «Admin» və ya «Menecer» PIN-i lazımdır
+msg_that_pin_is_not_an	Bu PIN «Sahib», «Admin» və ya «Menecer» PIN-i deyil
+msg_could_not_allocate_a_free	Boş istifadəçi adı ayırmaq mümkün olmadı
+msg_staff_name_required	İşçinin adı tələb olunur
+msg_username_required	İstifadəçi adı tələb olunur
+msg_username_is_already_used_pick	«{login_id}» istifadəçi adı artıq istifadə olunur — başqasını seçin
+msg_not_allowed_to_manage_team	Heyəti idarə etməyə icazə yoxdur
+msg_cannot_create_or_assign_owner	«Sahib» bu yolla yaradıla və ya təyin edilə bilməz
+msg_cannot_give_a_job_above	Özünüzünkündən yüksək vəzifə vermək olmaz
+msg_cannot_grant_screens_you_do	Özünüzdə olmayan ekranları vermək olmaz
+msg_cannot_grant_rights_you_do	Özünüzdə olmayan hüquqları vermək olmaz
+msg_cannot_change_owner_this_way	«Sahib» bu yolla dəyişdirilə bilməz
+msg_only_the_owner_can_change_4	Vəzifəsi sizinkindən yüksək olan şəxsi yalnız «Sahib» dəyişə bilər
+msg_staff_not_found	İşçi tapılmadı
+msg_cannot_change_owner_permissions_this	«Sahib» icazələri bu yolla dəyişdirilə bilməz
+msg_staff_not_found_or_is	İşçi tapılmadı və ya o, «Sahib»dir
+msg_cannot_change_owner_login_this	«Sahib» girişi bu yolla dəyişdirilə bilməz
+msg_password_must_be_at_least	Parol ən azı 4 simvol olmalıdır
+msg_only_the_user_can_change	Öz parolunu yalnız istifadəçinin özü dəyişə bilər
+msg_only_you_can_change_your	Öz PIN-inizi yalnız siz dəyişə bilərsiniz
+msg_only_they_can_change_their	Öz PIN-lərini yalnız özləri dəyişə bilərlər
+msg_cannot_deactivate_yourself	Özünüzü deaktiv edə bilməzsiniz
+msg_table_is_already_in_use	Masa artıq istifadədədir
+msg_table_is_not_running	Masa açıq deyil
+msg_this_table_has_an_open_2	Bu masanın açıq hesabı var — əvvəlcə ödənişi qeyd edin, sonra masa boşalacaq
+msg_not_allowed_for_kitchen	Mətbəx üçün icazə yoxdur
+msg_ticket_already_finished	Bilet artıq tamamlanıb
+msg_only_a_finished_ticket_can	Yalnız tamamlanmış bileti geri çağırmaq olar
+msg_that_ticket_is_too_old	Bu bilet geri çağırmaq üçün çox köhnədir
+msg_cannot_recall_this_ticket	Bu bileti geri çağırmaq olmur
+msg_scheme_name_required	Proqramın adı tələb olunur
+msg_party_name_required	Tərəfin adı tələb olunur
+msg_has_a_debtor_advance_balance	{name} üçün debitor/avans balansı var — silməzdən əvvəl hesablaşın və ya silin
+msg_has_a_creditor_ap_balance	{name} üçün kreditor (AP) balansı var — silməzdən əvvəl ödəyin və ya silin
+msg_not_allowed_to_collect_credit	Kredit yığmağa icazə yoxdur
+msg_use_cash_upi_rail_or	Nağd, UPI/rail və ya Kart istifadə edin
+msg_only_owner_manager_can_write	Krediti yalnız «Sahib»/«Menecer» silə bilər
+msg_nothing_to_write_off_balance	Silinəcək heç nə yoxdur — balans artıq sıfırdır
+msg_write_off_needs_a_reason	Silinmə üçün səbəb lazımdır
+msg_nothing_payable_for_this_party	Bu tərəfə ödəniləcək heç nə yoxdur
+msg_only_owner_manager_can_write_2	Ödəniləcək borcları yalnız «Sahib»/«Menecer» silə bilər
+msg_nothing_to_write_off	Silinəcək heç nə yoxdur
+msg_only_the_owner_can_change_5	Seçicilərdə hansı vahidlərin görünəcəyini yalnız «Sahib» dəyişə bilər
+msg_unknown_unit	Naməlum vahid «{code}»
+msg_unit_code_and_name_required	Vahidin kodu və adı tələb olunur
+msg_is_a_currency_not_a	«{code}» valyutadır, ölçü vahidi deyil — pul heç vaxt çəki və ya uzunluq kimi çevrilmir
+msg_need_two_different_unit_codes	İki fərqli vahid kodu lazımdır
+msg_conversion_factor_must_be_0	Çevirmə əmsalı > 0 olmalıdır
+msg_unit_does_not_exist_add	«{code}» vahidi mövcud deyil — əvvəlcə vahidi əlavə edin
+msg_is_a_standard_unit_its	«{from_code}» standart vahiddir — onun çevrilmələri sabit və avtomatikdir. Əvəzində digər vahidi təyin edin (məs. 1 kisə = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) vahidini {to_code} ({b}) ilə əlaqələndirmək olmaz — fərqli ölçü növləri
+msg_that_would_make_a_loop	Bu dövrə yaradardı — «{to_code}» artıq «{from_code}» vahidinə qayıdır
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) vahidini {to_code} ({to_family}) vahidinə çevirmək olmaz — fərqli ölçü növləri
+msg_converted_quantity_is_too_large	Çevrilmiş miqdar çox böyükdür
+msg_could_not_write_the_backup	Ehtiyat nüsxəni {path} yoluna yazmaq mümkün olmadı: {e}
+msg_could_not_copy_the_backup	Ehtiyat nüsxəni {path} yoluna kopyalamaq mümkün olmadı: {e}
+msg_no_backup_at	{path} yolunda ehtiyat nüsxə yoxdur
+msg_could_not_restore_the_books	Bərpa mümkün olmadı — kitablar məşğul idi; yenidən cəhd edin
+msg_not_enough_stock_for_on_3	{name} üçün kifayət qədər stok yoxdur: əldə {on_hand}, düzəliş üçün {qty} lazımdır
+msg_is_damaged_pick_another_backup	{file} zədələnib ({check}) — başqa ehtiyat nüsxə seçin
+msg_is_another_app_s_backup	{file} başqa tətbiqin ehtiyat nüsxəsidir, bu kitabların deyil
+msg_was_made_by_a_newer	{file} daha yeni Khaynjo ilə yaradılıb (sxem {n}); bu versiya {SCHEMA_VERSION} sxeminə qədər açır
+msg_bad_counter_draft	Yanlış kassa qaralaması: {e}
+msg_no_open_counter_draft_with	Bu id ilə açıq kassa qaralaması yoxdur
+msg_nothing_to_park_add_items	Saxlamaq üçün heç nə yoxdur — səbətə məhsul əlavə edin
+msg_that_counter_draft_is_no	Bu kassa qaralaması artıq açıq deyil
+msg_waitlist_entry_not_found_or	Gözləmə siyahısı qeydi tapılmadı və ya artıq oturdulub
+msg_waitlist_entry_not_found	Gözləmə siyahısı qeydi tapılmadı
+msg_only_unsent_lines_can_change	Mətbəxi yalnız göndərilməmiş sətirlər üçün dəyişmək olar
+msg_no_open_order_on_that	Bu masada açıq sifariş yoxdur
+msg_no_open_bill	Açıq hesab yoxdur
+msg_need_at_least_as_many	Bərabər bölmək üçün ən azı qonaq sayı qədər məhsul lazımdır
+msg_assign_seat_numbers_on_at	Əvvəlcə ən azı iki məhsul qrupuna yer nömrələri təyin edin
+msg_no_items_in_that_category	Bu kateqoriyada məhsul yoxdur
+msg_price_cannot_be_negative	Qiymət mənfi ola bilməz
+msg_give_a_percent_or_a	Faiz və ya sabit məbləğ göstərin
+msg_top_up_must_be_positive	Artırma müsbət olmalıdır
+msg_spend_must_be_positive	Xərc müsbət olmalıdır
+msg_wallet_has_only	Pul kisəsində cəmi {amount} var
+msg_voucher_code_required	Vauçer kodu tələb olunur
+msg_voucher_amount_must_be_positive	Vauçer məbləği müsbət olmalıdır
+msg_voucher_not_found	Vauçer tapılmadı
+msg_wrong_pin	Yanlış PIN
+msg_is_already_clocked_in	{name} artıq işə giriş edib
+msg_is_not_clocked_in	{name} işə giriş etməyib
+msg_add_at_least_one_line	Ən azı bir sətir əlavə edin
+msg_purchase_order_not_found	Alış sifarişi tapılmadı
+msg_po_already_received_or_cancelled	Alış sifarişi artıq qəbul edilib və ya ləğv olunub
+msg_unknown_product	Naməlum məhsul {pid}
+msg_no_lines_to_transfer	Köçürüləcək sətir yoxdur
+msg_bad_transfer_file	Yanlış köçürmə faylı: {e}
+msg_bad_aggregator_file	Yanlış aqreqator faylı: {e}
+msg_at_most_dishes_at_a	Bir dəfəyə ən çox {GUEST_ORDER_MAX_ITEMS} yemək
+msg_no_owner_on_books	Kitablarda sahib yoxdur
+msg_that_dish_is_not_on	Bu yemək qonaq menyusunda yoxdur — heç nə əlavə edilmədi
+msg_type_a_message_first	Əvvəlcə mesaj yazın
+msg_channel_must_be_sms_or	Kanal sms və ya whatsapp olmalıdır
+msg_is_not_a_quantity	«{value}» miqdar deyil
+msg_must_be_more_than_0	«{value}» 0-dan çox olmalıdır
+msg_write_as_item_quantity_e	«{part}» dəyərini Məhsul=miqdar kimi yazın, məs. Rice=0.2
+msg_reorder_level_can_t_be	Yenidən sifariş səviyyəsi mənfi ola bilməz
+msg_missing_kot_id	KOT id-si yoxdur
+msg_unknown_kot	Naməlum KOT: {id}
+msg_use_numbers_like_1_to	1-dən 20-yə kimi rəqəmlər istifadə edin
+msg_add_at_most_200_tables	Bir dəfəyə ən çox 200 masa əlavə edin
+msg_stock_move_missing_id	stock.move üçün id yoxdur
+msg_stock_ran_out_while_charging	{product_id} hesablanarkən stok bitdi
+msg_read	Oxu {path}: {e}
+msg_write	Yaz {path}: {e}
+msg_only_the_owner_can_export	Mağazanı şablon kimi yalnız «Sahib» ixrac edə bilər
+msg_is_not_empty	{path} boş deyil
+msg_scheme_names_an_item_that	{scheme} proqramı artıq menyuda olmayan məhsulu göstərir
+msg_no_usable_template_json_in	{path} daxilində istifadəyə yararlı template.json yoxdur: {e}
+msg_tax_rate_must_be_between_2	Vergi dərəcəsi {name}: 0% ilə 100% arasında olmalıdır
+msg_recipe_names_not_in_this	{dish}: resept {item} göstərir — bu şablonda yoxdur
+msg_scheme_no_item_named	{scheme} proqramı: {name} adlı məhsul yoxdur
+msg_shop_logo	Mağaza loqosu: {e}
+msg_unknown_staff_role	Naməlum işçi rolu «{role}»
+msg_unknown_kot_slip_in_shop	shop_defaults.json daxilində naməlum kot_slip «{other}»
+msg_write_thumb	Miniatür yazılması: {e}
+msg_type_the_amount_first	Əvvəlcə məbləği yazın
+msg_only_one_way_can_be	Yalnız bir üsul boş qala bilər (qalanını o götürür)
+msg_each_way_needs_an_amount	Hər üsul üçün sıfırdan böyük məbləğ lazımdır
+msg_the_other_ways_already_cover	Digər üsullar artıq məbləği örtür — boş olanı silin
+msg_the_ways_add_up_to	Üsulların cəmi {:.2} edir, {:.2} yox
 msg_no_table_named	«{name}» adlı masa yoxdur
 msg_cancelled_no_slip	{item} ləğv edildi — Mətbəx ekranında; KOT avto-çapı bağlıdır, ona görə ləğv slipi yoxdur
 msg_cancelled_slip	{item} ləğv edildi — mətbəx ləğv slipi alır
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	sifariş artıq «Hesab» vəziyyətindədir; yenidən �
 msg_no_bill_printer	Hesab çap edilmədi — hesab printeri yoxdur. Ayarlar → Hesab və KOT formatı → Hesab → Hesabın printerləri
 dc_bills	{n} hesab
 dc_one_bill	1 hesab
+rp_today_by_close	Bu gün (günün bağlanışına görə)
+rp_today_by_midnight	Bu gün (gecə yarısına qədər)
+rp_outstanding_pack	Qalıq borclar / debet–kredit
+rp_debit_credit	Debet / kredit (tərəf kitabları)
+rp_party_aging	Tərəf borcları (müddətə görə)
+rp_whom_we_owe	Kimə borcluyuq (AP)
+rp_party_net	Tərəfin xalis mövqeyi
+rp_balance_sheet_title	{venue} — balans hesabatı (əməliyyat)
+rp_assets	Aktivlər
+rp_liabilities	Öhdəliklər
+rp_recent_bank	Son bank / kassa kitabı
+rp_period_books	Dövr kitabları {from} → {to}
+rp_dr_row	Dt {party} · {amount}
+rp_cr_row	Kt {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} gün · cari
+rp_aging_due	{party} · {amount} · {n} gün · ödəniləsi
+rp_aging_overdue	{party} · {amount} · {n} gün · gecikmiş
+rp_aging_advance	{party} · {amount} · avans
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} gün · cari
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} gün · ödəniləsi
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} gün · gecikmiş
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · xalis {net} (onlar bizə borcludur)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · xalis {net} (biz onlara borcluyuq)
+rp_net_squared	{party} · AR {ar} · AP {ap} · xalis {net} (hesablaşılıb)
+rp_as_of	{date} tarixinə
+rp_no_balances	Qalıq yoxdur.
+rp_no_open_balances	Açıq qalıq yoxdur.
+rp_no_open_payables	Açıq kreditor borcu yoxdur.
+rp_no_ar_ap	AR/AP qalığı yoxdur.
+rp_no_bank_posts	Hələ bank yazılışı yoxdur.
+rp_move_till_to_bank	{day} Kassa → bank {amount}
+rp_move_bank_to_till	{day} Bank → kassa {amount}
+rp_move_bank_in	{day} Banka giriş {amount}
+rp_move_bank_out	{day} Bankdan çıxış {amount}
+rp_bills	Hesablar
+rp_items_sold	Satılan mallar
+rp_revenue	Gəlir
+rp_cogs	Satışın maya dəyəri
+rp_gross	Ümumi (gəlir − maya dəyəri)
+rp_net_after_expenses	Xalis (ümumi − xərclər)
+rp_bank_balance_now	Hazırkı bank qalığı
+rp_they_owe_us	Onlar bizə borcludur (debet / AR)
+rp_we_owe_them	Biz onlara borcluyuq (kredit / AP)
+rp_total_debit	Cəmi debet (AR)
+rp_total_credit	Cəmi kredit (AP)
+rp_age_0_7	0–7 gün
+rp_age_8_30	8–30 gün
+rp_age_31	31+ gün
+rp_advances_held	Saxlanılan avanslar
+rp_total_we_owe	Cəmi borcumuz
+rp_cash_in_hand	Əldə nağd (kassa)
+rp_debtors	Debitorlar (onlar bizə borcludur)
+rp_total_assets	Cəmi aktivlər
+rp_creditors	Kreditorlar (biz onlara borcluyuq)
+rp_total_liabilities	Cəmi öhdəliklər
+rp_net_position	Xalis mövqe (aktivlər − öhdəliklər)

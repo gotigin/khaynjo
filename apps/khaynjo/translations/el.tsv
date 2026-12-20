@@ -1447,6 +1447,545 @@ msg_table_order_changed	Η παραγγελία αυτού του τραπεζι
 msg_cloud_delete_pending	Το αντίγραφο ασφαλείας στο cloud δεν έχει διαγραφεί ακόμη ({why}). Ο συγχρονισμός στο cloud μένει κλειστός μέχρι να διαγραφεί· το Khaynjo συνεχίζει να προσπαθεί.
 msg_cloud_sign_in_ended	Η σύνδεσή σας στο cloud του Khaynjo τερματίστηκε, οπότε αυτό το κατάστημα δεν κρατά αντίγραφα ασφαλείας. Συνδεθείτε ξανά στις Ρυθμίσεις → Λογαριασμός Khaynjo.
 msg_cloud_changes_held	Δεν ήταν δυνατό να γίνει αντίγραφο ασφαλείας για αλλαγές: {n}. Το cloud του Khaynjo τις άφησε στην άκρη. Μένουν σε αυτή τη συσκευή· για τις νεότερες αλλαγές γίνεται αντίγραφο ασφαλείας κανονικά.
+msg_cloud_no_plan	Αυτό το κατάστημα δεν έχει πρόγραμμα ζωντανού cloud — δεν γίνεται αντίγραφο ασφαλείας στο cloud. Το ταμείο λειτουργεί όπως πριν.
+msg_cloud_plan_ended	Το πρόγραμμα cloud αυτού του καταστήματος έληξε — δεν γίνεται αντίγραφο ασφαλείας στο cloud. Το ταμείο λειτουργεί όπως πριν.
+msg_cloud_support_only	Το πρόγραμμα αυτού του καταστήματος είναι μόνο υποστήριξη — δεν περιλαμβάνει αντίγραφο ασφαλείας στο cloud.
+msg_cloud_retrieve_only	Το πρόγραμμα cloud αυτού του καταστήματος έληξε. Το αντίγραφό του στο cloud μπορεί ακόμη να ανακτηθεί· για τις νέες αλλαγές δεν γίνεται αντίγραφο ασφαλείας.
+msg_cloud_caught_up	Ενημερωμένο με το cloud.
+msg_cloud_sync_in_progress	Συγχρονισμός σε εξέλιξη…
+msg_cloud_paused_after_wipe	Ο συγχρονισμός διακόπηκε μετά τη διαγραφή — «Επαναφορά» ή «Ξεκίνα από την αρχή» στο «Αντίγραφο ασφαλείας».
+msg_cloud_not_backed_up	Αλλαγές χωρίς αντίγραφο ασφαλείας ακόμη: {n}.
+msg_cloud_waiting_to_apply	Αλλαγές από το cloud σε αναμονή εφαρμογής: {n}.
+msg_cloud_unsent_and_waiting	Μη απεσταλμένες τοπικά: {unsent}, σε αναμονή εφαρμογής από το cloud: {n}.
+msg_cloud_sync_sent_received	Συγχρονισμός cloud: στάλθηκαν {n} · ελήφθησαν {total} · {state}
+msg_cloud_plan_live_size	Ζωντανό cloud · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Ζωντανό cloud
+msg_cloud_plan_paid_until	Πρόγραμμα cloud αυτού του καταστήματος: {plan}, πληρωμένο έως {date}.
+msg_cloud_plan_open_ended	Πρόγραμμα cloud αυτού του καταστήματος: {plan}.
+msg_cloud_plan_in_grace	Το πρόγραμμα cloud αυτού του καταστήματος έληξε στις {date}. Συνεχίζει να κρατά αντίγραφα ασφαλείας για λίγο ακόμη· ανανεώστε το από το «Κατάστημα cloud».
+msg_did_not_finish_a_page	Ο «{name}» δεν ολοκλήρωσε μια σελίδα
+msg_did_not_finish_the_job	Ο «{name}» δεν ολοκλήρωσε την εργασία
+msg_did_not_start_a_page	Ο «{name}» δεν ξεκίνησε σελίδα
+msg_did_not_take_the_job	Ο «{name}» δεν δέχτηκε την εργασία
+msg_did_not_take_the_page	Ο «{name}» δεν δέχτηκε τη σελίδα
+msg_took_none_of_the_job	Ο «{printer}» δεν δέχτηκε τίποτα από την εργασία
+msg_amount_cannot_be_negative	Το ποσό δεν μπορεί να είναι αρνητικό
+msg_android_printmanager_refused_the_image	Το Android PrintManager αρνήθηκε την εργασία εικόνας
+msg_android_printmanager_refused_the_job	Το Android PrintManager αρνήθηκε την εργασία
+msg_android_has_no_system_printer	Το Android δεν έχει οδηγούς εκτυπωτή συστήματος για δελτία κουζίνας — χρησιμοποιήστε διεύθυνση δικτύου (host:9100) στις Ρυθμίσεις → Εκτυπωτές
+msg_android_print_service_is_only	Η υπηρεσία εκτύπωσης Android υπάρχει μόνο σε Android
+msg_app_template_is_not_offered	Το πρότυπο εφαρμογής δεν προσφέρεται τώρα
+msg_area_order_saved	Η σειρά των χώρων αποθηκεύτηκε
+msg_at_most_custom_bill_lines	Το πολύ {n} προσαρμοσμένες γραμμές λογαριασμού
+msg_at_most_custom_kot_lines	Το πολύ {n} προσαρμοσμένες γραμμές KOT
+msg_backup_created	Το αντίγραφο ασφαλείας δημιουργήθηκε
+msg_bluetooth_address_must_be_six	Η διεύθυνση Bluetooth πρέπει να έχει έξι byte (δόθηκε {s}) — χρησιμοποιήστε bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Η εκτύπωση μέσω Bluetooth δεν υποστηρίζεται σε αυτό το σύστημα
+msg_bluetooth_write_failed_for_pair	Η εγγραφή Bluetooth απέτυχε για {mac} — κάντε σύζευξη του εκτυπωτή και, αν το Android ζητήσει άδεια για «Συσκευές σε κοντινή απόσταση», επιτρέψτε την και τυπώστε ξανά
+msg_book_selected_add_opening_items	Επιλέχθηκε βιβλίο — προσθέστε παρακάτω τα αρχικά είδη / πιστώσεις και μετά «Έτοιμο — άνοιγμα βιβλίων»
+msg_booking_not_found	Η κράτηση δεν βρέθηκε
+msg_busy	Απασχολημένο
+msg_cancelled	Ακυρώθηκε
+msg_cannot_change_owner_setup_this	Η ρύθμιση του Ιδιοκτήτη δεν αλλάζει με αυτόν τον τρόπο
+msg_category_set_to_add_or	Η κατηγορία ορίστηκε σε {category} — προσθέστε ή αποθηκεύστε το είδος για να μπει εκεί
+msg_checking_whatsapp	Έλεγχος WhatsApp…
+msg_could_not_read_that_backup	Δεν ήταν δυνατή η ανάγνωση αυτού του αντιγράφου ασφαλείας
+msg_could_not_read_that_photo	Δεν ήταν δυνατή η ανάγνωση αυτής της φωτογραφίας
+msg_could_not_read_the_category	Δεν ήταν δυνατή η ανάγνωση της φωτογραφίας κατηγορίας: {e}
+msg_could_not_read_the_file	Δεν ήταν δυνατή η ανάγνωση του αρχείου: {e}
+msg_could_not_read_the_icon	Δεν ήταν δυνατή η ανάγνωση του εικονιδίου: {e}
+msg_could_not_read_the_photo	Δεν ήταν δυνατή η ανάγνωση της φωτογραφίας: {e}
+msg_could_not_read_the_picture	Δεν ήταν δυνατή η ανάγνωση της εικόνας: {e}
+msg_could_not_remove_they_are	Δεν ήταν δυνατή η αφαίρεση του/της {removed_name} — είναι ακόμη στην ομάδα
+msg_could_not_start_the_copy	Δεν ήταν δυνατή η έναρξη της αντιγραφής
+msg_count_the_drawer_and_type	Μετρήστε το συρτάρι και γράψτε τα μετρητά
+msg_counted_cash_cannot_be_negative	Τα μετρημένα μετρητά δεν μπορούν να είναι αρνητικά
+msg_creating_backup	Δημιουργία αντιγράφου ασφαλείας…
+msg_currency	Νόμισμα: {code}
+msg_customer_has_no_phone_number	Ο πελάτης δεν έχει αριθμό τηλεφώνου
+msg_customer_has_not_consented_to	Ο πελάτης δεν έχει συναινέσει σε μηνύματα WhatsApp
+msg_days_must_be_a_number	Οι ημέρες πρέπει να είναι αριθμός (1–90)
+msg_decode_image	Αποκωδικοποίηση εικόνας: {e}
+msg_deleting_cloud_backup	Διαγραφή αντιγράφου ασφαλείας στο cloud…
+msg_device_gone	Η συσκευή χάθηκε
+msg_diagnostics_level	Επίπεδο διαγνωστικών: {level}
+msg_diagnostics_not_ready	Τα διαγνωστικά δεν είναι έτοιμα
+msg_downloaded_shelf_is_empty	Το ράφι λήψεων είναι άδειο
+msg_encode_webp	Κωδικοποίηση WebP: {e}
+msg_enter_seconds_as_a_number	Γράψτε τα δευτερόλεπτα ως αριθμό (3–60)
+msg_factor_must_be_a_number	Ο συντελεστής πρέπει να είναι αριθμός > 0
+msg_finish_owner_pin_setup_before	Ολοκληρώστε τη ρύθμιση PIN του Ιδιοκτήτη πριν προσθέσετε προσωπικό
+msg_gateway_address_or_token_is	Η διεύθυνση ή το token της πύλης είναι κενά
+msg_guest_name_required	Απαιτείται όνομα επισκέπτη
+msg_guests_can_t_be_negative	Οι επισκέπτες δεν μπορούν να είναι αρνητικοί
+msg_guests_must_be_a_whole	Οι επισκέπτες πρέπει να είναι ακέραιος αριθμός
+msg_icon_selected_tap_save_brand	Επιλέχθηκε εικονίδιο — πατήστε «Αποθήκευση επωνυμίας»
+msg_importing_the_menu_template_on	Εισαγωγή του προτύπου μενού στη συσκευή του καταστήματος…
+msg_items_must_be_a_number	Τα είδη πρέπει να είναι αριθμός (1–100)
+msg_local_wipe_done_cloud_delete	Η τοπική διαγραφή έγινε, η διαγραφή στο cloud χρειάζεται συνδεδεμένη συνεδρία
+msg_login_saved_for	Τα στοιχεία σύνδεσης αποθηκεύτηκαν για {who}
+msg_making_backup_copy	Δημιουργία αντιγράφου…
+msg_menu_photos_ready	Οι φωτογραφίες μενού είναι έτοιμες ({n})
+msg_missing_backups_import_branch_snapshot	Λείπει το backups/import_branch_snapshot.json
+msg_missing_product	Λείπει το προϊόν
+msg_name_required	Απαιτείται όνομα
+msg_new_pairing_code_devices_already	Νέος κωδικός σύζευξης {code} — οι συσκευές που έχουν ήδη συζευχθεί συνεχίζουν να λειτουργούν
+msg_new_party_form_cleared	Νέος συναλλασσόμενος — η φόρμα καθαρίστηκε
+msg_no_autostart_folder_on_this	Δεν υπάρχει φάκελος αυτόματης εκκίνησης σε αυτό το σύστημα
+msg_no_books_open	Δεν υπάρχουν ανοιχτά βιβλία
+msg_no_branch_matches	Κανένα υποκατάστημα δεν ταιριάζει με «{branch}»
+msg_no_home_folder_on_this	Δεν υπάρχει αρχικός φάκελος σε αυτό το σύστημα
+msg_no_local_server_tests_use	Δεν υπάρχει τοπικός Server (οι δοκιμές χρησιμοποιούν δικά τους βιβλία)
+msg_no_local_server_yet_choose	Δεν υπάρχει ακόμη τοπικός Server — επιλέξτε Λειτουργία Server
+msg_no_menu_item_named	Δεν υπάρχει είδος μενού με όνομα «{name}»
+msg_no_store_path_to_save	Δεν υπάρχει διαδρομή αποθήκευσης για τους εκτυπωτές
+msg_no_such_uncleared_movement	Δεν υπάρχει τέτοια μη εκκαθαρισμένη κίνηση
+msg_not_a_picker_row	Δεν είναι γραμμή επιλογής
+msg_not_a_unit_row	Δεν είναι γραμμή μονάδας
+msg_not_allowed	Δεν επιτρέπεται
+msg_not_allowed_for_your_role	Δεν επιτρέπεται για τον ρόλο σας
+msg_not_allowed_to_change_whatsapp	Δεν επιτρέπεται η αλλαγή της συναίνεσης WhatsApp
+msg_not_allowed_to_change_whatsapp_2	Δεν επιτρέπεται η αλλαγή των ρυθμίσεων WhatsApp
+msg_not_allowed_to_send_whatsapp	Δεν επιτρέπεται η αποστολή λογαριασμών μέσω WhatsApp
+msg_not_allowed_to_test_whatsapp	Δεν επιτρέπεται η δοκιμή του WhatsApp
+msg_not_base64	Δεν είναι base64
+msg_nothing_called_in_stock	Δεν υπάρχει «{item}» στο απόθεμα
+msg_nothing_to_attach	Τίποτα για επισύναψη
+msg_os_document_needs_a_system	Το «Έγγραφο OS» χρειάζεται ουρά εκτύπωσης συστήματος — αυτή είναι άμεση συσκευή. Επιλέξτε ESC/POS ή χρησιμοποιήστε ονομασμένη ουρά.
+msg_only_owner_can_add_branches	Μόνο ο Ιδιοκτήτης μπορεί να προσθέσει υποκαταστήματα
+msg_only_owner_can_change_in	Μόνο ο Ιδιοκτήτης μπορεί να αλλάξει την επωνυμία μέσα στην εφαρμογή
+msg_only_owner_can_export_a	Μόνο ο Ιδιοκτήτης μπορεί να εξαγάγει ημέρα υποκαταστήματος
+msg_only_owner_can_import_a	Μόνο ο Ιδιοκτήτης μπορεί να εισαγάγει ημέρα υποκαταστήματος
+msg_only_owner_can_see_the	Μόνο ο Ιδιοκτήτης μπορεί να δει τη Σύνοψη
+msg_only_owner_can_switch_branch	Μόνο ο Ιδιοκτήτης μπορεί να αλλάξει υποκατάστημα
+msg_opening_csv_picker	Άνοιγμα επιλογής CSV…
+msg_opening_cash_cannot_be_negative	Τα αρχικά μετρητά δεν μπορούν να είναι αρνητικά
+msg_opening_cloud_shop	Άνοιγμα καταστήματος cloud…
+msg_opening_credit_for	Αρχική πίστωση για {party}
+msg_opening_file_picker	Άνοιγμα επιλογής αρχείου…
+msg_opening_icon_picker	Άνοιγμα επιλογής εικονιδίου…
+msg_opening_image_picker	Άνοιγμα επιλογής εικόνας…
+msg_opening_logo_picker	Άνοιγμα επιλογής λογότυπου…
+msg_opening_photo_picker	Άνοιγμα επιλογής φωτογραφίας…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Κάντε πρώτα σύζευξη αυτού του επιπλέον ταμείου με τη συσκευή του καταστήματος
+msg_payment_qr_cleared	Το QR πληρωμής καθαρίστηκε
+msg_photo_selected	Επιλέχθηκε φωτογραφία: {file}
+msg_pick_a_category_first	Επιλέξτε πρώτα κατηγορία
+msg_pick_a_party_first_parties	Επιλέξτε πρώτα συναλλασσόμενο (καρτέλα «Συναλλασσόμενοι»)
+msg_pick_a_public_template	Επιλέξτε δημόσιο πρότυπο
+msg_pick_a_staff_member_to	Επιλέξτε μέλος του προσωπικού για αντιγραφή — όχι τον Ιδιοκτήτη
+msg_pick_a_template	Επιλέξτε πρότυπο
+msg_pick_who_to_edit_first	Επιλέξτε πρώτα ποιον θα επεξεργαστείτε — μετά «Αφαίρεση επιλεγμένου»
+msg_picker_cancelled	Η επιλογή ακυρώθηκε
+msg_preset	Προεπιλογή: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Η ποσότητα πρέπει να είναι ακέραιος αριθμός
+msg_quantity_must_be_more_than	Η ποσότητα πρέπει να είναι μεγαλύτερη από μηδέν
+msg_read_image	Ανάγνωση εικόνας: {e}
+msg_receipt_copied_file_not_saved	Η απόδειξη αντιγράφηκε · το αρχείο δεν αποθηκεύτηκε ({e})
+msg_reorder_level_must_be_a	Το όριο αναπαραγγελίας πρέπει να είναι ακέραιος αριθμός
+msg_restored_from_the_books_before	Έγινε επαναφορά από {backup} — τα προηγούμενα βιβλία αποθηκεύτηκαν ως {saved}
+msg_restoring_backup	Επαναφορά αντιγράφου ασφαλείας…
+msg_restoring_from_cloud	Επαναφορά από το cloud…
+msg_roll_up_ready	Η Σύνοψη είναι έτοιμη
+msg_select_an_entry_first	Επιλέξτε πρώτα μια εγγραφή
+msg_server_database_missing	Λείπει η βάση δεδομένων του Server
+msg_server_not_found	Ο Server δεν βρέθηκε
+msg_set_a_upi_id_vpa	Ορίστε UPI ID (VPA) στις Ρυθμίσεις → Μορφή λογαριασμού
+msg_set_amount_must_be_a	Το ορισμένο ποσό πρέπει να είναι αριθμός
+msg_set_up_owner_first_then	Ρυθμίστε πρώτα τον Ιδιοκτήτη και μετά προσθέστε προσωπικό στην «Ομάδα»
+msg_sign_in_required	Απαιτείται σύνδεση
+msg_sign_in_to_cloud_to	Συνδεθείτε στο cloud για να διαγράψετε το αντίγραφο ασφαλείας
+msg_sign_in_to_cloud_to_2	Συνδεθείτε στο cloud για επαναφορά
+msg_stamp_cleared	Η σφραγίδα καθαρίστηκε
+msg_starting_with_this_computer_is	Η έναρξη με αυτόν τον υπολογιστή δεν είναι διαθέσιμη εδώ
+msg_station_not_found	Ο σταθμός δεν βρέθηκε
+msg_storage_error	Σφάλμα αποθήκευσης: {e}
+msg_that_booking_is_no_longer	Αυτή η κράτηση δεν είναι πλέον ανοιχτή
+msg_this_bill_has_no_customer	Αυτός ο λογαριασμός δεν έχει πελάτη — επιλέξτε συναλλασσόμενο με τηλέφωνο και συναίνεση
+msg_this_install_already_has_a	Αυτή η εγκατάσταση έχει ήδη Server καταστήματος — χρησιμοποιήστε Ρυθμίσεις → Αντίγραφο ασφαλείας → Επαναφορά αντιγράφου.
+msg_type_a_new_pin_a	Γράψτε νέο PIN, νέο κωδικό πρόσβασης ή και τα δύο
+msg_type_an_area_name_e	Γράψτε όνομα χώρου (π.χ. AC)
+msg_type_like_buy_2_thali	Γράψτε όπως: Αγόρασε 2 Thali πάρε 1 Chaas
+msg_type_the_branch_name_to	Γράψτε το όνομα του υποκαταστήματος στο οποίο θα μεταβείτε
+msg_type_the_uncleared_from_the	Γράψτε τον αριθμό # της μη εκκαθαρισμένης κίνησης από τη λίστα
+msg_usb_printer_not_found_plug	Ο εκτυπωτής USB {vid}:{pid} δεν βρέθηκε — συνδέστε τον (OTG/host) ή χρησιμοποιήστε host:9100
+msg_usb_printer_not_found_plug_2	Ο εκτυπωτής USB {vid}:{pid} δεν βρέθηκε — συνδέστε τον ή χρησιμοποιήστε host:9100
+msg_usb_printing_is_not_supported	Η εκτύπωση μέσω USB δεν υποστηρίζεται σε αυτό το σύστημα
+msg_usb_write_failed_for_usb	Η εγγραφή USB απέτυχε για usb:{key} — συνδέστε με OTG και δώστε άδεια USB
+msg_usb_has_no_cups_queue	Ο USB {vid}:{pid} δεν έχει ουρά CUPS — προσθέστε τον εκτυπωτή στις Ρυθμίσεις συστήματος → Εκτυπωτές ή χρησιμοποιήστε host:9100
+msg_unknown_booking_status	Άγνωστη κατάσταση κράτησης
+msg_unknown_picker_row	Άγνωστη γραμμή επιλογής
+msg_unlock_as_owner_to_change	Ξεκλειδώστε ως Ιδιοκτήτης για να αλλάξετε την επωνυμία
+msg_whatsapp_cloud_is_not_configured	Το WhatsApp Cloud δεν έχει ρυθμιστεί στον Server
+msg_whatsapp_key_file_is_damaged	Το αρχείο κλειδιού WhatsApp είναι κατεστραμμένο — «Αποσύνδεση» και επανασύνδεση
+msg_whatsapp_outcome_unknown_after_upload	Άγνωστο αποτέλεσμα WhatsApp μετά τη μεταφόρτωση — ελέγξτε τα εξερχόμενα πριν από νέα προσπάθεια ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Άγνωστο αποτέλεσμα WhatsApp — ελέγξτε τα εξερχόμενα πριν από νέα προσπάθεια ({m})
+msg_windows_does_not_know_the	Τα Windows δεν γνωρίζουν τον εκτυπωτή «{name}»
+msg_write_webp	Εγγραφή WebP: {e}
+msg_you_cannot_change_your_own	Δεν μπορείτε να αλλάξετε τις δικές σας οθόνες ή δικαιώματα — ρωτήστε τον Ιδιοκτήτη
+msg_a_slip_could_not_be	ένα δελτίο δεν σχεδιάστηκε ή δεν στάλθηκε (εσωτερικό σφάλμα) — τυπώστε το ξανά
+msg_bad_bluetooth_address	μη έγκυρη διεύθυνση Bluetooth {mac}
+msg_bad_usb_id	μη έγκυρο USB id
+msg_bad_usb_id_use_usb	μη έγκυρο USB id {raw} — χρησιμοποιήστε usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	δεν ανοίγει υποδοχή Bluetooth — είναι εγκατεστημένο το BlueZ και ενεργό το Bluetooth;
+msg_cannot_open_usb_printer_windows	δεν ανοίγει ο εκτυπωτής USB {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	δεν ανοίγει η {port} για {what} (Windows error {code}) — είναι αναμμένος και σε εμβέλεια;
+msg_cannot_open	δεν ανοίγει η {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	ο εκτυπωτής Bluetooth {mac} δεν είναι προσβάσιμος ({err}) — κάντε πρώτα σύζευξη στις ρυθμίσεις συστήματος
+msg_content_targets_exist_on_android	οι προορισμοί content:// υπάρχουν μόνο σε Android
+msg_content_write_failed	η εγγραφή content:// απέτυχε
+msg_decrypt_failed_reconnect_whatsapp_credential	η αποκρυπτογράφηση απέτυχε — συνδέστε ξανά τα διαπιστευτήρια WhatsApp
+msg_encrypt_failed	η κρυπτογράφηση απέτυχε
+msg_full_patch_missing_books	στην πλήρη ενημέρωση λείπουν τα βιβλία
+msg_held_job_could_not_be	η εργασία σε αναμονή {job} δεν διαγράφηκε (Windows error {code}), ανάγνωση: {read}
+msg_last_session_mode_must_be	η λειτουργία τελευταίας συνεδρίας πρέπει να είναι server ή client
+msg_lp_did_not_start	το lp δεν ξεκίνησε ({e})
+msg_lpstat_did_not_start	το lpstat δεν ξεκίνησε ({e})
+msg_missing_sec_websocket_key	λείπει το Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	δεν υπάρχει θύρα COM Bluetooth για {mac} — κάντε σύζευξη του εκτυπωτή και ενεργοποιήστε σειριακή θύρα
+msg_no_bluetooth_serial_device_for	δεν υπάρχει σειριακή συσκευή Bluetooth για {mac} — κάντε σύζευξη του εκτυπωτή στις Ρυθμίσεις συστήματος
+msg_no_printing_system_cups_add	δεν υπάρχει σύστημα εκτύπωσης (CUPS) — προσθέστε τον εκτυπωτή κουζίνας ως host:9100 στις Ρυθμίσεις → Εκτυπωτές
+msg_pick_a_real_printer	επιλέξτε πραγματικό εκτυπωτή
+msg_pick_the_kitchen_printer_by	επιλέξτε τον εκτυπωτή κουζίνας με το όνομά του ή χρησιμοποιήστε διεύθυνση δικτύου (host:9100) στις Ρυθμίσεις → Εκτυπωτές
+msg_print_worker_failed_to_start	η διεργασία εκτύπωσης δεν ξεκίνησε ({e})
+msg_print_worker_stopped_restart_the	η διεργασία εκτύπωσης σταμάτησε — επανεκκινήστε την εφαρμογή και δοκιμάστε ξανά
+msg_printing_is_not_supported_on	η εκτύπωση δεν υποστηρίζεται σε αυτό το σύστημα
+msg_secret_blob_too_short	το μυστικό blob είναι πολύ μικρό
+msg_the_driver_of_did_not	ο οδηγός του «{name}» δεν έδωσε τις ρυθμίσεις του
+msg_the_driver_of_did_not_2	ο οδηγός του «{name}» δεν άνοιξε
+msg_the_driver_of_does_not	ο οδηγός του «{name}» δεν λέει σε ποιο χαρτί είναι ρυθμισμένος
+msg_the_driver_of_does_not_2	ο οδηγός της {queue} δεν λέει σε ποιο χαρτί είναι ρυθμισμένος
+msg_the_driver_of_lists_no	ο οδηγός της {queue} δεν αναφέρει μεγέθη χαρτιού
+msg_the_job_could_not_be	η εργασία δεν μπήκε σε αναμονή (Windows error {code})
+msg_the_job_s_size_could	το μέγεθος της εργασίας δεν διαβάστηκε (Windows error {code})
+msg_the_paper_is_chosen_in	το χαρτί επιλέγεται στο παράθυρο εκτύπωσης του συστήματος
+msg_the_paper_sizes_of_could	τα μεγέθη χαρτιού της {queue} δεν διαβάστηκαν ({e})
+msg_the_slip_could_not_be	το δελτίο δεν σχεδιάστηκε
+msg_the_spooled_job_could_not	η εργασία στην ουρά δεν διαβάστηκε (Windows error {code}), μέγεθος {size}
+msg_thermal_bytes_need_network_bluetooth	τα θερμικά bytes χρειάζονται Δίκτυο, Bluetooth, USB ή ονομασμένη ουρά — η εκτύπωση Android είναι για «Έγγραφο OS»
+msg_this_computer_has_no_default	αυτός ο υπολογιστής δεν έχει προεπιλεγμένο εκτυπωτή
+msg_this_computer_has_no_printing	αυτός ο υπολογιστής δεν έχει σύστημα εκτύπωσης (CUPS) — ανοίχτηκε το δελτίο αντί γι' αυτό
+msg_ws_closed	το ws έκλεισε
+msg_ws_handshake_closed	η χειραψία ws έκλεισε
+msg_ws_handshake_too_large	η χειραψία ws είναι πολύ μεγάλη
+msg_ws_send_failed	η αποστολή ws απέτυχε
+msg_ws_silent	το ws σιωπά
+msg_ws_upgrade_refused	η αναβάθμιση ws απορρίφθηκε: {why}
+msg_is_not_a_printer_address	το {addr} δεν είναι διεύθυνση εκτυπωτή
+msg_for_kitchen_tickets_prefer_a	{detail} — για δελτία κουζίνας προτιμήστε διεύθυνση δικτύου (host:9100) στις Ρυθμίσεις → Εκτυπωτές
+msg_usb_needs_a_cups_raw	{line} — ο USB {vid}:{pid} χρειάζεται ουρά CUPS raw ή χρησιμοποιήστε host:9100
+msg_set_your_price_then_add	{name} — ορίστε την τιμή σας και μετά «Προσθήκη είδους»
+msg_did_not_take_the_whole	Ο/Η {what} δεν δέχτηκε όλο το δελτίο
+msg_empty_file	Κενό αρχείο
+msg_unknown_guest_list	Άγνωστη λίστα καλεσμένων '{other}'
+msg_party_not_found	Ο συναλλασσόμενος δεν βρέθηκε
+msg_unknown_menu_template	Άγνωστο πρότυπο μενού '{template_id}'
+msg_csv_must_be_utf_8	Το CSV πρέπει να είναι κείμενο UTF-8
+msg_unknown_bank_movement	Άγνωστη τραπεζική κίνηση
+msg_branch_not_found	Το υποκατάστημα δεν βρέθηκε
+msg_only_owner_or_admin_can	Μόνο ο Ιδιοκτήτης ή ο Διαχειριστής μπορεί να διαγράψει το ιστορικό
+msg_that_item_is_no_longer	Αυτό το είδος δεν υπάρχει πια στα «Είδη»
+msg_private_code_must_be_digits	Ο ιδιωτικός κωδικός πρέπει να έχει {PRIVATE_CODE_LEN} ψηφία
+msg_private_code_must_be_digits_2	Ο ιδιωτικός κωδικός πρέπει να έχει μόνο ψηφία
+msg_unsupported_catalogue_index_schema_want	Μη υποστηριζόμενο σχήμα ευρετηρίου καταλόγου {n} (αναμενόταν {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Μη υποστηριζόμενο σχήμα δήλωσης καταλόγου {n} (αναμενόταν {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Η δήλωση καταλόγου δεν έχει id
+msg_catalogue_manifest_missing_title	Η δήλωση καταλόγου δεν έχει τίτλο
+msg_template_id_required	Απαιτείται το id του προτύπου
+msg_unsafe_catalogue_path	Μη ασφαλής διαδρομή καταλόγου '{rel}'
+msg_download_state	κατάσταση λήψης: {e}
+msg_checksum_mismatch	Το άθροισμα ελέγχου δεν ταιριάζει: {rel}
+msg_unsupported_items_index_schema_want	Μη υποστηριζόμενο σχήμα ευρετηρίου ειδών {n} (αναμενόταν {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Τα πακέτα του ραφιού είναι μόνο δημόσια
+msg_stub_template	προσωρινό πρότυπο: {e}
+msg_catalogue_manifest_missing_template	Η δήλωση καταλόγου δεν έχει πρότυπο
+msg_template_checksum_mismatch	Το άθροισμα ελέγχου του προτύπου δεν ταιριάζει
+msg_no_template_json_in	Δεν υπάρχει template.json στο {path}
+msg_currency_scale_overflow	Υπερχείλιση κλίμακας νομίσματος
+msg_amount_overflow	Υπερχείλιση ποσού
+msg_money_overflow	Υπερχείλιση χρηματικού ποσού
+msg_bad_modifier_price_for	Μη έγκυρη τιμή τροποποιητή για '{name}'
+msg_modifier_price_cannot_be_negative	Η τιμή του τροποποιητή δεν μπορεί να είναι αρνητική
+msg_option_group_needs_a_name	Η ομάδα επιλογών χρειάζεται όνομα (π.χ. Μέγεθος*: Μικρό=199 ή Υλικά+3: …)
+msg_bad_max_after_in_use	Μη έγκυρο μέγιστο μετά το + στο '{raw}' — χρησιμοποιήστε Υλικά+3:
+msg_add_on_max_is_at	Το μέγιστο των πρόσθετων είναι 20
+msg_bad_schedule_price_in	Μη έγκυρη τιμή ωραρίου στο '{part}'
+msg_schedule_price_cannot_be_negative	Η τιμή ωραρίου δεν μπορεί να είναι αρνητική
+msg_schedule_window_needs_a_time	Το χρονικό παράθυρο χρειάζεται εύρος ωρών
+msg_schedule_needs_hh_mm_hh	Το ωράριο χρειάζεται HH:MM-HH:MM στο '{part}'
+msg_time_range_needs_hh_mm	Το εύρος ωρών χρειάζεται HH:MM-HH:MM, δόθηκε '{s}'
+msg_bad_time_want_hh_mm	Μη έγκυρη ώρα '{s}' (αναμενόταν HH:MM)
+msg_bad_day	Μη έγκυρη ημέρα '{a}'
+msg_not_a_branch_snapshot	Δεν είναι στιγμιότυπο υποκαταστήματος: {e}
+msg_not_a_plain_http_s	δεν είναι απλή διεύθυνση http(s)
+msg_a_development_build_talks_only	μια έκδοση ανάπτυξης επικοινωνεί μόνο με αυτόν τον υπολογιστή ή το LAN, όχι με {host}
+msg_a_release_build_talks_to	μια τελική έκδοση επικοινωνεί με την παραγωγή μόνο μέσω https
+msg_a_release_build_never_talks	μια τελική έκδοση δεν επικοινωνεί ποτέ με τοπική διεύθυνση ή διεύθυνση LAN ({host})
+msg_type_a_range_like_d1	Πληκτρολογήστε εύρος όπως D1-D20
+msg_quantity_required	Απαιτείται ποσότητα
+msg_quantity_must_be_a_number	Η ποσότητα πρέπει να είναι αριθμός
+msg_amount_required	Απαιτείται ποσό
+msg_invalid_amount	Μη έγκυρο ποσό
+msg_too_many_decimal_places	Πάρα πολλά δεκαδικά ψηφία
+msg_invalid_percent	Μη έγκυρο ποσοστό
+msg_percent_must_be_between_0	Το ποσοστό πρέπει να είναι από 0 έως 100
+msg_this_template_is_for_not	Αυτό το πρότυπο είναι για {app}, όχι για Khaynjo
+msg_this_template_needs_a_newer	Αυτό το πρότυπο χρειάζεται νεότερο Khaynjo — ενημερώστε πρώτα την εφαρμογή
+msg_windows_did_not_allow_it	Τα Windows δεν το επέτρεψαν (το αίτημα διαχειριστή απορρίφθηκε)
+msg_the_firewall_rule_was_not	Ο κανόνας του τείχους προστασίας δεν προστέθηκε — ρωτήστε όποιον διαχειρίζεται τον λογαριασμό διαχειριστή αυτού του υπολογιστή
+msg_no_admin_prompt_on_this	Δεν υπάρχει αίτημα διαχειριστή σε αυτόν τον υπολογιστή (pkexec: {e}) — ανοίξτε TCP {DEFAULT_PORT} και UDP {DISCOVERY_PORT} στο τείχος προστασίας του
+msg_the_firewall_still_blocks_tcp	Το τείχος προστασίας εξακολουθεί να μπλοκάρει TCP {DEFAULT_PORT} — ανοίξτε τη στις ρυθμίσεις του τείχους προστασίας
+msg_could_not_free_port_for	Δεν ήταν δυνατή η αποδέσμευση της θύρας {DEFAULT_PORT} για αυτό το κατάστημα — επανεκκινήστε την εφαρμογή
+msg_shop_lan_is_starting_tap	Το LAN του καταστήματος ξεκινά — πατήστε ξανά «Να επιτρέπονται επιπλέον ταμεία»
+msg_port_is_busy_close_the	Η θύρα {DEFAULT_PORT} είναι κατειλημμένη — κλείστε την άλλη εφαρμογή καταστήματος σε αυτόν τον υπολογιστή και μετά ξανά «Να επιτρέπονται επιπλέον ταμεία» ({e})
+msg_every_sent_dish_is_skipped	Όλα τα σταλμένα πιάτα παραλείπονται — πατήστε «Στην εκτύπωση» σε όσα θέλετε να ξανατυπωθούν
+msg_missing_kot_id_send_a	Λείπει το id του KOT — στείλτε πρώτα ένα KOT και μετά εκτυπώστε ξανά
+msg_kot_has_no_dishes_to	Το KOT {kot_no} δεν έχει πιάτα για εκτύπωση
+msg_not_allowed_to_reprint_kitchen	Δεν επιτρέπεται η επανεκτύπωση στην κουζίνα: {name}
+msg_no_cancelled_dishes_on_this	Δεν υπάρχουν ακυρωμένα πιάτα σε αυτή την παραγγελία
+msg_not_allowed_to_print_kitchen	Δεν επιτρέπεται η εκτύπωση στην κουζίνα: {name}
+msg_connection_closed_before_the_request	η σύνδεση έκλεισε πριν ολοκληρωθεί το αίτημα
+msg_customer_not_found_pick_an	Ο πελάτης δεν βρέθηκε — επιλέξτε υπάρχοντα συναλλασσόμενο
+msg_customer_required	Απαιτείται πελάτης
+msg_bad_pay_method	μη έγκυρος τρόπος πληρωμής
+msg_table_not_found_2	το τραπέζι δεν βρέθηκε
+msg_needs_a_customer	Το {what} χρειάζεται πελάτη
+msg_multi_tender_sale_must_use	Πώληση με πολλούς τρόπους πληρωμής πρέπει να χρησιμοποιεί διαχωρισμένη πληρωμή
+msg_amount_does_not_fit_in	Το ποσό {value} δεν χωρά σε ακέραιο 64 bit (υπερχείλιση)
+msg_expected_a_whole_number_got	Αναμενόταν ακέραιος αριθμός, δόθηκε {value}
+msg_could_not_build_bill_image	δεν ήταν δυνατή η δημιουργία εικόνας λογαριασμού
+msg_these_books_were_written_by	Αυτά τα βιβλία γράφτηκαν από νεότερο Khaynjo (σχήμα {from}). Εγκαταστήστε εκείνη την έκδοση για να τα ανοίξετε — αυτή η έκδοση ανοίγει μόνο σχήμα {SCHEMA_VERSION} και παλαιότερα. Τα αρχεία σας δεν άλλαξαν.
+msg_could_not_check_the_books	Δεν ήταν δυνατός ο έλεγχος των βιβλίων: {e}
+msg_these_books_are_damaged_restore	Αυτά τα βιβλία είναι κατεστραμμένα ({check}). Επαναφέρετε ένα αντίγραφο από Ρυθμίσεις → Αντίγραφο ασφαλείας (ή αντιγράψτε ένα σωστό .sqlite3 στον φάκελο αντιγράφων). Το αρχείο δεν αναβαθμίστηκε.
+msg_owner_pin_is_already_set	Το PIN του Ιδιοκτήτη έχει ήδη οριστεί
+msg_pin_must_be_4_12	Το PIN πρέπει να έχει 4–12 ψηφία
+msg_owner_account_missing	Λείπει ο λογαριασμός του Ιδιοκτήτη
+msg_no_pin_reset_is_pending	Δεν εκκρεμεί επαναφορά PIN
+msg_choose_a_pin_other_than	Επιλέξτε PIN διαφορετικό από 0000
+msg_pairing_code_missing	λείπει ο κωδικός σύζευξης
+msg_server_address_required	Απαιτείται η διεύθυνση του διακομιστή
+msg_server_id_missing	λείπει το id του διακομιστή
+msg_opening_credit_is_only_during	Η αρχική πίστωση ορίζεται μόνο κατά τη ρύθμιση
+msg_only_the_owner_can_seed	Μόνο ο Ιδιοκτήτης μπορεί να ορίσει αρχική πίστωση
+msg_opening_balance_must_be_0	Το αρχικό υπόλοιπο πρέπει να είναι > 0
+msg_table_name_required	Απαιτείται όνομα τραπεζιού
+msg_a_table_named_already_exists	Υπάρχει ήδη τραπέζι με όνομα {name}
+msg_this_table_has_an_open	Αυτό το τραπέζι έχει ανοιχτή παραγγελία — χρεώστε τη, μετακινήστε τη ή ελευθερώστε τη πρώτα
+msg_product_not_found	Το προϊόν δεν βρέθηκε
+msg_no_printer_for_that_place	Δεν υπάρχει εκτυπωτής για αυτό το σημείο — ορίστε έναν στη συσκευή του καταστήματος
+msg_kitchen_no_station_does_not	Η Κουζίνα (χωρίς σταθμό) δεν εκτυπώνει
+msg_enter_at_least_one_payment	Εισαγάγετε τουλάχιστον ένα ποσό πληρωμής
+msg_do_not_nest_mixed_pay	Μην ενσωματώνετε μικτή πληρωμή μέσα σε μικτή πληρωμή
+msg_use_cash_upi_card_and	Χρησιμοποιήστε Μετρητά, UPI, Κάρτα και/ή Πίστωση
+msg_each_tender_can_appear_only	Κάθε τρόπος πληρωμής μπορεί να εμφανιστεί μόνο μία φορά
+msg_pick_a_customer_for_the	Επιλέξτε πελάτη για το τμήμα σε Πίστωση
+msg_payment_parts_must_equal_bill	Τα μέρη της πληρωμής ({sum}) πρέπει να ισούνται με τον λογαριασμό ({charged})
+msg_a_0_bill_needs_one	Ένας λογαριασμός ₹0 χρειάζεται έναν τρόπο πληρωμής με ₹0
+msg_each_payment_amount_must_be	Κάθε ποσό πληρωμής πρέπει να είναι > 0
+msg_expense_must_be_0	Το έξοδο πρέπει να είναι > 0
+msg_not_allowed_to_log_expenses	Δεν επιτρέπεται η καταχώριση εξόδων
+msg_say_how_the_expense_was	Δηλώστε πώς πληρώθηκε το έξοδο
+msg_payment_parts_must_equal_the	Τα μέρη της πληρωμής ({sum}) πρέπει να ισούνται με το έξοδο ({amount_paise})
+msg_each_part_must_be_0	Κάθε μέρος πρέπει να είναι > 0, πληρωμένο με μετρητά, τράπεζα, UPI/άμεση πληρωμή ή κάρτα
+msg_amount_must_be_0	Το ποσό πρέπει να είναι > 0
+msg_not_allowed_to_post_bank	Δεν επιτρέπεται η καταχώριση τραπεζικών κινήσεων
+msg_bank_movement_not_found	Η τραπεζική κίνηση δεν βρέθηκε
+msg_unknown_language	Άγνωστη γλώσσα
+msg_unknown_country_code	Άγνωστος κωδικός χώρας "{code}"
+msg_tax_rate_name_required	Απαιτείται όνομα συντελεστή φόρου
+msg_tax_rate_must_be_between	Ο συντελεστής φόρου πρέπει να είναι από 0% έως 100%
+msg_tax_rate_not_found	Ο συντελεστής φόρου δεν βρέθηκε
+msg_no_tax_rate_named_type	Δεν υπάρχει συντελεστής φόρου με όνομα "{typed}" — πληκτρολογήστε όνομα ή ποσοστό
+msg_tax_must_be_between_0	Ο φόρος % πρέπει να είναι από 0 έως 100
+msg_only_the_owner_can_change	Μόνο ο Ιδιοκτήτης μπορεί να αλλάξει τα επιπλέον ταμεία
+msg_only_the_owner_can_change_2	Μόνο ο Ιδιοκτήτης μπορεί να αλλάξει τις πωλήσεις μηδενικής αξίας
+msg_period_must_be_1_90	Η περίοδος πρέπει να είναι 1–90 ημέρες
+msg_show_between_1_and_100	Εμφανίστε από 1 έως 100 είδη
+msg_use_jpg_jpeg_png_or	Χρησιμοποιήστε jpg, jpeg, png ή webp (αποθηκεύεται ως WebP)
+msg_business_name_required	Απαιτείται επωνυμία επιχείρησης
+msg_active_branch_missing	Λείπει το ενεργό υποκατάστημα
+msg_branch_name_required	Απαιτείται όνομα υποκαταστήματος
+msg_branch_name_already_used	Το όνομα υποκαταστήματος χρησιμοποιείται ήδη
+msg_category_not_found	Η κατηγορία δεν βρέθηκε
+msg_category_name_required	Απαιτείται όνομα κατηγορίας
+msg_station_name_required	Απαιτείται όνομα σταθμού
+msg_a_kitchen_station_named_already	Υπάρχει ήδη σταθμός κουζίνας με όνομα {name}
+msg_station_required	Απαιτείται σταθμός
+msg_stock_change_must_not_be	Η μεταβολή αποθέματος δεν μπορεί να είναι μηδέν
+msg_not_enough_stock_for_on	Δεν υπάρχει αρκετό απόθεμα για {item}: διαθέσιμα {on_hand}
+msg_purchase_needs_at_least_one	Η αγορά χρειάζεται τουλάχιστον ένα είδος
+msg_on_account_purchase_needs_a	Η αγορά επί πιστώσει χρειάζεται προμηθευτή
+msg_supplier_party_not_found	Ο προμηθευτής δεν βρέθηκε
+msg_purchase_quantity_must_be_0	Η ποσότητα αγοράς πρέπει να είναι > 0
+msg_unit_cost_cannot_be_negative	Το κόστος μονάδας δεν μπορεί να είναι αρνητικό
+msg_product_not_found_2	Το προϊόν δεν βρέθηκε: {product_id}
+msg_type_delete_cloud_to_wipe	Πληκτρολογήστε DELETE CLOUD για να διαγραφεί και το αντίγραφο στο cloud
+msg_snapshot_has_no_branch_id	Το στιγμιότυπο δεν έχει id υποκαταστήματος
+msg_that_snapshot_is_from_this	Αυτό το στιγμιότυπο είναι από το υποκατάστημα αυτής της συσκευής
+msg_type_the_variants_e_g	Πληκτρολογήστε τις παραλλαγές, π.χ. Μισή=120, Ολόκληρη=200
+msg_note_text_required	Απαιτείται κείμενο σημείωσης
+msg_use_jpg_jpeg_png_or_2	Χρησιμοποιήστε jpg, jpeg, png ή webp
+msg_use_pdf_or_txt	Χρησιμοποιήστε pdf ή txt
+msg_unknown_attachment_entity	Άγνωστη οντότητα συνημμένου
+msg_no_file_on_this_attachment	Αυτό το συνημμένο δεν έχει αρχείο
+msg_credit_limit_exceeded_outstanding_limit	Υπέρβαση ορίου πίστωσης: οφειλή {owed} / όριο {limit} (paise)
+msg_not_enough_stock_for_on_2	Δεν υπάρχει αρκετό απόθεμα για {item}: διαθέσιμα {on_hand}, στον λογαριασμό {qty}
+msg_voucher_balance_changed_clear_redeem	Το υπόλοιπο του κουπονιού άλλαξε — αφαιρέστε την εξαργύρωση και δοκιμάστε ξανά
+msg_split_parts_must_equal_bill	Τα μέρη του διαχωρισμού ({sum}) πρέπει να ισούνται με τον λογαριασμό ({total_paise})
+msg_amend_reason_required	Απαιτείται αιτία διόρθωσης
+msg_only_completed_sales_can_be	Μόνο ολοκληρωμένες πωλήσεις μπορούν να διορθωθούν
+msg_sale_not_found_or_not	Η πώληση δεν βρέθηκε ή δεν μπορεί να διορθωθεί
+msg_not_allowed_to_void	Δεν επιτρέπεται η ακύρωση
+msg_void_reason_required	Απαιτείται αιτία ακύρωσης
+msg_sale_not_found_or_already	Η πώληση δεν βρέθηκε ή έχει ήδη ακυρωθεί
+msg_not_allowed_to_undo	Δεν επιτρέπεται η αναίρεση
+msg_sale_already_voided	Η πώληση έχει ήδη ακυρωθεί
+msg_too_late_to_undo_void	Είναι αργά για αναίρεση — ακυρώστε την πώληση από το «Ημερολόγιο ημέρας»
+msg_only_the_seller_can_undo	Μόνο ο πωλητής μπορεί να αναιρέσει αυτή την πώληση
+msg_not_allowed_to_refund	Δεν επιτρέπεται η επιστροφή χρημάτων
+msg_refund_reason_required	Απαιτείται αιτία επιστροφής χρημάτων
+msg_sale_not_found_or_not_2	Η πώληση δεν βρέθηκε ή δεν επιδέχεται επιστροφή χρημάτων
+msg_only_the_owner_can_forget	Μόνο ο Ιδιοκτήτης μπορεί να ξεχάσει μια συζευγμένη συσκευή
+msg_only_the_owner_can_change_3	Μόνο ο Ιδιοκτήτης μπορεί να αλλάξει τον κωδικό σύζευξης
+msg_the_two_pins_do_not	Τα δύο PIN δεν ταιριάζουν
+msg_emergency_pin_must_be_4	Το PIN έκτακτης ανάγκης πρέπει να έχει 4–12 ψηφία
+msg_choose_a_pin_that_is	Επιλέξτε PIN που δεν είναι PIN ξεκλειδώματος κανενός (ούτε το δικό σας)
+msg_choose_a_pin_that_is_2	Επιλέξτε PIN που δεν είναι κωδικός σύνδεσης κανενός
+msg_emergency_server_login_needs_a	Η σύνδεση έκτακτης ανάγκης στον διακομιστή χρειάζεται όνομα χρήστη ή email
+msg_the_two_passwords_do_not	Οι δύο κωδικοί πρόσβασης δεν ταιριάζουν
+msg_emergency_server_password_must_be	Ο κωδικός έκτακτης ανάγκης του διακομιστή πρέπει να έχει τουλάχιστον 6 χαρακτήρες
+msg_choose_a_password_that_is	Επιλέξτε κωδικό πρόσβασης που δεν είναι κωδικός σύνδεσης κανενός
+msg_choose_a_password_that_is_2	Επιλέξτε κωδικό πρόσβασης που δεν είναι PIN ξεκλειδώματος κανενός
+msg_choose_a_username_that_is	Επιλέξτε όνομα χρήστη που δεν είναι σύνδεση κανενός μέλους του προσωπικού
+msg_choose_a_username_that_is_2	Επιλέξτε όνομα χρήστη που δεν είναι το συνηθισμένο email σας στο cloud
+msg_pick_staff_not_owner_for	Επιλέξτε Προσωπικό, όχι Ιδιοκτήτη, για αυτόν τον τρόπο ξεκλειδώματος
+msg_owner_admin_or_manager_pin	Απαιτείται PIN Ιδιοκτήτη, Διαχειριστή ή Διευθυντή για έγκριση
+msg_that_pin_is_not_an	Αυτό το PIN δεν είναι PIN Ιδιοκτήτη, Διαχειριστή ή Διευθυντή
+msg_could_not_allocate_a_free	Δεν ήταν δυνατή η εκχώρηση ελεύθερου ονόματος χρήστη
+msg_staff_name_required	Απαιτείται όνομα μέλους προσωπικού
+msg_username_required	Απαιτείται όνομα χρήστη
+msg_username_is_already_used_pick	Το όνομα χρήστη "{login_id}" χρησιμοποιείται ήδη — επιλέξτε άλλο
+msg_not_allowed_to_manage_team	Δεν επιτρέπεται η διαχείριση της ομάδας
+msg_cannot_create_or_assign_owner	Δεν μπορεί να δημιουργηθεί ή να οριστεί Ιδιοκτήτης με αυτόν τον τρόπο
+msg_cannot_give_a_job_above	Δεν μπορείτε να δώσετε θέση ανώτερη από τη δική σας
+msg_cannot_grant_screens_you_do	Δεν μπορείτε να παραχωρήσετε οθόνες που δεν έχετε
+msg_cannot_grant_rights_you_do	Δεν μπορείτε να παραχωρήσετε δικαιώματα που δεν έχετε
+msg_cannot_change_owner_this_way	Δεν μπορεί να αλλάξει ο Ιδιοκτήτης με αυτόν τον τρόπο
+msg_only_the_owner_can_change_4	Μόνο ο Ιδιοκτήτης μπορεί να αλλάξει κάποιον ανώτερο από τη θέση σας
+msg_staff_not_found	Το μέλος του προσωπικού δεν βρέθηκε
+msg_cannot_change_owner_permissions_this	Δεν μπορούν να αλλάξουν τα δικαιώματα του Ιδιοκτήτη με αυτόν τον τρόπο
+msg_staff_not_found_or_is	Το μέλος του προσωπικού δεν βρέθηκε ή είναι ο Ιδιοκτήτης
+msg_cannot_change_owner_login_this	Δεν μπορεί να αλλάξει η σύνδεση του Ιδιοκτήτη με αυτόν τον τρόπο
+msg_password_must_be_at_least	Ο κωδικός πρόσβασης πρέπει να έχει τουλάχιστον 4 χαρακτήρες
+msg_only_the_user_can_change	Μόνο ο ίδιος ο χρήστης μπορεί να αλλάξει τον κωδικό του
+msg_only_you_can_change_your	Μόνο εσείς μπορείτε να αλλάξετε το PIN σας
+msg_only_they_can_change_their	Μόνο το ίδιο το άτομο μπορεί να αλλάξει το PIN του
+msg_cannot_deactivate_yourself	Δεν μπορείτε να απενεργοποιήσετε τον εαυτό σας
+msg_table_is_already_in_use	Το τραπέζι χρησιμοποιείται ήδη
+msg_table_is_not_running	Το τραπέζι δεν είναι σε εξέλιξη
+msg_this_table_has_an_open_2	Αυτό το τραπέζι έχει ανοιχτό λογαριασμό — καταχωρίστε πρώτα την πληρωμή και μετά ελευθερώνεται
+msg_not_allowed_for_kitchen	Δεν επιτρέπεται για την κουζίνα
+msg_ticket_already_finished	Το δελτίο έχει ήδη ολοκληρωθεί
+msg_only_a_finished_ticket_can	Μόνο ολοκληρωμένο δελτίο μπορεί να ανακληθεί
+msg_that_ticket_is_too_old	Αυτό το δελτίο είναι πολύ παλιό για ανάκληση
+msg_cannot_recall_this_ticket	Δεν είναι δυνατή η ανάκληση αυτού του δελτίου
+msg_scheme_name_required	Απαιτείται όνομα προγράμματος
+msg_party_name_required	Απαιτείται όνομα συναλλασσόμενου
+msg_has_a_debtor_advance_balance	Ο/Η {name} έχει χρεωστικό υπόλοιπο/προκαταβολή — εξοφλήστε ή διαγράψτε το πριν από τη διαγραφή
+msg_has_a_creditor_ap_balance	Ο/Η {name} έχει πιστωτικό υπόλοιπο (υποχρεώσεις) — πληρώστε ή διαγράψτε το πριν από τη διαγραφή
+msg_not_allowed_to_collect_credit	Δεν επιτρέπεται η είσπραξη πίστωσης
+msg_use_cash_upi_rail_or	Χρησιμοποιήστε Μετρητά, UPI/άμεση πληρωμή ή Κάρτα
+msg_only_owner_manager_can_write	Μόνο ο Ιδιοκτήτης/Διευθυντής μπορεί να διαγράψει πίστωση ως ανεπίδεκτη είσπραξης
+msg_nothing_to_write_off_balance	Τίποτα για διαγραφή — το υπόλοιπο είναι ήδη μηδενικό
+msg_write_off_needs_a_reason	Η διαγραφή χρειάζεται αιτία
+msg_nothing_payable_for_this_party	Τίποτα πληρωτέο για αυτόν τον συναλλασσόμενο
+msg_only_owner_manager_can_write_2	Μόνο ο Ιδιοκτήτης/Διευθυντής μπορεί να διαγράψει υποχρεώσεις
+msg_nothing_to_write_off	Τίποτα για διαγραφή
+msg_only_the_owner_can_change_5	Μόνο ο Ιδιοκτήτης μπορεί να αλλάξει ποιες μονάδες εμφανίζονται στους επιλογείς
+msg_unknown_unit	Άγνωστη μονάδα '{code}'
+msg_unit_code_and_name_required	Απαιτούνται κωδικός και όνομα μονάδας
+msg_is_a_currency_not_a	Το '{code}' είναι νόμισμα, όχι μονάδα μέτρησης — τα χρήματα δεν μετατρέπονται ποτέ όπως το βάρος ή το μήκος
+msg_need_two_different_unit_codes	Χρειάζονται δύο διαφορετικοί κωδικοί μονάδας
+msg_conversion_factor_must_be_0	Ο συντελεστής μετατροπής πρέπει να είναι > 0
+msg_unit_does_not_exist_add	Η μονάδα '{code}' δεν υπάρχει — προσθέστε πρώτα τη μονάδα
+msg_is_a_standard_unit_its	Το '{from_code}' είναι τυπική μονάδα — οι μετατροπές της είναι σταθερές και αυτόματες. Ορίστε αντί γι' αυτό την άλλη μονάδα (π.χ. 1 σακί = 25 kg)
+msg_cannot_link_to_different_kinds	Δεν μπορεί να συνδεθεί το {from_code} ({a}) με το {to_code} ({b}) — διαφορετικά είδη μέτρησης
+msg_that_would_make_a_loop	Αυτό θα δημιουργούσε βρόχο — το '{to_code}' ήδη οδηγεί πίσω στο '{from_code}'
+msg_cannot_convert_to_different_kinds	Δεν μπορεί να μετατραπεί το {from_code} ({from_family}) σε {to_code} ({to_family}) — διαφορετικά είδη μέτρησης
+msg_converted_quantity_is_too_large	Η ποσότητα μετά τη μετατροπή είναι πολύ μεγάλη
+msg_could_not_write_the_backup	Δεν ήταν δυνατή η εγγραφή του αντιγράφου ασφαλείας στο {path}: {e}
+msg_could_not_copy_the_backup	Δεν ήταν δυνατή η αντιγραφή του αντιγράφου ασφαλείας στο {path}: {e}
+msg_no_backup_at	Δεν υπάρχει αντίγραφο ασφαλείας στο {path}
+msg_could_not_restore_the_books	Δεν ήταν δυνατή η επαναφορά — τα βιβλία ήταν απασχολημένα· δοκιμάστε ξανά
+msg_not_enough_stock_for_on_3	Δεν υπάρχει αρκετό απόθεμα για {name}: διαθέσιμα {on_hand}, η διόρθωση χρειάζεται {qty}
+msg_is_damaged_pick_another_backup	Το {file} είναι κατεστραμμένο ({check}) — επιλέξτε άλλο αντίγραφο ασφαλείας
+msg_is_another_app_s_backup	Το {file} είναι αντίγραφο ασφαλείας άλλης εφαρμογής, όχι αυτών των βιβλίων
+msg_was_made_by_a_newer	Το {file} δημιουργήθηκε από νεότερο Khaynjo (σχήμα {n})· αυτή η έκδοση ανοίγει έως σχήμα {SCHEMA_VERSION}
+msg_bad_counter_draft	Μη έγκυρο πρόχειρο πάγκου: {e}
+msg_no_open_counter_draft_with	Δεν υπάρχει ανοιχτό πρόχειρο πάγκου με αυτό το id
+msg_nothing_to_park_add_items	Τίποτα για αναμονή — προσθέστε είδη στο καλάθι
+msg_that_counter_draft_is_no	Αυτό το πρόχειρο πάγκου δεν είναι πια ανοιχτό
+msg_waitlist_entry_not_found_or	Η καταχώριση αναμονής δεν βρέθηκε ή έχει ήδη καθίσει
+msg_waitlist_entry_not_found	Η καταχώριση αναμονής δεν βρέθηκε
+msg_only_unsent_lines_can_change	Μόνο οι μη σταλμένες γραμμές μπορούν να αλλάξουν κουζίνα
+msg_no_open_order_on_that	Δεν υπάρχει ανοιχτή παραγγελία σε αυτό το τραπέζι
+msg_no_open_bill	Δεν υπάρχει ανοιχτός λογαριασμός
+msg_need_at_least_as_many	Χρειάζονται τουλάχιστον τόσα είδη όσοι και οι καλεσμένοι για ίσο διαχωρισμό
+msg_assign_seat_numbers_on_at	Ορίστε πρώτα αριθμούς θέσεων σε τουλάχιστον δύο ομάδες ειδών
+msg_no_items_in_that_category	Δεν υπάρχουν είδη σε αυτή την κατηγορία
+msg_price_cannot_be_negative	Η τιμή δεν μπορεί να είναι αρνητική
+msg_give_a_percent_or_a	Δώστε ποσοστό ή σταθερό ποσό
+msg_top_up_must_be_positive	Η φόρτιση πρέπει να είναι θετική
+msg_spend_must_be_positive	Η δαπάνη πρέπει να είναι θετική
+msg_wallet_has_only	Το πορτοφόλι έχει μόνο {amount}
+msg_voucher_code_required	Απαιτείται κωδικός κουπονιού
+msg_voucher_amount_must_be_positive	Το ποσό του κουπονιού πρέπει να είναι θετικό
+msg_voucher_not_found	Το κουπόνι δεν βρέθηκε
+msg_wrong_pin	Λάθος PIN
+msg_is_already_clocked_in	Ο/Η {name} έχει ήδη χτυπήσει κάρτα εισόδου
+msg_is_not_clocked_in	Ο/Η {name} δεν έχει χτυπήσει κάρτα εισόδου
+msg_add_at_least_one_line	Προσθέστε τουλάχιστον μία γραμμή
+msg_purchase_order_not_found	Η εντολή αγοράς δεν βρέθηκε
+msg_po_already_received_or_cancelled	Η εντολή αγοράς έχει ήδη παραληφθεί ή ακυρωθεί
+msg_unknown_product	Άγνωστο προϊόν {pid}
+msg_no_lines_to_transfer	Δεν υπάρχουν γραμμές για μεταφορά
+msg_bad_transfer_file	Μη έγκυρο αρχείο μεταφοράς: {e}
+msg_bad_aggregator_file	Μη έγκυρο αρχείο πλατφόρμας παραγγελιών: {e}
+msg_at_most_dishes_at_a	Το πολύ {GUEST_ORDER_MAX_ITEMS} πιάτα κάθε φορά
+msg_no_owner_on_books	Δεν υπάρχει Ιδιοκτήτης στα βιβλία
+msg_that_dish_is_not_on	Αυτό το πιάτο δεν είναι στο μενού πελατών — δεν προστέθηκε τίποτα
+msg_type_a_message_first	Πληκτρολογήστε πρώτα ένα μήνυμα
+msg_channel_must_be_sms_or	Το κανάλι πρέπει να είναι sms ή whatsapp
+msg_is_not_a_quantity	Το "{value}" δεν είναι ποσότητα
+msg_must_be_more_than_0	Το "{value}" πρέπει να είναι μεγαλύτερο από 0
+msg_write_as_item_quantity_e	Γράψτε το "{part}" ως Είδος=ποσότητα, π.χ. Ρύζι=0.2
+msg_reorder_level_can_t_be	Το επίπεδο αναπαραγγελίας δεν μπορεί να είναι αρνητικό
+msg_missing_kot_id	Λείπει το id του KOT
+msg_unknown_kot	Άγνωστο KOT: {id}
+msg_use_numbers_like_1_to	Χρησιμοποιήστε αριθμούς όπως 1 έως 20
+msg_add_at_most_200_tables	Προσθέστε το πολύ 200 τραπέζια κάθε φορά
+msg_stock_move_missing_id	λείπει το id του stock.move
+msg_stock_ran_out_while_charging	Το απόθεμα εξαντλήθηκε κατά τη χρέωση του {product_id}
+msg_read	Ανάγνωση {path}: {e}
+msg_write	Εγγραφή {path}: {e}
+msg_only_the_owner_can_export	Μόνο ο Ιδιοκτήτης μπορεί να εξαγάγει το κατάστημα ως πρότυπο
+msg_is_not_empty	Το {path} δεν είναι κενό
+msg_scheme_names_an_item_that	Το πρόγραμμα {scheme} αναφέρει είδος που δεν είναι πια στο μενού
+msg_no_usable_template_json_in	Δεν υπάρχει χρήσιμο template.json στο {path}: {e}
+msg_tax_rate_must_be_between_2	Συντελεστής φόρου {name}: πρέπει να είναι από 0% έως 100%
+msg_recipe_names_not_in_this	{dish}: η συνταγή αναφέρει {item} — δεν υπάρχει σε αυτό το πρότυπο
+msg_scheme_no_item_named	Πρόγραμμα {scheme}: δεν υπάρχει είδος με όνομα {name}
+msg_shop_logo	Λογότυπο καταστήματος: {e}
+msg_unknown_staff_role	Άγνωστος ρόλος προσωπικού '{role}'
+msg_unknown_kot_slip_in_shop	Άγνωστο kot_slip '{other}' στο shop_defaults.json
+msg_write_thumb	Εγγραφή μικρογραφίας: {e}
+msg_type_the_amount_first	Πληκτρολογήστε πρώτα το ποσό
+msg_only_one_way_can_be	Μόνο ένας τρόπος μπορεί να μείνει κενός (παίρνει το υπόλοιπο)
+msg_each_way_needs_an_amount	Κάθε τρόπος χρειάζεται ποσό πάνω από μηδέν
+msg_the_other_ways_already_cover	Οι άλλοι τρόποι καλύπτουν ήδη το ποσό — αφαιρέστε τον κενό
+msg_the_ways_add_up_to	Οι τρόποι αθροίζουν {:.2}, όχι {:.2}
 msg_no_table_named	Δεν υπάρχει τραπέζι με το όνομα «{name}»
 msg_cancelled_no_slip	{item}: ακυρώθηκε — στην οθόνη Κουζίνας· η αυτόματη εκτύπωση KOT είναι ανενεργή, οπότε δεν υπάρχει δελτίο ακύρωσης
 msg_cancelled_slip	{item}: ακυρώθηκε — η κουζίνα παίρνει δελτίο ακύρωσης
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	η παραγγελία είναι τώρα σε κατ�
 msg_no_bill_printer	Ο λογαριασμός δεν τυπώθηκε — δεν υπάρχει εκτυπωτής λογαριασμού. Ρυθμίσεις → Μορφή λογαριασμού και KOT → Λογαριασμός → Εκτυπωτές για τον λογαριασμό
 dc_bills	{n} λογαριασμοί
 dc_one_bill	1 λογαριασμός
+rp_today_by_close	Σήμερα (κατά το κλείσιμο ημέρας)
+rp_today_by_midnight	Σήμερα (έως τα μεσάνυχτα)
+rp_outstanding_pack	Ανεξόφλητα / χρέωση–πίστωση
+rp_debit_credit	Χρέωση / πίστωση (καρτέλες)
+rp_party_aging	Ανεξόφλητα ανά συναλλασσόμενο (παλαιότητα)
+rp_whom_we_owe	Σε ποιους χρωστάμε (υποχρεώσεις)
+rp_party_net	Καθαρή θέση συναλλασσομένου
+rp_balance_sheet_title	{venue} — ισολογισμός (λειτουργικός)
+rp_assets	Ενεργητικό
+rp_liabilities	Παθητικό
+rp_recent_bank	Πρόσφατα τράπεζας / ταμείου
+rp_period_books	Βιβλία περιόδου {from} → {to}
+rp_dr_row	Χρ {party} · {amount}
+rp_cr_row	Πι {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} ημ. · τρέχον
+rp_aging_due	{party} · {amount} · {n} ημ. · πληρωτέο
+rp_aging_overdue	{party} · {amount} · {n} ημ. · ληξιπρόθεσμο
+rp_aging_advance	{party} · {amount} · προκαταβολή
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} ημ. · τρέχον
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} ημ. · πληρωτέο
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} ημ. · ληξιπρόθεσμο
+rp_net_they_owe	{party} · Απαιτ. {ar} · Υποχρ. {ap} · καθαρό {net} (μας χρωστά)
+rp_net_we_owe	{party} · Απαιτ. {ar} · Υποχρ. {ap} · καθαρό {net} (του χρωστάμε)
+rp_net_squared	{party} · Απαιτ. {ar} · Υποχρ. {ap} · καθαρό {net} (εξοφλημένο)
+rp_as_of	Στις {date}
+rp_no_balances	Κανένα υπόλοιπο.
+rp_no_open_balances	Κανένα ανοιχτό υπόλοιπο.
+rp_no_open_payables	Καμία ανοιχτή υποχρέωση.
+rp_no_ar_ap	Κανένα υπόλοιπο απαιτήσεων/υποχρεώσεων.
+rp_no_bank_posts	Καμία κίνηση τράπεζας ακόμα.
+rp_move_till_to_bank	{day} Ταμείο → τράπεζα {amount}
+rp_move_bank_to_till	{day} Τράπεζα → ταμείο {amount}
+rp_move_bank_in	{day} Είσπραξη σε τράπεζα {amount}
+rp_move_bank_out	{day} Πληρωμή από τράπεζα {amount}
+rp_bills	Λογαριασμοί
+rp_items_sold	Πωληθέντα είδη
+rp_revenue	Έσοδα
+rp_cogs	Κόστος πωληθέντων
+rp_gross	Μικτό (έσοδα − κόστος)
+rp_net_after_expenses	Καθαρό (μικτό − έξοδα)
+rp_bank_balance_now	Υπόλοιπο τράπεζας τώρα
+rp_they_owe_us	Μας χρωστούν (χρέωση / απαιτήσεις)
+rp_we_owe_them	Τους χρωστάμε (πίστωση / υποχρεώσεις)
+rp_total_debit	Σύνολο χρέωσης (απαιτήσεις)
+rp_total_credit	Σύνολο πίστωσης (υποχρεώσεις)
+rp_age_0_7	0–7 ημ.
+rp_age_8_30	8–30 ημ.
+rp_age_31	31+ ημ.
+rp_advances_held	Προκαταβολές που κρατάμε
+rp_total_we_owe	Σύνολο που χρωστάμε
+rp_cash_in_hand	Μετρητά στο ταμείο
+rp_debtors	Χρεώστες (μας χρωστούν)
+rp_total_assets	Σύνολο ενεργητικού
+rp_creditors	Πιστωτές (τους χρωστάμε)
+rp_total_liabilities	Σύνολο παθητικού
+rp_net_position	Καθαρή θέση (ενεργητικό − παθητικό)

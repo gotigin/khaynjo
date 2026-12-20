@@ -1447,6 +1447,545 @@ msg_table_order_changed	La commande de cette table a changé — vérifiez-la, p
 msg_cloud_delete_pending	La sauvegarde cloud n'est pas encore supprimée ({why}). La synchronisation cloud reste coupée jusqu'à sa suppression ; Khaynjo continue d'essayer.
 msg_cloud_sign_in_ended	Votre connexion au cloud Khaynjo a pris fin, donc cette boutique n'est pas sauvegardée. Reconnectez-vous dans Réglages → Compte Khaynjo.
 msg_cloud_changes_held	Impossible de sauvegarder {n} changement(s) : le cloud Khaynjo les a mis de côté. Ils restent sur cet appareil ; les changements plus récents sont sauvegardés comme d'habitude.
+msg_cloud_no_plan	Cette boutique n'a pas de forfait cloud en direct — rien n'est sauvegardé dans le cloud. La caisse fonctionne comme avant.
+msg_cloud_plan_ended	Le forfait cloud de cette boutique a pris fin — rien n'est sauvegardé dans le cloud. La caisse fonctionne comme avant.
+msg_cloud_support_only	Le forfait de cette boutique ne comprend que l'assistance — la sauvegarde cloud n'en fait pas partie.
+msg_cloud_retrieve_only	Le forfait cloud de cette boutique a pris fin. Sa copie dans le cloud peut encore être récupérée ; les nouveaux changements ne sont pas sauvegardés.
+msg_cloud_caught_up	À jour avec le cloud.
+msg_cloud_sync_in_progress	Synchronisation en cours…
+msg_cloud_paused_after_wipe	Synchronisation en pause après l'effacement — «Restaurer» ou «Repartir de zéro» dans «Sauvegarde».
+msg_cloud_not_backed_up	{n} changement(s) pas encore sauvegardé(s).
+msg_cloud_waiting_to_apply	{n} changement(s) du cloud en attente d'application.
+msg_cloud_unsent_and_waiting	{unsent} non envoyé(s) en local, {n} en attente d'application depuis le cloud.
+msg_cloud_sync_sent_received	Synchronisation cloud : envoyés {n} · reçus {total} · {state}
+msg_cloud_plan_live_size	Cloud en direct · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Cloud en direct
+msg_cloud_plan_paid_until	Forfait cloud de cette boutique : {plan}, payé jusqu'au {date}.
+msg_cloud_plan_open_ended	Forfait cloud de cette boutique : {plan}.
+msg_cloud_plan_in_grace	Le forfait cloud de cette boutique a pris fin le {date}. Il sauvegarde encore pendant peu de temps ; renouvelez-le depuis «Boutique cloud».
+msg_did_not_finish_a_page	«{name}» n’a pas terminé une page
+msg_did_not_finish_the_job	«{name}» n’a pas terminé l’impression
+msg_did_not_start_a_page	«{name}» n’a pas commencé une page
+msg_did_not_take_the_job	«{name}» n’a pas accepté l’impression
+msg_did_not_take_the_page	«{name}» n’a pas accepté la page
+msg_took_none_of_the_job	«{printer}» n’a rien accepté de l’impression
+msg_amount_cannot_be_negative	Le montant ne peut pas être négatif
+msg_android_printmanager_refused_the_image	Android PrintManager a refusé l’impression de l’image
+msg_android_printmanager_refused_the_job	Android PrintManager a refusé l’impression
+msg_android_has_no_system_printer	Android n’a pas de pilotes d’imprimante système pour les tickets cuisine — utilisez une adresse réseau (host:9100) dans Réglages → Imprimantes
+msg_android_print_service_is_only	Le service d’impression Android n’existe que sur Android
+msg_app_template_is_not_offered	Ce modèle d’application n’est pas proposé pour le moment
+msg_area_order_saved	Ordre des zones enregistré
+msg_at_most_custom_bill_lines	Au plus {n} lignes personnalisées sur l’addition
+msg_at_most_custom_kot_lines	Au plus {n} lignes personnalisées sur le KOT
+msg_backup_created	Sauvegarde créée
+msg_bluetooth_address_must_be_six	L’adresse Bluetooth doit faire six octets (reçu : {s}) — utilisez bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	L’impression Bluetooth n’est pas prise en charge sur ce système
+msg_bluetooth_write_failed_for_pair	Échec d’envoi Bluetooth vers {mac} — appairez l’imprimante et, si Android demande d’autoriser «Appareils à proximité», autorisez-le puis imprimez de nouveau
+msg_book_selected_add_opening_items	Livre choisi — ajoutez les articles d’ouverture / le crédit ci-dessous, puis «Terminé — ouvrir les livres»
+msg_booking_not_found	Réservation introuvable
+msg_busy	Occupé
+msg_cancelled	Annulé
+msg_cannot_change_owner_setup_this	Impossible de modifier la configuration du «Propriétaire» de cette façon
+msg_category_set_to_add_or	Catégorie réglée sur {category} — «Ajouter un article» ou «Enregistrer» pour le classer ici
+msg_checking_whatsapp	Vérification de WhatsApp…
+msg_could_not_read_that_backup	Impossible de lire cette sauvegarde
+msg_could_not_read_that_photo	Impossible de lire cette photo
+msg_could_not_read_the_category	Impossible de lire la photo de la catégorie : {e}
+msg_could_not_read_the_file	Impossible de lire le fichier : {e}
+msg_could_not_read_the_icon	Impossible de lire l’icône : {e}
+msg_could_not_read_the_photo	Impossible de lire la photo : {e}
+msg_could_not_read_the_picture	Impossible de lire l’image : {e}
+msg_could_not_remove_they_are	Impossible de retirer {removed_name} — cette personne fait encore partie de l’équipe
+msg_could_not_start_the_copy	Impossible de lancer la copie
+msg_count_the_drawer_and_type	Comptez le tiroir-caisse et saisissez les espèces
+msg_counted_cash_cannot_be_negative	Les espèces comptées ne peuvent pas être négatives
+msg_creating_backup	Création de la sauvegarde…
+msg_currency	Devise : {code}
+msg_customer_has_no_phone_number	Le client n’a pas de numéro de téléphone
+msg_customer_has_not_consented_to	Le client n’a pas accepté les messages WhatsApp
+msg_days_must_be_a_number	Le nombre de jours doit être un nombre (1–90)
+msg_decode_image	Décodage de l’image : {e}
+msg_deleting_cloud_backup	Suppression de la sauvegarde cloud…
+msg_device_gone	Appareil disparu
+msg_diagnostics_level	Niveau de diagnostic : {level}
+msg_diagnostics_not_ready	Diagnostic pas encore prêt
+msg_downloaded_shelf_is_empty	L’étagère des téléchargements est vide
+msg_encode_webp	Encodage WebP : {e}
+msg_enter_seconds_as_a_number	Saisissez les secondes en nombre (3–60)
+msg_factor_must_be_a_number	Le facteur doit être un nombre > 0
+msg_finish_owner_pin_setup_before	Terminez la configuration du PIN du «Propriétaire» avant d’ajouter du personnel
+msg_gateway_address_or_token_is	L’adresse ou le jeton de la passerelle est vide
+msg_guest_name_required	Nom du client requis
+msg_guests_can_t_be_negative	Le nombre de couverts ne peut pas être négatif
+msg_guests_must_be_a_whole	Le nombre de couverts doit être un nombre entier
+msg_icon_selected_tap_save_brand	Icône choisie — touchez «Enregistrer la marque»
+msg_importing_the_menu_template_on	Importation du modèle de menu sur l’appareil de la boutique…
+msg_items_must_be_a_number	Le nombre d’articles doit être un nombre (1–100)
+msg_local_wipe_done_cloud_delete	Effacement local terminé ; la suppression dans le cloud nécessite une session connectée
+msg_login_saved_for	Identifiant enregistré pour {who}
+msg_making_backup_copy	Copie de sauvegarde en cours…
+msg_menu_photos_ready	Photos du menu prêtes ({n})
+msg_missing_backups_import_branch_snapshot	Fichier backups/import_branch_snapshot.json manquant
+msg_missing_product	Produit manquant
+msg_name_required	Nom requis
+msg_new_pairing_code_devices_already	Nouveau code d’association {code} — les appareils déjà associés continuent de fonctionner
+msg_new_party_form_cleared	Nouveau tiers — formulaire vidé
+msg_no_autostart_folder_on_this	Aucun dossier de démarrage automatique sur ce système
+msg_no_books_open	Aucun livre ouvert
+msg_no_branch_matches	Aucune succursale ne correspond à «{branch}»
+msg_no_home_folder_on_this	Aucun dossier personnel sur ce système
+msg_no_local_server_tests_use	Pas de serveur local (les tests utilisent leurs propres livres)
+msg_no_local_server_yet_choose	Pas encore de serveur local — choisissez «Serveur»
+msg_no_menu_item_named	Aucun article du menu nommé «{name}»
+msg_no_store_path_to_save	Aucun emplacement de stockage pour enregistrer les imprimantes
+msg_no_such_uncleared_movement	Ce mouvement non compensé n’existe pas
+msg_not_a_picker_row	Ce n’est pas une ligne de liste
+msg_not_a_unit_row	Ce n’est pas une ligne d’unité
+msg_not_allowed	Non autorisé
+msg_not_allowed_for_your_role	Non autorisé pour votre rôle
+msg_not_allowed_to_change_whatsapp	Vous n’êtes pas autorisé à modifier le consentement WhatsApp
+msg_not_allowed_to_change_whatsapp_2	Vous n’êtes pas autorisé à modifier les réglages WhatsApp
+msg_not_allowed_to_send_whatsapp	Vous n’êtes pas autorisé à envoyer des additions par WhatsApp
+msg_not_allowed_to_test_whatsapp	Vous n’êtes pas autorisé à tester WhatsApp
+msg_not_base64	Ce n’est pas du base64
+msg_nothing_called_in_stock	Rien ne s’appelle «{item}» dans le stock
+msg_nothing_to_attach	Rien à joindre
+msg_os_document_needs_a_system	«Document OS» nécessite une file d’impression système — ceci est un appareil direct. Choisissez ESC/POS, ou utilisez une file nommée.
+msg_only_owner_can_add_branches	Seul le «Propriétaire» peut ajouter des succursales
+msg_only_owner_can_change_in	Seul le «Propriétaire» peut modifier la marque dans l’app
+msg_only_owner_can_export_a	Seul le «Propriétaire» peut exporter la journée d’une succursale
+msg_only_owner_can_import_a	Seul le «Propriétaire» peut importer la journée d’une succursale
+msg_only_owner_can_see_the	Seul le «Propriétaire» peut voir le regroupement
+msg_only_owner_can_switch_branch	Seul le «Propriétaire» peut changer de succursale
+msg_opening_csv_picker	Ouverture du sélecteur CSV…
+msg_opening_cash_cannot_be_negative	Le fonds de caisse ne peut pas être négatif
+msg_opening_cloud_shop	Ouverture de la boutique cloud…
+msg_opening_credit_for	Crédit d’ouverture pour {party}
+msg_opening_file_picker	Ouverture du sélecteur de fichiers…
+msg_opening_icon_picker	Ouverture du sélecteur d’icône…
+msg_opening_image_picker	Ouverture du sélecteur d’image…
+msg_opening_logo_picker	Ouverture du sélecteur de logo…
+msg_opening_photo_picker	Ouverture du sélecteur de photo…
+msg_png	PNG : {e}
+msg_pair_this_extra_till_to	Associez d’abord cette caisse supplémentaire à l’appareil de la boutique
+msg_payment_qr_cleared	QR de paiement retiré
+msg_photo_selected	Photo choisie : {file}
+msg_pick_a_category_first	Choisissez d’abord une catégorie
+msg_pick_a_party_first_parties	Choisissez d’abord un tiers (onglet «Tiers»)
+msg_pick_a_public_template	Choisissez un modèle public
+msg_pick_a_staff_member_to	Choisissez un membre du personnel à copier — pas le «Propriétaire»
+msg_pick_a_template	Choisissez un modèle
+msg_pick_who_to_edit_first	Choisissez d’abord qui modifier — puis «Retirer la sélection»
+msg_picker_cancelled	Sélection annulée
+msg_preset	Préréglage : {label}
+msg_qr	QR : {e}
+msg_quantity_must_be_a_whole	La quantité doit être un nombre entier
+msg_quantity_must_be_more_than	La quantité doit être supérieure à zéro
+msg_read_image	Lecture de l’image : {e}
+msg_receipt_copied_file_not_saved	Reçu copié · fichier non enregistré ({e})
+msg_reorder_level_must_be_a	Le seuil de réapprovisionnement doit être un nombre entier
+msg_restored_from_the_books_before	Restauré depuis {backup} — les livres d’avant sont enregistrés sous {saved}
+msg_restoring_backup	Restauration de la sauvegarde…
+msg_restoring_from_cloud	Restauration depuis le cloud…
+msg_roll_up_ready	Regroupement prêt
+msg_select_an_entry_first	Choisissez d’abord une écriture
+msg_server_database_missing	Base de données du serveur manquante
+msg_server_not_found	Serveur introuvable
+msg_set_a_upi_id_vpa	Indiquez un identifiant UPI (VPA) dans Réglages → Format de l'addition
+msg_set_amount_must_be_a	Le montant fixé doit être un nombre
+msg_set_up_owner_first_then	Configurez d’abord le «Propriétaire», puis ajoutez le personnel dans «Équipe»
+msg_sign_in_required	Connexion requise
+msg_sign_in_to_cloud_to	Connectez-vous au cloud pour supprimer la sauvegarde
+msg_sign_in_to_cloud_to_2	Connectez-vous au cloud pour restaurer
+msg_stamp_cleared	Cachet retiré
+msg_starting_with_this_computer_is	Le démarrage avec cet ordinateur n’est pas disponible ici
+msg_station_not_found	Station introuvable
+msg_storage_error	Erreur de stockage : {e}
+msg_that_booking_is_no_longer	Cette réservation n’est plus ouverte
+msg_this_bill_has_no_customer	Cette addition n’a pas de client — choisissez un tiers avec téléphone et consentement
+msg_this_install_already_has_a	Cette installation a déjà un serveur de boutique — utilisez Réglages → Sauvegarde → Restaurer la sauvegarde.
+msg_type_a_new_pin_a	Saisissez un nouveau PIN, un nouveau mot de passe, ou les deux
+msg_type_an_area_name_e	Saisissez un nom de zone (ex. AC)
+msg_type_like_buy_2_thali	Saisissez par exemple : Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	Saisissez le nom de la succursale où passer
+msg_type_the_uncleared_from_the	Saisissez le n° non compensé de la liste
+msg_usb_printer_not_found_plug	Imprimante USB {vid}:{pid} introuvable — branchez-la (OTG/hôte) ou utilisez host:9100
+msg_usb_printer_not_found_plug_2	Imprimante USB {vid}:{pid} introuvable — branchez-la ou utilisez host:9100
+msg_usb_printing_is_not_supported	L’impression USB n’est pas prise en charge sur ce système
+msg_usb_write_failed_for_usb	Échec d’envoi USB vers usb:{key} — branchez avec OTG et accordez l’autorisation USB
+msg_usb_has_no_cups_queue	USB {vid}:{pid} n’a pas de file CUPS — ajoutez l’imprimante dans Paramètres système → Imprimantes, ou utilisez host:9100
+msg_unknown_booking_status	Statut de réservation inconnu
+msg_unknown_picker_row	Ligne de liste inconnue
+msg_unlock_as_owner_to_change	Déverrouillez en tant que «Propriétaire» pour changer la marque
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud n’est pas configuré sur le Serveur
+msg_whatsapp_key_file_is_damaged	Le fichier de clé WhatsApp est endommagé — «Déconnecter» puis reconnectez
+msg_whatsapp_outcome_unknown_after_upload	Résultat WhatsApp inconnu après l’envoi du fichier — vérifiez la boîte d’envoi avant de réessayer ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Résultat WhatsApp inconnu — vérifiez la boîte d’envoi avant de réessayer ({m})
+msg_windows_does_not_know_the	Windows ne connaît pas l’imprimante «{name}»
+msg_write_webp	Écriture WebP : {e}
+msg_you_cannot_change_your_own	Vous ne pouvez pas modifier vos propres écrans ou droits — demandez au «Propriétaire»
+msg_a_slip_could_not_be	un ticket n’a pas pu être dessiné ou envoyé (erreur interne) — imprimez-le de nouveau
+msg_bad_bluetooth_address	adresse Bluetooth invalide {mac}
+msg_bad_usb_id	identifiant USB invalide
+msg_bad_usb_id_use_usb	identifiant USB invalide {raw} — utilisez usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	impossible d’ouvrir le socket Bluetooth — BlueZ est-il installé et le Bluetooth activé ?
+msg_cannot_open_usb_printer_windows	impossible d’ouvrir l’imprimante USB {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	impossible d’ouvrir {port} pour {what} (Windows error {code}) — est-elle allumée et à portée ?
+msg_cannot_open	impossible d’ouvrir {port} : {e}
+msg_cannot_reach_bluetooth_printer_pair	impossible de joindre l’imprimante Bluetooth {mac} ({err}) — appairez-la d’abord dans les paramètres système
+msg_content_targets_exist_on_android	les cibles content:// n’existent que sur Android
+msg_content_write_failed	échec d’écriture content://
+msg_decrypt_failed_reconnect_whatsapp_credential	échec du déchiffrement — reconnectez les identifiants WhatsApp
+msg_encrypt_failed	échec du chiffrement
+msg_full_patch_missing_books	livres absents du correctif complet
+msg_held_job_could_not_be	l’impression retenue {job} n’a pas pu être supprimée (Windows error {code}) ; lu : {read}
+msg_last_session_mode_must_be	le mode de la dernière session doit être serveur ou client
+msg_lp_did_not_start	lp n’a pas démarré ({e})
+msg_lpstat_did_not_start	lpstat n’a pas démarré ({e})
+msg_missing_sec_websocket_key	en-tête Sec-WebSocket-Key manquant
+msg_no_bluetooth_com_port_for	aucun port COM Bluetooth pour {mac} — appairez l’imprimante et activez un port série
+msg_no_bluetooth_serial_device_for	aucun périphérique série Bluetooth pour {mac} — appairez l’imprimante dans Paramètres système
+msg_no_printing_system_cups_add	aucun système d’impression (CUPS) — ajoutez l’imprimante de cuisine comme host:9100 dans Réglages → Imprimantes
+msg_pick_a_real_printer	choisissez une vraie imprimante
+msg_pick_the_kitchen_printer_by	choisissez l’imprimante de cuisine par son nom, ou utilisez une adresse réseau (host:9100) dans Réglages → Imprimantes
+msg_print_worker_failed_to_start	le service d’impression n’a pas démarré ({e})
+msg_print_worker_stopped_restart_the	le service d’impression s’est arrêté — redémarrez l’app, puis réessayez
+msg_printing_is_not_supported_on	l’impression n’est pas prise en charge sur ce système
+msg_secret_blob_too_short	bloc secret trop court
+msg_the_driver_of_did_not	le pilote de «{name}» n’a pas donné ses réglages
+msg_the_driver_of_did_not_2	le pilote de «{name}» ne s’est pas ouvert
+msg_the_driver_of_does_not	le pilote de «{name}» n’indique pas le papier choisi
+msg_the_driver_of_does_not_2	le pilote de {queue} n’indique pas le papier choisi
+msg_the_driver_of_lists_no	le pilote de {queue} n’indique aucun format de papier
+msg_the_job_could_not_be	l’impression n’a pas pu être retenue (Windows error {code})
+msg_the_job_s_size_could	la taille de l’impression n’a pas pu être lue (Windows error {code})
+msg_the_paper_is_chosen_in	le papier se choisit dans la boîte d’impression du système
+msg_the_paper_sizes_of_could	les formats de papier de {queue} n’ont pas pu être lus ({e})
+msg_the_slip_could_not_be	le ticket n’a pas pu être dessiné
+msg_the_spooled_job_could_not	l’impression en file n’a pas pu être lue (Windows error {code}) ; taille {size}
+msg_thermal_bytes_need_network_bluetooth	les octets thermiques demandent Réseau, Bluetooth, USB ou une file nommée — l’impression Android sert au «Document OS»
+msg_this_computer_has_no_default	cet ordinateur n’a pas d’imprimante par défaut
+msg_this_computer_has_no_printing	cet ordinateur n’a pas de système d’impression (CUPS) — le ticket a été ouvert à la place
+msg_ws_closed	ws fermé
+msg_ws_handshake_closed	poignée de main ws fermée
+msg_ws_handshake_too_large	poignée de main ws trop grande
+msg_ws_send_failed	échec d’envoi ws
+msg_ws_silent	ws muet
+msg_ws_upgrade_refused	passage en ws refusé : {why}
+msg_is_not_a_printer_address	{addr} n’est pas une adresse d’imprimante
+msg_for_kitchen_tickets_prefer_a	{detail} — pour les tickets cuisine, préférez une adresse réseau (host:9100) dans Réglages → Imprimantes
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} a besoin d’une file CUPS brute, ou utilisez host:9100
+msg_set_your_price_then_add	{name} — fixez votre prix, puis «Ajouter un article»
+msg_did_not_take_the_whole	{what} n’a pas accepté tout le ticket
+msg_empty_file	Fichier vide
+msg_unknown_guest_list	Liste d'invités inconnue «{other}»
+msg_party_not_found	Tiers introuvable
+msg_unknown_menu_template	Modèle de menu inconnu «{template_id}»
+msg_csv_must_be_utf_8	Le CSV doit être du texte UTF-8
+msg_unknown_bank_movement	Mouvement bancaire inconnu
+msg_branch_not_found	Établissement introuvable
+msg_only_owner_or_admin_can	Seul le Propriétaire ou l'Administration peut effacer l'historique
+msg_that_item_is_no_longer	Cet article n'est plus dans Articles
+msg_private_code_must_be_digits	Le code privé doit compter {PRIVATE_CODE_LEN} chiffres
+msg_private_code_must_be_digits_2	Le code privé ne doit contenir que des chiffres
+msg_unsupported_catalogue_index_schema_want	Schéma d'index du catalogue {n} non pris en charge (attendu : {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Schéma de manifeste du catalogue {n} non pris en charge (attendu : {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Manifeste du catalogue sans identifiant
+msg_catalogue_manifest_missing_title	Manifeste du catalogue sans titre
+msg_template_id_required	Identifiant de modèle requis
+msg_unsafe_catalogue_path	Chemin de catalogue non sûr «{rel}»
+msg_download_state	état du téléchargement : {e}
+msg_checksum_mismatch	Somme de contrôle incorrecte : {rel}
+msg_unsupported_items_index_schema_want	Schéma d'index des articles {n} non pris en charge (attendu : {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Les packs de l'étagère sont uniquement publics
+msg_stub_template	modèle de base : {e}
+msg_catalogue_manifest_missing_template	Manifeste du catalogue sans modèle
+msg_template_checksum_mismatch	Somme de contrôle du modèle incorrecte
+msg_no_template_json_in	Aucun template.json dans {path}
+msg_currency_scale_overflow	Dépassement de l'échelle de la devise
+msg_amount_overflow	Dépassement du montant
+msg_money_overflow	Dépassement de la somme
+msg_bad_modifier_price_for	Prix d'option incorrect pour «{name}»
+msg_modifier_price_cannot_be_negative	Le prix d'une option ne peut pas être négatif
+msg_option_group_needs_a_name	Le groupe d'options doit avoir un nom (ex. Size*: Small=199 ou Toppings+3: …)
+msg_bad_max_after_in_use	Maximum incorrect après + dans «{raw}» — écrivez Toppings+3:
+msg_add_on_max_is_at	Le maximum de suppléments est de 20
+msg_bad_schedule_price_in	Prix horaire incorrect dans «{part}»
+msg_schedule_price_cannot_be_negative	Le prix horaire ne peut pas être négatif
+msg_schedule_window_needs_a_time	La plage horaire doit avoir des heures
+msg_schedule_needs_hh_mm_hh	L'horaire doit être au format HH:MM-HH:MM dans «{part}»
+msg_time_range_needs_hh_mm	La plage horaire doit être au format HH:MM-HH:MM, reçu «{s}»
+msg_bad_time_want_hh_mm	Heure incorrecte «{s}» (format HH:MM)
+msg_bad_day	Jour incorrect «{a}»
+msg_not_a_branch_snapshot	Ce n'est pas un instantané d'établissement : {e}
+msg_not_a_plain_http_s	ce n'est pas une simple adresse http(s)
+msg_a_development_build_talks_only	une version de développement ne parle qu'à cette machine ou au réseau local, pas à {host}
+msg_a_release_build_talks_to	une version publiée ne parle à la production qu'en https
+msg_a_release_build_never_talks	une version publiée ne parle jamais à une adresse locale ou du réseau local ({host})
+msg_type_a_range_like_d1	Saisissez une plage comme D1-D20
+msg_quantity_required	Quantité requise
+msg_quantity_must_be_a_number	La quantité doit être un nombre
+msg_amount_required	Montant requis
+msg_invalid_amount	Montant non valide
+msg_too_many_decimal_places	Trop de décimales
+msg_invalid_percent	Pourcentage non valide
+msg_percent_must_be_between_0	Le pourcentage doit être compris entre 0 et 100
+msg_this_template_is_for_not	Ce modèle est pour {app}, pas pour Khaynjo
+msg_this_template_needs_a_newer	Ce modèle nécessite un Khaynjo plus récent — mettez d'abord l'app à jour
+msg_windows_did_not_allow_it	Windows ne l'a pas autorisé (la demande d'administrateur a été refusée)
+msg_the_firewall_rule_was_not	La règle du pare-feu n'a pas été ajoutée — demandez à la personne qui gère le compte administrateur de ce PC
+msg_no_admin_prompt_on_this	Pas de demande d'administrateur sur cet ordinateur (pkexec : {e}) — ouvrez TCP {DEFAULT_PORT} et UDP {DISCOVERY_PORT} dans son pare-feu
+msg_the_firewall_still_blocks_tcp	Le pare-feu bloque encore TCP {DEFAULT_PORT} — ouvrez-le dans les réglages du pare-feu
+msg_could_not_free_port_for	Impossible de libérer le port {DEFAULT_PORT} pour cet établissement — redémarrez l'app
+msg_shop_lan_is_starting_tap	Le réseau local de l'établissement démarre — touchez de nouveau Autoriser les caisses supplémentaires
+msg_port_is_busy_close_the	Le port {DEFAULT_PORT} est occupé — fermez l'autre app de caisse sur cet ordinateur, puis touchez de nouveau Autoriser les caisses supplémentaires ({e})
+msg_every_sent_dish_is_skipped	Tous les envoyés sont exclus — appuyez sur «À imprimer» pour ceux à reprendre
+msg_missing_kot_id_send_a	Identifiant de KOT manquant — envoyez d'abord un KOT, puis imprimez de nouveau
+msg_kot_has_no_dishes_to	Le KOT {kot_no} n'a aucun plat à imprimer
+msg_not_allowed_to_reprint_kitchen	Réimpression cuisine non autorisée : {name}
+msg_no_cancelled_dishes_on_this	Aucun plat annulé sur cette commande
+msg_not_allowed_to_print_kitchen	Impression cuisine non autorisée : {name}
+msg_connection_closed_before_the_request	connexion fermée avant la fin de la requête
+msg_customer_not_found_pick_an	Client introuvable — choisissez un tiers existant
+msg_customer_required	Client requis
+msg_bad_pay_method	mode de paiement incorrect
+msg_table_not_found_2	table introuvable
+msg_needs_a_customer	{what} nécessite un client
+msg_multi_tender_sale_must_use	Une vente à plusieurs paiements doit utiliser le mode de paiement Partager
+msg_amount_does_not_fit_in	Le montant {value} ne tient pas dans un entier 64 bits (dépassement)
+msg_expected_a_whole_number_got	Nombre entier attendu, reçu {value}
+msg_could_not_build_bill_image	impossible de créer l'image de l'addition
+msg_these_books_were_written_by	Ces livres ont été écrits par un Khaynjo plus récent (schéma {from}). Installez cette version pour les ouvrir — cette version n'ouvre que le schéma {SCHEMA_VERSION} et antérieurs. Vos fichiers n'ont pas été modifiés.
+msg_could_not_check_the_books	Impossible de vérifier les livres : {e}
+msg_these_books_are_damaged_restore	Ces livres sont endommagés ({check}). Restaurez une sauvegarde depuis Réglages → Sauvegarde (ou copiez un .sqlite3 valide dans le dossier des sauvegardes). Le fichier n'a pas été mis à niveau.
+msg_owner_pin_is_already_set	Le PIN du Propriétaire est déjà défini
+msg_pin_must_be_4_12	Le PIN doit compter 4 à 12 chiffres
+msg_owner_account_missing	Compte du Propriétaire manquant
+msg_no_pin_reset_is_pending	Aucune réinitialisation de PIN en attente
+msg_choose_a_pin_other_than	Choisissez un PIN autre que 0000
+msg_pairing_code_missing	code d'appairage manquant
+msg_server_address_required	Adresse du serveur requise
+msg_server_id_missing	identifiant du serveur manquant
+msg_opening_credit_is_only_during	Le crédit d'ouverture n'est possible que pendant la configuration
+msg_only_the_owner_can_seed	Seul le Propriétaire peut saisir un crédit d'ouverture
+msg_opening_balance_must_be_0	Le solde d'ouverture doit être > 0
+msg_table_name_required	Nom de table requis
+msg_a_table_named_already_exists	Une table nommée {name} existe déjà
+msg_this_table_has_an_open	Cette table a une commande ouverte — encaissez-la, déplacez-la ou libérez-la d'abord
+msg_product_not_found	Produit introuvable
+msg_no_printer_for_that_place	Aucune imprimante pour cet endroit — attribuez-en une sur l'appareil de l'établissement
+msg_kitchen_no_station_does_not	Cuisine (sans station) n'imprime pas
+msg_enter_at_least_one_payment	Saisissez au moins un montant de paiement
+msg_do_not_nest_mixed_pay	N'imbriquez pas de paiement mixte
+msg_use_cash_upi_card_and	Utilisez Espèces, UPI, Carte et/ou Crédit
+msg_each_tender_can_appear_only	Chaque moyen de paiement ne peut apparaître qu'une fois
+msg_pick_a_customer_for_the	Choisissez un client pour la part en Crédit
+msg_payment_parts_must_equal_bill	Les parts du paiement ({sum}) doivent égaler l'addition ({charged})
+msg_a_0_bill_needs_one	Une addition à ₹0 nécessite un moyen de paiement à ₹0
+msg_each_payment_amount_must_be	Chaque montant de paiement doit être > 0
+msg_expense_must_be_0	La dépense doit être > 0
+msg_not_allowed_to_log_expenses	Non autorisé à saisir des dépenses
+msg_say_how_the_expense_was	Indiquez comment la dépense a été payée
+msg_payment_parts_must_equal_the	Les parts du paiement ({sum}) doivent égaler la dépense ({amount_paise})
+msg_each_part_must_be_0	Chaque part doit être > 0, payée en espèces, par banque, UPI/rail ou carte
+msg_amount_must_be_0	Le montant doit être > 0
+msg_not_allowed_to_post_bank	Non autorisé à saisir des mouvements bancaires
+msg_bank_movement_not_found	Mouvement bancaire introuvable
+msg_unknown_language	Langue inconnue
+msg_unknown_country_code	Code pays inconnu «{code}»
+msg_tax_rate_name_required	Nom du taux de taxe requis
+msg_tax_rate_must_be_between	Le taux de taxe doit être compris entre 0 % et 100 %
+msg_tax_rate_not_found	Taux de taxe introuvable
+msg_no_tax_rate_named_type	Aucun taux de taxe nommé «{typed}» — saisissez un nom ou un pourcentage
+msg_tax_must_be_between_0	La taxe en % doit être comprise entre 0 et 100
+msg_only_the_owner_can_change	Seul le Propriétaire peut modifier les caisses supplémentaires
+msg_only_the_owner_can_change_2	Seul le Propriétaire peut modifier les ventes à valeur nulle
+msg_period_must_be_1_90	La période doit être de 1 à 90 jours
+msg_show_between_1_and_100	Affichez entre 1 et 100 articles
+msg_use_jpg_jpeg_png_or	Utilisez jpg, jpeg, png ou webp (enregistré en WebP)
+msg_business_name_required	Nom de l'entreprise requis
+msg_active_branch_missing	Établissement actif manquant
+msg_branch_name_required	Nom de l'établissement requis
+msg_branch_name_already_used	Nom d'établissement déjà utilisé
+msg_category_not_found	Catégorie introuvable
+msg_category_name_required	Nom de catégorie requis
+msg_station_name_required	Nom de station requis
+msg_a_kitchen_station_named_already	Une station de cuisine nommée {name} existe déjà
+msg_station_required	Station requise
+msg_stock_change_must_not_be	La variation de stock ne doit pas être nulle
+msg_not_enough_stock_for_on	Stock insuffisant pour {item} : {on_hand} en stock
+msg_purchase_needs_at_least_one	Un achat nécessite au moins un article
+msg_on_account_purchase_needs_a	Un achat à crédit nécessite un tiers fournisseur
+msg_supplier_party_not_found	Tiers fournisseur introuvable
+msg_purchase_quantity_must_be_0	La quantité achetée doit être > 0
+msg_unit_cost_cannot_be_negative	Le coût unitaire ne peut pas être négatif
+msg_product_not_found_2	Produit introuvable : {product_id}
+msg_type_delete_cloud_to_wipe	Saisissez DELETE CLOUD pour effacer aussi la sauvegarde dans le cloud
+msg_snapshot_has_no_branch_id	L'instantané n'a pas d'identifiant d'établissement
+msg_that_snapshot_is_from_this	Cet instantané provient de l'établissement de cet appareil
+msg_type_the_variants_e_g	Saisissez les variantes, ex. Half=120, Full=200
+msg_note_text_required	Texte de la note requis
+msg_use_jpg_jpeg_png_or_2	Utilisez jpg, jpeg, png ou webp
+msg_use_pdf_or_txt	Utilisez pdf ou txt
+msg_unknown_attachment_entity	Élément de pièce jointe inconnu
+msg_no_file_on_this_attachment	Aucun fichier dans cette pièce jointe
+msg_credit_limit_exceeded_outstanding_limit	Plafond de crédit dépassé : encours {owed} / plafond {limit} (paise)
+msg_not_enough_stock_for_on_2	Stock insuffisant pour {item} : {on_hand} en stock, {qty} sur l'addition
+msg_voucher_balance_changed_clear_redeem	Le solde du bon a changé — retirez l'utilisation et réessayez
+msg_split_parts_must_equal_bill	Les parts ({sum}) doivent égaler l'addition ({total_paise})
+msg_amend_reason_required	Motif de modification requis
+msg_only_completed_sales_can_be	Seules les ventes terminées peuvent être modifiées
+msg_sale_not_found_or_not	Vente introuvable ou non modifiable
+msg_not_allowed_to_void	Non autorisé à annuler
+msg_void_reason_required	Motif d'annulation requis
+msg_sale_not_found_or_already	Vente introuvable ou déjà annulée
+msg_not_allowed_to_undo	Non autorisé à défaire
+msg_sale_already_voided	Vente déjà annulée
+msg_too_late_to_undo_void	Trop tard pour défaire — annulez plutôt la vente depuis Livre du jour
+msg_only_the_seller_can_undo	Seul le vendeur peut défaire cette vente
+msg_not_allowed_to_refund	Non autorisé à rembourser
+msg_refund_reason_required	Motif de remboursement requis
+msg_sale_not_found_or_not_2	Vente introuvable ou non remboursable
+msg_only_the_owner_can_forget	Seul le Propriétaire peut oublier un appareil associé
+msg_only_the_owner_can_change_3	Seul le Propriétaire peut changer le code d'appairage
+msg_the_two_pins_do_not	Les deux PIN ne correspondent pas
+msg_emergency_pin_must_be_4	Le PIN d'urgence doit compter 4 à 12 chiffres
+msg_choose_a_pin_that_is	Choisissez un PIN qui n'est le PIN de déverrouillage de personne (y compris le vôtre)
+msg_choose_a_pin_that_is_2	Choisissez un PIN qui n'est le mot de passe de connexion de personne
+msg_emergency_server_login_needs_a	La connexion d'urgence au serveur nécessite un nom d'utilisateur ou un e-mail
+msg_the_two_passwords_do_not	Les deux mots de passe ne correspondent pas
+msg_emergency_server_password_must_be	Le mot de passe d'urgence du serveur doit compter au moins 6 caractères
+msg_choose_a_password_that_is	Choisissez un mot de passe qui n'est le mot de passe de connexion de personne
+msg_choose_a_password_that_is_2	Choisissez un mot de passe qui n'est le PIN de déverrouillage de personne
+msg_choose_a_username_that_is	Choisissez un nom d'utilisateur qui n'est l'identifiant d'aucun membre du personnel
+msg_choose_a_username_that_is_2	Choisissez un nom d'utilisateur différent de votre e-mail cloud habituel
+msg_pick_staff_not_owner_for	Choisissez Personnel, pas Propriétaire, pour ce mode de déverrouillage
+msg_owner_admin_or_manager_pin	PIN du Propriétaire, de l'Administration ou du Responsable requis pour approuver
+msg_that_pin_is_not_an	Ce PIN n'est pas celui du Propriétaire, de l'Administration ou d'un Responsable
+msg_could_not_allocate_a_free	Impossible d'attribuer un nom d'utilisateur libre
+msg_staff_name_required	Nom du membre du personnel requis
+msg_username_required	Nom d'utilisateur requis
+msg_username_is_already_used_pick	Le nom d'utilisateur «{login_id}» est déjà pris — choisissez-en un autre
+msg_not_allowed_to_manage_team	Non autorisé à gérer l'équipe
+msg_cannot_create_or_assign_owner	Impossible de créer ou d'attribuer le Propriétaire de cette façon
+msg_cannot_give_a_job_above	Impossible d'attribuer un poste supérieur au vôtre
+msg_cannot_grant_screens_you_do	Impossible d'accorder des écrans que vous n'avez pas
+msg_cannot_grant_rights_you_do	Impossible d'accorder des droits que vous n'avez pas
+msg_cannot_change_owner_this_way	Impossible de modifier le Propriétaire de cette façon
+msg_only_the_owner_can_change_4	Seul le Propriétaire peut modifier une personne au-dessus de votre poste
+msg_staff_not_found	Membre du personnel introuvable
+msg_cannot_change_owner_permissions_this	Impossible de modifier les droits du Propriétaire de cette façon
+msg_staff_not_found_or_is	Membre du personnel introuvable ou Propriétaire
+msg_cannot_change_owner_login_this	Impossible de modifier l'identifiant du Propriétaire de cette façon
+msg_password_must_be_at_least	Le mot de passe doit compter au moins 4 caractères
+msg_only_the_user_can_change	Seul l'utilisateur peut changer son propre mot de passe
+msg_only_you_can_change_your	Vous seul pouvez changer votre propre PIN
+msg_only_they_can_change_their	Seule la personne concernée peut changer son propre PIN
+msg_cannot_deactivate_yourself	Impossible de vous désactiver vous-même
+msg_table_is_already_in_use	La table est déjà occupée
+msg_table_is_not_running	La table n'est pas en cours
+msg_this_table_has_an_open_2	Cette table a une addition ouverte — enregistrez d'abord le paiement, elle sera alors libérée
+msg_not_allowed_for_kitchen	Non autorisé pour la cuisine
+msg_ticket_already_finished	Ticket déjà terminé
+msg_only_a_finished_ticket_can	Seul un ticket terminé peut être rappelé
+msg_that_ticket_is_too_old	Ce ticket est trop ancien pour être rappelé
+msg_cannot_recall_this_ticket	Impossible de rappeler ce ticket
+msg_scheme_name_required	Nom de l'offre requis
+msg_party_name_required	Nom du tiers requis
+msg_has_a_debtor_advance_balance	{name} a un solde débiteur/avance — réglez-le ou passez-le en perte avant de supprimer
+msg_has_a_creditor_ap_balance	{name} a un solde créditeur (fournisseur) — payez-le ou passez-le en perte avant de supprimer
+msg_not_allowed_to_collect_credit	Non autorisé à encaisser du crédit
+msg_use_cash_upi_rail_or	Utilisez Espèces, UPI/rail ou Carte
+msg_only_owner_manager_can_write	Seul le Propriétaire/Responsable peut passer du crédit en perte
+msg_nothing_to_write_off_balance	Rien à passer en perte — le solde est déjà nul
+msg_write_off_needs_a_reason	Le passage en perte nécessite un motif
+msg_nothing_payable_for_this_party	Rien à payer pour ce tiers
+msg_only_owner_manager_can_write_2	Seul le Propriétaire/Responsable peut passer des dettes en perte
+msg_nothing_to_write_off	Rien à passer en perte
+msg_only_the_owner_can_change_5	Seul le Propriétaire peut choisir les unités proposées dans les sélecteurs
+msg_unknown_unit	Unité inconnue «{code}»
+msg_unit_code_and_name_required	Code et nom de l'unité requis
+msg_is_a_currency_not_a	«{code}» est une devise, pas une unité de mesure — l'argent ne se convertit jamais comme un poids ou une longueur
+msg_need_two_different_unit_codes	Il faut deux codes d'unité différents
+msg_conversion_factor_must_be_0	Le facteur de conversion doit être > 0
+msg_unit_does_not_exist_add	L'unité «{code}» n'existe pas — ajoutez d'abord l'unité
+msg_is_a_standard_unit_its	«{from_code}» est une unité standard — ses conversions sont fixes et automatiques. Définissez plutôt l'autre unité (ex. 1 sac = 25 kg)
+msg_cannot_link_to_different_kinds	Impossible de lier {from_code} ({a}) à {to_code} ({b}) — types de mesure différents
+msg_that_would_make_a_loop	Cela créerait une boucle — «{to_code}» ramène déjà à «{from_code}»
+msg_cannot_convert_to_different_kinds	Impossible de convertir {from_code} ({from_family}) en {to_code} ({to_family}) — types de mesure différents
+msg_converted_quantity_is_too_large	La quantité convertie est trop grande
+msg_could_not_write_the_backup	Impossible d'écrire la sauvegarde dans {path} : {e}
+msg_could_not_copy_the_backup	Impossible de copier la sauvegarde dans {path} : {e}
+msg_no_backup_at	Aucune sauvegarde à {path}
+msg_could_not_restore_the_books	Restauration impossible — les livres étaient occupés ; réessayez
+msg_not_enough_stock_for_on_3	Stock insuffisant pour {name} : {on_hand} en stock, la modification en demande {qty}
+msg_is_damaged_pick_another_backup	{file} est endommagé ({check}) — choisissez une autre sauvegarde
+msg_is_another_app_s_backup	{file} est la sauvegarde d'une autre app, pas de ces livres
+msg_was_made_by_a_newer	{file} a été créé par un Khaynjo plus récent (schéma {n}) ; cette version ouvre jusqu'au schéma {SCHEMA_VERSION}
+msg_bad_counter_draft	Brouillon de comptoir incorrect : {e}
+msg_no_open_counter_draft_with	Aucun brouillon de comptoir ouvert avec cet identifiant
+msg_nothing_to_park_add_items	Rien à mettre en attente : ajoutez des articles au panier
+msg_that_counter_draft_is_no	Ce brouillon de comptoir n'est plus ouvert
+msg_waitlist_entry_not_found_or	Entrée de la liste d'attente introuvable ou déjà placée
+msg_waitlist_entry_not_found	Entrée de la liste d'attente introuvable
+msg_only_unsent_lines_can_change	Seules les lignes non envoyées peuvent changer de cuisine
+msg_no_open_order_on_that	Aucune commande ouverte sur cette table
+msg_no_open_bill	Aucune addition ouverte
+msg_need_at_least_as_many	Il faut au moins autant d'articles que de convives pour partager à parts égales
+msg_assign_seat_numbers_on_at	Attribuez d'abord des numéros de place à au moins deux groupes d'articles
+msg_no_items_in_that_category	Aucun article dans cette catégorie
+msg_price_cannot_be_negative	Le prix ne peut pas être négatif
+msg_give_a_percent_or_a	Indiquez un pourcentage ou un montant fixe
+msg_top_up_must_be_positive	La recharge doit être positive
+msg_spend_must_be_positive	La dépense doit être positive
+msg_wallet_has_only	Le portefeuille ne contient que {amount}
+msg_voucher_code_required	Code du bon requis
+msg_voucher_amount_must_be_positive	Le montant du bon doit être positif
+msg_voucher_not_found	Bon introuvable
+msg_wrong_pin	PIN erroné
+msg_is_already_clocked_in	{name} a déjà pointé son arrivée
+msg_is_not_clocked_in	{name} n'a pas pointé son arrivée
+msg_add_at_least_one_line	Ajoutez au moins une ligne
+msg_purchase_order_not_found	Bon de commande introuvable
+msg_po_already_received_or_cancelled	Bon de commande déjà reçu ou annulé
+msg_unknown_product	Produit inconnu {pid}
+msg_no_lines_to_transfer	Aucune ligne à transférer
+msg_bad_transfer_file	Fichier de transfert incorrect : {e}
+msg_bad_aggregator_file	Fichier d'agrégateur incorrect : {e}
+msg_at_most_dishes_at_a	Au plus {GUEST_ORDER_MAX_ITEMS} plats à la fois
+msg_no_owner_on_books	Aucun propriétaire dans les livres
+msg_that_dish_is_not_on	Ce plat n'est pas sur le menu des clients — rien n'a été ajouté
+msg_type_a_message_first	Saisissez d'abord un message
+msg_channel_must_be_sms_or	Le canal doit être sms ou whatsapp
+msg_is_not_a_quantity	«{value}» n'est pas une quantité
+msg_must_be_more_than_0	«{value}» doit être supérieur à 0
+msg_write_as_item_quantity_e	Écrivez «{part}» sous la forme Article=quantité, ex. Rice=0.2
+msg_reorder_level_can_t_be	Le seuil de réapprovisionnement ne peut pas être négatif
+msg_missing_kot_id	Identifiant de KOT manquant
+msg_unknown_kot	KOT inconnu : {id}
+msg_use_numbers_like_1_to	Utilisez des nombres comme 1 à 20
+msg_add_at_most_200_tables	Ajoutez au plus 200 tables à la fois
+msg_stock_move_missing_id	stock.move sans identifiant
+msg_stock_ran_out_while_charging	Stock épuisé pendant l'encaissement de {product_id}
+msg_read	Lecture de {path} : {e}
+msg_write	Écriture de {path} : {e}
+msg_only_the_owner_can_export	Seul le Propriétaire peut exporter l'établissement comme modèle
+msg_is_not_empty	{path} n'est pas vide
+msg_scheme_names_an_item_that	L'offre {scheme} cite un article qui n'est plus au menu
+msg_no_usable_template_json_in	Aucun template.json utilisable dans {path} : {e}
+msg_tax_rate_must_be_between_2	Taux de taxe {name} : doit être compris entre 0 % et 100 %
+msg_recipe_names_not_in_this	{dish} : la recette cite {item} — absent de ce modèle
+msg_scheme_no_item_named	Offre {scheme} : aucun article nommé {name}
+msg_shop_logo	Logo de l'établissement : {e}
+msg_unknown_staff_role	Rôle du personnel inconnu «{role}»
+msg_unknown_kot_slip_in_shop	kot_slip inconnu «{other}» dans shop_defaults.json
+msg_write_thumb	Écriture de la miniature : {e}
+msg_type_the_amount_first	Saisissez d'abord le montant
+msg_only_one_way_can_be	Un seul moyen peut rester vide (il prend le reste)
+msg_each_way_needs_an_amount	Chaque moyen doit avoir un montant supérieur à zéro
+msg_the_other_ways_already_cover	Les autres moyens couvrent déjà le montant — retirez celui qui est vide
+msg_the_ways_add_up_to	Les moyens totalisent {:.2}, et non {:.2}
 msg_no_table_named	Aucune table nommée «{name}»
 msg_cancelled_no_slip	Annulé : {item} — visible sur l'écran Cuisine ; l'impression auto des KOT est désactivée, donc pas de bon d'annulation
 msg_cancelled_slip	Annulé : {item} — la cuisine reçoit un bon d'annulation
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	la commande est maintenant à l'état «Addition» ; tou
 msg_no_bill_printer	Addition non imprimée — aucune imprimante d'addition. Réglages → Format addition et KOT → Addition → Imprimantes pour la facture
 dc_bills	{n} additions
 dc_one_bill	1 addition
+rp_today_by_close	Aujourd'hui (selon la clôture)
+rp_today_by_midnight	Aujourd'hui (jusqu'à minuit)
+rp_outstanding_pack	Encours / débit–crédit
+rp_debit_credit	Débit / crédit (comptes de tiers)
+rp_party_aging	Encours par tiers (ancienneté)
+rp_whom_we_owe	À qui nous devons (fournisseurs)
+rp_party_net	Position nette par tiers
+rp_balance_sheet_title	{venue} — bilan (exploitation)
+rp_assets	Actif
+rp_liabilities	Passif
+rp_recent_bank	Banque / livre de caisse récents
+rp_period_books	Livres de la période {from} → {to}
+rp_dr_row	Déb. {party} · {amount}
+rp_cr_row	Créd. {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} j · courant
+rp_aging_due	{party} · {amount} · {n} j · échu
+rp_aging_overdue	{party} · {amount} · {n} j · en retard
+rp_aging_advance	{party} · {amount} · avance
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} j · courant
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} j · échu
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} j · en retard
+rp_net_they_owe	{party} · Clients {ar} · Fourn. {ap} · net {net} (nous doit)
+rp_net_we_owe	{party} · Clients {ar} · Fourn. {ap} · net {net} (nous lui devons)
+rp_net_squared	{party} · Clients {ar} · Fourn. {ap} · net {net} (soldé)
+rp_as_of	Au {date}
+rp_no_balances	Aucun solde.
+rp_no_open_balances	Aucun solde ouvert.
+rp_no_open_payables	Aucune dette fournisseur ouverte.
+rp_no_ar_ap	Aucun solde clients/fournisseurs.
+rp_no_bank_posts	Aucune écriture bancaire pour l'instant.
+rp_move_till_to_bank	{day} Caisse → banque {amount}
+rp_move_bank_to_till	{day} Banque → caisse {amount}
+rp_move_bank_in	{day} Versement banque {amount}
+rp_move_bank_out	{day} Retrait banque {amount}
+rp_bills	Additions
+rp_items_sold	Articles vendus
+rp_revenue	Chiffre d'affaires
+rp_cogs	Coût des ventes
+rp_gross	Brut (CA − coût des ventes)
+rp_net_after_expenses	Net (brut − dépenses)
+rp_bank_balance_now	Solde bancaire actuel
+rp_they_owe_us	Ils nous doivent (débit / clients)
+rp_we_owe_them	Nous leur devons (crédit / fournisseurs)
+rp_total_debit	Total débit (clients)
+rp_total_credit	Total crédit (fournisseurs)
+rp_age_0_7	0–7 j
+rp_age_8_30	8–30 j
+rp_age_31	31+ j
+rp_advances_held	Avances reçues
+rp_total_we_owe	Total dû
+rp_cash_in_hand	Espèces en caisse
+rp_debtors	Débiteurs (nous doivent)
+rp_total_assets	Total actif
+rp_creditors	Créanciers (nous leur devons)
+rp_total_liabilities	Total passif
+rp_net_position	Position nette (actif − passif)

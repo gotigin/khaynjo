@@ -1447,6 +1447,545 @@ msg_table_order_changed	Die Bestellung dieses Tisches hat sich geändert — ers
 msg_cloud_delete_pending	Die Cloud-Sicherung ist noch nicht gelöscht ({why}). Der Cloud-Sync bleibt aus, bis sie gelöscht ist; Khaynjo versucht es weiter.
 msg_cloud_sign_in_ended	Ihre Anmeldung bei der Khaynjo-Cloud ist beendet, daher wird dieser Laden nicht gesichert. Melden Sie sich unter Einstellungen → Khaynjo-Konto erneut an.
 msg_cloud_changes_held	Sicherung von {n} Änderung(en) nicht möglich: Die Khaynjo-Cloud hat sie beiseitegelegt. Sie bleiben auf diesem Gerät; neuere Änderungen werden wie gewohnt gesichert.
+msg_cloud_no_plan	Dieser Laden hat keinen Live-Cloud-Plan — nichts wird in der Cloud gesichert. Die Kasse funktioniert wie bisher.
+msg_cloud_plan_ended	Der Cloud-Plan dieses Ladens ist beendet — nichts wird in der Cloud gesichert. Die Kasse funktioniert wie bisher.
+msg_cloud_support_only	Der Plan dieses Ladens umfasst nur Support — Cloud-Sicherung ist nicht enthalten.
+msg_cloud_retrieve_only	Der Cloud-Plan dieses Ladens ist beendet. Seine Cloud-Kopie kann noch abgerufen werden; neue Änderungen werden nicht gesichert.
+msg_cloud_caught_up	Mit der Cloud auf dem neuesten Stand.
+msg_cloud_sync_in_progress	Synchronisierung läuft…
+msg_cloud_paused_after_wipe	Sync nach dem Löschen angehalten — «Wiederherstellen» oder «Neu anfangen» unter «Sicherung».
+msg_cloud_not_backed_up	{n} Änderung(en) noch nicht gesichert.
+msg_cloud_waiting_to_apply	{n} Cloud-Änderung(en) warten auf Übernahme.
+msg_cloud_unsent_and_waiting	{unsent} lokal nicht gesendet, {n} aus der Cloud warten auf Übernahme.
+msg_cloud_sync_sent_received	Cloud-Sync: gesendet {n} · empfangen {total} · {state}
+msg_cloud_plan_live_size	Live-Cloud · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Live-Cloud
+msg_cloud_plan_paid_until	Cloud-Plan dieses Ladens: {plan}, bezahlt bis {date}.
+msg_cloud_plan_open_ended	Cloud-Plan dieses Ladens: {plan}.
+msg_cloud_plan_in_grace	Der Cloud-Plan dieses Ladens ist am {date} abgelaufen. Er sichert noch kurze Zeit; verlängern Sie ihn im «Cloud-Shop».
+msg_did_not_finish_a_page	„{name}“ hat eine Seite nicht fertig gedruckt
+msg_did_not_finish_the_job	„{name}“ hat den Auftrag nicht abgeschlossen
+msg_did_not_start_a_page	„{name}“ hat keine Seite begonnen
+msg_did_not_take_the_job	„{name}“ hat den Auftrag nicht angenommen
+msg_did_not_take_the_page	„{name}“ hat die Seite nicht angenommen
+msg_took_none_of_the_job	„{printer}“ hat nichts vom Auftrag angenommen
+msg_amount_cannot_be_negative	Betrag darf nicht negativ sein
+msg_android_printmanager_refused_the_image	Android PrintManager hat den Bildauftrag abgelehnt
+msg_android_printmanager_refused_the_job	Android PrintManager hat den Auftrag abgelehnt
+msg_android_has_no_system_printer	Android hat keine Systemdruckertreiber für Küchenbons — Netzwerkadresse (host:9100) unter Einstellungen → Drucker verwenden
+msg_android_print_service_is_only	Den Android-Druckdienst gibt es nur auf Android
+msg_app_template_is_not_offered	App-Vorlage wird derzeit nicht angeboten
+msg_area_order_saved	Reihenfolge der Bereiche gespeichert
+msg_at_most_custom_bill_lines	Höchstens {n} eigene Rechnungszeilen
+msg_at_most_custom_kot_lines	Höchstens {n} eigene KOT-Zeilen
+msg_backup_created	Sicherung erstellt
+msg_bluetooth_address_must_be_six	Bluetooth-Adresse muss sechs Bytes haben (erhalten: {s}) — bt:AA:BB:CC:DD:EE:FF verwenden
+msg_bluetooth_printing_is_not_supported	Bluetooth-Druck wird auf diesem System nicht unterstützt
+msg_bluetooth_write_failed_for_pair	Bluetooth-Schreiben an {mac} fehlgeschlagen — Drucker koppeln; wenn Android nach „Geräte in der Nähe“ fragt, erlauben und erneut drucken
+msg_book_selected_add_opening_items	Buch gewählt — unten Anfangsbestände / Guthaben eintragen, dann «Fertig — Bücher öffnen»
+msg_booking_not_found	Reservierung nicht gefunden
+msg_busy	Beschäftigt
+msg_cancelled	Abgebrochen
+msg_cannot_change_owner_setup_this	Die Einrichtung des Inhabers kann so nicht geändert werden
+msg_category_set_to_add_or	Kategorie auf {category} gesetzt — Artikel hinzufügen oder speichern, um ihn dort abzulegen
+msg_checking_whatsapp	WhatsApp wird geprüft…
+msg_could_not_read_that_backup	Diese Sicherung konnte nicht gelesen werden
+msg_could_not_read_that_photo	Dieses Foto konnte nicht gelesen werden
+msg_could_not_read_the_category	Kategoriefoto konnte nicht gelesen werden: {e}
+msg_could_not_read_the_file	Datei konnte nicht gelesen werden: {e}
+msg_could_not_read_the_icon	Symbol konnte nicht gelesen werden: {e}
+msg_could_not_read_the_photo	Foto konnte nicht gelesen werden: {e}
+msg_could_not_read_the_picture	Bild konnte nicht gelesen werden: {e}
+msg_could_not_remove_they_are	{removed_name} konnte nicht entfernt werden — die Person ist noch im Team
+msg_could_not_start_the_copy	Kopie konnte nicht gestartet werden
+msg_count_the_drawer_and_type	Kasse zählen und Bargeld eingeben
+msg_counted_cash_cannot_be_negative	Gezähltes Bargeld darf nicht negativ sein
+msg_creating_backup	Sicherung wird erstellt…
+msg_currency	Währung: {code}
+msg_customer_has_no_phone_number	Kunde hat keine Telefonnummer
+msg_customer_has_not_consented_to	Kunde hat WhatsApp-Nachrichten nicht zugestimmt
+msg_days_must_be_a_number	Tage müssen eine Zahl sein (1–90)
+msg_decode_image	Bild dekodieren: {e}
+msg_deleting_cloud_backup	Cloud-Sicherung wird gelöscht…
+msg_device_gone	Gerät nicht mehr da
+msg_diagnostics_level	Diagnosestufe: {level}
+msg_diagnostics_not_ready	Diagnose nicht bereit
+msg_downloaded_shelf_is_empty	Heruntergeladenes Regal ist leer
+msg_encode_webp	WebP kodieren: {e}
+msg_enter_seconds_as_a_number	Sekunden als Zahl eingeben (3–60)
+msg_factor_must_be_a_number	Faktor muss eine Zahl > 0 sein
+msg_finish_owner_pin_setup_before	Erst die PIN des Inhabers einrichten, dann Personal hinzufügen
+msg_gateway_address_or_token_is	Gateway-Adresse oder Token ist leer
+msg_guest_name_required	Gastname erforderlich
+msg_guests_can_t_be_negative	Gästezahl darf nicht negativ sein
+msg_guests_must_be_a_whole	Gästezahl muss eine ganze Zahl sein
+msg_icon_selected_tap_save_brand	Symbol gewählt — «Marke speichern» tippen
+msg_importing_the_menu_template_on	Menüvorlage wird auf dem Ladengerät importiert…
+msg_items_must_be_a_number	Artikel müssen eine Zahl sein (1–100)
+msg_local_wipe_done_cloud_delete	Lokal gelöscht; Löschen in der Cloud braucht eine angemeldete Sitzung
+msg_login_saved_for	Anmeldung für {who} gespeichert
+msg_making_backup_copy	Sicherungskopie wird erstellt…
+msg_menu_photos_ready	Menüfotos bereit ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json fehlt
+msg_missing_product	Produkt fehlt
+msg_name_required	Name erforderlich
+msg_new_pairing_code_devices_already	Neuer Kopplungscode {code} — bereits gekoppelte Geräte funktionieren weiter
+msg_new_party_form_cleared	Neues Konto — Formular geleert
+msg_no_autostart_folder_on_this	Kein Autostart-Ordner auf diesem System
+msg_no_books_open	Keine Bücher geöffnet
+msg_no_branch_matches	Keine Filiale passt zu „{branch}“
+msg_no_home_folder_on_this	Kein Home-Ordner auf diesem System
+msg_no_local_server_tests_use	Kein lokaler Server (Tests nutzen eigene Bücher)
+msg_no_local_server_yet_choose	Noch kein lokaler Server — «Servermodus» wählen
+msg_no_menu_item_named	Kein Menüartikel namens „{name}“
+msg_no_store_path_to_save	Kein Speicherpfad zum Sichern der Drucker
+msg_no_such_uncleared_movement	Keine solche offene Buchung
+msg_not_a_picker_row	Keine Auswahlzeile
+msg_not_a_unit_row	Keine Einheitenzeile
+msg_not_allowed	Nicht erlaubt
+msg_not_allowed_for_your_role	Für Ihre Rolle nicht erlaubt
+msg_not_allowed_to_change_whatsapp	Keine Berechtigung, die WhatsApp-Zustimmung zu ändern
+msg_not_allowed_to_change_whatsapp_2	Keine Berechtigung, die WhatsApp-Einstellungen zu ändern
+msg_not_allowed_to_send_whatsapp	Keine Berechtigung, Rechnungen per WhatsApp zu senden
+msg_not_allowed_to_test_whatsapp	Keine Berechtigung, WhatsApp zu testen
+msg_not_base64	Kein base64
+msg_nothing_called_in_stock	Nichts namens „{item}“ auf Lager
+msg_nothing_to_attach	Nichts zum Anhängen
+msg_os_document_needs_a_system	OS-Dokument braucht eine Systemdruckwarteschlange — dies ist ein direktes Gerät. ESC/POS wählen oder eine benannte Warteschlange verwenden.
+msg_only_owner_can_add_branches	Nur der Inhaber kann Filialen hinzufügen
+msg_only_owner_can_change_in	Nur der Inhaber kann die Marke in der App ändern
+msg_only_owner_can_export_a	Nur der Inhaber kann einen Filialtag exportieren
+msg_only_owner_can_import_a	Nur der Inhaber kann einen Filialtag importieren
+msg_only_owner_can_see_the	Nur der Inhaber sieht die Zusammenfassung
+msg_only_owner_can_switch_branch	Nur der Inhaber kann die Filiale wechseln
+msg_opening_csv_picker	CSV-Auswahl wird geöffnet…
+msg_opening_cash_cannot_be_negative	Anfangsbargeld darf nicht negativ sein
+msg_opening_cloud_shop	Cloud-Laden wird geöffnet…
+msg_opening_credit_for	Anfangsguthaben für {party}
+msg_opening_file_picker	Dateiauswahl wird geöffnet…
+msg_opening_icon_picker	Symbolauswahl wird geöffnet…
+msg_opening_image_picker	Bildauswahl wird geöffnet…
+msg_opening_logo_picker	Logoauswahl wird geöffnet…
+msg_opening_photo_picker	Fotoauswahl wird geöffnet…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Diese Extra-Kasse zuerst mit dem Ladengerät koppeln
+msg_payment_qr_cleared	Zahlungs-QR entfernt
+msg_photo_selected	Foto gewählt: {file}
+msg_pick_a_category_first	Zuerst eine Kategorie wählen
+msg_pick_a_party_first_parties	Zuerst ein Konto wählen (Reiter «Konten»)
+msg_pick_a_public_template	Eine öffentliche Vorlage wählen
+msg_pick_a_staff_member_to	Eine Person zum Kopieren wählen — nicht den Inhaber
+msg_pick_a_template	Eine Vorlage wählen
+msg_pick_who_to_edit_first	Zuerst wählen, wen Sie bearbeiten — dann «Auswahl entfernen»
+msg_picker_cancelled	Auswahl abgebrochen
+msg_preset	Vorgabe: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Menge muss eine ganze Zahl sein
+msg_quantity_must_be_more_than	Menge muss größer als null sein
+msg_read_image	Bild lesen: {e}
+msg_receipt_copied_file_not_saved	Beleg kopiert · Datei nicht gespeichert ({e})
+msg_reorder_level_must_be_a	Nachbestellmenge muss eine ganze Zahl sein
+msg_restored_from_the_books_before	Aus {backup} wiederhergestellt — die vorherigen Bücher sind gesichert als {saved}
+msg_restoring_backup	Sicherung wird wiederhergestellt…
+msg_restoring_from_cloud	Wiederherstellung aus der Cloud…
+msg_roll_up_ready	Zusammenfassung bereit
+msg_select_an_entry_first	Zuerst einen Eintrag wählen
+msg_server_database_missing	Server-Datenbank fehlt
+msg_server_not_found	Server nicht gefunden
+msg_set_a_upi_id_vpa	UPI-ID (VPA) unter Einstellungen → Rechnungsformat festlegen
+msg_set_amount_must_be_a	Festbetrag muss eine Zahl sein
+msg_set_up_owner_first_then	Zuerst den Inhaber einrichten, dann Personal unter «Team» hinzufügen
+msg_sign_in_required	Anmeldung erforderlich
+msg_sign_in_to_cloud_to	Bei der Cloud anmelden, um die Sicherung zu löschen
+msg_sign_in_to_cloud_to_2	Bei der Cloud anmelden, um wiederherzustellen
+msg_stamp_cleared	Stempel entfernt
+msg_starting_with_this_computer_is	«Mit diesem Computer starten» ist hier nicht verfügbar
+msg_station_not_found	Station nicht gefunden
+msg_storage_error	Speicherfehler: {e}
+msg_that_booking_is_no_longer	Diese Reservierung ist nicht mehr offen
+msg_this_bill_has_no_customer	Diese Rechnung hat keinen Kunden — ein Konto mit Telefon und Zustimmung wählen
+msg_this_install_already_has_a	Diese Installation hat bereits einen Ladenserver — Einstellungen → Sicherung → Sicherung wiederherstellen verwenden.
+msg_type_a_new_pin_a	Neue PIN, neues Passwort oder beides eingeben
+msg_type_an_area_name_e	Bereichsnamen eingeben (z. B. AC)
+msg_type_like_buy_2_thali	So eingeben: Kaufe 2 Thali, erhalte 1 Chaas
+msg_type_the_branch_name_to	Namen der Filiale eingeben, zu der gewechselt wird
+msg_type_the_uncleared_from_the	Nummer (#) der offenen Buchung aus der Liste eingeben
+msg_usb_printer_not_found_plug	USB-Drucker {vid}:{pid} nicht gefunden — anschließen (OTG/host) oder host:9100 verwenden
+msg_usb_printer_not_found_plug_2	USB-Drucker {vid}:{pid} nicht gefunden — anschließen oder host:9100 verwenden
+msg_usb_printing_is_not_supported	USB-Druck wird auf diesem System nicht unterstützt
+msg_usb_write_failed_for_usb	USB-Schreiben an usb:{key} fehlgeschlagen — per OTG anschließen und USB-Berechtigung erteilen
+msg_usb_has_no_cups_queue	USB {vid}:{pid} hat keine CUPS-Warteschlange — Drucker in den Systemeinstellungen → Drucker hinzufügen oder host:9100 verwenden
+msg_unknown_booking_status	Unbekannter Reservierungsstatus
+msg_unknown_picker_row	Unbekannte Auswahlzeile
+msg_unlock_as_owner_to_change	Als Inhaber entsperren, um die Marke zu ändern
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud ist auf dem Server nicht eingerichtet
+msg_whatsapp_key_file_is_damaged	WhatsApp-Schlüsseldatei ist beschädigt — «Trennen» und neu verbinden
+msg_whatsapp_outcome_unknown_after_upload	WhatsApp-Ergebnis nach dem Hochladen unbekannt — vor erneutem Versuch den Postausgang prüfen ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-Ergebnis unbekannt — vor erneutem Versuch den Postausgang prüfen ({m})
+msg_windows_does_not_know_the	Windows kennt den Drucker „{name}“ nicht
+msg_write_webp	WebP schreiben: {e}
+msg_you_cannot_change_your_own	Sie können Ihre eigenen Bildschirme oder Rechte nicht ändern — fragen Sie den Inhaber
+msg_a_slip_could_not_be	ein Bon konnte nicht erstellt oder gesendet werden (interner Fehler) — erneut drucken
+msg_bad_bluetooth_address	ungültige Bluetooth-Adresse {mac}
+msg_bad_usb_id	ungültige USB-ID
+msg_bad_usb_id_use_usb	ungültige USB-ID {raw} — usb:VID:PID verwenden
+msg_cannot_open_bluetooth_socket_is	Bluetooth-Socket lässt sich nicht öffnen — ist BlueZ installiert und Bluetooth an?
+msg_cannot_open_usb_printer_windows	USB-Drucker {vid}:{pid} lässt sich nicht öffnen (Windows error {code})
+msg_cannot_open_for_windows_error	{port} lässt sich für {what} nicht öffnen (Windows error {code}) — ist er eingeschaltet und in Reichweite?
+msg_cannot_open	{port} lässt sich nicht öffnen: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth-Drucker {mac} nicht erreichbar ({err}) — zuerst in den Systemeinstellungen koppeln
+msg_content_targets_exist_on_android	content://-Ziele gibt es nur auf Android
+msg_content_write_failed	Schreiben nach content:// fehlgeschlagen
+msg_decrypt_failed_reconnect_whatsapp_credential	Entschlüsseln fehlgeschlagen — WhatsApp-Zugangsdaten neu verbinden
+msg_encrypt_failed	Verschlüsseln fehlgeschlagen
+msg_full_patch_missing_books	vollständigem Patch fehlen die Bücher
+msg_held_job_could_not_be	angehaltener Auftrag {job} konnte nicht gelöscht werden (Windows error {code}); gelesen: {read}
+msg_last_session_mode_must_be	Modus der letzten Sitzung muss server oder client sein
+msg_lp_did_not_start	lp ist nicht gestartet ({e})
+msg_lpstat_did_not_start	lpstat ist nicht gestartet ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key fehlt
+msg_no_bluetooth_com_port_for	kein Bluetooth-COM-Port für {mac} — Drucker koppeln und einen seriellen Port aktivieren
+msg_no_bluetooth_serial_device_for	kein serielles Bluetooth-Gerät für {mac} — Drucker in den Systemeinstellungen koppeln
+msg_no_printing_system_cups_add	kein Drucksystem (CUPS) — Küchendrucker als host:9100 unter Einstellungen → Drucker hinzufügen
+msg_pick_a_real_printer	einen echten Drucker wählen
+msg_pick_the_kitchen_printer_by	Küchendrucker nach Namen wählen oder Netzwerkadresse (host:9100) unter Einstellungen → Drucker verwenden
+msg_print_worker_failed_to_start	Druckdienst konnte nicht starten ({e})
+msg_print_worker_stopped_restart_the	Druckdienst angehalten — App neu starten und erneut versuchen
+msg_printing_is_not_supported_on	Drucken wird auf diesem System nicht unterstützt
+msg_secret_blob_too_short	geheimer Datenblock zu kurz
+msg_the_driver_of_did_not	der Treiber von „{name}“ hat seine Einstellungen nicht geliefert
+msg_the_driver_of_did_not_2	der Treiber von „{name}“ hat sich nicht geöffnet
+msg_the_driver_of_does_not	der Treiber von „{name}“ gibt nicht an, welches Papier eingestellt ist
+msg_the_driver_of_does_not_2	der Treiber von {queue} gibt nicht an, welches Papier eingestellt ist
+msg_the_driver_of_lists_no	der Treiber von {queue} listet keine Papierformate
+msg_the_job_could_not_be	der Auftrag konnte nicht angehalten werden (Windows error {code})
+msg_the_job_s_size_could	die Größe des Auftrags konnte nicht gelesen werden (Windows error {code})
+msg_the_paper_is_chosen_in	das Papier wird im Druckdialog des Systems gewählt
+msg_the_paper_sizes_of_could	die Papierformate von {queue} konnten nicht gelesen werden ({e})
+msg_the_slip_could_not_be	der Bon konnte nicht erstellt werden
+msg_the_spooled_job_could_not	der gespoolte Auftrag konnte nicht gelesen werden (Windows error {code}); Größe {size}
+msg_thermal_bytes_need_network_bluetooth	Thermodaten brauchen Netzwerk, Bluetooth, USB oder eine benannte Warteschlange — Android-Druck ist für OS-Dokument
+msg_this_computer_has_no_default	dieser Computer hat keinen Standarddrucker
+msg_this_computer_has_no_printing	dieser Computer hat kein Drucksystem (CUPS) — der Bon wurde stattdessen geöffnet
+msg_ws_closed	ws geschlossen
+msg_ws_handshake_closed	ws-Handshake geschlossen
+msg_ws_handshake_too_large	ws-Handshake zu groß
+msg_ws_send_failed	ws-Senden fehlgeschlagen
+msg_ws_silent	ws antwortet nicht
+msg_ws_upgrade_refused	ws-Upgrade abgelehnt: {why}
+msg_is_not_a_printer_address	{addr} ist keine Druckeradresse
+msg_for_kitchen_tickets_prefer_a	{detail} — für Küchenbons besser eine Netzwerkadresse (host:9100) unter Einstellungen → Drucker
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} braucht eine CUPS-Raw-Warteschlange, oder host:9100 verwenden
+msg_set_your_price_then_add	{name} — Preis festlegen, dann «Artikel hinzufügen»
+msg_did_not_take_the_whole	{what} hat nicht den ganzen Bon angenommen
+msg_empty_file	Leere Datei
+msg_unknown_guest_list	Unbekannte Gästeliste „{other}“
+msg_party_not_found	Konto nicht gefunden
+msg_unknown_menu_template	Unbekannte Menüvorlage „{template_id}“
+msg_csv_must_be_utf_8	CSV muss UTF-8-Text sein
+msg_unknown_bank_movement	Unbekannte Bankbewegung
+msg_branch_not_found	Filiale nicht gefunden
+msg_only_owner_or_admin_can	Nur Inhaber oder Administration darf den Verlauf löschen
+msg_that_item_is_no_longer	Dieser Artikel ist nicht mehr unter «Artikel»
+msg_private_code_must_be_digits	Der private Code muss {PRIVATE_CODE_LEN} Ziffern haben
+msg_private_code_must_be_digits_2	Der private Code darf nur Ziffern enthalten
+msg_unsupported_catalogue_index_schema_want	Nicht unterstütztes Katalogindex-Schema {n} (erwartet {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Nicht unterstütztes Katalogmanifest-Schema {n} (erwartet {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Im Katalogmanifest fehlt die ID
+msg_catalogue_manifest_missing_title	Im Katalogmanifest fehlt der Titel
+msg_template_id_required	Vorlagen-ID erforderlich
+msg_unsafe_catalogue_path	Unsicherer Katalogpfad „{rel}“
+msg_download_state	Download-Status: {e}
+msg_checksum_mismatch	Prüfsumme stimmt nicht: {rel}
+msg_unsupported_items_index_schema_want	Nicht unterstütztes Artikelindex-Schema {n} (erwartet {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Regal-Pakete sind nur öffentlich
+msg_stub_template	Platzhaltervorlage: {e}
+msg_catalogue_manifest_missing_template	Im Katalogmanifest fehlt die Vorlage
+msg_template_checksum_mismatch	Prüfsumme der Vorlage stimmt nicht
+msg_no_template_json_in	Keine template.json in {path}
+msg_currency_scale_overflow	Überlauf der Währungsskala
+msg_amount_overflow	Betragsüberlauf
+msg_money_overflow	Geldbetrag zu groß
+msg_bad_modifier_price_for	Ungültiger Aufpreis für „{name}“
+msg_modifier_price_cannot_be_negative	Der Aufpreis darf nicht negativ sein
+msg_option_group_needs_a_name	Die Optionsgruppe braucht einen Namen (z. B. Größe*: Klein=199 oder Beläge+3: …)
+msg_bad_max_after_in_use	Ungültiges Maximum nach + in „{raw}“ — so schreiben: Beläge+3:
+msg_add_on_max_is_at	Extras dürfen höchstens 20 sein
+msg_bad_schedule_price_in	Ungültiger Zeitplanpreis in „{part}“
+msg_schedule_price_cannot_be_negative	Der Zeitplanpreis darf nicht negativ sein
+msg_schedule_window_needs_a_time	Das Zeitfenster braucht einen Zeitraum
+msg_schedule_needs_hh_mm_hh	Der Zeitplan braucht HH:MM-HH:MM in „{part}“
+msg_time_range_needs_hh_mm	Der Zeitraum braucht HH:MM-HH:MM, erhalten: „{s}“
+msg_bad_time_want_hh_mm	Ungültige Uhrzeit „{s}“ (erwartet HH:MM)
+msg_bad_day	Ungültiger Tag „{a}“
+msg_not_a_branch_snapshot	Kein Filial-Schnappschuss: {e}
+msg_not_a_plain_http_s	keine einfache http(s)-Adresse
+msg_a_development_build_talks_only	ein Entwicklungs-Build spricht nur mit diesem Gerät oder dem LAN, nicht mit {host}
+msg_a_release_build_talks_to	ein Release-Build spricht mit der Produktion nur über https
+msg_a_release_build_never_talks	ein Release-Build spricht nie mit einer lokalen oder LAN-Adresse ({host})
+msg_type_a_range_like_d1	Bereich eingeben, z. B. D1-D20
+msg_quantity_required	Menge erforderlich
+msg_quantity_must_be_a_number	Die Menge muss eine Zahl sein
+msg_amount_required	Betrag erforderlich
+msg_invalid_amount	Ungültiger Betrag
+msg_too_many_decimal_places	Zu viele Nachkommastellen
+msg_invalid_percent	Ungültiger Prozentwert
+msg_percent_must_be_between_0	Der Prozentwert muss zwischen 0 und 100 liegen
+msg_this_template_is_for_not	Diese Vorlage ist für {app}, nicht für Khaynjo
+msg_this_template_needs_a_newer	Diese Vorlage braucht ein neueres Khaynjo — zuerst die App aktualisieren
+msg_windows_did_not_allow_it	Windows hat es nicht erlaubt (die Administratorabfrage wurde abgelehnt)
+msg_the_firewall_rule_was_not	Die Firewall-Regel wurde nicht hinzugefügt — fragen Sie, wer das Administratorkonto dieses PCs verwaltet
+msg_no_admin_prompt_on_this	Keine Administratorabfrage auf diesem Computer (pkexec: {e}) — TCP {DEFAULT_PORT} und UDP {DISCOVERY_PORT} in seiner Firewall öffnen
+msg_the_firewall_still_blocks_tcp	Die Firewall blockiert TCP {DEFAULT_PORT} noch — in den Firewall-Einstellungen öffnen
+msg_could_not_free_port_for	Port {DEFAULT_PORT} konnte für diesen Laden nicht freigegeben werden — App neu starten
+msg_shop_lan_is_starting_tap	Das Laden-LAN startet — erneut auf «Extra-Kassen erlauben» tippen
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} ist belegt — die andere Laden-App auf diesem Computer schließen, dann erneut «Extra-Kassen erlauben» ({e})
+msg_every_sent_dish_is_skipped	Jedes gesendete Gericht wird übersprungen — bei den nachzudruckenden auf «Im Druck» tippen
+msg_missing_kot_id_send_a	KOT-ID fehlt — zuerst einen KOT senden, dann erneut drucken
+msg_kot_has_no_dishes_to	KOT {kot_no} hat keine Gerichte zum Drucken
+msg_not_allowed_to_reprint_kitchen	Kein Recht, für die Küche nachzudrucken: {name}
+msg_no_cancelled_dishes_on_this	Keine stornierten Gerichte in dieser Bestellung
+msg_not_allowed_to_print_kitchen	Kein Recht, für die Küche zu drucken: {name}
+msg_connection_closed_before_the_request	Verbindung geschlossen, bevor die Anfrage vollständig war
+msg_customer_not_found_pick_an	Kunde nicht gefunden — ein bestehendes Konto wählen
+msg_customer_required	Kunde erforderlich
+msg_bad_pay_method	ungültige Zahlungsart
+msg_table_not_found_2	Tisch nicht gefunden
+msg_needs_a_customer	{what} braucht einen Kunden
+msg_multi_tender_sale_must_use	Ein Verkauf mit mehreren Zahlungsarten muss die Zahlungsart „split“ verwenden
+msg_amount_does_not_fit_in	Betrag {value} passt nicht in eine 64-Bit-Ganzzahl (Überlauf)
+msg_expected_a_whole_number_got	Ganze Zahl erwartet, erhalten: {value}
+msg_could_not_build_bill_image	Rechnungsbild konnte nicht erstellt werden
+msg_these_books_were_written_by	Diese Bücher wurden von einem neueren Khaynjo geschrieben (Schema {from}). Installieren Sie diese Version, um sie zu öffnen — dieser Build öffnet nur Schema {SCHEMA_VERSION} und älter. Ihre Dateien wurden nicht geändert.
+msg_could_not_check_the_books	Die Bücher konnten nicht geprüft werden: {e}
+msg_these_books_are_damaged_restore	Diese Bücher sind beschädigt ({check}). Stellen Sie eine Sicherung unter Einstellungen → Sicherung wieder her (oder kopieren Sie eine gute .sqlite3 in den Sicherungsordner). Die Datei wurde nicht aktualisiert.
+msg_owner_pin_is_already_set	Die Inhaber-PIN ist bereits gesetzt
+msg_pin_must_be_4_12	Die PIN muss 4–12 Ziffern haben
+msg_owner_account_missing	Inhaberkonto fehlt
+msg_no_pin_reset_is_pending	Kein PIN-Zurücksetzen ausstehend
+msg_choose_a_pin_other_than	Wählen Sie eine andere PIN als 0000
+msg_pairing_code_missing	Kopplungscode fehlt
+msg_server_address_required	Serveradresse erforderlich
+msg_server_id_missing	Server-ID fehlt
+msg_opening_credit_is_only_during	Anfangskredit gibt es nur bei der Einrichtung
+msg_only_the_owner_can_seed	Nur der Inhaber kann Anfangskredit eintragen
+msg_opening_balance_must_be_0	Der Anfangssaldo muss > 0 sein
+msg_table_name_required	Tischname erforderlich
+msg_a_table_named_already_exists	Ein Tisch namens {name} existiert bereits
+msg_this_table_has_an_open	Dieser Tisch hat eine offene Bestellung — zuerst abrechnen, verschieben oder freigeben
+msg_product_not_found	Produkt nicht gefunden
+msg_no_printer_for_that_place	Kein Drucker für diesen Ort — am Ladengerät einen zuweisen
+msg_kitchen_no_station_does_not	«Küche (kein Station)» druckt nicht
+msg_enter_at_least_one_payment	Mindestens einen Zahlungsbetrag eingeben
+msg_do_not_nest_mixed_pay	Gemischte Zahlung nicht verschachteln
+msg_use_cash_upi_card_and	«Bar», «UPI», «Karte» und/oder «Kredit» verwenden
+msg_each_tender_can_appear_only	Jede Zahlungsart darf nur einmal vorkommen
+msg_pick_a_customer_for_the	Einen Kunden für den Teil «Kredit» wählen
+msg_payment_parts_must_equal_bill	Die Zahlungsteile ({sum}) müssen der Rechnung ({charged}) entsprechen
+msg_a_0_bill_needs_one	Eine Rechnung über ₹0 braucht eine Zahlungsart mit ₹0
+msg_each_payment_amount_must_be	Jeder Zahlungsbetrag muss > 0 sein
+msg_expense_must_be_0	Die Ausgabe muss > 0 sein
+msg_not_allowed_to_log_expenses	Kein Recht, Ausgaben zu erfassen
+msg_say_how_the_expense_was	Angeben, wie die Ausgabe bezahlt wurde
+msg_payment_parts_must_equal_the	Die Zahlungsteile ({sum}) müssen der Ausgabe ({amount_paise}) entsprechen
+msg_each_part_must_be_0	Jeder Teil muss > 0 sein, bezahlt bar, per Bank, UPI/Rail oder Karte
+msg_amount_must_be_0	Der Betrag muss > 0 sein
+msg_not_allowed_to_post_bank	Kein Recht, Bankbewegungen zu buchen
+msg_bank_movement_not_found	Bankbewegung nicht gefunden
+msg_unknown_language	Unbekannte Sprache
+msg_unknown_country_code	Unbekannter Ländercode „{code}“
+msg_tax_rate_name_required	Name des Steuersatzes erforderlich
+msg_tax_rate_must_be_between	Der Steuersatz muss zwischen 0 % und 100 % liegen
+msg_tax_rate_not_found	Steuersatz nicht gefunden
+msg_no_tax_rate_named_type	Kein Steuersatz namens „{typed}“ — einen Namen oder Prozentwert eingeben
+msg_tax_must_be_between_0	Steuer % muss zwischen 0 und 100 liegen
+msg_only_the_owner_can_change	Nur der Inhaber kann Extra-Kassen ändern
+msg_only_the_owner_can_change_2	Nur der Inhaber kann Verkäufe zum Nullwert ändern
+msg_period_must_be_1_90	Der Zeitraum muss 1–90 Tage betragen
+msg_show_between_1_and_100	Zwischen 1 und 100 Artikel anzeigen
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png oder webp verwenden (gespeichert als WebP)
+msg_business_name_required	Firmenname erforderlich
+msg_active_branch_missing	Aktive Filiale fehlt
+msg_branch_name_required	Filialname erforderlich
+msg_branch_name_already_used	Filialname wird bereits verwendet
+msg_category_not_found	Kategorie nicht gefunden
+msg_category_name_required	Kategoriename erforderlich
+msg_station_name_required	Stationsname erforderlich
+msg_a_kitchen_station_named_already	Eine Küchenstation namens {name} existiert bereits
+msg_station_required	Station erforderlich
+msg_stock_change_must_not_be	Die Bestandsänderung darf nicht null sein
+msg_not_enough_stock_for_on	Nicht genug Bestand für {item}: {on_hand} vorrätig
+msg_purchase_needs_at_least_one	Der Einkauf braucht mindestens einen Artikel
+msg_on_account_purchase_needs_a	Ein Einkauf auf Rechnung braucht ein Lieferantenkonto
+msg_supplier_party_not_found	Lieferantenkonto nicht gefunden
+msg_purchase_quantity_must_be_0	Die Einkaufsmenge muss > 0 sein
+msg_unit_cost_cannot_be_negative	Die Stückkosten dürfen nicht negativ sein
+msg_product_not_found_2	Produkt nicht gefunden: {product_id}
+msg_type_delete_cloud_to_wipe	DELETE CLOUD eingeben, um auch die Cloud-Sicherung zu löschen
+msg_snapshot_has_no_branch_id	Der Schnappschuss hat keine Filial-ID
+msg_that_snapshot_is_from_this	Dieser Schnappschuss stammt aus der eigenen Filiale dieses Geräts
+msg_type_the_variants_e_g	Die Varianten eingeben, z. B. Halb=120, Voll=200
+msg_note_text_required	Notiztext erforderlich
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png oder webp verwenden
+msg_use_pdf_or_txt	pdf oder txt verwenden
+msg_unknown_attachment_entity	Unbekannter Anhangstyp
+msg_no_file_on_this_attachment	Keine Datei in diesem Anhang
+msg_credit_limit_exceeded_outstanding_limit	Kreditlimit überschritten: offen {owed} / Limit {limit} (Paise)
+msg_not_enough_stock_for_on_2	Nicht genug Bestand für {item}: {on_hand} vorrätig, {qty} auf der Rechnung
+msg_voucher_balance_changed_clear_redeem	Gutscheinguthaben hat sich geändert — Einlösung löschen und erneut versuchen
+msg_split_parts_must_equal_bill	Die geteilten Teile ({sum}) müssen der Rechnung ({total_paise}) entsprechen
+msg_amend_reason_required	Grund für die Korrektur erforderlich
+msg_only_completed_sales_can_be	Nur abgeschlossene Verkäufe können korrigiert werden
+msg_sale_not_found_or_not	Verkauf nicht gefunden oder nicht korrigierbar
+msg_not_allowed_to_void	Kein Recht zum Stornieren
+msg_void_reason_required	Grund für die Stornierung erforderlich
+msg_sale_not_found_or_already	Verkauf nicht gefunden oder bereits storniert
+msg_not_allowed_to_undo	Kein Recht zum Rückgängigmachen
+msg_sale_already_voided	Verkauf bereits storniert
+msg_too_late_to_undo_void	Zu spät zum Rückgängigmachen — den Verkauf stattdessen im «Tagesbuch» stornieren
+msg_only_the_seller_can_undo	Nur der Verkäufer kann diesen Verkauf rückgängig machen
+msg_not_allowed_to_refund	Kein Recht zur Erstattung
+msg_refund_reason_required	Grund für die Erstattung erforderlich
+msg_sale_not_found_or_not_2	Verkauf nicht gefunden oder nicht erstattungsfähig
+msg_only_the_owner_can_forget	Nur der Inhaber kann ein gekoppeltes Gerät entfernen
+msg_only_the_owner_can_change_3	Nur der Inhaber kann den Kopplungscode ändern
+msg_the_two_pins_do_not	Die beiden PINs stimmen nicht überein
+msg_emergency_pin_must_be_4	Die Notfall-PIN muss 4–12 Ziffern haben
+msg_choose_a_pin_that_is	Wählen Sie eine PIN, die niemandes Entsperr-PIN ist (auch nicht Ihre)
+msg_choose_a_pin_that_is_2	Wählen Sie eine PIN, die niemandes Anmeldepasswort ist
+msg_emergency_server_login_needs_a	Die Notfall-Serveranmeldung braucht einen Benutzernamen oder eine E-Mail
+msg_the_two_passwords_do_not	Die beiden Passwörter stimmen nicht überein
+msg_emergency_server_password_must_be	Das Notfall-Serverpasswort muss mindestens 6 Zeichen haben
+msg_choose_a_password_that_is	Wählen Sie ein Passwort, das niemandes Anmeldepasswort ist
+msg_choose_a_password_that_is_2	Wählen Sie ein Passwort, das niemandes Entsperr-PIN ist
+msg_choose_a_username_that_is	Wählen Sie einen Benutzernamen, der niemandes Personal-Anmeldung ist
+msg_choose_a_username_that_is_2	Wählen Sie einen Benutzernamen, der nicht Ihre normale Cloud-E-Mail ist
+msg_pick_staff_not_owner_for	Für diesen Entsperrweg «Personal» wählen, nicht «Inhaber»
+msg_owner_admin_or_manager_pin	PIN von Inhaber, Administration oder Manager zur Freigabe erforderlich
+msg_that_pin_is_not_an	Diese PIN ist keine PIN von Inhaber, Administration oder Manager
+msg_could_not_allocate_a_free	Es konnte kein freier Benutzername vergeben werden
+msg_staff_name_required	Name der Person erforderlich
+msg_username_required	Benutzername erforderlich
+msg_username_is_already_used_pick	Der Benutzername „{login_id}“ wird bereits verwendet — einen anderen wählen
+msg_not_allowed_to_manage_team	Kein Recht, das Team zu verwalten
+msg_cannot_create_or_assign_owner	Inhaber kann so nicht erstellt oder zugewiesen werden
+msg_cannot_give_a_job_above	Sie können keine Aufgabe über Ihrer eigenen vergeben
+msg_cannot_grant_screens_you_do	Sie können keine Bildschirme freigeben, die Sie selbst nicht haben
+msg_cannot_grant_rights_you_do	Sie können keine Rechte vergeben, die Sie selbst nicht haben
+msg_cannot_change_owner_this_way	Der Inhaber kann so nicht geändert werden
+msg_only_the_owner_can_change_4	Nur der Inhaber kann jemanden über Ihrer Aufgabe ändern
+msg_staff_not_found	Person nicht gefunden
+msg_cannot_change_owner_permissions_this	Die Rechte des Inhabers können so nicht geändert werden
+msg_staff_not_found_or_is	Person nicht gefunden oder ist der Inhaber
+msg_cannot_change_owner_login_this	Die Anmeldung des Inhabers kann so nicht geändert werden
+msg_password_must_be_at_least	Das Passwort muss mindestens 4 Zeichen haben
+msg_only_the_user_can_change	Nur die Person selbst kann ihr Passwort ändern
+msg_only_you_can_change_your	Nur Sie können Ihre eigene PIN ändern
+msg_only_they_can_change_their	Nur die Person selbst kann ihre PIN ändern
+msg_cannot_deactivate_yourself	Sie können sich nicht selbst deaktivieren
+msg_table_is_already_in_use	Der Tisch ist bereits belegt
+msg_table_is_not_running	Der Tisch ist nicht aktiv
+msg_this_table_has_an_open_2	Dieser Tisch hat eine offene Rechnung — zuerst die Zahlung erfassen, dann wird er frei
+msg_not_allowed_for_kitchen	Für die Küche nicht erlaubt
+msg_ticket_already_finished	Bon bereits erledigt
+msg_only_a_finished_ticket_can	Nur ein erledigter Bon kann zurückgeholt werden
+msg_that_ticket_is_too_old	Dieser Bon ist zu alt zum Zurückholen
+msg_cannot_recall_this_ticket	Dieser Bon kann nicht zurückgeholt werden
+msg_scheme_name_required	Name des Angebots erforderlich
+msg_party_name_required	Kontoname erforderlich
+msg_has_a_debtor_advance_balance	{name} hat ein Schuldner-/Vorauszahlungssaldo — vor dem Löschen ausgleichen oder abschreiben
+msg_has_a_creditor_ap_balance	{name} hat ein Gläubigersaldo (Verbindlichkeiten) — vor dem Löschen bezahlen oder abschreiben
+msg_not_allowed_to_collect_credit	Kein Recht, Kredit einzuziehen
+msg_use_cash_upi_rail_or	«Bar», UPI/Rail oder «Karte» verwenden
+msg_only_owner_manager_can_write	Nur Inhaber/Manager kann Kredit abschreiben
+msg_nothing_to_write_off_balance	Nichts abzuschreiben — der Saldo ist bereits ausgeglichen
+msg_write_off_needs_a_reason	Die Abschreibung braucht einen Grund
+msg_nothing_payable_for_this_party	Für dieses Konto ist nichts zu zahlen
+msg_only_owner_manager_can_write_2	Nur Inhaber/Manager kann Verbindlichkeiten abschreiben
+msg_nothing_to_write_off	Nichts abzuschreiben
+msg_only_the_owner_can_change_5	Nur der Inhaber kann ändern, welche Einheiten in der Auswahl erscheinen
+msg_unknown_unit	Unbekannte Einheit „{code}“
+msg_unit_code_and_name_required	Einheitencode und -name erforderlich
+msg_is_a_currency_not_a	„{code}“ ist eine Währung, keine Maßeinheit — Geld wird nie wie Gewicht oder Länge umgerechnet
+msg_need_two_different_unit_codes	Zwei verschiedene Einheitencodes nötig
+msg_conversion_factor_must_be_0	Der Umrechnungsfaktor muss > 0 sein
+msg_unit_does_not_exist_add	Die Einheit „{code}“ existiert nicht — zuerst die Einheit hinzufügen
+msg_is_a_standard_unit_its	„{from_code}“ ist eine Standardeinheit — ihre Umrechnungen sind fest und automatisch. Definieren Sie stattdessen die andere Einheit (z. B. 1 Sack = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) kann nicht mit {to_code} ({b}) verknüpft werden — verschiedene Maßarten
+msg_that_would_make_a_loop	Das ergäbe eine Schleife — „{to_code}“ führt bereits zurück zu „{from_code}“
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) kann nicht in {to_code} ({to_family}) umgerechnet werden — verschiedene Maßarten
+msg_converted_quantity_is_too_large	Die umgerechnete Menge ist zu groß
+msg_could_not_write_the_backup	Die Sicherung konnte nicht nach {path} geschrieben werden: {e}
+msg_could_not_copy_the_backup	Die Sicherung konnte nicht nach {path} kopiert werden: {e}
+msg_no_backup_at	Keine Sicherung unter {path}
+msg_could_not_restore_the_books	Wiederherstellen nicht möglich — die Bücher waren beschäftigt; erneut versuchen
+msg_not_enough_stock_for_on_3	Nicht genug Bestand für {name}: {on_hand} vorrätig, die Korrektur braucht {qty}
+msg_is_damaged_pick_another_backup	{file} ist beschädigt ({check}) — eine andere Sicherung wählen
+msg_is_another_app_s_backup	{file} ist die Sicherung einer anderen App, nicht dieser Bücher
+msg_was_made_by_a_newer	{file} wurde von einem neueren Khaynjo erstellt (Schema {n}); dieser Build öffnet bis Schema {SCHEMA_VERSION}
+msg_bad_counter_draft	Ungültiger Kassenentwurf: {e}
+msg_no_open_counter_draft_with	Kein offener Kassenentwurf mit dieser ID
+msg_nothing_to_park_add_items	Nichts zu parken — Artikel in den Warenkorb legen
+msg_that_counter_draft_is_no	Dieser Kassenentwurf ist nicht mehr offen
+msg_waitlist_entry_not_found_or	Eintrag auf der Warteliste nicht gefunden oder bereits platziert
+msg_waitlist_entry_not_found	Eintrag auf der Warteliste nicht gefunden
+msg_only_unsent_lines_can_change	Nur nicht gesendete Positionen können die Küche wechseln
+msg_no_open_order_on_that	Keine offene Bestellung an diesem Tisch
+msg_no_open_bill	Keine offene Rechnung
+msg_need_at_least_as_many	Für eine gleichmäßige Teilung mindestens so viele Artikel wie Gäste nötig
+msg_assign_seat_numbers_on_at	Zuerst mindestens zwei Artikelgruppen Platznummern zuweisen
+msg_no_items_in_that_category	Keine Artikel in dieser Kategorie
+msg_price_cannot_be_negative	Der Preis darf nicht negativ sein
+msg_give_a_percent_or_a	Einen Prozentwert oder einen festen Betrag angeben
+msg_top_up_must_be_positive	Die Aufladung muss positiv sein
+msg_spend_must_be_positive	Der Ausgabebetrag muss positiv sein
+msg_wallet_has_only	Im Guthaben sind nur {amount}
+msg_voucher_code_required	Gutscheincode erforderlich
+msg_voucher_amount_must_be_positive	Der Gutscheinbetrag muss positiv sein
+msg_voucher_not_found	Gutschein nicht gefunden
+msg_wrong_pin	Falsche PIN
+msg_is_already_clocked_in	{name} ist bereits eingestempelt
+msg_is_not_clocked_in	{name} ist nicht eingestempelt
+msg_add_at_least_one_line	Mindestens eine Position hinzufügen
+msg_purchase_order_not_found	Bestellung beim Lieferanten nicht gefunden
+msg_po_already_received_or_cancelled	Bestellung bereits erhalten oder storniert
+msg_unknown_product	Unbekanntes Produkt {pid}
+msg_no_lines_to_transfer	Keine Positionen zum Übertragen
+msg_bad_transfer_file	Ungültige Übertragungsdatei: {e}
+msg_bad_aggregator_file	Ungültige Aggregator-Datei: {e}
+msg_at_most_dishes_at_a	Höchstens {GUEST_ORDER_MAX_ITEMS} Gerichte auf einmal
+msg_no_owner_on_books	Kein Inhaber in den Büchern
+msg_that_dish_is_not_on	Dieses Gericht steht nicht auf der Gästekarte — nichts wurde hinzugefügt
+msg_type_a_message_first	Zuerst eine Nachricht eingeben
+msg_channel_must_be_sms_or	Der Kanal muss sms oder whatsapp sein
+msg_is_not_a_quantity	„{value}“ ist keine Menge
+msg_must_be_more_than_0	„{value}“ muss größer als 0 sein
+msg_write_as_item_quantity_e	„{part}“ als Artikel=Menge schreiben, z. B. Reis=0.2
+msg_reorder_level_can_t_be	Der Meldebestand darf nicht negativ sein
+msg_missing_kot_id	KOT-ID fehlt
+msg_unknown_kot	Unbekannter KOT: {id}
+msg_use_numbers_like_1_to	Zahlen wie 1 bis 20 verwenden
+msg_add_at_most_200_tables	Höchstens 200 Tische auf einmal hinzufügen
+msg_stock_move_missing_id	stock.move ohne ID
+msg_stock_ran_out_while_charging	Der Bestand ging beim Abrechnen von {product_id} aus
+msg_read	{path} lesen: {e}
+msg_write	{path} schreiben: {e}
+msg_only_the_owner_can_export	Nur der Inhaber kann den Laden als Vorlage exportieren
+msg_is_not_empty	{path} ist nicht leer
+msg_scheme_names_an_item_that	Angebot {scheme} nennt einen Artikel, der nicht mehr auf der Karte steht
+msg_no_usable_template_json_in	Keine brauchbare template.json in {path}: {e}
+msg_tax_rate_must_be_between_2	Steuersatz {name}: muss zwischen 0 % und 100 % liegen
+msg_recipe_names_not_in_this	{dish}: Rezept nennt {item} — nicht in dieser Vorlage
+msg_scheme_no_item_named	Angebot {scheme}: kein Artikel namens {name}
+msg_shop_logo	Ladenlogo: {e}
+msg_unknown_staff_role	Unbekannte Personalrolle „{role}“
+msg_unknown_kot_slip_in_shop	Unbekannter kot_slip „{other}“ in shop_defaults.json
+msg_write_thumb	Vorschaubild schreiben: {e}
+msg_type_the_amount_first	Zuerst den Betrag eingeben
+msg_only_one_way_can_be	Nur eine Zahlungsart darf leer bleiben (sie übernimmt den Rest)
+msg_each_way_needs_an_amount	Jede Zahlungsart braucht einen Betrag über null
+msg_the_other_ways_already_cover	Die anderen Zahlungsarten decken den Betrag bereits — die leere entfernen
+msg_the_ways_add_up_to	Die Zahlungsarten ergeben {:.2}, nicht {:.2}
 msg_no_table_named	Kein Tisch namens „{name}“
 msg_cancelled_no_slip	{item} storniert — auf dem Bildschirm «Küche»; KOT-Autodruck ist aus, daher kein Storno-Bon
 msg_cancelled_slip	{item} storniert — die Küche bekommt einen Storno-Bon
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	die Bestellung steht jetzt auf «Rechnung»; erneutes Dr
 msg_no_bill_printer	Rechnung nicht gedruckt — kein Rechnungsdrucker. Einstellungen → Rechnungs- und KOT-Format → Rechnung → Druckgeräte für die Rechnung
 dc_bills	{n} Rechnungen
 dc_one_bill	1 Rechnung
+rp_today_by_close	Heute (nach Tagesabschluss)
+rp_today_by_midnight	Heute (bis Mitternacht)
+rp_outstanding_pack	Offene Posten / Soll–Haben
+rp_debit_credit	Soll / Haben (Partnerkonten)
+rp_party_aging	Offene Posten je Partner (Alter)
+rp_whom_we_owe	Wem wir schulden (Verbindlichkeiten)
+rp_party_net	Nettoposition je Partner
+rp_balance_sheet_title	{venue} — Bilanz (operativ)
+rp_assets	Aktiva
+rp_liabilities	Passiva
+rp_recent_bank	Letzte Bank-/Kassenbuchungen
+rp_period_books	Periodenbuch {from} → {to}
+rp_dr_row	S {party} · {amount}
+rp_cr_row	H {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} T · aktuell
+rp_aging_due	{party} · {amount} · {n} T · fällig
+rp_aging_overdue	{party} · {amount} · {n} T · überfällig
+rp_aging_advance	{party} · {amount} · Vorauszahlung
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} T · aktuell
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} T · fällig
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} T · überfällig
+rp_net_they_owe	{party} · Ford. {ar} · Verb. {ap} · netto {net} (schuldet uns)
+rp_net_we_owe	{party} · Ford. {ar} · Verb. {ap} · netto {net} (wir schulden)
+rp_net_squared	{party} · Ford. {ar} · Verb. {ap} · netto {net} (ausgeglichen)
+rp_as_of	Stand {date}
+rp_no_balances	Keine Salden.
+rp_no_open_balances	Keine offenen Salden.
+rp_no_open_payables	Keine offenen Verbindlichkeiten.
+rp_no_ar_ap	Keine Forderungen/Verbindlichkeiten.
+rp_no_bank_posts	Noch keine Bankbuchungen.
+rp_move_till_to_bank	{day} Kasse → Bank {amount}
+rp_move_bank_to_till	{day} Bank → Kasse {amount}
+rp_move_bank_in	{day} Bankeinzahlung {amount}
+rp_move_bank_out	{day} Bankabhebung {amount}
+rp_bills	Belege
+rp_items_sold	Verkaufte Artikel
+rp_revenue	Umsatz
+rp_cogs	Wareneinsatz
+rp_gross	Brutto (Umsatz − Wareneinsatz)
+rp_net_after_expenses	Netto (Brutto − Ausgaben)
+rp_bank_balance_now	Bankguthaben jetzt
+rp_they_owe_us	Schulden uns (Soll / Forderungen)
+rp_we_owe_them	Wir schulden (Haben / Verbindlichkeiten)
+rp_total_debit	Soll gesamt (Forderungen)
+rp_total_credit	Haben gesamt (Verbindlichkeiten)
+rp_age_0_7	0–7 T
+rp_age_8_30	8–30 T
+rp_age_31	31+ T
+rp_advances_held	Erhaltene Anzahlungen
+rp_total_we_owe	Wir schulden gesamt
+rp_cash_in_hand	Bargeld in der Kasse
+rp_debtors	Schuldner (schulden uns)
+rp_total_assets	Aktiva gesamt
+rp_creditors	Gläubiger (wir schulden)
+rp_total_liabilities	Passiva gesamt
+rp_net_position	Nettoposition (Aktiva − Passiva)

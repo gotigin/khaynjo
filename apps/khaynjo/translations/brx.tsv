@@ -1447,6 +1447,545 @@ msg_table_order_changed	बे टेबुलनि अर्डरआ सो�
 msg_cloud_delete_pending	क्लाउड ब्याकआपखौ दासिमबो खोमानाय जायाखै ({why})। खोमानाय जायानि सिम क्लाउड सिंकआ बन्द थागोन; खैंजोआ नाजानाय सोलिथायो।
 msg_cloud_sign_in_ended	नोंथांनि खैंजो क्लाउड साइन इनआ जोबबाय, बेनि थाखाय बे दोकाननि ब्याकआप जाया। फिन साइन इन खालाम: सेटिं → खैंजो खाता।
 msg_cloud_changes_held	{n} सोलायनायनि ब्याकआप खालामनो हायाखै: खैंजो क्लाउडआ बेफोरखौ आलादा दोनबाय। बेफोरा बे मेसिनआवनो थागोन; गोदान सोलायनायफोरनि ब्याकआपआ सिगांनि बादिनो जागोन।
+msg_cloud_no_plan	बे दोकाननि लाइभ क्लाउड प्लान गैया — क्लाउडआव जेबो ब्याकआप जाया। केस काउन्टारआ सिगांनि बादिनो खामानि मावो।
+msg_cloud_plan_ended	बे दोकाननि क्लाउड प्लानआ जोबबाय — क्लाउडआव जेबो ब्याकआप जाया। केस काउन्टारआ सिगांनि बादिनो खामानि मावो।
+msg_cloud_support_only	बे दोकाननि प्लानआ सिरिफ मदद — क्लाउड ब्याकआपआ बेनि बिथिङाव गैया।
+msg_cloud_retrieve_only	बे दोकाननि क्लाउड प्लानआ जोबबाय। बेनि क्लाउड कपिखौ दासिमबो लाबोनो हायो; गोदान सोलायनायफोरनि ब्याकआप जाया।
+msg_cloud_caught_up	क्लाउडजों गासैबो मिलायनाय जाबाय।
+msg_cloud_sync_in_progress	सिंक जाखांदों…
+msg_cloud_paused_after_wipe	खोमानाय उनाव सिंक थादबाय — «ब्याकआप»आव «लाबोफिन» एबा «गोदानै जागाय» सायख।
+msg_cloud_not_backed_up	{n} सोलायनायनि ब्याकआप दासिमबो जायाखै।
+msg_cloud_waiting_to_apply	{n} क्लाउड सोलायनाय बाहायनो नेथ'दों।
+msg_cloud_unsent_and_waiting	{unsent} बेयाव दासिमबो दिहुनथाया, {n} क्लाउडनिफ्राय बाहायनो नेथ'दों।
+msg_cloud_sync_sent_received	क्लाउड सिंक: दिहुनथाबाय {n} · मोनबाय {total} · {state}
+msg_cloud_plan_live_size	लाइभ क्लाउड · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	लाइभ क्लाउड
+msg_cloud_plan_paid_until	बे दोकाननि क्लाउड प्लान: {plan}, {date} सिम बेसेन होनाय।
+msg_cloud_plan_open_ended	बे दोकाननि क्लाउड प्लान: {plan}।
+msg_cloud_plan_in_grace	बे दोकाननि क्लाउड प्लानआ {date} आव जोबबाय। बेयो दासिमबो इसे सम ब्याकआप लायो; बेखौ «क्लाउड दोकान»निफ्राय गोदान खालाम।
+msg_did_not_finish_a_page	"{name}" आ मोनसे बिलाइ जोबहरनो हायाखै
+msg_did_not_finish_the_job	"{name}" आ प्रिन्टनि हाबाखौ जोबहरनो हायाखै
+msg_did_not_start_a_page	"{name}" आ मोनसे बिलाइ जागायनो हायाखै
+msg_did_not_take_the_job	"{name}" आ प्रिन्टनि हाबाखौ लायाखै
+msg_did_not_take_the_page	"{name}" आ बिलाइखौ लायाखै
+msg_took_none_of_the_job	"{printer}" आ प्रिन्टनि हाबानि जेबो बाहागोखौ लायाखै
+msg_amount_cannot_be_negative	रांआ 0 निख्राय खम जानो हाया
+msg_android_printmanager_refused_the_image	Android PrintManager आ सावगारि प्रिन्टनि हाबाखौ नेवसिबाय
+msg_android_printmanager_refused_the_job	Android PrintManager आ प्रिन्टनि हाबाखौ नेवसिबाय
+msg_android_has_no_system_printer	नुथांनि टिकेटनि थाखाय Android आव सिस्टेम प्रिन्टार ड्राइभार गैया — सेटिं → प्रिन्टार आव नेटवार्क ठिकाना (host:9100) बाहाय
+msg_android_print_service_is_only	Android प्रिन्ट सार्भिसआ Android आव साफ्राय दं
+msg_app_template_is_not_offered	बे एप टेम्प्लेटआ दा मोननो हाया
+msg_area_order_saved	ओनसोलफोरनि थाखो थिना दोनबाय
+msg_at_most_custom_bill_lines	गोबां जाब्ला {n} गोजा बिल सारि
+msg_at_most_custom_kot_lines	गोबां जाब्ला {n} गोजा KOT सारि
+msg_backup_created	ब्याकआप सोरजिबाय
+msg_bluetooth_address_must_be_six	Bluetooth ठिकानाआ बाइट गुदबां जानांगौ (मोनबाय {s}) — bt:AA:BB:CC:DD:EE:FF बाहाय
+msg_bluetooth_printing_is_not_supported	बे सिस्टेमआव Bluetooth प्रिन्ट खालामनो हाया
+msg_bluetooth_write_failed_for_pair	{mac} आव Bluetooth लिरनायआ फेलें जाबाय — प्रिन्टारखौ जोरा, आरो Android आ "खाथियाव थानाय डिभाइस" गनायनि थाखाय सोंब्ला गनाय हो आरो फिन प्रिन्ट खालाम
+msg_book_selected_add_opening_items	बही सायखबाय — सिंआव जागायनाय आइटम / उधारि दाजाब, बेनि उनाव जोबबाय — बही खेव
+msg_booking_not_found	बुकिं मोनाखै
+msg_busy	हाबाआव दं
+msg_cancelled	नेवसिबाय
+msg_cannot_change_owner_setup_this	गिबिनि सेटआपखौ बे रोखोमै सोलायनो हाया
+msg_category_set_to_add_or	थाखोखौ {category} आव फज्जाबाय — बेयाव दोननो थाखाय आइटमखौ दाजाब एबा थिना दोन
+msg_checking_whatsapp	WhatsApp नायगासिनो दं…
+msg_could_not_read_that_backup	बे ब्याकआपखौ फरायनो हायाखै
+msg_could_not_read_that_photo	बे फटोखौ फरायनो हायाखै
+msg_could_not_read_the_category	थाखोनि फटोखौ फरायनो हायाखै: {e}
+msg_could_not_read_the_file	फाइलखौ फरायनो हायाखै: {e}
+msg_could_not_read_the_icon	आइकनखौ फरायनो हायाखै: {e}
+msg_could_not_read_the_photo	फटोखौ फरायनो हायाखै: {e}
+msg_could_not_read_the_picture	सावगारिखौ फरायनो हायाखै: {e}
+msg_could_not_remove_they_are	{removed_name} खौ बोखारनो हायाखै — बिसोर दासिमबो टिमआव दं
+msg_could_not_start_the_copy	कपि खालामनायखौ जागायनो हायाखै
+msg_count_the_drawer_and_type	ड्रयारखौ सान आरो नगद रांखौ लिर
+msg_counted_cash_cannot_be_negative	सानजानाय नगद रांआ 0 निख्राय खम जानो हाया
+msg_creating_backup	ब्याकआप सोरजिगासिनो दं…
+msg_currency	रां: {code}
+msg_customer_has_no_phone_number	ग्राहकनि फोन नम्बर गैया
+msg_customer_has_not_consented_to	ग्राहकआ WhatsApp खौरां मोननो राजि जायाखै
+msg_days_must_be_a_number	सानफोरा मोनसे नम्बर जानांगौ (1–90)
+msg_decode_image	सावगारि डिकड: {e}
+msg_deleting_cloud_backup	क्लाउड ब्याकआप खोमोरगासिनो दं…
+msg_device_gone	डिभाइसआ गैया जाबाय
+msg_diagnostics_level	डायग्नोस्टिकनि थाखो: {level}
+msg_diagnostics_not_ready	डायग्नोस्टिक दासिमबो थियारि जायाखै
+msg_downloaded_shelf_is_empty	डाउनलड खालामनाय थाकआ लांदां
+msg_encode_webp	WebP एनकड: {e}
+msg_enter_seconds_as_a_number	सेकेन्डखौ नम्बरै लिर (3–60)
+msg_factor_must_be_a_number	फ्याक्टरआ > 0 नम्बर जानांगौ
+msg_finish_owner_pin_setup_before	मावुरि दाजाबनायनि सिगां गिबिनि PIN सेटआप जोबहर
+msg_gateway_address_or_token_is	गेटवे ठिकाना एबा टोकेनआ लांदां
+msg_guest_name_required	अलसिनि मुं नांगौ
+msg_guests_can_t_be_negative	अलसिफोरनि अनजिमाआ 0 निख्राय खम जानो हाया
+msg_guests_must_be_a_whole	अलसिफोरनि अनजिमाआ दशमलव गैयै नम्बर जानांगौ
+msg_icon_selected_tap_save_brand	आइकन सायखबाय — ब्रान्ड थिना दोन आव हम
+msg_importing_the_menu_template_on	दोकानि डिभाइसआव मेनु टेम्प्लेट लाबोगासिनो दं…
+msg_items_must_be_a_number	आइटमफोरा मोनसे नम्बर जानांगौ (1–100)
+msg_local_wipe_done_cloud_delete	बेयानि खोमोरनाय जोबबाय; क्लाउडआव खोमोरनो थाखाय साइन इन खालामनाय सेसन नांगौ
+msg_login_saved_for	{who} नि थाखाय लगइन थिना दोनबाय
+msg_making_backup_copy	ब्याकआप कपि खालामगासिनो दं…
+msg_menu_photos_ready	मेनुनि फटोफोर थियारि ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json मोनाखै
+msg_missing_product	प्रडाक्ट मोनाखै
+msg_name_required	मुं नांगौ
+msg_new_pairing_code_devices_already	गोदान जोराना कोड {code} — सिगांनिफ्राय जोरानाय डिभाइसफोरा हाबा खालामनो थागोन
+msg_new_party_form_cleared	गोदान पार्टी — फर्मखौ साफ खालामबाय
+msg_no_autostart_folder_on_this	बे सिस्टेमआव अटोस्टार्ट फल्डार गैया
+msg_no_books_open	जेबो बही खेवनाय गैया
+msg_no_branch_matches	"{branch}" जों मिलिनाय जेबो ब्रान्स गैया
+msg_no_home_folder_on_this	बे सिस्टेमआव होम फल्डार गैया
+msg_no_local_server_tests_use	बेयानि सर्वर गैया (आनजादफोरा बिसोरनि गावनि बही बाहायो)
+msg_no_local_server_yet_choose	दासिमबो बेयानि सर्वर गैया — सर्वर मड सायख
+msg_no_menu_item_named	'{name}' मुंनि जेबो मेनु आइटम गैया
+msg_no_store_path_to_save	प्रिन्टारफोरखौ थिना दोननो जायगानि लामा गैया
+msg_no_such_uncleared_movement	बेबादि साफ खालामाखै मुवमेन्ट गैया
+msg_not_a_picker_row	बेयो सायखनाय लिस्टनि सारि नङा
+msg_not_a_unit_row	बेयो एककनि सारि नङा
+msg_not_allowed	गनाय गैया
+msg_not_allowed_for_your_role	नोंनि बिहोमानि थाखाय गनाय गैया
+msg_not_allowed_to_change_whatsapp	WhatsApp राजि जानायखौ सोलायनो गनाय गैया
+msg_not_allowed_to_change_whatsapp_2	WhatsApp सेटिं सोलायनो गनाय गैया
+msg_not_allowed_to_send_whatsapp	WhatsApp आव बिल दैथाय होनो गनाय गैया
+msg_not_allowed_to_test_whatsapp	WhatsApp आनजाद खालामनो गनाय गैया
+msg_not_base64	base64 नङा
+msg_nothing_called_in_stock	ष्टकआव "{item}" मुंनि जेबो मुवा गैया
+msg_nothing_to_attach	लाखिसिनो जेबो गैया
+msg_os_document_needs_a_system	OS डकुमेन्टनि थाखाय सिस्टेम प्रिन्ट सारि नांगौ — बेयो मोनसे सरासनस्रा डिभाइस। ESC/POS सायख, एबा मुं होनाय सारि बाहाय।
+msg_only_owner_can_add_branches	गिबिल' ब्रान्स दाजाबनो हायो
+msg_only_owner_can_change_in	गिबिल' एपनि सिङाव थानाय ब्रान्ड सोलायनो हायो
+msg_only_owner_can_export_a	गिबिल' ब्रान्सनि सान एक्सपर्ट खालामनो हायो
+msg_only_owner_can_import_a	गिबिल' ब्रान्सनि सान इम्पर्ट खालामनो हायो
+msg_only_owner_can_see_the	गिबिल' रोल-आप नायनो हायो
+msg_only_owner_can_switch_branch	गिबिल' ब्रान्स सोलायनो हायो
+msg_opening_csv_picker	CSV सायखग्रा खेवगासिनो दं…
+msg_opening_cash_cannot_be_negative	जागायनाय नगद रांआ 0 निख्राय खम जानो हाया
+msg_opening_cloud_shop	क्लाउड दोकान खेवगासिनो दं…
+msg_opening_credit_for	{party} नि थाखाय जागायनाय उधारि
+msg_opening_file_picker	फाइल सायखग्रा खेवगासिनो दं…
+msg_opening_icon_picker	आइकन सायखग्रा खेवगासिनो दं…
+msg_opening_image_picker	सावगारि सायखग्रा खेवगासिनो दं…
+msg_opening_logo_picker	लगो सायखग्रा खेवगासिनो दं…
+msg_opening_photo_picker	फटो सायखग्रा खेवगासिनो दं…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	सिगां बे एक्स्ट्रा टिलखौ दोकानि डिभाइसजों जोरा
+msg_payment_qr_cleared	रां होनायनि QR साफ खालामबाय
+msg_photo_selected	फटो सायखबाय: {file}
+msg_pick_a_category_first	सिगां मोनसे थाखो सायख
+msg_pick_a_party_first_parties	सिगां मोनसे पार्टी सायख (पार्टी टेब)
+msg_pick_a_public_template	मोनसे पाब्लिक टेम्प्लेट सायख
+msg_pick_a_staff_member_to	कपि खालामनो मोनसे मावुरि सायख — गिबिखौ नङा
+msg_pick_a_template	मोनसे टेम्प्लेट सायख
+msg_pick_who_to_edit_first	सिगां सोरखौ सुजुनो सायख — बेनि उनाव सायखजानाय बोखार
+msg_picker_cancelled	सायखनाय नेवसिबाय
+msg_preset	सिगांनिफ्राय फज्जानाय: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	अनजिमाआ दशमलव गैयै नम्बर जानांगौ
+msg_quantity_must_be_more_than	अनजिमाआ 0 निख्राय बांसिन जानांगौ
+msg_read_image	सावगारि फरायनाय: {e}
+msg_receipt_copied_file_not_saved	रसिद कपि जाबाय · फाइल थिना दोनाखै ({e})
+msg_reorder_level_must_be_a	फिन अर्डारनि थाखोआ दशमलव गैयै नम्बर जानांगौ
+msg_restored_from_the_books_before	{backup} निफ्राय लाबोफिनबाय — बेनि सिगांनि बहीफोरखौ {saved} बादि थिना दोनबाय
+msg_restoring_backup	ब्याकआप लाबोफिनगासिनो दं…
+msg_restoring_from_cloud	क्लाउडनिफ्राय लाबोफिनगासिनो दं…
+msg_roll_up_ready	रोल-आप थियारि
+msg_select_an_entry_first	सिगां मोनसे एन्ट्रि सायख
+msg_server_database_missing	सर्वरनि डाटाबेस मोनाखै
+msg_server_not_found	सर्वर मोनाखै
+msg_set_a_upi_id_vpa	सेटिं → बिल फर्मेट आव UPI ID (VPA) फज्जा
+msg_set_amount_must_be_a	फज्जानाय रांआ मोनसे नम्बर जानांगौ
+msg_set_up_owner_first_then	सिगां गिबि सेटआप खालाम, बेनि उनाव टिम आव मावुरि दाजाब
+msg_sign_in_required	साइन इन नांगौ
+msg_sign_in_to_cloud_to	ब्याकआप खोमोरनो थाखाय क्लाउडआव साइन इन खालाम
+msg_sign_in_to_cloud_to_2	लाबोफिननो थाखाय क्लाउडआव साइन इन खालाम
+msg_stamp_cleared	स्टाम्प साफ खालामबाय
+msg_starting_with_this_computer_is	बे कम्पिउटारजों जागायनाय बेयाव मोननो हाया
+msg_station_not_found	स्टेसन मोनाखै
+msg_storage_error	थिना दोननायनि गोरोन्थि: {e}
+msg_that_booking_is_no_longer	बे बुकिंआ दा खेवनाय नङा
+msg_this_bill_has_no_customer	बे बिलआव ग्राहक गैया — फोन आरो राजि जानाय थानाय मोनसे पार्टी सायख
+msg_this_install_already_has_a	बे इनस्टलआव सिगांनिफ्राय दोकानि सर्वर दं — सेटिं → ब्याकआप → ब्याकआप लाबोफिन बाहाय।
+msg_type_a_new_pin_a	गोदान PIN, गोदान पासवार्ड, एबा मोननैबो लिर
+msg_type_an_area_name_e	ओनसोलनि मुं लिर (बिदिन्थि AC)
+msg_type_like_buy_2_thali	बेबादि लिर: Thali 2 बाय, Chaas 1 मोन
+msg_type_the_branch_name_to	सोलायनो सानग्रा ब्रान्सनि मुं लिर
+msg_type_the_uncleared_from_the	लिस्टनिफ्राय साफ खालामाखै # लिर
+msg_usb_printer_not_found_plug	USB प्रिन्टार {vid}:{pid} मोनाखै — बेखौ सोसन (OTG/host) एबा host:9100 बाहाय
+msg_usb_printer_not_found_plug_2	USB प्रिन्टार {vid}:{pid} मोनाखै — बेखौ सोसन एबा host:9100 बाहाय
+msg_usb_printing_is_not_supported	बे सिस्टेमआव USB प्रिन्ट खालामनो हाया
+msg_usb_write_failed_for_usb	usb:{key} आव USB लिरनायआ फेलें जाबाय — OTG जों सोसन आरो USB गनाय हो
+msg_usb_has_no_cups_queue	USB {vid}:{pid} नि CUPS सारि गैया — सिस्टेम सेटिं → प्रिन्टार आव प्रिन्टारखौ दाजाब, एबा host:9100 बाहाय
+msg_unknown_booking_status	मिथियि बुकिं थाखो
+msg_unknown_picker_row	मिथियि सायखनाय लिस्टनि सारि
+msg_unlock_as_owner_to_change	ब्रान्ड सोलायनो गिबि बादि खुलि हो
+msg_whatsapp_cloud_is_not_configured	सर्वरआव WhatsApp Cloud फज्जानाय जायाखै
+msg_whatsapp_key_file_is_damaged	WhatsApp की फाइलआ गाज्रि जाबाय — जोरा बोखार आरो फिन जोरा
+msg_whatsapp_outcome_unknown_after_upload	आपलडनि उनाव WhatsApp नि फिथाया मिथिया — फिन नाजानायनि सिगां आउटबक्स नाय ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp नि फिथाया मिथिया — फिन नाजानायनि सिगां आउटबक्स नाय ({m})
+msg_windows_does_not_know_the	Windows आ प्रिन्टार "{name}" खौ मिथिया
+msg_write_webp	WebP लिरनाय: {e}
+msg_you_cannot_change_your_own	नोंनि गावनि स्क्रिन एबा अधिकार सोलायनो हाया — गिबिखौ सों
+msg_a_slip_could_not_be	मोनसे स्लिप आखिनो एबा दैथाय होनो हायाखै (सिङाव गोरोन्थि) — फिन प्रिन्ट खालाम
+msg_bad_bluetooth_address	गाज्रि Bluetooth ठिकाना {mac}
+msg_bad_usb_id	गाज्रि USB id
+msg_bad_usb_id_use_usb	गाज्रि USB id {raw} — usb:VID:PID बाहाय
+msg_cannot_open_bluetooth_socket_is	Bluetooth सकेट खेवनो हाया — BlueZ इनस्टल खालामनाय दं नामा आरो Bluetooth खेवनाय दं नामा?
+msg_cannot_open_usb_printer_windows	USB प्रिन्टार {vid}:{pid} खेवनो हाया (Windows error {code})
+msg_cannot_open_for_windows_error	{what} नि थाखाय {port} खेवनो हाया (Windows error {code}) — बेयो खेवनाय दं नामा आरो खाथियाव दं नामा?
+msg_cannot_open	{port} खेवनो हाया: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth प्रिन्टार {mac} सिम सौहैनो हाया ({err}) — सिगां सिस्टेम सेटिंआव बेखौ जोरा
+msg_content_targets_exist_on_android	content:// थांखिफोरा Android आव साफ्राय दं
+msg_content_write_failed	content:// लिरनायआ फेलें जाबाय
+msg_decrypt_failed_reconnect_whatsapp_credential	डिक्रिप्ट फेलें जाबाय — WhatsApp क्रेडेन्सियाल फिन जोरा
+msg_encrypt_failed	एनक्रिप्ट फेलें जाबाय
+msg_full_patch_missing_books	आबुं पेचआव बहीफोर मोनाखै
+msg_held_job_could_not_be	होल्ड खालामनाय प्रिन्टनि हाबा {job} खौ खोमोरनो हायाखै (Windows error {code}); फरायनाय: {read}
+msg_last_session_mode_must_be	जोबथा सेसनि मडआ server एबा client जानांगौ
+msg_lp_did_not_start	lp जागायाखै ({e})
+msg_lpstat_did_not_start	lpstat जागायाखै ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key मोनाखै
+msg_no_bluetooth_com_port_for	{mac} नि थाखाय Bluetooth COM पर्ट गैया — प्रिन्टारखौ जोरा आरो सिरियाल पर्ट खेव
+msg_no_bluetooth_serial_device_for	{mac} नि थाखाय Bluetooth सिरियाल डिभाइस गैया — सिस्टेम सेटिं आव प्रिन्टारखौ जोरा
+msg_no_printing_system_cups_add	प्रिन्ट खालामनाय सिस्टेम (CUPS) गैया — सेटिं → प्रिन्टार आव नुथांनि प्रिन्टारखौ host:9100 बादि दाजाब
+msg_pick_a_real_printer	मोनसे थार प्रिन्टार सायख
+msg_pick_the_kitchen_printer_by	नुथांनि प्रिन्टारखौ मुंजों सायख, एबा सेटिं → प्रिन्टार आव नेटवार्क ठिकाना (host:9100) बाहाय
+msg_print_worker_failed_to_start	प्रिन्ट हाबाग्राआ जागायनो हायाखै ({e})
+msg_print_worker_stopped_restart_the	प्रिन्ट हाबाग्राआ थाबाय — एपखौ फिन जागाय, बेनि उनाव फिन नाजा
+msg_printing_is_not_supported_on	बे सिस्टेमआव प्रिन्ट खालामनो हाया
+msg_secret_blob_too_short	गुप्त ब्लबआ जोबोद गुसुं
+msg_the_driver_of_did_not	"{name}" नि ड्राइभारआ बेनि सेटिंफोरखौ होआखै
+msg_the_driver_of_did_not_2	"{name}" नि ड्राइभारआ खेवाखै
+msg_the_driver_of_does_not	"{name}" नि ड्राइभारआ बेखौ माबे कागजआव फज्जानाय दं बुंआ
+msg_the_driver_of_does_not_2	{queue} नि ड्राइभारआ बेखौ माबे कागजआव फज्जानाय दं बुंआ
+msg_the_driver_of_lists_no	{queue} नि ड्राइभारआव जेबो कागजनि महर लिस्ट गैया
+msg_the_job_could_not_be	प्रिन्टनि हाबाखौ होल्ड खालामनो हायाखै (Windows error {code})
+msg_the_job_s_size_could	प्रिन्टनि हाबानि महरखौ फरायनो हायाखै (Windows error {code})
+msg_the_paper_is_chosen_in	कागजखौ सिस्टेम प्रिन्ट डायलगआव सायखनाय जायो
+msg_the_paper_sizes_of_could	{queue} नि कागजनि महरफोरखौ फरायनो हायाखै ({e})
+msg_the_slip_could_not_be	स्लिपखौ आखिनो हायाखै
+msg_the_spooled_job_could_not	सारिआव थानाय प्रिन्टनि हाबाखौ फरायनो हायाखै (Windows error {code}); महर {size}
+msg_thermal_bytes_need_network_bluetooth	थार्मल बाइटफोरनि थाखाय नेटवार्क, Bluetooth, USB, एबा मुं होनाय सारि नांगौ — Android प्रिन्टआ OS डकुमेन्टनि थाखाय
+msg_this_computer_has_no_default	बे कम्पिउटारआव डिफल्ट प्रिन्टार गैया
+msg_this_computer_has_no_printing	बे कम्पिउटारआव प्रिन्ट खालामनाय सिस्टेम (CUPS) गैया — बेनि सोलायै स्लिपखौ खेवबाय
+msg_ws_closed	ws बन्द जाबाय
+msg_ws_handshake_closed	ws हेन्डसेक बन्द जाबाय
+msg_ws_handshake_too_large	ws हेन्डसेकआ जोबोद गेदेर
+msg_ws_send_failed	ws दैथाय होनायआ फेलें जाबाय
+msg_ws_silent	ws आ सिरि
+msg_ws_upgrade_refused	ws आपग्रेड नेवसिबाय: {why}
+msg_is_not_a_printer_address	{addr} आ प्रिन्टारनि ठिकाना नङा
+msg_for_kitchen_tickets_prefer_a	{detail} — नुथांनि टिकेटनि थाखाय सेटिं → प्रिन्टार आव नेटवार्क ठिकाना (host:9100) बाहायनाया गेहें
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} नि थाखाय CUPS raw सारि नांगौ एबा host:9100 बाहाय
+msg_set_your_price_then_add	{name} — नोंनि बेसेन फज्जा, बेनि उनाव आइटम दाजाब
+msg_did_not_take_the_whole	{what} आ आबुं टिकेटखौ लायाखै
+msg_empty_file	फाइलआ लांदां
+msg_unknown_guest_list	सिनायथि गैयि दैथुनि लिस्ट '{other}'
+msg_party_not_found	पार्टी मोनाखै
+msg_unknown_menu_template	सिनायथि गैयि मेनु टेम्पलेट '{template_id}'
+msg_csv_must_be_utf_8	CSV आ UTF-8 लिरथाय जानांगौ
+msg_unknown_bank_movement	सिनायथि गैयि बेंकनि लेनदेन
+msg_branch_not_found	शाखा मोनाखै
+msg_only_owner_or_admin_can	खोथिया गिबि एबा एडमिनआ जारिमिन खोमोरनो हायो
+msg_that_item_is_no_longer	बै आइटमआ दा «आइटम»आव गैया
+msg_private_code_must_be_digits	गोनां कोडआ {PRIVATE_CODE_LEN} अंकनि जानांगौ
+msg_private_code_must_be_digits_2	गोनां कोडआव खोथिया अंक थानांगौ
+msg_unsupported_catalogue_index_schema_want	केटालगनि इनडेक्सनि स्किमा {n} आव मदद गैया ({SCHEMA_V1} नांगौ)
+msg_unsupported_catalogue_manifest_schema_want	केटालगनि मेनिफेस्टनि स्किमा {n} आव मदद गैया ({SCHEMA_V1} नांगौ)
+msg_catalogue_manifest_missing_id	केटालगनि मेनिफेस्टआव id गैया
+msg_catalogue_manifest_missing_title	केटालगनि मेनिफेस्टआव बिमुं गैया
+msg_template_id_required	टेम्पलेटनि id नांगौ
+msg_unsafe_catalogue_path	केटालगनि लामा रैखाथि गैया '{rel}'
+msg_download_state	डाउनल'डनि थाखो: {e}
+msg_checksum_mismatch	चेकसाम मिलियाखै: {rel}
+msg_unsupported_items_index_schema_want	आइटम इनडेक्सनि स्किमा {n} आव मदद गैया ({SCHEMA_V1} नांगौ)
+msg_shelf_packs_are_public_only	सेल्फनि प्याकफोरा खोथिया सारि गासैनि थाखाय
+msg_stub_template	आबुं नङै टेम्पलेट: {e}
+msg_catalogue_manifest_missing_template	केटालगनि मेनिफेस्टआव टेम्पलेट गैया
+msg_template_checksum_mismatch	टेम्पलेटनि चेकसाम मिलियाखै
+msg_no_template_json_in	{path} आव template.json गैया
+msg_currency_scale_overflow	रांनि स्केलआ सिमा बारलांबाय
+msg_amount_overflow	बिबांआ सिमा बारलांबाय
+msg_money_overflow	रांआ सिमा बारलांबाय
+msg_bad_modifier_price_for	'{name}' नि मडिफायारनि बेसेनआ गेबें नङा
+msg_modifier_price_cannot_be_negative	मडिफायारनि बेसेनआ माइनास जानो हाया
+msg_option_group_needs_a_name	अप्सन हानजाखौ मुं नांगौ (बिदिन्थिआव महर*: फिसा=199 एबा टपिं+3: …)
+msg_bad_max_after_in_use	'{raw}' आव + नि उनाव बांसिन अनजिमाया गेबें नङा — टपिं+3: लिर
+msg_add_on_max_is_at	एड-अन बांसिनबो 20
+msg_bad_schedule_price_in	'{part}' आव सम फारिनि बेसेनआ गेबें नङा
+msg_schedule_price_cannot_be_negative	सम फारिनि बेसेनआ माइनास जानो हाया
+msg_schedule_window_needs_a_time	सम फारिनि खिरकिआव समनि सिमा नांगौ
+msg_schedule_needs_hh_mm_hh	'{part}' आव सम फारिनि थाखाय HH:MM-HH:MM नांगौ
+msg_time_range_needs_hh_mm	समनि सिमा HH:MM-HH:MM जानांगौ, मोनदोंमोन '{s}'
+msg_bad_time_want_hh_mm	सम '{s}' आ गेबें नङा (HH:MM नांगौ)
+msg_bad_day	सान '{a}' आ गेबें नङा
+msg_not_a_branch_snapshot	बेयो शाखानि स्नेपसट नङा: {e}
+msg_not_a_plain_http_s	बेयो गोरलै http(s) थं नङा
+msg_a_development_build_talks_only	डेभेलपमेन्ट बिल्डआ खोथिया बे मेसिन एबा LAN जों सोदोब बुंसोलायो, {host} जों नङा
+msg_a_release_build_talks_to	रिलिज बिल्डआ प्रडाक्सनजों खोथिया https जों सोदोब बुंसोलायो
+msg_a_release_build_never_talks	रिलिज बिल्डआ जेब्लाबो लकेल एबा LAN थं ({host}) जों सोदोब बुंसोलाया
+msg_type_a_range_like_d1	मोनसे सिमा लिर, बिदिन्थिआव D1-D20
+msg_quantity_required	अनजिमा नांगौ
+msg_quantity_must_be_a_number	अनजिमाया अनजिमा अंक जानांगौ
+msg_amount_required	रांनि बिबां नांगौ
+msg_invalid_amount	रांनि बिबांआ गेबें नङा
+msg_too_many_decimal_places	दशमिकनि उनाव गोबां अंक
+msg_invalid_percent	जौखोन्दोआ गेबें नङा
+msg_percent_must_be_between_0	जौखोन्दोआ 0 निफ्राय 100 नि गेजेराव जानांगौ
+msg_this_template_is_for_not	बे टेम्पलेटआ {app} नि थाखाय, Khaynjo नि थाखाय नङा
+msg_this_template_needs_a_newer	बे टेम्पलेटनि थाखाय गोदान Khaynjo नांगौ — गिबियाव एपखौ आपडेट खालाम
+msg_windows_did_not_allow_it	Windows आ बेखौ गनायथि होआखै (एडमिननि सोंनायखौ नायफिनबाय)
+msg_the_firewall_rule_was_not	फायारवालनि आइनआ दाजाबजायाखै — बे PC नि एडमिन एकाउन्ट फोसाबग्रा मानसिखौ सों
+msg_no_admin_prompt_on_this	बे कम्पिउटारआव एडमिननि सोंनाय गैया (pkexec: {e}) — बेनि फायारवालआव TCP {DEFAULT_PORT} आरो UDP {DISCOVERY_PORT} खेव
+msg_the_firewall_still_blocks_tcp	फायारवालआ दासिमबो TCP {DEFAULT_PORT} खौ होबथायो — फायारवालनि सेटिंआव बेखौ खेव
+msg_could_not_free_port_for	बे दोकाननि थाखाय पर्ट {DEFAULT_PORT} खौ लांदां खालामनो हायाखै — एपखौ फिन जागाय
+msg_shop_lan_is_starting_tap	दोकाननि LAN आ जागायलांदों — «बांसिन टिलखौ गनायथि हो» खौ फिन सुदुं
+msg_port_is_busy_close_the	पर्ट {DEFAULT_PORT} आ बेस्त — बे कम्पिउटारआव गुबुन दोकाननि एपखौ बन्द खालाम, अब्ला फिन «बांसिन टिलखौ गनायथि हो» ({e})
+msg_every_sent_dish_is_skipped	दैथाय होजानाय गासैबो जामु बारनाय — फिन प्रिन्ट खालामनांगौआव «प्रिन्टआव» सुदुं
+msg_missing_kot_id_send_a	KOT id गैया — गिबियाव KOT दैथाय हो, अब्ला फिन प्रिन्ट खालाम
+msg_kot_has_no_dishes_to	KOT {kot_no} आव प्रिन्ट खालामनो जामु गैया
+msg_not_allowed_to_reprint_kitchen	नुथांनि थाखाय फिन प्रिन्ट खालामनो गनायथि गैया: {name}
+msg_no_cancelled_dishes_on_this	बे अर्डरआव केन्सेल जानाय जामु गैया
+msg_not_allowed_to_print_kitchen	नुथांनि थाखाय प्रिन्ट खालामनो गनायथि गैया: {name}
+msg_connection_closed_before_the_request	बिनथि जाफुंनायनि सिगांनो फोनांजाबआ बन्द जाबाय
+msg_customer_not_found_pick_an	ग्राहक मोनाखै — थानाय मोनसे पार्टी सायख
+msg_customer_required	ग्राहक नांगौ
+msg_bad_pay_method	रां होनाय आदबआ गेबें नङा
+msg_table_not_found_2	टेबल मोनाखै
+msg_needs_a_customer	{what} नि थाखाय ग्राहक नांगौ
+msg_multi_tender_sale_must_use	गोबां आदबजों रां होनाय फानायाव रां होनाय आदब split बाहायनांगौ
+msg_amount_does_not_fit_in	बिबां {value} आ 64-बिट आबुं अनजिमाआव गोनांथि जाया (ओभारफ्लो)
+msg_expected_a_whole_number_got	आबुं अनजिमा नांगौ, मोनदोंमोन {value}
+msg_could_not_build_bill_image	बिलनि सावगारि बानायनो हायाखै
+msg_these_books_were_written_by	बे बहीफोरखौ गोदान Khaynjo (स्किमा {from}) आ लिरबाय। बेफोरखौ खेवनो बै भार्सनखौ इनस्टल खालाम — बे बिल्डआ खोथिया स्किमा {SCHEMA_VERSION} आरो बेनिख्रुई गोजामखौ खेवो। नोंनि फाइलफोराव जेबो सोलायजायाखै।
+msg_could_not_check_the_books	बहीफोरखौ नायसंनो हायाखै: {e}
+msg_these_books_are_damaged_restore	बे बहीफोरा खहा जाबाय ({check})। सेटिं → ब्याकआपनिफ्राय मोनसे ब्याकआप लाबोफिन (एबा मोनसे मोजां .sqlite3 खौ ब्याकआप फल्डारआव कपि खालाम)। फाइलखौ आपग्रेड खालामजायाखै।
+msg_owner_pin_is_already_set	गिबिनि PIN आ सिगांनो साजायजाबाय
+msg_pin_must_be_4_12	PIN आ 4–12 अंकनि जानांगौ
+msg_owner_account_missing	गिबिनि एकाउन्ट गैया
+msg_no_pin_reset_is_pending	नेथ'दों PIN रिसेट गैया
+msg_choose_a_pin_other_than	0000 बाहायै गुबुन PIN सायख
+msg_pairing_code_missing	जोराना कोड गैया
+msg_server_address_required	सर्वरनि थं नांगौ
+msg_server_id_missing	सर्वरनि id गैया
+msg_opening_credit_is_only_during	जागायनाय उधारिखौ खोथिया सेटआपनि समाव होनो हायो
+msg_only_the_owner_can_seed	खोथिया गिबिआ जागायनाय उधारि होनो हायो
+msg_opening_balance_must_be_0	जागायनाय बेलेन्सआ > 0 जानांगौ
+msg_table_name_required	टेबलनि मुं नांगौ
+msg_a_table_named_already_exists	{name} मुंनि टेबलआ सिगांनो दं
+msg_this_table_has_an_open	बे टेबलआव खेवनाय अर्डर दं — गिबियाव बिल खालाम, लोरिहो एबा लांदां खालाम
+msg_product_not_found	मुवा मोनाखै
+msg_no_printer_for_that_place	बै जायगानि थाखाय प्रिन्टार गैया — दोकाननि डिभाइसआव मोनसे हो
+msg_kitchen_no_station_does_not	नुथां (स्टेसन गैया) आ प्रिन्ट खालामा
+msg_enter_at_least_one_payment	खमैबो मोनसे रां होनाय बिबां लिर
+msg_do_not_nest_mixed_pay	गलायनाय रां होनायनि सिङाव गलायनाय रां होनाय दोनो नाङा
+msg_use_cash_upi_card_and	नगद, UPI, कार्ड, आरो/एबा उधारि बाहाय
+msg_each_tender_can_appear_only	मोनफ्रोम रां होनाय आदबआ खोथिया मोनसेबार थानो हायो
+msg_pick_a_customer_for_the	«उधारि» बाहागोनि थाखाय मोनसे ग्राहक सायख
+msg_payment_parts_must_equal_bill	रां होनायनि बाहागोफोरा ({sum}) बिल ({charged}) जों समान जानांगौ
+msg_a_0_bill_needs_one	₹0 बिलआव ₹0 जों मोनसे रां होनाय आदब नांगौ
+msg_each_payment_amount_must_be	मोनफ्रोम रां होनाय बिबांआ > 0 जानांगौ
+msg_expense_must_be_0	खरसाया > 0 जानांगौ
+msg_not_allowed_to_log_expenses	खरसा लिरनो गनायथि गैया
+msg_say_how_the_expense_was	खरसाखौ माबोरै होनाय जाबाय बुं
+msg_payment_parts_must_equal_the	रां होनायनि बाहागोफोरा ({sum}) खरसा ({amount_paise}) जों समान जानांगौ
+msg_each_part_must_be_0	मोनफ्रोम बाहागोआ > 0 जानांगौ, नगद, बेंक, UPI/rail एबा कार्डजों होनाय
+msg_amount_must_be_0	बिबांआ > 0 जानांगौ
+msg_not_allowed_to_post_bank	बेंकनि लेनदेन लिरनो गनायथि गैया
+msg_bank_movement_not_found	बेंकनि लेनदेन मोनाखै
+msg_unknown_language	सिनायथि गैयि राव
+msg_unknown_country_code	सिनायथि गैयि हादोरनि कोड "{code}"
+msg_tax_rate_name_required	खाजोनानि रेटनि मुं नांगौ
+msg_tax_rate_must_be_between	खाजोनानि रेटआ 0% निफ्राय 100% नि गेजेराव जानांगौ
+msg_tax_rate_not_found	खाजोनानि रेट मोनाखै
+msg_no_tax_rate_named_type	"{typed}" मुंनि खाजोनानि रेट गैया — मोनसे मुं एबा जौखोन्दो लिर
+msg_tax_must_be_between_0	खाजोना % आ 0 निफ्राय 100 नि गेजेराव जानांगौ
+msg_only_the_owner_can_change	खोथिया गिबिआ बांसिन टिलखौ सोलायनो हायो
+msg_only_the_owner_can_change_2	खोथिया गिबिआ बेसेन गैयि फानायखौ सोलायनो हायो
+msg_period_must_be_1_90	समा 1–90 सान जानांगौ
+msg_show_between_1_and_100	1 निफ्राय 100 आइटम दिन्थि
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png, एबा webp बाहाय (WebP बादि दोनजायो)
+msg_business_name_required	फालांगिनि मुं नांगौ
+msg_active_branch_missing	खामानि मावदों शाखा गैया
+msg_branch_name_required	शाखानि मुं नांगौ
+msg_branch_name_already_used	शाखानि मुंआ सिगांनो बाहायजाबाय
+msg_category_not_found	थाखो मोनाखै
+msg_category_name_required	थाखोनि मुं नांगौ
+msg_station_name_required	स्टेसननि मुं नांगौ
+msg_a_kitchen_station_named_already	{name} मुंनि नुथांनि स्टेसनआ सिगांनो दं
+msg_station_required	स्टेसन नांगौ
+msg_stock_change_must_not_be	स्टकनि सोलायनाया लाथि जानो हाया
+msg_not_enough_stock_for_on	{item} नि थाखाय गोनांथि स्टक गैया: आखायाव {on_hand}
+msg_purchase_needs_at_least_one	बायनायाव खमैबो मोनसे आइटम नांगौ
+msg_on_account_purchase_needs_a	उधारिआव बायनायनि थाखाय होग्रा पार्टी नांगौ
+msg_supplier_party_not_found	होग्रा पार्टी मोनाखै
+msg_purchase_quantity_must_be_0	बायनायनि अनजिमाया > 0 जानांगौ
+msg_unit_cost_cannot_be_negative	मोनसे इउनिटनि बेसेनआ माइनास जानो हाया
+msg_product_not_found_2	मुवा मोनाखै: {product_id}
+msg_type_delete_cloud_to_wipe	क्लाउड ब्याकआपखौबो खोमोरनो DELETE CLOUD लिर
+msg_snapshot_has_no_branch_id	स्नेपसटआव शाखानि id गैया
+msg_that_snapshot_is_from_this	बै स्नेपसटआ बे डिभाइसनि गावनि शाखानिफ्राय
+msg_type_the_variants_e_g	रोखोमफोरखौ लिर, बिदिन्थिआव खावसे=120, आबुं=200
+msg_note_text_required	नोटनि लिरथाय नांगौ
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png, एबा webp बाहाय
+msg_use_pdf_or_txt	pdf एबा txt बाहाय
+msg_unknown_attachment_entity	सिनायथि गैयि एटास्मेन्टनि मुवा
+msg_no_file_on_this_attachment	बे एटास्मेन्टआव फाइल गैया
+msg_credit_limit_exceeded_outstanding_limit	उधारिनि सिमा बारलांबाय: बाकि {owed} / सिमा {limit} (पैसा)
+msg_not_enough_stock_for_on_2	{item} नि थाखाय गोनांथि स्टक गैया: आखायाव {on_hand}, बिलआव {qty}
+msg_voucher_balance_changed_clear_redeem	भाउचारनि बेलेन्सआ सोलायबाय — रिडिमखौ खोमोर आरो फिन नाजा
+msg_split_parts_must_equal_bill	राननायनि बाहागोफोरा ({sum}) बिल ({total_paise}) जों समान जानांगौ
+msg_amend_reason_required	सुधायनायनि जाहोन नांगौ
+msg_only_completed_sales_can_be	खोथिया जाफुंनाय फानायखौल' सुधायनो हायो
+msg_sale_not_found_or_not	फानाय मोनाखै एबा सुधायनो हाया
+msg_not_allowed_to_void	बातिल खालामनो गनायथि गैया
+msg_void_reason_required	बातिलनि जाहोन नांगौ
+msg_sale_not_found_or_already	फानाय मोनाखै एबा सिगांनो बातिल जाबाय
+msg_not_allowed_to_undo	नायफिननो गनायथि गैया
+msg_sale_already_voided	फानायआ सिगांनो बातिल जाबाय
+msg_too_late_to_undo_void	नायफिननो गोबां गोजान जाबाय — बेनि सोलायै «साननि बही» निफ्राय फानायखौ बातिल खालाम
+msg_only_the_seller_can_undo	खोथिया फानग्राया बे फानायखौ नायफिननो हायो
+msg_not_allowed_to_refund	रां फिन होनो गनायथि गैया
+msg_refund_reason_required	रां फिन होनायनि जाहोन नांगौ
+msg_sale_not_found_or_not_2	फानाय मोनाखै एबा रां फिन होनो हाया
+msg_only_the_owner_can_forget	खोथिया गिबिआ जोराजानाय डिभाइसखौ बावनो हायो
+msg_only_the_owner_can_change_3	खोथिया गिबिआ जोराना कोडखौ सोलायनो हायो
+msg_the_two_pins_do_not	PIN नैनिया मिलियाखै
+msg_emergency_pin_must_be_4	गोख्रों PIN आ 4–12 अंकनि जानांगौ
+msg_choose_a_pin_that_is	सर-बोबेनिबो खुलि PIN नङै PIN सायख (नोंनिबो नङै)
+msg_choose_a_pin_that_is_2	सर-बोबेनिबो लगइन पासवार्ड नङै PIN सायख
+msg_emergency_server_login_needs_a	गोख्रों सर्वर लगइननि थाखाय युजार मुं एबा इमेल नांगौ
+msg_the_two_passwords_do_not	पासवार्ड नैनिया मिलियाखै
+msg_emergency_server_password_must_be	गोख्रों सर्वर पासवार्डआ खमैबो 6 हांखोनि जानांगौ
+msg_choose_a_password_that_is	सर-बोबेनिबो लगइन पासवार्ड नङै पासवार्ड सायख
+msg_choose_a_password_that_is_2	सर-बोबेनिबो खुलि PIN नङै पासवार्ड सायख
+msg_choose_a_username_that_is	सर-बो मावुरिनि लगइन नङै युजार मुं सायख
+msg_choose_a_username_that_is_2	नोंनि सरासनस्रा क्लाउड इमेल नङै युजार मुं सायख
+msg_pick_staff_not_owner_for	बे खुलि लामानि थाखाय «गिबि» नङै, «मावुरि» सायख
+msg_owner_admin_or_manager_pin	बेखौ गनायथि होनो गिबि, एडमिन, एबा मेनेजारनि PIN नांगौ
+msg_that_pin_is_not_an	बै PIN आ गिबि, एडमिन, एबा मेनेजारनि PIN नङा
+msg_could_not_allocate_a_free	लांदां युजार मुं मोनसे होनो हायाखै
+msg_staff_name_required	मावुरिनि मुं नांगौ
+msg_username_required	युजार मुं नांगौ
+msg_username_is_already_used_pick	युजार मुं "{login_id}" आ सिगांनो बाहायजाबाय — गुबुन सायख
+msg_not_allowed_to_manage_team	टिम फोसाबनो गनायथि गैया
+msg_cannot_create_or_assign_owner	बे आदबजों गिबि बानायनो एबा होनो हाया
+msg_cannot_give_a_job_above	नोंनि गावनि थाखोनिख्रुई गोजौ थाखो होनो हाया
+msg_cannot_grant_screens_you_do	नोंहा गैयि स्क्रिन होनो हाया
+msg_cannot_grant_rights_you_do	नोंहा गैयि अधिकार होनो हाया
+msg_cannot_change_owner_this_way	बे आदबजों गिबिखौ सोलायनो हाया
+msg_only_the_owner_can_change_4	नोंनि थाखोनिख्रुई गोजौ मानसिखौ खोथिया गिबिआ सोलायनो हायो
+msg_staff_not_found	मावुरि मोनाखै
+msg_cannot_change_owner_permissions_this	बे आदबजों गिबिनि गनायथिखौ सोलायनो हाया
+msg_staff_not_found_or_is	मावुरि मोनाखै एबा बियो गिबि
+msg_cannot_change_owner_login_this	बे आदबजों गिबिनि लगइनखौ सोलायनो हाया
+msg_password_must_be_at_least	पासवार्डआ खमैबो 4 हांखोनि जानांगौ
+msg_only_the_user_can_change	खोथिया बाहायग्रा गावनोल' गावनि पासवार्डखौ सोलायनो हायो
+msg_only_you_can_change_your	खोथिया नोंनोल' नोंनि PIN खौ सोलायनो हायो
+msg_only_they_can_change_their	खोथिया बिसोरनोल' बिसोरनि PIN खौ सोलायनो हायो
+msg_cannot_deactivate_yourself	नोंथाङा गावखौ बन्द खालामनो हाया
+msg_table_is_already_in_use	टेबलआ सिगांनो बाहायजादों
+msg_table_is_not_running	टेबलआ खेवनाय नङा
+msg_this_table_has_an_open_2	बे टेबलआव खेवनाय बिल दं — गिबियाव रां होनायखौ लिर, अब्ला बेयो लांदां जागोन
+msg_not_allowed_for_kitchen	नुथांनि थाखाय गनायथि गैया
+msg_ticket_already_finished	टिकेटआ सिगांनो जाफुंबाय
+msg_only_a_finished_ticket_can	खोथिया जाफुंनाय टिकेटखौल' फिन लाबोनो हायो
+msg_that_ticket_is_too_old	बै टिकेटआ फिन लाबोनो थाखाय गोबां गोजाम
+msg_cannot_recall_this_ticket	बे टिकेटखौ फिन लाबोनो हाया
+msg_scheme_name_required	आजाबनि मुं नांगौ
+msg_party_name_required	पार्टीनि मुं नांगौ
+msg_has_a_debtor_advance_balance	{name} नि देनदार/एडभान्स बेलेन्स दं — खोमोरनायनि सिगां फुंखां एबा राइट-अफ खालाम
+msg_has_a_creditor_ap_balance	{name} नि लेनदार (AP) बेलेन्स दं — खोमोरनायनि सिगां रां हो एबा राइट-अफ खालाम
+msg_not_allowed_to_collect_credit	उधारि बुथुमनो गनायथि गैया
+msg_use_cash_upi_rail_or	नगद, UPI/rail, एबा कार्ड बाहाय
+msg_only_owner_manager_can_write	खोथिया गिबि/मेनेजारआ उधारिखौ राइट-अफ खालामनो हायो
+msg_nothing_to_write_off_balance	राइट-अफ खालामनो जेबो गैया — बेलेन्सआ सिगांनो लांदां
+msg_write_off_needs_a_reason	राइट-अफनि थाखाय जाहोन नांगौ
+msg_nothing_payable_for_this_party	बे पार्टीनो होनो जेबो गैया
+msg_only_owner_manager_can_write_2	खोथिया गिबि/मेनेजारआ होनांगौ रांखौ राइट-अफ खालामनो हायो
+msg_nothing_to_write_off	राइट-अफ खालामनो जेबो गैया
+msg_only_the_owner_can_change_5	सायखनाय लिस्टआव माबे इउनिट दिन्थियो, बेखौ खोथिया गिबिआ सोलायनो हायो
+msg_unknown_unit	सिनायथि गैयि इउनिट '{code}'
+msg_unit_code_and_name_required	इउनिटनि कोड आरो मुं नांगौ
+msg_is_a_currency_not_a	'{code}' आ रांनि रोखोम, बिजिरनायनि इउनिट नङा — रांखौ जेब्लाबो ओजन एबा गोलावथि बादि सोलायजाया
+msg_need_two_different_unit_codes	आलादा इउनिट कोड नैसे नांगौ
+msg_conversion_factor_must_be_0	सोलायनायनि फेक्टारआ > 0 जानांगौ
+msg_unit_does_not_exist_add	इउनिट '{code}' गैया — गिबियाव इउनिटखौ दाजाब
+msg_is_a_standard_unit_its	'{from_code}' आ थाखोमानि इउनिट — बेनि सोलायनायफोरा थिरां आरो गावनो जायो। बेनि सोलायै गुबुन इउनिटखौ थि खालाम (बिदिन्थिआव 1 बस्ता = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) खौ {to_code} ({b}) जों फोनांनो हाया — बिजिरनायनि रोखोम आलादा
+msg_that_would_make_a_loop	बेनि जाहोनाव मोनसे सावरि जागोन — '{to_code}' आ सिगांनो '{from_code}' आव फिनफैयो
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) खौ {to_code} ({to_family}) आव सोलायनो हाया — बिजिरनायनि रोखोम आलादा
+msg_converted_quantity_is_too_large	सोलायनाय अनजिमाया गोबां गेदेर
+msg_could_not_write_the_backup	{path} आव ब्याकआप लिरनो हायाखै: {e}
+msg_could_not_copy_the_backup	{path} आव ब्याकआप कपि खालामनो हायाखै: {e}
+msg_no_backup_at	{path} आव ब्याकआप गैया
+msg_could_not_restore_the_books	लाबोफिननो हायाखै — बहीफोरा बेस्त जायमोन; फिन नाजा
+msg_not_enough_stock_for_on_3	{name} नि थाखाय गोनांथि स्टक गैया: आखायाव {on_hand}, सुधायनायाव {qty} नांगौ
+msg_is_damaged_pick_another_backup	{file} आ खहा जाबाय ({check}) — गुबुन ब्याकआप सायख
+msg_is_another_app_s_backup	{file} आ गुबुन एपनि ब्याकआप, बे बहीफोरनि नङा
+msg_was_made_by_a_newer	{file} खौ गोदान Khaynjo (स्किमा {n}) आ बानायबाय; बे बिल्डआ स्किमा {SCHEMA_VERSION} सिम खेवो
+msg_bad_counter_draft	काउन्टार ड्राफ्टआ गेबें नङा: {e}
+msg_no_open_counter_draft_with	बै id नि खेवनाय काउन्टार ड्राफ्ट गैया
+msg_nothing_to_park_add_items	दोननो जेबो गैया — कार्टआव आइटम दाजाब
+msg_that_counter_draft_is_no	बै काउन्टार ड्राफ्टआ दा खेवनाय नङा
+msg_waitlist_entry_not_found_or	नेथ'नाय लिस्टनि एन्ट्रि मोनाखै एबा सिगांनो जिरायहोबाय
+msg_waitlist_entry_not_found	नेथ'नाय लिस्टनि एन्ट्रि मोनाखै
+msg_only_unsent_lines_can_change	खोथिया दैथाय होजायाखै सारिफोरनि नुथांखौल' सोलायनो हायो
+msg_no_open_order_on_that	बै टेबलआव खेवनाय अर्डर गैया
+msg_no_open_bill	खेवनाय बिल गैया
+msg_need_at_least_as_many	समानै राननो दैथुनि अनजिमानि खमैबो बेसेबां आइटम नांगौ
+msg_assign_seat_numbers_on_at	गिबियाव खमैबो नैसे आइटम हानजायाव सिटनि नम्बर हो
+msg_no_items_in_that_category	बै थाखोआव आइटम गैया
+msg_price_cannot_be_negative	बेसेनआ माइनास जानो हाया
+msg_give_a_percent_or_a	मोनसे जौखोन्दो एबा थि खालामनाय बिबां हो
+msg_top_up_must_be_positive	टप-आपआ प्लास जानांगौ
+msg_spend_must_be_positive	खरसानि बिबांआ प्लास जानांगौ
+msg_wallet_has_only	वालेटआव खोथिया {amount} दं
+msg_voucher_code_required	भाउचार कोड नांगौ
+msg_voucher_amount_must_be_positive	भाउचारनि बिबांआ प्लास जानांगौ
+msg_voucher_not_found	भाउचार मोनाखै
+msg_wrong_pin	भुल PIN
+msg_is_already_clocked_in	{name} आ सिगांनो हाजिरा होबाय
+msg_is_not_clocked_in	{name} आ हाजिरा होआखै
+msg_add_at_least_one_line	खमैबो मोनसे सारि दाजाब
+msg_purchase_order_not_found	बायनाय अर्डर मोनाखै
+msg_po_already_received_or_cancelled	PO आ सिगांनो मोनबाय एबा केन्सेल जाबाय
+msg_unknown_product	सिनायथि गैयि मुवा {pid}
+msg_no_lines_to_transfer	लोरिहोनो सारि गैया
+msg_bad_transfer_file	लोरिहोनायनि फाइलआ गेबें नङा: {e}
+msg_bad_aggregator_file	एग्रिगेटारनि फाइलआ गेबें नङा: {e}
+msg_at_most_dishes_at_a	मोनसेबाराव बांसिनबो {GUEST_ORDER_MAX_ITEMS} जामु
+msg_no_owner_on_books	बहीआव गिबि गैया
+msg_that_dish_is_not_on	बै जामुआ दैथुनि मेनुआव गैया — जेबो दाजाबजायाखै
+msg_type_a_message_first	गिबियाव मोनसे खौरां लिर
+msg_channel_must_be_sms_or	चेनेलआ sms एबा whatsapp जानांगौ
+msg_is_not_a_quantity	"{value}" आ अनजिमा नङा
+msg_must_be_more_than_0	"{value}" आ 0 निख्रुई बांसिन जानांगौ
+msg_write_as_item_quantity_e	"{part}" खौ आइटम=अनजिमा बादि लिर, बिदिन्थिआव मायरं=0.2
+msg_reorder_level_can_t_be	फिन अर्डारनि थाखोआ माइनास जानो हाया
+msg_missing_kot_id	KOT id गैया
+msg_unknown_kot	सिनायथि गैयि KOT: {id}
+msg_use_numbers_like_1_to	1 निफ्राय 20 बादि अनजिमा बाहाय
+msg_add_at_most_200_tables	मोनसेबाराव बांसिनबो 200 टेबल दाजाब
+msg_stock_move_missing_id	stock.move आव id गैया
+msg_stock_ran_out_while_charging	{product_id} चार्ज खालामनाय समाव स्टक जोबबाय
+msg_read	फरायनाय {path}: {e}
+msg_write	लिरनाय {path}: {e}
+msg_only_the_owner_can_export	खोथिया गिबिआ दोकानखौ टेम्पलेट बादि एक्सपर्ट खालामनो हायो
+msg_is_not_empty	{path} आ लांदां नङा
+msg_scheme_names_an_item_that	आजाब {scheme} आव मोनसे आइटमनि मुं दं जाय दा मेनुआव गैया
+msg_no_usable_template_json_in	{path} आव बाहायनो हानाय template.json गैया: {e}
+msg_tax_rate_must_be_between_2	खाजोनानि रेट {name}: 0% निफ्राय 100% नि गेजेराव जानांगौ
+msg_recipe_names_not_in_this	{dish}: रेसिपिआव {item} नि मुं दं — बे टेम्पलेटआव गैया
+msg_scheme_no_item_named	आजाब {scheme}: {name} मुंनि आइटम गैया
+msg_shop_logo	दोकाननि लग': {e}
+msg_unknown_staff_role	सिनायथि गैयि मावुरिनि बिहुं '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json आव सिनायथि गैयि kot_slip '{other}'
+msg_write_thumb	फिसा सावगारि लिरनाय: {e}
+msg_type_the_amount_first	गिबियाव बिबांखौ लिर
+msg_only_one_way_can_be	खोथिया मोनसे आदबखौल' लांदां दोननो हायो (बेयो बाकिखौ लायो)
+msg_each_way_needs_an_amount	मोनफ्रोम आदबआव लाथिनिख्रुई बांसिन बिबां नांगौ
+msg_the_other_ways_already_cover	गुबुन आदबफोरा सिगांनो बिबांखौ आबुं खालामदों — लांदांखौ बोखार
+msg_the_ways_add_up_to	आदबफोरनि गासैया {:.2}, {:.2} नङा
 msg_no_table_named	“{name}” मुं गोनां टेबुल गैया
 msg_cancelled_no_slip	{item} केन्सेल जाबाय — «नुथां» स्क्रिनआव नुजागोन; KOT गाव प्रिन्ट अफ, बेखाय केन्सेल स्लिप गैया
 msg_cancelled_slip	{item} केन्सेल जाबाय — नुथांआ केन्सेल स्लिप मोनगोन
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	अर्डरा दा «बिल»आव दं; �
 msg_no_bill_printer	बिल प्रिन्ट जायाखै — बिलनि प्रिन्टार गैया। सेटिं → बिल आरो KOT नि साजाय → बिल → बिलनि प्रिन्टार
 dc_bills	{n} बिल
 dc_one_bill	1 बिल
+rp_today_by_close	दिनै (सान बन्द' बादियै)
+rp_today_by_midnight	दिनै (गेजेर हरसिम)
+rp_outstanding_pack	बाकी / डेबिट–क्रेडिट
+rp_debit_credit	डेबिट / क्रेडिट (पार्टीनि बही)
+rp_party_aging	पार्टीनि बाकी (सान बादियै)
+rp_whom_we_owe	जों सोरनाव धार (AP)
+rp_party_net	पार्टीनि नेट थासारि
+rp_balance_sheet_title	{venue} — बेलेन्स सिट (खामानि)
+rp_assets	सम्पत्ति
+rp_liabilities	धार-देनदारी
+rp_recent_bank	गोदान बैंक / नगद बही
+rp_period_books	समनि बही {from} → {to}
+rp_dr_row	डेबिट {party} · {amount}
+rp_cr_row	क्रेडिट {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} सान · दानि
+rp_aging_due	{party} · {amount} · {n} सान · होनो गोनां
+rp_aging_overdue	{party} · {amount} · {n} सान · सम गोलैबाय
+rp_aging_advance	{party} · {amount} · एडभान्स
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} सान · दानि
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} सान · होनो गोनां
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} सान · सम गोलैबाय
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · नेट {net} (बिसोर जोंनाव धार)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · नेट {net} (जों बिसोरनाव धार)
+rp_net_squared	{party} · AR {ar} · AP {ap} · नेट {net} (समान)
+rp_as_of	{date} हरसिम
+rp_no_balances	बाकी गैया।
+rp_no_open_balances	खेवनाय बाकी गैया।
+rp_no_open_payables	होनो गोनां बाकी गैया।
+rp_no_ar_ap	AR/AP बाकी गैया।
+rp_no_bank_posts	दासिम बैंक एन्ट्रि गैया।
+rp_move_till_to_bank	{day} टिल → बैंक {amount}
+rp_move_bank_to_till	{day} बैंक → टिल {amount}
+rp_move_bank_in	{day} बैंक हाब {amount}
+rp_move_bank_out	{day} बैंक बारहो {amount}
+rp_bills	बिल
+rp_items_sold	फानजानाय मुवा
+rp_revenue	मोननाय रां
+rp_cogs	फानजानाय मुवानि बेसेन
+rp_gross	ग्रस (मोननाय − मुवानि बेसेन)
+rp_net_after_expenses	नेट (ग्रस − खर्चा)
+rp_bank_balance_now	दानि बैंक बाकी
+rp_they_owe_us	बिसोर जोंनाव धार (डेबिट / AR)
+rp_we_owe_them	जों बिसोरनाव धार (क्रेडिट / AP)
+rp_total_debit	गासै डेबिट (AR)
+rp_total_credit	गासै क्रेडिट (AP)
+rp_age_0_7	0–7 सान
+rp_age_8_30	8–30 सान
+rp_age_31	31+ सान
+rp_advances_held	दोनजानाय एडभान्स
+rp_total_we_owe	जोंनि गासै धार
+rp_cash_in_hand	आखाइआव नगद (टिल)
+rp_debtors	धारगिरि (बिसोर जोंनाव धार)
+rp_total_assets	गासै सम्पत्ति
+rp_creditors	पावनादार (जों बिसोरनाव धार)
+rp_total_liabilities	गासै धार-देनदारी
+rp_net_position	नेट थासारि (सम्पत्ति − धार-देनदारी)

@@ -1447,6 +1447,545 @@ msg_table_order_changed	Поруџбина овог стола се промен
 msg_cloud_delete_pending	Резервна копија у облаку још није обрисана ({why}). Синхронизација са облаком остаје искључена док се не обрише; Khaynjo наставља да покушава.
 msg_cloud_sign_in_ended	Ваша пријава у облак Khaynjo се завршила, па ова продавница не прави резервне копије. Поново се пријавите у Подешавања → Налог Khaynjo.
 msg_cloud_changes_held	Промене за које није могла да се направи резервна копија: {n}. Облак Khaynjo их је оставио по страни. Остају на овом уређају; за новије промене резервна копија се прави као и обично.
+msg_cloud_no_plan	Ова продавница нема активан план за облак — ништа се не копира у облак. Каса ради као и раније.
+msg_cloud_plan_ended	План за облак ове продавнице је истекао — ништа се не копира у облак. Каса ради као и раније.
+msg_cloud_support_only	План ове продавнице је само подршка — резервна копија у облаку није део њега.
+msg_cloud_retrieve_only	План за облак ове продавнице је истекао. Њена копија у облаку још може да се преузме; за нове промене се не прави резервна копија.
+msg_cloud_caught_up	Усклађено са облаком.
+msg_cloud_sync_in_progress	Синхронизација у току…
+msg_cloud_paused_after_wipe	Синхронизација паузирана након брисања — Врати или Почни изнова у одељку Бацкуп.
+msg_cloud_not_backed_up	Промене без резервне копије: {n}.
+msg_cloud_waiting_to_apply	Промене из облака које чекају примену: {n}.
+msg_cloud_unsent_and_waiting	Локално непослато: {unsent}, чека примену из облака: {n}.
+msg_cloud_sync_sent_received	Синхронизација са облаком: послато {n} · примљено {total} · {state}
+msg_cloud_plan_live_size	Живи облак · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Живи облак
+msg_cloud_plan_paid_until	План за облак ове продавнице: {plan}, плаћен до {date}.
+msg_cloud_plan_open_ended	План за облак ове продавнице: {plan}.
+msg_cloud_plan_in_grace	План за облак ове продавнице је истекао {date}. Још кратко прави резервне копије; обновите га у одељку Продавница у облаку.
+msg_did_not_finish_a_page	Штампач „{name}” није завршио страницу
+msg_did_not_finish_the_job	Штампач „{name}” није завршио посао
+msg_did_not_start_a_page	Штампач „{name}” није започео страницу
+msg_did_not_take_the_job	Штампач „{name}” није примио посао
+msg_did_not_take_the_page	Штампач „{name}” није примио страницу
+msg_took_none_of_the_job	Штампач „{printer}” није примио ништа од посла
+msg_amount_cannot_be_negative	Износ не може бити негативан
+msg_android_printmanager_refused_the_image	Android PrintManager је одбио посао са сликом
+msg_android_printmanager_refused_the_job	Android PrintManager је одбио посао
+msg_android_has_no_system_printer	Android нема системске драјвере штампача за кухињске листиће — користите мрежну адресу (host:9100) у Подешавања → Штампачи
+msg_android_print_service_is_only	Услуга штампања Android постоји само на систему Android
+msg_app_template_is_not_offered	Шаблон апликације тренутно није понуђен
+msg_area_order_saved	Редослед подручја је сачуван
+msg_at_most_custom_bill_lines	Највише {n} прилагођених редова рачуна
+msg_at_most_custom_kot_lines	Највише {n} прилагођених KOT редова
+msg_backup_created	Резервна копија је направљена
+msg_bluetooth_address_must_be_six	Bluetooth адреса мора имати шест бајтова (добијено {s}) — користите bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Bluetooth штампање није подржано на овом систему
+msg_bluetooth_write_failed_for_pair	Bluetooth уписивање за {mac} није успело — упарите штампач, а ако Android затражи дозволу за „Уређаји у близини”, дозволите и поново одштампајте
+msg_book_selected_add_opening_items	Књига је изабрана — испод додајте почетне ставке / кредит, па „Готово — отвори књиге”
+msg_booking_not_found	Резервација није пронађена
+msg_busy	Заузето
+msg_cancelled	Отказано
+msg_cannot_change_owner_setup_this	Подешавање власника не може да се мења на овај начин
+msg_category_set_to_add_or	Категорија је постављена на {category} — „Додајте ставку менија” или „Сачувај” да бисте ставку сместили тамо
+msg_checking_whatsapp	Провера WhatsApp-а…
+msg_could_not_read_that_backup	Није могуће прочитати ту резервну копију
+msg_could_not_read_that_photo	Није могуће прочитати ту фотографију
+msg_could_not_read_the_category	Није могуће прочитати фотографију категорије: {e}
+msg_could_not_read_the_file	Није могуће прочитати датотеку: {e}
+msg_could_not_read_the_icon	Није могуће прочитати иконицу: {e}
+msg_could_not_read_the_photo	Није могуће прочитати фотографију: {e}
+msg_could_not_read_the_picture	Није могуће прочитати слику: {e}
+msg_could_not_remove_they_are	Није могуће уклонити {removed_name} — та особа је још у тиму
+msg_could_not_start_the_copy	Није могуће покренути копирање
+msg_count_the_drawer_and_type	Пребројте фиоку и унесите износ готовине
+msg_counted_cash_cannot_be_negative	Пребројана готовина не може бити негативна
+msg_creating_backup	Прављење резервне копије…
+msg_currency	Валута: {code}
+msg_customer_has_no_phone_number	Купац нема број телефона
+msg_customer_has_not_consented_to	Купац није пристао на WhatsApp поруке
+msg_days_must_be_a_number	Број дана мора бити број (1–90)
+msg_decode_image	Декодирање слике: {e}
+msg_deleting_cloud_backup	Брисање резервне копије у облаку…
+msg_device_gone	Уређај више није доступан
+msg_diagnostics_level	Ниво дијагностике: {level}
+msg_diagnostics_not_ready	Дијагностика није спремна
+msg_downloaded_shelf_is_empty	Полица преузетог је празна
+msg_encode_webp	Кодирање WebP: {e}
+msg_enter_seconds_as_a_number	Унесите секунде као број (3–60)
+msg_factor_must_be_a_number	Фактор мора бити број > 0
+msg_finish_owner_pin_setup_before	Завршите подешавање PIN-а власника пре додавања особља
+msg_gateway_address_or_token_is	Адреса мрежног пролаза или токен је празан
+msg_guest_name_required	Потребно је име госта
+msg_guests_can_t_be_negative	Број гостију не може бити негативан
+msg_guests_must_be_a_whole	Број гостију мора бити цео број
+msg_icon_selected_tap_save_brand	Иконица је изабрана — додирните „Сачувај бренд”
+msg_importing_the_menu_template_on	Увоз шаблона менија на уређај продавнице…
+msg_items_must_be_a_number	Број ставки мора бити број (1–100)
+msg_local_wipe_done_cloud_delete	Локално брисање је завршено; за брисање у облаку потребна је пријава
+msg_login_saved_for	Пријава је сачувана за {who}
+msg_making_backup_copy	Прављење резервног примерка…
+msg_menu_photos_ready	Фотографије менија су спремне ({n})
+msg_missing_backups_import_branch_snapshot	Недостаје backups/import_branch_snapshot.json
+msg_missing_product	Недостаје производ
+msg_name_required	Потребно је име
+msg_new_pairing_code_devices_already	Нови код за упаривање {code} — већ упарени уређаји и даље раде
+msg_new_party_form_cleared	Нова страна — образац је очишћен
+msg_no_autostart_folder_on_this	На овом систему нема фасцикле за аутоматско покретање
+msg_no_books_open	Нема отворених књига
+msg_no_branch_matches	Ниједна филијала не одговара „{branch}”
+msg_no_home_folder_on_this	На овом систему нема почетне фасцикле
+msg_no_local_server_tests_use	Нема локалног сервера (тестови користе сопствене књиге)
+msg_no_local_server_yet_choose	Још нема локалног сервера — изаберите „Режим сервера”
+msg_no_menu_item_named	Нема ставке менија под именом „{name}”
+msg_no_store_path_to_save	Нема путање складишта за чување штампача
+msg_no_such_uncleared_movement	Не постоји такво неизмирено кретање
+msg_not_a_picker_row	Ово није ред за избор
+msg_not_a_unit_row	Ово није ред јединице
+msg_not_allowed	Није дозвољено
+msg_not_allowed_for_your_role	Није дозвољено за вашу улогу
+msg_not_allowed_to_change_whatsapp	Није дозвољено мењати WhatsApp сагласност
+msg_not_allowed_to_change_whatsapp_2	Није дозвољено мењати WhatsApp подешавања
+msg_not_allowed_to_send_whatsapp	Није дозвољено слати рачуне преко WhatsApp-а
+msg_not_allowed_to_test_whatsapp	Није дозвољено тестирати WhatsApp
+msg_not_base64	Није base64
+msg_nothing_called_in_stock	На залихама нема ничега под именом „{item}”
+msg_nothing_to_attach	Нема шта да се приложи
+msg_os_document_needs_a_system	ОС документ захтева системски ред за штампање — ово је директан уређај. Изаберите ESC/POS или користите именовани ред.
+msg_only_owner_can_add_branches	Само власник може да додаје филијале
+msg_only_owner_can_change_in	Само власник може да мења бренд у апликацији
+msg_only_owner_can_export_a	Само власник може да извезе дан филијале
+msg_only_owner_can_import_a	Само власник може да увезе дан филијале
+msg_only_owner_can_see_the	Само власник може да види сажетак
+msg_only_owner_can_switch_branch	Само власник може да промени филијалу
+msg_opening_csv_picker	Отварање бирача CSV датотеке…
+msg_opening_cash_cannot_be_negative	Почетна готовина не може бити негативна
+msg_opening_cloud_shop	Отварање продавнице у облаку…
+msg_opening_credit_for	Почетни кредит за {party}
+msg_opening_file_picker	Отварање бирача датотека…
+msg_opening_icon_picker	Отварање бирача иконица…
+msg_opening_image_picker	Отварање бирача слика…
+msg_opening_logo_picker	Отварање бирача логотипа…
+msg_opening_photo_picker	Отварање бирача фотографија…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Прво упарите ову додатну касу са уређајем продавнице
+msg_payment_qr_cleared	QR за плаћање је уклоњен
+msg_photo_selected	Изабрана фотографија: {file}
+msg_pick_a_category_first	Прво изаберите категорију
+msg_pick_a_party_first_parties	Прво изаберите страну (картица „Стране”)
+msg_pick_a_public_template	Изаберите јавни шаблон
+msg_pick_a_staff_member_to	Изаберите члана особља за копирање — не власника
+msg_pick_a_template	Изаберите шаблон
+msg_pick_who_to_edit_first	Прво изаберите кога мењате — затим „Уклони изабрано”
+msg_picker_cancelled	Избор је отказан
+msg_preset	Унапред задато: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Количина мора бити цео број
+msg_quantity_must_be_more_than	Количина мора бити већа од нуле
+msg_read_image	Читање слике: {e}
+msg_receipt_copied_file_not_saved	Рачун је копиран · датотека није сачувана ({e})
+msg_reorder_level_must_be_a	Ниво за поновно наручивање мора бити цео број
+msg_restored_from_the_books_before	Враћено из {backup} — претходне књиге су сачуване као {saved}
+msg_restoring_backup	Враћање резервне копије…
+msg_restoring_from_cloud	Враћање из облака…
+msg_roll_up_ready	Сажетак је спреман
+msg_select_an_entry_first	Прво изаберите унос
+msg_server_database_missing	Недостаје база података сервера
+msg_server_not_found	Сервер није пронађен
+msg_set_a_upi_id_vpa	Поставите UPI ID (VPA) у Подешавања → Формат рачуна
+msg_set_amount_must_be_a	Задати износ мора бити број
+msg_set_up_owner_first_then	Прво подесите власника, затим додајте особље у делу „Тим”
+msg_sign_in_required	Потребна је пријава
+msg_sign_in_to_cloud_to	Пријавите се у облак да бисте обрисали резервну копију
+msg_sign_in_to_cloud_to_2	Пријавите се у облак да бисте вратили податке
+msg_stamp_cleared	Печат је уклоњен
+msg_starting_with_this_computer_is	„Почните са овим рачунаром” овде није доступно
+msg_station_not_found	Станица није пронађена
+msg_storage_error	Грешка складишта: {e}
+msg_that_booking_is_no_longer	Та резервација више није отворена
+msg_this_bill_has_no_customer	Овај рачун нема купца — изаберите страну са телефоном и сагласношћу
+msg_this_install_already_has_a	Ова инсталација већ има сервер продавнице — користите Подешавања → Бацкуп → Вратите резервну копију.
+msg_type_a_new_pin_a	Унесите нови PIN, нову лозинку или обоје
+msg_type_an_area_name_e	Унесите назив подручја (нпр. AC)
+msg_type_like_buy_2_thali	Унесите овако: Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	Унесите назив филијале на коју прелазите
+msg_type_the_uncleared_from_the	Унесите број (#) неизмиреног кретања са листе
+msg_usb_printer_not_found_plug	USB штампач {vid}:{pid} није пронађен — прикључите га (OTG/host) или користите host:9100
+msg_usb_printer_not_found_plug_2	USB штампач {vid}:{pid} није пронађен — прикључите га или користите host:9100
+msg_usb_printing_is_not_supported	USB штампање није подржано на овом систему
+msg_usb_write_failed_for_usb	USB уписивање за usb:{key} није успело — прикључите преко OTG и дозволите USB приступ
+msg_usb_has_no_cups_queue	USB {vid}:{pid} нема CUPS ред — додајте штампач у Системска подешавања → Штампачи или користите host:9100
+msg_unknown_booking_status	Непознат статус резервације
+msg_unknown_picker_row	Непознат ред за избор
+msg_unlock_as_owner_to_change	Откључајте као власник да бисте променили бренд
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud није подешен на серверу
+msg_whatsapp_key_file_is_damaged	Датотека кључа за WhatsApp је оштећена — „Прекини везу” па се поново повежите
+msg_whatsapp_outcome_unknown_after_upload	Исход WhatsApp слања није познат после отпремања — проверите одлазне поруке пре поновног покушаја ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Исход WhatsApp слања није познат — проверите одлазне поруке пре поновног покушаја ({m})
+msg_windows_does_not_know_the	Windows не познаје штампач „{name}”
+msg_write_webp	Уписивање WebP: {e}
+msg_you_cannot_change_your_own	Не можете мењати сопствене екране ни права — питајте власника
+msg_a_slip_could_not_be	листић није могао да се исцрта или пошаље (интерна грешка) — одштампајте га поново
+msg_bad_bluetooth_address	неисправна Bluetooth адреса {mac}
+msg_bad_usb_id	неисправан USB ID
+msg_bad_usb_id_use_usb	неисправан USB ID {raw} — користите usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	није могуће отворити Bluetooth сокет — да ли је BlueZ инсталиран и Bluetooth укључен?
+msg_cannot_open_usb_printer_windows	није могуће отворити USB штампач {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	није могуће отворити {port} за {what} (Windows error {code}) — да ли је укључен и у домету?
+msg_cannot_open	није могуће отворити {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth штампач {mac} није доступан ({err}) — прво га упарите у системским подешавањима
+msg_content_targets_exist_on_android	content:// одредишта постоје само на систему Android
+msg_content_write_failed	уписивање у content:// није успело
+msg_decrypt_failed_reconnect_whatsapp_credential	дешифровање није успело — поново повежите WhatsApp акредитиве
+msg_encrypt_failed	шифровање није успело
+msg_full_patch_missing_books	у пуној закрпи недостају књиге
+msg_held_job_could_not_be	задржани посао {job} није могао да се обрише (Windows error {code}); прочитано: {read}
+msg_last_session_mode_must_be	режим последње сесије мора бити сервер или клијент
+msg_lp_did_not_start	lp се није покренуо ({e})
+msg_lpstat_did_not_start	lpstat се није покренуо ({e})
+msg_missing_sec_websocket_key	недостаје Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	нема Bluetooth COM порта за {mac} — упарите штампач и укључите серијски порт
+msg_no_bluetooth_serial_device_for	нема Bluetooth серијског уређаја за {mac} — упарите штампач у Системска подешавања
+msg_no_printing_system_cups_add	нема система за штампање (CUPS) — додајте кухињски штампач као host:9100 у Подешавања → Штампачи
+msg_pick_a_real_printer	изаберите стварни штампач
+msg_pick_the_kitchen_printer_by	изаберите кухињски штампач по имену или користите мрежну адресу (host:9100) у Подешавања → Штампачи
+msg_print_worker_failed_to_start	процес штампања није успео да се покрене ({e})
+msg_print_worker_stopped_restart_the	процес штампања је стао — поново покрените апликацију, па покушајте поново
+msg_printing_is_not_supported_on	штампање није подржано на овом систему
+msg_secret_blob_too_short	тајни блок је прекратак
+msg_the_driver_of_did_not	драјвер штампача „{name}” није дао своја подешавања
+msg_the_driver_of_did_not_2	драјвер штампача „{name}” се није отворио
+msg_the_driver_of_does_not	драјвер штампача „{name}” не наводи на који папир је подешен
+msg_the_driver_of_does_not_2	драјвер за {queue} не наводи на који папир је подешен
+msg_the_driver_of_lists_no	драјвер за {queue} не наводи ниједну величину папира
+msg_the_job_could_not_be	посао није могао да се задржи (Windows error {code})
+msg_the_job_s_size_could	величина посла није могла да се прочита (Windows error {code})
+msg_the_paper_is_chosen_in	папир се бира у системском дијалогу за штампање
+msg_the_paper_sizes_of_could	величине папира за {queue} нису могле да се прочитају ({e})
+msg_the_slip_could_not_be	листић није могао да се исцрта
+msg_the_spooled_job_could_not	посао у реду није могао да се прочита (Windows error {code}); величина {size}
+msg_thermal_bytes_need_network_bluetooth	термални подаци захтевају мрежу, Bluetooth, USB или именовани ред — Android штампање је за ОС документ
+msg_this_computer_has_no_default	овај рачунар нема подразумевани штампач
+msg_this_computer_has_no_printing	овај рачунар нема систем за штампање (CUPS) — уместо тога је отворен листић
+msg_ws_closed	ws веза је затворена
+msg_ws_handshake_closed	ws руковање је затворено
+msg_ws_handshake_too_large	ws руковање је превелико
+msg_ws_send_failed	ws слање није успело
+msg_ws_silent	ws не одговара
+msg_ws_upgrade_refused	ws надоградња је одбијена: {why}
+msg_is_not_a_printer_address	{addr} није адреса штампача
+msg_for_kitchen_tickets_prefer_a	{detail} — за кухињске листиће боље користите мрежну адресу (host:9100) у Подешавања → Штампачи
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} захтева сирови CUPS ред или користите host:9100
+msg_set_your_price_then_add	{name} — поставите цену, па „Додајте ставку менија”
+msg_did_not_take_the_whole	{what} није примио цео листић
+msg_empty_file	Празна датотека
+msg_unknown_guest_list	Непозната листа гостију '{other}'
+msg_party_not_found	Странка није пронађена
+msg_unknown_menu_template	Непознат шаблон менија '{template_id}'
+msg_csv_must_be_utf_8	CSV мора бити UTF-8 текст
+msg_unknown_bank_movement	Непознат банкарски промет
+msg_branch_not_found	Огранак није пронађен
+msg_only_owner_or_admin_can	Само Власник или Админ може да обрише историју
+msg_that_item_is_no_longer	Та ставка више није у Ставке менија
+msg_private_code_must_be_digits	Приватни код мора имати {PRIVATE_CODE_LEN} цифара
+msg_private_code_must_be_digits_2	Приватни код сме да садржи само цифре
+msg_unsupported_catalogue_index_schema_want	Неподржана шема индекса каталога {n} (потребна {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Неподржана шема манифеста каталога {n} (потребна {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Манифесту каталога недостаје id
+msg_catalogue_manifest_missing_title	Манифесту каталога недостаје наслов
+msg_template_id_required	Потребан је id шаблона
+msg_unsafe_catalogue_path	Небезбедна путања каталога '{rel}'
+msg_download_state	стање преузимања: {e}
+msg_checksum_mismatch	Контролни збир се не поклапа: {rel}
+msg_unsupported_items_index_schema_want	Неподржана шема индекса ставки {n} (потребна {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Пакети са полице могу бити само јавни
+msg_stub_template	привремени шаблон: {e}
+msg_catalogue_manifest_missing_template	Манифесту каталога недостаје шаблон
+msg_template_checksum_mismatch	Контролни збир шаблона се не поклапа
+msg_no_template_json_in	Нема template.json у {path}
+msg_currency_scale_overflow	Прекорачење скале валуте
+msg_amount_overflow	Износ је превелик
+msg_money_overflow	Новчани износ је превелик
+msg_bad_modifier_price_for	Неисправна цена додатка за '{name}'
+msg_modifier_price_cannot_be_negative	Цена додатка не може бити негативна
+msg_option_group_needs_a_name	Група опција треба назив (нпр. Size*: Small=199 или Toppings+3: …)
+msg_bad_max_after_in_use	Неисправан максимум после + у '{raw}' — користите Toppings+3:
+msg_add_on_max_is_at	Максимум додатака је највише 20
+msg_bad_schedule_price_in	Неисправна цена по распореду у '{part}'
+msg_schedule_price_cannot_be_negative	Цена по распореду не може бити негативна
+msg_schedule_window_needs_a_time	Период распореда треба временски опсег
+msg_schedule_needs_hh_mm_hh	Распоред треба HH:MM-HH:MM у '{part}'
+msg_time_range_needs_hh_mm	Временски опсег треба HH:MM-HH:MM, добијено '{s}'
+msg_bad_time_want_hh_mm	Неисправно време '{s}' (унесите HH:MM)
+msg_bad_day	Неисправан дан '{a}'
+msg_not_a_branch_snapshot	Није снимак огранка: {e}
+msg_not_a_plain_http_s	није обична http(s) адреса
+msg_a_development_build_talks_only	развојна верзија комуницира само са овим рачунаром или локалном мрежом, не са {host}
+msg_a_release_build_talks_to	издата верзија комуницира са продукцијом само преко https
+msg_a_release_build_never_talks	издата верзија никада не комуницира са локалном или LAN адресом ({host})
+msg_type_a_range_like_d1	Унесите опсег као D1-D20
+msg_quantity_required	Количина је обавезна
+msg_quantity_must_be_a_number	Количина мора бити број
+msg_amount_required	Износ је обавезан
+msg_invalid_amount	Неисправан износ
+msg_too_many_decimal_places	Превише децимала
+msg_invalid_percent	Неисправан проценат
+msg_percent_must_be_between_0	Проценат мора бити између 0 и 100
+msg_this_template_is_for_not	Овај шаблон је за {app}, не за Khaynjo
+msg_this_template_needs_a_newer	Овај шаблон захтева новији Khaynjo — прво ажурирајте апликацију
+msg_windows_did_not_allow_it	Windows то није дозволио (администраторски упит је одбијен)
+msg_the_firewall_rule_was_not	Правило заштитног зида није додато — питајте онога ко води администраторски налог овог рачунара
+msg_no_admin_prompt_on_this	На овом рачунару нема администраторског упита (pkexec: {e}) — отворите TCP {DEFAULT_PORT} и UDP {DISCOVERY_PORT} у његовом заштитном зиду
+msg_the_firewall_still_blocks_tcp	Заштитни зид и даље блокира TCP {DEFAULT_PORT} — отворите га у подешавањима заштитног зида
+msg_could_not_free_port_for	Порт {DEFAULT_PORT} није могао да се ослободи за ову радњу — поново покрените апликацију
+msg_shop_lan_is_starting_tap	LAN радње се покреће — поново додирните Дозволите додатне касе
+msg_port_is_busy_close_the	Порт {DEFAULT_PORT} је заузет — затворите другу апликацију радње на овом рачунару, па поново Дозволите додатне касе ({e})
+msg_every_sent_dish_is_skipped	Сва послата јела су прескочена — додирните У штампи на онима која треба поново одштампати
+msg_missing_kot_id_send_a	Недостаје id KOT-а — прво пошаљите KOT, па поново штампајте
+msg_kot_has_no_dishes_to	KOT {kot_no} нема јела за штампу
+msg_not_allowed_to_reprint_kitchen	Није дозвољено поновно штампање за кухињу: {name}
+msg_no_cancelled_dishes_on_this	На овој поруџбини нема отказаних јела
+msg_not_allowed_to_print_kitchen	Није дозвољено штампање за кухињу: {name}
+msg_connection_closed_before_the_request	веза је затворена пре него што је захтев довршен
+msg_customer_not_found_pick_an	Купац није пронађен — изаберите постојећу странку
+msg_customer_required	Купац је обавезан
+msg_bad_pay_method	неисправан начин плаћања
+msg_table_not_found_2	сто није пронађен
+msg_needs_a_customer	{what} захтева купца
+msg_multi_tender_sale_must_use	Продаја са више начина плаћања мора користити подељено плаћање
+msg_amount_does_not_fit_in	Износ {value} не стаје у 64-битни цео број (прекорачење)
+msg_expected_a_whole_number_got	Очекиван је цео број, добијено {value}
+msg_could_not_build_bill_image	слика рачуна није могла да се направи
+msg_these_books_were_written_by	Ове књиге је записао новији Khaynjo (шема {from}). Инсталирајте ту верзију да бисте их отворили — ова верзија отвара само шему {SCHEMA_VERSION} и старије. Ваше датотеке нису промењене.
+msg_could_not_check_the_books	Провера књига није успела: {e}
+msg_these_books_are_damaged_restore	Ове књиге су оштећене ({check}). Вратите резервну копију из Подешавања → Бацкуп (или копирајте исправан .sqlite3 у фасциклу backups). Датотека није надограђена.
+msg_owner_pin_is_already_set	PIN власника је већ постављен
+msg_pin_must_be_4_12	PIN мора имати 4–12 цифара
+msg_owner_account_missing	Налог власника недостаје
+msg_no_pin_reset_is_pending	Нема ресетовања PIN-а на чекању
+msg_choose_a_pin_other_than	Изаберите PIN који није 0000
+msg_pairing_code_missing	недостаје код за упаривање
+msg_server_address_required	Адреса сервера је обавезна
+msg_server_id_missing	недостаје id сервера
+msg_opening_credit_is_only_during	Почетни дуг се уноси само током подешавања
+msg_only_the_owner_can_seed	Само Власник може да унесе почетни дуг
+msg_opening_balance_must_be_0	Почетно стање мора бити > 0
+msg_table_name_required	Назив стола је обавезан
+msg_a_table_named_already_exists	Сто под називом {name} већ постоји
+msg_this_table_has_an_open	Овај сто има отворену поруџбину — прво је наплатите, преместите или ослободите
+msg_product_not_found	Производ није пронађен
+msg_no_printer_for_that_place	Нема штампача за то место — доделите један на уређају радње
+msg_kitchen_no_station_does_not	Кухиња (без станице) не штампа
+msg_enter_at_least_one_payment	Унесите бар један износ плаћања
+msg_do_not_nest_mixed_pay	Не угњеждавајте мешовито плаћање
+msg_use_cash_upi_card_and	Користите Готовина, UPI, Цард и/или На рачун
+msg_each_tender_can_appear_only	Сваки начин плаћања може се појавити само једном
+msg_pick_a_customer_for_the	Изаберите купца за део На рачун
+msg_payment_parts_must_equal_bill	Делови плаћања ({sum}) морају бити једнаки рачуну ({charged})
+msg_a_0_bill_needs_one	Рачун од ₹0 треба један начин плаћања од ₹0
+msg_each_payment_amount_must_be	Сваки износ плаћања мора бити > 0
+msg_expense_must_be_0	Трошак мора бити > 0
+msg_not_allowed_to_log_expenses	Није дозвољено бележење трошкова
+msg_say_how_the_expense_was	Наведите како је трошак плаћен
+msg_payment_parts_must_equal_the	Делови плаћања ({sum}) морају бити једнаки трошку ({amount_paise})
+msg_each_part_must_be_0	Сваки део мора бити > 0, плаћен готовином, преко банке, UPI/rail или картицом
+msg_amount_must_be_0	Износ мора бити > 0
+msg_not_allowed_to_post_bank	Није дозвољено књижење банкарских промета
+msg_bank_movement_not_found	Банкарски промет није пронађен
+msg_unknown_language	Непознат језик
+msg_unknown_country_code	Непознат код земље "{code}"
+msg_tax_rate_name_required	Назив пореске стопе је обавезан
+msg_tax_rate_must_be_between	Пореска стопа мора бити између 0% и 100%
+msg_tax_rate_not_found	Пореска стопа није пронађена
+msg_no_tax_rate_named_type	Нема пореске стопе под називом "{typed}" — унесите назив или проценат
+msg_tax_must_be_between_0	Порез % мора бити између 0 и 100
+msg_only_the_owner_can_change	Само Власник може да мења додатне касе
+msg_only_the_owner_can_change_2	Само Власник може да мења продају нулте вредности
+msg_period_must_be_1_90	Период мора бити 1–90 дана
+msg_show_between_1_and_100	Прикажите између 1 и 100 ставки
+msg_use_jpg_jpeg_png_or	Користите jpg, jpeg, png или webp (чува се као WebP)
+msg_business_name_required	Назив предузећа је обавезан
+msg_active_branch_missing	Активни огранак недостаје
+msg_branch_name_required	Назив огранка је обавезан
+msg_branch_name_already_used	Назив огранка се већ користи
+msg_category_not_found	Категорија није пронађена
+msg_category_name_required	Назив категорије је обавезан
+msg_station_name_required	Назив станице је обавезан
+msg_a_kitchen_station_named_already	Кухињска станица под називом {name} већ постоји
+msg_station_required	Станица је обавезна
+msg_stock_change_must_not_be	Промена залиха не сме бити нула
+msg_not_enough_stock_for_on	Нема довољно залиха за {item}: на стању {on_hand}
+msg_purchase_needs_at_least_one	Набавка треба бар једну ставку
+msg_on_account_purchase_needs_a	Набавка на рачун захтева странку добављача
+msg_supplier_party_not_found	Странка добављача није пронађена
+msg_purchase_quantity_must_be_0	Количина набавке мора бити > 0
+msg_unit_cost_cannot_be_negative	Јединична цена не може бити негативна
+msg_product_not_found_2	Производ није пронађен: {product_id}
+msg_type_delete_cloud_to_wipe	Унесите DELETE CLOUD да бисте обрисали и резервну копију у облаку
+msg_snapshot_has_no_branch_id	Снимак нема id огранка
+msg_that_snapshot_is_from_this	Тај снимак је из сопственог огранка овог уређаја
+msg_type_the_variants_e_g	Унесите варијанте, нпр. Half=120, Full=200
+msg_note_text_required	Текст белешке је обавезан
+msg_use_jpg_jpeg_png_or_2	Користите jpg, jpeg, png или webp
+msg_use_pdf_or_txt	Користите pdf или txt
+msg_unknown_attachment_entity	Непознат објекат прилога
+msg_no_file_on_this_attachment	Овај прилог нема датотеку
+msg_credit_limit_exceeded_outstanding_limit	Кредитни лимит је прекорачен: дуг {owed} / лимит {limit} (paise)
+msg_not_enough_stock_for_on_2	Нема довољно залиха за {item}: на стању {on_hand}, на рачуну {qty}
+msg_voucher_balance_changed_clear_redeem	Стање ваучера се променило — поништите искоришћење и покушајте поново
+msg_split_parts_must_equal_bill	Подељени делови ({sum}) морају бити једнаки рачуну ({total_paise})
+msg_amend_reason_required	Разлог измене је обавезан
+msg_only_completed_sales_can_be	Само завршене продаје могу да се измене
+msg_sale_not_found_or_not	Продаја није пронађена или не може да се измени
+msg_not_allowed_to_void	Поништавање није дозвољено
+msg_void_reason_required	Разлог поништавања је обавезан
+msg_sale_not_found_or_already	Продаја није пронађена или је већ поништена
+msg_not_allowed_to_undo	Опозив није дозвољен
+msg_sale_already_voided	Продаја је већ поништена
+msg_too_late_to_undo_void	Прекасно за опозив — поништите продају из Дневник
+msg_only_the_seller_can_undo	Само продавац може да опозове ову продају
+msg_not_allowed_to_refund	Повраћај новца није дозвољен
+msg_refund_reason_required	Разлог повраћаја новца је обавезан
+msg_sale_not_found_or_not_2	Продаја није пронађена или не може да се врати
+msg_only_the_owner_can_forget	Само Власник може да заборави упарени уређај
+msg_only_the_owner_can_change_3	Само Власник може да промени код за упаривање
+msg_the_two_pins_do_not	Два PIN-а се не поклапају
+msg_emergency_pin_must_be_4	Хитни PIN мора имати 4–12 цифара
+msg_choose_a_pin_that_is	Изаберите PIN који није ничији PIN за откључавање (ни ваш)
+msg_choose_a_pin_that_is_2	Изаберите PIN који није ничија лозинка за пријаву
+msg_emergency_server_login_needs_a	Хитна пријава на сервер захтева корисничко име или е-пошту
+msg_the_two_passwords_do_not	Две лозинке се не поклапају
+msg_emergency_server_password_must_be	Хитна лозинка за сервер мора имати бар 6 знакова
+msg_choose_a_password_that_is	Изаберите лозинку која није ничија лозинка за пријаву
+msg_choose_a_password_that_is_2	Изаберите лозинку која није ничији PIN за откључавање
+msg_choose_a_username_that_is	Изаберите корисничко име које није ничија пријава особља
+msg_choose_a_username_that_is_2	Изаберите корисничко име које није ваша уобичајена е-пошта за облак
+msg_pick_staff_not_owner_for	За овај начин откључавања изаберите Особље, не Власник
+msg_owner_admin_or_manager_pin	За одобрење је потребан PIN за Власник, Админ или Менаџер
+msg_that_pin_is_not_an	Тај PIN није PIN за Власник, Админ или Менаџер
+msg_could_not_allocate_a_free	Слободно корисничко име није могло да се додели
+msg_staff_name_required	Име запосленог је обавезно
+msg_username_required	Корисничко име је обавезно
+msg_username_is_already_used_pick	Корисничко име "{login_id}" се већ користи — изаберите друго
+msg_not_allowed_to_manage_team	Управљање тимом није дозвољено
+msg_cannot_create_or_assign_owner	Власник не може да се направи или додели на овај начин
+msg_cannot_give_a_job_above	Не можете да доделите улогу вишу од своје
+msg_cannot_grant_screens_you_do	Не можете да дате екране које сами немате
+msg_cannot_grant_rights_you_do	Не можете да дате права која сами немате
+msg_cannot_change_owner_this_way	Власник не може да се мења на овај начин
+msg_only_the_owner_can_change_4	Само Власник може да мења некога изнад ваше улоге
+msg_staff_not_found	Запослени није пронађен
+msg_cannot_change_owner_permissions_this	Дозволе власника не могу да се мењају на овај начин
+msg_staff_not_found_or_is	Запослени није пронађен или је Власник
+msg_cannot_change_owner_login_this	Пријава власника не може да се мења на овај начин
+msg_password_must_be_at_least	Лозинка мора имати бар 4 знака
+msg_only_the_user_can_change	Само корисник може да промени своју лозинку
+msg_only_you_can_change_your	Само ви можете да промените свој PIN
+msg_only_they_can_change_their	Само та особа може да промени свој PIN
+msg_cannot_deactivate_yourself	Не можете да деактивирате себе
+msg_table_is_already_in_use	Сто је већ заузет
+msg_table_is_not_running	Сто није активан
+msg_this_table_has_an_open_2	Овај сто има отворен рачун — прво евидентирајте плаћање, па ће се ослободити
+msg_not_allowed_for_kitchen	Није дозвољено за кухињу
+msg_ticket_already_finished	Листић је већ завршен
+msg_only_a_finished_ticket_can	Само завршен листић може да се врати
+msg_that_ticket_is_too_old	Тај листић је престар да би се вратио
+msg_cannot_recall_this_ticket	Овај листић не може да се врати
+msg_scheme_name_required	Назив програма је обавезан
+msg_party_name_required	Назив странке је обавезан
+msg_has_a_debtor_advance_balance	{name} има дуговно стање или аванс — измирите или отпишите пре брисања
+msg_has_a_creditor_ap_balance	{name} има стање обавеза према добављачу — платите или отпишите пре брисања
+msg_not_allowed_to_collect_credit	Наплата дуга није дозвољена
+msg_use_cash_upi_rail_or	Користите Готовина, UPI/rail или Цард
+msg_only_owner_manager_can_write	Само Власник/Менаџер може да отпише дуг
+msg_nothing_to_write_off_balance	Нема шта да се отпише — стање је већ измирено
+msg_write_off_needs_a_reason	Отпис захтева разлог
+msg_nothing_payable_for_this_party	Ништа се не дугује овој странци
+msg_only_owner_manager_can_write_2	Само Власник/Менаџер може да отпише обавезе
+msg_nothing_to_write_off	Нема шта да се отпише
+msg_only_the_owner_can_change_5	Само Власник може да мења које се јединице приказују у бирачима
+msg_unknown_unit	Непозната јединица '{code}'
+msg_unit_code_and_name_required	Код и назив јединице су обавезни
+msg_is_a_currency_not_a	'{code}' је валута, не јединица мере — новац се никада не претвара као тежина или дужина
+msg_need_two_different_unit_codes	Потребна су два различита кода јединица
+msg_conversion_factor_must_be_0	Фактор претварања мора бити > 0
+msg_unit_does_not_exist_add	Јединица '{code}' не постоји — прво додајте јединицу
+msg_is_a_standard_unit_its	'{from_code}' је стандардна јединица — њена претварања су фиксна и аутоматска. Уместо тога дефинишите другу јединицу (нпр. 1 џак = 25 kg)
+msg_cannot_link_to_different_kinds	Не може се повезати {from_code} ({a}) са {to_code} ({b}) — различите врсте мере
+msg_that_would_make_a_loop	То би направило петљу — '{to_code}' већ води назад до '{from_code}'
+msg_cannot_convert_to_different_kinds	Не може се претворити {from_code} ({from_family}) у {to_code} ({to_family}) — различите врсте мере
+msg_converted_quantity_is_too_large	Претворена количина је превелика
+msg_could_not_write_the_backup	Резервна копија није могла да се упише у {path}: {e}
+msg_could_not_copy_the_backup	Резервна копија није могла да се копира у {path}: {e}
+msg_no_backup_at	Нема резервне копије у {path}
+msg_could_not_restore_the_books	Враћање није успело — књиге су биле заузете; покушајте поново
+msg_not_enough_stock_for_on_3	Нема довољно залиха за {name}: на стању {on_hand}, измени треба {qty}
+msg_is_damaged_pick_another_backup	{file} је оштећен ({check}) — изаберите другу резервну копију
+msg_is_another_app_s_backup	{file} је резервна копија друге апликације, не ових књига
+msg_was_made_by_a_newer	{file} је направио новији Khaynjo (шема {n}); ова верзија отвара до шеме {SCHEMA_VERSION}
+msg_bad_counter_draft	Неисправан нацрт са пулта: {e}
+msg_no_open_counter_draft_with	Нема отвореног нацрта са пулта са тим id
+msg_nothing_to_park_add_items	Нема шта да се паркира — додајте ставке у корпу
+msg_that_counter_draft_is_no	Тај нацрт са пулта више није отворен
+msg_waitlist_entry_not_found_or	Унос на листи чекања није пронађен или је већ смештен
+msg_waitlist_entry_not_found	Унос на листи чекања није пронађен
+msg_only_unsent_lines_can_change	Само непослате ставке могу да промене кухињу
+msg_no_open_order_on_that	Нема отворене поруџбине на том столу
+msg_no_open_bill	Нема отвореног рачуна
+msg_need_at_least_as_many	За равномерну поделу потребно је бар онолико ставки колико гостију
+msg_assign_seat_numbers_on_at	Прво доделите бројеве места на бар две групе ставки
+msg_no_items_in_that_category	Нема ставки у тој категорији
+msg_price_cannot_be_negative	Цена не може бити негативна
+msg_give_a_percent_or_a	Унесите проценат или фиксни износ
+msg_top_up_must_be_positive	Допуна мора бити позитивна
+msg_spend_must_be_positive	Потрошња мора бити позитивна
+msg_wallet_has_only	Новчаник има само {amount}
+msg_voucher_code_required	Код ваучера је обавезан
+msg_voucher_amount_must_be_positive	Износ ваучера мора бити позитиван
+msg_voucher_not_found	Ваучер није пронађен
+msg_wrong_pin	Погрешан PIN
+msg_is_already_clocked_in	{name} је већ пријављен на смену
+msg_is_not_clocked_in	{name} није пријављен на смену
+msg_add_at_least_one_line	Додајте бар једну ставку
+msg_purchase_order_not_found	Наруџбеница није пронађена
+msg_po_already_received_or_cancelled	Наруџбеница је већ примљена или отказана
+msg_unknown_product	Непознат производ {pid}
+msg_no_lines_to_transfer	Нема ставки за пренос
+msg_bad_transfer_file	Неисправна датотека преноса: {e}
+msg_bad_aggregator_file	Неисправна датотека агрегатора: {e}
+msg_at_most_dishes_at_a	Највише {GUEST_ORDER_MAX_ITEMS} јела одједном
+msg_no_owner_on_books	У књигама нема власника
+msg_that_dish_is_not_on	То јело није на менију за госте — ништа није додато
+msg_type_a_message_first	Прво унесите поруку
+msg_channel_must_be_sms_or	Канал мора бити sms или whatsapp
+msg_is_not_a_quantity	"{value}" није количина
+msg_must_be_more_than_0	"{value}" мора бити веће од 0
+msg_write_as_item_quantity_e	Напишите "{part}" као Ставка=количина, нпр. Rice=0.2
+msg_reorder_level_can_t_be	Ниво поновне набавке не може бити негативан
+msg_missing_kot_id	Недостаје id KOT-а
+msg_unknown_kot	Непознат KOT: {id}
+msg_use_numbers_like_1_to	Користите бројеве као 1 до 20
+msg_add_at_most_200_tables	Додајте највише 200 столова одједном
+msg_stock_move_missing_id	stock.move нема id
+msg_stock_ran_out_while_charging	Залиха је нестала током наплате {product_id}
+msg_read	Читање {path}: {e}
+msg_write	Упис {path}: {e}
+msg_only_the_owner_can_export	Само Власник може да извезе радњу као шаблон
+msg_is_not_empty	{path} није празан
+msg_scheme_names_an_item_that	Програм {scheme} наводи ставку која више није на менију
+msg_no_usable_template_json_in	Нема употребљивог template.json у {path}: {e}
+msg_tax_rate_must_be_between_2	Пореска стопа {name}: мора бити између 0% и 100%
+msg_recipe_names_not_in_this	{dish}: рецепт наводи {item} — нема га у овом шаблону
+msg_scheme_no_item_named	Програм {scheme}: нема ставке под називом {name}
+msg_shop_logo	Лого радње: {e}
+msg_unknown_staff_role	Непозната улога особља '{role}'
+msg_unknown_kot_slip_in_shop	Непознат kot_slip '{other}' у shop_defaults.json
+msg_write_thumb	Упис сличице: {e}
+msg_type_the_amount_first	Прво унесите износ
+msg_only_one_way_can_be	Само један начин може остати празан (он узима остатак)
+msg_each_way_needs_an_amount	Сваки начин треба износ већи од нуле
+msg_the_other_ways_already_cover	Остали начини већ покривају износ — уклоните празан
+msg_the_ways_add_up_to	Начини укупно дају {:.2}, не {:.2}
 msg_no_table_named	Нема стола са називом „{name}”
 msg_cancelled_no_slip	Отказано: {item} — види се на екрану „Кухиња”; аутоматско штампање KOT је искључено, па нема листића за отказивање
 msg_cancelled_slip	Отказано: {item} — кухиња добија листић за отказивање
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	поруџбина је сада у статусу „Р
 msg_no_bill_printer	Рачун није одштампан — нема штампача за рачуне. Подешавања → Формат рачуна и KOT → Рачун → Штампачи за рачун
 dc_bills	рачуна: {n}
 dc_one_bill	1 рачун
+rp_today_by_close	Данас (по затварању дана)
+rp_today_by_midnight	Данас (до поноћи)
+rp_outstanding_pack	Отворене ставке / дугује–потражује
+rp_debit_credit	Дугује / потражује (картице партнера)
+rp_party_aging	Отворене ставке партнера (старост)
+rp_whom_we_owe	Коме дугујемо (обавезе)
+rp_party_net	Нето стање партнера
+rp_balance_sheet_title	{venue} — биланс стања (пословни)
+rp_assets	Имовина
+rp_liabilities	Обавезе
+rp_recent_bank	Скорашњи промет банке / благајне
+rp_period_books	Књиге за период {from} → {to}
+rp_dr_row	Дугује {party} · {amount}
+rp_cr_row	Потражује {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} д · текуће
+rp_aging_due	{party} · {amount} · {n} д · доспело
+rp_aging_overdue	{party} · {amount} · {n} д · касни
+rp_aging_advance	{party} · {amount} · аванс
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} д · текуће
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} д · доспело
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} д · касни
+rp_net_they_owe	{party} · Потр. {ar} · Обав. {ap} · нето {net} (дугују нама)
+rp_net_we_owe	{party} · Потр. {ar} · Обав. {ap} · нето {net} (ми дугујемо)
+rp_net_squared	{party} · Потр. {ar} · Обав. {ap} · нето {net} (измирено)
+rp_as_of	На дан {date}
+rp_no_balances	Нема салда.
+rp_no_open_balances	Нема отворених салда.
+rp_no_open_payables	Нема отворених обавеза.
+rp_no_ar_ap	Нема потраживања ни обавеза.
+rp_no_bank_posts	Још нема банкарских ставки.
+rp_move_till_to_bank	{day} Каса → банка {amount}
+rp_move_bank_to_till	{day} Банка → каса {amount}
+rp_move_bank_in	{day} Уплата у банку {amount}
+rp_move_bank_out	{day} Исплата из банке {amount}
+rp_bills	Рачуни
+rp_items_sold	Продати артикли
+rp_revenue	Приход
+rp_cogs	Набавна вредност робе
+rp_gross	Бруто (приход − набавна вр.)
+rp_net_after_expenses	Нето (бруто − трошкови)
+rp_bank_balance_now	Стање у банци сада
+rp_they_owe_us	Дугују нама (дугује / потраживања)
+rp_we_owe_them	Ми дугујемо (потражује / обавезе)
+rp_total_debit	Укупно дугује (потраживања)
+rp_total_credit	Укупно потражује (обавезе)
+rp_age_0_7	0–7 д
+rp_age_8_30	8–30 д
+rp_age_31	31+ д
+rp_advances_held	Примљени аванси
+rp_total_we_owe	Укупно дугујемо
+rp_cash_in_hand	Готовина у каси
+rp_debtors	Дужници (дугују нама)
+rp_total_assets	Укупна имовина
+rp_creditors	Повериоци (ми дугујемо)
+rp_total_liabilities	Укупне обавезе
+rp_net_position	Нето стање (имовина − обавезе)

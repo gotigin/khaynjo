@@ -1447,6 +1447,545 @@ msg_table_order_changed	இந்த மேசையின் ஆர்டர்
 msg_cloud_delete_pending	கிளவுட் காப்புப்பிரதி இன்னும் நீக்கப்படவில்லை ({why}). அது நீங்கும் வரை கிளவுட் ஒத்திசைவு நிறுத்தப்பட்டிருக்கும்; காய்ஞ்சோ தொடர்ந்து முயல்கிறது.
 msg_cloud_sign_in_ended	உங்கள் காய்ஞ்சோ கிளவுட் உள்நுழைவு முடிந்துவிட்டது, அதனால் இந்தக் கடை காப்புப்பிரதி எடுக்கவில்லை. அமைப்புகள் → காய்ஞ்சோ கணக்கு என்பதில் மீண்டும் உள்நுழையவும்.
 msg_cloud_changes_held	காப்புப்பிரதி எடுக்க முடியாத மாற்றங்கள்: {n}. காய்ஞ்சோ கிளவுட் அவற்றைத் தனியே ஒதுக்கி வைத்துள்ளது. அவை இந்தச் சாதனத்திலேயே இருக்கும்; புதிய மாற்றங்கள் வழக்கம்போல் காப்புப்பிரதி எடுக்கப்படும்.
+msg_cloud_no_plan	இந்தக் கடைக்கு நேரடி கிளவுட் திட்டம் இல்லை — கிளவுடில் எதுவும் காப்புப்பிரதி எடுக்கப்படவில்லை. கவுண்டர் முன்பு போலவே இயங்கும்.
+msg_cloud_plan_ended	இந்தக் கடையின் கிளவுட் திட்டம் முடிந்துவிட்டது — கிளவுடில் எதுவும் காப்புப்பிரதி எடுக்கப்படவில்லை. கவுண்டர் முன்பு போலவே இயங்கும்.
+msg_cloud_support_only	இந்தக் கடையின் திட்டம் ஆதரவு மட்டுமே — கிளவுட் காப்புப்பிரதி அதில் சேராது.
+msg_cloud_retrieve_only	இந்தக் கடையின் கிளவுட் திட்டம் முடிந்துவிட்டது. அதன் கிளவுட் நகலை இன்னும் பெறலாம்; புதிய மாற்றங்கள் காப்புப்பிரதி எடுக்கப்படாது.
+msg_cloud_caught_up	கிளவுடுடன் முழுமையாக ஒத்திசைந்துள்ளது.
+msg_cloud_sync_in_progress	ஒத்திசைவு நடக்கிறது…
+msg_cloud_paused_after_wipe	அழித்த பிறகு ஒத்திசைவு இடைநிறுத்தப்பட்டது — «காப்புப்பிரதி» பகுதியில் «மீட்டமை» அல்லது «புதிதாகத் தொடங்கு» என்பதைத் தேர்வுசெய்யவும்.
+msg_cloud_not_backed_up	இன்னும் காப்புப்பிரதி எடுக்கப்படாத மாற்றங்கள்: {n}.
+msg_cloud_waiting_to_apply	பயன்படுத்தக் காத்திருக்கும் கிளவுட் மாற்றங்கள்: {n}.
+msg_cloud_unsent_and_waiting	இங்கே அனுப்பப்படாதவை: {unsent}, கிளவுடிலிருந்து பயன்படுத்தக் காத்திருப்பவை: {n}.
+msg_cloud_sync_sent_received	கிளவுட் ஒத்திசைவு: அனுப்பியது {n} · பெற்றது {total} · {state}
+msg_cloud_plan_live_size	நேரடி கிளவுட் · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	நேரடி கிளவுட்
+msg_cloud_plan_paid_until	இந்தக் கடையின் கிளவுட் திட்டம்: {plan}, {date} வரை பணம் செலுத்தப்பட்டது.
+msg_cloud_plan_open_ended	இந்தக் கடையின் கிளவுட் திட்டம்: {plan}.
+msg_cloud_plan_in_grace	இந்தக் கடையின் கிளவுட் திட்டம் {date} அன்று முடிந்தது. சிறிது காலம் இன்னும் காப்புப்பிரதி எடுக்கும்; «கிளவுட் கடை» இலிருந்து அதைப் புதுப்பிக்கவும்.
+msg_did_not_finish_a_page	«{name}» ஒரு பக்கத்தை முடிக்கவில்லை
+msg_did_not_finish_the_job	«{name}» அச்சுப் பணியை முடிக்கவில்லை
+msg_did_not_start_a_page	«{name}» ஒரு பக்கத்தைத் தொடங்கவில்லை
+msg_did_not_take_the_job	«{name}» அச்சுப் பணியை ஏற்கவில்லை
+msg_did_not_take_the_page	«{name}» பக்கத்தை ஏற்கவில்லை
+msg_took_none_of_the_job	«{printer}» அச்சுப் பணியில் எதையும் ஏற்கவில்லை
+msg_amount_cannot_be_negative	தொகை எதிர்மறையாக இருக்கக்கூடாது
+msg_android_printmanager_refused_the_image	Android PrintManager பட அச்சுப் பணியை மறுத்தது
+msg_android_printmanager_refused_the_job	Android PrintManager அச்சுப் பணியை மறுத்தது
+msg_android_has_no_system_printer	சமையலறைச் சீட்டுகளுக்கு Android-இல் கணினி அச்சுப்பொறி இயக்கிகள் இல்லை — அமைப்புகள் → அச்சுப்பொறிகள் என்பதில் நெட்வொர்க் முகவரியை (host:9100) பயன்படுத்தவும்
+msg_android_print_service_is_only	Android அச்சுச் சேவை Android-இல் மட்டுமே உள்ளது
+msg_app_template_is_not_offered	செயலி வார்ப்புரு இப்போது வழங்கப்படவில்லை
+msg_area_order_saved	பகுதிகளின் வரிசை சேமிக்கப்பட்டது
+msg_at_most_custom_bill_lines	அதிகபட்சம் {n} தனிப்பயன் பில் வரிகள்
+msg_at_most_custom_kot_lines	அதிகபட்சம் {n} தனிப்பயன் KOT வரிகள்
+msg_backup_created	காப்புப்பிரதி உருவாக்கப்பட்டது
+msg_bluetooth_address_must_be_six	Bluetooth முகவரி ஆறு பைட்டுகளாக இருக்க வேண்டும் (கிடைத்தது {s}) — bt:AA:BB:CC:DD:EE:FF பயன்படுத்தவும்
+msg_bluetooth_printing_is_not_supported	இந்தக் கணினியில் Bluetooth அச்சிடல் ஆதரிக்கப்படவில்லை
+msg_bluetooth_write_failed_for_pair	{mac}-க்கு Bluetooth எழுதுதல் தோல்வி — அச்சுப்பொறியை இணைக்கவும்; Android «அருகிலுள்ள சாதனங்கள்» அனுமதி கேட்டால் அனுமதித்து மீண்டும் அச்சிடவும்
+msg_book_selected_add_opening_items	கணக்குப் புத்தகம் தேர்ந்தெடுக்கப்பட்டது — கீழே தொடக்கப் பொருட்கள் / கடனைச் சேர்த்து, பிறகு «முடிந்தது — புத்தகங்களைத் திற»
+msg_booking_not_found	முன்பதிவு கிடைக்கவில்லை
+msg_busy	வேலையில் உள்ளது
+msg_cancelled	ரத்துசெய்யப்பட்டது
+msg_cannot_change_owner_setup_this	உரிமையாளர் அமைப்பை இவ்வாறு மாற்ற முடியாது
+msg_category_set_to_add_or	வகை {category} என அமைக்கப்பட்டது — பொருளை அங்கே வைக்க அதைச் சேர்க்கவும் அல்லது சேமிக்கவும்
+msg_checking_whatsapp	WhatsApp சரிபார்க்கப்படுகிறது…
+msg_could_not_read_that_backup	அந்தக் காப்புப்பிரதியைப் படிக்க முடியவில்லை
+msg_could_not_read_that_photo	அந்தப் புகைப்படத்தைப் படிக்க முடியவில்லை
+msg_could_not_read_the_category	வகைப் புகைப்படத்தைப் படிக்க முடியவில்லை: {e}
+msg_could_not_read_the_file	கோப்பைப் படிக்க முடியவில்லை: {e}
+msg_could_not_read_the_icon	சின்னத்தைப் படிக்க முடியவில்லை: {e}
+msg_could_not_read_the_photo	புகைப்படத்தைப் படிக்க முடியவில்லை: {e}
+msg_could_not_read_the_picture	படத்தைப் படிக்க முடியவில்லை: {e}
+msg_could_not_remove_they_are	{removed_name}-ஐ நீக்க முடியவில்லை — அவர் இன்னும் குழுவில் உள்ளார்
+msg_could_not_start_the_copy	நகலெடுப்பைத் தொடங்க முடியவில்லை
+msg_count_the_drawer_and_type	டிராயரை எண்ணி ரொக்கத்தை உள்ளிடவும்
+msg_counted_cash_cannot_be_negative	எண்ணிய ரொக்கம் எதிர்மறையாக இருக்கக்கூடாது
+msg_creating_backup	காப்புப்பிரதி உருவாக்கப்படுகிறது…
+msg_currency	நாணயம்: {code}
+msg_customer_has_no_phone_number	வாடிக்கையாளருக்குத் தொலைபேசி எண் இல்லை
+msg_customer_has_not_consented_to	WhatsApp செய்திகளுக்கு வாடிக்கையாளர் ஒப்புதல் தரவில்லை
+msg_days_must_be_a_number	நாட்கள் ஒரு எண்ணாக இருக்க வேண்டும் (1–90)
+msg_decode_image	படத்தைக் குறிவிலக்கு: {e}
+msg_deleting_cloud_backup	கிளவுட் காப்புப்பிரதி நீக்கப்படுகிறது…
+msg_device_gone	சாதனம் இல்லை
+msg_diagnostics_level	கண்டறிதல் நிலை: {level}
+msg_diagnostics_not_ready	கண்டறிதல் தயாராக இல்லை
+msg_downloaded_shelf_is_empty	பதிவிறக்கிய அலமாரி காலியாக உள்ளது
+msg_encode_webp	WebP குறியாக்கம்: {e}
+msg_enter_seconds_as_a_number	விநாடிகளை எண்ணாக உள்ளிடவும் (3–60)
+msg_factor_must_be_a_number	காரணி 0-ஐ விடப் பெரிய எண்ணாக (> 0) இருக்க வேண்டும்
+msg_finish_owner_pin_setup_before	ஊழியரைச் சேர்க்கும் முன் உரிமையாளர் PIN அமைப்பை முடிக்கவும்
+msg_gateway_address_or_token_is	கேட்வே முகவரி அல்லது டோக்கன் காலியாக உள்ளது
+msg_guest_name_required	விருந்தினர் பெயர் தேவை
+msg_guests_can_t_be_negative	விருந்தினர் எண்ணிக்கை எதிர்மறையாக இருக்கக்கூடாது
+msg_guests_must_be_a_whole	விருந்தினர் எண்ணிக்கை முழு எண்ணாக இருக்க வேண்டும்
+msg_icon_selected_tap_save_brand	சின்னம் தேர்ந்தெடுக்கப்பட்டது — «பிராண்டைச் சேமி» தட்டவும்
+msg_importing_the_menu_template_on	கடைச் சாதனத்தில் மெனு வார்ப்புரு இறக்குமதியாகிறது…
+msg_items_must_be_a_number	பொருட்கள் ஒரு எண்ணாக இருக்க வேண்டும் (1–100)
+msg_local_wipe_done_cloud_delete	உள்ளூர் அழிப்பு முடிந்தது; கிளவுட்டில் நீக்க உள்நுழைந்த அமர்வு தேவை
+msg_login_saved_for	{who}-க்கான உள்நுழைவு சேமிக்கப்பட்டது
+msg_making_backup_copy	காப்பு நகல் எடுக்கப்படுகிறது…
+msg_menu_photos_ready	மெனு புகைப்படங்கள் தயார் ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json இல்லை
+msg_missing_product	பொருள் இல்லை
+msg_name_required	பெயர் தேவை
+msg_new_pairing_code_devices_already	புதிய இணைப்புக் குறியீடு {code} — ஏற்கெனவே இணைந்த சாதனங்கள் தொடர்ந்து இயங்கும்
+msg_new_party_form_cleared	புதிய தரப்பு — படிவம் அழிக்கப்பட்டது
+msg_no_autostart_folder_on_this	இந்தக் கணினியில் தானியங்குத் தொடக்கக் கோப்புறை இல்லை
+msg_no_books_open	எந்தக் கணக்குப் புத்தகமும் திறக்கப்படவில்லை
+msg_no_branch_matches	«{branch}» உடன் பொருந்தும் கிளை இல்லை
+msg_no_home_folder_on_this	இந்தக் கணினியில் முகப்புக் கோப்புறை இல்லை
+msg_no_local_server_tests_use	உள்ளூர் சேவையகம் இல்லை (சோதனைகள் தங்கள் சொந்தக் கணக்குகளைப் பயன்படுத்தும்)
+msg_no_local_server_yet_choose	இன்னும் உள்ளூர் சேவையகம் இல்லை — «சேவையக முறை» தேர்ந்தெடுக்கவும்
+msg_no_menu_item_named	«{name}» என்ற மெனு பொருள் இல்லை
+msg_no_store_path_to_save	அச்சுப்பொறிகளைச் சேமிக்கச் சேமிப்புப் பாதை இல்லை
+msg_no_such_uncleared_movement	அப்படி ஒரு தீர்க்கப்படாத பரிவர்த்தனை இல்லை
+msg_not_a_picker_row	இது தேர்வு வரிசை அல்ல
+msg_not_a_unit_row	இது அலகு வரிசை அல்ல
+msg_not_allowed	அனுமதி இல்லை
+msg_not_allowed_for_your_role	உங்கள் பொறுப்புக்கு அனுமதி இல்லை
+msg_not_allowed_to_change_whatsapp	WhatsApp ஒப்புதலை மாற்ற அனுமதி இல்லை
+msg_not_allowed_to_change_whatsapp_2	WhatsApp அமைப்புகளை மாற்ற அனுமதி இல்லை
+msg_not_allowed_to_send_whatsapp	WhatsApp பில்களை அனுப்ப அனுமதி இல்லை
+msg_not_allowed_to_test_whatsapp	WhatsApp-ஐச் சோதிக்க அனுமதி இல்லை
+msg_not_base64	base64 அல்ல
+msg_nothing_called_in_stock	கையிருப்பில் «{item}» என்று எதுவும் இல்லை
+msg_nothing_to_attach	இணைக்க எதுவும் இல்லை
+msg_os_document_needs_a_system	OS ஆவணத்துக்குக் கணினி அச்சு வரிசை தேவை — இது நேரடிச் சாதனம். ESC/POS தேர்ந்தெடுக்கவும், அல்லது பெயருள்ள வரிசையைப் பயன்படுத்தவும்.
+msg_only_owner_can_add_branches	உரிமையாளர் மட்டுமே கிளைகளைச் சேர்க்க முடியும்
+msg_only_owner_can_change_in	உரிமையாளர் மட்டுமே செயலியில் உள்ள பிராண்டை மாற்ற முடியும்
+msg_only_owner_can_export_a	உரிமையாளர் மட்டுமே ஒரு கிளையின் நாளை ஏற்றுமதி செய்ய முடியும்
+msg_only_owner_can_import_a	உரிமையாளர் மட்டுமே ஒரு கிளையின் நாளை இறக்குமதி செய்ய முடியும்
+msg_only_owner_can_see_the	உரிமையாளர் மட்டுமே ரோல்-அப்பைப் பார்க்க முடியும்
+msg_only_owner_can_switch_branch	உரிமையாளர் மட்டுமே கிளையை மாற்ற முடியும்
+msg_opening_csv_picker	CSV தேர்வி திறக்கப்படுகிறது…
+msg_opening_cash_cannot_be_negative	தொடக்க ரொக்கம் எதிர்மறையாக இருக்கக்கூடாது
+msg_opening_cloud_shop	கிளவுட் கடை திறக்கப்படுகிறது…
+msg_opening_credit_for	{party}-க்கான தொடக்கக் கடன்
+msg_opening_file_picker	கோப்புத் தேர்வி திறக்கப்படுகிறது…
+msg_opening_icon_picker	சின்னத் தேர்வி திறக்கப்படுகிறது…
+msg_opening_image_picker	படத் தேர்வி திறக்கப்படுகிறது…
+msg_opening_logo_picker	லோகோ தேர்வி திறக்கப்படுகிறது…
+msg_opening_photo_picker	புகைப்படத் தேர்வி திறக்கப்படுகிறது…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	முதலில் இந்தக் கூடுதல் கவுண்டரைக் கடைச் சாதனத்துடன் இணைக்கவும்
+msg_payment_qr_cleared	கட்டண QR அழிக்கப்பட்டது
+msg_photo_selected	புகைப்படம் தேர்ந்தெடுக்கப்பட்டது: {file}
+msg_pick_a_category_first	முதலில் ஒரு வகையைத் தேர்ந்தெடுக்கவும்
+msg_pick_a_party_first_parties	முதலில் ஒரு தரப்பைத் தேர்ந்தெடுக்கவும் («தரப்புகள்» தாவல்)
+msg_pick_a_public_template	ஒரு பொது வார்ப்புருவைத் தேர்ந்தெடுக்கவும்
+msg_pick_a_staff_member_to	நகலெடுக்க ஒரு ஊழியரைத் தேர்ந்தெடுக்கவும் — உரிமையாளரை அல்ல
+msg_pick_a_template	ஒரு வார்ப்புருவைத் தேர்ந்தெடுக்கவும்
+msg_pick_who_to_edit_first	முதலில் யாரைத் திருத்துவது எனத் தேர்ந்தெடுக்கவும் — பிறகு «தேர்ந்ததை அகற்று»
+msg_picker_cancelled	தேர்வு ரத்துசெய்யப்பட்டது
+msg_preset	முன்னமைவு: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	அளவு முழு எண்ணாக இருக்க வேண்டும்
+msg_quantity_must_be_more_than	அளவு பூஜ்ஜியத்தை விட அதிகமாக இருக்க வேண்டும்
+msg_read_image	படத்தைப் படி: {e}
+msg_receipt_copied_file_not_saved	ரசீது நகலெடுக்கப்பட்டது · கோப்பு சேமிக்கப்படவில்லை ({e})
+msg_reorder_level_must_be_a	மறு ஆர்டர் நிலை முழு எண்ணாக இருக்க வேண்டும்
+msg_restored_from_the_books_before	{backup}-இலிருந்து மீட்டமைக்கப்பட்டது — அதற்கு முந்தைய கணக்குகள் {saved} எனச் சேமிக்கப்பட்டுள்ளன
+msg_restoring_backup	காப்புப்பிரதி மீட்டமைக்கப்படுகிறது…
+msg_restoring_from_cloud	கிளவுட்டிலிருந்து மீட்டமைக்கப்படுகிறது…
+msg_roll_up_ready	ரோல்-அப் தயார்
+msg_select_an_entry_first	முதலில் ஒரு பதிவைத் தேர்ந்தெடுக்கவும்
+msg_server_database_missing	சேவையகத் தரவுத்தளம் இல்லை
+msg_server_not_found	சேவையகம் கிடைக்கவில்லை
+msg_set_a_upi_id_vpa	அமைப்புகள் → பில் வடிவம் என்பதில் UPI ID (VPA) அமைக்கவும்
+msg_set_amount_must_be_a	நிர்ணயத் தொகை ஒரு எண்ணாக இருக்க வேண்டும்
+msg_set_up_owner_first_then	முதலில் உரிமையாளரை அமைத்து, பிறகு «குழு» என்பதில் ஊழியரைச் சேர்க்கவும்
+msg_sign_in_required	உள்நுழைவு தேவை
+msg_sign_in_to_cloud_to	காப்புப்பிரதியை நீக்க கிளவுட்டில் உள்நுழையவும்
+msg_sign_in_to_cloud_to_2	மீட்டமைக்க கிளவுட்டில் உள்நுழையவும்
+msg_stamp_cleared	முத்திரை அழிக்கப்பட்டது
+msg_starting_with_this_computer_is	«இந்தக் கணினியுடன் தொடங்கு» இங்கே கிடைக்காது
+msg_station_not_found	நிலையம் கிடைக்கவில்லை
+msg_storage_error	சேமிப்புப் பிழை: {e}
+msg_that_booking_is_no_longer	அந்த முன்பதிவு இனி திறந்த நிலையில் இல்லை
+msg_this_bill_has_no_customer	இந்தப் பில்லுக்கு வாடிக்கையாளர் இல்லை — தொலைபேசியும் ஒப்புதலும் உள்ள தரப்பைத் தேர்ந்தெடுக்கவும்
+msg_this_install_already_has_a	இந்த நிறுவலில் ஏற்கெனவே கடைச் சேவையகம் உள்ளது — அமைப்புகள் → காப்புப்பிரதி → காப்புப்பிரதியை மீட்டமை பயன்படுத்தவும்.
+msg_type_a_new_pin_a	புதிய PIN, புதிய கடவுச்சொல் அல்லது இரண்டையும் உள்ளிடவும்
+msg_type_an_area_name_e	பகுதியின் பெயரை உள்ளிடவும் (எ.கா. AC)
+msg_type_like_buy_2_thali	இப்படி உள்ளிடவும்: 2 Thali வாங்கினால் 1 Chaas இலவசம்
+msg_type_the_branch_name_to	மாற வேண்டிய கிளையின் பெயரை உள்ளிடவும்
+msg_type_the_uncleared_from_the	பட்டியலிலிருந்து தீர்க்கப்படாத பரிவர்த்தனையின் எண்ணை (#) உள்ளிடவும்
+msg_usb_printer_not_found_plug	USB அச்சுப்பொறி {vid}:{pid} கிடைக்கவில்லை — அதைச் செருகவும் (OTG/host) அல்லது host:9100 பயன்படுத்தவும்
+msg_usb_printer_not_found_plug_2	USB அச்சுப்பொறி {vid}:{pid} கிடைக்கவில்லை — அதைச் செருகவும் அல்லது host:9100 பயன்படுத்தவும்
+msg_usb_printing_is_not_supported	இந்தக் கணினியில் USB அச்சிடல் ஆதரிக்கப்படவில்லை
+msg_usb_write_failed_for_usb	usb:{key}-க்கு USB எழுதுதல் தோல்வி — OTG மூலம் இணைத்து USB அனுமதி வழங்கவும்
+msg_usb_has_no_cups_queue	USB {vid}:{pid}-க்கு CUPS வரிசை இல்லை — கணினி அமைப்புகள் → அச்சுப்பொறிகள் என்பதில் அச்சுப்பொறியைச் சேர்க்கவும், அல்லது host:9100 பயன்படுத்தவும்
+msg_unknown_booking_status	தெரியாத முன்பதிவு நிலை
+msg_unknown_picker_row	தெரியாத தேர்வு வரிசை
+msg_unlock_as_owner_to_change	பிராண்டை மாற்ற உரிமையாளராகத் திறக்கவும்
+msg_whatsapp_cloud_is_not_configured	சேவையகத்தில் WhatsApp Cloud அமைக்கப்படவில்லை
+msg_whatsapp_key_file_is_damaged	WhatsApp திறவுகோல் கோப்பு சேதமடைந்துள்ளது — «இணைப்பைத் துண்டி» செய்து மீண்டும் இணைக்கவும்
+msg_whatsapp_outcome_unknown_after_upload	பதிவேற்றத்துக்குப் பின் WhatsApp முடிவு தெரியவில்லை — மீண்டும் முயலும் முன் அனுப்புதல் பெட்டியைச் சரிபார்க்கவும் ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp முடிவு தெரியவில்லை — மீண்டும் முயலும் முன் அனுப்புதல் பெட்டியைச் சரிபார்க்கவும் ({m})
+msg_windows_does_not_know_the	«{name}» என்ற அச்சுப்பொறி Windows-க்குத் தெரியாது
+msg_write_webp	WebP எழுது: {e}
+msg_you_cannot_change_your_own	உங்கள் சொந்தத் திரைகளையோ உரிமைகளையோ மாற்ற முடியாது — உரிமையாளரிடம் கேளுங்கள்
+msg_a_slip_could_not_be	ஒரு சீட்டை வரையவோ அனுப்பவோ முடியவில்லை (உள் பிழை) — மீண்டும் அச்சிடவும்
+msg_bad_bluetooth_address	தவறான Bluetooth முகவரி {mac}
+msg_bad_usb_id	தவறான USB id
+msg_bad_usb_id_use_usb	தவறான USB id {raw} — usb:VID:PID பயன்படுத்தவும்
+msg_cannot_open_bluetooth_socket_is	Bluetooth சாக்கெட்டைத் திறக்க முடியவில்லை — BlueZ நிறுவப்பட்டு Bluetooth இயக்கத்தில் உள்ளதா?
+msg_cannot_open_usb_printer_windows	USB அச்சுப்பொறி {vid}:{pid}-ஐத் திறக்க முடியவில்லை (Windows error {code})
+msg_cannot_open_for_windows_error	{what}-க்காக {port}-ஐத் திறக்க முடியவில்லை (Windows error {code}) — அது இயக்கத்திலும் எட்டும் தூரத்திலும் உள்ளதா?
+msg_cannot_open	{port}-ஐத் திறக்க முடியவில்லை: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth அச்சுப்பொறி {mac}-ஐ அடைய முடியவில்லை ({err}) — முதலில் கணினி அமைப்புகளில் அதை இணைக்கவும்
+msg_content_targets_exist_on_android	content:// இலக்குகள் Android-இல் மட்டுமே உள்ளன
+msg_content_write_failed	content:// எழுதுதல் தோல்வி
+msg_decrypt_failed_reconnect_whatsapp_credential	மறைவிலக்கம் தோல்வி — WhatsApp சான்றுகளை மீண்டும் இணைக்கவும்
+msg_encrypt_failed	மறையாக்கம் தோல்வி
+msg_full_patch_missing_books	முழு பேட்சில் கணக்குகள் இல்லை
+msg_held_job_could_not_be	நிறுத்திவைத்த அச்சுப் பணி {job}-ஐ நீக்க முடியவில்லை (Windows error {code}); படித்தது: {read}
+msg_last_session_mode_must_be	கடைசி அமர்வு முறை server அல்லது client ஆக இருக்க வேண்டும்
+msg_lp_did_not_start	lp தொடங்கவில்லை ({e})
+msg_lpstat_did_not_start	lpstat தொடங்கவில்லை ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key இல்லை
+msg_no_bluetooth_com_port_for	{mac}-க்கு Bluetooth COM போர்ட் இல்லை — அச்சுப்பொறியை இணைத்து ஒரு சீரியல் போர்ட்டை இயக்கவும்
+msg_no_bluetooth_serial_device_for	{mac}-க்கு Bluetooth சீரியல் சாதனம் இல்லை — கணினி அமைப்புகளில் அச்சுப்பொறியை இணைக்கவும்
+msg_no_printing_system_cups_add	அச்சு அமைப்பு (CUPS) இல்லை — அமைப்புகள் → அச்சுப்பொறிகள் என்பதில் சமையலறை அச்சுப்பொறியை host:9100 ஆகச் சேர்க்கவும்
+msg_pick_a_real_printer	உண்மையான அச்சுப்பொறியைத் தேர்ந்தெடுக்கவும்
+msg_pick_the_kitchen_printer_by	சமையலறை அச்சுப்பொறியைப் பெயரால் தேர்ந்தெடுக்கவும், அல்லது அமைப்புகள் → அச்சுப்பொறிகள் என்பதில் நெட்வொர்க் முகவரியை (host:9100) பயன்படுத்தவும்
+msg_print_worker_failed_to_start	அச்சுச் செயல்முறை தொடங்கவில்லை ({e})
+msg_print_worker_stopped_restart_the	அச்சுச் செயல்முறை நின்றுவிட்டது — செயலியை மறுதொடக்கம் செய்து மீண்டும் முயலவும்
+msg_printing_is_not_supported_on	இந்தக் கணினியில் அச்சிடல் ஆதரிக்கப்படவில்லை
+msg_secret_blob_too_short	ரகசியத் தரவுத் தொகுதி மிகக் குறுகியது
+msg_the_driver_of_did_not	«{name}»-இன் இயக்கி அதன் அமைப்புகளைத் தரவில்லை
+msg_the_driver_of_did_not_2	«{name}»-இன் இயக்கி திறக்கவில்லை
+msg_the_driver_of_does_not	«{name}»-இன் இயக்கி எந்தத் தாளுக்கு அமைக்கப்பட்டுள்ளது எனச் சொல்லவில்லை
+msg_the_driver_of_does_not_2	{queue}-இன் இயக்கி எந்தத் தாளுக்கு அமைக்கப்பட்டுள்ளது எனச் சொல்லவில்லை
+msg_the_driver_of_lists_no	{queue}-இன் இயக்கி எந்தத் தாள் அளவையும் பட்டியலிடவில்லை
+msg_the_job_could_not_be	அச்சுப் பணியை நிறுத்திவைக்க முடியவில்லை (Windows error {code})
+msg_the_job_s_size_could	அச்சுப் பணியின் அளவைப் படிக்க முடியவில்லை (Windows error {code})
+msg_the_paper_is_chosen_in	தாள் கணினியின் அச்சு உரையாடலில் தேர்ந்தெடுக்கப்படுகிறது
+msg_the_paper_sizes_of_could	{queue}-இன் தாள் அளவுகளைப் படிக்க முடியவில்லை ({e})
+msg_the_slip_could_not_be	சீட்டை வரைய முடியவில்லை
+msg_the_spooled_job_could_not	வரிசையில் உள்ள அச்சுப் பணியைப் படிக்க முடியவில்லை (Windows error {code}); அளவு {size}
+msg_thermal_bytes_need_network_bluetooth	தெர்மல் தரவுக்கு நெட்வொர்க், Bluetooth, USB அல்லது பெயருள்ள வரிசை தேவை — Android அச்சு OS ஆவணத்துக்கு மட்டும்
+msg_this_computer_has_no_default	இந்தக் கணினியில் இயல்புநிலை அச்சுப்பொறி இல்லை
+msg_this_computer_has_no_printing	இந்தக் கணினியில் அச்சு அமைப்பு (CUPS) இல்லை — அதற்குப் பதிலாகச் சீட்டு திறக்கப்பட்டது
+msg_ws_closed	ws மூடப்பட்டது
+msg_ws_handshake_closed	ws கைகுலுக்கல் மூடப்பட்டது
+msg_ws_handshake_too_large	ws கைகுலுக்கல் மிகப் பெரியது
+msg_ws_send_failed	ws அனுப்புதல் தோல்வி
+msg_ws_silent	ws பதிலளிக்கவில்லை
+msg_ws_upgrade_refused	ws மேம்படுத்தல் மறுக்கப்பட்டது: {why}
+msg_is_not_a_printer_address	{addr} ஒரு அச்சுப்பொறி முகவரி அல்ல
+msg_for_kitchen_tickets_prefer_a	{detail} — சமையலறை சீட்டுகளுக்கு அமைப்புகள் → அச்சுப்பொறிகள் என்பதில் நெட்வொர்க் முகவரியை (host:9100) பயன்படுத்துவது நல்லது
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid}-க்கு CUPS raw வரிசை தேவை, அல்லது host:9100 பயன்படுத்தவும்
+msg_set_your_price_then_add	{name} — உங்கள் விலையை அமைத்து, பிறகு «பொருள் சேர்»
+msg_did_not_take_the_whole	{what} முழுச் சீட்டையும் ஏற்கவில்லை
+msg_empty_file	காலியான கோப்பு
+msg_unknown_guest_list	தெரியாத விருந்தினர் பட்டியல் '{other}'
+msg_party_not_found	தரப்பு கிடைக்கவில்லை
+msg_unknown_menu_template	தெரியாத மெனு வார்ப்புரு '{template_id}'
+msg_csv_must_be_utf_8	CSV, UTF-8 உரையாக இருக்க வேண்டும்
+msg_unknown_bank_movement	தெரியாத வங்கிப் பரிவர்த்தனை
+msg_branch_not_found	கிளை கிடைக்கவில்லை
+msg_only_owner_or_admin_can	உரிமையாளர் அல்லது நிர்வாகி மட்டுமே வரலாற்றை அழிக்க முடியும்
+msg_that_item_is_no_longer	அந்தப் பொருள் இப்போது பொருட்கள் பகுதியில் இல்லை
+msg_private_code_must_be_digits	தனிப்பட்ட குறியீடு {PRIVATE_CODE_LEN} இலக்கங்களாக இருக்க வேண்டும்
+msg_private_code_must_be_digits_2	தனிப்பட்ட குறியீட்டில் இலக்கங்கள் மட்டுமே இருக்க வேண்டும்
+msg_unsupported_catalogue_index_schema_want	ஆதரிக்கப்படாத பட்டியல் அட்டவணை வடிவம் {n} (தேவை {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	ஆதரிக்கப்படாத பட்டியல் விவரக்கோப்பு வடிவம் {n} (தேவை {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	பட்டியல் விவரக்கோப்பில் id இல்லை
+msg_catalogue_manifest_missing_title	பட்டியல் விவரக்கோப்பில் தலைப்பு இல்லை
+msg_template_id_required	வார்ப்புரு id தேவை
+msg_unsafe_catalogue_path	பாதுகாப்பற்ற பட்டியல் பாதை '{rel}'
+msg_download_state	பதிவிறக்க நிலை: {e}
+msg_checksum_mismatch	சரிபார்ப்புத் தொகை பொருந்தவில்லை: {rel}
+msg_unsupported_items_index_schema_want	ஆதரிக்கப்படாத பொருள் அட்டவணை வடிவம் {n} (தேவை {SCHEMA_V1})
+msg_shelf_packs_are_public_only	அலமாரித் தொகுப்புகள் பொதுவானவை மட்டுமே
+msg_stub_template	தற்காலிக வார்ப்புரு: {e}
+msg_catalogue_manifest_missing_template	பட்டியல் விவரக்கோப்பில் வார்ப்புரு இல்லை
+msg_template_checksum_mismatch	வார்ப்புருவின் சரிபார்ப்புத் தொகை பொருந்தவில்லை
+msg_no_template_json_in	{path}-இல் template.json இல்லை
+msg_currency_scale_overflow	நாணய அளவு வரம்பை மீறியது
+msg_amount_overflow	தொகை வரம்பை மீறியது
+msg_money_overflow	பணம் வரம்பை மீறியது
+msg_bad_modifier_price_for	'{name}'-க்கான கூடுதல் தேர்வு விலை தவறு
+msg_modifier_price_cannot_be_negative	கூடுதல் தேர்வு விலை எதிர்மறையாக இருக்கக்கூடாது
+msg_option_group_needs_a_name	தேர்வுக் குழுவுக்குப் பெயர் தேவை (எ.கா. Size*: Small=199 அல்லது Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}'-இல் + பின் உள்ள அதிகபட்சம் தவறு — Toppings+3: எனப் பயன்படுத்தவும்
+msg_add_on_max_is_at	கூடுதல் சேர்ப்புகளின் அதிகபட்சம் 20 வரை மட்டுமே
+msg_bad_schedule_price_in	'{part}'-இல் அட்டவணை விலை தவறு
+msg_schedule_price_cannot_be_negative	அட்டவணை விலை எதிர்மறையாக இருக்கக்கூடாது
+msg_schedule_window_needs_a_time	அட்டவணை நேரத்துக்கு ஒரு நேர வரம்பு தேவை
+msg_schedule_needs_hh_mm_hh	'{part}'-இல் அட்டவணைக்கு HH:MM-HH:MM தேவை
+msg_time_range_needs_hh_mm	நேர வரம்புக்கு HH:MM-HH:MM தேவை, கிடைத்தது '{s}'
+msg_bad_time_want_hh_mm	தவறான நேரம் '{s}' (HH:MM என உள்ளிடவும்)
+msg_bad_day	தவறான நாள் '{a}'
+msg_not_a_branch_snapshot	இது கிளையின் நிலைப்படம் அல்ல: {e}
+msg_not_a_plain_http_s	இது சாதாரண http(s) முகவரி அல்ல
+msg_a_development_build_talks_only	உருவாக்கப் பதிப்பு இந்தக் கணினி அல்லது LAN உடன் மட்டுமே பேசும், {host} உடன் அல்ல
+msg_a_release_build_talks_to	வெளியீட்டுப் பதிப்பு https வழியாக மட்டுமே உற்பத்திச் சர்வருடன் பேசும்
+msg_a_release_build_never_talks	வெளியீட்டுப் பதிப்பு உள்ளூர் அல்லது LAN முகவரியுடன் ஒருபோதும் பேசாது ({host})
+msg_type_a_range_like_d1	D1-D20 போன்ற வரம்பை உள்ளிடவும்
+msg_quantity_required	அளவு தேவை
+msg_quantity_must_be_a_number	அளவு ஒரு எண்ணாக இருக்க வேண்டும்
+msg_amount_required	தொகை தேவை
+msg_invalid_amount	தவறான தொகை
+msg_too_many_decimal_places	தசம இடங்கள் அதிகம்
+msg_invalid_percent	தவறான சதவீதம்
+msg_percent_must_be_between_0	சதவீதம் 0 முதல் 100 வரை இருக்க வேண்டும்
+msg_this_template_is_for_not	இந்த வார்ப்புரு {app}-க்கானது, Khaynjo-க்கு அல்ல
+msg_this_template_needs_a_newer	இந்த வார்ப்புருவுக்குப் புதிய Khaynjo தேவை — முதலில் செயலியைப் புதுப்பிக்கவும்
+msg_windows_did_not_allow_it	Windows அனுமதிக்கவில்லை (நிர்வாகி அனுமதிக் கோரிக்கை மறுக்கப்பட்டது)
+msg_the_firewall_rule_was_not	ஃபயர்வால் விதி சேர்க்கப்படவில்லை — இந்தக் கணினியின் நிர்வாகி கணக்கை நடத்துபவரிடம் கேளுங்கள்
+msg_no_admin_prompt_on_this	இந்தக் கணினியில் நிர்வாகி அனுமதிக் கோரிக்கை இல்லை (pkexec: {e}) — அதன் ஃபயர்வாலில் TCP {DEFAULT_PORT} மற்றும் UDP {DISCOVERY_PORT} திறக்கவும்
+msg_the_firewall_still_blocks_tcp	ஃபயர்வால் இன்னும் TCP {DEFAULT_PORT}-ஐத் தடுக்கிறது — ஃபயர்வால் அமைப்புகளில் அதைத் திறக்கவும்
+msg_could_not_free_port_for	இந்தக் கடைக்காக போர்ட் {DEFAULT_PORT}-ஐ விடுவிக்க முடியவில்லை — செயலியை மீண்டும் தொடங்கவும்
+msg_shop_lan_is_starting_tap	கடை LAN தொடங்குகிறது — கூடுதல் கவுண்டர்களை அனுமதி மீண்டும் அழுத்தவும்
+msg_port_is_busy_close_the	போர்ட் {DEFAULT_PORT} பயன்பாட்டில் உள்ளது — இந்தக் கணினியில் உள்ள மற்ற கடைச் செயலியை மூடிவிட்டு, மீண்டும் கூடுதல் கவுண்டர்களை அனுமதி அழுத்தவும் ({e})
+msg_every_sent_dish_is_skipped	அனுப்பிய எல்லா உணவுகளும் தவிர்க்கப்பட்டுள்ளன — மீண்டும் அச்சிட வேண்டியவற்றில் அச்சில் அழுத்தவும்
+msg_missing_kot_id_send_a	KOT id இல்லை — முதலில் ஒரு KOT அனுப்பி, பிறகு மீண்டும் அச்சிடவும்
+msg_kot_has_no_dishes_to	KOT {kot_no}-இல் அச்சிட உணவுகள் இல்லை
+msg_not_allowed_to_reprint_kitchen	சமையலறைக்கு மீண்டும் அச்சிட அனுமதி இல்லை: {name}
+msg_no_cancelled_dishes_on_this	இந்த ஆர்டரில் ரத்தான உணவுகள் இல்லை
+msg_not_allowed_to_print_kitchen	சமையலறைக்கு அச்சிட அனுமதி இல்லை: {name}
+msg_connection_closed_before_the_request	கோரிக்கை முடிவதற்குள் இணைப்பு மூடப்பட்டது
+msg_customer_not_found_pick_an	வாடிக்கையாளர் கிடைக்கவில்லை — ஏற்கனவே உள்ள தரப்பைத் தேர்ந்தெடுக்கவும்
+msg_customer_required	வாடிக்கையாளர் தேவை
+msg_bad_pay_method	தவறான கட்டண முறை
+msg_table_not_found_2	மேசை கிடைக்கவில்லை
+msg_needs_a_customer	{what}-க்கு ஒரு வாடிக்கையாளர் தேவை
+msg_multi_tender_sale_must_use	பல கட்டண முறை விற்பனை பிரிக்கப்பட்ட கட்டண முறையைப் பயன்படுத்த வேண்டும்
+msg_amount_does_not_fit_in	தொகை {value} 64-பிட் முழு எண்ணில் அடங்காது (வரம்பு மீறல்)
+msg_expected_a_whole_number_got	முழு எண் எதிர்பார்க்கப்பட்டது, கிடைத்தது {value}
+msg_could_not_build_bill_image	பில் படத்தை உருவாக்க முடியவில்லை
+msg_these_books_were_written_by	இந்தக் கணக்குப் புத்தகங்கள் புதிய Khaynjo-வால் எழுதப்பட்டவை (வடிவம் {from}). அவற்றைத் திறக்க அந்தப் பதிப்பை நிறுவவும் — இந்தப் பதிப்பு வடிவம் {SCHEMA_VERSION} மற்றும் பழையவற்றை மட்டுமே திறக்கும். உங்கள் கோப்புகள் மாற்றப்படவில்லை.
+msg_could_not_check_the_books	கணக்குப் புத்தகங்களைச் சரிபார்க்க முடியவில்லை: {e}
+msg_these_books_are_damaged_restore	இந்தக் கணக்குப் புத்தகங்கள் சேதமடைந்துள்ளன ({check}). அமைப்புகள் → காப்புப்பிரதி இலிருந்து ஒரு காப்புப்பிரதியை மீட்டெடுக்கவும் (அல்லது நல்ல .sqlite3 ஒன்றை backups கோப்புறையில் நகலெடுக்கவும்). கோப்பு மேம்படுத்தப்படவில்லை.
+msg_owner_pin_is_already_set	உரிமையாளர் PIN ஏற்கனவே அமைக்கப்பட்டுள்ளது
+msg_pin_must_be_4_12	PIN 4–12 இலக்கங்களாக இருக்க வேண்டும்
+msg_owner_account_missing	உரிமையாளர் கணக்கு இல்லை
+msg_no_pin_reset_is_pending	நிலுவையில் PIN மீட்டமைப்பு எதுவும் இல்லை
+msg_choose_a_pin_other_than	0000 அல்லாத PIN-ஐத் தேர்ந்தெடுக்கவும்
+msg_pairing_code_missing	இணைப்புக் குறியீடு இல்லை
+msg_server_address_required	சர்வர் முகவரி தேவை
+msg_server_id_missing	சர்வர் id இல்லை
+msg_opening_credit_is_only_during	தொடக்கக் கடன் அமைவின்போது மட்டுமே
+msg_only_the_owner_can_seed	உரிமையாளர் மட்டுமே தொடக்கக் கடனைப் பதிவிட முடியும்
+msg_opening_balance_must_be_0	தொடக்க இருப்பு > 0 ஆக இருக்க வேண்டும்
+msg_table_name_required	மேசைப் பெயர் தேவை
+msg_a_table_named_already_exists	{name} என்ற பெயரில் ஒரு மேசை ஏற்கனவே உள்ளது
+msg_this_table_has_an_open	இந்த மேசையில் திறந்த ஆர்டர் உள்ளது — முதலில் பில் போடவும், நகர்த்தவும் அல்லது விடுவிக்கவும்
+msg_product_not_found	பொருள் கிடைக்கவில்லை
+msg_no_printer_for_that_place	அந்த இடத்துக்கு அச்சுப்பொறி இல்லை — கடைச் சாதனத்தில் ஒன்றை ஒதுக்கவும்
+msg_kitchen_no_station_does_not	சமையலறை (நிலையம் இல்லை) அச்சிடாது
+msg_enter_at_least_one_payment	குறைந்தது ஒரு கட்டணத் தொகையை உள்ளிடவும்
+msg_do_not_nest_mixed_pay	கலப்புக் கட்டணத்தை ஒன்றுக்குள் ஒன்றாக வைக்க வேண்டாம்
+msg_use_cash_upi_card_and	ரொக்கம், UPI, அட்டை மற்றும்/அல்லது கடன் பயன்படுத்தவும்
+msg_each_tender_can_appear_only	ஒவ்வொரு கட்டண முறையும் ஒருமுறை மட்டுமே வரலாம்
+msg_pick_a_customer_for_the	கடன் பகுதிக்கு ஒரு வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும்
+msg_payment_parts_must_equal_bill	கட்டணப் பகுதிகள் ({sum}) பில்லுக்குச் ({charged}) சமமாக இருக்க வேண்டும்
+msg_a_0_bill_needs_one	₹0 பில்லுக்கு ₹0-இல் ஒரு கட்டண முறை தேவை
+msg_each_payment_amount_must_be	ஒவ்வொரு கட்டணத் தொகையும் > 0 ஆக இருக்க வேண்டும்
+msg_expense_must_be_0	செலவு > 0 ஆக இருக்க வேண்டும்
+msg_not_allowed_to_log_expenses	செலவுகளைப் பதிவு செய்ய அனுமதி இல்லை
+msg_say_how_the_expense_was	செலவு எப்படிச் செலுத்தப்பட்டது எனக் குறிப்பிடவும்
+msg_payment_parts_must_equal_the	கட்டணப் பகுதிகள் ({sum}) செலவுக்குச் ({amount_paise}) சமமாக இருக்க வேண்டும்
+msg_each_part_must_be_0	ஒவ்வொரு பகுதியும் > 0 ஆகவும், ரொக்கம், வங்கி, UPI/rail அல்லது அட்டை மூலம் செலுத்தப்பட்டதாகவும் இருக்க வேண்டும்
+msg_amount_must_be_0	தொகை > 0 ஆக இருக்க வேண்டும்
+msg_not_allowed_to_post_bank	வங்கிப் பரிவர்த்தனைகளைப் பதிவிட அனுமதி இல்லை
+msg_bank_movement_not_found	வங்கிப் பரிவர்த்தனை கிடைக்கவில்லை
+msg_unknown_language	தெரியாத மொழி
+msg_unknown_country_code	தெரியாத நாட்டுக் குறியீடு "{code}"
+msg_tax_rate_name_required	வரி விகிதப் பெயர் தேவை
+msg_tax_rate_must_be_between	வரி விகிதம் 0% முதல் 100% வரை இருக்க வேண்டும்
+msg_tax_rate_not_found	வரி விகிதம் கிடைக்கவில்லை
+msg_no_tax_rate_named_type	"{typed}" என்ற பெயரில் வரி விகிதம் இல்லை — ஒரு பெயர் அல்லது சதவீதத்தை உள்ளிடவும்
+msg_tax_must_be_between_0	வரி % 0 முதல் 100 வரை இருக்க வேண்டும்
+msg_only_the_owner_can_change	உரிமையாளர் மட்டுமே கூடுதல் கவுண்டர்களை மாற்ற முடியும்
+msg_only_the_owner_can_change_2	உரிமையாளர் மட்டுமே பூஜ்ய மதிப்பு விற்பனைகளை மாற்ற முடியும்
+msg_period_must_be_1_90	காலம் 1–90 நாட்களாக இருக்க வேண்டும்
+msg_show_between_1_and_100	1 முதல் 100 பொருட்கள் வரை காட்டவும்
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png அல்லது webp பயன்படுத்தவும் (WebP ஆகச் சேமிக்கப்படும்)
+msg_business_name_required	வணிகப் பெயர் தேவை
+msg_active_branch_missing	செயலில் உள்ள கிளை இல்லை
+msg_branch_name_required	கிளைப் பெயர் தேவை
+msg_branch_name_already_used	கிளைப் பெயர் ஏற்கனவே பயன்பாட்டில் உள்ளது
+msg_category_not_found	வகை கிடைக்கவில்லை
+msg_category_name_required	வகைப் பெயர் தேவை
+msg_station_name_required	நிலையப் பெயர் தேவை
+msg_a_kitchen_station_named_already	{name} என்ற பெயரில் ஒரு சமையலறை நிலையம் ஏற்கனவே உள்ளது
+msg_station_required	நிலையம் தேவை
+msg_stock_change_must_not_be	இருப்பு மாற்றம் பூஜ்யமாக இருக்கக்கூடாது
+msg_not_enough_stock_for_on	{item}-க்குப் போதுமான இருப்பு இல்லை: கையிருப்பு {on_hand}
+msg_purchase_needs_at_least_one	கொள்முதலுக்குக் குறைந்தது ஒரு பொருள் தேவை
+msg_on_account_purchase_needs_a	கணக்கில் கொள்முதலுக்கு ஒரு சப்ளையர் தரப்பு தேவை
+msg_supplier_party_not_found	சப்ளையர் தரப்பு கிடைக்கவில்லை
+msg_purchase_quantity_must_be_0	கொள்முதல் அளவு > 0 ஆக இருக்க வேண்டும்
+msg_unit_cost_cannot_be_negative	ஒரு அலகு விலை எதிர்மறையாக இருக்கக்கூடாது
+msg_product_not_found_2	பொருள் கிடைக்கவில்லை: {product_id}
+msg_type_delete_cloud_to_wipe	கிளவுட் காப்புப்பிரதியையும் அழிக்க DELETE CLOUD என உள்ளிடவும்
+msg_snapshot_has_no_branch_id	நிலைப்படத்தில் கிளை id இல்லை
+msg_that_snapshot_is_from_this	அந்த நிலைப்படம் இந்தச் சாதனத்தின் சொந்தக் கிளையிலிருந்து வந்தது
+msg_type_the_variants_e_g	வகைகளை உள்ளிடவும், எ.கா. Half=120, Full=200
+msg_note_text_required	குறிப்பு உரை தேவை
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png அல்லது webp பயன்படுத்தவும்
+msg_use_pdf_or_txt	pdf அல்லது txt பயன்படுத்தவும்
+msg_unknown_attachment_entity	தெரியாத இணைப்புப் பொருள்
+msg_no_file_on_this_attachment	இந்த இணைப்பில் கோப்பு இல்லை
+msg_credit_limit_exceeded_outstanding_limit	கடன் வரம்பு மீறப்பட்டது: நிலுவை {owed} / வரம்பு {limit} (paise)
+msg_not_enough_stock_for_on_2	{item}-க்குப் போதுமான இருப்பு இல்லை: கையிருப்பு {on_hand}, பில்லில் {qty}
+msg_voucher_balance_changed_clear_redeem	வவுச்சர் இருப்பு மாறிவிட்டது — பயன்படுத்தலை அழித்து மீண்டும் முயலவும்
+msg_split_parts_must_equal_bill	பிரித்த பகுதிகள் ({sum}) பில்லுக்குச் ({total_paise}) சமமாக இருக்க வேண்டும்
+msg_amend_reason_required	திருத்தக் காரணம் தேவை
+msg_only_completed_sales_can_be	முடிந்த விற்பனைகளை மட்டுமே திருத்த முடியும்
+msg_sale_not_found_or_not	விற்பனை கிடைக்கவில்லை அல்லது திருத்த முடியாது
+msg_not_allowed_to_void	ரத்து செய்ய அனுமதி இல்லை
+msg_void_reason_required	ரத்துக் காரணம் தேவை
+msg_sale_not_found_or_already	விற்பனை கிடைக்கவில்லை அல்லது ஏற்கனவே ரத்தானது
+msg_not_allowed_to_undo	செயல்தவிர்க்க அனுமதி இல்லை
+msg_sale_already_voided	விற்பனை ஏற்கனவே ரத்தானது
+msg_too_late_to_undo_void	செயல்தவிர்க்கத் தாமதமாகிவிட்டது — பதிலாக நாள் புத்தகம் இலிருந்து விற்பனையை ரத்து செய்யவும்
+msg_only_the_seller_can_undo	விற்பனையாளர் மட்டுமே இந்த விற்பனையைச் செயல்தவிர்க்க முடியும்
+msg_not_allowed_to_refund	பணம் திருப்பித் தர அனுமதி இல்லை
+msg_refund_reason_required	பணம் திருப்பித் தரும் காரணம் தேவை
+msg_sale_not_found_or_not_2	விற்பனை கிடைக்கவில்லை அல்லது பணம் திருப்பித் தர முடியாது
+msg_only_the_owner_can_forget	உரிமையாளர் மட்டுமே இணைக்கப்பட்ட சாதனத்தை மறக்க முடியும்
+msg_only_the_owner_can_change_3	உரிமையாளர் மட்டுமே இணைப்புக் குறியீட்டை மாற்ற முடியும்
+msg_the_two_pins_do_not	இரண்டு PIN-களும் பொருந்தவில்லை
+msg_emergency_pin_must_be_4	அவசர PIN 4–12 இலக்கங்களாக இருக்க வேண்டும்
+msg_choose_a_pin_that_is	யாருடைய திறப்பு PIN-ஆகவும் இல்லாத PIN-ஐத் தேர்ந்தெடுக்கவும் (உங்களுடையது உட்பட)
+msg_choose_a_pin_that_is_2	யாருடைய உள்நுழைவுக் கடவுச்சொல்லாகவும் இல்லாத PIN-ஐத் தேர்ந்தெடுக்கவும்
+msg_emergency_server_login_needs_a	அவசர சர்வர் உள்நுழைவுக்குப் பயனர்பெயர் அல்லது மின்னஞ்சல் தேவை
+msg_the_two_passwords_do_not	இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை
+msg_emergency_server_password_must_be	அவசர சர்வர் கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்
+msg_choose_a_password_that_is	யாருடைய உள்நுழைவுக் கடவுச்சொல்லாகவும் இல்லாத கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்
+msg_choose_a_password_that_is_2	யாருடைய திறப்பு PIN-ஆகவும் இல்லாத கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்
+msg_choose_a_username_that_is	எந்த ஊழியரின் உள்நுழைவாகவும் இல்லாத பயனர்பெயரைத் தேர்ந்தெடுக்கவும்
+msg_choose_a_username_that_is_2	உங்கள் வழக்கமான கிளவுட் மின்னஞ்சலாக இல்லாத பயனர்பெயரைத் தேர்ந்தெடுக்கவும்
+msg_pick_staff_not_owner_for	இந்தத் திறப்பு வழிக்கு உரிமையாளர் அல்ல, ஊழியர் தேர்ந்தெடுக்கவும்
+msg_owner_admin_or_manager_pin	இதை அங்கீகரிக்க உரிமையாளர், நிர்வாகி அல்லது மேலாளர் PIN தேவை
+msg_that_pin_is_not_an	அந்த PIN உரிமையாளர், நிர்வாகி அல்லது மேலாளர் PIN அல்ல
+msg_could_not_allocate_a_free	காலியான பயனர்பெயரை ஒதுக்க முடியவில்லை
+msg_staff_name_required	ஊழியர் பெயர் தேவை
+msg_username_required	பயனர்பெயர் தேவை
+msg_username_is_already_used_pick	பயனர்பெயர் "{login_id}" ஏற்கனவே பயன்பாட்டில் உள்ளது — வேறொன்றைத் தேர்ந்தெடுக்கவும்
+msg_not_allowed_to_manage_team	குழுவை நிர்வகிக்க அனுமதி இல்லை
+msg_cannot_create_or_assign_owner	இந்த வழியில் உரிமையாளரை உருவாக்கவோ ஒதுக்கவோ முடியாது
+msg_cannot_give_a_job_above	உங்கள் பணியை விட உயர்ந்த பணியைக் கொடுக்க முடியாது
+msg_cannot_grant_screens_you_do	உங்களிடம் இல்லாத திரைகளை வழங்க முடியாது
+msg_cannot_grant_rights_you_do	உங்களிடம் இல்லாத உரிமைகளை வழங்க முடியாது
+msg_cannot_change_owner_this_way	இந்த வழியில் உரிமையாளரை மாற்ற முடியாது
+msg_only_the_owner_can_change_4	உங்கள் பணிக்கு மேலுள்ளவரை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_staff_not_found	ஊழியர் கிடைக்கவில்லை
+msg_cannot_change_owner_permissions_this	இந்த வழியில் உரிமையாளர் அனுமதிகளை மாற்ற முடியாது
+msg_staff_not_found_or_is	ஊழியர் கிடைக்கவில்லை அல்லது உரிமையாளர்
+msg_cannot_change_owner_login_this	இந்த வழியில் உரிமையாளர் உள்நுழைவை மாற்ற முடியாது
+msg_password_must_be_at_least	கடவுச்சொல் குறைந்தது 4 எழுத்துகள் இருக்க வேண்டும்
+msg_only_the_user_can_change	பயனர் மட்டுமே தங்கள் கடவுச்சொல்லை மாற்ற முடியும்
+msg_only_you_can_change_your	நீங்கள் மட்டுமே உங்கள் PIN-ஐ மாற்ற முடியும்
+msg_only_they_can_change_their	அவர்கள் மட்டுமே தங்கள் PIN-ஐ மாற்ற முடியும்
+msg_cannot_deactivate_yourself	உங்களை நீங்களே செயலிழக்கச் செய்ய முடியாது
+msg_table_is_already_in_use	மேசை ஏற்கனவே பயன்பாட்டில் உள்ளது
+msg_table_is_not_running	மேசை இயக்கத்தில் இல்லை
+msg_this_table_has_an_open_2	இந்த மேசையில் திறந்த பில் உள்ளது — முதலில் கட்டணத்தைப் பதிவு செய்யவும், பிறகு அது விடுவிக்கப்படும்
+msg_not_allowed_for_kitchen	சமையலறைக்கு அனுமதி இல்லை
+msg_ticket_already_finished	டிக்கெட் ஏற்கனவே முடிந்தது
+msg_only_a_finished_ticket_can	முடிந்த டிக்கெட்டை மட்டுமே திரும்ப அழைக்க முடியும்
+msg_that_ticket_is_too_old	அந்த டிக்கெட் திரும்ப அழைக்க மிகவும் பழையது
+msg_cannot_recall_this_ticket	இந்த டிக்கெட்டைத் திரும்ப அழைக்க முடியாது
+msg_scheme_name_required	திட்டப் பெயர் தேவை
+msg_party_name_required	தரப்புப் பெயர் தேவை
+msg_has_a_debtor_advance_balance	{name}-க்குக் கடனாளி/முன்பணம் இருப்பு உள்ளது — நீக்கும் முன் தீர்க்கவும் அல்லது தள்ளுபடி செய்யவும்
+msg_has_a_creditor_ap_balance	{name}-க்குக் கடன் கொடுத்தவர் (AP) இருப்பு உள்ளது — நீக்கும் முன் செலுத்தவும் அல்லது தள்ளுபடி செய்யவும்
+msg_not_allowed_to_collect_credit	கடன் வசூலிக்க அனுமதி இல்லை
+msg_use_cash_upi_rail_or	ரொக்கம், UPI/rail அல்லது அட்டை பயன்படுத்தவும்
+msg_only_owner_manager_can_write	உரிமையாளர்/மேலாளர் மட்டுமே கடனைத் தள்ளுபடி செய்ய முடியும்
+msg_nothing_to_write_off_balance	தள்ளுபடி செய்ய எதுவும் இல்லை — இருப்பு ஏற்கனவே தீர்ந்துவிட்டது
+msg_write_off_needs_a_reason	தள்ளுபடிக்கு ஒரு காரணம் தேவை
+msg_nothing_payable_for_this_party	இந்தத் தரப்புக்குச் செலுத்த வேண்டியது எதுவும் இல்லை
+msg_only_owner_manager_can_write_2	உரிமையாளர்/மேலாளர் மட்டுமே செலுத்த வேண்டியவற்றைத் தள்ளுபடி செய்ய முடியும்
+msg_nothing_to_write_off	தள்ளுபடி செய்ய எதுவும் இல்லை
+msg_only_the_owner_can_change_5	தேர்வுப் பட்டியல்களில் எந்த அலகுகள் தோன்றும் என்பதை உரிமையாளர் மட்டுமே மாற்ற முடியும்
+msg_unknown_unit	தெரியாத அலகு '{code}'
+msg_unit_code_and_name_required	அலகுக் குறியீடும் பெயரும் தேவை
+msg_is_a_currency_not_a	'{code}' ஒரு நாணயம், அளவீட்டு அலகு அல்ல — பணம் ஒருபோதும் எடை அல்லது நீளம் போல மாற்றப்படாது
+msg_need_two_different_unit_codes	இரண்டு வெவ்வேறு அலகுக் குறியீடுகள் தேவை
+msg_conversion_factor_must_be_0	மாற்றக் காரணி > 0 ஆக இருக்க வேண்டும்
+msg_unit_does_not_exist_add	அலகு '{code}' இல்லை — முதலில் அலகைச் சேர்க்கவும்
+msg_is_a_standard_unit_its	'{from_code}' ஒரு நிலையான அலகு — அதன் மாற்றங்கள் நிலையானவை, தானியங்கியானவை. பதிலாக மற்ற அலகை வரையறுக்கவும் (எ.கா. 1 மூட்டை = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) ஐ {to_code} ({b}) உடன் இணைக்க முடியாது — வெவ்வேறு வகை அளவீடுகள்
+msg_that_would_make_a_loop	அது ஒரு சுழற்சியை உருவாக்கும் — '{to_code}' ஏற்கனவே '{from_code}'-க்குத் திரும்பிச் செல்கிறது
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) ஐ {to_code} ({to_family}) ஆக மாற்ற முடியாது — வெவ்வேறு வகை அளவீடுகள்
+msg_converted_quantity_is_too_large	மாற்றிய அளவு மிகப் பெரியது
+msg_could_not_write_the_backup	காப்புப்பிரதியை {path}-இல் எழுத முடியவில்லை: {e}
+msg_could_not_copy_the_backup	காப்புப்பிரதியை {path}-க்கு நகலெடுக்க முடியவில்லை: {e}
+msg_no_backup_at	{path}-இல் காப்புப்பிரதி இல்லை
+msg_could_not_restore_the_books	மீட்டெடுக்க முடியவில்லை — கணக்குப் புத்தகங்கள் பயன்பாட்டில் இருந்தன; மீண்டும் முயலவும்
+msg_not_enough_stock_for_on_3	{name}-க்குப் போதுமான இருப்பு இல்லை: கையிருப்பு {on_hand}, திருத்தத்துக்கு {qty} தேவை
+msg_is_damaged_pick_another_backup	{file} சேதமடைந்துள்ளது ({check}) — வேறொரு காப்புப்பிரதியைத் தேர்ந்தெடுக்கவும்
+msg_is_another_app_s_backup	{file} வேறொரு செயலியின் காப்புப்பிரதி, இந்தக் கணக்குப் புத்தகங்களுடையது அல்ல
+msg_was_made_by_a_newer	{file} புதிய Khaynjo-வால் உருவாக்கப்பட்டது (வடிவம் {n}); இந்தப் பதிப்பு வடிவம் {SCHEMA_VERSION} வரை மட்டுமே திறக்கும்
+msg_bad_counter_draft	தவறான கவுண்டர் வரைவு: {e}
+msg_no_open_counter_draft_with	அந்த id உடன் திறந்த கவுண்டர் வரைவு இல்லை
+msg_nothing_to_park_add_items	நிறுத்தி வைக்க எதுவும் இல்லை — வண்டியில் பொருட்களைச் சேர்க்கவும்
+msg_that_counter_draft_is_no	அந்தக் கவுண்டர் வரைவு இப்போது திறந்திருக்கவில்லை
+msg_waitlist_entry_not_found_or	காத்திருப்புப் பட்டியல் பதிவு கிடைக்கவில்லை அல்லது ஏற்கனவே அமர்த்தப்பட்டது
+msg_waitlist_entry_not_found	காத்திருப்புப் பட்டியல் பதிவு கிடைக்கவில்லை
+msg_only_unsent_lines_can_change	அனுப்பாத வரிகள் மட்டுமே சமையலறையை மாற்ற முடியும்
+msg_no_open_order_on_that	அந்த மேசையில் திறந்த ஆர்டர் இல்லை
+msg_no_open_bill	திறந்த பில் இல்லை
+msg_need_at_least_as_many	சமமாகப் பிரிக்க விருந்தினர்களின் எண்ணிக்கை அளவுக்காவது பொருட்கள் தேவை
+msg_assign_seat_numbers_on_at	முதலில் குறைந்தது இரண்டு பொருள் குழுக்களுக்கு இருக்கை எண்களை ஒதுக்கவும்
+msg_no_items_in_that_category	அந்த வகையில் பொருட்கள் இல்லை
+msg_price_cannot_be_negative	விலை எதிர்மறையாக இருக்கக்கூடாது
+msg_give_a_percent_or_a	ஒரு சதவீதம் அல்லது நிலையான தொகையைக் கொடுக்கவும்
+msg_top_up_must_be_positive	டாப்-அப் நேர்மறையாக இருக்க வேண்டும்
+msg_spend_must_be_positive	செலவழிப்பு நேர்மறையாக இருக்க வேண்டும்
+msg_wallet_has_only	வாலெட்டில் {amount} மட்டுமே உள்ளது
+msg_voucher_code_required	வவுச்சர் குறியீடு தேவை
+msg_voucher_amount_must_be_positive	வவுச்சர் தொகை நேர்மறையாக இருக்க வேண்டும்
+msg_voucher_not_found	வவுச்சர் கிடைக்கவில்லை
+msg_wrong_pin	தவறான PIN
+msg_is_already_clocked_in	{name} ஏற்கனவே பணிக்கு வருகை பதிவு செய்துள்ளார்
+msg_is_not_clocked_in	{name} பணிக்கு வருகை பதிவு செய்யவில்லை
+msg_add_at_least_one_line	குறைந்தது ஒரு வரியைச் சேர்க்கவும்
+msg_purchase_order_not_found	கொள்முதல் ஆணை கிடைக்கவில்லை
+msg_po_already_received_or_cancelled	கொள்முதல் ஆணை ஏற்கனவே பெறப்பட்டது அல்லது ரத்தானது
+msg_unknown_product	தெரியாத பொருள் {pid}
+msg_no_lines_to_transfer	மாற்ற வரிகள் இல்லை
+msg_bad_transfer_file	தவறான மாற்றக் கோப்பு: {e}
+msg_bad_aggregator_file	தவறான டெலிவரி தளக் கோப்பு: {e}
+msg_at_most_dishes_at_a	ஒரே நேரத்தில் அதிகபட்சம் {GUEST_ORDER_MAX_ITEMS} உணவுகள்
+msg_no_owner_on_books	கணக்குப் புத்தகங்களில் உரிமையாளர் இல்லை
+msg_that_dish_is_not_on	அந்த உணவு விருந்தினர் மெனுவில் இல்லை — எதுவும் சேர்க்கப்படவில்லை
+msg_type_a_message_first	முதலில் ஒரு செய்தியை உள்ளிடவும்
+msg_channel_must_be_sms_or	சேனல் sms அல்லது whatsapp ஆக இருக்க வேண்டும்
+msg_is_not_a_quantity	"{value}" ஒரு அளவு அல்ல
+msg_must_be_more_than_0	"{value}" 0-ஐ விட அதிகமாக இருக்க வேண்டும்
+msg_write_as_item_quantity_e	"{part}"-ஐ பொருள்=அளவு என எழுதவும், எ.கா. Rice=0.2
+msg_reorder_level_can_t_be	மறு ஆர்டர் நிலை எதிர்மறையாக இருக்கக்கூடாது
+msg_missing_kot_id	KOT id இல்லை
+msg_unknown_kot	தெரியாத KOT: {id}
+msg_use_numbers_like_1_to	1 முதல் 20 போன்ற எண்களைப் பயன்படுத்தவும்
+msg_add_at_most_200_tables	ஒரே நேரத்தில் அதிகபட்சம் 200 மேசைகளைச் சேர்க்கவும்
+msg_stock_move_missing_id	stock.move-இல் id இல்லை
+msg_stock_ran_out_while_charging	{product_id} கட்டணம் வசூலிக்கும்போது இருப்பு தீர்ந்தது
+msg_read	படி {path}: {e}
+msg_write	எழுது {path}: {e}
+msg_only_the_owner_can_export	உரிமையாளர் மட்டுமே கடையை வார்ப்புருவாக ஏற்றுமதி செய்ய முடியும்
+msg_is_not_empty	{path} காலியாக இல்லை
+msg_scheme_names_an_item_that	திட்டம் {scheme} இப்போது மெனுவில் இல்லாத ஒரு பொருளைக் குறிப்பிடுகிறது
+msg_no_usable_template_json_in	{path}-இல் பயன்படுத்தக்கூடிய template.json இல்லை: {e}
+msg_tax_rate_must_be_between_2	வரி விகிதம் {name}: 0% முதல் 100% வரை இருக்க வேண்டும்
+msg_recipe_names_not_in_this	{dish}: செய்முறை {item}-ஐக் குறிப்பிடுகிறது — இந்த வார்ப்புருவில் இல்லை
+msg_scheme_no_item_named	திட்டம் {scheme}: {name} என்ற பெயரில் பொருள் இல்லை
+msg_shop_logo	கடை லோகோ: {e}
+msg_unknown_staff_role	தெரியாத ஊழியர் பணி '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json-இல் தெரியாத kot_slip '{other}'
+msg_write_thumb	சிறுபடம் எழுது: {e}
+msg_type_the_amount_first	முதலில் தொகையை உள்ளிடவும்
+msg_only_one_way_can_be	ஒரு முறையை மட்டுமே காலியாக விடலாம் (அது மீதியை எடுக்கும்)
+msg_each_way_needs_an_amount	ஒவ்வொரு முறைக்கும் பூஜ்யத்துக்கு மேல் ஒரு தொகை தேவை
+msg_the_other_ways_already_cover	மற்ற முறைகள் ஏற்கனவே தொகையை ஈடுசெய்கின்றன — காலியானதை நீக்கவும்
+msg_the_ways_add_up_to	முறைகளின் மொத்தம் {:.2}, {:.2} அல்ல
 msg_no_table_named	“{name}” என்ற பெயரில் மேசை இல்லை
 msg_cancelled_no_slip	{item} ரத்து செய்யப்பட்டது — «சமையலறை» திரையில் தெரியும்; KOT தானியங்கி அச்சு முடக்கத்தில் உள்ளதால் ரத்து சீட்டு இல்லை
 msg_cancelled_slip	{item} ரத்து செய்யப்பட்டது — சமையலறைக்கு ரத்து சீட்டு செல்லும்
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	ஆர்டர் இப்போது «பில்�
 msg_no_bill_printer	பில் அச்சிடப்படவில்லை — பில் அச்சுப்பொறி இல்லை. அமைப்புகள் → பில் & KOT வடிவம் → பில் → பில் அச்சுப்பொறிகள்
 dc_bills	{n} பில்கள்
 dc_one_bill	1 பில்
+rp_today_by_close	இன்று (நாள் முடிவு வரை)
+rp_today_by_midnight	இன்று (நள்ளிரவு வரை)
+rp_outstanding_pack	நிலுவை / பற்று–வரவு
+rp_debit_credit	பற்று / வரவு (தரப்பு கணக்குகள்)
+rp_party_aging	தரப்பு நிலுவை (காலம்)
+rp_whom_we_owe	நாம் கடன்பட்டவர்கள் (செலுத்த வேண்டியவை)
+rp_party_net	தரப்பு நிகர நிலை
+rp_balance_sheet_title	{venue} — இருப்புநிலைக் குறிப்பு (செயல்பாடு)
+rp_assets	சொத்துகள்
+rp_liabilities	பொறுப்புகள்
+rp_recent_bank	சமீபத்திய வங்கி / ரொக்கப் புத்தகம்
+rp_period_books	காலக் கணக்குகள் {from} → {to}
+rp_dr_row	பற்று {party} · {amount}
+rp_cr_row	வரவு {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} நாள் · நடப்பு
+rp_aging_due	{party} · {amount} · {n} நாள் · கெடு
+rp_aging_overdue	{party} · {amount} · {n} நாள் · தாமதம்
+rp_aging_advance	{party} · {amount} · முன்பணம்
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} நாள் · நடப்பு
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} நாள் · கெடு
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} நாள் · தாமதம்
+rp_net_they_owe	{party} · பெற {ar} · செலுத்த {ap} · நிகரம் {net} (அவர்கள் நமக்குத் தர வேண்டும்)
+rp_net_we_owe	{party} · பெற {ar} · செலுத்த {ap} · நிகரம் {net} (நாம் அவர்களுக்குத் தர வேண்டும்)
+rp_net_squared	{party} · பெற {ar} · செலுத்த {ap} · நிகரம் {net} (சமன்)
+rp_as_of	{date} நிலவரப்படி
+rp_no_balances	இருப்புகள் இல்லை.
+rp_no_open_balances	திறந்த இருப்புகள் இல்லை.
+rp_no_open_payables	செலுத்த வேண்டிய நிலுவை இல்லை.
+rp_no_ar_ap	பெற/செலுத்த வேண்டிய இருப்புகள் இல்லை.
+rp_no_bank_posts	இன்னும் வங்கிப் பதிவுகள் இல்லை.
+rp_move_till_to_bank	{day} கல்லா → வங்கி {amount}
+rp_move_bank_to_till	{day} வங்கி → கல்லா {amount}
+rp_move_bank_in	{day} வங்கியில் போடு {amount}
+rp_move_bank_out	{day} வங்கியிலிருந்து எடு {amount}
+rp_bills	பில்கள்
+rp_items_sold	விற்ற பொருட்கள்
+rp_revenue	வருவாய்
+rp_cogs	விற்ற பொருள் அடக்கம்
+rp_gross	மொத்த லாபம் (வருவாய் − அடக்கம்)
+rp_net_after_expenses	நிகரம் (மொத்தம் − செலவுகள்)
+rp_bank_balance_now	தற்போதைய வங்கி இருப்பு
+rp_they_owe_us	அவர்கள் தர வேண்டியது (பற்று / பெற வேண்டியவை)
+rp_we_owe_them	நாம் தர வேண்டியது (வரவு / செலுத்த வேண்டியவை)
+rp_total_debit	மொத்தப் பற்று (பெற வேண்டியவை)
+rp_total_credit	மொத்த வரவு (செலுத்த வேண்டியவை)
+rp_age_0_7	0–7 நாள்
+rp_age_8_30	8–30 நாள்
+rp_age_31	31+ நாள்
+rp_advances_held	பெற்ற முன்பணங்கள்
+rp_total_we_owe	நாம் தர வேண்டிய மொத்தம்
+rp_cash_in_hand	கையிருப்பு ரொக்கம் (கல்லா)
+rp_debtors	கடனாளிகள் (நமக்குத் தர வேண்டும்)
+rp_total_assets	மொத்த சொத்துகள்
+rp_creditors	கடன் கொடுத்தோர் (நாம் தர வேண்டும்)
+rp_total_liabilities	மொத்தப் பொறுப்புகள்
+rp_net_position	நிகர நிலை (சொத்துகள் − பொறுப்புகள்)

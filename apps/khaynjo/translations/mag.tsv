@@ -1447,6 +1447,545 @@ msg_table_order_changed	ई टेबल के ऑर्डर बदल गे
 msg_cloud_delete_pending	क्लाउड बैकअप अभी न मिटल हे ({why})। जब तक न मिटत, क्लाउड सिंक बंद रही; खैंजो कोसिस करते रहत।
 msg_cloud_sign_in_ended	रउआ के खैंजो क्लाउड साइन-इन खतम हो गेल, एही से ई दोकान के बैकअप न हो रहल हे। सेटिंग → खैंजो खाता में फिन से साइन इन करीं।
 msg_cloud_changes_held	{n} बदलाव के बैकअप न हो सकल: खैंजो क्लाउड ओकरा अलग रख देलक। ऊ ई डिवाइस पर रहत; नयका बदलाव के बैकअप हमेसा नियर होइत रहत।
+msg_cloud_no_plan	ई दोकान के कोनो लाइव क्लाउड योजना न हे — क्लाउड पर कुछो के बैकअप न हो रहल हे। टिल पहिले नियर चलऽ हे।
+msg_cloud_plan_ended	ई दोकान के क्लाउड योजना खतम हो गेल — क्लाउड पर कुछो के बैकअप न हो रहल हे। टिल पहिले नियर चलऽ हे।
+msg_cloud_support_only	ई दोकान के योजना खाली सपोर्ट के हे — क्लाउड बैकअप एकरा में सामिल न हे।
+msg_cloud_retrieve_only	ई दोकान के क्लाउड योजना खतम हो गेल। क्लाउड में रखल एकर कॉपी अभियो वापस लेल जा सकऽ हे; नयका बदलाव के बैकअप न होवऽ हे।
+msg_cloud_caught_up	क्लाउड के साथ सब सिंक हो गेल।
+msg_cloud_sync_in_progress	सिंक हो रहल हे…
+msg_cloud_paused_after_wipe	डेटा मिटावे के बाद सिंक रुकल हे — «बैकअप» में «वापस लाऽ» या «नए सिरे से शुरू करऽ» चुनऽ।
+msg_cloud_not_backed_up	{n} बदलाव के बैकअप अभी न होल हे।
+msg_cloud_waiting_to_apply	क्लाउड के {n} बदलाव लागू होवे ला बाकी हे।
+msg_cloud_unsent_and_waiting	{unsent} बदलाव हियाँ से न भेजल गेल, क्लाउड से {n} लागू होवे ला बाकी हे।
+msg_cloud_sync_sent_received	क्लाउड सिंक: भेजल {n} · मिलल {total} · {state}
+msg_cloud_plan_live_size	लाइव क्लाउड · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	लाइव क्लाउड
+msg_cloud_plan_paid_until	ई दोकान के क्लाउड योजना: {plan}, {date} तक भुगतान हो चुकल हे।
+msg_cloud_plan_open_ended	ई दोकान के क्लाउड योजना: {plan}।
+msg_cloud_plan_in_grace	ई दोकान के क्लाउड योजना {date} के खतम हो गेल। थोड़े देर तक बैकअप अभियो होइत रहत; एकरा «क्लाउड दोकान» से फिन से चालू करऽ।
+msg_did_not_finish_a_page	"{name}" पन्ना पूरा न कइलक
+msg_did_not_finish_the_job	"{name}" काम पूरा न कइलक
+msg_did_not_start_a_page	"{name}" पन्ना सुरू न कइलक
+msg_did_not_take_the_job	"{name}" काम न लेलक
+msg_did_not_take_the_page	"{name}" पन्ना न लेलक
+msg_took_none_of_the_job	"{printer}" काम में से कुछो न लेलक
+msg_amount_cannot_be_negative	रकम माइनस में न हो सकऽ हे
+msg_android_printmanager_refused_the_image	Android PrintManager फोटो वाला काम लौटा देलक
+msg_android_printmanager_refused_the_job	Android PrintManager काम लौटा देलक
+msg_android_has_no_system_printer	Android में रसोई के टिकट ला सिस्टम प्रिंटर ड्राइवर न हे — सेटिंग → प्रिंटर में नेटवर्क पता (host:9100) लगावऽ
+msg_android_print_service_is_only	Android प्रिंट सेवा खाली Android पर हे
+msg_app_template_is_not_offered	ऐप टेम्पलेट अभी न मिल रहल हे
+msg_area_order_saved	जगह के क्रम सहेजल गेल
+msg_at_most_custom_bill_lines	जादे से जादे {n} अप्पन बिल लाइन
+msg_at_most_custom_kot_lines	जादे से जादे {n} अप्पन KOT लाइन
+msg_backup_created	बैकअप बन गेल
+msg_bluetooth_address_must_be_six	Bluetooth पता छह बाइट के होवे के चाही (मिलल {s}) — bt:AA:BB:CC:DD:EE:FF लगावऽ
+msg_bluetooth_printing_is_not_supported	ई सिस्टम पर Bluetooth से छपाई न होवऽ हे
+msg_bluetooth_write_failed_for_pair	{mac} ला Bluetooth से लिखाई न भेल — प्रिंटर के जोड़ऽ, आउर Android "नजदीक के डिवाइस" के इजाजत माँगे तऽ दे दऽ आउर फिन छापऽ
+msg_book_selected_add_opening_items	बही चुनल गेल — नीचे सुरुआती आइटम / उधार जोड़ऽ, फिन “हो गेल — बही खोलऽ”
+msg_booking_not_found	बुकिंग न मिलल
+msg_busy	लगल हे
+msg_cancelled	रद्द भेल
+msg_cannot_change_owner_setup_this	मालिक के सेटअप एह तरह से न बदल सकऽ हे
+msg_category_set_to_add_or	श्रेणी {category} कर देल गेल — आइटम के ओजा रखे ला जोड़ऽ या सहेजऽ
+msg_checking_whatsapp	WhatsApp जाँचल जा रहल हे…
+msg_could_not_read_that_backup	ऊ बैकअप न पढ़ल जा सकल
+msg_could_not_read_that_photo	ऊ फोटो न पढ़ल जा सकल
+msg_could_not_read_the_category	श्रेणी के फोटो न पढ़ल जा सकल: {e}
+msg_could_not_read_the_file	फाइल न पढ़ल जा सकल: {e}
+msg_could_not_read_the_icon	आइकन न पढ़ल जा सकल: {e}
+msg_could_not_read_the_photo	फोटो न पढ़ल जा सकल: {e}
+msg_could_not_read_the_picture	तस्वीर न पढ़ल जा सकल: {e}
+msg_could_not_remove_they_are	{removed_name} के न हटावल जा सकल — ऊ अभियो टीम में हथ
+msg_could_not_start_the_copy	कॉपी सुरू न हो सकल
+msg_count_the_drawer_and_type	दराज गिनऽ आउर नकद लिखऽ
+msg_counted_cash_cannot_be_negative	गिनल नकद माइनस में न हो सकऽ हे
+msg_creating_backup	बैकअप बन रहल हे…
+msg_currency	मुद्रा: {code}
+msg_customer_has_no_phone_number	ग्राहक के फोन नंबर न हे
+msg_customer_has_not_consented_to	ग्राहक WhatsApp संदेस ला राजी न हथ
+msg_days_must_be_a_number	दिन संख्या में होवे के चाही (1–90)
+msg_decode_image	फोटो खोले में दिक्कत: {e}
+msg_deleting_cloud_backup	क्लाउड बैकअप मिटावल जा रहल हे…
+msg_device_gone	डिवाइस गायब हो गेल
+msg_diagnostics_level	जाँच के स्तर: {level}
+msg_diagnostics_not_ready	जाँच अभी तइयार न हे
+msg_downloaded_shelf_is_empty	डाउनलोड वाला खाना खाली हे
+msg_encode_webp	WebP बनावे में दिक्कत: {e}
+msg_enter_seconds_as_a_number	सेकेंड संख्या में लिखऽ (3–60)
+msg_factor_must_be_a_number	गुणक संख्या होवे के चाही > 0
+msg_finish_owner_pin_setup_before	कर्मचारी जोड़े से पहिले मालिक के PIN सेटअप पूरा करऽ
+msg_gateway_address_or_token_is	गेटवे के पता या टोकन खाली हे
+msg_guest_name_required	मेहमान के नाम चाही
+msg_guests_can_t_be_negative	मेहमान माइनस में न हो सकऽ हथ
+msg_guests_must_be_a_whole	मेहमान पूरा संख्या में होवे के चाही
+msg_icon_selected_tap_save_brand	आइकन चुनल गेल — “ब्रांड सहेजऽ” दबावऽ
+msg_importing_the_menu_template_on	दोकान के डिवाइस पर मेनू टेम्पलेट लावल जा रहल हे…
+msg_items_must_be_a_number	आइटम संख्या में होवे के चाही (1–100)
+msg_local_wipe_done_cloud_delete	इहाँ के सफाई हो गेल; क्लाउड से मिटावे ला साइन इन वाला सेसन चाही
+msg_login_saved_for	{who} ला लॉगिन सहेजल गेल
+msg_making_backup_copy	बैकअप कॉपी बन रहल हे…
+msg_menu_photos_ready	मेनू के फोटो तइयार ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json न मिलल
+msg_missing_product	सामान न मिलल
+msg_name_required	नाम चाही
+msg_new_pairing_code_devices_already	नयका जोड़े वाला कोड {code} — पहिले से जुड़ल डिवाइस चलते रहतन
+msg_new_party_form_cleared	नयका पार्टी — फॉर्म खाली कर देल गेल
+msg_no_autostart_folder_on_this	ई सिस्टम पर अपने-से-चालू वाला फोल्डर न हे
+msg_no_books_open	कोई बही खुलल न हे
+msg_no_branch_matches	"{branch}" से मेल खाय वाला कोई शाखा न हे
+msg_no_home_folder_on_this	ई सिस्टम पर होम फोल्डर न हे
+msg_no_local_server_tests_use	इहाँ कोई सर्वर न हे (टेस्ट अप्पन बही लगावऽ हे)
+msg_no_local_server_yet_choose	अभी इहाँ कोई सर्वर न हे — सर्वर मोड चुनऽ
+msg_no_menu_item_named	'{name}' नाम के कोई मेनू आइटम न हे
+msg_no_store_path_to_save	प्रिंटर सहेजे ला कोई जगह के रास्ता न हे
+msg_no_such_uncleared_movement	अइसन कोई बिना-मिलान वाला लेन-देन न हे
+msg_not_a_picker_row	ई चुने वाला पंक्ति न हे
+msg_not_a_unit_row	ई इकाई वाला पंक्ति न हे
+msg_not_allowed	इजाजत न हे
+msg_not_allowed_for_your_role	तोहर भूमिका ला इजाजत न हे
+msg_not_allowed_to_change_whatsapp	WhatsApp सहमति बदले के इजाजत न हे
+msg_not_allowed_to_change_whatsapp_2	WhatsApp सेटिंग बदले के इजाजत न हे
+msg_not_allowed_to_send_whatsapp	WhatsApp से बिल भेजे के इजाजत न हे
+msg_not_allowed_to_test_whatsapp	WhatsApp जाँचे के इजाजत न हे
+msg_not_base64	base64 न हे
+msg_nothing_called_in_stock	स्टॉक में "{item}" नाम के कुछो न हे
+msg_nothing_to_attach	जोड़े ला कुछो न हे
+msg_os_document_needs_a_system	“OS दस्तावेज़” ला सिस्टम प्रिंट कतार चाही — ई सीधा डिवाइस हे। ESC/POS चुनऽ, या नाम वाला कतार लगावऽ।
+msg_only_owner_can_add_branches	खाली मालिक शाखा जोड़ सकऽ हथ
+msg_only_owner_can_change_in	खाली मालिक ऐप के भीतर के ब्रांड बदल सकऽ हथ
+msg_only_owner_can_export_a	खाली मालिक शाखा के दिन निर्यात कर सकऽ हथ
+msg_only_owner_can_import_a	खाली मालिक शाखा के दिन आयात कर सकऽ हथ
+msg_only_owner_can_see_the	खाली मालिक रोल-अप देख सकऽ हथ
+msg_only_owner_can_switch_branch	खाली मालिक शाखा बदल सकऽ हथ
+msg_opening_csv_picker	CSV चुने वाला खुल रहल हे…
+msg_opening_cash_cannot_be_negative	सुरुआती नकद माइनस में न हो सकऽ हे
+msg_opening_cloud_shop	क्लाउड दोकान खुल रहल हे…
+msg_opening_credit_for	{party} ला सुरुआती उधार
+msg_opening_file_picker	फाइल चुने वाला खुल रहल हे…
+msg_opening_icon_picker	आइकन चुने वाला खुल रहल हे…
+msg_opening_image_picker	तस्वीर चुने वाला खुल रहल हे…
+msg_opening_logo_picker	लोगो चुने वाला खुल रहल हे…
+msg_opening_photo_picker	फोटो चुने वाला खुल रहल हे…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	पहिले ई अतिरिक्त काउंटर के दोकान के डिवाइस से जोड़ऽ
+msg_payment_qr_cleared	भुगतान QR हटा देल गेल
+msg_photo_selected	फोटो चुनल गेल: {file}
+msg_pick_a_category_first	पहिले श्रेणी चुनऽ
+msg_pick_a_party_first_parties	पहिले पार्टी चुनऽ (“पार्टी” टैब)
+msg_pick_a_public_template	कोई सार्वजनिक टेम्पलेट चुनऽ
+msg_pick_a_staff_member_to	कॉपी करे ला कोई कर्मचारी चुनऽ — मालिक के न
+msg_pick_a_template	कोई टेम्पलेट चुनऽ
+msg_pick_who_to_edit_first	पहिले चुनऽ कि केकरा बदले के हे — फिन “चुना हुआ हटावऽ”
+msg_picker_cancelled	चुनाई रद्द भेल
+msg_preset	पहिले से तय: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	मात्रा पूरा संख्या में होवे के चाही
+msg_quantity_must_be_more_than	मात्रा सुन्ना से जादे होवे के चाही
+msg_read_image	तस्वीर पढ़े में दिक्कत: {e}
+msg_receipt_copied_file_not_saved	रसीद कॉपी भेल · फाइल न सहेजल गेल ({e})
+msg_reorder_level_must_be_a	फिन से मँगावे वाला स्तर पूरा संख्या में होवे के चाही
+msg_restored_from_the_books_before	{backup} से वापस लावल गेल — ओकरा से पहिले के बही {saved} नाम से सहेजल गेल
+msg_restoring_backup	बैकअप वापस लावल जा रहल हे…
+msg_restoring_from_cloud	क्लाउड से वापस लावल जा रहल हे…
+msg_roll_up_ready	रोल-अप तइयार हे
+msg_select_an_entry_first	पहिले कोई एंट्री चुनऽ
+msg_server_database_missing	सर्वर के डेटाबेस न मिलल
+msg_server_not_found	सर्वर न मिलल
+msg_set_a_upi_id_vpa	सेटिंग → बिल के प्रारूप में UPI ID (VPA) डालऽ
+msg_set_amount_must_be_a	तय रकम संख्या में होवे के चाही
+msg_set_up_owner_first_then	पहिले मालिक सेट करऽ, फिन “टीम” में कर्मचारी जोड़ऽ
+msg_sign_in_required	साइन इन जरूरी हे
+msg_sign_in_to_cloud_to	बैकअप मिटावे ला क्लाउड में साइन इन करऽ
+msg_sign_in_to_cloud_to_2	वापस लावे ला क्लाउड में साइन इन करऽ
+msg_stamp_cleared	मुहर हटा देल गेल
+msg_starting_with_this_computer_is	ई कंप्यूटर से सुरू करे के सुविधा इहाँ न हे
+msg_station_not_found	स्टेशन न मिलल
+msg_storage_error	स्टोरेज में गड़बड़ी: {e}
+msg_that_booking_is_no_longer	ऊ बुकिंग अब खुलल न हे
+msg_this_bill_has_no_customer	ई बिल पर कोई ग्राहक न हे — फोन आउर सहमति वाला पार्टी चुनऽ
+msg_this_install_already_has_a	ई इंस्टॉल में पहिले से दोकान के सर्वर हे — सेटिंग → बैकअप → बैकअप वापस लाऽ लगावऽ।
+msg_type_a_new_pin_a	नयका PIN, नयका पासवर्ड, या दुन्नो लिखऽ
+msg_type_an_area_name_e	जगह के नाम लिखऽ (जइसे AC)
+msg_type_like_buy_2_thali	अइसे लिखऽ: 2 थाली खरीदऽ, 1 छाछ पावऽ
+msg_type_the_branch_name_to	जउन शाखा पर जाय के हे ओकर नाम लिखऽ
+msg_type_the_uncleared_from_the	सूची से बिना-मिलान वाला # लिखऽ
+msg_usb_printer_not_found_plug	USB प्रिंटर {vid}:{pid} न मिलल — एकरा लगावऽ (OTG/host) या host:9100 लगावऽ
+msg_usb_printer_not_found_plug_2	USB प्रिंटर {vid}:{pid} न मिलल — एकरा लगावऽ या host:9100 लगावऽ
+msg_usb_printing_is_not_supported	ई सिस्टम पर USB से छपाई न होवऽ हे
+msg_usb_write_failed_for_usb	usb:{key} ला USB से लिखाई न भेल — OTG से लगावऽ आउर USB के इजाजत दऽ
+msg_usb_has_no_cups_queue	USB {vid}:{pid} के कोई CUPS कतार न हे — सिस्टम सेटिंग → प्रिंटर में प्रिंटर जोड़ऽ, या host:9100 लगावऽ
+msg_unknown_booking_status	बुकिंग के अनजान हालत
+msg_unknown_picker_row	अनजान चुने वाला पंक्ति
+msg_unlock_as_owner_to_change	ब्रांड बदले ला मालिक बनके अनलॉक करऽ
+msg_whatsapp_cloud_is_not_configured	सर्वर पर WhatsApp Cloud सेट न हे
+msg_whatsapp_key_file_is_damaged	WhatsApp चाभी वाला फाइल खराब हे — “कनेक्शन हटावऽ” आउर फिन से जोड़ऽ
+msg_whatsapp_outcome_unknown_after_upload	अपलोड के बाद WhatsApp के नतीजा पता न — फिन कोसिस से पहिले आउटबॉक्स देखऽ ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp के नतीजा पता न — फिन कोसिस से पहिले आउटबॉक्स देखऽ ({m})
+msg_windows_does_not_know_the	Windows "{name}" प्रिंटर के न पहचानऽ हे
+msg_write_webp	WebP लिखे में दिक्कत: {e}
+msg_you_cannot_change_your_own	तूँ अप्पन स्क्रीन या अधिकार न बदल सकऽ हऽ — मालिक से पूछऽ
+msg_a_slip_could_not_be	एगो पर्ची न बन सकल या न भेजल गेल (भीतरी गड़बड़ी) — फिन से छापऽ
+msg_bad_bluetooth_address	गलत Bluetooth पता {mac}
+msg_bad_usb_id	गलत USB id
+msg_bad_usb_id_use_usb	गलत USB id {raw} — usb:VID:PID लगावऽ
+msg_cannot_open_bluetooth_socket_is	Bluetooth सॉकेट न खुल सकल — का BlueZ लगल हे आउर Bluetooth चालू हे?
+msg_cannot_open_usb_printer_windows	USB प्रिंटर {vid}:{pid} न खुल सकल (Windows error {code})
+msg_cannot_open_for_windows_error	{what} ला {port} न खुल सकल (Windows error {code}) — का ई चालू हे आउर पहुँच में हे?
+msg_cannot_open	{port} न खुल सकल: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth प्रिंटर {mac} तक न पहुँचल जा सकल ({err}) — पहिले सिस्टम सेटिंग में एकरा जोड़ऽ
+msg_content_targets_exist_on_android	content:// वाला ठिकाना खाली Android पर होवऽ हे
+msg_content_write_failed	content:// पर लिखाई न भेल
+msg_decrypt_failed_reconnect_whatsapp_credential	खोले में गड़बड़ी — WhatsApp के लॉगिन जानकारी फिन से जोड़ऽ
+msg_encrypt_failed	ताला लगावे में गड़बड़ी
+msg_full_patch_missing_books	पूरा पैच में बही न हे
+msg_held_job_could_not_be	रोकल काम {job} न मिटल (Windows error {code}); पढ़ल: {read}
+msg_last_session_mode_must_be	पिछला सेसन के मोड server या client होवे के चाही
+msg_lp_did_not_start	lp सुरू न भेल ({e})
+msg_lpstat_did_not_start	lpstat सुरू न भेल ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key न हे
+msg_no_bluetooth_com_port_for	{mac} ला कोई Bluetooth COM पोर्ट न हे — प्रिंटर जोड़ऽ आउर सीरियल पोर्ट चालू करऽ
+msg_no_bluetooth_serial_device_for	{mac} ला कोई Bluetooth सीरियल डिवाइस न हे — सिस्टम सेटिंग में प्रिंटर जोड़ऽ
+msg_no_printing_system_cups_add	कोई छपाई सिस्टम (CUPS) न हे — सेटिंग → प्रिंटर में रसोई के प्रिंटर host:9100 के रूप में जोड़ऽ
+msg_pick_a_real_printer	कोई असली प्रिंटर चुनऽ
+msg_pick_the_kitchen_printer_by	रसोई के प्रिंटर नाम से चुनऽ, या सेटिंग → प्रिंटर में नेटवर्क पता (host:9100) लगावऽ
+msg_print_worker_failed_to_start	छपाई वाला काम सुरू न भेल ({e})
+msg_print_worker_stopped_restart_the	छपाई वाला काम रुक गेल — ऐप फिन से चालू करऽ, फिन कोसिस करऽ
+msg_printing_is_not_supported_on	ई सिस्टम पर छपाई न होवऽ हे
+msg_secret_blob_too_short	गुप्त blob बहुत छोट हे
+msg_the_driver_of_did_not	"{name}" के ड्राइवर अप्पन सेटिंग न देलक
+msg_the_driver_of_did_not_2	"{name}" के ड्राइवर न खुलल
+msg_the_driver_of_does_not	"{name}" के ड्राइवर न बतावऽ हे कि कउन कागज पर सेट हे
+msg_the_driver_of_does_not_2	{queue} के ड्राइवर न बतावऽ हे कि कउन कागज पर सेट हे
+msg_the_driver_of_lists_no	{queue} के ड्राइवर कोई कागज के साइज न बतावऽ हे
+msg_the_job_could_not_be	काम न रोकल जा सकल (Windows error {code})
+msg_the_job_s_size_could	काम के साइज न पढ़ल जा सकल (Windows error {code})
+msg_the_paper_is_chosen_in	कागज सिस्टम के छपाई वाला खिड़की में चुनल जा हे
+msg_the_paper_sizes_of_could	{queue} के कागज के साइज न पढ़ल जा सकल ({e})
+msg_the_slip_could_not_be	पर्ची न बन सकल
+msg_the_spooled_job_could_not	कतार वाला काम न पढ़ल जा सकल (Windows error {code}); साइज {size}
+msg_thermal_bytes_need_network_bluetooth	थर्मल बाइट ला नेटवर्क, Bluetooth, USB, या नाम वाला कतार चाही — Android छपाई “OS दस्तावेज़” ला हे
+msg_this_computer_has_no_default	ई कंप्यूटर पर कोई डिफ़ॉल्ट प्रिंटर न हे
+msg_this_computer_has_no_printing	ई कंप्यूटर पर कोई छपाई सिस्टम (CUPS) न हे — ओकर जगह पर्ची खोल देल गेल
+msg_ws_closed	ws बंद हो गेल
+msg_ws_handshake_closed	ws हैंडशेक बंद हो गेल
+msg_ws_handshake_too_large	ws हैंडशेक बहुत बड़गर हे
+msg_ws_send_failed	ws भेजाई न भेल
+msg_ws_silent	ws चुप हे
+msg_ws_upgrade_refused	ws अपग्रेड मना भेल: {why}
+msg_is_not_a_printer_address	{addr} प्रिंटर के पता न हे
+msg_for_kitchen_tickets_prefer_a	{detail} — रसोई के टिकट ला सेटिंग → प्रिंटर में नेटवर्क पता (host:9100) बेहतर हे
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} ला CUPS raw कतार चाही या host:9100 लगावऽ
+msg_set_your_price_then_add	{name} — अप्पन दाम रखऽ, फिन “आइटम जोड़ऽ”
+msg_did_not_take_the_whole	{what} पूरा टिकट न लेलक
+msg_empty_file	खाली फाइल
+msg_unknown_guest_list	अनजान मेहमान सूची '{other}'
+msg_party_not_found	पार्टी न मिलल
+msg_unknown_menu_template	अनजान मेनू टेम्पलेट '{template_id}'
+msg_csv_must_be_utf_8	CSV UTF-8 पाठ होवे के चाही
+msg_unknown_bank_movement	अनजान बैंक लेनदेन
+msg_branch_not_found	शाखा न मिलल
+msg_only_owner_or_admin_can	इतिहास खाली मालिक भा एडमिन मेटा सकऽ हथ
+msg_that_item_is_no_longer	ई आइटम अब «आइटम» में न हे
+msg_private_code_must_be_digits	निजी कोड {PRIVATE_CODE_LEN} अंक के होवे के चाही
+msg_private_code_must_be_digits_2	निजी कोड में खाली अंक होवे के चाही
+msg_unsupported_catalogue_index_schema_want	असमर्थित कैटलॉग इंडेक्स स्कीमा {n} (चाही {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	असमर्थित कैटलॉग मैनिफेस्ट स्कीमा {n} (चाही {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	कैटलॉग मैनिफेस्ट में id न हे
+msg_catalogue_manifest_missing_title	कैटलॉग मैनिफेस्ट में शीर्षक न हे
+msg_template_id_required	टेम्पलेट id चाही
+msg_unsafe_catalogue_path	असुरक्षित कैटलॉग पथ '{rel}'
+msg_download_state	डाउनलोड हालत: {e}
+msg_checksum_mismatch	चेकसम न मिलल: {rel}
+msg_unsupported_items_index_schema_want	असमर्थित आइटम इंडेक्स स्कीमा {n} (चाही {SCHEMA_V1})
+msg_shelf_packs_are_public_only	शेल्फ पैक खाली सार्वजनिक होवऽ हई
+msg_stub_template	शुरुआती टेम्पलेट: {e}
+msg_catalogue_manifest_missing_template	कैटलॉग मैनिफेस्ट में टेम्पलेट न हे
+msg_template_checksum_mismatch	टेम्पलेट चेकसम न मिलल
+msg_no_template_json_in	{path} में template.json न हे
+msg_currency_scale_overflow	मुद्रा स्केल ओवरफ्लो
+msg_amount_overflow	रकम ओवरफ्लो
+msg_money_overflow	पइसा ओवरफ्लो
+msg_bad_modifier_price_for	'{name}' ला गलत मोडिफायर दाम
+msg_modifier_price_cannot_be_negative	मोडिफायर दाम ऋणात्मक न हो सकऽ हे
+msg_option_group_needs_a_name	विकल्प समूह के नाम चाही (जइसे Size*: Small=199 भा Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}' में + के बाद गलत अधिकतम — Toppings+3: लिखऽ
+msg_add_on_max_is_at	ऐड-ऑन के अधिकतम 20 तक हे
+msg_bad_schedule_price_in	'{part}' में गलत समय-सारणी दाम
+msg_schedule_price_cannot_be_negative	समय-सारणी दाम ऋणात्मक न हो सकऽ हे
+msg_schedule_window_needs_a_time	समय-सारणी खिड़की के समय-सीमा चाही
+msg_schedule_needs_hh_mm_hh	'{part}' में समय-सारणी के HH:MM-HH:MM चाही
+msg_time_range_needs_hh_mm	समय-सीमा के HH:MM-HH:MM चाही, मिलल '{s}'
+msg_bad_time_want_hh_mm	गलत समय '{s}' (चाही HH:MM)
+msg_bad_day	गलत दिन '{a}'
+msg_not_a_branch_snapshot	शाखा स्नैपशॉट न हे: {e}
+msg_not_a_plain_http_s	सादा http(s) पता न हे
+msg_a_development_build_talks_only	डेवलपमेंट बिल्ड खाली ई मशीन भा LAN से बात करऽ हे, {host} से न
+msg_a_release_build_talks_to	रिलीज बिल्ड प्रोडक्शन से खाली https पर बात करऽ हे
+msg_a_release_build_never_talks	रिलीज बिल्ड कभियो लोकल भा LAN पता ({host}) से बात न करऽ हे
+msg_type_a_range_like_d1	D1-D20 जइसन सीमा लिखऽ
+msg_quantity_required	मात्रा चाही
+msg_quantity_must_be_a_number	मात्रा संख्या होवे के चाही
+msg_amount_required	रकम चाही
+msg_invalid_amount	गलत रकम
+msg_too_many_decimal_places	दशमलव के बाद बहुत अंक
+msg_invalid_percent	गलत प्रतिशत
+msg_percent_must_be_between_0	प्रतिशत 0 से 100 के बीच होवे के चाही
+msg_this_template_is_for_not	ई टेम्पलेट {app} ला हे, Khaynjo ला न
+msg_this_template_needs_a_newer	ई टेम्पलेट के नया Khaynjo चाही — पहिले ऐप अपडेट करऽ
+msg_windows_did_not_allow_it	Windows एकर अनुमति न देलक (एडमिन प्रॉम्प्ट मना हो गेल)
+msg_the_firewall_rule_was_not	फायरवॉल नियम न जुड़ल — जे ई PC के एडमिन खाता चलावऽ हथ उनका से पूछऽ
+msg_no_admin_prompt_on_this	ई कंप्यूटर पर एडमिन प्रॉम्प्ट न हे (pkexec: {e}) — एकर फायरवॉल में TCP {DEFAULT_PORT} आउ UDP {DISCOVERY_PORT} खोलऽ
+msg_the_firewall_still_blocks_tcp	फायरवॉल अबहियो TCP {DEFAULT_PORT} रोकले हे — फायरवॉल सेटिंग में एकरा खोलऽ
+msg_could_not_free_port_for	ई दोकान ला पोर्ट {DEFAULT_PORT} खाली न हो सकल — ऐप फिन से चालू करऽ
+msg_shop_lan_is_starting_tap	दोकान LAN चालू हो रहल हे — फिन «अतिरिक्त टिल के अनुमति देऽ» दबावऽ
+msg_port_is_busy_close_the	पोर्ट {DEFAULT_PORT} व्यस्त हे — ई कंप्यूटर पर दोसर दोकान ऐप बंद करऽ, फिन «अतिरिक्त टिल के अनुमति देऽ» ({e})
+msg_every_sent_dish_is_skipped	सभी भेजे व्यंजन छोड़ेऽ हथ — छापने वाले पर «छाप में» दबावऽ
+msg_missing_kot_id_send_a	KOT id न हे — पहिले KOT भेजऽ, फिन छापऽ
+msg_kot_has_no_dishes_to	KOT {kot_no} में छापे ला कोई व्यंजन न हे
+msg_not_allowed_to_reprint_kitchen	रसोई ला फिन से छापे के अनुमति न हे: {name}
+msg_no_cancelled_dishes_on_this	ई ऑर्डर पर कोई रद्द नइखे
+msg_not_allowed_to_print_kitchen	रसोई ला छापे के अनुमति न हे: {name}
+msg_connection_closed_before_the_request	अनुरोध पूरा होवे से पहिले कनेक्शन बंद हो गेल
+msg_customer_not_found_pick_an	ग्राहक न मिलल — पहिले से बनल पार्टी चुनऽ
+msg_customer_required	ग्राहक चाही
+msg_bad_pay_method	गलत भुगतान तरीका
+msg_table_not_found_2	टेबुल न मिलल
+msg_needs_a_customer	{what} ला ग्राहक चाही
+msg_multi_tender_sale_must_use	कइगो तरीका से भुगतान वाला बिक्री में भुगतान तरीका split होवे के चाही
+msg_amount_does_not_fit_in	रकम {value} 64-बिट पूर्णांक में न अँटऽ हे (ओवरफ्लो)
+msg_expected_a_whole_number_got	पूरा संख्या चाही हल, मिलल {value}
+msg_could_not_build_bill_image	बिल के चित्र न बन सकल
+msg_these_books_were_written_by	ई बही नया Khaynjo (स्कीमा {from}) से लिखल गेल हे। एकरा खोले ला ऊ संस्करण इंस्टॉल करऽ — ई बिल्ड खाली स्कीमा {SCHEMA_VERSION} आउ पुरान खोलऽ हे। तोहर फाइल न बदलल गेल।
+msg_could_not_check_the_books	बही जाँच न हो सकल: {e}
+msg_these_books_are_damaged_restore	ई बही खराब हे ({check})। सेटिंग → बैकअप से बैकअप वापस लावऽ (भा कोई बढ़िया .sqlite3 बैकअप फोल्डर में कॉपी करऽ)। फाइल अपग्रेड न भेल।
+msg_owner_pin_is_already_set	मालिक के PIN पहिले से सेट हे
+msg_pin_must_be_4_12	PIN 4–12 अंक के होवे के चाही
+msg_owner_account_missing	मालिक के खाता न हे
+msg_no_pin_reset_is_pending	कोई PIN रीसेट बाकी न हे
+msg_choose_a_pin_other_than	0000 छोड़ के कोई दोसर PIN चुनऽ
+msg_pairing_code_missing	पेयरिंग कोड न हे
+msg_server_address_required	सर्वर पता चाही
+msg_server_id_missing	सर्वर id न हे
+msg_opening_credit_is_only_during	शुरुआती उधार खाली सेटअप के बेरा
+msg_only_the_owner_can_seed	शुरुआती उधार खाली मालिक भर सकऽ हथ
+msg_opening_balance_must_be_0	शुरुआती बकाया > 0 होवे के चाही
+msg_table_name_required	टेबुल के नाम चाही
+msg_a_table_named_already_exists	{name} नाम के टेबुल पहिले से हे
+msg_this_table_has_an_open	ई टेबुल पर खुलल ऑर्डर हे — पहिले बिल बनावऽ, हटावऽ भा खाली करऽ
+msg_product_not_found	उत्पाद न मिलल
+msg_no_printer_for_that_place	ऊ जगह ला कोई प्रिंटर न हे — दोकान के डिवाइस पर एगो लगावऽ
+msg_kitchen_no_station_does_not	रसोई (बिना स्टेशन) न छापऽ हे
+msg_enter_at_least_one_payment	कम से कम एगो भुगतान रकम लिखऽ
+msg_do_not_nest_mixed_pay	मिलल-जुलल भुगतान के भीतर मिलल-जुलल भुगतान मत रखऽ
+msg_use_cash_upi_card_and	«नकद», «UPI», «कार्ड» आउ/भा «उधार» इस्तेमाल करऽ
+msg_each_tender_can_appear_only	हर भुगतान तरीका खाली एक बेर आ सकऽ हे
+msg_pick_a_customer_for_the	«उधार» हिस्सा ला ग्राहक चुनऽ
+msg_payment_parts_must_equal_bill	भुगतान के हिस्सा ({sum}) बिल ({charged}) के बराबर होवे के चाही
+msg_a_0_bill_needs_one	₹0 के बिल के ₹0 पर एगो भुगतान तरीका चाही
+msg_each_payment_amount_must_be	हर भुगतान रकम > 0 होवे के चाही
+msg_expense_must_be_0	खरचा > 0 होवे के चाही
+msg_not_allowed_to_log_expenses	खरचा दर्ज करे के अनुमति न हे
+msg_say_how_the_expense_was	बतावऽ कि खरचा कइसे चुकावल गेल
+msg_payment_parts_must_equal_the	भुगतान के हिस्सा ({sum}) खरचा ({amount_paise}) के बराबर होवे के चाही
+msg_each_part_must_be_0	हर हिस्सा > 0 होवे के चाही, नकद, बैंक, UPI/rail भा कार्ड से चुकावल
+msg_amount_must_be_0	रकम > 0 होवे के चाही
+msg_not_allowed_to_post_bank	बैंक लेनदेन दर्ज करे के अनुमति न हे
+msg_bank_movement_not_found	बैंक लेनदेन न मिलल
+msg_unknown_language	अनजान भाषा
+msg_unknown_country_code	अनजान देश कोड "{code}"
+msg_tax_rate_name_required	कर दर के नाम चाही
+msg_tax_rate_must_be_between	कर दर 0% से 100% के बीच होवे के चाही
+msg_tax_rate_not_found	कर दर न मिलल
+msg_no_tax_rate_named_type	"{typed}" नाम के कोई कर दर न हे — नाम भा प्रतिशत लिखऽ
+msg_tax_must_be_between_0	कर % 0 से 100 के बीच होवे के चाही
+msg_only_the_owner_can_change	अतिरिक्त टिल खाली मालिक बदल सकऽ हथ
+msg_only_the_owner_can_change_2	शून्य-मूल्य बिक्री खाली मालिक बदल सकऽ हथ
+msg_period_must_be_1_90	अवधि 1–90 दिन के होवे के चाही
+msg_show_between_1_and_100	1 से 100 आइटम के बीच देखावऽ
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png भा webp इस्तेमाल करऽ (WebP रूप में सहेजल जा हे)
+msg_business_name_required	धंधा के नाम चाही
+msg_active_branch_missing	चालू शाखा न हे
+msg_branch_name_required	शाखा के नाम चाही
+msg_branch_name_already_used	शाखा के नाम पहिले से इस्तेमाल में हे
+msg_category_not_found	श्रेणी न मिलल
+msg_category_name_required	श्रेणी के नाम चाही
+msg_station_name_required	स्टेशन के नाम चाही
+msg_a_kitchen_station_named_already	{name} नाम के रसोई स्टेशन पहिले से हे
+msg_station_required	स्टेशन चाही
+msg_stock_change_must_not_be	स्टॉक बदलाव शून्य न होवे के चाही
+msg_not_enough_stock_for_on	{item} के स्टॉक काफी न हे: हाथ में {on_hand}
+msg_purchase_needs_at_least_one	खरीद में कम से कम एगो आइटम चाही
+msg_on_account_purchase_needs_a	उधार खरीद ला सप्लायर पार्टी चाही
+msg_supplier_party_not_found	सप्लायर पार्टी न मिलल
+msg_purchase_quantity_must_be_0	खरीद मात्रा > 0 होवे के चाही
+msg_unit_cost_cannot_be_negative	प्रति इकाई लागत ऋणात्मक न हो सकऽ हे
+msg_product_not_found_2	उत्पाद न मिलल: {product_id}
+msg_type_delete_cloud_to_wipe	क्लाउड बैकअप भी मेटावे ला DELETE CLOUD लिखऽ
+msg_snapshot_has_no_branch_id	स्नैपशॉट में शाखा id न हे
+msg_that_snapshot_is_from_this	ई स्नैपशॉट ई डिवाइस के अपने शाखा के हे
+msg_type_the_variants_e_g	किसिम लिखऽ, जइसे Half=120, Full=200
+msg_note_text_required	नोट के पाठ चाही
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png भा webp इस्तेमाल करऽ
+msg_use_pdf_or_txt	pdf भा txt इस्तेमाल करऽ
+msg_unknown_attachment_entity	अनजान अटैचमेंट चीज
+msg_no_file_on_this_attachment	ई अटैचमेंट में कोई फाइल न हे
+msg_credit_limit_exceeded_outstanding_limit	उधार सीमा पार: बकाया {owed} / सीमा {limit} (पइसा)
+msg_not_enough_stock_for_on_2	{item} के स्टॉक काफी न हे: हाथ में {on_hand}, बिल पर {qty}
+msg_voucher_balance_changed_clear_redeem	वाउचर बकाया बदल गेल — रिडीम हटावऽ आउ फिन कोसिस करऽ
+msg_split_parts_must_equal_bill	बाँटल हिस्सा ({sum}) बिल ({total_paise}) के बराबर होवे के चाही
+msg_amend_reason_required	सुधार के कारण चाही
+msg_only_completed_sales_can_be	खाली पूरा भेल बिक्री सुधारल जा सकऽ हे
+msg_sale_not_found_or_not	बिक्री न मिलल भा सुधारल न जा सकऽ हे
+msg_not_allowed_to_void	रद्द करे के अनुमति न हे
+msg_void_reason_required	रद्द करे के कारण चाही
+msg_sale_not_found_or_already	बिक्री न मिलल भा पहिले से रद्द हे
+msg_not_allowed_to_undo	पलटे के अनुमति न हे
+msg_sale_already_voided	बिक्री पहिले से रद्द हे
+msg_too_late_to_undo_void	पलटे में बहुत देर हो गेल — एकरा बदले «रोज़ बही» से बिक्री रद्द करऽ
+msg_only_the_seller_can_undo	ई बिक्री खाली बेचे वाला पलट सकऽ हथ
+msg_not_allowed_to_refund	रिफंड करे के अनुमति न हे
+msg_refund_reason_required	रिफंड के कारण चाही
+msg_sale_not_found_or_not_2	बिक्री न मिलल भा रिफंड न हो सकऽ हे
+msg_only_the_owner_can_forget	जुड़ल डिवाइस खाली मालिक भुला सकऽ हथ
+msg_only_the_owner_can_change_3	पेयरिंग कोड खाली मालिक बदल सकऽ हथ
+msg_the_two_pins_do_not	दुनो PIN न मिलऽ हे
+msg_emergency_pin_must_be_4	आपातकालीन PIN 4–12 अंक के होवे के चाही
+msg_choose_a_pin_that_is	अइसन PIN चुनऽ जे केकरो अनलॉक PIN न होवे (तोहर भी न)
+msg_choose_a_pin_that_is_2	अइसन PIN चुनऽ जे केकरो लॉगिन पासवर्ड न होवे
+msg_emergency_server_login_needs_a	आपातकालीन सर्वर लॉगिन ला यूजरनेम भा ईमेल चाही
+msg_the_two_passwords_do_not	दुनो पासवर्ड न मिलऽ हे
+msg_emergency_server_password_must_be	आपातकालीन सर्वर पासवर्ड कम से कम 6 अक्षर के होवे के चाही
+msg_choose_a_password_that_is	अइसन पासवर्ड चुनऽ जे केकरो लॉगिन पासवर्ड न होवे
+msg_choose_a_password_that_is_2	अइसन पासवर्ड चुनऽ जे केकरो अनलॉक PIN न होवे
+msg_choose_a_username_that_is	अइसन यूजरनेम चुनऽ जे कोई कर्मचारी के लॉगिन न होवे
+msg_choose_a_username_that_is_2	अइसन यूजरनेम चुनऽ जे तोहर साधारण क्लाउड ईमेल न होवे
+msg_pick_staff_not_owner_for	ई अनलॉक तरीका ला «कर्मचारी» चुनऽ, «मालिक» न
+msg_owner_admin_or_manager_pin	एकरा मंजूर करे ला मालिक, एडमिन भा मैनेजर के PIN चाही
+msg_that_pin_is_not_an	ई PIN मालिक, एडमिन भा मैनेजर के PIN न हे
+msg_could_not_allocate_a_free	कोई खाली यूजरनेम न मिल सकल
+msg_staff_name_required	कर्मचारी के नाम चाही
+msg_username_required	यूजरनेम चाही
+msg_username_is_already_used_pick	यूजरनेम "{login_id}" पहिले से इस्तेमाल में हे — दोसर चुनऽ
+msg_not_allowed_to_manage_team	टीम सँभाले के अनुमति न हे
+msg_cannot_create_or_assign_owner	ई तरह से मालिक न बनावल भा देल जा सकऽ हे
+msg_cannot_give_a_job_above	अपना से ऊपर के पद न दे सकऽ ह
+msg_cannot_grant_screens_you_do	जे स्क्रीन तोहरा पास न हे ऊ न दे सकऽ ह
+msg_cannot_grant_rights_you_do	जे अधिकार तोहरा पास न हे ऊ न दे सकऽ ह
+msg_cannot_change_owner_this_way	ई तरह से मालिक न बदलल जा सकऽ हे
+msg_only_the_owner_can_change_4	तोहरा से ऊपर के पद वाला के खाली मालिक बदल सकऽ हथ
+msg_staff_not_found	कर्मचारी न मिललन
+msg_cannot_change_owner_permissions_this	ई तरह से मालिक के अनुमति न बदलल जा सकऽ हे
+msg_staff_not_found_or_is	कर्मचारी न मिललन भा ऊ मालिक हथ
+msg_cannot_change_owner_login_this	ई तरह से मालिक के लॉगिन न बदलल जा सकऽ हे
+msg_password_must_be_at_least	पासवर्ड कम से कम 4 अक्षर के होवे के चाही
+msg_only_the_user_can_change	अपन पासवर्ड खाली उपयोगकर्ता खुद बदल सकऽ हथ
+msg_only_you_can_change_your	अपन PIN खाली तूँ बदल सकऽ ह
+msg_only_they_can_change_their	अपन PIN खाली ऊ खुद बदल सकऽ हथ
+msg_cannot_deactivate_yourself	अपने के बंद न कर सकऽ ह
+msg_table_is_already_in_use	टेबुल पहिले से इस्तेमाल में हे
+msg_table_is_not_running	टेबुल चालू न हे
+msg_this_table_has_an_open_2	ई टेबुल पर खुलल बिल हे — पहिले भुगतान दर्ज करऽ, तब ई खाली होतई
+msg_not_allowed_for_kitchen	रसोई ला अनुमति न हे
+msg_ticket_already_finished	टिकट पहिले से पूरा हो गेल
+msg_only_a_finished_ticket_can	खाली पूरा भेल टिकट वापस बोलावल जा सकऽ हे
+msg_that_ticket_is_too_old	ई टिकट वापस बोलावे ला बहुत पुरान हे
+msg_cannot_recall_this_ticket	ई टिकट वापस न बोलावल जा सकऽ हे
+msg_scheme_name_required	योजना के नाम चाही
+msg_party_name_required	पार्टी के नाम चाही
+msg_has_a_debtor_advance_balance	{name} पर देनदार/अग्रिम बकाया हे — मेटावे से पहिले चुकता करऽ भा बट्टा खाता में डालऽ
+msg_has_a_creditor_ap_balance	{name} के लेनदार (देय) बकाया हे — मेटावे से पहिले भुगतान करऽ भा बट्टा खाता में डालऽ
+msg_not_allowed_to_collect_credit	उधार वसूले के अनुमति न हे
+msg_use_cash_upi_rail_or	«नकद», «UPI»/rail भा «कार्ड» इस्तेमाल करऽ
+msg_only_owner_manager_can_write	उधार खाली मालिक/मैनेजर बट्टा खाता में डाल सकऽ हथ
+msg_nothing_to_write_off_balance	बट्टा खाता में डाले ला कुछ न हे — बकाया पहिले से साफ हे
+msg_write_off_needs_a_reason	बट्टा खाता ला कारण चाही
+msg_nothing_payable_for_this_party	ई पार्टी के कोई देय न हे
+msg_only_owner_manager_can_write_2	देय खाली मालिक/मैनेजर बट्टा खाता में डाल सकऽ हथ
+msg_nothing_to_write_off	बट्टा खाता में डाले ला कुछ न हे
+msg_only_the_owner_can_change_5	पिकर में कउन इकाई देखाई देवे, ई खाली मालिक बदल सकऽ हथ
+msg_unknown_unit	अनजान इकाई '{code}'
+msg_unit_code_and_name_required	इकाई कोड आउ नाम चाही
+msg_is_a_currency_not_a	'{code}' मुद्रा हे, माप के इकाई न — पइसा कभियो वजन भा लंबाई नियन न बदलल जा हे
+msg_need_two_different_unit_codes	दू अलग-अलग इकाई कोड चाही
+msg_conversion_factor_must_be_0	बदलाव गुणांक > 0 होवे के चाही
+msg_unit_does_not_exist_add	इकाई '{code}' न हे — पहिले इकाई जोड़ऽ
+msg_is_a_standard_unit_its	'{from_code}' मानक इकाई हे — एकर बदलाव तय आउ अपने-आप हे। एकरा बदले दोसर इकाई परिभाषित करऽ (जइसे 1 बोरा = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) के {to_code} ({b}) से न जोड़ल जा सकऽ हे — माप के अलग किसिम
+msg_that_would_make_a_loop	एकरा से लूप बन जात — '{to_code}' पहिले से '{from_code}' तरफ लौटऽ हे
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) के {to_code} ({to_family}) में न बदलल जा सकऽ हे — माप के अलग किसिम
+msg_converted_quantity_is_too_large	बदलल मात्रा बहुत बड़ा हे
+msg_could_not_write_the_backup	{path} में बैकअप न लिखा सकल: {e}
+msg_could_not_copy_the_backup	{path} में बैकअप कॉपी न हो सकल: {e}
+msg_no_backup_at	{path} पर कोई बैकअप न हे
+msg_could_not_restore_the_books	वापस न ला सकल — बही व्यस्त हल; फिन कोसिस करऽ
+msg_not_enough_stock_for_on_3	{name} के स्टॉक काफी न हे: हाथ में {on_hand}, सुधार ला चाही {qty}
+msg_is_damaged_pick_another_backup	{file} खराब हे ({check}) — दोसर बैकअप चुनऽ
+msg_is_another_app_s_backup	{file} कोई दोसर ऐप के बैकअप हे, ई बही के न
+msg_was_made_by_a_newer	{file} नया Khaynjo (स्कीमा {n}) से बनल हे; ई बिल्ड स्कीमा {SCHEMA_VERSION} तक खोलऽ हे
+msg_bad_counter_draft	गलत काउंटर ड्राफ्ट: {e}
+msg_no_open_counter_draft_with	ऊ id के कोई खुलल काउंटर ड्राफ्ट न हे
+msg_nothing_to_park_add_items	रखे ला कुछ न हे — कार्ट में आइटम जोड़ऽ
+msg_that_counter_draft_is_no	ई काउंटर ड्राफ्ट अब खुलल न हे
+msg_waitlist_entry_not_found_or	इंतजार सूची के प्रविष्टि न मिलल भा पहिले से बइठावल गेल
+msg_waitlist_entry_not_found	इंतजार सूची के प्रविष्टि न मिलल
+msg_only_unsent_lines_can_change	खाली न भेजल लाइन के रसोई बदलल जा सकऽ हे
+msg_no_open_order_on_that	ऊ टेबुल पर कोई खुलल ऑर्डर न हे
+msg_no_open_bill	कोई खुलल बिल न हे
+msg_need_at_least_as_many	बराबर बाँटे ला कम से कम ओतना आइटम चाही जेतना मेहमान
+msg_assign_seat_numbers_on_at	पहिले कम से कम दू समूह आइटम पर सीट नंबर देऽ
+msg_no_items_in_that_category	ऊ श्रेणी में कोई आइटम न हे
+msg_price_cannot_be_negative	दाम ऋणात्मक न हो सकऽ हे
+msg_give_a_percent_or_a	प्रतिशत भा तय रकम देऽ
+msg_top_up_must_be_positive	टॉप-अप धनात्मक होवे के चाही
+msg_spend_must_be_positive	खरचा धनात्मक होवे के चाही
+msg_wallet_has_only	वॉलेट में खाली {amount} हे
+msg_voucher_code_required	वाउचर कोड चाही
+msg_voucher_amount_must_be_positive	वाउचर रकम धनात्मक होवे के चाही
+msg_voucher_not_found	वाउचर न मिलल
+msg_wrong_pin	गलत PIN
+msg_is_already_clocked_in	{name} पहिले से हाजिरी लगा चुकलन हे
+msg_is_not_clocked_in	{name} हाजिरी न लगइलन हे
+msg_add_at_least_one_line	कम से कम एगो लाइन जोड़ऽ
+msg_purchase_order_not_found	खरीद ऑर्डर न मिलल
+msg_po_already_received_or_cancelled	खरीद ऑर्डर पहिले से मिल गेल भा रद्द हे
+msg_unknown_product	अनजान उत्पाद {pid}
+msg_no_lines_to_transfer	भेजे ला कोई लाइन न हे
+msg_bad_transfer_file	गलत ट्रांसफर फाइल: {e}
+msg_bad_aggregator_file	गलत एग्रीगेटर फाइल: {e}
+msg_at_most_dishes_at_a	एक बेर में अधिकतम {GUEST_ORDER_MAX_ITEMS} व्यंजन
+msg_no_owner_on_books	बही में कोई मालिक न हे
+msg_that_dish_is_not_on	ई व्यंजन मेहमान मेनू में न हे — कुछ न जोड़ल गेल
+msg_type_a_message_first	पहिले संदेश लिखऽ
+msg_channel_must_be_sms_or	चैनल sms भा whatsapp होवे के चाही
+msg_is_not_a_quantity	"{value}" मात्रा न हे
+msg_must_be_more_than_0	"{value}" 0 से बेसी होवे के चाही
+msg_write_as_item_quantity_e	"{part}" के आइटम=मात्रा रूप में लिखऽ, जइसे चाउर=0.2
+msg_reorder_level_can_t_be	फिन से ऑर्डर स्तर ऋणात्मक न हो सकऽ हे
+msg_missing_kot_id	KOT id न हे
+msg_unknown_kot	अनजान KOT: {id}
+msg_use_numbers_like_1_to	1 से 20 जइसन संख्या इस्तेमाल करऽ
+msg_add_at_most_200_tables	एक बेर में अधिकतम 200 टेबुल जोड़ऽ
+msg_stock_move_missing_id	stock.move में id न हे
+msg_stock_ran_out_while_charging	{product_id} के दाम लेते बेरा स्टॉक खतम हो गेल
+msg_read	पढ़ऽ {path}: {e}
+msg_write	लिखऽ {path}: {e}
+msg_only_the_owner_can_export	दोकान के टेम्पलेट रूप में खाली मालिक निर्यात कर सकऽ हथ
+msg_is_not_empty	{path} खाली न हे
+msg_scheme_names_an_item_that	योजना {scheme} में अइसन आइटम हे जे अब मेनू में न हे
+msg_no_usable_template_json_in	{path} में काम लायक template.json न हे: {e}
+msg_tax_rate_must_be_between_2	कर दर {name}: 0% से 100% के बीच होवे के चाही
+msg_recipe_names_not_in_this	{dish}: रेसिपी में {item} हे — ई टेम्पलेट में न हे
+msg_scheme_no_item_named	योजना {scheme}: {name} नाम के कोई आइटम न हे
+msg_shop_logo	दोकान के लोगो: {e}
+msg_unknown_staff_role	अनजान कर्मचारी भूमिका '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json में अनजान kot_slip '{other}'
+msg_write_thumb	थंबनेल लिखऽ: {e}
+msg_type_the_amount_first	पहिले रकम लिखऽ
+msg_only_one_way_can_be	खाली एगो तरीका खाली छोड़ल जा सकऽ हे (ऊ बाकी ले हे)
+msg_each_way_needs_an_amount	हर तरीका में शून्य से बेसी रकम चाही
+msg_the_other_ways_already_cover	दोसर तरीका पहिले से रकम पूरा करऽ हे — खाली वाला हटावऽ
+msg_the_ways_add_up_to	तरीका के जोड़ {:.2} होवऽ हे, {:.2} न
 msg_no_table_named	"{name}" नाम के कोई टेबल न हे
 msg_cancelled_no_slip	{item} रद्द — “रसोई” स्क्रीन पर देखाई देतइ; KOT ऑटो-प्रिंट बंद हे, एहि से रद्द पर्ची न छपतइ
 msg_cancelled_slip	{item} रद्द — रसोई के रद्द पर्ची मिलतइ
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	ऑर्डर अब «बिल» पर हे; फ�
 msg_no_bill_printer	बिल न छपल — बिल के कोई प्रिंटर नइखे। सेटिंग → बिल आउर KOT प्रारूप → बिल → बिल के प्रिंटर
 dc_bills	{n} बिल
 dc_one_bill	1 बिल
+rp_today_by_close	आज (दिन बंद तक)
+rp_today_by_midnight	आज (आधी रात तक)
+rp_outstanding_pack	बकाया / डेबिट–क्रेडिट
+rp_debit_credit	डेबिट / क्रेडिट (पार्टी खाता)
+rp_party_aging	पार्टी बकाया (अवधि)
+rp_whom_we_owe	जेकरा हम देबे (AP)
+rp_party_net	पार्टी के नेट स्थिति
+rp_balance_sheet_title	{venue} — बैलेंस शीट (चालू)
+rp_assets	परिसंपत्ति
+rp_liabilities	देनदारी
+rp_recent_bank	हाल के बैंक / रोकड़ बही
+rp_period_books	अवधि बही {from} → {to}
+rp_dr_row	नामे {party} · {amount}
+rp_cr_row	जमा {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} दिन · चालू
+rp_aging_due	{party} · {amount} · {n} दिन · देय
+rp_aging_overdue	{party} · {amount} · {n} दिन · मियाद पार
+rp_aging_advance	{party} · {amount} · अग्रिम
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} दिन · चालू
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} दिन · देय
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} दिन · मियाद पार
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · नेट {net} (ऊ हमरा देतन)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · नेट {net} (हम उनका देबे)
+rp_net_squared	{party} · AR {ar} · AP {ap} · नेट {net} (बराबर)
+rp_as_of	{date} तक
+rp_no_balances	कोई बाकी नञ।
+rp_no_open_balances	कोई खुलल बाकी नञ।
+rp_no_open_payables	कोई देय बाकी नञ।
+rp_no_ar_ap	कोई AR/AP बाकी नञ।
+rp_no_bank_posts	अभी कोई बैंक एंट्री नञ।
+rp_move_till_to_bank	{day} टिल → बैंक {amount}
+rp_move_bank_to_till	{day} बैंक → टिल {amount}
+rp_move_bank_in	{day} बैंक में डालेऽ {amount}
+rp_move_bank_out	{day} बैंक से निकालेऽ {amount}
+rp_bills	बिल
+rp_items_sold	बिकल आइटम
+rp_revenue	आमदनी
+rp_cogs	बिकल माल के लागत
+rp_gross	सकल (आमदनी − लागत)
+rp_net_after_expenses	नेट (सकल − खर्चे)
+rp_bank_balance_now	अभी बैंक बैलेंस
+rp_they_owe_us	ऊ हमरा देतन (डेबिट / AR)
+rp_we_owe_them	हम उनका देबे (क्रेडिट / AP)
+rp_total_debit	कुल डेबिट (AR)
+rp_total_credit	कुल क्रेडिट (AP)
+rp_age_0_7	0–7 दिन
+rp_age_8_30	8–30 दिन
+rp_age_31	31+ दिन
+rp_advances_held	रखल अग्रिम
+rp_total_we_owe	कुल हमरा देवे के
+rp_cash_in_hand	हाथ में नकद (टिल)
+rp_debtors	देनदार (ऊ हमरा देतन)
+rp_total_assets	कुल परिसंपत्ति
+rp_creditors	लेनदार (हम उनका देबे)
+rp_total_liabilities	कुल देनदारी
+rp_net_position	नेट स्थिति (परिसंपत्ति − देनदारी)

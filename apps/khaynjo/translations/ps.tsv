@@ -867,7 +867,7 @@ later_country_pack	وروسته: ترتیبات ← د مالیې او تادی�
 local_badge	ځايي
 mix_type_hint_khaynjo	رت کې په نغدو / UPI / کارت / کریډیټ ویشل. کریډیټ پورته پیرودونکي ته اړتیا لري.
 money_in_sales	پیسې په پلور کې
-net_word	جال
+net_word	خالص
 offline_badge	آفالین
 optional_login_help	ل (id + پاسورډ). مالک یو ځل ټاکي؛ یوازې کارونکي کولی شي وروسته پاسورډ بدل کړي.
 permission_preset	دنده
@@ -1447,6 +1447,545 @@ msg_table_order_changed	د دې میز فرمایش بدل شوی دی — لو�
 msg_cloud_delete_pending	د کلاوډ بیک اپ لا نه دی ړنګ شوی ({why}). تر هغه چې ړنګ شي، د کلاوډ همغږي بنده پاتې کېږي؛ Khaynjo هڅې ته دوام ورکوي.
 msg_cloud_sign_in_ended	ستاسو د Khaynjo کلاوډ ننوتل پای ته رسېدلي، نو دا هټۍ بیک اپ نه اخلي. په ترتیبات → د Khaynjo حساب کې بیا ننوځئ.
 msg_cloud_changes_held	{n} بدلونونه بیک اپ نشو کېدای: Khaynjo کلاوډ هغه یوې خوا ته کېښودل. هغه په دې وسیله کې پاتې کېږي؛ نوي بدلونونه د معمول په څېر بیک اپ کېږي.
+msg_cloud_no_plan	دا هټۍ ژوندی کلاوډ پلان نه لري — په کلاوډ کې هیڅ شی بیک اپ نه کېږي. کاونټر لکه د پخوا کار کوي.
+msg_cloud_plan_ended	د دې هټۍ کلاوډ پلان پای ته رسېدلی — په کلاوډ کې هیڅ شی بیک اپ نه کېږي. کاونټر لکه د پخوا کار کوي.
+msg_cloud_support_only	د دې هټۍ پلان یوازې ملاتړ دی — کلاوډ بیک اپ پکې شامل نه دی.
+msg_cloud_retrieve_only	د دې هټۍ کلاوډ پلان پای ته رسېدلی. د هغې کلاوډ کاپي لا هم راوړل کېدای شي؛ نوي بدلونونه بیک اپ نه کېږي.
+msg_cloud_caught_up	له کلاوډ سره برابر دی.
+msg_cloud_sync_in_progress	همغږي روانه ده…
+msg_cloud_paused_after_wipe	له ړنګولو وروسته همغږي ودرول شوې — په «بیک اپ» کې «بیا رغول» یا «تازه پیل کړئ» وټاکئ.
+msg_cloud_not_backed_up	هغه بدلونونه چې لا بیک اپ شوي نه دي: {n}.
+msg_cloud_waiting_to_apply	د کلاوډ بدلونونه چې د پلي کېدو په تمه دي: {n}.
+msg_cloud_unsent_and_waiting	دلته نه دي لېږل شوي: {unsent}، له کلاوډ نه د پلي کېدو په تمه: {n}.
+msg_cloud_sync_sent_received	کلاوډ همغږي: لېږل شوي {n} · ترلاسه شوي {total} · {state}
+msg_cloud_plan_live_size	ژوندی کلاوډ · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	ژوندی کلاوډ
+msg_cloud_plan_paid_until	د دې هټۍ کلاوډ پلان: {plan}، تر {date} پورې ورکړل شوی.
+msg_cloud_plan_open_ended	د دې هټۍ کلاوډ پلان: {plan}.
+msg_cloud_plan_in_grace	د دې هټۍ کلاوډ پلان په {date} پای ته ورسېد. لا هم د لنډ وخت لپاره بیک اپ اخلي؛ له «د کلاوډ پلورنځی» څخه یې نوی کړئ.
+msg_did_not_finish_a_page	"{name}" یوه پاڼه بشپړه نه کړه
+msg_did_not_finish_the_job	"{name}" دنده بشپړه نه کړه
+msg_did_not_start_a_page	"{name}" یوه پاڼه پیل نه کړه
+msg_did_not_take_the_job	"{name}" دنده وانه خیسته
+msg_did_not_take_the_page	"{name}" پاڼه وانه خیسته
+msg_took_none_of_the_job	"{printer}" له دندې هیڅ برخه وانه خیسته
+msg_amount_cannot_be_negative	اندازه منفي کېدای نه شي
+msg_android_printmanager_refused_the_image	Android PrintManager د انځور دنده رد کړه
+msg_android_printmanager_refused_the_job	Android PrintManager دنده رد کړه
+msg_android_has_no_system_printer	Android د پخلنځي ټکټونو لپاره د سیسټم چاپګر ډرایورونه نه لري — په ترتیبات → چاپګر کې د شبکې پته (host:9100) وکاروئ
+msg_android_print_service_is_only	د Android چاپ خدمت یوازې په Android کې شته
+msg_app_template_is_not_offered	د اپ کېنډۍ اوس نه وړاندې کېږي
+msg_area_order_saved	د سیمو ترتیب خوندي شو
+msg_at_most_custom_bill_lines	په بل کې تر ټولو ډېر {n} ځانګړې کرښې
+msg_at_most_custom_kot_lines	په KOT کې تر ټولو ډېر {n} ځانګړې کرښې
+msg_backup_created	بیک اپ جوړ شو
+msg_bluetooth_address_must_be_six	د Bluetooth پته باید شپږ بایټه وي ({s} ترلاسه شو) — bt:AA:BB:CC:DD:EE:FF وکاروئ
+msg_bluetooth_printing_is_not_supported	په دې سیسټم کې د Bluetooth چاپ نه ملاتړ کېږي
+msg_bluetooth_write_failed_for_pair	د {mac} لپاره د Bluetooth لیکل ناکام شو — چاپګر جوړه کړئ، او که Android د "Nearby devices" اجازه وغوښته، اجازه ورکړئ او بیا چاپ کړئ
+msg_book_selected_add_opening_items	کتاب وټاکل شو — لاندې د پیل توکي / پور اضافه کړئ، بیا «بشپړ شوی - کتابونه خلاص کړئ»
+msg_booking_not_found	بکینګ ونه موندل شو
+msg_busy	بوخت
+msg_cancelled	لغوه شو
+msg_cannot_change_owner_setup_this	د «خاوند» تنظیم په دې ډول نه شي بدلېدای
+msg_category_set_to_add_or	کټګوري {category} ته وټاکل شوه — توکی اضافه یا خوندي کړئ چې هلته ثبت شي
+msg_checking_whatsapp	WhatsApp کتل کېږي…
+msg_could_not_read_that_backup	هغه بیک اپ ونه لوستل شو
+msg_could_not_read_that_photo	هغه عکس ونه لوستل شو
+msg_could_not_read_the_category	د کټګورۍ عکس ونه لوستل شو: {e}
+msg_could_not_read_the_file	فایل ونه لوستل شو: {e}
+msg_could_not_read_the_icon	آیکن ونه لوستل شو: {e}
+msg_could_not_read_the_photo	عکس ونه لوستل شو: {e}
+msg_could_not_read_the_picture	انځور ونه لوستل شو: {e}
+msg_could_not_remove_they_are	{removed_name} لرې نه شو — دوی لا هم په ټیم کې دي
+msg_could_not_start_the_copy	کاپي پیل نه شوه
+msg_count_the_drawer_and_type	دراز وشمېرئ او نغدې پیسې ولیکئ
+msg_counted_cash_cannot_be_negative	شمېرل شوې نغدې پیسې منفي کېدای نه شي
+msg_creating_backup	بیک اپ جوړېږي…
+msg_currency	اسعار: {code}
+msg_customer_has_no_phone_number	پېرودونکی د تلیفون شمېره نه لري
+msg_customer_has_not_consented_to	پېرودونکي د WhatsApp پیغامونو ته رضایت نه دی ورکړی
+msg_days_must_be_a_number	ورځې باید شمېره وي (1–90)
+msg_decode_image	انځور ډیکوډ: {e}
+msg_deleting_cloud_backup	د کلاوډ بیک اپ ړنګېږي…
+msg_device_gone	وسیله ورکه شوه
+msg_diagnostics_level	د تشخیص کچه: {level}
+msg_diagnostics_not_ready	تشخیص لا چمتو نه دی
+msg_downloaded_shelf_is_empty	ښکته شوې المارۍ تشه ده
+msg_encode_webp	WebP ته اړول: {e}
+msg_enter_seconds_as_a_number	ثانیې د شمېرې په توګه ولیکئ (3–60)
+msg_factor_must_be_a_number	ضریب باید شمېره > 0 وي
+msg_finish_owner_pin_setup_before	د کارکوونکو له اضافه کولو مخکې د مالک PIN تنظیم بشپړ کړئ
+msg_gateway_address_or_token_is	د ګېټوې پته یا ټوکن تش دی
+msg_guest_name_required	د مېلمه نوم اړین دی
+msg_guests_can_t_be_negative	مېلمانه منفي کېدای نه شي
+msg_guests_must_be_a_whole	د مېلمنو شمېر باید بشپړه شمېره وي
+msg_icon_selected_tap_save_brand	آیکن وټاکل شو — «نښه خوندي کړئ» کېکاږئ
+msg_importing_the_menu_template_on	د مینو کېنډۍ د هټۍ په وسیله کې واردېږي…
+msg_items_must_be_a_number	توکي باید شمېره وي (1–100)
+msg_local_wipe_done_cloud_delete	محلي پاکول بشپړ شول؛ د کلاوډ ړنګول ننوتي ناسته غواړي
+msg_login_saved_for	د {who} لپاره ننوتنه خوندي شوه
+msg_making_backup_copy	د بیک اپ کاپي جوړېږي…
+msg_menu_photos_ready	د مینو عکسونه چمتو دي ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json نشته
+msg_missing_product	محصول نشته
+msg_name_required	نوم اړین دی
+msg_new_pairing_code_devices_already	د جوړه کولو نوی کوډ {code} — مخکې جوړې شوې وسیلې کار ته دوام ورکوي
+msg_new_party_form_cleared	نوی اړخ — فورمه پاکه شوه
+msg_no_autostart_folder_on_this	په دې سیسټم کې د اتومات پیل فولډر نشته
+msg_no_books_open	هیڅ کتاب خلاص نه دی
+msg_no_branch_matches	له "{branch}" سره هیڅ څانګه سمون نه خوري
+msg_no_home_folder_on_this	په دې سیسټم کې د کور فولډر نشته
+msg_no_local_server_tests_use	محلي سرور نشته (ازموینې خپل کتابونه کاروي)
+msg_no_local_server_yet_choose	لا محلي سرور نشته — د سرور حالت وټاکئ
+msg_no_menu_item_named	د '{name}' په نوم د مینو توکی نشته
+msg_no_store_path_to_save	د چاپګرونو د خوندي کولو لپاره د زېرمې لار نشته
+msg_no_such_uncleared_movement	داسې نه پاک شوی خوځښت نشته
+msg_not_a_picker_row	دا د ټاکلو کرښه نه ده
+msg_not_a_unit_row	دا د واحد کرښه نه ده
+msg_not_allowed	اجازه نشته
+msg_not_allowed_for_your_role	ستاسو رول ته اجازه نشته
+msg_not_allowed_to_change_whatsapp	د WhatsApp رضایت بدلولو اجازه نشته
+msg_not_allowed_to_change_whatsapp_2	د WhatsApp ترتیبات بدلولو اجازه نشته
+msg_not_allowed_to_send_whatsapp	د WhatsApp بلونو لېږلو اجازه نشته
+msg_not_allowed_to_test_whatsapp	د WhatsApp ازمویلو اجازه نشته
+msg_not_base64	base64 نه دی
+msg_nothing_called_in_stock	په ذخیره کې د "{item}" په نوم څه نشته
+msg_nothing_to_attach	د نښلولو لپاره څه نشته
+msg_os_document_needs_a_system	د OS سند د سیسټم چاپ کتار ته اړتیا لري — دا مستقیمه وسیله ده. ESC/POS وټاکئ، یا نوم لرونکی کتار وکاروئ.
+msg_only_owner_can_add_branches	یوازې «خاوند» څانګې اضافه کولی شي
+msg_only_owner_can_change_in	یوازې «خاوند» د اپ دننه نښه بدلولی شي
+msg_only_owner_can_export_a	یوازې «خاوند» د څانګې ورځ صادرولی شي
+msg_only_owner_can_import_a	یوازې «خاوند» د څانګې ورځ واردولی شي
+msg_only_owner_can_see_the	یوازې «خاوند» ټولیز لنډیز لیدلی شي
+msg_only_owner_can_switch_branch	یوازې «خاوند» څانګه بدلولی شي
+msg_opening_csv_picker	د CSV ټاکونکی خلاصېږي…
+msg_opening_cash_cannot_be_negative	د پیل نغدې پیسې منفي کېدای نه شي
+msg_opening_cloud_shop	د کلاوډ پلورنځی خلاصېږي…
+msg_opening_credit_for	د {party} لپاره د پیل پور
+msg_opening_file_picker	د فایل ټاکونکی خلاصېږي…
+msg_opening_icon_picker	د آیکن ټاکونکی خلاصېږي…
+msg_opening_image_picker	د انځور ټاکونکی خلاصېږي…
+msg_opening_logo_picker	د لوګو ټاکونکی خلاصېږي…
+msg_opening_photo_picker	د عکس ټاکونکی خلاصېږي…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	لومړی دا اضافي ټیل د هټۍ له وسیلې سره جوړه کړئ
+msg_payment_qr_cleared	د تادیې QR پاک شو
+msg_photo_selected	عکس وټاکل شو: {file}
+msg_pick_a_category_first	لومړی یوه کټګوري وټاکئ
+msg_pick_a_party_first_parties	لومړی یو اړخ وټاکئ («اړخونه» ټب)
+msg_pick_a_public_template	یوه عامه کېنډۍ وټاکئ
+msg_pick_a_staff_member_to	د کاپي لپاره یو کارکوونکی وټاکئ — «خاوند» نه
+msg_pick_a_template	یوه کېنډۍ وټاکئ
+msg_pick_who_to_edit_first	لومړی وټاکئ چې څوک سمول غواړئ — بیا «غوره شوی لرې کړئ»
+msg_picker_cancelled	ټاکنه لغوه شوه
+msg_preset	مخکې ټاکل شوی: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	مقدار باید بشپړه شمېره وي
+msg_quantity_must_be_more_than	مقدار باید له صفر څخه ډېر وي
+msg_read_image	انځور لوستل: {e}
+msg_receipt_copied_file_not_saved	رسید کاپي شو · فایل خوندي نه شو ({e})
+msg_reorder_level_must_be_a	د بیا سپارښت کچه باید بشپړه شمېره وي
+msg_restored_from_the_books_before	له {backup} څخه بحال شو — له دې مخکې کتابونه د {saved} په نوم خوندي دي
+msg_restoring_backup	بیک اپ بحالېږي…
+msg_restoring_from_cloud	له کلاوډ څخه بحالېږي…
+msg_roll_up_ready	ټولیز لنډیز چمتو دی
+msg_select_an_entry_first	لومړی یوه ننوتنه وټاکئ
+msg_server_database_missing	د سرور ډیټابیس نشته
+msg_server_not_found	سرور ونه موندل شو
+msg_set_a_upi_id_vpa	په ترتیبات → د بل بڼه کې UPI ID (VPA) وټاکئ
+msg_set_amount_must_be_a	ټاکل شوې اندازه باید شمېره وي
+msg_set_up_owner_first_then	لومړی «خاوند» تنظیم کړئ، بیا په «ټیم» کې کارکوونکي اضافه کړئ
+msg_sign_in_required	ننوتل اړین دي
+msg_sign_in_to_cloud_to	د بیک اپ ړنګولو لپاره کلاوډ ته ننوځئ
+msg_sign_in_to_cloud_to_2	د بحالولو لپاره کلاوډ ته ننوځئ
+msg_stamp_cleared	مهر پاک شو
+msg_starting_with_this_computer_is	له دې کمپیوټر سره پیل دلته شتون نه لري
+msg_station_not_found	سټېشن ونه موندل شو
+msg_storage_error	د زېرمې تېروتنه: {e}
+msg_that_booking_is_no_longer	هغه بکینګ نور خلاص نه دی
+msg_this_bill_has_no_customer	دا بل پېرودونکی نه لري — داسې اړخ وټاکئ چې تلیفون او رضایت ولري
+msg_this_install_already_has_a	دا نصب دمخه د هټۍ سرور لري — ترتیبات → بیک اپ → بیک اپ بحال کړئ وکاروئ.
+msg_type_a_new_pin_a	نوی PIN، نوی پټنوم، یا دواړه ولیکئ
+msg_type_an_area_name_e	د سیمې نوم ولیکئ (لکه AC)
+msg_type_like_buy_2_thali	داسې ولیکئ: 2 تالي واخلئ 1 چاس وګټئ
+msg_type_the_branch_name_to	د هغې څانګې نوم ولیکئ چې ورته اوړئ
+msg_type_the_uncleared_from_the	له لیست څخه د نه پاک شوي # ولیکئ
+msg_usb_printer_not_found_plug	USB چاپګر {vid}:{pid} ونه موندل شو — وصل یې کړئ (OTG/host) یا host:9100 وکاروئ
+msg_usb_printer_not_found_plug_2	USB چاپګر {vid}:{pid} ونه موندل شو — وصل یې کړئ یا host:9100 وکاروئ
+msg_usb_printing_is_not_supported	په دې سیسټم کې د USB چاپ نه ملاتړ کېږي
+msg_usb_write_failed_for_usb	د usb:{key} لپاره د USB لیکل ناکام شو — د OTG سره یې وصل کړئ او د USB اجازه ورکړئ
+msg_usb_has_no_cups_queue	USB {vid}:{pid} د CUPS کتار نه لري — چاپګر د سیسټم په ترتیبات → چاپګر کې اضافه کړئ، یا host:9100 وکاروئ
+msg_unknown_booking_status	د بکینګ نامعلوم حالت
+msg_unknown_picker_row	نامعلومه د ټاکلو کرښه
+msg_unlock_as_owner_to_change	د نښې بدلولو لپاره د «خاوند» په توګه خلاص کړئ
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud په سرور کې نه دی تنظیم شوی
+msg_whatsapp_key_file_is_damaged	د WhatsApp د کیلي فایل خراب دی — «اړیکه پرې کړئ» او بیا وصل کړئ
+msg_whatsapp_outcome_unknown_after_upload	له پورته کولو وروسته د WhatsApp پایله نامعلومه ده — له بیا هڅې مخکې وتونکې صندوق وګورئ ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	د WhatsApp پایله نامعلومه ده — له بیا هڅې مخکې وتونکې صندوق وګورئ ({m})
+msg_windows_does_not_know_the	Windows چاپګر "{name}" نه پېژني
+msg_write_webp	WebP لیکل: {e}
+msg_you_cannot_change_your_own	تاسو خپلې پردې یا حقونه نه شئ بدلولی — له «خاوند» څخه وپوښتئ
+msg_a_slip_could_not_be	یوه پرچه رسم یا ولېږل نه شوه (داخلي تېروتنه) — بیا یې چاپ کړئ
+msg_bad_bluetooth_address	ناسمه Bluetooth پته {mac}
+msg_bad_usb_id	ناسم USB id
+msg_bad_usb_id_use_usb	ناسم USB id {raw} — usb:VID:PID وکاروئ
+msg_cannot_open_bluetooth_socket_is	Bluetooth ساکټ نه خلاصېږي — آیا BlueZ نصب دی او Bluetooth روښانه دی؟
+msg_cannot_open_usb_printer_windows	USB چاپګر {vid}:{pid} نه خلاصېږي (Windows error {code})
+msg_cannot_open_for_windows_error	{port} د {what} لپاره نه خلاصېږي (Windows error {code}) — آیا روښانه دی او په لاسرسي کې دی؟
+msg_cannot_open	{port} نه خلاصېږي: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth چاپګر {mac} ته لاسرسی نشته ({err}) — لومړی یې د سیسټم په ترتیباتو کې جوړه کړئ
+msg_content_targets_exist_on_android	content:// موخې یوازې په Android کې شته
+msg_content_write_failed	د content:// لیکل ناکام شو
+msg_decrypt_failed_reconnect_whatsapp_credential	ډیکرېپټ ناکام شو — د WhatsApp اسناد بیا وصل کړئ
+msg_encrypt_failed	انکرېپټ ناکام شو
+msg_full_patch_missing_books	بشپړ پیچ کتابونه نه لري
+msg_held_job_could_not_be	ساتل شوې دنده {job} ړنګه نه شوه (Windows error {code})؛ لوستل: {read}
+msg_last_session_mode_must_be	د وروستۍ ناستې حالت باید سرور یا پېرودونکی وي
+msg_lp_did_not_start	lp پیل نه شو ({e})
+msg_lpstat_did_not_start	lpstat پیل نه شو ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key نشته
+msg_no_bluetooth_com_port_for	د {mac} لپاره د Bluetooth COM پورټ نشته — چاپګر جوړه کړئ او سریال پورټ فعال کړئ
+msg_no_bluetooth_serial_device_for	د {mac} لپاره د Bluetooth سریال وسیله نشته — چاپګر د سیسټم په ترتیباتو کې جوړه کړئ
+msg_no_printing_system_cups_add	د چاپ سیسټم (CUPS) نشته — د پخلنځي چاپګر د host:9100 په توګه په ترتیبات → چاپګر کې اضافه کړئ
+msg_pick_a_real_printer	یو ریښتینی چاپګر وټاکئ
+msg_pick_the_kitchen_printer_by	د پخلنځي چاپګر په نوم وټاکئ، یا په ترتیبات → چاپګر کې د شبکې پته (host:9100) وکاروئ
+msg_print_worker_failed_to_start	د چاپ کارګر پیل نه شو ({e})
+msg_print_worker_stopped_restart_the	د چاپ کارګر ودرېد — اپ بیا پیل کړئ، بیا هڅه وکړئ
+msg_printing_is_not_supported_on	په دې سیسټم کې چاپ نه ملاتړ کېږي
+msg_secret_blob_too_short	پټ بلاب ډېر لنډ دی
+msg_the_driver_of_did_not	د "{name}" ډرایور خپل ترتیبات ورنه کړل
+msg_the_driver_of_did_not_2	د "{name}" ډرایور خلاص نه شو
+msg_the_driver_of_does_not	د "{name}" ډرایور نه وايي چې په کوم کاغذ تنظیم دی
+msg_the_driver_of_does_not_2	د {queue} ډرایور نه وايي چې په کوم کاغذ تنظیم دی
+msg_the_driver_of_lists_no	د {queue} ډرایور د کاغذ هیڅ اندازه نه ښيي
+msg_the_job_could_not_be	دنده ونه ساتل شوه (Windows error {code})
+msg_the_job_s_size_could	د دندې اندازه ونه لوستل شوه (Windows error {code})
+msg_the_paper_is_chosen_in	کاغذ د سیسټم د چاپ په ډیالوګ کې ټاکل کېږي
+msg_the_paper_sizes_of_could	د {queue} د کاغذ اندازې ونه لوستل شوې ({e})
+msg_the_slip_could_not_be	پرچه رسم نه شوه
+msg_the_spooled_job_could_not	په کتار کې دنده ونه لوستل شوه (Windows error {code})؛ اندازه {size}
+msg_thermal_bytes_need_network_bluetooth	حرارتي بایټونه شبکې، Bluetooth، USB، یا نوم لرونکي کتار ته اړتیا لري — د Android چاپ د OS سند لپاره دی
+msg_this_computer_has_no_default	دا کمپیوټر ډیفالټ چاپګر نه لري
+msg_this_computer_has_no_printing	دا کمپیوټر د چاپ سیسټم (CUPS) نه لري — پرچه پر ځای یې خلاصه شوه
+msg_ws_closed	ws بند شو
+msg_ws_handshake_closed	د ws لاس ورکول بند شول
+msg_ws_handshake_too_large	د ws لاس ورکول ډېر لوی دي
+msg_ws_send_failed	د ws لېږل ناکام شو
+msg_ws_silent	ws چوپ دی
+msg_ws_upgrade_refused	د ws لوړول رد شول: {why}
+msg_is_not_a_printer_address	{addr} د چاپګر پته نه ده
+msg_for_kitchen_tickets_prefer_a	{detail} — د پخلنځي ټکټونو لپاره په ترتیبات → چاپګر کې د شبکې پته (host:9100) غوره ده
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} د CUPS خام کتار ته اړتیا لري یا host:9100 وکاروئ
+msg_set_your_price_then_add	{name} — خپله بیه وټاکئ، بیا «توکي اضافه کړئ»
+msg_did_not_take_the_whole	{what} ټول ټکټ وانه خیست
+msg_empty_file	خالي فایل
+msg_unknown_guest_list	نامعلوم د مېلمنو لیست '{other}'
+msg_party_not_found	اړخ ونه موندل شو
+msg_unknown_menu_template	نامعلوم د مینو کينډۍ '{template_id}'
+msg_csv_must_be_utf_8	CSV باید UTF-8 متن وي
+msg_unknown_bank_movement	نامعلومه بانکي راکړه ورکړه
+msg_branch_not_found	څانګه ونه موندل شوه
+msg_only_owner_or_admin_can	یوازې «خاوند» یا «اډمین» تاریخچه پاکولی شي
+msg_that_item_is_no_longer	هغه توکی نور په «توکي» کې نشته
+msg_private_code_must_be_digits	شخصي کوډ باید {PRIVATE_CODE_LEN} رقمه وي
+msg_private_code_must_be_digits_2	شخصي کوډ باید یوازې رقمونه ولري
+msg_unsupported_catalogue_index_schema_want	د کتلاګ د فهرست سکیما {n} نه ملاتړ کېږي (اړینه {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	د کتلاګ د مینیفیسټ سکیما {n} نه ملاتړ کېږي (اړینه {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	د کتلاګ په مینیفیسټ کې id نشته
+msg_catalogue_manifest_missing_title	د کتلاګ په مینیفیسټ کې سرلیک نشته
+msg_template_id_required	د کينډۍ id اړین دی
+msg_unsafe_catalogue_path	د کتلاګ ناخوندي لار '{rel}'
+msg_download_state	د ډاونلوډ حالت: {e}
+msg_checksum_mismatch	چکسم سره سمون نه خوري: {rel}
+msg_unsupported_items_index_schema_want	د توکو د فهرست سکیما {n} نه ملاتړ کېږي (اړینه {SCHEMA_V1})
+msg_shelf_packs_are_public_only	د المارۍ کڅوړې یوازې عامې دي
+msg_stub_template	لنډمهاله کينډۍ: {e}
+msg_catalogue_manifest_missing_template	د کتلاګ په مینیفیسټ کې کينډۍ نشته
+msg_template_checksum_mismatch	د کينډۍ چکسم سره سمون نه خوري
+msg_no_template_json_in	په {path} کې template.json نشته
+msg_currency_scale_overflow	د اسعارو د پیمانې اوورفلو
+msg_amount_overflow	د مقدار اوورفلو
+msg_money_overflow	د پیسو اوورفلو
+msg_bad_modifier_price_for	د '{name}' لپاره د بدلوونکي بیه سمه نه ده
+msg_modifier_price_cannot_be_negative	د بدلوونکي بیه منفي نه شي کېدای
+msg_option_group_needs_a_name	د انتخابونو ډله نوم ته اړتیا لري (لکه اندازه*: کوچنی=199 یا اضافې+3: …)
+msg_bad_max_after_in_use	په '{raw}' کې له + وروسته اعظمي سم نه دی — اضافې+3: وکاروئ
+msg_add_on_max_is_at	د اضافو اعظمي شمېر تر 20 پورې دی
+msg_bad_schedule_price_in	په '{part}' کې د مهالوېش بیه سمه نه ده
+msg_schedule_price_cannot_be_negative	د مهالوېش بیه منفي نه شي کېدای
+msg_schedule_window_needs_a_time	د مهالوېش کړکۍ د وخت حد ته اړتیا لري
+msg_schedule_needs_hh_mm_hh	مهالوېش په '{part}' کې HH:MM-HH:MM ته اړتیا لري
+msg_time_range_needs_hh_mm	د وخت حد HH:MM-HH:MM ته اړتیا لري، ترلاسه شو '{s}'
+msg_bad_time_want_hh_mm	ناسم وخت '{s}' (اړین HH:MM)
+msg_bad_day	ناسمه ورځ '{a}'
+msg_not_a_branch_snapshot	د څانګې سنیپشاټ نه دی: {e}
+msg_not_a_plain_http_s	ساده http(s) پته نه ده
+msg_a_development_build_talks_only	پراختیایي بیلډ یوازې له دې ماشین یا LAN سره خبرې کوي، نه له {host} سره
+msg_a_release_build_talks_to	خپور شوی بیلډ له تولید سره یوازې د https له لارې خبرې کوي
+msg_a_release_build_never_talks	خپور شوی بیلډ هېڅکله له محلي یا LAN پتې ({host}) سره خبرې نه کوي
+msg_type_a_range_like_d1	د D1-D20 په څېر یو حد ولیکئ
+msg_quantity_required	مقدار اړین دی
+msg_quantity_must_be_a_number	مقدار باید عدد وي
+msg_amount_required	مبلغ اړین دی
+msg_invalid_amount	ناسم مبلغ
+msg_too_many_decimal_places	له اعشاریې وروسته ډېر رقمونه
+msg_invalid_percent	ناسم سلنه
+msg_percent_must_be_between_0	سلنه باید د 0 او 100 ترمنځ وي
+msg_this_template_is_for_not	دا کينډۍ د {app} لپاره ده، نه د Khaynjo لپاره
+msg_this_template_needs_a_newer	دا کينډۍ نوي Khaynjo ته اړتیا لري — لومړی اپ تازه کړئ
+msg_windows_did_not_allow_it	Windows اجازه ورنه کړه (د اډمین غوښتنه رد شوه)
+msg_the_firewall_rule_was_not	د فایروال قاعده اضافه نه شوه — له هغه چا وپوښتئ چې د دې PC د اډمین حساب چلوي
+msg_no_admin_prompt_on_this	په دې کمپیوټر کې د اډمین غوښتنه نشته (pkexec: {e}) — د هغه په فایروال کې TCP {DEFAULT_PORT} او UDP {DISCOVERY_PORT} خلاص کړئ
+msg_the_firewall_still_blocks_tcp	فایروال لا هم TCP {DEFAULT_PORT} بندوي — دا د فایروال په ترتیباتو کې خلاص کړئ
+msg_could_not_free_port_for	د دې هټۍ لپاره {DEFAULT_PORT} پورټ خالي نه شو — اپ بیا پیل کړئ
+msg_shop_lan_is_starting_tap	د هټۍ LAN پیلېږي — بیا «اضافي ونو ته اجازه ورکړئ» کېکاږئ
+msg_port_is_busy_close_the	{DEFAULT_PORT} پورټ بوخت دی — په دې کمپیوټر کې د هټۍ بل اپ وتړئ، بیا «اضافي ونو ته اجازه ورکړئ» ({e})
+msg_every_sent_dish_is_skipped	هر لېږل شوی ډش پرېښودل شوی — په هغو چې بیا چاپوئ «په چاپ کې» کېکاږئ
+msg_missing_kot_id_send_a	د KOT id نشته — لومړی یو KOT ولېږئ، بیا چاپ کړئ
+msg_kot_has_no_dishes_to	KOT {kot_no} د چاپ لپاره هېڅ ډش نه لري
+msg_not_allowed_to_reprint_kitchen	د پخلنځي لپاره د بیا چاپ اجازه نشته: {name}
+msg_no_cancelled_dishes_on_this	په دې فرمایش کې لغوه شوي ډشونه نشته
+msg_not_allowed_to_print_kitchen	د پخلنځي لپاره د چاپ اجازه نشته: {name}
+msg_connection_closed_before_the_request	اړیکه د غوښتنې له بشپړېدو مخکې وتړل شوه
+msg_customer_not_found_pick_an	پیرودونکی ونه موندل شو — یو موجود اړخ وټاکئ
+msg_customer_required	پیرودونکی اړین دی
+msg_bad_pay_method	ناسمه د تادیې طریقه
+msg_table_not_found_2	مېز ونه موندل شو
+msg_needs_a_customer	{what} پیرودونکي ته اړتیا لري
+msg_multi_tender_sale_must_use	له څو تادیو سره پلور باید د split طریقه وکاروي
+msg_amount_does_not_fit_in	مبلغ {value} په 64-بټي بشپړ عدد کې نه ځایېږي (اوورفلو)
+msg_expected_a_whole_number_got	بشپړ عدد اړین و، ترلاسه شو {value}
+msg_could_not_build_bill_image	د بل انځور جوړ نه شو
+msg_these_books_were_written_by	دا کتابونه د نوي Khaynjo (سکیما {from}) لخوا لیکل شوي. د خلاصولو لپاره هغه نسخه نصب کړئ — دا بیلډ یوازې سکیما {SCHEMA_VERSION} او زاړه خلاصوي. ستاسو فایلونه نه دي بدل شوي.
+msg_could_not_check_the_books	کتابونه ونه کتل شول: {e}
+msg_these_books_are_damaged_restore	دا کتابونه خراب دي ({check}). له «ترتیبات → بیک اپ» څخه یو بیک اپ بېرته راولئ (یا یو روغ .sqlite3 د بیک اپ فولډر ته کاپي کړئ). فایل نه دی لوړ شوی.
+msg_owner_pin_is_already_set	د «خاوند» PIN دمخه ټاکل شوی
+msg_pin_must_be_4_12	PIN باید 4–12 رقمه وي
+msg_owner_account_missing	د «خاوند» حساب نشته
+msg_no_pin_reset_is_pending	د PIN هېڅ بیا ټاکنه په تمه نه ده
+msg_choose_a_pin_other_than	له 0000 پرته بل PIN وټاکئ
+msg_pairing_code_missing	د جوړه کولو کوډ نشته
+msg_server_address_required	د سرور پته اړینه ده
+msg_server_id_missing	د سرور id نشته
+msg_opening_credit_is_only_during	پیلنی کریډیټ یوازې د ترتیب پر مهال ورکول کېږي
+msg_only_the_owner_can_seed	یوازې «خاوند» پیلنی کریډیټ ورکولی شي
+msg_opening_balance_must_be_0	پیلنی بیلانس باید > 0 وي
+msg_table_name_required	د مېز نوم اړین دی
+msg_a_table_named_already_exists	د {name} په نوم مېز دمخه شته
+msg_this_table_has_an_open	دا مېز خلاص فرمایش لري — لومړی یې بل کړئ، ولېږدوئ یا مېز خالي کړئ
+msg_product_not_found	محصول ونه موندل شو
+msg_no_printer_for_that_place	د هغه ځای لپاره پرنټر نشته — د هټۍ په وسیله کې یو وټاکئ
+msg_kitchen_no_station_does_not	پخلنځی (بې سټیشنه) چاپ نه کوي
+msg_enter_at_least_one_payment	لږ تر لږه د یوې تادیې مبلغ ولیکئ
+msg_do_not_nest_mixed_pay	ګډه تادیه په ګډه تادیه کې مه اچوئ
+msg_use_cash_upi_card_and	«نغدې»، «UPI»، «کارت» او/یا «کریډیټ» وکاروئ
+msg_each_tender_can_appear_only	هره د تادیې طریقه یوازې یو ځل راتلای شي
+msg_pick_a_customer_for_the	د «کریډیټ» برخې لپاره پیرودونکی وټاکئ
+msg_payment_parts_must_equal_bill	د تادیې برخې ({sum}) باید له بل ({charged}) سره برابرې وي
+msg_a_0_bill_needs_one	د ₹0 بل په ₹0 کې یوې د تادیې طریقې ته اړتیا لري
+msg_each_payment_amount_must_be	د هرې تادیې مبلغ باید > 0 وي
+msg_expense_must_be_0	لګښت باید > 0 وي
+msg_not_allowed_to_log_expenses	د لګښتونو د ثبت اجازه نشته
+msg_say_how_the_expense_was	ووایئ چې لګښت څنګه ورکړل شو
+msg_payment_parts_must_equal_the	د تادیې برخې ({sum}) باید له لګښت ({amount_paise}) سره برابرې وي
+msg_each_part_must_be_0	هره برخه باید > 0 وي، په نغدو، بانک، UPI/rail یا کارت ورکړل شوې
+msg_amount_must_be_0	مبلغ باید > 0 وي
+msg_not_allowed_to_post_bank	د بانکي راکړو ورکړو د ثبت اجازه نشته
+msg_bank_movement_not_found	بانکي راکړه ورکړه ونه موندل شوه
+msg_unknown_language	نامعلومه ژبه
+msg_unknown_country_code	د هېواد نامعلوم کوډ "{code}"
+msg_tax_rate_name_required	د مالیې د نرخ نوم اړین دی
+msg_tax_rate_must_be_between	د مالیې نرخ باید د 0% او 100% ترمنځ وي
+msg_tax_rate_not_found	د مالیې نرخ ونه موندل شو
+msg_no_tax_rate_named_type	د "{typed}" په نوم د مالیې نرخ نشته — نوم یا سلنه ولیکئ
+msg_tax_must_be_between_0	مالیه % باید د 0 او 100 ترمنځ وي
+msg_only_the_owner_can_change	یوازې «خاوند» اضافي ټیلونه بدلولی شي
+msg_only_the_owner_can_change_2	یوازې «خاوند» د صفر ارزښت پلورونه بدلولی شي
+msg_period_must_be_1_90	موده باید 1–90 ورځې وي
+msg_show_between_1_and_100	له 1 تر 100 توکي وښایئ
+msg_use_jpg_jpeg_png_or	jpg، jpeg، png یا webp وکاروئ (د WebP په توګه ساتل کېږي)
+msg_business_name_required	د سوداګرۍ نوم اړین دی
+msg_active_branch_missing	فعاله څانګه نشته
+msg_branch_name_required	د څانګې نوم اړین دی
+msg_branch_name_already_used	د څانګې نوم دمخه کارول شوی
+msg_category_not_found	کټګوري ونه موندل شوه
+msg_category_name_required	د کټګورۍ نوم اړین دی
+msg_station_name_required	د سټیشن نوم اړین دی
+msg_a_kitchen_station_named_already	د {name} په نوم د پخلنځي سټیشن دمخه شته
+msg_station_required	سټیشن اړین دی
+msg_stock_change_must_not_be	د ذخیرې بدلون باید صفر نه وي
+msg_not_enough_stock_for_on	د {item} لپاره کافي ذخیره نشته: په لاس کې {on_hand}
+msg_purchase_needs_at_least_one	پېرود لږ تر لږه یو توکي ته اړتیا لري
+msg_on_account_purchase_needs_a	په حساب پېرود عرضه کوونکي اړخ ته اړتیا لري
+msg_supplier_party_not_found	عرضه کوونکی اړخ ونه موندل شو
+msg_purchase_quantity_must_be_0	د پېرود مقدار باید > 0 وي
+msg_unit_cost_cannot_be_negative	د واحد لګښت منفي نه شي کېدای
+msg_product_not_found_2	محصول ونه موندل شو: {product_id}
+msg_type_delete_cloud_to_wipe	د کلاوډ بیک اپ د پاکولو لپاره هم DELETE CLOUD ولیکئ
+msg_snapshot_has_no_branch_id	سنیپشاټ د څانګې id نه لري
+msg_that_snapshot_is_from_this	هغه سنیپشاټ د دې وسیلې د خپلې څانګې دی
+msg_type_the_variants_e_g	ډولونه ولیکئ، لکه نیم=120، بشپړ=200
+msg_note_text_required	د یادښت متن اړین دی
+msg_use_jpg_jpeg_png_or_2	jpg، jpeg، png یا webp وکاروئ
+msg_use_pdf_or_txt	pdf یا txt وکاروئ
+msg_unknown_attachment_entity	د ضمیمې نامعلوم شی
+msg_no_file_on_this_attachment	په دې ضمیمه کې فایل نشته
+msg_credit_limit_exceeded_outstanding_limit	د کریډیټ حد تېر شو: پور {owed} / حد {limit} (پیسې)
+msg_not_enough_stock_for_on_2	د {item} لپاره کافي ذخیره نشته: په لاس کې {on_hand}، په بل کې {qty}
+msg_voucher_balance_changed_clear_redeem	د واوچر بیلانس بدل شو — کارونه پاکه کړئ او بیا هڅه وکړئ
+msg_split_parts_must_equal_bill	د وېش برخې ({sum}) باید له بل ({total_paise}) سره برابرې وي
+msg_amend_reason_required	د سمون دلیل اړین دی
+msg_only_completed_sales_can_be	یوازې بشپړ شوي پلورونه سمېدای شي
+msg_sale_not_found_or_not	پلور ونه موندل شو یا نه سمېږي
+msg_not_allowed_to_void	د باطلولو اجازه نشته
+msg_void_reason_required	د باطلولو دلیل اړین دی
+msg_sale_not_found_or_already	پلور ونه موندل شو یا دمخه باطل شوی
+msg_not_allowed_to_undo	د بېرته کولو اجازه نشته
+msg_sale_already_voided	پلور دمخه باطل شوی
+msg_too_late_to_undo_void	د بېرته کولو لپاره ډېر ناوخته دی — پر ځای یې پلور له «د ورځې کتاب» څخه باطل کړئ
+msg_only_the_seller_can_undo	یوازې پلورونکی دا پلور بېرته کولی شي
+msg_not_allowed_to_refund	د بېرته ورکولو اجازه نشته
+msg_refund_reason_required	د بېرته ورکولو دلیل اړین دی
+msg_sale_not_found_or_not_2	پلور ونه موندل شو یا بېرته نه ورکول کېږي
+msg_only_the_owner_can_forget	یوازې «خاوند» جوړه شوې وسیله هېرولی شي
+msg_only_the_owner_can_change_3	یوازې «خاوند» د جوړه کولو کوډ بدلولی شي
+msg_the_two_pins_do_not	دواړه PIN سره سمون نه خوري
+msg_emergency_pin_must_be_4	بیړنی PIN باید 4–12 رقمه وي
+msg_choose_a_pin_that_is	داسې PIN وټاکئ چې د هېچا د خلاصولو PIN نه وي (ستاسو په ګډون)
+msg_choose_a_pin_that_is_2	داسې PIN وټاکئ چې د هېچا د ننوتو پټنوم نه وي
+msg_emergency_server_login_needs_a	بیړنۍ سرور ننوتنه کارن نوم یا برېښنالیک ته اړتیا لري
+msg_the_two_passwords_do_not	دواړه پټنومونه سره سمون نه خوري
+msg_emergency_server_password_must_be	د بیړني سرور پټنوم باید لږ تر لږه 6 توري ولري
+msg_choose_a_password_that_is	داسې پټنوم وټاکئ چې د هېچا د ننوتو پټنوم نه وي
+msg_choose_a_password_that_is_2	داسې پټنوم وټاکئ چې د هېچا د خلاصولو PIN نه وي
+msg_choose_a_username_that_is	داسې کارن نوم وټاکئ چې د هېڅ کارکوونکي ننوتنه نه وي
+msg_choose_a_username_that_is_2	داسې کارن نوم وټاکئ چې ستاسو عادي کلاوډ برېښنالیک نه وي
+msg_pick_staff_not_owner_for	د خلاصولو د دې لارې لپاره «کارکوونکي» وټاکئ، نه «خاوند»
+msg_owner_admin_or_manager_pin	د دې تصویب لپاره د «خاوند»، «اډمین» یا «مدیر» PIN اړین دی
+msg_that_pin_is_not_an	هغه PIN د «خاوند»، «اډمین» یا «مدیر» PIN نه دی
+msg_could_not_allocate_a_free	خالي کارن نوم ونه ټاکل شو
+msg_staff_name_required	د کارکوونکي نوم اړین دی
+msg_username_required	کارن نوم اړین دی
+msg_username_is_already_used_pick	کارن نوم "{login_id}" دمخه کارول شوی — بل وټاکئ
+msg_not_allowed_to_manage_team	د ټیم د سمبالولو اجازه نشته
+msg_cannot_create_or_assign_owner	په دې ډول «خاوند» نه جوړېدای او نه ټاکل کېدای شي
+msg_cannot_give_a_job_above	له خپلې دندې لوړه دنده نه شئ ورکولای
+msg_cannot_grant_screens_you_do	هغه سکرینونه نه شئ ورکولای چې تاسو یې نه لرئ
+msg_cannot_grant_rights_you_do	هغه حقونه نه شئ ورکولای چې تاسو یې نه لرئ
+msg_cannot_change_owner_this_way	په دې ډول «خاوند» نه شي بدلېدای
+msg_only_the_owner_can_change_4	یوازې «خاوند» هغه څوک بدلولی شي چې دنده یې له ستاسو لوړه ده
+msg_staff_not_found	کارکوونکی ونه موندل شو
+msg_cannot_change_owner_permissions_this	په دې ډول د «خاوند» اجازې نه شي بدلېدای
+msg_staff_not_found_or_is	کارکوونکی ونه موندل شو یا «خاوند» دی
+msg_cannot_change_owner_login_this	په دې ډول د «خاوند» ننوتنه نه شي بدلېدای
+msg_password_must_be_at_least	پټنوم باید لږ تر لږه 4 توري ولري
+msg_only_the_user_can_change	یوازې کارن پخپله خپل پټنوم بدلولی شي
+msg_only_you_can_change_your	یوازې تاسو خپل PIN بدلولی شئ
+msg_only_they_can_change_their	یوازې هغوی پخپله خپل PIN بدلولی شي
+msg_cannot_deactivate_yourself	تاسو ځان غیرفعال نه شئ کولای
+msg_table_is_already_in_use	مېز دمخه په کار دی
+msg_table_is_not_running	مېز روان نه دی
+msg_this_table_has_an_open_2	دا مېز خلاص بل لري — لومړی تادیه ثبت کړئ، بیا خالي کېږي
+msg_not_allowed_for_kitchen	د پخلنځي لپاره اجازه نشته
+msg_ticket_already_finished	ټکټ دمخه بشپړ شوی
+msg_only_a_finished_ticket_can	یوازې بشپړ شوی ټکټ بېرته راغوښتل کېدای شي
+msg_that_ticket_is_too_old	هغه ټکټ د بېرته راغوښتلو لپاره ډېر زوړ دی
+msg_cannot_recall_this_ticket	دا ټکټ بېرته نه شي راغوښتل کېدای
+msg_scheme_name_required	د سکیم نوم اړین دی
+msg_party_name_required	د اړخ نوم اړین دی
+msg_has_a_debtor_advance_balance	{name} د پوروړي/پېشکي بیلانس لري — له ړنګولو مخکې یې تصفیه یا معاف کړئ
+msg_has_a_creditor_ap_balance	{name} د پور ورکوونکي (AP) بیلانس لري — له ړنګولو مخکې یې ورکړئ یا معاف کړئ
+msg_not_allowed_to_collect_credit	د کریډیټ د راټولولو اجازه نشته
+msg_use_cash_upi_rail_or	«نغدې»، UPI/rail یا «کارت» وکاروئ
+msg_only_owner_manager_can_write	یوازې «خاوند»/«مدیر» کریډیټ معاف کولی شي
+msg_nothing_to_write_off_balance	د معافولو لپاره هېڅ نشته — بیلانس دمخه پاک دی
+msg_write_off_needs_a_reason	معافول دلیل ته اړتیا لري
+msg_nothing_payable_for_this_party	دې اړخ ته د ورکولو لپاره هېڅ نشته
+msg_only_owner_manager_can_write_2	یوازې «خاوند»/«مدیر» د ورکړې پورونه معاف کولی شي
+msg_nothing_to_write_off	د معافولو لپاره هېڅ نشته
+msg_only_the_owner_can_change_5	یوازې «خاوند» بدلولی شي چې په ټاکونکو کې کوم واحدونه ښکاره شي
+msg_unknown_unit	نامعلوم واحد '{code}'
+msg_unit_code_and_name_required	د واحد کوډ او نوم اړین دي
+msg_is_a_currency_not_a	'{code}' اسعار دي، د اندازه کولو واحد نه — پیسې هېڅکله د وزن یا اوږدوالي په څېر نه اړول کېږي
+msg_need_two_different_unit_codes	دوه بېل د واحد کوډونه اړین دي
+msg_conversion_factor_must_be_0	د اړولو ضریب باید > 0 وي
+msg_unit_does_not_exist_add	واحد '{code}' نشته — لومړی واحد اضافه کړئ
+msg_is_a_standard_unit_its	'{from_code}' معیاري واحد دی — اړونې یې ثابتې او اتومات دي. پر ځای یې بل واحد تعریف کړئ (لکه 1 بوجۍ = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) له {to_code} ({b}) سره نه شي تړل کېدای — د اندازې بېل ډولونه
+msg_that_would_make_a_loop	دا به کړۍ جوړه کړي — '{to_code}' دمخه بېرته '{from_code}' ته ځي
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) په {to_code} ({to_family}) نه شي اړول کېدای — د اندازې بېل ډولونه
+msg_converted_quantity_is_too_large	اړول شوی مقدار ډېر لوی دی
+msg_could_not_write_the_backup	بیک اپ په {path} کې ونه لیکل شو: {e}
+msg_could_not_copy_the_backup	بیک اپ {path} ته کاپي نه شو: {e}
+msg_no_backup_at	په {path} کې بیک اپ نشته
+msg_could_not_restore_the_books	بېرته راوستل نه شول — کتابونه بوخت وو؛ بیا هڅه وکړئ
+msg_not_enough_stock_for_on_3	د {name} لپاره کافي ذخیره نشته: په لاس کې {on_hand}، سمون {qty} ته اړتیا لري
+msg_is_damaged_pick_another_backup	{file} خراب دی ({check}) — بل بیک اپ وټاکئ
+msg_is_another_app_s_backup	{file} د بل اپ بیک اپ دی، نه د دې کتابونو
+msg_was_made_by_a_newer	{file} د نوي Khaynjo (سکیما {n}) لخوا جوړ شوی؛ دا بیلډ تر سکیما {SCHEMA_VERSION} پورې خلاصوي
+msg_bad_counter_draft	ناسم د کاونټر مسوده: {e}
+msg_no_open_counter_draft_with	په دې id د کاونټر خلاصه مسوده نشته
+msg_nothing_to_park_add_items	د ساتلو لپاره هېڅ نشته — ګاډۍ ته توکي اضافه کړئ
+msg_that_counter_draft_is_no	هغه د کاونټر مسوده نوره خلاصه نه ده
+msg_waitlist_entry_not_found_or	د انتظار لیست ننوتنه ونه موندل شوه یا دمخه کېنول شوي
+msg_waitlist_entry_not_found	د انتظار لیست ننوتنه ونه موندل شوه
+msg_only_unsent_lines_can_change	یوازې نالېږل شوې کرښې پخلنځی بدلولی شي
+msg_no_open_order_on_that	په هغه مېز خلاص فرمایش نشته
+msg_no_open_bill	خلاص بل نشته
+msg_need_at_least_as_many	د مساوي وېش لپاره لږ تر لږه د مېلمنو په اندازه توکي اړین دي
+msg_assign_seat_numbers_on_at	لومړی لږ تر لږه دوو ډلو توکو ته د څوکۍ شمېرې ورکړئ
+msg_no_items_in_that_category	په هغه کټګورۍ کې توکي نشته
+msg_price_cannot_be_negative	بیه منفي نه شي کېدای
+msg_give_a_percent_or_a	سلنه یا ټاکلی مبلغ ورکړئ
+msg_top_up_must_be_positive	ټاپ اپ باید مثبت وي
+msg_spend_must_be_positive	لګښت باید مثبت وي
+msg_wallet_has_only	بټوه یوازې {amount} لري
+msg_voucher_code_required	د واوچر کوډ اړین دی
+msg_voucher_amount_must_be_positive	د واوچر مبلغ باید مثبت وي
+msg_voucher_not_found	واوچر ونه موندل شو
+msg_wrong_pin	غلط PIN
+msg_is_already_clocked_in	{name} دمخه حاضري ثبت کړې
+msg_is_not_clocked_in	{name} حاضري نه ده ثبت کړې
+msg_add_at_least_one_line	لږ تر لږه یوه کرښه اضافه کړئ
+msg_purchase_order_not_found	د پېرود فرمایش ونه موندل شو
+msg_po_already_received_or_cancelled	د پېرود فرمایش دمخه ترلاسه یا لغوه شوی
+msg_unknown_product	نامعلوم محصول {pid}
+msg_no_lines_to_transfer	د لېږد لپاره کرښې نشته
+msg_bad_transfer_file	ناسم د لېږد فایل: {e}
+msg_bad_aggregator_file	ناسم د اګریګیټر فایل: {e}
+msg_at_most_dishes_at_a	په یو وار تر {GUEST_ORDER_MAX_ITEMS} ډشونو پورې
+msg_no_owner_on_books	په کتابونو کې خاوند نشته
+msg_that_dish_is_not_on	هغه ډش د مېلمنو په مینو کې نشته — هېڅ اضافه نه شو
+msg_type_a_message_first	لومړی پیغام ولیکئ
+msg_channel_must_be_sms_or	چینل باید sms یا whatsapp وي
+msg_is_not_a_quantity	"{value}" مقدار نه دی
+msg_must_be_more_than_0	"{value}" باید له 0 څخه زیات وي
+msg_write_as_item_quantity_e	"{part}" د توکی=مقدار په توګه ولیکئ، لکه وریجې=0.2
+msg_reorder_level_can_t_be	د بیا فرمایش کچه منفي نه شي کېدای
+msg_missing_kot_id	د KOT id نشته
+msg_unknown_kot	نامعلوم KOT: {id}
+msg_use_numbers_like_1_to	د 1 تر 20 په څېر شمېرې وکاروئ
+msg_add_at_most_200_tables	په یو وار تر 200 مېزونو پورې اضافه کړئ
+msg_stock_move_missing_id	په stock.move کې id نشته
+msg_stock_ran_out_while_charging	د {product_id} د حساب پر مهال ذخیره خلاصه شوه
+msg_read	لوستل {path}: {e}
+msg_write	لیکل {path}: {e}
+msg_only_the_owner_can_export	یوازې «خاوند» هټۍ د کينډۍ په توګه صادرولی شي
+msg_is_not_empty	{path} خالي نه دی
+msg_scheme_names_an_item_that	سکیم {scheme} داسې توکی یادوي چې نور په مینو کې نشته
+msg_no_usable_template_json_in	په {path} کې د کارولو وړ template.json نشته: {e}
+msg_tax_rate_must_be_between_2	د مالیې نرخ {name}: باید د 0% او 100% ترمنځ وي
+msg_recipe_names_not_in_this	{dish}: ترکیب {item} یادوي — په دې کينډۍ کې نشته
+msg_scheme_no_item_named	سکیم {scheme}: د {name} په نوم توکی نشته
+msg_shop_logo	د هټۍ لوګو: {e}
+msg_unknown_staff_role	د کارکوونکي نامعلوم رول '{role}'
+msg_unknown_kot_slip_in_shop	په shop_defaults.json کې نامعلوم kot_slip '{other}'
+msg_write_thumb	کوچنی انځور لیکل: {e}
+msg_type_the_amount_first	لومړی مبلغ ولیکئ
+msg_only_one_way_can_be	یوازې یوه طریقه خالي پاتې کېدای شي (پاتې مبلغ هغې ته ځي)
+msg_each_way_needs_an_amount	هره طریقه له صفر څخه زیات مبلغ ته اړتیا لري
+msg_the_other_ways_already_cover	نورې طریقې دمخه مبلغ پوره کوي — خالي یې لرې کړئ
+msg_the_ways_add_up_to	طریقې ټولټال {:.2} کېږي، نه {:.2}
 msg_no_table_named	د "{name}" په نوم میز نشته
 msg_cancelled_no_slip	{item} لغوه شو — په «پخلنځي» سکرین کې ښکاري؛ د KOT اتومات چاپ بند دی، نو د لغوې پرچه نشته
 msg_cancelled_slip	{item} لغوه شو — پخلنځی د لغوې پرچه ترلاسه کوي
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	فرمایش اوس په «بل» حالت کې دی؛ �
 msg_no_bill_printer	بل چاپ نه شو — د بل چاپګر نشته. ترتیبات → د بل او KOT بڼه → بل → د بل لپاره چاپګر
 dc_bills	{n} بلونه
 dc_one_bill	1 بل
+rp_today_by_close	نن (د ورځې تر بندېدو)
+rp_today_by_midnight	نن (تر نیمې شپې)
+rp_outstanding_pack	پاتې حسابونه / ډیبټ–کریډیټ
+rp_debit_credit	ډیبټ / کریډیټ (د اړخونو کتابونه)
+rp_party_aging	د اړخونو پاتې پور (موده)
+rp_whom_we_owe	چا ته پوروړي یو (ورکول)
+rp_party_net	د اړخ خالص حالت
+rp_balance_sheet_title	{venue} — بیلانس شیټ (عملیاتي)
+rp_assets	شتمنۍ
+rp_liabilities	مکلفیتونه
+rp_recent_bank	وروستی بانک / نغدي کتاب
+rp_period_books	د مودې کتابونه {from} → {to}
+rp_dr_row	ډیبټ {party} · {amount}
+rp_cr_row	کریډیټ {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} ورځې · روان
+rp_aging_due	{party} · {amount} · {n} ورځې · د ورکړې وخت
+rp_aging_overdue	{party} · {amount} · {n} ورځې · ځنډېدلی
+rp_aging_advance	{party} · {amount} · پېشکي
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} ورځې · روان
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} ورځې · د ورکړې وخت
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} ورځې · ځنډېدلی
+rp_net_they_owe	{party} · اخیستل {ar} · ورکول {ap} · خالص {net} (دوی موږ ته پوروړي دي)
+rp_net_we_owe	{party} · اخیستل {ar} · ورکول {ap} · خالص {net} (موږ دوی ته پوروړي یو)
+rp_net_squared	{party} · اخیستل {ar} · ورکول {ap} · خالص {net} (برابر)
+rp_as_of	تر {date} پورې
+rp_no_balances	هېڅ بیلانس نشته.
+rp_no_open_balances	هېڅ خلاص بیلانس نشته.
+rp_no_open_payables	هېڅ خلاص ورکول نشته.
+rp_no_ar_ap	د اخیستو/ورکولو بیلانس نشته.
+rp_no_bank_posts	تر اوسه د بانک ثبت نشته.
+rp_move_till_to_bank	{day} دخل → بانک {amount}
+rp_move_bank_to_till	{day} بانک → دخل {amount}
+rp_move_bank_in	{day} په بانک کې جمع {amount}
+rp_move_bank_out	{day} له بانک وېستل {amount}
+rp_bills	بلونه
+rp_items_sold	پلورل شوي توکي
+rp_revenue	عاید
+rp_cogs	د پلورل شویو توکو لګښت
+rp_gross	ناخالص (عاید − د توکو لګښت)
+rp_net_after_expenses	خالص (ناخالص − لګښتونه)
+rp_bank_balance_now	اوس د بانک بیلانس
+rp_they_owe_us	دوی موږ ته پوروړي دي (ډیبټ / اخیستل)
+rp_we_owe_them	موږ دوی ته پوروړي یو (کریډیټ / ورکول)
+rp_total_debit	ټول ډیبټ (اخیستل)
+rp_total_credit	ټول کریډیټ (ورکول)
+rp_age_0_7	0–7 ورځې
+rp_age_8_30	8–30 ورځې
+rp_age_31	31+ ورځې
+rp_advances_held	ترلاسه شوې پېشکي
+rp_total_we_owe	ټول ورکول
+rp_cash_in_hand	لاس کې نغدې (دخل)
+rp_debtors	پوروړي (دوی موږ ته پوروړي دي)
+rp_total_assets	ټولې شتمنۍ
+rp_creditors	پور ورکوونکي (موږ دوی ته پوروړي یو)
+rp_total_liabilities	ټول مکلفیتونه
+rp_net_position	خالص حالت (شتمنۍ − مکلفیتونه)

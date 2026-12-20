@@ -1447,6 +1447,545 @@ msg_table_order_changed	Ìbéèrè tábìlì yìí ti yípadà — ṣàyẹ̀w�
 msg_cloud_delete_pending	Afẹyinti àwọsánmà kò tíì parẹ́ ({why}). Ìmúṣiṣẹ́pọ̀ àwọsánmà yóò wà ní pípa títí yóò fi parẹ́; Khaynjo ń gbìyànjú síbẹ̀.
 msg_cloud_sign_in_ended	Ìwọlé rẹ sí àwọsánmà Khaynjo ti parí, nítorí náà ṣọ́ọ̀bù yìí kò ń ṣe afẹyinti. Wọlé lẹ́ẹ̀kan sí i ní Eto → Àkántì Khaynjo.
 msg_cloud_changes_held	A kò lè ṣe afẹyinti àyípadà {n}: àwọsánmà Khaynjo ti yà wọ́n sọ́tọ̀. Wọ́n ṣì wà lórí ẹ̀rọ yìí; a ń ṣe afẹyinti àwọn àyípadà tuntun bí a ṣe máa ń ṣe.
+msg_cloud_no_plan	Ṣọ́ọ̀bù yìí kò ní ètò Àwọsánmà láàyè — a kò ṣe afẹyinti ohunkóhun sí àwọsánmà. Ẹ̀rọ ìtajà ń ṣiṣẹ́ bí ti tẹ́lẹ̀.
+msg_cloud_plan_ended	Ètò àwọsánmà ṣọ́ọ̀bù yìí ti parí — a kò ṣe afẹyinti ohunkóhun sí àwọsánmà. Ẹ̀rọ ìtajà ń ṣiṣẹ́ bí ti tẹ́lẹ̀.
+msg_cloud_support_only	Ètò ṣọ́ọ̀bù yìí jẹ́ ti ìrànlọ́wọ́ nìkan — afẹyinti àwọsánmà kò sí nínú rẹ̀.
+msg_cloud_retrieve_only	Ètò àwọsánmà ṣọ́ọ̀bù yìí ti parí. A ṣì lè gba ẹ̀dà rẹ̀ tó wà nínú àwọsánmà; a kò ṣe afẹyinti àwọn àyípadà tuntun.
+msg_cloud_caught_up	Ó ti bá àwọsánmà dọ́gba.
+msg_cloud_sync_in_progress	Ìmúṣiṣẹ́pọ̀ ń lọ lọ́wọ́…
+msg_cloud_paused_after_wipe	Ìmúṣiṣẹ́pọ̀ dúró lẹ́yìn píparẹ́ — yan «Mu pada» tàbí «Bẹrẹ alabapade» nínú «Afẹyinti».
+msg_cloud_not_backed_up	Àyípadà {n} kò tíì ní afẹyinti.
+msg_cloud_waiting_to_apply	Àyípadà {n} láti àwọsánmà ń dúró láti lò.
+msg_cloud_unsent_and_waiting	{unsent} kò tíì ránṣẹ́ láti ibí, {n} láti àwọsánmà ń dúró láti lò.
+msg_cloud_sync_sent_received	Ìmúṣiṣẹ́pọ̀ àwọsánmà: a fi ránṣẹ́ {n} · a gbà {total} · {state}
+msg_cloud_plan_live_size	Àwọsánmà láàyè · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Àwọsánmà láàyè
+msg_cloud_plan_paid_until	Ètò àwọsánmà ṣọ́ọ̀bù yìí: {plan}, a ti sanwó títí di {date}.
+msg_cloud_plan_open_ended	Ètò àwọsánmà ṣọ́ọ̀bù yìí: {plan}.
+msg_cloud_plan_in_grace	Ètò àwọsánmà ṣọ́ọ̀bù yìí parí ní {date}. Ó ṣì ń ṣe afẹyinti fún ìgbà díẹ̀; sọ ọ́ di tuntun láti «Ṣọ́ọ̀bù ìkùukùu».
+msg_did_not_finish_a_page	"{name}" kò parí ojú-ìwé kan
+msg_did_not_finish_the_job	"{name}" kò parí iṣẹ́ ìtẹ̀wé náà
+msg_did_not_start_a_page	"{name}" kò bẹ̀rẹ̀ ojú-ìwé kan
+msg_did_not_take_the_job	"{name}" kò gba iṣẹ́ ìtẹ̀wé náà
+msg_did_not_take_the_page	"{name}" kò gba ojú-ìwé náà
+msg_took_none_of_the_job	"{printer}" kò gba nǹkankan nínú iṣẹ́ ìtẹ̀wé náà
+msg_amount_cannot_be_negative	Iye owó kò lè jẹ́ òdì
+msg_android_printmanager_refused_the_image	Android PrintManager kọ iṣẹ́ ìtẹ̀wé àwòrán náà
+msg_android_printmanager_refused_the_job	Android PrintManager kọ iṣẹ́ ìtẹ̀wé náà
+msg_android_has_no_system_printer	Android kò ní awakọ̀ ẹ̀rọ atẹ̀wé ètò fún tíkẹ́ẹ̀tì ilé-ìdáná — lo àdírẹ́sì nẹ́tíwọ̀ọ̀kì (host:9100) ní Eto → Awọn ẹrọ atẹwe
+msg_android_print_service_is_only	Iṣẹ́ ìtẹ̀wé Android wà lórí Android nìkan
+msg_app_template_is_not_offered	Àdàkọ ìṣàfilọ́lẹ̀ yìí kò sí nísinsìnyí
+msg_area_order_saved	A ti fi ètò àwọn agbègbè pamọ́
+msg_at_most_custom_bill_lines	Ìlà àdáni {n} ní ìwé-owó ló pọ̀ jù
+msg_at_most_custom_kot_lines	Ìlà àdáni {n} ní KOT ló pọ̀ jù
+msg_backup_created	A ti ṣẹ̀dá afẹ́yìntì
+msg_bluetooth_address_must_be_six	Àdírẹ́sì Bluetooth gbọ́dọ̀ jẹ́ báìtì mẹ́fà (a rí {s}) — lo bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	A kò ṣe àtìlẹ́yìn ìtẹ̀wé Bluetooth lórí ètò yìí
+msg_bluetooth_write_failed_for_pair	Kíkọ Bluetooth sí {mac} kùnà — so ẹ̀rọ atẹ̀wé pọ̀, bí Android bá sì béèrè láti gba "Àwọn ẹ̀rọ nítòsí" láàyè, gbà á kí o sì tẹ̀ ẹ́ lẹ́ẹ̀kan sí i
+msg_book_selected_add_opening_items	A ti yan ìwé — fi àwọn nǹkan ìbẹ̀rẹ̀ / kírẹ́dítì kún nísàlẹ̀, lẹ́yìn náà Ti ṣe — ṣiṣi awọn iwe-ipamọ
+msg_booking_not_found	A kò rí ìfipamọ́-àyè náà
+msg_busy	Ó ń ṣiṣẹ́ lọ́wọ́
+msg_cancelled	A ti fagilé
+msg_cannot_change_owner_setup_this	A kò lè yí ètò Eni padà lọ́nà yìí
+msg_category_set_to_add_or	A ti ṣètò ẹ̀ka sí {category} — fi nǹkan náà kún tàbí fi pamọ́ kí ó lè wà níbẹ̀
+msg_checking_whatsapp	Ń ṣàyẹ̀wò WhatsApp…
+msg_could_not_read_that_backup	A kò lè ka afẹ́yìntì yẹn
+msg_could_not_read_that_photo	A kò lè ka fọ́tò yẹn
+msg_could_not_read_the_category	A kò lè ka fọ́tò ẹ̀ka náà: {e}
+msg_could_not_read_the_file	A kò lè ka fáìlì náà: {e}
+msg_could_not_read_the_icon	A kò lè ka àmì náà: {e}
+msg_could_not_read_the_photo	A kò lè ka fọ́tò náà: {e}
+msg_could_not_read_the_picture	A kò lè ka àwòrán náà: {e}
+msg_could_not_remove_they_are	A kò lè yọ {removed_name} kúrò — wọ́n ṣì wà nínú ẹgbẹ́
+msg_could_not_start_the_copy	A kò lè bẹ̀rẹ̀ ẹ̀dà náà
+msg_count_the_drawer_and_type	Ka owó inú àpótí kí o sì tẹ iye owó náà
+msg_counted_cash_cannot_be_negative	Owó tí a kà kò lè jẹ́ òdì
+msg_creating_backup	Ń ṣẹ̀dá afẹ́yìntì…
+msg_currency	Owó: {code}
+msg_customer_has_no_phone_number	Oníbàárà kò ní nọ́mbà fóònù
+msg_customer_has_not_consented_to	Oníbàárà kò tíì gbà láti gba ìfiránṣẹ́ WhatsApp
+msg_days_must_be_a_number	Ọjọ́ gbọ́dọ̀ jẹ́ nọ́mbà (1–90)
+msg_decode_image	Ṣíṣí àwòrán: {e}
+msg_deleting_cloud_backup	Ń pa afẹ́yìntì àwọsánmà rẹ́…
+msg_device_gone	Ẹ̀rọ náà kò sí mọ́
+msg_diagnostics_level	Ìpele àyẹ̀wò: {level}
+msg_diagnostics_not_ready	Àyẹ̀wò kò tíì ṣetán
+msg_downloaded_shelf_is_empty	Pẹpẹ àwọn ohun tí a gbà sílẹ̀ ṣófo
+msg_encode_webp	Kíkó WebP: {e}
+msg_enter_seconds_as_a_number	Tẹ ìṣẹ́jú-àáyá gẹ́gẹ́ bí nọ́mbà (3–60)
+msg_factor_must_be_a_number	Ìlọ́po gbọ́dọ̀ jẹ́ nọ́mbà > 0
+msg_finish_owner_pin_setup_before	Parí ètò PIN Eni kí o tó fi òṣìṣẹ́ kún
+msg_gateway_address_or_token_is	Àdírẹ́sì ẹnu-ọ̀nà tàbí tókìn ṣófo
+msg_guest_name_required	A nílò orúkọ àlejò
+msg_guests_can_t_be_negative	Iye àlejò kò lè jẹ́ òdì
+msg_guests_must_be_a_whole	Iye àlejò gbọ́dọ̀ jẹ́ odidi nọ́mbà
+msg_icon_selected_tap_save_brand	A ti yan àmì — tẹ Fi ami iyasọtọ pamọ
+msg_importing_the_menu_template_on	Ń gbé àdàkọ àkójọ oúnjẹ wọlé lórí ẹ̀rọ ṣọ́ọ̀bù…
+msg_items_must_be_a_number	Àwọn nǹkan gbọ́dọ̀ jẹ́ nọ́mbà (1–100)
+msg_local_wipe_done_cloud_delete	A ti pa ti agbègbè rẹ́; píparẹ́ àwọsánmà nílò ìgbà tí a ti wọlé
+msg_login_saved_for	A ti fi ìwọlé pamọ́ fún {who}
+msg_making_backup_copy	Ń ṣe ẹ̀dà afẹ́yìntì…
+msg_menu_photos_ready	Àwọn fọ́tò àkójọ oúnjẹ ti ṣetán ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json kò sí
+msg_missing_product	Ọjà kò sí
+msg_name_required	A nílò orúkọ
+msg_new_pairing_code_devices_already	Kóòdù ìsopọ̀ tuntun {code} — àwọn ẹ̀rọ tí a ti so pọ̀ tẹ́lẹ̀ ń ṣiṣẹ́ síbẹ̀
+msg_new_party_form_cleared	Alájọṣòwò tuntun — a ti pa fọ́ọ̀mù rẹ́
+msg_no_autostart_folder_on_this	Kò sí fódà ìbẹ̀rẹ̀-aládàáṣe lórí ètò yìí
+msg_no_books_open	Kò sí ìwé tí ó ṣí
+msg_no_branch_matches	Kò sí ẹ̀ka ṣọ́ọ̀bù tí ó bá "{branch}" mu
+msg_no_home_folder_on_this	Kò sí fódà ilé lórí ètò yìí
+msg_no_local_server_tests_use	Kò sí Ẹ̀rọ olupin agbègbè (àwọn ìdánwò ń lo ìwé tiwọn)
+msg_no_local_server_yet_choose	Kò tíì sí Ẹ̀rọ olupin agbègbè — yan ipò Ẹrọ olupin
+msg_no_menu_item_named	Kò sí nǹkan àkójọ oúnjẹ tí a ń pè ní '{name}'
+msg_no_store_path_to_save	Kò sí ọ̀nà ìpamọ́ láti fi àwọn ẹ̀rọ atẹ̀wé pamọ́
+msg_no_such_uncleared_movement	Kò sí ìṣípòpadà tí kò tíì yanjú bẹ́ẹ̀
+msg_not_a_picker_row	Kì í ṣe ìlà olùyàn
+msg_not_a_unit_row	Kì í ṣe ìlà ẹ̀yọ
+msg_not_allowed	A kò gbà á láàyè
+msg_not_allowed_for_your_role	A kò gbà á láàyè fún ipa rẹ
+msg_not_allowed_to_change_whatsapp	A kò gbà ọ́ láàyè láti yí ìfọwọ́sí WhatsApp padà
+msg_not_allowed_to_change_whatsapp_2	A kò gbà ọ́ láàyè láti yí ètò WhatsApp padà
+msg_not_allowed_to_send_whatsapp	A kò gbà ọ́ láàyè láti fi ìwé-owó ránṣẹ́ lórí WhatsApp
+msg_not_allowed_to_test_whatsapp	A kò gbà ọ́ láàyè láti dán WhatsApp wò
+msg_not_base64	Kì í ṣe base64
+msg_nothing_called_in_stock	Kò sí ohun tí a ń pè ní "{item}" nínú ọjà
+msg_nothing_to_attach	Kò sí nǹkan láti so mọ́ ọn
+msg_os_document_needs_a_system	Ìwé OS nílò ìlà ìtẹ̀wé ètò — ẹ̀rọ tààrà ni èyí. Yan ESC/POS, tàbí lo ìlà tí ó ní orúkọ.
+msg_only_owner_can_add_branches	Eni nìkan ló lè fi ẹ̀ka ṣọ́ọ̀bù kún
+msg_only_owner_can_change_in	Eni nìkan ló lè yí àmì ìdánimọ̀ inú ìṣàfilọ́lẹ̀ padà
+msg_only_owner_can_export_a	Eni nìkan ló lè gbé ọjọ́ ẹ̀ka ṣọ́ọ̀bù jáde
+msg_only_owner_can_import_a	Eni nìkan ló lè gbé ọjọ́ ẹ̀ka ṣọ́ọ̀bù wọlé
+msg_only_owner_can_see_the	Eni nìkan ló lè rí àkópọ̀ náà
+msg_only_owner_can_switch_branch	Eni nìkan ló lè yí ẹ̀ka ṣọ́ọ̀bù padà
+msg_opening_csv_picker	Ń ṣí olùyàn CSV…
+msg_opening_cash_cannot_be_negative	Owó ìbẹ̀rẹ̀ kò lè jẹ́ òdì
+msg_opening_cloud_shop	Ń ṣí ṣọ́ọ̀bù àwọsánmà…
+msg_opening_credit_for	Kírẹ́dítì ìbẹ̀rẹ̀ fún {party}
+msg_opening_file_picker	Ń ṣí olùyàn fáìlì…
+msg_opening_icon_picker	Ń ṣí olùyàn àmì…
+msg_opening_image_picker	Ń ṣí olùyàn àwòrán…
+msg_opening_logo_picker	Ń ṣí olùyàn àmì-ìdánimọ̀…
+msg_opening_photo_picker	Ń ṣí olùyàn fọ́tò…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Kọ́kọ́ so till àfikún yìí pọ̀ mọ́ ẹ̀rọ ṣọ́ọ̀bù
+msg_payment_qr_cleared	A ti pa QR ìsanwó rẹ́
+msg_photo_selected	A ti yan fọ́tò: {file}
+msg_pick_a_category_first	Kọ́kọ́ yan ẹ̀ka kan
+msg_pick_a_party_first_parties	Kọ́kọ́ yan alájọṣòwò kan (táàbù Àwọn alájọṣòwò)
+msg_pick_a_public_template	Yan àdàkọ gbangba kan
+msg_pick_a_staff_member_to	Yan òṣìṣẹ́ kan láti dà kọ — kì í ṣe Eni
+msg_pick_a_template	Yan àdàkọ kan
+msg_pick_who_to_edit_first	Kọ́kọ́ yan ẹni tí o fẹ́ ṣàtúnṣe — lẹ́yìn náà Yọ ti o yan kuro
+msg_picker_cancelled	A ti fagilé olùyàn
+msg_preset	Ètò tí a ṣe tẹ́lẹ̀: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Iye gbọ́dọ̀ jẹ́ odidi nọ́mbà
+msg_quantity_must_be_more_than	Iye gbọ́dọ̀ ju òdo lọ
+msg_read_image	Kíka àwòrán: {e}
+msg_receipt_copied_file_not_saved	A ti da ìwé-ẹ̀rí ìsanwó kọ · a kò fi fáìlì pamọ́ ({e})
+msg_reorder_level_must_be_a	Ìpele àtúnrà gbọ́dọ̀ jẹ́ odidi nọ́mbà
+msg_restored_from_the_books_before	A ti dá padà láti {backup} — a ti fi àwọn ìwé ti ìṣáájú pamọ́ gẹ́gẹ́ bí {saved}
+msg_restoring_backup	Ń dá afẹ́yìntì padà…
+msg_restoring_from_cloud	Ń dá padà láti àwọsánmà…
+msg_roll_up_ready	Àkópọ̀ ti ṣetán
+msg_select_an_entry_first	Kọ́kọ́ yan àkọsílẹ̀ kan
+msg_server_database_missing	Ibi-ìpamọ́ dátà Ẹ̀rọ olupin kò sí
+msg_server_not_found	A kò rí Ẹ̀rọ olupin
+msg_set_a_upi_id_vpa	Ṣètò UPI ID (VPA) ní Eto → Bill kika
+msg_set_amount_must_be_a	Iye tí a ṣètò gbọ́dọ̀ jẹ́ nọ́mbà
+msg_set_up_owner_first_then	Kọ́kọ́ ṣètò Eni, lẹ́yìn náà fi òṣìṣẹ́ kún ní Egbe
+msg_sign_in_required	A nílò ìwọlé
+msg_sign_in_to_cloud_to	Wọlé sí àwọsánmà láti pa afẹ́yìntì rẹ́
+msg_sign_in_to_cloud_to_2	Wọlé sí àwọsánmà láti dá padà
+msg_stamp_cleared	A ti pa òǹtẹ̀ rẹ́
+msg_starting_with_this_computer_is	Bíbẹ̀rẹ̀ pẹ̀lú kọ̀ǹpútà yìí kò sí níbí
+msg_station_not_found	A kò rí ibùdó náà
+msg_storage_error	Àṣìṣe ìpamọ́: {e}
+msg_that_booking_is_no_longer	Ìfipamọ́-àyè yẹn kò ṣí mọ́
+msg_this_bill_has_no_customer	Ìwé-owó yìí kò ní oníbàárà — yan alájọṣòwò tí ó ní fóònù àti ìfọwọ́sí
+msg_this_install_already_has_a	Ìfisórí yìí ti ní Ẹ̀rọ olupin ṣọ́ọ̀bù tẹ́lẹ̀ — lo Eto → Afẹyinti → Mu afẹyinti pada.
+msg_type_a_new_pin_a	Tẹ PIN tuntun, ọ̀rọ̀ ìgbaniwọlé tuntun, tàbí méjèèjì
+msg_type_an_area_name_e	Tẹ orúkọ agbègbè (bí àpẹẹrẹ AC)
+msg_type_like_buy_2_thali	Tẹ báyìí: Ra Thali 2 gba Chaas 1
+msg_type_the_branch_name_to	Tẹ orúkọ ẹ̀ka ṣọ́ọ̀bù tí o fẹ́ yí sí
+msg_type_the_uncleared_from_the	Tẹ # èyí tí kò tíì yanjú láti inú àtòjọ
+msg_usb_printer_not_found_plug	A kò rí ẹ̀rọ atẹ̀wé USB {vid}:{pid} — so ó mọ́ (OTG/host) tàbí lo host:9100
+msg_usb_printer_not_found_plug_2	A kò rí ẹ̀rọ atẹ̀wé USB {vid}:{pid} — so ó mọ́ tàbí lo host:9100
+msg_usb_printing_is_not_supported	A kò ṣe àtìlẹ́yìn ìtẹ̀wé USB lórí ètò yìí
+msg_usb_write_failed_for_usb	Kíkọ USB sí usb:{key} kùnà — so mọ́ pẹ̀lú OTG kí o sì fún un ní àṣẹ USB
+msg_usb_has_no_cups_queue	USB {vid}:{pid} kò ní ìlà CUPS — fi ẹ̀rọ atẹ̀wé kún ní Ètò Sístẹ́mù → Awọn ẹrọ atẹwe, tàbí lo host:9100
+msg_unknown_booking_status	Ipò ìfipamọ́-àyè tí a kò mọ̀
+msg_unknown_picker_row	Ìlà olùyàn tí a kò mọ̀
+msg_unlock_as_owner_to_change	Ṣí i gẹ́gẹ́ bí Eni láti yí àmì ìdánimọ̀ padà
+msg_whatsapp_cloud_is_not_configured	A kò tíì ṣètò WhatsApp Cloud lórí Ẹ̀rọ olupin
+msg_whatsapp_key_file_is_damaged	Fáìlì kọ́kọ́rọ́ WhatsApp ti bàjẹ́ — Yọ ìsopọ̀ kúrò kí o sì tún so pọ̀
+msg_whatsapp_outcome_unknown_after_upload	A kò mọ àbájáde WhatsApp lẹ́yìn ìgbéjáde — ṣàyẹ̀wò àpótí ìjáde kí o tó tún gbìyànjú ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	A kò mọ àbájáde WhatsApp — ṣàyẹ̀wò àpótí ìjáde kí o tó tún gbìyànjú ({m})
+msg_windows_does_not_know_the	Windows kò mọ ẹ̀rọ atẹ̀wé "{name}"
+msg_write_webp	Kíkọ WebP: {e}
+msg_you_cannot_change_your_own	O kò lè yí àwọn ojú-ìbòjú tàbí ẹ̀tọ́ tìrẹ padà — béèrè lọ́wọ́ Eni
+msg_a_slip_could_not_be	a kò lè ya ìwé kékeré kan tàbí fi ránṣẹ́ (àṣìṣe inú) — tẹ̀ ẹ́ lẹ́ẹ̀kan sí i
+msg_bad_bluetooth_address	àdírẹ́sì Bluetooth tí kò tọ́ {mac}
+msg_bad_usb_id	USB id tí kò tọ́
+msg_bad_usb_id_use_usb	USB id tí kò tọ́ {raw} — lo usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	a kò lè ṣí sọ́kẹ́ẹ̀tì Bluetooth — ṣé a ti fi BlueZ sórí, ṣé Bluetooth sì wà ní títàn?
+msg_cannot_open_usb_printer_windows	a kò lè ṣí ẹ̀rọ atẹ̀wé USB {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	a kò lè ṣí {port} fún {what} (Windows error {code}) — ṣé ó wà ní títàn, ṣé ó sì wà nítòsí?
+msg_cannot_open	a kò lè ṣí {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	a kò lè dé ẹ̀rọ atẹ̀wé Bluetooth {mac} ({err}) — kọ́kọ́ so ó pọ̀ nínú ètò sístẹ́mù
+msg_content_targets_exist_on_android	àwọn ibi-àfojúsùn content:// wà lórí Android nìkan
+msg_content_write_failed	kíkọ content:// kùnà
+msg_decrypt_failed_reconnect_whatsapp_credential	ṣíṣí àṣírí kùnà — tún so àwọn ìwé-ẹ̀rí WhatsApp pọ̀
+msg_encrypt_failed	fífi àṣírí bò kùnà
+msg_full_patch_missing_books	àtúnṣe kíkún kò ní àwọn ìwé
+msg_held_job_could_not_be	a kò lè pa iṣẹ́ ìtẹ̀wé tí a dá dúró {job} rẹ́ (Windows error {code}); a kà: {read}
+msg_last_session_mode_must_be	ipò ìgbà tó kẹ́yìn gbọ́dọ̀ jẹ́ server tàbí client
+msg_lp_did_not_start	lp kò bẹ̀rẹ̀ ({e})
+msg_lpstat_did_not_start	lpstat kò bẹ̀rẹ̀ ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key kò sí
+msg_no_bluetooth_com_port_for	kò sí ibudo COM Bluetooth fún {mac} — so ẹ̀rọ atẹ̀wé pọ̀ kí o sì mú ibudo serial ṣiṣẹ́
+msg_no_bluetooth_serial_device_for	kò sí ẹ̀rọ serial Bluetooth fún {mac} — so ẹ̀rọ atẹ̀wé pọ̀ ní Ètò Sístẹ́mù
+msg_no_printing_system_cups_add	kò sí ètò ìtẹ̀wé (CUPS) — fi ẹ̀rọ atẹ̀wé ilé-ìdáná kún gẹ́gẹ́ bí host:9100 ní Eto → Awọn ẹrọ atẹwe
+msg_pick_a_real_printer	yan ẹ̀rọ atẹ̀wé gidi kan
+msg_pick_the_kitchen_printer_by	yan ẹ̀rọ atẹ̀wé ilé-ìdáná nípa orúkọ, tàbí lo àdírẹ́sì nẹ́tíwọ̀ọ̀kì (host:9100) ní Eto → Awọn ẹrọ atẹwe
+msg_print_worker_failed_to_start	òṣìṣẹ́ ìtẹ̀wé kò lè bẹ̀rẹ̀ ({e})
+msg_print_worker_stopped_restart_the	òṣìṣẹ́ ìtẹ̀wé ti dúró — tún ìṣàfilọ́lẹ̀ bẹ̀rẹ̀, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i
+msg_printing_is_not_supported_on	a kò ṣe àtìlẹ́yìn ìtẹ̀wé lórí ètò yìí
+msg_secret_blob_too_short	àpò àṣírí kéré jù
+msg_the_driver_of_did_not	awakọ̀ "{name}" kò fi ètò rẹ̀ hàn
+msg_the_driver_of_did_not_2	awakọ̀ "{name}" kò ṣí
+msg_the_driver_of_does_not	awakọ̀ "{name}" kò sọ irú ìwé tí a ṣètò rẹ̀ sí
+msg_the_driver_of_does_not_2	awakọ̀ {queue} kò sọ irú ìwé tí a ṣètò rẹ̀ sí
+msg_the_driver_of_lists_no	awakọ̀ {queue} kò ṣe àtòjọ ìwọ̀n ìwé kankan
+msg_the_job_could_not_be	a kò lè dá iṣẹ́ ìtẹ̀wé dúró (Windows error {code})
+msg_the_job_s_size_could	a kò lè ka ìwọ̀n iṣẹ́ ìtẹ̀wé (Windows error {code})
+msg_the_paper_is_chosen_in	a ń yan ìwé nínú àpótí ìtẹ̀wé ètò
+msg_the_paper_sizes_of_could	a kò lè ka àwọn ìwọ̀n ìwé ti {queue} ({e})
+msg_the_slip_could_not_be	a kò lè ya ìwé kékeré náà
+msg_the_spooled_job_could_not	a kò lè ka iṣẹ́ ìtẹ̀wé tí ó wà ní ìlà (Windows error {code}); ìwọ̀n {size}
+msg_thermal_bytes_need_network_bluetooth	àwọn báìtì thermal nílò nẹ́tíwọ̀ọ̀kì, Bluetooth, USB, tàbí ìlà tí ó ní orúkọ — ìtẹ̀wé Android wà fún ìwé OS
+msg_this_computer_has_no_default	kọ̀ǹpútà yìí kò ní ẹ̀rọ atẹ̀wé àkọ́kọ́
+msg_this_computer_has_no_printing	kọ̀ǹpútà yìí kò ní ètò ìtẹ̀wé (CUPS) — a ṣí ìwé kékeré náà dípò rẹ̀
+msg_ws_closed	ws ti tì
+msg_ws_handshake_closed	ìkíni ws ti tì
+msg_ws_handshake_too_large	ìkíni ws tóbi jù
+msg_ws_send_failed	fífi ránṣẹ́ ws kùnà
+msg_ws_silent	ws dákẹ́
+msg_ws_upgrade_refused	a kọ ìgbéga ws: {why}
+msg_is_not_a_printer_address	{addr} kì í ṣe àdírẹ́sì ẹ̀rọ atẹ̀wé
+msg_for_kitchen_tickets_prefer_a	{detail} — fún tíkẹ́ẹ̀tì ilé-ìdáná, ó dára jù láti lo àdírẹ́sì nẹ́tíwọ̀ọ̀kì (host:9100) ní Eto → Awọn ẹrọ atẹwe
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} nílò ìlà CUPS raw tàbí lo host:9100
+msg_set_your_price_then_add	{name} — ṣètò iye owó rẹ, lẹ́yìn náà Fi ohun akojọ aṣayan kun
+msg_did_not_take_the_whole	{what} kò gba gbogbo tíkẹ́ẹ̀tì náà
+msg_empty_file	Fáìlì náà ṣófo
+msg_unknown_guest_list	Àkójọ àlejò tí a kò mọ̀ “{other}”
+msg_party_not_found	A kò rí oníbàárà tàbí olùpèsè náà
+msg_unknown_menu_template	Àwòṣe àkójọ oúnjẹ tí a kò mọ̀ “{template_id}”
+msg_csv_must_be_utf_8	CSV gbọ́dọ̀ jẹ́ ọ̀rọ̀ UTF-8
+msg_unknown_bank_movement	Ìṣípòpadà báńkì tí a kò mọ̀
+msg_branch_not_found	A kò rí ẹ̀ka náà
+msg_only_owner_or_admin_can	Olóhun tàbí Alábòójútó nìkan ló lè pa ìtàn rẹ́
+msg_that_item_is_no_longer	Nǹkan yẹn kò sí nínú «Àwọn oúnjẹ» mọ́
+msg_private_code_must_be_digits	Kóòdù àdáni gbọ́dọ̀ jẹ́ nọ́ńbà {PRIVATE_CODE_LEN}
+msg_private_code_must_be_digits_2	Kóòdù àdáni gbọ́dọ̀ jẹ́ nọ́ńbà nìkan
+msg_unsupported_catalogue_index_schema_want	A kò ṣe àtìlẹ́yìn fún ètò atọ́ka kátálọ́ọ̀gì {n} (a fẹ́ {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	A kò ṣe àtìlẹ́yìn fún ètò ìwé àlàyé kátálọ́ọ̀gì {n} (a fẹ́ {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Ìwé àlàyé kátálọ́ọ̀gì kò ní id
+msg_catalogue_manifest_missing_title	Ìwé àlàyé kátálọ́ọ̀gì kò ní àkọlé
+msg_template_id_required	A nílò id àwòṣe
+msg_unsafe_catalogue_path	Ọ̀nà kátálọ́ọ̀gì tí kò ní ààbò “{rel}”
+msg_download_state	ipò ìgbàsílẹ̀: {e}
+msg_checksum_mismatch	Checksum kò bára mu: {rel}
+msg_unsupported_items_index_schema_want	A kò ṣe àtìlẹ́yìn fún ètò atọ́ka nǹkan {n} (a fẹ́ {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Àwọn àpò selifu wà fún gbogbo ènìyàn nìkan
+msg_stub_template	àwòṣe ìgbà díẹ̀: {e}
+msg_catalogue_manifest_missing_template	Ìwé àlàyé kátálọ́ọ̀gì kò ní àwòṣe
+msg_template_checksum_mismatch	Checksum àwòṣe kò bára mu
+msg_no_template_json_in	Kò sí template.json nínú {path}
+msg_currency_scale_overflow	Ìwọ̀n owó ti kọjá ààlà
+msg_amount_overflow	Iye owó ti kọjá ààlà
+msg_money_overflow	Owó ti kọjá ààlà
+msg_bad_modifier_price_for	Iye owó àfikún kò tọ́ fún “{name}”
+msg_modifier_price_cannot_be_negative	Iye owó àfikún kò lè kéré sí òdo
+msg_option_group_needs_a_name	Ẹgbẹ́ àṣàyàn nílò orúkọ (fún àpẹẹrẹ Size*: Small=199 tàbí Toppings+3: …)
+msg_bad_max_after_in_use	Òkè ààlà lẹ́yìn + nínú “{raw}” kò tọ́ — lo Toppings+3:
+msg_add_on_max_is_at	Òkè ààlà àfikún jẹ́ 20 ní pọ̀jù
+msg_bad_schedule_price_in	Iye owó àkókò kò tọ́ nínú “{part}”
+msg_schedule_price_cannot_be_negative	Iye owó àkókò kò lè kéré sí òdo
+msg_schedule_window_needs_a_time	Àkókò ètò nílò ààlà àkókò
+msg_schedule_needs_hh_mm_hh	Ètò àkókò nílò HH:MM-HH:MM nínú “{part}”
+msg_time_range_needs_hh_mm	Ààlà àkókò nílò HH:MM-HH:MM, a rí “{s}”
+msg_bad_time_want_hh_mm	Àkókò “{s}” kò tọ́ (a fẹ́ HH:MM)
+msg_bad_day	Ọjọ́ “{a}” kò tọ́
+msg_not_a_branch_snapshot	Kì í ṣe àwòrán ìpamọ́ ẹ̀ka: {e}
+msg_not_a_plain_http_s	kì í ṣe àdírẹ́sì http(s) lásán
+msg_a_development_build_talks_only	ẹ̀dà ìdàgbàsókè ń bá ẹ̀rọ yìí tàbí LAN sọ̀rọ̀ nìkan, kì í ṣe {host}
+msg_a_release_build_talks_to	ẹ̀dà ìtújáde ń bá olùpín gidi sọ̀rọ̀ lórí https nìkan
+msg_a_release_build_never_talks	ẹ̀dà ìtújáde kì í bá àdírẹ́sì agbègbè tàbí LAN sọ̀rọ̀ láé ({host})
+msg_type_a_range_like_d1	Tẹ ààlà kan bí D1-D20
+msg_quantity_required	A nílò iye
+msg_quantity_must_be_a_number	Iye gbọ́dọ̀ jẹ́ nọ́ńbà
+msg_amount_required	A nílò iye owó
+msg_invalid_amount	Iye owó kò tọ́
+msg_too_many_decimal_places	Àwọn nọ́ńbà lẹ́yìn àmì ìdá pọ̀ jù
+msg_invalid_percent	Ìdá-ọgọ́rùn-ún kò tọ́
+msg_percent_must_be_between_0	Ìdá-ọgọ́rùn-ún gbọ́dọ̀ wà láàrin 0 àti 100
+msg_this_template_is_for_not	Àwòṣe yìí wà fún {app}, kì í ṣe Khaynjo
+msg_this_template_needs_a_newer	Àwòṣe yìí nílò Khaynjo tuntun — kọ́kọ́ ṣe àtúnṣe áàpù náà
+msg_windows_did_not_allow_it	Windows kò gbà á láàyè (a kọ ìbéèrè alábòójútó)
+msg_the_firewall_rule_was_not	A kò fi òfin firewall kún un — béèrè lọ́wọ́ ẹni tó ń ṣàkóso àkántì alábòójútó PC yìí
+msg_no_admin_prompt_on_this	Kò sí ìbéèrè alábòójútó lórí kọ̀ǹpútà yìí (pkexec: {e}) — ṣí TCP {DEFAULT_PORT} àti UDP {DISCOVERY_PORT} nínú firewall rẹ̀
+msg_the_firewall_still_blocks_tcp	Firewall ṣì ń dí TCP {DEFAULT_PORT} — ṣí i nínú ètò firewall
+msg_could_not_free_port_for	A kò lè tú port {DEFAULT_PORT} sílẹ̀ fún ṣọ́ọ̀bù yìí — tún áàpù náà bẹ̀rẹ̀
+msg_shop_lan_is_starting_tap	LAN ṣọ́ọ̀bù ń bẹ̀rẹ̀ — tún tẹ «Gba afikun tabili owó»
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} ń lò lọ́wọ́ — pa áàpù ṣọ́ọ̀bù kejì lórí kọ̀ǹpútà yìí, lẹ́yìn náà tún tẹ «Gba afikun tabili owó» ({e})
+msg_every_sent_dish_is_skipped	A fò gbogbo oúnjẹ tí a ti fi ránṣẹ́ — tẹ «Ninu titẹ» lórí àwọn tí o fẹ́ tún tẹ̀
+msg_missing_kot_id_send_a	Kò sí id KOT — kọ́kọ́ fi KOT ránṣẹ́, lẹ́yìn náà tún tẹ̀ ẹ́
+msg_kot_has_no_dishes_to	KOT {kot_no} kò ní oúnjẹ láti tẹ̀
+msg_not_allowed_to_reprint_kitchen	O kò ní àṣẹ láti tún ìwé ilé ìdáná tẹ̀: {name}
+msg_no_cancelled_dishes_on_this	Kò sí oúnjẹ tí a fagi lé lórí àṣẹ yìí
+msg_not_allowed_to_print_kitchen	O kò ní àṣẹ láti tẹ ìwé ilé ìdáná: {name}
+msg_connection_closed_before_the_request	ìsopọ̀ ti pa kí ìbéèrè tó parí
+msg_customer_not_found_pick_an	A kò rí oníbàárà — yan ẹni tó ti wà tẹ́lẹ̀
+msg_customer_required	A nílò oníbàárà
+msg_bad_pay_method	ọ̀nà ìsanwó kò tọ́
+msg_table_not_found_2	a kò rí tábìlì
+msg_needs_a_customer	{what} nílò oníbàárà
+msg_multi_tender_sale_must_use	Títà tí a san ní ọ̀nà púpọ̀ gbọ́dọ̀ lo ọ̀nà ìsanwó pínpín
+msg_amount_does_not_fit_in	Iye owó {value} kò wọ inú nọ́ńbà odidi 64-bit (ó kọjá ààlà)
+msg_expected_a_whole_number_got	A retí nọ́ńbà odidi, a rí {value}
+msg_could_not_build_bill_image	a kò lè ṣe àwòrán ìwé owó
+msg_these_books_were_written_by	Khaynjo tuntun ló kọ àwọn ìwé àkọsílẹ̀ yìí (ètò {from}). Fi ẹ̀dà yẹn sórí ẹ̀rọ láti ṣí wọn — ẹ̀dà yìí ń ṣí ètò {SCHEMA_VERSION} àti èyí tó ti pẹ́ jù nìkan. A kò yí àwọn fáìlì rẹ padà.
+msg_could_not_check_the_books	A kò lè ṣàyẹ̀wò àwọn ìwé àkọsílẹ̀: {e}
+msg_these_books_are_damaged_restore	Àwọn ìwé àkọsílẹ̀ yìí ti bàjẹ́ ({check}). Dá afẹ́yìntì padà láti «Eto → Afẹyinti» (tàbí da .sqlite3 tó dára kọ sínú fódà backups). A kò ṣe àtúnṣe fáìlì náà.
+msg_owner_pin_is_already_set	A ti ṣètò PIN Olóhun tẹ́lẹ̀
+msg_pin_must_be_4_12	PIN gbọ́dọ̀ jẹ́ nọ́ńbà 4–12
+msg_owner_account_missing	Àkántì Olóhun kò sí
+msg_no_pin_reset_is_pending	Kò sí àtúnṣètò PIN tó ń dúró
+msg_choose_a_pin_other_than	Yan PIN mìíràn yàtọ̀ sí 0000
+msg_pairing_code_missing	kóòdù ìsopọ̀ kò sí
+msg_server_address_required	A nílò àdírẹ́sì olùpín
+msg_server_id_missing	id olùpín kò sí
+msg_opening_credit_is_only_during	Gbèsè ìbẹ̀rẹ̀ wà nígbà ìṣètò nìkan
+msg_only_the_owner_can_seed	Olóhun nìkan ló lè fi gbèsè ìbẹ̀rẹ̀ sílẹ̀
+msg_opening_balance_must_be_0	Iye ìbẹ̀rẹ̀ gbọ́dọ̀ jẹ́ > 0
+msg_table_name_required	A nílò orúkọ tábìlì
+msg_a_table_named_already_exists	Tábìlì tí orúkọ rẹ̀ ń jẹ́ {name} ti wà tẹ́lẹ̀
+msg_this_table_has_an_open	Tábìlì yìí ní àṣẹ tó ṣí sílẹ̀ — kọ́kọ́ ṣe ìwé owó rẹ̀, gbé e lọ, tàbí sọ tábìlì di òfo
+msg_product_not_found	A kò rí ọjà náà
+msg_no_printer_for_that_place	Kò sí ẹ̀rọ atẹ̀wé fún ibẹ̀ — yan ọ̀kan lórí ẹ̀rọ àkọ́kọ́ ṣọ́ọ̀bù
+msg_kitchen_no_station_does_not	Ilé ìdáná (láìsí ibùdó) kì í tẹ̀wé
+msg_enter_at_least_one_payment	Tẹ iye ìsanwó kan ó kéré tán
+msg_do_not_nest_mixed_pay	Má ṣe fi ìsanwó àdàpọ̀ sínú òmíràn
+msg_use_cash_upi_card_and	Lo «Owó ọwọ́», UPI, «Kaadi», àti/tàbí «Lori iroyin»
+msg_each_tender_can_appear_only	Ọ̀nà ìsanwó kọ̀ọ̀kan lè farahàn lẹ́ẹ̀kan ṣoṣo
+msg_pick_a_customer_for_the	Yan oníbàárà fún apá «Lori iroyin»
+msg_payment_parts_must_equal_bill	Àwọn apá ìsanwó ({sum}) gbọ́dọ̀ dọ́gba pẹ̀lú ìwé owó ({charged})
+msg_a_0_bill_needs_one	Ìwé owó ₹0 nílò ọ̀nà ìsanwó kan ní ₹0
+msg_each_payment_amount_must_be	Iye ìsanwó kọ̀ọ̀kan gbọ́dọ̀ jẹ́ > 0
+msg_expense_must_be_0	Ìnáwó gbọ́dọ̀ jẹ́ > 0
+msg_not_allowed_to_log_expenses	O kò ní àṣẹ láti kọ ìnáwó sílẹ̀
+msg_say_how_the_expense_was	Sọ bí a ṣe san ìnáwó náà
+msg_payment_parts_must_equal_the	Àwọn apá ìsanwó ({sum}) gbọ́dọ̀ dọ́gba pẹ̀lú ìnáwó ({amount_paise})
+msg_each_part_must_be_0	Apá kọ̀ọ̀kan gbọ́dọ̀ jẹ́ > 0, kí a sì san án pẹ̀lú owó ọwọ́, báńkì, UPI/rail, tàbí káàdì
+msg_amount_must_be_0	Iye owó gbọ́dọ̀ jẹ́ > 0
+msg_not_allowed_to_post_bank	O kò ní àṣẹ láti kọ ìṣípòpadà báńkì sílẹ̀
+msg_bank_movement_not_found	A kò rí ìṣípòpadà báńkì náà
+msg_unknown_language	Èdè tí a kò mọ̀
+msg_unknown_country_code	Kóòdù orílẹ̀-èdè tí a kò mọ̀ “{code}”
+msg_tax_rate_name_required	A nílò orúkọ ìwọ̀n owó-orí
+msg_tax_rate_must_be_between	Ìwọ̀n owó-orí gbọ́dọ̀ wà láàrin 0% àti 100%
+msg_tax_rate_not_found	A kò rí ìwọ̀n owó-orí náà
+msg_no_tax_rate_named_type	Kò sí ìwọ̀n owó-orí tí orúkọ rẹ̀ ń jẹ́ “{typed}” — tẹ orúkọ tàbí ìdá-ọgọ́rùn-ún
+msg_tax_must_be_between_0	Owó-orí % gbọ́dọ̀ wà láàrin 0 àti 100
+msg_only_the_owner_can_change	Olóhun nìkan ló lè yí àwọn tábìlì owó àfikún padà
+msg_only_the_owner_can_change_2	Olóhun nìkan ló lè yí títà olówó òdo padà
+msg_period_must_be_1_90	Àkókò gbọ́dọ̀ jẹ́ ọjọ́ 1–90
+msg_show_between_1_and_100	Fi nǹkan tó wà láàrin 1 àti 100 hàn
+msg_use_jpg_jpeg_png_or	Lo jpg, jpeg, png, tàbí webp (a ó fi pamọ́ bí WebP)
+msg_business_name_required	A nílò orúkọ iṣẹ́ òwò
+msg_active_branch_missing	Ẹ̀ka tó ń ṣiṣẹ́ kò sí
+msg_branch_name_required	A nílò orúkọ ẹ̀ka
+msg_branch_name_already_used	A ti lo orúkọ ẹ̀ka yìí tẹ́lẹ̀
+msg_category_not_found	A kò rí ẹ̀ka oúnjẹ náà
+msg_category_name_required	A nílò orúkọ ẹ̀ka oúnjẹ
+msg_station_name_required	A nílò orúkọ ibùdó
+msg_a_kitchen_station_named_already	Ibùdó ilé ìdáná tí orúkọ rẹ̀ ń jẹ́ {name} ti wà tẹ́lẹ̀
+msg_station_required	A nílò ibùdó
+msg_stock_change_must_not_be	Ìyípadà ìpamọ́ kò gbọ́dọ̀ jẹ́ òdo
+msg_not_enough_stock_for_on	Ìpamọ́ kò tó fún {item}: {on_hand} ló wà
+msg_purchase_needs_at_least_one	Ìrajà nílò nǹkan kan ó kéré tán
+msg_on_account_purchase_needs_a	Ìrajà lórí àkántì nílò olùpèsè
+msg_supplier_party_not_found	A kò rí olùpèsè náà
+msg_purchase_quantity_must_be_0	Iye ìrajà gbọ́dọ̀ jẹ́ > 0
+msg_unit_cost_cannot_be_negative	Iye owó ẹyọ kan kò lè kéré sí òdo
+msg_product_not_found_2	A kò rí ọjà: {product_id}
+msg_type_delete_cloud_to_wipe	Tẹ DELETE CLOUD láti pa afẹ́yìntì àwọsánmà rẹ́ pẹ̀lú
+msg_snapshot_has_no_branch_id	Àwòrán ìpamọ́ kò ní id ẹ̀ka
+msg_that_snapshot_is_from_this	Àwòrán ìpamọ́ yẹn wá láti ẹ̀ka ẹ̀rọ yìí fúnra rẹ̀
+msg_type_the_variants_e_g	Tẹ àwọn oríṣiríṣi, fún àpẹẹrẹ Half=120, Full=200
+msg_note_text_required	A nílò ọ̀rọ̀ àkọsílẹ̀
+msg_use_jpg_jpeg_png_or_2	Lo jpg, jpeg, png, tàbí webp
+msg_use_pdf_or_txt	Lo pdf tàbí txt
+msg_unknown_attachment_entity	Ohun àsomọ́ tí a kò mọ̀
+msg_no_file_on_this_attachment	Kò sí fáìlì lórí àsomọ́ yìí
+msg_credit_limit_exceeded_outstanding_limit	Ó ti kọjá ààlà gbèsè: gbèsè tó kù {owed} / ààlà {limit} (paise)
+msg_not_enough_stock_for_on_2	Ìpamọ́ kò tó fún {item}: {on_hand} ló wà, {qty} wà lórí ìwé owó
+msg_voucher_balance_changed_clear_redeem	Iye tó kù lórí ìwé-ẹ̀rí ti yí padà — pa ìlò rẹ̀ rẹ́, kí o sì gbìyànjú lẹ́ẹ̀kan sí i
+msg_split_parts_must_equal_bill	Àwọn apá pínpín ({sum}) gbọ́dọ̀ dọ́gba pẹ̀lú ìwé owó ({total_paise})
+msg_amend_reason_required	A nílò ìdí àtúnṣe
+msg_only_completed_sales_can_be	Títà tó ti parí nìkan la lè ṣàtúnṣe
+msg_sale_not_found_or_not	A kò rí títà náà tàbí kò ṣeé ṣàtúnṣe
+msg_not_allowed_to_void	O kò ní àṣẹ láti fagi lé
+msg_void_reason_required	A nílò ìdí ìfagilé
+msg_sale_not_found_or_already	A kò rí títà náà tàbí a ti fagi lé e tẹ́lẹ̀
+msg_not_allowed_to_undo	O kò ní àṣẹ láti dá a padà
+msg_sale_already_voided	A ti fagi lé títà náà tẹ́lẹ̀
+msg_too_late_to_undo_void	Ó ti pẹ́ jù láti dá a padà — fagi lé títà náà láti «Iwe akọọlẹ ọjọ» dípò
+msg_only_the_seller_can_undo	Ẹni tó tà á nìkan ló lè dá títà yìí padà
+msg_not_allowed_to_refund	O kò ní àṣẹ láti dá owó padà
+msg_refund_reason_required	A nílò ìdí ìdápadà owó
+msg_sale_not_found_or_not_2	A kò rí títà náà tàbí a kò lè dá owó rẹ̀ padà
+msg_only_the_owner_can_forget	Olóhun nìkan ló lè gbàgbé ẹ̀rọ tí a ti so pọ̀
+msg_only_the_owner_can_change_3	Olóhun nìkan ló lè yí kóòdù ìsopọ̀ padà
+msg_the_two_pins_do_not	PIN méjèèjì kò bára mu
+msg_emergency_pin_must_be_4	PIN pàjáwìrì gbọ́dọ̀ jẹ́ nọ́ńbà 4–12
+msg_choose_a_pin_that_is	Yan PIN tí kì í ṣe PIN ìṣísílẹ̀ ẹnikẹ́ni (títí kan tìrẹ)
+msg_choose_a_pin_that_is_2	Yan PIN tí kì í ṣe ọ̀rọ̀ aṣínà ìwọlé ẹnikẹ́ni
+msg_emergency_server_login_needs_a	Ìwọlé olùpín pàjáwìrì nílò orúkọ olùmúlò tàbí ímeèlì
+msg_the_two_passwords_do_not	Ọ̀rọ̀ aṣínà méjèèjì kò bára mu
+msg_emergency_server_password_must_be	Ọ̀rọ̀ aṣínà olùpín pàjáwìrì gbọ́dọ̀ ní ó kéré tán àmì 6
+msg_choose_a_password_that_is	Yan ọ̀rọ̀ aṣínà tí kì í ṣe ọ̀rọ̀ aṣínà ìwọlé ẹnikẹ́ni
+msg_choose_a_password_that_is_2	Yan ọ̀rọ̀ aṣínà tí kì í ṣe PIN ìṣísílẹ̀ ẹnikẹ́ni
+msg_choose_a_username_that_is	Yan orúkọ olùmúlò tí kì í ṣe ìwọlé òṣìṣẹ́ kankan
+msg_choose_a_username_that_is_2	Yan orúkọ olùmúlò tí kì í ṣe ímeèlì àwọsánmà rẹ tí o máa ń lò
+msg_pick_staff_not_owner_for	Yan Òṣìṣẹ́, kì í ṣe Olóhun, fún ọ̀nà ìṣísílẹ̀ yìí
+msg_owner_admin_or_manager_pin	A nílò PIN Olóhun, Alábòójútó, tàbí Alákòóso láti fọwọ́ sí èyí
+msg_that_pin_is_not_an	PIN yẹn kì í ṣe PIN Olóhun, Alábòójútó, tàbí Alákòóso
+msg_could_not_allocate_a_free	A kò lè pín orúkọ olùmúlò tó ṣófo
+msg_staff_name_required	A nílò orúkọ òṣìṣẹ́
+msg_username_required	A nílò orúkọ olùmúlò
+msg_username_is_already_used_pick	A ti lo orúkọ olùmúlò “{login_id}” tẹ́lẹ̀ — yan òmíràn
+msg_not_allowed_to_manage_team	O kò ní àṣẹ láti ṣàkóso ẹgbẹ́
+msg_cannot_create_or_assign_owner	A kò lè ṣẹ̀dá tàbí yan Olóhun lọ́nà yìí
+msg_cannot_give_a_job_above	O kò lè fún ẹnikẹ́ni ní ipò tó ga ju tìrẹ lọ
+msg_cannot_grant_screens_you_do	O kò lè fún ẹlòmíràn ní ojú-ìwé tí ìwọ kò ní
+msg_cannot_grant_rights_you_do	O kò lè fún ẹlòmíràn ní àṣẹ tí ìwọ kò ní
+msg_cannot_change_owner_this_way	A kò lè yí Olóhun padà lọ́nà yìí
+msg_only_the_owner_can_change_4	Olóhun nìkan ló lè yí ẹni tó wà ní ipò tó ga jù ọ́ lọ padà
+msg_staff_not_found	A kò rí òṣìṣẹ́ náà
+msg_cannot_change_owner_permissions_this	A kò lè yí àṣẹ Olóhun padà lọ́nà yìí
+msg_staff_not_found_or_is	A kò rí òṣìṣẹ́ náà tàbí Olóhun ni
+msg_cannot_change_owner_login_this	A kò lè yí ìwọlé Olóhun padà lọ́nà yìí
+msg_password_must_be_at_least	Ọ̀rọ̀ aṣínà gbọ́dọ̀ ní ó kéré tán àmì 4
+msg_only_the_user_can_change	Olùmúlò nìkan ló lè yí ọ̀rọ̀ aṣínà ara rẹ̀ padà
+msg_only_you_can_change_your	Ìwọ nìkan ló lè yí PIN tìrẹ padà
+msg_only_they_can_change_their	Àwọn fúnra wọn nìkan ló lè yí PIN wọn padà
+msg_cannot_deactivate_yourself	O kò lè pa ara rẹ mọ́
+msg_table_is_already_in_use	Tábìlì náà ti ń lò lọ́wọ́
+msg_table_is_not_running	Tábìlì náà kò ń ṣiṣẹ́
+msg_this_table_has_an_open_2	Tábìlì yìí ní ìwé owó tó ṣí sílẹ̀ — kọ́kọ́ ṣàkọsílẹ̀ ìsanwó, lẹ́yìn náà ó máa ṣófo
+msg_not_allowed_for_kitchen	Ilé ìdáná kò ní àṣẹ fún èyí
+msg_ticket_already_finished	Tíkẹ́ẹ̀tì náà ti parí tẹ́lẹ̀
+msg_only_a_finished_ticket_can	Tíkẹ́ẹ̀tì tó ti parí nìkan la lè pè padà
+msg_that_ticket_is_too_old	Tíkẹ́ẹ̀tì yẹn ti pẹ́ jù láti pè padà
+msg_cannot_recall_this_ticket	A kò lè pe tíkẹ́ẹ̀tì yìí padà
+msg_scheme_name_required	A nílò orúkọ ètò
+msg_party_name_required	A nílò orúkọ oníbàárà tàbí olùpèsè
+msg_has_a_debtor_advance_balance	{name} ní gbèsè/owó àsansílẹ̀ tó kù — san án tàbí pa á rẹ́ kí o tó paarẹ
+msg_has_a_creditor_ap_balance	{name} ní owó tí a jẹ (AP) — san án tàbí pa á rẹ́ kí o tó paarẹ
+msg_not_allowed_to_collect_credit	O kò ní àṣẹ láti gba owó gbèsè
+msg_use_cash_upi_rail_or	Lo «Owó ọwọ́», UPI/rail, tàbí «Kaadi»
+msg_only_owner_manager_can_write	Olóhun/Alákòóso nìkan ló lè pa gbèsè rẹ́
+msg_nothing_to_write_off_balance	Kò sí nǹkan láti pa rẹ́ — iye tó kù ti mọ́ tẹ́lẹ̀
+msg_write_off_needs_a_reason	Ìparẹ́ gbèsè nílò ìdí
+msg_nothing_payable_for_this_party	Kò sí owó tí a jẹ ẹni yìí
+msg_only_owner_manager_can_write_2	Olóhun/Alákòóso nìkan ló lè pa owó tí a jẹ rẹ́
+msg_nothing_to_write_off	Kò sí nǹkan láti pa rẹ́
+msg_only_the_owner_can_change_5	Olóhun nìkan ló lè yí àwọn ẹyọ ìwọ̀n tó ń hàn nínú àwọn àṣàyàn padà
+msg_unknown_unit	Ẹyọ ìwọ̀n tí a kò mọ̀ “{code}”
+msg_unit_code_and_name_required	A nílò kóòdù àti orúkọ ẹyọ ìwọ̀n
+msg_is_a_currency_not_a	“{code}” jẹ́ owó, kì í ṣe ẹyọ ìwọ̀n — a kì í yí owó padà bí ìwúwo tàbí gígùn
+msg_need_two_different_unit_codes	A nílò kóòdù ẹyọ ìwọ̀n méjì tó yàtọ̀
+msg_conversion_factor_must_be_0	Ìwọ̀n ìyípadà gbọ́dọ̀ jẹ́ > 0
+msg_unit_does_not_exist_add	Ẹyọ ìwọ̀n “{code}” kò sí — kọ́kọ́ fi ẹyọ náà kún un
+msg_is_a_standard_unit_its	“{from_code}” jẹ́ ẹyọ ìwọ̀n àgbáyé — ìyípadà rẹ̀ ti dúró, ó sì ń ṣẹlẹ̀ fúnra rẹ̀. Ṣàlàyé ẹyọ kejì dípò (fún àpẹẹrẹ 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	A kò lè so {from_code} ({a}) mọ́ {to_code} ({b}) — oríṣi ìwọ̀n tó yàtọ̀ ni wọ́n
+msg_that_would_make_a_loop	Ìyẹn máa ṣẹ̀dá àyíká — “{to_code}” ti padà sí “{from_code}” tẹ́lẹ̀
+msg_cannot_convert_to_different_kinds	A kò lè yí {from_code} ({from_family}) padà sí {to_code} ({to_family}) — oríṣi ìwọ̀n tó yàtọ̀ ni wọ́n
+msg_converted_quantity_is_too_large	Iye tí a yí padà ti pọ̀ jù
+msg_could_not_write_the_backup	A kò lè kọ afẹ́yìntì sí {path}: {e}
+msg_could_not_copy_the_backup	A kò lè da afẹ́yìntì kọ sí {path}: {e}
+msg_no_backup_at	Kò sí afẹ́yìntì ní {path}
+msg_could_not_restore_the_books	A kò lè dá a padà — àwọn ìwé àkọsílẹ̀ ń ṣiṣẹ́ lọ́wọ́; gbìyànjú lẹ́ẹ̀kan sí i
+msg_not_enough_stock_for_on_3	Ìpamọ́ kò tó fún {name}: {on_hand} ló wà, àtúnṣe nílò {qty}
+msg_is_damaged_pick_another_backup	{file} ti bàjẹ́ ({check}) — yan afẹ́yìntì mìíràn
+msg_is_another_app_s_backup	{file} jẹ́ afẹ́yìntì áàpù mìíràn, kì í ṣe ti àwọn ìwé àkọsílẹ̀ yìí
+msg_was_made_by_a_newer	Khaynjo tuntun ló ṣe {file} (ètò {n}); ẹ̀dà yìí ń ṣí títí dé ètò {SCHEMA_VERSION}
+msg_bad_counter_draft	Àkọpamọ́ káńtà kò tọ́: {e}
+msg_no_open_counter_draft_with	Kò sí àkọpamọ́ káńtà tó ṣí sílẹ̀ pẹ̀lú id yẹn
+msg_nothing_to_park_add_items	Kò sí nǹkan láti fi sí ẹ̀gbẹ́ — fi nǹkan kún agbọ̀n
+msg_that_counter_draft_is_no	Àkọpamọ́ káńtà yẹn kò ṣí sílẹ̀ mọ́
+msg_waitlist_entry_not_found_or	A kò rí orúkọ náà nínú àkójọ ìdúró tàbí wọ́n ti jókòó
+msg_waitlist_entry_not_found	A kò rí orúkọ náà nínú àkójọ ìdúró
+msg_only_unsent_lines_can_change	Ìlà tí a kò tíì fi ránṣẹ́ nìkan ló lè yí ilé ìdáná padà
+msg_no_open_order_on_that	Kò sí àṣẹ tó ṣí sílẹ̀ lórí tábìlì yẹn
+msg_no_open_bill	Kò sí ìwé owó tó ṣí sílẹ̀
+msg_need_at_least_as_many	A nílò nǹkan tó pọ̀ tó iye àlejò ó kéré tán láti pín in dọ́gba
+msg_assign_seat_numbers_on_at	Kọ́kọ́ fi nọ́ńbà ìjókòó sí ẹgbẹ́ nǹkan méjì ó kéré tán
+msg_no_items_in_that_category	Kò sí nǹkan nínú ẹ̀ka yẹn
+msg_price_cannot_be_negative	Iye owó kò lè kéré sí òdo
+msg_give_a_percent_or_a	Fún wa ní ìdá-ọgọ́rùn-ún tàbí iye owó kan pàtó
+msg_top_up_must_be_positive	Owó àfikún gbọ́dọ̀ ju òdo lọ
+msg_spend_must_be_positive	Ìnáwó gbọ́dọ̀ ju òdo lọ
+msg_wallet_has_only	Àpò owó ní {amount} nìkan
+msg_voucher_code_required	A nílò kóòdù ìwé-ẹ̀rí
+msg_voucher_amount_must_be_positive	Iye ìwé-ẹ̀rí gbọ́dọ̀ ju òdo lọ
+msg_voucher_not_found	A kò rí ìwé-ẹ̀rí náà
+msg_wrong_pin	PIN kò tọ́
+msg_is_already_clocked_in	{name} ti forúkọ sílẹ̀ fún iṣẹ́ tẹ́lẹ̀
+msg_is_not_clocked_in	{name} kò tíì forúkọ sílẹ̀ fún iṣẹ́
+msg_add_at_least_one_line	Fi ìlà kan kún un ó kéré tán
+msg_purchase_order_not_found	A kò rí àṣẹ ìrajà náà
+msg_po_already_received_or_cancelled	A ti gba àṣẹ ìrajà náà tàbí a ti fagi lé e
+msg_unknown_product	Ọjà tí a kò mọ̀ {pid}
+msg_no_lines_to_transfer	Kò sí ìlà láti gbé lọ
+msg_bad_transfer_file	Fáìlì ìgbéjáde kò tọ́: {e}
+msg_bad_aggregator_file	Fáìlì ilé-iṣẹ́ ìfijíṣẹ́ kò tọ́: {e}
+msg_at_most_dishes_at_a	Oúnjẹ {GUEST_ORDER_MAX_ITEMS} ní pọ̀jù lẹ́ẹ̀kan
+msg_no_owner_on_books	Kò sí Olóhun nínú àwọn ìwé àkọsílẹ̀
+msg_that_dish_is_not_on	Oúnjẹ yẹn kò sí lórí àkójọ oúnjẹ àlejò — a kò fi nǹkan kún un
+msg_type_a_message_first	Kọ́kọ́ tẹ ọ̀rọ̀ ránṣẹ́
+msg_channel_must_be_sms_or	Ìkànnì gbọ́dọ̀ jẹ́ sms tàbí whatsapp
+msg_is_not_a_quantity	“{value}” kì í ṣe iye
+msg_must_be_more_than_0	“{value}” gbọ́dọ̀ ju 0 lọ
+msg_write_as_item_quantity_e	Kọ “{part}” bí Nǹkan=iye, fún àpẹẹrẹ Rice=0.2
+msg_reorder_level_can_t_be	Ìpele àtúnrà kò lè kéré sí òdo
+msg_missing_kot_id	Kò sí id KOT
+msg_unknown_kot	KOT tí a kò mọ̀: {id}
+msg_use_numbers_like_1_to	Lo nọ́ńbà bí 1 sí 20
+msg_add_at_most_200_tables	Fi tábìlì 200 kún un ní pọ̀jù lẹ́ẹ̀kan
+msg_stock_move_missing_id	stock.move kò ní id
+msg_stock_ran_out_while_charging	Ìpamọ́ tán nígbà tí a ń gba owó fún {product_id}
+msg_read	A kò lè ka {path}: {e}
+msg_write	A kò lè kọ {path}: {e}
+msg_only_the_owner_can_export	Olóhun nìkan ló lè gbé ṣọ́ọ̀bù jáde bí àwòṣe
+msg_is_not_empty	{path} kò ṣófo
+msg_scheme_names_an_item_that	Ètò {scheme} dárúkọ nǹkan tí kò sí lórí àkójọ oúnjẹ mọ́
+msg_no_usable_template_json_in	Kò sí template.json tó ṣeé lò nínú {path}: {e}
+msg_tax_rate_must_be_between_2	Ìwọ̀n owó-orí {name}: gbọ́dọ̀ wà láàrin 0% àti 100%
+msg_recipe_names_not_in_this	{dish}: ìlànà oúnjẹ dárúkọ {item} — kò sí nínú àwòṣe yìí
+msg_scheme_no_item_named	Ètò {scheme}: kò sí nǹkan tí orúkọ rẹ̀ ń jẹ́ {name}
+msg_shop_logo	Àmì ṣọ́ọ̀bù: {e}
+msg_unknown_staff_role	Ipa òṣìṣẹ́ tí a kò mọ̀ “{role}”
+msg_unknown_kot_slip_in_shop	kot_slip tí a kò mọ̀ “{other}” nínú shop_defaults.json
+msg_write_thumb	A kò lè kọ àwòrán kékeré: {e}
+msg_type_the_amount_first	Kọ́kọ́ tẹ iye owó
+msg_only_one_way_can_be	Ọ̀nà kan ṣoṣo ló lè wà ní òfo (òun ló máa gba èyí tó kù)
+msg_each_way_needs_an_amount	Ọ̀nà kọ̀ọ̀kan nílò iye owó tó ju òdo lọ
+msg_the_other_ways_already_cover	Àwọn ọ̀nà yòókù ti bo iye owó náà tẹ́lẹ̀ — yọ èyí tó wà ní òfo kúrò
+msg_the_ways_add_up_to	Àwọn ọ̀nà náà jẹ́ {:.2} lápapọ̀, kì í ṣe {:.2}
 msg_no_table_named	Kò sí tábìlì tó ń jẹ́ “{name}”
 msg_cancelled_no_slip	A ti fagilé {item} — ó wà lójú ìbòjú «Idana»; títẹ̀ KOT láìfọwọ́yí ti wà ní pípa, nítorí náà kò sí ìwé ìfagilé
 msg_cancelled_slip	A ti fagilé {item} — ilé ìdáná yóò gba ìwé ìfagilé
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	ìbéèrè oúnjẹ náà wà ní «Ìwé-owó» báyì�
 msg_no_bill_printer	A kò tẹ ìwé owó — kò sí atẹ̀wé fún ìwé owó. Eto → Bill & KOT ọna kika → Ìwé-owó → Awọn atẹwe fun owo
 dc_bills	ìwé-owó {n}
 dc_one_bill	ìwé-owó 1
+rp_today_by_close	Òní (nípa ìparí ọjọ́)
+rp_today_by_midnight	Òní (títí di ọ̀gànjọ́ òru)
+rp_outstanding_pack	Gbèsè tí a kò tíì san / dẹ́bítì–kírẹ́dítì
+rp_debit_credit	Dẹ́bítì / kírẹ́dítì (ìwé àwọn alájọṣòwò)
+rp_party_aging	Gbèsè àwọn alájọṣòwò (ọjọ́ orí)
+rp_whom_we_owe	Àwọn tí a jẹ ní gbèsè (AP)
+rp_party_net	Ipò àpapọ̀ alájọṣòwò
+rp_balance_sheet_title	{venue} — ìwé ìwọ̀ntúnwọ̀nsì (iṣẹ́)
+rp_assets	Àwọn dúkìá
+rp_liabilities	Àwọn gbèsè
+rp_recent_bank	Báǹkì / ìwé owó àìpẹ́
+rp_period_books	Ìwé àkókò {from} → {to}
+rp_dr_row	Dẹ́bítì {party} · {amount}
+rp_cr_row	Kírẹ́dítì {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} ọjọ́ · lọ́wọ́lọ́wọ́
+rp_aging_due	{party} · {amount} · {n} ọjọ́ · ti tó
+rp_aging_overdue	{party} · {amount} · {n} ọjọ́ · ti kọjá
+rp_aging_advance	{party} · {amount} · owó ìṣáájú
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} ọjọ́ · lọ́wọ́lọ́wọ́
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} ọjọ́ · ti tó
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} ọjọ́ · ti kọjá
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · àpapọ̀ {net} (wọ́n jẹ wá)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · àpapọ̀ {net} (a jẹ wọ́n)
+rp_net_squared	{party} · AR {ar} · AP {ap} · àpapọ̀ {net} (ó dọ́gba)
+rp_as_of	Títí di {date}
+rp_no_balances	Kò sí ìyókù.
+rp_no_open_balances	Kò sí ìyókù tí ó ṣí sílẹ̀.
+rp_no_open_payables	Kò sí gbèsè tí a ó san.
+rp_no_ar_ap	Kò sí ìyókù AR/AP.
+rp_no_bank_posts	Kò tíì sí àkọsílẹ̀ báǹkì.
+rp_move_till_to_bank	{day} Àpótí owó → báǹkì {amount}
+rp_move_bank_to_till	{day} Báǹkì → àpótí owó {amount}
+rp_move_bank_in	{day} Owó wọ báǹkì {amount}
+rp_move_bank_out	{day} Owó jáde ní báǹkì {amount}
+rp_bills	Àwọn bíìlì
+rp_items_sold	Àwọn ohun tí a tà
+rp_revenue	Owó-wọlé
+rp_cogs	Iye owó ọjà tí a tà
+rp_gross	Èrè gbogbo (owó-wọlé − iye owó ọjà)
+rp_net_after_expenses	Àpapọ̀ (èrè gbogbo − àwọn ìnáwó)
+rp_bank_balance_now	Ìyókù báǹkì báyìí
+rp_they_owe_us	Wọ́n jẹ wá (dẹ́bítì / AR)
+rp_we_owe_them	A jẹ wọ́n (kírẹ́dítì / AP)
+rp_total_debit	Àpapọ̀ dẹ́bítì (AR)
+rp_total_credit	Àpapọ̀ kírẹ́dítì (AP)
+rp_age_0_7	0–7 ọjọ́
+rp_age_8_30	8–30 ọjọ́
+rp_age_31	31+ ọjọ́
+rp_advances_held	Owó ìṣáájú tí a dì mú
+rp_total_we_owe	Àpapọ̀ ohun tí a jẹ
+rp_cash_in_hand	Owó ọwọ́ (àpótí owó)
+rp_debtors	Àwọn onígbèsè (wọ́n jẹ wá)
+rp_total_assets	Àpapọ̀ dúkìá
+rp_creditors	Àwọn ayánilówó (a jẹ wọ́n)
+rp_total_liabilities	Àpapọ̀ gbèsè
+rp_net_position	Ipò àpapọ̀ (dúkìá − gbèsè)

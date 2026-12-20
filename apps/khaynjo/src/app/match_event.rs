@@ -1664,7 +1664,7 @@ impl MatchEvent for App {
                         .staff
                         .iter()
                         .filter(|s| !s.is_owner())
-                        .map(|s| (s.id.clone(), s.lock_label()))
+                        .map(|s| (s.id.clone(), s.lock_label_in(&st.locale.language)))
                         .collect();
                     if let Some((id, _)) = staff.get(slot) {
                         st.lock_staff_id = Some(id.clone());
@@ -5625,7 +5625,7 @@ impl MatchEvent for App {
                     st.team_staff_id
                         .as_ref()
                         .and_then(|id| st.staff.iter().find(|s| &s.id == id))
-                        .map(|s| (s.lock_label(), s.name.clone()))
+                        .map(|s| (s.lock_label_in(&st.locale.language), s.name.clone()))
                         .unwrap_or_default()
                 };
                 self.ui
@@ -8010,10 +8010,12 @@ impl MatchEvent for App {
             let text = self.ui.text_input(cx, ids!(scheme_bogo_input)).text();
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
-                let (buy_name, buy_qty, get_name, get_qty) =
-                    schemes::Scheme::parse_bogo_human(&text)
-                        .ok_or_else(|| "Type like: Buy 2 Thali get 1 Chaas".to_string())?;
                 let products = st.products.clone();
+                let menu_names: Vec<&str> = products.iter().map(|p| p.name.as_str()).collect();
+                let (buy_name, buy_qty, get_name, get_qty) =
+                    schemes::Scheme::parse_bogo_with_menu(&text, &menu_names)
+                        .or_else(|| schemes::Scheme::parse_bogo_human(&text))
+                        .ok_or_else(|| "Type like: Buy 2 Thali get 1 Chaas".to_string())?;
                 let find = |name: &str| {
                     products
                         .iter()
@@ -8124,11 +8126,11 @@ impl MatchEvent for App {
                 // Edit draft only — hire Job chips keep hire_* untouched.
                 st.draft_staff_role = store::Store::hire_role_from(&member);
                 st.draft_features = member.effective_features();
-                let msg = format!("Editing {}", member.lock_label());
+                let msg = format!("Editing {}", member.lock_label_in(&st.locale.language));
                 Ok((
                     msg,
                     member.name.clone(),
-                    member.lock_label(),
+                    member.lock_label_in(&st.locale.language),
                     member.login_id.clone(),
                 ))
             })();
@@ -8191,9 +8193,9 @@ impl MatchEvent for App {
                 );
                 Ok((
                     st.t("staff_setup_copied_hire")
-                        .replace("{name}", &source.lock_label()),
+                        .replace("{name}", &source.lock_label_in(&st.locale.language)),
                     title,
-                    source.lock_label(),
+                    source.lock_label_in(&st.locale.language),
                 ))
             })();
             match result {
@@ -8263,8 +8265,8 @@ impl MatchEvent for App {
                 if target.is_owner() {
                     return Err("Cannot change Owner setup this way".into());
                 }
-                let from_label = source.lock_label();
-                let to_label = target.lock_label();
+                let from_label = source.lock_label_in(&st.locale.language);
+                let to_label = target.lock_label_in(&st.locale.language);
                 let role = store::Store::hire_role_from(&source);
                 let title = if source.is_owner() || source.role_title.trim().is_empty() {
                     role.default_title().to_string()

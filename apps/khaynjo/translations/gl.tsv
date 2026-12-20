@@ -1447,6 +1447,545 @@ msg_table_order_changed	O pedido desta mesa cambiou — revíseo e logo prema «
 msg_cloud_delete_pending	A copia na nube aínda non se eliminou ({why}). A sincronización na nube segue desactivada ata que se elimine; Khaynjo segue intentándoo.
 msg_cloud_sign_in_ended	A súa sesión na nube de Khaynjo rematou, así que esta tenda non está a facer copias. Volva iniciar sesión en Axustes → Conta Khaynjo.
 msg_cloud_changes_held	Non se puido facer copia de {n} cambio(s): a nube de Khaynjo apartounos. Seguen neste dispositivo; os cambios máis novos cópianse como sempre.
+msg_cloud_no_plan	Esta tenda non ten un plan de nube en directo — non se fai copia de nada na nube. A caixa funciona coma antes.
+msg_cloud_plan_ended	O plan de nube desta tenda rematou — non se fai copia de nada na nube. A caixa funciona coma antes.
+msg_cloud_support_only	O plan desta tenda é só de asistencia — a copia na nube non está incluída.
+msg_cloud_retrieve_only	O plan de nube desta tenda rematou. A súa copia na nube aínda se pode recuperar; os cambios novos non se copian.
+msg_cloud_caught_up	Ao día coa nube.
+msg_cloud_sync_in_progress	Sincronización en curso…
+msg_cloud_paused_after_wipe	Sincronización en pausa tras borrar — «Restaurar» ou «Comezar de cero» en «Copia».
+msg_cloud_not_backed_up	{n} cambio(s) aínda sen copia.
+msg_cloud_waiting_to_apply	{n} cambio(s) da nube á espera de aplicarse.
+msg_cloud_unsent_and_waiting	{unsent} sen enviar localmente, {n} da nube á espera de aplicarse.
+msg_cloud_sync_sent_received	Sincronización na nube: enviados {n} · recibidos {total} · {state}
+msg_cloud_plan_live_size	Nube en directo · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Nube en directo
+msg_cloud_plan_paid_until	Plan de nube desta tenda: {plan}, pagado ata o {date}.
+msg_cloud_plan_open_ended	Plan de nube desta tenda: {plan}.
+msg_cloud_plan_in_grace	O plan de nube desta tenda rematou o {date}. Aínda fai copia durante pouco tempo; renóveo en «Tenda da nube».
+msg_did_not_finish_a_page	«{name}» non rematou unha páxina
+msg_did_not_finish_the_job	«{name}» non rematou o traballo
+msg_did_not_start_a_page	«{name}» non comezou unha páxina
+msg_did_not_take_the_job	«{name}» non aceptou o traballo
+msg_did_not_take_the_page	«{name}» non aceptou a páxina
+msg_took_none_of_the_job	«{printer}» non aceptou nada do traballo
+msg_amount_cannot_be_negative	O importe non pode ser negativo
+msg_android_printmanager_refused_the_image	Android PrintManager rexeitou o traballo de imaxe
+msg_android_printmanager_refused_the_job	Android PrintManager rexeitou o traballo
+msg_android_has_no_system_printer	Android non ten controladores de impresora do sistema para as comandas de cociña — use un enderezo de rede (host:9100) en Axustes → Impresoras
+msg_android_print_service_is_only	O servizo de impresión de Android só existe en Android
+msg_app_template_is_not_offered	O modelo da app non se ofrece agora
+msg_area_order_saved	Orde das zonas gardada
+msg_at_most_custom_bill_lines	Como máximo {n} liñas personalizadas na conta
+msg_at_most_custom_kot_lines	Como máximo {n} liñas personalizadas no KOT
+msg_backup_created	Copia creada
+msg_bluetooth_address_must_be_six	O enderezo Bluetooth debe ter seis bytes (recibíronse {s}) — use bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	A impresión por Bluetooth non é compatible con este sistema
+msg_bluetooth_write_failed_for_pair	Fallou a escritura Bluetooth en {mac} — emparelle a impresora e, se Android pide permitir «Dispositivos próximos», permítao e imprima de novo
+msg_book_selected_add_opening_items	Libro seleccionado — engada abaixo os artigos e o crédito iniciais, e logo «Feito — abrir os libros»
+msg_booking_not_found	Non se atopou a reserva
+msg_busy	Ocupado
+msg_cancelled	Cancelado
+msg_cannot_change_owner_setup_this	Non se pode cambiar así a configuración do Dono
+msg_category_set_to_add_or	Categoría definida como {category} — engada ou garde o artigo para arquivalo nela
+msg_checking_whatsapp	Comprobando WhatsApp…
+msg_could_not_read_that_backup	Non se puido ler esa copia
+msg_could_not_read_that_photo	Non se puido ler esa foto
+msg_could_not_read_the_category	Non se puido ler a foto da categoría: {e}
+msg_could_not_read_the_file	Non se puido ler o ficheiro: {e}
+msg_could_not_read_the_icon	Non se puido ler a icona: {e}
+msg_could_not_read_the_photo	Non se puido ler a foto: {e}
+msg_could_not_read_the_picture	Non se puido ler a imaxe: {e}
+msg_could_not_remove_they_are	Non se puido quitar a {removed_name} — aínda está no equipo
+msg_could_not_start_the_copy	Non se puido iniciar a copia
+msg_count_the_drawer_and_type	Conte a caixa e escriba o efectivo
+msg_counted_cash_cannot_be_negative	O efectivo contado non pode ser negativo
+msg_creating_backup	Creando a copia…
+msg_currency	Moeda: {code}
+msg_customer_has_no_phone_number	O cliente non ten número de teléfono
+msg_customer_has_not_consented_to	O cliente non aceptou mensaxes de WhatsApp
+msg_days_must_be_a_number	Os días deben ser un número (1–90)
+msg_decode_image	Descodificar a imaxe: {e}
+msg_deleting_cloud_backup	Eliminando a copia na nube…
+msg_device_gone	O dispositivo desapareceu
+msg_diagnostics_level	Nivel de diagnóstico: {level}
+msg_diagnostics_not_ready	O diagnóstico non está listo
+msg_downloaded_shelf_is_empty	O andel de descargas está baleiro
+msg_encode_webp	Codificar WebP: {e}
+msg_enter_seconds_as_a_number	Introduza os segundos como número (3–60)
+msg_factor_must_be_a_number	O factor debe ser un número > 0
+msg_finish_owner_pin_setup_before	Remate a configuración do PIN do Dono antes de engadir persoal
+msg_gateway_address_or_token_is	O enderezo ou o token da pasarela está baleiro
+msg_guest_name_required	Precísase o nome do cliente
+msg_guests_can_t_be_negative	Os comensais non poden ser negativos
+msg_guests_must_be_a_whole	Os comensais deben ser un número enteiro
+msg_icon_selected_tap_save_brand	Icona seleccionada — prema «Gardar a marca»
+msg_importing_the_menu_template_on	Importando o modelo de menú no dispositivo da tenda…
+msg_items_must_be_a_number	Os artigos deben ser un número (1–100)
+msg_local_wipe_done_cloud_delete	Borrado local feito; o borrado na nube precisa dunha sesión iniciada
+msg_login_saved_for	Acceso gardado para {who}
+msg_making_backup_copy	Facendo a copia…
+msg_menu_photos_ready	Fotos do menú listas ({n})
+msg_missing_backups_import_branch_snapshot	Falta backups/import_branch_snapshot.json
+msg_missing_product	Falta o produto
+msg_name_required	Precísase o nome
+msg_new_pairing_code_devices_already	Novo código de emparellamento {code} — os dispositivos xa emparellados seguen funcionando
+msg_new_party_form_cleared	Nova parte — formulario baleirado
+msg_no_autostart_folder_on_this	Non hai cartafol de inicio automático neste sistema
+msg_no_books_open	Non hai libros abertos
+msg_no_branch_matches	Ningunha sucursal coincide con «{branch}»
+msg_no_home_folder_on_this	Non hai cartafol persoal neste sistema
+msg_no_local_server_tests_use	Non hai servidor local (as probas usan os seus propios libros)
+msg_no_local_server_yet_choose	Aínda non hai servidor local — escolla «Servidor»
+msg_no_menu_item_named	Non hai ningún artigo do menú chamado «{name}»
+msg_no_store_path_to_save	Non hai ruta de almacenamento para gardar as impresoras
+msg_no_such_uncleared_movement	Non existe ese movemento pendente
+msg_not_a_picker_row	Non é unha fila do selector
+msg_not_a_unit_row	Non é unha fila de unidade
+msg_not_allowed	Non permitido
+msg_not_allowed_for_your_role	Non permitido para o seu rol
+msg_not_allowed_to_change_whatsapp	Non ten permiso para cambiar o consentimento de WhatsApp
+msg_not_allowed_to_change_whatsapp_2	Non ten permiso para cambiar os axustes de WhatsApp
+msg_not_allowed_to_send_whatsapp	Non ten permiso para enviar contas por WhatsApp
+msg_not_allowed_to_test_whatsapp	Non ten permiso para probar WhatsApp
+msg_not_base64	Non é base64
+msg_nothing_called_in_stock	Non hai nada chamado «{item}» no inventario
+msg_nothing_to_attach	Nada que anexar
+msg_os_document_needs_a_system	«Documento do SO» precisa dunha cola de impresión do sistema — este é un dispositivo directo. Escolla ESC/POS ou use unha cola con nome.
+msg_only_owner_can_add_branches	Só o Dono pode engadir sucursais
+msg_only_owner_can_change_in	Só o Dono pode cambiar a marca da app
+msg_only_owner_can_export_a	Só o Dono pode exportar un día da sucursal
+msg_only_owner_can_import_a	Só o Dono pode importar un día da sucursal
+msg_only_owner_can_see_the	Só o Dono pode ver o resumo consolidado
+msg_only_owner_can_switch_branch	Só o Dono pode cambiar de sucursal
+msg_opening_csv_picker	Abrindo o selector de CSV…
+msg_opening_cash_cannot_be_negative	O efectivo inicial non pode ser negativo
+msg_opening_cloud_shop	Abrindo a tenda na nube…
+msg_opening_credit_for	Crédito inicial de {party}
+msg_opening_file_picker	Abrindo o selector de ficheiros…
+msg_opening_icon_picker	Abrindo o selector de iconas…
+msg_opening_image_picker	Abrindo o selector de imaxes…
+msg_opening_logo_picker	Abrindo o selector de logotipos…
+msg_opening_photo_picker	Abrindo o selector de fotos…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Emparelle primeiro esta caixa adicional co dispositivo da tenda
+msg_payment_qr_cleared	QR de pagamento borrado
+msg_photo_selected	Foto seleccionada: {file}
+msg_pick_a_category_first	Escolla primeiro unha categoría
+msg_pick_a_party_first_parties	Escolla primeiro unha parte (separador «Partes»)
+msg_pick_a_public_template	Escolla un modelo público
+msg_pick_a_staff_member_to	Escolla un membro do persoal para copiar — non o Dono
+msg_pick_a_template	Escolla un modelo
+msg_pick_who_to_edit_first	Escolla primeiro a quen editar — logo «Quitar a selección»
+msg_picker_cancelled	Selector cancelado
+msg_preset	Predefinido: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	A cantidade debe ser un número enteiro
+msg_quantity_must_be_more_than	A cantidade debe ser maior ca cero
+msg_read_image	Ler a imaxe: {e}
+msg_receipt_copied_file_not_saved	Recibo copiado · ficheiro non gardado ({e})
+msg_reorder_level_must_be_a	O nivel de reposición debe ser un número enteiro
+msg_restored_from_the_books_before	Restaurado desde {backup} — os libros anteriores gárdanse como {saved}
+msg_restoring_backup	Restaurando a copia…
+msg_restoring_from_cloud	Restaurando desde a nube…
+msg_roll_up_ready	Resumo consolidado listo
+msg_select_an_entry_first	Seleccione primeiro unha entrada
+msg_server_database_missing	Falta a base de datos do servidor
+msg_server_not_found	Non se atopou o servidor
+msg_set_a_upi_id_vpa	Defina un ID UPI (VPA) en Axustes → Formato da conta
+msg_set_amount_must_be_a	O importe fixado debe ser un número
+msg_set_up_owner_first_then	Configure primeiro o Dono e logo engada persoal en «Equipo»
+msg_sign_in_required	Hai que iniciar sesión
+msg_sign_in_to_cloud_to	Inicie sesión na nube para eliminar a copia
+msg_sign_in_to_cloud_to_2	Inicie sesión na nube para restaurar
+msg_stamp_cleared	Selo borrado
+msg_starting_with_this_computer_is	Iniciar con este ordenador non está dispoñible aquí
+msg_station_not_found	Non se atopou a estación
+msg_storage_error	Erro de almacenamento: {e}
+msg_that_booking_is_no_longer	Esa reserva xa non está aberta
+msg_this_bill_has_no_customer	Esta conta non ten cliente — escolla unha parte con teléfono e consentimento
+msg_this_install_already_has_a	Esta instalación xa ten un servidor da tenda — use Axustes → Copia → Restaurar a copia.
+msg_type_a_new_pin_a	Escriba un PIN novo, un contrasinal novo ou ambos
+msg_type_an_area_name_e	Escriba un nome de zona (p. ex. AC)
+msg_type_like_buy_2_thali	Escriba así: Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	Escriba o nome da sucursal á que cambiar
+msg_type_the_uncleared_from_the	Escriba o n.º pendente da lista
+msg_usb_printer_not_found_plug	Non se atopou a impresora USB {vid}:{pid} — conéctea (OTG/host) ou use host:9100
+msg_usb_printer_not_found_plug_2	Non se atopou a impresora USB {vid}:{pid} — conéctea ou use host:9100
+msg_usb_printing_is_not_supported	A impresión USB non é compatible con este sistema
+msg_usb_write_failed_for_usb	Fallou a escritura USB en usb:{key} — conecte con OTG e conceda o permiso USB
+msg_usb_has_no_cups_queue	USB {vid}:{pid} non ten cola CUPS — engada a impresora na Configuración do sistema → Impresoras, ou use host:9100
+msg_unknown_booking_status	Estado de reserva descoñecido
+msg_unknown_picker_row	Fila do selector descoñecida
+msg_unlock_as_owner_to_change	Desbloquee como Dono para cambiar a marca
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud non está configurado no Servidor
+msg_whatsapp_key_file_is_damaged	O ficheiro de chave de WhatsApp está danado — «Desconectar» e volva conectar
+msg_whatsapp_outcome_unknown_after_upload	Resultado de WhatsApp descoñecido despois da subida — revise a caixa de saída antes de reintentar ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Resultado de WhatsApp descoñecido — revise a caixa de saída antes de reintentar ({m})
+msg_windows_does_not_know_the	Windows non coñece a impresora «{name}»
+msg_write_webp	Escribir WebP: {e}
+msg_you_cannot_change_your_own	Non pode cambiar as súas propias pantallas nin permisos — pídallo ao Dono
+msg_a_slip_could_not_be	non se puido debuxar nin enviar un tícket (erro interno) — imprímao de novo
+msg_bad_bluetooth_address	enderezo Bluetooth incorrecto {mac}
+msg_bad_usb_id	ID USB incorrecto
+msg_bad_usb_id_use_usb	ID USB incorrecto {raw} — use usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	non se pode abrir o socket Bluetooth — está BlueZ instalado e o Bluetooth activado?
+msg_cannot_open_usb_printer_windows	non se pode abrir a impresora USB {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	non se pode abrir {port} para {what} (Windows error {code}) — está acendido e ao alcance?
+msg_cannot_open	non se pode abrir {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	non se pode contactar coa impresora Bluetooth {mac} ({err}) — emparéllea primeiro nos axustes do sistema
+msg_content_targets_exist_on_android	os destinos content:// só existen en Android
+msg_content_write_failed	fallou a escritura en content://
+msg_decrypt_failed_reconnect_whatsapp_credential	fallou o descifrado — volva conectar as credenciais de WhatsApp
+msg_encrypt_failed	fallou o cifrado
+msg_full_patch_missing_books	ao parche completo fáltanlle os libros
+msg_held_job_could_not_be	non se puido eliminar o traballo retido {job} (Windows error {code}); lido: {read}
+msg_last_session_mode_must_be	o modo da última sesión debe ser servidor ou cliente
+msg_lp_did_not_start	lp non se iniciou ({e})
+msg_lpstat_did_not_start	lpstat non se iniciou ({e})
+msg_missing_sec_websocket_key	falta Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	non hai porto COM Bluetooth para {mac} — emparelle a impresora e active un porto serie
+msg_no_bluetooth_serial_device_for	non hai dispositivo serie Bluetooth para {mac} — emparelle a impresora na Configuración do sistema
+msg_no_printing_system_cups_add	non hai sistema de impresión (CUPS) — engada a impresora de cociña como host:9100 en Axustes → Impresoras
+msg_pick_a_real_printer	escolla unha impresora real
+msg_pick_the_kitchen_printer_by	escolla a impresora de cociña polo nome, ou use un enderezo de rede (host:9100) en Axustes → Impresoras
+msg_print_worker_failed_to_start	o proceso de impresión non se iniciou ({e})
+msg_print_worker_stopped_restart_the	o proceso de impresión detívose — reinicie a app e ténteo de novo
+msg_printing_is_not_supported_on	a impresión non é compatible con este sistema
+msg_secret_blob_too_short	bloque secreto demasiado curto
+msg_the_driver_of_did_not	o controlador de «{name}» non deu a súa configuración
+msg_the_driver_of_did_not_2	o controlador de «{name}» non se abriu
+msg_the_driver_of_does_not	o controlador de «{name}» non indica que papel ten configurado
+msg_the_driver_of_does_not_2	o controlador de {queue} non indica que papel ten configurado
+msg_the_driver_of_lists_no	o controlador de {queue} non indica ningún tamaño de papel
+msg_the_job_could_not_be	non se puido reter o traballo (Windows error {code})
+msg_the_job_s_size_could	non se puido ler o tamaño do traballo (Windows error {code})
+msg_the_paper_is_chosen_in	o papel escóllese no diálogo de impresión do sistema
+msg_the_paper_sizes_of_could	non se puideron ler os tamaños de papel de {queue} ({e})
+msg_the_slip_could_not_be	non se puido debuxar o tícket
+msg_the_spooled_job_could_not	non se puido ler o traballo en cola (Windows error {code}); tamaño {size}
+msg_thermal_bytes_need_network_bluetooth	os bytes térmicos precisan rede, Bluetooth, USB ou unha cola con nome — a impresión de Android é para «Documento do SO»
+msg_this_computer_has_no_default	este ordenador non ten impresora predeterminada
+msg_this_computer_has_no_printing	este ordenador non ten sistema de impresión (CUPS) — abriuse o tícket no seu lugar
+msg_ws_closed	ws pechado
+msg_ws_handshake_closed	handshake ws pechado
+msg_ws_handshake_too_large	handshake ws demasiado grande
+msg_ws_send_failed	fallou o envío ws
+msg_ws_silent	ws sen resposta
+msg_ws_upgrade_refused	actualización ws rexeitada: {why}
+msg_is_not_a_printer_address	{addr} non é un enderezo de impresora
+msg_for_kitchen_tickets_prefer_a	{detail} — para as comandas de cociña é mellor un enderezo de rede (host:9100) en Axustes → Impresoras
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} precisa dunha cola CUPS raw ou use host:9100
+msg_set_your_price_then_add	{name} — poña o seu prezo e logo «Engadir artigo»
+msg_did_not_take_the_whole	{what} non aceptou o tícket enteiro
+msg_empty_file	Ficheiro baleiro
+msg_unknown_guest_list	Lista de convidados descoñecida '{other}'
+msg_party_not_found	Non se atopou a parte
+msg_unknown_menu_template	Modelo de menú descoñecido '{template_id}'
+msg_csv_must_be_utf_8	O CSV debe ser texto UTF-8
+msg_unknown_bank_movement	Movemento bancario descoñecido
+msg_branch_not_found	Non se atopou a sucursal
+msg_only_owner_or_admin_can	Só o Dono ou Admin pode borrar o historial
+msg_that_item_is_no_longer	Ese artigo xa non está en Artigos
+msg_private_code_must_be_digits	O código privado debe ter {PRIVATE_CODE_LEN} díxitos
+msg_private_code_must_be_digits_2	O código privado só pode ter díxitos
+msg_unsupported_catalogue_index_schema_want	Esquema de índice do catálogo {n} non admitido (agárdase {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Esquema de manifesto do catálogo {n} non admitido (agárdase {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Falta o id no manifesto do catálogo
+msg_catalogue_manifest_missing_title	Falta o título no manifesto do catálogo
+msg_template_id_required	Requírese o id do modelo
+msg_unsafe_catalogue_path	Ruta do catálogo insegura '{rel}'
+msg_download_state	estado da descarga: {e}
+msg_checksum_mismatch	A suma de comprobación non coincide: {rel}
+msg_unsupported_items_index_schema_want	Esquema de índice de artigos {n} non admitido (agárdase {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Os paquetes do andel só poden ser públicos
+msg_stub_template	modelo base: {e}
+msg_catalogue_manifest_missing_template	Falta o modelo no manifesto do catálogo
+msg_template_checksum_mismatch	A suma de comprobación do modelo non coincide
+msg_no_template_json_in	Non hai template.json en {path}
+msg_currency_scale_overflow	Desbordamento da escala da moeda
+msg_amount_overflow	Desbordamento do importe
+msg_money_overflow	Desbordamento do diñeiro
+msg_bad_modifier_price_for	Prezo de modificador incorrecto para '{name}'
+msg_modifier_price_cannot_be_negative	O prezo do modificador non pode ser negativo
+msg_option_group_needs_a_name	O grupo de opcións precisa un nome (p. ex. Size*: Small=199 ou Toppings+3: …)
+msg_bad_max_after_in_use	Máximo incorrecto despois de + en '{raw}' — use Toppings+3:
+msg_add_on_max_is_at	O máximo de engadidos é 20
+msg_bad_schedule_price_in	Prezo por horario incorrecto en '{part}'
+msg_schedule_price_cannot_be_negative	O prezo por horario non pode ser negativo
+msg_schedule_window_needs_a_time	A franxa horaria precisa un intervalo de horas
+msg_schedule_needs_hh_mm_hh	O horario precisa HH:MM-HH:MM en '{part}'
+msg_time_range_needs_hh_mm	O intervalo de horas precisa HH:MM-HH:MM, recibiuse '{s}'
+msg_bad_time_want_hh_mm	Hora incorrecta '{s}' (formato HH:MM)
+msg_bad_day	Día incorrecto '{a}'
+msg_not_a_branch_snapshot	Non é unha instantánea de sucursal: {e}
+msg_not_a_plain_http_s	non é un enderezo http(s) simple
+msg_a_development_build_talks_only	unha versión de desenvolvemento só fala con esta máquina ou coa rede local, non con {host}
+msg_a_release_build_talks_to	unha versión publicada fala coa produción só por https
+msg_a_release_build_never_talks	unha versión publicada nunca fala cun enderezo local ou da rede local ({host})
+msg_type_a_range_like_d1	Escriba un intervalo como D1-D20
+msg_quantity_required	Requírese a cantidade
+msg_quantity_must_be_a_number	A cantidade debe ser un número
+msg_amount_required	Requírese o importe
+msg_invalid_amount	Importe non válido
+msg_too_many_decimal_places	Demasiados decimais
+msg_invalid_percent	Porcentaxe non válida
+msg_percent_must_be_between_0	A porcentaxe debe estar entre 0 e 100
+msg_this_template_is_for_not	Este modelo é para {app}, non para Khaynjo
+msg_this_template_needs_a_newer	Este modelo precisa un Khaynjo máis recente — actualice primeiro a app
+msg_windows_did_not_allow_it	Windows non o permitiu (rexeitouse a solicitude de administrador)
+msg_the_firewall_rule_was_not	Non se engadiu a regra da devasa — pídallo a quen xestione a conta de administrador deste PC
+msg_no_admin_prompt_on_this	Non hai solicitude de administrador neste ordenador (pkexec: {e}) — abra TCP {DEFAULT_PORT} e UDP {DISCOVERY_PORT} na súa devasa
+msg_the_firewall_still_blocks_tcp	A devasa aínda bloquea TCP {DEFAULT_PORT} — ábrao na configuración da devasa
+msg_could_not_free_port_for	Non se puido liberar o porto {DEFAULT_PORT} para esta tenda — reinicie a app
+msg_shop_lan_is_starting_tap	A rede local da tenda está a iniciarse — prema de novo Permitir caixas extra
+msg_port_is_busy_close_the	O porto {DEFAULT_PORT} está ocupado — peche a outra app de tenda neste ordenador e prema de novo Permitir caixas extra ({e})
+msg_every_sent_dish_is_skipped	Todos os pratos enviados se saltan — prema Na impresión nos que queira reimprimir
+msg_missing_kot_id_send_a	Falta o id do KOT — envíe primeiro un KOT e imprima de novo
+msg_kot_has_no_dishes_to	O KOT {kot_no} non ten pratos que imprimir
+msg_not_allowed_to_reprint_kitchen	Non se permite reimprimir para cociña: {name}
+msg_no_cancelled_dishes_on_this	Non hai pratos anulados neste pedido
+msg_not_allowed_to_print_kitchen	Non se permite imprimir para cociña: {name}
+msg_connection_closed_before_the_request	a conexión pechouse antes de completar a solicitude
+msg_customer_not_found_pick_an	Non se atopou o cliente — escolla unha parte existente
+msg_customer_required	Requírese o cliente
+msg_bad_pay_method	método de pagamento incorrecto
+msg_table_not_found_2	non se atopou a mesa
+msg_needs_a_customer	{what} precisa un cliente
+msg_multi_tender_sale_must_use	Unha venda con varios pagamentos debe usar o método de pagamento Dividir
+msg_amount_does_not_fit_in	O importe {value} non cabe nun enteiro de 64 bits (desbordamento)
+msg_expected_a_whole_number_got	Agardábase un número enteiro, recibiuse {value}
+msg_could_not_build_bill_image	non se puido crear a imaxe da conta
+msg_these_books_were_written_by	Estes libros escribiunos un Khaynjo máis recente (esquema {from}). Instale esa versión para abrilos — esta versión só abre o esquema {SCHEMA_VERSION} e anteriores. Os seus ficheiros non se modificaron.
+msg_could_not_check_the_books	Non se puideron comprobar os libros: {e}
+msg_these_books_are_damaged_restore	Estes libros están danados ({check}). Restaure unha copia desde Axustes → Copia (ou copie un .sqlite3 bo no cartafol das copias). O ficheiro non se actualizou.
+msg_owner_pin_is_already_set	O PIN do Dono xa está definido
+msg_pin_must_be_4_12	O PIN debe ter de 4 a 12 díxitos
+msg_owner_account_missing	Falta a conta do Dono
+msg_no_pin_reset_is_pending	Non hai ningún restablecemento de PIN pendente
+msg_choose_a_pin_other_than	Escolla un PIN distinto de 0000
+msg_pairing_code_missing	falta o código de emparellamento
+msg_server_address_required	Requírese o enderezo do servidor
+msg_server_id_missing	falta o id do servidor
+msg_opening_credit_is_only_during	O crédito de apertura só se pode poñer durante a configuración
+msg_only_the_owner_can_seed	Só o Dono pode introducir crédito de apertura
+msg_opening_balance_must_be_0	O saldo de apertura debe ser > 0
+msg_table_name_required	Requírese o nome da mesa
+msg_a_table_named_already_exists	Xa existe unha mesa chamada {name}
+msg_this_table_has_an_open	Esta mesa ten un pedido aberto — cóbreo, móvao ou libéreo primeiro
+msg_product_not_found	Non se atopou o produto
+msg_no_printer_for_that_place	Non hai impresora para ese lugar — asigne unha no dispositivo da tenda
+msg_kitchen_no_station_does_not	Cociña (sen estación) non imprime
+msg_enter_at_least_one_payment	Introduza polo menos un importe de pagamento
+msg_do_not_nest_mixed_pay	Non aniñe pagamentos mixtos
+msg_use_cash_upi_card_and	Use Efectivo, UPI, Tarxeta e/ou Crédito
+msg_each_tender_can_appear_only	Cada forma de pagamento só pode aparecer unha vez
+msg_pick_a_customer_for_the	Escolla un cliente para a parte en Crédito
+msg_payment_parts_must_equal_bill	As partes do pagamento ({sum}) deben igualar a conta ({charged})
+msg_a_0_bill_needs_one	Unha conta de ₹0 precisa unha forma de pagamento de ₹0
+msg_each_payment_amount_must_be	Cada importe de pagamento debe ser > 0
+msg_expense_must_be_0	O gasto debe ser > 0
+msg_not_allowed_to_log_expenses	Non se permite rexistrar gastos
+msg_say_how_the_expense_was	Indique como se pagou o gasto
+msg_payment_parts_must_equal_the	As partes do pagamento ({sum}) deben igualar o gasto ({amount_paise})
+msg_each_part_must_be_0	Cada parte debe ser > 0, pagada en efectivo, banco, UPI/rail ou tarxeta
+msg_amount_must_be_0	O importe debe ser > 0
+msg_not_allowed_to_post_bank	Non se permite rexistrar movementos bancarios
+msg_bank_movement_not_found	Non se atopou o movemento bancario
+msg_unknown_language	Idioma descoñecido
+msg_unknown_country_code	Código de país descoñecido "{code}"
+msg_tax_rate_name_required	Requírese o nome do tipo de imposto
+msg_tax_rate_must_be_between	O tipo de imposto debe estar entre 0% e 100%
+msg_tax_rate_not_found	Non se atopou o tipo de imposto
+msg_no_tax_rate_named_type	Non hai ningún tipo de imposto chamado "{typed}" — escriba un nome ou unha porcentaxe
+msg_tax_must_be_between_0	O imposto % debe estar entre 0 e 100
+msg_only_the_owner_can_change	Só o Dono pode cambiar as caixas extra
+msg_only_the_owner_can_change_2	Só o Dono pode cambiar as vendas de valor cero
+msg_period_must_be_1_90	O período debe ser de 1 a 90 días
+msg_show_between_1_and_100	Mostre entre 1 e 100 artigos
+msg_use_jpg_jpeg_png_or	Use jpg, jpeg, png ou webp (gárdase como WebP)
+msg_business_name_required	Requírese o nome do negocio
+msg_active_branch_missing	Falta a sucursal activa
+msg_branch_name_required	Requírese o nome da sucursal
+msg_branch_name_already_used	O nome da sucursal xa está en uso
+msg_category_not_found	Non se atopou a categoría
+msg_category_name_required	Requírese o nome da categoría
+msg_station_name_required	Requírese o nome da estación
+msg_a_kitchen_station_named_already	Xa existe unha estación de cociña chamada {name}
+msg_station_required	Requírese a estación
+msg_stock_change_must_not_be	O cambio de existencias non pode ser cero
+msg_not_enough_stock_for_on	Non hai existencias abondo de {item}: {on_hand} dispoñibles
+msg_purchase_needs_at_least_one	A compra precisa polo menos un artigo
+msg_on_account_purchase_needs_a	Unha compra a crédito precisa unha parte provedora
+msg_supplier_party_not_found	Non se atopou a parte provedora
+msg_purchase_quantity_must_be_0	A cantidade comprada debe ser > 0
+msg_unit_cost_cannot_be_negative	O custo unitario non pode ser negativo
+msg_product_not_found_2	Non se atopou o produto: {product_id}
+msg_type_delete_cloud_to_wipe	Escriba DELETE CLOUD para borrar tamén a copia na nube
+msg_snapshot_has_no_branch_id	A instantánea non ten id de sucursal
+msg_that_snapshot_is_from_this	Esa instantánea é da propia sucursal deste dispositivo
+msg_type_the_variants_e_g	Escriba as variantes, p. ex. Half=120, Full=200
+msg_note_text_required	Requírese o texto da nota
+msg_use_jpg_jpeg_png_or_2	Use jpg, jpeg, png ou webp
+msg_use_pdf_or_txt	Use pdf ou txt
+msg_unknown_attachment_entity	Elemento de anexo descoñecido
+msg_no_file_on_this_attachment	Este anexo non ten ficheiro
+msg_credit_limit_exceeded_outstanding_limit	Superouse o límite de crédito: pendente {owed} / límite {limit} (paise)
+msg_not_enough_stock_for_on_2	Non hai existencias abondo de {item}: {on_hand} dispoñibles, {qty} na conta
+msg_voucher_balance_changed_clear_redeem	O saldo do vale cambiou — quite o canxe e ténteo de novo
+msg_split_parts_must_equal_bill	As partes da división ({sum}) deben igualar a conta ({total_paise})
+msg_amend_reason_required	Requírese o motivo da emenda
+msg_only_completed_sales_can_be	Só se poden emendar as vendas completadas
+msg_sale_not_found_or_not	Non se atopou a venda ou non se pode emendar
+msg_not_allowed_to_void	Non se permite anular
+msg_void_reason_required	Requírese o motivo da anulación
+msg_sale_not_found_or_already	Non se atopou a venda ou xa está anulada
+msg_not_allowed_to_undo	Non se permite desfacer
+msg_sale_already_voided	A venda xa está anulada
+msg_too_late_to_undo_void	Xa é tarde para desfacer — anule a venda desde Libro do día
+msg_only_the_seller_can_undo	Só quen fixo a venda pode desfacela
+msg_not_allowed_to_refund	Non se permite devolver
+msg_refund_reason_required	Requírese o motivo da devolución
+msg_sale_not_found_or_not_2	Non se atopou a venda ou non se pode devolver
+msg_only_the_owner_can_forget	Só o Dono pode esquecer un dispositivo emparellado
+msg_only_the_owner_can_change_3	Só o Dono pode cambiar o código de emparellamento
+msg_the_two_pins_do_not	Os dous PIN non coinciden
+msg_emergency_pin_must_be_4	O PIN de emerxencia debe ter de 4 a 12 díxitos
+msg_choose_a_pin_that_is	Escolla un PIN que non sexa o PIN de desbloqueo de ninguén (incluído o seu)
+msg_choose_a_pin_that_is_2	Escolla un PIN que non sexa o contrasinal de acceso de ninguén
+msg_emergency_server_login_needs_a	O acceso de emerxencia ao servidor precisa un nome de usuario ou correo
+msg_the_two_passwords_do_not	Os dous contrasinais non coinciden
+msg_emergency_server_password_must_be	O contrasinal de emerxencia do servidor debe ter polo menos 6 caracteres
+msg_choose_a_password_that_is	Escolla un contrasinal que non sexa o contrasinal de acceso de ninguén
+msg_choose_a_password_that_is_2	Escolla un contrasinal que non sexa o PIN de desbloqueo de ninguén
+msg_choose_a_username_that_is	Escolla un nome de usuario que non sexa o acceso de ningún membro do persoal
+msg_choose_a_username_that_is_2	Escolla un nome de usuario distinto do seu correo habitual da nube
+msg_pick_staff_not_owner_for	Escolla Persoal, non Dono, para este modo de desbloqueo
+msg_owner_admin_or_manager_pin	Requírese o PIN do Dono, Admin ou Encargado para aprobar isto
+msg_that_pin_is_not_an	Ese PIN non é dun Dono, Admin ou Encargado
+msg_could_not_allocate_a_free	Non se puido asignar un nome de usuario libre
+msg_staff_name_required	Requírese o nome do membro do persoal
+msg_username_required	Requírese o nome de usuario
+msg_username_is_already_used_pick	O nome de usuario "{login_id}" xa está en uso — escolla outro
+msg_not_allowed_to_manage_team	Non se permite xestionar o equipo
+msg_cannot_create_or_assign_owner	Non se pode crear nin asignar o Dono deste xeito
+msg_cannot_give_a_job_above	Non pode dar un posto superior ao seu
+msg_cannot_grant_screens_you_do	Non pode conceder pantallas que vostede non ten
+msg_cannot_grant_rights_you_do	Non pode conceder permisos que vostede non ten
+msg_cannot_change_owner_this_way	Non se pode cambiar o Dono deste xeito
+msg_only_the_owner_can_change_4	Só o Dono pode cambiar a alguén por riba do seu posto
+msg_staff_not_found	Non se atopou o membro do persoal
+msg_cannot_change_owner_permissions_this	Non se poden cambiar os permisos do Dono deste xeito
+msg_staff_not_found_or_is	Non se atopou o membro do persoal ou é o Dono
+msg_cannot_change_owner_login_this	Non se pode cambiar o acceso do Dono deste xeito
+msg_password_must_be_at_least	O contrasinal debe ter polo menos 4 caracteres
+msg_only_the_user_can_change	Só o propio usuario pode cambiar o seu contrasinal
+msg_only_you_can_change_your	Só vostede pode cambiar o seu propio PIN
+msg_only_they_can_change_their	Só esa persoa pode cambiar o seu propio PIN
+msg_cannot_deactivate_yourself	Non pode desactivarse a si mesmo
+msg_table_is_already_in_use	A mesa xa está en uso
+msg_table_is_not_running	A mesa non está activa
+msg_this_table_has_an_open_2	Esta mesa ten unha conta aberta — rexistre primeiro o pagamento e despois quedará libre
+msg_not_allowed_for_kitchen	Non se permite para cociña
+msg_ticket_already_finished	O tícket xa está rematado
+msg_only_a_finished_ticket_can	Só se pode recuperar un tícket rematado
+msg_that_ticket_is_too_old	Ese tícket é demasiado antigo para recuperalo
+msg_cannot_recall_this_ticket	Non se pode recuperar este tícket
+msg_scheme_name_required	Requírese o nome da promoción
+msg_party_name_required	Requírese o nome da parte
+msg_has_a_debtor_advance_balance	{name} ten un saldo debedor/anticipo — liquídeo ou déao de baixa antes de eliminar
+msg_has_a_creditor_ap_balance	{name} ten un saldo acredor (provedores) — págueo ou déao de baixa antes de eliminar
+msg_not_allowed_to_collect_credit	Non se permite cobrar crédito
+msg_use_cash_upi_rail_or	Use Efectivo, UPI/rail ou Tarxeta
+msg_only_owner_manager_can_write	Só o Dono/Encargado pode dar de baixa crédito
+msg_nothing_to_write_off_balance	Nada que dar de baixa — o saldo xa está saldado
+msg_write_off_needs_a_reason	A baixa precisa un motivo
+msg_nothing_payable_for_this_party	Nada pendente de pagar a esta parte
+msg_only_owner_manager_can_write_2	Só o Dono/Encargado pode dar de baixa débedas
+msg_nothing_to_write_off	Nada que dar de baixa
+msg_only_the_owner_can_change_5	Só o Dono pode cambiar que unidades aparecen nos selectores
+msg_unknown_unit	Unidade descoñecida '{code}'
+msg_unit_code_and_name_required	Requírense o código e o nome da unidade
+msg_is_a_currency_not_a	'{code}' é unha moeda, non unha unidade de medida — o diñeiro nunca se converte como o peso ou a lonxitude
+msg_need_two_different_unit_codes	Precísanse dous códigos de unidade distintos
+msg_conversion_factor_must_be_0	O factor de conversión debe ser > 0
+msg_unit_does_not_exist_add	A unidade '{code}' non existe — engada primeiro a unidade
+msg_is_a_standard_unit_its	'{from_code}' é unha unidade estándar — as súas conversións son fixas e automáticas. Defina no seu lugar a outra unidade (p. ex. 1 saco = 25 kg)
+msg_cannot_link_to_different_kinds	Non se pode ligar {from_code} ({a}) con {to_code} ({b}) — tipos de medida distintos
+msg_that_would_make_a_loop	Iso crearía un bucle — '{to_code}' xa leva de volta a '{from_code}'
+msg_cannot_convert_to_different_kinds	Non se pode converter {from_code} ({from_family}) en {to_code} ({to_family}) — tipos de medida distintos
+msg_converted_quantity_is_too_large	A cantidade convertida é demasiado grande
+msg_could_not_write_the_backup	Non se puido escribir a copia en {path}: {e}
+msg_could_not_copy_the_backup	Non se puido copiar a copia en {path}: {e}
+msg_no_backup_at	Non hai copia en {path}
+msg_could_not_restore_the_books	Non se puido restaurar — os libros estaban ocupados; ténteo de novo
+msg_not_enough_stock_for_on_3	Non hai existencias abondo de {name}: {on_hand} dispoñibles, a emenda precisa {qty}
+msg_is_damaged_pick_another_backup	{file} está danado ({check}) — escolla outra copia
+msg_is_another_app_s_backup	{file} é a copia doutra app, non destes libros
+msg_was_made_by_a_newer	{file} creouno un Khaynjo máis recente (esquema {n}); esta versión abre ata o esquema {SCHEMA_VERSION}
+msg_bad_counter_draft	Borrador de mostrador incorrecto: {e}
+msg_no_open_counter_draft_with	Non hai ningún borrador de mostrador aberto con ese id
+msg_nothing_to_park_add_items	Non hai nada que aparcar: engada artigos ao carro
+msg_that_counter_draft_is_no	Ese borrador de mostrador xa non está aberto
+msg_waitlist_entry_not_found_or	Non se atopou a entrada da lista de espera ou xa está sentada
+msg_waitlist_entry_not_found	Non se atopou a entrada da lista de espera
+msg_only_unsent_lines_can_change	Só as liñas non enviadas poden cambiar de cociña
+msg_no_open_order_on_that	Non hai ningún pedido aberto nesa mesa
+msg_no_open_bill	Non hai ningunha conta aberta
+msg_need_at_least_as_many	Precísanse polo menos tantos artigos como comensais para dividir a partes iguais
+msg_assign_seat_numbers_on_at	Asigne primeiro números de asento a polo menos dous grupos de artigos
+msg_no_items_in_that_category	Non hai artigos nesa categoría
+msg_price_cannot_be_negative	O prezo non pode ser negativo
+msg_give_a_percent_or_a	Indique unha porcentaxe ou un importe fixo
+msg_top_up_must_be_positive	A recarga debe ser positiva
+msg_spend_must_be_positive	O gasto debe ser positivo
+msg_wallet_has_only	O moedeiro só ten {amount}
+msg_voucher_code_required	Requírese o código do vale
+msg_voucher_amount_must_be_positive	O importe do vale debe ser positivo
+msg_voucher_not_found	Non se atopou o vale
+msg_wrong_pin	PIN incorrecto
+msg_is_already_clocked_in	{name} xa fichou a entrada
+msg_is_not_clocked_in	{name} non fichou a entrada
+msg_add_at_least_one_line	Engada polo menos unha liña
+msg_purchase_order_not_found	Non se atopou a orde de compra
+msg_po_already_received_or_cancelled	A orde de compra xa se recibiu ou cancelou
+msg_unknown_product	Produto descoñecido {pid}
+msg_no_lines_to_transfer	Non hai liñas que transferir
+msg_bad_transfer_file	Ficheiro de transferencia incorrecto: {e}
+msg_bad_aggregator_file	Ficheiro do agregador incorrecto: {e}
+msg_at_most_dishes_at_a	Como máximo {GUEST_ORDER_MAX_ITEMS} pratos de cada vez
+msg_no_owner_on_books	Non hai dono nos libros
+msg_that_dish_is_not_on	Ese prato non está no menú dos clientes — non se engadiu nada
+msg_type_a_message_first	Escriba primeiro unha mensaxe
+msg_channel_must_be_sms_or	A canle debe ser sms ou whatsapp
+msg_is_not_a_quantity	"{value}" non é unha cantidade
+msg_must_be_more_than_0	"{value}" debe ser maior ca 0
+msg_write_as_item_quantity_e	Escriba "{part}" como Artigo=cantidade, p. ex. Rice=0.2
+msg_reorder_level_can_t_be	O nivel de reposición non pode ser negativo
+msg_missing_kot_id	Falta o id do KOT
+msg_unknown_kot	KOT descoñecido: {id}
+msg_use_numbers_like_1_to	Use números como de 1 a 20
+msg_add_at_most_200_tables	Engada como máximo 200 mesas de cada vez
+msg_stock_move_missing_id	falta o id en stock.move
+msg_stock_ran_out_while_charging	Esgotáronse as existencias ao cobrar {product_id}
+msg_read	Ler {path}: {e}
+msg_write	Escribir {path}: {e}
+msg_only_the_owner_can_export	Só o Dono pode exportar a tenda como modelo
+msg_is_not_empty	{path} non está baleiro
+msg_scheme_names_an_item_that	A promoción {scheme} nomea un artigo que xa non está no menú
+msg_no_usable_template_json_in	Non hai ningún template.json utilizable en {path}: {e}
+msg_tax_rate_must_be_between_2	Tipo de imposto {name}: debe estar entre 0% e 100%
+msg_recipe_names_not_in_this	{dish}: a receita nomea {item} — non está neste modelo
+msg_scheme_no_item_named	Promoción {scheme}: non hai ningún artigo chamado {name}
+msg_shop_logo	Logotipo da tenda: {e}
+msg_unknown_staff_role	Función de persoal descoñecida '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip descoñecido '{other}' en shop_defaults.json
+msg_write_thumb	Escribir miniatura: {e}
+msg_type_the_amount_first	Escriba primeiro o importe
+msg_only_one_way_can_be	Só unha forma pode quedar baleira (leva o resto)
+msg_each_way_needs_an_amount	Cada forma precisa un importe maior ca cero
+msg_the_other_ways_already_cover	As outras formas xa cobren o importe — quite a baleira
+msg_the_ways_add_up_to	As formas suman {:.2}, non {:.2}
 msg_no_table_named	Non hai ningunha mesa chamada «{name}»
 msg_cancelled_no_slip	Anulouse {item} — aparece na pantalla Cociña; a impresión automática de KOT está desactivada, así que non hai tícket de anulación
 msg_cancelled_slip	Anulouse {item} — a cociña recibe un tícket de anulación
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	o pedido xa está en «Conta»; cada nova impresión rex
 msg_no_bill_printer	Non se imprimiu a conta — non hai impresora de contas. Axustes → Formato de conta e KOT → Conta → Impresoras da conta
 dc_bills	{n} contas
 dc_one_bill	1 conta
+rp_today_by_close	Hoxe (polo Peche do día)
+rp_today_by_midnight	Hoxe (ata a medianoite)
+rp_outstanding_pack	Pendente / debe–haber
+rp_debit_credit	Debe / haber (contas de terceiros)
+rp_party_aging	Saldos pendentes (antigüidade)
+rp_whom_we_owe	A quen debemos (AP)
+rp_party_net	Posición neta por terceiro
+rp_balance_sheet_title	{venue} — balance (operativo)
+rp_assets	Activo
+rp_liabilities	Pasivo
+rp_recent_bank	Banco / caixa recente
+rp_period_books	Libros do período {from} → {to}
+rp_dr_row	Debe {party} · {amount}
+rp_cr_row	Haber {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} d · corrente
+rp_aging_due	{party} · {amount} · {n} d · vencido
+rp_aging_overdue	{party} · {amount} · {n} d · moroso
+rp_aging_advance	{party} · {amount} · anticipo
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} d · corrente
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} d · vencido
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} d · moroso
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · neto {net} (débennos)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · neto {net} (debémoslles)
+rp_net_squared	{party} · AR {ar} · AP {ap} · neto {net} (saldado)
+rp_as_of	A {date}
+rp_no_balances	Sen saldos.
+rp_no_open_balances	Sen saldos abertos.
+rp_no_open_payables	Sen pagos pendentes.
+rp_no_ar_ap	Sen saldos AR/AP.
+rp_no_bank_posts	Aínda sen movementos bancarios.
+rp_move_till_to_bank	{day} Caixa → banco {amount}
+rp_move_bank_to_till	{day} Banco → caixa {amount}
+rp_move_bank_in	{day} Entrada no banco {amount}
+rp_move_bank_out	{day} Saída do banco {amount}
+rp_bills	Contas
+rp_items_sold	Artigos vendidos
+rp_revenue	Ingresos
+rp_cogs	CMV
+rp_gross	Bruto (ingresos − CMV)
+rp_net_after_expenses	Neto (bruto − gastos)
+rp_bank_balance_now	Saldo bancario actual
+rp_they_owe_us	Débennos (debe / AR)
+rp_we_owe_them	Debémoslles (haber / AP)
+rp_total_debit	Total debe (AR)
+rp_total_credit	Total haber (AP)
+rp_age_0_7	0–7 d
+rp_age_8_30	8–30 d
+rp_age_31	31+ d
+rp_advances_held	Anticipos recibidos
+rp_total_we_owe	Total que debemos
+rp_cash_in_hand	Efectivo en caixa
+rp_debtors	Debedores (débennos)
+rp_total_assets	Total activo
+rp_creditors	Acredores (debémoslles)
+rp_total_liabilities	Total pasivo
+rp_net_position	Posición neta (activo − pasivo)

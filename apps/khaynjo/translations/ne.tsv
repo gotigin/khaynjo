@@ -1447,6 +1447,545 @@ msg_table_order_changed	यो टेबलको अर्डर बदलि�
 msg_cloud_delete_pending	क्लाउड ब्याकअप अझै मेटिएको छैन ({why})। नमेटिउन्जेल क्लाउड सिंक बन्द रहन्छ; खायन्जो प्रयास गरिरहन्छ।
 msg_cloud_sign_in_ended	तपाईंको खायन्जो क्लाउड साइन इन सकियो, त्यसैले यो पसलको ब्याकअप भइरहेको छैन। सेटिङ → खायन्जो खातामा फेरि साइन इन गर्नुहोस्।
 msg_cloud_changes_held	{n} परिवर्तनको ब्याकअप हुन सकेन: खायन्जो क्लाउडले तिनलाई छुट्टै राख्यो। ती यो उपकरणमा रहन्छन्; नयाँ परिवर्तनहरूको ब्याकअप सधैंझैं हुन्छ।
+msg_cloud_no_plan	यो पसलको कुनै लाइभ क्लाउड योजना छैन — क्लाउडमा केही पनि ब्याकअप भइरहेको छैन। काउन्टर पहिलेजस्तै चल्छ।
+msg_cloud_plan_ended	यो पसलको क्लाउड योजना सकियो — क्लाउडमा केही पनि ब्याकअप भइरहेको छैन। काउन्टर पहिलेजस्तै चल्छ।
+msg_cloud_support_only	यो पसलको योजना सहायता मात्रको हो — क्लाउड ब्याकअप यसमा समावेश छैन।
+msg_cloud_retrieve_only	यो पसलको क्लाउड योजना सकियो। यसको क्लाउड प्रति अझै ल्याउन सकिन्छ; नयाँ परिवर्तनहरूको ब्याकअप हुँदैन।
+msg_cloud_caught_up	क्लाउडसँग पूरै मिलेको छ।
+msg_cloud_sync_in_progress	सिंक हुँदैछ…
+msg_cloud_paused_after_wipe	मेटाएपछि सिंक रोकिएको छ — «ब्याकअप» मा «फिर्ता ल्याउनुहोस्» वा «नयाँ सुरु गर्नुहोस्» रोज्नुहोस्।
+msg_cloud_not_backed_up	{n} परिवर्तनको अझै ब्याकअप भएको छैन।
+msg_cloud_waiting_to_apply	क्लाउडका {n} परिवर्तन लागू हुन पर्खिरहेका छन्।
+msg_cloud_unsent_and_waiting	यहाँ {unsent} पठाइएका छैनन्, क्लाउडबाट {n} लागू हुन पर्खिरहेका छन्।
+msg_cloud_sync_sent_received	क्लाउड सिंक: पठाइयो {n} · प्राप्त {total} · {state}
+msg_cloud_plan_live_size	लाइभ क्लाउड · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	लाइभ क्लाउड
+msg_cloud_plan_paid_until	यो पसलको क्लाउड योजना: {plan}, {date} सम्म भुक्तानी गरिएको।
+msg_cloud_plan_open_ended	यो पसलको क्लाउड योजना: {plan}।
+msg_cloud_plan_in_grace	यो पसलको क्लाउड योजना {date} मा सकियो। केही समयसम्म यसले अझै ब्याकअप गर्छ; «क्लाउड पसल» बाट यसलाई नवीकरण गर्नुहोस्।
+msg_did_not_finish_a_page	“{name}” ले पाना पूरा गरेन
+msg_did_not_finish_the_job	“{name}” ले काम पूरा गरेन
+msg_did_not_start_a_page	“{name}” ले पाना सुरु गरेन
+msg_did_not_take_the_job	“{name}” ले काम लिएन
+msg_did_not_take_the_page	“{name}” ले पाना लिएन
+msg_took_none_of_the_job	“{printer}” ले कामको केही पनि लिएन
+msg_amount_cannot_be_negative	रकम ऋणात्मक हुन सक्दैन
+msg_android_printmanager_refused_the_image	Android PrintManager ले तस्बिरको काम अस्वीकार गर्‍यो
+msg_android_printmanager_refused_the_job	Android PrintManager ले काम अस्वीकार गर्‍यो
+msg_android_has_no_system_printer	Android मा भान्साको टिकटका लागि सिस्टम प्रिन्टर ड्राइभर छैन — सेटिङ → प्रिन्टरमा नेटवर्क ठेगाना (host:9100) प्रयोग गर्नुहोस्
+msg_android_print_service_is_only	Android छपाइ सेवा Android मा मात्र छ
+msg_app_template_is_not_offered	एप टेम्प्लेट अहिले उपलब्ध छैन
+msg_area_order_saved	क्षेत्रको क्रम सुरक्षित भयो
+msg_at_most_custom_bill_lines	बढीमा {n} आफ्नै बिल लाइन
+msg_at_most_custom_kot_lines	बढीमा {n} आफ्नै KOT लाइन
+msg_backup_created	ब्याकअप बन्यो
+msg_bluetooth_address_must_be_six	Bluetooth ठेगाना छ बाइटको हुनुपर्छ (पाइयो {s}) — bt:AA:BB:CC:DD:EE:FF प्रयोग गर्नुहोस्
+msg_bluetooth_printing_is_not_supported	यो सिस्टममा Bluetooth छपाइ समर्थित छैन
+msg_bluetooth_write_failed_for_pair	{mac} मा Bluetooth लेखन असफल — प्रिन्टर जोड्नुहोस्, र Android ले “नजिकका उपकरण” को अनुमति माग्यो भने दिनुहोस् र फेरि छाप्नुहोस्
+msg_book_selected_add_opening_items	खाता छानियो — तल सुरुका सामान / उधारो थप्नुहोस्, अनि «सकियो — खाता खोल्नुहोस्»
+msg_booking_not_found	बुकिङ भेटिएन
+msg_busy	व्यस्त
+msg_cancelled	रद्द भयो
+msg_cannot_change_owner_setup_this	मालिकको सेटअप यसरी बदल्न सकिँदैन
+msg_category_set_to_add_or	श्रेणी {category} मा राखियो — सामान त्यहाँ राख्न «सामान थप्नुहोस्» वा «सेभ» थिच्नुहोस्
+msg_checking_whatsapp	WhatsApp जाँच्दै…
+msg_could_not_read_that_backup	त्यो ब्याकअप पढ्न सकिएन
+msg_could_not_read_that_photo	त्यो फोटो पढ्न सकिएन
+msg_could_not_read_the_category	श्रेणीको फोटो पढ्न सकिएन: {e}
+msg_could_not_read_the_file	फाइल पढ्न सकिएन: {e}
+msg_could_not_read_the_icon	आइकन पढ्न सकिएन: {e}
+msg_could_not_read_the_photo	फोटो पढ्न सकिएन: {e}
+msg_could_not_read_the_picture	तस्बिर पढ्न सकिएन: {e}
+msg_could_not_remove_they_are	{removed_name} लाई हटाउन सकिएन — उहाँ अझै टोलीमा हुनुहुन्छ
+msg_could_not_start_the_copy	प्रतिलिपि सुरु गर्न सकिएन
+msg_count_the_drawer_and_type	दराज गन्नुहोस् र नगद लेख्नुहोस्
+msg_counted_cash_cannot_be_negative	गनिएको नगद ऋणात्मक हुन सक्दैन
+msg_creating_backup	ब्याकअप बनाउँदै…
+msg_currency	मुद्रा: {code}
+msg_customer_has_no_phone_number	ग्राहकको फोन नम्बर छैन
+msg_customer_has_not_consented_to	ग्राहकले WhatsApp सन्देशका लागि सहमति दिएका छैनन्
+msg_days_must_be_a_number	दिन सङ्ख्या हुनुपर्छ (1–90)
+msg_decode_image	तस्बिर डिकोड: {e}
+msg_deleting_cloud_backup	क्लाउड ब्याकअप मेटाउँदै…
+msg_device_gone	उपकरण हरायो
+msg_diagnostics_level	निदान स्तर: {level}
+msg_diagnostics_not_ready	निदान तयार छैन
+msg_downloaded_shelf_is_empty	डाउनलोड गरिएको दराज खाली छ
+msg_encode_webp	WebP इन्कोड: {e}
+msg_enter_seconds_as_a_number	सेकेन्ड सङ्ख्यामा लेख्नुहोस् (3–60)
+msg_factor_must_be_a_number	गुणक सङ्ख्या हुनुपर्छ, 0 भन्दा ठूलो (> 0)
+msg_finish_owner_pin_setup_before	कर्मचारी थप्नुअघि मालिकको PIN सेटअप पूरा गर्नुहोस्
+msg_gateway_address_or_token_is	गेटवे ठेगाना वा टोकन खाली छ
+msg_guest_name_required	पाहुनाको नाम चाहिन्छ
+msg_guests_can_t_be_negative	पाहुना ऋणात्मक हुन सक्दैनन्
+msg_guests_must_be_a_whole	पाहुना पूर्ण सङ्ख्यामा हुनुपर्छ
+msg_icon_selected_tap_save_brand	आइकन छानियो — «ब्रान्ड सुरक्षित गर्नुहोस्» थिच्नुहोस्
+msg_importing_the_menu_template_on	पसलको उपकरणमा मेनु टेम्प्लेट आयात गर्दै…
+msg_items_must_be_a_number	सामान सङ्ख्या हुनुपर्छ (1–100)
+msg_local_wipe_done_cloud_delete	स्थानीय मेटाइ सकियो; क्लाउडबाट मेटाउन साइन इन गरिएको सत्र चाहिन्छ
+msg_login_saved_for	{who} को लगइन सुरक्षित भयो
+msg_making_backup_copy	ब्याकअप प्रति बनाउँदै…
+msg_menu_photos_ready	मेनुका फोटो तयार ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json छैन
+msg_missing_product	सामान छैन
+msg_name_required	नाम चाहिन्छ
+msg_new_pairing_code_devices_already	नयाँ जोडा कोड {code} — पहिले जोडिएका उपकरण चलिरहन्छन्
+msg_new_party_form_cleared	नयाँ पार्टी — फारम खाली गरियो
+msg_no_autostart_folder_on_this	यो सिस्टममा अटोस्टार्ट फोल्डर छैन
+msg_no_books_open	कुनै खाता खुला छैन
+msg_no_branch_matches	“{branch}” सँग मिल्ने कुनै शाखा छैन
+msg_no_home_folder_on_this	यो सिस्टममा होम फोल्डर छैन
+msg_no_local_server_tests_use	स्थानीय सर्भर छैन (परीक्षणले आफ्नै खाता प्रयोग गर्छन्)
+msg_no_local_server_yet_choose	अझै स्थानीय सर्भर छैन — «सर्भर» छान्नुहोस्
+msg_no_menu_item_named	“{name}” नामको कुनै मेनु सामान छैन
+msg_no_store_path_to_save	प्रिन्टर सुरक्षित गर्न भण्डार मार्ग छैन
+msg_no_such_uncleared_movement	यस्तो कुनै नमिलेको कारोबार छैन
+msg_not_a_picker_row	यो छनोट पङ्क्ति होइन
+msg_not_a_unit_row	यो एकाइ पङ्क्ति होइन
+msg_not_allowed	अनुमति छैन
+msg_not_allowed_for_your_role	तपाईंको भूमिकाका लागि अनुमति छैन
+msg_not_allowed_to_change_whatsapp	WhatsApp सहमति बदल्ने अनुमति छैन
+msg_not_allowed_to_change_whatsapp_2	WhatsApp सेटिङ बदल्ने अनुमति छैन
+msg_not_allowed_to_send_whatsapp	WhatsApp बिल पठाउने अनुमति छैन
+msg_not_allowed_to_test_whatsapp	WhatsApp परीक्षण गर्ने अनुमति छैन
+msg_not_base64	base64 होइन
+msg_nothing_called_in_stock	मौज्दातमा “{item}” नामको केही छैन
+msg_nothing_to_attach	जोड्ने केही छैन
+msg_os_document_needs_a_system	OS कागजातलाई सिस्टम छपाइ लाइन चाहिन्छ — यो सिधा उपकरण हो। ESC/POS छान्नुहोस्, वा नाम भएको लाइन प्रयोग गर्नुहोस्।
+msg_only_owner_can_add_branches	मालिकले मात्र शाखा थप्न सक्छ
+msg_only_owner_can_change_in	मालिकले मात्र एपभित्रको ब्रान्ड बदल्न सक्छ
+msg_only_owner_can_export_a	मालिकले मात्र शाखाको दिन निर्यात गर्न सक्छ
+msg_only_owner_can_import_a	मालिकले मात्र शाखाको दिन आयात गर्न सक्छ
+msg_only_owner_can_see_the	मालिकले मात्र सारांश हेर्न सक्छ
+msg_only_owner_can_switch_branch	मालिकले मात्र शाखा बदल्न सक्छ
+msg_opening_csv_picker	CSV छनोट खोल्दै…
+msg_opening_cash_cannot_be_negative	सुरुको नगद ऋणात्मक हुन सक्दैन
+msg_opening_cloud_shop	क्लाउड पसल खोल्दै…
+msg_opening_credit_for	{party} को सुरुको उधारो
+msg_opening_file_picker	फाइल छनोट खोल्दै…
+msg_opening_icon_picker	आइकन छनोट खोल्दै…
+msg_opening_image_picker	तस्बिर छनोट खोल्दै…
+msg_opening_logo_picker	लोगो छनोट खोल्दै…
+msg_opening_photo_picker	फोटो छनोट खोल्दै…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	पहिले यो थप काउन्टरलाई पसलको उपकरणसँग जोड्नुहोस्
+msg_payment_qr_cleared	भुक्तानी QR हटाइयो
+msg_photo_selected	फोटो छानियो: {file}
+msg_pick_a_category_first	पहिले श्रेणी छान्नुहोस्
+msg_pick_a_party_first_parties	पहिले पार्टी छान्नुहोस् («पार्टी» ट्याब)
+msg_pick_a_public_template	सार्वजनिक टेम्प्लेट छान्नुहोस्
+msg_pick_a_staff_member_to	प्रतिलिपि गर्न कर्मचारी छान्नुहोस् — मालिक होइन
+msg_pick_a_template	टेम्प्लेट छान्नुहोस्
+msg_pick_who_to_edit_first	पहिले कसलाई सम्पादन गर्ने छान्नुहोस् — अनि «छानिएको हटाउनुहोस्»
+msg_picker_cancelled	छनोट रद्द भयो
+msg_preset	पूर्वनिर्धारित: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	परिमाण पूर्ण सङ्ख्या हुनुपर्छ
+msg_quantity_must_be_more_than	परिमाण शून्यभन्दा बढी हुनुपर्छ
+msg_read_image	तस्बिर पढ्नुहोस्: {e}
+msg_receipt_copied_file_not_saved	रसिद प्रतिलिपि भयो · फाइल सुरक्षित भएन ({e})
+msg_reorder_level_must_be_a	पुनः अर्डर स्तर पूर्ण सङ्ख्या हुनुपर्छ
+msg_restored_from_the_books_before	{backup} बाट पुनर्स्थापना भयो — त्यसअघिका खाता {saved} को रूपमा सुरक्षित छन्
+msg_restoring_backup	ब्याकअप पुनर्स्थापना गर्दै…
+msg_restoring_from_cloud	क्लाउडबाट पुनर्स्थापना गर्दै…
+msg_roll_up_ready	सारांश तयार
+msg_select_an_entry_first	पहिले प्रविष्टि छान्नुहोस्
+msg_server_database_missing	सर्भर डाटाबेस छैन
+msg_server_not_found	सर्भर भेटिएन
+msg_set_a_upi_id_vpa	सेटिङ → बिल ढाँचामा UPI ID (VPA) राख्नुहोस्
+msg_set_amount_must_be_a	तोकिएको रकम सङ्ख्या हुनुपर्छ
+msg_set_up_owner_first_then	पहिले मालिक सेट गर्नुहोस्, अनि «टोली» मा कर्मचारी थप्नुहोस्
+msg_sign_in_required	साइन इन चाहिन्छ
+msg_sign_in_to_cloud_to	ब्याकअप मेटाउन क्लाउडमा साइन इन गर्नुहोस्
+msg_sign_in_to_cloud_to_2	पुनर्स्थापना गर्न क्लाउडमा साइन इन गर्नुहोस्
+msg_stamp_cleared	छाप हटाइयो
+msg_starting_with_this_computer_is	यो कम्प्युटरबाट सुरु गर्ने सुविधा यहाँ उपलब्ध छैन
+msg_station_not_found	स्टेसन भेटिएन
+msg_storage_error	भण्डारण त्रुटि: {e}
+msg_that_booking_is_no_longer	त्यो बुकिङ अब खुला छैन
+msg_this_bill_has_no_customer	यो बिलमा ग्राहक छैन — फोन र सहमति भएको पार्टी छान्नुहोस्
+msg_this_install_already_has_a	यो इन्स्टलमा पहिले नै पसल सर्भर छ — सेटिङ → ब्याकअप → ब्याकअप पुनर्स्थापना गर्नुहोस् प्रयोग गर्नुहोस्।
+msg_type_a_new_pin_a	नयाँ PIN, नयाँ पासवर्ड, वा दुवै लेख्नुहोस्
+msg_type_an_area_name_e	क्षेत्रको नाम लेख्नुहोस् (जस्तै AC)
+msg_type_like_buy_2_thali	यसरी (अङ्ग्रेजीमा) लेख्नुहोस्: Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	जुन शाखामा जाने हो त्यसको नाम लेख्नुहोस्
+msg_type_the_uncleared_from_the	सूचीबाट नमिलेको # लेख्नुहोस्
+msg_usb_printer_not_found_plug	USB प्रिन्टर {vid}:{pid} भेटिएन — जोड्नुहोस् (OTG/host) वा host:9100 प्रयोग गर्नुहोस्
+msg_usb_printer_not_found_plug_2	USB प्रिन्टर {vid}:{pid} भेटिएन — जोड्नुहोस् वा host:9100 प्रयोग गर्नुहोस्
+msg_usb_printing_is_not_supported	यो सिस्टममा USB छपाइ समर्थित छैन
+msg_usb_write_failed_for_usb	usb:{key} मा USB लेखन असफल — OTG ले जोड्नुहोस् र USB अनुमति दिनुहोस्
+msg_usb_has_no_cups_queue	USB {vid}:{pid} को CUPS लाइन छैन — सिस्टम सेटिङ → प्रिन्टरमा प्रिन्टर थप्नुहोस्, वा host:9100 प्रयोग गर्नुहोस्
+msg_unknown_booking_status	अज्ञात बुकिङ स्थिति
+msg_unknown_picker_row	अज्ञात छनोट पङ्क्ति
+msg_unlock_as_owner_to_change	ब्रान्ड बदल्न मालिकको रूपमा अनलक गर्नुहोस्
+msg_whatsapp_cloud_is_not_configured	सर्भरमा WhatsApp Cloud मिलाइएको छैन
+msg_whatsapp_key_file_is_damaged	WhatsApp कुञ्जी फाइल बिग्रेको छ — «जडान हटाउनुहोस्» र फेरि जोड्नुहोस्
+msg_whatsapp_outcome_unknown_after_upload	अपलोडपछि WhatsApp नतिजा अज्ञात — फेरि प्रयास गर्नुअघि आउटबक्स जाँच्नुहोस् ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp नतिजा अज्ञात — फेरि प्रयास गर्नुअघि आउटबक्स जाँच्नुहोस् ({m})
+msg_windows_does_not_know_the	Windows ले प्रिन्टर “{name}” चिन्दैन
+msg_write_webp	WebP लेख्नुहोस्: {e}
+msg_you_cannot_change_your_own	तपाईं आफ्नै स्क्रिन वा अधिकार बदल्न सक्नुहुन्न — मालिकलाई सोध्नुहोस्
+msg_a_slip_could_not_be	पर्ची बनाउन वा पठाउन सकिएन (भित्री त्रुटि) — फेरि छाप्नुहोस्
+msg_bad_bluetooth_address	गलत Bluetooth ठेगाना {mac}
+msg_bad_usb_id	गलत USB id
+msg_bad_usb_id_use_usb	गलत USB id {raw} — usb:VID:PID प्रयोग गर्नुहोस्
+msg_cannot_open_bluetooth_socket_is	Bluetooth सकेट खोल्न सकिँदैन — BlueZ इन्स्टल छ र Bluetooth खुला छ?
+msg_cannot_open_usb_printer_windows	USB प्रिन्टर {vid}:{pid} खोल्न सकिँदैन (Windows error {code})
+msg_cannot_open_for_windows_error	{what} का लागि {port} खोल्न सकिँदैन (Windows error {code}) — यो खुला छ र पहुँचमा छ?
+msg_cannot_open	{port} खोल्न सकिँदैन: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth प्रिन्टर {mac} सम्म पुग्न सकिएन ({err}) — पहिले सिस्टम सेटिङमा जोड्नुहोस्
+msg_content_targets_exist_on_android	content:// गन्तव्य Android मा मात्र हुन्छन्
+msg_content_write_failed	content:// लेखन असफल
+msg_decrypt_failed_reconnect_whatsapp_credential	डिक्रिप्ट असफल — WhatsApp प्रमाणपत्र फेरि जोड्नुहोस्
+msg_encrypt_failed	इन्क्रिप्ट असफल
+msg_full_patch_missing_books	पूरा प्याचमा खाता छैन
+msg_held_job_could_not_be	रोकिएको काम {job} मेटाउन सकिएन (Windows error {code}); पढियो: {read}
+msg_last_session_mode_must_be	अन्तिम सत्र मोड server वा client हुनुपर्छ
+msg_lp_did_not_start	lp सुरु भएन ({e})
+msg_lpstat_did_not_start	lpstat सुरु भएन ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key छैन
+msg_no_bluetooth_com_port_for	{mac} का लागि Bluetooth COM पोर्ट छैन — प्रिन्टर जोड्नुहोस् र सिरियल पोर्ट खोल्नुहोस्
+msg_no_bluetooth_serial_device_for	{mac} का लागि Bluetooth सिरियल उपकरण छैन — सिस्टम सेटिङमा प्रिन्टर जोड्नुहोस्
+msg_no_printing_system_cups_add	छपाइ प्रणाली (CUPS) छैन — सेटिङ → प्रिन्टरमा भान्साको प्रिन्टर host:9100 को रूपमा थप्नुहोस्
+msg_pick_a_real_printer	वास्तविक प्रिन्टर छान्नुहोस्
+msg_pick_the_kitchen_printer_by	भान्साको प्रिन्टर नामबाट छान्नुहोस्, वा सेटिङ → प्रिन्टरमा नेटवर्क ठेगाना (host:9100) प्रयोग गर्नुहोस्
+msg_print_worker_failed_to_start	छपाइ कार्यकर्ता सुरु भएन ({e})
+msg_print_worker_stopped_restart_the	छपाइ कार्यकर्ता रोकियो — एप फेरि सुरु गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्
+msg_printing_is_not_supported_on	यो सिस्टममा छपाइ समर्थित छैन
+msg_secret_blob_too_short	गोप्य डाटा धेरै छोटो छ
+msg_the_driver_of_did_not	“{name}” को ड्राइभरले आफ्नो सेटिङ दिएन
+msg_the_driver_of_did_not_2	“{name}” को ड्राइभर खुलेन
+msg_the_driver_of_does_not	“{name}” को ड्राइभरले कुन कागजमा सेट छ भन्दैन
+msg_the_driver_of_does_not_2	{queue} को ड्राइभरले कुन कागजमा सेट छ भन्दैन
+msg_the_driver_of_lists_no	{queue} को ड्राइभरमा कुनै कागज आकार छैन
+msg_the_job_could_not_be	काम रोक्न सकिएन (Windows error {code})
+msg_the_job_s_size_could	कामको आकार पढ्न सकिएन (Windows error {code})
+msg_the_paper_is_chosen_in	कागज सिस्टमको छपाइ संवादमा छानिन्छ
+msg_the_paper_sizes_of_could	{queue} का कागज आकार पढ्न सकिएन ({e})
+msg_the_slip_could_not_be	पर्ची बनाउन सकिएन
+msg_the_spooled_job_could_not	लाइनमा रहेको काम पढ्न सकिएन (Windows error {code}); आकार {size}
+msg_thermal_bytes_need_network_bluetooth	थर्मल बाइटलाई नेटवर्क, Bluetooth, USB, वा नाम भएको लाइन चाहिन्छ — Android छपाइ OS कागजातका लागि हो
+msg_this_computer_has_no_default	यो कम्प्युटरमा पूर्वनिर्धारित प्रिन्टर छैन
+msg_this_computer_has_no_printing	यो कम्प्युटरमा छपाइ प्रणाली (CUPS) छैन — त्यसको सट्टा पर्ची खोलियो
+msg_ws_closed	ws बन्द भयो
+msg_ws_handshake_closed	ws ह्यान्डसेक बन्द भयो
+msg_ws_handshake_too_large	ws ह्यान्डसेक धेरै ठूलो
+msg_ws_send_failed	ws पठाउन असफल
+msg_ws_silent	ws ले जवाफ दिँदैन
+msg_ws_upgrade_refused	ws अपग्रेड अस्वीकार: {why}
+msg_is_not_a_printer_address	{addr} प्रिन्टरको ठेगाना होइन
+msg_for_kitchen_tickets_prefer_a	{detail} — भान्साको टिकटका लागि सेटिङ → प्रिन्टरमा नेटवर्क ठेगाना (host:9100) राम्रो
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} लाई CUPS raw लाइन चाहिन्छ, वा host:9100 प्रयोग गर्नुहोस्
+msg_set_your_price_then_add	{name} — आफ्नो मूल्य राख्नुहोस्, अनि «सामान थप्नुहोस्»
+msg_did_not_take_the_whole	{what} ले पूरै टिकट लिएन
+msg_empty_file	खाली फाइल
+msg_unknown_guest_list	अज्ञात पाहुना सूची '{other}'
+msg_party_not_found	पार्टी भेटिएन
+msg_unknown_menu_template	अज्ञात मेनु टेम्प्लेट '{template_id}'
+msg_csv_must_be_utf_8	CSV UTF-8 पाठ हुनुपर्छ
+msg_unknown_bank_movement	अज्ञात बैंक कारोबार
+msg_branch_not_found	शाखा भेटिएन
+msg_only_owner_or_admin_can	«मालिक» वा «एडमिन» ले मात्र इतिहास खाली गर्न सक्छ
+msg_that_item_is_no_longer	त्यो सामान अब «सामान» मा छैन
+msg_private_code_must_be_digits	निजी कोड {PRIVATE_CODE_LEN} अङ्कको हुनुपर्छ
+msg_private_code_must_be_digits_2	निजी कोडमा अङ्क मात्र हुनुपर्छ
+msg_unsupported_catalogue_index_schema_want	क्याटलग अनुक्रमणिकाको स्किमा {n} समर्थित छैन (चाहिने {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	क्याटलग म्यानिफेस्टको स्किमा {n} समर्थित छैन (चाहिने {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	क्याटलग म्यानिफेस्टमा id छैन
+msg_catalogue_manifest_missing_title	क्याटलग म्यानिफेस्टमा शीर्षक छैन
+msg_template_id_required	टेम्प्लेट id चाहिन्छ
+msg_unsafe_catalogue_path	असुरक्षित क्याटलग पथ '{rel}'
+msg_download_state	डाउनलोड स्थिति: {e}
+msg_checksum_mismatch	चेकसम मिलेन: {rel}
+msg_unsupported_items_index_schema_want	सामान अनुक्रमणिकाको स्किमा {n} समर्थित छैन (चाहिने {SCHEMA_V1})
+msg_shelf_packs_are_public_only	र्‍याक प्याकहरू सार्वजनिक मात्र हुन्छन्
+msg_stub_template	अस्थायी टेम्प्लेट: {e}
+msg_catalogue_manifest_missing_template	क्याटलग म्यानिफेस्टमा टेम्प्लेट छैन
+msg_template_checksum_mismatch	टेम्प्लेटको चेकसम मिलेन
+msg_no_template_json_in	{path} मा template.json छैन
+msg_currency_scale_overflow	मुद्राको स्केल सीमाभन्दा बाहिर गयो
+msg_amount_overflow	रकम धेरै ठूलो भयो (ओभरफ्लो)
+msg_money_overflow	पैसाको रकम धेरै ठूलो भयो (ओभरफ्लो)
+msg_bad_modifier_price_for	'{name}' को विकल्प मूल्य गलत छ
+msg_modifier_price_cannot_be_negative	विकल्पको मूल्य ऋणात्मक हुन सक्दैन
+msg_option_group_needs_a_name	विकल्प समूहलाई नाम चाहिन्छ (जस्तै Size*: Small=199 वा Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}' मा + पछिको अधिकतम गलत छ — Toppings+3: प्रयोग गर्नुहोस्
+msg_add_on_max_is_at	थप विकल्पको अधिकतम बढीमा 20 हो
+msg_bad_schedule_price_in	'{part}' मा समय तालिकाको मूल्य गलत छ
+msg_schedule_price_cannot_be_negative	समय तालिकाको मूल्य ऋणात्मक हुन सक्दैन
+msg_schedule_window_needs_a_time	समय तालिकाको अवधिलाई समय दायरा चाहिन्छ
+msg_schedule_needs_hh_mm_hh	'{part}' मा समय तालिकालाई HH:MM-HH:MM चाहिन्छ
+msg_time_range_needs_hh_mm	समय दायरालाई HH:MM-HH:MM चाहिन्छ, '{s}' आयो
+msg_bad_time_want_hh_mm	गलत समय '{s}' (HH:MM चाहिन्छ)
+msg_bad_day	गलत दिन '{a}'
+msg_not_a_branch_snapshot	शाखाको स्न्यापसट होइन: {e}
+msg_not_a_plain_http_s	साधारण http(s) ठेगाना होइन
+msg_a_development_build_talks_only	विकास संस्करणले यही मेसिन वा LAN सँग मात्र कुरा गर्छ, {host} सँग होइन
+msg_a_release_build_talks_to	रिलिज संस्करणले उत्पादन सर्भरसँग https मार्फत मात्र कुरा गर्छ
+msg_a_release_build_never_talks	रिलिज संस्करणले स्थानीय वा LAN ठेगाना ({host}) सँग कहिल्यै कुरा गर्दैन
+msg_type_a_range_like_d1	D1-D20 जस्तो दायरा लेख्नुहोस्
+msg_quantity_required	परिमाण चाहिन्छ
+msg_quantity_must_be_a_number	परिमाण सङ्ख्या हुनुपर्छ
+msg_amount_required	रकम चाहिन्छ
+msg_invalid_amount	अमान्य रकम
+msg_too_many_decimal_places	दशमलवपछि धेरै अङ्क भए
+msg_invalid_percent	अमान्य प्रतिशत
+msg_percent_must_be_between_0	प्रतिशत 0 र 100 बीच हुनुपर्छ
+msg_this_template_is_for_not	यो टेम्प्लेट {app} का लागि हो, Khaynjo का लागि होइन
+msg_this_template_needs_a_newer	यो टेम्प्लेटलाई नयाँ Khaynjo चाहिन्छ — पहिले एप अपडेट गर्नुहोस्
+msg_windows_did_not_allow_it	Windows ले अनुमति दिएन (एडमिन अनुरोध अस्वीकार भयो)
+msg_the_firewall_rule_was_not	फायरवाल नियम थपिएन — यो PC को एडमिन खाता चलाउने व्यक्तिलाई सोध्नुहोस्
+msg_no_admin_prompt_on_this	यो कम्प्युटरमा एडमिन अनुरोध छैन (pkexec: {e}) — यसको फायरवालमा TCP {DEFAULT_PORT} र UDP {DISCOVERY_PORT} खोल्नुहोस्
+msg_the_firewall_still_blocks_tcp	फायरवालले अझै TCP {DEFAULT_PORT} रोकिरहेको छ — फायरवाल सेटिङमा यसलाई खोल्नुहोस्
+msg_could_not_free_port_for	यस पसलका लागि पोर्ट {DEFAULT_PORT} खाली गर्न सकिएन — एप फेरि सुरु गर्नुहोस्
+msg_shop_lan_is_starting_tap	पसलको LAN सुरु हुँदैछ — फेरि «थप टिलको अनुमति दिनुहोस्» थिच्नुहोस्
+msg_port_is_busy_close_the	पोर्ट {DEFAULT_PORT} व्यस्त छ — यो कम्प्युटरमा अर्को पसल एप बन्द गर्नुहोस्, अनि फेरि «थप टिलको अनुमति दिनुहोस्» थिच्नुहोस् ({e})
+msg_every_sent_dish_is_skipped	पठाइएका सबै परिकार छोडिएका छन् — फेरि छाप्नुपर्नेमा «छापमा» थिच्नुहोस्
+msg_missing_kot_id_send_a	KOT id छैन — पहिले KOT पठाउनुहोस्, अनि फेरि छाप्नुहोस्
+msg_kot_has_no_dishes_to	KOT {kot_no} मा छाप्ने कुनै परिकार छैन
+msg_not_allowed_to_reprint_kitchen	भान्साका लागि फेरि छाप्ने अनुमति छैन: {name}
+msg_no_cancelled_dishes_on_this	यस अर्डरमा कुनै रद्द परिकार छैन
+msg_not_allowed_to_print_kitchen	भान्साका लागि छाप्ने अनुमति छैन: {name}
+msg_connection_closed_before_the_request	अनुरोध पूरा हुनुअघि नै जडान बन्द भयो
+msg_customer_not_found_pick_an	ग्राहक भेटिएन — भइरहेको पार्टी छान्नुहोस्
+msg_customer_required	ग्राहक चाहिन्छ
+msg_bad_pay_method	गलत भुक्तानी विधि
+msg_table_not_found_2	टेबल भेटिएन
+msg_needs_a_customer	{what} लाई ग्राहक चाहिन्छ
+msg_multi_tender_sale_must_use	धेरै तरिकाले तिरिएको बिक्रीले split भुक्तानी विधि प्रयोग गर्नुपर्छ
+msg_amount_does_not_fit_in	रकम {value} 64-बिट पूर्णाङ्कमा अटाउँदैन (ओभरफ्लो)
+msg_expected_a_whole_number_got	पूर्ण सङ्ख्या चाहिएको थियो, {value} आयो
+msg_could_not_build_bill_image	बिलको तस्बिर बनाउन सकिएन
+msg_these_books_were_written_by	यी खाता नयाँ Khaynjo (स्किमा {from}) ले लेखेको हो। खोल्न त्यो संस्करण स्थापना गर्नुहोस् — यो संस्करणले स्किमा {SCHEMA_VERSION} र पुरानो मात्र खोल्छ। तपाईंका फाइलहरू परिवर्तन गरिएनन्।
+msg_could_not_check_the_books	खाता जाँच गर्न सकिएन: {e}
+msg_these_books_are_damaged_restore	यी खाता बिग्रिएका छन् ({check})। «सेटिङ → ब्याकअप» बाट ब्याकअप पुनर्स्थापना गर्नुहोस् (वा राम्रो .sqlite3 ब्याकअप फोल्डरमा प्रतिलिपि गर्नुहोस्)। फाइल अपग्रेड गरिएन।
+msg_owner_pin_is_already_set	मालिकको PIN पहिल्यै राखिएको छ
+msg_pin_must_be_4_12	PIN 4–12 अङ्कको हुनुपर्छ
+msg_owner_account_missing	मालिकको खाता छैन
+msg_no_pin_reset_is_pending	कुनै PIN रिसेट बाँकी छैन
+msg_choose_a_pin_other_than	0000 बाहेक अर्को PIN छान्नुहोस्
+msg_pairing_code_missing	जोडा कोड छैन
+msg_server_address_required	सर्भरको ठेगाना चाहिन्छ
+msg_server_id_missing	सर्भर id छैन
+msg_opening_credit_is_only_during	सुरुको उधारो सेटअपका बेला मात्र राख्न मिल्छ
+msg_only_the_owner_can_seed	«मालिक» ले मात्र सुरुको उधारो राख्न सक्छ
+msg_opening_balance_must_be_0	सुरुको मौज्दात > 0 हुनुपर्छ
+msg_table_name_required	टेबलको नाम चाहिन्छ
+msg_a_table_named_already_exists	{name} नामको टेबल पहिल्यै छ
+msg_this_table_has_an_open	यो टेबलमा खुला अर्डर छ — पहिले बिल बनाउनुहोस्, सार्नुहोस् वा टेबल खाली गर्नुहोस्
+msg_product_not_found	उत्पादन भेटिएन
+msg_no_printer_for_that_place	त्यो ठाउँका लागि प्रिन्टर छैन — पसलको उपकरणमा एउटा तोक्नुहोस्
+msg_kitchen_no_station_does_not	भान्सा (स्टेसन बिना) ले छाप्दैन
+msg_enter_at_least_one_payment	कम्तीमा एउटा भुक्तानी रकम लेख्नुहोस्
+msg_do_not_nest_mixed_pay	मिश्रित भुक्तानीभित्र मिश्रित भुक्तानी नराख्नुहोस्
+msg_use_cash_upi_card_and	«नगद», «UPI», «कार्ड» र/वा «उधारो» प्रयोग गर्नुहोस्
+msg_each_tender_can_appear_only	हरेक भुक्तानी तरिका एक पटक मात्र आउन सक्छ
+msg_pick_a_customer_for_the	«उधारो» भागका लागि ग्राहक छान्नुहोस्
+msg_payment_parts_must_equal_bill	भुक्तानीका भाग ({sum}) बिल ({charged}) बराबर हुनुपर्छ
+msg_a_0_bill_needs_one	₹0 को बिललाई ₹0 को एउटा भुक्तानी तरिका चाहिन्छ
+msg_each_payment_amount_must_be	हरेक भुक्तानी रकम > 0 हुनुपर्छ
+msg_expense_must_be_0	खर्च > 0 हुनुपर्छ
+msg_not_allowed_to_log_expenses	खर्च लेख्ने अनुमति छैन
+msg_say_how_the_expense_was	खर्च कसरी तिरियो भन्नुहोस्
+msg_payment_parts_must_equal_the	भुक्तानीका भाग ({sum}) खर्च ({amount_paise}) बराबर हुनुपर्छ
+msg_each_part_must_be_0	हरेक भाग > 0 हुनुपर्छ, नगद, बैंक, UPI/तत्काल भुक्तानी वा कार्डबाट तिरिएको
+msg_amount_must_be_0	रकम > 0 हुनुपर्छ
+msg_not_allowed_to_post_bank	बैंक कारोबार लेख्ने अनुमति छैन
+msg_bank_movement_not_found	बैंक कारोबार भेटिएन
+msg_unknown_language	अज्ञात भाषा
+msg_unknown_country_code	अज्ञात देश कोड “{code}”
+msg_tax_rate_name_required	कर दरको नाम चाहिन्छ
+msg_tax_rate_must_be_between	कर दर 0% र 100% बीच हुनुपर्छ
+msg_tax_rate_not_found	कर दर भेटिएन
+msg_no_tax_rate_named_type	“{typed}” नामको कर दर छैन — नाम वा प्रतिशत लेख्नुहोस्
+msg_tax_must_be_between_0	कर % 0 र 100 बीच हुनुपर्छ
+msg_only_the_owner_can_change	«मालिक» ले मात्र थप टिल परिवर्तन गर्न सक्छ
+msg_only_the_owner_can_change_2	«मालिक» ले मात्र शून्य मूल्यको बिक्री परिवर्तन गर्न सक्छ
+msg_period_must_be_1_90	अवधि 1–90 दिन हुनुपर्छ
+msg_show_between_1_and_100	1 देखि 100 सामान देखाउनुहोस्
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png वा webp प्रयोग गर्नुहोस् (WebP का रूपमा राखिन्छ)
+msg_business_name_required	व्यवसायको नाम चाहिन्छ
+msg_active_branch_missing	सक्रिय शाखा छैन
+msg_branch_name_required	शाखाको नाम चाहिन्छ
+msg_branch_name_already_used	शाखाको नाम पहिल्यै प्रयोगमा छ
+msg_category_not_found	वर्ग भेटिएन
+msg_category_name_required	वर्गको नाम चाहिन्छ
+msg_station_name_required	स्टेसनको नाम चाहिन्छ
+msg_a_kitchen_station_named_already	{name} नामको भान्सा स्टेसन पहिल्यै छ
+msg_station_required	स्टेसन चाहिन्छ
+msg_stock_change_must_not_be	स्टकको परिवर्तन शून्य हुनु हुँदैन
+msg_not_enough_stock_for_on	{item} को स्टक पुगेन: {on_hand} मौज्दात
+msg_purchase_needs_at_least_one	खरिदमा कम्तीमा एउटा सामान चाहिन्छ
+msg_on_account_purchase_needs_a	उधारो खरिदलाई आपूर्तिकर्ता पार्टी चाहिन्छ
+msg_supplier_party_not_found	आपूर्तिकर्ता पार्टी भेटिएन
+msg_purchase_quantity_must_be_0	खरिद परिमाण > 0 हुनुपर्छ
+msg_unit_cost_cannot_be_negative	प्रति एकाइ लागत ऋणात्मक हुन सक्दैन
+msg_product_not_found_2	उत्पादन भेटिएन: {product_id}
+msg_type_delete_cloud_to_wipe	क्लाउड ब्याकअप पनि मेटाउन DELETE CLOUD लेख्नुहोस्
+msg_snapshot_has_no_branch_id	स्न्यापसटमा शाखा id छैन
+msg_that_snapshot_is_from_this	त्यो स्न्यापसट यही उपकरणको आफ्नै शाखाको हो
+msg_type_the_variants_e_g	प्रकारहरू लेख्नुहोस्, जस्तै Half=120, Full=200
+msg_note_text_required	टिपोटको पाठ चाहिन्छ
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png वा webp प्रयोग गर्नुहोस्
+msg_use_pdf_or_txt	pdf वा txt प्रयोग गर्नुहोस्
+msg_unknown_attachment_entity	संलग्नकको अज्ञात वस्तु
+msg_no_file_on_this_attachment	यो संलग्नकमा फाइल छैन
+msg_credit_limit_exceeded_outstanding_limit	उधारो सीमा नाघ्यो: बाँकी {owed} / सीमा {limit} (पैसा)
+msg_not_enough_stock_for_on_2	{item} को स्टक पुगेन: {on_hand} मौज्दात, बिलमा {qty}
+msg_voucher_balance_changed_clear_redeem	भौचरको मौज्दात बदलियो — रिडिम हटाएर फेरि प्रयास गर्नुहोस्
+msg_split_parts_must_equal_bill	बाँडिएका भाग ({sum}) बिल ({total_paise}) बराबर हुनुपर्छ
+msg_amend_reason_required	संशोधनको कारण चाहिन्छ
+msg_only_completed_sales_can_be	पूरा भएका बिक्री मात्र संशोधन गर्न मिल्छ
+msg_sale_not_found_or_not	बिक्री भेटिएन वा संशोधन गर्न मिल्दैन
+msg_not_allowed_to_void	रद्द गर्ने अनुमति छैन
+msg_void_reason_required	रद्द गर्ने कारण चाहिन्छ
+msg_sale_not_found_or_already	बिक्री भेटिएन वा पहिल्यै रद्द भइसकेको छ
+msg_not_allowed_to_undo	पूर्ववत् गर्ने अनुमति छैन
+msg_sale_already_voided	बिक्री पहिल्यै रद्द भइसकेको छ
+msg_too_late_to_undo_void	पूर्ववत् गर्न ढिला भयो — बरु «दैनिक खाता» बाट बिक्री रद्द गर्नुहोस्
+msg_only_the_seller_can_undo	बेच्ने व्यक्तिले मात्र यो बिक्री पूर्ववत् गर्न सक्छ
+msg_not_allowed_to_refund	फिर्ता गर्ने अनुमति छैन
+msg_refund_reason_required	फिर्ताको कारण चाहिन्छ
+msg_sale_not_found_or_not_2	बिक्री भेटिएन वा फिर्ता गर्न मिल्दैन
+msg_only_the_owner_can_forget	«मालिक» ले मात्र जोडिएको उपकरण बिर्सन सक्छ
+msg_only_the_owner_can_change_3	«मालिक» ले मात्र जोडा कोड परिवर्तन गर्न सक्छ
+msg_the_two_pins_do_not	दुई PIN मिलेनन्
+msg_emergency_pin_must_be_4	आपतकालीन PIN 4–12 अङ्कको हुनुपर्छ
+msg_choose_a_pin_that_is	कसैको पनि अनलक PIN नभएको PIN छान्नुहोस् (तपाईंको पनि)
+msg_choose_a_pin_that_is_2	कसैको पनि लगइन पासवर्ड नभएको PIN छान्नुहोस्
+msg_emergency_server_login_needs_a	आपतकालीन सर्भर लगइनलाई प्रयोगकर्ता नाम वा इमेल चाहिन्छ
+msg_the_two_passwords_do_not	दुई पासवर्ड मिलेनन्
+msg_emergency_server_password_must_be	आपतकालीन सर्भर पासवर्ड कम्तीमा 6 अक्षरको हुनुपर्छ
+msg_choose_a_password_that_is	कसैको पनि लगइन पासवर्ड नभएको पासवर्ड छान्नुहोस्
+msg_choose_a_password_that_is_2	कसैको पनि अनलक PIN नभएको पासवर्ड छान्नुहोस्
+msg_choose_a_username_that_is	कुनै कर्मचारीको लगइन नभएको प्रयोगकर्ता नाम छान्नुहोस्
+msg_choose_a_username_that_is_2	तपाईंको सामान्य क्लाउड इमेल नभएको प्रयोगकर्ता नाम छान्नुहोस्
+msg_pick_staff_not_owner_for	यो अनलक बाटोका लागि «मालिक» होइन, «कर्मचारी» छान्नुहोस्
+msg_owner_admin_or_manager_pin	यो स्वीकृत गर्न «मालिक», «एडमिन» वा «प्रबन्धक» को PIN चाहिन्छ
+msg_that_pin_is_not_an	त्यो PIN «मालिक», «एडमिन» वा «प्रबन्धक» को PIN होइन
+msg_could_not_allocate_a_free	खाली प्रयोगकर्ता नाम दिन सकिएन
+msg_staff_name_required	कर्मचारीको नाम चाहिन्छ
+msg_username_required	प्रयोगकर्ता नाम चाहिन्छ
+msg_username_is_already_used_pick	प्रयोगकर्ता नाम “{login_id}” पहिल्यै प्रयोगमा छ — अर्को छान्नुहोस्
+msg_not_allowed_to_manage_team	टोली व्यवस्थापन गर्ने अनुमति छैन
+msg_cannot_create_or_assign_owner	यसरी «मालिक» बनाउन वा तोक्न सकिँदैन
+msg_cannot_give_a_job_above	आफ्नोभन्दा माथिको पद दिन सकिँदैन
+msg_cannot_grant_screens_you_do	आफूसँग नभएका स्क्रिन दिन सकिँदैन
+msg_cannot_grant_rights_you_do	आफूसँग नभएका अधिकार दिन सकिँदैन
+msg_cannot_change_owner_this_way	यसरी «मालिक» परिवर्तन गर्न सकिँदैन
+msg_only_the_owner_can_change_4	तपाईंको पदभन्दा माथिको व्यक्तिलाई «मालिक» ले मात्र परिवर्तन गर्न सक्छ
+msg_staff_not_found	कर्मचारी भेटिएन
+msg_cannot_change_owner_permissions_this	यसरी «मालिक» का अनुमतिहरू परिवर्तन गर्न सकिँदैन
+msg_staff_not_found_or_is	कर्मचारी भेटिएन वा «मालिक» हो
+msg_cannot_change_owner_login_this	यसरी «मालिक» को लगइन परिवर्तन गर्न सकिँदैन
+msg_password_must_be_at_least	पासवर्ड कम्तीमा 4 अक्षरको हुनुपर्छ
+msg_only_the_user_can_change	प्रयोगकर्ता आफैंले मात्र आफ्नो पासवर्ड परिवर्तन गर्न सक्छ
+msg_only_you_can_change_your	तपाईं आफैंले मात्र आफ्नो PIN परिवर्तन गर्न सक्नुहुन्छ
+msg_only_they_can_change_their	उहाँ आफैंले मात्र आफ्नो PIN परिवर्तन गर्न सक्नुहुन्छ
+msg_cannot_deactivate_yourself	आफैंलाई निष्क्रिय गर्न सकिँदैन
+msg_table_is_already_in_use	टेबल पहिल्यै प्रयोगमा छ
+msg_table_is_not_running	टेबल चलिरहेको छैन
+msg_this_table_has_an_open_2	यो टेबलमा खुला बिल छ — पहिले भुक्तानी लेख्नुहोस्, अनि टेबल खाली हुन्छ
+msg_not_allowed_for_kitchen	भान्साका लागि अनुमति छैन
+msg_ticket_already_finished	टिकट पहिल्यै सकिएको छ
+msg_only_a_finished_ticket_can	सकिएको टिकट मात्र फिर्ता बोलाउन मिल्छ
+msg_that_ticket_is_too_old	त्यो टिकट फिर्ता बोलाउन धेरै पुरानो भयो
+msg_cannot_recall_this_ticket	यो टिकट फिर्ता बोलाउन सकिँदैन
+msg_scheme_name_required	योजनाको नाम चाहिन्छ
+msg_party_name_required	पार्टीको नाम चाहिन्छ
+msg_has_a_debtor_advance_balance	{name} को लिनुपर्ने/अग्रिम मौज्दात छ — मेटाउनुअघि मिलाउनुहोस् वा मिनाहा गर्नुहोस्
+msg_has_a_creditor_ap_balance	{name} लाई तिर्नुपर्ने (AP) मौज्दात छ — मेटाउनुअघि तिर्नुहोस् वा मिनाहा गर्नुहोस्
+msg_not_allowed_to_collect_credit	उधारो उठाउने अनुमति छैन
+msg_use_cash_upi_rail_or	«नगद», UPI/तत्काल भुक्तानी वा «कार्ड» प्रयोग गर्नुहोस्
+msg_only_owner_manager_can_write	«मालिक»/«प्रबन्धक» ले मात्र उधारो मिनाहा गर्न सक्छ
+msg_nothing_to_write_off_balance	मिनाहा गर्ने केही छैन — मौज्दात पहिल्यै शून्य छ
+msg_write_off_needs_a_reason	मिनाहालाई कारण चाहिन्छ
+msg_nothing_payable_for_this_party	यो पार्टीलाई तिर्नुपर्ने केही छैन
+msg_only_owner_manager_can_write_2	«मालिक»/«प्रबन्धक» ले मात्र तिर्नुपर्ने रकम मिनाहा गर्न सक्छ
+msg_nothing_to_write_off	मिनाहा गर्ने केही छैन
+msg_only_the_owner_can_change_5	छनोट सूचीमा कुन एकाइ देखिने भन्ने «मालिक» ले मात्र परिवर्तन गर्न सक्छ
+msg_unknown_unit	अज्ञात एकाइ '{code}'
+msg_unit_code_and_name_required	एकाइको कोड र नाम चाहिन्छ
+msg_is_a_currency_not_a	'{code}' मुद्रा हो, नापको एकाइ होइन — पैसा तौल वा लम्बाइजस्तै कहिल्यै रूपान्तरण हुँदैन
+msg_need_two_different_unit_codes	दुई फरक एकाइ कोड चाहिन्छ
+msg_conversion_factor_must_be_0	रूपान्तरण गुणक > 0 हुनुपर्छ
+msg_unit_does_not_exist_add	एकाइ '{code}' छैन — पहिले एकाइ थप्नुहोस्
+msg_is_a_standard_unit_its	'{from_code}' मानक एकाइ हो — यसको रूपान्तरण निश्चित र स्वचालित छ। बरु अर्को एकाइ परिभाषित गर्नुहोस् (जस्तै 1 बोरा = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) लाई {to_code} ({b}) सँग जोड्न सकिँदैन — फरक किसिमका नाप
+msg_that_would_make_a_loop	यसले घेरा बनाउँछ — '{to_code}' पहिल्यै '{from_code}' मा फर्किन्छ
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) लाई {to_code} ({to_family}) मा रूपान्तरण गर्न सकिँदैन — फरक किसिमका नाप
+msg_converted_quantity_is_too_large	रूपान्तरित परिमाण धेरै ठूलो भयो
+msg_could_not_write_the_backup	{path} मा ब्याकअप लेख्न सकिएन: {e}
+msg_could_not_copy_the_backup	{path} मा ब्याकअप प्रतिलिपि गर्न सकिएन: {e}
+msg_no_backup_at	{path} मा ब्याकअप छैन
+msg_could_not_restore_the_books	पुनर्स्थापना गर्न सकिएन — खाता व्यस्त थियो; फेरि प्रयास गर्नुहोस्
+msg_not_enough_stock_for_on_3	{name} को स्टक पुगेन: {on_hand} मौज्दात, संशोधनलाई {qty} चाहिन्छ
+msg_is_damaged_pick_another_backup	{file} बिग्रिएको छ ({check}) — अर्को ब्याकअप छान्नुहोस्
+msg_is_another_app_s_backup	{file} अर्को एपको ब्याकअप हो, यी खाताको होइन
+msg_was_made_by_a_newer	{file} नयाँ Khaynjo (स्किमा {n}) ले बनाएको हो; यो संस्करणले स्किमा {SCHEMA_VERSION} सम्म खोल्छ
+msg_bad_counter_draft	काउन्टर मस्यौदा गलत छ: {e}
+msg_no_open_counter_draft_with	त्यो id भएको खुला काउन्टर मस्यौदा छैन
+msg_nothing_to_park_add_items	राख्ने केही छैन — कार्टमा सामान थप्नुहोस्
+msg_that_counter_draft_is_no	त्यो काउन्टर मस्यौदा अब खुला छैन
+msg_waitlist_entry_not_found_or	पर्खाइ सूचीको प्रविष्टि भेटिएन वा पहिल्यै बसाइसकिएको छ
+msg_waitlist_entry_not_found	पर्खाइ सूचीको प्रविष्टि भेटिएन
+msg_only_unsent_lines_can_change	नपठाइएका लाइनले मात्र भान्सा बदल्न सक्छन्
+msg_no_open_order_on_that	त्यो टेबलमा खुला अर्डर छैन
+msg_no_open_bill	खुला बिल छैन
+msg_need_at_least_as_many	बराबर बाँड्न कम्तीमा पाहुना जति नै सामान चाहिन्छ
+msg_assign_seat_numbers_on_at	पहिले कम्तीमा दुई समूहका सामानमा सिट नम्बर दिनुहोस्
+msg_no_items_in_that_category	त्यो वर्गमा कुनै सामान छैन
+msg_price_cannot_be_negative	मूल्य ऋणात्मक हुन सक्दैन
+msg_give_a_percent_or_a	प्रतिशत वा निश्चित रकम दिनुहोस्
+msg_top_up_must_be_positive	टप-अप धनात्मक हुनुपर्छ
+msg_spend_must_be_positive	खर्च धनात्मक हुनुपर्छ
+msg_wallet_has_only	वालेटमा {amount} मात्र छ
+msg_voucher_code_required	भौचर कोड चाहिन्छ
+msg_voucher_amount_must_be_positive	भौचर रकम धनात्मक हुनुपर्छ
+msg_voucher_not_found	भौचर भेटिएन
+msg_wrong_pin	गलत PIN
+msg_is_already_clocked_in	{name} पहिल्यै हाजिर भइसक्नुभएको छ
+msg_is_not_clocked_in	{name} हाजिर हुनुभएको छैन
+msg_add_at_least_one_line	कम्तीमा एउटा लाइन थप्नुहोस्
+msg_purchase_order_not_found	खरिद आदेश भेटिएन
+msg_po_already_received_or_cancelled	खरिद आदेश पहिल्यै प्राप्त वा रद्द भइसकेको छ
+msg_unknown_product	अज्ञात उत्पादन {pid}
+msg_no_lines_to_transfer	सार्ने कुनै लाइन छैन
+msg_bad_transfer_file	स्थानान्तरण फाइल गलत छ: {e}
+msg_bad_aggregator_file	डेलिभरी प्लेटफर्मको फाइल गलत छ: {e}
+msg_at_most_dishes_at_a	एक पटकमा बढीमा {GUEST_ORDER_MAX_ITEMS} परिकार
+msg_no_owner_on_books	खातामा मालिक छैन
+msg_that_dish_is_not_on	त्यो परिकार पाहुना मेनुमा छैन — केही थपिएन
+msg_type_a_message_first	पहिले सन्देश लेख्नुहोस्
+msg_channel_must_be_sms_or	च्यानल sms वा whatsapp हुनुपर्छ
+msg_is_not_a_quantity	“{value}” परिमाण होइन
+msg_must_be_more_than_0	“{value}” 0 भन्दा बढी हुनुपर्छ
+msg_write_as_item_quantity_e	“{part}” लाई सामान=परिमाण गरी लेख्नुहोस्, जस्तै चामल=0.2
+msg_reorder_level_can_t_be	पुनः अर्डर तह ऋणात्मक हुन सक्दैन
+msg_missing_kot_id	KOT id छैन
+msg_unknown_kot	अज्ञात KOT: {id}
+msg_use_numbers_like_1_to	1 देखि 20 जस्ता सङ्ख्या प्रयोग गर्नुहोस्
+msg_add_at_most_200_tables	एक पटकमा बढीमा 200 टेबल थप्नुहोस्
+msg_stock_move_missing_id	stock.move मा id छैन
+msg_stock_ran_out_while_charging	{product_id} को शुल्क लिँदा स्टक सकियो
+msg_read	{path} पढ्दा: {e}
+msg_write	{path} लेख्दा: {e}
+msg_only_the_owner_can_export	«मालिक» ले मात्र पसललाई टेम्प्लेटका रूपमा निर्यात गर्न सक्छ
+msg_is_not_empty	{path} खाली छैन
+msg_scheme_names_an_item_that	योजना {scheme} मा अब मेनुमा नभएको सामानको नाम छ
+msg_no_usable_template_json_in	{path} मा प्रयोग गर्न मिल्ने template.json छैन: {e}
+msg_tax_rate_must_be_between_2	कर दर {name}: 0% र 100% बीच हुनुपर्छ
+msg_recipe_names_not_in_this	{dish}: विधिमा {item} छ — यो टेम्प्लेटमा छैन
+msg_scheme_no_item_named	योजना {scheme}: {name} नामको सामान छैन
+msg_shop_logo	पसलको लोगो: {e}
+msg_unknown_staff_role	अज्ञात कर्मचारी भूमिका '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json मा अज्ञात kot_slip '{other}'
+msg_write_thumb	सानो तस्बिर लेख्दा: {e}
+msg_type_the_amount_first	पहिले रकम लेख्नुहोस्
+msg_only_one_way_can_be	एउटा तरिका मात्र खाली छोड्न मिल्छ (बाँकी रकम त्यसले लिन्छ)
+msg_each_way_needs_an_amount	हरेक तरिकालाई शून्यभन्दा माथिको रकम चाहिन्छ
+msg_the_other_ways_already_cover	अरू तरिकाले रकम पहिल्यै पुर्‍याइसके — खाली भएको हटाउनुहोस्
+msg_the_ways_add_up_to	तरिकाहरूको जम्मा {:.2} भयो, {:.2} होइन
 msg_no_table_named	“{name}” नामको कुनै टेबल छैन
 msg_cancelled_no_slip	{item} रद्द — «भान्सा» स्क्रिनमा देखिन्छ; KOT स्वतः छाप बन्द छ, त्यसैले रद्द पर्ची छैन
 msg_cancelled_slip	{item} रद्द — भान्सालाई रद्द पर्ची जान्छ
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	अर्डर अहिले «बिल» मा छ
 msg_no_bill_printer	बिल छापिएन — बिलको प्रिन्टर छैन। सेटिङ → बिल र KOT ढाँचा → बिल → बिलका प्रिन्टर
 dc_bills	{n} बिल
 dc_one_bill	1 बिल
+rp_today_by_close	आज (दिन बन्दसम्म)
+rp_today_by_midnight	आज (मध्यरातसम्म)
+rp_outstanding_pack	बाँकी / डेबिट–क्रेडिट
+rp_debit_credit	डेबिट / क्रेडिट (पार्टी खाता)
+rp_party_aging	पार्टी बाँकी (अवधि)
+rp_whom_we_owe	हामीले तिर्नुपर्ने (AP)
+rp_party_net	पार्टीको खुद स्थिति
+rp_balance_sheet_title	{venue} — वासलात (सञ्चालन)
+rp_assets	सम्पत्ति
+rp_liabilities	दायित्व
+rp_recent_bank	हालको बैंक / नगद खाता
+rp_period_books	अवधि खाता {from} → {to}
+rp_dr_row	डेबिट {party} · {amount}
+rp_cr_row	क्रेडिट {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} दिन · चालु
+rp_aging_due	{party} · {amount} · {n} दिन · तिर्नुपर्ने
+rp_aging_overdue	{party} · {amount} · {n} दिन · म्याद नाघेको
+rp_aging_advance	{party} · {amount} · अग्रिम
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} दिन · चालु
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} दिन · तिर्नुपर्ने
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} दिन · म्याद नाघेको
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · खुद {net} (उहाँहरूले तिर्नुपर्ने)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · खुद {net} (हामीले तिर्नुपर्ने)
+rp_net_squared	{party} · AR {ar} · AP {ap} · खुद {net} (फरफारक)
+rp_as_of	{date} सम्म
+rp_no_balances	कुनै बाँकी छैन।
+rp_no_open_balances	कुनै खुला बाँकी छैन।
+rp_no_open_payables	तिर्न बाँकी केही छैन।
+rp_no_ar_ap	कुनै AR/AP बाँकी छैन।
+rp_no_bank_posts	अहिलेसम्म बैंक प्रविष्टि छैन।
+rp_move_till_to_bank	{day} टिल → बैंक {amount}
+rp_move_bank_to_till	{day} बैंक → टिल {amount}
+rp_move_bank_in	{day} बैंकमा आयो {amount}
+rp_move_bank_out	{day} बैंकबाट गयो {amount}
+rp_bills	बिलहरू
+rp_items_sold	बिक्री भएका सामान
+rp_revenue	आम्दानी
+rp_cogs	बिक्री मालको लागत
+rp_gross	कुल नाफा (आम्दानी − लागत)
+rp_net_after_expenses	खुद (कुल नाफा − खर्च)
+rp_bank_balance_now	अहिलेको बैंक मौज्दात
+rp_they_owe_us	उहाँहरूले तिर्नुपर्ने (डेबिट / AR)
+rp_we_owe_them	हामीले तिर्नुपर्ने (क्रेडिट / AP)
+rp_total_debit	कुल डेबिट (AR)
+rp_total_credit	कुल क्रेडिट (AP)
+rp_age_0_7	0–7 दिन
+rp_age_8_30	8–30 दिन
+rp_age_31	31+ दिन
+rp_advances_held	राखिएको अग्रिम
+rp_total_we_owe	हामीले तिर्नुपर्ने जम्मा
+rp_cash_in_hand	हातमा नगद (टिल)
+rp_debtors	ऋणी (उहाँहरूले तिर्नुपर्ने)
+rp_total_assets	कुल सम्पत्ति
+rp_creditors	साहू (हामीले तिर्नुपर्ने)
+rp_total_liabilities	कुल दायित्व
+rp_net_position	खुद स्थिति (सम्पत्ति − दायित्व)

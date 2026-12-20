@@ -1447,6 +1447,545 @@ msg_table_order_changed	މި މޭޒުގެ އޯޑަރު ބަދަލުވެއްޖެ 
 msg_cloud_delete_pending	ކްލައުޑް ބެކަޕް އަދި ފޮހެވިފައެއް ނުވޭ ({why}). ފޮހެވެންދެން ކްލައުޑް ސިންކް ބަންދުވެފައި ހުންނާނެ؛ ޚައިންޖޯ ކުރިއަށް މަސައްކަތްކުރަމުން ދާނެ.
 msg_cloud_sign_in_ended	ތިޔަބޭފުޅާގެ ޚައިންޖޯ ކްލައުޑް ސައިން އިން ނިމިއްޖެ، އެހެންކަމުން މި ފިހާރައިގެ ބެކަޕް ނުކުރެވޭ. އަލުން ސައިން އިން ކުރައްވާ: ސެޓިންގސް → ޚައިންޖޯ އެކައުންޓް.
 msg_cloud_changes_held	{n} ބަދަލު ބެކަޕް ނުކުރެވުނު: ޚައިންޖޯ ކްލައުޑުން އެ ބަދަލުތައް ވަކިކޮށް ބަހައްޓައިފި. އެ ބަދަލުތައް މި ޑިވައިސްގައި ހުންނާނެ؛ އާ ބަދަލުތައް އާދައިގެ ގޮތަށް ބެކަޕް ކުރެވޭނެ.
+msg_cloud_no_plan	މި ފިހާރައަށް ހަރަކާތްތެރި ކްލައުޑް ޕްލޭނެއް ނެތް — ކްލައުޑަށް އެއްވެސް އެއްޗެއް ބެކަޕް ނުކުރެވޭ. ކޭޝް ރަޖިސްޓަރީ ކުރިން ހިނގި ގޮތަށް ހިނގާނެ.
+msg_cloud_plan_ended	މި ފިހާރައިގެ ކްލައުޑް ޕްލޭން ނިމިއްޖެ — ކްލައުޑަށް އެއްވެސް އެއްޗެއް ބެކަޕް ނުކުރެވޭ. ކޭޝް ރަޖިސްޓަރީ ކުރިން ހިނގި ގޮތަށް ހިނގާނެ.
+msg_cloud_support_only	މި ފިހާރައިގެ ޕްލޭނަކީ ސަޕޯޓް އެކަނި — ކްލައުޑް ބެކަޕް އޭގެ ތެރޭގައި ނުހިމެނޭ.
+msg_cloud_retrieve_only	މި ފިހާރައިގެ ކްލައުޑް ޕްލޭން ނިމިއްޖެ. އޭގެ ކްލައުޑް ކޮޕީ އަދިވެސް ނެގޭނެ؛ އާ ބަދަލުތައް ބެކަޕް ނުކުރެވޭ.
+msg_cloud_caught_up	ކްލައުޑާ އެއްވަރަށް އަޕްޑޭޓްވެފައި.
+msg_cloud_sync_in_progress	ސިންކް ކުރަމުން…
+msg_cloud_paused_after_wipe	ފޮހެލުމަށްފަހު ސިންކް ހުއްޓިފައި — ބެކަޕް ގައި ރީސްޓޯރ ނުވަތަ ތާޒާކޮށް ފަށާށެވެ އިޚްތިޔާރުކުރައްވާ.
+msg_cloud_not_backed_up	އަދި ބެކަޕް ނުކުރެވޭ ބަދަލު: {n}.
+msg_cloud_waiting_to_apply	ހިންގުމަށް މަޑުކުރަމުންދާ ކްލައުޑް ބަދަލު: {n}.
+msg_cloud_unsent_and_waiting	ލޯކަލްކޮށް ނުފޮނުވޭ: {unsent}، ކްލައުޑުން ހިންގުމަށް މަޑުކުރަނީ: {n}.
+msg_cloud_sync_sent_received	ކްލައުޑް ސިންކް: ފޮނުވި {n} · ލިބުނު {total} · {state}
+msg_cloud_plan_live_size	ލައިވް ކްލައުޑް · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	ލައިވް ކްލައުޑް
+msg_cloud_plan_paid_until	މި ފިހާރައިގެ ކްލައުޑް ޕްލޭން: {plan}، {date} އަށް ފައިސާ ދައްކާފައި.
+msg_cloud_plan_open_ended	މި ފިހާރައިގެ ކްލައުޑް ޕްލޭން: {plan}.
+msg_cloud_plan_in_grace	މި ފިހާރައިގެ ކްލައުޑް ޕްލޭން {date} ގައި ނިމުނު. ކުޑަ ދުވަސްކޮޅަކަށް އަދިވެސް ބެކަޕް ކުރޭ؛ ކްލައުޑް ފިހާރަ އިން އާކުރައްވާ.
+msg_did_not_finish_a_page	“{name}” އިން ޞަފްޙާއެއް ނުނިންމި
+msg_did_not_finish_the_job	“{name}” އިން މަސައްކަތް ނުނިންމި
+msg_did_not_start_a_page	“{name}” އިން ޞަފްޙާއެއް ފައްޓައެއް ނުލި
+msg_did_not_take_the_job	“{name}” އިން މަސައްކަތް ބަލައެއް ނުގަތް
+msg_did_not_take_the_page	“{name}” އިން ޞަފްޙާ ބަލައެއް ނުގަތް
+msg_took_none_of_the_job	“{printer}” އިން މަސައްކަތުގެ އެއްވެސް ބައެއް ބަލައެއް ނުގަތް
+msg_amount_cannot_be_negative	އަދަދު ނެގެޓިވް ނުވާނެ
+msg_android_printmanager_refused_the_image	Android PrintManager އިން ފޮޓޯގެ މަސައްކަތް ދެކޮޅު ހެދީ
+msg_android_printmanager_refused_the_job	Android PrintManager އިން މަސައްކަތް ދެކޮޅު ހެދީ
+msg_android_has_no_system_printer	ބަދިގޭގެ ޓިކެޓަށް Android ގައި ސިސްޓަމް ޕްރިންޓަރ ޑްރައިވަރެއް ނެތް — «ސެޓިންގސް» → «ޕްރިންޓަރުތަކެވެ» ގައި ނެޓްވޯކް އެޑްރެހެއް (host:9100) ބޭނުންކުރާށެވެ
+msg_android_print_service_is_only	Android ޕްރިންޓް ސާވިސް ހުންނަނީ Android ގައި އެކަންޏެވެ
+msg_app_template_is_not_offered	އެޕް ޓެމްޕްލޭޓް މިހާރު ލިބެން ނެތް
+msg_area_order_saved	ސަރަހައްދުތަކުގެ ތަރުތީބު ރައްކާކުރެވިއްޖެ
+msg_at_most_custom_bill_lines	ގިނަވެގެން {n} އަމިއްލަ ބިލް ލައިން
+msg_at_most_custom_kot_lines	ގިނަވެގެން {n} އަމިއްލަ KOT ލައިން
+msg_backup_created	ބެކަޕް ހެދިއްޖެ
+msg_bluetooth_address_must_be_six	Bluetooth އެޑްރެސް ހުންނަންވާނީ ހަ ބައިޓަށް (ލިބުނީ {s}) — bt:AA:BB:CC:DD:EE:FF ބޭނުންކުރާށެވެ
+msg_bluetooth_printing_is_not_supported	މި ސިސްޓަމުގައި Bluetooth ޕްރިންޓިންގ ނުކުރެވޭ
+msg_bluetooth_write_failed_for_pair	{mac} އަށް Bluetooth އިން ލިޔުން ނާކާމިޔާބު — ޕްރިންޓަރު ޖޯޑުކުރާށެވެ، އަދި Android އިން «ކައިރީގައި ހުރި ޑިވައިސްތައް» ގެ ހުއްދަ އެދިއްޖެނަމަ ހުއްދަ ދީފައި އަލުން ޕްރިންޓް ކުރާށެވެ
+msg_book_selected_add_opening_items	ފޮތް ހޮވިއްޖެ — ތިރީގައި ފެށުމުގެ އައިޓަމްތައް / ކްރެޑިޓް އިތުރުކޮށް، ދެން «ނިމިއްޖެ — ހުޅުވާފައިވާ ފޮތްތަކެވެ»
+msg_booking_not_found	ބުކިންގ ނުފެނުނު
+msg_busy	ބިޒީ
+msg_cancelled	ކެންސަލްކުރެވިއްޖެ
+msg_cannot_change_owner_setup_this	«ވެރި ފަރާތް» ގެ ސެޓަޕް މިގޮތަށް ބަދަލެއް ނުކުރެވޭނެ
+msg_category_set_to_add_or	ކެޓަގަރީ {category} އަށް ސެޓްކުރެވިއްޖެ — އެތަނުގައި ބެހެއްޓުމަށް «އައިޓަމް އިތުރުކުރުން» ނުވަތަ އައިޓަމް ރައްކާކުރާށެވެ
+msg_checking_whatsapp	WhatsApp ޗެކްކުރަނީ…
+msg_could_not_read_that_backup	އެ ބެކަޕް ކިޔައެއް ނުލެވުނު
+msg_could_not_read_that_photo	އެ ފޮޓޯ ކިޔައެއް ނުލެވުނު
+msg_could_not_read_the_category	ކެޓަގަރީގެ ފޮޓޯ ކިޔައެއް ނުލެވުނު: {e}
+msg_could_not_read_the_file	ފައިލް ކިޔައެއް ނުލެވުނު: {e}
+msg_could_not_read_the_icon	އައިކަން ކިޔައެއް ނުލެވުނު: {e}
+msg_could_not_read_the_photo	ފޮޓޯ ކިޔައެއް ނުލެވުނު: {e}
+msg_could_not_read_the_picture	ތަސްވީރު ކިޔައެއް ނުލެވުނު: {e}
+msg_could_not_remove_they_are	{removed_name} ނައްތައެއް ނުލެވުނު — އަދިވެސް ޓީމުގައި ހިމެނޭ
+msg_could_not_start_the_copy	ކޮޕީ ފައްޓައެއް ނުލެވުނު
+msg_count_the_drawer_and_type	ލާއްޖޭގެ ފައިސާ ގުނައިގެން ނަގުދު ޓައިޕް ކުރާށެވެ
+msg_counted_cash_cannot_be_negative	ގުނި ނަގުދު ނެގެޓިވް ނުވާނެ
+msg_creating_backup	ބެކަޕް ހަދަނީ…
+msg_currency	ފައިސާގެ ބާވަތް: {code}
+msg_customer_has_no_phone_number	ކަސްޓަމަރުގެ ފޯން ނަންބަރެއް ނެތް
+msg_customer_has_not_consented_to	ކަސްޓަމަރު WhatsApp މެސެޖުތަކަށް އެއްބަސްވެފައެއް ނުވޭ
+msg_days_must_be_a_number	ދުވަސްތައް ހުންނަންވާނީ އަދަދަކަށް (1–90)
+msg_decode_image	ފޮޓޯ ޑިކޯޑްކުރުން: {e}
+msg_deleting_cloud_backup	ކްލައުޑް ބެކަޕް ފޮހެލަނީ…
+msg_device_gone	ޑިވައިސް ނެތިއްޖެ
+msg_diagnostics_level	ޑައިގްނޯސްޓިކްސް ލެވެލް: {level}
+msg_diagnostics_not_ready	ޑައިގްނޯސްޓިކްސް ތައްޔާރެއް ނޫން
+msg_downloaded_shelf_is_empty	ޑައުންލޯޑްކުރި ޝެލްފް ހުސް
+msg_encode_webp	WebP އެންކޯޑްކުރުން: {e}
+msg_enter_seconds_as_a_number	ސިކުންތު ޖައްސަވާ އަދަދަކަށް (3–60)
+msg_factor_must_be_a_number	ފެކްޓަރ ހުންނަންވާނީ > 0 އަދަދަކަށް
+msg_finish_owner_pin_setup_before	މުވައްޒަފުން އިތުރުކުރުމުގެ ކުރިން «ވެރި ފަރާތް» ގެ ޕިން ސެޓަޕް ނިންމާލާށެވެ
+msg_gateway_address_or_token_is	ގޭޓްވޭގެ އެޑްރެސް ނުވަތަ ޓޯކަން ހުސް
+msg_guest_name_required	މެހެމާނުގެ ނަން ލާޒިމު
+msg_guests_can_t_be_negative	މެހެމާނުންގެ އަދަދު ނެގެޓިވް ނުވާނެ
+msg_guests_must_be_a_whole	މެހެމާނުންގެ އަދަދު ހުންނަންވާނީ ފުރިހަމަ އަދަދަކަށް
+msg_icon_selected_tap_save_brand	އައިކަން ހޮވިއްޖެ — «ބްރޭންޑް ރައްކާކުރުން» ފިތާލާށެވެ
+msg_importing_the_menu_template_on	ފިހާރައިގެ ޑިވައިސްގައި މެނޫ ޓެމްޕްލޭޓް އިމްޕޯޓް ކުރަނީ…
+msg_items_must_be_a_number	އައިޓަމްތައް ހުންނަންވާނީ އަދަދަކަށް (1–100)
+msg_local_wipe_done_cloud_delete	ލޯކަލް ފޮހެލުން ނިމިއްޖެ؛ ކްލައުޑުން ފޮހެލުމަށް ސައިން އިން ކޮށްފައިވާ ސެޝަނެއް ބޭނުންވޭ
+msg_login_saved_for	{who} ގެ ލޮގިން ރައްކާކުރެވިއްޖެ
+msg_making_backup_copy	ބެކަޕް ކޮޕީ ހަދަނީ…
+msg_menu_photos_ready	މެނޫގެ ފޮޓޯތައް ތައްޔާރު ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json ނެތް
+msg_missing_product	ޕްރޮޑަކްޓް ނެތް
+msg_name_required	ނަން ލާޒިމު
+msg_new_pairing_code_devices_already	އާ ޕެއަރިންގ ކޯޑް {code} — ކުރިން ޖޯޑުކޮށްފައިވާ ޑިވައިސްތައް ކުރިއަށް މަސައްކަތްކުރާނެ
+msg_new_party_form_cleared	އާ ފަރާތެއް — ފޯމު ސާފުކުރެވިއްޖެ
+msg_no_autostart_folder_on_this	މި ސިސްޓަމުގައި އޮޓޯސްޓާޓް ފޯލްޑަރެއް ނެތް
+msg_no_books_open	ހުޅުވާފައިވާ ފޮތެއް ނެތް
+msg_no_branch_matches	“{branch}” އާ ދިމާވާ ގޮފިއެއް ނެތް
+msg_no_home_folder_on_this	މި ސިސްޓަމުގައި ހޯމް ފޯލްޑަރެއް ނެތް
+msg_no_local_server_tests_use	ލޯކަލް ސަރވަރެއް ނެތް (ޓެސްޓުތަކުގައި ބޭނުންކުރަނީ އެމީހުންގެ އަމިއްލަ ފޮތްތައް)
+msg_no_local_server_yet_choose	އަދި ލޯކަލް ސަރވަރެއް ނެތް — «ސަރވަރ» ހޮވާށެވެ
+msg_no_menu_item_named	'{name}' ކިޔާ މެނޫ އައިޓަމެއް ނެތް
+msg_no_store_path_to_save	ޕްރިންޓަރުތައް ރައްކާކުރާނެ ސްޓޯރޭޖް ޕާތެއް ނެތް
+msg_no_such_uncleared_movement	އެފަދަ ކްލިއަރ ނުވާ މޫވްމަންޓެއް ނެތް
+msg_not_a_picker_row	މިއީ ހޮވާ ރޯއެއް ނޫން
+msg_not_a_unit_row	މިއީ ޔުނިޓް ރޯއެއް ނޫން
+msg_not_allowed	ހުއްދައެއް ނެތް
+msg_not_allowed_for_your_role	ތިޔަ ރޯލަށް ހުއްދައެއް ނެތް
+msg_not_allowed_to_change_whatsapp	WhatsApp އެއްބަސްވުން ބަދަލުކުރުމުގެ ހުއްދައެއް ނެތް
+msg_not_allowed_to_change_whatsapp_2	WhatsApp ސެޓިންގސް ބަދަލުކުރުމުގެ ހުއްދައެއް ނެތް
+msg_not_allowed_to_send_whatsapp	WhatsApp އިން ބިލް ފޮނުވުމުގެ ހުއްދައެއް ނެތް
+msg_not_allowed_to_test_whatsapp	WhatsApp ޓެސްޓްކުރުމުގެ ހުއްދައެއް ނެތް
+msg_not_base64	base64 އެއް ނޫން
+msg_nothing_called_in_stock	ސްޓޮކުގައި “{item}” ކިޔާ އެއްޗެއް ނެތް
+msg_nothing_to_attach	ގުޅާލާނެ އެއްޗެއް ނެތް
+msg_os_document_needs_a_system	އޮއެސް ޑޮކިއުމަންޓަށް ސިސްޓަމް ޕްރިންޓް ކިއު ބޭނުންވޭ — މިއީ ސީދާ ޑިވައިސްއެކެވެ. ESC/POS ހޮވާށެވެ، ނުވަތަ ނަމެއް ދީފައިވާ ކިއުއެއް ބޭނުންކުރާށެވެ.
+msg_only_owner_can_add_branches	ގޮފިތައް އިތުރުކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_only_owner_can_change_in	އެޕްގެ ބްރޭންޑް ބަދަލުކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_only_owner_can_export_a	ގޮފިއެއްގެ ދުވަސް އެކްސްޕޯޓް ކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_only_owner_can_import_a	ގޮފިއެއްގެ ދުވަސް އިމްޕޯޓް ކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_only_owner_can_see_the	ރޯލް އަޕް ފެންނާނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_only_owner_can_switch_branch	ގޮފި ބަދަލުކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_opening_csv_picker	CSV ހޮވާ ތަން ހުޅުވަނީ…
+msg_opening_cash_cannot_be_negative	ފެށުމުގެ ނަގުދު ނެގެޓިވް ނުވާނެ
+msg_opening_cloud_shop	ކްލައުޑް ފިހާރަ ހުޅުވަނީ…
+msg_opening_credit_for	{party} ގެ ފެށުމުގެ ކްރެޑިޓް
+msg_opening_file_picker	ފައިލް ހޮވާ ތަން ހުޅުވަނީ…
+msg_opening_icon_picker	އައިކަން ހޮވާ ތަން ހުޅުވަނީ…
+msg_opening_image_picker	ފޮޓޯ ހޮވާ ތަން ހުޅުވަނީ…
+msg_opening_logo_picker	ލޯގޯ ހޮވާ ތަން ހުޅުވަނީ…
+msg_opening_photo_picker	ފޮޓޯ ހޮވާ ތަން ހުޅުވަނީ…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	ފުރަތަމަ މި އިތުރު ކެޝް ކައުންޓަރު ފިހާރައިގެ ޑިވައިސްއާ ޖޯޑުކުރާށެވެ
+msg_payment_qr_cleared	ޕޭމަންޓް ކިއުއާރު ނަގާލެވިއްޖެ
+msg_photo_selected	ފޮޓޯ ހޮވިއްޖެ: {file}
+msg_pick_a_category_first	ފުރަތަމަ ކެޓަގަރީއެއް ހޮވާށެވެ
+msg_pick_a_party_first_parties	ފުރަތަމަ ފަރާތެއް ހޮވާށެވެ («ފަރާތްތައް» ޓެބް)
+msg_pick_a_public_template	ޕަބްލިކް ޓެމްޕްލޭޓެއް ހޮވާށެވެ
+msg_pick_a_staff_member_to	ކޮޕީކުރާނެ މުވައްޒަފަކު ހޮވާށެވެ — «ވެރި ފަރާތް» ނޫން
+msg_pick_a_template	ޓެމްޕްލޭޓެއް ހޮވާށެވެ
+msg_pick_who_to_edit_first	ފުރަތަމަ އެޑިޓްކުރާނެ މީހާ ހޮވާށެވެ — ދެން «ހޮވާފައި ހުންނަނީ ނައްތާލާށެވެ»
+msg_picker_cancelled	ހޮވުން ކެންސަލްކުރެވިއްޖެ
+msg_preset	ޕްރީސެޓް: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	ޢަދަދު ހުންނަންވާނީ ފުރިހަމަ އަދަދަކަށް
+msg_quantity_must_be_more_than	ޢަދަދު ހުންނަންވާނީ ސުމަށްވުރެ ގިނައަށް
+msg_read_image	ފޮޓޯ ކިޔުން: {e}
+msg_receipt_copied_file_not_saved	ރަސީދު ކޮޕީކުރެވިއްޖެ · ފައިލް ރައްކާނުވި ({e})
+msg_reorder_level_must_be_a	ރީއޯޑަރ ލެވެލް ހުންނަންވާނީ ފުރިހަމަ އަދަދަކަށް
+msg_restored_from_the_books_before	{backup} އިން ރިސްޓޯރ ކުރެވިއްޖެ — ކުރީގެ ފޮތްތައް ރައްކާކުރެވިފައިވަނީ {saved} ގެ ގޮތުގައި
+msg_restoring_backup	ބެކަޕް ރިސްޓޯރ ކުރަނީ…
+msg_restoring_from_cloud	ކްލައުޑުން ރިސްޓޯރ ކުރަނީ…
+msg_roll_up_ready	ރޯލް އަޕް ތައްޔާރު
+msg_select_an_entry_first	ފުރަތަމަ އެންޓްރީއެއް ހޮވާށެވެ
+msg_server_database_missing	ސަރވަރުގެ ޑޭޓާބޭސް ނެތް
+msg_server_not_found	ސަރވަރ ނުފެނުނު
+msg_set_a_upi_id_vpa	«ސެޓިންގސް» → «ބިލް ފޯމެޓެވެ» ގައި UPI ID (VPA) އެއް ސެޓްކުރާށެވެ
+msg_set_amount_must_be_a	ސެޓްކުރާ އަދަދު ހުންނަންވާނީ ނަންބަރަކަށް
+msg_set_up_owner_first_then	ފުރަތަމަ «ވެރި ފަރާތް» ސެޓަޕްކޮށް، ދެން «ޓީމު» ގައި މުވައްޒަފުން އިތުރުކުރާށެވެ
+msg_sign_in_required	ސައިން އިން ކުރަން ޖެހޭ
+msg_sign_in_to_cloud_to	ބެކަޕް ފޮހެލުމަށް ކްލައުޑަށް ސައިން އިން ކުރާށެވެ
+msg_sign_in_to_cloud_to_2	ރިސްޓޯރ ކުރުމަށް ކްލައުޑަށް ސައިން އިން ކުރާށެވެ
+msg_stamp_cleared	ތައްގަނޑު ނަގާލެވިއްޖެ
+msg_starting_with_this_computer_is	މި ކޮމްޕިއުޓަރާއެކު ފެށުން މިތާ ނުލިބޭ
+msg_station_not_found	ސްޓޭޝަން ނުފެނުނު
+msg_storage_error	ސްޓޯރޭޖް މައްސަލަ: {e}
+msg_that_booking_is_no_longer	އެ ބުކިންގ މިހާރު ހުޅުވާފައެއް ނެތް
+msg_this_bill_has_no_customer	މި ބިލުގައި ކަސްޓަމަރެއް ނެތް — ފޯނާއި އެއްބަސްވުން ހުރި ފަރާތެއް ހޮވާށެވެ
+msg_this_install_already_has_a	މި އިންސްޓޯލުގައި ވަނީ ފިހާރައިގެ ސަރވަރެއް — «ސެޓިންގސް» → «ބެކަޕް» → «ބެކަޕް ރިސްޓޯރ ކުރުން» ބޭނުންކުރާށެވެ.
+msg_type_a_new_pin_a	އާ ޕިނެއް، އާ ޕާސްވޯޑެއް، ނުވަތަ ދެކަމެއް ޓައިޕް ކުރާށެވެ
+msg_type_an_area_name_e	ސަރަހައްދެއްގެ ނަމެއް ޓައިޕް ކުރާށެވެ (މިސާލަކަށް AC)
+msg_type_like_buy_2_thali	މިގޮތަށް ޓައިޕް ކުރާށެވެ: 2 Thali ގަނެފި ނަމަ 1 Chaas
+msg_type_the_branch_name_to	ބަދަލުވާން ބޭނުންވާ ގޮފީގެ ނަން ޓައިޕް ކުރާށެވެ
+msg_type_the_uncleared_from_the	ލިސްޓުން ކްލިއަރ ނުވާ # ޓައިޕް ކުރާށެވެ
+msg_usb_printer_not_found_plug	USB ޕްރިންޓަރ {vid}:{pid} ނުފެނުނު — ގުޅާލާށެވެ (OTG/host) ނުވަތަ host:9100 ބޭނުންކުރާށެވެ
+msg_usb_printer_not_found_plug_2	USB ޕްރިންޓަރ {vid}:{pid} ނުފެނުނު — ގުޅާލާށެވެ ނުވަތަ host:9100 ބޭނުންކުރާށެވެ
+msg_usb_printing_is_not_supported	މި ސިސްޓަމުގައި USB ޕްރިންޓިންގ ނުކުރެވޭ
+msg_usb_write_failed_for_usb	usb:{key} އަށް USB އިން ލިޔުން ނާކާމިޔާބު — OTG އިން ގުޅައިގެން USB ހުއްދަ ދޭށެވެ
+msg_usb_has_no_cups_queue	USB {vid}:{pid} އަށް CUPS ކިއުއެއް ނެތް — ސިސްޓަމް ސެޓިންގސް → ޕްރިންޓަރސް ގައި ޕްރިންޓަރު އިތުރުކުރާށެވެ، ނުވަތަ host:9100 ބޭނުންކުރާށެވެ
+msg_unknown_booking_status	ނޭނގޭ ބުކިންގ ހާލަތު
+msg_unknown_picker_row	ނޭނގޭ ހޮވާ ރޯ
+msg_unlock_as_owner_to_change	ބްރޭންޑް ބަދަލުކުރުމަށް «ވެރި ފަރާތް» ގެ ގޮތުގައި ހުޅުވާށެވެ
+msg_whatsapp_cloud_is_not_configured	ސަރވަރުގައި WhatsApp Cloud ސެޓްކޮށްފައެއް ނެތް
+msg_whatsapp_key_file_is_damaged	WhatsApp ކީ ފައިލް ގެއްލިފައި — «ގުޅުން ކަނޑާލާށެވެ» ފިތާލާފައި އަލުން ގުޅާލާށެވެ
+msg_whatsapp_outcome_unknown_after_upload	އަޕްލޯޑަށްފަހު WhatsApp ގެ ނަތީޖާ ނޭނގޭ — އަލުން މަސައްކަތްކުރުމުގެ ކުރިން އައުޓްބޮކްސް ބަލާށެވެ ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp ގެ ނަތީޖާ ނޭނގޭ — އަލުން މަސައްކަތްކުރުމުގެ ކުރިން އައުޓްބޮކްސް ބަލާށެވެ ({m})
+msg_windows_does_not_know_the	Windows އަށް “{name}” ޕްރިންޓަރު ނޭނގޭ
+msg_write_webp	WebP ލިޔުން: {e}
+msg_you_cannot_change_your_own	ތިޔަބޭފުޅާގެ އަމިއްލަ ސްކްރީން ނުވަތަ ހައްގުތައް ބަދަލެއް ނުކުރެވޭނެ — «ވެރި ފަރާތް» އާ ސުވާލުކުރާށެވެ
+msg_a_slip_could_not_be	ސްލިޕެއް ކުރަހައި ނުވަތަ ފޮނުވައެއް ނުލެވުނު (އެތެރޭގެ މައްސަލައެއް) — އަލުން ޕްރިންޓް ކުރާށެވެ
+msg_bad_bluetooth_address	ގޯސް Bluetooth އެޑްރެސް {mac}
+msg_bad_usb_id	ގޯސް USB ID
+msg_bad_usb_id_use_usb	ގޯސް USB ID {raw} — usb:VID:PID ބޭނުންކުރާށެވެ
+msg_cannot_open_bluetooth_socket_is	Bluetooth ސޮކެޓް ހުޅުވައެއް ނުލެވުނު — BlueZ އިންސްޓޯލްކޮށް Bluetooth އޮންކޮށްފައި ހުރިތޯ؟
+msg_cannot_open_usb_printer_windows	USB ޕްރިންޓަރ {vid}:{pid} ހުޅުވައެއް ނުލެވުނު (Windows error {code})
+msg_cannot_open_for_windows_error	{what} އަށް {port} ހުޅުވައެއް ނުލެވުނު (Windows error {code}) — އޮންކޮށް ކައިރީގައި ހުރިތޯ؟
+msg_cannot_open	{port} ހުޅުވައެއް ނުލެވުނު: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth ޕްރިންޓަރ {mac} އާ ގުޅޭކަށް ނެތް ({err}) — ފުރަތަމަ ސިސްޓަމް ސެޓިންގސް ގައި ޖޯޑުކުރާށެވެ
+msg_content_targets_exist_on_android	content:// ތަންތަން ހުންނަނީ Android ގައި އެކަންޏެވެ
+msg_content_write_failed	content:// ލިޔުން ނާކާމިޔާބު
+msg_decrypt_failed_reconnect_whatsapp_credential	ޑިކްރިޕްޓް ނާކާމިޔާބު — WhatsApp ގެ މައުލޫމާތު އަލުން ގުޅާލާށެވެ
+msg_encrypt_failed	އެންކްރިޕްޓް ނާކާމިޔާބު
+msg_full_patch_missing_books	ފުރިހަމަ ޕެޗުގައި ފޮތްތައް ނެތް
+msg_held_job_could_not_be	ހިފަހައްޓާފައިވާ މަސައްކަތް {job} ފޮހެލައެއް ނުލެވުނު (Windows error {code})؛ ކިޔުނު: {read}
+msg_last_session_mode_must_be	ފަހު ސެޝަނުގެ މޯޑް ހުންނަންވާނީ ސަރވަރ ނުވަތަ ކްލައިންޓް
+msg_lp_did_not_start	lp ނުފެށުނު ({e})
+msg_lpstat_did_not_start	lpstat ނުފެށުނު ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key ނެތް
+msg_no_bluetooth_com_port_for	{mac} އަށް Bluetooth COM ޕޯޓެއް ނެތް — ޕްރިންޓަރު ޖޯޑުކޮށް ސީރިއަލް ޕޯޓެއް އޮންކުރާށެވެ
+msg_no_bluetooth_serial_device_for	{mac} އަށް Bluetooth ސީރިއަލް ޑިވައިސްއެއް ނެތް — ސިސްޓަމް ސެޓިންގސް ގައި ޕްރިންޓަރު ޖޯޑުކުރާށެވެ
+msg_no_printing_system_cups_add	ޕްރިންޓިންގ ސިސްޓަމެއް (CUPS) ނެތް — «ސެޓިންގސް» → «ޕްރިންޓަރުތަކެވެ» ގައި ބަދިގޭގެ ޕްރިންޓަރު host:9100 ގެ ގޮތުގައި އިތުރުކުރާށެވެ
+msg_pick_a_real_printer	ހަގީގީ ޕްރިންޓަރެއް ހޮވާށެވެ
+msg_pick_the_kitchen_printer_by	ބަދިގޭގެ ޕްރިންޓަރު ނަމުން ހޮވާށެވެ، ނުވަތަ «ސެޓިންގސް» → «ޕްރިންޓަރުތަކެވެ» ގައި ނެޓްވޯކް އެޑްރެހެއް (host:9100) ބޭނުންކުރާށެވެ
+msg_print_worker_failed_to_start	ޕްރިންޓް ވޯކަރ ނުފެށުނު ({e})
+msg_print_worker_stopped_restart_the	ޕްރިންޓް ވޯކަރ ހުއްޓިއްޖެ — އެޕް ރީސްޓާޓްކޮށް، ދެން އަލުން މަސައްކަތްކޮށްލާށެވެ
+msg_printing_is_not_supported_on	މި ސިސްޓަމުގައި ޕްރިންޓިންގ ނުކުރެވޭ
+msg_secret_blob_too_short	ސިއްރު ޑޭޓާ ބްލޮކް ވަރަށް ކުރު
+msg_the_driver_of_did_not	“{name}” ގެ ޑްރައިވަރުން އޭގެ ސެޓިންގސް ނުދިން
+msg_the_driver_of_did_not_2	“{name}” ގެ ޑްރައިވަރު ނުހުޅުވުނު
+msg_the_driver_of_does_not	“{name}” ގެ ޑްރައިވަރުން ނުބުނޭ ސެޓްކޮށްފައިވަނީ ކޮން ކަރުދާހަކަށްތޯ
+msg_the_driver_of_does_not_2	{queue} ގެ ޑްރައިވަރުން ނުބުނޭ ސެޓްކޮށްފައިވަނީ ކޮން ކަރުދާހަކަށްތޯ
+msg_the_driver_of_lists_no	{queue} ގެ ޑްރައިވަރުގައި އެއްވެސް ކަރުދާހުގެ ސައިޒެއް ނެތް
+msg_the_job_could_not_be	މަސައްކަތް ހިފަހައްޓައެއް ނުލެވުނު (Windows error {code})
+msg_the_job_s_size_could	މަސައްކަތުގެ ސައިޒު ކިޔައެއް ނުލެވުނު (Windows error {code})
+msg_the_paper_is_chosen_in	ކަރުދާސް ހޮވަނީ ސިސްޓަމުގެ ޕްރިންޓް ޑައިލޮގުންނެވެ
+msg_the_paper_sizes_of_could	{queue} ގެ ކަރުދާހުގެ ސައިޒުތައް ކިޔައެއް ނުލެވުނު ({e})
+msg_the_slip_could_not_be	ސްލިޕް ކުރަހައެއް ނުލެވުނު
+msg_the_spooled_job_could_not	ސްޕޫލް ކުރި މަސައްކަތް ކިޔައެއް ނުލެވުނު (Windows error {code})؛ ސައިޒު {size}
+msg_thermal_bytes_need_network_bluetooth	ތާމަލް ބައިޓްތަކަށް ނެޓްވޯކް، Bluetooth، USB، ނުވަތަ ނަމެއް ދީފައިވާ ކިއުއެއް ބޭނުންވޭ — Android ޕްރިންޓަކީ އޮއެސް ޑޮކިއުމަންޓަށް
+msg_this_computer_has_no_default	މި ކޮމްޕިއުޓަރުގައި ޑިފޯލްޓް ޕްރިންޓަރެއް ނެތް
+msg_this_computer_has_no_printing	މި ކޮމްޕިއުޓަރުގައި ޕްރިންޓިންގ ސިސްޓަމެއް (CUPS) ނެތް — އޭގެ ބަދަލުގައި ސްލިޕް ހުޅުވިއްޖެ
+msg_ws_closed	ws ބަންދުވެއްޖެ
+msg_ws_handshake_closed	ws ހޭންޑްޝޭކް ބަންދުވެއްޖެ
+msg_ws_handshake_too_large	ws ހޭންޑްޝޭކް ވަރަށް ބޮޑު
+msg_ws_send_failed	ws ފޮނުވުން ނާކާމިޔާބު
+msg_ws_silent	ws އިން ޖަވާބެއް ނުދޭ
+msg_ws_upgrade_refused	ws އަޕްގްރޭޑް ދެކޮޅު ހެދީ: {why}
+msg_is_not_a_printer_address	{addr} އަކީ ޕްރިންޓަރ އެޑްރެހެއް ނޫން
+msg_for_kitchen_tickets_prefer_a	{detail} — ބަދިގޭގެ ޓިކެޓަށް ރަނގަޅީ «ސެޓިންގސް» → «ޕްރިންޓަރުތަކެވެ» ގައި ނެޓްވޯކް އެޑްރެހެއް (host:9100)
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} އަށް CUPS raw ކިއުއެއް ބޭނުންވޭ، ނުވަތަ host:9100 ބޭނުންކުރާށެވެ
+msg_set_your_price_then_add	{name} — ތިޔަ އަގު ސެޓްކޮށް، ދެން «އައިޓަމް އިތުރުކުރުން»
+msg_did_not_take_the_whole	{what} އިން މުޅި ޓިކެޓް ބަލައެއް ނުގަތް
+msg_empty_file	ހުސް ފައިލް
+msg_unknown_guest_list	ނޭނގޭ މެހެމާނުންގެ ލިސްޓު '{other}'
+msg_party_not_found	ފަރާތް ނުފެނުނު
+msg_unknown_menu_template	ނޭނގޭ މެނޫ ޓެމްޕްލޭޓް '{template_id}'
+msg_csv_must_be_utf_8	CSV އަކީ UTF-8 ޓެކްސްޓަކަށް ވާން ޖެހޭ
+msg_unknown_bank_movement	ނޭނގޭ ބޭންކް މުއާމަލާތެއް
+msg_branch_not_found	ގޮފި ނުފެނުނު
+msg_only_owner_or_admin_can	ހިސްޓަރީ ފޮހެލެވޭނީ «ވެރި ފަރާތް» ނުވަތަ «އެޑްމިން» އަށް އެކަންޏެވެ
+msg_that_item_is_no_longer	އެ އައިޓަމް މިހާރު «ތަކެތި» ގައި ނެތް
+msg_private_code_must_be_digits	ޕްރައިވެޓް ކޯޑަކީ {PRIVATE_CODE_LEN} ޑިޖިޓް ހުންނަން ޖެހޭ
+msg_private_code_must_be_digits_2	ޕްރައިވެޓް ކޯޑުގައި ހުންނަން ޖެހޭނީ ޑިޖިޓް އެކަންޏެވެ
+msg_unsupported_catalogue_index_schema_want	ކެޓަލޮގް އިންޑެކްސް ސްކީމާ {n} ސަޕޯޓެއް ނުކުރޭ (ބޭނުންވަނީ {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	ކެޓަލޮގް މެނިފެސްޓް ސްކީމާ {n} ސަޕޯޓެއް ނުކުރޭ (ބޭނުންވަނީ {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	ކެޓަލޮގް މެނިފެސްޓްގައި id ނެތް
+msg_catalogue_manifest_missing_title	ކެޓަލޮގް މެނިފެސްޓްގައި ސުރުޙީ ނެތް
+msg_template_id_required	ޓެމްޕްލޭޓް id ލާޒިމު
+msg_unsafe_catalogue_path	ރައްކާތެރި ނޫން ކެޓަލޮގް މަގު '{rel}'
+msg_download_state	ޑައުންލޯޑްގެ ހާލަތު: {e}
+msg_checksum_mismatch	ޗެކްސަމް ދިމައެއް ނުވޭ: {rel}
+msg_unsupported_items_index_schema_want	އައިޓަމް އިންޑެކްސް ސްކީމާ {n} ސަޕޯޓެއް ނުކުރޭ (ބޭނުންވަނީ {SCHEMA_V1})
+msg_shelf_packs_are_public_only	ޝެލްފް ޕެކްތައް ހުންނަނީ ޕަބްލިކްކޮށް އެކަންޏެވެ
+msg_stub_template	ވަގުތީ ޓެމްޕްލޭޓް: {e}
+msg_catalogue_manifest_missing_template	ކެޓަލޮގް މެނިފެސްޓްގައި ޓެމްޕްލޭޓް ނެތް
+msg_template_checksum_mismatch	ޓެމްޕްލޭޓްގެ ޗެކްސަމް ދިމައެއް ނުވޭ
+msg_no_template_json_in	{path} ގައި template.json ނެތް
+msg_currency_scale_overflow	ފައިސާގެ މިންވަރު ހައްދު ފަހަނައަޅައިފި
+msg_amount_overflow	އަދަދު ހައްދު ފަހަނައަޅައިފި
+msg_money_overflow	ފައިސާ ހައްދު ފަހަނައަޅައިފި
+msg_bad_modifier_price_for	'{name}' އަށް މޮޑިފަޔަރުގެ އަގު ރަނގަޅެއް ނޫން
+msg_modifier_price_cannot_be_negative	މޮޑިފަޔަރުގެ އަގު ނެގެޓިވް ވެގެން ނުވާނެ
+msg_option_group_needs_a_name	އޮޕްޝަން ގްރޫޕަށް ނަމެއް ބޭނުންވޭ (މިސާލަކަށް Size*: Small=199 ނުވަތަ Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}' ގައި + ގެ ފަހުގައިވާ މެކްސް ރަނގަޅެއް ނޫން — Toppings+3: ބޭނުންކުރާށެވެ
+msg_add_on_max_is_at	އެޑް-އޮންގެ މެކްސް އަކީ ގިނަވެގެން 20
+msg_bad_schedule_price_in	'{part}' ގައި ޝެޑިއުލް އަގު ރަނގަޅެއް ނޫން
+msg_schedule_price_cannot_be_negative	ޝެޑިއުލް އަގު ނެގެޓިވް ވެގެން ނުވާނެ
+msg_schedule_window_needs_a_time	ޝެޑިއުލް ވިންޑޯއަށް ގަޑީގެ ދާއިރާއެއް ބޭނުންވޭ
+msg_schedule_needs_hh_mm_hh	'{part}' ގައި ޝެޑިއުލަށް HH:MM-HH:MM ބޭނުންވޭ
+msg_time_range_needs_hh_mm	ގަޑީގެ ދާއިރާއަށް HH:MM-HH:MM ބޭނުންވޭ، ލިބުނީ '{s}'
+msg_bad_time_want_hh_mm	ގަޑި ރަނގަޅެއް ނޫން '{s}' (ބޭނުންވަނީ HH:MM)
+msg_bad_day	ދުވަސް ރަނގަޅެއް ނޫން '{a}'
+msg_not_a_branch_snapshot	ގޮފީގެ ސްނެޕްޝޮޓެއް ނޫން: {e}
+msg_not_a_plain_http_s	ސާދާ http(s) އެޑްރެހެއް ނޫން
+msg_a_development_build_talks_only	ޑިވެލޮޕްމަންޓް ބިލްޑެއް ގުޅެނީ މި މެޝިނާއި LAN އާ އެކަންޏެވެ، {host} އާ ނޫން
+msg_a_release_build_talks_to	ރިލީސް ބިލްޑެއް ޕްރޮޑަކްޝަނާ ގުޅެނީ https އިން އެކަންޏެވެ
+msg_a_release_build_never_talks	ރިލީސް ބިލްޑެއް ލޯކަލް ނުވަތަ LAN އެޑްރެހަކާ ({host}) ދުވަހަކުވެސް ނުގުޅޭ
+msg_type_a_range_like_d1	D1-D20 ފަދަ ދާއިރާއެއް ޓައިޕްކުރާށެވެ
+msg_quantity_required	އަދަދު ލާޒިމު
+msg_quantity_must_be_a_number	އަދަދަކީ ނަންބަރަކަށް ވާން ޖެހޭ
+msg_amount_required	އަދަދު ލާޒިމު
+msg_invalid_amount	އަދަދު ރަނގަޅެއް ނޫން
+msg_too_many_decimal_places	ޑެސިމަލް ތަންތަން ގިނަވެއްޖެ
+msg_invalid_percent	ޕަސެންޓް ރަނގަޅެއް ނޫން
+msg_percent_must_be_between_0	ޕަސެންޓް ހުންނަން ޖެހޭނީ 0 އާއި 100 އާ ދެމެދުގައެވެ
+msg_this_template_is_for_not	މި ޓެމްޕްލޭޓް އޮތީ {app} އަށް، Khaynjo އަށް ނޫން
+msg_this_template_needs_a_newer	މި ޓެމްޕްލޭޓަށް އާ Khaynjo އެއް ބޭނުންވޭ — ފުރަތަމަ އެޕް އަޕްޑޭޓްކުރާށެވެ
+msg_windows_did_not_allow_it	Windows އިން ހުއްދަ ނުދިން (އެޑްމިން ޕްރޮމްޕްޓް ދެކޮޅު ހެދިއްޖެ)
+msg_the_firewall_rule_was_not	ފަޔަރވޯލް ރޫލް އިތުރެއް ނުކުރެވުނު — މި PC ގެ އެޑްމިން އެކައުންޓް ހިންގާ ފަރާތާ ސުވާލުކުރާށެވެ
+msg_no_admin_prompt_on_this	މި ކޮމްޕިއުޓަރުގައި އެޑްމިން ޕްރޮމްޕްޓެއް ނެތް (pkexec: {e}) — އޭގެ ފަޔަރވޯލްގައި TCP {DEFAULT_PORT} އާއި UDP {DISCOVERY_PORT} ހުޅުވާށެވެ
+msg_the_firewall_still_blocks_tcp	ފަޔަރވޯލް އަދިވެސް TCP {DEFAULT_PORT} ބްލޮކްކުރޭ — ފަޔަރވޯލް ސެޓިންގސްގައި އެ ހުޅުވާށެވެ
+msg_could_not_free_port_for	މި ފިހާރައަށް ޕޯޓް {DEFAULT_PORT} ހުސްއެއް ނުކުރެވުނު — އެޕް އަލުން ފަށާށެވެ
+msg_shop_lan_is_starting_tap	ފިހާރައިގެ LAN ފަށަނީ — «އިތުރު ޓިލްސް އަށް ހުއްދަ ދޭށެވެ» އަލުން ފިތާށެވެ
+msg_port_is_busy_close_the	ޕޯޓް {DEFAULT_PORT} ބިޒީ — މި ކޮމްޕިއުޓަރުގައިވާ އަނެއް ފިހާރަ އެޕް ބަންދުކޮށް، ދެން «އިތުރު ޓިލްސް އަށް ހުއްދަ ދޭށެވެ» އަލުން ({e})
+msg_every_sent_dish_is_skipped	ފޮނުވި ހުރިހާ ޑިޝެއް ދޫކޮށްލެވިފައި — އަލުން ޕްރިންޓްކުރާ ޑިޝްތަކުގައި «ޗާޕުކޮށްގެންނެވެ» ފިތާށެވެ
+msg_missing_kot_id_send_a	KOT id ނެތް — ފުރަތަމަ KOT އެއް ފޮނުވައި، ދެން އަލުން ޕްރިންޓްކުރާށެވެ
+msg_kot_has_no_dishes_to	KOT {kot_no} ގައި ޕްރިންޓްކުރާނެ ޑިޝެއް ނެތް
+msg_not_allowed_to_reprint_kitchen	ބަދިގެއަށް އަލުން ޕްރިންޓްކުރުމުގެ ހުއްދައެއް ނެތް: {name}
+msg_no_cancelled_dishes_on_this	މި އޯޑަރުގައި ކެންސަލްކުރި ޑިޝެއް ނެތް
+msg_not_allowed_to_print_kitchen	ބަދިގެއަށް ޕްރިންޓްކުރުމުގެ ހުއްދައެއް ނެތް: {name}
+msg_connection_closed_before_the_request	ރިކުއެސްޓް ފުރިހަމަވުމުގެ ކުރިން ކަނެކްޝަން ބަންދުވެއްޖެ
+msg_customer_not_found_pick_an	ކަސްޓަމަރު ނުފެނުނު — އޮތް ފަރާތެއް ހޮވާށެވެ
+msg_customer_required	ކަސްޓަމަރު ލާޒިމު
+msg_bad_pay_method	ފައިސާ ދައްކާ ގޮތް ރަނގަޅެއް ނޫން
+msg_table_not_found_2	މޭޒު ނުފެނުނު
+msg_needs_a_customer	{what} އަށް ކަސްޓަމަރަކު ބޭނުންވޭ
+msg_multi_tender_sale_must_use	ގިނަ ގޮތްގޮތަށް ފައިސާ ދައްކާ ސޭލެއްގައި ބައިކުރި ޕޭމަންޓް ގޮތް ބޭނުންކުރަން ޖެހޭ
+msg_amount_does_not_fit_in	އަދަދު {value} 64-ބިޓް އިންޓީޖަރަކަށް ނުވަދެ (ހައްދު ފަހަނައަޅައިފި)
+msg_expected_a_whole_number_got	ބޭނުންވީ ފުރިހަމަ ނަންބަރެއް، ލިބުނީ {value}
+msg_could_not_build_bill_image	ބިލުގެ ފޮޓޯ ނުހެދުނު
+msg_these_books_were_written_by	މި ފޮތްތައް ލިޔެފައިވަނީ އާ Khaynjo އަކުންނެވެ (ސްކީމާ {from}). ހުޅުވުމަށް އެ ވަރޝަން އިންސްޓޯލްކުރާށެވެ — މި ބިލްޑް ހުޅުވަނީ ސްކީމާ {SCHEMA_VERSION} އާއި އެއަށްވުރެ ބޮޑާ އެކަންޏެވެ. ތިޔަބޭފުޅާގެ ފައިލްތަކަށް ބަދަލެއް ނާދޭ.
+msg_could_not_check_the_books	ފޮތްތައް ޗެކްއެއް ނުކުރެވުނު: {e}
+msg_these_books_are_damaged_restore	މި ފޮތްތައް ގެއްލިފައި ({check}). ސެޓިންގސް → ބެކަޕް އިން ބެކަޕެއް ރީސްޓޯރކުރާށެވެ (ނުވަތަ ރަނގަޅު .sqlite3 އެއް ބެކަޕް ފޯލްޑަރަށް ކޮޕީކުރާށެވެ). ފައިލް އަޕްގްރޭޑެއް ނުކުރެވޭ.
+msg_owner_pin_is_already_set	«ވެރި ފަރާތް» ގެ PIN ކުރިން ސެޓްކުރެވިފައި
+msg_pin_must_be_4_12	PIN އަކީ 4–12 ޑިޖިޓް ހުންނަން ޖެހޭ
+msg_owner_account_missing	«ވެރި ފަރާތް» ގެ އެކައުންޓް ނެތް
+msg_no_pin_reset_is_pending	މަޑުކުރަމުންދާ PIN ރީސެޓެއް ނެތް
+msg_choose_a_pin_other_than	0000 ނޫން PIN އެއް ހޮވާށެވެ
+msg_pairing_code_missing	ޕެއަރިންގ ކޯޑް ނެތް
+msg_server_address_required	ސަރވަރ އެޑްރެސް ލާޒިމު
+msg_server_id_missing	ސަރވަރ id ނެތް
+msg_opening_credit_is_only_during	ފެށުމުގެ ކްރެޑިޓް ވަނީ ސެޓަޕްގެ ތެރޭގައި އެކަންޏެވެ
+msg_only_the_owner_can_seed	ފެށުމުގެ ކްރެޑިޓް ލެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_opening_balance_must_be_0	ފެށުމުގެ ބެލެންސް > 0 ވާން ޖެހޭ
+msg_table_name_required	މޭޒުގެ ނަން ލާޒިމު
+msg_a_table_named_already_exists	{name} ނަމުގައި މޭޒެއް ކުރިންވެސް އެބައޮތް
+msg_this_table_has_an_open	މި މޭޒުގައި ހުޅުވިފައިވާ އޯޑަރެއް އެބައޮތް — ފުރަތަމަ ބިލްކުރުން، ބަދަލުކުރުން ނުވަތަ ހުސްކުރުން ކުރާށެވެ
+msg_product_not_found	ޕްރޮޑަކްޓް ނުފެނުނު
+msg_no_printer_for_that_place	އެ ތަނަށް ޕްރިންޓަރެއް ނެތް — ފިހާރައިގެ ޑިވައިސްގައި އެކެއް ހަމަޖައްސާށެވެ
+msg_kitchen_no_station_does_not	ބަދިގެ (ސްޓޭޝަނެއް ނެތި) ޕްރިންޓެއް ނުކުރޭ
+msg_enter_at_least_one_payment	މަދުވެގެން އެއް ޕޭމަންޓް އަދަދެއް ލިޔާށެވެ
+msg_do_not_nest_mixed_pay	މިކްސް ޕޭމަންޓެއްގެ ތެރޭގައި މިކްސް ޕޭމަންޓެއް ނުލާށެވެ
+msg_use_cash_upi_card_and	ނަގުދު، UPI، ކާޑު، އަދި/ނުވަތަ ކްރެޑިޓް ބޭނުންކުރާށެވެ
+msg_each_tender_can_appear_only	ކޮންމެ ޕޭމަންޓް ގޮތެއް އެއްފަހަރު އެކަނި ފެންނާނެ
+msg_pick_a_customer_for_the	«ކްރެޑިޓް» ބައިއަށް ކަސްޓަމަރަކު ހޮވާށެވެ
+msg_payment_parts_must_equal_bill	ޕޭމަންޓް ބައިތައް ({sum}) ބިލާ ({charged}) އެއްވަރު ވާން ޖެހޭ
+msg_a_0_bill_needs_one	₹0 ބިލަކަށް ₹0 ގެ އެއް ޕޭމަންޓް ގޮތެއް ބޭނުންވޭ
+msg_each_payment_amount_must_be	ކޮންމެ ޕޭމަންޓް އަދަދެއް > 0 ވާން ޖެހޭ
+msg_expense_must_be_0	ޚަރަދު > 0 ވާން ޖެހޭ
+msg_not_allowed_to_log_expenses	ޚަރަދު ލިޔުމުގެ ހުއްދައެއް ނެތް
+msg_say_how_the_expense_was	ޚަރަދު ދެއްކި ގޮތް ބުނާށެވެ
+msg_payment_parts_must_equal_the	ޕޭމަންޓް ބައިތައް ({sum}) ޚަރަދާ ({amount_paise}) އެއްވަރު ވާން ޖެހޭ
+msg_each_part_must_be_0	ކޮންމެ ބައެއް > 0 ވާން ޖެހޭ، ނަގުދު، ބޭންކް، UPI/އަވަސް ޕޭމަންޓް ނުވަތަ ކާޑުން ދައްކާފައި
+msg_amount_must_be_0	އަދަދު > 0 ވާން ޖެހޭ
+msg_not_allowed_to_post_bank	ބޭންކް މުއާމަލާތު ލިޔުމުގެ ހުއްދައެއް ނެތް
+msg_bank_movement_not_found	ބޭންކް މުއާމަލާތު ނުފެނުނު
+msg_unknown_language	ނޭނގޭ ބަހެއް
+msg_unknown_country_code	ނޭނގޭ ޤައުމީ ކޯޑް "{code}"
+msg_tax_rate_name_required	ޓެކްސް ރޭޓުގެ ނަން ލާޒިމު
+msg_tax_rate_must_be_between	ޓެކްސް ރޭޓް ހުންނަން ޖެހޭނީ 0% އާއި 100% އާ ދެމެދުގައެވެ
+msg_tax_rate_not_found	ޓެކްސް ރޭޓް ނުފެނުނު
+msg_no_tax_rate_named_type	"{typed}" ނަމުގައި ޓެކްސް ރޭޓެއް ނެތް — ނަމެއް ނުވަތަ ޕަސެންޓެއް ޓައިޕްކުރާށެވެ
+msg_tax_must_be_between_0	ޓެކްސް % ހުންނަން ޖެހޭނީ 0 އާއި 100 އާ ދެމެދުގައެވެ
+msg_only_the_owner_can_change	އިތުރު ޓިލްސް ބަދަލުކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_only_the_owner_can_change_2	ސުމެއްގެ އަގުގައިވާ ސޭލްތައް ބަދަލުކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_period_must_be_1_90	މުއްދަތަކީ 1–90 ދުވަސް ވާން ޖެހޭ
+msg_show_between_1_and_100	1 އާއި 100 އާ ދެމެދުގެ އައިޓަމް ދައްކާށެވެ
+msg_use_jpg_jpeg_png_or	jpg، jpeg، png ނުވަތަ webp ބޭނުންކުރާށެވެ (ރައްކާކުރަނީ WebP ގޮތުގައި)
+msg_business_name_required	ވިޔަފާރީގެ ނަން ލާޒިމު
+msg_active_branch_missing	އެކްޓިވް ގޮފި ނެތް
+msg_branch_name_required	ގޮފީގެ ނަން ލާޒިމު
+msg_branch_name_already_used	ގޮފީގެ ނަން ކުރިން ބޭނުންކޮށްފައި
+msg_category_not_found	ކެޓަގަރީ ނުފެނުނު
+msg_category_name_required	ކެޓަގަރީގެ ނަން ލާޒިމު
+msg_station_name_required	ސްޓޭޝަނުގެ ނަން ލާޒިމު
+msg_a_kitchen_station_named_already	{name} ނަމުގައި ބަދިގޭގެ ސްޓޭޝަނެއް ކުރިންވެސް އެބައޮތް
+msg_station_required	ސްޓޭޝަން ލާޒިމު
+msg_stock_change_must_not_be	ސްޓޮކް ބަދަލަކީ ސުމަކަށް ނުވާން ޖެހޭ
+msg_not_enough_stock_for_on	{item} ގެ ސްޓޮކް ފުދޭވަރަކަށް ނެތް: އަތުގައި {on_hand}
+msg_purchase_needs_at_least_one	ގަތުމަށް މަދުވެގެން އެއް އައިޓަމް ބޭނުންވޭ
+msg_on_account_purchase_needs_a	އެކައުންޓަށް ގަތުމަށް ސަޕްލަޔަރ ފަރާތެއް ބޭނުންވޭ
+msg_supplier_party_not_found	ސަޕްލަޔަރ ފަރާތް ނުފެނުނު
+msg_purchase_quantity_must_be_0	ގަންނަ އަދަދު > 0 ވާން ޖެހޭ
+msg_unit_cost_cannot_be_negative	ޔުނިޓް އަގު ނެގެޓިވް ވެގެން ނުވާނެ
+msg_product_not_found_2	ޕްރޮޑަކްޓް ނުފެނުނު: {product_id}
+msg_type_delete_cloud_to_wipe	ކްލައުޑް ބެކަޕްވެސް ފޮހެލުމަށް DELETE CLOUD ޓައިޕްކުރާށެވެ
+msg_snapshot_has_no_branch_id	ސްނެޕްޝޮޓްގައި ގޮފީގެ id ނެތް
+msg_that_snapshot_is_from_this	އެ ސްނެޕްޝޮޓް އޮތީ މި ޑިވައިސްގެ އަމިއްލަ ގޮފިންނެވެ
+msg_type_the_variants_e_g	ވޭރިއަންޓްތައް ޓައިޕްކުރާށެވެ، މިސާލަކަށް Half=120، Full=200
+msg_note_text_required	ނޯޓުގެ ޓެކްސްޓް ލާޒިމު
+msg_use_jpg_jpeg_png_or_2	jpg، jpeg، png ނުވަތަ webp ބޭނުންކުރާށެވެ
+msg_use_pdf_or_txt	pdf ނުވަތަ txt ބޭނުންކުރާށެވެ
+msg_unknown_attachment_entity	ނޭނގޭ އެޓޭޗްމަންޓް ބާވަތެއް
+msg_no_file_on_this_attachment	މި އެޓޭޗްމަންޓްގައި ފައިލެއް ނެތް
+msg_credit_limit_exceeded_outstanding_limit	ކްރެޑިޓް ލިމިޓް ފަހަނައަޅައިފި: ބާކީ {owed} / ލިމިޓް {limit} (ޕައިސާ)
+msg_not_enough_stock_for_on_2	{item} ގެ ސްޓޮކް ފުދޭވަރަކަށް ނެތް: އަތުގައި {on_hand}، ބިލުގައި {qty}
+msg_voucher_balance_changed_clear_redeem	ވައުޗަރ ބެލެންސް ބަދަލުވެއްޖެ — ރިޑީމް ފޮހެލައި އަލުން މަސައްކަތްކުރާށެވެ
+msg_split_parts_must_equal_bill	ބައިކުރި ބައިތައް ({sum}) ބިލާ ({total_paise}) އެއްވަރު ވާން ޖެހޭ
+msg_amend_reason_required	އިސްލާހުކުރާ ސަބަބު ލާޒިމު
+msg_only_completed_sales_can_be	އިސްލާހުކުރެވޭނީ ނިމިފައިވާ ސޭލްތައް އެކަންޏެވެ
+msg_sale_not_found_or_not	ސޭލް ނުފެނުނު ނުވަތަ އިސްލާހެއް ނުކުރެވޭނެ
+msg_not_allowed_to_void	ބާތިލްކުރުމުގެ ހުއްދައެއް ނެތް
+msg_void_reason_required	ބާތިލްކުރާ ސަބަބު ލާޒިމު
+msg_sale_not_found_or_already	ސޭލް ނުފެނުނު ނުވަތަ ކުރިން ބާތިލްކޮށްފައި
+msg_not_allowed_to_undo	އަންޑޫކުރުމުގެ ހުއްދައެއް ނެތް
+msg_sale_already_voided	ސޭލް ކުރިން ބާތިލްކޮށްފައި
+msg_too_late_to_undo_void	އަންޑޫކުރަން ލަސްވެއްޖެ — އޭގެ ބަދަލުގައި «ދުވަހުގެ ފޮތް» އިން ސޭލް ބާތިލްކުރާށެވެ
+msg_only_the_seller_can_undo	މި ސޭލް އަންޑޫކުރެވޭނީ ވިއްކި ފަރާތަށް އެކަންޏެވެ
+msg_not_allowed_to_refund	ރީފަންޑްކުރުމުގެ ހުއްދައެއް ނެތް
+msg_refund_reason_required	ރީފަންޑްގެ ސަބަބު ލާޒިމު
+msg_sale_not_found_or_not_2	ސޭލް ނުފެނުނު ނުވަތަ ރީފަންޑެއް ނުކުރެވޭނެ
+msg_only_the_owner_can_forget	ޖޯޑުކުރި ޑިވައިސް ހަނދާން ނައްތާލެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_only_the_owner_can_change_3	ޕެއަރިންގ ކޯޑް ބަދަލުކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_the_two_pins_do_not	ދެ PIN ދިމައެއް ނުވޭ
+msg_emergency_pin_must_be_4	އެމަޖެންސީ PIN އަކީ 4–12 ޑިޖިޓް ހުންނަން ޖެހޭ
+msg_choose_a_pin_that_is	އެއްވެސް މީހެއްގެ އަންލޮކް PIN ނޫން PIN އެއް ހޮވާށެވެ (ތިޔަބޭފުޅާގެވެސް ނޫން)
+msg_choose_a_pin_that_is_2	އެއްވެސް މީހެއްގެ ލޮގިން ޕާސްވޯޑް ނޫން PIN އެއް ހޮވާށެވެ
+msg_emergency_server_login_needs_a	އެމަޖެންސީ ސަރވަރ ލޮގިނަށް ޔޫޒަރނޭމެއް ނުވަތަ އީމެއިލެއް ބޭނުންވޭ
+msg_the_two_passwords_do_not	ދެ ޕާސްވޯޑް ދިމައެއް ނުވޭ
+msg_emergency_server_password_must_be	އެމަޖެންސީ ސަރވަރ ޕާސްވޯޑަކީ މަދުވެގެން 6 އަކުރު ހުންނަން ޖެހޭ
+msg_choose_a_password_that_is	އެއްވެސް މީހެއްގެ ލޮގިން ޕާސްވޯޑް ނޫން ޕާސްވޯޑެއް ހޮވާށެވެ
+msg_choose_a_password_that_is_2	އެއްވެސް މީހެއްގެ އަންލޮކް PIN ނޫން ޕާސްވޯޑެއް ހޮވާށެވެ
+msg_choose_a_username_that_is	އެއްވެސް މުވައްޒަފެއްގެ ލޮގިން ނޫން ޔޫޒަރނޭމެއް ހޮވާށެވެ
+msg_choose_a_username_that_is_2	ތިޔަބޭފުޅާގެ އާދައިގެ ކްލައުޑް އީމެއިލް ނޫން ޔޫޒަރނޭމެއް ހޮވާށެވެ
+msg_pick_staff_not_owner_for	މި އަންލޮކް މަގަށް «މުވައްޒަފުން» ހޮވާށެވެ، «ވެރި ފަރާތް» ނޫން
+msg_owner_admin_or_manager_pin	މިކަން ތަސްދީޤުކުރަން «ވެރި ފަރާތް»، «އެޑްމިން» ނުވަތަ «މެނޭޖަރު» ގެ PIN ލާޒިމު
+msg_that_pin_is_not_an	އެ PIN އަކީ «ވެރި ފަރާތް»، «އެޑްމިން» ނުވަތަ «މެނޭޖަރު» ގެ PIN އެއް ނޫން
+msg_could_not_allocate_a_free	ހުސް ޔޫޒަރނޭމެއް ނުދެވުނު
+msg_staff_name_required	މުވައްޒަފުގެ ނަން ލާޒިމު
+msg_username_required	ޔޫޒަރނޭމް ލާޒިމު
+msg_username_is_already_used_pick	ޔޫޒަރނޭމް "{login_id}" ކުރިން ބޭނުންކޮށްފައި — އެހެން އެއް ހޮވާށެވެ
+msg_not_allowed_to_manage_team	ޓީމު ހިންގުމުގެ ހުއްދައެއް ނެތް
+msg_cannot_create_or_assign_owner	މިގޮތަށް «ވެރި ފަރާތް» އުފައްދައެއް ނުވަތަ ހަވާލުއެއް ނުކުރެވޭނެ
+msg_cannot_give_a_job_above	ތިޔަބޭފުޅާގެ މަޤާމަށްވުރެ މަތީ މަޤާމެއް ނުދެވޭނެ
+msg_cannot_grant_screens_you_do	ތިޔަބޭފުޅާއަށް ނެތް ސްކްރީންތައް ނުދެވޭނެ
+msg_cannot_grant_rights_you_do	ތިޔަބޭފުޅާއަށް ނެތް ހައްގުތައް ނުދެވޭނެ
+msg_cannot_change_owner_this_way	މިގޮތަށް «ވެރި ފަރާތް» ބަދަލެއް ނުކުރެވޭނެ
+msg_only_the_owner_can_change_4	ތިޔަބޭފުޅާގެ މަޤާމަށްވުރެ މަތީ މީހަކު ބަދަލުކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_staff_not_found	މުވައްޒަފު ނުފެނުނު
+msg_cannot_change_owner_permissions_this	މިގޮތަށް «ވެރި ފަރާތް» ގެ ހުއްދަތައް ބަދަލެއް ނުކުރެވޭނެ
+msg_staff_not_found_or_is	މުވައްޒަފު ނުފެނުނު ނުވަތަ އެއީ «ވެރި ފަރާތް»
+msg_cannot_change_owner_login_this	މިގޮތަށް «ވެރި ފަރާތް» ގެ ލޮގިން ބަދަލެއް ނުކުރެވޭނެ
+msg_password_must_be_at_least	ޕާސްވޯޑަކީ މަދުވެގެން 4 އަކުރު ހުންނަން ޖެހޭ
+msg_only_the_user_can_change	އަމިއްލަ ޕާސްވޯޑް ބަދަލުކުރެވޭނީ ޔޫޒަރަށް އެކަންޏެވެ
+msg_only_you_can_change_your	ތިޔަބޭފުޅާގެ PIN ބަދަލުކުރެވޭނީ ތިޔަބޭފުޅާއަށް އެކަންޏެވެ
+msg_only_they_can_change_their	އެމީހެއްގެ PIN ބަދަލުކުރެވޭނީ އެމީހަކަށް އެކަންޏެވެ
+msg_cannot_deactivate_yourself	އަމިއްލައަށް ޑީއެކްޓިވޭޓެއް ނުކުރެވޭނެ
+msg_table_is_already_in_use	މޭޒު ކުރިން ބޭނުންކުރަމުން
+msg_table_is_not_running	މޭޒު ހިނގަމުނެއް ނުދޭ
+msg_this_table_has_an_open_2	މި މޭޒުގައި ހުޅުވިފައިވާ ބިލެއް އެބައޮތް — ފުރަތަމަ ޕޭމަންޓް ލިޔާށެވެ، ދެން މޭޒު ހުސްވާނެ
+msg_not_allowed_for_kitchen	ބަދިގެއަށް ހުއްދައެއް ނެތް
+msg_ticket_already_finished	ޓިކެޓް ކުރިން ނިމިފައި
+msg_only_a_finished_ticket_can	އަނބުރާ ގެނެވޭނީ ނިމިފައިވާ ޓިކެޓެއް އެކަންޏެވެ
+msg_that_ticket_is_too_old	އެ ޓިކެޓް އަނބުރާ ގެންނަން ވަރަށް ބާވެއްޖެ
+msg_cannot_recall_this_ticket	މި ޓިކެޓް އަނބުރާ ނުގެނެވޭނެ
+msg_scheme_name_required	ސްކީމްގެ ނަން ލާޒިމު
+msg_party_name_required	ފަރާތުގެ ނަން ލާޒިމު
+msg_has_a_debtor_advance_balance	{name} ގެ ދަރަނި/އެޑްވާންސް ބެލެންސެއް އެބައޮތް — ޑިލީޓްކުރުމުގެ ކުރިން ހަމަޖައްސާ ނުވަތަ ރައިޓް އޮފް ކުރާށެވެ
+msg_has_a_creditor_ap_balance	{name} ގެ ކްރެޑިޓަރ (AP) ބެލެންސެއް އެބައޮތް — ޑިލީޓްކުރުމުގެ ކުރިން ދައްކާ ނުވަތަ ރައިޓް އޮފް ކުރާށެވެ
+msg_not_allowed_to_collect_credit	ކްރެޑިޓް ނެގުމުގެ ހުއްދައެއް ނެތް
+msg_use_cash_upi_rail_or	ނަގުދު، UPI/އަވަސް ޕޭމަންޓް ނުވަތަ ކާޑު ބޭނުންކުރާށެވެ
+msg_only_owner_manager_can_write	ކްރެޑިޓް ރައިޓް އޮފް ކުރެވޭނީ «ވެރި ފަރާތް»/«މެނޭޖަރު» އަށް އެކަންޏެވެ
+msg_nothing_to_write_off_balance	ރައިޓް އޮފް ކުރާނެ އެއްޗެއް ނެތް — ބެލެންސް ކުރިން ސާފު
+msg_write_off_needs_a_reason	ރައިޓް އޮފް އަށް ސަބަބެއް ބޭނުންވޭ
+msg_nothing_payable_for_this_party	މި ފަރާތަށް ދައްކަންޖެހޭ އެއްޗެއް ނެތް
+msg_only_owner_manager_can_write_2	ދައްކަންޖެހޭ ފައިސާ ރައިޓް އޮފް ކުރެވޭނީ «ވެރި ފަރާތް»/«މެނޭޖަރު» އަށް އެކަންޏެވެ
+msg_nothing_to_write_off	ރައިޓް އޮފް ކުރާނެ އެއްޗެއް ނެތް
+msg_only_the_owner_can_change_5	ޕިކަރުތަކުގައި ފެންނާނެ ޔުނިޓްތައް ބަދަލުކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_unknown_unit	ނޭނގޭ ޔުނިޓެއް '{code}'
+msg_unit_code_and_name_required	ޔުނިޓް ކޯޑާއި ނަން ލާޒިމު
+msg_is_a_currency_not_a	'{code}' އަކީ ފައިސާގެ ބާވަތެއް، މިނުމުގެ ޔުނިޓެއް ނޫން — ފައިސާ ދުވަހަކުވެސް ބަރުދަނާއި ދިގުމިން ފަދައިން ބަދަލެއް ނުކުރޭ
+msg_need_two_different_unit_codes	ތަފާތު ދެ ޔުނިޓް ކޯޑް ބޭނުންވޭ
+msg_conversion_factor_must_be_0	ކޮންވަރޝަން ފެކްޓަރ > 0 ވާން ޖެހޭ
+msg_unit_does_not_exist_add	ޔުނިޓް '{code}' ނެތް — ފުރަތަމަ ޔުނިޓް އިތުރުކުރާށެވެ
+msg_is_a_standard_unit_its	'{from_code}' އަކީ ސްޓޭންޑަޑް ޔުނިޓެއް — އޭގެ ކޮންވަރޝަންތައް ހަމަޖެހިފައިވާ އަދި އޮޓޮމެޓިކް. އޭގެ ބަދަލުގައި އަނެއް ޔުނިޓް ކަނޑައަޅާށެވެ (މިސާލަކަށް 1 ފޮށި = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) އާ {to_code} ({b}) ނުގުޅުވޭނެ — މިނުމުގެ ތަފާތު ބާވަތްތައް
+msg_that_would_make_a_loop	އެއީ ލޫޕެއް ހެދޭނެ ކަމެއް — '{to_code}' ކުރިންވެސް '{from_code}' އަށް އަނބުރާ ދޭ
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) އިން {to_code} ({to_family}) އަށް ބަދަލެއް ނުކުރެވޭނެ — މިނުމުގެ ތަފާތު ބާވަތްތައް
+msg_converted_quantity_is_too_large	ބަދަލުކުރި އަދަދު ވަރަށް ބޮޑު
+msg_could_not_write_the_backup	{path} އަށް ބެކަޕް ނުލިޔެވުނު: {e}
+msg_could_not_copy_the_backup	{path} އަށް ބެކަޕް ކޮޕީއެއް ނުކުރެވުނު: {e}
+msg_no_backup_at	{path} ގައި ބެކަޕެއް ނެތް
+msg_could_not_restore_the_books	ރީސްޓޯރއެއް ނުކުރެވުނު — ފޮތްތައް ބިޒީ ވެފައި ހުރީ؛ އަލުން މަސައްކަތްކުރާށެވެ
+msg_not_enough_stock_for_on_3	{name} ގެ ސްޓޮކް ފުދޭވަރަކަށް ނެތް: އަތުގައި {on_hand}، އިސްލާހަށް {qty} ބޭނުންވޭ
+msg_is_damaged_pick_another_backup	{file} ގެއްލިފައި ({check}) — އެހެން ބެކަޕެއް ހޮވާށެވެ
+msg_is_another_app_s_backup	{file} އަކީ އެހެން އެޕެއްގެ ބެކަޕެއް، މި ފޮތްތަކުގެ ނޫން
+msg_was_made_by_a_newer	{file} ހަދާފައިވަނީ އާ Khaynjo އަކުން (ސްކީމާ {n})؛ މި ބިލްޑް ހުޅުވަނީ ސްކީމާ {SCHEMA_VERSION} އާ ހަމައަށް
+msg_bad_counter_draft	ކައުންޓަރ ޑްރާފްޓް ރަނގަޅެއް ނޫން: {e}
+msg_no_open_counter_draft_with	އެ id ގައި ހުޅުވިފައިވާ ކައުންޓަރ ޑްރާފްޓެއް ނެތް
+msg_nothing_to_park_add_items	ހިފަހައްޓާނެ އެއްޗެއް ނެތް — ކާޓަށް އައިޓަމް އިތުރުކުރާށެވެ
+msg_that_counter_draft_is_no	އެ ކައުންޓަރ ޑްރާފްޓް މިހާރު ހުޅުވިފައެއް ނެތް
+msg_waitlist_entry_not_found_or	ވެއިޓްލިސްޓް އެންޓްރީ ނުފެނުނު ނުވަތަ ކުރިން އިށީންދުވައިފި
+msg_waitlist_entry_not_found	ވެއިޓްލިސްޓް އެންޓްރީ ނުފެނުނު
+msg_only_unsent_lines_can_change	ބަދިގެ ބަދަލުކުރެވޭނީ ނުފޮނުވާ ލައިންތަކުގެ އެކަންޏެވެ
+msg_no_open_order_on_that	އެ މޭޒުގައި ހުޅުވިފައިވާ އޯޑަރެއް ނެތް
+msg_no_open_bill	ހުޅުވިފައިވާ ބިލެއް ނެތް
+msg_need_at_least_as_many	އެއްވަރަށް ބައިކުރުމަށް މަދުވެގެން މެހެމާނުންގެ އަދަދަށް އައިޓަމް ބޭނުންވޭ
+msg_assign_seat_numbers_on_at	ފުރަތަމަ މަދުވެގެން ދެ އައިޓަމް ގްރޫޕަކަށް ގޮނޑީގެ ނަންބަރު ދޭށެވެ
+msg_no_items_in_that_category	އެ ކެޓަގަރީގައި އައިޓަމެއް ނެތް
+msg_price_cannot_be_negative	އަގު ނެގެޓިވް ވެގެން ނުވާނެ
+msg_give_a_percent_or_a	ޕަސެންޓެއް ނުވަތަ ކަނޑައެޅިފައިވާ އަދަދެއް ދޭށެވެ
+msg_top_up_must_be_positive	ޓޮޕް-އަޕް ޕޮޒިޓިވް ވާން ޖެހޭ
+msg_spend_must_be_positive	ޚަރަދު ޕޮޒިޓިވް ވާން ޖެހޭ
+msg_wallet_has_only	ވޮލެޓްގައި އެކަނި {amount} އެބައޮތް
+msg_voucher_code_required	ވައުޗަރ ކޯޑް ލާޒިމު
+msg_voucher_amount_must_be_positive	ވައުޗަރ އަދަދު ޕޮޒިޓިވް ވާން ޖެހޭ
+msg_voucher_not_found	ވައުޗަރ ނުފެނުނު
+msg_wrong_pin	PIN ރަނގަޅެއް ނޫން
+msg_is_already_clocked_in	{name} ކުރިން ކްލޮކް އިން ކޮށްފައި
+msg_is_not_clocked_in	{name} ކްލޮކް އިން ކޮށްފައެއް ނެތް
+msg_add_at_least_one_line	މަދުވެގެން އެއް ލައިން އިތުރުކުރާށެވެ
+msg_purchase_order_not_found	ޕާޗޭސް އޯޑަރު ނުފެނުނު
+msg_po_already_received_or_cancelled	ޕާޗޭސް އޯޑަރު ކުރިން ލިބިފައި ނުވަތަ ކެންސަލްކޮށްފައި
+msg_unknown_product	ނޭނގޭ ޕްރޮޑަކްޓެއް {pid}
+msg_no_lines_to_transfer	ޓްރާންސްފަރ ކުރާނެ ލައިނެއް ނެތް
+msg_bad_transfer_file	ޓްރާންސްފަރ ފައިލް ރަނގަޅެއް ނޫން: {e}
+msg_bad_aggregator_file	އެގްރިގޭޓަރ ފައިލް ރަނގަޅެއް ނޫން: {e}
+msg_at_most_dishes_at_a	އެއްފަހަރާ ގިނަވެގެން {GUEST_ORDER_MAX_ITEMS} ޑިޝް
+msg_no_owner_on_books	ފޮތްތަކުގައި «ވެރި ފަރާތް» ނެތް
+msg_that_dish_is_not_on	އެ ޑިޝް މެހެމާނުންގެ މެނޫގައި ނެތް — އެއްވެސް އެއްޗެއް އިތުރެއް ނުކުރެވުނު
+msg_type_a_message_first	ފުރަތަމަ މެސެޖެއް ޓައިޕްކުރާށެވެ
+msg_channel_must_be_sms_or	ޗެނަލަކީ sms ނުވަތަ whatsapp ވާން ޖެހޭ
+msg_is_not_a_quantity	"{value}" އަކީ އަދަދެއް ނޫން
+msg_must_be_more_than_0	"{value}" އަކީ 0 އަށްވުރެ ބޮޑު އަދަދަކަށް ވާން ޖެހޭ
+msg_write_as_item_quantity_e	"{part}" ލިޔާނީ އައިޓަމް=އަދަދު ގޮތަށް، މިސާލަކަށް Rice=0.2
+msg_reorder_level_can_t_be	ރީއޯޑަރ ލެވެލް ނެގެޓިވް ވެގެން ނުވާނެ
+msg_missing_kot_id	KOT id ނެތް
+msg_unknown_kot	ނޭނގޭ KOT: {id}
+msg_use_numbers_like_1_to	1 އިން 20 ފަދަ ނަންބަރު ބޭނުންކުރާށެވެ
+msg_add_at_most_200_tables	އެއްފަހަރާ ގިނަވެގެން 200 މޭޒު އިތުރުކުރާށެވެ
+msg_stock_move_missing_id	stock.move ގައި id ނެތް
+msg_stock_ran_out_while_charging	{product_id} ގެ ފައިސާ ނަގަމުންދަނިކޮށް ސްޓޮކް ނިމުނު
+msg_read	ކިޔުން {path}: {e}
+msg_write	ލިޔުން {path}: {e}
+msg_only_the_owner_can_export	ފިހާރަ ޓެމްޕްލޭޓެއްގެ ގޮތުގައި އެކްސްޕޯޓް ކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
+msg_is_not_empty	{path} ހުހަކު ނޫން
+msg_scheme_names_an_item_that	ސްކީމް {scheme} ގައި މިހާރު މެނޫގައި ނެތް އައިޓަމެއްގެ ނަން އެބައޮތް
+msg_no_usable_template_json_in	{path} ގައި ބޭނުންކުރެވޭ template.json އެއް ނެތް: {e}
+msg_tax_rate_must_be_between_2	ޓެކްސް ރޭޓް {name}: ހުންނަން ޖެހޭނީ 0% އާއި 100% އާ ދެމެދުގައެވެ
+msg_recipe_names_not_in_this	{dish}: ރެސިޕީގައި {item} އެބައޮތް — މި ޓެމްޕްލޭޓްގައި ނެތް
+msg_scheme_no_item_named	ސްކީމް {scheme}: {name} ނަމުގައި އައިޓަމެއް ނެތް
+msg_shop_logo	ފިހާރައިގެ ލޯގޯ: {e}
+msg_unknown_staff_role	ނޭނގޭ މުވައްޒަފު ރޯލެއް '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json ގައި ނޭނގޭ kot_slip '{other}'
+msg_write_thumb	ތަމްނޭލް ލިޔުން: {e}
+msg_type_the_amount_first	ފުރަތަމަ އަދަދު ޓައިޕްކުރާށެވެ
+msg_only_one_way_can_be	ހުސްކޮށް ދޫކޮށްލެވޭނީ އެއް ގޮތެއް އެކަންޏެވެ (އެއީ ބާކީ ނަގާ ގޮތް)
+msg_each_way_needs_an_amount	ކޮންމެ ގޮތަކަށް ސުމަށްވުރެ ބޮޑު އަދަދެއް ބޭނުންވޭ
+msg_the_other_ways_already_cover	އެހެން ގޮތްތަކުން އަދަދު ކުރިން ފުރިހަމަވޭ — ހުސް ގޮތް ނައްތާލާށެވެ
+msg_the_ways_add_up_to	ގޮތްތައް ޖަމާކުރީމާ {:.2} ވޭ، {:.2} ނުވޭ
 msg_no_table_named	“{name}” ކިޔާ މޭޒެއް ނެތް
 msg_cancelled_no_slip	{item} ކެންސަލްކުރެވިއްޖެ — «ބަދިގެ» ސްކްރީނުގައި ފެންނާނެ؛ ކޭއޯޓީ އޮޓޯ ޕްރިންޓް އޮފް ކޮށްފައިވާތީ ކެންސަލް ސްލިޕެއް ނުނިކުންނާނެ
 msg_cancelled_slip	{item} ކެންސަލްކުރެވިއްޖެ — ބަދިގެއަށް ކެންސަލް ސްލިޕެއް ލިބޭނެ
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	އޯޑަރު މިހާރު އޮތީ «ބިލް» ގައި
 msg_no_bill_printer	ބިލް ޕްރިންޓް ނުކުރެވުނު — ބިލް ޕްރިންޓަރެއް ނެތް. ސެޓިންގސް → ބިލް އަދި ކޭއޯޓީ ފޯމެޓް → ބިލް → ބިލަށް ޕްރިންޓަރުން
 dc_bills	{n} ބިލް
 dc_one_bill	1 ބިލް
+rp_today_by_close	މިއަދު (ދުވަސް ބަންދުކުރުމާ ހިސާބަށް)
+rp_today_by_midnight	މިއަދު (ރޭގަނޑު 12 އާ ހަމައަށް)
+rp_outstanding_pack	ބާކީ / ޑެބިޓް–ކްރެޑިޓް
+rp_debit_credit	ޑެބިޓް / ކްރެޑިޓް (ފަރާތްތަކުގެ ފޮތް)
+rp_party_aging	ފަރާތްތަކުގެ ބާކީ (މުއްދަތު)
+rp_whom_we_owe	އަހަރެމެން ދައްކަންޖެހޭ ފަރާތްތައް (AP)
+rp_party_net	ފަރާތުގެ ނެޓް ހާލަތު
+rp_balance_sheet_title	{venue} — ބެލެންސް ޝީޓް (އޮޕަރޭޓިންގ)
+rp_assets	އެސެޓްސް
+rp_liabilities	ލަޔަބިލިޓީޒް
+rp_recent_bank	ފަހުގެ ބޭންކް / ކޭޝްބުކް
+rp_period_books	މުއްދަތުގެ ފޮތް {from} → {to}
+rp_dr_row	ޑެބިޓް {party} · {amount}
+rp_cr_row	ކްރެޑިޓް {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} ދުވަސް · ހިނގަމުންދާ
+rp_aging_due	{party} · {amount} · {n} ދުވަސް · ދައްކަންޖެހޭ
+rp_aging_overdue	{party} · {amount} · {n} ދުވަސް · ލަސްވެފައި
+rp_aging_advance	{party} · {amount} · އެޑްވާންސް
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} ދުވަސް · ހިނގަމުންދާ
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} ދުވަސް · ދައްކަންޖެހޭ
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} ދުވަސް · ލަސްވެފައި
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · ނެޓް {net} (އެމީހުން އަހަރެމެންނަށް ދައްކަންޖެހޭ)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · ނެޓް {net} (އަހަރެމެން އެމީހުންނަށް ދައްކަންޖެހޭ)
+rp_net_squared	{party} · AR {ar} · AP {ap} · ނެޓް {net} (ހަމަވެފައި)
+rp_as_of	{date} ގެ ނިޔަލަށް
+rp_no_balances	ބެލެންސެއް ނެތް.
+rp_no_open_balances	ހުޅުވިފައިވާ ބެލެންސެއް ނެތް.
+rp_no_open_payables	ދައްކަންޖެހޭ ހުޅުވިފައިވާ ބާކީއެއް ނެތް.
+rp_no_ar_ap	AR/AP ބެލެންސެއް ނެތް.
+rp_no_bank_posts	އަދި ބޭންކް ޕޯސްޓެއް ނެތް.
+rp_move_till_to_bank	{day} ކޭޝް ޑްރޯ → ބޭންކް {amount}
+rp_move_bank_to_till	{day} ބޭންކް → ކޭޝް ޑްރޯ {amount}
+rp_move_bank_in	{day} ބޭންކަށް {amount}
+rp_move_bank_out	{day} ބޭންކުން {amount}
+rp_bills	ބިލުތައް
+rp_items_sold	ވިކުނު އައިޓަމް
+rp_revenue	އާމްދަނީ
+rp_cogs	ވިއްކި މުދަލުގެ އަގު
+rp_gross	ގްރޯސް (އާމްދަނީ − މުދަލުގެ އަގު)
+rp_net_after_expenses	ނެޓް (ގްރޯސް − ހަރަދުތައް)
+rp_bank_balance_now	މިހާރުގެ ބޭންކް ބެލެންސް
+rp_they_owe_us	އެމީހުން އަހަރެމެންނަށް ދައްކަންޖެހޭ (ޑެބިޓް / AR)
+rp_we_owe_them	އަހަރެމެން އެމީހުންނަށް ދައްކަންޖެހޭ (ކްރެޑިޓް / AP)
+rp_total_debit	ޖުމްލަ ޑެބިޓް (AR)
+rp_total_credit	ޖުމްލަ ކްރެޑިޓް (AP)
+rp_age_0_7	0–7 ދުވަސް
+rp_age_8_30	8–30 ދުވަސް
+rp_age_31	31+ ދުވަސް
+rp_advances_held	ލިބިފައިވާ އެޑްވާންސް
+rp_total_we_owe	ޖުމްލަ ދައްކަންޖެހޭ
+rp_cash_in_hand	އަތުގައިވާ ނަގުދު (ކޭޝް ޑްރޯ)
+rp_debtors	ދަރަނިވެރިން (އެމީހުން އަހަރެމެންނަށް ދައްކަންޖެހޭ)
+rp_total_assets	ޖުމްލަ އެސެޓްސް
+rp_creditors	ދަރަނި ދޭ ފަރާތްތައް (އަހަރެމެން އެމީހުންނަށް ދައްކަންޖެހޭ)
+rp_total_liabilities	ޖުމްލަ ލަޔަބިލިޓީޒް
+rp_net_position	ނެޓް ހާލަތު (އެސެޓްސް − ލަޔަބިލިޓީޒް)

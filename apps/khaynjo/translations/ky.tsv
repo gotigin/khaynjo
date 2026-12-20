@@ -1447,6 +1447,545 @@ msg_table_order_changed	Бул столдун заказы өзгөрдү — т
 msg_cloud_delete_pending	Булуттагы камдык көчүрмө али өчүрүлө элек ({why}). Ал өчүрүлгөнгө чейин булуттагы шайкештирүү өчүк турат; Khaynjo аракетин улантууда.
 msg_cloud_sign_in_ended	Khaynjo булутуна кирүүңүз аяктады, ошондуктан бул дүкөндүн камдык көчүрмөсү сакталбай жатат. Кайра кириңиз: Орнотуулар → Khaynjo аккаунту.
 msg_cloud_changes_held	{n} өзгөрүүнүн камдык көчүрмөсүн сактоо мүмкүн болбоду: Khaynjo булуту аларды четке койду. Алар ушул түзмөктө калат; жаңы өзгөрүүлөрдүн камдык көчүрмөсү адаттагыдай сакталат.
+msg_cloud_no_plan	Бул дүкөндүн жандуу булут планы жок — булутка эч нерсенин камдык көчүрмөсү сакталбайт. Касса мурдагыдай иштейт.
+msg_cloud_plan_ended	Бул дүкөндүн булут планы аяктады — булутка эч нерсенин камдык көчүрмөсү сакталбайт. Касса мурдагыдай иштейт.
+msg_cloud_support_only	Бул дүкөндүн планы колдоо гана — булуттагы камдык көчүрмө ага кирбейт.
+msg_cloud_retrieve_only	Бул дүкөндүн булут планы аяктады. Анын булуттагы көчүрмөсүн дагы эле алууга болот; жаңы өзгөрүүлөрдүн камдык көчүрмөсү сакталбайт.
+msg_cloud_caught_up	Булут менен толук шайкештирилди.
+msg_cloud_sync_in_progress	Шайкештирүү жүрүп жатат…
+msg_cloud_paused_after_wipe	Өчүрүүдөн кийин шайкештирүү токтотулду — «Камдык көчүрмө» бөлүмүндө «Калыбына келтирүү» же «Жаңыдан баштаңыз» тандаңыз.
+msg_cloud_not_backed_up	{n} өзгөрүүнүн камдык көчүрмөсү али сактала элек.
+msg_cloud_waiting_to_apply	Булуттан {n} өзгөрүү колдонулууну күтүүдө.
+msg_cloud_unsent_and_waiting	Жергиликтүү жөнөтүлбөгөнү {unsent}, булуттан колдонулууну күткөнү {n}.
+msg_cloud_sync_sent_received	Булуттагы шайкештирүү: жөнөтүлдү {n} · алынды {total} · {state}
+msg_cloud_plan_live_size	Жандуу булут · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Жандуу булут
+msg_cloud_plan_paid_until	Бул дүкөндүн булут планы: {plan}, {date} чейин төлөнгөн.
+msg_cloud_plan_open_ended	Бул дүкөндүн булут планы: {plan}.
+msg_cloud_plan_in_grace	Бул дүкөндүн булут планы {date} күнү аяктады. Ал дагы кыска убакыт камдык көчүрмө сактайт; аны «Булут дүкөнү» бөлүмүнөн узартыңыз.
+msg_did_not_finish_a_page	«{name}» баракты бүтүргөн жок
+msg_did_not_finish_the_job	«{name}» тапшырманы бүтүргөн жок
+msg_did_not_start_a_page	«{name}» баракты баштаган жок
+msg_did_not_take_the_job	«{name}» тапшырманы кабыл алган жок
+msg_did_not_take_the_page	«{name}» баракты кабыл алган жок
+msg_took_none_of_the_job	«{printer}» тапшырманын эч бөлүгүн кабыл алган жок
+msg_amount_cannot_be_negative	Сумма терс боло албайт
+msg_android_printmanager_refused_the_image	Android PrintManager сүрөт тапшырмасын четке какты
+msg_android_printmanager_refused_the_job	Android PrintManager тапшырманы четке какты
+msg_android_has_no_system_printer	Android'де ашкана чектери үчүн системалык принтер драйверлери жок — Орнотуулар → Принтерлер бөлүмүндө тармак дарегин (host:9100) колдонуңуз
+msg_android_print_service_is_only	Android басып чыгаруу кызматы Android'де гана бар
+msg_app_template_is_not_offered	Колдонмо шаблону азыр сунушталбайт
+msg_area_order_saved	Аймактардын тартиби сакталды
+msg_at_most_custom_bill_lines	Эсепте эң көп {n} өз сап
+msg_at_most_custom_kot_lines	Эң көп {n} өз KOT сабы
+msg_backup_created	Камдык көчүрмө түзүлдү
+msg_bluetooth_address_must_be_six	Bluetooth дареги алты байт болушу керек (алынды: {s}) — bt:AA:BB:CC:DD:EE:FF колдонуңуз
+msg_bluetooth_printing_is_not_supported	Бул системада Bluetooth аркылуу басып чыгаруу колдоого алынбайт
+msg_bluetooth_write_failed_for_pair	{mac} үчүн Bluetooth жазуу ишке ашкан жок — принтерди туташтырыңыз, эгер Android «Жакын жердеги түзмөктөргө» уруксат сураса, уруксат берип, кайра басып чыгарыңыз
+msg_book_selected_add_opening_items	Китеп тандалды — төмөндө баштапкы товарларды / насыяны кошуп, андан кийин «Бүттү — ачык китепчелер»
+msg_booking_not_found	Брондоо табылган жок
+msg_busy	Бош эмес
+msg_cancelled	Жокко чыгарылды
+msg_cannot_change_owner_setup_this	Ээсинин жөндөөлөрүн мындай өзгөртүүгө болбойт
+msg_category_set_to_add_or	Категория {category} болуп коюлду — товарды ошол жерге коюу үчүн кошуңуз же сактаңыз
+msg_checking_whatsapp	WhatsApp текшерилүүдө…
+msg_could_not_read_that_backup	Ал камдык көчүрмөнү окуу мүмкүн болгон жок
+msg_could_not_read_that_photo	Ал сүрөттү окуу мүмкүн болгон жок
+msg_could_not_read_the_category	Категориянын сүрөтүн окуу мүмкүн болгон жок: {e}
+msg_could_not_read_the_file	Файлды окуу мүмкүн болгон жок: {e}
+msg_could_not_read_the_icon	Сүрөтчөнү окуу мүмкүн болгон жок: {e}
+msg_could_not_read_the_photo	Сүрөттү окуу мүмкүн болгон жок: {e}
+msg_could_not_read_the_picture	Сүрөттү окуу мүмкүн болгон жок: {e}
+msg_could_not_remove_they_are	{removed_name} алып салынган жок — ал дагы эле командада
+msg_could_not_start_the_copy	Көчүрүүнү баштоо мүмкүн болгон жок
+msg_count_the_drawer_and_type	Акча кутусун санап, накталай сумманы жазыңыз
+msg_counted_cash_cannot_be_negative	Саналган накталай терс боло албайт
+msg_creating_backup	Камдык көчүрмө түзүлүүдө…
+msg_currency	Валюта: {code}
+msg_customer_has_no_phone_number	Кардардын телефон номери жок
+msg_customer_has_not_consented_to	Кардар WhatsApp билдирүүлөрүнө макулдук берген эмес
+msg_days_must_be_a_number	Күндөр сан болушу керек (1–90)
+msg_decode_image	Сүрөттү декоддоо: {e}
+msg_deleting_cloud_backup	Булуттагы камдык көчүрмө өчүрүлүүдө…
+msg_device_gone	Түзмөк жоголду
+msg_diagnostics_level	Диагностика деңгээли: {level}
+msg_diagnostics_not_ready	Диагностика даяр эмес
+msg_downloaded_shelf_is_empty	Жүктөлгөндөр текчеси бош
+msg_encode_webp	WebP коддоо: {e}
+msg_enter_seconds_as_a_number	Секунддарды сан менен киргизиңиз (3–60)
+msg_factor_must_be_a_number	Коэффициент 0дөн чоң сан болушу керек
+msg_finish_owner_pin_setup_before	Кызматкерлерди кошуудан мурун Ээсинин PIN кодун орнотуп бүтүңүз
+msg_gateway_address_or_token_is	Шлюздун дареги же токени бош
+msg_guest_name_required	Коноктун аты керек
+msg_guests_can_t_be_negative	Коноктордун саны терс боло албайт
+msg_guests_must_be_a_whole	Коноктордун саны бүтүн сан болушу керек
+msg_icon_selected_tap_save_brand	Сүрөтчө тандалды — «Брендди сакта» баскычын басыңыз
+msg_importing_the_menu_template_on	Меню шаблону дүкөндүн түзмөгүнө импорттолууда…
+msg_items_must_be_a_number	Товарлар сан болушу керек (1–100)
+msg_local_wipe_done_cloud_delete	Жергиликтүү тазалоо бүттү; булуттан өчүрүү үчүн кирүү сеансы керек
+msg_login_saved_for	{who} үчүн логин сакталды
+msg_making_backup_copy	Камдык көчүрмө жасалууда…
+msg_menu_photos_ready	Менюнун сүрөттөрү даяр ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json жок
+msg_missing_product	Продукт жок
+msg_name_required	Аты керек
+msg_new_pairing_code_devices_already	Жаңы жуптоо коду {code} — мурун жупташкан түзмөктөр иштей берет
+msg_new_party_form_cleared	Жаңы тарап — форма тазаланды
+msg_no_autostart_folder_on_this	Бул системада автоматтык баштоо папкасы жок
+msg_no_books_open	Ачык китеп жок
+msg_no_branch_matches	«{branch}» менен дал келген филиал жок
+msg_no_home_folder_on_this	Бул системада үй папкасы жок
+msg_no_local_server_tests_use	Жергиликтүү сервер жок (тесттер өз китептерин колдонот)
+msg_no_local_server_yet_choose	Жергиликтүү сервер азырынча жок — «Сервер режими» тандаңыз
+msg_no_menu_item_named	«{name}» деген меню товары жок
+msg_no_store_path_to_save	Принтерлерди сактоо үчүн сактагыч жолу жок
+msg_no_such_uncleared_movement	Мындай тазаланбаган кыймыл жок
+msg_not_a_picker_row	Бул тандоо сабы эмес
+msg_not_a_unit_row	Бул бирдик сабы эмес
+msg_not_allowed	Уруксат жок
+msg_not_allowed_for_your_role	Сиздин ролуңуз үчүн уруксат жок
+msg_not_allowed_to_change_whatsapp	WhatsApp макулдугун өзгөртүүгө уруксат жок
+msg_not_allowed_to_change_whatsapp_2	WhatsApp жөндөөлөрүн өзгөртүүгө уруксат жок
+msg_not_allowed_to_send_whatsapp	WhatsApp аркылуу эсеп жөнөтүүгө уруксат жок
+msg_not_allowed_to_test_whatsapp	WhatsApp'ты сынап көрүүгө уруксат жок
+msg_not_base64	Бул base64 эмес
+msg_nothing_called_in_stock	Кампада «{item}» деген эч нерсе жок
+msg_nothing_to_attach	Тиркей турган эч нерсе жок
+msg_os_document_needs_a_system	OS документине системалык басып чыгаруу кезеги керек — бул түз туташкан түзмөк. ESC/POS тандаңыз же аталышы бар кезекти колдонуңуз.
+msg_only_owner_can_add_branches	Филиалдарды Ээси гана кошо алат
+msg_only_owner_can_change_in	Колдонмодогу брендди Ээси гана өзгөртө алат
+msg_only_owner_can_export_a	Филиалдын күнүн Ээси гана экспорттой алат
+msg_only_owner_can_import_a	Филиалдын күнүн Ээси гана импорттой алат
+msg_only_owner_can_see_the	Жыйынтык жыйнагын Ээси гана көрө алат
+msg_only_owner_can_switch_branch	Филиалды Ээси гана алмаштыра алат
+msg_opening_csv_picker	CSV тандагыч ачылууда…
+msg_opening_cash_cannot_be_negative	Баштапкы накталай терс боло албайт
+msg_opening_cloud_shop	Булуттагы дүкөн ачылууда…
+msg_opening_credit_for	{party} үчүн баштапкы насыя
+msg_opening_file_picker	Файл тандагыч ачылууда…
+msg_opening_icon_picker	Сүрөтчө тандагыч ачылууда…
+msg_opening_image_picker	Сүрөт тандагыч ачылууда…
+msg_opening_logo_picker	Логотип тандагыч ачылууда…
+msg_opening_photo_picker	Фото тандагыч ачылууда…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Адегенде бул кошумча кассаны дүкөндүн түзмөгү менен жупташтырыңыз
+msg_payment_qr_cleared	Төлөм QR коду тазаланды
+msg_photo_selected	Сүрөт тандалды: {file}
+msg_pick_a_category_first	Адегенде категорияны тандаңыз
+msg_pick_a_party_first_parties	Адегенде тарапты тандаңыз («Тараптар» өтмөгү)
+msg_pick_a_public_template	Ачык шаблонду тандаңыз
+msg_pick_a_staff_member_to	Көчүрүү үчүн кызматкерди тандаңыз — Ээсин эмес
+msg_pick_a_template	Шаблонду тандаңыз
+msg_pick_who_to_edit_first	Адегенде кимди түзөтүүнү тандаңыз — андан кийин «Тандалган алып салуу»
+msg_picker_cancelled	Тандоо жокко чыгарылды
+msg_preset	Даяр жөндөө: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Саны бүтүн сан болушу керек
+msg_quantity_must_be_more_than	Саны нөлдөн көп болушу керек
+msg_read_image	Сүрөттү окуу: {e}
+msg_receipt_copied_file_not_saved	Чек көчүрүлдү · файл сакталган жок ({e})
+msg_reorder_level_must_be_a	Кайра буйрутма деңгээли бүтүн сан болушу керек
+msg_restored_from_the_books_before	{backup} көчүрмөсүнөн калыбына келтирилди — андан мурунку китептер {saved} болуп сакталды
+msg_restoring_backup	Камдык көчүрмө калыбына келтирилүүдө…
+msg_restoring_from_cloud	Булуттан калыбына келтирилүүдө…
+msg_roll_up_ready	Жыйынтык жыйнагы даяр
+msg_select_an_entry_first	Адегенде жазууну тандаңыз
+msg_server_database_missing	Сервердин маалымат базасы жок
+msg_server_not_found	Сервер табылган жок
+msg_set_a_upi_id_vpa	Орнотуулар → Эсеп форматы бөлүмүндө UPI ID (VPA) коюңуз
+msg_set_amount_must_be_a	Белгиленген сумма сан болушу керек
+msg_set_up_owner_first_then	Адегенде Ээсин орнотуп, андан кийин «Команда» бөлүмүнө кызматкерлерди кошуңуз
+msg_sign_in_required	Кирүү керек
+msg_sign_in_to_cloud_to	Камдык көчүрмөнү өчүрүү үчүн булутка кириңиз
+msg_sign_in_to_cloud_to_2	Калыбына келтирүү үчүн булутка кириңиз
+msg_stamp_cleared	Мөөр тазаланды
+msg_starting_with_this_computer_is	Бул компьютер менен бирге иштеп баштоо бул жерде жеткиликсиз
+msg_station_not_found	Станция табылган жок
+msg_storage_error	Сактагыч катасы: {e}
+msg_that_booking_is_no_longer	Ал брондоо мындан ары ачык эмес
+msg_this_bill_has_no_customer	Бул эсепте кардар жок — телефону жана макулдугу бар тарапты тандаңыз
+msg_this_install_already_has_a	Бул орнотууда дүкөн сервери мурунтан эле бар — Орнотуулар → Камдык көчүрмө → Камдык көчүрмөнү калыбына келтирүү колдонуңуз.
+msg_type_a_new_pin_a	Жаңы PIN, жаңы сырсөз же экөөнү тең жазыңыз
+msg_type_an_area_name_e	Аймактын аталышын жазыңыз (мисалы, AC)
+msg_type_like_buy_2_thali	Мисалы, мындай жазыңыз: 2 Thali сатып алсаң 1 Chaas бекер
+msg_type_the_branch_name_to	Өтө турган филиалдын аталышын жазыңыз
+msg_type_the_uncleared_from_the	Тизмеден тазаланбаган # жазыңыз
+msg_usb_printer_not_found_plug	USB принтер {vid}:{pid} табылган жок — аны сайыңыз (OTG/host) же host:9100 колдонуңуз
+msg_usb_printer_not_found_plug_2	USB принтер {vid}:{pid} табылган жок — аны сайыңыз же host:9100 колдонуңуз
+msg_usb_printing_is_not_supported	Бул системада USB аркылуу басып чыгаруу колдоого алынбайт
+msg_usb_write_failed_for_usb	usb:{key} үчүн USB жазуу ишке ашкан жок — OTG менен сайып, USB уруксатын бериңиз
+msg_usb_has_no_cups_queue	USB {vid}:{pid} үчүн CUPS кезеги жок — принтерди Системанын жөндөөлөрү → Принтерлер бөлүмүнө кошуңуз же host:9100 колдонуңуз
+msg_unknown_booking_status	Брондоонун белгисиз абалы
+msg_unknown_picker_row	Белгисиз тандоо сабы
+msg_unlock_as_owner_to_change	Брендди өзгөртүү үчүн Ээси катары кулпуну ачыңыз
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud Серверде жөндөлгөн эмес
+msg_whatsapp_key_file_is_damaged	WhatsApp ачкыч файлы бузулган — «Ажыратуу» баскычын басып, кайра туташтырыңыз
+msg_whatsapp_outcome_unknown_after_upload	Жүктөгөндөн кийин WhatsApp жыйынтыгы белгисиз — кайталоодон мурун чыгыш кутусун текшериңиз ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp жыйынтыгы белгисиз — кайталоодон мурун чыгыш кутусун текшериңиз ({m})
+msg_windows_does_not_know_the	Windows «{name}» принтерин тааныбайт
+msg_write_webp	WebP жазуу: {e}
+msg_you_cannot_change_your_own	Өз экрандарыңызды же укуктарыңызды өзгөртө албайсыз — Ээсинен сураңыз
+msg_a_slip_could_not_be	чекти түзүү же жөнөтүү мүмкүн болгон жок (ички ката) — кайра басып чыгарыңыз
+msg_bad_bluetooth_address	туура эмес Bluetooth дареги {mac}
+msg_bad_usb_id	туура эмес USB id
+msg_bad_usb_id_use_usb	туура эмес USB id {raw} — usb:VID:PID колдонуңуз
+msg_cannot_open_bluetooth_socket_is	Bluetooth сокетин ачуу мүмкүн эмес — BlueZ орнотулганбы жана Bluetooth күйүкпү?
+msg_cannot_open_usb_printer_windows	USB принтер {vid}:{pid} ачылбай жатат (Windows error {code})
+msg_cannot_open_for_windows_error	{what} үчүн {port} ачылбай жатат (Windows error {code}) — ал күйүкпү жана жетүүгө болобу?
+msg_cannot_open	{port} ачылбай жатат: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth принтер {mac} жеткиликсиз ({err}) — адегенде аны системанын жөндөөлөрүндө туташтырыңыз
+msg_content_targets_exist_on_android	content:// максаттары Android'де гана бар
+msg_content_write_failed	content:// жазуу ишке ашкан жок
+msg_decrypt_failed_reconnect_whatsapp_credential	шифрди чечүү ишке ашкан жок — WhatsApp маалыматтарын кайра туташтырыңыз
+msg_encrypt_failed	шифрлөө ишке ашкан жок
+msg_full_patch_missing_books	толук патчта китептер жок
+msg_held_job_could_not_be	кармалган {job} тапшырмасы өчүрүлгөн жок (Windows error {code}); окулду: {read}
+msg_last_session_mode_must_be	акыркы сеанстын режими server же client болушу керек
+msg_lp_did_not_start	lp иштеп баштаган жок ({e})
+msg_lpstat_did_not_start	lpstat иштеп баштаган жок ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key жок
+msg_no_bluetooth_com_port_for	{mac} үчүн Bluetooth COM порту жок — принтерди туташтырып, сериялык портту иштетиңиз
+msg_no_bluetooth_serial_device_for	{mac} үчүн Bluetooth сериялык түзмөгү жок — принтерди Системанын жөндөөлөрүндө туташтырыңыз
+msg_no_printing_system_cups_add	басып чыгаруу системасы (CUPS) жок — ашкана принтерин Орнотуулар → Принтерлер бөлүмүнө host:9100 катары кошуңуз
+msg_pick_a_real_printer	чыныгы принтерди тандаңыз
+msg_pick_the_kitchen_printer_by	ашкана принтерин аталышы боюнча тандаңыз же Орнотуулар → Принтерлер бөлүмүндө тармак дарегин (host:9100) колдонуңуз
+msg_print_worker_failed_to_start	басып чыгаруу процесси иштеп баштаган жок ({e})
+msg_print_worker_stopped_restart_the	басып чыгаруу процесси токтоду — колдонмону кайра иштетип, кайра аракет кылыңыз
+msg_printing_is_not_supported_on	бул системада басып чыгаруу колдоого алынбайт
+msg_secret_blob_too_short	жашыруун маалымат өтө кыска
+msg_the_driver_of_did_not	«{name}» драйвери өз жөндөөлөрүн берген жок
+msg_the_driver_of_did_not_2	«{name}» драйвери ачылган жок
+msg_the_driver_of_does_not	«{name}» драйвери кайсы кагазга коюлганын айтпайт
+msg_the_driver_of_does_not_2	{queue} драйвери кайсы кагазга коюлганын айтпайт
+msg_the_driver_of_lists_no	{queue} драйвери эч бир кагаз өлчөмүн көрсөтпөйт
+msg_the_job_could_not_be	тапшырманы кармоо мүмкүн болгон жок (Windows error {code})
+msg_the_job_s_size_could	тапшырманын өлчөмүн окуу мүмкүн болгон жок (Windows error {code})
+msg_the_paper_is_chosen_in	кагаз системанын басып чыгаруу терезесинде тандалат
+msg_the_paper_sizes_of_could	{queue} кагаз өлчөмдөрүн окуу мүмкүн болгон жок ({e})
+msg_the_slip_could_not_be	чекти түзүү мүмкүн болгон жок
+msg_the_spooled_job_could_not	кезектеги тапшырманы окуу мүмкүн болгон жок (Windows error {code}); өлчөмү {size}
+msg_thermal_bytes_need_network_bluetooth	термо байттарга тармак, Bluetooth, USB же аталышы бар кезек керек — Android басып чыгаруусу OS документи үчүн
+msg_this_computer_has_no_default	бул компьютерде демейки принтер жок
+msg_this_computer_has_no_printing	бул компьютерде басып чыгаруу системасы (CUPS) жок — анын ордуна чек ачылды
+msg_ws_closed	ws жабылды
+msg_ws_handshake_closed	ws кол алышуу жабылды
+msg_ws_handshake_too_large	ws кол алышуу өтө чоң
+msg_ws_send_failed	ws жөнөтүү ишке ашкан жок
+msg_ws_silent	ws унчукпай турат
+msg_ws_upgrade_refused	ws жаңыртуу четке кагылды: {why}
+msg_is_not_a_printer_address	{addr} принтердин дареги эмес
+msg_for_kitchen_tickets_prefer_a	{detail} — ашкана чектери үчүн Орнотуулар → Принтерлер бөлүмүндө тармак дарегин (host:9100) колдонгон жакшы
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} үчүн CUPS raw кезеги керек, же host:9100 колдонуңуз
+msg_set_your_price_then_add	{name} — баасын коюп, андан кийин «Товар кошуу»
+msg_did_not_take_the_whole	{what} чекти толугу менен кабыл алган жок
+msg_empty_file	Файл бош
+msg_unknown_guest_list	Белгисиз конок тизмеси '{other}'
+msg_party_not_found	Тарап табылган жок
+msg_unknown_menu_template	Белгисиз меню үлгүсү '{template_id}'
+msg_csv_must_be_utf_8	CSV UTF-8 тексти болушу керек
+msg_unknown_bank_movement	Белгисиз банк кыймылы
+msg_branch_not_found	Филиал табылган жок
+msg_only_owner_or_admin_can	Тарыхты Ээси же Админ гана тазалай алат
+msg_that_item_is_no_longer	Ал товар Товарлар бөлүмүндө жок
+msg_private_code_must_be_digits	Жеке код {PRIVATE_CODE_LEN} сандан турушу керек
+msg_private_code_must_be_digits_2	Жеке код сандардан гана турушу керек
+msg_unsupported_catalogue_index_schema_want	Колдоого алынбаган каталог индексинин схемасы {n} (керек: {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Колдоого алынбаган каталог манифестинин схемасы {n} (керек: {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Каталог манифестинде id жок
+msg_catalogue_manifest_missing_title	Каталог манифестинде аталыш жок
+msg_template_id_required	Үлгүнүн id'си керек
+msg_unsafe_catalogue_path	Коопсуз эмес каталог жолу '{rel}'
+msg_download_state	жүктөө абалы: {e}
+msg_checksum_mismatch	Текшерүү суммасы дал келбейт: {rel}
+msg_unsupported_items_index_schema_want	Колдоого алынбаган товар индексинин схемасы {n} (керек: {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Текче пакеттери ачык гана боло алат
+msg_stub_template	убактылуу үлгү: {e}
+msg_catalogue_manifest_missing_template	Каталог манифестинде үлгү жок
+msg_template_checksum_mismatch	Үлгүнүн текшерүү суммасы дал келбейт
+msg_no_template_json_in	{path} ичинде template.json жок
+msg_currency_scale_overflow	Валюта масштабы ашып кетти
+msg_amount_overflow	Сумма өтө чоң
+msg_money_overflow	Акча эсеби ашып кетти
+msg_bad_modifier_price_for	'{name}' үчүн модификатор баасы туура эмес
+msg_modifier_price_cannot_be_negative	Модификатор баасы терс боло албайт
+msg_option_group_needs_a_name	Опция тобуна ат керек (мис. Size*: Small=199 же Toppings+3: …)
+msg_bad_max_after_in_use	'{raw}' ичинде + белгисинен кийинки максимум туура эмес — Toppings+3: колдонуңуз
+msg_add_on_max_is_at	Кошумчалар эң көп 20 болот
+msg_bad_schedule_price_in	'{part}' ичиндеги убакыт баасы туура эмес
+msg_schedule_price_cannot_be_negative	Убакыт баасы терс боло албайт
+msg_schedule_window_needs_a_time	Убакыт аралыгы керек
+msg_schedule_needs_hh_mm_hh	'{part}' ичинде HH:MM-HH:MM керек
+msg_time_range_needs_hh_mm	Убакыт аралыгы HH:MM-HH:MM болушу керек, келгени: '{s}'
+msg_bad_time_want_hh_mm	Туура эмес убакыт '{s}' (HH:MM керек)
+msg_bad_day	Туура эмес күн '{a}'
+msg_not_a_branch_snapshot	Филиалдын көчүрмөсү эмес: {e}
+msg_not_a_plain_http_s	жөнөкөй http(s) дареги эмес
+msg_a_development_build_talks_only	иштеп чыгуу курамы ушул компьютер же LAN менен гана байланышат, {host} менен эмес
+msg_a_release_build_talks_to	релиз курамы негизги серверге https аркылуу гана байланышат
+msg_a_release_build_never_talks	релиз курамы эч качан жергиликтүү же LAN дареги ({host}) менен байланышпайт
+msg_type_a_range_like_d1	D1-D20 сыяктуу аралык жазыңыз
+msg_quantity_required	Саны керек
+msg_quantity_must_be_a_number	Саны сан болушу керек
+msg_amount_required	Сумма керек
+msg_invalid_amount	Туура эмес сумма
+msg_too_many_decimal_places	Үтүрдөн кийин сандар өтө көп
+msg_invalid_percent	Туура эмес пайыз
+msg_percent_must_be_between_0	Пайыз 0 менен 100дүн ортосунда болушу керек
+msg_this_template_is_for_not	Бул үлгү Khaynjo үчүн эмес, {app} үчүн
+msg_this_template_needs_a_newer	Бул үлгүгө жаңыраак Khaynjo керек — адегенде колдонмону жаңыртыңыз
+msg_windows_did_not_allow_it	Windows уруксат берген жок (админ суроосу четке кагылды)
+msg_the_firewall_rule_was_not	Брандмауэр эрежеси кошулган жок — бул PC'нин админ аккаунтун башкарган кишиден сураңыз
+msg_no_admin_prompt_on_this	Бул компьютерде админ суроосу жок (pkexec: {e}) — брандмауэрде TCP {DEFAULT_PORT} жана UDP {DISCOVERY_PORT} ачыңыз
+msg_the_firewall_still_blocks_tcp	Брандмауэр дагы эле TCP {DEFAULT_PORT} бөгөп турат — брандмауэр жөндөөлөрүндө ачыңыз
+msg_could_not_free_port_for	Бул дүкөн үчүн {DEFAULT_PORT} портун бошотуу мүмкүн болгон жок — колдонмону кайра иштетиңиз
+msg_shop_lan_is_starting_tap	Дүкөн LAN'ы иштеп баштоодо — Кошумча кассалык машиналарга уруксат берүү баскычын кайра басыңыз
+msg_port_is_busy_close_the	{DEFAULT_PORT} порту бош эмес — бул компьютердеги башка дүкөн колдонмосун жаап, Кошумча кассалык машиналарга уруксат берүү баскычын кайра басыңыз ({e})
+msg_every_sent_dish_is_skipped	Жөнөтүлгөн бардык тамак өткөрүлүп жиберилди — кайра басылчу тамактарда Басмада баскычын басыңыз
+msg_missing_kot_id_send_a	KOT id жок — адегенде KOT жөнөтүп, анан кайра басыңыз
+msg_kot_has_no_dishes_to	KOT {kot_no} ичинде басыла турган тамак жок
+msg_not_allowed_to_reprint_kitchen	Ашканага кайра басууга уруксат жок: {name}
+msg_no_cancelled_dishes_on_this	Бул заказда жокко чыгарылган тамак жок
+msg_not_allowed_to_print_kitchen	Ашканага басууга уруксат жок: {name}
+msg_connection_closed_before_the_request	суроо бүтө электе байланыш үзүлдү
+msg_customer_not_found_pick_an	Кардар табылган жок — бар тарапты тандаңыз
+msg_customer_required	Кардар керек
+msg_bad_pay_method	туура эмес төлөм ыкмасы
+msg_table_not_found_2	стол табылган жок
+msg_needs_a_customer	{what} үчүн кардар керек
+msg_multi_tender_sale_must_use	Бир нече ыкма менен төлөнгөн сатуу split төлөм ыкмасын колдонушу керек
+msg_amount_does_not_fit_in	{value} суммасы 64-биттик бүтүн санга батпайт (ашып кетүү)
+msg_expected_a_whole_number_got	Бүтүн сан күтүлгөн, келгени: {value}
+msg_could_not_build_bill_image	эсептин сүрөтүн түзүү мүмкүн болгон жок
+msg_these_books_were_written_by	Бул китептер жаңыраак Khaynjo менен жазылган (схема {from}). Аларды ачуу үчүн ошол версияны орнотуңуз — бул курам схема {SCHEMA_VERSION} жана эскилерин гана ачат. Файлдарыңыз өзгөргөн жок.
+msg_could_not_check_the_books	Китептерди текшерүү мүмкүн болгон жок: {e}
+msg_these_books_are_damaged_restore	Бул китептер бузулган ({check}). Орнотуулар → Камдык көчүрмө бөлүмүнөн камдык көчүрмөнү калыбына келтириңиз (же жакшы .sqlite3 файлын backups папкасына көчүрүңүз). Файл жаңыртылган жок.
+msg_owner_pin_is_already_set	Ээсинин PIN коду мурунтан коюлган
+msg_pin_must_be_4_12	PIN 4–12 сандан турушу керек
+msg_owner_account_missing	Ээсинин аккаунту жок
+msg_no_pin_reset_is_pending	Күтүлгөн PIN баштапкы абалга келтирүү жок
+msg_choose_a_pin_other_than	0000дөн башка PIN тандаңыз
+msg_pairing_code_missing	жупташтыруу коду жок
+msg_server_address_required	Сервердин дареги керек
+msg_server_id_missing	сервер id'си жок
+msg_opening_credit_is_only_during	Баштапкы насыя орнотуу учурунда гана берилет
+msg_only_the_owner_can_seed	Баштапкы насыяны Ээси гана киргизе алат
+msg_opening_balance_must_be_0	Баштапкы калдык > 0 болушу керек
+msg_table_name_required	Столдун аты керек
+msg_a_table_named_already_exists	{name} аттуу стол мурунтан бар
+msg_this_table_has_an_open	Бул столдо ачык заказ бар — адегенде эсептеңиз, жылдырыңыз же бошотуңуз
+msg_product_not_found	Товар табылган жок
+msg_no_printer_for_that_place	Ал жер үчүн принтер жок — дүкөн түзмөгүндө бириктириңиз
+msg_kitchen_no_station_does_not	Ашкана (станциясыз) баспайт
+msg_enter_at_least_one_payment	Жок дегенде бир төлөм суммасын жазыңыз
+msg_do_not_nest_mixed_pay	Аралаш төлөмдүн ичине аралаш төлөм салбаңыз
+msg_use_cash_upi_card_and	Накталай акча, UPI, Карта жана/же Эсепте колдонуңуз
+msg_each_tender_can_appear_only	Ар бир төлөм ыкмасы бир жолу гана болот
+msg_pick_a_customer_for_the	Эсепте бөлүгү үчүн кардар тандаңыз
+msg_payment_parts_must_equal_bill	Төлөм бөлүктөрү ({sum}) эсепке ({charged}) барабар болушу керек
+msg_a_0_bill_needs_one	₹0 эсепке ₹0 болгон бир төлөм ыкмасы керек
+msg_each_payment_amount_must_be	Ар бир төлөм суммасы > 0 болушу керек
+msg_expense_must_be_0	Чыгым > 0 болушу керек
+msg_not_allowed_to_log_expenses	Чыгымдарды жазууга уруксат жок
+msg_say_how_the_expense_was	Чыгым кантип төлөнгөнүн көрсөтүңүз
+msg_payment_parts_must_equal_the	Төлөм бөлүктөрү ({sum}) чыгымга ({amount_paise}) барабар болушу керек
+msg_each_part_must_be_0	Ар бир бөлүк > 0 болуп, накталай, банк, UPI/rail же карта менен төлөнүшү керек
+msg_amount_must_be_0	Сумма > 0 болушу керек
+msg_not_allowed_to_post_bank	Банк кыймылдарын жазууга уруксат жок
+msg_bank_movement_not_found	Банк кыймылы табылган жок
+msg_unknown_language	Белгисиз тил
+msg_unknown_country_code	Белгисиз өлкө коду "{code}"
+msg_tax_rate_name_required	Салык ставкасынын аты керек
+msg_tax_rate_must_be_between	Салык ставкасы 0% менен 100%дын ортосунда болушу керек
+msg_tax_rate_not_found	Салык ставкасы табылган жок
+msg_no_tax_rate_named_type	"{typed}" аттуу салык ставкасы жок — ат же пайыз жазыңыз
+msg_tax_must_be_between_0	Салык % 0 менен 100дүн ортосунда болушу керек
+msg_only_the_owner_can_change	Кошумча кассаларды Ээси гана өзгөртө алат
+msg_only_the_owner_can_change_2	Нөл баалуу сатууларды Ээси гана өзгөртө алат
+msg_period_must_be_1_90	Мезгил 1–90 күн болушу керек
+msg_show_between_1_and_100	1ден 100гө чейин товар көрсөтүңүз
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png же webp колдонуңуз (WebP катары сакталат)
+msg_business_name_required	Бизнестин аты керек
+msg_active_branch_missing	Активдүү филиал жок
+msg_branch_name_required	Филиалдын аты керек
+msg_branch_name_already_used	Филиалдын аты мурунтан колдонулган
+msg_category_not_found	Категория табылган жок
+msg_category_name_required	Категориянын аты керек
+msg_station_name_required	Станциянын аты керек
+msg_a_kitchen_station_named_already	{name} аттуу ашкана станциясы мурунтан бар
+msg_station_required	Станция керек
+msg_stock_change_must_not_be	Кампадагы өзгөрүү нөл болбошу керек
+msg_not_enough_stock_for_on	{item} үчүн запас жетишсиз: колдо {on_hand}
+msg_purchase_needs_at_least_one	Сатып алууга жок дегенде бир товар керек
+msg_on_account_purchase_needs_a	Насыяга сатып алууга жеткирүүчү тарап керек
+msg_supplier_party_not_found	Жеткирүүчү тарап табылган жок
+msg_purchase_quantity_must_be_0	Сатып алуу саны > 0 болушу керек
+msg_unit_cost_cannot_be_negative	Бирдик баасы терс боло албайт
+msg_product_not_found_2	Товар табылган жок: {product_id}
+msg_type_delete_cloud_to_wipe	Булуттагы камдык көчүрмөнү да өчүрүү үчүн DELETE CLOUD териңиз
+msg_snapshot_has_no_branch_id	Көчүрмөдө филиал id'си жок
+msg_that_snapshot_is_from_this	Ал көчүрмө ушул түзмөктүн өз филиалынан
+msg_type_the_variants_e_g	Варианттарды жазыңыз, мис. Half=120, Full=200
+msg_note_text_required	Эскертменин тексти керек
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png же webp колдонуңуз
+msg_use_pdf_or_txt	pdf же txt колдонуңуз
+msg_unknown_attachment_entity	Тиркеменин белгисиз объектиси
+msg_no_file_on_this_attachment	Бул тиркемеде файл жок
+msg_credit_limit_exceeded_outstanding_limit	Насыя лимитинен ашты: карыз {owed} / лимит {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} үчүн запас жетишсиз: колдо {on_hand}, эсепте {qty}
+msg_voucher_balance_changed_clear_redeem	Ваучердин калдыгы өзгөрдү — Төлөмдү тазалоо басып, кайра аракет кылыңыз
+msg_split_parts_must_equal_bill	Бөлүктөр ({sum}) эсепке ({total_paise}) барабар болушу керек
+msg_amend_reason_required	Оңдоонун себеби керек
+msg_only_completed_sales_can_be	Бүткөн сатууларды гана оңдоого болот
+msg_sale_not_found_or_not	Сатуу табылган жок же аны оңдоого болбойт
+msg_not_allowed_to_void	Жокко чыгарууга уруксат жок
+msg_void_reason_required	Жокко чыгаруунун себеби керек
+msg_sale_not_found_or_already	Сатуу табылган жок же мурунтан жокко чыгарылган
+msg_not_allowed_to_undo	Артка кайтарууга уруксат жок
+msg_sale_already_voided	Сатуу мурунтан жокко чыгарылган
+msg_too_late_to_undo_void	Артка кайтарууга кеч — анын ордуна сатууну Күн китеби бөлүмүнөн жокко чыгарыңыз
+msg_only_the_seller_can_undo	Бул сатууну саткан киши гана артка кайтара алат
+msg_not_allowed_to_refund	Кайтарууга уруксат жок
+msg_refund_reason_required	Кайтаруунун себеби керек
+msg_sale_not_found_or_not_2	Сатуу табылган жок же аны кайтарууга болбойт
+msg_only_the_owner_can_forget	Жупташкан түзмөктү Ээси гана унуттура алат
+msg_only_the_owner_can_change_3	Жупташтыруу кодун Ээси гана өзгөртө алат
+msg_the_two_pins_do_not	Эки PIN дал келбейт
+msg_emergency_pin_must_be_4	Шашылыш PIN 4–12 сандан турушу керек
+msg_choose_a_pin_that_is	Эч кимдин кулпу ачуучу PIN'и болбогон PIN тандаңыз (сиздикин кошо)
+msg_choose_a_pin_that_is_2	Эч кимдин кирүү сырсөзү болбогон PIN тандаңыз
+msg_emergency_server_login_needs_a	Шашылыш серверге кирүү үчүн колдонуучу аты же email керек
+msg_the_two_passwords_do_not	Эки сырсөз дал келбейт
+msg_emergency_server_password_must_be	Шашылыш сервердин сырсөзү жок дегенде 6 белгиден турушу керек
+msg_choose_a_password_that_is	Эч кимдин кирүү сырсөзү болбогон сырсөз тандаңыз
+msg_choose_a_password_that_is_2	Эч кимдин кулпу ачуучу PIN'и болбогон сырсөз тандаңыз
+msg_choose_a_username_that_is	Эч бир кызматкердин логини болбогон колдонуучу атын тандаңыз
+msg_choose_a_username_that_is_2	Кадимки булут email'иңизден башка колдонуучу атын тандаңыз
+msg_pick_staff_not_owner_for	Бул кулпу ачуу жолу үчүн Ээси эмес, Кызматкерлер тандаңыз
+msg_owner_admin_or_manager_pin	Муну бекитүү үчүн Ээсинин, Админдин же менеджердин PIN'и керек
+msg_that_pin_is_not_an	Ал PIN Ээсинин, Админдин же менеджердин PIN'и эмес
+msg_could_not_allocate_a_free	Бош колдонуучу атын бөлүү мүмкүн болгон жок
+msg_staff_name_required	Кызматкердин аты керек
+msg_username_required	Колдонуучу аты керек
+msg_username_is_already_used_pick	"{login_id}" колдонуучу аты мурунтан колдонулган — башкасын тандаңыз
+msg_not_allowed_to_manage_team	Команданы башкарууга уруксат жок
+msg_cannot_create_or_assign_owner	Ээсин мындай жол менен түзүүгө же дайындоого болбойт
+msg_cannot_give_a_job_above	Өз кызматыңыздан жогору кызмат бере албайсыз
+msg_cannot_grant_screens_you_do	Өзүңүздө жок экрандарды бере албайсыз
+msg_cannot_grant_rights_you_do	Өзүңүздө жок укуктарды бере албайсыз
+msg_cannot_change_owner_this_way	Ээсин мындай жол менен өзгөртүүгө болбойт
+msg_only_the_owner_can_change_4	Сиздин кызматыңыздан жогору турган кишини Ээси гана өзгөртө алат
+msg_staff_not_found	Кызматкер табылган жок
+msg_cannot_change_owner_permissions_this	Ээсинин уруксаттарын мындай жол менен өзгөртүүгө болбойт
+msg_staff_not_found_or_is	Кызматкер табылган жок же ал Ээси
+msg_cannot_change_owner_login_this	Ээсинин логинин мындай жол менен өзгөртүүгө болбойт
+msg_password_must_be_at_least	Сырсөз жок дегенде 4 белгиден турушу керек
+msg_only_the_user_can_change	Өз сырсөзүн колдонуучу өзү гана өзгөртө алат
+msg_only_you_can_change_your	Өз PIN'иңизди сиз гана өзгөртө аласыз
+msg_only_they_can_change_their	Өз PIN'ин алар гана өзгөртө алат
+msg_cannot_deactivate_yourself	Өзүңүздү өчүрө албайсыз
+msg_table_is_already_in_use	Стол мурунтан колдонулууда
+msg_table_is_not_running	Стол иштеп жаткан жок
+msg_this_table_has_an_open_2	Бул столдо ачык эсеп бар — адегенде төлөмдү жазыңыз, ошондо стол бошойт
+msg_not_allowed_for_kitchen	Ашкана үчүн уруксат жок
+msg_ticket_already_finished	Чек мурунтан бүткөн
+msg_only_a_finished_ticket_can	Бүткөн чекти гана кайтарып алууга болот
+msg_that_ticket_is_too_old	Ал чек кайтарып алуу үчүн өтө эски
+msg_cannot_recall_this_ticket	Бул чекти кайтарып алууга болбойт
+msg_scheme_name_required	Схеманын аты керек
+msg_party_name_required	Тараптын аты керек
+msg_has_a_debtor_advance_balance	{name} тарабында дебитор/аванс калдыгы бар — өчүрүүдөн мурун эсептешиңиз же эсептен чыгарыңыз
+msg_has_a_creditor_ap_balance	{name} тарабында кредитор (AP) калдыгы бар — өчүрүүдөн мурун төлөңүз же эсептен чыгарыңыз
+msg_not_allowed_to_collect_credit	Насыяны жыйноого уруксат жок
+msg_use_cash_upi_rail_or	Накталай акча, UPI/rail же Карта колдонуңуз
+msg_only_owner_manager_can_write	Насыяны Ээси/менеджер гана эсептен чыгара алат
+msg_nothing_to_write_off_balance	Эсептен чыгара турган эч нерсе жок — калдык мурунтан нөл
+msg_write_off_needs_a_reason	Эсептен чыгарууга себеп керек
+msg_nothing_payable_for_this_party	Бул тарапка төлөнө турган эч нерсе жок
+msg_only_owner_manager_can_write_2	Төлөнүүчү карыздарды Ээси/менеджер гана эсептен чыгара алат
+msg_nothing_to_write_off	Эсептен чыгара турган эч нерсе жок
+msg_only_the_owner_can_change_5	Тандагычтарда кайсы бирдиктер көрүнөрүн Ээси гана өзгөртө алат
+msg_unknown_unit	Белгисиз бирдик '{code}'
+msg_unit_code_and_name_required	Бирдиктин коду жана аты керек
+msg_is_a_currency_not_a	'{code}' валюта, өлчөө бирдиги эмес — акча салмак же узундук сыяктуу эч качан которулбайт
+msg_need_two_different_unit_codes	Эки башка бирдик коду керек
+msg_conversion_factor_must_be_0	Которуу коэффициенти > 0 болушу керек
+msg_unit_does_not_exist_add	'{code}' бирдиги жок — адегенде бирдикти кошуңуз
+msg_is_a_standard_unit_its	'{from_code}' стандарттык бирдик — анын которуулары туруктуу жана автоматтык. Анын ордуна башка бирдикти аныктаңыз (мис. 1 bag = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) бирдигин {to_code} ({b}) менен байланыштырууга болбойт — өлчөөнүн түрлөрү башка
+msg_that_would_make_a_loop	Бул тегерек түзөт — '{to_code}' мурунтан эле '{from_code}' бирдигине алып барат
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) бирдигин {to_code} ({to_family}) бирдигине которууга болбойт — өлчөөнүн түрлөрү башка
+msg_converted_quantity_is_too_large	Которулган сан өтө чоң
+msg_could_not_write_the_backup	Камдык көчүрмөнү {path} жолуна жазуу мүмкүн болгон жок: {e}
+msg_could_not_copy_the_backup	Камдык көчүрмөнү {path} жолуна көчүрүү мүмкүн болгон жок: {e}
+msg_no_backup_at	{path} жолунда камдык көчүрмө жок
+msg_could_not_restore_the_books	Калыбына келтирүү мүмкүн болгон жок — китептер бош эмес болчу; кайра аракет кылыңыз
+msg_not_enough_stock_for_on_3	{name} үчүн запас жетишсиз: колдо {on_hand}, оңдоого {qty} керек
+msg_is_damaged_pick_another_backup	{file} бузулган ({check}) — башка камдык көчүрмөнү тандаңыз
+msg_is_another_app_s_backup	{file} башка колдонмонун камдык көчүрмөсү, бул китептердики эмес
+msg_was_made_by_a_newer	{file} жаңыраак Khaynjo менен жасалган (схема {n}); бул курам схема {SCHEMA_VERSION} чейин гана ачат
+msg_bad_counter_draft	Туура эмес касса караламасы: {e}
+msg_no_open_counter_draft_with	Ошол id менен ачык касса караламасы жок
+msg_nothing_to_park_add_items	Калтыра турган эч нерсе жок — себетке товар кошуңуз
+msg_that_counter_draft_is_no	Ал касса караламасы мындан ары ачык эмес
+msg_waitlist_entry_not_found_or	Күтүү тизмесиндеги жазуу табылган жок же мурунтан отургузулган
+msg_waitlist_entry_not_found	Күтүү тизмесиндеги жазуу табылган жок
+msg_only_unsent_lines_can_change	Жөнөтүлө элек саптар гана ашкананы өзгөртө алат
+msg_no_open_order_on_that	Ал столдо ачык заказ жок
+msg_no_open_bill	Ачык эсеп жок
+msg_need_at_least_as_many	Тең бөлүү үчүн товарлар конокторго жок дегенде барабар болушу керек
+msg_assign_seat_numbers_on_at	Адегенде жок дегенде эки топ товарга орун номерлерин коюңуз
+msg_no_items_in_that_category	Ал категорияда товар жок
+msg_price_cannot_be_negative	Баа терс боло албайт
+msg_give_a_percent_or_a	Пайыз же белгилүү сумма жазыңыз
+msg_top_up_must_be_positive	Толуктоо оң сан болушу керек
+msg_spend_must_be_positive	Чыгаша оң сан болушу керек
+msg_wallet_has_only	Капчыкта {amount} гана бар
+msg_voucher_code_required	Ваучердин коду керек
+msg_voucher_amount_must_be_positive	Ваучердин суммасы оң сан болушу керек
+msg_voucher_not_found	Ваучер табылган жок
+msg_wrong_pin	PIN туура эмес
+msg_is_already_clocked_in	{name} жумушка мурунтан белгиленген
+msg_is_not_clocked_in	{name} жумушка белгиленген эмес
+msg_add_at_least_one_line	Жок дегенде бир сап кошуңуз
+msg_purchase_order_not_found	Сатып алуу заказы табылган жок
+msg_po_already_received_or_cancelled	Сатып алуу заказы мурунтан кабыл алынган же жокко чыгарылган
+msg_unknown_product	Белгисиз товар {pid}
+msg_no_lines_to_transfer	Которула турган сап жок
+msg_bad_transfer_file	Туура эмес которуу файлы: {e}
+msg_bad_aggregator_file	Туура эмес агрегатор файлы: {e}
+msg_at_most_dishes_at_a	Бир жолу эң көп {GUEST_ORDER_MAX_ITEMS} тамак
+msg_no_owner_on_books	Китептерде Ээси жок
+msg_that_dish_is_not_on	Ал тамак конок менюсунда жок — эч нерсе кошулган жок
+msg_type_a_message_first	Адегенде билдирүү жазыңыз
+msg_channel_must_be_sms_or	Канал sms же whatsapp болушу керек
+msg_is_not_a_quantity	"{value}" сан эмес
+msg_must_be_more_than_0	"{value}" 0дөн чоң болушу керек
+msg_write_as_item_quantity_e	"{part}" маанисин Товар=саны түрүндө жазыңыз, мис. Rice=0.2
+msg_reorder_level_can_t_be	Кайра буйрутма деңгээли терс боло албайт
+msg_missing_kot_id	KOT id жок
+msg_unknown_kot	Белгисиз KOT: {id}
+msg_use_numbers_like_1_to	1ден 20га чейин сыяктуу сандарды колдонуңуз
+msg_add_at_most_200_tables	Бир жолу эң көп 200 стол кошуңуз
+msg_stock_move_missing_id	stock.move ичинде id жок
+msg_stock_ran_out_while_charging	{product_id} төлөнүп жатканда запас түгөндү
+msg_read	Окуу {path}: {e}
+msg_write	Жазуу {path}: {e}
+msg_only_the_owner_can_export	Дүкөндү үлгү катары Ээси гана экспорттой алат
+msg_is_not_empty	{path} бош эмес
+msg_scheme_names_an_item_that	{scheme} схемасында менюда жок товар аталган
+msg_no_usable_template_json_in	{path} ичинде жарактуу template.json жок: {e}
+msg_tax_rate_must_be_between_2	Салык ставкасы {name}: 0% менен 100%дын ортосунда болушу керек
+msg_recipe_names_not_in_this	{dish}: рецептте {item} аталган — бул үлгүдө жок
+msg_scheme_no_item_named	{scheme} схемасы: {name} аттуу товар жок
+msg_shop_logo	Дүкөн логотиби: {e}
+msg_unknown_staff_role	Белгисиз кызматкер ролу '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json ичинде белгисиз kot_slip '{other}'
+msg_write_thumb	Миниатюраны жазуу: {e}
+msg_type_the_amount_first	Адегенде сумманы жазыңыз
+msg_only_one_way_can_be	Бир гана ыкманы бош калтырууга болот (калганын ал алат)
+msg_each_way_needs_an_amount	Ар бир ыкмага нөлдөн жогору сумма керек
+msg_the_other_ways_already_cover	Башка ыкмалар сумманы мурунтан жабат — бош ыкманы алып салыңыз
+msg_the_ways_add_up_to	Ыкмалардын жыйындысы {:.2}, {:.2} эмес
 msg_no_table_named	«{name}» аттуу стол жок
 msg_cancelled_no_slip	{item} жокко чыгарылды — Ашкана экранында; KOT автоматтык басуу өчүк, ошондуктан жокко чыгаруу чеги жок
 msg_cancelled_slip	{item} жокко чыгарылды — ашканага жокко чыгаруу чеги барат
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	заказ азыр «Эсеп» абалында; ка�
 msg_no_bill_printer	Эсеп басылган жок — эсеп принтери жок. Орнотуулар → Коноктун эсеби жана KOT форматы → Эсеп → Эсеп үчүн принтерлер
 dc_bills	{n} эсеп
 dc_one_bill	1 эсеп
+rp_today_by_close	Бүгүн (күндү жабууга чейин)
+rp_today_by_midnight	Бүгүн (түн ортосуна чейин)
+rp_outstanding_pack	Карыздар / дебет–кредит
+rp_debit_credit	Дебет / кредит (контрагенттер китеби)
+rp_party_aging	Контрагенттердин карызы (мөөнөтү боюнча)
+rp_whom_we_owe	Кимге карызбыз (кредитордук)
+rp_party_net	Контрагенттин таза абалы
+rp_balance_sheet_title	{venue} — баланс (операциялык)
+rp_assets	Активдер
+rp_liabilities	Милдеттенмелер
+rp_recent_bank	Акыркы банк / касса китеби
+rp_period_books	Мезгил китептери {from} → {to}
+rp_dr_row	Дт {party} · {amount}
+rp_cr_row	Кт {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} күн · учурдагы
+rp_aging_due	{party} · {amount} · {n} күн · мөөнөтү келди
+rp_aging_overdue	{party} · {amount} · {n} күн · мөөнөтү өткөн
+rp_aging_advance	{party} · {amount} · аванс
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} күн · учурдагы
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} күн · мөөнөтү келди
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} күн · мөөнөтү өткөн
+rp_net_they_owe	{party} · Дебитордук {ar} · Кредитордук {ap} · таза {net} (бизге карыз)
+rp_net_we_owe	{party} · Дебитордук {ar} · Кредитордук {ap} · таза {net} (биз карызбыз)
+rp_net_squared	{party} · Дебитордук {ar} · Кредитордук {ap} · таза {net} (теңделген)
+rp_as_of	{date} абалы боюнча
+rp_no_balances	Калдык жок.
+rp_no_open_balances	Ачык калдык жок.
+rp_no_open_payables	Ачык кредитордук карыз жок.
+rp_no_ar_ap	Дебитордук/кредитордук калдык жок.
+rp_no_bank_posts	Банк жазуулары азырынча жок.
+rp_move_till_to_bank	{day} Касса → банк {amount}
+rp_move_bank_to_till	{day} Банк → касса {amount}
+rp_move_bank_in	{day} Банкка кириш {amount}
+rp_move_bank_out	{day} Банктан чыгыш {amount}
+rp_bills	Чектер
+rp_items_sold	Сатылган товарлар
+rp_revenue	Киреше
+rp_cogs	Өздүк нарк
+rp_gross	Жалпы пайда (киреше − өздүк нарк)
+rp_net_after_expenses	Таза (жалпы − чыгымдар)
+rp_bank_balance_now	Азыркы банк калдыгы
+rp_they_owe_us	Бизге карыз (дебет / дебитордук)
+rp_we_owe_them	Биз карызбыз (кредит / кредитордук)
+rp_total_debit	Жалпы дебет (дебитордук)
+rp_total_credit	Жалпы кредит (кредитордук)
+rp_age_0_7	0–7 күн
+rp_age_8_30	8–30 күн
+rp_age_31	31+ күн
+rp_advances_held	Алынган аванстар
+rp_total_we_owe	Жалпы карызыбыз
+rp_cash_in_hand	Колдогу накталай (касса)
+rp_debtors	Дебиторлор (бизге карыз)
+rp_total_assets	Жалпы активдер
+rp_creditors	Кредиторлор (биз карызбыз)
+rp_total_liabilities	Жалпы милдеттенмелер
+rp_net_position	Таза абал (активдер − милдеттенмелер)

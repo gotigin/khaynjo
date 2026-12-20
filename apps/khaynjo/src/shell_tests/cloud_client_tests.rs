@@ -255,8 +255,13 @@ mod cloud_client_tests {
         assert_eq!(shown, format!("10:42 · {hindi}"));
         assert_ne!(hindi, held, "no Hindi row for msg_cloud_changes_held");
         assert_eq!(shown_cloud_sync_line("en", &line), line);
+        // The round's own state lines read in Hindi too (W6).
+        assert_eq!(
+            shown_cloud_sync_line("hi", "10:42 · Sync in progress…"),
+            format!("10:42 · {}", locale::t("hi", "msg_cloud_sync_in_progress"))
+        );
         // A line with no key of its own stays as written.
-        assert_eq!(shown_cloud_sync_line("hi", "10:42 · Sync in progress…"), "10:42 · Sync in progress…");
+        assert_eq!(shown_cloud_sync_line("hi", "10:42 · gateway 502 xyz"), "10:42 · gateway 502 xyz");
         assert_eq!(shown_cloud_sync_line("hi", "no time"), "no time");
     }
 }

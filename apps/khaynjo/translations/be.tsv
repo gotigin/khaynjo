@@ -1447,6 +1447,545 @@ msg_table_order_changed	Заказ гэтага стала змяніўся — 
 msg_cloud_delete_pending	Рэзервовая копія ў воблаку яшчэ не выдалена ({why}). Сінхранізацыя ў воблаку выключана, пакуль яе не выдаляць; Khaynjo працягвае спрабаваць.
 msg_cloud_sign_in_ended	Ваш уваход у воблака Khaynjo скончыўся, таму гэтая крама не робіць рэзервовых копій. Увайдзіце зноў: Налады → Уліковы запіс Khaynjo.
 msg_cloud_changes_held	Не ўдалося зрабіць рэзервовую копію змен: {n}. Воблака Khaynjo адклала іх убок. Яны застаюцца на гэтай прыладзе; рэзервовае капіраванне новых змен ідзе як звычайна.
+msg_cloud_no_plan	У гэтай крамы няма дзейнага воблачнага плана — нічога не капіруецца ў воблака. Каса працуе як раней.
+msg_cloud_plan_ended	Воблачны план гэтай крамы скончыўся — нічога не капіруецца ў воблака. Каса працуе як раней.
+msg_cloud_support_only	План гэтай крамы — толькі падтрымка; рэзервовае капіраванне ў воблака ў яго не ўваходзіць.
+msg_cloud_retrieve_only	Воблачны план гэтай крамы скончыўся. Яе копію ў воблаку яшчэ можна атрымаць; рэзервовыя копіі новых змен не робяцца.
+msg_cloud_caught_up	Сінхранізавана з воблакам.
+msg_cloud_sync_in_progress	Ідзе сінхранізацыя…
+msg_cloud_paused_after_wipe	Сінхранізацыя прыпынена пасля ачысткі — выберыце «Аднавіць» або «Пачніце спачатку» у раздзеле «Рэзервовае капіраванне».
+msg_cloud_not_backed_up	Змены без рэзервовай копіі: {n}.
+msg_cloud_waiting_to_apply	Воблачныя змены, якія чакаюць ужывання: {n}.
+msg_cloud_unsent_and_waiting	Неадпраўленыя лакальна: {unsent}; чакаюць ужывання з воблака: {n}.
+msg_cloud_sync_sent_received	Сінхранізацыя з воблакам: адпраўлена {n} · атрымана {total} · {state}
+msg_cloud_plan_live_size	Жывое воблака · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Жывое воблака
+msg_cloud_plan_paid_until	Воблачны план гэтай крамы: {plan}, аплачаны да {date}.
+msg_cloud_plan_open_ended	Воблачны план гэтай крамы: {plan}.
+msg_cloud_plan_in_grace	Воблачны план гэтай крамы скончыўся {date}. Ён яшчэ нядоўга робіць рэзервовыя копіі; падоўжыце яго ў раздзеле «Воблачная крама».
+msg_did_not_finish_a_page	«{name}» не завяршыў старонку
+msg_did_not_finish_the_job	«{name}» не завяршыў заданне
+msg_did_not_start_a_page	«{name}» не пачаў старонку
+msg_did_not_take_the_job	«{name}» не прыняў заданне
+msg_did_not_take_the_page	«{name}» не прыняў старонку
+msg_took_none_of_the_job	«{printer}» не прыняў ніводнай часткі задання
+msg_amount_cannot_be_negative	Сума не можа быць адмоўнай
+msg_android_printmanager_refused_the_image	Android PrintManager адхіліў заданне з выявай
+msg_android_printmanager_refused_the_job	Android PrintManager адхіліў заданне
+msg_android_has_no_system_printer	У Android няма сістэмных драйвераў прынтараў для кухонных чэкаў — выкарыстайце сеткавы адрас (host:9100) у Налады → Прынтары
+msg_android_print_service_is_only	Служба друку Android ёсць толькі на Android
+msg_app_template_is_not_offered	Шаблон праграмы зараз недаступны
+msg_area_order_saved	Парадак зон захаваны
+msg_at_most_custom_bill_lines	Не больш за {n} уласных радкоў рахунку
+msg_at_most_custom_kot_lines	Не больш за {n} уласных радкоў KOT
+msg_backup_created	Рэзервовая копія створана
+msg_bluetooth_address_must_be_six	Адрас Bluetooth павінен мець шэсць байтаў (атрымана {s}) — выкарыстайце bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Друк праз Bluetooth у гэтай сістэме не падтрымліваецца
+msg_bluetooth_write_failed_for_pair	Не ўдалося запісаць праз Bluetooth на {mac} — спалучыце прынтар, а калі Android папросіць дазволіць «Прылады паблізу», дазвольце і надрукуйце зноў
+msg_book_selected_add_opening_items	Кнігу выбрана — дадайце пачатковыя пазіцыі / крэдыт ніжэй, потым «Гатова — адкрыйце кнігі»
+msg_booking_not_found	Браніраванне не знойдзена
+msg_busy	Занята
+msg_cancelled	Скасавана
+msg_cannot_change_owner_setup_this	Налады Уладальніка так змяніць нельга
+msg_category_set_to_add_or	Катэгорыя: {category} — дадайце або захавайце пазіцыю, каб яна трапіла туды
+msg_checking_whatsapp	Праверка WhatsApp…
+msg_could_not_read_that_backup	Не ўдалося прачытаць гэтую рэзервовую копію
+msg_could_not_read_that_photo	Не ўдалося прачытаць гэта фота
+msg_could_not_read_the_category	Не ўдалося прачытаць фота катэгорыі: {e}
+msg_could_not_read_the_file	Не ўдалося прачытаць файл: {e}
+msg_could_not_read_the_icon	Не ўдалося прачытаць значок: {e}
+msg_could_not_read_the_photo	Не ўдалося прачытаць фота: {e}
+msg_could_not_read_the_picture	Не ўдалося прачытаць выяву: {e}
+msg_could_not_remove_they_are	Не ўдалося выдаліць {removed_name} — гэты чалавек яшчэ ў камандзе
+msg_could_not_start_the_copy	Не ўдалося пачаць капіраванне
+msg_count_the_drawer_and_type	Пералічыце касавую скрыню і ўвядзіце суму наяўных
+msg_counted_cash_cannot_be_negative	Пералічаныя наяўныя не могуць быць адмоўнымі
+msg_creating_backup	Стварэнне рэзервовай копіі…
+msg_currency	Валюта: {code}
+msg_customer_has_no_phone_number	У кліента няма нумара тэлефона
+msg_customer_has_not_consented_to	Кліент не даў згоды на паведамленні WhatsApp
+msg_days_must_be_a_number	Колькасць дзён павінна быць лікам (1–90)
+msg_decode_image	Дэкадаванне выявы: {e}
+msg_deleting_cloud_backup	Выдаленне воблачнай рэзервовай копіі…
+msg_device_gone	Прылада знікла
+msg_diagnostics_level	Узровень дыягностыкі: {level}
+msg_diagnostics_not_ready	Дыягностыка не гатовая
+msg_downloaded_shelf_is_empty	Паліца спампаванага пустая
+msg_encode_webp	Кадаванне WebP: {e}
+msg_enter_seconds_as_a_number	Увядзіце секунды лікам (3–60)
+msg_factor_must_be_a_number	Каэфіцыент павінен быць лікам > 0
+msg_finish_owner_pin_setup_before	Завяршыце наладу PIN Уладальніка, перш чым дадаваць персанал
+msg_gateway_address_or_token_is	Адрас шлюза або токен пусты
+msg_guest_name_required	Патрэбна імя госця
+msg_guests_can_t_be_negative	Колькасць гасцей не можа быць адмоўнай
+msg_guests_must_be_a_whole	Колькасць гасцей павінна быць цэлым лікам
+msg_icon_selected_tap_save_brand	Значок выбраны — націсніце «Захаваць брэнд»
+msg_importing_the_menu_template_on	Імпарт шаблону меню на прыладу крамы…
+msg_items_must_be_a_number	Колькасць пазіцый павінна быць лікам (1–100)
+msg_local_wipe_done_cloud_delete	Лакальная ачыстка выканана; для выдалення з воблака патрэбны ўваход
+msg_login_saved_for	Логін захаваны для {who}
+msg_making_backup_copy	Стварэнне рэзервовай копіі…
+msg_menu_photos_ready	Фота меню гатовыя ({n})
+msg_missing_backups_import_branch_snapshot	Не хапае backups/import_branch_snapshot.json
+msg_missing_product	Не хапае тавару
+msg_name_required	Патрэбна імя
+msg_new_pairing_code_devices_already	Новы код спалучэння {code} — ужо спалучаныя прылады працуюць далей
+msg_new_party_form_cleared	Новы бок — форма ачышчана
+msg_no_autostart_folder_on_this	У гэтай сістэме няма папкі аўтазапуску
+msg_no_books_open	Ніякія кнігі не адкрытыя
+msg_no_branch_matches	Няма філіяла, які адпавядае «{branch}»
+msg_no_home_folder_on_this	У гэтай сістэме няма хатняй папкі
+msg_no_local_server_tests_use	Няма лакальнага сервера (тэсты выкарыстоўваюць уласныя кнігі)
+msg_no_local_server_yet_choose	Лакальнага сервера яшчэ няма — выберыце «Рэжым сервера»
+msg_no_menu_item_named	У меню няма пазіцыі з назвай «{name}»
+msg_no_store_path_to_save	Няма шляху сховішча для захавання прынтараў
+msg_no_such_uncleared_movement	Такога неправедзенага руху няма
+msg_not_a_picker_row	Гэта не радок выбару
+msg_not_a_unit_row	Гэта не радок адзінкі
+msg_not_allowed	Не дазволена
+msg_not_allowed_for_your_role	Не дазволена для вашай ролі
+msg_not_allowed_to_change_whatsapp	Вам не дазволена змяняць згоду на WhatsApp
+msg_not_allowed_to_change_whatsapp_2	Вам не дазволена змяняць налады WhatsApp
+msg_not_allowed_to_send_whatsapp	Вам не дазволена адпраўляць рахункі праз WhatsApp
+msg_not_allowed_to_test_whatsapp	Вам не дазволена правяраць WhatsApp
+msg_not_base64	Не base64
+msg_nothing_called_in_stock	На складзе няма нічога з назвай «{item}»
+msg_nothing_to_attach	Няма чаго прымацаваць
+msg_os_document_needs_a_system	Дакумент АС патрабуе сістэмнай чаргі друку — гэта прамая прылада. Выберыце ESC/POS або выкарыстайце названую чаргу.
+msg_only_owner_can_add_branches	Толькі Уладальнік можа дадаваць філіялы
+msg_only_owner_can_change_in	Толькі Уладальнік можа змяняць брэнд у праграме
+msg_only_owner_can_export_a	Толькі Уладальнік можа экспартаваць дзень філіяла
+msg_only_owner_can_import_a	Толькі Уладальнік можа імпартаваць дзень філіяла
+msg_only_owner_can_see_the	Толькі Уладальнік можа бачыць зводку
+msg_only_owner_can_switch_branch	Толькі Уладальнік можа пераключаць філіял
+msg_opening_csv_picker	Адкрыццё выбару CSV…
+msg_opening_cash_cannot_be_negative	Пачатковыя наяўныя не могуць быць адмоўнымі
+msg_opening_cloud_shop	Адкрыццё воблачнай крамы…
+msg_opening_credit_for	Пачатковы крэдыт для {party}
+msg_opening_file_picker	Адкрыццё выбару файла…
+msg_opening_icon_picker	Адкрыццё выбару значка…
+msg_opening_image_picker	Адкрыццё выбару выявы…
+msg_opening_logo_picker	Адкрыццё выбару лагатыпа…
+msg_opening_photo_picker	Адкрыццё выбару фота…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Спачатку спалучыце гэтую дадатковую касу з прыладай крамы
+msg_payment_qr_cleared	QR для аплаты ачышчаны
+msg_photo_selected	Фота выбрана: {file}
+msg_pick_a_category_first	Спачатку выберыце катэгорыю
+msg_pick_a_party_first_parties	Спачатку выберыце бок (укладка «Бакі»)
+msg_pick_a_public_template	Выберыце публічны шаблон
+msg_pick_a_staff_member_to	Выберыце супрацоўніка для капіравання — не Уладальніка
+msg_pick_a_template	Выберыце шаблон
+msg_pick_who_to_edit_first	Спачатку выберыце, каго рэдагаваць — потым «Выдаліць выбранае»
+msg_picker_cancelled	Выбар скасаваны
+msg_preset	Набор: {label}
+msg_qr	QR-код: {e}
+msg_quantity_must_be_a_whole	Колькасць павінна быць цэлым лікам
+msg_quantity_must_be_more_than	Колькасць павінна быць больш за нуль
+msg_read_image	Чытанне выявы: {e}
+msg_receipt_copied_file_not_saved	Чэк скапіяваны · файл не захаваны ({e})
+msg_reorder_level_must_be_a	Узровень дазамаўлення павінен быць цэлым лікам
+msg_restored_from_the_books_before	Адноўлена з {backup} — кнігі да гэтага захаваны як {saved}
+msg_restoring_backup	Аднаўленне рэзервовай копіі…
+msg_restoring_from_cloud	Аднаўленне з воблака…
+msg_roll_up_ready	Зводка гатовая
+msg_select_an_entry_first	Спачатку выберыце запіс
+msg_server_database_missing	Не хапае базы даных сервера
+msg_server_not_found	Сервер не знойдзены
+msg_set_a_upi_id_vpa	Укажыце UPI ID (VPA) у Налады → Фармат рахунку
+msg_set_amount_must_be_a	Зададзеная сума павінна быць лікам
+msg_set_up_owner_first_then	Спачатку наладзьце Уладальніка, потым дадайце персанал у «Каманда»
+msg_sign_in_required	Патрэбны ўваход
+msg_sign_in_to_cloud_to	Увайдзіце ў воблака, каб выдаліць рэзервовую копію
+msg_sign_in_to_cloud_to_2	Увайдзіце ў воблака, каб аднавіць
+msg_stamp_cleared	Пячатка ачышчана
+msg_starting_with_this_computer_is	Запуск разам з гэтым камп'ютарам тут недаступны
+msg_station_not_found	Станцыя не знойдзена
+msg_storage_error	Памылка сховішча: {e}
+msg_that_booking_is_no_longer	Гэтае браніраванне ўжо не адкрытае
+msg_this_bill_has_no_customer	У гэтага рахунку няма кліента — выберыце бок з тэлефонам і згодай
+msg_this_install_already_has_a	Гэтая ўсталёўка ўжо мае сервер крамы — выкарыстайце Налады → Рэзервовае капіраванне → Аднавіць рэзервовую копію.
+msg_type_a_new_pin_a	Увядзіце новы PIN, новы пароль або абодва
+msg_type_an_area_name_e	Увядзіце назву зоны (напр. AC)
+msg_type_like_buy_2_thali	Пішыце так: Купі 2 Thali атрымай 1 Chaas
+msg_type_the_branch_name_to	Увядзіце назву філіяла, на які пераключыцца
+msg_type_the_uncleared_from_the	Увядзіце # неправедзенага са спіса
+msg_usb_printer_not_found_plug	USB-прынтар {vid}:{pid} не знойдзены — падключыце яго (OTG/host) або выкарыстайце host:9100
+msg_usb_printer_not_found_plug_2	USB-прынтар {vid}:{pid} не знойдзены — падключыце яго або выкарыстайце host:9100
+msg_usb_printing_is_not_supported	Друк праз USB у гэтай сістэме не падтрымліваецца
+msg_usb_write_failed_for_usb	Не ўдалося запісаць праз USB на usb:{key} — падключыце праз OTG і дайце дазвол USB
+msg_usb_has_no_cups_queue	USB {vid}:{pid} не мае чаргі CUPS — дадайце прынтар у Сістэмныя налады → Прынтары або выкарыстайце host:9100
+msg_unknown_booking_status	Невядомы стан браніравання
+msg_unknown_picker_row	Невядомы радок выбару
+msg_unlock_as_owner_to_change	Разблакуйце як Уладальнік, каб змяніць брэнд
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud не наладжаны на Серверы
+msg_whatsapp_key_file_is_damaged	Файл ключа WhatsApp пашкоджаны — «Адключыць» і падключыце зноў
+msg_whatsapp_outcome_unknown_after_upload	Вынік WhatsApp невядомы пасля загрузкі — праверце выходныя перад паўторам ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Вынік WhatsApp невядомы — праверце выходныя перад паўторам ({m})
+msg_windows_does_not_know_the	Windows не ведае прынтара «{name}»
+msg_write_webp	Запіс WebP: {e}
+msg_you_cannot_change_your_own	Вы не можаце змяняць уласныя экраны ці правы — звярніцеся да Уладальніка
+msg_a_slip_could_not_be	чэк не ўдалося сфармаваць ці адправіць (унутраная памылка) — надрукуйце яго зноў
+msg_bad_bluetooth_address	няправільны адрас Bluetooth {mac}
+msg_bad_usb_id	няправільны USB id
+msg_bad_usb_id_use_usb	няправільны USB id {raw} — выкарыстайце usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	не ўдаецца адкрыць сокет Bluetooth — ці ўсталяваны BlueZ і ці ўключаны Bluetooth?
+msg_cannot_open_usb_printer_windows	не ўдаецца адкрыць USB-прынтар {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	не ўдаецца адкрыць {port} для {what} (Windows error {code}) — ці ўключаны ён і ці ў зоне дасяжнасці?
+msg_cannot_open	не ўдаецца адкрыць {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth-прынтар {mac} недаступны ({err}) — спачатку спалучыце яго ў сістэмных наладах
+msg_content_targets_exist_on_android	мэты content:// ёсць толькі на Android
+msg_content_write_failed	не ўдалося запісаць content://
+msg_decrypt_failed_reconnect_whatsapp_credential	не ўдалося расшыфраваць — падключыце ўліковыя даныя WhatsApp зноў
+msg_encrypt_failed	не ўдалося зашыфраваць
+msg_full_patch_missing_books	у поўным абнаўленні не хапае кніг
+msg_held_job_could_not_be	затрыманае заданне {job} не ўдалося выдаліць (Windows error {code}); прачытана: {read}
+msg_last_session_mode_must_be	рэжым апошняга сеанса павінен быць server або client
+msg_lp_did_not_start	lp не запусціўся ({e})
+msg_lpstat_did_not_start	lpstat не запусціўся ({e})
+msg_missing_sec_websocket_key	не хапае Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	няма COM-порта Bluetooth для {mac} — спалучыце прынтар і ўключыце паслядоўны порт
+msg_no_bluetooth_serial_device_for	няма паслядоўнай прылады Bluetooth для {mac} — спалучыце прынтар у Сістэмныя налады
+msg_no_printing_system_cups_add	няма сістэмы друку (CUPS) — дадайце кухонны прынтар як host:9100 у Налады → Прынтары
+msg_pick_a_real_printer	выберыце сапраўдны прынтар
+msg_pick_the_kitchen_printer_by	выберыце кухонны прынтар па назве або выкарыстайце сеткавы адрас (host:9100) у Налады → Прынтары
+msg_print_worker_failed_to_start	працэс друку не запусціўся ({e})
+msg_print_worker_stopped_restart_the	працэс друку спыніўся — перазапусціце праграму і паспрабуйце зноў
+msg_printing_is_not_supported_on	друк у гэтай сістэме не падтрымліваецца
+msg_secret_blob_too_short	сакрэтны блок занадта кароткі
+msg_the_driver_of_did_not	драйвер «{name}» не перадаў сваіх налад
+msg_the_driver_of_did_not_2	драйвер «{name}» не адкрыўся
+msg_the_driver_of_does_not	драйвер «{name}» не паведамляе, якая папера ў ім выбрана
+msg_the_driver_of_does_not_2	драйвер {queue} не паведамляе, якая папера ў ім выбрана
+msg_the_driver_of_lists_no	драйвер {queue} не мае ніводнага памеру паперы
+msg_the_job_could_not_be	заданне не ўдалося затрымаць (Windows error {code})
+msg_the_job_s_size_could	не ўдалося прачытаць памер задання (Windows error {code})
+msg_the_paper_is_chosen_in	папера выбіраецца ў сістэмным акне друку
+msg_the_paper_sizes_of_could	не ўдалося прачытаць памеры паперы {queue} ({e})
+msg_the_slip_could_not_be	чэк не ўдалося сфармаваць
+msg_the_spooled_job_could_not	заданне ў чарзе не ўдалося прачытаць (Windows error {code}); памер {size}
+msg_thermal_bytes_need_network_bluetooth	байтам для тэрмадруку патрэбна сетка, Bluetooth, USB або названая чарга — друк Android прызначаны для дакумента АС
+msg_this_computer_has_no_default	на гэтым камп'ютары няма прынтара па змаўчанні
+msg_this_computer_has_no_printing	на гэтым камп'ютары няма сістэмы друку (CUPS) — замест гэтага чэк адкрыты
+msg_ws_closed	ws закрыта
+msg_ws_handshake_closed	поціск рук ws закрыты
+msg_ws_handshake_too_large	поціск рук ws занадта вялікі
+msg_ws_send_failed	не ўдалося адправіць праз ws
+msg_ws_silent	ws маўчыць
+msg_ws_upgrade_refused	абнаўленне ws адхілена: {why}
+msg_is_not_a_printer_address	{addr} не з'яўляецца адрасам прынтара
+msg_for_kitchen_tickets_prefer_a	{detail} — для кухонных чэкаў лепш сеткавы адрас (host:9100) у Налады → Прынтары
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} патрабуе raw-чаргі CUPS, або выкарыстайце host:9100
+msg_set_your_price_then_add	{name} — задайце сваю цану, потым «Дадаць пазіцыю»
+msg_did_not_take_the_whole	{what} не прыняў увесь чэк
+msg_empty_file	Пусты файл
+msg_unknown_guest_list	Невядомы спіс гасцей '{other}'
+msg_party_not_found	Контрагента не знойдзена
+msg_unknown_menu_template	Невядомы шаблон меню '{template_id}'
+msg_csv_must_be_utf_8	CSV мусіць быць тэкстам у UTF-8
+msg_unknown_bank_movement	Невядомы банкаўскі рух
+msg_branch_not_found	Філіял не знойдзены
+msg_only_owner_or_admin_can	Ачысціць гісторыю можа толькі Уладальнік або Адмін
+msg_that_item_is_no_longer	Гэтага прадмета ўжо няма ў «Прадметы»
+msg_private_code_must_be_digits	Прыватны код мусіць мець {PRIVATE_CODE_LEN} лічбаў
+msg_private_code_must_be_digits_2	Прыватны код мусіць складацца толькі з лічбаў
+msg_unsupported_catalogue_index_schema_want	Непадтрымліваемая схема індэкса каталога {n} (патрэбна {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Непадтрымліваемая схема маніфеста каталога {n} (патрэбна {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	У маніфесце каталога няма id
+msg_catalogue_manifest_missing_title	У маніфесце каталога няма назвы
+msg_template_id_required	Патрэбны id шаблона
+msg_unsafe_catalogue_path	Небяспечны шлях каталога '{rel}'
+msg_download_state	стан загрузкі: {e}
+msg_checksum_mismatch	Кантрольная сума не супадае: {rel}
+msg_unsupported_items_index_schema_want	Непадтрымліваемая схема індэкса прадметаў {n} (патрэбна {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Пакеты з паліцы бываюць толькі публічныя
+msg_stub_template	шаблон-загатоўка: {e}
+msg_catalogue_manifest_missing_template	У маніфесце каталога няма шаблона
+msg_template_checksum_mismatch	Кантрольная сума шаблона не супадае
+msg_no_template_json_in	Няма template.json у {path}
+msg_currency_scale_overflow	Перапаўненне маштабу валюты
+msg_amount_overflow	Перапаўненне сумы
+msg_money_overflow	Перапаўненне грашовай сумы
+msg_bad_modifier_price_for	Няправільная цана мадыфікатара для '{name}'
+msg_modifier_price_cannot_be_negative	Цана мадыфікатара не можа быць адмоўнай
+msg_option_group_needs_a_name	Групе опцый патрэбна назва (напр. Памер*: Малы=199 або Дадаткі+3: …)
+msg_bad_max_after_in_use	Няправільны максімум пасля + у '{raw}' — пішыце Дадаткі+3:
+msg_add_on_max_is_at	Максімум дадаткаў — не больш за 20
+msg_bad_schedule_price_in	Няправільная цана па раскладзе ў '{part}'
+msg_schedule_price_cannot_be_negative	Цана па раскладзе не можа быць адмоўнай
+msg_schedule_window_needs_a_time	Акну раскладу патрэбны часавы прамежак
+msg_schedule_needs_hh_mm_hh	Раскладу патрэбна HH:MM-HH:MM у '{part}'
+msg_time_range_needs_hh_mm	Часаваму прамежку патрэбна HH:MM-HH:MM, а атрымана '{s}'
+msg_bad_time_want_hh_mm	Няправільны час '{s}' (патрэбна HH:MM)
+msg_bad_day	Няправільны дзень '{a}'
+msg_not_a_branch_snapshot	Гэта не здымак філіяла: {e}
+msg_not_a_plain_http_s	гэта не просты адрас http(s)
+msg_a_development_build_talks_only	зборка для распрацоўкі звязваецца толькі з гэтай машынай або лакальнай сеткай, а не з {host}
+msg_a_release_build_talks_to	рэлізная зборка звязваецца з працоўным серверам толькі праз https
+msg_a_release_build_never_talks	рэлізная зборка ніколі не звязваецца з лакальным адрасам або адрасам лакальнай сеткі ({host})
+msg_type_a_range_like_d1	Увядзіце дыяпазон, напр. D1-D20
+msg_quantity_required	Патрэбна колькасць
+msg_quantity_must_be_a_number	Колькасць мусіць быць лікам
+msg_amount_required	Патрэбна сума
+msg_invalid_amount	Няправільная сума
+msg_too_many_decimal_places	Зашмат знакаў пасля коскі
+msg_invalid_percent	Няправільны працэнт
+msg_percent_must_be_between_0	Працэнт мусіць быць ад 0 да 100
+msg_this_template_is_for_not	Гэты шаблон для {app}, а не для Khaynjo
+msg_this_template_needs_a_newer	Гэтаму шаблону патрэбна навейшая Khaynjo — спачатку абнавіце праграму
+msg_windows_did_not_allow_it	Windows не дазволіла гэта (запыт адміністратара адхілены)
+msg_the_firewall_rule_was_not	Правіла брандмаўэра не дададзена — звярніцеся да таго, хто кіруе ўліковым запісам адміністратара гэтага ПК
+msg_no_admin_prompt_on_this	На гэтым камп'ютары няма запыту адміністратара (pkexec: {e}) — адкрыйце ў яго брандмаўэры TCP {DEFAULT_PORT} і UDP {DISCOVERY_PORT}
+msg_the_firewall_still_blocks_tcp	Брандмаўэр усё яшчэ блакуе TCP {DEFAULT_PORT} — адкрыйце яго ў наладах брандмаўэра
+msg_could_not_free_port_for	Не ўдалося вызваліць порт {DEFAULT_PORT} для гэтай крамы — перазапусціце праграму
+msg_shop_lan_is_starting_tap	Лакальная сетка крамы запускаецца — націсніце «Дазволіць дадатковыя касы» яшчэ раз
+msg_port_is_busy_close_the	Порт {DEFAULT_PORT} заняты — закрыйце іншую праграму крамы на гэтым камп'ютары, потым зноў націсніце «Дазволіць дадатковыя касы» ({e})
+msg_every_sent_dish_is_skipped	Кожная адпраўленая страва прапушчана — націсніце «У друк» на тых, што трэба перадрукаваць
+msg_missing_kot_id_send_a	Няма id KOT — спачатку адпраўце KOT, потым друкуйце зноў
+msg_kot_has_no_dishes_to	У KOT {kot_no} няма страў для друку
+msg_not_allowed_to_reprint_kitchen	Няма дазволу перадрукоўваць для кухні: {name}
+msg_no_cancelled_dishes_on_this	На гэтым заказе няма скасаваных страў
+msg_not_allowed_to_print_kitchen	Няма дазволу друкаваць для кухні: {name}
+msg_connection_closed_before_the_request	злучэнне закрылася раней, чым запыт быў завершаны
+msg_customer_not_found_pick_an	Кліента не знойдзена — выберыце існуючага контрагента
+msg_customer_required	Патрэбны кліент
+msg_bad_pay_method	няправільны спосаб аплаты
+msg_table_not_found_2	стол не знойдзены
+msg_needs_a_customer	Для {what} патрэбны кліент
+msg_multi_tender_sale_must_use	Продаж з некалькімі спосабамі аплаты мусіць мець спосаб аплаты split
+msg_amount_does_not_fit_in	Сума {value} не змяшчаецца ў 64-бітны цэлы лік (перапаўненне)
+msg_expected_a_whole_number_got	Чакаўся цэлы лік, а атрымана {value}
+msg_could_not_build_bill_image	не ўдалося стварыць выяву рахунку
+msg_these_books_were_written_by	Гэтыя кнігі запісаныя навейшай Khaynjo (схема {from}). Каб адкрыць іх, усталюйце тую версію — гэтая зборка адкрывае толькі схему {SCHEMA_VERSION} і старэйшыя. Вашы файлы не зменены.
+msg_could_not_check_the_books	Не ўдалося праверыць кнігі: {e}
+msg_these_books_are_damaged_restore	Гэтыя кнігі пашкоджаныя ({check}). Аднавіце рэзервовую копію ў Налады → Рэзервовае капіраванне (або скапіруйце спраўны .sqlite3 у тэчку рэзервовых копій). Файл не абноўлены.
+msg_owner_pin_is_already_set	PIN Уладальніка ўжо зададзены
+msg_pin_must_be_4_12	PIN мусіць мець 4–12 лічбаў
+msg_owner_account_missing	Няма ўліковага запісу Уладальніка
+msg_no_pin_reset_is_pending	Няма запыту на скід PIN
+msg_choose_a_pin_other_than	Выберыце PIN, адрозны ад 0000
+msg_pairing_code_missing	няма кода спалучэння
+msg_server_address_required	Патрэбны адрас сервера
+msg_server_id_missing	няма id сервера
+msg_opening_credit_is_only_during	Пачатковы доўг уносіцца толькі падчас наладкі
+msg_only_the_owner_can_seed	Толькі Уладальнік можа ўнесці пачатковы доўг
+msg_opening_balance_must_be_0	Пачатковае сальда мусіць быць > 0
+msg_table_name_required	Патрэбна назва стала
+msg_a_table_named_already_exists	Стол з назвай {name} ужо існуе
+msg_this_table_has_an_open	У гэтага стала ёсць адкрыты заказ — спачатку выстаўце рахунак, перанясіце або вызваліце яго
+msg_product_not_found	Тавар не знойдзены
+msg_no_printer_for_that_place	Для гэтага месца няма прынтара — прызначце яго на прыладзе крамы
+msg_kitchen_no_station_does_not	Кухня (без станцыі) не друкуе
+msg_enter_at_least_one_payment	Увядзіце хаця б адну суму аплаты
+msg_do_not_nest_mixed_pay	Не ўкладвайце змешаную аплату ў змешаную
+msg_use_cash_upi_card_and	Выкарыстоўвайце Наяўныя, UPI, Картка і/або На рахунку
+msg_each_tender_can_appear_only	Кожны спосаб аплаты можа быць толькі адзін раз
+msg_pick_a_customer_for_the	Выберыце кліента для часткі «На рахунку»
+msg_payment_parts_must_equal_bill	Часткі аплаты ({sum}) мусяць раўняцца рахунку ({charged})
+msg_a_0_bill_needs_one	Рахунку на ₹0 патрэбны адзін спосаб аплаты на ₹0
+msg_each_payment_amount_must_be	Кожная сума аплаты мусіць быць > 0
+msg_expense_must_be_0	Выдатак мусіць быць > 0
+msg_not_allowed_to_log_expenses	Няма дазволу запісваць выдаткі
+msg_say_how_the_expense_was	Укажыце, як аплачаны выдатак
+msg_payment_parts_must_equal_the	Часткі аплаты ({sum}) мусяць раўняцца выдатку ({amount_paise})
+msg_each_part_must_be_0	Кожная частка мусіць быць > 0 і аплачаная наяўнымі, праз банк, UPI/rail або картай
+msg_amount_must_be_0	Сума мусіць быць > 0
+msg_not_allowed_to_post_bank	Няма дазволу праводзіць банкаўскія рухі
+msg_bank_movement_not_found	Банкаўскі рух не знойдзены
+msg_unknown_language	Невядомая мова
+msg_unknown_country_code	Невядомы код краіны "{code}"
+msg_tax_rate_name_required	Патрэбна назва стаўкі падатку
+msg_tax_rate_must_be_between	Стаўка падатку мусіць быць ад 0% да 100%
+msg_tax_rate_not_found	Стаўка падатку не знойдзена
+msg_no_tax_rate_named_type	Няма стаўкі падатку з назвай "{typed}" — увядзіце назву або працэнт
+msg_tax_must_be_between_0	Падатак % мусіць быць ад 0 да 100
+msg_only_the_owner_can_change	Толькі Уладальнік можа змяняць дадатковыя касы
+msg_only_the_owner_can_change_2	Толькі Уладальнік можа змяняць продажы з нулявой сумай
+msg_period_must_be_1_90	Перыяд мусіць быць 1–90 дзён
+msg_show_between_1_and_100	Паказвайце ад 1 да 100 пазіцый
+msg_use_jpg_jpeg_png_or	Выкарыстоўвайце jpg, jpeg, png або webp (захоўваецца як WebP)
+msg_business_name_required	Патрэбна назва бізнесу
+msg_active_branch_missing	Няма актыўнага філіяла
+msg_branch_name_required	Патрэбна назва філіяла
+msg_branch_name_already_used	Назва філіяла ўжо занятая
+msg_category_not_found	Катэгорыя не знойдзена
+msg_category_name_required	Патрэбна назва катэгорыі
+msg_station_name_required	Патрэбна назва станцыі
+msg_a_kitchen_station_named_already	Кухонная станцыя з назвай {name} ужо існуе
+msg_station_required	Патрэбна станцыя
+msg_stock_change_must_not_be	Змяненне запасу не можа быць нулявым
+msg_not_enough_stock_for_on	Недастаткова запасу для {item}: на складзе {on_hand}
+msg_purchase_needs_at_least_one	Закупцы патрэбна хаця б адна пазіцыя
+msg_on_account_purchase_needs_a	Закупцы ў доўг патрэбны пастаўшчык-контрагент
+msg_supplier_party_not_found	Пастаўшчыка-контрагента не знойдзена
+msg_purchase_quantity_must_be_0	Колькасць закупкі мусіць быць > 0
+msg_unit_cost_cannot_be_negative	Кошт адзінкі не можа быць адмоўным
+msg_product_not_found_2	Тавар не знойдзены: {product_id}
+msg_type_delete_cloud_to_wipe	Увядзіце DELETE CLOUD, каб сцерці і воблачную рэзервовую копію
+msg_snapshot_has_no_branch_id	У здымку няма id філіяла
+msg_that_snapshot_is_from_this	Гэты здымак — з уласнага філіяла гэтай прылады
+msg_type_the_variants_e_g	Увядзіце варыянты, напр. Палова=120, Поўная=200
+msg_note_text_required	Патрэбны тэкст нататкі
+msg_use_jpg_jpeg_png_or_2	Выкарыстоўвайце jpg, jpeg, png або webp
+msg_use_pdf_or_txt	Выкарыстоўвайце pdf або txt
+msg_unknown_attachment_entity	Невядомы аб'ект далучэння
+msg_no_file_on_this_attachment	У гэтым далучэнні няма файла
+msg_credit_limit_exceeded_outstanding_limit	Перавышаны крэдытны ліміт: доўг {owed} / ліміт {limit} (пайсы)
+msg_not_enough_stock_for_on_2	Недастаткова запасу для {item}: на складзе {on_hand}, у рахунку {qty}
+msg_voucher_balance_changed_clear_redeem	Баланс ваўчара змяніўся — скасуйце пагашэнне і паспрабуйце зноў
+msg_split_parts_must_equal_bill	Часткі падзелу ({sum}) мусяць раўняцца рахунку ({total_paise})
+msg_amend_reason_required	Патрэбна прычына выпраўлення
+msg_only_completed_sales_can_be	Выпраўляць можна толькі завершаныя продажы
+msg_sale_not_found_or_not	Продаж не знойдзены або яго нельга выправіць
+msg_not_allowed_to_void	Няма дазволу ануляваць
+msg_void_reason_required	Патрэбна прычына анулявання
+msg_sale_not_found_or_already	Продаж не знойдзены або ўжо ануляваны
+msg_not_allowed_to_undo	Няма дазволу адмяняць
+msg_sale_already_voided	Продаж ужо ануляваны
+msg_too_late_to_undo_void	Адмяняць ужо позна — ануліруйце продаж у «Дзённая кніга»
+msg_only_the_seller_can_undo	Адмяніць гэты продаж можа толькі прадавец
+msg_not_allowed_to_refund	Няма дазволу рабіць вяртанне
+msg_refund_reason_required	Патрэбна прычына вяртання
+msg_sale_not_found_or_not_2	Продаж не знойдзены або яго нельга вярнуць
+msg_only_the_owner_can_forget	Толькі Уладальнік можа забыць спалучаную прыладу
+msg_only_the_owner_can_change_3	Толькі Уладальнік можа змяніць код спалучэння
+msg_the_two_pins_do_not	Два PIN не супадаюць
+msg_emergency_pin_must_be_4	Аварыйны PIN мусіць мець 4–12 лічбаў
+msg_choose_a_pin_that_is	Выберыце PIN, які не з'яўляецца нічыім PIN разблакіроўкі (у тым ліку вашым)
+msg_choose_a_pin_that_is_2	Выберыце PIN, які не з'яўляецца нічыім паролем для ўваходу
+msg_emergency_server_login_needs_a	Аварыйнаму ўваходу на сервер патрэбна імя карыстальніка або email
+msg_the_two_passwords_do_not	Два паролі не супадаюць
+msg_emergency_server_password_must_be	Аварыйны пароль сервера мусіць мець не менш за 6 знакаў
+msg_choose_a_password_that_is	Выберыце пароль, які не з'яўляецца нічыім паролем для ўваходу
+msg_choose_a_password_that_is_2	Выберыце пароль, які не з'яўляецца нічыім PIN разблакіроўкі
+msg_choose_a_username_that_is	Выберыце імя карыстальніка, якое не з'яўляецца нічыім лагінам персаналу
+msg_choose_a_username_that_is_2	Выберыце імя карыстальніка, адрознае ад вашага звычайнага воблачнага email
+msg_pick_staff_not_owner_for	Для гэтага спосабу разблакіроўкі выберыце «Персанал», а не «Уладальнік»
+msg_owner_admin_or_manager_pin	Каб ухваліць гэта, патрэбны PIN Уладальніка, Адміна або Менеджэра
+msg_that_pin_is_not_an	Гэты PIN не належыць Уладальніку, Адміну або Менеджэру
+msg_could_not_allocate_a_free	Не ўдалося падабраць вольнае імя карыстальніка
+msg_staff_name_required	Патрэбна імя супрацоўніка
+msg_username_required	Патрэбна імя карыстальніка
+msg_username_is_already_used_pick	Імя карыстальніка "{login_id}" ужо занятае — выберыце іншае
+msg_not_allowed_to_manage_team	Няма дазволу кіраваць камандай
+msg_cannot_create_or_assign_owner	Так нельга стварыць або прызначыць Уладальніка
+msg_cannot_give_a_job_above	Нельга даць пасаду вышэй за вашу
+msg_cannot_grant_screens_you_do	Нельга даць экраны, якіх няма ў вас
+msg_cannot_grant_rights_you_do	Нельга даць правы, якіх няма ў вас
+msg_cannot_change_owner_this_way	Так нельга змяніць Уладальніка
+msg_only_the_owner_can_change_4	Толькі Уладальнік можа змяняць таго, хто вышэй за вашу пасаду
+msg_staff_not_found	Супрацоўніка не знойдзена
+msg_cannot_change_owner_permissions_this	Так нельга змяніць дазволы Уладальніка
+msg_staff_not_found_or_is	Супрацоўніка не знойдзена, або гэта Уладальнік
+msg_cannot_change_owner_login_this	Так нельга змяніць уваход Уладальніка
+msg_password_must_be_at_least	Пароль мусіць мець не менш за 4 знакі
+msg_only_the_user_can_change	Толькі сам карыстальнік можа змяніць свой пароль
+msg_only_you_can_change_your	Толькі вы можаце змяніць свой PIN
+msg_only_they_can_change_their	Толькі сам супрацоўнік можа змяніць свой PIN
+msg_cannot_deactivate_yourself	Нельга дэактываваць сябе
+msg_table_is_already_in_use	Стол ужо заняты
+msg_table_is_not_running	Стол не адкрыты
+msg_this_table_has_an_open_2	У гэтага стала ёсць адкрыты рахунак — спачатку запішыце аплату, тады стол вызваліцца
+msg_not_allowed_for_kitchen	Не дазволена для кухні
+msg_ticket_already_finished	Талон ужо завершаны
+msg_only_a_finished_ticket_can	Вярнуць можна толькі завершаны талон
+msg_that_ticket_is_too_old	Гэты талон занадта стары, каб яго вярнуць
+msg_cannot_recall_this_ticket	Нельга вярнуць гэты талон
+msg_scheme_name_required	Патрэбна назва схемы
+msg_party_name_required	Патрэбна імя контрагента
+msg_has_a_debtor_advance_balance	У {name} ёсць сальда дэбітора/авансу — пагасіце або спішыце яго перад выдаленнем
+msg_has_a_creditor_ap_balance	У {name} ёсць сальда крэдытора (AP) — аплаціце або спішыце яго перад выдаленнем
+msg_not_allowed_to_collect_credit	Няма дазволу збіраць доўг
+msg_use_cash_upi_rail_or	Выкарыстоўвайце Наяўныя, UPI/rail або Картка
+msg_only_owner_manager_can_write	Спісваць доўг можа толькі Уладальнік/Менеджэр
+msg_nothing_to_write_off_balance	Няма чаго спісваць — сальда ўжо нулявое
+msg_write_off_needs_a_reason	Для спісання патрэбна прычына
+msg_nothing_payable_for_this_party	Гэтаму контрагенту няма чаго плаціць
+msg_only_owner_manager_can_write_2	Спісваць запазычанасць можа толькі Уладальнік/Менеджэр
+msg_nothing_to_write_off	Няма чаго спісваць
+msg_only_the_owner_can_change_5	Толькі Уладальнік можа змяняць, якія адзінкі паказваюцца ў спісах выбару
+msg_unknown_unit	Невядомая адзінка '{code}'
+msg_unit_code_and_name_required	Патрэбны код і назва адзінкі
+msg_is_a_currency_not_a	'{code}' — гэта валюта, а не адзінка вымярэння — грошы ніколі не пераводзяцца, як вага або даўжыня
+msg_need_two_different_unit_codes	Патрэбны два розныя коды адзінак
+msg_conversion_factor_must_be_0	Каэфіцыент пераводу мусіць быць > 0
+msg_unit_does_not_exist_add	Адзінкі '{code}' не існуе — спачатку дадайце адзінку
+msg_is_a_standard_unit_its	'{from_code}' — стандартная адзінка — яе пераводы фіксаваныя і аўтаматычныя. Замест гэтага вызначце іншую адзінку (напр. 1 мех = 25 kg)
+msg_cannot_link_to_different_kinds	Нельга звязаць {from_code} ({a}) з {to_code} ({b}) — розныя віды вымярэння
+msg_that_would_make_a_loop	Атрымаецца цыкл — '{to_code}' ужо вядзе назад да '{from_code}'
+msg_cannot_convert_to_different_kinds	Нельга перавесці {from_code} ({from_family}) у {to_code} ({to_family}) — розныя віды вымярэння
+msg_converted_quantity_is_too_large	Пераведзеная колькасць занадта вялікая
+msg_could_not_write_the_backup	Не ўдалося запісаць рэзервовую копію ў {path}: {e}
+msg_could_not_copy_the_backup	Не ўдалося скапіяваць рэзервовую копію ў {path}: {e}
+msg_no_backup_at	Няма рэзервовай копіі ў {path}
+msg_could_not_restore_the_books	Не ўдалося аднавіць — кнігі былі занятыя; паспрабуйце зноў
+msg_not_enough_stock_for_on_3	Недастаткова запасу для {name}: на складзе {on_hand}, для выпраўлення патрэбна {qty}
+msg_is_damaged_pick_another_backup	{file} пашкоджаны ({check}) — выберыце іншую рэзервовую копію
+msg_is_another_app_s_backup	{file} — рэзервовая копія іншай праграмы, а не гэтых кніг
+msg_was_made_by_a_newer	{file} створаны навейшай Khaynjo (схема {n}); гэтая зборка адкрывае схемы да {SCHEMA_VERSION}
+msg_bad_counter_draft	Няправільная чарнавіца касы: {e}
+msg_no_open_counter_draft_with	Няма адкрытай чарнавіцы касы з такім id
+msg_nothing_to_park_add_items	Няма чаго адкладаць — дадайце пазіцыі ў кошык
+msg_that_counter_draft_is_no	Гэтая чарнавіца касы больш не адкрытая
+msg_waitlist_entry_not_found_or	Запіс у чарзе не знойдзены або госць ужо пасаджаны
+msg_waitlist_entry_not_found	Запіс у чарзе не знойдзены
+msg_only_unsent_lines_can_change	Змяняць кухню можна толькі ў неадпраўленых радках
+msg_no_open_order_on_that	На гэтым стале няма адкрытага заказу
+msg_no_open_bill	Няма адкрытага рахунку
+msg_need_at_least_as_many	Каб падзяліць пароўну, пазіцый мусіць быць не менш, чым гасцей
+msg_assign_seat_numbers_on_at	Спачатку прызначце нумары месцаў хаця б для дзвюх груп пазіцый
+msg_no_items_in_that_category	У гэтай катэгорыі няма пазіцый
+msg_price_cannot_be_negative	Цана не можа быць адмоўнай
+msg_give_a_percent_or_a	Укажыце працэнт або фіксаваную суму
+msg_top_up_must_be_positive	Папаўненне мусіць быць дадатным
+msg_spend_must_be_positive	Сума спісання мусіць быць дадатнай
+msg_wallet_has_only	У кашальку толькі {amount}
+msg_voucher_code_required	Патрэбны код ваўчара
+msg_voucher_amount_must_be_positive	Сума ваўчара мусіць быць дадатнай
+msg_voucher_not_found	Ваўчар не знойдзены
+msg_wrong_pin	Няправільны PIN
+msg_is_already_clocked_in	{name} ужо на змене
+msg_is_not_clocked_in	{name} не на змене
+msg_add_at_least_one_line	Дадайце хаця б адзін радок
+msg_purchase_order_not_found	Заказ на закупку не знойдзены
+msg_po_already_received_or_cancelled	Заказ на закупку ўжо атрыманы або скасаваны
+msg_unknown_product	Невядомы тавар {pid}
+msg_no_lines_to_transfer	Няма радкоў для перамяшчэння
+msg_bad_transfer_file	Няправільны файл перамяшчэння: {e}
+msg_bad_aggregator_file	Няправільны файл агрэгатара: {e}
+msg_at_most_dishes_at_a	Не больш за {GUEST_ORDER_MAX_ITEMS} страў за раз
+msg_no_owner_on_books	У кнігах няма ўладальніка
+msg_that_dish_is_not_on	Гэтай стравы няма ў гасцявым меню — нічога не дададзена
+msg_type_a_message_first	Спачатку ўвядзіце паведамленне
+msg_channel_must_be_sms_or	Канал мусіць быць sms або whatsapp
+msg_is_not_a_quantity	"{value}" — гэта не колькасць
+msg_must_be_more_than_0	"{value}" мусіць быць больш за 0
+msg_write_as_item_quantity_e	Пішыце "{part}" як Прадмет=колькасць, напр. Рыс=0.2
+msg_reorder_level_can_t_be	Узровень дазаказу не можа быць адмоўным
+msg_missing_kot_id	Няма id KOT
+msg_unknown_kot	Невядомы KOT: {id}
+msg_use_numbers_like_1_to	Выкарыстоўвайце лікі, напр. ад 1 да 20
+msg_add_at_most_200_tables	Дадавайце не больш за 200 сталоў за раз
+msg_stock_move_missing_id	у stock.move няма id
+msg_stock_ran_out_while_charging	Запас скончыўся падчас спісання {product_id}
+msg_read	Чытанне {path}: {e}
+msg_write	Запіс {path}: {e}
+msg_only_the_owner_can_export	Толькі Уладальнік можа экспартаваць краму як шаблон
+msg_is_not_empty	{path} не пусты
+msg_scheme_names_an_item_that	Схема {scheme} указвае на пазіцыю, якой больш няма ў меню
+msg_no_usable_template_json_in	Няма прыдатнага template.json у {path}: {e}
+msg_tax_rate_must_be_between_2	Стаўка падатку {name}: мусіць быць ад 0% да 100%
+msg_recipe_names_not_in_this	{dish}: рэцэпт указвае {item} — гэтага няма ў шаблоне
+msg_scheme_no_item_named	Схема {scheme}: няма пазіцыі з назвай {name}
+msg_shop_logo	Лагатып крамы: {e}
+msg_unknown_staff_role	Невядомая роля персаналу '{role}'
+msg_unknown_kot_slip_in_shop	Невядомы kot_slip '{other}' у shop_defaults.json
+msg_write_thumb	Запіс мініяцюры: {e}
+msg_type_the_amount_first	Спачатку ўвядзіце суму
+msg_only_one_way_can_be	Пустым можна пакінуць толькі адзін спосаб (ён бярэ астатняе)
+msg_each_way_needs_an_amount	Кожнаму спосабу патрэбна сума больш за нуль
+msg_the_other_ways_already_cover	Іншыя спосабы ўжо пакрываюць суму — выдаліце пусты
+msg_the_ways_add_up_to	Спосабы ў суме даюць {:.2}, а не {:.2}
 msg_no_table_named	Няма стала з назвай «{name}»
 msg_cancelled_no_slip	Адменена: {item} — відаць на экране «кухня»; аўтаматычны друк KOT выключаны, таму талона адмены не будзе
 msg_cancelled_slip	Адменена: {item} — кухня атрымае талон адмены
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	замова цяпер у статусе «Рахуна
 msg_no_bill_printer	Рахунак не надрукаваны — няма прынтара для рахункаў. Налады → Фармат рахунку і KOT → Рахунак → Прынтэры для рахункаў
 dc_bills	рахункі: {n}
 dc_one_bill	1 рахунак
+rp_today_by_close	Сёння (па закрыцці дня)
+rp_today_by_midnight	Сёння (да поўначы)
+rp_outstanding_pack	Запазычанасць / дэбет–крэдыт
+rp_debit_credit	Дэбет / крэдыт (кнігі контрагентаў)
+rp_party_aging	Запазычанасць контрагентаў (па тэрмінах)
+rp_whom_we_owe	Каму мы вінны (AP)
+rp_party_net	Чыстая пазіцыя контрагента
+rp_balance_sheet_title	{venue} — баланс (аперацыйны)
+rp_assets	Актывы
+rp_liabilities	Абавязацельствы
+rp_recent_bank	Апошнія банк / касавая кніга
+rp_period_books	Кнігі за перыяд {from} → {to}
+rp_dr_row	Дт {party} · {amount}
+rp_cr_row	Кт {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} дз · бягучая
+rp_aging_due	{party} · {amount} · {n} дз · да аплаты
+rp_aging_overdue	{party} · {amount} · {n} дз · пратэрмінавана
+rp_aging_advance	{party} · {amount} · аванс
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} дз · бягучая
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} дз · да аплаты
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} дз · пратэрмінавана
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · сальда {net} (яны вінны нам)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · сальда {net} (мы вінны ім)
+rp_net_squared	{party} · AR {ar} · AP {ap} · сальда {net} (разлічана)
+rp_as_of	На {date}
+rp_no_balances	Няма рэшткаў.
+rp_no_open_balances	Няма адкрытых рэшткаў.
+rp_no_open_payables	Няма адкрытай крэдыторкі.
+rp_no_ar_ap	Няма рэшткаў AR/AP.
+rp_no_bank_posts	Банкаўскіх праводак пакуль няма.
+rp_move_till_to_bank	{day} Каса → банк {amount}
+rp_move_bank_to_till	{day} Банк → каса {amount}
+rp_move_bank_in	{day} Прыход у банк {amount}
+rp_move_bank_out	{day} Расход з банка {amount}
+rp_bills	Рахункі
+rp_items_sold	Прададзена пазіцый
+rp_revenue	Выручка
+rp_cogs	Сабекошт
+rp_gross	Валавы (выручка − сабекошт)
+rp_net_after_expenses	Чысты (валавы − выдаткі)
+rp_bank_balance_now	Рэшта ў банку зараз
+rp_they_owe_us	Яны вінны нам (дэбет / AR)
+rp_we_owe_them	Мы вінны ім (крэдыт / AP)
+rp_total_debit	Усяго дэбет (AR)
+rp_total_credit	Усяго крэдыт (AP)
+rp_age_0_7	0–7 дз
+rp_age_8_30	8–30 дз
+rp_age_31	31+ дз
+rp_advances_held	Атрыманыя авансы
+rp_total_we_owe	Усяго мы вінны
+rp_cash_in_hand	Наяўныя ў касе
+rp_debtors	Дэбіторы (яны вінны нам)
+rp_total_assets	Усяго актываў
+rp_creditors	Крэдыторы (мы вінны ім)
+rp_total_liabilities	Усяго абавязацельстваў
+rp_net_position	Чыстая пазіцыя (актывы − абавязацельствы)

@@ -10,6 +10,8 @@ import {
   addressWithout,
   autoCheckoutStep,
   booksIdAtOpen,
+  checkoutRefusalText,
+  shopRowView,
   booksIdFromSearch,
   booksIdToKeep,
   cartLineForRequest,
@@ -972,5 +974,42 @@ assert.equal(
   addressWithout(`https://khaynjo.com/shop?lang=hi&books=${shopA}#auth=AB`, ["books"]),
   "/shop?lang=hi#auth=AB"
 );
+
+// --- The cloud's reason for a refused checkout, not just "Checkout failed".
+assert.equal(checkoutRefusalText("books_not_registered")[0], "acct_err_shop_not_linked");
+assert.equal(checkoutRefusalText("books_other_account")[0], "acct_err_shop_other_account");
+assert.equal(checkoutRefusalText("invalid_books_id")[0], "acct_err_shop_missing");
+assert.equal(checkoutRefusalText("books_id_required")[0], "acct_err_shop_missing");
+assert.equal(checkoutRefusalText("unknown_offer")[0], "acct_err_offer_gone");
+assert.equal(checkoutRefusalText("price_out_of_range")[0], "acct_err_out_of_range");
+assert.equal(checkoutRefusalText("gateway")[0], "acct_err_payment_service");
+assert.equal(checkoutRefusalText("unauthorized")[0], "acct_err_signed_out");
+assert.equal(checkoutRefusalText("provider_unavailable")[0], "acct_billing_off");
+assert.equal(checkoutRefusalText("agent_not_found")[0], "acct_agent_not_found");
+assert.equal(checkoutRefusalText(null)[0], "acct_err_cloud_unreachable", "no answer at all");
+assert.equal(checkoutRefusalText("something_new")[0], "acct_checkout_failed", "an unknown code keeps the general text");
+
+// --- One row per shop on the account page: the shop's own plan.
+{
+  const free = shopRowView({ books_id: shopAUpper, display_name: null, entitlement: null });
+  assert.equal(free.id, shopA);
+  assert.deepEqual(free.name, { key: "acct_shop_unnamed", english: "Shop {id}", values: { id: shopA.slice(0, 8) } });
+  assert.equal(free.plan[0], "plan_free_title", "nothing bought: free");
+  const named = shopRowView({ books_id: shopA, display_name: "  Spice Hub ", entitlement: null });
+  assert.deepEqual(named.name, { key: null, text: "Spice Hub" });
+  const live = { plan_id: "live_cloud", includes_live_cloud: true, quota_gb: 20, speed_mbps: 5, ends_at: "2027-03-01T00:00:00Z" };
+  const paid = shopRowView({ books_id: shopA, entitlement: { ...live, state: "live" } });
+  assert.equal(paid.plan[0], "acct_plan_until");
+  assert.equal(paid.plan[2].date, "2027-03-01");
+  assert.equal(paid.plan[2].plan.key, "shop_live_line");
+  assert.deepEqual(paid.plan[2].plan.values, { gb: "20", mbps: "5" });
+  assert.equal(shopRowView({ books_id: shopA, entitlement: { ...live, state: "grace" } }).plan[0], "acct_shop_grace");
+  assert.equal(shopRowView({ books_id: shopA, entitlement: { ...live, state: "retrieve_only" } }).plan[0], "acct_shop_retrieve_only");
+  assert.equal(shopRowView({ books_id: shopA, entitlement: { ...live, state: "ended" } }).plan[0], "acct_shop_ended");
+  const open = shopRowView({ books_id: shopA, entitlement: { ...live, state: "live", ends_at: null } });
+  assert.equal(open.plan[0], "shop_live_line", "an open-ended term shows the plan alone");
+  const supportOnly = shopRowView({ books_id: shopA, entitlement: { ...live, includes_live_cloud: false, state: "live" } });
+  assert.equal(supportOnly.plan[0], "plan_free_title", "no live cloud on it: its cloud is free");
+}
 
 console.log("catalog.test.mjs OK");

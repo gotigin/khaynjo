@@ -1447,6 +1447,545 @@ msg_table_order_changed	Pesanan meja ini telah berubah — semak semula, kemudia
 msg_cloud_delete_pending	Sandaran awan belum dipadam lagi ({why}). Penyegerakan awan kekal dimatikan sehingga ia dipadam; Khaynjo terus mencuba.
 msg_cloud_sign_in_ended	Log masuk awan Khaynjo anda telah tamat, jadi kedai ini tidak membuat sandaran. Log masuk semula di tetapan → Akaun Khaynjo.
 msg_cloud_changes_held	Sandaran tidak dapat dibuat untuk {n} perubahan: awan Khaynjo telah mengetepikannya. Perubahan itu kekal pada peranti ini; sandaran untuk perubahan yang lebih baharu dibuat seperti biasa.
+msg_cloud_no_plan	Kedai ini tiada pelan awan langsung — tiada apa-apa disandarkan ke awan. Mesin juruwang berfungsi seperti sebelum ini.
+msg_cloud_plan_ended	Pelan awan kedai ini telah tamat — tiada apa-apa disandarkan ke awan. Mesin juruwang berfungsi seperti sebelum ini.
+msg_cloud_support_only	Pelan kedai ini hanya untuk sokongan — sandaran awan tidak termasuk di dalamnya.
+msg_cloud_retrieve_only	Pelan awan kedai ini telah tamat. Salinan awannya masih boleh diambil; sandaran tidak dibuat untuk perubahan baharu.
+msg_cloud_caught_up	Sudah selari dengan awan.
+msg_cloud_sync_in_progress	Penyegerakan sedang berjalan…
+msg_cloud_paused_after_wipe	Penyegerakan dijeda selepas pemadaman — Pulihkan atau Mulakan dengan segar dalam Sandaran.
+msg_cloud_not_backed_up	{n} perubahan belum disandarkan.
+msg_cloud_waiting_to_apply	{n} perubahan awan menunggu untuk digunakan.
+msg_cloud_unsent_and_waiting	{unsent} belum dihantar dari peranti ini, {n} menunggu untuk digunakan daripada awan.
+msg_cloud_sync_sent_received	Penyegerakan awan: dihantar {n} · diterima {total} · {state}
+msg_cloud_plan_live_size	Awan langsung · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Awan langsung
+msg_cloud_plan_paid_until	Pelan awan kedai ini: {plan}, dibayar sehingga {date}.
+msg_cloud_plan_open_ended	Pelan awan kedai ini: {plan}.
+msg_cloud_plan_in_grace	Pelan awan kedai ini tamat pada {date}. Ia masih membuat sandaran untuk tempoh singkat; perbaharuinya daripada Kedai awan.
+msg_did_not_finish_a_page	"{name}" tidak menyiapkan satu halaman
+msg_did_not_finish_the_job	"{name}" tidak menyiapkan kerja cetak
+msg_did_not_start_a_page	"{name}" tidak memulakan satu halaman
+msg_did_not_take_the_job	"{name}" tidak menerima kerja cetak
+msg_did_not_take_the_page	"{name}" tidak menerima halaman itu
+msg_took_none_of_the_job	"{printer}" tidak menerima sebarang bahagian kerja cetak
+msg_amount_cannot_be_negative	Jumlah tidak boleh negatif
+msg_android_printmanager_refused_the_image	Android PrintManager menolak kerja cetak imej
+msg_android_printmanager_refused_the_job	Android PrintManager menolak kerja cetak
+msg_android_has_no_system_printer	Android tiada pemacu pencetak sistem untuk tiket dapur — gunakan alamat rangkaian (host:9100) dalam «tetapan» → «Pencetak»
+msg_android_print_service_is_only	Perkhidmatan cetak Android hanya ada pada Android
+msg_app_template_is_not_offered	Templat apl tidak ditawarkan sekarang
+msg_area_order_saved	Susunan kawasan disimpan
+msg_at_most_custom_bill_lines	Paling banyak {n} baris bil tersuai
+msg_at_most_custom_kot_lines	Paling banyak {n} baris KOT tersuai
+msg_backup_created	Sandaran dicipta
+msg_bluetooth_address_must_be_six	Alamat Bluetooth mesti enam bait (diterima {s}) — gunakan bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Pencetakan Bluetooth tidak disokong pada sistem ini
+msg_bluetooth_write_failed_for_pair	Tulis Bluetooth gagal untuk {mac} — pasangkan pencetak, dan jika Android minta membenarkan "Peranti berdekatan", benarkan dan cetak semula
+msg_book_selected_add_opening_items	Lejar dipilih — tambah item pembukaan / kredit di bawah, kemudian «Selesai — buka lejar»
+msg_booking_not_found	Tempahan tidak dijumpai
+msg_busy	Sibuk
+msg_cancelled	Dibatalkan
+msg_cannot_change_owner_setup_this	Tidak boleh mengubah persediaan «Pemilik» dengan cara ini
+msg_category_set_to_add_or	Kategori ditetapkan kepada {category} — Tambah atau simpan item untuk memfailkannya di situ
+msg_checking_whatsapp	Menyemak WhatsApp…
+msg_could_not_read_that_backup	Tidak dapat membaca sandaran itu
+msg_could_not_read_that_photo	Tidak dapat membaca foto itu
+msg_could_not_read_the_category	Tidak dapat membaca foto kategori: {e}
+msg_could_not_read_the_file	Tidak dapat membaca fail: {e}
+msg_could_not_read_the_icon	Tidak dapat membaca ikon: {e}
+msg_could_not_read_the_photo	Tidak dapat membaca foto: {e}
+msg_could_not_read_the_picture	Tidak dapat membaca gambar: {e}
+msg_could_not_remove_they_are	Tidak dapat membuang {removed_name} — mereka masih dalam pasukan
+msg_could_not_start_the_copy	Tidak dapat memulakan salinan
+msg_count_the_drawer_and_type	Kira laci dan taip jumlah tunai
+msg_counted_cash_cannot_be_negative	Tunai yang dikira tidak boleh negatif
+msg_creating_backup	Mencipta sandaran…
+msg_currency	Mata wang: {code}
+msg_customer_has_no_phone_number	Pelanggan tiada nombor telefon
+msg_customer_has_not_consented_to	Pelanggan belum bersetuju menerima mesej WhatsApp
+msg_days_must_be_a_number	Hari mesti nombor (1–90)
+msg_decode_image	Nyahkod imej: {e}
+msg_deleting_cloud_backup	Memadam sandaran awan…
+msg_device_gone	Peranti hilang
+msg_diagnostics_level	Tahap diagnostik: {level}
+msg_diagnostics_not_ready	Diagnostik belum sedia
+msg_downloaded_shelf_is_empty	Rak muat turun kosong
+msg_encode_webp	Kod WebP: {e}
+msg_enter_seconds_as_a_number	Masukkan saat sebagai nombor (3–60)
+msg_factor_must_be_a_number	Faktor mesti nombor > 0
+msg_finish_owner_pin_setup_before	Selesaikan persediaan PIN «Pemilik» sebelum menambah kakitangan
+msg_gateway_address_or_token_is	Alamat gateway atau token kosong
+msg_guest_name_required	Nama tetamu diperlukan
+msg_guests_can_t_be_negative	Bilangan tetamu tidak boleh negatif
+msg_guests_must_be_a_whole	Bilangan tetamu mesti nombor bulat
+msg_icon_selected_tap_save_brand	Ikon dipilih — ketik «Simpan jenama»
+msg_importing_the_menu_template_on	Mengimport templat menu pada peranti kedai…
+msg_items_must_be_a_number	Item mesti nombor (1–100)
+msg_local_wipe_done_cloud_delete	Pemadaman setempat selesai; pemadaman awan memerlukan sesi yang telah log masuk
+msg_login_saved_for	Log masuk disimpan untuk {who}
+msg_making_backup_copy	Membuat salinan sandaran…
+msg_menu_photos_ready	Foto menu sedia ({n})
+msg_missing_backups_import_branch_snapshot	Tiada backups/import_branch_snapshot.json
+msg_missing_product	Produk tiada
+msg_name_required	Nama diperlukan
+msg_new_pairing_code_devices_already	Kod berpasangan baharu {code} — peranti yang sudah berpasangan terus berfungsi
+msg_new_party_form_cleared	Pihak baharu — borang dikosongkan
+msg_no_autostart_folder_on_this	Tiada folder autostart pada sistem ini
+msg_no_books_open	Tiada lejar dibuka
+msg_no_branch_matches	Tiada cawangan sepadan dengan "{branch}"
+msg_no_home_folder_on_this	Tiada folder rumah pada sistem ini
+msg_no_local_server_tests_use	Tiada pelayan setempat (ujian menggunakan lejar sendiri)
+msg_no_local_server_yet_choose	Belum ada pelayan setempat — pilih «Mod pelayan»
+msg_no_menu_item_named	Tiada item menu bernama '{name}'
+msg_no_store_path_to_save	Tiada laluan storan untuk menyimpan pencetak
+msg_no_such_uncleared_movement	Tiada pergerakan belum dijelaskan sedemikian
+msg_not_a_picker_row	Bukan baris pemilih
+msg_not_a_unit_row	Bukan baris unit
+msg_not_allowed	Tidak dibenarkan
+msg_not_allowed_for_your_role	Tidak dibenarkan untuk peranan anda
+msg_not_allowed_to_change_whatsapp	Tidak dibenarkan mengubah persetujuan WhatsApp
+msg_not_allowed_to_change_whatsapp_2	Tidak dibenarkan mengubah tetapan WhatsApp
+msg_not_allowed_to_send_whatsapp	Tidak dibenarkan menghantar bil WhatsApp
+msg_not_allowed_to_test_whatsapp	Tidak dibenarkan menguji WhatsApp
+msg_not_base64	Bukan base64
+msg_nothing_called_in_stock	Tiada apa-apa bernama "{item}" dalam stok
+msg_nothing_to_attach	Tiada apa-apa untuk dilampirkan
+msg_os_document_needs_a_system	Dokumen OS memerlukan baris gilir cetak sistem — ini peranti terus. Pilih ESC/POS, atau gunakan baris gilir bernama.
+msg_only_owner_can_add_branches	Hanya «Pemilik» boleh menambah cawangan
+msg_only_owner_can_change_in	Hanya «Pemilik» boleh mengubah jenama dalam apl
+msg_only_owner_can_export_a	Hanya «Pemilik» boleh mengeksport hari cawangan
+msg_only_owner_can_import_a	Hanya «Pemilik» boleh mengimport hari cawangan
+msg_only_owner_can_see_the	Hanya «Pemilik» boleh melihat ringkasan gabungan
+msg_only_owner_can_switch_branch	Hanya «Pemilik» boleh menukar cawangan
+msg_opening_csv_picker	Membuka pemilih CSV…
+msg_opening_cash_cannot_be_negative	Tunai pembukaan tidak boleh negatif
+msg_opening_cloud_shop	Membuka kedai awan…
+msg_opening_credit_for	Kredit pembukaan untuk {party}
+msg_opening_file_picker	Membuka pemilih fail…
+msg_opening_icon_picker	Membuka pemilih ikon…
+msg_opening_image_picker	Membuka pemilih imej…
+msg_opening_logo_picker	Membuka pemilih logo…
+msg_opening_photo_picker	Membuka pemilih foto…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Pasangkan kaunter tambahan ini dengan peranti kedai dahulu
+msg_payment_qr_cleared	QR pembayaran dikosongkan
+msg_photo_selected	Foto dipilih: {file}
+msg_pick_a_category_first	Pilih kategori dahulu
+msg_pick_a_party_first_parties	Pilih pihak dahulu (tab «Pihak»)
+msg_pick_a_public_template	Pilih templat awam
+msg_pick_a_staff_member_to	Pilih kakitangan untuk disalin — bukan «Pemilik»
+msg_pick_a_template	Pilih templat
+msg_pick_who_to_edit_first	Pilih siapa yang hendak disunting dahulu — kemudian «Alih keluar yang dipilih»
+msg_picker_cancelled	Pemilih dibatalkan
+msg_preset	Pratetap: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Kuantiti mesti nombor bulat
+msg_quantity_must_be_more_than	Kuantiti mesti lebih daripada sifar
+msg_read_image	Baca imej: {e}
+msg_receipt_copied_file_not_saved	Resit disalin · fail tidak disimpan ({e})
+msg_reorder_level_must_be_a	Paras pesanan semula mesti nombor bulat
+msg_restored_from_the_books_before	Dipulihkan daripada {backup} — lejar sebelumnya disimpan sebagai {saved}
+msg_restoring_backup	Memulihkan sandaran…
+msg_restoring_from_cloud	Memulihkan daripada awan…
+msg_roll_up_ready	«Penggulungan ringkasan» sedia
+msg_select_an_entry_first	Pilih satu entri dahulu
+msg_server_database_missing	Pangkalan data pelayan tiada
+msg_server_not_found	Pelayan tidak dijumpai
+msg_set_a_upi_id_vpa	Tetapkan UPI ID (VPA) dalam «tetapan» → «Format bil»
+msg_set_amount_must_be_a	Jumlah tetapan mesti nombor
+msg_set_up_owner_first_then	Sediakan «Pemilik» dahulu, kemudian tambah kakitangan dalam «Pasukan»
+msg_sign_in_required	Perlu log masuk
+msg_sign_in_to_cloud_to	Log masuk ke awan untuk memadam sandaran
+msg_sign_in_to_cloud_to_2	Log masuk ke awan untuk memulihkan
+msg_stamp_cleared	Setem dikosongkan
+msg_starting_with_this_computer_is	«Mulakan dengan komputer ini» tiada di sini
+msg_station_not_found	Stesen tidak dijumpai
+msg_storage_error	Ralat storan: {e}
+msg_that_booking_is_no_longer	Tempahan itu tidak lagi dibuka
+msg_this_bill_has_no_customer	Bil ini tiada pelanggan — pilih pihak yang ada telefon dan persetujuan
+msg_this_install_already_has_a	Pemasangan ini sudah ada pelayan kedai — gunakan «tetapan» → «Sandaran» → «Pulihkan sandaran».
+msg_type_a_new_pin_a	Taip PIN baharu, kata laluan baharu, atau kedua-duanya
+msg_type_an_area_name_e	Taip nama kawasan (cth. AC)
+msg_type_like_buy_2_thali	Taip seperti: Beli 2 Thali dapat 1 Chaas
+msg_type_the_branch_name_to	Taip nama cawangan yang hendak ditukar
+msg_type_the_uncleared_from_the	Taip # belum dijelaskan daripada senarai
+msg_usb_printer_not_found_plug	Pencetak USB {vid}:{pid} tidak dijumpai — pasangkannya (OTG/host) atau gunakan host:9100
+msg_usb_printer_not_found_plug_2	Pencetak USB {vid}:{pid} tidak dijumpai — pasangkannya atau gunakan host:9100
+msg_usb_printing_is_not_supported	Pencetakan USB tidak disokong pada sistem ini
+msg_usb_write_failed_for_usb	Tulis USB gagal untuk usb:{key} — sambung dengan OTG dan berikan kebenaran USB
+msg_usb_has_no_cups_queue	USB {vid}:{pid} tiada baris gilir CUPS — tambah pencetak dalam Tetapan Sistem → Pencetak, atau gunakan host:9100
+msg_unknown_booking_status	Status tempahan tidak diketahui
+msg_unknown_picker_row	Baris pemilih tidak diketahui
+msg_unlock_as_owner_to_change	Buka kunci sebagai «Pemilik» untuk mengubah jenama
+msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud belum dikonfigurasi pada «Peranti pelayan»
+msg_whatsapp_key_file_is_damaged	Fail kunci WhatsApp rosak — «Putuskan sambungan» dan sambung semula
+msg_whatsapp_outcome_unknown_after_upload	Hasil WhatsApp tidak diketahui selepas muat naik — semak peti keluar sebelum cuba semula ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Hasil WhatsApp tidak diketahui — semak peti keluar sebelum cuba semula ({m})
+msg_windows_does_not_know_the	Windows tidak mengenali pencetak "{name}"
+msg_write_webp	Tulis WebP: {e}
+msg_you_cannot_change_your_own	Anda tidak boleh mengubah skrin atau hak anda sendiri — minta «Pemilik»
+msg_a_slip_could_not_be	satu slip tidak dapat dilukis atau dihantar (ralat dalaman) — cetak semula
+msg_bad_bluetooth_address	alamat Bluetooth tidak sah {mac}
+msg_bad_usb_id	id USB tidak sah
+msg_bad_usb_id_use_usb	id USB tidak sah {raw} — gunakan usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	tidak dapat membuka soket Bluetooth — adakah BlueZ dipasang dan Bluetooth dihidupkan?
+msg_cannot_open_usb_printer_windows	tidak dapat membuka pencetak USB {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	tidak dapat membuka {port} untuk {what} (Windows error {code}) — adakah ia dihidupkan dan dalam jangkauan?
+msg_cannot_open	tidak dapat membuka {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	tidak dapat mencapai pencetak Bluetooth {mac} ({err}) — pasangkannya dalam tetapan sistem dahulu
+msg_content_targets_exist_on_android	sasaran content:// hanya wujud pada Android
+msg_content_write_failed	tulis content:// gagal
+msg_decrypt_failed_reconnect_whatsapp_credential	nyahsulit gagal — sambung semula kelayakan WhatsApp
+msg_encrypt_failed	penyulitan gagal
+msg_full_patch_missing_books	tampalan penuh tiada lejar
+msg_held_job_could_not_be	kerja tertahan {job} tidak dapat dipadam (Windows error {code}); baca: {read}
+msg_last_session_mode_must_be	mod sesi terakhir mesti server atau client
+msg_lp_did_not_start	lp tidak bermula ({e})
+msg_lpstat_did_not_start	lpstat tidak bermula ({e})
+msg_missing_sec_websocket_key	tiada Sec-WebSocket-Key
+msg_no_bluetooth_com_port_for	tiada port COM Bluetooth untuk {mac} — pasangkan pencetak dan dayakan port bersiri
+msg_no_bluetooth_serial_device_for	tiada peranti bersiri Bluetooth untuk {mac} — pasangkan pencetak dalam Tetapan Sistem
+msg_no_printing_system_cups_add	tiada sistem pencetakan (CUPS) — tambah pencetak dapur sebagai host:9100 dalam «tetapan» → «Pencetak»
+msg_pick_a_real_printer	pilih pencetak sebenar
+msg_pick_the_kitchen_printer_by	pilih pencetak dapur mengikut nama, atau gunakan alamat rangkaian (host:9100) dalam «tetapan» → «Pencetak»
+msg_print_worker_failed_to_start	pekerja cetak gagal bermula ({e})
+msg_print_worker_stopped_restart_the	pekerja cetak berhenti — mulakan semula apl, kemudian cuba lagi
+msg_printing_is_not_supported_on	pencetakan tidak disokong pada sistem ini
+msg_secret_blob_too_short	blob rahsia terlalu pendek
+msg_the_driver_of_did_not	pemacu "{name}" tidak memberikan tetapannya
+msg_the_driver_of_did_not_2	pemacu "{name}" tidak dibuka
+msg_the_driver_of_does_not	pemacu "{name}" tidak menyatakan kertas yang ditetapkan
+msg_the_driver_of_does_not_2	pemacu {queue} tidak menyatakan kertas yang ditetapkan
+msg_the_driver_of_lists_no	pemacu {queue} tidak menyenaraikan saiz kertas
+msg_the_job_could_not_be	kerja cetak tidak dapat ditahan (Windows error {code})
+msg_the_job_s_size_could	saiz kerja cetak tidak dapat dibaca (Windows error {code})
+msg_the_paper_is_chosen_in	kertas dipilih dalam dialog cetak sistem
+msg_the_paper_sizes_of_could	saiz kertas {queue} tidak dapat dibaca ({e})
+msg_the_slip_could_not_be	slip tidak dapat dilukis
+msg_the_spooled_job_could_not	kerja dalam spool tidak dapat dibaca (Windows error {code}); saiz {size}
+msg_thermal_bytes_need_network_bluetooth	bait terma memerlukan Rangkaian, Bluetooth, USB atau baris gilir bernama — cetakan Android untuk dokumen OS
+msg_this_computer_has_no_default	komputer ini tiada pencetak lalai
+msg_this_computer_has_no_printing	komputer ini tiada sistem pencetakan (CUPS) — slip dibuka sebagai ganti
+msg_ws_closed	ws ditutup
+msg_ws_handshake_closed	jabat tangan ws ditutup
+msg_ws_handshake_too_large	jabat tangan ws terlalu besar
+msg_ws_send_failed	hantar ws gagal
+msg_ws_silent	ws senyap
+msg_ws_upgrade_refused	naik taraf ws ditolak: {why}
+msg_is_not_a_printer_address	{addr} bukan alamat pencetak
+msg_for_kitchen_tickets_prefer_a	{detail} — untuk tiket dapur, lebih baik guna alamat rangkaian (host:9100) dalam «tetapan» → «Pencetak»
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} memerlukan baris gilir CUPS raw atau gunakan host:9100
+msg_set_your_price_then_add	{name} — tetapkan harga anda, kemudian «Tambah item»
+msg_did_not_take_the_whole	{what} tidak menerima keseluruhan tiket
+msg_empty_file	Fail kosong
+msg_unknown_guest_list	Senarai tetamu tidak dikenali '{other}'
+msg_party_not_found	Pihak tidak ditemui
+msg_unknown_menu_template	Templat menu tidak dikenali '{template_id}'
+msg_csv_must_be_utf_8	CSV mestilah teks UTF-8
+msg_unknown_bank_movement	Pergerakan bank tidak dikenali
+msg_branch_not_found	Cawangan tidak ditemui
+msg_only_owner_or_admin_can	Hanya «Pemilik» atau «Admin» boleh mengosongkan sejarah
+msg_that_item_is_no_longer	Item itu tiada lagi dalam «Item»
+msg_private_code_must_be_digits	Kod peribadi mestilah {PRIVATE_CODE_LEN} digit
+msg_private_code_must_be_digits_2	Kod peribadi mestilah digit sahaja
+msg_unsupported_catalogue_index_schema_want	Skema indeks katalog tidak disokong: {n} (perlu {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Skema manifes katalog tidak disokong: {n} (perlu {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Manifes katalog tiada id
+msg_catalogue_manifest_missing_title	Manifes katalog tiada tajuk
+msg_template_id_required	Id templat diperlukan
+msg_unsafe_catalogue_path	Laluan katalog tidak selamat '{rel}'
+msg_download_state	keadaan muat turun: {e}
+msg_checksum_mismatch	Checksum tidak sepadan: {rel}
+msg_unsupported_items_index_schema_want	Skema indeks item tidak disokong: {n} (perlu {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Pek rak hanya untuk umum
+msg_stub_template	templat sementara: {e}
+msg_catalogue_manifest_missing_template	Manifes katalog tiada templat
+msg_template_checksum_mismatch	Checksum templat tidak sepadan
+msg_no_template_json_in	Tiada template.json dalam {path}
+msg_currency_scale_overflow	Skala mata wang melimpah
+msg_amount_overflow	Jumlah terlalu besar (limpahan)
+msg_money_overflow	Nilai wang terlalu besar (limpahan)
+msg_bad_modifier_price_for	Harga pilihan tidak sah untuk '{name}'
+msg_modifier_price_cannot_be_negative	Harga pilihan tidak boleh negatif
+msg_option_group_needs_a_name	Kumpulan pilihan memerlukan nama (cth. Saiz*: Kecil=199 atau Topping+3: …)
+msg_bad_max_after_in_use	Maksimum selepas + tidak sah dalam '{raw}' — guna Topping+3:
+msg_add_on_max_is_at	Maksimum tambahan ialah 20
+msg_bad_schedule_price_in	Harga jadual tidak sah dalam '{part}'
+msg_schedule_price_cannot_be_negative	Harga jadual tidak boleh negatif
+msg_schedule_window_needs_a_time	Tetingkap jadual memerlukan julat masa
+msg_schedule_needs_hh_mm_hh	Jadual memerlukan HH:MM-HH:MM dalam '{part}'
+msg_time_range_needs_hh_mm	Julat masa memerlukan HH:MM-HH:MM, diterima '{s}'
+msg_bad_time_want_hh_mm	Masa tidak sah '{s}' (perlu HH:MM)
+msg_bad_day	Hari tidak sah '{a}'
+msg_not_a_branch_snapshot	Bukan petikan cawangan: {e}
+msg_not_a_plain_http_s	bukan alamat http(s) biasa
+msg_a_development_build_talks_only	binaan pembangunan hanya berhubung dengan mesin ini atau LAN, bukan {host}
+msg_a_release_build_talks_to	binaan keluaran berhubung dengan pengeluaran melalui https sahaja
+msg_a_release_build_never_talks	binaan keluaran tidak pernah berhubung dengan alamat setempat atau LAN ({host})
+msg_type_a_range_like_d1	Taip julat seperti D1-D20
+msg_quantity_required	Kuantiti diperlukan
+msg_quantity_must_be_a_number	Kuantiti mestilah nombor
+msg_amount_required	Jumlah diperlukan
+msg_invalid_amount	Jumlah tidak sah
+msg_too_many_decimal_places	Terlalu banyak tempat perpuluhan
+msg_invalid_percent	Peratus tidak sah
+msg_percent_must_be_between_0	Peratus mestilah antara 0 dan 100
+msg_this_template_is_for_not	Templat ini untuk {app}, bukan Khaynjo
+msg_this_template_needs_a_newer	Templat ini memerlukan Khaynjo yang lebih baharu — kemas kini apl dahulu
+msg_windows_did_not_allow_it	Windows tidak membenarkannya (gesaan admin ditolak)
+msg_the_firewall_rule_was_not	Peraturan tembok api tidak ditambah — minta bantuan pemegang akaun admin PC ini
+msg_no_admin_prompt_on_this	Tiada gesaan admin pada komputer ini (pkexec: {e}) — buka TCP {DEFAULT_PORT} dan UDP {DISCOVERY_PORT} dalam tembok apinya
+msg_the_firewall_still_blocks_tcp	Tembok api masih menyekat TCP {DEFAULT_PORT} — bukanya dalam tetapan tembok api
+msg_could_not_free_port_for	Tidak dapat membebaskan port {DEFAULT_PORT} untuk kedai ini — mulakan semula apl
+msg_shop_lan_is_starting_tap	LAN kedai sedang bermula — ketik «Benarkan kasir tambahan» sekali lagi
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} sedang digunakan — tutup apl kedai yang lain pada komputer ini, kemudian ketik «Benarkan kasir tambahan» sekali lagi ({e})
+msg_every_sent_dish_is_skipped	Setiap hidangan yang dihantar dilangkau — ketik «Dalam cetakan» pada yang akan dicetak semula
+msg_missing_kot_id_send_a	Id KOT tiada — hantar KOT dahulu, kemudian cetak semula
+msg_kot_has_no_dishes_to	KOT {kot_no} tiada hidangan untuk dicetak
+msg_not_allowed_to_reprint_kitchen	Tidak dibenarkan mencetak semula untuk dapur: {name}
+msg_no_cancelled_dishes_on_this	Tiada hidangan yang dibatalkan pada pesanan ini
+msg_not_allowed_to_print_kitchen	Tidak dibenarkan mencetak untuk dapur: {name}
+msg_connection_closed_before_the_request	sambungan ditutup sebelum permintaan selesai
+msg_customer_not_found_pick_an	Pelanggan tidak ditemui — pilih pihak yang sedia ada
+msg_customer_required	Pelanggan diperlukan
+msg_bad_pay_method	kaedah bayaran tidak sah
+msg_table_not_found_2	meja tidak ditemui
+msg_needs_a_customer	{what} memerlukan pelanggan
+msg_multi_tender_sale_must_use	Jualan dengan beberapa cara bayaran mesti menggunakan kaedah bayaran split
+msg_amount_does_not_fit_in	Jumlah {value} tidak muat dalam integer 64-bit (limpahan)
+msg_expected_a_whole_number_got	Nombor bulat dijangka, diterima {value}
+msg_could_not_build_bill_image	tidak dapat membina imej bil
+msg_these_books_were_written_by	Lejar ini ditulis oleh Khaynjo yang lebih baharu (skema {from}). Pasang versi itu untuk membukanya — binaan ini hanya membuka skema {SCHEMA_VERSION} dan yang lebih lama. Fail anda tidak diubah.
+msg_could_not_check_the_books	Tidak dapat menyemak lejar: {e}
+msg_these_books_are_damaged_restore	Lejar ini rosak ({check}). Pulihkan sandaran daripada «tetapan → Sandaran» (atau salin .sqlite3 yang baik ke dalam folder sandaran). Fail tidak dinaik taraf.
+msg_owner_pin_is_already_set	PIN Pemilik sudah ditetapkan
+msg_pin_must_be_4_12	PIN mestilah 4–12 digit
+msg_owner_account_missing	Akaun Pemilik tiada
+msg_no_pin_reset_is_pending	Tiada tetapan semula PIN yang menunggu
+msg_choose_a_pin_other_than	Pilih PIN selain 0000
+msg_pairing_code_missing	kod berpasangan tiada
+msg_server_address_required	Alamat pelayan diperlukan
+msg_server_id_missing	id pelayan tiada
+msg_opening_credit_is_only_during	Kredit pembukaan hanya semasa persediaan
+msg_only_the_owner_can_seed	Hanya «Pemilik» boleh memasukkan kredit pembukaan
+msg_opening_balance_must_be_0	Baki pembukaan mestilah > 0
+msg_table_name_required	Nama meja diperlukan
+msg_a_table_named_already_exists	Meja bernama {name} sudah wujud
+msg_this_table_has_an_open	Meja ini ada pesanan terbuka — bilkan, pindahkan atau kosongkannya dahulu
+msg_product_not_found	Produk tidak ditemui
+msg_no_printer_for_that_place	Tiada pencetak untuk tempat itu — tetapkan satu pada peranti kedai
+msg_kitchen_no_station_does_not	Dapur (tiada stesen) tidak mencetak
+msg_enter_at_least_one_payment	Masukkan sekurang-kurangnya satu jumlah bayaran
+msg_do_not_nest_mixed_pay	Jangan letakkan bayaran campuran di dalam bayaran campuran
+msg_use_cash_upi_card_and	Guna «Tunai», «UPI», «Kad» dan/atau «Pada akaun»
+msg_each_tender_can_appear_only	Setiap cara bayaran hanya boleh muncul sekali
+msg_pick_a_customer_for_the	Pilih pelanggan untuk bahagian «Pada akaun»
+msg_payment_parts_must_equal_bill	Bahagian bayaran ({sum}) mesti sama dengan bil ({charged})
+msg_a_0_bill_needs_one	Bil ₹0 memerlukan satu cara bayaran pada ₹0
+msg_each_payment_amount_must_be	Setiap jumlah bayaran mestilah > 0
+msg_expense_must_be_0	Perbelanjaan mestilah > 0
+msg_not_allowed_to_log_expenses	Tidak dibenarkan merekod perbelanjaan
+msg_say_how_the_expense_was	Nyatakan cara perbelanjaan itu dibayar
+msg_payment_parts_must_equal_the	Bahagian bayaran ({sum}) mesti sama dengan perbelanjaan ({amount_paise})
+msg_each_part_must_be_0	Setiap bahagian mestilah > 0, dibayar dengan tunai, bank, UPI/rel bayaran segera, atau kad
+msg_amount_must_be_0	Jumlah mestilah > 0
+msg_not_allowed_to_post_bank	Tidak dibenarkan merekod pergerakan bank
+msg_bank_movement_not_found	Pergerakan bank tidak ditemui
+msg_unknown_language	Bahasa tidak dikenali
+msg_unknown_country_code	Kod negara tidak dikenali "{code}"
+msg_tax_rate_name_required	Nama kadar cukai diperlukan
+msg_tax_rate_must_be_between	Kadar cukai mestilah antara 0% dan 100%
+msg_tax_rate_not_found	Kadar cukai tidak ditemui
+msg_no_tax_rate_named_type	Tiada kadar cukai bernama "{typed}" — taip nama atau peratus
+msg_tax_must_be_between_0	Cukai % mestilah antara 0 dan 100
+msg_only_the_owner_can_change	Hanya «Pemilik» boleh mengubah kaunter tambahan
+msg_only_the_owner_can_change_2	Hanya «Pemilik» boleh mengubah jualan nilai sifar
+msg_period_must_be_1_90	Tempoh mestilah 1–90 hari
+msg_show_between_1_and_100	Tunjukkan antara 1 dan 100 item
+msg_use_jpg_jpeg_png_or	Guna jpg, jpeg, png atau webp (disimpan sebagai WebP)
+msg_business_name_required	Nama perniagaan diperlukan
+msg_active_branch_missing	Cawangan aktif tiada
+msg_branch_name_required	Nama cawangan diperlukan
+msg_branch_name_already_used	Nama cawangan sudah digunakan
+msg_category_not_found	Kategori tidak ditemui
+msg_category_name_required	Nama kategori diperlukan
+msg_station_name_required	Nama stesen diperlukan
+msg_a_kitchen_station_named_already	Stesen dapur bernama {name} sudah wujud
+msg_station_required	Stesen diperlukan
+msg_stock_change_must_not_be	Perubahan stok tidak boleh sifar
+msg_not_enough_stock_for_on	Stok tidak mencukupi untuk {item}: {on_hand} dalam tangan
+msg_purchase_needs_at_least_one	Pembelian memerlukan sekurang-kurangnya satu item
+msg_on_account_purchase_needs_a	Pembelian atas akaun memerlukan pihak pembekal
+msg_supplier_party_not_found	Pihak pembekal tidak ditemui
+msg_purchase_quantity_must_be_0	Kuantiti pembelian mestilah > 0
+msg_unit_cost_cannot_be_negative	Kos seunit tidak boleh negatif
+msg_product_not_found_2	Produk tidak ditemui: {product_id}
+msg_type_delete_cloud_to_wipe	Taip DELETE CLOUD untuk turut memadam sandaran awan
+msg_snapshot_has_no_branch_id	Petikan tiada id cawangan
+msg_that_snapshot_is_from_this	Petikan itu daripada cawangan peranti ini sendiri
+msg_type_the_variants_e_g	Taip varian, cth. Separuh=120, Penuh=200
+msg_note_text_required	Teks nota diperlukan
+msg_use_jpg_jpeg_png_or_2	Guna jpg, jpeg, png atau webp
+msg_use_pdf_or_txt	Guna pdf atau txt
+msg_unknown_attachment_entity	Entiti lampiran tidak dikenali
+msg_no_file_on_this_attachment	Tiada fail pada lampiran ini
+msg_credit_limit_exceeded_outstanding_limit	Had kredit melebihi: tertunggak {owed} / had {limit} (paise)
+msg_not_enough_stock_for_on_2	Stok tidak mencukupi untuk {item}: {on_hand} dalam tangan, {qty} pada bil
+msg_voucher_balance_changed_clear_redeem	Baki baucar berubah — kosongkan penebusan dan cuba lagi
+msg_split_parts_must_equal_bill	Bahagian pisahan ({sum}) mesti sama dengan bil ({total_paise})
+msg_amend_reason_required	Sebab pindaan diperlukan
+msg_only_completed_sales_can_be	Hanya jualan yang selesai boleh dipinda
+msg_sale_not_found_or_not	Jualan tidak ditemui atau tidak boleh dipinda
+msg_not_allowed_to_void	Tidak dibenarkan membatalkan
+msg_void_reason_required	Sebab pembatalan diperlukan
+msg_sale_not_found_or_already	Jualan tidak ditemui atau sudah dibatalkan
+msg_not_allowed_to_undo	Tidak dibenarkan membuat asal
+msg_sale_already_voided	Jualan sudah dibatalkan
+msg_too_late_to_undo_void	Terlambat untuk membuat asal — batalkan jualan daripada «Lejar hari»
+msg_only_the_seller_can_undo	Hanya penjual boleh membuat asal jualan ini
+msg_not_allowed_to_refund	Tidak dibenarkan membuat bayaran balik
+msg_refund_reason_required	Sebab bayaran balik diperlukan
+msg_sale_not_found_or_not_2	Jualan tidak ditemui atau tidak boleh dibayar balik
+msg_only_the_owner_can_forget	Hanya «Pemilik» boleh melupakan peranti yang dipasangkan
+msg_only_the_owner_can_change_3	Hanya «Pemilik» boleh mengubah kod berpasangan
+msg_the_two_pins_do_not	Kedua-dua PIN tidak sepadan
+msg_emergency_pin_must_be_4	PIN kecemasan mestilah 4–12 digit
+msg_choose_a_pin_that_is	Pilih PIN yang bukan PIN buka kunci sesiapa pun (termasuk anda)
+msg_choose_a_pin_that_is_2	Pilih PIN yang bukan kata laluan log masuk sesiapa pun
+msg_emergency_server_login_needs_a	Log masuk pelayan kecemasan memerlukan nama pengguna atau e-mel
+msg_the_two_passwords_do_not	Kedua-dua kata laluan tidak sepadan
+msg_emergency_server_password_must_be	Kata laluan pelayan kecemasan mestilah sekurang-kurangnya 6 aksara
+msg_choose_a_password_that_is	Pilih kata laluan yang bukan kata laluan log masuk sesiapa pun
+msg_choose_a_password_that_is_2	Pilih kata laluan yang bukan PIN buka kunci sesiapa pun
+msg_choose_a_username_that_is	Pilih nama pengguna yang bukan log masuk kakitangan sesiapa pun
+msg_choose_a_username_that_is_2	Pilih nama pengguna yang bukan e-mel awan biasa anda
+msg_pick_staff_not_owner_for	Pilih «Kakitangan», bukan «Pemilik», untuk laluan buka kunci ini
+msg_owner_admin_or_manager_pin	PIN «Pemilik», «Admin» atau «Pengurus» diperlukan untuk meluluskan ini
+msg_that_pin_is_not_an	PIN itu bukan PIN «Pemilik», «Admin» atau «Pengurus»
+msg_could_not_allocate_a_free	Tidak dapat memperuntukkan nama pengguna yang bebas
+msg_staff_name_required	Nama kakitangan diperlukan
+msg_username_required	Nama pengguna diperlukan
+msg_username_is_already_used_pick	Nama pengguna "{login_id}" sudah digunakan — pilih yang lain
+msg_not_allowed_to_manage_team	Tidak dibenarkan mengurus pasukan
+msg_cannot_create_or_assign_owner	Tidak boleh mencipta atau menetapkan «Pemilik» dengan cara ini
+msg_cannot_give_a_job_above	Tidak boleh memberi jawatan yang lebih tinggi daripada jawatan anda
+msg_cannot_grant_screens_you_do	Tidak boleh memberi skrin yang anda sendiri tiada
+msg_cannot_grant_rights_you_do	Tidak boleh memberi hak yang anda sendiri tiada
+msg_cannot_change_owner_this_way	Tidak boleh mengubah «Pemilik» dengan cara ini
+msg_only_the_owner_can_change_4	Hanya «Pemilik» boleh mengubah seseorang yang lebih tinggi daripada jawatan anda
+msg_staff_not_found	Kakitangan tidak ditemui
+msg_cannot_change_owner_permissions_this	Tidak boleh mengubah kebenaran «Pemilik» dengan cara ini
+msg_staff_not_found_or_is	Kakitangan tidak ditemui atau ialah «Pemilik»
+msg_cannot_change_owner_login_this	Tidak boleh mengubah log masuk «Pemilik» dengan cara ini
+msg_password_must_be_at_least	Kata laluan mestilah sekurang-kurangnya 4 aksara
+msg_only_the_user_can_change	Hanya pengguna itu sendiri boleh mengubah kata laluannya
+msg_only_you_can_change_your	Hanya anda boleh mengubah PIN anda sendiri
+msg_only_they_can_change_their	Hanya orang itu sendiri boleh mengubah PIN mereka
+msg_cannot_deactivate_yourself	Anda tidak boleh menyahaktifkan diri sendiri
+msg_table_is_already_in_use	Meja sudah digunakan
+msg_table_is_not_running	Meja tidak sedang digunakan
+msg_this_table_has_an_open_2	Meja ini ada bil terbuka — rekod bayaran dahulu, kemudian meja akan dilepaskan
+msg_not_allowed_for_kitchen	Tidak dibenarkan untuk dapur
+msg_ticket_already_finished	Tiket sudah selesai
+msg_only_a_finished_ticket_can	Hanya tiket yang selesai boleh dipanggil semula
+msg_that_ticket_is_too_old	Tiket itu terlalu lama untuk dipanggil semula
+msg_cannot_recall_this_ticket	Tidak dapat memanggil semula tiket ini
+msg_scheme_name_required	Nama skim diperlukan
+msg_party_name_required	Nama pihak diperlukan
+msg_has_a_debtor_advance_balance	{name} ada baki penghutang/pendahuluan — selesaikan atau hapus kira sebelum memadam
+msg_has_a_creditor_ap_balance	{name} ada baki pemiutang (AP) — bayar atau hapus kira sebelum memadam
+msg_not_allowed_to_collect_credit	Tidak dibenarkan mengutip kredit
+msg_use_cash_upi_rail_or	Guna «Tunai», UPI/rel bayaran segera atau «Kad»
+msg_only_owner_manager_can_write	Hanya «Pemilik»/«Pengurus» boleh menghapus kira kredit
+msg_nothing_to_write_off_balance	Tiada apa untuk dihapus kira — baki sudah kosong
+msg_write_off_needs_a_reason	Hapus kira memerlukan sebab
+msg_nothing_payable_for_this_party	Tiada apa yang perlu dibayar kepada pihak ini
+msg_only_owner_manager_can_write_2	Hanya «Pemilik»/«Pengurus» boleh menghapus kira hutang belum bayar
+msg_nothing_to_write_off	Tiada apa untuk dihapus kira
+msg_only_the_owner_can_change_5	Hanya «Pemilik» boleh mengubah unit yang muncul dalam pemilih
+msg_unknown_unit	Unit tidak dikenali '{code}'
+msg_unit_code_and_name_required	Kod dan nama unit diperlukan
+msg_is_a_currency_not_a	'{code}' ialah mata wang, bukan unit ukuran — wang tidak pernah ditukar seperti berat atau panjang
+msg_need_two_different_unit_codes	Perlukan dua kod unit yang berbeza
+msg_conversion_factor_must_be_0	Faktor penukaran mestilah > 0
+msg_unit_does_not_exist_add	Unit '{code}' tidak wujud — tambah unit itu dahulu
+msg_is_a_standard_unit_its	'{from_code}' ialah unit standard — penukarannya tetap dan automatik. Tentukan unit yang satu lagi (cth. 1 guni = 25 kg)
+msg_cannot_link_to_different_kinds	Tidak boleh memautkan {from_code} ({a}) kepada {to_code} ({b}) — jenis ukuran berbeza
+msg_that_would_make_a_loop	Itu akan membentuk gelung — '{to_code}' sudah membawa kembali kepada '{from_code}'
+msg_cannot_convert_to_different_kinds	Tidak boleh menukar {from_code} ({from_family}) kepada {to_code} ({to_family}) — jenis ukuran berbeza
+msg_converted_quantity_is_too_large	Kuantiti yang ditukar terlalu besar
+msg_could_not_write_the_backup	Tidak dapat menulis sandaran ke {path}: {e}
+msg_could_not_copy_the_backup	Tidak dapat menyalin sandaran ke {path}: {e}
+msg_no_backup_at	Tiada sandaran di {path}
+msg_could_not_restore_the_books	Tidak dapat memulihkan — lejar sedang sibuk; cuba lagi
+msg_not_enough_stock_for_on_3	Stok tidak mencukupi untuk {name}: {on_hand} dalam tangan, pindaan memerlukan {qty}
+msg_is_damaged_pick_another_backup	{file} rosak ({check}) — pilih sandaran lain
+msg_is_another_app_s_backup	{file} ialah sandaran apl lain, bukan lejar ini
+msg_was_made_by_a_newer	{file} dibuat oleh Khaynjo yang lebih baharu (skema {n}); binaan ini membuka sehingga skema {SCHEMA_VERSION}
+msg_bad_counter_draft	Draf kaunter tidak sah: {e}
+msg_no_open_counter_draft_with	Tiada draf kaunter terbuka dengan id itu
+msg_nothing_to_park_add_items	Tiada apa untuk diketepikan — tambah item ke troli
+msg_that_counter_draft_is_no	Draf kaunter itu tidak lagi terbuka
+msg_waitlist_entry_not_found_or	Entri senarai tunggu tidak ditemui atau sudah diberi tempat duduk
+msg_waitlist_entry_not_found	Entri senarai tunggu tidak ditemui
+msg_only_unsent_lines_can_change	Hanya baris yang belum dihantar boleh menukar dapur
+msg_no_open_order_on_that	Tiada pesanan terbuka pada meja itu
+msg_no_open_bill	Tiada bil terbuka
+msg_need_at_least_as_many	Perlu sekurang-kurangnya sama banyak item dengan tetamu untuk dibahagi sama rata
+msg_assign_seat_numbers_on_at	Tetapkan nombor tempat duduk pada sekurang-kurangnya dua kumpulan item dahulu
+msg_no_items_in_that_category	Tiada item dalam kategori itu
+msg_price_cannot_be_negative	Harga tidak boleh negatif
+msg_give_a_percent_or_a	Berikan peratus atau jumlah tetap
+msg_top_up_must_be_positive	Tambah nilai mestilah positif
+msg_spend_must_be_positive	Perbelanjaan mestilah positif
+msg_wallet_has_only	Baki dompet hanya {amount}
+msg_voucher_code_required	Kod baucar diperlukan
+msg_voucher_amount_must_be_positive	Jumlah baucar mestilah positif
+msg_voucher_not_found	Baucar tidak ditemui
+msg_wrong_pin	PIN salah
+msg_is_already_clocked_in	{name} sudah daftar masuk
+msg_is_not_clocked_in	{name} belum daftar masuk
+msg_add_at_least_one_line	Tambah sekurang-kurangnya satu baris
+msg_purchase_order_not_found	Pesanan belian tidak ditemui
+msg_po_already_received_or_cancelled	Pesanan belian sudah diterima atau dibatalkan
+msg_unknown_product	Produk tidak dikenali {pid}
+msg_no_lines_to_transfer	Tiada baris untuk dipindahkan
+msg_bad_transfer_file	Fail pindahan tidak sah: {e}
+msg_bad_aggregator_file	Fail platform penghantaran tidak sah: {e}
+msg_at_most_dishes_at_a	Paling banyak {GUEST_ORDER_MAX_ITEMS} hidangan pada satu masa
+msg_no_owner_on_books	Tiada pemilik dalam lejar
+msg_that_dish_is_not_on	Hidangan itu tiada dalam menu tetamu — tiada apa yang ditambah
+msg_type_a_message_first	Taip mesej dahulu
+msg_channel_must_be_sms_or	Saluran mestilah sms atau whatsapp
+msg_is_not_a_quantity	"{value}" bukan kuantiti
+msg_must_be_more_than_0	"{value}" mestilah lebih daripada 0
+msg_write_as_item_quantity_e	Tulis "{part}" sebagai Item=kuantiti, cth. Beras=0.2
+msg_reorder_level_can_t_be	Paras pesanan semula tidak boleh negatif
+msg_missing_kot_id	Id KOT tiada
+msg_unknown_kot	KOT tidak dikenali: {id}
+msg_use_numbers_like_1_to	Guna nombor seperti 1 hingga 20
+msg_add_at_most_200_tables	Tambah paling banyak 200 meja pada satu masa
+msg_stock_move_missing_id	stock.move tiada id
+msg_stock_ran_out_while_charging	Stok habis semasa mengecaj {product_id}
+msg_read	Baca {path}: {e}
+msg_write	Tulis {path}: {e}
+msg_only_the_owner_can_export	Hanya «Pemilik» boleh mengeksport kedai sebagai templat
+msg_is_not_empty	{path} tidak kosong
+msg_scheme_names_an_item_that	Skim {scheme} menamakan item yang tiada lagi dalam menu
+msg_no_usable_template_json_in	Tiada template.json yang boleh digunakan dalam {path}: {e}
+msg_tax_rate_must_be_between_2	Kadar cukai {name}: mestilah antara 0% dan 100%
+msg_recipe_names_not_in_this	{dish}: resipi menamakan {item} — tiada dalam templat ini
+msg_scheme_no_item_named	Skim {scheme}: tiada item bernama {name}
+msg_shop_logo	Logo kedai: {e}
+msg_unknown_staff_role	Peranan kakitangan tidak dikenali '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip tidak dikenali '{other}' dalam shop_defaults.json
+msg_write_thumb	Tulis lakaran kecil: {e}
+msg_type_the_amount_first	Taip jumlah dahulu
+msg_only_one_way_can_be	Hanya satu cara boleh dibiarkan kosong (ia mengambil bakinya)
+msg_each_way_needs_an_amount	Setiap cara memerlukan jumlah melebihi sifar
+msg_the_other_ways_already_cover	Cara-cara lain sudah menampung jumlah itu — buang yang kosong
+msg_the_ways_add_up_to	Jumlah semua cara ialah {:.2}, bukan {:.2}
 msg_no_table_named	Tiada meja bernama "{name}"
 msg_cancelled_no_slip	{item} dibatalkan — dipaparkan pada skrin «Dapur»; autocetak KOT dimatikan, jadi tiada slip pembatalan
 msg_cancelled_slip	{item} dibatalkan — dapur menerima slip pembatalan
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	pesanan kini berstatus «Bil»; mencetaknya sekali lagi 
 msg_no_bill_printer	Bil tidak dicetak — tiada pencetak bil: tetapan → Format bil & KOT → Bil → Pencetak untuk bil
 dc_bills	{n} bil
 dc_one_bill	1 bil
+rp_today_by_close	Hari ini (ikut tutup hari)
+rp_today_by_midnight	Hari ini (hingga tengah malam)
+rp_outstanding_pack	Tertunggak / debit–kredit
+rp_debit_credit	Debit / kredit (lejar pihak)
+rp_party_aging	Baki tertunggak pihak (penuaan)
+rp_whom_we_owe	Kepada siapa kita berhutang (AP)
+rp_party_net	Kedudukan bersih pihak
+rp_balance_sheet_title	{venue} — kunci kira-kira (operasi)
+rp_assets	Aset
+rp_liabilities	Liabiliti
+rp_recent_bank	Bank / buku tunai terkini
+rp_period_books	Lejar tempoh {from} → {to}
+rp_dr_row	Dt {party} · {amount}
+rp_cr_row	Kt {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} hari · semasa
+rp_aging_due	{party} · {amount} · {n} hari · cukup tempoh
+rp_aging_overdue	{party} · {amount} · {n} hari · lewat tempoh
+rp_aging_advance	{party} · {amount} · pendahuluan
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} hari · semasa
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} hari · cukup tempoh
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} hari · lewat tempoh
+rp_net_they_owe	{party} · Belum terima {ar} · Belum bayar {ap} · bersih {net} (mereka berhutang)
+rp_net_we_owe	{party} · Belum terima {ar} · Belum bayar {ap} · bersih {net} (kita berhutang)
+rp_net_squared	{party} · Belum terima {ar} · Belum bayar {ap} · bersih {net} (selesai)
+rp_as_of	Pada {date}
+rp_no_balances	Tiada baki.
+rp_no_open_balances	Tiada baki terbuka.
+rp_no_open_payables	Tiada hutang terbuka.
+rp_no_ar_ap	Tiada baki belum terima/bayar.
+rp_no_bank_posts	Belum ada catatan bank.
+rp_move_till_to_bank	{day} Kaunter → bank {amount}
+rp_move_bank_to_till	{day} Bank → kaunter {amount}
+rp_move_bank_in	{day} Masuk bank {amount}
+rp_move_bank_out	{day} Keluar bank {amount}
+rp_bills	Bil
+rp_items_sold	Item terjual
+rp_revenue	Hasil
+rp_cogs	Kos jualan
+rp_gross	Kasar (hasil − kos jualan)
+rp_net_after_expenses	Bersih (kasar − perbelanjaan)
+rp_bank_balance_now	Baki bank kini
+rp_they_owe_us	Mereka berhutang (debit / belum terima)
+rp_we_owe_them	Kita berhutang (kredit / belum bayar)
+rp_total_debit	Jumlah debit (belum terima)
+rp_total_credit	Jumlah kredit (belum bayar)
+rp_age_0_7	0–7 hari
+rp_age_8_30	8–30 hari
+rp_age_31	31+ hari
+rp_advances_held	Pendahuluan dipegang
+rp_total_we_owe	Jumlah hutang kita
+rp_cash_in_hand	Tunai di tangan (kaunter)
+rp_debtors	Penghutang (mereka berhutang)
+rp_total_assets	Jumlah aset
+rp_creditors	Pemiutang (kita berhutang)
+rp_total_liabilities	Jumlah liabiliti
+rp_net_position	Kedudukan bersih (aset − liabiliti)

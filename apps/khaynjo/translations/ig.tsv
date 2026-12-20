@@ -1447,6 +1447,545 @@ msg_table_order_changed	Iwu tebụl a agbanweela — lelee ya, wee «Nakọta �
 msg_cloud_delete_pending	Ehichapụbeghị nchekwa igwe ojii ({why}). Mmekọrịta igwe ojii ka gbanyụrụ ruo mgbe e hichapụrụ ya; Khaynjo ka na-anwa.
 msg_cloud_sign_in_ended	Nbanye gị na igwe ojii Khaynjo akwụsịla, ya mere ụlọ ahịa a anaghị echekwa. Banye ọzọ na Ntọala → Akaụntụ Khaynjo.
 msg_cloud_changes_held	Enweghị ike ichekwa mgbanwe {n}: igwe ojii Khaynjo debere ha n'otu akụkụ. Ha ka nọ na ngwaọrụ a; a na-echekwa mgbanwe ndị ọhụrụ dịka a na-emekarị.
+msg_cloud_no_plan	Ụlọ ahịa a enweghị atụmatụ igwe ojii ozugbo — a naghị echekwa ihe ọ bụla na igwe ojii. Igbe ego na-arụ ọrụ dịka ọ dị na mbụ.
+msg_cloud_plan_ended	Atụmatụ igwe ojii nke ụlọ ahịa a akwụsịla — a naghị echekwa ihe ọ bụla na igwe ojii. Igbe ego na-arụ ọrụ dịka ọ dị na mbụ.
+msg_cloud_support_only	Atụmatụ ụlọ ahịa a bụ naanị nkwado — nchekwa igwe ojii esoghị na ya.
+msg_cloud_retrieve_only	Atụmatụ igwe ojii nke ụlọ ahịa a akwụsịla. A ka nwere ike iweta mbipụta ya dị na igwe ojii; a naghị echekwa mgbanwe ọhụrụ.
+msg_cloud_caught_up	Ekwekọọla na igwe ojii.
+msg_cloud_sync_in_progress	Mmekọrịta na-aga n'ihu…
+msg_cloud_paused_after_wipe	Akwụsịtụrụ mmekọrịta mgbe ehichapụchara — «Weghachi» ma ọ bụ «Malite ọhụrụ» na «Nchekwa».
+msg_cloud_not_backed_up	Echekwabeghị mgbanwe {n}.
+msg_cloud_waiting_to_apply	Mgbanwe igwe ojii {n} na-eche ka etinye ha.
+msg_cloud_unsent_and_waiting	Mgbanwe {unsent} ezipụbeghị na ngwaọrụ a, {n} si na igwe ojii na-eche ka etinye ha.
+msg_cloud_sync_sent_received	Mmekọrịta igwe ojii: ezipụrụ {n} · natara {total} · {state}
+msg_cloud_plan_live_size	Igwe ojii ozugbo · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	Igwe ojii ozugbo
+msg_cloud_plan_paid_until	Atụmatụ igwe ojii nke ụlọ ahịa a: {plan}, akwụọla ụgwọ ruo {date}.
+msg_cloud_plan_open_ended	Atụmatụ igwe ojii nke ụlọ ahịa a: {plan}.
+msg_cloud_plan_in_grace	Atụmatụ igwe ojii nke ụlọ ahịa a kwụsịrị na {date}. Ọ ka na-echekwa obere oge; megharịa ya site na «Ụlọ ahịa igwe ojii».
+msg_did_not_finish_a_page	“{name}” emechaghị otu peeji
+msg_did_not_finish_the_job	“{name}” emechaghị ọrụ ahụ
+msg_did_not_start_a_page	“{name}” ebidoghị otu peeji
+msg_did_not_take_the_job	“{name}” anabataghị ọrụ ahụ
+msg_did_not_take_the_page	“{name}” anabataghị peeji ahụ
+msg_took_none_of_the_job	“{printer}” anabataghị akụkụ ọ bụla nke ọrụ ahụ
+msg_amount_cannot_be_negative	Ego ahụ enweghị ike ịdị n'okpuru efu
+msg_android_printmanager_refused_the_image	Android PrintManager jụrụ ọrụ foto ahụ
+msg_android_printmanager_refused_the_job	Android PrintManager jụrụ ọrụ ahụ
+msg_android_has_no_system_printer	Android enweghị draịva igwe mbipụta sistemụ maka tiketi kichin — jiri adreesị netwọk (host:9100) na Ntọala → Igwe mbipụta
+msg_android_print_service_is_only	Ọrụ mbipụta Android dị naanị na Android
+msg_app_template_is_not_offered	Anaghị enye ndebiri ngwa ugbu a
+msg_area_order_saved	Echekwala usoro mpaghara
+msg_at_most_custom_bill_lines	Ahịrị ụgwọ ahaziri ahazi agaghị agafe {n}
+msg_at_most_custom_kot_lines	Ahịrị KOT ahaziri ahazi agaghị agafe {n}
+msg_backup_created	Emepụtala nchekwa
+msg_bluetooth_address_must_be_six	Adreesị Bluetooth ga-abụrịrị baịt isii (enwetara {s}) — jiri bt:AA:BB:CC:DD:EE:FF
+msg_bluetooth_printing_is_not_supported	Sistemụ a anaghị akwado mbipụta Bluetooth
+msg_bluetooth_write_failed_for_pair	Ide Bluetooth dara maka {mac} — jikọọ igwe mbipụta ahụ, ma ọ bụrụ na Android rịọ ka ikwe “Ngwaọrụ ndị dị nso”, kwe ya ma bipụta ọzọ
+msg_book_selected_add_opening_items	Ahọpụtala akwụkwọ — tinye ihe mmalite / kredit n'okpuru, wee pịa «Emeela — mepee akwụkwọ»
+msg_booking_not_found	Ahụghị ndokwa ahụ
+msg_busy	Na-arụ ọrụ
+msg_cancelled	Akagbuola
+msg_cannot_change_owner_setup_this	Enweghị ike ịgbanwe nhazi Onye nwe n'ụzọ a
+msg_category_set_to_add_or	Edobere ụdị ka ọ bụrụ {category} — tinye ma ọ bụ chekwaa ihe ahụ ka ọ banye ebe ahụ
+msg_checking_whatsapp	Na-enyocha WhatsApp…
+msg_could_not_read_that_backup	Enweghị ike ịgụ nchekwa ahụ
+msg_could_not_read_that_photo	Enweghị ike ịgụ foto ahụ
+msg_could_not_read_the_category	Enweghị ike ịgụ foto ụdị ahụ: {e}
+msg_could_not_read_the_file	Enweghị ike ịgụ faịlụ ahụ: {e}
+msg_could_not_read_the_icon	Enweghị ike ịgụ akara ngosi ahụ: {e}
+msg_could_not_read_the_photo	Enweghị ike ịgụ foto ahụ: {e}
+msg_could_not_read_the_picture	Enweghị ike ịgụ onyonyo ahụ: {e}
+msg_could_not_remove_they_are	Enweghị ike iwepụ {removed_name} — ọ ka nọ n'otu ahụ
+msg_could_not_start_the_copy	Enweghị ike ịmalite ịdetuo
+msg_count_the_drawer_and_type	Gụọ ego dị n'akpati wee dee ego ahụ
+msg_counted_cash_cannot_be_negative	Ego a gụrụ enweghị ike ịdị n'okpuru efu
+msg_creating_backup	Na-emepụta nchekwa…
+msg_currency	Ego mba: {code}
+msg_customer_has_no_phone_number	Onye ahịa enweghị nọmba ekwentị
+msg_customer_has_not_consented_to	Onye ahịa ekweghị ka e zitere ya ozi WhatsApp
+msg_days_must_be_a_number	Ụbọchị ga-abụrịrị nọmba (1–90)
+msg_decode_image	Ịkọwapụta onyonyo: {e}
+msg_deleting_cloud_backup	Na-ehichapụ nchekwa igwe ojii…
+msg_device_gone	Ngwaọrụ apụọla
+msg_diagnostics_level	Ọkwa nchọpụta nsogbu: {level}
+msg_diagnostics_not_ready	Nchọpụta nsogbu adịbeghị njikere
+msg_downloaded_shelf_is_empty	Shelf ebudatara tọgbọ chakoo
+msg_encode_webp	Itinye WebP: {e}
+msg_enter_seconds_as_a_number	Tinye sekọnd dịka nọmba (3–60)
+msg_factor_must_be_a_number	Ọnụọgụ ntụgharị ga-abụrịrị nọmba > 0
+msg_finish_owner_pin_setup_before	Mechaa nhazi PIN Onye nwe tupu ị tinye ndị ọrụ
+msg_gateway_address_or_token_is	Adreesị gateway ma ọ bụ tokin tọgbọ chakoo
+msg_guest_name_required	A chọrọ aha ọbịa
+msg_guests_can_t_be_negative	Ọnụ ọgụgụ ndị ọbịa enweghị ike ịdị n'okpuru efu
+msg_guests_must_be_a_whole	Ọnụ ọgụgụ ndị ọbịa ga-abụrịrị nọmba zuru oke
+msg_icon_selected_tap_save_brand	Ahọpụtala akara ngosi — kpatụ «Chekwaa akara»
+msg_importing_the_menu_template_on	Na-ebubata ndebiri menu na ngwaọrụ ụlọ ahịa…
+msg_items_must_be_a_number	Ihe ga-abụrịrị nọmba (1–100)
+msg_local_wipe_done_cloud_delete	Ehichapụla n'ime ngwaọrụ; ihichapụ n'igwe ojii chọrọ nnọkọ banyere
+msg_login_saved_for	Echekwala nbanye maka {who}
+msg_making_backup_copy	Na-eme nchekwa…
+msg_menu_photos_ready	Foto menu adịla njikere ({n})
+msg_missing_backups_import_branch_snapshot	Enweghị backups/import_branch_snapshot.json
+msg_missing_product	Ngwaahịa adịghị
+msg_name_required	A chọrọ aha
+msg_new_pairing_code_devices_already	Koodu njikọ ọhụrụ {code} — ngwaọrụ ndị ejikọlarị ga-aga n'ihu ịrụ ọrụ
+msg_new_party_form_cleared	Onye mmekọ ọhụrụ — ehichapụla fọm ahụ
+msg_no_autostart_folder_on_this	Enweghị folda mmalite onwe ya na sistemụ a
+msg_no_books_open	Ọ dịghị akwụkwọ mepere emepe
+msg_no_branch_matches	Ọ dịghị alaka kwekọrọ na “{branch}”
+msg_no_home_folder_on_this	Enweghị folda ụlọ na sistemụ a
+msg_no_local_server_tests_use	Enweghị sava mpaghara (ule na-eji akwụkwọ nke ha)
+msg_no_local_server_yet_choose	Enwebeghị sava mpaghara — họrọ Ụdị Sava
+msg_no_menu_item_named	Ọ dịghị ihe menu aha ya bụ ‘{name}’
+msg_no_store_path_to_save	Enweghị ụzọ nchekwa iji chekwaa igwe mbipụta
+msg_no_such_uncleared_movement	Ọ dịghị mmegharị a na-edozibeghị dị otú ahụ
+msg_not_a_picker_row	Ọ bụghị ahịrị nhọrọ
+msg_not_a_unit_row	Ọ bụghị ahịrị otu
+msg_not_allowed	Anaghị ekwe
+msg_not_allowed_for_your_role	Anaghị ekwe maka ọrụ gị
+msg_not_allowed_to_change_whatsapp	Anaghị ekwe ka ị gbanwee nkwenye WhatsApp
+msg_not_allowed_to_change_whatsapp_2	Anaghị ekwe ka ị gbanwee ntọala WhatsApp
+msg_not_allowed_to_send_whatsapp	Anaghị ekwe ka ị zipu ụgwọ site na WhatsApp
+msg_not_allowed_to_test_whatsapp	Anaghị ekwe ka ị nwalee WhatsApp
+msg_not_base64	Ọ bụghị base64
+msg_nothing_called_in_stock	Ọ dịghị ihe a na-akpọ “{item}” n'ngwaahịa dị
+msg_nothing_to_attach	Ọ dịghị ihe a ga-agbakwunye
+msg_os_document_needs_a_system	Akwụkwọ OS chọrọ ahịrị mbipụta sistemụ — nke a bụ ngwaọrụ jikọrọ ozugbo. Họrọ ESC/POS, ma ọ bụ jiri ahịrị nwere aha.
+msg_only_owner_can_add_branches	Naanị Onye nwe nwere ike itinye alaka
+msg_only_owner_can_change_in	Naanị Onye nwe nwere ike ịgbanwe akara n'ime ngwa
+msg_only_owner_can_export_a	Naanị Onye nwe nwere ike ibupụ ụbọchị alaka
+msg_only_owner_can_import_a	Naanị Onye nwe nwere ike ibubata ụbọchị alaka
+msg_only_owner_can_see_the	Naanị Onye nwe nwere ike ịhụ nchịkọta
+msg_only_owner_can_switch_branch	Naanị Onye nwe nwere ike ịgbanwe alaka
+msg_opening_csv_picker	Na-emepe nhọrọ CSV…
+msg_opening_cash_cannot_be_negative	Ego mmalite enweghị ike ịdị n'okpuru efu
+msg_opening_cloud_shop	Na-emepe ụlọ ahịa igwe ojii…
+msg_opening_credit_for	Kredit mmalite maka {party}
+msg_opening_file_picker	Na-emepe nhọrọ faịlụ…
+msg_opening_icon_picker	Na-emepe nhọrọ akara ngosi…
+msg_opening_image_picker	Na-emepe nhọrọ onyonyo…
+msg_opening_logo_picker	Na-emepe nhọrọ logo…
+msg_opening_photo_picker	Na-emepe nhọrọ foto…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	Buru ụzọ jikọọ igwe ego mgbakwunye a na ngwaọrụ ụlọ ahịa
+msg_payment_qr_cleared	Ehichapụla QR ịkwụ ụgwọ
+msg_photo_selected	Ahọpụtala foto: {file}
+msg_pick_a_category_first	Buru ụzọ họrọ ụdị
+msg_pick_a_party_first_parties	Buru ụzọ họrọ onye mmekọ (taabụ «Ndị mmekọ»)
+msg_pick_a_public_template	Họrọ ndebiri ọha
+msg_pick_a_staff_member_to	Họrọ onye ọrụ a ga-detuo — ọ bụghị Onye nwe
+msg_pick_a_template	Họrọ ndebiri
+msg_pick_who_to_edit_first	Buru ụzọ họrọ onye ị ga-edezi — wee «Wepụ nke ahọpụtara»
+msg_picker_cancelled	Akagbuola nhọrọ
+msg_preset	Ntọala edoziri: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	Ọnụ ọgụgụ ga-abụrịrị nọmba zuru oke
+msg_quantity_must_be_more_than	Ọnụ ọgụgụ ga-akarịrị efu
+msg_read_image	Ịgụ onyonyo: {e}
+msg_receipt_copied_file_not_saved	Edetuola risiiti · echekwaghị faịlụ ({e})
+msg_reorder_level_must_be_a	Ọkwa ịtụ ọda ọzọ ga-abụrịrị nọmba zuru oke
+msg_restored_from_the_books_before	Eweghachiri site na {backup} — echekwara akwụkwọ ndị bu ya ụzọ dịka {saved}
+msg_restoring_backup	Na-eweghachi nchekwa…
+msg_restoring_from_cloud	Na-eweghachi site n'igwe ojii…
+msg_roll_up_ready	Nchịkọta adịla njikere
+msg_select_an_entry_first	Buru ụzọ họrọ ndenye
+msg_server_database_missing	Ebe nchekwa data sava adịghị
+msg_server_not_found	Ahụghị sava
+msg_set_a_upi_id_vpa	Tọọ UPI ID (VPA) na Ntọala → Ụdị ụgwọ
+msg_set_amount_must_be_a	Ego a tọrọ ga-abụrịrị nọmba
+msg_set_up_owner_first_then	Buru ụzọ hazie Onye nwe, wee tinye ndị ọrụ na «Otu»
+msg_sign_in_required	A chọrọ ịbanye
+msg_sign_in_to_cloud_to	Banye n'igwe ojii iji hichapụ nchekwa ahụ
+msg_sign_in_to_cloud_to_2	Banye n'igwe ojii iji weghachi
+msg_stamp_cleared	Ehichapụla stampụ
+msg_starting_with_this_computer_is	Ịmalite na kọmputa a adịghị ebe a
+msg_station_not_found	Ahụghị ọdụ ahụ
+msg_storage_error	Njehie nchekwa: {e}
+msg_that_booking_is_no_longer	Ndokwa ahụ emepeghịzi
+msg_this_bill_has_no_customer	Ụgwọ a enweghị onye ahịa — họrọ onye mmekọ nwere ekwentị na nkwenye
+msg_this_install_already_has_a	Ntinye a nwerelarị sava ụlọ ahịa — jiri Ntọala → Nchekwa → Weghachi nchekwa.
+msg_type_a_new_pin_a	Dee PIN ọhụrụ, okwuntughe ọhụrụ, ma ọ bụ ha abụọ
+msg_type_an_area_name_e	Dee aha mpaghara (dịka AC)
+msg_type_like_buy_2_thali	Dee ya otu a: Buy 2 Thali get 1 Chaas
+msg_type_the_branch_name_to	Dee aha alaka ị chọrọ ịgafe na ya
+msg_type_the_uncleared_from_the	Dee # a na-edozibeghị site na ndepụta
+msg_usb_printer_not_found_plug	Ahụghị igwe mbipụta USB {vid}:{pid} — jikọọ ya (OTG/host) ma ọ bụ jiri host:9100
+msg_usb_printer_not_found_plug_2	Ahụghị igwe mbipụta USB {vid}:{pid} — jikọọ ya ma ọ bụ jiri host:9100
+msg_usb_printing_is_not_supported	Sistemụ a anaghị akwado mbipụta USB
+msg_usb_write_failed_for_usb	Ide USB dara maka usb:{key} — jikọọ site na OTG ma nye ikike USB
+msg_usb_has_no_cups_queue	USB {vid}:{pid} enweghị ahịrị CUPS — tinye igwe mbipụta na Ntọala sistemụ → Igwe mbipụta, ma ọ bụ jiri host:9100
+msg_unknown_booking_status	Ọnọdụ ndokwa amaghị
+msg_unknown_picker_row	Ahịrị nhọrọ amaghị
+msg_unlock_as_owner_to_change	Kpọghee dịka Onye nwe iji gbanwee akara
+msg_whatsapp_cloud_is_not_configured	Ahazibeghị WhatsApp Cloud na Sava
+msg_whatsapp_key_file_is_damaged	Faịlụ igodo WhatsApp mebiri emebi — «Kewapụ njikọ» wee jikọọ ọzọ
+msg_whatsapp_outcome_unknown_after_upload	Amaghị nsonaazụ WhatsApp mgbe ebugoro — lelee igbe ozi na-apụ tupu ịnwaa ọzọ ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	Amaghị nsonaazụ WhatsApp — lelee igbe ozi na-apụ tupu ịnwaa ọzọ ({m})
+msg_windows_does_not_know_the	Windows amaghị igwe mbipụta “{name}”
+msg_write_webp	Ide WebP: {e}
+msg_you_cannot_change_your_own	Ị nweghị ike ịgbanwe ihuenyo ma ọ bụ ikike nke gị — jụọ Onye nwe
+msg_a_slip_could_not_be	enweghị ike ise ma ọ bụ izipu otu akwụkwọ (njehie n'ime) — bipụta ya ọzọ
+msg_bad_bluetooth_address	adreesị Bluetooth ezighi ezi {mac}
+msg_bad_usb_id	USB id ezighi ezi
+msg_bad_usb_id_use_usb	USB id ezighi ezi {raw} — jiri usb:VID:PID
+msg_cannot_open_bluetooth_socket_is	enweghị ike imepe sọket Bluetooth — e tinyela BlueZ, Bluetooth gbanyekwara?
+msg_cannot_open_usb_printer_windows	enweghị ike imepe igwe mbipụta USB {vid}:{pid} (Windows error {code})
+msg_cannot_open_for_windows_error	enweghị ike imepe {port} maka {what} (Windows error {code}) — ọ gbanyere ma dị nso?
+msg_cannot_open	enweghị ike imepe {port}: {e}
+msg_cannot_reach_bluetooth_printer_pair	enweghị ike iru igwe mbipụta Bluetooth {mac} ({err}) — buru ụzọ jikọọ ya na ntọala sistemụ
+msg_content_targets_exist_on_android	ebe content:// dị naanị na Android
+msg_content_write_failed	ide content:// dara
+msg_decrypt_failed_reconnect_whatsapp_credential	mkpọghe izo ya dara — jikọọ nzere WhatsApp ọzọ
+msg_encrypt_failed	izo ya dara
+msg_full_patch_missing_books	patch zuru oke enweghị akwụkwọ
+msg_held_job_could_not_be	enweghị ike ihichapụ ọrụ ejidere {job} (Windows error {code}); agụrụ: {read}
+msg_last_session_mode_must_be	ụdị nnọkọ ikpeazụ ga-abụrịrị server ma ọ bụ client
+msg_lp_did_not_start	lp amaliteghị ({e})
+msg_lpstat_did_not_start	lpstat amaliteghị ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key adịghị
+msg_no_bluetooth_com_port_for	enweghị ọdụ COM Bluetooth maka {mac} — jikọọ igwe mbipụta ma gbanye ọdụ serial
+msg_no_bluetooth_serial_device_for	enweghị ngwaọrụ serial Bluetooth maka {mac} — jikọọ igwe mbipụta na Ntọala sistemụ
+msg_no_printing_system_cups_add	enweghị sistemụ mbipụta (CUPS) — tinye igwe mbipụta kichin dịka host:9100 na Ntọala → Igwe mbipụta
+msg_pick_a_real_printer	họrọ ezigbo igwe mbipụta
+msg_pick_the_kitchen_printer_by	họrọ igwe mbipụta kichin site n'aha, ma ọ bụ jiri adreesị netwọk (host:9100) na Ntọala → Igwe mbipụta
+msg_print_worker_failed_to_start	onye ọrụ mbipụta amaliteghị ({e})
+msg_print_worker_stopped_restart_the	onye ọrụ mbipụta kwụsịrị — malitegharịa ngwa ahụ, wee nwaa ọzọ
+msg_printing_is_not_supported_on	sistemụ a anaghị akwado mbipụta
+msg_secret_blob_too_short	data nzuzo dị mkpụmkpụ nke ukwuu
+msg_the_driver_of_did_not	draịva nke “{name}” enyeghị ntọala ya
+msg_the_driver_of_did_not_2	draịva nke “{name}” emepeghị
+msg_the_driver_of_does_not	draịva nke “{name}” ekwughị akwụkwọ e debere ya na ya
+msg_the_driver_of_does_not_2	draịva nke {queue} ekwughị akwụkwọ e debere ya na ya
+msg_the_driver_of_lists_no	draịva nke {queue} edepụtaghị nha akwụkwọ ọ bụla
+msg_the_job_could_not_be	enweghị ike ijide ọrụ ahụ (Windows error {code})
+msg_the_job_s_size_could	enweghị ike ịgụ nha ọrụ ahụ (Windows error {code})
+msg_the_paper_is_chosen_in	a na-ahọrọ akwụkwọ na mkparịta ụka mbipụta sistemụ
+msg_the_paper_sizes_of_could	enweghị ike ịgụ nha akwụkwọ nke {queue} ({e})
+msg_the_slip_could_not_be	enweghị ike ise akwụkwọ ahụ
+msg_the_spooled_job_could_not	enweghị ike ịgụ ọrụ nọ n'ahịrị (Windows error {code}); nha {size}
+msg_thermal_bytes_need_network_bluetooth	baịt thermal chọrọ Netwọk, Bluetooth, USB, ma ọ bụ ahịrị nwere aha — mbipụta Android bụ maka akwụkwọ OS
+msg_this_computer_has_no_default	kọmputa a enweghị igwe mbipụta ndabara
+msg_this_computer_has_no_printing	kọmputa a enweghị sistemụ mbipụta (CUPS) — e meghere akwụkwọ ahụ kama
+msg_ws_closed	ws emechiela
+msg_ws_handshake_closed	njikọ aka ws emechiela
+msg_ws_handshake_too_large	njikọ aka ws buru oke ibu
+msg_ws_send_failed	izipu ws dara
+msg_ws_silent	ws dị jụụ
+msg_ws_upgrade_refused	a jụrụ nkwalite ws: {why}
+msg_is_not_a_printer_address	{addr} abụghị adreesị igwe mbipụta
+msg_for_kitchen_tickets_prefer_a	{detail} — maka tiketi kichin, ka mma iji adreesị netwọk (host:9100) na Ntọala → Igwe mbipụta
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} chọrọ ahịrị CUPS raw ma ọ bụ jiri host:9100
+msg_set_your_price_then_add	{name} — tọọ ọnụahịa gị, wee pịa «Tinye ihe»
+msg_did_not_take_the_whole	{what} anabataghị tiketi ahụ niile
+msg_empty_file	Faịlụ efu
+msg_unknown_guest_list	Ndepụta ndị ọbịa a na-amaghị '{other}'
+msg_party_not_found	Achọtaghị onye mmekọ ahụ
+msg_unknown_menu_template	Ndebiri ndepụta nri a na-amaghị '{template_id}'
+msg_csv_must_be_utf_8	CSV ga-abụrịrị ederede UTF-8
+msg_unknown_bank_movement	Mmegharị ụlọ akụ a na-amaghị
+msg_branch_not_found	Achọtaghị alaka ahụ
+msg_only_owner_or_admin_can	Naanị Onye nwe ma ọ bụ Onye nchịkwa nwere ike ihichapụ akụkọ ihe mere
+msg_that_item_is_no_longer	Ihe ahụ adịghịzi na «Ihe»
+msg_private_code_must_be_digits	Koodu nzuzo ga-enwerịrị ọnụọgụ {PRIVATE_CODE_LEN}
+msg_private_code_must_be_digits_2	Koodu nzuzo ga-abụrịrị naanị ọnụọgụ
+msg_unsupported_catalogue_index_schema_want	Anaghị akwado atụmatụ ndeksi katalọgụ {n} (a chọrọ {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	Anaghị akwado atụmatụ manifest katalọgụ {n} (a chọrọ {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	Manifest katalọgụ enweghị id
+msg_catalogue_manifest_missing_title	Manifest katalọgụ enweghị aha isiokwu
+msg_template_id_required	Achọrọ id ndebiri
+msg_unsafe_catalogue_path	Ụzọ katalọgụ na-adịghị nchebe '{rel}'
+msg_download_state	ọnọdụ nbudata: {e}
+msg_checksum_mismatch	Checksum adabaghị: {rel}
+msg_unsupported_items_index_schema_want	Anaghị akwado atụmatụ ndeksi ihe {n} (a chọrọ {SCHEMA_V1})
+msg_shelf_packs_are_public_only	Ngwugwu shelf bụ naanị nke ọha
+msg_stub_template	ndebiri nwa oge: {e}
+msg_catalogue_manifest_missing_template	Manifest katalọgụ enweghị ndebiri
+msg_template_checksum_mismatch	Checksum ndebiri adabaghị
+msg_no_template_json_in	Enweghị template.json na {path}
+msg_currency_scale_overflow	Ogo ego karịrị oke
+msg_amount_overflow	Ego karịrị oke
+msg_money_overflow	Ọnụ ego karịrị oke
+msg_bad_modifier_price_for	Ọnụahịa mgbakwunye ezighi ezi maka '{name}'
+msg_modifier_price_cannot_be_negative	Ọnụahịa mgbakwunye enweghị ike ịdị n'okpuru efu
+msg_option_group_needs_a_name	Otu nhọrọ chọrọ aha (dịka Nha*: Obere=199 ma ọ bụ Mgbakwunye+3: …)
+msg_bad_max_after_in_use	Oke kachasị elu mgbe + gasịrị na '{raw}' ezighi ezi — jiri Mgbakwunye+3:
+msg_add_on_max_is_at	Mgbakwunye kachasị bụ 20
+msg_bad_schedule_price_in	Ọnụahịa usoro oge ezighi ezi na '{part}'
+msg_schedule_price_cannot_be_negative	Ọnụahịa usoro oge enweghị ike ịdị n'okpuru efu
+msg_schedule_window_needs_a_time	Oghere usoro oge chọrọ oge mmalite na njedebe
+msg_schedule_needs_hh_mm_hh	Usoro oge chọrọ HH:MM-HH:MM na '{part}'
+msg_time_range_needs_hh_mm	Oge chọrọ HH:MM-HH:MM, enwetara '{s}'
+msg_bad_time_want_hh_mm	Oge ezighi ezi '{s}' (a chọrọ HH:MM)
+msg_bad_day	Ụbọchị ezighi ezi '{a}'
+msg_not_a_branch_snapshot	Ọ bụghị foto alaka: {e}
+msg_not_a_plain_http_s	ọ bụghị adreesị http(s) nkịtị
+msg_a_development_build_talks_only	ụdị mmepe na-ekwurịta naanị na igwe a ma ọ bụ LAN, ọ bụghị na {host}
+msg_a_release_build_talks_to	ụdị ewepụtara na-ekwurịta na production naanị site na https
+msg_a_release_build_never_talks	ụdị ewepụtara anaghị ekwurịta mgbe ọ bụla na adreesị mpaghara ma ọ bụ LAN ({host})
+msg_type_a_range_like_d1	Pịnye oke dịka D1-D20
+msg_quantity_required	Achọrọ ọnụọgụ
+msg_quantity_must_be_a_number	Ọnụọgụ ga-abụrịrị nọmba
+msg_amount_required	Achọrọ ego
+msg_invalid_amount	Ego ezighi ezi
+msg_too_many_decimal_places	Ọnụọgụ ntụpọ karịrị akarị
+msg_invalid_percent	Pasentị ezighi ezi
+msg_percent_must_be_between_0	Pasentị ga-adị n'etiti 0 na 100
+msg_this_template_is_for_not	Ndebiri a bụ maka {app}, ọ bụghị Khaynjo
+msg_this_template_needs_a_newer	Ndebiri a chọrọ Khaynjo ọhụrụ karịa — buru ụzọ melite ngwa ahụ
+msg_windows_did_not_allow_it	Windows ekweghị ya (a jụrụ arịrịọ onye nchịkwa)
+msg_the_firewall_rule_was_not	Etinyeghị iwu firewall — jụọ onye na-elekọta akaụntụ nchịkwa PC a
+msg_no_admin_prompt_on_this	Enweghị arịrịọ onye nchịkwa na kọmputa a (pkexec: {e}) — mepee TCP {DEFAULT_PORT} na UDP {DISCOVERY_PORT} na firewall ya
+msg_the_firewall_still_blocks_tcp	Firewall ka na-egbochi TCP {DEFAULT_PORT} — mepee ya na ntọala firewall
+msg_could_not_free_port_for	Enweghị ike ịtọhapụ port {DEFAULT_PORT} maka ụlọ ahịa a — malitegharịa ngwa ahụ
+msg_shop_lan_is_starting_tap	LAN ụlọ ahịa na-amalite — kpatụ «Kwe kaụnta ndị ọzọ» ọzọ
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} nọ n'ọrụ — mechie ngwa ụlọ ahịa nke ọzọ na kọmputa a, wee «Kwe kaụnta ndị ọzọ» ọzọ ({e})
+msg_every_sent_dish_is_skipped	A wụfere nri niile ezigara — kpatụ «Na mbipụta» n'ndị ị ga-ebipụtagharị
+msg_missing_kot_id_send_a	Id KOT adịghị — buru ụzọ zipu KOT, wee bipụta ọzọ
+msg_kot_has_no_dishes_to	KOT {kot_no} enweghị nri a ga-ebipụta
+msg_not_allowed_to_reprint_kitchen	Anaghị ekwe ka ị bipụtagharịa maka kichin: {name}
+msg_no_cancelled_dishes_on_this	Enweghị nri a kagburu n'iwu a
+msg_not_allowed_to_print_kitchen	Anaghị ekwe ka ị bipụta maka kichin: {name}
+msg_connection_closed_before_the_request	njikọ mechiri tupu arịrịọ ahụ agwụ
+msg_customer_not_found_pick_an	Achọtaghị onye ahịa — họrọ onye mmekọ dị adị
+msg_customer_required	Achọrọ onye ahịa
+msg_bad_pay_method	ụzọ ịkwụ ụgwọ ezighi ezi
+msg_table_not_found_2	achọtaghị tebụl ahụ
+msg_needs_a_customer	{what} chọrọ onye ahịa
+msg_multi_tender_sale_must_use	Ahịa nwere ụzọ ịkwụ ụgwọ karịrị otu ga-eji ụzọ ịkwụ ụgwọ split
+msg_amount_does_not_fit_in	Ego {value} adabaghị n'ọnụọgụ zuru ezu 64-bit (karịrị oke)
+msg_expected_a_whole_number_got	A tụrụ anya ọnụọgụ zuru ezu, enwetara {value}
+msg_could_not_build_bill_image	enweghị ike ịmepụta onyonyo ụgwọ
+msg_these_books_were_written_by	Ọ bụ Khaynjo ọhụrụ karịa dere akwụkwọ ndị a (atụmatụ {from}). Wụnye ụdị ahụ iji mepee ha — ụdị a na-emepe naanị atụmatụ {SCHEMA_VERSION} na ndị tọrọ ya. Agbanweghị faịlụ gị.
+msg_could_not_check_the_books	Enweghị ike ịlele akwụkwọ: {e}
+msg_these_books_are_damaged_restore	Akwụkwọ ndị a mebiri emebi ({check}). Weghachi nchekwa site na Ntọala → Nchekwa (ma ọ bụ detuo .sqlite3 dị mma n'ime folda backups). Emelighị faịlụ ahụ.
+msg_owner_pin_is_already_set	Etọọla PIN Onye nwe
+msg_pin_must_be_4_12	PIN ga-enwerịrị ọnụọgụ 4–12
+msg_owner_account_missing	Akaụntụ Onye nwe adịghị
+msg_no_pin_reset_is_pending	Enweghị ntọgharị PIN na-echere
+msg_choose_a_pin_other_than	Họrọ PIN na-abụghị 0000
+msg_pairing_code_missing	koodu njikọ adịghị
+msg_server_address_required	Achọrọ adreesị sava
+msg_server_id_missing	id sava adịghị
+msg_opening_credit_is_only_during	Kredit mmalite bụ naanị n'oge ntọlite
+msg_only_the_owner_can_seed	Naanị Onye nwe nwere ike itinye kredit mmalite
+msg_opening_balance_must_be_0	Ego mmalite ga-abụrịrị > 0
+msg_table_name_required	Achọrọ aha tebụl
+msg_a_table_named_already_exists	Tebụl aha ya bụ {name} adịlarị
+msg_this_table_has_an_open	Tebụl a nwere iwu mepere emepe — buru ụzọ nakọta ụgwọ ya, bugharịa ya ma ọ bụ tọhapụ ya
+msg_product_not_found	Achọtaghị ngwaahịa ahụ
+msg_no_printer_for_that_place	Enweghị igwe mbipụta maka ebe ahụ — kenye otu na ngwaọrụ ụlọ ahịa
+msg_kitchen_no_station_does_not	Kichin (enweghị ọdụ) anaghị ebipụta
+msg_enter_at_least_one_payment	Tinye ọ dịkarịa ala otu ego ịkwụ ụgwọ
+msg_do_not_nest_mixed_pay	Etinyela ụgwọ agwakọtara n'ime nke ọzọ
+msg_use_cash_upi_card_and	Jiri Ego aka, UPI, Kaadị, na/ma ọ bụ Kredit
+msg_each_tender_can_appear_only	Ụzọ ịkwụ ụgwọ ọ bụla nwere ike ịpụta naanị otu ugboro
+msg_pick_a_customer_for_the	Họrọ onye ahịa maka akụkụ Kredit
+msg_payment_parts_must_equal_bill	Akụkụ ịkwụ ụgwọ ({sum}) ga-ahakọrịrị ụgwọ ({charged})
+msg_a_0_bill_needs_one	Ụgwọ ₹0 chọrọ otu ụzọ ịkwụ ụgwọ na ₹0
+msg_each_payment_amount_must_be	Ego ịkwụ ụgwọ ọ bụla ga-abụrịrị > 0
+msg_expense_must_be_0	Mmefu ga-abụrịrị > 0
+msg_not_allowed_to_log_expenses	Anaghị ekwe ka ị dekọọ mmefu
+msg_say_how_the_expense_was	Kwuo otu e si kwụọ mmefu ahụ
+msg_payment_parts_must_equal_the	Akụkụ ịkwụ ụgwọ ({sum}) ga-ahakọrịrị mmefu ({amount_paise})
+msg_each_part_must_be_0	Akụkụ ọ bụla ga-abụrịrị > 0, kwụọ ya n'ego aka, ụlọ akụ, UPI/rail, ma ọ bụ kaadị
+msg_amount_must_be_0	Ego ga-abụrịrị > 0
+msg_not_allowed_to_post_bank	Anaghị ekwe ka ị dekọọ mmegharị ụlọ akụ
+msg_bank_movement_not_found	Achọtaghị mmegharị ụlọ akụ ahụ
+msg_unknown_language	Asụsụ a na-amaghị
+msg_unknown_country_code	Koodu obodo a na-amaghị “{code}”
+msg_tax_rate_name_required	Achọrọ aha ọnụego ụtụ isi
+msg_tax_rate_must_be_between	Ọnụego ụtụ isi ga-adị n'etiti 0% na 100%
+msg_tax_rate_not_found	Achọtaghị ọnụego ụtụ isi ahụ
+msg_no_tax_rate_named_type	Enweghị ọnụego ụtụ isi aha ya bụ “{typed}” — pịnye aha ma ọ bụ pasentị
+msg_tax_must_be_between_0	Ụtụ isi % ga-adị n'etiti 0 na 100
+msg_only_the_owner_can_change	Naanị Onye nwe nwere ike ịgbanwe kaụnta ndị ọzọ
+msg_only_the_owner_can_change_2	Naanị Onye nwe nwere ike ịgbanwe ahịa nke uru efu
+msg_period_must_be_1_90	Oge ga-abụrịrị ụbọchị 1–90
+msg_show_between_1_and_100	Gosi ihe n'etiti 1 na 100
+msg_use_jpg_jpeg_png_or	Jiri jpg, jpeg, png, ma ọ bụ webp (a na-echekwa ya dị ka WebP)
+msg_business_name_required	Achọrọ aha azụmahịa
+msg_active_branch_missing	Alaka na-arụ ọrụ adịghị
+msg_branch_name_required	Achọrọ aha alaka
+msg_branch_name_already_used	E jirila aha alaka a
+msg_category_not_found	Achọtaghị ụdị ahụ
+msg_category_name_required	Achọrọ aha ụdị
+msg_station_name_required	Achọrọ aha ọdụ
+msg_a_kitchen_station_named_already	Ọdụ kichin aha ya bụ {name} adịlarị
+msg_station_required	Achọrọ ọdụ
+msg_stock_change_must_not_be	Mgbanwe ngwaahịa ekwesịghị ịbụ efu
+msg_not_enough_stock_for_on	Ngwaahịa ezughị maka {item}: {on_hand} dị
+msg_purchase_needs_at_least_one	Ịzụta chọrọ ọ dịkarịa ala otu ihe
+msg_on_account_purchase_needs_a	Ịzụta n'akaụntụ chọrọ onye mmekọ na-enye ngwa
+msg_supplier_party_not_found	Achọtaghị onye mmekọ na-enye ngwa
+msg_purchase_quantity_must_be_0	Ọnụọgụ ịzụta ga-abụrịrị > 0
+msg_unit_cost_cannot_be_negative	Ọnụahịa otu enweghị ike ịdị n'okpuru efu
+msg_product_not_found_2	Achọtaghị ngwaahịa ahụ: {product_id}
+msg_type_delete_cloud_to_wipe	Pịnye DELETE CLOUD iji hichapụkwa nchekwa igwe ojii
+msg_snapshot_has_no_branch_id	Foto ahụ enweghị id alaka
+msg_that_snapshot_is_from_this	Foto ahụ si n'alaka nke ngwaọrụ a
+msg_type_the_variants_e_g	Pịnye ụdị dị iche iche, dịka Ọkara=120, Zuru ezu=200
+msg_note_text_required	Achọrọ ederede ndetu
+msg_use_jpg_jpeg_png_or_2	Jiri jpg, jpeg, png, ma ọ bụ webp
+msg_use_pdf_or_txt	Jiri pdf ma ọ bụ txt
+msg_unknown_attachment_entity	Ihe mgbakwunye a na-amaghị
+msg_no_file_on_this_attachment	Enweghị faịlụ na mgbakwunye a
+msg_credit_limit_exceeded_outstanding_limit	Agafeela oke kredit: ụgwọ fọdụrụ {owed} / oke {limit} (paise)
+msg_not_enough_stock_for_on_2	Ngwaahịa ezughị maka {item}: {on_hand} dị, {qty} n'ụgwọ
+msg_voucher_balance_changed_clear_redeem	Ego fọdụrụ n'akwụkwọ ego agbanweela — kagbuo mgbapụta wee nwaa ọzọ
+msg_split_parts_must_equal_bill	Akụkụ ekewara ({sum}) ga-ahakọrịrị ụgwọ ({total_paise})
+msg_amend_reason_required	Achọrọ ihe kpatara ndozi
+msg_only_completed_sales_can_be	Naanị ahịa emechara ka a pụrụ idozi
+msg_sale_not_found_or_not	Achọtaghị ahịa ahụ ma ọ bụ a pụghị idozi ya
+msg_not_allowed_to_void	Anaghị ekwe ka ị kagbuo
+msg_void_reason_required	Achọrọ ihe kpatara nkagbu
+msg_sale_not_found_or_already	Achọtaghị ahịa ahụ ma ọ bụ a kagbuola ya
+msg_not_allowed_to_undo	Anaghị ekwe ka ị megharịa
+msg_sale_already_voided	A kagbuola ahịa ahụ
+msg_too_late_to_undo_void	Oge agafeela ịmegharị — kama, kagbuo ahịa ahụ site na «Akwụkwọ ụbọchị»
+msg_only_the_seller_can_undo	Naanị onye rere ahịa a nwere ike ịmegharị ya
+msg_not_allowed_to_refund	Anaghị ekwe ka ị kwụghachi ego
+msg_refund_reason_required	Achọrọ ihe kpatara nkwụghachi
+msg_sale_not_found_or_not_2	Achọtaghị ahịa ahụ ma ọ bụ a pụghị ịkwụghachi ego ya
+msg_only_the_owner_can_forget	Naanị Onye nwe nwere ike ichefu ngwaọrụ ejikọrọ
+msg_only_the_owner_can_change_3	Naanị Onye nwe nwere ike ịgbanwe koodu njikọ
+msg_the_two_pins_do_not	PIN abụọ ahụ adabaghị
+msg_emergency_pin_must_be_4	PIN ihe mberede ga-enwerịrị ọnụọgụ 4–12
+msg_choose_a_pin_that_is	Họrọ PIN na-abụghị PIN mmepe onye ọ bụla (gụnyere nke gị)
+msg_choose_a_pin_that_is_2	Họrọ PIN na-abụghị okwuntughe nbanye onye ọ bụla
+msg_emergency_server_login_needs_a	Nbanye sava ihe mberede chọrọ aha njirimara ma ọ bụ email
+msg_the_two_passwords_do_not	Okwuntughe abụọ ahụ adabaghị
+msg_emergency_server_password_must_be	Okwuntughe sava ihe mberede ga-enwerịrị ọ dịkarịa ala mkpụrụedemede 6
+msg_choose_a_password_that_is	Họrọ okwuntughe na-abụghị okwuntughe nbanye onye ọ bụla
+msg_choose_a_password_that_is_2	Họrọ okwuntughe na-abụghị PIN mmepe onye ọ bụla
+msg_choose_a_username_that_is	Họrọ aha njirimara na-abụghị nbanye onye ọrụ ọ bụla
+msg_choose_a_username_that_is_2	Họrọ aha njirimara na-abụghị email igwe ojii gị a na-eji eme ihe
+msg_pick_staff_not_owner_for	Họrọ Ndị ọrụ, ọ bụghị Onye nwe, maka ụzọ mmepe a
+msg_owner_admin_or_manager_pin	Achọrọ PIN Onye nwe, Onye nchịkwa, ma ọ bụ Onye njikwa iji kwado nke a
+msg_that_pin_is_not_an	PIN ahụ abụghị PIN Onye nwe, Onye nchịkwa, ma ọ bụ Onye njikwa
+msg_could_not_allocate_a_free	Enweghị ike inye aha njirimara tọrọ atọ
+msg_staff_name_required	Achọrọ aha onye ọrụ
+msg_username_required	Achọrọ aha njirimara
+msg_username_is_already_used_pick	E jirila aha njirimara “{login_id}” — họrọ nke ọzọ
+msg_not_allowed_to_manage_team	Anaghị ekwe ka ị jikwaa otu
+msg_cannot_create_or_assign_owner	Enweghị ike ịmepụta ma ọ bụ ikenye Onye nwe n'ụzọ a
+msg_cannot_give_a_job_above	Enweghị ike inye ọrụ karịrị nke gị
+msg_cannot_grant_screens_you_do	Enweghị ike inye ihuenyo ị na-enweghị
+msg_cannot_grant_rights_you_do	Enweghị ike inye ikike ị na-enweghị
+msg_cannot_change_owner_this_way	Enweghị ike ịgbanwe Onye nwe n'ụzọ a
+msg_only_the_owner_can_change_4	Naanị Onye nwe nwere ike ịgbanwe onye ọrụ ya karịrị nke gị
+msg_staff_not_found	Achọtaghị onye ọrụ ahụ
+msg_cannot_change_owner_permissions_this	Enweghị ike ịgbanwe ikike Onye nwe n'ụzọ a
+msg_staff_not_found_or_is	Achọtaghị onye ọrụ ahụ ma ọ bụ ọ bụ Onye nwe
+msg_cannot_change_owner_login_this	Enweghị ike ịgbanwe nbanye Onye nwe n'ụzọ a
+msg_password_must_be_at_least	Okwuntughe ga-enwerịrị ọ dịkarịa ala mkpụrụedemede 4
+msg_only_the_user_can_change	Naanị onye ọrụ ahụ nwere ike ịgbanwe okwuntughe nke ya
+msg_only_you_can_change_your	Naanị gị nwere ike ịgbanwe PIN gị
+msg_only_they_can_change_their	Naanị onye ahụ nwere ike ịgbanwe PIN nke ya
+msg_cannot_deactivate_yourself	Ị pụghị ịkwụsị onwe gị
+msg_table_is_already_in_use	A na-eji tebụl ahụ ugbu a
+msg_table_is_not_running	Tebụl ahụ anaghị arụ ọrụ
+msg_this_table_has_an_open_2	Tebụl a nwere ụgwọ mepere emepe — buru ụzọ dekọọ ịkwụ ụgwọ, mgbe ahụ ọ ga-atọhapụ
+msg_not_allowed_for_kitchen	Anaghị ekwe maka kichin
+msg_ticket_already_finished	Tiketi ahụ agwụla
+msg_only_a_finished_ticket_can	Naanị tiketi gwụrụ agwụ ka a pụrụ ịkpọghachi
+msg_that_ticket_is_too_old	Tiketi ahụ katala nka ịkpọghachi
+msg_cannot_recall_this_ticket	Enweghị ike ịkpọghachi tiketi a
+msg_scheme_name_required	Achọrọ aha usoro
+msg_party_name_required	Achọrọ aha onye mmekọ
+msg_has_a_debtor_advance_balance	{name} nwere ego ụgwọ/ego mbụ fọdụrụ — dozie ya ma ọ bụ hichapụ ya tupu ihichapụ
+msg_has_a_creditor_ap_balance	{name} nwere ego anyị ji (AP) — kwụọ ya ma ọ bụ hichapụ ya tupu ihichapụ
+msg_not_allowed_to_collect_credit	Anaghị ekwe ka ị nakọta kredit
+msg_use_cash_upi_rail_or	Jiri Ego aka, UPI/rail, ma ọ bụ Kaadị
+msg_only_owner_manager_can_write	Naanị Onye nwe/Onye njikwa nwere ike ihichapụ kredit
+msg_nothing_to_write_off_balance	Enweghị ihe a ga-ehichapụ — ego fọdụrụ adịlarị ọcha
+msg_write_off_needs_a_reason	Nhichapụ chọrọ ihe kpatara ya
+msg_nothing_payable_for_this_party	Enweghị ihe a ga-akwụ onye mmekọ a
+msg_only_owner_manager_can_write_2	Naanị Onye nwe/Onye njikwa nwere ike ihichapụ ụgwọ a ga-akwụ
+msg_nothing_to_write_off	Enweghị ihe a ga-ehichapụ
+msg_only_the_owner_can_change_5	Naanị Onye nwe nwere ike ịgbanwe nkeji ndị na-apụta na nhọrọ
+msg_unknown_unit	Nkeji a na-amaghị '{code}'
+msg_unit_code_and_name_required	Achọrọ koodu na aha nkeji
+msg_is_a_currency_not_a	'{code}' bụ ego, ọ bụghị nkeji nha — a naghị agbanwe ego dịka ịdị arọ ma ọ bụ ogologo
+msg_need_two_different_unit_codes	Achọrọ koodu nkeji abụọ dị iche
+msg_conversion_factor_must_be_0	Ihe ntụgharị ga-abụrịrị > 0
+msg_unit_does_not_exist_add	Nkeji '{code}' adịghị — buru ụzọ tinye nkeji ahụ
+msg_is_a_standard_unit_its	'{from_code}' bụ nkeji ọkọlọtọ — ntụgharị ya kwụ ọtọ ma na-eme onwe ya. Kama, kọwaa nkeji nke ọzọ (dịka akpa 1 = kg 25)
+msg_cannot_link_to_different_kinds	Enweghị ike ijikọ {from_code} ({a}) na {to_code} ({b}) — ụdị nha dị iche
+msg_that_would_make_a_loop	Nke ahụ ga-eme okirikiri — '{to_code}' na-eduga azụ na '{from_code}'
+msg_cannot_convert_to_different_kinds	Enweghị ike ịtụgharị {from_code} ({from_family}) ka ọ bụrụ {to_code} ({to_family}) — ụdị nha dị iche
+msg_converted_quantity_is_too_large	Ọnụọgụ a tụgharịrị buru oke ibu
+msg_could_not_write_the_backup	Enweghị ike ide nchekwa na {path}: {e}
+msg_could_not_copy_the_backup	Enweghị ike idetuo nchekwa na {path}: {e}
+msg_no_backup_at	Enweghị nchekwa na {path}
+msg_could_not_restore_the_books	Enweghị ike iweghachi — akwụkwọ ndị ahụ nọ n'ọrụ; nwaa ọzọ
+msg_not_enough_stock_for_on_3	Ngwaahịa ezughị maka {name}: {on_hand} dị, ndozi chọrọ {qty}
+msg_is_damaged_pick_another_backup	{file} mebiri emebi ({check}) — họrọ nchekwa ọzọ
+msg_is_another_app_s_backup	{file} bụ nchekwa ngwa ọzọ, ọ bụghị nke akwụkwọ ndị a
+msg_was_made_by_a_newer	Ọ bụ Khaynjo ọhụrụ karịa mere {file} (atụmatụ {n}); ụdị a na-emepe ruo atụmatụ {SCHEMA_VERSION}
+msg_bad_counter_draft	Ihe edeburu na kaụnta ezighi ezi: {e}
+msg_no_open_counter_draft_with	Enweghị ihe edeburu na kaụnta mepere emepe nwere id ahụ
+msg_nothing_to_park_add_items	Enweghị ihe a ga-edobe — tinye ihe n'ime ụgbọ ahịa
+msg_that_counter_draft_is_no	Ihe edeburu na kaụnta ahụ emepeghịzi
+msg_waitlist_entry_not_found_or	Achọtaghị ndenye ndepụta nchere ma ọ bụ a nọdụlarị ya ala
+msg_waitlist_entry_not_found	Achọtaghị ndenye ndepụta nchere
+msg_only_unsent_lines_can_change	Naanị ahịrị ezigabeghị nwere ike ịgbanwe kichin
+msg_no_open_order_on_that	Enweghị iwu mepere emepe na tebụl ahụ
+msg_no_open_bill	Enweghị ụgwọ mepere emepe
+msg_need_at_least_as_many	Achọrọ ọ dịkarịa ala ihe hà ka ndị ọbịa iji kewaa nhata
+msg_assign_seat_numbers_on_at	Buru ụzọ kenye nọmba oche n'ọ dịkarịa ala otu ihe abụọ
+msg_no_items_in_that_category	Enweghị ihe n'ụdị ahụ
+msg_price_cannot_be_negative	Ọnụahịa enweghị ike ịdị n'okpuru efu
+msg_give_a_percent_or_a	Nye pasentị ma ọ bụ ego a kapịrị ọnụ
+msg_top_up_must_be_positive	Ntinye ego ga-akarịrị efu
+msg_spend_must_be_positive	Mmefu ga-akarịrị efu
+msg_wallet_has_only	Obere akpa nwere naanị {amount}
+msg_voucher_code_required	Achọrọ koodu akwụkwọ ego
+msg_voucher_amount_must_be_positive	Ego akwụkwọ ego ga-akarịrị efu
+msg_voucher_not_found	Achọtaghị akwụkwọ ego ahụ
+msg_wrong_pin	PIN ezighi ezi
+msg_is_already_clocked_in	{name} abanyela ọrụ
+msg_is_not_clocked_in	{name} abanyeghị ọrụ
+msg_add_at_least_one_line	Tinye ọ dịkarịa ala otu ahịrị
+msg_purchase_order_not_found	Achọtaghị iwu ịzụta ahụ
+msg_po_already_received_or_cancelled	Anatala ma ọ bụ kagbuola iwu ịzụta ahụ
+msg_unknown_product	Ngwaahịa a na-amaghị {pid}
+msg_no_lines_to_transfer	Enweghị ahịrị a ga-ebufe
+msg_bad_transfer_file	Faịlụ mbufe ezighi ezi: {e}
+msg_bad_aggregator_file	Faịlụ aggregator ezighi ezi: {e}
+msg_at_most_dishes_at_a	Nri {GUEST_ORDER_MAX_ITEMS} kachasị n'otu oge
+msg_no_owner_on_books	Enweghị Onye nwe n'akwụkwọ
+msg_that_dish_is_not_on	Nri ahụ anọghị na ndepụta nri ndị ọbịa — etinyeghị ihe ọ bụla
+msg_type_a_message_first	Buru ụzọ pịnye ozi
+msg_channel_must_be_sms_or	Ọwa ga-abụrịrị sms ma ọ bụ whatsapp
+msg_is_not_a_quantity	“{value}” abụghị ọnụọgụ
+msg_must_be_more_than_0	“{value}” ga-akarịrị 0
+msg_write_as_item_quantity_e	Dee “{part}” dịka Ihe=ọnụọgụ, dịka Osikapa=0.2
+msg_reorder_level_can_t_be	Ọkwa ịtụgharị iwu enweghị ike ịdị n'okpuru efu
+msg_missing_kot_id	Id KOT adịghị
+msg_unknown_kot	KOT a na-amaghị: {id}
+msg_use_numbers_like_1_to	Jiri nọmba dịka 1 ruo 20
+msg_add_at_most_200_tables	Tinye tebụl 200 kachasị n'otu oge
+msg_stock_move_missing_id	stock.move enweghị id
+msg_stock_ran_out_while_charging	Ngwaahịa gwụrụ mgbe a na-ana ego maka {product_id}
+msg_read	Gụọ {path}: {e}
+msg_write	Dee {path}: {e}
+msg_only_the_owner_can_export	Naanị Onye nwe nwere ike ibupụ ụlọ ahịa dịka ndebiri
+msg_is_not_empty	{path} abụghị efu
+msg_scheme_names_an_item_that	Usoro {scheme} kpọrọ aha ihe na-adịghịzi na ndepụta nri
+msg_no_usable_template_json_in	Enweghị template.json a pụrụ iji na {path}: {e}
+msg_tax_rate_must_be_between_2	Ọnụego ụtụ isi {name}: ga-adị n'etiti 0% na 100%
+msg_recipe_names_not_in_this	{dish}: usoro nri kpọrọ aha {item} — ọ nọghị na ndebiri a
+msg_scheme_no_item_named	Usoro {scheme}: enweghị ihe aha ya bụ {name}
+msg_shop_logo	Akara ụlọ ahịa: {e}
+msg_unknown_staff_role	Ọrụ onye ọrụ a na-amaghị '{role}'
+msg_unknown_kot_slip_in_shop	kot_slip a na-amaghị '{other}' na shop_defaults.json
+msg_write_thumb	Dee obere onyonyo: {e}
+msg_type_the_amount_first	Buru ụzọ pịnye ego
+msg_only_one_way_can_be	Naanị otu ụzọ nwere ike ịhapụ efu (ọ na-ewe nke fọdụrụ)
+msg_each_way_needs_an_amount	Ụzọ ọ bụla chọrọ ego karịrị efu
+msg_the_other_ways_already_cover	Ụzọ ndị ọzọ ekpuchilarị ego ahụ — wepụ nke efu
+msg_the_ways_add_up_to	Ụzọ niile gbakọtara bụ {:.2}, ọ bụghị {:.2}
 msg_no_table_named	Enweghị tebụl aha ya bụ “{name}”
 msg_cancelled_no_slip	Akagbuola {item} — ọ dị na ihuenyo «Kichin»; mbipụta KOT n'onwe ya gbanyụrụ, yabụ enweghị akwụkwọ nkagbu
 msg_cancelled_slip	Akagbuola {item} — kichin ga-enweta akwụkwọ nkagbu
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	iwu ahụ nọ na «Ụgwọ» ugbu a; ọ bụrụ na e
 msg_no_bill_printer	Ebipụtaghị ụgwọ — enweghị igwe mbipụta maka ụgwọ. Ntọala → Ụdị ụgwọ na KOT → Ụgwọ → Igwe mbipụta maka ụgwọ
 dc_bills	ụgwọ {n}
 dc_one_bill	ụgwọ 1
+rp_today_by_close	Taa (dịka Mmechi ụbọchị)
+rp_today_by_midnight	Taa (ruo etiti abalị)
+rp_outstanding_pack	Na-echere / ụgwọ–kredit
+rp_debit_credit	Ụgwọ / kredit (akwụkwọ ndị mmekọ)
+rp_party_aging	Ụgwọ ndị mmekọ fọdụrụ (ịka)
+rp_whom_we_owe	Ndị anyị ji ụgwọ (AP)
+rp_party_net	Ọnọdụ net nke onye mmekọ
+rp_balance_sheet_title	{venue} — akwụkwọ nguzozi (ọrụ)
+rp_assets	Akụ
+rp_liabilities	Ụgwọ anyị ji
+rp_recent_bank	Ụlọ akụ / akwụkwọ ego nso nso a
+rp_period_books	Akwụkwọ oge {from} → {to}
+rp_dr_row	Debit {party} · {amount}
+rp_cr_row	Kredit {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} ụb · ugbu a
+rp_aging_due	{party} · {amount} · {n} ụb · eruola
+rp_aging_overdue	{party} · {amount} · {n} ụb · agafeela
+rp_aging_advance	{party} · {amount} · ego mbụ
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} ụb · ugbu a
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} ụb · eruola
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} ụb · agafeela
+rp_net_they_owe	{party} · AR {ar} · AP {ap} · net {net} (ha ji anyị ụgwọ)
+rp_net_we_owe	{party} · AR {ar} · AP {ap} · net {net} (anyị ji ha ụgwọ)
+rp_net_squared	{party} · AR {ar} · AP {ap} · net {net} (o dabara)
+rp_as_of	Ka ọ dị na {date}
+rp_no_balances	Enweghị ego fọdụrụ.
+rp_no_open_balances	Enweghị ego fọdụrụ emeghe.
+rp_no_open_payables	Enweghị ụgwọ anyị ga-akwụ.
+rp_no_ar_ap	Enweghị ego AR/AP fọdụrụ.
+rp_no_bank_posts	Enwebeghị ndenye ụlọ akụ.
+rp_move_till_to_bank	{day} Igbe ego → ụlọ akụ {amount}
+rp_move_bank_to_till	{day} Ụlọ akụ → igbe ego {amount}
+rp_move_bank_in	{day} Banye ụlọ akụ {amount}
+rp_move_bank_out	{day} Pụọ ụlọ akụ {amount}
+rp_bills	Akwụkwọ ụgwọ
+rp_items_sold	Ihe erere
+rp_revenue	Ego mbata
+rp_cogs	Ọnụ ahịa ngwa erere
+rp_gross	Uru izugbe (mbata − ọnụ ngwa)
+rp_net_after_expenses	Net (izugbe − mmefu)
+rp_bank_balance_now	Ego ụlọ akụ ugbu a
+rp_they_owe_us	Ha ji anyị ụgwọ (debit / AR)
+rp_we_owe_them	Anyị ji ha ụgwọ (kredit / AP)
+rp_total_debit	Mkpokọta debit (AR)
+rp_total_credit	Mkpokọta kredit (AP)
+rp_age_0_7	0–7 ụb
+rp_age_8_30	8–30 ụb
+rp_age_31	31+ ụb
+rp_advances_held	Ego mbụ anyị jidere
+rp_total_we_owe	Ngụkọta anyị ji
+rp_cash_in_hand	Ego aka (igbe ego)
+rp_debtors	Ndị ji anyị ụgwọ
+rp_total_assets	Mkpokọta akụ
+rp_creditors	Ndị anyị ji ụgwọ
+rp_total_liabilities	Mkpokọta ụgwọ anyị ji
+rp_net_position	Ọnọdụ net (akụ − ụgwọ)

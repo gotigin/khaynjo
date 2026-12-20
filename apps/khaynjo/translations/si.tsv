@@ -1447,6 +1447,545 @@ msg_table_order_changed	මෙම මේසයේ ඇණවුම වෙනස�
 msg_cloud_delete_pending	වලාකුළේ උපස්ථය තවම මකා නැත ({why}). එය මැකෙන තුරු වලාකුළු සමමුහුර්තය නවතා ඇත; ඛයින්ජෝ දිගටම උත්සාහ කරයි.
 msg_cloud_sign_in_ended	ඔබගේ ඛයින්ජෝ වලාකුළු පුරනය අවසන් වී ඇත, එබැවින් මෙම සාප්පුව උපස්ථ නොකරයි. සැකසීම් → ඛයින්ජෝ ගිණුම තුළ නැවත පුරන්න.
 msg_cloud_changes_held	උපස්ථ කළ නොහැකි වූ වෙනස්කම්: {n}. ඛයින්ජෝ වලාකුළ ඒවා පසෙකට තබා ඇත. ඒවා මෙම උපාංගයේ පවතී; නව වෙනස්කම් සුපුරුදු පරිදි උපස්ථ කෙරේ.
+msg_cloud_no_plan	මෙම සාප්පුවට සක්‍රිය වලාකුළු සැලසුමක් නැත — වලාකුළට කිසිවක් උපස්ථ නොකෙරේ. මුදල් ලාච්චුව පෙර පරිදිම ක්‍රියා කරයි.
+msg_cloud_plan_ended	මෙම සාප්පුවේ වලාකුළු සැලසුම අවසන් වී ඇත — වලාකුළට කිසිවක් උපස්ථ නොකෙරේ. මුදල් ලාච්චුව පෙර පරිදිම ක්‍රියා කරයි.
+msg_cloud_support_only	මෙම සාප්පුවේ සැලසුම සහාය සඳහා පමණි — වලාකුළු උපස්ථය එයට අයත් නොවේ.
+msg_cloud_retrieve_only	මෙම සාප්පුවේ වලාකුළු සැලසුම අවසන් වී ඇත. එහි වලාකුළු පිටපත තවමත් ලබා ගත හැක; නව වෙනස්කම් උපස්ථ නොකෙරේ.
+msg_cloud_caught_up	වලාකුළ සමඟ යාවත්කාලීනයි.
+msg_cloud_sync_in_progress	සමමුහුර්තකරණය සිදු වෙමින්…
+msg_cloud_paused_after_wipe	මැකීමෙන් පසු සමමුහුර්තකරණය විරාම කර ඇත — උපස්ථ තුළ ප්‍රතිෂ්ඨාපනය කරන්න හෝ අලුතින් පටන් ගන්න තෝරන්න.
+msg_cloud_not_backed_up	තවම උපස්ථ නොකළ වෙනස්කම්: {n}.
+msg_cloud_waiting_to_apply	යෙදීමට බලා සිටින වලාකුළු වෙනස්කම්: {n}.
+msg_cloud_unsent_and_waiting	දේශීයව නොයැවූ: {unsent}, වලාකුළෙන් යෙදීමට බලා සිටින: {n}.
+msg_cloud_sync_sent_received	වලාකුළු සමමුහුර්තකරණය: යැවූ {n} · ලැබුණු {total} · {state}
+msg_cloud_plan_live_size	සජීවී වලාකුළ · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	සජීවී වලාකුළ
+msg_cloud_plan_paid_until	මෙම සාප්පුවේ වලාකුළු සැලසුම: {plan}, {date} දක්වා ගෙවා ඇත.
+msg_cloud_plan_open_ended	මෙම සාප්පුවේ වලාකුළු සැලසුම: {plan}.
+msg_cloud_plan_in_grace	මෙම සාප්පුවේ වලාකුළු සැලසුම {date} දින අවසන් විය. එය තව කෙටි කාලයක් උපස්ථ කරයි; වලාකුළු සාප්පුව වෙතින් එය අලුත් කරන්න.
+msg_did_not_finish_a_page	"{name}" පිටුවක් අවසන් කළේ නැත
+msg_did_not_finish_the_job	"{name}" මුද්‍රණ කාර්යය අවසන් කළේ නැත
+msg_did_not_start_a_page	"{name}" පිටුවක් ආරම්භ කළේ නැත
+msg_did_not_take_the_job	"{name}" මුද්‍රණ කාර්යය භාර ගත්තේ නැත
+msg_did_not_take_the_page	"{name}" පිටුව භාර ගත්තේ නැත
+msg_took_none_of_the_job	"{printer}" මුද්‍රණ කාර්යයෙන් කිසිවක් භාර ගත්තේ නැත
+msg_amount_cannot_be_negative	මුදල සෘණ විය නොහැක
+msg_android_printmanager_refused_the_image	Android PrintManager රූප මුද්‍රණ කාර්යය ප්‍රතික්ෂේප කළා
+msg_android_printmanager_refused_the_job	Android PrintManager මුද්‍රණ කාර්යය ප්‍රතික්ෂේප කළා
+msg_android_has_no_system_printer	කුස්සි ටිකට් සඳහා Android හි පද්ධති මුද්‍රණ ධාවක නැත — «සැකසීම්» → «මුද්‍රණ යන්ත්‍ර» හි ජාල ලිපිනයක් (host:9100) භාවිත කරන්න
+msg_android_print_service_is_only	Android මුද්‍රණ සේවාව ඇත්තේ Android මත පමණි
+msg_app_template_is_not_offered	යෙදුම් සැකිල්ල දැන් ලබා දෙන්නේ නැත
+msg_area_order_saved	ප්‍රදේශ අනුපිළිවෙල සුරැකිණි
+msg_at_most_custom_bill_lines	උපරිම අභිරුචි බිල්පත් පේළි {n}ක්
+msg_at_most_custom_kot_lines	උපරිම අභිරුචි KOT පේළි {n}ක්
+msg_backup_created	උපස්ථය සාදන ලදී
+msg_bluetooth_address_must_be_six	Bluetooth ලිපිනය බයිට් හයක් විය යුතුය (ලැබුණේ {s}) — bt:AA:BB:CC:DD:EE:FF භාවිත කරන්න
+msg_bluetooth_printing_is_not_supported	මෙම පද්ධතියේ Bluetooth මුද්‍රණයට සහාය නැත
+msg_bluetooth_write_failed_for_pair	{mac} වෙත Bluetooth ලිවීම අසාර්ථකයි — මුද්‍රණ යන්ත්‍රය යුගල කරන්න, Android "අවට උපාංග" සඳහා අවසර ඉල්ලුවොත් අවසර දී නැවත මුද්‍රණය කරන්න
+msg_book_selected_add_opening_items	ලෙජරය තෝරා ඇත — පහතින් ආරම්භක අයිතම / ණය එක් කරන්න, පසුව «නිමයි - ලෙජර් විවෘත කරන්න»
+msg_booking_not_found	වෙන් කිරීම හමු නොවීය
+msg_busy	කාර්යබහුලයි
+msg_cancelled	අවලංගු කළා
+msg_cannot_change_owner_setup_this	«හිමිකරු» සැකසුම මේ ආකාරයෙන් වෙනස් කළ නොහැක
+msg_category_set_to_add_or	කාණ්ඩය {category} ලෙස සකසා ඇත — අයිතමය එහි ගොනු කිරීමට එක් කරන්න හෝ සුරකින්න
+msg_checking_whatsapp	WhatsApp පරීක්ෂා කරමින්…
+msg_could_not_read_that_backup	එම උපස්ථය කියවිය නොහැකි විය
+msg_could_not_read_that_photo	එම ඡායාරූපය කියවිය නොහැකි විය
+msg_could_not_read_the_category	කාණ්ඩ ඡායාරූපය කියවිය නොහැකි විය: {e}
+msg_could_not_read_the_file	ගොනුව කියවිය නොහැකි විය: {e}
+msg_could_not_read_the_icon	නිරූපකය කියවිය නොහැකි විය: {e}
+msg_could_not_read_the_photo	ඡායාරූපය කියවිය නොහැකි විය: {e}
+msg_could_not_read_the_picture	පින්තූරය කියවිය නොහැකි විය: {e}
+msg_could_not_remove_they_are	{removed_name} ඉවත් කළ නොහැකි විය — ඔවුන් තවමත් කණ්ඩායමේ සිටී
+msg_could_not_start_the_copy	පිටපත ආරම්භ කළ නොහැකි විය
+msg_count_the_drawer_and_type	ලාච්චුව ගණන් කර මුදල් ප්‍රමාණය ටයිප් කරන්න
+msg_counted_cash_cannot_be_negative	ගණන් කළ මුදල් සෘණ විය නොහැක
+msg_creating_backup	උපස්ථය සාදමින්…
+msg_currency	මුදල් ඒකකය: {code}
+msg_customer_has_no_phone_number	පාරිභෝගිකයාට දුරකථන අංකයක් නැත
+msg_customer_has_not_consented_to	පාරිභෝගිකයා WhatsApp පණිවිඩ ලැබීමට එකඟ වී නැත
+msg_days_must_be_a_number	දින ගණන අංකයක් විය යුතුය (1–90)
+msg_decode_image	රූපය විකේතනය: {e}
+msg_deleting_cloud_backup	වලාකුළු උපස්ථය මකමින්…
+msg_device_gone	උපාංගය නැති වී ඇත
+msg_diagnostics_level	රෝග විනිශ්චය මට්ටම: {level}
+msg_diagnostics_not_ready	රෝග විනිශ්චය සූදානම් නැත
+msg_downloaded_shelf_is_empty	බාගත කළ රාක්කය හිස්ය
+msg_encode_webp	WebP කේතනය: {e}
+msg_enter_seconds_as_a_number	තත්පර අංකයක් ලෙස ඇතුළත් කරන්න (3–60)
+msg_factor_must_be_a_number	සාධකය අංකයක් විය යුතුය > 0
+msg_finish_owner_pin_setup_before	කාර්ය මණ්ඩලය එක් කිරීමට පෙර «හිමිකරු» PIN සැකසුම අවසන් කරන්න
+msg_gateway_address_or_token_is	ද්වාර ලිපිනය හෝ ටෝකනය හිස්ය
+msg_guest_name_required	අමුත්තාගේ නම අවශ්‍යයි
+msg_guests_can_t_be_negative	අමුත්තන් ගණන සෘණ විය නොහැක
+msg_guests_must_be_a_whole	අමුත්තන් ගණන පූර්ණ සංඛ්‍යාවක් විය යුතුය
+msg_icon_selected_tap_save_brand	නිරූපකය තෝරා ඇත — «වෙළඳ නාමය සුරකින්න» තට්ටු කරන්න
+msg_importing_the_menu_template_on	සාප්පු උපාංගයට මෙනු සැකිල්ල ආයාත කරමින්…
+msg_items_must_be_a_number	අයිතම ගණන අංකයක් විය යුතුය (1–100)
+msg_local_wipe_done_cloud_delete	දේශීය මැකීම නිමයි; වලාකුළෙන් මැකීමට පුරනය වූ සැසියක් අවශ්‍යයි
+msg_login_saved_for	{who} සඳහා පිවිසුම සුරැකිණි
+msg_making_backup_copy	උපස්ථ පිටපත සාදමින්…
+msg_menu_photos_ready	මෙනු ඡායාරූප සූදානම් ({n})
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json නැත
+msg_missing_product	නිෂ්පාදනය නැත
+msg_name_required	නම අවශ්‍යයි
+msg_new_pairing_code_devices_already	නව යුගල කිරීමේ කේතය {code} — දැනටමත් යුගල කළ උපාංග දිගටම ක්‍රියා කරයි
+msg_new_party_form_cleared	නව පාර්ශවය — පෝරමය හිස් කළා
+msg_no_autostart_folder_on_this	මෙම පද්ධතියේ ස්වයං ආරම්භක ෆෝල්ඩරයක් නැත
+msg_no_books_open	කිසිදු ලෙජරයක් විවෘත නැත
+msg_no_branch_matches	"{branch}" ට ගැළපෙන ශාඛාවක් නැත
+msg_no_home_folder_on_this	මෙම පද්ධතියේ නිවාස ෆෝල්ඩරයක් නැත
+msg_no_local_server_tests_use	දේශීය සේවාදායකයක් නැත (පරීක්ෂණ තමන්ගේම ලෙජර් භාවිත කරයි)
+msg_no_local_server_yet_choose	තවම දේශීය සේවාදායකයක් නැත — «සේවාදායක මාදිලිය» තෝරන්න
+msg_no_menu_item_named	'{name}' නමින් මෙනු අයිතමයක් නැත
+msg_no_store_path_to_save	මුද්‍රණ යන්ත්‍ර සුරැකීමට ගබඩා මාර්ගයක් නැත
+msg_no_such_uncleared_movement	එවැනි නොපියවූ චලනයක් නැත
+msg_not_a_picker_row	මෙය තේරීම් පේළියක් නොවේ
+msg_not_a_unit_row	මෙය ඒකක පේළියක් නොවේ
+msg_not_allowed	අවසර නැත
+msg_not_allowed_for_your_role	ඔබේ භූමිකාවට අවසර නැත
+msg_not_allowed_to_change_whatsapp	WhatsApp එකඟතාව වෙනස් කිරීමට අවසර නැත
+msg_not_allowed_to_change_whatsapp_2	WhatsApp සැකසීම් වෙනස් කිරීමට අවසර නැත
+msg_not_allowed_to_send_whatsapp	WhatsApp බිල්පත් යැවීමට අවසර නැත
+msg_not_allowed_to_test_whatsapp	WhatsApp පරීක්ෂා කිරීමට අවසර නැත
+msg_not_base64	base64 නොවේ
+msg_nothing_called_in_stock	තොගයේ "{item}" නමින් කිසිවක් නැත
+msg_nothing_to_attach	අමුණන්න කිසිවක් නැත
+msg_os_document_needs_a_system	OS ලේඛනයට පද්ධති මුද්‍රණ පෝලිමක් අවශ්‍යයි — මෙය සෘජු උපාංගයකි. ESC/POS තෝරන්න, නැතහොත් නම් කළ පෝලිමක් භාවිත කරන්න.
+msg_only_owner_can_add_branches	ශාඛා එක් කළ හැක්කේ «හිමිකරු» ට පමණි
+msg_only_owner_can_change_in	යෙදුම තුළ වෙළඳ නාමය වෙනස් කළ හැක්කේ «හිමිකරු» ට පමණි
+msg_only_owner_can_export_a	ශාඛා දිනයක් අපනයනය කළ හැක්කේ «හිමිකරු» ට පමණි
+msg_only_owner_can_import_a	ශාඛා දිනයක් ආයාත කළ හැක්කේ «හිමිකරු» ට පමණි
+msg_only_owner_can_see_the	සාරාංශය බැලිය හැක්කේ «හිමිකරු» ට පමණි
+msg_only_owner_can_switch_branch	ශාඛාව මාරු කළ හැක්කේ «හිමිකරු» ට පමණි
+msg_opening_csv_picker	CSV තේරීම විවෘත කරමින්…
+msg_opening_cash_cannot_be_negative	ආරම්භක මුදල් සෘණ විය නොහැක
+msg_opening_cloud_shop	වලාකුළු සාප්පුව විවෘත කරමින්…
+msg_opening_credit_for	{party} සඳහා ආරම්භක ණය
+msg_opening_file_picker	ගොනු තේරීම විවෘත කරමින්…
+msg_opening_icon_picker	නිරූපක තේරීම විවෘත කරමින්…
+msg_opening_image_picker	රූප තේරීම විවෘත කරමින්…
+msg_opening_logo_picker	ලාංඡන තේරීම විවෘත කරමින්…
+msg_opening_photo_picker	ඡායාරූප තේරීම විවෘත කරමින්…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	පළමුව මෙම අමතර කවුන්ටරය සාප්පු උපාංගය සමඟ යුගල කරන්න
+msg_payment_qr_cleared	ගෙවීම් QR ඉවත් කළා
+msg_photo_selected	ඡායාරූපය තෝරා ඇත: {file}
+msg_pick_a_category_first	පළමුව කාණ්ඩයක් තෝරන්න
+msg_pick_a_party_first_parties	පළමුව පාර්ශවයක් තෝරන්න («පාර්ශව» ටැබය)
+msg_pick_a_public_template	පොදු සැකිල්ලක් තෝරන්න
+msg_pick_a_staff_member_to	පිටපත් කිරීමට කාර්ය මණ්ඩල සාමාජිකයෙකු තෝරන්න — «හිමිකරු» නොවේ
+msg_pick_a_template	සැකිල්ලක් තෝරන්න
+msg_pick_who_to_edit_first	පළමුව සංස්කරණය කළ යුත්තා තෝරන්න — පසුව «තෝරාගත් ඉවත් කරන්න»
+msg_picker_cancelled	තේරීම අවලංගු කළා
+msg_preset	පෙරසැකසුම: {label}
+msg_qr	QR: {e}
+msg_quantity_must_be_a_whole	ප්‍රමාණය පූර්ණ සංඛ්‍යාවක් විය යුතුය
+msg_quantity_must_be_more_than	ප්‍රමාණය බිංදුවට වඩා වැඩි විය යුතුය
+msg_read_image	රූපය කියවීම: {e}
+msg_receipt_copied_file_not_saved	රිසිට්පත පිටපත් කළා · ගොනුව සුරැකුණේ නැත ({e})
+msg_reorder_level_must_be_a	නැවත ඇණවුම් මට්ටම පූර්ණ සංඛ්‍යාවක් විය යුතුය
+msg_restored_from_the_books_before	{backup} වෙතින් ප්‍රතිසාධනය කළා — ඊට පෙර ලෙජර් {saved} ලෙස සුරැකී ඇත
+msg_restoring_backup	උපස්ථය ප්‍රතිසාධනය කරමින්…
+msg_restoring_from_cloud	වලාකුළෙන් ප්‍රතිසාධනය කරමින්…
+msg_roll_up_ready	සාරාංශය සූදානම්
+msg_select_an_entry_first	පළමුව ප්‍රවේශයක් තෝරන්න
+msg_server_database_missing	සේවාදායක දත්ත සමුදාය නැත
+msg_server_not_found	සේවාදායකය හමු නොවීය
+msg_set_a_upi_id_vpa	«සැකසීම්» → «බිල්පත් ආකෘතිය» හි UPI ID (VPA) සකසන්න
+msg_set_amount_must_be_a	සකසන මුදල අංකයක් විය යුතුය
+msg_set_up_owner_first_then	පළමුව «හිමිකරු» සකසන්න, පසුව «කණ්ඩායම» හි කාර්ය මණ්ඩලය එක් කරන්න
+msg_sign_in_required	පුරනය වීම අවශ්‍යයි
+msg_sign_in_to_cloud_to	උපස්ථය මැකීමට වලාකුළට පුරනය වන්න
+msg_sign_in_to_cloud_to_2	ප්‍රතිසාධනය කිරීමට වලාකුළට පුරනය වන්න
+msg_stamp_cleared	මුද්දරය ඉවත් කළා
+msg_starting_with_this_computer_is	«මෙම පරිගණකය සමඟ ආරම්භ කරන්න» මෙහි ලබා ගත නොහැක
+msg_station_not_found	ස්ථානය හමු නොවීය
+msg_storage_error	ගබඩා දෝෂය: {e}
+msg_that_booking_is_no_longer	එම වෙන් කිරීම තවදුරටත් විවෘත නැත
+msg_this_bill_has_no_customer	මෙම බිල්පතට පාරිභෝගිකයෙකු නැත — දුරකථනය සහ එකඟතාව ඇති පාර්ශවයක් තෝරන්න
+msg_this_install_already_has_a	මෙම ස්ථාපනයට දැනටමත් සාප්පු සේවාදායකයක් ඇත — «සැකසීම්» → «උපස්ථ» → «උපස්ථය ප්‍රතිසාධනය කරන්න» භාවිත කරන්න.
+msg_type_a_new_pin_a	නව PIN එකක්, නව මුරපදයක්, හෝ දෙකම ටයිප් කරන්න
+msg_type_an_area_name_e	ප්‍රදේශයක නමක් ටයිප් කරන්න (උදා. AC)
+msg_type_like_buy_2_thali	මෙලෙස ටයිප් කරන්න: Thali 2ක් ගන්න, Chaas 1ක් ලබා ගන්න
+msg_type_the_branch_name_to	මාරු වීමට ශාඛාවේ නම ටයිප් කරන්න
+msg_type_the_uncleared_from_the	ලැයිස්තුවෙන් නොපියවූ # ටයිප් කරන්න
+msg_usb_printer_not_found_plug	USB මුද්‍රණ යන්ත්‍රය {vid}:{pid} හමු නොවීය — එය සම්බන්ධ කරන්න (OTG/host) නැතහොත් host:9100 භාවිත කරන්න
+msg_usb_printer_not_found_plug_2	USB මුද්‍රණ යන්ත්‍රය {vid}:{pid} හමු නොවීය — එය සම්බන්ධ කරන්න නැතහොත් host:9100 භාවිත කරන්න
+msg_usb_printing_is_not_supported	මෙම පද්ධතියේ USB මුද්‍රණයට සහාය නැත
+msg_usb_write_failed_for_usb	usb:{key} වෙත USB ලිවීම අසාර්ථකයි — OTG හරහා සම්බන්ධ කර USB අවසරය දෙන්න
+msg_usb_has_no_cups_queue	USB {vid}:{pid} සඳහා CUPS පෝලිමක් නැත — පද්ධති සැකසීම් → මුද්‍රණ යන්ත්‍ර හි මුද්‍රණ යන්ත්‍රය එක් කරන්න, නැතහොත් host:9100 භාවිත කරන්න
+msg_unknown_booking_status	නොදන්නා වෙන් කිරීම් තත්ත්වය
+msg_unknown_picker_row	නොදන්නා තේරීම් පේළිය
+msg_unlock_as_owner_to_change	වෙළඳ නාමය වෙනස් කිරීමට «හිමිකරු» ලෙස අගුළු හරින්න
+msg_whatsapp_cloud_is_not_configured	«සේවාදායක උපාංගය» මත WhatsApp Cloud වින්‍යාස කර නැත
+msg_whatsapp_key_file_is_damaged	WhatsApp යතුරු ගොනුව හානි වී ඇත — «විසන්ධි කරන්න» සහ නැවත සම්බන්ධ කරන්න
+msg_whatsapp_outcome_unknown_after_upload	උඩුගත කිරීමෙන් පසු WhatsApp ප්‍රතිඵලය නොදනී — නැවත උත්සාහ කිරීමට පෙර පිටතට යන පෙට්ටිය පරීක්ෂා කරන්න ({m})
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp ප්‍රතිඵලය නොදනී — නැවත උත්සාහ කිරීමට පෙර පිටතට යන පෙට්ටිය පරීක්ෂා කරන්න ({m})
+msg_windows_does_not_know_the	Windows "{name}" මුද්‍රණ යන්ත්‍රය හඳුනන්නේ නැත
+msg_write_webp	WebP ලිවීම: {e}
+msg_you_cannot_change_your_own	ඔබට ඔබේම තිර හෝ අයිතිවාසිකම් වෙනස් කළ නොහැක — «හිමිකරු» ගෙන් අසන්න
+msg_a_slip_could_not_be	ස්ලිප් එකක් ඇඳීමට හෝ යැවීමට නොහැකි විය (අභ්‍යන්තර දෝෂය) — නැවත මුද්‍රණය කරන්න
+msg_bad_bluetooth_address	වැරදි Bluetooth ලිපිනය {mac}
+msg_bad_usb_id	වැරදි USB id
+msg_bad_usb_id_use_usb	වැරදි USB id {raw} — usb:VID:PID භාවිත කරන්න
+msg_cannot_open_bluetooth_socket_is	Bluetooth සොකට් විවෘත කළ නොහැක — BlueZ ස්ථාපනය කර Bluetooth සක්‍රිය ද?
+msg_cannot_open_usb_printer_windows	USB මුද්‍රණ යන්ත්‍රය {vid}:{pid} විවෘත කළ නොහැක (Windows error {code})
+msg_cannot_open_for_windows_error	{what} සඳහා {port} විවෘත කළ නොහැක (Windows error {code}) — එය ක්‍රියාත්මක කර ළඟින් තිබේ ද?
+msg_cannot_open	{port} විවෘත කළ නොහැක: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth මුද්‍රණ යන්ත්‍රය {mac} වෙත ළඟා විය නොහැක ({err}) — පළමුව පද්ධති සැකසීම් තුළ එය යුගල කරන්න
+msg_content_targets_exist_on_android	content:// ඉලක්ක ඇත්තේ Android මත පමණි
+msg_content_write_failed	content:// ලිවීම අසාර්ථකයි
+msg_decrypt_failed_reconnect_whatsapp_credential	විකේතනය අසාර්ථකයි — WhatsApp අක්තපත්‍ර නැවත සම්බන්ධ කරන්න
+msg_encrypt_failed	සංකේතනය අසාර්ථකයි
+msg_full_patch_missing_books	සම්පූර්ණ පැච් එකේ ලෙජර් නැත
+msg_held_job_could_not_be	රඳවා ගත් කාර්යය {job} මැකිය නොහැකි විය (Windows error {code}); කියවූයේ: {read}
+msg_last_session_mode_must_be	අවසාන සැසි මාදිලිය server හෝ client විය යුතුය
+msg_lp_did_not_start	lp ආරම්භ නොවීය ({e})
+msg_lpstat_did_not_start	lpstat ආරම්භ නොවීය ({e})
+msg_missing_sec_websocket_key	Sec-WebSocket-Key නැත
+msg_no_bluetooth_com_port_for	{mac} සඳහා Bluetooth COM පෝට් එකක් නැත — මුද්‍රණ යන්ත්‍රය යුගල කර අනුක්‍රමික පෝට් එකක් සක්‍රිය කරන්න
+msg_no_bluetooth_serial_device_for	{mac} සඳහා Bluetooth අනුක්‍රමික උපාංගයක් නැත — පද්ධති සැකසීම් තුළ මුද්‍රණ යන්ත්‍රය යුගල කරන්න
+msg_no_printing_system_cups_add	මුද්‍රණ පද්ධතියක් (CUPS) නැත — «සැකසීම්» → «මුද්‍රණ යන්ත්‍ර» හි කුස්සි මුද්‍රණ යන්ත්‍රය host:9100 ලෙස එක් කරන්න
+msg_pick_a_real_printer	සැබෑ මුද්‍රණ යන්ත්‍රයක් තෝරන්න
+msg_pick_the_kitchen_printer_by	කුස්සි මුද්‍රණ යන්ත්‍රය නමින් තෝරන්න, නැතහොත් «සැකසීම්» → «මුද්‍රණ යන්ත්‍ර» හි ජාල ලිපිනයක් (host:9100) භාවිත කරන්න
+msg_print_worker_failed_to_start	මුද්‍රණ ක්‍රියාවලිය ආරම්භ වීමට අසමත් විය ({e})
+msg_print_worker_stopped_restart_the	මුද්‍රණ ක්‍රියාවලිය නතර විය — යෙදුම නැවත ආරම්භ කර නැවත උත්සාහ කරන්න
+msg_printing_is_not_supported_on	මෙම පද්ධතියේ මුද්‍රණයට සහාය නැත
+msg_secret_blob_too_short	රහස් බ්ලොබ් එක ඉතා කෙටියි
+msg_the_driver_of_did_not	"{name}" හි ධාවකය එහි සැකසීම් ලබා දුන්නේ නැත
+msg_the_driver_of_did_not_2	"{name}" හි ධාවකය විවෘත වූයේ නැත
+msg_the_driver_of_does_not	"{name}" හි ධාවකය සකසා ඇති කඩදාසිය කුමක්දැයි නොකියයි
+msg_the_driver_of_does_not_2	{queue} හි ධාවකය සකසා ඇති කඩදාසිය කුමක්දැයි නොකියයි
+msg_the_driver_of_lists_no	{queue} හි ධාවකය කඩදාසි ප්‍රමාණ කිසිවක් ලැයිස්තුගත නොකරයි
+msg_the_job_could_not_be	කාර්යය රඳවා ගත නොහැකි විය (Windows error {code})
+msg_the_job_s_size_could	කාර්යයේ ප්‍රමාණය කියවිය නොහැකි විය (Windows error {code})
+msg_the_paper_is_chosen_in	කඩදාසිය තෝරනු ලබන්නේ පද්ධති මුද්‍රණ සංවාදයේ ය
+msg_the_paper_sizes_of_could	{queue} හි කඩදාසි ප්‍රමාණ කියවිය නොහැකි විය ({e})
+msg_the_slip_could_not_be	ස්ලිප් එක ඇඳිය නොහැකි විය
+msg_the_spooled_job_could_not	පෝලිම් කළ කාර්යය කියවිය නොහැකි විය (Windows error {code}); ප්‍රමාණය {size}
+msg_thermal_bytes_need_network_bluetooth	තාප බයිට් සඳහා ජාලය, Bluetooth, USB හෝ නම් කළ පෝලිමක් අවශ්‍යයි — Android මුද්‍රණය OS ලේඛන සඳහාය
+msg_this_computer_has_no_default	මෙම පරිගණකයට පෙරනිමි මුද්‍රණ යන්ත්‍රයක් නැත
+msg_this_computer_has_no_printing	මෙම පරිගණකයට මුද්‍රණ පද්ධතියක් (CUPS) නැත — ඒ වෙනුවට ස්ලිප් එක විවෘත කළා
+msg_ws_closed	ws වසා ඇත
+msg_ws_handshake_closed	ws අතට අත දීම වසා ඇත
+msg_ws_handshake_too_large	ws අතට අත දීම ඉතා විශාලයි
+msg_ws_send_failed	ws යැවීම අසාර්ථකයි
+msg_ws_silent	ws නිහඬයි
+msg_ws_upgrade_refused	ws උත්ශ්‍රේණිය ප්‍රතික්ෂේප විය: {why}
+msg_is_not_a_printer_address	{addr} මුද්‍රණ යන්ත්‍ර ලිපිනයක් නොවේ
+msg_for_kitchen_tickets_prefer_a	{detail} — කුස්සි ටිකට් සඳහා «සැකසීම්» → «මුද්‍රණ යන්ත්‍ර» හි ජාල ලිපිනයක් (host:9100) වඩා හොඳයි
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} සඳහා CUPS raw පෝලිමක් අවශ්‍යයි, නැතහොත් host:9100 භාවිත කරන්න
+msg_set_your_price_then_add	{name} — ඔබේ මිල සකසන්න, පසුව «අයිතමය එක් කරන්න»
+msg_did_not_take_the_whole	{what} සම්පූර්ණ ටිකට් පත භාර ගත්තේ නැත
+msg_empty_file	හිස් ගොනුවකි
+msg_unknown_guest_list	නොදන්නා අමුත්තන් ලැයිස්තුවකි “{other}”
+msg_party_not_found	පාර්ශ්වය හමු නොවීය
+msg_unknown_menu_template	නොදන්නා මෙනු අච්චුවකි “{template_id}”
+msg_csv_must_be_utf_8	CSV ගොනුව UTF-8 පෙළ විය යුතුය
+msg_unknown_bank_movement	නොදන්නා බැංකු ගනුදෙනුවකි
+msg_branch_not_found	ශාඛාව හමු නොවීය
+msg_only_owner_or_admin_can	ඉතිහාසය මැකිය හැක්කේ හිමිකරු හෝ පරිපාලක පමණි
+msg_that_item_is_no_longer	එම අයිතමය තවදුරටත් «අයිතම» තුළ නැත
+msg_private_code_must_be_digits	පුද්ගලික කේතය ඉලක්කම් {PRIVATE_CODE_LEN}ක් විය යුතුය
+msg_private_code_must_be_digits_2	පුද්ගලික කේතයේ තිබිය යුත්තේ ඉලක්කම් පමණි
+msg_unsupported_catalogue_index_schema_want	සහාය නොදක්වන නාමාවලි සුචි ක්‍රමය {n} (අපේක්ෂිත {SCHEMA_V1})
+msg_unsupported_catalogue_manifest_schema_want	සහාය නොදක්වන නාමාවලි manifest ක්‍රමය {n} (අපේක්ෂිත {SCHEMA_V1})
+msg_catalogue_manifest_missing_id	නාමාවලි manifest එකේ id නැත
+msg_catalogue_manifest_missing_title	නාමාවලි manifest එකේ මාතෘකාව නැත
+msg_template_id_required	අච්චු id අවශ්‍යයි
+msg_unsafe_catalogue_path	අනාරක්ෂිත නාමාවලි මාර්ගය “{rel}”
+msg_download_state	බාගැනීමේ තත්ත්වය: {e}
+msg_checksum_mismatch	පිරික්සුම් එකතුව නොගැළපේ: {rel}
+msg_unsupported_items_index_schema_want	සහාය නොදක්වන අයිතම සුචි ක්‍රමය {n} (අපේක්ෂිත {SCHEMA_V1})
+msg_shelf_packs_are_public_only	රාක්ක පැකේජ පොදු ඒවා පමණි
+msg_stub_template	තාවකාලික අච්චුව: {e}
+msg_catalogue_manifest_missing_template	නාමාවලි manifest එකේ අච්චුව නැත
+msg_template_checksum_mismatch	අච්චුවේ පිරික්සුම් එකතුව නොගැළපේ
+msg_no_template_json_in	{path} තුළ template.json නැත
+msg_currency_scale_overflow	මුදල් ඒකකයේ දශම පරිමාණය ඉක්මවා ගියේය
+msg_amount_overflow	මුදල ඉක්මවා ගියේය
+msg_money_overflow	මුදල් අගය ඉක්මවා ගියේය
+msg_bad_modifier_price_for	“{name}” සඳහා අමතර එකතු කිරීමේ මිල වැරදියි
+msg_modifier_price_cannot_be_negative	අමතර එකතු කිරීමේ මිල සෘණ විය නොහැක
+msg_option_group_needs_a_name	විකල්ප කණ්ඩායමට නමක් අවශ්‍යයි (උදා. ප්‍රමාණය*: කුඩා=199 හෝ අමතර+3: …)
+msg_bad_max_after_in_use	“{raw}” හි + ට පසු උපරිමය වැරදියි — අමතර+3: භාවිත කරන්න
+msg_add_on_max_is_at	අමතර එකතු කිරීම් උපරිමය 20කි
+msg_bad_schedule_price_in	“{part}” හි කාලසටහන් මිල වැරදියි
+msg_schedule_price_cannot_be_negative	කාලසටහන් මිල සෘණ විය නොහැක
+msg_schedule_window_needs_a_time	කාලසටහන් කවුළුවට කාල පරාසයක් අවශ්‍යයි
+msg_schedule_needs_hh_mm_hh	“{part}” හි කාලසටහනට HH:MM-HH:MM අවශ්‍යයි
+msg_time_range_needs_hh_mm	කාල පරාසයට HH:MM-HH:MM අවශ්‍යයි, ලැබුණේ “{s}”
+msg_bad_time_want_hh_mm	වැරදි වේලාව “{s}” (අපේක්ෂිත HH:MM)
+msg_bad_day	වැරදි දිනය “{a}”
+msg_not_a_branch_snapshot	ශාඛා ස්නැප්ෂොට් එකක් නොවේ: {e}
+msg_not_a_plain_http_s	සාමාන්‍ය http(s) ලිපිනයක් නොවේ
+msg_a_development_build_talks_only	සංවර්ධන නිකුතුවක් සම්බන්ධ වන්නේ මෙම පරිගණකයට හෝ LAN එකට පමණි, {host} වෙත නොවේ
+msg_a_release_build_talks_to	නිකුත් කළ නිකුතුවක් නිෂ්පාදන සේවාදායකයට සම්බන්ධ වන්නේ https හරහා පමණි
+msg_a_release_build_never_talks	නිකුත් කළ නිකුතුවක් කිසිවිටෙක දේශීය හෝ LAN ලිපිනයකට ({host}) සම්බන්ධ නොවේ
+msg_type_a_range_like_d1	D1-D20 වැනි පරාසයක් ටයිප් කරන්න
+msg_quantity_required	ප්‍රමාණය අවශ්‍යයි
+msg_quantity_must_be_a_number	ප්‍රමාණය අංකයක් විය යුතුය
+msg_amount_required	මුදල අවශ්‍යයි
+msg_invalid_amount	අවලංගු මුදලකි
+msg_too_many_decimal_places	දශමස්ථාන වැඩියි
+msg_invalid_percent	අවලංගු ප්‍රතිශතයකි
+msg_percent_must_be_between_0	ප්‍රතිශතය 0 සහ 100 අතර විය යුතුය
+msg_this_template_is_for_not	මෙම අච්චුව {app} සඳහා ය, Khaynjo සඳහා නොවේ
+msg_this_template_needs_a_newer	මෙම අච්චුවට නවතම Khaynjo අවශ්‍යයි — පළමුව යෙදුම යාවත්කාලීන කරන්න
+msg_windows_did_not_allow_it	Windows එයට ඉඩ දුන්නේ නැත (පරිපාලක ඉල්ලීම ප්‍රතික්ෂේප විය)
+msg_the_firewall_rule_was_not	ෆයර්වෝල් රීතිය එක් නොකළේය — මෙම PC එකේ පරිපාලක ගිණුම හසුරුවන තැනැත්තාගෙන් අසන්න
+msg_no_admin_prompt_on_this	මෙම පරිගණකයේ පරිපාලක ඉල්ලීමක් නැත (pkexec: {e}) — එහි ෆයර්වෝලයේ TCP {DEFAULT_PORT} සහ UDP {DISCOVERY_PORT} විවෘත කරන්න
+msg_the_firewall_still_blocks_tcp	ෆයර්වෝලය තවමත් TCP {DEFAULT_PORT} අවහිර කරයි — ෆයර්වෝල් සැකසීම්වලින් එය විවෘත කරන්න
+msg_could_not_free_port_for	මෙම සාප්පුව සඳහා port {DEFAULT_PORT} නිදහස් කළ නොහැකි විය — යෙදුම නැවත ආරම්භ කරන්න
+msg_shop_lan_is_starting_tap	සාප්පු LAN ආරම්භ වෙමින් පවතී — නැවත «අමතර මුදල් රෙජිස්ටර් වලට ඉඩ දෙන්න» තට්ටු කරන්න
+msg_port_is_busy_close_the	Port {DEFAULT_PORT} කාර්යබහුලයි — මෙම පරිගණකයේ අනෙක් සාප්පු යෙදුම වසා, නැවත «අමතර මුදල් රෙජිස්ටර් වලට ඉඩ දෙන්න» ({e})
+msg_every_sent_dish_is_skipped	යැවූ සෑම කෑමක්ම මඟ හැර ඇත — නැවත මුද්‍රණය කළ යුතු ඒවා මත «මුද්‍රණයේ ඇත» තට්ටු කරන්න
+msg_missing_kot_id_send_a	KOT id නැත — පළමුව KOT එකක් යවා, නැවත මුද්‍රණය කරන්න
+msg_kot_has_no_dishes_to	KOT {kot_no} හි මුද්‍රණය කිරීමට කෑම නැත
+msg_not_allowed_to_reprint_kitchen	කුස්සිය සඳහා නැවත මුද්‍රණයට අවසර නැත: {name}
+msg_no_cancelled_dishes_on_this	මෙම ඇණවුමේ අවලංගු කළ කෑම නැත
+msg_not_allowed_to_print_kitchen	කුස්සිය සඳහා මුද්‍රණයට අවසර නැත: {name}
+msg_connection_closed_before_the_request	ඉල්ලීම සම්පූර්ණ වීමට පෙර සම්බන්ධතාවය වැසුණි
+msg_customer_not_found_pick_an	පාරිභෝගිකයා හමු නොවීය — පවතින පාර්ශ්වයක් තෝරන්න
+msg_customer_required	පාරිභෝගිකයෙකු අවශ්‍යයි
+msg_bad_pay_method	වැරදි ගෙවීම් ක්‍රමයකි
+msg_table_not_found_2	මේසය හමු නොවීය
+msg_needs_a_customer	{what} සඳහා පාරිභෝගිකයෙකු අවශ්‍යයි
+msg_multi_tender_sale_must_use	ගෙවීම් ක්‍රම කිහිපයක් සහිත විකුණුමක් split ගෙවීම් ක්‍රමය භාවිත කළ යුතුය
+msg_amount_does_not_fit_in	{value} මුදල 64-bit පූර්ණ සංඛ්‍යාවකට නොගැළපේ (ඉක්මවා යාම)
+msg_expected_a_whole_number_got	පූර්ණ සංඛ්‍යාවක් අපේක්ෂා කළා, ලැබුණේ {value}
+msg_could_not_build_bill_image	බිල් රූපය සෑදිය නොහැකි විය
+msg_these_books_were_written_by	මෙම පොත් ලියා ඇත්තේ නවතම Khaynjo එකකිනි (ක්‍රමය {from}). ඒවා විවෘත කිරීමට එම අනුවාදය ස්ථාපනය කරන්න — මෙම නිකුතුව විවෘත කරන්නේ ක්‍රමය {SCHEMA_VERSION} සහ ඊට පැරණි ඒවා පමණි. ඔබේ ගොනු වෙනස් කර නැත.
+msg_could_not_check_the_books	පොත් පරීක්ෂා කළ නොහැකි විය: {e}
+msg_these_books_are_damaged_restore	මෙම පොත් හානි වී ඇත ({check}). «සැකසීම් → උපස්ථ» වෙතින් උපස්ථයක් ප්‍රතිසාධනය කරන්න (නැතහොත් හොඳ .sqlite3 එකක් උපස්ථ ෆෝල්ඩරයට පිටපත් කරන්න). ගොනුව උත්ශ්‍රේණි කර නැත.
+msg_owner_pin_is_already_set	හිමිකරු PIN දැනටමත් සකසා ඇත
+msg_pin_must_be_4_12	PIN ඉලක්කම් 4–12ක් විය යුතුය
+msg_owner_account_missing	හිමිකරු ගිණුම නැත
+msg_no_pin_reset_is_pending	පොරොත්තුවෙන් ඇති PIN යළි පිහිටුවීමක් නැත
+msg_choose_a_pin_other_than	0000 හැර වෙනත් PIN එකක් තෝරන්න
+msg_pairing_code_missing	යුගල කිරීමේ කේතය නැත
+msg_server_address_required	සේවාදායක ලිපිනය අවශ්‍යයි
+msg_server_id_missing	සේවාදායක id නැත
+msg_opening_credit_is_only_during	ආරම්භක ණය ඇතුළත් කළ හැක්කේ සැකසීමේදී පමණි
+msg_only_the_owner_can_seed	ආරම්භක ණය ඇතුළත් කළ හැක්කේ හිමිකරුට පමණි
+msg_opening_balance_must_be_0	ආරම්භක ශේෂය > 0 විය යුතුය
+msg_table_name_required	මේසයේ නම අවශ්‍යයි
+msg_a_table_named_already_exists	{name} නමින් මේසයක් දැනටමත් ඇත
+msg_this_table_has_an_open	මෙම මේසයේ විවෘත ඇණවුමක් ඇත — පළමුව බිල් කරන්න, ගෙන යන්න හෝ මේසය නිදහස් කරන්න
+msg_product_not_found	නිෂ්පාදනය හමු නොවීය
+msg_no_printer_for_that_place	එම ස්ථානයට මුද්‍රණ යන්ත්‍රයක් නැත — සාප්පු උපාංගයේ එකක් පවරන්න
+msg_kitchen_no_station_does_not	කුස්සිය (ස්ථානයක් නැති) මුද්‍රණය නොකරයි
+msg_enter_at_least_one_payment	අවම වශයෙන් එක් ගෙවීම් මුදලක් ඇතුළත් කරන්න
+msg_do_not_nest_mixed_pay	මිශ්‍ර ගෙවීමක් තවත් එකක් තුළ නොයොදන්න
+msg_use_cash_upi_card_and	«මුදල්», «UPI», «කාඩ්පත» සහ/හෝ «ගිණුමේ» භාවිත කරන්න
+msg_each_tender_can_appear_only	එක් එක් ගෙවීම් ක්‍රමය එක් වරක් පමණක් දිස් විය හැක
+msg_pick_a_customer_for_the	«ගිණුමේ» කොටස සඳහා පාරිභෝගිකයෙකු තෝරන්න
+msg_payment_parts_must_equal_bill	ගෙවීම් කොටස් ({sum}) බිලට ({charged}) සමාන විය යුතුය
+msg_a_0_bill_needs_one	₹0 බිලකට ₹0 ගෙවීම් ක්‍රමයක් එකක් අවශ්‍යයි
+msg_each_payment_amount_must_be	එක් එක් ගෙවීම් මුදල > 0 විය යුතුය
+msg_expense_must_be_0	වියදම > 0 විය යුතුය
+msg_not_allowed_to_log_expenses	වියදම් සටහන් කිරීමට අවසර නැත
+msg_say_how_the_expense_was	වියදම ගෙවූ ආකාරය සඳහන් කරන්න
+msg_payment_parts_must_equal_the	ගෙවීම් කොටස් ({sum}) වියදමට ({amount_paise}) සමාන විය යුතුය
+msg_each_part_must_be_0	එක් එක් කොටස > 0 විය යුතු අතර මුදල්, බැංකුව, UPI/rail හෝ කාඩ්පතෙන් ගෙවිය යුතුය
+msg_amount_must_be_0	මුදල > 0 විය යුතුය
+msg_not_allowed_to_post_bank	බැංකු ගනුදෙනු සටහන් කිරීමට අවසර නැත
+msg_bank_movement_not_found	බැංකු ගනුදෙනුව හමු නොවීය
+msg_unknown_language	නොදන්නා භාෂාවකි
+msg_unknown_country_code	නොදන්නා රට කේතයකි “{code}”
+msg_tax_rate_name_required	බදු අනුපාතයේ නම අවශ්‍යයි
+msg_tax_rate_must_be_between	බදු අනුපාතය 0% සහ 100% අතර විය යුතුය
+msg_tax_rate_not_found	බදු අනුපාතය හමු නොවීය
+msg_no_tax_rate_named_type	“{typed}” නමින් බදු අනුපාතයක් නැත — නමක් හෝ ප්‍රතිශතයක් ටයිප් කරන්න
+msg_tax_must_be_between_0	බදු % 0 සහ 100 අතර විය යුතුය
+msg_only_the_owner_can_change	අමතර මුදල් රෙජිස්ටර් වෙනස් කළ හැක්කේ හිමිකරුට පමණි
+msg_only_the_owner_can_change_2	ශුන්‍ය අගය විකුණුම් වෙනස් කළ හැක්කේ හිමිකරුට පමණි
+msg_period_must_be_1_90	කාල සීමාව දින 1–90 විය යුතුය
+msg_show_between_1_and_100	අයිතම 1 සිට 100 දක්වා පෙන්වන්න
+msg_use_jpg_jpeg_png_or	jpg, jpeg, png හෝ webp භාවිත කරන්න (WebP ලෙස සුරැකේ)
+msg_business_name_required	ව්‍යාපාරයේ නම අවශ්‍යයි
+msg_active_branch_missing	සක්‍රිය ශාඛාව නැත
+msg_branch_name_required	ශාඛාවේ නම අවශ්‍යයි
+msg_branch_name_already_used	ශාඛාවේ නම දැනටමත් භාවිතයේ ඇත
+msg_category_not_found	ප්‍රවර්ගය හමු නොවීය
+msg_category_name_required	ප්‍රවර්ගයේ නම අවශ්‍යයි
+msg_station_name_required	ස්ථානයේ නම අවශ්‍යයි
+msg_a_kitchen_station_named_already	{name} නමින් කුස්සි ස්ථානයක් දැනටමත් ඇත
+msg_station_required	ස්ථානයක් අවශ්‍යයි
+msg_stock_change_must_not_be	තොග වෙනස ශුන්‍ය නොවිය යුතුය
+msg_not_enough_stock_for_on	{item} සඳහා ප්‍රමාණවත් තොග නැත: අතේ ඇත්තේ {on_hand}
+msg_purchase_needs_at_least_one	මිලදී ගැනීමට අවම වශයෙන් එක් අයිතමයක් අවශ්‍යයි
+msg_on_account_purchase_needs_a	ණයට මිලදී ගැනීමකට සැපයුම්කරුවෙකු අවශ්‍යයි
+msg_supplier_party_not_found	සැපයුම්කරු හමු නොවීය
+msg_purchase_quantity_must_be_0	මිලදී ගැනීමේ ප්‍රමාණය > 0 විය යුතුය
+msg_unit_cost_cannot_be_negative	ඒකක පිරිවැය සෘණ විය නොහැක
+msg_product_not_found_2	නිෂ්පාදනය හමු නොවීය: {product_id}
+msg_type_delete_cloud_to_wipe	ක්ලවුඩ් උපස්ථයද මැකීමට DELETE CLOUD ටයිප් කරන්න
+msg_snapshot_has_no_branch_id	ස්නැප්ෂොට් එකේ ශාඛා id නැත
+msg_that_snapshot_is_from_this	එම ස්නැප්ෂොට් එක මෙම උපාංගයේම ශාඛාවෙනි
+msg_type_the_variants_e_g	ප්‍රභේද ටයිප් කරන්න, උදා. Half=120, Full=200
+msg_note_text_required	සටහනේ පෙළ අවශ්‍යයි
+msg_use_jpg_jpeg_png_or_2	jpg, jpeg, png හෝ webp භාවිත කරන්න
+msg_use_pdf_or_txt	pdf හෝ txt භාවිත කරන්න
+msg_unknown_attachment_entity	නොදන්නා ඇමුණුම් වස්තුවකි
+msg_no_file_on_this_attachment	මෙම ඇමුණුමේ ගොනුවක් නැත
+msg_credit_limit_exceeded_outstanding_limit	ණය සීමාව ඉක්මවා ඇත: හිඟ {owed} / සීමාව {limit} (paise)
+msg_not_enough_stock_for_on_2	{item} සඳහා ප්‍රමාණවත් තොග නැත: අතේ ඇත්තේ {on_hand}, බිලේ {qty}
+msg_voucher_balance_changed_clear_redeem	වවුචර් ශේෂය වෙනස් විය — භාවිතය ඉවත් කර නැවත උත්සාහ කරන්න
+msg_split_parts_must_equal_bill	බෙදූ කොටස් ({sum}) බිලට ({total_paise}) සමාන විය යුතුය
+msg_amend_reason_required	සංශෝධනයට හේතුවක් අවශ්‍යයි
+msg_only_completed_sales_can_be	සංශෝධනය කළ හැක්කේ සම්පූර්ණ කළ විකුණුම් පමණි
+msg_sale_not_found_or_not	විකුණුම හමු නොවීය හෝ සංශෝධනය කළ නොහැක
+msg_not_allowed_to_void	අවලංගු කිරීමට අවසර නැත
+msg_void_reason_required	අවලංගු කිරීමට හේතුවක් අවශ්‍යයි
+msg_sale_not_found_or_already	විකුණුම හමු නොවීය හෝ දැනටමත් අවලංගු කර ඇත
+msg_not_allowed_to_undo	අහෝසි කිරීමට අවසර නැත
+msg_sale_already_voided	විකුණුම දැනටමත් අවලංගු කර ඇත
+msg_too_late_to_undo_void	අහෝසි කිරීමට ප්‍රමාද වැඩියි — ඒ වෙනුවට «දින ලෙජරය» තුළින් විකුණුම අවලංගු කරන්න
+msg_only_the_seller_can_undo	මෙම විකුණුම අහෝසි කළ හැක්කේ විකුණුම්කරුට පමණි
+msg_not_allowed_to_refund	ආපසු ගෙවීමට අවසර නැත
+msg_refund_reason_required	ආපසු ගෙවීමට හේතුවක් අවශ්‍යයි
+msg_sale_not_found_or_not_2	විකුණුම හමු නොවීය හෝ ආපසු ගෙවිය නොහැක
+msg_only_the_owner_can_forget	යුගල කළ උපාංගයක් අමතක කළ හැක්කේ හිමිකරුට පමණි
+msg_only_the_owner_can_change_3	යුගල කිරීමේ කේතය වෙනස් කළ හැක්කේ හිමිකරුට පමණි
+msg_the_two_pins_do_not	PIN දෙක නොගැළපේ
+msg_emergency_pin_must_be_4	හදිසි PIN ඉලක්කම් 4–12ක් විය යුතුය
+msg_choose_a_pin_that_is	කිසිවෙකුගේ අගුළු හැරීමේ PIN නොවන PIN එකක් තෝරන්න (ඔබේද ඇතුළුව)
+msg_choose_a_pin_that_is_2	කිසිවෙකුගේ පිවිසුම් මුරපදය නොවන PIN එකක් තෝරන්න
+msg_emergency_server_login_needs_a	හදිසි සේවාදායක පිවිසුමට පරිශීලක නාමයක් හෝ email එකක් අවශ්‍යයි
+msg_the_two_passwords_do_not	මුරපද දෙක නොගැළපේ
+msg_emergency_server_password_must_be	හදිසි සේවාදායක මුරපදය අවම වශයෙන් අක්ෂර 6ක් විය යුතුය
+msg_choose_a_password_that_is	කිසිවෙකුගේ පිවිසුම් මුරපදය නොවන මුරපදයක් තෝරන්න
+msg_choose_a_password_that_is_2	කිසිවෙකුගේ අගුළු හැරීමේ PIN නොවන මුරපදයක් තෝරන්න
+msg_choose_a_username_that_is	කිසිදු කාර්ය මණ්ඩල සාමාජිකයෙකුගේ පිවිසුම නොවන පරිශීලක නාමයක් තෝරන්න
+msg_choose_a_username_that_is_2	ඔබේ සාමාන්‍ය ක්ලවුඩ් email නොවන පරිශීලක නාමයක් තෝරන්න
+msg_pick_staff_not_owner_for	මෙම අගුළු හැරීමේ මාර්ගය සඳහා හිමිකරු නොව කාර්ය මණ්ඩලය තෝරන්න
+msg_owner_admin_or_manager_pin	මෙය අනුමත කිරීමට හිමිකරු, පරිපාලක හෝ කළමනාකරු PIN අවශ්‍යයි
+msg_that_pin_is_not_an	එම PIN හිමිකරු, පරිපාලක හෝ කළමනාකරු PIN එකක් නොවේ
+msg_could_not_allocate_a_free	නිදහස් පරිශීලක නාමයක් වෙන් කළ නොහැකි විය
+msg_staff_name_required	කාර්ය මණ්ඩල සාමාජිකයාගේ නම අවශ්‍යයි
+msg_username_required	පරිශීලක නාමය අවශ්‍යයි
+msg_username_is_already_used_pick	“{login_id}” පරිශීලක නාමය දැනටමත් භාවිතයේ ඇත — වෙනත් එකක් තෝරන්න
+msg_not_allowed_to_manage_team	කණ්ඩායම කළමනාකරණයට අවසර නැත
+msg_cannot_create_or_assign_owner	මේ ආකාරයෙන් හිමිකරු සෑදීමට හෝ පැවරීමට නොහැක
+msg_cannot_give_a_job_above	ඔබේ තනතුරට වඩා ඉහළ තනතුරක් දිය නොහැක
+msg_cannot_grant_screens_you_do	ඔබට නැති තිර ලබා දිය නොහැක
+msg_cannot_grant_rights_you_do	ඔබට නැති අයිතිවාසිකම් ලබා දිය නොහැක
+msg_cannot_change_owner_this_way	මේ ආකාරයෙන් හිමිකරු වෙනස් කළ නොහැක
+msg_only_the_owner_can_change_4	ඔබේ තනතුරට ඉහළින් සිටින අයෙකු වෙනස් කළ හැක්කේ හිමිකරුට පමණි
+msg_staff_not_found	කාර්ය මණ්ඩල සාමාජිකයා හමු නොවීය
+msg_cannot_change_owner_permissions_this	මේ ආකාරයෙන් හිමිකරුගේ අවසර වෙනස් කළ නොහැක
+msg_staff_not_found_or_is	කාර්ය මණ්ඩල සාමාජිකයා හමු නොවීය හෝ හිමිකරු වේ
+msg_cannot_change_owner_login_this	මේ ආකාරයෙන් හිමිකරුගේ පිවිසුම වෙනස් කළ නොහැක
+msg_password_must_be_at_least	මුරපදය අවම වශයෙන් අක්ෂර 4ක් විය යුතුය
+msg_only_the_user_can_change	තම මුරපදය වෙනස් කළ හැක්කේ පරිශීලකයාට පමණි
+msg_only_you_can_change_your	ඔබේ PIN වෙනස් කළ හැක්කේ ඔබට පමණි
+msg_only_they_can_change_their	ඔවුන්ගේ PIN වෙනස් කළ හැක්කේ ඔවුන්ට පමණි
+msg_cannot_deactivate_yourself	ඔබටම ඔබව අක්‍රිය කළ නොහැක
+msg_table_is_already_in_use	මේසය දැනටමත් භාවිතයේ ඇත
+msg_table_is_not_running	මේසය විවෘත නැත
+msg_this_table_has_an_open_2	මෙම මේසයේ විවෘත බිලක් ඇත — පළමුව ගෙවීම සටහන් කරන්න, එවිට එය නිදහස් වේ
+msg_not_allowed_for_kitchen	කුස්සියට අවසර නැත
+msg_ticket_already_finished	ටිකට්පත දැනටමත් අවසන්
+msg_only_a_finished_ticket_can	නැවත කැඳවිය හැක්කේ අවසන් කළ ටිකට්පතක් පමණි
+msg_that_ticket_is_too_old	එම ටිකට්පත නැවත කැඳවීමට තරම් පැරණියි
+msg_cannot_recall_this_ticket	මෙම ටිකට්පත නැවත කැඳවිය නොහැක
+msg_scheme_name_required	යෝජනා ක්‍රමයේ නම අවශ්‍යයි
+msg_party_name_required	පාර්ශ්වයේ නම අවශ්‍යයි
+msg_has_a_debtor_advance_balance	{name} හට ණයගැති/අත්තිකාරම් ශේෂයක් ඇත — මැකීමට පෙර එය පියවන්න හෝ කපා හරින්න
+msg_has_a_creditor_ap_balance	{name} හට ණයහිමි (AP) ශේෂයක් ඇත — මැකීමට පෙර එය ගෙවන්න හෝ කපා හරින්න
+msg_not_allowed_to_collect_credit	ණය එකතු කිරීමට අවසර නැත
+msg_use_cash_upi_rail_or	«මුදල්», UPI/rail හෝ «කාඩ්පත» භාවිත කරන්න
+msg_only_owner_manager_can_write	ණය කපා හැරිය හැක්කේ හිමිකරු/කළමනාකරුට පමණි
+msg_nothing_to_write_off_balance	කපා හැරීමට කිසිවක් නැත — ශේෂය දැනටමත් නිරවුල්‍ය
+msg_write_off_needs_a_reason	කපා හැරීමට හේතුවක් අවශ්‍යයි
+msg_nothing_payable_for_this_party	මෙම පාර්ශ්වයට ගෙවිය යුතු කිසිවක් නැත
+msg_only_owner_manager_can_write_2	ගෙවිය යුතු දෑ කපා හැරිය හැක්කේ හිමිකරු/කළමනාකරුට පමණි
+msg_nothing_to_write_off	කපා හැරීමට කිසිවක් නැත
+msg_only_the_owner_can_change_5	තේරීම්වල දිස්වන ඒකක වෙනස් කළ හැක්කේ හිමිකරුට පමණි
+msg_unknown_unit	නොදන්නා ඒකකයකි “{code}”
+msg_unit_code_and_name_required	ඒකක කේතය සහ නම අවශ්‍යයි
+msg_is_a_currency_not_a	“{code}” මුදල් ඒකකයකි, මිනුම් ඒකකයක් නොවේ — මුදල් කිසිවිටෙක බර හෝ දිග මෙන් පරිවර්තනය නොවේ
+msg_need_two_different_unit_codes	වෙනස් ඒකක කේත දෙකක් අවශ්‍යයි
+msg_conversion_factor_must_be_0	පරිවර්තන සාධකය > 0 විය යුතුය
+msg_unit_does_not_exist_add	“{code}” ඒකකය නොපවතී — පළමුව ඒකකය එක් කරන්න
+msg_is_a_standard_unit_its	“{from_code}” සම්මත ඒකකයකි — එහි පරිවර්තන ස්ථාවර සහ ස්වයංක්‍රීය වේ. ඒ වෙනුවට අනෙක් ඒකකය නිර්වචනය කරන්න (උදා. මල්ල 1 = 25 kg)
+msg_cannot_link_to_different_kinds	{from_code} ({a}) {to_code} ({b}) වෙත සම්බන්ධ කළ නොහැක — වෙනස් මිනුම් වර්ග
+msg_that_would_make_a_loop	එය චක්‍රයක් සාදයි — “{to_code}” දැනටමත් “{from_code}” වෙත ආපසු යයි
+msg_cannot_convert_to_different_kinds	{from_code} ({from_family}) {to_code} ({to_family}) බවට පරිවර්තනය කළ නොහැක — වෙනස් මිනුම් වර්ග
+msg_converted_quantity_is_too_large	පරිවර්තිත ප්‍රමාණය ඉතා විශාලයි
+msg_could_not_write_the_backup	උපස්ථය {path} වෙත ලිවිය නොහැකි විය: {e}
+msg_could_not_copy_the_backup	උපස්ථය {path} වෙත පිටපත් කළ නොහැකි විය: {e}
+msg_no_backup_at	{path} හි උපස්ථයක් නැත
+msg_could_not_restore_the_books	ප්‍රතිසාධනය කළ නොහැකි විය — පොත් කාර්යබහුල විය; නැවත උත්සාහ කරන්න
+msg_not_enough_stock_for_on_3	{name} සඳහා ප්‍රමාණවත් තොග නැත: අතේ ඇත්තේ {on_hand}, සංශෝධනයට {qty} අවශ්‍යයි
+msg_is_damaged_pick_another_backup	{file} හානි වී ඇත ({check}) — වෙනත් උපස්ථයක් තෝරන්න
+msg_is_another_app_s_backup	{file} වෙනත් යෙදුමක උපස්ථයකි, මෙම පොත්වල නොවේ
+msg_was_made_by_a_newer	{file} සාදා ඇත්තේ නවතම Khaynjo එකකිනි (ක්‍රමය {n}); මෙම නිකුතුව විවෘත කරන්නේ ක්‍රමය {SCHEMA_VERSION} දක්වා පමණි
+msg_bad_counter_draft	වැරදි කවුන්ටර කෙටුම්පතකි: {e}
+msg_no_open_counter_draft_with	එම id සහිත විවෘත කවුන්ටර කෙටුම්පතක් නැත
+msg_nothing_to_park_add_items	පසෙක තැබීමට කිසිවක් නැත — කරත්තයට අයිතම එක් කරන්න
+msg_that_counter_draft_is_no	එම කවුන්ටර කෙටුම්පත තවදුරටත් විවෘත නැත
+msg_waitlist_entry_not_found_or	පොරොත්තු ලැයිස්තු ඇතුළත් කිරීම හමු නොවීය හෝ දැනටමත් අසුන් ගෙන ඇත
+msg_waitlist_entry_not_found	පොරොත්තු ලැයිස්තු ඇතුළත් කිරීම හමු නොවීය
+msg_only_unsent_lines_can_change	කුස්සිය වෙනස් කළ හැක්කේ නොයැවූ පේළිවලට පමණි
+msg_no_open_order_on_that	එම මේසයේ විවෘත ඇණවුමක් නැත
+msg_no_open_bill	විවෘත බිලක් නැත
+msg_need_at_least_as_many	සමානව බෙදීමට අවම වශයෙන් අමුත්තන් තරම් අයිතම අවශ්‍යයි
+msg_assign_seat_numbers_on_at	පළමුව අවම වශයෙන් අයිතම කණ්ඩායම් දෙකකට ආසන අංක පවරන්න
+msg_no_items_in_that_category	එම ප්‍රවර්ගයේ අයිතම නැත
+msg_price_cannot_be_negative	මිල සෘණ විය නොහැක
+msg_give_a_percent_or_a	ප්‍රතිශතයක් හෝ ස්ථිර මුදලක් දෙන්න
+msg_top_up_must_be_positive	පිරවීම ධන විය යුතුය
+msg_spend_must_be_positive	වියදම ධන විය යුතුය
+msg_wallet_has_only	පසුම්බියේ ඇත්තේ {amount} පමණි
+msg_voucher_code_required	වවුචර් කේතය අවශ්‍යයි
+msg_voucher_amount_must_be_positive	වවුචර් මුදල ධන විය යුතුය
+msg_voucher_not_found	වවුචරය හමු නොවීය
+msg_wrong_pin	PIN වැරදියි
+msg_is_already_clocked_in	{name} දැනටමත් පැමිණීම සටහන් කර ඇත
+msg_is_not_clocked_in	{name} පැමිණීම සටහන් කර නැත
+msg_add_at_least_one_line	අවම වශයෙන් එක් පේළියක් එක් කරන්න
+msg_purchase_order_not_found	මිලදී ගැනීමේ ඇණවුම හමු නොවීය
+msg_po_already_received_or_cancelled	මිලදී ගැනීමේ ඇණවුම දැනටමත් ලැබී හෝ අවලංගු කර ඇත
+msg_unknown_product	නොදන්නා නිෂ්පාදනයකි {pid}
+msg_no_lines_to_transfer	මාරු කිරීමට පේළි නැත
+msg_bad_transfer_file	වැරදි මාරු ගොනුවකි: {e}
+msg_bad_aggregator_file	වැරදි එකතුකරන්නා ගොනුවකි: {e}
+msg_at_most_dishes_at_a	එක් වරකට උපරිම කෑම {GUEST_ORDER_MAX_ITEMS}ක්
+msg_no_owner_on_books	පොත්වල හිමිකරුවෙකු නැත
+msg_that_dish_is_not_on	එම කෑම අමුත්තන්ගේ මෙනුවේ නැත — කිසිවක් එක් නොකළේය
+msg_type_a_message_first	පළමුව පණිවිඩයක් ටයිප් කරන්න
+msg_channel_must_be_sms_or	නාලිකාව sms හෝ whatsapp විය යුතුය
+msg_is_not_a_quantity	“{value}” ප්‍රමාණයක් නොවේ
+msg_must_be_more_than_0	“{value}” 0ට වඩා වැඩි විය යුතුය
+msg_write_as_item_quantity_e	“{part}” අයිතමය=ප්‍රමාණය ලෙස ලියන්න, උදා. සහල්=0.2
+msg_reorder_level_can_t_be	නැවත ඇණවුම් මට්ටම සෘණ විය නොහැක
+msg_missing_kot_id	KOT id නැත
+msg_unknown_kot	නොදන්නා KOT: {id}
+msg_use_numbers_like_1_to	1 සිට 20 වැනි අංක භාවිත කරන්න
+msg_add_at_most_200_tables	එක් වරකට උපරිම මේස 200ක් එක් කරන්න
+msg_stock_move_missing_id	stock.move: id නැත
+msg_stock_ran_out_while_charging	{product_id} අය කරමින් සිටියදී තොග අවසන් විය
+msg_read	{path} කියවීම: {e}
+msg_write	{path} ලිවීම: {e}
+msg_only_the_owner_can_export	සාප්පුව අච්චුවක් ලෙස අපනයනය කළ හැක්කේ හිමිකරුට පමණි
+msg_is_not_empty	{path} හිස් නැත
+msg_scheme_names_an_item_that	{scheme} යෝජනා ක්‍රමය තවදුරටත් මෙනුවේ නැති අයිතමයක් සඳහන් කරයි
+msg_no_usable_template_json_in	{path} තුළ භාවිත කළ හැකි template.json නැත: {e}
+msg_tax_rate_must_be_between_2	බදු අනුපාතය {name}: 0% සහ 100% අතර විය යුතුය
+msg_recipe_names_not_in_this	{dish}: වට්ටෝරුව {item} සඳහන් කරයි — මෙම අච්චුවේ නැත
+msg_scheme_no_item_named	{scheme} යෝජනා ක්‍රමය: {name} නමින් අයිතමයක් නැත
+msg_shop_logo	සාප්පු ලාංඡනය: {e}
+msg_unknown_staff_role	නොදන්නා කාර්ය මණ්ඩල භූමිකාවකි “{role}”
+msg_unknown_kot_slip_in_shop	shop_defaults.json තුළ නොදන්නා kot_slip “{other}”
+msg_write_thumb	කුඩා රූපය ලිවීම: {e}
+msg_type_the_amount_first	පළමුව මුදල ටයිප් කරන්න
+msg_only_one_way_can_be	හිස්ව තැබිය හැක්කේ එක් ක්‍රමයක් පමණි (ඉතිරිය එයට යයි)
+msg_each_way_needs_an_amount	එක් එක් ක්‍රමයට ශුන්‍යයට වැඩි මුදලක් අවශ්‍යයි
+msg_the_other_ways_already_cover	අනෙක් ක්‍රම දැනටමත් මුදල ආවරණය කරයි — හිස් එක ඉවත් කරන්න
+msg_the_ways_add_up_to	ක්‍රමවල එකතුව {:.2} වේ, {:.2} නොවේ
 msg_no_table_named	“{name}” නමින් මේසයක් නැත
 msg_cancelled_no_slip	{item} අවලංගු කළා — «කුස්සිය» තිරයේ පෙනේ; KOT ස්වයංක්‍රීය මුද්‍රණය ක්‍රියාවිරහිතයි, ඒ නිසා අවලංගු ස්ලිප් නැත
 msg_cancelled_slip	{item} අවලංගු කළා — කුස්සියට අවලංගු ස්ලිප් එකක් ලැබේ
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	ඇණවුම දැන් «බිල්පත» ත�
 msg_no_bill_printer	බිල්පත මුද්‍රණය නොවීය — බිල්පත් මුද්‍රණ යන්ත්‍රයක් නැත. සැකසීම් → බිල්පත සහ KOT ආකෘතිය → බිල්පත → බිල්පත සඳහා මුද්‍රණ යන්ත්‍ර
 dc_bills	බිල්පත් {n}
 dc_one_bill	බිල්පත් 1
+rp_today_by_close	අද (දවස වැසීම අනුව)
+rp_today_by_midnight	අද (මධ්‍යම රාත්‍රිය දක්වා)
+rp_outstanding_pack	හිඟ ශේෂ / හර–බැර
+rp_debit_credit	හර / බැර (පාර්ශ්ව පොත්)
+rp_party_aging	පාර්ශ්ව හිඟ (කාලය අනුව)
+rp_whom_we_owe	අප ණය කාටද (ගෙවිය යුතු)
+rp_party_net	පාර්ශ්වයේ ශුද්ධ තත්ත්වය
+rp_balance_sheet_title	{venue} — ශේෂ පත්‍රය (මෙහෙයුම්)
+rp_assets	වත්කම්
+rp_liabilities	වගකීම්
+rp_recent_bank	මෑත බැංකු / මුදල් පොත
+rp_period_books	කාල පොත් {from} → {to}
+rp_dr_row	හර {party} · {amount}
+rp_cr_row	බැර {party} · {amount}
+rp_aging_current	{party} · {amount} · {n} දින · වත්මන්
+rp_aging_due	{party} · {amount} · {n} දින · නියමිත
+rp_aging_overdue	{party} · {amount} · {n} දින · කල් ඉකුත්
+rp_aging_advance	{party} · {amount} · අත්තිකාරම්
+rp_aging_current_kind	{party} · {kind} · {amount} · {n} දින · වත්මන්
+rp_aging_due_kind	{party} · {kind} · {amount} · {n} දින · නියමිත
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n} දින · කල් ඉකුත්
+rp_net_they_owe	{party} · ලැබිය යුතු {ar} · ගෙවිය යුතු {ap} · ශුද්ධ {net} (ඔවුන් අපට ණය)
+rp_net_we_owe	{party} · ලැබිය යුතු {ar} · ගෙවිය යුතු {ap} · ශුද්ධ {net} (අපි ඔවුන්ට ණය)
+rp_net_squared	{party} · ලැබිය යුතු {ar} · ගෙවිය යුතු {ap} · ශුද්ධ {net} (සමතුලිතයි)
+rp_as_of	{date} වන විට
+rp_no_balances	ශේෂ නැත.
+rp_no_open_balances	විවෘත ශේෂ නැත.
+rp_no_open_payables	විවෘත ගෙවිය යුතු ඒවා නැත.
+rp_no_ar_ap	ලැබිය/ගෙවිය යුතු ශේෂ නැත.
+rp_no_bank_posts	තවම බැංකු සටහන් නැත.
+rp_move_till_to_bank	{day} ලාච්චුව → බැංකුව {amount}
+rp_move_bank_to_till	{day} බැංකුව → ලාච්චුව {amount}
+rp_move_bank_in	{day} බැංකුවට {amount}
+rp_move_bank_out	{day} බැංකුවෙන් {amount}
+rp_bills	බිල්පත්
+rp_items_sold	විකුණූ අයිතම
+rp_revenue	ආදායම
+rp_cogs	විකුණුම් පිරිවැය
+rp_gross	දළ (ආදායම − පිරිවැය)
+rp_net_after_expenses	ශුද්ධ (දළ − වියදම්)
+rp_bank_balance_now	දැන් බැංකු ශේෂය
+rp_they_owe_us	ඔවුන් අපට ණය (හර / ලැබිය යුතු)
+rp_we_owe_them	අපි ඔවුන්ට ණය (බැර / ගෙවිය යුතු)
+rp_total_debit	මුළු හර (ලැබිය යුතු)
+rp_total_credit	මුළු බැර (ගෙවිය යුතු)
+rp_age_0_7	0–7 දින
+rp_age_8_30	8–30 දින
+rp_age_31	31+ දින
+rp_advances_held	ලැබුණු අත්තිකාරම්
+rp_total_we_owe	අප ගෙවිය යුතු මුළු මුදල
+rp_cash_in_hand	අතැති මුදල් (ලාච්චුව)
+rp_debtors	ණයගැතියන් (ඔවුන් අපට ණය)
+rp_total_assets	මුළු වත්කම්
+rp_creditors	ණයහිමියන් (අපි ඔවුන්ට ණය)
+rp_total_liabilities	මුළු වගකීම්
+rp_net_position	ශුද්ධ තත්ත්වය (වත්කම් − වගකීම්)

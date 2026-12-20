@@ -1447,6 +1447,545 @@ msg_table_order_changed	このテーブルの注文が変更されました — 
 msg_cloud_delete_pending	クラウドのバックアップはまだ削除されていません（{why}）。削除されるまでクラウド同期はオフのままです。Khaynjo は再試行を続けます。
 msg_cloud_sign_in_ended	Khaynjo クラウドのサインインが終了したため、このショップはバックアップされていません。設定 → Khaynjo アカウントで再度サインインしてください。
 msg_cloud_changes_held	{n} 件の変更をバックアップできませんでした。Khaynjo クラウドが保留にしました。変更はこのデバイスに残っています。新しい変更は通常どおりバックアップされます。
+msg_cloud_no_plan	このショップにはライブクラウドのプランがありません — クラウドには何もバックアップされません。レジはこれまでどおり使えます。
+msg_cloud_plan_ended	このショップのクラウドプランは終了しました — クラウドには何もバックアップされません。レジはこれまでどおり使えます。
+msg_cloud_support_only	このショップのプランはサポートのみです — クラウドバックアップは含まれていません。
+msg_cloud_retrieve_only	このショップのクラウドプランは終了しました。クラウド上のコピーは引き続き取得できますが、新しい変更はバックアップされません。
+msg_cloud_caught_up	クラウドと同期済みです。
+msg_cloud_sync_in_progress	同期中…
+msg_cloud_paused_after_wipe	消去後のため同期を一時停止中 — 「バックアップ」で「復元」または「最初から始める」を選んでください。
+msg_cloud_not_backed_up	{n} 件の変更がまだバックアップされていません。
+msg_cloud_waiting_to_apply	クラウドの変更 {n} 件が適用待ちです。
+msg_cloud_unsent_and_waiting	この端末で未送信 {unsent} 件、クラウドからの適用待ち {n} 件。
+msg_cloud_sync_sent_received	クラウド同期：送信 {n} · 受信 {total} · {state}
+msg_cloud_plan_live_size	ライブクラウド · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live	ライブクラウド
+msg_cloud_plan_paid_until	このショップのクラウドプラン：{plan}（{date} まで支払い済み）。
+msg_cloud_plan_open_ended	このショップのクラウドプラン：{plan}。
+msg_cloud_plan_in_grace	このショップのクラウドプランは {date} に終了しました。しばらくはバックアップが続きます。「クラウドショップ」で更新してください。
+msg_did_not_finish_a_page	「{name}」がページを最後まで処理しませんでした
+msg_did_not_finish_the_job	「{name}」がジョブを最後まで処理しませんでした
+msg_did_not_start_a_page	「{name}」がページを開始しませんでした
+msg_did_not_take_the_job	「{name}」がジョブを受け付けませんでした
+msg_did_not_take_the_page	「{name}」がページを受け付けませんでした
+msg_took_none_of_the_job	「{printer}」はジョブを一切受け付けませんでした
+msg_amount_cannot_be_negative	金額はマイナスにできません
+msg_android_printmanager_refused_the_image	Android PrintManager が画像ジョブを拒否しました
+msg_android_printmanager_refused_the_job	Android PrintManager がジョブを拒否しました
+msg_android_has_no_system_printer	Android には厨房チケット用のシステムプリンタードライバーがありません — 設定 → プリンター でネットワークアドレス（host:9100）を使ってください
+msg_android_print_service_is_only	Android の印刷サービスは Android でのみ使えます
+msg_app_template_is_not_offered	アプリのテンプレートは現在提供されていません
+msg_area_order_saved	エリアの順番を保存しました
+msg_at_most_custom_bill_lines	独自の伝票行は最大 {n} 行です
+msg_at_most_custom_kot_lines	独自の KOT 行は最大 {n} 行です
+msg_backup_created	バックアップを作成しました
+msg_bluetooth_address_must_be_six	Bluetooth アドレスは 6 バイトでなければなりません（受け取った値: {s}）— bt:AA:BB:CC:DD:EE:FF の形式を使ってください
+msg_bluetooth_printing_is_not_supported	このシステムでは Bluetooth 印刷に対応していません
+msg_bluetooth_write_failed_for_pair	{mac} への Bluetooth 書き込みに失敗しました — プリンターをペアリングし、Android が「付近のデバイス」の許可を求めたら許可して、もう一度印刷してください
+msg_book_selected_add_opening_items	帳簿を選択しました — 下で開始時の品目 / 掛けを追加してから「完了 — 帳簿を開く」
+msg_booking_not_found	予約が見つかりません
+msg_busy	使用中
+msg_cancelled	キャンセルしました
+msg_cannot_change_owner_setup_this	この方法ではオーナーの設定を変更できません
+msg_category_set_to_add_or	カテゴリーを {category} にしました — 品目を追加または保存するとそこに分類されます
+msg_checking_whatsapp	WhatsApp を確認中…
+msg_could_not_read_that_backup	そのバックアップを読み込めませんでした
+msg_could_not_read_that_photo	その写真を読み込めませんでした
+msg_could_not_read_the_category	カテゴリーの写真を読み込めませんでした: {e}
+msg_could_not_read_the_file	ファイルを読み込めませんでした: {e}
+msg_could_not_read_the_icon	アイコンを読み込めませんでした: {e}
+msg_could_not_read_the_photo	写真を読み込めませんでした: {e}
+msg_could_not_read_the_picture	画像を読み込めませんでした: {e}
+msg_could_not_remove_they_are	{removed_name} を削除できませんでした — まだチームに入っています
+msg_could_not_start_the_copy	コピーを開始できませんでした
+msg_count_the_drawer_and_type	ドロワーの現金を数えて金額を入力してください
+msg_counted_cash_cannot_be_negative	数えた現金はマイナスにできません
+msg_creating_backup	バックアップを作成中…
+msg_currency	通貨: {code}
+msg_customer_has_no_phone_number	顧客に電話番号がありません
+msg_customer_has_not_consented_to	顧客は WhatsApp メッセージに同意していません
+msg_days_must_be_a_number	日数は数字で入力してください（1–90）
+msg_decode_image	画像のデコード: {e}
+msg_deleting_cloud_backup	クラウドのバックアップを削除中…
+msg_device_gone	端末が見つからなくなりました
+msg_diagnostics_level	診断レベル: {level}
+msg_diagnostics_not_ready	診断の準備ができていません
+msg_downloaded_shelf_is_empty	ダウンロード済みの棚は空です
+msg_encode_webp	WebP のエンコード: {e}
+msg_enter_seconds_as_a_number	秒数を数字で入力してください（3–60）
+msg_factor_must_be_a_number	係数は 0 より大きい数字にしてください
+msg_finish_owner_pin_setup_before	スタッフを追加する前にオーナーの PIN 設定を完了してください
+msg_gateway_address_or_token_is	ゲートウェイのアドレスまたはトークンが空です
+msg_guest_name_required	お客様の名前が必要です
+msg_guests_can_t_be_negative	人数はマイナスにできません
+msg_guests_must_be_a_whole	人数は整数にしてください
+msg_icon_selected_tap_save_brand	アイコンを選択しました — 「ブランドを保存」をタップしてください
+msg_importing_the_menu_template_on	店舗の端末にメニューテンプレートを取り込み中…
+msg_items_must_be_a_number	品目数は数字で入力してください（1–100）
+msg_local_wipe_done_cloud_delete	端末内の消去は完了しました。クラウドから削除するにはサインインが必要です
+msg_login_saved_for	{who} のログインを保存しました
+msg_making_backup_copy	バックアップコピーを作成中…
+msg_menu_photos_ready	メニュー写真の準備ができました（{n}）
+msg_missing_backups_import_branch_snapshot	backups/import_branch_snapshot.json がありません
+msg_missing_product	商品がありません
+msg_name_required	名前が必要です
+msg_new_pairing_code_devices_already	新しいペアリングコード {code} — ペアリング済みの端末はそのまま使えます
+msg_new_party_form_cleared	新しい取引先 — フォームをクリアしました
+msg_no_autostart_folder_on_this	このシステムには自動起動フォルダーがありません
+msg_no_books_open	開いている帳簿がありません
+msg_no_branch_matches	「{branch}」に一致する支店がありません
+msg_no_home_folder_on_this	このシステムにはホームフォルダーがありません
+msg_no_local_server_tests_use	ローカルサーバーがありません（テストは専用の帳簿を使います）
+msg_no_local_server_yet_choose	まだローカルサーバーがありません — 「サーバーモード」を選んでください
+msg_no_menu_item_named	「{name}」という名前のメニュー品目はありません
+msg_no_store_path_to_save	プリンターを保存する保存先がありません
+msg_no_such_uncleared_movement	その未精算の入出金はありません
+msg_not_a_picker_row	選択リストの行ではありません
+msg_not_a_unit_row	単位の行ではありません
+msg_not_allowed	許可されていません
+msg_not_allowed_for_your_role	あなたの役割では許可されていません
+msg_not_allowed_to_change_whatsapp	WhatsApp の同意を変更する権限がありません
+msg_not_allowed_to_change_whatsapp_2	WhatsApp の設定を変更する権限がありません
+msg_not_allowed_to_send_whatsapp	WhatsApp で伝票を送る権限がありません
+msg_not_allowed_to_test_whatsapp	WhatsApp をテストする権限がありません
+msg_not_base64	base64 ではありません
+msg_nothing_called_in_stock	在庫に「{item}」という名前のものはありません
+msg_nothing_to_attach	添付するものがありません
+msg_os_document_needs_a_system	OS文書にはシステムの印刷キューが必要です — これは直接接続の端末です。ESC/POS を選ぶか、名前付きキューを使ってください。
+msg_only_owner_can_add_branches	支店を追加できるのはオーナーだけです
+msg_only_owner_can_change_in	アプリ内ブランドを変更できるのはオーナーだけです
+msg_only_owner_can_export_a	支店の 1 日分を書き出せるのはオーナーだけです
+msg_only_owner_can_import_a	支店の 1 日分を取り込めるのはオーナーだけです
+msg_only_owner_can_see_the	集計を見られるのはオーナーだけです
+msg_only_owner_can_switch_branch	支店を切り替えられるのはオーナーだけです
+msg_opening_csv_picker	CSV の選択画面を開いています…
+msg_opening_cash_cannot_be_negative	開始時の現金はマイナスにできません
+msg_opening_cloud_shop	クラウドの店舗を開いています…
+msg_opening_credit_for	{party} の開始時の掛け
+msg_opening_file_picker	ファイルの選択画面を開いています…
+msg_opening_icon_picker	アイコンの選択画面を開いています…
+msg_opening_image_picker	画像の選択画面を開いています…
+msg_opening_logo_picker	ロゴの選択画面を開いています…
+msg_opening_photo_picker	写真の選択画面を開いています…
+msg_png	PNG: {e}
+msg_pair_this_extra_till_to	先にこの追加レジを店舗の端末とペアリングしてください
+msg_payment_qr_cleared	支払い用 QR をクリアしました
+msg_photo_selected	写真を選択しました: {file}
+msg_pick_a_category_first	先にカテゴリーを選んでください
+msg_pick_a_party_first_parties	先に取引先を選んでください（「取引先」タブ）
+msg_pick_a_public_template	公開テンプレートを選んでください
+msg_pick_a_staff_member_to	コピーするスタッフを選んでください — オーナー以外
+msg_pick_a_template	テンプレートを選んでください
+msg_pick_who_to_edit_first	先に編集する人を選んでください — それから「選択を削除」
+msg_picker_cancelled	選択をキャンセルしました
+msg_preset	プリセット: {label}
+msg_qr	QR コード: {e}
+msg_quantity_must_be_a_whole	数量は整数にしてください
+msg_quantity_must_be_more_than	数量は 0 より大きくしてください
+msg_read_image	画像の読み込み: {e}
+msg_receipt_copied_file_not_saved	レシートをコピーしました · ファイルは保存されていません（{e}）
+msg_reorder_level_must_be_a	発注点は整数にしてください
+msg_restored_from_the_books_before	{backup} から復元しました — 復元前の帳簿は {saved} として保存されています
+msg_restoring_backup	バックアップを復元中…
+msg_restoring_from_cloud	クラウドから復元中…
+msg_roll_up_ready	集計の準備ができました
+msg_select_an_entry_first	先に記録を選んでください
+msg_server_database_missing	サーバーのデータベースがありません
+msg_server_not_found	サーバーが見つかりません
+msg_set_a_upi_id_vpa	設定 → 伝票の書式 で UPI ID（VPA）を設定してください
+msg_set_amount_must_be_a	設定金額は数字にしてください
+msg_set_up_owner_first_then	先にオーナーを設定し、それから「チーム」でスタッフを追加してください
+msg_sign_in_required	サインインが必要です
+msg_sign_in_to_cloud_to	バックアップを削除するにはクラウドにサインインしてください
+msg_sign_in_to_cloud_to_2	復元するにはクラウドにサインインしてください
+msg_stamp_cleared	スタンプをクリアしました
+msg_starting_with_this_computer_is	ここではこのパソコンと一緒に起動する機能は使えません
+msg_station_not_found	ステーションが見つかりません
+msg_storage_error	保存エラー: {e}
+msg_that_booking_is_no_longer	その予約はもう受付中ではありません
+msg_this_bill_has_no_customer	この伝票には顧客がいません — 電話番号と同意のある取引先を選んでください
+msg_this_install_already_has_a	このインストールには既に店舗のサーバーがあります — 設定 → バックアップ → バックアップを復元 を使ってください。
+msg_type_a_new_pin_a	新しい PIN、新しいパスワード、またはその両方を入力してください
+msg_type_an_area_name_e	エリア名を入力してください（例: AC）
+msg_type_like_buy_2_thali	次のように入力: Thali を 2 つ買うと Chaas 1 つ
+msg_type_the_branch_name_to	切り替える支店の名前を入力してください
+msg_type_the_uncleared_from_the	一覧から未精算の # を入力してください
+msg_usb_printer_not_found_plug	USB プリンター {vid}:{pid} が見つかりません — 接続する（OTG/host）か、host:9100 を使ってください
+msg_usb_printer_not_found_plug_2	USB プリンター {vid}:{pid} が見つかりません — 接続するか、host:9100 を使ってください
+msg_usb_printing_is_not_supported	このシステムでは USB 印刷に対応していません
+msg_usb_write_failed_for_usb	usb:{key} への USB 書き込みに失敗しました — OTG で接続し、USB の許可を与えてください
+msg_usb_has_no_cups_queue	USB {vid}:{pid} に CUPS キューがありません — システム設定 → プリンター でプリンターを追加するか、host:9100 を使ってください
+msg_unknown_booking_status	不明な予約状態です
+msg_unknown_picker_row	不明な選択リストの行です
+msg_unlock_as_owner_to_change	ブランドを変更するにはオーナーとしてロックを解除してください
+msg_whatsapp_cloud_is_not_configured	サーバーで WhatsApp Cloud が設定されていません
+msg_whatsapp_key_file_is_damaged	WhatsApp のキーファイルが壊れています — 「切断」してから接続し直してください
+msg_whatsapp_outcome_unknown_after_upload	アップロード後の WhatsApp の結果が不明です — 再試行の前に送信箱を確認してください（{m}）
+msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp の結果が不明です — 再試行の前に送信箱を確認してください（{m}）
+msg_windows_does_not_know_the	Windows はプリンター「{name}」を認識していません
+msg_write_webp	WebP の書き込み: {e}
+msg_you_cannot_change_your_own	自分の画面や権限は変更できません — オーナーに依頼してください
+msg_a_slip_could_not_be	伝票を作成または送信できませんでした（内部エラー）— もう一度印刷してください
+msg_bad_bluetooth_address	Bluetooth アドレス {mac} が正しくありません
+msg_bad_usb_id	USB id が正しくありません
+msg_bad_usb_id_use_usb	USB id {raw} が正しくありません — usb:VID:PID の形式を使ってください
+msg_cannot_open_bluetooth_socket_is	Bluetooth ソケットを開けません — BlueZ はインストールされていて、Bluetooth はオンですか？
+msg_cannot_open_usb_printer_windows	USB プリンター {vid}:{pid} を開けません（Windows error {code}）
+msg_cannot_open_for_windows_error	{what} 用の {port} を開けません（Windows error {code}）— 電源が入っていて、届く範囲にありますか？
+msg_cannot_open	{port} を開けません: {e}
+msg_cannot_reach_bluetooth_printer_pair	Bluetooth プリンター {mac} に接続できません（{err}）— 先にシステム設定でペアリングしてください
+msg_content_targets_exist_on_android	content:// の宛先は Android にのみあります
+msg_content_write_failed	content:// への書き込みに失敗しました
+msg_decrypt_failed_reconnect_whatsapp_credential	復号に失敗しました — WhatsApp の認証情報を接続し直してください
+msg_encrypt_failed	暗号化に失敗しました
+msg_full_patch_missing_books	完全な更新データに帳簿がありません
+msg_held_job_could_not_be	保留中のジョブ {job} を削除できませんでした（Windows error {code}）。読み取り: {read}
+msg_last_session_mode_must_be	前回のセッションのモードは server または client でなければなりません
+msg_lp_did_not_start	lp が起動しませんでした（{e}）
+msg_lpstat_did_not_start	lpstat が起動しませんでした（{e}）
+msg_missing_sec_websocket_key	Sec-WebSocket-Key がありません
+msg_no_bluetooth_com_port_for	{mac} の Bluetooth COM ポートがありません — プリンターをペアリングしてシリアルポートを有効にしてください
+msg_no_bluetooth_serial_device_for	{mac} の Bluetooth シリアルデバイスがありません — システム設定でプリンターをペアリングしてください
+msg_no_printing_system_cups_add	印刷システム（CUPS）がありません — 設定 → プリンター で厨房プリンターを host:9100 として追加してください
+msg_pick_a_real_printer	実在するプリンターを選んでください
+msg_pick_the_kitchen_printer_by	厨房プリンターを名前で選ぶか、設定 → プリンター でネットワークアドレス（host:9100）を使ってください
+msg_print_worker_failed_to_start	印刷処理を起動できませんでした（{e}）
+msg_print_worker_stopped_restart_the	印刷処理が停止しました — アプリを再起動してから、もう一度お試しください
+msg_printing_is_not_supported_on	このシステムでは印刷に対応していません
+msg_secret_blob_too_short	秘密データが短すぎます
+msg_the_driver_of_did_not	「{name}」のドライバーが設定を返しませんでした
+msg_the_driver_of_did_not_2	「{name}」のドライバーを開けませんでした
+msg_the_driver_of_does_not	「{name}」のドライバーは、どの用紙に設定されているかを示していません
+msg_the_driver_of_does_not_2	{queue} のドライバーは、どの用紙に設定されているかを示していません
+msg_the_driver_of_lists_no	{queue} のドライバーに用紙サイズの一覧がありません
+msg_the_job_could_not_be	ジョブを保留できませんでした（Windows error {code}）
+msg_the_job_s_size_could	ジョブのサイズを読み取れませんでした（Windows error {code}）
+msg_the_paper_is_chosen_in	用紙はシステムの印刷ダイアログで選びます
+msg_the_paper_sizes_of_could	{queue} の用紙サイズを読み取れませんでした（{e}）
+msg_the_slip_could_not_be	伝票を作成できませんでした
+msg_the_spooled_job_could_not	スプールされたジョブを読み取れませんでした（Windows error {code}）。サイズ {size}
+msg_thermal_bytes_need_network_bluetooth	サーマル印刷のデータにはネットワーク、Bluetooth、USB、または名前付きキューが必要です — Android の印刷は OS文書用です
+msg_this_computer_has_no_default	このパソコンには既定のプリンターがありません
+msg_this_computer_has_no_printing	このパソコンには印刷システム（CUPS）がありません — 代わりに伝票を開きました
+msg_ws_closed	ws が閉じました
+msg_ws_handshake_closed	ws ハンドシェイクが閉じました
+msg_ws_handshake_too_large	ws ハンドシェイクが大きすぎます
+msg_ws_send_failed	ws の送信に失敗しました
+msg_ws_silent	ws が応答しません
+msg_ws_upgrade_refused	ws のアップグレードが拒否されました: {why}
+msg_is_not_a_printer_address	{addr} はプリンターのアドレスではありません
+msg_for_kitchen_tickets_prefer_a	{detail} — 厨房チケットには 設定 → プリンター のネットワークアドレス（host:9100）がおすすめです
+msg_usb_needs_a_cups_raw	{line} — USB {vid}:{pid} には CUPS の raw キューが必要です。または host:9100 を使ってください
+msg_set_your_price_then_add	{name} — 価格を設定してから「品目を追加」
+msg_did_not_take_the_whole	{what} がチケット全体を受け付けませんでした
+msg_empty_file	空のファイルです
+msg_unknown_guest_list	不明なゲストリスト '{other}'
+msg_party_not_found	取引先が見つかりません
+msg_unknown_menu_template	不明なメニューテンプレート '{template_id}'
+msg_csv_must_be_utf_8	CSV は UTF-8 のテキストにしてください
+msg_unknown_bank_movement	不明な銀行取引です
+msg_branch_not_found	店舗が見つかりません
+msg_only_owner_or_admin_can	履歴を消去できるのはオーナーまたは管理者のみです
+msg_that_item_is_no_longer	その品目はもう「品目」にありません
+msg_private_code_must_be_digits	プライベートコードは {PRIVATE_CODE_LEN} 桁の数字にしてください
+msg_private_code_must_be_digits_2	プライベートコードは数字のみです
+msg_unsupported_catalogue_index_schema_want	未対応のカタログ索引スキーマ {n} です（必要: {SCHEMA_V1}）
+msg_unsupported_catalogue_manifest_schema_want	未対応のカタログマニフェストスキーマ {n} です（必要: {SCHEMA_V1}）
+msg_catalogue_manifest_missing_id	カタログマニフェストに id がありません
+msg_catalogue_manifest_missing_title	カタログマニフェストにタイトルがありません
+msg_template_id_required	テンプレート id を入力してください
+msg_unsafe_catalogue_path	安全でないカタログパス '{rel}'
+msg_download_state	ダウンロード状態: {e}
+msg_checksum_mismatch	チェックサムが一致しません: {rel}
+msg_unsupported_items_index_schema_want	未対応の品目索引スキーマ {n} です（必要: {SCHEMA_V1}）
+msg_shelf_packs_are_public_only	棚のパックは公開専用です
+msg_stub_template	仮テンプレート: {e}
+msg_catalogue_manifest_missing_template	カタログマニフェストにテンプレートがありません
+msg_template_checksum_mismatch	テンプレートのチェックサムが一致しません
+msg_no_template_json_in	{path} に template.json がありません
+msg_currency_scale_overflow	通貨の桁数がオーバーフローしました
+msg_amount_overflow	金額がオーバーフローしました
+msg_money_overflow	金額が大きすぎます（オーバーフロー）
+msg_bad_modifier_price_for	'{name}' のオプション価格が正しくありません
+msg_modifier_price_cannot_be_negative	オプション価格はマイナスにできません
+msg_option_group_needs_a_name	オプショングループには名前が必要です（例: Size*: Small=199 または Toppings+3: …）
+msg_bad_max_after_in_use	'{raw}' の + の後の上限が正しくありません — Toppings+3: のように入力
+msg_add_on_max_is_at	追加オプションの上限は 20 までです
+msg_bad_schedule_price_in	'{part}' の時間帯価格が正しくありません
+msg_schedule_price_cannot_be_negative	時間帯価格はマイナスにできません
+msg_schedule_window_needs_a_time	時間帯には時間の範囲が必要です
+msg_schedule_needs_hh_mm_hh	'{part}' には HH:MM-HH:MM の形式が必要です
+msg_time_range_needs_hh_mm	時間の範囲は HH:MM-HH:MM の形式です（入力: '{s}'）
+msg_bad_time_want_hh_mm	時刻 '{s}' が正しくありません（HH:MM 形式）
+msg_bad_day	曜日 '{a}' が正しくありません
+msg_not_a_branch_snapshot	店舗のスナップショットではありません: {e}
+msg_not_a_plain_http_s	通常の http(s) アドレスではありません
+msg_a_development_build_talks_only	開発版はこのコンピューターか LAN とだけ通信します。{host} とは通信しません
+msg_a_release_build_talks_to	リリース版は本番環境と https でのみ通信します
+msg_a_release_build_never_talks	リリース版はローカルや LAN のアドレス（{host}）とは通信しません
+msg_type_a_range_like_d1	D1-D20 のように範囲を入力してください
+msg_quantity_required	数量を入力してください
+msg_quantity_must_be_a_number	数量は数字で入力してください
+msg_amount_required	金額を入力してください
+msg_invalid_amount	金額が正しくありません
+msg_too_many_decimal_places	小数点以下の桁数が多すぎます
+msg_invalid_percent	パーセントが正しくありません
+msg_percent_must_be_between_0	パーセントは 0〜100 の範囲で入力してください
+msg_this_template_is_for_not	このテンプレートは {app} 用で、Khaynjo 用ではありません
+msg_this_template_needs_a_newer	このテンプレートには新しい Khaynjo が必要です — 先にアプリを更新してください
+msg_windows_did_not_allow_it	Windows で許可されませんでした（管理者の確認が拒否されました）
+msg_the_firewall_rule_was_not	ファイアウォールのルールは追加されませんでした — この PC の管理者アカウントを管理している人に依頼してください
+msg_no_admin_prompt_on_this	このコンピューターでは管理者の確認を表示できません（pkexec: {e}）— ファイアウォールで TCP {DEFAULT_PORT} と UDP {DISCOVERY_PORT} を開いてください
+msg_the_firewall_still_blocks_tcp	ファイアウォールがまだ TCP {DEFAULT_PORT} をブロックしています — ファイアウォールの設定で開いてください
+msg_could_not_free_port_for	この店のためにポート {DEFAULT_PORT} を空けられませんでした — アプリを再起動してください
+msg_shop_lan_is_starting_tap	店の LAN を起動中です — もう一度「追加レジを許可」をタップしてください
+msg_port_is_busy_close_the	ポート {DEFAULT_PORT} は使用中です — このコンピューターで動いている別の店アプリを閉じてから、もう一度「追加レジを許可」（{e}）
+msg_every_sent_dish_is_skipped	送信済みはすべて除外 — 再印刷するもので「印刷に含める」をタップしてください
+msg_missing_kot_id_send_a	KOT の id がありません — 先に KOT を送信してから、もう一度印刷してください
+msg_kot_has_no_dishes_to	KOT {kot_no} には印刷する料理がありません
+msg_not_allowed_to_reprint_kitchen	厨房への再印刷の権限がありません: {name}
+msg_no_cancelled_dishes_on_this	この注文に取消はありません
+msg_not_allowed_to_print_kitchen	厨房への印刷の権限がありません: {name}
+msg_connection_closed_before_the_request	リクエストが完了する前に接続が閉じられました
+msg_customer_not_found_pick_an	顧客が見つかりません — 既存の取引先を選んでください
+msg_customer_required	顧客を選んでください
+msg_bad_pay_method	支払い方法が正しくありません
+msg_table_not_found_2	テーブルが見つかりません
+msg_needs_a_customer	{what} には顧客が必要です
+msg_multi_tender_sale_must_use	複数の支払い方法を使う売上は分割払いにしてください
+msg_amount_does_not_fit_in	金額 {value} は 64 ビット整数に収まりません（オーバーフロー）
+msg_expected_a_whole_number_got	整数が必要ですが、{value} が入力されました
+msg_could_not_build_bill_image	伝票の画像を作成できませんでした
+msg_these_books_were_written_by	この帳簿は新しい Khaynjo（スキーマ {from}）で書かれています。開くにはそのバージョンをインストールしてください — このビルドが開けるのはスキーマ {SCHEMA_VERSION} 以前のみです。ファイルは変更されていません。
+msg_could_not_check_the_books	帳簿を確認できませんでした: {e}
+msg_these_books_are_damaged_restore	この帳簿は破損しています（{check}）。設定 → 「バックアップとリストア」からバックアップを復元してください（または正常な .sqlite3 をバックアップフォルダーにコピー）。ファイルはアップグレードされていません。
+msg_owner_pin_is_already_set	オーナーの PIN はすでに設定されています
+msg_pin_must_be_4_12	PIN は 4〜12 桁の数字にしてください
+msg_owner_account_missing	オーナーのアカウントがありません
+msg_no_pin_reset_is_pending	保留中の PIN リセットはありません
+msg_choose_a_pin_other_than	0000 以外の PIN を選んでください
+msg_pairing_code_missing	ペアリングコードがありません
+msg_server_address_required	サーバーのアドレスを入力してください
+msg_server_id_missing	サーバー id がありません
+msg_opening_credit_is_only_during	期首の掛け残高はセットアップ中にのみ入力できます
+msg_only_the_owner_can_seed	期首の掛け残高を入力できるのはオーナーのみです
+msg_opening_balance_must_be_0	期首残高は 0 より大きくしてください
+msg_table_name_required	テーブル名を入力してください
+msg_a_table_named_already_exists	{name} という名前のテーブルはすでにあります
+msg_this_table_has_an_open	このテーブルには未会計の注文があります — 先に会計、移動、または解放してください
+msg_product_not_found	商品が見つかりません
+msg_no_printer_for_that_place	その場所のプリンターがありません — 店の端末で割り当ててください
+msg_kitchen_no_station_does_not	「厨房（ステーションなし）」は印刷しません
+msg_enter_at_least_one_payment	支払い金額を少なくとも 1 つ入力してください
+msg_do_not_nest_mixed_pay	混合払いの中に混合払いは入れられません
+msg_use_cash_upi_card_and	現金、UPI、カード、掛け のいずれか（または組み合わせ）を使ってください
+msg_each_tender_can_appear_only	各支払い方法は 1 回だけ使えます
+msg_pick_a_customer_for_the	「掛け」の分の顧客を選んでください
+msg_payment_parts_must_equal_bill	支払いの内訳（{sum}）は伝票の金額（{charged}）と一致させてください
+msg_a_0_bill_needs_one	₹0 の伝票には ₹0 の支払い方法が 1 つ必要です
+msg_each_payment_amount_must_be	各支払い金額は 0 より大きくしてください
+msg_expense_must_be_0	経費は 0 より大きくしてください
+msg_not_allowed_to_log_expenses	経費を記録する権限がありません
+msg_say_how_the_expense_was	経費の支払い方法を指定してください
+msg_payment_parts_must_equal_the	支払いの内訳（{sum}）は経費（{amount_paise}）と一致させてください
+msg_each_part_must_be_0	各内訳は 0 より大きく、現金・銀行・UPI/rail・カードのいずれかで支払ってください
+msg_amount_must_be_0	金額は 0 より大きくしてください
+msg_not_allowed_to_post_bank	銀行取引を記帳する権限がありません
+msg_bank_movement_not_found	銀行取引が見つかりません
+msg_unknown_language	不明な言語です
+msg_unknown_country_code	不明な国コード "{code}"
+msg_tax_rate_name_required	税率の名前を入力してください
+msg_tax_rate_must_be_between	税率は 0%〜100% の範囲にしてください
+msg_tax_rate_not_found	税率が見つかりません
+msg_no_tax_rate_named_type	"{typed}" という税率はありません — 名前かパーセントを入力してください
+msg_tax_must_be_between_0	税 % は 0〜100 の範囲にしてください
+msg_only_the_owner_can_change	追加レジを変更できるのはオーナーのみです
+msg_only_the_owner_can_change_2	金額ゼロの売上の設定を変更できるのはオーナーのみです
+msg_period_must_be_1_90	期間は 1〜90 日にしてください
+msg_show_between_1_and_100	表示する品目は 1〜100 件にしてください
+msg_use_jpg_jpeg_png_or	jpg、jpeg、png、webp を使ってください（WebP として保存）
+msg_business_name_required	店名を入力してください
+msg_active_branch_missing	有効な店舗がありません
+msg_branch_name_required	店舗名を入力してください
+msg_branch_name_already_used	その店舗名はすでに使われています
+msg_category_not_found	カテゴリーが見つかりません
+msg_category_name_required	カテゴリー名を入力してください
+msg_station_name_required	ステーション名を入力してください
+msg_a_kitchen_station_named_already	{name} という厨房ステーションはすでにあります
+msg_station_required	ステーションを選んでください
+msg_stock_change_must_not_be	在庫の増減は 0 にできません
+msg_not_enough_stock_for_on	{item} の在庫が足りません: 在庫 {on_hand}
+msg_purchase_needs_at_least_one	仕入には少なくとも 1 つの品目が必要です
+msg_on_account_purchase_needs_a	掛けの仕入には仕入先の取引先が必要です
+msg_supplier_party_not_found	仕入先が見つかりません
+msg_purchase_quantity_must_be_0	仕入数量は 0 より大きくしてください
+msg_unit_cost_cannot_be_negative	単価はマイナスにできません
+msg_product_not_found_2	商品が見つかりません: {product_id}
+msg_type_delete_cloud_to_wipe	クラウドのバックアップも消去するには DELETE CLOUD と入力してください
+msg_snapshot_has_no_branch_id	スナップショットに店舗 id がありません
+msg_that_snapshot_is_from_this	そのスナップショットはこの端末自身の店舗のものです
+msg_type_the_variants_e_g	バリエーションを入力してください（例: Half=120, Full=200）
+msg_note_text_required	メモの本文を入力してください
+msg_use_jpg_jpeg_png_or_2	jpg、jpeg、png、webp を使ってください
+msg_use_pdf_or_txt	pdf または txt を使ってください
+msg_unknown_attachment_entity	添付先の種類が不明です
+msg_no_file_on_this_attachment	この添付にはファイルがありません
+msg_credit_limit_exceeded_outstanding_limit	掛けの上限を超えています: 未払い {owed} / 上限 {limit}（パイサ）
+msg_not_enough_stock_for_on_2	{item} の在庫が足りません: 在庫 {on_hand}、伝票に {qty}
+msg_voucher_balance_changed_clear_redeem	バウチャーの残高が変わりました — 利用をクリアしてもう一度お試しください
+msg_split_parts_must_equal_bill	分割の内訳（{sum}）は伝票の金額（{total_paise}）と一致させてください
+msg_amend_reason_required	修正の理由を入力してください
+msg_only_completed_sales_can_be	修正できるのは完了した売上のみです
+msg_sale_not_found_or_not	売上が見つからないか、修正できません
+msg_not_allowed_to_void	取消の権限がありません
+msg_void_reason_required	取消の理由を入力してください
+msg_sale_not_found_or_already	売上が見つからないか、すでに取消済みです
+msg_not_allowed_to_undo	元に戻す権限がありません
+msg_sale_already_voided	この売上はすでに取消済みです
+msg_too_late_to_undo_void	元に戻すには遅すぎます — 代わりに「日次帳簿」から売上を取り消してください
+msg_only_the_seller_can_undo	この売上を元に戻せるのは販売した人のみです
+msg_not_allowed_to_refund	返金の権限がありません
+msg_refund_reason_required	返金の理由を入力してください
+msg_sale_not_found_or_not_2	売上が見つからないか、返金できません
+msg_only_the_owner_can_forget	ペアリング済みの端末を削除できるのはオーナーのみです
+msg_only_the_owner_can_change_3	ペアリングコードを変更できるのはオーナーのみです
+msg_the_two_pins_do_not	2 つの PIN が一致しません
+msg_emergency_pin_must_be_4	緊急用 PIN は 4〜12 桁の数字にしてください
+msg_choose_a_pin_that_is	誰のロック解除 PIN とも異なる PIN を選んでください（あなた自身のものも含む）
+msg_choose_a_pin_that_is_2	誰のログインパスワードとも異なる PIN を選んでください
+msg_emergency_server_login_needs_a	緊急用サーバーログインにはユーザー名かメールアドレスが必要です
+msg_the_two_passwords_do_not	2 つのパスワードが一致しません
+msg_emergency_server_password_must_be	緊急用サーバーパスワードは 6 文字以上にしてください
+msg_choose_a_password_that_is	誰のログインパスワードとも異なるパスワードを選んでください
+msg_choose_a_password_that_is_2	誰のロック解除 PIN とも異なるパスワードを選んでください
+msg_choose_a_username_that_is	どのスタッフのログインとも異なるユーザー名を選んでください
+msg_choose_a_username_that_is_2	普段のクラウド用メールアドレスとは異なるユーザー名を選んでください
+msg_pick_staff_not_owner_for	このロック解除方法では「オーナー」ではなく「スタッフ」を選んでください
+msg_owner_admin_or_manager_pin	承認するにはオーナー、管理者、またはマネージャーの PIN が必要です
+msg_that_pin_is_not_an	その PIN はオーナー、管理者、マネージャーの PIN ではありません
+msg_could_not_allocate_a_free	空いているユーザー名を割り当てられませんでした
+msg_staff_name_required	スタッフ名を入力してください
+msg_username_required	ユーザー名を入力してください
+msg_username_is_already_used_pick	ユーザー名 "{login_id}" はすでに使われています — 別の名前を選んでください
+msg_not_allowed_to_manage_team	チームを管理する権限がありません
+msg_cannot_create_or_assign_owner	この方法ではオーナーを作成・割り当てできません
+msg_cannot_give_a_job_above	自分より上の役職は付与できません
+msg_cannot_grant_screens_you_do	自分が持っていない画面は付与できません
+msg_cannot_grant_rights_you_do	自分が持っていない権限は付与できません
+msg_cannot_change_owner_this_way	この方法ではオーナーを変更できません
+msg_only_the_owner_can_change_4	自分より上の役職の人を変更できるのはオーナーのみです
+msg_staff_not_found	スタッフが見つかりません
+msg_cannot_change_owner_permissions_this	この方法ではオーナーの権限を変更できません
+msg_staff_not_found_or_is	スタッフが見つからないか、オーナーです
+msg_cannot_change_owner_login_this	この方法ではオーナーのログインを変更できません
+msg_password_must_be_at_least	パスワードは 4 文字以上にしてください
+msg_only_the_user_can_change	パスワードを変更できるのは本人のみです
+msg_only_you_can_change_your	あなたの PIN を変更できるのはあなただけです
+msg_only_they_can_change_their	その人の PIN を変更できるのは本人のみです
+msg_cannot_deactivate_yourself	自分自身を無効にすることはできません
+msg_table_is_already_in_use	テーブルはすでに使用中です
+msg_table_is_not_running	テーブルは使用中ではありません
+msg_this_table_has_an_open_2	このテーブルには未会計の伝票があります — 先に支払いを記録すると解放されます
+msg_not_allowed_for_kitchen	厨房には許可されていません
+msg_ticket_already_finished	チケットはすでに完了しています
+msg_only_a_finished_ticket_can	呼び戻せるのは完了したチケットのみです
+msg_that_ticket_is_too_old	そのチケットは古すぎて呼び戻せません
+msg_cannot_recall_this_ticket	このチケットは呼び戻せません
+msg_scheme_name_required	キャンペーン名を入力してください
+msg_party_name_required	取引先名を入力してください
+msg_has_a_debtor_advance_balance	{name} には売掛／前受の残高があります — 削除する前に精算するか償却してください
+msg_has_a_creditor_ap_balance	{name} には買掛（AP）の残高があります — 削除する前に支払うか償却してください
+msg_not_allowed_to_collect_credit	掛けを回収する権限がありません
+msg_use_cash_upi_rail_or	現金、UPI/rail、カード のいずれかを使ってください
+msg_only_owner_manager_can_write	掛けを償却できるのはオーナー／マネージャーのみです
+msg_nothing_to_write_off_balance	償却するものはありません — 残高はすでにゼロです
+msg_write_off_needs_a_reason	償却には理由が必要です
+msg_nothing_payable_for_this_party	この取引先への支払いはありません
+msg_only_owner_manager_can_write_2	買掛を償却できるのはオーナー／マネージャーのみです
+msg_nothing_to_write_off	償却するものはありません
+msg_only_the_owner_can_change_5	選択リストに表示する単位を変更できるのはオーナーのみです
+msg_unknown_unit	不明な単位 '{code}'
+msg_unit_code_and_name_required	単位のコードと名前を入力してください
+msg_is_a_currency_not_a	'{code}' は通貨で、計量単位ではありません — お金は重さや長さのように換算されません
+msg_need_two_different_unit_codes	異なる 2 つの単位コードが必要です
+msg_conversion_factor_must_be_0	換算係数は 0 より大きくしてください
+msg_unit_does_not_exist_add	単位 '{code}' はありません — 先に単位を追加してください
+msg_is_a_standard_unit_its	'{from_code}' は標準単位です — 換算は固定で自動です。代わりにもう一方の単位を定義してください（例: 1 袋 = 25 kg）
+msg_cannot_link_to_different_kinds	{from_code}（{a}）を {to_code}（{b}）にリンクできません — 計量の種類が異なります
+msg_that_would_make_a_loop	循環になります — '{to_code}' はすでに '{from_code}' に戻ります
+msg_cannot_convert_to_different_kinds	{from_code}（{from_family}）を {to_code}（{to_family}）に換算できません — 計量の種類が異なります
+msg_converted_quantity_is_too_large	換算後の数量が大きすぎます
+msg_could_not_write_the_backup	バックアップを {path} に書き込めませんでした: {e}
+msg_could_not_copy_the_backup	バックアップを {path} にコピーできませんでした: {e}
+msg_no_backup_at	{path} にバックアップがありません
+msg_could_not_restore_the_books	復元できませんでした — 帳簿が使用中でした。もう一度お試しください
+msg_not_enough_stock_for_on_3	{name} の在庫が足りません: 在庫 {on_hand}、修正に {qty} 必要
+msg_is_damaged_pick_another_backup	{file} は破損しています（{check}）— 別のバックアップを選んでください
+msg_is_another_app_s_backup	{file} は別のアプリのバックアップで、この帳簿のものではありません
+msg_was_made_by_a_newer	{file} は新しい Khaynjo（スキーマ {n}）で作成されました。このビルドが開けるのはスキーマ {SCHEMA_VERSION} までです
+msg_bad_counter_draft	カウンターの下書きが正しくありません: {e}
+msg_no_open_counter_draft_with	その id の開いているカウンター下書きはありません
+msg_nothing_to_park_add_items	保留するものがありません — カートに品目を追加してください
+msg_that_counter_draft_is_no	そのカウンター下書きはもう開いていません
+msg_waitlist_entry_not_found_or	ウェイティングリストの項目が見つからないか、すでに案内済みです
+msg_waitlist_entry_not_found	ウェイティングリストの項目が見つかりません
+msg_only_unsent_lines_can_change	厨房を変更できるのは未送信の行のみです
+msg_no_open_order_on_that	そのテーブルに未会計の注文はありません
+msg_no_open_bill	未会計の伝票はありません
+msg_need_at_least_as_many	均等に分けるには、ゲストの人数以上の品目が必要です
+msg_assign_seat_numbers_on_at	先に少なくとも 2 つの品目グループに座席番号を割り当ててください
+msg_no_items_in_that_category	そのカテゴリーに品目はありません
+msg_price_cannot_be_negative	価格はマイナスにできません
+msg_give_a_percent_or_a	パーセントか固定額を指定してください
+msg_top_up_must_be_positive	チャージ額は正の数にしてください
+msg_spend_must_be_positive	利用額は正の数にしてください
+msg_wallet_has_only	ウォレットの残高は {amount} だけです
+msg_voucher_code_required	バウチャーコードを入力してください
+msg_voucher_amount_must_be_positive	バウチャーの金額は正の数にしてください
+msg_voucher_not_found	バウチャーが見つかりません
+msg_wrong_pin	PIN が違います
+msg_is_already_clocked_in	{name} はすでに出勤しています
+msg_is_not_clocked_in	{name} は出勤していません
+msg_add_at_least_one_line	少なくとも 1 行追加してください
+msg_purchase_order_not_found	発注書が見つかりません
+msg_po_already_received_or_cancelled	発注書はすでに入荷済みか取消済みです
+msg_unknown_product	不明な商品 {pid}
+msg_no_lines_to_transfer	移動する行がありません
+msg_bad_transfer_file	移動ファイルが正しくありません: {e}
+msg_bad_aggregator_file	デリバリーサービスのファイルが正しくありません: {e}
+msg_at_most_dishes_at_a	一度に注文できる料理は {GUEST_ORDER_MAX_ITEMS} 品までです
+msg_no_owner_on_books	帳簿にオーナーがいません
+msg_that_dish_is_not_on	その料理はゲスト用メニューにありません — 何も追加されませんでした
+msg_type_a_message_first	先にメッセージを入力してください
+msg_channel_must_be_sms_or	チャネルは sms または whatsapp にしてください
+msg_is_not_a_quantity	"{value}" は数量ではありません
+msg_must_be_more_than_0	"{value}" は 0 より大きくしてください
+msg_write_as_item_quantity_e	"{part}" は 品目=数量 の形で書いてください（例: Rice=0.2）
+msg_reorder_level_can_t_be	発注点はマイナスにできません
+msg_missing_kot_id	KOT の id がありません
+msg_unknown_kot	不明な KOT: {id}
+msg_use_numbers_like_1_to	1 から 20 のような数字を使ってください
+msg_add_at_most_200_tables	一度に追加できるテーブルは 200 までです
+msg_stock_move_missing_id	stock.move に id がありません
+msg_stock_ran_out_while_charging	{product_id} の会計中に在庫切れになりました
+msg_read	読み込み {path}: {e}
+msg_write	書き込み {path}: {e}
+msg_only_the_owner_can_export	店をテンプレートとして書き出せるのはオーナーのみです
+msg_is_not_empty	{path} は空ではありません
+msg_scheme_names_an_item_that	キャンペーン {scheme} に、もうメニューにない品目が含まれています
+msg_no_usable_template_json_in	{path} に使える template.json がありません: {e}
+msg_tax_rate_must_be_between_2	税率 {name}: 0%〜100% の範囲にしてください
+msg_recipe_names_not_in_this	{dish}: レシピに {item} があります — このテンプレートにはありません
+msg_scheme_no_item_named	キャンペーン {scheme}: {name} という品目はありません
+msg_shop_logo	店のロゴ: {e}
+msg_unknown_staff_role	不明なスタッフの役割 '{role}'
+msg_unknown_kot_slip_in_shop	shop_defaults.json に不明な kot_slip '{other}' があります
+msg_write_thumb	サムネイルの書き込み: {e}
+msg_type_the_amount_first	先に金額を入力してください
+msg_only_one_way_can_be	空欄にできる支払い方法は 1 つだけです（残りの金額になります）
+msg_each_way_needs_an_amount	各支払い方法には 0 より大きい金額が必要です
+msg_the_other_ways_already_cover	他の支払い方法ですでに金額を満たしています — 空欄のものを削除してください
+msg_the_ways_add_up_to	支払いの合計は {:.2} で、{:.2} ではありません
 msg_no_table_named	「{name}」というテーブルはありません
 msg_cancelled_no_slip	{item} を取り消しました — 厨房画面に表示されます。KOT の自動印刷がオフのため、取消伝票は出ません
 msg_cancelled_slip	{item} を取り消しました — 厨房に取消伝票が届きます
@@ -1642,3 +2181,59 @@ msg_bill_order_no_paper	注文は現在「会計」状態のため、もう一�
 msg_no_bill_printer	伝票は印刷されませんでした — 伝票用プリンターがありません。設定 → 伝票とKOT形式 → 伝票 → 請求書のプリンター
 dc_bills	伝票 {n} 枚
 dc_one_bill	伝票 1 枚
+rp_today_by_close	今日（日次締めまで）
+rp_today_by_midnight	今日（深夜0時まで）
+rp_outstanding_pack	未決済 / 借方–貸方
+rp_debit_credit	借方 / 貸方（取引先元帳）
+rp_party_aging	取引先別残高（経過日数）
+rp_whom_we_owe	支払先（買掛金）
+rp_party_net	取引先別純額
+rp_balance_sheet_title	{venue} — 貸借対照表（営業）
+rp_assets	資産
+rp_liabilities	負債
+rp_recent_bank	最近の銀行 / 現金出納帳
+rp_period_books	期間帳簿 {from} → {to}
+rp_dr_row	借方 {party} · {amount}
+rp_cr_row	貸方 {party} · {amount}
+rp_aging_current	{party} · {amount} · {n}日 · 期日前
+rp_aging_due	{party} · {amount} · {n}日 · 期日
+rp_aging_overdue	{party} · {amount} · {n}日 · 期日超過
+rp_aging_advance	{party} · {amount} · 前受金
+rp_aging_current_kind	{party} · {kind} · {amount} · {n}日 · 期日前
+rp_aging_due_kind	{party} · {kind} · {amount} · {n}日 · 期日
+rp_aging_overdue_kind	{party} · {kind} · {amount} · {n}日 · 期日超過
+rp_net_they_owe	{party} · 売掛 {ar} · 買掛 {ap} · 純額 {net}（先方が支払う）
+rp_net_we_owe	{party} · 売掛 {ar} · 買掛 {ap} · 純額 {net}（当方が支払う）
+rp_net_squared	{party} · 売掛 {ar} · 買掛 {ap} · 純額 {net}（精算済み）
+rp_as_of	{date}現在
+rp_no_balances	残高なし。
+rp_no_open_balances	未決済の残高なし。
+rp_no_open_payables	未払いの買掛金なし。
+rp_no_ar_ap	売掛金・買掛金の残高なし。
+rp_no_bank_posts	銀行取引はまだありません。
+rp_move_till_to_bank	{day} レジ → 銀行 {amount}
+rp_move_bank_to_till	{day} 銀行 → レジ {amount}
+rp_move_bank_in	{day} 銀行入金 {amount}
+rp_move_bank_out	{day} 銀行出金 {amount}
+rp_bills	伝票
+rp_items_sold	販売品目
+rp_revenue	売上
+rp_cogs	売上原価
+rp_gross	粗利（売上 − 原価）
+rp_net_after_expenses	純額（粗利 − 経費）
+rp_bank_balance_now	現在の銀行残高
+rp_they_owe_us	受取債権（借方 / 売掛金）
+rp_we_owe_them	支払債務（貸方 / 買掛金）
+rp_total_debit	借方合計（売掛金）
+rp_total_credit	貸方合計（買掛金）
+rp_age_0_7	0–7日
+rp_age_8_30	8–30日
+rp_age_31	31日以上
+rp_advances_held	前受金残高
+rp_total_we_owe	支払総額
+rp_cash_in_hand	手元現金（レジ）
+rp_debtors	売掛先（先方が支払う）
+rp_total_assets	資産合計
+rp_creditors	買掛先（当方が支払う）
+rp_total_liabilities	負債合計
+rp_net_position	純資産（資産 − 負債）
