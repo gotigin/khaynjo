@@ -28,8 +28,8 @@ whom the token was issued to). That app's client id is
    Microsoft sign-in for the website.
 2. App registrations → All applications → open the app whose Application
    (client) ID is `8ce08714-637d-4a0c-9790-69ec641fa3be`.
-3. Authentication → under **Web** (it already lists
-   `https://khaynjo-2b2a2.firebaseapp.com/__/auth/handler`) → Add URI →
+3. Authentication → under **Web** (it already lists the website's
+   `/__/auth/handler` address) → Add URI →
    `http://localhost` → Save. Do not add it under "Mobile and desktop
    applications": Firebase swaps the code with the app's secret, which only
    a Web address allows.
@@ -60,8 +60,9 @@ used by both the website and the app:
 
 1. github.com/organizations/gotigin/settings/applications → New OAuth app.
    Name `Khaynjo`, homepage `https://khaynjo.com`.
-2. Add both redirect URIs: `https://khaynjo-2b2a2.firebaseapp.com/__/auth/handler`
-   (the website) and `http://127.0.0.1/` (the app, any port). Leave wildcard
+2. Add both redirect URIs: `https://khaynjo.com/__/auth/handler` (the website;
+   its Firebase `authDomain` is khaynjo.com) and `http://127.0.0.1/` (the app,
+   any port). Leave wildcard
    matching off. Untick "Expire user access tokens". Register, then generate a
    client secret.
 3. Firebase console → Authentication → Sign-in method → GitHub: paste the new
