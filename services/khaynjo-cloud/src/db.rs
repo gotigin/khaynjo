@@ -3309,3 +3309,34 @@ mod pg_tests {
         }
     }
 }
+
+/// Migrations that have run on the live database must never change: sqlx
+/// compares each one with the checksum it recorded and the API refuses to
+/// start on a mismatch (`Migrate(VersionMismatch(1))`, the 2026-12-20
+/// redeploy: 0001's seed prices had been edited in place). Fix data with a
+/// new migration instead. Pinned here: 0001-0005, as the build running on
+/// AWS since 2026-11-23 carries them. Add a migration's hash here once a
+/// build that ran it is live.
+#[cfg(test)]
+mod applied_migrations_tests {
+    use sha2::{Digest, Sha256};
+
+    const APPLIED: &[(&str, &[u8], &str)] = &[
+        ("0001_init.sql", include_bytes!("../migrations/0001_init.sql"), "a0b58a4225480b7ccdc7666c7d255e3182f167661d0ace7a27453ea3c0be6020"),
+        ("0002_billing.sql", include_bytes!("../migrations/0002_billing.sql"), "d9c414b5b43a8abb57a29faef82e52841d07e1c3bc1466bb9165eb8d4356dc96"),
+        ("0003_sandbox_stripe_prices.sql", include_bytes!("../migrations/0003_sandbox_stripe_prices.sql"), "bfad2394c715da1179b6d80537e7236d6b28b0ee9844fd7d14cd4b965d110671"),
+        ("0004_clear_stripe_price_ids.sql", include_bytes!("../migrations/0004_clear_stripe_price_ids.sql"), "63ba36900c3a1f5406caf9b56b25df610ef7d5ab3ec8ece2c9ff79dfb4db1685"),
+        ("0005_paddle_product_prices.sql", include_bytes!("../migrations/0005_paddle_product_prices.sql"), "492fa461f3e33db9e4a8ae69eca6a6a373fd912de55d1e1ef04ab756ca4d3ece"),
+    ];
+
+    #[test]
+    fn migrations_the_live_database_ran_are_unchanged() {
+        for (name, bytes, pinned) in APPLIED {
+            let got = hex::encode(Sha256::digest(bytes));
+            assert_eq!(
+                &got, pinned,
+                "{name} changed after it ran on the live database: the API would not start there. Put it back and write a new migration"
+            );
+        }
+    }
+}
