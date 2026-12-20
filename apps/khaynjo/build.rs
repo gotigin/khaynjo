@@ -1,4 +1,5 @@
-//! Bake `env/development.env` or `env/production.env` (under this crate) into the binary.
+//! Bake `env/development.env` or `env/production.env` (under this crate) into the binary,
+//! then `env/<env>.local.env` if present (git-ignored: values kept off the public repo).
 //!
 //! Selection:
 //! - `KUMKAJ_ENV=development|production` if set (scripts export this)
@@ -52,7 +53,11 @@ fn main() {
     }
 
     let env_path = manifest_dir.join("env").join(format!("{kumkaj_env}.env"));
+    // Values kept off the public repo (git-ignored), read after the tracked
+    // file and winning over it: e.g. the OAuth client secrets of social sign-in.
+    let local_path = manifest_dir.join("env").join(format!("{kumkaj_env}.local.env"));
     println!("cargo:rerun-if-changed={}", env_path.display());
+    println!("cargo:rerun-if-changed={}", local_path.display());
     println!("cargo:rerun-if-env-changed=KUMKAJ_ENV");
     println!("cargo:rerun-if-env-changed=PROFILE");
 
@@ -61,26 +66,15 @@ fn main() {
         .map(|(k, v)| (k.to_string(), v.to_string()))
         .collect();
 
-    if let Ok(text) = fs::read_to_string(&env_path) {
-        for line in text.lines() {
-            let line = line.trim();
-            if line.is_empty() || line.starts_with('#') {
-                continue;
-            }
-            let Some((key, value)) = line.split_once('=') else {
-                continue;
-            };
-            let key = key.trim();
-            let value = value.trim().trim_matches('"').trim_matches('\'');
-            if !key.is_empty() {
-                vars.insert(key.to_string(), value.to_string());
-            }
-        }
-    } else {
-        println!(
+    match fs::read_to_string(&env_path) {
+        Ok(text) => read_env_lines(&text, &mut vars),
+        Err(_) => println!(
             "cargo:warning=Khaynjo env file missing at {} — using built-in {kumkaj_env} defaults",
             env_path.display()
-        );
+        ),
+    }
+    if let Ok(text) = fs::read_to_string(&local_path) {
+        read_env_lines(&text, &mut vars);
     }
 
     // Ensure ENV key matches the selected profile even if the file omits it.
@@ -106,6 +100,24 @@ fn main() {
 
     write_android_menu_assets_file_list(&manifest_dir);
     bake_translations(&manifest_dir);
+}
+
+/// `KEY=value` lines (blank lines and `#` comments skipped, quotes trimmed).
+fn read_env_lines(text: &str, vars: &mut HashMap<String, String>) {
+    for line in text.lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        let key = key.trim();
+        let value = value.trim().trim_matches('"').trim_matches('\'');
+        if !key.is_empty() {
+            vars.insert(key.to_string(), value.to_string());
+        }
+    }
 }
 
 /// Owner rule (2026-12-10): a development build talks only to the local stack

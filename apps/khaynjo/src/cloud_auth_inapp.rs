@@ -17,9 +17,11 @@
 //!   robot check. Production Firebase requires one (reCAPTCHA / Play
 //!   Integrity) that this app cannot yet produce, so production builds do not
 //!   offer phone until that exists.
-//! - Federated: a provider is offered only when its native OAuth client is set
-//!   in `env/<env>.env` (`KHAYNJO_OAUTH_<PROVIDER>_CLIENT_ID`, and
-//!   `_CLIENT_SECRET` where the provider demands one even of installed apps),
+//! - Federated: a provider is offered only when it is switched on in
+//!   `env/<env>.env` — Google and GitHub by their native OAuth client
+//!   (`KHAYNJO_OAUTH_<PROVIDER>_CLIENT_ID`, and `_CLIENT_SECRET` where the
+//!   provider demands one even of installed apps), Microsoft by
+//!   `KHAYNJO_OAUTH_MICROSOFT_ENABLED=1` (see [`sign_in_with_provider`]) —,
 //!   this build's side has its endpoints (`endpoints::idp_endpoints`:
 //!   production only — the local stack has no identity provider) and the
 //!   device can open the system browser (`cloud_auth::can_open_browser`,
@@ -78,10 +80,9 @@ impl Provider {
                 option_env!("KHAYNJO_OAUTH_GOOGLE_CLIENT_ID"),
                 option_env!("KHAYNJO_OAUTH_GOOGLE_CLIENT_SECRET"),
             ),
-            Provider::Microsoft => (
-                option_env!("KHAYNJO_OAUTH_MICROSOFT_CLIENT_ID"),
-                option_env!("KHAYNJO_OAUTH_MICROSOFT_CLIENT_SECRET"),
-            ),
+            // Firebase's own Microsoft client does the code exchange
+            // (`sign_in_via_firebase`): the app holds no client of its own.
+            Provider::Microsoft => return None,
             Provider::GitHub => (
                 option_env!("KHAYNJO_OAUTH_GITHUB_CLIENT_ID"),
                 option_env!("KHAYNJO_OAUTH_GITHUB_CLIENT_SECRET"),
@@ -91,12 +92,25 @@ impl Provider {
         Some((id, secret.map(str::trim).filter(|s| !s.is_empty())))
     }
 
+    /// Switched on in this build's env file (module docs).
+    fn configured(self) -> bool {
+        match self {
+            Provider::Microsoft => switched_on(option_env!("KHAYNJO_OAUTH_MICROSOFT_ENABLED")),
+            _ => self.client().is_some(),
+        }
+    }
+
     /// True when this build can sign in with this provider in the app.
     pub fn available(self) -> bool {
         crate::cloud_auth::can_open_browser()
-            && self.client().is_some()
+            && self.configured()
             && endpoints::idp_endpoints(self.provider_id()).is_some()
     }
+}
+
+/// An env switch: `1`, `true` or `yes`.
+fn switched_on(v: Option<&str>) -> bool {
+    matches!(v.map(|s| s.trim().to_ascii_lowercase()).as_deref(), Some("1" | "true" | "yes"))
 }
 
 /// Providers this build offers in the app (possibly none).
@@ -172,6 +186,7 @@ pub fn friendly_sign_in_message(code: &str) -> String {
             "That email already has a Khaynjo account with another sign-in method. Sign in that way.".into()
         }
         "INVALID_IDP_RESPONSE" => "The provider's answer was not accepted. Try again.".into(),
+        "USER_CANCELLED" => "Sign-in cancelled.".into(),
         _ => friendly_firebase_message(code),
     }
 }
@@ -413,7 +428,15 @@ pub enum Redirect {
 /// page, and return its query. Requests for anything else (a favicon) are
 /// answered 404 and waited past.
 fn read_redirect(listener: &TcpListener, cancel: &AtomicBool, deadline: Instant) -> Result<String, String> {
-    listener.set_nonblocking(true).map_err(|e| e.to_string())?;
+    read_redirect_any(std::slice::from_ref(listener), cancel, deadline)
+}
+
+/// [`read_redirect`] on several listeners (the same port on 127.0.0.1 and
+/// ::1, for a redirect to `localhost`).
+fn read_redirect_any(listeners: &[TcpListener], cancel: &AtomicBool, deadline: Instant) -> Result<String, String> {
+    for l in listeners {
+        l.set_nonblocking(true).map_err(|e| e.to_string())?;
+    }
     loop {
         if cancel.load(Ordering::SeqCst) {
             return Err("Sign-in cancelled.".into());
@@ -421,16 +444,21 @@ fn read_redirect(listener: &TcpListener, cancel: &AtomicBool, deadline: Instant)
         if Instant::now() >= deadline {
             return Err("Sign-in timed out. Try again.".into());
         }
-        match listener.accept() {
-            Ok((stream, _)) => {
-                if let Some(query) = answer_browser(stream)? {
-                    return Ok(query);
+        let mut idle = true;
+        for l in listeners {
+            match l.accept() {
+                Ok((stream, _)) => {
+                    idle = false;
+                    if let Some(query) = answer_browser(stream)? {
+                        return Ok(query);
+                    }
                 }
+                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {}
+                Err(e) => return Err(e.to_string()),
             }
-            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                std::thread::sleep(Duration::from_millis(100));
-            }
-            Err(e) => return Err(e.to_string()),
+        }
+        if idle {
+            std::thread::sleep(Duration::from_millis(100));
         }
     }
 }
@@ -539,11 +567,22 @@ pub fn exchange_code(
 /// Sign in with `provider`: consent in the system browser, answer on a
 /// loopback address, token to Firebase. `open` opens a URL in the browser.
 /// Blocks (run it off the UI thread); `cancel` stops the wait.
+///
+/// Microsoft goes through Firebase's own client ([`sign_in_via_firebase`]):
+/// Firebase does not take a Microsoft token the app got itself (it cannot
+/// check whom a Microsoft access token was issued to), so it must make the
+/// code exchange itself.
 pub fn sign_in_with_provider(
     provider: Provider,
     open: impl Fn(&str) -> Result<(), String>,
     cancel: &AtomicBool,
 ) -> Result<(AuthSession, bool), String> {
+    if provider == Provider::Microsoft {
+        if !provider.available() {
+            return Err(format!("{} sign-in is not set up in this build.", provider.name()));
+        }
+        return sign_in_via_firebase(provider, open, cancel);
+    }
     let (client_id, secret) = provider
         .client()
         .ok_or_else(|| format!("{} sign-in is not set up in this build.", provider.name()))?;
@@ -568,9 +607,131 @@ pub fn sign_in_with_provider(
     sign_in_with_idp(provider, &tokens)
 }
 
+/// The consent page Firebase builds for its own client of `provider`, with
+/// `continue_uri` as the redirect: (consent page, Firebase session id).
+fn create_auth_uri(provider: Provider, continue_uri: &str) -> Result<(String, String), String> {
+    let url = format!("{}/accounts:createAuthUri?key={FIREBASE_API_KEY}", endpoints::identity_base());
+    let mut body = serde_json::json!({ "providerId": provider.provider_id(), "continueUri": continue_uri });
+    if provider == Provider::Microsoft {
+        body["customParameter"] = serde_json::json!({ "prompt": "select_account" });
+    }
+    let resp = ureq::post(&url)
+        .set("Content-Type", "application/json")
+        .send_json(body)
+        .map_err(|e| match e {
+            ureq::Error::Status(code, r) => {
+                let text = r.into_string().unwrap_or_default();
+                serde_json::from_str::<serde_json::Value>(&text)
+                    .ok()
+                    .and_then(|v| v["error"]["message"].as_str().map(friendly_sign_in_message))
+                    .unwrap_or_else(|| format!("Auth HTTP {code}"))
+            }
+            ureq::Error::Transport(t) => crate::cloud_api::unreachable("sign-in", &t),
+        })?;
+    // An unreadable answer: the person can only try again.
+    let v: serde_json::Value = resp.into_json().unwrap_or_default();
+    match (v["authUri"].as_str(), v["sessionId"].as_str()) {
+        (Some(a), Some(s)) if !a.is_empty() && !s.is_empty() => Ok((a.to_string(), s.to_string())),
+        _ => Err("Sign-in did not finish. Try again.".into()),
+    }
+}
+
+/// The `state` Firebase put in its consent page address.
+fn state_of(auth_uri: &str) -> Option<String> {
+    auth_uri.split_once('?').and_then(|(_, q)| query_param(q, "state")).filter(|s| !s.is_empty())
+}
+
+/// The loopback redirect for a Firebase-made consent page. `localhost`, not
+/// 127.0.0.1: Microsoft matches a `localhost` redirect on any port, but
+/// 127.0.0.1 only on the port it was registered with. The trailing `/` is
+/// what the browser comes back to, and Firebase swaps the code with the
+/// redirect read from `requestUri` — the two must be the same address.
+pub fn firebase_loopback_uri(port: u16) -> String {
+    format!("http://localhost:{port}/")
+}
+
+/// Microsoft: Firebase builds the consent page for its own client (the one
+/// the website uses), the browser comes back to this device, and Firebase
+/// swaps the code with that client's secret. The owner's only step: the
+/// redirect `http://localhost` on that client (env/production.env).
+fn sign_in_via_firebase(
+    provider: Provider,
+    open: impl Fn(&str) -> Result<(), String>,
+    cancel: &AtomicBool,
+) -> Result<(AuthSession, bool), String> {
+    let v4 = TcpListener::bind(("127.0.0.1", 0)).map_err(|e| e.to_string())?;
+    let port = v4.local_addr().map_err(|e| e.to_string())?.port();
+    // A browser may try `localhost` as ::1 first; take it there too.
+    let mut listeners = vec![v4];
+    if let Ok(v6) = TcpListener::bind(("::1", port)) {
+        listeners.push(v6);
+    }
+    let continue_uri = firebase_loopback_uri(port);
+    let (auth_uri, session_id) = create_auth_uri(provider, &continue_uri)?;
+    let state = state_of(&auth_uri).ok_or_else(|| "Sign-in did not finish. Try again.".to_string())?;
+    open(&auth_uri)?;
+    let deadline = Instant::now() + Duration::from_secs(300);
+    let query = read_redirect_any(&listeners, cancel, deadline)?;
+    if let Redirect::Denied(why) = parse_redirect(&query, &state)? {
+        return Err(format!("{} sign-in was not allowed: {why}", provider.name()));
+    }
+    if cancel.load(Ordering::SeqCst) {
+        return Err("Sign-in cancelled.".into());
+    }
+    let url = format!("{}/accounts:signInWithIdp?key={FIREBASE_API_KEY}", endpoints::identity_base());
+    let body = serde_json::json!({
+        "requestUri": format!("{continue_uri}?{query}"),
+        "sessionId": session_id,
+        "returnSecureToken": true,
+        "returnIdpCredential": true,
+    });
+    session_from(post(&url, &body)?)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn microsoft_goes_through_firebase_and_needs_only_its_switch() {
+        assert!(Provider::Microsoft.client().is_none());
+        assert!(switched_on(Some(" 1 ")) && switched_on(Some("true")) && switched_on(Some("YES")));
+        assert!(!switched_on(None) && !switched_on(Some("")) && !switched_on(Some("0")));
+        assert_eq!(firebase_loopback_uri(53123), "http://localhost:53123/");
+        assert_eq!(
+            state_of("https://login.microsoftonline.com/common/oauth2/v2.0/authorize?response_type=code&state=AMb%2Fx_1&scope=openid").as_deref(),
+            Some("AMb/x_1")
+        );
+        assert_eq!(state_of("https://idp.example/auth?response_type=code"), None);
+        assert_eq!(friendly_sign_in_message("USER_CANCELLED : IdP denied access."), "Sign-in cancelled.");
+    }
+
+    /// A redirect to `localhost` may arrive on ::1 or 127.0.0.1; both are heard.
+    #[test]
+    fn a_localhost_redirect_is_heard_on_either_loopback() {
+        let v4 = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+        let port = v4.local_addr().unwrap().port();
+        let mut listeners = vec![v4];
+        let has_v6 = match TcpListener::bind(("::1", port)) {
+            Ok(v6) => {
+                listeners.push(v6);
+                true
+            }
+            Err(_) => false,
+        };
+        let target: (&str, u16) = if has_v6 { ("::1", port) } else { ("127.0.0.1", port) };
+        let browser = std::thread::spawn(move || {
+            let mut s = TcpStream::connect(target).unwrap();
+            s.write_all(b"GET /?code=C&state=S HTTP/1.1\r\nHost: localhost\r\n\r\n").unwrap();
+            let mut page = String::new();
+            let _ = s.read_to_string(&mut page);
+            page
+        });
+        let cancel = AtomicBool::new(false);
+        let query = read_redirect_any(&listeners, &cancel, Instant::now() + Duration::from_secs(10)).unwrap();
+        assert!(browser.join().unwrap().contains("close this tab"));
+        assert_eq!(parse_redirect(&query, "S").unwrap(), Redirect::Code("C".into()));
+    }
 
     #[test]
     fn base64url_matches_rfc4648_vectors() {
@@ -829,5 +990,44 @@ mod live_emulator_tests {
         admin("delete", serde_json::json!({ "localId": session.local_id }));
         let deleted = crate::cloud_auth::refresh_id_token(&session.refresh_token).unwrap_err();
         assert_eq!(deleted, crate::cloud_auth::SIGN_IN_ENDED, "deleted");
+    }
+}
+
+/// Against production Firebase (network; `--ignored`, in a release-side
+/// build: `KUMKAJ_ENV=production cargo test -p kumkaj-khaynjo --lib --
+/// --ignored firebase_microsoft`). A stand-in browser takes Firebase's
+/// consent page and comes back to the loopback with a made-up code: Firebase
+/// must hand that code to Microsoft's token endpoint with the same redirect
+/// address, and Microsoft refuses it. Proves the whole leg but the person's
+/// own sign-in.
+#[cfg(all(test, not(kumkaj_dev)))]
+mod live_production_tests {
+    use super::*;
+
+    #[test]
+    #[ignore]
+    fn firebase_microsoft_leg_reaches_microsofts_token_endpoint() {
+        let cancel = AtomicBool::new(false);
+        let open = |auth_uri: &str| -> Result<(), String> {
+            assert!(auth_uri.starts_with("https://login.microsoftonline.com/common/oauth2/v2.0/authorize?"));
+            let q = auth_uri.split_once('?').unwrap().1;
+            let redirect = query_param(q, "redirect_uri").unwrap();
+            assert!(redirect.starts_with("http://localhost:") && redirect.ends_with('/'), "{redirect}");
+            assert_eq!(query_param(q, "prompt").as_deref(), Some("select_account"));
+            let port: u16 = redirect.trim_start_matches("http://localhost:").trim_end_matches('/').parse().unwrap();
+            let state = query_param(q, "state").unwrap();
+            std::thread::spawn(move || {
+                let mut s = TcpStream::connect(("127.0.0.1", port)).unwrap();
+                let code = format!("made-up-{}", rand::random::<u64>());
+                s.write_all(format!("GET /?code={code}&state={} HTTP/1.1\r\nHost: localhost\r\n\r\n", form_encode(&state)).as_bytes())
+                    .unwrap();
+                let mut page = String::new();
+                let _ = s.read_to_string(&mut page);
+            });
+            Ok(())
+        };
+        let err = sign_in_via_firebase(Provider::Microsoft, open, &cancel).unwrap_err();
+        // INVALID_IDP_RESPONSE: Microsoft refused the made-up code.
+        assert_eq!(err, friendly_sign_in_message("INVALID_IDP_RESPONSE"), "{err}");
     }
 }
