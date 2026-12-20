@@ -214,7 +214,7 @@ mod cloud_client_tests {
         assert!(branch.contains("shop_link_copied_status(&link)"), "{branch}");
         let providers = include_str!("../cloud_auth_inapp.rs");
         assert!(
-            providers.contains("crate::cloud_auth::can_open_browser()\n            && self.client().is_some()"),
+            providers.contains("crate::cloud_auth::can_open_browser()\n            && self.configured()"),
             "Provider::available must require a browser"
         );
         assert_eq!(cloud_auth::can_open_browser(), !cfg!(target_os = "android"));
