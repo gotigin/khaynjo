@@ -213,15 +213,6 @@ sms_local_busy	Ana riga an nemi wayar
 sms_local_not_allowed	Ba a yarda a canza haɗin SMS ba
 sms_local_not_answering	Wayar ba ta amsa ba tun {time}. SMS ya zauna a layi: bar wayar a kan Wi-Fi na shago tare da buɗaɗɗen SMS Gateway. Idan yanzu tana da wani adireshi, danna «Manta da waya» sannan ka sake haɗa ta.
 sms_local_refused	Wayar ba ta ƙara karɓar wannan akwatin kuɗi (an sake shigar da SMS Gateway, ko an cire wannan akwatin kuɗi a can). SMS ya zauna a layi: danna «Manta da waya» sannan ka sake haɗa ta.
-whatsapp_cloud_help	Yi amfani da naka Meta WhatsApp Cloud API. Ƙirƙiri token na System User mai whatsapp_business_messaging (token na ɗan lokaci na dashboard suna ƙarewa). Bayanan suna zama a wannan Server kaɗai — ba a kan ƙarin akwatunan kuɗi ba har abada. “An karɓa” na nufin Meta ta karɓi buƙatar, ba wai baƙo ya karɓa ba.
-whatsapp_phone_id_ph	ID na lambar waya
-whatsapp_token_ph	Token na shiga (bar shi babu komai don a ajiye shi)
-whatsapp_template_ph	Sunan samfurin lissafi (ba dole ba)
-whatsapp_template_lang_ph	Harshen samfuri (misali en)
-whatsapp_enable	Kunna
-whatsapp_disable	Kashe
-whatsapp_save	Ajiye WhatsApp
-whatsapp_test	Gwada haɗi
 whatsapp_disconnect	Cire haɗi
 whatsapp_send_bill	Aika ta WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Ba layin ma'auni ba ne
 msg_not_allowed	Ba a yarda ba
 msg_not_allowed_for_your_role	Matsayinka bai yarda da wannan ba
 msg_not_allowed_to_change_whatsapp	Ba a yarda ka canza yardar WhatsApp ba
-msg_not_allowed_to_change_whatsapp_2	Ba a yarda ka canza saitunan WhatsApp ba
 msg_not_allowed_to_send_whatsapp	Ba a yarda ka aika lissafi ta WhatsApp ba
-msg_not_allowed_to_test_whatsapp	Ba a yarda ka gwada WhatsApp ba
 msg_not_base64	Ba base64 ba ne
 msg_nothing_called_in_stock	Babu wani abu mai suna “{item}” a ma'ajiya
 msg_nothing_to_attach	Babu abin da za a haɗa
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} ba shi da layin CUPS — ƙara firinta
 msg_unknown_booking_status	Ba a san matsayin ajiyar wuri ba
 msg_unknown_picker_row	Ba a san layin zaɓi ba
 msg_unlock_as_owner_to_change	Buɗe a matsayin Mamallaki don canza alama
-msg_whatsapp_cloud_is_not_configured	Ba a saita WhatsApp Cloud a kan Server ba
-msg_whatsapp_key_file_is_damaged	Fayil ɗin maɓallin WhatsApp ya lalace — «Cire haɗi» sannan ka sake haɗawa
-msg_whatsapp_outcome_unknown_after_upload	Ba a san sakamakon WhatsApp ba bayan lodawa — duba akwatin fita kafin ka sake gwadawa ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Ba a san sakamakon WhatsApp ba — duba akwatin fita kafin ka sake gwadawa ({m})
 msg_windows_does_not_know_the	Windows bai san firintar “{name}” ba
 msg_write_webp	Rubuta WebP: {e}
 msg_you_cannot_change_your_own	Ba za ka iya canza allunanka ko haƙƙoƙinka ba — tambayi Mamallaki
@@ -1637,8 +1622,6 @@ msg_cannot_open	ba za a iya buɗe {port} ba: {e}
 msg_cannot_reach_bluetooth_printer_pair	ba a iya kaiwa ga firintar Bluetooth {mac} ba ({err}) — da farko haɗa ta a saitunan tsarin
 msg_content_targets_exist_on_android	wuraren content:// suna kan Android ne kawai
 msg_content_write_failed	rubutu zuwa content:// ya kasa
-msg_decrypt_failed_reconnect_whatsapp_credential	buɗe ɓoyayyen bayani ya kasa — sake haɗa bayanan shiga na WhatsApp
-msg_encrypt_failed	ɓoye bayani ya kasa
 msg_full_patch_missing_books	cikakken faci ba shi da littattafai
 msg_held_job_could_not_be	ba a iya share aikin da aka riƙe {job} ba (Windows error {code}); an karanta: {read}
 msg_last_session_mode_must_be	yanayin zaman ƙarshe dole ya zama server ko client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	zaɓi firintar kicin da sunanta, ko yi amfani da
 msg_print_worker_failed_to_start	mai aikin bugu ya kasa farawa ({e})
 msg_print_worker_stopped_restart_the	mai aikin bugu ya tsaya — sake kunna manhajar, sannan ka sake gwadawa
 msg_printing_is_not_supported_on	wannan tsarin ba ya tallafa wa bugu
-msg_secret_blob_too_short	ɓoyayyen bayani ya yi gajere
 msg_the_driver_of_did_not	direban “{name}” bai bayar da saitunansa ba
 msg_the_driver_of_did_not_2	direban “{name}” bai buɗe ba
 msg_the_driver_of_does_not	direban “{name}” bai faɗi takardar da aka saita shi a kai ba
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Kiran mai sabis
 msg_xtill_waitlist	Jerin jira
 msg_xtill_wallet_spend	Kashewa daga walat
 msg_xtill_wallet_top_up	Ƙara kuɗi a walat
-msg_xtill_whatsapp_cloud_credentials	Bayanan shiga WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Cire haɗin WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Saitunan WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Gwajin WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Aika lissafi ta WhatsApp
 msg_xtill_whatsapp_consent	Izinin WhatsApp
 msg_xtill_write_off_credit	Yafe bashi
@@ -2397,3 +2375,21 @@ rp_total_assets	Jimillar kadarori
 rp_creditors	Masu kiredit (suna bin mu)
 rp_total_liabilities	Jimillar basussuka
 rp_net_position	Matsayin tsantsa (kadarori − basussuka)
+wa_connect_help	Haɗa lambar WhatsApp Business ta shagon da kansa. Daga nan lissafi zai tafi wa abokan ciniki a matsayin PDF daga wannan lambar. Yana zuwa da shekara guda ta gajimare kai tsaye; Meta na karɓar kuɗin saƙonnin WhatsApp daga shagon kai tsaye.
+wa_connect	Haɗa WhatsApp
+wa_check_again	Sake dubawa
+wa_state_connected	An haɗa: {name} · {number}
+wa_state_not_connected	Ba a haɗa wata lambar WhatsApp ba tukuna. Taɓa Haɗa WhatsApp don zaɓa ko ƙara lambar shagon a burauzarka.
+wa_state_review	Meta tana ci gaba da duba saƙon lissafi. Har sai an amince da shi, lissafi zai isa ga abokan ciniki ne kawai waɗanda suka rubuta wa shagon cikin awanni 24 da suka wuce.
+msg_wa_sign_in	Da farko ka shiga asusunka na Khaynjo a Saituna
+msg_wa_needs_live	WhatsApp yana zuwa da shekara guda ta gajimare kai tsaye. Wannan shagon ba shi da ita yanzu.
+msg_wa_not_connected	Da farko ka haɗa WhatsApp a Saituna
+msg_wa_template_pending	Meta ba ta amince da saƙon lissafi ba tukuna. Sake gwadawa anjima.
+msg_wa_refused	WhatsApp bai karɓi wannan lissafi ba. Duba lambar abokin ciniki.
+msg_wa_unavailable	Babu WhatsApp daga gajimaren Khaynjo a yanzu
+msg_wa_bill_already	An riga an aika wannan lissafi ta WhatsApp
+msg_wa_bill_sent	An aika lissafi ta WhatsApp
+msg_wa_bill_unknown	WhatsApp bai amsa ba. Duba hirar abokin ciniki kafin ka sake aika lissafin.
+msg_wa_link_opened	An buɗe rajistar WhatsApp a burauzarka. Kammala a can, sannan ka taɓa Sake dubawa.
+msg_wa_disconnected	An cire haɗin WhatsApp
+msg_wa_busy	WhatsApp yana da aiki. Sake gwadawa nan da ɗan lokaci.

@@ -213,15 +213,6 @@ sms_local_busy	Puhelinta etsitään jo
 sms_local_not_allowed	SMS-paritusta ei saa muuttaa
 sms_local_not_answering	Puhelin ei ole vastannut kello {time} lähtien. SMS jää jonoon: pidä puhelin kaupan Wi-Fissä SMS Gateway auki. Jos sillä on nyt toinen osoite, valitse «Unohda puhelin» ja parita se uudelleen.
 sms_local_refused	Puhelin ei enää hyväksy tätä kassaa (SMS Gateway asennettiin uudelleen tai tämä kassa poistettiin siellä). SMS jää jonoon: valitse «Unohda puhelin» ja parita se uudelleen.
-whatsapp_cloud_help	Käytä omaa Meta WhatsApp Cloud API:asi. Luo System User -tunnus, jossa on whatsapp_business_messaging (hallintapaneelin väliaikaiset tunnukset vanhenevat). Tiedot pysyvät vain tällä palvelimella — eivät koskaan lisäkassoilla. ”Hyväksytty” tarkoittaa, että Meta otti pyynnön vastaan, ei sitä, että vieras sai viestin.
-whatsapp_phone_id_ph	Puhelinnumeron tunnus
-whatsapp_token_ph	Käyttöoikeustunnus (jätä tyhjäksi säilyttääksesi)
-whatsapp_template_ph	Laskupohjan nimi (valinnainen)
-whatsapp_template_lang_ph	Pohjan kieli (esim. en)
-whatsapp_enable	Ota käyttöön
-whatsapp_disable	Pois
-whatsapp_save	Tallenna WhatsApp
-whatsapp_test	Testaa yhteys
 whatsapp_disconnect	Katkaise yhteys
 whatsapp_send_bill	Lähetä WhatsAppilla
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Ei yksikkörivi
 msg_not_allowed	Ei sallittu
 msg_not_allowed_for_your_role	Ei sallittu roolillesi
 msg_not_allowed_to_change_whatsapp	Et saa muuttaa WhatsApp-suostumusta
-msg_not_allowed_to_change_whatsapp_2	Et saa muuttaa WhatsApp-asetuksia
 msg_not_allowed_to_send_whatsapp	Et saa lähettää laskuja WhatsAppilla
-msg_not_allowed_to_test_whatsapp	Et saa testata WhatsAppia
 msg_not_base64	Ei base64-muotoa
 msg_nothing_called_in_stock	Varastossa ei ole mitään nimeltä ”{item}”
 msg_nothing_to_attach	Ei mitään liitettävää
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB-laitteella {vid}:{pid} ei ole CUPS-jonoa — lisä
 msg_unknown_booking_status	Tuntematon varauksen tila
 msg_unknown_picker_row	Tuntematon valitsimen rivi
 msg_unlock_as_owner_to_change	Avaa lukitus Omistajana muuttaaksesi brändiä
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloudia ei ole määritetty Palvelimelle
-msg_whatsapp_key_file_is_damaged	WhatsAppin avaintiedosto on vioittunut — ”Katkaise yhteys” ja yhdistä uudelleen
-msg_whatsapp_outcome_unknown_after_upload	WhatsAppin tulos tuntematon latauksen jälkeen — tarkista lähtevät ennen uutta yritystä ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsAppin tulos tuntematon — tarkista lähtevät ennen uutta yritystä ({m})
 msg_windows_does_not_know_the	Windows ei tunne tulostinta ”{name}”
 msg_write_webp	WebP-kirjoitus: {e}
 msg_you_cannot_change_your_own	Et voi muuttaa omia näkymiäsi tai oikeuksiasi — pyydä Omistajaa
@@ -1637,8 +1622,6 @@ msg_cannot_open	porttia {port} ei voi avata: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth-tulostinta {mac} ei tavoiteta ({err}) — parita se ensin järjestelmäasetuksissa
 msg_content_targets_exist_on_android	content://-kohteita on vain Androidissa
 msg_content_write_failed	content://-kirjoitus epäonnistui
-msg_decrypt_failed_reconnect_whatsapp_credential	salauksen purku epäonnistui — yhdistä WhatsApp-tunnukset uudelleen
-msg_encrypt_failed	salaus epäonnistui
 msg_full_patch_missing_books	täydestä päivityksestä puuttuvat kirjat
 msg_held_job_could_not_be	pidätettyä työtä {job} ei voitu poistaa (Windows error {code}); luettu: {read}
 msg_last_session_mode_must_be	edellisen istunnon tilan on oltava palvelin tai pääte
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	valitse keittiön tulostin nimellä tai käytä 
 msg_print_worker_failed_to_start	tulostustyöntekijä ei käynnistynyt ({e})
 msg_print_worker_stopped_restart_the	tulostustyöntekijä pysähtyi — käynnistä sovellus uudelleen ja yritä sitten uudelleen
 msg_printing_is_not_supported_on	tulostusta ei tueta tässä järjestelmässä
-msg_secret_blob_too_short	salainen data on liian lyhyt
 msg_the_driver_of_did_not	tulostimen ”{name}” ajuri ei antanut asetuksiaan
 msg_the_driver_of_did_not_2	tulostimen ”{name}” ajuri ei avautunut
 msg_the_driver_of_does_not	tulostimen ”{name}” ajuri ei kerro, mille paperille se on asetettu
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Tarjoilijakutsu
 msg_xtill_waitlist	Odotuslista
 msg_xtill_wallet_spend	Lompakosta maksaminen
 msg_xtill_wallet_top_up	Lompakon lataus
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud -tunnukset
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud -yhteyden katkaisu
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud -asetukset
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud -testi
 msg_xtill_whatsapp_bill_send	Laskun lähetys WhatsAppissa
 msg_xtill_whatsapp_consent	WhatsApp-suostumus
 msg_xtill_write_off_credit	Kirjaa luotto pois
@@ -2397,3 +2375,21 @@ rp_total_assets	Varat yhteensä
 rp_creditors	Velkojat (olemme velkaa)
 rp_total_liabilities	Velat yhteensä
 rp_net_position	Nettoasema (varat − velat)
+wa_connect_help	Yhdistä liikkeen oma WhatsApp Business -numero. Laskut lähtevät sen jälkeen asiakkaille PDF-tiedostoina tästä numerosta. Sisältyy reaaliaikaisen pilven vuoteen; Meta laskuttaa WhatsApp-viestit suoraan liikkeeltä.
+wa_connect	Yhdistä WhatsApp
+wa_check_again	Tarkista uudelleen
+wa_state_connected	Yhdistetty: {name} · {number}
+wa_state_not_connected	WhatsApp-numeroa ei ole vielä yhdistetty. Napauta Yhdistä WhatsApp ja valitse tai lisää liikkeen numero selaimessasi.
+wa_state_review	Meta tarkistaa vielä laskuviestiä. Ennen hyväksyntää lasku menee vain asiakkaille, jotka ovat kirjoittaneet liikkeelle viimeisen 24 tunnin aikana.
+msg_wa_sign_in	Kirjaudu ensin Khaynjo-tiliisi kohdassa Asetukset
+msg_wa_needs_live	WhatsApp sisältyy reaaliaikaisen pilven vuoteen. Tällä liikkeellä ei ole sitä nyt.
+msg_wa_not_connected	Yhdistä ensin WhatsApp kohdassa Asetukset
+msg_wa_template_pending	Meta ei ole vielä hyväksynyt laskuviestiä. Yritä myöhemmin uudelleen.
+msg_wa_refused	WhatsApp ei hyväksynyt tätä laskua. Tarkista asiakkaan numero.
+msg_wa_unavailable	WhatsApp ei ole juuri nyt käytettävissä Khaynjo-pilven kautta
+msg_wa_bill_already	Tämä lasku on jo lähetetty WhatsAppilla
+msg_wa_bill_sent	Lasku lähetetty WhatsAppilla
+msg_wa_bill_unknown	WhatsApp ei vastannut. Tarkista asiakkaan keskustelu ennen kuin lähetät laskun uudelleen.
+msg_wa_link_opened	WhatsApp-rekisteröityminen avautui selaimeesi. Viimeistele se siellä ja napauta sitten Tarkista uudelleen.
+msg_wa_disconnected	WhatsApp-yhteys katkaistu
+msg_wa_busy	WhatsApp on varattu. Yritä hetken kuluttua uudelleen.

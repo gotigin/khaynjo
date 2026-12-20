@@ -51,7 +51,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/sync/books/{books_id}", delete(destroy_book))
 }
 
-async fn require_account(state: &AppState, headers: &HeaderMap) -> Result<db::Account, Response> {
+pub(crate) async fn require_account(state: &AppState, headers: &HeaderMap) -> Result<db::Account, Response> {
     let auth = headers
         .get(header::AUTHORIZATION)
         .and_then(|v| v.to_str().ok())
@@ -86,7 +86,7 @@ fn bad_request(message: &'static str) -> Response {
     api::refuse(StatusCode::BAD_REQUEST, code::BAD_REQUEST, message)
 }
 
-fn parse_books_id(raw: &str) -> Result<Uuid, Response> {
+pub(crate) fn parse_books_id(raw: &str) -> Result<Uuid, Response> {
     Uuid::parse_str(raw).map_err(|_| bad_request(MSG_INVALID_BOOKS_ID))
 }
 

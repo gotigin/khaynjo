@@ -172,7 +172,8 @@ pub fn term_state(now: DateTime<Utc>, snap: &EntitlementSnap) -> Coverage {
 }
 
 /// Whether paid messaging — WhatsApp through Wadhu Connect, Cloud SMS — may
-/// be sent for this shop. The rule only; nothing sends yet.
+/// be sent for this shop. `whatsapp.rs` asks it before every link and bill;
+/// Cloud SMS is not built.
 ///
 /// CLOUD_PLANS §6: paid add-ons need live cloud (any configuration) or
 /// Custom — both are `includes_live_cloud` plans — and support-only does not

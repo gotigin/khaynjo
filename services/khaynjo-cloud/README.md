@@ -97,6 +97,11 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | POST | `/v1/sync/books` | open | register a shop (`books_id`), keep its `display_name` |
 | POST | `/v1/sync/books/{books_id}/devices` | open | register a device for the shop |
 | GET | `/v1/sync/books/{books_id}/status` | open | diary size, lease, `display_name`, `entitlement`, `messaging_allowed` |
+| GET | `/v1/shops/{books_id}/whatsapp` | open (owner) | WhatsApp through Wadhu Connect: `available`, `messaging_allowed`, `connected`, the number's name, `bill_template` status (`?refresh=1` asks Meta) |
+| POST | `/v1/shops/{books_id}/whatsapp/link` | **messaging** | a one-time Connect sign-up link `{url}` for the shop's own WhatsApp Business number |
+| DELETE | `/v1/shops/{books_id}/whatsapp` | open (owner) | disconnect the shop's number |
+| POST | `/v1/shops/{books_id}/whatsapp/bill` | **messaging** | send a bill PDF `{request_id, to, bill_no, shop_name, pdf_base64}` as the shop's number; a repeated `request_id` is not resent; answers `{send_id, status, message_id, repeat}` |
+| GET | `/v1/shops/{books_id}/whatsapp/sends?ids=…` | open (owner) | status of earlier sends by `request_id` (`accepted` → `sent` → `delivered` → `read`, or `failed` / `unknown`) |
 | GET | `/v1/sync/books/{books_id}/fingerprint` | **gated** like pull | orientation: what the cloud holds |
 | GET | `/v1/sync/books/{books_id}/pull` | **gated** (pull) | events after `after_seq` |
 | POST | `/v1/sync/books/{books_id}/lease` | **gated** (lease) | take / renew the writer lease |
@@ -319,6 +324,11 @@ the client gets `internal` or `gateway`.
 | `agent_role_not_allowed` | 400 | purchase role not allowed for that agent type and shop state |
 | `ops_disabled` | 503 | ops routes need `KHAYNJO_OPS_TOKEN` (unset) |
 | `entitlement_exists` | 409 | ops: the shop a paid year would move to has an entitlement already |
+| `whatsapp_unavailable` | 503 | WhatsApp is not set up on this API (`WADHU_CONNECT_KEY` unset) |
+| `messaging_not_allowed` | 403 | WhatsApp link or bill for a shop with no live cloud year now (CLOUD_PLANS §6) |
+| `whatsapp_not_connected` | 409 | bill for a shop that has not connected a WhatsApp number |
+| `whatsapp_template_pending` | 409 | Meta has not approved the shop's bill template yet and the customer has not written in the last 24 hours |
+| `whatsapp_refused` | 422 | WhatsApp did not take the message (a number not on WhatsApp, mostly); Meta's code is in the log |
 | `books_id_required` | 400 | `live_cloud` is bought for one shop: send its `books_id` |
 | `books_not_registered` | 400 | the shop is not registered yet (`POST /v1/sync/books` comes first) |
 | `invalid_books_id` | 400 | checkout: `books_id` is not a shop id |

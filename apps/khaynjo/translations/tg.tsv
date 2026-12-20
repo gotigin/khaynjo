@@ -213,15 +213,6 @@ sms_local_busy	Телефон аллакай ҷустуҷӯ мешавад
 sms_local_not_allowed	Тағйири пайвасти SMS иҷозат нест
 sms_local_not_answering	Телефон аз {time} инҷониб ҷавоб надодааст. SMS дар навбат мемонад: телефонро дар Wi-Fi-и мағоза бо SMS Gateway-и кушода нигоҳ доред. Агар ҳоло суроғаи дигар дошта бошад, «Телефонро фаромӯш кун» ва онро аз нав пайваст кунед.
 sms_local_refused	Телефон дигар ин кассаро қабул намекунад (SMS Gateway аз нав насб шуд ё ин касса дар он ҷо хориҷ карда шуд). SMS дар навбат мемонад: «Телефонро фаромӯш кун» ва онро аз нав пайваст кунед.
-whatsapp_cloud_help	Meta WhatsApp Cloud API-и худро истифода баред. Токени System User-ро бо whatsapp_business_messaging созед (муҳлати токенҳои муваққатии панел ба охир мерасад). Маълумот танҳо дар ҳамин Server мемонад — ҳеҷ гоҳ дар кассаҳои иловагӣ не. «Қабул шуд» маънои онро дорад, ки Meta дархостро гирифт, на ин ки меҳмон онро гирифт.
-whatsapp_phone_id_ph	ID-и рақами телефон
-whatsapp_token_ph	Токени дастрасӣ (барои нигоҳ доштан холӣ монед)
-whatsapp_template_ph	Номи қолиби ҳисоб (ихтиёрӣ)
-whatsapp_template_lang_ph	Забони қолиб (масалан, en)
-whatsapp_enable	Фаъол кардан
-whatsapp_disable	Хомӯш
-whatsapp_save	Захираи WhatsApp
-whatsapp_test	Санҷиши пайваст
 whatsapp_disconnect	Қатъ кардани пайваст
 whatsapp_send_bill	Фиристодан тавассути WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Сатри воҳид нест
 msg_not_allowed	Иҷозат нест
 msg_not_allowed_for_your_role	Барои нақши шумо иҷозат нест
 msg_not_allowed_to_change_whatsapp	Тағйир додани розигии WhatsApp иҷозат нест
-msg_not_allowed_to_change_whatsapp_2	Тағйир додани танзимоти WhatsApp иҷозат нест
 msg_not_allowed_to_send_whatsapp	Фиристодани ҳисобҳо тавассути WhatsApp иҷозат нест
-msg_not_allowed_to_test_whatsapp	Санҷиши WhatsApp иҷозат нест
 msg_not_base64	base64 нест
 msg_nothing_called_in_stock	Дар анбор чизе бо номи «{item}» нест
 msg_nothing_to_attach	Чизе барои замима нест
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} навбати CUPS надорад —
 msg_unknown_booking_status	Ҳолати номаълуми брон
 msg_unknown_picker_row	Сатри номаълуми интихоб
 msg_unlock_as_owner_to_change	Барои тағйир додани нишон ҳамчун Соҳиб кушоед
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud дар Server танзим нашудааст
-msg_whatsapp_key_file_is_damaged	Файли калиди WhatsApp вайрон аст — «Қатъ кардани пайваст» ва боз пайваст кунед
-msg_whatsapp_outcome_unknown_after_upload	Натиҷаи WhatsApp пас аз боркунӣ номаълум аст — пеш аз такрор қуттии ирсолиро санҷед ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Натиҷаи WhatsApp номаълум аст — пеш аз такрор қуттии ирсолиро санҷед ({m})
 msg_windows_does_not_know_the	Windows чопгари «{name}»-ро намешиносад
 msg_write_webp	Навиштани WebP: {e}
 msg_you_cannot_change_your_own	Шумо экранҳо ё ҳуқуқҳои худро тағйир дода наметавонед — аз Соҳиб пурсед
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} кушода намешавад: {e}
 msg_cannot_reach_bluetooth_printer_pair	чопгари Bluetooth {mac} дастрас нест ({err}) — аввал онро дар танзимоти система ҷуфт кунед
 msg_content_targets_exist_on_android	ҳадафҳои content:// танҳо дар Android мавҷуданд
 msg_content_write_failed	навиштани content:// нашуд
-msg_decrypt_failed_reconnect_whatsapp_credential	рамзкушоӣ нашуд — маълумоти воридшавии WhatsApp-ро аз нав пайваст кунед
-msg_encrypt_failed	рамзгузорӣ нашуд
 msg_full_patch_missing_books	дар навсозии пурра дафтарҳо нестанд
 msg_held_job_could_not_be	кори нигоҳдошташудаи {job} нест карда нашуд (Windows error {code}), хондан: {read}
 msg_last_session_mode_must_be	реҷаи сессияи охирин бояд server ё client бошад
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	чопгари ошхонаро аз рӯи но
 msg_print_worker_failed_to_start	раванди чоп оғоз нашуд ({e})
 msg_print_worker_stopped_restart_the	раванди чоп қатъ шуд — барномаро аз нав оғоз кунед, сипас боз кӯшиш кунед
 msg_printing_is_not_supported_on	чоп дар ин система дастгирӣ намешавад
-msg_secret_blob_too_short	blob-и махфӣ хеле кӯтоҳ аст
 msg_the_driver_of_did_not	драйвери «{name}» танзимоти худро надод
 msg_the_driver_of_did_not_2	драйвери «{name}» кушода нашуд
 msg_the_driver_of_does_not	драйвери «{name}» намегӯяд, ки ба кадом коғаз танзим шудааст
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Посух ба даъвати пешхизмат
 msg_xtill_waitlist	Идораи рӯйхати интизор
 msg_xtill_wallet_spend	Харҷ аз ҳамён
 msg_xtill_wallet_top_up	Пур кардани ҳамён
-msg_xtill_whatsapp_cloud_credentials	Тағйири маълумоти воридшавии WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Қатъ кардани WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Тағйири танзимоти WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Санҷиши WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Фиристодани ҳисоб тавассути WhatsApp
 msg_xtill_whatsapp_consent	Тағйири розигӣ ба WhatsApp
 msg_xtill_write_off_credit	Аз ҳисоб баровардани қарз
@@ -2397,3 +2375,21 @@ rp_total_assets	Ҳамагӣ дороиҳо
 rp_creditors	Кредиторон (мо қарздорем)
 rp_total_liabilities	Ҳамагӣ ӯҳдадориҳо
 rp_net_position	Мавқеи соф (дороиҳо − ӯҳдадориҳо)
+wa_connect_help	Рақами WhatsApp Business-и худи дӯконро пайваст кунед. Баъд ҳисобҳо ба харидорон ҳамчун PDF аз ҳамон рақам мераванд. Бо як сол хизмати абрии фаъол меояд; Meta ҳаққи паёмҳои WhatsApp-ро бевосита аз дӯкон меситонад.
+wa_connect	Пайваст кардани WhatsApp
+wa_check_again	Аз нав санҷидан
+wa_state_connected	Пайваст аст: {name} · {number}
+wa_state_not_connected	Ҳоло ягон рақами WhatsApp пайваст нашудааст. Барои дар браузер интихоб ё илова кардани рақами дӯкон Пайваст кардани WhatsApp-ро пахш кунед.
+wa_state_review	Meta ҳанӯз паёми ҳисобро баррасӣ мекунад. То тасдиқ шудани он, ҳисоб танҳо ба харидороне мерасад, ки дар 24 соати охир ба дӯкон навиштаанд.
+msg_wa_sign_in	Аввал дар Танзимот ба аккаунти Khaynjo-и худ ворид шавед
+msg_wa_needs_live	WhatsApp бо як сол хизмати абрии фаъол меояд. Ин дӯкон ҳоло онро надорад.
+msg_wa_not_connected	Аввал дар Танзимот WhatsApp-ро пайваст кунед
+msg_wa_template_pending	Meta ҳанӯз паёми ҳисобро тасдиқ накардааст. Баъдтар боз кӯшиш кунед.
+msg_wa_refused	WhatsApp ин ҳисобро қабул накард. Рақами харидорро санҷед.
+msg_wa_unavailable	Ҳоло WhatsApp аз Khaynjo Cloud дастрас нест
+msg_wa_bill_already	Ин ҳисоб аллакай тавассути WhatsApp фиристода шудааст
+msg_wa_bill_sent	Ҳисоб тавассути WhatsApp фиристода шуд
+msg_wa_bill_unknown	WhatsApp ҷавоб надод. Пеш аз дубора фиристодани ҳисоб чати харидорро санҷед.
+msg_wa_link_opened	Сабти ном дар WhatsApp дар браузери шумо кушода шуд. Онро дар он ҷо анҷом диҳед, баъд Аз нав санҷидан-ро пахш кунед.
+msg_wa_disconnected	Пайвасти WhatsApp қатъ шуд
+msg_wa_busy	WhatsApp банд аст. Пас аз лаҳзае боз кӯшиш кунед.

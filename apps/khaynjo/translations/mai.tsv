@@ -213,15 +213,6 @@ sms_local_busy	फोन पहिनहिं सँ ताकल जा रह
 sms_local_not_allowed	SMS जोड़ाई बदलबाक अनुमति नहि
 sms_local_not_answering	फोन {time} सँ जवाब नहि देलक अछि। SMS कतार मे रहत: फोन केँ दोकानक Wi-Fi पर राखू आ SMS Gateway खुजल राखू। जँ आब ओकर पता दोसर अछि, तँ «फोन बिसरू» आ ओकरा फेर सँ जोड़ू।
 sms_local_refused	फोन आब एहि टिल केँ स्वीकार नहि करैत अछि (SMS Gateway फेर सँ इंस्टॉल भेल, वा ओतय सँ ई टिल हटाओल गेल)। SMS कतार मे रहत: «फोन बिसरू» आ ओकरा फेर सँ जोड़ू।
-whatsapp_cloud_help	अपन Meta WhatsApp Cloud API प्रयोग करू। whatsapp_business_messaging बला System User टोकन बनाउ (डैशबोर्डक अस्थायी टोकनक अवधि खतम भ' जाइत अछि)। ई जानकारी खाली एहि सर्वर पर रहैत अछि — अतिरिक्त टिल पर कहियो नहि। “स्वीकृत” के मतलब अछि जे Meta अनुरोध ल' लेलक, ई नहि जे अतिथि केँ संदेश भेटि गेल।
-whatsapp_phone_id_ph	फोन नंबर ID
-whatsapp_token_ph	एक्सेस टोकन (ओहिना रखबाक लेल खाली छोड़ू)
-whatsapp_template_ph	बिल टेम्पलेटक नाम (वैकल्पिक)
-whatsapp_template_lang_ph	टेम्पलेटक भाषा (जेना en)
-whatsapp_enable	चालू करू
-whatsapp_disable	बंद
-whatsapp_save	WhatsApp सहेजू
-whatsapp_test	संपर्क जाँचू
 whatsapp_disconnect	संपर्क तोड़ू
 whatsapp_send_bill	WhatsApp सँ पठाउ
 whatsapp_consent	WhatsApp ठीक
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	ई इकाईक पंक्ति नहि अछि
 msg_not_allowed	अनुमति नहि
 msg_not_allowed_for_your_role	अहाँक भूमिका लेल अनुमति नहि
 msg_not_allowed_to_change_whatsapp	WhatsApp सहमति बदलबाक अनुमति नहि
-msg_not_allowed_to_change_whatsapp_2	WhatsApp सेटिंग बदलबाक अनुमति नहि
 msg_not_allowed_to_send_whatsapp	WhatsApp बिल पठेबाक अनुमति नहि
-msg_not_allowed_to_test_whatsapp	WhatsApp जाँचबाक अनुमति नहि
 msg_not_base64	base64 नहि अछि
 msg_nothing_called_in_stock	स्टॉक मे “{item}” नामक किछु नहि
 msg_nothing_to_attach	जोड़बा लेल किछु नहि
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} क कोनो CUPS कतार न
 msg_unknown_booking_status	अज्ञात बुकिंग स्थिति
 msg_unknown_picker_row	अज्ञात चुनाव पंक्ति
 msg_unlock_as_owner_to_change	ब्रांड बदलबा लेल मालिक रूपमे अनलॉक करू
-msg_whatsapp_cloud_is_not_configured	सर्वर पर WhatsApp Cloud सेट नहि अछि
-msg_whatsapp_key_file_is_damaged	WhatsApp कुंजी फाइल खराब अछि — «संपर्क तोड़ू» आ फेर जोड़ू
-msg_whatsapp_outcome_unknown_after_upload	अपलोडक बाद WhatsApp परिणाम अज्ञात — फेर प्रयाससँ पहिने आउटबॉक्स जाँचू ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp परिणाम अज्ञात — फेर प्रयाससँ पहिने आउटबॉक्स जाँचू ({m})
 msg_windows_does_not_know_the	Windows प्रिंटर “{name}” केँ नहि चिन्हैत अछि
 msg_write_webp	WebP लिखू: {e}
 msg_you_cannot_change_your_own	अहाँ अपन स्क्रीन वा अधिकार अपने नहि बदलि सकैत छी — मालिक सँ कहू
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} नहि खुजि सकल: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth प्रिंटर {mac} धरि नहि पहुँचि सकल ({err}) — पहिने सिस्टम सेटिंग मे पेयर करू
 msg_content_targets_exist_on_android	content:// लक्ष्य केवल Android पर अछि
 msg_content_write_failed	content:// लिखब असफल
-msg_decrypt_failed_reconnect_whatsapp_credential	डिक्रिप्ट असफल — WhatsApp क्रेडेंशियल फेर जोड़ू
-msg_encrypt_failed	एन्क्रिप्ट असफल
 msg_full_patch_missing_books	पूरा पैच मे बही नहि अछि
 msg_held_job_could_not_be	रोकल काज {job} नहि मेटा सकल (Windows error {code}); पढ़ल: {read}
 msg_last_session_mode_must_be	अंतिम सत्रक मोड सर्वर वा क्लाइंट होएबाक चाही
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	भनसाक प्रिंटर नाम 
 msg_print_worker_failed_to_start	छपाइ वर्कर शुरू नहि भेल ({e})
 msg_print_worker_stopped_restart_the	छपाइ वर्कर रुकि गेल — ऐप फेर शुरू करू, तखन फेर प्रयास करू
 msg_printing_is_not_supported_on	एहि सिस्टम पर छपाइ समर्थित नहि अछि
-msg_secret_blob_too_short	गुप्त ब्लॉब बहुत छोट अछि
 msg_the_driver_of_did_not	“{name}” क ड्राइवर अपन सेटिंग नहि देलक
 msg_the_driver_of_did_not_2	“{name}” क ड्राइवर नहि खुजल
 msg_the_driver_of_does_not	“{name}” क ड्राइवर नहि कहैत अछि जे कोन कागज सेट अछि
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	वेटर बजाहटि
 msg_xtill_waitlist	प्रतीक्षा सूची
 msg_xtill_wallet_spend	वॉलेट खर्च
 msg_xtill_wallet_top_up	वॉलेट रिचार्ज
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud क्रेडेंशियल
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud डिस्कनेक्ट
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud सेटिंग
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud जाँच
 msg_xtill_whatsapp_bill_send	WhatsApp बिल पठाएब
 msg_xtill_whatsapp_consent	WhatsApp सहमति
 msg_xtill_write_off_credit	उधार बट्टा खाता करू
@@ -2397,3 +2375,21 @@ rp_total_assets	कुल परिसम्पत्ति
 rp_creditors	लेनदार (हम हुनका देब)
 rp_total_liabilities	कुल देनदारी
 rp_net_position	शुद्ध स्थिति (परिसम्पत्ति − देनदारी)
+wa_connect_help	दोकानक अपन WhatsApp Business नम्बर जोड़ू। तखन बिल ओही नम्बर सँ ग्राहक लग PDF रूपमे जाएत। ई लाइव क्लाउड वर्षक संग भेटैत अछि; WhatsApp संदेशक शुल्क Meta सोझे दोकानसँ लैत अछि।
+wa_connect	WhatsApp जोड़ू
+wa_check_again	फेर जाँचू
+wa_state_connected	जुड़ल: {name} · {number}
+wa_state_not_connected	एखन धरि कोनो WhatsApp नम्बर नहि जुड़ल अछि। ब्राउज़रमे दोकानक नम्बर चुनबाक वा जोड़बाक लेल WhatsApp जोड़ू दबाउ।
+wa_state_review	Meta एखनो बिल संदेशक जाँच क' रहल अछि। स्वीकृत होएबा धरि बिल मात्र ओहि ग्राहक धरि पहुँचत जे पछिला 24 घंटामे दोकानकेँ लिखने छथि।
+msg_wa_sign_in	पहिने सेटिंगमे अपन Khaynjo खातामे साइन इन करू
+msg_wa_needs_live	WhatsApp लाइव क्लाउड वर्षक संग भेटैत अछि। एहि दोकान लग एखन ई नहि अछि।
+msg_wa_not_connected	पहिने सेटिंगमे WhatsApp जोड़ू
+msg_wa_template_pending	Meta एखन धरि बिल संदेश स्वीकृत नहि केलक अछि। बादमे फेर प्रयास करू।
+msg_wa_refused	WhatsApp ई बिल नहि लेलक। ग्राहकक नम्बर जाँचू।
+msg_wa_unavailable	एखन Khaynjo क्लाउडसँ WhatsApp उपलब्ध नहि अछि
+msg_wa_bill_already	ई बिल पहिनहि WhatsApp पर पठाओल जा चुकल अछि
+msg_wa_bill_sent	बिल WhatsApp पर पठाओल गेल
+msg_wa_bill_unknown	WhatsApp उत्तर नहि देलक। बिल फेर पठेबासँ पहिने ग्राहकक चैट देखू।
+msg_wa_link_opened	ब्राउज़रमे WhatsApp साइन-अप खुजि गेल। ओतय पूरा करू, तखन फेर जाँचू दबाउ।
+msg_wa_disconnected	WhatsApp सँ संपर्क टूटि गेल
+msg_wa_busy	WhatsApp एखन व्यस्त अछि। किछु क्षणमे फेर प्रयास करू।

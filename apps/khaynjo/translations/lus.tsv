@@ -213,15 +213,6 @@ sms_local_busy	Phone zawn sa a ni
 sms_local_not_allowed	SMS zawmna thlak theih a ni lo
 sms_local_not_answering	Phone hian {time} atang khan a chhang lo. SMS queue-ah a awm ang: phone hi dawr Wi-Fi-ah SMS Gateway hawng chungin dah rawh. Tunah address dang a neih chuan, «Phone hreh rawh» la, zawm leh rawh.
 sms_local_refused	Phone hian he till hi a pawm tawh lo (SMS Gateway install nawn a ni, emaw chutah he till hi paih a ni). SMS queue-ah a awm ang: «Phone hreh rawh» la, zawm leh rawh.
-whatsapp_cloud_help	Nangma Meta WhatsApp Cloud API hmang rawh. whatsapp_business_messaging nei System User token siam rawh (dashboard-a token rei lo te chu an tawp ṭhin). Thu hriatte hi he Server-ah chauh a awm — dawhkan dangah a awm ngai lo. “Pawm a ni” tih awmzia chu Meta-in dilna a la tihna a ni a, khualin a dawng tihna a ni lo.
-whatsapp_phone_id_ph	Phone number ID
-whatsapp_token_ph	Access token (vawn reng tur chuan ruak in dah rawh)
-whatsapp_template_ph	Bill template hming (duh chuan)
-whatsapp_template_lang_ph	Template ṭawng (entirnan en)
-whatsapp_enable	Hawng rawh
-whatsapp_disable	Tih
-whatsapp_save	WhatsApp dah tha
-whatsapp_test	Zawmna enfiah rawh
 whatsapp_disconnect	Zawmna titawp rawh
 whatsapp_send_bill	WhatsApp hmangin thawn rawh
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Unit tlar a ni lo
 msg_not_allowed	Phalsak a ni lo
 msg_not_allowed_for_your_role	I nihna tan phalsak a ni lo
 msg_not_allowed_to_change_whatsapp	WhatsApp phalna thlak phalsak i ni lo
-msg_not_allowed_to_change_whatsapp_2	WhatsApp remkhawh thlak phalsak i ni lo
 msg_not_allowed_to_send_whatsapp	WhatsApp-a bill thawn phalsak i ni lo
-msg_not_allowed_to_test_whatsapp	WhatsApp enchhin phalsak i ni lo
 msg_not_base64	Base64 a ni lo
 msg_nothing_called_in_stock	Stock-ah "{item}" tih hming pu a awm lo
 msg_nothing_to_attach	Belh tur a awm lo
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} hian CUPS queue a nei lo — System Re
 msg_unknown_booking_status	Booking dinhmun hriat loh
 msg_unknown_picker_row	Thlanna tlar hriat loh
 msg_unlock_as_owner_to_change	Hmingchhiar thlak turin Neitu angin hawng rawh
-msg_whatsapp_cloud_is_not_configured	Server-ah WhatsApp Cloud siam a ni lo
-msg_whatsapp_key_file_is_damaged	WhatsApp key file a chhe — «Zawmna titawp rawh» la, zawm leh rawh
-msg_whatsapp_outcome_unknown_after_upload	Upload hnuah WhatsApp a chhuah hriat a ni lo — ti leh hmain outbox en rawh ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp a chhuah hriat a ni lo — ti leh hmain outbox en rawh ({m})
 msg_windows_does_not_know_the	Windows hian print na "{name}" a hre lo
 msg_write_webp	WebP ziak: {e}
 msg_you_cannot_change_your_own	Mahni screen emaw dikna emaw i thlak thei lo — Neitu zawt rawh
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} hawn theih a ni lo: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth print na {mac} thlen theih a ni lo ({err}) — system remkhawh-ah pair hmasa rawh
 msg_content_targets_exist_on_android	content:// target te hi Android-ah chauh an awm
 msg_content_write_failed	content:// ziak a hlawhchham
-msg_decrypt_failed_reconnect_whatsapp_credential	decrypt a hlawhchham — WhatsApp credential zawm leh rawh
-msg_encrypt_failed	encrypt a hlawhchham
 msg_full_patch_missing_books	patch famkim-ah lehkha a awm lo
 msg_held_job_could_not_be	vawn hna {job} paih theih a ni lo (Windows error {code}); chhiar: {read}
 msg_last_session_mode_must_be	session hnuhnung mode hi server emaw client emaw a ni tur a ni
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	chawhmeh print na chu a hmingin thlang rawh, a n
 msg_print_worker_failed_to_start	print worker a ṭan thei lo ({e})
 msg_print_worker_stopped_restart_the	print worker a ding — app ṭan leh la, ti leh rawh
 msg_printing_is_not_supported_on	he system-ah hian print theih a ni lo
-msg_secret_blob_too_short	secret blob a tawi lutuk
 msg_the_driver_of_did_not	"{name}" driver hian a remkhawh a pe lo
 msg_the_driver_of_did_not_2	"{name}" driver a hawng lo
 msg_the_driver_of_does_not	"{name}" driver hian eng paper nge a dah tih a sawi lo
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Rawih tu ko
 msg_xtill_waitlist	Nghak list
 msg_xtill_wallet_spend	Wallet hman
 msg_xtill_wallet_top_up	Wallet pawisa thun
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud luhna
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud tihchhuah
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud remkhawhna
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud enfiahna
 msg_xtill_whatsapp_bill_send	WhatsApp bill thawn
 msg_xtill_whatsapp_consent	WhatsApp phalna
 msg_xtill_write_off_credit	Lehkha mi ziak bo
@@ -2397,3 +2375,21 @@ rp_total_assets	Neih sum zawng
 rp_creditors	Pek tur neitu (kan ba)
 rp_total_liabilities	Ba zawng
 rp_net_position	Dinhmun zawng (neih sum − ba)
+wa_connect_help	Dawr WhatsApp Business number ngei zawm rawh. Chumi hnuah chuan bill chu chu number atangin customer hnenah PDF-in a kal ang. Live cloud kum khat nen a lo awm; WhatsApp thuthawn man chu Meta-in dawr hnenah a phut nghal ang.
+wa_connect	WhatsApp zawm rawh
+wa_check_again	En leh rawh
+wa_state_connected	Zawm a ni: {name} · {number}
+wa_state_not_connected	WhatsApp number zawm a la ni lo. I browser-ah dawr number thlan emaw belh emaw turin WhatsApp zawm rawh tih hi hmet rawh.
+wa_state_review	Meta-in bill thuthawn a la en mek. A pawm hma chuan, darkar 24 kalta chhunga dawr hnena thu thawn customer-te hnenah chauh bill a thleng ang.
+msg_wa_sign_in	Remkhawh-ah i Khaynjo account-ah sign in hmasa rawh
+msg_wa_needs_live	WhatsApp hi live cloud kum khat nen a lo awm. He dawr hian tunah a nei lo.
+msg_wa_not_connected	Remkhawh-ah WhatsApp zawm hmasa rawh
+msg_wa_template_pending	Meta-in bill thuthawn a la pawm lo. Nakinah tum leh rawh.
+msg_wa_refused	WhatsApp-in he bill hi a la lo. Customer number en rawh.
+msg_wa_unavailable	Tunah hian Khaynjo Cloud atangin WhatsApp hman theih a ni lo
+msg_wa_bill_already	He bill hi WhatsApp-ah thawn tawh a ni
+msg_wa_bill_sent	Bill WhatsApp-ah thawn a ni
+msg_wa_bill_unknown	WhatsApp-in a chhang lo. Bill thawn leh hmain customer chat en hmasa rawh.
+msg_wa_link_opened	I browser-ah WhatsApp sign-up a hawng ta. Chutah zo la, En leh rawh tih hmet rawh.
+msg_wa_disconnected	WhatsApp zawmna titawp a ni
+msg_wa_busy	WhatsApp a buai mek. Rei lo te hnuah tum leh rawh.

@@ -213,15 +213,6 @@ sms_local_busy	Il telefono è già in ricerca
 sms_local_not_allowed	Non puoi cambiare l'associazione SMS
 sms_local_not_answering	Il telefono non risponde dalle {time}. L'SMS resta in coda: tieni il telefono sulla Wi-Fi del negozio con SMS Gateway aperto. Se ora ha un altro indirizzo, tocca «Dimentica il telefono» e associalo di nuovo.
 sms_local_refused	Il telefono non accetta più questa cassa (SMS Gateway è stato reinstallato, o questa cassa è stata rimossa lì). L'SMS resta in coda: tocca «Dimentica il telefono» e associalo di nuovo.
-whatsapp_cloud_help	Usa la tua API Meta WhatsApp Cloud. Crea un token System User con whatsapp_business_messaging (i token temporanei della dashboard scadono). Le credenziali restano solo su questo Server — mai sulle casse extra. «Accettato» significa che Meta ha preso la richiesta, non che l'ospite l'abbia ricevuta.
-whatsapp_phone_id_ph	ID del numero di telefono
-whatsapp_token_ph	Token di accesso (lascia vuoto per mantenerlo)
-whatsapp_template_ph	Nome del modello di conto (facoltativo)
-whatsapp_template_lang_ph	Lingua del modello (es. en)
-whatsapp_enable	Abilita
-whatsapp_disable	Disattivo
-whatsapp_save	Salva WhatsApp
-whatsapp_test	Prova connessione
 whatsapp_disconnect	Disconnetti
 whatsapp_send_bill	Invia con WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Non è una riga di unità
 msg_not_allowed	Non consentito
 msg_not_allowed_for_your_role	Non consentito per il tuo ruolo
 msg_not_allowed_to_change_whatsapp	Non hai il permesso di cambiare il consenso WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Non hai il permesso di cambiare le impostazioni WhatsApp
 msg_not_allowed_to_send_whatsapp	Non hai il permesso di inviare conti via WhatsApp
-msg_not_allowed_to_test_whatsapp	Non hai il permesso di provare WhatsApp
 msg_not_base64	Non è base64
 msg_nothing_called_in_stock	Niente chiamato «{item}» in magazzino
 msg_nothing_to_attach	Niente da allegare
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} non ha una coda CUPS — aggiungi la s
 msg_unknown_booking_status	Stato della prenotazione sconosciuto
 msg_unknown_picker_row	Riga di selezione sconosciuta
 msg_unlock_as_owner_to_change	Sblocca come «Titolare» per cambiare il marchio
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud non è configurato sul Server
-msg_whatsapp_key_file_is_damaged	Il file delle chiavi WhatsApp è danneggiato — «Disconnetti» e ricollega
-msg_whatsapp_outcome_unknown_after_upload	Esito WhatsApp sconosciuto dopo il caricamento — controlla la posta in uscita prima di riprovare ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Esito WhatsApp sconosciuto — controlla la posta in uscita prima di riprovare ({m})
 msg_windows_does_not_know_the	Windows non conosce la stampante «{name}»
 msg_write_webp	Scrittura WebP: {e}
 msg_you_cannot_change_your_own	Non puoi cambiare le tue schermate o i tuoi diritti — chiedi al «Titolare»
@@ -1637,8 +1622,6 @@ msg_cannot_open	impossibile aprire {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	impossibile raggiungere la stampante Bluetooth {mac} ({err}) — prima associala nelle impostazioni di sistema
 msg_content_targets_exist_on_android	le destinazioni content:// esistono solo su Android
 msg_content_write_failed	scrittura content:// non riuscita
-msg_decrypt_failed_reconnect_whatsapp_credential	decifratura non riuscita — ricollega le credenziali WhatsApp
-msg_encrypt_failed	cifratura non riuscita
 msg_full_patch_missing_books	nella patch completa mancano i libri
 msg_held_job_could_not_be	impossibile eliminare il lavoro trattenuto {job} (Windows error {code}); letto: {read}
 msg_last_session_mode_must_be	la modalità dell'ultima sessione deve essere server o client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	scegli la stampante della cucina per nome o usa 
 msg_print_worker_failed_to_start	il processo di stampa non si è avviato ({e})
 msg_print_worker_stopped_restart_the	il processo di stampa si è fermato — riavvia l'app e riprova
 msg_printing_is_not_supported_on	la stampa non è supportata su questo sistema
-msg_secret_blob_too_short	blocco segreto troppo corto
 msg_the_driver_of_did_not	il driver di «{name}» non ha fornito le sue impostazioni
 msg_the_driver_of_did_not_2	il driver di «{name}» non si è aperto
 msg_the_driver_of_does_not	il driver di «{name}» non dice su quale carta è impostato
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Chiamata cameriere
 msg_xtill_waitlist	Lista d'attesa
 msg_xtill_wallet_spend	Spesa dal portafoglio
 msg_xtill_wallet_top_up	Ricarica portafoglio
-msg_xtill_whatsapp_cloud_credentials	Credenziali WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Disconnetti WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Impostazioni WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Test WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Invio conto via WhatsApp
 msg_xtill_whatsapp_consent	Consenso WhatsApp
 msg_xtill_write_off_credit	Storna credito
@@ -2397,3 +2375,21 @@ rp_total_assets	Totale attività
 rp_creditors	Creditori (dobbiamo loro)
 rp_total_liabilities	Totale passività
 rp_net_position	Posizione netta (attività − passività)
+wa_connect_help	Collega il numero WhatsApp Business del negozio. I conti arriveranno così ai clienti in PDF da quel numero. Include un anno di cloud in tempo reale; Meta addebita i messaggi WhatsApp direttamente al negozio.
+wa_connect	Collega WhatsApp
+wa_check_again	Controlla di nuovo
+wa_state_connected	Collegato: {name} · {number}
+wa_state_not_connected	Nessun numero WhatsApp ancora collegato. Tocca Collega WhatsApp per scegliere o aggiungere il numero del negozio nel browser.
+wa_state_review	Meta sta ancora esaminando il messaggio del conto. Finché non è approvato, il conto arriva solo ai clienti che hanno scritto al negozio nelle ultime 24 ore.
+msg_wa_sign_in	Prima accedi al tuo account Khaynjo in Impostazioni
+msg_wa_needs_live	WhatsApp è incluso con un anno di cloud in tempo reale. Questo negozio ora non ce l'ha.
+msg_wa_not_connected	Prima tocca Collega WhatsApp in Impostazioni
+msg_wa_template_pending	Meta non ha ancora approvato il messaggio del conto. Riprova più tardi.
+msg_wa_refused	WhatsApp non ha accettato questo conto. Controlla il numero del cliente.
+msg_wa_unavailable	WhatsApp non è disponibile dal cloud Khaynjo in questo momento
+msg_wa_bill_already	Questo conto è già stato inviato su WhatsApp
+msg_wa_bill_sent	Conto inviato su WhatsApp
+msg_wa_bill_unknown	WhatsApp non ha risposto. Controlla la chat del cliente prima di inviare di nuovo il conto.
+msg_wa_link_opened	La registrazione a WhatsApp si è aperta nel browser. Completala lì, poi tocca Controlla di nuovo.
+msg_wa_disconnected	WhatsApp disconnesso
+msg_wa_busy	WhatsApp è occupato. Riprova tra un momento.

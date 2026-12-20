@@ -213,15 +213,6 @@ sms_local_busy	Mae'r ffôn eisoes yn cael ei chwilio
 sms_local_not_allowed	Ni chewch newid paru SMS
 sms_local_not_answering	Nid yw'r ffôn wedi ateb ers {time}. Erys SMS yn y ciw: cadwch y ffôn ar Wi-Fi y siop gyda SMS Gateway ar agor. Os oes ganddo gyfeiriad arall nawr, dewiswch “Anghofio'r ffôn” a pharwch ef eto.
 sms_local_refused	Nid yw'r ffôn yn derbyn y til hwn bellach (ailosodwyd SMS Gateway, neu tynnwyd y til hwn oddi yno). Erys SMS yn y ciw: dewiswch “Anghofio'r ffôn” a pharwch ef eto.
-whatsapp_cloud_help	Defnyddiwch eich Meta WhatsApp Cloud API eich hun. Crëwch docyn System User gyda whatsapp_business_messaging (mae tocynnau dros dro'r dangosfwrdd yn dod i ben). Mae'r manylion yn aros ar y Gweinydd hwn yn unig — byth ar diliau ychwanegol. Mae “Derbyniwyd” yn golygu bod Meta wedi cymryd y cais, nid bod y gwestai wedi'i dderbyn.
-whatsapp_phone_id_ph	ID y rhif ffôn
-whatsapp_token_ph	Tocyn mynediad (gadewch yn wag i'w gadw)
-whatsapp_template_ph	Enw templed y bil (dewisol)
-whatsapp_template_lang_ph	Iaith y templed (e.e. en)
-whatsapp_enable	Galluogi
-whatsapp_disable	I ffwrdd
-whatsapp_save	Cadw WhatsApp
-whatsapp_test	Profi'r cysylltiad
 whatsapp_disconnect	Datgysylltu
 whatsapp_send_bill	Anfon drwy WhatsApp
 whatsapp_consent	WhatsApp Iawn
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Nid rhes uned yw hon
 msg_not_allowed	Ni chaniateir
 msg_not_allowed_for_your_role	Ni chaniateir i'ch rôl chi
 msg_not_allowed_to_change_whatsapp	Ni chaniateir i chi newid caniatâd WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Ni chaniateir i chi newid gosodiadau WhatsApp
 msg_not_allowed_to_send_whatsapp	Ni chaniateir i chi anfon biliau WhatsApp
-msg_not_allowed_to_test_whatsapp	Ni chaniateir i chi brofi WhatsApp
 msg_not_base64	Nid yw'n base64
 msg_nothing_called_in_stock	Dim byd o'r enw “{item}” mewn stoc
 msg_nothing_to_attach	Dim i'w atodi
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	Nid oes gan USB {vid}:{pid} giw CUPS — ychwanegwch y
 msg_unknown_booking_status	Statws archeb anhysbys
 msg_unknown_picker_row	Rhes dewisydd anhysbys
 msg_unlock_as_owner_to_change	Datglowch fel Perchennog i newid y brand
-msg_whatsapp_cloud_is_not_configured	Nid yw WhatsApp Cloud wedi'i ffurfweddu ar y Gweinydd
-msg_whatsapp_key_file_is_damaged	Mae ffeil allwedd WhatsApp wedi'i difrodi — “Datgysylltu” a chysylltu eto
-msg_whatsapp_outcome_unknown_after_upload	Canlyniad WhatsApp yn anhysbys ar ôl llwytho i fyny — gwiriwch yr allflwch cyn ailgynnig ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Canlyniad WhatsApp yn anhysbys — gwiriwch yr allflwch cyn ailgynnig ({m})
 msg_windows_does_not_know_the	Nid yw Windows yn adnabod yr argraffydd “{name}”
 msg_write_webp	Ysgrifennu WebP: {e}
 msg_you_cannot_change_your_own	Ni allwch newid eich sgriniau neu'ch hawliau eich hun — gofynnwch i'r Perchennog
@@ -1637,8 +1622,6 @@ msg_cannot_open	methu agor {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	methu cyrraedd argraffydd Bluetooth {mac} ({err}) — parwch ef yng ngosodiadau'r system yn gyntaf
 msg_content_targets_exist_on_android	dim ond ar Android y mae targedau content:// yn bodoli
 msg_content_write_failed	methodd ysgrifennu content://
-msg_decrypt_failed_reconnect_whatsapp_credential	methodd dadgryptio — ailgysylltwch fanylion WhatsApp
-msg_encrypt_failed	methodd amgryptio
 msg_full_patch_missing_books	llyfrau ar goll o'r clwt llawn
 msg_held_job_could_not_be	methwyd dileu'r gwaith a ddaliwyd {job} (Windows error {code}); darllenwyd: {read}
 msg_last_session_mode_must_be	rhaid i fodd y sesiwn ddiwethaf fod yn server neu client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	dewiswch argraffydd y gegin wrth ei enw, neu def
 msg_print_worker_failed_to_start	methodd y gweithiwr argraffu ddechrau ({e})
 msg_print_worker_stopped_restart_the	mae'r gweithiwr argraffu wedi stopio — ailgychwynnwch yr ap, yna rhowch gynnig arall
 msg_printing_is_not_supported_on	nid yw argraffu yn cael ei gefnogi ar y system hon
-msg_secret_blob_too_short	blob cyfrinachol yn rhy fyr
 msg_the_driver_of_did_not	ni roddodd gyrrwr “{name}” ei osodiadau
 msg_the_driver_of_did_not_2	ni agorodd gyrrwr “{name}”
 msg_the_driver_of_does_not	nid yw gyrrwr “{name}” yn dweud pa bapur y mae wedi'i osod iddo
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Galwad gweinydd
 msg_xtill_waitlist	Rhestr aros
 msg_xtill_wallet_spend	Gwario o'r waled
 msg_xtill_wallet_top_up	Ychwanegu at waled
-msg_xtill_whatsapp_cloud_credentials	Manylion mewngofnodi WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Datgysylltu WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Gosodiadau WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Prawf WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Anfon bil ar WhatsApp
 msg_xtill_whatsapp_consent	Caniatâd WhatsApp
 msg_xtill_write_off_credit	Dileu credyd
@@ -2397,3 +2375,21 @@ rp_total_assets	Cyfanswm asedau
 rp_creditors	Credydwyr (mae arnom ddyled iddynt)
 rp_total_liabilities	Cyfanswm rhwymedigaethau
 rp_net_position	Safle net (asedau − rhwymedigaethau)
+wa_connect_help	Cysylltwch rif WhatsApp Business y siop ei hun. Wedyn mae biliau'n mynd at gwsmeriaid fel PDF o'r rhif hwnnw. Daw gyda blwyddyn o gwmwl byw; mae Meta yn bilio negeseuon WhatsApp yn uniongyrchol i'r siop.
+wa_connect	Cysylltu WhatsApp
+wa_check_again	Gwirio eto
+wa_state_connected	Wedi cysylltu: {name} · {number}
+wa_state_not_connected	Does dim rhif WhatsApp wedi'i gysylltu eto. Tapiwch Cysylltu WhatsApp i ddewis neu ychwanegu rhif y siop yn eich porwr.
+wa_state_review	Mae Meta yn dal i adolygu neges y bil. Nes iddi gael ei chymeradwyo, dim ond cwsmeriaid a ysgrifennodd at y siop yn y 24 awr ddiwethaf fydd yn cael bil.
+msg_wa_sign_in	Mewngofnodwch i'ch cyfrif Khaynjo yn y Gosodiadau yn gyntaf
+msg_wa_needs_live	Daw WhatsApp gyda blwyddyn o gwmwl byw. Does gan y siop hon ddim un nawr.
+msg_wa_not_connected	Cysylltwch WhatsApp yn y Gosodiadau yn gyntaf
+msg_wa_template_pending	Dydy Meta ddim wedi cymeradwyo neges y bil eto. Rhowch gynnig arall arni yn nes ymlaen.
+msg_wa_refused	Wnaeth WhatsApp ddim derbyn y bil hwn. Gwiriwch rif y cwsmer.
+msg_wa_unavailable	Dydy WhatsApp ddim ar gael o Khaynjo Cloud ar hyn o bryd
+msg_wa_bill_already	Mae'r bil hwn eisoes wedi'i anfon ar WhatsApp
+msg_wa_bill_sent	Bil wedi'i anfon ar WhatsApp
+msg_wa_bill_unknown	Wnaeth WhatsApp ddim ateb. Gwiriwch sgwrs y cwsmer cyn anfon y bil eto.
+msg_wa_link_opened	Mae cofrestru WhatsApp wedi agor yn eich porwr. Gorffennwch yno, yna tapiwch Gwirio eto.
+msg_wa_disconnected	WhatsApp wedi'i ddatgysylltu
+msg_wa_busy	Mae WhatsApp yn brysur. Rhowch gynnig arall arni mewn munud.

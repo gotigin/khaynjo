@@ -64,6 +64,18 @@ pub mod code {
     /// Ops: the shop a paid year would move to has an entitlement already.
     pub const ENTITLEMENT_EXISTS: &str = "entitlement_exists";
 
+    // WhatsApp through Wadhu Connect.
+    /// This API has no Connect key (`WADHU_CONNECT_KEY`).
+    pub const WHATSAPP_UNAVAILABLE: &str = "whatsapp_unavailable";
+    /// The shop has no live cloud year now (CLOUD_PLANS §6).
+    pub const MESSAGING_NOT_ALLOWED: &str = "messaging_not_allowed";
+    /// The shop has not connected a WhatsApp number.
+    pub const WHATSAPP_NOT_CONNECTED: &str = "whatsapp_not_connected";
+    /// Meta has not approved the bill template and the customer's 24-hour window is closed.
+    pub const WHATSAPP_TEMPLATE_PENDING: &str = "whatsapp_template_pending";
+    /// Meta refused the message (a number not on WhatsApp, mostly).
+    pub const WHATSAPP_REFUSED: &str = "whatsapp_refused";
+
     /// Every code there is (the README lists the same set; a test compares).
     #[cfg(test)]
     pub const ALL: &[&str] = &[
@@ -101,6 +113,11 @@ pub mod code {
         AGENT_ROLE_NOT_ALLOWED,
         OPS_DISABLED,
         ENTITLEMENT_EXISTS,
+        WHATSAPP_UNAVAILABLE,
+        MESSAGING_NOT_ALLOWED,
+        WHATSAPP_NOT_CONNECTED,
+        WHATSAPP_TEMPLATE_PENDING,
+        WHATSAPP_REFUSED,
     ];
 }
 

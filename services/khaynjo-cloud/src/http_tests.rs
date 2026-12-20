@@ -45,6 +45,15 @@ impl Api {
     }
 
     async fn start_ops(billing: &[(&str, &str)], ops_token: Option<&str>) -> Api {
+        Self::start_full(billing, ops_token, None).await
+    }
+
+    /// With WhatsApp on, through the Connect at `connect` (a stand-in).
+    async fn start_connect(billing: &[(&str, &str)], connect: &str) -> Api {
+        Self::start_full(billing, Some("test-ops-token"), Some((connect, STAND_IN_CONNECT_KEY))).await
+    }
+
+    async fn start_full(billing: &[(&str, &str)], ops_token: Option<&str>, connect: Option<(&str, &str)>) -> Api {
         // Sign-in for these tests is the debug-build dev token
         // (`Bearer dev:<uid>:<email>`); no Firebase, no network.
         static DEV_TOKENS: Once = Once::new();
@@ -69,6 +78,7 @@ impl Api {
                 smtp_url: None,
             },
             ops_token: ops_token.map(str::to_string).filter(|s| !s.is_empty()),
+            connect: connect.map(|(base, key)| crate::whatsapp::Connect::new(base, key)),
         });
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
@@ -1967,6 +1977,7 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
             smtp_url: None,
         },
         ops_token: None,
+        connect: None,
     });
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -2045,4 +2056,287 @@ async fn pg_support_moves_or_removes_a_paid_year() {
     assert_eq!(api.entitlement(owner, fresh).await, Value::Null);
     refused("remove again", api.ops("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": fresh }))).await, 404, "no_entitlement");
     refused("remove a non-id", api.ops("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": "x" }))).await, 400, "invalid_books_id");
+}
+
+// ---------------------------------------------------------------------------
+// WhatsApp through Wadhu Connect, against a stand-in Connect on loopback.
+
+const STAND_IN_CONNECT_KEY: &str = "stand-in-connect-key";
+
+/// What the stand-in Connect knows and was asked.
+#[derive(Default)]
+struct ConnectSeen {
+    connected: std::collections::HashSet<String>,
+    /// Bill template status per shop (absent: none on the account).
+    template: std::collections::HashMap<String, String>,
+    /// The customer wrote in the last 24 hours (free-form messages pass).
+    window_open: bool,
+    sent: Vec<Value>,
+    events: Vec<Value>,
+}
+
+async fn stand_in_connect() -> (String, Arc<Mutex<ConnectSeen>>) {
+    use axum::extract::{Path, Query};
+    use axum::http::{HeaderMap, Method, StatusCode};
+    let seen = Arc::new(Mutex::new(ConnectSeen::default()));
+    let st = seen.clone();
+    let handler = move |method: Method,
+                        Path(rest): Path<String>,
+                        Query(q): Query<std::collections::HashMap<String, String>>,
+                        headers: HeaderMap,
+                        body: axum::body::Bytes| {
+        let st = st.clone();
+        async move {
+            let reply = |code: u16, v: Value| (StatusCode::from_u16(code).unwrap(), axum::Json(v));
+            let key = headers.get("authorization").and_then(|v| v.to_str().ok()).unwrap_or("");
+            if key != format!("Bearer {STAND_IN_CONNECT_KEY}") {
+                return reply(401, json!({ "ok": false, "error": "unauthorized" }));
+            }
+            let body: Value = serde_json::from_slice(&body).unwrap_or(Value::Null);
+            let mut s = st.lock().unwrap();
+            if rest == "events" {
+                let after: i64 = q.get("after").and_then(|a| a.parse().ok()).unwrap_or(0);
+                let events: Vec<Value> = s.events.iter().filter(|e| e["seq"].as_i64().unwrap() > after).cloned().collect();
+                return reply(200, json!({ "ok": true, "events": events, "last_seq": s.events.len() }));
+            }
+            let rest = rest.trim_start_matches("clients/");
+            let (shop, action) = rest.split_once('/').unwrap_or((rest, ""));
+            let shop = shop.to_string();
+            let connected = s.connected.contains(&shop);
+            match (method.as_str(), action) {
+                ("POST", "signup-link") => reply(200, json!({ "ok": true,
+                    "url": format!("http://connect.test/signup?t={}", "a".repeat(64)), "expires_at": 1, "label_seen": body["label"] })),
+                ("GET", "") => reply(200, json!({ "ok": true, "connected": connected,
+                    "display_phone_number": connected.then_some("+91 98000 11111"), "verified_name": connected.then_some("Rani Stores") })),
+                ("DELETE", "") => reply(200, json!({ "ok": true, "removed": s.connected.remove(&shop) })),
+                _ if !connected => reply(409, json!({ "ok": false, "error": "not_connected" })),
+                ("POST", "media") => reply(200, json!({ "ok": true, "media_id": "media-1" })),
+                ("POST", "template-example") => reply(200, json!({ "ok": true, "header_handle": "h-1" })),
+                ("GET", "templates") => {
+                    let rows: Vec<Value> = s.template.get(&shop).map(|st| json!({ "name": "khaynjo_bill", "language": "en", "status": st })).into_iter().collect();
+                    reply(200, json!({ "ok": true, "templates": rows }))
+                }
+                ("POST", "templates") => {
+                    assert_eq!(body["components"][0]["example"]["header_handle"][0], "h-1", "{body}");
+                    s.template.insert(shop, "PENDING".into());
+                    reply(200, json!({ "ok": true, "template_id": "t-1" }))
+                }
+                ("POST", "messages") => {
+                    s.sent.push(body.clone());
+                    let n = s.sent.len();
+                    if body["to"] == "919999999999" {
+                        return reply(502, json!({ "ok": false, "error_code": 131026 }));
+                    }
+                    let ok = match body["type"].as_str() {
+                        Some("template") => s.template.get(&shop).map(String::as_str) == Some("APPROVED"),
+                        Some("document") => s.window_open,
+                        _ => false,
+                    };
+                    if ok {
+                        reply(200, json!({ "ok": true, "message_id": format!("wamid.T{n}") }))
+                    } else if body["type"] == "template" {
+                        reply(502, json!({ "ok": false, "error_code": 132001 }))
+                    } else {
+                        reply(502, json!({ "ok": false, "error_code": 131047 }))
+                    }
+                }
+                _ => reply(404, json!({ "ok": false })),
+            }
+        }
+    };
+    let app = axum::Router::new().route("/v1/{*rest}", axum::routing::any(handler));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        axum::serve(listener, app).await.unwrap();
+    });
+    (base, seen)
+}
+
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_whatsapp_bills_go_through_connect_for_live_shops_only() {
+    let (connect, seen) = stand_in_connect().await;
+    let api = Api::start_connect(MOCK_BILLING, &connect).await;
+    let owner = someone("wa-owner");
+    let stranger = someone("wa-stranger");
+    let shop = api.shop(&owner, Some("Rani Stores")).await;
+    let base = format!("/v1/shops/{shop}/whatsapp");
+    let bill = |request: &str, to: &str| json!({ "request_id": request, "to": to, "bill_no": "B-7\n", "shop_name": "", "pdf_base64": "JVBERi0xLjQK" });
+
+    // Not paid: readable, but no link and no bill.
+    let st = api.ok("GET", &base, &owner, None).await;
+    assert_eq!((st["available"].clone(), st["messaging_allowed"].clone(), st["connected"].clone()), (json!(true), json!(false), json!(false)), "{st}");
+    refused("link unpaid", api.send("POST", &format!("{base}/link"), Some(&owner), None).await, 403, "messaging_not_allowed");
+    refused("bill unpaid", api.send("POST", &format!("{base}/bill"), Some(&owner), Some(bill("r0", "919800000001"))).await, 403, "messaging_not_allowed");
+    // Another account's shop does not exist for it.
+    refused("stranger", api.send("GET", &base, Some(&stranger), None).await, 404, "books_not_found");
+    refused("stranger link", api.send("POST", &format!("{base}/link"), Some(&stranger), None).await, 404, "books_not_found");
+    refused("not signed in", api.send("GET", &base, None, None).await, 401, "unauthorized");
+
+    api.entitle(&owner, shop, "live_cloud", Utc::now() + Duration::days(300)).await;
+    let link = api.ok("POST", &format!("{base}/link"), &owner, None).await;
+    assert!(link["url"].as_str().unwrap().starts_with("http://connect.test/signup?t="), "{link}");
+    refused("bill before connecting", api.send("POST", &format!("{base}/bill"), Some(&owner), Some(bill("r1", "919800000001"))).await, 409, "whatsapp_not_connected");
+    refused("bad number", api.send("POST", &format!("{base}/bill"), Some(&owner), Some(bill("r1b", "12345"))).await, 400, "bad_request");
+
+    // The shop finishes Meta's sign-up on Connect: its status creates the bill template.
+    seen.lock().unwrap().connected.insert(shop.to_string());
+    let st = api.ok("GET", &base, &owner, None).await;
+    assert_eq!(st["connected"], true, "{st}");
+    assert_eq!(st["verified_name"], "Rani Stores");
+    assert_eq!(st["bill_template"], "PENDING", "{st}");
+
+    // Template pending and no open window: refused, said so.
+    refused("pending", api.send("POST", &format!("{base}/bill"), Some(&owner), Some(bill("r2", "919800000001"))).await, 409, "whatsapp_template_pending");
+    // The customer wrote today: a plain document goes.
+    seen.lock().unwrap().window_open = true;
+    let sent = api.ok("POST", &format!("{base}/bill"), &owner, Some(bill("r3", "+91 98000 00001"))).await;
+    assert_eq!(sent["status"], "accepted", "{sent}");
+    let doc = seen.lock().unwrap().sent.last().cloned().unwrap();
+    assert_eq!(doc["type"], "document", "{doc}");
+    assert_eq!(doc["to"], "919800000001");
+    assert_eq!(doc["document"]["caption"], "Bill B-7 from Rani Stores", "{doc}");
+
+    // Approved: the template carries the PDF and the two words.
+    {
+        let mut s = seen.lock().unwrap();
+        s.window_open = false;
+        s.template.insert(shop.to_string(), "APPROVED".into());
+    }
+    let sent = api.ok("POST", &format!("{base}/bill"), &owner, Some(bill("r4", "919800000001"))).await;
+    assert_eq!((sent["status"].clone(), sent["repeat"].clone()), (json!("accepted"), json!(false)), "{sent}");
+    let mid = sent["message_id"].as_str().unwrap().to_string();
+    let tpl = seen.lock().unwrap().sent.last().cloned().unwrap();
+    assert_eq!(tpl["template"]["name"], "khaynjo_bill", "{tpl}");
+    assert_eq!(tpl["template"]["components"][0]["parameters"][0]["document"]["id"], "media-1");
+    let words: Vec<&str> = tpl["template"]["components"][1]["parameters"].as_array().unwrap().iter().map(|p| p["text"].as_str().unwrap()).collect();
+    assert_eq!(words, vec!["B-7", "Rani Stores"], "one-line words; the cloud's shop name");
+
+    // The same request again: not resent.
+    let before = seen.lock().unwrap().sent.len();
+    let again = api.ok("POST", &format!("{base}/bill"), &owner, Some(bill("r4", "919800000001"))).await;
+    assert_eq!((again["repeat"].clone(), again["message_id"].clone()), (json!(true), json!(mid.clone())), "{again}");
+    assert_eq!(seen.lock().unwrap().sent.len(), before);
+
+    // A number WhatsApp will not take.
+    refused("refused", api.send("POST", &format!("{base}/bill"), Some(&owner), Some(bill("r5", "919999999999"))).await, 422, "whatsapp_refused");
+
+    // Delivery news from Connect's events; a late "sent" never moves it back.
+    {
+        let mut s = seen.lock().unwrap();
+        s.events.push(json!({ "seq": 1, "kind": "status", "client_ref": shop.to_string(), "message_id": mid, "status": "delivered" }));
+        s.events.push(json!({ "seq": 2, "kind": "status", "client_ref": shop.to_string(), "message_id": mid, "status": "sent" }));
+    }
+    let client = crate::whatsapp::Connect::new(&connect, STAND_IN_CONNECT_KEY);
+    assert_eq!(crate::whatsapp::poll_events(&api.pool, &client).await.unwrap(), 2);
+    assert_eq!(crate::whatsapp::poll_events(&api.pool, &client).await.unwrap(), 0, "the cursor moved on");
+    let sends = api.ok("GET", &format!("{base}/sends?ids=r4,r5,r2,nope"), &owner, None).await;
+    let by: std::collections::HashMap<String, String> = sends["sends"].as_array().unwrap().iter()
+        .map(|s| (s["request_id"].as_str().unwrap().to_string(), s["status"].as_str().unwrap().to_string())).collect();
+    assert_eq!(by.get("r4").map(String::as_str), Some("delivered"), "{sends}");
+    assert_eq!(by.get("r5").map(String::as_str), Some("failed"));
+    assert_eq!(by.get("r2").map(String::as_str), Some("failed"));
+    assert!(!by.contains_key("nope"));
+    refused("stranger sends", api.send("GET", &format!("{base}/sends?ids=r4"), Some(&stranger), None).await, 404, "books_not_found");
+
+    // The year ends: no more bills, but the number can still be taken back.
+    api.entitle(&owner, shop, "live_cloud", Utc::now() - Duration::days(70)).await;
+    refused("lapsed", api.send("POST", &format!("{base}/bill"), Some(&owner), Some(bill("r6", "919800000001"))).await, 403, "messaging_not_allowed");
+    let gone = api.ok("DELETE", &base, &owner, None).await;
+    assert_eq!(gone["removed"], true, "{gone}");
+
+    // An API without a Connect key: WhatsApp is off, and says so.
+    let off = Api::start(MOCK_BILLING).await;
+    let st = off.ok("GET", &base, &owner, None).await;
+    assert_eq!(st["available"], false, "{st}");
+    refused("off link", off.send("POST", &format!("{base}/link"), Some(&owner), None).await, 503, "whatsapp_unavailable");
+}
+
+/// The whole path against a real Wadhu Connect and its fake Meta Graph (no
+/// Meta, no browser): link, sign-up finished on Connect's own page API, the
+/// shop's state and bill template, a bill, Meta's signed delivery webhook
+/// relayed back as an event, and disconnect. Runs only when
+/// `KHAYNJO_E2E_CONNECT_URL` names a dev Connect (`KHAYNJO_E2E_CONNECT_KEY`:
+/// its Khaynjo product key; `KHAYNJO_E2E_META_SECRET`: its fake app secret).
+#[tokio::test]
+#[ignore = "needs Postgres and a dev Wadhu Connect: KHAYNJO_E2E_CONNECT_URL"]
+async fn pg_whatsapp_end_to_end_with_a_dev_wadhu_connect() {
+    use hmac::Mac;
+    let Ok(connect) = std::env::var("KHAYNJO_E2E_CONNECT_URL") else {
+        eprintln!("KHAYNJO_E2E_CONNECT_URL not set: skipped");
+        return;
+    };
+    let key = std::env::var("KHAYNJO_E2E_CONNECT_KEY").unwrap_or_else(|_| "wadhu-dev-fake-product-key-khaynjo".into());
+    let secret = std::env::var("KHAYNJO_E2E_META_SECRET").unwrap_or_else(|_| "wadhu-dev-fake-app-secret".into());
+    let http = reqwest::Client::builder().no_proxy().build().unwrap();
+    let api = Api::start_full(MOCK_BILLING, None, Some((&connect, &key))).await;
+    let owner = someone("e2e-owner");
+    let shop = api.shop(&owner, Some("Rani Stores")).await;
+    let base = format!("/v1/shops/{shop}/whatsapp");
+    api.entitle(&owner, shop, "live_cloud", Utc::now() + Duration::days(300)).await;
+
+    let st = api.ok("GET", &base, &owner, None).await;
+    assert_eq!((st["available"].clone(), st["connected"].clone()), (json!(true), json!(false)), "{st}");
+    let link = api.ok("POST", &format!("{base}/link"), &owner, None).await;
+    let url = link["url"].as_str().unwrap();
+    assert!(url.starts_with(&format!("{}/signup?t=", connect.trim_end_matches('/'))), "{link}");
+    let token = url.rsplit("t=").next().unwrap();
+    let info: Value = http.get(format!("{connect}/api/signup/{token}")).send().await.unwrap().json().await.unwrap();
+    assert_eq!(info["label"], "Rani Stores", "{info}");
+    let phone = format!("dev-phone-e2e-{}", &shop.simple().to_string()[..8]);
+    let done = http
+        .post(format!("{connect}/api/signup/{token}/complete"))
+        .json(&json!({ "code": "dev-fake-code-e2e", "phoneNumberId": phone, "wabaId": "dev-waba-100", "businessId": "dev-business-300" }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(done.status(), 200, "{}", done.text().await.unwrap());
+
+    let st = api.ok("GET", &base, &owner, None).await;
+    assert_eq!(st["connected"], true, "{st}");
+    assert!(st["display_phone_number"].is_string(), "{st}");
+    assert!(st["bill_template"].is_string(), "the bill template was asked for: {st}");
+
+    let pdf = crate::whatsapp::base64_std(crate::whatsapp::SAMPLE_BILL_PDF);
+    let bill = json!({ "request_id": "e2e-1", "to": "+91 98000 00001", "bill_no": "B-1", "shop_name": "Rani Stores", "pdf_base64": pdf });
+    let sent = api.send("POST", &format!("{base}/bill"), Some(&owner), Some(bill.clone())).await;
+    let (status, sent): (u16, Value) = (sent.0, serde_json::from_str(&sent.1).unwrap());
+    if status == 409 {
+        // Fake Meta has the template pending and no open window: said so.
+        assert_eq!(sent["code"], "whatsapp_template_pending", "{sent}");
+        return;
+    }
+    assert_eq!((status, sent["status"].clone()), (200, json!("accepted")), "{sent}");
+    let mid = sent["message_id"].as_str().unwrap().to_string();
+    let again = api.ok("POST", &format!("{base}/bill"), &owner, Some(bill)).await;
+    assert_eq!(again["repeat"], true, "{again}");
+
+    // Meta's signed webhook: the bill was delivered.
+    let hook = json!({ "object": "whatsapp_business_account", "entry": [{ "id": "dev-waba-100", "changes": [{ "field": "messages", "value": {
+        "messaging_product": "whatsapp",
+        "metadata": { "display_phone_number": "15555550100", "phone_number_id": phone },
+        "statuses": [{ "id": mid, "status": "delivered", "timestamp": "1765360900", "recipient_id": "919800000001" }]
+    } }] }] }).to_string();
+    let mut mac = hmac::Hmac::<sha2::Sha256>::new_from_slice(secret.as_bytes()).unwrap();
+    mac.update(hook.as_bytes());
+    let sig = format!("sha256={}", hex::encode(mac.finalize().into_bytes()));
+    let r = http
+        .post(format!("{connect}/webhook"))
+        .header("Content-Type", "application/json")
+        .header("X-Hub-Signature-256", sig)
+        .body(hook)
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(r.status(), 200);
+    let client = crate::whatsapp::Connect::new(&connect, &key);
+    assert!(crate::whatsapp::poll_events(&api.pool, &client).await.unwrap() >= 1);
+    let sends = api.ok("GET", &format!("{base}/sends?ids=e2e-1"), &owner, None).await;
+    assert_eq!(sends["sends"][0]["status"], "delivered", "{sends}");
+
+    let gone = api.ok("DELETE", &base, &owner, None).await;
+    assert_eq!(gone["removed"], true, "{gone}");
+    let st = api.ok("GET", &base, &owner, None).await;
+    assert_eq!(st["connected"], false, "{st}");
 }

@@ -213,15 +213,6 @@ sms_local_busy	ტელეფონი უკვე იძებნება
 sms_local_not_allowed	SMS კავშირის შეცვლა არ შეიძლება
 sms_local_not_answering	ტელეფონი {time}-დან არ პასუხობს. SMS რიგში რჩება: ტელეფონი მაღაზიის Wi-Fi-ში დატოვეთ და SMS Gateway ღია იყოს. თუ ახლა სხვა მისამართი აქვს, დააჭირეთ „ტელეფონის დავიწყება“ და ხელახლა დააკავშირეთ.
 sms_local_refused	ტელეფონი აღარ იღებს ამ სალაროს (SMS Gateway ხელახლა დაინსტალირდა, ან ეს სალარო იქ წაიშალა). SMS რიგში რჩება: დააჭირეთ „ტელეფონის დავიწყება“ და ხელახლა დააკავშირეთ.
-whatsapp_cloud_help	გამოიყენეთ საკუთარი Meta WhatsApp Cloud API. შექმენით System User ტოკენი whatsapp_business_messaging-ით (სამართავი პანელის დროებით ტოკენებს ვადა გასდის). მონაცემები რჩება მხოლოდ ამ სერვერზე — არასდროს დამატებით სალაროებზე. „მიღებულია“ ნიშნავს, რომ Meta-მ მოთხოვნა მიიღო, და არა იმას, რომ სტუმარმა მიიღო იგი.
-whatsapp_phone_id_ph	ტელეფონის ნომრის ID
-whatsapp_token_ph	წვდომის ტოკენი (შესანარჩუნებლად დატოვეთ ცარიელი)
-whatsapp_template_ph	ანგარიშის შაბლონის სახელი (არასავალდებულო)
-whatsapp_template_lang_ph	შაბლონის ენა (მაგ. en)
-whatsapp_enable	ჩართვა
-whatsapp_disable	გამორთული
-whatsapp_save	WhatsApp-ის შენახვა
-whatsapp_test	კავშირის შემოწმება
 whatsapp_disconnect	კავშირის გაწყვეტა
 whatsapp_send_bill	გაგზავნა WhatsApp-ით
 whatsapp_consent	WhatsApp კი
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	ეს ერთეულის სტრიქონი ა�
 msg_not_allowed	არ არის ნებადართული
 msg_not_allowed_for_your_role	თქვენი როლისთვის არ არის ნებადართული
 msg_not_allowed_to_change_whatsapp	WhatsApp-ის თანხმობის შეცვლის უფლება არ გაქვთ
-msg_not_allowed_to_change_whatsapp_2	WhatsApp-ის პარამეტრების შეცვლის უფლება არ გაქვთ
 msg_not_allowed_to_send_whatsapp	WhatsApp-ით ანგარიშების გაგზავნის უფლება არ გაქვთ
-msg_not_allowed_to_test_whatsapp	WhatsApp-ის შემოწმების უფლება არ გაქვთ
 msg_not_base64	ეს base64 არ არის
 msg_nothing_called_in_stock	მარაგში „{item}“ არ არის
 msg_nothing_to_attach	მისამაგრებელი არაფერია
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid}-ს CUPS-ის რიგი არ �
 msg_unknown_booking_status	ჯავშნის უცნობი სტატუსი
 msg_unknown_picker_row	არჩევის სიის უცნობი სტრიქონი
 msg_unlock_as_owner_to_change	ბრენდის შესაცვლელად განბლოკეთ როგორც მფლობელმა
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud სერვერზე არ არის დაყენებული
-msg_whatsapp_key_file_is_damaged	WhatsApp-ის გასაღების ფაილი დაზიანებულია — დააჭირეთ „კავშირის გაწყვეტა“ და ხელახლა დაუკავშირდით
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp-ის შედეგი ატვირთვის შემდეგ უცნობია — ხელახლა ცდამდე შეამოწმეთ გამავალი ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-ის შედეგი უცნობია — ხელახლა ცდამდე შეამოწმეთ გამავალი ({m})
 msg_windows_does_not_know_the	Windows-მა არ იცის პრინტერი „{name}“
 msg_write_webp	WebP-ის ჩაწერა: {e}
 msg_you_cannot_change_your_own	საკუთარ ეკრანებს ან უფლებებს ვერ შეცვლით — მიმართეთ მფლობელს
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} ვერ გაიხსნა: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth პრინტერი {mac} მიუწვდომელია ({err}) — ჯერ დააწყვილეთ სისტემის პარამეტრებში
 msg_content_targets_exist_on_android	content:// სამიზნეები მხოლოდ Android-ზე არსებობს
 msg_content_write_failed	content://-ში ჩაწერა ვერ მოხერხდა
-msg_decrypt_failed_reconnect_whatsapp_credential	გაშიფვრა ვერ მოხერხდა — ხელახლა დააკავშირეთ WhatsApp-ის მონაცემები
-msg_encrypt_failed	დაშიფვრა ვერ მოხერხდა
 msg_full_patch_missing_books	სრულ პატჩს წიგნები აკლია
 msg_held_job_could_not_be	შეჩერებული დავალება {job} ვერ წაიშალა (Windows error {code}); წაკითხული: {read}
 msg_last_session_mode_must_be	ბოლო სესიის რეჟიმი უნდა იყოს სერვერი ან კლიენტი
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	აირჩიეთ სამზარეუ�
 msg_print_worker_failed_to_start	ბეჭდვის პროცესი ვერ გაეშვა ({e})
 msg_print_worker_stopped_restart_the	ბეჭდვის პროცესი გაჩერდა — გადატვირთეთ აპი და ისევ სცადეთ
 msg_printing_is_not_supported_on	ბეჭდვა ამ სისტემაზე არ არის მხარდაჭერილი
-msg_secret_blob_too_short	საიდუმლო ბლოკი ძალიან მოკლეა
 msg_the_driver_of_did_not	„{name}“-ის დრაივერმა პარამეტრები არ მოგვცა
 msg_the_driver_of_did_not_2	„{name}“-ის დრაივერი ვერ გაიხსნა
 msg_the_driver_of_does_not	„{name}“-ის დრაივერი არ ამბობს, რომელ ქაღალდზეა დაყენებული
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	მიმტანის გამოძახება
 msg_xtill_waitlist	ლოდინის სია
 msg_xtill_wallet_spend	საფულიდან გადახდა
 msg_xtill_wallet_top_up	საფულის შევსება
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud-ის ავტორიზაციის მონაცემები
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud-ის გათიშვა
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud-ის პარამეტრები
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud-ის ტესტი
 msg_xtill_whatsapp_bill_send	ანგარიშის გაგზავნა WhatsApp-ით
 msg_xtill_whatsapp_consent	WhatsApp-ის თანხმობა
 msg_xtill_write_off_credit	ნისიის ჩამოწერა
@@ -2397,3 +2375,21 @@ rp_total_assets	სულ აქტივები
 rp_creditors	კრედიტორები (ვმართებთ)
 rp_total_liabilities	სულ ვალდებულებები
 rp_net_position	წმინდა პოზიცია (აქტივები − ვალდებულებები)
+wa_connect_help	დააკავშირეთ მაღაზიის საკუთარი WhatsApp Business ნომერი. ამის შემდეგ ანგარიშები მომხმარებლებს ამ ნომრიდან PDF-ის სახით წავა. მოყვება ცოცხალი ღრუბლის ერთი წელი; WhatsApp შეტყობინებების საფასურს Meta პირდაპირ მაღაზიას ახდევინებს.
+wa_connect	WhatsApp-ის დაკავშირება
+wa_check_again	ხელახლა შემოწმება
+wa_state_connected	დაკავშირებულია: {name} · {number}
+wa_state_not_connected	WhatsApp ნომერი ჯერ არ არის დაკავშირებული. შეეხეთ „WhatsApp-ის დაკავშირება“-ს, რომ ბრაუზერში აირჩიოთ ან დაამატოთ მაღაზიის ნომერი.
+wa_state_review	Meta ჯერ კიდევ განიხილავს ანგარიშის შეტყობინებას. დამტკიცებამდე ანგარიში მხოლოდ იმ მომხმარებლებს მიუვა, ვინც ბოლო 24 საათში მისწერა მაღაზიას.
+msg_wa_sign_in	ჯერ შედით თქვენს Khaynjo ანგარიშში პარამეტრებში
+msg_wa_needs_live	WhatsApp მოყვება ცოცხალი ღრუბლის ერთ წელს. ამ მაღაზიას ახლა ის არ აქვს.
+msg_wa_not_connected	ჯერ დააკავშირეთ WhatsApp პარამეტრებში
+msg_wa_template_pending	Meta-ს ჯერ არ დაუმტკიცებია ანგარიშის შეტყობინება. სცადეთ მოგვიანებით.
+msg_wa_refused	WhatsApp-მა ეს ანგარიში არ მიიღო. შეამოწმეთ მომხმარებლის ნომერი.
+msg_wa_unavailable	WhatsApp ახლა მიუწვდომელია Khaynjo ღრუბლიდან
+msg_wa_bill_already	ეს ანგარიში უკვე გაიგზავნა WhatsApp-ით
+msg_wa_bill_sent	ანგარიში გაიგზავნა WhatsApp-ით
+msg_wa_bill_unknown	WhatsApp-მა არ უპასუხა. ანგარიშის ხელახლა გაგზავნამდე შეამოწმეთ მომხმარებლის ჩატი.
+msg_wa_link_opened	WhatsApp-ის რეგისტრაცია გაიხსნა თქვენს ბრაუზერში. დაასრულეთ იქ, შემდეგ შეეხეთ „ხელახლა შემოწმება“-ს.
+msg_wa_disconnected	WhatsApp-თან კავშირი გაწყვეტილია
+msg_wa_busy	WhatsApp დაკავებულია. სცადეთ ცოტა ხანში.

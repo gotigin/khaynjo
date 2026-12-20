@@ -213,15 +213,6 @@ sms_local_busy	تلیفون له مخکې لټول کېږي
 sms_local_not_allowed	د SMS نښلونه بدلول اجازه نه لري
 sms_local_not_answering	تلیفون له {time} راهیسې ځواب نه دی ورکړی. SMS په کتار کې پاتې کېږي: تلیفون د هټۍ په Wi-Fi کې وساتئ او SMS Gateway دې پرانیستی وي. که اوس یې بله پته وي، «تلیفون هېر کړئ» او بیا یې ونښلوئ.
 sms_local_refused	تلیفون نور دا کاونټر نه مني (SMS Gateway بیا نصب شو، یا دا کاونټر هلته لرې شو). SMS په کتار کې پاتې کېږي: «تلیفون هېر کړئ» او بیا یې ونښلوئ.
-whatsapp_cloud_help	خپل Meta WhatsApp Cloud API وکاروئ. د whatsapp_business_messaging سره یو System User ټوکن جوړ کړئ (د ډشبورډ لنډمهاله ټوکنونه پای ته رسېږي). دا معلومات یوازې په همدې سرور کې پاتې کېږي — هېڅکله په اضافي ټیلونو کې نه. “ومنل شو” په دې مانا چې Meta غوښتنه واخیسته، نه دا چې میلمه پیغام ترلاسه کړ.
-whatsapp_phone_id_ph	د تلیفون شمېرې ID
-whatsapp_token_ph	د لاسرسي ټوکن (د همدې ساتلو لپاره یې تش پرېږدئ)
-whatsapp_template_ph	د بل د کينډۍ نوم (اختیاري)
-whatsapp_template_lang_ph	د کينډۍ ژبه (لکه en)
-whatsapp_enable	فعال کړئ
-whatsapp_disable	بند
-whatsapp_save	WhatsApp خوندي کړئ
-whatsapp_test	اړیکه وازمویئ
 whatsapp_disconnect	اړیکه پرې کړئ
 whatsapp_send_bill	د WhatsApp له لارې ولېږئ
 whatsapp_consent	WhatsApp منل
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	دا د واحد کرښه نه ده
 msg_not_allowed	اجازه نشته
 msg_not_allowed_for_your_role	ستاسو رول ته اجازه نشته
 msg_not_allowed_to_change_whatsapp	د WhatsApp رضایت بدلولو اجازه نشته
-msg_not_allowed_to_change_whatsapp_2	د WhatsApp ترتیبات بدلولو اجازه نشته
 msg_not_allowed_to_send_whatsapp	د WhatsApp بلونو لېږلو اجازه نشته
-msg_not_allowed_to_test_whatsapp	د WhatsApp ازمویلو اجازه نشته
 msg_not_base64	base64 نه دی
 msg_nothing_called_in_stock	په ذخیره کې د "{item}" په نوم څه نشته
 msg_nothing_to_attach	د نښلولو لپاره څه نشته
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} د CUPS کتار نه لري — چا�
 msg_unknown_booking_status	د بکینګ نامعلوم حالت
 msg_unknown_picker_row	نامعلومه د ټاکلو کرښه
 msg_unlock_as_owner_to_change	د نښې بدلولو لپاره د «خاوند» په توګه خلاص کړئ
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud په سرور کې نه دی تنظیم شوی
-msg_whatsapp_key_file_is_damaged	د WhatsApp د کیلي فایل خراب دی — «اړیکه پرې کړئ» او بیا وصل کړئ
-msg_whatsapp_outcome_unknown_after_upload	له پورته کولو وروسته د WhatsApp پایله نامعلومه ده — له بیا هڅې مخکې وتونکې صندوق وګورئ ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	د WhatsApp پایله نامعلومه ده — له بیا هڅې مخکې وتونکې صندوق وګورئ ({m})
 msg_windows_does_not_know_the	Windows چاپګر "{name}" نه پېژني
 msg_write_webp	WebP لیکل: {e}
 msg_you_cannot_change_your_own	تاسو خپلې پردې یا حقونه نه شئ بدلولی — له «خاوند» څخه وپوښتئ
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} نه خلاصېږي: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth چاپګر {mac} ته لاسرسی نشته ({err}) — لومړی یې د سیسټم په ترتیباتو کې جوړه کړئ
 msg_content_targets_exist_on_android	content:// موخې یوازې په Android کې شته
 msg_content_write_failed	د content:// لیکل ناکام شو
-msg_decrypt_failed_reconnect_whatsapp_credential	ډیکرېپټ ناکام شو — د WhatsApp اسناد بیا وصل کړئ
-msg_encrypt_failed	انکرېپټ ناکام شو
 msg_full_patch_missing_books	بشپړ پیچ کتابونه نه لري
 msg_held_job_could_not_be	ساتل شوې دنده {job} ړنګه نه شوه (Windows error {code})؛ لوستل: {read}
 msg_last_session_mode_must_be	د وروستۍ ناستې حالت باید سرور یا پېرودونکی وي
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	د پخلنځي چاپګر په نوم وټاک�
 msg_print_worker_failed_to_start	د چاپ کارګر پیل نه شو ({e})
 msg_print_worker_stopped_restart_the	د چاپ کارګر ودرېد — اپ بیا پیل کړئ، بیا هڅه وکړئ
 msg_printing_is_not_supported_on	په دې سیسټم کې چاپ نه ملاتړ کېږي
-msg_secret_blob_too_short	پټ بلاب ډېر لنډ دی
 msg_the_driver_of_did_not	د "{name}" ډرایور خپل ترتیبات ورنه کړل
 msg_the_driver_of_did_not_2	د "{name}" ډرایور خلاص نه شو
 msg_the_driver_of_does_not	د "{name}" ډرایور نه وايي چې په کوم کاغذ تنظیم دی
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	د ویټر غږ
 msg_xtill_waitlist	د انتظار لیست
 msg_xtill_wallet_spend	له بټوې لګښت
 msg_xtill_wallet_top_up	د بټوې ډکول
-msg_xtill_whatsapp_cloud_credentials	د WhatsApp Cloud د ننوتو معلومات
-msg_xtill_whatsapp_cloud_disconnect	د WhatsApp Cloud پرېکول
-msg_xtill_whatsapp_cloud_settings	د WhatsApp Cloud تنظیمات
-msg_xtill_whatsapp_cloud_test	د WhatsApp Cloud ازموینه
 msg_xtill_whatsapp_bill_send	په WhatsApp د بل لېږل
 msg_xtill_whatsapp_consent	د WhatsApp رضایت
 msg_xtill_write_off_credit	د پور بښل
@@ -2397,3 +2375,21 @@ rp_total_assets	ټولې شتمنۍ
 rp_creditors	پور ورکوونکي (موږ دوی ته پوروړي یو)
 rp_total_liabilities	ټول مکلفیتونه
 rp_net_position	خالص حالت (شتمنۍ − مکلفیتونه)
+wa_connect_help	د هټۍ خپله WhatsApp Business شمېره وصل کړئ. بیا بلونه له همدې شمېرې څخه پیرودونکو ته د PDF په بڼه ځي. دا د یو کال ژوندي کلاوډ سره راځي؛ Meta د WhatsApp پیغامونو پیسې مستقیم له هټۍ اخلي.
+wa_connect	WhatsApp وصل کړئ
+wa_check_again	بیا وګورئ
+wa_state_connected	وصل شوی: {name} · {number}
+wa_state_not_connected	تر اوسه هېڅ WhatsApp شمېره نه ده وصل شوې. په خپل براوزر کې د هټۍ شمېره د ټاکلو یا اضافه کولو لپاره WhatsApp وصل کړئ ټک کړئ.
+wa_state_review	Meta لا هم د بل پیغام کتنه کوي. تر هغه چې تصویب شي، بل یوازې هغو پیرودونکو ته رسېږي چې په تېرو 24 ساعتونو کې یې هټۍ ته لیکلي وي.
+msg_wa_sign_in	لومړی په ترتیباتو کې خپل Khaynjo حساب ته ننوځئ
+msg_wa_needs_live	WhatsApp د یو کال ژوندي کلاوډ سره راځي. دا هټۍ اوس دا نه لري.
+msg_wa_not_connected	لومړی په ترتیباتو کې WhatsApp وصل کړئ
+msg_wa_template_pending	Meta لا تر اوسه د بل پیغام نه دی تصویب کړی. وروسته بیا هڅه وکړئ.
+msg_wa_refused	WhatsApp دا بل ونه مانه. د پیرودونکي شمېره وګورئ.
+msg_wa_unavailable	WhatsApp اوس له Khaynjo کلاوډ څخه شتون نه لري
+msg_wa_bill_already	دا بل دمخه په WhatsApp ولېږل شو
+msg_wa_bill_sent	بل په WhatsApp ولېږل شو
+msg_wa_bill_unknown	WhatsApp ځواب ورنه کړ. مخکې له دې چې بل بیا ولېږئ، د پیرودونکي چټ وګورئ.
+msg_wa_link_opened	د WhatsApp نوم لیکنه ستاسو په براوزر کې پرانیستل شوه. هلته یې بشپړه کړئ، بیا بیا وګورئ ټک کړئ.
+msg_wa_disconnected	د WhatsApp اړیکه پرې شوه
+msg_wa_busy	WhatsApp بوخت دی. یوه شېبه وروسته بیا هڅه وکړئ.

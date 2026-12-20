@@ -213,15 +213,6 @@ sms_local_busy	Телефон ізделіп жатыр
 sms_local_not_allowed	SMS қосылымын өзгертуге болмайды
 sms_local_not_answering	Телефон {time} уақытынан бері жауап бермейді. SMS кезекте қалады: телефонды дүкеннің Wi-Fi желісінде, SMS Gateway ашық күйде ұстаңыз. Егер қазір оның басқа мекенжайы болса, «Телефонды ұмыту» басыңыз да, қайта қосыңыз.
 sms_local_refused	Телефон енді бұл кассаны қабылдамайды (SMS Gateway қайта орнатылды немесе бұл касса онда өшірілді). SMS кезекте қалады: «Телефонды ұмыту» басыңыз да, қайта қосыңыз.
-whatsapp_cloud_help	Өзіңіздің Meta WhatsApp Cloud API-іңізді пайдаланыңыз. whatsapp_business_messaging бар System User токенін жасаңыз (басқару тақтасының уақытша токендерінің мерзімі бітеді). Деректер тек осы Серверде қалады — қосымша кассаларда ешқашан емес. «Қабылданды» дегеніміз — Meta сұрауды қабылдады, қонақ оны алды деген сөз емес.
-whatsapp_phone_id_ph	Телефон нөмірінің ID-і
-whatsapp_token_ph	Қатынау токені (сақтап қалу үшін бос қалдырыңыз)
-whatsapp_template_ph	Шот үлгісінің атауы (міндетті емес)
-whatsapp_template_lang_ph	Үлгі тілі (мысалы, en)
-whatsapp_enable	Қосу
-whatsapp_disable	Өшіру
-whatsapp_save	WhatsApp сақтау
-whatsapp_test	Қосылымды тексеру
 whatsapp_disconnect	Ажырату
 whatsapp_send_bill	WhatsApp арқылы жіберу
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Өлшем бірлігінің жолы емес
 msg_not_allowed	Рұқсат етілмейді
 msg_not_allowed_for_your_role	Сіздің рөліңізге рұқсат етілмейді
 msg_not_allowed_to_change_whatsapp	WhatsApp келісімін өзгертуге рұқсат жоқ
-msg_not_allowed_to_change_whatsapp_2	WhatsApp параметрлерін өзгертуге рұқсат жоқ
 msg_not_allowed_to_send_whatsapp	WhatsApp арқылы шот жіберуге рұқсат жоқ
-msg_not_allowed_to_test_whatsapp	WhatsApp-ты тексеруге рұқсат жоқ
 msg_not_base64	base64 емес
 msg_nothing_called_in_stock	Қоймада "{item}" деген ештеңе жоқ
 msg_nothing_to_attach	Тіркейтін ештеңе жоқ
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} үшін CUPS кезегі жоқ — 
 msg_unknown_booking_status	Бронь күйі белгісіз
 msg_unknown_picker_row	Таңдау тізімінің белгісіз жолы
 msg_unlock_as_owner_to_change	Брендті өзгерту үшін «Иесі» ретінде құлыпты ашыңыз
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud «Сервер» құрылғысында бапталмаған
-msg_whatsapp_key_file_is_damaged	WhatsApp кілт файлы бүлінген — «Ажырату» басып, қайта қосылыңыз
-msg_whatsapp_outcome_unknown_after_upload	Жүктегеннен кейін WhatsApp нәтижесі белгісіз — қайталамас бұрын шығыс жәшікті тексеріңіз ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp нәтижесі белгісіз — қайталамас бұрын шығыс жәшікті тексеріңіз ({m})
 msg_windows_does_not_know_the	Windows "{name}" принтерін танымайды
 msg_write_webp	WebP жазу: {e}
 msg_you_cannot_change_your_own	Өз экрандарыңызды не құқықтарыңызды өзгерте алмайсыз — «Иесі» сұраңыз
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} ашылмайды: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth принтер {mac} қолжетімсіз ({err}) — алдымен оны жүйе параметрлерінде жұптаңыз
 msg_content_targets_exist_on_android	content:// нысандары тек Android-те бар
 msg_content_write_failed	content:// жазу сәтсіз
-msg_decrypt_failed_reconnect_whatsapp_credential	шифрды ашу сәтсіз — WhatsApp тіркелгі деректерін қайта қосыңыз
-msg_encrypt_failed	шифрлау сәтсіз
 msg_full_patch_missing_books	толық патчта кітаптар жоқ
 msg_held_job_could_not_be	ұсталған {job} тапсырмасы жойылмады (Windows error {code}); оқылды: {read}
 msg_last_session_mode_must_be	соңғы сеанс режимі server немесе client болуы керек
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	ас үй принтерін атауы бойы
 msg_print_worker_failed_to_start	басып шығару процесі іске қосылмады ({e})
 msg_print_worker_stopped_restart_the	басып шығару процесі тоқтады — қолданбаны қайта іске қосып, қайталап көріңіз
 msg_printing_is_not_supported_on	бұл жүйеде басып шығаруға қолдау жоқ
-msg_secret_blob_too_short	құпия блок тым қысқа
 msg_the_driver_of_did_not	"{name}" драйвері өз параметрлерін бермеді
 msg_the_driver_of_did_not_2	"{name}" драйвері ашылмады
 msg_the_driver_of_does_not	"{name}" драйвері қай қағазға бапталғанын айтпайды
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Даяшыны шақыру
 msg_xtill_waitlist	Күту тізімі
 msg_xtill_wallet_spend	Әмияннан төлеу
 msg_xtill_wallet_top_up	Әмиянды толтыру
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud тіркелгі деректері
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud ажырату
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud баптаулары
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud сынағы
 msg_xtill_whatsapp_bill_send	Шотты WhatsApp арқылы жіберу
 msg_xtill_whatsapp_consent	WhatsApp келісімі
 msg_xtill_write_off_credit	Несиені есептен шығару
@@ -2397,3 +2375,21 @@ rp_total_assets	Барлық активтер
 rp_creditors	Кредиторлар (біз қарыздармыз)
 rp_total_liabilities	Барлық міндеттемелер
 rp_net_position	Таза позиция (активтер − міндеттемелер)
+wa_connect_help	Дүкеннің өз WhatsApp Business нөмірін қосыңыз. Содан кейін шоттар тұтынушыларға сол нөмірден PDF ретінде барады. Бір жылдық тікелей бұлтпен бірге келеді; WhatsApp хабарлары үшін Meta дүкенге тікелей шот жібереді.
+wa_connect	WhatsApp қосу
+wa_check_again	Қайта тексеру
+wa_state_connected	Қосылған: {name} · {number}
+wa_state_not_connected	Әзірге WhatsApp нөмірі қосылмаған. Браузерде дүкен нөмірін таңдау не қосу үшін «WhatsApp қосу» түймесін басыңыз.
+wa_state_review	Meta шот хабарын әлі қарап жатыр. Ол мақұлданғанша шот соңғы 24 сағатта дүкенге жазған тұтынушыларға ғана жетеді.
+msg_wa_sign_in	Алдымен Параметрлер ішінде Khaynjo тіркелгіңізге кіріңіз
+msg_wa_needs_live	WhatsApp бір жылдық тікелей бұлтпен бірге келеді. Бұл дүкенде қазір ол жоқ.
+msg_wa_not_connected	Алдымен Параметрлер ішінде WhatsApp қосыңыз
+msg_wa_template_pending	Meta шот хабарын әлі мақұлдаған жоқ. Кейінірек қайталап көріңіз.
+msg_wa_refused	WhatsApp бұл шотты қабылдамады. Тұтынушының нөмірін тексеріңіз.
+msg_wa_unavailable	Қазір Khaynjo бұлтынан WhatsApp қолжетімсіз
+msg_wa_bill_already	Бұл шот WhatsApp арқылы бұрын жіберілген
+msg_wa_bill_sent	Шот WhatsApp арқылы жіберілді
+msg_wa_bill_unknown	WhatsApp жауап бермеді. Шотты қайта жібермес бұрын тұтынушының чатын тексеріңіз.
+msg_wa_link_opened	WhatsApp тіркелуі браузеріңізде ашылды. Сонда аяқтап, содан кейін «Қайта тексеру» түймесін басыңыз.
+msg_wa_disconnected	WhatsApp ажыратылды
+msg_wa_busy	WhatsApp бос емес. Біраздан соң қайталап көріңіз.

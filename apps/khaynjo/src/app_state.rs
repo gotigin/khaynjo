@@ -252,8 +252,13 @@ struct AppState {
     snack_timer: Timer,
     /// Auto-dismiss seconds for snacks (per signed-in user; default 10).
     snack_secs: f64,
-    /// Settings → WhatsApp: enable draft (saved with Save WhatsApp).
-    wa_cloud_enabled: bool,
+    /// Settings → WhatsApp: why the last look at the cloud could not show
+    /// the shop's number (signed out, no live cloud year, no service). None
+    /// when it could.
+    wa_note: Option<wa_connect::Fail>,
+    /// The WhatsApp look under way was started by opening the panel, not by
+    /// a tap: its answer only repaints the panel.
+    wa_quiet_check: bool,
     /// Keeps the floor and kitchen live: every few seconds the tables'
     /// visit states (and minutes) refresh; a tablet pulls from the Server.
     live_timer: Timer,

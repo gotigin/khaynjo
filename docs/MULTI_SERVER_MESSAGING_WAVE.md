@@ -56,7 +56,7 @@ wave's detail (findings, fix shapes, test verdicts).
 | 1 | Several shops per install, all four apps; printers per shop | **Done**, seen working on a desktop screen in all four. The same check is still required on every supported platform: Windows, Linux, and Android on the machines we have; macOS and iOS when a Mac is here. Apple stays in the product and in the code |
 | 2 | Cloud per shop (Khaynjo's cloud first) | Server rules written, the review's defects 11–17 fixed with tests first, and the per-shop contract asked over HTTP on an isolated stack (88 checks); Khaynjo's own sync round passes against it (unpaid → mock purchase → push → pull, stock kept). The three sibling clouds are untouched |
 | 3b | Local SMS, all four apps | **Built**, seen working against the real SMS Gateway service with no SIM; the defects found afterwards (items 1–3) are fixed and seen again on screen (26 messages). Not yet with a real SIM |
-| 3a | WhatsApp through Wadhu Connect | **Not started** on the Kumkaj side. A real send is blocked until Wadhu ships per-client connections |
+| 3a | WhatsApp through Wadhu Connect | **Built** in Khaynjo (2026-12-20): sign-up, state, bill send and delivery, checked against a dev Connect and its fake Meta. The other three apps are not started. Owner steps: `docs/WHATSAPP_CONNECT.md` |
 | 3c | Cloud SMS | **Not started.** Price, provider and the rules are not decided |
 | 4 | Live billing, hosted deploys | **Owner only** |
 

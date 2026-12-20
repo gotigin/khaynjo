@@ -213,15 +213,6 @@ sms_local_busy	Hinahanap na ang telepono
 sms_local_not_allowed	Hindi puwedeng baguhin ang pagpares ng SMS
 sms_local_not_answering	Hindi pa sumasagot ang telepono mula noong {time}. Nananatili ang SMS sa pila: panatilihin ang telepono sa Wi-Fi ng tindahan na bukas ang SMS Gateway. Kung iba na ang address nito, pindutin ang «Kalimutan ang telepono» at ipares itong muli.
 sms_local_refused	Hindi na tinatanggap ng telepono ang kahang ito (na-reinstall ang SMS Gateway, o tinanggal doon ang kahang ito). Nananatili ang SMS sa pila: pindutin ang «Kalimutan ang telepono» at ipares itong muli.
-whatsapp_cloud_help	Gamitin ang sarili mong Meta WhatsApp Cloud API. Gumawa ng System User token na may whatsapp_business_messaging (nag-e-expire ang mga pansamantalang token ng dashboard). Nananatili lamang ang mga detalye sa Server na ito — hindi kailanman sa mga dagdag na kaha. Ang “Tinanggap” ay nangangahulugang kinuha ng Meta ang kahilingan, hindi na natanggap ito ng bisita.
-whatsapp_phone_id_ph	ID ng numero ng telepono
-whatsapp_token_ph	Access token (iwanang blangko para panatilihin)
-whatsapp_template_ph	Pangalan ng template ng resibo (opsyonal)
-whatsapp_template_lang_ph	Wika ng template (hal. en)
-whatsapp_enable	Paganahin
-whatsapp_disable	Patay
-whatsapp_save	I-save ang WhatsApp
-whatsapp_test	Subukin ang koneksyon
 whatsapp_disconnect	Idiskonekta
 whatsapp_send_bill	Ipadala sa WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Hindi ito row ng unit
 msg_not_allowed	Hindi pinapayagan
 msg_not_allowed_for_your_role	Hindi pinapayagan para sa iyong tungkulin
 msg_not_allowed_to_change_whatsapp	Hindi ka pinapayagang baguhin ang pahintulot sa WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Hindi ka pinapayagang baguhin ang mga setting ng WhatsApp
 msg_not_allowed_to_send_whatsapp	Hindi ka pinapayagang magpadala ng bill sa WhatsApp
-msg_not_allowed_to_test_whatsapp	Hindi ka pinapayagang subukan ang WhatsApp
 msg_not_base64	Hindi base64
 msg_nothing_called_in_stock	Walang "{item}" sa stock
 msg_nothing_to_attach	Walang maikakabit
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	Walang CUPS queue ang USB {vid}:{pid} — idagdag ang 
 msg_unknown_booking_status	Hindi kilalang status ng booking
 msg_unknown_picker_row	Hindi kilalang row ng picker
 msg_unlock_as_owner_to_change	Mag-unlock bilang May-ari para baguhin ang tatak
-msg_whatsapp_cloud_is_not_configured	Hindi naka-configure ang WhatsApp Cloud sa server
-msg_whatsapp_key_file_is_damaged	Sira ang key file ng WhatsApp — pindutin ang «Idiskonekta» at kumonekta ulit
-msg_whatsapp_outcome_unknown_after_upload	Hindi alam ang resulta sa WhatsApp matapos ang upload — tingnan ang outbox bago subukang muli ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Hindi alam ang resulta sa WhatsApp — tingnan ang outbox bago subukang muli ({m})
 msg_windows_does_not_know_the	Hindi kilala ng Windows ang printer na "{name}"
 msg_write_webp	Pagsulat ng WebP: {e}
 msg_you_cannot_change_your_own	Hindi mo mababago ang sarili mong mga screen o karapatan — magtanong sa May-ari
@@ -1637,8 +1622,6 @@ msg_cannot_open	hindi mabuksan ang {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	hindi maabot ang Bluetooth printer {mac} ({err}) — i-pair muna ito sa system settings
 msg_content_targets_exist_on_android	sa Android lang mayroong content:// na target
 msg_content_write_failed	pumalya ang pagsulat sa content://
-msg_decrypt_failed_reconnect_whatsapp_credential	pumalya ang decrypt — ikonekta ulit ang mga credential ng WhatsApp
-msg_encrypt_failed	pumalya ang encrypt
 msg_full_patch_missing_books	walang ledger ang buong patch
 msg_held_job_could_not_be	hindi mabura ang naka-hold na job {job} (Windows error {code}); nabasa: {read}
 msg_last_session_mode_must_be	dapat server o client ang mode ng huling session
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	piliin ang kitchen printer ayon sa pangalan, o g
 msg_print_worker_failed_to_start	hindi nagsimula ang print worker ({e})
 msg_print_worker_stopped_restart_the	huminto ang print worker — i-restart ang app, saka subukang muli
 msg_printing_is_not_supported_on	hindi suportado ang pag-print sa system na ito
-msg_secret_blob_too_short	masyadong maikli ang secret blob
 msg_the_driver_of_did_not	hindi ibinigay ng driver ng "{name}" ang mga setting nito
 msg_the_driver_of_did_not_2	hindi bumukas ang driver ng "{name}"
 msg_the_driver_of_does_not	hindi sinasabi ng driver ng "{name}" kung anong papel ang nakatakda
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Tawag sa waiter
 msg_xtill_waitlist	Listahan ng naghihintay
 msg_xtill_wallet_spend	Paggastos mula sa wallet
 msg_xtill_wallet_top_up	Pag-top up ng wallet
-msg_xtill_whatsapp_cloud_credentials	Mga kredensyal ng WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Pagdiskonekta ng WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Mga setting ng WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Pagsubok ng WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Pagpapadala ng bill sa WhatsApp
 msg_xtill_whatsapp_consent	Pahintulot sa WhatsApp
 msg_xtill_write_off_credit	I-write off ang credit
@@ -2397,3 +2375,21 @@ rp_total_assets	Kabuuang ari-arian
 rp_creditors	Mga pinagkakautangan (may utang tayo sa kanila)
 rp_total_liabilities	Kabuuang pananagutan
 rp_net_position	Netong posisyon (ari-arian − pananagutan)
+wa_connect_help	Ikonekta ang sariling numero ng WhatsApp Business ng tindahan. Ipapadala na ang mga bill sa mga kostumer bilang PDF mula sa numerong iyon. Kasama ito sa isang taon ng live na cloud; direktang sinisingil ng Meta sa tindahan ang mga mensahe sa WhatsApp.
+wa_connect	Ikonekta ang WhatsApp
+wa_check_again	Suriin muli
+wa_state_connected	Nakakonekta: {name} · {number}
+wa_state_not_connected	Wala pang nakakonektang numero ng WhatsApp. I-tap ang Ikonekta ang WhatsApp para pumili o magdagdag ng numero ng tindahan sa iyong browser.
+wa_state_review	Sinusuri pa ng Meta ang mensahe ng bill. Hangga't hindi ito naaaprubahan, makakarating lang ang bill sa mga kostumer na nag-message sa tindahan sa nakalipas na 24 na oras.
+msg_wa_sign_in	Mag-sign in muna sa iyong Khaynjo account sa Mga setting
+msg_wa_needs_live	Kasama ang WhatsApp sa isang taon ng live na cloud. Wala nito ang tindahang ito ngayon.
+msg_wa_not_connected	Ikonekta muna ang WhatsApp sa Mga setting
+msg_wa_template_pending	Hindi pa inaaprubahan ng Meta ang mensahe ng bill. Subukang muli mamaya.
+msg_wa_refused	Hindi tinanggap ng WhatsApp ang bill na ito. Suriin ang numero ng kostumer.
+msg_wa_unavailable	Hindi magamit ang WhatsApp mula sa cloud ng Khaynjo sa ngayon
+msg_wa_bill_already	Naipadala na sa WhatsApp ang bill na ito
+msg_wa_bill_sent	Naipadala ang bill sa WhatsApp
+msg_wa_bill_unknown	Hindi sumagot ang WhatsApp. Tingnan ang chat ng kostumer bago ipadala muli ang bill.
+msg_wa_link_opened	Nabuksan sa iyong browser ang pag-sign up sa WhatsApp. Tapusin doon, pagkatapos ay i-tap ang Suriin muli.
+msg_wa_disconnected	Nadiskonekta ang WhatsApp
+msg_wa_busy	Abala ang WhatsApp. Subukang muli maya-maya.

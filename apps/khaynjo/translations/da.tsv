@@ -213,15 +213,6 @@ sms_local_busy	Telefonen søges allerede
 sms_local_not_allowed	Du må ikke ændre SMS-parring
 sms_local_not_answering	Telefonen har ikke svaret siden {time}. SMS bliver i køen: hold telefonen på butikkens Wi-Fi med SMS Gateway åben. Hvis den nu har en anden adresse, så tryk «Glem telefon» og par den igen.
 sms_local_refused	Telefonen accepterer ikke længere denne kasse (SMS Gateway er geninstalleret, eller denne kasse er fjernet der). SMS bliver i køen: tryk «Glem telefon» og par den igen.
-whatsapp_cloud_help	Brug dit eget Meta WhatsApp Cloud API. Opret et System User-token med whatsapp_business_messaging (midlertidige tokens fra dashboardet udløber). Oplysningerne bliver kun på denne Server — aldrig på ekstra kasser. “Accepteret” betyder, at Meta tog imod anmodningen, ikke at gæsten modtog den.
-whatsapp_phone_id_ph	Telefonnummer-ID
-whatsapp_token_ph	Adgangstoken (lad stå tom for at beholde)
-whatsapp_template_ph	Navn på regningsskabelon (valgfri)
-whatsapp_template_lang_ph	Skabelonens sprog (f.eks. en)
-whatsapp_enable	Slå til
-whatsapp_disable	Fra
-whatsapp_save	Gem WhatsApp
-whatsapp_test	Test forbindelsen
 whatsapp_disconnect	Afbryd forbindelsen
 whatsapp_send_bill	Send via WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Ikke en enhedsrække
 msg_not_allowed	Ikke tilladt
 msg_not_allowed_for_your_role	Ikke tilladt for din rolle
 msg_not_allowed_to_change_whatsapp	Ikke tilladt at ændre WhatsApp-samtykke
-msg_not_allowed_to_change_whatsapp_2	Ikke tilladt at ændre WhatsApp-indstillinger
 msg_not_allowed_to_send_whatsapp	Ikke tilladt at sende regninger på WhatsApp
-msg_not_allowed_to_test_whatsapp	Ikke tilladt at teste WhatsApp
 msg_not_base64	Ikke base64
 msg_nothing_called_in_stock	Intet på lager hedder “{item}”
 msg_nothing_to_attach	Intet at vedhæfte
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} har ingen CUPS-kø — tilføj printer
 msg_unknown_booking_status	Ukendt reservationsstatus
 msg_unknown_picker_row	Ukendt vælgerrække
 msg_unlock_as_owner_to_change	Lås op som Ejer for at ændre brand
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud er ikke sat op på Serveren
-msg_whatsapp_key_file_is_damaged	WhatsApp-nøglefilen er beskadiget — tryk Afbryd forbindelsen, og forbind igen
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp-resultatet er ukendt efter upload — tjek udbakken før nyt forsøg ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-resultatet er ukendt — tjek udbakken før nyt forsøg ({m})
 msg_windows_does_not_know_the	Windows kender ikke printeren “{name}”
 msg_write_webp	Skriv WebP: {e}
 msg_you_cannot_change_your_own	Du kan ikke ændre dine egne skærme eller rettigheder — spørg Ejer
@@ -1637,8 +1622,6 @@ msg_cannot_open	kan ikke åbne {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	kan ikke nå Bluetooth-printer {mac} ({err}) — par den først i systemindstillingerne
 msg_content_targets_exist_on_android	content://-mål findes kun på Android
 msg_content_write_failed	skrivning til content:// mislykkedes
-msg_decrypt_failed_reconnect_whatsapp_credential	dekryptering mislykkedes — forbind WhatsApp-legitimationsoplysningerne igen
-msg_encrypt_failed	kryptering mislykkedes
 msg_full_patch_missing_books	fuld patch mangler bøger
 msg_held_job_could_not_be	tilbageholdt job {job} kunne ikke slettes (Windows error {code}); læst: {read}
 msg_last_session_mode_must_be	sidste sessionstilstand skal være server eller klient
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	vælg køkkenprinteren efter navn, eller brug en
 msg_print_worker_failed_to_start	udskriftsprocessen kunne ikke starte ({e})
 msg_print_worker_stopped_restart_the	udskriftsprocessen stoppede — genstart appen, og prøv igen
 msg_printing_is_not_supported_on	udskrivning understøttes ikke på dette system
-msg_secret_blob_too_short	hemmelig blob er for kort
 msg_the_driver_of_did_not	driveren til “{name}” gav ikke sine indstillinger
 msg_the_driver_of_did_not_2	driveren til “{name}” åbnede ikke
 msg_the_driver_of_does_not	driveren til “{name}” oplyser ikke, hvilket papir den er sat til
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Tjenerkald
 msg_xtill_waitlist	Venteliste
 msg_xtill_wallet_spend	Betaling fra pung
 msg_xtill_wallet_top_up	Optankning af pung
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud-loginoplysninger
-msg_xtill_whatsapp_cloud_disconnect	Afbryd WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud-indstillinger
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud-test
 msg_xtill_whatsapp_bill_send	Send regning via WhatsApp
 msg_xtill_whatsapp_consent	WhatsApp-samtykke
 msg_xtill_write_off_credit	Afskriv kredit
@@ -2397,3 +2375,21 @@ rp_total_assets	Aktiver i alt
 rp_creditors	Kreditorer (vi skylder dem)
 rp_total_liabilities	Passiver i alt
 rp_net_position	Nettoposition (aktiver − passiver)
+wa_connect_help	Forbind butikkens eget WhatsApp Business-nummer. Regninger sendes så til kunderne som PDF fra det nummer. Følger med et år med Live-sky; Meta fakturerer WhatsApp-beskeder direkte til butikken.
+wa_connect	Forbind WhatsApp
+wa_check_again	Tjek igen
+wa_state_connected	Forbundet: {name} · {number}
+wa_state_not_connected	Intet WhatsApp-nummer er forbundet endnu. Tryk på Forbind WhatsApp for at vælge eller tilføje butikkens nummer i din browser.
+wa_state_review	Meta gennemgår stadig regningsbeskeden. Indtil den er godkendt, når en regning kun kunder, der har skrevet til butikken inden for de sidste 24 timer.
+msg_wa_sign_in	Log først ind på din Khaynjo-konto under Indstillinger
+msg_wa_needs_live	WhatsApp følger med et år med Live-sky. Denne butik har ingen lige nu.
+msg_wa_not_connected	Forbind først WhatsApp under Indstillinger
+msg_wa_template_pending	Meta har ikke godkendt regningsbeskeden endnu. Prøv igen senere.
+msg_wa_refused	WhatsApp tog ikke imod denne regning. Tjek kundens nummer.
+msg_wa_unavailable	WhatsApp er ikke tilgængelig fra Khaynjo Cloud lige nu
+msg_wa_bill_already	Denne regning er allerede sendt på WhatsApp
+msg_wa_bill_sent	Regning sendt på WhatsApp
+msg_wa_bill_unknown	WhatsApp svarede ikke. Tjek chatten med kunden, før du sender regningen igen.
+msg_wa_link_opened	Tilmelding til WhatsApp er åbnet i din browser. Gør den færdig der, og tryk så på Tjek igen.
+msg_wa_disconnected	Forbindelsen til WhatsApp er afbrudt
+msg_wa_busy	WhatsApp har travlt. Prøv igen om et øjeblik.

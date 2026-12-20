@@ -213,15 +213,6 @@ sms_local_busy	Telefonoa dagoeneko bilatzen ari da
 sms_local_not_allowed	Ezin da SMS parekatzea aldatu
 sms_local_not_answering	Telefonoak ez du erantzun {time} ezkero. SMSa ilaran geratzen da: eduki telefonoa dendako Wi-Fi sarean, SMS Gateway irekita. Orain beste helbide bat badu, sakatu «Ahaztu telefonoa» eta parekatu berriro.
 sms_local_refused	Telefonoak ez du kutxa hau onartzen jada (SMS Gateway berriro instalatu da, edo kutxa hau han kendu da). SMSa ilaran geratzen da: sakatu «Ahaztu telefonoa» eta parekatu berriro.
-whatsapp_cloud_help	Erabili zure Meta WhatsApp Cloud API propioa. Sortu System User token bat whatsapp_business_messaging-ekin (aginte-paneleko behin-behineko tokenak iraungi egiten dira). Datuak Zerbitzari honetan bakarrik geratzen dira — inoiz ez kutxa gehigarrietan. “Onartuta” esan nahi du Metak eskaera hartu duela, ez gonbidatuak jaso duela.
-whatsapp_phone_id_ph	Telefono-zenbakiaren IDa
-whatsapp_token_ph	Sarbide-tokena (utzi hutsik mantentzeko)
-whatsapp_template_ph	Kontu-txantiloiaren izena (aukerakoa)
-whatsapp_template_lang_ph	Txantiloiaren hizkuntza (adib. en)
-whatsapp_enable	Gaitu
-whatsapp_disable	Desaktibatuta
-whatsapp_save	Gorde WhatsApp
-whatsapp_test	Probatu konexioa
 whatsapp_disconnect	Deskonektatu
 whatsapp_send_bill	Bidali WhatsApp bidez
 whatsapp_consent	WhatsApp Ados
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Ez da unitate-lerro bat
 msg_not_allowed	Ez dago baimenduta
 msg_not_allowed_for_your_role	Ez dago baimenduta zure rolerako
 msg_not_allowed_to_change_whatsapp	Ez duzu WhatsApp baimena aldatzeko eskubiderik
-msg_not_allowed_to_change_whatsapp_2	Ez duzu WhatsApp ezarpenak aldatzeko eskubiderik
 msg_not_allowed_to_send_whatsapp	Ez duzu kontuak WhatsApp bidez bidaltzeko eskubiderik
-msg_not_allowed_to_test_whatsapp	Ez duzu WhatsApp probatzeko eskubiderik
 msg_not_base64	Ez da base64
 msg_nothing_called_in_stock	Ez dago “{item}” izeneko ezer stockean
 msg_nothing_to_attach	Ez dago ezer eransteko
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} gailuak ez du CUPS ilararik — gehitu
 msg_unknown_booking_status	Erreserba-egoera ezezaguna
 msg_unknown_picker_row	Hautatzaile-lerro ezezaguna
 msg_unlock_as_owner_to_change	Desblokeatu Jabe gisa marka aldatzeko
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud ez dago konfiguratuta Zerbitzarian
-msg_whatsapp_key_file_is_damaged	WhatsApp gako-fitxategia hondatuta dago — sakatu «Deskonektatu» eta konektatu berriro
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp emaitza ezezaguna igo ondoren — begiratu irteerako ontzia berriro saiatu aurretik ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp emaitza ezezaguna — begiratu irteerako ontzia berriro saiatu aurretik ({m})
 msg_windows_does_not_know_the	Windows-ek ez du “{name}” inprimagailua ezagutzen
 msg_write_webp	WebP idaztea: {e}
 msg_you_cannot_change_your_own	Ezin dituzu zure pantailak edo eskubideak aldatu — galdetu Jabeari
@@ -1637,8 +1622,6 @@ msg_cannot_open	ezin da {port} ireki: {e}
 msg_cannot_reach_bluetooth_printer_pair	ezin da {mac} Bluetooth inprimagailura iritsi ({err}) — parekatu lehenik sistemaren ezarpenetan
 msg_content_targets_exist_on_android	content:// helmugak Android-en bakarrik daude
 msg_content_write_failed	content:// idazketak huts egin du
-msg_decrypt_failed_reconnect_whatsapp_credential	deszifratzeak huts egin du — konektatu berriro WhatsApp kredentzialak
-msg_encrypt_failed	zifratzeak huts egin du
 msg_full_patch_missing_books	adabaki osoan liburuak falta dira
 msg_held_job_could_not_be	ezin izan da {job} lan atxikia ezabatu (Windows error {code}); irakurrita: {read}
 msg_last_session_mode_must_be	azken saioaren moduak server edo client izan behar du
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	aukeratu sukaldeko inprimagailua izenez, edo era
 msg_print_worker_failed_to_start	inprimatze-langileak ez du abiarazi ({e})
 msg_print_worker_stopped_restart_the	inprimatze-langilea gelditu da — berrabiarazi aplikazioa eta saiatu berriro
 msg_printing_is_not_supported_on	sistema honetan ez da inprimatzea onartzen
-msg_secret_blob_too_short	blob sekretua laburregia da
 msg_the_driver_of_did_not	“{name}” inprimagailuaren driverrak ez ditu bere ezarpenak eman
 msg_the_driver_of_did_not_2	“{name}” inprimagailuaren driverra ez da ireki
 msg_the_driver_of_does_not	“{name}” inprimagailuaren driverrak ez du esaten zein paper dagoen ezarrita
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Zerbitzari-deia
 msg_xtill_waitlist	Itxaron-zerrenda
 msg_xtill_wallet_spend	Diru-zorroko gastua
 msg_xtill_wallet_top_up	Diru-zorroaren karga
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud kredentzialak
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud deskonektatzea
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud ezarpenak
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud proba
 msg_xtill_whatsapp_bill_send	Kontua WhatsApp bidez bidaltzea
 msg_xtill_whatsapp_consent	WhatsApp baimena
 msg_xtill_write_off_credit	Kitatu kreditua
@@ -2397,3 +2375,21 @@ rp_total_assets	Aktiboak guztira
 rp_creditors	Hartzekodunak (zor diegu)
 rp_total_liabilities	Pasiboak guztira
 rp_net_position	Posizio garbia (aktiboak − pasiboak)
+wa_connect_help	Konektatu dendaren beraren WhatsApp Business zenbakia. Orduan kontuak bezeroei PDF gisa iritsiko zaizkie zenbaki horretatik. Zuzeneko hodeiaren urte batekin dator; Metak WhatsApp mezuak zuzenean kobratzen dizkio dendari.
+wa_connect	Konektatu WhatsApp
+wa_check_again	Egiaztatu berriro
+wa_state_connected	Konektatuta: {name} · {number}
+wa_state_not_connected	Oraindik ez dago WhatsApp zenbakirik konektatuta. Sakatu «Konektatu WhatsApp» dendaren zenbakia zure arakatzailean aukeratzeko edo gehitzeko.
+wa_state_review	Meta kontuaren mezua berrikusten ari da oraindik. Onartu arte, kontua azken 24 orduetan dendari idatzi dioten bezeroei bakarrik iristen zaie.
+msg_wa_sign_in	Lehenik, hasi saioa zure Khaynjo kontuan Ezarpenak atalean
+msg_wa_needs_live	WhatsApp zuzeneko hodeiaren urte batekin dator. Denda honek ez du orain.
+msg_wa_not_connected	Lehenik, konektatu WhatsApp Ezarpenak atalean
+msg_wa_template_pending	Metak ez du kontuaren mezua onartu oraindik. Saiatu berriro geroago.
+msg_wa_refused	WhatsApp-ek ez du kontu hau onartu. Egiaztatu bezeroaren zenbakia.
+msg_wa_unavailable	WhatsApp ez dago erabilgarri Khaynjo hodeitik une honetan
+msg_wa_bill_already	Kontu hau WhatsApp bidez bidali da dagoeneko
+msg_wa_bill_sent	Kontua WhatsApp bidez bidali da
+msg_wa_bill_unknown	WhatsApp-ek ez du erantzun. Egiaztatu bezeroaren txata kontua berriro bidali aurretik.
+msg_wa_link_opened	WhatsApp-en izen-ematea zure arakatzailean ireki da. Amaitu han, eta sakatu «Egiaztatu berriro».
+msg_wa_disconnected	WhatsApp deskonektatuta
+msg_wa_busy	WhatsApp lanpetuta dago. Saiatu berriro une batean.

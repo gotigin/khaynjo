@@ -213,15 +213,6 @@ sms_local_busy	Telefoni juba otsitakse
 sms_local_not_allowed	SMS-i sidumist ei tohi muuta
 sms_local_not_answering	Telefon pole alates {time} vastanud. SMS jääb järjekorda: hoidke telefon poe Wi-Fi võrgus, SMS Gateway avatud. Kui sellel on nüüd teine aadress, vajutage «Unusta telefon» ja siduge see uuesti.
 sms_local_refused	Telefon ei aktsepteeri enam seda kassat (SMS Gateway installiti uuesti või see kassa eemaldati seal). SMS jääb järjekorda: vajutage «Unusta telefon» ja siduge see uuesti.
-whatsapp_cloud_help	Kasutage oma Meta WhatsApp Cloud API-t. Looge System Useri tõend õigusega whatsapp_business_messaging (juhtpaneeli ajutised tõendid aeguvad). Andmed jäävad ainult sellesse serverisse — mitte kunagi lisakassadesse. „Vastu võetud“ tähendab, et Meta võttis taotluse vastu, mitte et külaline selle kätte sai.
-whatsapp_phone_id_ph	Telefoninumbri ID
-whatsapp_token_ph	Juurdepääsutõend (säilitamiseks jätke tühjaks)
-whatsapp_template_ph	Arvemalli nimi (valikuline)
-whatsapp_template_lang_ph	Malli keel (nt en)
-whatsapp_enable	Luba
-whatsapp_disable	Väljas
-whatsapp_save	Salvesta WhatsApp
-whatsapp_test	Testi ühendust
 whatsapp_disconnect	Katkesta ühendus
 whatsapp_send_bill	Saada WhatsAppiga
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	See pole ühiku rida
 msg_not_allowed	Pole lubatud
 msg_not_allowed_for_your_role	Teie rollile pole lubatud
 msg_not_allowed_to_change_whatsapp	Teil pole lubatud muuta WhatsAppi nõusolekut
-msg_not_allowed_to_change_whatsapp_2	Teil pole lubatud muuta WhatsAppi seadeid
 msg_not_allowed_to_send_whatsapp	Teil pole lubatud saata arveid WhatsAppiga
-msg_not_allowed_to_test_whatsapp	Teil pole lubatud WhatsAppi testida
 msg_not_base64	Pole base64
 msg_nothing_called_in_stock	Laos pole midagi nimega „{item}“
 msg_nothing_to_attach	Pole midagi manustada
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} jaoks pole CUPS-järjekorda — lisage
 msg_unknown_booking_status	Tundmatu broneeringu olek
 msg_unknown_picker_row	Tundmatu valija rida
 msg_unlock_as_owner_to_change	Kaubamärgi muutmiseks avage omanikuna
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud pole serveris seadistatud
-msg_whatsapp_key_file_is_damaged	WhatsAppi võtmefail on rikutud — «Katkesta ühendus» ja ühendage uuesti
-msg_whatsapp_outcome_unknown_after_upload	WhatsAppi tulemus pärast üleslaadimist teadmata — kontrollige väljundkasti enne uuesti proovimist ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsAppi tulemus teadmata — kontrollige väljundkasti enne uuesti proovimist ({m})
 msg_windows_does_not_know_the	Windows ei tunne printerit „{name}“
 msg_write_webp	WebP kirjutamine: {e}
 msg_you_cannot_change_your_own	Te ei saa muuta oma ekraane ega õigusi — küsige omanikult
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} ei saa avada: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth-printerini {mac} ei jõuta ({err}) — siduge see esmalt süsteemiseadetes
 msg_content_targets_exist_on_android	content:// sihtkohad on olemas ainult Androidis
 msg_content_write_failed	content:// kirjutamine ebaõnnestus
-msg_decrypt_failed_reconnect_whatsapp_credential	dekrüpteerimine ebaõnnestus — ühendage WhatsAppi mandaadid uuesti
-msg_encrypt_failed	krüpteerimine ebaõnnestus
 msg_full_patch_missing_books	täielikust paigast puuduvad raamatud
 msg_held_job_could_not_be	peatatud tööd {job} ei saanud kustutada (Windows error {code}); loetud: {read}
 msg_last_session_mode_must_be	viimase seansi režiim peab olema server või klient
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	valige köögiprinter nime järgi või kasutage 
 msg_print_worker_failed_to_start	printimisprotsess ei käivitunud ({e})
 msg_print_worker_stopped_restart_the	printimisprotsess peatus — taaskäivitage rakendus ja proovige uuesti
 msg_printing_is_not_supported_on	printimist see süsteem ei toeta
-msg_secret_blob_too_short	salaandmete plokk on liiga lühike
 msg_the_driver_of_did_not	printeri „{name}“ draiver ei andnud oma seadeid
 msg_the_driver_of_did_not_2	printeri „{name}“ draiver ei avanenud
 msg_the_driver_of_does_not	printeri „{name}“ draiver ei ütle, millisele paberile see on seatud
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Kelneri kutse
 msg_xtill_waitlist	Ootenimekiri
 msg_xtill_wallet_spend	Rahakotist maksmine
 msg_xtill_wallet_top_up	Rahakoti täitmine
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud sisselogimisandmed
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud lahtiühendamine
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud seaded
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloudi test
 msg_xtill_whatsapp_bill_send	Arve saatmine WhatsAppis
 msg_xtill_whatsapp_consent	WhatsAppi nõusolek
 msg_xtill_write_off_credit	Kanna krediit maha
@@ -2397,3 +2375,21 @@ rp_total_assets	Varad kokku
 rp_creditors	Kreeditorid (võlgneme neile)
 rp_total_liabilities	Kohustused kokku
 rp_net_position	Netopositsioon (varad − kohustused)
+wa_connect_help	Ühenda poe enda WhatsApp Business number. Arved lähevad siis klientidele PDF-ina sellelt numbrilt. Sisaldub reaalajas pilve aastas; Meta esitab WhatsAppi sõnumite eest arve otse poele.
+wa_connect	Ühenda WhatsApp
+wa_check_again	Kontrolli uuesti
+wa_state_connected	Ühendatud: {name} · {number}
+wa_state_not_connected	Ühtegi WhatsAppi numbrit pole veel ühendatud. Puuduta „Ühenda WhatsApp“, et brauseris poe number valida või lisada.
+wa_state_review	Meta vaatab arvesõnumit veel üle. Kuni see pole heaks kiidetud, jõuab arve ainult klientideni, kes on poele viimase 24 tunni jooksul kirjutanud.
+msg_wa_sign_in	Logi kõigepealt jaotises Seaded oma Khaynjo kontole sisse
+msg_wa_needs_live	WhatsApp sisaldub reaalajas pilve aastas. Sellel poel seda praegu pole.
+msg_wa_not_connected	Ühenda kõigepealt jaotises Seaded WhatsApp
+msg_wa_template_pending	Meta pole arvesõnumit veel heaks kiitnud. Proovi hiljem uuesti.
+msg_wa_refused	WhatsApp ei võtnud seda arvet vastu. Kontrolli kliendi numbrit.
+msg_wa_unavailable	WhatsApp pole praegu Khaynjo pilve kaudu saadaval
+msg_wa_bill_already	See arve on juba WhatsAppiga saadetud
+msg_wa_bill_sent	Arve saadetud WhatsAppiga
+msg_wa_bill_unknown	WhatsApp ei vastanud. Enne arve uuesti saatmist kontrolli kliendi vestlust.
+msg_wa_link_opened	WhatsAppi registreerimine avati sinu brauseris. Lõpeta seal, siis puuduta „Kontrolli uuesti“.
+msg_wa_disconnected	WhatsAppi ühendus katkestatud
+msg_wa_busy	WhatsApp on hõivatud. Proovi hetke pärast uuesti.

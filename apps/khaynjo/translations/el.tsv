@@ -213,15 +213,6 @@ sms_local_busy	Το τηλέφωνο αναζητείται ήδη
 sms_local_not_allowed	Δεν επιτρέπεται αλλαγή της σύζευξης SMS
 sms_local_not_answering	Το τηλέφωνο δεν έχει απαντήσει από τις {time}. Το SMS μένει στην ουρά: κρατήστε το τηλέφωνο στο Wi-Fi του καταστήματος με ανοιχτό το SMS Gateway. Αν έχει πλέον άλλη διεύθυνση, πατήστε «Λήθη τηλεφώνου» και κάντε ξανά σύζευξη.
 sms_local_refused	Το τηλέφωνο δεν δέχεται πλέον αυτό το ταμείο (το SMS Gateway εγκαταστάθηκε ξανά ή αυτό το ταμείο αφαιρέθηκε από εκεί). Το SMS μένει στην ουρά: πατήστε «Λήθη τηλεφώνου» και κάντε ξανά σύζευξη.
-whatsapp_cloud_help	Χρησιμοποιήστε το δικό σας Meta WhatsApp Cloud API. Δημιουργήστε ένα διακριτικό System User με whatsapp_business_messaging (τα προσωρινά διακριτικά του πίνακα ελέγχου λήγουν). Τα στοιχεία μένουν μόνο σε αυτόν τον Server — ποτέ στα επιπλέον ταμεία. «Έγινε αποδεκτό» σημαίνει ότι η Meta παρέλαβε το αίτημα, όχι ότι ο επισκέπτης το έλαβε.
-whatsapp_phone_id_ph	ID αριθμού τηλεφώνου
-whatsapp_token_ph	Διακριτικό πρόσβασης (αφήστε το κενό για να διατηρηθεί)
-whatsapp_template_ph	Όνομα προτύπου λογαριασμού (προαιρετικό)
-whatsapp_template_lang_ph	Γλώσσα προτύπου (π.χ. en)
-whatsapp_enable	Ενεργοποίηση
-whatsapp_disable	Ανενεργό
-whatsapp_save	Αποθήκευση WhatsApp
-whatsapp_test	Δοκιμή σύνδεσης
 whatsapp_disconnect	Αποσύνδεση
 whatsapp_send_bill	Αποστολή μέσω WhatsApp
 whatsapp_consent	Συμφωνία WhatsApp
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Δεν είναι γραμμή μονάδας
 msg_not_allowed	Δεν επιτρέπεται
 msg_not_allowed_for_your_role	Δεν επιτρέπεται για τον ρόλο σας
 msg_not_allowed_to_change_whatsapp	Δεν επιτρέπεται η αλλαγή της συναίνεσης WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Δεν επιτρέπεται η αλλαγή των ρυθμίσεων WhatsApp
 msg_not_allowed_to_send_whatsapp	Δεν επιτρέπεται η αποστολή λογαριασμών μέσω WhatsApp
-msg_not_allowed_to_test_whatsapp	Δεν επιτρέπεται η δοκιμή του WhatsApp
 msg_not_base64	Δεν είναι base64
 msg_nothing_called_in_stock	Δεν υπάρχει «{item}» στο απόθεμα
 msg_nothing_to_attach	Τίποτα για επισύναψη
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	Ο USB {vid}:{pid} δεν έχει ουρά CUPS — �
 msg_unknown_booking_status	Άγνωστη κατάσταση κράτησης
 msg_unknown_picker_row	Άγνωστη γραμμή επιλογής
 msg_unlock_as_owner_to_change	Ξεκλειδώστε ως Ιδιοκτήτης για να αλλάξετε την επωνυμία
-msg_whatsapp_cloud_is_not_configured	Το WhatsApp Cloud δεν έχει ρυθμιστεί στον Server
-msg_whatsapp_key_file_is_damaged	Το αρχείο κλειδιού WhatsApp είναι κατεστραμμένο — «Αποσύνδεση» και επανασύνδεση
-msg_whatsapp_outcome_unknown_after_upload	Άγνωστο αποτέλεσμα WhatsApp μετά τη μεταφόρτωση — ελέγξτε τα εξερχόμενα πριν από νέα προσπάθεια ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Άγνωστο αποτέλεσμα WhatsApp — ελέγξτε τα εξερχόμενα πριν από νέα προσπάθεια ({m})
 msg_windows_does_not_know_the	Τα Windows δεν γνωρίζουν τον εκτυπωτή «{name}»
 msg_write_webp	Εγγραφή WebP: {e}
 msg_you_cannot_change_your_own	Δεν μπορείτε να αλλάξετε τις δικές σας οθόνες ή δικαιώματα — ρωτήστε τον Ιδιοκτήτη
@@ -1637,8 +1622,6 @@ msg_cannot_open	δεν ανοίγει η {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	ο εκτυπωτής Bluetooth {mac} δεν είναι προσβάσιμος ({err}) — κάντε πρώτα σύζευξη στις ρυθμίσεις συστήματος
 msg_content_targets_exist_on_android	οι προορισμοί content:// υπάρχουν μόνο σε Android
 msg_content_write_failed	η εγγραφή content:// απέτυχε
-msg_decrypt_failed_reconnect_whatsapp_credential	η αποκρυπτογράφηση απέτυχε — συνδέστε ξανά τα διαπιστευτήρια WhatsApp
-msg_encrypt_failed	η κρυπτογράφηση απέτυχε
 msg_full_patch_missing_books	στην πλήρη ενημέρωση λείπουν τα βιβλία
 msg_held_job_could_not_be	η εργασία σε αναμονή {job} δεν διαγράφηκε (Windows error {code}), ανάγνωση: {read}
 msg_last_session_mode_must_be	η λειτουργία τελευταίας συνεδρίας πρέπει να είναι server ή client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	επιλέξτε τον εκτυπωτή κου�
 msg_print_worker_failed_to_start	η διεργασία εκτύπωσης δεν ξεκίνησε ({e})
 msg_print_worker_stopped_restart_the	η διεργασία εκτύπωσης σταμάτησε — επανεκκινήστε την εφαρμογή και δοκιμάστε ξανά
 msg_printing_is_not_supported_on	η εκτύπωση δεν υποστηρίζεται σε αυτό το σύστημα
-msg_secret_blob_too_short	το μυστικό blob είναι πολύ μικρό
 msg_the_driver_of_did_not	ο οδηγός του «{name}» δεν έδωσε τις ρυθμίσεις του
 msg_the_driver_of_did_not_2	ο οδηγός του «{name}» δεν άνοιξε
 msg_the_driver_of_does_not	ο οδηγός του «{name}» δεν λέει σε ποιο χαρτί είναι ρυθμισμένος
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Κλήση σερβιτόρου
 msg_xtill_waitlist	Λίστα αναμονής
 msg_xtill_wallet_spend	Χρέωση πορτοφολιού
 msg_xtill_wallet_top_up	Φόρτιση πορτοφολιού
-msg_xtill_whatsapp_cloud_credentials	Διαπιστευτήρια WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Αποσύνδεση WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Ρυθμίσεις WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Δοκιμή WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Αποστολή λογαριασμού με WhatsApp
 msg_xtill_whatsapp_consent	Συναίνεση WhatsApp
 msg_xtill_write_off_credit	Διαγραφή πίστωσης
@@ -2397,3 +2375,21 @@ rp_total_assets	Σύνολο ενεργητικού
 rp_creditors	Πιστωτές (τους χρωστάμε)
 rp_total_liabilities	Σύνολο παθητικού
 rp_net_position	Καθαρή θέση (ενεργητικό − παθητικό)
+wa_connect_help	Συνδέστε τον αριθμό WhatsApp Business του ίδιου του μαγαζιού. Οι λογαριασμοί πηγαίνουν τότε στους πελάτες ως PDF από αυτόν τον αριθμό. Περιλαμβάνεται σε ένα έτος ζωντανού cloud· η Meta χρεώνει τα μηνύματα WhatsApp απευθείας στο μαγαζί.
+wa_connect	Σύνδεση WhatsApp
+wa_check_again	Έλεγχος ξανά
+wa_state_connected	Συνδέθηκε: {name} · {number}
+wa_state_not_connected	Δεν έχει συνδεθεί ακόμη αριθμός WhatsApp. Πατήστε Σύνδεση WhatsApp για να επιλέξετε ή να προσθέσετε τον αριθμό του μαγαζιού στο πρόγραμμα περιήγησης.
+wa_state_review	Η Meta εξετάζει ακόμη το μήνυμα του λογαριασμού. Μέχρι να εγκριθεί, ο λογαριασμός φτάνει μόνο σε πελάτες που έγραψαν στο μαγαζί τις τελευταίες 24 ώρες.
+msg_wa_sign_in	Συνδεθείτε πρώτα στον λογαριασμό σας Khaynjo από τις Ρυθμίσεις
+msg_wa_needs_live	Το WhatsApp περιλαμβάνεται σε ένα έτος ζωντανού cloud. Αυτό το μαγαζί δεν έχει τώρα.
+msg_wa_not_connected	Συνδέστε πρώτα το WhatsApp από τις Ρυθμίσεις
+msg_wa_template_pending	Η Meta δεν έχει εγκρίνει ακόμη το μήνυμα του λογαριασμού. Δοκιμάστε ξανά αργότερα.
+msg_wa_refused	Το WhatsApp δεν δέχτηκε αυτόν τον λογαριασμό. Ελέγξτε τον αριθμό του πελάτη.
+msg_wa_unavailable	Το WhatsApp δεν είναι διαθέσιμο από το Khaynjo Cloud αυτή τη στιγμή
+msg_wa_bill_already	Αυτός ο λογαριασμός έχει ήδη σταλεί στο WhatsApp
+msg_wa_bill_sent	Ο λογαριασμός στάλθηκε στο WhatsApp
+msg_wa_bill_unknown	Το WhatsApp δεν απάντησε. Ελέγξτε τη συνομιλία με τον πελάτη πριν στείλετε ξανά τον λογαριασμό.
+msg_wa_link_opened	Η εγγραφή στο WhatsApp άνοιξε στο πρόγραμμα περιήγησης. Ολοκληρώστε την εκεί και μετά πατήστε Έλεγχος ξανά.
+msg_wa_disconnected	Το WhatsApp αποσυνδέθηκε
+msg_wa_busy	Το WhatsApp είναι απασχολημένο. Δοκιμάστε ξανά σε λίγο.

@@ -213,15 +213,6 @@ sms_local_busy	Das Telefon wird schon gesucht
 sms_local_not_allowed	SMS-Kopplung darf nicht geändert werden
 sms_local_not_answering	Das Telefon hat seit {time} nicht geantwortet. Die SMS bleibt in der Warteschlange: Lassen Sie das Telefon mit geöffnetem SMS Gateway im WLAN des Ladens. Hat es jetzt eine andere Adresse, tippen Sie auf «Telefon vergessen» und koppeln Sie es erneut.
 sms_local_refused	Das Telefon nimmt diese Kasse nicht mehr an (SMS Gateway wurde neu installiert oder diese Kasse wurde dort entfernt). Die SMS bleibt in der Warteschlange: Tippen Sie auf «Telefon vergessen» und koppeln Sie es erneut.
-whatsapp_cloud_help	Nutze deine eigene Meta WhatsApp Cloud API. Erstelle ein System-User-Token mit whatsapp_business_messaging (temporäre Dashboard-Tokens laufen ab). Die Zugangsdaten bleiben nur auf diesem Server — nie auf Extra-Kassen. „Akzeptiert“ heißt, dass Meta die Anfrage angenommen hat, nicht dass der Gast sie erhalten hat.
-whatsapp_phone_id_ph	ID der Telefonnummer
-whatsapp_token_ph	Zugriffstoken (leer lassen, um es zu behalten)
-whatsapp_template_ph	Name der Rechnungsvorlage (optional)
-whatsapp_template_lang_ph	Sprache der Vorlage (z. B. en)
-whatsapp_enable	Aktivieren
-whatsapp_disable	Aus
-whatsapp_save	WhatsApp speichern
-whatsapp_test	Verbindung testen
 whatsapp_disconnect	Trennen
 whatsapp_send_bill	Per WhatsApp senden
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Keine Einheitenzeile
 msg_not_allowed	Nicht erlaubt
 msg_not_allowed_for_your_role	Für Ihre Rolle nicht erlaubt
 msg_not_allowed_to_change_whatsapp	Keine Berechtigung, die WhatsApp-Zustimmung zu ändern
-msg_not_allowed_to_change_whatsapp_2	Keine Berechtigung, die WhatsApp-Einstellungen zu ändern
 msg_not_allowed_to_send_whatsapp	Keine Berechtigung, Rechnungen per WhatsApp zu senden
-msg_not_allowed_to_test_whatsapp	Keine Berechtigung, WhatsApp zu testen
 msg_not_base64	Kein base64
 msg_nothing_called_in_stock	Nichts namens „{item}“ auf Lager
 msg_nothing_to_attach	Nichts zum Anhängen
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} hat keine CUPS-Warteschlange — Druck
 msg_unknown_booking_status	Unbekannter Reservierungsstatus
 msg_unknown_picker_row	Unbekannte Auswahlzeile
 msg_unlock_as_owner_to_change	Als Inhaber entsperren, um die Marke zu ändern
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud ist auf dem Server nicht eingerichtet
-msg_whatsapp_key_file_is_damaged	WhatsApp-Schlüsseldatei ist beschädigt — «Trennen» und neu verbinden
-msg_whatsapp_outcome_unknown_after_upload	WhatsApp-Ergebnis nach dem Hochladen unbekannt — vor erneutem Versuch den Postausgang prüfen ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-Ergebnis unbekannt — vor erneutem Versuch den Postausgang prüfen ({m})
 msg_windows_does_not_know_the	Windows kennt den Drucker „{name}“ nicht
 msg_write_webp	WebP schreiben: {e}
 msg_you_cannot_change_your_own	Sie können Ihre eigenen Bildschirme oder Rechte nicht ändern — fragen Sie den Inhaber
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} lässt sich nicht öffnen: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth-Drucker {mac} nicht erreichbar ({err}) — zuerst in den Systemeinstellungen koppeln
 msg_content_targets_exist_on_android	content://-Ziele gibt es nur auf Android
 msg_content_write_failed	Schreiben nach content:// fehlgeschlagen
-msg_decrypt_failed_reconnect_whatsapp_credential	Entschlüsseln fehlgeschlagen — WhatsApp-Zugangsdaten neu verbinden
-msg_encrypt_failed	Verschlüsseln fehlgeschlagen
 msg_full_patch_missing_books	vollständigem Patch fehlen die Bücher
 msg_held_job_could_not_be	angehaltener Auftrag {job} konnte nicht gelöscht werden (Windows error {code}); gelesen: {read}
 msg_last_session_mode_must_be	Modus der letzten Sitzung muss server oder client sein
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	Küchendrucker nach Namen wählen oder Netzwerka
 msg_print_worker_failed_to_start	Druckdienst konnte nicht starten ({e})
 msg_print_worker_stopped_restart_the	Druckdienst angehalten — App neu starten und erneut versuchen
 msg_printing_is_not_supported_on	Drucken wird auf diesem System nicht unterstützt
-msg_secret_blob_too_short	geheimer Datenblock zu kurz
 msg_the_driver_of_did_not	der Treiber von „{name}“ hat seine Einstellungen nicht geliefert
 msg_the_driver_of_did_not_2	der Treiber von „{name}“ hat sich nicht geöffnet
 msg_the_driver_of_does_not	der Treiber von „{name}“ gibt nicht an, welches Papier eingestellt ist
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Kellnerruf
 msg_xtill_waitlist	Warteliste
 msg_xtill_wallet_spend	Zahlung aus Guthaben
 msg_xtill_wallet_top_up	Guthaben aufladen
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud-Zugangsdaten
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud trennen
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud-Einstellungen
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud-Test
 msg_xtill_whatsapp_bill_send	Rechnung per WhatsApp senden
 msg_xtill_whatsapp_consent	WhatsApp-Einwilligung
 msg_xtill_write_off_credit	Kredit abschreiben
@@ -2397,3 +2375,21 @@ rp_total_assets	Aktiva gesamt
 rp_creditors	Gläubiger (wir schulden)
 rp_total_liabilities	Passiva gesamt
 rp_net_position	Nettoposition (Aktiva − Passiva)
+wa_connect_help	Verbinden Sie die eigene WhatsApp Business-Nummer des Ladens. Rechnungen gehen dann als PDF von dieser Nummer an die Kunden. Im Live-Cloud-Jahr enthalten; Meta berechnet die WhatsApp-Nachrichten direkt dem Laden.
+wa_connect	WhatsApp verbinden
+wa_check_again	Erneut prüfen
+wa_state_connected	Verbunden: {name} · {number}
+wa_state_not_connected	Noch keine WhatsApp-Nummer verbunden. Tippen Sie auf „WhatsApp verbinden“, um die Nummer des Ladens im Browser auszuwählen oder hinzuzufügen.
+wa_state_review	Meta prüft die Rechnungsnachricht noch. Bis sie genehmigt ist, erreicht eine Rechnung nur Kunden, die dem Laden in den letzten 24 Stunden geschrieben haben.
+msg_wa_sign_in	Melden Sie sich zuerst in den Einstellungen bei Ihrem Khaynjo-Konto an
+msg_wa_needs_live	WhatsApp ist im Live-Cloud-Jahr enthalten. Dieser Laden hat derzeit keins.
+msg_wa_not_connected	Verbinden Sie zuerst WhatsApp in den Einstellungen
+msg_wa_template_pending	Meta hat die Rechnungsnachricht noch nicht genehmigt. Versuchen Sie es später erneut.
+msg_wa_refused	WhatsApp hat diese Rechnung nicht angenommen. Prüfen Sie die Nummer des Kunden.
+msg_wa_unavailable	WhatsApp ist über Khaynjo Cloud gerade nicht verfügbar
+msg_wa_bill_already	Diese Rechnung wurde bereits per WhatsApp gesendet
+msg_wa_bill_sent	Rechnung per WhatsApp gesendet
+msg_wa_bill_unknown	WhatsApp hat nicht geantwortet. Prüfen Sie den Chat mit dem Kunden, bevor Sie die Rechnung erneut senden.
+msg_wa_link_opened	WhatsApp-Anmeldung im Browser geöffnet. Schließen Sie sie dort ab und tippen Sie dann auf „Erneut prüfen“.
+msg_wa_disconnected	WhatsApp getrennt
+msg_wa_busy	WhatsApp ist ausgelastet. Versuchen Sie es gleich noch einmal.

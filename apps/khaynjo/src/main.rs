@@ -14,14 +14,14 @@ use crate::{
     books_op, business_day, catalogue_remote, cloud_api, cloud_auth, cloud_auth_inapp, cloud_sync, diag, domain,
     entity_template, fiscal, locale, local_servers, lan_images, menu_images, menu_templates, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
-    sms_gateway, startup, store, suggest, thumbs, upi_qr,
+    sms_gateway, startup, store, suggest, thumbs, upi_qr, wa_connect,
 };
 #[cfg(not(target_os = "android"))]
 use kumkaj_khaynjo::{
     books_op, business_day, catalogue_remote, cloud_api, cloud_auth, cloud_auth_inapp, cloud_sync, diag, domain,
     entity_template, fiscal, locale, local_servers, lan_images, menu_images, menu_templates, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
-    sms_gateway, startup, store, suggest, thumbs, uninstall_wipe, upi_qr,
+    sms_gateway, startup, store, suggest, thumbs, uninstall_wipe, upi_qr, wa_connect,
 };
 use snack::SnackKind;
 

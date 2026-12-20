@@ -295,7 +295,9 @@ unlock that catalog. **Support-only** does not unlock sync add-ons.
 
 WhatsApp: if the shop uses **their own** WABA via Wadhu Connect, **Meta’s
 message bill is theirs**, not Kumkaj Cloud COGS. Connect relay hosting is
-separate platform cost.
+separate platform cost. Decided 2026-12-20: WhatsApp through Connect is
+**included** with a live cloud year at no extra price
+(`docs/WHATSAPP_CONNECT.md`).
 
 ---
 

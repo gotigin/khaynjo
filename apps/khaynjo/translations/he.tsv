@@ -213,15 +213,6 @@ sms_local_busy	הטלפון כבר בחיפוש
 sms_local_not_allowed	אין הרשאה לשנות שיוך SMS
 sms_local_not_answering	הטלפון לא ענה מאז {time}. ה-SMS נשאר בתור: השאירו את הטלפון ב-Wi-Fi של החנות עם SMS Gateway פתוח. אם יש לו עכשיו כתובת אחרת, לחצו «שכח טלפון» ושייכו אותו מחדש.
 sms_local_refused	הטלפון כבר לא מקבל את הקופה הזו (SMS Gateway הותקן מחדש, או שהקופה הזו הוסרה שם). ה-SMS נשאר בתור: לחצו «שכח טלפון» ושייכו אותו מחדש.
-whatsapp_cloud_help	השתמש ב-Meta WhatsApp Cloud API משלך. צור אסימון System User עם whatsapp_business_messaging (אסימונים זמניים מלוח הבקרה פגים). הפרטים נשארים בשרת הזה בלבד — לעולם לא בקופות נוספות. “התקבל” פירושו ש-Meta קיבלה את הבקשה, לא שהאורח קיבל את ההודעה.
-whatsapp_phone_id_ph	מזהה מספר הטלפון
-whatsapp_token_ph	אסימון גישה (השאר ריק כדי לשמור את הקיים)
-whatsapp_template_ph	שם תבנית החשבון (לא חובה)
-whatsapp_template_lang_ph	שפת התבנית (למשל en)
-whatsapp_enable	הפעל
-whatsapp_disable	כבוי
-whatsapp_save	שמור WhatsApp
-whatsapp_test	בדוק חיבור
 whatsapp_disconnect	נתק
 whatsapp_send_bill	שלח ב-WhatsApp
 whatsapp_consent	אישור WhatsApp
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	זו לא שורת יחידה
 msg_not_allowed	אין הרשאה
 msg_not_allowed_for_your_role	אין הרשאה לתפקיד שלכם
 msg_not_allowed_to_change_whatsapp	אין הרשאה לשנות הסכמה ל־WhatsApp
-msg_not_allowed_to_change_whatsapp_2	אין הרשאה לשנות את הגדרות WhatsApp
 msg_not_allowed_to_send_whatsapp	אין הרשאה לשלוח חשבונות ב־WhatsApp
-msg_not_allowed_to_test_whatsapp	אין הרשאה לבדוק את WhatsApp
 msg_not_base64	לא base64
 msg_nothing_called_in_stock	אין במלאי שום דבר בשם “{item}”
 msg_nothing_to_attach	אין מה לצרף
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	ל־USB {vid}:{pid} אין תור CUPS — הוסיפ�
 msg_unknown_booking_status	סטטוס לא ידוע של הזמנת מקום
 msg_unknown_picker_row	שורת בחירה לא ידועה
 msg_unlock_as_owner_to_change	פתחו בתור «בעלים» כדי לשנות את המותג
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud לא מוגדר בשרת
-msg_whatsapp_key_file_is_damaged	קובץ המפתח של WhatsApp פגום — «נתק» וחברו מחדש
-msg_whatsapp_outcome_unknown_after_upload	התוצאה ב־WhatsApp לא ידועה אחרי ההעלאה — בדקו את תיבת הדואר היוצא לפני ניסיון חוזר ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	התוצאה ב־WhatsApp לא ידועה — בדקו את תיבת הדואר היוצא לפני ניסיון חוזר ({m})
 msg_windows_does_not_know_the	Windows לא מכיר את המדפסת “{name}”
 msg_write_webp	כתיבת WebP: {e}
 msg_you_cannot_change_your_own	אי אפשר לשנות את המסכים או ההרשאות של עצמכם — בקשו מהבעלים
@@ -1637,8 +1622,6 @@ msg_cannot_open	לא ניתן לפתוח את {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	אין גישה למדפסת ה־Bluetooth {mac} ({err}) — צמדו אותה קודם בהגדרות המערכת
 msg_content_targets_exist_on_android	יעדי content:// קיימים רק ב־Android
 msg_content_write_failed	הכתיבה אל content:// נכשלה
-msg_decrypt_failed_reconnect_whatsapp_credential	הפענוח נכשל — חברו מחדש את פרטי הגישה של WhatsApp
-msg_encrypt_failed	ההצפנה נכשלה
 msg_full_patch_missing_books	בתיקון המלא חסרים ספרים
 msg_held_job_could_not_be	לא ניתן היה למחוק את העבודה המוחזקת {job} (Windows error {code}); נקרא: {read}
 msg_last_session_mode_must_be	מצב ההפעלה האחרונה חייב להיות שרת או לקוח
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	בחרו את מדפסת המטבח לפי שם,
 msg_print_worker_failed_to_start	תהליך ההדפסה לא הצליח לעלות ({e})
 msg_print_worker_stopped_restart_the	תהליך ההדפסה נעצר — הפעילו מחדש את האפליקציה ונסו שוב
 msg_printing_is_not_supported_on	הדפסה לא נתמכת במערכת הזו
-msg_secret_blob_too_short	גוש הסוד קצר מדי
 msg_the_driver_of_did_not	מנהל ההתקן של “{name}” לא מסר את ההגדרות שלו
 msg_the_driver_of_did_not_2	מנהל ההתקן של “{name}” לא נפתח
 msg_the_driver_of_does_not	מנהל ההתקן של “{name}” לא מציין לאיזה נייר הוא מוגדר
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	קריאה למלצר
 msg_xtill_waitlist	רשימת המתנה
 msg_xtill_wallet_spend	תשלום מהארנק
 msg_xtill_wallet_top_up	טעינת ארנק
-msg_xtill_whatsapp_cloud_credentials	פרטי גישה ל-WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	ניתוק WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	הגדרות WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	בדיקת WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	שליחת חשבון ב-WhatsApp
 msg_xtill_whatsapp_consent	הסכמת WhatsApp
 msg_xtill_write_off_credit	מחיקת אשראי
@@ -2397,3 +2375,21 @@ rp_total_assets	סה״כ נכסים
 rp_creditors	זכאים (אנחנו חייבים להם)
 rp_total_liabilities	סה״כ התחייבויות
 rp_net_position	מצב נטו (נכסים − התחייבויות)
+wa_connect_help	חברו את מספר ה-WhatsApp Business של החנות עצמה. מעכשיו חשבונות יישלחו ללקוחות כקובץ PDF מהמספר הזה. כלול בשנת ענן חי; Meta מחייבת את החנות ישירות על הודעות WhatsApp.
+wa_connect	חבר WhatsApp
+wa_check_again	בדוק שוב
+wa_state_connected	מחובר: {name} · {number}
+wa_state_not_connected	עדיין לא חובר מספר WhatsApp. הקישו על חבר WhatsApp כדי לבחור או להוסיף את מספר החנות בדפדפן.
+wa_state_review	Meta עדיין בודקת את הודעת החשבון. עד שתאושר, חשבון יגיע רק ללקוחות שכתבו לחנות ב-24 השעות האחרונות.
+msg_wa_sign_in	התחברו קודם לחשבון Khaynjo שלכם בהגדרות
+msg_wa_needs_live	WhatsApp כלול בשנת ענן חי. לחנות הזו אין כזו כרגע.
+msg_wa_not_connected	חברו קודם את WhatsApp בהגדרות
+msg_wa_template_pending	Meta עדיין לא אישרה את הודעת החשבון. נסו שוב מאוחר יותר.
+msg_wa_refused	WhatsApp לא קיבל את החשבון הזה. בדקו את מספר הלקוח.
+msg_wa_unavailable	WhatsApp אינו זמין כרגע דרך הענן של Khaynjo
+msg_wa_bill_already	החשבון הזה כבר נשלח ב-WhatsApp
+msg_wa_bill_sent	החשבון נשלח ב-WhatsApp
+msg_wa_bill_unknown	WhatsApp לא ענה. בדקו את הצ'אט עם הלקוח לפני ששולחים את החשבון שוב.
+msg_wa_link_opened	ההרשמה ל-WhatsApp נפתחה בדפדפן. סיימו שם ואז הקישו על בדוק שוב.
+msg_wa_disconnected	WhatsApp נותק
+msg_wa_busy	WhatsApp עמוס כרגע. נסו שוב בעוד רגע.

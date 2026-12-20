@@ -213,15 +213,6 @@ sms_local_busy	Le téléphone est déjà recherché
 sms_local_not_allowed	Vous ne pouvez pas changer l'association SMS
 sms_local_not_answering	Le téléphone ne répond plus depuis {time}. Le SMS reste en file : gardez le téléphone sur le Wi-Fi de la boutique avec SMS Gateway ouvert. S'il a maintenant une autre adresse, touchez «Oublier le téléphone» et associez-le à nouveau.
 sms_local_refused	Le téléphone n'accepte plus cette caisse (SMS Gateway a été réinstallé, ou cette caisse y a été retirée). Le SMS reste en file : touchez «Oublier le téléphone» et associez-le à nouveau.
-whatsapp_cloud_help	Utilisez votre propre API Meta WhatsApp Cloud. Créez un jeton System User avec whatsapp_business_messaging (les jetons temporaires du tableau de bord expirent). Les identifiants restent uniquement sur ce Serveur — jamais sur les caisses supplémentaires. « Accepté » signifie que Meta a pris la demande, pas que le client l'a reçue.
-whatsapp_phone_id_ph	ID du numéro de téléphone
-whatsapp_token_ph	Jeton d'accès (laisser vide pour le conserver)
-whatsapp_template_ph	Nom du modèle d'addition (facultatif)
-whatsapp_template_lang_ph	Langue du modèle (p. ex. en)
-whatsapp_enable	Activer
-whatsapp_disable	Désactivé
-whatsapp_save	Enregistrer WhatsApp
-whatsapp_test	Tester la connexion
 whatsapp_disconnect	Déconnecter
 whatsapp_send_bill	Envoyer par WhatsApp
 whatsapp_consent	WhatsApp accepté
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Ce n’est pas une ligne d’unité
 msg_not_allowed	Non autorisé
 msg_not_allowed_for_your_role	Non autorisé pour votre rôle
 msg_not_allowed_to_change_whatsapp	Vous n’êtes pas autorisé à modifier le consentement WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Vous n’êtes pas autorisé à modifier les réglages WhatsApp
 msg_not_allowed_to_send_whatsapp	Vous n’êtes pas autorisé à envoyer des additions par WhatsApp
-msg_not_allowed_to_test_whatsapp	Vous n’êtes pas autorisé à tester WhatsApp
 msg_not_base64	Ce n’est pas du base64
 msg_nothing_called_in_stock	Rien ne s’appelle «{item}» dans le stock
 msg_nothing_to_attach	Rien à joindre
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} n’a pas de file CUPS — ajoutez l�
 msg_unknown_booking_status	Statut de réservation inconnu
 msg_unknown_picker_row	Ligne de liste inconnue
 msg_unlock_as_owner_to_change	Déverrouillez en tant que «Propriétaire» pour changer la marque
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud n’est pas configuré sur le Serveur
-msg_whatsapp_key_file_is_damaged	Le fichier de clé WhatsApp est endommagé — «Déconnecter» puis reconnectez
-msg_whatsapp_outcome_unknown_after_upload	Résultat WhatsApp inconnu après l’envoi du fichier — vérifiez la boîte d’envoi avant de réessayer ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Résultat WhatsApp inconnu — vérifiez la boîte d’envoi avant de réessayer ({m})
 msg_windows_does_not_know_the	Windows ne connaît pas l’imprimante «{name}»
 msg_write_webp	Écriture WebP : {e}
 msg_you_cannot_change_your_own	Vous ne pouvez pas modifier vos propres écrans ou droits — demandez au «Propriétaire»
@@ -1637,8 +1622,6 @@ msg_cannot_open	impossible d’ouvrir {port} : {e}
 msg_cannot_reach_bluetooth_printer_pair	impossible de joindre l’imprimante Bluetooth {mac} ({err}) — appairez-la d’abord dans les paramètres système
 msg_content_targets_exist_on_android	les cibles content:// n’existent que sur Android
 msg_content_write_failed	échec d’écriture content://
-msg_decrypt_failed_reconnect_whatsapp_credential	échec du déchiffrement — reconnectez les identifiants WhatsApp
-msg_encrypt_failed	échec du chiffrement
 msg_full_patch_missing_books	livres absents du correctif complet
 msg_held_job_could_not_be	l’impression retenue {job} n’a pas pu être supprimée (Windows error {code}) ; lu : {read}
 msg_last_session_mode_must_be	le mode de la dernière session doit être serveur ou client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	choisissez l’imprimante de cuisine par son nom
 msg_print_worker_failed_to_start	le service d’impression n’a pas démarré ({e})
 msg_print_worker_stopped_restart_the	le service d’impression s’est arrêté — redémarrez l’app, puis réessayez
 msg_printing_is_not_supported_on	l’impression n’est pas prise en charge sur ce système
-msg_secret_blob_too_short	bloc secret trop court
 msg_the_driver_of_did_not	le pilote de «{name}» n’a pas donné ses réglages
 msg_the_driver_of_did_not_2	le pilote de «{name}» ne s’est pas ouvert
 msg_the_driver_of_does_not	le pilote de «{name}» n’indique pas le papier choisi
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Appel serveur
 msg_xtill_waitlist	Liste d'attente
 msg_xtill_wallet_spend	Paiement par portefeuille
 msg_xtill_wallet_top_up	Recharge du portefeuille
-msg_xtill_whatsapp_cloud_credentials	Identifiants WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Déconnexion de WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Réglages WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Test WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Envoi de l'addition par WhatsApp
 msg_xtill_whatsapp_consent	Consentement WhatsApp
 msg_xtill_write_off_credit	Passer un crédit en perte
@@ -2397,3 +2375,21 @@ rp_total_assets	Total actif
 rp_creditors	Créanciers (nous leur devons)
 rp_total_liabilities	Total passif
 rp_net_position	Position nette (actif − passif)
+wa_connect_help	Connectez le numéro WhatsApp Business de la boutique. Les additions partent alors aux clients en PDF depuis ce numéro. Inclus avec une année de cloud en direct ; Meta facture les messages WhatsApp directement à la boutique.
+wa_connect	Connecter WhatsApp
+wa_check_again	Vérifier à nouveau
+wa_state_connected	Connecté : {name} · {number}
+wa_state_not_connected	Aucun numéro WhatsApp connecté pour l'instant. Touchez Connecter WhatsApp pour choisir ou ajouter le numéro de la boutique dans votre navigateur.
+wa_state_review	Meta examine encore le message d'addition. Tant qu'il n'est pas approuvé, l'addition n'arrive qu'aux clients qui ont écrit à la boutique au cours des dernières 24 heures.
+msg_wa_sign_in	Connectez-vous d'abord à votre compte Khaynjo dans Réglages
+msg_wa_needs_live	WhatsApp est inclus avec une année de cloud en direct. Cette boutique n'en a pas actuellement.
+msg_wa_not_connected	Connectez d'abord WhatsApp dans Réglages
+msg_wa_template_pending	Meta n'a pas encore approuvé le message d'addition. Réessayez plus tard.
+msg_wa_refused	WhatsApp a refusé cette addition. Vérifiez le numéro du client.
+msg_wa_unavailable	WhatsApp n'est pas disponible depuis le cloud Khaynjo pour le moment
+msg_wa_bill_already	Cette addition a déjà été envoyée sur WhatsApp
+msg_wa_bill_sent	Addition envoyée sur WhatsApp
+msg_wa_bill_unknown	WhatsApp n'a pas répondu. Vérifiez la discussion avec le client avant de renvoyer l'addition.
+msg_wa_link_opened	L'inscription WhatsApp s'est ouverte dans votre navigateur. Terminez-la, puis touchez Vérifier à nouveau.
+msg_wa_disconnected	WhatsApp déconnecté
+msg_wa_busy	WhatsApp est occupé. Réessayez dans un instant.

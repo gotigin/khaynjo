@@ -213,15 +213,6 @@ sms_local_busy	Утсыг аль хэдийн хайж байна
 sms_local_not_allowed	SMS холболтыг өөрчлөх эрхгүй
 sms_local_not_answering	Утас {time} цагаас хойш хариу өгөөгүй байна. SMS дараалалд үлдэнэ: утсыг дэлгүүрийн Wi-Fi-д, SMS Gateway-г нээлттэй байлгана уу. Хэрэв одоо өөр хаягтай бол «Утсыг мартах» дараад, дахин холбоно уу.
 sms_local_refused	Утас энэ кассыг цаашид хүлээн авахгүй байна (SMS Gateway-г дахин суулгасан, эсвэл энэ кассыг тэндээс хассан). SMS дараалалд үлдэнэ: «Утсыг мартах» дараад, дахин холбоно уу.
-whatsapp_cloud_help	Өөрийн Meta WhatsApp Cloud API-г ашиглана уу. whatsapp_business_messaging бүхий System User токен үүсгэнэ үү (хяналтын самбарын түр токенуудын хугацаа дуусдаг). Мэдээлэл зөвхөн энэ Сервер дээр үлдэнэ — нэмэлт касс дээр хэзээ ч биш. «Хүлээн авсан» гэдэг нь Meta хүсэлтийг авсан гэсэн үг, зочин хүлээн авсан гэсэн үг биш.
-whatsapp_phone_id_ph	Утасны дугаарын ID
-whatsapp_token_ph	Хандах токен (хэвээр үлдээх бол хоосон орхино уу)
-whatsapp_template_ph	Тооцооны загварын нэр (заавал биш)
-whatsapp_template_lang_ph	Загварын хэл (жишээ нь en)
-whatsapp_enable	Идэвхжүүлэх
-whatsapp_disable	Унтраах
-whatsapp_save	WhatsApp хадгалах
-whatsapp_test	Холболт шалгах
 whatsapp_disconnect	Салгах
 whatsapp_send_bill	WhatsApp-аар илгээх
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Нэгжийн мөр биш
 msg_not_allowed	Зөвшөөрөгдөөгүй
 msg_not_allowed_for_your_role	Таны үүрэгт зөвшөөрөгдөөгүй
 msg_not_allowed_to_change_whatsapp	WhatsApp-ийн зөвшөөрлийг өөрчлөх эрхгүй
-msg_not_allowed_to_change_whatsapp_2	WhatsApp-ийн тохиргоог өөрчлөх эрхгүй
 msg_not_allowed_to_send_whatsapp	WhatsApp-аар тооцоо илгээх эрхгүй
-msg_not_allowed_to_test_whatsapp	WhatsApp-ийг турших эрхгүй
 msg_not_base64	base64 биш
 msg_nothing_called_in_stock	Нөөцөд «{item}» нэртэй зүйл алга
 msg_nothing_to_attach	Хавсаргах зүйл алга
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid}-д CUPS дараалал алга — 
 msg_unknown_booking_status	Захиалгын үл мэдэгдэх төлөв
 msg_unknown_picker_row	Сонгогчийн үл мэдэгдэх мөр
 msg_unlock_as_owner_to_change	Брэндийг өөрчлөхийн тулд Эзэмшигчээр түгжээг тайлна уу
-msg_whatsapp_cloud_is_not_configured	Сервер дээр WhatsApp Cloud тохируулагдаагүй
-msg_whatsapp_key_file_is_damaged	WhatsApp-ийн түлхүүр файл гэмтсэн — «Салгах» дараад дахин холбоно уу
-msg_whatsapp_outcome_unknown_after_upload	Байршуулсны дараа WhatsApp-ийн үр дүн тодорхойгүй — дахин оролдохоос өмнө илгээх хайрцгийг шалгана уу ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp-ийн үр дүн тодорхойгүй — дахин оролдохоос өмнө илгээх хайрцгийг шалгана уу ({m})
 msg_windows_does_not_know_the	Windows «{name}» принтерийг танихгүй байна
 msg_write_webp	WebP бичих: {e}
 msg_you_cannot_change_your_own	Та өөрийн дэлгэц, эрхийг өөрчилж чадахгүй — Эзэмшигчээс хүснэ үү
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port}-г нээж чадахгүй: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth принтер {mac}-д хүрч чадахгүй ({err}) — эхлээд системийн тохиргоонд хослуулна уу
 msg_content_targets_exist_on_android	content:// хаягууд зөвхөн Android дээр байдаг
 msg_content_write_failed	content:// руу бичиж чадсангүй
-msg_decrypt_failed_reconnect_whatsapp_credential	тайлж чадсангүй — WhatsApp-ийн нэвтрэх мэдээллийг дахин холбоно уу
-msg_encrypt_failed	шифрлэж чадсангүй
 msg_full_patch_missing_books	бүтэн шинэчлэлд дэвтэр алга
 msg_held_job_could_not_be	түр зогсоосон {job} ажлыг устгаж чадсангүй (Windows error {code}); уншсан: {read}
 msg_last_session_mode_must_be	сүүлийн сессийн горим server эсвэл client байх ёстой
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	гал тогооны принтерийг нэ�
 msg_print_worker_failed_to_start	хэвлэх процесс эхэлсэнгүй ({e})
 msg_print_worker_stopped_restart_the	хэвлэх процесс зогссон — аппыг дахин эхлүүлээд дахин оролдоно уу
 msg_printing_is_not_supported_on	энэ системд хэвлэлт дэмжигдэхгүй
-msg_secret_blob_too_short	нууц өгөгдөл хэт богино
 msg_the_driver_of_did_not	«{name}»-ийн драйвер тохиргоогоо өгсөнгүй
 msg_the_driver_of_did_not_2	«{name}»-ийн драйвер нээгдсэнгүй
 msg_the_driver_of_does_not	«{name}»-ийн драйвер ямар цаасанд тохируулсныг хэлэхгүй байна
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Зөөгч дуудах
 msg_xtill_waitlist	Хүлээлгийн жагсаалт
 msg_xtill_wallet_spend	Хэтэвчнээс зарцуулах
 msg_xtill_wallet_top_up	Хэтэвч цэнэглэх
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud нэвтрэх мэдээлэл
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud салгах
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud тохиргоо
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud туршилт
 msg_xtill_whatsapp_bill_send	WhatsApp-аар тооцоо илгээх
 msg_xtill_whatsapp_consent	WhatsApp зөвшөөрөл
 msg_xtill_write_off_credit	Авлага хасах
@@ -2397,3 +2375,21 @@ rp_total_assets	Нийт хөрөнгө
 rp_creditors	Зээлдүүлэгчид (бид тэдэнд өртэй)
 rp_total_liabilities	Нийт өр төлбөр
 rp_net_position	Цэвэр байдал (хөрөнгө − өр төлбөр)
+wa_connect_help	Дэлгүүрийн өөрийн WhatsApp Business дугаарыг холбоно уу. Дараа нь баримтууд тэр дугаараас үйлчлүүлэгчдэд PDF хэлбэрээр очно. Идэвхтэй үүлэн үйлчилгээний нэг жилтэй хамт ирнэ; WhatsApp мессежийн төлбөрийг Meta дэлгүүрээс шууд авна.
+wa_connect	WhatsApp холбох
+wa_check_again	Дахин шалгах
+wa_state_connected	Холбогдсон: {name} · {number}
+wa_state_not_connected	WhatsApp дугаар хараахан холбогдоогүй байна. Хөтөч дээрээ дэлгүүрийн дугаарыг сонгох эсвэл нэмэхийн тулд «WhatsApp холбох» дээр дарна уу.
+wa_state_review	Meta баримтын мессежийг хянаж байна. Батлагдах хүртэл баримт зөвхөн сүүлийн 24 цагт дэлгүүрт бичсэн үйлчлүүлэгчдэд хүрнэ.
+msg_wa_sign_in	Эхлээд Тохиргоо хэсэгт Khaynjo бүртгэлдээ нэвтэрнэ үү
+msg_wa_needs_live	WhatsApp идэвхтэй үүлэн үйлчилгээний нэг жилтэй хамт ирнэ. Энэ дэлгүүрт одоогоор байхгүй.
+msg_wa_not_connected	Эхлээд Тохиргоо хэсэгт WhatsApp холбоно уу
+msg_wa_template_pending	Meta баримтын мессежийг хараахан батлаагүй байна. Дараа дахин оролдоно уу.
+msg_wa_refused	WhatsApp энэ баримтыг хүлээж авсангүй. Үйлчлүүлэгчийн дугаарыг шалгана уу.
+msg_wa_unavailable	Khaynjo үүлээс WhatsApp одоогоор ашиглах боломжгүй байна
+msg_wa_bill_already	Энэ баримтыг WhatsApp-аар аль хэдийн илгээсэн
+msg_wa_bill_sent	Баримтыг WhatsApp-аар илгээлээ
+msg_wa_bill_unknown	WhatsApp хариу өгсөнгүй. Баримтыг дахин илгээхээсээ өмнө үйлчлүүлэгчийн чатыг шалгана уу.
+msg_wa_link_opened	WhatsApp-ын бүртгэл хөтөч дээр нээгдлээ. Тэнд дуусгаад «Дахин шалгах» дээр дарна уу.
+msg_wa_disconnected	WhatsApp салгагдлаа
+msg_wa_busy	WhatsApp завгүй байна. Хэсэг хүлээгээд дахин оролдоно уу.

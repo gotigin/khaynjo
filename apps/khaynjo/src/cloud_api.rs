@@ -538,6 +538,77 @@ pub fn sync_destroy_book(id_token: &str, books_id: &str) -> Result<serde_json::V
     bearer_delete_json(&format!("/v1/sync/books/{books_id}"), id_token)
 }
 
+/// This shop's WhatsApp as Khaynjo Cloud sees it (`GET /v1/shops/{id}/whatsapp`).
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+pub struct WhatsappState {
+    /// False when the cloud has no WhatsApp service set up.
+    #[serde(default)]
+    pub available: bool,
+    /// The shop has a live cloud year now (WhatsApp comes with it).
+    #[serde(default)]
+    pub messaging_allowed: bool,
+    #[serde(default)]
+    pub connected: bool,
+    #[serde(default)]
+    pub display_phone_number: Option<String>,
+    #[serde(default)]
+    pub verified_name: Option<String>,
+    /// Meta's state of the bill message: `APPROVED`, `PENDING`, … or none.
+    #[serde(default)]
+    pub bill_template: Option<String>,
+}
+
+/// `refresh`: ask Meta again rather than the last answer kept.
+pub fn whatsapp_state(id_token: &str, books_id: &str, refresh: bool) -> Result<WhatsappState, CloudError> {
+    let q = if refresh { "?refresh=1" } else { "" };
+    bearer_get(&format!("/v1/shops/{books_id}/whatsapp{q}"), id_token)
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct WhatsappLink {
+    /// The one-time sign-up page (about 30 minutes).
+    pub url: String,
+}
+
+/// A one-time link to connect this shop's WhatsApp number in the browser.
+pub fn whatsapp_link(id_token: &str, books_id: &str) -> Result<WhatsappLink, CloudError> {
+    bearer_post_json(&format!("/v1/shops/{books_id}/whatsapp/link"), id_token, &serde_json::json!({}))
+}
+
+pub fn whatsapp_disconnect(id_token: &str, books_id: &str) -> Result<serde_json::Value, CloudError> {
+    bearer_delete_json(&format!("/v1/shops/{books_id}/whatsapp"), id_token)
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct WhatsappBillIn<'a> {
+    /// The outbox row's id: the cloud sends one bill once per id.
+    pub request_id: &'a str,
+    /// Country code first, digits.
+    pub to: &'a str,
+    pub bill_no: &'a str,
+    pub shop_name: &'a str,
+    pub pdf_base64: &'a str,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct WhatsappBillOut {
+    /// `accepted`, `unknown`, or for a repeat whatever the first send got.
+    pub status: String,
+    #[serde(default)]
+    pub message_id: Option<String>,
+    /// This request id was sent before; nothing new went out.
+    #[serde(default)]
+    pub repeat: bool,
+}
+
+pub fn whatsapp_send_bill(
+    id_token: &str,
+    books_id: &str,
+    bill: &WhatsappBillIn<'_>,
+) -> Result<WhatsappBillOut, CloudError> {
+    bearer_post_json(&format!("/v1/shops/{books_id}/whatsapp/bill"), id_token, bill)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -30,7 +30,7 @@ pub mod locks;
 pub mod net;
 pub mod notify;
 pub mod sms_gateway;
-pub mod whatsapp_cloud;
+pub mod wa_connect;
 pub mod phone;
 pub mod privacy_policy;
 pub mod precise;
@@ -40,8 +40,7 @@ pub mod print_share;
 // arithmetic is tested on every system.
 #[cfg(any(target_os = "windows", test))]
 pub mod print_win;
-// An OS-document job as one PDF for CUPS.
-#[cfg(any(target_os = "linux", target_os = "macos", test))]
+// An OS-document job as one PDF for CUPS, and a bill sent on WhatsApp.
 pub mod slip_pdf;
 #[cfg(target_os = "android")]
 pub mod print_android;

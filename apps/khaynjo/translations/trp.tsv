@@ -213,15 +213,6 @@ sms_local_busy	ফোন আগে থেং নাগাই
 sms_local_not_allowed	SMS জুড়া সলাই নু অনুমতি নাই
 sms_local_not_answering	{time} নি উলো ফোন উত্তর রিয়া. SMS সারিত থাকি: SMS Gateway খুলখে ফোন দুকানি Wi-Fi ও তাকদি. তাবুক বিনি আদরেস কাইসা খাইলে, «ফোন বাংলাই» আরো তেইসা জুড়া.
 sms_local_refused	ফোন তাবুক ও টিল লাংয়া (SMS Gateway তেইসা ইনস্টল খাইখা, বা উনো ও টিল সুকাকজাখা). SMS সারিত থাকি: «ফোন বাংলাই» আরো তেইসা জুড়া.
-whatsapp_cloud_help	নিনি সাকনি Meta WhatsApp Cloud API ব্যবহার খ্লাইদি। whatsapp_business_messaging তঙনাই System User টোকেন সিনি খ্লাইদি (ড্যাশবোর্ডনি অস্থায়ী টোকেনরগ পাইথাকগ)। ও খবররগ ও Server অ সে তঙগ — কুবাংমা তিলসঅ বুফুরুবো নয়া। “নাজাকখা” হিনখে Meta আরজ নাখা, ফাইনাই ককতুমা মানখা হিন্নাই নয়া।
-whatsapp_phone_id_ph	ফোন নম্বর ID
-whatsapp_token_ph	এক্সেস টোকেন (অবন তনানি বাগুই খালি তনদি)
-whatsapp_template_ph	বিল টেম্পলেটনি মুং (চাজাকয়া)
-whatsapp_template_lang_ph	টেম্পলেটনি কক (যেমন en)
-whatsapp_enable	সুনামদি
-whatsapp_disable	ওফ
-whatsapp_save	WhatsApp মুথাংদি
-whatsapp_test	কুরুংজাক নাইদি
 whatsapp_disconnect	কুরুংজাক খকদি
 whatsapp_send_bill	WhatsApp বাই রহরদি
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	ইউনিটনি লাইন উংয়া
 msg_not_allowed	অনুমতি কুরুই
 msg_not_allowed_for_your_role	নিনি রোলনি বাগুই অনুমতি কুরুই
 msg_not_allowed_to_change_whatsapp	WhatsApp নি রাজি সুলাইনানি অনুমতি কুরুই
-msg_not_allowed_to_change_whatsapp_2	WhatsApp নি সেটিং সুলাইনানি অনুমতি কুরুই
 msg_not_allowed_to_send_whatsapp	WhatsApp বাই বিল রহরনানি অনুমতি কুরুই
-msg_not_allowed_to_test_whatsapp	WhatsApp টেস্ট খলাইনানি অনুমতি কুরুই
 msg_not_base64	base64 উংয়া
 msg_nothing_called_in_stock	স্টকও “{item}” মুংনি তামা কুরুই
 msg_nothing_to_attach	তুবুনা বাগুই তামা কুরুই
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} নি CUPS কিউ কুরুই 
 msg_unknown_booking_status	সিনিয়ানি বুকিং স্ট্যাটাস
 msg_unknown_picker_row	সিনিয়ানি চংনানি লাইন
 msg_unlock_as_owner_to_change	বরানদ সুলাইনা বাগুই «মালিক» উঙুই লচক খুলকদি
-msg_whatsapp_cloud_is_not_configured	Server ও WhatsApp Cloud সেট খাইজাকয়া
-msg_whatsapp_key_file_is_damaged	WhatsApp নি কি ফাইল নষ্ট উংখা — «কুরুংজাক খকদি» আরো তেইসা জরা খাইদি
-msg_whatsapp_outcome_unknown_after_upload	আপলোডনি উলো WhatsApp নি ফল সিনিয়া — তেইসা তরয় খলাইনানি সিগিয়া আউটবক্স নাইদি ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp নি ফল সিনিয়া — তেইসা তরয় খলাইনানি সিগিয়া আউটবক্স নাইদি ({m})
 msg_windows_does_not_know_the	Windows “{name}” প্রিন্টার সিনিয়া
 msg_write_webp	WebP সুইনা: {e}
 msg_you_cannot_change_your_own	নিনি বিনি স্ক্রিন এবা অধিকার সুলাইনা মানলিয়া — «মালিক» ন সুংদি
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} খুলকনা মানয়া: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth প্রিন্টার {mac} ও থুংনা মানয়া ({err}) — পুইলা সিসটেম সেটিংও জরা খাইদি
 msg_content_targets_exist_on_android	content:// নি লামারক Android ও সা তংও
 msg_content_write_failed	content:// ও সুইনা মানয়া
-msg_decrypt_failed_reconnect_whatsapp_credential	ডিক্রিপ্ট মানয়া — WhatsApp নি ক্রেডেনশিয়াল তেইসা জরা খাইদি
-msg_encrypt_failed	এনক্রিপ্ট মানয়া
 msg_full_patch_missing_books	পুরা পেচও বিজাপ কুরুই
 msg_held_job_could_not_be	রমজাক সামুং {job} সুকাকনা মানয়া (Windows error {code}); পরিজাক: {read}
 msg_last_session_mode_must_be	উলোনি সেশননি মোড server এবা client উংনা নাংও
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	চানানোকনি প্রিন্�
 msg_print_worker_failed_to_start	চাপনানি সামুং চেংয়া ({e})
 msg_print_worker_stopped_restart_the	চাপনানি সামুং সিয়ানজাক — আপ তেইসা চালু খাইদি, আবনি উল তেইসা তরয় খাইদি
 msg_printing_is_not_supported_on	ও সিসটেমও চাপনা মানলিয়া
-msg_secret_blob_too_short	গপনি ব্লব বেলাই কিচিং
 msg_the_driver_of_did_not	“{name}” নি ড্রাইভার বিনি সেটিং রুয়া
 msg_the_driver_of_did_not_2	“{name}” নি ড্রাইভার খুলকয়া
 msg_the_driver_of_does_not	“{name}” নি ড্রাইভার তাম কাগজও সেট তংও সায়া
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	উআইতের ন রিংদি
 msg_xtill_waitlist	নাইসিঙুই তংমানি লিসত
 msg_xtill_wallet_spend	উআলেত নি খারজা
 msg_xtill_wallet_top_up	উআলেত তপ উপ
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud নি লগইন
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud ন থাপদি
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud নি সেটিং
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud টেস্ট
 msg_xtill_whatsapp_bill_send	WhatsApp বাই বিল রহরদি
 msg_xtill_whatsapp_consent	WhatsApp নি রাজি
 msg_xtill_write_off_credit	করেদিত সুবাইউই রুদি
@@ -2397,3 +2375,21 @@ rp_total_assets	জত সমপত্তি
 rp_creditors	পাওনাদার (চুং বোরকন দেবত)
 rp_total_liabilities	জত দেবত
 rp_net_position	নেত (সমপত্তি − দেবত)
+wa_connect_help	দুকানি নি নিজ WhatsApp Business নম্বর জরা খালাইদি। হাখে বিলরক ও নম্বর নি PDF বাই গ্রাহকরক ন থাংনাই। লাইভ ক্লাউড নি বসর বাই রবায়; WhatsApp ককতুমা নি দাম Meta দুকানি ন সিদা লানাই।
+wa_connect	WhatsApp জরা খালাইদি
+wa_check_again	তেইসা নায়দি
+wa_state_connected	জরা খালাইজাক: {name} · {number}
+wa_state_not_connected	তাবুক WhatsApp নম্বর জরা খালাইয়া। নিনি ব্রাউজার ও দুকানি নি নম্বর বাছাই খালাইনা এবা তংনা WhatsApp জরা খালাইদি ন তাপ দি।
+wa_state_review	Meta তাবুক বিল ককতুমা নায়মানি। মানজাকয়া পর্যন্ত, বিল খালি সাল ২৪ ঘন্টাও দুকানি ন সুইমানি গ্রাহকরক ন সে থাংনাই।
+msg_wa_sign_in	সাবকা সেটিং ও নিনি Khaynjo খাতা ও সাইন ইন খালাইদি
+msg_wa_needs_live	WhatsApp লাইভ ক্লাউড নি বসর বাই রবায়। বো দুকানিও তাবুক কৗরৗই।
+msg_wa_not_connected	সাবকা সেটিং ও WhatsApp জরা খালাইদি
+msg_wa_template_pending	Meta তাবুক বিল ককতুমা মানজাকয়া। উলোও তেইসা খালাইদি।
+msg_wa_refused	WhatsApp বো বিল লাখা। গ্রাহক নি নম্বর নায়দি।
+msg_wa_unavailable	তাবুক Khaynjo Cloud নি WhatsApp মানয়া
+msg_wa_bill_already	বো বিল WhatsApp ও আগে থেং রহরখা
+msg_wa_bill_sent	বিল WhatsApp ও রহরখা
+msg_wa_bill_unknown	WhatsApp ফিরিয়া। বিল তেইসা রহরনা সাবকা গ্রাহক নি চ্যাট নায়দি।
+msg_wa_link_opened	নিনি ব্রাউজার ও WhatsApp সাইন-আপ কিসাখা। বেও খাইমুং খালাইদি, হাখে তেইসা নায়দি ন তাপ দি।
+msg_wa_disconnected	WhatsApp কুরুংজাকখা
+msg_wa_busy	WhatsApp তাবুক বিসি তং। খিতিং উলো তেইসা খালাইদি।

@@ -213,15 +213,6 @@ sms_local_busy	ስልኩን አስቀድሞ በመፈለግ ላይ ነው
 sms_local_not_allowed	የ SMS ጥምረትን መቀየር አይፈቀድም
 sms_local_not_answering	ስልኩ ከ {time} ጀምሮ አልመለሰም። SMS በወረፋ ይቆያል፤ ስልኩን በሱቁ Wi-Fi ላይ SMS Gateway ተከፍቶ ያቆዩት። አሁን ሌላ አድራሻ ካለው፣ «ስልኩን እርሳ» ይጫኑና እንደገና ያጣምሩት።
 sms_local_refused	ስልኩ ከአሁን በኋላ ይህን ቆጣሪ አይቀበልም (SMS Gateway እንደገና ተጭኗል፣ ወይም ይህ ቆጣሪ እዚያ ተወግዷል)። SMS በወረፋ ይቆያል፤ «ስልኩን እርሳ» ይጫኑና እንደገና ያጣምሩት።
-whatsapp_cloud_help	የራስዎን Meta WhatsApp Cloud API ይጠቀሙ። whatsapp_business_messaging ያለው System User ቶከን ይፍጠሩ (የዳሽቦርድ ጊዜያዊ ቶከኖች ጊዜያቸው ያልፋል)። መረጃው በዚህ ሰርቨር ላይ ብቻ ይቆያል — በተጨማሪ ቆጣሪዎች ላይ ፈጽሞ አይሆንም። “ተቀብሏል” ማለት Meta ጥያቄውን ወስዷል ማለት ነው፣ እንግዳው ደርሶታል ማለት አይደለም።
-whatsapp_phone_id_ph	የስልክ ቁጥር ID
-whatsapp_token_ph	የመዳረሻ ቶከን (ያለውን ለማቆየት ባዶ ይተዉት)
-whatsapp_template_ph	የሂሳብ አብነት ስም (አማራጭ)
-whatsapp_template_lang_ph	የአብነት ቋንቋ (ለምሳሌ en)
-whatsapp_enable	አንቃ
-whatsapp_disable	አጥፋ
-whatsapp_save	WhatsApp አስቀምጥ
-whatsapp_test	ግንኙነትን ሞክር
 whatsapp_disconnect	ግንኙነት አቋርጥ
 whatsapp_send_bill	በWhatsApp ላክ
 whatsapp_consent	WhatsApp እሺ
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	የመለኪያ ረድፍ አይደለም
 msg_not_allowed	አይፈቀድም
 msg_not_allowed_for_your_role	ለሚናዎ አይፈቀድም
 msg_not_allowed_to_change_whatsapp	የ WhatsApp ፈቃድን መቀየር አይፈቀድም
-msg_not_allowed_to_change_whatsapp_2	የ WhatsApp ቅንብሮችን መቀየር አይፈቀድም
 msg_not_allowed_to_send_whatsapp	ሂሳቦችን በ WhatsApp መላክ አይፈቀድም
-msg_not_allowed_to_test_whatsapp	WhatsAppን መሞከር አይፈቀድም
 msg_not_base64	base64 አይደለም
 msg_nothing_called_in_stock	በክምችት ውስጥ «{item}» የሚባል ነገር የለም
 msg_nothing_to_attach	የሚያያዝ ነገር የለም
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} የ CUPS ወረፋ የለውም — �
 msg_unknown_booking_status	ያልታወቀ የቦታ ማስያዣ ሁኔታ
 msg_unknown_picker_row	ያልታወቀ የመምረጫ ረድፍ
 msg_unlock_as_owner_to_change	ምልክቱን ለመቀየር እንደ ባለቤት ይክፈቱ
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud በሰርቨሩ ላይ አልተዋቀረም
-msg_whatsapp_key_file_is_damaged	የ WhatsApp ቁልፍ ፋይል ተበላሽቷል — «ግንኙነት አቋርጥ» እና እንደገና ያገናኙ
-msg_whatsapp_outcome_unknown_after_upload	ከመስቀል በኋላ የ WhatsApp ውጤት አልታወቀም — እንደገና ከመሞከርዎ በፊት የወጪ ሳጥኑን ይፈትሹ ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	የ WhatsApp ውጤት አልታወቀም — እንደገና ከመሞከርዎ በፊት የወጪ ሳጥኑን ይፈትሹ ({m})
 msg_windows_does_not_know_the	Windows «{name}» የተባለውን ማተሚያ አያውቅም
 msg_write_webp	WebP መጻፍ፦ {e}
 msg_you_cannot_change_your_own	የራስዎን ማያዎች ወይም መብቶች መቀየር አይችሉም — ባለቤቱን ይጠይቁ
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port}ን መክፈት አልተቻለም፦ {e}
 msg_cannot_reach_bluetooth_printer_pair	የ Bluetooth ማተሚያ {mac} ሊደረስበት አልቻለም ({err}) — መጀመሪያ በስርዓት ቅንብሮች ውስጥ ያጣምሩት
 msg_content_targets_exist_on_android	የ content:// መድረሻዎች ያሉት በ Android ላይ ብቻ ነው
 msg_content_write_failed	content:// መጻፍ አልተሳካም
-msg_decrypt_failed_reconnect_whatsapp_credential	መፍታት አልተሳካም — የ WhatsApp የመግቢያ መረጃዎችን እንደገና ያገናኙ
-msg_encrypt_failed	ማመስጠር አልተሳካም
 msg_full_patch_missing_books	ሙሉ ማሻሻያው መዝገቦች የሉትም
 msg_held_job_could_not_be	የተያዘው ስራ {job} ሊሰረዝ አልቻለም (Windows error {code})፤ ንባብ፦ {read}
 msg_last_session_mode_must_be	የመጨረሻው ክፍለ ጊዜ ሁነታ server ወይም client መሆን አለበት
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	የኩሽና ማተሚያውን በስሙ ይም
 msg_print_worker_failed_to_start	የማተሚያ ሂደቱ መጀመር አልቻለም ({e})
 msg_print_worker_stopped_restart_the	የማተሚያ ሂደቱ ቆሟል — መተግበሪያውን እንደገና ያስጀምሩ፣ ከዚያ እንደገና ይሞክሩ
 msg_printing_is_not_supported_on	በዚህ ስርዓት ላይ ማተም አይደገፍም
-msg_secret_blob_too_short	ሚስጥራዊው blob በጣም አጭር ነው
 msg_the_driver_of_did_not	የ «{name}» ሾፌር ቅንብሮቹን አልሰጠም
 msg_the_driver_of_did_not_2	የ «{name}» ሾፌር አልተከፈተም
 msg_the_driver_of_does_not	የ «{name}» ሾፌር በየትኛው ወረቀት እንደተዘጋጀ አይናገርም
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	አስተናጋጅ ጥሪ
 msg_xtill_waitlist	የጥበቃ ዝርዝር
 msg_xtill_wallet_spend	ከኪስ ቦርሳ ወጪ
 msg_xtill_wallet_top_up	የኪስ ቦርሳ መሙላት
-msg_xtill_whatsapp_cloud_credentials	የWhatsApp Cloud ምስክርነቶች
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud ማላቀቅ
-msg_xtill_whatsapp_cloud_settings	የWhatsApp Cloud ቅንብሮች
-msg_xtill_whatsapp_cloud_test	የWhatsApp Cloud ሙከራ
 msg_xtill_whatsapp_bill_send	ሂሳብ በWhatsApp መላክ
 msg_xtill_whatsapp_consent	የWhatsApp ፈቃድ
 msg_xtill_write_off_credit	ዱቤ መሰረዝ
@@ -2397,3 +2375,21 @@ rp_total_assets	ጠቅላላ ንብረቶች
 rp_creditors	አበዳሪዎች (እኛ እንበደራቸዋለን)
 rp_total_liabilities	ጠቅላላ ዕዳዎች
 rp_net_position	ተጣራ አቋም (ንብረቶች − ዕዳዎች)
+wa_connect_help	የሱቁን የራሱ WhatsApp Business ቁጥር ያገናኙ። ከዚያ ሂሳቦች ከዚያ ቁጥር ለደንበኞች በPDF ይላካሉ። ከአንድ ዓመት የቀጥታ ደመና ጋር ይመጣል፤ Meta የWhatsApp መልዕክቶችን ክፍያ በቀጥታ ለሱቁ ያስከፍላል።
+wa_connect	WhatsApp አገናኝ
+wa_check_again	እንደገና ፈትሽ
+wa_state_connected	ተገናኝቷል፦ {name} · {number}
+wa_state_not_connected	እስካሁን ምንም የWhatsApp ቁጥር አልተገናኘም። የሱቁን ቁጥር በአሳሽዎ ለመምረጥ ወይም ለማከል «WhatsApp አገናኝ»ን ይንኩ።
+wa_state_review	Meta የሂሳብ መልዕክቱን አሁንም እየገመገመ ነው። እስኪጸድቅ ድረስ ሂሳብ የሚደርሰው ባለፉት 24 ሰዓታት ውስጥ ለሱቁ የጻፉ ደንበኞችን ብቻ ነው።
+msg_wa_sign_in	መጀመሪያ በቅንብሮች ውስጥ ወደ Khaynjo መለያዎ ይግቡ
+msg_wa_needs_live	WhatsApp ከአንድ ዓመት የቀጥታ ደመና ጋር ይመጣል። ይህ ሱቅ አሁን የለውም።
+msg_wa_not_connected	መጀመሪያ በቅንብሮች ውስጥ WhatsAppን ያገናኙ
+msg_wa_template_pending	Meta የሂሳብ መልዕክቱን ገና አላጸደቀም። ቆይተው እንደገና ይሞክሩ።
+msg_wa_refused	WhatsApp ይህን ሂሳብ አልተቀበለም። የደንበኛውን ቁጥር ያረጋግጡ።
+msg_wa_unavailable	WhatsApp አሁን ከKhaynjo ደመና አይገኝም
+msg_wa_bill_already	ይህ ሂሳብ አስቀድሞ በWhatsApp ተልኳል
+msg_wa_bill_sent	ሂሳቡ በWhatsApp ተልኳል
+msg_wa_bill_unknown	WhatsApp ምላሽ አልሰጠም። ሂሳቡን እንደገና ከመላክዎ በፊት የደንበኛውን ውይይት ይመልከቱ።
+msg_wa_link_opened	የWhatsApp ምዝገባ በአሳሽዎ ተከፍቷል። እዚያ ይጨርሱ፣ ከዚያ «እንደገና ፈትሽ»ን ይንኩ።
+msg_wa_disconnected	የWhatsApp ግንኙነት ተቋርጧል
+msg_wa_busy	WhatsApp ስራ በዝቶበታል። ትንሽ ቆይተው እንደገና ይሞክሩ።

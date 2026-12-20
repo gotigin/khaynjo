@@ -213,15 +213,6 @@ sms_local_busy	已經在尋找手機
 sms_local_not_allowed	不能更改簡訊配對
 sms_local_not_answering	手機自 {time} 起沒有回應。簡訊留在佇列：請讓手機連著店內 Wi-Fi，並開著簡訊閘道。若手機現在換了位址，請點「忘記手機」再重新配對。
 sms_local_refused	手機不再接受此收銀台（簡訊閘道已重新安裝，或此收銀台已在那裡被移除）。簡訊留在佇列：請點「忘記手機」再重新配對。
-whatsapp_cloud_help	使用你自己的 Meta WhatsApp Cloud API。建立帶有 whatsapp_business_messaging 的 System User 權杖（控制台的臨時權杖會過期）。憑證只保存在這台服務器上 — 絕不會在額外櫃檯上。「已接受」表示 Meta 已收下請求，並不表示客人已收到。
-whatsapp_phone_id_ph	電話號碼 ID
-whatsapp_token_ph	存取權杖（留空則保持不變）
-whatsapp_template_ph	帳單範本名稱（可選）
-whatsapp_template_lang_ph	範本語言（例如 en）
-whatsapp_enable	啟用
-whatsapp_disable	關
-whatsapp_save	保存 WhatsApp
-whatsapp_test	測試連接
 whatsapp_disconnect	中斷連接
 whatsapp_send_bill	透過 WhatsApp 傳送
 whatsapp_consent	WhatsApp 確定
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	不是單位列
 msg_not_allowed	不允許
 msg_not_allowed_for_your_role	您的角色不允許此操作
 msg_not_allowed_to_change_whatsapp	無權變更 WhatsApp 同意設定
-msg_not_allowed_to_change_whatsapp_2	無權變更 WhatsApp 設定
 msg_not_allowed_to_send_whatsapp	無權傳送 WhatsApp 帳單
-msg_not_allowed_to_test_whatsapp	無權測試 WhatsApp
 msg_not_base64	不是 base64
 msg_nothing_called_in_stock	庫存中沒有名為「{item}」的項目
 msg_nothing_to_attach	沒有可附加的內容
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} 沒有 CUPS 佇列 — 請在 系統�
 msg_unknown_booking_status	未知的預訂狀態
 msg_unknown_picker_row	未知的選單列
 msg_unlock_as_owner_to_change	請以店主身分解鎖以變更品牌
-msg_whatsapp_cloud_is_not_configured	服務器上尚未設定 WhatsApp Cloud
-msg_whatsapp_key_file_is_damaged	WhatsApp 金鑰檔案已損壞 — 請點「中斷連接」後重新連接
-msg_whatsapp_outcome_unknown_after_upload	上傳後 WhatsApp 結果不明 — 重試前請檢查寄件匣（{m}）
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp 結果不明 — 重試前請檢查寄件匣（{m}）
 msg_windows_does_not_know_the	Windows 不認得打印機「{name}」
 msg_write_webp	寫入 WebP：{e}
 msg_you_cannot_change_your_own	您不能變更自己的畫面或權限 — 請詢問店主
@@ -1637,8 +1622,6 @@ msg_cannot_open	無法開啟 {port}：{e}
 msg_cannot_reach_bluetooth_printer_pair	無法連上 Bluetooth 打印機 {mac}（{err}）— 請先在系統設定中配對
 msg_content_targets_exist_on_android	content:// 目標只存在於 Android
 msg_content_write_failed	content:// 寫入失敗
-msg_decrypt_failed_reconnect_whatsapp_credential	解密失敗 — 請重新連接 WhatsApp 憑證
-msg_encrypt_failed	加密失敗
 msg_full_patch_missing_books	完整修補缺少帳本
 msg_held_job_could_not_be	無法刪除保留的工作 {job}（Windows error {code}）；已讀取：{read}
 msg_last_session_mode_must_be	上次工作階段模式必須是 server 或 client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	請依名稱選擇廚房打印機，或在 設�
 msg_print_worker_failed_to_start	列印程序未能啟動（{e}）
 msg_print_worker_stopped_restart_the	列印程序已停止 — 請重新啟動應用，然後再試一次
 msg_printing_is_not_supported_on	此系統不支援列印
-msg_secret_blob_too_short	機密資料太短
 msg_the_driver_of_did_not	「{name}」的驅動程式未提供其設定
 msg_the_driver_of_did_not_2	「{name}」的驅動程式未開啟
 msg_the_driver_of_does_not	「{name}」的驅動程式未說明設定的紙張
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	呼叫服務員
 msg_xtill_waitlist	候位名單
 msg_xtill_wallet_spend	錢包消費
 msg_xtill_wallet_top_up	錢包儲值
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud 憑證
-msg_xtill_whatsapp_cloud_disconnect	中斷 WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud 設定
-msg_xtill_whatsapp_cloud_test	測試 WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	透過 WhatsApp 傳送帳單
 msg_xtill_whatsapp_consent	WhatsApp 同意
 msg_xtill_write_off_credit	核銷賒帳
@@ -2397,3 +2375,21 @@ rp_total_assets	資產合計
 rp_creditors	債權人（我們欠對方）
 rp_total_liabilities	負債合計
 rp_net_position	淨值（資產 − 負債）
+wa_connect_help	連接店鋪自己的 WhatsApp Business 號碼。之後帳單會從該號碼以 PDF 形式發給顧客。隨附一年即時雲端服務；WhatsApp 訊息費用由 Meta 直接向店鋪收取。
+wa_connect	連接 WhatsApp
+wa_check_again	再次檢查
+wa_state_connected	已連接：{name} · {number}
+wa_state_not_connected	尚未連接 WhatsApp 號碼。輕觸「連接 WhatsApp」，在瀏覽器中選擇或新增店鋪號碼。
+wa_state_review	Meta 仍在審核帳單訊息。審核通過前，帳單只能發給過去 24 小時內曾傳訊息給店鋪的顧客。
+msg_wa_sign_in	請先在設置中登入您的 Khaynjo 帳戶
+msg_wa_needs_live	WhatsApp 隨一年即時雲端服務提供。此店鋪目前沒有。
+msg_wa_not_connected	請先在設置中連接 WhatsApp
+msg_wa_template_pending	Meta 尚未核准帳單訊息。請稍後再試。
+msg_wa_refused	WhatsApp 未接受此帳單。請檢查顧客的號碼。
+msg_wa_unavailable	目前無法透過 Khaynjo Cloud 使用 WhatsApp
+msg_wa_bill_already	此帳單已透過 WhatsApp 發送
+msg_wa_bill_sent	帳單已透過 WhatsApp 發送
+msg_wa_bill_unknown	WhatsApp 沒有回應。再次發送帳單前，請先查看與顧客的聊天。
+msg_wa_link_opened	已在瀏覽器中開啟 WhatsApp 註冊。在那裡完成後，輕觸「再次檢查」。
+msg_wa_disconnected	WhatsApp 已中斷連接
+msg_wa_busy	WhatsApp 忙碌中。請稍後再試。

@@ -213,15 +213,6 @@ sms_local_busy	Telefon zaten aranıyor
 sms_local_not_allowed	SMS eşlemesi değiştirilemez
 sms_local_not_answering	Telefon {time} zamanından beri yanıt vermiyor. SMS kuyrukta kalır: telefonu SMS Gateway açıkken mağazanın Wi-Fi ağında tutun. Artık başka bir adresi varsa «Telefonu unut» düğmesine dokunun ve yeniden eşleyin.
 sms_local_refused	Telefon artık bu kasayı kabul etmiyor (SMS Gateway yeniden yüklendi ya da bu kasa orada kaldırıldı). SMS kuyrukta kalır: «Telefonu unut» düğmesine dokunun ve yeniden eşleyin.
-whatsapp_cloud_help	Kendi Meta WhatsApp Cloud API'nizi kullanın. whatsapp_business_messaging içeren bir System User belirteci oluşturun (panodaki geçici belirteçlerin süresi dolar). Bilgiler yalnızca bu Sunucuda kalır — ek kasalarda asla. “Kabul edildi”, Meta'nın isteği aldığı anlamına gelir; misafirin mesajı aldığı anlamına gelmez.
-whatsapp_phone_id_ph	Telefon numarası kimliği
-whatsapp_token_ph	Erişim belirteci (korumak için boş bırakın)
-whatsapp_template_ph	Fiş şablonu adı (isteğe bağlı)
-whatsapp_template_lang_ph	Şablon dili (ör. en)
-whatsapp_enable	Etkinleştir
-whatsapp_disable	Kapalı
-whatsapp_save	WhatsApp'ı kaydet
-whatsapp_test	Bağlantıyı sına
 whatsapp_disconnect	Bağlantıyı kes
 whatsapp_send_bill	WhatsApp ile gönder
 whatsapp_consent	WhatsApp Tamam
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Bu bir birim satırı değil
 msg_not_allowed	İzin verilmiyor
 msg_not_allowed_for_your_role	Rolünüz için izin verilmiyor
 msg_not_allowed_to_change_whatsapp	WhatsApp onayını değiştirme izniniz yok
-msg_not_allowed_to_change_whatsapp_2	WhatsApp ayarlarını değiştirme izniniz yok
 msg_not_allowed_to_send_whatsapp	WhatsApp ile hesap gönderme izniniz yok
-msg_not_allowed_to_test_whatsapp	WhatsApp'ı deneme izniniz yok
 msg_not_base64	base64 değil
 msg_nothing_called_in_stock	Stokta «{item}» adında bir şey yok
 msg_nothing_to_attach	Eklenecek bir şey yok
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} için CUPS kuyruğu yok — yazıcıy�
 msg_unknown_booking_status	Bilinmeyen rezervasyon durumu
 msg_unknown_picker_row	Bilinmeyen seçici satırı
 msg_unlock_as_owner_to_change	Markayı değiştirmek için Sahip olarak kilidi açın
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud Sunucu'da yapılandırılmamış
-msg_whatsapp_key_file_is_damaged	WhatsApp anahtar dosyası bozuk — «Bağlantıyı kes» deyip yeniden bağlanın
-msg_whatsapp_outcome_unknown_after_upload	Yüklemeden sonra WhatsApp sonucu bilinmiyor — yeniden denemeden önce giden kutusunu inceleyin ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp sonucu bilinmiyor — yeniden denemeden önce giden kutusunu inceleyin ({m})
 msg_windows_does_not_know_the	Windows «{name}» yazıcısını tanımıyor
 msg_write_webp	WebP yazma: {e}
 msg_you_cannot_change_your_own	Kendi ekranlarınızı veya yetkilerinizi değiştiremezsiniz — Sahibe sorun
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} açılamıyor: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth yazıcı {mac} erişilemiyor ({err}) — önce sistem ayarlarında eşleştirin
 msg_content_targets_exist_on_android	content:// hedefleri yalnızca Android'de vardır
 msg_content_write_failed	content:// yazma başarısız
-msg_decrypt_failed_reconnect_whatsapp_credential	şifre çözme başarısız — WhatsApp kimlik bilgilerini yeniden bağlayın
-msg_encrypt_failed	şifreleme başarısız
 msg_full_patch_missing_books	tam yamada defterler eksik
 msg_held_job_could_not_be	bekletilen iş {job} silinemedi (Windows error {code}); okunan: {read}
 msg_last_session_mode_must_be	son oturum modu server ya da client olmalı
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	mutfak yazıcısını adıyla seçin ya da Ayarl
 msg_print_worker_failed_to_start	yazdırma işçisi başlatılamadı ({e})
 msg_print_worker_stopped_restart_the	yazdırma işçisi durdu — uygulamayı yeniden başlatıp tekrar deneyin
 msg_printing_is_not_supported_on	bu sistemde yazdırma desteklenmiyor
-msg_secret_blob_too_short	gizli veri bloğu çok kısa
 msg_the_driver_of_did_not	«{name}» sürücüsü ayarlarını vermedi
 msg_the_driver_of_did_not_2	«{name}» sürücüsü açılmadı
 msg_the_driver_of_does_not	«{name}» sürücüsü hangi kâğıda ayarlı olduğunu söylemiyor
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Garson çağır
 msg_xtill_waitlist	Bekleme listesi
 msg_xtill_wallet_spend	Cüzdandan harca
 msg_xtill_wallet_top_up	Cüzdan yükle
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud kimlik bilgileri
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud bağlantısını kes
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud ayarları
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud testi
 msg_xtill_whatsapp_bill_send	WhatsApp ile hesap gönder
 msg_xtill_whatsapp_consent	WhatsApp onayı
 msg_xtill_write_off_credit	Veresiyeyi zarara yaz
@@ -2397,3 +2375,21 @@ rp_total_assets	Toplam varlıklar
 rp_creditors	Alacaklılar (biz borçluyuz)
 rp_total_liabilities	Toplam yükümlülükler
 rp_net_position	Net durum (varlıklar − yükümlülükler)
+wa_connect_help	Dükkanın kendi WhatsApp Business numarasını bağlayın. Faturalar daha sonra müşterilere bu numaradan PDF olarak gider. Bir yıllık canlı bulut ile birlikte gelir; Meta WhatsApp mesajlarını doğrudan dükkana faturalandırır.
+wa_connect	WhatsApp'ı bağla
+wa_check_again	Tekrar kontrol et
+wa_state_connected	Bağlı: {name} · {number}
+wa_state_not_connected	Henüz bağlı bir WhatsApp numarası yok. Tarayıcınızda dükkanın numarasını seçmek veya eklemek için WhatsApp'ı bağla'ya dokunun.
+wa_state_review	Meta fatura mesajını hâlâ inceliyor. Onaylanana kadar fatura yalnızca son 24 saat içinde dükkana yazan müşterilere ulaşır.
+msg_wa_sign_in	Önce Ayarlar'da Khaynjo hesabınıza giriş yapın
+msg_wa_needs_live	WhatsApp bir yıllık canlı bulut ile birlikte gelir. Bu dükkanın şu anda yok.
+msg_wa_not_connected	Önce Ayarlar'da WhatsApp'ı bağlayın
+msg_wa_template_pending	Meta fatura mesajını henüz onaylamadı. Daha sonra tekrar deneyin.
+msg_wa_refused	WhatsApp bu faturayı kabul etmedi. Müşterinin numarasını kontrol edin.
+msg_wa_unavailable	WhatsApp şu anda Khaynjo Cloud üzerinden kullanılamıyor
+msg_wa_bill_already	Bu fatura zaten WhatsApp ile gönderildi
+msg_wa_bill_sent	Fatura WhatsApp ile gönderildi
+msg_wa_bill_unknown	WhatsApp yanıt vermedi. Faturayı tekrar göndermeden önce müşterinin sohbetini kontrol edin.
+msg_wa_link_opened	WhatsApp kaydı tarayıcınızda açıldı. Orada tamamlayın, sonra Tekrar kontrol et'e dokunun.
+msg_wa_disconnected	WhatsApp bağlantısı kesildi
+msg_wa_busy	WhatsApp meşgul. Biraz sonra tekrar deneyin.

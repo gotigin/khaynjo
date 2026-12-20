@@ -213,15 +213,6 @@ sms_local_busy	Ponsel sudah sedang dicari
 sms_local_not_allowed	Tidak boleh mengubah pemasangan SMS
 sms_local_not_answering	Ponsel tidak menjawab sejak {time}. SMS tetap antre: biarkan ponsel di Wi-Fi toko dengan SMS Gateway terbuka. Jika sekarang alamatnya lain, ketuk «Lupakan ponsel» lalu pasangkan lagi.
 sms_local_refused	Ponsel tidak lagi menerima kasir ini (SMS Gateway diinstal ulang, atau kasir ini dihapus di sana). SMS tetap antre: ketuk «Lupakan ponsel» lalu pasangkan lagi.
-whatsapp_cloud_help	Gunakan Meta WhatsApp Cloud API milik Anda sendiri. Buat token System User dengan whatsapp_business_messaging (token sementara dari dasbor akan kedaluwarsa). Kredensial hanya tersimpan di Server ini — tidak pernah di kasir tambahan. “Diterima” berarti Meta sudah mengambil permintaan, bukan berarti tamu sudah menerimanya.
-whatsapp_phone_id_ph	ID nomor telepon
-whatsapp_token_ph	Token akses (kosongkan untuk mempertahankan)
-whatsapp_template_ph	Nama templat struk (opsional)
-whatsapp_template_lang_ph	Bahasa templat (mis. en)
-whatsapp_enable	Aktifkan
-whatsapp_disable	Mati
-whatsapp_save	Simpan WhatsApp
-whatsapp_test	Uji koneksi
 whatsapp_disconnect	Putuskan sambungan
 whatsapp_send_bill	Kirim lewat WhatsApp
 whatsapp_consent	WhatsApp oke
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Bukan baris satuan
 msg_not_allowed	Tidak diizinkan
 msg_not_allowed_for_your_role	Tidak diizinkan untuk peran Anda
 msg_not_allowed_to_change_whatsapp	Tidak diizinkan mengubah persetujuan WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Tidak diizinkan mengubah pengaturan WhatsApp
 msg_not_allowed_to_send_whatsapp	Tidak diizinkan mengirim tagihan WhatsApp
-msg_not_allowed_to_test_whatsapp	Tidak diizinkan menguji WhatsApp
 msg_not_base64	Bukan base64
 msg_nothing_called_in_stock	Tidak ada yang bernama “{item}” di stok
 msg_nothing_to_attach	Tidak ada yang dilampirkan
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} tidak punya antrean CUPS — tambahkan
 msg_unknown_booking_status	Status reservasi tidak dikenal
 msg_unknown_picker_row	Baris pemilih tidak dikenal
 msg_unlock_as_owner_to_change	Buka kunci sebagai Pemilik untuk mengubah merek
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud belum diatur di Server
-msg_whatsapp_key_file_is_damaged	Berkas kunci WhatsApp rusak — «Putuskan sambungan» lalu sambungkan lagi
-msg_whatsapp_outcome_unknown_after_upload	Hasil WhatsApp tidak diketahui setelah unggahan — periksa kotak keluar sebelum mencoba lagi ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Hasil WhatsApp tidak diketahui — periksa kotak keluar sebelum mencoba lagi ({m})
 msg_windows_does_not_know_the	Windows tidak mengenal printer “{name}”
 msg_write_webp	Tulis WebP: {e}
 msg_you_cannot_change_your_own	Anda tidak bisa mengubah layar atau hak Anda sendiri — minta ke Pemilik
@@ -1637,8 +1622,6 @@ msg_cannot_open	tidak bisa membuka {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	tidak bisa menjangkau printer Bluetooth {mac} ({err}) — pasangkan dulu di pengaturan sistem
 msg_content_targets_exist_on_android	tujuan content:// hanya ada di Android
 msg_content_write_failed	gagal menulis ke content://
-msg_decrypt_failed_reconnect_whatsapp_credential	dekripsi gagal — sambungkan ulang kredensial WhatsApp
-msg_encrypt_failed	enkripsi gagal
 msg_full_patch_missing_books	patch lengkap tidak berisi buku
 msg_held_job_could_not_be	pekerjaan tertahan {job} tidak bisa dihapus (Windows error {code}); terbaca: {read}
 msg_last_session_mode_must_be	mode sesi terakhir harus server atau klien
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	pilih printer dapur berdasarkan nama, atau gunak
 msg_print_worker_failed_to_start	proses cetak gagal berjalan ({e})
 msg_print_worker_stopped_restart_the	proses cetak berhenti — mulai ulang aplikasi, lalu coba lagi
 msg_printing_is_not_supported_on	pencetakan tidak didukung di sistem ini
-msg_secret_blob_too_short	blob rahasia terlalu pendek
 msg_the_driver_of_did_not	driver “{name}” tidak memberikan pengaturannya
 msg_the_driver_of_did_not_2	driver “{name}” tidak terbuka
 msg_the_driver_of_does_not	driver “{name}” tidak menyebutkan kertas yang dipakainya
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Panggil pelayan
 msg_xtill_waitlist	Daftar tunggu
 msg_xtill_wallet_spend	Belanja dompet
 msg_xtill_wallet_top_up	Isi ulang dompet
-msg_xtill_whatsapp_cloud_credentials	Kredensial WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Putuskan WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Pengaturan WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Uji WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Kirim tagihan via WhatsApp
 msg_xtill_whatsapp_consent	Persetujuan WhatsApp
 msg_xtill_write_off_credit	Hapus buku piutang
@@ -2397,3 +2375,21 @@ rp_total_assets	Total aset
 rp_creditors	Kreditur (kita berutang)
 rp_total_liabilities	Total liabilitas
 rp_net_position	Posisi neto (aset − liabilitas)
+wa_connect_help	Hubungkan nomor WhatsApp Business milik toko sendiri. Tagihan lalu dikirim ke pelanggan sebagai PDF dari nomor itu. Sudah termasuk satu tahun cloud langsung; Meta menagih biaya pesan WhatsApp langsung ke toko.
+wa_connect	Hubungkan WhatsApp
+wa_check_again	Periksa lagi
+wa_state_connected	Terhubung: {name} · {number}
+wa_state_not_connected	Belum ada nomor WhatsApp yang terhubung. Ketuk Hubungkan WhatsApp untuk memilih atau menambah nomor toko di browser Anda.
+wa_state_review	Meta masih meninjau pesan tagihan. Sampai disetujui, tagihan hanya sampai ke pelanggan yang mengirim pesan ke toko dalam 24 jam terakhir.
+msg_wa_sign_in	Masuk dulu ke akun Khaynjo Anda di Pengaturan
+msg_wa_needs_live	WhatsApp termasuk dalam satu tahun cloud langsung. Toko ini sekarang tidak memilikinya.
+msg_wa_not_connected	Hubungkan WhatsApp dulu di Pengaturan
+msg_wa_template_pending	Meta belum menyetujui pesan tagihan. Coba lagi nanti.
+msg_wa_refused	WhatsApp tidak menerima tagihan ini. Periksa nomor pelanggan.
+msg_wa_unavailable	WhatsApp sedang tidak tersedia dari cloud Khaynjo
+msg_wa_bill_already	Tagihan ini sudah dikirim lewat WhatsApp
+msg_wa_bill_sent	Tagihan terkirim lewat WhatsApp
+msg_wa_bill_unknown	WhatsApp tidak menjawab. Periksa chat pelanggan sebelum mengirim tagihan lagi.
+msg_wa_link_opened	Pendaftaran WhatsApp terbuka di browser Anda. Selesaikan di sana, lalu ketuk Periksa lagi.
+msg_wa_disconnected	Sambungan WhatsApp diputus
+msg_wa_busy	WhatsApp sedang sibuk. Coba lagi sebentar lagi.

@@ -213,15 +213,6 @@ sms_local_busy	이미 전화를 찾는 중입니다
 sms_local_not_allowed	SMS 연결을 바꿀 수 없습니다
 sms_local_not_answering	{time} 이후 전화가 응답하지 않습니다. SMS는 대기열에 남습니다. 전화를 매장 Wi-Fi에 연결하고 SMS Gateway를 열어 두세요. 지금 주소가 달라졌다면 «전화 잊기»를 누른 뒤 다시 연결하세요.
 sms_local_refused	전화가 더 이상 이 계산대를 받아들이지 않습니다(SMS Gateway를 다시 설치했거나, 거기서 이 계산대를 삭제했습니다). SMS는 대기열에 남습니다. «전화 잊기»를 누른 뒤 다시 연결하세요.
-whatsapp_cloud_help	직접 만든 Meta WhatsApp Cloud API를 사용하세요. whatsapp_business_messaging 권한이 있는 System User 토큰을 만드세요(대시보드의 임시 토큰은 만료됩니다). 인증 정보는 이 서버에만 저장되며 추가 계산대에는 저장되지 않습니다. “수락됨”은 Meta가 요청을 받았다는 뜻이며, 손님이 받았다는 뜻이 아닙니다.
-whatsapp_phone_id_ph	전화번호 ID
-whatsapp_token_ph	액세스 토큰(유지하려면 비워 두세요)
-whatsapp_template_ph	영수증 템플릿 이름(선택)
-whatsapp_template_lang_ph	템플릿 언어(예: en)
-whatsapp_enable	사용
-whatsapp_disable	끄기
-whatsapp_save	WhatsApp 저장
-whatsapp_test	연결 테스트
 whatsapp_disconnect	연결 끊기
 whatsapp_send_bill	WhatsApp으로 보내기
 whatsapp_consent	WhatsApp 확인
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	단위 행이 아닙니다
 msg_not_allowed	허용되지 않음
 msg_not_allowed_for_your_role	내 역할에는 허용되지 않습니다
 msg_not_allowed_to_change_whatsapp	WhatsApp 동의를 변경할 권한이 없습니다
-msg_not_allowed_to_change_whatsapp_2	WhatsApp 설정을 변경할 권한이 없습니다
 msg_not_allowed_to_send_whatsapp	WhatsApp 계산서를 보낼 권한이 없습니다
-msg_not_allowed_to_test_whatsapp	WhatsApp을 테스트할 권한이 없습니다
 msg_not_base64	base64가 아닙니다
 msg_nothing_called_in_stock	재고에 “{item}”(이)라는 것이 없습니다
 msg_nothing_to_attach	첨부할 것이 없습니다
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid}에 CUPS 대기열이 없습니다 — 
 msg_unknown_booking_status	알 수 없는 예약 상태
 msg_unknown_picker_row	알 수 없는 선택 목록 행
 msg_unlock_as_owner_to_change	브랜드를 바꾸려면 점주로 잠금 해제하세요
-msg_whatsapp_cloud_is_not_configured	서버에 WhatsApp Cloud가 설정되지 않았습니다
-msg_whatsapp_key_file_is_damaged	WhatsApp 키 파일이 손상되었습니다 — «연결 끊기» 후 다시 연결하세요
-msg_whatsapp_outcome_unknown_after_upload	업로드 후 WhatsApp 결과를 알 수 없음 — 다시 시도하기 전에 보낼 편지함을 확인하세요({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	WhatsApp 결과를 알 수 없음 — 다시 시도하기 전에 보낼 편지함을 확인하세요({m})
 msg_windows_does_not_know_the	Windows가 프린터 “{name}”을(를) 알지 못합니다
 msg_write_webp	WebP 쓰기: {e}
 msg_you_cannot_change_your_own	자신의 화면이나 권한은 바꿀 수 없습니다 — 점주에게 문의하세요
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port}을(를) 열 수 없습니다: {e}
 msg_cannot_reach_bluetooth_printer_pair	Bluetooth 프린터 {mac}에 연결할 수 없습니다({err}) — 먼저 시스템 설정에서 페어링하세요
 msg_content_targets_exist_on_android	content:// 대상은 Android에만 있습니다
 msg_content_write_failed	content:// 쓰기 실패
-msg_decrypt_failed_reconnect_whatsapp_credential	복호화 실패 — WhatsApp 자격 증명을 다시 연결하세요
-msg_encrypt_failed	암호화 실패
 msg_full_patch_missing_books	전체 패치에 장부가 없습니다
 msg_held_job_could_not_be	보류된 작업 {job}을(를) 삭제할 수 없습니다(Windows error {code}). 읽음: {read}
 msg_last_session_mode_must_be	마지막 세션 모드는 server 또는 client여야 합니다
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	주방 프린터를 이름으로 고르거나, �
 msg_print_worker_failed_to_start	인쇄 작업자를 시작하지 못했습니다({e})
 msg_print_worker_stopped_restart_the	인쇄 작업자가 멈췄습니다 — 앱을 다시 시작한 뒤 다시 시도하세요
 msg_printing_is_not_supported_on	이 시스템에서는 인쇄를 지원하지 않습니다
-msg_secret_blob_too_short	비밀 데이터가 너무 짧습니다
 msg_the_driver_of_did_not	“{name}”의 드라이버가 설정을 알려 주지 않았습니다
 msg_the_driver_of_did_not_2	“{name}”의 드라이버가 열리지 않았습니다
 msg_the_driver_of_does_not	“{name}”의 드라이버가 어떤 용지로 설정되었는지 알려 주지 않습니다
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	웨이터 호출
 msg_xtill_waitlist	대기 명단
 msg_xtill_wallet_spend	지갑 사용
 msg_xtill_wallet_top_up	지갑 충전
-msg_xtill_whatsapp_cloud_credentials	WhatsApp Cloud 인증 정보
-msg_xtill_whatsapp_cloud_disconnect	WhatsApp Cloud 연결 해제
-msg_xtill_whatsapp_cloud_settings	WhatsApp Cloud 설정
-msg_xtill_whatsapp_cloud_test	WhatsApp Cloud 테스트
 msg_xtill_whatsapp_bill_send	WhatsApp 계산서 전송
 msg_xtill_whatsapp_consent	WhatsApp 수신 동의
 msg_xtill_write_off_credit	외상 대손 처리
@@ -2397,3 +2375,21 @@ rp_total_assets	자산 총계
 rp_creditors	채권자(줄 돈)
 rp_total_liabilities	부채 총계
 rp_net_position	순자산(자산 − 부채)
+wa_connect_help	매장 자체의 WhatsApp Business 번호를 연결하세요. 그러면 계산서가 그 번호에서 고객에게 PDF로 전송됩니다. 라이브 클라우드 1년이 포함되며, WhatsApp 메시지 요금은 Meta가 매장에 직접 청구합니다.
+wa_connect	WhatsApp 연결
+wa_check_again	다시 확인
+wa_state_connected	연결됨: {name} · {number}
+wa_state_not_connected	아직 연결된 WhatsApp 번호가 없습니다. 'WhatsApp 연결'을 눌러 브라우저에서 매장 번호를 선택하거나 추가하세요.
+wa_state_review	Meta가 아직 계산서 메시지를 검토 중입니다. 승인될 때까지 계산서는 최근 24시간 안에 매장에 메시지를 보낸 고객에게만 전달됩니다.
+msg_wa_sign_in	먼저 설정에서 Khaynjo 계정에 로그인하세요
+msg_wa_needs_live	WhatsApp은 라이브 클라우드 1년에 포함됩니다. 이 매장은 지금 라이브 클라우드가 없습니다.
+msg_wa_not_connected	먼저 설정에서 WhatsApp을 연결하세요
+msg_wa_template_pending	Meta가 아직 계산서 메시지를 승인하지 않았습니다. 나중에 다시 시도하세요.
+msg_wa_refused	WhatsApp이 이 계산서를 받지 않았습니다. 고객 번호를 확인하세요.
+msg_wa_unavailable	지금은 Khaynjo 클라우드에서 WhatsApp을 사용할 수 없습니다
+msg_wa_bill_already	이 계산서는 이미 WhatsApp으로 보냈습니다
+msg_wa_bill_sent	계산서를 WhatsApp으로 보냈습니다
+msg_wa_bill_unknown	WhatsApp이 응답하지 않았습니다. 계산서를 다시 보내기 전에 고객과의 채팅을 확인하세요.
+msg_wa_link_opened	브라우저에서 WhatsApp 가입 페이지가 열렸습니다. 그곳에서 마친 뒤 '다시 확인'을 누르세요.
+msg_wa_disconnected	WhatsApp 연결이 끊겼습니다
+msg_wa_busy	WhatsApp이 혼잡합니다. 잠시 후 다시 시도하세요.

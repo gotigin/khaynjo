@@ -213,15 +213,6 @@ sms_local_busy	Telefonul este deja căutat
 sms_local_not_allowed	Nu puteți schimba asocierea SMS
 sms_local_not_answering	Telefonul nu a mai răspuns din {time}. SMS rămâne la coadă: țineți telefonul pe Wi-Fi-ul magazinului, cu SMS Gateway deschis. Dacă acum are altă adresă, apăsați «Uită telefonul» și asociați-l din nou.
 sms_local_refused	Telefonul nu mai acceptă această casă (SMS Gateway a fost reinstalat sau această casă a fost ștearsă acolo). SMS rămâne la coadă: apăsați «Uită telefonul» și asociați-l din nou.
-whatsapp_cloud_help	Folosește propriul tău Meta WhatsApp Cloud API. Creează un token System User cu whatsapp_business_messaging (tokenurile temporare din tabloul de bord expiră). Datele rămân doar pe acest Server — niciodată pe casele suplimentare. „Acceptat” înseamnă că Meta a preluat cererea, nu că oaspetele a primit-o.
-whatsapp_phone_id_ph	ID-ul numărului de telefon
-whatsapp_token_ph	Token de acces (lasă gol pentru a-l păstra)
-whatsapp_template_ph	Numele șablonului de notă (opțional)
-whatsapp_template_lang_ph	Limba șablonului (de ex. en)
-whatsapp_enable	Activează
-whatsapp_disable	Oprit
-whatsapp_save	Salvează WhatsApp
-whatsapp_test	Testează conexiunea
 whatsapp_disconnect	Deconectează
 whatsapp_send_bill	Trimite prin WhatsApp
 whatsapp_consent	WhatsApp OK
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	Nu este un rând de unitate
 msg_not_allowed	Nepermis
 msg_not_allowed_for_your_role	Nepermis pentru rolul tău
 msg_not_allowed_to_change_whatsapp	Nu ai voie să schimbi acordul pentru WhatsApp
-msg_not_allowed_to_change_whatsapp_2	Nu ai voie să schimbi setările WhatsApp
 msg_not_allowed_to_send_whatsapp	Nu ai voie să trimiți note prin WhatsApp
-msg_not_allowed_to_test_whatsapp	Nu ai voie să testezi WhatsApp
 msg_not_base64	Nu este base64
 msg_nothing_called_in_stock	Nimic numit „{item}” în stoc
 msg_nothing_to_attach	Nimic de atașat
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} nu are coadă CUPS — adaugă imprima
 msg_unknown_booking_status	Stare necunoscută a rezervării
 msg_unknown_picker_row	Rând de selector necunoscut
 msg_unlock_as_owner_to_change	Deblochează ca Proprietar ca să schimbi marca
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud nu este configurat pe Server
-msg_whatsapp_key_file_is_damaged	Fișierul de chei WhatsApp este deteriorat — «Deconectează» și reconectează
-msg_whatsapp_outcome_unknown_after_upload	Rezultat WhatsApp necunoscut după încărcare — verifică coada de ieșire înainte de a reîncerca ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Rezultat WhatsApp necunoscut — verifică coada de ieșire înainte de a reîncerca ({m})
 msg_windows_does_not_know_the	Windows nu cunoaște imprimanta „{name}”
 msg_write_webp	Scriere WebP: {e}
 msg_you_cannot_change_your_own	Nu îți poți schimba propriile ecrane sau drepturi — întreabă Proprietarul
@@ -1637,8 +1622,6 @@ msg_cannot_open	nu se poate deschide {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	imprimanta Bluetooth {mac} nu poate fi accesată ({err}) — împerecheaz-o mai întâi în setările sistemului
 msg_content_targets_exist_on_android	destinațiile content:// există doar pe Android
 msg_content_write_failed	scrierea content:// a eșuat
-msg_decrypt_failed_reconnect_whatsapp_credential	decriptarea a eșuat — reconectează datele de acces WhatsApp
-msg_encrypt_failed	criptarea a eșuat
 msg_full_patch_missing_books	patch-ului complet îi lipsesc registrele
 msg_held_job_could_not_be	lucrarea reținută {job} nu a putut fi ștearsă (Windows error {code}); citit: {read}
 msg_last_session_mode_must_be	modul ultimei sesiuni trebuie să fie server sau client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	alege imprimanta de bucătărie după nume sau f
 msg_print_worker_failed_to_start	procesul de tipărire nu a pornit ({e})
 msg_print_worker_stopped_restart_the	procesul de tipărire s-a oprit — repornește aplicația, apoi încearcă din nou
 msg_printing_is_not_supported_on	tipărirea nu este acceptată pe acest sistem
-msg_secret_blob_too_short	blobul secret este prea scurt
 msg_the_driver_of_did_not	driverul pentru „{name}” nu și-a dat setările
 msg_the_driver_of_did_not_2	driverul pentru „{name}” nu s-a deschis
 msg_the_driver_of_does_not	driverul pentru „{name}” nu spune ce hârtie are setată
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Chemare ospătar
 msg_xtill_waitlist	Listă de așteptare
 msg_xtill_wallet_spend	Plătește din portofel
 msg_xtill_wallet_top_up	Încarcă portofelul
-msg_xtill_whatsapp_cloud_credentials	Date de acces WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Deconectează WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Setări WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Testează WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Trimite nota pe WhatsApp
 msg_xtill_whatsapp_consent	Consimțământ WhatsApp
 msg_xtill_write_off_credit	Trece creditul la pierdere
@@ -2397,3 +2375,21 @@ rp_total_assets	Total active
 rp_creditors	Creditori (le datorăm)
 rp_total_liabilities	Total datorii
 rp_net_position	Poziție netă (active − datorii)
+wa_connect_help	Conectați numărul WhatsApp Business al magazinului. Notele ajung apoi la clienți ca PDF de pe acel număr. Vine cu un an de cloud în timp real; Meta facturează mesajele WhatsApp direct magazinului.
+wa_connect	Conectează WhatsApp
+wa_check_again	Verifică din nou
+wa_state_connected	Conectat: {name} · {number}
+wa_state_not_connected	Încă nu este conectat niciun număr WhatsApp. Atingeți Conectează WhatsApp pentru a alege sau adăuga numărul magazinului în browser.
+wa_state_review	Meta încă verifică mesajul cu nota. Până la aprobare, nota ajunge doar la clienții care au scris magazinului în ultimele 24 de ore.
+msg_wa_sign_in	Mai întâi conectați-vă la contul Khaynjo din Setări
+msg_wa_needs_live	WhatsApp vine cu un an de cloud în timp real. Acest magazin nu are unul acum.
+msg_wa_not_connected	Mai întâi conectați WhatsApp din Setări
+msg_wa_template_pending	Meta nu a aprobat încă mesajul cu nota. Încercați din nou mai târziu.
+msg_wa_refused	WhatsApp nu a acceptat această notă. Verificați numărul clientului.
+msg_wa_unavailable	WhatsApp nu este disponibil acum din Khaynjo Cloud
+msg_wa_bill_already	Această notă a fost deja trimisă pe WhatsApp
+msg_wa_bill_sent	Notă trimisă pe WhatsApp
+msg_wa_bill_unknown	WhatsApp nu a răspuns. Verificați conversația cu clientul înainte să trimiteți nota din nou.
+msg_wa_link_opened	Înscrierea WhatsApp s-a deschis în browser. Terminați acolo, apoi atingeți Verifică din nou.
+msg_wa_disconnected	WhatsApp deconectat
+msg_wa_busy	WhatsApp este ocupat. Încercați din nou peste câteva momente.

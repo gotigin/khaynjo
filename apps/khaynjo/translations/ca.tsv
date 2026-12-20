@@ -213,15 +213,6 @@ sms_local_busy	Ja s'està cercant el telèfon
 sms_local_not_allowed	No podeu canviar l'emparellament SMS
 sms_local_not_answering	El telèfon no respon des de {time}. L'SMS queda a la cua: mantingueu el telèfon al Wi-Fi de la botiga amb SMS Gateway obert. Si ara té una altra adreça, toqueu «Oblida el telèfon» i torneu-lo a emparellar.
 sms_local_refused	El telèfon ja no accepta aquesta caixa (s'ha reinstal·lat SMS Gateway o s'hi ha eliminat aquesta caixa). L'SMS queda a la cua: toqueu «Oblida el telèfon» i torneu-lo a emparellar.
-whatsapp_cloud_help	Feu servir la vostra pròpia API Meta WhatsApp Cloud. Creeu un testimoni de System User amb whatsapp_business_messaging (els testimonis temporals del tauler caduquen). Les credencials es queden només en aquest Servidor — mai a les caixes extra. «Acceptat» vol dir que Meta ha rebut la sol·licitud, no que el convidat l'hagi rebuda.
-whatsapp_phone_id_ph	ID del número de telèfon
-whatsapp_token_ph	Testimoni d'accés (deixeu-lo en blanc per conservar-lo)
-whatsapp_template_ph	Nom de la plantilla de compte (opcional)
-whatsapp_template_lang_ph	Llengua de la plantilla (p. ex. en)
-whatsapp_enable	Activa
-whatsapp_disable	Desactivat
-whatsapp_save	Desa WhatsApp
-whatsapp_test	Prova la connexió
 whatsapp_disconnect	Desconnecta
 whatsapp_send_bill	Envia per WhatsApp
 whatsapp_consent	WhatsApp D'acord
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	No és una fila d'unitat
 msg_not_allowed	No es permet
 msg_not_allowed_for_your_role	No es permet per al vostre rol
 msg_not_allowed_to_change_whatsapp	No teniu permís per canviar el consentiment de WhatsApp
-msg_not_allowed_to_change_whatsapp_2	No teniu permís per canviar els ajustos de WhatsApp
 msg_not_allowed_to_send_whatsapp	No teniu permís per enviar comptes per WhatsApp
-msg_not_allowed_to_test_whatsapp	No teniu permís per provar WhatsApp
 msg_not_base64	No és base64
 msg_nothing_called_in_stock	No hi ha res anomenat «{item}» a l'estoc
 msg_nothing_to_attach	No hi ha res per adjuntar
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} no té cua de CUPS — afegiu la impre
 msg_unknown_booking_status	Estat de la reserva desconegut
 msg_unknown_picker_row	Fila del selector desconeguda
 msg_unlock_as_owner_to_change	Desbloquegeu com a propietari per canviar la marca
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud no està configurat al servidor
-msg_whatsapp_key_file_is_damaged	El fitxer de claus de WhatsApp està malmès — «Desconnecta» i torneu-vos a connectar
-msg_whatsapp_outcome_unknown_after_upload	Resultat de WhatsApp desconegut després de pujar — reviseu la safata de sortida abans de tornar-ho a provar ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	Resultat de WhatsApp desconegut — reviseu la safata de sortida abans de tornar-ho a provar ({m})
 msg_windows_does_not_know_the	Windows no coneix la impressora «{name}»
 msg_write_webp	Escriu WebP: {e}
 msg_you_cannot_change_your_own	No podeu canviar les vostres pròpies pantalles o permisos — demaneu-ho al propietari
@@ -1637,8 +1622,6 @@ msg_cannot_open	no es pot obrir {port}: {e}
 msg_cannot_reach_bluetooth_printer_pair	no s'arriba a la impressora Bluetooth {mac} ({err}) — primer aparelleu-la als ajustos del sistema
 msg_content_targets_exist_on_android	les destinacions content:// només existeixen a Android
 msg_content_write_failed	ha fallat l'escriptura a content://
-msg_decrypt_failed_reconnect_whatsapp_credential	ha fallat el desxifratge — torneu a connectar les credencials de WhatsApp
-msg_encrypt_failed	ha fallat el xifratge
 msg_full_patch_missing_books	al pedaç complet li falten els llibres
 msg_held_job_could_not_be	no s'ha pogut esborrar la impressió retinguda {job} (Windows error {code}); llegit: {read}
 msg_last_session_mode_must_be	el mode de l'última sessió ha de ser server o client
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	trieu la impressora de cuina pel nom, o feu serv
 msg_print_worker_failed_to_start	el procés d'impressió no s'ha pogut iniciar ({e})
 msg_print_worker_stopped_restart_the	el procés d'impressió s'ha aturat — reinicieu l'app i torneu-ho a provar
 msg_printing_is_not_supported_on	la impressió no és compatible amb aquest sistema
-msg_secret_blob_too_short	el bloc secret és massa curt
 msg_the_driver_of_did_not	el controlador de «{name}» no ha donat la seva configuració
 msg_the_driver_of_did_not_2	el controlador de «{name}» no s'ha obert
 msg_the_driver_of_does_not	el controlador de «{name}» no diu quin paper té configurat
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	Crida al cambrer
 msg_xtill_waitlist	Llista d'espera
 msg_xtill_wallet_spend	Pagament amb la cartera
 msg_xtill_wallet_top_up	Recarregar la cartera
-msg_xtill_whatsapp_cloud_credentials	Credencials de WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	Desconnectar WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	Configuració de WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	Prova de WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	Enviar el compte per WhatsApp
 msg_xtill_whatsapp_consent	Consentiment de WhatsApp
 msg_xtill_write_off_credit	Donar de baixa un crèdit
@@ -2397,3 +2375,21 @@ rp_total_assets	Total actius
 rp_creditors	Creditors (els devem)
 rp_total_liabilities	Total passius
 rp_net_position	Posició neta (actius − passius)
+wa_connect_help	Connecteu el número de WhatsApp Business propi de la botiga. Així els comptes arriben als clients en PDF des d'aquest número. Inclou un any de núvol en directe; Meta factura els missatges de WhatsApp directament a la botiga.
+wa_connect	Connecta WhatsApp
+wa_check_again	Torna a comprovar
+wa_state_connected	Connectat: {name} · {number}
+wa_state_not_connected	Encara no hi ha cap número de WhatsApp connectat. Toqueu Connecta WhatsApp per triar o afegir el número de la botiga al navegador.
+wa_state_review	Meta encara revisa el missatge del compte. Fins que no s'aprovi, un compte només arriba als clients que han escrit a la botiga en les darreres 24 hores.
+msg_wa_sign_in	Primer inicieu la sessió al vostre compte de Khaynjo a Ajustos
+msg_wa_needs_live	WhatsApp s'inclou amb un any de núvol en directe. Ara aquesta botiga no en té.
+msg_wa_not_connected	Primer connecteu WhatsApp a Ajustos
+msg_wa_template_pending	Meta encara no ha aprovat el missatge del compte. Torneu-ho a provar més tard.
+msg_wa_refused	WhatsApp no ha acceptat aquest compte. Comproveu el número del client.
+msg_wa_unavailable	WhatsApp no està disponible ara mateix des de Khaynjo Cloud
+msg_wa_bill_already	Aquest compte ja s'ha enviat per WhatsApp
+msg_wa_bill_sent	Compte enviat per WhatsApp
+msg_wa_bill_unknown	WhatsApp no ha respost. Comproveu el xat del client abans de tornar a enviar el compte.
+msg_wa_link_opened	El registre de WhatsApp s'ha obert al navegador. Acabeu-lo allà i després toqueu Torna a comprovar.
+msg_wa_disconnected	WhatsApp desconnectat
+msg_wa_busy	WhatsApp està ocupat. Torneu-ho a provar d'aquí a un moment.

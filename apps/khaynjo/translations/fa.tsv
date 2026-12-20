@@ -213,15 +213,6 @@ sms_local_busy	گوشی از پیش در حال یافتن است
 sms_local_not_allowed	تغییر جفت‌سازی پیامک مجاز نیست
 sms_local_not_answering	گوشی از ساعت {time} پاسخ نداده است. پیامک در صف می‌ماند: گوشی را با SMS Gateway باز روی Wi-Fi فروشگاه نگه دارید. اگر اکنون نشانی دیگری دارد، «فراموش کردن گوشی» را بزنید و دوباره جفت کنید.
 sms_local_refused	گوشی دیگر این صندوق را نمی‌پذیرد (SMS Gateway دوباره نصب شده یا این صندوق در آن حذف شده است). پیامک در صف می‌ماند: «فراموش کردن گوشی» را بزنید و دوباره جفت کنید.
-whatsapp_cloud_help	از Meta WhatsApp Cloud API خودتان استفاده کنید. یک توکن System User با whatsapp_business_messaging بسازید (توکن‌های موقت داشبورد منقضی می‌شوند). این اطلاعات فقط روی همین سرور می‌ماند — هرگز روی صندوق‌های اضافه نمی‌رود. «پذیرفته شد» یعنی Meta درخواست را گرفته است، نه اینکه مهمان پیام را دریافت کرده باشد.
-whatsapp_phone_id_ph	شناسهٔ شماره تلفن
-whatsapp_token_ph	توکن دسترسی (برای نگه داشتن همان، خالی بگذارید)
-whatsapp_template_ph	نام قالب صورتحساب (اختیاری)
-whatsapp_template_lang_ph	زبان قالب (مثلاً en)
-whatsapp_enable	روشن کردن
-whatsapp_disable	خاموش
-whatsapp_save	ذخیرهٔ WhatsApp
-whatsapp_test	آزمایش اتصال
 whatsapp_disconnect	قطع اتصال
 whatsapp_send_bill	ارسال با WhatsApp
 whatsapp_consent	WhatsApp تأیید
@@ -1546,9 +1537,7 @@ msg_not_a_unit_row	سطر واحد نیست
 msg_not_allowed	مجاز نیست
 msg_not_allowed_for_your_role	برای نقش شما مجاز نیست
 msg_not_allowed_to_change_whatsapp	اجازهٔ تغییر رضایت WhatsApp را ندارید
-msg_not_allowed_to_change_whatsapp_2	اجازهٔ تغییر تنظیمات WhatsApp را ندارید
 msg_not_allowed_to_send_whatsapp	اجازهٔ فرستادن صورتحساب با WhatsApp را ندارید
-msg_not_allowed_to_test_whatsapp	اجازهٔ آزمودن WhatsApp را ندارید
 msg_not_base64	base64 نیست
 msg_nothing_called_in_stock	چیزی به نام «{item}» در انبار نیست
 msg_nothing_to_attach	چیزی برای پیوست نیست
@@ -1619,10 +1608,6 @@ msg_usb_has_no_cups_queue	USB {vid}:{pid} صف CUPS ندارد — چاپگر ر
 msg_unknown_booking_status	وضعیت رزرو ناشناخته
 msg_unknown_picker_row	سطر انتخاب ناشناخته
 msg_unlock_as_owner_to_change	برای تغییر نشان، به‌عنوان «مالک» قفل را باز کنید
-msg_whatsapp_cloud_is_not_configured	WhatsApp Cloud روی سرور تنظیم نشده است
-msg_whatsapp_key_file_is_damaged	پروندهٔ کلید WhatsApp آسیب دیده است — «قطع اتصال» و دوباره وصل کنید
-msg_whatsapp_outcome_unknown_after_upload	نتیجهٔ WhatsApp پس از بارگذاری نامعلوم است — پیش از تلاش دوباره صندوق خروجی را بررسی کنید ({m})
-msg_whatsapp_outcome_unknown_inspect_outbox	نتیجهٔ WhatsApp نامعلوم است — پیش از تلاش دوباره صندوق خروجی را بررسی کنید ({m})
 msg_windows_does_not_know_the	Windows چاپگر «{name}» را نمی‌شناسد
 msg_write_webp	نوشتن WebP: {e}
 msg_you_cannot_change_your_own	نمی‌توانید صفحه‌ها یا حقوق خودتان را تغییر دهید — از «مالک» بخواهید
@@ -1637,8 +1622,6 @@ msg_cannot_open	{port} باز نمی‌شود: {e}
 msg_cannot_reach_bluetooth_printer_pair	به چاپگر Bluetooth {mac} دسترسی نیست ({err}) — نخست آن را در تنظیمات سیستم جفت کنید
 msg_content_targets_exist_on_android	مقصدهای content:// فقط روی Android هستند
 msg_content_write_failed	نوشتن content:// ناموفق بود
-msg_decrypt_failed_reconnect_whatsapp_credential	رمزگشایی ناموفق بود — اعتبارنامه‌های WhatsApp را دوباره وصل کنید
-msg_encrypt_failed	رمزگذاری ناموفق بود
 msg_full_patch_missing_books	وصلهٔ کامل دفترها را ندارد
 msg_held_job_could_not_be	کار نگه‌داشته‌شدهٔ {job} حذف نشد (Windows error {code})؛ خوانده‌شده: {read}
 msg_last_session_mode_must_be	حالت آخرین نشست باید server یا client باشد
@@ -1653,7 +1636,6 @@ msg_pick_the_kitchen_printer_by	چاپگر آشپزخانه را با نام ا�
 msg_print_worker_failed_to_start	کارگزار چاپ آغاز نشد ({e})
 msg_print_worker_stopped_restart_the	کارگزار چاپ ایستاد — برنامه را دوباره باز کنید، سپس دوباره بکوشید
 msg_printing_is_not_supported_on	چاپ روی این سیستم پشتیبانی نمی‌شود
-msg_secret_blob_too_short	دادهٔ رمز بیش از حد کوتاه است
 msg_the_driver_of_did_not	درایور «{name}» تنظیماتش را نداد
 msg_the_driver_of_did_not_2	درایور «{name}» باز نشد
 msg_the_driver_of_does_not	درایور «{name}» نمی‌گوید روی کدام کاغذ تنظیم شده است
@@ -2137,10 +2119,6 @@ msg_xtill_waiter_call	صدازدن پیشخدمت
 msg_xtill_waitlist	فهرست انتظار
 msg_xtill_wallet_spend	خرج از کیف پول
 msg_xtill_wallet_top_up	شارژ کیف پول
-msg_xtill_whatsapp_cloud_credentials	اطلاعات ورود WhatsApp Cloud
-msg_xtill_whatsapp_cloud_disconnect	قطع اتصال WhatsApp Cloud
-msg_xtill_whatsapp_cloud_settings	تنظیمات WhatsApp Cloud
-msg_xtill_whatsapp_cloud_test	آزمایش WhatsApp Cloud
 msg_xtill_whatsapp_bill_send	فرستادن صورتحساب با WhatsApp
 msg_xtill_whatsapp_consent	رضایت WhatsApp
 msg_xtill_write_off_credit	سوخت کردن اعتبار
@@ -2397,3 +2375,21 @@ rp_total_assets	جمع دارایی‌ها
 rp_creditors	بستانکاران (ما به آن‌ها بدهکاریم)
 rp_total_liabilities	جمع بدهی‌ها
 rp_net_position	وضعیت خالص (دارایی‌ها − بدهی‌ها)
+wa_connect_help	شماره WhatsApp Business خودِ فروشگاه را متصل کنید. سپس صورتحساب‌ها به‌صورت PDF از همان شماره برای مشتریان فرستاده می‌شوند. همراه با یک سال ابر زنده ارائه می‌شود؛ Meta هزینه پیام‌های WhatsApp را مستقیماً از فروشگاه می‌گیرد.
+wa_connect	اتصال WhatsApp
+wa_check_again	بررسی دوباره
+wa_state_connected	متصل: {name} · {number}
+wa_state_not_connected	هنوز هیچ شماره WhatsApp متصل نشده است. روی «اتصال WhatsApp» بزنید تا شماره فروشگاه را در مرورگر خود انتخاب یا اضافه کنید.
+wa_state_review	Meta هنوز در حال بررسی پیام صورتحساب است. تا زمان تأیید، صورتحساب فقط به مشتریانی می‌رسد که در ۲۴ ساعت گذشته به فروشگاه پیام داده‌اند.
+msg_wa_sign_in	ابتدا در تنظیمات وارد حساب Khaynjo خود شوید
+msg_wa_needs_live	WhatsApp همراه با یک سال ابر زنده ارائه می‌شود. این فروشگاه اکنون آن را ندارد.
+msg_wa_not_connected	ابتدا در تنظیمات، WhatsApp را متصل کنید
+msg_wa_template_pending	Meta هنوز پیام صورتحساب را تأیید نکرده است. بعداً دوباره امتحان کنید.
+msg_wa_refused	WhatsApp این صورتحساب را نپذیرفت. شماره مشتری را بررسی کنید.
+msg_wa_unavailable	WhatsApp در حال حاضر از طریق ابر Khaynjo در دسترس نیست
+msg_wa_bill_already	این صورتحساب قبلاً با WhatsApp فرستاده شده است
+msg_wa_bill_sent	صورتحساب با WhatsApp فرستاده شد
+msg_wa_bill_unknown	WhatsApp پاسخی نداد. پیش از فرستادن دوباره صورتحساب، گفتگوی مشتری را بررسی کنید.
+msg_wa_link_opened	ثبت‌نام WhatsApp در مرورگر شما باز شد. آنجا کار را تمام کنید، سپس روی «بررسی دوباره» بزنید.
+msg_wa_disconnected	اتصال WhatsApp قطع شد
+msg_wa_busy	WhatsApp مشغول است. چند لحظه دیگر دوباره امتحان کنید.
