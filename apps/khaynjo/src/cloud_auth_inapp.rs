@@ -18,10 +18,10 @@
 //!   Integrity) that this app cannot yet produce, so production builds do not
 //!   offer phone until that exists.
 //! - Federated: a provider is offered only when it is switched on in
-//!   `env/<env>.env` — Google and GitHub by their native OAuth client
-//!   (`KHAYNJO_OAUTH_<PROVIDER>_CLIENT_ID`, and `_CLIENT_SECRET` where the
-//!   provider demands one even of installed apps), Microsoft by
-//!   `KHAYNJO_OAUTH_MICROSOFT_ENABLED=1` (see [`sign_in_with_provider`]) —,
+//!   `env/<env>.env` — Google by its native OAuth client
+//!   (`KHAYNJO_OAUTH_GOOGLE_CLIENT_ID` and `_CLIENT_SECRET`), Microsoft and
+//!   GitHub by `KHAYNJO_OAUTH_<PROVIDER>_ENABLED=1` (Firebase's own client,
+//!   see [`sign_in_with_provider`]) —,
 //!   this build's side has its endpoints (`endpoints::idp_endpoints`:
 //!   production only — the local stack has no identity provider) and the
 //!   device can open the system browser (`cloud_auth::can_open_browser`,
@@ -83,10 +83,7 @@ impl Provider {
             // Firebase's own Microsoft client does the code exchange
             // (`sign_in_via_firebase`): the app holds no client of its own.
             Provider::Microsoft => return None,
-            Provider::GitHub => (
-                option_env!("KHAYNJO_OAUTH_GITHUB_CLIENT_ID"),
-                option_env!("KHAYNJO_OAUTH_GITHUB_CLIENT_SECRET"),
-            ),
+            Provider::GitHub => return None,
         };
         let id = id.map(str::trim).filter(|s| !s.is_empty())?;
         Some((id, secret.map(str::trim).filter(|s| !s.is_empty())))
@@ -96,6 +93,7 @@ impl Provider {
     fn configured(self) -> bool {
         match self {
             Provider::Microsoft => switched_on(option_env!("KHAYNJO_OAUTH_MICROSOFT_ENABLED")),
+            Provider::GitHub => switched_on(option_env!("KHAYNJO_OAUTH_GITHUB_ENABLED")),
             _ => self.client().is_some(),
         }
     }
@@ -568,16 +566,18 @@ pub fn exchange_code(
 /// loopback address, token to Firebase. `open` opens a URL in the browser.
 /// Blocks (run it off the UI thread); `cancel` stops the wait.
 ///
-/// Microsoft goes through Firebase's own client ([`sign_in_via_firebase`]):
-/// Firebase does not take a Microsoft token the app got itself (it cannot
-/// check whom a Microsoft access token was issued to), so it must make the
-/// code exchange itself.
+/// Microsoft and GitHub go through Firebase's own client
+/// ([`sign_in_via_firebase`]). Firebase does not take a Microsoft token the
+/// app got itself (it cannot check whom a Microsoft access token was issued
+/// to); for GitHub it saves a second OAuth app and its secret. Google keeps
+/// the app's own Desktop client: Firebase's Google client is a web client,
+/// which matches a loopback redirect only on a fixed port.
 pub fn sign_in_with_provider(
     provider: Provider,
     open: impl Fn(&str) -> Result<(), String>,
     cancel: &AtomicBool,
 ) -> Result<(AuthSession, bool), String> {
-    if provider == Provider::Microsoft {
+    if matches!(provider, Provider::Microsoft | Provider::GitHub) {
         if !provider.available() {
             return Err(format!("{} sign-in is not set up in this build.", provider.name()));
         }
@@ -641,19 +641,23 @@ fn state_of(auth_uri: &str) -> Option<String> {
     auth_uri.split_once('?').and_then(|(_, q)| query_param(q, "state")).filter(|s| !s.is_empty())
 }
 
-/// The loopback redirect for a Firebase-made consent page. `localhost`, not
-/// 127.0.0.1: Microsoft matches a `localhost` redirect on any port, but
-/// 127.0.0.1 only on the port it was registered with. The trailing `/` is
-/// what the browser comes back to, and Firebase swaps the code with the
-/// redirect read from `requestUri` — the two must be the same address.
-pub fn firebase_loopback_uri(port: u16) -> String {
-    format!("http://localhost:{port}/")
+/// The loopback redirect for a Firebase-made consent page, as each provider
+/// matches one on any port: Microsoft only `localhost` (127.0.0.1 only on
+/// the port it was registered with), GitHub `127.0.0.1` (registered as
+/// `http://127.0.0.1/`). The trailing `/` is what the browser comes back
+/// to, and Firebase swaps the code with the redirect read from `requestUri`
+/// — the two must be the same address.
+pub fn firebase_loopback_uri(provider: Provider, port: u16) -> String {
+    match provider {
+        Provider::Microsoft => format!("http://localhost:{port}/"),
+        _ => format!("http://127.0.0.1:{port}/"),
+    }
 }
 
-/// Microsoft: Firebase builds the consent page for its own client (the one
-/// the website uses), the browser comes back to this device, and Firebase
-/// swaps the code with that client's secret. The owner's only step: the
-/// redirect `http://localhost` on that client (env/production.env).
+/// Microsoft / GitHub: Firebase builds the consent page for its own client
+/// (the one the website uses), the browser comes back to this device, and
+/// Firebase swaps the code with that client's secret. The owner's only
+/// step: the loopback redirect on that client (docs/SOCIAL_SIGN_IN.md).
 fn sign_in_via_firebase(
     provider: Provider,
     open: impl Fn(&str) -> Result<(), String>,
@@ -666,7 +670,7 @@ fn sign_in_via_firebase(
     if let Ok(v6) = TcpListener::bind(("::1", port)) {
         listeners.push(v6);
     }
-    let continue_uri = firebase_loopback_uri(port);
+    let continue_uri = firebase_loopback_uri(provider, port);
     let (auth_uri, session_id) = create_auth_uri(provider, &continue_uri)?;
     let state = state_of(&auth_uri).ok_or_else(|| "Sign-in did not finish. Try again.".to_string())?;
     open(&auth_uri)?;
@@ -694,10 +698,11 @@ mod tests {
 
     #[test]
     fn microsoft_goes_through_firebase_and_needs_only_its_switch() {
-        assert!(Provider::Microsoft.client().is_none());
+        assert!(Provider::Microsoft.client().is_none() && Provider::GitHub.client().is_none());
         assert!(switched_on(Some(" 1 ")) && switched_on(Some("true")) && switched_on(Some("YES")));
         assert!(!switched_on(None) && !switched_on(Some("")) && !switched_on(Some("0")));
-        assert_eq!(firebase_loopback_uri(53123), "http://localhost:53123/");
+        assert_eq!(firebase_loopback_uri(Provider::Microsoft, 53123), "http://localhost:53123/");
+        assert_eq!(firebase_loopback_uri(Provider::GitHub, 53123), "http://127.0.0.1:53123/");
         assert_eq!(
             state_of("https://login.microsoftonline.com/common/oauth2/v2.0/authorize?response_type=code&state=AMb%2Fx_1&scope=openid").as_deref(),
             Some("AMb/x_1")

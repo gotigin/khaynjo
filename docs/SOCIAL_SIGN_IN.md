@@ -10,15 +10,12 @@ Firebase project: `khaynjo-2b2a2`. Work in this order (least effort first).
 
 ## Where the values go
 
-- Client ids and switches: `apps/khaynjo/env/production.env` (in git).
+- Switches: `apps/khaynjo/env/production.env` (in git).
 - Google: the downloaded client JSON at `local/khaynjo-desktop-client-secret.json`
-  (repo root), on the machine that builds the release packages.
-- Other client secrets: `apps/khaynjo/env/production.local.env` on that machine. Git ignores it. The repo is public, and Google
-  and GitHub revoke secrets they find in public code. The build reads this
-  file after `production.env`.
-
-An installed app's "secret" is still inside the shipped binary (RFC 8252
-says so); keeping it off GitHub only stops the automatic revocation.
+  (repo root, git-ignored) on the machine that builds the release packages. The
+  repo is public, and Google revokes client secrets it finds in public code.
+  `env/production.local.env` (git-ignored too) can override any value.
+- Microsoft and GitHub need no values: Firebase's own apps do the exchange.
 
 ## 1. Microsoft: one redirect address, nothing to copy
 
@@ -31,8 +28,8 @@ whom the token was issued to). That app's client id is
    Microsoft sign-in for the website.
 2. App registrations → All applications → open the app whose Application
    (client) ID is `8ce08714-637d-4a0c-9790-69ec641fa3be`.
-3. Authentication → under **Web** (it already lists
-   `https://khaynjo-2b2a2.firebaseapp.com/__/auth/handler`) → Add URI →
+3. Authentication → under **Web** (it already lists the website's
+   `/__/auth/handler` address) → Add URI →
    `http://localhost` → Save. Do not add it under "Mobile and desktop
    applications": Firebase swaps the code with the app's secret, which only
    a Web address allows.
@@ -54,25 +51,26 @@ Firebase takes ID tokens from any client in its own project, so there is no
 Firebase step. The consent screen is the one the website already uses. Its
 Audience must say **In production**, or only test users can sign in.
 
-## 3. GitHub: a second OAuth app (id and secret)
+## 3. GitHub: Khaynjo's own OAuth app, used by Firebase
 
-A GitHub OAuth app has a single callback address. The app Firebase uses for the
-website (`Ov23liixcTnO0YtDLgT1`) needs Firebase's address there, so the
-Khaynjo app needs an OAuth app of its own.
+Firebase's own GitHub OAuth app does the sign-in, as for Microsoft. Until
+2026-12-20 Firebase used the **Wadhu** OAuth app (`Ov23liixcTnO0YtDLgT1`), so
+GitHub asked khaynjo.com users to authorize "Wadhu". Khaynjo gets its own app,
+used by both the website and the app:
 
-1. Open <https://github.com/settings/applications/new>. If the website's app
-   belongs to an organization, use its Settings → Developer settings → OAuth
-   Apps → New OAuth App instead.
-2. Application name `Khaynjo app`; Homepage URL `https://khaynjo.com`;
-   Authorization callback URL `http://127.0.0.1/`; leave Enable Device Flow
-   off → Register application.
-3. Copy the **Client ID**. Generate a new client secret and copy it.
-4. `production.env`: `KHAYNJO_OAUTH_GITHUB_CLIENT_ID=<client id>`.
-   `production.local.env`: `KHAYNJO_OAUTH_GITHUB_CLIENT_SECRET=<secret>`.
+1. github.com/organizations/gotigin/settings/applications → New OAuth app.
+   Name `Khaynjo`, homepage `https://khaynjo.com`.
+2. Add both redirect URIs: `https://khaynjo.com/__/auth/handler` (the website;
+   its Firebase `authDomain` is khaynjo.com) and `http://127.0.0.1/` (the app,
+   any port). Leave wildcard
+   matching off. Untick "Expire user access tokens". Register, then generate a
+   client secret.
+3. Firebase console → Authentication → Sign-in method → GitHub: paste the new
+   Client ID and secret, then Save. The secret is kept only in Firebase.
+4. In `production.env` set `KHAYNJO_OAUTH_GITHUB_ENABLED=1`.
 
-GitHub accepts any port on the `127.0.0.1` callback. Firebase is given the
-GitHub access token. Its docs do not say whether it requires the token to come
-from its own GitHub app, so the first real sign-in is the test.
+Existing GitHub accounts stay as they are, because Firebase keys them by the
+GitHub user, not by the app. Leave the Wadhu app alone.
 
 ## Check each one
 
@@ -81,8 +79,8 @@ button, finish in the browser, and come back. What you may see:
 
 | Message | Meaning |
 |---|---|
-| Browser says the redirect address is not registered (Microsoft `AADSTS50011`, GitHub "redirect_uri is not associated", Google `redirect_uri_mismatch`) | Step 3 of that provider was not saved |
-| "The provider's answer was not accepted" | Firebase refused the token. For GitHub this means Firebase wants its own app, so report it |
+| Browser says the redirect address is not registered (Microsoft `AADSTS50011`, GitHub "redirect_uri is not associated", Google `redirect_uri_mismatch`) | The redirect address of that provider was not saved |
+| "The provider's answer was not accepted" | Firebase or the provider refused the answer; report it with the time |
 | "That email already has a Khaynjo account with another sign-in method" | Expected: link the provider on khaynjo.com/account first |
 
 Test with no network (none needed): `cargo test -p kumkaj-khaynjo --lib -- cloud_auth_inapp`.
