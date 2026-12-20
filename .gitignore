@@ -38,6 +38,8 @@
 # Secrets / local env overrides (tracked templates live in env/*.env)
 .env
 .env.*
+# Per-machine values baked into a build, never committed (apps/*/build.rs)
+**/env/*.local.env
 !.env.example
 # Local Stripe/Paddle sandbox wiring (may contain whsec / helpers)
 Internal/stripe-sandbox-*.env
