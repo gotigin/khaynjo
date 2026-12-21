@@ -52,7 +52,6 @@ pub struct BillingPublicConfig {
 
 #[derive(Debug, Serialize)]
 pub struct CheckoutResponse {
-    /// Empty for a house account's checkout, which keeps no row.
     pub checkout_id: String,
     pub provider: &'static str,
     pub mode: &'static str,
@@ -254,6 +253,11 @@ pub async fn start_checkout(
             )
             .await
         }
+        // Never enabled (`provider_enabled`): refused above.
+        Provider::House => Err(BillingError::refused(
+            code::PROVIDER_UNAVAILABLE,
+            "this payment provider is not set up on this API",
+        )),
     };
     let created = match created {
         Ok(created) => created,
@@ -270,7 +274,7 @@ pub async fn start_checkout(
 
     let transaction_id = match provider {
         Provider::Paddle => Some(created.external_id.clone()),
-        Provider::Mock => None,
+        Provider::Mock | Provider::House => None,
     };
 
     Ok(CheckoutResponse {
@@ -287,9 +291,11 @@ pub async fn start_checkout(
     })
 }
 
-/// A house account's checkout (`crate::house`): complete at once, free. No
-/// gateway, no checkout row (so no revenue and no agent commission): the
-/// shop gets the open-ended house row its owner's sign-in already keeps.
+/// A house account's checkout (`crate::house`): the same checkout as
+/// anyone's (the same offers, sizes and checks, the same row), priced 0 and
+/// activated at once by the same activation a payment runs, so the shop gets
+/// a year that ends and renews like a paid one. No gateway and no agent: no
+/// revenue and no commission.
 async fn house_checkout(
     pool: &PgPool,
     cfg: &BillingConfig,
@@ -297,6 +303,9 @@ async fn house_checkout(
     req: &CheckoutRequest,
 ) -> Result<CheckoutResponse, BillingError> {
     let plan_id = req.plan_id.as_str();
+    db::plan_by_id(pool, plan_id)
+        .await?
+        .ok_or_else(|| BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER))?;
     let books_id = parse_checkout_books_id(plan_id, req.books_id.as_deref())?;
     if plan_id == pricing::OFFER_LIVE_CLOUD && books_id.is_none() {
         return Err(BillingError::refused(code::BOOKS_ID_REQUIRED, MSG_BOOKS_ID_REQUIRED));
@@ -304,17 +313,43 @@ async fn house_checkout(
     if let Some(bid) = books_id {
         require_owned_book(pool, account.account_id, bid).await?;
     }
-    crate::house::keep_shops_live(pool, account.account_id).await?;
-    tracing::info!(account = %account.account_id, ?books_id, plan_id, "house checkout: free");
+    let (quota_gb, speed_mbps, _list_paise) =
+        resolve_checkout_price(pool, account.account_id, books_id, req).await?;
+
+    let provider = Provider::House;
+    let checkout_id = Uuid::new_v4();
+    db::reserve_checkout(
+        pool,
+        checkout_id,
+        account.account_id,
+        plan_id,
+        provider.as_str(),
+        quota_gb,
+        speed_mbps,
+        0,
+        books_id,
+    )
+    .await?;
+    db::finish_checkout_start(pool, checkout_id, &format!("house_{checkout_id}"), "").await?;
+    let outcome = activate_subscription(
+        pool,
+        provider,
+        checkout_id,
+        None,
+        &format!("house.free.{checkout_id}"),
+        serde_json::json!({ "checkout_id": checkout_id, "free": true }),
+    )
+    .await?;
+    tracing::info!(account = %account.account_id, ?books_id, plan_id, outcome = outcome.as_str(), "house checkout: free");
     Ok(CheckoutResponse {
-        checkout_id: String::new(),
-        provider: crate::house::PROVIDER,
+        checkout_id: checkout_id.to_string(),
+        provider: provider.as_str(),
         mode: cfg.mode.as_str(),
         url: String::new(),
         plan_id: plan_id.to_string(),
         price_inr_paise: 0,
-        quota_gb: None,
-        speed_mbps: None,
+        quota_gb,
+        speed_mbps,
         support_credit_paise: 0,
         transaction_id: None,
     })

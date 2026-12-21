@@ -606,7 +606,33 @@ async fn billing_checkout(
         purchase_role: body.purchase_role,
     };
     match billing::start_checkout(&state.pool, cfg, &account, &req, provider).await {
-        Ok(out) => Json(out).into_response(),
+        Ok(out) => {
+            // A house account's checkout is already activated (free): the
+            // same confirmation mail as a paid one, with its end date.
+            if out.provider == crate::house::PROVIDER {
+                if let (Ok(Some(sub)), Some(email)) = (
+                    db::subscription_for(&state.pool, account.account_id).await,
+                    account.email.as_ref(),
+                ) {
+                    let title = db::plan_by_id(&state.pool, &sub.plan_id)
+                        .await
+                        .ok()
+                        .flatten()
+                        .map(|p| p.title)
+                        .unwrap_or_else(|| sub.plan_id.clone());
+                    let ends = sub
+                        .ends_at
+                        .map(|t| t.to_rfc3339())
+                        .unwrap_or_else(|| chrono::Utc::now().to_rfc3339());
+                    if let Err(e) =
+                        crate::mail::send_plan_activated(&state.mail, email, &title, &ends).await
+                    {
+                        tracing::warn!(error = %e, "house checkout: plan confirmation email failed");
+                    }
+                }
+            }
+            Json(out).into_response()
+        }
         Err(e) => e.into_response(),
     }
 }
@@ -770,9 +796,7 @@ async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Acc
     )
     .await
     .map_err(|e| api::internal("find or create the account", e))?;
-    crate::house::on_sign_in(&state.pool, &state.house, &claims, account)
-        .await
-        .map_err(|e| api::internal("keep the house account's shops live", e))
+    Ok(crate::house::on_sign_in(&state.house, &claims, account))
 }
 
 fn bearer_token(headers: &HeaderMap) -> Option<String> {

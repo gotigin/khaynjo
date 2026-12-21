@@ -2371,26 +2371,48 @@ async fn pg_whatsapp_end_to_end_with_a_dev_wadhu_connect() {
     assert_eq!(st["connected"], false, "{st}");
 }
 
-/// House accounts: every shop the house account owns is live cloud with no
-/// end, a checkout is free at once (no checkout row, no payment), and
-/// nobody else gets either. Taking the email off the list ends its rows.
+/// House accounts are customers like any other: a shop has no cloud until
+/// it is bought, a year bought ends and renews like a paid one. Only the
+/// price differs: the checkout completes at once for 0, with no gateway,
+/// revenue or commission. Nobody else gets that price.
 #[tokio::test]
 #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
-async fn pg_a_house_account_is_always_live_and_buys_free() {
+async fn pg_a_house_account_buys_like_anyone_for_free() {
     let api = &Api::start(MOCK_BILLING).await;
     let house = HOUSE_WHO;
     let stranger = someone("owner");
     let stranger = stranger.as_str();
 
-    // A new shop is live from the moment it is registered.
+    // A new shop has no cloud until it is bought, as anyone's.
     let shop = api.shop(house, Some("Staff test shop")).await;
+    assert_eq!(api.entitlement(house, shop).await, Value::Null);
+    let status = api.ok("GET", &format!("/v1/sync/books/{shop}/status"), house, None).await;
+    assert_eq!(status["messaging_allowed"], json!(false), "{status}");
+
+    // The checkout is free and done at once, whichever provider is asked.
+    let checkout = |provider: &'static str, quota: i32| {
+        json!({ "plan_id": "live_cloud", "books_id": shop, "quota_gb": quota, "speed_mbps": 10.0, "provider": provider })
+    };
+    let got = api.ok("POST", "/v1/billing/checkout", house, Some(checkout("paddle", 50))).await;
+    assert_eq!((&got["provider"], &got["price_inr_paise"], &got["url"]), (&json!("house"), &json!(0), &json!("")), "{got}");
+    assert_eq!((&got["quota_gb"], &got["speed_mbps"]), (&json!(50), &json!(10.0)), "{got}");
+    let first: Uuid = got["checkout_id"].as_str().unwrap().parse().unwrap();
+    assert_eq!(api.checkout_status(first).await, "completed");
+    let price: Option<i64> = sqlx::query_scalar("SELECT price_inr_paise FROM billing_checkouts WHERE checkout_id = $1")
+        .bind(first)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(price, Some(0), "no revenue");
+
+    // A year, like a paid one: it ends, and sync and WhatsApp are open.
     let ent = api.entitlement(house, shop).await;
-    assert_eq!(ent["plan_id"], json!("live_cloud"), "{ent}");
-    assert_eq!((&ent["state"], &ent["ends_at"]), (&json!("live"), &Value::Null), "{ent}");
-    assert_eq!(ent["includes_support"], json!(true));
+    assert_eq!((&ent["plan_id"], &ent["state"]), (&json!("live_cloud"), &json!("live")), "{ent}");
+    let ends: DateTime<Utc> = ent["ends_at"].as_str().expect("an end date").parse().unwrap();
+    let year = ends - Utc::now();
+    assert!(year > chrono::Duration::days(364) && year <= chrono::Duration::days(365), "{ent}");
     let status = api.ok("GET", &format!("/v1/sync/books/{shop}/status"), house, None).await;
     assert_eq!(status["messaging_allowed"], json!(true));
-    // Sync is open: a device registers and pushes.
     let device = api.device(house, shop).await;
     let pushed = api
         .ok(
@@ -2402,23 +2424,22 @@ async fn pg_a_house_account_is_always_live_and_buys_free() {
         .await;
     assert_eq!(counts(&pushed).0, 1, "{pushed}");
 
-    // A checkout is free and done at once: no gateway, no row, no revenue.
-    let before: i64 = sqlx::query_scalar("SELECT count(*) FROM billing_checkouts").fetch_one(&api.pool).await.unwrap();
-    for provider in ["mock", "paddle"] {
-        let got = api
-            .ok(
-                "POST",
-                "/v1/billing/checkout",
-                house,
-                Some(json!({ "plan_id": "live_cloud", "books_id": shop, "quota_gb": 50, "speed_mbps": 10.0, "provider": provider })),
-            )
-            .await;
-        assert_eq!((&got["provider"], &got["price_inr_paise"]), (&json!("house"), &json!(0)), "{got}");
-        assert_eq!(got["checkout_id"], json!(""));
-    }
-    let after: i64 = sqlx::query_scalar("SELECT count(*) FROM billing_checkouts").fetch_one(&api.pool).await.unwrap();
-    assert_eq!(after, before, "a house checkout keeps no checkout row");
-    assert_eq!(api.entitlement(house, shop).await["ends_at"], Value::Null);
+    // Buying again adds a year after the current end, as for anyone.
+    let again = api.ok("POST", "/v1/billing/checkout", house, Some(checkout("mock", 20))).await;
+    assert_eq!(again["provider"], json!("house"));
+    let ent = api.entitlement(house, shop).await;
+    let renewed: DateTime<Utc> = ent["ends_at"].as_str().unwrap().parse().unwrap();
+    assert_eq!(renewed, ends + chrono::Duration::days(365), "{ent}");
+
+    // No commission, even with an agent named.
+    let owed: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM agent_commission_entries e JOIN billing_checkouts c USING (checkout_id) WHERE c.provider = 'house'",
+    )
+    .fetch_one(&api.pool)
+    .await
+    .unwrap();
+    assert_eq!(owed, 0);
+
     // Still only for its own shops.
     let theirs = api.shop(stranger, Some("Not staff")).await;
     refused(
@@ -2448,24 +2469,10 @@ async fn pg_a_house_account_is_always_live_and_buys_free() {
     assert!(got["price_inr_paise"].as_i64().unwrap() > 0, "{got}");
     assert_eq!(api.entitlement(stranger, theirs).await, Value::Null, "not paid yet");
 
-    // A paid year it already had is replaced by the open-ended house row.
+    // A year that ran out is not reopened by signing in: it is bought again.
     api.entitle(house, shop, "live_cloud", days_ago(70)).await;
-    assert_eq!(api.entitlement(house, shop).await["state"], json!("live"), "the next sign-in reopens it");
-
-    // Off the list: its rows end now and run out like any year.
-    let ended = crate::house::close_former(&api.pool, &crate::house::HouseAccounts::parse(Some("none"))).await.unwrap();
-    assert!(ended >= 1);
-    let ends_at: Option<DateTime<Utc>> = sqlx::query_scalar("SELECT ends_at FROM shop_entitlements WHERE books_id = $1")
-        .bind(shop)
-        .fetch_one(&api.pool)
-        .await
-        .unwrap();
-    assert!(ends_at.is_some_and(|t| t <= Utc::now()));
-    // On the list (as it still is for this service): nothing to end.
-    assert_eq!(
-        crate::house::close_former(&api.pool, &crate::house::HouseAccounts::parse(Some(TEST_HOUSE_EMAIL))).await.unwrap(),
-        0
-    );
+    let ent = api.entitlement(house, shop).await;
+    assert_ne!(ent["state"], json!("live"), "{ent}");
 }
 
 /// The cloud keeps what Meta said about each shop's bill message: support is

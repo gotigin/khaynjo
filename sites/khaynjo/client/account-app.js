@@ -1295,8 +1295,8 @@ async function startCheckout(user, planId, provider, opts = {}) {
       );
     }
     if (body.provider === "house") {
-      // A house account (the company's own, e.g. support): the cloud made
-      // this shop live with no end date, free. Nothing to pay.
+      // A house account (the company's own, e.g. support): the cloud
+      // activated the year at once, for 0. Nothing to pay.
       forgetPaidCartLine(paying);
       forgetCheckoutMark(paying);
       showOk(planTitleText(body.plan_id || planId));
