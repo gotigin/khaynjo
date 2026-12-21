@@ -105,6 +105,7 @@ const shopA = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
 const shopB = "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff";
 assert.equal(isBooksId(shopA), true);
 assert.equal(isBooksId("not-a-shop"), false);
+assert.equal(isBooksId("support-766be5d7"), false); // an account user name is not a shop id
 assert.equal(
   mergeShopCartLine([], { offer: "live_cloud", quotaGb: 10, speedMbps: 2.5 }).reason,
   "books_id_required"

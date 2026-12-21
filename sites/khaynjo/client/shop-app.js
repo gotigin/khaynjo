@@ -17,12 +17,14 @@ import {
   booksIdToKeep,
   checkoutParamsForLine,
   cleanCartLines,
+  isBooksId,
   lineToPay,
   mergeShopCartLine,
   normalizeBooksId,
   parseStoredCart,
   removeCartLine,
   serializeCart,
+  shopRowView,
   snapQuotaGb,
   snapSpeedMbps,
 } from "../../_shared/shop/catalog.js";
@@ -41,6 +43,17 @@ function priceText(paise) {
     "{amount}",
     Math.round(paise / 100).toLocaleString("en-IN")
   );
+}
+
+/** `T` with `{holes}` filled; a hole may itself be a message. */
+function M(key, english, values = {}) {
+  let text = T(key, english);
+  for (const [hole, value] of Object.entries(values)) {
+    const filled =
+      value && typeof value === "object" ? M(value.key, value.english, value.values || {}) : String(value);
+    text = text.split(`{${hole}}`).join(filled);
+  }
+  return text;
 }
 
 const planTitle = (item) => T(`plan_${item.id}_title`, item.title);
@@ -63,6 +76,9 @@ let storageWarned = false;
 let liveGb = PRICING.minQuotaGb;
 let liveMbps = PRICING.minSpeedMbps;
 let shopBooksId = "";
+/** The signed-in account's shops (`shopRowView` rows), or null when nobody
+ * is signed in or the list could not be read: then the Books id box shows. */
+let myShops = null;
 
 function storageRefused(err) {
   if (storageWarned) return;
@@ -178,6 +194,75 @@ function lineLabel(line) {
   );
 }
 
+/** Signed in: read this account's shops, so the shop is picked, not typed. */
+async function loadMyShops() {
+  const user = typeof window !== "undefined" ? window.__SITE_AUTH__?.currentUser : null;
+  const base = typeof window !== "undefined" ? window.__SITE_API_BASE__ : "";
+  if (!user || !base) {
+    myShops = null;
+    paintCatalog();
+    return;
+  }
+  try {
+    const res = await fetch(`${base}/v1/sync/books`, {
+      headers: { Authorization: `Bearer ${await user.getIdToken()}` },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const body = await res.json();
+    myShops = (Array.isArray(body?.books) ? body.books : []).map(shopRowView).filter((r) => r.id);
+  } catch (err) {
+    console.warn("shop: your shops:", err?.message || err);
+    myShops = null;
+  }
+  if (myShops?.length && !myShops.some((r) => r.id === normalizeBooksId(shopBooksId))) {
+    shopBooksId = myShops[0].id;
+    keepBooksId(shopBooksId);
+  }
+  paintCatalog();
+}
+
+/** A shop as the picker shows it: its name (the owner's own text) and plan. */
+function shopChoiceText(row) {
+  const name = row.name.key ? M(row.name.key, row.name.english, row.name.values) : row.name.text;
+  return `${name} · ${M(...row.plan)}`;
+}
+
+/** The shop field: a list of the account's shops when signed in, else the
+ * Books id box (filled by the app's Cloud shop button). */
+function shopFieldHtml() {
+  const label = (text, forId) =>
+    `<label class="shop-slider-label" for="${forId}"><span>${text}</span></label>`;
+  if (myShops?.length) {
+    return `${label(T("acct_shops_heading", "Your shops"), "shop-books-pick")}<select id="shop-books-pick" name="books_id"></select>`;
+  }
+  if (myShops && !myShops.length) {
+    return `<p class="shop-hint" id="shop-books-none"></p>`;
+  }
+  const value = shopBooksId.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return `${label(T("shop_books_id", "Books id"), "shop-books-id")}<input type="text" id="shop-books-id" name="books_id" autocomplete="off" spellcheck="false" value="${value}" />`;
+}
+
+/** Fill the picker as text (shop names are the owner's own words). */
+function fillShopPick(card) {
+  const pick = card.querySelector("#shop-books-pick");
+  if (pick && myShops) {
+    for (const row of myShops) {
+      const opt = document.createElement("option");
+      opt.value = row.id;
+      opt.textContent = shopChoiceText(row);
+      opt.selected = row.id === normalizeBooksId(shopBooksId);
+      pick.appendChild(opt);
+    }
+  }
+  const none = card.querySelector("#shop-books-none");
+  if (none) {
+    none.textContent = T(
+      "acct_shops_none",
+      "No shop is linked to this account yet. In the Khaynjo app, open Settings → Khaynjo account and sign in there."
+    );
+  }
+}
+
 function paintCatalog() {
   const root = $("shop-catalog");
   if (!root) return;
@@ -192,10 +277,7 @@ function paintCatalog() {
         <h2>${planTitle(item)}</h2>
         <p class="shop-blurb">${planBlurb(item)}</p>
         <div class="shop-configure" id="shop-configure">
-          <label class="shop-slider-label" for="shop-books-id">
-            <span>${T("shop_books_id", "Books id")}</span>
-          </label>
-          <input type="text" id="shop-books-id" name="books_id" autocomplete="off" spellcheck="false" value="${shopBooksId.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))}" />
+          ${shopFieldHtml()}
           <label class="shop-slider-label">
             <span>${T("shop_quota_label", "Quota (GB)")}</span>
             <strong id="shop-gb-val">${liveGb}</strong>
@@ -234,6 +316,7 @@ function paintCatalog() {
       actions.appendChild(btn);
       card.appendChild(actions);
       root.appendChild(card);
+      fillShopPick(card);
       wireConfigure(card);
       continue;
     }
@@ -283,7 +366,7 @@ function paintCatalog() {
 function wireConfigure(card) {
   const gb = card.querySelector("#shop-gb");
   const mbps = card.querySelector("#shop-mbps");
-  const books = card.querySelector("#shop-books-id");
+  const books = card.querySelector("#shop-books-id") || card.querySelector("#shop-books-pick");
   const gbVal = card.querySelector("#shop-gb-val");
   const mbpsVal = card.querySelector("#shop-mbps-val");
   const priceEl = card.querySelector("#shop-live-price");
@@ -301,11 +384,27 @@ function wireConfigure(card) {
   gb?.addEventListener("input", sync);
   mbps?.addEventListener("input", sync);
   books?.addEventListener("input", sync);
+  books?.addEventListener("change", sync);
 }
 
 function addToCart(line) {
   if (!PRICES_READY) return;
   const booksId = normalizeBooksId(line.booksId || shopBooksId);
+  if (booksId && !isBooksId(booksId)) {
+    // Typed, but not a shop id (an account name, a short id, a phone…).
+    showMsg(
+      $("shop-status"),
+      `${M("shop_err_not_shop_id", "“{typed}” is not a shop id.", {
+        typed: String(line.booksId || shopBooksId).trim().slice(0, 40),
+      })} ${T(
+        "acct_err_shop_missing",
+        "This page does not know which shop to pay for. Pick the shop under Your shops on the Account page, or press Cloud shop in the app (Settings → Khaynjo account)."
+      )}`,
+      "error"
+    );
+    document.getElementById("shop-books-id")?.focus();
+    return;
+  }
   const merged = mergeShopCartLine(loadCart(), { ...line, booksId });
   if (!merged.ok) {
     const booksInput = document.getElementById("shop-books-id");
@@ -427,6 +526,14 @@ function boot() {
   // Only after a real Sign out (not the first signed-out Auth paint): wipe
   // the painted Books id / cart so a leftover UUID is not still shown.
   window.addEventListener("khaynjo:auth", (ev) => {
+    if (ev?.detail?.signedIn) {
+      loadMyShops();
+      return;
+    }
+    if (myShops) {
+      myShops = null;
+      paintCatalog();
+    }
     if (!ev?.detail?.signedOut) return;
     forgetBooksId();
     memoryCart = null;

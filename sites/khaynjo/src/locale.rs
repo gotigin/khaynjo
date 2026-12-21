@@ -275,6 +275,7 @@ pub const EN: &[(&str, &str)] = &[
     ("acct_err_shop_not_linked", "This shop is not linked to the cloud yet. In the app, open Settings → Khaynjo account and sign in there, then try again."),
     ("acct_err_shop_other_account", "This shop is linked to another account. Sign in with that account to pay for it."),
     ("acct_err_shop_missing", "This page does not know which shop to pay for. Pick the shop under Your shops on the Account page, or press Cloud shop in the app (Settings → Khaynjo account)."),
+    ("shop_err_not_shop_id", "“{typed}” is not a shop id."),
     ("acct_err_offer_gone", "This offer has changed. Reload the page and choose again."),
     ("acct_err_out_of_range", "That quota or speed cannot be bought. Choose again on the Shop page."),
     ("acct_err_payment_service", "The payment could not be started. Try again in a few minutes."),
