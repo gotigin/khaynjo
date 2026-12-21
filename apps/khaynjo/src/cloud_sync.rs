@@ -346,6 +346,53 @@ pub fn changes_held_message(n: i64) -> String {
 pub struct ShopStatus {
     #[serde(default)]
     pub entitlement: Option<ShopEntitlement>,
+    /// What the shop stores and was sent this year (cloud `usage`).
+    #[serde(default)]
+    pub usage: Option<ShopUsage>,
+}
+
+/// The cloud's metering of this shop: storage against the quota, and full
+/// downloads of older history against the year's allowance.
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct ShopUsage {
+    #[serde(default)]
+    pub stored_bytes: i64,
+    #[serde(default)]
+    pub quota_bytes: i64,
+    /// 0, 80 or 100.
+    #[serde(default)]
+    pub storage_level: i64,
+    #[serde(default)]
+    pub copies_slowed: bool,
+}
+
+/// The owner's notices about this shop's limits (`msg_cloud_storage_*`,
+/// `msg_cloud_copies_slowed`): storage at 80% or full, and full downloads
+/// slowed for the rest of the year. Nothing is refused either way.
+pub fn usage_lines(usage: Option<&ShopUsage>) -> Vec<String> {
+    let Some(u) = usage else { return Vec::new() };
+    let gb = |b: i64| format!("{:.1}", b as f64 / (1u64 << 30) as f64);
+    let mut lines = Vec::new();
+    if u.storage_level >= 100 {
+        lines.push(format!(
+            "This shop's cloud storage is full ({} of {} GB). Backups go on; please buy more GB on Cloud shop.",
+            gb(u.stored_bytes),
+            gb(u.quota_bytes)
+        ));
+    } else if u.storage_level >= 80 {
+        lines.push(format!(
+            "This shop's cloud storage is almost full ({} of {} GB). Buy more GB on Cloud shop before it fills up.",
+            gb(u.stored_bytes),
+            gb(u.quota_bytes)
+        ));
+    }
+    if u.copies_slowed {
+        lines.push(
+            "This year's full downloads of this shop from the cloud are used up: further full downloads are slower until the plan renews. Normal syncing is not affected."
+                .to_string(),
+        );
+    }
+    lines
 }
 
 /// What was bought for this shop (the cloud's `entitlement` object).
@@ -1053,6 +1100,46 @@ mod local_cloud_tests {
 #[cfg(test)]
 mod plan_line_tests {
     use super::*;
+
+    /// The owner reads when storage is almost full or full, and when full
+    /// downloads are slowed, in their language.
+    #[test]
+    fn the_usage_lines_warn_and_read_in_the_persons_language() {
+        let gb = 1i64 << 30;
+        let u = |level: i64, stored: i64, slowed: bool| ShopUsage {
+            stored_bytes: stored,
+            quota_bytes: 10 * gb,
+            storage_level: level,
+            copies_slowed: slowed,
+        };
+        assert!(usage_lines(None).is_empty());
+        assert!(usage_lines(Some(&u(0, gb, false))).is_empty());
+        let near = usage_lines(Some(&u(80, 8 * gb + gb / 2, false)));
+        assert_eq!(
+            near,
+            ["This shop's cloud storage is almost full (8.5 of 10.0 GB). Buy more GB on Cloud shop before it fills up."]
+        );
+        let full = usage_lines(Some(&u(100, 11 * gb, true)));
+        assert_eq!(full.len(), 2);
+        assert!(full[0].starts_with("This shop's cloud storage is full (11.0 of 10.0 GB)."));
+        for (line, key) in [
+            (&near[0], "msg_cloud_storage_near"),
+            (&full[0], "msg_cloud_storage_full"),
+            (&full[1], "msg_cloud_copies_slowed"),
+        ] {
+            let shown = crate::locale::shown_message("hi", line);
+            assert_ne!(&shown.text, line, "{key} not read in Hindi");
+            let hi = crate::locale::t("hi", key);
+            let stem: String = hi.split('{').next().unwrap().to_string();
+            assert!(shown.text.starts_with(&stem), "{key}: {} vs {hi}", shown.text);
+        }
+        // The status the cloud sends parses.
+        let status: ShopStatus = serde_json::from_str(
+            r#"{"entitlement":null,"usage":{"stored_bytes":5,"quota_bytes":10737418240,"storage_level":0,"copy_bytes":0,"copy_allowance_bytes":1,"copy_level":0,"copies_slowed":false,"period_started_at":null}}"#,
+        )
+        .unwrap();
+        assert_eq!(status.usage.unwrap().stored_bytes, 5);
+    }
 
     fn ent(state: &str, ends_at: Option<&str>) -> ShopEntitlement {
         ShopEntitlement {

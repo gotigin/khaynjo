@@ -1832,7 +1832,8 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                     }
                     // `\n\n`: a lone `\n` is a space in a WrapLabel (DEV.md §18).
                     // Whether this shop is paid, and until when (W6).
-                    if let Some(plan) = cloud_plan_line_for(s.db_path()) {
+                    // Then any notice about its storage or downloads.
+                    for plan in cloud_plan_line_for(s.db_path()) {
                         line.push_str("\n\n");
                         line.push_str(&locale::shown_message(&st.locale.language, &plan).text);
                     }

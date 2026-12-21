@@ -96,14 +96,14 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/sync/books` | open | the account's shops, each with its `entitlement` and `messaging_allowed` |
 | POST | `/v1/sync/books` | open | register a shop (`books_id`), keep its `display_name` |
 | POST | `/v1/sync/books/{books_id}/devices` | open | register a device for the shop |
-| GET | `/v1/sync/books/{books_id}/status` | open | diary size, lease, `display_name`, `entitlement`, `messaging_allowed` |
+| GET | `/v1/sync/books/{books_id}/status` | open | diary size, lease, `display_name`, `entitlement`, `messaging_allowed`, `usage` (stored bytes vs quota, full-copy bytes vs the yearly allowance, levels 0/80/100, `copies_slowed`; docs/CLOUD_PLANS.md "Metering") |
 | GET | `/v1/shops/{books_id}/whatsapp` | open (owner) | WhatsApp through Wadhu Connect: `available`, `messaging_allowed`, `connected`, the number's name, `bill_template` status (`?refresh=1` asks Meta) |
 | POST | `/v1/shops/{books_id}/whatsapp/link` | **messaging** | a one-time Connect sign-up link `{url}` for the shop's own WhatsApp Business number |
 | DELETE | `/v1/shops/{books_id}/whatsapp` | open (owner) | disconnect the shop's number |
 | POST | `/v1/shops/{books_id}/whatsapp/bill` | **messaging** | send a bill PDF `{request_id, to, bill_no, shop_name, pdf_base64}` as the shop's number; a repeated `request_id` is not resent; answers `{send_id, status, message_id, repeat}` |
 | GET | `/v1/shops/{books_id}/whatsapp/sends?ids=…` | open (owner) | status of earlier sends by `request_id` (`accepted` → `sent` → `delivered` → `read`, or `failed` / `unknown`) |
 | GET | `/v1/sync/books/{books_id}/fingerprint` | **gated** like pull | orientation: what the cloud holds |
-| GET | `/v1/sync/books/{books_id}/pull` | **gated** (pull) | events after `after_seq` |
+| GET | `/v1/sync/books/{books_id}/pull` | **gated** (pull) | events after `after_seq`; older than 30 days counts as a full copy, slowed past the yearly allowance (never refused) |
 | POST | `/v1/sync/books/{books_id}/lease` | **gated** (lease) | take / renew the writer lease |
 | POST | `/v1/sync/books/{books_id}/push` | **gated** (push) | append events (200 at most); one push of a shop at a time |
 | DELETE | `/v1/sync/books/{books_id}` | open | destroy the shop's cloud copy (the shop, its entitlement and its revoked devices stay) |

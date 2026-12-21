@@ -2108,6 +2108,9 @@ fn en(key: &str) -> String {
         "msg_cloud_plan_paid_until" => "This shop's cloud plan: {plan}, paid until {date}.",
         "msg_cloud_plan_open_ended" => "This shop's cloud plan: {plan}.",
         "msg_cloud_plan_in_grace" => "This shop's cloud plan ended on {date}. It still backs up for a short time; renew it from Cloud shop.",
+        "msg_cloud_storage_near" => "This shop's cloud storage is almost full ({used} of {quota} GB). Buy more GB on Cloud shop before it fills up.",
+        "msg_cloud_storage_full" => "This shop's cloud storage is full ({used} of {quota} GB). Backups go on; please buy more GB on Cloud shop.",
+        "msg_cloud_copies_slowed" => "This year's full downloads of this shop from the cloud are used up: further full downloads are slower until the plan renews. Normal syncing is not affected.",
         // L6 wave 2 (2026-12-19): Settings, Menu, Parties, Team, printers, SMS / WhatsApp, the wifi, backups.
         "msg_did_not_finish_a_page" => "\"{name}\" did not finish a page",
         "msg_did_not_finish_the_job" => "\"{name}\" did not finish the job",

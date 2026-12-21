@@ -1166,6 +1166,104 @@ async fn pg_a_revoked_devices_lease_stops_no_one() {
     assert_eq!((&taken["ok"], &taken["stolen"]), (&json!(true), &json!(false)), "{taken}");
 }
 
+/// A shop's usage row: stored, sent new, sent copy, storage alert, copy alert.
+async fn usage_row(api: &Api, shop: Uuid) -> (i64, i64, i64, i16, i16) {
+    sqlx::query_as(
+        "SELECT stored_bytes, sent_new_bytes, sent_copy_bytes, storage_alert_level, copy_alert_level \
+         FROM shop_usage WHERE books_id = $1",
+    )
+    .bind(shop)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap()
+}
+
+/// Wait (up to 3 s) for the alert check that runs after an answer.
+async fn alert_levels(api: &Api, shop: Uuid, want: (i16, i16)) -> (i16, i16) {
+    let mut got = (0, 0);
+    for _ in 0..30 {
+        let row = usage_row(api, shop).await;
+        got = (row.3, row.4);
+        if got == want {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    }
+    got
+}
+
+/// Metering (owner plan 2026-12-21): pushes count stored bytes, pulls count
+/// what was sent (new changes apart from copies of older history), the
+/// status shows both, limits alert and never refuse, a renewal starts a new
+/// allowance year, and destroying the copy empties storage only.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_usage_is_metered_and_never_refuses() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let events = [sale(1), sale(2), sale(3)];
+    let push = json!({ "device_id": ids[0], "events": events });
+    // `{"n": 1}` is 8 bytes as stored, plus 200 for the row.
+    let one = 8 + crate::usage::EVENT_OVERHEAD_BYTES;
+    assert_eq!(counts(&api.ok("POST", &format!("{b}/push"), owner, Some(push.clone())).await), (3, 0, 0));
+    assert_eq!(usage_row(api, shop).await.0, 3 * one);
+    // A duplicate stores nothing more.
+    assert_eq!(counts(&api.ok("POST", &format!("{b}/push"), owner, Some(push.clone())).await), (0, 3, 0));
+    let status = api.ok("GET", &format!("{b}/status"), owner, None).await;
+    let usage = &status["usage"];
+    assert_eq!(usage["stored_bytes"], json!(3 * one), "{status}");
+    assert_eq!(usage["quota_bytes"], json!(10 * crate::usage::GB));
+    assert_eq!(usage["copy_allowance_bytes"], json!(40 * crate::usage::GB));
+    assert_eq!((&usage["storage_level"], &usage["copies_slowed"]), (&json!(0), &json!(false)));
+
+    // Fresh changes are normal sync.
+    let pulled = api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    assert_eq!(pulled["events"].as_array().unwrap().len(), 3);
+    assert_eq!(usage_row(api, shop).await, (3 * one, 3 * one, 0, 0, 0));
+    // Older history sent again is a copy.
+    api.sql(&format!("UPDATE book_events SET received_at = now() - interval '40 days' WHERE books_id = '{shop}'"))
+        .await;
+    api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    assert_eq!(usage_row(api, shop).await.2, 3 * one);
+
+    // Past the allowance: still sent (slowed), and alerted.
+    let allowance = 40 * crate::usage::GB;
+    api.sql(&format!("UPDATE shop_usage SET sent_copy_bytes = {} WHERE books_id = '{shop}'", allowance - 1))
+        .await;
+    let got = api.send("GET", &format!("{b}/pull?after_seq=0"), Some(owner), None).await;
+    assert_eq!(got.0, 200, "a copy past the allowance was refused: {}", got.1);
+    assert_eq!(serde_json::from_str::<Value>(&got.1).unwrap()["events"].as_array().unwrap().len(), 3);
+    assert_eq!(alert_levels(api, shop, (0, 100)).await, (0, 100));
+    let status = api.ok("GET", &format!("{b}/status"), owner, None).await;
+    assert_eq!((&status["usage"]["copy_level"], &status["usage"]["copies_slowed"]), (&json!(100), &json!(true)));
+
+    // Over the storage quota: the push is stored all the same, and alerted.
+    api.sql(&format!("UPDATE shop_usage SET stored_bytes = {} WHERE books_id = '{shop}'", 10 * crate::usage::GB))
+        .await;
+    let more = json!({ "device_id": ids[0], "events": [sale(4)] });
+    assert_eq!(counts(&api.ok("POST", &format!("{b}/push"), owner, Some(more)).await), (1, 0, 0));
+    assert_eq!(alert_levels(api, shop, (100, 100)).await, (100, 100));
+
+    // A renewal starts a new allowance year.
+    api.sql(&format!("UPDATE shop_entitlements SET ends_at = ends_at + interval '365 days' WHERE books_id = '{shop}'"))
+        .await;
+    api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    let row = usage_row(api, shop).await;
+    assert_eq!((row.2, row.4), (3 * one, 0), "the new year's copies start from this pull: {row:?}");
+
+    // Destroying the cloud copy empties storage; what was sent still counts.
+    api.ok("DELETE", &b, owner, None).await;
+    let row = usage_row(api, shop).await;
+    assert_eq!((row.0, row.2), (0, 3 * one));
+    // The storage alert falls back with it at the next check.
+    let till = api.device(owner, shop).await;
+    let again = json!({ "device_id": till, "events": [sale(5)] });
+    assert_eq!(counts(&api.ok("POST", &format!("{b}/push"), owner, Some(again)).await), (1, 0, 0));
+    assert_eq!(alert_levels(api, shop, (0, 0)).await, (0, 0));
+}
+
 /// One shop's pushes take turns: a push waits for the shop's diary lock and
 /// stores its batch in one transaction, so a pull never skips an event. Each
 /// event used to be an insert of its own: two pushes for one shop at once

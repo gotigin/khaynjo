@@ -13,6 +13,7 @@ mod mail;
 mod pricing;
 mod routes;
 mod sync;
+mod usage;
 mod whatsapp;
 
 #[cfg(test)]

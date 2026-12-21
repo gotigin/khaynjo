@@ -308,7 +308,8 @@ fn remember_cloud_sync_line(path: &Path, what: String) {
 /// Whether the shop's cloud is paid and until when (`cloud_sync::plan_line`),
 /// with when it was read: Settings → Khaynjo account shows it above the sync
 /// line. Read from the cloud at most hourly, after a round that synced.
-type PlanLineSlot = Mutex<Option<(PathBuf, Option<String>, std::time::Instant)>>;
+/// The plan line first, then the usage notices (`cloud_sync::usage_lines`).
+type PlanLineSlot = Mutex<Option<(PathBuf, Vec<String>, std::time::Instant)>>;
 
 fn cloud_plan_line() -> &'static PlanLineSlot {
     static LINE: OnceLock<PlanLineSlot> = OnceLock::new();
@@ -332,7 +333,8 @@ fn refresh_cloud_plan_line(path: &Path, store: &Store, id_token: &str) {
     let Ok(books_id) = store.books_id() else { return };
     match cloud_api::sync_status(id_token, &books_id) {
         Ok(status) => {
-            let line = cloud_sync::plan_line(status.entitlement.as_ref());
+            let mut line: Vec<String> = cloud_sync::plan_line(status.entitlement.as_ref()).into_iter().collect();
+            line.extend(cloud_sync::usage_lines(status.usage.as_ref()));
             *cloud_plan_line().lock().unwrap() = Some((path.to_path_buf(), line, std::time::Instant::now()));
             CLOUD_SYNC_LINE_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
@@ -351,13 +353,14 @@ fn forget_cloud_plan_line(path: &Path) {
 }
 
 /// The plan line for the books at `path`, if one was read for them.
-fn cloud_plan_line_for(path: &Path) -> Option<String> {
+fn cloud_plan_line_for(path: &Path) -> Vec<String> {
     cloud_plan_line()
         .lock()
         .unwrap()
         .as_ref()
         .filter(|(p, _, _)| p == path)
-        .and_then(|(_, line, _)| line.clone())
+        .map(|(_, lines, _)| lines.clone())
+        .unwrap_or_default()
 }
 
 /// Did the loop write a new line since the UI last asked? UI thread only.

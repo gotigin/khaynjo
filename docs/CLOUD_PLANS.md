@@ -61,8 +61,28 @@ self-serve (2026-12-15).
   speed price only overlapped the quota price.
 - **Re-downloads:** a full copy of the shop (restore, a new Server) is never
   refused. Past a yearly allowance it is slowed and the owner and support
-  are told; normal sync and on-demand viewing are never slowed. Rules and
-  numbers live with the metering work (build plan, step 5).
+  are told; normal sync and on-demand viewing are never slowed.
+
+### Metering, quota and the re-download allowance (built 2026-12-21)
+
+The cloud keeps one row per shop (`shop_usage`, `src/usage.rs`):
+
+| What | How it is counted | Limit | Past the limit |
+| --- | --- | --- | --- |
+| Storage | each stored event: its payload text + 200 bytes; a "delete cloud copy" sets it to 0 | the quota (1 GB = 2^30 bytes) | nothing refused, the shop keeps backing up; alerts |
+| Normal sync | events sent that the cloud received in the last 30 days | none | never counted against anything |
+| Full copies | events sent again that are older than 30 days (restore, new Server, a device away for over a month) | 4 × quota per paid year (10 GB → 40 GB; each extra GB adds 4 GB) | still sent, slowed to about 2 Mbps (at most 30 s per page); alerts |
+
+- **Allowance year:** starts again when the paid term changes (a renewal or a
+  re-buy) or 365 days after it began. Deleting the cloud copy does not reset
+  what was sent.
+- **Alerts:** at 80% and at 100% of either limit, mail to support
+  (`MAIL_SUPPORT_TO`) and to the shop owner's account email; while over 100%,
+  support again once a day. A level that falls back (history cleared, new
+  year) re-arms the alert.
+- **Owner notice in the app:** Settings → Khaynjo account shows "storage
+  almost full" (80%), "storage full" (100%) and "full downloads slowed"
+  lines, read from `GET /v1/sync/books/{id}/status` → `usage`.
 
 ### Customer copy
 
@@ -304,8 +324,8 @@ live cloud on every shop they own with no end date and buy free
    Metering enforcement of GB/Mbps caps still follows sync work.
 2b. **Khaynjo (2026-12-21):** quota-only price (₹5,000 for 10 GB, ₹300 per
    extra GB); the shop page has one slider (GB); app and account show no
-   Mbps. Metering, quota and the re-download allowance follow (build plan
-   steps 4–5).
+   Mbps. Metering, quota and the re-download allowance built the same day
+   (migration 0018, see "Metering, quota and the re-download allowance").
 3. Copy shape to other Kumkaj apps when their cloud ships.
 4. Revisit our costs (kept in `local/`) from real AWS/GCP bills + support workload after metering.
 
