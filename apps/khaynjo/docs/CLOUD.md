@@ -16,7 +16,7 @@ Khaynjo uses the **same** yearly model as Moklanjo, Kirano, and Tabiyat
 Standalone **dedicated support only** is **not** sold on self-serve anymore.
 
 **Agents (internal plane only):** customer enters **agent id** + **purchase
-role** (Sales / Support / Sales & Support; rates are internal, kept in `local/`). Agent
+role** (Sales / Support / Sales & Support → 10% / 10% / 20%). Agent
 **type** only limits which roles appear; already-purchased shops get
 **Support** only. See `CLOUD_PLANS.md` §2.4–2.5. Never a shop SKU.
 Customer Auth/DB stays separate from internal people.

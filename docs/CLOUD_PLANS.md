@@ -125,12 +125,15 @@ changes). **Purchase role** = what the **customer selects** on that payment
 (drives the %). One agent can serve many shops with different mixes without
 changing their type.
 
-Each purchase role (**Sales**, **Support**, **Sales & Support**) carries its
-own commission rate, a percent of the selling price. The rates are internal
-business figures and are **not** kept in this public repo: the owner keeps
-them in the git-ignored `local/` folder. The cloud snapshots role + rate on
-the checkout at pay time — never rewrite old rows when an agent’s type
-later changes.
+| Purchase role (on the payment) | Commission of selling price |
+| --- | --- |
+| **Sales** | **10%** |
+| **Support** | **10%** |
+| **Sales & Support** | **20%** (10% + 10%) |
+
+Keep **percent only** in plans. Pay comes from Gotigin’s margin after the
+shop has paid list (+ tax at the gateway). Snapshot role + rate at pay
+time — never rewrite old rows when an agent’s type later changes.
 
 ### 2.5 Two planes + checkout attribution (implement this)
 
