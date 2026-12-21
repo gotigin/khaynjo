@@ -72,6 +72,8 @@ Other cases to design for:
 
 - Uninstall → reinstall → new Server → login: restore from cloud, don’t
   create a competing empty shop and push.
+  Built: first-run **Restore from Khaynjo Cloud** (see
+  [`KHAYNJO_SYNC_SPEC.md`](KHAYNJO_SYNC_SPEC.md) § Restore after reinstall).
 - Offline while sync was on: queue local writes; sync on reconnect.
 - Partial sync / crash mid-restore: resume; don’t mark healthy until
   verified.

@@ -354,7 +354,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 .set_visible(cx, can_setup_restore);
             self.ui
                 .button(cx, ids!(device_role_new_server))
-                .set_visible(cx, !can_setup_restore && !busy);
+                .set_visible(cx, !can_setup_restore && !busy && !cloud_restore_open());
         }
         self.paint_choice_pair(
             cx,

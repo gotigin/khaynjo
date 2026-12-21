@@ -1566,6 +1566,13 @@ enum RoleOpenReady {
     ServerExisting { store: Store, switching_in: bool },
     /// First-run: Server books created by restoring a verified backup.
     ServerRestored(Store),
+    /// A shop brought back from Khaynjo Cloud (`cloud_restore`), with the
+    /// line the owner reads and what to add to it.
+    ServerFromCloud {
+        store: Store,
+        status: String,
+        note: Option<&'static str>,
+    },
 }
 
 fn role_open_once() -> &'static Mutex<Option<Result<RoleOpenReady, String>>> {

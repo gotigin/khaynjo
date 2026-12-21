@@ -1,0 +1,726 @@
+//! Bring a shop back from Khaynjo Cloud onto an install that does not have
+//! it: the app was uninstalled and installed again, or the shop moves to a
+//! new device.
+//!
+//! The cloud keeps each shop by its id (`books_id`), and a fresh install
+//! makes a new shop with a new id, so on its own it never meets the old
+//! shop's history. Here the owner signs in before any shop exists, sees the
+//! account's shops in the cloud ([`cloud_api::sync_list_books`]) and picks
+//! one. A new, empty books file takes that shop's id
+//! ([`Store::adopt_cloud_books_id`]) and the usual sync round restores it:
+//! an empty till and a cloud with history orient to "restore, never upload
+//! the empty side" (`cloud_sync::orient`, `docs/KHAYNJO_SYNC_SPEC.md`
+//! § Orientation matrix). The paid year stays with the shop id, so it comes
+//! back with the shop.
+//!
+//! Every way this can end is said in words (the `MSG_*` sentences, each a
+//! `msg_cloud_restore_*` key in every pack). A download that does not finish
+//! leaves nothing behind: the half-made shop is removed, the cloud copy is
+//! untouched, and the owner can try again.
+
+use std::collections::HashSet;
+use std::path::Path;
+
+use crate::cloud_api::{self, CloudShop, MeResponse};
+use crate::cloud_auth::{self, AuthSession};
+use crate::cloud_sync::{self, NotEntitled};
+use crate::local_servers::{self, LocalServerInfo};
+use crate::store::Store;
+
+/// The account has no shop in the cloud (`msg_cloud_restore_no_shops`).
+pub const MSG_NO_SHOPS: &str = "This Khaynjo account has no shops in the cloud. Sign in with the account the shop was linked to.";
+/// The picked shop is already on this install (`msg_cloud_restore_already_here`).
+pub const MSG_ALREADY_HERE: &str = "This shop is already on this device. Open it from the list of shops.";
+/// Nothing was ever bought for the shop (`msg_cloud_restore_no_plan`).
+pub const MSG_NO_PLAN: &str = "This shop has no cloud plan, so the cloud keeps none of its data. Create a new shop instead.";
+/// The paid term and the months after it are over (`msg_cloud_restore_ended`).
+pub const MSG_ENDED: &str = "This shop's cloud plan has ended, so its data can no longer be downloaded. Renew it in Cloud shop, then try again.";
+/// The shop's plan is support only (`msg_cloud_restore_support_only`).
+pub const MSG_SUPPORT_ONLY: &str = "This shop's plan is support only, so the cloud keeps none of its data.";
+/// The download stopped part-way (`msg_cloud_restore_failed`).
+pub const MSG_FAILED: &str = "The download stopped before it finished ({why}). Nothing was kept on this device and the shop's data is safe in the cloud. Try again.";
+/// Restored (`msg_cloud_restore_done`).
+pub const MSG_DONE: &str = "The shop is back from Khaynjo Cloud: {n} change(s) downloaded. Set an Owner PIN to open it.";
+/// Restored while another device still writes to the shop
+/// (`msg_cloud_restore_other_device`).
+pub const MSG_OTHER_DEVICE: &str = "This shop is still open on another device. Until that device stops, this one only receives its changes.";
+/// While the shop's history downloads (`msg_cloud_restore_downloading`).
+pub const MSG_DOWNLOADING: &str = "Downloading the shop from Khaynjo Cloud…";
+/// A books file that already holds a shop takes no other shop's id
+/// (`msg_cloud_restore_has_books`).
+pub const MSG_HAS_BOOKS: &str = "This shop already has its own books here, so another shop cannot be restored into it.";
+
+/// Where a shop in the account's list stands for a restore here.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ShopState {
+    /// Paid; `ends_at` says until when.
+    Live,
+    /// Live with no end (a house account's shop).
+    LiveOpenEnded,
+    /// The term ended; it still syncs for a short time.
+    Grace,
+    /// The term ended; its data can still be downloaded, nothing new is kept.
+    RetrieveOnly,
+    Ended,
+    NoPlan,
+    SupportOnly,
+    /// A shop on this install already has this id.
+    OnThisDevice,
+}
+
+impl ShopState {
+    /// May this shop be brought back here now?
+    pub fn restorable(self) -> bool {
+        matches!(self, Self::Live | Self::LiveOpenEnded | Self::Grace | Self::RetrieveOnly)
+    }
+
+    /// Why it may not: the sentence the till says (English; translated on
+    /// its way to the screen like every `msg_*`).
+    pub fn refusal(self) -> Option<&'static str> {
+        match self {
+            Self::Ended => Some(MSG_ENDED),
+            Self::NoPlan => Some(MSG_NO_PLAN),
+            Self::SupportOnly => Some(MSG_SUPPORT_ONLY),
+            Self::OnThisDevice => Some(MSG_ALREADY_HERE),
+            _ => None,
+        }
+    }
+
+    /// The pack key of the few words a list row says about it.
+    pub fn row_key(self) -> &'static str {
+        match self {
+            Self::Live => "cloud_shop_paid_until",
+            Self::LiveOpenEnded => "cloud_shop_live",
+            Self::Grace | Self::RetrieveOnly => "cloud_shop_ended_ok",
+            Self::Ended | Self::NoPlan | Self::SupportOnly => "cloud_shop_cannot",
+            Self::OnThisDevice => "cloud_shop_on_device",
+        }
+    }
+}
+
+/// The shop ids of every shop on this install.
+pub fn books_ids_on_install(base: &Path) -> HashSet<String> {
+    local_servers::list_local_servers(base)
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|row| {
+            let path = local_servers::server_db_path(base, &row.id);
+            if !path.is_file() {
+                return None;
+            }
+            Store::open_path(&path).ok()?.books_id().ok()
+        })
+        .collect()
+}
+
+/// Where `shop` stands, from the cloud's own entitlement words
+/// (`entitlement::term_state` on the cloud) and this install's shops.
+pub fn shop_state(shop: &CloudShop, on_this_device: &HashSet<String>) -> ShopState {
+    if on_this_device.contains(shop.books_id.trim()) {
+        return ShopState::OnThisDevice;
+    }
+    let Some(ent) = shop.entitlement.as_ref() else {
+        return ShopState::NoPlan;
+    };
+    if !ent.includes_live_cloud {
+        return ShopState::SupportOnly;
+    }
+    match ent.state.as_str() {
+        "live" if ent.ends_at.is_none() => ShopState::LiveOpenEnded,
+        "live" => ShopState::Live,
+        "grace" => ShopState::Grace,
+        "retrieve_only" => ShopState::RetrieveOnly,
+        _ => ShopState::Ended,
+    }
+}
+
+/// The first eight characters of a shop id: what the website, the cart and
+/// the lock screen show to tell shops apart.
+pub fn short_id(books_id: &str) -> String {
+    books_id.trim().chars().take(8).collect()
+}
+
+/// One row of the list: the shop's own name (as typed, never translated),
+/// its short id, and where it stands. `t` reads a pack key in the person's
+/// language.
+pub fn shop_row_line(shop: &CloudShop, state: ShopState, t: impl Fn(&str) -> String) -> String {
+    let id = short_id(&shop.books_id);
+    let name = shop
+        .display_name
+        .as_deref()
+        .map(str::trim)
+        .filter(|n| !n.is_empty())
+        .map(str::to_string)
+        .unwrap_or_else(|| t("cloud_shop_unnamed").replace("{id}", &id));
+    let date = shop
+        .entitlement
+        .as_ref()
+        .and_then(|e| e.ends_at.as_deref())
+        .and_then(|at| chrono::DateTime::parse_from_rfc3339(at).ok())
+        .map(|at| at.with_timezone(&chrono::Local).format("%Y-%m-%d").to_string())
+        .unwrap_or_default();
+    let said = t(state.row_key()).replace("{date}", &date);
+    format!("{name} · {id} · {said}")
+}
+
+/// What a finished restore brought.
+pub struct Restored {
+    pub info: LocalServerInfo,
+    pub store: Store,
+    /// Changes downloaded from the cloud.
+    pub downloaded: usize,
+    /// The line the owner reads (`MSG_DONE`).
+    pub status: String,
+    /// Said after it, each read on its own: another device still writes the
+    /// shop (`MSG_OTHER_DEVICE`), or its plan is retrieve-only.
+    pub note: Option<&'static str>,
+}
+
+impl std::fmt::Debug for Restored {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Restored")
+            .field("server", &self.info.id)
+            .field("downloaded", &self.downloaded)
+            .field("status", &self.status)
+            .field("note", &self.note)
+            .finish()
+    }
+}
+
+/// Make a new shop on this install from `shop` in the cloud: its id, its
+/// history and (through the id) its paid year. `session` is the owner's
+/// sign-in; it is kept with the shop so sync goes on after the restore.
+/// `me` is the account it belongs to (`/v1/me`). `cancelled` is asked
+/// between steps; a cancelled or failed restore leaves no shop behind.
+pub fn restore_cloud_shop(
+    base: &Path,
+    session: &AuthSession,
+    me: &MeResponse,
+    shop: &CloudShop,
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Restored, String> {
+    let state = shop_state(shop, &books_ids_on_install(base));
+    if let Some(why) = state.refusal() {
+        return Err(why.into());
+    }
+    let name = shop.display_name.as_deref().unwrap_or("").trim().to_string();
+    let (info, store) = local_servers::create_local_server(base, &name)?;
+    match fill_from_cloud(&store, session, me, shop, cancelled) {
+        Ok((downloaded, status, note)) => Ok(Restored {
+            info,
+            store,
+            downloaded,
+            status,
+            note,
+        }),
+        Err(e) => {
+            // Nothing half-made stays: a shop with part of its history would
+            // look restored, and a retry would find its id already here.
+            drop(store);
+            let _ = local_servers::delete_local_server(base, &info.id);
+            Err(e)
+        }
+    }
+}
+
+/// The restore proper, into the empty books just made.
+fn fill_from_cloud(
+    store: &Store,
+    session: &AuthSession,
+    me: &MeResponse,
+    shop: &CloudShop,
+    cancelled: &dyn Fn() -> bool,
+) -> Result<(usize, String, Option<&'static str>), String> {
+    let stop = || -> Result<(), String> {
+        if cancelled() {
+            Err("Cancelled".into())
+        } else {
+            Ok(())
+        }
+    };
+    store.adopt_cloud_books_id(&shop.books_id)?;
+    // The branch the history was written under (`adopt_cloud_branch_id`).
+    // The round below asks again, and says why, if this page is refused.
+    if let Ok(page) = cloud_api::sync_pull_events(&session.id_token, &shop.books_id, 0, 200)
+        && let Some(branch) = history_branch(&page.events)
+    {
+        store.adopt_cloud_branch_id(&branch)?;
+    }
+    // Its menu comes from the cloud: no starter template on top of it.
+    store.set_app_template_offer_done()?;
+    store.save_cloud_account_meta(
+        &me.account_id,
+        &me.username,
+        &session.local_id,
+        me.email.as_deref().or(session.email.as_deref()),
+    )?;
+    stop()?;
+    // The usual round: an empty till and a cloud with history restore.
+    let report = cloud_sync::bilateral_catch_up(store, &session.id_token, false, false)
+        .map_err(|why| failed(&why))?;
+    if let Some(why) = report.other_account.as_ref() {
+        return Err(why.clone());
+    }
+    match report.not_entitled {
+        None | Some(NotEntitled::RetrieveOnly) => {}
+        Some(NotEntitled::NoPlan) => return Err(MSG_NO_PLAN.into()),
+        Some(NotEntitled::Ended) => return Err(MSG_ENDED.into()),
+        Some(NotEntitled::SupportOnly) => return Err(MSG_SUPPORT_ONLY.into()),
+    }
+    stop()?;
+    // All of it, not one round's worth: what is still waiting after this
+    // is waiting for something that has not come (`apply_pending_sync_inbox`).
+    while store.apply_pending_sync_inbox(500)? > 0 {
+        stop()?;
+    }
+    // Every change the cloud named was fetched, or this is not a restore.
+    let cursor = store.cloud_pull_cursor()?;
+    if cursor < report.head_seq || cursor < shop.head_seq {
+        return Err(failed(&format!("{cursor} of {} received", report.head_seq.max(shop.head_seq))));
+    }
+    // Keep the sign-in with the shop last: until here, nothing syncs it.
+    cloud_auth::save_session(store.db_path(), session)?;
+    let status = MSG_DONE.replace("{n}", &report.pulled.to_string());
+    let note = writer_note(store, &session.id_token, report.not_entitled);
+    Ok((report.pulled, status, note))
+}
+
+/// Does another device still write this shop? A device that wrote in the
+/// last 90 seconds holds the cloud's writer lease. Asked without taking it
+/// from anyone; held here, it simply runs out.
+fn writer_note(store: &Store, id_token: &str, not_entitled: Option<NotEntitled>) -> Option<&'static str> {
+    if not_entitled == Some(NotEntitled::RetrieveOnly) {
+        return Some(NotEntitled::RetrieveOnly.note());
+    }
+    let books_id = store.books_id().ok()?;
+    let device_id = store.device_id().ok()?;
+    match cloud_api::sync_acquire_lease(id_token, &books_id, &device_id, false) {
+        Ok(lease) if !lease.ok => Some(MSG_OTHER_DEVICE),
+        _ => None,
+    }
+}
+
+/// The branch most of the shop's first changes were written under: the
+/// shop device's own (an extra till's sale names the shop device's branch).
+fn history_branch(events: &[cloud_api::PullEvent]) -> Option<String> {
+    let mut seen: Vec<(String, usize)> = Vec::new();
+    for ev in events {
+        let branch = ev.branch_id.trim();
+        if branch.is_empty() {
+            continue;
+        }
+        match seen.iter_mut().find(|(b, _)| b == branch) {
+            Some((_, n)) => *n += 1,
+            None => seen.push((branch.to_string(), 1)),
+        }
+    }
+    // The first one wins a tie: the shop's oldest change.
+    seen.iter().rev().max_by_key(|(_, n)| *n).map(|(b, _)| b.clone())
+}
+
+/// [`MSG_FAILED`] with what went wrong.
+fn failed(why: &str) -> String {
+    MSG_FAILED.replace("{why}", why.trim().trim_end_matches('.'))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::cloud_sync::ShopEntitlement;
+
+    fn shop(id: &str, name: Option<&str>, ent: Option<(&str, bool, Option<&str>)>) -> CloudShop {
+        CloudShop {
+            books_id: id.into(),
+            display_name: name.map(str::to_string),
+            event_count: 3,
+            head_seq: 3,
+            entitlement: ent.map(|(state, live, ends)| ShopEntitlement {
+                includes_live_cloud: live,
+                state: state.into(),
+                ends_at: ends.map(str::to_string),
+                quota_gb: Some(10),
+                speed_mbps: Some(2.5),
+            }),
+        }
+    }
+
+    #[test]
+    fn each_shop_in_the_list_says_whether_it_can_come_back() {
+        let id = "3f2c9a10-0000-4000-8000-000000000001";
+        let none = HashSet::new();
+        let at = Some("2027-12-01T00:00:00Z");
+        let cases = [
+            (Some(("live", true, at)), ShopState::Live, true),
+            (Some(("live", true, None)), ShopState::LiveOpenEnded, true),
+            (Some(("grace", true, at)), ShopState::Grace, true),
+            (Some(("retrieve_only", true, at)), ShopState::RetrieveOnly, true),
+            (Some(("ended", true, at)), ShopState::Ended, false),
+            (Some(("live", false, at)), ShopState::SupportOnly, false),
+            (None, ShopState::NoPlan, false),
+        ];
+        for (ent, want, ok) in cases {
+            let got = shop_state(&shop(id, Some("Asha Tea"), ent), &none);
+            assert_eq!(got, want);
+            assert_eq!(got.restorable(), ok, "{got:?}");
+            assert_eq!(got.refusal().is_none(), ok, "{got:?}");
+        }
+        let here: HashSet<String> = [id.to_string()].into();
+        let got = shop_state(&shop(id, None, Some(("live", true, at))), &here);
+        assert_eq!(got, ShopState::OnThisDevice);
+        assert_eq!(got.refusal(), Some(MSG_ALREADY_HERE));
+    }
+
+    #[test]
+    fn a_row_keeps_the_typed_name_and_translates_the_rest() {
+        let t = |key: &str| crate::locale::t("hi", key);
+        let id = "3f2c9a10-0000-4000-8000-000000000001";
+        let named = shop(id, Some("  Asha Tea Stall "), Some(("live", true, None)));
+        let line = shop_row_line(&named, ShopState::LiveOpenEnded, t);
+        assert!(line.starts_with("Asha Tea Stall · 3f2c9a10 · "), "{line}");
+        assert!(line.ends_with(&crate::locale::t("hi", "cloud_shop_live")), "{line}");
+        assert_ne!(crate::locale::t("hi", "cloud_shop_live"), crate::locale::t("en", "cloud_shop_live"));
+
+        let unnamed = shop(id, None, Some(("live", true, Some("2027-12-01T12:00:00Z"))));
+        let line = shop_row_line(&unnamed, ShopState::Live, |k: &str| crate::locale::t("en", k));
+        assert!(line.starts_with("Shop 3f2c9a10 · 3f2c9a10 · Paid until 2027-12-"), "{line}");
+    }
+
+    #[test]
+    fn every_restore_sentence_reads_in_the_persons_language() {
+        for msg in [
+            MSG_NO_SHOPS.to_string(),
+            MSG_ALREADY_HERE.into(),
+            MSG_NO_PLAN.into(),
+            MSG_ENDED.into(),
+            MSG_SUPPORT_ONLY.into(),
+            failed("Can't reach Khaynjo Cloud — check the internet connection"),
+            MSG_DONE.replace("{n}", "42"),
+            MSG_OTHER_DEVICE.into(),
+            MSG_DOWNLOADING.into(),
+            MSG_HAS_BOOKS.into(),
+        ] {
+            let shown = crate::locale::shown_message("hi", &msg);
+            assert_ne!(shown.text, msg, "not translated: {msg}");
+        }
+        let done = crate::locale::shown_message("hi", &MSG_DONE.replace("{n}", "42"));
+        assert!(done.text.contains("42"), "{}", done.text);
+    }
+
+    #[test]
+    fn a_shop_that_cannot_come_back_leaves_nothing_on_this_device() {
+        let base = crate::test_dirs::run_root().join(format!("cloud-restore-refused-{}", uuid::Uuid::new_v4()));
+        let session = AuthSession {
+            local_id: "uid".into(),
+            email: None,
+            display_name: None,
+            id_token: "token".into(),
+            refresh_token: "refresh".into(),
+            expires_at: u64::MAX / 2,
+            origin: String::new(),
+        };
+        let me = MeResponse {
+            account_id: "a".into(),
+            username: "asha".into(),
+            email: None,
+            phone: None,
+            display_name: None,
+            product_code: "khaynjo".into(),
+            email_verified_hint: None,
+        };
+        let id = "3f2c9a10-0000-4000-8000-000000000001";
+        for ent in [None, Some(("ended", true, Some("2025-01-01T00:00:00Z"))), Some(("live", false, None))] {
+            let err = restore_cloud_shop(&base, &session, &me, &shop(id, Some("Asha"), ent), &|| false).unwrap_err();
+            assert!(err.contains("plan"), "{err}");
+            assert!(local_servers::list_local_servers(&base).unwrap().is_empty());
+        }
+        let _ = std::fs::remove_dir_all(base);
+    }
+
+    fn event(seq: i64, branch: &str) -> cloud_api::PullEvent {
+        cloud_api::PullEvent {
+            seq,
+            event_id: format!("e{seq}"),
+            device_id: "d".into(),
+            branch_id: branch.into(),
+            event_type: "sale.finalize".into(),
+            schema_ver: 1,
+            hlc: String::new(),
+            payload: serde_json::Value::Null,
+            received_at: String::new(),
+        }
+    }
+
+    #[test]
+    fn the_history_branch_is_the_one_most_changes_name() {
+        assert_eq!(history_branch(&[]), None);
+        assert_eq!(history_branch(&[event(1, " "), event(2, "")]), None);
+        let evs = [event(1, "a"), event(2, "b"), event(3, "b"), event(4, "")];
+        assert_eq!(history_branch(&evs).as_deref(), Some("b"));
+        // A tie goes to the oldest change's branch.
+        assert_eq!(history_branch(&[event(1, "a"), event(2, "b")]).as_deref(), Some("a"));
+    }
+
+    /// Restored sales name the branch they were written under. A new
+    /// install's books start under a branch of their own, and the sales
+    /// list, the Day book and the reports read only the active branch: the
+    /// restored sales were in the books and never shown.
+    #[test]
+    fn restored_books_take_the_branch_their_history_was_written_under() {
+        use crate::domain::{Cart, Money, PayMethod, Product};
+        let base = crate::test_dirs::run_root().join(format!("cloud-restore-branch-{}", uuid::Uuid::new_v4()));
+        let (_a, old) = local_servers::create_local_server(&base, "Old").unwrap();
+        let owner = old.list_staff().unwrap().into_iter().next().unwrap();
+        let tea = Product::new_basic("tea".to_string(), "Tea", Money::from_rupees(10));
+        old.upsert_product(&tea).unwrap();
+        let mut cart = Cart::default();
+        cart.add_or_bump(&old.list_products(false).unwrap()[0]);
+        old.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
+        let branch = old.active_branch_id().unwrap();
+        let outbox = old.list_pending_outbox(100).unwrap();
+
+        let (_b, new) = local_servers::create_local_server(&base, "New").unwrap();
+        assert_ne!(new.active_branch_id().unwrap(), branch);
+        new.adopt_cloud_branch_id(&branch).unwrap();
+        assert_eq!(new.active_branch_id().unwrap(), branch);
+        assert!(new.list_branches().unwrap().iter().any(|b| b.id == branch));
+        // The old books' changes arrive as the cloud would hand them over.
+        for (i, (id, branch_id, event_type, payload)) in outbox.iter().enumerate() {
+            new.upsert_sync_inbox(crate::store::SyncInboxEvent {
+                event_id: id,
+                seq: i as i64 + 1,
+                books_id: "b",
+                device_id: "old-device",
+                branch_id,
+                event_type,
+                schema_ver: 1,
+                hlc: "",
+                payload_json: payload,
+                received_at: "",
+            })
+            .unwrap();
+        }
+        while new.apply_pending_sync_inbox(500).unwrap() > 0 {}
+        assert_eq!(new.recent_sales(10).unwrap().len(), 1, "the restored sale is not shown");
+        assert_eq!(new.list_products(false).unwrap().len(), 1);
+        // Once it holds books, it keeps its branch.
+        assert_eq!(new.adopt_cloud_branch_id("another").unwrap_err(), MSG_HAS_BOOKS);
+        drop((old, new));
+        let _ = std::fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn an_empty_new_shop_takes_the_cloud_id_and_one_with_books_does_not() {
+        use crate::domain::{Money, Product};
+        let base = crate::test_dirs::run_root().join(format!("cloud-restore-adopt-{}", uuid::Uuid::new_v4()));
+        let (_info, store) = local_servers::create_local_server(&base, "Asha Tea").unwrap();
+        let id = "3f2c9a10-0000-4000-8000-000000000001";
+        assert!(!store.local_books_fingerprint().unwrap().has_data, "a new shop is not empty");
+        store.adopt_cloud_books_id(id).unwrap();
+        assert_eq!(store.books_id().unwrap(), id);
+        assert_eq!(store.cloud_pull_cursor().unwrap(), 0);
+        assert!(store.adopt_cloud_books_id("not an id").is_err());
+        store
+            .upsert_product(&Product::new_basic("tea".to_string(), "Tea", Money::from_rupees(10)))
+            .unwrap();
+        let other = "3f2c9a10-0000-4000-8000-000000000002";
+        assert!(store.adopt_cloud_books_id(other).is_err());
+        assert_eq!(store.books_id().unwrap(), id);
+        drop(store);
+        let _ = std::fs::remove_dir_all(base);
+    }
+}
+
+/// Against a real cloud API on this machine: a shop is used, backed up,
+/// the app is "reinstalled" (a new, empty data folder) and the shop is
+/// brought back from the account's list. Run like the other local-cloud
+/// tests (`docs/TESTING.md`, "App ↔ local cloud").
+#[cfg(test)]
+mod local_cloud_tests {
+    use super::*;
+    use crate::domain::{Cart, Money, PayMethod, Product};
+
+    fn nanos() -> u128 {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    }
+
+    fn local_api() {
+        let given = std::env::var(crate::endpoints::CLOUD_API_BASE_ENV).unwrap_or_default();
+        let base = cloud_api::api_base();
+        assert!(
+            !given.trim().is_empty()
+                && (base.starts_with("http://127.0.0.1:") || base.starts_with("http://localhost:")),
+            "set KHAYNJO_CLOUD_API_BASE to an isolated API on this machine (got {base})"
+        );
+    }
+
+    fn session(token: &str) -> AuthSession {
+        AuthSession {
+            local_id: token.split(':').nth(1).unwrap_or("dev").to_string(),
+            id_token: token.to_string(),
+            refresh_token: "dev".into(),
+            expires_at: u64::MAX / 2,
+            email: None,
+            display_name: None,
+            origin: String::new()
+        }
+    }
+
+    fn sale_totals(store: &Store) -> Vec<i64> {
+        let mut out: Vec<i64> = store
+            .recent_sales(100)
+            .unwrap()
+            .into_iter()
+            .map(|s| s.total_paise)
+            .collect();
+        out.sort();
+        out
+    }
+
+    #[test]
+    #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
+    fn a_reinstalled_app_brings_the_shop_back_from_the_cloud() {
+        local_api();
+        let n = nanos();
+        let token = format!("dev:reinstall-{n}:reinstall-{n}@example.test");
+        let me = cloud_api::fetch_me(&token).expect("the account");
+
+        // 1. The first install: a shop with a menu and two sales, paid for
+        //    and backed up.
+        let first = crate::test_dirs::run_root().join(format!("reinstall-first-{n}"));
+        let (_info, shop) = local_servers::create_local_server(&first, "Asha Tea Stall").unwrap();
+        let tea = Product::new_basic(format!("tea-{n}"), "Masala tea", Money::from_rupees(20));
+        let vada = Product::new_basic(format!("vada-{n}"), "Vada", Money::from_rupees(35));
+        shop.upsert_product(&tea).unwrap();
+        shop.upsert_product(&vada).unwrap();
+        let owner = shop.list_staff().unwrap().into_iter().next().unwrap();
+        for (item, qty) in [(&tea, 2), (&vada, 1)] {
+            let mut cart = Cart::default();
+            for _ in 0..qty {
+                cart.add_or_bump(item);
+            }
+            shop.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
+        }
+        shop.set_org_name("Asha Tea Stall").unwrap();
+        let books_id = shop.books_id().unwrap();
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("the shop is known to the cloud");
+        let checkout =
+            cloud_api::start_checkout_configure(&token, "live_cloud", "mock", Some(10), Some(2.5), Some(&books_id))
+                .expect("a checkout for this shop");
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
+        let round = cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("a paid shop syncs");
+        assert!(round.pushed >= 4, "{round:?}");
+        let products_before: Vec<String> = {
+            let mut v: Vec<String> = shop.list_products(false).unwrap().into_iter().map(|p| p.name).collect();
+            v.sort();
+            v
+        };
+        let sales_before = sale_totals(&shop);
+        assert_eq!(sales_before.len(), 2);
+
+        // 2. Uninstalled: the device is gone. A second shop of the same
+        //    account was never paid for.
+        drop(shop);
+        let _ = std::fs::remove_dir_all(&first);
+        let unpaid = Store::open_path(
+            &crate::test_dirs::run_root().join(format!("reinstall-unpaid-{n}.sqlite3")),
+        )
+        .unwrap();
+        let unpaid_id = unpaid.books_id().unwrap();
+        cloud_sync::bilateral_catch_up(&unpaid, &token, true, false).unwrap();
+
+        // 3. Installed again: nothing on the device; sign in, list the shops.
+        let second = crate::test_dirs::run_root().join(format!("reinstall-second-{n}"));
+        let shops = cloud_api::sync_list_books(&token).expect("the account's shops");
+        let here = books_ids_on_install(&second);
+        let paid = shops.iter().find(|s| s.books_id == books_id).expect("the shop is listed").clone();
+        assert_eq!(shop_state(&paid, &here), ShopState::Live);
+        assert_eq!(paid.display_name.as_deref(), Some("Asha Tea Stall"));
+        let never = shops.iter().find(|s| s.books_id == unpaid_id).expect("the unpaid shop is listed").clone();
+        assert_eq!(shop_state(&never, &here), ShopState::NoPlan);
+        assert_eq!(
+            restore_cloud_shop(&second, &session(&token), &me, &never, &|| false).unwrap_err(),
+            MSG_NO_PLAN
+        );
+        assert!(local_servers::list_local_servers(&second).unwrap().is_empty());
+
+        // 4. Restore: the same id, menu and sales; signed in and syncing.
+        let restored = restore_cloud_shop(&second, &session(&token), &me, &paid, &|| false).expect("restored");
+        assert!(restored.downloaded >= 4, "{}", restored.downloaded);
+        let store = restored.store;
+        assert_eq!(store.books_id().unwrap(), books_id);
+        assert!(restored.status.starts_with("The shop is back from Khaynjo Cloud"), "{}", restored.status);
+        // The first install wrote under a minute ago: its writer lease still
+        // counts, so the owner is told this device only receives for now.
+        assert_eq!(restored.note, Some(MSG_OTHER_DEVICE));
+        let products_after: Vec<String> = {
+            let mut v: Vec<String> = store.list_products(false).unwrap().into_iter().map(|p| p.name).collect();
+            v.sort();
+            v
+        };
+        assert_eq!(products_after, products_before);
+        assert_eq!(sale_totals(&store), sales_before);
+        assert_eq!(store.sync_freshness().unwrap().unapplied_inbox, 0);
+        assert!(cloud_auth::load_session(store.db_path()).is_some(), "the shop is not signed in");
+        assert_eq!(store.cloud_firebase_uid().unwrap().as_deref(), Some(session(&token).local_id.as_str()));
+        assert_eq!(local_servers::list_local_servers(&second).unwrap().len(), 1);
+
+        // 5. While the old device's lease counts, this one only receives.
+        //    Then (here: taken over, as after its 90 seconds run out) a sale
+        //    here backs up under the same shop: nothing is uploaded as a new
+        //    shop, and the empty side never won.
+        let mut cart = Cart::default();
+        cart.add_or_bump(&store.list_products(false).unwrap()[0]);
+        let owner = store.list_staff().unwrap().into_iter().next().expect("a staff row to sell as");
+        store.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
+        let waiting = cloud_sync::bilateral_catch_up(&store, &token, true, false).expect("a pull-only round");
+        assert_eq!(waiting.pushed, 0, "{waiting:?}");
+        assert!(waiting.blocked_reason.as_deref().is_some_and(|r| r.starts_with("Another device is writing")));
+        let next = cloud_sync::bilateral_catch_up(&store, &token, true, true).expect("the next round");
+        assert!(next.pushed >= 1, "{next:?}");
+        assert_eq!(store.sync_freshness().unwrap().unsent_outbox, 0);
+        let fp = cloud_api::sync_fingerprint(&token, &books_id).unwrap();
+        assert_eq!(fp.event_count, paid.event_count + next.pushed as i64);
+
+        // 6. Restoring it a second time on the same device is refused.
+        let shops = cloud_api::sync_list_books(&token).unwrap();
+        let again = shops.iter().find(|s| s.books_id == books_id).unwrap();
+        assert_eq!(shop_state(again, &books_ids_on_install(&second)), ShopState::OnThisDevice);
+        assert_eq!(
+            restore_cloud_shop(&second, &session(&token), &me, again, &|| false).unwrap_err(),
+            MSG_ALREADY_HERE
+        );
+
+        // 7. A cancelled restore on a third device leaves nothing behind.
+        let third = crate::test_dirs::run_root().join(format!("reinstall-third-{n}"));
+        let err = restore_cloud_shop(&third, &session(&token), &me, again, &|| true).unwrap_err();
+        assert_eq!(err, "Cancelled");
+        assert!(local_servers::list_local_servers(&third).unwrap().is_empty());
+
+        // 8. Another account sees none of these shops.
+        let stranger = format!("dev:stranger-{n}:stranger-{n}@example.test");
+        assert!(cloud_api::sync_list_books(&stranger).unwrap().is_empty());
+
+        // 9. The connection drops before the download: said plainly, and
+        //    nothing is left behind to retry over. (Last: it points this
+        //    process at a port where nothing answers.)
+        let fourth = crate::test_dirs::run_root().join(format!("reinstall-fourth-{n}"));
+        let api = cloud_api::api_base();
+        unsafe { std::env::set_var(crate::endpoints::CLOUD_API_BASE_ENV, "http://127.0.0.1:9") };
+        let err = restore_cloud_shop(&fourth, &session(&token), &me, again, &|| false).unwrap_err();
+        unsafe { std::env::set_var(crate::endpoints::CLOUD_API_BASE_ENV, &api) };
+        assert!(err.starts_with("The download stopped before it finished (Can't reach Khaynjo Cloud"), "{err}");
+        assert!(local_servers::list_local_servers(&fourth).unwrap().is_empty());
+        let shown = crate::locale::shown_message("hi", &err);
+        assert_ne!(shown.text, err, "the failure reads in English only");
+        let _ = std::fs::remove_dir_all(fourth);
+
+        drop(store);
+        drop(unpaid);
+        for dir in [second, third] {
+            let _ = std::fs::remove_dir_all(dir);
+        }
+    }
+}

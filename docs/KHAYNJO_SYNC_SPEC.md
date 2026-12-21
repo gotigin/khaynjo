@@ -88,6 +88,38 @@ Unknown `schema_ver` → quarantine; do not skip the cursor past it.
 | Both have unique events | — | Bilateral catch-up |
 | Destructive replace requested | — | Confirm + discard rules |
 
+## Restore after reinstall (new device)
+
+The first-run screen has **Restore from Khaynjo Cloud** next to Server,
+Client and Restore backup. No local shop is needed to sign in.
+
+1. Sign in (email and password, Google, Microsoft or GitHub). This never
+   creates an account.
+2. The app lists the account's cloud shops (`GET /v1/sync/books`). Each row
+   shows the shop's name as typed, the first 8 characters of its id, and
+   whether it can come back: paid until a date, cloud on (house accounts),
+   plan ended but still restorable (grace or retrieve-only), cannot be
+   restored (ended, no plan, support only) or already on this device.
+3. Picking a shop makes a new local Server, gives it the cloud shop id
+   (`Store::adopt_cloud_books_id`) and the branch id its history was written
+   under (`Store::adopt_cloud_branch_id`, else restored sales stay hidden),
+   then pulls with `bilateral_catch_up` (pull only, no seed, no steal) and
+   applies everything. The paid year stays with the shop id, so it comes
+   back with it.
+4. The restore only counts once the pull cursor reaches the cloud's head.
+   Any failure or cancel deletes the half-made Server and says the shop is
+   still safe in the cloud.
+5. The person then sets an Owner PIN. Staff, PINs and printers are set up
+   again. If another device still holds the writer lease, this one is told
+   it only receives changes until that device stops.
+
+Code: `apps/khaynjo/src/cloud_restore.rs` (logic) and
+`apps/khaynjo/src/app/cloud_restore_ui.rs` (screen). The real reinstall
+test is `cloud_restore::local_cloud_tests::a_reinstalled_app_brings_the_shop_back_from_the_cloud`
+(ignored by default; run it against a local cloud with
+`KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port> cargo test -p kumkaj-khaynjo --lib a_reinstalled_app -- --ignored`,
+cloud started with `DEV_AUTH_BYPASS=1 BILLING_ENABLED=1 BILLING_ALLOW_MOCK=1`).
+
 ## Writer lease
 
 One device uploads at a time. Steal requires warn: previous writer may

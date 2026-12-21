@@ -526,6 +526,35 @@ pub fn sync_pull_events(
     )
 }
 
+/// One shop the signed-in account keeps in Khaynjo Cloud
+/// (`GET /v1/sync/books`): what a fresh install lists to bring a shop back.
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct CloudShop {
+    pub books_id: String,
+    /// The shop's name as its owner typed it; never translated.
+    #[serde(default)]
+    pub display_name: Option<String>,
+    #[serde(default)]
+    pub event_count: i64,
+    #[serde(default)]
+    pub head_seq: i64,
+    /// `null`: nothing was bought for this shop.
+    #[serde(default)]
+    pub entitlement: Option<crate::cloud_sync::ShopEntitlement>,
+}
+
+#[derive(Deserialize)]
+struct CloudShopList {
+    #[serde(default)]
+    books: Vec<CloudShop>,
+}
+
+/// Every shop of the signed-in account, with its plan. Not gated: an unpaid
+/// shop is listed too, so the till can say why it cannot be restored.
+pub fn sync_list_books(id_token: &str) -> Result<Vec<CloudShop>, CloudError> {
+    bearer_get::<CloudShopList>("/v1/sync/books", id_token).map(|l| l.books)
+}
+
 /// This shop's state at the cloud: its plan (`entitlement`, `null` when
 /// nothing was bought for it). Read for the plan line under the account in
 /// Settings → Khaynjo account (`cloud_sync::plan_line`).
