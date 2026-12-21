@@ -47,7 +47,7 @@ self-serve (2026-12-15).
 
 - Shop / account: lead with **quota (GB)** and a soft speed line (“faster sync”); show the **running yearly total** (ex-tax).
 - Exact **Mbps** figures are fine in the configure UI if labeled clearly; do **not** imply that higher Mbps alone increases yearly data beyond the GB slider.
-- Enforcement, metering, and COGS tracking use the numeric GB + Mbps the subscription stores.
+- Enforcement and metering use the numeric GB + Mbps the subscription stores.
 
 ### What does **not** vary by configuration
 
@@ -125,15 +125,12 @@ changes). **Purchase role** = what the **customer selects** on that payment
 (drives the %). One agent can serve many shops with different mixes without
 changing their type.
 
-| Purchase role (on the payment) | Commission of selling price |
-| --- | --- |
-| **Sales** | **10%** |
-| **Support** | **10%** |
-| **Sales & Support** | **20%** (10% + 10%) |
-
-Keep **percent only** in plans. Pay comes from Gotigin’s margin after the
-shop has paid list (+ tax at the gateway). Snapshot role + rate at pay
-time — never rewrite old rows when an agent’s type later changes.
+Each purchase role (**Sales**, **Support**, **Sales & Support**) carries its
+own commission rate, a percent of the selling price. The rates are internal
+business figures and are **not** kept in this public repo: the owner keeps
+them in the git-ignored `local/` folder. The cloud snapshots role + rate on
+the checkout at pay time — never rewrite old rows when an agent’s type
+later changes.
 
 ### 2.5 Two planes + checkout attribution (implement this)
 
@@ -194,50 +191,11 @@ Do not put agent types, ids, or owed amounts on public marketing pages.
 
 ---
 
-## 3. Gotigin cost (planning COGS) — where we stand
+## 3. Gotigin cost
 
-Planning figures for **ap-south-1**-class infra (AWS egress ~$0.1093/GB,
-managed storage ~$0.127/GB-mo, ~₹83/$). **Revisit from real bills after
-metering ships.** Support COGS is **human time**, not egress — track
-separately; agent support is §2.4 commission, not an infra line.
-
-### 3.1 Cost pieces (Gotigin)
-
-| Piece | What it is | Planning COGS |
-| --- | --- | --- |
-| **Platform / floor** | Attributed API + Postgres + ops share per live shop | **~₹2,900**/yr |
-| **Quota (variable)** | Egress (if burned) + storage year-round + DB I/O/backup adder | **~₹220 / GB-yr** → **~₹2,200 / 10 GB** |
-| **Speed (capacity)** | Fairness / peak headroom — **not** a clean AWS “per Mbps” invoice; same yearly GB ≈ same egress ₹ | **~₹500 / Mbps-yr** → **~₹1,250 / 2.5 Mbps** |
-| **Support / sales labour** | Remote-agent commission (§2.4) | **Human** — % of selling price; not a shop SKU |
-
-Notes:
-
-- Platform COGS ~₹2,900 sits inside the **₹10,000** min bundle (quota + speed unit rates). There is no separate floor or support line for the shop.
-- Higher Mbps with the **same** GB does **not** multiply egress; it empties quota faster. Quota is the main volume cost driver.
-
-### 3.2 Side-by-side: customer pays vs we spend (infra only)
-
-Infra COGS below = platform + quota variable + speed capacity tax. Remote-agent
-pay (§2.4) is extra for Gotigin, never a customer line.
-
-| Configuration | **Customer list** | **Gotigin infra COGS** | After infra, before agent commission |
-| --- | --- | --- | --- |
-| Min: 10 GB + 2.5 Mbps | **₹10,000** | ~₹2,900 + ₹2,200 + ₹1,250 = **~₹6,350** | **~₹3,650** |
-| 20 GB + 5 Mbps | **₹20,000** | scale with GB + Mbps capacity | — |
-| 50 GB + 5 Mbps | **₹40,000** | scale with GB + Mbps capacity | — |
-
-Rough stand at **minimum**: customer **₹10,000** vs infra **~₹6,350** → about
-**₹3,650/yr** before remote-agent commission (§2.4: **10%** / **10%** /
-**20%** of selling price). Revisit §3 from real AWS bills after metering.
-
-### 3.3 Unit rates (quick reference)
-
-| | Customer list | Gotigin planning COGS |
-| --- | --- | --- |
-| Per GB-yr | ₹666.67 | ~₹220 (egress + storage + I/O adder) |
-| Per Mbps-yr | ₹1,333.34 | ~₹500 (capacity / peak headroom share) |
-| Min package | ₹10,000 | ~₹6,350 |
-| Remote-agent pay (§2.4) | — (not a customer charge) | Gotigin pays agent 10% / 10% / 20% of list |
+Our costs, margins and the cost-versus-price workings are confidential and
+are **not** kept in this public repo (owner's rule, 2026-12-21). They live
+in the git-ignored `local/` folder.
 
 ---
 
@@ -294,7 +252,7 @@ Future paid add-ons that require a cloud relationship use **live cloud**
 unlock that catalog. **Support-only** does not unlock sync add-ons.
 
 WhatsApp: if the shop uses **their own** WABA via Wadhu Connect, **Meta’s
-message bill is theirs**, not Kumkaj Cloud COGS. Connect relay hosting is
+message bill is theirs**, not a Kumkaj Cloud cost. Connect relay hosting is
 separate platform cost. Decided 2026-12-20: WhatsApp through Connect is
 **included** with a live cloud year at no extra price
 (`docs/WHATSAPP_CONNECT.md`).
@@ -318,13 +276,13 @@ live cloud on every shop they own with no end date and buy free
 ## 8. Rollout
 
 1. Documented here (**2026-12-03** commercial revise: floor + dual slider +
-   obligatory support; COGS vs list table).
+   obligatory support).
 2. **Khaynjo (2026-12-03):** migration `0008_configure_pricing`, `/v1/pricing`,
    checkout with `quota_gb` + `speed_mbps`, shop dual sliders (1 GB / 0.5 Mbps),
    account + app client aligned. Paddle ad-hoc amounts need `PADDLE_PRODUCT_ID`.
    Metering enforcement of GB/Mbps caps still follows sync work.
 3. Copy shape to other Kumkaj apps when their cloud ships.
-4. Revisit §3 COGS from real AWS/GCP + support workload after metering.
+4. Revisit our costs (kept in `local/`) from real AWS/GCP bills + support workload after metering.
 
 **Billing (Khaynjo):** sandbox Paddle + local mock —
 [`services/khaynjo-cloud/docs/BILLING_SANDBOX.md`](../services/khaynjo-cloud/docs/BILLING_SANDBOX.md).

@@ -16,7 +16,7 @@ Khaynjo uses the **same** yearly model as Moklanjo, Kirano, and Tabiyat
 Standalone **dedicated support only** is **not** sold on self-serve anymore.
 
 **Agents (internal plane only):** customer enters **agent id** + **purchase
-role** (Sales / Support / Sales & Support → 10% / 10% / 20%). Agent
+role** (Sales / Support / Sales & Support; rates are internal, kept in `local/`). Agent
 **type** only limits which roles appear; already-purchased shops get
 **Support** only. See `CLOUD_PLANS.md` §2.4–2.5. Never a shop SKU.
 Customer Auth/DB stays separate from internal people.
@@ -26,7 +26,7 @@ Ops (interim, until Plane B Auth): `KHAYNJO_OPS_TOKEN` → `POST /v1/ops/agents`
 Customer lookup: `GET /v1/agents/{agent_id}`. Account checkout gate collects
 attribution before payment.
 
-Gotigin planning COGS vs customer list: see **§3** of `CLOUD_PLANS.md`.
+Our costs and margins are confidential and live in the git-ignored `local/` folder, not in this repo.
 
 **Sign-in (app):** Lock screen and **Settings → Khaynjo account** — email /
 password always; phone SMS and Google / Microsoft / GitHub in-app when the

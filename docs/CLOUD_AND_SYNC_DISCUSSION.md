@@ -199,8 +199,8 @@ Canonical commercial grid: [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 Summary: **Free forever** + **live cloud (configure)** + **Custom**. Live
 cloud is **quota** (₹666.67/GB-yr, min 10 GB) + **speed** (₹1,333.34/Mbps-yr,
 min 2.5 Mbps); floor and support folded into those rates. Minimum live cart
-**₹10,000**/yr ex-tax. Remote-agent commission is internal (§2.4). Doc also
-tables **customer list vs Gotigin planning COGS**. Tax at the **billing
+**₹10,000**/yr ex-tax. Remote-agent commission is internal (§2.4). Our
+costs and margins are kept in the git-ignored `local/` folder, never here. Tax at the **billing
 gateway** (Paddle). After subscription ends: 1 month grace, retrieve until
 +2 months, then delete eligible.
 

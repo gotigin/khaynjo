@@ -974,7 +974,7 @@ Every paid cloud offer **includes** free forever local / LAN:
 
 Live cloud is **live** sync — do not restrict connection interval by spend.
 Do **not** cap device / till count by configuration. Exact yearly formulas
-(min ₹9,000/yr ex-tax), Gotigin COGS, grace, and deletion:
+(min ₹9,000/yr ex-tax), grace, and deletion:
 [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 
 Other paid sync add-ons (defined later) require **live cloud** or **Custom**.

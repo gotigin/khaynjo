@@ -19,7 +19,7 @@ pub const SPEED_PAISE_PER_MBPS: i64 = UNIT_PAISE * 2;
 
 /// Absorbed into unit rates — kept at 0 so older breakdown JSON stays shaped.
 pub const FLOOR_PAISE: i64 = 0;
-/// Absorbed into unit rates; regional onsite support is funded from margin.
+/// Absorbed into unit rates (kept at 0 so older breakdown JSON stays shaped).
 pub const SUPPORT_PAISE: i64 = 0;
 
 pub const MIN_QUOTA_GB: i32 = 10;
