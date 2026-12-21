@@ -33,7 +33,18 @@ Khaynjo app (shop device)  ──Firebase ID token──▶  Khaynjo Cloud  ─�
    `POST /v1/shops/{books_id}/whatsapp/bill` with the row id as `request_id`.
    The cloud sends one bill once per id. Until Meta approves the bill
    message, a bill reaches only customers who wrote in the last 24 hours
-   (`whatsapp_template_pending` otherwise).
+   (`whatsapp_template_pending` otherwise). That is only the first hours
+   after connecting: once Meta approves it, a bill reaches any number.
+   - The cloud keeps Meta's answer per shop (`whatsapp_bill_templates`) and
+     asks again every 15 minutes while it is not approved. If Meta refuses
+     it, or it is still not approved after 24 hours, support
+     (`MAIL_SUPPORT_TO`) gets one email, and the shop's status says
+     `bill_template_late`.
+   - The app's WhatsApp card says "Bills on WhatsApp start once Meta
+     approves…" while it waits, "Bills on WhatsApp are on." once approved,
+     and that support was told when it is late. It asks the cloud again by
+     itself every 15 minutes while it waits. It never tells the owner that
+     customers must write first.
 4. The cloud polls Connect's events every 15 s and moves each send on to
    sent / delivered / read / failed (`GET …/whatsapp/sends?ids=`).
 5. **Disconnect** removes the shop's connection at Connect.

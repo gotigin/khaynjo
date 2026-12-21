@@ -13,6 +13,10 @@ enum CategoryPick {
 /// Kept short so a paired till sees the Server's KOTs / tables without a long wait.
 const LIVE_REFRESH_SECS: f64 = 3.0;
 
+/// How often the app asks again whether Meta approved the shop's WhatsApp
+/// bill message, while it waits (seconds).
+const WA_TEMPLATE_CHECK_SECS: f64 = 15.0 * 60.0;
+
 /// Kitchen screen panel (tabs — not one long scroll burying Recall/Stations).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 enum KitchenPanel {

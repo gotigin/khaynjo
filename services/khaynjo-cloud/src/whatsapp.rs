@@ -39,6 +39,7 @@ use uuid::Uuid;
 use crate::api::{self, code, ApiJson, ApiPath, ApiQuery};
 use crate::db;
 use crate::entitlement;
+use crate::mail::MailConfig;
 use crate::sync::{parse_books_id, require_account};
 use crate::AppState;
 
@@ -53,6 +54,11 @@ const DEFAULT_CONNECT_URL: &str = "https://connect.wadhu.com";
 const MAX_PDF_BYTES: usize = 1_000_000;
 /// How often the event poller asks Connect.
 pub const POLL_EVERY: Duration = Duration::from_secs(15);
+
+/// How often the cloud asks Meta about bill messages still waiting.
+pub const TEMPLATE_CHECK_EVERY: Duration = Duration::from_secs(15 * 60);
+/// A bill message waiting this long is late: support is told.
+const TEMPLATE_LATE_HOURS: i64 = 24;
 
 /// Meta codes for "this template cannot be used yet" (missing, not
 /// approved in this language, paused, disabled, wrong parameters).
@@ -310,6 +316,15 @@ async fn status(
     } else {
         None
     };
+    let late = match (&template, connected) {
+        (Some(status), true) => track_template(&state.pool, &state.mail, books_id, status)
+            .await
+            .unwrap_or_else(|e| {
+                tracing::warn!(%books_id, error = %e, "bill template: not recorded");
+                false
+            }),
+        _ => false,
+    };
     Json(json!({
         "available": true,
         "messaging_allowed": allowed,
@@ -318,6 +333,8 @@ async fn status(
         "verified_name": r.body["verified_name"],
         "quality_rating": r.body["quality_rating"],
         "bill_template": template,
+        // Not approved after a day (support was told).
+        "bill_template_late": late,
     }))
     .into_response()
 }
@@ -360,6 +377,13 @@ async fn disconnect(
     let r = connect.disconnect(books_id).await;
     if !r.ok() {
         return connect_failed("disconnect a shop's WhatsApp", &r);
+    }
+    if let Err(e) = sqlx::query("DELETE FROM whatsapp_bill_templates WHERE books_id = $1")
+        .bind(books_id)
+        .execute(&state.pool)
+        .await
+    {
+        tracing::warn!(%books_id, error = %e, "bill template row not removed");
     }
     Json(json!({ "ok": true, "removed": r.body["removed"] })).into_response()
 }
@@ -643,7 +667,7 @@ pub fn status_rank(s: &str) -> i32 {
 
 /// Read Connect's events once: delivery news onto `whatsapp_sends`, and a
 /// newly connected shop gets its bill template. Returns how many were read.
-pub async fn poll_events(pool: &sqlx::PgPool, connect: &Connect) -> Result<usize, String> {
+pub async fn poll_events(pool: &sqlx::PgPool, connect: &Connect, mail: &MailConfig) -> Result<usize, String> {
     let after: i64 = sqlx::query_scalar("SELECT last_seq FROM connect_event_cursor WHERE id = 1")
         .fetch_one(pool)
         .await
@@ -682,6 +706,9 @@ pub async fn poll_events(pool: &sqlx::PgPool, connect: &Connect) -> Result<usize
                 if let Some(books_id) = e["client_ref"].as_str().and_then(|s| Uuid::parse_str(s).ok()) {
                     let status = connect.ensure_bill_template(books_id).await;
                     tracing::info!(%books_id, ?status, "shop connected WhatsApp; bill template");
+                    if let Some(status) = &status {
+                        track_template(pool, mail, books_id, status).await?;
+                    }
                 }
             }
             _ => {}
@@ -699,13 +726,108 @@ pub async fn poll_events(pool: &sqlx::PgPool, connect: &Connect) -> Result<usize
 }
 
 /// Poll Connect for as long as the service runs.
-pub async fn run_poller(pool: sqlx::PgPool, connect: Connect) {
+pub async fn run_poller(pool: sqlx::PgPool, connect: Connect, mail: MailConfig) {
+    let mut templates_checked: Option<std::time::Instant> = None;
     loop {
-        if let Err(e) = poll_events(&pool, &connect).await {
+        if let Err(e) = poll_events(&pool, &connect, &mail).await {
             tracing::warn!(error = %e, "WhatsApp event poll failed");
+        }
+        if templates_checked.is_none_or(|t| t.elapsed() >= TEMPLATE_CHECK_EVERY) {
+            templates_checked = Some(std::time::Instant::now());
+            if let Err(e) = check_waiting_templates(&pool, &connect, &mail).await {
+                tracing::warn!(error = %e, "bill template check failed");
+            }
         }
         tokio::time::sleep(POLL_EVERY).await;
     }
+}
+
+/// Meta's statuses that mean the bill message will not be approved without
+/// someone acting (`REJECTED`, `PAUSED`, `DISABLED`).
+fn template_refused(status: &str) -> bool {
+    ["REJECTED", "PAUSED", "DISABLED"].iter().any(|s| status.eq_ignore_ascii_case(s))
+}
+
+/// Whether a bill message that has waited `waited_hours` should have support
+/// told now (once: not when they already were).
+fn template_needs_alert(status: &str, waited_hours: i64, alerted: bool) -> bool {
+    !alerted
+        && !status.eq_ignore_ascii_case("APPROVED")
+        && (template_refused(status) || waited_hours >= TEMPLATE_LATE_HOURS)
+}
+
+/// Keep what Meta said about a shop's bill message, and tell support once
+/// when it was refused or is late. Returns whether it is late (not approved
+/// after a day, or refused).
+pub async fn track_template(
+    pool: &sqlx::PgPool,
+    mail: &MailConfig,
+    books_id: Uuid,
+    status: &str,
+) -> Result<bool, String> {
+    let approved = status.eq_ignore_ascii_case("APPROVED");
+    let row = sqlx::query(
+        r#"
+        INSERT INTO whatsapp_bill_templates (books_id, status)
+        VALUES ($1, $2)
+        ON CONFLICT (books_id) DO UPDATE SET
+            waiting_since = CASE
+                WHEN upper(whatsapp_bill_templates.status) = 'APPROVED' AND NOT $3 THEN now()
+                ELSE whatsapp_bill_templates.waiting_since END,
+            alerted_at = CASE WHEN $3 THEN NULL ELSE whatsapp_bill_templates.alerted_at END,
+            status = EXCLUDED.status,
+            checked_at = now()
+        RETURNING (EXTRACT(EPOCH FROM (now() - waiting_since)) / 3600)::BIGINT AS waited_hours,
+                  alerted_at IS NOT NULL AS alerted
+        "#,
+    )
+    .bind(books_id)
+    .bind(status)
+    .bind(approved)
+    .fetch_one(pool)
+    .await
+    .map_err(|e| e.to_string())?;
+    let waited_hours: i64 = row.get("waited_hours");
+    let alerted: bool = row.get("alerted");
+    if template_needs_alert(status, waited_hours, alerted) {
+        let shop: Option<String> = sqlx::query_scalar("SELECT display_name FROM books WHERE books_id = $1")
+            .bind(books_id)
+            .fetch_optional(pool)
+            .await
+            .map_err(|e| e.to_string())?
+            .flatten();
+        match crate::mail::send_whatsapp_template_alert(mail, &books_id.to_string(), shop.as_deref(), status, waited_hours).await {
+            Ok(()) => {
+                sqlx::query("UPDATE whatsapp_bill_templates SET alerted_at = now() WHERE books_id = $1")
+                    .bind(books_id)
+                    .execute(pool)
+                    .await
+                    .map_err(|e| e.to_string())?;
+                tracing::warn!(%books_id, status, waited_hours, "bill template refused or late: support told");
+            }
+            Err(e) => tracing::warn!(%books_id, error = %e, "bill template alert not sent; tried again next check"),
+        }
+    }
+    Ok(!approved && (template_refused(status) || waited_hours >= TEMPLATE_LATE_HOURS))
+}
+
+/// Ask Meta again about every bill message not approved yet.
+pub async fn check_waiting_templates(
+    pool: &sqlx::PgPool,
+    connect: &Connect,
+    mail: &MailConfig,
+) -> Result<usize, String> {
+    let waiting: Vec<Uuid> =
+        sqlx::query_scalar("SELECT books_id FROM whatsapp_bill_templates WHERE upper(status) <> 'APPROVED'")
+            .fetch_all(pool)
+            .await
+            .map_err(|e| e.to_string())?;
+    for books_id in &waiting {
+        if let Some(status) = connect.ensure_bill_template(*books_id).await {
+            track_template(pool, mail, *books_id, &status).await?;
+        }
+    }
+    Ok(waiting.len())
 }
 
 /// A one-page PDF Meta keeps as the bill template's sample header.
@@ -737,6 +859,23 @@ pub(crate) fn base64_std(bytes: &[u8]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn support_is_told_once_when_the_bill_message_is_refused_or_late() {
+        // Waiting less than a day: nobody is told.
+        assert!(!template_needs_alert("PENDING", 0, false));
+        assert!(!template_needs_alert("PENDING", 23, false));
+        // A day: told, once.
+        assert!(template_needs_alert("PENDING", 24, false));
+        assert!(!template_needs_alert("PENDING", 48, true));
+        // Refused: told at once.
+        for refused in ["REJECTED", "PAUSED", "DISABLED", "rejected"] {
+            assert!(template_needs_alert(refused, 0, false), "{refused}");
+            assert!(!template_needs_alert(refused, 0, true), "{refused}");
+        }
+        // Approved: never.
+        assert!(!template_needs_alert("APPROVED", 100, false));
+    }
 
     #[test]
     fn template_words_are_one_short_line() {

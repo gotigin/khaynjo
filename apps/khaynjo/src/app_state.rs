@@ -262,6 +262,9 @@ struct AppState {
     /// Keeps the floor and kitchen live: every few seconds the tables'
     /// visit states (and minutes) refresh; a tablet pulls from the Server.
     live_timer: Timer,
+    /// Every few minutes: while Meta has not approved the open shop's bill
+    /// message, ask the cloud again, so the panel turns to "on" by itself.
+    wa_check_timer: Timer,
     pin_buffer: String,
     /// When true, lock screen shows digits instead of bullets.
     pin_visible: bool,
