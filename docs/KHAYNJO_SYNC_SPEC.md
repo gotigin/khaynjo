@@ -180,6 +180,43 @@ or the status says when it has (`entitlement.state`: `live`, `grace`,
 All codes: [`services/khaynjo-cloud/README.md`](../services/khaynjo-cloud/README.md)
 § Error codes.
 
+## The rest of the shop: rows (built 2026-12-21)
+
+Owner plan 2026-12-21 step 7. Everything a restore needs beyond sales,
+items, stock and recipes travels as `row.put` / `row.del`
+(`apps/khaynjo/src/store_rows.rs`). SQLite triggers write them, so no
+write path can forget one.
+
+| What | Travels | Stays on the device |
+| --- | --- | --- |
+| Floor areas, tables, categories, kitchen stations, tax rates, units and conversions, schemes, customers, staff | Put and delete | A table's live state (status, open sale, waiter, times); staff PIN and password hashes |
+| Credit and supplier ledgers, expenses and their payments, purchases and orders, money movements, split payments, delivery details, shift closes, time clock, stock counts, reservations, feedback, gift vouchers, branches, audit log | Put only (ledgers are never deleted through sync) | A void's credit reversal travels with its `sale.void` |
+| Shop settings (meta) | Put, for a fixed list of shop keys (bill and KOT formats, pay methods, tax face, currency, names, UPI…) | This device's role, language, sign-in, sync cursor, screen layout, PIN hashes |
+| Printers and print routes, pairing, LAN sessions, outboxes | — | Always |
+
+Rules:
+
+- An update that changes only device-kept columns sends nothing.
+- Work that must not travel runs `Store::quietly`: applying pulled
+  changes, local wipes (clear history, uninstall wipe), history clean-up.
+  An extra till (Client) never queues rows.
+- Apply: last change in the cloud's order wins; this device's own rows
+  coming back are skipped; unknown columns are ignored; a row that meets
+  another with the same name here (two "Dine In"s) keeps the one here.
+- One Owner: a pulled Owner row with another id names the Owner here and
+  keeps this device's id and PIN. Restored staff have no PIN; the Owner
+  gives each a first one.
+- Restore: a fresh device's seed (default floor, units…) is set aside and
+  not sent before the first pull; a table the cloud brings nothing for
+  gets its seed back once everything has landed.
+- First upload: books from before this build (and a cloud copy that starts
+  again after "Delete cloud too" or a new shop id) queue every row once.
+  Sales and other trading go before rows, and a round sends up to 20
+  batches, so a long first upload never holds a sale back.
+- Size, measured 2026-12-21: a one-dish cash bill now sends its
+  `sale.finalize` (895 B) plus its payment row (162 B) and audit row
+  (284 B), about 1.8 KB stored with the cloud's per-event overhead.
+
 ## Invariants (must stay green)
 
 See plan `khaynjo_cloud_sync` invariants 1–17 (empty-wipe, idempotency,

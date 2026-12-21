@@ -147,6 +147,9 @@ mod recipes;
 mod stock_sync;
 #[path = "store_sync_money.rs"]
 mod sync_money;
+#[path = "store_rows.rs"]
+mod rows;
+pub use rows::{ROW_DEL, ROW_PUT};
 #[path = "store_ops.rs"]
 mod ops;
 #[path = "store_whatsapp.rs"]
@@ -453,6 +456,9 @@ impl Store {
 
         self.ensure_seed_data()?;
         self.migrate_rajdhani_till_chrome_if_needed()?;
+        // The rest of the shop travels as rows (`store_rows`).
+        rows::install_triggers(&self.conn)?;
+        self.queue_all_rows_once()?;
         self.conn
             .execute_batch(&format!("PRAGMA user_version = {SCHEMA_VERSION}"))
             .map_err(|e| e.to_string())?;
@@ -2971,6 +2977,11 @@ impl Store {
     /// structure (menu, prices, parties, tables, staff, settings, schema).
     /// Preserves `last_day_close_at` so the business-day window stays coherent.
     pub fn purge_trading_history_keep_setup(&self) -> Result<(), String> {
+        // A local wipe is not a change to back up (`store_rows`).
+        self.quietly(|| self.purge_trading_history_keep_setup_here())
+    }
+
+    fn purge_trading_history_keep_setup_here(&self) -> Result<(), String> {
         self.assert_server_writer("Clear history")?;
         let last_close = self.last_day_close_at()?;
         let tx = self.begin()?;
@@ -3045,6 +3056,11 @@ impl Store {
 
     /// Drop rows older than retention hours (Server tick / unlock).
     pub fn purge_trading_older_than_hours(&self, hours: u32) -> Result<(), String> {
+        // A local wipe is not a change to back up (`store_rows`).
+        self.quietly(|| self.purge_trading_older_than_hours_here(hours))
+    }
+
+    fn purge_trading_older_than_hours_here(&self, hours: u32) -> Result<(), String> {
         self.assert_server_writer("Clear old history")?;
         let cutoff = (Local::now() - chrono::Duration::hours(hours as i64)).to_rfc3339();
         let tx = self.begin()?;
@@ -7805,7 +7821,8 @@ impl Store {
             .conn
             .query_row("SELECT COUNT(*) FROM sales", [], |r| r.get(0))
             .map_err(|e| e.to_string())?;
-        let pending = self.unsent_outbox_count()?;
+        // Rows alone (a fresh shop's seed) are not data to protect.
+        let pending = self.unsent_trading_count()?;
         let product_count: i64 = self
             .conn
             .query_row("SELECT COUNT(*) FROM products", [], |r| r.get(0))
@@ -7924,8 +7941,12 @@ impl Store {
         let mut stmt = self
             .conn
             .prepare(
+                // Sales and the rest of trading first: a long queue of rows
+                // (an older shop's first upload) never holds a sale back.
                 "SELECT id, branch_id, event_type, payload_json FROM sync_outbox
-                 WHERE synced_at = '' ORDER BY created_at ASC LIMIT ?1",
+                 WHERE synced_at = ''
+                 ORDER BY event_type IN ('row.put', 'row.del'), created_at ASC, rowid ASC
+                 LIMIT ?1",
             )
             .map_err(|e| e.to_string())?;
         let rows = stmt
@@ -8072,7 +8093,8 @@ impl Store {
                 // Unknown schema: leave unapplied so we never skip past it.
                 break;
             }
-            let landed = self.in_transaction(|| {
+            // Quiet: rows written while applying must not travel back.
+            let landed = self.quietly(|| {
                 // Compensating money / recipe / carry may return false when a
                 // prerequisite sale is not here yet — leave the inbox row.
                 let landed = match event_type.as_str() {
@@ -8101,6 +8123,8 @@ impl Store {
                         recipes::import_reorder_level(&self.conn, &payload)?
                     }
                     recipes::STOCK_CARRY => recipes::import_stock_carry(&self.conn, &payload)?,
+                    rows::ROW_PUT => rows::import_row_put(&self.conn, &payload, device_id == this_device)?,
+                    rows::ROW_DEL => rows::import_row_del(&self.conn, &payload, device_id == this_device)?,
                     // Unknown types: mark applied so catch-up continues; payload
                     // remains in inbox for a future build that understands them.
                     _ => true,
@@ -8119,6 +8143,9 @@ impl Store {
             if landed {
                 applied += 1;
             }
+        }
+        if applied > 0 {
+            self.settle_restore_seed()?;
         }
         Ok(applied)
     }
@@ -8412,6 +8439,8 @@ impl Store {
             self.conn.execute("DELETE FROM sync_inbox", []).map_err(|e| e.to_string())?;
             self.set_cloud_pull_cursor(0)?;
             self.set_cloud_sync_paused(false, "")?;
+            // The cloud copy starts from nothing: the shop's rows go up again.
+            self.queue_all_rows_again()?;
             Ok(true)
         })
     }
@@ -8431,6 +8460,8 @@ impl Store {
         self.set_cloud_sync_paused(false, "")?;
         let _ = self.conn.execute("DELETE FROM sync_inbox", []);
         let _ = self.conn.execute("DELETE FROM sync_outbox", []);
+        // A new shop id: its cloud copy starts with the shop's rows.
+        self.queue_all_rows_again()?;
         Ok(id)
     }
 
@@ -11159,6 +11190,11 @@ impl Store {
     /// Uninstall / "Delete books data": wipe trading rows without the live
     /// server-writer gate (the app is quitting; client DBs are wiped too).
     pub fn uninstall_wipe_trading_data(&self) -> Result<(), String> {
+        // A local wipe is not a change to back up (`store_rows`).
+        self.quietly(|| self.uninstall_wipe_trading_data_here())
+    }
+
+    fn uninstall_wipe_trading_data_here(&self) -> Result<(), String> {
         let tx = self.begin()?;
         for sql in [
             "DELETE FROM sale_payments",
@@ -18054,7 +18090,7 @@ mod tests {
         assert!(receipt.contains("Taxable value "), "{receipt}");
 
         // Finalizing queues a durable sale event (catalog upserts may also be pending).
-        let pending = store.list_pending_outbox(20).unwrap();
+        let pending = store.list_pending_outbox(10_000).unwrap();
         let sale_ev = pending
             .iter()
             .find(|(_, _, ty, _)| ty == "sale.finalize")
@@ -18074,7 +18110,7 @@ mod tests {
             "cloud drain should stamp server_at"
         );
         // Drain remaining catalog events so the day.close assertion is clean.
-        for (id, _, _, _) in store.list_pending_outbox(50).unwrap() {
+        for (id, _, _, _) in store.list_pending_outbox(10_000).unwrap() {
             store.mark_outbox_synced(&id).unwrap();
         }
         store.enqueue_outbox("day.close", "{}").unwrap();

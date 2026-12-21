@@ -476,7 +476,7 @@ mod tests {
         cart.add_or_bump(&old.list_products(false).unwrap()[0]);
         old.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
         let branch = old.active_branch_id().unwrap();
-        let outbox = old.list_pending_outbox(100).unwrap();
+        let outbox = old.list_pending_outbox(10_000).unwrap();
 
         let (_b, new) = local_servers::create_local_server(&base, "New").unwrap();
         assert_ne!(new.active_branch_id().unwrap(), branch);

@@ -218,6 +218,11 @@ pub fn bilateral_catch_up(
 
     match decision.action {
         OrientAction::RestoreFromCloud => {
+            // First pull into books with no trading of their own: their
+            // setup is a new shop's seed, replaced by the cloud's rows.
+            if store.cloud_pull_cursor()? == 0 {
+                store.forget_seed_for_restore()?;
+            }
             // Pull only — never push empty over cloud.
             pull_and_apply(store, id_token, &books_id, &mut report)?;
         }
@@ -266,6 +271,10 @@ pub fn bilateral_catch_up(
     Ok(report)
 }
 
+/// Batches one round may send: a shop's first upload of its rows (an older
+/// shop's whole ledger) goes in a few rounds, not one batch every 20 s.
+const PUSH_BATCHES_PER_ROUND: usize = 20;
+
 fn push_outbox(
     store: &Store,
     id_token: &str,
@@ -273,9 +282,30 @@ fn push_outbox(
     device_id: &str,
     report: &mut CatchUpReport,
 ) -> Result<(), String> {
+    for _ in 0..PUSH_BATCHES_PER_ROUND {
+        let before = (report.pushed, report.push_duplicates);
+        if !push_batch(store, id_token, books_id, device_id, report)? {
+            break;
+        }
+        // A batch the cloud did not take whole stays waiting: try next round.
+        if (report.pushed, report.push_duplicates) == before {
+            break;
+        }
+    }
+    Ok(())
+}
+
+/// One batch. `false`: nothing was waiting, or the batch stays pending.
+fn push_batch(
+    store: &Store,
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    report: &mut CatchUpReport,
+) -> Result<bool, String> {
     let pending = store.list_pending_outbox(100)?;
     if pending.is_empty() {
-        return Ok(());
+        return Ok(false);
     }
     let mut events = Vec::with_capacity(pending.len());
     let mut ids = Vec::with_capacity(pending.len());
@@ -293,12 +323,14 @@ fn push_outbox(
     }
     let result: PushResult =
         cloud_api::sync_push_events(id_token, books_id, device_id, &events)?;
-    report.pushed = result.accepted;
-    report.push_duplicates = result.duplicates;
-    report.push_quarantined = result.quarantined;
+    report.pushed += result.accepted;
+    report.push_duplicates += result.duplicates;
+    report.push_quarantined += result.quarantined;
     report.head_seq = result.head_seq;
-    report.push_held = settle_push(store, &ids, &result)?;
-    Ok(())
+    let held = settle_push(store, &ids, &result)?;
+    report.push_held += held;
+    let settled = result.accepted + result.duplicates + held == ids.len();
+    Ok(settled)
 }
 
 /// Settle the outbox rows `ids` the cloud just answered for. Every row
@@ -757,6 +789,10 @@ mod held_change_tests {
         let path = crate::test_dirs::run_root()
             .join(format!("khaynjo-held-{}.sqlite3", crate::domain::new_id()));
         let store = Store::open_path(&path).unwrap();
+        // The new shop's own setup rows went up already: only these changes wait.
+        for (id, ..) in store.list_pending_outbox(10_000).unwrap() {
+            store.mark_outbox_synced(&id).unwrap();
+        }
         let owner = store.list_staff().unwrap().into_iter().next().unwrap();
         store.upsert_product(&Product::new_basic("idli", "Idli", Money::from_rupees(40))).unwrap();
         let idli = store.list_products(false).unwrap().remove(0);
@@ -1001,7 +1037,7 @@ mod local_cloud_tests {
         cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
 
         let bad = store.enqueue_outbox("", "{}").unwrap();
-        let waiting: Vec<String> = store.list_pending_outbox(100).unwrap().into_iter().map(|(id, ..)| id).collect();
+        let waiting: Vec<String> = store.list_pending_outbox(10_000).unwrap().into_iter().map(|(id, ..)| id).collect();
         assert!(waiting.len() >= 2 && waiting.contains(&bad), "{waiting:?}");
         let round = bilateral_catch_up(&store, &token, true, false).expect("a paid shop syncs");
         assert_eq!((round.push_quarantined, round.push_held), (1, 1), "{round:?}");
@@ -1089,8 +1125,8 @@ mod local_cloud_tests {
         // The next round deletes it, then syncs from nothing.
         let round = bilateral_catch_up(&store, &token, true, false).expect("deleted, then synced");
         assert!(!store.cloud_sync_paused().unwrap());
-        assert_eq!(round.pulled, 0, "{round:?}");
-        assert_eq!(sales_in_cloud(&token), 0);
+        // Only the shop's setup goes up again (its rows); no sale comes back.
+        assert_eq!(sales_in_cloud(&token), 0, "{round:?}");
         bilateral_catch_up(&store, &token, true, false).expect("a later round");
         assert_eq!(store.today_totals().unwrap().sale_count, 0, "the cleared sale came back");
         let _ = std::fs::remove_file(path);

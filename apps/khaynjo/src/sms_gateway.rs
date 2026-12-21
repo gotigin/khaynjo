@@ -1238,8 +1238,16 @@ mod tests {
     /// Forget phone while a pass is handing messages over: the pass hands
     /// over nothing more (it looks at the pairing again before each handoff);
     /// the rest stay queued for whichever phone is paired next.
+    /// The worker aims at one shop at a time (`target_slot`): tests that aim
+    /// it take turns, or one resets the aim under another's pass.
+    fn aimed_tests() -> &'static Mutex<()> {
+        static AIMED: Mutex<()> = Mutex::new(());
+        &AIMED
+    }
+
     #[test]
     fn a_forgotten_phone_gets_nothing_more_from_a_pass_under_way() {
+        let _aimed = aimed_tests().lock().unwrap_or_else(|e| e.into_inner());
         struct Phone {
             db: PathBuf,
             accepts: Mutex<Vec<String>>,
@@ -1303,6 +1311,7 @@ mod tests {
     /// holding a phone token.
     #[test]
     fn a_pairing_is_not_written_for_a_shop_that_is_gone() {
+        let _aimed = aimed_tests().lock().unwrap_or_else(|e| e.into_inner());
         let dir = crate::test_dirs::run_root().join(format!(
             "sms-gone-{}",
             std::time::SystemTime::now()
@@ -1365,6 +1374,7 @@ mod tests {
     /// A phone that is off is reported as silent.
     #[test]
     fn a_phone_that_refuses_the_till_keeps_sms_waiting_and_is_reported() {
+        let _aimed = aimed_tests().lock().unwrap_or_else(|e| e.into_inner());
         struct Phone {
             status: Option<u16>,
             asked: Mutex<u32>,
