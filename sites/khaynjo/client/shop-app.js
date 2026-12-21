@@ -309,10 +309,17 @@ function addToCart(line) {
   const merged = mergeShopCartLine(loadCart(), { ...line, booksId });
   if (!merged.ok) {
     const booksInput = document.getElementById("shop-books-id");
-    if (merged.reason === "books_id_required" && booksInput) {
-      booksInput.setCustomValidity(T("shop_books_id", "Books id"));
-      booksInput.reportValidity();
-      booksInput.setCustomValidity("");
+    if (merged.reason === "books_id_required") {
+      // Say which shop is missing and where to get it, not just the field's name.
+      showMsg(
+        $("shop-status"),
+        T(
+          "acct_err_shop_missing",
+          "This page does not know which shop to pay for. Pick the shop under Your shops on the Account page, or press Cloud shop in the app (Settings → Khaynjo account)."
+        ),
+        "error"
+      );
+      booksInput?.focus();
     }
     return;
   }

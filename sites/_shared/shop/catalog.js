@@ -837,16 +837,45 @@ export function checkoutRefusalText(code) {
       return ["acct_err_offer_gone", "This offer has changed. Reload the page and choose again."];
     case "price_out_of_range":
       return ["acct_err_out_of_range", "That quota or speed cannot be bought. Choose again on the Shop page."];
-    case "gateway":
-    case "internal":
-      return ["acct_err_payment_service", "The payment could not be started. Try again in a few minutes."];
+    case "pay_window":
+      return ["acct_err_pay_window", "The payment window could not open. Check the internet connection, allow khaynjo.com in any ad or content blocker, then try again. Nothing was charged."];
     case "agent_not_found":
       return ["acct_agent_not_found", "No active agent with that id."];
     case "agent_role_not_allowed":
       return ["acct_agent_no_roles", "This agent has no purchase role available for this shop."];
     default:
-      return ["acct_checkout_failed", "Checkout failed"];
+      // gateway, internal, a busy or failing cloud (http_5xx), a code this
+      // page does not know yet: nothing was charged, and a later try may work.
+      return ["acct_err_payment_service", "The payment could not be started. Try again in a few minutes."];
   }
+}
+
+/**
+ * Whether a confirm of a payment the gateway took is worth sending again in
+ * a moment, in this page load: no answer, a payment the gateway has not
+ * finished, a busy or failing cloud or payment service. (Every confirm that
+ * is not settled is also kept and sent at the next load.)
+ */
+export function confirmRetrySoon(httpStatus, code) {
+  const status = Number(httpStatus);
+  if (!status) return true; // no answer reached the page
+  if (status >= 500) return true;
+  return code === "payment_not_completed" || code === "gateway" || code === "internal";
+}
+
+/**
+ * What the person reads when a payment the gateway took could not be
+ * confirmed now, as `[key, English]` (holes: {mail}, {ref}). The money is
+ * kept safe in every case: the cloud also hears of it from the gateway.
+ */
+export function confirmFailureText(httpStatus, code) {
+  if (code === "unauthorized" || Number(httpStatus) === 401) {
+    return ["acct_pay_sign_in_again", "Your payment went through. Sign in again with the account that paid, and the plan switches on."];
+  }
+  if (pendingConfirmSettled(httpStatus, code)) {
+    return ["acct_pay_unmatched", "Your payment went through, but it could not be matched to this account. Write to {mail} with reference {ref} and we will sort it out."];
+  }
+  return ["acct_pay_confirm_later", "Your payment went through and is safe. The plan switches on within a few minutes: refresh this page then. You will not be charged again."];
 }
 
 /**

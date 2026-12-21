@@ -626,6 +626,9 @@ pub enum Activation {
     /// warning is logged).
     /// The same answer, and no write, every time it arrives again.
     Superseded,
+    /// `Superseded`, decided by this call: the first time the payment
+    /// arrived. Only this call tells the payer and support (one mail each).
+    SupersededNow,
 }
 
 impl Activation {
@@ -633,7 +636,7 @@ impl Activation {
         match self {
             Self::Activated => "activated",
             Self::AlreadyActive => "already_active",
-            Self::Superseded => "superseded",
+            Self::Superseded | Self::SupersededNow => "superseded",
         }
     }
 }
@@ -972,7 +975,7 @@ impl Superseded<'_> {
             why,
             "a payment changed nothing (checkout superseded) — credit or refund it by hand"
         );
-        Ok(Activation::Superseded)
+        Ok(Activation::SupersededNow)
     }
 }
 
