@@ -81,9 +81,7 @@ pub(crate) async fn require_account(state: &AppState, headers: &HeaderMap) -> Re
     )
     .await
     .map_err(|e| api::internal("find or create the account", e))?;
-    crate::house::on_sign_in(&state.pool, &state.house, &claims, account)
-        .await
-        .map_err(|e| api::internal("keep the house account's shops live", e))
+    Ok(crate::house::on_sign_in(&state.house, &claims, account))
 }
 
 fn bad_request(message: &'static str) -> Response {
@@ -263,12 +261,6 @@ async fn ensure_book(
     let ensured = db::ensure_book(&state.pool, account.account_id, books_id, name.as_deref())
         .await
         .map_err(|e| api::internal("register the shop", e))?;
-    // A house account's new shop is live from its first moment.
-    if account.house && !matches!(ensured, db::BookEnsured::OtherAccount) {
-        crate::house::keep_shops_live(&state.pool, account.account_id)
-            .await
-            .map_err(|e| api::internal("keep the house account's shops live", e))?;
-    }
     let (status, created) = match ensured {
         db::BookEnsured::Created => (StatusCode::CREATED, true),
         db::BookEnsured::Existing => (StatusCode::OK, false),

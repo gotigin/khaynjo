@@ -130,10 +130,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let house = house::HouseAccounts::from_env();
     tracing::info!(count = house.emails().len(), "house accounts (HOUSE_ACCOUNTS)");
-    let closed = house::close_former(&pool, &house).await?;
-    if closed > 0 {
-        tracing::info!(closed, "ended the house rows of accounts no longer on HOUSE_ACCOUNTS");
-    }
 
     let photos = photos::PhotoStore::from_env().await;
     tracing::info!(store = %photos.describe(), "photo storage (PHOTO_BUCKET or PHOTO_DIR)");

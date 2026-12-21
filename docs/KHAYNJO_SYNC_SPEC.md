@@ -97,7 +97,7 @@ Client and Restore backup. No local shop is needed to sign in.
    creates an account.
 2. The app lists the account's cloud shops (`GET /v1/sync/books`). Each row
    shows the shop's name as typed, the first 8 characters of its id, and
-   whether it can come back: paid until a date, cloud on (house accounts),
+   whether it can come back: paid until a date, cloud on with no end date (custom),
    plan ended but still restorable (grace or retrieve-only), cannot be
    restored (ended, no plan, support only) or already on this device.
 3. Picking a shop makes a new local Server, gives it the cloud shop id

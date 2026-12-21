@@ -1,20 +1,21 @@
 //! House accounts: the company's own accounts (support, staff tests), named
-//! by email in `HOUSE_ACCOUNTS`. Every shop a house account owns has live
-//! cloud with no end date, and its checkouts complete free, without the
-//! payment gateway, agent commission or revenue.
+//! by email in `HOUSE_ACCOUNTS`. A house account is a customer like any
+//! other (owner's decision, 2026-12-21): its shops have no cloud until it
+//! buys, a year bought ends like anyone's, and it renews the same way. The
+//! one difference is the price: its checkouts complete at once for 0,
+//! without the payment gateway, revenue or agent commission
+//! (`billing::house_checkout`).
 //!
 //! An account is a house account only when its sign-in says the email is
 //! verified and that email, and the one the account was made with, are on
 //! the list. Ownership is the cloud's own `books` row: a house account
 //! cannot lend its status to a shop another account registered.
 //!
-//! The status is written as an ordinary entitlement row (provider `house`,
-//! `ends_at` null), so the sync gate, WhatsApp and the shop list read it by
-//! the same rules as a paid year. `close_former` ends the rows of an account
-//! taken off the list.
-
-use sqlx::PgPool;
-use uuid::Uuid;
+//! What it buys is written by the same activation as a paid checkout
+//! (provider `house`, price 0, a year from now or from the end of the year
+//! in force), so the sync gate, WhatsApp, the shop list and the end date
+//! read it by the same rules as a paid year. Taking an email off the list
+//! changes nothing already bought: the next year is paid for.
 
 use crate::auth::FirebaseClaims;
 use crate::db::Account;
@@ -74,84 +75,19 @@ impl HouseAccounts {
     }
 }
 
-/// After sign-in: mark a house account as one, and keep its shops live.
-pub async fn on_sign_in(
-    pool: &PgPool,
-    house: &HouseAccounts,
-    claims: &FirebaseClaims,
-    mut account: Account,
-) -> Result<Account, sqlx::Error> {
+/// After sign-in: mark a house account as one (its checkouts are free).
+/// Nothing is written: its shops get cloud only by buying, as anyone's do.
+pub fn on_sign_in(house: &HouseAccounts, claims: &FirebaseClaims, mut account: Account) -> Account {
     if house.is_house(claims, &account) {
-        keep_shops_live(pool, account.account_id).await?;
         account.house = true;
     }
-    Ok(account)
-}
-
-/// Give every shop this account owns an open-ended house row. Rows that are
-/// already house rows are left alone, so a signed-in house account costs one
-/// statement that writes nothing.
-pub async fn keep_shops_live(pool: &PgPool, account_id: Uuid) -> Result<u64, sqlx::Error> {
-    let done = sqlx::query(
-        r#"
-        INSERT INTO shop_entitlements (
-            books_id, account_id, plan_id, status, started_at, ends_at,
-            provider, external_subscription_id, last_checkout_id,
-            quota_gb, speed_mbps, support_included, configured_price_inr_paise
-        )
-        SELECT b.books_id, b.account_id, 'live_cloud', 'active', now(), NULL,
-               $2, NULL, NULL, NULL, NULL, TRUE, 0
-        FROM books b
-        WHERE b.account_id = $1
-        ON CONFLICT (books_id) DO UPDATE SET
-            plan_id = EXCLUDED.plan_id,
-            status = 'active',
-            started_at = EXCLUDED.started_at,
-            ends_at = NULL,
-            provider = EXCLUDED.provider,
-            external_subscription_id = NULL,
-            last_checkout_id = NULL,
-            quota_gb = NULL,
-            speed_mbps = NULL,
-            support_included = TRUE,
-            configured_price_inr_paise = 0
-        WHERE shop_entitlements.account_id = EXCLUDED.account_id
-          AND (shop_entitlements.provider IS DISTINCT FROM EXCLUDED.provider
-               OR shop_entitlements.status <> 'active'
-               OR shop_entitlements.ends_at IS NOT NULL)
-        "#,
-    )
-    .bind(account_id)
-    .bind(PROVIDER)
-    .execute(pool)
-    .await?;
-    Ok(done.rows_affected())
-}
-
-/// End, from now, the house rows of accounts that are no longer on the list
-/// (an email taken off `HOUSE_ACCOUNTS`). They then run out like any year
-/// that ended: grace, then retrieve only.
-pub async fn close_former(pool: &PgPool, house: &HouseAccounts) -> Result<u64, sqlx::Error> {
-    let done = sqlx::query(
-        r#"
-        UPDATE shop_entitlements e SET ends_at = now()
-        FROM accounts a
-        WHERE e.account_id = a.account_id
-          AND e.provider = $1
-          AND e.ends_at IS NULL
-          AND NOT (lower(trim(coalesce(a.email, ''))) = ANY($2))
-        "#,
-    )
-    .bind(PROVIDER)
-    .bind(house.emails())
-    .execute(pool)
-    .await?;
-    Ok(done.rows_affected())
+    account
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use uuid::Uuid;
 
     fn claims(email: Option<&str>, verified: bool) -> FirebaseClaims {
         FirebaseClaims {
