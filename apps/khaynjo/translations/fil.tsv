@@ -26,7 +26,7 @@ settle_cash	Bayaran ng cash
 settle_card	Bayaran ng kard
 items	Menu at mga item sa menu
 nav_items	Menu
-items_help	Mag-tap ng menu item para i-edit ito. Nililinis ng bagong item sa menu ang form. Hanapin ang aming mga pagkain o i-type ang iyong sariling pangalan at larawan, magtakda ng presyo (0 ay fine), pagkatapos ay Idagdag. Ang mga benta na naitala na ay panatilihin ang pangalan kung saan sila sinisingil.
+items_help	Mag-tap ng menu item para i-edit ito. Nililinis ng bagong item sa menu ang form. Ang mga benta na naitala na ay panatilihin ang pangalan kung saan sila sinisingil.
 add_item	Magdagdag ng item sa menu
 new_item	Bagong menu item
 adding_item	Pagdaragdag ng bagong item sa menu
@@ -342,26 +342,6 @@ server_remove_pin_ph	May-ari PIN para mag-alis ng server
 only_owner_remove_server	Ang May-ari lang ang makakapag-alis ng server
 owner_pin_remove_server	Kinakailangan ng may-ari PIN na alisin ang server na ito
 device_setup_help	Maaaring maging ang tindahan (Server) o dagdag na kahera (Client) ang device na ito. Ang pagbukas ng isa ay hindi buburahin ang isa. Naalala ng naka-pair na Client ang tindahan — walang pairing code sa bawat restart. Kung wala pang Server, binubuksan ng «Ibalik ang backup» ang mga libro mula sa file na pipiliin mo (parehong tseke gaya ng I-restore sa Settings).
-app_template_heading	Mga template ng tindahan
-app_template_blurb	Pumili ng panimulang menu. Ang laktaw ay iiwang walang laman ang tindahan.
-app_template_skip	Laktawan sa ngayon
-app_template_status	Handa na ang server — mag-import ng template, o laktawan
-app_template_importing	Nag-a-apply {title}…
-app_template_downloading	Dina-download ang template…
-app_template_download_progress	Nagda-download… {p}% ({d} / {t})
-app_template_download_paused	Mag-import ulit para ituloy — naiingatan ang mga tapos nang file
-app_template_public_hdr	Mga template
-app_template_public_hint	Buksan ang bahaging ito para ikarga ang listahan (internet isang beses).
-app_template_code_not_found	Hindi nahanap ang template
-app_template_need_internet	Kailangan ng internet para mag-download ng mga template
-app_template_import_selected	I-import ang napili
-app_template_import	I-import
-app_template_from_device	I-import mula sa device na ito
-app_template_from_device_help	Pumili ng folder na may template.json (at shop_defaults.json kung mayroon).
-settings_app_tmpl_note	Kapag nag-import ulit, mabubura ang benta, mga KOT, at mga ledger, saka ilalapat ang mga setting ng tindahan mula sa pack. Mga template na menu lang: «Menu» → «Mga template ng item».
-app_template_wipe_warn	Buburahin nito ang trading data sa books (benta, mga KOT, mga ledger) at ilalapat ang mga setting ng tindahan mula sa template. Maaaring magbago ang menu at setup. Ituloy?
-app_template_wipe_continue	Magpatuloy
-app_template_wipe_cancel	Kanselahin
 currency	Pera
 backup	Reserbang kopya
 use	Gamitin
@@ -465,15 +445,15 @@ copy_report	Kopyahin ang ulat
 counted_cash_ph	Nagbilang ng cash sa drawer
 country_tax	Bansa at buwis
 tax_chrome	Mga label ng buwis sa kaha
-tax_chrome_help	Kapag naka-off, itinatago ng order desk ang mga linya ng tantya ng GST/buwis at ang mga placeholder ng GST-sa-presyo. Nananatili ang mga rate ng buwis at ang mga setting ng Bansa at buwis — i-on muli ang mga label anumang oras. Ang ilang template ng tindahan ay nagsisimula na naka-off ito.
+tax_chrome_help	Kapag naka-off, itinatago ng order desk ang mga linya ng tantya ng GST/buwis at ang mga placeholder ng GST-sa-presyo. Nananatili ang mga rate ng buwis at ang mga setting ng Bansa at buwis — i-on muli ang mga label anumang oras.
 tax_chrome_on	Ipakita
 tax_chrome_off	Magtago
 tax_invoice_till	Tax invoice sa kaha
-tax_invoice_help	Kapag naka-off, cash memo lang ang mga bill at nakatago ang mga button na Tax invoice / Cash memo sa order desk. Ang ilang template ng tindahan ay nagsisimula na naka-off ito — i-on ang Ipakita anumang oras para piliin muli ang Tax invoice.
+tax_invoice_help	Kapag naka-off, cash memo lang ang mga bill at nakatago ang mga button na Tax invoice / Cash memo sa order desk.
 tax_invoice_on	Ipakita
 tax_invoice_off	Magtago
 pay_methods	Mga paraan ng pagbabayad
-pay_methods_help	Aling mga button ang lalabas sa Tumanggap ng bayad. Laging nananatili ang Cash. Ang ilang template ng tindahan ay nagsisimula sa Cash lang — i-on muli rito ang UPI / Card / Utang / Hatiin.
+pay_methods_help	Aling mga button ang lalabas sa Tumanggap ng bayad. Laging nananatili ang Cash.
 create_backup	Gumawa ng backup
 credit_limit_heading	Limitasyon sa kredito (piling customer o supplier)
 delete_party	Tanggalin ang napiling customer o supplier
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Sa kusina
 floor_eating	Naihain na
 new_category_row	Bagong kategorya — nilikha kapag nai-save mo ang item sa menu
 your_category	Iyong kategorya
-suggested_category	Iminungkahing - mula sa aming mga pagkain
 category_search_ph	Kategorya — maghanap sa iyo o mag-type ng bago
 line_sent_state	Ipinadala sa kusina
 cancel_item_short	Kanselahin
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Presyo ({tax} kasama)
 cancel_needs_table	Buksan ang order na ito mula sa screen ng Bulwagan (isang hapag-kainan) upang kanselahin pagkatapos na magkaroon nito ang kusina — mananatili ang counter KOT sa ticket hanggang sa makatanggap ka ng bayad
 taxable_value	Nabubuwisan na halaga
 gst_inside_price_note	({tax} kasama)
-template_need_download	I-download ang pampublikong estante ng larawan ng mga putahe (~1,459 putahe), pagkatapos ay i-import sa iyong menu ang mga pangalang wala pa.
-template_info	{c} kategorya at {d} dish na may mga larawan, handa nang idagdag. Magsisimula ang mga presyo sa ₹0 — itakda ang sa iyo pagkatapos.
-template_importing	Ini-import ang menu…
 template_import_progress	Ini-import… {d}/{t}
-template_done	Ang bawat ulam mula sa aming template ay nasa iyong menu.
-template_imported	Nagdagdag ng {d} dish at {c} kategorya — itakda ang kanilang mga presyo sa screen na ito
-client_template_imported	Nagdagdag ng {d} dish at {c} kategorya mula sa {title}
 resv_heading	Mga pagpapareserba
 resv_name_ph	Pangalan ng bisita
 resv_phone_ph	Telepono (opsyonal)
@@ -1243,9 +1216,6 @@ money_lane_bill	Resibo: {lane}
 sel_copy	Kopyahin
 sel_select_all	Piliin lahat
 sel_copied	Nakopya na
-items_tmpl_khaynjo	Template ng mga item ng Khaynjo
-items_tmpl_named	Template ng {name}
-app_tmpl_named	App template ng {name}
 stamp_on	Stamp: sa file
 pay_qr_on	QR ng Pagbabayad: nasa file
 pay_qr_off	QR ng Pagbabayad: wala
@@ -1254,9 +1224,6 @@ printers_found_none	Walang nakitang printer.
 nav_loading	Naglo-load…
 kot_copy_from	Kopyahin mula sa
 kot_copy_from_help	Kinokopya ang laki, kapal at pagkakahanay ng bawat linya mula sa uring iyon papunta rito. Pinananatili ng uring ito ang sarili nitong banner, prefix ng item at strike. I-save ang KOT format para manatili ito.
-items_tmpl_heading	Mga template ng item
-items_tmpl_help	Mga putahe, kategorya at larawan para sa menu mo. Mananatili ang settings ng tindahan at ang staff.
-public_tmpl_help	Mga panimulang menu na puwedeng i-download ng kahit sino. Kailangan ng internet nang isang beses.
 msg_storage_not_ready	Hindi pa handa ang storage
 msg_storage_restart	Hindi pa handa ang storage — i-restart ang app
 msg_staff_name_needed	Mag-type ng pangalan o username ng staff, o pumili mula sa listahan
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Tinanggihan ng Android PrintManager a
 msg_android_printmanager_refused_the_job	Tinanggihan ng Android PrintManager ang job
 msg_android_has_no_system_printer	Walang system printer driver ang Android para sa kitchen ticket — gumamit ng network address (host:9100) sa Mga setting → Mga Printer
 msg_android_print_service_is_only	Nasa Android lang ang print service ng Android
-msg_app_template_is_not_offered	Hindi inaalok ngayon ang app template
 msg_area_order_saved	Na-save ang pagkakasunod-sunod ng mga area
 msg_at_most_custom_bill_lines	Hanggang {n} sariling linya lang sa bill
 msg_at_most_custom_kot_lines	Hanggang {n} sariling linya lang sa KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Binubura ang backup sa cloud…
 msg_device_gone	Nawala ang device
 msg_diagnostics_level	Antas ng diagnostics: {level}
 msg_diagnostics_not_ready	Hindi pa handa ang diagnostics
-msg_downloaded_shelf_is_empty	Walang laman ang na-download na shelf
 msg_encode_webp	Pag-encode ng WebP: {e}
 msg_enter_seconds_as_a_number	Ilagay ang segundo bilang numero (3–60)
 msg_factor_must_be_a_number	Dapat numerong higit sa 0 ang factor
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Kailangan ang pangalan ng bisita
 msg_guests_can_t_be_negative	Hindi puwedeng negatibo ang bilang ng bisita
 msg_guests_must_be_a_whole	Dapat buong numero ang bilang ng bisita
 msg_icon_selected_tap_save_brand	Napili ang icon — pindutin ang «I-save ang tatak»
-msg_importing_the_menu_template_on	Ini-import ang menu template sa device ng tindahan…
 msg_items_must_be_a_number	Dapat numero ang mga item (1–100)
 msg_local_wipe_done_cloud_delete	Tapos na ang lokal na pagbura; kailangan ng naka-sign in na session para burahin sa cloud
 msg_login_saved_for	Na-save ang login para kay {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Na-clear ang QR ng bayad
 msg_photo_selected	Napiling larawan: {file}
 msg_pick_a_category_first	Pumili muna ng kategorya
 msg_pick_a_party_first_parties	Pumili muna ng account (tab na «Mga account»)
-msg_pick_a_public_template	Pumili ng pampublikong template
 msg_pick_a_staff_member_to	Pumili ng staff na kokopyahin — hindi ang May-ari
-msg_pick_a_template	Pumili ng template
 msg_pick_who_to_edit_first	Piliin muna kung sino ang ie-edit — saka «Alisin ang napili»
 msg_picker_cancelled	Kinansela ang pagpili
 msg_preset	Napiling preset: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	Hindi tinanggap ng {what} ang buong ticket
 msg_empty_file	Walang laman ang file
 msg_unknown_guest_list	Hindi kilalang listahan ng bisita '{other}'
 msg_party_not_found	Hindi nahanap ang account
-msg_unknown_menu_template	Hindi kilalang template ng menu '{template_id}'
 msg_csv_must_be_utf_8	Dapat UTF-8 na teksto ang CSV
 msg_unknown_bank_movement	Hindi kilalang galaw sa bangko
 msg_branch_not_found	Hindi nahanap ang sangay
 msg_only_owner_or_admin_can	Ang May-ari o Admin lang ang makakapagbura ng kasaysayan
 msg_that_item_is_no_longer	Wala na ang item na iyon sa Mga item
-msg_private_code_must_be_digits	Dapat {PRIVATE_CODE_LEN} digit ang pribadong code
-msg_private_code_must_be_digits_2	Mga digit lang dapat ang pribadong code
-msg_unsupported_catalogue_index_schema_want	Hindi suportado ang schema {n} ng index ng katalogo (kailangan ang {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Hindi suportado ang schema {n} ng manifest ng katalogo (kailangan ang {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Walang id ang manifest ng katalogo
-msg_catalogue_manifest_missing_title	Walang pamagat ang manifest ng katalogo
-msg_template_id_required	Kailangan ang id ng template
-msg_unsafe_catalogue_path	Hindi ligtas na path ng katalogo '{rel}'
-msg_download_state	estado ng pag-download: {e}
-msg_checksum_mismatch	Hindi tugma ang checksum: {rel}
-msg_unsupported_items_index_schema_want	Hindi suportado ang schema {n} ng index ng mga item (kailangan ang {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Pampubliko lang ang mga pack sa estante
-msg_stub_template	pansamantalang template: {e}
-msg_catalogue_manifest_missing_template	Walang template ang manifest ng katalogo
-msg_template_checksum_mismatch	Hindi tugma ang checksum ng template
-msg_no_template_json_in	Walang template.json sa {path}
 msg_currency_scale_overflow	Lumampas ang sukat ng pera
 msg_amount_overflow	Lumampas ang halaga
 msg_money_overflow	Lumampas ang pera
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Hindi wastong halaga
 msg_too_many_decimal_places	Masyadong maraming decimal
 msg_invalid_percent	Hindi wastong porsiyento
 msg_percent_must_be_between_0	Dapat nasa pagitan ng 0 at 100 ang porsiyento
-msg_this_template_is_for_not	Para sa {app} ang template na ito, hindi sa Khaynjo
-msg_this_template_needs_a_newer	Kailangan ng template na ito ang mas bagong Khaynjo — i-update muna ang app
 msg_windows_did_not_allow_it	Hindi ito pinayagan ng Windows (tinanggihan ang admin prompt)
 msg_the_firewall_rule_was_not	Hindi naidagdag ang patakaran ng firewall — tanungin ang may hawak ng admin account ng PC na ito
 msg_no_admin_prompt_on_this	Walang admin prompt sa computer na ito (pkexec: {e}) — buksan ang TCP {DEFAULT_PORT} at UDP {DISCOVERY_PORT} sa firewall nito
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Gumamit ng mga numero tulad ng 1 hanggang 20
 msg_add_at_most_200_tables	Hanggang 200 mesa lang ang maidadagdag bawat pagkakataon
 msg_stock_move_missing_id	walang id ang stock.move
 msg_stock_ran_out_while_charging	Naubos ang stock habang sinisingil ang {product_id}
-msg_read	Pagbasa ng {path}: {e}
-msg_write	Pagsulat ng {path}: {e}
-msg_only_the_owner_can_export	Ang May-ari lang ang makakapag-export ng shop bilang template
-msg_is_not_empty	Hindi walang laman ang {path}
-msg_scheme_names_an_item_that	Bumabanggit ang scheme na {scheme} ng item na wala na sa menu
-msg_no_usable_template_json_in	Walang magagamit na template.json sa {path}: {e}
-msg_tax_rate_must_be_between_2	Tax rate na {name}: dapat nasa pagitan ng 0% at 100%
-msg_recipe_names_not_in_this	{dish}: binabanggit ng recipe ang {item} — wala sa template na ito
-msg_scheme_no_item_named	Scheme na {scheme}: walang item na pinangalanang {name}
-msg_shop_logo	Logo ng shop: {e}
-msg_unknown_staff_role	Hindi kilalang tungkulin ng tauhan '{role}'
-msg_unknown_kot_slip_in_shop	Hindi kilalang kot_slip '{other}' sa shop_defaults.json
 msg_write_thumb	Pagsulat ng thumbnail: {e}
 msg_type_the_amount_first	I-type muna ang halaga
 msg_only_one_way_can_be	Isang paraan lang ang puwedeng iwanang blangko (ito ang kukuha ng natitira)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Magdagdag ng conversion ng unit
 msg_xtill_adjust_stock	Ayusin ang stock
 msg_xtill_allergens	Mga allergen
 msg_xtill_amend_sales	Baguhin ang mga benta
-msg_xtill_apply_app_template	Ilapat ang template ng app
-msg_xtill_apply_shop_defaults	Ilapat ang mga default ng tindahan
 msg_xtill_apply_start_template	Ilapat ang panimulang template
 msg_xtill_area_picker	Pagpili ng lugar
 msg_xtill_ask_for_the_bill	Hingin ang bill
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Gawing bakante ang hapag kainan
 msg_xtill_frequent_items_settings	Mga setting ng madalas na item
 msg_xtill_hold_course	I-hold ang kurso
 msg_xtill_import_a_branch_day	Mag-import ng araw ng sangay
-msg_xtill_import_a_menu_template	Mag-import ng template ng menu
 msg_xtill_import_aggregator_orders	Mag-import ng mga order ng aggregator
 msg_xtill_import_from_csv	Mag-import mula sa CSV
-msg_xtill_import_the_menu_template	I-import ang template ng menu
 msg_xtill_import_transfer	Mag-import ng transfer
 msg_xtill_issue_voucher	Maglabas ng voucher
 msg_xtill_log_expenses	Magtala ng mga gastos

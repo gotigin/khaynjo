@@ -26,7 +26,7 @@ settle_cash	Afregn kontant
 settle_card	Afregn kort
 items	Menu og varer
 nav_items	Menu
-items_help	Tryk på en vare for at rette den. Ny vare rydder formularen. Søg i vores retter, eller skriv dit eget navn og foto, sæt en pris (0 er fint), og tryk Tilføj. Salg der allerede er bogført, beholder det navn de blev opkrævet med.
+items_help	Tryk på en vare for at rette den. Ny vare rydder formularen. Salg der allerede er bogført, beholder det navn de blev opkrævet med.
 add_item	Tilføj vare
 new_item	Ny vare
 adding_item	Tilføjer en ny vare
@@ -342,26 +342,6 @@ server_remove_pin_ph	Ejer-PIN for at fjerne en server
 only_owner_remove_server	Kun ejeren kan fjerne en server
 owner_pin_remove_server	Ejer-PIN kræves for at fjerne denne server
 device_setup_help	Denne enhed kan være butikken (Server) eller en ekstra kasse (Klient). At åbne den ene sletter ikke den anden. En parret Klient husker butikken — ingen parringskode ved hver genstart. Uden Server endnu åbner «Gendan sikkerhedskopi» bøgerne fra en fil, du vælger (samme tjek som Gendan i Indstillinger).
-app_template_heading	Butiksskabeloner
-app_template_blurb	Vælg en startmenu. Spring over lader en tom butik.
-app_template_skip	Spring over for nu
-app_template_status	Server klar — importér en skabelon, eller spring over
-app_template_importing	Anvender {title}…
-app_template_downloading	Henter skabelon…
-app_template_download_progress	Henter… {p}% ({d} / {t})
-app_template_download_paused	Importér igen for at fortsætte — færdige filer beholdes
-app_template_public_hdr	Skabeloner
-app_template_public_hint	Åbn dette afsnit for at hente listen (internet én gang).
-app_template_code_not_found	Skabelon ikke fundet
-app_template_need_internet	Kræver internet for at hente skabeloner
-app_template_import_selected	Importér valgte
-app_template_import	Importér
-app_template_from_device	Importér fra denne enhed
-app_template_from_device_help	Vælg en mappe, der indeholder template.json (og eventuelt shop_defaults.json).
-settings_app_tmpl_note	Ny import rydder salg, KOT'er og konti og anvender derefter pakkens butiksindstillinger. Skabeloner kun med menu: «Menu» → «Vareskabeloner».
-app_template_wipe_warn	Dette rydder handelsdata i bøgerne (salg, KOT'er, konti) og anvender skabelonens butiksindstillinger. Menu og opsætning kan ændre sig. Fortsæt?
-app_template_wipe_continue	Fortsæt
-app_template_wipe_cancel	Annuller
 currency	Valuta
 backup	Sikkerhedskopi
 use	Brug
@@ -465,15 +445,15 @@ copy_report	Kopiér rapport
 counted_cash_ph	Optalt kontant i skuffen
 country_tax	Land og skat
 tax_chrome	Skatteetiketter på kassen
-tax_chrome_help	Når slået fra, skjuler ordrebordet linjer med GST/skatteoverslag og pladsholdere for GST i prisen. Skattesatser og indstillinger for land og skat bliver — slå mærkater til igen når som helst. Nogle butiksskabeloner starter med dette slået fra.
+tax_chrome_help	Når slået fra, skjuler ordrebordet linjer med GST/skatteoverslag og pladsholdere for GST i prisen. Skattesatser og indstillinger for land og skat bliver — slå mærkater til igen når som helst.
 tax_chrome_on	Vis
 tax_chrome_off	Skjul
 tax_invoice_till	Skattefaktura på kassen
-tax_invoice_help	Når slået fra, er regninger kun kontantnotaer, og knapperne Skattefaktura / Kontantnota er skjult på ordrebordet. Nogle butiksskabeloner starter med dette slået fra — slå Vis til når som helst for at vælge Skattefaktura igen.
+tax_invoice_help	Når slået fra, er regninger kun kontantnotaer, og knapperne Skattefaktura / Kontantnota er skjult på ordrebordet.
 tax_invoice_on	Vis
 tax_invoice_off	Skjul
 pay_methods	Betalingsmåder
-pay_methods_help	Hvilke knapper der vises under Modtag betaling. Kontant bliver altid. Nogle butiksskabeloner starter med kun Kontant — slå UPI / Kort / Kredit / Del til igen her.
+pay_methods_help	Hvilke knapper der vises under Modtag betaling. Kontant bliver altid.
 create_backup	Opret sikkerhedskopi
 credit_limit_heading	Kreditgrænse (valgt / navngiven part)
 delete_party	Slet valgt part
@@ -1023,7 +1003,6 @@ floor_in_kitchen	I køkkenet
 floor_eating	Serveret
 new_category_row	Ny kategori — oprettes når du gemmer varen
 your_category	Din kategori
-suggested_category	Foreslået — fra vores retter
 category_search_ph	Kategori — søg i dine eller skriv en ny
 line_sent_state	Sendt til køkkenet
 cancel_item_short	Annuller
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Pris ({tax} inkl.)
 cancel_needs_table	Åbn denne ordre fra Salen (et bord) for at annullere efter køkkenet har den — disk-KOT bliver på bonen til du tager betaling
 taxable_value	Skattepligtigt beløb
 gst_inside_price_note	({tax} inkl.)
-template_need_download	Hent den offentlige fotohylde med retter (~1.459 retter), og importér derefter manglende navne til din menu.
-template_info	{c} kategorier og {d} retter med foto, klar til at tilføje. Priser starter ved ₹0 — sæt dine bagefter.
-template_importing	Importerer menu…
 template_import_progress	Importerer… {d}/{t}
-template_done	Hver ret fra vores skabelon er på din menu.
-template_imported	Tilføjede {d} retter og {c} kategorier — sæt deres priser på denne skærm
-client_template_imported	Tilføjede {d} retter og {c} kategorier fra {title}
 resv_heading	Reservationer
 resv_name_ph	Gæstens navn
 resv_phone_ph	Telefon (valgfri)
@@ -1243,9 +1216,6 @@ money_lane_bill	Regning: {lane}
 sel_copy	Kopiér
 sel_select_all	Vælg alt
 sel_copied	Kopieret
-items_tmpl_khaynjo	Khaynjo-vareskabelon
-items_tmpl_named	{name}-skabelon
-app_tmpl_named	{name}-appskabelon
 stamp_on	Stempel: på fil
 pay_qr_on	Betalings-QR: på fil
 pay_qr_off	Betalings-QR: ingen
@@ -1254,9 +1224,6 @@ printers_found_none	Ingen printere fundet.
 nav_loading	Indlæser…
 kot_copy_from	Kopiér fra
 kot_copy_from_help	Kopierer størrelse, tykkelse og justering for hver linje fra den type til denne. Denne type beholder sit eget banner, varepræfiks og gennemstregning. Gem KOT-format for at beholde det.
-items_tmpl_heading	Vareskabeloner
-items_tmpl_help	Retter, kategorier og billeder til dit menukort. Butiksindstillinger og personale forbliver som de er.
-public_tmpl_help	Startmenuer som alle kan hente. Kræver internet én gang.
 msg_storage_not_ready	Lagring ikke klar
 msg_storage_restart	Lagring ikke klar — genstart appen
 msg_staff_name_needed	Skriv en medarbejders navn eller brugernavn, eller vælg på listen
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager afviste billedjo
 msg_android_printmanager_refused_the_job	Android PrintManager afviste jobbet
 msg_android_has_no_system_printer	Android har ingen systemprinterdrivere til køkkenbonner — brug en netværksadresse (host:9100) under Indstillinger → Printere
 msg_android_print_service_is_only	Android-udskrivningstjenesten findes kun på Android
-msg_app_template_is_not_offered	Appskabelonen tilbydes ikke lige nu
 msg_area_order_saved	Rækkefølgen af områder er gemt
 msg_at_most_custom_bill_lines	Højst {n} egne linjer på regningen
 msg_at_most_custom_kot_lines	Højst {n} egne linjer på KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Sletter sikkerhedskopi i skyen…
 msg_device_gone	Enheden er væk
 msg_diagnostics_level	Diagnoseniveau: {level}
 msg_diagnostics_not_ready	Diagnosen er ikke klar
-msg_downloaded_shelf_is_empty	Hylden med downloads er tom
 msg_encode_webp	Kod WebP: {e}
 msg_enter_seconds_as_a_number	Angiv sekunder som et tal (3–60)
 msg_factor_must_be_a_number	Faktoren skal være et tal > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Gæstens navn skal udfyldes
 msg_guests_can_t_be_negative	Antal gæster kan ikke være negativt
 msg_guests_must_be_a_whole	Antal gæster skal være et helt tal
 msg_icon_selected_tap_save_brand	Ikon valgt — tryk Gem brand
-msg_importing_the_menu_template_on	Importerer menuskabelonen på butikkens enhed…
 msg_items_must_be_a_number	Antal varer skal være et tal (1–100)
 msg_local_wipe_done_cloud_delete	Lokal sletning udført; sletning i skyen kræver en indlogget session
 msg_login_saved_for	Login gemt for {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Betalings-QR fjernet
 msg_photo_selected	Foto valgt: {file}
 msg_pick_a_category_first	Vælg først en kategori
 msg_pick_a_party_first_parties	Vælg først en part (fanen Parter)
-msg_pick_a_public_template	Vælg en offentlig skabelon
 msg_pick_a_staff_member_to	Vælg en medarbejder at kopiere — ikke Ejer
-msg_pick_a_template	Vælg en skabelon
 msg_pick_who_to_edit_first	Vælg først hvem der skal redigeres — tryk derefter Fjern valgte
 msg_picker_cancelled	Valg annulleret
 msg_preset	Forudindstilling: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} tog ikke imod hele bonnen
 msg_empty_file	Tom fil
 msg_unknown_guest_list	Ukendt gæsteliste “{other}”
 msg_party_not_found	Part ikke fundet
-msg_unknown_menu_template	Ukendt menuskabelon “{template_id}”
 msg_csv_must_be_utf_8	CSV skal være UTF-8-tekst
 msg_unknown_bank_movement	Ukendt bankbevægelse
 msg_branch_not_found	Afdeling ikke fundet
 msg_only_owner_or_admin_can	Kun Ejer eller Admin kan rydde historikken
 msg_that_item_is_no_longer	Den vare findes ikke længere under «Varer»
-msg_private_code_must_be_digits	Den private kode skal være {PRIVATE_CODE_LEN} cifre
-msg_private_code_must_be_digits_2	Den private kode må kun indeholde cifre
-msg_unsupported_catalogue_index_schema_want	Katalogindeks-skema {n} understøttes ikke (forventet {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Katalogmanifest-skema {n} understøttes ikke (forventet {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Katalogmanifestet mangler id
-msg_catalogue_manifest_missing_title	Katalogmanifestet mangler titel
-msg_template_id_required	Skabelon-id påkrævet
-msg_unsafe_catalogue_path	Usikker katalogsti “{rel}”
-msg_download_state	downloadstatus: {e}
-msg_checksum_mismatch	Kontrolsum passer ikke: {rel}
-msg_unsupported_items_index_schema_want	Vareindeks-skema {n} understøttes ikke (forventet {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Hyldepakker er kun offentlige
-msg_stub_template	pladsholderskabelon: {e}
-msg_catalogue_manifest_missing_template	Katalogmanifestet mangler skabelon
-msg_template_checksum_mismatch	Skabelonens kontrolsum passer ikke
-msg_no_template_json_in	Ingen template.json i {path}
 msg_currency_scale_overflow	Overløb i valutaskala
 msg_amount_overflow	Beløbsoverløb
 msg_money_overflow	Pengeoverløb
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Ugyldigt beløb
 msg_too_many_decimal_places	For mange decimaler
 msg_invalid_percent	Ugyldig procent
 msg_percent_must_be_between_0	Procenten skal være mellem 0 og 100
-msg_this_template_is_for_not	Denne skabelon er til {app}, ikke Khaynjo
-msg_this_template_needs_a_newer	Denne skabelon kræver en nyere Khaynjo — opdatér appen først
 msg_windows_did_not_allow_it	Windows tillod det ikke (administratorspørgsmålet blev afvist)
 msg_the_firewall_rule_was_not	Firewallreglen blev ikke tilføjet — spørg den, der styrer denne pc's administratorkonto
 msg_no_admin_prompt_on_this	Intet administratorspørgsmål på denne computer (pkexec: {e}) — åbn TCP {DEFAULT_PORT} og UDP {DISCOVERY_PORT} i dens firewall
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Brug tal som 1 til 20
 msg_add_at_most_200_tables	Tilføj højst 200 borde ad gangen
 msg_stock_move_missing_id	stock.move mangler id
 msg_stock_ran_out_while_charging	Lageret slap op under afregning af {product_id}
-msg_read	Læs {path}: {e}
-msg_write	Skriv {path}: {e}
-msg_only_the_owner_can_export	Kun Ejeren kan eksportere butikken som skabelon
-msg_is_not_empty	{path} er ikke tom
-msg_scheme_names_an_item_that	Tilbuddet {scheme} nævner en vare, der ikke længere er på menuen
-msg_no_usable_template_json_in	Ingen brugbar template.json i {path}: {e}
-msg_tax_rate_must_be_between_2	Momssats {name}: skal være mellem 0 % og 100 %
-msg_recipe_names_not_in_this	{dish}: opskriften nævner {item} — ikke i denne skabelon
-msg_scheme_no_item_named	Tilbuddet {scheme}: ingen vare ved navn {name}
-msg_shop_logo	Butikslogo: {e}
-msg_unknown_staff_role	Ukendt personalerolle “{role}”
-msg_unknown_kot_slip_in_shop	Ukendt kot_slip “{other}” i shop_defaults.json
 msg_write_thumb	Skriv miniature: {e}
 msg_type_the_amount_first	Skriv beløbet først
 msg_only_one_way_can_be	Kun én betalingsmåde må stå tom (den tager resten)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Tilføj enhedsomregning
 msg_xtill_adjust_stock	Justér lager
 msg_xtill_allergens	Allergener
 msg_xtill_amend_sales	Ret salg
-msg_xtill_apply_app_template	Anvend app-skabelon
-msg_xtill_apply_shop_defaults	Anvend butikkens standarder
 msg_xtill_apply_start_template	Anvend startskabelon
 msg_xtill_area_picker	Områdevælger
 msg_xtill_ask_for_the_bill	Bed om regningen
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Frigør bordet
 msg_xtill_frequent_items_settings	Indstillinger for ofte solgte varer
 msg_xtill_hold_course	Hold ret tilbage
 msg_xtill_import_a_branch_day	Importér en filialdag
-msg_xtill_import_a_menu_template	Importér en menuskabelon
 msg_xtill_import_aggregator_orders	Importér aggregatorordrer
 msg_xtill_import_from_csv	Importér fra CSV
-msg_xtill_import_the_menu_template	Importér menuskabelonen
 msg_xtill_import_transfer	Importér overførsel
 msg_xtill_issue_voucher	Udsted voucher
 msg_xtill_log_expenses	Bogfør udgifter

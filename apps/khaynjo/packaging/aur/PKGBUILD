@@ -63,12 +63,8 @@ package() {
     exit 1
   }
 
-  mkdir -p "$root/assets"
-  cp -a apps/khaynjo/assets/items "$root/assets/items"
-  cp -a apps/khaynjo/assets/templates "$root/assets/templates"
-
   # Desktop launch must start in the package root. A symlink to the binary
-  # leaves cwd as $HOME, so fonts and the menu shelf are not found.
+  # leaves cwd as $HOME, so fonts are not found.
   install -d "${pkgdir}/usr/bin"
   cat >"${pkgdir}/usr/bin/khaynjo" <<EOF
 #!/usr/bin/env bash

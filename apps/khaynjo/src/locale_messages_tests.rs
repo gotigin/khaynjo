@@ -104,8 +104,8 @@ fn a_message_that_came_translated_finds_its_english() {
         let shown = shown_message(lang, &text);
         assert_eq!(shown.text, text);
         assert_eq!(shown.english, en("cloud_sign_out_owner_only"), "{lang}");
-        let text = t(lang, "items_tmpl_named").replace("{name}", "Rajdhani");
-        assert_eq!(shown_message(lang, &text).english, "Rajdhani Template", "{lang}");
+        let text = t(lang, "station_removed").replace("{name}", "Grill");
+        assert_eq!(shown_message(lang, &text).english, "Station removed: Grill", "{lang}");
     }
     // Right to left: the paragraph marks the screen needs are no obstacle.
     let text = t("ur", "msg_cart_empty");
@@ -454,13 +454,10 @@ fn reads_as_english(text: &str) -> bool {
 /// its number here.
 const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
     ("app/impl_08.rs", 1),
-    ("catalogue_remote.rs", 19),
     ("cloud_auth.rs", 2),
     ("cloud_auth_inapp.rs", 3),
     ("diag.rs", 5),
     ("domain.rs", 3),
-    ("menu_images.rs", 1),
-    ("menu_templates.rs", 2),
     ("net.rs", 25),
     ("receipt_raster.rs", 1),
     ("smoke_script.rs", 13),
@@ -470,8 +467,6 @@ const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
     ("store_recipes.rs", 3),
     ("store_stock_sync.rs", 2),
     ("store_sync_money.rs", 2),
-    ("store_template.rs", 3),
-    ("template_cli.rs", 3),
 ];
 
 #[test]

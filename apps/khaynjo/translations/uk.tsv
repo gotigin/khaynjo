@@ -26,7 +26,7 @@ settle_cash	Закрити готівкою
 settle_card	Закрити карткою
 items	Меню й позиції
 nav_items	Меню
-items_help	Торкніться позиції, щоб змінити її. Нова позиція очищає форму. Шукайте наші страви або впишіть свою назву й фото, поставте ціну (0 можна), потім Додати. Уже записані продажі зберігають назву, з якою їх виставили.
+items_help	Торкніться позиції, щоб змінити її. Нова позиція очищає форму. Уже записані продажі зберігають назву, з якою їх виставили.
 add_item	Додати позицію
 new_item	Нова позиція
 adding_item	Додається нова позиція
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN власника, щоб прибрати сервер
 only_owner_remove_server	Лише Власник може прибрати сервер
 owner_pin_remove_server	Щоб прибрати цей сервер, потрібен PIN власника
 device_setup_help	Цей пристрій може бути крамницею (Сервер) або додатковою касою (Клієнт). Відкриття одного не стирає інше. Підключений Клієнт пам’ятає крамницю — код парування при кожному перезапуску не потрібен. Поки немає Сервера, «Відновити резервну копію» відкриває книги з вибраного файлу (ті самі перевірки, що й Відновити в Налаштуваннях).
-app_template_heading	Шаблони крамниці
-app_template_blurb	Оберіть початкове меню. Пропуск лишає порожню крамницю.
-app_template_skip	Поки пропустити
-app_template_status	Сервер готовий — імпортуйте шаблон або пропустіть
-app_template_importing	Застосовується {title}…
-app_template_downloading	Завантаження шаблону…
-app_template_download_progress	Завантаження… {p}% ({d} / {t})
-app_template_download_paused	Імпортуйте знову, щоб продовжити — готові файли зберігаються
-app_template_public_hdr	Шаблони
-app_template_public_hint	Відкрийте цей розділ, щоб завантажити список (інтернет один раз).
-app_template_code_not_found	Шаблон не знайдено
-app_template_need_internet	Для завантаження шаблонів потрібен інтернет
-app_template_import_selected	Імпортувати вибране
-app_template_import	Імпортувати
-app_template_from_device	Імпортувати з цього пристрою
-app_template_from_device_help	Виберіть папку, у якій є template.json (і shop_defaults.json, якщо є).
-settings_app_tmpl_note	Повторний імпорт очищає продажі, KOT і особові рахунки, а потім застосовує налаштування крамниці з пакета. Шаблони лише з меню: «Меню» → «Шаблони позицій».
-app_template_wipe_warn	Це очистить торгові дані з книг (продажі, KOT, особові рахунки) і застосує налаштування крамниці з шаблону. Меню та налаштування можуть змінитися. Продовжити?
-app_template_wipe_continue	Далі
-app_template_wipe_cancel	Скасувати
 currency	Валюта
 backup	Резервна копія
 use	Використати
@@ -465,15 +445,15 @@ copy_report	Копіювати звіт
 counted_cash_ph	Порахована готівка в шухляді
 country_tax	Країна й податок
 tax_chrome	Підписи податку на касі
-tax_chrome_help	Коли вимкнено, стіл замовлень приховує рядки оцінки GST/податку та заповнювачі «GST у ціні». Податкові ставки та налаштування країни й податку залишаються — вмикайте підписи знову будь-коли. Деякі шаблони крамниці починають із цим вимкненим.
+tax_chrome_help	Коли вимкнено, стіл замовлень приховує рядки оцінки GST/податку та заповнювачі «GST у ціні». Податкові ставки та налаштування країни й податку залишаються — вмикайте підписи знову будь-коли.
 tax_chrome_on	Показати
 tax_chrome_off	Сховати
 tax_invoice_till	Податковий рахунок на касі
-tax_invoice_help	Коли вимкнено, рахунки — лише касові чеки, а кнопки Податкова накладна / Касовий чек на столі замовлень приховані. Деякі шаблони крамниці починають із цим вимкненим — увімкніть Показувати будь-коли, щоб знову вибрати Податкову накладну.
+tax_invoice_help	Коли вимкнено, рахунки — лише касові чеки, а кнопки Податкова накладна / Касовий чек на столі замовлень приховані.
 tax_invoice_on	Показати
 tax_invoice_off	Сховати
 pay_methods	Способи оплати
-pay_methods_help	Які кнопки видно в «Прийняти оплату». Готівка залишається завжди. Деякі шаблони крамниці починають лише з Готівки — увімкніть UPI / Картка / Кредит / Поділ тут знову.
+pay_methods_help	Які кнопки видно в «Прийняти оплату». Готівка залишається завжди.
 create_backup	Створити резервну копію
 credit_limit_heading	Кредитний ліміт (вибрана / названа сторона)
 delete_party	Видалити вибрану сторону
@@ -1023,7 +1003,6 @@ floor_in_kitchen	На кухні
 floor_eating	Подано
 new_category_row	Нова категорія — створюється, коли ви зберігаєте позицію
 your_category	Ваша категорія
-suggested_category	Запропоновано — з наших страв
 category_search_ph	Категорія — шукайте свою або впишіть нову
 line_sent_state	Надіслано на кухню
 cancel_item_short	Скасувати
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Ціна ({tax} у ціні)
 cancel_needs_table	Відкрийте це замовлення із Залу (стіл), щоб скасувати після того, як кухня його має — KOT стійки лишаються на талоні, доки ви не приймете оплату
 taxable_value	База оподаткування
 gst_inside_price_note	({tax} у ціні)
-template_need_download	Завантажте загальну полицю з фото страв (~1459 страв), потім імпортуйте відсутні назви у своє меню.
-template_info	{c} категорій і {d} страв із фото, готові до додавання. Ціни починаються з ₹0 — поставте свої потім.
-template_importing	Імпорт меню…
 template_import_progress	Імпорт… {d}/{t}
-template_done	Усі страви з нашого шаблону є у вашому меню.
-template_imported	Додано {d} страв і {c} категорій — поставте ціни на цьому екрані
-client_template_imported	Додано {d} страв і {c} категорій з {title}
 resv_heading	Бронювання
 resv_name_ph	Ім'я гостя
 resv_phone_ph	Телефон (необов'язково)
@@ -1243,9 +1216,6 @@ money_lane_bill	Рахунок: {lane}
 sel_copy	Копіювати
 sel_select_all	Виділити все
 sel_copied	Скопійовано
-items_tmpl_khaynjo	Шаблон страв Khaynjo
-items_tmpl_named	Шаблон {name}
-app_tmpl_named	Шаблон застосунку {name}
 stamp_on	Печатка: у файлі
 pay_qr_on	QR оплати: у файлі
 pay_qr_off	QR оплати: немає
@@ -1254,9 +1224,6 @@ printers_found_none	Принтерів не знайдено.
 nav_loading	Завантаження…
 kot_copy_from	Копіювати з
 kot_copy_from_help	Копіює розмір, товщину й вирівнювання кожного рядка з того виду в цей. Цей вид зберігає свій банер, префікс позицій і закреслення. Збережіть формат KOT, щоб залишити зміни.
-items_tmpl_heading	Шаблони позицій
-items_tmpl_help	Страви, категорії та фото для вашого меню. Налаштування магазину й персонал залишаються без змін.
-public_tmpl_help	Стартові меню, які може завантажити будь-хто. Інтернет потрібен один раз.
 msg_storage_not_ready	Сховище не готове
 msg_storage_restart	Сховище не готове — перезапустіть застосунок
 msg_staff_name_needed	Введіть ім'я працівника або логін чи оберіть зі списку
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager відхилив
 msg_android_printmanager_refused_the_job	Android PrintManager відхилив завдання
 msg_android_has_no_system_printer	В Android немає системних драйверів принтерів для кухонних чеків — використайте мережеву адресу (host:9100) у Налаштування → Принтери
 msg_android_print_service_is_only	Служба друку Android є лише на Android
-msg_app_template_is_not_offered	Шаблон застосунку зараз недоступний
 msg_area_order_saved	Порядок зон збережено
 msg_at_most_custom_bill_lines	Не більше {n} власних рядків рахунку
 msg_at_most_custom_kot_lines	Не більше {n} власних рядків KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Видалення хмарної резервної �
 msg_device_gone	Пристрій зник
 msg_diagnostics_level	Рівень діагностики: {level}
 msg_diagnostics_not_ready	Діагностика не готова
-msg_downloaded_shelf_is_empty	Полиця завантажених порожня
 msg_encode_webp	Кодування WebP: {e}
 msg_enter_seconds_as_a_number	Введіть секунди числом (3–60)
 msg_factor_must_be_a_number	Коефіцієнт має бути числом > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Потрібне ім'я гостя
 msg_guests_can_t_be_negative	Кількість гостей не може бути від'ємною
 msg_guests_must_be_a_whole	Кількість гостей має бути цілим числом
 msg_icon_selected_tap_save_brand	Значок вибрано — натисніть «Зберегти бренд»
-msg_importing_the_menu_template_on	Імпорт шаблону меню на пристрій закладу…
 msg_items_must_be_a_number	Кількість позицій має бути числом (1–100)
 msg_local_wipe_done_cloud_delete	Локальне очищення виконано; для видалення з хмари потрібен вхід в обліковий запис
 msg_login_saved_for	Логін збережено для {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	QR для оплати очищено
 msg_photo_selected	Фото вибрано: {file}
 msg_pick_a_category_first	Спершу виберіть категорію
 msg_pick_a_party_first_parties	Спершу виберіть сторону (вкладка «Сторони»)
-msg_pick_a_public_template	Виберіть публічний шаблон
 msg_pick_a_staff_member_to	Виберіть працівника для копіювання — не Власника
-msg_pick_a_template	Виберіть шаблон
 msg_pick_who_to_edit_first	Спершу виберіть, кого редагувати — потім «Прибрати вибране»
 msg_picker_cancelled	Вибір скасовано
 msg_preset	Набір: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} не прийняв увесь чек
 msg_empty_file	Порожній файл
 msg_unknown_guest_list	Невідомий список гостей '{other}'
 msg_party_not_found	Сторону не знайдено
-msg_unknown_menu_template	Невідомий шаблон меню '{template_id}'
 msg_csv_must_be_utf_8	CSV має бути текстом у UTF-8
 msg_unknown_bank_movement	Невідомий банківський рух
 msg_branch_not_found	Філію не знайдено
 msg_only_owner_or_admin_can	Очистити історію може лише Власник або Адмін
 msg_that_item_is_no_longer	Цієї позиції вже немає в розділі Позиції
-msg_private_code_must_be_digits	Приватний код має містити {PRIVATE_CODE_LEN} цифр
-msg_private_code_must_be_digits_2	Приватний код має містити лише цифри
-msg_unsupported_catalogue_index_schema_want	Непідтримувана схема індексу каталогу {n} (потрібна {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Непідтримувана схема маніфесту каталогу {n} (потрібна {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	У маніфесті каталогу немає id
-msg_catalogue_manifest_missing_title	У маніфесті каталогу немає назви
-msg_template_id_required	Потрібен id шаблону
-msg_unsafe_catalogue_path	Небезпечний шлях каталогу '{rel}'
-msg_download_state	стан завантаження: {e}
-msg_checksum_mismatch	Контрольна сума не збігається: {rel}
-msg_unsupported_items_index_schema_want	Непідтримувана схема індексу позицій {n} (потрібна {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Пакети з полиці лише публічні
-msg_stub_template	шаблон-заглушка: {e}
-msg_catalogue_manifest_missing_template	У маніфесті каталогу немає шаблону
-msg_template_checksum_mismatch	Контрольна сума шаблону не збігається
-msg_no_template_json_in	У {path} немає template.json
 msg_currency_scale_overflow	Переповнення масштабу валюти
 msg_amount_overflow	Переповнення суми
 msg_money_overflow	Переповнення грошової суми
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Неправильна сума
 msg_too_many_decimal_places	Забагато знаків після коми
 msg_invalid_percent	Неправильний відсоток
 msg_percent_must_be_between_0	Відсоток має бути від 0 до 100
-msg_this_template_is_for_not	Цей шаблон для {app}, а не для Khaynjo
-msg_this_template_needs_a_newer	Цей шаблон потребує новішої версії Khaynjo — спершу оновіть застосунок
 msg_windows_did_not_allow_it	Windows не дозволила (запит адміністратора відхилено)
 msg_the_firewall_rule_was_not	Правило брандмауера не додано — зверніться до того, хто керує обліковим записом адміністратора цього ПК
 msg_no_admin_prompt_on_this	На цьому комп'ютері немає запиту адміністратора (pkexec: {e}) — відкрийте TCP {DEFAULT_PORT} і UDP {DISCOVERY_PORT} у брандмауері
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Використовуйте числа, наприк�
 msg_add_at_most_200_tables	Додавайте не більше 200 столів за раз
 msg_stock_move_missing_id	У stock.move немає id
 msg_stock_ran_out_while_charging	Запас закінчився під час списання {product_id}
-msg_read	Читання {path}: {e}
-msg_write	Запис {path}: {e}
-msg_only_the_owner_can_export	Експортувати заклад як шаблон може лише Власник
-msg_is_not_empty	{path} не порожній
-msg_scheme_names_an_item_that	Схема {scheme} містить позицію, якої вже немає в меню
-msg_no_usable_template_json_in	У {path} немає придатного template.json: {e}
-msg_tax_rate_must_be_between_2	Податкова ставка {name}: має бути від 0% до 100%
-msg_recipe_names_not_in_this	{dish}: рецепт містить {item} — цього немає в шаблоні
-msg_scheme_no_item_named	Схема {scheme}: немає позиції з назвою {name}
-msg_shop_logo	Логотип закладу: {e}
-msg_unknown_staff_role	Невідома роль працівника '{role}'
-msg_unknown_kot_slip_in_shop	Невідомий kot_slip '{other}' у shop_defaults.json
 msg_write_thumb	Запис мініатюри: {e}
 msg_type_the_amount_first	Спершу введіть суму
 msg_only_one_way_can_be	Порожнім можна залишити лише один спосіб (він бере решту)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Додати перерахунок одиниць
 msg_xtill_adjust_stock	Коригувати залишки
 msg_xtill_allergens	Алергени
 msg_xtill_amend_sales	Виправляти продажі
-msg_xtill_apply_app_template	Застосувати шаблон застосунку
-msg_xtill_apply_shop_defaults	Застосувати типові налаштування крамниці
 msg_xtill_apply_start_template	Застосувати стартовий шаблон
 msg_xtill_area_picker	Вибір зони
 msg_xtill_ask_for_the_bill	Попросити рахунок
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Звільнити стіл
 msg_xtill_frequent_items_settings	Налаштування частих позицій
 msg_xtill_hold_course	Притримати подачу
 msg_xtill_import_a_branch_day	Імпортувати день філії
-msg_xtill_import_a_menu_template	Імпортувати шаблон меню
 msg_xtill_import_aggregator_orders	Імпортувати замовлення агрегатора
 msg_xtill_import_from_csv	Імпортувати з CSV
-msg_xtill_import_the_menu_template	Імпортувати цей шаблон меню
 msg_xtill_import_transfer	Імпортувати переміщення
 msg_xtill_issue_voucher	Видати ваучер
 msg_xtill_log_expenses	Записати витрати

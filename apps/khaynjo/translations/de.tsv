@@ -26,7 +26,7 @@ settle_cash	Bar begleichen
 settle_card	Karte begleichen
 items	Menü & Artikel
 nav_items	Menü
-items_help	Tippen Sie einen Artikel zum Bearbeiten. «Neuer Artikel» leert das Formular. Suchen Sie unsere Gerichte oder geben Sie eigenen Namen und Foto ein, setzen Sie einen Preis (0 ist ok), dann «Hinzufügen». Bereits erfasste Verkäufe behalten den Namen, mit dem sie berechnet wurden.
+items_help	Tippen Sie einen Artikel zum Bearbeiten. «Neuer Artikel» leert das Formular. Bereits erfasste Verkäufe behalten den Namen, mit dem sie berechnet wurden.
 add_item	Artikel hinzufügen
 new_item	Neuer Artikel
 adding_item	Neuer Artikel wird hinzugefügt
@@ -342,26 +342,6 @@ server_remove_pin_ph	Inhaber-PIN zum Entfernen
 only_owner_remove_server	Nur der Inhaber darf einen Server entfernen
 owner_pin_remove_server	Inhaber-PIN nötig, um diesen Server zu entfernen
 device_setup_help	Dieses Gerät kann der Laden (Server) oder eine Extra-Kasse (Client) sein. Eines zu öffnen löscht das andere nicht. Ein gekoppelter Client merkt sich den Laden — kein Kopplungscode bei jedem Neustart. Ohne Server öffnet «Sicherung wiederherstellen» die Bücher aus einer Datei Ihrer Wahl (gleiche Prüfungen wie Wiederherstellen in den Einstellungen).
-app_template_heading	Geschäftsvorlagen
-app_template_blurb	Wählen Sie ein Startmenü. Überspringen lässt einen leeren Laden.
-app_template_skip	Jetzt überspringen
-app_template_status	Server bereit — Vorlage importieren oder überspringen
-app_template_importing	Wende {title} an…
-app_template_downloading	Vorlage wird heruntergeladen…
-app_template_download_progress	Wird heruntergeladen… {p}% ({d} / {t})
-app_template_download_paused	Erneut importieren, um fortzusetzen — fertige Dateien bleiben erhalten
-app_template_public_hdr	Vorlagen
-app_template_public_hint	Öffnen Sie diesen Abschnitt, um die Liste zu laden (einmal Internet nötig).
-app_template_code_not_found	Vorlage nicht gefunden
-app_template_need_internet	Zum Herunterladen von Vorlagen ist Internet nötig
-app_template_import_selected	Auswahl importieren
-app_template_import	Importieren
-app_template_from_device	Von diesem Gerät importieren
-app_template_from_device_help	Wählen Sie einen Ordner, der template.json enthält (und, falls vorhanden, shop_defaults.json).
-settings_app_tmpl_note	Ein erneuter Import löscht Verkäufe, KOTs und Konten und wendet dann die Geschäftseinstellungen des Pakets an. Reine Menüvorlagen: «Menü» → «Artikelvorlagen».
-app_template_wipe_warn	Das löscht die Bewegungsdaten der Bücher (Verkäufe, KOTs, Konten) und wendet die Geschäftseinstellungen der Vorlage an. Menü und Einrichtung können sich ändern. Weiter?
-app_template_wipe_continue	Weiter
-app_template_wipe_cancel	Stornieren
 currency	Währung
 backup	Sicherung
 use	Verwenden
@@ -465,15 +445,15 @@ copy_report	Bericht kopieren
 counted_cash_ph	Gezähltes Bargeld in der Lade
 country_tax	Land & Steuern
 tax_chrome	Steueretiketten auf der Kasse
-tax_chrome_help	Wenn aus, blendet der Bestellplatz GST-/Steuerschätzzeilen und Platzhalter für GST im Preis aus. Steuersätze und die Einstellungen für Land & Steuer bleiben — Beschriftungen jederzeit wieder einschalten. Manche Geschäftsvorlagen starten damit ausgeschaltet.
+tax_chrome_help	Wenn aus, blendet der Bestellplatz GST-/Steuerschätzzeilen und Platzhalter für GST im Preis aus. Steuersätze und die Einstellungen für Land & Steuer bleiben — Beschriftungen jederzeit wieder einschalten.
 tax_chrome_on	Anzeigen
 tax_chrome_off	Ausblenden
 tax_invoice_till	Steuerrechnung auf der Kasse
-tax_invoice_help	Wenn aus, sind Rechnungen nur Barbelege, und die Schaltflächen Steuerrechnung / Barbeleg sind am Bestellplatz ausgeblendet. Manche Geschäftsvorlagen starten damit ausgeschaltet — schalten Sie Anzeigen jederzeit wieder ein, um erneut Steuerrechnung zu wählen.
+tax_invoice_help	Wenn aus, sind Rechnungen nur Barbelege, und die Schaltflächen Steuerrechnung / Barbeleg sind am Bestellplatz ausgeblendet.
 tax_invoice_on	Anzeigen
 tax_invoice_off	Ausblenden
 pay_methods	Zahlungsmethoden
-pay_methods_help	Welche Schaltflächen bei Zahlung annehmen erscheinen. Bar bleibt immer. Manche Geschäftsvorlagen starten nur mit Bar — schalten Sie UPI / Karte / Kredit / Aufteilen hier wieder ein.
+pay_methods_help	Welche Schaltflächen bei Zahlung annehmen erscheinen. Bar bleibt immer.
 create_backup	Sicherung erstellen
 credit_limit_heading	Kreditlimit (gewählte / benannte Partei)
 delete_party	Gewählte Partei löschen
@@ -1023,7 +1003,6 @@ floor_in_kitchen	In der Küche
 floor_eating	Am Essen
 new_category_row	Neue Kategorie — wird beim Speichern angelegt
 your_category	Ihre Kategorie
-suggested_category	Vorschlag — aus unseren Gerichten
 category_search_ph	Kategorie — eigene suchen oder neue tippen
 line_sent_state	An die Küche gesendet
 cancel_item_short	Stornieren
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Preis ({tax} inklusive)
 cancel_needs_table	Öffnen Sie diese Bestellung über den Saal (einen Tisch), um nach der Küche zu stornieren — Theken-KOTs bleiben bis zur Zahlung auf dem Bon
 taxable_value	Steuerbemessungsgrundlage
 gst_inside_price_note	({tax} inklusive)
-template_need_download	Lade das öffentliche Fotoregal der Gerichte herunter (~1.459 Gerichte) und importiere dann fehlende Namen in dein Menü.
-template_info	{c} Kategorien und {d} Gerichte mit Fotos, bereit zum Hinzufügen. Preise ab ₹0 — danach eigene setzen.
-template_importing	Menü wird importiert…
 template_import_progress	Importiere… {d}/{t}
-template_done	Alle Gerichte der Vorlage sind auf deiner Karte.
-template_imported	{d} Gerichte und {c} Kategorien hinzugefügt — Preise hier festlegen
-client_template_imported	{d} Gerichte und {c} Kategorien aus {title} hinzugefügt
 resv_heading	Reservierungen
 resv_name_ph	Name des Gastes
 resv_phone_ph	Telefon (optional)
@@ -1243,9 +1216,6 @@ money_lane_bill	Rechnung: {lane}
 sel_copy	Kopieren
 sel_select_all	Alles auswählen
 sel_copied	Kopiert
-items_tmpl_khaynjo	Khaynjo-Artikelvorlage
-items_tmpl_named	Vorlage {name}
-app_tmpl_named	App-Vorlage {name}
 stamp_on	Stempel: gespeichert
 pay_qr_on	Zahlungs-QR: gespeichert
 pay_qr_off	Zahlungs-QR: keiner
@@ -1254,9 +1224,6 @@ printers_found_none	Keine Drucker gefunden.
 nav_loading	Wird geladen…
 kot_copy_from	Kopieren von
 kot_copy_from_help	Kopiert Größe, Stärke und Ausrichtung jeder Zeile von dieser Art in diese. Diese Art behält ihr eigenes Banner, Artikelpräfix und Durchstreichen. KOT-Format speichern, um es zu behalten.
-items_tmpl_heading	Artikelvorlagen
-items_tmpl_help	Gerichte, Kategorien und Fotos für Ihre Speisekarte. Shop-Einstellungen und Personal bleiben unverändert.
-public_tmpl_help	Startmenüs, die jeder herunterladen kann. Einmal Internet nötig.
 msg_storage_not_ready	Speicher nicht bereit
 msg_storage_restart	Speicher nicht bereit — App neu starten
 msg_staff_name_needed	Mitarbeiternamen oder Benutzernamen eingeben oder aus der Liste wählen
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager hat den Bildauft
 msg_android_printmanager_refused_the_job	Android PrintManager hat den Auftrag abgelehnt
 msg_android_has_no_system_printer	Android hat keine Systemdruckertreiber für Küchenbons — Netzwerkadresse (host:9100) unter Einstellungen → Drucker verwenden
 msg_android_print_service_is_only	Den Android-Druckdienst gibt es nur auf Android
-msg_app_template_is_not_offered	App-Vorlage wird derzeit nicht angeboten
 msg_area_order_saved	Reihenfolge der Bereiche gespeichert
 msg_at_most_custom_bill_lines	Höchstens {n} eigene Rechnungszeilen
 msg_at_most_custom_kot_lines	Höchstens {n} eigene KOT-Zeilen
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Cloud-Sicherung wird gelöscht…
 msg_device_gone	Gerät nicht mehr da
 msg_diagnostics_level	Diagnosestufe: {level}
 msg_diagnostics_not_ready	Diagnose nicht bereit
-msg_downloaded_shelf_is_empty	Heruntergeladenes Regal ist leer
 msg_encode_webp	WebP kodieren: {e}
 msg_enter_seconds_as_a_number	Sekunden als Zahl eingeben (3–60)
 msg_factor_must_be_a_number	Faktor muss eine Zahl > 0 sein
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Gastname erforderlich
 msg_guests_can_t_be_negative	Gästezahl darf nicht negativ sein
 msg_guests_must_be_a_whole	Gästezahl muss eine ganze Zahl sein
 msg_icon_selected_tap_save_brand	Symbol gewählt — «Marke speichern» tippen
-msg_importing_the_menu_template_on	Menüvorlage wird auf dem Ladengerät importiert…
 msg_items_must_be_a_number	Artikel müssen eine Zahl sein (1–100)
 msg_local_wipe_done_cloud_delete	Lokal gelöscht; Löschen in der Cloud braucht eine angemeldete Sitzung
 msg_login_saved_for	Anmeldung für {who} gespeichert
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Zahlungs-QR entfernt
 msg_photo_selected	Foto gewählt: {file}
 msg_pick_a_category_first	Zuerst eine Kategorie wählen
 msg_pick_a_party_first_parties	Zuerst ein Konto wählen (Reiter «Konten»)
-msg_pick_a_public_template	Eine öffentliche Vorlage wählen
 msg_pick_a_staff_member_to	Eine Person zum Kopieren wählen — nicht den Inhaber
-msg_pick_a_template	Eine Vorlage wählen
 msg_pick_who_to_edit_first	Zuerst wählen, wen Sie bearbeiten — dann «Auswahl entfernen»
 msg_picker_cancelled	Auswahl abgebrochen
 msg_preset	Vorgabe: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} hat nicht den ganzen Bon angenommen
 msg_empty_file	Leere Datei
 msg_unknown_guest_list	Unbekannte Gästeliste „{other}“
 msg_party_not_found	Konto nicht gefunden
-msg_unknown_menu_template	Unbekannte Menüvorlage „{template_id}“
 msg_csv_must_be_utf_8	CSV muss UTF-8-Text sein
 msg_unknown_bank_movement	Unbekannte Bankbewegung
 msg_branch_not_found	Filiale nicht gefunden
 msg_only_owner_or_admin_can	Nur Inhaber oder Administration darf den Verlauf löschen
 msg_that_item_is_no_longer	Dieser Artikel ist nicht mehr unter «Artikel»
-msg_private_code_must_be_digits	Der private Code muss {PRIVATE_CODE_LEN} Ziffern haben
-msg_private_code_must_be_digits_2	Der private Code darf nur Ziffern enthalten
-msg_unsupported_catalogue_index_schema_want	Nicht unterstütztes Katalogindex-Schema {n} (erwartet {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Nicht unterstütztes Katalogmanifest-Schema {n} (erwartet {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Im Katalogmanifest fehlt die ID
-msg_catalogue_manifest_missing_title	Im Katalogmanifest fehlt der Titel
-msg_template_id_required	Vorlagen-ID erforderlich
-msg_unsafe_catalogue_path	Unsicherer Katalogpfad „{rel}“
-msg_download_state	Download-Status: {e}
-msg_checksum_mismatch	Prüfsumme stimmt nicht: {rel}
-msg_unsupported_items_index_schema_want	Nicht unterstütztes Artikelindex-Schema {n} (erwartet {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Regal-Pakete sind nur öffentlich
-msg_stub_template	Platzhaltervorlage: {e}
-msg_catalogue_manifest_missing_template	Im Katalogmanifest fehlt die Vorlage
-msg_template_checksum_mismatch	Prüfsumme der Vorlage stimmt nicht
-msg_no_template_json_in	Keine template.json in {path}
 msg_currency_scale_overflow	Überlauf der Währungsskala
 msg_amount_overflow	Betragsüberlauf
 msg_money_overflow	Geldbetrag zu groß
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Ungültiger Betrag
 msg_too_many_decimal_places	Zu viele Nachkommastellen
 msg_invalid_percent	Ungültiger Prozentwert
 msg_percent_must_be_between_0	Der Prozentwert muss zwischen 0 und 100 liegen
-msg_this_template_is_for_not	Diese Vorlage ist für {app}, nicht für Khaynjo
-msg_this_template_needs_a_newer	Diese Vorlage braucht ein neueres Khaynjo — zuerst die App aktualisieren
 msg_windows_did_not_allow_it	Windows hat es nicht erlaubt (die Administratorabfrage wurde abgelehnt)
 msg_the_firewall_rule_was_not	Die Firewall-Regel wurde nicht hinzugefügt — fragen Sie, wer das Administratorkonto dieses PCs verwaltet
 msg_no_admin_prompt_on_this	Keine Administratorabfrage auf diesem Computer (pkexec: {e}) — TCP {DEFAULT_PORT} und UDP {DISCOVERY_PORT} in seiner Firewall öffnen
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Zahlen wie 1 bis 20 verwenden
 msg_add_at_most_200_tables	Höchstens 200 Tische auf einmal hinzufügen
 msg_stock_move_missing_id	stock.move ohne ID
 msg_stock_ran_out_while_charging	Der Bestand ging beim Abrechnen von {product_id} aus
-msg_read	{path} lesen: {e}
-msg_write	{path} schreiben: {e}
-msg_only_the_owner_can_export	Nur der Inhaber kann den Laden als Vorlage exportieren
-msg_is_not_empty	{path} ist nicht leer
-msg_scheme_names_an_item_that	Angebot {scheme} nennt einen Artikel, der nicht mehr auf der Karte steht
-msg_no_usable_template_json_in	Keine brauchbare template.json in {path}: {e}
-msg_tax_rate_must_be_between_2	Steuersatz {name}: muss zwischen 0 % und 100 % liegen
-msg_recipe_names_not_in_this	{dish}: Rezept nennt {item} — nicht in dieser Vorlage
-msg_scheme_no_item_named	Angebot {scheme}: kein Artikel namens {name}
-msg_shop_logo	Ladenlogo: {e}
-msg_unknown_staff_role	Unbekannte Personalrolle „{role}“
-msg_unknown_kot_slip_in_shop	Unbekannter kot_slip „{other}“ in shop_defaults.json
 msg_write_thumb	Vorschaubild schreiben: {e}
 msg_type_the_amount_first	Zuerst den Betrag eingeben
 msg_only_one_way_can_be	Nur eine Zahlungsart darf leer bleiben (sie übernimmt den Rest)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Einheitenumrechnung hinzufügen
 msg_xtill_adjust_stock	Bestand anpassen
 msg_xtill_allergens	Allergene
 msg_xtill_amend_sales	Verkäufe korrigieren
-msg_xtill_apply_app_template	App-Vorlage anwenden
-msg_xtill_apply_shop_defaults	Standards des Lokals anwenden
 msg_xtill_apply_start_template	Startvorlage anwenden
 msg_xtill_area_picker	Bereichsauswahl
 msg_xtill_ask_for_the_bill	Rechnung anfordern
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Tisch freigeben
 msg_xtill_frequent_items_settings	Einstellungen für häufige Artikel
 msg_xtill_hold_course	Gang halten
 msg_xtill_import_a_branch_day	Filialtag importieren
-msg_xtill_import_a_menu_template	Eine Menüvorlage importieren
 msg_xtill_import_aggregator_orders	Aggregator-Bestellungen importieren
 msg_xtill_import_from_csv	Aus CSV importieren
-msg_xtill_import_the_menu_template	Die Menüvorlage importieren
 msg_xtill_import_transfer	Umbuchung importieren
 msg_xtill_issue_voucher	Gutschein ausgeben
 msg_xtill_log_expenses	Ausgaben erfassen

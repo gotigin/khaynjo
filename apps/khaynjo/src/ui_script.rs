@@ -6392,132 +6392,6 @@ script_mod! {
                                                 cloud_restore_list := mod.widgets.CloudShopList{visible: false}
                                                 cloud_restore_back := BackBtn{text: "Back"}
                                             }
-                                            // One-shot after Server open — before Owner PIN.
-                                            // One Templates list; Skip → Owner PIN.
-                                            app_template_section := View{
-                                                width: Fill height: Fit
-                                                flow: Down spacing: 12
-                                                visible: false
-                                                View{
-                                                    width: Fill height: Fit
-                                                    flow: Right spacing: 0
-                                                    align: Align{y: 0.5}
-                                                    app_template_heading := WrapLabel{
-                                                        width: Fit
-                                                        body: "Shop templates"
-                                                        font_color: #x260B08
-                                                        font_size: 17.
-                                                    }
-                                                    app_template_help := InfoHelp{
-                                                        tip: "Pick a starter menu. Skip leaves an empty shop."
-                                                    }
-                                                }
-                                                // Busy only: the stable "Downloading template…" line.
-                                                app_template_blurb := WrapLabel{
-                                                    body: " "
-                                                    font_color: #x6B4A3F
-                                                    font_size: 13.
-                                                    visible: false
-                                                }
-                                                RoundedView{
-                                                    width: Fill height: Fit
-                                                    padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
-                                                    flow: Down spacing: 8
-                                                    draw_bg.color: #xffffff
-                                                    draw_bg.border_radius: 12.
-                                                    View{
-                                                        width: Fill height: Fit
-                                                        flow: Right spacing: 0
-                                                        align: Align{y: 0.5}
-                                                        setup_public_tmpl_hdr := AccordionHdrHitBtn{width: Fit text: "TEMPLATES"}
-                                                        setup_public_tmpl_help := InfoHelp{
-                                                            tip: "Starter menus anyone can download. Needs internet once."
-                                                        }
-                                                        setup_public_tmpl_hdr_ext := AccordionHdrHitBtn{text: ""}
-                                                    }
-                                                    setup_public_tmpl_body := View{
-                                                        width: Fill height: Fit
-                                                        flow: Down spacing: 8
-                                                        visible: false
-                                                        setup_public_tmpl_status := WrapLabel{
-                                                            body: ""
-                                                            font_color: #x6B4A3F
-                                                            font_size: 12.
-                                                        }
-                                                        View{
-                                                            width: Fill height: Fit
-                                                            flow: Right{wrap: true} spacing: 8
-                                                            public_tmpl_0 := ChipBtn{text: " " visible: false}
-                                                            public_tmpl_0_on := ChipBtnActive{text: " " visible: false}
-                                                            public_tmpl_1 := ChipBtn{text: " " visible: false}
-                                                            public_tmpl_1_on := ChipBtnActive{text: " " visible: false}
-                                                            public_tmpl_2 := ChipBtn{text: " " visible: false}
-                                                            public_tmpl_2_on := ChipBtnActive{text: " " visible: false}
-                                                            public_tmpl_3 := ChipBtn{text: " " visible: false}
-                                                            public_tmpl_3_on := ChipBtnActive{text: " " visible: false}
-                                                            public_tmpl_4 := ChipBtn{text: " " visible: false}
-                                                            public_tmpl_4_on := ChipBtnActive{text: " " visible: false}
-                                                        }
-                                                        public_tmpl_import := NavBtn{text: "Import selected" visible: false}
-                                                    }
-                                                }
-                                                View{
-                                                    width: Fill height: Fit
-                                                    flow: Right spacing: 0
-                                                    align: Align{y: 0.5}
-                                                    app_template_from_device := NavBtn{width: Fit text: "Import from this device"}
-                                                    app_template_from_device_help := InfoHelp{
-                                                        tip: "Pick a folder that contains template.json (and optional shop_defaults.json)."
-                                                    }
-                                                }
-                                                // Ids kept so a later paid gate can return. Hidden: templates are one public list.
-                                                setup_private_card := RoundedView{
-                                                    width: Fill height: Fit
-                                                    visible: false
-                                                    padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
-                                                    flow: Down spacing: 8
-                                                    draw_bg.color: #ffffff
-                                                    draw_bg.border_radius: 12.
-                                                    View{
-                                                        width: Fill height: Fit
-                                                        flow: Right spacing: 0
-                                                        align: Align{y: 0.5}
-                                                        setup_private_tmpl_hdr := AccordionHdrHitBtn{width: Fit text: ""}
-                                                        setup_private_tmpl_help := InfoHelp{
-                                                            tip: " "
-                                                        }
-                                                        setup_private_tmpl_hdr_ext := AccordionHdrHitBtn{text: ""}
-                                                    }
-                                                    setup_private_tmpl_body := View{
-                                                        width: Fill height: Fit
-                                                        flow: Down spacing: 8
-                                                        visible: false
-                                                        private_tmpl_code := FieldInput{empty_text: ""}
-                                                        private_tmpl_check := NavBtn{text: "Check" visible: false}
-                                                        private_tmpl_title := WrapLabel{
-                                                            body: ""
-                                                            font_color: #x260B08
-                                                            font_size: 14.
-                                                            visible: false
-                                                        }
-                                                        private_tmpl_import := NavBtn{text: "Import" visible: false}
-                                                    }
-                                                }
-                                                // Busy: progress (MB / files, updated often) + Cancel.
-                                                // WrapLabel, not a Stack* face (DEV.md 7 / 7b).
-                                                app_template_busy := View{
-                                                    width: Fill height: Fit
-                                                    visible: false
-                                                    flow: Down spacing: 6
-                                                    app_template_status := WrapLabel{
-                                                        body: "Importing…"
-                                                        font_color: #x260B08
-                                                        font_size: 15.
-                                                    }
-                                                    app_template_cancel := QuietFitBtn{text: "Cancel"}
-                                                }
-                                                app_template_skip := QuietFitBtn{text: "Skip for now"}
-                                            }
                                             device_setup_status := WrapLabel{
                                                 body: " "
                                                 font_color: #xB43A12
@@ -8761,7 +8635,7 @@ script_mod! {
                                 flow: Down spacing: 14
                                 padding: Inset{left: 22. right: 22. top: 16. bottom: 120.}
                                 items_help_label := InfoHelp{
-                                    tip: "Tap an item to edit it. New item clears the form. Search our dishes or type your own name and photo, set a price (0 is fine), then Add. Sales already recorded keep the name they were charged with."
+                                    tip: "Tap an item to edit it. New item clears the form. Sales already recorded keep the name they were charged with."
                                 }
                                 // Form errors and confirmations have to be visible
                                 // where the form is: this screen had no status line,
@@ -8772,120 +8646,9 @@ script_mod! {
                                     font_color: #x69090C
                                     font_size: 13.
                                 }
-                                // Item templates — the onboarding Shop templates list at
-                                // menu-items level: TEMPLATES chips from the public catalogue
-                                // → Import selected (items only). Explanations live in the ℹ
-                                // tips. Busy: status line + Cancel (busy-action-chrome).
-                                menu_tmpl_section := View{
-                                    width: Fill height: Fit
-                                    flow: Down spacing: 12
-                                    View{
-                                        width: Fill height: Fit
-                                        flow: Right spacing: 0
-                                        align: Align{y: 0.5}
-                                        menu_tmpl_heading := WrapLabel{
-                                            width: Fit
-                                            body: "Item templates"
-                                            font_color: #x260B08
-                                            font_size: 17.
-                                        }
-                                        menu_tmpl_help := InfoHelp{
-                                            tip: "Dishes, categories and photos for your menu. Shop settings and staff stay as they are."
-                                        }
-                                    }
-                                    template_card := RoundedView{
-                                        width: Fill height: Fit
-                                        padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
-                                        flow: Down spacing: 8
-                                        draw_bg.color: #xffffff
-                                        draw_bg.border_radius: 12.
-                                        View{
-                                            width: Fill height: Fit
-                                            flow: Right spacing: 0
-                                            align: Align{y: 0.5}
-                                            menu_public_tmpl_hdr := AccordionHdrHitBtn{width: Fit text: "TEMPLATES"}
-                                            template_help := InfoHelp{tip: " "}
-                                            menu_public_tmpl_hdr_ext := AccordionHdrHitBtn{text: ""}
-                                        }
-                                        menu_public_tmpl_body := View{
-                                            width: Fill height: Fit
-                                            flow: Down spacing: 8
-                                            visible: false
-                                            View{
-                                                width: Fill height: Fit
-                                                flow: Right{wrap: true} spacing: 8
-                                                // Shelf fallback until the public list has loaded.
-                                                template_chip := ChipBtn{text: "Khaynjo Items Template"}
-                                                template_chip_on := ChipBtnActive{text: "Khaynjo Items Template" visible: false}
-                                                menu_cat_0 := ChipBtn{text: " " visible: false}
-                                                menu_cat_0_on := ChipBtnActive{text: " " visible: false}
-                                                menu_cat_1 := ChipBtn{text: " " visible: false}
-                                                menu_cat_1_on := ChipBtnActive{text: " " visible: false}
-                                                menu_cat_2 := ChipBtn{text: " " visible: false}
-                                                menu_cat_2_on := ChipBtnActive{text: " " visible: false}
-                                                menu_cat_3 := ChipBtn{text: " " visible: false}
-                                                menu_cat_3_on := ChipBtnActive{text: " " visible: false}
-                                                menu_cat_4 := ChipBtn{text: " " visible: false}
-                                                menu_cat_4_on := ChipBtnActive{text: " " visible: false}
-                                            }
-                                            template_import := NavBtn{text: "Import selected" visible: false}
-                                            template_busy := View{
-                                                width: Fill height: Fit
-                                                visible: false
-                                                flow: Down spacing: 6
-                                                template_status := WrapLabel{
-                                                    body: " "
-                                                    font_color: #x260B08
-                                                    font_size: 15.
-                                                }
-                                                template_no := QuietFitBtn{text: "Cancel"}
-                                            }
-                                        }
-                                    }
-                                    // Ids kept for a later paid gate. Hidden: Rajdhani is a public chip.
-                                    client_template_card := RoundedView{
-                                        width: Fill height: Fit
-                                        visible: false
-                                        padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
-                                        flow: Down spacing: 8
-                                        draw_bg.color: #ffffff
-                                        draw_bg.border_radius: 12.
-                                        View{
-                                            width: Fill height: Fit
-                                            flow: Right spacing: 0
-                                            align: Align{y: 0.5}
-                                            menu_private_tmpl_hdr := AccordionHdrHitBtn{width: Fit text: ""}
-                                            menu_private_tmpl_help := InfoHelp{
-                                                tip: " "
-                                            }
-                                            menu_private_tmpl_hdr_ext := AccordionHdrHitBtn{text: ""}
-                                        }
-                                        menu_private_tmpl_body := View{
-                                            width: Fill height: Fit
-                                            flow: Down spacing: 8
-                                            visible: false
-                                            menu_priv_code := FieldInput{empty_text: ""}
-                                            menu_priv_check := NavBtn{text: "Check" visible: false}
-                                            menu_priv_title := WrapLabel{
-                                                body: " "
-                                                font_color: #x260B08
-                                                font_size: 14.
-                                                visible: false
-                                            }
-                                            menu_priv_import := NavBtn{text: "Import" visible: false}
-                                            client_template_info := WrapLabel{
-                                                body: " "
-                                                font_color: #x260B08
-                                                font_size: 15.
-                                                visible: false
-                                            }
-                                            menu_priv_cancel := QuietFitBtn{text: "Cancel" visible: false}
-                                        }
-                                    }
-                                }
                                 menu_mode_label := WrapLabel{body: "Adding a new item" font_color: #x69090C font_size: 14.}
                                 menu_name_input := FieldInput{
-                                    empty_text: "Item name — search our dishes or type your own"
+                                    empty_text: "Item name"
                                 }
                                 // Picker under the name: opens when the field is
                                 // focused (empty = browse every dish), typing searches
@@ -10075,7 +9838,7 @@ script_mod! {
                                                 font_size: 15.
                                             }
                                             settings_tax_chrome_help := InfoHelp{
-                                                tip: "When off, the order desk hides GST/tax estimate lines and GST-in-price placeholders. Tax rates and Country & tax settings stay — turn labels back on any time. Some shop templates start with this off."
+                                                tip: "When off, the order desk hides GST/tax estimate lines and GST-in-price placeholders. Tax rates and Country & tax settings stay — turn labels back on any time."
                                             }
                                         }
                                         View{
@@ -10101,7 +9864,7 @@ script_mod! {
                                                 font_size: 15.
                                             }
                                             settings_tax_invoice_help := InfoHelp{
-                                                tip: "When off, the order desk shows Cash memo only (no Tax invoice chip). Some shop templates start with this off — turn Show back on any time."
+                                                tip: "When off, bills are Cash memo only and the Tax invoice / Cash memo chips are hidden on the order desk."
                                             }
                                         }
                                         View{
@@ -10127,7 +9890,7 @@ script_mod! {
                                                 font_size: 15.
                                             }
                                             settings_pay_methods_help := InfoHelp{
-                                                tip: "Which chips appear on Take payment. Cash always stays. Some shop templates start with Cash only — turn UPI / Card / Credit / Split back on here."
+                                                tip: "Which chips appear on Take payment. Cash always stays."
                                             }
                                         }
                                         // Five chips > phone width — scroll, don't
@@ -10346,69 +10109,6 @@ h_your_brand := WrapLabel{body: "Your brand (in-app)" font_color: #x260B08 font_
                                     venue_icon_clear := RowSecondaryBtn{text: "Clear icon"}
                                 }
                                 venue_brand_save := StackPrimaryBtn{text: "Save brand"}
-                                }
-                                FormCard{
-                                    View{
-                                        width: Fill height: Fit
-                                        flow: Right spacing: 0
-                                        align: Align{y: 0.5}
-                                        settings_app_tmpl_heading := WrapLabel{
-                                            width: Fit
-                                            body: "Shop templates"
-                                            font_color: #x260B08
-                                            font_size: 16.
-                                        }
-                                        settings_app_tmpl_help := InfoHelp{
-                                            tip: "Full shop packs (menu + settings). Item-only templates stay under Menu → Item templates."
-                                        }
-                                    }
-                                    settings_app_tmpl_note := WrapLabel{
-                                        body: " "
-                                        font_color: #x6B4A3F
-                                        font_size: 12.
-                                    }
-                                    settings_app_tmpl_status := WrapLabel{
-                                        body: ""
-                                        font_color: #x6B4A3F
-                                        font_size: 12.
-                                    }
-                                    View{
-                                        width: Fill height: Fit
-                                        flow: Right{wrap: true} spacing: 8
-                                        settings_public_tmpl_0 := ChipBtn{text: " " visible: false}
-                                        settings_public_tmpl_0_on := ChipBtnActive{text: " " visible: false}
-                                        settings_public_tmpl_1 := ChipBtn{text: " " visible: false}
-                                        settings_public_tmpl_1_on := ChipBtnActive{text: " " visible: false}
-                                        settings_public_tmpl_2 := ChipBtn{text: " " visible: false}
-                                        settings_public_tmpl_2_on := ChipBtnActive{text: " " visible: false}
-                                        settings_public_tmpl_3 := ChipBtn{text: " " visible: false}
-                                        settings_public_tmpl_3_on := ChipBtnActive{text: " " visible: false}
-                                        settings_public_tmpl_4 := ChipBtn{text: " " visible: false}
-                                        settings_public_tmpl_4_on := ChipBtnActive{text: " " visible: false}
-                                    }
-                                    settings_public_tmpl_import := NavBtn{text: "Import selected" visible: false}
-                                    settings_app_template_from_device := NavBtn{text: "Import from this device"}
-                                    settings_app_tmpl_wipe_warn := WrapLabel{
-                                        body: " "
-                                        font_color: #x260B08
-                                        font_size: 14.
-                                        visible: false
-                                    }
-                                    ActionStack{
-                                        settings_app_tmpl_wipe_continue := StackPrimaryBtn{text: "Continue" visible: false}
-                                        settings_app_tmpl_wipe_cancel := StackSecondaryBtn{text: "Cancel" visible: false}
-                                    }
-                                    settings_app_tmpl_busy := View{
-                                        width: Fill height: Fit
-                                        visible: false
-                                        flow: Down spacing: 6
-                                        settings_app_tmpl_progress := WrapLabel{
-                                            body: "Importing…"
-                                            font_color: #x260B08
-                                            font_size: 15.
-                                        }
-                                        settings_app_tmpl_cancel := QuietFitBtn{text: "Cancel"}
-                                    }
                                 }
                                 FormCard{
                                 View{

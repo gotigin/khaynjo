@@ -164,10 +164,6 @@ pub enum BooksOp {
         name: String,
         available: bool,
     },
-    ImportShelfTemplate,
-    ImportClientTemplate {
-        template_id: String,
-    },
     ImportCsv {
         parties: bool,
         filename: String,
@@ -509,8 +505,6 @@ impl BooksOp {
             Self::ArchiveProduct { .. } => "Remove items",
             Self::RestoreProduct { .. } => "Restore items",
             Self::SetProductAvailable { .. } => "Mark items sold out",
-            Self::ImportShelfTemplate => "Import the menu template",
-            Self::ImportClientTemplate { .. } => "Import a menu template",
             Self::ImportCsv { .. } => "Import from CSV",
             Self::ImportAggregator => "Import aggregator orders",
             Self::ImportCategoryImage { .. } => "Change items",
@@ -618,9 +612,6 @@ impl BooksOp {
                 } else {
                     format!("{name} marked sold out")
                 }
-            }
-            Self::ImportShelfTemplate | Self::ImportClientTemplate { .. } => {
-                "Menu template imported".into()
             }
             Self::ImportCsv { parties: true, .. } => "Parties imported".into(),
             Self::ImportCsv { .. } => "Items imported".into(),
@@ -1016,28 +1007,6 @@ impl Store {
                 } else {
                     format!("{name} marked sold out")
                 })
-            }
-            BooksOp::ImportShelfTemplate => {
-                if !actor.is_owner() && !actor.can_access_items() {
-                    return Err("Not allowed to manage items".into());
-                }
-                let done = self.import_catalogue(crate::menu_images::shelf())?;
-                Ok(format!(
-                    "Imported {} new dishes in {} categories ({} already on the menu)",
-                    done.items_added, done.categories_added, done.items_kept
-                ))
-            }
-            BooksOp::ImportClientTemplate { template_id } => {
-                if !actor.is_owner() && !actor.can_access_items() {
-                    return Err("Not allowed to manage items".into());
-                }
-                let tmpl = crate::menu_templates::find(&template_id)
-                    .ok_or_else(|| format!("Unknown menu template '{template_id}'"))?;
-                let done = self.import_menu_template(tmpl)?;
-                Ok(format!(
-                    "Imported {} — {} new dishes in {} categories",
-                    tmpl.title, done.items_added, done.categories_added
-                ))
             }
             BooksOp::ImportCsv { parties, bytes, .. } => {
                 if parties {

@@ -26,7 +26,7 @@ settle_cash	Rozlicz gotówkę
 settle_card	Rozlicz kartę
 items	Menu i pozycje
 nav_items	Menu
-items_help	Kliknij pozycję, aby ją edytować. Nowa pozycja czyści formularz. Przeszukaj nasze dania lub wpisz własną nazwę i zdjęcie, ustal cenę (0 jest w porządku), a następnie Dodaj. Sprzedaż już zarejestrowana zachowuje nazwę, z którą została obciążona.
+items_help	Kliknij pozycję, aby ją edytować. Nowa pozycja czyści formularz. Sprzedaż już zarejestrowana zachowuje nazwę, z którą została obciążona.
 add_item	Dodaj pozycję
 new_item	Nowy przedmiot
 adding_item	Dodawanie nowej pozycji
@@ -342,26 +342,6 @@ server_remove_pin_ph	Właściciel PIN, aby usunąć serwer
 only_owner_remove_server	Tylko właściciel może usunąć serwer
 owner_pin_remove_server	Właściciel PIN wymagany do usunięcia tego serwera
 device_setup_help	To urządzenie może być sklepem (Serwer) lub dodatkową kasą (Klient). Otwarcie jednego nie kasuje drugiego. Sparowany Klient pamięta sklep — bez kodu parowania przy każdym restarcie. Gdy nie ma jeszcze Serwera, «Przywróć kopię zapasową» otwiera księgi z wybranego pliku (te same sprawdzenia co Przywróć w Ustawieniach).
-app_template_heading	Szablony sklepu
-app_template_blurb	Wybierz menu startowe. Pominięcie zostawia pusty sklep.
-app_template_skip	Pomiń na razie
-app_template_status	Serwer gotowy — zaimportuj szablon lub pomiń
-app_template_importing	Stosowanie {title}…
-app_template_downloading	Pobieranie szablonu…
-app_template_download_progress	Pobieranie… {p}% ({d} / {t})
-app_template_download_paused	Zaimportuj ponownie, aby wznowić — ukończone pliki zostają
-app_template_public_hdr	Szablony
-app_template_public_hint	Otwórz tę część, aby wczytać listę (internet raz).
-app_template_code_not_found	Nie znaleziono szablonu
-app_template_need_internet	Do pobrania szablonów potrzebny jest internet
-app_template_import_selected	Importuj wybrane
-app_template_import	Importuj
-app_template_from_device	Importuj z tego urządzenia
-app_template_from_device_help	Wybierz folder zawierający template.json (i opcjonalnie shop_defaults.json).
-settings_app_tmpl_note	Ponowny import czyści sprzedaż, KOT-y i rozrachunki, a potem stosuje ustawienia sklepu z pakietu. Szablony z samym menu: «Menu» → «Szablony pozycji».
-app_template_wipe_warn	To wyczyści dane handlowe w księgach (sprzedaż, KOT-y, rozrachunki) i zastosuje ustawienia sklepu z szablonu. Menu i konfiguracja mogą się zmienić. Kontynuować?
-app_template_wipe_continue	Kontynuuj
-app_template_wipe_cancel	Anuluj
 currency	Waluta
 backup	Kopia zapasowa
 use	Użyj
@@ -465,15 +445,15 @@ copy_report	Skopiuj raport
 counted_cash_ph	Przeliczona gotówka w szufladzie
 country_tax	Kraj i podatek
 tax_chrome	Etykiety podatkowe na kasie
-tax_chrome_help	Gdy wyłączone, stanowisko zamówień ukrywa wiersze szacunku GST/podatku i znaczniki GST w cenie. Stawki podatku i ustawienia kraju i podatku pozostają — etykiety można w każdej chwili włączyć ponownie. Niektóre szablony sklepu zaczynają z tą opcją wyłączoną.
+tax_chrome_help	Gdy wyłączone, stanowisko zamówień ukrywa wiersze szacunku GST/podatku i znaczniki GST w cenie. Stawki podatku i ustawienia kraju i podatku pozostają — etykiety można w każdej chwili włączyć ponownie.
 tax_chrome_on	Pokaż
 tax_chrome_off	Ukryj
 tax_invoice_till	Faktura VAT na kasie
-tax_invoice_help	Gdy wyłączone, rachunki są tylko paragonami gotówkowymi, a przyciski Faktura VAT / Paragon gotówkowy są ukryte na stanowisku zamówień. Niektóre szablony sklepu zaczynają z tą opcją wyłączoną — włącz Pokaż w dowolnej chwili, aby ponownie wybrać Fakturę VAT.
+tax_invoice_help	Gdy wyłączone, rachunki są tylko paragonami gotówkowymi, a przyciski Faktura VAT / Paragon gotówkowy są ukryte na stanowisku zamówień.
 tax_invoice_on	Pokaż
 tax_invoice_off	Ukryj
 pay_methods	Metody płatności
-pay_methods_help	Które przyciski pojawiają się w Przyjmij płatność. Gotówka zostaje zawsze. Niektóre szablony sklepu zaczynają tylko z Gotówką — tutaj ponownie włącz UPI / Karta / Kredyt / Podział.
+pay_methods_help	Które przyciski pojawiają się w Przyjmij płatność. Gotówka zostaje zawsze.
 create_backup	Utwórz kopię zapasową
 credit_limit_heading	Limit kredytowy (wybrany klient lub dostawca)
 delete_party	Usuń wybranego klienta lub dostawcę
@@ -1023,7 +1003,6 @@ floor_in_kitchen	W kuchni
 floor_eating	Podane
 new_category_row	Nowa kategoria — utworzona po zapisaniu pozycji
 your_category	Twoja kategoria
-suggested_category	Sugerowane — z naszych dań
 category_search_ph	Kategoria — wyszukaj swoją lub wpisz nową
 line_sent_state	Wysłano do kuchni
 cancel_item_short	Anuluj
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Cena ({tax} włącznie)
 cancel_needs_table	Otwórz to zamówienie na ekranie Jadalnia (stół jadalny), aby anulować je po przyjęciu go przez kuchnię — licznik KOT pozostaje na bilecie do czasu przyjęcia płatności
 taxable_value	Wartość podlegająca opodatkowaniu
 gst_inside_price_note	({tax} włącznie)
-template_need_download	Pobierz publiczną półkę zdjęć potraw (~1459 potraw), a potem zaimportuj brakujące nazwy do swojego menu.
-template_info	{c} kategorii i {d} dań ze zdjęciami, gotowe do dodania. Ceny zaczynają się od 0 INR — ustaw swoje później.
-template_importing	Importuję menu…
 template_import_progress	Importowanie… {d}/{t}
-template_done	Każde danie z naszego szablonu znajdzie się w Twoim menu.
-template_imported	Dodano {d} dań i {c} kategorii — ustaw ich ceny na tym ekranie
-client_template_imported	Dodano {d} dań i {c} kategorii z {title}
 resv_heading	Rezerwacje
 resv_name_ph	Imię gościa
 resv_phone_ph	Telefon (opcjonalnie)
@@ -1243,9 +1216,6 @@ money_lane_bill	Rachunek: {lane}
 sel_copy	Kopiuj
 sel_select_all	Zaznacz wszystko
 sel_copied	Skopiowano
-items_tmpl_khaynjo	Szablon pozycji Khaynjo
-items_tmpl_named	Szablon {name}
-app_tmpl_named	Szablon aplikacji {name}
 stamp_on	Znaczek: w aktach
 pay_qr_on	QR płatności: w pliku
 pay_qr_off	QR płatności: brak
@@ -1254,9 +1224,6 @@ printers_found_none	Nie znaleziono drukarek.
 nav_loading	Wczytywanie…
 kot_copy_from	Kopiuj z
 kot_copy_from_help	Kopiuje rozmiar, grubość i wyrównanie każdego wiersza z tego rodzaju do tego. Ten rodzaj zachowuje własny baner, prefiks pozycji i przekreślenie. Zapisz format KOT, aby to zachować.
-items_tmpl_heading	Szablony pozycji
-items_tmpl_help	Dania, kategorie i zdjęcia do Twojego menu. Ustawienia sklepu i personel pozostają bez zmian.
-public_tmpl_help	Menu startowe, które każdy może pobrać. Internet potrzebny raz.
 msg_storage_not_ready	Baza danych nie jest gotowa
 msg_storage_restart	Baza danych nie jest gotowa — uruchom aplikację ponownie
 msg_staff_name_needed	Wpisz imię lub nazwę użytkownika albo wybierz osobę z listy
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager odrzucił zadani
 msg_android_printmanager_refused_the_job	Android PrintManager odrzucił zadanie
 msg_android_has_no_system_printer	Android nie ma systemowych sterowników drukarek do bonów kuchennych — użyj adresu sieciowego (host:9100) w Ustawienia → Drukarki
 msg_android_print_service_is_only	Usługa drukowania Android działa tylko na Androidzie
-msg_app_template_is_not_offered	Szablon aplikacji nie jest teraz oferowany
 msg_area_order_saved	Kolejność sal zapisana
 msg_at_most_custom_bill_lines	Najwyżej {n} własnych wierszy rachunku
 msg_at_most_custom_kot_lines	Najwyżej {n} własnych wierszy KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Usuwanie kopii zapasowej w chmurze…
 msg_device_gone	Urządzenie zniknęło
 msg_diagnostics_level	Poziom diagnostyki: {level}
 msg_diagnostics_not_ready	Diagnostyka niegotowa
-msg_downloaded_shelf_is_empty	Pobrana półka jest pusta
 msg_encode_webp	Kodowanie WebP: {e}
 msg_enter_seconds_as_a_number	Wpisz sekundy jako liczbę (3–60)
 msg_factor_must_be_a_number	Współczynnik musi być liczbą > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Wymagane imię gościa
 msg_guests_can_t_be_negative	Liczba gości nie może być ujemna
 msg_guests_must_be_a_whole	Liczba gości musi być liczbą całkowitą
 msg_icon_selected_tap_save_brand	Ikona wybrana — dotknij «Zapisz markę»
-msg_importing_the_menu_template_on	Importowanie szablonu menu na urządzeniu sklepu…
 msg_items_must_be_a_number	Pozycje muszą być liczbą (1–100)
 msg_local_wipe_done_cloud_delete	Dane lokalne usunięte; usunięcie w chmurze wymaga zalogowanej sesji
 msg_login_saved_for	Zapisano logowanie dla: {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Kod QR płatności usunięty
 msg_photo_selected	Wybrano zdjęcie: {file}
 msg_pick_a_category_first	Najpierw wybierz kategorię
 msg_pick_a_party_first_parties	Najpierw wybierz kontrahenta (karta «Kontrahenci»)
-msg_pick_a_public_template	Wybierz publiczny szablon
 msg_pick_a_staff_member_to	Wybierz osobę z personelu do skopiowania — nie Właściciela
-msg_pick_a_template	Wybierz szablon
 msg_pick_who_to_edit_first	Najpierw wybierz, kogo edytujesz — potem «Usuń wybrane»
 msg_picker_cancelled	Wybór anulowany
 msg_preset	Ustawienie wstępne: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what}: nie przyjęto całego bonu
 msg_empty_file	Pusty plik
 msg_unknown_guest_list	Nieznana lista gości '{other}'
 msg_party_not_found	Nie znaleziono kontrahenta
-msg_unknown_menu_template	Nieznany szablon menu '{template_id}'
 msg_csv_must_be_utf_8	Plik CSV musi być tekstem UTF-8
 msg_unknown_bank_movement	Nieznana operacja bankowa
 msg_branch_not_found	Nie znaleziono oddziału
 msg_only_owner_or_admin_can	Tylko Właściciel lub Administrator może wyczyścić historię
 msg_that_item_is_no_longer	Tego przedmiotu nie ma już w sekcji Przedmioty
-msg_private_code_must_be_digits	Kod prywatny musi mieć {PRIVATE_CODE_LEN} cyfr
-msg_private_code_must_be_digits_2	Kod prywatny może zawierać tylko cyfry
-msg_unsupported_catalogue_index_schema_want	Nieobsługiwany schemat indeksu katalogu {n} (oczekiwano {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Nieobsługiwany schemat manifestu katalogu {n} (oczekiwano {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	W manifeście katalogu brakuje id
-msg_catalogue_manifest_missing_title	W manifeście katalogu brakuje tytułu
-msg_template_id_required	Wymagane id szablonu
-msg_unsafe_catalogue_path	Niebezpieczna ścieżka katalogu '{rel}'
-msg_download_state	stan pobierania: {e}
-msg_checksum_mismatch	Niezgodna suma kontrolna: {rel}
-msg_unsupported_items_index_schema_want	Nieobsługiwany schemat indeksu przedmiotów {n} (oczekiwano {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Pakiety z półki są wyłącznie publiczne
-msg_stub_template	szablon zastępczy: {e}
-msg_catalogue_manifest_missing_template	W manifeście katalogu brakuje szablonu
-msg_template_checksum_mismatch	Niezgodna suma kontrolna szablonu
-msg_no_template_json_in	Brak template.json w {path}
 msg_currency_scale_overflow	Przepełnienie skali waluty
 msg_amount_overflow	Przepełnienie kwoty
 msg_money_overflow	Przepełnienie kwoty pieniężnej
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Nieprawidłowa kwota
 msg_too_many_decimal_places	Za dużo miejsc po przecinku
 msg_invalid_percent	Nieprawidłowy procent
 msg_percent_must_be_between_0	Procent musi być między 0 a 100
-msg_this_template_is_for_not	Ten szablon jest dla {app}, nie dla Khaynjo
-msg_this_template_needs_a_newer	Ten szablon wymaga nowszej wersji Khaynjo — najpierw zaktualizuj aplikację
 msg_windows_did_not_allow_it	Windows na to nie pozwolił (odrzucono monit administratora)
 msg_the_firewall_rule_was_not	Reguła zapory nie została dodana — poproś osobę, która zarządza kontem administratora tego komputera
 msg_no_admin_prompt_on_this	Na tym komputerze nie ma monitu administratora (pkexec: {e}) — otwórz w jego zaporze TCP {DEFAULT_PORT} i UDP {DISCOVERY_PORT}
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Użyj liczb, np. od 1 do 20
 msg_add_at_most_200_tables	Dodaj naraz najwyżej 200 stolików
 msg_stock_move_missing_id	w stock.move brakuje id
 msg_stock_ran_out_while_charging	Towar skończył się podczas naliczania {product_id}
-msg_read	Odczyt {path}: {e}
-msg_write	Zapis {path}: {e}
-msg_only_the_owner_can_export	Tylko Właściciel może wyeksportować sklep jako szablon
-msg_is_not_empty	{path} nie jest pusty
-msg_scheme_names_an_item_that	Program {scheme} wskazuje przedmiot, którego nie ma już w menu
-msg_no_usable_template_json_in	Brak użytecznego template.json w {path}: {e}
-msg_tax_rate_must_be_between_2	Stawka podatku {name}: musi być między 0% a 100%
-msg_recipe_names_not_in_this	{dish}: przepis wskazuje {item} — brak w tym szablonie
-msg_scheme_no_item_named	Program {scheme}: brak przedmiotu o nazwie {name}
-msg_shop_logo	Logo sklepu: {e}
-msg_unknown_staff_role	Nieznana rola personelu '{role}'
-msg_unknown_kot_slip_in_shop	Nieznany kot_slip '{other}' w shop_defaults.json
 msg_write_thumb	Zapis miniatury: {e}
 msg_type_the_amount_first	Najpierw wpisz kwotę
 msg_only_one_way_can_be	Tylko jedna forma może pozostać pusta (przyjmuje resztę)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Dodaj przeliczenie jednostek
 msg_xtill_adjust_stock	Koryguj stan magazynu
 msg_xtill_allergens	Alergeny
 msg_xtill_amend_sales	Popraw sprzedaż
-msg_xtill_apply_app_template	Zastosuj szablon aplikacji
-msg_xtill_apply_shop_defaults	Zastosuj domyślne ustawienia lokalu
 msg_xtill_apply_start_template	Zastosuj szablon startowy
 msg_xtill_area_picker	Wybór obszaru
 msg_xtill_ask_for_the_bill	Poproś o rachunek
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Zwolnij stół
 msg_xtill_frequent_items_settings	Ustawienia częstych przedmiotów
 msg_xtill_hold_course	Wstrzymaj danie
 msg_xtill_import_a_branch_day	Importuj dzień oddziału
-msg_xtill_import_a_menu_template	Importuj szablon menu
 msg_xtill_import_aggregator_orders	Importuj zamówienia agregatora
 msg_xtill_import_from_csv	Importuj z CSV
-msg_xtill_import_the_menu_template	Importuj szablon menu
 msg_xtill_import_transfer	Importuj przesunięcie
 msg_xtill_issue_voucher	Wydaj kupon
 msg_xtill_log_expenses	Zapisz wydatki

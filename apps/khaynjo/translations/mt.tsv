@@ -26,7 +26,7 @@ settle_cash	Ħallas kontanti
 settle_card	Ħallas bil-kard
 items	Menu u oġġetti
 nav_items	Menu
-items_help	Miss oġġett biex teditjah. Oġġett ġdid iżvojta l-formola. Fittex il-platti tagħna jew ikteb isem u ritratt tiegħek, agħmel prezz (0 sew), imbagħad Żid. Bejgħ diġà rreġistrat iżomm l-isem li ġie ċċarġjat bih.
+items_help	Miss oġġett biex teditjah. Oġġett ġdid iżvojta l-formola. Bejgħ diġà rreġistrat iżomm l-isem li ġie ċċarġjat bih.
 add_item	Żid oġġett
 new_item	Oġġett ġdid
 adding_item	Qed jiżdied oġġett ġdid
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN tas-sid biex tneħħi server
 only_owner_remove_server	Is-Sid biss jista' jneħħi server
 owner_pin_remove_server	PIN tas-sid meħtieġ biex jitneħħa dan is-server
 device_setup_help	Dan l-apparat jista’ jkun il-ħanut (Server) jew kaxxa żejda (Client). Tiftaħ wieħed ma jħassarx l-ieħor. Client imqabbad jiftakar il-ħanut — l-ebda kodiċi ta’ tqabbil f’kull restart. Bla Server għad, «Irrestawra l-backup» jiftaħ il-kotba minn fajl li tagħżel (l-istess kontrolli bħal Irrestawra fis-Settings).
-app_template_heading	Mudelli tal-ħanut
-app_template_blurb	Agħżel menu tal-bidu. Aqbeż iħalli ħanut vojt.
-app_template_skip	Aqbeż għalissa
-app_template_status	Is-server lest — importa mudell, jew aqbeż
-app_template_importing	Qed tapplika {title}...
-app_template_downloading	Qed jitniżżel il-mudell…
-app_template_download_progress	Qed iniżżel… {p}% ({d} / {t})
-app_template_download_paused	Erġa' importa biex tkompli — il-fajls lesti jinżammu
-app_template_public_hdr	Mudelli
-app_template_public_hint	Iftaħ din it-taqsima biex tgħabbi l-lista (internet darba).
-app_template_code_not_found	Il-mudell ma nstabx
-app_template_need_internet	Hemm bżonn l-internet biex jitniżżlu l-mudelli
-app_template_import_selected	Importa l-magħżul
-app_template_import	Importa
-app_template_from_device	Importa minn dan l-apparat
-app_template_from_device_help	Agħżel folder li fih template.json (u, b'għażla, shop_defaults.json).
-settings_app_tmpl_note	L-importazzjoni għal darb'oħra tikklerja l-bejgħ, KOT u r-reġistru, imbagħad tapplika s-settings tal-ħanut tal-mudell. Mudelli b'menu biss: «Menu» → «Mudelli tal-oġġetti».
-app_template_wipe_warn	Dan jikklerja d-dejta tal-kummerċ fil-kontijiet (bejgħ, KOT, reġistri) u japplika s-settings tal-ħanut tal-mudell. Il-menu u s-setup jistgħu jinbidlu. Trid tkompli?
-app_template_wipe_continue	Kompli
-app_template_wipe_cancel	Ikkanċella
 currency	Munita
 backup	Backup
 use	Użu
@@ -465,15 +445,15 @@ copy_report	Ikkopja rapport
 counted_cash_ph	Flus magħduda fil-kexxun
 country_tax	Pajjiż u taxxa
 tax_chrome	Tikketti tat-taxxa fuq sall
-tax_chrome_help	Meta mitfi, il-mejda tal-ordnijiet taħbi l-linji tal-istima tal-GST/taxxa u l-postijiet tal-GST fil-prezz. Ir-rati tat-taxxa u s-settings tal-Pajjiż u t-taxxa jibqgħu — erġa' ixgħel it-tikketti meta trid. Xi mudelli tal-ħanut jibdew b'dan mitfi.
+tax_chrome_help	Meta mitfi, il-mejda tal-ordnijiet taħbi l-linji tal-istima tal-GST/taxxa u l-postijiet tal-GST fil-prezz. Ir-rati tat-taxxa u s-settings tal-Pajjiż u t-taxxa jibqgħu — erġa' ixgħel it-tikketti meta trid.
 tax_chrome_on	Uri
 tax_chrome_off	Aħbi
 tax_invoice_till	Fattura tat-taxxa fuq sall
-tax_invoice_help	Meta mitfi, il-kontijiet huma biss irċevuti tal-flus kontanti u l-buttuni Fattura tat-taxxa / Irċevuta tal-flus jinħbew fuq il-mejda tal-ordnijiet. Xi mudelli tal-ħanut jibdew b'dan mitfi — ixgħel Uri meta trid biex terġa' tagħżel Fattura tat-taxxa.
+tax_invoice_help	Meta mitfi, il-kontijiet huma biss irċevuti tal-flus kontanti u l-buttuni Fattura tat-taxxa / Irċevuta tal-flus jinħbew fuq il-mejda tal-ordnijiet.
 tax_invoice_on	Uri
 tax_invoice_off	Aħbi
 pay_methods	Metodi ta' ħlas
-pay_methods_help	Liema buttuni jidhru f'Ħu ħlas. Il-flus kontanti dejjem jibqgħu. Xi mudelli tal-ħanut jibdew bi Flus kontanti biss — erġa' ixgħel UPI / Karta / Kreditu / Aqsam hawn.
+pay_methods_help	Liema buttuni jidhru f'Ħu ħlas. Il-flus kontanti dejjem jibqgħu.
 create_backup	Oħloq backup
 credit_limit_heading	Limitu ta' kreditu (parti magħżula/imsemmija)
 delete_party	Ħassar il-parti magħżula
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Fil-kċina
 floor_eating	Moqdija
 new_category_row	Kategorija ġdida — maħluqa meta tissejvja l-oġġett
 your_category	Il-kategorija tiegħek
-suggested_category	Suġġerit - mill-platti tagħna
 category_search_ph	Kategorija — fittex tiegħek jew ittajpja waħda ġdida
 line_sent_state	Mibgħut fil-kċina
 cancel_item_short	Ikkanċella
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Prezz ({tax} inkluż)
 cancel_needs_table	Iftaħ dan l-ordni mill-Art (mejda) biex tikkkanċella wara li l-kċina jkollha — il-KOTs tal-bank jibqgħu fuq it-tikketta sakemm tieħu l-ħlas
 taxable_value	Valur tat-taxxa
 gst_inside_price_note	({tax} inklużiv)
-template_need_download	Niżżel l-ixkaffa pubblika tar-ritratti tal-platti (~1,459 platt), imbagħad importa l-ismijiet neqsin fil-menu tiegħek.
-template_info	{c} kategorie u {d} platti b’ritratti, lesti biex iżżid. Il-prezzijiet jibdew minn ₹0 — issettlejhom tiegħek wara.
-template_importing	Qari tal-menu…
 template_import_progress	Qari importazzjoni… {d}/{t}
-template_done	Kull platt mit-tema tagħna huwa fuq il-menu tiegħek.
-template_imported	Miżduda {d} platti u {c} kategoriji — issettja l-prezzijiet tagħhom fuq din l-iskrin
-client_template_imported	Żdiedu {d} platti u {c} kategoriji minn {title}
 resv_heading	Riżervazzjonijiet
 resv_name_ph	Isem tal-mistednin
 resv_phone_ph	Telefon (mhux obbligatorju)
@@ -1243,9 +1216,6 @@ money_lane_bill	Kont: {lane}
 sel_copy	Ikkopja
 sel_select_all	Agħżel kollox
 sel_copied	Ikkupjat
-items_tmpl_khaynjo	Mudell ta' oġġetti Khaynjo
-items_tmpl_named	Mudell {name}
-app_tmpl_named	Mudell tal-app {name}
 stamp_on	Stamp: fil-fajl
 pay_qr_on	QR tal-Pagament: fuq il-fajl
 pay_qr_off	QR tal-Ħlas: xejn
@@ -1254,9 +1224,6 @@ printers_found_none	Ma nstabu l-ebda printers.
 nav_loading	Qed jitgħabba…
 kot_copy_from	Ikkopja minn
 kot_copy_from_help	Jikkopja d-daqs, il-ħxuna u l-allinjament ta' kull linja minn dak it-tip għal dan. Dan it-tip iżomm il-banner, il-prefiss tal-oġġett u l-ingassar tiegħu. Issejvja l-format KOT biex iżżommu.
-items_tmpl_heading	Mudelli tal-oġġetti
-items_tmpl_help	Platti, kategoriji u ritratti għall-menu tiegħek. Is-settings tal-ħanut u l-persunal jibqgħu kif inhuma.
-public_tmpl_help	Menus tal-bidu li kulħadd jista' jniżżel. Jeħtieġ l-internet darba.
 msg_storage_not_ready	Il-bażi tad-dejta mhix lesta
 msg_storage_restart	Il-bażi tad-dejta mhix lesta — erġa' ibda l-app
 msg_staff_name_needed	Ikteb l-isem jew l-isem tal-utent ta' membru tal-persunal, jew agħżel mil-lista
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager irrifjuta x-xog�
 msg_android_printmanager_refused_the_job	Android PrintManager irrifjuta x-xogħol
 msg_android_has_no_system_printer	Android m'għandux drivers tas-sistema għall-istampaturi tat-tickets tal-kċina — uża indirizz tan-network (host:9100) f'Għażliet → Stampaturi
 msg_android_print_service_is_only	Is-servizz tal-istampar ta' Android jeżisti biss fuq Android
-msg_app_template_is_not_offered	It-template tal-app mhux offrut issa
 msg_area_order_saved	L-ordni taż-żoni ġiet salvata
 msg_at_most_custom_bill_lines	L-iktar {n} linji personalizzati fil-kont
 msg_at_most_custom_kot_lines	L-iktar {n} linji personalizzati fil-KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Qed jitħassar il-backup fil-cloud…
 msg_device_gone	L-apparat sparixxa
 msg_diagnostics_level	Livell tad-dijanjostika: {level}
 msg_diagnostics_not_ready	Id-dijanjostika mhix lesta
-msg_downloaded_shelf_is_empty	L-ixkaffa tad-downloads hija vojta
 msg_encode_webp	Ikkodifika WebP: {e}
 msg_enter_seconds_as_a_number	Daħħal is-sekondi bħala numru (3–60)
 msg_factor_must_be_a_number	Il-fattur irid ikun numru > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	L-isem tal-mistieden huwa meħtieġ
 msg_guests_can_t_be_negative	Il-mistednin ma jistgħux ikunu negattivi
 msg_guests_must_be_a_whole	Il-mistednin iridu jkunu numru sħiħ
 msg_icon_selected_tap_save_brand	Ikona magħżula — agħfas “Salva marka”
-msg_importing_the_menu_template_on	Qed jiġi importat it-template tal-menu fuq l-apparat tal-ħanut…
 msg_items_must_be_a_number	L-oġġetti jridu jkunu numru (1–100)
 msg_local_wipe_done_cloud_delete	It-tħassir lokali sar; it-tħassir fil-cloud jeħtieġ sessjoni b'dħul
 msg_login_saved_for	Id-dħul ġie salvat għal {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Il-QR tal-ħlas tħassar
 msg_photo_selected	Ritratt magħżul: {file}
 msg_pick_a_category_first	Agħżel kategorija l-ewwel
 msg_pick_a_party_first_parties	Agħżel parti l-ewwel (tab “Partijiet”)
-msg_pick_a_public_template	Agħżel template pubbliku
 msg_pick_a_staff_member_to	Agħżel membru tal-istaff biex tikkopja — mhux is-Sid
-msg_pick_a_template	Agħżel template
 msg_pick_who_to_edit_first	Agħżel lil min se teditja l-ewwel — imbagħad “Neħħi magħżula”
 msg_picker_cancelled	L-għażla ġiet ikkanċellata
 msg_preset	Issettjar predefinit: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ma aċċettax it-ticket kollu
 msg_empty_file	Fajl vojt
 msg_unknown_guest_list	Lista tal-mistednin mhux magħrufa '{other}'
 msg_party_not_found	Il-parti ma nstabitx
-msg_unknown_menu_template	Mudell tal-menu mhux magħruf '{template_id}'
 msg_csv_must_be_utf_8	Is-CSV irid ikun test UTF-8
 msg_unknown_bank_movement	Moviment bankarju mhux magħruf
 msg_branch_not_found	Il-fergħa ma nstabitx
 msg_only_owner_or_admin_can	Is-«Sid» jew l-«Amministratur» biss jistgħu jħassru l-istorja
 msg_that_item_is_no_longer	Dak l-oġġett m'għadux f'«Oġġetti»
-msg_private_code_must_be_digits	Il-kodiċi privat irid ikollu {PRIVATE_CODE_LEN} ċifri
-msg_private_code_must_be_digits_2	Il-kodiċi privat irid ikun ċifri biss
-msg_unsupported_catalogue_index_schema_want	Skema tal-indiċi tal-katalgu mhux appoġġata: {n} (mistenni {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Skema tal-manifest tal-katalgu mhux appoġġata: {n} (mistenni {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Il-manifest tal-katalgu m'għandux id
-msg_catalogue_manifest_missing_title	Il-manifest tal-katalgu m'għandux titlu
-msg_template_id_required	L-id tal-mudell huwa meħtieġ
-msg_unsafe_catalogue_path	Mogħdija tal-katalgu mhux sigura '{rel}'
-msg_download_state	stat tat-tniżżil: {e}
-msg_checksum_mismatch	Il-checksum ma jaqbilx: {rel}
-msg_unsupported_items_index_schema_want	Skema tal-indiċi tal-oġġetti mhux appoġġata: {n} (mistenni {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Il-pakketti tal-ixkaffa huma pubbliċi biss
-msg_stub_template	mudell proviżorju: {e}
-msg_catalogue_manifest_missing_template	Il-manifest tal-katalgu m'għandux mudell
-msg_template_checksum_mismatch	Il-checksum tal-mudell ma jaqbilx
-msg_no_template_json_in	M'hemmx template.json f'{path}
 msg_currency_scale_overflow	Il-iskala tal-munita qabżet il-limitu
 msg_amount_overflow	L-ammont kbir wisq (overflow)
 msg_money_overflow	Is-somma tal-flus kbira wisq (overflow)
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Ammont mhux validu
 msg_too_many_decimal_places	Wisq ċifri deċimali
 msg_invalid_percent	Perċentwal mhux validu
 msg_percent_must_be_between_0	Il-perċentwal irid ikun bejn 0 u 100
-msg_this_template_is_for_not	Dan il-mudell huwa għal {app}, mhux għal Khaynjo
-msg_this_template_needs_a_newer	Dan il-mudell jeħtieġ Khaynjo aktar ġdid — aġġorna l-app l-ewwel
 msg_windows_did_not_allow_it	Windows ma ħalliex (it-talba tal-amministratur ġiet miċħuda)
 msg_the_firewall_rule_was_not	Ir-regola tal-firewall ma ġietx miżjuda — staqsi lil min għandu l-kont tal-amministratur ta' dan il-PC
 msg_no_admin_prompt_on_this	M'hemmx talba tal-amministratur fuq dan il-kompjuter (pkexec: {e}) — iftaħ TCP {DEFAULT_PORT} u UDP {DISCOVERY_PORT} fil-firewall tiegħu
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Uża numri bħal 1 sa 20
 msg_add_at_most_200_tables	Żid l-aktar 200 mejda kull darba
 msg_stock_move_missing_id	stock.move m'għandux id
 msg_stock_ran_out_while_charging	L-istokk spiċċa waqt li kien qed jiġi ddebitat {product_id}
-msg_read	Qari ta' {path}: {e}
-msg_write	Kitba ta' {path}: {e}
-msg_only_the_owner_can_export	Is-«Sid» biss jista' jesporta l-ħanut bħala mudell
-msg_is_not_empty	{path} mhux vojt
-msg_scheme_names_an_item_that	L-iskema {scheme} issemmi oġġett li m'għadux fil-menu
-msg_no_usable_template_json_in	M'hemmx template.json li jista' jintuża f'{path}: {e}
-msg_tax_rate_must_be_between_2	Rata tat-taxxa {name}: trid tkun bejn 0% u 100%
-msg_recipe_names_not_in_this	{dish}: ir-riċetta ssemmi {item} — mhux f'dan il-mudell
-msg_scheme_no_item_named	Skema {scheme}: l-ebda oġġett bl-isem {name}
-msg_shop_logo	Logo tal-ħanut: {e}
-msg_unknown_staff_role	Rwol tal-persunal mhux magħruf '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip mhux magħruf '{other}' f'shop_defaults.json
 msg_write_thumb	Kitba tal-miniatura: {e}
 msg_type_the_amount_first	Ittajpja l-ammont l-ewwel
 msg_only_one_way_can_be	Mod wieħed biss jista' jitħalla vojt (jieħu l-bqija)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Żid konverżjoni tal-unitajiet
 msg_xtill_adjust_stock	Aġġusta l-istokk
 msg_xtill_allergens	Allerġeni
 msg_xtill_amend_sales	Emenda l-bejgħ
-msg_xtill_apply_app_template	Applika mudell tal-app
-msg_xtill_apply_shop_defaults	Applika s-settings awtomatiċi tal-ħanut
 msg_xtill_apply_start_template	Applika mudell tal-bidu
 msg_xtill_area_picker	Għażla taż-żona
 msg_xtill_ask_for_the_bill	Itlob il-kont
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Ħelles il-mejda
 msg_xtill_frequent_items_settings	Settings tal-oġġetti frekwenti
 msg_xtill_hold_course	Żomm il-kors
 msg_xtill_import_a_branch_day	Importa jum ta' fergħa
-msg_xtill_import_a_menu_template	Importa mudell tal-menu
 msg_xtill_import_aggregator_orders	Importa ordnijiet tal-aggregaturi
 msg_xtill_import_from_csv	Importa minn CSV
-msg_xtill_import_the_menu_template	Importa l-mudell tal-menu
 msg_xtill_import_transfer	Importa trasferiment
 msg_xtill_issue_voucher	Oħroġ vawċer
 msg_xtill_log_expenses	Irreġistra l-ispejjeż

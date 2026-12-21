@@ -434,7 +434,6 @@ impl Widget for CategoryPickList {
         let use_text = locale::t(&lang, "use");
         let new_text = locale::t(&lang, "new_category_row");
         let mine_text = locale::t(&lang, "your_category");
-        let shelf_text = locale::t(&lang, "suggested_category");
         let new_rev = self.drawn_rev != rev && open;
         while let Some(step) = self.view.draw_walk(cx, scope, walk).step() {
             if let Some(mut list) = step.as_portal_list().borrow_mut() {
@@ -487,13 +486,6 @@ impl Widget for CategoryPickList {
                                     }
                                 }
                             }
-                            CategoryPick::Shelf(f) => (
-                                f.label.clone(),
-                                shelf_text.clone(),
-                                f.label.clone(),
-                                None,
-                                f.photo.clone(),
-                            ),
                         };
                         tile.set_visible(cx, true);
                         apply_thumb_avatar_kind(
@@ -608,7 +600,6 @@ impl Widget for DishPickList {
             height: Size::Fixed(height),
             ..walk
         };
-        let shelf = menu_images::shelf();
         let dir = item_images_dir();
         let use_text = locale::t(&lang, "use");
         let edit_text = locale::t(&lang, "edit");
@@ -657,19 +648,6 @@ impl Widget for DishPickList {
                                     edit_text.clone(),
                                     p.first_alias(),
                                     image_key_path(p.image_key.as_deref(), &dir),
-                                ),
-                                None => {
-                                    tile.set_visible(cx, false);
-                                    continue;
-                                }
-                            },
-                            DishPick::Shelf(i) => match shelf.get(*i) {
-                                Some(d) => (
-                                    d.name.clone(),
-                                    d.folder.clone(),
-                                    use_text.clone(),
-                                    None,
-                                    d.path.clone(),
                                 ),
                                 None => {
                                     tile.set_visible(cx, false);

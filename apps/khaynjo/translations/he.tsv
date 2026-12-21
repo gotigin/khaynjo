@@ -26,7 +26,7 @@ settle_cash	סגור במזומן
 settle_card	סגור בכרטיס
 items	תפריט ופריטים
 nav_items	תפריט
-items_help	הקישו על פריט כדי לערוך אותו. פריט חדש מנקה את הטופס. חפשו את המנות שלנו או הקלידו שם ותמונה משלכם, קבעו מחיר (0 בסדר), ואז הוסף. מכירות שכבר נרשמו שומרות את השם שבו חויבו.
+items_help	הקישו על פריט כדי לערוך אותו. פריט חדש מנקה את הטופס. מכירות שכבר נרשמו שומרות את השם שבו חויבו.
 add_item	הוסף פריט
 new_item	פריט חדש
 adding_item	מוסיפים פריט חדש
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN הבעלים להסרת שרת
 only_owner_remove_server	רק הבעלים יכול להסיר שרת
 owner_pin_remove_server	נדרש PIN הבעלים כדי להסיר את השרת הזה
 device_setup_help	המכשיר הזה יכול להיות החנות (שרת) או קופה נוספת (לקוח). פתיחת אחד לא מוחקת את השני. לקוח מצומד זוכר את החנות — בלי קוד צימוד בכל הפעלה מחדש. בלי שרת עדיין, «שחזר גיבוי» פותח את הספרים מקובץ שתבחרו (אותן בדיקות כמו שחזור בהגדרות).
-app_template_heading	תבניות חנות
-app_template_blurb	בחרו תפריט התחלה. דילוג משאיר חנות ריקה.
-app_template_skip	דלג לעכשיו
-app_template_status	השרת מוכן — ייבאו תבנית או דלגו
-app_template_importing	מחילים את {title}…
-app_template_downloading	מוריד תבנית…
-app_template_download_progress	מוריד… {p}% ({d} / {t})
-app_template_download_paused	ייבאו שוב כדי להמשיך — קבצים שהושלמו נשמרים
-app_template_public_hdr	תבניות
-app_template_public_hint	פתחו את החלק הזה כדי לטעון את הרשימה (אינטרנט פעם אחת).
-app_template_code_not_found	התבנית לא נמצאה
-app_template_need_internet	נדרש אינטרנט להורדת תבניות
-app_template_import_selected	ייבוא הנבחר
-app_template_import	ייבוא
-app_template_from_device	ייבוא ממכשיר זה
-app_template_from_device_help	בחרו תיקייה שמכילה את template.json (ואפשר גם את shop_defaults.json).
-settings_app_tmpl_note	ייבוא חוזר מנקה מכירות, KOT וכרטסות, ואז מחיל את הגדרות החנות של החבילה. תבניות עם תפריט בלבד: «תפריט» → «תבניות פריטים».
-app_template_wipe_warn	פעולה זו מנקה את נתוני המסחר בספרים (מכירות, KOT, כרטסות) ומחילה את הגדרות החנות של התבנית. התפריט וההגדרות עשויים להשתנות. להמשיך?
-app_template_wipe_continue	המשך
-app_template_wipe_cancel	בטל
 currency	מטבע
 backup	גיבוי
 use	השתמש
@@ -465,15 +445,15 @@ copy_report	העתק דוח
 counted_cash_ph	מזומן שנספר במגירה
 country_tax	מדינה ומס
 tax_chrome	תוויות מס בקופה
-tax_chrome_help	כשכבוי, דלפק ההזמנות מסתיר את שורות הערכת GST/מס ואת מצייני GST בתוך המחיר. שיעורי המס והגדרות המדינה והמס נשארים — אפשר להפעיל מחדש את התוויות בכל עת. חלק מתבניות החנות מתחילות כשזה כבוי.
+tax_chrome_help	כשכבוי, דלפק ההזמנות מסתיר את שורות הערכת GST/מס ואת מצייני GST בתוך המחיר. שיעורי המס והגדרות המדינה והמס נשארים — אפשר להפעיל מחדש את התוויות בכל עת.
 tax_chrome_on	הצג
 tax_chrome_off	הסתר
 tax_invoice_till	חשבונית מס בקופה
-tax_invoice_help	כשכבוי, החשבונות הם קבלות מזומן בלבד, וכפתורי חשבונית מס / קבלת מזומן מוסתרים בדלפק ההזמנות. חלק מתבניות החנות מתחילות כשזה כבוי — הפעילו את הצג בכל עת כדי לבחור שוב חשבונית מס.
+tax_invoice_help	כשכבוי, החשבונות הם קבלות מזומן בלבד, וכפתורי חשבונית מס / קבלת מזומן מוסתרים בדלפק ההזמנות.
 tax_invoice_on	הצג
 tax_invoice_off	הסתר
 pay_methods	אמצעי תשלום
-pay_methods_help	אילו כפתורים מופיעים בקבלת תשלום. מזומן נשאר תמיד. חלק מתבניות החנות מתחילות עם מזומן בלבד — הפעילו כאן שוב UPI / כרטיס / אשראי / פיצול.
+pay_methods_help	אילו כפתורים מופיעים בקבלת תשלום. מזומן נשאר תמיד.
 create_backup	צור גיבוי
 credit_limit_heading	תקרת אשראי (הצד שנבחר / שנקרא בשם)
 delete_party	מחק את הצד שנבחר
@@ -1023,7 +1003,6 @@ floor_in_kitchen	במטבח
 floor_eating	הוגש
 new_category_row	קטגוריה חדשה — נוצרת כששומרים את הפריט
 your_category	הקטגוריה שלכם
-suggested_category	מוצע — מהמנות שלנו
 category_search_ph	קטגוריה — חפשו את שלכם או הקלידו חדשה
 line_sent_state	נשלח למטבח
 cancel_item_short	בטל
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	מחיר ({tax} כלול)
 cancel_needs_table	פתחו את ההזמנה הזו מהאולם (שולחן) כדי לבטל אחרי שהמטבח קיבל אותה — KOT של הדלפק נשארים על הפתק עד שגובים תשלום
 taxable_value	ערך חייב במס
 gst_inside_price_note	({tax} כלול)
-template_need_download	הורד את מדף התמונות הציבורי של המנות (~1,459 מנות), ואז ייבא לתפריט שלך את השמות החסרים.
-template_info	{c} קטגוריות ו־{d} מנות עם תמונות, מוכנות להוספה. המחירים מתחילים מ־₹0 — קבעו את שלכם אחר כך.
-template_importing	מייבא תפריט…
 template_import_progress	מייבא… {d}/{t}
-template_done	כל מנה מהתבנית שלנו נמצאת בתפריט שלכם.
-template_imported	נוספו {d} מנות ו־{c} קטגוריות — קבעו את המחירים שלהן במסך הזה
-client_template_imported	נוספו {d} מנות ו־{c} קטגוריות מ־{title}
 resv_heading	הזמנות מראש
 resv_name_ph	שם האורח
 resv_phone_ph	טלפון (לא חובה)
@@ -1243,9 +1216,6 @@ money_lane_bill	חשבון: {lane}
 sel_copy	העתק
 sel_select_all	בחר הכול
 sel_copied	הועתק
-items_tmpl_khaynjo	תבנית פריטים של Khaynjo
-items_tmpl_named	תבנית {name}
-app_tmpl_named	תבנית אפליקציה של {name}
 stamp_on	חותמת: בקובץ
 pay_qr_on	QR תשלום: בקובץ
 pay_qr_off	QR תשלום: אין
@@ -1254,9 +1224,6 @@ printers_found_none	לא נמצאו מדפסות.
 nav_loading	טוען…
 kot_copy_from	העתק מ
 kot_copy_from_help	מעתיק את הגודל, העובי והיישור של כל שורה מאותו סוג לסוג הזה. הסוג הזה שומר על הבאנר, קידומת הפריט והקו החוצה שלו. שמור את תבנית ה-KOT כדי לשמור.
-items_tmpl_heading	תבניות פריטים
-items_tmpl_help	מנות, קטגוריות ותמונות לתפריט שלך. הגדרות החנות והצוות נשארים כפי שהם.
-public_tmpl_help	תפריטי פתיחה שכל אחד יכול להוריד. נדרש אינטרנט פעם אחת.
 msg_storage_not_ready	מסד הנתונים לא מוכן
 msg_storage_restart	מסד הנתונים לא מוכן — הפעילו מחדש את היישום
 msg_staff_name_needed	הקלידו שם של איש צוות או שם משתמש, או בחרו מהרשימה
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager דחה את עב
 msg_android_printmanager_refused_the_job	Android PrintManager דחה את העבודה
 msg_android_has_no_system_printer	ב־Android אין מנהלי התקן מערכתיים למדפסות של פתקי מטבח — השתמשו בכתובת רשת (host:9100) בהגדרות → מדפסות
 msg_android_print_service_is_only	שירות ההדפסה של Android קיים רק ב־Android
-msg_app_template_is_not_offered	תבנית האפליקציה לא מוצעת כרגע
 msg_area_order_saved	סדר האזורים נשמר
 msg_at_most_custom_bill_lines	לכל היותר {n} שורות חשבון מותאמות
 msg_at_most_custom_kot_lines	לכל היותר {n} שורות KOT מותאמות
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	מוחקים את הגיבוי בענן…
 msg_device_gone	המכשיר כבר לא זמין
 msg_diagnostics_level	רמת אבחון: {level}
 msg_diagnostics_not_ready	האבחון לא מוכן
-msg_downloaded_shelf_is_empty	מדף ההורדות ריק
 msg_encode_webp	קידוד WebP: {e}
 msg_enter_seconds_as_a_number	הזינו שניות כמספר (3–60)
 msg_factor_must_be_a_number	המקדם חייב להיות מספר > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	נדרש שם אורח
 msg_guests_can_t_be_negative	מספר האורחים לא יכול להיות שלילי
 msg_guests_must_be_a_whole	מספר האורחים חייב להיות מספר שלם
 msg_icon_selected_tap_save_brand	הסמל נבחר — הקישו «שמור מותג»
-msg_importing_the_menu_template_on	מייבאים את תבנית התפריט למכשיר החנות…
 msg_items_must_be_a_number	מספר הפריטים חייב להיות מספר (1–100)
 msg_local_wipe_done_cloud_delete	המחיקה המקומית הושלמה; מחיקה בענן דורשת חיבור לחשבון
 msg_login_saved_for	פרטי הכניסה נשמרו עבור {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	QR התשלום נוקה
 msg_photo_selected	נבחר תצלום: {file}
 msg_pick_a_category_first	בחרו קודם קטגוריה
 msg_pick_a_party_first_parties	בחרו קודם צד (לשונית «צדדים»)
-msg_pick_a_public_template	בחרו תבנית ציבורית
 msg_pick_a_staff_member_to	בחרו איש צוות להעתקה — לא את הבעלים
-msg_pick_a_template	בחרו תבנית
 msg_pick_who_to_edit_first	בחרו קודם את מי לערוך — ואז «הסר את הנבחר»
 msg_picker_cancelled	הבחירה בוטלה
 msg_preset	הגדרה מוכנה: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} לא קיבל את הפתק כולו
 msg_empty_file	קובץ ריק
 msg_unknown_guest_list	רשימת אורחים לא מוכרת '{other}'
 msg_party_not_found	הצד לא נמצא
-msg_unknown_menu_template	תבנית תפריט לא מוכרת '{template_id}'
 msg_csv_must_be_utf_8	קובץ CSV חייב להיות טקסט UTF-8
 msg_unknown_bank_movement	תנועת בנק לא מוכרת
 msg_branch_not_found	הסניף לא נמצא
 msg_only_owner_or_admin_can	רק הבעלים או מנהל יכולים לנקות את ההיסטוריה
 msg_that_item_is_no_longer	הפריט הזה כבר לא נמצא ב«פריטים»
-msg_private_code_must_be_digits	הקוד הפרטי חייב להיות בן {PRIVATE_CODE_LEN} ספרות
-msg_private_code_must_be_digits_2	הקוד הפרטי חייב להכיל ספרות בלבד
-msg_unsupported_catalogue_index_schema_want	סכמת אינדקס קטלוג {n} לא נתמכת (נדרשת {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	סכמת מניפסט קטלוג {n} לא נתמכת (נדרשת {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	חסר id במניפסט הקטלוג
-msg_catalogue_manifest_missing_title	חסרה כותרת במניפסט הקטלוג
-msg_template_id_required	נדרש id של תבנית
-msg_unsafe_catalogue_path	נתיב קטלוג לא בטוח '{rel}'
-msg_download_state	מצב ההורדה: {e}
-msg_checksum_mismatch	אי־התאמה בסיכום הביקורת: {rel}
-msg_unsupported_items_index_schema_want	סכמת אינדקס פריטים {n} לא נתמכת (נדרשת {SCHEMA_V1})
-msg_shelf_packs_are_public_only	חבילות במדף הן ציבוריות בלבד
-msg_stub_template	תבנית חלקית: {e}
-msg_catalogue_manifest_missing_template	חסרה תבנית במניפסט הקטלוג
-msg_template_checksum_mismatch	אי־התאמה בסיכום הביקורת של התבנית
-msg_no_template_json_in	אין template.json ב־{path}
 msg_currency_scale_overflow	גלישה בקנה המידה של המטבע
 msg_amount_overflow	גלישה בסכום
 msg_money_overflow	גלישה בסכום הכסף
@@ -1717,8 +1662,6 @@ msg_invalid_amount	סכום לא תקין
 msg_too_many_decimal_places	יותר מדי ספרות אחרי הנקודה
 msg_invalid_percent	אחוז לא תקין
 msg_percent_must_be_between_0	האחוז חייב להיות בין 0 ל־100
-msg_this_template_is_for_not	התבנית הזו מיועדת ל־{app}, לא ל־Khaynjo
-msg_this_template_needs_a_newer	התבנית הזו דורשת Khaynjo חדש יותר — עדכנו קודם את היישום
 msg_windows_did_not_allow_it	Windows לא אישר את זה (בקשת ההרשאות של המנהל נדחתה)
 msg_the_firewall_rule_was_not	כלל חומת האש לא נוסף — פנו למי שמנהל את חשבון המנהל של המחשב הזה
 msg_no_admin_prompt_on_this	אין בקשת הרשאות מנהל במחשב הזה (pkexec: {e}) — פתחו את TCP {DEFAULT_PORT} ואת UDP {DISCOVERY_PORT} בחומת האש שלו
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	השתמשו במספרים כמו 1 עד 20
 msg_add_at_most_200_tables	הוסיפו לכל היותר 200 שולחנות בכל פעם
 msg_stock_move_missing_id	חסר id ב־stock.move
 msg_stock_ran_out_while_charging	המלאי נגמר בזמן החיוב של {product_id}
-msg_read	קריאת {path}: {e}
-msg_write	כתיבת {path}: {e}
-msg_only_the_owner_can_export	רק הבעלים יכולים לייצא את החנות כתבנית
-msg_is_not_empty	{path} אינו ריק
-msg_scheme_names_an_item_that	המבצע {scheme} מציין פריט שכבר לא בתפריט
-msg_no_usable_template_json_in	אין template.json שמיש ב־{path}: {e}
-msg_tax_rate_must_be_between_2	שיעור המס {name}: חייב להיות בין 0% ל־100%
-msg_recipe_names_not_in_this	{dish}: המתכון מציין את {item} — שאינו בתבנית הזו
-msg_scheme_no_item_named	המבצע {scheme}: אין פריט בשם {name}
-msg_shop_logo	לוגו החנות: {e}
-msg_unknown_staff_role	תפקיד צוות לא מוכר '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip לא מוכר '{other}' ב־shop_defaults.json
 msg_write_thumb	כתיבת התמונה הממוזערת: {e}
 msg_type_the_amount_first	הקלידו קודם את הסכום
 msg_only_one_way_can_be	רק אמצעי אחד יכול להישאר ריק (הוא מקבל את היתרה)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	הוספת המרת יחידות
 msg_xtill_adjust_stock	התאמת מלאי
 msg_xtill_allergens	אלרגנים
 msg_xtill_amend_sales	תיקון מכירות
-msg_xtill_apply_app_template	החלת תבנית אפליקציה
-msg_xtill_apply_shop_defaults	החלת ברירות המחדל של החנות
 msg_xtill_apply_start_template	החלת תבנית התחלה
 msg_xtill_area_picker	בחירת אזור
 msg_xtill_ask_for_the_bill	בקשת חשבון
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	שחרור השולחן
 msg_xtill_frequent_items_settings	הגדרות פריטים נפוצים
 msg_xtill_hold_course	השהיית מנה
 msg_xtill_import_a_branch_day	ייבוא יום של סניף
-msg_xtill_import_a_menu_template	ייבוא תבנית תפריט
 msg_xtill_import_aggregator_orders	ייבוא הזמנות מאגרגטור
 msg_xtill_import_from_csv	ייבוא מ-CSV
-msg_xtill_import_the_menu_template	ייבוא תבנית התפריט
 msg_xtill_import_transfer	ייבוא העברה
 msg_xtill_issue_voucher	הנפקת שובר
 msg_xtill_log_expenses	רישום הוצאות

@@ -26,7 +26,7 @@ settle_cash	Skik kas
 settle_card	Skik kaart
 items	Menu en items
 nav_items	Menu
-items_help	Tik 'n item om dit te redigeer. Nuwe item skoon die vorm. Soek ons geregte of tik jou eie naam en foto, stel 'n prys (0 is goed), dan Voeg by. Verkope reeds opgeneem hou die naam wat hulle gelaa word met.
+items_help	Tik 'n item om dit te redigeer. Nuwe item skoon die vorm. Verkope reeds opgeneem hou die naam wat hulle gelaa word met.
 add_item	Voeg item by
 new_item	Nuwe item
 adding_item	Voeg 'n nuwe item by
@@ -342,26 +342,6 @@ server_remove_pin_ph	Eienaar se PIN om 'n bediener te verwyder
 only_owner_remove_server	Slegs die Eienaar kan 'n bediener verwyder
 owner_pin_remove_server	Eienaar se PIN vereis om hierdie bediener te verwyder
 device_setup_help	Hierdie toestel kan die winkel (Bediener) of ’n ekstra toonbank (Kliënt) wees. Een oopmaak vee nie die ander uit nie. ’n Gepaarde Kliënt onthou die winkel — geen paringskode by elke herbegin nie. Sonder Bediener nog open «Herstel rugsteun» die boeke uit ’n lêer wat jy kies (dieselfde kontroles as Herstel in Instellings).
-app_template_heading	Winkelsjablone
-app_template_blurb	Kies 'n beginspyskaart. Origaan laat 'n leë winkel.
-app_template_skip	Oorslaan vir nou
-app_template_status	Bediener gereed — voer 'n sjabloon in, of slaan oor
-app_template_importing	Pas {title}… aan
-app_template_downloading	Laai sjabloon af…
-app_template_download_progress	Laai af… {p}% ({d} / {t})
-app_template_download_paused	Voer weer in om voort te gaan — klaar lêers word gehou
-app_template_public_hdr	Sjablone
-app_template_public_hint	Maak hierdie deel oop om die lys te laai (een keer internet nodig).
-app_template_code_not_found	Sjabloon nie gevind nie
-app_template_need_internet	Internet nodig om sjablone af te laai
-app_template_import_selected	Voer gekose in
-app_template_import	Voer in
-app_template_from_device	Voer in vanaf hierdie toestel
-app_template_from_device_help	Kies 'n vouer wat template.json bevat (en opsioneel shop_defaults.json).
-settings_app_tmpl_note	Herinvoer vee verkope, KOT's en grootboeke uit en pas dan die pakket se winkelinstellings toe. Sjablone met net 'n spyskaart: «Menu» → «Itemsjablone».
-app_template_wipe_warn	Dit vee die handelsdata in die boeke uit (verkope, KOT's, grootboeke) en pas die sjabloon se winkelinstellings toe. Die spyskaart en opstelling kan verander. Gaan voort?
-app_template_wipe_continue	Gaan voort
-app_template_wipe_cancel	Kanselleer
 currency	Valuta
 backup	Back-up
 use	Gebruik
@@ -465,15 +445,15 @@ copy_report	Kopieer verslag
 counted_cash_ph	Getelde geld in laai
 country_tax	Land en belasting
 tax_chrome	Belastingetikette op kas
-tax_chrome_help	Wanneer af, versteek die bestellingslessenaar BTW/belasting-skattingsreëls en BTW-in-prys-plekhouers. Belastingkoerse en Land- en belastinginstellings bly — skakel etikette enige tyd weer aan. Sommige winkelsjablone begin met dit af.
+tax_chrome_help	Wanneer af, versteek die bestellingslessenaar BTW/belasting-skattingsreëls en BTW-in-prys-plekhouers. Belastingkoerse en Land- en belastinginstellings bly — skakel etikette enige tyd weer aan.
 tax_chrome_on	Wys
 tax_chrome_off	Verberg
 tax_invoice_till	Belastingfaktuur op kas
-tax_invoice_help	Wanneer af, is rekeninge net kontantmemo's en word die Belastingfaktuur / Kontantmemo-knoppies op die bestellingslessenaar versteek. Sommige winkelsjablone begin met dit af — skakel Wys enige tyd weer aan om Belastingfaktuur weer te kies.
+tax_invoice_help	Wanneer af, is rekeninge net kontantmemo's en word die Belastingfaktuur / Kontantmemo-knoppies op die bestellingslessenaar versteek.
 tax_invoice_on	Wys
 tax_invoice_off	Verberg
 pay_methods	Betalingsmetodes
-pay_methods_help	Watter knoppies op Neem betaling verskyn. Kontant bly altyd. Sommige winkelsjablone begin met net Kontant — skakel UPI / Kaart / Krediet / Verdeel hier weer aan.
+pay_methods_help	Watter knoppies op Neem betaling verskyn. Kontant bly altyd.
 create_backup	Skep agterkopie
 credit_limit_heading	Kredietlimiet (geselekteerde / vernoemde party)
 delete_party	Verwyder gekose party
@@ -1023,7 +1003,6 @@ floor_in_kitchen	In die kombuis
 floor_eating	Bedien
 new_category_row	Nuwe kategorie — geskep wanneer jy die item stoor
 your_category	Jou kategorie
-suggested_category	Voorgestel — van ons geregte
 category_search_ph	Kategorie — soek joune of tik een nuut
 line_sent_state	Gestuur na kombuis
 cancel_item_short	Kanselleer
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Prijs ({tax} insluitend)
 cancel_needs_table	Open hierdie bestelling vanaf Vloer (een tafel) om te kanselleer nadat die kombuis dit ontvang het — KOTs by die toonbank bly op die bon tot jy betaling neem
 taxable_value	Belastingbare waarde
 gst_inside_price_note	({tax} insluitend)
-template_need_download	Laai die openbare fotorak van geregte af (~1 459 geregte), en voer dan die name wat ontbreek in jou menu in.
-template_info	{c} kategorieë en {d} geregte met foto's, gereed om by te voeg. Priese begin by ₹0 – stel joune daarna.
-template_importing	Menu word geïmporteer…
 template_import_progress	Word geïmporteer… {d}/{t}
-template_done	Elke gereg van ons sjabloon is op jou menu.
-template_imported	Toegevoeg {d} geregte en {c} kategorieë – stel hul pryse op hierdie skerm
-client_template_imported	Toegevoeg {d} geregte en {c} kategorieë van {title}
 resv_heading	Reservasies
 resv_name_ph	Gastename
 resv_phone_ph	Telefoon (opsioneel)
@@ -1243,9 +1216,6 @@ money_lane_bill	Faktuur: {lane}
 sel_copy	Kopieer
 sel_select_all	Kies alles
 sel_copied	Gekopieer
-items_tmpl_khaynjo	Khaynjo-itemsjabloon
-items_tmpl_named	{name}-sjabloon
-app_tmpl_named	{name}-toepassingsjabloon
 stamp_on	Stempel: op lêer
 pay_qr_on	Betalings-QR: op lêer
 pay_qr_off	Betalings-QR: geen
@@ -1254,9 +1224,6 @@ printers_found_none	Geen drukkers gevind nie.
 nav_loading	Laai tans…
 kot_copy_from	Kopieer van
 kot_copy_from_help	Kopieer die grootte, gewig en belyning van elke reël van daardie soort na hierdie een. Hierdie soort behou sy eie banier, itemvoorvoegsel en deurhaal. Stoor KOT-formaat om dit te hou.
-items_tmpl_heading	Itemsjablone
-items_tmpl_help	Geregte, kategorieë en foto's vir jou spyskaart. Winkelinstellings en personeel bly soos hulle is.
-public_tmpl_help	Beginspyskaarte wat enigiemand kan aflaai. Benodig een keer internet.
 msg_storage_not_ready	Berging is nie gereed nie
 msg_storage_restart	Berging is nie gereed nie — herbegin die app
 msg_staff_name_needed	Tik 'n personeelnaam of gebruikersnaam, of kies uit die lys
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager het die beeldtaa
 msg_android_printmanager_refused_the_job	Android PrintManager het die taak geweier
 msg_android_has_no_system_printer	Android het geen stelseldrukkerdrywers vir kombuiskaartjies nie — gebruik 'n netwerkadres (host:9100) in Instellings → Drukkers
 msg_android_print_service_is_only	Android se drukdiens is net op Android
-msg_app_template_is_not_offered	App-sjabloon word nie nou aangebied nie
 msg_area_order_saved	Volgorde van gebiede gestoor
 msg_at_most_custom_bill_lines	Hoogstens {n} eie rekeningreëls
 msg_at_most_custom_kot_lines	Hoogstens {n} eie KOT-reëls
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Vee wolk-back-up uit…
 msg_device_gone	Toestel weg
 msg_diagnostics_level	Diagnostiekvlak: {level}
 msg_diagnostics_not_ready	Diagnostiek nie gereed nie
-msg_downloaded_shelf_is_empty	Afgelaaide rak is leeg
 msg_encode_webp	Enkodeer WebP: {e}
 msg_enter_seconds_as_a_number	Tik sekondes as 'n getal (3–60)
 msg_factor_must_be_a_number	Faktor moet 'n getal > 0 wees
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Gas se naam word benodig
 msg_guests_can_t_be_negative	Gaste kan nie negatief wees nie
 msg_guests_must_be_a_whole	Gaste moet 'n heelgetal wees
 msg_icon_selected_tap_save_brand	Ikoon gekies — tik “Stoor merk”
-msg_importing_the_menu_template_on	Voer die spyskaartsjabloon op die winkeltoestel in…
 msg_items_must_be_a_number	Items moet 'n getal wees (1–100)
 msg_local_wipe_done_cloud_delete	Plaaslike uitvee klaar; wolk-uitvee benodig 'n aangemelde sessie
 msg_login_saved_for	Aanmelding gestoor vir {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Betaal-QR verwyder
 msg_photo_selected	Foto gekies: {file}
 msg_pick_a_category_first	Kies eers 'n kategorie
 msg_pick_a_party_first_parties	Kies eers 'n party (oortjie “Partye”)
-msg_pick_a_public_template	Kies 'n openbare sjabloon
 msg_pick_a_staff_member_to	Kies 'n personeellid om te kopieer — nie die Eienaar nie
-msg_pick_a_template	Kies 'n sjabloon
 msg_pick_who_to_edit_first	Kies eers wie om te redigeer — dan “Verwyder geselekteerde”
 msg_picker_cancelled	Keuse gekanselleer
 msg_preset	Voorinstelling: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} het nie die hele kaartjie aanvaar nie
 msg_empty_file	Leë lêer
 msg_unknown_guest_list	Onbekende gastelys “{other}”
 msg_party_not_found	Party nie gevind nie
-msg_unknown_menu_template	Onbekende spyskaartsjabloon “{template_id}”
 msg_csv_must_be_utf_8	CSV moet UTF-8-teks wees
 msg_unknown_bank_movement	Onbekende bankbeweging
 msg_branch_not_found	Tak nie gevind nie
 msg_only_owner_or_admin_can	Slegs Eienaar of Bestuurder kan die geskiedenis uitvee
 msg_that_item_is_no_longer	Daardie item is nie meer in Items nie
-msg_private_code_must_be_digits	Privaat kode moet {PRIVATE_CODE_LEN} syfers wees
-msg_private_code_must_be_digits_2	Privaat kode mag slegs syfers bevat
-msg_unsupported_catalogue_index_schema_want	Katalogusindeks-skema {n} word nie ondersteun nie (verwag {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Katalogusmanifes-skema {n} word nie ondersteun nie (verwag {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Katalogusmanifes het geen id nie
-msg_catalogue_manifest_missing_title	Katalogusmanifes het geen titel nie
-msg_template_id_required	Sjabloon-id word benodig
-msg_unsafe_catalogue_path	Onveilige katalogus-pad “{rel}”
-msg_download_state	aflaaistatus: {e}
-msg_checksum_mismatch	Kontrolesom stem nie ooreen nie: {rel}
-msg_unsupported_items_index_schema_want	Itemindeks-skema {n} word nie ondersteun nie (verwag {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Rakpakke is slegs publiek
-msg_stub_template	stompsjabloon: {e}
-msg_catalogue_manifest_missing_template	Katalogusmanifes het geen sjabloon nie
-msg_template_checksum_mismatch	Sjabloon se kontrolesom stem nie ooreen nie
-msg_no_template_json_in	Geen template.json in {path} nie
 msg_currency_scale_overflow	Geldeenheid-skaal loop oor
 msg_amount_overflow	Bedrag loop oor
 msg_money_overflow	Geldbedrag loop oor
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Ongeldige bedrag
 msg_too_many_decimal_places	Te veel desimale plekke
 msg_invalid_percent	Ongeldige persentasie
 msg_percent_must_be_between_0	Persentasie moet tussen 0 en 100 wees
-msg_this_template_is_for_not	Hierdie sjabloon is vir {app}, nie vir Khaynjo nie
-msg_this_template_needs_a_newer	Hierdie sjabloon het 'n nuwer Khaynjo nodig — werk eers die app by
 msg_windows_did_not_allow_it	Windows het dit nie toegelaat nie (die administrateur-vraag is afgewys)
 msg_the_firewall_rule_was_not	Die brandmuurreël is nie bygevoeg nie — vra wie ook al hierdie rekenaar se administrateurrekening bestuur
 msg_no_admin_prompt_on_this	Geen administrateur-vraag op hierdie rekenaar nie (pkexec: {e}) — maak TCP {DEFAULT_PORT} en UDP {DISCOVERY_PORT} in sy brandmuur oop
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Gebruik getalle soos 1 tot 20
 msg_add_at_most_200_tables	Voeg hoogstens 200 tafels op 'n slag by
 msg_stock_move_missing_id	stock.move het geen id nie
 msg_stock_ran_out_while_charging	Voorraad het opgeraak terwyl {product_id} gehef is
-msg_read	Lees {path}: {e}
-msg_write	Skryf {path}: {e}
-msg_only_the_owner_can_export	Slegs die Eienaar kan die winkel as 'n sjabloon uitvoer
-msg_is_not_empty	{path} is nie leeg nie
-msg_scheme_names_an_item_that	Skema {scheme} noem 'n item wat nie meer op die spyskaart is nie
-msg_no_usable_template_json_in	Geen bruikbare template.json in {path} nie: {e}
-msg_tax_rate_must_be_between_2	Belastingkoers {name}: moet tussen 0% en 100% wees
-msg_recipe_names_not_in_this	{dish}: resep noem {item} — nie in hierdie sjabloon nie
-msg_scheme_no_item_named	Skema {scheme}: geen item genaamd {name} nie
-msg_shop_logo	Winkellogo: {e}
-msg_unknown_staff_role	Onbekende personeelrol “{role}”
-msg_unknown_kot_slip_in_shop	Onbekende kot_slip “{other}” in shop_defaults.json
 msg_write_thumb	Skryf duimnael: {e}
 msg_type_the_amount_first	Tik eers die bedrag
 msg_only_one_way_can_be	Slegs een betaalwyse kan leeg gelaat word (dit neem die res)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Eenheidsomskakeling byvoeg
 msg_xtill_adjust_stock	Voorraad aanpas
 msg_xtill_allergens	Allergene
 msg_xtill_amend_sales	Verkope wysig
-msg_xtill_apply_app_template	Toepassjabloon toepas
-msg_xtill_apply_shop_defaults	Winkelverstekke toepas
 msg_xtill_apply_start_template	Beginsjabloon toepas
 msg_xtill_area_picker	Areakieser
 msg_xtill_ask_for_the_bill	Die rekening vra
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Die tafel vrymaak
 msg_xtill_frequent_items_settings	Gereelde items-instellings
 msg_xtill_hold_course	Kursus terughou
 msg_xtill_import_a_branch_day	'n Filiaaldag importeer
-msg_xtill_import_a_menu_template	'n Spyskaartsjabloon importeer
 msg_xtill_import_aggregator_orders	Aggregeerderbestellings importeer
 msg_xtill_import_from_csv	Uit CSV importeer
-msg_xtill_import_the_menu_template	Die spyskaartsjabloon importeer
 msg_xtill_import_transfer	Oordrag importeer
 msg_xtill_issue_voucher	Bon verleen
 msg_xtill_log_expenses	Uitgawes aanteken

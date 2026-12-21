@@ -26,7 +26,7 @@ settle_cash	Vyrovnat hotovost
 settle_card	Vyrovnat kartu
 items	Menu a položky
 nav_items	Menu
-items_help	Klepnutím na položku ji upravíte. Nová položka vymaže formulář. Vyhledejte naše jídla nebo zadejte své vlastní jméno a fotografii, nastavte cenu (0 je v pořádku) a poté Přidat. Již zaznamenané tržby si ponechají jméno, které jim bylo účtováno.
+items_help	Klepnutím na položku ji upravíte. Nová položka vymaže formulář. Již zaznamenané tržby si ponechají jméno, které jim bylo účtováno.
 add_item	Přidat položku
 new_item	Nová položka
 adding_item	Přidávání nové položky
@@ -342,26 +342,6 @@ server_remove_pin_ph	Vlastník PIN pro odebrání serveru
 only_owner_remove_server	Odebrat server může pouze vlastník
 owner_pin_remove_server	K odstranění tohoto serveru je vyžadován vlastník PIN
 device_setup_help	Toto zařízení může být obchod (Server) nebo další pokladna (Klient). Otevření jednoho nevymaže druhé. Spárovaný Klient si obchod pamatuje — při každém restartu není potřeba párovací kód. Bez Serveru zatím «Obnovit zálohu» otevře knihy z vybraného souboru (stejné kontroly jako Obnovit v Nastavení).
-app_template_heading	Šablony obchodu
-app_template_blurb	Vyberte úvodní menu. Přeskočení nechá prázdný obchod.
-app_template_skip	Zatím přeskočte
-app_template_status	Server připraven — importujte šablonu, nebo přeskočte
-app_template_importing	Použití {title}…
-app_template_downloading	Stahování šablony…
-app_template_download_progress	Stahování… {p}% ({d} / {t})
-app_template_download_paused	Pro pokračování importujte znovu — hotové soubory zůstanou
-app_template_public_hdr	Šablony
-app_template_public_hint	Otevřete tuto část a načtěte seznam (internet jednou).
-app_template_code_not_found	Šablona nenalezena
-app_template_need_internet	Ke stažení šablon je potřeba internet
-app_template_import_selected	Importovat vybrané
-app_template_import	Importovat
-app_template_from_device	Importovat z tohoto zařízení
-app_template_from_device_help	Vyberte složku, která obsahuje template.json (a případně shop_defaults.json).
-settings_app_tmpl_note	Opakovaný import vymaže prodeje, KOT a účty a pak použije nastavení obchodu z balíčku. Šablony jen s menu: «Menu» → «Šablony položek».
-app_template_wipe_warn	Tím se vymažou obchodní data v knihách (prodeje, KOT, účty) a použije se nastavení obchodu ze šablony. Menu a nastavení se mohou změnit. Pokračovat?
-app_template_wipe_continue	Pokračovat
-app_template_wipe_cancel	Zrušit
 currency	Měna
 backup	Zálohování
 use	Použijte
@@ -465,15 +445,15 @@ copy_report	Zkopírujte zprávu
 counted_cash_ph	Spočítaná hotovost v zásuvce
 country_tax	Země a daně
 tax_chrome	Daňové štítky na pokladně
-tax_chrome_help	Když je vypnuto, objednávkový pult skryje řádky odhadu GST/daně a zástupné texty GST v ceně. Daňové sazby a nastavení země a daně zůstávají — popisky můžete kdykoli znovu zapnout. Některé šablony obchodu začínají s tímto vypnutým.
+tax_chrome_help	Když je vypnuto, objednávkový pult skryje řádky odhadu GST/daně a zástupné texty GST v ceně. Daňové sazby a nastavení země a daně zůstávají — popisky můžete kdykoli znovu zapnout.
 tax_chrome_on	Zobrazit
 tax_chrome_off	Skrýt
 tax_invoice_till	Daňový doklad na do
-tax_invoice_help	Když je vypnuto, účty jsou jen hotovostní doklady a tlačítka Daňový doklad / Hotovostní doklad jsou na objednávkovém pultu skrytá. Některé šablony obchodu začínají s tímto vypnutým — kdykoli zapněte Zobrazit a znovu zvolte Daňový doklad.
+tax_invoice_help	Když je vypnuto, účty jsou jen hotovostní doklady a tlačítka Daňový doklad / Hotovostní doklad jsou na objednávkovém pultu skrytá.
 tax_invoice_on	Zobrazit
 tax_invoice_off	Skrýt
 pay_methods	Platební metody
-pay_methods_help	Která tlačítka se zobrazí v Přijmout platbu. Hotovost zůstává vždy. Některé šablony obchodu začínají jen s Hotovostí — zde znovu zapněte UPI / Karta / Úvěr / Rozdělit.
+pay_methods_help	Která tlačítka se zobrazí v Přijmout platbu. Hotovost zůstává vždy.
 create_backup	Vytvořte zálohu
 credit_limit_heading	Kreditní limit (vybraný zákazník nebo dodavatel)
 delete_party	Smazat vybraného zákazníka nebo dodavatele
@@ -1023,7 +1003,6 @@ floor_in_kitchen	V kuchyni
 floor_eating	Servírováno
 new_category_row	Nová kategorie – vytvořena při uložení položky
 your_category	Vaše kategorie
-suggested_category	Doporučeno — z našich jídel
 category_search_ph	Kategorie — vyhledejte svou nebo zadejte novou
 line_sent_state	Odesláno do kuchyně
 cancel_item_short	Zrušit
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Cena ({tax} včetně)
 cancel_needs_table	Otevřete tuto objednávku z obrazovky Jídelna (jídelní stůl) a zrušte ji poté, co ji bude mít kuchyň — pult KOT zůstane na lístku, dokud neprovedete platbu
 taxable_value	Zdanitelná hodnota
 gst_inside_price_note	({tax} včetně)
-template_need_download	Stáhněte veřejnou polici s fotkami jídel (~1 459 jídel) a potom importujte chybějící názvy do svého menu.
-template_info	{c} kategorií a {d} jídel s fotografiemi, připraveno k přidání. Ceny začínají na 0 ₹ – nastavte si své poté.
-template_importing	Nabídka importu…
 template_import_progress	Import… {d}/{t}
-template_done	Každé jídlo z naší šablony je ve vašem jídelníčku.
-template_imported	Přidáno {d} jídel a {c} kategorií — nastavte jejich ceny na této obrazovce
-client_template_imported	Přidáno {d} jídel a {c} kategorií z {title}
 resv_heading	Rezervace
 resv_name_ph	Jméno hosta
 resv_phone_ph	Telefon (volitelné)
@@ -1243,9 +1216,6 @@ money_lane_bill	Účet: {lane}
 sel_copy	Kopírovat
 sel_select_all	Vybrat vše
 sel_copied	Zkopírováno
-items_tmpl_khaynjo	Šablona položek Khaynjo
-items_tmpl_named	Šablona {name}
-app_tmpl_named	Šablona aplikace {name}
 stamp_on	Razítko: v evidenci
 pay_qr_on	Platba QR: v evidenci
 pay_qr_off	Platba QR: žádná
@@ -1254,9 +1224,6 @@ printers_found_none	Nenalezeny žádné tiskárny.
 nav_loading	Načítání…
 kot_copy_from	Kopírovat z
 kot_copy_from_help	Zkopíruje velikost, tloušťku a zarovnání každého řádku z daného druhu do tohoto. Tento druh si ponechá vlastní banner, předponu položek a přeškrtnutí. Pro zachování uložte formát KOT.
-items_tmpl_heading	Šablony položek
-items_tmpl_help	Jídla, kategorie a fotky pro vaše menu. Nastavení obchodu a personál zůstávají beze změny.
-public_tmpl_help	Startovní menu, která si může stáhnout kdokoli. Internet je potřeba jednou.
 msg_storage_not_ready	Databáze není připravena
 msg_storage_restart	Databáze není připravena — restartujte aplikaci
 msg_staff_name_needed	Zadejte jméno nebo uživatelské jméno, nebo vyberte osobu ze seznamu
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager odmítl tiskovou
 msg_android_printmanager_refused_the_job	Android PrintManager odmítl tiskovou úlohu
 msg_android_has_no_system_printer	Android nemá systémové ovladače tiskáren pro kuchyňské lístky — použijte síťovou adresu (host:9100) v Nastavení → Tiskárny
 msg_android_print_service_is_only	Tisková služba Android funguje jen v systému Android
-msg_app_template_is_not_offered	Šablona aplikace teď není k dispozici
 msg_area_order_saved	Pořadí oblastí uloženo
 msg_at_most_custom_bill_lines	Nejvýše {n} vlastních řádků účtu
 msg_at_most_custom_kot_lines	Nejvýše {n} vlastních řádků KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Mažu zálohu v cloudu…
 msg_device_gone	Zařízení už není dostupné
 msg_diagnostics_level	Úroveň diagnostiky: {level}
 msg_diagnostics_not_ready	Diagnostika není připravena
-msg_downloaded_shelf_is_empty	Police stažených je prázdná
 msg_encode_webp	Kódování WebP: {e}
 msg_enter_seconds_as_a_number	Zadejte sekundy jako číslo (3–60)
 msg_factor_must_be_a_number	Koeficient musí být číslo > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Je třeba zadat jméno hosta
 msg_guests_can_t_be_negative	Počet hostů nemůže být záporný
 msg_guests_must_be_a_whole	Počet hostů musí být celé číslo
 msg_icon_selected_tap_save_brand	Ikona vybrána — klepněte na «Uložit značku»
-msg_importing_the_menu_template_on	Importuji šablonu menu na zařízení obchodu…
 msg_items_must_be_a_number	Počet položek musí být číslo (1–100)
 msg_local_wipe_done_cloud_delete	Místní data vymazána; smazání v cloudu vyžaduje přihlášení
 msg_login_saved_for	Přihlašovací údaje uloženy pro {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	QR pro platbu odstraněn
 msg_photo_selected	Vybraná fotka: {file}
 msg_pick_a_category_first	Nejprve vyberte kategorii
 msg_pick_a_party_first_parties	Nejprve vyberte stranu (karta «Strany»)
-msg_pick_a_public_template	Vyberte veřejnou šablonu
 msg_pick_a_staff_member_to	Vyberte zaměstnance ke zkopírování — ne vlastníka
-msg_pick_a_template	Vyberte šablonu
 msg_pick_who_to_edit_first	Nejprve vyberte, koho upravit — pak «Odebrat vybrané»
 msg_picker_cancelled	Výběr zrušen
 msg_preset	Předvolba: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} nepřevzal celý lístek
 msg_empty_file	Prázdný soubor
 msg_unknown_guest_list	Neznámý seznam hostů „{other}“
 msg_party_not_found	Strana nenalezena
-msg_unknown_menu_template	Neznámá šablona menu „{template_id}“
 msg_csv_must_be_utf_8	CSV musí být text v UTF-8
 msg_unknown_bank_movement	Neznámý bankovní pohyb
 msg_branch_not_found	Pobočka nenalezena
 msg_only_owner_or_admin_can	Historii může vymazat jen vlastník nebo Admin
 msg_that_item_is_no_longer	Tato položka už není v části «Položky»
-msg_private_code_must_be_digits	Soukromý kód musí mít {PRIVATE_CODE_LEN} číslic
-msg_private_code_must_be_digits_2	Soukromý kód smí obsahovat jen číslice
-msg_unsupported_catalogue_index_schema_want	Nepodporované schéma indexu katalogu {n} (očekáváno {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Nepodporované schéma manifestu katalogu {n} (očekáváno {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	V manifestu katalogu chybí id
-msg_catalogue_manifest_missing_title	V manifestu katalogu chybí název
-msg_template_id_required	Je nutné id šablony
-msg_unsafe_catalogue_path	Nebezpečná cesta v katalogu „{rel}“
-msg_download_state	stav stahování: {e}
-msg_checksum_mismatch	Kontrolní součet nesouhlasí: {rel}
-msg_unsupported_items_index_schema_want	Nepodporované schéma indexu položek {n} (očekáváno {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Balíčky z police jsou jen veřejné
-msg_stub_template	zástupná šablona: {e}
-msg_catalogue_manifest_missing_template	V manifestu katalogu chybí šablona
-msg_template_checksum_mismatch	Kontrolní součet šablony nesouhlasí
-msg_no_template_json_in	Žádný template.json v {path}
 msg_currency_scale_overflow	Přetečení měřítka měny
 msg_amount_overflow	Přetečení částky
 msg_money_overflow	Přetečení peněžní hodnoty
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Neplatná částka
 msg_too_many_decimal_places	Příliš mnoho desetinných míst
 msg_invalid_percent	Neplatné procento
 msg_percent_must_be_between_0	Procento musí být mezi 0 a 100
-msg_this_template_is_for_not	Tato šablona je pro {app}, ne pro Khaynjo
-msg_this_template_needs_a_newer	Tato šablona vyžaduje novější Khaynjo — nejdřív aktualizujte aplikaci
 msg_windows_did_not_allow_it	Windows to nepovolil (výzva správce byla odmítnuta)
 msg_the_firewall_rule_was_not	Pravidlo brány firewall nebylo přidáno — zeptejte se toho, kdo spravuje účet správce tohoto počítače
 msg_no_admin_prompt_on_this	Na tomto počítači není výzva správce (pkexec: {e}) — otevřete TCP {DEFAULT_PORT} a UDP {DISCOVERY_PORT} v jeho firewallu
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Použijte čísla jako 1 až 20
 msg_add_at_most_200_tables	Přidejte najednou nejvýše 200 stolů
 msg_stock_move_missing_id	stock.move nemá id
 msg_stock_ran_out_while_charging	Při účtování {product_id} došly zásoby
-msg_read	Čtení {path}: {e}
-msg_write	Zápis {path}: {e}
-msg_only_the_owner_can_export	Obchod jako šablonu může exportovat jen vlastník
-msg_is_not_empty	{path} není prázdný
-msg_scheme_names_an_item_that	Nabídka {scheme} uvádí položku, která už není v menu
-msg_no_usable_template_json_in	Žádný použitelný template.json v {path}: {e}
-msg_tax_rate_must_be_between_2	Daňová sazba {name}: musí být mezi 0 % a 100 %
-msg_recipe_names_not_in_this	{dish}: recept uvádí {item} — není v této šabloně
-msg_scheme_no_item_named	Nabídka {scheme}: žádná položka s názvem {name}
-msg_shop_logo	Logo obchodu: {e}
-msg_unknown_staff_role	Neznámá role zaměstnance „{role}“
-msg_unknown_kot_slip_in_shop	Neznámý kot_slip „{other}“ v shop_defaults.json
 msg_write_thumb	Zápis náhledu: {e}
 msg_type_the_amount_first	Nejdřív zadejte částku
 msg_only_one_way_can_be	Prázdný smí zůstat jen jeden způsob (vezme zbytek)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Přidat převod jednotek
 msg_xtill_adjust_stock	Upravit zásoby
 msg_xtill_allergens	Alergeny
 msg_xtill_amend_sales	Opravit prodeje
-msg_xtill_apply_app_template	Použít šablonu aplikace
-msg_xtill_apply_shop_defaults	Použít výchozí nastavení obchodu
 msg_xtill_apply_start_template	Použít úvodní šablonu
 msg_xtill_area_picker	Výběr oblasti
 msg_xtill_ask_for_the_bill	Požádat o účet
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Uvolnit stůl
 msg_xtill_frequent_items_settings	Nastavení častých položek
 msg_xtill_hold_course	Pozdržet chod
 msg_xtill_import_a_branch_day	Importovat den pobočky
-msg_xtill_import_a_menu_template	Importovat šablonu menu
 msg_xtill_import_aggregator_orders	Importovat objednávky agregátoru
 msg_xtill_import_from_csv	Importovat z CSV
-msg_xtill_import_the_menu_template	Importovat šablonu menu
 msg_xtill_import_transfer	Importovat převod
 msg_xtill_issue_voucher	Vystavit voucher
 msg_xtill_log_expenses	Zapsat výdaje

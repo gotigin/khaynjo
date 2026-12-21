@@ -26,7 +26,7 @@ settle_cash	نقد ادا
 settle_card	کارڈ سے ادا
 items	مینو اور آئٹمز
 nav_items	مینو
-items_help	آئٹم ٹیپ کر کے ترمیم۔ «نیا آئٹم» فارم صاف کرتا ہے۔ ہماری ڈش تلاش کریں یا اپنا نام/تصویر لکھیں، دام لگائیں (0 ٹھیک)، پھر «آئٹم شامل کریں»۔ پہلے درج فروخت اسی نام پر رہتی ہے جس پر چارج ہوئی۔
+items_help	آئٹم ٹیپ کر کے ترمیم۔ «نیا آئٹم» فارم صاف کرتا ہے۔ پہلے درج فروخت اسی نام پر رہتی ہے جس پر چارج ہوئی۔
 add_item	آئٹم شامل کریں
 new_item	نیا آئٹم
 adding_item	نیا آئٹم شامل کر رہا ہے
@@ -342,26 +342,6 @@ server_remove_pin_ph	سرور ہٹانے کے لیے Owner PIN
 only_owner_remove_server	صرف Owner سرور ہٹا سکتا ہے
 owner_pin_remove_server	سرور ہٹانے کے لیے Owner PIN درکار ہے
 device_setup_help	یہ ڈیوائس دکان (سرور) یا اضافی ٹل (کلائنٹ) ہو سکتی ہے۔ ایک کھولنے سے دوسری مٹتی نہیں۔ جڑا کلائنٹ دکان یاد رکھتا ہے — ہر ری اسٹارٹ پر جوڑنے کا کوڈ نہیں۔ ابھی سرور نہ ہو تو «بیک اپ بحال کریں» آپ کی چنی فائل سے کھاتے کھولتا ہے (جانچ سیٹنگز بحالی جیسی)۔
-app_template_heading	دکان کے ٹیمپلیٹ
-app_template_blurb	ایک ابتدائی مینو چنیں۔ چھوڑنے پر دکان خالی رہتی ہے۔
-app_template_skip	ابھی چھوڑیں
-app_template_status	سرور تیار ہے — ٹیمپلیٹ درآمد کریں، یا چھوڑ دیں
-app_template_importing	{title} لگا رہے ہیں…
-app_template_downloading	ٹیمپلیٹ ڈاؤن لوڈ ہو رہا ہے…
-app_template_download_progress	ڈاؤن لوڈ ہو رہا ہے… {p}% ({d} / {t})
-app_template_download_paused	دوبارہ شروع کرنے کے لیے پھر سے درآمد کریں — مکمل فائلیں محفوظ رہتی ہیں
-app_template_public_hdr	سانچے
-app_template_public_hint	فہرست لوڈ کرنے کے لیے یہ حصہ کھولیں (ایک بار انٹرنیٹ چاہیے)۔
-app_template_code_not_found	سانچہ نہیں ملا
-app_template_need_internet	ٹیمپلیٹ ڈاؤن لوڈ کرنے کے لیے انٹرنیٹ درکار ہے
-app_template_import_selected	منتخب درآمد کریں
-app_template_import	درآمد کریں
-app_template_from_device	اس ڈیوائس سے درآمد کریں
-app_template_from_device_help	وہ فولڈر منتخب کریں جس میں template.json ہو (shop_defaults.json ہو تو وہ بھی)۔
-settings_app_tmpl_note	دوبارہ درآمد کرنے سے فروخت، KOT اور لیجر صاف ہو جاتے ہیں، پھر پیک کی دکان سیٹنگز لاگو ہوتی ہیں۔ صرف مینو والے ٹیمپلیٹ: «مینو» → «آئٹم ٹیمپلیٹس»۔
-app_template_wipe_warn	اس سے کھاتوں کا کاروباری ڈیٹا (فروخت، KOT، لیجر) صاف ہو جائے گا اور ٹیمپلیٹ کی دکان سیٹنگز لاگو ہوں گی۔ مینو اور سیٹ اپ بدل سکتے ہیں۔ جاری رکھیں؟
-app_template_wipe_continue	جاری رکھیں
-app_template_wipe_cancel	منسوخ
 currency	کرنسی
 backup	بیک اپ
 use	استعمال کریں
@@ -465,15 +445,15 @@ copy_report	رپورٹ کاپی کریں
 counted_cash_ph	دراز میں گنی نقدی
 country_tax	ملک اور ٹیکس
 tax_chrome	ٹل پر ٹیکس لیبل
-tax_chrome_help	بند ہونے پر، آرڈر ڈیسک GST/ٹیکس تخمینے کی لائنیں اور قیمت میں-GST کی جگہیں چھپا دیتا ہے۔ ٹیکس کی شرحیں اور ملک و ٹیکس کی ترتیبات برقرار رہتی ہیں — لیبل کسی بھی وقت دوبارہ آن کریں۔ کچھ دکان کے ٹیمپلیٹ اسے بند رکھ کر شروع ہوتے ہیں۔
+tax_chrome_help	بند ہونے پر، آرڈر ڈیسک GST/ٹیکس تخمینے کی لائنیں اور قیمت میں-GST کی جگہیں چھپا دیتا ہے۔ ٹیکس کی شرحیں اور ملک و ٹیکس کی ترتیبات برقرار رہتی ہیں — لیبل کسی بھی وقت دوبارہ آن کریں۔
 tax_chrome_on	دکھائیں
 tax_chrome_off	چھپائیں
 tax_invoice_till	ٹل پر ٹیکس انوائس
-tax_invoice_help	بند ہونے پر، بل صرف کیش میمو ہوتے ہیں اور آرڈر ڈیسک پر ٹیکس انوائس / کیش میمو بٹن چھپ جاتے ہیں۔ کچھ دکان کے ٹیمپلیٹ اسے بند رکھ کر شروع ہوتے ہیں — ٹیکس انوائس دوبارہ چننے کے لیے دکھائیں کسی بھی وقت آن کریں۔
+tax_invoice_help	بند ہونے پر، بل صرف کیش میمو ہوتے ہیں اور آرڈر ڈیسک پر ٹیکس انوائس / کیش میمو بٹن چھپ جاتے ہیں۔
 tax_invoice_on	دکھائیں
 tax_invoice_off	چھپائیں
 pay_methods	ادائیگی کے طریقے
-pay_methods_help	ادائیگی لیں پر کون سے بٹن نظر آتے ہیں۔ نقد ہمیشہ رہتا ہے۔ کچھ دکان کے ٹیمپلیٹ صرف نقد سے شروع ہوتے ہیں — UPI / کارڈ / ادھار / تقسیم یہاں دوبارہ آن کریں۔
+pay_methods_help	ادائیگی لیں پر کون سے بٹن نظر آتے ہیں۔ نقد ہمیشہ رہتا ہے۔
 create_backup	بیک اپ بنائیں
 credit_limit_heading	کریڈٹ حد (منتخب / نامی پارٹی)
 delete_party	منتخب پارٹی حذف کریں
@@ -1023,7 +1003,6 @@ floor_in_kitchen	باورچی خانے میں
 floor_eating	کھانا کھا رہے ہیں
 new_category_row	نیا زمرہ — آئٹم محفوظ کرنے پر بنے گا
 your_category	آپ کا زمرہ
-suggested_category	تجویز — ہمارے پکوانوں سے
 category_search_ph	زمرہ — اپنا تلاش کریں یا نیا لکھیں
 line_sent_state	باورچی خانے کو بھیجا گیا
 cancel_item_short	منسوخ
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	قیمت ({tax} شامل)
 cancel_needs_table	باورچی خانے کے بعد منسوخ کرنے کے لیے یہ آرڈر فلور (میز) سے کھولیں — کاؤنٹر KOT ادائیگی تک ٹکٹ پر رہتے ہیں
 taxable_value	قابلِ ٹیکس قیمت
 gst_inside_price_note	({tax} شامل)
-template_need_download	ڈشوں کی عوامی فوٹو شیلف (~1,459 ڈشیں) ڈاؤن لوڈ کریں، پھر جو نام موجود نہیں وہ اپنے مینو میں درآمد کریں۔
-template_info	{c} زمرے اور {d} ڈشیں تصاویر کے ساتھ تیار۔ قیمت ₹0 — بعد میں اپنی قیمت رکھیں۔
-template_importing	مینو درآمد…
 template_import_progress	درآمد… {d}/{t}
-template_done	ہمارے ٹیمپلیٹ کی ہر ڈش آپ کے مینو میں ہے۔
-template_imported	{d} ڈشیں اور {c} زمرے شامل ہوئے — اسی اسکرین پر قیمتیں رکھیں
-client_template_imported	{title} سے {d} ڈشیں اور {c} زمرے شامل ہوئے
 resv_heading	ریزرویشن
 resv_name_ph	مہمان کا نام
 resv_phone_ph	فون (اختیاری)
@@ -1243,9 +1216,6 @@ money_lane_bill	بل: {lane}
 sel_copy	کاپی کریں
 sel_select_all	سب منتخب کریں
 sel_copied	کاپی ہو گیا
-items_tmpl_khaynjo	Khaynjo آئٹم ٹیمپلیٹ
-items_tmpl_named	{name} ٹیمپلیٹ
-app_tmpl_named	{name} ایپ ٹیمپلیٹ
 stamp_on	اسٹیمپ: فائل پر
 pay_qr_on	ادائیگی QR: فائل پر
 pay_qr_off	ادائیگی QR: نہیں
@@ -1254,9 +1224,6 @@ printers_found_none	کوئی پرنٹر نہیں ملا۔
 nav_loading	لوڈ ہو رہا ہے…
 kot_copy_from	اس سے کاپی کریں
 kot_copy_from_help	اس قسم کی ہر سطر کا سائز، موٹائی اور ترتیب اس میں کاپی کرتا ہے۔ یہ قسم اپنا بینر، آئٹم سابقہ اور کٹی لکیر رکھتی ہے۔ رکھنے کے لیے KOT فارمیٹ محفوظ کریں۔
-items_tmpl_heading	آئٹم ٹیمپلیٹس
-items_tmpl_help	آپ کے مینو کے لیے پکوان، زمرے اور تصاویر۔ دکان کی ترتیبات اور عملہ جیسے ہیں ویسے ہی رہتے ہیں۔
-public_tmpl_help	ابتدائی مینو جنہیں کوئی بھی ڈاؤن لوڈ کر سکتا ہے۔ ایک بار انٹرنیٹ چاہیے۔
 msg_storage_not_ready	اسٹوریج تیار نہیں
 msg_storage_restart	اسٹوریج تیار نہیں — ایپ دوبارہ شروع کریں
 msg_staff_name_needed	عملے کا نام یا لاگ ان آئی ڈی لکھیں، یا فہرست سے چنیں
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager نے تصویر 
 msg_android_printmanager_refused_the_job	Android PrintManager نے کام مسترد کر دیا
 msg_android_has_no_system_printer	Android میں کچن ٹکٹ کے لیے سسٹم پرنٹر ڈرائیور نہیں ہیں — سیٹنگز → پرنٹرز میں نیٹ ورک ایڈریس (host:9100) استعمال کریں
 msg_android_print_service_is_only	Android پرنٹ سروس صرف Android پر ہے
-msg_app_template_is_not_offered	ایپ ٹیمپلیٹ ابھی دستیاب نہیں
 msg_area_order_saved	ایریاز کی ترتیب محفوظ ہو گئی
 msg_at_most_custom_bill_lines	بل میں زیادہ سے زیادہ {n} اپنی لائنیں
 msg_at_most_custom_kot_lines	KOT میں زیادہ سے زیادہ {n} اپنی لائنیں
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	کلاؤڈ بیک اپ حذف ہو رہا ہے…
 msg_device_gone	ڈیوائس غائب ہو گئی
 msg_diagnostics_level	تشخیص کی سطح: {level}
 msg_diagnostics_not_ready	تشخیص تیار نہیں
-msg_downloaded_shelf_is_empty	ڈاؤن لوڈ شدہ شیلف خالی ہے
 msg_encode_webp	WebP انکوڈ: {e}
 msg_enter_seconds_as_a_number	سیکنڈ عدد میں لکھیں (3–60)
 msg_factor_must_be_a_number	فیکٹر 0 سے بڑا عدد ہونا چاہیے
@@ -1515,7 +1480,6 @@ msg_guest_name_required	مہمان کا نام ضروری ہے
 msg_guests_can_t_be_negative	مہمانوں کی تعداد منفی نہیں ہو سکتی
 msg_guests_must_be_a_whole	مہمانوں کی تعداد پورا عدد ہونی چاہیے
 msg_icon_selected_tap_save_brand	آئیکن منتخب ہو گیا — «برانڈ محفوظ کریں» دبائیں
-msg_importing_the_menu_template_on	دکان کی ڈیوائس پر مینو ٹیمپلیٹ امپورٹ ہو رہا ہے…
 msg_items_must_be_a_number	آئٹمز عدد ہونے چاہییں (1–100)
 msg_local_wipe_done_cloud_delete	مقامی صفائی ہو گئی؛ کلاؤڈ سے حذف کرنے کے لیے سائن اِن سیشن چاہیے
 msg_login_saved_for	{who} کا لاگ ان محفوظ ہو گیا
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	ادائیگی کا QR صاف ہو گیا
 msg_photo_selected	تصویر منتخب: {file}
 msg_pick_a_category_first	پہلے کیٹیگری چنیں
 msg_pick_a_party_first_parties	پہلے پارٹی چنیں («پارٹیاں» ٹیب)
-msg_pick_a_public_template	کوئی عوامی ٹیمپلیٹ چنیں
 msg_pick_a_staff_member_to	کاپی کے لیے عملے کا کوئی فرد چنیں — مالک نہیں
-msg_pick_a_template	ٹیمپلیٹ چنیں
 msg_pick_who_to_edit_first	پہلے چنیں کہ کس میں ترمیم کرنی ہے — پھر «منتخب ہٹائیں»
 msg_picker_cancelled	انتخاب منسوخ
 msg_preset	پری سیٹ: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} نے پورا ٹکٹ قبول نہیں کیا
 msg_empty_file	فائل خالی ہے
 msg_unknown_guest_list	نامعلوم مہمان فہرست “{other}”
 msg_party_not_found	پارٹی نہیں ملی
-msg_unknown_menu_template	نامعلوم مینو ٹیمپلیٹ “{template_id}”
 msg_csv_must_be_utf_8	CSV کا UTF-8 متن ہونا ضروری ہے
 msg_unknown_bank_movement	نامعلوم بینک لین دین
 msg_branch_not_found	برانچ نہیں ملی
 msg_only_owner_or_admin_can	صرف مالک یا ایڈمن تاریخچہ صاف کر سکتا ہے
 msg_that_item_is_no_longer	یہ آئٹم اب «آئٹمز» میں نہیں ہے
-msg_private_code_must_be_digits	نجی کوڈ {PRIVATE_CODE_LEN} ہندسوں کا ہونا چاہیے
-msg_private_code_must_be_digits_2	نجی کوڈ میں صرف ہندسے ہونے چاہئیں
-msg_unsupported_catalogue_index_schema_want	کیٹلاگ انڈیکس اسکیما {n} معاون نہیں (درکار {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	کیٹلاگ مینی فیسٹ اسکیما {n} معاون نہیں (درکار {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	کیٹلاگ مینی فیسٹ میں id نہیں ہے
-msg_catalogue_manifest_missing_title	کیٹلاگ مینی فیسٹ میں عنوان نہیں ہے
-msg_template_id_required	ٹیمپلیٹ id درکار ہے
-msg_unsafe_catalogue_path	غیر محفوظ کیٹلاگ پاتھ “{rel}”
-msg_download_state	ڈاؤن لوڈ کی حالت: {e}
-msg_checksum_mismatch	چیک سم میل نہیں کھاتا: {rel}
-msg_unsupported_items_index_schema_want	آئٹمز انڈیکس اسکیما {n} معاون نہیں (درکار {SCHEMA_V1})
-msg_shelf_packs_are_public_only	شیلف پیک صرف عوامی ہو سکتے ہیں
-msg_stub_template	عارضی ٹیمپلیٹ: {e}
-msg_catalogue_manifest_missing_template	کیٹلاگ مینی فیسٹ میں ٹیمپلیٹ نہیں ہے
-msg_template_checksum_mismatch	ٹیمپلیٹ کا چیک سم میل نہیں کھاتا
-msg_no_template_json_in	{path} میں کوئی template.json نہیں
 msg_currency_scale_overflow	کرنسی اسکیل اوور فلو
 msg_amount_overflow	رقم اوور فلو
 msg_money_overflow	رقم کی حد سے تجاوز (اوور فلو)
@@ -1717,8 +1662,6 @@ msg_invalid_amount	غلط رقم
 msg_too_many_decimal_places	اعشاریہ کے بعد بہت زیادہ ہندسے
 msg_invalid_percent	غلط فیصد
 msg_percent_must_be_between_0	فیصد 0 اور 100 کے درمیان ہونا چاہیے
-msg_this_template_is_for_not	یہ ٹیمپلیٹ {app} کے لیے ہے، Khaynjo کے لیے نہیں
-msg_this_template_needs_a_newer	اس ٹیمپلیٹ کو نئے Khaynjo کی ضرورت ہے — پہلے ایپ اپ ڈیٹ کریں
 msg_windows_did_not_allow_it	Windows نے اجازت نہیں دی (ایڈمن کی درخواست مسترد ہو گئی)
 msg_the_firewall_rule_was_not	فائر وال رول شامل نہیں ہوا — اس PC کا ایڈمن اکاؤنٹ چلانے والے سے پوچھیں
 msg_no_admin_prompt_on_this	اس کمپیوٹر پر ایڈمن درخواست دستیاب نہیں (pkexec: {e}) — اس کی فائر وال میں TCP {DEFAULT_PORT} اور UDP {DISCOVERY_PORT} کھولیں
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	نمبر استعمال کریں، جیسے 1 سے 20
 msg_add_at_most_200_tables	ایک وقت میں زیادہ سے زیادہ 200 میزیں شامل کریں
 msg_stock_move_missing_id	stock.move میں id نہیں
 msg_stock_ran_out_while_charging	{product_id} کی وصولی کے دوران اسٹاک ختم ہو گیا
-msg_read	{path} پڑھا نہیں جا سکا: {e}
-msg_write	{path} لکھا نہیں جا سکا: {e}
-msg_only_the_owner_can_export	دکان کو ٹیمپلیٹ کے طور پر صرف مالک ایکسپورٹ کر سکتا ہے
-msg_is_not_empty	{path} خالی نہیں ہے
-msg_scheme_names_an_item_that	اسکیم {scheme} میں ایسا آئٹم ہے جو اب مینو میں نہیں
-msg_no_usable_template_json_in	{path} میں قابلِ استعمال template.json نہیں: {e}
-msg_tax_rate_must_be_between_2	ٹیکس ریٹ {name}: 0% اور 100% کے درمیان ہونا چاہیے
-msg_recipe_names_not_in_this	{dish}: ترکیب میں {item} ہے — جو اس ٹیمپلیٹ میں نہیں
-msg_scheme_no_item_named	اسکیم {scheme}: {name} نام کا کوئی آئٹم نہیں
-msg_shop_logo	دکان کا لوگو: {e}
-msg_unknown_staff_role	عملے کا نامعلوم کردار “{role}”
-msg_unknown_kot_slip_in_shop	shop_defaults.json میں نامعلوم kot_slip “{other}”
 msg_write_thumb	تھمب نیل نہیں لکھا جا سکا: {e}
 msg_type_the_amount_first	پہلے رقم لکھیں
 msg_only_one_way_can_be	صرف ایک طریقہ خالی چھوڑا جا سکتا ہے (باقی رقم وہی لیتا ہے)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	یونٹ تبادلہ شامل کریں
 msg_xtill_adjust_stock	اسٹاک درست کریں
 msg_xtill_allergens	الرجی والے اجزاء
 msg_xtill_amend_sales	فروخت میں ترمیم کریں
-msg_xtill_apply_app_template	ایپ ٹیمپلیٹ لاگو کریں
-msg_xtill_apply_shop_defaults	دکان کی ڈیفالٹ ترتیبات لاگو کریں
 msg_xtill_apply_start_template	آغاز ٹیمپلیٹ لاگو کریں
 msg_xtill_area_picker	علاقہ چناؤ
 msg_xtill_ask_for_the_bill	بل مانگیں
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	میز خالی کریں
 msg_xtill_frequent_items_settings	بار بار والے آئٹمز کی ترتیبات
 msg_xtill_hold_course	کورس روکیں
 msg_xtill_import_a_branch_day	شاخ کا دن درآمد کریں
-msg_xtill_import_a_menu_template	مینو ٹیمپلیٹ درآمد کریں
 msg_xtill_import_aggregator_orders	ایگریگیٹر آرڈر درآمد کریں
 msg_xtill_import_from_csv	CSV سے درآمد کریں
-msg_xtill_import_the_menu_template	یہ مینو ٹیمپلیٹ درآمد کریں
 msg_xtill_import_transfer	منتقلی درآمد کریں
 msg_xtill_issue_voucher	واؤچر جاری کریں
 msg_xtill_log_expenses	اخراجات درج کریں

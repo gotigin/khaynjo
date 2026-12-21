@@ -26,7 +26,7 @@ settle_cash	నగదు చెల్లించు
 settle_card	కార్డుతో చెల్లించు
 items	మెను & ఐటమ్‌లు
 nav_items	మెనూ
-items_help	అంశం నొక్కి సవరించండి. «కొత్త ఐటమ్» ఫారమ్ క్లియర్ చేస్తుంది. మా వంటకాలు వెతకండి లేదా మీ పేరు/ఫోటో రాసి ధర పెట్టండి (0 సరే), తర్వాత «ఐటమ్ జోడించు». ఇప్పటికే నమోదైన అమ్మకాలు చార్జ్ అయిన పేరుతోనే ఉంటాయి.
+items_help	అంశం నొక్కి సవరించండి. «కొత్త ఐటమ్» ఫారమ్ క్లియర్ చేస్తుంది. ఇప్పటికే నమోదైన అమ్మకాలు చార్జ్ అయిన పేరుతోనే ఉంటాయి.
 add_item	ఐటమ్ జోడించు
 new_item	కొత్త ఐటమ్
 adding_item	కొత్త ఐటమ్ జోడిస్తోంది
@@ -342,26 +342,6 @@ server_remove_pin_ph	సర్వర్ తొలగించడానికి 
 only_owner_remove_server	సర్వర్‌ను Owner మాత్రమే తొలగించగలరు
 owner_pin_remove_server	సర్వర్ తొలగించడానికి Owner PIN అవసరం
 device_setup_help	ఈ పరికరం షాప్ (సర్వర్) లేదా అదనపు టిల్ (క్లయింట్) కావచ్చు. ఒకదాన్ని తెరిస్తే మరొకటి తొలగదు. జత అయిన క్లయింట్ షాప్‌ను గుర్తుంచుకుంటుంది — ప్రతి రీస్టార్ట్‌కు జత కోడ్ అవసరం లేదు. ఇంకా సర్వర్ లేకపోతే «బ్యాకప్ పునరుద్ధరించు» మీరు ఎంచుకున్న ఫైల్ నుండి ఖాతాలు తెరుస్తుంది (తనిఖీ సెట్టింగ్‌ల పునరుద్ధరణ లాంటిది).
-app_template_heading	దుకాణ టెంప్లేట్‌లు
-app_template_blurb	ఒక ప్రారంభ మెనూ ఎంచుకోండి. దాటితే దుకాణం ఖాళీగా ఉంటుంది.
-app_template_skip	ప్రస్తుతానికి దాటవేయి
-app_template_status	సర్వర్ సిద్ధం — టెంప్లేట్ దిగుమతి చేయండి, లేదా దాటవేయండి
-app_template_importing	{title} వర్తింపజేస్తోంది…
-app_template_downloading	టెంప్లేట్ డౌన్‌లోడ్ అవుతోంది…
-app_template_download_progress	డౌన్‌లోడ్ అవుతోంది… {p}% ({d} / {t})
-app_template_download_paused	కొనసాగించడానికి మళ్లీ దిగుమతి చేయండి — పూర్తైన ఫైళ్లు ఉంచబడతాయి
-app_template_public_hdr	టెంప్లేట్లు
-app_template_public_hint	జాబితా లోడ్ చేయడానికి ఈ భాగం తెరవండి (ఒకసారి ఇంటర్నెట్ కావాలి).
-app_template_code_not_found	టెంప్లేట్ దొరకలేదు
-app_template_need_internet	టెంప్లేట్‌లను డౌన్‌లోడ్ చేయడానికి ఇంటర్నెట్ అవసరం
-app_template_import_selected	ఎంచుకున్నదాన్ని దిగుమతి చేయండి
-app_template_import	దిగుమతి చేయండి
-app_template_from_device	ఈ పరికరం నుండి దిగుమతి చేయండి
-app_template_from_device_help	template.json ఉన్న ఫోల్డర్‌ను ఎంచుకోండి (shop_defaults.json ఉంటే అది కూడా).
-settings_app_tmpl_note	మళ్లీ దిగుమతి చేస్తే అమ్మకాలు, KOT, ఖాతాలు తుడిచివేయబడతాయి; తర్వాత ప్యాక్ దుకాణ సెట్టింగ్‌లు వర్తిస్తాయి. మెనూ మాత్రమే ఉన్న టెంప్లేట్‌లు: «మెనూ» → «అంశం టెంప్లేట్‌లు».
-app_template_wipe_warn	ఇది పుస్తకాల్లోని వ్యాపార డేటాను (అమ్మకాలు, KOT, ఖాతాలు) తుడిచివేసి, టెంప్లేట్ దుకాణ సెట్టింగ్‌లను వర్తింపజేస్తుంది. మెనూ, సెటప్ మారవచ్చు. కొనసాగించాలా?
-app_template_wipe_continue	కొనసాగించు
-app_template_wipe_cancel	రద్దు
 currency	కరెన్సీ
 backup	బ్యాకప్
 use	ఉపయోగించు
@@ -465,15 +445,15 @@ copy_report	నివేదిక కాపీ
 counted_cash_ph	డ్రాయర్‌లో లెక్కించిన నగదు
 country_tax	దేశం & పన్ను
 tax_chrome	టిల్‌పై పన్ను లేబుళ్లు
-tax_chrome_help	ఆఫ్‌లో ఉన్నప్పుడు, ఆర్డర్ డెస్క్ GST/పన్ను అంచనా లైన్‌లు మరియు ధరలో-GST ప్లేస్‌హోల్డర్‌లను దాచిపెడుతుంది. పన్ను రేట్లు మరియు దేశం & పన్ను సెట్టింగ్‌లు అలాగే ఉంటాయి — లేబుల్‌లను ఎప్పుడైనా మళ్లీ ఆన్ చేయండి. కొన్ని దుకాణ టెంప్లేట్‌లు దీన్ని ఆఫ్‌లో ఉంచి ప్రారంభమవుతాయి.
+tax_chrome_help	ఆఫ్‌లో ఉన్నప్పుడు, ఆర్డర్ డెస్క్ GST/పన్ను అంచనా లైన్‌లు మరియు ధరలో-GST ప్లేస్‌హోల్డర్‌లను దాచిపెడుతుంది. పన్ను రేట్లు మరియు దేశం & పన్ను సెట్టింగ్‌లు అలాగే ఉంటాయి — లేబుల్‌లను ఎప్పుడైనా మళ్లీ ఆన్ చేయండి.
 tax_chrome_on	చూపు
 tax_chrome_off	దాచు
 tax_invoice_till	టిల్‌పై పన్ను ఇన్‌వాయిస్
-tax_invoice_help	ఆఫ్‌లో ఉన్నప్పుడు, బిల్లులు నగదు మెమో మాత్రమే మరియు ఆర్డర్ డెస్క్‌లో పన్ను ఇన్‌వాయిస్ / నగదు మెమో చిప్‌లు దాచబడతాయి. కొన్ని దుకాణ టెంప్లేట్‌లు దీన్ని ఆఫ్‌లో ఉంచి ప్రారంభమవుతాయి — పన్ను ఇన్‌వాయిస్‌ను మళ్లీ ఎంచుకోవడానికి చూపించు ఎప్పుడైనా ఆన్ చేయండి.
+tax_invoice_help	ఆఫ్‌లో ఉన్నప్పుడు, బిల్లులు నగదు మెమో మాత్రమే మరియు ఆర్డర్ డెస్క్‌లో పన్ను ఇన్‌వాయిస్ / నగదు మెమో చిప్‌లు దాచబడతాయి.
 tax_invoice_on	చూపు
 tax_invoice_off	దాచు
 pay_methods	చెల్లింపు పద్ధతులు
-pay_methods_help	చెల్లింపు తీసుకోండిలో ఏ చిప్‌లు కనిపిస్తాయి. నగదు ఎల్లప్పుడూ ఉంటుంది. కొన్ని దుకాణ టెంప్లేట్‌లు నగదుతో మాత్రమే ప్రారంభమవుతాయి — UPI / కార్డ్ / అప్పు / విభజన ఇక్కడ మళ్లీ ఆన్ చేయండి.
+pay_methods_help	చెల్లింపు తీసుకోండిలో ఏ చిప్‌లు కనిపిస్తాయి. నగదు ఎల్లప్పుడూ ఉంటుంది.
 create_backup	బ్యాకప్ సృష్టించు
 credit_limit_heading	క్రెడిట్ పరిమితి (ఎంచుకున్న / పేరున్న పార్టీ)
 delete_party	ఎంచుకున్న పార్టీని తొలగించు
@@ -1023,7 +1003,6 @@ floor_in_kitchen	వంటగదిలో
 floor_eating	భోజనం చేస్తున్నారు
 new_category_row	కొత్త వర్గం — ఐటమ్ సేవ్ చేసినప్పుడు ఏర్పడుతుంది
 your_category	మీ వర్గం
-suggested_category	సూచన — మా వంటకాల నుండి
 category_search_ph	వర్గం — మీది వెతకండి లేదా కొత్తది టైప్ చేయండి
 line_sent_state	వంటగదికి పంపబడింది
 cancel_item_short	రద్దు
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	ధర ({tax} లోపల)
 cancel_needs_table	వంట తర్వాత రద్దు చేయడానికి ఈ ఆర్డర్‌ను ఫ్లోర్ (టేబుల్) నుండి తెరవండి — కౌంటర్ KOTలు చెల్లింపు వరకు టికెట్‌పై ఉంటాయి
 taxable_value	పన్ను విలువ
 gst_inside_price_note	({tax} లోపల)
-template_need_download	వంటకాల పబ్లిక్ ఫోటో షెల్ఫ్‌ను (~1,459 వంటకాలు) డౌన్‌లోడ్ చేసి, తర్వాత లేని పేర్లను మీ మెనులోకి దిగుమతి చేయండి.
-template_info	{c} వర్గాలు, {d} వంటకాలు ఫోటోలతో సిద్ధం. ధర ₹0 — తర్వాత మీ ధర పెట్టండి.
-template_importing	మెనూ దిగుమతి…
 template_import_progress	దిగుమతి… {d}/{t}
-template_done	మా టెంప్లేట్‌లోని ప్రతి వంటకం మీ మెనూలో ఉంది.
-template_imported	{d} వంటకాలు, {c} వర్గాలు చేర్చబడ్డాయి — ఇదే తెరపై ధరలు పెట్టండి
-client_template_imported	{title} నుండి {d} వంటకాలు, {c} వర్గాలు చేర్చబడ్డాయి
 resv_heading	రిజర్వేషన్లు
 resv_name_ph	అతిథి పేరు
 resv_phone_ph	ఫోన్ (ఐచ్ఛికం)
@@ -1243,9 +1216,6 @@ money_lane_bill	బిల్లు: {lane}
 sel_copy	కాపీ
 sel_select_all	అన్నీ ఎంచుకోండి
 sel_copied	కాపీ అయింది
-items_tmpl_khaynjo	Khaynjo ఐటమ్ టెంప్లేట్
-items_tmpl_named	{name} టెంప్లేట్
-app_tmpl_named	{name} యాప్ టెంప్లేట్
 stamp_on	స్టాంప్: ఫైల్‌లో
 pay_qr_on	చెల్లింపు QR: ఫైల్‌లో
 pay_qr_off	చెల్లింపు QR: లేదు
@@ -1254,9 +1224,6 @@ printers_found_none	ప్రింటర్‌లు ఏవీ కనబడల�
 nav_loading	లోడ్ అవుతోంది…
 kot_copy_from	దీని నుండి కాపీ చేయండి
 kot_copy_from_help	ఆ రకంలోని ప్రతి వరుస పరిమాణం, మందం, అమరికను దీనిలోకి కాపీ చేస్తుంది. ఈ రకం తన సొంత బ్యానర్, అంశ ఉపసర్గ, కొట్టివేతను ఉంచుకుంటుంది. ఉంచడానికి KOT ఫార్మాట్‌ను సేవ్ చేయండి.
-items_tmpl_heading	అంశం టెంప్లేట్‌లు
-items_tmpl_help	మీ మెనూ కోసం వంటకాలు, వర్గాలు మరియు ఫోటోలు. దుకాణ సెట్టింగ్‌లు మరియు సిబ్బంది అలాగే ఉంటారు.
-public_tmpl_help	ఎవరైనా డౌన్‌లోడ్ చేసుకోగల ప్రారంభ మెనూలు. ఒకసారి ఇంటర్నెట్ కావాలి.
 msg_storage_not_ready	స్టోరేజ్ సిద్ధంగా లేదు
 msg_storage_restart	స్టోరేజ్ సిద్ధంగా లేదు — యాప్‌ను రీస్టార్ట్ చేయండి
 msg_staff_name_needed	సిబ్బంది పేరు లేదా యూజర్‌నేమ్ టైప్ చేయండి, లేదా జాబితా నుండి ఎంచుకోండి
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager చిత్ర�
 msg_android_printmanager_refused_the_job	Android PrintManager పనిని తిరస్కరించింది
 msg_android_has_no_system_printer	వంటగది టికెట్ల కోసం Androidలో సిస్టమ్ ప్రింటర్ డ్రైవర్లు లేవు — «సెట్టింగ్‌లు» → «ప్రింటర్లు»లో నెట్‌వర్క్ చిరునామా (host:9100) వాడండి
 msg_android_print_service_is_only	Android ప్రింట్ సేవ Androidలో మాత్రమే ఉంటుంది
-msg_app_template_is_not_offered	యాప్ టెంప్లేట్ ఇప్పుడు అందుబాటులో లేదు
 msg_area_order_saved	ఏరియాల క్రమం సేవ్ అయింది
 msg_at_most_custom_bill_lines	గరిష్ఠంగా {n} సొంత బిల్ వరుసలు
 msg_at_most_custom_kot_lines	గరిష్ఠంగా {n} సొంత KOT వరుసలు
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	క్లౌడ్ బ్యాకప్ తొలగ�
 msg_device_gone	పరికరం కనబడటం లేదు
 msg_diagnostics_level	డయాగ్నస్టిక్స్ స్థాయి: {level}
 msg_diagnostics_not_ready	డయాగ్నస్టిక్స్ సిద్ధంగా లేవు
-msg_downloaded_shelf_is_empty	డౌన్‌లోడ్ చేసిన షెల్ఫ్ ఖాళీగా ఉంది
 msg_encode_webp	WebP ఎన్‌కోడ్ చేయడం: {e}
 msg_enter_seconds_as_a_number	సెకన్లను సంఖ్యగా నమోదు చేయండి (3–60)
 msg_factor_must_be_a_number	గుణకం 0 కంటే ఎక్కువ సంఖ్య కావాలి (> 0)
@@ -1515,7 +1480,6 @@ msg_guest_name_required	అతిథి పేరు తప్పనిసరి
 msg_guests_can_t_be_negative	అతిథుల సంఖ్య ప్రతికూలంగా ఉండకూడదు
 msg_guests_must_be_a_whole	అతిథుల సంఖ్య పూర్ణ సంఖ్య కావాలి
 msg_icon_selected_tap_save_brand	ఐకాన్ ఎంచుకోబడింది — «బ్రాండ్ సేవ్ చేయి» నొక్కండి
-msg_importing_the_menu_template_on	షాప్ పరికరంలో మెనూ టెంప్లేట్ దిగుమతి చేస్తోంది…
 msg_items_must_be_a_number	ఐటమ్‌లు సంఖ్యగా ఉండాలి (1–100)
 msg_local_wipe_done_cloud_delete	స్థానిక తుడిచివేత పూర్తైంది; క్లౌడ్‌లో తొలగించడానికి సైన్ ఇన్ చేసిన సెషన్ కావాలి
 msg_login_saved_for	{who} కోసం లాగిన్ సేవ్ అయింది
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	చెల్లింపు QR తీసివేయబ�
 msg_photo_selected	ఫోటో ఎంచుకోబడింది: {file}
 msg_pick_a_category_first	ముందుగా ఒక వర్గాన్ని ఎంచుకోండి
 msg_pick_a_party_first_parties	ముందుగా ఒక పార్టీని ఎంచుకోండి («పార్టీలు» ట్యాబ్)
-msg_pick_a_public_template	పబ్లిక్ టెంప్లేట్ ఎంచుకోండి
 msg_pick_a_staff_member_to	కాపీ చేయడానికి సిబ్బంది సభ్యుడిని ఎంచుకోండి — «యజమాని»ని కాదు
-msg_pick_a_template	టెంప్లేట్ ఎంచుకోండి
 msg_pick_who_to_edit_first	ముందుగా ఎవరిని సవరించాలో ఎంచుకోండి — ఆపై «ఎంచుకున్నది తొలగించు»
 msg_picker_cancelled	ఎంపిక రద్దు చేయబడింది
 msg_preset	ప్రీసెట్: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} టికెట్ మొత్తాన్న
 msg_empty_file	ఖాళీ ఫైల్
 msg_unknown_guest_list	తెలియని అతిథి జాబితా '{other}'
 msg_party_not_found	పార్టీ కనబడలేదు
-msg_unknown_menu_template	తెలియని మెనూ టెంప్లేట్ '{template_id}'
 msg_csv_must_be_utf_8	CSV తప్పనిసరిగా UTF-8 టెక్స్ట్ అయి ఉండాలి
 msg_unknown_bank_movement	తెలియని బ్యాంక్ లావాదేవీ
 msg_branch_not_found	శాఖ కనబడలేదు
 msg_only_owner_or_admin_can	యజమాని లేదా అడ్మిన్ మాత్రమే చరిత్రను తుడిచివేయగలరు
 msg_that_item_is_no_longer	ఆ వస్తువు ఇప్పుడు వస్తువులు లో లేదు
-msg_private_code_must_be_digits	ప్రైవేట్ కోడ్ {PRIVATE_CODE_LEN} అంకెలు ఉండాలి
-msg_private_code_must_be_digits_2	ప్రైవేట్ కోడ్‌లో అంకెలు మాత్రమే ఉండాలి
-msg_unsupported_catalogue_index_schema_want	మద్దతు లేని కేటలాగ్ ఇండెక్స్ స్కీమా {n} (కావాల్సింది {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	మద్దతు లేని కేటలాగ్ మానిఫెస్ట్ స్కీమా {n} (కావాల్సింది {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	కేటలాగ్ మానిఫెస్ట్‌లో id లేదు
-msg_catalogue_manifest_missing_title	కేటలాగ్ మానిఫెస్ట్‌లో శీర్షిక లేదు
-msg_template_id_required	టెంప్లేట్ id అవసరం
-msg_unsafe_catalogue_path	సురక్షితం కాని కేటలాగ్ మార్గం '{rel}'
-msg_download_state	డౌన్‌లోడ్ స్థితి: {e}
-msg_checksum_mismatch	చెక్‌సమ్ సరిపోలలేదు: {rel}
-msg_unsupported_items_index_schema_want	మద్దతు లేని వస్తువుల ఇండెక్స్ స్కీమా {n} (కావాల్సింది {SCHEMA_V1})
-msg_shelf_packs_are_public_only	షెల్ఫ్ ప్యాక్‌లు పబ్లిక్ మాత్రమే
-msg_stub_template	తాత్కాలిక టెంప్లేట్: {e}
-msg_catalogue_manifest_missing_template	కేటలాగ్ మానిఫెస్ట్‌లో టెంప్లేట్ లేదు
-msg_template_checksum_mismatch	టెంప్లేట్ చెక్‌సమ్ సరిపోలలేదు
-msg_no_template_json_in	{path}లో template.json లేదు
 msg_currency_scale_overflow	కరెన్సీ స్కేల్ పరిమితి దాటింది
 msg_amount_overflow	మొత్తం పరిమితి దాటింది
 msg_money_overflow	డబ్బు పరిమితి దాటింది
@@ -1717,8 +1662,6 @@ msg_invalid_amount	చెల్లని మొత్తం
 msg_too_many_decimal_places	దశాంశ స్థానాలు చాలా ఎక్కువ
 msg_invalid_percent	చెల్లని శాతం
 msg_percent_must_be_between_0	శాతం 0 నుండి 100 మధ్య ఉండాలి
-msg_this_template_is_for_not	ఈ టెంప్లేట్ {app} కోసం, Khaynjo కోసం కాదు
-msg_this_template_needs_a_newer	ఈ టెంప్లేట్‌కు కొత్త Khaynjo కావాలి — ముందుగా యాప్‌ను అప్‌డేట్ చేయండి
 msg_windows_did_not_allow_it	Windows అనుమతించలేదు (అడ్మిన్ అనుమతి అభ్యర్థన తిరస్కరించబడింది)
 msg_the_firewall_rule_was_not	ఫైర్‌వాల్ నియమం జోడించబడలేదు — ఈ PC అడ్మిన్ ఖాతాను నడిపేవారిని అడగండి
 msg_no_admin_prompt_on_this	ఈ కంప్యూటర్‌లో అడ్మిన్ అనుమతి అభ్యర్థన లేదు (pkexec: {e}) — దాని ఫైర్‌వాల్‌లో TCP {DEFAULT_PORT} మరియు UDP {DISCOVERY_PORT} తెరవండి
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	1 నుండి 20 లాంటి సంఖ్య�
 msg_add_at_most_200_tables	ఒకేసారి గరిష్ఠంగా 200 టేబుళ్లు జోడించండి
 msg_stock_move_missing_id	stock.moveలో id లేదు
 msg_stock_ran_out_while_charging	{product_id} ఛార్జ్ చేస్తుండగా స్టాక్ అయిపోయింది
-msg_read	చదువు {path}: {e}
-msg_write	రాయి {path}: {e}
-msg_only_the_owner_can_export	యజమాని మాత్రమే షాప్‌ను టెంప్లేట్‌గా ఎగుమతి చేయగలరు
-msg_is_not_empty	{path} ఖాళీగా లేదు
-msg_scheme_names_an_item_that	పథకం {scheme} ఇప్పుడు మెనూలో లేని వస్తువును పేర్కొంటోంది
-msg_no_usable_template_json_in	{path}లో వాడదగిన template.json లేదు: {e}
-msg_tax_rate_must_be_between_2	పన్ను రేటు {name}: 0% నుండి 100% మధ్య ఉండాలి
-msg_recipe_names_not_in_this	{dish}: రెసిపీ {item}ను పేర్కొంటోంది — ఇది ఈ టెంప్లేట్‌లో లేదు
-msg_scheme_no_item_named	పథకం {scheme}: {name} అనే వస్తువు లేదు
-msg_shop_logo	షాప్ లోగో: {e}
-msg_unknown_staff_role	తెలియని సిబ్బంది పాత్ర '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.jsonలో తెలియని kot_slip '{other}'
 msg_write_thumb	థంబ్‌నెయిల్ రాయి: {e}
 msg_type_the_amount_first	ముందుగా మొత్తం టైప్ చేయండి
 msg_only_one_way_can_be	ఒక్క పద్ధతిని మాత్రమే ఖాళీగా వదలవచ్చు (అది మిగిలినది తీసుకుంటుంది)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	యూనిట్ మార్పిడి జో
 msg_xtill_adjust_stock	స్టాక్ సర్దుబాటు చేయి
 msg_xtill_allergens	అలర్జెన్‌లు మార్చు
 msg_xtill_amend_sales	అమ్మకాలు సవరించు
-msg_xtill_apply_app_template	యాప్ టెంప్లేట్ వర్తింపజేయి
-msg_xtill_apply_shop_defaults	షాప్ డిఫాల్ట్‌లు వర్తింపజేయి
 msg_xtill_apply_start_template	ప్రారంభ టెంప్లేట్ వర్తింపజేయి
 msg_xtill_area_picker	ఏరియా ఎంచుకో
 msg_xtill_ask_for_the_bill	బిల్లు అడుగు
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	టేబుల్ ఖాళీ చేయి
 msg_xtill_frequent_items_settings	తరచు అమ్మే ఐటమ్‌ల సెట్టింగ్‌లు మార్చు
 msg_xtill_hold_course	కోర్సు ఆపు
 msg_xtill_import_a_branch_day	ఒక శాఖ రోజును దిగుమతి చేయి
-msg_xtill_import_a_menu_template	ఒక మెనూ టెంప్లేట్ దిగుమతి చేయి
 msg_xtill_import_aggregator_orders	అగ్రిగేటర్ ఆర్డర్‌లు దిగుమతి చేయి
 msg_xtill_import_from_csv	CSV నుండి దిగుమతి చేయి
-msg_xtill_import_the_menu_template	ఈ మెనూ టెంప్లేట్ దిగుమతి చేయి
 msg_xtill_import_transfer	బదిలీ దిగుమతి చేయి
 msg_xtill_issue_voucher	వౌచర్ ఇష్యూ చేయి
 msg_xtill_log_expenses	ఖర్చులు నమోదు చేయి

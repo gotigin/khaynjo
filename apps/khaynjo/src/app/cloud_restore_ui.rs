@@ -79,7 +79,6 @@ fn server_cloud_restore_job(
         .spawn(move || {
             net::stop_server();
             let result = (|| -> Result<RoleOpenReady, String> {
-                menu_images::ensure_android_menu_assets(&base);
                 let restored =
                     cloud_restore::restore_cloud_shop(&base, &session, &me, &shop, &|| role_open_stale(open_gen))?;
                 Ok(RoleOpenReady::ServerFromCloud {

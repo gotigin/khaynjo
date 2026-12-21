@@ -26,7 +26,7 @@ settle_cash	Накталай акча менен эсептешиңиз
 settle_card	Эсептөө картасы
 items	Меню жана меню пункттары
 nav_items	Меню
-items_help	Түзөтүү үчүн менюдагы нерсени таптаңыз. «Жаңы товар» форманы тазалайт. Биздин тамактардан издеңиз же өз аталышыңызды жана сүрөтүңүздү киргизиңиз, баасын коюңуз (0 болот), андан кийин «Кошуу» басыңыз. Буга чейин жазылган сатуулар ошол кездеги аталышын сактайт.
+items_help	Түзөтүү үчүн менюдагы нерсени таптаңыз. «Жаңы товар» форманы тазалайт. Буга чейин жазылган сатуулар ошол кездеги аталышын сактайт.
 add_item	Товар кошуу
 new_item	Жаңы товар
 adding_item	Жаңы товар кошуу
@@ -342,26 +342,6 @@ server_remove_pin_ph	Серверди алып салуу үчүн ээси PIN
 only_owner_remove_server	Серверди Ээси гана өчүрө алат
 owner_pin_remove_server	Бул серверди алып салуу үчүн ээси PIN талап кылынат
 device_setup_help	Бул түзмөк дүкөн (Сервер) же кошумча касса (Клиент) боло алат. Бирин ачуу экинчисин өчүрбөйт. Жупташкан Клиент дүкөндү эстеп калат — ар бир кайра иштетүүдө жупташтыруу коду керек эмес. Сервер азырынча жок болсо, «Камдык көчүрмөнү калыбына келтирүү» тандаган файлдан китептерди ачат (Параметрлердеги Калыбына келтирүү менен бирдей текшерүүлөр).
-app_template_heading	Дүкөн шаблондору
-app_template_blurb	Баштапкы менюну тандаңыз. Өткөрүп жиберүү бош дүкөн калтырат.
-app_template_skip	Азырынча өткөрүп жибериңиз
-app_template_status	Сервер даяр — шаблон импорттоңуз же өткөрүп жибериңиз
-app_template_importing	{title} колдонулууда…
-app_template_downloading	Шаблон жүктөлүүдө…
-app_template_download_progress	Жүктөлүүдө… {p}% ({d} / {t})
-app_template_download_paused	Улантуу үчүн кайра импорттоңуз — даяр файлдар сакталат
-app_template_public_hdr	Үлгүлөр
-app_template_public_hint	Тизмени жүктөө үчүн бул бөлүмдү ачыңыз (интернет бир жолу).
-app_template_code_not_found	Үлгү табылган жок
-app_template_need_internet	Шаблондорду жүктөө үчүн интернет керек
-app_template_import_selected	Тандалганды импорттоо
-app_template_import	Импорттоо
-app_template_from_device	Бул түзмөктөн импорттоо
-app_template_from_device_help	template.json камтыган папканы тандаңыз (жана, кааласаңыз, shop_defaults.json).
-settings_app_tmpl_note	Кайра импорттоо сатууларды, KOT жана бухгалтердик китептерди тазалап, андан кийин шаблондун дүкөн жөндөөлөрүн колдонот. Менюсу гана бар калыптар: «Меню» → «Товар үлгүлөрү».
-app_template_wipe_warn	Бул эсептердеги соода дайындарын тазалайт (сатуулар, KOT, эсеп китептери) жана шаблондун дүкөн жөндөөлөрүн колдонот. Меню жана орнотуу өзгөрүшү мүмкүн. Улангыңыз келеби?
-app_template_wipe_continue	Улантуу
-app_template_wipe_cancel	Жокко чыгаруу
 currency	Валюта
 backup	Камдык көчүрмө
 use	Колдонуу
@@ -465,15 +445,15 @@ copy_report	Отчетту көчүрүү
 counted_cash_ph	Суурмадагы эсептелген акча
 country_tax	Өлкө жана салык
 tax_chrome	Кассадагы салык белгилери
-tax_chrome_help	Өчүк болгондо буйрутма столу GST/салык болжолу саптарын жана «баадагы GST» ордун басуучуларды жашырат. Салык чендери жана Өлкө жана салык жөндөөлөрү калат — белгилерди каалаган убакта кайра күйгүзүңүз. Кээ бир дүкөн шаблондору муну өчүк абалда баштайт.
+tax_chrome_help	Өчүк болгондо буйрутма столу GST/салык болжолу саптарын жана «баадагы GST» ордун басуучуларды жашырат. Салык чендери жана Өлкө жана салык жөндөөлөрү калат — белгилерди каалаган убакта кайра күйгүзүңүз.
 tax_chrome_on	Көрсөтүү
 tax_chrome_off	Жашыруу
 tax_invoice_till	Салыктык эсеп-дүмүрчөк кассадагы
-tax_invoice_help	Өчүк болгондо эсептер накталай чек гана болот жана буйрутма столундагы Салык эсеп-фактурасы / Накталай чек баскычтары жашырылат. Кээ бир дүкөн шаблондору муну өчүк абалда баштайт — Салык эсеп-фактурасын кайра тандоо үчүн Көрсөтүүнү каалаган убакта күйгүзүңүз.
+tax_invoice_help	Өчүк болгондо эсептер накталай чек гана болот жана буйрутма столундагы Салык эсеп-фактурасы / Накталай чек баскычтары жашырылат.
 tax_invoice_on	Көрсөтүү
 tax_invoice_off	Жашыруу
 pay_methods	Төлөм ыкмалары
-pay_methods_help	Төлөм кабыл алууда кайсы баскычтар көрүнөт. Накталай дайыма калат. Кээ бир дүкөн шаблондору Накталай менен гана башталат — бул жерде UPI / Карта / Насыя / Бөлүүнү кайра күйгүзүңүз.
+pay_methods_help	Төлөм кабыл алууда кайсы баскычтар көрүнөт. Накталай дайыма калат.
 create_backup	Камдык көчүрмөнү түзүү
 credit_limit_heading	Кредиттик чек (тандалган кардар же жеткирүүчү)
 delete_party	Тандалган кардарды же жеткирүүчүнү жок кылуу
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Ашканада
 floor_eating	Берилди
 new_category_row	Жаңы категория — товарды сактаганда түзүлөт
 your_category	Сиздин категория
-suggested_category	Сунушталган — биздин тамактардан
 category_search_ph	Категория — сиздикинен издеңиз же жаңысын териңиз
 line_sent_state	Ашканага жиберилди
 cancel_item_short	Жокко чыгаруу
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Баасы ({tax} кошкондо)
 cancel_needs_table	Ашкана алгандан кийин жокко чыгаруу үчүн бул заказды «Зал»дан (стол аркылуу) ачыңыз — кассадагы KOTтор төлөм алынганга чейин чекте калат
 taxable_value	Салык салынуучу маани
 gst_inside_price_note	({tax} кошкондо)
-template_need_download	Тамактардын жалпы сүрөт текчесин (~1459 тамак) жүктөп алыңыз, андан кийин жок аталыштарды менюңузга импорттоңуз.
-template_info	{c} категориялары жана {d} тамактар сүрөттөрү бар, кошууга даяр. Баалар ₹0 башталат — сиздики кийинчерээк орнотуңуз.
-template_importing	Меню импорттолууда…
 template_import_progress	Импорттоо… {d}/{t}
-template_done	Биздин шаблондогу ар бир тамак сиздин менюңузда.
-template_imported	{d} тамактар жана {c} категориялары кошулду — алардын баасын ушул экранда коюңуз
-client_template_imported	{d} тамактар жана {title}ден {c} категориялары кошулду
 resv_heading	Резервдер
 resv_name_ph	Конок аты
 resv_phone_ph	Телефон (милдеттүү эмес)
@@ -1243,9 +1216,6 @@ money_lane_bill	Эсеп: {lane}
 sel_copy	Көчүрүү
 sel_select_all	Баарын тандоо
 sel_copied	Көчүрүлдү
-items_tmpl_khaynjo	Khaynjo товар шаблону
-items_tmpl_named	{name} шаблону
-app_tmpl_named	{name} колдонмо шаблону
 stamp_on	Мөөр: файлда
 pay_qr_on	Төлөм QR: файлда
 pay_qr_off	Төлөм QR: жок
@@ -1254,9 +1224,6 @@ printers_found_none	Принтер табылган жок.
 nav_loading	Жүктөлүүдө…
 kot_copy_from	Көчүрүү булагы
 kot_copy_from_help	Ошол түрдүн ар бир сабынын өлчөмүн, калыңдыгын жана тегиздөөсүн бул түргө көчүрөт. Бул түр өз баннерин, товар префиксин жана сызылышын сактайт. Сактоо үчүн KOT форматын сактаңыз.
-items_tmpl_heading	Товар үлгүлөрү
-items_tmpl_help	Менюңуз үчүн тамактар, категориялар жана сүрөттөр. Дүкөн жөндөөлөрү жана кызматкерлер ошол бойдон калат.
-public_tmpl_help	Каалаган адам жүктөп ала турган баштапкы менюлар. Интернет бир жолу керек.
 msg_storage_not_ready	Маалымат базасы даяр эмес
 msg_storage_restart	Маалымат базасы даяр эмес — колдонмону кайра иштетиңиз
 msg_staff_name_needed	Кызматкердин атын же колдонуучу атын жазыңыз, же тизмеден тандаңыз
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager сүрөт та�
 msg_android_printmanager_refused_the_job	Android PrintManager тапшырманы четке какты
 msg_android_has_no_system_printer	Android'де ашкана чектери үчүн системалык принтер драйверлери жок — Орнотуулар → Принтерлер бөлүмүндө тармак дарегин (host:9100) колдонуңуз
 msg_android_print_service_is_only	Android басып чыгаруу кызматы Android'де гана бар
-msg_app_template_is_not_offered	Колдонмо шаблону азыр сунушталбайт
 msg_area_order_saved	Аймактардын тартиби сакталды
 msg_at_most_custom_bill_lines	Эсепте эң көп {n} өз сап
 msg_at_most_custom_kot_lines	Эң көп {n} өз KOT сабы
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Булуттагы камдык көчүрмө өчү�
 msg_device_gone	Түзмөк жоголду
 msg_diagnostics_level	Диагностика деңгээли: {level}
 msg_diagnostics_not_ready	Диагностика даяр эмес
-msg_downloaded_shelf_is_empty	Жүктөлгөндөр текчеси бош
 msg_encode_webp	WebP коддоо: {e}
 msg_enter_seconds_as_a_number	Секунддарды сан менен киргизиңиз (3–60)
 msg_factor_must_be_a_number	Коэффициент 0дөн чоң сан болушу керек
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Коноктун аты керек
 msg_guests_can_t_be_negative	Коноктордун саны терс боло албайт
 msg_guests_must_be_a_whole	Коноктордун саны бүтүн сан болушу керек
 msg_icon_selected_tap_save_brand	Сүрөтчө тандалды — «Брендди сакта» баскычын басыңыз
-msg_importing_the_menu_template_on	Меню шаблону дүкөндүн түзмөгүнө импорттолууда…
 msg_items_must_be_a_number	Товарлар сан болушу керек (1–100)
 msg_local_wipe_done_cloud_delete	Жергиликтүү тазалоо бүттү; булуттан өчүрүү үчүн кирүү сеансы керек
 msg_login_saved_for	{who} үчүн логин сакталды
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Төлөм QR коду тазаланды
 msg_photo_selected	Сүрөт тандалды: {file}
 msg_pick_a_category_first	Адегенде категорияны тандаңыз
 msg_pick_a_party_first_parties	Адегенде тарапты тандаңыз («Тараптар» өтмөгү)
-msg_pick_a_public_template	Ачык шаблонду тандаңыз
 msg_pick_a_staff_member_to	Көчүрүү үчүн кызматкерди тандаңыз — Ээсин эмес
-msg_pick_a_template	Шаблонду тандаңыз
 msg_pick_who_to_edit_first	Адегенде кимди түзөтүүнү тандаңыз — андан кийин «Тандалган алып салуу»
 msg_picker_cancelled	Тандоо жокко чыгарылды
 msg_preset	Даяр жөндөө: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} чекти толугу менен кабыл 
 msg_empty_file	Файл бош
 msg_unknown_guest_list	Белгисиз конок тизмеси '{other}'
 msg_party_not_found	Тарап табылган жок
-msg_unknown_menu_template	Белгисиз меню үлгүсү '{template_id}'
 msg_csv_must_be_utf_8	CSV UTF-8 тексти болушу керек
 msg_unknown_bank_movement	Белгисиз банк кыймылы
 msg_branch_not_found	Филиал табылган жок
 msg_only_owner_or_admin_can	Тарыхты Ээси же Админ гана тазалай алат
 msg_that_item_is_no_longer	Ал товар Товарлар бөлүмүндө жок
-msg_private_code_must_be_digits	Жеке код {PRIVATE_CODE_LEN} сандан турушу керек
-msg_private_code_must_be_digits_2	Жеке код сандардан гана турушу керек
-msg_unsupported_catalogue_index_schema_want	Колдоого алынбаган каталог индексинин схемасы {n} (керек: {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Колдоого алынбаган каталог манифестинин схемасы {n} (керек: {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Каталог манифестинде id жок
-msg_catalogue_manifest_missing_title	Каталог манифестинде аталыш жок
-msg_template_id_required	Үлгүнүн id'си керек
-msg_unsafe_catalogue_path	Коопсуз эмес каталог жолу '{rel}'
-msg_download_state	жүктөө абалы: {e}
-msg_checksum_mismatch	Текшерүү суммасы дал келбейт: {rel}
-msg_unsupported_items_index_schema_want	Колдоого алынбаган товар индексинин схемасы {n} (керек: {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Текче пакеттери ачык гана боло алат
-msg_stub_template	убактылуу үлгү: {e}
-msg_catalogue_manifest_missing_template	Каталог манифестинде үлгү жок
-msg_template_checksum_mismatch	Үлгүнүн текшерүү суммасы дал келбейт
-msg_no_template_json_in	{path} ичинде template.json жок
 msg_currency_scale_overflow	Валюта масштабы ашып кетти
 msg_amount_overflow	Сумма өтө чоң
 msg_money_overflow	Акча эсеби ашып кетти
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Туура эмес сумма
 msg_too_many_decimal_places	Үтүрдөн кийин сандар өтө көп
 msg_invalid_percent	Туура эмес пайыз
 msg_percent_must_be_between_0	Пайыз 0 менен 100дүн ортосунда болушу керек
-msg_this_template_is_for_not	Бул үлгү Khaynjo үчүн эмес, {app} үчүн
-msg_this_template_needs_a_newer	Бул үлгүгө жаңыраак Khaynjo керек — адегенде колдонмону жаңыртыңыз
 msg_windows_did_not_allow_it	Windows уруксат берген жок (админ суроосу четке кагылды)
 msg_the_firewall_rule_was_not	Брандмауэр эрежеси кошулган жок — бул PC'нин админ аккаунтун башкарган кишиден сураңыз
 msg_no_admin_prompt_on_this	Бул компьютерде админ суроосу жок (pkexec: {e}) — брандмауэрде TCP {DEFAULT_PORT} жана UDP {DISCOVERY_PORT} ачыңыз
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	1ден 20га чейин сыяктуу сандар�
 msg_add_at_most_200_tables	Бир жолу эң көп 200 стол кошуңуз
 msg_stock_move_missing_id	stock.move ичинде id жок
 msg_stock_ran_out_while_charging	{product_id} төлөнүп жатканда запас түгөндү
-msg_read	Окуу {path}: {e}
-msg_write	Жазуу {path}: {e}
-msg_only_the_owner_can_export	Дүкөндү үлгү катары Ээси гана экспорттой алат
-msg_is_not_empty	{path} бош эмес
-msg_scheme_names_an_item_that	{scheme} схемасында менюда жок товар аталган
-msg_no_usable_template_json_in	{path} ичинде жарактуу template.json жок: {e}
-msg_tax_rate_must_be_between_2	Салык ставкасы {name}: 0% менен 100%дын ортосунда болушу керек
-msg_recipe_names_not_in_this	{dish}: рецептте {item} аталган — бул үлгүдө жок
-msg_scheme_no_item_named	{scheme} схемасы: {name} аттуу товар жок
-msg_shop_logo	Дүкөн логотиби: {e}
-msg_unknown_staff_role	Белгисиз кызматкер ролу '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json ичинде белгисиз kot_slip '{other}'
 msg_write_thumb	Миниатюраны жазуу: {e}
 msg_type_the_amount_first	Адегенде сумманы жазыңыз
 msg_only_one_way_can_be	Бир гана ыкманы бош калтырууга болот (калганын ал алат)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Бирдик которууну кошуу
 msg_xtill_adjust_stock	Запасты оңдоо
 msg_xtill_allergens	Аллергендер
 msg_xtill_amend_sales	Сатууларды оңдоо
-msg_xtill_apply_app_template	Колдонмо үлгүсүн колдонуу
-msg_xtill_apply_shop_defaults	Дүкөндүн демейки жөндөөлөрүн колдонуу
 msg_xtill_apply_start_template	Баштапкы үлгүнү колдонуу
 msg_xtill_area_picker	Аймак тандагыч
 msg_xtill_ask_for_the_bill	Конок эсебин суроо
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Столду бошотуу
 msg_xtill_frequent_items_settings	Көп колдонулган товарлардын жөндөөлөрү
 msg_xtill_hold_course	Тамакты кармоо
 msg_xtill_import_a_branch_day	Филиалдын күнүн импорттоо
-msg_xtill_import_a_menu_template	Меню үлгүсүн импорттоо
 msg_xtill_import_aggregator_orders	Агрегатор заказдарын импорттоо
 msg_xtill_import_from_csv	CSV'ден импорттоо
-msg_xtill_import_the_menu_template	Меню үлгүсүн импорттоо
 msg_xtill_import_transfer	Которууну импорттоо
 msg_xtill_issue_voucher	Ваучерди чыгаруу
 msg_xtill_log_expenses	Чыгымдарды жазуу

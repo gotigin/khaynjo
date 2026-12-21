@@ -679,8 +679,6 @@ So “this tab is active” **cannot** be expressed by leaving a Button focused 
 
    **Khaynjo — defer `reload_all` / `books_overview` on the NextFrame after the tap** — `schedule_deferred_reload_all` / `schedule_deferred_books_overview` (`impl_02.rs`; honoured in `main_impl.rs`). History clear, business-day mode, onboarding finish, owner wipe (trading-only), Buy / expense / party write-offs: status + light chrome on the click frame; heavy SQLite on the next. Do not call `refresh_books_overview` inside a `books_op` closure on the same frame as `sync_chrome`.
 
-   **Khaynjo Export template — CLI done, in-app button still open (2026-11-27)** — `Store::export_app_template` mirrors `kumkaj-khaynjo --export-template`. Not wired under Settings → Shop templates yet: needs owner-only **empty** output folder pick (reject non-empty dirs), progress for large photo packs, and Android handoff to support / catalogue (`ui_script.rs` control + i18n). Use CLI until then: `apps/khaynjo/docs/CATALOGUE_URLS.md`.
-
    **Pair finish:** `client_pair` HTTP stays on a worker; applying the sync snapshot (`net::apply_snapshot`) must also stay off the UI thread (`LanOnce::PairApplied`) — a busy shop’s SQLite replace froze Android for seconds after “Pair now”. **Soft keyboard on ClientPair / Lock:** do not run a full `sync_chrome` (locale + Settings SQL) while a text field holds focus — that rebuild hid the IME; digits still go into the field, Pair/Unlock triggers a real sync. **Server pairing digits** in Settings (`pairing_code_value`) are a selectable `WrapLabel` (display/copy only — use **Copy pairing code**); the Client types into `client_code_input` (`FieldInput`, `is_numeric_only`). Cursor rule: `.cursor/rules/busy-action-chrome.mdc`.
 7e. **A sheet that fills the window never dismissed (Khaynjo, 2026-11-07)** — Makepad's `Modal` closes on a release outside `content`; Add dishes and the UPI QR set `content` to Fill, so nothing was outside and the dimmed area did nothing. The app decides from the visible sheet (`sheet_press_target` / `sheet_press_closes`): a press on the dim or on Done closes at once; a press on the dishes owns the whole gesture (a scroll ending outside or over Done never closes). While a sheet is open, nav-tab drag, the rail divider, Floor area drag, sidebar drag, printer-row taps and edge swipes do not start under it; mouse Back/Forward still run and `navigate_back` closes the sheet first. Dropdowns are never modals (§ Dropdowns, pick lists and tips): the Floor Columns pick used to be a clear-backdrop `Modal` and outlived its state.
 7f. **Fit Overlay + Fill layer = zero-height or collapsed row** — In a `flow: Overlay` view with `height: Fit`, a `height: Fill` child gets the height used *so far*. A background layer drawn before the content gets zero (no card, no ageing colour on Kitchen tickets) or a wrong height while a list scrolls (Add dishes rows drew as thick bars). Give the card a fixed height that matches its list pitch (`ProductCard` 176, `KotCard` 200 / `KOT_ROW` 208), or make the background the list item's own (`RoundedView` root; one template per state, e.g. SuggestList `Item` / `ItemSel`). A Fill layer *after* the height-giving child (a hit button) is fine.
@@ -1200,7 +1198,7 @@ this machine (or the LAN); what is deployed or released talks only to production
   optimised, and Android has no environment.
   - A **development build** talks only to the local stack: Firebase Auth REST to the Auth Emulator
     (`http://<host>:<auth>/identitytoolkit.googleapis.com/v1`; it accepts the public API key), the
-    cloud API `http://<host>:<api>`, `/account` and `/shop` (Khaynjo also `/v1/catalogue`) on the
+    cloud API `http://<host>:<api>`, `/account` and `/shop` on the
     site preview `http://<host>:<site>`. Khaynjo's WhatsApp Cloud goes to a dead end
     (`http://<host>:9`): Test / Send fail as a network error and never reach Meta. Ports:
     `KUMKAJ_DEV_AUTH_PORT` / `_API_PORT` / `_SITE_PORT` in `apps/<app>/env/development.env` (= the
@@ -1217,9 +1215,9 @@ this machine (or the LAN); what is deployed or released talks only to production
   - A **release build** (`KUMKAJ_ENV=production`: every package script, `windows-dev.sh prod`)
     talks only to production and holds no dev host or port: `production.env` naming a
     `KUMKAJ_DEV_*` key fails the build, and `KUMKAJ_DEV_HOST` is ignored.
-  - **Overrides** — `<APP>_CLOUD_API_BASE` (and `KHAYNJO_CATALOGUE_BASE`): a development build
+  - **Overrides** — `<APP>_CLOUD_API_BASE`: a development build
     follows only http(s) on this machine or the LAN, a release build only https on a public host;
-    anything else is ignored with one log line. `KHAYNJO_CATALOGUE_DIR` (a file mirror) is as before.
+    anything else is ignored with one log line.
   - **Sessions** — a saved sign-in (`cloud_auth.secret`) carries the Auth it came from
     (`<env>|<identity base>`); one from another origin counts as signed out — never sent, refreshed
     or synced. A file from before 2026-12-10 (no origin) counts as production's: release users stay
@@ -1613,21 +1611,13 @@ applied by `scripts/apply-android-activity-bridge.sh` before an Android build:
 Because the receipt file is under `getFilesDir`, another app cannot open it
 without a `FileProvider`; the share sheet and clipboard carry the text.
 
-**Desktop packages (Windows MSI / portable, Linux) and Android APK/AAB** ship
-both `assets/items` (dish photo shelf) and `assets/templates` (e.g. Rajdhani).
-Desktop stages them beside the app (`copy_app_menu_assets_if_present` in
-`scripts/windows-env.sh`; MSI via `scripts/build-msi.sh`). Android packs the
-same two folders into the APK (`apply-android-activity-bridge.sh` →
-cargo-makepad) and extracts them into the app files dir on Server open so
-`catalogue_root` / `templates_root` match desktop. Menu → **Item templates →
-Templates** hides only when the shelf is neither bundled nor expected
-from the CDN and the public catalogue list is empty. Authored packs (Rajdhani)
-are rows on that same public list, not files in these folders.
-**Shelf** / **named client** imports run on the Server and copy each photo
-into `item_images` as `custom:…`; Clients pull missing photos over LAN
-(`GET /item-image`) into a local cache. Initials show only until that fetch
-lands, or when the Server itself has no file for the key. How to add a
-client template: `apps/khaynjo/assets/templates/README.md`.
+**Menu photos.** Packages ship no dish photo shelf and no templates
+(removed 2026-12-21). A dish photo is the owner's own (`custom:…` under
+`item_images`); Clients pull missing photos over LAN (`GET /item-image`)
+into a local cache. Shops set up before then may still hold `shelf:…`
+keys: `Store::materialize_shelf_photos` copies them into `item_images`
+from an older install's shelf (data dir or beside the program) when one is
+there.
 
 `arboard` is a desktop-only dependency — it does not compile for Android,
 and being unconditional it used to break the Android build outright. (`rfd`

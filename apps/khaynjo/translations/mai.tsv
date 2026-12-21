@@ -26,7 +26,7 @@ settle_cash	नकद मिलाउ
 settle_card	कार्ड मिलाउ
 items	मेनू आ सामान
 nav_items	मेनू
-items_help	बदलबाक लेल सामानपर टैप करू। नव सामान फॉर्म खाली करैत अछि। हमर व्यंजन खोजू वा अपन नाम आ फोटो लिखू, दाम राखू (0 सेहो ठीक), तखन जोड़ू। पहिने दर्ज बिक्री ओही नामसँ रहैत अछि जाहिसँ बिल बनल छल।
+items_help	बदलबाक लेल सामानपर टैप करू। नव सामान फॉर्म खाली करैत अछि। पहिने दर्ज बिक्री ओही नामसँ रहैत अछि जाहिसँ बिल बनल छल।
 add_item	सामान जोड़ू
 new_item	नव सामान
 adding_item	नव सामान जोड़ि रहल छी
@@ -342,26 +342,6 @@ server_remove_pin_ph	सर्वर हटेबाक लेल मालि�
 only_owner_remove_server	केवल मालिक सर्वर हटा सकैत छथि
 owner_pin_remove_server	ई सर्वर हटेबाक लेल मालिकक PIN चाही
 device_setup_help	ई डिवाइस दूकान (सर्वर) वा अतिरिक्त टिल (क्लाइंट) भऽ सकैत अछि। एक खोललासँ दोसर नहि मिटैत अछि। जोड़ल क्लाइंट दूकान याद रखैत अछि — प्रत्येक रीस्टार्ट पर जोड़बाक कोड नहि। अखन सर्वर नहि रहलासँ «बैकअप बहाल करू» अहाँक चुनल फाइलसँ बही खोलैत अछि (जाँच सेटिंग्स बहाली सन)।
-app_template_heading	दोकान टेम्पलेट
-app_template_blurb	एकटा शुरुआती मेनू चुनू। छोड़ला पर दुकान खाली रहत।
-app_template_skip	एखन छोड़ू
-app_template_status	सर्वर तैयार अछि — टेम्पलेट आयात करू, वा छोड़ि दिअ
-app_template_importing	{title} लगा रहल छी…
-app_template_downloading	टेम्पलेट डाउनलोड भ' रहल अछि…
-app_template_download_progress	डाउनलोड भ' रहल अछि… {p}% ({d} / {t})
-app_template_download_paused	फेर सँ शुरू करबाक लेल पुनः आयात करू — पूर्ण फाइल राखल जाइत अछि
-app_template_public_hdr	टेम्पलेट
-app_template_public_hint	सूची लोड करबाक लेल ई हिस्सा खोलू (एक बेर इंटरनेट चाही)।
-app_template_code_not_found	टेम्पलेट नहि भेटल
-app_template_need_internet	टेम्पलेट डाउनलोड करबाक लेल इंटरनेट चाही
-app_template_import_selected	चुनल आयात करू
-app_template_import	आयात करू
-app_template_from_device	एहि डिवाइस सँ आयात करू
-app_template_from_device_help	ओ फोल्डर चुनू जाहिमे template.json हो (shop_defaults.json हो तँ ओहो)।
-settings_app_tmpl_note	फेर सँ आयात कएला पर बिक्री, KOT आ खाता साफ भऽ जाइत अछि, तखन पैकक दोकान सेटिंग लागू होइत अछि। केवल मेनू बला टेम्पलेट: «मेनू» → «आइटम टेम्पलेट»।
-app_template_wipe_warn	एहि सँ बहीक कारोबारी डेटा (बिक्री, KOT, खाता) साफ भऽ जाएत आ टेम्पलेटक दोकान सेटिंग लागू होएत। मेनू आ सेटअप बदलि सकैत अछि। आगाँ बढ़ू?
-app_template_wipe_continue	आगाँ बढ़ू
-app_template_wipe_cancel	रद्द
 currency	मुद्रा
 backup	बैकअप
 use	उपयोग करू
@@ -465,15 +445,15 @@ copy_report	रिपोर्ट कॉपी करू
 counted_cash_ph	दराजमे गिनल नकद
 country_tax	देश आ कर
 tax_chrome	टिलपर कर लेबल
-tax_chrome_help	बन्द रहलापर, ऑर्डर डेस्क GST/करक अनुमानक पाँती आ मूल्यमे-GST प्लेसहोल्डर नुका दैत अछि। करक दर आ देश आ कर सेटिंग बनल रहैत अछि — लेबल कखनो फेर सँ चालू करू। किछु दोकान टेम्पलेट एकरा बन्द राखि आरम्भ होइत अछि।
+tax_chrome_help	बन्द रहलापर, ऑर्डर डेस्क GST/करक अनुमानक पाँती आ मूल्यमे-GST प्लेसहोल्डर नुका दैत अछि। करक दर आ देश आ कर सेटिंग बनल रहैत अछि — लेबल कखनो फेर सँ चालू करू।
 tax_chrome_on	देखाउ
 tax_chrome_off	नुकाउ
 tax_invoice_till	टिलपर कर चालान
-tax_invoice_help	बन्द रहलापर, बिल केवल नगद मेमो होइत अछि आ ऑर्डर डेस्कपर कर चालान / नगद मेमो चिप नुकायल रहैत अछि। किछु दोकान टेम्पलेट एकरा बन्द राखि आरम्भ होइत अछि — कर चालान फेर चुनबाक लेल देखाउ कखनो चालू करू।
+tax_invoice_help	बन्द रहलापर, बिल केवल नगद मेमो होइत अछि आ ऑर्डर डेस्कपर कर चालान / नगद मेमो चिप नुकायल रहैत अछि।
 tax_invoice_on	देखाउ
 tax_invoice_off	नुकाउ
 pay_methods	भुगतानक तरीका
-pay_methods_help	भुगतान लिअ पर कोन चिप देखाइत अछि। नगद सदिखन रहैत अछि। किछु दोकान टेम्पलेट केवल नगद सँ आरम्भ होइत अछि — UPI / कार्ड / उधार / बँटवारा एतय फेर चालू करू।
+pay_methods_help	भुगतान लिअ पर कोन चिप देखाइत अछि। नगद सदिखन रहैत अछि।
 create_backup	बैकअप बनाउ
 credit_limit_heading	उधार सीमा (चुनल / नाम देल पार्टी)
 delete_party	चुनल पार्टी मेटाउ
@@ -1023,7 +1003,6 @@ floor_in_kitchen	भनसामे
 floor_eating	परसल
 new_category_row	नव श्रेणी — सामान सहेजलापर बनत
 your_category	अहाँक श्रेणी
-suggested_category	सुझाव — हमर व्यंजनसँ
 category_search_ph	श्रेणी — अपन खोजू वा नव लिखू
 line_sent_state	भनसाकेँ पठाओल
 cancel_item_short	रद्द
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	दाम ({tax} सहित)
 cancel_needs_table	भनसा धरि पहुँचलाक बाद रद्द करबाक लेल ई ऑर्डर फ्लोरसँ (टेबल) खोलू — काउंटरक KOT भुगतान लेबा धरि टिकटपर रहैत अछि
 taxable_value	करयोग्य मूल्य
 gst_inside_price_note	({tax} सहित)
-template_need_download	व्यंजनक सार्वजनिक फोटो शेल्फ (~1,459 व्यंजन) डाउनलोड करू, फेर जे नाम नहि अछि से अपन मेनू मे आयात करू।
-template_info	{c} श्रेणी आ फोटो सहित {d} व्यंजन, जोड़बाक लेल तैयार। दाम ₹0 सँ शुरू — बादमे अपन राखू।
-template_importing	मेनू आयात कऽ रहल छी…
 template_import_progress	आयात कऽ रहल छी… {d}/{t}
-template_done	हमर टेम्पलेटक प्रत्येक व्यंजन अहाँक मेनूमे अछि।
-template_imported	{d} व्यंजन आ {c} श्रेणी जोड़ल — एही स्क्रीनपर ओकर दाम राखू
-client_template_imported	{title} सँ {d} व्यंजन आ {c} श्रेणी जोड़ल
 resv_heading	आरक्षण
 resv_name_ph	अतिथिक नाम
 resv_phone_ph	फोन (वैकल्पिक)
@@ -1243,9 +1216,6 @@ money_lane_bill	बिल: {lane}
 sel_copy	कॉपी करू
 sel_select_all	सभ चुनू
 sel_copied	कॉपी भ' गेल
-items_tmpl_khaynjo	Khaynjo वस्तु टेम्पलेट
-items_tmpl_named	{name} टेम्पलेट
-app_tmpl_named	{name} ऐप टेम्पलेट
 stamp_on	मोहर: फाइलमे अछि
 pay_qr_on	भुगतान QR: फाइलमे अछि
 pay_qr_off	भुगतान QR: नहि
@@ -1254,9 +1224,6 @@ printers_found_none	कोनो प्रिंटर नहि भेटल।
 nav_loading	लोड भ' रहल अछि…
 kot_copy_from	एहिसँ कॉपी करू
 kot_copy_from_help	ओहि प्रकारक प्रत्येक पाँतिक आकार, मोटाइ आ संरेखण एहिमे कॉपी करैत अछि। ई प्रकार अपन बैनर, वस्तु उपसर्ग आ काट-रेखा रखैत अछि। रखबाक लेल KOT फॉर्मेट सहेजू।
-items_tmpl_heading	आइटम टेम्पलेट
-items_tmpl_help	अहाँक मेनू लेल व्यंजन, श्रेणी आ फोटो। दोकानक सेटिंग आ स्टाफ जेहन अछि तेहने रहैत अछि।
-public_tmpl_help	आरम्भिक मेनू जे केओ डाउनलोड क' सकैत अछि। एक बेर इंटरनेट चाही।
 msg_storage_not_ready	दोकानक बही एखन धरि नहि खुजल अछि
 msg_storage_restart	दोकानक बही एखन धरि नहि खुजल अछि — ऐप फेरसँ शुरू करू
 msg_staff_name_needed	कर्मचारीक नाम वा उपयोगकर्ता नाम लिखू, वा सूचीसँ चुनू
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager छविक छ
 msg_android_printmanager_refused_the_job	Android PrintManager छपाइ काज अस्वीकार केलक
 msg_android_has_no_system_printer	Android मे भनसाक टिकट लेल सिस्टम प्रिंटर ड्राइवर नहि अछि — सेटिंग → प्रिंटर मे नेटवर्क पता (host:9100) प्रयोग करू
 msg_android_print_service_is_only	Android छपाइ सेवा केवल Android पर अछि
-msg_app_template_is_not_offered	ऐप टेम्पलेट एखन उपलब्ध नहि अछि
 msg_area_order_saved	क्षेत्रक क्रम सहेजल गेल
 msg_at_most_custom_bill_lines	बिल मे अधिकतम {n} अपन पंक्ति
 msg_at_most_custom_kot_lines	KOT मे अधिकतम {n} अपन पंक्ति
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	क्लाउड बैकअप मेटा रह
 msg_device_gone	डिवाइस नहि रहल
 msg_diagnostics_level	डायग्नोस्टिक्स स्तर: {level}
 msg_diagnostics_not_ready	डायग्नोस्टिक्स तैयार नहि अछि
-msg_downloaded_shelf_is_empty	डाउनलोड कएल शेल्फ खाली अछि
 msg_encode_webp	WebP एन्कोड: {e}
 msg_enter_seconds_as_a_number	सेकेंड संख्या मे लिखू (3–60)
 msg_factor_must_be_a_number	गुणक संख्या होएबाक चाही > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	अतिथिक नाम आवश्यक
 msg_guests_can_t_be_negative	अतिथि ऋणात्मक नहि भऽ सकैत छथि
 msg_guests_must_be_a_whole	अतिथिक संख्या पूर्ण संख्या होएबाक चाही
 msg_icon_selected_tap_save_brand	आइकन चुनल गेल — «ब्रांड सहेजू» दबाउ
-msg_importing_the_menu_template_on	दोकानक डिवाइस पर मेनू टेम्पलेट आयात भऽ रहल अछि…
 msg_items_must_be_a_number	सामानक संख्या अंक होएबाक चाही (1–100)
 msg_local_wipe_done_cloud_delete	स्थानीय मेटाएब भऽ गेल; क्लाउड सँ मेटाएबा लेल साइन-इन सत्र चाही
 msg_login_saved_for	{who} लेल लॉगिन सहेजल गेल
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	भुगतान QR हटाओल गेल
 msg_photo_selected	फोटो चुनल गेल: {file}
 msg_pick_a_category_first	पहिने एकटा श्रेणी चुनू
 msg_pick_a_party_first_parties	पहिने एकटा पार्टी चुनू («पार्टी» टैब)
-msg_pick_a_public_template	एकटा सार्वजनिक टेम्पलेट चुनू
 msg_pick_a_staff_member_to	कॉपी करबा लेल कोनो कर्मचारी चुनू — मालिक नहि
-msg_pick_a_template	एकटा टेम्पलेट चुनू
 msg_pick_who_to_edit_first	पहिने चुनू जे ककरा बदलबाक अछि — तखन «चुनल हटाउ»
 msg_picker_cancelled	चुनाव रद्द भेल
 msg_preset	प्रीसेट: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} पूरा टिकट नहि लेल�
 msg_empty_file	खाली फाइल
 msg_unknown_guest_list	अनचिन्हार अतिथि सूची '{other}'
 msg_party_not_found	पार्टी नहि भेटल
-msg_unknown_menu_template	अनचिन्हार मेनू टेम्पलेट '{template_id}'
 msg_csv_must_be_utf_8	CSV केँ UTF-8 पाठ हेबाक चाही
 msg_unknown_bank_movement	अनचिन्हार बैंक लेनदेन
 msg_branch_not_found	शाखा नहि भेटल
 msg_only_owner_or_admin_can	इतिहास मात्र मालिक वा एडमिन मेटा सकैत छथि
 msg_that_item_is_no_longer	ई सामान आब «सामान»मे नहि अछि
-msg_private_code_must_be_digits	निजी कोड {PRIVATE_CODE_LEN} अंकक हेबाक चाही
-msg_private_code_must_be_digits_2	निजी कोडमे मात्र अंक हेबाक चाही
-msg_unsupported_catalogue_index_schema_want	असमर्थित कैटलॉग इंडेक्स स्कीमा {n} (चाही {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	असमर्थित कैटलॉग मैनिफेस्ट स्कीमा {n} (चाही {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	कैटलॉग मैनिफेस्टमे id नहि अछि
-msg_catalogue_manifest_missing_title	कैटलॉग मैनिफेस्टमे शीर्षक नहि अछि
-msg_template_id_required	टेम्पलेट id चाही
-msg_unsafe_catalogue_path	असुरक्षित कैटलॉग पथ '{rel}'
-msg_download_state	डाउनलोड स्थिति: {e}
-msg_checksum_mismatch	चेकसम नहि मिलल: {rel}
-msg_unsupported_items_index_schema_want	असमर्थित सामान इंडेक्स स्कीमा {n} (चाही {SCHEMA_V1})
-msg_shelf_packs_are_public_only	शेल्फ पैक मात्र सार्वजनिक होइत अछि
-msg_stub_template	प्रारंभिक टेम्पलेट: {e}
-msg_catalogue_manifest_missing_template	कैटलॉग मैनिफेस्टमे टेम्पलेट नहि अछि
-msg_template_checksum_mismatch	टेम्पलेट चेकसम नहि मिलल
-msg_no_template_json_in	{path}मे template.json नहि अछि
 msg_currency_scale_overflow	मुद्रा स्केल ओवरफ्लो
 msg_amount_overflow	राशि ओवरफ्लो
 msg_money_overflow	पाइ ओवरफ्लो
@@ -1717,8 +1662,6 @@ msg_invalid_amount	अमान्य राशि
 msg_too_many_decimal_places	दशमलवक बाद बहुत अंक
 msg_invalid_percent	अमान्य प्रतिशत
 msg_percent_must_be_between_0	प्रतिशत 0 सँ 100 क बीच हेबाक चाही
-msg_this_template_is_for_not	ई टेम्पलेट {app} लेल अछि, Khaynjo लेल नहि
-msg_this_template_needs_a_newer	एहि टेम्पलेटकेँ नव Khaynjo चाही — पहिने ऐप अपडेट करू
 msg_windows_did_not_allow_it	Windows एकर अनुमति नहि देलक (एडमिन प्रॉम्प्ट अस्वीकार भेल)
 msg_the_firewall_rule_was_not	फायरवॉल नियम नहि जुड़ल — जे एहि PC क एडमिन खाता चलबैत छथि हुनकासँ पूछू
 msg_no_admin_prompt_on_this	एहि कंप्यूटरपर एडमिन प्रॉम्प्ट नहि (pkexec: {e}) — एकर फायरवॉलमे TCP {DEFAULT_PORT} आ UDP {DISCOVERY_PORT} खोलू
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	1 सँ 20 जकाँ संख्या प्र�
 msg_add_at_most_200_tables	एक बेरमे अधिकतम 200 टेबुल जोड़ू
 msg_stock_move_missing_id	stock.move मे id नहि अछि
 msg_stock_ran_out_while_charging	{product_id} क दाम लैत काल स्टॉक खतम भ' गेल
-msg_read	पढ़ू {path}: {e}
-msg_write	लिखू {path}: {e}
-msg_only_the_owner_can_export	दोकानकेँ टेम्पलेट रूपमे मात्र मालिक निर्यात क' सकैत छथि
-msg_is_not_empty	{path} खाली नहि अछि
-msg_scheme_names_an_item_that	योजना {scheme} मे एहन सामान अछि जे आब मेनूमे नहि अछि
-msg_no_usable_template_json_in	{path} मे उपयोगी template.json नहि: {e}
-msg_tax_rate_must_be_between_2	कर दर {name}: 0% सँ 100% क बीच हेबाक चाही
-msg_recipe_names_not_in_this	{dish}: रेसिपीमे {item} अछि — एहि टेम्पलेटमे नहि
-msg_scheme_no_item_named	योजना {scheme}: {name} नामक कोनो सामान नहि
-msg_shop_logo	दोकानक लोगो: {e}
-msg_unknown_staff_role	अनचिन्हार कर्मचारी भूमिका '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json मे अनचिन्हार kot_slip '{other}'
 msg_write_thumb	थंबनेल लिखू: {e}
 msg_type_the_amount_first	पहिने राशि लिखू
 msg_only_one_way_can_be	मात्र एकटा तरीका खाली छोड़ल जा सकैत अछि (ओ बाँकी लैत अछि)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	इकाई रूपांतरण जोड़
 msg_xtill_adjust_stock	भंडार समायोजित करू
 msg_xtill_allergens	एलर्जी करयवला तत्व
 msg_xtill_amend_sales	बिक्री संशोधित करू
-msg_xtill_apply_app_template	ऐप टेम्पलेट लागू करू
-msg_xtill_apply_shop_defaults	दोकानक डिफ़ॉल्ट सेटिंग लागू करू
 msg_xtill_apply_start_template	शुरुआती टेम्पलेट लागू करू
 msg_xtill_area_picker	क्षेत्र चयन
 msg_xtill_ask_for_the_bill	बिल माँगू
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	टेबल खाली करू
 msg_xtill_frequent_items_settings	बेर-बेर लेल जायवला सामानक सेटिंग
 msg_xtill_hold_course	कोर्स रोकू
 msg_xtill_import_a_branch_day	शाखाक दिन आयात करू
-msg_xtill_import_a_menu_template	मेनू टेम्पलेट आयात करू
 msg_xtill_import_aggregator_orders	एग्रीगेटर ऑर्डर आयात करू
 msg_xtill_import_from_csv	CSV सँ आयात करू
-msg_xtill_import_the_menu_template	ई मेनू टेम्पलेट आयात करू
 msg_xtill_import_transfer	स्थानांतरण आयात करू
 msg_xtill_issue_voucher	वाउचर जारी करू
 msg_xtill_log_expenses	खर्च दर्ज करू

@@ -55,11 +55,6 @@ pub const BUILD: Build = if cfg!(kumkaj_dev) {
 /// Run-time override of the cloud API base (ops: another task's address).
 /// Followed only on this build's own side — see [`check_override`].
 pub const CLOUD_API_BASE_ENV: &str = "KHAYNJO_CLOUD_API_BASE";
-// BEGIN khaynjo-only
-/// Run-time override of the catalogue base, same rule. A file mirror with no
-/// network at all is `KHAYNJO_CATALOGUE_DIR` (`catalogue_remote`).
-pub const CATALOGUE_BASE_ENV: &str = "KHAYNJO_CATALOGUE_BASE";
-// END khaynjo-only
 
 #[cfg(not(kumkaj_dev))]
 mod side {
@@ -79,7 +74,6 @@ mod side {
     pub const IDP_GITHUB: Option<(&str, &str)> =
         Some(("https://github.com/login/oauth/authorize", "https://github.com/login/oauth/access_token"));
     // BEGIN khaynjo-only
-    pub const CATALOGUE_BASE: &str = "https://khaynjo.com/v1/catalogue";
     pub const GRAPH_HOST: &str = "https://graph.facebook.com";
     // END khaynjo-only
 }
@@ -128,13 +122,6 @@ mod side {
     pub const IDP_MICROSOFT: Option<(&str, &str)> = None;
     pub const IDP_GITHUB: Option<(&str, &str)> = None;
     // BEGIN khaynjo-only
-    pub const CATALOGUE_BASE: &str = concat!(
-        "http://",
-        env!("KUMKAJ_DEV_HOST"),
-        ":",
-        env!("KUMKAJ_DEV_SITE_PORT"),
-        "/v1/catalogue"
-    );
     /// A dead end on the dev host (the discard port): WhatsApp Test / Send
     /// fail as a network error and never reach Meta.
     pub const GRAPH_HOST: &str = concat!("http://", env!("KUMKAJ_DEV_HOST"), ":9");
@@ -180,13 +167,6 @@ pub fn shop_url() -> &'static str {
 }
 
 // BEGIN khaynjo-only
-/// The menu catalogue (no trailing `/`): production, or the local site.
-/// [`CATALOGUE_BASE_ENV`] may point it elsewhere on the same side.
-pub fn catalogue_base() -> String {
-    let raw = std::env::var(CATALOGUE_BASE_ENV).ok();
-    resolve(CATALOGUE_BASE_ENV, raw.as_deref(), side::CATALOGUE_BASE, BUILD)
-}
-
 /// Meta's Graph API (WhatsApp Cloud): production, or a local dead end.
 pub fn graph_host() -> &'static str {
     side::GRAPH_HOST
@@ -394,7 +374,7 @@ mod tests {
         ];
         // BEGIN khaynjo-only
         let mut all = all;
-        all.extend([side::CATALOGUE_BASE, graph_host()]);
+        all.push(graph_host());
         // END khaynjo-only
         all
     }
@@ -432,7 +412,6 @@ mod tests {
         assert_eq!(account_url(), format!("{site}/account"));
         assert_eq!(shop_url(), format!("{site}/shop"));
         // BEGIN khaynjo-only
-        assert_eq!(side::CATALOGUE_BASE, format!("{site}/v1/catalogue"));
         assert_eq!(graph_host(), at("9"), "WhatsApp must dead-end locally");
         // END khaynjo-only
         for url in every_default() {
@@ -452,7 +431,6 @@ mod tests {
         assert_eq!(account_url(), "https://khaynjo.com/account");
         assert_eq!(shop_url(), "https://khaynjo.com/shop");
         // BEGIN khaynjo-only
-        assert_eq!(side::CATALOGUE_BASE, "https://khaynjo.com/v1/catalogue");
         assert_eq!(graph_host(), "https://graph.facebook.com");
         // END khaynjo-only
         for url in every_default() {
@@ -548,9 +526,6 @@ mod tests {
     #[test]
     fn the_api_base_has_no_trailing_slash() {
         assert!(!cloud_api_base().ends_with('/'));
-        // BEGIN khaynjo-only
-        assert!(!catalogue_base().ends_with('/'));
-        // END khaynjo-only
     }
 
     #[test]

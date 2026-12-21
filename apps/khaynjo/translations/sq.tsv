@@ -26,7 +26,7 @@ settle_cash	Mbyll me para në dorë
 settle_card	Mbyll me kartë
 items	Menuja dhe artikujt
 nav_items	Menuja
-items_help	Prekni një artikull për ta ndryshuar. Artikulli i ri e pastron formularin. Kërkoni pjatat tona ose shkruani emrin dhe foton tuaj, vendosni një çmim (0 lejohet), pastaj Shto. Shitjet e regjistruara mbajnë emrin me të cilin u faturuan.
+items_help	Prekni një artikull për ta ndryshuar. Artikulli i ri e pastron formularin. Shitjet e regjistruara mbajnë emrin me të cilin u faturuan.
 add_item	Shto artikull
 new_item	Artikull i ri
 adding_item	Po shtohet artikull i ri
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN-i i pronarit për të hequr një server
 only_owner_remove_server	Vetëm Pronari mund të heqë një server
 owner_pin_remove_server	PIN-i i pronarit kërkohet për të hequr këtë server
 device_setup_help	Ky pajisje mund të jetë dyqani (Server) ose një arkë shtesë (Klient). Hapja e njërës nuk fshin tjetrën. Klienti i çiftuar mban mend dyqanin — pa kod çiftimi në çdo rinisje. Pa Server ende, «Rikthe kopjen rezervë» hap librat nga një skedar që zgjidhni (të njëjtat kontrolle si Rivendos te Cilësimet).
-app_template_heading	Shabllone dyqani
-app_template_blurb	Zgjidhni një menu fillestare. Kapërcimi lë një dyqan bosh.
-app_template_skip	Anashkalo për tani
-app_template_status	Serveri është gati — importoni një shabllon ose kaloni
-app_template_importing	Po zbatohet {title}…
-app_template_downloading	Po shkarkohet shablloni…
-app_template_download_progress	Po shkarkohet… {p}% ({d} / {t})
-app_template_download_paused	Importo përsëri për të vazhduar — skedarët e përfunduar ruhen
-app_template_public_hdr	Shabllone
-app_template_public_hint	Hapni këtë pjesë për të ngarkuar listën (internet një herë).
-app_template_code_not_found	Shablloni nuk u gjet
-app_template_need_internet	Duhet internet për të shkarkuar shabllone
-app_template_import_selected	Importo të zgjedhurin
-app_template_import	Importo
-app_template_from_device	Importo nga kjo pajisje
-app_template_from_device_help	Zgjidhni një dosje që përmban template.json (dhe shop_defaults.json, nëse ka).
-settings_app_tmpl_note	Riimportimi fshin shitjet, KOT-et dhe kartelat e palëve, pastaj zbaton cilësimet e dyqanit të paketës. Shabllone vetëm me menu: «Menuja» → «Shabllone artikujsh».
-app_template_wipe_warn	Kjo fshin të dhënat tregtare në libra (shitjet, KOT-et, kartelat e palëve) dhe zbaton cilësimet e dyqanit të shabllonit. Menuja dhe konfigurimi mund të ndryshojnë. Të vazhdohet?
-app_template_wipe_continue	Vazhdo
-app_template_wipe_cancel	Anulo
 currency	Monedha
 backup	Kopje rezervë
 use	Përdor
@@ -465,15 +445,15 @@ copy_report	Kopjo raportin
 counted_cash_ph	Para të numëruara në sirtar
 country_tax	Vendi dhe tatimi
 tax_chrome	Etiketat e tatimit te kasa
-tax_chrome_help	Kur është i fikur, banaku i porosive fsheh rreshtat e vlerësimit të GST/taksës dhe shënjuesit GST-në-çmim. Normat e taksave dhe cilësimet Vendi dhe taksa mbeten — ndizni etiketat përsëri kurdo. Disa shabllone dyqani nisin me këtë të fikur.
+tax_chrome_help	Kur është i fikur, banaku i porosive fsheh rreshtat e vlerësimit të GST/taksës dhe shënjuesit GST-në-çmim. Normat e taksave dhe cilësimet Vendi dhe taksa mbeten — ndizni etiketat përsëri kurdo.
 tax_chrome_on	Shfaq
 tax_chrome_off	Fshih
 tax_invoice_till	Fatura tatimore te kasa
-tax_invoice_help	Kur është i fikur, faturat janë vetëm kupona parash dhe butonat Faturë tatimore / Kupon parash fshihen në banakun e porosive. Disa shabllone dyqani nisin me këtë të fikur — ndizni Shfaq kurdo për të zgjedhur përsëri Faturë tatimore.
+tax_invoice_help	Kur është i fikur, faturat janë vetëm kupona parash dhe butonat Faturë tatimore / Kupon parash fshihen në banakun e porosive.
 tax_invoice_on	Shfaq
 tax_invoice_off	Fshih
 pay_methods	Mënyrat e pagesës
-pay_methods_help	Cilat butona shfaqen te Merr pagesën. Paratë në dorë mbeten gjithmonë. Disa shabllone dyqani nisin vetëm me Para në dorë — ndizni përsëri UPI / Kartë / Kredi / Ndaj këtu.
+pay_methods_help	Cilat butona shfaqen te Merr pagesën. Paratë në dorë mbeten gjithmonë.
 create_backup	Krijo kopje rezervë
 credit_limit_heading	Kufiri i kredisë (pala e zgjedhur / e emërtuar)
 delete_party	Fshi palën e zgjedhur
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Në kuzhinë
 floor_eating	E shërbyer
 new_category_row	Kategori e re — krijohet kur ruani artikullin
 your_category	Kategoria juaj
-suggested_category	E sugjeruar — nga pjatat tona
 category_search_ph	Kategoria — kërkoni tuajat ose shkruani një të re
 line_sent_state	Dërguar në kuzhinë
 cancel_item_short	Anulo
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Çmimi ({tax} i përfshirë)
 cancel_needs_table	Hapeni këtë porosi nga Salla (një tavolinë) për ta anuluar pasi kuzhina e ka — KOT-et e banakut qëndrojnë në fletë derisa të merrni pagesën
 taxable_value	Vlera e tatueshme
 gst_inside_price_note	({tax} i përfshirë)
-template_need_download	Shkarko raftin publik të fotove të pjatave (~1.459 pjata), pastaj importo në menunë tënde emrat që mungojnë.
-template_info	{c} kategori dhe {d} pjata me foto, gati për t’u shtuar. Çmimet fillojnë nga ₹0 — vendosni tuajat pastaj.
-template_importing	Po importohet menuja…
 template_import_progress	Po importohet… {d}/{t}
-template_done	Çdo pjatë nga shablloni ynë është në menunë tuaj.
-template_imported	U shtuan {d} pjata dhe {c} kategori — vendosni çmimet e tyre në këtë ekran
-client_template_imported	U shtuan {d} pjata dhe {c} kategori nga {title}
 resv_heading	Rezervimet
 resv_name_ph	Emri i mysafirit
 resv_phone_ph	Telefoni (opsional)
@@ -1243,9 +1216,6 @@ money_lane_bill	Fatura: {lane}
 sel_copy	Kopjo
 sel_select_all	Përzgjidh të gjitha
 sel_copied	U kopjua
-items_tmpl_khaynjo	Shablloni i artikujve Khaynjo
-items_tmpl_named	Shablloni {name}
-app_tmpl_named	Shablloni i aplikacionit {name}
 stamp_on	Vula: në skedar
 pay_qr_on	QR e pagesës: në skedar
 pay_qr_off	QR e pagesës: asnjë
@@ -1254,9 +1224,6 @@ printers_found_none	Nuk u gjet asnjë printer.
 nav_loading	Po ngarkohet…
 kot_copy_from	Kopjo nga
 kot_copy_from_help	Kopjon madhësinë, trashësinë dhe shtrirjen e çdo rreshti nga ai lloj në këtë. Ky lloj mban banerin, parashtesën e artikullit dhe vijëzimin e vet. Ruani formatin KOT për ta mbajtur.
-items_tmpl_heading	Shabllone artikujsh
-items_tmpl_help	Pjata, kategori dhe foto për menunë tuaj. Cilësimet e dyqanit dhe stafi mbeten siç janë.
-public_tmpl_help	Menu fillestare që mund t'i shkarkojë kushdo. Nevojitet internet një herë.
 msg_storage_not_ready	Baza e të dhënave nuk është gati
 msg_storage_restart	Baza e të dhënave nuk është gati — rinisni aplikacionin
 msg_staff_name_needed	Shkruani emrin ose emrin e përdoruesit të punonjësit, ose zgjidhni nga lista
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager e refuzoi shtypj
 msg_android_printmanager_refused_the_job	Android PrintManager e refuzoi punën e shtypjes
 msg_android_has_no_system_printer	Android nuk ka drejtues sistemi printeri për fletët e kuzhinës — përdorni një adresë rrjeti (host:9100) te Cilësimet → Printerët
 msg_android_print_service_is_only	Shërbimi i shtypjes së Android ekziston vetëm në Android
-msg_app_template_is_not_offered	Ky shabllon aplikacioni nuk ofrohet tani
 msg_area_order_saved	Renditja e zonave u ruajt
 msg_at_most_custom_bill_lines	Të shumtën {n} rreshta të personalizuar në faturë
 msg_at_most_custom_kot_lines	Të shumtën {n} rreshta të personalizuar në KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Po fshihet kopja rezervë në cloud…
 msg_device_gone	Pajisja nuk është më
 msg_diagnostics_level	Niveli i diagnostikimit: {level}
 msg_diagnostics_not_ready	Diagnostikimi nuk është gati
-msg_downloaded_shelf_is_empty	Rafti i shkarkimeve është bosh
 msg_encode_webp	Kodimi WebP: {e}
 msg_enter_seconds_as_a_number	Shkruani sekondat si numër (3–60)
 msg_factor_must_be_a_number	Faktori duhet të jetë numër > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Kërkohet emri i mysafirit
 msg_guests_can_t_be_negative	Mysafirët nuk mund të jenë negativë
 msg_guests_must_be_a_whole	Mysafirët duhet të jenë numër i plotë
 msg_icon_selected_tap_save_brand	Ikona u zgjodh — prekni «Ruaj markën»
-msg_importing_the_menu_template_on	Po importohet shablloni i menysë në pajisjen e dyqanit…
 msg_items_must_be_a_number	Artikujt duhet të jenë numër (1–100)
 msg_local_wipe_done_cloud_delete	Fshirja lokale u krye; fshirja në cloud kërkon një seancë të identifikuar
 msg_login_saved_for	Hyrja u ruajt për {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	QR-ja e pagesës u pastrua
 msg_photo_selected	Fotoja u zgjodh: {file}
 msg_pick_a_category_first	Fillimisht zgjidhni një kategori
 msg_pick_a_party_first_parties	Fillimisht zgjidhni një palë (skeda «Palët»)
-msg_pick_a_public_template	Zgjidhni një shabllon publik
 msg_pick_a_staff_member_to	Zgjidhni një punonjës për ta kopjuar — jo pronarin
-msg_pick_a_template	Zgjidhni një shabllon
 msg_pick_who_to_edit_first	Fillimisht zgjidhni kë do të ndryshoni — pastaj «Hiq të zgjedhurën»
 msg_picker_cancelled	Zgjedhja u anulua
 msg_preset	Paracaktim: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} nuk e pranoi fletën e plotë
 msg_empty_file	Skedar bosh
 msg_unknown_guest_list	Listë e panjohur të ftuarish “{other}”
 msg_party_not_found	Pala nuk u gjet
-msg_unknown_menu_template	Shabllon i panjohur menuje “{template_id}”
 msg_csv_must_be_utf_8	CSV duhet të jetë tekst UTF-8
 msg_unknown_bank_movement	Lëvizje bankare e panjohur
 msg_branch_not_found	Dega nuk u gjet
 msg_only_owner_or_admin_can	Historikun mund ta fshijë vetëm Pronari ose Administratori
 msg_that_item_is_no_longer	Ky artikull nuk është më te «Artikujt»
-msg_private_code_must_be_digits	Kodi privat duhet të ketë {PRIVATE_CODE_LEN} shifra
-msg_private_code_must_be_digits_2	Kodi privat duhet të ketë vetëm shifra
-msg_unsupported_catalogue_index_schema_want	Skemë e pambështetur e indeksit të katalogut {n} (pritej {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Skemë e pambështetur e manifestit të katalogut {n} (pritej {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Manifestit të katalogut i mungon id
-msg_catalogue_manifest_missing_title	Manifestit të katalogut i mungon titulli
-msg_template_id_required	Kërkohet id e shabllonit
-msg_unsafe_catalogue_path	Shteg i pasigurt në katalog “{rel}”
-msg_download_state	gjendja e shkarkimit: {e}
-msg_checksum_mismatch	Mospërputhje e shumës së kontrollit: {rel}
-msg_unsupported_items_index_schema_want	Skemë e pambështetur e indeksit të artikujve {n} (pritej {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Paketat e raftit janë vetëm publike
-msg_stub_template	shabllon i përkohshëm: {e}
-msg_catalogue_manifest_missing_template	Manifestit të katalogut i mungon shablloni
-msg_template_checksum_mismatch	Mospërputhje e shumës së kontrollit të shabllonit
-msg_no_template_json_in	Nuk ka template.json në {path}
 msg_currency_scale_overflow	Tejkalim i shkallës së monedhës
 msg_amount_overflow	Tejkalim i shumës
 msg_money_overflow	Tejkalim i vlerës monetare
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Shumë e pavlefshme
 msg_too_many_decimal_places	Shumë shifra dhjetore
 msg_invalid_percent	Përqindje e pavlefshme
 msg_percent_must_be_between_0	Përqindja duhet të jetë nga 0 deri në 100
-msg_this_template_is_for_not	Ky shabllon është për {app}, jo për Khaynjo
-msg_this_template_needs_a_newer	Ky shabllon kërkon një Khaynjo më të ri — përditësoni fillimisht aplikacionin
 msg_windows_did_not_allow_it	Windows nuk e lejoi (kërkesa e administratorit u refuzua)
 msg_the_firewall_rule_was_not	Rregulli i murit mbrojtës nuk u shtua — pyesni personin që menaxhon llogarinë e administratorit të këtij PC-je
 msg_no_admin_prompt_on_this	Nuk ka kërkesë administratori në këtë kompjuter (pkexec: {e}) — hapni TCP {DEFAULT_PORT} dhe UDP {DISCOVERY_PORT} në murin e tij mbrojtës
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Përdorni numra si 1 deri në 20
 msg_add_at_most_200_tables	Shtoni më së shumti 200 tavolina njëherësh
 msg_stock_move_missing_id	stock.move: mungon id
 msg_stock_ran_out_while_charging	Stoku mbaroi gjatë faturimit të {product_id}
-msg_read	Leximi i {path}: {e}
-msg_write	Shkrimi i {path}: {e}
-msg_only_the_owner_can_export	Vetëm Pronari mund ta eksportojë dyqanin si shabllon
-msg_is_not_empty	{path} nuk është bosh
-msg_scheme_names_an_item_that	Skema {scheme} përmend një artikull që nuk është më në menu
-msg_no_usable_template_json_in	Nuk ka template.json të përdorshëm në {path}: {e}
-msg_tax_rate_must_be_between_2	Norma tatimore {name}: duhet të jetë nga 0% deri në 100%
-msg_recipe_names_not_in_this	{dish}: receta përmend {item} — nuk është në këtë shabllon
-msg_scheme_no_item_named	Skema {scheme}: nuk ka artikull me emrin {name}
-msg_shop_logo	Logoja e dyqanit: {e}
-msg_unknown_staff_role	Rol i panjohur stafi “{role}”
-msg_unknown_kot_slip_in_shop	kot_slip i panjohur “{other}” në shop_defaults.json
 msg_write_thumb	Shkrimi i miniaturës: {e}
 msg_type_the_amount_first	Shkruani fillimisht shumën
 msg_only_one_way_can_be	Vetëm një mënyrë mund të lihet bosh (merr pjesën e mbetur)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Shto konvertim njësie
 msg_xtill_adjust_stock	Rregullo stokun
 msg_xtill_allergens	Ndrysho alergjenët
 msg_xtill_amend_sales	Ndrysho shitjet
-msg_xtill_apply_app_template	Zbato shabllonin e aplikacionit
-msg_xtill_apply_shop_defaults	Zbato parazgjedhjet e dyqanit
 msg_xtill_apply_start_template	Zbato shabllonin fillestar
 msg_xtill_area_picker	Zgjidh zonën
 msg_xtill_ask_for_the_bill	Kërko faturën
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Liro tavolinën
 msg_xtill_frequent_items_settings	Ndrysho cilësimet e artikujve të shpeshtë
 msg_xtill_hold_course	Mbaj radhën
 msg_xtill_import_a_branch_day	Importo një ditë dege
-msg_xtill_import_a_menu_template	Importo një shabllon menuje
 msg_xtill_import_aggregator_orders	Importo porositë e agregatorit
 msg_xtill_import_from_csv	Importo nga CSV
-msg_xtill_import_the_menu_template	Importo shabllonin e menusë
 msg_xtill_import_transfer	Importo transferimin
 msg_xtill_issue_voucher	Lësho kupon
 msg_xtill_log_expenses	Regjistro shpenzimet

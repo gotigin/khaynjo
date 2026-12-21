@@ -11,15 +11,15 @@ pub use makepad_widgets;
 // links the same package's library as `kumkaj_khaynjo`.
 #[cfg(target_os = "android")]
 use crate::{
-    books_op, business_day, catalogue_remote, cloud_api, cloud_auth, cloud_auth_inapp, cloud_sync, diag, domain,
-    entity_template, fiscal, locale, local_servers, lan_images, menu_images, menu_templates, net,
+    books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_sync, diag, domain,
+    entity_template, fiscal, locale, local_servers, lan_images, menu_images, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
     sms_gateway, startup, store, suggest, thumbs, upi_qr, wa_connect,
 };
 #[cfg(not(target_os = "android"))]
 use kumkaj_khaynjo::{
-    books_op, business_day, catalogue_remote, cloud_api, cloud_auth, cloud_auth_inapp, cloud_sync, diag, domain,
-    entity_template, fiscal, locale, local_servers, lan_images, menu_images, menu_templates, net,
+    books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_sync, diag, domain,
+    entity_template, fiscal, locale, local_servers, lan_images, menu_images, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
     sms_gateway, startup, store, suggest, thumbs, uninstall_wipe, upi_qr, wa_connect,
 };
@@ -78,10 +78,6 @@ use std::time::{Duration, Instant};
 fn main() {
     if uninstall_wipe::try_run() {
         return;
-    }
-    // `--export-template` / `--check-template` (docs/CATALOGUE_URLS.md).
-    if let Some(code) = kumkaj_khaynjo::template_cli::try_run() {
-        std::process::exit(code);
     }
     desktop_entry::app_main();
 }

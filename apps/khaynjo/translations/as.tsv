@@ -26,7 +26,7 @@ settle_cash	নগদ শোধ
 settle_card	কাৰ্ডে শোধ
 items	মেনু আৰু বস্তু
 nav_items	মেনু
-items_help	আইটেমত টেপ কৰি সম্পাদনা। «নতুন বস্তু» ফৰ্ম চাফা কৰে। আমাৰ খাদ্য বিচাৰক বা নিজৰ নাম/ফটো লিখক, দাম দিয়ক (0 ঠিক), তাৰপিছত «বস্তু যোগ কৰক»। আগতে নথিভুক্ত বিক্ৰী সেই নামতে থাকে যি নামত চাৰ্জ হৈছিল।
+items_help	আইটেমত টেপ কৰি সম্পাদনা। «নতুন বস্তু» ফৰ্ম চাফা কৰে। আগতে নথিভুক্ত বিক্ৰী সেই নামতে থাকে যি নামত চাৰ্জ হৈছিল।
 add_item	বস্তু যোগ কৰক
 new_item	নতুন বস্তু
 adding_item	নতুন বস্তু যোগ কৰিছে
@@ -342,26 +342,6 @@ server_remove_pin_ph	চাৰ্ভাৰ আঁতৰাবলৈ Owner PIN
 only_owner_remove_server	কেৱল Owner চাৰ্ভাৰ আঁতৰাব পাৰে
 owner_pin_remove_server	চাৰ্ভাৰ আঁতৰাবলৈ Owner PIN লাগে
 device_setup_help	এই ডিভাইচ দোকান (ছাৰ্ভাৰ) বা অতিৰিক্ত টিল (ক্লায়েণ্ট) হ’ব পাৰে। এটা খুলিলে আনটো মচা নাযায়। যোৰা ক্লায়েণ্টে দোকান মনত ৰাখে — প্ৰতিটো ৰিষ্টাৰ্টত যোৰাৰ ক’ড নালাগে। এতিয়াও ছাৰ্ভাৰ নাথাকিলে «বেকআপ পুনৰুদ্ধাৰ কৰক» আপুনি বাছনি কৰা ফাইলৰ পৰা বহী খোলে (পৰীক্ষা ছেটিংছ পুনৰুদ্ধাৰৰ দৰে)।
-app_template_heading	দোকানৰ টেমপ্লেট
-app_template_blurb	এটা আৰম্ভণিৰ মেনু বাছক। এৰি দিলে দোকান খালী থাকে।
-app_template_skip	এতিয়া এৰক
-app_template_status	ছাৰ্ভাৰ সাজু — এটা টেমপ্লেট আমদানি কৰক, বা এৰি দিয়ক
-app_template_importing	{title} প্ৰয়োগ কৰা হৈছে…
-app_template_downloading	টেমপ্লেট ডাউনল'ড হৈ আছে…
-app_template_download_progress	ডাউনল’ড হৈ আছে… {p}% ({d} / {t})
-app_template_download_paused	পুনৰ আৰম্ভ কৰিবলৈ আকৌ আমদানি কৰক — সম্পূৰ্ণ ফাইলবোৰ ৰখা হয়
-app_template_public_hdr	সাঁচ
-app_template_public_hint	তালিকা ল'ড কৰিবলৈ এই অংশ খোলক (এবাৰ ইণ্টাৰনেট লাগে)।
-app_template_code_not_found	সাঁচ পোৱা নগ'ল
-app_template_need_internet	টেমপ্লেট ডাউনল'ড কৰিবলৈ ইণ্টাৰনেট লাগে
-app_template_import_selected	বাছনি কৰাটো আমদানি কৰক
-app_template_import	আমদানি কৰক
-app_template_from_device	এই ডিভাইচৰ পৰা আমদানি কৰক
-app_template_from_device_help	template.json থকা ফ'ল্ডাৰ এটা বাছক (shop_defaults.json থাকিলে সেইটোও)।
-settings_app_tmpl_note	পুনৰ আমদানি কৰিলে বিক্ৰী, KOT আৰু খতিয়ন মচা যায়, তাৰ পিছত পেকৰ দোকান ছেটিংছ প্ৰযোজ্য হয়। কেৱল মেনু থকা টেমপ্লেট: «মেনু» → «সামগ্ৰী টেমপ্লেট»।
-app_template_wipe_warn	ইয়াৰ ফলত বহীৰ ব্যৱসায়িক ডাটা (বিক্ৰী, KOT, খতিয়ন) মচা যাব আৰু টেমপ্লেটৰ দোকান ছেটিংছ প্ৰযোজ্য হ'ব। মেনু আৰু ছেটআপ সলনি হ'ব পাৰে। আগবাঢ়িবনে?
-app_template_wipe_continue	আগবাঢ়ক
-app_template_wipe_cancel	বাতিল
 currency	মুদ্ৰা
 backup	বেকআপ
 use	ব্যৱহাৰ কৰক
@@ -465,15 +445,15 @@ copy_report	প্ৰতিবেদন কপি কৰক
 counted_cash_ph	ড্ৰয়াৰত গণা নগদ
 country_tax	দেশ আৰু কৰ
 tax_chrome	টিলত কৰৰ লেবেল
-tax_chrome_help	বন্ধ থাকিলে, অৰ্ডাৰ ডেস্কে GST/কৰৰ আনুমানিক শাৰী আৰু মূল্যত-GST প্লেচহ'ল্ডাৰ লুকুৱাই ৰাখে। কৰৰ হাৰ আৰু দেশ আৰু কৰ ছেটিং থাকে — যিকোনো সময়তে লেবেল পুনৰ অন কৰক। কিছুমান দোকানৰ টেমপ্লেট এইটো বন্ধ ৰাখি আৰম্ভ হয়।
+tax_chrome_help	বন্ধ থাকিলে, অৰ্ডাৰ ডেস্কে GST/কৰৰ আনুমানিক শাৰী আৰু মূল্যত-GST প্লেচহ'ল্ডাৰ লুকুৱাই ৰাখে। কৰৰ হাৰ আৰু দেশ আৰু কৰ ছেটিং থাকে — যিকোনো সময়তে লেবেল পুনৰ অন কৰক।
 tax_chrome_on	দেখুৱাওক
 tax_chrome_off	লুকুৱাওক
 tax_invoice_till	টিলত কৰ চালান
-tax_invoice_help	বন্ধ থাকিলে, বিলবোৰ কেৱল নগদ মেম' হয় আৰু অৰ্ডাৰ ডেস্কত কৰ চালান / নগদ মেম' চিপ লুকুৱাই ৰখা হয়। কিছুমান দোকানৰ টেমপ্লেট এইটো বন্ধ ৰাখি আৰম্ভ হয় — কৰ চালান পুনৰ বাছিবলৈ যিকোনো সময়তে দেখুৱাওক অন কৰক।
+tax_invoice_help	বন্ধ থাকিলে, বিলবোৰ কেৱল নগদ মেম' হয় আৰু অৰ্ডাৰ ডেস্কত কৰ চালান / নগদ মেম' চিপ লুকুৱাই ৰখা হয়।
 tax_invoice_on	দেখুৱাওক
 tax_invoice_off	লুকুৱাওক
 pay_methods	পেমেণ্টৰ উপায়
-pay_methods_help	পেমেণ্ট লওক-ত কোনবোৰ চিপ দেখা যায়। নগদ সদায় থাকে। কিছুমান দোকানৰ টেমপ্লেট কেৱল নগদেৰে আৰম্ভ হয় — ইয়াত UPI / কাৰ্ড / ধাৰ / বিভাজন পুনৰ অন কৰক।
+pay_methods_help	পেমেণ্ট লওক-ত কোনবোৰ চিপ দেখা যায়। নগদ সদায় থাকে।
 create_backup	বেকআপ বনাওক
 credit_limit_heading	ঋণ সীমা (বাছনি কৰা / নাম থকা পাৰ্টি)
 delete_party	বাছনি কৰা পাৰ্টি মচক
@@ -1023,7 +1003,6 @@ floor_in_kitchen	পাকঘৰত
 floor_eating	খাই আছে
 new_category_row	নতুন শ্ৰেণী — আইটেম সাঁচিলে সৃষ্টি হ’ব
 your_category	আপোনাৰ শ্ৰেণী
-suggested_category	পৰামৰ্শ — আমাৰ ব্যঞ্জনৰ পৰা
 category_search_ph	শ্ৰেণী — নিজৰটো বিচাৰক বা নতুন লিখক
 line_sent_state	পাকঘৰলৈ পঠোৱা হ’ল
 cancel_item_short	বাতিল
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	দাম ({tax} সৈতে)
 cancel_needs_table	ৰন্ধনশালাৰ পাছত বাতিল কৰিবলৈ এই অৰ্ডাৰ ফ্লোৰ (মেজ)ৰ পৰা খোলক — কাউণ্টাৰ KOT পৰিশোধলৈ টিকটত থাকে
 taxable_value	কৰযোগ্য মূল্য
 gst_inside_price_note	({tax} সৈতে)
-template_need_download	ব্যঞ্জনৰ ৰাজহুৱা ফটো শ্বেল্ফ (~1,459টা ব্যঞ্জন) ডাউনল'ড কৰক, তাৰ পিছত নথকা নামবোৰ আপোনাৰ মেনুত আমদানি কৰক।
-template_info	{c}টা শ্ৰেণী আৰু {d}টা ব্যঞ্জন ফটোসহ সাজু। দাম ₹0 — পিছত নিজৰ দাম দিয়ক।
-template_importing	মেনু আমদানি…
 template_import_progress	আমদানি… {d}/{t}
-template_done	আমাৰ টেমপ্লেটৰ সকলো ব্যঞ্জন আপোনাৰ মেনুত আছে।
-template_imported	{d}টা ব্যঞ্জন আৰু {c}টা শ্ৰেণী যোগ হ'ল — এই স্ক্ৰীণতে দাম দিয়ক
-client_template_imported	{title}ৰ পৰা {d}টা ব্যঞ্জন আৰু {c}টা শ্ৰেণী যোগ হ'ল
 resv_heading	সংৰক্ষণ
 resv_name_ph	অতিথিৰ নাম
 resv_phone_ph	ফোন (ঐচ্ছিক)
@@ -1243,9 +1216,6 @@ money_lane_bill	বিল: {lane}
 sel_copy	কপি কৰক
 sel_select_all	সকলো বাছনি কৰক
 sel_copied	কপি কৰা হ'ল
-items_tmpl_khaynjo	Khaynjo সামগ্ৰী টেমপ্লেট
-items_tmpl_named	{name} টেমপ্লেট
-app_tmpl_named	{name} এপ টেমপ্লেট
 stamp_on	ষ্টাম্প: ফাইলত
 pay_qr_on	পেমেণ্ট QR: ফাইলত
 pay_qr_off	পেমেণ্ট QR: নাই
@@ -1254,9 +1224,6 @@ printers_found_none	কোনো প্ৰিণ্টাৰ পোৱা নগ
 nav_loading	ল'ড হৈ আছে…
 kot_copy_from	ইয়াৰ পৰা কপি কৰক
 kot_copy_from_help	সেই প্ৰকাৰৰ প্ৰতিটো শাৰীৰ আকাৰ, ওজন আৰু সজ্জা ইয়ালৈ কপি কৰে। এই প্ৰকাৰে নিজৰ বেনাৰ, বস্তুৰ উপসৰ্গ আৰু কাটি দিয়া ৰাখে। ৰাখিবলৈ KOT ফৰ্মেট সাঁচক।
-items_tmpl_heading	সামগ্ৰী টেমপ্লেট
-items_tmpl_help	আপোনাৰ মেনুৰ বাবে ব্যঞ্জন, শ্ৰেণী আৰু ফটো। দোকানৰ ছেটিং আৰু কৰ্মচাৰী যিদৰে আছে তেনেদৰেই থাকে।
-public_tmpl_help	যিকোনো লোকে ডাউনলোড কৰিব পৰা আৰম্ভণি মেনু। এবাৰ ইণ্টাৰনেট লাগে।
 msg_storage_not_ready	ষ্ট'ৰেজ সাজু নহয়
 msg_storage_restart	ষ্ট'ৰেজ সাজু নহয় — এপটো পুনৰ আৰম্ভ কৰক
 msg_staff_name_needed	কৰ্মচাৰীৰ নাম বা লগইন আইডি লিখক, নহয় তালিকাৰ পৰা বাছক
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager-এ ছবিৰ
 msg_android_printmanager_refused_the_job	Android PrintManager-এ কামটো অগ্ৰাহ্য কৰিলে
 msg_android_has_no_system_printer	পাকঘৰৰ টিকটৰ বাবে Android-ত ছিষ্টেম প্ৰিণ্টাৰ ড্ৰাইভাৰ নাই — ছেটিংছ → প্ৰিণ্টাৰত এটা নেটৱৰ্ক ঠিকনা (host:9100) ব্যৱহাৰ কৰক
 msg_android_print_service_is_only	Android প্ৰিণ্ট সেৱা কেৱল Android-তহে আছে
-msg_app_template_is_not_offered	এপৰ টেমপ্লেট এতিয়া উপলব্ধ নহয়
 msg_area_order_saved	অঞ্চলৰ ক্ৰম সংৰক্ষণ কৰা হ'ল
 msg_at_most_custom_bill_lines	বিলত সৰ্বাধিক {n}টা নিজা শাৰী
 msg_at_most_custom_kot_lines	KOT-ত সৰ্বাধিক {n}টা নিজা শাৰী
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	ক্লাউড বেকআপ মচা হৈছ
 msg_device_gone	ডিভাইচটো আৰু নাই
 msg_diagnostics_level	ডায়গনষ্টিকৰ স্তৰ: {level}
 msg_diagnostics_not_ready	ডায়গনষ্টিক সাজু নহয়
-msg_downloaded_shelf_is_empty	ডাউনলোড কৰা তাক খালী
 msg_encode_webp	WebP এনক'ড: {e}
 msg_enter_seconds_as_a_number	ছেকেণ্ড এটা নম্বৰ হিচাপে দিয়ক (3–60)
 msg_factor_must_be_a_number	গুণক এটা নম্বৰ হ'ব লাগিব > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	অতিথিৰ নাম প্ৰয়োজন
 msg_guests_can_t_be_negative	অতিথিৰ সংখ্যা ঋণাত্মক হ'ব নোৱাৰে
 msg_guests_must_be_a_whole	অতিথিৰ সংখ্যা এটা পূৰ্ণ সংখ্যা হ'ব লাগিব
 msg_icon_selected_tap_save_brand	আইকন বাছনি কৰা হ'ল — «ব্ৰেণ্ড সংৰক্ষণ কৰক» টিপক
-msg_importing_the_menu_template_on	দোকানৰ ডিভাইচত মেনু টেমপ্লেট আমদানি কৰা হৈছে…
 msg_items_must_be_a_number	বস্তুৰ সংখ্যা এটা নম্বৰ হ'ব লাগিব (1–100)
 msg_local_wipe_done_cloud_delete	স্থানীয়ভাৱে মচা হ'ল; ক্লাউডত মচিবলৈ ছাইন ইন কৰা ছেছন লাগিব
 msg_login_saved_for	{who}ৰ বাবে লগইন সংৰক্ষণ কৰা হ'ল
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	পৰিশোধৰ QR আঁতৰোৱা হ'ল
 msg_photo_selected	ফটো বাছনি কৰা হ'ল: {file}
 msg_pick_a_category_first	প্ৰথমে এটা শ্ৰেণী বাছক
 msg_pick_a_party_first_parties	প্ৰথমে এটা পাৰ্টি বাছক («পাৰ্টি» টেব)
-msg_pick_a_public_template	এটা ৰাজহুৱা টেমপ্লেট বাছক
 msg_pick_a_staff_member_to	কপি কৰিবলৈ এজন কৰ্মচাৰী বাছক — মালিক নহয়
-msg_pick_a_template	এটা টেমপ্লেট বাছক
 msg_pick_who_to_edit_first	প্ৰথমে কাক সম্পাদনা কৰিব বাছক — তাৰ পিছত «বাছনি কৰা আঁতৰাওক»
 msg_picker_cancelled	বাছনি বাতিল কৰা হ'ল
 msg_preset	প্ৰিছেট: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what}-এ গোটেই টিকটখন গ্�
 msg_empty_file	খালী ফাইল
 msg_unknown_guest_list	অজ্ঞাত অতিথি তালিকা “{other}”
 msg_party_not_found	পাৰ্টি পোৱা নগ'ল
-msg_unknown_menu_template	অজ্ঞাত মেনু টেমপ্লেট “{template_id}”
 msg_csv_must_be_utf_8	CSV UTF-8 পাঠ হ'ব লাগিব
 msg_unknown_bank_movement	অজ্ঞাত বেংক লেনদেন
 msg_branch_not_found	শাখা পোৱা নগ'ল
 msg_only_owner_or_admin_can	কেৱল «মালিক» বা «এডমিন»এ ইতিহাস মচিব পাৰে
 msg_that_item_is_no_longer	সেই বস্তুটো এতিয়া «বস্তু»ত নাই
-msg_private_code_must_be_digits	ব্যক্তিগত ক'ড {PRIVATE_CODE_LEN}টা অংকৰ হ'ব লাগিব
-msg_private_code_must_be_digits_2	ব্যক্তিগত ক'ডত কেৱল অংক থাকিব লাগিব
-msg_unsupported_catalogue_index_schema_want	কেটালগ সূচীৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	কেটালগ মেনিফেষ্টৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	কেটালগ মেনিফেষ্টত id নাই
-msg_catalogue_manifest_missing_title	কেটালগ মেনিফেষ্টত শিৰোনাম নাই
-msg_template_id_required	টেমপ্লেট id লাগিব
-msg_unsafe_catalogue_path	অসুৰক্ষিত কেটালগ পথ “{rel}”
-msg_download_state	ডাউনলোডৰ অৱস্থা: {e}
-msg_checksum_mismatch	চেকছাম নিমিলে: {rel}
-msg_unsupported_items_index_schema_want	বস্তু সূচীৰ স্কিমা {n} সমৰ্থিত নহয় (লাগে {SCHEMA_V1})
-msg_shelf_packs_are_public_only	শেলফ পেক কেৱল ৰাজহুৱা
-msg_stub_template	অস্থায়ী টেমপ্লেট: {e}
-msg_catalogue_manifest_missing_template	কেটালগ মেনিফেষ্টত টেমপ্লেট নাই
-msg_template_checksum_mismatch	টেমপ্লেটৰ চেকছাম নিমিলে
-msg_no_template_json_in	{path}ত template.json নাই
 msg_currency_scale_overflow	মুদ্ৰাৰ স্কেল সীমা পাৰ হ'ল
 msg_amount_overflow	পৰিমাণ সীমা পাৰ হ'ল
 msg_money_overflow	ধনৰ অংক সীমা পাৰ হ'ল
@@ -1717,8 +1662,6 @@ msg_invalid_amount	অবৈধ অংক
 msg_too_many_decimal_places	দশমিকৰ পিছত অতি বেছি অংক
 msg_invalid_percent	অবৈধ শতাংশ
 msg_percent_must_be_between_0	শতাংশ 0 আৰু 100 ৰ ভিতৰত হ'ব লাগিব
-msg_this_template_is_for_not	এই টেমপ্লেট {app}ৰ বাবে, Khaynjoৰ বাবে নহয়
-msg_this_template_needs_a_newer	এই টেমপ্লেটৰ বাবে নতুন Khaynjo লাগে — প্ৰথমে এপটো আপডেট কৰক
 msg_windows_did_not_allow_it	Windowsএ অনুমতি নিদিলে (এডমিনৰ অনুৰোধ নাকচ কৰা হ'ল)
 msg_the_firewall_rule_was_not	ফায়াৰৱালৰ নিয়ম যোগ নহ'ল — এই কম্পিউটাৰৰ এডমিন একাউণ্ট চলোৱা জনক সোধক
 msg_no_admin_prompt_on_this	এই কম্পিউটাৰত এডমিনৰ অনুৰোধ নাই (pkexec: {e}) — ইয়াৰ ফায়াৰৱালত TCP {DEFAULT_PORT} আৰু UDP {DISCOVERY_PORT} খোলক
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	1 ৰ পৰা 20 ৰ দৰে সংখ্যা �
 msg_add_at_most_200_tables	এবাৰত বেছি হ'লে 200খন টেবুল যোগ কৰক
 msg_stock_move_missing_id	stock.move ত id নাই
 msg_stock_ran_out_while_charging	{product_id}ৰ দাম লওঁতে ষ্টক শেষ হ'ল
-msg_read	পঢ়া {path}: {e}
-msg_write	লিখা {path}: {e}
-msg_only_the_owner_can_export	কেৱল «মালিক»এ দোকানখন টেমপ্লেট হিচাপে এক্সপৰ্ট কৰিব পাৰে
-msg_is_not_empty	{path} খালী নহয়
-msg_scheme_names_an_item_that	আঁচনি {scheme}ত এনে এটা বস্তুৰ নাম আছে যিটো এতিয়া মেনুত নাই
-msg_no_usable_template_json_in	{path}ত ব্যৱহাৰযোগ্য template.json নাই: {e}
-msg_tax_rate_must_be_between_2	কৰৰ হাৰ {name}: 0% আৰু 100% ৰ ভিতৰত হ'ব লাগিব
-msg_recipe_names_not_in_this	{dish}: ৰেচিপিত {item}ৰ নাম আছে — এই টেমপ্লেটত নাই
-msg_scheme_no_item_named	আঁচনি {scheme}: {name} নামৰ কোনো বস্তু নাই
-msg_shop_logo	দোকানৰ লোগো: {e}
-msg_unknown_staff_role	অজ্ঞাত কৰ্মচাৰীৰ ভূমিকা “{role}”
-msg_unknown_kot_slip_in_shop	shop_defaults.json ত অজ্ঞাত kot_slip “{other}”
 msg_write_thumb	থাম্বনেইল লিখা: {e}
 msg_type_the_amount_first	প্ৰথমে অংক লিখক
 msg_only_one_way_can_be	কেৱল এটা পৰিশোধ পদ্ধতিহে খালী ৰাখিব পাৰি (ই বাকীখিনি লয়)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	একক ৰূপান্তৰ যোগ
 msg_xtill_adjust_stock	ষ্টক মিলন
 msg_xtill_allergens	এলাৰ্জেন
 msg_xtill_amend_sales	বিক্ৰী সংশোধন
-msg_xtill_apply_app_template	এপ টেমপ্লেট প্ৰয়োগ
-msg_xtill_apply_shop_defaults	দোকানৰ ডিফল্ট প্ৰয়োগ
 msg_xtill_apply_start_template	আৰম্ভণিৰ টেমপ্লেট প্ৰয়োগ
 msg_xtill_area_picker	এলেকা বাছনি
 msg_xtill_ask_for_the_bill	বিল বিচৰা
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	মেজ খালী
 msg_xtill_frequent_items_settings	সঘনে বিকোৱা বস্তুৰ ছেটিং
 msg_xtill_hold_course	ক'ৰ্ছ ৰখা
 msg_xtill_import_a_branch_day	শাখাৰ দিন আমদানি
-msg_xtill_import_a_menu_template	মেনু টেমপ্লেট আমদানি
 msg_xtill_import_aggregator_orders	এগ্ৰিগেটৰ অৰ্ডাৰ আমদানি
 msg_xtill_import_from_csv	CSV ৰ পৰা আমদানি
-msg_xtill_import_the_menu_template	মেনু টেমপ্লেটটো আমদানি
 msg_xtill_import_transfer	স্থানান্তৰ আমদানি
 msg_xtill_issue_voucher	ভাউচাৰ ইছ্যু
 msg_xtill_log_expenses	খৰচ লিপিবদ্ধ

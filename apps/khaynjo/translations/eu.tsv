@@ -26,7 +26,7 @@ settle_cash	Eskudirua kitatu
 settle_card	Txartela kitatu
 items	Menua eta artikuluak
 nav_items	Menua
-items_help	Sakatu artikulu bat hura editatzeko. Artikulu berriak formularioa garbitzen du. Bilatu gure platerak edo idatzi zeure izena eta argazkia, jarri prezioa (0 ondo dago), gero Gehitu. Dagoeneko erregistratutako salmentek kobratu ziren izena gordetzen dute.
+items_help	Sakatu artikulu bat hura editatzeko. Artikulu berriak formularioa garbitzen du. Dagoeneko erregistratutako salmentek kobratu ziren izena gordetzen dute.
 add_item	Gehitu artikulua
 new_item	Artikulu berria
 adding_item	Artikulu berria gehitzen
@@ -342,26 +342,6 @@ server_remove_pin_ph	Jabearen PINa zerbitzari bat kentzeko
 only_owner_remove_server	Jabeak soilik ken dezake zerbitzari bat
 owner_pin_remove_server	Jabearen PINa behar da zerbitzari hau kentzeko
 device_setup_help	Gailu hau denda (Zerbitzaria) edo kutxa gehigarria (Bezeroa) izan daiteke. Bat irekitzeak ez du bestea ezabatzen. Parekatutako Bezeroak denda gogoratzen du — berrabiarazte bakoitzean ez da behar kodea. Zerbitzaririk gabe oraindik, «Leheneratu babeskopiatik»-k aukeratutako fitxategitik irekitzen ditu liburuak (Ezarpenetako Berrezarri bezalako egiaztapenak).
-app_template_heading	Dendako txantiloiak
-app_template_blurb	Aukeratu hasierako menu bat. Saltatzeak denda hutsik uzten du.
-app_template_skip	Saltatu oraingoz
-app_template_status	Zerbitzaria prest — inportatu txantiloi bat edo saltatu
-app_template_importing	{title} aplikatzen…
-app_template_downloading	Txantiloia deskargatzen…
-app_template_download_progress	Deskargatzen… {p}% ({d} / {t})
-app_template_download_paused	Inportatu berriro jarraitzeko — amaitutako fitxategiak gordetzen dira
-app_template_public_hdr	Txantiloiak
-app_template_public_hint	Ireki atal hau zerrenda kargatzeko (internet behin).
-app_template_code_not_found	Txantiloia ez da aurkitu
-app_template_need_internet	Interneta behar da txantiloiak deskargatzeko
-app_template_import_selected	Inportatu hautatutakoa
-app_template_import	Inportatu
-app_template_from_device	Inportatu gailu honetatik
-app_template_from_device_help	Aukeratu template.json (eta, aukeran, shop_defaults.json) duen karpeta bat.
-settings_app_tmpl_note	Berriro inportatzeak salmentak, KOTak eta kontu-liburuak garbitzen ditu, eta ondoren paketearen dendaren ezarpenak aplikatzen ditu. Menua bakarrik duten txantiloiak: «Menua» → «Elementu txantiloiak».
-app_template_wipe_warn	Honek liburuetako merkataritza-datuak garbitzen ditu (salmentak, KOTak, kontu-liburuak) eta txantiloiaren dendaren ezarpenak aplikatzen ditu. Menua eta konfigurazioa alda daitezke. Jarraitu nahi duzu?
-app_template_wipe_continue	Jarraitu
-app_template_wipe_cancel	Ezeztatu
 currency	Moneta
 backup	Babeskopia
 use	Erabili
@@ -465,15 +445,15 @@ copy_report	Kopiatu txostena
 counted_cash_ph	Kutxan zenbatutako eskudirua
 country_tax	Herrialdea eta zerga
 tax_chrome	Zerga-etiketak kutxan
-tax_chrome_help	Desaktibatuta dagoenean, eskaera-mahaiak GST/zergen estimazio-lerroak eta prezioan-GST leku-markak ezkutatzen ditu. Zerga-tasak eta Herrialdea eta zerga ezarpenak geratzen dira — aktibatu etiketak berriro edonoiz. Dendako txantiloi batzuk hau desaktibatuta hasten dira.
+tax_chrome_help	Desaktibatuta dagoenean, eskaera-mahaiak GST/zergen estimazio-lerroak eta prezioan-GST leku-markak ezkutatzen ditu. Zerga-tasak eta Herrialdea eta zerga ezarpenak geratzen dira — aktibatu etiketak berriro edonoiz.
 tax_chrome_on	Erakutsi
 tax_chrome_off	Ezkutatu
 tax_invoice_till	Zerga-faktura kutxan
-tax_invoice_help	Desaktibatuta dagoenean, fakturak eskudiru-ohar soilak dira eta Zerga-faktura / Eskudiru-oharra botoiak ezkutatuta daude eskaera-mahaian. Dendako txantiloi batzuk hau desaktibatuta hasten dira — aktibatu Erakutsi edonoiz Zerga-faktura berriro aukeratzeko.
+tax_invoice_help	Desaktibatuta dagoenean, fakturak eskudiru-ohar soilak dira eta Zerga-faktura / Eskudiru-oharra botoiak ezkutatuta daude eskaera-mahaian.
 tax_invoice_on	Erakutsi
 tax_invoice_off	Ezkutatu
 pay_methods	Ordaintzeko moduak
-pay_methods_help	Zein botoi agertzen diren Kobratu atalean. Eskudirua beti geratzen da. Dendako txantiloi batzuk Eskudiruarekin bakarrik hasten dira — aktibatu UPI / Txartela / Kreditua / Zatitu hemen berriro.
+pay_methods_help	Zein botoi agertzen diren Kobratu atalean. Eskudirua beti geratzen da.
 create_backup	Sortu babeskopia
 credit_limit_heading	Kreditu-muga (hautatutako / izendatutako aldea)
 delete_party	Ezabatu hautatutako aldea
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Sukaldean
 floor_eating	Zerbitzatuta
 new_category_row	Kategoria berria — artikulua gordetzean sortzen da
 your_category	Zure kategoria
-suggested_category	Iradokita — gure plateretatik
 category_search_ph	Kategoria — bilatu zureak edo idatzi berri bat
 line_sent_state	Sukaldera bidalita
 cancel_item_short	Ezeztatu
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Prezioa ({tax} barne)
 cancel_needs_table	Ireki eskaera hau Aretotik (mahai bat) sukaldeak duenean ezeztatzeko — kutxako KOTak txartelean geratzen dira ordainketa hartu arte
 taxable_value	Zerga-oinarria
 gst_inside_price_note	({tax} barne)
-template_need_download	Deskargatu plateren argazki-apal publikoa (~1.459 plater), eta gero inportatu falta diren izenak zure menura.
-template_info	{c} kategoria eta {d} plater argazkiekin, gehitzeko prest. Prezioak ₹0-n hasten dira — gero ezarri zureak.
-template_importing	Menua inportatzen…
 template_import_progress	Inportatzen… {d}/{t}
-template_done	Gure txantiloiaren plater guztiak zure menuan daude.
-template_imported	{d} plater eta {c} kategoria gehituta — ezarri prezioak pantaila honetan
-client_template_imported	{d} plater eta {c} kategoria gehituta {title}(e)tik
 resv_heading	Erreserbak
 resv_name_ph	Gonbidatuaren izena
 resv_phone_ph	Telefonoa (aukerakoa)
@@ -1243,9 +1216,6 @@ money_lane_bill	Kontua: {lane}
 sel_copy	Kopiatu
 sel_select_all	Hautatu guztiak
 sel_copied	Kopiatuta
-items_tmpl_khaynjo	Khaynjo artikuluen txantiloia
-items_tmpl_named	{name} txantiloia
-app_tmpl_named	{name} aplikazioaren txantiloia
 stamp_on	Zigilua: fitxategian
 pay_qr_on	Ordainketa QR: fitxategian
 pay_qr_off	Ordainketa QR: bat ere ez
@@ -1254,9 +1224,6 @@ printers_found_none	Ez da inprimagailurik aurkitu.
 nav_loading	Kargatzen…
 kot_copy_from	Kopiatu hemendik
 kot_copy_from_help	Mota horretako lerro bakoitzaren tamaina, lodiera eta lerrokadura honetara kopiatzen ditu. Mota honek bere bandera, elementu-aurrizkia eta marratua gordetzen ditu. Gordetzeko, gorde KOT formatua.
-items_tmpl_heading	Elementu txantiloiak
-items_tmpl_help	Platerak, kategoriak eta argazkiak zure menurako. Dendaren ezarpenak eta langileak dauden bezala geratzen dira.
-public_tmpl_help	Edonork deskarga ditzakeen hasierako menuak. Behin internet behar da.
 msg_storage_not_ready	Datu-basea ez dago prest
 msg_storage_restart	Datu-basea ez dago prest — berrabiarazi aplikazioa
 msg_staff_name_needed	Idatzi langilearen izena edo erabiltzaile-izena, edo aukeratu zerrendatik
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager-ek irudi-lana ba
 msg_android_printmanager_refused_the_job	Android PrintManager-ek lana baztertu du
 msg_android_has_no_system_printer	Android-ek ez du sukaldeko txarteletarako sistemako inprimagailu-driverrik — erabili sareko helbide bat (host:9100) hemen: Ezarpenak → Inprimagailuak
 msg_android_print_service_is_only	Android-en inprimatze-zerbitzua Android-en bakarrik dago
-msg_app_template_is_not_offered	Aplikazioaren txantiloia ez dago eskuragarri orain
 msg_area_order_saved	Eremuen ordena gordeta
 msg_at_most_custom_bill_lines	Gehienez {n} kontu-lerro pertsonalizatu
 msg_at_most_custom_kot_lines	Gehienez {n} KOT lerro pertsonalizatu
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Hodeiko babeskopia ezabatzen…
 msg_device_gone	Gailua desagertu da
 msg_diagnostics_level	Diagnostiko-maila: {level}
 msg_diagnostics_not_ready	Diagnostikoa ez dago prest
-msg_downloaded_shelf_is_empty	Deskargatutakoen apala hutsik dago
 msg_encode_webp	WebP kodetzea: {e}
 msg_enter_seconds_as_a_number	Idatzi segundoak zenbaki gisa (3–60)
 msg_factor_must_be_a_number	Faktoreak 0 baino handiagoa den zenbaki bat izan behar du
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Gonbidatuaren izena behar da
 msg_guests_can_t_be_negative	Gonbidatuak ezin dira negatiboak izan
 msg_guests_must_be_a_whole	Gonbidatuek zenbaki oso bat izan behar dute
 msg_icon_selected_tap_save_brand	Ikonoa hautatuta — sakatu «Gorde marka»
-msg_importing_the_menu_template_on	Menu-txantiloia dendako gailuan inportatzen…
 msg_items_must_be_a_number	Elementuek zenbaki bat izan behar dute (1–100)
 msg_local_wipe_done_cloud_delete	Tokiko ezabaketa eginda; hodeian ezabatzeko saioa hasita egon behar du
 msg_login_saved_for	Saio-hasiera gordeta: {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Ordainketa QR garbituta
 msg_photo_selected	Argazkia hautatuta: {file}
 msg_pick_a_category_first	Aukeratu lehenik kategoria bat
 msg_pick_a_party_first_parties	Aukeratu lehenik alde bat («Aldeak» fitxa)
-msg_pick_a_public_template	Aukeratu txantiloi publiko bat
 msg_pick_a_staff_member_to	Aukeratu kopiatzeko langile bat — ez Jabea
-msg_pick_a_template	Aukeratu txantiloi bat
 msg_pick_who_to_edit_first	Aukeratu lehenik nor editatu — gero «Kendu hautatua»
 msg_picker_cancelled	Hautaketa bertan behera utzita
 msg_preset	Aurrezarpena: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what}: ez du txartel osoa onartu
 msg_empty_file	Fitxategi hutsa
 msg_unknown_guest_list	Gonbidatu-zerrenda ezezaguna '{other}'
 msg_party_not_found	Ez da aldea aurkitu
-msg_unknown_menu_template	Menu-txantiloi ezezaguna '{template_id}'
 msg_csv_must_be_utf_8	CSVak UTF-8 testua izan behar du
 msg_unknown_bank_movement	Banku-mugimendu ezezaguna
 msg_branch_not_found	Ez da adarra aurkitu
 msg_only_owner_or_admin_can	Jabeak edo Administratzaileak bakarrik garbi dezake historia
 msg_that_item_is_no_longer	Artikulu hori jada ez dago «Artikuluak» atalean
-msg_private_code_must_be_digits	Kode pribatuak {PRIVATE_CODE_LEN} digitu izan behar ditu
-msg_private_code_must_be_digits_2	Kode pribatuak digituak bakarrik izan ditzake
-msg_unsupported_catalogue_index_schema_want	Katalogo-indizearen eskema ez da onartzen {n} (espero zena: {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Katalogo-manifestuaren eskema ez da onartzen {n} (espero zena: {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Katalogo-manifestuak ez du id-rik
-msg_catalogue_manifest_missing_title	Katalogo-manifestuak ez du izenbururik
-msg_template_id_required	Txantiloiaren id-a behar da
-msg_unsafe_catalogue_path	Katalogo-bide ez-segurua '{rel}'
-msg_download_state	deskargaren egoera: {e}
-msg_checksum_mismatch	Kontrol-batura ez dator bat: {rel}
-msg_unsupported_items_index_schema_want	Artikulu-indizearen eskema ez da onartzen {n} (espero zena: {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Apaleko paketeak publikoak dira soilik
-msg_stub_template	behin-behineko txantiloia: {e}
-msg_catalogue_manifest_missing_template	Katalogo-manifestuak ez du txantiloirik
-msg_template_checksum_mismatch	Txantiloiaren kontrol-batura ez dator bat
-msg_no_template_json_in	Ez dago template.json fitxategirik hemen: {path}
 msg_currency_scale_overflow	Moneta-eskalaren gainezkatzea
 msg_amount_overflow	Zenbatekoaren gainezkatzea
 msg_money_overflow	Diruaren gainezkatzea
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Zenbateko baliogabea
 msg_too_many_decimal_places	Hamartar gehiegi
 msg_invalid_percent	Ehuneko baliogabea
 msg_percent_must_be_between_0	Ehunekoak 0 eta 100 artean egon behar du
-msg_this_template_is_for_not	Txantiloi hau {app} aplikaziorako da, ez Khaynjorako
-msg_this_template_needs_a_newer	Txantiloi honek Khaynjo berriago bat behar du — eguneratu aplikazioa lehenik
 msg_windows_did_not_allow_it	Windowsek ez du baimendu (administratzaile-eskaera ukatu da)
 msg_the_firewall_rule_was_not	Ez da suebakiaren araua gehitu — galdetu PC honetako administratzaile-kontua kudeatzen duenari
 msg_no_admin_prompt_on_this	Ez dago administratzaile-eskaerarik ordenagailu honetan (pkexec: {e}) — ireki TCP {DEFAULT_PORT} eta UDP {DISCOVERY_PORT} bere suebakian
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Erabili zenbakiak, adib. 1etik 20ra
 msg_add_at_most_200_tables	Gehitu gehienez 200 mahai aldi berean
 msg_stock_move_missing_id	stock.move id-a falta da
 msg_stock_ran_out_while_charging	Stocka agortu da {product_id} kobratzean
-msg_read	Irakurri {path}: {e}
-msg_write	Idatzi {path}: {e}
-msg_only_the_owner_can_export	Jabeak bakarrik esporta dezake denda txantiloi gisa
-msg_is_not_empty	{path} ez dago hutsik
-msg_scheme_names_an_item_that	{scheme} planak jada menuan ez dagoen artikulu bat aipatzen du
-msg_no_usable_template_json_in	Ez dago template.json erabilgarririk hemen: {path}: {e}
-msg_tax_rate_must_be_between_2	{name} zerga-tasa: % 0 eta % 100 artean egon behar du
-msg_recipe_names_not_in_this	{dish}: errezetak {item} aipatzen du — ez dago txantiloi honetan
-msg_scheme_no_item_named	{scheme} plana: ez dago {name} izeneko artikulurik
-msg_shop_logo	Dendaren logotipoa: {e}
-msg_unknown_staff_role	Langile-rol ezezaguna '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip ezezaguna '{other}' shop_defaults.json fitxategian
 msg_write_thumb	Idatzi miniatura: {e}
 msg_type_the_amount_first	Idatzi zenbatekoa lehenik
 msg_only_one_way_can_be	Modu bakarra utz daiteke hutsik (gainerakoa hartzen du)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Gehitu unitate-bihurketa
 msg_xtill_adjust_stock	Doitu stocka
 msg_xtill_allergens	Alergenoak
 msg_xtill_amend_sales	Zuzendu salmentak
-msg_xtill_apply_app_template	Aplikatu aplikazioaren txantiloia
-msg_xtill_apply_shop_defaults	Aplikatu dendaren lehenetsiak
 msg_xtill_apply_start_template	Aplikatu hasierako txantiloia
 msg_xtill_area_picker	Eremu-hautatzailea
 msg_xtill_ask_for_the_bill	Eskatu kontua
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Utzi mahaia libre
 msg_xtill_frequent_items_settings	Artikulu maizkoen ezarpenak
 msg_xtill_hold_course	Eutsi platerari
 msg_xtill_import_a_branch_day	Inportatu sukurtsal baten eguna
-msg_xtill_import_a_menu_template	Inportatu menu-txantiloi bat
 msg_xtill_import_aggregator_orders	Inportatu agregatzailearen eskaerak
 msg_xtill_import_from_csv	Inportatu CSVtik
-msg_xtill_import_the_menu_template	Inportatu menu-txantiloia
 msg_xtill_import_transfer	Inportatu transferentzia
 msg_xtill_issue_voucher	Bonua jaulki
 msg_xtill_log_expenses	Erregistratu gastuak

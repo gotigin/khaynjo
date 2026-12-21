@@ -1,91 +1,13 @@
 impl App {
 /// Progress-only paint while a worker owns the books — no SQL, no full chrome.
 fn paint_import_progress_chrome(&mut self, cx: &mut Cx) {
-        let (done, total) = *menu_import_progress().lock().unwrap();
-        let cancel_label = app_state().lock().unwrap().t("cancel");
-        let cancelling = books_job_cancel_requested();
-        // Menu screen template (download, then shelf or items-only pack import).
-        if app_state().lock().unwrap().template_confirm
-            && (catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || menu_import_busy().load(std::sync::atomic::Ordering::SeqCst))
-        {
-            let line = self.paint_menu_public_card(cx);
-            let work = books_work_status().lock().unwrap().clone();
-            self.show_work_status(cx, work.unwrap_or(line));
-            self.paint_submit_busy_chrome(cx);
-            return;
-        }
-        let progress = if cancelling {
+        // Restore / CSV / backup / shelf-mat: the worker's status line + Cancel.
+        let line = if books_job_cancel_requested() {
             app_state().lock().unwrap().t("cancelling")
-        } else if total > 0 {
-            app_state()
-                .lock()
-                .unwrap()
-                .t("template_import_progress")
-                .replace("{d}", &done.to_string())
-                .replace("{t}", &total.to_string())
         } else {
-            app_state().lock().unwrap().t("template_importing")
+            books_work_status().lock().unwrap().clone().unwrap_or_default()
         };
-        let work = books_work_status().lock().unwrap().clone();
-        self.show_work_status(cx, work.unwrap_or_else(|| progress.clone()));
-        if app_state().lock().unwrap().app_template_settings_import {
-            let line = self.paint_settings_app_templates(cx);
-            let work = books_work_status().lock().unwrap().clone();
-            self.show_work_status(cx, work.unwrap_or(line));
-            self.paint_submit_busy_chrome(cx);
-            return;
-        }
-        let kind = menu_import_running().lock().unwrap().clone();
-        match kind {
-            Some(MenuImportKind::Shelf) => {
-                self.paint_menu_public_card(cx);
-            }
-            Some(MenuImportKind::ShelfFromDir { title, .. })
-            | Some(MenuImportKind::AppTemplate { title, .. }) => {
-                // Import UI replaced by status + Cancel on DeviceSetup.
-                let _ = &title;
-                self.ui
-                    .button(cx, ids!(public_tmpl_import))
-                    .set_visible(cx, false);
-                self.ui
-                    .button(cx, ids!(private_tmpl_import))
-                    .set_visible(cx, false);
-                self.ui
-                    .button(cx, ids!(private_tmpl_check))
-                    .set_visible(cx, false);
-                self.ui
-                    .button(cx, ids!(app_template_from_device))
-                    .set_visible(cx, false);
-                self.ui
-                    .widget(cx, ids!(app_template_from_device_help))
-                    .set_visible(cx, false);
-                self.ui
-                    .view(cx, ids!(app_template_busy))
-                    .set_visible(cx, true);
-                self.ui
-                    .widget(cx, ids!(app_template_status))
-                    .set_text(cx, &plain_display_text(&progress));
-                self.ui
-                    .button(cx, ids!(app_template_cancel))
-                    .set_text(cx, &cancel_label);
-                self.ui.widget(cx, ids!(app_template_blurb)).set_visible(cx, true);
-                self.ui.widget(cx, ids!(app_template_blurb)).set_text(
-                    cx,
-                    &app_state()
-                        .lock()
-                        .unwrap()
-                        .t("app_template_importing")
-                        .replace("{title}", &title),
-                );
-                self.ui
-                    .button(cx, ids!(app_template_skip))
-                    .set_visible(cx, false);
-            }
-            None => {
-                // Restore / CSV / backup / shelf-mat — status + cancel chrome below.
-            }
-        }
+        self.show_work_status(cx, line);
         self.paint_submit_busy_chrome(cx);
     }
 
@@ -865,9 +787,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 // Hot-reload must not stick on Lock while a session is live.
                 // A new server still has to set the Owner PIN and finish
                 // setup — do not dump that shop straight into the till.
-                if st.awaiting_app_template {
-                    st.screen = Screen::DeviceSetup;
-                } else if st.device_role.is_host() && !st.owner_setup_complete {
+                if st.device_role.is_host() && !st.owner_setup_complete {
                     // Stay on Lock.
                 } else if st.device_role.is_host() && !st.onboarding_complete {
                     st.screen = Screen::Onboard;
@@ -3861,191 +3781,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
 
         self.fit_inside_system_bars(cx);
         self.repair_focused_carets(cx);
-        self.paint_menu_public_card(cx);
-        self.paint_menu_private_card(cx);
         // After idle locale labels — restore busy go+cancel chrome when a job runs.
         self.paint_submit_busy_chrome(cx);
         self.ui.redraw(cx);
     }
 }
 
-impl App {
-    /// Menu → Item templates: chips from the public catalogue (the shelf, and
-    /// authored packs such as Rajdhani once they are listed). Import of a
-    /// named pack adds menu items only. The shelf chip's ℹ says what is
-    /// missing. Busy (Menu-started download or import): status line + Cancel.
-    /// Returns the progress line (empty when idle). Never holds the
-    /// `app_state` guard across widget calls.
-    pub(crate) fn paint_menu_public_card(&mut self, cx: &mut Cx) -> String {
-        let shelf = menu_images::shelf();
-        let remote_shelf = menu_images::install_expects_remote_catalogue();
-        let shelf_ready = !shelf.is_empty();
-        let fetch_busy = catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst);
-        let import_busy = matches!(
-            menu_import_running().lock().unwrap().as_ref(),
-            Some(MenuImportKind::Shelf)
-                | Some(MenuImportKind::ShelfFromDir { .. })
-                | Some(MenuImportKind::AppTemplate { .. })
-        );
-        let (
-            busy,
-            tip,
-            importable,
-            selected_shelf,
-            shelf_label,
-            catalogue_chips,
-            show_fallback,
-            import_l,
-            cancel,
-            heading,
-            help,
-            line,
-        ) = {
-            let st = app_state().lock().unwrap();
-            let have: std::collections::HashSet<String> =
-                st.products.iter().map(|p| p.name.trim().to_lowercase()).collect();
-            let missing = shelf
-                .iter()
-                .filter(|d| !have.contains(&d.name.trim().to_lowercase()))
-                .count();
-            let folders = menu_images::shelf_folders(shelf).len();
-            let busy = st.template_confirm && (fetch_busy || import_busy);
-            let shelf_tip = if !st.catalogue_public_error.is_empty() && st.catalogue_public.is_empty()
-            {
-                st.catalogue_public_error.clone()
-            } else if !shelf_ready && remote_shelf {
-                st.t("template_need_download")
-            } else if shelf.is_empty() {
-                String::new()
-            } else if missing == 0 {
-                st.t("template_done")
-            } else {
-                st.t("template_info")
-                    .replace("{c}", &folders.to_string())
-                    .replace("{d}", &missing.to_string())
-            };
-            let selected = st.menu_selected_id.clone();
-            let show_fallback = st.catalogue_public.is_empty();
-            let shelf_importable = (!shelf_ready && remote_shelf) || (shelf_ready && missing > 0);
-            let named = selected.as_deref().filter(|id| *id != catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID);
-            let tip = if let Some(id) = named {
-                st.catalogue_public
-                    .iter()
-                    .find(|(i, _, _)| i == id)
-                    .map(|(_, _, blurb)| blurb.clone())
-                    .filter(|b| !b.is_empty())
-                    .unwrap_or_else(|| st.t("items_tmpl_help"))
-            } else {
-                shelf_tip
-            };
-            let importable = match selected.as_deref() {
-                Some(id) if id == catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID => shelf_importable,
-                Some(_) => true,
-                None => false,
-            };
-            let catalogue_chips: Vec<(String, bool)> = if show_fallback {
-                Vec::new()
-            } else {
-                st.catalogue_public
-                    .iter()
-                    .take(5)
-                    .map(|(id, title, _)| {
-                        let label = if id == catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID {
-                            st.t("items_tmpl_khaynjo")
-                        } else {
-                            st.t("items_tmpl_named")
-                                .replace("{name}", &template_client_name(title))
-                        };
-                        (label, selected.as_deref() == Some(id.as_str()))
-                    })
-                    .collect()
-            };
-            let line = if !busy {
-                String::new()
-            } else if import_busy {
-                let (done, total) = *menu_import_progress().lock().unwrap();
-                if total > 0 {
-                    st.t("template_import_progress")
-                        .replace("{d}", &done.to_string())
-                        .replace("{t}", &total.to_string())
-                } else {
-                    st.t("template_importing")
-                }
-            } else {
-                catalogue_download_progress_text(&st.t("app_template_download_progress"))
-                    .unwrap_or_else(|| st.t("app_template_downloading"))
-            };
-            (
-                busy,
-                tip,
-                importable,
-                selected.as_deref() == Some(catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID),
-                st.t("items_tmpl_khaynjo"),
-                catalogue_chips,
-                show_fallback,
-                st.t("app_template_import_selected"),
-                st.t("cancel"),
-                st.t("items_tmpl_heading"),
-                st.t("items_tmpl_help"),
-                line,
-            )
-        };
-        self.ui.view(cx, ids!(client_template_card)).set_visible(cx, false);
-        self.ui
-            .view(cx, ids!(template_card))
-            .set_visible(cx, shelf_ready || remote_shelf || !show_fallback);
-        self.ui
-            .widget(cx, ids!(menu_tmpl_heading))
-            .set_text(cx, &plain_display_text(&heading));
-        self.ui
-            .widget(cx, ids!(menu_tmpl_help))
-            .as_info_help()
-            .set_tip(&plain_display_text(&help));
-        self.ui
-            .widget(cx, ids!(template_help))
-            .as_info_help()
-            .set_tip(&plain_display_text(if tip.is_empty() { " " } else { &tip }));
-        let idle = self.ui.button(cx, ids!(template_chip));
-        idle.set_text(cx, &shelf_label);
-        idle.set_visible(cx, show_fallback && !busy && !selected_shelf);
-        let on = self.ui.button(cx, ids!(template_chip_on));
-        on.set_text(cx, &shelf_label);
-        on.set_visible(cx, show_fallback && !busy && selected_shelf);
-        let slots = [
-            (ids!(menu_cat_0), ids!(menu_cat_0_on)),
-            (ids!(menu_cat_1), ids!(menu_cat_1_on)),
-            (ids!(menu_cat_2), ids!(menu_cat_2_on)),
-            (ids!(menu_cat_3), ids!(menu_cat_3_on)),
-            (ids!(menu_cat_4), ids!(menu_cat_4_on)),
-        ];
-        for (i, (idle_id, on_id)) in slots.iter().enumerate() {
-            if let Some((label, picked)) = catalogue_chips.get(i) {
-                self.ui.button(cx, *idle_id).set_text(cx, label);
-                self.ui.button(cx, *on_id).set_text(cx, label);
-                self.ui.button(cx, *idle_id).set_visible(cx, !busy && !picked);
-                self.ui.button(cx, *on_id).set_visible(cx, !busy && *picked);
-            } else {
-                self.ui.button(cx, *idle_id).set_visible(cx, false);
-                self.ui.button(cx, *on_id).set_visible(cx, false);
-            }
-        }
-        let import = self.ui.button(cx, ids!(template_import));
-        import.set_text(cx, &import_l);
-        import.set_visible(cx, importable && !busy);
-        self.ui.view(cx, ids!(template_busy)).set_visible(cx, busy);
-        if busy {
-            self.ui
-                .widget(cx, ids!(template_status))
-                .set_text(cx, &plain_display_text(&line));
-            self.ui.button(cx, ids!(template_no)).set_text(cx, &cancel);
-        }
-        self.sync_menu_tmpl_sections(cx);
-        self.ui.redraw(cx);
-        line
-    }
-
-    /// The private Menu card stays hidden. A later paid gate can show it again.
-    pub(crate) fn paint_menu_private_card(&mut self, cx: &mut Cx) {
-        self.ui.view(cx, ids!(client_template_card)).set_visible(cx, false);
-    }
-}

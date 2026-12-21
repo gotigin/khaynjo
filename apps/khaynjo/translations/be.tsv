@@ -26,7 +26,7 @@ settle_cash	Разлічыць наяўнымі
 settle_card	Разлічыць карткай
 items	Меню і пазіцыі
 nav_items	Меню
-items_help	Націсніце пазіцыю, каб змяніць яе. Новая пазіцыя ачышчае форму. Знайдзіце нашы стравы або ўвядзіце сваю назву і фота, задайце цану (0 можна), потым Дадаць. Ужо запісаныя продажы захоўваюць назву, з якой іх правялі.
+items_help	Націсніце пазіцыю, каб змяніць яе. Новая пазіцыя ачышчае форму. Ужо запісаныя продажы захоўваюць назву, з якой іх правялі.
 add_item	Дадаць пазіцыю
 new_item	Новая пазіцыя
 adding_item	Дадаванне новай пазіцыі
@@ -342,26 +342,6 @@ server_remove_pin_ph	Уладальнік PIN, каб выдаліць серв�
 only_owner_remove_server	Толькі ўладальнік можа выдаліць сервер
 owner_pin_remove_server	Уладальнік PIN павінен выдаліць гэты сервер
 device_setup_help	Гэта прылада можа быць крамай (Сервер) або дадатковай касай (Кліент). Адкрыццё аднаго не сцірае другое. Злучаны Кліент памятае краму — код злучэння пры кожным перазапуску не патрэбны. Пакуль няма Сервера, «Аднавіць рэзервовую копію» адкрывае кнігі з абранага файла (тыя ж праверкі, што і Аднавіць у Наладах).
-app_template_heading	Шаблоны крамы
-app_template_blurb	Абярыце пачатковае меню. Пропуск пакідае пустую краму.
-app_template_skip	Прапусціць пакуль
-app_template_status	Сервер гатовы — імпартуйце шаблон або прапусціце
-app_template_importing	Прымяняецца {title}…
-app_template_downloading	Спампоўка шаблону…
-app_template_download_progress	Спампоўка… {p}% ({d} / {t})
-app_template_download_paused	Імпартуйце зноў, каб працягнуць — гатовыя файлы захоўваюцца
-app_template_public_hdr	Шаблоны
-app_template_public_hint	Адкрыйце гэты раздзел, каб загрузіць спіс (інтэрнэт патрэбны адзін раз).
-app_template_code_not_found	Шаблон не знойдзены
-app_template_need_internet	Для спампоўкі шаблонаў патрэбны інтэрнэт
-app_template_import_selected	Імпартаваць выбранае
-app_template_import	Імпартаваць
-app_template_from_device	Імпартаваць з гэтай прылады
-app_template_from_device_help	Выберыце папку, у якой ёсць template.json (і, пры жаданні, shop_defaults.json).
-settings_app_tmpl_note	Паўторны імпарт ачышчае продажы, KOT і рахункі, а потым ужывае налады крамы з пакета. Шаблоны толькі з меню: «Меню» → «Шаблоны пазіцый».
-app_template_wipe_warn	Гэта ачысціць гандлёвыя даныя ў кнігах (продажы, KOT, рахункі) і ўжые налады крамы з шаблона. Меню і налады могуць змяніцца. Працягнуць?
-app_template_wipe_continue	Працягнуць
-app_template_wipe_cancel	Адмяніць
 currency	Валюта
 backup	Рэзервовае капіраванне
 use	Выкарыстоўвайце
@@ -465,15 +445,15 @@ copy_report	Капіяваць справаздачу
 counted_cash_ph	Пералічыў грошы ў шуфлядзе
 country_tax	Краіна і падатак
 tax_chrome	Падатковыя цэтлікі на касу
-tax_chrome_help	Калі выключана, стол заказаў хавае радкі ацэнкі GST/падатку і запаўняльнікі «GST у цане». Стаўкі падаткаў і налады краіны і падаткаў застаюцца — уключайце подпісы назад у любы час. Некаторыя шаблоны крамы пачынаюць з гэтым выключаным.
+tax_chrome_help	Калі выключана, стол заказаў хавае радкі ацэнкі GST/падатку і запаўняльнікі «GST у цане». Стаўкі падаткаў і налады краіны і падаткаў застаюцца — уключайце подпісы назад у любы час.
 tax_chrome_on	Паказаць
 tax_chrome_off	Схаваць
 tax_invoice_till	Падатковая накладная на касу
-tax_invoice_help	Калі выключана, рахункі — толькі касавыя мемо, а кнопкі Падатковы рахунак / Касавае мемо на стале заказаў схаваныя. Некаторыя шаблоны крамы пачынаюць з гэтым выключаным — уключыце Паказваць у любы час, каб зноў выбраць Падатковы рахунак.
+tax_invoice_help	Калі выключана, рахункі — толькі касавыя мемо, а кнопкі Падатковы рахунак / Касавае мемо на стале заказаў схаваныя.
 tax_invoice_on	Паказаць
 tax_invoice_off	Схаваць
 pay_methods	Спосабы аплаты
-pay_methods_help	Якія кнопкі бачныя ў «Прыняць аплату». Наяўныя застаюцца заўсёды. Некаторыя шаблоны крамы пачынаюць толькі з Наяўных — уключыце UPI / Картка / Крэдыт / Падзел тут.
+pay_methods_help	Якія кнопкі бачныя ў «Прыняць аплату». Наяўныя застаюцца заўсёды.
 create_backup	Стварыць рэзервовую копію
 credit_limit_heading	Крэдытны ліміт (выбраны кліент або пастаўшчык)
 delete_party	Выдаліць выбранага кліента або пастаўшчыка
@@ -1023,7 +1003,6 @@ floor_in_kitchen	На кухні
 floor_eating	Пададзена
 new_category_row	Новая катэгорыя — ствараецца пры захаванні элемента
 your_category	Ваша катэгорыя
-suggested_category	Прапанавалі — з нашых страў
 category_search_ph	Катэгорыя — знайдзіце сваю або ўвядзіце новую
 line_sent_state	Адправіў на кухню
 cancel_item_short	Адмяніць
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Кошт ({tax} уключна)
 cancel_needs_table	Адкрыйце гэты заказ на экране абедзеннага залы (абедзенны стол), каб адмяніць яго пасля таго, як яго атрымае кухня — лічыльнік KOTs застаецца на білеце, пакуль вы не атрымаеце аплату
 taxable_value	Падаткаабкладаемы кошт
 gst_inside_price_note	({tax} уключна)
-template_need_download	Спампуйце агульную паліцу з фота страў (~1459 страў), потым імпартуйце адсутныя назвы ў сваё меню.
-template_info	{c} катэгорый і {d} страў з фотаздымкамі, гатовых да дадання. Цэны пачынаюцца ад ₹0 - выбірайце пасля.
-template_importing	Імпарт меню…
 template_import_progress	Імпарт… {d}/{t}
-template_done	Кожная страва з нашага шаблону ёсць у вашым меню.
-template_imported	Дададзена {d} страў і {c} катэгорый — усталюйце іх цэны на гэтым экране
-client_template_imported	Дададзены {d} страў і {c} катэгорыі з {title}
 resv_heading	Браніраванне
 resv_name_ph	Імя госця
 resv_phone_ph	Тэлефон (неабавязкова)
@@ -1243,9 +1216,6 @@ money_lane_bill	Рахунак: {lane}
 sel_copy	Капіяваць
 sel_select_all	Вылучыць усё
 sel_copied	Скапіявана
-items_tmpl_khaynjo	Шаблон страў Khaynjo
-items_tmpl_named	Шаблон {name}
-app_tmpl_named	Шаблон праграмы {name}
 stamp_on	Марка: у файле
 pay_qr_on	Плацежны QR: у файле
 pay_qr_off	Аплата QR: няма
@@ -1254,9 +1224,6 @@ printers_found_none	Прынтараў не знойдзена.
 nav_loading	Загрузка…
 kot_copy_from	Скапіяваць з
 kot_copy_from_help	Капіюе памер, тоўшчыню і выраўноўванне кожнага радка з таго віду ў гэты. Гэты від захоўвае свой банер, прэфікс пазіцый і закрэсліванне. Захавайце фармат KOT, каб пакінуць змены.
-items_tmpl_heading	Шаблоны пазіцый
-items_tmpl_help	Стравы, катэгорыі і фота для вашага меню. Налады крамы і персанал застаюцца як ёсць.
-public_tmpl_help	Стартавыя меню, якія можа спампаваць кожны. Інтэрнэт патрэбны адзін раз.
 msg_storage_not_ready	Сховішча не гатова
 msg_storage_restart	Сховішча не гатова — перазапусціце праграму
 msg_staff_name_needed	Увядзіце імя супрацоўніка або логін ці выберыце са спісу
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager адхіліў �
 msg_android_printmanager_refused_the_job	Android PrintManager адхіліў заданне
 msg_android_has_no_system_printer	У Android няма сістэмных драйвераў прынтараў для кухонных чэкаў — выкарыстайце сеткавы адрас (host:9100) у Налады → Прынтары
 msg_android_print_service_is_only	Служба друку Android ёсць толькі на Android
-msg_app_template_is_not_offered	Шаблон праграмы зараз недаступны
 msg_area_order_saved	Парадак зон захаваны
 msg_at_most_custom_bill_lines	Не больш за {n} уласных радкоў рахунку
 msg_at_most_custom_kot_lines	Не больш за {n} уласных радкоў KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Выдаленне воблачнай рэзервов
 msg_device_gone	Прылада знікла
 msg_diagnostics_level	Узровень дыягностыкі: {level}
 msg_diagnostics_not_ready	Дыягностыка не гатовая
-msg_downloaded_shelf_is_empty	Паліца спампаванага пустая
 msg_encode_webp	Кадаванне WebP: {e}
 msg_enter_seconds_as_a_number	Увядзіце секунды лікам (3–60)
 msg_factor_must_be_a_number	Каэфіцыент павінен быць лікам > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Патрэбна імя госця
 msg_guests_can_t_be_negative	Колькасць гасцей не можа быць адмоўнай
 msg_guests_must_be_a_whole	Колькасць гасцей павінна быць цэлым лікам
 msg_icon_selected_tap_save_brand	Значок выбраны — націсніце «Захаваць брэнд»
-msg_importing_the_menu_template_on	Імпарт шаблону меню на прыладу крамы…
 msg_items_must_be_a_number	Колькасць пазіцый павінна быць лікам (1–100)
 msg_local_wipe_done_cloud_delete	Лакальная ачыстка выканана; для выдалення з воблака патрэбны ўваход
 msg_login_saved_for	Логін захаваны для {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	QR для аплаты ачышчаны
 msg_photo_selected	Фота выбрана: {file}
 msg_pick_a_category_first	Спачатку выберыце катэгорыю
 msg_pick_a_party_first_parties	Спачатку выберыце бок (укладка «Бакі»)
-msg_pick_a_public_template	Выберыце публічны шаблон
 msg_pick_a_staff_member_to	Выберыце супрацоўніка для капіравання — не Уладальніка
-msg_pick_a_template	Выберыце шаблон
 msg_pick_who_to_edit_first	Спачатку выберыце, каго рэдагаваць — потым «Выдаліць выбранае»
 msg_picker_cancelled	Выбар скасаваны
 msg_preset	Набор: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} не прыняў увесь чэк
 msg_empty_file	Пусты файл
 msg_unknown_guest_list	Невядомы спіс гасцей '{other}'
 msg_party_not_found	Контрагента не знойдзена
-msg_unknown_menu_template	Невядомы шаблон меню '{template_id}'
 msg_csv_must_be_utf_8	CSV мусіць быць тэкстам у UTF-8
 msg_unknown_bank_movement	Невядомы банкаўскі рух
 msg_branch_not_found	Філіял не знойдзены
 msg_only_owner_or_admin_can	Ачысціць гісторыю можа толькі Уладальнік або Адмін
 msg_that_item_is_no_longer	Гэтага прадмета ўжо няма ў «Прадметы»
-msg_private_code_must_be_digits	Прыватны код мусіць мець {PRIVATE_CODE_LEN} лічбаў
-msg_private_code_must_be_digits_2	Прыватны код мусіць складацца толькі з лічбаў
-msg_unsupported_catalogue_index_schema_want	Непадтрымліваемая схема індэкса каталога {n} (патрэбна {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Непадтрымліваемая схема маніфеста каталога {n} (патрэбна {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	У маніфесце каталога няма id
-msg_catalogue_manifest_missing_title	У маніфесце каталога няма назвы
-msg_template_id_required	Патрэбны id шаблона
-msg_unsafe_catalogue_path	Небяспечны шлях каталога '{rel}'
-msg_download_state	стан загрузкі: {e}
-msg_checksum_mismatch	Кантрольная сума не супадае: {rel}
-msg_unsupported_items_index_schema_want	Непадтрымліваемая схема індэкса прадметаў {n} (патрэбна {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Пакеты з паліцы бываюць толькі публічныя
-msg_stub_template	шаблон-загатоўка: {e}
-msg_catalogue_manifest_missing_template	У маніфесце каталога няма шаблона
-msg_template_checksum_mismatch	Кантрольная сума шаблона не супадае
-msg_no_template_json_in	Няма template.json у {path}
 msg_currency_scale_overflow	Перапаўненне маштабу валюты
 msg_amount_overflow	Перапаўненне сумы
 msg_money_overflow	Перапаўненне грашовай сумы
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Няправільная сума
 msg_too_many_decimal_places	Зашмат знакаў пасля коскі
 msg_invalid_percent	Няправільны працэнт
 msg_percent_must_be_between_0	Працэнт мусіць быць ад 0 да 100
-msg_this_template_is_for_not	Гэты шаблон для {app}, а не для Khaynjo
-msg_this_template_needs_a_newer	Гэтаму шаблону патрэбна навейшая Khaynjo — спачатку абнавіце праграму
 msg_windows_did_not_allow_it	Windows не дазволіла гэта (запыт адміністратара адхілены)
 msg_the_firewall_rule_was_not	Правіла брандмаўэра не дададзена — звярніцеся да таго, хто кіруе ўліковым запісам адміністратара гэтага ПК
 msg_no_admin_prompt_on_this	На гэтым камп'ютары няма запыту адміністратара (pkexec: {e}) — адкрыйце ў яго брандмаўэры TCP {DEFAULT_PORT} і UDP {DISCOVERY_PORT}
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Выкарыстоўвайце лікі, напр. а�
 msg_add_at_most_200_tables	Дадавайце не больш за 200 сталоў за раз
 msg_stock_move_missing_id	у stock.move няма id
 msg_stock_ran_out_while_charging	Запас скончыўся падчас спісання {product_id}
-msg_read	Чытанне {path}: {e}
-msg_write	Запіс {path}: {e}
-msg_only_the_owner_can_export	Толькі Уладальнік можа экспартаваць краму як шаблон
-msg_is_not_empty	{path} не пусты
-msg_scheme_names_an_item_that	Схема {scheme} указвае на пазіцыю, якой больш няма ў меню
-msg_no_usable_template_json_in	Няма прыдатнага template.json у {path}: {e}
-msg_tax_rate_must_be_between_2	Стаўка падатку {name}: мусіць быць ад 0% да 100%
-msg_recipe_names_not_in_this	{dish}: рэцэпт указвае {item} — гэтага няма ў шаблоне
-msg_scheme_no_item_named	Схема {scheme}: няма пазіцыі з назвай {name}
-msg_shop_logo	Лагатып крамы: {e}
-msg_unknown_staff_role	Невядомая роля персаналу '{role}'
-msg_unknown_kot_slip_in_shop	Невядомы kot_slip '{other}' у shop_defaults.json
 msg_write_thumb	Запіс мініяцюры: {e}
 msg_type_the_amount_first	Спачатку ўвядзіце суму
 msg_only_one_way_can_be	Пустым можна пакінуць толькі адзін спосаб (ён бярэ астатняе)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Дадаць пераўтварэнне адзін
 msg_xtill_adjust_stock	Скарэкціраваць запасы
 msg_xtill_allergens	Алергены
 msg_xtill_amend_sales	Выправіць продажы
-msg_xtill_apply_app_template	Прымяніць шаблон праграмы
-msg_xtill_apply_shop_defaults	Прымяніць стандартныя налады крамы
 msg_xtill_apply_start_template	Прымяніць стартавы шаблон
 msg_xtill_area_picker	Выбар зоны
 msg_xtill_ask_for_the_bill	Папрасіць рахунак
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Вызваліць стол
 msg_xtill_frequent_items_settings	Налады частых пазіцый
 msg_xtill_hold_course	Затрымаць курс
 msg_xtill_import_a_branch_day	Імпартаваць дзень філіяла
-msg_xtill_import_a_menu_template	Імпартаваць шаблон меню
 msg_xtill_import_aggregator_orders	Імпартаваць заказы агрэгатара
 msg_xtill_import_from_csv	Імпартаваць з CSV
-msg_xtill_import_the_menu_template	Імпартаваць гэты шаблон меню
 msg_xtill_import_transfer	Імпартаваць перамяшчэнне
 msg_xtill_issue_voucher	Выдаць ваўчар
 msg_xtill_log_expenses	Запісаць выдаткі

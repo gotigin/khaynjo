@@ -26,7 +26,7 @@ settle_cash	নগদ শোধ
 settle_card	কার্ডে শোধ
 items	মেনু ও আইটেম
 nav_items	মেনু
-items_help	আইটেমে ট্যাপ করে সম্পাদনা। «নতুন আইটেম» ফর্ম খালি করে। আমাদের খাবার খুঁজুন বা নিজের নাম/ছবি লিখুন, দাম দিন (0 ঠিক), তারপর «আইটেম যোগ করুন»। আগে নথিভুক্ত বিক্রি সেই নামেই থাকে যে নামে চার্জ হয়েছিল।
+items_help	আইটেমে ট্যাপ করে সম্পাদনা। «নতুন আইটেম» ফর্ম খালি করে। আগে নথিভুক্ত বিক্রি সেই নামেই থাকে যে নামে চার্জ হয়েছিল।
 add_item	আইটেম যোগ করুন
 new_item	নতুন আইটেম
 adding_item	নতুন আইটেম যোগ হচ্ছে
@@ -342,26 +342,6 @@ server_remove_pin_ph	সার্ভার সরাতে Owner PIN
 only_owner_remove_server	শুধু Owner সার্ভার সরাতে পারেন
 owner_pin_remove_server	সার্ভার সরাতে Owner PIN লাগবে
 device_setup_help	এই ডিভাইস দোকান (সার্ভার) বা অতিরিক্ত টিল (ক্লায়েন্ট) হতে পারে। একটি খুললে অন্যটি মুছে যায় না। জোড়া ক্লায়েন্ট দোকান মনে রাখে — প্রতি রিস্টার্টে জোড়ার কোড লাগে না। এখনও সার্ভার না থাকলে «ব্যাকআপ ফিরিয়ে আনুন» আপনার বেছে নেওয়া ফাইল থেকে খাতা খোলে (পরীক্ষা সেটিংস পুনরুদ্ধারের মতো)।
-app_template_heading	দোকানের টেমপ্লেট
-app_template_blurb	একটি শুরুর মেনু বেছে নিন। এড়িয়ে গেলে দোকান খালি থাকে।
-app_template_skip	এখন বাদ দিন
-app_template_status	সার্ভার প্রস্তুত — একটি টেমপ্লেট ইমপোর্ট করুন, অথবা এড়িয়ে যান
-app_template_importing	{title} লাগানো হচ্ছে…
-app_template_downloading	টেমপ্লেট ডাউনলোড হচ্ছে…
-app_template_download_progress	ডাউনলোড হচ্ছে… {p}% ({d} / {t})
-app_template_download_paused	আবার শুরু করতে আবার ইমপোর্ট করুন — সম্পূর্ণ ফাইলগুলো রাখা থাকে
-app_template_public_hdr	টেমপ্লেট
-app_template_public_hint	তালিকা লোড করতে এই অংশ খুলুন (একবার ইন্টারনেট লাগে)।
-app_template_code_not_found	টেমপ্লেট পাওয়া যায়নি
-app_template_need_internet	টেমপ্লেট ডাউনলোড করতে ইন্টারনেট দরকার
-app_template_import_selected	নির্বাচিতটি ইমপোর্ট করুন
-app_template_import	ইমপোর্ট করুন
-app_template_from_device	এই ডিভাইস থেকে ইমপোর্ট করুন
-app_template_from_device_help	এমন ফোল্ডার বেছে নিন যাতে template.json আছে (shop_defaults.json থাকলে সেটিও)।
-settings_app_tmpl_note	আবার ইমপোর্ট করলে বিক্রি, KOT ও খতিয়ান মুছে যায়, তারপর প্যাকের দোকান সেটিংস প্রযোজ্য হয়। শুধু মেনুর টেমপ্লেট: «মেনু» → «আইটেম টেমপ্লেট»।
-app_template_wipe_warn	এতে খাতার লেনদেনের ডেটা (বিক্রি, KOT, খতিয়ান) মুছে যাবে এবং টেমপ্লেটের দোকান সেটিংস প্রযোজ্য হবে। মেনু ও সেটআপ বদলাতে পারে। এগিয়ে যাবেন?
-app_template_wipe_continue	এগিয়ে যান
-app_template_wipe_cancel	বাতিল
 currency	মুদ্রা
 backup	ব্যাকআপ
 use	ব্যবহার করুন
@@ -465,15 +445,15 @@ copy_report	রিপোর্ট কপি করুন
 counted_cash_ph	ড্রয়ারে গণনা করা নগদ
 country_tax	দেশ ও কর
 tax_chrome	টিলে করের লেবেল
-tax_chrome_help	বন্ধ থাকলে, অর্ডার ডেস্ক GST/করের আনুমানিক লাইন এবং দামে-GST প্লেসহোল্ডার লুকিয়ে রাখে। করের হার এবং দেশ ও কর সেটিংস থাকে — যেকোনো সময় লেবেল আবার চালু করুন। কিছু দোকানের টেমপ্লেট এটি বন্ধ রেখে শুরু হয়।
+tax_chrome_help	বন্ধ থাকলে, অর্ডার ডেস্ক GST/করের আনুমানিক লাইন এবং দামে-GST প্লেসহোল্ডার লুকিয়ে রাখে। করের হার এবং দেশ ও কর সেটিংস থাকে — যেকোনো সময় লেবেল আবার চালু করুন।
 tax_chrome_on	দেখান
 tax_chrome_off	লুকান
 tax_invoice_till	টিলে কর চালান
-tax_invoice_help	বন্ধ থাকলে, বিল শুধু ক্যাশ মেমো হয় এবং অর্ডার ডেস্কে ট্যাক্স ইনভয়েস / ক্যাশ মেমো চিপ লুকানো থাকে। কিছু দোকানের টেমপ্লেট এটি বন্ধ রেখে শুরু হয় — ট্যাক্স ইনভয়েস আবার বেছে নিতে যেকোনো সময় দেখান চালু করুন।
+tax_invoice_help	বন্ধ থাকলে, বিল শুধু ক্যাশ মেমো হয় এবং অর্ডার ডেস্কে ট্যাক্স ইনভয়েস / ক্যাশ মেমো চিপ লুকানো থাকে।
 tax_invoice_on	দেখান
 tax_invoice_off	লুকান
 pay_methods	পেমেন্টের উপায়
-pay_methods_help	পেমেন্ট নিন-এ কোন চিপগুলো দেখা যায়। নগদ সবসময় থাকে। কিছু দোকানের টেমপ্লেট শুধু নগদ দিয়ে শুরু হয় — এখানে UPI / কার্ড / বাকি / ভাগ আবার চালু করুন।
+pay_methods_help	পেমেন্ট নিন-এ কোন চিপগুলো দেখা যায়। নগদ সবসময় থাকে।
 create_backup	ব্যাকআপ তৈরি করুন
 credit_limit_heading	ক্রেডিট সীমা (বাছাই করা / নামযুক্ত পার্টি)
 delete_party	বাছাই করা পার্টি মুছুন
@@ -1023,7 +1003,6 @@ floor_in_kitchen	রান্নাঘরে
 floor_eating	খাচ্ছেন
 new_category_row	নতুন বিভাগ — আইটেম সংরক্ষণ করলে তৈরি হবে
 your_category	আপনার বিভাগ
-suggested_category	পরামর্শ — আমাদের খাবার থেকে
 category_search_ph	বিভাগ — নিজেরটা খুঁজুন বা নতুন লিখুন
 line_sent_state	রান্নাঘরে পাঠানো হয়েছে
 cancel_item_short	বাতিল
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	দাম ({tax} সহ)
 cancel_needs_table	রান্নাঘরের পর বাতিল করতে এই অর্ডার ফ্লোর (টেবিল) থেকে খুলুন — কাউন্টার KOT পেমেন্ট পর্যন্ত টিকিটে থাকে
 taxable_value	করযোগ্য মূল্য
 gst_inside_price_note	({tax} সহ)
-template_need_download	পদের পাবলিক ছবির শেলফ (~1,459টি পদ) ডাউনলোড করুন, তারপর যে নামগুলো নেই সেগুলো আপনার মেনুতে ইমপোর্ট করুন।
-template_info	{c}টি বিভাগ ও {d}টি পদ ছবিসহ যোগের জন্য প্রস্তুত। দাম ₹0 থেকে — পরে নিজের দাম দিন।
-template_importing	মেনু আমদানি…
 template_import_progress	আমদানি… {d}/{t}
-template_done	আমাদের টেমপ্লেটের সব পদ আপনার মেনুতে আছে।
-template_imported	{d}টি পদ ও {c}টি বিভাগ যোগ হয়েছে — এই স্ক্রিনেই দাম দিন
-client_template_imported	{title} থেকে {d}টি পদ ও {c}টি বিভাগ যোগ হয়েছে
 resv_heading	রিজার্ভেশন
 resv_name_ph	অতিথির নাম
 resv_phone_ph	ফোন (ঐচ্ছিক)
@@ -1243,9 +1216,6 @@ money_lane_bill	বিল: {lane}
 sel_copy	কপি করুন
 sel_select_all	সব নির্বাচন করুন
 sel_copied	কপি হয়েছে
-items_tmpl_khaynjo	Khaynjo আইটেম টেমপ্লেট
-items_tmpl_named	{name} টেমপ্লেট
-app_tmpl_named	{name} অ্যাপ টেমপ্লেট
 stamp_on	স্ট্যাম্প: ফাইলে
 pay_qr_on	পেমেন্ট QR: ফাইলে
 pay_qr_off	পেমেন্ট QR: নেই
@@ -1254,9 +1224,6 @@ printers_found_none	কোনো প্রিন্টার পাওয়া 
 nav_loading	লোড হচ্ছে…
 kot_copy_from	এখান থেকে কপি করুন
 kot_copy_from_help	সেই ধরনের প্রতিটি লাইনের আকার, পুরুত্ব ও সারিবিন্যাস এতে কপি করে। এই ধরন নিজের ব্যানার, আইটেম উপসর্গ ও কাটা দাগ রাখে। রাখতে KOT ফরম্যাট সংরক্ষণ করুন।
-items_tmpl_heading	আইটেম টেমপ্লেট
-items_tmpl_help	আপনার মেনুর জন্য খাবার, বিভাগ ও ছবি। দোকানের সেটিংস ও কর্মীরা যেমন আছে তেমনই থাকে।
-public_tmpl_help	যে কেউ ডাউনলোড করতে পারে এমন শুরুর মেনু। একবার ইন্টারনেট লাগবে।
 msg_storage_not_ready	স্টোরেজ প্রস্তুত নয়
 msg_storage_restart	স্টোরেজ প্রস্তুত নয় — অ্যাপটি আবার চালু করুন
 msg_staff_name_needed	কর্মীর নাম বা লগইন আইডি লিখুন, অথবা তালিকা থেকে বাছুন
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager ছবির প
 msg_android_printmanager_refused_the_job	Android PrintManager প্রিন্ট কাজ প্রত্যাখ্যান করেছে
 msg_android_has_no_system_printer	রান্নাঘরের টিকিটের জন্য Android-এ সিস্টেম প্রিন্টার ড্রাইভার নেই — «সেটিংস» → «প্রিন্টার»-এ একটি নেটওয়ার্ক ঠিকানা (host:9100) ব্যবহার করুন
 msg_android_print_service_is_only	Android প্রিন্ট সার্ভিস শুধু Android-এই আছে
-msg_app_template_is_not_offered	অ্যাপ টেমপ্লেট এখন দেওয়া হচ্ছে না
 msg_area_order_saved	এলাকার ক্রম সেভ হয়েছে
 msg_at_most_custom_bill_lines	সর্বোচ্চ {n}টি নিজস্ব বিলের লাইন
 msg_at_most_custom_kot_lines	সর্বোচ্চ {n}টি নিজস্ব KOT লাইন
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	ক্লাউড ব্যাকআপ মোছা 
 msg_device_gone	ডিভাইস আর নেই
 msg_diagnostics_level	ডায়াগনস্টিক্স স্তর: {level}
 msg_diagnostics_not_ready	ডায়াগনস্টিক্স প্রস্তুত নয়
-msg_downloaded_shelf_is_empty	ডাউনলোড করা তাক খালি
 msg_encode_webp	WebP এনকোড: {e}
 msg_enter_seconds_as_a_number	সেকেন্ড সংখ্যায় লিখুন (3–60)
 msg_factor_must_be_a_number	গুণক একটি সংখ্যা হতে হবে > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	অতিথির নাম দরকার
 msg_guests_can_t_be_negative	অতিথির সংখ্যা ঋণাত্মক হতে পারে না
 msg_guests_must_be_a_whole	অতিথির সংখ্যা পূর্ণসংখ্যা হতে হবে
 msg_icon_selected_tap_save_brand	আইকন বাছাই হয়েছে — «ব্র্যান্ড সেভ করুন» চাপুন
-msg_importing_the_menu_template_on	দোকানের ডিভাইসে মেনু টেমপ্লেট আমদানি হচ্ছে…
 msg_items_must_be_a_number	আইটেম একটি সংখ্যা হতে হবে (1–100)
 msg_local_wipe_done_cloud_delete	এই ডিভাইস থেকে মোছা হয়েছে; ক্লাউড থেকে মুছতে সাইন-ইন করা সেশন দরকার
 msg_login_saved_for	{who}-এর লগইন সেভ হয়েছে
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	পেমেন্ট QR মুছে ফেলা হয
 msg_photo_selected	ছবি বাছাই হয়েছে: {file}
 msg_pick_a_category_first	আগে একটি ক্যাটাগরি বাছুন
 msg_pick_a_party_first_parties	আগে একটি পার্টি বাছুন («পার্টি» ট্যাব)
-msg_pick_a_public_template	একটি পাবলিক টেমপ্লেট বাছুন
 msg_pick_a_staff_member_to	কপি করার জন্য একজন কর্মী বাছুন — «মালিক» নন
-msg_pick_a_template	একটি টেমপ্লেট বাছুন
 msg_pick_who_to_edit_first	আগে কাকে সম্পাদনা করবেন বাছুন — তারপর «বাছাই করা সরান»
 msg_picker_cancelled	পিকার বাতিল হয়েছে
 msg_preset	প্রিসেট: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} পুরো টিকিটটি নেয�
 msg_empty_file	ফাইল খালি
 msg_unknown_guest_list	অজানা অতিথি তালিকা '{other}'
 msg_party_not_found	পার্টি পাওয়া যায়নি
-msg_unknown_menu_template	অজানা মেনু টেমপ্লেট '{template_id}'
 msg_csv_must_be_utf_8	CSV অবশ্যই UTF-8 টেক্সট হতে হবে
 msg_unknown_bank_movement	অজানা ব্যাংক লেনদেন
 msg_branch_not_found	শাখা পাওয়া যায়নি
 msg_only_owner_or_admin_can	শুধু মালিক বা অ্যাডমিন ইতিহাস মুছতে পারেন
 msg_that_item_is_no_longer	ওই আইটেমটি আর «আইটেম»-এ নেই
-msg_private_code_must_be_digits	ব্যক্তিগত কোড {PRIVATE_CODE_LEN} অঙ্কের হতে হবে
-msg_private_code_must_be_digits_2	ব্যক্তিগত কোডে শুধু অঙ্ক থাকতে হবে
-msg_unsupported_catalogue_index_schema_want	ক্যাটালগ ইনডেক্সের স্কিমা {n} সমর্থিত নয় (দরকার {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	ক্যাটালগ ম্যানিফেস্টের স্কিমা {n} সমর্থিত নয় (দরকার {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	ক্যাটালগ ম্যানিফেস্টে id নেই
-msg_catalogue_manifest_missing_title	ক্যাটালগ ম্যানিফেস্টে শিরোনাম নেই
-msg_template_id_required	টেমপ্লেট id দরকার
-msg_unsafe_catalogue_path	অনিরাপদ ক্যাটালগ পথ '{rel}'
-msg_download_state	ডাউনলোডের অবস্থা: {e}
-msg_checksum_mismatch	চেকসাম মেলেনি: {rel}
-msg_unsupported_items_index_schema_want	আইটেম ইনডেক্সের স্কিমা {n} সমর্থিত নয় (দরকার {SCHEMA_V1})
-msg_shelf_packs_are_public_only	শেলফ প্যাক শুধু সর্বজনীন হয়
-msg_stub_template	খসড়া টেমপ্লেট: {e}
-msg_catalogue_manifest_missing_template	ক্যাটালগ ম্যানিফেস্টে টেমপ্লেট নেই
-msg_template_checksum_mismatch	টেমপ্লেটের চেকসাম মেলেনি
-msg_no_template_json_in	{path}-এ কোনো template.json নেই
 msg_currency_scale_overflow	মুদ্রার স্কেল সীমা ছাড়িয়েছে
 msg_amount_overflow	পরিমাণ সীমা ছাড়িয়েছে
 msg_money_overflow	টাকার অঙ্ক সীমা ছাড়িয়েছে
@@ -1717,8 +1662,6 @@ msg_invalid_amount	টাকার অঙ্ক ভুল
 msg_too_many_decimal_places	দশমিকের পরে অনেক বেশি অঙ্ক
 msg_invalid_percent	শতাংশ ভুল
 msg_percent_must_be_between_0	শতাংশ 0 থেকে 100-এর মধ্যে হতে হবে
-msg_this_template_is_for_not	এই টেমপ্লেট {app}-এর জন্য, Khaynjo-র জন্য নয়
-msg_this_template_needs_a_newer	এই টেমপ্লেটের জন্য নতুন Khaynjo দরকার — আগে অ্যাপ আপডেট করুন
 msg_windows_did_not_allow_it	Windows এটি অনুমতি দেয়নি (অ্যাডমিন অনুরোধ প্রত্যাখ্যাত হয়েছে)
 msg_the_firewall_rule_was_not	ফায়ারওয়াল নিয়ম যোগ হয়নি — এই PC-র অ্যাডমিন অ্যাকাউন্ট যিনি চালান তাঁকে জিজ্ঞাসা করুন
 msg_no_admin_prompt_on_this	এই কম্পিউটারে কোনো অ্যাডমিন অনুরোধ নেই (pkexec: {e}) — এর ফায়ারওয়ালে TCP {DEFAULT_PORT} ও UDP {DISCOVERY_PORT} খুলুন
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	1 থেকে 20-এর মতো সংখ্যা 
 msg_add_at_most_200_tables	একবারে সর্বোচ্চ 200টি টেবিল যোগ করুন
 msg_stock_move_missing_id	stock.move-এ id নেই
 msg_stock_ran_out_while_charging	{product_id} চার্জ করার সময় স্টক ফুরিয়ে গেছে
-msg_read	পড়া {path}: {e}
-msg_write	লেখা {path}: {e}
-msg_only_the_owner_can_export	শুধু মালিক দোকানকে টেমপ্লেট হিসেবে এক্সপোর্ট করতে পারেন
-msg_is_not_empty	{path} খালি নয়
-msg_scheme_names_an_item_that	স্কিম {scheme}-এ এমন আইটেমের নাম আছে যা আর মেনুতে নেই
-msg_no_usable_template_json_in	{path}-এ ব্যবহারযোগ্য template.json নেই: {e}
-msg_tax_rate_must_be_between_2	করের হার {name}: 0% থেকে 100%-এর মধ্যে হতে হবে
-msg_recipe_names_not_in_this	{dish}: রেসিপিতে {item}-এর নাম আছে — এই টেমপ্লেটে নেই
-msg_scheme_no_item_named	স্কিম {scheme}: {name} নামের কোনো আইটেম নেই
-msg_shop_logo	দোকানের লোগো: {e}
-msg_unknown_staff_role	অজানা কর্মী ভূমিকা '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json-এ অজানা kot_slip '{other}'
 msg_write_thumb	থাম্বনেইল লেখা: {e}
 msg_type_the_amount_first	আগে অঙ্কটি লিখুন
 msg_only_one_way_can_be	শুধু একটি পদ্ধতি খালি রাখা যায় (সেটি বাকিটা নেয়)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	একক রূপান্তর যোগ
 msg_xtill_adjust_stock	স্টক সমন্বয়
 msg_xtill_allergens	অ্যালার্জেন
 msg_xtill_amend_sales	বিক্রি সংশোধন
-msg_xtill_apply_app_template	অ্যাপ টেমপ্লেট প্রয়োগ
-msg_xtill_apply_shop_defaults	দোকানের ডিফল্ট প্রয়োগ
 msg_xtill_apply_start_template	শুরুর টেমপ্লেট প্রয়োগ
 msg_xtill_area_picker	এলাকা বাছাই
 msg_xtill_ask_for_the_bill	বিল চাওয়া
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	টেবিল খালি
 msg_xtill_frequent_items_settings	ঘন ঘন বিক্রি আইটেমের সেটিংস
 msg_xtill_hold_course	কোর্স আটকানো
 msg_xtill_import_a_branch_day	শাখার দিন ইম্পোর্ট
-msg_xtill_import_a_menu_template	মেনু টেমপ্লেট ইম্পোর্ট
 msg_xtill_import_aggregator_orders	অ্যাগ্রিগেটর অর্ডার ইম্পোর্ট
 msg_xtill_import_from_csv	CSV থেকে ইম্পোর্ট
-msg_xtill_import_the_menu_template	মেনু টেমপ্লেটটি ইম্পোর্ট
 msg_xtill_import_transfer	স্থানান্তর ইম্পোর্ট
 msg_xtill_issue_voucher	ভাউচার ইস্যু
 msg_xtill_log_expenses	খরচ লেখা

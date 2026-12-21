@@ -26,7 +26,7 @@ settle_cash	Închide cu numerar
 settle_card	Închide cu cardul
 items	Meniu și articole
 nav_items	Meniu
-items_help	Atinge un articol ca să-l editezi. Un articol nou golește formularul. Caută felurile noastre sau tastează propriul nume și poză, pune un preț (0 e în regulă), apoi Adaugă. Vânzările deja înregistrate păstrează numele cu care au fost taxate.
+items_help	Atinge un articol ca să-l editezi. Un articol nou golește formularul. Vânzările deja înregistrate păstrează numele cu care au fost taxate.
 add_item	Adaugă articol
 new_item	Articol nou
 adding_item	Se adaugă un articol nou
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN proprietar pentru a elimina un server
 only_owner_remove_server	Doar Proprietarul poate elimina un server
 owner_pin_remove_server	PIN-ul proprietarului e necesar ca să elimini acest server
 device_setup_help	Acest dispozitiv poate fi magazinul (Server) sau o casă extra (Client). Deschiderea unuia nu șterge celălalt. Un Client împerecheat ține minte magazinul — fără cod de împerechere la fiecare repornire. Fără Server încă, «Restaurează copia de rezervă» deschide cărțile dintr-un fișier pe care îl alegeți (aceleași verificări ca Restaurare în Setări).
-app_template_heading	Șabloane de magazin
-app_template_blurb	Alegeți un meniu de pornire. Omiterea lasă un magazin gol.
-app_template_skip	Sari deocamdată
-app_template_status	Server pregătit — importați un șablon sau săriți peste
-app_template_importing	Se aplică {title}…
-app_template_downloading	Se descarcă șablonul…
-app_template_download_progress	Se descarcă… {p}% ({d} / {t})
-app_template_download_paused	Importați din nou pentru a relua — fișierele terminate se păstrează
-app_template_public_hdr	Șabloane
-app_template_public_hint	Deschideți această parte ca să încărcați lista (internet o dată).
-app_template_code_not_found	Șablonul nu a fost găsit
-app_template_need_internet	E nevoie de internet pentru a descărca șabloane
-app_template_import_selected	Importă selecția
-app_template_import	Importă
-app_template_from_device	Importă de pe acest dispozitiv
-app_template_from_device_help	Alege un dosar care conține template.json (și, opțional, shop_defaults.json).
-settings_app_tmpl_note	Reimportul șterge vânzările, KOT-urile și registrele, apoi aplică setările localului din pachet. Șabloane doar cu meniu: «Meniu» → «Șabloane de articole».
-app_template_wipe_warn	Aceasta șterge datele comerciale din evidență (vânzări, KOT-uri, registre) și aplică setările localului din șablon. Meniul și configurarea se pot schimba. Continui?
-app_template_wipe_continue	Continuă
-app_template_wipe_cancel	Anulează
 currency	Monedă
 backup	Copie de rezervă
 use	Folosește
@@ -465,15 +445,15 @@ copy_report	Copiază raportul
 counted_cash_ph	Numerar numărat în sertar
 country_tax	Țară și taxă
 tax_chrome	Etichete de taxă la casă
-tax_chrome_help	Când este oprit, pupitrul de comenzi ascunde rândurile de estimare GST/taxe și marcajele GST inclus în preț. Cotele de taxe și setările Țară și taxe rămân — reporniți etichetele oricând. Unele șabloane de magazin pornesc cu această opțiune oprită.
+tax_chrome_help	Când este oprit, pupitrul de comenzi ascunde rândurile de estimare GST/taxe și marcajele GST inclus în preț. Cotele de taxe și setările Țară și taxe rămân — reporniți etichetele oricând.
 tax_chrome_on	Arată
 tax_chrome_off	Ascunde
 tax_invoice_till	Factură fiscală la casă
-tax_invoice_help	Când este oprit, notele sunt doar bonuri de numerar, iar butoanele Factură fiscală / Bon de numerar sunt ascunse pe pupitrul de comenzi. Unele șabloane de magazin pornesc cu această opțiune oprită — porniți Afișează oricând pentru a alege din nou Factură fiscală.
+tax_invoice_help	Când este oprit, notele sunt doar bonuri de numerar, iar butoanele Factură fiscală / Bon de numerar sunt ascunse pe pupitrul de comenzi.
 tax_invoice_on	Arată
 tax_invoice_off	Ascunde
 pay_methods	Metode de plată
-pay_methods_help	Ce butoane apar la Încasează. Numerarul rămâne mereu. Unele șabloane de magazin pornesc doar cu Numerar — reporniți aici UPI / Card / Credit / Împarte.
+pay_methods_help	Ce butoane apar la Încasează. Numerarul rămâne mereu.
 create_backup	Creează copie de rezervă
 credit_limit_heading	Limită de credit (partener selectat / numit)
 delete_party	Șterge partenerul selectat
@@ -1023,7 +1003,6 @@ floor_in_kitchen	În bucătărie
 floor_eating	Servită
 new_category_row	Categorie nouă — se creează când salvezi articolul
 your_category	Categoria ta
-suggested_category	Sugerată — din felurile noastre
 category_search_ph	Categorie — caută ale tale sau scrie una nouă
 line_sent_state	Trimis la bucătărie
 cancel_item_short	Anulează
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Preț ({tax} inclus)
 cancel_needs_table	Deschide comanda asta din Sală (o masă) ca să anulezi după ce o are bucătăria — KOT-urile de la casă rămân pe bon până încasezi
 taxable_value	Valoare impozabilă
 gst_inside_price_note	({tax} inclus)
-template_need_download	Descarcă raftul public de poze cu feluri (~1.459 de feluri), apoi importă în meniul tău numele care lipsesc.
-template_info	{c} categorii și {d} feluri cu poze, gata de adăugat. Prețurile încep de la ₹0 — setează-le pe ale tale după.
-template_importing	Se importă meniul…
 template_import_progress	Se importă… {d}/{t}
-template_done	Fiecare fel din șablonul nostru e în meniul tău.
-template_imported	Adăugate {d} feluri și {c} categorii — setează prețurile pe acest ecran
-client_template_imported	Adăugate {d} feluri și {c} categorii din {title}
 resv_heading	Rezervări
 resv_name_ph	Nume oaspete
 resv_phone_ph	Telefon (opțional)
@@ -1243,9 +1216,6 @@ money_lane_bill	Notă: {lane}
 sel_copy	Copiază
 sel_select_all	Selectează tot
 sel_copied	Copiat
-items_tmpl_khaynjo	Șablon de articole Khaynjo
-items_tmpl_named	Șablon {name}
-app_tmpl_named	Șablon de aplicație {name}
 stamp_on	Ștampilă: în fișier
 pay_qr_on	QR de plată: în fișier
 pay_qr_off	QR de plată: niciunul
@@ -1254,9 +1224,6 @@ printers_found_none	Nu s-a găsit nicio imprimantă.
 nav_loading	Se încarcă…
 kot_copy_from	Copiază din
 kot_copy_from_help	Copiază mărimea, grosimea și alinierea fiecărui rând din acel tip în acesta. Acest tip își păstrează bannerul, prefixul de articol și tăierea. Salvați formatul KOT pentru a-l păstra.
-items_tmpl_heading	Șabloane de articole
-items_tmpl_help	Preparate, categorii și fotografii pentru meniul tău. Setările magazinului și personalul rămân la fel.
-public_tmpl_help	Meniuri de început pe care le poate descărca oricine. Necesită internet o dată.
 msg_storage_not_ready	Stocarea nu este pregătită
 msg_storage_restart	Stocarea nu este pregătită — repornește aplicația
 msg_staff_name_needed	Tastează numele sau numele de utilizator al unui angajat ori alege din listă
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager a refuzat lucrar
 msg_android_printmanager_refused_the_job	Android PrintManager a refuzat lucrarea
 msg_android_has_no_system_printer	Android nu are drivere de imprimantă de sistem pentru bonurile de bucătărie — folosește o adresă de rețea (host:9100) în Setări → Imprimante
 msg_android_print_service_is_only	Serviciul de tipărire Android există doar pe Android
-msg_app_template_is_not_offered	Șablonul aplicației nu este disponibil acum
 msg_area_order_saved	Ordinea zonelor a fost salvată
 msg_at_most_custom_bill_lines	Cel mult {n} rânduri personalizate pe notă
 msg_at_most_custom_kot_lines	Cel mult {n} rânduri personalizate pe KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Se șterge copia de rezervă din cloud…
 msg_device_gone	Dispozitivul nu mai este disponibil
 msg_diagnostics_level	Nivel de diagnosticare: {level}
 msg_diagnostics_not_ready	Diagnosticarea nu este gata
-msg_downloaded_shelf_is_empty	Raftul descărcat este gol
 msg_encode_webp	Codare WebP: {e}
 msg_enter_seconds_as_a_number	Introdu secundele ca număr (3–60)
 msg_factor_must_be_a_number	Factorul trebuie să fie un număr > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Numele oaspetelui este obligatoriu
 msg_guests_can_t_be_negative	Numărul de oaspeți nu poate fi negativ
 msg_guests_must_be_a_whole	Numărul de oaspeți trebuie să fie un număr întreg
 msg_icon_selected_tap_save_brand	Pictogramă selectată — atinge «Salvează marca»
-msg_importing_the_menu_template_on	Se importă șablonul de meniu pe dispozitivul localului…
 msg_items_must_be_a_number	Articolele trebuie să fie un număr (1–100)
 msg_local_wipe_done_cloud_delete	Ștergerea locală e gata; ștergerea din cloud necesită o sesiune autentificată
 msg_login_saved_for	Autentificare salvată pentru {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Codul QR de plată a fost șters
 msg_photo_selected	Fotografie selectată: {file}
 msg_pick_a_category_first	Alege mai întâi o categorie
 msg_pick_a_party_first_parties	Alege mai întâi un partener (fila «Parteneri»)
-msg_pick_a_public_template	Alege un șablon public
 msg_pick_a_staff_member_to	Alege un membru al personalului de copiat — nu Proprietarul
-msg_pick_a_template	Alege un șablon
 msg_pick_who_to_edit_first	Alege mai întâi pe cine editezi — apoi «Elimină selecția»
 msg_picker_cancelled	Selecția a fost anulată
 msg_preset	Presetare: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} nu a preluat tot bonul
 msg_empty_file	Fișier gol
 msg_unknown_guest_list	Listă de invitați necunoscută „{other}”
 msg_party_not_found	Partenerul nu a fost găsit
-msg_unknown_menu_template	Șablon de meniu necunoscut „{template_id}”
 msg_csv_must_be_utf_8	CSV trebuie să fie text UTF-8
 msg_unknown_bank_movement	Mișcare bancară necunoscută
 msg_branch_not_found	Filiala nu a fost găsită
 msg_only_owner_or_admin_can	Doar Proprietar sau Administrator poate șterge istoricul
 msg_that_item_is_no_longer	Acest articol nu mai este în Articole
-msg_private_code_must_be_digits	Codul privat trebuie să aibă {PRIVATE_CODE_LEN} cifre
-msg_private_code_must_be_digits_2	Codul privat trebuie să conțină doar cifre
-msg_unsupported_catalogue_index_schema_want	Schemă de index al catalogului neacceptată {n} (se așteaptă {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Schemă de manifest al catalogului neacceptată {n} (se așteaptă {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Manifestul catalogului nu are id
-msg_catalogue_manifest_missing_title	Manifestul catalogului nu are titlu
-msg_template_id_required	Id-ul șablonului este obligatoriu
-msg_unsafe_catalogue_path	Cale nesigură în catalog „{rel}”
-msg_download_state	starea descărcării: {e}
-msg_checksum_mismatch	Suma de control nu se potrivește: {rel}
-msg_unsupported_items_index_schema_want	Schemă de index al articolelor neacceptată {n} (se așteaptă {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Pachetele de pe raft sunt doar publice
-msg_stub_template	șablon provizoriu: {e}
-msg_catalogue_manifest_missing_template	Manifestul catalogului nu are șablon
-msg_template_checksum_mismatch	Suma de control a șablonului nu se potrivește
-msg_no_template_json_in	Nu există template.json în {path}
 msg_currency_scale_overflow	Depășire la scara monedei
 msg_amount_overflow	Depășire la sumă
 msg_money_overflow	Depășire la valoarea în bani
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Sumă nevalidă
 msg_too_many_decimal_places	Prea multe zecimale
 msg_invalid_percent	Procent nevalid
 msg_percent_must_be_between_0	Procentul trebuie să fie între 0 și 100
-msg_this_template_is_for_not	Acest șablon este pentru {app}, nu pentru Khaynjo
-msg_this_template_needs_a_newer	Acest șablon necesită un Khaynjo mai nou — actualizează mai întâi aplicația
 msg_windows_did_not_allow_it	Windows nu a permis (solicitarea de administrator a fost refuzată)
 msg_the_firewall_rule_was_not	Regula de firewall nu a fost adăugată — întreabă persoana care gestionează contul de administrator al acestui PC
 msg_no_admin_prompt_on_this	Pe acest calculator nu există solicitare de administrator (pkexec: {e}) — deschide TCP {DEFAULT_PORT} și UDP {DISCOVERY_PORT} în firewall-ul lui
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Folosește numere, de ex. de la 1 la 20
 msg_add_at_most_200_tables	Adaugă cel mult 200 de mese o dată
 msg_stock_move_missing_id	stock.move nu are id
 msg_stock_ran_out_while_charging	Stocul s-a epuizat la încasarea pentru {product_id}
-msg_read	Citire {path}: {e}
-msg_write	Scriere {path}: {e}
-msg_only_the_owner_can_export	Doar Proprietar poate exporta localul ca șablon
-msg_is_not_empty	{path} nu este gol
-msg_scheme_names_an_item_that	Schema {scheme} numește un articol care nu mai este în meniu
-msg_no_usable_template_json_in	Niciun template.json utilizabil în {path}: {e}
-msg_tax_rate_must_be_between_2	Cota de taxă {name}: trebuie să fie între 0% și 100%
-msg_recipe_names_not_in_this	{dish}: rețeta numește {item} — nu este în acest șablon
-msg_scheme_no_item_named	Schema {scheme}: niciun articol numit {name}
-msg_shop_logo	Sigla localului: {e}
-msg_unknown_staff_role	Rol de personal necunoscut „{role}”
-msg_unknown_kot_slip_in_shop	kot_slip necunoscut „{other}” în shop_defaults.json
 msg_write_thumb	Scriere miniatură: {e}
 msg_type_the_amount_first	Scrie mai întâi suma
 msg_only_one_way_can_be	Doar o metodă poate rămâne goală (primește restul)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Adaugă conversie de unități
 msg_xtill_adjust_stock	Ajustează stocul
 msg_xtill_allergens	Alergeni
 msg_xtill_amend_sales	Modifică vânzări
-msg_xtill_apply_app_template	Aplică șablonul aplicației
-msg_xtill_apply_shop_defaults	Aplică setările implicite ale localului
 msg_xtill_apply_start_template	Aplică șablonul de pornire
 msg_xtill_area_picker	Selector de zonă
 msg_xtill_ask_for_the_bill	Cere nota
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Eliberează masa
 msg_xtill_frequent_items_settings	Setări articole frecvente
 msg_xtill_hold_course	Reține felul
 msg_xtill_import_a_branch_day	Importă o zi de filială
-msg_xtill_import_a_menu_template	Importă un șablon de meniu
 msg_xtill_import_aggregator_orders	Importă comenzi agregator
 msg_xtill_import_from_csv	Importă din CSV
-msg_xtill_import_the_menu_template	Importă șablonul de meniu
 msg_xtill_import_transfer	Importă transferul
 msg_xtill_issue_voucher	Emite voucher
 msg_xtill_log_expenses	Înregistrează cheltuieli

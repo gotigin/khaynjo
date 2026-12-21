@@ -26,7 +26,7 @@ settle_cash	Uždaryti grynais
 settle_card	Uždaryti kortele
 items	Meniu ir prekės
 nav_items	Meniu
-items_help	Bakstelėkite prekę, kad ją redaguotumėte. Nauja prekė išvalo formą. Ieškokite mūsų patiekalų arba įveskite savo pavadinimą ir nuotrauką, nustatykite kainą (0 tinka), tada Pridėti. Jau įrašyti pardavimai išlaiko vardą, kuriuo buvo apskaičiuoti.
+items_help	Bakstelėkite prekę, kad ją redaguotumėte. Nauja prekė išvalo formą. Jau įrašyti pardavimai išlaiko vardą, kuriuo buvo apskaičiuoti.
 add_item	Pridėti prekę
 new_item	Nauja prekė
 adding_item	Pridedama nauja prekė
@@ -342,26 +342,6 @@ server_remove_pin_ph	Savininko PIN serveriui pašalinti
 only_owner_remove_server	Tik Savininkas gali pašalinti serverį
 owner_pin_remove_server	Šiam serveriui pašalinti reikia savininko PIN
 device_setup_help	Šis įrenginys gali būti parduotuvė (Serveris) arba papildoma kasa (Klientas). Vieno atidarymas neištrina kito. Susietas Klientas prisimena parduotuvę — kiekvieno paleidimo iš naujo nereikia susiejimo kodo. Dar nėra Serverio — «Atkurti iš atsarginės kopijos» atidaro knygas iš pasirinkto failo (tie patys patikrinimai kaip Atkurti Nuostatose).
-app_template_heading	Parduotuvės šablonai
-app_template_blurb	Pasirinkite pradinį meniu. Praleidimas palieka tuščią parduotuvę.
-app_template_skip	Kol kas praleisti
-app_template_status	Serveris paruoštas — importuokite šabloną arba praleiskite
-app_template_importing	Taikoma {title}…
-app_template_downloading	Atsisiunčiamas šablonas…
-app_template_download_progress	Atsisiunčiama… {p}% ({d} / {t})
-app_template_download_paused	Importuokite dar kartą, kad tęstumėte — baigti failai išsaugomi
-app_template_public_hdr	Šablonai
-app_template_public_hint	Atidarykite šią dalį sąrašui įkelti (internetas kartą).
-app_template_code_not_found	Šablonas nerastas
-app_template_need_internet	Šablonams atsisiųsti reikia interneto
-app_template_import_selected	Importuoti pasirinktą
-app_template_import	Importuoti
-app_template_from_device	Importuoti iš šio įrenginio
-app_template_from_device_help	Pasirinkite aplanką, kuriame yra template.json (ir, jei norite, shop_defaults.json).
-settings_app_tmpl_note	Pakartotinis importavimas išvalo pardavimus, KOT ir apskaitos knygas, tada pritaiko paketo parduotuvės nustatymus. Šablonai tik su meniu: «Meniu» → «Prekių šablonai».
-app_template_wipe_warn	Tai išvalys prekybos duomenis apskaitoje (pardavimus, KOT, apskaitos knygas) ir pritaikys šablono parduotuvės nustatymus. Meniu ir sąranka gali pasikeisti. Tęsti?
-app_template_wipe_continue	Tęsti
-app_template_wipe_cancel	Atšaukti
 currency	Valiuta
 backup	Atsarginė kopija
 use	Naudoti
@@ -465,15 +445,15 @@ copy_report	Kopijuoti ataskaitą
 counted_cash_ph	Suskaičiuoti grynieji stalčiuje
 country_tax	Šalis ir mokestis
 tax_chrome	Mokesčių etiketės kasoje
-tax_chrome_help	Kai išjungta, užsakymų stalas slepia GST/mokesčių įverčio eilutes ir „GST kainoje“ vietos rezervavimo ženklus. Mokesčių tarifai ir Šalies bei mokesčių nustatymai lieka — etiketes bet kada vėl įjunkite. Kai kurie parduotuvės šablonai prasideda šiuo išjungtu.
+tax_chrome_help	Kai išjungta, užsakymų stalas slepia GST/mokesčių įverčio eilutes ir „GST kainoje“ vietos rezervavimo ženklus. Mokesčių tarifai ir Šalies bei mokesčių nustatymai lieka — etiketes bet kada vėl įjunkite.
 tax_chrome_on	Rodyti
 tax_chrome_off	Slėpti
 tax_invoice_till	Mokesčio sąskaita faktūra kasoje
-tax_invoice_help	Kai išjungta, sąskaitos yra tik grynųjų kvitai, o mygtukai Mokesčių sąskaita / Grynųjų kvitas užsakymų stale paslėpti. Kai kurie parduotuvės šablonai prasideda šiuo išjungtu — bet kada įjunkite Rodyti, kad vėl pasirinktumėte Mokesčių sąskaitą.
+tax_invoice_help	Kai išjungta, sąskaitos yra tik grynųjų kvitai, o mygtukai Mokesčių sąskaita / Grynųjų kvitas užsakymų stale paslėpti.
 tax_invoice_on	Rodyti
 tax_invoice_off	Slėpti
 pay_methods	Mokėjimo būdai
-pay_methods_help	Kurie mygtukai rodomi lange Priimti mokėjimą. Grynieji lieka visada. Kai kurie parduotuvės šablonai prasideda tik su Grynaisiais — čia vėl įjunkite UPI / Kortelė / Kreditas / Dalyti.
+pay_methods_help	Kurie mygtukai rodomi lange Priimti mokėjimą. Grynieji lieka visada.
 create_backup	Sukurti atsarginę kopiją
 credit_limit_heading	Kredito riba (pasirinkta / įvardyta šalis)
 delete_party	Ištrinti pasirinktą šalį
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Virtuvėje
 floor_eating	Patiekta
 new_category_row	Nauja kategorija — sukuriama išsaugant prekę
 your_category	Jūsų kategorija
-suggested_category	Pasiūlyta — iš mūsų patiekalų
 category_search_ph	Kategorija — ieškokite savų arba rašykite naują
 line_sent_state	Išsiųsta į virtuvę
 cancel_item_short	Atšaukti
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Kaina ({tax} įskaičiuota)
 cancel_needs_table	Atšaukimui po to, kai virtuvė turi, atidarykite šį užsakymą iš Salės (stalo) — kasos KOT lieka lapelyje, kol priimate mokėjimą
 taxable_value	Apmokestinamoji vertė
 gst_inside_price_note	({tax} įskaičiuota)
-template_need_download	Atsisiųskite viešą patiekalų nuotraukų lentyną (~1459 patiekalai), tada importuokite trūkstamus pavadinimus į savo meniu.
-template_info	{c} kategorijos ir {d} patiekalai su nuotraukomis, paruošti pridėti. Kainos prasideda nuo ₹0 — tada nustatykite savas.
-template_importing	Importuojamas meniu…
 template_import_progress	Importuojama… {d}/{t}
-template_done	Kiekvienas mūsų šablono patiekalas yra jūsų meniu.
-template_imported	Pridėta {d} patiekalų ir {c} kategorijų — nustatykite kainas šiame ekrane
-client_template_imported	Pridėta {d} patiekalų ir {c} kategorijų iš {title}
 resv_heading	Rezervacijos
 resv_name_ph	Svečio vardas
 resv_phone_ph	Telefonas (nebūtina)
@@ -1243,9 +1216,6 @@ money_lane_bill	Sąskaita: {lane}
 sel_copy	Kopijuoti
 sel_select_all	Pažymėti viską
 sel_copied	Nukopijuota
-items_tmpl_khaynjo	Khaynjo prekių šablonas
-items_tmpl_named	{name} šablonas
-app_tmpl_named	{name} programėlės šablonas
 stamp_on	Antspaudas: faile
 pay_qr_on	Mokėjimo QR: faile
 pay_qr_off	Mokėjimo QR: nėra
@@ -1254,9 +1224,6 @@ printers_found_none	Spausdintuvų nerasta.
 nav_loading	Įkeliama…
 kot_copy_from	Kopijuoti iš
 kot_copy_from_help	Nukopijuoja kiekvienos eilutės dydį, storį ir lygiavimą iš tos rūšies į šią. Ši rūšis išlaiko savo reklaminę juostą, prekės priešdėlį ir perbraukimą. Kad išliktų, išsaugokite KOT formatą.
-items_tmpl_heading	Prekių šablonai
-items_tmpl_help	Patiekalai, kategorijos ir nuotraukos jūsų meniu. Parduotuvės nustatymai ir darbuotojai lieka tokie patys.
-public_tmpl_help	Pradiniai meniu, kuriuos gali atsisiųsti bet kas. Internetas reikalingas kartą.
 msg_storage_not_ready	Saugykla neparengta
 msg_storage_restart	Saugykla neparengta — paleiskite programą iš naujo
 msg_staff_name_needed	Įveskite darbuotojo vardą arba naudotojo vardą, arba pasirinkite iš sąrašo
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager atmetė vaizdo u
 msg_android_printmanager_refused_the_job	Android PrintManager atmetė užduotį
 msg_android_has_no_system_printer	Android neturi sistemos spausdintuvų tvarkyklių virtuvės lapeliams — naudokite tinklo adresą (host:9100) skiltyje Nustatymai → Spausdintuvai
 msg_android_print_service_is_only	Android spausdinimo paslauga yra tik Android sistemoje
-msg_app_template_is_not_offered	Programos šablonas dabar nesiūlomas
 msg_area_order_saved	Zonų tvarka išsaugota
 msg_at_most_custom_bill_lines	Ne daugiau kaip {n} savų sąskaitos eilučių
 msg_at_most_custom_kot_lines	Ne daugiau kaip {n} savų KOT eilučių
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Trinama atsarginė kopija debesyje…
 msg_device_gone	Įrenginio nebėra
 msg_diagnostics_level	Diagnostikos lygis: {level}
 msg_diagnostics_not_ready	Diagnostika neparuošta
-msg_downloaded_shelf_is_empty	Atsisiųsta lentyna tuščia
 msg_encode_webp	WebP kodavimas: {e}
 msg_enter_seconds_as_a_number	Įveskite sekundes skaičiumi (3–60)
 msg_factor_must_be_a_number	Koeficientas turi būti skaičius > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Reikia svečio vardo
 msg_guests_can_t_be_negative	Svečių skaičius negali būti neigiamas
 msg_guests_must_be_a_whole	Svečių skaičius turi būti sveikasis skaičius
 msg_icon_selected_tap_save_brand	Piktograma pasirinkta — bakstelėkite «Išsaugoti prekės ženklą»
-msg_importing_the_menu_template_on	Meniu šablonas importuojamas parduotuvės įrenginyje…
 msg_items_must_be_a_number	Prekės turi būti skaičius (1–100)
 msg_local_wipe_done_cloud_delete	Vietiniai duomenys ištrinti; ištrinti debesyje reikia prisijungusios sesijos
 msg_login_saved_for	Prisijungimas išsaugotas: {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Mokėjimo QR pašalintas
 msg_photo_selected	Nuotrauka pasirinkta: {file}
 msg_pick_a_category_first	Pirmiausia pasirinkite kategoriją
 msg_pick_a_party_first_parties	Pirmiausia pasirinkite šalį (skirtukas «Šalys»)
-msg_pick_a_public_template	Pasirinkite viešą šabloną
 msg_pick_a_staff_member_to	Pasirinkite darbuotoją kopijuoti — ne Savininką
-msg_pick_a_template	Pasirinkite šabloną
 msg_pick_who_to_edit_first	Pirmiausia pasirinkite, ką redaguoti — tada «Pašalinti pasirinktą»
 msg_picker_cancelled	Pasirinkimas atšauktas
 msg_preset	Ruošinys: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} nepriėmė viso lapelio
 msg_empty_file	Tuščias failas
 msg_unknown_guest_list	Nežinomas svečių sąrašas '{other}'
 msg_party_not_found	Šalis nerasta
-msg_unknown_menu_template	Nežinomas meniu šablonas '{template_id}'
 msg_csv_must_be_utf_8	CSV turi būti UTF-8 tekstas
 msg_unknown_bank_movement	Nežinoma banko operacija
 msg_branch_not_found	Filialas nerastas
 msg_only_owner_or_admin_can	Istoriją išvalyti gali tik Savininkas arba Administratorius
 msg_that_item_is_no_longer	Šios prekės nebėra skiltyje Prekės
-msg_private_code_must_be_digits	Privatus kodas turi būti iš {PRIVATE_CODE_LEN} skaitmenų
-msg_private_code_must_be_digits_2	Privatus kodas turi būti tik iš skaitmenų
-msg_unsupported_catalogue_index_schema_want	Nepalaikoma katalogo indekso schema {n} (reikia {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Nepalaikoma katalogo manifesto schema {n} (reikia {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Katalogo manifeste trūksta id
-msg_catalogue_manifest_missing_title	Katalogo manifeste trūksta pavadinimo
-msg_template_id_required	Reikia šablono id
-msg_unsafe_catalogue_path	Nesaugus katalogo kelias '{rel}'
-msg_download_state	atsisiuntimo būsena: {e}
-msg_checksum_mismatch	Kontrolinė suma nesutampa: {rel}
-msg_unsupported_items_index_schema_want	Nepalaikoma prekių indekso schema {n} (reikia {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Lentynos paketai būna tik vieši
-msg_stub_template	šablono ruošinys: {e}
-msg_catalogue_manifest_missing_template	Katalogo manifeste trūksta šablono
-msg_template_checksum_mismatch	Šablono kontrolinė suma nesutampa
-msg_no_template_json_in	Nėra template.json kataloge {path}
 msg_currency_scale_overflow	Valiutos skalės perpildymas
 msg_amount_overflow	Sumos perpildymas
 msg_money_overflow	Pinigų sumos perpildymas
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Neteisinga suma
 msg_too_many_decimal_places	Per daug skaitmenų po kablelio
 msg_invalid_percent	Neteisingas procentas
 msg_percent_must_be_between_0	Procentas turi būti nuo 0 iki 100
-msg_this_template_is_for_not	Šis šablonas skirtas {app}, ne Khaynjo
-msg_this_template_needs_a_newer	Šiam šablonui reikia naujesnės Khaynjo versijos — pirmiausia atnaujinkite programą
 msg_windows_did_not_allow_it	Windows to neleido (administratoriaus užklausa atmesta)
 msg_the_firewall_rule_was_not	Ugniasienės taisyklė nepridėta — kreipkitės į šio kompiuterio administratoriaus paskyros valdytoją
 msg_no_admin_prompt_on_this	Šiame kompiuteryje nėra administratoriaus užklausos (pkexec: {e}) — atverkite TCP {DEFAULT_PORT} ir UDP {DISCOVERY_PORT} jo ugniasienėje
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Naudokite skaičius, pvz., nuo 1 iki 20
 msg_add_at_most_200_tables	Vienu metu pridėkite ne daugiau kaip 200 staliukų
 msg_stock_move_missing_id	stock.move trūksta id
 msg_stock_ran_out_while_charging	Apmokestinant {product_id} pritrūko atsargų
-msg_read	Skaityti {path}: {e}
-msg_write	Rašyti {path}: {e}
-msg_only_the_owner_can_export	Parduotuvę kaip šabloną eksportuoti gali tik Savininkas
-msg_is_not_empty	{path} nėra tuščias
-msg_scheme_names_an_item_that	Schema {scheme} nurodo prekę, kurios nebėra meniu
-msg_no_usable_template_json_in	Nėra tinkamo template.json kataloge {path}: {e}
-msg_tax_rate_must_be_between_2	Mokesčio tarifas {name}: turi būti nuo 0% iki 100%
-msg_recipe_names_not_in_this	{dish}: receptas nurodo {item} — šiame šablone jo nėra
-msg_scheme_no_item_named	Schema {scheme}: nėra prekės pavadinimu {name}
-msg_shop_logo	Parduotuvės logotipas: {e}
-msg_unknown_staff_role	Nežinomas personalo vaidmuo '{role}'
-msg_unknown_kot_slip_in_shop	Nežinomas kot_slip '{other}' faile shop_defaults.json
 msg_write_thumb	Rašyti miniatiūrą: {e}
 msg_type_the_amount_first	Pirmiausia įveskite sumą
 msg_only_one_way_can_be	Tuščias gali likti tik vienas būdas (jis paima likutį)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Pridėti vienetų perskaičiavimą
 msg_xtill_adjust_stock	Koreguoti atsargas
 msg_xtill_allergens	Alergenai
 msg_xtill_amend_sales	Taisyti pardavimus
-msg_xtill_apply_app_template	Taikyti programėlės šabloną
-msg_xtill_apply_shop_defaults	Taikyti parduotuvės numatytuosius nustatymus
 msg_xtill_apply_start_template	Taikyti pradžios šabloną
 msg_xtill_area_picker	Zonos parinkiklis
 msg_xtill_ask_for_the_bill	Paprašyti sąskaitos
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Atlaisvinti stalą
 msg_xtill_frequent_items_settings	Dažnų prekių nustatymai
 msg_xtill_hold_course	Sulaikyti patiekalą
 msg_xtill_import_a_branch_day	Importuoti filialo dieną
-msg_xtill_import_a_menu_template	Importuoti meniu šabloną
 msg_xtill_import_aggregator_orders	Importuoti agregatorių užsakymus
 msg_xtill_import_from_csv	Importuoti iš CSV
-msg_xtill_import_the_menu_template	Importuoti meniu šabloną
 msg_xtill_import_transfer	Importuoti perkėlimą
 msg_xtill_issue_voucher	Išduoti kuponą
 msg_xtill_log_expenses	Registruoti išlaidas

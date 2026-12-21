@@ -260,7 +260,6 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
             books_report_kind,
             device_role,
             picking_server,
-            awaiting_app_template,
         ) = {
             let st = app_state().lock().unwrap();
             (
@@ -272,7 +271,6 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 st.books_report_kind,
                 st.device_role,
                 st.picking_server,
-                st.awaiting_app_template,
             )
         };
         let report_day_lens = {
@@ -315,7 +313,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
             ids!(reports_balance_sheet_on),
             books_report_kind == BooksReportKind::BalanceSheet,
         );
-        if picking_server || awaiting_app_template {
+        if picking_server {
             for path in [
                 ids!(device_role_server),
                 ids!(device_role_server_on),

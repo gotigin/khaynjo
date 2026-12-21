@@ -46,7 +46,6 @@ fn seed_visual() {
     }
     s.add_tables_range("D", 1, 8, "Dine In").unwrap();
     s.add_tables_range("P", 1, 4, "Parcel").unwrap();
-    let shelf = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/items");
     // A real-sized menu in categories, so the order desk chips and tile
     // grid are looked at with something to show.
     let mains = s.add_category("Mains").unwrap().id;
@@ -54,32 +53,22 @@ fn seed_visual() {
     let starters = s.add_category("Starters").unwrap().id;
     let drinks = s.add_category("Drinks").unwrap().id;
     let dishes = [
-        (
-            "Dal Makhani",
-            220,
-            &mains,
-            Some("indian-mains/dal-makhani.webp"),
-        ),
-        ("Paneer Butter Masala", 260, &mains, None),
-        ("Veg Biryani", 210, &mains, None),
-        (
-            "Masala Dosa",
-            120,
-            &south,
-            Some("south-indian/masala-dosa.webp"),
-        ),
-        ("Idli Sambar", 80, &south, None),
-        ("Medu Vada", 70, &south, None),
-        ("Uttapam", 110, &south, None),
-        ("Paneer Tikka (Half)", 140, &starters, None),
-        ("Paneer Tikka (Full)", 240, &starters, None),
-        ("Hara Bhara Kabab", 160, &starters, None),
-        ("Buttermilk", 30, &drinks, None),
-        ("Bottled Water", 20, &drinks, None),
-        ("Masala Chai", 20, &drinks, None),
-        ("Fresh Lime Soda", 60, &drinks, None),
+        ("Dal Makhani", 220, &mains),
+        ("Paneer Butter Masala", 260, &mains),
+        ("Veg Biryani", 210, &mains),
+        ("Masala Dosa", 120, &south),
+        ("Idli Sambar", 80, &south),
+        ("Medu Vada", 70, &south),
+        ("Uttapam", 110, &south),
+        ("Paneer Tikka (Half)", 140, &starters),
+        ("Paneer Tikka (Full)", 240, &starters),
+        ("Hara Bhara Kabab", 160, &starters),
+        ("Buttermilk", 30, &drinks),
+        ("Bottled Water", 20, &drinks),
+        ("Masala Chai", 20, &drinks),
+        ("Fresh Lime Soda", 60, &drinks),
     ];
-    for (name, rs, cat, photo) in dishes {
+    for (name, rs, cat) in dishes {
         let mut p = Product::new_basic(new_id(), name, Money::from_rupees(rs));
         p.category_id = cat.clone();
         if name.starts_with("Paneer") {
@@ -89,12 +78,6 @@ fn seed_visual() {
         if name == "Bottled Water" {
             p.kind = ITEM_KIND_RESALE.into();
             p.stock_qty = 24;
-        }
-        if let Some(rel) = photo {
-            let src = shelf.join(rel);
-            if src.exists() {
-                p.image_key = Some(s.import_item_image(&p.id, &src).unwrap());
-            }
         }
         s.upsert_product(&p).unwrap();
     }

@@ -26,7 +26,7 @@ settle_cash	نغدي تصفیه کړئ
 settle_card	تصفیه کارت
 items	مینو او توکي
 nav_items	مینو
-items_help	ه دی)، بیا اضافه کړئ. خرڅلاو دمخه ثبت شوي هغه نوم وساتئ چې دوی یې تور لګول شوي.
+items_help	د سمولو لپاره پر یوه توکي ټک وکړئ. نوی توکی فورمه پاکوي. مخکې ثبت شوي پلورونه هغه نوم ساتي چې پرې حساب شوي وو.
 add_item	توکي اضافه کړئ
 new_item	نوی توکي
 adding_item	د نوي توکي اضافه کول
@@ -342,26 +342,6 @@ server_remove_pin_ph	د سرور لرې کولو لپاره د مالک PIN
 only_owner_remove_server	یوازې مالک کولی شي سرور لرې کړي
 owner_pin_remove_server	د دې سرور لرې کولو لپاره د مالک PIN اړین دی
 device_setup_help	دا وسیله کولی شي هغه دوکان (سرور) یا اضافي صندوق (کلاینټ) وي. یو پرانیستل بل نه حذفوي. جوړه شوی کلاینټ دوکان په یاد لري — په هر بیا پیل کې د جوړې کوډ ته اړتیا نشته. لا سرور نشته، «بیک اپ بحال کړئ» ستاسو د ټاکل شوې فایل څخه کتابونه پرانیزي (د تنظیماتو په بیرته راګرځولو سره ورته چکونه).
-app_template_heading	د هټۍ کينډۍ
-app_template_blurb	یو پیل منيو وټاکئ. پرېښودل دوکان تش پرېږدي.
-app_template_skip	د اوس لپاره پریږدئ
-app_template_status	سرور چمتو دی — يوه کينډۍ راوړئ، يا يې پرېږدئ
-app_template_importing	درخواست کول {title}...
-app_template_downloading	کينډۍ ډاونلوډېږي…
-app_template_download_progress	ډاونلوډ کېږي… {p}% ({d} / {t})
-app_template_download_paused	د دوام لپاره بیا وارد کړئ — بشپړ شوي فایلونه ساتل کېږي
-app_template_public_hdr	کينډۍ
-app_template_public_hint	لړليک د بارولو لپاره دا برخه پرانیزئ (یو ځل انټرنیټ پکار دی).
-app_template_code_not_found	کينډۍ ونه موندل شوه
-app_template_need_internet	د کينډيو د ډاونلوډ لپاره انټرنېټ ته اړتيا ده
-app_template_import_selected	ټاکل شوې راوړئ
-app_template_import	راوړئ
-app_template_from_device	له دې وسیله واردول
-app_template_from_device_help	هغه فولډر وټاکئ چې template.json پکې وي (او، اختیاري ډول، shop_defaults.json).
-settings_app_tmpl_note	بېرته واردول خرڅلاوونه، KOT او حسابونه پاکوي، بیا د ټیمپلیټ د هټۍ ترتیبات پلی کوي. یواځې د مینو لرونکي ټیمپلیټونه: «مینو» → «د توکو کينډۍ».
-app_template_wipe_warn	دا په حسابونو کې د سوداګرۍ معلومات پاکوي (خرڅلاو، KOT، ليجرونه) او د ټیمپلیټ د هټۍ ترتیبات پلي کوي. مینو او ترتیب کې بدلون راتللای شي. ایا غواړئ ادامه ورکړئ؟
-app_template_wipe_continue	ادامه ورکړئ
-app_template_wipe_cancel	لغوه کړئ
 currency	اسعارو
 backup	بیک اپ
 use	کارول
@@ -465,15 +445,15 @@ copy_report	راپور کاپي
 counted_cash_ph	په دراز کې نغدې شمیرل شوي
 country_tax	هیواد او مالیه
 tax_chrome	د مالیې لیبل تر دې پورې
-tax_chrome_help	کله چې بند وي، د امر مېز د GST/مالیې اټکل کرښې او په بیه کې د GST ځایونه پټوي. د مالیې نرخونه او د هېواد او مالیې تنظیمات پاتې کېږي — لیبلونه هر وخت بیا چالان کړئ. ځینې د هټۍ کينډۍ دا بند پیلوي.
+tax_chrome_help	کله چې بند وي، د امر مېز د GST/مالیې اټکل کرښې او په بیه کې د GST ځایونه پټوي. د مالیې نرخونه او د هېواد او مالیې تنظیمات پاتې کېږي — لیبلونه هر وخت بیا چالان کړئ.
 tax_chrome_on	ښودل
 tax_chrome_off	پټول
 tax_invoice_till	د مالیې رسید تر هغه پورې
-tax_invoice_help	کله چې بند وي، بلونه یوازې نغدي رسیدونه وي او د امر پر مېز د مالیې بل / نغدي رسید تڼۍ پټې وي. ځینې د هټۍ کينډۍ دا بند پیلوي — د مالیې بل د بیا ټاکلو لپاره ښودل هر وخت چالان کړئ.
+tax_invoice_help	کله چې بند وي، بلونه یوازې نغدي رسیدونه وي او د امر پر مېز د مالیې بل / نغدي رسید تڼۍ پټې وي.
 tax_invoice_on	ښودل
 tax_invoice_off	پټول
 pay_methods	د تادیاتو طریقې
-pay_methods_help	د تادیې اخیستلو کې کومې تڼۍ ښکاري. نغدې تل پاتې کېږي. ځینې د هټۍ کينډۍ یوازې په نغدو پیلېږي — UPI / کارت / پور / وېش دلته بیا چالان کړئ.
+pay_methods_help	د تادیې اخیستلو کې کومې تڼۍ ښکاري. نغدې تل پاتې کېږي.
 create_backup	بیک اپ جوړ کړئ
 credit_limit_heading	د کریډیټ حد (ټاکل شوی / نومول شوی ګوند)
 delete_party	ټاکل شوی ګوند ړنګ کړئ
@@ -1023,7 +1003,6 @@ floor_in_kitchen	په پخلنځي کې
 floor_eating	خدمت شوی
 new_category_row	نوې کټګورۍ - رامینځته کیږي کله چې تاسو توکي خوندي کړئ
 your_category	ستاسو کټګوري
-suggested_category	وړاندیز شوی - زموږ د لوښو څخه
 category_search_ph	کټګورۍ - خپل لټون وکړئ یا یو نوی ولیکئ
 line_sent_state	پخلنځي ته واستول شو
 cancel_item_short	لغوه کړئ
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	قیمت ({tax} په شمول)
 cancel_needs_table	ه وروسته لغوه شي — کاونټر KOTs په ټکټ کې پاتې کیږي تر هغه چې تاسو تادیه نه کوئ
 taxable_value	د مالیې وړ ارزښت
 gst_inside_price_note	({tax} ټول شموله)
-template_need_download	د خوړو د انځورونو عامه المارۍ (~1,459 خواړه) ډاونلوډ کړئ، بیا هغه نومونه چې نشته خپل مینو ته راوړئ.
-template_info	{d} {c} ره خواړه، اضافه کولو ته چمتو دي. نرخونه له ₹0 پیل کیږي - وروسته خپل ترتیب کړئ.
-template_importing	مینو واردول...
 template_import_progress	واردول... {d}/{t}
-template_done	زموږ د ټیمپلیټ هر خواړه ستاسو په مینو کې دي.
-template_imported	اضافه شوي {d} لوښي او {c} کټګورۍ - د دوی نرخونه پدې سکرین کې تنظیم کړئ
-client_template_imported	اضافه شوي {d} لوښي او {c} کټګورۍ له {title} څخه
 resv_heading	ریزرویشنونه
 resv_name_ph	د میلمه نوم
 resv_phone_ph	تلیفون (اختیاری)
@@ -1243,9 +1216,6 @@ money_lane_bill	بیل: {lane}
 sel_copy	کاپي
 sel_select_all	ټول وټاکئ
 sel_copied	کاپي شو
-items_tmpl_khaynjo	د Khaynjo توکو کينډۍ
-items_tmpl_named	د {name} کينډۍ
-app_tmpl_named	د {name} اپ کينډۍ
 stamp_on	ه فایل کې
 pay_qr_on	QR: په فایل کې
 pay_qr_off	د تادیې QR: هیڅ نه
@@ -1254,9 +1224,6 @@ printers_found_none	هیڅ پرنټر ونه موندل شو.
 nav_loading	بارېږي…
 kot_copy_from	له دې څخه کاپي
 kot_copy_from_help	د هغه ډول د هرې کرښې اندازه، پنډوالی او ترتیب دې ډول ته کاپي کوي. دا ډول خپل بینر، د توکي مختاړی او کرښه وهل ساتي. د ساتلو لپاره د KOT بڼه خوندي کړئ.
-items_tmpl_heading	د توکو کينډۍ
-items_tmpl_help	ستاسو د مینو لپاره خواړه، کټګورۍ او انځورونه. د هټۍ تنظیمات او کارکوونکي لکه څنګه چې دي پاتې کیږي.
-public_tmpl_help	پیل مینوګانې چې هر څوک یې ښکته کولی شي. یو ځل انټرنیټ ته اړتیا ده.
 msg_storage_not_ready	ډیټابیس چمتو نه دی
 msg_storage_restart	ډیټابیس چمتو نه دی — اپ بیا پیل کړئ
 msg_staff_name_needed	د کارکوونکي نوم یا کارن نوم ولیکئ، یا له لیست څخه یو غوره کړئ
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager د انځور د
 msg_android_printmanager_refused_the_job	Android PrintManager دنده رد کړه
 msg_android_has_no_system_printer	Android د پخلنځي ټکټونو لپاره د سیسټم چاپګر ډرایورونه نه لري — په ترتیبات → چاپګر کې د شبکې پته (host:9100) وکاروئ
 msg_android_print_service_is_only	د Android چاپ خدمت یوازې په Android کې شته
-msg_app_template_is_not_offered	د اپ کېنډۍ اوس نه وړاندې کېږي
 msg_area_order_saved	د سیمو ترتیب خوندي شو
 msg_at_most_custom_bill_lines	په بل کې تر ټولو ډېر {n} ځانګړې کرښې
 msg_at_most_custom_kot_lines	په KOT کې تر ټولو ډېر {n} ځانګړې کرښې
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	د کلاوډ بیک اپ ړنګېږي…
 msg_device_gone	وسیله ورکه شوه
 msg_diagnostics_level	د تشخیص کچه: {level}
 msg_diagnostics_not_ready	تشخیص لا چمتو نه دی
-msg_downloaded_shelf_is_empty	ښکته شوې المارۍ تشه ده
 msg_encode_webp	WebP ته اړول: {e}
 msg_enter_seconds_as_a_number	ثانیې د شمېرې په توګه ولیکئ (3–60)
 msg_factor_must_be_a_number	ضریب باید شمېره > 0 وي
@@ -1515,7 +1480,6 @@ msg_guest_name_required	د مېلمه نوم اړین دی
 msg_guests_can_t_be_negative	مېلمانه منفي کېدای نه شي
 msg_guests_must_be_a_whole	د مېلمنو شمېر باید بشپړه شمېره وي
 msg_icon_selected_tap_save_brand	آیکن وټاکل شو — «نښه خوندي کړئ» کېکاږئ
-msg_importing_the_menu_template_on	د مینو کېنډۍ د هټۍ په وسیله کې واردېږي…
 msg_items_must_be_a_number	توکي باید شمېره وي (1–100)
 msg_local_wipe_done_cloud_delete	محلي پاکول بشپړ شول؛ د کلاوډ ړنګول ننوتي ناسته غواړي
 msg_login_saved_for	د {who} لپاره ننوتنه خوندي شوه
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	د تادیې QR پاک شو
 msg_photo_selected	عکس وټاکل شو: {file}
 msg_pick_a_category_first	لومړی یوه کټګوري وټاکئ
 msg_pick_a_party_first_parties	لومړی یو اړخ وټاکئ («اړخونه» ټب)
-msg_pick_a_public_template	یوه عامه کېنډۍ وټاکئ
 msg_pick_a_staff_member_to	د کاپي لپاره یو کارکوونکی وټاکئ — «خاوند» نه
-msg_pick_a_template	یوه کېنډۍ وټاکئ
 msg_pick_who_to_edit_first	لومړی وټاکئ چې څوک سمول غواړئ — بیا «غوره شوی لرې کړئ»
 msg_picker_cancelled	ټاکنه لغوه شوه
 msg_preset	مخکې ټاکل شوی: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ټول ټکټ وانه خیست
 msg_empty_file	خالي فایل
 msg_unknown_guest_list	نامعلوم د مېلمنو لیست '{other}'
 msg_party_not_found	اړخ ونه موندل شو
-msg_unknown_menu_template	نامعلوم د مینو کينډۍ '{template_id}'
 msg_csv_must_be_utf_8	CSV باید UTF-8 متن وي
 msg_unknown_bank_movement	نامعلومه بانکي راکړه ورکړه
 msg_branch_not_found	څانګه ونه موندل شوه
 msg_only_owner_or_admin_can	یوازې «خاوند» یا «اډمین» تاریخچه پاکولی شي
 msg_that_item_is_no_longer	هغه توکی نور په «توکي» کې نشته
-msg_private_code_must_be_digits	شخصي کوډ باید {PRIVATE_CODE_LEN} رقمه وي
-msg_private_code_must_be_digits_2	شخصي کوډ باید یوازې رقمونه ولري
-msg_unsupported_catalogue_index_schema_want	د کتلاګ د فهرست سکیما {n} نه ملاتړ کېږي (اړینه {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	د کتلاګ د مینیفیسټ سکیما {n} نه ملاتړ کېږي (اړینه {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	د کتلاګ په مینیفیسټ کې id نشته
-msg_catalogue_manifest_missing_title	د کتلاګ په مینیفیسټ کې سرلیک نشته
-msg_template_id_required	د کينډۍ id اړین دی
-msg_unsafe_catalogue_path	د کتلاګ ناخوندي لار '{rel}'
-msg_download_state	د ډاونلوډ حالت: {e}
-msg_checksum_mismatch	چکسم سره سمون نه خوري: {rel}
-msg_unsupported_items_index_schema_want	د توکو د فهرست سکیما {n} نه ملاتړ کېږي (اړینه {SCHEMA_V1})
-msg_shelf_packs_are_public_only	د المارۍ کڅوړې یوازې عامې دي
-msg_stub_template	لنډمهاله کينډۍ: {e}
-msg_catalogue_manifest_missing_template	د کتلاګ په مینیفیسټ کې کينډۍ نشته
-msg_template_checksum_mismatch	د کينډۍ چکسم سره سمون نه خوري
-msg_no_template_json_in	په {path} کې template.json نشته
 msg_currency_scale_overflow	د اسعارو د پیمانې اوورفلو
 msg_amount_overflow	د مقدار اوورفلو
 msg_money_overflow	د پیسو اوورفلو
@@ -1717,8 +1662,6 @@ msg_invalid_amount	ناسم مبلغ
 msg_too_many_decimal_places	له اعشاریې وروسته ډېر رقمونه
 msg_invalid_percent	ناسم سلنه
 msg_percent_must_be_between_0	سلنه باید د 0 او 100 ترمنځ وي
-msg_this_template_is_for_not	دا کينډۍ د {app} لپاره ده، نه د Khaynjo لپاره
-msg_this_template_needs_a_newer	دا کينډۍ نوي Khaynjo ته اړتیا لري — لومړی اپ تازه کړئ
 msg_windows_did_not_allow_it	Windows اجازه ورنه کړه (د اډمین غوښتنه رد شوه)
 msg_the_firewall_rule_was_not	د فایروال قاعده اضافه نه شوه — له هغه چا وپوښتئ چې د دې PC د اډمین حساب چلوي
 msg_no_admin_prompt_on_this	په دې کمپیوټر کې د اډمین غوښتنه نشته (pkexec: {e}) — د هغه په فایروال کې TCP {DEFAULT_PORT} او UDP {DISCOVERY_PORT} خلاص کړئ
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	د 1 تر 20 په څېر شمېرې وکاروئ
 msg_add_at_most_200_tables	په یو وار تر 200 مېزونو پورې اضافه کړئ
 msg_stock_move_missing_id	په stock.move کې id نشته
 msg_stock_ran_out_while_charging	د {product_id} د حساب پر مهال ذخیره خلاصه شوه
-msg_read	لوستل {path}: {e}
-msg_write	لیکل {path}: {e}
-msg_only_the_owner_can_export	یوازې «خاوند» هټۍ د کينډۍ په توګه صادرولی شي
-msg_is_not_empty	{path} خالي نه دی
-msg_scheme_names_an_item_that	سکیم {scheme} داسې توکی یادوي چې نور په مینو کې نشته
-msg_no_usable_template_json_in	په {path} کې د کارولو وړ template.json نشته: {e}
-msg_tax_rate_must_be_between_2	د مالیې نرخ {name}: باید د 0% او 100% ترمنځ وي
-msg_recipe_names_not_in_this	{dish}: ترکیب {item} یادوي — په دې کينډۍ کې نشته
-msg_scheme_no_item_named	سکیم {scheme}: د {name} په نوم توکی نشته
-msg_shop_logo	د هټۍ لوګو: {e}
-msg_unknown_staff_role	د کارکوونکي نامعلوم رول '{role}'
-msg_unknown_kot_slip_in_shop	په shop_defaults.json کې نامعلوم kot_slip '{other}'
 msg_write_thumb	کوچنی انځور لیکل: {e}
 msg_type_the_amount_first	لومړی مبلغ ولیکئ
 msg_only_one_way_can_be	یوازې یوه طریقه خالي پاتې کېدای شي (پاتې مبلغ هغې ته ځي)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	د واحد اړونې اضافه کول
 msg_xtill_adjust_stock	د ذخیرې سمول
 msg_xtill_allergens	الرجنونه
 msg_xtill_amend_sales	د پلور سمول
-msg_xtill_apply_app_template	د اپ کينډۍ پلي کول
-msg_xtill_apply_shop_defaults	د هټۍ د ډیفالټ تنظیماتو پلي کول
 msg_xtill_apply_start_template	د پیل کينډۍ پلي کول
 msg_xtill_area_picker	د ساحې ټاکونکی
 msg_xtill_ask_for_the_bill	د بل غوښتل
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	د میز خالي کول
 msg_xtill_frequent_items_settings	د مکررو توکو تنظیمات
 msg_xtill_hold_course	د کورس ځنډول
 msg_xtill_import_a_branch_day	د څانګې د یوې ورځې واردول
-msg_xtill_import_a_menu_template	د مینو یوې کينډۍ واردول
 msg_xtill_import_aggregator_orders	د راټولونکي فرمایشونو واردول
 msg_xtill_import_from_csv	له CSV څخه واردول
-msg_xtill_import_the_menu_template	د مینو کينډۍ واردول
 msg_xtill_import_transfer	د لېږد واردول
 msg_xtill_issue_voucher	واؤچر صادرول
 msg_xtill_log_expenses	د لګښتونو ثبتول

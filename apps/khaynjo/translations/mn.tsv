@@ -26,7 +26,7 @@ settle_cash	Бэлнээр хаах
 settle_card	Картаар хаах
 items	Цэс ба бараа
 nav_items	Цэс
-items_help	Засахаар бараа дээр товшино. Шинэ бараа маягтыг цэвэрлэнэ. Манай хоолыг хайх эсвэл өөрийн нэр, зургийг бичээд үнэ тавина (0 болно), дараа нь Нэмэх. Бүртгэгдсэн борлуулалт тооцсон нэрээ хадгална.
+items_help	Засахаар бараа дээр товшино. Шинэ бараа маягтыг цэвэрлэнэ. Бүртгэгдсэн борлуулалт тооцсон нэрээ хадгална.
 add_item	Бараа нэмэх
 new_item	Шинэ бараа
 adding_item	Шинэ бараа нэмж байна
@@ -342,26 +342,6 @@ server_remove_pin_ph	Сервер хасахад эзэмшигчийн PIN
 only_owner_remove_server	Серверийг зөвхөн Эзэмшигч хасна
 owner_pin_remove_server	Энэ серверийг хасахад эзэмшигчийн PIN хэрэгтэй
 device_setup_help	Энэ төхөөрөмж дэлгүүр (Сервер) эсвэл нэмэлт касс (Клиент) байж болно. Нэгийг нээх нь нөгөөг устгахгүй. Хослосон Клиент дэлгүүрийг санана — дахин асаах бүрд хослох код хэрэггүй. Сервер хараахан байхгүй бол «Нөөц хуулбараас сэргээх» таны сонгосон файлаас номыг нээнэ (Тохиргоо дахь Сэргээхтэй ижил шалгалт).
-app_template_heading	Дэлгүүрийн загварууд
-app_template_blurb	Эхлэх цэсийг сонгоно уу. Алгассан бол дэлгүүр хоосон үлдэнэ.
-app_template_skip	Одоогоор алгасах
-app_template_status	Сервер бэлэн — загвар импортлох эсвэл алгасна уу
-app_template_importing	{title} хэрэглэж байна…
-app_template_downloading	Загвар татаж байна…
-app_template_download_progress	Татаж байна… {p}% ({d} / {t})
-app_template_download_paused	Үргэлжлүүлэхийн тулд дахин импортлоно уу — дууссан файлууд хадгалагдана
-app_template_public_hdr	Загварууд
-app_template_public_hint	Жагсаалтыг ачаалахын тулд энэ хэсгийг нээнэ үү (интернет нэг удаа).
-app_template_code_not_found	Загвар олдсонгүй
-app_template_need_internet	Загвар татахад интернэт хэрэгтэй
-app_template_import_selected	Сонгосныг импортлох
-app_template_import	Импортлох
-app_template_from_device	Энэ төхөөрөмжөөс импортлох
-app_template_from_device_help	template.json (мөн сонголтоор shop_defaults.json) агуулсан фолдерыг сонгоно уу.
-settings_app_tmpl_note	Дахин импорт хийснээр борлуулалт, KOT болон дэвтэр арилж, дараа нь загварын дэлгүүрийн тохиргоог хэрэгжүүлнэ. Зөвхөн цэстэй загварууд: «Цэс» → «Барааны загварууд».
-app_template_wipe_warn	Энэ нь дансны арилжааны өгөгдлийг (борлуулалт, KOT, дэвтэр) цэвэрлэж, загварын дэлгүүрийн тохиргоог хэрэгжүүлнэ. Цэс болон тохиргоо өөрчлөгдөж болно. Та үргэлжлүүлэхийг хүсч байна уу?
-app_template_wipe_continue	Үргэлжлүүлэх
-app_template_wipe_cancel	Цуцлах
 currency	Валют
 backup	Нөөц хуулбар
 use	Ашиглах
@@ -465,15 +445,15 @@ copy_report	Тайланг хуулах
 counted_cash_ph	Шүүгээнд тоолсон бэлэн
 country_tax	Улс ба татвар
 tax_chrome	Касс дээрх татварын шошго
-tax_chrome_help	Унтраалттай үед захиалгын ширээ GST/татварын тооцооны мөрүүд болон «үнэд GST» орлуулагчийг нууна. Татварын хувь хэмжээ болон Улс ба татварын тохиргоо хэвээр үлдэнэ — шошгыг хүссэн үедээ дахин асаана уу. Зарим дэлгүүрийн загвар үүнийг унтраасан байдлаар эхэлдэг.
+tax_chrome_help	Унтраалттай үед захиалгын ширээ GST/татварын тооцооны мөрүүд болон «үнэд GST» орлуулагчийг нууна. Татварын хувь хэмжээ болон Улс ба татварын тохиргоо хэвээр үлдэнэ — шошгыг хүссэн үедээ дахин асаана уу.
 tax_chrome_on	Харуулах
 tax_chrome_off	Нуух
 tax_invoice_till	Касс дээрх татварын нэхэмжлэл
-tax_invoice_help	Унтраалттай үед тооцоо зөвхөн бэлэн мөнгөний баримт байх бөгөөд захиалгын ширээн дээрх Татварын нэхэмжлэх / Бэлэн мөнгөний баримт товчнууд нуугдана. Зарим дэлгүүрийн загвар үүнийг унтраасан байдлаар эхэлдэг — Татварын нэхэмжлэхийг дахин сонгохын тулд Харуулахыг хүссэн үедээ асаана уу.
+tax_invoice_help	Унтраалттай үед тооцоо зөвхөн бэлэн мөнгөний баримт байх бөгөөд захиалгын ширээн дээрх Татварын нэхэмжлэх / Бэлэн мөнгөний баримт товчнууд нуугдана.
 tax_invoice_on	Харуулах
 tax_invoice_off	Нуух
 pay_methods	Төлбөрийн арга
-pay_methods_help	Төлбөр авах хэсэгт аль товчнууд харагдах вэ. Бэлэн мөнгө үргэлж үлдэнэ. Зарим дэлгүүрийн загвар зөвхөн Бэлэн мөнгөөр эхэлдэг — UPI / Карт / Зээл / Хуваах-ыг энд дахин асаана уу.
+pay_methods_help	Төлбөр авах хэсэгт аль товчнууд харагдах вэ. Бэлэн мөнгө үргэлж үлдэнэ.
 create_backup	Нөөц хуулбар үүсгэх
 credit_limit_heading	Зээлийн хязгаар (сонгосон / нэрлэсэн харилцагч)
 delete_party	Сонгосон харилцагчийг устгах
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Гал тогоонд
 floor_eating	Үйлчилсэн
 new_category_row	Шинэ ангилал — барааг хадгалахад үүснэ
 your_category	Таны ангилал
-suggested_category	Санал болгосон — манай хоолоос
 category_search_ph	Ангилал — өөрийнхийг хайх эсвэл шинийг бичнэ
 line_sent_state	Гал тогоо руу илгээсэн
 cancel_item_short	Цуцлах
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Үнэ ({tax} багтсан)
 cancel_needs_table	Гал тогоо авсны дараа цуцлахын тулд энэ захиалгыг Танхимаас (ширээ) нээнэ — кассын KOT төлбөр автлаа хуудсан дээр үлдэнэ
 taxable_value	Татвар ногдох дүн
 gst_inside_price_note	({tax} багтсан)
-template_need_download	Хоолны нийтийн зургийн тавиурыг (~1459 хоол) татаж аваад, дараа нь байхгүй нэрсийг цэсдээ импортлоно уу.
-template_info	{c} ангилал ба {d} хоол зурагтай, нэмэхэд бэлэн. Үнэ ₹0-оос эхэлнэ — дараа нь өөрийнхийг тохируулна.
-template_importing	Цэс импортлож байна…
 template_import_progress	Импортлож байна… {d}/{t}
-template_done	Манай загварын хоол бүр таны цэсэд байна.
-template_imported	{d} хоол ба {c} ангилал нэмэгдлээ — үнийг энэ дэлгэц дээр тохируулна
-client_template_imported	{title}-аас {d} хоол ба {c} ангилал нэмэгдлээ
 resv_heading	Захиалга
 resv_name_ph	Зочны нэр
 resv_phone_ph	Утас (заавал биш)
@@ -1243,9 +1216,6 @@ money_lane_bill	Тооцоо: {lane}
 sel_copy	Хуулах
 sel_select_all	Бүгдийг сонгох
 sel_copied	Хуулагдлаа
-items_tmpl_khaynjo	Khaynjo барааны загвар
-items_tmpl_named	{name} загвар
-app_tmpl_named	{name} аппын загвар
 stamp_on	Тамга: файлд
 pay_qr_on	Төлбөрийн QR: файлд
 pay_qr_off	Төлбөрийн QR: алга
@@ -1254,9 +1224,6 @@ printers_found_none	Принтер олдсонгүй.
 nav_loading	Ачаалж байна…
 kot_copy_from	Хуулах эх
 kot_copy_from_help	Тэр төрлийн мөр бүрийн хэмжээ, зузаан, зэрэгцүүлэлтийг энэ төрөлд хуулна. Энэ төрөл өөрийн баннер, барааны угтвар, дарсан зураасаа хадгална. Хадгалахын тулд KOT форматыг хадгална уу.
-items_tmpl_heading	Барааны загварууд
-items_tmpl_help	Таны цэсэнд зориулсан хоол, ангилал, зураг. Дэлгүүрийн тохиргоо болон ажилтнууд хэвээр үлдэнэ.
-public_tmpl_help	Хэн ч татаж авах боломжтой эхлэлийн цэсүүд. Интернет нэг удаа хэрэгтэй.
 msg_storage_not_ready	Өгөгдлийн сан бэлэн болоогүй байна
 msg_storage_restart	Өгөгдлийн сан бэлэн болоогүй байна — аппыг дахин эхлүүлнэ үү
 msg_staff_name_needed	Ажилтны нэр эсвэл хэрэглэгчийн нэрийг бичих, эсвэл жагсаалтаас сонгоно уу
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager зургийн �
 msg_android_printmanager_refused_the_job	Android PrintManager ажлыг татгалзлаа
 msg_android_has_no_system_printer	Android-д гал тогооны тасалбарт зориулсан системийн принтерийн драйвер байхгүй — Тохиргоо → Принтерүүд хэсэгт сүлжээний хаяг (host:9100) ашиглана уу
 msg_android_print_service_is_only	Android-ийн хэвлэх үйлчилгээ зөвхөн Android дээр байдаг
-msg_app_template_is_not_offered	Аппын загвар одоогоор санал болгогдохгүй байна
 msg_area_order_saved	Бүсийн дараалал хадгалагдлаа
 msg_at_most_custom_bill_lines	Тооцооны өөрийн мөр дээд тал нь {n}
 msg_at_most_custom_kot_lines	KOT-ийн өөрийн мөр дээд тал нь {n}
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Үүлэн дэх нөөц хуулбарыг устг
 msg_device_gone	Төхөөрөмж алга болсон
 msg_diagnostics_level	Оношилгооны түвшин: {level}
 msg_diagnostics_not_ready	Оношилгоо бэлэн биш
-msg_downloaded_shelf_is_empty	Татаж авсан тавиур хоосон
 msg_encode_webp	WebP кодлох: {e}
 msg_enter_seconds_as_a_number	Секундийг тоогоор оруулна уу (3–60)
 msg_factor_must_be_a_number	Коэффициент > 0 тоо байх ёстой
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Зочны нэр шаардлагатай
 msg_guests_can_t_be_negative	Зочдын тоо сөрөг байж болохгүй
 msg_guests_must_be_a_whole	Зочдын тоо бүхэл тоо байх ёстой
 msg_icon_selected_tap_save_brand	Дүрс тэмдэг сонгогдлоо — «Брэндийг хадгалах» дээр дарна уу
-msg_importing_the_menu_template_on	Дэлгүүрийн төхөөрөмж дээр цэсний загварыг импортолж байна…
 msg_items_must_be_a_number	Барааны тоо тоо байх ёстой (1–100)
 msg_local_wipe_done_cloud_delete	Төхөөрөмж дээрх арчилт дууслаа; үүлнээс устгахад нэвтэрсэн сесс хэрэгтэй
 msg_login_saved_for	{who}-ийн нэвтрэлт хадгалагдлаа
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Төлбөрийн QR цэвэрлэгдлээ
 msg_photo_selected	Зураг сонгогдлоо: {file}
 msg_pick_a_category_first	Эхлээд ангилал сонгоно уу
 msg_pick_a_party_first_parties	Эхлээд харилцагч сонгоно уу («Харилцагчид» таб)
-msg_pick_a_public_template	Нийтийн загвар сонгоно уу
 msg_pick_a_staff_member_to	Хуулах ажилтныг сонгоно уу — Эзэмшигчийг биш
-msg_pick_a_template	Загвар сонгоно уу
 msg_pick_who_to_edit_first	Эхлээд хэнийг засахаа сонгоно уу — дараа нь «Сонгосныг хасах»
 msg_picker_cancelled	Сонголт цуцлагдлаа
 msg_preset	Урьдчилсан тохиргоо: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} тасалбарыг бүтнээр нь хү�
 msg_empty_file	Хоосон файл
 msg_unknown_guest_list	Үл мэдэгдэх зочдын жагсаалт '{other}'
 msg_party_not_found	Харилцагч олдсонгүй
-msg_unknown_menu_template	Үл мэдэгдэх цэсний загвар '{template_id}'
 msg_csv_must_be_utf_8	CSV нь UTF-8 текст байх ёстой
 msg_unknown_bank_movement	Үл мэдэгдэх банкны гүйлгээ
 msg_branch_not_found	Салбар олдсонгүй
 msg_only_owner_or_admin_can	Зөвхөн Эзэмшигч эсвэл Админ түүхийг цэвэрлэж чадна
 msg_that_item_is_no_longer	Тэр бараа «Бараа» хэсэгт байхгүй болсон
-msg_private_code_must_be_digits	Хувийн код {PRIVATE_CODE_LEN} оронтой байх ёстой
-msg_private_code_must_be_digits_2	Хувийн код зөвхөн цифрээс бүрдэнэ
-msg_unsupported_catalogue_index_schema_want	Каталогийн индексийн схем {n} дэмжигдэхгүй (хэрэгтэй нь {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Каталогийн манифестын схем {n} дэмжигдэхгүй (хэрэгтэй нь {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Каталогийн манифестад id алга
-msg_catalogue_manifest_missing_title	Каталогийн манифестад гарчиг алга
-msg_template_id_required	Загварын id шаардлагатай
-msg_unsafe_catalogue_path	Аюултай каталогийн зам '{rel}'
-msg_download_state	татаж авалтын төлөв: {e}
-msg_checksum_mismatch	Шалгах нийлбэр таарахгүй байна: {rel}
-msg_unsupported_items_index_schema_want	Барааны индексийн схем {n} дэмжигдэхгүй (хэрэгтэй нь {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Тавиурын багцууд зөвхөн нийтийнх
-msg_stub_template	түр загвар: {e}
-msg_catalogue_manifest_missing_template	Каталогийн манифестад загвар алга
-msg_template_checksum_mismatch	Загварын шалгах нийлбэр таарахгүй байна
-msg_no_template_json_in	{path} дотор template.json алга
 msg_currency_scale_overflow	Валютын хуваарь хэтэрсэн
 msg_amount_overflow	Дүн хэтэрсэн
 msg_money_overflow	Мөнгөн дүн хэтэрсэн
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Буруу дүн
 msg_too_many_decimal_places	Аравтын орон хэт олон
 msg_invalid_percent	Буруу хувь
 msg_percent_must_be_between_0	Хувь 0-ээс 100-ийн хооронд байх ёстой
-msg_this_template_is_for_not	Энэ загвар {app}-д зориулагдсан, Khaynjo-д биш
-msg_this_template_needs_a_newer	Энэ загварт шинэ Khaynjo хэрэгтэй — эхлээд аппыг шинэчилнэ үү
 msg_windows_did_not_allow_it	Windows зөвшөөрсөнгүй (админы хүсэлтийг татгалзсан)
 msg_the_firewall_rule_was_not	Галт ханын дүрэм нэмэгдсэнгүй — энэ PC-ийн админ бүртгэлийг хариуцдаг хүнээс асуугаарай
 msg_no_admin_prompt_on_this	Энэ компьютер дээр админы хүсэлт алга (pkexec: {e}) — галт ханандаа TCP {DEFAULT_PORT} ба UDP {DISCOVERY_PORT}-г нээнэ үү
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	1-ээс 20 гэх мэт тоо ашиглана уу
 msg_add_at_most_200_tables	Нэг удаад хамгийн ихдээ 200 ширээ нэмнэ үү
 msg_stock_move_missing_id	stock.move-д id алга
 msg_stock_ran_out_while_charging	{product_id}-ийг тооцоонд оруулах үед нөөц дууслаа
-msg_read	{path}-ийг уншиж чадсангүй: {e}
-msg_write	{path}-д бичиж чадсангүй: {e}
-msg_only_the_owner_can_export	Зөвхөн Эзэмшигч дэлгүүрийг загвар болгон экспортлох боломжтой
-msg_is_not_empty	{path} хоосон биш
-msg_scheme_names_an_item_that	{scheme} схемд цэсэнд байхгүй болсон бараа заагдсан байна
-msg_no_usable_template_json_in	{path} дотор ашиглаж болох template.json алга: {e}
-msg_tax_rate_must_be_between_2	Татварын хувь {name}: 0%-аас 100%-ийн хооронд байх ёстой
-msg_recipe_names_not_in_this	{dish}: жоронд {item} заагдсан — энэ загварт алга
-msg_scheme_no_item_named	Схем {scheme}: {name} нэртэй бараа алга
-msg_shop_logo	Дэлгүүрийн лого: {e}
-msg_unknown_staff_role	Үл мэдэгдэх ажилтны үүрэг '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json дотор үл мэдэгдэх kot_slip '{other}'
 msg_write_thumb	Жижиг зураг бичиж чадсангүй: {e}
 msg_type_the_amount_first	Эхлээд дүнгээ бичнэ үү
 msg_only_one_way_can_be	Зөвхөн нэг хэлбэрийг хоосон орхиж болно (үлдсэнийг тэр авна)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Нэгжийн хөрвүүлэлт нэмэх
 msg_xtill_adjust_stock	Нөөц тохируулах
 msg_xtill_allergens	Харшил үүсгэгч
 msg_xtill_amend_sales	Борлуулалт засах
-msg_xtill_apply_app_template	Аппын загвар хэрэглэх
-msg_xtill_apply_shop_defaults	Дэлгүүрийн үндсэн тохиргоо хэрэглэх
 msg_xtill_apply_start_template	Эхлэлийн загвар хэрэглэх
 msg_xtill_area_picker	Бүс сонгогч
 msg_xtill_ask_for_the_bill	Тооцоо хүсэх
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Ширээг суллах
 msg_xtill_frequent_items_settings	Байнгын барааны тохиргоо
 msg_xtill_hold_course	Хоолны ээлжийг түр барих
 msg_xtill_import_a_branch_day	Салбарын өдөр импортлох
-msg_xtill_import_a_menu_template	Цэсний загвар импортлох
 msg_xtill_import_aggregator_orders	Агрегаторын захиалга импортлох
 msg_xtill_import_from_csv	CSV-ээс импортлох
-msg_xtill_import_the_menu_template	Цэсний загварыг импортлох
 msg_xtill_import_transfer	Шилжүүлэг импортлох
 msg_xtill_issue_voucher	Ваучер олгох
 msg_xtill_log_expenses	Зардал бүртгэх

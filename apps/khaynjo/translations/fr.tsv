@@ -26,7 +26,7 @@ settle_cash	Encaisser
 settle_card	Encaisser carte
 items	Menu et articles
 nav_items	Menu
-items_help	Touchez un article pour le modifier. «Nouvel article» vide le formulaire. Cherchez nos plats ou saisissez votre nom et photo, fixez un prix (0 accepté), puis «Ajouter». Les ventes déjà enregistrées gardent le nom avec lequel elles ont été facturées.
+items_help	Touchez un article pour le modifier. «Nouvel article» vide le formulaire. Les ventes déjà enregistrées gardent le nom avec lequel elles ont été facturées.
 add_item	Ajouter un article
 new_item	Nouvel article
 adding_item	Ajout d'un article
@@ -342,26 +342,6 @@ server_remove_pin_ph	Code Propriétaire pour supprimer
 only_owner_remove_server	Seul le propriétaire peut supprimer un serveur
 owner_pin_remove_server	Code Propriétaire requis pour supprimer ce serveur
 device_setup_help	Cet appareil peut être la boutique (Serveur) ou une caisse en plus (Client). En ouvrir un n’efface pas l’autre. Un Client apparié se souvient de la boutique — pas de code d’appariement à chaque redémarrage. Sans Serveur encore, «Restaurer la sauvegarde» ouvre les livres depuis un fichier que vous choisissez (mêmes contrôles que Restaurer dans Réglages).
-app_template_heading	Modèles de boutique
-app_template_blurb	Choisissez un menu de départ. Passer laisse une boutique vide.
-app_template_skip	Passer pour le moment
-app_template_status	Serveur prêt — importez un modèle, ou passez
-app_template_importing	Application de {title}…
-app_template_downloading	Téléchargement du modèle…
-app_template_download_progress	Téléchargement… {p}% ({d} / {t})
-app_template_download_paused	Importez à nouveau pour reprendre — les fichiers terminés sont conservés
-app_template_public_hdr	Modèles
-app_template_public_hint	Ouvrez cette section pour charger la liste (internet une fois).
-app_template_code_not_found	Modèle introuvable
-app_template_need_internet	Internet nécessaire pour télécharger les modèles
-app_template_import_selected	Importer la sélection
-app_template_import	Importer
-app_template_from_device	Importer depuis cet appareil
-app_template_from_device_help	Choisissez un dossier qui contient template.json (et, s'il existe, shop_defaults.json).
-settings_app_tmpl_note	Une nouvelle importation efface les ventes, les KOT et les comptes clients, puis applique les réglages de boutique du pack. Modèles de menu seul : «Menu» → «Modèles d'articles».
-app_template_wipe_warn	Ceci efface les données d'activité des livres (ventes, KOT, comptes clients) et applique les réglages de boutique du modèle. Le menu et la configuration peuvent changer. Continuer ?
-app_template_wipe_continue	Continuer
-app_template_wipe_cancel	Annuler
 currency	Devise
 backup	Sauvegarde
 use	Utiliser
@@ -465,15 +445,15 @@ copy_report	Copier le rapport
 counted_cash_ph	Espèces comptées en caisse
 country_tax	Pays et taxes
 tax_chrome	Étiquettes fiscales sur le caisse
-tax_chrome_help	Désactivé, le comptoir de commande masque les lignes d'estimation GST/taxe et les repères « GST inclus dans le prix ». Les taux de taxe et les réglages Pays et taxes restent — réactivez les libellés à tout moment. Certains modèles de boutique démarrent avec cette option désactivée.
+tax_chrome_help	Désactivé, le comptoir de commande masque les lignes d'estimation GST/taxe et les repères « GST inclus dans le prix ». Les taux de taxe et les réglages Pays et taxes restent — réactivez les libellés à tout moment.
 tax_chrome_on	Afficher
 tax_chrome_off	Masquer
 tax_invoice_till	Facture fiscale sur le caisse
-tax_invoice_help	Désactivé, les additions sont uniquement des notes d'espèces et les boutons Facture fiscale / Note d'espèces sont masqués au comptoir de commande. Certains modèles de boutique démarrent avec cette option désactivée — réactivez Afficher à tout moment pour choisir à nouveau Facture fiscale.
+tax_invoice_help	Désactivé, les additions sont uniquement des notes d'espèces et les boutons Facture fiscale / Note d'espèces sont masqués au comptoir de commande.
 tax_invoice_on	Afficher
 tax_invoice_off	Masquer
 pay_methods	Méthodes de paiement
-pay_methods_help	Les boutons visibles dans Encaisser. Espèces reste toujours. Certains modèles de boutique démarrent avec Espèces seulement — réactivez UPI / Carte / Crédit / Partage ici.
+pay_methods_help	Les boutons visibles dans Encaisser. Espèces reste toujours.
 create_backup	Créer une sauvegarde
 credit_limit_heading	Limite de crédit (partie sélectionnée / nommée)
 delete_party	Supprimer la partie sélectionnée
@@ -1023,7 +1003,6 @@ floor_in_kitchen	En cuisine
 floor_eating	À table
 new_category_row	Nouvelle catégorie — créée à l'enregistrement de l'article
 your_category	Votre catégorie
-suggested_category	Suggérée — d'après nos plats
 category_search_ph	Catégorie — cherchez la vôtre ou tapez-en une
 line_sent_state	Envoyé en cuisine
 cancel_item_short	Annuler
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Prix ({tax} inclus)
 cancel_needs_table	Ouvrez cette commande depuis la Salle (une table) pour annuler après cuisine — les KOT comptoir restent sur le ticket jusqu'au paiement
 taxable_value	Base taxable
 gst_inside_price_note	({tax} inclus)
-template_need_download	Téléchargez l'étagère publique de photos de plats (~1 459 plats), puis importez dans votre menu les noms manquants.
-template_info	{c} catégories et {d} plats avec photos, prêts à ajouter. Prix à ₹0 — fixez les vôtres ensuite.
-template_importing	Importation du menu…
 template_import_progress	Importation… {d}/{t}
-template_done	Tous les plats du modèle sont sur votre carte.
-template_imported	{d} plats et {c} catégories ajoutés — fixez les prix sur cet écran
-client_template_imported	{d} plats et {c} catégories de {title} ajoutés
 resv_heading	Réservations
 resv_name_ph	Nom du client
 resv_phone_ph	Téléphone (facultatif)
@@ -1243,9 +1216,6 @@ money_lane_bill	Facture : {lane}
 sel_copy	Copier
 sel_select_all	Tout sélectionner
 sel_copied	Copié
-items_tmpl_khaynjo	Modèle d'articles Khaynjo
-items_tmpl_named	Modèle {name}
-app_tmpl_named	Modèle d'application {name}
 stamp_on	Tampon : en fichier
 pay_qr_on	QR de paiement : en fichier
 pay_qr_off	QR de paiement : aucun
@@ -1254,9 +1224,6 @@ printers_found_none	Aucune imprimante trouvée.
 nav_loading	Chargement…
 kot_copy_from	Copier depuis
 kot_copy_from_help	Copie la taille, l'épaisseur et l'alignement de chaque ligne de ce type vers celui-ci. Ce type garde sa bannière, son préfixe d'article et son barré. Enregistrez le format KOT pour le conserver.
-items_tmpl_heading	Modèles d'articles
-items_tmpl_help	Plats, catégories et photos pour votre menu. Les réglages de la boutique et le personnel restent inchangés.
-public_tmpl_help	Menus de départ que tout le monde peut télécharger. Internet requis une fois.
 msg_storage_not_ready	Stockage indisponible
 msg_storage_restart	Stockage indisponible — redémarrez l'application
 msg_staff_name_needed	Saisissez le nom ou le nom d'utilisateur d'un membre du personnel, ou choisissez dans la liste
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager a refusé l’im
 msg_android_printmanager_refused_the_job	Android PrintManager a refusé l’impression
 msg_android_has_no_system_printer	Android n’a pas de pilotes d’imprimante système pour les tickets cuisine — utilisez une adresse réseau (host:9100) dans Réglages → Imprimantes
 msg_android_print_service_is_only	Le service d’impression Android n’existe que sur Android
-msg_app_template_is_not_offered	Ce modèle d’application n’est pas proposé pour le moment
 msg_area_order_saved	Ordre des zones enregistré
 msg_at_most_custom_bill_lines	Au plus {n} lignes personnalisées sur l’addition
 msg_at_most_custom_kot_lines	Au plus {n} lignes personnalisées sur le KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Suppression de la sauvegarde cloud…
 msg_device_gone	Appareil disparu
 msg_diagnostics_level	Niveau de diagnostic : {level}
 msg_diagnostics_not_ready	Diagnostic pas encore prêt
-msg_downloaded_shelf_is_empty	L’étagère des téléchargements est vide
 msg_encode_webp	Encodage WebP : {e}
 msg_enter_seconds_as_a_number	Saisissez les secondes en nombre (3–60)
 msg_factor_must_be_a_number	Le facteur doit être un nombre > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Nom du client requis
 msg_guests_can_t_be_negative	Le nombre de couverts ne peut pas être négatif
 msg_guests_must_be_a_whole	Le nombre de couverts doit être un nombre entier
 msg_icon_selected_tap_save_brand	Icône choisie — touchez «Enregistrer la marque»
-msg_importing_the_menu_template_on	Importation du modèle de menu sur l’appareil de la boutique…
 msg_items_must_be_a_number	Le nombre d’articles doit être un nombre (1–100)
 msg_local_wipe_done_cloud_delete	Effacement local terminé ; la suppression dans le cloud nécessite une session connectée
 msg_login_saved_for	Identifiant enregistré pour {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	QR de paiement retiré
 msg_photo_selected	Photo choisie : {file}
 msg_pick_a_category_first	Choisissez d’abord une catégorie
 msg_pick_a_party_first_parties	Choisissez d’abord un tiers (onglet «Tiers»)
-msg_pick_a_public_template	Choisissez un modèle public
 msg_pick_a_staff_member_to	Choisissez un membre du personnel à copier — pas le «Propriétaire»
-msg_pick_a_template	Choisissez un modèle
 msg_pick_who_to_edit_first	Choisissez d’abord qui modifier — puis «Retirer la sélection»
 msg_picker_cancelled	Sélection annulée
 msg_preset	Préréglage : {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} n’a pas accepté tout le ticket
 msg_empty_file	Fichier vide
 msg_unknown_guest_list	Liste d'invités inconnue «{other}»
 msg_party_not_found	Tiers introuvable
-msg_unknown_menu_template	Modèle de menu inconnu «{template_id}»
 msg_csv_must_be_utf_8	Le CSV doit être du texte UTF-8
 msg_unknown_bank_movement	Mouvement bancaire inconnu
 msg_branch_not_found	Établissement introuvable
 msg_only_owner_or_admin_can	Seul le Propriétaire ou l'Administration peut effacer l'historique
 msg_that_item_is_no_longer	Cet article n'est plus dans Articles
-msg_private_code_must_be_digits	Le code privé doit compter {PRIVATE_CODE_LEN} chiffres
-msg_private_code_must_be_digits_2	Le code privé ne doit contenir que des chiffres
-msg_unsupported_catalogue_index_schema_want	Schéma d'index du catalogue {n} non pris en charge (attendu : {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Schéma de manifeste du catalogue {n} non pris en charge (attendu : {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Manifeste du catalogue sans identifiant
-msg_catalogue_manifest_missing_title	Manifeste du catalogue sans titre
-msg_template_id_required	Identifiant de modèle requis
-msg_unsafe_catalogue_path	Chemin de catalogue non sûr «{rel}»
-msg_download_state	état du téléchargement : {e}
-msg_checksum_mismatch	Somme de contrôle incorrecte : {rel}
-msg_unsupported_items_index_schema_want	Schéma d'index des articles {n} non pris en charge (attendu : {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Les packs de l'étagère sont uniquement publics
-msg_stub_template	modèle de base : {e}
-msg_catalogue_manifest_missing_template	Manifeste du catalogue sans modèle
-msg_template_checksum_mismatch	Somme de contrôle du modèle incorrecte
-msg_no_template_json_in	Aucun template.json dans {path}
 msg_currency_scale_overflow	Dépassement de l'échelle de la devise
 msg_amount_overflow	Dépassement du montant
 msg_money_overflow	Dépassement de la somme
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Montant non valide
 msg_too_many_decimal_places	Trop de décimales
 msg_invalid_percent	Pourcentage non valide
 msg_percent_must_be_between_0	Le pourcentage doit être compris entre 0 et 100
-msg_this_template_is_for_not	Ce modèle est pour {app}, pas pour Khaynjo
-msg_this_template_needs_a_newer	Ce modèle nécessite un Khaynjo plus récent — mettez d'abord l'app à jour
 msg_windows_did_not_allow_it	Windows ne l'a pas autorisé (la demande d'administrateur a été refusée)
 msg_the_firewall_rule_was_not	La règle du pare-feu n'a pas été ajoutée — demandez à la personne qui gère le compte administrateur de ce PC
 msg_no_admin_prompt_on_this	Pas de demande d'administrateur sur cet ordinateur (pkexec : {e}) — ouvrez TCP {DEFAULT_PORT} et UDP {DISCOVERY_PORT} dans son pare-feu
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Utilisez des nombres comme 1 à 20
 msg_add_at_most_200_tables	Ajoutez au plus 200 tables à la fois
 msg_stock_move_missing_id	stock.move sans identifiant
 msg_stock_ran_out_while_charging	Stock épuisé pendant l'encaissement de {product_id}
-msg_read	Lecture de {path} : {e}
-msg_write	Écriture de {path} : {e}
-msg_only_the_owner_can_export	Seul le Propriétaire peut exporter l'établissement comme modèle
-msg_is_not_empty	{path} n'est pas vide
-msg_scheme_names_an_item_that	L'offre {scheme} cite un article qui n'est plus au menu
-msg_no_usable_template_json_in	Aucun template.json utilisable dans {path} : {e}
-msg_tax_rate_must_be_between_2	Taux de taxe {name} : doit être compris entre 0 % et 100 %
-msg_recipe_names_not_in_this	{dish} : la recette cite {item} — absent de ce modèle
-msg_scheme_no_item_named	Offre {scheme} : aucun article nommé {name}
-msg_shop_logo	Logo de l'établissement : {e}
-msg_unknown_staff_role	Rôle du personnel inconnu «{role}»
-msg_unknown_kot_slip_in_shop	kot_slip inconnu «{other}» dans shop_defaults.json
 msg_write_thumb	Écriture de la miniature : {e}
 msg_type_the_amount_first	Saisissez d'abord le montant
 msg_only_one_way_can_be	Un seul moyen peut rester vide (il prend le reste)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Ajouter une conversion d'unité
 msg_xtill_adjust_stock	Ajuster le stock
 msg_xtill_allergens	Allergènes
 msg_xtill_amend_sales	Modifier des ventes
-msg_xtill_apply_app_template	Appliquer le modèle d'application
-msg_xtill_apply_shop_defaults	Appliquer les réglages par défaut de la boutique
 msg_xtill_apply_start_template	Appliquer le modèle de départ
 msg_xtill_area_picker	Sélecteur de zone
 msg_xtill_ask_for_the_bill	Demander l'addition
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Libérer la table
 msg_xtill_frequent_items_settings	Réglages des articles fréquents
 msg_xtill_hold_course	Mettre un plat en attente
 msg_xtill_import_a_branch_day	Importer une journée de succursale
-msg_xtill_import_a_menu_template	Importer un modèle de menu
 msg_xtill_import_aggregator_orders	Importer les commandes agrégateur
 msg_xtill_import_from_csv	Importer depuis un CSV
-msg_xtill_import_the_menu_template	Importer le modèle de menu
 msg_xtill_import_transfer	Importer un transfert
 msg_xtill_issue_voucher	Émettre un bon
 msg_xtill_log_expenses	Saisir des dépenses

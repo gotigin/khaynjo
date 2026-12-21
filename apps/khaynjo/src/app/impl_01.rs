@@ -243,8 +243,6 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
         let _ = st.refresh_local_servers();
         match opened {
             Ok(store) => {
-                // This device keeps a shop's books: have its item shelf ready.
-                Self::prewarm_menu_assets(st.data_base.clone());
                 st.status = String::new();
                 st.store = Some(store);
                 // Route from meta only — full reload_all (products, N+1

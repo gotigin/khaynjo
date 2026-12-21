@@ -584,12 +584,8 @@ rustup component add rust-src --toolchain nightly
 LAN-pilot claims only after the real-hardware pilot. Both are code
 switches today (§8).
 
-**Catalogue on the product site** (shop templates as static files on the
-**same** Firebase deploy as the Makepad wasm site):
-`https://{product}/v1/catalogue/`. Khaynjo:
-`sites/khaynjo/static/v1/catalogue/` +
-`./sites/khaynjo/scripts/deploy-firebase.sh` (wasm + shell + catalogue).
-Contract: [`apps/khaynjo/docs/CATALOGUE_URLS.md`](../apps/khaynjo/docs/CATALOGUE_URLS.md).
+**No catalogue on the product site** (removed 2026-12-21 with templates):
+khaynjo.com serves no `/v1/catalogue` files; the old URLs answer 404.
 
 ------------------------------------------------------------------------
 

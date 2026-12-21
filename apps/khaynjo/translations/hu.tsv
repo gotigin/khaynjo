@@ -26,7 +26,7 @@ settle_cash	Kiegyenlítés készpénzzel
 settle_card	Kiegyenlít kártya
 items	Menü és tételek
 nav_items	Menü
-items_help	Koppintson egy elemre a szerkesztéshez. Az Új elem kiüríti az űrlapot. Keressen ételeink között, vagy adjon meg saját nevet és fényképet, állítson be árat (0 is lehet), majd Hozzáadás. A már rögzített eladások megőrzik azt a nevet, amelyen számlázták őket.
+items_help	Koppintson egy elemre a szerkesztéshez. Az Új elem kiüríti az űrlapot. A már rögzített eladások megőrzik azt a nevet, amelyen számlázták őket.
 add_item	Elem hozzáadása
 new_item	Új elem
 adding_item	Új elem hozzáadása
@@ -342,26 +342,6 @@ server_remove_pin_ph	Tulajdonos PIN a szerver eltávolításához
 only_owner_remove_server	Csak a Tulajdonos távolíthat el egy szervert
 owner_pin_remove_server	A kiszolgáló eltávolításához PIN tulajdonos szükséges
 device_setup_help	Ez az eszköz lehet a bolt (Szerver) vagy egy extra kassza (Kliens). Az egyik megnyitása nem törli a másikat. A párosított Kliens emlékszik a boltra — nincs párosító kód minden újraindításkor. Ha még nincs Szerver, a «Biztonsági másolat visszaállítása» a választott fájlból nyitja a könyveket (ugyanazok az ellenőrzések, mint a Visszaállítás a Beállításokban).
-app_template_heading	Üzletsablonok
-app_template_blurb	Válasszon kezdő menüt. A kihagyás üres boltot hagy.
-app_template_skip	Most hagyd ki
-app_template_status	A szerver kész — importáljon sablont, vagy hagyja ki
-app_template_importing	{title} alkalmazása…
-app_template_downloading	Sablon letöltése…
-app_template_download_progress	Letöltés… {p}% ({d} / {t})
-app_template_download_paused	A folytatáshoz importáljon újra — a kész fájlok megmaradnak
-app_template_public_hdr	Sablonok
-app_template_public_hint	Nyissa meg ezt a részt a lista betöltéséhez (internet egyszer).
-app_template_code_not_found	A sablon nem található
-app_template_need_internet	A sablonok letöltéséhez internet kell
-app_template_import_selected	Kijelölt importálása
-app_template_import	Importálás
-app_template_from_device	Importálás erről az eszközről
-app_template_from_device_help	Válasszon egy mappát, amelyben van template.json (és esetleg shop_defaults.json).
-settings_app_tmpl_note	Az újraimportálás törli az eladásokat, a KOT-okat és a folyószámlákat, majd alkalmazza a csomag boltbeállításait. Csak menüt tartalmazó sablonok: «Menü» → «Tételsablonok».
-app_template_wipe_warn	Ez törli a könyvelés kereskedelmi adatait (eladások, KOT-ok, folyószámlák), és alkalmazza a sablon boltbeállításait. A menü és a beállítás megváltozhat. Folytatja?
-app_template_wipe_continue	Folytatás
-app_template_wipe_cancel	Mégsem
 currency	Pénznem
 backup	Biztonsági mentés
 use	Használja
@@ -465,15 +445,15 @@ copy_report	Jelentés másolása
 counted_cash_ph	Számolt készpénz a fiókban
 country_tax	Ország és adó
 tax_chrome	Adócímkék a kasszában
-tax_chrome_help	Kikapcsolva a rendelési pult elrejti a GST/adóbecslés sorait és az „árban lévő GST” helyőrzőket. Az adókulcsok és az Ország és adó beállítások megmaradnak — a címkéket bármikor visszakapcsolhatja. Egyes üzletsablonok ezzel kikapcsolva indulnak.
+tax_chrome_help	Kikapcsolva a rendelési pult elrejti a GST/adóbecslés sorait és az „árban lévő GST” helyőrzőket. Az adókulcsok és az Ország és adó beállítások megmaradnak — a címkéket bármikor visszakapcsolhatja.
 tax_chrome_on	Megjelenítés
 tax_chrome_off	Elrejtés
 tax_invoice_till	Adószámla pénztárig
-tax_invoice_help	Kikapcsolva a számlák csak készpénzes nyugták, és az Adószámla / Készpénzes nyugta gombok rejtve vannak a rendelési pulton. Egyes üzletsablonok ezzel kikapcsolva indulnak — kapcsolja be bármikor a Megjelenítést, hogy újra Adószámlát válasszon.
+tax_invoice_help	Kikapcsolva a számlák csak készpénzes nyugták, és az Adószámla / Készpénzes nyugta gombok rejtve vannak a rendelési pulton.
 tax_invoice_on	Megjelenítés
 tax_invoice_off	Elrejtés
 pay_methods	Fizetési módok
-pay_methods_help	Mely gombok jelennek meg a Fizetés fogadásánál. A készpénz mindig marad. Egyes üzletsablonok csak Készpénzzel indulnak — itt kapcsolja vissza az UPI / Kártya / Hitel / Megosztás gombot.
+pay_methods_help	Mely gombok jelennek meg a Fizetés fogadásánál. A készpénz mindig marad.
 create_backup	Készítsen biztonsági másolatot
 credit_limit_heading	Hitelkeret (kiválasztott ügyfél vagy szállító)
 delete_party	A kiválasztott vevő vagy szállító törlése
@@ -1023,7 +1003,6 @@ floor_in_kitchen	A konyhában
 floor_eating	Kiszolgált
 new_category_row	Új kategória – az elem mentésekor jön létre
 your_category	Az Ön kategóriája
-suggested_category	Javasolt – ételeinkből
 category_search_ph	Kategória – keresse meg a sajátját, vagy írjon be egy újat
 line_sent_state	Konyhába küldve
 cancel_item_short	Mégsem
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Ár ({tax})
 cancel_needs_table	Ezt a rendelést a teremről (egy asztalról) nyissa meg, ha a konyha már megkapta és törölni akarja — a pultos KOT a jegyen marad, amíg ki nem fizetik.
 taxable_value	Adóköteles érték
 gst_inside_price_note	({tax} beleértve)
-template_need_download	Töltse le az ételek nyilvános fotópolcát (~1459 étel), majd importálja a hiányzó neveket a menüjébe.
-template_info	{c} kategória és {d} étel fotókkal, készen a hozzáadásra. Az árak 0 ₹-tól indulnak – a sajátját később állítsa be.
-template_importing	Menü importálása…
 template_import_progress	Importálás… {d}/{t}
-template_done	A sablonunkból minden étel az Ön étlapján szerepel.
-template_imported	{d} étel és {c} kategória hozzáadva – állítsa be az áraikat ezen a képernyőn
-client_template_imported	{d} étel és {c} kategória hozzáadva innen: {title}
 resv_heading	Fenntartások
 resv_name_ph	Vendég neve
 resv_phone_ph	Telefon (opcionális)
@@ -1243,9 +1216,6 @@ money_lane_bill	Számla: {lane}
 sel_copy	Másolás
 sel_select_all	Az összes kijelölése
 sel_copied	Másolva
-items_tmpl_khaynjo	Khaynjo tételsablon
-items_tmpl_named	{name} sablon
-app_tmpl_named	{name} alkalmazássablon
 stamp_on	Bélyegző: az iratokon
 pay_qr_on	Fizetési QR: fájlban
 pay_qr_off	Fizetési QR: nincs
@@ -1254,9 +1224,6 @@ printers_found_none	Nem található nyomtató.
 nav_loading	Betöltés…
 kot_copy_from	Másolás innen
 kot_copy_from_help	Átmásolja annak a fajtának minden sora méretét, vastagságát és igazítását ebbe. Ez a fajta megtartja saját szalagcímét, tételelőtagját és áthúzását. A megtartáshoz mentse a KOT formátumot.
-items_tmpl_heading	Tételsablonok
-items_tmpl_help	Ételek, kategóriák és fotók az étlapjához. Az üzlet beállításai és a személyzet változatlanok maradnak.
-public_tmpl_help	Kezdő étlapok, amelyeket bárki letölthet. Egyszer kell hozzá internet.
 msg_storage_not_ready	A tárhely nem áll készen
 msg_storage_restart	A tárhely nem áll készen — indítsa újra az alkalmazást
 msg_staff_name_needed	Írja be egy munkatárs nevét vagy felhasználónevét, vagy válasszon a listából
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Az Android PrintManager elutasította
 msg_android_printmanager_refused_the_job	Az Android PrintManager elutasította a feladatot
 msg_android_has_no_system_printer	Az Androidon nincsenek rendszer-nyomtatóillesztők konyhai jegyekhez — adjon meg hálózati címet (host:9100) itt: «Beállítások» → «Nyomtatók»
 msg_android_print_service_is_only	Az Android nyomtatási szolgáltatás csak Androidon érhető el
-msg_app_template_is_not_offered	Az alkalmazássablon most nem érhető el
 msg_area_order_saved	A területek sorrendje mentve
 msg_at_most_custom_bill_lines	Legfeljebb {n} egyéni számlasor
 msg_at_most_custom_kot_lines	Legfeljebb {n} egyéni KOT-sor
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Felhős biztonsági mentés törlése…
 msg_device_gone	Az eszköz eltűnt
 msg_diagnostics_level	Diagnosztikai szint: {level}
 msg_diagnostics_not_ready	A diagnosztika nem áll készen
-msg_downloaded_shelf_is_empty	A letöltött polc üres
 msg_encode_webp	WebP kódolása: {e}
 msg_enter_seconds_as_a_number	A másodperceket számként adja meg (3–60)
 msg_factor_must_be_a_number	A szorzó 0-nál nagyobb szám legyen
@@ -1515,7 +1480,6 @@ msg_guest_name_required	A vendég neve kötelező
 msg_guests_can_t_be_negative	A vendégek száma nem lehet negatív
 msg_guests_must_be_a_whole	A vendégek száma egész szám legyen
 msg_icon_selected_tap_save_brand	Ikon kiválasztva — koppintson: «Mentse a márkát»
-msg_importing_the_menu_template_on	Menüsablon importálása a bolt eszközén…
 msg_items_must_be_a_number	A tételek száma szám legyen (1–100)
 msg_local_wipe_done_cloud_delete	A helyi törlés kész; a felhős törléshez bejelentkezett munkamenet kell
 msg_login_saved_for	Bejelentkezés mentve: {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	Fizetési QR törölve
 msg_photo_selected	Fénykép kiválasztva: {file}
 msg_pick_a_category_first	Előbb válasszon kategóriát
 msg_pick_a_party_first_parties	Előbb válasszon felet («Felek» lap)
-msg_pick_a_public_template	Válasszon nyilvános sablont
 msg_pick_a_staff_member_to	Válassza ki a másolandó munkatársat — ne a «Tulajdonos»-t
-msg_pick_a_template	Válasszon sablont
 msg_pick_who_to_edit_first	Előbb válassza ki, kit szerkeszt — majd «A kiválasztott eltávolítása»
 msg_picker_cancelled	Választás megszakítva
 msg_preset	Előbeállítás: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} nem fogadta el a teljes jegyet
 msg_empty_file	Üres fájl
 msg_unknown_guest_list	Ismeretlen vendéglista: '{other}'
 msg_party_not_found	A partner nem található
-msg_unknown_menu_template	Ismeretlen menüsablon: '{template_id}'
 msg_csv_must_be_utf_8	A CSV-nek UTF-8 szövegnek kell lennie
 msg_unknown_bank_movement	Ismeretlen banki tétel
 msg_branch_not_found	A fiók nem található
 msg_only_owner_or_admin_can	Csak a Tulajdonos vagy az Admin törölheti az előzményeket
 msg_that_item_is_no_longer	Ez a tétel már nem szerepel itt: «Tételek»
-msg_private_code_must_be_digits	A privát kódnak {PRIVATE_CODE_LEN} számjegyből kell állnia
-msg_private_code_must_be_digits_2	A privát kód csak számjegyeket tartalmazhat
-msg_unsupported_catalogue_index_schema_want	Nem támogatott katalógusindex-séma: {n} (várt: {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Nem támogatott katalógusjegyzék-séma: {n} (várt: {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	A katalógusjegyzékből hiányzik az azonosító
-msg_catalogue_manifest_missing_title	A katalógusjegyzékből hiányzik a cím
-msg_template_id_required	Sablonazonosító szükséges
-msg_unsafe_catalogue_path	Nem biztonságos katalógusútvonal: '{rel}'
-msg_download_state	letöltési állapot: {e}
-msg_checksum_mismatch	Ellenőrzőösszeg-eltérés: {rel}
-msg_unsupported_items_index_schema_want	Nem támogatott tételindex-séma: {n} (várt: {SCHEMA_V1})
-msg_shelf_packs_are_public_only	A polccsomagok csak nyilvánosak lehetnek
-msg_stub_template	ideiglenes sablon: {e}
-msg_catalogue_manifest_missing_template	A katalógusjegyzékből hiányzik a sablon
-msg_template_checksum_mismatch	A sablon ellenőrzőösszege nem egyezik
-msg_no_template_json_in	Nincs template.json itt: {path}
 msg_currency_scale_overflow	Pénznemskála-túlcsordulás
 msg_amount_overflow	Összegtúlcsordulás
 msg_money_overflow	Pénzösszeg-túlcsordulás
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Érvénytelen összeg
 msg_too_many_decimal_places	Túl sok tizedesjegy
 msg_invalid_percent	Érvénytelen százalék
 msg_percent_must_be_between_0	A százaléknak 0 és 100 között kell lennie
-msg_this_template_is_for_not	Ez a sablon ehhez készült: {app}, nem a Khaynjo-hoz
-msg_this_template_needs_a_newer	Ehhez a sablonhoz újabb Khaynjo kell — először frissítse az alkalmazást
 msg_windows_did_not_allow_it	A Windows nem engedélyezte (a rendszergazdai kérést elutasították)
 msg_the_firewall_rule_was_not	A tűzfalszabály nem lett hozzáadva — kérdezze meg, ki kezeli a gép rendszergazdai fiókját
 msg_no_admin_prompt_on_this	Ezen a gépen nincs rendszergazdai kérés (pkexec: {e}) — nyissa meg a TCP {DEFAULT_PORT} és UDP {DISCOVERY_PORT} portot a tűzfalában
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Használjon számokat, pl. 1-től 20-ig
 msg_add_at_most_200_tables	Egyszerre legfeljebb 200 asztalt adjon hozzá
 msg_stock_move_missing_id	a stock.move azonosítója hiányzik
 msg_stock_ran_out_while_charging	A készlet elfogyott a(z) {product_id} terhelése közben
-msg_read	Olvasás: {path}: {e}
-msg_write	Írás: {path}: {e}
-msg_only_the_owner_can_export	Csak a Tulajdonos exportálhatja az üzletet sablonként
-msg_is_not_empty	A(z) {path} nem üres
-msg_scheme_names_an_item_that	A(z) {scheme} program olyan tételt említ, amely már nincs a menün
-msg_no_usable_template_json_in	Nincs használható template.json itt: {path}: {e}
-msg_tax_rate_must_be_between_2	{name} adókulcs: 0% és 100% között kell lennie
-msg_recipe_names_not_in_this	{dish}: a recept ezt említi: {item} — nincs ebben a sablonban
-msg_scheme_no_item_named	{scheme} program: nincs {name} nevű tétel
-msg_shop_logo	Üzlet logója: {e}
-msg_unknown_staff_role	Ismeretlen személyzeti szerep: '{role}'
-msg_unknown_kot_slip_in_shop	Ismeretlen kot_slip: '{other}' a shop_defaults.json fájlban
 msg_write_thumb	Bélyegkép írása: {e}
 msg_type_the_amount_first	Előbb írja be az összeget
 msg_only_one_way_can_be	Csak egy mód maradhat üresen (az kapja a maradékot)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Mértékegység-átváltás hozzáadása
 msg_xtill_adjust_stock	Készlet módosítása
 msg_xtill_allergens	Allergének
 msg_xtill_amend_sales	Eladások javítása
-msg_xtill_apply_app_template	Alkalmazássablon alkalmazása
-msg_xtill_apply_shop_defaults	Bolti alapértékek alkalmazása
 msg_xtill_apply_start_template	Kezdősablon alkalmazása
 msg_xtill_area_picker	Területválasztó
 msg_xtill_ask_for_the_bill	Számla kérése
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Asztal felszabadítása
 msg_xtill_frequent_items_settings	Gyakori tételek beállításai
 msg_xtill_hold_course	Fogás visszatartása
 msg_xtill_import_a_branch_day	Egy ág napjának importálása
-msg_xtill_import_a_menu_template	Menüsablon importálása
 msg_xtill_import_aggregator_orders	Aggregátor-rendelések importálása
 msg_xtill_import_from_csv	Importálás CSV-ből
-msg_xtill_import_the_menu_template	A menüsablon importálása
 msg_xtill_import_transfer	Átadás importálása
 msg_xtill_issue_voucher	Utalvány kiadása
 msg_xtill_log_expenses	Költségek rögzítése

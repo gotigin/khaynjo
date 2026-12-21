@@ -26,7 +26,7 @@ settle_cash	Подмири готовина
 settle_card	Порамнете картичка
 items	Мени и ставки од менито
 nav_items	Мени
-items_help	Допрете ставка од менито за да ја уредите. Новата ставка од менито ја брише формата. Пребарувајте ги нашите јадења или напишете го вашето име и фотографија, поставете цена (0 е во ред), потоа Додадете. Веќе евидентираните продажби го задржуваат името со кое се товарат.
+items_help	Допрете ставка од менито за да ја уредите. Новата ставка од менито ја брише формата. Веќе евидентираните продажби го задржуваат името со кое се товарат.
 add_item	Додадете ставка од менито
 new_item	Нова ставка од менито
 adding_item	Додавање нова ставка од менито
@@ -342,26 +342,6 @@ server_remove_pin_ph	Сопственик PIN за отстранување на
 only_owner_remove_server	Само сопственикот може да отстрани сервер
 owner_pin_remove_server	Потребен е сопственикот PIN да го отстрани овој сервер
 device_setup_help	Овој уред може да биде продавницата (Сервер) или дополнителна каса (Клиент). Отворањето на едното не го брише другото. Спарен Клиент ја памти продавницата — без код за спарување при секое рестартирање. Без Сервер уште, «Врати резервна копија» ги отвора книгите од избрана датотека (исти проверки како Врати во Поставки).
-app_template_heading	Шаблони за продавница
-app_template_blurb	Изберете почетно мени. Прескокнувањето остава празна продавница.
-app_template_skip	Засега прескокнете
-app_template_status	Серверот е подготвен — увезете шаблон или прескокнете
-app_template_importing	Се применува {title}…
-app_template_downloading	Се презема шаблонот…
-app_template_download_progress	Се презема… {p}% ({d} / {t})
-app_template_download_paused	Увезете повторно за да продолжите — завршените датотеки се чуваат
-app_template_public_hdr	Шаблони
-app_template_public_hint	Отворете го овој дел за да се вчита списокот (интернет еднаш).
-app_template_code_not_found	Шаблонот не е пронајден
-app_template_need_internet	Потребен е интернет за преземање шаблони
-app_template_import_selected	Увези го избраното
-app_template_import	Увези
-app_template_from_device	Увези од овој уред
-app_template_from_device_help	Изберете папка што содржи template.json (и по желба shop_defaults.json).
-settings_app_tmpl_note	Повторниот увоз ги брише продажбите, KOT и сметките, а потоа ги применува поставките на продавницата од пакетот. Шаблони само со мени: «Мени» → «Шаблони за артикли».
-app_template_wipe_warn	Ова ги брише трговските податоци во книгите (продажби, KOT, сметки) и ги применува поставките на продавницата од шаблонот. Менито и поставувањето може да се променат. Да продолжиме?
-app_template_wipe_continue	Продолжи
-app_template_wipe_cancel	Откажи
 currency	Валута
 backup	Резервна копија
 use	Користете
@@ -465,15 +445,15 @@ copy_report	Копирај извештај
 counted_cash_ph	Избројана готовина во фиока
 country_tax	Земја и данок
 tax_chrome	Даночни ознаки на каса
-tax_chrome_help	Кога е исклучено, бирото за нарачки ги крие редовите за проценка на GST/данок и ознаките „GST во цената“. Даночните стапки и поставките за земја и данок остануваат — вклучете ги ознаките повторно во секое време. Некои шаблони за продавница почнуваат со ова исклучено.
+tax_chrome_help	Кога е исклучено, бирото за нарачки ги крие редовите за проценка на GST/данок и ознаките „GST во цената“. Даночните стапки и поставките за земја и данок остануваат — вклучете ги ознаките повторно во секое време.
 tax_chrome_on	Прикажи
 tax_chrome_off	Скриј
 tax_invoice_till	Даночна фактура на каса
-tax_invoice_help	Кога е исклучено, сметките се само сметки за готовина, а копчињата Даночна фактура / Сметка за готовина се скриени на бирото за нарачки. Некои шаблони за продавница почнуваат со ова исклучено — вклучете Прикажи во секое време за повторно да изберете Даночна фактура.
+tax_invoice_help	Кога е исклучено, сметките се само сметки за готовина, а копчињата Даночна фактура / Сметка за готовина се скриени на бирото за нарачки.
 tax_invoice_on	Прикажи
 tax_invoice_off	Скриј
 pay_methods	Начини на плаќање
-pay_methods_help	Кои копчиња се прикажуваат во Прими плаќање. Готовината секогаш останува. Некои шаблони за продавница почнуваат само со Готовина — тука повторно вклучете UPI / Картичка / Кредит / Подели.
+pay_methods_help	Кои копчиња се прикажуваат во Прими плаќање. Готовината секогаш останува.
 create_backup	Направете резервна копија
 credit_limit_heading	Кредитен лимит (избран клиент или добавувач)
 delete_party	Избришете го избраниот клиент или добавувач
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Во кујна
 floor_eating	Послужено
 new_category_row	Нова категорија — создадена кога ќе ја зачувате ставката од менито
 your_category	Вашата категорија
-suggested_category	Предложено - од нашите јадења
 category_search_ph	Категорија — побарајте ја вашата или напишете нова
 line_sent_state	Испратено во кујна
 cancel_item_short	Откажи
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Цена (вклучувајќи {tax})
 cancel_needs_table	Отворете ја оваа нарачка од екранот на трпезариската сала (трпезариска маса) за да ја откажете откако кујната ќе ја има - бројачот KOT остане на билетот додека не ја платите
 taxable_value	Оданочена вредност
 gst_inside_price_note	(вклучувајќи {tax})
-template_need_download	Преземете ја јавната полица со фотографии на јадења (~1.459 јадења), потоа увезете ги во вашето мени имињата што недостигаат.
-template_info	{c} категории и {d} јадења со фотографии, подготвени за додавање. Цените започнуваат од 0 ₹ - поставете го вашиот.
-template_importing	Се увезува мени…
 template_import_progress	Се увезува… {d}/{t}
-template_done	Секое јадење од нашиот шаблон е на вашето мени.
-template_imported	Додадени се {d} јадења и {c} категории — поставете ги нивните цени на овој екран
-client_template_imported	Додадени се {d} јадења и {c} категории од {title}
 resv_heading	Резервации
 resv_name_ph	Име на гостинот
 resv_phone_ph	Телефон (опционално)
@@ -1243,9 +1216,6 @@ money_lane_bill	Гостинска сметка за гости: {lane}
 sel_copy	Копирај
 sel_select_all	Избери сè
 sel_copied	Копирано
-items_tmpl_khaynjo	Шаблон со артикли Khaynjo
-items_tmpl_named	Шаблон {name}
-app_tmpl_named	Шаблон за апликација {name}
 stamp_on	Печат: на датотека
 pay_qr_on	QR за плаќање: во датотека
 pay_qr_off	QR за плаќање: нема
@@ -1254,9 +1224,6 @@ printers_found_none	Не се пронајдени печатачи.
 nav_loading	Се вчитува…
 kot_copy_from	Копирај од
 kot_copy_from_help	Ги копира големината, дебелината и порамнувањето на секој ред од тој вид во овој. Овој вид го задржува својот банер, префикс на ставка и прецртување. Зачувајте го форматот KOT за да го задржите.
-items_tmpl_heading	Шаблони за артикли
-items_tmpl_help	Јадења, категории и фотографии за вашето мени. Поставките на продавницата и персоналот остануваат исти.
-public_tmpl_help	Почетни менија што секој може да ги преземе. Потребен е интернет еднаш.
 msg_storage_not_ready	Складиштето не е подготвено
 msg_storage_restart	Складиштето не е подготвено — рестартирајте ја апликацијата
 msg_staff_name_needed	Внесете име на вработен или корисничко име, или изберете од листата
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager ја одби з
 msg_android_printmanager_refused_the_job	Android PrintManager ја одби задачата
 msg_android_has_no_system_printer	Android нема системски двигатели за принтери за кујнски тикети — користете мрежна адреса (host:9100) во Поставки → Принтери
 msg_android_print_service_is_only	Услугата за печатење на Android постои само на Android
-msg_app_template_is_not_offered	Шаблонот за апликацијата сега не се нуди
 msg_area_order_saved	Редоследот на зоните е зачуван
 msg_at_most_custom_bill_lines	Најмногу {n} сопствени редови на сметката
 msg_at_most_custom_kot_lines	Најмногу {n} сопствени редови на KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	Се брише резервната копија во
 msg_device_gone	Уредот исчезна
 msg_diagnostics_level	Ниво на дијагностика: {level}
 msg_diagnostics_not_ready	Дијагностиката не е подготвена
-msg_downloaded_shelf_is_empty	Полицата со преземени е празна
 msg_encode_webp	Кодирање WebP: {e}
 msg_enter_seconds_as_a_number	Внесете секунди како број (3–60)
 msg_factor_must_be_a_number	Факторот мора да биде број > 0
@@ -1515,7 +1480,6 @@ msg_guest_name_required	Потребно е име на гостинот
 msg_guests_can_t_be_negative	Бројот на гости не може да биде негативен
 msg_guests_must_be_a_whole	Бројот на гости мора да биде цел број
 msg_icon_selected_tap_save_brand	Иконата е избрана — допрете „Зачувај бренд“
-msg_importing_the_menu_template_on	Се увезува шаблонот за мени на уредот на продавницата…
 msg_items_must_be_a_number	Ставките мора да бидат број (1–100)
 msg_local_wipe_done_cloud_delete	Локалното бришење е готово; за бришење во облакот потребна е најавена сесија
 msg_login_saved_for	Најавата е зачувана за {who}
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	QR за плаќање е исчистен
 msg_photo_selected	Избрана фотографија: {file}
 msg_pick_a_category_first	Прво изберете категорија
 msg_pick_a_party_first_parties	Прво изберете страна (картичка „Страни“)
-msg_pick_a_public_template	Изберете јавен шаблон
 msg_pick_a_staff_member_to	Изберете вработен за копирање — не сопственикот
-msg_pick_a_template	Изберете шаблон
 msg_pick_who_to_edit_first	Прво изберете кого да уредите — потоа „Отстранете го избраното“
 msg_picker_cancelled	Изборот е откажан
 msg_preset	Претпоставка: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} не го прифати целиот тике
 msg_empty_file	Празна датотека
 msg_unknown_guest_list	Непозната листа на гости '{other}'
 msg_party_not_found	Страната не е пронајдена
-msg_unknown_menu_template	Непознат шаблон за мени '{template_id}'
 msg_csv_must_be_utf_8	CSV мора да биде UTF-8 текст
 msg_unknown_bank_movement	Непозната банкарска трансакција
 msg_branch_not_found	Подружницата не е пронајдена
 msg_only_owner_or_admin_can	Само Сопственик или Администратор може да ја исчисти историјата
 msg_that_item_is_no_longer	Таа ставка веќе не е во „Ставки од менито“
-msg_private_code_must_be_digits	Приватниот код мора да има {PRIVATE_CODE_LEN} цифри
-msg_private_code_must_be_digits_2	Приватниот код смее да содржи само цифри
-msg_unsupported_catalogue_index_schema_want	Неподдржана шема на индексот на каталогот {n} (потребна {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Неподдржана шема на манифестот на каталогот {n} (потребна {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Во манифестот на каталогот недостасува id
-msg_catalogue_manifest_missing_title	Во манифестот на каталогот недостасува наслов
-msg_template_id_required	Потребен е id на шаблонот
-msg_unsafe_catalogue_path	Небезбедна патека во каталогот '{rel}'
-msg_download_state	состојба на преземањето: {e}
-msg_checksum_mismatch	Контролниот збир не се совпаѓа: {rel}
-msg_unsupported_items_index_schema_want	Неподдржана шема на индексот на ставки {n} (потребна {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Пакетите од полицата се само јавни
-msg_stub_template	привремен шаблон: {e}
-msg_catalogue_manifest_missing_template	Во манифестот на каталогот недостасува шаблон
-msg_template_checksum_mismatch	Контролниот збир на шаблонот не се совпаѓа
-msg_no_template_json_in	Нема template.json во {path}
 msg_currency_scale_overflow	Пречекорување на скалата на валутата
 msg_amount_overflow	Пречекорување на износот
 msg_money_overflow	Пречекорување на парите
@@ -1717,8 +1662,6 @@ msg_invalid_amount	Неважечки износ
 msg_too_many_decimal_places	Премногу децимални места
 msg_invalid_percent	Неважечки процент
 msg_percent_must_be_between_0	Процентот мора да биде меѓу 0 и 100
-msg_this_template_is_for_not	Овој шаблон е за {app}, не за Khaynjo
-msg_this_template_needs_a_newer	Овој шаблон бара понова верзија на Khaynjo — најпрво ажурирајте ја апликацијата
 msg_windows_did_not_allow_it	Windows не дозволи (барањето за администратор беше одбиено)
 msg_the_firewall_rule_was_not	Правилото во заштитниот ѕид не беше додадено — прашајте го тој што управува со администраторската сметка на овој компјутер
 msg_no_admin_prompt_on_this	Нема барање за администратор на овој компјутер (pkexec: {e}) — отворете TCP {DEFAULT_PORT} и UDP {DISCOVERY_PORT} во неговиот заштитен ѕид
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	Користете броеви како 1 до 20
 msg_add_at_most_200_tables	Додајте најмногу 200 маси одеднаш
 msg_stock_move_missing_id	Во stock.move недостасува id
 msg_stock_ran_out_while_charging	Залихата се потроши при наплатата на {product_id}
-msg_read	Читање {path}: {e}
-msg_write	Запишување {path}: {e}
-msg_only_the_owner_can_export	Само Сопственик може да ја извезе продавницата како шаблон
-msg_is_not_empty	{path} не е празна
-msg_scheme_names_an_item_that	Шемата {scheme} спомнува ставка што веќе не е во менито
-msg_no_usable_template_json_in	Нема употреблив template.json во {path}: {e}
-msg_tax_rate_must_be_between_2	Даночна стапка {name}: мора да биде меѓу 0% и 100%
-msg_recipe_names_not_in_this	{dish}: рецептот спомнува {item} — не е во овој шаблон
-msg_scheme_no_item_named	Шема {scheme}: нема ставка со име {name}
-msg_shop_logo	Лого на продавницата: {e}
-msg_unknown_staff_role	Непозната улога на персоналот '{role}'
-msg_unknown_kot_slip_in_shop	Непознат kot_slip '{other}' во shop_defaults.json
 msg_write_thumb	Запишување сличица: {e}
 msg_type_the_amount_first	Најпрво внесете го износот
 msg_only_one_way_can_be	Само еден начин може да остане празен (го зема остатокот)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	Додавање претворба на един�
 msg_xtill_adjust_stock	Усогласување на залиха
 msg_xtill_allergens	Алергени
 msg_xtill_amend_sales	Измена на продажби
-msg_xtill_apply_app_template	Примена на шаблон за апликацијата
-msg_xtill_apply_shop_defaults	Примена на стандардните поставки на продавницата
 msg_xtill_apply_start_template	Примена на почетен шаблон
 msg_xtill_area_picker	Избор на зона
 msg_xtill_ask_for_the_bill	Барање на сметката
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	Ослободување на масата
 msg_xtill_frequent_items_settings	Поставки за честите ставки
 msg_xtill_hold_course	Задржување на курсот
 msg_xtill_import_a_branch_day	Увоз на ден од гранка
-msg_xtill_import_a_menu_template	Увоз на шаблон за мени
 msg_xtill_import_aggregator_orders	Увоз на нарачки од агрегатори
 msg_xtill_import_from_csv	Увоз од CSV
-msg_xtill_import_the_menu_template	Увоз на шаблонот за мени
 msg_xtill_import_transfer	Увоз на пренос
 msg_xtill_issue_voucher	Издавање ваучер
 msg_xtill_log_expenses	Евидентирање трошоци

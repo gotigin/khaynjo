@@ -5,8 +5,6 @@ enum CategoryPick {
     New(String),
     /// One of the owner's categories, by UUID.
     Mine(String),
-    /// A shelf folder suggested as a new category, with its photo.
-    Shelf(menu_images::ShelfFolder),
 }
 
 /// How often the floor, kitchen and order desk ask for fresh books (seconds).
@@ -1029,8 +1027,6 @@ enum DishPick {
     Own(String),
     /// An item already on the menu, by its UUID — opens it to edit.
     Menu(String),
-    /// A shelf dish (index into `menu_images::shelf()`) — fills name + photo.
-    Shelf(usize),
 }
 
 /// File-dialog target after the user picks a photo or PDF for an entry.

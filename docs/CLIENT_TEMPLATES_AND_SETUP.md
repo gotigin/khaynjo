@@ -15,9 +15,18 @@
 
 Shipping a concrete **trade** app does **not** mean hardcoding one restaurant’s or one courier desk’s layout as the only face of that app.
 
-## 2. What client / app templates are for
+## 2. What shop setup is for
 
-**Templates are a power feature.** Authored packs (e.g. Khaynjo’s Rajdhani App Template) and Export template / shop defaults configure:
+> **Templates removed (owner decision 2026-12-21).** There are no App
+> Templates, Item templates, Export template or public photo shelf any
+> more, in the app or on khaynjo.com. A new shop starts empty; a shop's
+> data reaches another device through Server sync and the cloud, never
+> through a pack. Shops set up earlier keep the dishes and photos they
+> imported (`shelf:` photo keys are copied into the shop's own photos by
+> `Store::materialize_shelf_photos`). What follows applies to Settings,
+> Team rights and feature flags.
+
+Settings, Team rights and shop defaults configure:
 
 - menu / rates starting points
 - staff roles and chrome defaults (without baking PINs)
@@ -135,64 +144,17 @@ Detail: [`apps/moklanjo/docs/MOKLANJO_APP_TUTORIAL.md`](../apps/moklanjo/docs/MO
 
 | Layer | Role |
 |-------|------|
-| Public / authored **App Template** packs | Onboarding face: menu + `shop_defaults.json` (chrome, pay, tax, staff without PINs) |
-| Menu **Item templates** | Items only from the same catalogue grammar |
-| **Export template** | Capture a live shop as a pack for another device / catalogue |
 | Settings + Team rights | Day-to-day show/hide and who may use money / Kitchen / Floor |
 | Day close · business day | Shop meta `business_day_mode`: default **Until Day close** (keeps going past midnight); optional **Calendar midnight**. Owner switches on Day close — not hardcoded per client. See [`BUSINESS_BOOKS.md`](BUSINESS_BOOKS.md) § Business day |
 | Product code | Always implements the full capability set the trade needs |
 
-Catalogue / publish: [`apps/khaynjo/docs/CATALOGUE_URLS.md`](../apps/khaynjo/docs/CATALOGUE_URLS.md).
-Demo folders: [`apps/khaynjo/assets/templates/README.md`](../apps/khaynjo/assets/templates/README.md).
-
 Moklanjo / Kirano / Tabiyat get the same **configure, don’t hardcode**
-rule even where Export template is not shipped yet.
-
-## 4a. App Template import — when, from where, wipe prompt (every app)
-
-Same rule in every Kumkaj product (Khaynjo, Moklanjo, Kirano, Tabiyat).
-
-### Before Server creation (first-time DeviceSetup offer)
-
-No books yet — **do not** show a wipe Continue/Cancel prompt.
-
-The owner may:
-
-1. **Public** — pick a published App Template and import (or Skip).
-2. **This device** — import a pack folder they already have
-   (`template.json` + optional `shop_defaults.json`).
-3. **Cloud (paid) — future** — sign in and download a pack from Gotigin’s
-   server. **Not implemented yet**; do not build login here until the paid
-   catalogue path is specified. Leave UI/docs hooks only.
-
-### After the shop exists (anytime)
-
-Importing an **App Template** (public, this-device pack, or later cloud)
-**always** shows **Continue / Cancel** first:
-
-- **Books trading data will be cleared** (sales / bookings / ledgers that
-  count as books entries — not a silent merge).
-- **Shop settings / config from the pack will be applied** (chrome, pay,
-  tax face, staff without PINs, etc. as that product’s pack defines).
-
-**Continue** runs wipe then apply. **Cancel** leaves the shop untouched.
-
-Item-only Menu imports (add dishes / rates without replacing shop face)
-keep their own lighter confirm; they are **not** a substitute for App
-Template re-import.
-
-```text
-❌ Wipe prompt on first-time empty Server offer
-❌ Re-applying an App Template after create with no Continue/Cancel
-❌ Cloud login UI pretending to work before the paid path ships
-✅ First-time: public + this-device (+ cloud later) with no wipe prompt
-✅ Anytime later: same sources + mandatory wipe/settings warning
-```
+rule.
 
 ## 5. Agent checklist (before coding)
 
 1. Is this a **new trade capability** (belongs in the product), or a
-   **shop preference** (belongs in Settings / template / rights)?
+   **shop preference** (belongs in Settings / rights)?
 2. Would hardcoding this client’s layout break another shop of the same
    product?
 3. Can an owner who needs the opposite setup turn it back on without a

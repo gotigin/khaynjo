@@ -26,7 +26,7 @@ settle_cash	تسویه نقد
 settle_card	تسویه کارت
 items	منو و کالاها
 nav_items	منو
-items_help	برای ویرایش روی کالا بزنید. کالای تازه فرم را پاک می‌کند. در غذاهای ما جستجو کنید یا نام و عکس خودتان را بنویسید، قیمت بگذارید (۰ اشکالی ندارد) و افزودن را بزنید. فروش‌های ثبت‌شده همان نامی را نگه می‌دارند که با آن حساب شده‌اند.
+items_help	برای ویرایش روی کالا بزنید. کالای تازه فرم را پاک می‌کند. فروش‌های ثبت‌شده همان نامی را نگه می‌دارند که با آن حساب شده‌اند.
 add_item	افزودن کالا
 new_item	کالای تازه
 adding_item	در حال افزودن کالای تازه
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN مالک برای برداشتن سرور
 only_owner_remove_server	فقط مالک می‌تواند سرور را بردارد
 owner_pin_remove_server	برای برداشتن این سرور PIN مالک لازم است
 device_setup_help	این دستگاه می‌تواند فروشگاه (سرور) یا صندوق اضافه (کلاینت) باشد. باز کردن یکی دیگری را پاک نمی‌کند. کلاینت جفت‌شده فروشگاه را به یاد می‌سپارد — در هر راه‌اندازی دوباره کد جفت‌سازی لازم نیست. هنوز سروری نیست؛ «بازیابی پشتیبان» دفترها را از فایلی که برمی‌گزینید باز می‌کند (همان بررسی‌های بازیابی در تنظیمات).
-app_template_heading	قالب‌های فروشگاه
-app_template_blurb	یک منوی آغازین برگزینید. رد کردن فروشگاه را خالی می‌گذارد.
-app_template_skip	فعلاً رد شو
-app_template_status	سرور آماده است — قالبی وارد کنید یا رد شوید
-app_template_importing	در حال اعمال {title}…
-app_template_downloading	در حال دانلود قالب…
-app_template_download_progress	در حال دانلود… {p}% ({d} / {t})
-app_template_download_paused	برای ادامه دوباره وارد کنید — فایل‌های کامل‌شده نگه داشته می‌شوند
-app_template_public_hdr	قالب‌ها
-app_template_public_hint	این بخش را باز کنید تا فهرست بار شود (یک بار اینترنت لازم است).
-app_template_code_not_found	قالب پیدا نشد
-app_template_need_internet	برای دانلود قالب‌ها به اینترنت نیاز است
-app_template_import_selected	وارد کردن مورد انتخاب‌شده
-app_template_import	وارد کردن
-app_template_from_device	وارد کردن از این دستگاه
-app_template_from_device_help	پوشه‌ای را انتخاب کنید که template.json در آن باشد (و در صورت تمایل shop_defaults.json).
-settings_app_tmpl_note	وارد کردن دوباره، فروش‌ها، KOTها و حساب‌ها را پاک می‌کند و سپس تنظیمات فروشگاهِ بسته را اعمال می‌کند. قالب‌های فقط‌منو: «منو» → «قالب‌های اقلام».
-app_template_wipe_warn	این کار داده‌های معاملاتی دفاتر (فروش‌ها، KOTها، حساب‌ها) را پاک می‌کند و تنظیمات فروشگاهِ قالب را اعمال می‌کند. منو و پیکربندی ممکن است تغییر کند. ادامه می‌دهید؟
-app_template_wipe_continue	ادامه
-app_template_wipe_cancel	لغو
 currency	واحد پول
 backup	پشتیبان
 use	استفاده
@@ -465,15 +445,15 @@ copy_report	رونوشت گزارش
 counted_cash_ph	نقد شمرده‌شده در کشو
 country_tax	کشور و مالیات
 tax_chrome	برچسب مالیات روی صندوق
-tax_chrome_help	وقتی خاموش است، میز سفارش خطوط برآورد GST/مالیات و جای‌نگهدارهای «GST در قیمت» را پنهان می‌کند. نرخ‌های مالیات و تنظیمات کشور و مالیات می‌مانند — هر زمان برچسب‌ها را دوباره روشن کنید. برخی قالب‌های فروشگاه با این گزینه خاموش شروع می‌شوند.
+tax_chrome_help	وقتی خاموش است، میز سفارش خطوط برآورد GST/مالیات و جای‌نگهدارهای «GST در قیمت» را پنهان می‌کند. نرخ‌های مالیات و تنظیمات کشور و مالیات می‌مانند — هر زمان برچسب‌ها را دوباره روشن کنید.
 tax_chrome_on	نمایان
 tax_chrome_off	پنهان
 tax_invoice_till	فاکتور مالیاتی روی صندوق
-tax_invoice_help	وقتی خاموش است، صورت‌حساب‌ها فقط رسید نقدی هستند و دکمه‌های فاکتور مالیاتی / رسید نقدی در میز سفارش پنهان می‌شوند. برخی قالب‌های فروشگاه با این گزینه خاموش شروع می‌شوند — هر زمان «نمایش» را روشن کنید تا دوباره فاکتور مالیاتی را انتخاب کنید.
+tax_invoice_help	وقتی خاموش است، صورت‌حساب‌ها فقط رسید نقدی هستند و دکمه‌های فاکتور مالیاتی / رسید نقدی در میز سفارش پنهان می‌شوند.
 tax_invoice_on	نمایان
 tax_invoice_off	پنهان
 pay_methods	روش‌های پرداخت
-pay_methods_help	کدام دکمه‌ها در «دریافت پرداخت» دیده شوند. نقد همیشه می‌ماند. برخی قالب‌های فروشگاه فقط با نقد شروع می‌شوند — UPI / کارت / نسیه / تقسیم را اینجا دوباره روشن کنید.
+pay_methods_help	کدام دکمه‌ها در «دریافت پرداخت» دیده شوند. نقد همیشه می‌ماند.
 create_backup	ساخت پشتیبان
 credit_limit_heading	سقف نسیه (طرف انتخاب‌شده / نام‌دار)
 delete_party	حذف طرف انتخاب‌شده
@@ -1023,7 +1003,6 @@ floor_in_kitchen	در آشپزخانه
 floor_eating	سرو شده
 new_category_row	دسته تازه — هنگام ذخیره کالا ساخته می‌شود
 your_category	دسته شما
-suggested_category	پیشنهادی — از غذاهای ما
 category_search_ph	دسته — در مال خودتان جستجو کنید یا تازه بنویسید
 line_sent_state	به آشپزخانه فرستاده شد
 cancel_item_short	لغو
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	قیمت ({tax} داخل)
 cancel_needs_table	برای لغو پس از رسیدن به آشپزخانه این سفارش را از سالن (یک میز) باز کنید — KOT پیشخوان تا گرفتن پرداخت روی برگه می‌ماند
 taxable_value	مبلغ مشمول مالیات
 gst_inside_price_note	({tax} داخل)
-template_need_download	قفسهٔ عمومی عکس غذاها (~1,459 غذا) را دانلود کنید، سپس نام‌هایی را که ندارید به منوی خود وارد کنید.
-template_info	{c} دسته و {d} غذا با عکس، آماده افزودن. قیمت از ₹۰ شروع می‌شود — بعد مال خودتان را بگذارید.
-template_importing	در حال درون‌برد منو…
 template_import_progress	درون‌برد… {d}/{t}
-template_done	هر غذای قالب ما روی منوی شماست.
-template_imported	{d} غذا و {c} دسته افزوده شد — قیمت‌شان را روی این صفحه بگذارید
-client_template_imported	{d} غذا و {c} دسته از {title} افزوده شد
 resv_heading	رزرو
 resv_name_ph	نام مهمان
 resv_phone_ph	تلفن (اختیاری)
@@ -1243,9 +1216,6 @@ money_lane_bill	صورتحساب: {lane}
 sel_copy	رونوشت
 sel_select_all	انتخاب همه
 sel_copied	رونوشت شد
-items_tmpl_khaynjo	قالب اقلام Khaynjo
-items_tmpl_named	قالب {name}
-app_tmpl_named	قالب برنامه {name}
 stamp_on	مهر: در پرونده
 pay_qr_on	QR پرداخت: در پرونده
 pay_qr_off	QR پرداخت: هیچ
@@ -1254,9 +1224,6 @@ printers_found_none	چاپگری پیدا نشد.
 nav_loading	در حال بارگیری…
 kot_copy_from	کپی از
 kot_copy_from_help	اندازه، ضخامت و ترازبندی هر خط را از آن نوع به این نوع کپی می‌کند. این نوع بنر، پیشوند اقلام و خط‌خوردگی خودش را نگه می‌دارد. برای نگه داشتن، قالب KOT را ذخیره کنید.
-items_tmpl_heading	قالب‌های اقلام
-items_tmpl_help	غذاها، دسته‌ها و عکس‌ها برای منوی شما. تنظیمات فروشگاه و کارکنان همان‌طور که هستند می‌مانند.
-public_tmpl_help	منوهای آغازین که همه می‌توانند دانلود کنند. یک بار اینترنت لازم است.
 msg_storage_not_ready	پایگاه داده آماده نیست
 msg_storage_restart	پایگاه داده آماده نیست — برنامه را دوباره باز کنید
 msg_staff_name_needed	نام یا نام کاربری کارمند را بنویسید، یا از فهرست انتخاب کنید
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager چاپ تصوی�
 msg_android_printmanager_refused_the_job	Android PrintManager کار چاپ را نپذیرفت
 msg_android_has_no_system_printer	Android برای برگه‌های آشپزخانه درایور چاپگر سیستمی ندارد — در «تنظیمات → چاپگرها» یک نشانی شبکه (host:9100) به کار ببرید
 msg_android_print_service_is_only	سرویس چاپ Android فقط روی Android است
-msg_app_template_is_not_offered	الگوی برنامه اکنون عرضه نمی‌شود
 msg_area_order_saved	ترتیب بخش‌ها ذخیره شد
 msg_at_most_custom_bill_lines	حداکثر {n} سطر دلخواه صورتحساب
 msg_at_most_custom_kot_lines	حداکثر {n} سطر دلخواه KOT
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	در حال حذف پشتیبان ابری…
 msg_device_gone	دستگاه از دسترس رفت
 msg_diagnostics_level	سطح عیب‌یابی: {level}
 msg_diagnostics_not_ready	عیب‌یابی آماده نیست
-msg_downloaded_shelf_is_empty	قفسهٔ بارگیری‌شده‌ها خالی است
 msg_encode_webp	رمزگذاری WebP: {e}
 msg_enter_seconds_as_a_number	ثانیه‌ها را به عدد بنویسید (3–60)
 msg_factor_must_be_a_number	ضریب باید عددی بزرگ‌تر از 0 باشد
@@ -1515,7 +1480,6 @@ msg_guest_name_required	نام مهمان لازم است
 msg_guests_can_t_be_negative	تعداد مهمان نمی‌تواند منفی باشد
 msg_guests_must_be_a_whole	تعداد مهمان باید عدد صحیح باشد
 msg_icon_selected_tap_save_brand	نماد انتخاب شد — روی «ذخیره نشان» بزنید
-msg_importing_the_menu_template_on	در حال وارد کردن الگوی منو روی دستگاه فروشگاه…
 msg_items_must_be_a_number	تعداد کالا باید عدد باشد (1–100)
 msg_local_wipe_done_cloud_delete	پاک‌سازی محلی انجام شد؛ حذف ابری نیاز به نشست واردشده دارد
 msg_login_saved_for	ورود برای {who} ذخیره شد
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	QR پرداخت پاک شد
 msg_photo_selected	عکس انتخاب شد: {file}
 msg_pick_a_category_first	نخست یک دسته انتخاب کنید
 msg_pick_a_party_first_parties	نخست یک طرف انتخاب کنید (زبانهٔ «طرف‌ها»)
-msg_pick_a_public_template	یک الگوی عمومی انتخاب کنید
 msg_pick_a_staff_member_to	کارمندی را برای رونوشت انتخاب کنید — نه «مالک»
-msg_pick_a_template	یک الگو انتخاب کنید
 msg_pick_who_to_edit_first	نخست انتخاب کنید چه کسی را ویرایش کنید — سپس «برداشتن انتخاب‌شده»
 msg_picker_cancelled	انتخاب لغو شد
 msg_preset	پیش‌تنظیم: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} همهٔ برگه را نپذیرفت
 msg_empty_file	فایل خالی است
 msg_unknown_guest_list	فهرست مهمانان ناشناخته «{other}»
 msg_party_not_found	طرف حساب پیدا نشد
-msg_unknown_menu_template	الگوی منوی ناشناخته «{template_id}»
 msg_csv_must_be_utf_8	CSV باید متن UTF-8 باشد
 msg_unknown_bank_movement	تراکنش بانکی ناشناخته
 msg_branch_not_found	شعبه پیدا نشد
 msg_only_owner_or_admin_can	فقط مالک یا مدیر سامانه می‌تواند تاریخچه را پاک کند
 msg_that_item_is_no_longer	آن کالا دیگر در کالاها نیست
-msg_private_code_must_be_digits	کد خصوصی باید {PRIVATE_CODE_LEN} رقم باشد
-msg_private_code_must_be_digits_2	کد خصوصی فقط باید رقم باشد
-msg_unsupported_catalogue_index_schema_want	طرح‌واره نمایه کاتالوگ {n} پشتیبانی نمی‌شود (مورد انتظار: {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	طرح‌واره مانیفست کاتالوگ {n} پشتیبانی نمی‌شود (مورد انتظار: {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	شناسه در مانیفست کاتالوگ نیست
-msg_catalogue_manifest_missing_title	عنوان در مانیفست کاتالوگ نیست
-msg_template_id_required	شناسه الگو لازم است
-msg_unsafe_catalogue_path	مسیر ناامن کاتالوگ «{rel}»
-msg_download_state	وضعیت دانلود: {e}
-msg_checksum_mismatch	جمع کنترلی مطابقت ندارد: {rel}
-msg_unsupported_items_index_schema_want	طرح‌واره نمایه کالاها {n} پشتیبانی نمی‌شود (مورد انتظار: {SCHEMA_V1})
-msg_shelf_packs_are_public_only	بسته‌های قفسه فقط عمومی هستند
-msg_stub_template	الگوی پایه: {e}
-msg_catalogue_manifest_missing_template	الگو در مانیفست کاتالوگ نیست
-msg_template_checksum_mismatch	جمع کنترلی الگو مطابقت ندارد
-msg_no_template_json_in	هیچ template.json در {path} نیست
 msg_currency_scale_overflow	سرریز مقیاس ارز
 msg_amount_overflow	سرریز مبلغ
 msg_money_overflow	سرریز پول
@@ -1717,8 +1662,6 @@ msg_invalid_amount	مبلغ نامعتبر
 msg_too_many_decimal_places	رقم‌های اعشار بیش از حد
 msg_invalid_percent	درصد نامعتبر
 msg_percent_must_be_between_0	درصد باید بین ۰ و ۱۰۰ باشد
-msg_this_template_is_for_not	این الگو برای {app} است، نه Khaynjo
-msg_this_template_needs_a_newer	این الگو به Khaynjo جدیدتری نیاز دارد — نخست برنامه را به‌روز کنید
 msg_windows_did_not_allow_it	Windows اجازه نداد (درخواست مدیر رد شد)
 msg_the_firewall_rule_was_not	قانون دیوار آتش افزوده نشد — از کسی که حساب مدیر این رایانه را دارد بپرسید
 msg_no_admin_prompt_on_this	این رایانه درخواست مدیر ندارد (pkexec: {e}) — TCP {DEFAULT_PORT} و UDP {DISCOVERY_PORT} را در دیوار آتش آن باز کنید
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	از عددهایی مانند ۱ تا ۲۰ استفا
 msg_add_at_most_200_tables	در هر بار حداکثر ۲۰۰ میز بیفزایید
 msg_stock_move_missing_id	stock.move شناسه ندارد
 msg_stock_ran_out_while_charging	هنگام دریافت وجه {product_id} موجودی تمام شد
-msg_read	خواندن {path}: {e}
-msg_write	نوشتن {path}: {e}
-msg_only_the_owner_can_export	فقط مالک می‌تواند فروشگاه را به عنوان الگو برون‌بری کند
-msg_is_not_empty	{path} خالی نیست
-msg_scheme_names_an_item_that	طرح {scheme} از کالایی نام می‌برد که دیگر در منو نیست
-msg_no_usable_template_json_in	هیچ template.json قابل استفاده‌ای در {path} نیست: {e}
-msg_tax_rate_must_be_between_2	نرخ مالیات {name}: باید بین ۰٪ و ۱۰۰٪ باشد
-msg_recipe_names_not_in_this	{dish}: دستور پخت از {item} نام می‌برد — در این الگو نیست
-msg_scheme_no_item_named	طرح {scheme}: کالایی به نام {name} نیست
-msg_shop_logo	نشان فروشگاه: {e}
-msg_unknown_staff_role	نقش ناشناخته کارکنان «{role}»
-msg_unknown_kot_slip_in_shop	kot_slip ناشناخته «{other}» در shop_defaults.json
 msg_write_thumb	نوشتن تصویر کوچک: {e}
 msg_type_the_amount_first	نخست مبلغ را بنویسید
 msg_only_one_way_can_be	فقط یک روش می‌تواند خالی بماند (باقی‌مانده را می‌گیرد)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	افزودن تبدیل واحد
 msg_xtill_adjust_stock	تنظیم موجودی
 msg_xtill_allergens	آلرژن‌ها
 msg_xtill_amend_sales	اصلاح فروش‌ها
-msg_xtill_apply_app_template	اعمال الگوی برنامه
-msg_xtill_apply_shop_defaults	اعمال پیش‌فرض‌های فروشگاه
 msg_xtill_apply_start_template	اعمال الگوی شروع
 msg_xtill_area_picker	انتخابگر ناحیه
 msg_xtill_ask_for_the_bill	درخواست صورتحساب
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	آزاد کردن میز
 msg_xtill_frequent_items_settings	تنظیمات کالاهای پرفروش
 msg_xtill_hold_course	نگه داشتن پرس
 msg_xtill_import_a_branch_day	درون‌برد یک روز شعبه
-msg_xtill_import_a_menu_template	درون‌برد یک الگوی منو
 msg_xtill_import_aggregator_orders	درون‌برد سفارش‌های تجمیع‌گر
 msg_xtill_import_from_csv	درون‌برد از CSV
-msg_xtill_import_the_menu_template	درون‌برد الگوی منو
 msg_xtill_import_transfer	درون‌برد انتقال
 msg_xtill_issue_voucher	صدور بن
 msg_xtill_log_expenses	ثبت هزینه‌ها

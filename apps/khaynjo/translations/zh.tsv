@@ -26,7 +26,7 @@ settle_cash	现金结清
 settle_card	刷卡结清
 items	菜单与项目
 nav_items	菜单
-items_help	点按项目以编辑。「新项目」 会清空表单。搜索我们的菜品或输入自有名称和照片，设定价格（可为 0），然后「添加」。已记录的销售保留当时计费的名称。
+items_help	点按项目以编辑。「新项目」 会清空表单。已记录的销售保留当时计费的名称。
 add_item	添加项目
 new_item	新项目
 adding_item	正在添加新项目
@@ -342,26 +342,6 @@ server_remove_pin_ph	删除服务器需 店主 PIN
 only_owner_remove_server	仅 店主 可删除服务器
 owner_pin_remove_server	删除此服务器需要 店主 PIN
 device_setup_help	本设备可以是店铺（服务器）或额外收银（客户端）。打开其一不会清除另一个。已配对的客户端会记住店铺——每次重启无需配对码。尚无服务器时，「恢复备份」 从您选择的文件打开账簿（检查与设置中的恢复相同）。
-app_template_heading	店铺模板
-app_template_blurb	选一个起步菜单。跳过会留下空店。
-app_template_skip	暂时跳过
-app_template_status	服务器已就绪 — 导入模板，或跳过
-app_template_importing	正在应用 {title}…
-app_template_downloading	正在下载模板…
-app_template_download_progress	正在下载… {p}% ({d} / {t})
-app_template_download_paused	再次导入即可续传 — 已完成的文件会保留
-app_template_public_hdr	模板
-app_template_public_hint	打开这一段以载入清单（需要上网一次）。
-app_template_code_not_found	未找到模板
-app_template_need_internet	下载模板需要网络
-app_template_import_selected	导入所选
-app_template_import	导入
-app_template_from_device	从本设备导入
-app_template_from_device_help	选择包含 template.json 的文件夹（如有 shop_defaults.json 也一并放入）。
-settings_app_tmpl_note	重新导入会清除销售、KOT 和往来账，然后应用模板包的店铺设置。仅含菜单的模板：「菜单」 → 「品项模板」。
-app_template_wipe_warn	这会清除账簿中的交易数据（销售、KOT、往来账），并应用模板的店铺设置。菜单和设置可能改变。继续吗？
-app_template_wipe_continue	继续
-app_template_wipe_cancel	取消
 currency	货币
 backup	备份
 use	使用
@@ -465,15 +445,15 @@ copy_report	复制报表
 counted_cash_ph	抽屉里点清的现金
 country_tax	国家与税务
 tax_chrome	收银台税标签
-tax_chrome_help	关闭时，点单台会隐藏 GST/税额估算行和“价格含 GST”占位文字。税率及国家和税务设置仍保留 — 随时可重新打开标签。部分店铺模板默认关闭此项。
+tax_chrome_help	关闭时，点单台会隐藏 GST/税额估算行和“价格含 GST”占位文字。税率及国家和税务设置仍保留 — 随时可重新打开标签。
 tax_chrome_on	显示
 tax_chrome_off	隐藏
 tax_invoice_till	收银台税务发票
-tax_invoice_help	关闭时，账单只开现金单，点单台上的“税务发票/现金单”按钮会隐藏。部分店铺模板默认关闭此项 — 随时打开“显示”即可再次选择税务发票。
+tax_invoice_help	关闭时，账单只开现金单，点单台上的“税务发票/现金单”按钮会隐藏。
 tax_invoice_on	显示
 tax_invoice_off	隐藏
 pay_methods	支付方式
-pay_methods_help	“收款”中显示哪些按钮。现金始终保留。部分店铺模板只以现金开始 — 在此重新打开 UPI / 卡 / 赊账 / 拆分。
+pay_methods_help	“收款”中显示哪些按钮。现金始终保留。
 create_backup	创建备份
 credit_limit_heading	信用额度（所选/指定往来方）
 delete_party	删除所选往来方
@@ -1023,7 +1003,6 @@ floor_in_kitchen	制作中
 floor_eating	用餐中
 new_category_row	新分类 — 保存菜品时创建
 your_category	您的分类
-suggested_category	推荐 — 来自我们的菜品
 category_search_ph	分类 — 搜索已有或输入新分类
 line_sent_state	已送厨房
 cancel_item_short	取消
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	价格（含{tax}）
 cancel_needs_table	从楼面（桌台）打开此单以便厨后取消 — 柜台 KOT 会留在票据上直至收款
 taxable_value	应税金额
 gst_inside_price_note	（含{tax}）
-template_need_download	下载公共菜品照片架（约 1,459 道菜），然后把缺少的名称导入你的菜单。
-template_info	{c} 个分类、{d} 道带图菜品可直接添加。价格为 ₹0，之后再设置。
-template_importing	正在导入菜单…
 template_import_progress	正在导入… {d}/{t}
-template_done	模板中的所有菜品都已在您的菜单中。
-template_imported	已添加 {d} 道菜和 {c} 个分类——请在此页设置价格
-client_template_imported	已从 {title} 添加 {d} 道菜和 {c} 个分类
 resv_heading	预订
 resv_name_ph	客人姓名
 resv_phone_ph	电话（可选）
@@ -1243,9 +1216,6 @@ money_lane_bill	账单：{lane}
 sel_copy	复制
 sel_select_all	全选
 sel_copied	已复制
-items_tmpl_khaynjo	Khaynjo 菜品模板
-items_tmpl_named	{name} 模板
-app_tmpl_named	{name} 应用模板
 stamp_on	印章：已存档
 pay_qr_on	付款二维码：已存档
 pay_qr_off	付款二维码：无
@@ -1254,9 +1224,6 @@ printers_found_none	未找到打印机。
 nav_loading	加载中…
 kot_copy_from	复制自
 kot_copy_from_help	将该类型每一行的大小、粗细和对齐方式复制到此类型。此类型保留自己的横幅、菜品前缀和删除线。保存 KOT 格式即可保留。
-items_tmpl_heading	品项模板
-items_tmpl_help	菜单用的菜品、分类和照片。店铺设置和员工保持不变。
-public_tmpl_help	任何人都能下载的入门菜单。需要联网一次。
 msg_storage_not_ready	存储尚未就绪
 msg_storage_restart	存储尚未就绪 — 请重启应用
 msg_staff_name_needed	请输入员工姓名或用户名，或从列表中选择
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager 拒绝了图片�
 msg_android_printmanager_refused_the_job	Android PrintManager 拒绝了打印任务
 msg_android_has_no_system_printer	Android 没有用于厨房单的系统打印机驱动 — 请在“设置 → 打印机”中使用网络地址（host:9100）
 msg_android_print_service_is_only	Android 打印服务仅在 Android 上可用
-msg_app_template_is_not_offered	该应用模板目前不提供
 msg_area_order_saved	区域顺序已保存
 msg_at_most_custom_bill_lines	最多 {n} 行自定义账单内容
 msg_at_most_custom_kot_lines	最多 {n} 行自定义 KOT 内容
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	正在删除云端备份…
 msg_device_gone	设备已断开
 msg_diagnostics_level	诊断级别：{level}
 msg_diagnostics_not_ready	诊断尚未就绪
-msg_downloaded_shelf_is_empty	已下载的货架为空
 msg_encode_webp	编码 WebP：{e}
 msg_enter_seconds_as_a_number	请以数字输入秒数（3–60）
 msg_factor_must_be_a_number	系数必须为大于 0 的数字
@@ -1515,7 +1480,6 @@ msg_guest_name_required	需要填写客人姓名
 msg_guests_can_t_be_negative	客人数不能为负数
 msg_guests_must_be_a_whole	客人数必须为整数
 msg_icon_selected_tap_save_brand	已选择图标 — 请点「保存品牌」
-msg_importing_the_menu_template_on	正在店铺设备上导入菜单模板…
 msg_items_must_be_a_number	项目数必须为数字（1–100）
 msg_local_wipe_done_cloud_delete	本地已清除；删除云端数据需要已登录的会话
 msg_login_saved_for	已为 {who} 保存登录信息
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	付款 QR 已清除
 msg_photo_selected	已选择照片：{file}
 msg_pick_a_category_first	请先选择分类
 msg_pick_a_party_first_parties	请先选择往来方（「往来方」标签页）
-msg_pick_a_public_template	请选择公共模板
 msg_pick_a_staff_member_to	请选择要复制的员工 — 不能是店主
-msg_pick_a_template	请选择模板
 msg_pick_who_to_edit_first	请先选择要编辑的人 — 然后点「删除所选」
 msg_picker_cancelled	已取消选择
 msg_preset	预设：{label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} 未接收整张单据
 msg_empty_file	文件为空
 msg_unknown_guest_list	未知的宾客名单“{other}”
 msg_party_not_found	未找到往来方
-msg_unknown_menu_template	未知的菜单模板“{template_id}”
 msg_csv_must_be_utf_8	CSV 必须是 UTF-8 文本
 msg_unknown_bank_movement	未知的银行收支记录
 msg_branch_not_found	未找到分店
 msg_only_owner_or_admin_can	只有店主或管理员可以清除历史记录
 msg_that_item_is_no_longer	该菜品已不在「项目」中
-msg_private_code_must_be_digits	私人代码必须是 {PRIVATE_CODE_LEN} 位数字
-msg_private_code_must_be_digits_2	私人代码只能包含数字
-msg_unsupported_catalogue_index_schema_want	不支持的目录索引架构 {n}（需要 {SCHEMA_V1}）
-msg_unsupported_catalogue_manifest_schema_want	不支持的目录清单架构 {n}（需要 {SCHEMA_V1}）
-msg_catalogue_manifest_missing_id	目录清单缺少 id
-msg_catalogue_manifest_missing_title	目录清单缺少标题
-msg_template_id_required	需要模板 id
-msg_unsafe_catalogue_path	不安全的目录路径“{rel}”
-msg_download_state	下载状态：{e}
-msg_checksum_mismatch	校验和不匹配：{rel}
-msg_unsupported_items_index_schema_want	不支持的菜品索引架构 {n}（需要 {SCHEMA_V1}）
-msg_shelf_packs_are_public_only	货架包只能是公开的
-msg_stub_template	占位模板：{e}
-msg_catalogue_manifest_missing_template	目录清单缺少模板
-msg_template_checksum_mismatch	模板校验和不匹配
-msg_no_template_json_in	{path} 中没有 template.json
 msg_currency_scale_overflow	货币精度溢出
 msg_amount_overflow	金额溢出
 msg_money_overflow	金额溢出（货币）
@@ -1717,8 +1662,6 @@ msg_invalid_amount	金额无效
 msg_too_many_decimal_places	小数位数过多
 msg_invalid_percent	百分比无效
 msg_percent_must_be_between_0	百分比必须在 0 到 100 之间
-msg_this_template_is_for_not	此模板适用于 {app}，不适用于 Khaynjo
-msg_this_template_needs_a_newer	此模板需要更新版本的 Khaynjo — 请先更新应用
 msg_windows_did_not_allow_it	Windows 未允许此操作（管理员提示被拒绝）
 msg_the_firewall_rule_was_not	未添加防火墙规则 — 请联系管理这台电脑管理员账户的人
 msg_no_admin_prompt_on_this	这台电脑上没有管理员提示（pkexec：{e}）— 请在其防火墙中开放 TCP {DEFAULT_PORT} 和 UDP {DISCOVERY_PORT}
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	请使用数字，例如 1 到 20
 msg_add_at_most_200_tables	每次最多添加 200 张桌台
 msg_stock_move_missing_id	stock.move 缺少 id
 msg_stock_ran_out_while_charging	收款时 {product_id} 库存用完了
-msg_read	读取 {path}：{e}
-msg_write	写入 {path}：{e}
-msg_only_the_owner_can_export	只有店主可以将店铺导出为模板
-msg_is_not_empty	{path} 不是空的
-msg_scheme_names_an_item_that	方案 {scheme} 引用了一个已不在菜单上的菜品
-msg_no_usable_template_json_in	{path} 中没有可用的 template.json：{e}
-msg_tax_rate_must_be_between_2	税率 {name}：必须在 0% 到 100% 之间
-msg_recipe_names_not_in_this	{dish}：配方引用了 {item} — 不在此模板中
-msg_scheme_no_item_named	方案 {scheme}：没有名为 {name} 的菜品
-msg_shop_logo	店铺标志：{e}
-msg_unknown_staff_role	未知员工角色“{role}”
-msg_unknown_kot_slip_in_shop	shop_defaults.json 中有未知的 kot_slip“{other}”
 msg_write_thumb	写入缩略图：{e}
 msg_type_the_amount_first	请先输入金额
 msg_only_one_way_can_be	只能有一种方式留空（它承担剩余金额）
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	添加单位换算
 msg_xtill_adjust_stock	调整库存
 msg_xtill_allergens	过敏原
 msg_xtill_amend_sales	修改销售
-msg_xtill_apply_app_template	应用应用模板
-msg_xtill_apply_shop_defaults	应用店铺默认设置
 msg_xtill_apply_start_template	应用开店模板
 msg_xtill_area_picker	区域选择器
 msg_xtill_ask_for_the_bill	请求结账
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	空出桌台
 msg_xtill_frequent_items_settings	常用菜品设置
 msg_xtill_hold_course	暂缓上菜
 msg_xtill_import_a_branch_day	导入分店营业日
-msg_xtill_import_a_menu_template	导入菜单模板
 msg_xtill_import_aggregator_orders	导入聚合商订单
 msg_xtill_import_from_csv	从 CSV 导入
-msg_xtill_import_the_menu_template	导入该菜单模板
 msg_xtill_import_transfer	导入调拨
 msg_xtill_issue_voucher	发放代金券
 msg_xtill_log_expenses	记录费用

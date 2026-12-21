@@ -26,7 +26,7 @@ settle_cash	રોકડ ચૂકવો
 settle_card	કાર્ડથી ચૂકવો
 items	મેનૂ અને આઇટમ
 nav_items	મેનૂ
-items_help	આઇટમ ટેપ કરીને સંપાદન. «નવી આઇટમ» ફોર્મ સાફ કરે. અમારી વાનગી શોધો કે પોતાનું નામ/ફોટો લખો, ભાવ મૂકો (0 ઠીક), પછી «આઇટમ ઉમેરો». પહેલાં નોંધાયેલ વેચાણ તે જ નામે રહે જેના પર ચાર્જ થયું.
+items_help	આઇટમ ટેપ કરીને સંપાદન. «નવી આઇટમ» ફોર્મ સાફ કરે. પહેલાં નોંધાયેલ વેચાણ તે જ નામે રહે જેના પર ચાર્જ થયું.
 add_item	આઇટમ ઉમેરો
 new_item	નવી આઇટમ
 adding_item	નવી આઇટમ ઉમેરી રહ્યા છે
@@ -342,26 +342,6 @@ server_remove_pin_ph	સર્વર દૂર કરવા Owner PIN
 only_owner_remove_server	ફક્ત Owner સર્વર દૂર કરી શકે
 owner_pin_remove_server	સર્વર દૂર કરવા Owner PIN જોઈએ
 device_setup_help	આ ડિવાઇસ દુકાન (સર્વર) અથવા વધારાની ટિલ (ક્લાયન્ટ) હોઈ શકે. એક ખોલવાથી બીજી ભૂંસાતી નથી. જોડાયેલ ક્લાયન્ટ દુકાન યાદ રાખે છે — દરેક રીસ્ટાર્ટે જોડાણ કોડ નહીં. હજુ સર્વર ન હોય તો «બૅકઅપ પાછો લાવો» તમે પસંદ કરો તે ફાઇલથી ચોપડા ખોલે છે (તપાસ સેટિંગ્સ રીસ્ટોર જેવી).
-app_template_heading	દુકાન ટેમ્પ્લેટ
-app_template_blurb	શરૂઆતનું મેનૂ પસંદ કરો. છોડવાથી દુકાન ખાલી રહે.
-app_template_skip	હમણાં છોડો
-app_template_status	સર્વર તૈયાર — ટેમ્પ્લેટ આયાત કરો, અથવા છોડો
-app_template_importing	{title} લાગુ કરી રહ્યાં છીએ…
-app_template_downloading	ટેમ્પ્લેટ ડાઉનલોડ થાય છે…
-app_template_download_progress	ડાઉનલોડ થાય છે… {p}% ({d} / {t})
-app_template_download_paused	ફરી શરૂ કરવા ફરીથી આયાત કરો — પૂરી થયેલી ફાઇલો રહે છે
-app_template_public_hdr	ટેમ્પલેટ
-app_template_public_hint	યાદી લોડ કરવા આ વિભાગ ખોલો (એક વાર ઇન્ટરનેટ જોઈએ).
-app_template_code_not_found	ટેમ્પલેટ મળ્યું નહીં
-app_template_need_internet	ટેમ્પ્લેટ ડાઉનલોડ કરવા ઇન્ટરનેટ જોઈએ
-app_template_import_selected	પસંદ કરેલું આયાત કરો
-app_template_import	આયાત કરો
-app_template_from_device	આ ડિવાઇસમાંથી આયાત કરો
-app_template_from_device_help	એવું ફોલ્ડર પસંદ કરો જેમાં template.json હોય (shop_defaults.json હોય તો તે પણ).
-settings_app_tmpl_note	ફરી આયાત કરવાથી વેચાણ, KOT અને ખાતાં સાફ થાય છે, પછી પેકની દુકાન સેટિંગ્સ લાગુ થાય છે. ફક્ત મેનૂવાળા ટેમ્પ્લેટ: «મેનૂ» → «આઇટમ ટેમ્પ્લેટ».
-app_template_wipe_warn	આનાથી ચોપડાનો વેપારી ડેટા (વેચાણ, KOT, ખાતાં) સાફ થશે અને ટેમ્પ્લેટની દુકાન સેટિંગ્સ લાગુ થશે. મેનૂ અને સેટઅપ બદલાઈ શકે. આગળ વધવું?
-app_template_wipe_continue	આગળ વધો
-app_template_wipe_cancel	રદ
 currency	ચલણ
 backup	બૅકઅપ
 use	વાપરો
@@ -465,15 +445,15 @@ copy_report	અહેવાલ કૉપી કરો
 counted_cash_ph	ડ્રોઅરમાં ગણેલી રોકડ
 country_tax	દેશ અને કર
 tax_chrome	ટિલ પર કર લેબલ
-tax_chrome_help	બંધ હોય ત્યારે, ઓર્ડર ડેસ્ક GST/ટેક્સ અંદાજની લાઇનો અને કિંમતમાં-GST પ્લેસહોલ્ડર છુપાવે છે. ટેક્સ દરો અને દેશ અને ટેક્સ સેટિંગ્સ રહે છે — લેબલ ગમે ત્યારે ફરી ચાલુ કરો. કેટલાક દુકાન ટેમ્પ્લેટ આ બંધ રાખીને શરૂ થાય છે.
+tax_chrome_help	બંધ હોય ત્યારે, ઓર્ડર ડેસ્ક GST/ટેક્સ અંદાજની લાઇનો અને કિંમતમાં-GST પ્લેસહોલ્ડર છુપાવે છે. ટેક્સ દરો અને દેશ અને ટેક્સ સેટિંગ્સ રહે છે — લેબલ ગમે ત્યારે ફરી ચાલુ કરો.
 tax_chrome_on	બતાવો
 tax_chrome_off	છુપાવો
 tax_invoice_till	ટિલ પર કર ઇન્વૉઇસ
-tax_invoice_help	બંધ હોય ત્યારે, બિલ ફક્ત કેશ મેમો હોય છે અને ઓર્ડર ડેસ્ક પર ટેક્સ ઇન્વૉઇસ / કેશ મેમો ચિપ છુપાયેલી રહે છે. કેટલાક દુકાન ટેમ્પ્લેટ આ બંધ રાખીને શરૂ થાય છે — ટેક્સ ઇન્વૉઇસ ફરી પસંદ કરવા બતાવો ગમે ત્યારે ચાલુ કરો.
+tax_invoice_help	બંધ હોય ત્યારે, બિલ ફક્ત કેશ મેમો હોય છે અને ઓર્ડર ડેસ્ક પર ટેક્સ ઇન્વૉઇસ / કેશ મેમો ચિપ છુપાયેલી રહે છે.
 tax_invoice_on	બતાવો
 tax_invoice_off	છુપાવો
 pay_methods	ચુકવણીની રીતો
-pay_methods_help	પેમેન્ટ લો પર કઈ ચિપ દેખાય. રોકડ હંમેશાં રહે છે. કેટલાક દુકાન ટેમ્પ્લેટ ફક્ત રોકડથી શરૂ થાય છે — UPI / કાર્ડ / ઉધાર / વિભાજન અહીં ફરી ચાલુ કરો.
+pay_methods_help	પેમેન્ટ લો પર કઈ ચિપ દેખાય. રોકડ હંમેશાં રહે છે.
 create_backup	બૅકઅપ બનાવો
 credit_limit_heading	ઉધાર મર્યાદા (પસંદ કરેલ / નામવાળી પાર્ટી)
 delete_party	પસંદ કરેલ પાર્ટી કાઢો
@@ -1023,7 +1003,6 @@ floor_in_kitchen	રસોડામાં
 floor_eating	જમી રહ્યા છે
 new_category_row	નવી શ્રેણી — આઇટમ સાચવતાં બનશે
 your_category	તમારી શ્રેણી
-suggested_category	સૂચન — અમારી વાનગીઓમાંથી
 category_search_ph	શ્રેણી — તમારી શોધો અથવા નવી લખો
 line_sent_state	રસોડામાં મોકલ્યું
 cancel_item_short	રદ
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	કિંમત ({tax} સહિત)
 cancel_needs_table	રસોડા પછી રદ કરવા આ ઓર્ડર ફ્લોર (ટેબલ) થી ખોલો — કાઉન્ટર KOT ચુકવણી સુધી ટિકિટ પર રહે છે
 taxable_value	કરપાત્ર મૂલ્ય
 gst_inside_price_note	({tax} સહિત)
-template_need_download	વાનગીઓની જાહેર ફોટો શેલ્ફ (~1,459 વાનગીઓ) ડાઉનલોડ કરો, પછી જે નામ નથી તે તમારા મેનૂમાં આયાત કરો.
-template_info	{c} શ્રેણીઓ અને {d} વાનગીઓ ફોટો સાથે તૈયાર. કિંમત ₹0 — પછી તમારી કિંમત રાખો.
-template_importing	મેનૂ આયાત…
 template_import_progress	આયાત… {d}/{t}
-template_done	અમારા ટેમ્પલેટની દરેક વાનગી તમારા મેનુમાં છે.
-template_imported	{d} વાનગીઓ અને {c} શ્રેણીઓ ઉમેરાઈ — આ જ સ્ક્રીન પર કિંમત રાખો
-client_template_imported	{title}માંથી {d} વાનગીઓ અને {c} શ્રેણીઓ ઉમેરાઈ
 resv_heading	આરક્ષણ
 resv_name_ph	મહેમાનનું નામ
 resv_phone_ph	ફોન (વૈકલ્પિક)
@@ -1243,9 +1216,6 @@ money_lane_bill	બિલ: {lane}
 sel_copy	કૉપી કરો
 sel_select_all	બધું પસંદ કરો
 sel_copied	કૉપી થયું
-items_tmpl_khaynjo	Khaynjo આઇટમ ટેમ્પ્લેટ
-items_tmpl_named	{name} ટેમ્પ્લેટ
-app_tmpl_named	{name} એપ ટેમ્પ્લેટ
 stamp_on	સ્ટેમ્પ: ફાઇલ પર
 pay_qr_on	પેમેન્ટ QR: ફાઇલ પર
 pay_qr_off	પેમેન્ટ QR: નથી
@@ -1254,9 +1224,6 @@ printers_found_none	કોઈ પ્રિન્ટર મળ્યું નથ
 nav_loading	લોડ થઈ રહ્યું છે…
 kot_copy_from	આમાંથી કૉપિ કરો
 kot_copy_from_help	તે પ્રકારની દરેક લાઇનનું કદ, જાડાઈ અને ગોઠવણી આમાં કૉપિ કરે છે. આ પ્રકાર પોતાનું બેનર, આઇટમ ઉપસર્ગ અને છેકો રાખે છે. રાખવા માટે KOT ફોર્મેટ સાચવો.
-items_tmpl_heading	આઇટમ ટેમ્પ્લેટ
-items_tmpl_help	તમારા મેનૂ માટે વાનગીઓ, શ્રેણીઓ અને ફોટા. દુકાનના સેટિંગ્સ અને સ્ટાફ જેમ છે તેમ જ રહે છે.
-public_tmpl_help	કોઈ પણ ડાઉનલોડ કરી શકે તેવા શરૂઆતના મેનૂ. એક વાર ઇન્ટરનેટ જોઈએ.
 msg_storage_not_ready	સ્ટોરેજ તૈયાર નથી
 msg_storage_restart	સ્ટોરેજ તૈયાર નથી — ઍપ ફરી શરૂ કરો
 msg_staff_name_needed	કર્મચારીનું નામ કે લૉગિન આઈડી લખો, અથવા યાદીમાંથી પસંદ કરો
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager એ છબીન
 msg_android_printmanager_refused_the_job	Android PrintManager એ કામ નકાર્યું
 msg_android_has_no_system_printer	Android પાસે રસોડાની સ્લિપ માટે સિસ્ટમ પ્રિન્ટર ડ્રાઇવર નથી — સેટિંગ્સ → પ્રિન્ટરમાં નેટવર્ક સરનામું (host:9100) વાપરો
 msg_android_print_service_is_only	Android પ્રિન્ટ સેવા ફક્ત Android પર જ છે
-msg_app_template_is_not_offered	એપ ટેમ્પલેટ હાલ ઉપલબ્ધ નથી
 msg_area_order_saved	વિસ્તારોનો ક્રમ સાચવ્યો
 msg_at_most_custom_bill_lines	વધુમાં વધુ {n} કસ્ટમ બિલ લાઇન
 msg_at_most_custom_kot_lines	વધુમાં વધુ {n} કસ્ટમ KOT લાઇન
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	ક્લાઉડ બૅકઅપ કાઢી રહ
 msg_device_gone	ડિવાઇસ ગાયબ
 msg_diagnostics_level	ડાયગ્નોસ્ટિક્સ સ્તર: {level}
 msg_diagnostics_not_ready	ડાયગ્નોસ્ટિક્સ તૈયાર નથી
-msg_downloaded_shelf_is_empty	ડાઉનલોડ કરેલ શેલ્ફ ખાલી છે
 msg_encode_webp	WebP એન્કોડ: {e}
 msg_enter_seconds_as_a_number	સેકન્ડ સંખ્યામાં લખો (3–60)
 msg_factor_must_be_a_number	ગુણક 0 થી મોટી સંખ્યા હોવો જોઈએ (> 0)
@@ -1515,7 +1480,6 @@ msg_guest_name_required	મહેમાનનું નામ જરૂરી
 msg_guests_can_t_be_negative	મહેમાનો નકારાત્મક ન હોઈ શકે
 msg_guests_must_be_a_whole	મહેમાનો પૂર્ણ સંખ્યામાં હોવા જોઈએ
 msg_icon_selected_tap_save_brand	આઇકન પસંદ થયું — «બ્રાન્ડ સાચવો» દબાવો
-msg_importing_the_menu_template_on	દુકાનના ડિવાઇસ પર મેનુ ટેમ્પલેટ આયાત થઈ રહ્યું છે…
 msg_items_must_be_a_number	આઇટમ સંખ્યા હોવી જોઈએ (1–100)
 msg_local_wipe_done_cloud_delete	સ્થાનિક સફાઈ થઈ; ક્લાઉડમાંથી કાઢવા સાઇન-ઇન કરેલું સત્ર જોઈએ
 msg_login_saved_for	{who} માટે લૉગિન સાચવ્યું
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	ચુકવણી QR સાફ કર્યો
 msg_photo_selected	ફોટો પસંદ થયો: {file}
 msg_pick_a_category_first	પહેલાં શ્રેણી પસંદ કરો
 msg_pick_a_party_first_parties	પહેલાં પાર્ટી પસંદ કરો («પાર્ટી» ટૅબ)
-msg_pick_a_public_template	જાહેર ટેમ્પલેટ પસંદ કરો
 msg_pick_a_staff_member_to	નકલ કરવા સ્ટાફ સભ્ય પસંદ કરો — માલિક નહીં
-msg_pick_a_template	ટેમ્પલેટ પસંદ કરો
 msg_pick_who_to_edit_first	પહેલાં કોને સંપાદિત કરવા તે પસંદ કરો — પછી «પસંદ કરેલ દૂર કરો»
 msg_picker_cancelled	પસંદગી રદ
 msg_preset	પ્રીસેટ: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} એ આખી સ્લિપ સ્વીક�
 msg_empty_file	ખાલી ફાઇલ
 msg_unknown_guest_list	અજાણી મહેમાન યાદી '{other}'
 msg_party_not_found	પાર્ટી મળી નહીં
-msg_unknown_menu_template	અજાણ્યું મેનૂ ટેમ્પ્લેટ '{template_id}'
 msg_csv_must_be_utf_8	CSV UTF-8 ટેક્સ્ટમાં હોવું જોઈએ
 msg_unknown_bank_movement	અજાણી બેંક લેવડદેવડ
 msg_branch_not_found	શાખા મળી નહીં
 msg_only_owner_or_admin_can	ફક્ત માલિક અથવા એડમિન ઇતિહાસ સાફ કરી શકે છે
 msg_that_item_is_no_longer	એ આઇટમ હવે «વસ્તુઓ»માં નથી
-msg_private_code_must_be_digits	ખાનગી કોડ {PRIVATE_CODE_LEN} અંકોનો હોવો જોઈએ
-msg_private_code_must_be_digits_2	ખાનગી કોડમાં ફક્ત અંકો જ હોવા જોઈએ
-msg_unsupported_catalogue_index_schema_want	અસમર્થિત કૅટલૉગ ઇન્ડેક્સ સ્કીમા {n} (જોઈએ {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	અસમર્થિત કૅટલૉગ મેનિફેસ્ટ સ્કીમા {n} (જોઈએ {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	કૅટલૉગ મેનિફેસ્ટમાં id નથી
-msg_catalogue_manifest_missing_title	કૅટલૉગ મેનિફેસ્ટમાં શીર્ષક નથી
-msg_template_id_required	ટેમ્પ્લેટ id જરૂરી છે
-msg_unsafe_catalogue_path	અસુરક્ષિત કૅટલૉગ પાથ '{rel}'
-msg_download_state	ડાઉનલોડની સ્થિતિ: {e}
-msg_checksum_mismatch	ચેકસમ મેળ ખાતો નથી: {rel}
-msg_unsupported_items_index_schema_want	અસમર્થિત આઇટમ ઇન્ડેક્સ સ્કીમા {n} (જોઈએ {SCHEMA_V1})
-msg_shelf_packs_are_public_only	શેલ્ફના પેક ફક્ત જાહેર જ હોય છે
-msg_stub_template	અધૂરું ટેમ્પ્લેટ: {e}
-msg_catalogue_manifest_missing_template	કૅટલૉગ મેનિફેસ્ટમાં ટેમ્પ્લેટ નથી
-msg_template_checksum_mismatch	ટેમ્પ્લેટનો ચેકસમ મેળ ખાતો નથી
-msg_no_template_json_in	{path}માં template.json નથી
 msg_currency_scale_overflow	ચલણ સ્કેલ ઓવરફ્લો
 msg_amount_overflow	રકમ ઓવરફ્લો
 msg_money_overflow	નાણાં ઓવરફ્લો
@@ -1717,8 +1662,6 @@ msg_invalid_amount	અમાન્ય રકમ
 msg_too_many_decimal_places	દશાંશ પછી ઘણા વધુ અંકો
 msg_invalid_percent	અમાન્ય ટકા
 msg_percent_must_be_between_0	ટકા 0 અને 100 વચ્ચે હોવા જોઈએ
-msg_this_template_is_for_not	આ ટેમ્પ્લેટ {app} માટે છે, Khaynjo માટે નહીં
-msg_this_template_needs_a_newer	આ ટેમ્પ્લેટ માટે નવું Khaynjo જોઈએ — પહેલાં ઍપ અપડેટ કરો
 msg_windows_did_not_allow_it	Windows એ મંજૂરી ન આપી (એડમિન પ્રોમ્પ્ટ નકારાયો)
 msg_the_firewall_rule_was_not	ફાયરવૉલ નિયમ ઉમેરાયો નહીં — આ PCનું એડમિન ખાતું સંભાળનારને પૂછો
 msg_no_admin_prompt_on_this	આ કમ્પ્યુટર પર એડમિન પ્રોમ્પ્ટ નથી (pkexec: {e}) — તેના ફાયરવૉલમાં TCP {DEFAULT_PORT} અને UDP {DISCOVERY_PORT} ખોલો
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	1 થી 20 જેવી સંખ્યાઓ વા�
 msg_add_at_most_200_tables	એક વખતે વધુમાં વધુ 200 ટેબલ ઉમેરો
 msg_stock_move_missing_id	stock.move માં id નથી
 msg_stock_ran_out_while_charging	{product_id} ચાર્જ કરતી વખતે સ્ટૉક ખૂટી ગયો
-msg_read	{path} વાંચવું: {e}
-msg_write	{path} લખવું: {e}
-msg_only_the_owner_can_export	ફક્ત માલિક દુકાનને ટેમ્પ્લેટ તરીકે નિકાસ કરી શકે છે
-msg_is_not_empty	{path} ખાલી નથી
-msg_scheme_names_an_item_that	સ્કીમ {scheme}માં એવી આઇટમ છે જે હવે મેનૂમાં નથી
-msg_no_usable_template_json_in	{path}માં ઉપયોગી template.json નથી: {e}
-msg_tax_rate_must_be_between_2	ટેક્સ દર {name}: 0% અને 100% વચ્ચે હોવો જોઈએ
-msg_recipe_names_not_in_this	{dish}: રેસિપીમાં {item} છે — જે આ ટેમ્પ્લેટમાં નથી
-msg_scheme_no_item_named	સ્કીમ {scheme}: {name} નામની કોઈ આઇટમ નથી
-msg_shop_logo	દુકાનનો લોગો: {e}
-msg_unknown_staff_role	અજાણી કર્મચારી ભૂમિકા '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json માં અજાણ્યો kot_slip '{other}'
 msg_write_thumb	થંબનેલ લખવું: {e}
 msg_type_the_amount_first	પહેલાં રકમ લખો
 msg_only_one_way_can_be	ફક્ત એક જ રીત ખાલી છોડી શકાય (બાકીની રકમ તેમાં જાય છે)
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	એકમ રૂપાંતરણ ઉમેરવ
 msg_xtill_adjust_stock	સ્ટોક સમાયોજિત કરવાનું
 msg_xtill_allergens	એલર્જન
 msg_xtill_amend_sales	વેચાણમાં સુધારો કરવાનું
-msg_xtill_apply_app_template	ઍપ ટેમ્પ્લેટ લાગુ કરવાનું
-msg_xtill_apply_shop_defaults	દુકાનના ડિફૉલ્ટ લાગુ કરવાનું
 msg_xtill_apply_start_template	શરૂઆતનું ટેમ્પ્લેટ લાગુ કરવાનું
 msg_xtill_area_picker	વિસ્તાર પસંદગી
 msg_xtill_ask_for_the_bill	બિલ માંગવાનું
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	ટેબલ ખાલી કરવાનું
 msg_xtill_frequent_items_settings	વારંવારની આઇટમ સેટિંગ
 msg_xtill_hold_course	કોર્સ રોકવાનું
 msg_xtill_import_a_branch_day	શાખાનો એક દિવસ આયાત કરવાનું
-msg_xtill_import_a_menu_template	મેનુ ટેમ્પ્લેટ આયાત કરવાનું
 msg_xtill_import_aggregator_orders	એગ્રીગેટર ઑર્ડર આયાત કરવાનું
 msg_xtill_import_from_csv	CSV માંથી આયાત કરવાનું
-msg_xtill_import_the_menu_template	મેનુ ટેમ્પ્લેટ આયાત કરવાનું
 msg_xtill_import_transfer	ટ્રાન્સફર આયાત કરવાનું
 msg_xtill_issue_voucher	વાઉચર આપવાનું
 msg_xtill_log_expenses	ખર્ચા નોંધવાનું

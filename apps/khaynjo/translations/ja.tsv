@@ -26,7 +26,7 @@ settle_cash	現金で精算
 settle_card	カードで精算
 items	メニューと品目
 nav_items	メニュー
-items_help	品目をタップして編集。「新しい品目」 でフォームがクリアされます。料理を検索するか、独自の名前と写真を入力し、価格を設定（0 可）してから「追加」。記録済みの売上は請求時の名前を保ちます。
+items_help	品目をタップして編集。「新しい品目」 でフォームがクリアされます。記録済みの売上は請求時の名前を保ちます。
 add_item	品目を追加
 new_item	新しい品目
 adding_item	新しい品目を追加中
@@ -342,26 +342,6 @@ server_remove_pin_ph	削除する オーナー PIN
 only_owner_remove_server	サーバーを削除できるのは オーナー のみ
 owner_pin_remove_server	このサーバーを削除するには オーナー PIN が必要です
 device_setup_help	この端末は店舗（サーバー）にも追加レジ（クライアント）にもできます。一方を開いても他方は消えません。ペア済みのクライアントは店舗を覚えます。再起動のたびにペアリングコードは不要です。サーバーがまだないとき、「バックアップを復元」 で選んだファイルから帳簿を開きます（設定の復元と同じ確認）。
-app_template_heading	店舗テンプレート
-app_template_blurb	最初のメニューを選んでください。スキップすると空の店のままです。
-app_template_skip	後ほどスキップします
-app_template_status	サーバーの準備完了 — テンプレートを取り込むか、スキップしてください
-app_template_importing	{title} を適用中…
-app_template_downloading	テンプレートをダウンロード中…
-app_template_download_progress	ダウンロード中… {p}% ({d} / {t})
-app_template_download_paused	もう一度インポートすると再開します — 完了したファイルは保持されます
-app_template_public_hdr	テンプレート
-app_template_public_hint	一覧を読み込むにはこの部分を開きます（インターネットは一度必要）。
-app_template_code_not_found	テンプレートが見つかりません
-app_template_need_internet	テンプレートのダウンロードにはインターネットが必要です
-app_template_import_selected	選択したものを取り込む
-app_template_import	取り込む
-app_template_from_device	この端末から取り込む
-app_template_from_device_help	template.json が入ったフォルダーを選んでください（shop_defaults.json があればそれも）。
-settings_app_tmpl_note	再取り込みすると売上・KOT・取引先元帳が消去され、その後パックの店舗設定が適用されます。メニューだけのテンプレート：「メニュー」 → 「商品テンプレート」。
-app_template_wipe_warn	帳簿の取引データ（売上、KOT、取引先元帳）を消去し、テンプレートの店舗設定を適用します。メニューや設定が変わることがあります。続けますか？
-app_template_wipe_continue	続ける
-app_template_wipe_cancel	取消
 currency	通貨
 backup	バックアップ
 use	使う
@@ -465,15 +445,15 @@ copy_report	レポートをコピー
 counted_cash_ph	レジ内の実査現金
 country_tax	国と税
 tax_chrome	レジの税表示ラベル
-tax_chrome_help	オフにすると、注文デスクで GST/税の見積もり行と税込み価格のプレースホルダーを隠します。税率と国・税の設定は残ります — ラベルはいつでも再びオンにできます。一部の店舗テンプレートはこれをオフにして始まります。
+tax_chrome_help	オフにすると、注文デスクで GST/税の見積もり行と税込み価格のプレースホルダーを隠します。税率と国・税の設定は残ります — ラベルはいつでも再びオンにできます。
 tax_chrome_on	表示
 tax_chrome_off	非表示
 tax_invoice_till	レジの課税請求書
-tax_invoice_help	オフにすると、伝票は現金メモのみになり、注文デスクの「税請求書 / 現金メモ」ボタンが隠れます。一部の店舗テンプレートはこれをオフにして始まります — 税請求書を再び選ぶには、いつでも「表示」をオンにしてください。
+tax_invoice_help	オフにすると、伝票は現金メモのみになり、注文デスクの「税請求書 / 現金メモ」ボタンが隠れます。
 tax_invoice_on	表示
 tax_invoice_off	非表示
 pay_methods	決済方法
-pay_methods_help	「支払いを受ける」に表示するボタン。現金は常に残ります。一部の店舗テンプレートは現金のみで始まります — ここで UPI / カード / 掛け / 分割を再びオンにしてください。
+pay_methods_help	「支払いを受ける」に表示するボタン。現金は常に残ります。
 create_backup	バックアップ作成
 credit_limit_heading	与信限度（選択／指定の取引先）
 delete_party	選択した取引先を削除
@@ -1023,7 +1003,6 @@ floor_in_kitchen	調理中
 floor_eating	食事中
 new_category_row	新しいカテゴリ — 品目の保存時に作成
 your_category	あなたのカテゴリ
-suggested_category	おすすめ — 料理一覧から
 category_search_ph	カテゴリ — 検索、または新しく入力
 line_sent_state	厨房へ送信済み
 cancel_item_short	取消
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	価格（{tax}込み）
 cancel_needs_table	キッチン後に取消すにはフロア（テーブル）からこの注文を開いてください — カウンターKOTは会計まで伝票に残ります
 taxable_value	課税対象額
 gst_inside_price_note	（{tax}込み）
-template_need_download	料理の公開写真棚（約 1,459 品）をダウンロードし、まだない名前をメニューに取り込みます。
-template_info	{c} カテゴリーと写真付き {d} 品を追加できます。価格は ₹0 から、後で設定。
-template_importing	メニューを取り込み中…
 template_import_progress	取り込み中… {d}/{t}
-template_done	テンプレートの料理はすべてメニューにあります。
-template_imported	{d} 品と {c} カテゴリーを追加しました — この画面で価格を設定
-client_template_imported	{title} から {d} 品と {c} カテゴリーを追加しました
 resv_heading	予約
 resv_name_ph	お客様の名前
 resv_phone_ph	電話（任意）
@@ -1243,9 +1216,6 @@ money_lane_bill	請求書：{lane}
 sel_copy	コピー
 sel_select_all	すべて選択
 sel_copied	コピーしました
-items_tmpl_khaynjo	Khaynjo 商品テンプレート
-items_tmpl_named	{name} テンプレート
-app_tmpl_named	{name} アプリテンプレート
 stamp_on	スタンプ：保存済み
 pay_qr_on	支払いQR：保存済み
 pay_qr_off	支払いQR：なし
@@ -1254,9 +1224,6 @@ printers_found_none	プリンターが見つかりません。
 nav_loading	読み込み中…
 kot_copy_from	コピー元
 kot_copy_from_help	その種類の各行のサイズ・太さ・配置をこの種類にコピーします。この種類のバナー、品目の接頭辞、取り消し線はそのままです。保持するには KOT 形式を保存してください。
-items_tmpl_heading	商品テンプレート
-items_tmpl_help	メニュー用の料理・カテゴリー・写真。店舗の設定とスタッフはそのままです。
-public_tmpl_help	誰でもダウンロードできるスターターメニュー。インターネットが一度必要です。
 msg_storage_not_ready	ストレージの準備ができていません
 msg_storage_restart	ストレージの準備ができていません — アプリを再起動してください
 msg_staff_name_needed	スタッフ名かユーザー名を入力するか、一覧から選んでください
@@ -1469,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager が画像ジョ�
 msg_android_printmanager_refused_the_job	Android PrintManager がジョブを拒否しました
 msg_android_has_no_system_printer	Android には厨房チケット用のシステムプリンタードライバーがありません — 設定 → プリンター でネットワークアドレス（host:9100）を使ってください
 msg_android_print_service_is_only	Android の印刷サービスは Android でのみ使えます
-msg_app_template_is_not_offered	アプリのテンプレートは現在提供されていません
 msg_area_order_saved	エリアの順番を保存しました
 msg_at_most_custom_bill_lines	独自の伝票行は最大 {n} 行です
 msg_at_most_custom_kot_lines	独自の KOT 行は最大 {n} 行です
@@ -1505,7 +1471,6 @@ msg_deleting_cloud_backup	クラウドのバックアップを削除中…
 msg_device_gone	端末が見つからなくなりました
 msg_diagnostics_level	診断レベル: {level}
 msg_diagnostics_not_ready	診断の準備ができていません
-msg_downloaded_shelf_is_empty	ダウンロード済みの棚は空です
 msg_encode_webp	WebP のエンコード: {e}
 msg_enter_seconds_as_a_number	秒数を数字で入力してください（3–60）
 msg_factor_must_be_a_number	係数は 0 より大きい数字にしてください
@@ -1515,7 +1480,6 @@ msg_guest_name_required	お客様の名前が必要です
 msg_guests_can_t_be_negative	人数はマイナスにできません
 msg_guests_must_be_a_whole	人数は整数にしてください
 msg_icon_selected_tap_save_brand	アイコンを選択しました — 「ブランドを保存」をタップしてください
-msg_importing_the_menu_template_on	店舗の端末にメニューテンプレートを取り込み中…
 msg_items_must_be_a_number	品目数は数字で入力してください（1–100）
 msg_local_wipe_done_cloud_delete	端末内の消去は完了しました。クラウドから削除するにはサインインが必要です
 msg_login_saved_for	{who} のログインを保存しました
@@ -1566,9 +1530,7 @@ msg_payment_qr_cleared	支払い用 QR をクリアしました
 msg_photo_selected	写真を選択しました: {file}
 msg_pick_a_category_first	先にカテゴリーを選んでください
 msg_pick_a_party_first_parties	先に取引先を選んでください（「取引先」タブ）
-msg_pick_a_public_template	公開テンプレートを選んでください
 msg_pick_a_staff_member_to	コピーするスタッフを選んでください — オーナー以外
-msg_pick_a_template	テンプレートを選んでください
 msg_pick_who_to_edit_first	先に編集する人を選んでください — それから「選択を削除」
 msg_picker_cancelled	選択をキャンセルしました
 msg_preset	プリセット: {label}
@@ -1667,28 +1629,11 @@ msg_did_not_take_the_whole	{what} がチケット全体を受け付けません�
 msg_empty_file	空のファイルです
 msg_unknown_guest_list	不明なゲストリスト '{other}'
 msg_party_not_found	取引先が見つかりません
-msg_unknown_menu_template	不明なメニューテンプレート '{template_id}'
 msg_csv_must_be_utf_8	CSV は UTF-8 のテキストにしてください
 msg_unknown_bank_movement	不明な銀行取引です
 msg_branch_not_found	店舗が見つかりません
 msg_only_owner_or_admin_can	履歴を消去できるのはオーナーまたは管理者のみです
 msg_that_item_is_no_longer	その品目はもう「品目」にありません
-msg_private_code_must_be_digits	プライベートコードは {PRIVATE_CODE_LEN} 桁の数字にしてください
-msg_private_code_must_be_digits_2	プライベートコードは数字のみです
-msg_unsupported_catalogue_index_schema_want	未対応のカタログ索引スキーマ {n} です（必要: {SCHEMA_V1}）
-msg_unsupported_catalogue_manifest_schema_want	未対応のカタログマニフェストスキーマ {n} です（必要: {SCHEMA_V1}）
-msg_catalogue_manifest_missing_id	カタログマニフェストに id がありません
-msg_catalogue_manifest_missing_title	カタログマニフェストにタイトルがありません
-msg_template_id_required	テンプレート id を入力してください
-msg_unsafe_catalogue_path	安全でないカタログパス '{rel}'
-msg_download_state	ダウンロード状態: {e}
-msg_checksum_mismatch	チェックサムが一致しません: {rel}
-msg_unsupported_items_index_schema_want	未対応の品目索引スキーマ {n} です（必要: {SCHEMA_V1}）
-msg_shelf_packs_are_public_only	棚のパックは公開専用です
-msg_stub_template	仮テンプレート: {e}
-msg_catalogue_manifest_missing_template	カタログマニフェストにテンプレートがありません
-msg_template_checksum_mismatch	テンプレートのチェックサムが一致しません
-msg_no_template_json_in	{path} に template.json がありません
 msg_currency_scale_overflow	通貨の桁数がオーバーフローしました
 msg_amount_overflow	金額がオーバーフローしました
 msg_money_overflow	金額が大きすぎます（オーバーフロー）
@@ -1717,8 +1662,6 @@ msg_invalid_amount	金額が正しくありません
 msg_too_many_decimal_places	小数点以下の桁数が多すぎます
 msg_invalid_percent	パーセントが正しくありません
 msg_percent_must_be_between_0	パーセントは 0〜100 の範囲で入力してください
-msg_this_template_is_for_not	このテンプレートは {app} 用で、Khaynjo 用ではありません
-msg_this_template_needs_a_newer	このテンプレートには新しい Khaynjo が必要です — 先にアプリを更新してください
 msg_windows_did_not_allow_it	Windows で許可されませんでした（管理者の確認が拒否されました）
 msg_the_firewall_rule_was_not	ファイアウォールのルールは追加されませんでした — この PC の管理者アカウントを管理している人に依頼してください
 msg_no_admin_prompt_on_this	このコンピューターでは管理者の確認を表示できません（pkexec: {e}）— ファイアウォールで TCP {DEFAULT_PORT} と UDP {DISCOVERY_PORT} を開いてください
@@ -1954,18 +1897,6 @@ msg_use_numbers_like_1_to	1 から 20 のような数字を使ってください
 msg_add_at_most_200_tables	一度に追加できるテーブルは 200 までです
 msg_stock_move_missing_id	stock.move に id がありません
 msg_stock_ran_out_while_charging	{product_id} の会計中に在庫切れになりました
-msg_read	読み込み {path}: {e}
-msg_write	書き込み {path}: {e}
-msg_only_the_owner_can_export	店をテンプレートとして書き出せるのはオーナーのみです
-msg_is_not_empty	{path} は空ではありません
-msg_scheme_names_an_item_that	キャンペーン {scheme} に、もうメニューにない品目が含まれています
-msg_no_usable_template_json_in	{path} に使える template.json がありません: {e}
-msg_tax_rate_must_be_between_2	税率 {name}: 0%〜100% の範囲にしてください
-msg_recipe_names_not_in_this	{dish}: レシピに {item} があります — このテンプレートにはありません
-msg_scheme_no_item_named	キャンペーン {scheme}: {name} という品目はありません
-msg_shop_logo	店のロゴ: {e}
-msg_unknown_staff_role	不明なスタッフの役割 '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json に不明な kot_slip '{other}' があります
 msg_write_thumb	サムネイルの書き込み: {e}
 msg_type_the_amount_first	先に金額を入力してください
 msg_only_one_way_can_be	空欄にできる支払い方法は 1 つだけです（残りの金額になります）
@@ -1986,8 +1917,6 @@ msg_xtill_add_unit_conversion	単位換算の追加
 msg_xtill_adjust_stock	在庫の調整
 msg_xtill_allergens	アレルゲン
 msg_xtill_amend_sales	売上の修正
-msg_xtill_apply_app_template	アプリテンプレートの適用
-msg_xtill_apply_shop_defaults	店舗の既定値の適用
 msg_xtill_apply_start_template	スタートテンプレートの適用
 msg_xtill_area_picker	エリア選択
 msg_xtill_ask_for_the_bill	会計の依頼
@@ -2054,10 +1983,8 @@ msg_xtill_free_the_table	テーブルの解放
 msg_xtill_frequent_items_settings	よく使う品目の設定
 msg_xtill_hold_course	コースの保留
 msg_xtill_import_a_branch_day	店舗の1日分のインポート
-msg_xtill_import_a_menu_template	メニューテンプレートのインポート
 msg_xtill_import_aggregator_orders	デリバリー注文のインポート
 msg_xtill_import_from_csv	CSVからのインポート
-msg_xtill_import_the_menu_template	メニューテンプレートのインポート
 msg_xtill_import_transfer	移動データのインポート
 msg_xtill_issue_voucher	バウチャー発行
 msg_xtill_log_expenses	経費の記録
