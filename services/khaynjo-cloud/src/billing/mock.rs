@@ -45,6 +45,7 @@ mod tests {
             phone: None,
             display_name: None,
             email_verified_hint: false,
+            house: false,
         };
         let plan = PlanRow {
             plan_id: "live_cloud".into(),

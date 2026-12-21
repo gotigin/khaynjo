@@ -299,6 +299,10 @@ separate platform cost. Decided 2026-12-20: WhatsApp through Connect is
 **included** with a live cloud year at no extra price
 (`docs/WHATSAPP_CONNECT.md`).
 
+House accounts (the company's own, `support@gotigin.com` by default) have
+live cloud on every shop they own with no end date and buy free
+(`docs/LIVE_BILLING.md`, "House accounts").
+
 ---
 
 ## 7. Tax / gateway

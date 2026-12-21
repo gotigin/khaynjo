@@ -762,14 +762,17 @@ async fn require_bearer(
 
 async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Account, Response> {
     let claims = require_bearer(state, headers).await?;
-    db::ensure_account(
+    let account = db::ensure_account(
         &state.pool,
         state.product_code,
         &state.verifier.issuer(),
         &claims,
     )
     .await
-    .map_err(|e| api::internal("find or create the account", e))
+    .map_err(|e| api::internal("find or create the account", e))?;
+    crate::house::on_sign_in(&state.pool, &state.house, &claims, account)
+        .await
+        .map_err(|e| api::internal("keep the house account's shops live", e))
 }
 
 fn bearer_token(headers: &HeaderMap) -> Option<String> {
