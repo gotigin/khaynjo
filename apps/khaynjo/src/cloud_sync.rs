@@ -285,7 +285,7 @@ pub fn bilateral_catch_up(
 /// shop's whole ledger) goes in a few rounds, not one batch every 20 s.
 const PUSH_BATCHES_PER_ROUND: usize = 20;
 
-fn push_outbox(
+pub(crate) fn push_outbox(
     store: &Store,
     id_token: &str,
     books_id: &str,

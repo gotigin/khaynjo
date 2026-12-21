@@ -637,7 +637,7 @@ pub(crate) async fn writer_device(pool: &sqlx::PgPool, books_id: Uuid, raw: &str
 
 /// Another writer of the shop's diary — a push, or a destroy — held it for
 /// all of `db::SHOP_DIARY_WAIT`. Nothing was changed; try again in a moment.
-fn shop_busy() -> Response {
+pub(crate) fn shop_busy() -> Response {
     let mut answer = api::refuse(StatusCode::SERVICE_UNAVAILABLE, code::SHOP_BUSY, MSG_SHOP_BUSY);
     answer
         .headers_mut()

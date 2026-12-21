@@ -6,6 +6,7 @@ mod agents;
 mod api;
 mod auth;
 mod billing;
+mod clear;
 mod db;
 mod entitlement;
 mod house;
@@ -170,6 +171,7 @@ fn app(state: Arc<AppState>) -> Router {
         .merge(routes::router())
         .merge(sync::router())
         .merge(photos::router())
+        .merge(clear::router())
         .merge(whatsapp::router())
         // Even "no such route" answers in the contract's refusal body.
         .fallback(api::no_such_route)

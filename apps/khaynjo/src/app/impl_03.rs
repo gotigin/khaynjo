@@ -1782,6 +1782,18 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.ui.button(cx, ids!(wipe_ui_on)).set_text(cx, &s("wipe_ui"));
         self.ui.text_input(cx, ids!(wipe_owner_pin)).set_empty_text(cx, s("wipe_owner_pin_ph"));
         self.ui.button(cx, ids!(wipe_data_btn)).set_text(cx, &s("wipe_delete_selected"));
+        self.ui.widget(cx, ids!(h_cloud_copy)).set_text(cx, &plain_display_text(&s("cloud_copy_heading")));
+        {
+            let help = self.ui.widget(cx, ids!(cloud_copy_help)).as_info_help();
+            help.set_title(cx, "");
+            help.set_tip(&plain_display_text(&s("cloud_copy_help")));
+        }
+        self.ui.text_input(cx, ids!(cloud_clear_date)).set_empty_text(cx, s("cloud_clear_date_ph"));
+        self.ui.text_input(cx, ids!(cloud_ctl_pin)).set_empty_text(cx, s("cloud_ctl_pin_ph"));
+        self.ui.text_input(cx, ids!(cloud_ctl_confirm)).set_empty_text(cx, s("cloud_ctl_confirm_ph"));
+        self.ui.button(cx, ids!(cloud_clear_btn)).set_text(cx, &s("cloud_clear_btn"));
+        self.ui.button(cx, ids!(cloud_photos_btn)).set_text(cx, &s("cloud_photos_btn"));
+        self.ui.button(cx, ids!(cloud_shop_btn)).set_text(cx, &s("cloud_shop_btn"));
         self.paint_wipe_data_chrome(cx);
         self.ui.widget(cx, ids!(stock_empty)).set_text(cx, &plain_display_text(&s("stock_empty")));
         self.ui.widget(cx, ids!(h_book_add_dish)).set_text(cx, &plain_display_text(&s("book_add_dish")));

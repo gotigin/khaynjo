@@ -656,6 +656,16 @@ pub fn sync_delete_photo(
     )
 }
 
+/// Delete what a clear names from the cloud copy (`POST …/clear`).
+pub fn sync_clear(id_token: &str, books_id: &str, body: &serde_json::Value) -> Result<serde_json::Value, CloudError> {
+    bearer_post_json(&format!("/v1/sync/books/{books_id}/clear"), id_token, body)
+}
+
+/// Delete every photo of the shop from the cloud.
+pub fn sync_delete_all_photos(id_token: &str, books_id: &str, device_id: &str) -> Result<serde_json::Value, CloudError> {
+    bearer_delete_json(&format!("/v1/sync/books/{books_id}/photos?device_id={device_id}"), id_token)
+}
+
 /// This shop's WhatsApp as Khaynjo Cloud sees it (`GET /v1/shops/{id}/whatsapp`).
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 pub struct WhatsappState {

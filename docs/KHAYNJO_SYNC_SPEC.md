@@ -251,6 +251,48 @@ diary. Code: `apps/khaynjo/src/cloud_photos.rs`, `store_photos.rs`; cloud
 - **Deleting the cloud copy deletes its photos**, and the till sends them all
   again when sync starts again.
 
+## Clearing cloud history (built 2026-12-21)
+
+The owner can make the cloud copy smaller. Settings → Backup → "Cloud copy"
+on the shop's Server, with the Owner PIN and the typed words on the button.
+None of these touch this device's own books. Code:
+`apps/khaynjo/src/cloud_controls.rs`, `store_cloud_clear.rs`; cloud
+`services/khaynjo-cloud/src/clear.rs` (route in its README).
+
+| Control | Typed words | What happens in the cloud |
+|---------|-------------|---------------------------|
+| Clear history before a date | `CLEAR CLOUD` | Sales, ledgers and stock moves before the date are deleted; opening balances take their place |
+| Delete photos | `DELETE PHOTOS` | Every photo file of the shop is deleted |
+| Delete cloud shop | `DELETE CLOUD SHOP` | The whole cloud shop is deleted and this shop signs out of the cloud |
+
+- **By record ids, not by time.** Events carry no business time in the cloud
+  (the envelope `hlc` is empty), so the Server sends the ids it wants gone:
+  sales (finalize, void, refund, undo, amend by sale id), stock moves by id,
+  and rows (`row.put`/`row.del`) by table and key. Dated rows go by their own
+  date; child rows go with their parent (a sale's lines with the sale).
+  Setup rows (menu, staff, customers, settings) are never cleared.
+- **Openings first.** Before anything is deleted the Server sends, as normal
+  events: one `stock.move` per product with the summed change before the date
+  (reason `cloud_opening`, dated the cut-off), and one `opening` row per
+  customer in `credit_ledger` and per party in `payable_ledger` with the
+  balance. A restore from the cleared copy then shows the same stock and dues.
+  The Server skips its own opening moves when they come back.
+- **Each clear starts where the last one ended.** `cloud_cleared_before`
+  keeps the cut-off; a date not after it is refused ("already cleared"). So
+  openings never count the same history twice.
+- **Interrupted is finished next time.** `cloud_clear_pending` is set once the
+  openings are queued; the next press finishes that clear first.
+- **Only the writer, with nothing unsent.** The Server takes the writer turn
+  without stealing it and sends every waiting change first; if another
+  device writes, or changes are still waiting, it asks to try again later.
+- **At most 5,000 ids a call** (the app sends 4,000). The cloud deletes
+  inside the shop's diary lock and lowers the stored size by what it freed.
+- **Deleting the cloud shop** also forgets the local sync state (cursor,
+  inbox, photo and clear marks) and signs out, so nothing uploads again by
+  itself. Signing in and turning sync on uploads the whole shop afresh.
+- Tax law may require keeping records for years (India typically 6–8). The
+  screen says so; this device keeps everything, and a backup is advised first.
+
 ## Invariants (must stay green)
 
 See plan `khaynjo_cloud_sync` invariants 1–17 (empty-wipe, idempotency,

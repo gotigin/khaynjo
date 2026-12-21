@@ -1524,3 +1524,11 @@ fn info_help_tooltip_options(widget_rect: Rect) -> CalloutTooltipOptions {
         triangle_height: 8.0,
     }
 }
+
+/// The owner's actions on the cloud copy (`cloud_controls`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum CloudControl {
+    ClearHistory,
+    DeletePhotos,
+    DeleteShop,
+}

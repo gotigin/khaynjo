@@ -139,6 +139,74 @@ fn columns(conn: &Connection, table: &str) -> Result<Vec<(String, bool)>, String
     rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())
 }
 
+/// Parent tables whose rows a child row belongs to, by its column.
+const PARENTS: &[(&str, &str)] = &[
+    ("sale_id", "sales"),
+    ("expense_id", "expenses"),
+    ("purchase_id", "purchases"),
+    ("purchase_order_id", "purchase_orders"),
+    ("stock_count_id", "stock_counts"),
+];
+
+/// History rows dated in `[from, to)`, for clearing them from the cloud
+/// copy: `(table, column, values)` — the rows of `table` whose `column` is
+/// one of `values`. A row with its own date goes by it (`created_at`, or a
+/// shift's `ended_at`); a row without one goes with its parent (a sale's
+/// payments, a purchase's lines). Setup tables, branches, vouchers and
+/// settings are never history.
+pub(super) fn history_rows_in(
+    conn: &Connection,
+    from: &str,
+    to: &str,
+) -> Result<Vec<(String, String, Vec<String>)>, String> {
+    let ids = |sql: &str| -> Result<Vec<String>, String> {
+        let mut stmt = conn.prepare(sql).map_err(|e| e.to_string())?;
+        let rows = stmt
+            .query_map(rusqlite::params![from, to], |r| r.get::<_, String>(0))
+            .map_err(|e| e.to_string())?;
+        rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())
+    };
+    let mut parents: BTreeMap<&str, Vec<String>> = BTreeMap::new();
+    parents.insert("sales", ids("SELECT id FROM sales WHERE created_at >= ?1 AND created_at < ?2")?);
+    let mut out = Vec::new();
+    // Dated rows first: they are the parents of the rest.
+    for pass in [true, false] {
+        for s in SPECS.iter().filter(|s| !s.deletes && !matches!(s.table, "branches" | "gift_vouchers" | "meta")) {
+            let cols = columns(conn, s.table)?;
+            if cols.is_empty() {
+                continue;
+            }
+            let has = |c: &str| cols.iter().any(|(n, _)| n == c);
+            let Some(key) = cols.iter().find(|c| c.1).map(|c| c.0.clone()) else { continue };
+            let dated = ["created_at", "ended_at"].into_iter().find(|c| has(c));
+            match (pass, dated) {
+                (true, Some(at)) => {
+                    let found = ids(&format!(
+                        "SELECT CAST({k} AS TEXT) FROM {t} WHERE {at} >= ?1 AND {at} < ?2",
+                        k = q(&key),
+                        t = q(s.table),
+                        at = q(at)
+                    ))?;
+                    parents.insert(s.table, found.clone());
+                    if !found.is_empty() {
+                        out.push((s.table.to_string(), key, found));
+                    }
+                }
+                (false, None) => {
+                    if let Some((col, parent)) = PARENTS.iter().find(|(c, _)| has(c)) {
+                        let of = parents.get(parent).cloned().unwrap_or_default();
+                        if !of.is_empty() {
+                            out.push((s.table.to_string(), col.to_string(), of));
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    Ok(out)
+}
+
 fn q(name: &str) -> String {
     format!("\"{}\"", name.replace('"', "\"\""))
 }

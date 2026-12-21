@@ -152,6 +152,9 @@ mod rows;
 pub use rows::{ROW_DEL, ROW_PUT};
 #[path = "store_photos.rs"]
 mod photos;
+#[path = "store_cloud_clear.rs"]
+mod cloud_clear;
+pub use cloud_clear::{CloudClearPlan, CLOUD_OPENING};
 pub use photos::{cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, LocalPhoto, SentPhotos, MAX_CLOUD_PHOTO_BYTES};
 #[path = "store_ops.rs"]
 mod ops;
@@ -8111,7 +8114,9 @@ impl Store {
                         true
                     }
                     "stock.move" => {
-                        self.import_stock_move_if_absent(&payload)?;
+                        if !Self::is_own_cloud_opening(&payload, device_id == this_device) {
+                            self.import_stock_move_if_absent(&payload)?;
+                        }
                         true
                     }
                     sync_money::SALE_VOID
@@ -8447,6 +8452,7 @@ impl Store {
             // photos go up again.
             self.queue_all_rows_again()?;
             self.forget_all_photos_sent()?;
+            self.forget_cloud_clears()?;
             Ok(true)
         })
     }

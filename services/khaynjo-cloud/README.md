@@ -197,6 +197,21 @@ row per photo.
 - `GET …/photos/{kind}/{name}`: the file, with `Content-Type` and
   `x-photo-sha256`. Pull gate.
 - `DELETE …/photos/{kind}/{name}?device_id=…`: push gate.
+- `DELETE …/photos?device_id=…`: every photo of the shop (the owner's
+  "Delete photos"). Push gate.
+
+### Clearing part of the history
+
+`POST /v1/sync/books/{books_id}/clear` (push gate, a device that may push,
+the shop's diary turn as a push) deletes the events the Server names:
+`{"device_id", "sale_ids": […], "move_ids": […], "rows": [{"t", "key", "ids"}]}`
+— each sale's `sale.finalize` and its `sale.void` / `sale.refund` /
+`sale.undo` / `sale.amend`; `stock.move` events by id; `row.put` / `row.del`
+events of table `t` whose row's column `key` is one of `ids`. 5,000 ids a
+call at most (`batch_too_large`). Answers `deleted` and `freed_bytes`, which
+come off the shop's storage. The Server pushes the opening balances at the
+cut-off before it asks (`docs/KHAYNJO_SYNC_SPEC.md`, "Clearing cloud
+history").
 
 Metering as for events: a stored photo counts against the quota; a photo
 sent counts as normal sync when it changed in the last 30 days, as a copy
@@ -339,7 +354,7 @@ the client gets `internal` or `gateway`.
 | `device_revoked` | 403 | the device was revoked for this shop: registering it, its lease (even with `steal`) and its push |
 | `device_not_registered` | 400 | lease or push for a device not registered for this shop (`…/devices` comes first) |
 | `lease_held` | 409 | push while another device holds the writer lease, and it counts (not run out, its device not revoked) |
-| `batch_too_large` | 400 | more than 200 events in one push |
+| `batch_too_large` | 400 | more than 200 events in one push, or more than 5,000 ids in one clear |
 | `shop_busy` | 503 (with `Retry-After`) | push or destroy: another change to the shop's cloud copy held it for 5 s; nothing was changed — try again |
 | `photo_invalid` | 400 | photo upload: not WebP or AVIF, over 500 KB, badly named, or the shop has 5,000 photos already |
 | `photos_off` | 503 | photo storage is not set up on this API (`PHOTO_BUCKET` / `PHOTO_DIR` unset) |

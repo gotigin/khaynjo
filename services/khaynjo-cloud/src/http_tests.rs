@@ -2722,3 +2722,84 @@ async fn pg_photos_are_kept_counted_and_deleted() {
     assert_eq!(list["photos"], json!([]));
     assert_eq!(usage_row(api, shop).await.0, 0);
 }
+
+/// Clearing history (owner plan step 9): the events the Server names go,
+/// with the sale's later corrections and its rows; the rest stays; the
+/// bytes come off storage. Deleting every photo empties the photo store.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_clearing_history_deletes_only_what_is_named() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let ev = |ty: &str, payload: Value| json!({
+        "event_id": Uuid::new_v4(), "branch_id": "", "event_type": ty, "schema_ver": 1, "hlc": "", "payload": payload
+    });
+    let events = vec![
+        ev("sale.finalize", json!({ "id": "s-old" })),
+        ev("sale.void", json!({ "sale_id": "s-old" })),
+        ev("sale.amend", json!({ "sale": { "id": "s-old" } })),
+        ev("stock.move", json!({ "id": "m-old", "delta_qty": -2 })),
+        ev("row.put", json!({ "t": "credit_ledger", "row": { "id": "c-old", "amount_paise": 500 } })),
+        ev("row.put", json!({ "t": "sale_payments", "row": { "id": "p-1", "sale_id": "s-old" } })),
+        // Kept: a newer sale, a newer move, a newer row, the menu.
+        ev("sale.finalize", json!({ "id": "s-new" })),
+        ev("stock.move", json!({ "id": "m-new", "delta_qty": 1 })),
+        ev("row.put", json!({ "t": "credit_ledger", "row": { "id": "c-new", "amount_paise": 100 } })),
+        ev("product.upsert", json!({ "id": "tea" })),
+    ];
+    let pushed = api.ok("POST", &format!("{b}/push"), owner, Some(json!({ "device_id": dev, "events": events }))).await;
+    assert_eq!(pushed["accepted"], json!(10), "{pushed}");
+    let before = usage_row(api, shop).await.0;
+
+    // Only a device that may push clears.
+    let stranger = json!({ "device_id": Uuid::new_v4(), "sale_ids": ["s-old"] });
+    assert_eq!(api.send("POST", &format!("{b}/clear"), Some(owner), Some(stranger)).await.0, 400);
+    let bad = json!({ "device_id": dev, "rows": [{ "t": "credit_ledger; drop", "key": "id", "ids": ["x"] }] });
+    assert_eq!(api.send("POST", &format!("{b}/clear"), Some(owner), Some(bad)).await.0, 400);
+
+    let cleared = api
+        .ok(
+            "POST",
+            &format!("{b}/clear"),
+            owner,
+            Some(json!({
+                "device_id": dev,
+                "sale_ids": ["s-old"],
+                "move_ids": ["m-old"],
+                "rows": [
+                    { "t": "credit_ledger", "key": "id", "ids": ["c-old"] },
+                    { "t": "sale_payments", "key": "sale_id", "ids": ["s-old"] }
+                ]
+            })),
+        )
+        .await;
+    assert_eq!(cleared["deleted"], json!(6), "{cleared}");
+    let freed = cleared["freed_bytes"].as_i64().unwrap();
+    assert!(freed > 6 * crate::usage::EVENT_OVERHEAD_BYTES, "{cleared}");
+    assert_eq!(usage_row(api, shop).await.0, before - freed);
+
+    let pulled = api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    let mut left: Vec<String> = pulled["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| {
+            let p = &e["payload"];
+            p["id"].as_str().or(p["row"]["id"].as_str()).unwrap_or("").to_string()
+        })
+        .collect();
+    left.sort();
+    assert_eq!(left, ["c-new", "m-new", "s-new", "tea"]);
+
+    // Every photo goes at once.
+    for name in ["a.webp", "b.webp"] {
+        send_bytes(api, "PUT", &format!("{b}/photos/item/{name}?device_id={dev}"), owner, webp(1_000)).await;
+    }
+    let (status, body, _) = send_bytes(api, "DELETE", &format!("{b}/photos?device_id={dev}"), owner, vec![]).await;
+    assert_eq!(status, 200);
+    assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["deleted"], json!(2));
+    assert_eq!(api.ok("GET", &format!("{b}/photos"), owner, None).await["photos"], json!([]));
+}

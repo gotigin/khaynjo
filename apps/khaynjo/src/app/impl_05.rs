@@ -525,6 +525,9 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
             ids!(wait_name_input),
             ids!(wait_party_input),
             ids!(wipe_owner_pin),
+            ids!(cloud_clear_date),
+            ids!(cloud_ctl_pin),
+            ids!(cloud_ctl_confirm),
             ids!(writeoff_amount_input),
             ids!(writeoff_reason_input),
         ];

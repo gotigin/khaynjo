@@ -4115,6 +4115,69 @@ impl App {
         });
     }
 
+    /// The owner's actions on the cloud copy (Settings → Backup → Cloud
+    /// copy): Owner PIN and the action's word typed, then the work off the
+    /// screen's thread. The books here are never changed.
+    fn run_cloud_control(&mut self, cx: &mut Cx, action: CloudControl) {
+        use cloud_controls as cc;
+        let pin = self.ui.text_input(cx, ids!(cloud_ctl_pin)).text();
+        let typed = self.ui.text_input(cx, ids!(cloud_ctl_confirm)).text();
+        let day = self.ui.text_input(cx, ids!(cloud_clear_date)).text();
+        let word = match action {
+            CloudControl::ClearHistory => cc::CONFIRM_CLEAR,
+            CloudControl::DeletePhotos => cc::CONFIRM_PHOTOS,
+            CloudControl::DeleteShop => cc::CONFIRM_SHOP,
+        };
+        let checked = (|| -> Result<(std::path::PathBuf, Option<String>), String> {
+            let st = app_state().lock().unwrap();
+            if !st.session.as_ref().is_some_and(|a| a.is_owner()) {
+                return Err(st.t("wipe_owner_only"));
+            }
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+            cc::check_owner(store, &pin, &typed, word)?;
+            let cutoff = match action {
+                CloudControl::ClearHistory => Some(cc::cutoff_of(&day)?),
+                _ => None,
+            };
+            Ok((store.db_path().to_path_buf(), cutoff))
+        })();
+        let (path, cutoff) = match checked {
+            Ok(v) => v,
+            Err(e) => {
+                self.set_status(cx, e);
+                return;
+            }
+        };
+        self.ui.text_input(cx, ids!(cloud_ctl_pin)).set_text(cx, "");
+        self.ui.text_input(cx, ids!(cloud_ctl_confirm)).set_text(cx, "");
+        self.show_work_status(cx, "Working on the cloud copy…");
+        let day = day.trim().to_string();
+        std::thread::spawn(move || {
+            let msg = (|| -> Result<String, String> {
+                let session = cloud_auth::load_session(&path)
+                    .ok_or_else(|| "Sign in to your Khaynjo account in Settings first".to_string())?;
+                let session = cloud_auth::ensure_fresh_id_token(&session)?;
+                let store = Store::open_path(&path)?;
+                match action {
+                    CloudControl::ClearHistory => {
+                        let cutoff = cutoff.unwrap_or_default();
+                        let done = cc::clear_history_before(&store, &session.id_token, &cutoff)?;
+                        Ok(cc::clear_done_message(&day, &done))
+                    }
+                    CloudControl::DeletePhotos => {
+                        let n = cc::delete_photos(&store, &session.id_token)?;
+                        Ok(cc::photos_done_message(n))
+                    }
+                    CloudControl::DeleteShop => {
+                        cc::delete_cloud_shop(&store, &session.id_token)?;
+                        Ok(cc::MSG_SHOP_DONE.to_string())
+                    }
+                }
+            })();
+            post_cloud_sync_note(msg);
+        });
+    }
+
     fn start_cloud_restore_from_backup(&mut self, cx: &mut Cx) {
         let path = {
             let st = app_state().lock().unwrap();

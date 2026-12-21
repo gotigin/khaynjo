@@ -209,7 +209,7 @@ fn not_found() -> Response {
 
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
-        .route("/v1/sync/books/{books_id}/photos", get(list_photos))
+        .route("/v1/sync/books/{books_id}/photos", get(list_photos).delete(delete_every_photo))
         .route(
             "/v1/sync/books/{books_id}/photos/{kind}/{name}",
             get(get_photo).put(put_photo).delete(delete_photo),
@@ -447,6 +447,24 @@ async fn delete_photo(
         }
     }
     Ok(Json(serde_json::json!({ "ok": true, "deleted": deleted > 0 })))
+}
+
+/// The owner's "Delete photos": every photo of the shop goes from the
+/// cloud. The till keeps its files and does not send them again until one
+/// changes.
+async fn delete_every_photo(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    ApiPath(books_id_s): ApiPath<String>,
+    ApiQuery(q): ApiQuery<WriterQuery>,
+) -> Result<impl IntoResponse, Response> {
+    let books_id = sync::owned_shop(&state, &headers, &books_id_s).await?;
+    sync::gate(&state.pool, books_id, SyncOp::Push).await?;
+    sync::writer_device(&state.pool, books_id, &q.device_id).await?;
+    let n = delete_all(&state, books_id)
+        .await
+        .map_err(|e| api::internal("delete the shop's photos", e))?;
+    Ok(Json(serde_json::json!({ "ok": true, "deleted": n })))
 }
 
 /// Delete photo rows (one, or all of the shop's) and take their bytes off

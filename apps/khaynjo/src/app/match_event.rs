@@ -9966,6 +9966,15 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(cloud_restore_btn)).clicked(actions) {
             self.start_cloud_restore_from_backup(cx);
         }
+        for (btn, action) in [
+            (ids!(cloud_clear_btn), CloudControl::ClearHistory),
+            (ids!(cloud_photos_btn), CloudControl::DeletePhotos),
+            (ids!(cloud_shop_btn), CloudControl::DeleteShop),
+        ] {
+            if self.ui.button(cx, btn).clicked(actions) {
+                self.run_cloud_control(cx, action);
+            }
+        }
         if self.ui.button(cx, ids!(cloud_fresh_btn)).clicked(actions) {
             let result = (|| -> Result<String, String> {
                 let st = app_state().lock().unwrap();

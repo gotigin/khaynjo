@@ -12641,6 +12641,33 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     is_password: true
                                 }
                                 wipe_data_btn := DangerBtn{text: "Delete selected"}
+                                // The owner's actions on the cloud copy only (cloud_controls).
+                                View{
+                                    width: Fill height: Fit
+                                    flow: Right spacing: 0
+                                    align: Align{y: 0.5}
+                                    h_cloud_copy := WrapLabel{
+                                        width: Fit
+                                        body: "Cloud copy"
+                                        font_color: #x260B08
+                                        font_size: 17.
+                                    }
+                                    cloud_copy_help := InfoHelp{
+                                        tip: "Owner only, on the shop's Server. These change only the cloud copy; this device keeps everything."
+                                    }
+                                }
+                                cloud_clear_date := FieldInput{empty_text: "Clear cloud history before (YYYY-MM-DD)"}
+                                cloud_ctl_pin := FieldInput{
+                                    empty_text: "Owner PIN"
+                                    is_password: true
+                                }
+                                cloud_ctl_confirm := FieldInput{
+                                    empty_text: "Type the words on the button"
+                                    is_password: false
+                                }
+                                cloud_clear_btn := DangerBtn{text: "Clear history · CLEAR CLOUD"}
+                                cloud_photos_btn := DangerBtn{text: "Delete photos · DELETE PHOTOS"}
+                                cloud_shop_btn := DangerBtn{text: "Delete cloud shop · DELETE CLOUD SHOP"}
                                 }
                                 settings_panel_diag := View{
                                     width: Fill height: Fit
