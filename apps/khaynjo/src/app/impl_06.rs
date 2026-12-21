@@ -1252,7 +1252,8 @@ impl App {
         let show_pick = !busy && picking && !awaiting_tmpl;
         // Hide Server/Client while creating/opening, while the server list is
         // open, or while App Template is offered.
-        let idle = !busy && !show_pick && !awaiting_tmpl;
+        let restoring = cloud_restore_open();
+        let idle = !busy && !show_pick && !awaiting_tmpl && !restoring;
         self.ui
             .view(cx, ids!(device_role_actions))
             .set_visible(cx, idle);
@@ -1264,6 +1265,7 @@ impl App {
             .button(cx, ids!(device_role_new_server))
             .set_visible(cx, idle && has_servers);
         self.paint_server_pick_layer(cx, show_pick);
+        self.paint_cloud_restore(cx);
         self.ui
             .view(cx, ids!(app_template_section))
             .set_visible(cx, awaiting_tmpl && !busy);

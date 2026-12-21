@@ -125,6 +125,7 @@ include!("app/impl_05.rs");
 include!("app/impl_06.rs");
 include!("app/impl_07.rs");
 include!("app/impl_08.rs");
+include!("app/cloud_restore_ui.rs");
 include!("helpers_image.rs");
 include!("app/chevrons.rs");
 include!("app/counter_drafts.rs");

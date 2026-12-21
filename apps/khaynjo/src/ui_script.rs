@@ -4197,6 +4197,29 @@ script_mod! {
         }
     }
 
+    // First run → Restore from Khaynjo Cloud: one full-width row per shop of
+    // the account (same tap rule as FoundServerRow).
+    mod.widgets.CloudShopListBase = #(CloudShopList::register_widget(vm))
+    mod.widgets.CloudShopList = set_type_default() do mod.widgets.CloudShopListBase{
+        width: Fill height: Fit
+        margin: Inset{top: 4. bottom: 4.}
+        list := PortalList{
+            width: Fill height: Fill
+            spacing: 10
+            drag_scrolling: false
+            bounce_at_start: false
+            bounce_at_end: false
+            capture_overload: false
+            scroll_bar: ScrollBar{bar_size: 0.}
+            Item := View{
+                width: Fill height: Fit
+                padding: Inset{bottom: 8.}
+                texture_caching: false
+                pick := FoundServerRow{text: "shop"}
+            }
+        }
+    }
+
     // Settings → Printers: name + per-printer how-the-job-is-sent (Down SegBtns).
     // Settings → Printers: the saved printers, one list in two parts around
     // the open printer's paper (PrinterPaperRows) — any number of printers.
@@ -6264,6 +6287,9 @@ script_mod! {
                                                 device_role_client_on := StackPrimaryBtn{text: "Client" visible: false}
                                                 // First-run only (no Server yet): reuse Settings restore checks.
                                                 device_role_restore := StackSecondaryBtn{text: "Restore backup"}
+                                                // Reinstall / new device: sign in, pick the
+                                                // account's shop, bring it back (cloud_restore.rs).
+                                                device_role_cloud_restore := StackSecondaryBtn{text: "Restore from Khaynjo Cloud"}
                                             }
                                             // Once a Server exists: another shop on this install
                                             // (its own books). Quiet — opening the shop stays the
@@ -6310,6 +6336,61 @@ script_mod! {
                                                 server_name_input := FieldInput{empty_text: "New server name (optional)"}
                                                 server_create_new := NavBtn{text: "Create new server"}
                                                 server_pick_cancel := BackBtn{text: "Back"}
+                                            }
+                                            // Restore from Khaynjo Cloud: sign in before any
+                                            // shop exists, list the account's shops, pick one.
+                                            cloud_restore_section := View{
+                                                width: Fill height: Fit
+                                                flow: Down spacing: 10
+                                                visible: false
+                                                View{
+                                                    width: Fill height: Fit
+                                                    flow: Right spacing: 0
+                                                    align: Align{y: 0.5}
+                                                    cloud_restore_title := WrapLabel{
+                                                        width: Fit
+                                                        body: "Restore a shop from Khaynjo Cloud"
+                                                        font_color: #x260B08
+                                                        font_size: 14.
+                                                    }
+                                                    cloud_restore_help := InfoHelp{
+                                                        tip: "Sign in with the account the shop was linked to, then pick the shop."
+                                                    }
+                                                }
+                                                cloud_restore_sign_in_box := View{
+                                                    width: Fill height: Fit
+                                                    flow: Down spacing: 8
+                                                    cloud_restore_email := FieldInput{empty_text: "Email"}
+                                                    cloud_restore_password := FieldInput{
+                                                        empty_text: "Password"
+                                                        is_password: true
+                                                    }
+                                                    cloud_restore_sign_in := StackPrimaryBtn{text: "Sign in"}
+                                                    cloud_restore_forgot := QuietFitBtn{text: "Forgot password?"}
+                                                    cloud_restore_google := QuietFitBtn{text: "Continue with Google" visible: false}
+                                                    cloud_restore_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
+                                                    cloud_restore_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
+                                                }
+                                                cloud_restore_progress := WrapLabel{
+                                                    body: "Signing in…"
+                                                    font_color: #x6B4A3F
+                                                    font_size: 13.
+                                                    visible: false
+                                                }
+                                                cloud_restore_who := WrapLabel{
+                                                    body: " "
+                                                    font_color: #x260B08
+                                                    font_size: 13.
+                                                    visible: false
+                                                }
+                                                cloud_restore_pick := WrapLabel{
+                                                    body: "Pick the shop to bring back to this device:"
+                                                    font_color: #x6B4A3F
+                                                    font_size: 13.
+                                                    visible: false
+                                                }
+                                                cloud_restore_list := mod.widgets.CloudShopList{visible: false}
+                                                cloud_restore_back := BackBtn{text: "Back"}
                                             }
                                             // One-shot after Server open — before Owner PIN.
                                             // One Templates list; Skip → Owner PIN.

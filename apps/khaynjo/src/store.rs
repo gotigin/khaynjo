@@ -8078,6 +8078,72 @@ impl Store {
         })
     }
 
+    /// Take a shop id that Khaynjo Cloud already keeps, on a brand-new books
+    /// file: a shop brought back after a reinstall or onto a new device
+    /// (`crate::cloud_restore`). The next sync round then finds an empty
+    /// till and a cloud with history, and restores (`cloud_sync::orient`).
+    /// Refused once the books hold anything: two histories under one id
+    /// would be merged, and the empty side must never be the one that wins.
+    pub fn adopt_cloud_books_id(&self, books_id: &str) -> Result<(), String> {
+        let id = books_id.trim();
+        uuid::Uuid::parse_str(id).map_err(|e| e.to_string())?;
+        if self.local_books_fingerprint()?.has_data {
+            return Err(crate::cloud_restore::MSG_HAS_BOOKS.into());
+        }
+        self.meta_set("books_id", id)?;
+        self.meta_set("cloud_pull_cursor", "0")?;
+        Ok(())
+    }
+
+    /// Take the branch id a shop's history was written under, on a brand-new
+    /// books file that is about to receive that history from the cloud
+    /// (`crate::cloud_restore`). Sales, menu and the reports read the active
+    /// branch; under the new branch a fresh install makes, every restored
+    /// sale was there but never shown. The branch row made at open, the
+    /// active branch, and every row already tagged with it take the old id.
+    /// Refused once the books hold anything, as [`Self::adopt_cloud_books_id`].
+    pub fn adopt_cloud_branch_id(&self, branch_id: &str) -> Result<(), String> {
+        let new = branch_id.trim();
+        let old = self.active_branch_id()?;
+        if new.is_empty() || new == old {
+            return Ok(());
+        }
+        if self.local_books_fingerprint()?.has_data {
+            return Err(crate::cloud_restore::MSG_HAS_BOOKS.into());
+        }
+        let tables: Vec<String> = {
+            let mut stmt = self
+                .conn
+                .prepare(
+                    "SELECT m.name FROM sqlite_master m, pragma_table_info(m.name) c
+                     WHERE m.type = 'table' AND c.name = 'branch_id'",
+                )
+                .map_err(|e| e.to_string())?;
+            let rows = stmt.query_map([], |r| r.get::<_, String>(0)).map_err(|e| e.to_string())?;
+            rows.collect::<Result<_, _>>().map_err(|e| e.to_string())?
+        };
+        self.in_transaction(|| {
+            let known: i64 = self
+                .conn
+                .query_row("SELECT COUNT(*) FROM branches WHERE id = ?1", params![new], |r| r.get(0))
+                .map_err(|e| e.to_string())?;
+            if known == 0 {
+                self.conn
+                    .execute("UPDATE branches SET id = ?1 WHERE id = ?2", params![new, old])
+                    .map_err(|e| e.to_string())?;
+            }
+            for table in &tables {
+                self.conn
+                    .execute(
+                        &format!("UPDATE \"{table}\" SET branch_id = ?1 WHERE branch_id = ?2"),
+                        params![new, old],
+                    )
+                    .map_err(|e| e.to_string())?;
+            }
+            self.meta_set("active_branch_id", new)
+        })
+    }
+
     /// Assign a **new** books_id (clone-as-new-shop). Old cloud lineage stays.
     pub fn clone_as_new_shop_books_id(&self) -> Result<String, String> {
         let id = new_id();
