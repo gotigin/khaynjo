@@ -66,6 +66,10 @@ pub struct CheckoutResponse {
     /// Paddle transaction id (`txn_…`) for Paddle.js overlay — not a page redirect.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transaction_id: Option<String>,
+    /// A house account's checkout, done at once: the shop's year now ends
+    /// here (RFC 3339).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ends_at: Option<String>,
 }
 
 pub const MSG_BILLING_DISABLED: &str = "billing is switched off on this API";
@@ -288,6 +292,7 @@ pub async fn start_checkout(
         speed_mbps,
         support_credit_paise: support_credit,
         transaction_id,
+        ends_at: None,
     })
 }
 
@@ -341,6 +346,13 @@ async fn house_checkout(
     )
     .await?;
     tracing::info!(account = %account.account_id, ?books_id, plan_id, outcome = outcome.as_str(), "house checkout: free");
+    let ends_at = match books_id {
+        Some(bid) => db::shop_entitlement_for(pool, bid)
+            .await?
+            .and_then(|e| e.ends_at)
+            .map(|t| t.to_rfc3339()),
+        None => None,
+    };
     Ok(CheckoutResponse {
         checkout_id: checkout_id.to_string(),
         provider: provider.as_str(),
@@ -352,6 +364,7 @@ async fn house_checkout(
         speed_mbps,
         support_credit_paise: 0,
         transaction_id: None,
+        ends_at,
     })
 }
 

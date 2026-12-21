@@ -2411,6 +2411,7 @@ async fn pg_a_house_account_buys_like_anyone_for_free() {
     let ends: DateTime<Utc> = ent["ends_at"].as_str().expect("an end date").parse().unwrap();
     let year = ends - Utc::now();
     assert!(year > chrono::Duration::days(364) && year <= chrono::Duration::days(365), "{ent}");
+    assert_eq!(got["ends_at"].as_str().map(|t| t.parse::<DateTime<Utc>>().unwrap()), Some(ends), "the checkout says until when: {got}");
     let status = api.ok("GET", &format!("/v1/sync/books/{shop}/status"), house, None).await;
     assert_eq!(status["messaging_allowed"], json!(true));
     let device = api.device(house, shop).await;

@@ -1299,7 +1299,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
       // activated the year at once, for 0. Nothing to pay.
       forgetPaidCartLine(paying);
       forgetCheckoutMark(paying);
-      showOk(planTitleText(body.plan_id || planId));
+      showOk(planUntilText(body, planId));
       await syncCloudAccount(user);
       return;
     }
