@@ -1482,8 +1482,33 @@ async function paintBillingPlans(user, idToken) {
   }
 }
 
-async function syncCloudAccount(user) {
-  if (!user || !els.cloudUser) return;
+/** The account read in flight: { uid, done }. A sign-in paints the session
+ * twice (the sign-in's own answer and the auth observer), and each paint
+ * asked the cloud for everything again, side by side. */
+let cloudSync = null;
+
+/** Paint the account: joins a read of the same account already in flight. */
+function paintCloudAccount(user) {
+  if (!user || !els.cloudUser) return Promise.resolve();
+  if (cloudSync && cloudSync.uid === user.uid) return cloudSync.done;
+  return syncCloudAccount(user);
+}
+
+/** Read the account afresh (after a payment): starts once any read in
+ * flight is over, so its answer is newer than that one's. */
+function syncCloudAccount(user) {
+  if (!user || !els.cloudUser) return Promise.resolve();
+  const before = cloudSync ? cloudSync.done.catch(() => {}) : Promise.resolve();
+  const done = before
+    .then(() => readCloudAccount(user))
+    .finally(() => {
+      if (cloudSync?.done === done) cloudSync = null;
+    });
+  cloudSync = { uid: user.uid, done };
+  return done;
+}
+
+async function readCloudAccount(user) {
   // The checkout the address asks for is looked at once per page load, at
   // the first signed-in render: judged now against the cart and the other
   // tabs (the line is marked at once), started once the account is read —
@@ -1510,8 +1535,9 @@ async function syncCloudAccount(user) {
     }
     const me = await meRes.json();
     els.cloudUser.textContent = me.username || me.account_id || "—";
-    await paintShops(idToken);
-    await paintBillingPlans(user, idToken);
+    // /v1/me first: it makes a new person's account. The rest only read it,
+    // so they go together, not one after another.
+    await Promise.all([paintShops(idToken), paintBillingPlans(user, idToken)]);
     if (auto?.action === "start") await autoCheckout(user, auto.line);
   } catch (err) {
     if (els.cloudUser) els.cloudUser.textContent = T("acct_unavailable", "Unavailable");
@@ -1563,7 +1589,7 @@ function renderSession(user) {
     paintLinkButtons(user);
     paintPasswordCard(user);
     paintSessionText(user);
-    void syncCloudAccount(user);
+    void paintCloudAccount(user);
   } else {
     if (agentGate?.line) giveUpCheckoutMark(agentGate.line);
     hideAgentGate();

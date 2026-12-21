@@ -158,12 +158,16 @@ pub async fn ensure_account(
     let username = unique_username(pool, claims).await?;
     let mut tx = pool.begin().await?;
 
-    sqlx::query(
+    // Two first requests of a new sign-in may race here (the website reads
+    // the account and its shops side by side): the second one finds the row
+    // the first made instead of failing on the unique firebase_uid.
+    let inserted = sqlx::query(
         r#"
         INSERT INTO accounts (
             account_id, firebase_uid, username, email, phone, display_name,
             product_code, auth_issuer
         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        ON CONFLICT (firebase_uid) DO NOTHING
         "#,
     )
     .bind(account_id)
@@ -176,6 +180,16 @@ pub async fn ensure_account(
     .bind(auth_issuer)
     .execute(&mut *tx)
     .await?;
+    if inserted.rows_affected() == 0 {
+        tx.rollback().await?;
+        let existing = find_by_firebase_uid(pool, &claims.uid)
+            .await?
+            .ok_or(sqlx::Error::RowNotFound)?;
+        return Ok(Account {
+            email_verified_hint: claims.email_verified,
+            ..existing
+        });
+    }
 
     sqlx::query(
         r#"
@@ -1868,6 +1882,42 @@ mod pg_tests {
             None,
         )
         .await
+    }
+
+    /// A new person's first sign-in reads the account and its shops side by
+    /// side (the website): two `ensure_account` for the same uid at once give
+    /// one account, not a unique-key error for the second request.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_two_first_requests_at_once_make_one_account() {
+        let pool = pool().await;
+        let uid = format!("race-{}", Uuid::new_v4());
+        let claims = FirebaseClaims {
+            uid: uid.clone(),
+            email: Some(format!("{uid}@example.com")),
+            phone: None,
+            name: None,
+            email_verified: true,
+        };
+        let go = || ensure_account(&pool, "khaynjo", "test", &claims);
+        let (a, b, c, d) = tokio::join!(go(), go(), go(), go());
+        let accounts: Vec<Account> = [a, b, c, d]
+            .into_iter()
+            .map(|r| r.expect("every request gets the account"))
+            .collect();
+        assert!(accounts.iter().all(|a| a.account_id == accounts[0].account_id));
+        let rows: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM accounts WHERE firebase_uid = $1")
+            .bind(&uid)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+        assert_eq!(rows, 1);
+        let subs: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM subscriptions WHERE account_id = $1")
+            .bind(accounts[0].account_id)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+        assert_eq!(subs, 1);
     }
 
     /// "Destroy this shop's cloud copy" empties the diary. It used to delete the
