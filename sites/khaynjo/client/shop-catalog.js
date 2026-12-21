@@ -64,17 +64,12 @@ export function minLivePaise() {
   return liveCloudPaise(PRICING.minQuotaGb);
 }
 
+/**
+ * What the shop page sells: live cloud only (owner decision 2026-12-21).
+ * Offline use is free and is said in a statement above the card, not sold
+ * as a plan; the old "Custom" quote card is gone.
+ */
 export const CLOUD_CATALOG = [
-  {
-    id: "free",
-    title: "Free forever",
-    blurb: "Full local product on your devices. No cloud fee.",
-    priceInrPaise: 0,
-    quotaGb: null,
-    sellable: false,
-    quoteOnly: false,
-    configure: false,
-  },
   {
     id: "live_cloud",
     title: "Live cloud",
@@ -87,16 +82,6 @@ export const CLOUD_CATALOG = [
     configure: true,
     /** One account may buy several; each line is a books_id. */
     multiShop: true,
-  },
-  {
-    id: "custom",
-    title: "Custom",
-    blurb: "Agreed storage and terms. Quote may be below the self-serve minimum or above.",
-    priceInrPaise: null,
-    quotaGb: null,
-    sellable: false,
-    quoteOnly: true,
-    configure: false,
   },
 ];
 

@@ -31,11 +31,23 @@ priced on **storage quota only**: **₹5,000**/yr ex-tax for 10 GB, then
 
 ## 1. What the customer can buy
 
-| # | Offer | What they get |
-| --- | --- | --- |
-| 1 | **Free forever** | Full local product + LAN Server/Client. No cloud fee. |
-| 2 | **Live cloud (configure)** | Free forever **+** live sync. Customer picks the **quota (GB)** at purchase. **₹5,000**/yr ex-tax for 10 GB, **₹300** per extra GB. |
-| 3 | **Custom** | Free forever **+** cloud/support terms agreed with that client (sales quote). |
+Every product is **free for offline use**: everything it does on the
+shop's own devices (and extra tills on the shop's own network) costs
+nothing, with no time limit and no locked feature. This is a statement on
+the shop page, not a plan to pick (owner decision 2026-12-21).
+
+The shop page sells **one** thing:
+
+| Offer | What they get |
+| --- | --- |
+| **Live cloud** | Live sync, backup and restore for one shop, with the **quota (GB)** chosen on a slider. **₹5,000**/yr ex-tax for 10 GB, **₹300** per extra GB. |
+
+Services that run on our servers and cost us money need a live cloud year
+(the smallest one is enough): WhatsApp bills through Wadhu Connect, SMS
+through our cloud (coming soon), and later cloud services.
+
+The **Custom** quote card is gone from the shop page (2026-12-21); a shop
+that needs something unusual still writes to support.
 
 ~~Dedicated support only (₹3,000/yr, no live sync)~~ — **removed** from
 self-serve (2026-12-15).

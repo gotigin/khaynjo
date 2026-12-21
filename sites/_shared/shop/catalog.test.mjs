@@ -64,10 +64,11 @@ import {
   withoutPendingConfirm,
 } from "./catalog.js";
 
-assert.equal(CLOUD_CATALOG.length, 3);
+// Live cloud only (2026-12-21): offline use is a statement, not a plan,
+// and there is no Custom quote card.
 assert.deepEqual(
   CLOUD_CATALOG.map((p) => p.id),
-  ["free", "live_cloud", "custom"]
+  ["live_cloud"]
 );
 assert.ok(CLOUD_CATALOG.find((p) => p.id === "live_cloud").sellable);
 assert.ok(
@@ -79,8 +80,6 @@ assert.equal(
   undefined,
   "support_only must not appear on the shop (removed from self-serve)"
 );
-assert.ok(CLOUD_CATALOG.find((p) => p.id === "custom").quoteOnly);
-assert.ok(!CLOUD_CATALOG.find((p) => p.id === "free").sellable);
 // Quota only (2026-12-21): ₹5,000 for 10 GB, ₹300 per extra GB; speed is
 // never priced.
 assert.equal(minLivePaise(), 500_000);
@@ -100,8 +99,8 @@ assert.equal(formatInrPaise(1_666_675), "₹16,667/yr ex-tax");
 assert.equal(formatInrPaise(123_456_789_00), "₹12,34,56,789/yr ex-tax");
 assert.equal(formatInrPaise(null), "Quote");
 assert.ok(
-  !/\bLAN\b/i.test(CLOUD_CATALOG.find((p) => p.id === "free").blurb),
-  "free blurb must not mention LAN (shop copy)"
+  CLOUD_CATALOG.every((p) => !/\bLAN\b/i.test(p.blurb)),
+  "shop copy must not mention LAN"
 );
 
 const shopA = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
