@@ -24,6 +24,9 @@ pub struct WaCache {
     pub number: String,
     /// Meta's state of the bill message (`APPROVED`, `PENDING`, …) or empty.
     pub template: String,
+    /// Refused, or still not approved after a day: support was told.
+    #[serde(default)]
+    pub late: bool,
 }
 
 impl WaCache {
@@ -33,6 +36,7 @@ impl WaCache {
             name: s.verified_name.clone().unwrap_or_default(),
             number: s.display_phone_number.clone().unwrap_or_default(),
             template: s.bill_template.clone().unwrap_or_default(),
+            late: s.bill_template_late,
         }
     }
 
@@ -40,6 +44,26 @@ impl WaCache {
     /// customers who wrote to the shop in the last 24 hours.
     pub fn template_approved(&self) -> bool {
         self.template.eq_ignore_ascii_case("APPROVED")
+    }
+
+    /// The line under the number: bills are on, waiting for Meta, or late
+    /// (support was told). `None` when no number is connected.
+    pub fn template_line_key(&self) -> Option<&'static str> {
+        if !self.connected {
+            None
+        } else if self.template_approved() {
+            Some("wa_state_on")
+        } else if self.late {
+            Some("wa_state_late")
+        } else {
+            Some("wa_state_waiting")
+        }
+    }
+
+    /// Whether the app should ask the cloud again by itself: connected and
+    /// the bill message not approved yet.
+    pub fn waiting_for_meta(&self) -> bool {
+        self.connected && !self.template_approved()
     }
 }
 
@@ -292,6 +316,32 @@ pub fn take_answer() -> Option<(PathBuf, Answer)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The card never says customers must write first: bills are on,
+    /// waiting for Meta, or late with support told; and the app keeps asking
+    /// only while it waits.
+    #[test]
+    fn the_bill_message_line_says_on_waiting_or_late() {
+        let mut c = WaCache { connected: true, template: "PENDING".into(), ..Default::default() };
+        assert_eq!(c.template_line_key(), Some("wa_state_waiting"));
+        assert!(c.waiting_for_meta());
+        c.template = String::new();
+        assert_eq!(c.template_line_key(), Some("wa_state_waiting"), "not known yet");
+        c.late = true;
+        c.template = "REJECTED".into();
+        assert_eq!(c.template_line_key(), Some("wa_state_late"));
+        assert!(c.waiting_for_meta());
+        c.template = "approved".into();
+        assert_eq!(c.template_line_key(), Some("wa_state_on"), "approved wins over an old late mark");
+        assert!(!c.waiting_for_meta());
+        c.connected = false;
+        assert_eq!(c.template_line_key(), None);
+        assert!(!c.waiting_for_meta());
+        // A cache kept before `late` existed still reads.
+        let old: WaCache =
+            serde_json::from_str(r#"{"connected":true,"name":"","number":"","template":"PENDING"}"#).unwrap();
+        assert!(!old.late);
+    }
 
     #[test]
     fn customer_numbers_get_the_shop_country_code_once() {

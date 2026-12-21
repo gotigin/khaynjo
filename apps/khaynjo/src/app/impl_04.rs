@@ -1909,7 +1909,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 st.t("whatsapp_disconnect"),
                 st.t("wa_state_connected"),
                 st.t("wa_state_not_connected"),
-                st.t("wa_state_review"),
+                cache.template_line_key().map(|k| st.t(k)).unwrap_or_default(),
             );
             (
                 st.t("settings_sec_whatsapp"),
@@ -1952,7 +1952,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .set_text(cx, &plain_display_text(&review));
         self.ui.widget(cx, ids!(wa_review_label)).set_visible(
             cx,
-            !is_client && note.is_none() && cache.connected && !cache.template_approved(),
+            !is_client && note.is_none() && cache.connected,
         );
         self.ui.button(cx, ids!(wa_connect_btn)).set_text(cx, &connect);
         self.ui.button(cx, ids!(wa_check_btn)).set_text(cx, &check);

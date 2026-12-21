@@ -376,6 +376,20 @@ fn new_transaction_id() -> String {
     format!("txn_01{}", Uuid::new_v4().simple())
 }
 
+/// Mail that is never sent (`MAIL_ENABLED` off).
+fn quiet_mail() -> MailConfig {
+    MailConfig {
+        enabled: false,
+        from: "noreply@example.test".into(),
+        company_name: "Company".into(),
+        brand_name: "Brand".into(),
+        product_name: "Product".into(),
+        account_url: "http://127.0.0.1/account".into(),
+        smtp_url: None,
+        support_to: "support@example.com".into(),
+    }
+}
+
 fn someone(role: &str) -> String {
     format!("{role}-{}", Uuid::new_v4().simple())
 }
@@ -2195,6 +2209,13 @@ async fn pg_whatsapp_bills_go_through_connect_for_live_shops_only() {
     assert_eq!(st["connected"], true, "{st}");
     assert_eq!(st["verified_name"], "Rani Stores");
     assert_eq!(st["bill_template"], "PENDING", "{st}");
+    assert_eq!(st["bill_template_late"], false, "{st}");
+    let kept: String = sqlx::query_scalar("SELECT status FROM whatsapp_bill_templates WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(kept, "PENDING", "the cloud keeps it to check by itself");
 
     // Template pending and no open window: refused, said so.
     refused("pending", api.send("POST", &format!("{base}/bill"), Some(&owner), Some(bill("r2", "919800000001"))).await, 409, "whatsapp_template_pending");
@@ -2238,8 +2259,8 @@ async fn pg_whatsapp_bills_go_through_connect_for_live_shops_only() {
         s.events.push(json!({ "seq": 2, "kind": "status", "client_ref": shop.to_string(), "message_id": mid, "status": "sent" }));
     }
     let client = crate::whatsapp::Connect::new(&connect, STAND_IN_CONNECT_KEY);
-    assert_eq!(crate::whatsapp::poll_events(&api.pool, &client).await.unwrap(), 2);
-    assert_eq!(crate::whatsapp::poll_events(&api.pool, &client).await.unwrap(), 0, "the cursor moved on");
+    assert_eq!(crate::whatsapp::poll_events(&api.pool, &client, &quiet_mail()).await.unwrap(), 2);
+    assert_eq!(crate::whatsapp::poll_events(&api.pool, &client, &quiet_mail()).await.unwrap(), 0, "the cursor moved on");
     let sends = api.ok("GET", &format!("{base}/sends?ids=r4,r5,r2,nope"), &owner, None).await;
     let by: std::collections::HashMap<String, String> = sends["sends"].as_array().unwrap().iter()
         .map(|s| (s["request_id"].as_str().unwrap().to_string(), s["status"].as_str().unwrap().to_string())).collect();
@@ -2340,7 +2361,7 @@ async fn pg_whatsapp_end_to_end_with_a_dev_wadhu_connect() {
         .unwrap();
     assert_eq!(r.status(), 200);
     let client = crate::whatsapp::Connect::new(&connect, &key);
-    assert!(crate::whatsapp::poll_events(&api.pool, &client).await.unwrap() >= 1);
+    assert!(crate::whatsapp::poll_events(&api.pool, &client, &quiet_mail()).await.unwrap() >= 1);
     let sends = api.ok("GET", &format!("{base}/sends?ids=e2e-1"), &owner, None).await;
     assert_eq!(sends["sends"][0]["status"], "delivered", "{sends}");
 
@@ -2445,4 +2466,56 @@ async fn pg_a_house_account_is_always_live_and_buys_free() {
         crate::house::close_former(&api.pool, &crate::house::HouseAccounts::parse(Some(TEST_HOUSE_EMAIL))).await.unwrap(),
         0
     );
+}
+
+/// The cloud keeps what Meta said about each shop's bill message: support is
+/// told once when it is refused or still not approved after a day, and the
+/// shop reads it as late; approval clears it, and a refusal after approval
+/// starts the wait again.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_late_or_refused_bill_message_is_reported_once() {
+    use crate::whatsapp::track_template;
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let shop = api.shop(&owner, Some("Template shop")).await;
+    let mail = quiet_mail();
+    let row = |shop: Uuid| async move {
+        sqlx::query_as::<_, (String, Option<DateTime<Utc>>)>(
+            "SELECT status, alerted_at FROM whatsapp_bill_templates WHERE books_id = $1",
+        )
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap()
+    };
+
+    assert!(!track_template(&api.pool, &mail, shop, "PENDING").await.unwrap(), "just submitted");
+    assert_eq!(row(shop).await, ("PENDING".to_string(), None));
+
+    // A day later, still pending: late, support told once.
+    api.sql(&format!(
+        "UPDATE whatsapp_bill_templates SET waiting_since = now() - interval '25 hours' WHERE books_id = '{shop}'"
+    ))
+    .await;
+    assert!(track_template(&api.pool, &mail, shop, "PENDING").await.unwrap());
+    let told = row(shop).await.1.expect("support told");
+    assert!(track_template(&api.pool, &mail, shop, "PENDING").await.unwrap());
+    assert_eq!(row(shop).await.1, Some(told), "told once, not on every check");
+
+    // Approved: not late, and a later problem is told again.
+    assert!(!track_template(&api.pool, &mail, shop, "APPROVED").await.unwrap());
+    assert_eq!(row(shop).await, ("APPROVED".to_string(), None));
+
+    // Refused after approval: late at once, and support told.
+    assert!(track_template(&api.pool, &mail, shop, "REJECTED").await.unwrap());
+    assert!(row(shop).await.1.is_some());
+    let waited: f64 = sqlx::query_scalar(
+        "SELECT EXTRACT(EPOCH FROM (now() - waiting_since))::float8 FROM whatsapp_bill_templates WHERE books_id = $1",
+    )
+    .bind(shop)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap();
+    assert!(waited < 60.0, "the wait starts again when it stops being approved: {waited}");
 }
