@@ -5,11 +5,29 @@ impl MatchEvent for App {
         // 0.5 s still hold, double / triple click, Ctrl+A or right-click.
         makepad_widgets::text_flow::MOUSE_HOLD_TO_SELECT
             .store(true, std::sync::atomic::Ordering::Relaxed);
-        app_state().lock().unwrap().live_timer = cx.start_interval(LIVE_REFRESH_SECS);
+        {
+            let mut st = app_state().lock().unwrap();
+            st.live_timer = cx.start_interval(LIVE_REFRESH_SECS);
+            st.wa_check_timer = cx.start_interval(WA_TEMPLATE_CHECK_SECS);
+        }
         self.sync_chrome(cx);
     }
 
     fn handle_timer(&mut self, cx: &mut Cx, e: &TimerEvent) {
+        // Waiting for Meta to approve the bill message: ask again, quietly.
+        let wa_due = {
+            let st = app_state().lock().unwrap();
+            st.wa_check_timer.is_timer(e).is_some().then(|| {
+                st.device_role != DeviceRole::Client
+                    && st.store.as_ref().is_some_and(|s| s.whatsapp_cache().waiting_for_meta())
+            })
+        };
+        if let Some(due) = wa_due {
+            if due {
+                self.begin_whatsapp(cx, wa_connect::Job::Check, true);
+            }
+            return;
+        }
         // Floor / Kitchen / Order desk stay live: states, minutes, and what
         // waiters sent from their tablets. Only while one of them shows.
         // (A device's write also refreshes them at once — `BOOKS_CHANGED`.)

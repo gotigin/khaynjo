@@ -252,6 +252,7 @@ mod tests {
             name: "Rani Stores".into(),
             number: "+91 98765 43210".into(),
             template: "PENDING".into(),
+            late: false,
         };
         store.set_whatsapp_cache(&cache).unwrap();
         assert_eq!(store.whatsapp_cache(), cache);

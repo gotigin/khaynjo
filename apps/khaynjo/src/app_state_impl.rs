@@ -110,6 +110,7 @@ impl AppState {
             wa_note: None,
             wa_quiet_check: false,
             live_timer: Timer::empty(),
+            wa_check_timer: Timer::empty(),
             pin_buffer: String::new(),
             pin_visible: false,
             selected_sale_id: None,

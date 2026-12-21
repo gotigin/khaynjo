@@ -118,7 +118,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     match &connect {
         Some(c) => {
             tracing::info!(connect = c.base(), "WhatsApp through Wadhu Connect on");
-            tokio::spawn(whatsapp::run_poller(pool.clone(), c.clone()));
+            tokio::spawn(whatsapp::run_poller(pool.clone(), c.clone(), mail.clone()));
         }
         None => tracing::info!("WhatsApp off (set WADHU_CONNECT_KEY to turn it on)"),
     }

@@ -585,6 +585,9 @@ pub struct WhatsappState {
     /// Meta's state of the bill message: `APPROVED`, `PENDING`, … or none.
     #[serde(default)]
     pub bill_template: Option<String>,
+    /// Refused, or still not approved after a day (support was told).
+    #[serde(default)]
+    pub bill_template_late: bool,
 }
 
 /// `refresh`: ask Meta again rather than the last answer kept.

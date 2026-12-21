@@ -252,6 +252,27 @@ Reference: {reference}\nPayer: {payer}\nPlan: {plan_title}\n{details}\n",
     }
 }
 
+/// A shop's WhatsApp bill message was refused by Meta, or is still not
+/// approved after a day: support is told what to look at.
+pub async fn send_whatsapp_template_alert(
+    cfg: &MailConfig,
+    books_id: &str,
+    shop: Option<&str>,
+    status: &str,
+    waited_hours: i64,
+) -> Result<(), String> {
+    let subject = format!("[action] {} WhatsApp bill message {status}: shop {books_id}", cfg.product_name);
+    let text = format!(
+        "Meta has not approved this shop's WhatsApp bill message (template khaynjo_bill).\n\
+Until it is approved, bills reach only customers who wrote to the shop in the last 24 hours.\n\n\
+Shop: {shop}\nShop id: {books_id}\nMeta status: {status}\nWaiting: {waited_hours} h\n\n\
+Check the template in WhatsApp Manager (Message templates) for the shop's business account, \
+and the reason Meta gives.\n",
+        shop = shop.unwrap_or("(no name)"),
+    );
+    send(cfg, &cfg.support_to, &subject, &text).await
+}
+
 async fn send(cfg: &MailConfig, to: &str, subject: &str, text: &str) -> Result<(), String> {
     if !cfg.enabled {
         tracing::info!(%to, %subject, "MAIL_ENABLED off — mail not sent");
