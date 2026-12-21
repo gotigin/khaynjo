@@ -40,6 +40,9 @@ impl BillingMode {
 pub enum Provider {
     Mock,
     Paddle,
+    /// A house account's free checkout (`crate::house`): no gateway. Never
+    /// chosen by a request (`parse` does not know it) and never enabled.
+    House,
 }
 
 impl Provider {
@@ -47,6 +50,7 @@ impl Provider {
         match self {
             Self::Mock => "mock",
             Self::Paddle => "paddle",
+            Self::House => crate::house::PROVIDER,
         }
     }
 
@@ -163,6 +167,7 @@ impl BillingConfig {
         match provider {
             Provider::Mock => self.allow_mock && matches!(self.mode, BillingMode::Sandbox),
             Provider::Paddle => self.paddle_ready(),
+            Provider::House => false,
         }
     }
 

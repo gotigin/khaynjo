@@ -161,23 +161,29 @@ curl -s -X POST https://api.khaynjo.com/v1/ops/entitlements/remove \
 
 The shop id is on the account page's "Your shops" card (`/shop?books=<id>`).
 
-## House accounts (free, always live)
+## House accounts (buy free, otherwise like anyone)
 
-The company's own accounts never pay (owner's decision, 2026-12-21). The
-list is `HOUSE_ACCOUNTS` on the cloud service: emails separated by commas.
-Unset, it is `support@gotigin.com`; `none` turns house accounts off.
+The company's own accounts never pay (owner's decision, 2026-12-21), and
+apart from the price they are customers like any other (owner's decision,
+the same day): a shop has no cloud until it is bought, a year bought shows
+its end date, ends and renews the same way. The list is `HOUSE_ACCOUNTS` on
+the cloud service: emails separated by commas. Unset, it is
+`support@gotigin.com`; `none` turns house accounts off.
 
 - An account is a house account only when its sign-in says the email is
   **verified** and the email is on the list. An unverified sign-in with the
-  same address pays like anyone.
-- Every shop the house account **owns** (registered under it) is live cloud
-  with no end date, support included: provider `house`, `ends_at` empty.
-  The row is written at each sign-in and when a new shop is registered, so
-  sync, WhatsApp and the "Your shops" card read it like a paid year.
-- Its checkouts complete at once for ₹0, through no gateway. No checkout row
-  is kept, so there is no revenue and no agent commission.
-- Taking an email off the list ends its shops' house rows when the service
-  next starts; they then run out like any ended year (grace, retrieve only).
+  same address pays like anyone. Only shops it **owns** (registered under it)
+  can be bought for free.
+- Its checkout is the ordinary checkout (same offers, sizes and checks),
+  priced ₹0 and completed at once through no gateway: a checkout row with
+  provider `house` and price 0, activated by the same code as a payment. The
+  shop gets a year (from now, or from the end of the year in force) with the
+  size chosen, and the same confirmation mail. No revenue, no agent
+  commission.
+- Taking an email off the list changes nothing already bought; its next year
+  is paid for.
+- Rows written before this change (no end date) were given a year from when
+  they started, at 10 GB / 2.5 Mbps (migration `0016`).
 
 ## Known limits at launch
 

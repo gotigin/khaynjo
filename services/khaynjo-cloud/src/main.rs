@@ -125,10 +125,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let house = house::HouseAccounts::from_env();
     tracing::info!(count = house.emails().len(), "house accounts (HOUSE_ACCOUNTS)");
-    let closed = house::close_former(&pool, &house).await?;
-    if closed > 0 {
-        tracing::info!(closed, "ended the house rows of accounts no longer on HOUSE_ACCOUNTS");
-    }
 
     let cors = cors_layer(std::env::var("CORS_ALLOWED_ORIGINS").ok().as_deref())?;
 

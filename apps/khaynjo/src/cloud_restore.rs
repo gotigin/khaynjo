@@ -55,7 +55,7 @@ pub const MSG_HAS_BOOKS: &str = "This shop already has its own books here, so an
 pub enum ShopState {
     /// Paid; `ends_at` says until when.
     Live,
-    /// Live with no end (a house account's shop).
+    /// Live with no end (a custom, open-ended row).
     LiveOpenEnded,
     /// The term ended; it still syncs for a short time.
     Grace,
