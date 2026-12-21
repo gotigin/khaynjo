@@ -747,6 +747,77 @@ mod local_cloud_tests {
         }
     }
 
+    /// View on demand (owner plan step 10): another device of the owner
+    /// reads the shop's day, one bill and its items from the cloud, without
+    /// a shop of its own and without pulling the copy.
+    #[test]
+    #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
+    fn another_device_views_the_day_without_pulling_the_copy() {
+        local_api();
+        let n = nanos();
+        let token = format!("dev:view-{n}:view-{n}@example.test");
+        let dir = crate::test_dirs::run_root().join(format!("view-shop-{n}"));
+        let (_info, shop) = local_servers::create_local_server(&dir, "View Cafe").unwrap();
+        let mut tea = Product::new_basic(format!("tea-{n}"), "Tea", Money::from_rupees(10));
+        tea.stock_qty = 20;
+        shop.upsert_product(&tea).unwrap();
+        let owner = shop.list_staff().unwrap().into_iter().next().unwrap();
+        let sell = |qty: usize, method: PayMethod| {
+            let mut cart = Cart::default();
+            for _ in 0..qty {
+                cart.add_or_bump(&tea);
+            }
+            shop.finalize_sale_tenders(&cart.to_sale_draft().unwrap(), &[(method, qty as i64 * 1_000)], None, None, &owner)
+                .unwrap()
+        };
+        sell(3, PayMethod::Cash);
+        sell(1, PayMethod::Upi);
+        let wrong = sell(2, PayMethod::Cash);
+        shop.void_sale(&wrong.id, "wrong table", &owner).unwrap();
+        let books_id = shop.books_id().unwrap();
+        // Signing in registers the shop; then its year is bought.
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        let checkout =
+            cloud_api::start_checkout_configure(&token, "live_cloud", "mock", Some(10), Some(2.5), Some(&books_id))
+                .unwrap();
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).unwrap();
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        let tea_here = shop.list_products(false).unwrap().into_iter().find(|p| p.name == "Tea").unwrap().stock_qty;
+        let events = cloud_api::sync_fingerprint(&token, &books_id).unwrap().event_count;
+
+        // The other device: only the sign-in.
+        let other = session(&token);
+        let today = chrono::Local::now().date_naive();
+        let about = crate::cloud_view::fetch_shop(&other, &books_id).expect("the shop");
+        let day = crate::cloud_view::fetch_day(&other, &books_id, today).expect("the day");
+        assert_eq!((day.bills, day.total_paise), (2, 4_000), "{day:?}");
+        assert_eq!((day.voided.bills, day.voided.total_paise), (1, 2_000));
+        assert_eq!(day.list.len(), 3);
+        assert_eq!(day.top_items[0].name, "Tea");
+        assert_eq!(day.top_items[0].qty_milli, 4_000);
+        let words = |k: &str| crate::locale::t("en", k);
+        let text = crate::cloud_view::sales_text(&about, &day, &words);
+        assert!(text.contains("2 bills · ₹40.00"), "{text}");
+        let rows = crate::cloud_view::bill_rows(&about, &day, &words);
+        assert!(rows[0].ends_with("Voided"), "{rows:?}");
+
+        let bill = crate::cloud_view::fetch_bill(&other, &books_id, &wrong.id).expect("the bill");
+        assert_eq!(bill.status, "voided");
+        assert!(crate::cloud_view::bill_text(&about, &bill, &words).contains("wrong table"));
+
+        let items = crate::cloud_view::fetch_items(&other, &books_id).expect("the items");
+        let tea_there = items.items.iter().find(|i| i.name == "Tea").unwrap();
+        assert_eq!(tea_there.on_hand, Some(tea_here), "{items:?}");
+        assert_eq!(tea_here, 16);
+
+        // The day before has nothing; the copy did not change.
+        let before = crate::cloud_view::fetch_day(&other, &books_id, today.pred_opt().unwrap()).unwrap();
+        assert_eq!(before.bills, 0);
+        assert_eq!(cloud_api::sync_fingerprint(&token, &books_id).unwrap().event_count, events);
+        drop(shop);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
     /// The owner's cloud controls (plan step 9) against a real cloud:
     /// clearing history before a date keeps stock and dues right in a copy
     /// restored from what is left, changes nothing here, and deleting the

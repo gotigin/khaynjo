@@ -265,8 +265,9 @@ None of these touch this device's own books. Code:
 | Delete photos | `DELETE PHOTOS` | Every photo file of the shop is deleted |
 | Delete cloud shop | `DELETE CLOUD SHOP` | The whole cloud shop is deleted and this shop signs out of the cloud |
 
-- **By record ids, not by time.** Events carry no business time in the cloud
-  (the envelope `hlc` is empty), so the Server sends the ids it wants gone:
+- **By record ids, not by time.** Most events carry no business time in the
+  cloud (the envelope `hlc` is empty; only bills got one later, see "View on
+  demand"), so the Server sends the ids it wants gone:
   sales (finalize, void, refund, undo, amend by sale id), stock moves by id,
   and rows (`row.put`/`row.del`) by table and key. Dated rows go by their own
   date; child rows go with their parent (a sale's lines with the sale).
@@ -293,6 +294,34 @@ None of these touch this device's own books. Code:
 - Tax law may require keeping records for years (India typically 6–8). The
   screen says so; this device keeps everything, and a backup is advised first.
 
+## View on demand (built 2026-12-21)
+
+Another device (a second laptop, the owner's phone) can look at a shop
+without becoming its Server and without pulling the history. On the
+"Restore from Khaynjo Cloud" screen the owner picks **Only view** instead of
+**Restore here**, then a shop. Nothing is written to this device's books and
+nothing is downloaded beyond the one screen asked for. Code:
+`apps/khaynjo/src/cloud_view.rs`, `app/cloud_view_ui.rs`; cloud
+`services/khaynjo-cloud/src/view.rs` (routes in its README).
+
+- **One day's sales** (date box, previous / next day): bills, total, tax,
+  voided and refunded counts, takings by payment method, the 20 best sellers
+  and the 200 newest bills. The cloud adds it all up in SQL; the answer is a
+  few KB.
+- **One bill**: as last amended, with its status and every change after it
+  (amend, void, refund, undo) with reason, who and when.
+- **Items and stock**: every product with price, category and on-hand stock
+  (first `product.upsert` stock plus every later stock move and sale line).
+- **Bills carry a business time now.** Migration 0020 adds
+  `book_events.business_at`, set on insert for `sale.finalize` from the
+  payload's `user_at` (else `created_at`); older bills were back-filled the
+  same way. A day is this device's local midnight to midnight, sent as UTC.
+- **Not metered.** Views are reads of a few KB, not copies, so they do not
+  count against the re-download allowance. They need the same sign-in,
+  ownership and entitlement as a pull.
+- The view is read-only by design: to bill on a second device, make it a
+  Client till on the shop's LAN or restore it as the Server.
+
 ## Invariants (must stay green)
 
 See plan `khaynjo_cloud_sync` invariants 1–17 (empty-wipe, idempotency,
@@ -310,7 +339,8 @@ union, no auto-P5-on-both-data).
 | Lease, diary lock, destroy | `services/khaynjo-cloud/src/db.rs` — `take_lease`, `renew_lease_after_push`, `begin_shop_diary`, `destroy_book_copy` |
 | Entitlement gate | `services/khaynjo-cloud/src/entitlement.rs` — `gate_sync`, `term_state` |
 | Local identity + inbox | `apps/khaynjo/src/store.rs` — `books_id`, `device_id`, `sync_inbox` (schema 2) |
-| Client API | `apps/khaynjo/src/cloud_api.rs` — `sync_*` |
+| Client API | `apps/khaynjo/src/cloud_api.rs` — `sync_*`, `view_get` |
+| View on demand | `services/khaynjo-cloud/src/view.rs` — `/v1/view/books…`; app `cloud_view.rs` |
 | Bilateral catch-up | `apps/khaynjo/src/cloud_sync.rs` — `orient` + `bilateral_catch_up` |
 | Continuous sync | `ensure_cloud_sync_loop` — ~20s push/pull + lease heartbeat while session exists |
 | After sign-in | Lock cloud continue → start loop + immediate catch-up + honest status |

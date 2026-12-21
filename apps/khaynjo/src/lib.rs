@@ -24,6 +24,7 @@ pub mod cloud_auth_inapp;
 pub mod cloud_sync;
 pub mod cloud_photos;
 pub mod cloud_controls;
+pub mod cloud_view;
 pub mod cloud_restore;
 pub mod menu_images;
 pub mod lan_ws;

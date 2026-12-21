@@ -681,8 +681,8 @@ async fn store_event(
         r#"
         INSERT INTO book_events (
             event_id, books_id, device_id, branch_id, event_type,
-            schema_ver, hlc, payload_json
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            schema_ver, hlc, payload_json, business_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
         ON CONFLICT (books_id, event_id) DO NOTHING
         RETURNING octet_length(payload_json::text)::BIGINT
         "#,
@@ -695,6 +695,7 @@ async fn store_event(
     .bind(schema_ver)
     .bind(ev.hlc.as_deref().unwrap_or(""))
     .bind(&ev.payload)
+    .bind(business_at(ev.event_type.trim(), &ev.payload))
     .fetch_optional(&mut *savepoint)
     .await;
     match inserted {
@@ -721,6 +722,18 @@ async fn store_event(
             Ok(Stored::Quarantined)
         }
     }
+}
+
+/// A bill's own time (its `user_at`, else `created_at`), kept beside the
+/// event so another device can read a day's sales (`view.rs`). Only for
+/// `sale.finalize`; a time that does not read is none.
+pub(crate) fn business_at(event_type: &str, payload: &Value) -> Option<chrono::DateTime<Utc>> {
+    if event_type != "sale.finalize" {
+        return None;
+    }
+    let text = |k: &str| payload.get(k).and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty());
+    let raw = text("user_at").or_else(|| text("created_at"))?;
+    chrono::DateTime::parse_from_rfc3339(raw).ok().map(|t| t.with_timezone(&Utc))
 }
 
 /// Keep a copy of a pushed event the diary did not take, for a person to

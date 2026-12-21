@@ -4220,6 +4220,28 @@ script_mod! {
         }
     }
 
+    // View on demand: the day's bills of a shop viewed from the cloud.
+    mod.widgets.CloudBillListBase = #(CloudBillList::register_widget(vm))
+    mod.widgets.CloudBillList = set_type_default() do mod.widgets.CloudBillListBase{
+        width: Fill height: Fit
+        margin: Inset{top: 4. bottom: 4.}
+        list := PortalList{
+            width: Fill height: Fill
+            spacing: 6
+            drag_scrolling: false
+            bounce_at_start: false
+            bounce_at_end: false
+            capture_overload: false
+            scroll_bar: ScrollBar{bar_size: 0.}
+            Item := View{
+                width: Fill height: Fit
+                padding: Inset{bottom: 4.}
+                texture_caching: false
+                pick := FoundServerRow{text: "bill"}
+            }
+        }
+    }
+
     // Settings → Printers: name + per-printer how-the-job-is-sent (Down SegBtns).
     // Settings → Printers: the saved printers, one list in two parts around
     // the open printer's paper (PrinterPaperRows) — any number of printers.
@@ -6389,7 +6411,69 @@ script_mod! {
                                                     font_size: 13.
                                                     visible: false
                                                 }
+                                                // Restore the picked shop here, or only view it.
+                                                cloud_mode_row := View{
+                                                    width: Fill height: Fit
+                                                    flow: Right spacing: 6
+                                                    visible: false
+                                                    View{width: Fit height: Fit flow: Overlay
+                                                        cloud_mode_restore := SegBtn{text: "Restore here"}
+                                                        cloud_mode_restore_on := SegBtnOn{text: "Restore here" visible: false}
+                                                    }
+                                                    View{width: Fit height: Fit flow: Overlay
+                                                        cloud_mode_view := SegBtn{text: "View only"}
+                                                        cloud_mode_view_on := SegBtnOn{text: "View only" visible: false}
+                                                    }
+                                                }
+                                                cloud_view_help := WrapLabel{
+                                                    body: " "
+                                                    font_color: #x6B4A3F
+                                                    font_size: 12.
+                                                    visible: false
+                                                }
                                                 cloud_restore_list := mod.widgets.CloudShopList{visible: false}
+                                                // View on demand: one shop, one screen at a time.
+                                                cloud_view_box := View{
+                                                    width: Fill height: Fit
+                                                    flow: Down spacing: 8
+                                                    visible: false
+                                                    cloud_view_title := WrapLabel{
+                                                        body: " "
+                                                        font_color: #x260B08
+                                                        font_size: 14.
+                                                    }
+                                                    View{
+                                                        width: Fill height: Fit
+                                                        flow: Right spacing: 6
+                                                        align: Align{y: 0.5}
+                                                        cloud_view_sales := SegBtn{text: "Sales"}
+                                                        cloud_view_items := SegBtn{text: "Items and stock"}
+                                                    }
+                                                    cloud_view_day_row := View{
+                                                        width: Fill height: Fit
+                                                        flow: Down spacing: 6
+                                                        cloud_view_day := FieldInput{empty_text: "Day (YYYY-MM-DD), empty for today"}
+                                                        View{
+                                                            width: Fill height: Fit
+                                                            flow: Right spacing: 6
+                                                            cloud_view_prev := QuietFitBtn{text: "Day before"}
+                                                            cloud_view_next := QuietFitBtn{text: "Next day"}
+                                                        }
+                                                    }
+                                                    cloud_view_body := WrapLabel{
+                                                        body: " "
+                                                        font_color: #x260B08
+                                                        font_size: 13.
+                                                    }
+                                                    cloud_view_bills := mod.widgets.CloudBillList{visible: false}
+                                                    cloud_view_bill := WrapLabel{
+                                                        body: " "
+                                                        font_color: #x260B08
+                                                        font_size: 13.
+                                                        visible: false
+                                                    }
+                                                    cloud_view_shops := StackSecondaryBtn{text: "Other shops"}
+                                                }
                                                 cloud_restore_back := BackBtn{text: "Back"}
                                             }
                                             device_setup_status := WrapLabel{

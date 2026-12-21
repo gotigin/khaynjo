@@ -217,6 +217,24 @@ Metering as for events: a stored photo counts against the quota; a photo
 sent counts as normal sync when it changed in the last 30 days, as a copy
 when older, and past the copy allowance it is sent slower, never refused.
 
+### Viewing a shop from another device
+
+Read-only routes for the app's "Only view" mode. Same sign-in, ownership and
+entitlement as a pull; not metered (a few KB each). Bills are matched by
+`book_events.business_at` (migration 0020: the bill's `user_at`, else
+`created_at`).
+
+- `GET /v1/view/books/{books_id}/shop`: name and the settings the screens
+  need (`currency`, `decimal_sep`, `thousands_sep`, `org_name`, `tax_label`).
+- `GET /v1/view/books/{books_id}/sales?from=…&to=…` (RFC 3339, at most 31
+  days): `bills`, `total_paise`, `tax_paise`, `net_paise`, `voided` and
+  `refunded` (`bills`, `total_paise`), `by_method`, `top_items` (20 by
+  quantity) and `list` (the 200 newest bills).
+- `GET /v1/view/books/{books_id}/bills/{sale_id}`: the bill as last amended,
+  its `status` and `changes` (`kind`, `reason`, `by`, `at`); 404 if unknown.
+- `GET /v1/view/books/{books_id}/items`: every product with price,
+  availability, category, kind, unit and `on_hand` (null when untracked).
+
 ### A shop's entitlement
 
 `GET /v1/sync/books` (per book) and `GET /v1/sync/books/{books_id}/status`

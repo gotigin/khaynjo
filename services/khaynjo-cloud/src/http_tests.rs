@@ -2813,3 +2813,110 @@ async fn pg_clearing_history_deletes_only_what_is_named() {
     assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["deleted"], json!(2));
     assert_eq!(api.ok("GET", &format!("{b}/photos"), owner, None).await["photos"], json!([]));
 }
+
+/// View on demand (owner plan step 10): another device of the owner reads a
+/// day's takings, one bill and the items with stock, worked out by the
+/// cloud; voids and amends count as they stand now; nothing is metered and
+/// another account sees nothing.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_viewing_a_shop_reads_what_one_screen_shows() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let ev = |ty: &str, payload: Value| json!({
+        "event_id": Uuid::new_v4(), "branch_id": "", "event_type": ty, "schema_ver": 1, "hlc": "", "payload": payload
+    });
+    let bill = |id: &str, at: &str, total: i64, method: &str, lines: Value| json!({
+        "id": id, "created_at": at, "user_at": at, "total_paise": total, "tax_paise": total / 21,
+        "net_paise": total - total / 21, "pay_method": method, "status": "completed",
+        "invoice_no": format!("INV-{id}"), "created_by_name": "Asha", "lines": lines
+    });
+    let tea = |qty: i64| json!({ "name": "Tea", "qty": qty, "line_total_paise": qty * 2000, "unit_label": "" });
+    let rice = json!({ "name": "Rice", "qty": 0, "qty_milli": 1500, "line_total_paise": 9000, "unit_label": "kg" });
+    let events = vec![
+        ev("row.put", json!({ "t": "meta", "row": { "key": "currency", "value": "INR" } })),
+        ev("row.put", json!({ "t": "meta", "row": { "key": "language", "value": "hi" } })),
+        ev("row.put", json!({ "t": "categories", "row": { "id": "cat-1", "name": "Drinks" } })),
+        ev("product.upsert", json!({ "id": "tea", "name": "Tea", "price": 2000, "category_id": "cat-1", "stock_qty": 4, "archived": false })),
+        ev("product.upsert", json!({ "id": "rice", "name": "Rice", "price": 6000, "stock_qty": -1, "unit_label": "kg" })),
+        ev("product.upsert", json!({ "id": "gone", "name": "Old dish", "price": 1, "archived": true })),
+        ev("stock.move", json!({ "id": "m1", "product_id": "tea", "delta_qty": 6 })),
+        ev("stock.move", json!({ "id": "m2", "product_id": "tea", "delta_qty": -3 })),
+        // A rename later carries today's count; it does not count again.
+        ev("product.upsert", json!({ "id": "tea", "name": "Tea", "price": 2000, "category_id": "cat-1", "stock_qty": 7 })),
+        // The day (IST): two bills, one voided, one amended. One the day before.
+        ev("sale.finalize", {
+            let mut a = bill("a", "2026-12-21T09:00:00+05:30", 6000, "cash", json!([tea(3)]));
+            a["stock_moves"] = json!([{ "id": "m3", "product_id": "tea", "delta_qty": -3 }]);
+            a
+        }),
+        ev("sale.finalize", bill("b", "2026-12-21T13:00:00+05:30", 9000, "upi", json!([rice]))),
+        ev("sale.finalize", bill("c", "2026-12-21T20:00:00+05:30", 2000, "cash", json!([tea(1)]))),
+        ev("sale.void", json!({ "sale_id": "c", "status": "voided", "reason": "wrong table", "actor_name": "Asha", "at": "2026-12-21T20:05:00+05:30" })),
+        ev("sale.amend", json!({ "sale": bill("a", "2026-12-21T09:00:00+05:30", 4000, "card", json!([tea(2)])), "reason": "one tea less", "actor_name": "Owner", "at": "2026-12-21T09:10:00+05:30" })),
+        ev("sale.finalize", bill("y", "2026-12-20T23:00:00+05:30", 99900, "cash", json!([tea(1)]))),
+    ];
+    let pushed = api.ok("POST", &format!("{b}/push"), owner, Some(json!({ "device_id": dev, "events": events }))).await;
+    assert_eq!(pushed["accepted"], json!(15), "{pushed}");
+    let sent_before = usage_row(api, shop).await;
+
+    let v = format!("/v1/view/books/{shop}");
+    let about = api.ok("GET", &format!("{v}/shop"), owner, None).await;
+    assert_eq!(about["settings"], json!({ "currency": "INR" }), "{about}");
+
+    let day = "from=2026-12-21T00:00:00%2B05:30&to=2026-12-22T00:00:00%2B05:30";
+    let sales = api.ok("GET", &format!("{v}/sales?{day}"), owner, None).await;
+    assert_eq!(sales["bills"], json!(2), "{sales}");
+    assert_eq!(sales["total_paise"], json!(13000), "{sales}");
+    assert_eq!(sales["voided"], json!({ "bills": 1, "total_paise": 2000 }));
+    assert_eq!(
+        sales["by_method"],
+        json!([
+            { "method": "upi", "bills": 1, "total_paise": 9000 },
+            { "method": "card", "bills": 1, "total_paise": 4000 }
+        ])
+    );
+    assert_eq!(
+        sales["top_items"],
+        json!([
+            { "name": "Rice", "unit": "kg", "qty_milli": 1500, "total_paise": 9000 },
+            { "name": "Tea", "unit": "", "qty_milli": 2000, "total_paise": 4000 }
+        ])
+    );
+    let listed: Vec<&str> = sales["list"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap()).collect();
+    assert_eq!(listed, ["c", "b", "a"]);
+    assert_eq!(sales["list"][0]["status"], json!("voided"));
+    assert_eq!(sales["more"], json!(false));
+    // A month at most.
+    let long = "from=2026-11-01T00:00:00Z&to=2026-12-22T00:00:00Z";
+    assert_eq!(api.send("GET", &format!("{v}/sales?{long}"), Some(owner), None).await.0, 400);
+
+    let one = api.ok("GET", &format!("{v}/bills/a"), owner, None).await;
+    assert_eq!(one["sale"]["total_paise"], json!(4000), "{one}");
+    assert_eq!(one["changes"][0]["kind"], json!("amend"));
+    assert_eq!(one["changes"][0]["reason"], json!("one tea less"));
+    let voided = api.ok("GET", &format!("{v}/bills/c"), owner, None).await;
+    assert_eq!(voided["status"], json!("voided"));
+    assert_eq!(api.send("GET", &format!("{v}/bills/nope"), Some(owner), None).await.0, 404);
+
+    let items = api.ok("GET", &format!("{v}/items"), owner, None).await;
+    assert_eq!(
+        items["items"],
+        json!([
+            { "id": "tea", "name": "Tea", "price_paise": 2000, "available": true, "category": "Drinks",
+              "kind": "", "unit": "", "on_hand": 4 },
+            { "id": "rice", "name": "Rice", "price_paise": 6000, "available": true, "category": "",
+              "kind": "", "unit": "kg", "on_hand": null }
+        ]),
+        "{items}"
+    );
+
+    // Viewing is not a copy: nothing counted.
+    assert_eq!(usage_row(api, shop).await, sent_before);
+    // Another account sees nothing.
+    let stranger = someone("stranger");
+    assert_ne!(api.send("GET", &format!("{v}/items"), Some(stranger.as_str()), None).await.0, 200);
+}

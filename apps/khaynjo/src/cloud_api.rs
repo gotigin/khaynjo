@@ -666,6 +666,12 @@ pub fn sync_delete_all_photos(id_token: &str, books_id: &str, device_id: &str) -
     bearer_delete_json(&format!("/v1/sync/books/{books_id}/photos?device_id={device_id}"), id_token)
 }
 
+/// View on demand (`GET /v1/view/books/{id}/…`): what one screen of another
+/// device shows, worked out by the cloud. Read only, not a copy.
+pub fn view_get(id_token: &str, books_id: &str, what: &str) -> Result<serde_json::Value, CloudError> {
+    bearer_get(&format!("/v1/view/books/{books_id}/{what}"), id_token)
+}
+
 /// This shop's WhatsApp as Khaynjo Cloud sees it (`GET /v1/shops/{id}/whatsapp`).
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 pub struct WhatsappState {
