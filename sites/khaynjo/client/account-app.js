@@ -44,6 +44,8 @@ import {
   checkoutRefusalText,
   checkoutRequestFromSearch,
   clearCheckoutMark,
+  confirmFailureText,
+  confirmRetrySoon,
   lineOfPayload,
   markCheckoutLine,
   paidTransactionId,
@@ -699,33 +701,93 @@ function writePendingConfirms(list) {
   }
 }
 
-/** The page's words for a confirm / complete answer ("{plan} · until {date}"). */
-function planUntilText(done, fallbackPlan) {
-  return T("acct_plan_until", "{plan} · until {date}")
-    .replace("{plan}", String(done?.plan_id || fallbackPlan || "plan"))
-    .replace("{date}", String(done?.ends_at || "").slice(0, 10));
+const SUPPORT_MAIL = window.__KUMKAJ_SUPPORT_MAIL__ || "support@gotigin.com";
+
+/** A plan's name in the picked language (the shop's catalogue titles). */
+function planTitleText(planId) {
+  const id = String(planId || "");
+  const english = { live_cloud: "Live cloud", free: "Free", custom: "Custom" }[id] || id || "plan";
+  return id ? T(`plan_${id}_title`, english) : english;
 }
 
-function confirmFailedText() {
-  return T(
-    "acct_pay_confirm_failed",
-    "Payment went through, but activating the plan failed. Refresh in a moment or try again."
-  );
+/** An answer's end date as the picked language writes dates. */
+function dateText(iso) {
+  const raw = String(iso || "");
+  const when = new Date(raw);
+  if (!raw || Number.isNaN(when.getTime())) return raw.slice(0, 10);
+  try {
+    return when.toLocaleDateString(document.documentElement.lang || undefined, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  } catch {
+    return raw.slice(0, 10);
+  }
 }
+
+/** The page's words for a confirm / complete answer ("{plan} · until {date}"). */
+function planUntilText(done, fallbackPlan) {
+  return M("acct_plan_until", "{plan} · until {date}", {
+    plan: planTitleText(done?.plan_id || fallbackPlan),
+    date: dateText(done?.ends_at),
+  });
+}
+
+/** Show what a confirm came to. A payment the cloud could not apply
+ * (`superseded`: the shop's plan changed meanwhile, or the amount paid was
+ * not the checkout's) changed nothing yet: say so, never "until {date}". */
+function showConfirmed(done, transactionId) {
+  if (done?.outcome === "superseded") {
+    showOk("");
+    showError(
+      M(
+        "acct_pay_superseded",
+        "We received your payment, but it could not be applied to this shop automatically. We will write to you within 2 working days to apply or refund it. Reference: {ref}",
+        { ref: transactionId || "" }
+      )
+    );
+    return;
+  }
+  showError("");
+  showOk(planUntilText(done));
+}
+
+/** A confirm that did not go through: what the person reads (the payment is
+ * kept and sent again; the cloud also hears of it from the gateway). */
+function confirmFailedText(err, transactionId) {
+  const [key, english] = confirmFailureText(err?.status || 0, err?.code || "");
+  return M(key, english, { mail: SUPPORT_MAIL, ref: transactionId || "" });
+}
+
+const CONFIRM_RETRY_MS = [3000, 6000, 12000, 24000];
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Send a kept confirm as `user` (the account that paid); once the cloud has
  * answered 2xx, or refused it for good (`pendingConfirmSettled`), it is no
- * longer kept. Throws when it failed: otherwise it stays kept. */
+ * longer kept. Throws when it failed: otherwise it stays kept. A confirm
+ * that may go through in a moment (no answer, the gateway still finishing,
+ * a busy cloud) is sent again a few times first, while the page says the
+ * payment was received. */
 async function sendPendingConfirm(user, pending) {
   const forget = () =>
     writePendingConfirms(withoutPendingConfirm(readPendingConfirms(), pending.transactionId));
-  try {
-    const done = await confirmPaddlePayment(user, pending.transactionId);
-    forget();
-    return done;
-  } catch (err) {
-    if (pendingConfirmSettled(err?.status, err?.code)) forget();
-    throw err;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const done = await confirmPaddlePayment(user, pending.transactionId);
+      forget();
+      return done;
+    } catch (err) {
+      if (pendingConfirmSettled(err?.status, err?.code)) {
+        forget();
+        throw err;
+      }
+      if (attempt >= CONFIRM_RETRY_MS.length || !confirmRetrySoon(err?.status, err?.code)) throw err;
+      console.warn("confirm payment, trying again:", err?.message || err);
+      showError("");
+      showOk(T("acct_pay_received", "Payment received — refreshing your plan…"));
+      await pause(CONFIRM_RETRY_MS[attempt]);
+    }
   }
 }
 
@@ -744,11 +806,12 @@ async function sendKeptConfirms(user) {
     if (confirmsSent.has(pending.transactionId)) continue;
     confirmsSent.add(pending.transactionId);
     try {
-      showOk(planUntilText(await sendPendingConfirm(user, pending)));
+      showConfirmed(await sendPendingConfirm(user, pending), pending.transactionId);
       confirmed = true;
     } catch (err) {
       console.warn("confirm payment:", err?.message || err);
-      showError(confirmFailedText());
+      showOk("");
+      showError(confirmFailedText(err, pending.transactionId));
     }
   }
   return confirmed;
@@ -1008,22 +1071,33 @@ function formatInrPaise(paise) {
   return T("price_per_year", "₹{amount}/yr ex-tax").replace("{amount}", Math.round(paise / 100).toLocaleString("en-IN"));
 }
 
-function loadScriptOnce(src) {
+/** Load a script once. One that failed or did not load within `waitMs` is
+ * taken out again, so the next try loads it afresh. */
+function loadScriptOnce(src, waitMs = 20000) {
   return new Promise((resolve, reject) => {
     const existing = document.querySelector(`script[src="${src}"]`);
-    if (existing) {
-      if (existing.dataset.loaded === "1") resolve();
-      else existing.addEventListener("load", () => resolve(), { once: true });
+    if (existing && existing.dataset.loaded === "1") {
+      resolve();
       return;
     }
+    existing?.remove();
     const s = document.createElement("script");
+    const timer = setTimeout(() => {
+      s.remove();
+      reject(new Error(`Timed out loading ${src}`));
+    }, waitMs);
     s.src = src;
     s.async = true;
     s.onload = () => {
+      clearTimeout(timer);
       s.dataset.loaded = "1";
       resolve();
     };
-    s.onerror = () => reject(new Error(`Failed to load ${src}`));
+    s.onerror = () => {
+      clearTimeout(timer);
+      s.remove();
+      reject(new Error(`Failed to load ${src}`));
+    };
     document.head.appendChild(s);
   });
 }
@@ -1072,13 +1146,21 @@ function onPaddleCompleted(ev) {
   const user = auth.currentUser;
   void (async () => {
     try {
-      if (!pendingConfirmsFor([paid], user?.uid).length) return;
+      if (!pendingConfirmsFor([paid], user?.uid).length) {
+        // Paid as an account that is no longer the one signed in here.
+        showOk("");
+        showError(confirmFailedText({ status: 401, code: "unauthorized" }, paid.transactionId));
+        return;
+      }
       confirmsSent.add(paid.transactionId);
-      showOk(planUntilText(await sendPendingConfirm(user, paid)));
+      const done = await sendPendingConfirm(user, paid);
       await syncCloudAccount(user);
+      // After the account repaint, which may clear the page's messages.
+      showConfirmed(done, paid.transactionId);
     } catch (err) {
       console.warn("confirm payment:", err?.message || err);
-      showError(confirmFailedText());
+      showOk("");
+      showError(confirmFailedText(err, paid.transactionId));
       void syncCloudAccount(user);
     } finally {
       setBusy(false);
@@ -1090,10 +1172,17 @@ function onPaddleCompleted(ev) {
  * set up once per page: its callback reads who is signed in at the event. */
 async function openPaddleOverlay(transactionId, billingCfg) {
   const token = billingCfg?.paddle_client_token;
-  if (!token) throw new Error("Paddle client token missing from billing config");
-  await loadScriptOnce("https://cdn.paddle.com/paddle/v2/paddle.js");
+  if (!token) throw new CloudRefusal({ error: "Paddle client token missing from billing config", code: "provider_unavailable" }, 0, "Billing config");
+  // Blocked or unreachable Paddle.js (an ad blocker, a network filter):
+  // "the payment window could not open", not a general failure.
+  const payWindow = (why) => new CloudRefusal({ error: why, code: "pay_window" }, 0, "Paddle.js");
+  try {
+    await loadScriptOnce("https://cdn.paddle.com/paddle/v2/paddle.js");
+  } catch (err) {
+    throw payWindow(err?.message || "Paddle.js did not load");
+  }
   const Paddle = window.Paddle;
-  if (!Paddle) throw new Error("Paddle.js failed to initialize");
+  if (!Paddle) throw payWindow("Paddle.js failed to initialize");
   window.__kumkajCheckoutPaid = false;
   window.__kumkajCheckoutFailed = false;
   window.__kumkajCheckoutTxn = transactionId;
@@ -1117,9 +1206,9 @@ async function openPaddleOverlay(transactionId, billingCfg) {
           console.warn("paddle checkout:", name, ev?.error?.detail || ev?.data?.error?.detail || ev?.data?.message || "");
           showOk("");
           showError(
-            T("acct_pay_failed_detail", "{detail}. Your plan was not changed.").replace(
-              "{detail}",
-              T("acct_pay_declined", "Payment was declined or failed")
+            T(
+              "acct_pay_declined_retry",
+              "The payment did not go through, so no money was taken and your plan is unchanged. You can try again in the payment window with another card or method."
             )
           );
           setBusy(false);
@@ -1232,7 +1321,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
         (typeof body.url === "string"
           ? new URL(body.url, window.location.origin).searchParams.get("_ptxn")
           : null);
-      if (!txn) throw new Error("Checkout missing Paddle transaction id");
+      if (!txn) throw new CloudRefusal({ error: "Checkout missing Paddle transaction id", code: "internal" }, 0, "Checkout");
       // Who pays what: read when Paddle says "completed".
       checkoutLine = paying;
       checkoutPayer = user.uid;

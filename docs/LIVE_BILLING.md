@@ -166,8 +166,19 @@ The shop id is on the account page's "Your shops" card (`/shop?books=<id>`).
 - **Refunds and chargebacks** are made in the Paddle dashboard by a person,
   who then removes the shop's year with the command above (a refund does
   not take it away by itself).
-- A payment that changed nothing (`superseded`, or a renewal from a checkout
-  made before 2026-12-20) is a warning line in the API log: search for
-  `credit or refund it by hand` and `renewal charged and NOT applied`.
+- A payment that changed nothing (`superseded`: the shop's plan changed after
+  the checkout started, or the amount paid was not the checkout's price) is
+  mailed once to the payer ("we received your payment … we will write to you
+  within 2 working days to apply or refund it", with the Paddle reference) and
+  to support (`MAIL_SUPPORT_TO`, default support@gotigin.com) with the
+  account, shop and checkout ids; the account page says the same. Settle it
+  within 2 working days: refund in Paddle, or apply it with the support
+  commands above. It is also a warning line in the API log (`credit or refund
+  it by hand`). A renewal from a checkout made before 2026-12-20 is only a log
+  line: search for `renewal charged and NOT applied`.
+- The mails go out only with `MAIL_ENABLED=1` on the service and, for
+  customers, SES production access (step 6); `./live-billing-flip.sh check`
+  shows the service's mail settings. Paddle's own receipt reaches the payer
+  either way.
 - Shops bought with sandbox money in the production database (from testing)
   keep their sandbox years.

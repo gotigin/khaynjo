@@ -23,6 +23,8 @@ pub struct MailConfig {
     pub account_url: String,
     /// When set (e.g. `smtp://127.0.0.1:1025`), send via SMTP instead of SES.
     pub smtp_url: Option<String>,
+    /// Where a payment that needs a person is reported (`MAIL_SUPPORT_TO`).
+    pub support_to: String,
 }
 
 impl MailConfig {
@@ -45,6 +47,10 @@ impl MailConfig {
             smtp_url: std::env::var("MAIL_SMTP_URL")
                 .ok()
                 .filter(|s| !s.is_empty()),
+            support_to: std::env::var("MAIL_SUPPORT_TO")
+                .ok()
+                .filter(|s| s.contains('@'))
+                .unwrap_or_else(|| "support@gotigin.com".into()),
         }
     }
 }
@@ -65,7 +71,46 @@ Manage your account: {url}\n",
         brand = cfg.brand_name,
         product = cfg.product_name,
         plan = plan_title,
-        ends = ends_at_iso,
+        ends = human_date(ends_at_iso),
+        url = cfg.account_url,
+    );
+    (subject, text)
+}
+
+/// "2027-12-21T05:30:00+00:00" as "21 December 2027" (UTC); anything that is
+/// not such a time is shown as it came.
+pub fn human_date(iso: &str) -> String {
+    match chrono::DateTime::parse_from_rfc3339(iso.trim()) {
+        Ok(t) => t.with_timezone(&chrono::Utc).format("%-d %B %Y").to_string(),
+        Err(_) => iso.to_string(),
+    }
+}
+
+/// To the payer: the money arrived, it changed nothing yet, a person will
+/// apply or refund it.
+fn payment_held_body(cfg: &MailConfig, plan_title: &str, reference: &str) -> (String, String) {
+    let subject = format!(
+        "{} · {} — we received your payment",
+        cfg.brand_name, cfg.product_name
+    );
+    let text = format!(
+        "{company}\n\
+{brand}\n\
+{product}\n\
+{plan}\n\n\
+We received your payment, but it could not be applied to your shop automatically \
+(the shop's plan changed after this checkout started, or the amount paid was not the \
+checkout's price).\n\n\
+Nothing more is needed from you. Within 2 working days we will write to you to apply \
+it or refund it in full.\n\n\
+Reference: {reference}\n\
+Questions: {support}\n\
+Your account: {url}\n",
+        company = cfg.company_name,
+        brand = cfg.brand_name,
+        product = cfg.product_name,
+        plan = plan_title,
+        support = cfg.support_to,
         url = cfg.account_url,
     );
     (subject, text)
@@ -113,7 +158,7 @@ async fn send_smtp(
         .send(email)
         .await
         .map_err(|e| format!("SMTP send failed: {e:?}"))?;
-    tracing::info!(%to, from = %cfg.from, %host, port, "sent plan confirmation email (SMTP)");
+    tracing::info!(%to, from = %cfg.from, %host, port, %subject, "sent email (SMTP)");
     Ok(())
 }
 
@@ -159,7 +204,7 @@ async fn send_ses(cfg: &MailConfig, to: &str, subject: &str, text: &str) -> Resu
         .send()
         .await
         .map_err(|e| format!("SES send failed: {e:?}"))?;
-    tracing::info!(%to, from = %cfg.from, "sent plan confirmation email (SES)");
+    tracing::info!(%to, from = %cfg.from, %subject, "sent email (SES)");
     Ok(())
 }
 
@@ -169,16 +214,54 @@ pub async fn send_plan_activated(
     plan_title: &str,
     ends_at_iso: &str,
 ) -> Result<(), String> {
+    let (subject, text) = plan_body(cfg, plan_title, ends_at_iso);
+    send(cfg, to, &subject, &text).await
+}
+
+/// A payment that changed nothing (its checkout superseded): the payer is
+/// told it arrived and will be settled by a person, and support is told
+/// what to settle. Each mail is best-effort on its own.
+pub async fn send_payment_held(
+    cfg: &MailConfig,
+    payer: Option<&str>,
+    plan_title: &str,
+    reference: &str,
+    details: &str,
+) -> Result<(), String> {
+    let mut problems = Vec::new();
+    if let Some(to) = payer.filter(|to| to.contains('@')) {
+        let (subject, text) = payment_held_body(cfg, plan_title, reference);
+        if let Err(e) = send(cfg, to, &subject, &text).await {
+            problems.push(format!("payer: {e}"));
+        }
+    }
+    let subject = format!("[action] {} payment to apply or refund: {reference}", cfg.product_name);
+    let text = format!(
+        "A payment changed nothing and was marked superseded. Apply it or refund it, \
+and write to the payer within 2 working days (they were told so).\n\n\
+Reference: {reference}\nPayer: {payer}\nPlan: {plan_title}\n{details}\n",
+        payer = payer.unwrap_or("(no email on the account)"),
+    );
+    if let Err(e) = send(cfg, &cfg.support_to, &subject, &text).await {
+        problems.push(format!("support: {e}"));
+    }
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(problems.join("; "))
+    }
+}
+
+async fn send(cfg: &MailConfig, to: &str, subject: &str, text: &str) -> Result<(), String> {
     if !cfg.enabled {
-        tracing::info!(%to, "MAIL_ENABLED off — skip plan confirmation");
+        tracing::info!(%to, %subject, "MAIL_ENABLED off — mail not sent");
         return Ok(());
     }
     if to.trim().is_empty() || !to.contains('@') {
         return Err("missing recipient email".into());
     }
-    let (subject, text) = plan_body(cfg, plan_title, ends_at_iso);
     if let Some(smtp) = cfg.smtp_url.as_deref() {
-        return send_smtp(cfg, smtp, to, &subject, &text).await;
+        return send_smtp(cfg, smtp, to, subject, text).await;
     }
     // Dev = complete local: a development (debug) build never sends real mail through SES.
     // Production images are release builds (Dockerfile: cargo build --release).
@@ -186,12 +269,25 @@ pub async fn send_plan_activated(
         tracing::warn!(%to, "development build without MAIL_SMTP_URL — not sending through SES (the dev stack starts Mailpit)");
         return Ok(());
     }
-    send_ses(cfg, to, &subject, &text).await
+    send_ses(cfg, to, subject, text).await
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn mail_dates_are_written_for_people() {
+        assert_eq!(human_date("2027-12-21T05:30:00+00:00"), "21 December 2027");
+        assert_eq!(human_date("2027-01-02T23:30:00+05:30"), "2 January 2027");
+        assert_eq!(human_date("soon"), "soon");
+        let cfg = MailConfig::from_env();
+        let (_, text) = plan_body(&cfg, "Live cloud", "2027-12-21T05:30:00.123+00:00");
+        assert!(text.contains("until 21 December 2027."), "{text}");
+        let (subject, text) = payment_held_body(&cfg, "Live cloud", "txn_01abc");
+        assert!(subject.contains("we received your payment"));
+        assert!(text.contains("txn_01abc") && text.contains("refund"), "{text}");
+    }
 
     #[test]
     fn parse_smtp_url_host_port() {

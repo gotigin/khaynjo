@@ -60,6 +60,30 @@ async fn send_activation_mail(
 /// changes nothing: `subscription.*`, another app's event, and a completed
 /// payment no checkout of this service carries (kept as handled, and logged
 /// for a person).
+/// A payment that changed nothing: tell the payer and support (once).
+async fn send_held_mail(
+    state: &AppState,
+    checkout: &db::CheckoutRow,
+    reference: &str,
+) -> Result<(), String> {
+    let account = db::account_by_id(&state.pool, checkout.account_id)
+        .await
+        .map_err(|e| e.to_string())?;
+    let title = db::plan_by_id(&state.pool, &checkout.plan_id)
+        .await
+        .map_err(|e| e.to_string())?
+        .map(|p| p.title)
+        .unwrap_or_else(|| checkout.plan_id.clone());
+    let details = format!(
+        "account: {}\nshop: {}\ncheckout: {}\nfound by: the Paddle webhook",
+        checkout.account_id,
+        checkout.books_id.map(|b| b.to_string()).unwrap_or_else(|| "(none)".into()),
+        checkout.checkout_id,
+    );
+    let email = account.and_then(|a| a.email);
+    mail::send_payment_held(&state.mail, email.as_deref(), &title, reference, &details).await
+}
+
 pub async fn handle_paddle_webhook(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
@@ -187,6 +211,12 @@ pub async fn handle_paddle_webhook(
     if outcome == Activation::Activated {
         if let Err(e) = send_activation_mail(state.as_ref(), checkout.account_id, &checkout.plan_id, checkout.books_id).await {
             tracing::warn!(account_id = %checkout.account_id, error = %e, "plan confirmation email failed");
+        }
+    }
+    if outcome == Activation::SupersededNow {
+        let reference = data.get("id").and_then(Value::as_str).unwrap_or(event_id);
+        if let Err(e) = send_held_mail(state.as_ref(), &checkout, reference).await {
+            tracing::warn!(account_id = %checkout.account_id, error = %e, "payment-held email failed");
         }
     }
     received()

@@ -2080,7 +2080,7 @@ mod pg_tests {
         assert_eq!(sync_decision(&pool, shop, SyncOp::Push).await.unwrap(), SyncGate::Allow);
 
         let late = activate(&pool, owner, "support_only", older, &format!("pay.{older}")).await.unwrap();
-        assert_eq!(late, crate::billing::Activation::Superseded);
+        assert_eq!(late, crate::billing::Activation::SupersededNow);
         let row = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
         assert_eq!(row.plan_id, "live_cloud", "the older checkout replaced the newer entitlement");
         assert_eq!(sync_decision(&pool, shop, SyncOp::Push).await.unwrap(), SyncGate::Allow);
@@ -2675,7 +2675,7 @@ mod pg_tests {
                 crate::billing::confirm_fetched_transaction(&pool, &me, &txn, &paid(&txn, currency, subtotal, discount))
                     .await
                     .unwrap();
-            assert_eq!(outcome, crate::billing::Activation::Superseded, "{what}");
+            assert_eq!(outcome, crate::billing::Activation::SupersededNow, "{what}");
             assert!(shop_entitlement_for(&pool, shop).await.unwrap().is_none(), "{what} entitled the shop");
             assert_eq!(checkout_by_id(&pool, made).await.unwrap().unwrap().status, "superseded", "{what}");
         }
@@ -2772,7 +2772,7 @@ mod pg_tests {
         let year = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
 
         let late = activate(&pool, owner, "support_only", support, &format!("pay.{support}")).await.unwrap();
-        assert_eq!(late, crate::billing::Activation::Superseded, "support only replaced live cloud in force");
+        assert_eq!(late, crate::billing::Activation::SupersededNow, "support only replaced live cloud in force");
         let row = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
         assert_eq!((row.plan_id.as_str(), row.ends_at, row.quota_gb), ("live_cloud", year.ends_at, Some(10)));
         assert_eq!(sync_decision(&pool, shop, SyncOp::Push).await.unwrap(), SyncGate::Allow);
@@ -2786,7 +2786,7 @@ mod pg_tests {
             .unwrap();
         let in_grace = checkout(&pool, owner, "support_only", Some(shop)).await;
         let got = activate(&pool, owner, "support_only", in_grace, &format!("pay.{in_grace}")).await.unwrap();
-        assert_eq!(got, crate::billing::Activation::Superseded, "support only replaced live cloud in its grace");
+        assert_eq!(got, crate::billing::Activation::SupersededNow, "support only replaced live cloud in its grace");
         assert_eq!(shop_entitlement_for(&pool, shop).await.unwrap().unwrap().plan_id, "live_cloud");
 
         // Once live cloud has ended, support only is what the shop has.
@@ -2827,7 +2827,7 @@ mod pg_tests {
         assert_eq!((before.0.as_str(), before.1), ("live_cloud", Some(live)));
 
         let late = activate(&pool, owner, "support_only", support, &format!("pay.{support}")).await.unwrap();
-        assert_eq!(late, crate::billing::Activation::Superseded, "a payment that wrote nothing said it activated");
+        assert_eq!(late, crate::billing::Activation::SupersededNow, "a payment that wrote nothing said it activated");
         assert_eq!(template(pool.clone()).await, before);
         assert_eq!(shop_entitlement_for(&pool, shop).await.unwrap().unwrap().plan_id, "live_cloud");
         assert_eq!(checkout_by_id(&pool, support).await.unwrap().unwrap().status, "superseded");
@@ -2842,7 +2842,7 @@ mod pg_tests {
     #[tokio::test]
     #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
     async fn pg_account_support_never_replaces_a_plan_that_has_support() {
-        use crate::billing::Activation::{Activated, Superseded};
+        use crate::billing::Activation::{Activated, SupersededNow as Superseded};
         let pool = pool().await;
         let owner = signed_up(&pool).await;
         let shop = book(&pool, owner).await;

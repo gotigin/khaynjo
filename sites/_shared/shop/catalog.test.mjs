@@ -11,6 +11,8 @@ import {
   autoCheckoutStep,
   booksIdAtOpen,
   checkoutRefusalText,
+  confirmFailureText,
+  confirmRetrySoon,
   shopRowView,
   booksIdFromSearch,
   booksIdToKeep,
@@ -987,7 +989,24 @@ assert.equal(checkoutRefusalText("unauthorized")[0], "acct_err_signed_out");
 assert.equal(checkoutRefusalText("provider_unavailable")[0], "acct_billing_off");
 assert.equal(checkoutRefusalText("agent_not_found")[0], "acct_agent_not_found");
 assert.equal(checkoutRefusalText(null)[0], "acct_err_cloud_unreachable", "no answer at all");
-assert.equal(checkoutRefusalText("something_new")[0], "acct_checkout_failed", "an unknown code keeps the general text");
+assert.equal(checkoutRefusalText("something_new")[0], "acct_err_payment_service", "an unknown code: try again later");
+assert.equal(checkoutRefusalText("http_503")[0], "acct_err_payment_service", "a failing cloud: try again later");
+assert.equal(checkoutRefusalText("internal")[0], "acct_err_payment_service");
+assert.equal(checkoutRefusalText("pay_window")[0], "acct_err_pay_window", "Paddle.js did not load");
+
+// --- A payment the gateway took that the cloud has not confirmed.
+for (const [status, code] of [[0, ""], [undefined, undefined], [502, "http_502"], [503, ""], [400, "payment_not_completed"], [502, "gateway"], [500, "internal"]]) {
+  assert.equal(confirmRetrySoon(status, code), true, `${status} ${code}: try again soon`);
+}
+for (const [status, code] of [[401, "unauthorized"], [404, "checkout_not_found"], [403, "transaction_other_account"], [400, "invalid_transaction_id"]]) {
+  assert.equal(confirmRetrySoon(status, code), false, `${status} ${code}: no use trying again now`);
+}
+assert.equal(confirmFailureText(401, "unauthorized")[0], "acct_pay_sign_in_again");
+assert.equal(confirmFailureText(404, "checkout_not_found")[0], "acct_pay_unmatched");
+assert.equal(confirmFailureText(403, "transaction_other_account")[0], "acct_pay_unmatched");
+assert.equal(confirmFailureText(0, "")[0], "acct_pay_confirm_later");
+assert.equal(confirmFailureText(400, "payment_not_completed")[0], "acct_pay_confirm_later");
+assert.ok(confirmFailureText(404, "checkout_not_found")[1].includes("{ref}"), "the person can quote the payment");
 
 // --- One row per shop on the account page: the shop's own plan.
 {

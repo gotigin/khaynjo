@@ -79,6 +79,15 @@ cmd_check() {
     --query '{verified:VerifiedForSendingStatus,dkim:DkimAttributes.Status}' --output table || echo "   khaynjo.com is not an SES identity"
   note "SSM parameters under $SSM_PREFIX (names only)"
   aws ssm get-parameters-by-path --path "$SSM_PREFIX" --query 'Parameters[].Name' --output text || true
+  note "Mail settings of the running service (khaynjo-cloud/khaynjo-cloud; names and plain values only)"
+  local td
+  td="$(aws ecs describe-services --cluster khaynjo-cloud --services khaynjo-cloud --query 'services[0].taskDefinition' --output text 2>/dev/null || true)"
+  if [[ "$td" == arn:* ]]; then
+    aws ecs describe-task-definition --task-definition "$td" \
+      --query 'taskDefinition.containerDefinitions[0].environment[?starts_with(name, `MAIL_`) || name == `BILLING_MODE`]' --output table || true
+  else
+    echo "   service khaynjo-cloud not found in cluster khaynjo-cloud"
+  fi
   note "The API"
   curl -sS -m 10 "$API_BASE/healthz"; echo
 }

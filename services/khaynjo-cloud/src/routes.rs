@@ -647,6 +647,22 @@ async fn billing_confirm(
                     tracing::warn!(error = %e, "confirm: plan confirmation email failed");
                 }
             }
+            // Paid for nothing: the payer and support hear of it once.
+            if outcome == billing::Activation::SupersededNow {
+                let reference = body.transaction_id.trim();
+                let details = format!("account: {}\nfound by: the account page's confirm", account.account_id);
+                if let Err(e) = crate::mail::send_payment_held(
+                    &state.mail,
+                    account.email.as_deref(),
+                    &title,
+                    reference,
+                    &details,
+                )
+                .await
+                {
+                    tracing::warn!(error = %e, "confirm: payment-held email failed");
+                }
+            }
             Json(serde_json::json!({
                 "ok": true,
                 "plan_id": plan_id,
