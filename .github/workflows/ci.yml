@@ -51,6 +51,8 @@ jobs:
         env:
           KHAYNJO_TEST_DATABASE_URL: postgres://postgres:t@127.0.0.1:5439/postgres
         run: cargo test -- --include-ignored --test-threads=1
+      - name: Live billing script (stand-in aws and curl)
+        run: ./scripts/test-live-billing-flip.sh
 
   app:
     runs-on: ubuntu-latest

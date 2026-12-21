@@ -40,17 +40,20 @@ secret_prompt() { # name, prefix it must start with -> prints nothing, sets REPL
   [[ -z "${2:-}" || "$value" == "$2"* ]] || die "$1 must start with $2 (a sandbox value here would take no money)"
   REPLY="$value"
 }
-put_secret() { # parameter name, value — the value reaches the AWS CLI through a private file, never argv
-  # (A <(...) pipe does not work here: AWS CLI v2 reads file:// inputs more than once and sees it empty.)
-  local dir json
+aws_json() { # json, aws args... — runs `aws <args> --cli-input-json file://<private file>`.
+  # AWS CLI v2 reads a file:// input more than once, so a <(...) pipe arrives empty the
+  # second time ("Invalid JSON received"). A 0600 file in a private dir is read fine and
+  # keeps the JSON (secret values included) out of argv; it is removed right after.
+  local json="$1" dir status=0; shift
   dir="$(umask 077 && mktemp -d)"
-  json="$dir/param.json"
-  (umask 077 && jq -n --arg n "$1" --arg v "$2" \
-    '{Name:$n,Value:$v,Type:"SecureString",Overwrite:true}' >"$json")
-  if ! aws ssm put-parameter --cli-input-json "file://$json" >/dev/null; then
-    rm -rf "$dir"; die "could not store $1 in SSM (see above)"
-  fi
+  (umask 077 && printf '%s' "$json" >"$dir/input.json")
+  aws "$@" --cli-input-json "file://$dir/input.json" || status=$?
   rm -rf "$dir"
+  return "$status"
+}
+put_secret() { # parameter name, value
+  aws_json "$(jq -n --arg n "$1" --arg v "$2" '{Name:$n,Value:$v,Type:"SecureString",Overwrite:true}')" \
+    ssm put-parameter >/dev/null || die "could not store $1 in SSM (see above)"
   echo "   stored $1"
 }
 paddle_post() { # path, json body; API key in $PADDLE_KEY
@@ -220,7 +223,9 @@ cmd_ecs() {
        <(printf '%s' "$patched" | jq -S '.containerDefinitions[0] | {environment: (.environment // [] | sort_by(.name)), secrets: (.secrets // [] | sort_by(.name))}') || true
   confirm "Register this as a new revision and deploy it to $service (real money from then on)?"
   local new
-  new="$(aws ecs register-task-definition --cli-input-json "file://"<(printf '%s' "$patched") --query 'taskDefinition.taskDefinitionArn' --output text)"
+  new="$(aws_json "$patched" ecs register-task-definition --query 'taskDefinition.taskDefinitionArn' --output text)" \
+    || die "AWS refused the new task definition (see above); nothing was deployed"
+  [[ "$new" == arn:aws:ecs:* ]] || die "no task definition ARN came back; nothing was deployed"
   aws ecs update-service --cluster "$cluster" --service "$service" --task-definition "$new" >/dev/null
   note "Deploying $new. Waiting until the service is stable (a few minutes)…"
   aws ecs wait services-stable --cluster "$cluster" --services "$service"
