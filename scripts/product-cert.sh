@@ -127,12 +127,6 @@ run_fast() {
     bash "$ROOT/scripts/check-ui-translations.sh" --app "$app"
     echo "== never-print =="
     bash "$ROOT/apps/$app/scripts/check-tests-never-print.sh"
-    if [[ -f "$ROOT/apps/$app/scripts/fix-rajdhani-images.sh" ]]; then
-      # template.json must be what the looked-at assign table says (no stale
-      # or hand-edited photo); the cargo pin test below checks the table.
-      echo "== rajdhani photos match the assign table =="
-      bash "$ROOT/apps/$app/scripts/fix-rajdhani-images.sh" --check
-    fi
     echo "== cargo test --lib =="
     cargo test -p "$crate" --lib --no-fail-fast
     echo "== cargo test --bins (shell layout / popup oracles) =="

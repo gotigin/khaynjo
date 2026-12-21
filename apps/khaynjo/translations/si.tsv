@@ -26,7 +26,7 @@ settle_cash	මුදල් පියවන්න
 settle_card	කාඩ්පත විසඳන්න
 items	මෙනු සහ මෙනු අයිතම
 nav_items	මෙනුව
-items_help	අයිතමය තට්ටු කර සංස්කරණය කරන්න. «නව අයිතමය» පෝරමය හිස් කරයි. අපේ කෑම සොයන්න හෝ ඔබේ නම/ඡායාරූපය ලියා මිල යොදන්න (0 හරි), පසුව «අයිතමය එක් කරන්න». දැනටමත් ලියා ඇති විකුණුම් අය කළ නමේම තබා ගනී.
+items_help	අයිතමය තට්ටු කර සංස්කරණය කරන්න. «නව අයිතමය» පෝරමය හිස් කරයි. දැනටමත් ලියා ඇති විකුණුම් අය කළ නමේම තබා ගනී.
 add_item	අයිතමය එක් කරන්න
 new_item	නව අයිතමය
 adding_item	නව අයිතමයක් එකතු කිරීම
@@ -342,26 +342,6 @@ server_remove_pin_ph	සේවාදායකයක් ඉවත් කිරී
 only_owner_remove_server	සේවාදායකයක් ඉවත් කළ හැක්කේ හිමිකරුට පමණි
 owner_pin_remove_server	මෙම සේවාදායකය ඉවත් කිරීමට හිමිකරු PIN අවශ්‍යයි
 device_setup_help	මෙම උපාංගය වෙළඳසැල (සේවාදායකය) හෝ අතිරේක ටිල් (සේවාලාභියා) විය හැක. එකක් විවෘත කිරීමෙන් අනෙක මැකෙන්නේ නැත. යුගල කළ සේවාලාභියා වෙළඳසැල මතක තබා ගනී — සෑම යළි ඇරඹුමකදීම යුගල කේතය අවශ්‍ය නැත. තවම සේවාදායකය නැත්නම් «උපස්ථය ප්‍රතිසාධනය කරන්න» ඔබ තෝරන ගොනුවෙන් ලෙජර් විවෘත කරයි (පරීක්ෂා සැකසුම් ප්‍රතිසාධනය වැනි).
-app_template_heading	සාප්පු සැකිලි
-app_template_blurb	ආරම්භක මෙනුවක් තෝරන්න. මඟ හැරීම හිස් කඩයක් තබයි.
-app_template_skip	දැනට මග හරින්න
-app_template_status	සේවාදායකය සූදානම් — සැකිල්ලක් ආයාත කරන්න, නැතහොත් මඟ හරින්න
-app_template_importing	{title} අයදුම් කරමින්...
-app_template_downloading	සැකිල්ල බාගත වෙමින්…
-app_template_download_progress	බාගත වෙමින්… {p}% ({d} / {t})
-app_template_download_paused	නැවත ආරම්භ කිරීමට නැවත ආයාත කරන්න — සම්පූර්ණ ගොනු තබා ගනී
-app_template_public_hdr	ආකෘති
-app_template_public_hint	ලැයිස්තුව පූරණය කිරීමට මෙම කොටස විවෘත කරන්න (අන්තර්ජාලය වරක්).
-app_template_code_not_found	ආකෘතිය හමු නොවීය
-app_template_need_internet	සැකිලි බාගත කිරීමට අන්තර්ජාලය අවශ්‍යයි
-app_template_import_selected	තෝරාගත් දේ ආයාත කරන්න
-app_template_import	ආයාත කරන්න
-app_template_from_device	මෙම උපාංගයෙන් ආයාත කරන්න
-app_template_from_device_help	template.json ඇති ෆෝල්ඩරයක් තෝරන්න (shop_defaults.json තිබේ නම් එයත්).
-settings_app_tmpl_note	නැවත ආයාත කිරීමෙන් විකුණුම්, KOT සහ ලෙජර් හිස් වේ, පසුව පැකේජයේ සාප්පු සැකසීම් යෙදේ. මෙනුව පමණක් ඇති සැකිලි: «මෙනුව» → «අයිතම අච්චු».
-app_template_wipe_warn	මෙය පොත්වල වෙළඳ දත්ත (විකුණුම්, KOT, ලෙජර්) හිස් කර සැකිල්ලේ සාප්පු සැකසීම් යොදයි. මෙනුව සහ සැකසුම වෙනස් විය හැක. ඉදිරියට යන්නද?
-app_template_wipe_continue	දිගටම කරගෙන යන්න
-app_template_wipe_cancel	අවලංගු කරන්න
 currency	මුදල්
 backup	උපස්ථ
 use	භාවිතා කරන්න
@@ -465,15 +445,15 @@ copy_report	වාර්තාව පිටපත් කරන්න
 counted_cash_ph	ලාච්චුවේ ගණන් කළ මුදල්
 country_tax	රට සහ බදු
 tax_chrome	මුදල් ලේඛනයේ බදු ලේබල
-tax_chrome_help	අක්‍රිය විට, ඇණවුම් මේසය GST/බදු ඇස්තමේන්තු පේළි සහ මිලෙහි-GST ස්ථාන දරන්නන් සඟවයි. බදු අනුපාත සහ රට සහ බදු සැකසීම් පවතී — ඕනෑම වේලාවක ලේබල් නැවත සක්‍රිය කරන්න. සමහර සාප්පු සැකිලි මෙය අක්‍රියව ආරම්භ වේ.
+tax_chrome_help	අක්‍රිය විට, ඇණවුම් මේසය GST/බදු ඇස්තමේන්තු පේළි සහ මිලෙහි-GST ස්ථාන දරන්නන් සඟවයි. බදු අනුපාත සහ රට සහ බදු සැකසීම් පවතී — ඕනෑම වේලාවක ලේබල් නැවත සක්‍රිය කරන්න.
 tax_chrome_on	පෙන්වන්න
 tax_chrome_off	සඟවන්න
 tax_invoice_till	මුදල් ලේඛනයේ බදු ඉන්වොයිසිය
-tax_invoice_help	අක්‍රිය විට, බිල්පත් මුදල් සටහන් පමණක් වන අතර ඇණවුම් මේසයේ බදු ඉන්වොයිසිය / මුදල් සටහන බොත්තම් සැඟවේ. සමහර සාප්පු සැකිලි මෙය අක්‍රියව ආරම්භ වේ — බදු ඉන්වොයිසිය නැවත තෝරා ගැනීමට පෙන්වන්න ඕනෑම වේලාවක සක්‍රිය කරන්න.
+tax_invoice_help	අක්‍රිය විට, බිල්පත් මුදල් සටහන් පමණක් වන අතර ඇණවුම් මේසයේ බදු ඉන්වොයිසිය / මුදල් සටහන බොත්තම් සැඟවේ.
 tax_invoice_on	පෙන්වන්න
 tax_invoice_off	සඟවන්න
 pay_methods	ගෙවීම් ක්රම
-pay_methods_help	ගෙවීම ලබාගන්න හි කුමන බොත්තම් පෙනේද. මුදල් සැමවිටම පවතී. සමහර සාප්පු සැකිලි මුදල් පමණක් සමඟ ආරම්භ වේ — UPI / කාඩ්පත / ණය / බෙදීම මෙතැනින් නැවත සක්‍රිය කරන්න.
+pay_methods_help	ගෙවීම ලබාගන්න හි කුමන බොත්තම් පෙනේද. මුදල් සැමවිටම පවතී.
 create_backup	උපස්ථ සාදන්න
 credit_limit_heading	ණය සීමාව (තෝරාගත් පාරිභෝගිකයා හෝ සැපයුම්කරු)
 delete_party	තෝරාගත් පාරිභෝගිකයා හෝ සැපයුම්කරු මකන්න
@@ -1023,7 +1003,6 @@ floor_in_kitchen	කුස්සියේ
 floor_eating	පිළිගැන්වූවා
 new_category_row	නව ප්‍රවර්ගය - ඔබ අයිතමය සුරකින විට සාදනු ලැබේ
 your_category	ඔබේ ප්‍රවර්ගය
-suggested_category	යෝජිත - අපේ කෑම වලින්
 category_search_ph	ප්‍රවර්ගය - ඔබගේ සොයන්න හෝ අලුත් එකක් ටයිප් කරන්න
 line_sent_state	කුස්සියට යැව්වා
 cancel_item_short	අවලංගු කරන්න
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	මිල ({tax} ඇතුළුව)
 cancel_needs_table	මෙම ඇණවුම කුස්සියේ ඇති පසු අවලංගු කිරීමට භෝජන ශාලා තිරයෙන් (කෑම මේසයක්) විවෘත කරන්න - කවුන්ටරය KOTs ඔබ මුදල් ගෙවන තෙක් ටිකට් පතේ රැඳී සිටින්න
 taxable_value	බදු ගෙවිය හැකි වටිනාකම
 gst_inside_price_note	({tax} ඇතුළුව)
-template_need_download	කෑම වර්ගවල පොදු ඡායාරූප රාක්කය (~1,459 කෑම වර්ග) බාගෙන, පසුව නැති නම් ඔබේ මෙනුවට ආයාත කරන්න.
-template_info	{c} ප්‍රවර්ග සහ ඡායාරූප සහිත {d} කෑම වර්ග, එකතු කිරීමට සූදානම්. මිල ගණන් රුපියල් 0 කින් ආරම්භ වේ — පසුව ඔබට සකසන්න.
-template_importing	මෙනුව ආයාත කරමින්...
 template_import_progress	ආනයනය කරමින්… {d}/{t}
-template_done	අපගේ අච්චුවේ සෑම කෑමක්ම ඔබේ මෙනුවේ ඇත.
-template_imported	{d} කෑම වර්ග සහ {c} ප්‍රවර්ග එකතු කරන ලදී — මෙම තිරය මත ඒවායේ මිල සකසන්න
-client_template_imported	{title} සිට {d} කෑම වර්ග සහ {c} කාණ්ඩ එකතු කරන ලදී
 resv_heading	වෙන් කිරීම්
 resv_name_ph	අමුත්තන්ගේ නම
 resv_phone_ph	දුරකථනය (විකල්ප)
@@ -1243,9 +1216,6 @@ money_lane_bill	බිල්පත: {lane}
 sel_copy	පිටපත් කරන්න
 sel_select_all	සියල්ල තෝරන්න
 sel_copied	පිටපත් කළා
-items_tmpl_khaynjo	Khaynjo අයිතම සැකිල්ල
-items_tmpl_named	{name} සැකිල්ල
-app_tmpl_named	{name} යෙදුම් සැකිල්ල
 stamp_on	මුද්දරය: ගොනුවේ
 pay_qr_on	ගෙවීම් QR: ගොනුවේ
 pay_qr_off	ගෙවීම් QR: කිසිවක් නැත
@@ -1254,9 +1224,6 @@ printers_found_none	මුද්‍රණ යන්ත්‍ර හමු නො
 nav_loading	පූරණය වෙමින්…
 kot_copy_from	මෙයින් පිටපත් කරන්න
 kot_copy_from_help	එම වර්ගයේ සෑම පේළියකම ප්‍රමාණය, ඝනකම සහ පෙළගැස්ම මෙයට පිටපත් කරයි. මෙම වර්ගය එහිම බැනරය, අයිතම උපසර්ගය සහ කපා හැරීම තබා ගනී. තබා ගැනීමට KOT ආකෘතිය සුරකින්න.
-items_tmpl_heading	අයිතම අච්චු
-items_tmpl_help	ඔබේ මෙනුව සඳහා කෑම, කාණ්ඩ සහ ඡායාරූප. වෙළඳසැල් සැකසුම් සහ කාර්ය මණ්ඩලය එලෙසම පවතී.
-public_tmpl_help	ඕනෑම කෙනෙකුට බාගත කළ හැකි ආරම්භක මෙනු. වරක් අන්තර්ජාලය අවශ්‍යයි.
 msg_storage_not_ready	ගබඩාව සූදානම් නැත
 msg_storage_restart	ගබඩාව සූදානම් නැත — යෙදුම නැවත ආරම්භ කරන්න
 msg_staff_name_needed	කාර්ය මණ්ඩල නමක් හෝ පරිශීලක නාමයක් ටයිප් කරන්න, නැතහොත් ලැයිස්තුවෙන් තෝරන්න
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	තවම උපස්ථ නොකළ වෙනස්�
 msg_cloud_waiting_to_apply	යෙදීමට බලා සිටින වලාකුළු වෙනස්කම්: {n}.
 msg_cloud_unsent_and_waiting	දේශීයව නොයැවූ: {unsent}, වලාකුළෙන් යෙදීමට බලා සිටින: {n}.
 msg_cloud_sync_sent_received	වලාකුළු සමමුහුර්තකරණය: යැවූ {n} · ලැබුණු {total} · {state}
-msg_cloud_plan_live_size	සජීවී වලාකුළ · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	සජීවී වලාකුළ · {gb} GB
 msg_cloud_plan_live	සජීවී වලාකුළ
 msg_cloud_plan_paid_until	මෙම සාප්පුවේ වලාකුළු සැලසුම: {plan}, {date} දක්වා ගෙවා ඇත.
 msg_cloud_plan_open_ended	මෙම සාප්පුවේ වලාකුළු සැලසුම: {plan}.
 msg_cloud_plan_in_grace	මෙම සාප්පුවේ වලාකුළු සැලසුම {date} දින අවසන් විය. එය තව කෙටි කාලයක් උපස්ථ කරයි; වලාකුළු සාප්පුව වෙතින් එය අලුත් කරන්න.
+msg_cloud_storage_near	මෙම සාප්පුවේ වලාකුළු ගබඩාව බොහෝ දුරට පිරී ඇත ({used} / {quota} GB). පිරීමට පෙර වලාකුළු සාප්පුව වෙතින් තවත් GB මිලදී ගන්න.
+msg_cloud_storage_full	මෙම සාප්පුවේ වලාකුළු ගබඩාව පිරී ඇත ({used} / {quota} GB). උපස්ථ දිගටම සිදු වේ; කරුණාකර වලාකුළු සාප්පුව වෙතින් තවත් GB මිලදී ගන්න.
+msg_cloud_copies_slowed	මෙම වසරේ වලාකුළෙන් මෙම සාප්පුවේ සම්පූර්ණ බාගැනීම් අවසන්: සැලසුම අලුත් වන තුරු ඊළඟ සම්පූර්ණ බාගැනීම් මන්දගාමී වේ. සාමාන්‍ය සමමුහුර්තයට බලපෑමක් නැත.
 msg_did_not_finish_a_page	"{name}" පිටුවක් අවසන් කළේ නැත
 msg_did_not_finish_the_job	"{name}" මුද්‍රණ කාර්යය අවසන් කළේ නැත
 msg_did_not_start_a_page	"{name}" පිටුවක් ආරම්භ කළේ නැත
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager රූප මු
 msg_android_printmanager_refused_the_job	Android PrintManager මුද්‍රණ කාර්යය ප්‍රතික්ෂේප කළා
 msg_android_has_no_system_printer	කුස්සි ටිකට් සඳහා Android හි පද්ධති මුද්‍රණ ධාවක නැත — «සැකසීම්» → «මුද්‍රණ යන්ත්‍ර» හි ජාල ලිපිනයක් (host:9100) භාවිත කරන්න
 msg_android_print_service_is_only	Android මුද්‍රණ සේවාව ඇත්තේ Android මත පමණි
-msg_app_template_is_not_offered	යෙදුම් සැකිල්ල දැන් ලබා දෙන්නේ නැත
 msg_area_order_saved	ප්‍රදේශ අනුපිළිවෙල සුරැකිණි
 msg_at_most_custom_bill_lines	උපරිම අභිරුචි බිල්පත් පේළි {n}ක්
 msg_at_most_custom_kot_lines	උපරිම අභිරුචි KOT පේළි {n}ක්
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	වලාකුළු උපස්ථය මකමි�
 msg_device_gone	උපාංගය නැති වී ඇත
 msg_diagnostics_level	රෝග විනිශ්චය මට්ටම: {level}
 msg_diagnostics_not_ready	රෝග විනිශ්චය සූදානම් නැත
-msg_downloaded_shelf_is_empty	බාගත කළ රාක්කය හිස්ය
 msg_encode_webp	WebP කේතනය: {e}
 msg_enter_seconds_as_a_number	තත්පර අංකයක් ලෙස ඇතුළත් කරන්න (3–60)
 msg_factor_must_be_a_number	සාධකය අංකයක් විය යුතුය > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	අමුත්තාගේ නම අවශ්‍යය
 msg_guests_can_t_be_negative	අමුත්තන් ගණන සෘණ විය නොහැක
 msg_guests_must_be_a_whole	අමුත්තන් ගණන පූර්ණ සංඛ්‍යාවක් විය යුතුය
 msg_icon_selected_tap_save_brand	නිරූපකය තෝරා ඇත — «වෙළඳ නාමය සුරකින්න» තට්ටු කරන්න
-msg_importing_the_menu_template_on	සාප්පු උපාංගයට මෙනු සැකිල්ල ආයාත කරමින්…
 msg_items_must_be_a_number	අයිතම ගණන අංකයක් විය යුතුය (1–100)
 msg_local_wipe_done_cloud_delete	දේශීය මැකීම නිමයි; වලාකුළෙන් මැකීමට පුරනය වූ සැසියක් අවශ්‍යයි
 msg_login_saved_for	{who} සඳහා පිවිසුම සුරැකිණි
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	ගෙවීම් QR ඉවත් කළා
 msg_photo_selected	ඡායාරූපය තෝරා ඇත: {file}
 msg_pick_a_category_first	පළමුව කාණ්ඩයක් තෝරන්න
 msg_pick_a_party_first_parties	පළමුව පාර්ශවයක් තෝරන්න («පාර්ශව» ටැබය)
-msg_pick_a_public_template	පොදු සැකිල්ලක් තෝරන්න
 msg_pick_a_staff_member_to	පිටපත් කිරීමට කාර්ය මණ්ඩල සාමාජිකයෙකු තෝරන්න — «හිමිකරු» නොවේ
-msg_pick_a_template	සැකිල්ලක් තෝරන්න
 msg_pick_who_to_edit_first	පළමුව සංස්කරණය කළ යුත්තා තෝරන්න — පසුව «තෝරාගත් ඉවත් කරන්න»
 msg_picker_cancelled	තේරීම අවලංගු කළා
 msg_preset	පෙරසැකසුම: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} සම්පූර්ණ ටිකට් ප�
 msg_empty_file	හිස් ගොනුවකි
 msg_unknown_guest_list	නොදන්නා අමුත්තන් ලැයිස්තුවකි “{other}”
 msg_party_not_found	පාර්ශ්වය හමු නොවීය
-msg_unknown_menu_template	නොදන්නා මෙනු අච්චුවකි “{template_id}”
 msg_csv_must_be_utf_8	CSV ගොනුව UTF-8 පෙළ විය යුතුය
 msg_unknown_bank_movement	නොදන්නා බැංකු ගනුදෙනුවකි
 msg_branch_not_found	ශාඛාව හමු නොවීය
 msg_only_owner_or_admin_can	ඉතිහාසය මැකිය හැක්කේ හිමිකරු හෝ පරිපාලක පමණි
 msg_that_item_is_no_longer	එම අයිතමය තවදුරටත් «අයිතම» තුළ නැත
-msg_private_code_must_be_digits	පුද්ගලික කේතය ඉලක්කම් {PRIVATE_CODE_LEN}ක් විය යුතුය
-msg_private_code_must_be_digits_2	පුද්ගලික කේතයේ තිබිය යුත්තේ ඉලක්කම් පමණි
-msg_unsupported_catalogue_index_schema_want	සහාය නොදක්වන නාමාවලි සුචි ක්‍රමය {n} (අපේක්ෂිත {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	සහාය නොදක්වන නාමාවලි manifest ක්‍රමය {n} (අපේක්ෂිත {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	නාමාවලි manifest එකේ id නැත
-msg_catalogue_manifest_missing_title	නාමාවලි manifest එකේ මාතෘකාව නැත
-msg_template_id_required	අච්චු id අවශ්‍යයි
-msg_unsafe_catalogue_path	අනාරක්ෂිත නාමාවලි මාර්ගය “{rel}”
-msg_download_state	බාගැනීමේ තත්ත්වය: {e}
-msg_checksum_mismatch	පිරික්සුම් එකතුව නොගැළපේ: {rel}
-msg_unsupported_items_index_schema_want	සහාය නොදක්වන අයිතම සුචි ක්‍රමය {n} (අපේක්ෂිත {SCHEMA_V1})
-msg_shelf_packs_are_public_only	රාක්ක පැකේජ පොදු ඒවා පමණි
-msg_stub_template	තාවකාලික අච්චුව: {e}
-msg_catalogue_manifest_missing_template	නාමාවලි manifest එකේ අච්චුව නැත
-msg_template_checksum_mismatch	අච්චුවේ පිරික්සුම් එකතුව නොගැළපේ
-msg_no_template_json_in	{path} තුළ template.json නැත
 msg_currency_scale_overflow	මුදල් ඒකකයේ දශම පරිමාණය ඉක්මවා ගියේය
 msg_amount_overflow	මුදල ඉක්මවා ගියේය
 msg_money_overflow	මුදල් අගය ඉක්මවා ගියේය
@@ -1714,8 +1662,6 @@ msg_invalid_amount	අවලංගු මුදලකි
 msg_too_many_decimal_places	දශමස්ථාන වැඩියි
 msg_invalid_percent	අවලංගු ප්‍රතිශතයකි
 msg_percent_must_be_between_0	ප්‍රතිශතය 0 සහ 100 අතර විය යුතුය
-msg_this_template_is_for_not	මෙම අච්චුව {app} සඳහා ය, Khaynjo සඳහා නොවේ
-msg_this_template_needs_a_newer	මෙම අච්චුවට නවතම Khaynjo අවශ්‍යයි — පළමුව යෙදුම යාවත්කාලීන කරන්න
 msg_windows_did_not_allow_it	Windows එයට ඉඩ දුන්නේ නැත (පරිපාලක ඉල්ලීම ප්‍රතික්ෂේප විය)
 msg_the_firewall_rule_was_not	ෆයර්වෝල් රීතිය එක් නොකළේය — මෙම PC එකේ පරිපාලක ගිණුම හසුරුවන තැනැත්තාගෙන් අසන්න
 msg_no_admin_prompt_on_this	මෙම පරිගණකයේ පරිපාලක ඉල්ලීමක් නැත (pkexec: {e}) — එහි ෆයර්වෝලයේ TCP {DEFAULT_PORT} සහ UDP {DISCOVERY_PORT} විවෘත කරන්න
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 සිට 20 වැනි අංක භාවිත 
 msg_add_at_most_200_tables	එක් වරකට උපරිම මේස 200ක් එක් කරන්න
 msg_stock_move_missing_id	stock.move: id නැත
 msg_stock_ran_out_while_charging	{product_id} අය කරමින් සිටියදී තොග අවසන් විය
-msg_read	{path} කියවීම: {e}
-msg_write	{path} ලිවීම: {e}
-msg_only_the_owner_can_export	සාප්පුව අච්චුවක් ලෙස අපනයනය කළ හැක්කේ හිමිකරුට පමණි
-msg_is_not_empty	{path} හිස් නැත
-msg_scheme_names_an_item_that	{scheme} යෝජනා ක්‍රමය තවදුරටත් මෙනුවේ නැති අයිතමයක් සඳහන් කරයි
-msg_no_usable_template_json_in	{path} තුළ භාවිත කළ හැකි template.json නැත: {e}
-msg_tax_rate_must_be_between_2	බදු අනුපාතය {name}: 0% සහ 100% අතර විය යුතුය
-msg_recipe_names_not_in_this	{dish}: වට්ටෝරුව {item} සඳහන් කරයි — මෙම අච්චුවේ නැත
-msg_scheme_no_item_named	{scheme} යෝජනා ක්‍රමය: {name} නමින් අයිතමයක් නැත
-msg_shop_logo	සාප්පු ලාංඡනය: {e}
-msg_unknown_staff_role	නොදන්නා කාර්ය මණ්ඩල භූමිකාවකි “{role}”
-msg_unknown_kot_slip_in_shop	shop_defaults.json තුළ නොදන්නා kot_slip “{other}”
 msg_write_thumb	කුඩා රූපය ලිවීම: {e}
 msg_type_the_amount_first	පළමුව මුදල ටයිප් කරන්න
 msg_only_one_way_can_be	හිස්ව තැබිය හැක්කේ එක් ක්‍රමයක් පමණි (ඉතිරිය එයට යයි)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	ඒකක පරිවර්තනයක් එක
 msg_xtill_adjust_stock	තොගය සකසන්න
 msg_xtill_allergens	ආසාත්මිකතා කාරක වෙනස් කරන්න
 msg_xtill_amend_sales	විකුණුම් සංශෝධනය කරන්න
-msg_xtill_apply_app_template	යෙදුම් අච්චුව යොදන්න
-msg_xtill_apply_shop_defaults	සාප්පුවේ පෙරනිමි යොදන්න
 msg_xtill_apply_start_template	ආරම්භක අච්චුව යොදන්න
 msg_xtill_area_picker	ප්‍රදේශය තෝරන්න
 msg_xtill_ask_for_the_bill	බිල්පත ඉල්ලන්න
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	කෑම මේසය හිස් කරන්න
 msg_xtill_frequent_items_settings	නිතර භාවිත අයිතම සැකසුම් වෙනස් කරන්න
 msg_xtill_hold_course	පාඨමාලාව රඳවන්න
 msg_xtill_import_a_branch_day	ශාඛා දිනයක් ආයාත කරන්න
-msg_xtill_import_a_menu_template	මෙනු අච්චුවක් ආයාත කරන්න
 msg_xtill_import_aggregator_orders	එකතු කිරීමේ ඇණවුම් ආයාත කරන්න
 msg_xtill_import_from_csv	CSV වෙතින් ආයාත කරන්න
-msg_xtill_import_the_menu_template	මෙම මෙනු අච්චුව ආයාත කරන්න
 msg_xtill_import_transfer	මාරු කිරීම ආයාත කරන්න
 msg_xtill_issue_voucher	වවුචරය නිකුත් කරන්න
 msg_xtill_log_expenses	වියදම් සටහන් කරන්න
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	සාප්පුව ඛයින්ජෝ වලාක�
 msg_cloud_restore_other_device	මෙම සාප්පුව තවමත් වෙනත් උපාංගයක විවෘතව ඇත. එම උපාංගය නවතින තුරු මෙය එහි වෙනස්කම් පමණක් ලබයි.
 msg_cloud_restore_downloading	ඛයින්ජෝ වලාකුළෙන් සාප්පුව බාගත වෙමින්…
 msg_cloud_restore_has_books	මෙම සාප්පුවේම ගිණුම් පොත් මෙහි දැනටමත් ඇත, එබැවින් එයට වෙනත් සාප්පුවක් ආපසු ගෙනිය නොහැක.
+cloud_copy_heading	ක්ලවුඩ් පිටපත
+cloud_copy_help	හිමිකරුට පමණි, සාප්පුවේ Server මත. මේවා ක්ලවුඩ් පිටපත පමණක් වෙනස් කරයි; මෙම උපාංගය සියල්ල තබා ගනී. ඉතිහාසය හිස් කිරීම දිනයට පෙර විකුණුම්, ලෙජර සහ තොග චලන ඉවත් කර තොගය සහ ණය සඳහා ආරම්භක ශේෂ තබා ගනී. බදු නීතිය වාර්තා වසර ගණනක් තබා ගැනීමට අවශ්‍ය විය හැක (ඉන්දියාවේ සාමාන්‍යයෙන් 6–8): පළමුව උපස්ථයක් සාදන්න.
+cloud_clear_date_ph	මෙම දිනයට පෙර ක්ලවුඩ් ඉතිහාසය හිස් කරන්න (YYYY-MM-DD)
+cloud_ctl_pin_ph	හිමිකරු PIN
+cloud_ctl_confirm_ph	බොත්තමේ ඇති වචන ටයිප් කරන්න
+cloud_clear_btn	ඉතිහාසය හිස් කරන්න · CLEAR CLOUD
+cloud_photos_btn	ඡායාරූප මකන්න · DELETE PHOTOS
+cloud_shop_btn	ක්ලවුඩ් සාප්පුව මකන්න · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	සාප්පුවේ Server ට පමණක් එහි ක්ලවුඩ් පිටපත වෙනස් කළ හැක.
+msg_cloud_ctl_pin	ක්ලවුඩ් පිටපත වෙනස් කිරීමට හිමිකරු PIN ඇතුළත් කරන්න.
+msg_cloud_ctl_type	තහවුරු කිරීමට {word} ටයිප් කරන්න.
+msg_cloud_ctl_busy	වෙනත් උපාංගයක් මෙම සාප්පුවේ ක්ලවුඩ් පිටපත ලියමින් සිටී, නැතහොත් වෙනස්කම් තවමත් මඟ පැමිණෙමින් පවතී. මිනිත්තුවකින් නැවත උත්සාහ කරන්න.
+msg_cloud_ctl_working	ක්ලවුඩ් පිටපත මත වැඩ කරමින්…
+msg_cloud_clear_already	ක්ලවුඩ් පිටපත එම දිනය දක්වා දැනටමත් හිස් කර ඇත.
+msg_cloud_clear_date	දිනය YYYY-MM-DD ලෙස ඇතුළත් කරන්න.
+msg_cloud_clear_done	{day} ට පෙර ක්ලවුඩ් ඉතිහාසය හිස් කළා: ඇතුළත් කිරීම් {n} ඉවත් කළා, {mb} MB නිදහස් විය. මෙම උපාංගය සියල්ල තබා ගනී.
+msg_cloud_photos_done	ක්ලවුඩ් එකෙන් ඡායාරූප {n} මැකුවා. ඒවා මෙම උපාංගයේ රැඳේ.
+msg_cloud_shop_done	ක්ලවුඩ් සාප්පුව මැකුවා. මෙම සාප්පුව ක්ලවුඩ් එකෙන් ඉවත් වී ඇති අතර එහි පොත් මෙහි තබා ගනී.
+cloud_mode_restore	මෙහි ප්‍රතිසාධනය කරන්න
+cloud_mode_view	බලන්න පමණි
+cloud_view_help	බලන්න පමණි වලාකුළෙන් සාප්පුව වරකට එක තිරයක් කියවයි. කිසිවක් වෙනස් නොවේ, මෙම උපාංගයට කිසිවක් බාගත නොවේ.
+cloud_view_day_ph	දිනය (YYYY-MM-DD), අද සඳහා හිස්ව තබන්න
+cloud_view_prev	පෙර දිනය
+cloud_view_next	ඊළඟ දිනය
+cloud_view_items_btn	අයිතම සහ තොගය
+cloud_view_shops_btn	වෙනත් සාප්පු
+cloud_view_title	{shop} · බලන්න පමණි
+cloud_view_bills_hint	දිනයේ බිල්පත්, අලුත් ඒවා මුලින්. බැලීමට එකක් තට්ටු කරන්න.
+view_takings	බිල්පත් {n} · {amount}
+view_tax_in	එහි බදු: {amount}
+view_voided	අවලංගු: බිල්පත් {n}, {amount}
+view_refunded	ආපසු ගෙවූ: බිල්පත් {n}, {amount}
+view_by_payment	ගෙවීම අනුව
+view_sold_most	වැඩියෙන්ම විකුණූ
+view_no_bills	මෙම දිනයේ බිල්පත් නැත.
+view_more_bills	අලුත්ම බිල්පත් {n} පමණක් පෙන්වයි.
+view_voided_word	අවලංගුයි
+view_refunded_word	ආපසු ගෙවූ
+view_by	බිල සෑදුවේ {name}
+view_tax_word	බදු
+view_changes	බිල්පතෙන් පසු වෙනස්කම්
+view_change_amend	වෙනස් කළා
+view_change_undo	ආපසු හැරවූ
+view_no_items	වලාකුළු පිටපතේ තවම අයිතම නැත.
+view_no_category	කාණ්ඩයක් නැත
+msg_view_reading	වලාකුළෙන් කියවමින්…

@@ -26,7 +26,7 @@ settle_cash	Setlo arian parod
 settle_card	Setlo cerdyn
 items	Dewislen ac eitemau
 nav_items	Dewislen
-items_help	Tapiwch eitem i'w golygu. Mae eitem newydd yn clirio'r ffurflen. Chwiliwch ein prydau neu teipiwch eich enw a llun eich hun, gosodwch bris (mae 0 yn iawn), yna Ychwanegu. Mae gwerthiannau a gofnodwyd eisoes yn cadw'r enw y codwyd tâl ag ef.
+items_help	Tapiwch eitem i'w golygu. Mae eitem newydd yn clirio'r ffurflen. Mae gwerthiannau a gofnodwyd eisoes yn cadw'r enw y codwyd tâl ag ef.
 add_item	Ychwanegu eitem
 new_item	Eitem newydd
 adding_item	Yn ychwanegu eitem newydd
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN y perchennog i dynnu gweinydd
 only_owner_remove_server	Dim ond y Perchennog all dynnu gweinydd
 owner_pin_remove_server	Mae angen PIN y Perchennog i dynnu'r gweinydd hwn
 device_setup_help	Gall y ddyfais hon fod yr siop (Gweinydd) neu desg arian ychwanegol (Cleient). Nid yw agor un yn dileu’r llall. Mae Cleient wedi’i baru yn cofio’r siop — dim cod paru ar bob ailgychwyn. Heb Weinydd eto, mae «Adfer copi wrth gefn» yn agor y llyfrau o ffeil a ddewiswch (yr un gwiriadau â Adfer yn Gosodiadau).
-app_template_heading	Templedi siop
-app_template_blurb	Dewiswch fwydlen gychwyn. Mae hepgor yn gadael siop wag.
-app_template_skip	Hepgor am y tro
-app_template_status	Gweinydd yn barod — mewnforiwch dempled, neu hepgor
-app_template_importing	Yn cymhwyso {title}…
-app_template_downloading	Wrthi'n llwytho'r templed i lawr…
-app_template_download_progress	Wrthi'n llwytho i lawr… {p}% ({d} / {t})
-app_template_download_paused	Mewnforiwch eto i ailddechrau — cedwir y ffeiliau gorffenedig
-app_template_public_hdr	Templedi
-app_template_public_hint	Agorwch yr adran hon i lwytho'r rhestr (angen y rhyngrwyd unwaith).
-app_template_code_not_found	Ni ddaethpwyd o hyd i'r templed
-app_template_need_internet	Angen y rhyngrwyd i lwytho templedi i lawr
-app_template_import_selected	Mewnforio'r dewis
-app_template_import	Mewnforio
-app_template_from_device	Mewnforio o'r ddyfais hon
-app_template_from_device_help	Dewiswch ffolder sy'n cynnwys template.json (ac, yn ddewisol, shop_defaults.json).
-settings_app_tmpl_note	Mae mewnforio eto yn clirio gwerthiannau, KOT a chyfriflyfrau, yna'n cymhwyso gosodiadau siop y templed. Templedi gyda dewislen yn unig: «Dewislen» → «Templedi eitemau».
-app_template_wipe_warn	Mae hyn yn clirio'r data masnachu yn y cyfrifon (gwerthiannau, KOT, cyfriflyfr) ac yn cymhwyso gosodiadau siop y templed. Gall y ddewislen a'r gosodiad newid. Ydych chi am barhau?
-app_template_wipe_continue	Parhau
-app_template_wipe_cancel	Canslo
 currency	Arian cyfred
 backup	Copi wrth gefn
 use	Defnyddio
@@ -465,15 +445,15 @@ copy_report	Copïo adroddiad
 counted_cash_ph	Arian parod a gyfrifwyd yn y drôr
 country_tax	Gwlad a threth
 tax_chrome	Labeli treth ar y til
-tax_chrome_help	Pan fydd i ffwrdd, mae'r ddesg archebion yn cuddio llinellau amcangyfrif GST/treth a deiliaid lle GST-yn-y-pris. Mae cyfraddau treth a gosodiadau Gwlad a threth yn aros — trowch labeli ymlaen eto unrhyw bryd. Mae rhai templedi siop yn dechrau gyda hyn i ffwrdd.
+tax_chrome_help	Pan fydd i ffwrdd, mae'r ddesg archebion yn cuddio llinellau amcangyfrif GST/treth a deiliaid lle GST-yn-y-pris. Mae cyfraddau treth a gosodiadau Gwlad a threth yn aros — trowch labeli ymlaen eto unrhyw bryd.
 tax_chrome_on	Dangos
 tax_chrome_off	Cuddio
 tax_invoice_till	Anfoneb dreth ar y til
-tax_invoice_help	Pan fydd i ffwrdd, memo arian parod yn unig yw biliau ac mae botymau Anfoneb treth / Memo arian parod wedi'u cuddio ar y ddesg archebion. Mae rhai templedi siop yn dechrau gyda hyn i ffwrdd — trowch Dangos ymlaen unrhyw bryd i ddewis Anfoneb treth eto.
+tax_invoice_help	Pan fydd i ffwrdd, memo arian parod yn unig yw biliau ac mae botymau Anfoneb treth / Memo arian parod wedi'u cuddio ar y ddesg archebion.
 tax_invoice_on	Dangos
 tax_invoice_off	Cuddio
 pay_methods	Dulliau talu
-pay_methods_help	Pa fotymau sy'n ymddangos ar Cymryd taliad. Mae Arian parod yn aros bob amser. Mae rhai templedi siop yn dechrau gydag Arian parod yn unig — trowch UPI / Cerdyn / Credyd / Rhannu ymlaen eto yma.
+pay_methods_help	Pa fotymau sy'n ymddangos ar Cymryd taliad. Mae Arian parod yn aros bob amser.
 create_backup	Creu copi wrth gefn
 credit_limit_heading	Terfyn credyd (parti a ddewiswyd / a enwyd)
 delete_party	Dileu'r parti a ddewiswyd
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Yn y gegin
 floor_eating	Wedi'i weini
 new_category_row	Categori newydd — wedi'i chreu pan fyddwch yn cadw'r eitem
 your_category	Eich categori
-suggested_category	Awgrymwyd — o'n prydau ni
 category_search_ph	Categori — chwiliwch eich rhai chi neu teipiwch un newydd
 line_sent_state	Wedi'i anfon i'r gegin
 cancel_item_short	Canslo
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Pris ({tax} wedi'i gynnwys)
 cancel_needs_table	Agorwch yr archeb hon o'r Neuadd (bwrdd) i ganslo ar ôl i'r gegin ei chael — mae KOT y cownter yn aros ar y tocyn nes i chi gymryd taliad
 taxable_value	Gwerth trethadwy
 gst_inside_price_note	({tax} wedi'i gynnwys)
-template_need_download	Llwythwch y silff luniau gyhoeddus o brydau i lawr (~1,459 pryd), yna mewnforiwch yr enwau sydd ar goll i'ch dewislen.
-template_info	{c} categori a {d} pryd gyda lluniau, yn barod i'w hychwanegu. Mae prisiau'n dechrau ar ₹0 — gosodwch eich rhai chi wedyn.
-template_importing	Yn mewnforio dewislen…
 template_import_progress	Yn mewnforio… {d}/{t}
-template_done	Mae pob pryd o'n templed ar eich dewislen.
-template_imported	Wedi ychwanegu {d} pryd a {c} categori — gosodwch eu prisiau ar y sgrin hon
-client_template_imported	Wedi ychwanegu {d} pryd a {c} categori o {title}
 resv_heading	Archebion
 resv_name_ph	Enw gwestai
 resv_phone_ph	Ffôn (dewisol)
@@ -1243,9 +1216,6 @@ money_lane_bill	Bil: {lane}
 sel_copy	Copïo
 sel_select_all	Dewis y cyfan
 sel_copied	Wedi copïo
-items_tmpl_khaynjo	Templed eitemau Khaynjo
-items_tmpl_named	Templed {name}
-app_tmpl_named	Templed ap {name}
 stamp_on	Sêl: ar ffeil
 pay_qr_on	QR talu: ar ffeil
 pay_qr_off	QR talu: dim
@@ -1254,9 +1224,6 @@ printers_found_none	Heb ganfod argraffwyr.
 nav_loading	Yn llwytho…
 kot_copy_from	Copïo o
 kot_copy_from_help	Yn copïo maint, trwch ac aliniad pob llinell o'r math hwnnw i hwn. Mae'r math hwn yn cadw ei faner, rhagddodiad eitem a llinell drwodd ei hun. Cadwch fformat KOT i'w gadw.
-items_tmpl_heading	Templedi eitemau
-items_tmpl_help	Prydau, categorïau a lluniau ar gyfer eich bwydlen. Mae gosodiadau'r siop a'r staff yn aros fel y maen nhw.
-public_tmpl_help	Bwydlenni cychwynnol y gall unrhyw un eu lawrlwytho. Angen y rhyngrwyd unwaith.
 msg_storage_not_ready	Nid yw'r storfa'n barod
 msg_storage_restart	Nid yw'r storfa'n barod — ailgychwynnwch yr ap
 msg_staff_name_needed	Teipiwch enw aelod o staff neu enw defnyddiwr, neu dewiswch o'r rhestr
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} newid heb gopi wrth gefn eto.
 msg_cloud_waiting_to_apply	{n} newid o'r cwmwl yn aros i'w rhoi ar waith.
 msg_cloud_unsent_and_waiting	{unsent} heb eu hanfon yn lleol, {n} yn aros i'w rhoi ar waith o'r cwmwl.
 msg_cloud_sync_sent_received	Cysoni â'r cwmwl: anfonwyd {n} · derbyniwyd {total} · {state}
-msg_cloud_plan_live_size	Cwmwl byw · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Cwmwl byw · {gb} GB
 msg_cloud_plan_live	Cwmwl byw
 msg_cloud_plan_paid_until	Cynllun cwmwl y siop hon: {plan}, wedi'i dalu tan {date}.
 msg_cloud_plan_open_ended	Cynllun cwmwl y siop hon: {plan}.
 msg_cloud_plan_in_grace	Daeth cynllun cwmwl y siop hon i ben ar {date}. Mae'n dal i wneud copi wrth gefn am ychydig; adnewyddwch ef o “Siop y cwmwl”.
+msg_cloud_storage_near	Mae storfa gwmwl y siop hon bron yn llawn ({used} o {quota} GB). Prynwch ragor o GB o “Siop y cwmwl” cyn iddi lenwi.
+msg_cloud_storage_full	Mae storfa gwmwl y siop hon yn llawn ({used} o {quota} GB). Mae copïau wrth gefn yn parhau; prynwch ragor o GB o “Siop y cwmwl”.
+msg_cloud_copies_slowed	Mae lawrlwythiadau llawn y siop hon o'r cwmwl am eleni wedi'u defnyddio: bydd lawrlwythiadau llawn pellach yn arafach nes i'r cynllun gael ei adnewyddu. Nid effeithir ar gysoni arferol.
 msg_did_not_finish_a_page	Ni orffennodd “{name}” dudalen
 msg_did_not_finish_the_job	Ni orffennodd “{name}” y gwaith
 msg_did_not_start_a_page	Ni ddechreuodd “{name}” dudalen
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Gwrthododd Android PrintManager y gwa
 msg_android_printmanager_refused_the_job	Gwrthododd Android PrintManager y gwaith
 msg_android_has_no_system_printer	Nid oes gan Android yrwyr argraffu system ar gyfer tocynnau cegin — defnyddiwch gyfeiriad rhwydwaith (host:9100) yn Gosodiadau → Argraffwyr
 msg_android_print_service_is_only	Dim ond ar Android y mae gwasanaeth argraffu Android
-msg_app_template_is_not_offered	Nid yw templed yr ap ar gael nawr
 msg_area_order_saved	Trefn yr ardaloedd wedi'i chadw
 msg_at_most_custom_bill_lines	Uchafswm o {n} llinell bil bersonol
 msg_at_most_custom_kot_lines	Uchafswm o {n} llinell KOT bersonol
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Yn dileu'r copi wrth gefn yn y cwmwl…
 msg_device_gone	Mae'r ddyfais wedi mynd
 msg_diagnostics_level	Lefel diagnosteg: {level}
 msg_diagnostics_not_ready	Nid yw'r diagnosteg yn barod
-msg_downloaded_shelf_is_empty	Mae'r silff lawrlwythiadau'n wag
 msg_encode_webp	Amgodio WebP: {e}
 msg_enter_seconds_as_a_number	Rhowch yr eiliadau fel rhif (3–60)
 msg_factor_must_be_a_number	Rhaid i'r ffactor fod yn rhif > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Mae angen enw'r gwestai
 msg_guests_can_t_be_negative	Ni all nifer y gwesteion fod yn negyddol
 msg_guests_must_be_a_whole	Rhaid i nifer y gwesteion fod yn rhif cyfan
 msg_icon_selected_tap_save_brand	Eicon wedi'i ddewis — tapiwch “Cadw brand”
-msg_importing_the_menu_template_on	Yn mewnforio templed y fwydlen ar ddyfais y siop…
 msg_items_must_be_a_number	Rhaid i'r eitemau fod yn rhif (1–100)
 msg_local_wipe_done_cloud_delete	Clirio lleol wedi'i wneud; mae dileu yn y cwmwl angen sesiwn wedi mewngofnodi
 msg_login_saved_for	Mewngofnod wedi'i gadw ar gyfer {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR talu wedi'i glirio
 msg_photo_selected	Llun wedi'i ddewis: {file}
 msg_pick_a_category_first	Dewiswch gategori yn gyntaf
 msg_pick_a_party_first_parties	Dewiswch barti yn gyntaf (tab Partïon)
-msg_pick_a_public_template	Dewiswch dempled cyhoeddus
 msg_pick_a_staff_member_to	Dewiswch aelod o staff i'w gopïo — nid y Perchennog
-msg_pick_a_template	Dewiswch dempled
 msg_pick_who_to_edit_first	Dewiswch pwy i'w olygu yn gyntaf — yna “Tynnu'r dewisedig”
 msg_picker_cancelled	Dewisydd wedi'i ganslo
 msg_preset	Rhagosodiad: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	Ni dderbyniodd {what} y tocyn cyfan
 msg_empty_file	Ffeil wag
 msg_unknown_guest_list	Rhestr westeion anhysbys “{other}”
 msg_party_not_found	Heb ddod o hyd i'r parti
-msg_unknown_menu_template	Templed bwydlen anhysbys “{template_id}”
 msg_csv_must_be_utf_8	Rhaid i'r CSV fod yn destun UTF-8
 msg_unknown_bank_movement	Symudiad banc anhysbys
 msg_branch_not_found	Heb ddod o hyd i'r gangen
 msg_only_owner_or_admin_can	Dim ond y Perchennog neu Weinyddwr all glirio'r hanes
 msg_that_item_is_no_longer	Nid yw'r eitem honno yn “Eitemau” bellach
-msg_private_code_must_be_digits	Rhaid i'r cod preifat fod yn {PRIVATE_CODE_LEN} digid
-msg_private_code_must_be_digits_2	Rhaid i'r cod preifat fod yn ddigidau yn unig
-msg_unsupported_catalogue_index_schema_want	Sgema mynegai catalog {n} heb ei gefnogi (disgwyl {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Sgema maniffest catalog {n} heb ei gefnogi (disgwyl {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Mae'r id ar goll o'r maniffest catalog
-msg_catalogue_manifest_missing_title	Mae'r teitl ar goll o'r maniffest catalog
-msg_template_id_required	Mae angen id templed
-msg_unsafe_catalogue_path	Llwybr catalog anniogel “{rel}”
-msg_download_state	cyflwr llwytho i lawr: {e}
-msg_checksum_mismatch	Nid yw'r swm gwirio'n cyfateb: {rel}
-msg_unsupported_items_index_schema_want	Sgema mynegai eitemau {n} heb ei gefnogi (disgwyl {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Mae pecynnau'r silff yn gyhoeddus yn unig
-msg_stub_template	templed dros dro: {e}
-msg_catalogue_manifest_missing_template	Mae'r templed ar goll o'r maniffest catalog
-msg_template_checksum_mismatch	Nid yw swm gwirio'r templed yn cyfateb
-msg_no_template_json_in	Dim template.json yn {path}
 msg_currency_scale_overflow	Gorlif graddfa arian cyfred
 msg_amount_overflow	Gorlif swm
 msg_money_overflow	Gorlif arian
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Swm annilys
 msg_too_many_decimal_places	Gormod o leoedd degol
 msg_invalid_percent	Canran annilys
 msg_percent_must_be_between_0	Rhaid i'r ganran fod rhwng 0 a 100
-msg_this_template_is_for_not	Mae'r templed hwn ar gyfer {app}, nid Khaynjo
-msg_this_template_needs_a_newer	Mae angen Khaynjo mwy newydd ar y templed hwn — diweddarwch yr ap yn gyntaf
 msg_windows_did_not_allow_it	Ni wnaeth Windows ei ganiatáu (gwrthodwyd cais y gweinyddwr)
 msg_the_firewall_rule_was_not	Ni ychwanegwyd rheol y wal dân — gofynnwch i bwy bynnag sy'n rhedeg cyfrif gweinyddwr y PC hwn
 msg_no_admin_prompt_on_this	Dim cais gweinyddwr ar y cyfrifiadur hwn (pkexec: {e}) — agorwch TCP {DEFAULT_PORT} ac UDP {DISCOVERY_PORT} yn ei wal dân
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Defnyddiwch rifau fel 1 i 20
 msg_add_at_most_200_tables	Ychwanegwch 200 o fyrddau ar y mwyaf ar y tro
 msg_stock_move_missing_id	Mae'r id ar goll o stock.move
 msg_stock_ran_out_while_charging	Daeth y stoc i ben wrth godi tâl am {product_id}
-msg_read	Darllen {path}: {e}
-msg_write	Ysgrifennu {path}: {e}
-msg_only_the_owner_can_export	Dim ond y Perchennog all allforio'r siop fel templed
-msg_is_not_empty	Nid yw {path} yn wag
-msg_scheme_names_an_item_that	Mae'r cynllun {scheme} yn enwi eitem nad yw ar y fwydlen bellach
-msg_no_usable_template_json_in	Dim template.json defnyddiadwy yn {path}: {e}
-msg_tax_rate_must_be_between_2	Cyfradd dreth {name}: rhaid iddi fod rhwng 0% a 100%
-msg_recipe_names_not_in_this	{dish}: mae'r rysáit yn enwi {item} — nid yw yn y templed hwn
-msg_scheme_no_item_named	Cynllun {scheme}: dim eitem o'r enw {name}
-msg_shop_logo	Logo'r siop: {e}
-msg_unknown_staff_role	Rôl staff anhysbys “{role}”
-msg_unknown_kot_slip_in_shop	kot_slip anhysbys “{other}” yn shop_defaults.json
 msg_write_thumb	Ysgrifennu mân-lun: {e}
 msg_type_the_amount_first	Teipiwch y swm yn gyntaf
 msg_only_one_way_can_be	Dim ond un dull all gael ei adael yn wag (mae'n cymryd y gweddill)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Ychwanegu trosiad uned
 msg_xtill_adjust_stock	Addasu stoc
 msg_xtill_allergens	Alergenau
 msg_xtill_amend_sales	Diwygio gwerthiannau
-msg_xtill_apply_app_template	Cymhwyso templed ap
-msg_xtill_apply_shop_defaults	Cymhwyso rhagosodiadau'r siop
 msg_xtill_apply_start_template	Cymhwyso templed cychwyn
 msg_xtill_area_picker	Dewisydd ardal
 msg_xtill_ask_for_the_bill	Gofyn am y bil
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Rhyddhau'r bwrdd
 msg_xtill_frequent_items_settings	Gosodiadau eitemau aml
 msg_xtill_hold_course	Dal cwrs
 msg_xtill_import_a_branch_day	Mewnforio diwrnod cangen
-msg_xtill_import_a_menu_template	Mewnforio templed bwydlen
 msg_xtill_import_aggregator_orders	Mewnforio archebion agregydd
 msg_xtill_import_from_csv	Mewnforio o CSV
-msg_xtill_import_the_menu_template	Mewnforio'r templed bwydlen
 msg_xtill_import_transfer	Mewnforio trosglwyddiad
 msg_xtill_issue_voucher	Cyhoeddi taleb
 msg_xtill_log_expenses	Cofnodi treuliau
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Mae’r siop yn ôl o Khaynjo Cloud: lawrlwythwyd {n} new
 msg_cloud_restore_other_device	Mae’r siop hon yn dal ar agor ar ddyfais arall. Nes i’r ddyfais honno stopio, dim ond derbyn ei newidiadau y mae hon.
 msg_cloud_restore_downloading	Yn lawrlwytho’r siop o Khaynjo Cloud…
 msg_cloud_restore_has_books	Mae gan y siop hon ei llyfrau ei hun yma eisoes, felly ni ellir adfer siop arall iddi.
+cloud_copy_heading	Copi yn y cwmwl
+cloud_copy_help	Y Perchennog yn unig, ar Server y siop. Mae'r rhain yn newid y copi yn y cwmwl yn unig; mae'r ddyfais hon yn cadw popeth. Mae clirio hanes yn dileu gwerthiannau, llyfrau a symudiadau stoc cyn y dyddiad ac yn cadw balansau agoriadol ar gyfer stoc a dyledion. Gall cyfraith treth ofyn i gofnodion gael eu cadw am flynyddoedd (yn India fel arfer 6–8): gwnewch gopi wrth gefn yn gyntaf.
+cloud_clear_date_ph	Clirio hanes y cwmwl cyn (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN y Perchennog
+cloud_ctl_confirm_ph	Teipiwch y geiriau ar y botwm
+cloud_clear_btn	Clirio hanes · CLEAR CLOUD
+cloud_photos_btn	Dileu lluniau · DELETE PHOTOS
+cloud_shop_btn	Dileu'r siop yn y cwmwl · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Dim ond Server y siop all newid ei chopi yn y cwmwl.
+msg_cloud_ctl_pin	Rhowch PIN y Perchennog i newid y copi yn y cwmwl.
+msg_cloud_ctl_type	Teipiwch {word} i gadarnhau.
+msg_cloud_ctl_busy	Mae dyfais arall yn ysgrifennu copi cwmwl y siop hon, neu mae newidiadau ar eu ffordd o hyd. Rhowch gynnig arall ymhen munud.
+msg_cloud_ctl_working	Yn gweithio ar y copi yn y cwmwl…
+msg_cloud_clear_already	Mae'r copi yn y cwmwl eisoes wedi'i glirio hyd at y dyddiad hwnnw.
+msg_cloud_clear_date	Rhowch y dyddiad fel YYYY-MM-DD.
+msg_cloud_clear_done	Hanes y cwmwl cyn {day} wedi'i glirio: {n} cofnod wedi'u dileu, {mb} MB wedi'u rhyddhau. Mae'r ddyfais hon yn cadw'r cyfan.
+msg_cloud_photos_done	{n} llun wedi'u dileu o'r cwmwl. Maen nhw'n aros ar y ddyfais hon.
+msg_cloud_shop_done	Siop y cwmwl wedi'i dileu. Mae'r siop hon wedi allgofnodi o'r cwmwl ac yn cadw ei llyfrau yma.
+cloud_mode_restore	Adfer yma
+cloud_mode_view	Gweld yn unig
+cloud_view_help	Mae Gweld yn unig yn darllen y siop o'r cwmwl fesul sgrin. Does dim yn newid, a does dim yn cael ei lawrlwytho i'r ddyfais hon.
+cloud_view_day_ph	Diwrnod (YYYY-MM-DD), gwag am heddiw
+cloud_view_prev	Diwrnod cynt
+cloud_view_next	Diwrnod nesaf
+cloud_view_items_btn	Eitemau a stoc
+cloud_view_shops_btn	Siopau eraill
+cloud_view_title	{shop} · gweld yn unig
+cloud_view_bills_hint	Biliau'r dydd, y mwyaf newydd yn gyntaf. Tapiwch un i'w weld.
+view_takings	{n} bil · {amount}
+view_tax_in	Treth ynddo: {amount}
+view_voided	Wedi'u dileu: {n} bil, {amount}
+view_refunded	Wedi'u had-dalu: {n} bil, {amount}
+view_by_payment	Yn ôl taliad
+view_sold_most	Gwerthu fwyaf
+view_no_bills	Dim biliau ar y diwrnod hwn.
+view_more_bills	Dim ond y {n} bil mwyaf newydd sydd wedi'u rhestru.
+view_voided_word	Wedi'i ddileu
+view_refunded_word	Wedi'i ad-dalu
+view_by	Bil gan {name}
+view_tax_word	Treth
+view_changes	Newidiadau ar ôl y bil
+view_change_amend	Wedi newid
+view_change_undo	Wedi dadwneud
+view_no_items	Dim eitemau yn y copi cwmwl eto.
+view_no_category	Dim categori
+msg_view_reading	Yn darllen o'r cwmwl…

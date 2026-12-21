@@ -26,7 +26,7 @@ settle_cash	Thu tiền mặt
 settle_card	Thu thẻ
 items	Thực đơn & mục
 nav_items	Thực đơn
-items_help	Chạm món để sửa. «Mục mới» xóa trống biểu mẫu. Tìm món của chúng tôi hoặc gõ tên và ảnh riêng, đặt giá (0 được), rồi «Thêm». Doanh thu đã ghi giữ tên lúc tính tiền.
+items_help	Chạm món để sửa. «Mục mới» xóa trống biểu mẫu. Doanh thu đã ghi giữ tên lúc tính tiền.
 add_item	Thêm mục
 new_item	Mục mới
 adding_item	Đang thêm mục mới
@@ -342,26 +342,6 @@ server_remove_pin_ph	Chủ PIN để xóa máy chủ
 only_owner_remove_server	Chỉ Chủ mới được xóa máy chủ
 owner_pin_remove_server	Cần Chủ PIN để xóa máy chủ này
 device_setup_help	Thiết bị này có thể là cửa hàng (Máy chủ) hoặc quầy thêm (Máy khách). Mở một cái không xóa cái kia. Máy khách đã ghép nhớ cửa hàng — không cần mã ghép mỗi lần khởi động lại. Chưa có Máy chủ, «Khôi phục sao lưu» mở sổ từ tệp bạn chọn (cùng kiểm tra như Khôi phục trong Cài đặt).
-app_template_heading	Mẫu cửa hàng
-app_template_blurb	Chọn một thực đơn bắt đầu. Bỏ qua để cửa hàng trống.
-app_template_skip	Bỏ qua trước
-app_template_status	Máy chủ đã sẵn sàng — nhập một mẫu, hoặc bỏ qua
-app_template_importing	Đang áp dụng {title}…
-app_template_downloading	Đang tải mẫu xuống…
-app_template_download_progress	Đang tải xuống… {p}% ({d} / {t})
-app_template_download_paused	Nhập lại để tiếp tục — các tệp đã xong được giữ lại
-app_template_public_hdr	Mẫu
-app_template_public_hint	Mở phần này để tải danh sách (cần internet một lần).
-app_template_code_not_found	Không thấy mẫu
-app_template_need_internet	Cần internet để tải mẫu xuống
-app_template_import_selected	Nhập mục đã chọn
-app_template_import	Nhập
-app_template_from_device	Nhập từ thiết bị này
-app_template_from_device_help	Chọn thư mục có template.json (và shop_defaults.json nếu có).
-settings_app_tmpl_note	Nhập lại sẽ xóa doanh số, KOT và sổ công nợ, rồi áp dụng cài đặt cửa hàng của gói. Mẫu chỉ có thực đơn: «Thực đơn» → «Mẫu món».
-app_template_wipe_warn	Thao tác này xóa dữ liệu giao dịch trong sổ sách (doanh số, KOT, sổ công nợ) và áp dụng cài đặt cửa hàng của mẫu. Thực đơn và thiết lập có thể thay đổi. Tiếp tục?
-app_template_wipe_continue	Tiếp tục
-app_template_wipe_cancel	Hủy
 currency	Tiền tệ
 backup	Sao lưu
 use	Dùng
@@ -465,15 +445,15 @@ copy_report	Sao chép báo cáo
 counted_cash_ph	Tiền mặt đã đếm trong ngăn
 country_tax	Quốc gia & thuế
 tax_chrome	Nhãn thuế trên quầy thu ngân
-tax_chrome_help	Khi tắt, quầy gọi món ẩn các dòng ước tính GST/thuế và chỗ giữ GST trong giá. Thuế suất và cài đặt Quốc gia và thuế vẫn giữ — bật lại nhãn bất cứ lúc nào. Một số mẫu cửa hàng bắt đầu với tùy chọn này tắt.
+tax_chrome_help	Khi tắt, quầy gọi món ẩn các dòng ước tính GST/thuế và chỗ giữ GST trong giá. Thuế suất và cài đặt Quốc gia và thuế vẫn giữ — bật lại nhãn bất cứ lúc nào.
 tax_chrome_on	Hiện
 tax_chrome_off	Ẩn
 tax_invoice_till	Hóa đơn thuế trên quầy thu ngân
-tax_invoice_help	Khi tắt, hóa đơn chỉ là phiếu tiền mặt và các nút Hóa đơn thuế / Phiếu tiền mặt bị ẩn trên quầy gọi món. Một số mẫu cửa hàng bắt đầu với tùy chọn này tắt — bật Hiển thị bất cứ lúc nào để chọn lại Hóa đơn thuế.
+tax_invoice_help	Khi tắt, hóa đơn chỉ là phiếu tiền mặt và các nút Hóa đơn thuế / Phiếu tiền mặt bị ẩn trên quầy gọi món.
 tax_invoice_on	Hiện
 tax_invoice_off	Ẩn
 pay_methods	Phương thức thanh toán
-pay_methods_help	Những nút nào hiện ở Nhận thanh toán. Tiền mặt luôn có. Một số mẫu cửa hàng bắt đầu chỉ với Tiền mặt — bật lại UPI / Thẻ / Ghi nợ / Chia tại đây.
+pay_methods_help	Những nút nào hiện ở Nhận thanh toán. Tiền mặt luôn có.
 create_backup	Tạo sao lưu
 credit_limit_heading	Hạn mức tín dụng (đối tác đã chọn / đã nêu)
 delete_party	Xóa đối tác đã chọn
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Đang nấu
 floor_eating	Đang ăn
 new_category_row	Danh mục mới — tạo khi lưu món
 your_category	Danh mục của bạn
-suggested_category	Gợi ý — từ danh sách món
 category_search_ph	Danh mục — tìm của bạn hoặc gõ mới
 line_sent_state	Đã gửi bếp
 cancel_item_short	Hủy
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Giá (gồm {tax})
 cancel_needs_table	Mở đơn này từ Sàn (một bàn) để hủy sau bếp — KOT quầy ở trên phiếu đến khi thanh toán
 taxable_value	Giá trị chịu thuế
 gst_inside_price_note	(gồm {tax})
-template_need_download	Tải kệ ảnh món ăn công khai (~1.459 món) xuống, rồi nhập các tên còn thiếu vào thực đơn của bạn.
-template_info	{c} danh mục và {d} món có ảnh, sẵn sàng thêm. Giá ₹0 — đặt giá của bạn sau.
-template_importing	Đang nhập thực đơn…
 template_import_progress	Đang nhập… {d}/{t}
-template_done	Mọi món trong mẫu đã có trong thực đơn.
-template_imported	Đã thêm {d} món và {c} danh mục — đặt giá ngay trên màn hình này
-client_template_imported	Đã thêm {d} món và {c} danh mục từ {title}
 resv_heading	Đặt bàn
 resv_name_ph	Tên khách
 resv_phone_ph	Điện thoại (tùy chọn)
@@ -1243,9 +1216,6 @@ money_lane_bill	Hóa đơn: {lane}
 sel_copy	Sao chép
 sel_select_all	Chọn tất cả
 sel_copied	Đã sao chép
-items_tmpl_khaynjo	Mẫu món Khaynjo
-items_tmpl_named	Mẫu {name}
-app_tmpl_named	Mẫu ứng dụng {name}
 stamp_on	Tem: đã lưu
 pay_qr_on	QR thanh toán: đã lưu
 pay_qr_off	QR thanh toán: không
@@ -1254,9 +1224,6 @@ printers_found_none	Không tìm thấy máy in nào.
 nav_loading	Đang tải…
 kot_copy_from	Sao chép từ
 kot_copy_from_help	Sao chép cỡ chữ, độ đậm và căn lề của mọi dòng từ loại đó sang loại này. Loại này giữ biểu ngữ, tiền tố món và gạch ngang của riêng nó. Lưu định dạng KOT để giữ lại.
-items_tmpl_heading	Mẫu món
-items_tmpl_help	Món ăn, danh mục và ảnh cho thực đơn của bạn. Cài đặt cửa hàng và nhân viên vẫn giữ nguyên.
-public_tmpl_help	Thực đơn khởi đầu mà ai cũng tải được. Cần internet một lần.
 msg_storage_not_ready	Dữ liệu chưa sẵn sàng
 msg_storage_restart	Dữ liệu chưa sẵn sàng — hãy khởi động lại ứng dụng
 msg_staff_name_needed	Nhập tên nhân viên hoặc tên đăng nhập, hoặc chọn trong danh sách
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} thay đổi chưa được sao lưu.
 msg_cloud_waiting_to_apply	{n} thay đổi từ đám mây đang chờ áp dụng.
 msg_cloud_unsent_and_waiting	{unsent} chưa gửi trên máy này, {n} đang chờ áp dụng từ đám mây.
 msg_cloud_sync_sent_received	Đồng bộ đám mây: đã gửi {n} · đã nhận {total} · {state}
-msg_cloud_plan_live_size	Đám mây trực tiếp · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Đám mây trực tiếp · {gb} GB
 msg_cloud_plan_live	Đám mây trực tiếp
 msg_cloud_plan_paid_until	Gói đám mây của cửa hàng này: {plan}, đã trả đến {date}.
 msg_cloud_plan_open_ended	Gói đám mây của cửa hàng này: {plan}.
 msg_cloud_plan_in_grace	Gói đám mây của cửa hàng này đã kết thúc vào {date}. Vẫn sao lưu thêm một thời gian ngắn; hãy gia hạn trong «Cửa hàng đám mây».
+msg_cloud_storage_near	Dung lượng đám mây của cửa hàng này gần đầy ({used} / {quota} GB). Hãy mua thêm GB trong «Cửa hàng đám mây» trước khi đầy.
+msg_cloud_storage_full	Dung lượng đám mây của cửa hàng này đã đầy ({used} / {quota} GB). Việc sao lưu vẫn tiếp tục; vui lòng mua thêm GB trong «Cửa hàng đám mây».
+msg_cloud_copies_slowed	Lượt tải xuống đầy đủ của cửa hàng này từ đám mây trong năm nay đã hết: các lượt tải xuống đầy đủ tiếp theo sẽ chậm hơn cho đến khi gia hạn gói. Đồng bộ thông thường không bị ảnh hưởng.
 msg_did_not_finish_a_page	"{name}" không in xong một trang
 msg_did_not_finish_the_job	"{name}" không hoàn tất lệnh in
 msg_did_not_start_a_page	"{name}" không bắt đầu được một trang
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager từ chối lệ
 msg_android_printmanager_refused_the_job	Android PrintManager từ chối lệnh in
 msg_android_has_no_system_printer	Android không có trình điều khiển máy in hệ thống cho phiếu bếp — hãy dùng địa chỉ mạng (host:9100) trong «Cài đặt» → «Máy in»
 msg_android_print_service_is_only	Dịch vụ in Android chỉ có trên Android
-msg_app_template_is_not_offered	Mẫu ứng dụng hiện không được cung cấp
 msg_area_order_saved	Đã lưu thứ tự khu vực
 msg_at_most_custom_bill_lines	Tối đa {n} dòng tùy chỉnh trên hóa đơn
 msg_at_most_custom_kot_lines	Tối đa {n} dòng tùy chỉnh trên KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Đang xóa bản sao lưu trên đám mây…
 msg_device_gone	Thiết bị đã mất kết nối
 msg_diagnostics_level	Mức chẩn đoán: {level}
 msg_diagnostics_not_ready	Chẩn đoán chưa sẵn sàng
-msg_downloaded_shelf_is_empty	Kệ đã tải xuống đang trống
 msg_encode_webp	Mã hóa WebP: {e}
 msg_enter_seconds_as_a_number	Nhập số giây bằng một số (3–60)
 msg_factor_must_be_a_number	Hệ số phải là một số > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Cần nhập tên khách
 msg_guests_can_t_be_negative	Số khách không được âm
 msg_guests_must_be_a_whole	Số khách phải là số nguyên
 msg_icon_selected_tap_save_brand	Đã chọn biểu tượng — chạm «Lưu thương hiệu»
-msg_importing_the_menu_template_on	Đang nhập mẫu thực đơn trên máy cửa hàng…
 msg_items_must_be_a_number	Số mục phải là một số (1–100)
 msg_local_wipe_done_cloud_delete	Đã xóa dữ liệu trên máy; xóa trên đám mây cần một phiên đã đăng nhập
 msg_login_saved_for	Đã lưu đăng nhập cho {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Đã xóa QR thanh toán
 msg_photo_selected	Đã chọn ảnh: {file}
 msg_pick_a_category_first	Hãy chọn danh mục trước
 msg_pick_a_party_first_parties	Hãy chọn một đối tác trước (thẻ «Đối tác»)
-msg_pick_a_public_template	Hãy chọn một mẫu công khai
 msg_pick_a_staff_member_to	Hãy chọn một nhân viên để sao chép — không phải «Chủ»
-msg_pick_a_template	Hãy chọn một mẫu
 msg_pick_who_to_edit_first	Hãy chọn người cần sửa trước — rồi bấm «Xóa đã chọn»
 msg_picker_cancelled	Đã hủy chọn
 msg_preset	Mẫu đặt sẵn: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} không nhận toàn bộ phiếu
 msg_empty_file	Tệp trống
 msg_unknown_guest_list	Danh sách khách không xác định “{other}”
 msg_party_not_found	Không tìm thấy đối tác
-msg_unknown_menu_template	Mẫu thực đơn không xác định “{template_id}”
 msg_csv_must_be_utf_8	CSV phải là văn bản UTF-8
 msg_unknown_bank_movement	Giao dịch ngân hàng không xác định
 msg_branch_not_found	Không tìm thấy chi nhánh
 msg_only_owner_or_admin_can	Chỉ Chủ hoặc Quản trị viên mới xóa được lịch sử
 msg_that_item_is_no_longer	Món đó không còn trong «Món»
-msg_private_code_must_be_digits	Mã riêng phải gồm {PRIVATE_CODE_LEN} chữ số
-msg_private_code_must_be_digits_2	Mã riêng chỉ được gồm chữ số
-msg_unsupported_catalogue_index_schema_want	Lược đồ chỉ mục danh mục {n} không được hỗ trợ (cần {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Lược đồ bản kê danh mục {n} không được hỗ trợ (cần {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Bản kê danh mục thiếu id
-msg_catalogue_manifest_missing_title	Bản kê danh mục thiếu tiêu đề
-msg_template_id_required	Cần id mẫu
-msg_unsafe_catalogue_path	Đường dẫn danh mục không an toàn “{rel}”
-msg_download_state	trạng thái tải xuống: {e}
-msg_checksum_mismatch	Tổng kiểm không khớp: {rel}
-msg_unsupported_items_index_schema_want	Lược đồ chỉ mục món {n} không được hỗ trợ (cần {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Gói trên kệ chỉ có thể là công khai
-msg_stub_template	mẫu tạm: {e}
-msg_catalogue_manifest_missing_template	Bản kê danh mục thiếu mẫu
-msg_template_checksum_mismatch	Tổng kiểm của mẫu không khớp
-msg_no_template_json_in	Không có template.json trong {path}
 msg_currency_scale_overflow	Tràn số thập phân tiền tệ
 msg_amount_overflow	Tràn số tiền
 msg_money_overflow	Tràn giá trị tiền
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Số tiền không hợp lệ
 msg_too_many_decimal_places	Quá nhiều chữ số thập phân
 msg_invalid_percent	Phần trăm không hợp lệ
 msg_percent_must_be_between_0	Phần trăm phải từ 0 đến 100
-msg_this_template_is_for_not	Mẫu này dành cho {app}, không phải Khaynjo
-msg_this_template_needs_a_newer	Mẫu này cần Khaynjo mới hơn — hãy cập nhật ứng dụng trước
 msg_windows_did_not_allow_it	Windows không cho phép (lời nhắc quản trị đã bị từ chối)
 msg_the_firewall_rule_was_not	Chưa thêm được quy tắc tường lửa — hãy hỏi người quản lý tài khoản quản trị của máy tính này
 msg_no_admin_prompt_on_this	Máy tính này không có lời nhắc quản trị (pkexec: {e}) — hãy mở TCP {DEFAULT_PORT} và UDP {DISCOVERY_PORT} trong tường lửa của máy
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Dùng số, ví dụ 1 đến 20
 msg_add_at_most_200_tables	Mỗi lần thêm tối đa 200 bàn
 msg_stock_move_missing_id	stock.move thiếu id
 msg_stock_ran_out_while_charging	Hết hàng khi đang tính tiền {product_id}
-msg_read	Đọc {path}: {e}
-msg_write	Ghi {path}: {e}
-msg_only_the_owner_can_export	Chỉ Chủ mới xuất được cửa hàng thành mẫu
-msg_is_not_empty	{path} không trống
-msg_scheme_names_an_item_that	Chương trình {scheme} nhắc tới một món không còn trong thực đơn
-msg_no_usable_template_json_in	Không có template.json dùng được trong {path}: {e}
-msg_tax_rate_must_be_between_2	Thuế suất {name}: phải từ 0% đến 100%
-msg_recipe_names_not_in_this	{dish}: công thức nhắc tới {item} — không có trong mẫu này
-msg_scheme_no_item_named	Chương trình {scheme}: không có món tên {name}
-msg_shop_logo	Logo cửa hàng: {e}
-msg_unknown_staff_role	Vai trò nhân viên không xác định “{role}”
-msg_unknown_kot_slip_in_shop	kot_slip không xác định “{other}” trong shop_defaults.json
 msg_write_thumb	Ghi ảnh thu nhỏ: {e}
 msg_type_the_amount_first	Hãy nhập số tiền trước
 msg_only_one_way_can_be	Chỉ được để trống một cách (nó nhận phần còn lại)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Thêm quy đổi đơn vị
 msg_xtill_adjust_stock	Điều chỉnh tồn kho
 msg_xtill_allergens	Chất gây dị ứng
 msg_xtill_amend_sales	Sửa giao dịch bán
-msg_xtill_apply_app_template	Áp dụng mẫu ứng dụng
-msg_xtill_apply_shop_defaults	Áp dụng mặc định cửa hàng
 msg_xtill_apply_start_template	Áp dụng mẫu khởi đầu
 msg_xtill_area_picker	Bộ chọn khu vực
 msg_xtill_ask_for_the_bill	Yêu cầu tính tiền
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Trả bàn trống
 msg_xtill_frequent_items_settings	Cài đặt món hay dùng
 msg_xtill_hold_course	Giữ đợt món
 msg_xtill_import_a_branch_day	Nhập ngày của chi nhánh
-msg_xtill_import_a_menu_template	Nhập một mẫu thực đơn
 msg_xtill_import_aggregator_orders	Nhập đơn từ nền tảng giao đồ ăn
 msg_xtill_import_from_csv	Nhập từ CSV
-msg_xtill_import_the_menu_template	Nhập mẫu thực đơn
 msg_xtill_import_transfer	Nhập phiếu chuyển kho
 msg_xtill_issue_voucher	Phát voucher
 msg_xtill_log_expenses	Ghi chi phí
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Cửa hàng đã trở lại từ đám mây Khaynjo: đ�
 msg_cloud_restore_other_device	Cửa hàng này vẫn đang mở trên một thiết bị khác. Cho đến khi thiết bị đó dừng, thiết bị này chỉ nhận thay đổi của nó.
 msg_cloud_restore_downloading	Đang tải cửa hàng từ đám mây Khaynjo…
 msg_cloud_restore_has_books	Cửa hàng này đã có sổ sách riêng ở đây, nên không thể khôi phục cửa hàng khác vào đó.
+cloud_copy_heading	Bản sao trên đám mây
+cloud_copy_help	Chỉ chủ, trên Server của cửa hàng. Các thao tác này chỉ thay đổi bản sao trên đám mây; thiết bị này giữ mọi thứ. Xóa lịch sử sẽ xóa bán hàng, sổ sách và biến động kho trước ngày đó và giữ số dư đầu kỳ cho kho và công nợ. Luật thuế có thể yêu cầu lưu chứng từ nhiều năm (ở Ấn Độ thường 6–8): hãy sao lưu trước.
+cloud_clear_date_ph	Xóa lịch sử trên đám mây trước ngày (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN chủ
+cloud_ctl_confirm_ph	Gõ các chữ trên nút
+cloud_clear_btn	Xóa lịch sử · CLEAR CLOUD
+cloud_photos_btn	Xóa ảnh · DELETE PHOTOS
+cloud_shop_btn	Xóa cửa hàng trên đám mây · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Chỉ Server của cửa hàng mới thay đổi được bản sao trên đám mây.
+msg_cloud_ctl_pin	Nhập PIN chủ để thay đổi bản sao trên đám mây.
+msg_cloud_ctl_type	Gõ {word} để xác nhận.
+msg_cloud_ctl_busy	Một thiết bị khác đang ghi bản sao trên đám mây của cửa hàng này, hoặc các thay đổi vẫn đang được gửi. Thử lại sau một phút.
+msg_cloud_ctl_working	Đang xử lý bản sao trên đám mây…
+msg_cloud_clear_already	Bản sao trên đám mây đã được xóa đến ngày đó.
+msg_cloud_clear_date	Nhập ngày theo dạng YYYY-MM-DD.
+msg_cloud_clear_done	Đã xóa lịch sử trên đám mây trước {day}: xóa {n} mục, giải phóng {mb} MB. Thiết bị này giữ mọi thứ.
+msg_cloud_photos_done	Đã xóa {n} ảnh khỏi đám mây. Ảnh vẫn còn trên thiết bị này.
+msg_cloud_shop_done	Đã xóa cửa hàng trên đám mây. Cửa hàng này đã đăng xuất khỏi đám mây và giữ sổ sách tại đây.
+cloud_mode_restore	Khôi phục tại đây
+cloud_mode_view	Chỉ xem
+cloud_view_help	Chỉ xem đọc cửa hàng từ đám mây, mỗi lần một màn hình. Không có gì thay đổi và không có gì được tải về thiết bị này.
+cloud_view_day_ph	Ngày (YYYY-MM-DD), để trống cho hôm nay
+cloud_view_prev	Ngày trước
+cloud_view_next	Ngày sau
+cloud_view_items_btn	Món hàng và tồn kho
+cloud_view_shops_btn	Cửa hàng khác
+cloud_view_title	{shop} · chỉ xem
+cloud_view_bills_hint	Hóa đơn trong ngày, mới nhất trước. Chạm vào một hóa đơn để xem.
+view_takings	{n} hóa đơn · {amount}
+view_tax_in	Thuế trong đó: {amount}
+view_voided	Đã hủy: {n} hóa đơn, {amount}
+view_refunded	Đã hoàn tiền: {n} hóa đơn, {amount}
+view_by_payment	Theo cách thanh toán
+view_sold_most	Bán chạy nhất
+view_no_bills	Không có hóa đơn trong ngày này.
+view_more_bills	Chỉ hiện {n} hóa đơn mới nhất.
+view_voided_word	Đã hủy
+view_refunded_word	Đã hoàn tiền
+view_by	Lập bởi {name}
+view_tax_word	Thuế
+view_changes	Thay đổi sau hóa đơn
+view_change_amend	Đã sửa
+view_change_undo	Đã hoàn tác
+view_no_items	Bản sao trên đám mây chưa có món hàng nào.
+view_no_category	Không có danh mục
+msg_view_reading	Đang đọc từ đám mây…

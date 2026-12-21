@@ -105,29 +105,3 @@ makepad_copy_desktop_resources() {
   fi
 }
 
-# Khaynjo menu shelf + named client templates next to the packaged app
-# (`assets/items`, `assets/templates`). Menu → Import complete template /
-# Client menu read these beside the exe (or one level up when the exe
-# lives under bin/). No-op when the app has no assets/items (Moklanjo).
-# Same tree on Windows, Linux, and MSI — never desktop-platform-skip.
-copy_app_menu_assets_if_present() {
-  local out="${1:?}"
-  local items="${KUMKAJ_APP_DIR:?}/assets/items"
-  local templates="${KUMKAJ_APP_DIR}/assets/templates"
-  # Remote catalogue apps (Khaynjo): keep source trees for publish/tests, do not
-  # ship ~100MB+ shelf into MSI / portable / Linux packages.
-  if [[ -f "${KUMKAJ_APP_DIR}/assets/CATALOGUE_REMOTE" ]]; then
-    echo "Skipping menu asset staging (CATALOGUE_REMOTE) for ${KUMKAJ_APP_DIR}"
-    return 0
-  fi
-  if [[ ! -d "$items" ]]; then
-    return 0
-  fi
-  mkdir -p "$out/assets"
-  echo "Staging menu shelf → $out/assets/items ..."
-  rsync -a --delete "$items/" "$out/assets/items/"
-  if [[ -d "$templates" ]]; then
-    echo "Staging client templates → $out/assets/templates ..."
-    rsync -a --delete "$templates/" "$out/assets/templates/"
-  fi
-}

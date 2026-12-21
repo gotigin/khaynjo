@@ -26,7 +26,7 @@ settle_cash	Измирите готовину
 settle_card	Плати картицом
 items	Мени и ставке менија
 nav_items	Мени
-items_help	Додирните ставку менија да бисте је уредили. Нова ставка менија брише образац. Претражите наша јела или унесите своје име и фотографију, поставите цену (0 је у реду), а затим додајте. Већ евидентиране продаје задржавају име за које су оптужени.
+items_help	Додирните ставку менија да бисте је уредили. Нова ставка менија брише образац. Већ евидентиране продаје задржавају име за које су оптужени.
 add_item	Додајте ставку менија
 new_item	Нова ставка менија
 adding_item	Додавање нове ставке менија
@@ -342,26 +342,6 @@ server_remove_pin_ph	Власник PIN да уклони сервер
 only_owner_remove_server	Само власник може уклонити сервер
 owner_pin_remove_server	Власник PIN је обавезан да уклони овај сервер
 device_setup_help	Овај уређај може бити продавница (Сервер) или додатна каса (Клијент). Отварање једног не брише други. Упарени Клијент памти продавницу — без кода упаривања при сваком поновном покретању. Без Сервера још, «Вратите резервну копију» отвара књиге из изабране датотеке (исти провере као Врати у Подешавањима).
-app_template_heading	Шаблони продавнице
-app_template_blurb	Изаберите почетни мени. Прескакање оставља празну продавницу.
-app_template_skip	Прескочи за сада
-app_template_status	Сервер спреман — увезите шаблон или прескочите
-app_template_importing	Примењује се {title}…
-app_template_downloading	Преузимање шаблона…
-app_template_download_progress	Преузимање… {p}% ({d} / {t})
-app_template_download_paused	Увезите поново за наставак — завршене датотеке се чувају
-app_template_public_hdr	Шаблони
-app_template_public_hint	Отворите овај део да учитате списак (интернет једном).
-app_template_code_not_found	Шаблон није пронађен
-app_template_need_internet	За преузимање шаблона потребан је интернет
-app_template_import_selected	Увези изабрано
-app_template_import	Увези
-app_template_from_device	Увези са овог уређаја
-app_template_from_device_help	Изаберите фасциклу која садржи template.json (и shop_defaults.json ако постоји).
-settings_app_tmpl_note	Поновни увоз брише продају, KOT и картице купаца и добављача, а затим примењује подешавања продавнице из пакета. Шаблони само са менијем: «Мени» → «Шаблони ставки».
-app_template_wipe_warn	Ово брише пословне податке у књигама (продаја, KOT, картице купаца и добављача) и примењује подешавања продавнице из шаблона. Мени и подешавања могу да се промене. Наставити?
-app_template_wipe_continue	Настави
-app_template_wipe_cancel	Откажи
 currency	Валута
 backup	Резервна копија
 use	Користите
@@ -465,15 +445,15 @@ copy_report	Копирај извештај
 counted_cash_ph	Пребројана готовина у фиоци
 country_tax	Држава и порез
 tax_chrome	Пореске ознаке на благајни
-tax_chrome_help	Када је искључено, сто за поруџбине скрива редове процене GST/пореза и ознаке GST-а у цени. Пореске стопе и подешавања државе и пореза остају — ознаке поново укључите било када. Неки шаблони продавнице почињу са овим искљученим.
+tax_chrome_help	Када је искључено, сто за поруџбине скрива редове процене GST/пореза и ознаке GST-а у цени. Пореске стопе и подешавања државе и пореза остају — ознаке поново укључите било када.
 tax_chrome_on	Схов
 tax_chrome_off	Сакриј се
 tax_invoice_till	Пореска фактура на до
-tax_invoice_help	Када је искључено, рачуни су само готовински рачуни, а дугмад Порески рачун / Готовински рачун су скривена на столу за поруџбине. Неки шаблони продавнице почињу са овим искљученим — укључите Прикажи било када да поново изаберете Порески рачун.
+tax_invoice_help	Када је искључено, рачуни су само готовински рачуни, а дугмад Порески рачун / Готовински рачун су скривена на столу за поруџбине.
 tax_invoice_on	Схов
 tax_invoice_off	Сакриј се
 pay_methods	Начини плаћања
-pay_methods_help	Која дугмад се приказују на Прими уплату. Готовина увек остаје. Неки шаблони продавнице почињу само са Готовином — овде поново укључите UPI / Картица / Кредит / Подела.
+pay_methods_help	Која дугмад се приказују на Прими уплату. Готовина увек остаје.
 create_backup	Направите резервну копију
 credit_limit_heading	Лимит дуга (изабрана / именована странка)
 delete_party	Обриши изабрану странку
@@ -1023,7 +1003,6 @@ floor_in_kitchen	У кухињи
 floor_eating	Послужено
 new_category_row	Нова категорија — креира се када сачувате ставку менија
 your_category	Ваша категорија
-suggested_category	Предложено — из наших јела
 category_search_ph	Категорија — потражите своју или унесите нову
 line_sent_state	Послано у кухињу
 cancel_item_short	Откажи
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Цена ({tax} укључујући)
 cancel_needs_table	Отворите ову поруџбину са екрана трпезарије (трпезаријски сто) да бисте отказали након што је кухиња добије — шалтер KOT остаје на карти док не преузмете уплату
 taxable_value	Опорезива вредност
 gst_inside_price_note	({tax} укључујући)
-template_need_download	Преузмите јавну полицу са фотографијама јела (~1.459 јела), затим у свој мени увезите називе који недостају.
-template_info	{c} категорије и {d} јела са фотографијама, спремна за додавање. Цене почињу од 0 ИНР — одредите своје после.
-template_importing	Увоз менија…
 template_import_progress	Увоз… {d}/{t}
-template_done	Свако јело из нашег шаблона је на вашем менију.
-template_imported	Додато {d} јела и {c} категорије — подесите њихове цене на овом екрану
-client_template_imported	Додато {d} јела и {c} категорије од {title}
 resv_heading	Резервације
 resv_name_ph	Име госта
 resv_phone_ph	Телефон (опционо)
@@ -1243,9 +1216,6 @@ money_lane_bill	Рачун: {lane}
 sel_copy	Копирај
 sel_select_all	Изабери све
 sel_copied	Копирано
-items_tmpl_khaynjo	Шаблон артикала Khaynjo
-items_tmpl_named	Шаблон {name}
-app_tmpl_named	Шаблон апликације {name}
 stamp_on	Печат: у фајлу
 pay_qr_on	КР плаћање: у евиденцији
 pay_qr_off	Плаћање КР: нема
@@ -1254,9 +1224,6 @@ printers_found_none	Није пронађен ниједан штампач.
 nav_loading	Учитавање…
 kot_copy_from	Копирај из
 kot_copy_from_help	Копира величину, дебљину и поравнање сваког реда из те врсте у ову. Ова врста задржава свој банер, префикс ставке и прецртавање. Сачувајте KOT формат да бисте га задржали.
-items_tmpl_heading	Шаблони ставки
-items_tmpl_help	Јела, категорије и фотографије за ваш мени. Подешавања радње и особље остају непромењени.
-public_tmpl_help	Почетни менији које свако може да преузме. Интернет је потребан једном.
 msg_storage_not_ready	Складиште није спремно
 msg_storage_restart	Складиште није спремно — поново покрените апликацију
 msg_staff_name_needed	Унесите име запосленог или корисничко име, или изаберите са листе
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Промене без резервне копије: {n}
 msg_cloud_waiting_to_apply	Промене из облака које чекају примену: {n}.
 msg_cloud_unsent_and_waiting	Локално непослато: {unsent}, чека примену из облака: {n}.
 msg_cloud_sync_sent_received	Синхронизација са облаком: послато {n} · примљено {total} · {state}
-msg_cloud_plan_live_size	Живи облак · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Живи облак · {gb} GB
 msg_cloud_plan_live	Живи облак
 msg_cloud_plan_paid_until	План за облак ове продавнице: {plan}, плаћен до {date}.
 msg_cloud_plan_open_ended	План за облак ове продавнице: {plan}.
 msg_cloud_plan_in_grace	План за облак ове продавнице је истекао {date}. Још кратко прави резервне копије; обновите га у одељку Продавница у облаку.
+msg_cloud_storage_near	Складиште у облаку ове продавнице је скоро пуно ({used} од {quota} GB). Купите још GB у одељку Продавница у облаку пре него што се напуни.
+msg_cloud_storage_full	Складиште у облаку ове продавнице је пуно ({used} од {quota} GB). Резервне копије се настављају; молимо купите још GB у одељку Продавница у облаку.
+msg_cloud_copies_slowed	Овогодишња потпуна преузимања ове продавнице из облака су потрошена: даља потпуна преузимања су спорија док се план не обнови. Обична синхронизација није погођена.
 msg_did_not_finish_a_page	Штампач „{name}” није завршио страницу
 msg_did_not_finish_the_job	Штампач „{name}” није завршио посао
 msg_did_not_start_a_page	Штампач „{name}” није започео страницу
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager је одбио 
 msg_android_printmanager_refused_the_job	Android PrintManager је одбио посао
 msg_android_has_no_system_printer	Android нема системске драјвере штампача за кухињске листиће — користите мрежну адресу (host:9100) у Подешавања → Штампачи
 msg_android_print_service_is_only	Услуга штампања Android постоји само на систему Android
-msg_app_template_is_not_offered	Шаблон апликације тренутно није понуђен
 msg_area_order_saved	Редослед подручја је сачуван
 msg_at_most_custom_bill_lines	Највише {n} прилагођених редова рачуна
 msg_at_most_custom_kot_lines	Највише {n} прилагођених KOT редова
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Брисање резервне копије у обл
 msg_device_gone	Уређај више није доступан
 msg_diagnostics_level	Ниво дијагностике: {level}
 msg_diagnostics_not_ready	Дијагностика није спремна
-msg_downloaded_shelf_is_empty	Полица преузетог је празна
 msg_encode_webp	Кодирање WebP: {e}
 msg_enter_seconds_as_a_number	Унесите секунде као број (3–60)
 msg_factor_must_be_a_number	Фактор мора бити број > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Потребно је име госта
 msg_guests_can_t_be_negative	Број гостију не може бити негативан
 msg_guests_must_be_a_whole	Број гостију мора бити цео број
 msg_icon_selected_tap_save_brand	Иконица је изабрана — додирните „Сачувај бренд”
-msg_importing_the_menu_template_on	Увоз шаблона менија на уређај продавнице…
 msg_items_must_be_a_number	Број ставки мора бити број (1–100)
 msg_local_wipe_done_cloud_delete	Локално брисање је завршено; за брисање у облаку потребна је пријава
 msg_login_saved_for	Пријава је сачувана за {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR за плаћање је уклоњен
 msg_photo_selected	Изабрана фотографија: {file}
 msg_pick_a_category_first	Прво изаберите категорију
 msg_pick_a_party_first_parties	Прво изаберите страну (картица „Стране”)
-msg_pick_a_public_template	Изаберите јавни шаблон
 msg_pick_a_staff_member_to	Изаберите члана особља за копирање — не власника
-msg_pick_a_template	Изаберите шаблон
 msg_pick_who_to_edit_first	Прво изаберите кога мењате — затим „Уклони изабрано”
 msg_picker_cancelled	Избор је отказан
 msg_preset	Унапред задато: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} није примио цео листић
 msg_empty_file	Празна датотека
 msg_unknown_guest_list	Непозната листа гостију '{other}'
 msg_party_not_found	Странка није пронађена
-msg_unknown_menu_template	Непознат шаблон менија '{template_id}'
 msg_csv_must_be_utf_8	CSV мора бити UTF-8 текст
 msg_unknown_bank_movement	Непознат банкарски промет
 msg_branch_not_found	Огранак није пронађен
 msg_only_owner_or_admin_can	Само Власник или Админ може да обрише историју
 msg_that_item_is_no_longer	Та ставка више није у Ставке менија
-msg_private_code_must_be_digits	Приватни код мора имати {PRIVATE_CODE_LEN} цифара
-msg_private_code_must_be_digits_2	Приватни код сме да садржи само цифре
-msg_unsupported_catalogue_index_schema_want	Неподржана шема индекса каталога {n} (потребна {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Неподржана шема манифеста каталога {n} (потребна {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Манифесту каталога недостаје id
-msg_catalogue_manifest_missing_title	Манифесту каталога недостаје наслов
-msg_template_id_required	Потребан је id шаблона
-msg_unsafe_catalogue_path	Небезбедна путања каталога '{rel}'
-msg_download_state	стање преузимања: {e}
-msg_checksum_mismatch	Контролни збир се не поклапа: {rel}
-msg_unsupported_items_index_schema_want	Неподржана шема индекса ставки {n} (потребна {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Пакети са полице могу бити само јавни
-msg_stub_template	привремени шаблон: {e}
-msg_catalogue_manifest_missing_template	Манифесту каталога недостаје шаблон
-msg_template_checksum_mismatch	Контролни збир шаблона се не поклапа
-msg_no_template_json_in	Нема template.json у {path}
 msg_currency_scale_overflow	Прекорачење скале валуте
 msg_amount_overflow	Износ је превелик
 msg_money_overflow	Новчани износ је превелик
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Неисправан износ
 msg_too_many_decimal_places	Превише децимала
 msg_invalid_percent	Неисправан проценат
 msg_percent_must_be_between_0	Проценат мора бити између 0 и 100
-msg_this_template_is_for_not	Овај шаблон је за {app}, не за Khaynjo
-msg_this_template_needs_a_newer	Овај шаблон захтева новији Khaynjo — прво ажурирајте апликацију
 msg_windows_did_not_allow_it	Windows то није дозволио (администраторски упит је одбијен)
 msg_the_firewall_rule_was_not	Правило заштитног зида није додато — питајте онога ко води администраторски налог овог рачунара
 msg_no_admin_prompt_on_this	На овом рачунару нема администраторског упита (pkexec: {e}) — отворите TCP {DEFAULT_PORT} и UDP {DISCOVERY_PORT} у његовом заштитном зиду
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Користите бројеве као 1 до 20
 msg_add_at_most_200_tables	Додајте највише 200 столова одједном
 msg_stock_move_missing_id	stock.move нема id
 msg_stock_ran_out_while_charging	Залиха је нестала током наплате {product_id}
-msg_read	Читање {path}: {e}
-msg_write	Упис {path}: {e}
-msg_only_the_owner_can_export	Само Власник може да извезе радњу као шаблон
-msg_is_not_empty	{path} није празан
-msg_scheme_names_an_item_that	Програм {scheme} наводи ставку која више није на менију
-msg_no_usable_template_json_in	Нема употребљивог template.json у {path}: {e}
-msg_tax_rate_must_be_between_2	Пореска стопа {name}: мора бити између 0% и 100%
-msg_recipe_names_not_in_this	{dish}: рецепт наводи {item} — нема га у овом шаблону
-msg_scheme_no_item_named	Програм {scheme}: нема ставке под називом {name}
-msg_shop_logo	Лого радње: {e}
-msg_unknown_staff_role	Непозната улога особља '{role}'
-msg_unknown_kot_slip_in_shop	Непознат kot_slip '{other}' у shop_defaults.json
 msg_write_thumb	Упис сличице: {e}
 msg_type_the_amount_first	Прво унесите износ
 msg_only_one_way_can_be	Само један начин може остати празан (он узима остатак)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Додај претварање јединица
 msg_xtill_adjust_stock	Коригуј залихе
 msg_xtill_allergens	Измени алергене
 msg_xtill_amend_sales	Измени продаје
-msg_xtill_apply_app_template	Примени шаблон апликације
-msg_xtill_apply_shop_defaults	Примени подразумевана подешавања радње
 msg_xtill_apply_start_template	Примени почетни шаблон
 msg_xtill_area_picker	Изабери подручје
 msg_xtill_ask_for_the_bill	Затражи рачун
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Ослободи сто
 msg_xtill_frequent_items_settings	Промени подешавања честих ставки
 msg_xtill_hold_course	Задржи ток
 msg_xtill_import_a_branch_day	Увези дан огранка
-msg_xtill_import_a_menu_template	Увези шаблон менија
 msg_xtill_import_aggregator_orders	Увези поруџбине агрегатора
 msg_xtill_import_from_csv	Увези из CSV
-msg_xtill_import_the_menu_template	Увези овај шаблон менија
 msg_xtill_import_transfer	Увези пренос
 msg_xtill_issue_voucher	Издај ваучер
 msg_xtill_log_expenses	Евидентирај трошкове
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Продавница се вратила из Khaynjo Clo
 msg_cloud_restore_other_device	Ова продавница је још отворена на другом уређају. Док тај уређај не стане, овај само прима његове измене.
 msg_cloud_restore_downloading	Преузимање продавнице из Khaynjo Cloud-а…
 msg_cloud_restore_has_books	Ова продавница овде већ има сопствене књиге, па у њу не може да се врати друга продавница.
+cloud_copy_heading	Копија у облаку
+cloud_copy_help	Само власник, на Server продавнице. Ово мења само копију у облаку; овај уређај чува све. Брисање историје уклања продаје, књиге и кретања залиха пре датума и чува почетна стања залиха и дугова. Порески закон може захтевати чување евиденције годинама (у Индији обично 6–8): прво направите резервну копију.
+cloud_clear_date_ph	Обриши историју у облаку пре (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN власника
+cloud_ctl_confirm_ph	Упишите речи са дугмета
+cloud_clear_btn	Обриши историју · CLEAR CLOUD
+cloud_photos_btn	Обриши фотографије · DELETE PHOTOS
+cloud_shop_btn	Обриши продавницу у облаку · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Само Server продавнице може да мења њену копију у облаку.
+msg_cloud_ctl_pin	Унесите PIN власника да бисте променили копију у облаку.
+msg_cloud_ctl_type	Упишите {word} за потврду.
+msg_cloud_ctl_busy	Други уређај уписује копију ове продавнице у облаку, или су промене још на путу. Покушајте поново за минут.
+msg_cloud_ctl_working	Ради се на копији у облаку…
+msg_cloud_clear_already	Копија у облаку је већ обрисана до тог датума.
+msg_cloud_clear_date	Унесите датум као YYYY-MM-DD.
+msg_cloud_clear_done	Историја у облаку пре {day} обрисана: уклоњено уноса: {n}, ослобођено {mb} MB. Овај уређај чува све.
+msg_cloud_photos_done	Из облака обрисано фотографија: {n}. Остају на овом уређају.
+msg_cloud_shop_done	Продавница у облаку обрисана. Ова продавница је одјављена из облака и чува своје књиге овде.
+cloud_mode_restore	Врати овде
+cloud_mode_view	Само преглед
+cloud_view_help	Само преглед чита радњу из облака један по један екран. Ништа се не мења и ништа се не преузима на овај уређај.
+cloud_view_day_ph	Дан (YYYY-MM-DD), празно за данас
+cloud_view_prev	Претходни дан
+cloud_view_next	Следећи дан
+cloud_view_items_btn	Артикли и залиха
+cloud_view_shops_btn	Друге радње
+cloud_view_title	{shop} · само преглед
+cloud_view_bills_hint	Рачуни дана, најновији прво. Додирните један да га видите.
+view_takings	Рачуна: {n} · {amount}
+view_tax_in	Порез у њима: {amount}
+view_voided	Сторнирано: рачуна {n}, {amount}
+view_refunded	Враћено: рачуна {n}, {amount}
+view_by_payment	По начину плаћања
+view_sold_most	Најпродаваније
+view_no_bills	Нема рачуна овог дана.
+view_more_bills	Приказано је само {n} најновијих рачуна.
+view_voided_word	Сторниран
+view_refunded_word	Враћен
+view_by	Издао/ла {name}
+view_tax_word	Порез
+view_changes	Измене после рачуна
+view_change_amend	Измењен
+view_change_undo	Поништено
+view_no_items	У копији у облаку још нема артикала.
+view_no_category	Без категорије
+msg_view_reading	Читање из облака…

@@ -26,7 +26,7 @@ settle_cash	नगदं निवेशयन्तु
 settle_card	सेटल कार्ड
 items	मेनू & मेनू आइटम
 nav_items	मेनू
-items_help	सम्पादयितुं मेनू-वस्तुं ट्याप् कुर्वन्तु । नूतनं मेनू-वस्तु प्रपत्रं स्वच्छं करोति । अस्माकं व्यञ्जनानि अन्वेष्टुम् अथवा स्वस्य नाम फोटो च टङ्कयन्तु, मूल्यं निर्धारयन्तु (0 सम्यक् अस्ति), ततः योजयन्तु। पूर्वमेव अभिलेखितं विक्रयं तेषां आरोपितं नाम रक्षति।
+items_help	सम्पादयितुं मेनू-वस्तुं ट्याप् कुर्वन्तु । नूतनं मेनू-वस्तु प्रपत्रं स्वच्छं करोति । पूर्वमेव अभिलेखितं विक्रयं तेषां आरोपितं नाम रक्षति।
 add_item	मेनू मदं योजयन्तु
 new_item	नवीनं मेनू-वस्तु
 adding_item	नूतनं मेनू-वस्तु योजयन्
@@ -342,26 +342,6 @@ server_remove_pin_ph	स्वामिः PIN सर्वरं निष्�
 only_owner_remove_server	केवलं स्वामिः एव सर्वरं हर्तुं शक्नोति
 owner_pin_remove_server	अस्य सर्वरस्य निष्कासनार्थं स्वामिना PIN आवश्यकः
 device_setup_help	एतत् यन्त्रम् आपणः (सर्वर) अथवा अतिरिक्तटिलः (क्लायन्ट) भवितुम् अर्हति। एकं उद्घाटनेन अपरं न नश्यति। योजितः क्लायन्ट् आपणं स्मरति — प्रत्येकं पुनर्आरम्भे योजनसङ्केतः न। अधुना सर्वरः न चेत् «बैकअप पुनः स्थापयन्तु» भवता चितात् सञ्चिकातः बहिः उद्घाटयति (परीक्षणं सेटिङ्ग्स्-पुनःस्थापनमिव)।
-app_template_heading	आपणप्रारूपाणि
-app_template_blurb	आरम्भिकं मेनू चिनुत। त्यजने आपणं रिक्तं तिष्ठति।
-app_template_skip	इदानीं कृते त्यजन्तु
-app_template_status	सेवकः सज्जः — प्रारूपम् आयातयतु, अथवा त्यजतु
-app_template_importing	आवेदन करते हुए {title}...
-app_template_downloading	प्रारूपम् अवतार्यते…
-app_template_download_progress	अवतार्यते… {p}% ({d} / {t})
-app_template_download_paused	पुनः आरब्धुं पुनः आयातं कुरु — समाप्ताः सञ्चिकाः रक्ष्यन्ते
-app_template_public_hdr	टेम्पलेट
-app_template_public_hint	सूचीं आरोपयितुम् एतत् भागं उद्घाटयत (एकवारं अन्तर्जालम् अपेक्षितम्)।
-app_template_code_not_found	टेम्पलेट न लब्धम्
-app_template_need_internet	प्रारूपाणाम् अवतारणाय अन्तर्जालम् आवश्यकम्
-app_template_import_selected	चितम् आयातयतु
-app_template_import	आयातयतु
-app_template_from_device	अस्मात् उपकरणात् आयातयन्तु
-app_template_from_device_help	यस्मिन् फोल्डर्-मध्ये template.json अस्ति तं चिन्वन्तु (shop_defaults.json अस्ति चेत् तदपि)।
-settings_app_tmpl_note	पुनः आयाते कृते विक्रयः, KOT, लेखाः च रिक्ताः भवन्ति, ततः पैक्-इत्यस्य दुकानस्य सेटिंग्स् प्रवर्तन्ते। केवलं मेनू-युक्ताः टेम्पलेट्: «मेनू» → «वस्तु-प्रतिरूपाणि»।
-app_template_wipe_warn	अनेन लेखापुस्तकस्य व्यापारदत्तांशः (विक्रयः, KOT, लेखाः) रिक्तः भविष्यति, टेम्पलेट्-इत्यस्य दुकानस्य सेटिंग्स् च प्रवर्तिष्यन्ते। मेनू सेटअप् च परिवर्तेताम्। किं निरन्तरं करणीयम्?
-app_template_wipe_continue	निरन्तरं कुर्वन्तु
-app_template_wipe_cancel	निरस्यन्तु
 currency	मुद्रा
 backup	बैकअप
 use	प्रयोगः
@@ -465,15 +445,15 @@ copy_report	प्रतिवेदनं प्रतिलिख्यता�
 counted_cash_ph	दराजमध्ये नगदं गणितम्
 country_tax	देश & कर
 tax_chrome	टिल् इत्यत्र करलेबल्
-tax_chrome_help	निष्क्रिये सति आदेशपीठं GST/करानुमानपङ्क्तीः मूल्ये-GST-स्थानानि च गोपयति। करदराः देशकरव्यवस्थाः च तिष्ठन्ति — नामपत्राणि कदापि पुनः सक्रियाणि कुर्वन्तु। कानिचन आपणप्रारूपाणि एतत् निष्क्रियं कृत्वा आरभन्ते।
+tax_chrome_help	निष्क्रिये सति आदेशपीठं GST/करानुमानपङ्क्तीः मूल्ये-GST-स्थानानि च गोपयति। करदराः देशकरव्यवस्थाः च तिष्ठन्ति — नामपत्राणि कदापि पुनः सक्रियाणि कुर्वन्तु।
 tax_chrome_on	दर्शयतु
 tax_chrome_off	गोपयतु
 tax_invoice_till	टिल् पर कर चालान
-tax_invoice_help	निष्क्रिये सति देयकानि केवलं नगदपत्राणि भवन्ति, आदेशपीठे करदेयकम् / नगदपत्रम् इति कुड्मलाः गुप्ताः भवन्ति। कानिचन आपणप्रारूपाणि एतत् निष्क्रियं कृत्वा आरभन्ते — करदेयकं पुनः चेतुं दर्शय इति कदापि सक्रियं कुर्वन्तु।
+tax_invoice_help	निष्क्रिये सति देयकानि केवलं नगदपत्राणि भवन्ति, आदेशपीठे करदेयकम् / नगदपत्रम् इति कुड्मलाः गुप्ताः भवन्ति।
 tax_invoice_on	दर्शयतु
 tax_invoice_off	गोपयतु
 pay_methods	भुक्तिविधयः
-pay_methods_help	शुल्कं गृह्णातु इत्यत्र के कुड्मलाः दृश्यन्ते। नगदं सर्वदा तिष्ठति। कानिचन आपणप्रारूपाणि केवलं नगदेन आरभन्ते — UPI / पत्रम् / ऋणम् / विभागः अत्र पुनः सक्रियं कुर्वन्तु।
+pay_methods_help	शुल्कं गृह्णातु इत्यत्र के कुड्मलाः दृश्यन्ते। नगदं सर्वदा तिष्ठति।
 create_backup	बैकअप रचयन्तु
 credit_limit_heading	ऋणसीमा (चयनितः ग्राहकः अथवा आपूर्तिकर्ता) २.
 delete_party	चयनितं ग्राहकं वा आपूर्तिकर्तारं वा विलोपयन्तु
@@ -1023,7 +1003,6 @@ floor_in_kitchen	पाकशालायाम्
 floor_eating	परिवेषितम्
 new_category_row	नूतनः वर्गः — यदा भवान् मेनू-वस्तु रक्षति तदा निर्मितः
 your_category	भवतः वर्गः
-suggested_category	सुझावः — अस्माकं व्यञ्जनात्
 category_search_ph	श्रेणी — भवतः अन्वेषणं कुर्वन्तु अथवा नूतनं टङ्कयन्तु
 line_sent_state	पाकशालायाः कृते प्रेषितः
 cancel_item_short	निरस्यन्तु
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	मूल्य ({tax} सहित)
 cancel_needs_table	पाकशालायां प्राप्तं पश्चात् रद्दं कर्तुं एतत् आदेशं «भोजनालयः» (भोजनमेजः) तः उद्घाटयन्तु — काउण्टर् KOT यावत् भुगतानं न गृह्यते तावत् टिकटे तिष्ठन्ति
 taxable_value	करयोग्य मूल्य
 gst_inside_price_note	({tax} समावेशी) २.
-template_need_download	व्यञ्जनानां सार्वजनिकं चित्रसङ्ग्रहम् (~1,459 व्यञ्जनानि) अवतारयतु, ततः अविद्यमानानि नामानि स्वस्य मेनू मध्ये आयातयतु।
-template_info	{c} श्रेणयः तथा {d} व्यञ्जनानि फोटोभिः सह, योजयितुं सज्जाः। मूल्यानि ₹0 तः आरभ्यन्ते — पश्चात् स्वस्य सेट् कुर्वन्तु।
-template_importing	मेनू आयातं कुर्वन्...
 template_import_progress	आयातम्... {d}/{t}
-template_done	अस्माकं टेम्पलेट् तः प्रत्येकं व्यञ्जनं भवतः मेनूमध्ये अस्ति।
-template_imported	{d} व्यञ्जनानि {c} श्रेणयः च योजिताः — अस्मिन् पटले तेषां मूल्यानि निर्धारयन्तु
-client_template_imported	{title} से {d} व्यञ्जन तथा {c} श्रेणियाँ योजितम्।
 resv_heading	आरक्षण
 resv_name_ph	अतिथिनाम
 resv_phone_ph	दूरभाष (वैकल्पिकम्) ९.
@@ -1243,9 +1216,6 @@ money_lane_bill	देयकः {lane} .
 sel_copy	प्रतिलिख्यताम्
 sel_select_all	सर्वं चीयताम्
 sel_copied	प्रतिलिखितम्
-items_tmpl_khaynjo	Khaynjo वस्तुप्रारूपम्
-items_tmpl_named	{name} प्रारूपम्
-app_tmpl_named	{name} अनुप्रयोगप्रारूपम्
 stamp_on	मुद्रिका: सञ्चिकायां
 pay_qr_on	भुगतान QR: सञ्चिकायां
 pay_qr_off	भुगतान QR: कोऽपि नास्ति
@@ -1254,9 +1224,6 @@ printers_found_none	किमपि मुद्रकं न प्राप्
 nav_loading	आरोप्यते…
 kot_copy_from	अस्मात् प्रतिलिखतु
 kot_copy_from_help	तस्य प्रकारस्य प्रत्येकपङ्क्तेः आकारं, स्थौल्यं, संरेखणं च अत्र प्रतिलिखति। अयं प्रकारः स्वस्य ध्वजं, वस्तु-उपसर्गं, छेदरेखां च रक्षति। रक्षणाय KOT प्रारूपं रक्षतु।
-items_tmpl_heading	वस्तु-प्रतिरूपाणि
-items_tmpl_help	भवतः मेनूकृते व्यञ्जनानि, वर्गाः चित्राणि च। आपणस्य विन्यासाः कर्मचारिणः च यथावत् तिष्ठन्ति।
-public_tmpl_help	आरम्भ-मेनूनि यानि कोऽपि अवतारयितुं शक्नोति। एकवारं अन्तर्जालम् आवश्यकम्।
 msg_storage_not_ready	दत्तांशकोशः अद्यापि सज्जः नास्ति
 msg_storage_restart	दत्तांशकोशः अद्यापि सज्जः नास्ति — एप् पुनः आरभन्ताम्
 msg_staff_name_needed	कर्मचारिणः नाम उपयोक्तृनाम वा लिखन्तु, अथवा सूच्याः चिन्वन्तु
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} परिवर्तनानां बैकअप
 msg_cloud_waiting_to_apply	मेघस्य {n} परिवर्तनानि प्रयोगाय प्रतीक्षन्ते।
 msg_cloud_unsent_and_waiting	{unsent} स्थानीय-परिवर्तनानि अप्रेषितानि, मेघात् {n} प्रयोगाय प्रतीक्षन्ते।
 msg_cloud_sync_sent_received	मेघ-समन्वयः: प्रेषितानि {n} · प्राप्तानि {total} · {state}
-msg_cloud_plan_live_size	सजीव-मेघः · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	सजीव-मेघः · {gb} GB
 msg_cloud_plan_live	सजीव-मेघः
 msg_cloud_plan_paid_until	अस्य आपणस्य मेघ-योजना: {plan}, {date} पर्यन्तं शुल्कं दत्तम्।
 msg_cloud_plan_open_ended	अस्य आपणस्य मेघ-योजना: {plan}।
 msg_cloud_plan_in_grace	अस्य आपणस्य मेघ-योजना {date} दिनाङ्के समाप्ता। अल्पकालं यावत् बैकअप अद्यापि भवति; “मेघ-आपणम्” इत्यस्मात् ताम् नवीकुर्वन्तु।
+msg_cloud_storage_near	अस्य आपणस्य मेघ-संग्रहः प्रायः पूर्णः ({used} / {quota} GB)। पूर्णतायाः पूर्वं “मेघ-आपणम्” इत्यस्मात् अधिकं GB क्रीणन्तु।
+msg_cloud_storage_full	अस्य आपणस्य मेघ-संग्रहः पूर्णः ({used} / {quota} GB)। बैकअप प्रचलति; कृपया “मेघ-आपणम्” इत्यस्मात् अधिकं GB क्रीणन्तु।
+msg_cloud_copies_slowed	अस्मिन् वर्षे मेघात् अस्य आपणस्य पूर्ण-अवतरणानि समाप्तानि: योजना-नवीकरणपर्यन्तम् अग्रिमाणि पूर्ण-अवतरणानि मन्दानि भविष्यन्ति। सामान्य-समन्वयः न प्रभावितः।
 msg_did_not_finish_a_page	“{name}” पृष्ठं न समापयत्
 msg_did_not_finish_the_job	“{name}” कार्यं न समापयत्
 msg_did_not_start_a_page	“{name}” पृष्ठं न आरभत
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager चित्र�
 msg_android_printmanager_refused_the_job	Android PrintManager कार्यं निराकृतवान्
 msg_android_has_no_system_printer	Android मध्ये पाकशालापत्रकाणां कृते प्रणाली-मुद्रकचालकाः न सन्ति — सेटिंग्स् → मुद्रकाः इत्यत्र जालपतां (host:9100) उपयुञ्जन्तु
 msg_android_print_service_is_only	Android मुद्रणसेवा केवलं Android मध्ये एव अस्ति
-msg_app_template_is_not_offered	एप्-प्रतिरूपम् इदानीं न उपलभ्यते
 msg_area_order_saved	क्षेत्रक्रमः रक्षितः
 msg_at_most_custom_bill_lines	अधिकतमं {n} स्वनिर्मिताः देयकपङ्क्तयः
 msg_at_most_custom_kot_lines	अधिकतमं {n} स्वनिर्मिताः KOT-पङ्क्तयः
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	मेघ-बैकअप अपनीयते…
 msg_device_gone	यन्त्रम् अन्तर्हितम्
 msg_diagnostics_level	निदानस्तरः: {level}
 msg_diagnostics_not_ready	निदानं सज्जं नास्ति
-msg_downloaded_shelf_is_empty	अवतारितानां फलकं रिक्तम्
 msg_encode_webp	WebP-सङ्केतनम्: {e}
 msg_enter_seconds_as_a_number	सेकण्ड् सङ्ख्यारूपेण लिखन्तु (3–60)
 msg_factor_must_be_a_number	गुणकः > 0 सङ्ख्या भवेत्
@@ -1512,7 +1480,6 @@ msg_guest_name_required	अतिथेः नाम आवश्यकम्
 msg_guests_can_t_be_negative	अतिथिसङ्ख्या ऋणात्मिका भवितुं न अर्हति
 msg_guests_must_be_a_whole	अतिथिसङ्ख्या पूर्णाङ्कः भवेत्
 msg_icon_selected_tap_save_brand	प्रतीकं चितम् — “ब्राण्ड् रक्षतु” नुदन्तु
-msg_importing_the_menu_template_on	आपणयन्त्रे मेनू-प्रतिरूपम् आनीयते…
 msg_items_must_be_a_number	मदसङ्ख्या सङ्ख्या भवेत् (1–100)
 msg_local_wipe_done_cloud_delete	स्थानीयं मार्जनं सम्पन्नम्; मेघात् अपनयनाय प्रविष्टं सत्रम् आवश्यकम्
 msg_login_saved_for	{who} इत्यस्य प्रवेशविवरणं रक्षितम्
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	भुगतान-QR रिक्तीकृतम्
 msg_photo_selected	छायाचित्रं चितम्: {file}
 msg_pick_a_category_first	प्रथमं वर्गं चिन्वन्तु
 msg_pick_a_party_first_parties	प्रथमं पार्टीं चिन्वन्तु (“पार्टी” टैब्)
-msg_pick_a_public_template	सार्वजनिकं प्रतिरूपं चिन्वन्तु
 msg_pick_a_staff_member_to	प्रतिलिपये कर्मचारिणं चिन्वन्तु — स्वामिनं न
-msg_pick_a_template	प्रतिरूपं चिन्वन्तु
 msg_pick_who_to_edit_first	प्रथमं कं सम्पादयितुम् इति चिन्वन्तु — ततः “चयनितं निष्कासयन्तु”
 msg_picker_cancelled	चयनं निरस्तम्
 msg_preset	पूर्वनिर्धारितम्: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} सम्पूर्णं पत्रकं
 msg_empty_file	रिक्ता सञ्चिका
 msg_unknown_guest_list	अज्ञाता अतिथिसूची '{other}'
 msg_party_not_found	पक्षः न प्राप्तः
-msg_unknown_menu_template	अज्ञातः मेनू-प्रारूपः '{template_id}'
 msg_csv_must_be_utf_8	CSV UTF-8 पाठः भवेत्
 msg_unknown_bank_movement	अज्ञातः बैंक्-व्यवहारः
 msg_branch_not_found	शाखा न प्राप्ता
 msg_only_owner_or_admin_can	इतिहासं केवलं “स्वामिनी” “एडमिन” वा मार्जयितुं शक्नोति
 msg_that_item_is_no_longer	तद् वस्तु इदानीं “वस्तूनि” इत्यत्र नास्ति
-msg_private_code_must_be_digits	निजसंहिता {PRIVATE_CODE_LEN} अङ्कात्मिका भवेत्
-msg_private_code_must_be_digits_2	निजसंहितायां केवलम् अङ्काः भवेयुः
-msg_unsupported_catalogue_index_schema_want	असमर्थिता सूचीपत्र-अनुक्रमणिका-स्कीमा {n} ({SCHEMA_V1} अपेक्ष्यते)
-msg_unsupported_catalogue_manifest_schema_want	असमर्थिता सूचीपत्र-मैनिफेस्ट्-स्कीमा {n} ({SCHEMA_V1} अपेक्ष्यते)
-msg_catalogue_manifest_missing_id	सूचीपत्र-मैनिफेस्ट् मध्ये id नास्ति
-msg_catalogue_manifest_missing_title	सूचीपत्र-मैनिफेस्ट् मध्ये शीर्षकं नास्ति
-msg_template_id_required	प्रारूपस्य id आवश्यकम्
-msg_unsafe_catalogue_path	असुरक्षितः सूचीपत्र-मार्गः '{rel}'
-msg_download_state	अवारोपणस्थितिः: {e}
-msg_checksum_mismatch	चेक्सम् न मेलति: {rel}
-msg_unsupported_items_index_schema_want	असमर्थिता वस्तु-अनुक्रमणिका-स्कीमा {n} ({SCHEMA_V1} अपेक्ष्यते)
-msg_shelf_packs_are_public_only	फलक-पुटकानि केवलं सार्वजनिकानि भवन्ति
-msg_stub_template	अस्थायी प्रारूपः: {e}
-msg_catalogue_manifest_missing_template	सूचीपत्र-मैनिफेस्ट् मध्ये प्रारूपः नास्ति
-msg_template_checksum_mismatch	प्रारूपस्य चेक्सम् न मेलति
-msg_no_template_json_in	{path} मध्ये template.json नास्ति
 msg_currency_scale_overflow	मुद्रामानं सीमाम् अतिक्रान्तम्
 msg_amount_overflow	राशिः सीमाम् अतिक्रान्तः
 msg_money_overflow	धनराशिः सीमाम् अतिक्रान्तः
@@ -1714,8 +1662,6 @@ msg_invalid_amount	अमान्यः राशिः
 msg_too_many_decimal_places	दशमलवस्थानानि अतिबहूनि
 msg_invalid_percent	अमान्यं प्रतिशतम्
 msg_percent_must_be_between_0	प्रतिशतं 0 तः 100 पर्यन्तं भवेत्
-msg_this_template_is_for_not	अयं प्रारूपः {app} कृते, न तु Khaynjo कृते
-msg_this_template_needs_a_newer	अस्मै प्रारूपाय नूतनतरं Khaynjo आवश्यकम् — प्रथमम् एप् अद्यतनं कुर्वन्तु
 msg_windows_did_not_allow_it	Windows इदं न अनुमतवान् (एडमिन-प्रार्थना अस्वीकृता)
 msg_the_firewall_rule_was_not	फायरवॉल्-नियमः न योजितः — अस्य PC इत्यस्य एडमिन-खातं यः चालयति तं पृच्छन्तु
 msg_no_admin_prompt_on_this	अस्मिन् सङ्गणके एडमिन-प्रार्थना नास्ति (pkexec: {e}) — तस्य फायरवॉल् मध्ये TCP {DEFAULT_PORT} UDP {DISCOVERY_PORT} च उद्घाटयन्तु
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 तः 20 इव सङ्ख्याः उपय�
 msg_add_at_most_200_tables	एकवारम् अधिकतमं 200 पीठिकाः योजयन्तु
 msg_stock_move_missing_id	stock.move मध्ये id नास्ति
 msg_stock_ran_out_while_charging	{product_id} इत्यस्य शुल्कग्रहणकाले भण्डारः समाप्तः
-msg_read	पठनम् {path}: {e}
-msg_write	लेखनम् {path}: {e}
-msg_only_the_owner_can_export	आपणं प्रारूपरूपेण केवलं “स्वामिनी” निर्यातयितुं शक्नोति
-msg_is_not_empty	{path} रिक्तं नास्ति
-msg_scheme_names_an_item_that	योजना {scheme} तादृशं वस्तु निर्दिशति यत् इदानीं मेनू मध्ये नास्ति
-msg_no_usable_template_json_in	{path} मध्ये उपयोज्यं template.json नास्ति: {e}
-msg_tax_rate_must_be_between_2	करदरः {name}: 0% तः 100% पर्यन्तं भवेत्
-msg_recipe_names_not_in_this	{dish}: पाकविधिः {item} निर्दिशति — तद् अस्मिन् प्रारूपे नास्ति
-msg_scheme_no_item_named	योजना {scheme}: {name} इति नाम्ना वस्तु नास्ति
-msg_shop_logo	आपणस्य लोगो: {e}
-msg_unknown_staff_role	अज्ञाता कर्मचारि-भूमिका '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json मध्ये अज्ञातः kot_slip '{other}'
 msg_write_thumb	लघुचित्र-लेखनम्: {e}
 msg_type_the_amount_first	प्रथमं राशिं लिखन्तु
 msg_only_one_way_can_be	केवलम् एकः प्रकारः रिक्तः स्थापयितुं शक्यः (सः अवशिष्टं गृह्णाति)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	एककरूपान्तरयोजनम�
 msg_xtill_adjust_stock	स्टॉक्-संशोधनम्
 msg_xtill_allergens	एलर्जनानि
 msg_xtill_amend_sales	विक्रयसंशोधनम्
-msg_xtill_apply_app_template	ऐप्-टेम्पलेट्-प्रयोगः
-msg_xtill_apply_shop_defaults	आपणस्य पूर्वनिर्धारितविन्यासप्रयोगः
 msg_xtill_apply_start_template	आरम्भटेम्पलेट्-प्रयोगः
 msg_xtill_area_picker	क्षेत्रचयनकम्
 msg_xtill_ask_for_the_bill	देयकयाचनम्
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	भोजनमेजमोचनम्
 msg_xtill_frequent_items_settings	नित्यवस्तुविन्यासः
 msg_xtill_hold_course	पाठ्यक्रमस्थगनम्
 msg_xtill_import_a_branch_day	शाखादिवसायातः
-msg_xtill_import_a_menu_template	मेनूटेम्पलेट्-आयातः
 msg_xtill_import_aggregator_orders	समुच्चयकादेशायातः
 msg_xtill_import_from_csv	CSV तः आयातः
-msg_xtill_import_the_menu_template	मेनूटेम्पलेट्-आयातः
 msg_xtill_import_transfer	स्थानान्तरणायातः
 msg_xtill_issue_voucher	वाउचर्-प्रदानम्
 msg_xtill_log_expenses	व्ययलेखनम्
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	आपणः खायञ्जो-मेघात् प
 msg_cloud_restore_other_device	अयम् आपणः अधुनापि अन्यस्मिन् यन्त्रे उद्घाटितः अस्ति। यावत् तत् यन्त्रं न विरमति, तावत् इदं यन्त्रं केवलं तस्य परिवर्तनानि प्राप्नोति।
 msg_cloud_restore_downloading	खायञ्जो-मेघात् आपणः अवारोप्यते…
 msg_cloud_restore_has_books	अस्य आपणस्य स्वकीयं लेखापुस्तकम् अत्र पूर्वमेव अस्ति, अतः अस्मिन् अन्यः आपणः पुनः आनेतुं न शक्यते।
+cloud_copy_heading	मेघप्रतिः
+cloud_copy_help	केवलं स्वामी, आपणस्य Server उपरि। एतानि केवलं मेघप्रतिं परिवर्तयन्ति; इदं उपकरणं सर्वं रक्षति। इतिहासमार्जनं तिथेः पूर्वं विक्रयान्, लेखान्, भाण्डगतीः च अपनयति, भाण्डस्य ऋणानां च आरम्भशेषं रक्षति। करनियमः बहुवर्षाणि अभिलेखरक्षणम् अपेक्षेत (भारते प्रायः 6–8): प्रथमं प्रतिरक्षां कुर्वन्तु।
+cloud_clear_date_ph	अस्याः तिथेः पूर्वं मेघेतिहासं मार्जयन्तु (YYYY-MM-DD)
+cloud_ctl_pin_ph	स्वामिनः PIN
+cloud_ctl_confirm_ph	पिञ्जे लिखितानि पदानि लिखन्तु
+cloud_clear_btn	इतिहासं मार्जयन्तु · CLEAR CLOUD
+cloud_photos_btn	चित्राणि मार्जयन्तु · DELETE PHOTOS
+cloud_shop_btn	मेघापणं मार्जयन्तु · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	केवलम् आपणस्य Server अस्य मेघप्रतिं परिवर्तयितुं शक्नोति।
+msg_cloud_ctl_pin	मेघप्रतिं परिवर्तयितुं स्वामिनः PIN ददतु।
+msg_cloud_ctl_type	दृढीकर्तुं {word} लिखन्तु।
+msg_cloud_ctl_busy	अन्यत् उपकरणम् अस्य आपणस्य मेघप्रतिं लिखति, अथवा परिवर्तनानि अद्यापि मार्गे सन्ति। एकनिमेषानन्तरं पुनः प्रयतन्ताम्।
+msg_cloud_ctl_working	मेघप्रत्यां कार्यं प्रचलति…
+msg_cloud_clear_already	मेघप्रतिः तां तिथिं यावत् पूर्वमेव मार्जिता।
+msg_cloud_clear_date	तिथिं YYYY-MM-DD रूपेण ददतु।
+msg_cloud_clear_done	{day} पूर्वः मेघेतिहासः मार्जितः: {n} प्रविष्टयः अपनीताः, {mb} MB रिक्तम्। इदं उपकरणं सर्वं रक्षति।
+msg_cloud_photos_done	मेघात् {n} चित्राणि मार्जितानि। तानि अस्मिन् उपकरणे तिष्ठन्ति।
+msg_cloud_shop_done	मेघापणः मार्जितः। अयम् आपणः मेघात् निर्गतः, स्वलेखान् अत्रैव रक्षति।
+cloud_mode_restore	अत्र पुनः स्थापयतु
+cloud_mode_view	केवलं पश्यतु
+cloud_view_help	केवलं पश्यतु इति आपणं मेघात् एकैकं पटलं पठति। किमपि न परिवर्तते, अस्मिन् उपकरणे किमपि न अवतार्यते।
+cloud_view_day_ph	दिनम् (YYYY-MM-DD), अद्यतनाय रिक्तं त्यजतु
+cloud_view_prev	पूर्वदिनम्
+cloud_view_next	अग्रिमदिनम्
+cloud_view_items_btn	वस्तूनि सञ्चयः च
+cloud_view_shops_btn	अन्ये आपणाः
+cloud_view_title	{shop} · केवलं पश्यतु
+cloud_view_bills_hint	दिनस्य देयकानि, नूतनानि प्रथमम्। द्रष्टुम् एकं स्पृशतु।
+view_takings	{n} देयकानि · {amount}
+view_tax_in	तेषु करः: {amount}
+view_voided	निरस्तानि: {n} देयकानि, {amount}
+view_refunded	प्रतिदत्तानि: {n} देयकानि, {amount}
+view_by_payment	भुगतानानुसारम्
+view_sold_most	अधिकतमं विक्रीतम्
+view_no_bills	अस्मिन् दिने देयकं नास्ति।
+view_more_bills	केवलं नूतनानि {n} देयकानि दर्शितानि।
+view_voided_word	निरस्तम्
+view_refunded_word	प्रतिदत्तम्
+view_by	देयककर्ता {name}
+view_tax_word	करः
+view_changes	देयकात् परं परिवर्तनानि
+view_change_amend	परिवर्तितम्
+view_change_undo	प्रत्यावर्तितम्
+view_no_items	मेघप्रतिलिप्यां अद्यापि वस्तूनि न सन्ति।
+view_no_category	वर्गः नास्ति
+msg_view_reading	मेघात् पठति…

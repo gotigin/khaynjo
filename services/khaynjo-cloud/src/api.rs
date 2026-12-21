@@ -42,6 +42,10 @@ pub mod code {
     pub const LEASE_HELD: &str = "lease_held";
     pub const BATCH_TOO_LARGE: &str = "batch_too_large";
     pub const SHOP_BUSY: &str = "shop_busy";
+    /// A photo that is not WebP or AVIF, over 500 KB, or badly named.
+    pub const PHOTO_INVALID: &str = "photo_invalid";
+    /// This service has no photo storage (`PHOTO_BUCKET` / `PHOTO_DIR`).
+    pub const PHOTOS_OFF: &str = "photos_off";
 
     // Billing and account.
     pub const BILLING_DISABLED: &str = "billing_disabled";
@@ -96,6 +100,8 @@ pub mod code {
         LEASE_HELD,
         BATCH_TOO_LARGE,
         SHOP_BUSY,
+        PHOTO_INVALID,
+        PHOTOS_OFF,
         BILLING_DISABLED,
         PROVIDER_UNAVAILABLE,
         UNKNOWN_OFFER,

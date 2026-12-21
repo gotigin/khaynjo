@@ -26,7 +26,7 @@ settle_cash	سدد نقداً
 settle_card	سدد بالبطاقة
 items	القائمة والأصناف
 nav_items	القائمة
-items_help	اضغط صنفاً لتحريره. «صنف جديد» يفرّغ النموذج. ابحث في أطباقنا أو اكتب اسماً وصورتك، ضع سعراً (٠ مقبول)، ثم «أضف». المبيعات المسجّلة تبقي الاسم الذي احتُسبت به.
+items_help	اضغط صنفاً لتحريره. «صنف جديد» يفرّغ النموذج. المبيعات المسجّلة تبقي الاسم الذي احتُسبت به.
 add_item	أضف صنفاً
 new_item	صنف جديد
 adding_item	إضافة صنف جديد
@@ -342,26 +342,6 @@ server_remove_pin_ph	رمز المالك للإزالة
 only_owner_remove_server	المالك وحده يمكنه إزالة خادم
 owner_pin_remove_server	يلزم رمز المالك لإزالة هذا الخادم
 device_setup_help	يمكن أن يكون هذا الجهاز المتجر (خادم) أو صندوقًا إضافيًا (عميل). فتح أحدهما لا يمحو الآخر. العميل المقترن يتذكر المتجر — بلا رمز اقتران في كل إعادة تشغيل. بلا خادم بعد، «استعد النسخة الاحتياطية» يفتح الدفاتر من ملف تختاره (نفس فحوصات استعادة الإعدادات).
-app_template_heading	قوالب المتجر
-app_template_blurb	اختر قائمة بداية. التخطي يترك متجراً فارغاً.
-app_template_skip	انتظر قليلاً
-app_template_status	الخادم جاهز — استورد قالبًا أو تخطَّ
-app_template_importing	يتم تطبيق {title}…
-app_template_downloading	جارٍ تنزيل القالب…
-app_template_download_progress	جارٍ التنزيل… {p}% ({d} / {t})
-app_template_download_paused	استورد مرة أخرى للاستئناف — يُحتفظ بالملفات المكتملة
-app_template_public_hdr	قوالب
-app_template_public_hint	افتح هذا القسم لتحميل القائمة (يلزم الإنترنت مرة واحدة).
-app_template_code_not_found	القالب غير موجود
-app_template_need_internet	يلزم الإنترنت لتنزيل القوالب
-app_template_import_selected	استيراد المحدد
-app_template_import	استيراد
-app_template_from_device	استيراد من هذا الجهاز
-app_template_from_device_help	اختر مجلداً يحتوي على template.json (وكذلك shop_defaults.json إن وُجد).
-settings_app_tmpl_note	إعادة الاستيراد تمسح المبيعات وتذاكر KOT وكشوف الحسابات، ثم تطبّق إعدادات المتجر من الحزمة. قوالب القائمة فقط: «القائمة» → «قوالب الأصناف».
-app_template_wipe_warn	سيمسح هذا بيانات التداول في الدفاتر (المبيعات، KOT، كشوف الحسابات) ويطبّق إعدادات المتجر من القالب. قد تتغيّر القائمة والإعداد. متابعة؟
-app_template_wipe_continue	متابعة
-app_template_wipe_cancel	إلغاء
 currency	العملة
 backup	نسخة احتياطية
 use	استخدم
@@ -465,15 +445,15 @@ copy_report	انسخ التقرير
 counted_cash_ph	النقد المعدود في الدرج
 country_tax	البلد والضريبة
 tax_chrome	ملصقات الضريبة على الصندوق
-tax_chrome_help	عند الإيقاف، يُخفي مكتب الطلبات أسطر تقدير ضريبة السلع والخدمات/الضريبة وعناصر الضريبة ضمن السعر. تبقى نسب الضريبة وإعدادات البلد والضريبة — أعد تشغيل التسميات في أي وقت. تبدأ بعض قوالب المتجر وهذا الخيار متوقف.
+tax_chrome_help	عند الإيقاف، يُخفي مكتب الطلبات أسطر تقدير ضريبة السلع والخدمات/الضريبة وعناصر الضريبة ضمن السعر. تبقى نسب الضريبة وإعدادات البلد والضريبة — أعد تشغيل التسميات في أي وقت.
 tax_chrome_on	إظهار
 tax_chrome_off	إخفاء
 tax_invoice_till	فاتورة ضريبية على الصندوق
-tax_invoice_help	عند الإيقاف، تكون الفواتير مذكرات نقدية فقط وتُخفى أزرار الفاتورة الضريبية / المذكرة النقدية في مكتب الطلبات. تبدأ بعض قوالب المتجر وهذا الخيار متوقف — أعد تشغيل «إظهار» في أي وقت لاختيار الفاتورة الضريبية مجددًا.
+tax_invoice_help	عند الإيقاف، تكون الفواتير مذكرات نقدية فقط وتُخفى أزرار الفاتورة الضريبية / المذكرة النقدية في مكتب الطلبات.
 tax_invoice_on	إظهار
 tax_invoice_off	إخفاء
 pay_methods	طرق الدفع
-pay_methods_help	الأزرار التي تظهر في «استلام الدفع». يبقى النقد دائمًا. تبدأ بعض قوالب المتجر بالنقد فقط — أعد تشغيل UPI / البطاقة / الآجل / التقسيم من هنا.
+pay_methods_help	الأزرار التي تظهر في «استلام الدفع». يبقى النقد دائمًا.
 create_backup	أنشئ نسخة احتياطية
 credit_limit_heading	حد الائتمان (الطرف المحدد / المسمى)
 delete_party	احذف الطرف المحدد
@@ -1023,7 +1003,6 @@ floor_in_kitchen	في المطبخ
 floor_eating	يتناولون الطعام
 new_category_row	فئة جديدة — تُنشأ عند حفظ الصنف
 your_category	فئتك
-suggested_category	مقترحة — من أطباقنا
 category_search_ph	الفئة — ابحث في فئاتك أو اكتب جديدة
 line_sent_state	أُرسل إلى المطبخ
 cancel_item_short	إلغاء
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	السعر ({tax} شامل)
 cancel_needs_table	افتح هذا الطلب من الصالة (طاولة) للإلغاء بعد المطبخ — تبقى KOT الكاونتر على التذكرة حتى الدفع
 taxable_value	القيمة الخاضعة
 gst_inside_price_note	({tax} شامل)
-template_need_download	نزّل رف صور الأطباق العام (~1,459 طبقاً)، ثم استورد الأسماء الناقصة إلى قائمتك.
-template_info	{c} فئات و{d} طبقًا بالصور جاهزة للإضافة. السعر يبدأ من ₹0 — حدّد أسعارك لاحقًا.
-template_importing	جارٍ استيراد القائمة…
 template_import_progress	جارٍ الاستيراد… {d}/{t}
-template_done	كل أطباق القالب موجودة في قائمتك.
-template_imported	أُضيف {d} طبقًا و{c} فئات — حدّد الأسعار في هذه الشاشة
-client_template_imported	أُضيف {d} طبقًا و{c} فئات من {title}
 resv_heading	الحجوزات
 resv_name_ph	اسم الضيف
 resv_phone_ph	الهاتف (اختياري)
@@ -1243,9 +1216,6 @@ money_lane_bill	الفاتورة: {lane}
 sel_copy	نسخ
 sel_select_all	تحديد الكل
 sel_copied	تم النسخ
-items_tmpl_khaynjo	قالب أصناف Khaynjo
-items_tmpl_named	قالب {name}
-app_tmpl_named	قالب تطبيق {name}
 stamp_on	الختم: محفوظ
 pay_qr_on	QR الدفع: محفوظ
 pay_qr_off	QR الدفع: لا يوجد
@@ -1254,9 +1224,6 @@ printers_found_none	لم يتم العثور على طابعات.
 nav_loading	جارٍ التحميل…
 kot_copy_from	نسخ من
 kot_copy_from_help	ينسخ حجم كل سطر ووزنه ومحاذاته من ذلك النوع إلى هذا النوع. يحتفظ هذا النوع بلافتته وبادئة العناصر والشطب الخاصة به. احفظ تنسيق KOT للاحتفاظ به.
-items_tmpl_heading	قوالب الأصناف
-items_tmpl_help	أطباق وفئات وصور لقائمتك. تبقى إعدادات المتجر والموظفون كما هم.
-public_tmpl_help	قوائم بداية يمكن لأي شخص تنزيلها. تحتاج إلى الإنترنت مرة واحدة.
 msg_storage_not_ready	قاعدة البيانات غير جاهزة
 msg_storage_restart	قاعدة البيانات غير جاهزة — أعد تشغيل التطبيق
 msg_staff_name_needed	اكتب اسم الموظف أو معرف الدخول، أو اختر من القائمة
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	تغييرات لم تُنسخ احتياطيًا بعد
 msg_cloud_waiting_to_apply	تغييرات سحابية تنتظر التطبيق: {n}.
 msg_cloud_unsent_and_waiting	غير مُرسلة محليًا: {unsent}، وبانتظار التطبيق من السحابة: {n}.
 msg_cloud_sync_sent_received	مزامنة السحابة: أُرسل {n} · استُلم {total} · {state}
-msg_cloud_plan_live_size	السحابة المباشرة · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	السحابة المباشرة · {gb} GB
 msg_cloud_plan_live	السحابة المباشرة
 msg_cloud_plan_paid_until	خطة السحابة لهذا المتجر: {plan}، مدفوعة حتى {date}.
 msg_cloud_plan_open_ended	خطة السحابة لهذا المتجر: {plan}.
 msg_cloud_plan_in_grace	انتهت خطة السحابة لهذا المتجر في {date}. لا يزال النسخ الاحتياطي يعمل لفترة قصيرة؛ جدّدها من «المتجر السحابي».
+msg_cloud_storage_near	مساحة التخزين السحابية لهذا المتجر ممتلئة تقريبًا ({used} من {quota} GB). اشترِ مزيدًا من GB من «المتجر السحابي» قبل أن تمتلئ.
+msg_cloud_storage_full	مساحة التخزين السحابية لهذا المتجر ممتلئة ({used} من {quota} GB). النسخ الاحتياطي مستمر؛ يُرجى شراء مزيد من GB من «المتجر السحابي».
+msg_cloud_copies_slowed	استُنفدت التنزيلات الكاملة لهذا المتجر من السحابة لهذا العام: التنزيلات الكاملة الإضافية أبطأ حتى تجديد الخطة. المزامنة العادية لا تتأثر.
 msg_did_not_finish_a_page	لم تُكمل “{name}” صفحة
 msg_did_not_finish_the_job	لم تُكمل “{name}” مهمة الطباعة
 msg_did_not_start_a_page	لم تبدأ “{name}” صفحة
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	رفض Android PrintManager مهمة 
 msg_android_printmanager_refused_the_job	رفض Android PrintManager مهمة الطباعة
 msg_android_has_no_system_printer	لا توجد في Android برامج تشغيل طابعات نظام لتذاكر المطبخ — استخدم عنوان شبكة (host:9100) في الإعدادات → الطابعات
 msg_android_print_service_is_only	خدمة الطباعة في Android متاحة على Android فقط
-msg_app_template_is_not_offered	قالب التطبيق غير متاح الآن
 msg_area_order_saved	تم حفظ ترتيب المناطق
 msg_at_most_custom_bill_lines	{n} أسطر مخصصة في الفاتورة كحد أقصى
 msg_at_most_custom_kot_lines	{n} أسطر مخصصة في KOT كحد أقصى
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	جارٍ حذف النسخة الاحتياطية ال
 msg_device_gone	الجهاز لم يعد موجوداً
 msg_diagnostics_level	مستوى التشخيص: {level}
 msg_diagnostics_not_ready	التشخيص غير جاهز
-msg_downloaded_shelf_is_empty	رف التنزيلات فارغ
 msg_encode_webp	ترميز WebP: {e}
 msg_enter_seconds_as_a_number	أدخل الثواني رقماً (3–60)
 msg_factor_must_be_a_number	يجب أن يكون المعامل رقماً > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	اسم الضيف مطلوب
 msg_guests_can_t_be_negative	لا يمكن أن يكون عدد الضيوف سالباً
 msg_guests_must_be_a_whole	يجب أن يكون عدد الضيوف عدداً صحيحاً
 msg_icon_selected_tap_save_brand	تم اختيار الأيقونة — اضغط «احفظ العلامة»
-msg_importing_the_menu_template_on	جارٍ استيراد قالب القائمة على جهاز المتجر…
 msg_items_must_be_a_number	يجب أن يكون عدد الأصناف رقماً (1–100)
 msg_local_wipe_done_cloud_delete	تم المسح المحلي؛ الحذف من السحابة يحتاج جلسة مسجّلة الدخول
 msg_login_saved_for	تم حفظ بيانات الدخول لـ {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	تم مسح QR الدفع
 msg_photo_selected	تم اختيار الصورة: {file}
 msg_pick_a_category_first	اختر فئة أولاً
 msg_pick_a_party_first_parties	اختر عميلاً أولاً (تبويب «العملاء»)
-msg_pick_a_public_template	اختر قالباً عاماً
 msg_pick_a_staff_member_to	اختر موظفاً لنسخه — ليس المالك
-msg_pick_a_template	اختر قالباً
 msg_pick_who_to_edit_first	اختر من تريد تعديله أولاً — ثم «أزل المحدد»
 msg_picker_cancelled	أُلغي الاختيار
 msg_preset	إعداد مسبق: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	لم يقبل {what} التذكرة كاملة
 msg_empty_file	الملف فارغ
 msg_unknown_guest_list	قائمة ضيوف غير معروفة «{other}»
 msg_party_not_found	لم يُعثر على الطرف
-msg_unknown_menu_template	قالب قائمة غير معروف «{template_id}»
 msg_csv_must_be_utf_8	يجب أن يكون ملف CSV نصاً بترميز UTF-8
 msg_unknown_bank_movement	حركة بنكية غير معروفة
 msg_branch_not_found	لم يُعثر على الفرع
 msg_only_owner_or_admin_can	لا يمكن مسح السجل إلا لـ«المالك» أو «إدارة»
 msg_that_item_is_no_longer	هذا الصنف لم يعد موجوداً في «العناصر»
-msg_private_code_must_be_digits	يجب أن يتكوّن الرمز الخاص من {PRIVATE_CODE_LEN} أرقام
-msg_private_code_must_be_digits_2	يجب أن يتكوّن الرمز الخاص من أرقام فقط
-msg_unsupported_catalogue_index_schema_want	مخطط فهرس الكتالوج {n} غير مدعوم (المطلوب {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	مخطط بيان الكتالوج {n} غير مدعوم (المطلوب {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	بيان الكتالوج بلا معرّف
-msg_catalogue_manifest_missing_title	بيان الكتالوج بلا عنوان
-msg_template_id_required	معرّف القالب مطلوب
-msg_unsafe_catalogue_path	مسار كتالوج غير آمن «{rel}»
-msg_download_state	حالة التنزيل: {e}
-msg_checksum_mismatch	المجموع الاختباري غير مطابق: {rel}
-msg_unsupported_items_index_schema_want	مخطط فهرس الأصناف {n} غير مدعوم (المطلوب {SCHEMA_V1})
-msg_shelf_packs_are_public_only	حزم الرف عامة فقط
-msg_stub_template	قالب مبدئي: {e}
-msg_catalogue_manifest_missing_template	بيان الكتالوج بلا قالب
-msg_template_checksum_mismatch	المجموع الاختباري للقالب غير مطابق
-msg_no_template_json_in	لا يوجد template.json في {path}
 msg_currency_scale_overflow	تجاوز في مقياس العملة
 msg_amount_overflow	تجاوز في المبلغ
 msg_money_overflow	تجاوز في القيمة المالية
@@ -1714,8 +1662,6 @@ msg_invalid_amount	مبلغ غير صالح
 msg_too_many_decimal_places	منازل عشرية كثيرة جداً
 msg_invalid_percent	نسبة مئوية غير صالحة
 msg_percent_must_be_between_0	يجب أن تكون النسبة بين 0 و100
-msg_this_template_is_for_not	هذا القالب مخصص لـ{app}، وليس لـKhaynjo
-msg_this_template_needs_a_newer	هذا القالب يحتاج إلى إصدار أحدث من Khaynjo — حدّث التطبيق أولاً
 msg_windows_did_not_allow_it	لم يسمح Windows بذلك (رُفض طلب صلاحيات المسؤول)
 msg_the_firewall_rule_was_not	لم تُضف قاعدة جدار الحماية — اسأل من يدير حساب المسؤول على هذا الكمبيوتر
 msg_no_admin_prompt_on_this	لا يوجد طلب صلاحيات مسؤول على هذا الكمبيوتر (pkexec: {e}) — افتح TCP {DEFAULT_PORT} وUDP {DISCOVERY_PORT} في جدار الحماية
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	استخدم أرقاماً مثل 1 إلى 20
 msg_add_at_most_200_tables	أضف 200 طاولة كحد أقصى في المرة الواحدة
 msg_stock_move_missing_id	stock.move بلا معرّف
 msg_stock_ran_out_while_charging	نفد المخزون أثناء احتساب {product_id}
-msg_read	قراءة {path}: {e}
-msg_write	كتابة {path}: {e}
-msg_only_the_owner_can_export	لا يمكن تصدير المتجر كقالب إلا لـ«المالك»
-msg_is_not_empty	{path} ليس فارغاً
-msg_scheme_names_an_item_that	البرنامج {scheme} يذكر صنفاً لم يعد في القائمة
-msg_no_usable_template_json_in	لا يوجد template.json صالح للاستخدام في {path}: {e}
-msg_tax_rate_must_be_between_2	نسبة الضريبة {name}: يجب أن تكون بين 0% و100%
-msg_recipe_names_not_in_this	{dish}: الوصفة تذكر {item} — وهو ليس في هذا القالب
-msg_scheme_no_item_named	البرنامج {scheme}: لا يوجد صنف باسم {name}
-msg_shop_logo	شعار المتجر: {e}
-msg_unknown_staff_role	دور موظف غير معروف «{role}»
-msg_unknown_kot_slip_in_shop	kot_slip غير معروف «{other}» في shop_defaults.json
 msg_write_thumb	كتابة الصورة المصغّرة: {e}
 msg_type_the_amount_first	اكتب المبلغ أولاً
 msg_only_one_way_can_be	يمكن ترك طريقة دفع واحدة فقط فارغة (تأخذ الباقي)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	إضافة تحويل وحدات
 msg_xtill_adjust_stock	تعديل المخزون
 msg_xtill_allergens	مسببات الحساسية
 msg_xtill_amend_sales	تعديل المبيعات
-msg_xtill_apply_app_template	تطبيق قالب التطبيق
-msg_xtill_apply_shop_defaults	تطبيق الإعدادات الافتراضية للمتجر
 msg_xtill_apply_start_template	تطبيق قالب البدء
 msg_xtill_area_picker	منتقي المناطق
 msg_xtill_ask_for_the_bill	طلب الفاتورة
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	تحرير الطاولة
 msg_xtill_frequent_items_settings	إعدادات الأصناف المتكررة
 msg_xtill_hold_course	إيقاف الطبق
 msg_xtill_import_a_branch_day	استيراد يوم فرع
-msg_xtill_import_a_menu_template	استيراد قالب قائمة طعام
 msg_xtill_import_aggregator_orders	استيراد طلبات المجمّع
 msg_xtill_import_from_csv	استيراد من CSV
-msg_xtill_import_the_menu_template	استيراد قالب قائمة الطعام
 msg_xtill_import_transfer	استيراد تحويل
 msg_xtill_issue_voucher	إصدار قسيمة
 msg_xtill_log_expenses	تسجيل المصروفات
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	عاد المتجر من سحابة Khaynjo: تم تنز�
 msg_cloud_restore_other_device	هذا المتجر لا يزال مفتوحًا على جهاز آخر. إلى أن يتوقف ذلك الجهاز، يتلقى هذا الجهاز تغييراته فقط.
 msg_cloud_restore_downloading	جارٍ تنزيل المتجر من سحابة Khaynjo…
 msg_cloud_restore_has_books	لهذا المتجر دفاتره الخاصة هنا بالفعل، لذا لا يمكن استعادة متجر آخر فيه.
+cloud_copy_heading	النسخة السحابية
+cloud_copy_help	للمالك فقط، على Server المتجر. تغيّر هذه النسخة السحابية فقط؛ ويحتفظ هذا الجهاز بكل شيء. مسح السجل يزيل المبيعات والدفاتر وحركات المخزون قبل التاريخ ويحتفظ بأرصدة افتتاحية للمخزون والمستحقات. قد يُلزم قانون الضرائب بحفظ السجلات لسنوات (في الهند عادةً 6–8): أنشئ نسخة احتياطية أولًا.
+cloud_clear_date_ph	امسح السجل السحابي قبل (YYYY-MM-DD)
+cloud_ctl_pin_ph	رمز PIN للمالك
+cloud_ctl_confirm_ph	اكتب الكلمات المكتوبة على الزر
+cloud_clear_btn	امسح السجل · CLEAR CLOUD
+cloud_photos_btn	احذف الصور · DELETE PHOTOS
+cloud_shop_btn	احذف المتجر السحابي · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	لا يستطيع تغيير النسخة السحابية إلا Server المتجر.
+msg_cloud_ctl_pin	أدخل رمز PIN للمالك لتغيير النسخة السحابية.
+msg_cloud_ctl_type	اكتب {word} للتأكيد.
+msg_cloud_ctl_busy	جهاز آخر يكتب في النسخة السحابية لهذا المتجر، أو ما زالت التغييرات في طريقها. حاول مرة أخرى بعد دقيقة.
+msg_cloud_ctl_working	جارٍ العمل على النسخة السحابية…
+msg_cloud_clear_already	النسخة السحابية ممسوحة بالفعل حتى ذلك التاريخ.
+msg_cloud_clear_date	أدخل التاريخ بالصيغة YYYY-MM-DD.
+msg_cloud_clear_done	تم مسح السجل السحابي قبل {day}: أُزيل {n} قيدًا وتحرر {mb} ميغابايت. يحتفظ هذا الجهاز بكل ذلك.
+msg_cloud_photos_done	حُذفت {n} صورة من السحابة. تبقى على هذا الجهاز.
+msg_cloud_shop_done	حُذف المتجر السحابي. تم تسجيل خروج هذا المتجر من السحابة ويحتفظ بدفاتره هنا.
+cloud_mode_restore	استعادة هنا
+cloud_mode_view	عرض فقط
+cloud_view_help	العرض فقط يقرأ المتجر من السحابة شاشة واحدة في كل مرة. لا يتغير شيء، ولا يُنزَّل شيء إلى هذا الجهاز.
+cloud_view_day_ph	اليوم (YYYY-MM-DD)، اتركه فارغًا لليوم
+cloud_view_prev	اليوم السابق
+cloud_view_next	اليوم التالي
+cloud_view_items_btn	الأصناف والمخزون
+cloud_view_shops_btn	متاجر أخرى
+cloud_view_title	{shop} · عرض فقط
+cloud_view_bills_hint	فواتير اليوم، الأحدث أولًا. اضغط على واحدة لعرضها.
+view_takings	{n} فواتير · {amount}
+view_tax_in	الضريبة ضمنها: {amount}
+view_voided	ملغاة: {n} فواتير، {amount}
+view_refunded	مستردة: {n} فواتير، {amount}
+view_by_payment	حسب طريقة الدفع
+view_sold_most	الأكثر مبيعًا
+view_no_bills	لا فواتير في هذا اليوم.
+view_more_bills	تُعرض أحدث {n} فاتورة فقط.
+view_voided_word	ملغاة
+view_refunded_word	مستردة
+view_by	أصدرها {name}
+view_tax_word	الضريبة
+view_changes	التغييرات بعد الفوترة
+view_change_amend	عُدِّلت
+view_change_undo	تراجع
+view_no_items	لا أصناف في النسخة السحابية بعد.
+view_no_category	بلا فئة
+msg_view_reading	جارٍ القراءة من السحابة…

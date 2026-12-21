@@ -26,7 +26,7 @@ settle_cash	현금 정산
 settle_card	카드 정산
 items	메뉴 및 항목
 nav_items	메뉴
-items_help	항목을 눌러 편집하세요. «새 항목»은(는) 양식을 비웁니다. 우리 요리를 검색하거나 이름과 사진을 직접 넣고 가격을 정한 뒤(0 가능) «추가». 이미 기록된 판매는 청구 당시 이름을 유지합니다.
+items_help	항목을 눌러 편집하세요. «새 항목»은(는) 양식을 비웁니다. 이미 기록된 판매는 청구 당시 이름을 유지합니다.
 add_item	항목 추가
 new_item	새 항목
 adding_item	새 항목 추가 중
@@ -342,26 +342,6 @@ server_remove_pin_ph	서버 삭제 점주 PIN
 only_owner_remove_server	Owner만 서버를 삭제할 수 있습니다
 owner_pin_remove_server	이 서버를 삭제하려면 점주 PIN이 필요합니다
 device_setup_help	이 기기는 매장(서버) 또는 추가 계산대(클라이언트)가 될 수 있습니다. 하나를 열어도 다른 쪽은 지워지지 않습니다. 페어링된 클라이언트는 매장을 기억합니다. 다시 시작할 때마다 페어링 코드가 필요 없습니다. 서버가 아직 없으면 «백업 복원»(으)로 고른 파일에서 장부를 엽니다(설정의 복원과 같은 검사).
-app_template_heading	매장 템플릿
-app_template_blurb	시작 메뉴를 고르세요. 건너뛰면 빈 가게로 남습니다.
-app_template_skip	나중에 건너뛰기
-app_template_status	서버 준비 완료 — 템플릿을 가져오거나 건너뛰세요
-app_template_importing	{title} 적용 중…
-app_template_downloading	템플릿 다운로드 중…
-app_template_download_progress	다운로드 중… {p}% ({d} / {t})
-app_template_download_paused	다시 가져오면 이어서 받습니다 — 완료된 파일은 유지됩니다
-app_template_public_hdr	템플릿
-app_template_public_hint	목록을 불러오려면 이 부분을 여세요 (인터넷 한 번 필요).
-app_template_code_not_found	템플릿을 찾을 수 없습니다
-app_template_need_internet	템플릿을 다운로드하려면 인터넷이 필요합니다
-app_template_import_selected	선택 항목 가져오기
-app_template_import	가져오기
-app_template_from_device	이 기기에서 가져오기
-app_template_from_device_help	template.json이 들어 있는 폴더를 선택하세요(shop_defaults.json이 있으면 함께).
-settings_app_tmpl_note	다시 가져오면 판매, KOT, 거래처 원장이 지워지고 팩의 매장 설정이 적용됩니다. 메뉴만 있는 템플릿: «메뉴» → «품목 템플릿».
-app_template_wipe_warn	장부의 거래 데이터(판매, KOT, 거래처 원장)를 지우고 템플릿의 매장 설정을 적용합니다. 메뉴와 설정이 바뀔 수 있습니다. 계속할까요?
-app_template_wipe_continue	계속
-app_template_wipe_cancel	취소
 currency	통화
 backup	백업
 use	사용
@@ -465,15 +445,15 @@ copy_report	보고서 복사
 counted_cash_ph	서랍에 센 현금
 country_tax	국가와 세금
 tax_chrome	카운터의 세금 라벨
-tax_chrome_help	끄면 주문 데스크에서 GST/세금 예상 줄과 가격 포함 GST 자리 표시를 숨깁니다. 세율과 국가 및 세금 설정은 그대로 유지됩니다 — 라벨은 언제든 다시 켤 수 있습니다. 일부 매장 템플릿은 이 옵션을 끈 상태로 시작합니다.
+tax_chrome_help	끄면 주문 데스크에서 GST/세금 예상 줄과 가격 포함 GST 자리 표시를 숨깁니다. 세율과 국가 및 세금 설정은 그대로 유지됩니다 — 라벨은 언제든 다시 켤 수 있습니다.
 tax_chrome_on	표시
 tax_chrome_off	숨기기
 tax_invoice_till	카운터의 세금 영수증
-tax_invoice_help	끄면 계산서는 현금 영수증만 되고 주문 데스크의 세금계산서 / 현금 영수증 버튼이 숨겨집니다. 일부 매장 템플릿은 이 옵션을 끈 상태로 시작합니다 — 세금계산서를 다시 선택하려면 언제든 표시를 켜세요.
+tax_invoice_help	끄면 계산서는 현금 영수증만 되고 주문 데스크의 세금계산서 / 현금 영수증 버튼이 숨겨집니다.
 tax_invoice_on	표시
 tax_invoice_off	숨기기
 pay_methods	결제 방법
-pay_methods_help	결제 받기에 표시할 버튼입니다. 현금은 항상 남습니다. 일부 매장 템플릿은 현금만으로 시작합니다 — 여기에서 UPI / 카드 / 외상 / 분할을 다시 켜세요.
+pay_methods_help	결제 받기에 표시할 버튼입니다. 현금은 항상 남습니다.
 create_backup	백업 만들기
 credit_limit_heading	신용 한도(선택/지정한 거래처)
 delete_party	선택한 거래처 삭제
@@ -1023,7 +1003,6 @@ floor_in_kitchen	조리 중
 floor_eating	식사 중
 new_category_row	새 카테고리 — 품목 저장 시 생성
 your_category	내 카테고리
-suggested_category	추천 — 요리 목록에서
 category_search_ph	카테고리 — 검색하거나 새로 입력
 line_sent_state	주방으로 전송됨
 cancel_item_short	취소
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	가격({tax} 포함)
 cancel_needs_table	주방 이후 취소하려면 홀(테이블)에서 이 주문을 여세요 — 카운터 KOT는 결제까지 전표에 남습니다
 taxable_value	과세 금액
 gst_inside_price_note	({tax} 포함)
-template_need_download	요리 공개 사진 선반(약 1,459개)을 다운로드한 다음, 없는 이름을 내 메뉴로 가져오세요.
-template_info	{c}개 분류와 사진 있는 요리 {d}개를 추가할 수 있습니다. 가격은 ₹0 — 나중에 설정하세요.
-template_importing	메뉴 가져오는 중…
 template_import_progress	가져오는 중… {d}/{t}
-template_done	템플릿의 모든 요리가 메뉴에 있습니다.
-template_imported	요리 {d}개와 분류 {c}개를 추가했습니다 — 이 화면에서 가격을 정하세요
-client_template_imported	{title}에서 요리 {d}개와 분류 {c}개를 추가했습니다
 resv_heading	예약
 resv_name_ph	손님 이름
 resv_phone_ph	전화(선택)
@@ -1243,9 +1216,6 @@ money_lane_bill	영수증: {lane}
 sel_copy	복사
 sel_select_all	모두 선택
 sel_copied	복사됨
-items_tmpl_khaynjo	Khaynjo 품목 템플릿
-items_tmpl_named	{name} 템플릿
-app_tmpl_named	{name} 앱 템플릿
 stamp_on	스탬프: 저장됨
 pay_qr_on	결제 QR: 저장됨
 pay_qr_off	결제 QR: 없음
@@ -1254,9 +1224,6 @@ printers_found_none	프린터를 찾지 못했습니다.
 nav_loading	불러오는 중…
 kot_copy_from	복사 원본
 kot_copy_from_help	그 종류의 각 줄 크기, 굵기, 정렬을 이 종류로 복사합니다. 이 종류의 배너, 품목 접두사, 취소선은 그대로 유지됩니다. 유지하려면 KOT 형식을 저장하세요.
-items_tmpl_heading	품목 템플릿
-items_tmpl_help	메뉴에 넣을 요리, 카테고리, 사진. 매장 설정과 직원은 그대로 유지됩니다.
-public_tmpl_help	누구나 내려받을 수 있는 시작 메뉴. 인터넷이 한 번 필요합니다.
 msg_storage_not_ready	저장소가 준비되지 않았습니다
 msg_storage_restart	저장소가 준비되지 않았습니다 — 앱을 다시 시작하세요
 msg_staff_name_needed	직원 이름이나 사용자 이름을 입력하거나 목록에서 선택하세요
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	아직 백업되지 않은 변경 사항 {n}개.
 msg_cloud_waiting_to_apply	적용 대기 중인 클라우드 변경 사항 {n}개.
 msg_cloud_unsent_and_waiting	이 기기에서 보내지 않음 {unsent}개, 클라우드에서 적용 대기 {n}개.
 msg_cloud_sync_sent_received	클라우드 동기화: 보냄 {n} · 받음 {total} · {state}
-msg_cloud_plan_live_size	라이브 클라우드 · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	라이브 클라우드 · {gb} GB
 msg_cloud_plan_live	라이브 클라우드
 msg_cloud_plan_paid_until	이 매장의 클라우드 요금제: {plan}, {date}까지 결제됨.
 msg_cloud_plan_open_ended	이 매장의 클라우드 요금제: {plan}.
 msg_cloud_plan_in_grace	이 매장의 클라우드 요금제가 {date}에 종료되었습니다. 잠시 동안은 계속 백업됩니다. «클라우드 상점»에서 갱신하세요.
+msg_cloud_storage_near	이 매장의 클라우드 저장 공간이 거의 찼습니다({used} / {quota} GB). 가득 차기 전에 «클라우드 상점»에서 GB를 더 구매하세요.
+msg_cloud_storage_full	이 매장의 클라우드 저장 공간이 가득 찼습니다({used} / {quota} GB). 백업은 계속됩니다. «클라우드 상점»에서 GB를 더 구매하세요.
+msg_cloud_copies_slowed	올해 클라우드에서 이 매장의 전체 다운로드를 모두 사용했습니다. 요금제가 갱신될 때까지 이후 전체 다운로드는 느려집니다. 일반 동기화에는 영향이 없습니다.
 msg_did_not_finish_a_page	“{name}”이(가) 페이지를 끝내지 못했습니다
 msg_did_not_finish_the_job	“{name}”이(가) 작업을 끝내지 못했습니다
 msg_did_not_start_a_page	“{name}”이(가) 페이지를 시작하지 못했습니다
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager가 이미지 작
 msg_android_printmanager_refused_the_job	Android PrintManager가 작업을 거부했습니다
 msg_android_has_no_system_printer	Android에는 주방 티켓용 시스템 프린터 드라이버가 없습니다 — 설정 → 프린터에서 네트워크 주소(host:9100)를 사용하세요
 msg_android_print_service_is_only	Android 인쇄 서비스는 Android에서만 사용할 수 있습니다
-msg_app_template_is_not_offered	지금은 앱 템플릿을 제공하지 않습니다
 msg_area_order_saved	구역 순서 저장됨
 msg_at_most_custom_bill_lines	사용자 지정 계산서 줄은 최대 {n}개
 msg_at_most_custom_kot_lines	사용자 지정 KOT 줄은 최대 {n}개
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	클라우드 백업 삭제 중…
 msg_device_gone	기기 연결 끊김
 msg_diagnostics_level	진단 수준: {level}
 msg_diagnostics_not_ready	진단이 준비되지 않았습니다
-msg_downloaded_shelf_is_empty	다운로드 선반이 비어 있습니다
 msg_encode_webp	WebP 인코딩: {e}
 msg_enter_seconds_as_a_number	초를 숫자로 입력하세요(3–60)
 msg_factor_must_be_a_number	배수는 0보다 큰 숫자여야 합니다(> 0)
@@ -1512,7 +1480,6 @@ msg_guest_name_required	손님 이름이 필요합니다
 msg_guests_can_t_be_negative	인원은 음수일 수 없습니다
 msg_guests_must_be_a_whole	인원은 정수여야 합니다
 msg_icon_selected_tap_save_brand	아이콘 선택됨 — «브랜드 저장»을 누르세요
-msg_importing_the_menu_template_on	매장 기기에서 메뉴 템플릿 가져오는 중…
 msg_items_must_be_a_number	항목 수는 숫자여야 합니다(1–100)
 msg_local_wipe_done_cloud_delete	로컬 삭제 완료. 클라우드 삭제는 로그인된 세션이 필요합니다
 msg_login_saved_for	{who}의 로그인 저장됨
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	결제 QR 삭제됨
 msg_photo_selected	사진 선택됨: {file}
 msg_pick_a_category_first	먼저 카테고리를 고르세요
 msg_pick_a_party_first_parties	먼저 거래처를 고르세요(«거래처» 탭)
-msg_pick_a_public_template	공개 템플릿을 고르세요
 msg_pick_a_staff_member_to	복사할 직원을 고르세요 — 점주는 안 됩니다
-msg_pick_a_template	템플릿을 고르세요
 msg_pick_who_to_edit_first	먼저 편집할 사람을 고르세요 — 그다음 «선택 제거»
 msg_picker_cancelled	선택 취소됨
 msg_preset	프리셋: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what}이(가) 티켓 전체를 받지 않았습니�
 msg_empty_file	빈 파일입니다
 msg_unknown_guest_list	알 수 없는 손님 목록 '{other}'
 msg_party_not_found	거래처를 찾을 수 없습니다
-msg_unknown_menu_template	알 수 없는 메뉴 템플릿 '{template_id}'
 msg_csv_must_be_utf_8	CSV는 UTF-8 텍스트여야 합니다
 msg_unknown_bank_movement	알 수 없는 은행 거래 내역입니다
 msg_branch_not_found	지점을 찾을 수 없습니다
 msg_only_owner_or_admin_can	점주 또는 관리자만 기록을 지울 수 있습니다
 msg_that_item_is_no_longer	그 품목은 더 이상 항목에 없습니다
-msg_private_code_must_be_digits	개인 코드는 {PRIVATE_CODE_LEN}자리 숫자여야 합니다
-msg_private_code_must_be_digits_2	개인 코드는 숫자만 입력해야 합니다
-msg_unsupported_catalogue_index_schema_want	지원하지 않는 카탈로그 색인 스키마 {n} (필요: {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	지원하지 않는 카탈로그 매니페스트 스키마 {n} (필요: {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	카탈로그 매니페스트에 id가 없습니다
-msg_catalogue_manifest_missing_title	카탈로그 매니페스트에 제목이 없습니다
-msg_template_id_required	템플릿 id가 필요합니다
-msg_unsafe_catalogue_path	안전하지 않은 카탈로그 경로 '{rel}'
-msg_download_state	다운로드 상태: {e}
-msg_checksum_mismatch	체크섬 불일치: {rel}
-msg_unsupported_items_index_schema_want	지원하지 않는 품목 색인 스키마 {n} (필요: {SCHEMA_V1})
-msg_shelf_packs_are_public_only	진열 팩은 공개용만 가능합니다
-msg_stub_template	임시 템플릿: {e}
-msg_catalogue_manifest_missing_template	카탈로그 매니페스트에 템플릿이 없습니다
-msg_template_checksum_mismatch	템플릿 체크섬이 일치하지 않습니다
-msg_no_template_json_in	{path}에 template.json이 없습니다
 msg_currency_scale_overflow	통화 단위 범위를 넘었습니다
 msg_amount_overflow	금액이 너무 큽니다
 msg_money_overflow	금액 계산 범위를 넘었습니다
@@ -1714,8 +1662,6 @@ msg_invalid_amount	잘못된 금액입니다
 msg_too_many_decimal_places	소수점 자릿수가 너무 많습니다
 msg_invalid_percent	잘못된 퍼센트입니다
 msg_percent_must_be_between_0	퍼센트는 0에서 100 사이여야 합니다
-msg_this_template_is_for_not	이 템플릿은 Khaynjo가 아닌 {app}용입니다
-msg_this_template_needs_a_newer	이 템플릿에는 더 새로운 Khaynjo가 필요합니다 — 먼저 앱을 업데이트하세요
 msg_windows_did_not_allow_it	Windows가 허용하지 않았습니다 (관리자 확인 창이 거부됨)
 msg_the_firewall_rule_was_not	방화벽 규칙이 추가되지 않았습니다 — 이 PC의 관리자 계정 담당자에게 문의하세요
 msg_no_admin_prompt_on_this	이 컴퓨터에는 관리자 확인 창이 없습니다 (pkexec: {e}) — 방화벽에서 TCP {DEFAULT_PORT}와 UDP {DISCOVERY_PORT}를 여세요
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1에서 20처럼 숫자를 사용하세요
 msg_add_at_most_200_tables	한 번에 테이블은 최대 200개까지 추가할 수 있습니다
 msg_stock_move_missing_id	stock.move에 id가 없음
 msg_stock_ran_out_while_charging	{product_id} 결제 중 재고가 떨어졌습니다
-msg_read	읽기 {path}: {e}
-msg_write	쓰기 {path}: {e}
-msg_only_the_owner_can_export	점주만 매장을 템플릿으로 내보낼 수 있습니다
-msg_is_not_empty	{path}이(가) 비어 있지 않습니다
-msg_scheme_names_an_item_that	할인/세트 {scheme}에 더 이상 메뉴에 없는 품목이 있습니다
-msg_no_usable_template_json_in	{path}에 사용할 수 있는 template.json이 없습니다: {e}
-msg_tax_rate_must_be_between_2	세율 {name}: 0%에서 100% 사이여야 합니다
-msg_recipe_names_not_in_this	{dish}: 레시피의 {item} — 이 템플릿에 없습니다
-msg_scheme_no_item_named	할인/세트 {scheme}: {name}라는 품목이 없습니다
-msg_shop_logo	매장 로고: {e}
-msg_unknown_staff_role	알 수 없는 직원 역할 '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json에 알 수 없는 kot_slip '{other}'
 msg_write_thumb	썸네일 쓰기: {e}
 msg_type_the_amount_first	먼저 금액을 입력하세요
 msg_only_one_way_can_be	비워 둘 수 있는 결제 수단은 하나뿐입니다 (나머지 금액이 들어감)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	단위 환산 추가
 msg_xtill_adjust_stock	재고 조정
 msg_xtill_allergens	알레르기 유발 성분
 msg_xtill_amend_sales	매출 수정
-msg_xtill_apply_app_template	앱 템플릿 적용
-msg_xtill_apply_shop_defaults	매장 기본값 적용
 msg_xtill_apply_start_template	시작 템플릿 적용
 msg_xtill_area_picker	구역 선택
 msg_xtill_ask_for_the_bill	계산서 요청
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	테이블 비우기
 msg_xtill_frequent_items_settings	자주 쓰는 항목 설정
 msg_xtill_hold_course	코스 보류
 msg_xtill_import_a_branch_day	지점 하루치 가져오기
-msg_xtill_import_a_menu_template	메뉴 템플릿 가져오기
 msg_xtill_import_aggregator_orders	배달앱 주문 가져오기
 msg_xtill_import_from_csv	CSV에서 가져오기
-msg_xtill_import_the_menu_template	메뉴 템플릿 가져오기
 msg_xtill_import_transfer	이동 내역 가져오기
 msg_xtill_issue_voucher	바우처 발행
 msg_xtill_log_expenses	경비 기록
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	매장이 Khaynjo 클라우드에서 돌아왔습니다: 
 msg_cloud_restore_other_device	이 매장은 아직 다른 기기에서 열려 있습니다. 그 기기가 멈출 때까지 이 기기는 그 변경을 받기만 합니다.
 msg_cloud_restore_downloading	Khaynjo 클라우드에서 매장을 내려받는 중…
 msg_cloud_restore_has_books	이 매장에는 이미 자체 장부가 있어 다른 매장을 복원할 수 없습니다.
+cloud_copy_heading	클라우드 사본
+cloud_copy_help	점주 전용, 매장 Server에서. 클라우드 사본만 바뀌며 이 기기는 모든 것을 보관합니다. 기록 지우기는 날짜 이전의 판매, 장부, 재고 이동을 삭제하고 재고와 외상의 기초 잔액을 남깁니다. 세법상 기록을 여러 해 보관해야 할 수 있습니다(인도는 보통 6–8년). 먼저 백업을 만드세요.
+cloud_clear_date_ph	이 날짜 이전 클라우드 기록 지우기 (YYYY-MM-DD)
+cloud_ctl_pin_ph	점주 PIN
+cloud_ctl_confirm_ph	버튼의 단어를 입력하세요
+cloud_clear_btn	기록 지우기 · CLEAR CLOUD
+cloud_photos_btn	사진 삭제 · DELETE PHOTOS
+cloud_shop_btn	클라우드 매장 삭제 · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	매장 Server만 클라우드 사본을 바꿀 수 있습니다.
+msg_cloud_ctl_pin	클라우드 사본을 바꾸려면 점주 PIN을 입력하세요.
+msg_cloud_ctl_type	확인하려면 {word}을(를) 입력하세요.
+msg_cloud_ctl_busy	다른 기기가 이 매장의 클라우드 사본을 쓰고 있거나 변경 사항이 아직 전송 중입니다. 1분 후 다시 시도하세요.
+msg_cloud_ctl_working	클라우드 사본 작업 중…
+msg_cloud_clear_already	클라우드 사본은 이미 그 날짜까지 지워졌습니다.
+msg_cloud_clear_date	날짜를 YYYY-MM-DD 형식으로 입력하세요.
+msg_cloud_clear_done	{day} 이전 클라우드 기록을 지웠습니다: {n}건 삭제, {mb} MB 확보. 이 기기에는 모두 남아 있습니다.
+msg_cloud_photos_done	클라우드에서 사진 {n}장을 삭제했습니다. 이 기기에는 남아 있습니다.
+msg_cloud_shop_done	클라우드 매장을 삭제했습니다. 이 매장은 클라우드에서 로그아웃되었고 장부는 여기에 남습니다.
+cloud_mode_restore	여기에 복원
+cloud_mode_view	보기만
+cloud_view_help	보기만은 매장을 클라우드에서 한 화면씩 읽습니다. 아무것도 바뀌지 않으며 이 기기로 아무것도 내려받지 않습니다.
+cloud_view_day_ph	날짜 (YYYY-MM-DD), 비우면 오늘
+cloud_view_prev	전날
+cloud_view_next	다음 날
+cloud_view_items_btn	품목 및 재고
+cloud_view_shops_btn	다른 매장
+cloud_view_title	{shop} · 보기만
+cloud_view_bills_hint	그날의 계산서, 최신순. 하나를 누르면 볼 수 있습니다.
+view_takings	계산서 {n}건 · {amount}
+view_tax_in	포함된 세금: {amount}
+view_voided	취소: {n}건, {amount}
+view_refunded	환불: {n}건, {amount}
+view_by_payment	결제 수단별
+view_sold_most	가장 많이 팔린 품목
+view_no_bills	이날은 계산서가 없습니다.
+view_more_bills	최신 계산서 {n}건만 표시됩니다.
+view_voided_word	취소됨
+view_refunded_word	환불됨
+view_by	계산: {name}
+view_tax_word	세금
+view_changes	계산 후 변경
+view_change_amend	변경됨
+view_change_undo	되돌림
+view_no_items	클라우드 사본에 아직 품목이 없습니다.
+view_no_category	분류 없음
+msg_view_reading	클라우드에서 읽는 중…

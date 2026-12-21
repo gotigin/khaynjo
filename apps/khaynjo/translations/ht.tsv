@@ -26,7 +26,7 @@ settle_cash	Regle ak kach
 settle_card	Regle ak kat
 items	Meni ak atik
 nav_items	Meni
-items_help	Peze yon atik pou modifye l. Nouvo atik efase fòm lan. Chèche plat nou yo oswa ekri pwòp non ou ak foto, mete yon pri (0 bon), epi Ajoute. Vant ki deja anrejistre kenbe non yo te chaje a.
+items_help	Peze yon atik pou modifye l. Nouvo atik efase fòm lan. Vant ki deja anrejistre kenbe non yo te chaje a.
 add_item	Ajoute atik
 new_item	Nouvo atik
 adding_item	Y ap ajoute yon nouvo atik
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN pwopriyetè pou retire yon sèvè
 only_owner_remove_server	Se sèl Pwopriyetè a ki ka retire yon sèvè
 owner_pin_remove_server	PIN pwopriyetè obligatwa pou retire sèvè sa a
 device_setup_help	Aparèy sa a ka magazen an (Sèvè) oswa yon kès anplis (Kliyan). Louvri youn pa efase lòt la. Yon Kliyan asosye sonje magazen an — pa gen kòd asosyasyon nan chak redemarrage. San Sèvè ankò, «Retabli sovgad» ouvri liv yo nan yon fichye ou chwazi (menm tcheke ak «Retabli sovgad» nan Paramèt).
-app_template_heading	Modèl boutik
-app_template_blurb	Chwazi yon meni pou kòmanse. Sote a kite boutik la vid.
-app_template_skip	Sote pou kounye a
-app_template_status	Sèvè a pare — enpòte yon modèl, oswa sote
-app_template_importing	Y ap aplike {title}…
-app_template_downloading	Ap telechaje modèl…
-app_template_download_progress	Ap telechaje… {p}% ({d} / {t})
-app_template_download_paused	Enpòte ankò pou kontinye — fichye ki fini yo rete
-app_template_public_hdr	Modèl
-app_template_public_hint	Louvri pati sa a pou chaje lis la (entènèt yon fwa).
-app_template_code_not_found	Modèl la pa jwenn
-app_template_need_internet	Bezwen entènèt pou telechaje modèl
-app_template_import_selected	Enpòte sa ki chwazi a
-app_template_import	Enpòte
-app_template_from_device	Enpòte soti nan aparèy sa a
-app_template_from_device_help	Chwazi yon katab ki gen template.json (e, si ou vle, shop_defaults.json).
-settings_app_tmpl_note	Enpòte ankò efase lavant, KOT ak rejis yo, epi li aplike paramèt boutik pake a. Modèl ki gen meni sèlman: «Meni» → «Modèl atik».
-app_template_wipe_warn	Sa a efase done komès nan liv yo (lavant, KOT, rejis) epi li aplike paramèt boutik modèl la. Meni an ak konfigirasyon an ka chanje. Ou vle kontinye?
-app_template_wipe_continue	Kontinye
-app_template_wipe_cancel	Anile
 currency	Lajan
 backup	Sovgad
 use	Sèvi
@@ -465,15 +445,15 @@ copy_report	Kopye rapò
 counted_cash_ph	Kach konte nan tiro a
 country_tax	Peyi ak taks
 tax_chrome	Etikèt taks sou kes
-tax_chrome_help	Lè l fèmen, biwo kòmand lan kache liy estimasyon GST/taks ak plas GST-nan-pri yo. To taks yo ak paramèt Peyi ak taks rete — limen etikèt yo ankò nenpòt ki lè. Kèk modèl boutik kòmanse ak sa fèmen.
+tax_chrome_help	Lè l fèmen, biwo kòmand lan kache liy estimasyon GST/taks ak plas GST-nan-pri yo. To taks yo ak paramèt Peyi ak taks rete — limen etikèt yo ankò nenpòt ki lè.
 tax_chrome_on	Montre
 tax_chrome_off	Kache
 tax_invoice_till	Fakti taks sou kes
-tax_invoice_help	Lè l fèmen, fakti yo se sèlman resi kach epi bouton Fakti taks / Resi kach yo kache sou biwo kòmand lan. Kèk modèl boutik kòmanse ak sa fèmen — limen Montre nenpòt ki lè pou chwazi Fakti taks ankò.
+tax_invoice_help	Lè l fèmen, fakti yo se sèlman resi kach epi bouton Fakti taks / Resi kach yo kache sou biwo kòmand lan.
 tax_invoice_on	Montre
 tax_invoice_off	Kache
 pay_methods	Metòd peman
-pay_methods_help	Ki bouton ki parèt sou Pran peman. Kach toujou rete. Kèk modèl boutik kòmanse ak Kach sèlman — limen UPI / Kat / Kredi / Separe ankò isit la.
+pay_methods_help	Ki bouton ki parèt sou Pran peman. Kach toujou rete.
 create_backup	Kreye sovgad
 credit_limit_heading	Limit kredi (patnè chwazi / nonmen)
 delete_party	Efase patnè chwazi a
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Nan kwizin
 floor_eating	Sèvi
 new_category_row	Nouvo kategori — kreye lè ou anrejistre atik la
 your_category	Kategori ou
-suggested_category	Sijere — depi plat nou yo
 category_search_ph	Kategori — chèche pa w oswa ekri yon nouvo
 line_sent_state	Voye nan kwizin
 cancel_item_short	Anile
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Pri ({tax} ladan pri)
 cancel_needs_table	Louvri kòmand sa a depi Sal (yon tab) pou anile apre kwizin nan gen li — KOT kontwa rete sou fich la jiskaske ou pran peman
 taxable_value	Valè taksab
 gst_inside_price_note	({tax} ladan pri)
-template_need_download	Telechaje etajè piblik foto plat yo (~1,459 plat), epi enpòte non ki manke yo nan meni ou.
-template_info	{c} kategori ak {d} plat ak foto, pare pou ajoute. Pri kòmanse a ₹0 — mete pa w apre.
-template_importing	Ap enpòte meni…
 template_import_progress	Ap enpòte… {d}/{t}
-template_done	Tout plat modèl nou an nan meni ou.
-template_imported	Ajoute {d} plat ak {c} kategori — mete pri yo sou ekran sa a
-client_template_imported	Ajoute {d} plat ak {c} kategori de {title}
 resv_heading	Rezèvasyon
 resv_name_ph	Non envite
 resv_phone_ph	Telefòn (opsyonèl)
@@ -1243,9 +1216,6 @@ money_lane_bill	Kont: {lane}
 sel_copy	Kopye
 sel_select_all	Chwazi tout
 sel_copied	Kopye fèt
-items_tmpl_khaynjo	Modèl atik Khaynjo
-items_tmpl_named	Modèl {name}
-app_tmpl_named	Modèl aplikasyon {name}
 stamp_on	Tenm: nan fichye
 pay_qr_on	QR peman: nan fichye
 pay_qr_off	QR peman: pa gen
@@ -1254,9 +1224,6 @@ printers_found_none	Pa jwenn okenn enprimant.
 nav_loading	Chajman…
 kot_copy_from	Kopye soti nan
 kot_copy_from_help	Li kopye gwosè, epesè ak aliyman chak liy soti nan kalite sa a nan sa a. Kalite sa a kenbe pwòp banyè li, prefiks atik li ak bawotaj li. Sove fòma KOT la pou kenbe l.
-items_tmpl_heading	Modèl atik
-items_tmpl_help	Plat, kategori ak foto pou meni ou. Paramèt boutik la ak anplwaye yo rete jan yo ye a.
-public_tmpl_help	Meni pou kòmanse ke nenpòt moun ka telechaje. Bezwen entènèt yon fwa.
 msg_storage_not_ready	Estokaj la poko pare
 msg_storage_restart	Estokaj la poko pare — rekòmanse aplikasyon an
 msg_staff_name_needed	Ekri non yon anplwaye oswa non itilizatè li, oswa chwazi nan lis la
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Chanjman ki poko fè sovgad: {n}.
 msg_cloud_waiting_to_apply	Chanjman nwaj k ap tann pou aplike: {n}.
 msg_cloud_unsent_and_waiting	{unsent} poko voye sou aparèy la, {n} ap tann pou aplike soti nan nwaj la.
 msg_cloud_sync_sent_received	Senkwonizasyon nwaj: voye {n} · resevwa {total} · {state}
-msg_cloud_plan_live_size	Nwaj an dirèk · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Nwaj an dirèk · {gb} GB
 msg_cloud_plan_live	Nwaj an dirèk
 msg_cloud_plan_paid_until	Plan nwaj boutik sa a: {plan}, peye jiska {date}.
 msg_cloud_plan_open_ended	Plan nwaj boutik sa a: {plan}.
 msg_cloud_plan_in_grace	Plan nwaj boutik sa a te fini {date}. Li toujou fè sovgad pou yon ti tan; renouvle l nan Magazen nyaj.
+msg_cloud_storage_near	Depo nwaj boutik sa a prèske plen ({used} sou {quota} GB). Achte plis GB nan Magazen nyaj anvan li plen.
+msg_cloud_storage_full	Depo nwaj boutik sa a plen ({used} sou {quota} GB). Sovgad yo kontinye; tanpri achte plis GB nan Magazen nyaj.
+msg_cloud_copies_slowed	Telechajman konplè boutik sa a soti nan nwaj la pou ane sa a fini: lòt telechajman konplè yo ap pi dousman jiskaske plan an renouvle. Senkronizasyon nòmal pa afekte.
 msg_did_not_finish_a_page	"{name}" pa fini yon paj
 msg_did_not_finish_the_job	"{name}" pa fini travay la
 msg_did_not_start_a_page	"{name}" pa kòmanse yon paj
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager refize travay im
 msg_android_printmanager_refused_the_job	Android PrintManager refize travay la
 msg_android_has_no_system_printer	Android pa gen pilòt enprimant sistèm pou tikè kizin — sèvi ak yon adrès rezo (host:9100) nan Paramèt → Enprimant
 msg_android_print_service_is_only	Sèvis enpresyon Android la egziste sèlman sou Android
-msg_app_template_is_not_offered	Modèl aplikasyon an pa disponib kounye a
 msg_area_order_saved	Lòd zòn yo anrejistre
 msg_at_most_custom_bill_lines	Pi plis {n} liy pèsonalize sou kont lan
 msg_at_most_custom_kot_lines	Pi plis {n} liy pèsonalize sou KOT la
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	N ap efase sovgad nan nwaj la…
 msg_device_gone	Aparèy la pa la ankò
 msg_diagnostics_level	Nivo dyagnostik: {level}
 msg_diagnostics_not_ready	Dyagnostik la poko pare
-msg_downloaded_shelf_is_empty	Etajè telechaje a vid
 msg_encode_webp	Kode WebP: {e}
 msg_enter_seconds_as_a_number	Antre segonn yo kòm yon nimewo (3–60)
 msg_factor_must_be_a_number	Faktè a dwe yon nimewo > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Non envite a obligatwa
 msg_guests_can_t_be_negative	Kantite envite pa ka negatif
 msg_guests_must_be_a_whole	Kantite envite dwe yon nonb antye
 msg_icon_selected_tap_save_brand	Ikòn chwazi — peze «Anrejistre mak»
-msg_importing_the_menu_template_on	N ap enpòte modèl meni an sou aparèy boutik la…
 msg_items_must_be_a_number	Atik yo dwe yon nimewo (1–100)
 msg_local_wipe_done_cloud_delete	Efasman lokal fini; pou efase nan nwaj la fòk gen yon sesyon konekte
 msg_login_saved_for	Koneksyon anrejistre pou {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR peman an efase
 msg_photo_selected	Foto chwazi: {file}
 msg_pick_a_category_first	Chwazi yon kategori anvan
 msg_pick_a_party_first_parties	Chwazi yon patnè anvan (onglè «Patnè»)
-msg_pick_a_public_template	Chwazi yon modèl piblik
 msg_pick_a_staff_member_to	Chwazi yon anplwaye pou kopye — pa Pwopriyetè a
-msg_pick_a_template	Chwazi yon modèl
 msg_pick_who_to_edit_first	Chwazi kiyès pou modifye anvan — epi «Retire sa ki chwazi»
 msg_picker_cancelled	Seleksyon anile
 msg_preset	Prereglaj: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} pa pran tout tikè a
 msg_empty_file	Fichye a vid
 msg_unknown_guest_list	Lis envite enkoni '{other}'
 msg_party_not_found	Nou pa jwenn patnè a
-msg_unknown_menu_template	Modèl meni enkoni '{template_id}'
 msg_csv_must_be_utf_8	CSV a dwe yon tèks UTF-8
 msg_unknown_bank_movement	Mouvman labank enkoni
 msg_branch_not_found	Nou pa jwenn branch lan
 msg_only_owner_or_admin_can	Se sèlman Pwopriyetè oswa Admin ki ka efase istwa a
 msg_that_item_is_no_longer	Atik sa a pa nan «Atik» ankò
-msg_private_code_must_be_digits	Kòd prive a dwe gen {PRIVATE_CODE_LEN} chif
-msg_private_code_must_be_digits_2	Kòd prive a dwe gen chif sèlman
-msg_unsupported_catalogue_index_schema_want	Chema endèks katalòg {n} pa sipòte (nou bezwen {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Chema manifès katalòg {n} pa sipòte (nou bezwen {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Manifès katalòg la pa gen id
-msg_catalogue_manifest_missing_title	Manifès katalòg la pa gen tit
-msg_template_id_required	Fò gen id modèl la
-msg_unsafe_catalogue_path	Chemen katalòg ki pa an sekirite '{rel}'
-msg_download_state	eta telechajman: {e}
-msg_checksum_mismatch	Checksum la pa koresponn: {rel}
-msg_unsupported_items_index_schema_want	Chema endèks atik {n} pa sipòte (nou bezwen {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Pake etajè yo se piblik sèlman
-msg_stub_template	modèl tanporè: {e}
-msg_catalogue_manifest_missing_template	Manifès katalòg la pa gen modèl
-msg_template_checksum_mismatch	Checksum modèl la pa koresponn
-msg_no_template_json_in	Pa gen template.json nan {path}
 msg_currency_scale_overflow	Echèl lajan an depase limit
 msg_amount_overflow	Montan an depase limit
 msg_money_overflow	Lajan an depase limit
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Montan an pa valab
 msg_too_many_decimal_places	Twòp chif apre vigil
 msg_invalid_percent	Pousantaj la pa valab
 msg_percent_must_be_between_0	Pousantaj la dwe ant 0 ak 100
-msg_this_template_is_for_not	Modèl sa a se pou {app}, pa pou Khaynjo
-msg_this_template_needs_a_newer	Modèl sa a bezwen yon Khaynjo ki pi nouvo — mete aplikasyon an ajou anvan
 msg_windows_did_not_allow_it	Windows pa t pèmèt li (yo te refize demann admin nan)
 msg_the_firewall_rule_was_not	Règ firewall la pa t ajoute — mande moun ki jere kont admin PC sa a
 msg_no_admin_prompt_on_this	Pa gen demann admin sou òdinatè sa a (pkexec: {e}) — louvri TCP {DEFAULT_PORT} ak UDP {DISCOVERY_PORT} nan firewall li
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Sèvi ak nimewo tankou 1 a 20
 msg_add_at_most_200_tables	Ajoute pou pi plis 200 tab alafwa
 msg_stock_move_missing_id	stock.move pa gen id
 msg_stock_ran_out_while_charging	Estòk la fini pandan n ap fè peye {product_id}
-msg_read	Li {path}: {e}
-msg_write	Ekri {path}: {e}
-msg_only_the_owner_can_export	Se sèlman Pwopriyetè a ki ka ekspòte boutik la kòm modèl
-msg_is_not_empty	{path} pa vid
-msg_scheme_names_an_item_that	Pwogram {scheme} site yon atik ki pa nan meni an ankò
-msg_no_usable_template_json_in	Pa gen template.json ki ka itilize nan {path}: {e}
-msg_tax_rate_must_be_between_2	To taks {name}: dwe ant 0% ak 100%
-msg_recipe_names_not_in_this	{dish}: resèt la site {item} — li pa nan modèl sa a
-msg_scheme_no_item_named	Pwogram {scheme}: pa gen atik ki rele {name}
-msg_shop_logo	Logo boutik: {e}
-msg_unknown_staff_role	Wòl anplwaye enkoni '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip enkoni '{other}' nan shop_defaults.json
 msg_write_thumb	Ekri miniati: {e}
 msg_type_the_amount_first	Ekri montan an anvan
 msg_only_one_way_can_be	Se yon sèl mwayen ki ka rete vid (li pran rès la)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Ajoute konvèsyon inite
 msg_xtill_adjust_stock	Ajiste stòk
 msg_xtill_allergens	Alèjèn
 msg_xtill_amend_sales	Korije vant
-msg_xtill_apply_app_template	Aplike modèl aplikasyon an
-msg_xtill_apply_shop_defaults	Aplike paramèt default boutik la
 msg_xtill_apply_start_template	Aplike modèl kòmansman an
 msg_xtill_area_picker	Chwa zòn
 msg_xtill_ask_for_the_bill	Mande kont lan
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Libere tab la
 msg_xtill_frequent_items_settings	Paramèt atik souvan
 msg_xtill_hold_course	Kenbe kou a
 msg_xtill_import_a_branch_day	Enpòte yon jounen siksinal
-msg_xtill_import_a_menu_template	Enpòte yon modèl meni
 msg_xtill_import_aggregator_orders	Enpòte kòmand agregatè
 msg_xtill_import_from_csv	Enpòte depi CSV
-msg_xtill_import_the_menu_template	Enpòte modèl meni an
 msg_xtill_import_transfer	Enpòte transfè
 msg_xtill_issue_voucher	Bay bon
 msg_xtill_log_expenses	Anrejistre depans
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Boutik la tounen soti nan Khaynjo Cloud: {n} chanjman tel
 msg_cloud_restore_other_device	Boutik sa a toujou louvri sou yon lòt aparèy. Jiskaske aparèy sa a kanpe, sa a ap resevwa chanjman li yo sèlman.
 msg_cloud_restore_downloading	Ap telechaje boutik la depi Khaynjo Cloud…
 msg_cloud_restore_has_books	Boutik sa a deja gen pwòp liv li isit la, kidonk yo pa ka restore yon lòt boutik ladan l.
+cloud_copy_heading	Kopi nan nwaj la
+cloud_copy_help	Pwopriyetè a sèlman, sou Server boutik la. Sa yo chanje kopi nan nwaj la sèlman; aparèy sa a kenbe tout bagay. Efase istwa retire vant, liv ak mouvman stòk ki anvan dat la epi li kenbe balans kòmansman pou stòk ak dèt. Lwa taks ka mande pou kenbe dosye pandan plizyè ane (nan Lend anjeneral 6–8): fè yon sovgad anvan.
+cloud_clear_date_ph	Efase istwa nan nwaj la anvan (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN pwopriyetè
+cloud_ctl_confirm_ph	Tape mo ki sou bouton an
+cloud_clear_btn	Efase istwa · CLEAR CLOUD
+cloud_photos_btn	Efase foto · DELETE PHOTOS
+cloud_shop_btn	Efase boutik nan nwaj la · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Se Server boutik la sèlman ki ka chanje kopi li nan nwaj la.
+msg_cloud_ctl_pin	Antre PIN pwopriyetè a pou chanje kopi nan nwaj la.
+msg_cloud_ctl_type	Tape {word} pou konfime.
+msg_cloud_ctl_busy	Yon lòt aparèy ap ekri kopi nwaj boutik sa a, oswa chanjman yo toujou sou wout. Eseye ankò nan yon minit.
+msg_cloud_ctl_working	N ap travay sou kopi nan nwaj la…
+msg_cloud_clear_already	Kopi nan nwaj la deja efase jiska dat sa a.
+msg_cloud_clear_date	Antre dat la tankou YYYY-MM-DD.
+msg_cloud_clear_done	Istwa nwaj anvan {day} efase: {n} antre retire, {mb} MB libere. Aparèy sa a kenbe tout.
+msg_cloud_photos_done	{n} foto efase nan nwaj la. Yo rete sou aparèy sa a.
+msg_cloud_shop_done	Boutik nan nwaj la efase. Boutik sa a dekonekte nan nwaj la epi li kenbe liv li isit la.
+cloud_mode_restore	Retabli isit la
+cloud_mode_view	Gade sèlman
+cloud_view_help	Gade sèlman li boutik la nan nwaj la yon ekran alafwa. Anyen pa chanje, epi anyen pa telechaje sou aparèy sa a.
+cloud_view_day_ph	Jou (YYYY-MM-DD), kite l vid pou jodi a
+cloud_view_prev	Jou anvan
+cloud_view_next	Jou apre
+cloud_view_items_btn	Atik ak estòk
+cloud_view_shops_btn	Lòt boutik
+cloud_view_title	{shop} · gade sèlman
+cloud_view_bills_hint	Fakti jou a, sa ki pi nouvo an premye. Tape youn pou wè li.
+view_takings	{n} fakti · {amount}
+view_tax_in	Taks ladan l: {amount}
+view_voided	Anile: {n} fakti, {amount}
+view_refunded	Ranbouse: {n} fakti, {amount}
+view_by_payment	Dapre peman
+view_sold_most	Sa ki vann plis
+view_no_bills	Pa gen fakti jou sa a.
+view_more_bills	Se sèlman {n} fakti ki pi nouvo yo ki nan lis la.
+view_voided_word	Anile
+view_refunded_word	Ranbouse
+view_by	Fè pa {name}
+view_tax_word	Taks
+view_changes	Chanjman apre fakti a
+view_change_amend	Chanje
+view_change_undo	Defèt
+view_no_items	Poko gen atik nan kopi nwaj la.
+view_no_category	Pa gen kategori
+msg_view_reading	N ap li nan nwaj la…

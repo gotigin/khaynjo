@@ -26,7 +26,7 @@ settle_cash	Бо нақд пардохт
 settle_card	Бо корт пардохт
 items	Меню ва молҳо
 nav_items	Меню
-items_help	Ба мол зер кунед, то таҳрир кунед. Моли нав варақаро пок мекунад. Таомҳои моро ҷустуҷӯ кунед ё ном ва акс нависед, нарх гузоред (0 дуруст аст), сипас Илова. Хариди пештар сабтшуда номи фурӯхташударо нигоҳ медорад.
+items_help	Ба мол зер кунед, то таҳрир кунед. Моли нав варақаро пок мекунад. Хариди пештар сабтшуда номи фурӯхташударо нигоҳ медорад.
 add_item	Иловаи мол
 new_item	Моли нав
 adding_item	Моли нав илова мешавад
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN-и соҳиб барои хориҷи server
 only_owner_remove_server	Танҳо соҳиб метавонад server-ро хориҷ кунад
 owner_pin_remove_server	Барои хориҷи ин server PIN-и соҳиб лозим аст
 device_setup_help	Ин дастгоҳ метавонад мағоза (Сервер) ё хазинаи иловагӣ (Клиент) бошад. Кушодани яке дигареро нест намекунад. Клиенти ҷуфтшуда мағозаро дар хотир медорад — ҳангоми ҳар бозоғозӣ рамзи ҷуфтсозӣ лозим нест. Ҳанӯз Сервер нест, «Барқарор кардани нусха» китобҳоро аз файли интихобкардаатон мекушояд (тафтишҳои якхела бо Барқарор дар Танзимот).
-app_template_heading	Қолибҳои мағоза
-app_template_blurb	Менюи оғозро интихоб кунед. Гузарондан мағозаро холӣ мегузорад.
-app_template_skip	Ҳоло гузарон
-app_template_status	Сервер омода аст — қолиб ворид кунед ё гузаред
-app_template_importing	{title} татбиқ мешавад…
-app_template_downloading	Қолиб боргирӣ мешавад…
-app_template_download_progress	Боргирӣ… {p}% ({d} / {t})
-app_template_download_paused	Барои идома боз ворид кунед — файлҳои тайёр нигоҳ дошта мешаванд
-app_template_public_hdr	Шаблонҳо
-app_template_public_hint	Барои бор кардани рӯйхат ин қисмро кушоед (интернет як бор).
-app_template_code_not_found	Шаблон ёфт нашуд
-app_template_need_internet	Барои боргирии қолибҳо интернет лозим аст
-app_template_import_selected	Ворид кардани интихобшуда
-app_template_import	Ворид кардан
-app_template_from_device	Аз ин дастгоҳ ворид кардан
-app_template_from_device_help	Ҷузвдонеро интихоб кунед, ки template.json дорад (ва агар бошад, shop_defaults.json).
-settings_app_tmpl_note	Воридкунии дубора фурӯш, KOT ва ҳисобҳои тарафҳоро пок мекунад, сипас танзимоти мағозаи бастаро татбиқ мекунад. Қолибҳои танҳо меню: «Меню» → «Қолибҳои мол».
-app_template_wipe_warn	Ин маълумоти савдои дафтарҳоро (фурӯш, KOT, ҳисобҳои тарафҳо) пок мекунад ва танзимоти мағозаи қолибро татбиқ мекунад. Меню ва танзимот метавонанд тағйир ёбанд. Давом медиҳед?
-app_template_wipe_continue	Давом
-app_template_wipe_cancel	Бекор
 currency	Асъор
 backup	Нусха
 use	Истифода
@@ -465,15 +445,15 @@ copy_report	Нусхаи ҳисобот
 counted_cash_ph	Нақди шумурдашуда дар қуттӣ
 country_tax	Кишвар ва андоз
 tax_chrome	Нишонҳои андоз дар қуттӣ
-tax_chrome_help	Ҳангоми хомӯш будан мизи фармоиш сатрҳои тахмини GST/андоз ва ҷойнигоҳдорҳои «GST дар нарх»-ро пинҳон мекунад. Меъёрҳои андоз ва танзимоти Кишвар ва андоз боқӣ мемонанд — тамғаҳоро дилхоҳ вақт боз фаъол кунед. Баъзе қолибҳои мағоза бо ин хомӯш оғоз мешаванд.
+tax_chrome_help	Ҳангоми хомӯш будан мизи фармоиш сатрҳои тахмини GST/андоз ва ҷойнигоҳдорҳои «GST дар нарх»-ро пинҳон мекунад. Меъёрҳои андоз ва танзимоти Кишвар ва андоз боқӣ мемонанд — тамғаҳоро дилхоҳ вақт боз фаъол кунед.
 tax_chrome_on	Нишон
 tax_chrome_off	Пинҳон
 tax_invoice_till	Ҳисобномаи андоз дар қуттӣ
-tax_invoice_help	Ҳангоми хомӯш будан ҳисобҳо танҳо квитансияи нақд мебошанд ва тугмаҳои Ҳисобнома-фактураи андоз / Квитансияи нақд дар мизи фармоиш пинҳон мешаванд. Баъзе қолибҳои мағоза бо ин хомӯш оғоз мешаванд — барои дубора интихоб кардани Ҳисобнома-фактураи андоз Намоишро дилхоҳ вақт фаъол кунед.
+tax_invoice_help	Ҳангоми хомӯш будан ҳисобҳо танҳо квитансияи нақд мебошанд ва тугмаҳои Ҳисобнома-фактураи андоз / Квитансияи нақд дар мизи фармоиш пинҳон мешаванд.
 tax_invoice_on	Нишон
 tax_invoice_off	Пинҳон
 pay_methods	Усулҳои пардохт
-pay_methods_help	Кадом тугмаҳо дар Қабули пардохт намоён мешаванд. Нақд ҳамеша боқӣ мемонад. Баъзе қолибҳои мағоза танҳо бо Нақд оғоз мешаванд — UPI / Корт / Қарз / Тақсимро дар ин ҷо боз фаъол кунед.
+pay_methods_help	Кадом тугмаҳо дар Қабули пардохт намоён мешаванд. Нақд ҳамеша боқӣ мемонад.
 create_backup	Сохтани нусха
 credit_limit_heading	Ҳадди қарз (тарафи интихобшуда / номбаршуда)
 delete_party	Нест кардани тарафи интихобшуда
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Дар ошхона
 floor_eating	Оварда шуд
 new_category_row	Гурӯҳи нав — ҳангоми захираи мол сохта мешавад
 your_category	Гурӯҳи шумо
-suggested_category	Пешниҳод — аз таомҳои мо
 category_search_ph	Гурӯҳ — гурӯҳҳои худро ҷустуҷӯ кунед ё нав нависед
 line_sent_state	Ба ошхона фиристода шуд
 cancel_item_short	Бекор
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Нарх ({tax} дар нарх)
 cancel_needs_table	Ин фармоишро аз Зал (миз) кушоед, то пас аз расидан ба ошхона бекор кунед — KOT-ҳои мизи фурӯш то гирифтани пардохт дар варақа мемонанд
 taxable_value	Арзиши андозбандӣ
 gst_inside_price_note	({tax} дар нарх)
-template_need_download	Рафи умумии суратҳои таомҳоро (~1459 таом) боргирӣ кунед, сипас номҳои намерасидаро ба менюи худ ворид кунед.
-template_info	{c} гурӯҳ ва {d} таом бо акс, омода барои илова. Нархҳо аз ₹0 оғоз мешаванд — баъд нархҳои худро гузоред.
-template_importing	Меню ворид мешавад…
 template_import_progress	Ворид мешавад… {d}/{t}
-template_done	Ҳар таом аз қолаби мо дар менюи шумо аст.
-template_imported	{d} таом ва {c} гурӯҳ илова шуд — нархҳояшонро дар ин экран гузоред
-client_template_imported	{d} таом ва {c} гурӯҳ аз {title} илова шуд
 resv_heading	Захираҳо
 resv_name_ph	Номи меҳмон
 resv_phone_ph	Телефон (ихтиёрӣ)
@@ -1243,9 +1216,6 @@ money_lane_bill	Ҳисоб: {lane}
 sel_copy	Нусха бардоштан
 sel_select_all	Ҳамаро интихоб кардан
 sel_copied	Нусха бардошта шуд
-items_tmpl_khaynjo	Қолиби молҳои Khaynjo
-items_tmpl_named	Қолиби {name}
-app_tmpl_named	Қолиби барномаи {name}
 stamp_on	Мӯҳр: дар файл
 pay_qr_on	QR-и пардохт: дар файл
 pay_qr_off	QR-и пардохт: нест
@@ -1254,9 +1224,6 @@ printers_found_none	Ягон принтер ёфт нашуд.
 nav_loading	Боркунӣ…
 kot_copy_from	Нусха аз
 kot_copy_from_help	Андоза, ғафсӣ ва ҳамворкунии ҳар сатрро аз он навъ ба ин навъ нусха мебардорад. Ин навъ баннер, пешванди мол ва хатзаниашро нигоҳ медорад. Барои нигоҳ доштан формати KOT-ро захира кунед.
-items_tmpl_heading	Қолибҳои мол
-items_tmpl_help	Хӯрокҳо, категорияҳо ва аксҳо барои менюи шумо. Танзимоти мағоза ва кормандон ҳамон тавр мемонанд.
-public_tmpl_help	Менюҳои ибтидоӣ, ки ҳар кас метавонад боргирӣ кунад. Интернет як бор лозим аст.
 msg_storage_not_ready	Пойгоҳи додаҳо омода нест
 msg_storage_restart	Пойгоҳи додаҳо омода нест — барномаро аз нав оғоз кунед
 msg_staff_name_needed	Номи корманд ё номи корбарро нависед, ё аз рӯйхат интихоб кунед
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Аз {n} тағйир ҳанӯз нусха гирифт
 msg_cloud_waiting_to_apply	{n} тағйири абрӣ дар интизори татбиқ аст.
 msg_cloud_unsent_and_waiting	{unsent} тағйир дар ин дастгоҳ фиристода нашудааст, {n} тағйир аз абр дар интизори татбиқ аст.
 msg_cloud_sync_sent_received	Ҳамоҳангсозии абрӣ: фиристода {n} · гирифта {total} · {state}
-msg_cloud_plan_live_size	Абри зинда · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Абри зинда · {gb} GB
 msg_cloud_plan_live	Абри зинда
 msg_cloud_plan_paid_until	Нақшаи абрии ин мағоза: {plan}, то {date} пардохт шудааст.
 msg_cloud_plan_open_ended	Нақшаи абрии ин мағоза: {plan}.
 msg_cloud_plan_in_grace	Нақшаи абрии ин мағоза {date} ба охир расид. Он ҳоло муддати кӯтоҳ нусха мегирад; онро аз «Мағозаи абрӣ» дароз кунед.
+msg_cloud_storage_near	Анбори абрии ин мағоза қариб пур шудааст ({used} аз {quota} GB). Пеш аз пур шудан аз «Мағозаи абрӣ» GB-и бештар харед.
+msg_cloud_storage_full	Анбори абрии ин мағоза пур шуд ({used} аз {quota} GB). Нусхабардорӣ идома дорад; лутфан аз «Мағозаи абрӣ» GB-и бештар харед.
+msg_cloud_copies_slowed	Боргириҳои пурраи ин мағоза аз абр барои имсол тамом шуданд: боргириҳои пурраи навбатӣ то дароз кардани нақша сусттар мешаванд. Ҳамоҳангсозии муқаррарӣ таъсир намебинад.
 msg_did_not_finish_a_page	«{name}» саҳифаро ба охир нарасонд
 msg_did_not_finish_the_job	«{name}» корро ба охир нарасонд
 msg_did_not_start_a_page	«{name}» саҳифаро оғоз накард
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager кори тас�
 msg_android_printmanager_refused_the_job	Android PrintManager корро рад кард
 msg_android_has_no_system_printer	Android барои чиптаҳои ошхона драйверҳои чопгари системавӣ надорад — дар Танзимот → Чопгарҳо суроғаи шабакавӣ (host:9100) истифода баред
 msg_android_print_service_is_only	Хидмати чопи Android танҳо дар Android мавҷуд аст
-msg_app_template_is_not_offered	Қолаби барнома ҳоло пешниҳод намешавад
 msg_area_order_saved	Тартиби минтақаҳо захира шуд
 msg_at_most_custom_bill_lines	Ҳадди аксар {n} сатри фармоишии ҳисоб
 msg_at_most_custom_kot_lines	Ҳадди аксар {n} сатри фармоишии KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Нусхаи абрӣ нест карда мешава
 msg_device_gone	Дастгоҳ нопадид шуд
 msg_diagnostics_level	Сатҳи ташхис: {level}
 msg_diagnostics_not_ready	Ташхис омода нест
-msg_downloaded_shelf_is_empty	Рафи боргирифтаҳо холӣ аст
 msg_encode_webp	Рамзгузории WebP: {e}
 msg_enter_seconds_as_a_number	Сонияҳоро бо рақам ворид кунед (3–60)
 msg_factor_must_be_a_number	Зариб бояд рақами > 0 бошад
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Номи меҳмон лозим аст
 msg_guests_can_t_be_negative	Шумораи меҳмонон манфӣ буда наметавонад
 msg_guests_must_be_a_whole	Шумораи меҳмонон бояд адади бутун бошад
 msg_icon_selected_tap_save_brand	Нишона интихоб шуд — «Захираи нишон»-ро пахш кунед
-msg_importing_the_menu_template_on	Қолаби меню ба дастгоҳи мағоза ворид карда мешавад…
 msg_items_must_be_a_number	Молҳо бояд рақам бошанд (1–100)
 msg_local_wipe_done_cloud_delete	Тозакунии маҳаллӣ анҷом ёфт, барои нест кардан дар абр сессияи воридшуда лозим аст
 msg_login_saved_for	Маълумоти воридшавӣ барои {who} захира шуд
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR-и пардохт тоза шуд
 msg_photo_selected	Акс интихоб шуд: {file}
 msg_pick_a_category_first	Аввал категорияро интихоб кунед
 msg_pick_a_party_first_parties	Аввал тарафро интихоб кунед (ҷадвали «Тарафҳо»)
-msg_pick_a_public_template	Қолаби оммавиро интихоб кунед
 msg_pick_a_staff_member_to	Кормандеро барои нусхабардорӣ интихоб кунед — на Соҳибро
-msg_pick_a_template	Қолабро интихоб кунед
 msg_pick_who_to_edit_first	Аввал интихоб кунед, ки киро таҳрир мекунед — сипас «Хориҷи интихобшуда»
 msg_picker_cancelled	Интихоб бекор шуд
 msg_preset	Пешфарз: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} тамоми чиптаро қабул нак�
 msg_empty_file	Файли холӣ
 msg_unknown_guest_list	Рӯйхати номаълуми меҳмонон '{other}'
 msg_party_not_found	Тараф ёфт нашуд
-msg_unknown_menu_template	Қолаби номаълуми меню '{template_id}'
 msg_csv_must_be_utf_8	CSV бояд матни UTF-8 бошад
 msg_unknown_bank_movement	Ҳаракати номаълуми бонкӣ
 msg_branch_not_found	Филиал ёфт нашуд
 msg_only_owner_or_admin_can	Таърихро танҳо Соҳиб ё Маъмур тоза карда метавонад
 msg_that_item_is_no_longer	Ин мол дигар дар Молҳо нест
-msg_private_code_must_be_digits	Рамзи махфӣ бояд {PRIVATE_CODE_LEN} рақам бошад
-msg_private_code_must_be_digits_2	Рамзи махфӣ бояд танҳо аз рақамҳо иборат бошад
-msg_unsupported_catalogue_index_schema_want	Нақшаи индекси феҳрист {n} дастгирӣ намешавад (лозим {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Нақшаи манифести феҳрист {n} дастгирӣ намешавад (лозим {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Дар манифести феҳрист id нест
-msg_catalogue_manifest_missing_title	Дар манифести феҳрист унвон нест
-msg_template_id_required	Id-и қолаб лозим аст
-msg_unsafe_catalogue_path	Роҳи хатарноки феҳрист '{rel}'
-msg_download_state	ҳолати боргирӣ: {e}
-msg_checksum_mismatch	Ҳисоби санҷишӣ мувофиқ нест: {rel}
-msg_unsupported_items_index_schema_want	Нақшаи индекси молҳо {n} дастгирӣ намешавад (лозим {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Бастаҳои раф танҳо оммавӣ мебошанд
-msg_stub_template	қолаби муваққатӣ: {e}
-msg_catalogue_manifest_missing_template	Дар манифести феҳрист қолаб нест
-msg_template_checksum_mismatch	Ҳисоби санҷишии қолаб мувофиқ нест
-msg_no_template_json_in	Дар {path} template.json нест
 msg_currency_scale_overflow	Миқёси асъор аз ҳад гузашт
 msg_amount_overflow	Маблағ аз ҳад гузашт
 msg_money_overflow	Пул аз ҳад гузашт
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Маблағи нодуруст
 msg_too_many_decimal_places	Рақамҳои аз ҳад зиёди пас аз вергул
 msg_invalid_percent	Фоизи нодуруст
 msg_percent_must_be_between_0	Фоиз бояд аз 0 то 100 бошад
-msg_this_template_is_for_not	Ин қолаб барои {app} аст, на барои Khaynjo
-msg_this_template_needs_a_newer	Ин қолаб Khaynjo-и навтарро талаб мекунад — аввал барномаро нав кунед
 msg_windows_did_not_allow_it	Windows иҷозат надод (дархости маъмур рад шуд)
 msg_the_firewall_rule_was_not	Қоидаи девори оташ илова нашуд — аз касе пурсед, ки ҳисоби маъмури ин компютерро идора мекунад
 msg_no_admin_prompt_on_this	Дар ин компютер дархости маъмур нест (pkexec: {e}) — дар девори оташ TCP {DEFAULT_PORT} ва UDP {DISCOVERY_PORT}-ро кушоед
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Рақамҳоро монанди 1 то 20 истиф
 msg_add_at_most_200_tables	Дар як вақт на бештар аз 200 миз илова кунед
 msg_stock_move_missing_id	Дар stock.move id нест
 msg_stock_ran_out_while_charging	Ҳангоми ҳисоб кардани {product_id} захира тамом шуд
-msg_read	Хондан {path}: {e}
-msg_write	Навиштан {path}: {e}
-msg_only_the_owner_can_export	Мағозаро ҳамчун қолаб танҳо Соҳиб содир карда метавонад
-msg_is_not_empty	{path} холӣ нест
-msg_scheme_names_an_item_that	Барномаи {scheme} молеро номбар мекунад, ки дигар дар меню нест
-msg_no_usable_template_json_in	Дар {path} template.json-и корношоям нест: {e}
-msg_tax_rate_must_be_between_2	Меъёри андоз {name}: бояд аз 0% то 100% бошад
-msg_recipe_names_not_in_this	{dish}: дастурпухт {item}-ро номбар мекунад — дар ин қолаб нест
-msg_scheme_no_item_named	Барномаи {scheme}: моле бо номи {name} нест
-msg_shop_logo	Тамғаи мағоза: {e}
-msg_unknown_staff_role	Нақши номаълуми корманд '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip-и номаълум '{other}' дар shop_defaults.json
 msg_write_thumb	Навиштани тасвирчаи хурд: {e}
 msg_type_the_amount_first	Аввал маблағро нависед
 msg_only_one_way_can_be	Танҳо як усулро холӣ гузоштан мумкин аст (боқимондаро мегирад)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Илова кардани табдили воҳи�
 msg_xtill_adjust_stock	Танзими захира
 msg_xtill_allergens	Тағйири аллергенҳо
 msg_xtill_amend_sales	Ислоҳи фурӯшҳо
-msg_xtill_apply_app_template	Татбиқи қолаби барнома
-msg_xtill_apply_shop_defaults	Татбиқи танзимоти пешфарзи дӯкон
 msg_xtill_apply_start_template	Татбиқи қолаби оғоз
 msg_xtill_area_picker	Интихоби ҷой
 msg_xtill_ask_for_the_bill	Дархости ҳисоб
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Холӣ кардани миз
 msg_xtill_frequent_items_settings	Тағйири танзимоти молҳои зуд-зуд
 msg_xtill_hold_course	Нигоҳ доштани давра
 msg_xtill_import_a_branch_day	Воридоти рӯзи шоха
-msg_xtill_import_a_menu_template	Воридоти қолаби меню
 msg_xtill_import_aggregator_orders	Воридоти фармоишҳои ҷамъкунанда
 msg_xtill_import_from_csv	Воридот аз CSV
-msg_xtill_import_the_menu_template	Воридоти ин қолаби меню
 msg_xtill_import_transfer	Воридоти интиқол
 msg_xtill_issue_voucher	Додани ваучер
 msg_xtill_log_expenses	Сабти хароҷот
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Мағоза аз Khaynjo Cloud баргашт: {n} та�
 msg_cloud_restore_other_device	Ин мағоза ҳоло ҳам дар дастгоҳи дигар кушода аст. То он дастгоҳ қатъ нашавад, ин танҳо тағйироти онро мегирад.
 msg_cloud_restore_downloading	Мағоза аз Khaynjo Cloud боргирӣ мешавад…
 msg_cloud_restore_has_books	Ин мағоза дар ин ҷо аллакай китобҳои худро дорад, бинобар ин ба он мағозаи дигарро барқарор кардан мумкин нест.
+cloud_copy_heading	Нусхаи абрӣ
+cloud_copy_help	Танҳо соҳиб, дар Server-и мағоза. Инҳо танҳо нусхаи абриро тағйир медиҳанд; ин дастгоҳ ҳамаро нигоҳ медорад. Тоза кардани таърих фурӯшҳо, дафтарҳо ва ҳаракатҳои анборро то сана нест мекунад ва бақияи ибтидоии анбор ва қарзҳоро нигоҳ медорад. Қонуни андоз метавонад нигоҳ доштани сабтҳоро солҳо талаб кунад (дар Ҳиндустон одатан 6–8): аввал нусхаи эҳтиётӣ созед.
+cloud_clear_date_ph	Таърихи абрро то ин сана тоза кун (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN-и соҳиб
+cloud_ctl_confirm_ph	Калимаҳои тугмаро нависед
+cloud_clear_btn	Тоза кардани таърих · CLEAR CLOUD
+cloud_photos_btn	Нест кардани аксҳо · DELETE PHOTOS
+cloud_shop_btn	Нест кардани мағозаи абрӣ · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Танҳо Server-и мағоза нусхаи абрии онро тағйир дода метавонад.
+msg_cloud_ctl_pin	Барои тағйир додани нусхаи абрӣ PIN-и соҳибро ворид кунед.
+msg_cloud_ctl_type	Барои тасдиқ {word} нависед.
+msg_cloud_ctl_busy	Дастгоҳи дигар нусхаи абрии ин мағозаро менависад, ё тағйирот ҳоло дар роҳ аст. Пас аз як дақиқа боз кӯшиш кунед.
+msg_cloud_ctl_working	Кор бо нусхаи абрӣ…
+msg_cloud_clear_already	Нусхаи абрӣ аллакай то ҳамон сана тоза шудааст.
+msg_cloud_clear_date	Санаро ҳамчун YYYY-MM-DD ворид кунед.
+msg_cloud_clear_done	Таърихи абр то {day} тоза шуд: {n} сабт нест шуд, {mb} МБ озод шуд. Ин дастгоҳ ҳамаро нигоҳ медорад.
+msg_cloud_photos_done	Аз абр {n} акс нест шуд. Онҳо дар ин дастгоҳ мемонанд.
+msg_cloud_shop_done	Мағозаи абрӣ нест шуд. Ин мағоза аз абр баромад ва дафтарҳояшро дар ин ҷо нигоҳ медорад.
+cloud_mode_restore	Дар ин ҷо барқарор кунед
+cloud_mode_view	Танҳо дидан
+cloud_view_help	Танҳо дидан мағозаро аз абр як экран дар як вақт мехонад. Ҳеҷ чиз тағйир намеёбад ва ҳеҷ чиз ба ин дастгоҳ боргирӣ намешавад.
+cloud_view_day_ph	Рӯз (YYYY-MM-DD), барои имрӯз холӣ монед
+cloud_view_prev	Рӯзи пешина
+cloud_view_next	Рӯзи оянда
+cloud_view_items_btn	Молҳо ва захира
+cloud_view_shops_btn	Мағозаҳои дигар
+cloud_view_title	{shop} · танҳо дидан
+cloud_view_bills_hint	Ҳисобҳои рӯз, навтаринҳо аввал. Барои дидан якеро зер кунед.
+view_takings	{n} ҳисоб · {amount}
+view_tax_in	Андоз дар онҳо: {amount}
+view_voided	Бекоршуда: {n} ҳисоб, {amount}
+view_refunded	Баргардонидашуда: {n} ҳисоб, {amount}
+view_by_payment	Аз рӯи пардохт
+view_sold_most	Аз ҳама бештар фурӯхташуда
+view_no_bills	Дар ин рӯз ҳисоб нест.
+view_more_bills	Танҳо {n} ҳисоби навтарин нишон дода шудааст.
+view_voided_word	Бекоршуда
+view_refunded_word	Баргардонидашуда
+view_by	Аз ҷониби {name}
+view_tax_word	Андоз
+view_changes	Тағйирот пас аз ҳисоб
+view_change_amend	Тағйирёфта
+view_change_undo	Бекор карда шуд
+view_no_items	Дар нусхаи абрӣ ҳоло мол нест.
+view_no_category	Бе категория
+msg_view_reading	Аз абр хонда мешавад…

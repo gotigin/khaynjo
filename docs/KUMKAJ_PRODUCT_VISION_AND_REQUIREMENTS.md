@@ -968,19 +968,19 @@ Every paid cloud offer **includes** free forever local / LAN:
 | # | Offer | Cloud |
 | --- | --- | --- |
 | 1 | **Free forever** | None required |
-| 2 | **Live cloud (configure)** | Floor + independent **quota (GB)** and **speed (Mbps)** sliders; **dedicated support included** |
-| 3 | **Support only** | Dedicated online support without live sync |
+| 2 | **Live cloud (configure)** | **Quota (GB)** slider (₹5,000/yr for 10 GB, ₹300 per extra GB); **dedicated support included** |
+| 3 | ~~Support only~~ | Not sold on self-serve since 2026-12-15 |
 | 4 | **Custom** | As contracted |
 
 Live cloud is **live** sync — do not restrict connection interval by spend.
 Do **not** cap device / till count by configuration. Exact yearly formulas
-(min ₹9,000/yr ex-tax), Gotigin COGS, grace, and deletion:
+(min ₹5,000/yr ex-tax), grace, and deletion:
 [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 
 Other paid sync add-ons (defined later) require **live cloud** or **Custom**.
 
 A single-outlet shop and a larger group see the **same sheet**. Heavier
-cloud use means more GB and/or Mbps (or Custom) — not a different local
+cloud use means more GB (or Custom) — not a different local
 edition.
 
 There is **no 14-day Professional trial**, no annual Pro/Enterprise
@@ -1021,18 +1021,17 @@ have a functioning system. Local data remains owned by the restaurant.
 ### Kumkaj Cloud --- Yearly configure (same sheet for all four products)
 
 Cloud is optional. Customers who want hosted sync/backup configure a yearly
-live cloud — see [`CLOUD_PLANS.md`](CLOUD_PLANS.md). Customer-facing knobs
-(priced separately):
+live cloud — see [`CLOUD_PLANS.md`](CLOUD_PLANS.md). Customer-facing knob
+(owner decision 2026-12-21; speed is no longer sold, since only data sent
+costs and the quota already bounds it):
 
--   **Storage quota** (from 10 GB up, or Custom);
--   **Live sync speed / bandwidth** (from 2.5 Mbps up, or Custom);
+-   **Storage quota** (₹5,000/yr for 10 GB, ₹300 per extra GB, or Custom);
 -   **Remote-agent sales/support** (Gotigin → agent commission on selling
     price; not a shop SKU — see `CLOUD_PLANS.md` §2.4).
 
 Cloud means **live** replication of the shop’s logical database (local
 SQLite remains source of day-to-day truth; cloud is the hosted replica).
-Do not sell batch-only intervals as the difference between configurations;
-Mbps is throttle, not poll interval.
+Do not sell batch-only intervals as the difference between configurations.
 
 Related cloud-only capabilities (as implemented over time) sit behind
 plan membership, for example:

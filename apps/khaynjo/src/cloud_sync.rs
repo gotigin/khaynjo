@@ -74,6 +74,8 @@ pub struct CatchUpReport {
     /// the refusal; the sync loop shows nothing new for it.
     pub other_account: Option<String>,
     pub freshness: Option<SyncFreshness>,
+    /// Photos sent, deleted and fetched this round (`cloud_photos`).
+    pub photos: crate::cloud_photos::PhotoReport,
 }
 
 impl CatchUpReport {
@@ -215,11 +217,22 @@ pub fn bilateral_catch_up(
         Err(e) => return refused(store, report, e),
     };
     let decision = orient(&local, &fp);
+    // A first pull (a restore, a new till of the shop) fetches the cloud's
+    // photos too, once its rows are in.
+    if store.cloud_pull_cursor()? == 0 {
+        store.set_photos_fetch_wanted(true)?;
+    }
 
     match decision.action {
         OrientAction::RestoreFromCloud => {
+            // First pull into books with no trading of their own: their
+            // setup is a new shop's seed, replaced by the cloud's rows.
+            if store.cloud_pull_cursor()? == 0 {
+                store.forget_seed_for_restore()?;
+            }
             // Pull only — never push empty over cloud.
             pull_and_apply(store, id_token, &books_id, &mut report)?;
+            crate::cloud_photos::fetch_missing(store, id_token, &books_id, &mut report.photos)?;
         }
         OrientAction::SeedCloudNeedsConfirm if !allow_seed_empty_cloud => {
             report.blocked_reason = Some(
@@ -259,6 +272,8 @@ pub fn bilateral_catch_up(
             }
             push_outbox(store, id_token, &books_id, &device_id, &mut report)?;
             pull_and_apply(store, id_token, &books_id, &mut report)?;
+            crate::cloud_photos::fetch_missing(store, id_token, &books_id, &mut report.photos)?;
+            crate::cloud_photos::send_changes(store, id_token, &books_id, &device_id, &mut report.photos)?;
         }
     }
 
@@ -266,16 +281,41 @@ pub fn bilateral_catch_up(
     Ok(report)
 }
 
-fn push_outbox(
+/// Batches one round may send: a shop's first upload of its rows (an older
+/// shop's whole ledger) goes in a few rounds, not one batch every 20 s.
+const PUSH_BATCHES_PER_ROUND: usize = 20;
+
+pub(crate) fn push_outbox(
     store: &Store,
     id_token: &str,
     books_id: &str,
     device_id: &str,
     report: &mut CatchUpReport,
 ) -> Result<(), String> {
+    for _ in 0..PUSH_BATCHES_PER_ROUND {
+        let before = (report.pushed, report.push_duplicates);
+        if !push_batch(store, id_token, books_id, device_id, report)? {
+            break;
+        }
+        // A batch the cloud did not take whole stays waiting: try next round.
+        if (report.pushed, report.push_duplicates) == before {
+            break;
+        }
+    }
+    Ok(())
+}
+
+/// One batch. `false`: nothing was waiting, or the batch stays pending.
+fn push_batch(
+    store: &Store,
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    report: &mut CatchUpReport,
+) -> Result<bool, String> {
     let pending = store.list_pending_outbox(100)?;
     if pending.is_empty() {
-        return Ok(());
+        return Ok(false);
     }
     let mut events = Vec::with_capacity(pending.len());
     let mut ids = Vec::with_capacity(pending.len());
@@ -293,12 +333,14 @@ fn push_outbox(
     }
     let result: PushResult =
         cloud_api::sync_push_events(id_token, books_id, device_id, &events)?;
-    report.pushed = result.accepted;
-    report.push_duplicates = result.duplicates;
-    report.push_quarantined = result.quarantined;
+    report.pushed += result.accepted;
+    report.push_duplicates += result.duplicates;
+    report.push_quarantined += result.quarantined;
     report.head_seq = result.head_seq;
-    report.push_held = settle_push(store, &ids, &result)?;
-    Ok(())
+    let held = settle_push(store, &ids, &result)?;
+    report.push_held += held;
+    let settled = result.accepted + result.duplicates + held == ids.len();
+    Ok(settled)
 }
 
 /// Settle the outbox rows `ids` the cloud just answered for. Every row
@@ -346,6 +388,53 @@ pub fn changes_held_message(n: i64) -> String {
 pub struct ShopStatus {
     #[serde(default)]
     pub entitlement: Option<ShopEntitlement>,
+    /// What the shop stores and was sent this year (cloud `usage`).
+    #[serde(default)]
+    pub usage: Option<ShopUsage>,
+}
+
+/// The cloud's metering of this shop: storage against the quota, and full
+/// downloads of older history against the year's allowance.
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct ShopUsage {
+    #[serde(default)]
+    pub stored_bytes: i64,
+    #[serde(default)]
+    pub quota_bytes: i64,
+    /// 0, 80 or 100.
+    #[serde(default)]
+    pub storage_level: i64,
+    #[serde(default)]
+    pub copies_slowed: bool,
+}
+
+/// The owner's notices about this shop's limits (`msg_cloud_storage_*`,
+/// `msg_cloud_copies_slowed`): storage at 80% or full, and full downloads
+/// slowed for the rest of the year. Nothing is refused either way.
+pub fn usage_lines(usage: Option<&ShopUsage>) -> Vec<String> {
+    let Some(u) = usage else { return Vec::new() };
+    let gb = |b: i64| format!("{:.1}", b as f64 / (1u64 << 30) as f64);
+    let mut lines = Vec::new();
+    if u.storage_level >= 100 {
+        lines.push(format!(
+            "This shop's cloud storage is full ({} of {} GB). Backups go on; please buy more GB on Cloud shop.",
+            gb(u.stored_bytes),
+            gb(u.quota_bytes)
+        ));
+    } else if u.storage_level >= 80 {
+        lines.push(format!(
+            "This shop's cloud storage is almost full ({} of {} GB). Buy more GB on Cloud shop before it fills up.",
+            gb(u.stored_bytes),
+            gb(u.quota_bytes)
+        ));
+    }
+    if u.copies_slowed {
+        lines.push(
+            "This year's full downloads of this shop from the cloud are used up: further full downloads are slower until the plan renews. Normal syncing is not affected."
+                .to_string(),
+        );
+    }
+    lines
 }
 
 /// What was bought for this shop (the cloud's `entitlement` object).
@@ -370,9 +459,11 @@ pub struct ShopEntitlement {
 /// says those (`NotEntitled::note`).
 pub fn plan_line(ent: Option<&ShopEntitlement>) -> Option<String> {
     let ent = ent.filter(|e| e.includes_live_cloud)?;
-    let plan = match (ent.quota_gb, ent.speed_mbps) {
-        (Some(gb), Some(mbps)) => format!("Live cloud · {gb} GB · {mbps} Mbps"),
-        _ => "Live cloud".to_string(),
+    // Quota only: speed is not sold since 2026-12-21 (older rows still
+    // carry one; it is not shown).
+    let plan = match ent.quota_gb {
+        Some(gb) => format!("Live cloud · {gb} GB"),
+        None => "Live cloud".to_string(),
     };
     let date = ent
         .ends_at
@@ -708,6 +799,10 @@ mod held_change_tests {
         let path = crate::test_dirs::run_root()
             .join(format!("khaynjo-held-{}.sqlite3", crate::domain::new_id()));
         let store = Store::open_path(&path).unwrap();
+        // The new shop's own setup rows went up already: only these changes wait.
+        for (id, ..) in store.list_pending_outbox(10_000).unwrap() {
+            store.mark_outbox_synced(&id).unwrap();
+        }
         let owner = store.list_staff().unwrap().into_iter().next().unwrap();
         store.upsert_product(&Product::new_basic("idli", "Idli", Money::from_rupees(40))).unwrap();
         let idli = store.list_products(false).unwrap().remove(0);
@@ -952,7 +1047,7 @@ mod local_cloud_tests {
         cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
 
         let bad = store.enqueue_outbox("", "{}").unwrap();
-        let waiting: Vec<String> = store.list_pending_outbox(100).unwrap().into_iter().map(|(id, ..)| id).collect();
+        let waiting: Vec<String> = store.list_pending_outbox(10_000).unwrap().into_iter().map(|(id, ..)| id).collect();
         assert!(waiting.len() >= 2 && waiting.contains(&bad), "{waiting:?}");
         let round = bilateral_catch_up(&store, &token, true, false).expect("a paid shop syncs");
         assert_eq!((round.push_quarantined, round.push_held), (1, 1), "{round:?}");
@@ -1040,8 +1135,8 @@ mod local_cloud_tests {
         // The next round deletes it, then syncs from nothing.
         let round = bilateral_catch_up(&store, &token, true, false).expect("deleted, then synced");
         assert!(!store.cloud_sync_paused().unwrap());
-        assert_eq!(round.pulled, 0, "{round:?}");
-        assert_eq!(sales_in_cloud(&token), 0);
+        // Only the shop's setup goes up again (its rows); no sale comes back.
+        assert_eq!(sales_in_cloud(&token), 0, "{round:?}");
         bilateral_catch_up(&store, &token, true, false).expect("a later round");
         assert_eq!(store.today_totals().unwrap().sale_count, 0, "the cleared sale came back");
         let _ = std::fs::remove_file(path);
@@ -1051,6 +1146,46 @@ mod local_cloud_tests {
 #[cfg(test)]
 mod plan_line_tests {
     use super::*;
+
+    /// The owner reads when storage is almost full or full, and when full
+    /// downloads are slowed, in their language.
+    #[test]
+    fn the_usage_lines_warn_and_read_in_the_persons_language() {
+        let gb = 1i64 << 30;
+        let u = |level: i64, stored: i64, slowed: bool| ShopUsage {
+            stored_bytes: stored,
+            quota_bytes: 10 * gb,
+            storage_level: level,
+            copies_slowed: slowed,
+        };
+        assert!(usage_lines(None).is_empty());
+        assert!(usage_lines(Some(&u(0, gb, false))).is_empty());
+        let near = usage_lines(Some(&u(80, 8 * gb + gb / 2, false)));
+        assert_eq!(
+            near,
+            ["This shop's cloud storage is almost full (8.5 of 10.0 GB). Buy more GB on Cloud shop before it fills up."]
+        );
+        let full = usage_lines(Some(&u(100, 11 * gb, true)));
+        assert_eq!(full.len(), 2);
+        assert!(full[0].starts_with("This shop's cloud storage is full (11.0 of 10.0 GB)."));
+        for (line, key) in [
+            (&near[0], "msg_cloud_storage_near"),
+            (&full[0], "msg_cloud_storage_full"),
+            (&full[1], "msg_cloud_copies_slowed"),
+        ] {
+            let shown = crate::locale::shown_message("hi", line);
+            assert_ne!(&shown.text, line, "{key} not read in Hindi");
+            let hi = crate::locale::t("hi", key);
+            let stem: String = hi.split('{').next().unwrap().to_string();
+            assert!(shown.text.starts_with(&stem), "{key}: {} vs {hi}", shown.text);
+        }
+        // The status the cloud sends parses.
+        let status: ShopStatus = serde_json::from_str(
+            r#"{"entitlement":null,"usage":{"stored_bytes":5,"quota_bytes":10737418240,"storage_level":0,"copy_bytes":0,"copy_allowance_bytes":1,"copy_level":0,"copies_slowed":false,"period_started_at":null}}"#,
+        )
+        .unwrap();
+        assert_eq!(status.usage.unwrap().stored_bytes, 5);
+    }
 
     fn ent(state: &str, ends_at: Option<&str>) -> ShopEntitlement {
         ShopEntitlement {
@@ -1074,11 +1209,11 @@ mod plan_line_tests {
             .to_string();
         assert_eq!(
             plan_line(Some(&ent("live", Some(noon)))).unwrap(),
-            format!("This shop's cloud plan: Live cloud · 20 GB · 2.5 Mbps, paid until {day}.")
+            format!("This shop's cloud plan: Live cloud · 20 GB, paid until {day}.")
         );
         assert_eq!(
             plan_line(Some(&ent("live", None))).unwrap(),
-            "This shop's cloud plan: Live cloud · 20 GB · 2.5 Mbps."
+            "This shop's cloud plan: Live cloud · 20 GB."
         );
         assert!(plan_line(Some(&ent("grace", Some(noon)))).unwrap().starts_with(&format!(
             "This shop's cloud plan ended on {day}. It still backs up"
@@ -1096,8 +1231,7 @@ mod plan_line_tests {
         let line = plan_line(Some(&ent("live", Some(noon)))).unwrap();
         let shown = crate::locale::shown_message("hi", &line);
         let plan_hi = crate::locale::t("hi", "msg_cloud_plan_live_size")
-            .replace("{gb}", "20")
-            .replace("{mbps}", "2.5");
+            .replace("{gb}", "20");
         assert_eq!(
             shown.text,
             crate::locale::t("hi", "msg_cloud_plan_paid_until")

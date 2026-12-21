@@ -7,6 +7,7 @@
 #   ./live-billing-flip.sh paddle                    live product + webhook in Paddle, secrets into SSM
 #   ./live-billing-flip.sh whatsapp                  Wadhu Connect product key into SSM (WhatsApp on)
 #   ./live-billing-flip.sh ecs --cluster C --service S   new task definition revision, then deploy
+#   ./live-billing-flip.sh photos --cluster C --service S  private S3 bucket for shop photos, then deploy
 #
 # Secrets are typed at a hidden prompt and go straight into SSM SecureString
 # parameters; they are never printed, written to a file or put on a command
@@ -243,11 +244,66 @@ cmd_ecs() {
   curl -sS -m 10 "$API_BASE/healthz"; echo
 }
 
+# Photo sync (owner plan step 8): a private bucket, the task role allowed to
+# read, write and delete under shops/ only, and PHOTO_BUCKET on the container.
+cmd_photos() {
+  need aws; need jq
+  local cluster="" service=""
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --cluster) cluster="$2"; shift 2 ;;
+      --service) service="$2"; shift 2 ;;
+      *) die "unknown argument $1" ;;
+    esac
+  done
+  [[ -n "$cluster" && -n "$service" ]] || die "usage: photos --cluster <cluster> --service <service>"
+  local account bucket current td role patched new
+  account="$(aws sts get-caller-identity --query Account --output text)" || die "not signed in: aws login"
+  bucket="${PHOTO_BUCKET:-khaynjo-cloud-photos-$account}"
+  current="$(aws ecs describe-services --cluster "$cluster" --services "$service" --query 'services[0].taskDefinition' --output text)"
+  [[ "$current" == arn:* ]] || die "service $service not found in $cluster"
+  td="$(aws ecs describe-task-definition --task-definition "$current")"
+  role="$(jq -r '.taskDefinition.taskRoleArn // empty' <<<"$td")"
+  [[ -n "$role" ]] || die "the task definition has no task role: give it one (it also sends the SES mail) and run this again"
+  note "Bucket $bucket in $AWS_REGION (private, encrypted); role ${role##*/} may get/put/delete shops/*; PHOTO_BUCKET=$bucket on $service"
+  confirm "Create or reuse the bucket, set the role's policy, then register and deploy a new revision?"
+  if ! aws s3api head-bucket --bucket "$bucket" 2>/dev/null; then
+    aws s3api create-bucket --bucket "$bucket" --create-bucket-configuration "LocationConstraint=$AWS_REGION" >/dev/null \
+      || die "could not create the bucket (see above)"
+  fi
+  aws s3api put-public-access-block --bucket "$bucket" --public-access-block-configuration \
+    BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+  aws_json "$(jq -n --arg b "$bucket" '{Bucket:$b, ServerSideEncryptionConfiguration:{Rules:[{ApplyServerSideEncryptionByDefault:{SSEAlgorithm:"AES256"}}]}}')" \
+    s3api put-bucket-encryption || die "could not set the bucket's encryption"
+  aws_json "$(jq -n --arg r "${role##*/}" --arg b "$bucket" '{RoleName:$r, PolicyName:"khaynjo-cloud-photos",
+      PolicyDocument: ({Version:"2012-10-17", Statement:[{Effect:"Allow",
+        Action:["s3:GetObject","s3:PutObject","s3:DeleteObject"],
+        Resource:("arn:aws:s3:::" + $b + "/shops/*")}]} | tojson)}')" \
+    iam put-role-policy || die "could not give the task role the photo policy"
+  patched="$(jq --arg b "$bucket" '
+    .taskDefinition
+    | {family, taskRoleArn, executionRoleArn, networkMode, containerDefinitions, volumes,
+       placementConstraints, requiresCompatibilities, cpu, memory, runtimePlatform,
+       ephemeralStorage, pidMode, ipcMode, proxyConfiguration, inferenceAccelerators}
+    | with_entries(select(.value != null))
+    | .containerDefinitions[0].environment = ([(.containerDefinitions[0].environment // [])[]
+        | select(.name != "PHOTO_BUCKET" and .name != "PHOTO_DIR")] + [{name:"PHOTO_BUCKET", value:$b}])' <<<"$td")"
+  new="$(aws_json "$patched" ecs register-task-definition --query 'taskDefinition.taskDefinitionArn' --output text)" \
+    || die "AWS refused the new task definition (see above); nothing was deployed"
+  [[ "$new" == arn:aws:ecs:* ]] || die "no task definition ARN came back; nothing was deployed"
+  aws ecs update-service --cluster "$cluster" --service "$service" --task-definition "$new" >/dev/null
+  note "Deploying $new. Waiting until the service is stable (a few minutes)…"
+  aws ecs wait services-stable --cluster "$cluster" --services "$service"
+  note "Back to the old revision if anything is wrong:"
+  echo "   aws ecs update-service --cluster $cluster --service $service --task-definition $current"
+}
+
 case "${1:-}" in
   check) shift; cmd_check "$@" ;;
   paddle) shift; cmd_paddle "$@" ;;
   whatsapp) shift; cmd_whatsapp "$@" ;;
   ecs) shift; cmd_ecs "$@" ;;
+  photos) shift; cmd_photos "$@" ;;
   __patch) shift; patch_task_definition "$@" ;; # for scripts/test-live-billing-flip.sh only
-  *) sed -n '2,11p' "$0"; exit 2 ;;
+  *) sed -n '2,12p' "$0"; exit 2 ;;
 esac

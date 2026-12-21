@@ -244,20 +244,6 @@ impl App {
         drop(st);
     }
 
-    /// Android: unpack the APK item shelf / templates into filesDir ahead of
-    /// time — only on a device that is (or becomes) the Server. A Client
-    /// never imports them (its items come from the Server); unpacking
-    /// thousands of photos on a first Client open starved the books open on
-    /// a slow phone and left the setup screen waiting. Server jobs still call
-    /// `ensure_android_menu_assets` themselves before they need the files.
-    fn prewarm_menu_assets(base: Option<PathBuf>) {
-        if let Some(base) = base {
-            let _ = std::thread::Builder::new()
-                .name("khaynjo-menu-assets".into())
-                .spawn(move || menu_images::ensure_android_menu_assets(&base));
-        }
-    }
-
     fn persist_setup_language(st: &mut AppState) {
         let follow = st.language_follow_platform;
         let code = st.locale.language.clone();
@@ -283,7 +269,6 @@ impl App {
             return;
         }
         self.resolve_data_base(cx);
-        Self::prewarm_menu_assets(app_state().lock().unwrap().data_base.clone());
         enum Next {
             CreateFirst,
             Open(String),
@@ -437,12 +422,7 @@ impl App {
             st.language_follow_platform = chosen.0;
             st.locale.language = chosen.1;
             Self::persist_setup_language(&mut st);
-            // New server always reaches Owner PIN via App Template offer when shipped.
-            if Self::should_offer_app_template(&st) {
-                self.enter_app_template_offer(&mut st, true);
-            } else {
-                self.finish_as_server(&mut st, true);
-            }
+            self.finish_as_server(&mut st, true);
             (old, other_books, open_path)
         };
         retarget_background_workers_for_books(Some(open_path));
@@ -451,7 +431,6 @@ impl App {
         end_role_open_busy();
         self.paint_role_open_busy_chrome(cx);
         self.repaint_after_books_switch(cx, other_books);
-        self.kick_public_catalogue_fetch(cx);
         self.maybe_smoke_auto_unlock(cx);
     }
 
@@ -473,12 +452,7 @@ impl App {
             st.language_follow_platform = chosen.0;
             st.locale.language = chosen.1;
             Self::persist_setup_language(&mut st);
-            // Unfinished new shop (killed before PIN) re-offers until applied/skipped.
-            if Self::should_offer_app_template(&st) {
-                self.enter_app_template_offer(&mut st, switching_in);
-            } else {
-                self.finish_as_server(&mut st, switching_in);
-            }
+            self.finish_as_server(&mut st, switching_in);
             (old, other_books, open_path)
         };
         retarget_background_workers_for_books(Some(open_path));
@@ -487,7 +461,6 @@ impl App {
         end_role_open_busy();
         self.paint_role_open_busy_chrome(cx);
         self.repaint_after_books_switch(cx, other_books);
-        self.kick_public_catalogue_fetch(cx);
         self.maybe_smoke_auto_unlock(cx);
     }
 
@@ -501,7 +474,6 @@ impl App {
             let open_path = store.db_path().to_path_buf();
             st.store = Some(store);
             st.picking_server = false;
-            st.awaiting_app_template = false;
             let _ = st.refresh_local_servers();
             if other_books {
                 st.reset_for_other_books();
@@ -586,276 +558,6 @@ impl App {
             }
             Err(e) => self.set_status(cx, e),
         }
-    }
-
-    /// Brand-new Server before Owner PIN — remote catalogue offer.
-    fn should_offer_app_template(st: &AppState) -> bool {
-        // Isolated UI smoke jumps straight to Owner PIN / unlock.
-        if matches!(
-            std::env::var("KUMKAJ_SMOKE_AUTO_SERVER").ok().as_deref(),
-            Some("1" | "true" | "yes" | "on")
-        ) || std::env::var("KUMKAJ_SMOKE_AUTO_UNLOCK").is_ok()
-        {
-            return false;
-        }
-        !st.owner_setup_complete
-            && !st
-                .store
-                .as_ref()
-                .and_then(|s| s.app_template_offer_done().ok())
-                .unwrap_or(false)
-    }
-
-    /// DeviceSetup card before Lock — same Server attach as `finish_as_server`, no PIN yet.
-    fn enter_app_template_offer(&mut self, st: &mut AppState, switching_in: bool) {
-        st.device_role = DeviceRole::Server;
-        st.must_confirm_device_role = false;
-        st.picking_server = false;
-        st.awaiting_app_template = true;
-        st.catalogue_public.clear();
-        st.catalogue_public_error.clear();
-        st.catalogue_private_code.clear();
-        st.catalogue_private_title.clear();
-        st.catalogue_pending_defaults.clear();
-        st.catalogue_selected_public_id = None;
-        // The offer lives inside "This device" — keep it open, or the owner
-        // lands on a collapsed card with the templates hidden.
-        st.device_setup_sections_open = vec!["role".into(), "public_templates".into()];
-        st.pin_buffer.clear();
-        st.nav_back.clear();
-        st.nav_forward.clear();
-        if let Some(store) = st.store.as_ref() {
-            let _ = store.set_device_role(DeviceRole::Server.as_str());
-            if switching_in {
-                if let Ok(Some(owner)) = store
-                    .list_staff()
-                    .map(|s| s.into_iter().find(|m| m.is_owner()))
-                {
-                    let _ = store.set_extra_tills_allowed(false, &owner);
-                }
-                st.extra_tills_allowed = false;
-                net::stop_server();
-            } else if st.extra_tills_allowed {
-                let path = store.db_path().to_path_buf();
-                if net::ensure_server(path).is_ok() {
-                    firewall_job(|| Ok(net::firewall_allows_phones()));
-                }
-            }
-        }
-        // Soft hint only — does not clear `client/` pairing on this install.
-        if let Some(base) = st.data_base.as_ref() {
-            let _ = local_servers::save_last_session_mode(base, "server");
-        }
-        st.screen = Screen::DeviceSetup;
-        st.status = locale::t(&st.locale.language, "app_template_status");
-    }
-
-    /// Continue to Owner PIN. `mark_done` is true after Apply (so the offer
-    /// stays away). Skip leaves the flag clear so a shop that never finished
-    /// Owner PIN still re-offers on the next Server open.
-    fn finish_app_template_to_lock(&mut self, cx: &mut Cx, mark_done: bool) {
-        {
-            let mut st = app_state().lock().unwrap();
-            st.awaiting_app_template = false;
-            let (staff, fiscal) = if let Some(store) = st.store.as_ref() {
-                if mark_done {
-                    let _ = store.set_app_template_offer_done();
-                }
-                (store.list_staff().ok(), store.fiscal_settings().ok())
-            } else {
-                (None, None)
-            };
-            if let Some(staff) = staff {
-                st.staff = staff;
-            }
-            if let Some(fiscal) = fiscal {
-                st.fiscal = fiscal;
-            }
-            self.finish_as_server(&mut st, false);
-        }
-        self.paint_role_open_busy_chrome(cx);
-        self.sync_chrome(cx);
-    }
-
-    /// Idle: Templates accordion + Skip. Busy: status + Cancel.
-    fn paint_app_template_chrome(&mut self, cx: &mut Cx, visible: bool) {
-        self.ui
-            .view(cx, ids!(app_template_section))
-            .set_visible(cx, visible);
-        if !visible {
-            return;
-        }
-        let app_busy = matches!(
-            menu_import_running().lock().unwrap().as_ref(),
-            Some(MenuImportKind::AppTemplate { .. } | MenuImportKind::ShelfFromDir { .. })
-        ) || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst);
-        let cancelling = books_job_cancel_requested();
-        let download_text = if catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-            && !cancelling
-        {
-            catalogue_download_progress_text(&app_t("app_template_download_progress"))
-        } else {
-            None
-        };
-        let (
-            heading,
-            blurb,
-            skip,
-            cancel,
-            progress,
-            pub_status,
-            sel_id,
-            entries,
-        ) = {
-            let st = app_state().lock().unwrap();
-            let downloading = catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst);
-            let progress = if app_busy {
-                if cancelling {
-                    st.t("cancelling")
-                } else {
-                    let (done, total) = *menu_import_progress().lock().unwrap();
-                    if total > 0 && menu_import_busy().load(std::sync::atomic::Ordering::SeqCst) {
-                        st.t("template_import_progress")
-                            .replace("{d}", &done.to_string())
-                            .replace("{t}", &total.to_string())
-                    } else if downloading {
-                        download_text
-                            .clone()
-                            .unwrap_or_else(|| st.t("app_template_downloading"))
-                    } else {
-                        st.t("app_template_importing").replace("{title}", "…")
-                    }
-                }
-            } else {
-                String::new()
-            };
-            // Stable line above the live progress label.
-            let blurb = if app_busy && downloading {
-                st.t("app_template_downloading")
-            } else if app_busy {
-                progress.clone()
-            } else {
-                st.t("app_template_blurb")
-            };
-            let pub_status = if !st.catalogue_public_error.is_empty() {
-                st.catalogue_public_error.clone()
-            } else if st.catalogue_public.is_empty() {
-                st.t("app_template_public_hint")
-            } else {
-                String::new()
-            };
-            (
-                st.t("app_template_heading"),
-                blurb,
-                st.t("app_template_skip"),
-                st.t("cancel"),
-                progress,
-                pub_status,
-                st.catalogue_selected_public_id.clone(),
-                st.catalogue_public.clone(),
-            )
-        };
-        self.ui
-            .widget(cx, ids!(app_template_heading))
-            .set_text(cx, &plain_display_text(&heading));
-        // Idle: the explanation is the heading's ℹ tip; busy: the stable
-        // "Downloading template…" line above the live progress.
-        let blurb_w = self.ui.widget(cx, ids!(app_template_blurb));
-        blurb_w.set_visible(cx, app_busy);
-        if app_busy {
-            blurb_w.set_text(cx, &plain_display_text(&blurb));
-        }
-        {
-            let (help, public_help) = {
-                let st = app_state().lock().unwrap();
-                (st.t("app_template_blurb"), st.t("public_tmpl_help"))
-            };
-            for (id, tip) in [
-                (ids!(app_template_help), help),
-                (ids!(setup_public_tmpl_help), public_help),
-            ] {
-                self.ui
-                    .widget(cx, id)
-                    .as_info_help()
-                    .set_tip(&plain_display_text(&tip));
-            }
-        }
-        self.ui
-            .widget(cx, ids!(setup_public_tmpl_status))
-            .set_text(cx, &plain_display_text(&pub_status));
-        self.ui.view(cx, ids!(setup_private_card)).set_visible(cx, false);
-        self.ui
-            .button(cx, ids!(public_tmpl_import))
-            .set_visible(cx, sel_id.is_some() && !app_busy);
-        {
-            let (from_dev, from_help) = {
-                let st = app_state().lock().unwrap();
-                (
-                    st.t("app_template_from_device"),
-                    st.t("app_template_from_device_help"),
-                )
-            };
-            self.ui
-                .button(cx, ids!(app_template_from_device))
-                .set_text(cx, &plain_display_text(&from_dev));
-            self.ui
-                .button(cx, ids!(app_template_from_device))
-                .set_visible(cx, !app_busy);
-            // Same visibility as the button — tip-only ℹ must not linger alone
-            // above Importing… / Cancel when the NavBtn is hidden.
-            self.ui
-                .widget(cx, ids!(app_template_from_device_help))
-                .set_visible(cx, !app_busy);
-            self.ui
-                .widget(cx, ids!(app_template_from_device_help))
-                .as_info_help()
-                .set_tip(&plain_display_text(&from_help));
-        }
-        let chips = [
-            (ids!(public_tmpl_0), ids!(public_tmpl_0_on)),
-            (ids!(public_tmpl_1), ids!(public_tmpl_1_on)),
-            (ids!(public_tmpl_2), ids!(public_tmpl_2_on)),
-            (ids!(public_tmpl_3), ids!(public_tmpl_3_on)),
-            (ids!(public_tmpl_4), ids!(public_tmpl_4_on)),
-        ];
-        for (i, (idle, active)) in chips.iter().enumerate() {
-            if let Some((id, title, _)) = entries.get(i) {
-                let on = sel_id.as_ref() == Some(id);
-                let label = if id == catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID {
-                    title.clone()
-                } else {
-                    app_t("app_tmpl_named").replace("{name}", &template_client_name(title))
-                };
-                self.ui.button(cx, *idle).set_text(cx, &label);
-                self.ui.button(cx, *active).set_text(cx, &label);
-                self.ui.button(cx, *idle).set_visible(cx, !on && !app_busy);
-                self.ui.button(cx, *active).set_visible(cx, on && !app_busy);
-            } else {
-                self.ui.button(cx, *idle).set_visible(cx, false);
-                self.ui.button(cx, *active).set_visible(cx, false);
-            }
-        }
-        self.ui
-            .view(cx, ids!(app_template_busy))
-            .set_visible(cx, app_busy);
-        if app_busy {
-            self.ui
-                .widget(cx, ids!(app_template_status))
-                .set_text(cx, &plain_display_text(&progress));
-            self.ui
-                .button(cx, ids!(app_template_cancel))
-                .set_text(cx, &cancel);
-        }
-        self.ui
-            .button(cx, ids!(app_template_skip))
-            .set_text(cx, &skip);
-        self.ui
-            .button(cx, ids!(app_template_skip))
-            .set_visible(cx, !app_busy);
-        self.ui
-            .button(cx, ids!(private_tmpl_check))
-            .set_visible(cx, false);
-        self.sync_device_setup_sections(cx);
     }
 
     /// A refusal (wrong or missing PIN, not the Owner) is an error whatever
@@ -1164,7 +866,7 @@ impl App {
         }
         let on_setup = {
             let st = app_state().lock().unwrap();
-            st.screen == Screen::DeviceSetup && st.session.is_none() && !st.awaiting_app_template
+            st.screen == Screen::DeviceSetup && st.session.is_none()
         };
         if !on_setup {
             return;
@@ -1237,23 +939,22 @@ impl App {
             .clone()
             .unwrap_or_else(|| app_t("opening_client"));
         // Unknown (state busy elsewhere) shows neither extra button.
-        let (awaiting_tmpl, no_servers, has_servers, picking) = app_state()
+        let (no_servers, has_servers, picking) = app_state()
             .try_lock()
             .map(|st| {
                 (
-                    st.awaiting_app_template,
                     st.local_servers.is_empty(),
                     !st.local_servers.is_empty(),
                     st.picking_server,
                 )
             })
-            .unwrap_or((false, false, false, false));
+            .unwrap_or((false, false, false));
         // The list of servers on this install (open one / create another).
-        let show_pick = !busy && picking && !awaiting_tmpl;
-        // Hide Server/Client while creating/opening, while the server list is
-        // open, or while App Template is offered.
+        let show_pick = !busy && picking;
+        // Hide Server/Client while creating/opening, or while the server list
+        // is open.
         let restoring = cloud_restore_open();
-        let idle = !busy && !show_pick && !awaiting_tmpl && !restoring;
+        let idle = !busy && !show_pick && !restoring;
         self.ui
             .view(cx, ids!(device_role_actions))
             .set_visible(cx, idle);
@@ -1266,9 +967,6 @@ impl App {
             .set_visible(cx, idle && has_servers);
         self.paint_server_pick_layer(cx, show_pick);
         self.paint_cloud_restore(cx);
-        self.ui
-            .view(cx, ids!(app_template_section))
-            .set_visible(cx, awaiting_tmpl && !busy);
         self.ui
             .widget(cx, ids!(device_role_busy_label))
             .set_text(cx, &plain_display_text(&status));
@@ -4417,6 +4115,69 @@ impl App {
         });
     }
 
+    /// The owner's actions on the cloud copy (Settings → Backup → Cloud
+    /// copy): Owner PIN and the action's word typed, then the work off the
+    /// screen's thread. The books here are never changed.
+    fn run_cloud_control(&mut self, cx: &mut Cx, action: CloudControl) {
+        use cloud_controls as cc;
+        let pin = self.ui.text_input(cx, ids!(cloud_ctl_pin)).text();
+        let typed = self.ui.text_input(cx, ids!(cloud_ctl_confirm)).text();
+        let day = self.ui.text_input(cx, ids!(cloud_clear_date)).text();
+        let word = match action {
+            CloudControl::ClearHistory => cc::CONFIRM_CLEAR,
+            CloudControl::DeletePhotos => cc::CONFIRM_PHOTOS,
+            CloudControl::DeleteShop => cc::CONFIRM_SHOP,
+        };
+        let checked = (|| -> Result<(std::path::PathBuf, Option<String>), String> {
+            let st = app_state().lock().unwrap();
+            if !st.session.as_ref().is_some_and(|a| a.is_owner()) {
+                return Err(st.t("wipe_owner_only"));
+            }
+            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+            cc::check_owner(store, &pin, &typed, word)?;
+            let cutoff = match action {
+                CloudControl::ClearHistory => Some(cc::cutoff_of(&day)?),
+                _ => None,
+            };
+            Ok((store.db_path().to_path_buf(), cutoff))
+        })();
+        let (path, cutoff) = match checked {
+            Ok(v) => v,
+            Err(e) => {
+                self.set_status(cx, e);
+                return;
+            }
+        };
+        self.ui.text_input(cx, ids!(cloud_ctl_pin)).set_text(cx, "");
+        self.ui.text_input(cx, ids!(cloud_ctl_confirm)).set_text(cx, "");
+        self.show_work_status(cx, "Working on the cloud copy…");
+        let day = day.trim().to_string();
+        std::thread::spawn(move || {
+            let msg = (|| -> Result<String, String> {
+                let session = cloud_auth::load_session(&path)
+                    .ok_or_else(|| "Sign in to your Khaynjo account in Settings first".to_string())?;
+                let session = cloud_auth::ensure_fresh_id_token(&session)?;
+                let store = Store::open_path(&path)?;
+                match action {
+                    CloudControl::ClearHistory => {
+                        let cutoff = cutoff.unwrap_or_default();
+                        let done = cc::clear_history_before(&store, &session.id_token, &cutoff)?;
+                        Ok(cc::clear_done_message(&day, &done))
+                    }
+                    CloudControl::DeletePhotos => {
+                        let n = cc::delete_photos(&store, &session.id_token)?;
+                        Ok(cc::photos_done_message(n))
+                    }
+                    CloudControl::DeleteShop => {
+                        cc::delete_cloud_shop(&store, &session.id_token)?;
+                        Ok(cc::MSG_SHOP_DONE.to_string())
+                    }
+                }
+            })();
+            post_cloud_sync_note(msg);
+        });
+    }
+
     fn start_cloud_restore_from_backup(&mut self, cx: &mut Cx) {
         let path = {
             let st = app_state().lock().unwrap();
@@ -4589,308 +4350,6 @@ impl App {
         self.sync_chrome(cx);
         self.schedule_deferred_reload_all(cx);
         Ok(app_t("wipe_done"))
-    }
-
-    /// DeviceSetup / Settings: open a folder picker for a full app-template pack.
-    fn open_app_template_folder_pick(&mut self, cx: &mut Cx, for_settings: bool) {
-        if for_settings {
-            let ok = (|| -> Result<(), String> {
-                let st = app_state().lock().unwrap();
-                let actor = st.actor()?;
-                if !actor.is_owner() {
-                    return Err(st.t("wipe_owner_only"));
-                }
-                st.require_server_host(&st.t("app_template_from_device"))?;
-                Ok(())
-            })();
-            if let Err(e) = ok {
-                self.set_status(cx, e);
-                return;
-            }
-        }
-        {
-            let mut st = app_state().lock().unwrap();
-            st.folder_pick_for_app_template = true;
-        }
-        let title = app_t("app_template_from_device");
-        cx.open_select_folder_dialog(FileDialog::new().set_title(title));
-    }
-
-    /// Folder pick result — onboarding applies immediately; Settings arms wipe confirm.
-    fn on_app_template_folder_selected(&mut self, cx: &mut Cx, dir: &std::path::Path) {
-        let pending = (|| -> Result<Option<(PathBuf, String)>, String> {
-            let st = app_state().lock().unwrap();
-            let tmpl = menu_templates::read_from_dir(dir)?;
-            let name = template_client_name(&tmpl.title);
-            let title = st.t("app_tmpl_named").replace("{name}", &name);
-            if st.awaiting_app_template {
-                let store = st
-                    .store
-                    .as_ref()
-                    .ok_or_else(|| "Storage not ready".to_string())?;
-                let db = store.db_path().to_path_buf();
-                return Ok(Some((db, title)));
-            }
-            if st.actor()?.is_owner() {
-                st.require_server_host(&st.t("app_template_from_device"))?;
-            } else {
-                return Err(st.t("wipe_owner_only"));
-            }
-            drop(st);
-            let mut st = app_state().lock().unwrap();
-            st.app_template_wipe_pending = Some(AppTemplateImportPending::PackDir {
-                dir: dir.to_path_buf(),
-                title,
-            });
-            Ok(None)
-        })();
-        match pending {
-            Ok(Some((db, title))) => {
-                menu_import_job(
-                    db,
-                    MenuImportKind::AppTemplate {
-                        title,
-                        pack_dir: dir.to_path_buf(),
-                        apply_shop_defaults: true,
-                        wipe_trading_first: false,
-                    },
-                );
-                self.paint_import_progress_chrome(cx);
-                self.paint_app_template_chrome(cx, true);
-            }
-            Ok(None) => {
-                self.paint_settings_app_templates(cx);
-                self.sync_chrome(cx);
-            }
-            Err(e) => self.set_status(cx, e),
-        }
-    }
-
-    fn filter_public_app_templates(entries: &[(String, String, String)]) -> Vec<(String, String, String)> {
-        entries
-            .iter()
-            .filter(|(id, _, _)| id != catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID)
-            .take(5)
-            .cloned()
-            .collect()
-    }
-
-    /// Settings → Brand: public shop-template chips, wipe confirm, busy line.
-    pub(crate) fn paint_settings_app_templates(&mut self, cx: &mut Cx) -> String {
-        let import_busy = matches!(
-            menu_import_running().lock().unwrap().as_ref(),
-            Some(MenuImportKind::AppTemplate { .. })
-        ) && app_state().lock().unwrap().app_template_settings_import;
-        let fetch_busy = catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-            && app_state().lock().unwrap().app_template_settings_import;
-        let busy = import_busy || fetch_busy;
-        let cancelling = busy && books_job_cancel_requested();
-        let (
-            heading,
-            help,
-            note,
-            status,
-            sel_id,
-            entries,
-            wipe_armed,
-            progress,
-            cancel,
-            cont,
-            abort,
-            warn,
-            import_l,
-            from_dev,
-        ) = {
-            let st = app_state().lock().unwrap();
-            let entries = Self::filter_public_app_templates(&st.catalogue_public);
-            let progress = if busy {
-                if cancelling {
-                    st.t("cancelling")
-                } else if fetch_busy {
-                    catalogue_download_progress_text(&st.t("app_template_download_progress"))
-                        .unwrap_or_else(|| st.t("app_template_downloading"))
-                } else {
-                    let (done, total) = *menu_import_progress().lock().unwrap();
-                    if total > 0 {
-                        st.t("template_import_progress")
-                            .replace("{d}", &done.to_string())
-                            .replace("{t}", &total.to_string())
-                    } else {
-                        st.t("app_template_importing").replace("{title}", "…")
-                    }
-                }
-            } else {
-                String::new()
-            };
-            let status = if !st.catalogue_public_error.is_empty() && entries.is_empty() {
-                st.catalogue_public_error.clone()
-            } else if entries.is_empty() && !busy {
-                st.t("app_template_public_hint")
-            } else {
-                String::new()
-            };
-            (
-                st.t("app_template_heading"),
-                st.t("settings_app_tmpl_note"),
-                st.t("settings_app_tmpl_note"),
-                status,
-                st.settings_app_template_selected_id.clone(),
-                entries,
-                st.app_template_wipe_pending.is_some(),
-                progress,
-                st.t("cancel"),
-                st.t("app_template_wipe_continue"),
-                st.t("app_template_wipe_cancel"),
-                st.t("app_template_wipe_warn"),
-                st.t("app_template_import_selected"),
-                st.t("app_template_from_device"),
-            )
-        };
-        self.ui
-            .widget(cx, ids!(settings_app_tmpl_heading))
-            .set_text(cx, &plain_display_text(&heading));
-        self.ui
-            .widget(cx, ids!(settings_app_tmpl_help))
-            .as_info_help()
-            .set_tip(&plain_display_text(&note));
-        self.ui
-            .widget(cx, ids!(settings_app_tmpl_note))
-            .set_text(cx, &plain_display_text(&help));
-        self.ui
-            .widget(cx, ids!(settings_app_tmpl_status))
-            .set_text(cx, &plain_display_text(&status));
-        let chips = [
-            (ids!(settings_public_tmpl_0), ids!(settings_public_tmpl_0_on)),
-            (ids!(settings_public_tmpl_1), ids!(settings_public_tmpl_1_on)),
-            (ids!(settings_public_tmpl_2), ids!(settings_public_tmpl_2_on)),
-            (ids!(settings_public_tmpl_3), ids!(settings_public_tmpl_3_on)),
-            (ids!(settings_public_tmpl_4), ids!(settings_public_tmpl_4_on)),
-        ];
-        for (i, (idle, active)) in chips.iter().enumerate() {
-            if let Some((id, title, _)) = entries.get(i) {
-                let on = sel_id.as_ref() == Some(id);
-                let label = app_t("app_tmpl_named").replace("{name}", &template_client_name(title));
-                self.ui.button(cx, *idle).set_text(cx, &label);
-                self.ui.button(cx, *active).set_text(cx, &label);
-                let show = !busy && !wipe_armed;
-                self.ui.button(cx, *idle).set_visible(cx, show && !on);
-                self.ui.button(cx, *active).set_visible(cx, show && on);
-            } else {
-                self.ui.button(cx, *idle).set_visible(cx, false);
-                self.ui.button(cx, *active).set_visible(cx, false);
-            }
-        }
-        let idle = !busy && !wipe_armed;
-        self.ui
-            .button(cx, ids!(settings_public_tmpl_import))
-            .set_text(cx, &plain_display_text(&import_l));
-        self.ui
-            .button(cx, ids!(settings_public_tmpl_import))
-            .set_visible(cx, idle && sel_id.is_some());
-        self.ui
-            .button(cx, ids!(settings_app_template_from_device))
-            .set_text(cx, &plain_display_text(&from_dev));
-        self.ui
-            .button(cx, ids!(settings_app_template_from_device))
-            .set_visible(cx, idle);
-        self.ui
-            .widget(cx, ids!(settings_app_tmpl_wipe_warn))
-            .set_visible(cx, wipe_armed && !busy);
-        if wipe_armed {
-            self.ui
-                .widget(cx, ids!(settings_app_tmpl_wipe_warn))
-                .set_text(cx, &plain_display_text(&warn));
-        }
-        self.ui
-            .button(cx, ids!(settings_app_tmpl_wipe_continue))
-            .set_text(cx, &plain_display_text(&cont));
-        self.ui
-            .button(cx, ids!(settings_app_tmpl_wipe_cancel))
-            .set_text(cx, &plain_display_text(&abort));
-        self.ui
-            .button(cx, ids!(settings_app_tmpl_wipe_continue))
-            .set_visible(cx, wipe_armed && !busy);
-        self.ui
-            .button(cx, ids!(settings_app_tmpl_wipe_cancel))
-            .set_visible(cx, wipe_armed && !busy);
-        self.ui
-            .view(cx, ids!(settings_app_tmpl_busy))
-            .set_visible(cx, busy);
-        if busy {
-            self.ui
-                .widget(cx, ids!(settings_app_tmpl_progress))
-                .set_text(cx, &plain_display_text(&progress));
-            self.ui
-                .button(cx, ids!(settings_app_tmpl_cancel))
-                .set_text(cx, &plain_display_text(&cancel));
-        }
-        progress
-    }
-
-    fn arm_settings_app_template_public(&mut self, _cx: &mut Cx) -> Result<(), String> {
-        let mut st = app_state().lock().unwrap();
-        let actor = st.actor()?;
-        if !actor.is_owner() {
-            return Err(st.t("wipe_owner_only"));
-        }
-        st.require_server_host(&st.t("app_template_import_selected"))?;
-        let id = st
-            .settings_app_template_selected_id
-            .clone()
-            .ok_or_else(|| "Pick a template".to_string())?;
-        st.app_template_wipe_pending = Some(AppTemplateImportPending::Public { id });
-        Ok(())
-    }
-
-    fn run_settings_app_template_continue(&mut self, cx: &mut Cx) {
-        let pending = app_state().lock().unwrap().app_template_wipe_pending.clone();
-        let Some(pending) = pending else {
-            return;
-        };
-        {
-            let mut st = app_state().lock().unwrap();
-            st.app_template_wipe_pending = None;
-            st.app_template_settings_import = true;
-        }
-        match pending {
-            AppTemplateImportPending::Public { id } => match store::data_dir() {
-                Ok(base) => {
-                    catalogue_fetch_job(CatalogueFetchKind::DownloadPublic { id }, base);
-                    self.paint_import_progress_chrome(cx);
-                    self.paint_settings_app_templates(cx);
-                }
-                Err(e) => {
-                    app_state().lock().unwrap().app_template_settings_import = false;
-                    self.set_status(cx, e.to_string());
-                    self.paint_settings_app_templates(cx);
-                }
-            },
-            AppTemplateImportPending::PackDir { dir, title } => {
-                let db = {
-                    let st = app_state().lock().unwrap();
-                    st.store
-                        .as_ref()
-                        .map(|s| s.db_path().to_path_buf())
-                };
-                let Some(db) = db else {
-                    app_state().lock().unwrap().app_template_settings_import = false;
-                    self.set_status(cx, "Storage not ready");
-                    self.paint_settings_app_templates(cx);
-                    return;
-                };
-                menu_import_job(
-                    db,
-                    MenuImportKind::AppTemplate {
-                        title,
-                        pack_dir: dir,
-                        apply_shop_defaults: true,
-                        wipe_trading_first: true,
-                    },
-                );
-                self.paint_import_progress_chrome(cx);
-                self.paint_settings_app_templates(cx);
-            }
-        }
     }
 }
 

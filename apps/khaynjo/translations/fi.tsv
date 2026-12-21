@@ -26,7 +26,7 @@ settle_cash	Maksa käteisellä
 settle_card	Maksa kortilla
 items	Ruokalista ja tuotteet
 nav_items	Ruokalista
-items_help	Muokkaa tuotetta napauttamalla. Uusi tuote tyhjentää lomakkeen. Hae annoksistamme tai kirjoita oma nimi ja kuva, aseta hinta (0 käy) ja lisää. Jo kirjatut myynnit säilyttävät nimen, jolla ne veloitettiin.
+items_help	Muokkaa tuotetta napauttamalla. Uusi tuote tyhjentää lomakkeen. Jo kirjatut myynnit säilyttävät nimen, jolla ne veloitettiin.
 add_item	Lisää tuote
 new_item	Uusi tuote
 adding_item	Lisätään uutta tuotetta
@@ -342,26 +342,6 @@ server_remove_pin_ph	Omistajan PIN palvelimen poistoon
 only_owner_remove_server	Vain omistaja voi poistaa palvelimen
 owner_pin_remove_server	Tämän palvelimen poistoon tarvitaan omistajan PIN
 device_setup_help	Tämä laite voi olla kauppa (Palvelin) tai lisäkassa (Asiakas). Toisen avaaminen ei tyhjennä toista. Paritettu Asiakas muistaa kaupan — ei parituskoodia jokaisella uudelleenkäynnistyksellä. Ilman Palvelinta vielä «Palauta varmuuskopio» avaa kirjat valitsemastasi tiedostosta (samat tarkistukset kuin Palauta asetuksissa).
-app_template_heading	Myymäläpohjat
-app_template_blurb	Valitse aloitusvalikko. Ohitus jättää tyhjän kaupan.
-app_template_skip	Ohita toistaiseksi
-app_template_status	Palvelin valmis — tuo pohja tai ohita
-app_template_importing	Käytetään {title}…
-app_template_downloading	Ladataan pohjaa…
-app_template_download_progress	Ladataan… {p}% ({d} / {t})
-app_template_download_paused	Tuo uudelleen jatkaaksesi — valmiit tiedostot säilyvät
-app_template_public_hdr	Mallit
-app_template_public_hint	Avaa tämä osio ladataksesi luettelon (internet kerran).
-app_template_code_not_found	Mallia ei löydy
-app_template_need_internet	Pohjien lataamiseen tarvitaan internet
-app_template_import_selected	Tuo valittu
-app_template_import	Tuo
-app_template_from_device	Tuo tästä laitteesta
-app_template_from_device_help	Valitse kansio, jossa on template.json (ja halutessasi shop_defaults.json).
-settings_app_tmpl_note	Uudelleentuonti tyhjentää myynnit, KOT:t ja tilit ja ottaa sitten käyttöön paketin liikeasetukset. Pelkän ruokalistan mallit: «Ruokalista» → «Tuotemallit».
-app_template_wipe_warn	Tämä tyhjentää kirjanpidon kauppatiedot (myynnit, KOT:t, tilit) ja ottaa käyttöön mallin liikeasetukset. Ruokalista ja asetukset voivat muuttua. Jatketaanko?
-app_template_wipe_continue	Jatka
-app_template_wipe_cancel	Peru
 currency	Valuutta
 backup	Varmuuskopio
 use	Käytä
@@ -465,15 +445,15 @@ copy_report	Kopioi raportti
 counted_cash_ph	Laskettu käteinen laatikossa
 country_tax	Maa ja vero
 tax_chrome	Veromerkinnät kassalla
-tax_chrome_help	Kun pois päältä, tilauspöytä piilottaa GST-/veroarviorivit ja ”GST hinnassa” -paikkamerkit. Verokannat sekä Maa ja vero -asetukset säilyvät — ota tunnisteet takaisin käyttöön milloin tahansa. Jotkin myymäläpohjat alkavat tämä pois päältä.
+tax_chrome_help	Kun pois päältä, tilauspöytä piilottaa GST-/veroarviorivit ja ”GST hinnassa” -paikkamerkit. Verokannat sekä Maa ja vero -asetukset säilyvät — ota tunnisteet takaisin käyttöön milloin tahansa.
 tax_chrome_on	Näytä
 tax_chrome_off	Piilota
 tax_invoice_till	Verolasku kassalla
-tax_invoice_help	Kun pois päältä, laskut ovat vain käteiskuitteja ja Verolasku / Käteiskuitti -painikkeet piilotetaan tilauspöydältä. Jotkin myymäläpohjat alkavat tämä pois päältä — ota Näytä käyttöön milloin tahansa valitaksesi Verolaskun uudelleen.
+tax_invoice_help	Kun pois päältä, laskut ovat vain käteiskuitteja ja Verolasku / Käteiskuitti -painikkeet piilotetaan tilauspöydältä.
 tax_invoice_on	Näytä
 tax_invoice_off	Piilota
 pay_methods	Maksutavat
-pay_methods_help	Mitkä painikkeet näkyvät kohdassa Vastaanota maksu. Käteinen pysyy aina. Jotkin myymäläpohjat alkavat pelkällä Käteisellä — ota UPI / Kortti / Luotto / Jaa takaisin käyttöön tästä.
+pay_methods_help	Mitkä painikkeet näkyvät kohdassa Vastaanota maksu. Käteinen pysyy aina.
 create_backup	Luo varmuuskopio
 credit_limit_heading	Luottoraja (valittu / nimetty osapuoli)
 delete_party	Poista valittu osapuoli
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Keittiössä
 floor_eating	Tarjoiltu
 new_category_row	Uusi luokka — luodaan kun tallennat tuotteen
 your_category	Oma luokka
-suggested_category	Ehdotus — annoksistamme
 category_search_ph	Luokka — hae omiasi tai kirjoita uusi
 line_sent_state	Lähetetty keittiöön
 cancel_item_short	Peru
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Hinta ({tax} sisältyy)
 cancel_needs_table	Avaa tämä tilaus salista (pöytä) peruaksesi sen jälkeen kun keittiöllä se on — tiskin KOT:t pysyvät lipukkeella kunnes otat maksun
 taxable_value	Verotettava arvo
 gst_inside_price_note	({tax} sisältyy)
-template_need_download	Lataa annosten julkinen kuvahylly (~1 459 annosta) ja tuo sitten puuttuvat nimet ruokalistaasi.
-template_info	{c} luokkaa ja {d} annosta kuvineen, valmiina lisättäväksi. Hinnat alkavat ₹0 — aseta omasi sen jälkeen.
-template_importing	Tuodaan ruokalistaa…
 template_import_progress	Tuodaan… {d}/{t}
-template_done	Jokainen mallimme annos on ruokalistallasi.
-template_imported	Lisätty {d} annosta ja {c} luokkaa — aseta niiden hinnat tällä näytöllä
-client_template_imported	Lisätty {d} annosta ja {c} luokkaa kohteesta {title}
 resv_heading	Varaukset
 resv_name_ph	Vieraan nimi
 resv_phone_ph	Puhelin (valinnainen)
@@ -1243,9 +1216,6 @@ money_lane_bill	Lasku: {lane}
 sel_copy	Kopioi
 sel_select_all	Valitse kaikki
 sel_copied	Kopioitu
-items_tmpl_khaynjo	Khaynjo-tuotepohja
-items_tmpl_named	{name}-pohja
-app_tmpl_named	{name}-sovelluspohja
 stamp_on	Leima: tiedostossa
 pay_qr_on	Maksu-QR: tiedostossa
 pay_qr_off	Maksu-QR: ei ole
@@ -1254,9 +1224,6 @@ printers_found_none	Tulostimia ei löytynyt.
 nav_loading	Ladataan…
 kot_copy_from	Kopioi lajista
 kot_copy_from_help	Kopioi kunkin rivin koon, paksuuden ja tasauksen siitä lajista tähän. Tämä laji säilyttää oman bannerinsa, tuote-etuliitteensä ja yliviivauksensa. Tallenna KOT-muoto, jotta muutos säilyy.
-items_tmpl_heading	Tuotemallit
-items_tmpl_help	Ruoat, kategoriat ja kuvat ruokalistallesi. Myymälän asetukset ja henkilökunta pysyvät ennallaan.
-public_tmpl_help	Aloitusruokalistat, jotka kuka tahansa voi ladata. Internet tarvitaan kerran.
 msg_storage_not_ready	Tallennustila ei ole valmis
 msg_storage_restart	Tallennustila ei ole valmis — käynnistä sovellus uudelleen
 msg_staff_name_needed	Kirjoita työntekijän nimi tai käyttäjänimi tai valitse luettelosta
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Muutoksia, joita ei ole vielä varmuuskopioitu: {n}.
 msg_cloud_waiting_to_apply	Pilven muutoksia odottaa käyttöönottoa: {n}.
 msg_cloud_unsent_and_waiting	Lähettämättä paikallisesti: {unsent}, pilvestä odottaa käyttöönottoa: {n}.
 msg_cloud_sync_sent_received	Pilvisynkronointi: lähetetty {n} · vastaanotettu {total} · {state}
-msg_cloud_plan_live_size	Reaaliaikainen pilvi · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Reaaliaikainen pilvi · {gb} GB
 msg_cloud_plan_live	Reaaliaikainen pilvi
 msg_cloud_plan_paid_until	Tämän kaupan pilvipaketti: {plan}, maksettu {date} asti.
 msg_cloud_plan_open_ended	Tämän kaupan pilvipaketti: {plan}.
 msg_cloud_plan_in_grace	Tämän kaupan pilvipaketti päättyi {date}. Se varmuuskopioi vielä hetken; uusi se kohdassa Pilvikauppa.
+msg_cloud_storage_near	Tämän kaupan pilvitallennustila on melkein täynnä ({used} / {quota} GB). Osta lisää GB:tä kohdasta Pilvikauppa ennen kuin se täyttyy.
+msg_cloud_storage_full	Tämän kaupan pilvitallennustila on täynnä ({used} / {quota} GB). Varmuuskopiointi jatkuu; osta lisää GB:tä kohdasta Pilvikauppa.
+msg_cloud_copies_slowed	Tämän vuoden täydet lataukset tästä kaupasta pilvestä on käytetty: seuraavat täydet lataukset ovat hitaampia, kunnes paketti uusitaan. Tavallinen synkronointi ei muutu.
 msg_did_not_finish_a_page	”{name}” ei saanut sivua valmiiksi
 msg_did_not_finish_the_job	”{name}” ei saanut työtä valmiiksi
 msg_did_not_start_a_page	”{name}” ei aloittanut sivua
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager hylkäsi kuvaty�
 msg_android_printmanager_refused_the_job	Android PrintManager hylkäsi työn
 msg_android_has_no_system_printer	Androidissa ei ole järjestelmän tulostinajureita keittiölipuille — käytä verkko-osoitetta (host:9100) kohdassa Asetukset → Tulostimet
 msg_android_print_service_is_only	Androidin tulostuspalvelu on vain Androidissa
-msg_app_template_is_not_offered	Sovelluksen mallia ei nyt tarjota
 msg_area_order_saved	Alueiden järjestys tallennettu
 msg_at_most_custom_bill_lines	Enintään {n} omaa laskun riviä
 msg_at_most_custom_kot_lines	Enintään {n} omaa KOT-riviä
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Poistetaan pilvivarmuuskopiota…
 msg_device_gone	Laite poissa
 msg_diagnostics_level	Diagnostiikkataso: {level}
 msg_diagnostics_not_ready	Diagnostiikka ei ole valmis
-msg_downloaded_shelf_is_empty	Ladattujen hylly on tyhjä
 msg_encode_webp	WebP-koodaus: {e}
 msg_enter_seconds_as_a_number	Anna sekunnit lukuna (3–60)
 msg_factor_must_be_a_number	Kertoimen on oltava luku > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Vieraan nimi vaaditaan
 msg_guests_can_t_be_negative	Vieraiden määrä ei voi olla negatiivinen
 msg_guests_must_be_a_whole	Vieraiden määrän on oltava kokonaisluku
 msg_icon_selected_tap_save_brand	Kuvake valittu — napauta ”Tallenna merkki”
-msg_importing_the_menu_template_on	Tuodaan ruokalistan mallia kaupan laitteelle…
 msg_items_must_be_a_number	Tuotteiden määrän on oltava luku (1–100)
 msg_local_wipe_done_cloud_delete	Paikallinen tyhjennys tehty; pilvestä poisto vaatii kirjautuneen istunnon
 msg_login_saved_for	Kirjautumistiedot tallennettu: {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Maksun QR tyhjennetty
 msg_photo_selected	Kuva valittu: {file}
 msg_pick_a_category_first	Valitse ensin luokka
 msg_pick_a_party_first_parties	Valitse ensin osapuoli (”Osapuolet”-välilehti)
-msg_pick_a_public_template	Valitse julkinen malli
 msg_pick_a_staff_member_to	Valitse kopioitava työntekijä — ei Omistajaa
-msg_pick_a_template	Valitse malli
 msg_pick_who_to_edit_first	Valitse ensin muokattava henkilö — sitten ”Poista valittu”
 msg_picker_cancelled	Valinta peruttu
 msg_preset	Esiasetus: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ei ottanut koko lippua vastaan
 msg_empty_file	Tyhjä tiedosto
 msg_unknown_guest_list	Tuntematon vieraslista '{other}'
 msg_party_not_found	Osapuolta ei löytynyt
-msg_unknown_menu_template	Tuntematon ruokalistapohja '{template_id}'
 msg_csv_must_be_utf_8	CSV:n on oltava UTF-8-tekstiä
 msg_unknown_bank_movement	Tuntematon pankkitapahtuma
 msg_branch_not_found	Toimipistettä ei löytynyt
 msg_only_owner_or_admin_can	Vain Omistaja tai Ylläpitäjä voi tyhjentää historian
 msg_that_item_is_no_longer	Tuote ei ole enää kohdassa Tuotteet
-msg_private_code_must_be_digits	Yksityisessä koodissa on oltava {PRIVATE_CODE_LEN} numeroa
-msg_private_code_must_be_digits_2	Yksityisessä koodissa saa olla vain numeroita
-msg_unsupported_catalogue_index_schema_want	Luettelon hakemiston skeemaa {n} ei tueta (odotettiin {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Luettelon manifestin skeemaa {n} ei tueta (odotettiin {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Luettelon manifestista puuttuu tunniste
-msg_catalogue_manifest_missing_title	Luettelon manifestista puuttuu otsikko
-msg_template_id_required	Pohjan tunniste vaaditaan
-msg_unsafe_catalogue_path	Vaarallinen luettelopolku '{rel}'
-msg_download_state	latauksen tila: {e}
-msg_checksum_mismatch	Tarkistussumma ei täsmää: {rel}
-msg_unsupported_items_index_schema_want	Tuotehakemiston skeemaa {n} ei tueta (odotettiin {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Hyllypaketit ovat vain julkisia
-msg_stub_template	runkopohja: {e}
-msg_catalogue_manifest_missing_template	Luettelon manifestista puuttuu pohja
-msg_template_checksum_mismatch	Pohjan tarkistussumma ei täsmää
-msg_no_template_json_in	Kohteessa {path} ei ole template.json-tiedostoa
 msg_currency_scale_overflow	Valuutan mittakaavan ylivuoto
 msg_amount_overflow	Summan ylivuoto
 msg_money_overflow	Rahamäärän ylivuoto
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Virheellinen summa
 msg_too_many_decimal_places	Liikaa desimaaleja
 msg_invalid_percent	Virheellinen prosentti
 msg_percent_must_be_between_0	Prosentin on oltava välillä 0–100
-msg_this_template_is_for_not	Tämä pohja on sovellukselle {app}, ei Khaynjolle
-msg_this_template_needs_a_newer	Tämä pohja vaatii uudemman Khaynjon — päivitä sovellus ensin
 msg_windows_did_not_allow_it	Windows ei sallinut sitä (järjestelmänvalvojan kehote hylättiin)
 msg_the_firewall_rule_was_not	Palomuurisääntöä ei lisätty — pyydä apua tämän PC:n järjestelmänvalvojatilin haltijalta
 msg_no_admin_prompt_on_this	Tällä tietokoneella ei ole järjestelmänvalvojan kehotetta (pkexec: {e}) — avaa TCP {DEFAULT_PORT} ja UDP {DISCOVERY_PORT} sen palomuurissa
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Käytä numeroita, esim. 1–20
 msg_add_at_most_200_tables	Lisää enintään 200 pöytää kerrallaan
 msg_stock_move_missing_id	stock.move-tietueesta puuttuu tunniste
 msg_stock_ran_out_while_charging	Varasto loppui veloitettaessa tuotetta {product_id}
-msg_read	Luku {path}: {e}
-msg_write	Kirjoitus {path}: {e}
-msg_only_the_owner_can_export	Vain Omistaja voi viedä liikkeen pohjaksi
-msg_is_not_empty	{path} ei ole tyhjä
-msg_scheme_names_an_item_that	Kampanja {scheme} mainitsee tuotteen, joka ei ole enää ruokalistalla
-msg_no_usable_template_json_in	Kohteessa {path} ei ole käyttökelpoista template.json-tiedostoa: {e}
-msg_tax_rate_must_be_between_2	Verokanta {name}: oltava välillä 0–100 %
-msg_recipe_names_not_in_this	{dish}: resepti mainitsee tuotteen {item} — ei tässä pohjassa
-msg_scheme_no_item_named	Kampanja {scheme}: ei tuotetta nimeltä {name}
-msg_shop_logo	Liikkeen logo: {e}
-msg_unknown_staff_role	Tuntematon henkilöstön rooli '{role}'
-msg_unknown_kot_slip_in_shop	Tuntematon kot_slip '{other}' tiedostossa shop_defaults.json
 msg_write_thumb	Pikkukuvan kirjoitus: {e}
 msg_type_the_amount_first	Kirjoita ensin summa
 msg_only_one_way_can_be	Vain yhden tavan voi jättää tyhjäksi (se saa loput)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Lisää yksikkömuunnos
 msg_xtill_adjust_stock	Korjaa varastosaldoa
 msg_xtill_allergens	Allergeenit
 msg_xtill_amend_sales	Oikaise myyntejä
-msg_xtill_apply_app_template	Käytä sovelluspohjaa
-msg_xtill_apply_shop_defaults	Käytä liikkeen oletuksia
 msg_xtill_apply_start_template	Käytä aloituspohjaa
 msg_xtill_area_picker	Aluevalitsin
 msg_xtill_ask_for_the_bill	Pyydä lasku
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Vapauta pöytä
 msg_xtill_frequent_items_settings	Usein myytyjen tuotteiden asetukset
 msg_xtill_hold_course	Pidätä ruokalaji
 msg_xtill_import_a_branch_day	Tuo toimipisteen päivä
-msg_xtill_import_a_menu_template	Tuo menupohja
 msg_xtill_import_aggregator_orders	Tuo koontitilaukset
 msg_xtill_import_from_csv	Tuo CSV:stä
-msg_xtill_import_the_menu_template	Tuo menupohja
 msg_xtill_import_transfer	Tuo siirto
 msg_xtill_issue_voucher	Anna kuponki
 msg_xtill_log_expenses	Kirjaa kulut
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Kauppa palasi Khaynjo Cloudista: {n} muutos(ta) ladattu. 
 msg_cloud_restore_other_device	Tämä kauppa on yhä auki toisessa laitteessa. Kunnes se laite lopettaa, tämä vain vastaanottaa sen muutokset.
 msg_cloud_restore_downloading	Ladataan kauppaa Khaynjo Cloudista…
 msg_cloud_restore_has_books	Tällä kaupalla on jo omat kirjanpitonsa täällä, joten siihen ei voi palauttaa toista kauppaa.
+cloud_copy_heading	Pilvikopio
+cloud_copy_help	Vain omistaja, myymälän Serverillä. Nämä muuttavat vain pilvikopiota; tämä laite säilyttää kaiken. Historian tyhjennys poistaa myynnit, kirjanpidot ja varastotapahtumat ennen päivää ja säilyttää varaston ja saatavien avaussaldot. Verolaki voi vaatia tositteiden säilyttämistä vuosia (Intiassa yleensä 6–8): tee ensin varmuuskopio.
+cloud_clear_date_ph	Tyhjennä pilvihistoria ennen (YYYY-MM-DD)
+cloud_ctl_pin_ph	Omistajan PIN
+cloud_ctl_confirm_ph	Kirjoita painikkeen sanat
+cloud_clear_btn	Tyhjennä historia · CLEAR CLOUD
+cloud_photos_btn	Poista kuvat · DELETE PHOTOS
+cloud_shop_btn	Poista pilvimyymälä · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Vain myymälän Server voi muuttaa sen pilvikopiota.
+msg_cloud_ctl_pin	Anna omistajan PIN muuttaaksesi pilvikopiota.
+msg_cloud_ctl_type	Vahvista kirjoittamalla {word}.
+msg_cloud_ctl_busy	Toinen laite kirjoittaa tämän myymälän pilvikopiota, tai muutoksia on vielä matkalla. Yritä uudelleen minuutin päästä.
+msg_cloud_ctl_working	Pilvikopiota käsitellään…
+msg_cloud_clear_already	Pilvikopio on jo tyhjennetty tuohon päivään asti.
+msg_cloud_clear_date	Anna päivämäärä muodossa YYYY-MM-DD.
+msg_cloud_clear_done	Pilvihistoria ennen {day} tyhjennetty: {n} merkintää poistettu, {mb} Mt vapautettu. Tämä laite säilyttää kaiken.
+msg_cloud_photos_done	Pilvestä poistettiin {n} kuvaa. Ne jäävät tähän laitteeseen.
+msg_cloud_shop_done	Pilvimyymälä poistettu. Tämä myymälä on kirjautunut ulos pilvestä ja säilyttää kirjansa täällä.
+cloud_mode_restore	Palauta tähän
+cloud_mode_view	Vain katselu
+cloud_view_help	Vain katselu lukee kaupan pilvestä näkymä kerrallaan. Mitään ei muuteta eikä tälle laitteelle ladata mitään.
+cloud_view_day_ph	Päivä (YYYY-MM-DD), tyhjä tälle päivälle
+cloud_view_prev	Edellinen päivä
+cloud_view_next	Seuraava päivä
+cloud_view_items_btn	Tuotteet ja varasto
+cloud_view_shops_btn	Muut kaupat
+cloud_view_title	{shop} · vain katselu
+cloud_view_bills_hint	Päivän kuitit, uusin ensin. Napauta kuittia nähdäksesi sen.
+view_takings	Kuitteja {n} · {amount}
+view_tax_in	Vero mukana: {amount}
+view_voided	Mitätöity: kuitteja {n}, {amount}
+view_refunded	Hyvitetty: kuitteja {n}, {amount}
+view_by_payment	Maksutavan mukaan
+view_sold_most	Myydyimmät
+view_no_bills	Tälle päivälle ei ole kuitteja.
+view_more_bills	Vain {n} uusinta kuittia näytetään.
+view_voided_word	Mitätöity
+view_refunded_word	Hyvitetty
+view_by	Kuitin teki {name}
+view_tax_word	Vero
+view_changes	Muutokset kuitin jälkeen
+view_change_amend	Muutettu
+view_change_undo	Peruttu
+view_no_items	Pilvikopiossa ei ole vielä tuotteita.
+view_no_category	Ei luokkaa
+msg_view_reading	Luetaan pilvestä…

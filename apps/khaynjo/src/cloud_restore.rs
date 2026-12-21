@@ -476,7 +476,7 @@ mod tests {
         cart.add_or_bump(&old.list_products(false).unwrap()[0]);
         old.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
         let branch = old.active_branch_id().unwrap();
-        let outbox = old.list_pending_outbox(100).unwrap();
+        let outbox = old.list_pending_outbox(10_000).unwrap();
 
         let (_b, new) = local_servers::create_local_server(&base, "New").unwrap();
         assert_ne!(new.active_branch_id().unwrap(), branch);
@@ -591,7 +591,15 @@ mod local_cloud_tests {
         //    and backed up.
         let first = crate::test_dirs::run_root().join(format!("reinstall-first-{n}"));
         let (_info, shop) = local_servers::create_local_server(&first, "Asha Tea Stall").unwrap();
-        let tea = Product::new_basic(format!("tea-{n}"), "Masala tea", Money::from_rupees(20));
+        let mut tea = Product::new_basic(format!("tea-{n}"), "Masala tea", Money::from_rupees(20));
+        // Photos: the dish's (WebP), the bill logo, and a PNG that stays here.
+        let mut photo = b"RIFF\0\0\0\0WEBPVP8 ".to_vec();
+        photo.resize(30_000, 9);
+        let photo_name = format!("tea-{n}.webp");
+        std::fs::write(shop.item_images_dir().unwrap().join(&photo_name), &photo).unwrap();
+        std::fs::write(shop.brand_images_dir().unwrap().join("bill_logo.webp"), &photo[..2_000]).unwrap();
+        std::fs::write(shop.item_images_dir().unwrap().join("odd.webp"), b"\x89PNG\r\n\x1a\n not webp").unwrap();
+        tea.image_key = Some(format!("custom:{photo_name}"));
         let vada = Product::new_basic(format!("vada-{n}"), "Vada", Money::from_rupees(35));
         shop.upsert_product(&tea).unwrap();
         shop.upsert_product(&vada).unwrap();
@@ -612,6 +620,9 @@ mod local_cloud_tests {
         cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
         let round = cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("a paid shop syncs");
         assert!(round.pushed >= 4, "{round:?}");
+        assert_eq!((round.photos.sent, round.photos.skipped), (2, 1), "{round:?}");
+        let again = cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        assert_eq!(again.photos.sent, 0, "an unchanged photo went up again: {again:?}");
         let products_before: Vec<String> = {
             let mut v: Vec<String> = shop.list_products(false).unwrap().into_iter().map(|p| p.name).collect();
             v.sort();
@@ -662,6 +673,12 @@ mod local_cloud_tests {
         };
         assert_eq!(products_after, products_before);
         assert_eq!(sale_totals(&store), sales_before);
+        // The photos came back with it; the PNG never left the old device.
+        let restored_photo = store.item_images_dir().unwrap().join(&photo_name);
+        assert_eq!(std::fs::read(&restored_photo).unwrap(), photo, "the dish photo is not back");
+        assert_eq!(std::fs::read(store.brand_images_dir().unwrap().join("bill_logo.webp")).unwrap(), &photo[..2_000]);
+        assert!(!store.item_images_dir().unwrap().join("odd.webp").exists());
+        assert!(!store.photos_fetch_wanted().unwrap(), "photos are still waiting to be fetched");
         assert_eq!(store.sync_freshness().unwrap().unapplied_inbox, 0);
         assert!(cloud_auth::load_session(store.db_path()).is_some(), "the shop is not signed in");
         assert_eq!(store.cloud_firebase_uid().unwrap().as_deref(), Some(session(&token).local_id.as_str()));
@@ -678,8 +695,14 @@ mod local_cloud_tests {
         let waiting = cloud_sync::bilateral_catch_up(&store, &token, true, false).expect("a pull-only round");
         assert_eq!(waiting.pushed, 0, "{waiting:?}");
         assert!(waiting.blocked_reason.as_deref().is_some_and(|r| r.starts_with("Another device is writing")));
+        // A photo deleted here is deleted in the cloud once this device writes.
+        std::fs::remove_file(&restored_photo).unwrap();
         let next = cloud_sync::bilateral_catch_up(&store, &token, true, true).expect("the next round");
         assert!(next.pushed >= 1, "{next:?}");
+        assert_eq!((next.photos.sent, next.photos.deleted), (0, 1), "{next:?}");
+        let left: Vec<String> =
+            cloud_api::sync_list_photos(&token, &books_id).unwrap().into_iter().map(|p| p.name).collect();
+        assert_eq!(left, ["bill_logo.webp"]);
         assert_eq!(store.sync_freshness().unwrap().unsent_outbox, 0);
         let fp = cloud_api::sync_fingerprint(&token, &books_id).unwrap();
         assert_eq!(fp.event_count, paid.event_count + next.pushed as i64);
@@ -720,6 +743,166 @@ mod local_cloud_tests {
         drop(store);
         drop(unpaid);
         for dir in [second, third] {
+            let _ = std::fs::remove_dir_all(dir);
+        }
+    }
+
+    /// View on demand (owner plan step 10): another device of the owner
+    /// reads the shop's day, one bill and its items from the cloud, without
+    /// a shop of its own and without pulling the copy.
+    #[test]
+    #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
+    fn another_device_views_the_day_without_pulling_the_copy() {
+        local_api();
+        let n = nanos();
+        let token = format!("dev:view-{n}:view-{n}@example.test");
+        let dir = crate::test_dirs::run_root().join(format!("view-shop-{n}"));
+        let (_info, shop) = local_servers::create_local_server(&dir, "View Cafe").unwrap();
+        let mut tea = Product::new_basic(format!("tea-{n}"), "Tea", Money::from_rupees(10));
+        tea.stock_qty = 20;
+        shop.upsert_product(&tea).unwrap();
+        let owner = shop.list_staff().unwrap().into_iter().next().unwrap();
+        let sell = |qty: usize, method: PayMethod| {
+            let mut cart = Cart::default();
+            for _ in 0..qty {
+                cart.add_or_bump(&tea);
+            }
+            shop.finalize_sale_tenders(&cart.to_sale_draft().unwrap(), &[(method, qty as i64 * 1_000)], None, None, &owner)
+                .unwrap()
+        };
+        sell(3, PayMethod::Cash);
+        sell(1, PayMethod::Upi);
+        let wrong = sell(2, PayMethod::Cash);
+        shop.void_sale(&wrong.id, "wrong table", &owner).unwrap();
+        let books_id = shop.books_id().unwrap();
+        // Signing in registers the shop; then its year is bought.
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        let checkout =
+            cloud_api::start_checkout_configure(&token, "live_cloud", "mock", Some(10), Some(2.5), Some(&books_id))
+                .unwrap();
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).unwrap();
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        let tea_here = shop.list_products(false).unwrap().into_iter().find(|p| p.name == "Tea").unwrap().stock_qty;
+        let events = cloud_api::sync_fingerprint(&token, &books_id).unwrap().event_count;
+
+        // The other device: only the sign-in.
+        let other = session(&token);
+        let today = chrono::Local::now().date_naive();
+        let about = crate::cloud_view::fetch_shop(&other, &books_id).expect("the shop");
+        let day = crate::cloud_view::fetch_day(&other, &books_id, today).expect("the day");
+        assert_eq!((day.bills, day.total_paise), (2, 4_000), "{day:?}");
+        assert_eq!((day.voided.bills, day.voided.total_paise), (1, 2_000));
+        assert_eq!(day.list.len(), 3);
+        assert_eq!(day.top_items[0].name, "Tea");
+        assert_eq!(day.top_items[0].qty_milli, 4_000);
+        let words = |k: &str| crate::locale::t("en", k);
+        let text = crate::cloud_view::sales_text(&about, &day, &words);
+        assert!(text.contains("2 bills · ₹40.00"), "{text}");
+        let rows = crate::cloud_view::bill_rows(&about, &day, &words);
+        assert!(rows[0].ends_with("Voided"), "{rows:?}");
+
+        let bill = crate::cloud_view::fetch_bill(&other, &books_id, &wrong.id).expect("the bill");
+        assert_eq!(bill.status, "voided");
+        assert!(crate::cloud_view::bill_text(&about, &bill, &words).contains("wrong table"));
+
+        let items = crate::cloud_view::fetch_items(&other, &books_id).expect("the items");
+        let tea_there = items.items.iter().find(|i| i.name == "Tea").unwrap();
+        assert_eq!(tea_there.on_hand, Some(tea_here), "{items:?}");
+        assert_eq!(tea_here, 16);
+
+        // The day before has nothing; the copy did not change.
+        let before = crate::cloud_view::fetch_day(&other, &books_id, today.pred_opt().unwrap()).unwrap();
+        assert_eq!(before.bills, 0);
+        assert_eq!(cloud_api::sync_fingerprint(&token, &books_id).unwrap().event_count, events);
+        drop(shop);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// The owner's cloud controls (plan step 9) against a real cloud:
+    /// clearing history before a date keeps stock and dues right in a copy
+    /// restored from what is left, changes nothing here, and deleting the
+    /// cloud shop empties it and signs the shop out.
+    #[test]
+    #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
+    fn clearing_cloud_history_keeps_stock_and_dues_right() {
+        local_api();
+        let n = nanos();
+        let token = format!("dev:clear-{n}:clear-{n}@example.test");
+        let me = cloud_api::fetch_me(&token).expect("the account");
+        let first = crate::test_dirs::run_root().join(format!("clear-first-{n}"));
+        let (_info, shop) = local_servers::create_local_server(&first, "Clear Cafe").unwrap();
+        let mut tea = Product::new_basic(format!("tea-{n}"), "Tea", Money::from_rupees(10));
+        tea.stock_qty = 20;
+        shop.upsert_product(&tea).unwrap();
+        let ravi = shop.add_customer("Ravi", "9800000000").unwrap();
+        let owner = shop.list_staff().unwrap().into_iter().next().unwrap();
+        let sell = |qty: usize| {
+            let mut cart = Cart::default();
+            for _ in 0..qty {
+                cart.add_or_bump(&tea);
+            }
+            let total = qty as i64 * 1_000;
+            shop.finalize_sale_tenders(
+                &cart.to_sale_draft().unwrap(),
+                &[(PayMethod::Credit, total)],
+                None,
+                Some(&ravi.id),
+                &owner,
+            )
+            .unwrap();
+        };
+        // Before the cut-off: 3 teas on credit, ₹10 paid back.
+        sell(3);
+        shop.settle_credit(&ravi.id, 1_000, PayMethod::Cash, &owner, "").unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(30));
+        let cutoff = chrono::Local::now().to_rfc3339();
+        std::thread::sleep(std::time::Duration::from_millis(30));
+        // After: 2 more on credit.
+        sell(2);
+        let books_id = shop.books_id().unwrap();
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        let checkout =
+            cloud_api::start_checkout_configure(&token, "live_cloud", "mock", Some(10), Some(2.5), Some(&books_id))
+                .unwrap();
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).unwrap();
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        let tea_here = |s: &Store| s.list_products(false).unwrap().into_iter().find(|p| p.name == "Tea").unwrap().stock_qty;
+        assert_eq!((tea_here(&shop), shop.customer_balance(&ravi.id).unwrap()), (15, 4_000));
+        let events_before = cloud_api::sync_fingerprint(&token, &books_id).unwrap().event_count;
+
+        // Words and PIN first.
+        assert!(crate::cloud_controls::check_owner(&shop, "", crate::cloud_controls::CONFIRM_CLEAR, crate::cloud_controls::CONFIRM_CLEAR).is_err());
+
+        let done = crate::cloud_controls::clear_history_before(&shop, &token, &cutoff).expect("cleared");
+        assert!(done.deleted >= 3 && done.freed_bytes > 0, "{done:?}");
+        let events_after = cloud_api::sync_fingerprint(&token, &books_id).unwrap().event_count;
+        assert!(events_after < events_before, "{events_before} -> {events_after}");
+        // Nothing changed here, and the openings pulled back change nothing.
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        assert_eq!((tea_here(&shop), shop.customer_balance(&ravi.id).unwrap()), (15, 4_000));
+        assert_eq!(sale_totals(&shop), vec![2_000, 3_000]);
+        // The same date again: already cleared.
+        assert!(crate::cloud_controls::clear_history_before(&shop, &token, &cutoff).is_err());
+
+        // A copy restored from what is left: the later sale only, the same
+        // stock and dues.
+        let second = crate::test_dirs::run_root().join(format!("clear-second-{n}"));
+        let listed = cloud_api::sync_list_books(&token).unwrap();
+        let entry = listed.iter().find(|s| s.books_id == books_id).unwrap().clone();
+        let restored = restore_cloud_shop(&second, &session(&token), &me, &entry, &|| false).expect("restored");
+        let copy = restored.store;
+        assert_eq!(sale_totals(&copy), vec![2_000]);
+        assert_eq!(tea_here(&copy), 15);
+        assert_eq!(copy.customer_balance(&ravi.id).unwrap(), 4_000);
+        drop(copy);
+
+        // Deleting the cloud shop: empty there, signed out here, books kept.
+        crate::cloud_controls::delete_cloud_shop(&shop, &token).expect("deleted");
+        assert_eq!(cloud_api::sync_fingerprint(&token, &books_id).unwrap().event_count, 0);
+        assert!(cloud_auth::load_session(shop.db_path()).is_none());
+        assert_eq!(sale_totals(&shop), vec![2_000, 3_000]);
+        drop(shop);
+        for dir in [first, second] {
             let _ = std::fs::remove_dir_all(dir);
         }
     }

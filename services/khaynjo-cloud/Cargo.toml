@@ -10,6 +10,7 @@ description = "Khaynjo Cloud API (Auth account + plans). Own AWS API + RDS — n
 
 [dependencies]
 aws-config = { version = "1", features = ["behavior-version-latest"] }
+aws-sdk-s3 = "1"
 aws-sdk-sesv2 = "1"
 axum = { version = "0.8", features = ["macros"] }
 lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "hostname"] }

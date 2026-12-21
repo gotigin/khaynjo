@@ -1,10 +1,13 @@
 /**
- * Khaynjo Cloud shop catalog — docs/CLOUD_PLANS.md (2026-12-15).
- * Configure: quota + speed only (floor/support folded into unit rates).
+ * Khaynjo Cloud shop catalog — docs/CLOUD_PLANS.md (2026-12-21).
+ * Configure: storage quota only — ₹5,000/yr for 10 GB, ₹300 per extra GB;
+ * speed is not sold.
  * Tax exclusive INR. Standalone support_only is not sold on self-serve.
  */
 import {
-  UNIT_PAISE,
+  BASE_PAISE,
+  EXTRA_GB_PAISE,
+  liveCloudPaise as sharedLivePaise,
   cartStorageKey,
   checkoutMarkStorageKey,
   pendingConfirmStorageKey,
@@ -40,46 +43,37 @@ export function pendingConfirmsKey() {
 }
 
 export const PRICING = {
-  unitPaise: UNIT_PAISE,
+  basePaise: BASE_PAISE,
   floorPaise: 0,
-  quotaPaisePerGb: UNIT_PAISE,
-  speedPaisePerMbps: UNIT_PAISE * 2,
+  quotaPaisePerGb: EXTRA_GB_PAISE,
+  speedPaisePerMbps: 0,
   supportPaise: 0,
   minQuotaGb: 10,
   stepQuotaGb: 1,
+  /** Not sold; carried on lines for the API shape only. */
   minSpeedMbps: 2.5,
   stepSpeedMbps: 0.5,
   maxQuotaGb: 500,
-  maxSpeedMbps: 50,
 };
 
-export function liveCloudPaise(quotaGb, speedMbps) {
-  const gb = Math.max(PRICING.minQuotaGb, Math.round(quotaGb));
-  const half = Math.round(speedMbps / PRICING.stepSpeedMbps);
-  const mbps = Math.max(PRICING.minSpeedMbps, half * PRICING.stepSpeedMbps);
-  const halfSteps = Math.round(mbps / PRICING.stepSpeedMbps);
-  return gb * PRICING.unitPaise + halfSteps * PRICING.unitPaise;
+export function liveCloudPaise(quotaGb) {
+  return sharedLivePaise(quotaGb, undefined, PRICING);
 }
 
 export function minLivePaise() {
-  return liveCloudPaise(PRICING.minQuotaGb, PRICING.minSpeedMbps);
+  return liveCloudPaise(PRICING.minQuotaGb);
 }
 
+/**
+ * What the shop page sells: live cloud only (owner decision 2026-12-21).
+ * Offline use is free and is said in a statement above the card, not sold
+ * as a plan; the old "Custom" quote card is gone.
+ */
 export const CLOUD_CATALOG = [
-  {
-    id: "free",
-    title: "Free forever",
-    blurb: "Full local product on your devices. No cloud fee.",
-    priceInrPaise: 0,
-    quotaGb: null,
-    sellable: false,
-    quoteOnly: false,
-    configure: false,
-  },
   {
     id: "live_cloud",
     title: "Live cloud",
-    blurb: "Configure quota and sync speed for one shop. Add another line for each extra shop.",
+    blurb: "Choose the storage (GB) for one shop. Add another line for each extra shop.",
     priceInrPaise: minLivePaise(),
     quotaGb: PRICING.minQuotaGb,
     speedMbps: PRICING.minSpeedMbps,
@@ -88,16 +82,6 @@ export const CLOUD_CATALOG = [
     configure: true,
     /** One account may buy several; each line is a books_id. */
     multiShop: true,
-  },
-  {
-    id: "custom",
-    title: "Custom",
-    blurb: "Agreed quota and speed. Quote may be below the self-serve minimum or above.",
-    priceInrPaise: null,
-    quotaGb: null,
-    sellable: false,
-    quoteOnly: true,
-    configure: false,
   },
 ];
 

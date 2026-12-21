@@ -18,14 +18,15 @@ pub mod locale;
 pub mod local_servers;
 pub mod lan_images;
 pub mod media;
-pub mod catalogue_remote;
 pub mod cloud_api;
 pub mod cloud_auth;
 pub mod cloud_auth_inapp;
 pub mod cloud_sync;
+pub mod cloud_photos;
+pub mod cloud_controls;
+pub mod cloud_view;
 pub mod cloud_restore;
 pub mod menu_images;
-pub mod menu_templates;
 pub mod lan_ws;
 pub mod locks;
 pub mod net;
@@ -53,8 +54,6 @@ pub mod snack;
 pub mod startup;
 pub mod store;
 pub mod suggest;
-#[cfg(not(target_os = "android"))]
-pub mod template_cli;
 #[doc(hidden)]
 pub mod test_dirs;
 pub mod thumbs;

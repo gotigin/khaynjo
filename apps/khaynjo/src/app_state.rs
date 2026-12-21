@@ -1,10 +1,3 @@
-/// Settings / post-setup full app-template import waiting on Owner wipe confirm.
-#[derive(Clone, Debug)]
-pub(crate) enum AppTemplateImportPending {
-    Public { id: String },
-    PackDir { dir: std::path::PathBuf, title: String },
-}
-
 /// Bill format side preview / Test bill content source.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[derive(Default)]
@@ -125,28 +118,6 @@ struct AppState {
     /// True while Server Mode shows the servers on this install (open one,
     /// create another, remove one).
     picking_server: bool,
-    /// True while a brand-new server offers remote catalogue templates (before Owner PIN).
-    awaiting_app_template: bool,
-    /// Cached public catalogue rows (id, title, blurb) for Shop templates and Menu.
-    catalogue_public: Vec<(String, String, String)>,
-    /// Last public-index fetch error (empty when ok / idle).
-    catalogue_public_error: String,
-    /// Private code last successfully peeked (12 digits).
-    catalogue_private_code: String,
-    /// Title from private manifest peek (empty until code resolves).
-    catalogue_private_title: String,
-    /// Optional shop-defaults id from private/public manifest (`rajdhani`, …).
-    catalogue_pending_defaults: String,
-    /// Selected public template id (chip), if any.
-    catalogue_selected_public_id: Option<String>,
-    /// Settings → Brand: selected public app-template id (full shop import).
-    settings_app_template_selected_id: Option<String>,
-    /// Next folder dialog is for an app-template pack, not backup dir.
-    folder_pick_for_app_template: bool,
-    /// Settings import armed — Continue/Cancel before wipe + apply (`None` = idle).
-    app_template_wipe_pending: Option<AppTemplateImportPending>,
-    /// Settings → Brand full app-template import in flight (not Menu items-only).
-    app_template_settings_import: bool,
     /// Local servers registered on this install (one books file per shop).
     local_servers: Vec<LocalServerInfo>,
     /// Settings → Backup wipe checkboxes (Owner; same categories as Windows
@@ -326,7 +297,7 @@ struct AppState {
     bill_preview_source: BillPreviewSource,
     /// KOT format preview source: sample, or a real ticket id.
     kot_preview_source: KotPreviewSource,
-    /// DeviceSetup accordions (`language`, `role`, `public_templates`).
+    /// DeviceSetup accordions (`language`, `role`).
     device_setup_sections_open: Vec<String>,
     /// Pending custom icon path from picker (before Save brand).
     draft_venue_icon_path: Option<PathBuf>,
@@ -397,18 +368,6 @@ struct AppState {
     /// only). `None` = first Choose a table (seat unsent desk punches).
     picking_from_table_id: Option<String>,
     /// The field whose "type or pick" list is open, and its rows.
-    /// Kept for a later paid gate. The Menu and Shop template screens do not
-    /// ask for a code; a public pack imported from Menu is items-only because
-    /// onboarding (`awaiting_app_template`) is the only place that applies
-    /// shop settings.
-    menu_priv_code: String,
-    menu_priv_title: String,
-    menu_priv_origin: bool,
-    /// Menu → Item templates accordions that are open (`menu_public_tmpl`).
-    /// Closed by default — header + ℹ only.
-    menu_tmpl_open: Vec<String>,
-    /// Menu → Templates: the selected public catalogue id (shows Import selected).
-    menu_selected_id: Option<String>,
     /// Open Copy / Select all menu (selection_menu.rs), read at draw time.
     sel_menu: Option<SelMenuOpen>,
     suggest_open: Option<SuggestField>,
@@ -437,8 +396,6 @@ struct AppState {
     /// Edit form: copy setup from the named person onto the selected staff.
     team_copy_edit_pending: bool,
     pay_choice: PayChoice,
-    /// Menu: "Import complete template" (full shelf) was tapped; asking to confirm.
-    template_confirm: bool,
     /// Menu screen: the list's search ("Find in your menu").
     menu_list_filter: String,
     /// Menu screen: list only the dishes still at no price (the template

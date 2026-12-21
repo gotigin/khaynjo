@@ -26,7 +26,7 @@ settle_cash	Lunas tunai
 settle_card	Lunas kartu
 items	Menu & item
 nav_items	Menu
-items_help	Ketuk item untuk mengeditnya. «Item baru» mengosongkan formulir. Cari hidangan kami atau ketik nama dan foto sendiri, tetapkan harga (0 boleh), lalu «Tambah». Penjualan yang sudah tercatat mempertahankan nama saat ditagih.
+items_help	Ketuk item untuk mengeditnya. «Item baru» mengosongkan formulir. Penjualan yang sudah tercatat mempertahankan nama saat ditagih.
 add_item	Tambah item
 new_item	Item baru
 adding_item	Menambah item baru
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN Pemilik untuk hapus
 only_owner_remove_server	Hanya Pemilik yang boleh hapus server
 owner_pin_remove_server	PIN Pemilik wajib untuk menghapus server ini
 device_setup_help	Perangkat ini bisa jadi toko (Server) atau kasir tambahan (Klien). Membuka satu tidak menghapus yang lain. Klien yang terpasang mengingat toko — tanpa kode pasangan di setiap mulai ulang. Belum ada Server, «Pulihkan cadangan» membuka pembukuan dari berkas yang Anda pilih (pemeriksaan sama seperti Pulihkan di Pengaturan).
-app_template_heading	Templat toko
-app_template_blurb	Pilih menu awal. Lewati membuat toko kosong.
-app_template_skip	Lewati untuk saat ini
-app_template_status	Server siap — impor templat, atau lewati
-app_template_importing	Menerapkan {title}…
-app_template_downloading	Mengunduh templat…
-app_template_download_progress	Mengunduh… {p}% ({d} / {t})
-app_template_download_paused	Impor lagi untuk melanjutkan — file yang selesai tetap disimpan
-app_template_public_hdr	Templat
-app_template_public_hint	Buka bagian ini untuk memuat daftar (internet sekali).
-app_template_code_not_found	Templat tidak ditemukan
-app_template_need_internet	Perlu internet untuk mengunduh templat
-app_template_import_selected	Impor yang dipilih
-app_template_import	Impor
-app_template_from_device	Impor dari perangkat ini
-app_template_from_device_help	Pilih folder yang berisi template.json (dan shop_defaults.json bila ada).
-settings_app_tmpl_note	Impor ulang menghapus penjualan, KOT, dan buku besar, lalu menerapkan pengaturan toko dari paket. Templat khusus menu: «Menu» → «Template item».
-app_template_wipe_warn	Ini menghapus data transaksi di pembukuan (penjualan, KOT, buku besar) dan menerapkan pengaturan toko dari templat. Menu dan penyiapan bisa berubah. Lanjut?
-app_template_wipe_continue	Lanjut
-app_template_wipe_cancel	Batal
 currency	Mata uang
 backup	Cadangan
 use	Gunakan
@@ -465,15 +445,15 @@ copy_report	Salin laporan
 counted_cash_ph	Tunai terhitung di laci
 country_tax	Negara & pajak
 tax_chrome	Label pajak di kasir
-tax_chrome_help	Saat nonaktif, meja pesanan menyembunyikan baris perkiraan GST/pajak dan penanda GST-dalam-harga. Tarif pajak serta pengaturan Negara & pajak tetap ada — aktifkan kembali label kapan saja. Beberapa templat toko dimulai dengan opsi ini nonaktif.
+tax_chrome_help	Saat nonaktif, meja pesanan menyembunyikan baris perkiraan GST/pajak dan penanda GST-dalam-harga. Tarif pajak serta pengaturan Negara & pajak tetap ada — aktifkan kembali label kapan saja.
 tax_chrome_on	Tampilkan
 tax_chrome_off	Sembunyikan
 tax_invoice_till	Faktur pajak di kasir
-tax_invoice_help	Saat nonaktif, tagihan hanya berupa nota tunai dan tombol Faktur pajak / Nota tunai disembunyikan di meja pesanan. Beberapa templat toko dimulai dengan opsi ini nonaktif — aktifkan Tampilkan kapan saja untuk memilih Faktur pajak lagi.
+tax_invoice_help	Saat nonaktif, tagihan hanya berupa nota tunai dan tombol Faktur pajak / Nota tunai disembunyikan di meja pesanan.
 tax_invoice_on	Tampilkan
 tax_invoice_off	Sembunyikan
 pay_methods	Metode pembayaran
-pay_methods_help	Tombol mana yang muncul di Terima pembayaran. Tunai selalu ada. Beberapa templat toko dimulai hanya dengan Tunai — aktifkan kembali UPI / Kartu / Kredit / Bagi di sini.
+pay_methods_help	Tombol mana yang muncul di Terima pembayaran. Tunai selalu ada.
 create_backup	Buat cadangan
 credit_limit_heading	Batas kredit (pihak terpilih / bernama)
 delete_party	Hapus pihak terpilih
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Di dapur
 floor_eating	Sedang makan
 new_category_row	Kategori baru — dibuat saat item disimpan
 your_category	Kategori Anda
-suggested_category	Saran — dari hidangan kami
 category_search_ph	Kategori — cari milik Anda atau ketik baru
 line_sent_state	Dikirim ke dapur
 cancel_item_short	Batal
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Harga ({tax} termasuk)
 cancel_needs_table	Buka pesanan ini dari Lantai (meja) untuk membatalkan setelah dapur — KOT konter tetap di tiket sampai bayar
 taxable_value	Nilai kena pajak
 gst_inside_price_note	({tax} termasuk)
-template_need_download	Unduh rak foto hidangan publik (~1.459 hidangan), lalu impor nama yang belum ada ke menu Anda.
-template_info	{c} kategori dan {d} hidangan berfoto siap ditambahkan. Harga mulai ₹0 — atur harga Anda nanti.
-template_importing	Mengimpor menu…
 template_import_progress	Mengimpor… {d}/{t}
-template_done	Semua hidangan templat sudah ada di menu Anda.
-template_imported	{d} hidangan dan {c} kategori ditambahkan — atur harga di layar ini
-client_template_imported	{d} hidangan dan {c} kategori dari {title} ditambahkan
 resv_heading	Reservasi
 resv_name_ph	Nama tamu
 resv_phone_ph	Telepon (opsional)
@@ -1243,9 +1216,6 @@ money_lane_bill	Tagihan: {lane}
 sel_copy	Salin
 sel_select_all	Pilih semua
 sel_copied	Disalin
-items_tmpl_khaynjo	Templat item Khaynjo
-items_tmpl_named	Templat {name}
-app_tmpl_named	Templat aplikasi {name}
 stamp_on	Stempel: tersimpan
 pay_qr_on	QR bayar: tersimpan
 pay_qr_off	QR bayar: tidak ada
@@ -1254,9 +1224,6 @@ printers_found_none	Tidak ada printer yang ditemukan.
 nav_loading	Memuat…
 kot_copy_from	Salin dari
 kot_copy_from_help	Menyalin ukuran, ketebalan, dan perataan setiap baris dari jenis itu ke jenis ini. Jenis ini tetap memakai banner, awalan item, dan coretannya sendiri. Simpan format KOT untuk mempertahankannya.
-items_tmpl_heading	Template item
-items_tmpl_help	Hidangan, kategori, dan foto untuk menu Anda. Pengaturan toko dan staf tetap seperti semula.
-public_tmpl_help	Menu awal yang bisa diunduh siapa saja. Perlu internet sekali.
 msg_storage_not_ready	Penyimpanan belum siap
 msg_storage_restart	Penyimpanan belum siap — mulai ulang aplikasi
 msg_staff_name_needed	Ketik nama staf atau nama pengguna, atau pilih dari daftar
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} perubahan belum dicadangkan.
 msg_cloud_waiting_to_apply	{n} perubahan cloud menunggu diterapkan.
 msg_cloud_unsent_and_waiting	{unsent} belum terkirim dari sini, {n} menunggu diterapkan dari cloud.
 msg_cloud_sync_sent_received	Sinkronisasi cloud: terkirim {n} · diterima {total} · {state}
-msg_cloud_plan_live_size	Cloud langsung · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Cloud langsung · {gb} GB
 msg_cloud_plan_live	Cloud langsung
 msg_cloud_plan_paid_until	Paket cloud toko ini: {plan}, dibayar hingga {date}.
 msg_cloud_plan_open_ended	Paket cloud toko ini: {plan}.
 msg_cloud_plan_in_grace	Paket cloud toko ini berakhir pada {date}. Toko masih dicadangkan untuk sementara; perpanjang dari «Toko cloud».
+msg_cloud_storage_near	Penyimpanan cloud toko ini hampir penuh ({used} dari {quota} GB). Beli GB tambahan di «Toko cloud» sebelum penuh.
+msg_cloud_storage_full	Penyimpanan cloud toko ini penuh ({used} dari {quota} GB). Pencadangan tetap berjalan; silakan beli GB tambahan di «Toko cloud».
+msg_cloud_copies_slowed	Unduhan penuh toko ini dari cloud untuk tahun ini sudah habis: unduhan penuh berikutnya lebih lambat sampai paket diperpanjang. Sinkronisasi biasa tidak terpengaruh.
 msg_did_not_finish_a_page	“{name}” tidak menyelesaikan satu halaman
 msg_did_not_finish_the_job	“{name}” tidak menyelesaikan pekerjaan cetak
 msg_did_not_start_a_page	“{name}” tidak memulai satu halaman
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager menolak pekerjaa
 msg_android_printmanager_refused_the_job	Android PrintManager menolak pekerjaan cetak
 msg_android_has_no_system_printer	Android tidak punya driver printer sistem untuk tiket dapur — gunakan alamat jaringan (host:9100) di Pengaturan → Printer
 msg_android_print_service_is_only	Layanan cetak Android hanya ada di Android
-msg_app_template_is_not_offered	Templat aplikasi tidak tersedia saat ini
 msg_area_order_saved	Urutan area disimpan
 msg_at_most_custom_bill_lines	Paling banyak {n} baris tagihan khusus
 msg_at_most_custom_kot_lines	Paling banyak {n} baris KOT khusus
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Menghapus cadangan cloud…
 msg_device_gone	Perangkat hilang
 msg_diagnostics_level	Tingkat diagnostik: {level}
 msg_diagnostics_not_ready	Diagnostik belum siap
-msg_downloaded_shelf_is_empty	Rak unduhan kosong
 msg_encode_webp	Enkode WebP: {e}
 msg_enter_seconds_as_a_number	Masukkan detik sebagai angka (3–60)
 msg_factor_must_be_a_number	Faktor harus berupa angka > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Nama tamu wajib diisi
 msg_guests_can_t_be_negative	Jumlah tamu tidak boleh negatif
 msg_guests_must_be_a_whole	Jumlah tamu harus bilangan bulat
 msg_icon_selected_tap_save_brand	Ikon dipilih — ketuk «Simpan merek»
-msg_importing_the_menu_template_on	Mengimpor templat menu di perangkat toko…
 msg_items_must_be_a_number	Jumlah item harus berupa angka (1–100)
 msg_local_wipe_done_cloud_delete	Penghapusan lokal selesai; penghapusan di cloud perlu sesi yang sudah masuk
 msg_login_saved_for	Login disimpan untuk {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR pembayaran dihapus
 msg_photo_selected	Foto dipilih: {file}
 msg_pick_a_category_first	Pilih kategori dulu
 msg_pick_a_party_first_parties	Pilih pihak dulu (tab «Pihak»)
-msg_pick_a_public_template	Pilih templat publik
 msg_pick_a_staff_member_to	Pilih staf yang akan disalin — bukan Pemilik
-msg_pick_a_template	Pilih templat
 msg_pick_who_to_edit_first	Pilih dulu siapa yang diedit — lalu «Hapus terpilih»
 msg_picker_cancelled	Pemilih dibatalkan
 msg_preset	Prasetel: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} tidak menerima seluruh tiket
 msg_empty_file	File kosong
 msg_unknown_guest_list	Daftar tamu '{other}' tidak dikenal
 msg_party_not_found	Pihak tidak ditemukan
-msg_unknown_menu_template	Templat menu '{template_id}' tidak dikenal
 msg_csv_must_be_utf_8	CSV harus berupa teks UTF-8
 msg_unknown_bank_movement	Mutasi bank tidak dikenal
 msg_branch_not_found	Cabang tidak ditemukan
 msg_only_owner_or_admin_can	Hanya Pemilik atau Admin yang dapat menghapus riwayat
 msg_that_item_is_no_longer	Item itu sudah tidak ada di «Item»
-msg_private_code_must_be_digits	Kode pribadi harus {PRIVATE_CODE_LEN} digit
-msg_private_code_must_be_digits_2	Kode pribadi hanya boleh berisi angka
-msg_unsupported_catalogue_index_schema_want	Skema indeks katalog {n} tidak didukung (seharusnya {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Skema manifes katalog {n} tidak didukung (seharusnya {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Manifes katalog tidak memiliki id
-msg_catalogue_manifest_missing_title	Manifes katalog tidak memiliki judul
-msg_template_id_required	Id templat wajib diisi
-msg_unsafe_catalogue_path	Jalur katalog tidak aman '{rel}'
-msg_download_state	status unduhan: {e}
-msg_checksum_mismatch	Checksum tidak cocok: {rel}
-msg_unsupported_items_index_schema_want	Skema indeks item {n} tidak didukung (seharusnya {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Paket rak hanya bersifat publik
-msg_stub_template	templat sementara: {e}
-msg_catalogue_manifest_missing_template	Manifes katalog tidak memiliki templat
-msg_template_checksum_mismatch	Checksum templat tidak cocok
-msg_no_template_json_in	Tidak ada template.json di {path}
 msg_currency_scale_overflow	Skala mata uang melebihi batas
 msg_amount_overflow	Jumlah melebihi batas
 msg_money_overflow	Nilai uang melebihi batas
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Nominal tidak valid
 msg_too_many_decimal_places	Terlalu banyak angka desimal
 msg_invalid_percent	Persen tidak valid
 msg_percent_must_be_between_0	Persen harus antara 0 dan 100
-msg_this_template_is_for_not	Templat ini untuk {app}, bukan Khaynjo
-msg_this_template_needs_a_newer	Templat ini memerlukan Khaynjo yang lebih baru — perbarui aplikasi dulu
 msg_windows_did_not_allow_it	Windows tidak mengizinkannya (permintaan admin ditolak)
 msg_the_firewall_rule_was_not	Aturan firewall tidak ditambahkan — tanyakan kepada pengelola akun admin PC ini
 msg_no_admin_prompt_on_this	Tidak ada permintaan admin di komputer ini (pkexec: {e}) — buka TCP {DEFAULT_PORT} dan UDP {DISCOVERY_PORT} di firewall-nya
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Gunakan angka seperti 1 sampai 20
 msg_add_at_most_200_tables	Tambahkan paling banyak 200 meja sekaligus
 msg_stock_move_missing_id	stock.move tidak memiliki id
 msg_stock_ran_out_while_charging	Stok habis saat menagih {product_id}
-msg_read	Baca {path}: {e}
-msg_write	Tulis {path}: {e}
-msg_only_the_owner_can_export	Hanya Pemilik yang dapat mengekspor toko sebagai templat
-msg_is_not_empty	{path} tidak kosong
-msg_scheme_names_an_item_that	Skema {scheme} menyebut item yang sudah tidak ada di menu
-msg_no_usable_template_json_in	Tidak ada template.json yang bisa dipakai di {path}: {e}
-msg_tax_rate_must_be_between_2	Tarif pajak {name}: harus antara 0% dan 100%
-msg_recipe_names_not_in_this	{dish}: resep menyebut {item} — tidak ada di templat ini
-msg_scheme_no_item_named	Skema {scheme}: tidak ada item bernama {name}
-msg_shop_logo	Logo toko: {e}
-msg_unknown_staff_role	Peran staf '{role}' tidak dikenal
-msg_unknown_kot_slip_in_shop	kot_slip '{other}' tidak dikenal di shop_defaults.json
 msg_write_thumb	Tulis gambar mini: {e}
 msg_type_the_amount_first	Ketik nominalnya dulu
 msg_only_one_way_can_be	Hanya satu cara yang boleh dikosongkan (mengambil sisanya)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Tambah konversi satuan
 msg_xtill_adjust_stock	Sesuaikan stok
 msg_xtill_allergens	Alergen
 msg_xtill_amend_sales	Ubah penjualan
-msg_xtill_apply_app_template	Terapkan templat aplikasi
-msg_xtill_apply_shop_defaults	Terapkan bawaan toko
 msg_xtill_apply_start_template	Terapkan templat awal
 msg_xtill_area_picker	Pemilih area
 msg_xtill_ask_for_the_bill	Minta tagihan
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Kosongkan meja
 msg_xtill_frequent_items_settings	Pengaturan item favorit
 msg_xtill_hold_course	Tahan hidangan
 msg_xtill_import_a_branch_day	Impor satu hari cabang
-msg_xtill_import_a_menu_template	Impor templat menu
 msg_xtill_import_aggregator_orders	Impor pesanan agregator
 msg_xtill_import_from_csv	Impor dari CSV
-msg_xtill_import_the_menu_template	Impor templat menu
 msg_xtill_import_transfer	Impor transfer
 msg_xtill_issue_voucher	Terbitkan voucher
 msg_xtill_log_expenses	Catat biaya
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Toko sudah kembali dari Khaynjo Cloud: {n} perubahan diun
 msg_cloud_restore_other_device	Toko ini masih terbuka di perangkat lain. Sampai perangkat itu berhenti, perangkat ini hanya menerima perubahannya.
 msg_cloud_restore_downloading	Mengunduh toko dari Khaynjo Cloud…
 msg_cloud_restore_has_books	Toko ini sudah punya pembukuan sendiri di sini, jadi toko lain tidak bisa dipulihkan ke dalamnya.
+cloud_copy_heading	Salinan cloud
+cloud_copy_help	Hanya pemilik, di Server toko. Ini hanya mengubah salinan cloud; perangkat ini menyimpan semuanya. Hapus riwayat menghapus penjualan, buku besar, dan pergerakan stok sebelum tanggal itu dan menyimpan saldo awal stok dan piutang. Hukum pajak bisa mewajibkan catatan disimpan bertahun-tahun (di India biasanya 6–8): buat cadangan dulu.
+cloud_clear_date_ph	Hapus riwayat cloud sebelum (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN pemilik
+cloud_ctl_confirm_ph	Ketik kata-kata di tombol
+cloud_clear_btn	Hapus riwayat · CLEAR CLOUD
+cloud_photos_btn	Hapus foto · DELETE PHOTOS
+cloud_shop_btn	Hapus toko cloud · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Hanya Server toko yang bisa mengubah salinan cloud-nya.
+msg_cloud_ctl_pin	Masukkan PIN pemilik untuk mengubah salinan cloud.
+msg_cloud_ctl_type	Ketik {word} untuk konfirmasi.
+msg_cloud_ctl_busy	Perangkat lain sedang menulis salinan cloud toko ini, atau perubahan masih dalam perjalanan. Coba lagi dalam satu menit.
+msg_cloud_ctl_working	Mengerjakan salinan cloud…
+msg_cloud_clear_already	Salinan cloud sudah dihapus sampai tanggal itu.
+msg_cloud_clear_date	Masukkan tanggal sebagai YYYY-MM-DD.
+msg_cloud_clear_done	Riwayat cloud sebelum {day} dihapus: {n} entri dihapus, {mb} MB dibebaskan. Perangkat ini menyimpan semuanya.
+msg_cloud_photos_done	{n} foto dihapus dari cloud. Foto tetap ada di perangkat ini.
+msg_cloud_shop_done	Toko cloud dihapus. Toko ini keluar dari cloud dan menyimpan bukunya di sini.
+cloud_mode_restore	Pulihkan di sini
+cloud_mode_view	Lihat saja
+cloud_view_help	Lihat saja membaca toko dari cloud satu layar setiap kali. Tidak ada yang diubah, dan tidak ada yang diunduh ke perangkat ini.
+cloud_view_day_ph	Hari (YYYY-MM-DD), kosongkan untuk hari ini
+cloud_view_prev	Hari sebelumnya
+cloud_view_next	Hari berikutnya
+cloud_view_items_btn	Barang dan stok
+cloud_view_shops_btn	Toko lain
+cloud_view_title	{shop} · lihat saja
+cloud_view_bills_hint	Nota hari ini, terbaru dulu. Ketuk salah satu untuk melihatnya.
+view_takings	{n} nota · {amount}
+view_tax_in	Pajak di dalamnya: {amount}
+view_voided	Dibatalkan: {n} nota, {amount}
+view_refunded	Dikembalikan: {n} nota, {amount}
+view_by_payment	Menurut pembayaran
+view_sold_most	Paling laku
+view_no_bills	Tidak ada nota pada hari ini.
+view_more_bills	Hanya {n} nota terbaru yang ditampilkan.
+view_voided_word	Dibatalkan
+view_refunded_word	Dikembalikan
+view_by	Dibuat oleh {name}
+view_tax_word	Pajak
+view_changes	Perubahan setelah nota
+view_change_amend	Diubah
+view_change_undo	Diurungkan
+view_no_items	Belum ada barang di salinan cloud.
+view_no_category	Tanpa kategori
+msg_view_reading	Membaca dari cloud…

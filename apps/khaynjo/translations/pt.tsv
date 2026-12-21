@@ -26,7 +26,7 @@ settle_cash	Receber em dinheiro
 settle_card	Receber no cartão
 items	Menu e itens
 nav_items	Menu
-items_help	Toque em um item para editá-lo. «Novo item» limpa o formulário. Busque nossos pratos ou use um nome e uma foto próprios, defina um preço (0 é permitido) e depois toque em «Adicionar». As vendas já registradas mantêm o nome com que foram cobradas.
+items_help	Toque em um item para editá-lo. «Novo item» limpa o formulário. As vendas já registradas mantêm o nome com que foram cobradas.
 add_item	Adicionar item
 new_item	Novo item
 adding_item	Adicionando item
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN do dono para remover
 only_owner_remove_server	Só o dono pode remover um servidor
 owner_pin_remove_server	PIN do dono necessário para remover este servidor
 device_setup_help	Este dispositivo pode ser a loja (Servidor) ou um caixa extra (Cliente). Abrir um não apaga o outro. Um Cliente emparelhado lembra a loja — sem código de emparelhamento a cada reinício. Sem Servidor ainda, «Restaurar cópia» abre os livros a partir de um arquivo que você escolher (mesmas verificações da restauração nas Configurações).
-app_template_heading	Modelos de loja
-app_template_blurb	Escolha um menu inicial. Pular deixa a loja vazia.
-app_template_skip	Pular por enquanto
-app_template_status	Servidor pronto — importe um modelo ou pule
-app_template_importing	Aplicando {title}…
-app_template_downloading	Baixando o modelo…
-app_template_download_progress	Baixando… {p}% ({d} / {t})
-app_template_download_paused	Importe novamente para retomar — os arquivos concluídos são mantidos
-app_template_public_hdr	Modelos
-app_template_public_hint	Abra esta seção para carregar a lista (precisa de internet uma vez).
-app_template_code_not_found	Modelo não encontrado
-app_template_need_internet	É preciso ter internet para baixar modelos
-app_template_import_selected	Importar selecionado
-app_template_import	Importar
-app_template_from_device	Importar deste dispositivo
-app_template_from_device_help	Escolha uma pasta que contenha template.json (e, se existir, shop_defaults.json).
-settings_app_tmpl_note	Reimportar apaga as vendas, os KOTs e as contas correntes e depois aplica as configurações de loja do pacote. Modelos só de menu: «Menu» → «Modelos de itens».
-app_template_wipe_warn	Isso apaga os dados de movimentação dos livros (vendas, KOTs, contas correntes) e aplica as configurações de loja do modelo. O menu e a configuração podem mudar. Continuar?
-app_template_wipe_continue	Continuar
-app_template_wipe_cancel	Cancelar
 currency	Moeda
 backup	Cópia de segurança
 use	Usar
@@ -465,15 +445,15 @@ copy_report	Copiar relatório
 counted_cash_ph	Dinheiro contado na gaveta
 country_tax	País e impostos
 tax_chrome	Rótulos de imposto no caixa
-tax_chrome_help	Quando desativado, o balcão de pedidos oculta as linhas de estimativa de GST/imposto e os marcadores de GST incluído no preço. As alíquotas e as configurações de País e imposto continuam — volte a ativar os rótulos quando quiser. Alguns modelos de loja começam com isso desativado.
+tax_chrome_help	Quando desativado, o balcão de pedidos oculta as linhas de estimativa de GST/imposto e os marcadores de GST incluído no preço. As alíquotas e as configurações de País e imposto continuam — volte a ativar os rótulos quando quiser.
 tax_chrome_on	Mostrar
 tax_chrome_off	Ocultar
 tax_invoice_till	Fatura fiscal no caixa
-tax_invoice_help	Quando desativado, as contas saem apenas como Nota de caixa e os botões Fatura fiscal / Nota de caixa ficam ocultos no balcão de pedidos. Alguns modelos de loja começam com isso desativado — ative Mostrar quando quiser para voltar a escolher Fatura fiscal.
+tax_invoice_help	Quando desativado, as contas saem apenas como Nota de caixa e os botões Fatura fiscal / Nota de caixa ficam ocultos no balcão de pedidos.
 tax_invoice_on	Mostrar
 tax_invoice_off	Ocultar
 pay_methods	Métodos de pagamento
-pay_methods_help	Quais botões aparecem em Receber pagamento. Dinheiro sempre fica disponível. Alguns modelos de loja começam só com Dinheiro — volte a ativar UPI / Cartão / Crédito / Dividir aqui.
+pay_methods_help	Quais botões aparecem em Receber pagamento. Dinheiro sempre fica disponível.
 create_backup	Criar cópia de segurança
 credit_limit_heading	Limite de crédito (parte selecionada / nomeada)
 delete_party	Excluir parte selecionada
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Na cozinha
 floor_eating	Comendo
 new_category_row	Nova categoria — criada ao salvar o item
 your_category	Sua categoria
-suggested_category	Sugerida — dos nossos pratos
 category_search_ph	Categoria — procure a sua ou digite uma nova
 line_sent_state	Enviado à cozinha
 cancel_item_short	Cancelar
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Preço ({tax} incluído)
 cancel_needs_table	Abra este pedido pelo Salão (uma mesa) para cancelar depois que ele já foi para a cozinha — os KOTs do balcão continuam no pedido até você receber o pagamento
 taxable_value	Valor tributável
 gst_inside_price_note	({tax} incluído)
-template_need_download	Baixe a estante pública de fotos de pratos (~1.459 pratos) e depois importe para o seu cardápio os nomes que faltam.
-template_info	{c} categorias e {d} pratos com fotos, prontos. Preço inicial ₹0 — defina o seu depois.
-template_importing	Importando o cardápio…
 template_import_progress	Importando… {d}/{t}
-template_done	Todos os pratos do modelo já estão no seu cardápio.
-template_imported	Adicionados {d} pratos e {c} categorias — defina os preços nesta tela
-client_template_imported	Adicionados {d} pratos e {c} categorias de {title}
 resv_heading	Reservas
 resv_name_ph	Nome do cliente
 resv_phone_ph	Telefone (opcional)
@@ -1243,9 +1216,6 @@ money_lane_bill	Conta: {lane}
 sel_copy	Copiar
 sel_select_all	Selecionar tudo
 sel_copied	Copiado
-items_tmpl_khaynjo	Modelo de itens Khaynjo
-items_tmpl_named	Modelo {name}
-app_tmpl_named	Modelo do app {name}
 stamp_on	Carimbo: cadastrado
 pay_qr_on	QR de pagamento: cadastrado
 pay_qr_off	QR de pagamento: nenhum
@@ -1254,9 +1224,6 @@ printers_found_none	Nenhuma impressora encontrada.
 nav_loading	Carregando…
 kot_copy_from	Copiar de
 kot_copy_from_help	Copia o tamanho, a espessura e o alinhamento de cada linha daquele tipo para este. Este tipo mantém seu próprio banner, prefixo de item e tachado. Salve o formato KOT para manter.
-items_tmpl_heading	Modelos de itens
-items_tmpl_help	Pratos, categorias e fotos para o seu cardápio. As configurações da loja e a equipe continuam como estão.
-public_tmpl_help	Cardápios iniciais que qualquer pessoa pode baixar. Precisa de internet uma vez.
 msg_storage_not_ready	Armazenamento indisponível
 msg_storage_restart	Armazenamento indisponível — reinicie o app
 msg_staff_name_needed	Digite um nome ou usuário da equipe, ou escolha na lista
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} alteração(ões) ainda sem cópia de segurança.
 msg_cloud_waiting_to_apply	{n} alteração(ões) da nuvem à espera de serem aplicadas.
 msg_cloud_unsent_and_waiting	{unsent} por enviar localmente, {n} à espera de serem aplicadas a partir da nuvem.
 msg_cloud_sync_sent_received	Sincronização na nuvem: enviadas {n} · recebidas {total} · {state}
-msg_cloud_plan_live_size	Nuvem em tempo real · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Nuvem em tempo real · {gb} GB
 msg_cloud_plan_live	Nuvem em tempo real
 msg_cloud_plan_paid_until	Plano na nuvem desta loja: {plan}, pago até {date}.
 msg_cloud_plan_open_ended	Plano na nuvem desta loja: {plan}.
 msg_cloud_plan_in_grace	O plano na nuvem desta loja terminou em {date}. A cópia de segurança continua durante pouco tempo; renove-o na «Loja na nuvem».
+msg_cloud_storage_near	O armazenamento na nuvem desta loja está quase cheio ({used} de {quota} GB). Compre mais GB na «Loja na nuvem» antes que encha.
+msg_cloud_storage_full	O armazenamento na nuvem desta loja está cheio ({used} de {quota} GB). A cópia de segurança continua; compre mais GB na «Loja na nuvem».
+msg_cloud_copies_slowed	As transferências completas desta loja a partir da nuvem para este ano esgotaram-se: as próximas transferências completas serão mais lentas até à renovação do plano. A sincronização normal não é afetada.
 msg_did_not_finish_a_page	"{name}" não terminou uma página
 msg_did_not_finish_the_job	"{name}" não terminou o trabalho
 msg_did_not_start_a_page	"{name}" não iniciou uma página
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	O PrintManager do Android recusou o t
 msg_android_printmanager_refused_the_job	O PrintManager do Android recusou o trabalho
 msg_android_has_no_system_printer	O Android não tem drivers de impressora do sistema para comandas de cozinha — use um endereço de rede (host:9100) em «Configurações» → «Impressoras»
 msg_android_print_service_is_only	O serviço de impressão do Android só existe no Android
-msg_app_template_is_not_offered	O modelo do app não está disponível agora
 msg_area_order_saved	Ordem das áreas salva
 msg_at_most_custom_bill_lines	No máximo {n} linhas personalizadas na conta
 msg_at_most_custom_kot_lines	No máximo {n} linhas personalizadas no KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Excluindo o backup na nuvem…
 msg_device_gone	Dispositivo desconectado
 msg_diagnostics_level	Nível de diagnóstico: {level}
 msg_diagnostics_not_ready	Diagnóstico não está pronto
-msg_downloaded_shelf_is_empty	A prateleira de baixados está vazia
 msg_encode_webp	Codificar WebP: {e}
 msg_enter_seconds_as_a_number	Digite os segundos como número (3–60)
 msg_factor_must_be_a_number	O fator deve ser um número > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Nome do cliente obrigatório
 msg_guests_can_t_be_negative	O número de pessoas não pode ser negativo
 msg_guests_must_be_a_whole	O número de pessoas deve ser um número inteiro
 msg_icon_selected_tap_save_brand	Ícone selecionado — toque em «Salvar marca»
-msg_importing_the_menu_template_on	Importando o modelo de cardápio no dispositivo da loja…
 msg_items_must_be_a_number	Os itens devem ser um número (1–100)
 msg_local_wipe_done_cloud_delete	Limpeza local concluída; excluir na nuvem requer uma sessão iniciada
 msg_login_saved_for	Login salvo para {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR de pagamento removido
 msg_photo_selected	Foto selecionada: {file}
 msg_pick_a_category_first	Escolha uma categoria primeiro
 msg_pick_a_party_first_parties	Escolha um contato primeiro (aba «Contatos»)
-msg_pick_a_public_template	Escolha um modelo público
 msg_pick_a_staff_member_to	Escolha um funcionário para copiar — não o «Dono»
-msg_pick_a_template	Escolha um modelo
 msg_pick_who_to_edit_first	Escolha primeiro quem editar — depois «Remover selecionado»
 msg_picker_cancelled	Seleção cancelada
 msg_preset	Predefinição: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} não aceitou a comanda inteira
 msg_empty_file	Arquivo vazio
 msg_unknown_guest_list	Lista de convidados desconhecida '{other}'
 msg_party_not_found	Contato não encontrado
-msg_unknown_menu_template	Modelo de cardápio desconhecido '{template_id}'
 msg_csv_must_be_utf_8	O CSV precisa ser texto UTF-8
 msg_unknown_bank_movement	Movimento bancário desconhecido
 msg_branch_not_found	Filial não encontrada
 msg_only_owner_or_admin_can	Só o Dono ou o Administrador pode limpar o histórico
 msg_that_item_is_no_longer	Esse item não está mais em Itens
-msg_private_code_must_be_digits	O código privado precisa ter {PRIVATE_CODE_LEN} dígitos
-msg_private_code_must_be_digits_2	O código privado só pode ter dígitos
-msg_unsupported_catalogue_index_schema_want	Esquema de índice do catálogo {n} não suportado (esperado {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Esquema de manifesto do catálogo {n} não suportado (esperado {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Falta o id no manifesto do catálogo
-msg_catalogue_manifest_missing_title	Falta o título no manifesto do catálogo
-msg_template_id_required	Id do modelo obrigatório
-msg_unsafe_catalogue_path	Caminho de catálogo inseguro '{rel}'
-msg_download_state	estado do download: {e}
-msg_checksum_mismatch	Soma de verificação não confere: {rel}
-msg_unsupported_items_index_schema_want	Esquema de índice de itens {n} não suportado (esperado {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Os pacotes da prateleira são apenas públicos
-msg_stub_template	modelo provisório: {e}
-msg_catalogue_manifest_missing_template	Falta o modelo no manifesto do catálogo
-msg_template_checksum_mismatch	Soma de verificação do modelo não confere
-msg_no_template_json_in	Nenhum template.json em {path}
 msg_currency_scale_overflow	Estouro na escala da moeda
 msg_amount_overflow	Estouro no valor
 msg_money_overflow	Estouro no valor em dinheiro
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Valor inválido
 msg_too_many_decimal_places	Casas decimais demais
 msg_invalid_percent	Porcentagem inválida
 msg_percent_must_be_between_0	A porcentagem precisa estar entre 0 e 100
-msg_this_template_is_for_not	Este modelo é para {app}, não para o Khaynjo
-msg_this_template_needs_a_newer	Este modelo precisa de um Khaynjo mais novo — atualize o app primeiro
 msg_windows_did_not_allow_it	O Windows não permitiu (o pedido de administrador foi recusado)
 msg_the_firewall_rule_was_not	A regra do firewall não foi adicionada — peça a quem cuida da conta de administrador deste PC
 msg_no_admin_prompt_on_this	Não há pedido de administrador neste computador (pkexec: {e}) — abra TCP {DEFAULT_PORT} e UDP {DISCOVERY_PORT} no firewall dele
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Use números como 1 a 20
 msg_add_at_most_200_tables	Adicione no máximo 200 mesas por vez
 msg_stock_move_missing_id	falta o id em stock.move
 msg_stock_ran_out_while_charging	O estoque acabou ao cobrar {product_id}
-msg_read	Ler {path}: {e}
-msg_write	Gravar {path}: {e}
-msg_only_the_owner_can_export	Só o Dono pode exportar a loja como modelo
-msg_is_not_empty	{path} não está vazio
-msg_scheme_names_an_item_that	O programa {scheme} cita um item que não está mais no cardápio
-msg_no_usable_template_json_in	Nenhum template.json utilizável em {path}: {e}
-msg_tax_rate_must_be_between_2	Alíquota {name}: precisa estar entre 0% e 100%
-msg_recipe_names_not_in_this	{dish}: a receita cita {item} — não está neste modelo
-msg_scheme_no_item_named	Programa {scheme}: nenhum item chamado {name}
-msg_shop_logo	Logo da loja: {e}
-msg_unknown_staff_role	Função de equipe desconhecida '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip desconhecido '{other}' em shop_defaults.json
 msg_write_thumb	Gravar miniatura: {e}
 msg_type_the_amount_first	Digite o valor primeiro
 msg_only_one_way_can_be	Só uma forma pode ficar em branco (ela fica com o restante)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Adicionar conversão de unidade
 msg_xtill_adjust_stock	Ajustar estoque
 msg_xtill_allergens	Alérgenos
 msg_xtill_amend_sales	Alterar vendas
-msg_xtill_apply_app_template	Aplicar modelo de app
-msg_xtill_apply_shop_defaults	Aplicar padrões da loja
 msg_xtill_apply_start_template	Aplicar modelo inicial
 msg_xtill_area_picker	Seletor de área
 msg_xtill_ask_for_the_bill	Pedir a conta
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Liberar a mesa
 msg_xtill_frequent_items_settings	Configurações de itens frequentes
 msg_xtill_hold_course	Segurar prato
 msg_xtill_import_a_branch_day	Importar um dia de filial
-msg_xtill_import_a_menu_template	Importar um modelo de cardápio
 msg_xtill_import_aggregator_orders	Importar pedidos de agregador
 msg_xtill_import_from_csv	Importar de CSV
-msg_xtill_import_the_menu_template	Importar o modelo de cardápio
 msg_xtill_import_transfer	Importar transferência
 msg_xtill_issue_voucher	Emitir vale
 msg_xtill_log_expenses	Registrar despesas
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	A loja voltou do Khaynjo Cloud: {n} alteração(ões) bai
 msg_cloud_restore_other_device	Esta loja ainda está aberta em outro aparelho. Até esse aparelho parar, este só recebe as alterações dele.
 msg_cloud_restore_downloading	Baixando a loja do Khaynjo Cloud…
 msg_cloud_restore_has_books	Esta loja já tem seus próprios livros aqui, então outra loja não pode ser restaurada nela.
+cloud_copy_heading	Cópia na nuvem
+cloud_copy_help	Só o proprietário, no Server da loja. Isto altera só a cópia na nuvem; este dispositivo guarda tudo. Limpar o histórico remove vendas, livros e movimentos de estoque antes da data e mantém saldos de abertura de estoque e dívidas. A lei fiscal pode exigir guardar registros por anos (na Índia normalmente 6–8): faça um backup primeiro.
+cloud_clear_date_ph	Limpar o histórico na nuvem antes de (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN do proprietário
+cloud_ctl_confirm_ph	Digite as palavras do botão
+cloud_clear_btn	Limpar histórico · CLEAR CLOUD
+cloud_photos_btn	Excluir fotos · DELETE PHOTOS
+cloud_shop_btn	Excluir loja na nuvem · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Só o Server da loja pode alterar a cópia na nuvem.
+msg_cloud_ctl_pin	Digite o PIN do proprietário para alterar a cópia na nuvem.
+msg_cloud_ctl_type	Digite {word} para confirmar.
+msg_cloud_ctl_busy	Outro dispositivo está gravando a cópia na nuvem desta loja, ou ainda há alterações a caminho. Tente de novo daqui a um minuto.
+msg_cloud_ctl_working	Trabalhando na cópia na nuvem…
+msg_cloud_clear_already	A cópia na nuvem já está limpa até essa data.
+msg_cloud_clear_date	Digite a data como YYYY-MM-DD.
+msg_cloud_clear_done	Histórico na nuvem antes de {day} limpo: {n} registros removidos, {mb} MB liberados. Este dispositivo guarda tudo.
+msg_cloud_photos_done	{n} fotos excluídas da nuvem. Elas continuam neste dispositivo.
+msg_cloud_shop_done	Loja na nuvem excluída. Esta loja saiu da nuvem e guarda seus livros aqui.
+cloud_mode_restore	Restaurar aqui
+cloud_mode_view	Só ver
+cloud_view_help	Só ver lê a loja na nuvem, uma tela por vez. Nada é alterado e nada é baixado para este dispositivo.
+cloud_view_day_ph	Dia (YYYY-MM-DD), vazio para hoje
+cloud_view_prev	Dia anterior
+cloud_view_next	Próximo dia
+cloud_view_items_btn	Itens e estoque
+cloud_view_shops_btn	Outras lojas
+cloud_view_title	{shop} · só ver
+cloud_view_bills_hint	Contas do dia, as mais novas primeiro. Toque em uma para ver.
+view_takings	{n} contas · {amount}
+view_tax_in	Imposto incluído: {amount}
+view_voided	Canceladas: {n} contas, {amount}
+view_refunded	Reembolsadas: {n} contas, {amount}
+view_by_payment	Por forma de pagamento
+view_sold_most	Mais vendidos
+view_no_bills	Nenhuma conta neste dia.
+view_more_bills	Só as {n} contas mais novas aparecem.
+view_voided_word	Cancelada
+view_refunded_word	Reembolsada
+view_by	Feita por {name}
+view_tax_word	Imposto
+view_changes	Mudanças depois da conta
+view_change_amend	Alterada
+view_change_undo	Desfeita
+view_no_items	Ainda não há itens na cópia na nuvem.
+view_no_category	Sem categoria
+msg_view_reading	Lendo da nuvem…

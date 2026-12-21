@@ -64,10 +64,11 @@ import {
   withoutPendingConfirm,
 } from "./catalog.js";
 
-assert.equal(CLOUD_CATALOG.length, 3);
+// Live cloud only (2026-12-21): offline use is a statement, not a plan,
+// and there is no Custom quote card.
 assert.deepEqual(
   CLOUD_CATALOG.map((p) => p.id),
-  ["free", "live_cloud", "custom"]
+  ["live_cloud"]
 );
 assert.ok(CLOUD_CATALOG.find((p) => p.id === "live_cloud").sellable);
 assert.ok(
@@ -79,12 +80,13 @@ assert.equal(
   undefined,
   "support_only must not appear on the shop (removed from self-serve)"
 );
-assert.ok(CLOUD_CATALOG.find((p) => p.id === "custom").quoteOnly);
-assert.ok(!CLOUD_CATALOG.find((p) => p.id === "free").sellable);
-// 15 units × 66_667 = 1_000_005 (₹10,000.05); speed∶data 1∶2 at the floor.
-assert.equal(minLivePaise(), 1_000_005);
-assert.equal(liveCloudPaise(10, 2.5), 1_000_005);
-assert.equal(liveCloudPaise(11, 3.0), 17 * 66_667);
+// Quota only (2026-12-21): ₹5,000 for 10 GB, ₹300 per extra GB; speed is
+// never priced.
+assert.equal(minLivePaise(), 500_000);
+assert.equal(liveCloudPaise(10, 2.5), 500_000);
+assert.equal(liveCloudPaise(11, 3.0), 530_000);
+assert.equal(liveCloudPaise(11, 50), 530_000);
+assert.equal(liveCloudPaise(5), 500_000, "never under the minimum");
 assert.equal(PRICING.stepQuotaGb, 1);
 assert.equal(PRICING.stepSpeedMbps, 0.5);
 // Shown in whole rupees, as CLOUD_PLANS.md § 2.2 quotes them and the app
@@ -92,13 +94,13 @@ assert.equal(PRICING.stepSpeedMbps, 0.5);
 // "from ₹10,000/yr" on the same page, never ₹10,000.05. The charge itself
 // still follows the unit formula above.
 assert.equal(formatInrPaise(1_000_005), "₹10,000/yr ex-tax");
-assert.equal(formatInrPaise(liveCloudPaise(25, 2.5)), "₹20,000/yr ex-tax");
+assert.equal(formatInrPaise(liveCloudPaise(25, 2.5)), "₹9,500/yr ex-tax");
 assert.equal(formatInrPaise(1_666_675), "₹16,667/yr ex-tax");
 assert.equal(formatInrPaise(123_456_789_00), "₹12,34,56,789/yr ex-tax");
 assert.equal(formatInrPaise(null), "Quote");
 assert.ok(
-  !/\bLAN\b/i.test(CLOUD_CATALOG.find((p) => p.id === "free").blurb),
-  "free blurb must not mention LAN (shop copy)"
+  CLOUD_CATALOG.every((p) => !/\bLAN\b/i.test(p.blurb)),
+  "shop copy must not mention LAN"
 );
 
 const shopA = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
@@ -120,7 +122,7 @@ let cart = mergeShopCartLine([], {
   booksId: shopA,
   quotaGb: 10,
   speedMbps: 2.5,
-  priceInrPaise: 1_000_005,
+  priceInrPaise: 500_000,
 });
 assert.equal(cart.ok, true);
 cart = mergeShopCartLine(cart.lines, {
@@ -177,14 +179,14 @@ assert.equal(validBooksId(shopA.replace(/-/g, "")), "", "only the hyphenated for
     booksId: shopA,
     quotaGb: 10,
     speedMbps: 2.5,
-    priceInrPaise: 1_000_005,
+    priceInrPaise: 500_000,
   });
   c = mergeShopCartLine(c.lines, {
     offer: "live_cloud",
     booksId: ` ${shopAUpper} `,
     quotaGb: 20,
     speedMbps: 3,
-    priceInrPaise: 1_230_000,
+    priceInrPaise: 800_000,
   });
   assert.equal(c.lines.length, 1, "the same shop in another letter case is the same line");
   assert.equal(c.lines[0].booksId, shopA, "ids are stored normalised");
@@ -202,7 +204,7 @@ assert.equal(validBooksId(shopA.replace(/-/g, "")), "", "only the hyphenated for
     booksId: shopA,
     quotaGb: 10,
     speedMbps: 2.5,
-    priceInrPaise: 1_000_005,
+    priceInrPaise: 500_000,
   });
   assert.deepEqual(live.lines.map((l) => l.offer), ["live_cloud"]);
 }
@@ -221,7 +223,7 @@ assert.equal(validBooksId(shopA.replace(/-/g, "")), "", "only the hyphenated for
     booksId: shopA,
     quotaGb: 10,
     speedMbps: 2.5,
-    priceInrPaise: 1_000_005,
+    priceInrPaise: 500_000,
   });
   assert.deepEqual(withLive.lines.map((l) => l.offer), ["live_cloud"]);
 }
@@ -272,8 +274,8 @@ assert.equal(shopBooksStorageKey("khaynjo"), "kumkaj.cloud.shop.books.khaynjo");
 assert.notEqual(cartStorageKey("khaynjo"), shopBooksStorageKey("khaynjo"));
 
 // --- The stored cart is validated when read (W-5) -------------------------
-const liveA = { offer: "live_cloud", booksId: shopA, quotaGb: 20, speedMbps: 3, priceInrPaise: 1_230_000 };
-const liveB = { offer: "live_cloud", booksId: shopB, quotaGb: 10, speedMbps: 2.5, priceInrPaise: 1_000_005 };
+const liveA = { offer: "live_cloud", booksId: shopA, quotaGb: 20, speedMbps: 3, priceInrPaise: 800_000 };
+const liveB = { offer: "live_cloud", booksId: shopB, quotaGb: 10, speedMbps: 2.5, priceInrPaise: 500_000 };
 const supportC = { offer: "support_only", booksId: shopC, priceInrPaise: 300_000 };
 const supportAny = { offer: "support_only", priceInrPaise: 300_000 };
 assert.deepEqual(parseStoredCart(null), []);
@@ -298,7 +300,7 @@ assert.deepEqual(
       { ...liveA, priceInrPaise: -1 },
       { ...liveA, booksId: "x" },
       { ...liveA, booksId: 12 },
-      { offer: "live_cloud", quotaGb: 10, speedMbps: 2.5, priceInrPaise: 1_000_005 },
+      { offer: "live_cloud", quotaGb: 10, speedMbps: 2.5, priceInrPaise: 500_000 },
       { offer: "support_only", booksId: "half-an-id", priceInrPaise: 300_000 },
       { offer: "support_only" },
     ])
@@ -498,7 +500,7 @@ assert.deepEqual(
   assert.equal(cartLineForRequest([{ ...liveA, speedMbps: 3.5 }], askedA), null, "another speed");
   // Compared after snapping, on both sides.
   const handMade = checkoutRequestFromSearch(`?checkout=live_cloud&gb=10.6&mbps=2.7&books=${shopAUpper}`);
-  const snappedA = { ...liveA, quotaGb: 11, speedMbps: 2.5 };
+  const snappedA = { ...liveA, quotaGb: 11, speedMbps: 2.5, priceInrPaise: 530_000 };
   assert.deepEqual(cartLineForRequest([snappedA], handMade), snappedA, "gb=10.6&mbps=2.7 is the 11 GB · 2.5 Mbps line");
   assert.equal(cartLineForRequest([liveA, supportC], handMade), null, "a hand-made link for a line not in the cart");
   assert.deepEqual(cartLineForRequest([{ ...liveA, quotaGb: 20.2 }], askedA), { ...liveA, quotaGb: 20.2 });
@@ -524,7 +526,7 @@ assert.deepEqual(
   assert.deepEqual(paid, { offer: "live_cloud", booksId: shopA, quotaGb: 20, speedMbps: 3 }, "what was sent is what is paid");
   assert.deepEqual(removePaidCartLine([liveA, liveB], paid), [liveB]);
   // Another tab changed A to 100 GB while 20 GB was being paid: it stays.
-  const upgraded = { ...liveA, quotaGb: 100, priceInrPaise: 3_630_000 };
+  const upgraded = { ...liveA, quotaGb: 100, priceInrPaise: 3_200_000 };
   assert.deepEqual(removePaidCartLine([upgraded, liveB], paid), [upgraded, liveB], "the 100 GB line is still to pay");
   assert.deepEqual(removePaidCartLine([{ ...liveA, speedMbps: 5 }], paid), [{ ...liveA, speedMbps: 5 }]);
   assert.deepEqual(removePaidCartLine([liveB], paid), [liveB], "a line already gone removes nothing");
@@ -1022,7 +1024,7 @@ assert.ok(confirmFailureText(404, "checkout_not_found")[1].includes("{ref}"), "t
   assert.equal(paid.plan[0], "acct_plan_until");
   assert.equal(paid.plan[2].date, "2027-03-01");
   assert.equal(paid.plan[2].plan.key, "shop_live_line");
-  assert.deepEqual(paid.plan[2].plan.values, { gb: "20", mbps: "5" });
+  assert.deepEqual(paid.plan[2].plan.values, { gb: "20" }, "speed is not sold: the line names the quota only");
   assert.equal(shopRowView({ books_id: shopA, entitlement: { ...live, state: "grace" } }).plan[0], "acct_shop_grace");
   assert.equal(shopRowView({ books_id: shopA, entitlement: { ...live, state: "retrieve_only" } }).plan[0], "acct_shop_retrieve_only");
   assert.equal(shopRowView({ books_id: shopA, entitlement: { ...live, state: "ended" } }).plan[0], "acct_shop_ended");

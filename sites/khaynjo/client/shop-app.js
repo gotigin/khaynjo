@@ -1,4 +1,4 @@
-// Khaynjo Cloud shop — configure quota + speed, or Custom.
+// Khaynjo Cloud shop — choose the storage quota, or Custom.
 import {
   CLOUD_CATALOG,
   PRICING,
@@ -26,7 +26,6 @@ import {
   serializeCart,
   shopRowView,
   snapQuotaGb,
-  snapSpeedMbps,
 } from "../../_shared/shop/catalog.js";
 
 const $ = (id) => document.getElementById(id);
@@ -74,7 +73,8 @@ const BOOKS_KEY = booksFieldKey();
 let memoryCart = null;
 let storageWarned = false;
 let liveGb = PRICING.minQuotaGb;
-let liveMbps = PRICING.minSpeedMbps;
+/** Speed is not sold (2026-12-21): every line carries the old minimum. */
+const liveMbps = PRICING.minSpeedMbps;
 let shopBooksId = "";
 /** The signed-in account's shops (`shopRowView` rows), or null when nobody
  * is signed in or the list could not be read: then the Books id box shows. */
@@ -171,15 +171,12 @@ function showMsg(el, text, kind) {
   el.classList.toggle("shop-ok", kind === "ok");
 }
 
-// The sliders and the account page snap with the same two functions; the
-// sliders also stop at this site's maxima (PRICING here carries them).
-const snapMbps = (v) => snapSpeedMbps(v, PRICING);
+// The slider and the account page snap with the same function; the slider
+// also stops at this site's maximum (PRICING here carries it).
 const snapGb = (v) => snapQuotaGb(v, PRICING);
 
-function liveLineLabel(gb, mbps, booksId) {
-  const base = T("shop_live_line", "Live cloud · {gb} GB · {mbps} Mbps")
-    .replace("{gb}", String(gb))
-    .replace("{mbps}", String(mbps));
+function liveLineLabel(gb, booksId) {
+  const base = T("shop_live_line", "Live cloud · {gb} GB").replace("{gb}", String(gb));
   const id = normalizeBooksId(booksId);
   return id ? `${base} · ${id.slice(0, 8)}` : base;
 }
@@ -187,7 +184,7 @@ function liveLineLabel(gb, mbps, booksId) {
 /** A cart line's words (text, never HTML). */
 function lineLabel(line) {
   if (line.offer === "live_cloud") {
-    return liveLineLabel(line.quotaGb, line.speedMbps, line.booksId);
+    return liveLineLabel(line.quotaGb, line.booksId);
   }
   return planTitle(
     CLOUD_CATALOG.find((p) => p.id === line.offer) || { id: line.offer, title: line.offer }
@@ -283,15 +280,10 @@ function paintCatalog() {
             <strong id="shop-gb-val">${liveGb}</strong>
           </label>
           <input type="range" id="shop-gb" min="${PRICING.minQuotaGb}" max="${PRICING.maxQuotaGb}" step="${PRICING.stepQuotaGb}" value="${liveGb}" />
-          <label class="shop-slider-label">
-            <span>${T("shop_speed_label", "Speed (Mbps)")}</span>
-            <strong id="shop-mbps-val">${liveMbps}</strong>
-          </label>
-          <input type="range" id="shop-mbps" min="${PRICING.minSpeedMbps}" max="${PRICING.maxSpeedMbps}" step="${PRICING.stepSpeedMbps}" value="${liveMbps}" />
-          <p class="shop-price" id="shop-live-price">${priceText(liveCloudPaise(liveGb, liveMbps))}</p>
+          <p class="shop-price" id="shop-live-price">${priceText(liveCloudPaise(liveGb))}</p>
           <p class="shop-hint">${T(
             "shop_configure_hint",
-            "₹666.67/GB + ₹1,333.34/Mbps (ex-tax); min ₹10,000/yr at 10 GB · 2.5 Mbps. Tax at checkout."
+            "₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout."
           )}</p>
         </div>
       `;
@@ -310,7 +302,7 @@ function paintCatalog() {
           booksId: shopBooksId,
           quotaGb: liveGb,
           speedMbps: liveMbps,
-          priceInrPaise: liveCloudPaise(liveGb, liveMbps),
+          priceInrPaise: liveCloudPaise(liveGb),
         })
       );
       actions.appendChild(btn);
@@ -365,24 +357,18 @@ function paintCatalog() {
 
 function wireConfigure(card) {
   const gb = card.querySelector("#shop-gb");
-  const mbps = card.querySelector("#shop-mbps");
   const books = card.querySelector("#shop-books-id") || card.querySelector("#shop-books-pick");
   const gbVal = card.querySelector("#shop-gb-val");
-  const mbpsVal = card.querySelector("#shop-mbps-val");
   const priceEl = card.querySelector("#shop-live-price");
   const sync = () => {
     liveGb = snapGb(gb.value);
-    liveMbps = snapMbps(mbps.value);
     shopBooksId = String(books?.value || "").trim();
     keepBooksId(shopBooksId);
     gb.value = String(liveGb);
-    mbps.value = String(liveMbps);
     if (gbVal) gbVal.textContent = String(liveGb);
-    if (mbpsVal) mbpsVal.textContent = String(liveMbps);
-    if (priceEl) priceEl.textContent = priceText(liveCloudPaise(liveGb, liveMbps));
+    if (priceEl) priceEl.textContent = priceText(liveCloudPaise(liveGb));
   };
   gb?.addEventListener("input", sync);
-  mbps?.addEventListener("input", sync);
   books?.addEventListener("input", sync);
   books?.addEventListener("change", sync);
 }

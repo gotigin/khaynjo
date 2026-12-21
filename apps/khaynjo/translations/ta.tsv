@@ -26,7 +26,7 @@ settle_cash	ரொக்கம் செலுத்து
 settle_card	அட்டையால் செலுத்து
 items	மெனு & பொருட்கள்
 nav_items	மெனு
-items_help	உருப்படியைத் தட்டி திருத்தவும். «புதிய பொருள்» படிவத்தை அழிக்கும். எங்கள் உணவைத் தேடுங்கள் அல்லது சொந்த பெயர்/படம் எழுதி விலை வைக்கவும் (0 சரி), பிறகு «பொருள் சேர்». ஏற்கனவே பதிவான விற்பனை அன்று வசூலித்த பெயரிலேயே இருக்கும்.
+items_help	உருப்படியைத் தட்டி திருத்தவும். «புதிய பொருள்» படிவத்தை அழிக்கும். ஏற்கனவே பதிவான விற்பனை அன்று வசூலித்த பெயரிலேயே இருக்கும்.
 add_item	பொருள் சேர்
 new_item	புதிய பொருள்
 adding_item	புதிய பொருள் சேர்க்கிறது
@@ -342,26 +342,6 @@ server_remove_pin_ph	சேவையகத்தை நீக்க Owner PIN
 only_owner_remove_server	சேவையகத்தை Owner மட்டுமே நீக்கலாம்
 owner_pin_remove_server	சேவையகத்தை நீக்க Owner PIN வேண்டும்
 device_setup_help	இந்த சாதனம் கடை (சேவையகம்) அல்லது கூடுதல் டில் (கிளையன்ட்) ஆகலாம். ஒன்றைத் திறப்பதால் மற்றது அழியாது. இணைந்த கிளையன்ட் கடையை நினைவில் வைக்கும் — ஒவ்வொரு மறுதொடக்கத்திலும் இணைப்புக் குறியீடு வேண்டாம். இன்னும் சேவையகம் இல்லையெனில் «காப்புப்பிரதியை மீட்டமை» நீங்கள் தேர்ந்த கோப்பிலிருந்து கணக்குகளைத் திறக்கும் (சரிபார்ப்பு அமைப்புகள் மீட்டமைப்பைப் போன்றது).
-app_template_heading	கடை வார்ப்புருக்கள்
-app_template_blurb	ஒரு தொடக்க பட்டியலைத் தேர்ந்தெடுக்கவும். தவிர்த்தால் கடை காலியாக இருக்கும்.
-app_template_skip	இப்போதைக்குத் தவிர்
-app_template_status	சர்வர் தயார் — ஒரு வார்ப்புருவை இறக்குமதி செய்யவும், அல்லது தவிர்க்கவும்
-app_template_importing	{title} பயன்படுத்தப்படுகிறது…
-app_template_downloading	வார்ப்புரு பதிவிறக்கப்படுகிறது…
-app_template_download_progress	பதிவிறக்குகிறது… {p}% ({d} / {t})
-app_template_download_paused	தொடர மீண்டும் இறக்குமதி செய்யவும் — முடிந்த கோப்புகள் வைக்கப்படும்
-app_template_public_hdr	வார்ப்புருக்கள்
-app_template_public_hint	பட்டியலை ஏற்ற இந்தப் பகுதியைத் திறக்கவும் (ஒருமுறை இணையம் வேண்டும்).
-app_template_code_not_found	வார்ப்புரு கிடைக்கவில்லை
-app_template_need_internet	வார்ப்புருக்களைப் பதிவிறக்க இணையம் தேவை
-app_template_import_selected	தேர்ந்தெடுத்ததை இறக்குமதி செய்
-app_template_import	இறக்குமதி செய்
-app_template_from_device	இந்தச் சாதனத்திலிருந்து இறக்குமதி செய்
-app_template_from_device_help	template.json உள்ள கோப்புறையைத் தேர்ந்தெடுக்கவும் (shop_defaults.json இருந்தால் அதுவும்).
-settings_app_tmpl_note	மீண்டும் இறக்குமதி செய்தால் விற்பனை, KOT, கணக்கேடுகள் அழிக்கப்படும்; பிறகு பேக்கின் கடை அமைப்புகள் பொருந்தும். மெனு மட்டும் உள்ள வார்ப்புருக்கள்: «மெனு» → «உருப்படி வார்ப்புருக்கள்».
-app_template_wipe_warn	இது கணக்குப் புத்தகங்களின் வர்த்தகத் தரவை (விற்பனை, KOT, கணக்கேடுகள்) அழித்து, வார்ப்புருவின் கடை அமைப்புகளைப் பொருத்தும். மெனுவும் அமைப்பும் மாறலாம். தொடரவா?
-app_template_wipe_continue	தொடரவும்
-app_template_wipe_cancel	ரத்து
 currency	நாணயம்
 backup	காப்புப்பிரதி
 use	பயன்படுத்து
@@ -465,15 +445,15 @@ copy_report	அறிக்கையை நகல்
 counted_cash_ph	டிராயரில் எண்ணிய ரொக்கம்
 country_tax	நாடு & வரி
 tax_chrome	டில்லில் வரி லேபிள்கள்
-tax_chrome_help	அணைக்கப்பட்டிருக்கும்போது, ஆர்டர் மேசை GST/வரி மதிப்பீட்டு வரிகளையும் விலையில்-GST இடப்பிடிகளையும் மறைக்கும். வரி விகிதங்களும் நாடு மற்றும் வரி அமைப்புகளும் இருக்கும் — எப்போது வேண்டுமானாலும் லேபிள்களை மீண்டும் இயக்கவும். சில கடை வார்ப்புருக்கள் இதை அணைத்தபடி தொடங்குகின்றன.
+tax_chrome_help	அணைக்கப்பட்டிருக்கும்போது, ஆர்டர் மேசை GST/வரி மதிப்பீட்டு வரிகளையும் விலையில்-GST இடப்பிடிகளையும் மறைக்கும். வரி விகிதங்களும் நாடு மற்றும் வரி அமைப்புகளும் இருக்கும் — எப்போது வேண்டுமானாலும் லேபிள்களை மீண்டும் இயக்கவும்.
 tax_chrome_on	காட்டு
 tax_chrome_off	மறை
 tax_invoice_till	டில்லில் வரி விலைப்பட்டியல்
-tax_invoice_help	அணைக்கப்பட்டிருக்கும்போது, பில்கள் பண மெமோ மட்டுமே, ஆர்டர் மேசையில் வரி விலைப்பட்டியல் / பண மெமோ பொத்தான்கள் மறைக்கப்படும். சில கடை வார்ப்புருக்கள் இதை அணைத்தபடி தொடங்குகின்றன — வரி விலைப்பட்டியலை மீண்டும் தேர்வு செய்ய காட்டு என்பதை எப்போது வேண்டுமானாலும் இயக்கவும்.
+tax_invoice_help	அணைக்கப்பட்டிருக்கும்போது, பில்கள் பண மெமோ மட்டுமே, ஆர்டர் மேசையில் வரி விலைப்பட்டியல் / பண மெமோ பொத்தான்கள் மறைக்கப்படும்.
 tax_invoice_on	காட்டு
 tax_invoice_off	மறை
 pay_methods	கட்டண முறைகள்
-pay_methods_help	பணம் பெறு என்பதில் எந்தப் பொத்தான்கள் தெரியும். பணம் எப்போதும் இருக்கும். சில கடை வார்ப்புருக்கள் பணம் மட்டும் கொண்டு தொடங்குகின்றன — UPI / கார்டு / கடன் / பிரிப்பு ஆகியவற்றை இங்கே மீண்டும் இயக்கவும்.
+pay_methods_help	பணம் பெறு என்பதில் எந்தப் பொத்தான்கள் தெரியும். பணம் எப்போதும் இருக்கும்.
 create_backup	காப்புப்பிரதி உருவாக்கு
 credit_limit_heading	கடன் வரம்பு (தேர்ந்த / பெயரிட்ட தரப்பு)
 delete_party	தேர்ந்த தரப்பை நீக்கு
@@ -1023,7 +1003,6 @@ floor_in_kitchen	சமையலறையில்
 floor_eating	சாப்பிடுகிறார்கள்
 new_category_row	புதிய வகை — பொருளைச் சேமிக்கும்போது உருவாகும்
 your_category	உங்கள் வகை
-suggested_category	பரிந்துரை — எங்கள் உணவுகளிலிருந்து
 category_search_ph	வகை — உங்களுடையதைத் தேடுங்கள் அல்லது புதியதை எழுதுங்கள்
 line_sent_state	சமையலறைக்கு அனுப்பப்பட்டது
 cancel_item_short	ரத்து
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	விலை ({tax} உட்பட)
 cancel_needs_table	சமையலுக்குப் பிறகு ரத்து செய்ய இந்த ஆர்டரை தளத்திலிருந்து (மேசை) திறக்கவும் — கவுண்டர் KOT கள் பணம் பெறும் வரை டிக்கெட்டில் இருக்கும்
 taxable_value	வரி விதிப்பு மதிப்பு
 gst_inside_price_note	({tax} உட்பட)
-template_need_download	உணவுகளின் பொது புகைப்பட அலமாரியை (~1,459 உணவுகள்) பதிவிறக்கி, பின்னர் இல்லாத பெயர்களை உங்கள் மெனுவில் இறக்குமதி செய்யவும்.
-template_info	{c} வகைகள், {d} உணவுகள் படங்களுடன் சேர்க்கத் தயார். விலை ₹0 — பிறகு உங்கள் விலையை அமைக்கவும்.
-template_importing	மெனு இறக்குமதி…
 template_import_progress	இறக்குமதி… {d}/{t}
-template_done	எங்கள் வார்ப்புருவின் எல்லா உணவுகளும் உங்கள் மெனுவில் உள்ளன.
-template_imported	{d} உணவுகள், {c} வகைகள் சேர்க்கப்பட்டன — இதே திரையில் விலை அமைக்கவும்
-client_template_imported	{title}-இலிருந்து {d} உணவுகள், {c} வகைகள் சேர்க்கப்பட்டன
 resv_heading	முன்பதிவுகள்
 resv_name_ph	விருந்தினர் பெயர்
 resv_phone_ph	தொலைபேசி (விருப்பம்)
@@ -1243,9 +1216,6 @@ money_lane_bill	பில்: {lane}
 sel_copy	நகலெடு
 sel_select_all	அனைத்தையும் தேர்ந்தெடு
 sel_copied	நகலெடுக்கப்பட்டது
-items_tmpl_khaynjo	Khaynjo பொருள் வார்ப்புரு
-items_tmpl_named	{name} வார்ப்புரு
-app_tmpl_named	{name} செயலி வார்ப்புரு
 stamp_on	முத்திரை: கோப்பில்
 pay_qr_on	கட்டண QR: கோப்பில்
 pay_qr_off	கட்டண QR: இல்லை
@@ -1254,9 +1224,6 @@ printers_found_none	அச்சுப்பொறி எதுவும் க�
 nav_loading	ஏற்றுகிறது…
 kot_copy_from	இதிலிருந்து நகலெடு
 kot_copy_from_help	அந்த வகையின் ஒவ்வொரு வரியின் அளவு, தடிமன், சீரமைப்பை இதற்கு நகலெடுக்கிறது. இந்த வகை தன் சொந்த பேனர், பொருள் முன்னொட்டு, அடித்தல் கோட்டை வைத்துக்கொள்ளும். வைத்திருக்க KOT வடிவத்தைச் சேமிக்கவும்.
-items_tmpl_heading	உருப்படி வார்ப்புருக்கள்
-items_tmpl_help	உங்கள் மெனுவுக்கான உணவுகள், வகைகள் மற்றும் படங்கள். கடை அமைப்புகளும் ஊழியர்களும் அப்படியே இருக்கும்.
-public_tmpl_help	யார் வேண்டுமானாலும் பதிவிறக்கக்கூடிய தொடக்க மெனுக்கள். ஒருமுறை இணையம் தேவை.
 msg_storage_not_ready	சேமிப்பகம் தயாராக இல்லை
 msg_storage_restart	சேமிப்பகம் தயாராக இல்லை — செயலியை மீண்டும் தொடங்கவும்
 msg_staff_name_needed	பணியாளர் பெயர் அல்லது பயனர்பெயரைத் தட்டச்சு செய்யவும், அல்லது பட்டியலிலிருந்து தேர்ந்தெடுக்கவும்
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	இன்னும் காப்புப்பிர�
 msg_cloud_waiting_to_apply	பயன்படுத்தக் காத்திருக்கும் கிளவுட் மாற்றங்கள்: {n}.
 msg_cloud_unsent_and_waiting	இங்கே அனுப்பப்படாதவை: {unsent}, கிளவுடிலிருந்து பயன்படுத்தக் காத்திருப்பவை: {n}.
 msg_cloud_sync_sent_received	கிளவுட் ஒத்திசைவு: அனுப்பியது {n} · பெற்றது {total} · {state}
-msg_cloud_plan_live_size	நேரடி கிளவுட் · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	நேரடி கிளவுட் · {gb} GB
 msg_cloud_plan_live	நேரடி கிளவுட்
 msg_cloud_plan_paid_until	இந்தக் கடையின் கிளவுட் திட்டம்: {plan}, {date} வரை பணம் செலுத்தப்பட்டது.
 msg_cloud_plan_open_ended	இந்தக் கடையின் கிளவுட் திட்டம்: {plan}.
 msg_cloud_plan_in_grace	இந்தக் கடையின் கிளவுட் திட்டம் {date} அன்று முடிந்தது. சிறிது காலம் இன்னும் காப்புப்பிரதி எடுக்கும்; «கிளவுட் கடை» இலிருந்து அதைப் புதுப்பிக்கவும்.
+msg_cloud_storage_near	இந்தக் கடையின் கிளவுட் சேமிப்பகம் கிட்டத்தட்ட நிரம்பிவிட்டது ({used} / {quota} GB). நிரம்புவதற்கு முன் «கிளவுட் கடை» இலிருந்து கூடுதல் GB வாங்கவும்.
+msg_cloud_storage_full	இந்தக் கடையின் கிளவுட் சேமிப்பகம் நிரம்பிவிட்டது ({used} / {quota} GB). காப்புப்பிரதி தொடரும்; தயவுசெய்து «கிளவுட் கடை» இலிருந்து கூடுதல் GB வாங்கவும்.
+msg_cloud_copies_slowed	இந்த ஆண்டு கிளவுடிலிருந்து இந்தக் கடையின் முழுப் பதிவிறக்கங்கள் தீர்ந்துவிட்டன: திட்டம் புதுப்பிக்கப்படும் வரை அடுத்த முழுப் பதிவிறக்கங்கள் மெதுவாக இருக்கும். வழக்கமான ஒத்திசைவு பாதிக்கப்படாது.
 msg_did_not_finish_a_page	«{name}» ஒரு பக்கத்தை முடிக்கவில்லை
 msg_did_not_finish_the_job	«{name}» அச்சுப் பணியை முடிக்கவில்லை
 msg_did_not_start_a_page	«{name}» ஒரு பக்கத்தைத் தொடங்கவில்லை
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager பட அச்
 msg_android_printmanager_refused_the_job	Android PrintManager அச்சுப் பணியை மறுத்தது
 msg_android_has_no_system_printer	சமையலறைச் சீட்டுகளுக்கு Android-இல் கணினி அச்சுப்பொறி இயக்கிகள் இல்லை — அமைப்புகள் → அச்சுப்பொறிகள் என்பதில் நெட்வொர்க் முகவரியை (host:9100) பயன்படுத்தவும்
 msg_android_print_service_is_only	Android அச்சுச் சேவை Android-இல் மட்டுமே உள்ளது
-msg_app_template_is_not_offered	செயலி வார்ப்புரு இப்போது வழங்கப்படவில்லை
 msg_area_order_saved	பகுதிகளின் வரிசை சேமிக்கப்பட்டது
 msg_at_most_custom_bill_lines	அதிகபட்சம் {n} தனிப்பயன் பில் வரிகள்
 msg_at_most_custom_kot_lines	அதிகபட்சம் {n} தனிப்பயன் KOT வரிகள்
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	கிளவுட் காப்புப்பி�
 msg_device_gone	சாதனம் இல்லை
 msg_diagnostics_level	கண்டறிதல் நிலை: {level}
 msg_diagnostics_not_ready	கண்டறிதல் தயாராக இல்லை
-msg_downloaded_shelf_is_empty	பதிவிறக்கிய அலமாரி காலியாக உள்ளது
 msg_encode_webp	WebP குறியாக்கம்: {e}
 msg_enter_seconds_as_a_number	விநாடிகளை எண்ணாக உள்ளிடவும் (3–60)
 msg_factor_must_be_a_number	காரணி 0-ஐ விடப் பெரிய எண்ணாக (> 0) இருக்க வேண்டும்
@@ -1512,7 +1480,6 @@ msg_guest_name_required	விருந்தினர் பெயர் தே
 msg_guests_can_t_be_negative	விருந்தினர் எண்ணிக்கை எதிர்மறையாக இருக்கக்கூடாது
 msg_guests_must_be_a_whole	விருந்தினர் எண்ணிக்கை முழு எண்ணாக இருக்க வேண்டும்
 msg_icon_selected_tap_save_brand	சின்னம் தேர்ந்தெடுக்கப்பட்டது — «பிராண்டைச் சேமி» தட்டவும்
-msg_importing_the_menu_template_on	கடைச் சாதனத்தில் மெனு வார்ப்புரு இறக்குமதியாகிறது…
 msg_items_must_be_a_number	பொருட்கள் ஒரு எண்ணாக இருக்க வேண்டும் (1–100)
 msg_local_wipe_done_cloud_delete	உள்ளூர் அழிப்பு முடிந்தது; கிளவுட்டில் நீக்க உள்நுழைந்த அமர்வு தேவை
 msg_login_saved_for	{who}-க்கான உள்நுழைவு சேமிக்கப்பட்டது
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	கட்டண QR அழிக்கப்பட்ட�
 msg_photo_selected	புகைப்படம் தேர்ந்தெடுக்கப்பட்டது: {file}
 msg_pick_a_category_first	முதலில் ஒரு வகையைத் தேர்ந்தெடுக்கவும்
 msg_pick_a_party_first_parties	முதலில் ஒரு தரப்பைத் தேர்ந்தெடுக்கவும் («தரப்புகள்» தாவல்)
-msg_pick_a_public_template	ஒரு பொது வார்ப்புருவைத் தேர்ந்தெடுக்கவும்
 msg_pick_a_staff_member_to	நகலெடுக்க ஒரு ஊழியரைத் தேர்ந்தெடுக்கவும் — உரிமையாளரை அல்ல
-msg_pick_a_template	ஒரு வார்ப்புருவைத் தேர்ந்தெடுக்கவும்
 msg_pick_who_to_edit_first	முதலில் யாரைத் திருத்துவது எனத் தேர்ந்தெடுக்கவும் — பிறகு «தேர்ந்ததை அகற்று»
 msg_picker_cancelled	தேர்வு ரத்துசெய்யப்பட்டது
 msg_preset	முன்னமைவு: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} முழுச் சீட்டையும
 msg_empty_file	காலியான கோப்பு
 msg_unknown_guest_list	தெரியாத விருந்தினர் பட்டியல் '{other}'
 msg_party_not_found	தரப்பு கிடைக்கவில்லை
-msg_unknown_menu_template	தெரியாத மெனு வார்ப்புரு '{template_id}'
 msg_csv_must_be_utf_8	CSV, UTF-8 உரையாக இருக்க வேண்டும்
 msg_unknown_bank_movement	தெரியாத வங்கிப் பரிவர்த்தனை
 msg_branch_not_found	கிளை கிடைக்கவில்லை
 msg_only_owner_or_admin_can	உரிமையாளர் அல்லது நிர்வாகி மட்டுமே வரலாற்றை அழிக்க முடியும்
 msg_that_item_is_no_longer	அந்தப் பொருள் இப்போது பொருட்கள் பகுதியில் இல்லை
-msg_private_code_must_be_digits	தனிப்பட்ட குறியீடு {PRIVATE_CODE_LEN} இலக்கங்களாக இருக்க வேண்டும்
-msg_private_code_must_be_digits_2	தனிப்பட்ட குறியீட்டில் இலக்கங்கள் மட்டுமே இருக்க வேண்டும்
-msg_unsupported_catalogue_index_schema_want	ஆதரிக்கப்படாத பட்டியல் அட்டவணை வடிவம் {n} (தேவை {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	ஆதரிக்கப்படாத பட்டியல் விவரக்கோப்பு வடிவம் {n} (தேவை {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	பட்டியல் விவரக்கோப்பில் id இல்லை
-msg_catalogue_manifest_missing_title	பட்டியல் விவரக்கோப்பில் தலைப்பு இல்லை
-msg_template_id_required	வார்ப்புரு id தேவை
-msg_unsafe_catalogue_path	பாதுகாப்பற்ற பட்டியல் பாதை '{rel}'
-msg_download_state	பதிவிறக்க நிலை: {e}
-msg_checksum_mismatch	சரிபார்ப்புத் தொகை பொருந்தவில்லை: {rel}
-msg_unsupported_items_index_schema_want	ஆதரிக்கப்படாத பொருள் அட்டவணை வடிவம் {n} (தேவை {SCHEMA_V1})
-msg_shelf_packs_are_public_only	அலமாரித் தொகுப்புகள் பொதுவானவை மட்டுமே
-msg_stub_template	தற்காலிக வார்ப்புரு: {e}
-msg_catalogue_manifest_missing_template	பட்டியல் விவரக்கோப்பில் வார்ப்புரு இல்லை
-msg_template_checksum_mismatch	வார்ப்புருவின் சரிபார்ப்புத் தொகை பொருந்தவில்லை
-msg_no_template_json_in	{path}-இல் template.json இல்லை
 msg_currency_scale_overflow	நாணய அளவு வரம்பை மீறியது
 msg_amount_overflow	தொகை வரம்பை மீறியது
 msg_money_overflow	பணம் வரம்பை மீறியது
@@ -1714,8 +1662,6 @@ msg_invalid_amount	தவறான தொகை
 msg_too_many_decimal_places	தசம இடங்கள் அதிகம்
 msg_invalid_percent	தவறான சதவீதம்
 msg_percent_must_be_between_0	சதவீதம் 0 முதல் 100 வரை இருக்க வேண்டும்
-msg_this_template_is_for_not	இந்த வார்ப்புரு {app}-க்கானது, Khaynjo-க்கு அல்ல
-msg_this_template_needs_a_newer	இந்த வார்ப்புருவுக்குப் புதிய Khaynjo தேவை — முதலில் செயலியைப் புதுப்பிக்கவும்
 msg_windows_did_not_allow_it	Windows அனுமதிக்கவில்லை (நிர்வாகி அனுமதிக் கோரிக்கை மறுக்கப்பட்டது)
 msg_the_firewall_rule_was_not	ஃபயர்வால் விதி சேர்க்கப்படவில்லை — இந்தக் கணினியின் நிர்வாகி கணக்கை நடத்துபவரிடம் கேளுங்கள்
 msg_no_admin_prompt_on_this	இந்தக் கணினியில் நிர்வாகி அனுமதிக் கோரிக்கை இல்லை (pkexec: {e}) — அதன் ஃபயர்வாலில் TCP {DEFAULT_PORT} மற்றும் UDP {DISCOVERY_PORT} திறக்கவும்
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 முதல் 20 போன்ற எண்கள�
 msg_add_at_most_200_tables	ஒரே நேரத்தில் அதிகபட்சம் 200 மேசைகளைச் சேர்க்கவும்
 msg_stock_move_missing_id	stock.move-இல் id இல்லை
 msg_stock_ran_out_while_charging	{product_id} கட்டணம் வசூலிக்கும்போது இருப்பு தீர்ந்தது
-msg_read	படி {path}: {e}
-msg_write	எழுது {path}: {e}
-msg_only_the_owner_can_export	உரிமையாளர் மட்டுமே கடையை வார்ப்புருவாக ஏற்றுமதி செய்ய முடியும்
-msg_is_not_empty	{path} காலியாக இல்லை
-msg_scheme_names_an_item_that	திட்டம் {scheme} இப்போது மெனுவில் இல்லாத ஒரு பொருளைக் குறிப்பிடுகிறது
-msg_no_usable_template_json_in	{path}-இல் பயன்படுத்தக்கூடிய template.json இல்லை: {e}
-msg_tax_rate_must_be_between_2	வரி விகிதம் {name}: 0% முதல் 100% வரை இருக்க வேண்டும்
-msg_recipe_names_not_in_this	{dish}: செய்முறை {item}-ஐக் குறிப்பிடுகிறது — இந்த வார்ப்புருவில் இல்லை
-msg_scheme_no_item_named	திட்டம் {scheme}: {name} என்ற பெயரில் பொருள் இல்லை
-msg_shop_logo	கடை லோகோ: {e}
-msg_unknown_staff_role	தெரியாத ஊழியர் பணி '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json-இல் தெரியாத kot_slip '{other}'
 msg_write_thumb	சிறுபடம் எழுது: {e}
 msg_type_the_amount_first	முதலில் தொகையை உள்ளிடவும்
 msg_only_one_way_can_be	ஒரு முறையை மட்டுமே காலியாக விடலாம் (அது மீதியை எடுக்கும்)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	அலகு மாற்றம் சேர்
 msg_xtill_adjust_stock	இருப்பைச் சரிசெய்
 msg_xtill_allergens	ஒவ்வாமைப் பொருட்களை மாற்று
 msg_xtill_amend_sales	விற்பனைகளைத் திருத்து
-msg_xtill_apply_app_template	ஆப் டெம்ப்ளேட்டைப் பயன்படுத்து
-msg_xtill_apply_shop_defaults	கடையின் இயல்புநிலைகளைப் பயன்படுத்து
 msg_xtill_apply_start_template	தொடக்க டெம்ப்ளேட்டைப் பயன்படுத்து
 msg_xtill_area_picker	பகுதியைத் தேர்ந்தெடு
 msg_xtill_ask_for_the_bill	பில் கேள்
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	மேசையை காலி செய்
 msg_xtill_frequent_items_settings	அடிக்கடி விற்கும் பொருட்கள் அமைப்புகளை மாற்று
 msg_xtill_hold_course	கோர்ஸை நிறுத்து
 msg_xtill_import_a_branch_day	ஒரு கிளை நாளை இறக்குமதி செய்
-msg_xtill_import_a_menu_template	ஒரு மெனு டெம்ப்ளேட்டை இறக்குமதி செய்
 msg_xtill_import_aggregator_orders	அக்ரிகேட்டர் ஆர்டர்களை இறக்குமதி செய்
 msg_xtill_import_from_csv	CSV-யிலிருந்து இறக்குமதி செய்
-msg_xtill_import_the_menu_template	இந்த மெனு டெம்ப்ளேட்டை இறக்குமதி செய்
 msg_xtill_import_transfer	இடமாற்றத்தை இறக்குமதி செய்
 msg_xtill_issue_voucher	வவுச்சர் வழங்கு
 msg_xtill_log_expenses	செலவுகளைப் பதி
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	கடை காய்ஞ்சோ கிளவுடி�
 msg_cloud_restore_other_device	இந்தக் கடை இன்னும் வேறொரு சாதனத்தில் திறந்துள்ளது. அந்தச் சாதனம் நிற்கும் வரை இது அதன் மாற்றங்களை மட்டும் பெறும்.
 msg_cloud_restore_downloading	காய்ஞ்சோ கிளவுடிலிருந்து கடை பதிவிறக்கப்படுகிறது…
 msg_cloud_restore_has_books	இந்தக் கடையின் சொந்தக் கணக்குகள் இங்கே ஏற்கெனவே உள்ளன, அதனால் இதில் வேறு கடையை மீட்டெடுக்க முடியாது.
+cloud_copy_heading	கிளவுட் நகல்
+cloud_copy_help	உரிமையாளர் மட்டும், கடையின் Server-இல். இவை கிளவுட் நகலை மட்டுமே மாற்றும்; இந்தச் சாதனம் அனைத்தையும் வைத்திருக்கும். வரலாற்றை அழித்தால் தேதிக்கு முந்தைய விற்பனைகள், கணக்கேடுகள், இருப்பு நகர்வுகள் நீக்கப்பட்டு இருப்பு மற்றும் நிலுவைகளின் தொடக்க இருப்பு வைக்கப்படும். வரிச் சட்டம் பதிவுகளை பல ஆண்டுகள் வைத்திருக்கக் கோரலாம் (இந்தியாவில் பொதுவாக 6–8): முதலில் காப்புப்பிரதி எடுக்கவும்.
+cloud_clear_date_ph	இந்தத் தேதிக்கு முந்தைய கிளவுட் வரலாற்றை அழி (YYYY-MM-DD)
+cloud_ctl_pin_ph	Owner PIN
+cloud_ctl_confirm_ph	பொத்தானில் உள்ள சொற்களைத் தட்டச்சு செய்யவும்
+cloud_clear_btn	வரலாற்றை அழி · CLEAR CLOUD
+cloud_photos_btn	படங்களை நீக்கு · DELETE PHOTOS
+cloud_shop_btn	கிளவுட் கடையை நீக்கு · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	கடையின் Server மட்டுமே அதன் கிளவுட் நகலை மாற்ற முடியும்.
+msg_cloud_ctl_pin	கிளவுட் நகலை மாற்ற Owner PIN-ஐ உள்ளிடவும்.
+msg_cloud_ctl_type	உறுதிப்படுத்த {word} என்று தட்டச்சு செய்யவும்.
+msg_cloud_ctl_busy	வேறொரு சாதனம் இந்தக் கடையின் கிளவுட் நகலில் எழுதுகிறது, அல்லது மாற்றங்கள் இன்னும் வழியில் உள்ளன. ஒரு நிமிடம் கழித்து மீண்டும் முயலவும்.
+msg_cloud_ctl_working	கிளவுட் நகலில் வேலை நடக்கிறது…
+msg_cloud_clear_already	கிளவுட் நகல் அந்தத் தேதி வரை ஏற்கனவே அழிக்கப்பட்டுள்ளது.
+msg_cloud_clear_date	தேதியை YYYY-MM-DD என உள்ளிடவும்.
+msg_cloud_clear_done	{day}-க்கு முந்தைய கிளவுட் வரலாறு அழிக்கப்பட்டது: {n} பதிவுகள் நீக்கப்பட்டன, {mb} MB விடுவிக்கப்பட்டது. இந்தச் சாதனம் அனைத்தையும் வைத்திருக்கும்.
+msg_cloud_photos_done	கிளவுடிலிருந்து {n} படங்கள் நீக்கப்பட்டன. அவை இந்தச் சாதனத்தில் இருக்கும்.
+msg_cloud_shop_done	கிளவுட் கடை நீக்கப்பட்டது. இந்தக் கடை கிளவுடிலிருந்து வெளியேறி அதன் கணக்குகளை இங்கே வைத்திருக்கிறது.
+cloud_mode_restore	இங்கே மீட்டமை
+cloud_mode_view	பார்வை மட்டும்
+cloud_view_help	பார்வை மட்டும் கடையை மேகத்திலிருந்து ஒரு நேரத்தில் ஒரு திரையாகப் படிக்கும். எதுவும் மாறாது, இந்தச் சாதனத்திற்கு எதுவும் பதிவிறக்கப்படாது.
+cloud_view_day_ph	நாள் (YYYY-MM-DD), இன்றைக்கு காலியாக விடவும்
+cloud_view_prev	முந்தைய நாள்
+cloud_view_next	அடுத்த நாள்
+cloud_view_items_btn	பொருட்களும் இருப்பும்
+cloud_view_shops_btn	மற்ற கடைகள்
+cloud_view_title	{shop} · பார்வை மட்டும்
+cloud_view_bills_hint	நாளின் பில்கள், புதியவை முதலில். பார்க்க ஒன்றைத் தட்டவும்.
+view_takings	{n} பில்கள் · {amount}
+view_tax_in	அவற்றில் வரி: {amount}
+view_voided	ரத்து: {n} பில்கள், {amount}
+view_refunded	திருப்பியளித்தவை: {n} பில்கள், {amount}
+view_by_payment	கட்டண முறைப்படி
+view_sold_most	அதிகம் விற்றவை
+view_no_bills	இந்த நாளில் பில்கள் இல்லை.
+view_more_bills	புதிய {n} பில்கள் மட்டும் காட்டப்படுகின்றன.
+view_voided_word	ரத்து
+view_refunded_word	திருப்பியளிக்கப்பட்டது
+view_by	பில் போட்டவர் {name}
+view_tax_word	வரி
+view_changes	பில்லுக்குப் பின் மாற்றங்கள்
+view_change_amend	மாற்றப்பட்டது
+view_change_undo	திரும்பப் பெறப்பட்டது
+view_no_items	மேக நகலில் இன்னும் பொருட்கள் இல்லை.
+view_no_category	வகை இல்லை
+msg_view_reading	மேகத்திலிருந்து படிக்கிறது…

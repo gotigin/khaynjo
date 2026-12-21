@@ -26,7 +26,7 @@ settle_cash	Εξόφληση μετρητοίς
 settle_card	Εξόφληση με κάρτα
 items	Μενού και είδη
 nav_items	Μενού
-items_help	Αγγίξτε ένα είδος για επεξεργασία. Το νέο είδος καθαρίζει τη φόρμα. Ψάξτε τα πιάτα μας ή γράψτε δικό σας όνομα και φωτογραφία, βάλτε τιμή (το 0 επιτρέπεται) και πατήστε Προσθήκη. Οι ήδη καταχωρισμένες πωλήσεις κρατούν το όνομα με το οποίο χρεώθηκαν.
+items_help	Αγγίξτε ένα είδος για επεξεργασία. Το νέο είδος καθαρίζει τη φόρμα. Οι ήδη καταχωρισμένες πωλήσεις κρατούν το όνομα με το οποίο χρεώθηκαν.
 add_item	Προσθήκη είδους
 new_item	Νέο είδος
 adding_item	Προσθήκη νέου είδους
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN ιδιοκτήτη για αφαίρεση Server
 only_owner_remove_server	Μόνο ο Ιδιοκτήτης μπορεί να αφαιρέσει Server
 owner_pin_remove_server	Για την αφαίρεση αυτού του Server απαιτείται PIN ιδιοκτήτη
 device_setup_help	Αυτή η συσκευή μπορεί να είναι το κατάστημα (Διακομιστής) ή επιπλέον ταμείο (Πελάτης). Το άνοιγμα του ενός δεν σβήνει το άλλο. Ένας συζευγμένος Πελάτης θυμάται το κατάστημα — χωρίς κωδικό σύζευξης σε κάθε επανεκκίνηση. Χωρίς Διακομιστή ακόμη, το «Επαναφορά αντιγράφου» ανοίγει τα βιβλία από αρχείο που επιλέγετε (ίδιοι έλεγχοι με Επαναφορά στις Ρυθμίσεις).
-app_template_heading	Πρότυπα καταστήματος
-app_template_blurb	Διαλέξτε ένα αρχικό μενού. Η παράλειψη αφήνει άδειο κατάστημα.
-app_template_skip	Παράλειψη προς το παρόν
-app_template_status	Ο διακομιστής είναι έτοιμος — εισαγάγετε πρότυπο ή παραλείψτε
-app_template_importing	Εφαρμογή {title}…
-app_template_downloading	Λήψη προτύπου…
-app_template_download_progress	Λήψη… {p}% ({d} / {t})
-app_template_download_paused	Εισαγάγετε ξανά για συνέχεια — τα ολοκληρωμένα αρχεία διατηρούνται
-app_template_public_hdr	Πρότυπα
-app_template_public_hint	Ανοίξτε αυτή την ενότητα για να φορτώσετε τη λίστα (ίντερνετ μία φορά).
-app_template_code_not_found	Το πρότυπο δεν βρέθηκε
-app_template_need_internet	Χρειάζεται διαδίκτυο για λήψη προτύπων
-app_template_import_selected	Εισαγωγή επιλεγμένου
-app_template_import	Εισαγωγή
-app_template_from_device	Εισαγωγή από αυτή τη συσκευή
-app_template_from_device_help	Επιλέξτε έναν φάκελο που περιέχει το template.json (και προαιρετικά το shop_defaults.json).
-settings_app_tmpl_note	Η επανεισαγωγή καθαρίζει πωλήσεις, KOT και καρτέλες και μετά εφαρμόζει τις ρυθμίσεις μαγαζιού του πακέτου. Πρότυπα μόνο με μενού: «Μενού» → «Πρότυπα ειδών».
-app_template_wipe_warn	Αυτό καθαρίζει τα δεδομένα συναλλαγών στα βιβλία (πωλήσεις, KOT, καρτέλες) και εφαρμόζει τις ρυθμίσεις μαγαζιού του προτύπου. Το μενού και η διαμόρφωση μπορεί να αλλάξουν. Συνέχεια;
-app_template_wipe_continue	Συνέχεια
-app_template_wipe_cancel	Ακύρωση
 currency	Νόμισμα
 backup	Αντίγραφο ασφαλείας
 use	Χρήση
@@ -465,15 +445,15 @@ copy_report	Αντιγραφή αναφοράς
 counted_cash_ph	Μετρημένα μετρητά στο συρτάρι
 country_tax	Χώρα και φόρος
 tax_chrome	Ετικέτες φόρου στο ταμείο
-tax_chrome_help	Όταν είναι απενεργοποιημένο, ο πάγκος παραγγελιών κρύβει τις γραμμές εκτίμησης GST/φόρου και τα σύμβολα «GST στην τιμή». Οι φορολογικοί συντελεστές και οι ρυθμίσεις χώρας και φόρου παραμένουν — ενεργοποιήστε ξανά τις ετικέτες οποτεδήποτε. Ορισμένα πρότυπα καταστήματος ξεκινούν με αυτό απενεργοποιημένο.
+tax_chrome_help	Όταν είναι απενεργοποιημένο, ο πάγκος παραγγελιών κρύβει τις γραμμές εκτίμησης GST/φόρου και τα σύμβολα «GST στην τιμή». Οι φορολογικοί συντελεστές και οι ρυθμίσεις χώρας και φόρου παραμένουν — ενεργοποιήστε ξανά τις ετικέτες οποτεδήποτε.
 tax_chrome_on	Εμφάνιση
 tax_chrome_off	Απόκρυψη
 tax_invoice_till	Φορολογικό τιμολόγιο στο ταμείο
-tax_invoice_help	Όταν είναι απενεργοποιημένο, οι λογαριασμοί είναι μόνο αποδείξεις μετρητών και τα κουμπιά Φορολογικό τιμολόγιο / Απόδειξη μετρητών κρύβονται στον πάγκο παραγγελιών. Ορισμένα πρότυπα καταστήματος ξεκινούν με αυτό απενεργοποιημένο — ενεργοποιήστε την Εμφάνιση οποτεδήποτε για να επιλέξετε ξανά Φορολογικό τιμολόγιο.
+tax_invoice_help	Όταν είναι απενεργοποιημένο, οι λογαριασμοί είναι μόνο αποδείξεις μετρητών και τα κουμπιά Φορολογικό τιμολόγιο / Απόδειξη μετρητών κρύβονται στον πάγκο παραγγελιών.
 tax_invoice_on	Εμφάνιση
 tax_invoice_off	Απόκρυψη
 pay_methods	Τρόποι πληρωμής
-pay_methods_help	Ποια κουμπιά εμφανίζονται στη Λήψη πληρωμής. Τα μετρητά μένουν πάντα. Ορισμένα πρότυπα καταστήματος ξεκινούν μόνο με Μετρητά — ενεργοποιήστε ξανά εδώ UPI / Κάρτα / Πίστωση / Διαχωρισμός.
+pay_methods_help	Ποια κουμπιά εμφανίζονται στη Λήψη πληρωμής. Τα μετρητά μένουν πάντα.
 create_backup	Δημιουργία αντιγράφου ασφαλείας
 credit_limit_heading	Όριο πίστωσης (επιλεγμένος / ονομασμένος συναλλασσόμενος)
 delete_party	Διαγραφή επιλεγμένου συναλλασσόμενου
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Στην κουζίνα
 floor_eating	Σερβιρίστηκε
 new_category_row	Νέα κατηγορία — δημιουργείται όταν αποθηκεύετε το είδος
 your_category	Η κατηγορία σας
-suggested_category	Προτεινόμενο — από τα πιάτα μας
 category_search_ph	Κατηγορία — ψάξτε τις δικές σας ή γράψτε νέα
 line_sent_state	Στάλθηκε στην κουζίνα
 cancel_item_short	Ακύρωση
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Τιμή ({tax} μέσα στην τιμή)
 cancel_needs_table	Ανοίξτε αυτή την παραγγελία από την Αίθουσα (τραπέζι) για ακύρωση αφού την έχει η κουζίνα — τα KOT του ταμείου μένουν στο δελτίο ώσπου να εισπράξετε
 taxable_value	Φορολογητέα αξία
 gst_inside_price_note	({tax} μέσα στην τιμή)
-template_need_download	Κατεβάστε το δημόσιο ράφι φωτογραφιών πιάτων (~1.459 πιάτα) και μετά εισαγάγετε στο μενού σας τα ονόματα που λείπουν.
-template_info	{c} κατηγορίες και {d} πιάτα με φωτογραφίες, έτοιμα για προσθήκη. Οι τιμές ξεκινούν από ₹0 — βάλτε τις δικές σας μετά.
-template_importing	Εισαγωγή μενού…
 template_import_progress	Εισαγωγή… {d}/{t}
-template_done	Κάθε πιάτο από το πρότυπό μας είναι στο μενού σας.
-template_imported	Προστέθηκαν {d} πιάτα και {c} κατηγορίες — ορίστε τις τιμές σε αυτή την οθόνη
-client_template_imported	Προστέθηκαν {d} πιάτα και {c} κατηγορίες από {title}
 resv_heading	Κρατήσεις
 resv_name_ph	Όνομα επισκέπτη
 resv_phone_ph	Τηλέφωνο (προαιρετικό)
@@ -1243,9 +1216,6 @@ money_lane_bill	Λογαριασμός: {lane}
 sel_copy	Αντιγραφή
 sel_select_all	Επιλογή όλων
 sel_copied	Αντιγράφηκε
-items_tmpl_khaynjo	Πρότυπο ειδών Khaynjo
-items_tmpl_named	Πρότυπο {name}
-app_tmpl_named	Πρότυπο εφαρμογής {name}
 stamp_on	Σφραγίδα: στο αρχείο
 pay_qr_on	QR πληρωμής: στο αρχείο
 pay_qr_off	QR πληρωμής: κανένα
@@ -1254,9 +1224,6 @@ printers_found_none	Δεν βρέθηκαν εκτυπωτές.
 nav_loading	Φόρτωση…
 kot_copy_from	Αντιγραφή από
 kot_copy_from_help	Αντιγράφει το μέγεθος, το πάχος και τη στοίχιση κάθε γραμμής από εκείνο το είδος σε αυτό. Αυτό το είδος κρατά το δικό του banner, πρόθεμα ειδών και διακριτή διαγραφή. Αποθηκεύστε τη μορφή KOT για να το κρατήσετε.
-items_tmpl_heading	Πρότυπα ειδών
-items_tmpl_help	Πιάτα, κατηγορίες και φωτογραφίες για το μενού σας. Οι ρυθμίσεις καταστήματος και το προσωπικό μένουν ως έχουν.
-public_tmpl_help	Αρχικά μενού που μπορεί να κατεβάσει ο καθένας. Χρειάζεται ίντερνετ μία φορά.
 msg_storage_not_ready	Η βάση δεδομένων δεν είναι έτοιμη
 msg_storage_restart	Η βάση δεδομένων δεν είναι έτοιμη — κάντε επανεκκίνηση της εφαρμογής
 msg_staff_name_needed	Γράψτε όνομα προσωπικού ή όνομα χρήστη, ή διαλέξτε από τη λίστα
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Αλλαγές χωρίς αντίγραφο ασφαλ�
 msg_cloud_waiting_to_apply	Αλλαγές από το cloud σε αναμονή εφαρμογής: {n}.
 msg_cloud_unsent_and_waiting	Μη απεσταλμένες τοπικά: {unsent}, σε αναμονή εφαρμογής από το cloud: {n}.
 msg_cloud_sync_sent_received	Συγχρονισμός cloud: στάλθηκαν {n} · ελήφθησαν {total} · {state}
-msg_cloud_plan_live_size	Ζωντανό cloud · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Ζωντανό cloud · {gb} GB
 msg_cloud_plan_live	Ζωντανό cloud
 msg_cloud_plan_paid_until	Πρόγραμμα cloud αυτού του καταστήματος: {plan}, πληρωμένο έως {date}.
 msg_cloud_plan_open_ended	Πρόγραμμα cloud αυτού του καταστήματος: {plan}.
 msg_cloud_plan_in_grace	Το πρόγραμμα cloud αυτού του καταστήματος έληξε στις {date}. Συνεχίζει να κρατά αντίγραφα ασφαλείας για λίγο ακόμη· ανανεώστε το από το «Κατάστημα cloud».
+msg_cloud_storage_near	Ο αποθηκευτικός χώρος cloud αυτού του καταστήματος είναι σχεδόν γεμάτος ({used} από {quota} GB). Αγοράστε περισσότερα GB από το «Κατάστημα cloud» πριν γεμίσει.
+msg_cloud_storage_full	Ο αποθηκευτικός χώρος cloud αυτού του καταστήματος είναι γεμάτος ({used} από {quota} GB). Τα αντίγραφα ασφαλείας συνεχίζονται· αγοράστε περισσότερα GB από το «Κατάστημα cloud».
+msg_cloud_copies_slowed	Οι πλήρεις λήψεις αυτού του καταστήματος από το cloud για φέτος εξαντλήθηκαν: οι επόμενες πλήρεις λήψεις είναι πιο αργές έως την ανανέωση του προγράμματος. Ο κανονικός συγχρονισμός δεν επηρεάζεται.
 msg_did_not_finish_a_page	Ο «{name}» δεν ολοκλήρωσε μια σελίδα
 msg_did_not_finish_the_job	Ο «{name}» δεν ολοκλήρωσε την εργασία
 msg_did_not_start_a_page	Ο «{name}» δεν ξεκίνησε σελίδα
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Το Android PrintManager αρνήθ�
 msg_android_printmanager_refused_the_job	Το Android PrintManager αρνήθηκε την εργασία
 msg_android_has_no_system_printer	Το Android δεν έχει οδηγούς εκτυπωτή συστήματος για δελτία κουζίνας — χρησιμοποιήστε διεύθυνση δικτύου (host:9100) στις Ρυθμίσεις → Εκτυπωτές
 msg_android_print_service_is_only	Η υπηρεσία εκτύπωσης Android υπάρχει μόνο σε Android
-msg_app_template_is_not_offered	Το πρότυπο εφαρμογής δεν προσφέρεται τώρα
 msg_area_order_saved	Η σειρά των χώρων αποθηκεύτηκε
 msg_at_most_custom_bill_lines	Το πολύ {n} προσαρμοσμένες γραμμές λογαριασμού
 msg_at_most_custom_kot_lines	Το πολύ {n} προσαρμοσμένες γραμμές KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Διαγραφή αντιγράφου ασφαλεία
 msg_device_gone	Η συσκευή χάθηκε
 msg_diagnostics_level	Επίπεδο διαγνωστικών: {level}
 msg_diagnostics_not_ready	Τα διαγνωστικά δεν είναι έτοιμα
-msg_downloaded_shelf_is_empty	Το ράφι λήψεων είναι άδειο
 msg_encode_webp	Κωδικοποίηση WebP: {e}
 msg_enter_seconds_as_a_number	Γράψτε τα δευτερόλεπτα ως αριθμό (3–60)
 msg_factor_must_be_a_number	Ο συντελεστής πρέπει να είναι αριθμός > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Απαιτείται όνομα επισκέπτη
 msg_guests_can_t_be_negative	Οι επισκέπτες δεν μπορούν να είναι αρνητικοί
 msg_guests_must_be_a_whole	Οι επισκέπτες πρέπει να είναι ακέραιος αριθμός
 msg_icon_selected_tap_save_brand	Επιλέχθηκε εικονίδιο — πατήστε «Αποθήκευση επωνυμίας»
-msg_importing_the_menu_template_on	Εισαγωγή του προτύπου μενού στη συσκευή του καταστήματος…
 msg_items_must_be_a_number	Τα είδη πρέπει να είναι αριθμός (1–100)
 msg_local_wipe_done_cloud_delete	Η τοπική διαγραφή έγινε, η διαγραφή στο cloud χρειάζεται συνδεδεμένη συνεδρία
 msg_login_saved_for	Τα στοιχεία σύνδεσης αποθηκεύτηκαν για {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Το QR πληρωμής καθαρίστηκε
 msg_photo_selected	Επιλέχθηκε φωτογραφία: {file}
 msg_pick_a_category_first	Επιλέξτε πρώτα κατηγορία
 msg_pick_a_party_first_parties	Επιλέξτε πρώτα συναλλασσόμενο (καρτέλα «Συναλλασσόμενοι»)
-msg_pick_a_public_template	Επιλέξτε δημόσιο πρότυπο
 msg_pick_a_staff_member_to	Επιλέξτε μέλος του προσωπικού για αντιγραφή — όχι τον Ιδιοκτήτη
-msg_pick_a_template	Επιλέξτε πρότυπο
 msg_pick_who_to_edit_first	Επιλέξτε πρώτα ποιον θα επεξεργαστείτε — μετά «Αφαίρεση επιλεγμένου»
 msg_picker_cancelled	Η επιλογή ακυρώθηκε
 msg_preset	Προεπιλογή: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	Ο/Η {what} δεν δέχτηκε όλο το δελ
 msg_empty_file	Κενό αρχείο
 msg_unknown_guest_list	Άγνωστη λίστα καλεσμένων '{other}'
 msg_party_not_found	Ο συναλλασσόμενος δεν βρέθηκε
-msg_unknown_menu_template	Άγνωστο πρότυπο μενού '{template_id}'
 msg_csv_must_be_utf_8	Το CSV πρέπει να είναι κείμενο UTF-8
 msg_unknown_bank_movement	Άγνωστη τραπεζική κίνηση
 msg_branch_not_found	Το υποκατάστημα δεν βρέθηκε
 msg_only_owner_or_admin_can	Μόνο ο Ιδιοκτήτης ή ο Διαχειριστής μπορεί να διαγράψει το ιστορικό
 msg_that_item_is_no_longer	Αυτό το είδος δεν υπάρχει πια στα «Είδη»
-msg_private_code_must_be_digits	Ο ιδιωτικός κωδικός πρέπει να έχει {PRIVATE_CODE_LEN} ψηφία
-msg_private_code_must_be_digits_2	Ο ιδιωτικός κωδικός πρέπει να έχει μόνο ψηφία
-msg_unsupported_catalogue_index_schema_want	Μη υποστηριζόμενο σχήμα ευρετηρίου καταλόγου {n} (αναμενόταν {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Μη υποστηριζόμενο σχήμα δήλωσης καταλόγου {n} (αναμενόταν {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Η δήλωση καταλόγου δεν έχει id
-msg_catalogue_manifest_missing_title	Η δήλωση καταλόγου δεν έχει τίτλο
-msg_template_id_required	Απαιτείται το id του προτύπου
-msg_unsafe_catalogue_path	Μη ασφαλής διαδρομή καταλόγου '{rel}'
-msg_download_state	κατάσταση λήψης: {e}
-msg_checksum_mismatch	Το άθροισμα ελέγχου δεν ταιριάζει: {rel}
-msg_unsupported_items_index_schema_want	Μη υποστηριζόμενο σχήμα ευρετηρίου ειδών {n} (αναμενόταν {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Τα πακέτα του ραφιού είναι μόνο δημόσια
-msg_stub_template	προσωρινό πρότυπο: {e}
-msg_catalogue_manifest_missing_template	Η δήλωση καταλόγου δεν έχει πρότυπο
-msg_template_checksum_mismatch	Το άθροισμα ελέγχου του προτύπου δεν ταιριάζει
-msg_no_template_json_in	Δεν υπάρχει template.json στο {path}
 msg_currency_scale_overflow	Υπερχείλιση κλίμακας νομίσματος
 msg_amount_overflow	Υπερχείλιση ποσού
 msg_money_overflow	Υπερχείλιση χρηματικού ποσού
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Μη έγκυρο ποσό
 msg_too_many_decimal_places	Πάρα πολλά δεκαδικά ψηφία
 msg_invalid_percent	Μη έγκυρο ποσοστό
 msg_percent_must_be_between_0	Το ποσοστό πρέπει να είναι από 0 έως 100
-msg_this_template_is_for_not	Αυτό το πρότυπο είναι για {app}, όχι για Khaynjo
-msg_this_template_needs_a_newer	Αυτό το πρότυπο χρειάζεται νεότερο Khaynjo — ενημερώστε πρώτα την εφαρμογή
 msg_windows_did_not_allow_it	Τα Windows δεν το επέτρεψαν (το αίτημα διαχειριστή απορρίφθηκε)
 msg_the_firewall_rule_was_not	Ο κανόνας του τείχους προστασίας δεν προστέθηκε — ρωτήστε όποιον διαχειρίζεται τον λογαριασμό διαχειριστή αυτού του υπολογιστή
 msg_no_admin_prompt_on_this	Δεν υπάρχει αίτημα διαχειριστή σε αυτόν τον υπολογιστή (pkexec: {e}) — ανοίξτε TCP {DEFAULT_PORT} και UDP {DISCOVERY_PORT} στο τείχος προστασίας του
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Χρησιμοποιήστε αριθμούς όπως
 msg_add_at_most_200_tables	Προσθέστε το πολύ 200 τραπέζια κάθε φορά
 msg_stock_move_missing_id	λείπει το id του stock.move
 msg_stock_ran_out_while_charging	Το απόθεμα εξαντλήθηκε κατά τη χρέωση του {product_id}
-msg_read	Ανάγνωση {path}: {e}
-msg_write	Εγγραφή {path}: {e}
-msg_only_the_owner_can_export	Μόνο ο Ιδιοκτήτης μπορεί να εξαγάγει το κατάστημα ως πρότυπο
-msg_is_not_empty	Το {path} δεν είναι κενό
-msg_scheme_names_an_item_that	Το πρόγραμμα {scheme} αναφέρει είδος που δεν είναι πια στο μενού
-msg_no_usable_template_json_in	Δεν υπάρχει χρήσιμο template.json στο {path}: {e}
-msg_tax_rate_must_be_between_2	Συντελεστής φόρου {name}: πρέπει να είναι από 0% έως 100%
-msg_recipe_names_not_in_this	{dish}: η συνταγή αναφέρει {item} — δεν υπάρχει σε αυτό το πρότυπο
-msg_scheme_no_item_named	Πρόγραμμα {scheme}: δεν υπάρχει είδος με όνομα {name}
-msg_shop_logo	Λογότυπο καταστήματος: {e}
-msg_unknown_staff_role	Άγνωστος ρόλος προσωπικού '{role}'
-msg_unknown_kot_slip_in_shop	Άγνωστο kot_slip '{other}' στο shop_defaults.json
 msg_write_thumb	Εγγραφή μικρογραφίας: {e}
 msg_type_the_amount_first	Πληκτρολογήστε πρώτα το ποσό
 msg_only_one_way_can_be	Μόνο ένας τρόπος μπορεί να μείνει κενός (παίρνει το υπόλοιπο)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Προσθήκη μετατροπής μονάδα
 msg_xtill_adjust_stock	Προσαρμογή αποθέματος
 msg_xtill_allergens	Αλλεργιογόνα
 msg_xtill_amend_sales	Διόρθωση πωλήσεων
-msg_xtill_apply_app_template	Εφαρμογή προτύπου εφαρμογής
-msg_xtill_apply_shop_defaults	Εφαρμογή προεπιλογών μαγαζιού
 msg_xtill_apply_start_template	Εφαρμογή αρχικού προτύπου
 msg_xtill_area_picker	Επιλογέας χώρου
 msg_xtill_ask_for_the_bill	Ζήτηση λογαριασμού
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Ελευθέρωση τραπεζιού
 msg_xtill_frequent_items_settings	Ρυθμίσεις συχνών ειδών
 msg_xtill_hold_course	Αναμονή πιάτου
 msg_xtill_import_a_branch_day	Εισαγωγή ημέρας υποκαταστήματος
-msg_xtill_import_a_menu_template	Εισαγωγή προτύπου μενού
 msg_xtill_import_aggregator_orders	Εισαγωγή παραγγελιών aggregator
 msg_xtill_import_from_csv	Εισαγωγή από CSV
-msg_xtill_import_the_menu_template	Εισαγωγή του προτύπου μενού
 msg_xtill_import_transfer	Εισαγωγή μεταφοράς
 msg_xtill_issue_voucher	Έκδοση κουπονιού
 msg_xtill_log_expenses	Καταχώριση εξόδων
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Το κατάστημα επέστρεψε από το Kh
 msg_cloud_restore_other_device	Αυτό το κατάστημα είναι ακόμη ανοιχτό σε άλλη συσκευή. Μέχρι να σταματήσει εκείνη, αυτή λαμβάνει μόνο τις αλλαγές της.
 msg_cloud_restore_downloading	Λήψη του καταστήματος από το Khaynjo Cloud…
 msg_cloud_restore_has_books	Αυτό το κατάστημα έχει ήδη δικά του βιβλία εδώ, οπότε δεν μπορεί να επανέλθει άλλο κατάστημα σε αυτό.
+cloud_copy_heading	Αντίγραφο στο cloud
+cloud_copy_help	Μόνο ο ιδιοκτήτης, στον Server του καταστήματος. Αυτά αλλάζουν μόνο το αντίγραφο στο cloud· αυτή η συσκευή κρατά τα πάντα. Η εκκαθάριση ιστορικού αφαιρεί πωλήσεις, βιβλία και κινήσεις αποθέματος πριν από την ημερομηνία και κρατά αρχικά υπόλοιπα για απόθεμα και οφειλές. Ο φορολογικός νόμος μπορεί να απαιτεί τήρηση αρχείων για χρόνια (στην Ινδία συνήθως 6–8): δημιουργήστε πρώτα αντίγραφο ασφαλείας.
+cloud_clear_date_ph	Εκκαθάριση ιστορικού cloud πριν από (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN ιδιοκτήτη
+cloud_ctl_confirm_ph	Πληκτρολογήστε τις λέξεις του κουμπιού
+cloud_clear_btn	Εκκαθάριση ιστορικού · CLEAR CLOUD
+cloud_photos_btn	Διαγραφή φωτογραφιών · DELETE PHOTOS
+cloud_shop_btn	Διαγραφή καταστήματος cloud · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Μόνο ο Server του καταστήματος μπορεί να αλλάξει το αντίγραφό του στο cloud.
+msg_cloud_ctl_pin	Εισαγάγετε το PIN ιδιοκτήτη για να αλλάξετε το αντίγραφο στο cloud.
+msg_cloud_ctl_type	Πληκτρολογήστε {word} για επιβεβαίωση.
+msg_cloud_ctl_busy	Άλλη συσκευή γράφει το αντίγραφο cloud αυτού του καταστήματος ή αλλαγές είναι ακόμη καθ' οδόν. Δοκιμάστε ξανά σε ένα λεπτό.
+msg_cloud_ctl_working	Εργασία στο αντίγραφο cloud…
+msg_cloud_clear_already	Το αντίγραφο στο cloud έχει ήδη εκκαθαριστεί έως εκείνη την ημερομηνία.
+msg_cloud_clear_date	Εισαγάγετε την ημερομηνία ως YYYY-MM-DD.
+msg_cloud_clear_done	Το ιστορικό cloud πριν από {day} εκκαθαρίστηκε: αφαιρέθηκαν {n} εγγραφές, ελευθερώθηκαν {mb} MB. Αυτή η συσκευή τα κρατά όλα.
+msg_cloud_photos_done	Διαγράφηκαν {n} φωτογραφίες από το cloud. Παραμένουν σε αυτή τη συσκευή.
+msg_cloud_shop_done	Το κατάστημα cloud διαγράφηκε. Αυτό το κατάστημα αποσυνδέθηκε από το cloud και κρατά τα βιβλία του εδώ.
+cloud_mode_restore	Επαναφορά εδώ
+cloud_mode_view	Μόνο προβολή
+cloud_view_help	Η μόνο προβολή διαβάζει το κατάστημα από το cloud μία οθόνη τη φορά. Τίποτα δεν αλλάζει και τίποτα δεν κατεβαίνει σε αυτή τη συσκευή.
+cloud_view_day_ph	Ημέρα (YYYY-MM-DD), κενό για σήμερα
+cloud_view_prev	Προηγούμενη ημέρα
+cloud_view_next	Επόμενη ημέρα
+cloud_view_items_btn	Είδη και απόθεμα
+cloud_view_shops_btn	Άλλα καταστήματα
+cloud_view_title	{shop} · μόνο προβολή
+cloud_view_bills_hint	Λογαριασμοί της ημέρας, οι νεότεροι πρώτοι. Πατήστε έναν για να τον δείτε.
+view_takings	{n} λογαριασμοί · {amount}
+view_tax_in	Φόρος μέσα: {amount}
+view_voided	Ακυρωμένοι: {n} λογαριασμοί, {amount}
+view_refunded	Επιστροφές: {n} λογαριασμοί, {amount}
+view_by_payment	Ανά τρόπο πληρωμής
+view_sold_most	Τα πιο πουλημένα
+view_no_bills	Κανένας λογαριασμός αυτή την ημέρα.
+view_more_bills	Εμφανίζονται μόνο οι {n} νεότεροι λογαριασμοί.
+view_voided_word	Ακυρώθηκε
+view_refunded_word	Επιστράφηκε
+view_by	Από {name}
+view_tax_word	Φόρος
+view_changes	Αλλαγές μετά τον λογαριασμό
+view_change_amend	Άλλαξε
+view_change_undo	Αναιρέθηκε
+view_no_items	Δεν υπάρχουν ακόμη είδη στο αντίγραφο cloud.
+view_no_category	Χωρίς κατηγορία
+msg_view_reading	Ανάγνωση από το cloud…

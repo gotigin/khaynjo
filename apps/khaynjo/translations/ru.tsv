@@ -26,7 +26,7 @@ settle_cash	Оплатить наличными
 settle_card	Оплатить картой
 items	Меню и позиции
 nav_items	Меню
-items_help	Нажмите позицию, чтобы править. «Новая позиция» очищает форму. Ищите наши блюда или введите своё имя и фото, задайте цену (0 можно), затем «Добавить». Уже записанные продажи сохраняют имя, с которым их начислили.
+items_help	Нажмите позицию, чтобы править. «Новая позиция» очищает форму. Уже записанные продажи сохраняют имя, с которым их начислили.
 add_item	Добавить позицию
 new_item	Новая позиция
 adding_item	Добавление позиции
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN владельца для удаления
 only_owner_remove_server	Удалить сервер может только владелец
 owner_pin_remove_server	Чтобы удалить этот сервер, нужен PIN владельца
 device_setup_help	Это устройство может быть магазином (Сервер) или дополнительной кассой (Клиент). Открытие одного не стирает другое. Подключённый Клиент помнит магазин — код сопряжения при каждом перезапуске не нужен. Пока нет Сервера, «Восстановить из копии» открывает книги из выбранного файла (те же проверки, что при восстановлении в Настройках).
-app_template_heading	Шаблоны магазина
-app_template_blurb	Выберите стартовое меню. Пропуск оставляет пустой магазин.
-app_template_skip	Пропустить пока
-app_template_status	Сервер готов — импортируйте шаблон или пропустите
-app_template_importing	Применяется {title}…
-app_template_downloading	Загрузка шаблона…
-app_template_download_progress	Загрузка… {p}% ({d} / {t})
-app_template_download_paused	Импортируйте снова, чтобы продолжить — готовые файлы сохраняются
-app_template_public_hdr	Шаблоны
-app_template_public_hint	Откройте этот раздел, чтобы загрузить список (интернет один раз).
-app_template_code_not_found	Шаблон не найден
-app_template_need_internet	Для загрузки шаблонов нужен интернет
-app_template_import_selected	Импортировать выбранное
-app_template_import	Импортировать
-app_template_from_device	Импортировать с этого устройства
-app_template_from_device_help	Выберите папку, в которой есть template.json (и, если есть, shop_defaults.json).
-settings_app_tmpl_note	Повторный импорт удаляет продажи, KOT и лицевые счета, затем применяет настройки магазина из пакета. Шаблоны только с меню: «Меню» → «Шаблоны позиций».
-app_template_wipe_warn	Это удалит торговые данные из книг (продажи, KOT, лицевые счета) и применит настройки магазина из шаблона. Меню и настройка могут измениться. Продолжить?
-app_template_wipe_continue	Продолжить
-app_template_wipe_cancel	Отменить
 currency	Валюта
 backup	Резервная копия
 use	Использовать
@@ -465,15 +445,15 @@ copy_report	Копировать отчёт
 counted_cash_ph	Пересчитанные наличные в кассе
 country_tax	Страна и налоги
 tax_chrome	Надписи о налоге на кассе
-tax_chrome_help	Когда выключено, стол заказов скрывает строки оценки GST/налога и заполнители «GST в цене». Налоговые ставки и настройки страны и налога сохраняются — включайте подписи снова в любое время. Некоторые шаблоны магазина начинают с этим выключенным.
+tax_chrome_help	Когда выключено, стол заказов скрывает строки оценки GST/налога и заполнители «GST в цене». Налоговые ставки и настройки страны и налога сохраняются — включайте подписи снова в любое время.
 tax_chrome_on	Показать
 tax_chrome_off	Скрыть
 tax_invoice_till	Налоговый чек на кассе
-tax_invoice_help	Когда выключено, счета — только кассовые чеки, а кнопки Налоговый счёт / Кассовый чек на столе заказов скрыты. Некоторые шаблоны магазина начинают с этим выключенным — включите Показывать в любое время, чтобы снова выбрать Налоговый счёт.
+tax_invoice_help	Когда выключено, счета — только кассовые чеки, а кнопки Налоговый счёт / Кассовый чек на столе заказов скрыты.
 tax_invoice_on	Показать
 tax_invoice_off	Скрыть
 pay_methods	Способы оплаты
-pay_methods_help	Какие кнопки видны в «Принять оплату». Наличные остаются всегда. Некоторые шаблоны магазина начинают только с Наличных — включите UPI / Карта / Кредит / Разделить здесь снова.
+pay_methods_help	Какие кнопки видны в «Принять оплату». Наличные остаются всегда.
 create_backup	Создать резервную копию
 credit_limit_heading	Лимит кредита (выбранная / указанная сторона)
 delete_party	Удалить выбранную сторону
@@ -1023,7 +1003,6 @@ floor_in_kitchen	На кухне
 floor_eating	Едят
 new_category_row	Новая категория — создаётся при сохранении
 your_category	Ваша категория
-suggested_category	Предложено — из наших блюд
 category_search_ph	Категория — найдите свою или введите новую
 line_sent_state	Отправлено на кухню
 cancel_item_short	Отменить
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Цена ({tax} включён)
 cancel_needs_table	Откройте этот заказ с Зала (стола), чтобы отменить после кухни — KOT стойки остаются на чеке до оплаты
 taxable_value	Налогооблагаемая база
 gst_inside_price_note	({tax} включён)
-template_need_download	Загрузите общую полку с фото блюд (~1459 блюд), затем импортируйте недостающие названия в своё меню.
-template_info	{c} категорий и {d} блюд с фото готовы к добавлению. Цена ₹0 — укажите свою позже.
-template_importing	Импорт меню…
 template_import_progress	Импорт… {d}/{t}
-template_done	Все блюда шаблона уже в вашем меню.
-template_imported	Добавлено {d} блюд и {c} категорий — задайте цены на этом экране
-client_template_imported	Добавлено {d} блюд и {c} категорий из {title}
 resv_heading	Бронирования
 resv_name_ph	Имя гостя
 resv_phone_ph	Телефон (необязательно)
@@ -1243,9 +1216,6 @@ money_lane_bill	Билл: {lane}
 sel_copy	Копировать
 sel_select_all	Выделить всё
 sel_copied	Скопировано
-items_tmpl_khaynjo	Шаблон блюд Khaynjo
-items_tmpl_named	Шаблон {name}
-app_tmpl_named	Шаблон приложения {name}
 stamp_on	Штамп: в файле
 pay_qr_on	QR оплаты: в файле
 pay_qr_off	QR оплаты: нет
@@ -1254,9 +1224,6 @@ printers_found_none	Принтеры не найдены.
 nav_loading	Загрузка…
 kot_copy_from	Копировать из
 kot_copy_from_help	Копирует размер, толщину и выравнивание каждой строки из того вида в этот. Этот вид сохраняет свой баннер, префикс позиций и зачёркивание. Сохраните формат KOT, чтобы оставить изменения.
-items_tmpl_heading	Шаблоны позиций
-items_tmpl_help	Блюда, категории и фото для вашего меню. Настройки магазина и персонал остаются без изменений.
-public_tmpl_help	Стартовые меню, которые может скачать любой. Интернет нужен один раз.
 msg_storage_not_ready	Хранилище не готово
 msg_storage_restart	Хранилище не готово — перезапустите приложение
 msg_staff_name_needed	Введите имя сотрудника или логин либо выберите из списка
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Изменения без резервной копии:
 msg_cloud_waiting_to_apply	Изменения из облака, ожидающие применения: {n}.
 msg_cloud_unsent_and_waiting	Не отправлено с устройства: {unsent}, ожидает применения из облака: {n}.
 msg_cloud_sync_sent_received	Синхронизация с облаком: отправлено {n} · получено {total} · {state}
-msg_cloud_plan_live_size	Живое облако · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Живое облако · {gb} GB
 msg_cloud_plan_live	Живое облако
 msg_cloud_plan_paid_until	Облачный тариф этого магазина: {plan}, оплачен до {date}.
 msg_cloud_plan_open_ended	Облачный тариф этого магазина: {plan}.
 msg_cloud_plan_in_grace	Облачный тариф этого магазина закончился {date}. Резервное копирование ещё недолго идёт; продлите тариф в разделе «Облачный магазин».
+msg_cloud_storage_near	Облачное хранилище этого магазина почти заполнено ({used} из {quota} GB). Купите больше GB в разделе «Облачный магазин», пока оно не заполнилось.
+msg_cloud_storage_full	Облачное хранилище этого магазина заполнено ({used} из {quota} GB). Резервное копирование продолжается; пожалуйста, купите больше GB в разделе «Облачный магазин».
+msg_cloud_copies_slowed	Полные загрузки этого магазина из облака на этот год исчерпаны: следующие полные загрузки будут медленнее до продления тарифа. Обычная синхронизация не затронута.
 msg_did_not_finish_a_page	«{name}» не допечатал страницу
 msg_did_not_finish_the_job	«{name}» не завершил задание
 msg_did_not_start_a_page	«{name}» не начал страницу
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager отклонил
 msg_android_printmanager_refused_the_job	Android PrintManager отклонил задание
 msg_android_has_no_system_printer	В Android нет системных драйверов принтера для кухонных тикетов — укажите сетевой адрес (host:9100) в Настройки → Принтеры
 msg_android_print_service_is_only	Служба печати Android есть только на Android
-msg_app_template_is_not_offered	Шаблон приложения сейчас недоступен
 msg_area_order_saved	Порядок зон сохранён
 msg_at_most_custom_bill_lines	Не более {n} своих строк в счёте
 msg_at_most_custom_kot_lines	Не более {n} своих строк в KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Удаление облачной копии…
 msg_device_gone	Устройство пропало
 msg_diagnostics_level	Уровень диагностики: {level}
 msg_diagnostics_not_ready	Диагностика не готова
-msg_downloaded_shelf_is_empty	Полка загрузок пуста
 msg_encode_webp	Кодирование WebP: {e}
 msg_enter_seconds_as_a_number	Введите секунды числом (3–60)
 msg_factor_must_be_a_number	Коэффициент должен быть числом > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Нужно имя гостя
 msg_guests_can_t_be_negative	Число гостей не может быть отрицательным
 msg_guests_must_be_a_whole	Число гостей должно быть целым
 msg_icon_selected_tap_save_brand	Значок выбран — нажмите «Сохранить бренд»
-msg_importing_the_menu_template_on	Импорт шаблона меню на устройстве заведения…
 msg_items_must_be_a_number	Число позиций должно быть числом (1–100)
 msg_local_wipe_done_cloud_delete	Локальные данные стёрты; для удаления в облаке нужен вход в аккаунт
 msg_login_saved_for	Логин сохранён для {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR-код оплаты удалён
 msg_photo_selected	Фото выбрано: {file}
 msg_pick_a_category_first	Сначала выберите категорию
 msg_pick_a_party_first_parties	Сначала выберите сторону (вкладка «Стороны»)
-msg_pick_a_public_template	Выберите общедоступный шаблон
 msg_pick_a_staff_member_to	Выберите сотрудника для копирования — не владельца
-msg_pick_a_template	Выберите шаблон
 msg_pick_who_to_edit_first	Сначала выберите, кого править — затем «Удалить выбранное»
 msg_picker_cancelled	Выбор отменён
 msg_preset	Шаблон: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} не принял весь тикет
 msg_empty_file	Пустой файл
 msg_unknown_guest_list	Неизвестный список гостей «{other}»
 msg_party_not_found	Контрагент не найден
-msg_unknown_menu_template	Неизвестный шаблон меню «{template_id}»
 msg_csv_must_be_utf_8	CSV должен быть текстом в UTF-8
 msg_unknown_bank_movement	Неизвестная банковская операция
 msg_branch_not_found	Филиал не найден
 msg_only_owner_or_admin_can	Очистить историю может только «Владелец» или «Администратор»
 msg_that_item_is_no_longer	Этой позиции больше нет в разделе «Позиции»
-msg_private_code_must_be_digits	Личный код должен состоять из {PRIVATE_CODE_LEN} цифр
-msg_private_code_must_be_digits_2	Личный код должен состоять только из цифр
-msg_unsupported_catalogue_index_schema_want	Неподдерживаемая схема индекса каталога {n} (нужна {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Неподдерживаемая схема манифеста каталога {n} (нужна {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	В манифесте каталога нет id
-msg_catalogue_manifest_missing_title	В манифесте каталога нет названия
-msg_template_id_required	Нужен id шаблона
-msg_unsafe_catalogue_path	Небезопасный путь в каталоге «{rel}»
-msg_download_state	состояние загрузки: {e}
-msg_checksum_mismatch	Контрольная сумма не совпадает: {rel}
-msg_unsupported_items_index_schema_want	Неподдерживаемая схема индекса позиций {n} (нужна {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Пакеты с полки бывают только публичными
-msg_stub_template	шаблон-заглушка: {e}
-msg_catalogue_manifest_missing_template	В манифесте каталога нет шаблона
-msg_template_checksum_mismatch	Контрольная сумма шаблона не совпадает
-msg_no_template_json_in	Нет template.json в {path}
 msg_currency_scale_overflow	Переполнение масштаба валюты
 msg_amount_overflow	Переполнение суммы
 msg_money_overflow	Переполнение денежной суммы
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Неверная сумма
 msg_too_many_decimal_places	Слишком много знаков после запятой
 msg_invalid_percent	Неверный процент
 msg_percent_must_be_between_0	Процент должен быть от 0 до 100
-msg_this_template_is_for_not	Этот шаблон для {app}, а не для Khaynjo
-msg_this_template_needs_a_newer	Для этого шаблона нужна более новая версия Khaynjo — сначала обновите приложение
 msg_windows_did_not_allow_it	Windows не разрешила это (запрос администратора отклонён)
 msg_the_firewall_rule_was_not	Правило брандмауэра не добавлено — обратитесь к тому, у кого учётная запись администратора этого ПК
 msg_no_admin_prompt_on_this	На этом компьютере нет запроса прав администратора (pkexec: {e}) — откройте в его брандмауэре TCP {DEFAULT_PORT} и UDP {DISCOVERY_PORT}
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Используйте числа, например о
 msg_add_at_most_200_tables	Добавляйте не больше 200 столов за раз
 msg_stock_move_missing_id	у stock.move нет id
 msg_stock_ran_out_while_charging	Остаток закончился при списании {product_id}
-msg_read	Чтение {path}: {e}
-msg_write	Запись {path}: {e}
-msg_only_the_owner_can_export	Экспортировать заведение как шаблон может только «Владелец»
-msg_is_not_empty	{path} не пуст
-msg_scheme_names_an_item_that	Схема {scheme} указывает позицию, которой больше нет в меню
-msg_no_usable_template_json_in	Нет пригодного template.json в {path}: {e}
-msg_tax_rate_must_be_between_2	Налоговая ставка {name}: должна быть от 0% до 100%
-msg_recipe_names_not_in_this	{dish}: в рецепте указано {item} — этого нет в шаблоне
-msg_scheme_no_item_named	Схема {scheme}: нет позиции с названием {name}
-msg_shop_logo	Логотип заведения: {e}
-msg_unknown_staff_role	Неизвестная роль сотрудника «{role}»
-msg_unknown_kot_slip_in_shop	Неизвестный kot_slip «{other}» в shop_defaults.json
 msg_write_thumb	Запись миниатюры: {e}
 msg_type_the_amount_first	Сначала введите сумму
 msg_only_one_way_can_be	Пустым можно оставить только один способ (он получит остаток)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Добавить пересчёт единиц
 msg_xtill_adjust_stock	Скорректировать остатки
 msg_xtill_allergens	Аллергены
 msg_xtill_amend_sales	Исправить продажи
-msg_xtill_apply_app_template	Применить шаблон приложения
-msg_xtill_apply_shop_defaults	Применить настройки заведения по умолчанию
 msg_xtill_apply_start_template	Применить стартовый шаблон
 msg_xtill_area_picker	Выбор зоны
 msg_xtill_ask_for_the_bill	Запросить счёт
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Освободить стол
 msg_xtill_frequent_items_settings	Настройки частых позиций
 msg_xtill_hold_course	Придержать блюда
 msg_xtill_import_a_branch_day	Импортировать день филиала
-msg_xtill_import_a_menu_template	Импортировать шаблон меню
 msg_xtill_import_aggregator_orders	Импортировать заказы агрегатора
 msg_xtill_import_from_csv	Импортировать из CSV
-msg_xtill_import_the_menu_template	Импортировать шаблон меню
 msg_xtill_import_transfer	Импортировать перемещение
 msg_xtill_issue_voucher	Выдать ваучер
 msg_xtill_log_expenses	Записать расходы
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Магазин вернулся из Khaynjo Cloud: за�
 msg_cloud_restore_other_device	Этот магазин ещё открыт на другом устройстве. Пока то устройство не остановится, это только получает его изменения.
 msg_cloud_restore_downloading	Загрузка магазина из Khaynjo Cloud…
 msg_cloud_restore_has_books	У этого магазина здесь уже есть свои книги учёта, поэтому восстановить в него другой магазин нельзя.
+cloud_copy_heading	Копия в облаке
+cloud_copy_help	Только владелец, на Server магазина. Это меняет только копию в облаке; это устройство хранит всё. Очистка истории удаляет продажи, книги и движения склада до даты и сохраняет начальные остатки по складу и долгам. Налоговый закон может требовать хранить записи годами (в Индии обычно 6–8): сначала сделайте резервную копию.
+cloud_clear_date_ph	Очистить историю в облаке до (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN владельца
+cloud_ctl_confirm_ph	Введите слова с кнопки
+cloud_clear_btn	Очистить историю · CLEAR CLOUD
+cloud_photos_btn	Удалить фото · DELETE PHOTOS
+cloud_shop_btn	Удалить магазин в облаке · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Только Server магазина может менять его копию в облаке.
+msg_cloud_ctl_pin	Введите PIN владельца, чтобы изменить копию в облаке.
+msg_cloud_ctl_type	Введите {word} для подтверждения.
+msg_cloud_ctl_busy	Другое устройство записывает копию этого магазина в облаке, или изменения ещё в пути. Повторите через минуту.
+msg_cloud_ctl_working	Работаем с копией в облаке…
+msg_cloud_clear_already	Копия в облаке уже очищена до этой даты.
+msg_cloud_clear_date	Введите дату в виде YYYY-MM-DD.
+msg_cloud_clear_done	История в облаке до {day} очищена: удалено записей: {n}, освобождено {mb} МБ. Это устройство хранит всё.
+msg_cloud_photos_done	Удалено фото из облака: {n}. Они остаются на этом устройстве.
+msg_cloud_shop_done	Магазин в облаке удалён. Этот магазин вышел из облака и хранит свои книги здесь.
+cloud_mode_restore	Восстановить здесь
+cloud_mode_view	Только просмотр
+cloud_view_help	Только просмотр читает магазин из облака по одному экрану. Ничего не меняется, и ничего не скачивается на это устройство.
+cloud_view_day_ph	День (YYYY-MM-DD), пусто — сегодня
+cloud_view_prev	Предыдущий день
+cloud_view_next	Следующий день
+cloud_view_items_btn	Товары и остатки
+cloud_view_shops_btn	Другие магазины
+cloud_view_title	{shop} · только просмотр
+cloud_view_bills_hint	Чеки за день, новые сначала. Нажмите, чтобы открыть.
+view_takings	Чеков: {n} · {amount}
+view_tax_in	Налог в них: {amount}
+view_voided	Аннулировано: чеков {n}, {amount}
+view_refunded	Возвращено: чеков {n}, {amount}
+view_by_payment	По способу оплаты
+view_sold_most	Продаётся лучше всего
+view_no_bills	За этот день чеков нет.
+view_more_bills	Показаны только {n} новейших чеков.
+view_voided_word	Аннулирован
+view_refunded_word	Возвращён
+view_by	Пробил(а) {name}
+view_tax_word	Налог
+view_changes	Изменения после чека
+view_change_amend	Изменён
+view_change_undo	Отменено
+view_no_items	В копии в облаке пока нет товаров.
+view_no_category	Без категории
+msg_view_reading	Читаем из облака…

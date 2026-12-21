@@ -308,7 +308,8 @@ fn remember_cloud_sync_line(path: &Path, what: String) {
 /// Whether the shop's cloud is paid and until when (`cloud_sync::plan_line`),
 /// with when it was read: Settings → Khaynjo account shows it above the sync
 /// line. Read from the cloud at most hourly, after a round that synced.
-type PlanLineSlot = Mutex<Option<(PathBuf, Option<String>, std::time::Instant)>>;
+/// The plan line first, then the usage notices (`cloud_sync::usage_lines`).
+type PlanLineSlot = Mutex<Option<(PathBuf, Vec<String>, std::time::Instant)>>;
 
 fn cloud_plan_line() -> &'static PlanLineSlot {
     static LINE: OnceLock<PlanLineSlot> = OnceLock::new();
@@ -332,7 +333,8 @@ fn refresh_cloud_plan_line(path: &Path, store: &Store, id_token: &str) {
     let Ok(books_id) = store.books_id() else { return };
     match cloud_api::sync_status(id_token, &books_id) {
         Ok(status) => {
-            let line = cloud_sync::plan_line(status.entitlement.as_ref());
+            let mut line: Vec<String> = cloud_sync::plan_line(status.entitlement.as_ref()).into_iter().collect();
+            line.extend(cloud_sync::usage_lines(status.usage.as_ref()));
             *cloud_plan_line().lock().unwrap() = Some((path.to_path_buf(), line, std::time::Instant::now()));
             CLOUD_SYNC_LINE_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
@@ -351,13 +353,14 @@ fn forget_cloud_plan_line(path: &Path) {
 }
 
 /// The plan line for the books at `path`, if one was read for them.
-fn cloud_plan_line_for(path: &Path) -> Option<String> {
+fn cloud_plan_line_for(path: &Path) -> Vec<String> {
     cloud_plan_line()
         .lock()
         .unwrap()
         .as_ref()
         .filter(|(p, _, _)| p == path)
-        .and_then(|(_, line, _)| line.clone())
+        .map(|(_, lines, _)| lines.clone())
+        .unwrap_or_default()
 }
 
 /// Did the loop write a new line since the UI last asked? UI thread only.
@@ -737,8 +740,7 @@ fn restore_busy() -> &'static std::sync::atomic::AtomicBool {
 /// A worker holds the books (import / restore / backup / printer search…):
 /// the UI runs no SQL then — busy_timeout waits look like a freeze.
 fn heavy_books_job() -> bool {
-    menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-        || restore_busy().load(std::sync::atomic::Ordering::SeqCst)
+    restore_busy().load(std::sync::atomic::Ordering::SeqCst)
         || csv_import_busy().load(std::sync::atomic::Ordering::SeqCst)
         || shelf_mat_busy().load(std::sync::atomic::Ordering::SeqCst)
         || backup_busy().load(std::sync::atomic::Ordering::SeqCst)
@@ -1010,7 +1012,9 @@ fn shelf_mat_cancel_poll() -> bool {
     shelf_mat_cancel().load(std::sync::atomic::Ordering::SeqCst)
 }
 
-/// Materialise `shelf:…` photos into `item_images` off the UI thread.
+/// Materialise `shelf:…` photos (templates removed 2026-12-21: shops set up
+/// before keep their shelf photos as their own) into `item_images` off the UI
+/// thread.
 fn shelf_materialize_job(db_path: PathBuf) {
     if shelf_mat_busy().swap(true, std::sync::atomic::Ordering::SeqCst) {
         return;
@@ -1022,9 +1026,6 @@ fn shelf_materialize_job(db_path: PathBuf) {
     let _ = std::thread::Builder::new()
         .name("khaynjo-shelf-mat".into())
         .spawn(move || {
-            if let Ok(base) = store::data_dir() {
-                menu_images::ensure_android_menu_assets(&base);
-            }
             let result = Store::open_path(&db_path).and_then(|s| s.materialize_shelf_photos());
             store::set_import_progress_notify(None);
             store::set_import_cancel_check(None);
@@ -1035,327 +1036,11 @@ fn shelf_materialize_job(db_path: PathBuf) {
         });
 }
 
-/// Menu template / shelf catalogue import — never on the UI thread (webp copy
-/// of hundreds of dishes freezes the window for a long time).
-#[derive(Clone, Debug)]
-enum MenuImportKind {
-    Shelf,
-    /// Import the photo shelf scanned from a downloaded `catalogue/public/items` tree.
-    ShelfFromDir { root: PathBuf, title: String },
-    /// Post-create DeviceSetup offer — import from a downloaded/cached pack dir.
-    AppTemplate {
-        title: String,
-        pack_dir: PathBuf,
-        apply_shop_defaults: bool,
-        wipe_trading_first: bool,
-    },
-}
-
-#[derive(Clone, Debug)]
-enum CatalogueFetchKind {
-    PublicIndex,
-    /// Later paid gate. The product UI does not start this fetch.
-    #[allow(dead_code)]
-    PrivatePeek { code: String },
-    DownloadPublic { id: String },
-    /// Later paid gate. The product UI does not start this fetch.
-    #[allow(dead_code)]
-    DownloadPrivate { code: String },
-}
-
-struct CatalogueFetchOutcome {
-    kind: CatalogueFetchKind,
-    result: Result<CatalogueFetchOk, String>,
-}
-
-#[derive(Clone, Debug)]
-enum CatalogueFetchOk {
-    PublicIndex(crate::catalogue_remote::PublicIndex),
-    PrivatePeek(crate::catalogue_remote::CatalogueManifest),
-    Downloaded {
-        pack_dir: PathBuf,
-        manifest: crate::catalogue_remote::CatalogueManifest,
-    },
-}
-
-struct MenuImportOutcome {
-    kind: MenuImportKind,
-    result: Result<store::CatalogueImport, String>,
-}
-
-fn menu_import_busy() -> &'static std::sync::atomic::AtomicBool {
-    static BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-    &BUSY
-}
-
-fn menu_import_cancel() -> &'static std::sync::atomic::AtomicBool {
-    static CANCEL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-    &CANCEL
-}
-
-fn menu_import_progress() -> &'static Mutex<(usize, usize)> {
-    static SLOT: OnceLock<Mutex<(usize, usize)>> = OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new((0, 0)))
-}
-
-fn menu_import_once() -> &'static Mutex<Option<MenuImportOutcome>> {
-    static SLOT: OnceLock<Mutex<Option<MenuImportOutcome>>> = OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new(None))
-}
-
-fn menu_import_running() -> &'static Mutex<Option<MenuImportKind>> {
-    static SLOT: OnceLock<Mutex<Option<MenuImportKind>>> = OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new(None))
-}
-
-fn menu_import_progress_tick(done: usize, total: usize) {
-    *menu_import_progress().lock().unwrap() = (done, total);
-    *books_work_status().lock().unwrap() = Some(format!("Importing… {done}/{total}"));
-    // Throttle wakes so a 1,400-dish shelf import does not flood the UI queue.
-    static LAST: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
-    let prev = LAST.load(std::sync::atomic::Ordering::Relaxed);
-    if done == 0 || done == total || done.saturating_sub(prev) >= 3 {
-        LAST.store(done, std::sync::atomic::Ordering::Relaxed);
-        makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
-    }
-}
-
-fn menu_import_cancel_poll() -> bool {
-    menu_import_cancel().load(std::sync::atomic::Ordering::SeqCst)
-}
-
-fn menu_import_job(db_path: PathBuf, kind: MenuImportKind) {
-    if menu_import_busy().swap(true, std::sync::atomic::Ordering::SeqCst) {
-        return;
-    }
-    menu_import_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
-    // Known total before the worker starts so the progress button paints 0/N
-    // on the same click frame (not after the first encode).
-    let known_total = match &kind {
-        MenuImportKind::Shelf => menu_images::shelf().len().max(1),
-        MenuImportKind::ShelfFromDir { root, .. } => menu_images::load_shelf(root).len().max(1),
-        MenuImportKind::AppTemplate { pack_dir, .. } => menu_templates::load_from_dir(pack_dir)
-            .map(|t| {
-                t.categories
-                    .iter()
-                    .map(|c| c.items.len().saturating_add(1))
-                    .sum::<usize>()
-                    .max(1)
-            })
-            .unwrap_or(1),
-    };
-    *menu_import_progress().lock().unwrap() = (0, known_total);
-    *menu_import_once().lock().unwrap() = None;
-    *menu_import_running().lock().unwrap() = Some(kind.clone());
-    set_books_work_status(&format!("Importing… 0/{known_total}"));
-    store::set_import_progress_notify(Some(menu_import_progress_tick));
-    store::set_import_cancel_check(Some(menu_import_cancel_poll));
-    let _ = std::thread::Builder::new()
-        .name("khaynjo-menu-import".into())
-        .spawn(move || {
-            let result = (|| -> Result<store::CatalogueImport, String> {
-                if let Ok(base) = store::data_dir() {
-                    menu_images::ensure_android_menu_assets(&base);
-                }
-                let store = Store::open_path(&db_path)?;
-                match &kind {
-                    MenuImportKind::Shelf => store.import_catalogue(menu_images::shelf()),
-                    MenuImportKind::ShelfFromDir { root, .. } => {
-                        let dishes = menu_images::load_shelf(root);
-                        if dishes.is_empty() {
-                            return Err("Downloaded shelf is empty".into());
-                        }
-                        store.import_catalogue(&dishes)
-                    }
-                    MenuImportKind::AppTemplate {
-                        pack_dir,
-                        apply_shop_defaults,
-                        wipe_trading_first,
-                        ..
-                    } => {
-                        if *wipe_trading_first {
-                            store.wipe_trading_data_keep_structure()?;
-                        }
-                        store.apply_app_template_pack(pack_dir, *apply_shop_defaults)
-                    }
-                }
-            })();
-            store::set_import_progress_notify(None);
-            store::set_import_cancel_check(None);
-            *menu_import_once().lock().unwrap() = Some(MenuImportOutcome { kind, result });
-            *menu_import_running().lock().unwrap() = None;
-            menu_import_busy().store(false, std::sync::atomic::Ordering::SeqCst);
-            clear_books_work_status();
-            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
-        });
-}
-
-pub(crate) fn catalogue_fetch_busy() -> &'static std::sync::atomic::AtomicBool {
-    static BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-    &BUSY
-}
-
-fn catalogue_fetch_cancel() -> &'static std::sync::atomic::AtomicBool {
-    static CANCEL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-    &CANCEL
-}
-
-fn catalogue_fetch_once() -> &'static Mutex<Option<CatalogueFetchOutcome>> {
-    static SLOT: OnceLock<Mutex<Option<CatalogueFetchOutcome>>> = OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new(None))
-}
-
-fn catalogue_fetch_running() -> &'static Mutex<Option<CatalogueFetchKind>> {
-    static SLOT: OnceLock<Mutex<Option<CatalogueFetchKind>>> = OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new(None))
-}
-
-/// Last progress of the running (or last) pack / shelf download.
-fn catalogue_fetch_progress(
-) -> &'static Mutex<Option<crate::catalogue_remote::DownloadProgress>> {
-    static SLOT: OnceLock<Mutex<Option<crate::catalogue_remote::DownloadProgress>>> =
-        OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new(None))
-}
-
-/// `Downloading… {p}% ({d} / {t})` — MB once the pack is big enough to
-/// matter, else file counts (legacy listings without sizes too).
-fn format_download_progress(
-    tmpl: &str,
-    p: &crate::catalogue_remote::DownloadProgress,
-) -> String {
-    let mb = |b: u64| format!("{:.1} MB", b as f64 / (1024.0 * 1024.0));
-    let (done, total) = if p.bytes_total >= 512 * 1024 {
-        (mb(p.bytes_done), mb(p.bytes_total))
-    } else {
-        (p.files_done.to_string(), p.files_total.to_string())
-    };
-    let pct = p
-        .bytes_done
-        .saturating_mul(100)
-        .checked_div(p.bytes_total)
-        .map(|n| n.min(100))
-        .or_else(|| {
-            (p.files_done as u64)
-                .checked_mul(100)?
-                .checked_div(p.files_total as u64)
-                .map(|n| n.min(100))
-        })
-        .unwrap_or(0);
-    tmpl.replace("{p}", &pct.to_string())
-        .replace("{d}", &done)
-        .replace("{t}", &total)
-}
-
-/// Localized download progress for the busy chrome (UI thread). `tmpl` is
-/// `t("app_template_download_progress")` from the caller — this never locks
-/// `app_state`, so it is safe while the caller holds the guard (it used to
-/// call `app_t` and deadlocked the Menu template downloads).
-pub(crate) fn catalogue_download_progress_text(tmpl: &str) -> Option<String> {
-    let p = (*catalogue_fetch_progress().lock().unwrap())?;
-    if p.files_total == 0 {
-        return None;
-    }
-    Some(format_download_progress(tmpl, &p))
-}
-
-fn catalogue_fetch_job(kind: CatalogueFetchKind, data_base: PathBuf) {
-    if catalogue_fetch_busy().swap(true, std::sync::atomic::Ordering::SeqCst) {
-        return;
-    }
-    catalogue_fetch_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
-    *catalogue_fetch_once().lock().unwrap() = None;
-    *catalogue_fetch_running().lock().unwrap() = Some(kind.clone());
-    *catalogue_fetch_progress().lock().unwrap() = None;
-    let status = match &kind {
-        CatalogueFetchKind::PublicIndex => "Loading templates…".to_string(),
-        CatalogueFetchKind::PrivatePeek { .. } => "Checking template…".to_string(),
-        CatalogueFetchKind::DownloadPublic { .. }
-        | CatalogueFetchKind::DownloadPrivate { .. } => app_t("app_template_downloading"),
-    };
-    set_books_work_status(&status);
-    // Captured here (UI thread, no app_state guard held by callers) so the
-    // worker never touches app_state.
-    let progress_tmpl = app_t("app_template_download_progress");
-    let _ = std::thread::Builder::new()
-        .name("khaynjo-catalogue".into())
-        .spawn(move || {
-            let cancel = || catalogue_fetch_cancel().load(std::sync::atomic::Ordering::SeqCst);
-            let last_pct = std::sync::atomic::AtomicU64::new(u64::MAX);
-            let last_files = std::sync::atomic::AtomicUsize::new(0);
-            let progress = |p: crate::catalogue_remote::DownloadProgress| {
-                *catalogue_fetch_progress().lock().unwrap() = Some(p);
-                if p.files_total == 0 {
-                    return;
-                }
-                let text = format_download_progress(&progress_tmpl, &p);
-                *books_work_status().lock().unwrap() = Some(text);
-                // Wake the UI on each new percent (or every 16 files) — a
-                // 1,459-photo shelf must not flood the event queue.
-                let pct = p
-                    .bytes_done
-                    .saturating_mul(100)
-                    .checked_div(p.bytes_total)
-                    .unwrap_or_else(|| {
-                        p.files_done as u64 * 100 / p.files_total.max(1) as u64
-                    });
-                let prev_files = last_files.load(std::sync::atomic::Ordering::Relaxed);
-                if last_pct.swap(pct, std::sync::atomic::Ordering::Relaxed) != pct
-                    || p.files_done.saturating_sub(prev_files) >= 16
-                    || p.files_done == p.files_total
-                {
-                    last_files.store(p.files_done, std::sync::atomic::Ordering::Relaxed);
-                    makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
-                }
-            };
-            let source = crate::catalogue_remote::default_source();
-            let result = (|| -> Result<CatalogueFetchOk, String> {
-                match &kind {
-                    CatalogueFetchKind::PublicIndex => Ok(CatalogueFetchOk::PublicIndex(
-                        crate::catalogue_remote::fetch_public_index()?,
-                    )),
-                    CatalogueFetchKind::PrivatePeek { code } => Ok(CatalogueFetchOk::PrivatePeek(
-                        crate::catalogue_remote::fetch_private_manifest(code)?,
-                    )),
-                    CatalogueFetchKind::DownloadPublic { id } => {
-                        let (pack_dir, manifest, _) = crate::catalogue_remote::download_pack_from(
-                            &*source,
-                            &data_base,
-                            crate::catalogue_remote::CatalogueVisibility::Public,
-                            id,
-                            &cancel,
-                            &progress,
-                        )?;
-                        Ok(CatalogueFetchOk::Downloaded { pack_dir, manifest })
-                    }
-                    CatalogueFetchKind::DownloadPrivate { code } => {
-                        let (pack_dir, manifest, _) = crate::catalogue_remote::download_pack_from(
-                            &*source,
-                            &data_base,
-                            crate::catalogue_remote::CatalogueVisibility::Private,
-                            code,
-                            &cancel,
-                            &progress,
-                        )?;
-                        Ok(CatalogueFetchOk::Downloaded { pack_dir, manifest })
-                    }
-                }
-            })();
-            *catalogue_fetch_once().lock().unwrap() = Some(CatalogueFetchOutcome { kind, result });
-            *catalogue_fetch_running().lock().unwrap() = None;
-            catalogue_fetch_busy().store(false, std::sync::atomic::Ordering::SeqCst);
-            clear_books_work_status();
-            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
-        });
-}
-
 /// True after Cancel was tapped on a busy books / catalogue / import job,
 /// until that worker exits. Paint uses this so Progress flips to Cancelling…
 /// immediately — not only after the next HTTP timeout.
 pub(crate) fn books_job_cancel_requested() -> bool {
-    catalogue_fetch_cancel().load(std::sync::atomic::Ordering::SeqCst)
-        || menu_import_cancel().load(std::sync::atomic::Ordering::SeqCst)
-        || shelf_mat_cancel().load(std::sync::atomic::Ordering::SeqCst)
+    shelf_mat_cancel().load(std::sync::atomic::Ordering::SeqCst)
         || csv_import_cancel().load(std::sync::atomic::Ordering::SeqCst)
         || backup_cancel().load(std::sync::atomic::Ordering::SeqCst)
         || restore_cancel().load(std::sync::atomic::Ordering::SeqCst)
@@ -1367,14 +1052,6 @@ pub(crate) fn books_job_cancel_requested() -> bool {
 /// Cancel whichever books / import job is currently busy (best-effort for VACUUM).
 fn request_books_job_cancel() {
     let mut any = false;
-    if catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst) {
-        catalogue_fetch_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
-        any = true;
-    }
-    if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst) {
-        menu_import_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
-        any = true;
-    }
     if shelf_mat_busy().load(std::sync::atomic::Ordering::SeqCst) {
         shelf_mat_cancel().store(true, std::sync::atomic::Ordering::SeqCst);
         any = true;
@@ -1747,8 +1424,6 @@ fn server_new_job(base: PathBuf, name: String) {
         .spawn(move || {
             net::stop_server();
             let result = (|| -> Result<RoleOpenReady, String> {
-                // Unpack APK menu shelf/templates into filesDir before offer/import.
-                menu_images::ensure_android_menu_assets(&base);
                 let (_info, store) = local_servers::create_local_server(&base, &name)?;
                 if role_open_stale(open_gen) {
                     return Err("Cancelled".into());
@@ -1770,7 +1445,6 @@ fn server_existing_job(base: PathBuf, server_id: String, switching_in: bool) {
         .spawn(move || {
             net::stop_server();
             let result = (|| -> Result<RoleOpenReady, String> {
-                menu_images::ensure_android_menu_assets(&base);
                 let store = local_servers::open_server(&base, &server_id)?;
                 if role_open_stale(open_gen) {
                     return Err("Cancelled".into());
@@ -1795,7 +1469,6 @@ fn server_restore_job(base: PathBuf, backup: PathBuf) {
         .spawn(move || {
             net::stop_server();
             let result = (|| -> Result<RoleOpenReady, String> {
-                menu_images::ensure_android_menu_assets(&base);
                 if role_open_stale(open_gen) {
                     return Err("Cancelled".into());
                 }
@@ -2357,10 +2030,6 @@ fn accordion_estimate_h(key: &str) -> f64 {
         "table_actions" => 120.0,
         "language" => 220.0,
         "role" => 160.0,
-        "public_templates" => 220.0,
-        "private_template" => 200.0,
-        "menu_public_tmpl" => 180.0,
-        "menu_private_tmpl" => 160.0,
         _ => 100.0,
     }
 }

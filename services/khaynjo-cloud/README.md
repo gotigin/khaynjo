@@ -81,7 +81,7 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/healthz` | — | liveness (no sign-in) |
 | GET | `/v1/me` | — | ensure account |
 | GET | `/v1/plans` | — | offer catalog (free / live_cloud / legacy support_only / custom); self-serve checkout is live_cloud only |
-| GET | `/v1/pricing` | — | configure rates (floor, ₹/GB, ₹/Mbps, support, steps) |
+| GET | `/v1/pricing` | — | configure rates (base for 10 GB, ₹ per extra GB, steps; speed is not priced) |
 | GET | `/v1/me/subscription` | — | the account's latest checkout (a template — **not** a shop's entitlement; read that from `/v1/sync/books`) |
 | GET | `/v1/agents/{agent_id}` | — | signed-in lookup: agent type + `allowed_roles` (optional `?books_id=` for already-purchased filter) |
 | POST | `/v1/ops/agents` | — | **ops** (`X-Ops-Token` / `Bearer ops:…` = `KHAYNJO_OPS_TOKEN`): create an internal agent |
@@ -96,14 +96,14 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/sync/books` | open | the account's shops, each with its `entitlement` and `messaging_allowed` |
 | POST | `/v1/sync/books` | open | register a shop (`books_id`), keep its `display_name` |
 | POST | `/v1/sync/books/{books_id}/devices` | open | register a device for the shop |
-| GET | `/v1/sync/books/{books_id}/status` | open | diary size, lease, `display_name`, `entitlement`, `messaging_allowed` |
+| GET | `/v1/sync/books/{books_id}/status` | open | diary size, lease, `display_name`, `entitlement`, `messaging_allowed`, `usage` (stored bytes vs quota, full-copy bytes vs the yearly allowance, levels 0/80/100, `copies_slowed`; docs/CLOUD_PLANS.md "Metering") |
 | GET | `/v1/shops/{books_id}/whatsapp` | open (owner) | WhatsApp through Wadhu Connect: `available`, `messaging_allowed`, `connected`, the number's name, `bill_template` status (`?refresh=1` asks Meta) |
 | POST | `/v1/shops/{books_id}/whatsapp/link` | **messaging** | a one-time Connect sign-up link `{url}` for the shop's own WhatsApp Business number |
 | DELETE | `/v1/shops/{books_id}/whatsapp` | open (owner) | disconnect the shop's number |
 | POST | `/v1/shops/{books_id}/whatsapp/bill` | **messaging** | send a bill PDF `{request_id, to, bill_no, shop_name, pdf_base64}` as the shop's number; a repeated `request_id` is not resent; answers `{send_id, status, message_id, repeat}` |
 | GET | `/v1/shops/{books_id}/whatsapp/sends?ids=…` | open (owner) | status of earlier sends by `request_id` (`accepted` → `sent` → `delivered` → `read`, or `failed` / `unknown`) |
 | GET | `/v1/sync/books/{books_id}/fingerprint` | **gated** like pull | orientation: what the cloud holds |
-| GET | `/v1/sync/books/{books_id}/pull` | **gated** (pull) | events after `after_seq` |
+| GET | `/v1/sync/books/{books_id}/pull` | **gated** (pull) | events after `after_seq`; older than 30 days counts as a full copy, slowed past the yearly allowance (never refused) |
 | POST | `/v1/sync/books/{books_id}/lease` | **gated** (lease) | take / renew the writer lease |
 | POST | `/v1/sync/books/{books_id}/push` | **gated** (push) | append events (200 at most); one push of a shop at a time |
 | DELETE | `/v1/sync/books/{books_id}` | open | destroy the shop's cloud copy (the shop, its entitlement and its revoked devices stay) |
@@ -176,7 +176,64 @@ None of this ever reaches the till: local and LAN work the same, paid or not.
   way (503 `shop_busy` after 5 s). It empties the cloud copy in one
   transaction: events, quarantine, leases, and the devices that were not
   revoked. A revoked device's row is kept, so the device stays revoked and
-  cannot register again as new.
+  cannot register again as new. The shop's photos go too.
+
+### Photos
+
+A shop's photos (`item`: dish and category photos; `brand`: logo, stamp,
+payment QR) are files in object storage: S3 when `PHOTO_BUCKET` is set
+(region from the usual AWS settings; the task role needs `s3:PutObject`,
+`s3:GetObject` and `s3:DeleteObject` on `shops/*`), else the folder
+`PHOTO_DIR`, else off (503 `photos_off`). The table `shop_photos` keeps one
+row per photo.
+
+- `GET /v1/sync/books/{books_id}/photos`: the list (`kind`, `name`, `bytes`,
+  `sha256`, `updated_at`). Pull gate.
+- `PUT …/photos/{kind}/{name}?device_id=…`: the raw file. WebP or AVIF by
+  its bytes, at most 500 KB, a plain name ending in `.webp` / `.avif`
+  (`photo_invalid` otherwise); 5,000 photos a shop at most. Push gate, and
+  the device must be allowed to push (registered, not revoked, no other
+  lease). The same bytes again change nothing (`stored: false`).
+- `GET …/photos/{kind}/{name}`: the file, with `Content-Type` and
+  `x-photo-sha256`. Pull gate.
+- `DELETE …/photos/{kind}/{name}?device_id=…`: push gate.
+- `DELETE …/photos?device_id=…`: every photo of the shop (the owner's
+  "Delete photos"). Push gate.
+
+### Clearing part of the history
+
+`POST /v1/sync/books/{books_id}/clear` (push gate, a device that may push,
+the shop's diary turn as a push) deletes the events the Server names:
+`{"device_id", "sale_ids": […], "move_ids": […], "rows": [{"t", "key", "ids"}]}`
+— each sale's `sale.finalize` and its `sale.void` / `sale.refund` /
+`sale.undo` / `sale.amend`; `stock.move` events by id; `row.put` / `row.del`
+events of table `t` whose row's column `key` is one of `ids`. 5,000 ids a
+call at most (`batch_too_large`). Answers `deleted` and `freed_bytes`, which
+come off the shop's storage. The Server pushes the opening balances at the
+cut-off before it asks (`docs/KHAYNJO_SYNC_SPEC.md`, "Clearing cloud
+history").
+
+Metering as for events: a stored photo counts against the quota; a photo
+sent counts as normal sync when it changed in the last 30 days, as a copy
+when older, and past the copy allowance it is sent slower, never refused.
+
+### Viewing a shop from another device
+
+Read-only routes for the app's "View only" mode. Same sign-in, ownership and
+entitlement as a pull; not metered (a few KB each). Bills are matched by
+`book_events.business_at` (migration 0020: the bill's `user_at`, else
+`created_at`).
+
+- `GET /v1/view/books/{books_id}/shop`: name and the settings the screens
+  need (`currency`, `decimal_sep`, `thousands_sep`, `org_name`, `tax_label`).
+- `GET /v1/view/books/{books_id}/sales?from=…&to=…` (RFC 3339, at most 31
+  days): `bills`, `total_paise`, `tax_paise`, `net_paise`, `voided` and
+  `refunded` (`bills`, `total_paise`), `by_method`, `top_items` (20 by
+  quantity) and `list` (the 200 newest bills).
+- `GET /v1/view/books/{books_id}/bills/{sale_id}`: the bill as last amended,
+  its `status` and `changes` (`kind`, `reason`, `by`, `at`); 404 if unknown.
+- `GET /v1/view/books/{books_id}/items`: every product with price,
+  availability, category, kind, unit and `on_hand` (null when untracked).
 
 ### A shop's entitlement
 
@@ -315,8 +372,10 @@ the client gets `internal` or `gateway`.
 | `device_revoked` | 403 | the device was revoked for this shop: registering it, its lease (even with `steal`) and its push |
 | `device_not_registered` | 400 | lease or push for a device not registered for this shop (`…/devices` comes first) |
 | `lease_held` | 409 | push while another device holds the writer lease, and it counts (not run out, its device not revoked) |
-| `batch_too_large` | 400 | more than 200 events in one push |
+| `batch_too_large` | 400 | more than 200 events in one push, or more than 5,000 ids in one clear |
 | `shop_busy` | 503 (with `Retry-After`) | push or destroy: another change to the shop's cloud copy held it for 5 s; nothing was changed — try again |
+| `photo_invalid` | 400 | photo upload: not WebP or AVIF, over 500 KB, badly named, or the shop has 5,000 photos already |
+| `photos_off` | 503 | photo storage is not set up on this API (`PHOTO_BUCKET` / `PHOTO_DIR` unset) |
 | `billing_disabled` | 503 | billing is switched off on this API |
 | `provider_unavailable` | 503 or 400 | the payment provider (or the sandbox mock) is not set up on this API for what was asked |
 | `unknown_offer` | 400 | not an offer sold through self-serve checkout (`live_cloud` only) |
@@ -332,7 +391,7 @@ the client gets `internal` or `gateway`.
 | `books_id_required` | 400 | `live_cloud` is bought for one shop: send its `books_id` |
 | `books_not_registered` | 400 | the shop is not registered yet (`POST /v1/sync/books` comes first) |
 | `invalid_books_id` | 400 | checkout: `books_id` is not a shop id |
-| `price_out_of_range` | 400 | quota or speed below the minimum, off its step, or absurdly large |
+| `price_out_of_range` | 400 | quota below the minimum, off its step, or absurdly large (speed is accepted and ignored) |
 | `checkout_not_found` | 400 on sandbox complete, 404 on confirm | sandbox complete: no such checkout; confirm: no checkout of this service carries that transaction (Paddle is not asked) |
 | `checkout_other_account` | 400 | sandbox complete: the checkout belongs to another account |
 | `payment_not_completed` | 400 | confirm: the gateway says the payment is not completed yet |

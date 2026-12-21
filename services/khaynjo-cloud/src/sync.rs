@@ -24,6 +24,7 @@ use uuid::Uuid;
 use crate::api::{self, code, ApiJson, ApiPath, ApiQuery};
 use crate::db;
 use crate::entitlement::{self, SyncOp};
+use crate::usage;
 use crate::AppState;
 
 const LEASE_TTL_SECS: i64 = 90;
@@ -502,12 +503,16 @@ async fn push_events(
         quarantined_ids: Vec::new(),
         head_seq: 0,
     };
+    let mut stored_bytes = 0i64;
     for ev in &body.events {
         match store_event(&mut tx, books_id, device_id, ev)
             .await
             .map_err(|e| api::internal("store the pushed events", e))?
         {
-            Stored::Accepted => result.accepted += 1,
+            Stored::Accepted(bytes) => {
+                result.accepted += 1;
+                stored_bytes += bytes;
+            }
             Stored::Duplicate => result.duplicates += 1,
             Stored::Quarantined => {
                 result.quarantined += 1;
@@ -515,6 +520,12 @@ async fn push_events(
             }
         }
     }
+
+    // Metering: what this shop stores now. Over its quota is never refused
+    // (the business never stops); it alerts, after the answer.
+    usage::add_stored(&mut tx, books_id, stored_bytes)
+        .await
+        .map_err(|e| api::internal("count the shop's storage", e))?;
 
     // Extend the lease on a successful drain — or take it, as `POST …/lease`
     // would without steal: a device that took or stole it while this push
@@ -539,6 +550,9 @@ async fn push_events(
     tx.commit()
         .await
         .map_err(|e| api::internal("store the pushed events", e))?;
+    if stored_bytes > 0 {
+        tokio::spawn(usage::check_alerts(state.pool.clone(), state.mail.clone(), books_id));
+    }
 
     Ok(Json(result))
 }
@@ -586,9 +600,36 @@ async fn refuse_push(
     Ok(())
 }
 
+/// The signed-in owner's shop, from its id in the path: other routes of a
+/// shop's cloud copy (`photos`) start here.
+pub(crate) async fn owned_shop(state: &AppState, headers: &HeaderMap, books_id_s: &str) -> Result<Uuid, Response> {
+    let account = require_account(state, headers).await?;
+    let books_id = parse_books_id(books_id_s)?;
+    assert_book_owner(&state.pool, account.account_id, books_id).await?;
+    Ok(books_id)
+}
+
+/// The diary's entitlement gate, for other routes of a shop's cloud copy.
+pub(crate) async fn gate(pool: &sqlx::PgPool, books_id: Uuid, op: SyncOp) -> Result<(), Response> {
+    assert_sync_entitlement(pool, books_id, op).await
+}
+
+/// The device writing to a shop's cloud copy outside a push (a photo): it
+/// must be registered, not revoked, and not shut out by another device's
+/// lease, as for a push.
+pub(crate) async fn writer_device(pool: &sqlx::PgPool, books_id: Uuid, raw: &str) -> Result<Uuid, Response> {
+    let device_id = parse_device_id(raw)?;
+    let mut conn = pool
+        .acquire()
+        .await
+        .map_err(|e| api::internal("look the device up", e))?;
+    refuse_push(&mut conn, books_id, device_id).await?;
+    Ok(device_id)
+}
+
 /// Another writer of the shop's diary — a push, or a destroy — held it for
 /// all of `db::SHOP_DIARY_WAIT`. Nothing was changed; try again in a moment.
-fn shop_busy() -> Response {
+pub(crate) fn shop_busy() -> Response {
     let mut answer = api::refuse(StatusCode::SERVICE_UNAVAILABLE, code::SHOP_BUSY, MSG_SHOP_BUSY);
     answer
         .headers_mut()
@@ -598,7 +639,8 @@ fn shop_busy() -> Response {
 
 /// What became of one pushed event.
 enum Stored {
-    Accepted,
+    /// Stored now; the bytes it counts against the shop's quota.
+    Accepted(i64),
     /// This shop's diary holds the event id already, with the same payload.
     Duplicate,
     Quarantined,
@@ -639,10 +681,10 @@ async fn store_event(
         r#"
         INSERT INTO book_events (
             event_id, books_id, device_id, branch_id, event_type,
-            schema_ver, hlc, payload_json
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            schema_ver, hlc, payload_json, business_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
         ON CONFLICT (books_id, event_id) DO NOTHING
-        RETURNING seq
+        RETURNING octet_length(payload_json::text)::BIGINT
         "#,
     )
     .bind(event_id)
@@ -653,12 +695,13 @@ async fn store_event(
     .bind(schema_ver)
     .bind(ev.hlc.as_deref().unwrap_or(""))
     .bind(&ev.payload)
+    .bind(business_at(ev.event_type.trim(), &ev.payload))
     .fetch_optional(&mut *savepoint)
     .await;
     match inserted {
-        Ok(Some(_seq)) => {
+        Ok(Some(payload_bytes)) => {
             savepoint.commit().await?;
-            return Ok(Stored::Accepted);
+            return Ok(Stored::Accepted(payload_bytes + usage::EVENT_OVERHEAD_BYTES));
         }
         Ok(None) => savepoint.commit().await?,
         Err(e) => {
@@ -679,6 +722,18 @@ async fn store_event(
             Ok(Stored::Quarantined)
         }
     }
+}
+
+/// A bill's own time (its `user_at`, else `created_at`), kept beside the
+/// event so another device can read a day's sales (`view.rs`). Only for
+/// `sale.finalize`; a time that does not read is none.
+pub(crate) fn business_at(event_type: &str, payload: &Value) -> Option<chrono::DateTime<Utc>> {
+    if event_type != "sale.finalize" {
+        return None;
+    }
+    let text = |k: &str| payload.get(k).and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty());
+    let raw = text("user_at").or_else(|| text("created_at"))?;
+    chrono::DateTime::parse_from_rfc3339(raw).ok().map(|t| t.with_timezone(&Utc))
 }
 
 /// Keep a copy of a pushed event the diary did not take, for a person to
@@ -750,7 +805,9 @@ async fn pull_events(
     let rows = sqlx::query(
         r#"
         SELECT seq, event_id, device_id, branch_id, event_type, schema_ver, hlc,
-               payload_json, received_at
+               payload_json, received_at,
+               octet_length(payload_json::text)::BIGINT AS payload_bytes,
+               received_at < now() - make_interval(days => $4) AS is_copy
         FROM book_events
         WHERE books_id = $1 AND seq > $2
         ORDER BY seq ASC
@@ -760,10 +817,22 @@ async fn pull_events(
     .bind(books_id)
     .bind(after)
     .bind(limit)
+    .bind(usage::FRESH_DAYS as i32)
     .fetch_all(&state.pool)
     .await
     .map_err(|e| api::internal("read the shop's events", e))?;
 
+    // Metering: changes from the last 30 days are normal sync; older history
+    // sent again is a copy, with a yearly allowance.
+    let (mut new_bytes, mut copy_bytes) = (0i64, 0i64);
+    for r in &rows {
+        let bytes = r.get::<i64, _>("payload_bytes") + usage::EVENT_OVERHEAD_BYTES;
+        if r.get::<bool, _>("is_copy") {
+            copy_bytes += bytes;
+        } else {
+            new_bytes += bytes;
+        }
+    }
     let events: Vec<PullEventOut> = rows
         .into_iter()
         .map(|r| PullEventOut {
@@ -787,6 +856,31 @@ async fn pull_events(
             .fetch_one(&state.pool)
             .await
             .unwrap_or(0);
+
+    if new_bytes + copy_bytes > 0 {
+        let term = db::shop_entitlement_for(&state.pool, books_id)
+            .await
+            .map_err(|e| api::internal("read the shop's entitlement", e))?;
+        let copy_after = usage::add_sent(
+            &state.pool,
+            books_id,
+            new_bytes,
+            copy_bytes,
+            term.as_ref().and_then(|t| t.ends_at),
+        )
+        .await
+        .map_err(|e| api::internal("count what the cloud sent", e))?;
+        let quota_gb = term.as_ref().and_then(|t| t.quota_gb);
+        if copy_bytes > 0 {
+            tokio::spawn(usage::check_alerts(state.pool.clone(), state.mail.clone(), books_id));
+        }
+        // Past the year's copy allowance, copies go slower: never refused.
+        let wait = usage::slow_delay(copy_bytes, copy_after, usage::copy_allowance_bytes(quota_gb));
+        if !wait.is_zero() {
+            tracing::info!(%books_id, ?wait, copy_bytes, "pull: copy allowance used; slowed");
+            tokio::time::sleep(wait).await;
+        }
+    }
 
     Ok(Json(serde_json::json!({
         "books_id": books_id.to_string(),
@@ -815,11 +909,16 @@ async fn destroy_book(
     if !destroyed {
         return Err(shop_busy());
     }
+    // Its photos go with it: a copy brought back later must not show old ones.
+    let photos = crate::photos::delete_all(&state, books_id)
+        .await
+        .map_err(|e| api::internal("delete the shop's photos", e))?;
 
     Ok(Json(serde_json::json!({
         "ok": true,
         "books_id": books_id.to_string(),
         "destroyed": true,
+        "photos_deleted": photos,
     })))
 }
 
@@ -848,6 +947,13 @@ async fn sync_status(
             .fetch_one(&state.pool)
             .await
             .unwrap_or(0);
+    let usage = usage::read(
+        &state.pool,
+        books_id,
+        book.entitlement.as_ref().and_then(|e| e.quota_gb),
+    )
+    .await
+    .map_err(|e| api::internal("read the shop's usage", e))?;
     let lease = sqlx::query("SELECT device_id, expires_at FROM writer_leases WHERE books_id = $1")
         .bind(books_id)
         .fetch_optional(&state.pool)
@@ -864,6 +970,7 @@ async fn sync_status(
         "quarantine_count": quarantine_count,
         "entitlement": entitlement,
         "messaging_allowed": messaging_allowed,
+        "usage": usage,
         "lease": lease.map(|r| serde_json::json!({
             "device_id": r.get::<Uuid, _>("device_id").to_string(),
             "expires_at": r.get::<chrono::DateTime<Utc>, _>("expires_at").to_rfc3339(),

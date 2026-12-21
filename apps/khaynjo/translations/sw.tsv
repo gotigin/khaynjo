@@ -26,7 +26,7 @@ settle_cash	Lipa taslimu
 settle_card	Lipa kwa kadi
 items	Menyu na bidhaa
 nav_items	Menyu
-items_help	Gusa bidhaa kuihariri. «Bidhaa mpya» husafisha fomu. Tafuta vyakula vyetu au andika jina na picha yako, weka bei (0 sawa), kisha «Ongeza». Mauzo yaliyorekodiwa yanahifadhi jina yaliyotozwa nalo.
+items_help	Gusa bidhaa kuihariri. «Bidhaa mpya» husafisha fomu. Mauzo yaliyorekodiwa yanahifadhi jina yaliyotozwa nalo.
 add_item	Ongeza bidhaa
 new_item	Bidhaa mpya
 adding_item	Inaongeza bidhaa mpya
@@ -342,26 +342,6 @@ server_remove_pin_ph	Mmiliki PIN kuondoa seva
 only_owner_remove_server	Mmiliki pekee anaweza kuondoa seva
 owner_pin_remove_server	Mmiliki PIN inahitajika kuondoa seva hii
 device_setup_help	Kifaa hiki kinaweza kuwa duka (Seva) au kaunta ya ziada (Mteja). Kufungua kimoja hakufuti kingine. Mteja aliyeoanishwa anakumbuka duka — hakuna msimbo wa kuoanisha kila kuwasha upya. Bila Seva bado, «Rejesha hifadhi» hufungua vitabu kutoka faili unayochagua (ukaguzi uleule wa Rejesha katika mipangilio).
-app_template_heading	Violezo vya duka
-app_template_blurb	Chagua menyu ya kuanzia. Kuruka kunaacha duka tupu.
-app_template_skip	Piga hapo sasa
-app_template_status	Seva iko tayari — leta kiolezo, au ruka
-app_template_importing	Inapokea {title}…
-app_template_downloading	Inapakua kiolezo…
-app_template_download_progress	Inapakua… {p}% ({d} / {t})
-app_template_download_paused	Leta tena ili kuendelea — faili zilizokamilika zinahifadhiwa
-app_template_public_hdr	Violezo
-app_template_public_hint	Fungua sehemu hii kupakia orodha (intaneti mara moja).
-app_template_code_not_found	Kiolezo hakijapatikana
-app_template_need_internet	Intaneti inahitajika kupakua violezo
-app_template_import_selected	Leta kilichochaguliwa
-app_template_import	Leta
-app_template_from_device	Leta kutoka kifaa hiki
-app_template_from_device_help	Chagua folda yenye template.json (na shop_defaults.json ikiwa ipo).
-settings_app_tmpl_note	Kuleta tena hufuta mauzo, KOT na leja, kisha hutumia mipangilio ya duka ya kifurushi. Violezo vya menyu pekee: «Menyu» → «Violezo vya bidhaa».
-app_template_wipe_warn	Hii hufuta data ya biashara kwenye vitabu (mauzo, KOT, leja) na kutumia mipangilio ya duka ya kiolezo. Menyu na usanidi vinaweza kubadilika. Endelea?
-app_template_wipe_continue	Endelea
-app_template_wipe_cancel	Ghairi
 currency	Sarafu
 backup	Hifadhi nakala
 use	Tumia
@@ -465,15 +445,15 @@ copy_report	Nakili ripoti
 counted_cash_ph	Taslimu iliyohesabiwa kwenye droo
 country_tax	Nchi na kodi
 tax_chrome	Lebo za kodi kwenye kaunta
-tax_chrome_help	Ikizimwa, meza ya oda huficha mistari ya makadirio ya GST/kodi na vishika-nafasi vya GST-ndani-ya-bei. Viwango vya kodi na mipangilio ya Nchi na kodi hubaki — washa lebo tena wakati wowote. Baadhi ya violezo vya duka huanza na hili likiwa limezimwa.
+tax_chrome_help	Ikizimwa, meza ya oda huficha mistari ya makadirio ya GST/kodi na vishika-nafasi vya GST-ndani-ya-bei. Viwango vya kodi na mipangilio ya Nchi na kodi hubaki — washa lebo tena wakati wowote.
 tax_chrome_on	Onyesha
 tax_chrome_off	Ficha
 tax_invoice_till	Ankara ya kodi kwenye kaunta
-tax_invoice_help	Ikizimwa, bili ni risiti za fedha taslimu pekee na vitufe vya Ankara ya kodi / Risiti ya fedha hufichwa kwenye meza ya oda. Baadhi ya violezo vya duka huanza na hili likiwa limezimwa — washa Onyesha wakati wowote kuchagua tena Ankara ya kodi.
+tax_invoice_help	Ikizimwa, bili ni risiti za fedha taslimu pekee na vitufe vya Ankara ya kodi / Risiti ya fedha hufichwa kwenye meza ya oda.
 tax_invoice_on	Onyesha
 tax_invoice_off	Ficha
 pay_methods	Njia za malipo
-pay_methods_help	Vitufe vipi huonekana kwenye Pokea malipo. Fedha taslimu hubaki daima. Baadhi ya violezo vya duka huanza na Fedha taslimu pekee — washa tena UPI / Kadi / Mkopo / Gawanya hapa.
+pay_methods_help	Vitufe vipi huonekana kwenye Pokea malipo. Fedha taslimu hubaki daima.
 create_backup	Tengeneza hifadhi
 credit_limit_heading	Kikomo cha mkopo (mhusika aliyechaguliwa / aliyetajwa)
 delete_party	Futa mhusika aliyechaguliwa
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Jikoni
 floor_eating	Imehudumiwa
 new_category_row	Kundi jipya — linaundwa ukihifadhi bidhaa
 your_category	Kundi lako
-suggested_category	Pendekezo — kutoka vyakula vyetu
 category_search_ph	Kundi — tafuta lako au andika jipya
 line_sent_state	Imetumwa jikoni
 cancel_item_short	Ghairi
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Bei ({tax} imejumuishwa)
 cancel_needs_table	Fungua oda hii kutoka Ukumbi (meza) ili kughairi baada ya jiko — KOT za kaunta zinabaki kwenye tiketi hadi malipo
 taxable_value	Thamani inayotozwa kodi
 gst_inside_price_note	({tax} imejumuishwa)
-template_need_download	Pakua rafu ya umma ya picha za vyakula (~vyakula 1,459), kisha leta majina yanayokosekana kwenye menyu yako.
-template_info	Aina {c} na vyakula {d} vyenye picha, tayari kuongezwa. Bei ₹0 — weka bei zako baadaye.
-template_importing	Inaingiza menyu…
 template_import_progress	Inaingiza… {d}/{t}
-template_done	Kila chakula cha kiolezo kipo kwenye menyu yako.
-template_imported	Vyakula {d} na aina {c} vimeongezwa — weka bei kwenye skrini hii
-client_template_imported	Vyakula {d} na aina {c} kutoka {title} vimeongezwa
 resv_heading	Uhifadhi wa meza
 resv_name_ph	Jina la mgeni
 resv_phone_ph	Simu (hiari)
@@ -1243,9 +1216,6 @@ money_lane_bill	Bilio: {lane}
 sel_copy	Nakili
 sel_select_all	Chagua zote
 sel_copied	Imenakiliwa
-items_tmpl_khaynjo	Kiolezo cha bidhaa cha Khaynjo
-items_tmpl_named	Kiolezo cha {name}
-app_tmpl_named	Kiolezo cha programu cha {name}
 stamp_on	Muhuri: kwenye faili
 pay_qr_on	QR ya malipo: kwenye faili
 pay_qr_off	QR ya malipo: hakuna
@@ -1254,9 +1224,6 @@ printers_found_none	Hakuna printa iliyopatikana.
 nav_loading	Inapakia…
 kot_copy_from	Nakili kutoka
 kot_copy_from_help	Inanakili ukubwa, unene na mpangilio wa kila mstari kutoka aina hiyo kwenda hii. Aina hii inabaki na bango lake, kiambishi cha bidhaa na mstari wa kufuta. Hifadhi muundo wa KOT ili kuubakiza.
-items_tmpl_heading	Violezo vya bidhaa
-items_tmpl_help	Vyakula, kategoria na picha za menyu yako. Mipangilio ya duka na wafanyakazi hubaki kama ilivyo.
-public_tmpl_help	Menyu za kuanzia ambazo yeyote anaweza kupakua. Inahitaji intaneti mara moja.
 msg_storage_not_ready	Hifadhi haiko tayari
 msg_storage_restart	Hifadhi haiko tayari — anzisha programu upya
 msg_staff_name_needed	Andika jina la mfanyakazi au kitambulisho cha kuingia, au chagua kwenye orodha
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Mabadiliko {n} bado hayajahifadhiwa nakala.
 msg_cloud_waiting_to_apply	Mabadiliko {n} ya wingu yanasubiri kutumika.
 msg_cloud_unsent_and_waiting	{unsent} hayajatumwa hapa, {n} yanasubiri kutumika kutoka wingu.
 msg_cloud_sync_sent_received	Usawazishaji wa wingu: yametumwa {n} · yamepokelewa {total} · {state}
-msg_cloud_plan_live_size	Wingu hai · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Wingu hai · {gb} GB
 msg_cloud_plan_live	Wingu hai
 msg_cloud_plan_paid_until	Mpango wa wingu wa duka hili: {plan}, umelipiwa hadi {date}.
 msg_cloud_plan_open_ended	Mpango wa wingu wa duka hili: {plan}.
 msg_cloud_plan_in_grace	Mpango wa wingu wa duka hili ulikwisha tarehe {date}. Bado unahifadhi nakala kwa muda mfupi; uhuishe kutoka «Duka la wingu».
+msg_cloud_storage_near	Hifadhi ya wingu ya duka hili karibu imejaa ({used} kati ya {quota} GB). Nunua GB zaidi kutoka «Duka la wingu» kabla haijajaa.
+msg_cloud_storage_full	Hifadhi ya wingu ya duka hili imejaa ({used} kati ya {quota} GB). Uhifadhi wa nakala unaendelea; tafadhali nunua GB zaidi kutoka «Duka la wingu».
+msg_cloud_copies_slowed	Upakuaji kamili wa duka hili kutoka wingu kwa mwaka huu umekwisha: upakuaji kamili unaofuata ni wa polepole hadi mpango uhuishwe. Usawazishaji wa kawaida hauathiriwi.
 msg_did_not_finish_a_page	“{name}” haikumaliza ukurasa
 msg_did_not_finish_the_job	“{name}” haikumaliza kazi
 msg_did_not_start_a_page	“{name}” haikuanza ukurasa
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager imekataa kazi ya
 msg_android_printmanager_refused_the_job	Android PrintManager imekataa kazi
 msg_android_has_no_system_printer	Android haina viendeshi vya printa vya mfumo kwa tiketi za jiko — tumia anwani ya mtandao (host:9100) katika «Mipangilio» → «Printa»
 msg_android_print_service_is_only	Huduma ya kuchapisha ya Android iko kwenye Android tu
-msg_app_template_is_not_offered	Kiolezo cha programu hakitolewi sasa
 msg_area_order_saved	Mpangilio wa maeneo umehifadhiwa
 msg_at_most_custom_bill_lines	Mistari maalum ya bili isizidi {n}
 msg_at_most_custom_kot_lines	Mistari maalum ya KOT isizidi {n}
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Inafuta nakala ya akiba ya wingu…
 msg_device_gone	Kifaa kimetoweka
 msg_diagnostics_level	Kiwango cha uchunguzi: {level}
 msg_diagnostics_not_ready	Uchunguzi haujawa tayari
-msg_downloaded_shelf_is_empty	Rafu ya vilivyopakuliwa ni tupu
 msg_encode_webp	Kusimba WebP: {e}
 msg_enter_seconds_as_a_number	Weka sekunde kama namba (3–60)
 msg_factor_must_be_a_number	Kigawo lazima kiwe namba > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Jina la mgeni linahitajika
 msg_guests_can_t_be_negative	Idadi ya wageni haiwezi kuwa hasi
 msg_guests_must_be_a_whole	Idadi ya wageni lazima iwe namba kamili
 msg_icon_selected_tap_save_brand	Aikoni imechaguliwa — gusa «Hifadhi chapa»
-msg_importing_the_menu_template_on	Inaingiza kiolezo cha menyu kwenye kifaa cha duka…
 msg_items_must_be_a_number	Idadi ya bidhaa lazima iwe namba (1–100)
 msg_local_wipe_done_cloud_delete	Ufutaji wa ndani umekamilika; kufuta kwenye wingu kunahitaji kuingia kwenye akaunti
 msg_login_saved_for	Kuingia kumehifadhiwa kwa {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR ya malipo imeondolewa
 msg_photo_selected	Picha imechaguliwa: {file}
 msg_pick_a_category_first	Chagua aina kwanza
 msg_pick_a_party_first_parties	Chagua mhusika kwanza (kichupo cha «Wahusika»)
-msg_pick_a_public_template	Chagua kiolezo cha umma
 msg_pick_a_staff_member_to	Chagua mfanyakazi wa kunakili — si Mmiliki
-msg_pick_a_template	Chagua kiolezo
 msg_pick_who_to_edit_first	Kwanza chagua utakayemhariri — kisha «Ondoa aliyechaguliwa»
 msg_picker_cancelled	Kichaguzi kimeghairiwa
 msg_preset	Mpangilio uliowekwa: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} haikupokea tiketi nzima
 msg_empty_file	Faili tupu
 msg_unknown_guest_list	Orodha ya wageni isiyojulikana '{other}'
 msg_party_not_found	Mhusika hakupatikana
-msg_unknown_menu_template	Kiolezo cha menyu kisichojulikana '{template_id}'
 msg_csv_must_be_utf_8	CSV lazima iwe maandishi ya UTF-8
 msg_unknown_bank_movement	Muamala wa benki usiojulikana
 msg_branch_not_found	Tawi halikupatikana
 msg_only_owner_or_admin_can	Ni «Mmiliki» au «Admin» pekee anayeweza kufuta historia
 msg_that_item_is_no_longer	Bidhaa hiyo haipo tena katika «Bidhaa»
-msg_private_code_must_be_digits	Msimbo wa siri lazima uwe na tarakimu {PRIVATE_CODE_LEN}
-msg_private_code_must_be_digits_2	Msimbo wa siri lazima uwe tarakimu tu
-msg_unsupported_catalogue_index_schema_want	Muundo wa faharasa ya katalogi {n} hautumiki (unahitajika {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Muundo wa maelezo ya katalogi {n} hautumiki (unahitajika {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Maelezo ya katalogi hayana id
-msg_catalogue_manifest_missing_title	Maelezo ya katalogi hayana kichwa
-msg_template_id_required	Id ya kiolezo inahitajika
-msg_unsafe_catalogue_path	Njia ya katalogi si salama '{rel}'
-msg_download_state	hali ya upakuaji: {e}
-msg_checksum_mismatch	Checksum hailingani: {rel}
-msg_unsupported_items_index_schema_want	Muundo wa faharasa ya bidhaa {n} hautumiki (unahitajika {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Vifurushi vya rafu ni vya umma tu
-msg_stub_template	kiolezo cha muda: {e}
-msg_catalogue_manifest_missing_template	Maelezo ya katalogi hayana kiolezo
-msg_template_checksum_mismatch	Checksum ya kiolezo hailingani
-msg_no_template_json_in	Hakuna template.json katika {path}
 msg_currency_scale_overflow	Kipimo cha sarafu kimezidi kikomo
 msg_amount_overflow	Kiasi kimezidi kikomo
 msg_money_overflow	Pesa zimezidi kikomo
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Kiasi si sahihi
 msg_too_many_decimal_places	Nafasi nyingi mno za desimali
 msg_invalid_percent	Asilimia si sahihi
 msg_percent_must_be_between_0	Asilimia lazima iwe kati ya 0 na 100
-msg_this_template_is_for_not	Kiolezo hiki ni cha {app}, si Khaynjo
-msg_this_template_needs_a_newer	Kiolezo hiki kinahitaji Khaynjo mpya zaidi — sasisha programu kwanza
 msg_windows_did_not_allow_it	Windows haikuruhusu (ombi la msimamizi lilikataliwa)
 msg_the_firewall_rule_was_not	Sheria ya firewall haikuongezwa — muulize anayesimamia akaunti ya msimamizi wa kompyuta hii
 msg_no_admin_prompt_on_this	Hakuna ombi la msimamizi kwenye kompyuta hii (pkexec: {e}) — fungua TCP {DEFAULT_PORT} na UDP {DISCOVERY_PORT} kwenye firewall yake
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Tumia namba kama 1 hadi 20
 msg_add_at_most_200_tables	Ongeza meza 200 zaidi kwa wakati mmoja
 msg_stock_move_missing_id	stock.move haina id
 msg_stock_ran_out_while_charging	Stoo iliisha wakati wa kutoza {product_id}
-msg_read	Soma {path}: {e}
-msg_write	Andika {path}: {e}
-msg_only_the_owner_can_export	Ni «Mmiliki» pekee anayeweza kuhamisha duka kama kiolezo
-msg_is_not_empty	{path} si tupu
-msg_scheme_names_an_item_that	Mpango {scheme} unataja bidhaa ambayo haipo tena kwenye menyu
-msg_no_usable_template_json_in	Hakuna template.json inayotumika katika {path}: {e}
-msg_tax_rate_must_be_between_2	Kiwango cha kodi {name}: lazima kiwe kati ya 0% na 100%
-msg_recipe_names_not_in_this	{dish}: mapishi yanataja {item} — haipo katika kiolezo hiki
-msg_scheme_no_item_named	Mpango {scheme}: hakuna bidhaa inayoitwa {name}
-msg_shop_logo	Nembo ya duka: {e}
-msg_unknown_staff_role	Jukumu la mfanyakazi lisilojulikana '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip isiyojulikana '{other}' katika shop_defaults.json
 msg_write_thumb	Andika picha ndogo: {e}
 msg_type_the_amount_first	Andika kiasi kwanza
 msg_only_one_way_can_be	Njia moja tu inaweza kuachwa tupu (inachukua kilichobaki)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Ongeza ubadilishaji wa vitengo
 msg_xtill_adjust_stock	Rekebisha stoki
 msg_xtill_allergens	Badilisha vizio
 msg_xtill_amend_sales	Rekebisha mauzo
-msg_xtill_apply_app_template	Tumia kiolezo cha programu
-msg_xtill_apply_shop_defaults	Tumia mipangilio ya msingi ya duka
 msg_xtill_apply_start_template	Tumia kiolezo cha kuanzia
 msg_xtill_area_picker	Chagua eneo
 msg_xtill_ask_for_the_bill	Omba bili
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Weka meza wazi
 msg_xtill_frequent_items_settings	Badilisha mipangilio ya bidhaa za mara kwa mara
 msg_xtill_hold_course	Shikilia kozi
 msg_xtill_import_a_branch_day	Leta siku ya tawi
-msg_xtill_import_a_menu_template	Leta kiolezo cha menyu
 msg_xtill_import_aggregator_orders	Leta oda za aggregator
 msg_xtill_import_from_csv	Leta kutoka CSV
-msg_xtill_import_the_menu_template	Leta kiolezo hiki cha menyu
 msg_xtill_import_transfer	Leta uhamisho
 msg_xtill_issue_voucher	Toa vaucha
 msg_xtill_log_expenses	Rekodi gharama
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Duka limerudi kutoka Khaynjo Cloud: mabadiliko {n} yamepa
 msg_cloud_restore_other_device	Duka hili bado liko wazi kwenye kifaa kingine. Hadi kifaa hicho kisimame, hiki kinapokea mabadiliko yake tu.
 msg_cloud_restore_downloading	Inapakua duka kutoka Khaynjo Cloud…
 msg_cloud_restore_has_books	Duka hili tayari lina vitabu vyake hapa, kwa hivyo duka jingine haliwezi kurejeshwa ndani yake.
+cloud_copy_heading	Nakala ya wingu
+cloud_copy_help	Mmiliki pekee, kwenye Server ya duka. Hivi hubadilisha nakala ya wingu pekee; kifaa hiki huhifadhi kila kitu. Kufuta historia huondoa mauzo, leja na mienendo ya hisa kabla ya tarehe na huhifadhi salio la mwanzo la hisa na madeni. Sheria ya kodi inaweza kutaka kumbukumbu zihifadhiwe kwa miaka (India kwa kawaida 6–8): tengeneza nakala rudufu kwanza.
+cloud_clear_date_ph	Futa historia ya wingu kabla ya (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN ya mmiliki
+cloud_ctl_confirm_ph	Andika maneno yaliyo kwenye kitufe
+cloud_clear_btn	Futa historia · CLEAR CLOUD
+cloud_photos_btn	Futa picha · DELETE PHOTOS
+cloud_shop_btn	Futa duka la wingu · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Server ya duka pekee ndiyo inaweza kubadilisha nakala yake ya wingu.
+msg_cloud_ctl_pin	Weka PIN ya mmiliki ili kubadilisha nakala ya wingu.
+msg_cloud_ctl_type	Andika {word} kuthibitisha.
+msg_cloud_ctl_busy	Kifaa kingine kinaandika nakala ya wingu ya duka hili, au mabadiliko bado yako njiani. Jaribu tena baada ya dakika moja.
+msg_cloud_ctl_working	Inashughulikia nakala ya wingu…
+msg_cloud_clear_already	Nakala ya wingu tayari imefutwa hadi tarehe hiyo.
+msg_cloud_clear_date	Weka tarehe kama YYYY-MM-DD.
+msg_cloud_clear_done	Historia ya wingu kabla ya {day} imefutwa: maingizo {n} yameondolewa, MB {mb} zimeachiliwa. Kifaa hiki huhifadhi kila kitu.
+msg_cloud_photos_done	Picha {n} zimefutwa kwenye wingu. Zinabaki kwenye kifaa hiki.
+msg_cloud_shop_done	Duka la wingu limefutwa. Duka hili limetoka kwenye wingu na huhifadhi vitabu vyake hapa.
+cloud_mode_restore	Rejesha hapa
+cloud_mode_view	Tazama tu
+cloud_view_help	Tazama tu husoma duka kutoka wingu skrini moja kwa wakati. Hakuna kinachobadilika, na hakuna kinachopakuliwa kwenye kifaa hiki.
+cloud_view_day_ph	Siku (YYYY-MM-DD), acha wazi kwa leo
+cloud_view_prev	Siku iliyopita
+cloud_view_next	Siku inayofuata
+cloud_view_items_btn	Bidhaa na hisa
+cloud_view_shops_btn	Maduka mengine
+cloud_view_title	{shop} · tazama tu
+cloud_view_bills_hint	Bili za siku, mpya kwanza. Gusa moja uione.
+view_takings	Bili {n} · {amount}
+view_tax_in	Kodi ndani yake: {amount}
+view_voided	Zilizobatilishwa: bili {n}, {amount}
+view_refunded	Zilizorejeshewa pesa: bili {n}, {amount}
+view_by_payment	Kwa njia ya malipo
+view_sold_most	Zilizouzwa zaidi
+view_no_bills	Hakuna bili siku hii.
+view_more_bills	Bili {n} mpya zaidi tu ndizo zinaonyeshwa.
+view_voided_word	Imebatilishwa
+view_refunded_word	Imerejeshewa pesa
+view_by	Imetolewa na {name}
+view_tax_word	Kodi
+view_changes	Mabadiliko baada ya bili
+view_change_amend	Imebadilishwa
+view_change_undo	Imetenduliwa
+view_no_items	Bado hakuna bidhaa kwenye nakala ya wingu.
+view_no_category	Hakuna kategoria
+msg_view_reading	Inasoma kutoka wingu…

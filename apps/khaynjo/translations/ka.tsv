@@ -26,7 +26,7 @@ settle_cash	ნაღდით დახურვა
 settle_card	ბარათით დახურვა
 items	მენიუ და პოზიციები
 nav_items	მენიუ
-items_help	შეეხეთ პოზიციას შესაცვლელად. ახალი პოზიცია ასუფთავებს ფორმას. მოძებნეთ ჩვენი კერძები ან ჩაწერეთ თქვენი სახელი და ფოტო, დააყენეთ ფასი (0 შეიძლება), შემდეგ დამატება. უკვე ჩაწერილი გაყიდვები ინახავს იმ სახელს, რომლითაც ჩაიწერა.
+items_help	შეეხეთ პოზიციას შესაცვლელად. ახალი პოზიცია ასუფთავებს ფორმას. უკვე ჩაწერილი გაყიდვები ინახავს იმ სახელს, რომლითაც ჩაიწერა.
 add_item	პოზიციის დამატება
 new_item	ახალი პოზიცია
 adding_item	ემატება ახალი პოზიცია
@@ -342,26 +342,6 @@ server_remove_pin_ph	მფლობელი PIN სერვერის წ�
 only_owner_remove_server	მხოლოდ მფლობელს შეუძლია სერვერის წაშლა
 owner_pin_remove_server	ამ სერვერის წასაშლელად საჭიროა მფლობელი PIN
 device_setup_help	ეს მოწყობილობა შეიძლება იყოს მაღაზია (სერვერი) ან დამატებითი სალარო (კლიენტი). ერთის გახსნა არ შლის მეორეს. დაწყვილებული კლიენტი იმახსოვრებს მაღაზიას — გადატვირთვისას წყვილის კოდი არ სჭირდება. სერვერი ჯერ არ არის — «სარეზერვო ასლის აღდგენა» ხსნის წიგნებს არჩეული ფაილიდან (იგივე შემოწმებები, რაც აღდგენას პარამეტრებში).
-app_template_heading	მაღაზიის შაბლონები
-app_template_blurb	აირჩიეთ საწყისი მენიუ. გამოტოვება ცარიელ მაღაზიას ტოვებს.
-app_template_skip	ახლა გამოტოვეთ
-app_template_status	სერვერი მზადაა — შემოიტანეთ შაბლონი ან გამოტოვეთ
-app_template_importing	მიმართვა {title}…
-app_template_downloading	შაბლონი იტვირთება…
-app_template_download_progress	იტვირთება… {p}% ({d} / {t})
-app_template_download_paused	გასაგრძელებლად ხელახლა შემოიტანეთ — დასრულებული ფაილები ინახება
-app_template_public_hdr	შაბლონები
-app_template_public_hint	გახსენით ეს ნაწილი სიის ჩასატვირთად (ინტერნეტი ერთხელ).
-app_template_code_not_found	შაბლონი ვერ მოიძებნა
-app_template_need_internet	შაბლონების ჩამოსატვირთად საჭიროა ინტერნეტი
-app_template_import_selected	არჩეულის შემოტანა
-app_template_import	შემოტანა
-app_template_from_device	იმპორტი ამ მოწყობილობიდან
-app_template_from_device_help	აირჩიეთ საქაღალდე, რომელიც შეიცავს template.json-ს (და, სურვილისამებრ, shop_defaults.json).
-settings_app_tmpl_note	ხელახლა იმპორტი ასუფთავებს გაყიდვებს, KOT-ს და ჟურნალებს, შემდეგ იყენებს შაბლონის მაღაზიის პარამეტრებს. შაბლონები მხოლოდ მენიუთი: «მენიუ» → «ნივთების შაბლონები».
-app_template_wipe_warn	ეს ასუფთავებს სავაჭრო მონაცემებს ანგარიშებში (გაყიდვები, KOT, წიგნები) და იყენებს შაბლონის მაღაზიის პარამეტრებს. მენიუ და კონფიგურაცია შეიძლება შეიცვალოს. გსურთ გაგრძელება?
-app_template_wipe_continue	განაგრძეთ
-app_template_wipe_cancel	გაუქმება
 currency	ვალუტა
 backup	სარეზერვო
 use	გამოყენება
@@ -465,15 +445,15 @@ copy_report	ანგარიშის კოპირება
 counted_cash_ph	დათვლილი ნაღდი ფული უჯრაში
 country_tax	ქვეყანა და გადასახადი
 tax_chrome	საგადასახადო ეტიკეტები სალარო აპარატზე
-tax_chrome_help	გამორთვისას შეკვეთების მაგიდა მალავს GST/გადასახადის შეფასების ხაზებს და „GST ფასში“ ჩანაცვლებებს. გადასახადის განაკვეთები და ქვეყნისა და გადასახადის პარამეტრები რჩება — წარწერები ნებისმიერ დროს ხელახლა ჩართეთ. მაღაზიის ზოგიერთი შაბლონი ამის გამორთვით იწყება.
+tax_chrome_help	გამორთვისას შეკვეთების მაგიდა მალავს GST/გადასახადის შეფასების ხაზებს და „GST ფასში“ ჩანაცვლებებს. გადასახადის განაკვეთები და ქვეყნისა და გადასახადის პარამეტრები რჩება — წარწერები ნებისმიერ დროს ხელახლა ჩართეთ.
 tax_chrome_on	ჩვენება
 tax_chrome_off	დამალვა
 tax_invoice_till	საგადასახადო ანგარიშ-ფაქტურა სალარო აპარატზე
-tax_invoice_help	გამორთვისას ანგარიშები მხოლოდ ნაღდი ფულის ქვითრებია, ხოლო ღილაკები საგადასახადო ანგარიში / ნაღდი ფულის ქვითარი დამალულია შეკვეთების მაგიდაზე. მაღაზიის ზოგიერთი შაბლონი ამის გამორთვით იწყება — საგადასახადო ანგარიშის ხელახლა ასარჩევად ნებისმიერ დროს ჩართეთ „ჩვენება“.
+tax_invoice_help	გამორთვისას ანგარიშები მხოლოდ ნაღდი ფულის ქვითრებია, ხოლო ღილაკები საგადასახადო ანგარიში / ნაღდი ფულის ქვითარი დამალულია შეკვეთების მაგიდაზე.
 tax_invoice_on	ჩვენება
 tax_invoice_off	დამალვა
 pay_methods	გადახდის მეთოდები
-pay_methods_help	რომელი ღილაკები ჩანს გადახდის მიღებაზე. ნაღდი ყოველთვის რჩება. მაღაზიის ზოგიერთი შაბლონი მხოლოდ ნაღდით იწყება — აქ ხელახლა ჩართეთ UPI / ბარათი / კრედიტი / გაყოფა.
+pay_methods_help	რომელი ღილაკები ჩანს გადახდის მიღებაზე. ნაღდი ყოველთვის რჩება.
 create_backup	შექმენით სარეზერვო საშუალება
 credit_limit_heading	საკრედიტო ლიმიტი (არჩეული მომხმარებელი ან მომწოდებელი)
 delete_party	წაშალეთ არჩეული მომხმარებელი ან მომწოდებელი
@@ -1023,7 +1003,6 @@ floor_in_kitchen	სამზარეულოში
 floor_eating	მიტანილია
 new_category_row	ახალი კატეგორია — შექმნილია მენიუს ელემენტის შენახვისას
 your_category	შენი კატეგორია
-suggested_category	შემოთავაზებულია - ჩვენი კერძებიდან
 category_search_ph	კატეგორია — მოძებნეთ თქვენი ან აკრიფეთ ახალი
 line_sent_state	გაგზავნილია სამზარეულოში
 cancel_item_short	გაუქმება
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	ფასი ({tax} ჩათვლით)
 cancel_needs_table	გახსენით ეს შეკვეთა სასადილო დარბაზის ეკრანიდან (სასადილო მაგიდა), რათა გააუქმოთ მას შემდეგ, რაც მას სამზარეულო ექნება — დახლი KOT დარჩით ბილეთზე, სანამ არ მიიღებთ გადახდას
 taxable_value	დასაბეგრი ღირებულება
 gst_inside_price_note	({tax} ჩათვლით)
-template_need_download	ჩამოტვირთეთ კერძების ფოტოების საჯარო თარო (~1459 კერძი), შემდეგ შემოიტანეთ თქვენს მენიუში ნაკლული სახელები.
-template_info	{c} კატეგორიები და {d} კერძები ფოტოებით, მზადაა დასამატებლად. ფასები იწყება 0 ₹-დან — დააყენეთ თქვენი შემდეგ.
-template_importing	მენიუს იმპორტი…
 template_import_progress	იმპორტი… {d}/{t}
-template_done	ჩვენი შაბლონის ყველა კერძი თქვენს მენიუშია.
-template_imported	დამატებულია {d} კერძი და {c} კატეგორია — დააყენეთ მათი ფასები ამ ეკრანზე
-client_template_imported	დამატებულია {d} კერძი და {c} კატეგორია {title}-დან
 resv_heading	დაჯავშნა
 resv_name_ph	სტუმრის სახელი
 resv_phone_ph	ტელეფონი (სურვილისამებრ)
@@ -1243,9 +1216,6 @@ money_lane_bill	სტუმრის ანგარიში: {lane}
 sel_copy	კოპირება
 sel_select_all	ყველაფრის მონიშვნა
 sel_copied	დაკოპირდა
-items_tmpl_khaynjo	Khaynjo-ს პროდუქტების შაბლონი
-items_tmpl_named	{name} შაბლონი
-app_tmpl_named	{name} აპის შაბლონი
 stamp_on	ბეჭედი: ფაილზე
 pay_qr_on	გადახდის QR: ფაილში
 pay_qr_off	გადახდის QR: არცერთი
@@ -1254,9 +1224,6 @@ printers_found_none	პრინტერები ვერ მოიძებ�
 nav_loading	იტვირთება…
 kot_copy_from	კოპირება
 kot_copy_from_help	აკოპირებს იმ სახეობის თითოეული ხაზის ზომას, სისქეს და სწორებას ამაში. ეს სახეობა ინარჩუნებს საკუთარ ბანერს, ნივთის პრეფიქსს და გადახაზვას. შესანარჩუნებლად შეინახეთ KOT ფორმატი.
-items_tmpl_heading	ნივთების შაბლონები
-items_tmpl_help	კერძები, კატეგორიები და ფოტოები თქვენი მენიუსთვის. მაღაზიის პარამეტრები და პერსონალი უცვლელი რჩება.
-public_tmpl_help	საწყისი მენიუები, რომელთა ჩამოტვირთვაც ყველას შეუძლია. ინტერნეტი ერთხელ არის საჭირო.
 msg_storage_not_ready	მონაცემთა ბაზა მზად არ არის
 msg_storage_restart	მონაცემთა ბაზა მზად არ არის — გადატვირთეთ აპი
 msg_staff_name_needed	ჩაწერეთ თანამშრომლის სახელი ან მომხმარებლის სახელი, ან აირჩიეთ სიიდან
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	ცვლილებები, რომელთა �
 msg_cloud_waiting_to_apply	ღრუბლის ცვლილებები, რომლებიც გამოყენებას ელოდება: {n}.
 msg_cloud_unsent_and_waiting	ადგილობრივად გაუგზავნელი: {unsent}, ღრუბლიდან გამოყენებას ელოდება: {n}.
 msg_cloud_sync_sent_received	ღრუბლის სინქრონიზაცია: გაგზავნილი {n} · მიღებული {total} · {state}
-msg_cloud_plan_live_size	ცოცხალი ღრუბელი · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	ცოცხალი ღრუბელი · {gb} GB
 msg_cloud_plan_live	ცოცხალი ღრუბელი
 msg_cloud_plan_paid_until	ამ მაღაზიის ღრუბლის გეგმა: {plan}, გადახდილია {date}-მდე.
 msg_cloud_plan_open_ended	ამ მაღაზიის ღრუბლის გეგმა: {plan}.
 msg_cloud_plan_in_grace	ამ მაღაზიის ღრუბლის გეგმა დასრულდა {date}-ს. ის კიდევ მცირე ხნით ქმნის სარეზერვო ასლს; განაახლეთ იგი განყოფილებიდან „ღრუბლის მაღაზია“.
+msg_cloud_storage_near	ამ მაღაზიის ღრუბლოვანი საცავი თითქმის სავსეა ({used} / {quota} GB). შევსებამდე შეიძინეთ მეტი GB განყოფილებიდან „ღრუბლის მაღაზია“.
+msg_cloud_storage_full	ამ მაღაზიის ღრუბლოვანი საცავი სავსეა ({used} / {quota} GB). სარეზერვო ასლები გრძელდება; გთხოვთ, შეიძინოთ მეტი GB განყოფილებიდან „ღრუბლის მაღაზია“.
+msg_cloud_copies_slowed	ამ წლის სრული ჩამოტვირთვები ამ მაღაზიისთვის ღრუბლიდან ამოიწურა: შემდეგი სრული ჩამოტვირთვები ნელი იქნება გეგმის განახლებამდე. ჩვეულებრივ სინქრონიზაციაზე გავლენა არ აქვს.
 msg_did_not_finish_a_page	„{name}“-მა გვერდი ვერ დაასრულა
 msg_did_not_finish_the_job	„{name}“-მა დავალება ვერ დაასრულა
 msg_did_not_start_a_page	„{name}“-მა გვერდი ვერ დაიწყო
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager-მა სურ
 msg_android_printmanager_refused_the_job	Android PrintManager-მა დავალება უარყო
 msg_android_has_no_system_printer	Android-ს არ აქვს სისტემური პრინტერის დრაივერები სამზარეულოს ტალონებისთვის — გამოიყენეთ ქსელის მისამართი (host:9100) აქ: პარამეტრები → პრინტერები
 msg_android_print_service_is_only	Android-ის ბეჭდვის სერვისი მხოლოდ Android-ზეა
-msg_app_template_is_not_offered	აპის შაბლონი ახლა ხელმისაწვდომი არ არის
 msg_area_order_saved	ზონების რიგი შენახულია
 msg_at_most_custom_bill_lines	ანგარიშში მაქსიმუმ {n} საკუთარი სტრიქონი
 msg_at_most_custom_kot_lines	KOT-ში მაქსიმუმ {n} საკუთარი სტრიქონი
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	ღრუბლის სარეზერვო ა�
 msg_device_gone	მოწყობილობა გაქრა
 msg_diagnostics_level	დიაგნოსტიკის დონე: {level}
 msg_diagnostics_not_ready	დიაგნოსტიკა მზად არ არის
-msg_downloaded_shelf_is_empty	ჩამოტვირთული თარო ცარიელია
 msg_encode_webp	WebP-ის კოდირება: {e}
 msg_enter_seconds_as_a_number	შეიყვანეთ წამები რიცხვით (3–60)
 msg_factor_must_be_a_number	კოეფიციენტი უნდა იყოს 0-ზე მეტი რიცხვი
@@ -1512,7 +1480,6 @@ msg_guest_name_required	სტუმრის სახელი აუცილ
 msg_guests_can_t_be_negative	სტუმრების რაოდენობა არ შეიძლება იყოს უარყოფითი
 msg_guests_must_be_a_whole	სტუმრების რაოდენობა მთელი რიცხვი უნდა იყოს
 msg_icon_selected_tap_save_brand	ხატულა არჩეულია — დააჭირეთ „შეინახეთ ბრენდი“
-msg_importing_the_menu_template_on	მენიუს შაბლონი იტვირთება მაღაზიის მოწყობილობაზე…
 msg_items_must_be_a_number	პოზიციები რიცხვი უნდა იყოს (1–100)
 msg_local_wipe_done_cloud_delete	ადგილობრივი წაშლა დასრულდა; ღრუბელში წასაშლელად საჭიროა შესული სესია
 msg_login_saved_for	შესვლის მონაცემები შენახულია: {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	გადახდის QR გასუფთავდ�
 msg_photo_selected	არჩეული ფოტო: {file}
 msg_pick_a_category_first	ჯერ აირჩიეთ კატეგორია
 msg_pick_a_party_first_parties	ჯერ აირჩიეთ მხარე („მხარეები“ ჩანართი)
-msg_pick_a_public_template	აირჩიეთ საჯარო შაბლონი
 msg_pick_a_staff_member_to	აირჩიეთ დასაკოპირებელი თანამშრომელი — არა მფლობელი
-msg_pick_a_template	აირჩიეთ შაბლონი
 msg_pick_who_to_edit_first	ჯერ აირჩიეთ, ვის არედაქტირებთ — შემდეგ „არჩეულის წაშლა“
 msg_picker_cancelled	არჩევა გაუქმდა
 msg_preset	წინასწარი პარამეტრი: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what}-მა მთელი ტალონი ა�
 msg_empty_file	ფაილი ცარიელია
 msg_unknown_guest_list	უცნობი სტუმრების სია '{other}'
 msg_party_not_found	კონტრაგენტი ვერ მოიძებნა
-msg_unknown_menu_template	უცნობი მენიუს შაბლონი '{template_id}'
 msg_csv_must_be_utf_8	CSV უნდა იყოს UTF-8 ტექსტი
 msg_unknown_bank_movement	უცნობი საბანკო ოპერაცია
 msg_branch_not_found	ფილიალი ვერ მოიძებნა
 msg_only_owner_or_admin_can	ისტორიის გასუფთავება მხოლოდ მფლობელს ან ადმინისტრატორს შეუძლია
 msg_that_item_is_no_longer	ეს პოზიცია აღარ არის «მენიუს პოზიციები»-ში
-msg_private_code_must_be_digits	პირადი კოდი უნდა იყოს {PRIVATE_CODE_LEN} ციფრი
-msg_private_code_must_be_digits_2	პირადი კოდი მხოლოდ ციფრებისგან უნდა შედგებოდეს
-msg_unsupported_catalogue_index_schema_want	კატალოგის ინდექსის სქემა {n} არ არის მხარდაჭერილი (საჭიროა {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	კატალოგის მანიფესტის სქემა {n} არ არის მხარდაჭერილი (საჭიროა {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	კატალოგის მანიფესტს id აკლია
-msg_catalogue_manifest_missing_title	კატალოგის მანიფესტს სათაური აკლია
-msg_template_id_required	შაბლონის id სავალდებულოა
-msg_unsafe_catalogue_path	კატალოგის სახიფათო გზა '{rel}'
-msg_download_state	ჩამოტვირთვის მდგომარეობა: {e}
-msg_checksum_mismatch	საკონტროლო ჯამი არ ემთხვევა: {rel}
-msg_unsupported_items_index_schema_want	პოზიციების ინდექსის სქემა {n} არ არის მხარდაჭერილი (საჭიროა {SCHEMA_V1})
-msg_shelf_packs_are_public_only	თაროს პაკეტები მხოლოდ საჯაროა
-msg_stub_template	დროებითი შაბლონი: {e}
-msg_catalogue_manifest_missing_template	კატალოგის მანიფესტს შაბლონი აკლია
-msg_template_checksum_mismatch	შაბლონის საკონტროლო ჯამი არ ემთხვევა
-msg_no_template_json_in	{path}-ში template.json არ არის
 msg_currency_scale_overflow	ვალუტის მასშტაბის გადავსება
 msg_amount_overflow	თანხა ძალიან დიდია (გადავსება)
 msg_money_overflow	ფულადი თანხა ძალიან დიდია (გადავსება)
@@ -1714,8 +1662,6 @@ msg_invalid_amount	არასწორი თანხა
 msg_too_many_decimal_places	ათწილადის ძალიან ბევრი ნიშანი
 msg_invalid_percent	არასწორი პროცენტი
 msg_percent_must_be_between_0	პროცენტი უნდა იყოს 0-დან 100-მდე
-msg_this_template_is_for_not	ეს შაბლონი განკუთვნილია {app}-ისთვის და არა Khaynjo-სთვის
-msg_this_template_needs_a_newer	ამ შაბლონს უფრო ახალი Khaynjo სჭირდება — ჯერ განაახლეთ აპი
 msg_windows_did_not_allow_it	Windows-მა ეს არ დაუშვა (ადმინისტრატორის მოთხოვნა უარყოფილია)
 msg_the_firewall_rule_was_not	ფაირვოლის წესი არ დაემატა — მიმართეთ ამ კომპიუტერის ადმინისტრატორის ანგარიშის მფლობელს
 msg_no_admin_prompt_on_this	ამ კომპიუტერზე ადმინისტრატორის მოთხოვნა არ არის (pkexec: {e}) — გახსენით TCP {DEFAULT_PORT} და UDP {DISCOVERY_PORT} მის ფაირვოლში
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	გამოიყენეთ რიცხვებ�
 msg_add_at_most_200_tables	ერთდროულად დაამატეთ მაქსიმუმ 200 მაგიდა
 msg_stock_move_missing_id	stock.move-ს id აკლია
 msg_stock_ran_out_while_charging	{product_id}-ის გატარებისას მარაგი ამოიწურა
-msg_read	წაკითხვა {path}: {e}
-msg_write	ჩაწერა {path}: {e}
-msg_only_the_owner_can_export	მაღაზიის შაბლონად ექსპორტი მხოლოდ მფლობელს შეუძლია
-msg_is_not_empty	{path} ცარიელი არ არის
-msg_scheme_names_an_item_that	აქცია {scheme} ასახელებს პოზიციას, რომელიც მენიუში აღარ არის
-msg_no_usable_template_json_in	{path}-ში გამოსადეგი template.json არ არის: {e}
-msg_tax_rate_must_be_between_2	საგადასახადო განაკვეთი {name}: უნდა იყოს 0%-დან 100%-მდე
-msg_recipe_names_not_in_this	{dish}: რეცეპტი ასახელებს {item}-ს — ამ შაბლონში არ არის
-msg_scheme_no_item_named	აქცია {scheme}: პოზიცია სახელით {name} არ არის
-msg_shop_logo	მაღაზიის ლოგო: {e}
-msg_unknown_staff_role	პერსონალის უცნობი როლი '{role}'
-msg_unknown_kot_slip_in_shop	უცნობი kot_slip '{other}' ფაილში shop_defaults.json
 msg_write_thumb	მინიატურის ჩაწერა: {e}
 msg_type_the_amount_first	ჯერ აკრიფეთ თანხა
 msg_only_one_way_can_be	მხოლოდ ერთი მეთოდი შეიძლება დარჩეს ცარიელი (ის დანარჩენს იღებს)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	ერთეულის გადაყვან�
 msg_xtill_adjust_stock	მარაგის კორექტირება
 msg_xtill_allergens	ალერგენები
 msg_xtill_amend_sales	გაყიდვების შესწორება
-msg_xtill_apply_app_template	აპის შაბლონის გამოყენება
-msg_xtill_apply_shop_defaults	მაღაზიის ნაგულისხმევი პარამეტრების გამოყენება
 msg_xtill_apply_start_template	საწყისი შაბლონის გამოყენება
 msg_xtill_area_picker	ზონის ამრჩევი
 msg_xtill_ask_for_the_bill	ანგარიშის მოთხოვნა
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	მაგიდის გათავისუფლე
 msg_xtill_frequent_items_settings	ხშირი პოზიციების პარამეტრები
 msg_xtill_hold_course	კერძის შეჩერება
 msg_xtill_import_a_branch_day	ფილიალის დღის იმპორტი
-msg_xtill_import_a_menu_template	მენიუს შაბლონის იმპორტი
 msg_xtill_import_aggregator_orders	აგრეგატორის შეკვეთების იმპორტი
 msg_xtill_import_from_csv	CSV-დან იმპორტი
-msg_xtill_import_the_menu_template	მენიუს შაბლონის იმპორტი
 msg_xtill_import_transfer	გადატანის იმპორტი
 msg_xtill_issue_voucher	ვაუჩერის გაცემა
 msg_xtill_log_expenses	ხარჯების აღრიცხვა
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	მაღაზია Khaynjo Cloud-იდან და�
 msg_cloud_restore_other_device	ეს მაღაზია ჯერ კიდევ სხვა მოწყობილობაზეა გახსნილი. სანამ ის მოწყობილობა არ შეჩერდება, ეს მხოლოდ მის ცვლილებებს მიიღებს.
 msg_cloud_restore_downloading	მაღაზია Khaynjo Cloud-იდან იტვირთება…
 msg_cloud_restore_has_books	ამ მაღაზიას აქ უკვე საკუთარი წიგნები აქვს, ამიტომ მასში სხვა მაღაზიის აღდგენა შეუძლებელია.
+cloud_copy_heading	ღრუბლის ასლი
+cloud_copy_help	მხოლოდ მფლობელი, მაღაზიის Server-ზე. ესენი ცვლის მხოლოდ ღრუბლის ასლს; ეს მოწყობილობა ყველაფერს ინახავს. ისტორიის გასუფთავება შლის თარიღამდე გაყიდვებს, წიგნებს და მარაგის მოძრაობებს და ინახავს მარაგისა და ვალების საწყის ნაშთებს. საგადასახადო კანონმა შეიძლება მოითხოვოს ჩანაწერების წლობით შენახვა (ინდოეთში ჩვეულებრივ 6–8): ჯერ შექმენით სარეზერვო ასლი.
+cloud_clear_date_ph	ღრუბლის ისტორიის გასუფთავება ამ თარიღამდე (YYYY-MM-DD)
+cloud_ctl_pin_ph	მფლობელის PIN
+cloud_ctl_confirm_ph	აკრიფეთ ღილაკზე დაწერილი სიტყვები
+cloud_clear_btn	ისტორიის გასუფთავება · CLEAR CLOUD
+cloud_photos_btn	ფოტოების წაშლა · DELETE PHOTOS
+cloud_shop_btn	ღრუბლის მაღაზიის წაშლა · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	ღრუბლის ასლის შეცვლა მხოლოდ მაღაზიის Server-ს შეუძლია.
+msg_cloud_ctl_pin	ღრუბლის ასლის შესაცვლელად შეიყვანეთ მფლობელის PIN.
+msg_cloud_ctl_type	დასადასტურებლად აკრიფეთ {word}.
+msg_cloud_ctl_busy	სხვა მოწყობილობა წერს ამ მაღაზიის ღრუბლის ასლს, ან ცვლილებები ჯერ კიდევ გზაშია. სცადეთ ერთ წუთში.
+msg_cloud_ctl_working	მიმდინარეობს მუშაობა ღრუბლის ასლზე…
+msg_cloud_clear_already	ღრუბლის ასლი უკვე გასუფთავებულია ამ თარიღამდე.
+msg_cloud_clear_date	შეიყვანეთ თარიღი ასე: YYYY-MM-DD.
+msg_cloud_clear_done	{day}-მდე ღრუბლის ისტორია გასუფთავდა: წაიშალა {n} ჩანაწერი, გათავისუფლდა {mb} MB. ეს მოწყობილობა ყველაფერს ინახავს.
+msg_cloud_photos_done	ღრუბლიდან წაიშალა {n} ფოტო. ისინი ამ მოწყობილობაზე რჩება.
+msg_cloud_shop_done	ღრუბლის მაღაზია წაიშალა. ეს მაღაზია გამოვიდა ღრუბლიდან და წიგნებს აქ ინახავს.
+cloud_mode_restore	აქ აღდგენა
+cloud_mode_view	მხოლოდ ნახვა
+cloud_view_help	მხოლოდ ნახვა მაღაზიას ღრუბლიდან თითო ეკრანად კითხულობს. არაფერი იცვლება და ამ მოწყობილობაზე არაფერი ჩამოიტვირთება.
+cloud_view_day_ph	დღე (YYYY-MM-DD), ცარიელი — დღეს
+cloud_view_prev	წინა დღე
+cloud_view_next	შემდეგი დღე
+cloud_view_items_btn	საქონელი და მარაგი
+cloud_view_shops_btn	სხვა მაღაზიები
+cloud_view_title	{shop} · მხოლოდ ნახვა
+cloud_view_bills_hint	დღის ჩეკები, უახლესი პირველი. შეეხეთ ერთს სანახავად.
+view_takings	{n} ჩეკი · {amount}
+view_tax_in	მათ შორის გადასახადი: {amount}
+view_voided	გაუქმებული: {n} ჩეკი, {amount}
+view_refunded	დაბრუნებული: {n} ჩეკი, {amount}
+view_by_payment	გადახდის მიხედვით
+view_sold_most	ყველაზე გაყიდვადი
+view_no_bills	ამ დღეს ჩეკები არ არის.
+view_more_bills	ნაჩვენებია მხოლოდ უახლესი {n} ჩეკი.
+view_voided_word	გაუქმებული
+view_refunded_word	დაბრუნებული
+view_by	გამოწერა {name}
+view_tax_word	გადასახადი
+view_changes	ცვლილებები ჩეკის შემდეგ
+view_change_amend	შეიცვალა
+view_change_undo	გაუქმდა მოქმედება
+view_no_items	ღრუბლის ასლში ჯერ საქონელი არ არის.
+view_no_category	კატეგორიის გარეშე
+msg_view_reading	ვკითხულობ ღრუბლიდან…

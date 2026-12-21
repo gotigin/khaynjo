@@ -26,7 +26,7 @@ settle_cash	Norēķināties skaidrā
 settle_card	Norēķināties ar karti
 items	Ēdienkarte un pozīcijas
 nav_items	Ēdienkarte
-items_help	Pieskarieties pozīcijai, lai to labotu. Jauna pozīcija notīra veidlapu. Meklējiet mūsu ēdienus vai ierakstiet savu nosaukumu un foto, iestatiet cenu (0 der) un pievienojiet. Jau ierakstītie pārdošanas saglabā nosaukumu, ar kuru tika iekasēts.
+items_help	Pieskarieties pozīcijai, lai to labotu. Jauna pozīcija notīra veidlapu. Jau ierakstītie pārdošanas saglabā nosaukumu, ar kuru tika iekasēts.
 add_item	Pievienot pozīciju
 new_item	Jauna pozīcija
 adding_item	Pievieno jaunu pozīciju
@@ -342,26 +342,6 @@ server_remove_pin_ph	Īpašnieka PIN, lai noņemtu serveri
 only_owner_remove_server	Tikai īpašnieks var noņemt serveri
 owner_pin_remove_server	Lai noņemtu šo serveri, vajag īpašnieka PIN
 device_setup_help	Šī ierīce var būt veikals (Serveris) vai papildu kase (Klients). Viena atvēršana neatceļ otru. Savienotais Klients atceras veikalu — nav savienošanas koda katrā restartēšanā. Bez Servera vēl «Atjaunot dublējumu» atver grāmatas no izvēlēta faila (tās pašas pārbaudes kā Atjaunot Iestatījumos).
-app_template_heading	Veikala veidnes
-app_template_blurb	Izvēlieties sākuma ēdienkarti. Izlaišana atstāj tukšu veikalu.
-app_template_skip	Pagaidām izlaist
-app_template_status	Serveris gatavs — importējiet veidni vai izlaidiet
-app_template_importing	Lieto {title}…
-app_template_downloading	Lejupielādē veidni…
-app_template_download_progress	Lejupielādē… {p}% ({d} / {t})
-app_template_download_paused	Importējiet vēlreiz, lai turpinātu — pabeigtie faili tiek saglabāti
-app_template_public_hdr	Veidnes
-app_template_public_hint	Atveriet šo sadaļu, lai ielādētu sarakstu (internets vienreiz).
-app_template_code_not_found	Veidne nav atrasta
-app_template_need_internet	Veidņu lejupielādei nepieciešams internets
-app_template_import_selected	Importēt atlasīto
-app_template_import	Importēt
-app_template_from_device	Importēt no šīs ierīces
-app_template_from_device_help	Izvēlieties mapi, kurā ir template.json (un, ja vēlaties, shop_defaults.json).
-settings_app_tmpl_note	Atkārtota importēšana notīra pārdošanu, KOT un kontus un pēc tam lieto pakotnes veikala iestatījumus. Veidnes tikai ar ēdienkarti: «Ēdienkarte» → «Preču veidnes».
-app_template_wipe_warn	Tas notīrīs tirdzniecības datus grāmatvedībā (pārdošanu, KOT, kontus) un lietos veidnes veikala iestatījumus. Ēdienkarte un iestatījumi var mainīties. Vai turpināt?
-app_template_wipe_continue	Turpināt
-app_template_wipe_cancel	Atcelt
 currency	Valūta
 backup	Dublējums
 use	Lietot
@@ -465,15 +445,15 @@ copy_report	Kopēt pārskatu
 counted_cash_ph	Saskaitītā skaidrā nauda atvilktnē
 country_tax	Valsts un nodoklis
 tax_chrome	Nodokļa etiķetes kasē
-tax_chrome_help	Kad izslēgts, pasūtījumu galds slēpj GST/nodokļu aplēses rindas un „GST cenā“ vietturus. Nodokļu likmes un valsts un nodokļu iestatījumi paliek — iezīmes jebkurā laikā ieslēdziet atkal. Dažas veikala veidnes sākas ar šo izslēgtu.
+tax_chrome_help	Kad izslēgts, pasūtījumu galds slēpj GST/nodokļu aplēses rindas un „GST cenā“ vietturus. Nodokļu likmes un valsts un nodokļu iestatījumi paliek — iezīmes jebkurā laikā ieslēdziet atkal.
 tax_chrome_on	Rādīt
 tax_chrome_off	Slēpt
 tax_invoice_till	Nodokļa rēķins kasē
-tax_invoice_help	Kad izslēgts, rēķini ir tikai skaidras naudas kvītis, un pogas Nodokļu rēķins / Skaidras naudas kvīts pasūtījumu galdā ir paslēptas. Dažas veikala veidnes sākas ar šo izslēgtu — jebkurā laikā ieslēdziet Rādīt, lai atkal izvēlētos Nodokļu rēķinu.
+tax_invoice_help	Kad izslēgts, rēķini ir tikai skaidras naudas kvītis, un pogas Nodokļu rēķins / Skaidras naudas kvīts pasūtījumu galdā ir paslēptas.
 tax_invoice_on	Rādīt
 tax_invoice_off	Slēpt
 pay_methods	Maksājuma veidi
-pay_methods_help	Kuras pogas redzamas sadaļā Pieņemt maksājumu. Skaidra nauda paliek vienmēr. Dažas veikala veidnes sākas tikai ar Skaidru naudu — šeit atkal ieslēdziet UPI / Karte / Kredīts / Sadalīt.
+pay_methods_help	Kuras pogas redzamas sadaļā Pieņemt maksājumu. Skaidra nauda paliek vienmēr.
 create_backup	Izveidot dublējumu
 credit_limit_heading	Kredīta limits (atlasītā / nosauktā puse)
 delete_party	Dzēst atlasīto pusi
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Virtuvē
 floor_eating	Pasniegts
 new_category_row	Jauna kategorija — izveido, kad saglabājat pozīciju
 your_category	Jūsu kategorija
-suggested_category	Ieteikts — no mūsu ēdieniem
 category_search_ph	Kategorija — meklējiet savas vai ierakstiet jaunu
 line_sent_state	Nosūtīts virtuvei
 cancel_item_short	Atcelt
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Cena ({tax} iekļauts)
 cancel_needs_table	Atveriet šo pasūtījumu no Zāles (galds), lai atceltu pēc tam, kad virtuve to saņēmusi — letes KOT paliek zīmē, līdz ņemat maksājumu
 taxable_value	Ar nodokli apliekamā vērtība
 gst_inside_price_note	({tax} iekļauts)
-template_need_download	Lejupielādējiet publisko ēdienu foto plauktu (~1459 ēdieni), pēc tam importējiet trūkstošos nosaukumus savā ēdienkartē.
-template_info	{c} kategorijas un {d} ēdieni ar foto, gatavi pievienošanai. Cenas sākas no ₹0 — iestatiet savas pēc tam.
-template_importing	Importē ēdienkarti…
 template_import_progress	Importē… {d}/{t}
-template_done	Katrs ēdiens no mūsu veidnes ir jūsu ēdienkartē.
-template_imported	Pievienoti {d} ēdieni un {c} kategorijas — iestatiet to cenas šajā ekrānā
-client_template_imported	Pievienoti {d} ēdieni un {c} kategorijas no {title}
 resv_heading	Rezervācijas
 resv_name_ph	Viesa vārds
 resv_phone_ph	Tālrunis (nav obligāts)
@@ -1243,9 +1216,6 @@ money_lane_bill	Rēķins: {lane}
 sel_copy	Kopēt
 sel_select_all	Atlasīt visu
 sel_copied	Nokopēts
-items_tmpl_khaynjo	Khaynjo preču veidne
-items_tmpl_named	{name} veidne
-app_tmpl_named	{name} lietotnes veidne
 stamp_on	Zīmogs: failā
 pay_qr_on	Maksājuma QR: failā
 pay_qr_off	Maksājuma QR: nav
@@ -1254,9 +1224,6 @@ printers_found_none	Printeri netika atrasti.
 nav_loading	Ielādē…
 kot_copy_from	Kopēt no
 kot_copy_from_help	Kopē katras rindas izmēru, biezumu un līdzinājumu no tā veida uz šo. Šis veids saglabā savu baneri, preces prefiksu un pārsvītrojumu. Lai paturētu, saglabājiet KOT formātu.
-items_tmpl_heading	Preču veidnes
-items_tmpl_help	Ēdieni, kategorijas un fotoattēli jūsu ēdienkartei. Veikala iestatījumi un darbinieki paliek nemainīgi.
-public_tmpl_help	Sākuma ēdienkartes, ko var lejupielādēt ikviens. Internets vajadzīgs vienreiz.
 msg_storage_not_ready	Krātuve nav gatava
 msg_storage_restart	Krātuve nav gatava — restartējiet lietotni
 msg_staff_name_needed	Ierakstiet darbinieka vārdu vai lietotājvārdu, vai izvēlieties no saraksta
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Vēl nedublētas izmaiņas: {n}.
 msg_cloud_waiting_to_apply	Mākoņa izmaiņas, kas gaida lietošanu: {n}.
 msg_cloud_unsent_and_waiting	Lokāli nenosūtītas: {unsent}, no mākoņa gaida lietošanu: {n}.
 msg_cloud_sync_sent_received	Mākoņa sinhronizācija: nosūtīts {n} · saņemts {total} · {state}
-msg_cloud_plan_live_size	Tiešsaistes mākonis · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Tiešsaistes mākonis · {gb} GB
 msg_cloud_plan_live	Tiešsaistes mākonis
 msg_cloud_plan_paid_until	Šī veikala mākoņa plāns: {plan}, apmaksāts līdz {date}.
 msg_cloud_plan_open_ended	Šī veikala mākoņa plāns: {plan}.
 msg_cloud_plan_in_grace	Šī veikala mākoņa plāns beidzās {date}. Vēl īsu laiku tas veido dublējumus; atjaunojiet to sadaļā «Mākoņa veikals».
+msg_cloud_storage_near	Šī veikala mākoņa krātuve ir gandrīz pilna ({used} no {quota} GB). Pirms tā piepildās, iegādājieties vairāk GB sadaļā «Mākoņa veikals».
+msg_cloud_storage_full	Šī veikala mākoņa krātuve ir pilna ({used} no {quota} GB). Dublēšana turpinās; lūdzu, iegādājieties vairāk GB sadaļā «Mākoņa veikals».
+msg_cloud_copies_slowed	Šī gada pilnās šī veikala lejupielādes no mākoņa ir izlietotas: nākamās pilnās lejupielādes būs lēnākas, līdz plāns tiks atjaunots. Parastā sinhronizācija netiek ietekmēta.
 msg_did_not_finish_a_page	“{name}” nepabeidza lapu
 msg_did_not_finish_the_job	“{name}” nepabeidza darbu
 msg_did_not_start_a_page	“{name}” nesāka lapu
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager noraidīja attē
 msg_android_printmanager_refused_the_job	Android PrintManager noraidīja darbu
 msg_android_has_no_system_printer	Android nav sistēmas printeru draiveru virtuves biļetēm — izmantojiet tīkla adresi (host:9100) sadaļā «Iestatījumi» → «Printeri»
 msg_android_print_service_is_only	Android drukas pakalpojums ir pieejams tikai Android ierīcēs
-msg_app_template_is_not_offered	Lietotnes veidne pašlaik netiek piedāvāta
 msg_area_order_saved	Zonu secība saglabāta
 msg_at_most_custom_bill_lines	Ne vairāk kā {n} pielāgotas rēķina rindas
 msg_at_most_custom_kot_lines	Ne vairāk kā {n} pielāgotas KOT rindas
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Dzēš mākoņa dublējumu…
 msg_device_gone	Ierīce pazudusi
 msg_diagnostics_level	Diagnostikas līmenis: {level}
 msg_diagnostics_not_ready	Diagnostika nav gatava
-msg_downloaded_shelf_is_empty	Lejupielādēto plaukts ir tukšs
 msg_encode_webp	WebP kodēšana: {e}
 msg_enter_seconds_as_a_number	Ievadiet sekundes kā skaitli (3–60)
 msg_factor_must_be_a_number	Koeficientam jābūt skaitlim > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Nepieciešams viesa vārds
 msg_guests_can_t_be_negative	Viesu skaits nevar būt negatīvs
 msg_guests_must_be_a_whole	Viesu skaitam jābūt veselam skaitlim
 msg_icon_selected_tap_save_brand	Ikona izvēlēta — pieskarieties «Saglabāt zīmolu»
-msg_importing_the_menu_template_on	Importē ēdienkartes veidni veikala ierīcē…
 msg_items_must_be_a_number	Pozīcijām jābūt skaitlim (1–100)
 msg_local_wipe_done_cloud_delete	Lokālā dzēšana pabeigta; mākoņa dzēšanai vajag sesiju ar pieteikšanos
 msg_login_saved_for	Pieteikšanās saglabāta: {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Maksājuma QR notīrīts
 msg_photo_selected	Foto izvēlēts: {file}
 msg_pick_a_category_first	Vispirms izvēlieties kategoriju
 msg_pick_a_party_first_parties	Vispirms izvēlieties pusi (cilne «Puses»)
-msg_pick_a_public_template	Izvēlieties publisku veidni
 msg_pick_a_staff_member_to	Izvēlieties darbinieku, ko kopēt — ne «Īpašnieks»
-msg_pick_a_template	Izvēlieties veidni
 msg_pick_who_to_edit_first	Vispirms izvēlieties, ko labot — tad «Noņemt atlasīto»
 msg_picker_cancelled	Atlase atcelta
 msg_preset	Sagatave: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} nepieņēma visu biļeti
 msg_empty_file	Tukšs fails
 msg_unknown_guest_list	Nezināms viesu saraksts '{other}'
 msg_party_not_found	Puse nav atrasta
-msg_unknown_menu_template	Nezināma ēdienkartes veidne '{template_id}'
 msg_csv_must_be_utf_8	CSV jābūt UTF-8 tekstam
 msg_unknown_bank_movement	Nezināma bankas kustība
 msg_branch_not_found	Filiāle nav atrasta
 msg_only_owner_or_admin_can	Vēsturi notīrīt var tikai Īpašnieks vai Administrators
 msg_that_item_is_no_longer	Šīs pozīcijas vairs nav sadaļā Pozīcijas
-msg_private_code_must_be_digits	Privātajam kodam jābūt {PRIVATE_CODE_LEN} ciparu garam
-msg_private_code_must_be_digits_2	Privātajā kodā drīkst būt tikai cipari
-msg_unsupported_catalogue_index_schema_want	Neatbalstīta kataloga indeksa shēma {n} (vajag {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Neatbalstīta kataloga manifesta shēma {n} (vajag {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Kataloga manifestā trūkst id
-msg_catalogue_manifest_missing_title	Kataloga manifestā trūkst nosaukuma
-msg_template_id_required	Nepieciešams veidnes id
-msg_unsafe_catalogue_path	Nedrošs kataloga ceļš '{rel}'
-msg_download_state	lejupielādes stāvoklis: {e}
-msg_checksum_mismatch	Kontrolsumma nesakrīt: {rel}
-msg_unsupported_items_index_schema_want	Neatbalstīta pozīciju indeksa shēma {n} (vajag {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Plaukta pakas ir tikai publiskas
-msg_stub_template	veidnes sagatave: {e}
-msg_catalogue_manifest_missing_template	Kataloga manifestā trūkst veidnes
-msg_template_checksum_mismatch	Veidnes kontrolsumma nesakrīt
-msg_no_template_json_in	Mapē {path} nav template.json
 msg_currency_scale_overflow	Valūtas mēroga pārpilde
 msg_amount_overflow	Summas pārpilde
 msg_money_overflow	Naudas summas pārpilde
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Nederīga summa
 msg_too_many_decimal_places	Pārāk daudz zīmju aiz komata
 msg_invalid_percent	Nederīgs procents
 msg_percent_must_be_between_0	Procentam jābūt no 0 līdz 100
-msg_this_template_is_for_not	Šī veidne ir paredzēta {app}, nevis Khaynjo
-msg_this_template_needs_a_newer	Šai veidnei vajag jaunāku Khaynjo — vispirms atjauniniet lietotni
 msg_windows_did_not_allow_it	Windows to neatļāva (administratora uzaicinājums tika noraidīts)
 msg_the_firewall_rule_was_not	Ugunsmūra noteikums netika pievienots — jautājiet tam, kurš pārvalda šī datora administratora kontu
 msg_no_admin_prompt_on_this	Šajā datorā nav administratora uzaicinājuma (pkexec: {e}) — atveriet TCP {DEFAULT_PORT} un UDP {DISCOVERY_PORT} tā ugunsmūrī
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Izmantojiet skaitļus, piem., no 1 līdz 20
 msg_add_at_most_200_tables	Pievienojiet ne vairāk kā 200 galdus vienlaikus
 msg_stock_move_missing_id	stock.move trūkst id
 msg_stock_ran_out_while_charging	Krājumi beidzās, iekasējot par {product_id}
-msg_read	Lasīt {path}: {e}
-msg_write	Rakstīt {path}: {e}
-msg_only_the_owner_can_export	Veikalu kā veidni eksportēt var tikai Īpašnieks
-msg_is_not_empty	{path} nav tukšs
-msg_scheme_names_an_item_that	Shēma {scheme} min pozīciju, kuras vairs nav ēdienkartē
-msg_no_usable_template_json_in	Mapē {path} nav lietojama template.json: {e}
-msg_tax_rate_must_be_between_2	Nodokļa likme {name}: jābūt no 0% līdz 100%
-msg_recipe_names_not_in_this	{dish}: recepte min {item} — šajā veidnē tās nav
-msg_scheme_no_item_named	Shēma {scheme}: nav pozīcijas ar nosaukumu {name}
-msg_shop_logo	Veikala logotips: {e}
-msg_unknown_staff_role	Nezināma personāla loma '{role}'
-msg_unknown_kot_slip_in_shop	Nezināms kot_slip '{other}' failā shop_defaults.json
 msg_write_thumb	Rakstīt sīktēlu: {e}
 msg_type_the_amount_first	Vispirms ievadiet summu
 msg_only_one_way_can_be	Tukšu var atstāt tikai vienu veidu (tas paņem atlikumu)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Pievienot vienību pārrēķinu
 msg_xtill_adjust_stock	Koriģēt krājumu
 msg_xtill_allergens	Alergēni
 msg_xtill_amend_sales	Labot pārdošanu
-msg_xtill_apply_app_template	Lietot lietotnes veidni
-msg_xtill_apply_shop_defaults	Lietot veikala noklusējumus
 msg_xtill_apply_start_template	Lietot sākuma veidni
 msg_xtill_area_picker	Zonas izvēle
 msg_xtill_ask_for_the_bill	Lūgt rēķinu
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Atbrīvot galdu
 msg_xtill_frequent_items_settings	Biežo pozīciju iestatījumi
 msg_xtill_hold_course	Aizturēt ēdienu kārtu
 msg_xtill_import_a_branch_day	Importēt filiāles dienu
-msg_xtill_import_a_menu_template	Importēt ēdienkartes veidni
 msg_xtill_import_aggregator_orders	Importēt agregatoru pasūtījumus
 msg_xtill_import_from_csv	Importēt no CSV
-msg_xtill_import_the_menu_template	Importēt šo ēdienkartes veidni
 msg_xtill_import_transfer	Importēt pārvietojumu
 msg_xtill_issue_voucher	Izsniegt kuponu
 msg_xtill_log_expenses	Reģistrēt izdevumus
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Veikals ir atgriezies no Khaynjo Cloud: lejupielādētas 
 msg_cloud_restore_other_device	Šis veikals vēl ir atvērts citā ierīcē. Kamēr tā ierīce neapstājas, šī tikai saņem tās izmaiņas.
 msg_cloud_restore_downloading	Lejupielādē veikalu no Khaynjo Cloud…
 msg_cloud_restore_has_books	Šim veikalam šeit jau ir savas grāmatas, tāpēc tajā nevar atjaunot citu veikalu.
+cloud_copy_heading	Kopija mākonī
+cloud_copy_help	Tikai īpašnieks, veikala Server. Tās maina tikai kopiju mākonī; šī ierīce saglabā visu. Vēstures notīrīšana dzēš pārdošanas, grāmatas un krājumu kustības pirms datuma un saglabā krājumu un parādu sākuma atlikumus. Nodokļu likums var prasīt glabāt ierakstus gadiem (Indijā parasti 6–8): vispirms izveidojiet rezerves kopiju.
+cloud_clear_date_ph	Notīrīt mākoņa vēsturi pirms (YYYY-MM-DD)
+cloud_ctl_pin_ph	Īpašnieka PIN
+cloud_ctl_confirm_ph	Ierakstiet pogas vārdus
+cloud_clear_btn	Notīrīt vēsturi · CLEAR CLOUD
+cloud_photos_btn	Dzēst fotoattēlus · DELETE PHOTOS
+cloud_shop_btn	Dzēst mākoņa veikalu · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Tikai veikala Server var mainīt tā kopiju mākonī.
+msg_cloud_ctl_pin	Ievadiet īpašnieka PIN, lai mainītu kopiju mākonī.
+msg_cloud_ctl_type	Ierakstiet {word}, lai apstiprinātu.
+msg_cloud_ctl_busy	Cita ierīce raksta šī veikala kopiju mākonī, vai izmaiņas vēl ir ceļā. Mēģiniet vēlreiz pēc minūtes.
+msg_cloud_ctl_working	Strādā ar kopiju mākonī…
+msg_cloud_clear_already	Kopija mākonī jau ir notīrīta līdz šim datumam.
+msg_cloud_clear_date	Ievadiet datumu kā YYYY-MM-DD.
+msg_cloud_clear_done	Mākoņa vēsture pirms {day} notīrīta: dzēsti ieraksti: {n}, atbrīvoti {mb} MB. Šī ierīce saglabā visu.
+msg_cloud_photos_done	No mākoņa dzēsti fotoattēli: {n}. Tie paliek šajā ierīcē.
+msg_cloud_shop_done	Mākoņa veikals dzēsts. Šis veikals ir izrakstījies no mākoņa un glabā savas grāmatas šeit.
+cloud_mode_restore	Atjaunot šeit
+cloud_mode_view	Tikai skatīt
+cloud_view_help	Tikai skatīt lasa veikalu no mākoņa pa vienam ekrānam. Nekas netiek mainīts un nekas netiek lejupielādēts šajā ierīcē.
+cloud_view_day_ph	Diena (YYYY-MM-DD), tukšs – šodiena
+cloud_view_prev	Iepriekšējā diena
+cloud_view_next	Nākamā diena
+cloud_view_items_btn	Preces un krājumi
+cloud_view_shops_btn	Citi veikali
+cloud_view_title	{shop} · tikai skatīt
+cloud_view_bills_hint	Dienas čeki, jaunākie vispirms. Pieskarieties, lai redzētu.
+view_takings	Čeki: {n} · {amount}
+view_tax_in	Nodoklis tajos: {amount}
+view_voided	Anulēti: {n} čeki, {amount}
+view_refunded	Atmaksāti: {n} čeki, {amount}
+view_by_payment	Pēc maksājuma veida
+view_sold_most	Vislabāk pārdotie
+view_no_bills	Šajā dienā čeku nav.
+view_more_bills	Parādīti tikai {n} jaunākie čeki.
+view_voided_word	Anulēts
+view_refunded_word	Atmaksāts
+view_by	Izsniedza {name}
+view_tax_word	Nodoklis
+view_changes	Izmaiņas pēc čeka
+view_change_amend	Mainīts
+view_change_undo	Atsaukts
+view_no_items	Mākoņa kopijā vēl nav preču.
+view_no_category	Bez kategorijas
+msg_view_reading	Lasa no mākoņa…

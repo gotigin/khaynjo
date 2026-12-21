@@ -34,17 +34,6 @@ impl AppState {
             must_confirm_device_role: true,
             language_follow_platform: true,
             picking_server: false,
-            awaiting_app_template: false,
-            catalogue_public: Vec::new(),
-            catalogue_public_error: String::new(),
-            catalogue_private_code: String::new(),
-            catalogue_private_title: String::new(),
-            catalogue_pending_defaults: String::new(),
-            catalogue_selected_public_id: None,
-            settings_app_template_selected_id: None,
-            folder_pick_for_app_template: false,
-            app_template_wipe_pending: None,
-            app_template_settings_import: false,
             local_servers: Vec::new(),
             wipe_sel_trading: false,
             wipe_sel_schema: false,
@@ -172,11 +161,6 @@ impl AppState {
             picking_table: false,
             picking_from_table_id: None,
             sel_menu: None,
-            menu_priv_code: String::new(),
-            menu_priv_title: String::new(),
-            menu_priv_origin: false,
-            menu_tmpl_open: Vec::new(),
-            menu_selected_id: None,
             suggest_open: None,
             suggest_rows: Vec::new(),
             suggest_rev: 0,
@@ -188,7 +172,6 @@ impl AppState {
             team_copy_hire_pending: false,
             team_copy_edit_pending: false,
             pay_choice: PayChoice::Cash,
-            template_confirm: false,
             menu_list_filter: String::new(),
             menu_unpriced_only: false,
             form_resale: false,
@@ -2354,8 +2337,7 @@ impl AppState {
 
     /// Rebuild the category picker for what is typed in the Category field:
     /// the typed name as a new category (unless one already has that name),
-    /// then the owner's categories, then shelf folders not already among
-    /// them. A blank field lists everything.
+    /// then the owner's categories. A blank field lists them all.
     fn refresh_category_picks(&mut self, query: &str) {
         let query = query.trim();
         let mut picks = Vec::new();
@@ -2389,23 +2371,13 @@ impl AppState {
             .map(|(_, _, id)| CategoryPick::Mine(id.to_string()))
             .collect();
         picks.extend(mine);
-        for folder in menu_images::shelf_folders(menu_images::shelf()) {
-            let taken = self
-                .categories
-                .iter()
-                .any(|c| c.name.trim().eq_ignore_ascii_case(&folder.label));
-            if !taken && (query.is_empty() || menu_images::match_rank(&folder.label, query).is_some()) {
-                picks.push(CategoryPick::Shelf(folder));
-            }
-        }
         self.category_picks = picks;
         self.category_picks_rev = self.category_picks_rev.wrapping_add(1);
     }
 
     /// Rebuild the item picker's rows for what is typed in the name field:
     /// your own name first (when something is typed), then matching items
-    /// already on your menu, then matching shelf dishes. A blank name
-    /// browses the whole shelf.
+    /// already on your menu.
     fn refresh_dish_picks(&mut self, query: &str) {
         let query = query.trim();
         let mut picks = Vec::new();
@@ -2433,16 +2405,6 @@ impl AppState {
                 .collect();
             picks.extend(menu);
         }
-        // Cap browse rows: the shelf has ~1,400 dishes; painting every
-        // index on each keystroke freezes the form. Search still ranks;
-        // empty query shows the first slice only.
-        const SHELF_PICK_CAP: usize = 80;
-        picks.extend(
-            menu_images::search_shelf(menu_images::shelf(), query)
-                .into_iter()
-                .take(SHELF_PICK_CAP)
-                .map(DishPick::Shelf),
-        );
         self.dish_picks = picks;
         self.dish_picks_rev = self.dish_picks_rev.wrapping_add(1);
     }
@@ -2857,7 +2819,6 @@ impl AppState {
         self.undo_snack_text.clear();
         self.snack_text.clear();
         self.last_receipt.clear();
-        self.menu_selected_id = None;
         self.editing_product_id = None;
         self.form_category_id = None;
         self.form_category_label.clear();
@@ -2889,9 +2850,6 @@ impl AppState {
         self.floor_ops_text.clear();
         self.branches_text.clear();
         self.found_servers.clear();
-        self.app_template_wipe_pending = None;
-        self.settings_app_template_selected_id = None;
-        self.catalogue_selected_public_id = None;
         self.wa_note = None;
         self.today_cache.replace(None);
     }

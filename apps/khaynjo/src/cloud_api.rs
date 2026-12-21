@@ -147,9 +147,20 @@ pub fn api_base() -> String {
     crate::endpoints::cloud_api_base()
 }
 
+/// One HTTP agent for every cloud call, so its connections are kept and
+/// reused. Before, each call built its own and paid a fresh TLS handshake
+/// (about 4.9 KB down and 1.9 KB up, measured against api.khaynjo.com); a
+/// sync round makes five calls every 20 s, so the handshakes alone were
+/// about 39 GB a year down per Server. Same settings as `ureq::get` had.
+fn agent() -> &'static ureq::Agent {
+    static AGENT: std::sync::OnceLock<ureq::Agent> = std::sync::OnceLock::new();
+    AGENT.get_or_init(|| ureq::AgentBuilder::new().build())
+}
+
 fn bearer_get<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
-    let resp = ureq::get(&url)
+    let resp = agent()
+        .get(&url)
         .set("Authorization", &format!("Bearer {id_token}"))
         .set("Accept", "application/json")
         .call()
@@ -164,7 +175,8 @@ fn bearer_post_json<T: for<'de> Deserialize<'de>, B: Serialize>(
     body: &B,
 ) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
-    let resp = ureq::post(&url)
+    let resp = agent()
+        .post(&url)
         .set("Authorization", &format!("Bearer {id_token}"))
         .set("Accept", "application/json")
         .set("Content-Type", "application/json")
@@ -176,7 +188,8 @@ fn bearer_post_json<T: for<'de> Deserialize<'de>, B: Serialize>(
 
 fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
-    let resp = ureq::delete(&url)
+    let resp = agent()
+        .delete(&url)
         .set("Authorization", &format!("Bearer {id_token}"))
         .set("Accept", "application/json")
         .call()
@@ -567,6 +580,98 @@ pub fn sync_destroy_book(id_token: &str, books_id: &str) -> Result<serde_json::V
     bearer_delete_json(&format!("/v1/sync/books/{books_id}"), id_token)
 }
 
+/// One photo of the shop in Khaynjo Cloud (`GET …/photos`).
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct CloudPhoto {
+    pub kind: String,
+    pub name: String,
+    #[serde(default)]
+    pub bytes: i64,
+    #[serde(default)]
+    pub sha256: String,
+}
+
+#[derive(Deserialize)]
+struct CloudPhotoList {
+    #[serde(default)]
+    photos: Vec<CloudPhoto>,
+}
+
+pub fn sync_list_photos(id_token: &str, books_id: &str) -> Result<Vec<CloudPhoto>, CloudError> {
+    bearer_get::<CloudPhotoList>(&format!("/v1/sync/books/{books_id}/photos"), id_token).map(|l| l.photos)
+}
+
+/// Send one photo file (WebP or AVIF, at most 500 KB).
+pub fn sync_put_photo(
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    kind: &str,
+    name: &str,
+    bytes: &[u8],
+) -> Result<serde_json::Value, CloudError> {
+    let url = format!(
+        "{}/v1/sync/books/{books_id}/photos/{kind}/{name}?device_id={device_id}",
+        api_base()
+    );
+    let content_type = if name.ends_with(".avif") { "image/avif" } else { "image/webp" };
+    agent()
+        .put(&url)
+        .set("Authorization", &format!("Bearer {id_token}"))
+        .set("Accept", "application/json")
+        .set("Content-Type", content_type)
+        .send_bytes(bytes)
+        .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?
+        .into_json()
+        .map_err(bad_response)
+}
+
+/// One photo file as the cloud keeps it.
+pub fn sync_get_photo(id_token: &str, books_id: &str, kind: &str, name: &str) -> Result<Vec<u8>, CloudError> {
+    use std::io::Read;
+    let url = format!("{}/v1/sync/books/{books_id}/photos/{kind}/{name}", api_base());
+    let resp = agent()
+        .get(&url)
+        .set("Authorization", &format!("Bearer {id_token}"))
+        .call()
+        .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
+    let mut bytes = Vec::new();
+    resp.into_reader()
+        .take(crate::store::MAX_CLOUD_PHOTO_BYTES + 1)
+        .read_to_end(&mut bytes)
+        .map_err(bad_response)?;
+    Ok(bytes)
+}
+
+pub fn sync_delete_photo(
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    kind: &str,
+    name: &str,
+) -> Result<serde_json::Value, CloudError> {
+    bearer_delete_json(
+        &format!("/v1/sync/books/{books_id}/photos/{kind}/{name}?device_id={device_id}"),
+        id_token,
+    )
+}
+
+/// Delete what a clear names from the cloud copy (`POST …/clear`).
+pub fn sync_clear(id_token: &str, books_id: &str, body: &serde_json::Value) -> Result<serde_json::Value, CloudError> {
+    bearer_post_json(&format!("/v1/sync/books/{books_id}/clear"), id_token, body)
+}
+
+/// Delete every photo of the shop from the cloud.
+pub fn sync_delete_all_photos(id_token: &str, books_id: &str, device_id: &str) -> Result<serde_json::Value, CloudError> {
+    bearer_delete_json(&format!("/v1/sync/books/{books_id}/photos?device_id={device_id}"), id_token)
+}
+
+/// View on demand (`GET /v1/view/books/{id}/…`): what one screen of another
+/// device shows, worked out by the cloud. Read only, not a copy.
+pub fn view_get(id_token: &str, books_id: &str, what: &str) -> Result<serde_json::Value, CloudError> {
+    bearer_get(&format!("/v1/view/books/{books_id}/{what}"), id_token)
+}
+
 /// This shop's WhatsApp as Khaynjo Cloud sees it (`GET /v1/shops/{id}/whatsapp`).
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 pub struct WhatsappState {
@@ -666,6 +771,58 @@ mod tests {
         let de = crate::locale::shown_message("de", CLOUD_UNREACHABLE);
         assert_ne!(de.text, CLOUD_UNREACHABLE, "a message the packs translate");
         assert_eq!(de.english, CLOUD_UNREACHABLE);
+    }
+
+    /// Sync calls share one connection: five calls to a local server open
+    /// one TCP connection, not five (each new one costs a TLS handshake
+    /// against the real cloud, the bulk of a Server's yearly download).
+    #[test]
+    fn cloud_calls_reuse_one_connection() {
+        use std::io::{BufRead, BufReader, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let accepted = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let seen = accepted.clone();
+        std::thread::spawn(move || {
+            for stream in listener.incoming() {
+                let Ok(stream) = stream else { break };
+                seen.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                std::thread::spawn(move || {
+                    let mut reader = BufReader::new(stream.try_clone().unwrap());
+                    let mut out = stream;
+                    loop {
+                        let mut line = String::new();
+                        // Read one request (no body on GET) up to its blank line.
+                        loop {
+                            line.clear();
+                            if reader.read_line(&mut line).unwrap_or(0) == 0 {
+                                return;
+                            }
+                            if line == "\r\n" {
+                                break;
+                            }
+                        }
+                        let body = b"{}";
+                        let head = format!(
+                            "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n",
+                            body.len()
+                        );
+                        if out.write_all(head.as_bytes()).and_then(|_| out.write_all(body)).is_err() {
+                            return;
+                        }
+                    }
+                });
+            }
+        });
+        for _ in 0..5 {
+            let resp = agent()
+                .get(&format!("http://127.0.0.1:{port}/v1/sync/books"))
+                .call()
+                .expect("local answer");
+            // Reading the body to its end hands the connection back to the pool.
+            let _: serde_json::Value = resp.into_json().unwrap();
+        }
+        assert_eq!(accepted.load(std::sync::atomic::Ordering::SeqCst), 1, "one connection for five calls");
     }
 
     #[test]

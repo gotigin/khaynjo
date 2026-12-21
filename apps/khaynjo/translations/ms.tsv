@@ -26,7 +26,7 @@ settle_cash	Selesaikan wang tunai
 settle_card	Settle kad
 items	Menu & item
 nav_items	Menu
-items_help	Ketik item untuk mengeditnya. Item baharu mengosongkan borang. Cari hidangan kami atau taip nama dan foto anda sendiri, tetapkan harga (0 tidak mengapa), kemudian Tambah. Jualan yang telah direkodkan kekalkan nama mereka dicaj.
+items_help	Ketik item untuk mengeditnya. Item baharu mengosongkan borang. Jualan yang telah direkodkan kekalkan nama mereka dicaj.
 add_item	Tambah item
 new_item	Item baharu
 adding_item	Menambah item baharu
@@ -342,26 +342,6 @@ server_remove_pin_ph	Pemilik PIN untuk mengalih keluar pelayan
 only_owner_remove_server	Hanya Pemilik boleh mengalih keluar pelayan
 owner_pin_remove_server	Pemilik PIN dikehendaki mengalih keluar pelayan ini
 device_setup_help	Peranti ini boleh jadi kedai (Pelayan) atau kaunter tambahan (Klien). Membuka satu tidak memadam yang lain. Klien yang dipasangkan ingat kedai — tiada kod pasangan setiap mula semula. Belum ada Pelayan, «Pulihkan sandaran» membuka lejar daripada fail yang anda pilih (semakan sama seperti Pulihkan dalam Tetapan).
-app_template_heading	Templat kedai
-app_template_blurb	Pilih menu permulaan. Langkau meninggalkan kedai kosong.
-app_template_skip	Langkau buat masa ini
-app_template_status	Pelayan sedia — import templat, atau langkau
-app_template_importing	Memohon {title}…
-app_template_downloading	Memuat turun templat…
-app_template_download_progress	Memuat turun… {p}% ({d} / {t})
-app_template_download_paused	Import semula untuk menyambung — fail yang siap disimpan
-app_template_public_hdr	Templat
-app_template_public_hint	Buka bahagian ini untuk memuatkan senarai (internet sekali).
-app_template_code_not_found	Templat tidak dijumpai
-app_template_need_internet	Perlukan internet untuk memuat turun templat
-app_template_import_selected	Import yang dipilih
-app_template_import	Import
-app_template_from_device	Import daripada peranti ini
-app_template_from_device_help	Pilih folder yang mengandungi template.json (dan shop_defaults.json jika ada).
-settings_app_tmpl_note	Import semula mengosongkan jualan, KOT dan lejar, kemudian menggunakan tetapan kedai daripada pek. Templat menu sahaja: «Menu» → «Templat item».
-app_template_wipe_warn	Ini mengosongkan data dagangan dalam buku (jualan, KOT, lejar) dan menggunakan tetapan kedai daripada templat. Menu dan persediaan mungkin berubah. Teruskan?
-app_template_wipe_continue	teruskan
-app_template_wipe_cancel	Batal
 currency	mata wang
 backup	Sandaran
 use	guna
@@ -465,15 +445,15 @@ copy_report	Salin laporan
 counted_cash_ph	Dikira wang tunai dalam laci
 country_tax	Negara & cukai
 tax_chrome	Label cukai pada kaunter
-tax_chrome_help	Apabila dimatikan, meja pesanan menyembunyikan baris anggaran GST/cukai dan pemegang tempat GST-dalam-harga. Kadar cukai dan tetapan Negara & cukai kekal — hidupkan semula label bila-bila masa. Sesetengah templat kedai bermula dengan ini dimatikan.
+tax_chrome_help	Apabila dimatikan, meja pesanan menyembunyikan baris anggaran GST/cukai dan pemegang tempat GST-dalam-harga. Kadar cukai dan tetapan Negara & cukai kekal — hidupkan semula label bila-bila masa.
 tax_chrome_on	Tunjukkan
 tax_chrome_off	Sembunyi
 tax_invoice_till	Invois cukai pada kaunter
-tax_invoice_help	Apabila dimatikan, bil hanya memo tunai dan butang Invois cukai / Memo tunai disembunyikan di meja pesanan. Sesetengah templat kedai bermula dengan ini dimatikan — hidupkan Tunjuk bila-bila masa untuk memilih Invois cukai semula.
+tax_invoice_help	Apabila dimatikan, bil hanya memo tunai dan butang Invois cukai / Memo tunai disembunyikan di meja pesanan.
 tax_invoice_on	Tunjukkan
 tax_invoice_off	Sembunyi
 pay_methods	Kaedah pembayaran
-pay_methods_help	Butang mana yang muncul pada Terima bayaran. Tunai sentiasa kekal. Sesetengah templat kedai bermula dengan Tunai sahaja — hidupkan semula UPI / Kad / Kredit / Bahagi di sini.
+pay_methods_help	Butang mana yang muncul pada Terima bayaran. Tunai sentiasa kekal.
 create_backup	Buat sandaran
 credit_limit_heading	Had kredit (pelanggan atau pembekal terpilih)
 delete_party	Padamkan pelanggan atau pembekal yang dipilih
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Di dapur
 floor_eating	Dihidangkan
 new_category_row	Kategori baharu — dibuat apabila anda menyimpan item
 your_category	Kategori anda
-suggested_category	Dicadangkan - dari hidangan kami
 category_search_ph	Kategori — cari milik anda atau taip yang baharu
 line_sent_state	Dihantar ke dapur
 cancel_item_short	Batal
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Harga ({tax} termasuk)
 cancel_needs_table	Buka pesanan ini dari skrin Dewan Makan (meja makan) untuk membatalkannya selepas dapur mempunyainya — kaunter KOTs kekal pada tiket sehingga anda menerima pembayaran
 taxable_value	Nilai bercukai
 gst_inside_price_note	({tax} termasuk)
-template_need_download	Muat turun rak foto hidangan awam (~1,459 hidangan), kemudian import nama yang belum ada ke dalam menu anda.
-template_info	{c} kategori dan {d} hidangan dengan foto, sedia untuk ditambah. Harga bermula pada ₹0 — tetapkan harga anda selepas itu.
-template_importing	Mengimport menu…
 template_import_progress	Mengimport… {d}/{t}
-template_done	Setiap hidangan daripada templat kami ada pada menu anda.
-template_imported	Menambahkan {d} hidangan dan {c} kategori — tetapkan harganya pada skrin ini
-client_template_imported	Menambahkan {d} hidangan dan {c} kategori daripada {title}
 resv_heading	Tempahan
 resv_name_ph	Nama tetamu
 resv_phone_ph	Telefon (pilihan)
@@ -1243,9 +1216,6 @@ money_lane_bill	Bil: {lane}
 sel_copy	Salin
 sel_select_all	Pilih semua
 sel_copied	Disalin
-items_tmpl_khaynjo	Templat item Khaynjo
-items_tmpl_named	Templat {name}
-app_tmpl_named	Templat aplikasi {name}
 stamp_on	Setem: pada fail
 pay_qr_on	QR Pembayaran: dalam fail
 pay_qr_off	QR Pembayaran: tiada
@@ -1254,9 +1224,6 @@ printers_found_none	Tiada pencetak ditemui.
 nav_loading	Memuatkan…
 kot_copy_from	Salin daripada
 kot_copy_from_help	Menyalin saiz, ketebalan dan penjajaran setiap baris daripada jenis itu ke jenis ini. Jenis ini mengekalkan sepanduk, awalan item dan coretannya sendiri. Simpan format KOT untuk mengekalkannya.
-items_tmpl_heading	Templat item
-items_tmpl_help	Hidangan, kategori dan foto untuk menu anda. Tetapan kedai dan kakitangan kekal seperti biasa.
-public_tmpl_help	Menu permulaan yang boleh dimuat turun oleh sesiapa. Perlu internet sekali.
 msg_storage_not_ready	Storan belum sedia
 msg_storage_restart	Storan belum sedia — mulakan semula apl
 msg_staff_name_needed	Taip nama kakitangan atau nama pengguna, atau pilih daripada senarai
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} perubahan belum disandarkan.
 msg_cloud_waiting_to_apply	{n} perubahan awan menunggu untuk digunakan.
 msg_cloud_unsent_and_waiting	{unsent} belum dihantar dari peranti ini, {n} menunggu untuk digunakan daripada awan.
 msg_cloud_sync_sent_received	Penyegerakan awan: dihantar {n} · diterima {total} · {state}
-msg_cloud_plan_live_size	Awan langsung · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Awan langsung · {gb} GB
 msg_cloud_plan_live	Awan langsung
 msg_cloud_plan_paid_until	Pelan awan kedai ini: {plan}, dibayar sehingga {date}.
 msg_cloud_plan_open_ended	Pelan awan kedai ini: {plan}.
 msg_cloud_plan_in_grace	Pelan awan kedai ini tamat pada {date}. Ia masih membuat sandaran untuk tempoh singkat; perbaharuinya daripada Kedai awan.
+msg_cloud_storage_near	Storan awan kedai ini hampir penuh ({used} daripada {quota} GB). Beli lebih banyak GB daripada Kedai awan sebelum ia penuh.
+msg_cloud_storage_full	Storan awan kedai ini penuh ({used} daripada {quota} GB). Sandaran diteruskan; sila beli lebih banyak GB daripada Kedai awan.
+msg_cloud_copies_slowed	Muat turun penuh kedai ini dari awan untuk tahun ini sudah habis: muat turun penuh seterusnya lebih perlahan sehingga pelan diperbaharui. Penyegerakan biasa tidak terjejas.
 msg_did_not_finish_a_page	"{name}" tidak menyiapkan satu halaman
 msg_did_not_finish_the_job	"{name}" tidak menyiapkan kerja cetak
 msg_did_not_start_a_page	"{name}" tidak memulakan satu halaman
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager menolak kerja ce
 msg_android_printmanager_refused_the_job	Android PrintManager menolak kerja cetak
 msg_android_has_no_system_printer	Android tiada pemacu pencetak sistem untuk tiket dapur — gunakan alamat rangkaian (host:9100) dalam «tetapan» → «Pencetak»
 msg_android_print_service_is_only	Perkhidmatan cetak Android hanya ada pada Android
-msg_app_template_is_not_offered	Templat apl tidak ditawarkan sekarang
 msg_area_order_saved	Susunan kawasan disimpan
 msg_at_most_custom_bill_lines	Paling banyak {n} baris bil tersuai
 msg_at_most_custom_kot_lines	Paling banyak {n} baris KOT tersuai
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Memadam sandaran awan…
 msg_device_gone	Peranti hilang
 msg_diagnostics_level	Tahap diagnostik: {level}
 msg_diagnostics_not_ready	Diagnostik belum sedia
-msg_downloaded_shelf_is_empty	Rak muat turun kosong
 msg_encode_webp	Kod WebP: {e}
 msg_enter_seconds_as_a_number	Masukkan saat sebagai nombor (3–60)
 msg_factor_must_be_a_number	Faktor mesti nombor > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Nama tetamu diperlukan
 msg_guests_can_t_be_negative	Bilangan tetamu tidak boleh negatif
 msg_guests_must_be_a_whole	Bilangan tetamu mesti nombor bulat
 msg_icon_selected_tap_save_brand	Ikon dipilih — ketik «Simpan jenama»
-msg_importing_the_menu_template_on	Mengimport templat menu pada peranti kedai…
 msg_items_must_be_a_number	Item mesti nombor (1–100)
 msg_local_wipe_done_cloud_delete	Pemadaman setempat selesai; pemadaman awan memerlukan sesi yang telah log masuk
 msg_login_saved_for	Log masuk disimpan untuk {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR pembayaran dikosongkan
 msg_photo_selected	Foto dipilih: {file}
 msg_pick_a_category_first	Pilih kategori dahulu
 msg_pick_a_party_first_parties	Pilih pihak dahulu (tab «Pihak»)
-msg_pick_a_public_template	Pilih templat awam
 msg_pick_a_staff_member_to	Pilih kakitangan untuk disalin — bukan «Pemilik»
-msg_pick_a_template	Pilih templat
 msg_pick_who_to_edit_first	Pilih siapa yang hendak disunting dahulu — kemudian «Alih keluar yang dipilih»
 msg_picker_cancelled	Pemilih dibatalkan
 msg_preset	Pratetap: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} tidak menerima keseluruhan tiket
 msg_empty_file	Fail kosong
 msg_unknown_guest_list	Senarai tetamu tidak dikenali '{other}'
 msg_party_not_found	Pihak tidak ditemui
-msg_unknown_menu_template	Templat menu tidak dikenali '{template_id}'
 msg_csv_must_be_utf_8	CSV mestilah teks UTF-8
 msg_unknown_bank_movement	Pergerakan bank tidak dikenali
 msg_branch_not_found	Cawangan tidak ditemui
 msg_only_owner_or_admin_can	Hanya «Pemilik» atau «Admin» boleh mengosongkan sejarah
 msg_that_item_is_no_longer	Item itu tiada lagi dalam «Item»
-msg_private_code_must_be_digits	Kod peribadi mestilah {PRIVATE_CODE_LEN} digit
-msg_private_code_must_be_digits_2	Kod peribadi mestilah digit sahaja
-msg_unsupported_catalogue_index_schema_want	Skema indeks katalog tidak disokong: {n} (perlu {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Skema manifes katalog tidak disokong: {n} (perlu {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Manifes katalog tiada id
-msg_catalogue_manifest_missing_title	Manifes katalog tiada tajuk
-msg_template_id_required	Id templat diperlukan
-msg_unsafe_catalogue_path	Laluan katalog tidak selamat '{rel}'
-msg_download_state	keadaan muat turun: {e}
-msg_checksum_mismatch	Checksum tidak sepadan: {rel}
-msg_unsupported_items_index_schema_want	Skema indeks item tidak disokong: {n} (perlu {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Pek rak hanya untuk umum
-msg_stub_template	templat sementara: {e}
-msg_catalogue_manifest_missing_template	Manifes katalog tiada templat
-msg_template_checksum_mismatch	Checksum templat tidak sepadan
-msg_no_template_json_in	Tiada template.json dalam {path}
 msg_currency_scale_overflow	Skala mata wang melimpah
 msg_amount_overflow	Jumlah terlalu besar (limpahan)
 msg_money_overflow	Nilai wang terlalu besar (limpahan)
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Jumlah tidak sah
 msg_too_many_decimal_places	Terlalu banyak tempat perpuluhan
 msg_invalid_percent	Peratus tidak sah
 msg_percent_must_be_between_0	Peratus mestilah antara 0 dan 100
-msg_this_template_is_for_not	Templat ini untuk {app}, bukan Khaynjo
-msg_this_template_needs_a_newer	Templat ini memerlukan Khaynjo yang lebih baharu — kemas kini apl dahulu
 msg_windows_did_not_allow_it	Windows tidak membenarkannya (gesaan admin ditolak)
 msg_the_firewall_rule_was_not	Peraturan tembok api tidak ditambah — minta bantuan pemegang akaun admin PC ini
 msg_no_admin_prompt_on_this	Tiada gesaan admin pada komputer ini (pkexec: {e}) — buka TCP {DEFAULT_PORT} dan UDP {DISCOVERY_PORT} dalam tembok apinya
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Guna nombor seperti 1 hingga 20
 msg_add_at_most_200_tables	Tambah paling banyak 200 meja pada satu masa
 msg_stock_move_missing_id	stock.move tiada id
 msg_stock_ran_out_while_charging	Stok habis semasa mengecaj {product_id}
-msg_read	Baca {path}: {e}
-msg_write	Tulis {path}: {e}
-msg_only_the_owner_can_export	Hanya «Pemilik» boleh mengeksport kedai sebagai templat
-msg_is_not_empty	{path} tidak kosong
-msg_scheme_names_an_item_that	Skim {scheme} menamakan item yang tiada lagi dalam menu
-msg_no_usable_template_json_in	Tiada template.json yang boleh digunakan dalam {path}: {e}
-msg_tax_rate_must_be_between_2	Kadar cukai {name}: mestilah antara 0% dan 100%
-msg_recipe_names_not_in_this	{dish}: resipi menamakan {item} — tiada dalam templat ini
-msg_scheme_no_item_named	Skim {scheme}: tiada item bernama {name}
-msg_shop_logo	Logo kedai: {e}
-msg_unknown_staff_role	Peranan kakitangan tidak dikenali '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip tidak dikenali '{other}' dalam shop_defaults.json
 msg_write_thumb	Tulis lakaran kecil: {e}
 msg_type_the_amount_first	Taip jumlah dahulu
 msg_only_one_way_can_be	Hanya satu cara boleh dibiarkan kosong (ia mengambil bakinya)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Tambah penukaran unit
 msg_xtill_adjust_stock	Laraskan stok
 msg_xtill_allergens	Alergen
 msg_xtill_amend_sales	Pinda jualan
-msg_xtill_apply_app_template	Gunakan templat aplikasi
-msg_xtill_apply_shop_defaults	Gunakan tetapan lalai kedai
 msg_xtill_apply_start_template	Gunakan templat permulaan
 msg_xtill_area_picker	Pemilih kawasan
 msg_xtill_ask_for_the_bill	Minta bil
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Kosongkan meja
 msg_xtill_frequent_items_settings	Tetapan item kerap
 msg_xtill_hold_course	Tahan hidangan
 msg_xtill_import_a_branch_day	Import hari cawangan
-msg_xtill_import_a_menu_template	Import templat menu
 msg_xtill_import_aggregator_orders	Import pesanan agregator
 msg_xtill_import_from_csv	Import daripada CSV
-msg_xtill_import_the_menu_template	Import templat menu ini
 msg_xtill_import_transfer	Import pindahan
 msg_xtill_issue_voucher	Keluarkan baucar
 msg_xtill_log_expenses	Catat perbelanjaan
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Kedai sudah kembali daripada Khaynjo Cloud: {n} perubahan
 msg_cloud_restore_other_device	Kedai ini masih dibuka pada peranti lain. Sehingga peranti itu berhenti, peranti ini hanya menerima perubahannya.
 msg_cloud_restore_downloading	Memuat turun kedai daripada Khaynjo Cloud…
 msg_cloud_restore_has_books	Kedai ini sudah ada buku akaunnya sendiri di sini, jadi kedai lain tidak boleh dipulihkan ke dalamnya.
+cloud_copy_heading	Salinan awan
+cloud_copy_help	Pemilik sahaja, pada Server kedai. Ini hanya mengubah salinan awan; peranti ini menyimpan semuanya. Kosongkan sejarah membuang jualan, lejar dan pergerakan stok sebelum tarikh itu dan mengekalkan baki pembukaan untuk stok dan hutang. Undang-undang cukai mungkin memerlukan rekod disimpan bertahun-tahun (India biasanya 6–8): buat sandaran dahulu.
+cloud_clear_date_ph	Kosongkan sejarah awan sebelum (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN Pemilik
+cloud_ctl_confirm_ph	Taip perkataan pada butang
+cloud_clear_btn	Kosongkan sejarah · CLEAR CLOUD
+cloud_photos_btn	Padam foto · DELETE PHOTOS
+cloud_shop_btn	Padam kedai awan · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Hanya Server kedai boleh mengubah salinan awannya.
+msg_cloud_ctl_pin	Masukkan PIN Pemilik untuk mengubah salinan awan.
+msg_cloud_ctl_type	Taip {word} untuk mengesahkan.
+msg_cloud_ctl_busy	Peranti lain sedang menulis salinan awan kedai ini, atau perubahan masih dalam perjalanan. Cuba lagi dalam seminit.
+msg_cloud_ctl_working	Sedang mengurus salinan awan…
+msg_cloud_clear_already	Salinan awan sudah dikosongkan sehingga tarikh itu.
+msg_cloud_clear_date	Masukkan tarikh sebagai YYYY-MM-DD.
+msg_cloud_clear_done	Sejarah awan sebelum {day} dikosongkan: {n} entri dibuang, {mb} MB dibebaskan. Peranti ini menyimpan semuanya.
+msg_cloud_photos_done	{n} foto dipadam daripada awan. Ia kekal pada peranti ini.
+msg_cloud_shop_done	Kedai awan dipadam. Kedai ini telah log keluar daripada awan dan menyimpan bukunya di sini.
+cloud_mode_restore	Pulihkan di sini
+cloud_mode_view	Lihat sahaja
+cloud_view_help	Lihat sahaja membaca kedai daripada awan satu skrin pada satu masa. Tiada apa yang diubah, dan tiada apa dimuat turun ke peranti ini.
+cloud_view_day_ph	Hari (YYYY-MM-DD), kosongkan untuk hari ini
+cloud_view_prev	Hari sebelumnya
+cloud_view_next	Hari berikutnya
+cloud_view_items_btn	Item dan stok
+cloud_view_shops_btn	Kedai lain
+cloud_view_title	{shop} · lihat sahaja
+cloud_view_bills_hint	Bil hari ini, terbaru dahulu. Ketik satu untuk melihatnya.
+view_takings	{n} bil · {amount}
+view_tax_in	Cukai di dalamnya: {amount}
+view_voided	Dibatalkan: {n} bil, {amount}
+view_refunded	Dipulangkan: {n} bil, {amount}
+view_by_payment	Mengikut bayaran
+view_sold_most	Paling laris
+view_no_bills	Tiada bil pada hari ini.
+view_more_bills	Hanya {n} bil terbaru disenaraikan.
+view_voided_word	Dibatalkan
+view_refunded_word	Dipulangkan
+view_by	Dibuat oleh {name}
+view_tax_word	Cukai
+view_changes	Perubahan selepas bil
+view_change_amend	Diubah
+view_change_undo	Dibuat asal
+view_no_items	Belum ada item dalam salinan awan.
+view_no_category	Tiada kategori
+msg_view_reading	Membaca daripada awan…

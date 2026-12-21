@@ -26,7 +26,7 @@ settle_cash	Приключи в брой
 settle_card	Приключи с карта
 items	Меню и артикули
 nav_items	Меню
-items_help	Докоснете артикул, за да го редактирате. Нов артикул изчиства формуляра. Потърсете нашите ястия или въведете свое име и снимка, задайте цена (0 е наред), после Добави. Вече записаните продажби пазят името, с което са таксувани.
+items_help	Докоснете артикул, за да го редактирате. Нов артикул изчиства формуляра. Вече записаните продажби пазят името, с което са таксувани.
 add_item	Добави артикул
 new_item	Нов артикул
 adding_item	Добавяне на нов артикул
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN на собственика за премахване �
 only_owner_remove_server	Само Собственикът може да премахне сървър
 owner_pin_remove_server	Нужен е PIN на собственика, за да се премахне този сървър
 device_setup_help	Това устройство може да е магазинът (Сървър) или допълнителна каса (Клиент). Отварянето на едното не изтрива другото. Свързан Клиент помни магазина — без код за сдвояване при всеки рестарт. Без Сървър още, «Възстанови от резервно копие» отваря книгите от избран файл (същите проверки като Възстанови в Настройки).
-app_template_heading	Шаблони за магазин
-app_template_blurb	Изберете начално меню. Пропускането оставя празен магазин.
-app_template_skip	Пропусни засега
-app_template_status	Сървърът е готов — импортирайте шаблон или пропуснете
-app_template_importing	Прилага се {title}…
-app_template_downloading	Изтегляне на шаблона…
-app_template_download_progress	Изтегляне… {p}% ({d} / {t})
-app_template_download_paused	Импортирайте отново, за да продължите — готовите файлове се пазят
-app_template_public_hdr	Шаблони
-app_template_public_hint	Отворете този раздел, за да заредите списъка (интернет веднъж).
-app_template_code_not_found	Шаблонът не е намерен
-app_template_need_internet	Нужен е интернет за изтегляне на шаблони
-app_template_import_selected	Импортиране на избраното
-app_template_import	Импортиране
-app_template_from_device	Импортиране от това устройство
-app_template_from_device_help	Изберете папка, която съдържа template.json (и по желание shop_defaults.json).
-settings_app_tmpl_note	Повторният импорт изчиства продажбите, KOT и партидите, след което прилага настройките на обекта от пакета. Шаблони само с меню: «Меню» → «Шаблони за артикули».
-app_template_wipe_warn	Това изчиства търговските данни в книгите (продажби, KOT, партиди) и прилага настройките на обекта от шаблона. Менюто и настройката може да се променят. Продължавате ли?
-app_template_wipe_continue	Продължи
-app_template_wipe_cancel	Откажи
 currency	Валута
 backup	Резервно копие
 use	Ползвай
@@ -465,15 +445,15 @@ copy_report	Копирай отчета
 counted_cash_ph	Преброени пари в чекмеджето
 country_tax	Държава и данък
 tax_chrome	Данъчни етикети на касата
-tax_chrome_help	Когато е изключено, бюрото за поръчки скрива редовете с прогноза за GST/данък и полетата „GST в цената“. Данъчните ставки и настройките за държава и данък остават — включете етикетите отново по всяко време. Някои шаблони за магазин започват с изключена опция.
+tax_chrome_help	Когато е изключено, бюрото за поръчки скрива редовете с прогноза за GST/данък и полетата „GST в цената“. Данъчните ставки и настройките за държава и данък остават — включете етикетите отново по всяко време.
 tax_chrome_on	Покажи
 tax_chrome_off	Скрий
 tax_invoice_till	Данъчна фактура на касата
-tax_invoice_help	Когато е изключено, сметките са само касови бележки, а бутоните Данъчна фактура / Касова бележка на бюрото за поръчки са скрити. Някои шаблони за магазин започват с изключена опция — включете Показване по всяко време, за да изберете отново Данъчна фактура.
+tax_invoice_help	Когато е изключено, сметките са само касови бележки, а бутоните Данъчна фактура / Касова бележка на бюрото за поръчки са скрити.
 tax_invoice_on	Покажи
 tax_invoice_off	Скрий
 pay_methods	Начини на плащане
-pay_methods_help	Кои бутони се показват в „Приемане на плащане“. В брой остава винаги. Някои шаблони за магазин започват само с В брой — включете UPI / Карта / Кредит / Разделяне отново тук.
+pay_methods_help	Кои бутони се показват в „Приемане на плащане“. В брой остава винаги.
 create_backup	Създай резервно копие
 credit_limit_heading	Кредитен лимит (избран / наименуван контрагент)
 delete_party	Изтрий избрания контрагент
@@ -1023,7 +1003,6 @@ floor_in_kitchen	В кухнята
 floor_eating	Сервирано
 new_category_row	Нова категория — създава се когато запазите артикула
 your_category	Вашата категория
-suggested_category	Предложена — от нашите ястия
 category_search_ph	Категория — търсете вашите или напишете нова
 line_sent_state	Пратено в кухнята
 cancel_item_short	Откажи
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Цена ({tax} включен)
 cancel_needs_table	Отворете тази поръчка от Зала (маса), за да откажете след като кухнята я има — KOT от касата остават на фиша, докато приемете плащане
 taxable_value	Данъчна основа
 gst_inside_price_note	({tax} включен)
-template_need_download	Изтеглете публичния рафт със снимки на ястия (~1459 ястия), след това импортирайте липсващите имена в менюто си.
-template_info	{c} категории и {d} ястия със снимки, готови за добавяне. Цените започват от ₹0 — после задайте вашите.
-template_importing	Внасяне на менюто…
 template_import_progress	Внасяне… {d}/{t}
-template_done	Всяко ястие от нашия шаблон е във вашето меню.
-template_imported	Добавени са {d} ястия и {c} категории — задайте цените на този екран
-client_template_imported	Добавени са {d} ястия и {c} категории от {title}
 resv_heading	Резервации
 resv_name_ph	Име на госта
 resv_phone_ph	Телефон (по избор)
@@ -1243,9 +1216,6 @@ money_lane_bill	Сметка: {lane}
 sel_copy	Копирай
 sel_select_all	Избери всичко
 sel_copied	Копирано
-items_tmpl_khaynjo	Шаблон с артикули Khaynjo
-items_tmpl_named	Шаблон {name}
-app_tmpl_named	Шаблон на приложението {name}
 stamp_on	Печат: във файла
 pay_qr_on	QR за плащане: във файла
 pay_qr_off	QR за плащане: няма
@@ -1254,9 +1224,6 @@ printers_found_none	Не са намерени принтери.
 nav_loading	Зареждане…
 kot_copy_from	Копиране от
 kot_copy_from_help	Копира размера, дебелината и подравняването на всеки ред от този вид в този. Този вид запазва своя банер, префикс на артикулите и зачертаване. Запазете формата на KOT, за да го запазите.
-items_tmpl_heading	Шаблони за артикули
-items_tmpl_help	Ястия, категории и снимки за вашето меню. Настройките на магазина и персоналът остават същите.
-public_tmpl_help	Начални менюта, които всеки може да изтегли. Нужен е интернет веднъж.
 msg_storage_not_ready	Хранилището не е готово
 msg_storage_restart	Хранилището не е готово — рестартирайте приложението
 msg_staff_name_needed	Въведете име на служител или потребителско име, или изберете от списъка
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Промени все още без резервно к�
 msg_cloud_waiting_to_apply	Промени от облака, чакащи прилагане: {n}.
 msg_cloud_unsent_and_waiting	Неизпратени локално: {unsent}, чакащи прилагане от облака: {n}.
 msg_cloud_sync_sent_received	Облачна синхронизация: изпратени {n} · получени {total} · {state}
-msg_cloud_plan_live_size	Облак на живо · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Облак на живо · {gb} GB
 msg_cloud_plan_live	Облак на живо
 msg_cloud_plan_paid_until	Облачен план на този магазин: {plan}, платен до {date}.
 msg_cloud_plan_open_ended	Облачен план на този магазин: {plan}.
 msg_cloud_plan_in_grace	Облачният план на този магазин изтече на {date}. Още кратко време прави резервни копия; подновете го от Облачен магазин.
+msg_cloud_storage_near	Облачното хранилище на този магазин е почти пълно ({used} от {quota} GB). Купете още GB от Облачен магазин, преди да се напълни.
+msg_cloud_storage_full	Облачното хранилище на този магазин е пълно ({used} от {quota} GB). Резервните копия продължават; моля, купете още GB от Облачен магазин.
+msg_cloud_copies_slowed	Пълните изтегляния на този магазин от облака за тази година са изчерпани: следващите пълни изтегляния са по-бавни до подновяване на плана. Обичайната синхронизация не се засяга.
 msg_did_not_finish_a_page	„{name}“ не завърши страница
 msg_did_not_finish_the_job	„{name}“ не завърши заданието
 msg_did_not_start_a_page	„{name}“ не започна страница
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager отказа з�
 msg_android_printmanager_refused_the_job	Android PrintManager отказа заданието
 msg_android_has_no_system_printer	Android няма системни драйвери на принтери за кухненски бонове — използвайте мрежов адрес (host:9100) в Настройки → Принтери
 msg_android_print_service_is_only	Услугата за печат на Android е само на Android
-msg_app_template_is_not_offered	Шаблонът на приложението не се предлага в момента
 msg_area_order_saved	Редът на зоните е запазен
 msg_at_most_custom_bill_lines	Най-много {n} собствени реда в сметката
 msg_at_most_custom_kot_lines	Най-много {n} собствени реда в KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Изтриване на резервното копи�
 msg_device_gone	Устройството изчезна
 msg_diagnostics_level	Ниво на диагностика: {level}
 msg_diagnostics_not_ready	Диагностиката не е готова
-msg_downloaded_shelf_is_empty	Изтеглената витрина е празна
 msg_encode_webp	Кодиране на WebP: {e}
 msg_enter_seconds_as_a_number	Въведете секундите като число (3–60)
 msg_factor_must_be_a_number	Коефициентът трябва да е число > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Нужно е име на госта
 msg_guests_can_t_be_negative	Гостите не може да са отрицателно число
 msg_guests_must_be_a_whole	Гостите трябва да са цяло число
 msg_icon_selected_tap_save_brand	Иконата е избрана — натиснете „Запази марката“
-msg_importing_the_menu_template_on	Шаблонът на менюто се внася на устройството на заведението…
 msg_items_must_be_a_number	Артикулите трябва да са число (1–100)
 msg_local_wipe_done_cloud_delete	Локалното изтриване е извършено; изтриването в облака изисква вписана сесия
 msg_login_saved_for	Данните за вход са запазени за {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR кодът за плащане е изчистен
 msg_photo_selected	Избрана снимка: {file}
 msg_pick_a_category_first	Първо изберете категория
 msg_pick_a_party_first_parties	Първо изберете контрагент (раздел „Контрагенти“)
-msg_pick_a_public_template	Изберете публичен шаблон
 msg_pick_a_staff_member_to	Изберете служител за копиране — не Собственика
-msg_pick_a_template	Изберете шаблон
 msg_pick_who_to_edit_first	Първо изберете кого да редактирате — после „Премахни избраното“
 msg_picker_cancelled	Изборът е отменен
 msg_preset	Шаблон: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} не прие целия бон
 msg_empty_file	Празен файл
 msg_unknown_guest_list	Непознат списък с гости '{other}'
 msg_party_not_found	Контрагентът не е намерен
-msg_unknown_menu_template	Непознат шаблон на меню '{template_id}'
 msg_csv_must_be_utf_8	CSV трябва да е текст в UTF-8
 msg_unknown_bank_movement	Непознато банково движение
 msg_branch_not_found	Филиалът не е намерен
 msg_only_owner_or_admin_can	Само Собственик или Админ може да изчисти историята
 msg_that_item_is_no_longer	Този артикул вече не е в „Артикули“
-msg_private_code_must_be_digits	Личният код трябва да е от {PRIVATE_CODE_LEN} цифри
-msg_private_code_must_be_digits_2	Личният код трябва да съдържа само цифри
-msg_unsupported_catalogue_index_schema_want	Неподдържана схема на индекса на каталога {n} (очаква се {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Неподдържана схема на манифеста на каталога {n} (очаква се {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	В манифеста на каталога липсва id
-msg_catalogue_manifest_missing_title	В манифеста на каталога липсва заглавие
-msg_template_id_required	Нужен е id на шаблона
-msg_unsafe_catalogue_path	Опасен път в каталога '{rel}'
-msg_download_state	състояние на изтеглянето: {e}
-msg_checksum_mismatch	Контролната сума не съвпада: {rel}
-msg_unsupported_items_index_schema_want	Неподдържана схема на индекса на артикулите {n} (очаква се {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Пакетите от рафта са само публични
-msg_stub_template	шаблон-заготовка: {e}
-msg_catalogue_manifest_missing_template	В манифеста на каталога липсва шаблон
-msg_template_checksum_mismatch	Контролната сума на шаблона не съвпада
-msg_no_template_json_in	Няма template.json в {path}
 msg_currency_scale_overflow	Препълване на мащаба на валутата
 msg_amount_overflow	Препълване на сумата
 msg_money_overflow	Препълване на паричната сума
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Невалидна сума
 msg_too_many_decimal_places	Твърде много знаци след десетичната запетая
 msg_invalid_percent	Невалиден процент
 msg_percent_must_be_between_0	Процентът трябва да е между 0 и 100
-msg_this_template_is_for_not	Този шаблон е за {app}, не за Khaynjo
-msg_this_template_needs_a_newer	Този шаблон изисква по-нова Khaynjo — първо обновете приложението
 msg_windows_did_not_allow_it	Windows не го позволи (заявката за администратор беше отказана)
 msg_the_firewall_rule_was_not	Правилото на защитната стена не е добавено — попитайте този, който управлява администраторския акаунт на този компютър
 msg_no_admin_prompt_on_this	На този компютър няма заявка за администратор (pkexec: {e}) — отворете TCP {DEFAULT_PORT} и UDP {DISCOVERY_PORT} в защитната му стена
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Използвайте числа, напр. от 1 д
 msg_add_at_most_200_tables	Добавяйте най-много 200 маси наведнъж
 msg_stock_move_missing_id	в stock.move липсва id
 msg_stock_ran_out_while_charging	Наличността свърши при таксуването на {product_id}
-msg_read	Четене на {path}: {e}
-msg_write	Запис на {path}: {e}
-msg_only_the_owner_can_export	Само Собственикът може да експортира обекта като шаблон
-msg_is_not_empty	{path} не е празен
-msg_scheme_names_an_item_that	Схемата {scheme} сочи артикул, който вече не е в менюто
-msg_no_usable_template_json_in	Няма използваем template.json в {path}: {e}
-msg_tax_rate_must_be_between_2	Данъчна ставка {name}: трябва да е между 0% и 100%
-msg_recipe_names_not_in_this	{dish}: рецептата сочи {item} — няма го в този шаблон
-msg_scheme_no_item_named	Схема {scheme}: няма артикул с име {name}
-msg_shop_logo	Лого на обекта: {e}
-msg_unknown_staff_role	Непозната роля на персонала '{role}'
-msg_unknown_kot_slip_in_shop	Непознат kot_slip '{other}' в shop_defaults.json
 msg_write_thumb	Запис на миниатюра: {e}
 msg_type_the_amount_first	Първо въведете сумата
 msg_only_one_way_can_be	Само един начин може да остане празен (той поема остатъка)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Добавяне на преобразуване �
 msg_xtill_adjust_stock	Корекция на наличност
 msg_xtill_allergens	Алергени
 msg_xtill_amend_sales	Поправка на продажби
-msg_xtill_apply_app_template	Прилагане на шаблон за приложението
-msg_xtill_apply_shop_defaults	Прилагане на настройките по подразбиране на магазина
 msg_xtill_apply_start_template	Прилагане на начален шаблон
 msg_xtill_area_picker	Избор на зона
 msg_xtill_ask_for_the_bill	Искане на сметката
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Освобождаване на масата
 msg_xtill_frequent_items_settings	Настройки за чести артикули
 msg_xtill_hold_course	Задържане на ястие
 msg_xtill_import_a_branch_day	Импортиране на ден на клон
-msg_xtill_import_a_menu_template	Импортиране на шаблон за меню
 msg_xtill_import_aggregator_orders	Импортиране на поръчки от агрегатор
 msg_xtill_import_from_csv	Импортиране от CSV
-msg_xtill_import_the_menu_template	Импортиране на шаблона за меню
 msg_xtill_import_transfer	Импортиране на прехвърляне
 msg_xtill_issue_voucher	Издаване на ваучер
 msg_xtill_log_expenses	Записване на разходи
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Магазинът се върна от Khaynjo Cloud: и
 msg_cloud_restore_other_device	Този магазин още е отворен на друго устройство. Докато то не спре, това само получава промените му.
 msg_cloud_restore_downloading	Магазинът се изтегля от Khaynjo Cloud…
 msg_cloud_restore_has_books	Този магазин вече има свои книги тук, затова в него не може да се възстанови друг магазин.
+cloud_copy_heading	Копие в облака
+cloud_copy_help	Само Собственикът, на Server на магазина. Това променя само копието в облака; това устройство пази всичко. Изчистването на историята премахва продажби, дневници и движения на наличности преди датата и оставя начални салда за наличности и задължения. Данъчният закон може да изисква записите да се пазят години (в Индия обикновено 6–8): първо направете резервно копие.
+cloud_clear_date_ph	Изчисти историята в облака преди (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN на Собственика
+cloud_ctl_confirm_ph	Въведете думите от бутона
+cloud_clear_btn	Изчисти историята · CLEAR CLOUD
+cloud_photos_btn	Изтрий снимките · DELETE PHOTOS
+cloud_shop_btn	Изтрий магазина в облака · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Само Server на магазина може да променя копието му в облака.
+msg_cloud_ctl_pin	Въведете PIN на Собственика, за да промените копието в облака.
+msg_cloud_ctl_type	Въведете {word} за потвърждение.
+msg_cloud_ctl_busy	Друго устройство записва копието на този магазин в облака или промените още са на път. Опитайте отново след минута.
+msg_cloud_ctl_working	Работи се по копието в облака…
+msg_cloud_clear_already	Копието в облака вече е изчистено до тази дата.
+msg_cloud_clear_date	Въведете датата като YYYY-MM-DD.
+msg_cloud_clear_done	Историята в облака преди {day} е изчистена: премахнати записи: {n}, освободени {mb} MB. Това устройство пази всичко.
+msg_cloud_photos_done	Изтрити снимки от облака: {n}. Те остават на това устройство.
+msg_cloud_shop_done	Магазинът в облака е изтрит. Този магазин е излязъл от облака и пази книгите си тук.
+cloud_mode_restore	Възстанови тук
+cloud_mode_view	Само преглед
+cloud_view_help	Само преглед чете магазина от облака по един екран. Нищо не се променя и нищо не се изтегля на това устройство.
+cloud_view_day_ph	Ден (YYYY-MM-DD), празно за днес
+cloud_view_prev	Предишен ден
+cloud_view_next	Следващ ден
+cloud_view_items_btn	Артикули и наличност
+cloud_view_shops_btn	Други магазини
+cloud_view_title	{shop} · само преглед
+cloud_view_bills_hint	Сметките за деня, най-новите първи. Докоснете една, за да я видите.
+view_takings	Сметки: {n} · {amount}
+view_tax_in	Данък в тях: {amount}
+view_voided	Анулирани: {n} сметки, {amount}
+view_refunded	Възстановени: {n} сметки, {amount}
+view_by_payment	По начин на плащане
+view_sold_most	Най-продавани
+view_no_bills	Няма сметки за този ден.
+view_more_bills	Показани са само най-новите {n} сметки.
+view_voided_word	Анулирана
+view_refunded_word	Възстановена
+view_by	Издадена от {name}
+view_tax_word	Данък
+view_changes	Промени след сметката
+view_change_amend	Променена
+view_change_undo	Отменена
+view_no_items	Все още няма артикули в копието в облака.
+view_no_category	Без категория
+msg_view_reading	Четене от облака…

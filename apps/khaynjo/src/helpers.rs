@@ -964,38 +964,3 @@ fn pad_view_over_base(cx: &mut Cx, view: &ViewRef, key: LiveId, extra: Inset) {
 /// `nav_order_tests::every_modal_is_an_inset_sheet_or_anchored` checks this.
 const INSET_SHEETS: &[&str] = &["menu_modal", "lock_staff_modal", "upi_qr_modal", "printers_modal"];
 
-/// The client / brand name inside a catalogue pack title, so each screen can
-/// name its own level: onboarding "{name} App Template", Menu "{name}
-/// Template". One public pack serves both (menu + shop settings on setup,
-/// items only on Menu); its title is e.g. "Rajdhani Menu Template".
-fn template_client_name(title: &str) -> String {
-    let t = title.trim();
-    let lower = t.to_lowercase();
-    for suffix in [
-        " app template",
-        " menu template",
-        " items template",
-        " full template",
-        " template",
-        " menu",
-    ] {
-        if lower.ends_with(suffix) && lower.len() > suffix.len() {
-            return t[..t.len() - suffix.len()].trim().to_string();
-        }
-    }
-    t.to_string()
-}
-
-#[cfg(test)]
-mod template_name_tests {
-    use super::*;
-
-    #[test]
-    fn pack_titles_give_the_client_name_for_each_level() {
-        assert_eq!(template_client_name("Rajdhani Menu Template"), "Rajdhani");
-        assert_eq!(template_client_name("Rajdhani App Template"), "Rajdhani");
-        assert_eq!(template_client_name("Khaynjo Full Template"), "Khaynjo");
-        assert_eq!(template_client_name("Rajdhani"), "Rajdhani");
-        assert_eq!(template_client_name("  Template "), "Template");
-    }
-}

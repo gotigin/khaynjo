@@ -26,7 +26,7 @@ settle_cash	Sum in pe
 settle_card	Card in pe
 items	Menu leh thil
 nav_items	Menu
-items_help	Thil khawih la, siam ṭha turin. Thil thar chuan form a thianghlim. Kan chaw zawng emaw hming leh thlalak ziak la, man dah (0 a dik), chuan Telh. Lei tawh ziak sa chuan zuar lai hming a vawng.
+items_help	Thil khawih la, siam ṭha turin. Thil thar chuan form a thianghlim. Lei tawh ziak sa chuan zuar lai hming a vawng.
 add_item	Thil telh
 new_item	Thil thar
 adding_item	Thil thar telh mek
@@ -342,26 +342,6 @@ server_remove_pin_ph	Neitu PIN, server paih nan
 only_owner_remove_server	Neitu chauhvin server a paih thei
 owner_pin_remove_server	He server paih nan Neitu PIN a ngai
 device_setup_help	He device hi shop (Server) emaw till belh (Client) a ni thei. Pakhat hawn leh a dang a bo lo. Client pair tawh chuan shop a hre reng — restart tin pairing code a ngai lo. Server a la awm loh chuan «Backup kir leh» hian i thlan file atangin lehkha a hawn (ensuring Settings restore ang).
-app_template_heading	Dawr template-te
-app_template_blurb	Menu bul tan i thlang ang. Kaltlang chuan dawr a ruak a awm ang.
-app_template_skip	Tunah kaltlang
-app_template_status	Server a inpeih — template import rawh, a nih loh pawhin kal pel rawh
-app_template_importing	{title} hman mek…
-app_template_downloading	Template download mek…
-app_template_download_progress	Download mek mek… {p}% ({d} / {t})
-app_template_download_paused	Chhunzawm leh turin import leh rawh — file zo tawh te chu vawn tlat a ni
-app_template_public_hdr	Template
-app_template_public_hint	List dah luh turin he hmun hi hawng rawh (internet vawi khat a ngai).
-app_template_code_not_found	Template a awm lo
-app_template_need_internet	Template download nan internet a ngai
-app_template_import_selected	Thlan chu import rawh
-app_template_import	Import rawh
-app_template_from_device	He device atang hian import rawh
-app_template_from_device_help	template.json (leh, duhthusamin, shop_defaults.json) awmna folder thlang rawh.
-settings_app_tmpl_note	Import leh hian sales, KOT leh ledgers te a clear a, chutah chuan template’s shop settings chu a apply leh thin. Menu chauh nei template: «Menu» → «Item template-te».
-app_template_wipe_warn	Hei hian account-a trading data (sales, KOT, ledgers) a clear a, template’s shop settings a apply bawk. Menu leh setup pawh a danglam thei. Chhunzawm i duh em?
-app_template_wipe_continue	Chhunzawm
-app_template_wipe_cancel	Tihbo
 currency	Sum hming
 backup	Backup
 use	Hmang
@@ -465,15 +445,15 @@ copy_report	Report copy
 counted_cash_ph	Bawm chhung sum chhiar tawh
 country_tax	Ram leh chhiah
 tax_chrome	Dawhkan chhiah hming
-tax_chrome_help	A tih thih chuan, order desk-in GST/chhiah chhutna tlar leh man-ah-GST hmunte a thup ang. Chhiah man leh Ram leh chhiah setting-te a awm reng — label-te engtik lai pawhin tih eng leh rawh. Dawr template thenkhat chu hei hi tih thih chungin an tan thin.
+tax_chrome_help	A tih thih chuan, order desk-in GST/chhiah chhutna tlar leh man-ah-GST hmunte a thup ang. Chhiah man leh Ram leh chhiah setting-te a awm reng — label-te engtik lai pawhin tih eng leh rawh.
 tax_chrome_on	Lantir
 tax_chrome_off	Thup
 tax_invoice_till	Chhiah bill dawhkan-ah
-tax_invoice_help	A tih thih chuan, bill-te chu cash memo chauh an ni ang a, order desk-ah Tax invoice / Cash memo button-te an thup ang. Dawr template thenkhat chu hei hi tih thih chungin an tan thin — Tax invoice thlang leh turin Lantir chu engtik lai pawhin tih eng rawh.
+tax_invoice_help	A tih thih chuan, bill-te chu cash memo chauh an ni ang a, order desk-ah Tax invoice / Cash memo button-te an thup ang.
 tax_invoice_on	Lantir
 tax_invoice_off	Thup
 pay_methods	Pek dan
-pay_methods_help	Pawisa la-ah button eng te nge lang ang. Cash chu a awm reng. Dawr template thenkhat chu Cash chauhin an tan — UPI / Card / Batna / Then hetah tih eng leh rawh.
+pay_methods_help	Pawisa la-ah button eng te nge lang ang. Cash chu a awm reng.
 create_backup	Backup siam
 credit_limit_heading	Ba tiam (mi thlan / hming dah)
 delete_party	Mi thlan paih bo
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Buh chhumnaah
 floor_eating	Rawih tawh
 new_category_row	Pawl thar — thil i dah tha hunah siam
 your_category	I pawl
-suggested_category	Rawt — kan chaw atanga
 category_search_ph	Pawl — i ta zawng emaw thar ziak
 line_sent_state	Buh chhumna thawn
 cancel_item_short	Tihbo
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Man ({tax} chhung)
 cancel_needs_table	He order Dawr chhung (dawhkan) atanga hawng la, buh chhumna a neih hnu tihbo turin — zuar dawhkan KOT chu pek i la hma chu lehkha-ah a awm
 taxable_value	Chhiah man
 gst_inside_price_note	({tax} chhung)
-template_need_download	Chaw thlalak vantlang shelf (~chaw 1,459) download la, chumi hnuah hming awm lo te chu i menu-ah import rawh.
-template_info	Pawl {c} leh chaw {d} thlalak tel, telh turin inpe. Man chu ₹0 atangin a tan — nakinah i ta dah.
-template_importing	Menu lut mek…
 template_import_progress	Lut mek… {d}/{t}
-template_done	Kan template atanga chaw tin i menu-ah a awm.
-template_imported	Chaw {d} leh pawl {c} telh a ni — he screen-ah an man dah
-client_template_imported	{title} atanga chaw {d} leh pawl {c} telh a ni
 resv_heading	Book
 resv_name_ph	Khual hming
 resv_phone_ph	Phone (duh chuan)
@@ -1243,9 +1216,6 @@ money_lane_bill	Bill: {lane}
 sel_copy	Copy rawh
 sel_select_all	A zavaia thlang rawh
 sel_copied	Copy a ni ta
-items_tmpl_khaynjo	Khaynjo thil template
-items_tmpl_named	{name} template
-app_tmpl_named	{name} app template
 stamp_on	Seal: file-ah awm
 pay_qr_on	Pek QR: file-ah awm
 pay_qr_off	Pek QR: awm lo
@@ -1254,9 +1224,6 @@ printers_found_none	Printer hmuh a ni lo.
 nav_loading	Load mek mek a ni…
 kot_copy_from	Hei atang hian copy rawh
 kot_copy_from_help	Chu kind atanga line tinte size, thickness leh alignment hi heta copy a ni. He kind hian a banner, item prefix leh strike a vawng tlat. Vawn tlat nan KOT format save rawh.
-items_tmpl_heading	Item template-te
-items_tmpl_help	I menu atan chaw chi hrang hrang, category leh thlalak. Dawr setting leh hnathawktute chu an awm angin an awm reng ang.
-public_tmpl_help	Tu pawhin an download theih menu tirhna. Internet vawi khat a ngai.
 msg_storage_not_ready	Data dahna a la inpeih lo
 msg_storage_restart	Data dahna a la inpeih lo — app tan leh rawh
 msg_staff_name_needed	Hnathawk hming emaw hmangtu hming ziak rawh, a nih loh leh list atangin thlang rawh
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Thlak {n} backup siam a la ni lo.
 msg_cloud_waiting_to_apply	Cloud atanga thlak {n} hman tur a nghak mek.
 msg_cloud_unsent_and_waiting	Hetah thawn loh {unsent}, cloud atanga hman tur nghak {n}.
 msg_cloud_sync_sent_received	Cloud sync: thawn {n} · dawn {total} · {state}
-msg_cloud_plan_live_size	Cloud nung · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Cloud nung · {gb} GB
 msg_cloud_plan_live	Cloud nung
 msg_cloud_plan_paid_until	He dawr cloud plan: {plan}, {date} thleng pek fel.
 msg_cloud_plan_open_ended	He dawr cloud plan: {plan}.
 msg_cloud_plan_in_grace	He dawr cloud plan chu {date}-ah a tawp. Rei lo te chhung backup a la siam zel; «Cloud dawr» atangin thar siam rawh.
+msg_cloud_storage_near	He dawr cloud dahkhawl hi a khat dawn tawh ({used} / {quota} GB). A khat hmain «Cloud dawr» atangin GB tam zawk lei rawh.
+msg_cloud_storage_full	He dawr cloud dahkhawl hi a khat tawh ({used} / {quota} GB). Backup a kal zel ang; khawngaihin «Cloud dawr» atangin GB tam zawk lei rawh.
+msg_cloud_copies_slowed	Kum khatah cloud atanga he dawr download famkim te a zo tawh: plan siam thar hma loh chuan download famkim dangte a muang zawk ang. Sync pangngai erawh a nghawng lo.
 msg_did_not_finish_a_page	"{name}" hian phek khat a zo lo
 msg_did_not_finish_the_job	"{name}" hian hna a zo lo
 msg_did_not_start_a_page	"{name}" hian phek khat a ṭan lo
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager-in milem hna a h
 msg_android_printmanager_refused_the_job	Android PrintManager-in hna a hnawl
 msg_android_has_no_system_printer	Android-ah chawhmeh ticket atan system print na driver a awm lo — Remkhawh → Print na-ah network address (host:9100) hmang rawh
 msg_android_print_service_is_only	Android print service hi Android-ah chauh a awm
-msg_app_template_is_not_offered	App template hi tunah pek a ni lo
 msg_area_order_saved	Hmun indawt dan dah tha a ni
 msg_at_most_custom_bill_lines	Bill-ah mahni siam tlar {n} aia tam a awm thei lo
 msg_at_most_custom_kot_lines	KOT-ah mahni siam tlar {n} aia tam a awm thei lo
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Cloud backup paih mek…
 msg_device_gone	Device a bo
 msg_diagnostics_level	Harsatna en level: {level}
 msg_diagnostics_not_ready	Harsatna en a la inpeih lo
-msg_downloaded_shelf_is_empty	Download tawh dahna a ruak
 msg_encode_webp	WebP-ah siam: {e}
 msg_enter_seconds_as_a_number	Second chu number angin ziak rawh (3–60)
 msg_factor_must_be_a_number	Factor hi number > 0 a ni tur a ni
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Khual hming a ngai
 msg_guests_can_t_be_negative	Khual zat hi minus a ni thei lo
 msg_guests_must_be_a_whole	Khual zat hi number famkim a ni tur a ni
 msg_icon_selected_tap_save_brand	Icon thlan a ni — «Hmingchhiar dah tha» khawih rawh
-msg_importing_the_menu_template_on	Dawr device-ah menu template lak luh mek…
 msg_items_must_be_a_number	Thil zat hi number a ni tur a ni (1–100)
 msg_local_wipe_done_cloud_delete	Hetah hian thai fai a ni; cloud-a paih turin lut tawh session a ngai
 msg_login_saved_for	{who} tan login dah tha a ni
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Pawisa pekna QR thai fai a ni
 msg_photo_selected	Thlalak thlan: {file}
 msg_pick_a_category_first	Category thlang hmasa rawh
 msg_pick_a_party_first_parties	Mi thlang hmasa rawh («Lehkha mi» tab)
-msg_pick_a_public_template	Mipui template thlang rawh
 msg_pick_a_staff_member_to	Copy tur hnathawk thlang rawh — Neitu ni lo
-msg_pick_a_template	Template thlang rawh
 msg_pick_who_to_edit_first	Siam ṭhat tur thlang hmasa rawh — chuan «Thlan sa paih»
 msg_picker_cancelled	Thlanna sut a ni
 msg_preset	Siam lawk: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} hian ticket pum a la lo
 msg_empty_file	File ruak
 msg_unknown_guest_list	Khual list hriat loh '{other}'
 msg_party_not_found	Party hmuh a ni lo
-msg_unknown_menu_template	Menu template hriat loh '{template_id}'
 msg_csv_must_be_utf_8	CSV hi UTF-8 text a ni tur a ni
 msg_unknown_bank_movement	Bank sum kalna hriat loh
 msg_branch_not_found	Branch hmuh a ni lo
 msg_only_owner_or_admin_can	Neitu emaw Admin chauhin history an paih thei
 msg_that_item_is_no_longer	Chu thil chu Thil-ah a awm tawh lo
-msg_private_code_must_be_digits	Code thup hi nambar {PRIVATE_CODE_LEN} a ni tur a ni
-msg_private_code_must_be_digits_2	Code thup hi nambar chauh a ni tur a ni
-msg_unsupported_catalogue_index_schema_want	Catalogue index schema {n} hi a thawk thei lo ({SCHEMA_V1} a ngai)
-msg_unsupported_catalogue_manifest_schema_want	Catalogue manifest schema {n} hi a thawk thei lo ({SCHEMA_V1} a ngai)
-msg_catalogue_manifest_missing_id	Catalogue manifest-ah id a awm lo
-msg_catalogue_manifest_missing_title	Catalogue manifest-ah thupui a awm lo
-msg_template_id_required	Template id a ngai
-msg_unsafe_catalogue_path	Catalogue path him lo '{rel}'
-msg_download_state	download dinhmun: {e}
-msg_checksum_mismatch	Checksum a inmil lo: {rel}
-msg_unsupported_items_index_schema_want	Thil index schema {n} hi a thawk thei lo ({SCHEMA_V1} a ngai)
-msg_shelf_packs_are_public_only	Shelf pack-te hi public chauh an ni
-msg_stub_template	template bul: {e}
-msg_catalogue_manifest_missing_template	Catalogue manifest-ah template a awm lo
-msg_template_checksum_mismatch	Template checksum a inmil lo
-msg_no_template_json_in	{path}-ah template.json a awm lo
 msg_currency_scale_overflow	Pawisa scale a tam lutuk
 msg_amount_overflow	Zat a tam lutuk
 msg_money_overflow	Pawisa a tam lutuk
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Sum zat dik lo
 msg_too_many_decimal_places	Decimal hnungah nambar a tam lutuk
 msg_invalid_percent	Percent dik lo
 msg_percent_must_be_between_0	Percent hi 0 leh 100 inkar a ni tur a ni
-msg_this_template_is_for_not	He template hi {app} atan a ni, Khaynjo atan a ni lo
-msg_this_template_needs_a_newer	He template hian Khaynjo thar zawk a ngai — app hi update hmasa rawh
 msg_windows_did_not_allow_it	Windows-in a phal lo (admin zawhna chu hnawl a ni)
 msg_the_firewall_rule_was_not	Firewall dan belh a ni lo — he PC admin account enkawltu zawt rawh
 msg_no_admin_prompt_on_this	He computer-ah admin zawhna a awm lo (pkexec: {e}) — a firewall-ah TCP {DEFAULT_PORT} leh UDP {DISCOVERY_PORT} hawng rawh
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 atanga 20 ang nambar hmang rawh
 msg_add_at_most_200_tables	Vawi khatah dawhkan 200 aia tam belh suh
 msg_stock_move_missing_id	stock.move-ah id a awm lo
 msg_stock_ran_out_while_charging	{product_id} man lak laiin stock a tawp
-msg_read	Chhiar {path}: {e}
-msg_write	Ziak {path}: {e}
-msg_only_the_owner_can_export	Neitu chauhin dawr hi template angin a export thei
-msg_is_not_empty	{path} hi a ruak lo
-msg_scheme_names_an_item_that	Scheme {scheme} hian menu-a awm tawh lo thil a sawi
-msg_no_usable_template_json_in	{path}-ah template.json hman theih a awm lo: {e}
-msg_tax_rate_must_be_between_2	Chhiah rate {name}: 0% leh 100% inkar a ni tur a ni
-msg_recipe_names_not_in_this	{dish}: recipe hian {item} a sawi — he template-ah a awm lo
-msg_scheme_no_item_named	Scheme {scheme}: {name} hming thil a awm lo
-msg_shop_logo	Dawr logo: {e}
-msg_unknown_staff_role	Hnathawk role hriat loh '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json-ah kot_slip hriat loh '{other}'
 msg_write_thumb	Thumbnail ziak: {e}
 msg_type_the_amount_first	Sum zat ziak hmasa rawh
 msg_only_one_way_can_be	Kawng pakhat chauh ruak a dah theih (a bang chu a la)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Unit inthlakna telh
 msg_xtill_adjust_stock	Stock siam rem
 msg_xtill_allergens	Allergy siamtu
 msg_xtill_amend_sales	Zuar siam tha
-msg_xtill_apply_app_template	App template hman
-msg_xtill_apply_shop_defaults	Dawr default hman
 msg_xtill_apply_start_template	Tantirhna template hman
 msg_xtill_area_picker	Hmun thlanna
 msg_xtill_ask_for_the_bill	Bill dil
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Dawhkan ruak
 msg_xtill_frequent_items_settings	Thil hman fo remkhawhna
 msg_xtill_hold_course	Course vawng
 msg_xtill_import_a_branch_day	Branch ni import
-msg_xtill_import_a_menu_template	Menu template import
 msg_xtill_import_aggregator_orders	Aggregator order import
 msg_xtill_import_from_csv	CSV atangin import
-msg_xtill_import_the_menu_template	He menu template hi import
 msg_xtill_import_transfer	Insawn import
 msg_xtill_issue_voucher	Voucher pe chhuak
 msg_xtill_log_expenses	Sum sen ziak
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Dawr chu Khaynjo Cloud aṭangin a lo kîr leh ta: dangla
 msg_cloud_restore_other_device	He dawr hi device dangah a la hawng a. Chu device a tawp hma chuan, hei hian a danglamnate chauh a dawng ang.
 msg_cloud_restore_downloading	Dawr Khaynjo Cloud aṭanga download mek…
 msg_cloud_restore_has_books	He dawr hian hetah hian a lehkhabu ngei a nei tawh, chuvangin dawr dang a chhungah lak kîr theih a ni lo.
+cloud_copy_heading	Cloud copy
+cloud_copy_help	Neitu chauh, dawr Server-ah. Hengte hian cloud copy chauh an thlak; he device hian engkim a vawng. History tihfai chuan ni hmaa hralh, lehkhabu leh stock kalvel te a paih a, stock leh bat-te tan bul tanna balance a vawng. Chhiah dan chuan record kum tam tak vawn tûrin a phut thei (India-ah a tlangpuiin 6–8): backup siam hmasa rawh.
+cloud_clear_date_ph	Hemi hmaa cloud history tihfai (YYYY-MM-DD)
+cloud_ctl_pin_ph	Neitu PIN
+cloud_ctl_confirm_ph	Button-a thu inziak te type rawh
+cloud_clear_btn	History tihfai · CLEAR CLOUD
+cloud_photos_btn	Thlalak paih · DELETE PHOTOS
+cloud_shop_btn	Cloud dawr paih · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Dawr Server chauhin a cloud copy a thlak thei.
+msg_cloud_ctl_pin	Cloud copy thlak turin Neitu PIN dah rawh.
+msg_cloud_ctl_type	Nemnghet nan {word} type rawh.
+msg_cloud_ctl_busy	Device dang in he dawr cloud copy hi a ziak mek a, a nih loh pawhin thlakna te kawng lakah an la awm. Minute khat hnuah ti nawn leh rawh.
+msg_cloud_ctl_working	Cloud copy-ah hna thawh mek…
+msg_cloud_clear_already	Cloud copy chu chumi ni thleng chu tihfai tawh a ni.
+msg_cloud_clear_date	Ni chu YYYY-MM-DD angin dah rawh.
+msg_cloud_clear_done	{day} hmaa cloud history tihfai a ni: entry {n} paih a ni, {mb} MB a ruak. He device hian engkim a vawng.
+msg_cloud_photos_done	Cloud atangin thlalak {n} paih a ni. He device-ah an la awm.
+msg_cloud_shop_done	Cloud dawr paih a ni. He dawr hi cloud atangin sign out a ni a, a lehkhabu te hetah a vawng.
+cloud_mode_restore	Hetah lakir leh rawh
+cloud_mode_view	En mai
+cloud_view_help	En mai hian dawr chu cloud atangin screen khat zelin a chhiar. Engmah thlak a ni lo, he device-ah pawh engmah download a ni lo.
+cloud_view_day_ph	Ni (YYYY-MM-DD), vawiin atan a ruak in dah rawh
+cloud_view_prev	Ni hmasa
+cloud_view_next	Ni dawt
+cloud_view_items_btn	Thil leh stock
+cloud_view_shops_btn	Dawr dangte
+cloud_view_title	{shop} · en mai
+cloud_view_bills_hint	Ni khat chhung bill-te, a thar ber hmasa. En turin pakhat hmet rawh.
+view_takings	Bill {n} · {amount}
+view_tax_in	A chhunga chhiah: {amount}
+view_voided	Sut: bill {n}, {amount}
+view_refunded	Pek let: bill {n}, {amount}
+view_by_payment	Pek dan azirin
+view_sold_most	Hralh tam ber
+view_no_bills	He niah hian bill a awm lo.
+view_more_bills	Bill thar ber {n} chauh tarlan a ni.
+view_voided_word	Sut
+view_refunded_word	Pek let
+view_by	Siamtu: {name}
+view_tax_word	Chhiah
+view_changes	Bill hnua thlakna
+view_change_amend	Thlak
+view_change_undo	Hnuk let
+view_no_items	Cloud copy-ah thil a la awm lo.
+view_no_category	Category awm lo
+msg_view_reading	Cloud atangin chhiar mek…

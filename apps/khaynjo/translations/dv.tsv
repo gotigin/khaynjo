@@ -26,7 +26,7 @@ settle_cash	ނަގުދު ފައިސާ ސެޓްލް ކުރާށެވެ
 settle_card	ސެޓްލް ކާޑު
 items	މެނޫ & ތަކެތި
 nav_items	މެނޫ
-items_help	ކަނޑައަޅައި (0 ރަނގަޅު)، ދެން އެޑް ކުރާށެވެ. މިހާރުވެސް ރެކޯޑްކޮށްފައިވާ ސޭލްސްތަކުން އެމީހުންގެ މައްޗަށް ޗާޖުކުރި ނަން ބެހެއްޓޭނެއެވެ.
+items_help	ބަދަލުކުރުމަށް އައިޓަމަކަށް ފިތާލާ. އައު އައިޓަމް ފޯމް ސާފުކުރޭ. ކުރިން ރެކޯޑުކުރެވިފައިވާ ވިއްކުންތަކުގައި ޗާޖުކުރިއިރު ނަން ބާކީ ހުންނާނެ.
 add_item	އައިޓަމް އިތުރުކުރުން
 new_item	އައު އެއްޗެއް
 adding_item	އާ އެއްޗެއް އިތުރުކުރުން
@@ -342,26 +342,6 @@ server_remove_pin_ph	ސަރވަރެއް ނައްތާލުމަށް އޯނަރ ޕި
 only_owner_remove_server	ސަރވަރެއް ނައްތާލެވޭނީ ހަމައެކަނި އޯނަރަށެވެ
 owner_pin_remove_server	މި ސަރވަރ ނައްތާލުމަށް ބޭނުންވާ އޯނަރ ޕިން
 device_setup_help	މި ޑިވައިސް އަކީ ފިހާރަ (ސަރވަރ) ނުވަތަ އިތުރު ޓިލް (ކްލަޔަންޓް) ކަމަށް ވެދާނެއެވެ. އެއްޗެއް ހުޅުވުމުން އަނެއްޗެއް ފޮހެލެވޭނެ ނޫނެވެ. ޖޯޑުކޮށްފައިވާ ކްލަޔަންޓް ފިހާރަ ހަނދާންކުރެއެވެ — ކޮންމެ ރީސްޓާޓެއްގައި ޖޯޑު ކޯޑެއް ބޭނުންނުވާނެއެވެ. މިހާރު ސަރވަރ ނެތްނަމަ «ބެކަޕް ރިސްޓޯރ ކުރުން» އިން ތިޔަ ޚިޔާރުކުރާ ފައިލުން ފޮތް ހުޅުވެއެވެ (ޗެކް ސެޓިންގްސް ރިސްޓޯރ ގޮތަށް).
-app_template_heading	ފިހާރައިގެ ޓެމްޕްލޭޓް
-app_template_blurb	ފެށުމަށް މެނޫއެއް ހޮވާށެވެ. ސްކިޕް ކޮށްފިނަމަ ފިހާރަ ފެށޭނީ ހުސްކޮށެވެ.
-app_template_skip	މިވަގުތު ދޫކޮށްލާށެވެ
-app_template_status	ސާވަރ ތައްޔާރު — ޓެމްޕްލޭޓެއް އިމްޕޯޓް ކުރޭ، ނުވަތަ ދޫކޮށްލާ
-app_template_importing	އެޕްލައި ކުރަނީ {title}...
-app_template_downloading	ޓެމްޕްލޭޓް ޑައުންލޯޑް ކުރަނީ…
-app_template_download_progress	ޑައުންލޯޑް ކުރަނީ… {p}% ({d} / {t})
-app_template_download_paused	ކުރިއަށް ގެންދަން އަލުން އިމްޕޯޓް ކުރޭ — ނިމިފައިވާ ފައިލްތައް ބަހައްޓާނެ
-app_template_public_hdr	ޓެމްޕްލޭޓް
-app_template_public_hint	ލިސްޓު ލޯޑުކުރަން މި ބައި ހުޅުވާ (އިންޓަނެޓް އެއްފަހަރު ބޭނުން).
-app_template_code_not_found	ޓެމްޕްލޭޓް ނުފެނުނު
-app_template_need_internet	ޓެމްޕްލޭޓް ޑައުންލޯޑް ކުރުމަށް އިންޓަނެޓް ބޭނުންވޭ
-app_template_import_selected	ހޮވާފައިވާ އެއްޗެއް އިމްޕޯޓް ކުރޭ
-app_template_import	އިމްޕޯޓް ކުރޭ
-app_template_from_device	މި ޑިވައިސް އިން އިމްޕޯޓް ކުރާށެވެ
-app_template_from_device_help	template.json (އަދި، އިޚްތިޔާރީ ގޮތެއްގައި، shop_defaults.json) ހިމެނޭ ފޯލްޑަރެއް ހޮވާށެވެ.
-settings_app_tmpl_note	އަނެއްކާވެސް އިމްޕޯޓް ކުރުމުން ސޭލްސް، KOT އަދި ލެޖަރސް ސާފުވެ، ދެން ޓެމްޕްލޭޓްގެ ފިހާރަ ސެޓިންގސް އެޕްލައި ކުރެވެއެވެ. ހަމައެކަނި މެނޫއެއް ހުންނަ ޓެމްޕްލޭޓްތައް: «މެނޫ» → «އައިޓަމް ޓެމްޕްލޭޓްތައް».
-app_template_wipe_warn	މިއީ އެކައުންޓްތަކުގައި ހުންނަ ޓްރޭޑިންގ ޑޭޓާ (ސޭލްސް، KOT، ލެޖަރސް) ކްލިއަރކޮށް، ޓެމްޕްލޭޓްގެ ފިހާރަ ސެޓިންގސް ތަންފީޒުކުރާ ކަމެކެވެ. މެނޫއާއި ސެޓަޕް ބަދަލުވެދާނެއެވެ. ކުރިއަށް ގެންދަން ބޭނުން ހެއްޔެވެ؟
-app_template_wipe_continue	ކުރިއަށްގެންދިޔުން
-app_template_wipe_cancel	ކެންސަލް
 currency	ފައިސާ
 backup	ބެކަޕް
 use	ބޭނުންކުރުން
@@ -465,15 +445,15 @@ copy_report	ރިޕޯޓް ކޮޕީކުރުން
 counted_cash_ph	ކޭޝް ޑްރޯގައި ގުނި ފައިސާ
 country_tax	ޤައުމު & ޓެކްސް
 tax_chrome	ޓެކްސް ލޭބަލްސް އޮން ޓިލް
-tax_chrome_help	އޮފްނުން، އޯޑަރު ޑެސްކުން GST/ޓެކްސް އަންދާޒާ ލައިން އަދި އަގުގައި-GST ޕްލޭސްހޯލްޑަރ ފޮރުވޭ. ޓެކްސް ރޭޓް އަދި Country & tax ސެޓިންގްސް ދެމެހެއްޓޭ — ލޭބަލް ކަމަކުން އަލުން ހުޅުވާޒާނެ. ބައެއް ޝޮޕް ޓެމްޕްލޭޓް މިއަށް އޮފްނުން ފެށޭ.
+tax_chrome_help	އޮފްނުން، އޯޑަރު ޑެސްކުން GST/ޓެކްސް އަންދާޒާ ލައިން އަދި އަގުގައި-GST ޕްލޭސްހޯލްޑަރ ފޮރުވޭ. ޓެކްސް ރޭޓް އަދި Country & tax ސެޓިންގްސް ދެމެހެއްޓޭ — ލޭބަލް ކަމަކުން އަލުން ހުޅުވާޒާނެ.
 tax_chrome_on	ދެއްކުން
 tax_chrome_off	ފޮރުވުން
 tax_invoice_till	ޓެކްސް އިންވޮއިސް އޮން ޓިލް
-tax_invoice_help	އޮފްނުން، ބިލްތައް ހަމައެކަނި Cash memo އަދި އޯޑަރު ޑެސްކުގައި Tax invoice / Cash memo ޗިޕް ފޮރުވޭ. ބައެއް ޝޮޕް ޓެމްޕްލޭޓް މިއަށް އޮފްނުން ފެށޭ — Tax invoice އަލުން ޚިޔާރުކުރުމަށް Show ހުޅުވާ.
+tax_invoice_help	އޮފްނުން، ބިލްތައް ހަމައެކަނި Cash memo އަދި އޯޑަރު ޑެސްކުގައި Tax invoice / Cash memo ޗިޕް ފޮރުވޭ.
 tax_invoice_on	ދެއްކުން
 tax_invoice_off	ފޮރުވުން
 pay_methods	ފައިސާ ދެއްކުމުގެ އުސޫލުތައް
-pay_methods_help	ފައިސާ ނަގާ ގައި ފެންނަ ބަޓަންތައް. ކޭޝް އަބަދުވެސް ހުރެއެވެ. ބައެއް ފިހާރައިގެ ޓެމްޕްލޭޓްތައް ފަށަނީ ހަމައެކަނި ކޭޝާއެކުގައެވެ — UPI / ކާޑު / ދަރަނި / ބެހުން މިތަނުން އަލުން ދިއްލާލާ.
+pay_methods_help	ފައިސާ ނަގާ ގައި ފެންނަ ބަޓަންތައް. ކޭޝް އަބަދުވެސް ހުރެއެވެ.
 create_backup	ބެކަޕް އުފެއްދުން
 credit_limit_heading	ކްރެޑިޓް ލިމިޓް (ހޮވާފައިވާ / ނަން ދީފައިވާ ފަރާތް)
 delete_party	ހޮވާފައިވާ ފަރާތް ޑިލީޓްކުރުން
@@ -1023,7 +1003,6 @@ floor_in_kitchen	ބަދިގޭގައެވެ
 floor_eating	ސާވްކުރެވިއްޖެ
 new_category_row	އާ ކެޓަގަރީ — އުފެއްދުން ސޭވް ކުރާއިރު
 your_category	ތިބާގެ ކެޓަގަރީ
-suggested_category	ލަފާދީފައި — އަހަރެމެންގެ ކެއުންތަކުން
 category_search_ph	ކެޓަގަރީ — ތިމާގެ އެއްޗެއް ހޯދާ ނުވަތަ އާ އެއްޗެއް ޓައިޕް ކުރާށެވެ
 line_sent_state	ބަދިގެއަށް ފޮނުވައިފިއެވެ
 cancel_item_short	ކެންސަލް
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	އަގު ({tax} ހިމެނޭ ގޮތަށް)
 cancel_needs_table	ބަދިގޭގައި ހުރުމަށްފަހު ކެންސަލް ކުރުމަށް ފްލޯރ (މޭޒެއް) އިން މި އޯޑަރު ހުޅުވާލާ — ކައުންޓަރ ކޭއޯޓީސް ޓިކެޓްގައި ހުންނަނީ ޕޭމަންޓް ނަގަންދެން
 taxable_value	ޓެކްސް ނެގޭ އަގު
 gst_inside_price_note	({tax} ހިމެނޭ ގޮތަށް)
-template_need_download	ޑިޝްތަކުގެ އާންމު ފޮޓޯ ޝެލްފް (~1,459 ޑިޝް) ޑައުންލޯޑް ކުރާށެވެ، އޭގެ ފަހުން ނެތް ނަންތައް ތިބާގެ މެނޫއަށް އިމްޕޯޓް ކުރާށެވެ.
-template_info	{c} ކެޓަގަރީތަކާއި {d} ކެއުންތައް ފޮޓޯތަކާއެކު، އިތުރުކުރަން ތައްޔާރަށް. އަގުތައް ފެށެނީ ₹0 އިން — އޭގެ ފަހުން ތިމާގެ އަގު ސެޓް ކުރާށެވެ.
-template_importing	އިމްޕޯޓް ކުރަނީ މެނޫ...
 template_import_progress	އިމްޕޯޓް ކުރަނީ... {d}/{t}
-template_done	އަޅުގަނޑުމެންގެ ޓެމްޕްލޭޓުން ކޮންމެ ކެއުމެއްވެސް ތިޔަބޭފުޅުންގެ މެނޫގައި އެބަހުއްޓެވެ.
-template_imported	އިތުރުކޮށްފައިވަނީ {d} ކެއުންތަކާއި {c} ކެޓަގަރީތައް — އެމީހުންގެ އަގުތައް މި ސްކްރީނުން ކަނޑައަޅާށެވެ
-client_template_imported	{title} އިން ފެށިގެން {d} ކެއުންތަކާއި {c} ކެޓަގަރީތައް އިތުރުކޮށްފި
 resv_heading	ރިޒަރވޭޝަން ހެދުން
 resv_name_ph	ގެސްޓް ނަން
 resv_phone_ph	ފޯނު (އިޚްތިޔާރީ)
@@ -1243,9 +1216,6 @@ money_lane_bill	ބިލް: {lane}
 sel_copy	ކޮޕީ
 sel_select_all	ހުރިހާ ކަމެއް ޚިޔާރުކުރޭ
 sel_copied	ކޮޕީ ކުރެވިއްޖެ
-items_tmpl_khaynjo	Khaynjo އައިޓަމް ޓެމްޕްލޭޓް
-items_tmpl_named	{name} ޓެމްޕްލޭޓް
-app_tmpl_named	{name} އެޕް ޓެމްޕްލޭޓް
 stamp_on	ސްޓޭމްޕް: ފައިލްގައި
 pay_qr_on	ޕޭމަންޓް ކިއުއާރު: ފައިލްގައި
 pay_qr_off	ޕޭމަންޓް ކިއުއާރު: އެއްވެސް އެއްޗެއް ނެތް
@@ -1254,9 +1224,6 @@ printers_found_none	އެއްވެސް ޕްރިންޓަރެއް ނުފެނުނު.
 nav_loading	ލޯޑުވަނީ…
 kot_copy_from	މިއިން ކޮޕީ ކުރޭ
 kot_copy_from_help	އެ ބާވަތުގެ ކޮންމެ ލައިނެއްގެ ސައިޒު، ބަރުދަނާއި ތަރުތީބު މިއަށް ކޮޕީ ކުރޭ. މި ބާވަތުގައި އޭގެ ބެނަރާއި އައިޓަމް ޕްރިފިކްސާއި ކަނޑާލުން ބާކީ ހުންނާނެ. ބެހެއްޓުމަށް KOT ފޯމެޓް ސޭވް ކުރޭ.
-items_tmpl_heading	އައިޓަމް ޓެމްޕްލޭޓްތައް
-items_tmpl_help	ތިބާގެ މެނޫއަށް ކާނާ، ބައިތައް އަދި ފޮޓޯ. ފިހާރައިގެ ސެޓިންގްސް އާއި މުވައްޒަފުން އޮތް ގޮތަށް ހުރޭ.
-public_tmpl_help	ކޮންމެ މީހަކަށްވެސް ޑައުންލޯޑް ކުރެވޭ ފެށުމުގެ މެނޫތައް. އެއްފަހަރު އިންޓަރނެޓް ބޭނުންވޭ.
 msg_storage_not_ready	ޑޭޓާބޭސް ތައްޔާރެއް ނޫން
 msg_storage_restart	ޑޭޓާބޭސް ތައްޔާރެއް ނޫން — އެޕް ރީސްޓާޓް ކުރާށެވެ
 msg_staff_name_needed	މުވައްޒަފެއްގެ ނަން ނުވަތަ ޔޫޒަރނޭމް ޓައިޕް ކުރާށެވެ، ނުވަތަ ލިސްޓުން ހޮވާށެވެ
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	އަދި ބެކަޕް ނުކުރެވޭ ބަދަލު: {n}
 msg_cloud_waiting_to_apply	ހިންގުމަށް މަޑުކުރަމުންދާ ކްލައުޑް ބަދަލު: {n}.
 msg_cloud_unsent_and_waiting	ލޯކަލްކޮށް ނުފޮނުވޭ: {unsent}، ކްލައުޑުން ހިންގުމަށް މަޑުކުރަނީ: {n}.
 msg_cloud_sync_sent_received	ކްލައުޑް ސިންކް: ފޮނުވި {n} · ލިބުނު {total} · {state}
-msg_cloud_plan_live_size	ލައިވް ކްލައުޑް · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	ލައިވް ކްލައުޑް · {gb} GB
 msg_cloud_plan_live	ލައިވް ކްލައުޑް
 msg_cloud_plan_paid_until	މި ފިހާރައިގެ ކްލައުޑް ޕްލޭން: {plan}، {date} އަށް ފައިސާ ދައްކާފައި.
 msg_cloud_plan_open_ended	މި ފިހާރައިގެ ކްލައުޑް ޕްލޭން: {plan}.
 msg_cloud_plan_in_grace	މި ފިހާރައިގެ ކްލައުޑް ޕްލޭން {date} ގައި ނިމުނު. ކުޑަ ދުވަސްކޮޅަކަށް އަދިވެސް ބެކަޕް ކުރޭ؛ ކްލައުޑް ފިހާރަ އިން އާކުރައްވާ.
+msg_cloud_storage_near	މި ފިހާރައިގެ ކްލައުޑް ސްޓޯރޭޖް ފުރެން ކައިރިވެއްޖެ ({used} / {quota} GB). ފުރުމުގެ ކުރިން ކްލައުޑް ފިހާރަ އިން އިތުރު GB ގަންނަވާ.
+msg_cloud_storage_full	މި ފިހާރައިގެ ކްލައުޑް ސްޓޯރޭޖް ފުރިއްޖެ ({used} / {quota} GB). ބެކަޕް ކުރިއަށް ދާނެ؛ ކްލައުޑް ފިހާރަ އިން އިތުރު GB ގަންނަވާ.
+msg_cloud_copies_slowed	މި އަހަރަށް ކްލައުޑުން މި ފިހާރައިގެ ފުރިހަމަ ޑައުންލޯޑްތައް ހަމަވެއްޖެ: ޕްލޭން އާކުރަންދެން އިތުރު ފުރިހަމަ ޑައުންލޯޑްތައް ލަސްވާނެ. އާދައިގެ ސިންކަށް އަސަރެއް ނުކުރޭ.
 msg_did_not_finish_a_page	“{name}” އިން ޞަފްޙާއެއް ނުނިންމި
 msg_did_not_finish_the_job	“{name}” އިން މަސައްކަތް ނުނިންމި
 msg_did_not_start_a_page	“{name}” އިން ޞަފްޙާއެއް ފައްޓައެއް ނުލި
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager އިން ފޮޓ�
 msg_android_printmanager_refused_the_job	Android PrintManager އިން މަސައްކަތް ދެކޮޅު ހެދީ
 msg_android_has_no_system_printer	ބަދިގޭގެ ޓިކެޓަށް Android ގައި ސިސްޓަމް ޕްރިންޓަރ ޑްރައިވަރެއް ނެތް — «ސެޓިންގސް» → «ޕްރިންޓަރުތަކެވެ» ގައި ނެޓްވޯކް އެޑްރެހެއް (host:9100) ބޭނުންކުރާށެވެ
 msg_android_print_service_is_only	Android ޕްރިންޓް ސާވިސް ހުންނަނީ Android ގައި އެކަންޏެވެ
-msg_app_template_is_not_offered	އެޕް ޓެމްޕްލޭޓް މިހާރު ލިބެން ނެތް
 msg_area_order_saved	ސަރަހައްދުތަކުގެ ތަރުތީބު ރައްކާކުރެވިއްޖެ
 msg_at_most_custom_bill_lines	ގިނަވެގެން {n} އަމިއްލަ ބިލް ލައިން
 msg_at_most_custom_kot_lines	ގިނަވެގެން {n} އަމިއްލަ KOT ލައިން
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	ކްލައުޑް ބެކަޕް ފޮހެލަނީ…
 msg_device_gone	ޑިވައިސް ނެތިއްޖެ
 msg_diagnostics_level	ޑައިގްނޯސްޓިކްސް ލެވެލް: {level}
 msg_diagnostics_not_ready	ޑައިގްނޯސްޓިކްސް ތައްޔާރެއް ނޫން
-msg_downloaded_shelf_is_empty	ޑައުންލޯޑްކުރި ޝެލްފް ހުސް
 msg_encode_webp	WebP އެންކޯޑްކުރުން: {e}
 msg_enter_seconds_as_a_number	ސިކުންތު ޖައްސަވާ އަދަދަކަށް (3–60)
 msg_factor_must_be_a_number	ފެކްޓަރ ހުންނަންވާނީ > 0 އަދަދަކަށް
@@ -1512,7 +1480,6 @@ msg_guest_name_required	މެހެމާނުގެ ނަން ލާޒިމު
 msg_guests_can_t_be_negative	މެހެމާނުންގެ އަދަދު ނެގެޓިވް ނުވާނެ
 msg_guests_must_be_a_whole	މެހެމާނުންގެ އަދަދު ހުންނަންވާނީ ފުރިހަމަ އަދަދަކަށް
 msg_icon_selected_tap_save_brand	އައިކަން ހޮވިއްޖެ — «ބްރޭންޑް ރައްކާކުރުން» ފިތާލާށެވެ
-msg_importing_the_menu_template_on	ފިހާރައިގެ ޑިވައިސްގައި މެނޫ ޓެމްޕްލޭޓް އިމްޕޯޓް ކުރަނީ…
 msg_items_must_be_a_number	އައިޓަމްތައް ހުންނަންވާނީ އަދަދަކަށް (1–100)
 msg_local_wipe_done_cloud_delete	ލޯކަލް ފޮހެލުން ނިމިއްޖެ؛ ކްލައުޑުން ފޮހެލުމަށް ސައިން އިން ކޮށްފައިވާ ސެޝަނެއް ބޭނުންވޭ
 msg_login_saved_for	{who} ގެ ލޮގިން ރައްކާކުރެވިއްޖެ
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	ޕޭމަންޓް ކިއުއާރު ނަގާލެވިއްޖ�
 msg_photo_selected	ފޮޓޯ ހޮވިއްޖެ: {file}
 msg_pick_a_category_first	ފުރަތަމަ ކެޓަގަރީއެއް ހޮވާށެވެ
 msg_pick_a_party_first_parties	ފުރަތަމަ ފަރާތެއް ހޮވާށެވެ («ފަރާތްތައް» ޓެބް)
-msg_pick_a_public_template	ޕަބްލިކް ޓެމްޕްލޭޓެއް ހޮވާށެވެ
 msg_pick_a_staff_member_to	ކޮޕީކުރާނެ މުވައްޒަފަކު ހޮވާށެވެ — «ވެރި ފަރާތް» ނޫން
-msg_pick_a_template	ޓެމްޕްލޭޓެއް ހޮވާށެވެ
 msg_pick_who_to_edit_first	ފުރަތަމަ އެޑިޓްކުރާނެ މީހާ ހޮވާށެވެ — ދެން «ހޮވާފައި ހުންނަނީ ނައްތާލާށެވެ»
 msg_picker_cancelled	ހޮވުން ކެންސަލްކުރެވިއްޖެ
 msg_preset	ޕްރީސެޓް: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} އިން މުޅި ޓިކެޓް ބަލައެއ�
 msg_empty_file	ހުސް ފައިލް
 msg_unknown_guest_list	ނޭނގޭ މެހެމާނުންގެ ލިސްޓު '{other}'
 msg_party_not_found	ފަރާތް ނުފެނުނު
-msg_unknown_menu_template	ނޭނގޭ މެނޫ ޓެމްޕްލޭޓް '{template_id}'
 msg_csv_must_be_utf_8	CSV އަކީ UTF-8 ޓެކްސްޓަކަށް ވާން ޖެހޭ
 msg_unknown_bank_movement	ނޭނގޭ ބޭންކް މުއާމަލާތެއް
 msg_branch_not_found	ގޮފި ނުފެނުނު
 msg_only_owner_or_admin_can	ހިސްޓަރީ ފޮހެލެވޭނީ «ވެރި ފަރާތް» ނުވަތަ «އެޑްމިން» އަށް އެކަންޏެވެ
 msg_that_item_is_no_longer	އެ އައިޓަމް މިހާރު «ތަކެތި» ގައި ނެތް
-msg_private_code_must_be_digits	ޕްރައިވެޓް ކޯޑަކީ {PRIVATE_CODE_LEN} ޑިޖިޓް ހުންނަން ޖެހޭ
-msg_private_code_must_be_digits_2	ޕްރައިވެޓް ކޯޑުގައި ހުންނަން ޖެހޭނީ ޑިޖިޓް އެކަންޏެވެ
-msg_unsupported_catalogue_index_schema_want	ކެޓަލޮގް އިންޑެކްސް ސްކީމާ {n} ސަޕޯޓެއް ނުކުރޭ (ބޭނުންވަނީ {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	ކެޓަލޮގް މެނިފެސްޓް ސްކީމާ {n} ސަޕޯޓެއް ނުކުރޭ (ބޭނުންވަނީ {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	ކެޓަލޮގް މެނިފެސްޓްގައި id ނެތް
-msg_catalogue_manifest_missing_title	ކެޓަލޮގް މެނިފެސްޓްގައި ސުރުޙީ ނެތް
-msg_template_id_required	ޓެމްޕްލޭޓް id ލާޒިމު
-msg_unsafe_catalogue_path	ރައްކާތެރި ނޫން ކެޓަލޮގް މަގު '{rel}'
-msg_download_state	ޑައުންލޯޑްގެ ހާލަތު: {e}
-msg_checksum_mismatch	ޗެކްސަމް ދިމައެއް ނުވޭ: {rel}
-msg_unsupported_items_index_schema_want	އައިޓަމް އިންޑެކްސް ސްކީމާ {n} ސަޕޯޓެއް ނުކުރޭ (ބޭނުންވަނީ {SCHEMA_V1})
-msg_shelf_packs_are_public_only	ޝެލްފް ޕެކްތައް ހުންނަނީ ޕަބްލިކްކޮށް އެކަންޏެވެ
-msg_stub_template	ވަގުތީ ޓެމްޕްލޭޓް: {e}
-msg_catalogue_manifest_missing_template	ކެޓަލޮގް މެނިފެސްޓްގައި ޓެމްޕްލޭޓް ނެތް
-msg_template_checksum_mismatch	ޓެމްޕްލޭޓްގެ ޗެކްސަމް ދިމައެއް ނުވޭ
-msg_no_template_json_in	{path} ގައި template.json ނެތް
 msg_currency_scale_overflow	ފައިސާގެ މިންވަރު ހައްދު ފަހަނައަޅައިފި
 msg_amount_overflow	އަދަދު ހައްދު ފަހަނައަޅައިފި
 msg_money_overflow	ފައިސާ ހައްދު ފަހަނައަޅައިފި
@@ -1714,8 +1662,6 @@ msg_invalid_amount	އަދަދު ރަނގަޅެއް ނޫން
 msg_too_many_decimal_places	ޑެސިމަލް ތަންތަން ގިނަވެއްޖެ
 msg_invalid_percent	ޕަސެންޓް ރަނގަޅެއް ނޫން
 msg_percent_must_be_between_0	ޕަސެންޓް ހުންނަން ޖެހޭނީ 0 އާއި 100 އާ ދެމެދުގައެވެ
-msg_this_template_is_for_not	މި ޓެމްޕްލޭޓް އޮތީ {app} އަށް، Khaynjo އަށް ނޫން
-msg_this_template_needs_a_newer	މި ޓެމްޕްލޭޓަށް އާ Khaynjo އެއް ބޭނުންވޭ — ފުރަތަމަ އެޕް އަޕްޑޭޓްކުރާށެވެ
 msg_windows_did_not_allow_it	Windows އިން ހުއްދަ ނުދިން (އެޑްމިން ޕްރޮމްޕްޓް ދެކޮޅު ހެދިއްޖެ)
 msg_the_firewall_rule_was_not	ފަޔަރވޯލް ރޫލް އިތުރެއް ނުކުރެވުނު — މި PC ގެ އެޑްމިން އެކައުންޓް ހިންގާ ފަރާތާ ސުވާލުކުރާށެވެ
 msg_no_admin_prompt_on_this	މި ކޮމްޕިއުޓަރުގައި އެޑްމިން ޕްރޮމްޕްޓެއް ނެތް (pkexec: {e}) — އޭގެ ފަޔަރވޯލްގައި TCP {DEFAULT_PORT} އާއި UDP {DISCOVERY_PORT} ހުޅުވާށެވެ
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 އިން 20 ފަދަ ނަންބަރު ބޭނުންކ
 msg_add_at_most_200_tables	އެއްފަހަރާ ގިނަވެގެން 200 މޭޒު އިތުރުކުރާށެވެ
 msg_stock_move_missing_id	stock.move ގައި id ނެތް
 msg_stock_ran_out_while_charging	{product_id} ގެ ފައިސާ ނަގަމުންދަނިކޮށް ސްޓޮކް ނިމުނު
-msg_read	ކިޔުން {path}: {e}
-msg_write	ލިޔުން {path}: {e}
-msg_only_the_owner_can_export	ފިހާރަ ޓެމްޕްލޭޓެއްގެ ގޮތުގައި އެކްސްޕޯޓް ކުރެވޭނީ «ވެރި ފަރާތް» އަށް އެކަންޏެވެ
-msg_is_not_empty	{path} ހުހަކު ނޫން
-msg_scheme_names_an_item_that	ސްކީމް {scheme} ގައި މިހާރު މެނޫގައި ނެތް އައިޓަމެއްގެ ނަން އެބައޮތް
-msg_no_usable_template_json_in	{path} ގައި ބޭނުންކުރެވޭ template.json އެއް ނެތް: {e}
-msg_tax_rate_must_be_between_2	ޓެކްސް ރޭޓް {name}: ހުންނަން ޖެހޭނީ 0% އާއި 100% އާ ދެމެދުގައެވެ
-msg_recipe_names_not_in_this	{dish}: ރެސިޕީގައި {item} އެބައޮތް — މި ޓެމްޕްލޭޓްގައި ނެތް
-msg_scheme_no_item_named	ސްކީމް {scheme}: {name} ނަމުގައި އައިޓަމެއް ނެތް
-msg_shop_logo	ފިހާރައިގެ ލޯގޯ: {e}
-msg_unknown_staff_role	ނޭނގޭ މުވައްޒަފު ރޯލެއް '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json ގައި ނޭނގޭ kot_slip '{other}'
 msg_write_thumb	ތަމްނޭލް ލިޔުން: {e}
 msg_type_the_amount_first	ފުރަތަމަ އަދަދު ޓައިޕްކުރާށެވެ
 msg_only_one_way_can_be	ހުސްކޮށް ދޫކޮށްލެވޭނީ އެއް ގޮތެއް އެކަންޏެވެ (އެއީ ބާކީ ނަގާ ގޮތް)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	ޔުނިޓް ކޮންވަރޝަން އިތުރުކ
 msg_xtill_adjust_stock	ސްޓޮކް ހަމަޖެއްސުން
 msg_xtill_allergens	އެލާޖަންސް
 msg_xtill_amend_sales	ވިއްކުންތައް ބަދަލުކުރުން
-msg_xtill_apply_app_template	އެޕް ޓެމްޕްލޭޓް އެޕްލައިކުރުން
-msg_xtill_apply_shop_defaults	ފިހާރައިގެ ޑިފޯލްޓްތައް އެޕްލައިކުރުން
 msg_xtill_apply_start_template	ފެށުމުގެ ޓެމްޕްލޭޓް އެޕްލައިކުރުން
 msg_xtill_area_picker	އޭރިއާ ހޮވުން
 msg_xtill_ask_for_the_bill	ބިލް އެދުން
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	މޭޒު ހުސްކުރުން
 msg_xtill_frequent_items_settings	ގިނައިން ވިކޭ އައިޓަމްގެ ސެޓިންގްސް
 msg_xtill_hold_course	ކޯސް ހިފަހެއްޓުން
 msg_xtill_import_a_branch_day	ގޮފީގެ ދުވަހެއް އިމްޕޯޓްކުރުން
-msg_xtill_import_a_menu_template	މެނޫ ޓެމްޕްލޭޓެއް އިމްޕޯޓްކުރުން
 msg_xtill_import_aggregator_orders	އެގްރިގޭޓަރ އޯޑަރުތައް އިމްޕޯޓްކުރުން
 msg_xtill_import_from_csv	CSV އިން އިމްޕޯޓްކުރުން
-msg_xtill_import_the_menu_template	މެނޫ ޓެމްޕްލޭޓް އިމްޕޯޓްކުރުން
 msg_xtill_import_transfer	ޓްރާންސްފަރ އިމްޕޯޓްކުރުން
 msg_xtill_issue_voucher	ވައުޗަރ ދޫކުރުން
 msg_xtill_log_expenses	ހަރަދުތައް ލިޔުން
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	ފިހާރަ ޚައިންޖޯ ކްލައުޑުން އަނ
 msg_cloud_restore_other_device	މި ފިހާރަ އަދިވެސް އެހެން ޑިވައިސެއްގައި ހުޅުވިފައި އެބައޮތް. އެ ޑިވައިސް ހުއްޓެންދެން މިއީ އޭގެ ބަދަލުތައް ހަމައެކަނި ލިބޭ ޑިވައިސެއް.
 msg_cloud_restore_downloading	ޚައިންޖޯ ކްލައުޑުން ފިހާރަ ޑައުންލޯޑް ވަމުން…
 msg_cloud_restore_has_books	މި ފިހާރައިގެ އަމިއްލަ ހިސާބުތައް މިތާނގައި ކުރިން ވެސް އެބައޮތް، އެހެންކަމުން މީގެ ތެރެއަށް އެހެން ފިހާރައެއް އަނބުރާ ނުގެނެވޭނެ.
+cloud_copy_heading	ކްލައުޑް ކޮޕީ
+cloud_copy_help	ހަމައެކަނި އޯނަރ، ފިހާރައިގެ Server ގައި. މިއީ ހަމައެކަނި ކްލައުޑް ކޮޕީ ބަދަލުކުރާ ކަންކަން؛ މި ޑިވައިސްގައި ހުރިހާ އެއްޗެއް ހުންނާނެ. ހިސްޓްރީ ފޮހެލުމުން ތާރީޚުގެ ކުރީގެ ވިއްކުންތަކާއި ލެޖަރތަކާއި ސްޓޮކް ހަރަކާތްތައް ފޮހެލެވޭނެ، އަދި ސްޓޮކާއި ދަރަނީގެ ފެށުމުގެ ބެލެންސް ބާކީ ހުންނާނެ. ޓެކްސް ޤާނޫނުން ރެކޯޑްތައް އަހަރުތަކެއްވަންދެން ބެހެއްޓުން ލާޒިމުކުރެވިދާނެ (އިންޑިއާގައި އާންމުކޮށް 6–8): ފުރަތަމަ ބެކަޕެއް ހަދާ.
+cloud_clear_date_ph	ކްލައުޑް ހިސްޓްރީ ފޮހެލާ މީގެ ކުރިން (YYYY-MM-DD)
+cloud_ctl_pin_ph	އޯނަރ ޕިން
+cloud_ctl_confirm_ph	ބަޓަންގައި ލިޔެވިފައިވާ ބަސްތައް ލިޔޭ
+cloud_clear_btn	ހިސްޓްރީ ފޮހެލާ · CLEAR CLOUD
+cloud_photos_btn	ފޮޓޯ ފޮހެލާ · DELETE PHOTOS
+cloud_shop_btn	ކްލައުޑް ފިހާރަ ފޮހެލާ · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	ފިހާރައިގެ ކްލައުޑް ކޮޕީ ބަދަލުކުރެވޭނީ ހަމައެކަނި ފިހާރައިގެ Server އަށް.
+msg_cloud_ctl_pin	ކްލައުޑް ކޮޕީ ބަދަލުކުރުމަށް އޯނަރ ޕިން ޖައްސަވާ.
+msg_cloud_ctl_type	ކަށަވަރުކުރުމަށް {word} ލިޔޭ.
+msg_cloud_ctl_busy	އެހެން ޑިވައިހެއް މި ފިހާރައިގެ ކްލައުޑް ކޮޕީ ލިޔަނީ، ނުވަތަ ބަދަލުތައް އަދިވެސް މަގުމަތީގައި. އެއް މިނިޓު ފަހުން އަލުން މަސައްކަތްކުރޭ.
+msg_cloud_ctl_working	ކްލައުޑް ކޮޕީގައި މަސައްކަތްކުރަނީ…
+msg_cloud_clear_already	ކްލައުޑް ކޮޕީ އެ ތާރީޚާ ހަމައަށް ކުރިންވެސް ފޮހެލެވިފައި.
+msg_cloud_clear_date	ތާރީޚު YYYY-MM-DD ގޮތަށް ޖައްސަވާ.
+msg_cloud_clear_done	{day} ގެ ކުރީގެ ކްލައުޑް ހިސްޓްރީ ފޮހެލެވިއްޖެ: {n} އެންޓްރީ ފޮހެލެވުނު، {mb} MB ހުސްވި. މި ޑިވައިސްގައި ހުރިހާ އެއްޗެއް ހުރޭ.
+msg_cloud_photos_done	ކްލައުޑުން {n} ފޮޓޯ ފޮހެލެވިއްޖެ. އެއީ މި ޑިވައިސްގައި ހުންނާނެ.
+msg_cloud_shop_done	ކްލައުޑް ފިހާރަ ފޮހެލެވިއްޖެ. މި ފިހާރަ ކްލައުޑުން ސައިން އައުޓްވެފައި، އޭގެ ފޮތްތައް މިތާ ހުރޭ.
+cloud_mode_restore	މިތަނުގައި އަނބުރާ ގެންނަވާ
+cloud_mode_view	ހަމައެކަނި ބަލާ
+cloud_view_help	ހަމައެކަނި ބަލާއިން ފިހާރަ ކްލައުޑުން ފަހަރަކު އެއް ސްކްރީން ކިޔާނެ. އެއްވެސް އެއްޗެއް ނުބަދަލުވާނެ، މި ޑިވައިސްއަށް އެއްވެސް އެއްޗެއް ޑައުންލޯޑެއް ނުވާނެ.
+cloud_view_day_ph	ދުވަސް (YYYY-MM-DD)، މިއަދަށް ހުސްކޮށް ބާއްވާ
+cloud_view_prev	ކުރީ ދުވަސް
+cloud_view_next	ދެން އޮތް ދުވަސް
+cloud_view_items_btn	ތަކެތި އަދި ސްޓޮކް
+cloud_view_shops_btn	އެހެން ފިހާރަތައް
+cloud_view_title	{shop} · ހަމައެކަނި ބަލާ
+cloud_view_bills_hint	ދުވަހުގެ ބިލުތައް، އެންމެ އާ އެއް ފުރަތަމަ. ބަލަން އެއްޗަކަށް ފިތާލާ.
+view_takings	{n} ބިލު · {amount}
+view_tax_in	އޭގެ ތެރޭގައި ޓެކްސް: {amount}
+view_voided	ބާތިލް: {n} ބިލު، {amount}
+view_refunded	ރީފަންޑް: {n} ބިލު، {amount}
+view_by_payment	ފައިސާ ދެއްކި ގޮތުން
+view_sold_most	އެންމެ ގިނައިން ވިކުނު
+view_no_bills	މި ދުވަހު ބިލެއް ނެތް.
+view_more_bills	ލިސްޓްކޮށްފައިވަނީ އެންމެ އާ {n} ބިލު އެކަނި.
+view_voided_word	ބާތިލް
+view_refunded_word	ރީފަންޑް
+view_by	ބިލު ހެދީ {name}
+view_tax_word	ޓެކްސް
+view_changes	ބިލަށްފަހު ބަދަލުތައް
+view_change_amend	ބަދަލުކުރެވިއްޖެ
+view_change_undo	ފަހަތަށް ނެގިއްޖެ
+view_no_items	ކްލައުޑް ކޮޕީގައި އަދި އެއްވެސް ތަކެތި ނެތް.
+view_no_category	ކެޓަގަރީއެއް ނެތް
+msg_view_reading	ކްލައުޑުން ކިޔަނީ…

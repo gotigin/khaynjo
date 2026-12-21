@@ -26,7 +26,7 @@ settle_cash	Poravnaj z gotovino
 settle_card	Poravnaj s kartico
 items	Meni in artikli
 nav_items	Meni
-items_help	Tapnite artikel, da ga uredite. Nov artikel počisti obrazec. Poiščite naše jedi ali vnesite svoje ime in fotografijo, nastavite ceno (0 je v redu), nato Dodaj. Že zabeležene prodaje obdržijo ime, s katerim so bile zaračunane.
+items_help	Tapnite artikel, da ga uredite. Nov artikel počisti obrazec. Že zabeležene prodaje obdržijo ime, s katerim so bile zaračunane.
 add_item	Dodaj artikel
 new_item	Nov artikel
 adding_item	Dodajanje novega artikla
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN lastnika za odstranitev strežnika
 only_owner_remove_server	Samo Lastnik lahko odstrani strežnik
 owner_pin_remove_server	Za odstranitev tega strežnika je potreben PIN lastnika
 device_setup_help	Ta naprava je lahko trgovina (Strežnik) ali dodatna blagajna (Odjemalec). Odprtje ene ne zbriše druge. Seznanjen Odjemalec si zapomni trgovino — ni kode seznanitve ob vsakem zagonu. Brez Strežnika še «Obnovi varnostno kopijo» odpre knjige iz izbrane datoteke (enaki pregledi kot Obnovi v Nastavitvah).
-app_template_heading	Predloge trgovine
-app_template_blurb	Izberite začetni meni. Preskok pusti prazno trgovino.
-app_template_skip	Preskoči za zdaj
-app_template_status	Strežnik je pripravljen — uvozite predlogo ali preskočite
-app_template_importing	Uporablja se {title}…
-app_template_downloading	Prenašanje predloge…
-app_template_download_progress	Prenašanje… {p}% ({d} / {t})
-app_template_download_paused	Za nadaljevanje znova uvozite — dokončane datoteke ostanejo
-app_template_public_hdr	Predloge
-app_template_public_hint	Odprite ta del, da naložite seznam (internet enkrat).
-app_template_code_not_found	Predloga ni najdena
-app_template_need_internet	Za prenos predlog je potreben internet
-app_template_import_selected	Uvozi izbrano
-app_template_import	Uvozi
-app_template_from_device	Uvozi iz te naprave
-app_template_from_device_help	Izberite mapo, ki vsebuje template.json (in shop_defaults.json, če obstaja).
-settings_app_tmpl_note	Ponovni uvoz počisti prodajo, KOT in saldakonte, nato uporabi nastavitve trgovine iz paketa. Predloge samo z menijem: «Meni» → «Predloge artiklov».
-app_template_wipe_warn	To počisti poslovne podatke v knjigah (prodaja, KOT, saldakonti) in uporabi nastavitve trgovine iz predloge. Meni in nastavitve se lahko spremenijo. Nadaljujem?
-app_template_wipe_continue	Nadaljuj
-app_template_wipe_cancel	Prekliči
 currency	Valuta
 backup	Varnostna kopija
 use	Uporabi
@@ -465,15 +445,15 @@ copy_report	Kopiraj poročilo
 counted_cash_ph	Prešteta gotovina v predalu
 country_tax	Država in davek
 tax_chrome	Davčne oznake na blagajni
-tax_chrome_help	Ko je izklopljeno, pult za naročila skrije vrstice ocene GST/davka in oznake GST v ceni. Davčne stopnje ter nastavitve države in davka ostanejo — oznake znova vklopite kadar koli. Nekatere predloge trgovine se začnejo s tem izklopljenim.
+tax_chrome_help	Ko je izklopljeno, pult za naročila skrije vrstice ocene GST/davka in oznake GST v ceni. Davčne stopnje ter nastavitve države in davka ostanejo — oznake znova vklopite kadar koli.
 tax_chrome_on	Pokaži
 tax_chrome_off	Skrij
 tax_invoice_till	Davčni račun na blagajni
-tax_invoice_help	Ko je izklopljeno, so računi le gotovinski računi, gumba Davčni račun / Gotovinski račun pa sta na pultu za naročila skrita. Nekatere predloge trgovine se začnejo s tem izklopljenim — kadar koli vklopite Prikaži, da znova izberete Davčni račun.
+tax_invoice_help	Ko je izklopljeno, so računi le gotovinski računi, gumba Davčni račun / Gotovinski račun pa sta na pultu za naročila skrita.
 tax_invoice_on	Pokaži
 tax_invoice_off	Skrij
 pay_methods	Načini plačila
-pay_methods_help	Kateri gumbi so prikazani pri Prejmi plačilo. Gotovina ostane vedno. Nekatere predloge trgovine se začnejo le z Gotovino — tukaj znova vklopite UPI / Kartica / Kredit / Razdeli.
+pay_methods_help	Kateri gumbi so prikazani pri Prejmi plačilo. Gotovina ostane vedno.
 create_backup	Ustvari varnostno kopijo
 credit_limit_heading	Kreditna omejitev (izbrani / imenovani partner)
 delete_party	Izbriši izbranega partnerja
@@ -1023,7 +1003,6 @@ floor_in_kitchen	V kuhinji
 floor_eating	Postreženo
 new_category_row	Nova kategorija — ustvari se, ko shranite artikel
 your_category	Vaša kategorija
-suggested_category	Predlagana — iz naših jedi
 category_search_ph	Kategorija — poiščite svoje ali vpišite novo
 line_sent_state	Poslano v kuhinjo
 cancel_item_short	Prekliči
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Cena ({tax} vključeno)
 cancel_needs_table	Odprite to naročilo iz Dvorane (miza), da prekličete, ko ga ima kuhinja — KOT z blagajne ostane na listku, dokler ne sprejmete plačila
 taxable_value	Davčna osnova
 gst_inside_price_note	({tax} vključeno)
-template_need_download	Prenesite javno polico s fotografijami jedi (~1.459 jedi), nato v svoj meni uvozite manjkajoča imena.
-template_info	{c} kategorij in {d} jedi s fotografijami, pripravljene za dodajanje. Cene se začnejo pri ₹0 — nato nastavite svoje.
-template_importing	Uvažanje menija…
 template_import_progress	Uvažanje… {d}/{t}
-template_done	Vsaka jed iz naše predloge je na vašem meniju.
-template_imported	Dodanih {d} jedi in {c} kategorij — nastavite cene na tem zaslonu
-client_template_imported	Dodanih {d} jedi in {c} kategorij iz {title}
 resv_heading	Rezervacije
 resv_name_ph	Ime gosta
 resv_phone_ph	Telefon (neobvezno)
@@ -1243,9 +1216,6 @@ money_lane_bill	Račun: {lane}
 sel_copy	Kopiraj
 sel_select_all	Izberi vse
 sel_copied	Kopirano
-items_tmpl_khaynjo	Predloga artiklov Khaynjo
-items_tmpl_named	Predloga {name}
-app_tmpl_named	Predloga aplikacije {name}
 stamp_on	Žig: v datoteki
 pay_qr_on	QR za plačilo: v datoteki
 pay_qr_off	QR za plačilo: nič
@@ -1254,9 +1224,6 @@ printers_found_none	Ni najdenih tiskalnikov.
 nav_loading	Nalaganje…
 kot_copy_from	Kopiraj iz
 kot_copy_from_help	Kopira velikost, debelino in poravnavo vsake vrstice iz te vrste v to. Ta vrsta obdrži svojo pasico, predpono postavke in prečrtanje. Shranite obliko KOT, da jo obdržite.
-items_tmpl_heading	Predloge artiklov
-items_tmpl_help	Jedi, kategorije in fotografije za vaš jedilnik. Nastavitve trgovine in osebje ostanejo nespremenjeni.
-public_tmpl_help	Začetni jedilniki, ki jih lahko prenese vsakdo. Internet je potreben enkrat.
 msg_storage_not_ready	Zbirka podatkov ni pripravljena
 msg_storage_restart	Zbirka podatkov ni pripravljena — znova zaženite aplikacijo
 msg_staff_name_needed	Vnesite ime ali uporabniško ime ali izberite osebo s seznama
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Spremembe, ki še niso varnostno kopirane: {n}.
 msg_cloud_waiting_to_apply	Spremembe iz oblaka, ki čakajo na uveljavitev: {n}.
 msg_cloud_unsent_and_waiting	Lokalno neposlane: {unsent}, iz oblaka čaka na uveljavitev: {n}.
 msg_cloud_sync_sent_received	Sinhronizacija z oblakom: poslano {n} · prejeto {total} · {state}
-msg_cloud_plan_live_size	Oblak v živo · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Oblak v živo · {gb} GB
 msg_cloud_plan_live	Oblak v živo
 msg_cloud_plan_paid_until	Načrt za oblak te trgovine: {plan}, plačano do {date}.
 msg_cloud_plan_open_ended	Načrt za oblak te trgovine: {plan}.
 msg_cloud_plan_in_grace	Načrt za oblak te trgovine se je končal {date}. Še kratek čas varnostno kopira; obnovite ga v «Trgovina v oblaku».
+msg_cloud_storage_near	Shramba v oblaku te trgovine je skoraj polna ({used} od {quota} GB). Preden se napolni, kupite več GB v «Trgovina v oblaku».
+msg_cloud_storage_full	Shramba v oblaku te trgovine je polna ({used} od {quota} GB). Varnostno kopiranje se nadaljuje; kupite več GB v «Trgovina v oblaku».
+msg_cloud_copies_slowed	Letošnji celotni prenosi te trgovine iz oblaka so porabljeni: nadaljnji celotni prenosi bodo počasnejši do obnove načrta. Običajna sinhronizacija ni prizadeta.
 msg_did_not_finish_a_page	»{name}« ni dokončal strani
 msg_did_not_finish_the_job	»{name}« ni dokončal tiskanja
 msg_did_not_start_a_page	»{name}« ni začel strani
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager je zavrnil tiska
 msg_android_printmanager_refused_the_job	Android PrintManager je zavrnil tiskanje
 msg_android_has_no_system_printer	Android nima sistemskih gonilnikov tiskalnika za kuhinjske listke — uporabite omrežni naslov (host:9100) v Nastavitve → Tiskalniki
 msg_android_print_service_is_only	Storitev tiskanja Android je na voljo samo v sistemu Android
-msg_app_template_is_not_offered	Predloga aplikacije trenutno ni na voljo
 msg_area_order_saved	Vrstni red območij shranjen
 msg_at_most_custom_bill_lines	Največ {n} lastnih vrstic na računu
 msg_at_most_custom_kot_lines	Največ {n} lastnih vrstic na KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Brisanje varnostne kopije v oblaku…
 msg_device_gone	Naprave ni več
 msg_diagnostics_level	Raven diagnostike: {level}
 msg_diagnostics_not_ready	Diagnostika ni pripravljena
-msg_downloaded_shelf_is_empty	Polica prenosov je prazna
 msg_encode_webp	Kodiranje WebP: {e}
 msg_enter_seconds_as_a_number	Sekunde vpišite kot število (3–60)
 msg_factor_must_be_a_number	Faktor mora biti število > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Ime gosta je obvezno
 msg_guests_can_t_be_negative	Število gostov ne sme biti negativno
 msg_guests_must_be_a_whole	Število gostov mora biti celo število
 msg_icon_selected_tap_save_brand	Ikona izbrana — tapnite Shrani blagovno znamko
-msg_importing_the_menu_template_on	Uvažanje predloge menija na napravi trgovine…
 msg_items_must_be_a_number	Artikli morajo biti število (1–100)
 msg_local_wipe_done_cloud_delete	Lokalni izbris opravljen; za izbris v oblaku je potrebna prijava
 msg_login_saved_for	Prijava shranjena za {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR za plačilo počiščen
 msg_photo_selected	Izbrana fotografija: {file}
 msg_pick_a_category_first	Najprej izberite kategorijo
 msg_pick_a_party_first_parties	Najprej izberite partnerja (zavihek Partnerji)
-msg_pick_a_public_template	Izberite javno predlogo
 msg_pick_a_staff_member_to	Izberite člana osebja za kopiranje — ne Lastnika
-msg_pick_a_template	Izberite predlogo
 msg_pick_who_to_edit_first	Najprej izberite, koga urejate — nato Odstrani izbrano
 msg_picker_cancelled	Izbiranje preklicano
 msg_preset	Prednastavitev: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ni sprejel celotnega listka
 msg_empty_file	Prazna datoteka
 msg_unknown_guest_list	Neznan seznam gostov »{other}«
 msg_party_not_found	Stranke ni mogoče najti
-msg_unknown_menu_template	Neznana predloga menija »{template_id}«
 msg_csv_must_be_utf_8	CSV mora biti besedilo v UTF-8
 msg_unknown_bank_movement	Neznan bančni promet
 msg_branch_not_found	Poslovalnice ni mogoče najti
 msg_only_owner_or_admin_can	Zgodovino lahko izbriše samo Lastnik ali Administrator
 msg_that_item_is_no_longer	Ta artikel ni več v «Artikli»
-msg_private_code_must_be_digits	Zasebna koda mora imeti {PRIVATE_CODE_LEN} števk
-msg_private_code_must_be_digits_2	Zasebna koda sme vsebovati samo števke
-msg_unsupported_catalogue_index_schema_want	Nepodprta shema kazala kataloga {n} (pričakovana {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Nepodprta shema manifesta kataloga {n} (pričakovana {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	V manifestu kataloga manjka id
-msg_catalogue_manifest_missing_title	V manifestu kataloga manjka naslov
-msg_template_id_required	Potreben je id predloge
-msg_unsafe_catalogue_path	Nevarna pot v katalogu »{rel}«
-msg_download_state	stanje prenosa: {e}
-msg_checksum_mismatch	Neujemanje kontrolne vsote: {rel}
-msg_unsupported_items_index_schema_want	Nepodprta shema kazala artiklov {n} (pričakovana {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Paketi s police so samo javni
-msg_stub_template	začasna predloga: {e}
-msg_catalogue_manifest_missing_template	V manifestu kataloga manjka predloga
-msg_template_checksum_mismatch	Neujemanje kontrolne vsote predloge
-msg_no_template_json_in	V {path} ni template.json
 msg_currency_scale_overflow	Prekoračitev decimalnega merila valute
 msg_amount_overflow	Prekoračitev zneska
 msg_money_overflow	Prekoračitev denarne vrednosti
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Neveljaven znesek
 msg_too_many_decimal_places	Preveč decimalnih mest
 msg_invalid_percent	Neveljaven odstotek
 msg_percent_must_be_between_0	Odstotek mora biti med 0 in 100
-msg_this_template_is_for_not	Ta predloga je za {app}, ne za Khaynjo
-msg_this_template_needs_a_newer	Ta predloga potrebuje novejši Khaynjo — najprej posodobite aplikacijo
 msg_windows_did_not_allow_it	Windows tega ni dovolil (poziv skrbnika je bil zavrnjen)
 msg_the_firewall_rule_was_not	Pravilo požarnega zidu ni bilo dodano — vprašajte tistega, ki upravlja skrbniški račun tega računalnika
 msg_no_admin_prompt_on_this	Na tem računalniku ni poziva skrbnika (pkexec: {e}) — v njegovem požarnem zidu odprite TCP {DEFAULT_PORT} in UDP {DISCOVERY_PORT}
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Uporabite števila, npr. od 1 do 20
 msg_add_at_most_200_tables	Naenkrat dodajte največ 200 miz
 msg_stock_move_missing_id	stock.move: manjka id
 msg_stock_ran_out_while_charging	Zaloga je pošla med zaračunavanjem {product_id}
-msg_read	Branje {path}: {e}
-msg_write	Pisanje {path}: {e}
-msg_only_the_owner_can_export	Lokal kot predlogo lahko izvozi samo Lastnik
-msg_is_not_empty	{path} ni prazno
-msg_scheme_names_an_item_that	Shema {scheme} navaja artikel, ki ga ni več na meniju
-msg_no_usable_template_json_in	V {path} ni uporabnega template.json: {e}
-msg_tax_rate_must_be_between_2	Davčna stopnja {name}: mora biti med 0 % in 100 %
-msg_recipe_names_not_in_this	{dish}: recept navaja {item} — ni v tej predlogi
-msg_scheme_no_item_named	Shema {scheme}: ni artikla z imenom {name}
-msg_shop_logo	Logotip lokala: {e}
-msg_unknown_staff_role	Neznana vloga osebja »{role}«
-msg_unknown_kot_slip_in_shop	Neznan kot_slip »{other}« v shop_defaults.json
 msg_write_thumb	Pisanje sličice: {e}
 msg_type_the_amount_first	Najprej vnesite znesek
 msg_only_one_way_can_be	Prazen lahko ostane samo en način (prevzame preostanek)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Dodaj pretvorbo enot
 msg_xtill_adjust_stock	Prilagodi zalogo
 msg_xtill_allergens	Uredi alergene
 msg_xtill_amend_sales	Popravi prodajo
-msg_xtill_apply_app_template	Uporabi predlogo aplikacije
-msg_xtill_apply_shop_defaults	Uporabi privzete nastavitve lokala
 msg_xtill_apply_start_template	Uporabi začetno predlogo
 msg_xtill_area_picker	Izberi območje
 msg_xtill_ask_for_the_bill	Prosi za račun
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Sprosti mizo
 msg_xtill_frequent_items_settings	Spremeni nastavitve pogostih artiklov
 msg_xtill_hold_course	Zadrži hod
 msg_xtill_import_a_branch_day	Uvozi dan podružnice
-msg_xtill_import_a_menu_template	Uvozi predlogo menija
 msg_xtill_import_aggregator_orders	Uvozi naročila agregatorja
 msg_xtill_import_from_csv	Uvozi iz CSV
-msg_xtill_import_the_menu_template	Uvozi to predlogo menija
 msg_xtill_import_transfer	Uvozi prenos
 msg_xtill_issue_voucher	Izdaj bon
 msg_xtill_log_expenses	Zabeleži stroške
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Trgovina je spet tu iz Khaynjo Cloud: prenesenih sprememb
 msg_cloud_restore_other_device	Ta trgovina je še odprta na drugi napravi. Dokler se ta naprava ne ustavi, ta le prejema njene spremembe.
 msg_cloud_restore_downloading	Prenašanje trgovine iz Khaynjo Cloud…
 msg_cloud_restore_has_books	Ta trgovina tu že ima svoje knjige, zato vanjo ni mogoče obnoviti druge trgovine.
+cloud_copy_heading	Kopija v oblaku
+cloud_copy_help	Samo lastnik, na Server trgovine. To spremeni samo kopijo v oblaku; ta naprava obdrži vse. Brisanje zgodovine odstrani prodaje, knjige in premike zalog pred datumom ter ohrani začetna stanja zalog in dolgov. Davčna zakonodaja lahko zahteva hrambo zapisov več let (v Indiji običajno 6–8): najprej naredite varnostno kopijo.
+cloud_clear_date_ph	Izbriši zgodovino v oblaku pred (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN lastnika
+cloud_ctl_confirm_ph	Vpišite besede z gumba
+cloud_clear_btn	Izbriši zgodovino · CLEAR CLOUD
+cloud_photos_btn	Izbriši fotografije · DELETE PHOTOS
+cloud_shop_btn	Izbriši trgovino v oblaku · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Samo Server trgovine lahko spreminja njeno kopijo v oblaku.
+msg_cloud_ctl_pin	Vnesite PIN lastnika, da spremenite kopijo v oblaku.
+msg_cloud_ctl_type	Za potrditev vpišite {word}.
+msg_cloud_ctl_busy	Druga naprava piše kopijo te trgovine v oblaku ali pa so spremembe še na poti. Poskusite znova čez minuto.
+msg_cloud_ctl_working	Delo s kopijo v oblaku…
+msg_cloud_clear_already	Kopija v oblaku je že izbrisana do tega datuma.
+msg_cloud_clear_date	Vnesite datum kot YYYY-MM-DD.
+msg_cloud_clear_done	Zgodovina v oblaku pred {day} izbrisana: odstranjeni vnosi: {n}, sproščeno {mb} MB. Ta naprava obdrži vse.
+msg_cloud_photos_done	Iz oblaka izbrisane fotografije: {n}. Ostanejo na tej napravi.
+msg_cloud_shop_done	Trgovina v oblaku izbrisana. Ta trgovina je odjavljena iz oblaka in hrani svoje knjige tukaj.
+cloud_mode_restore	Obnovi tukaj
+cloud_mode_view	Samo ogled
+cloud_view_help	Samo ogled bere trgovino iz oblaka po en zaslon naenkrat. Nič se ne spremeni in nič se ne prenese na to napravo.
+cloud_view_day_ph	Dan (YYYY-MM-DD), prazno za danes
+cloud_view_prev	Prejšnji dan
+cloud_view_next	Naslednji dan
+cloud_view_items_btn	Artikli in zaloga
+cloud_view_shops_btn	Druge trgovine
+cloud_view_title	{shop} · samo ogled
+cloud_view_bills_hint	Računi dneva, najnovejši najprej. Tapnite enega za ogled.
+view_takings	Računi: {n} · {amount}
+view_tax_in	Davek v njih: {amount}
+view_voided	Stornirani: računi {n}, {amount}
+view_refunded	Vrnjeni: računi {n}, {amount}
+view_by_payment	Po plačilu
+view_sold_most	Najbolje prodajano
+view_no_bills	Ta dan ni računov.
+view_more_bills	Prikazanih je le {n} najnovejših računov.
+view_voided_word	Storniran
+view_refunded_word	Vrnjen
+view_by	Izdal(a) {name}
+view_tax_word	Davek
+view_changes	Spremembe po računu
+view_change_amend	Spremenjen
+view_change_undo	Razveljavljeno
+view_no_items	V kopiji v oblaku še ni artiklov.
+view_no_category	Brez kategorije
+msg_view_reading	Branje iz oblaka…

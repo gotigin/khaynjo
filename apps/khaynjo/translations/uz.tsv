@@ -26,7 +26,7 @@ settle_cash	Naqd yopish
 settle_card	Karta bilan yopish
 items	Menyu va mahsulotlar
 nav_items	Menyu
-items_help	Tahrirlash uchun mahsulotni bosing. Yangi mahsulot shaklni tozalaydi. Bizning taomlarni qidiring yoki oʻz nomingiz va rasmingizni yozing, narx qoʻying (0 boʻladi), soʻng Qoʻshish. Allaqachon yozilgan savdolar hisoblangan nomini saqlaydi.
+items_help	Tahrirlash uchun mahsulotni bosing. Yangi mahsulot shaklni tozalaydi. Allaqachon yozilgan savdolar hisoblangan nomini saqlaydi.
 add_item	Mahsulot qoʻshish
 new_item	Yangi mahsulot
 adding_item	Yangi mahsulot qoʻshilmoqda
@@ -342,26 +342,6 @@ server_remove_pin_ph	Serverni olib tashlash uchun eganing PIN kodi
 only_owner_remove_server	Serverni faqat Egasi olib tashlay oladi
 owner_pin_remove_server	Bu serverni olib tashlash uchun eganing PIN kodi kerak
 device_setup_help	Bu qurilma do‘kon (Server) yoki qo‘shimcha kassa (Mijoz) bo‘lishi mumkin. Birini ochish ikkinchisini o‘chirmaydi. Juftlangan Mijoz do‘konni eslaydi — har qayta ishga tushirishda juftlash kodi kerak emas. Hali Server yo‘q bo‘lsa, «Zaxira nusxadan tiklash» tanlagan fayldan kitoblarni ochadi (Sozlamalardagi Tiklash bilan bir xil tekshiruvlar).
-app_template_heading	Do'kon shablonlari
-app_template_blurb	Boshlang‘ich menyuni tanlang. O‘tkazib yuborish do‘konni bo‘sh qoldiradi.
-app_template_skip	Hozircha oʻtkazib yuborish
-app_template_status	Server tayyor — shablon import qiling yoki o'tkazib yuboring
-app_template_importing	{title} qoʻllanilmoqda…
-app_template_downloading	Shablon yuklab olinmoqda…
-app_template_download_progress	Yuklab olinmoqda… {p}% ({d} / {t})
-app_template_download_paused	Davom ettirish uchun qayta import qiling — tayyor fayllar saqlanadi
-app_template_public_hdr	Andozalar
-app_template_public_hint	Ro‘yxatni yuklash uchun shu bo‘limni oching (internet bir marta).
-app_template_code_not_found	Andoza topilmadi
-app_template_need_internet	Shablonlarni yuklab olish uchun internet kerak
-app_template_import_selected	Tanlanganni import qilish
-app_template_import	Import qilish
-app_template_from_device	Shu qurilmadan import qilish
-app_template_from_device_help	template.json bor jildni tanlang (shop_defaults.json boʻlsa, uni ham).
-settings_app_tmpl_note	Qayta import savdo, KOT va hisob-kitob daftarlarini tozalaydi, soʻng paketning doʻkon sozlamalarini qoʻllaydi. Faqat menyuli shablonlar: «Menyu» → «Mahsulot shablonlari».
-app_template_wipe_warn	Bu daftarlardagi savdo maʼlumotlarini (savdo, KOT, hisob-kitob daftarlari) tozalaydi va shablonning doʻkon sozlamalarini qoʻllaydi. Menyu va sozlash oʻzgarishi mumkin. Davom etilsinmi?
-app_template_wipe_continue	Davom etish
-app_template_wipe_cancel	Bekor qilish
 currency	Valyuta
 backup	Zaxira nusxa
 use	Foydalanish
@@ -465,15 +445,15 @@ copy_report	Hisobotni nusxalash
 counted_cash_ph	Tortmadagi sanalgan naqd
 country_tax	Mamlakat va soliq
 tax_chrome	Kassadagi soliq yorliqlari
-tax_chrome_help	O'chirilganda buyurtma stoli GST/soliq taxmini qatorlarini va «narxdagi GST» joy egallovchilarini yashiradi. Soliq stavkalari hamda Mamlakat va soliq sozlamalari qoladi — yorliqlarni istalgan vaqtda qayta yoqing. Ba'zi do'kon shablonlari buni o'chirilgan holda boshlaydi.
+tax_chrome_help	O'chirilganda buyurtma stoli GST/soliq taxmini qatorlarini va «narxdagi GST» joy egallovchilarini yashiradi. Soliq stavkalari hamda Mamlakat va soliq sozlamalari qoladi — yorliqlarni istalgan vaqtda qayta yoqing.
 tax_chrome_on	Koʻrsatish
 tax_chrome_off	Yashirish
 tax_invoice_till	Kassadagi soliq hisob-fakturasi
-tax_invoice_help	O'chirilganda hisoblar faqat naqd chek bo'ladi va buyurtma stolidagi Soliq hisob-fakturasi / Naqd chek tugmalari yashiriladi. Ba'zi do'kon shablonlari buni o'chirilgan holda boshlaydi — Soliq hisob-fakturasini qayta tanlash uchun Ko'rsatishni istalgan vaqtda yoqing.
+tax_invoice_help	O'chirilganda hisoblar faqat naqd chek bo'ladi va buyurtma stolidagi Soliq hisob-fakturasi / Naqd chek tugmalari yashiriladi.
 tax_invoice_on	Koʻrsatish
 tax_invoice_off	Yashirish
 pay_methods	Toʻlov usullari
-pay_methods_help	To'lovni qabul qilishda qaysi tugmalar ko'rinadi. Naqd har doim qoladi. Ba'zi do'kon shablonlari faqat Naqd bilan boshlanadi — UPI / Karta / Qarz / Bo'lish-ni shu yerda qayta yoqing.
+pay_methods_help	To'lovni qabul qilishda qaysi tugmalar ko'rinadi. Naqd har doim qoladi.
 create_backup	Zaxira nusxa yaratish
 credit_limit_heading	Nasiya limiti (tanlangan / nomlangan kontragent)
 delete_party	Tanlangan kontragentni oʻchirish
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Oshxonada
 floor_eating	Berilgan
 new_category_row	Yangi toifa — mahsulotni saqlaganda yaratiladi
 your_category	Sizning toifangiz
-suggested_category	Taklif — taomlarimizdan
 category_search_ph	Toifa — oʻzingiznikini qidiring yoki yangisini yozing
 line_sent_state	Oshxonaga yuborilgan
 cancel_item_short	Bekor qilish
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Narx ({tax} ichida)
 cancel_needs_table	Oshxona olgach bekor qilish uchun bu buyurtmani Zaldan (stol) oching — kassa KOT lari toʻlov qabul qilgunicha varaqda qoladi
 taxable_value	Soliqqa tortiladigan qiymat
 gst_inside_price_note	({tax} ichida)
-template_need_download	Taomlarning umumiy rasm javonini (~1459 taom) yuklab oling, soʻng yoʻq nomlarni menyuingizga import qiling.
-template_info	{c} toifa va {d} taom surat bilan, qoʻshishga tayyor. Narxlar ₹0 dan boshlanadi — keyin oʻzingiznikini qoʻying.
-template_importing	Menyu import qilinmoqda…
 template_import_progress	Import… {d}/{t}
-template_done	Andozamizdagi har taom sizning menyuingizda.
-template_imported	{d} taom va {c} toifa qoʻshildi — narxini shu ekranda qoʻying
-client_template_imported	{title} dan {d} taom va {c} toifa qoʻshildi
 resv_heading	Bandlovlar
 resv_name_ph	Mehmon ismi
 resv_phone_ph	Telefon (ixtiyoriy)
@@ -1243,9 +1216,6 @@ money_lane_bill	Hisob: {lane}
 sel_copy	Nusxalash
 sel_select_all	Hammasini tanlash
 sel_copied	Nusxalandi
-items_tmpl_khaynjo	Khaynjo mahsulot shabloni
-items_tmpl_named	{name} shabloni
-app_tmpl_named	{name} ilova shabloni
 stamp_on	Muhr: faylda
 pay_qr_on	Toʻlov QR: faylda
 pay_qr_off	Toʻlov QR: yoʻq
@@ -1254,9 +1224,6 @@ printers_found_none	Printer topilmadi.
 nav_loading	Yuklanmoqda…
 kot_copy_from	Nusxa olish
 kot_copy_from_help	O turdagi har bir qatorning o'lchami, qalinligi va tekislanishini shu turga ko'chiradi. Bu tur o'z banneri, mahsulot prefiksi va ustidan chizilishini saqlaydi. Saqlab qolish uchun KOT formatini saqlang.
-items_tmpl_heading	Mahsulot shablonlari
-items_tmpl_help	Menyungiz uchun taomlar, toifalar va rasmlar. Do'kon sozlamalari va xodimlar o'z holicha qoladi.
-public_tmpl_help	Har kim yuklab olishi mumkin bo'lgan boshlang'ich menyular. Internet bir marta kerak.
 msg_storage_not_ready	Maʼlumotlar bazasi tayyor emas
 msg_storage_restart	Maʼlumotlar bazasi tayyor emas — ilovani qayta ishga tushiring
 msg_staff_name_needed	Xodim ismi yoki foydalanuvchi nomini yozing yoxud roʻyxatdan tanlang
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Hali zaxira nusxasi olinmagan oʻzgarishlar: {n}.
 msg_cloud_waiting_to_apply	Qoʻllanishini kutayotgan bulut oʻzgarishlari: {n}.
 msg_cloud_unsent_and_waiting	Mahalliy yuborilmagan: {unsent}, bulutdan qoʻllanishini kutmoqda: {n}.
 msg_cloud_sync_sent_received	Bulut sinxronlash: yuborildi {n} · qabul qilindi {total} · {state}
-msg_cloud_plan_live_size	Jonli bulut · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Jonli bulut · {gb} GB
 msg_cloud_plan_live	Jonli bulut
 msg_cloud_plan_paid_until	Bu doʻkonning bulut tarifi: {plan}, {date} gacha toʻlangan.
 msg_cloud_plan_open_ended	Bu doʻkonning bulut tarifi: {plan}.
 msg_cloud_plan_in_grace	Bu doʻkonning bulut tarifi {date} kuni tugadi. U yana qisqa vaqt zaxira nusxa oladi; uni Bulut doʻkoni boʻlimida yangilang.
+msg_cloud_storage_near	Bu doʻkonning bulut xotirasi deyarli toʻldi ({used} / {quota} GB). Toʻlishidan oldin Bulut doʻkoni boʻlimidan koʻproq GB sotib oling.
+msg_cloud_storage_full	Bu doʻkonning bulut xotirasi toʻldi ({used} / {quota} GB). Zaxira nusxa davom etadi; iltimos, Bulut doʻkoni boʻlimidan koʻproq GB sotib oling.
+msg_cloud_copies_slowed	Bu yil bulutdan bu doʻkonni toʻliq yuklab olishlar tugadi: tarif yangilanguncha keyingi toʻliq yuklab olishlar sekinroq boʻladi. Oddiy sinxronlash taʼsirlanmaydi.
 msg_did_not_finish_a_page	«{name}» sahifani tugatmadi
 msg_did_not_finish_the_job	«{name}» chop etishni tugatmadi
 msg_did_not_start_a_page	«{name}» sahifani boshlamadi
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager rasmni chop etis
 msg_android_printmanager_refused_the_job	Android PrintManager chop etishni rad etdi
 msg_android_has_no_system_printer	Android’da oshxona cheklari uchun tizim printer drayverlari yoʻq — Sozlamalar → Printerlar boʻlimida tarmoq manzilidan (host:9100) foydalaning
 msg_android_print_service_is_only	Android chop etish xizmati faqat Android’da bor
-msg_app_template_is_not_offered	Bu ilova shabloni hozir taklif qilinmaydi
 msg_area_order_saved	Hududlar tartibi saqlandi
 msg_at_most_custom_bill_lines	Koʻpi bilan {n} ta maxsus hisob qatori
 msg_at_most_custom_kot_lines	Koʻpi bilan {n} ta maxsus KOT qatori
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Bulutdagi zaxira nusxa oʻchirilmoqda…
 msg_device_gone	Qurilma yoʻqoldi
 msg_diagnostics_level	Diagnostika darajasi: {level}
 msg_diagnostics_not_ready	Diagnostika hali tayyor emas
-msg_downloaded_shelf_is_empty	Yuklab olinganlar javoni boʻsh
 msg_encode_webp	WebP kodlash: {e}
 msg_enter_seconds_as_a_number	Soniyalarni son bilan kiriting (3–60)
 msg_factor_must_be_a_number	Koeffitsiyent 0 dan katta son boʻlishi kerak
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Mehmon ismi kerak
 msg_guests_can_t_be_negative	Mehmonlar soni manfiy boʻlishi mumkin emas
 msg_guests_must_be_a_whole	Mehmonlar soni butun son boʻlishi kerak
 msg_icon_selected_tap_save_brand	Belgi tanlandi — «Brendni saqlash» tugmasini bosing
-msg_importing_the_menu_template_on	Doʻkon qurilmasida menyu shabloni import qilinmoqda…
 msg_items_must_be_a_number	Mahsulotlar soni son boʻlishi kerak (1–100)
 msg_local_wipe_done_cloud_delete	Mahalliy tozalash bajarildi; bulutdan oʻchirish uchun tizimga kirilgan seans kerak
 msg_login_saved_for	{who} uchun login saqlandi
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Toʻlov QR olib tashlandi
 msg_photo_selected	Rasm tanlandi: {file}
 msg_pick_a_category_first	Avval toifani tanlang
 msg_pick_a_party_first_parties	Avval kontragentni tanlang («Kontragentlar» boʻlimi)
-msg_pick_a_public_template	Ochiq shablonni tanlang
 msg_pick_a_staff_member_to	Nusxalash uchun xodimni tanlang — «Egasi» emas
-msg_pick_a_template	Shablonni tanlang
 msg_pick_who_to_edit_first	Avval kimni tahrirlashni tanlang — soʻng «Tanlanganni olib tashlash»
 msg_picker_cancelled	Tanlash bekor qilindi
 msg_preset	Andoza: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} butun chekni qabul qilmadi
 msg_empty_file	Fayl boʻsh
 msg_unknown_guest_list	Nomaʼlum mehmonlar roʻyxati «{other}»
 msg_party_not_found	Kontragent topilmadi
-msg_unknown_menu_template	Nomaʼlum menyu shabloni «{template_id}»
 msg_csv_must_be_utf_8	CSV UTF-8 matn boʻlishi kerak
 msg_unknown_bank_movement	Nomaʼlum bank harakati
 msg_branch_not_found	Filial topilmadi
 msg_only_owner_or_admin_can	Tarixni faqat Egasi yoki Maʼmur tozalay oladi
 msg_that_item_is_no_longer	Bu mahsulot endi «Mahsulotlar» boʻlimida yoʻq
-msg_private_code_must_be_digits	Shaxsiy kod {PRIVATE_CODE_LEN} ta raqamdan iborat boʻlishi kerak
-msg_private_code_must_be_digits_2	Shaxsiy kod faqat raqamlardan iborat boʻlishi kerak
-msg_unsupported_catalogue_index_schema_want	Katalog indeksining {n}-sxemasi qoʻllab-quvvatlanmaydi ({SCHEMA_V1} kerak)
-msg_unsupported_catalogue_manifest_schema_want	Katalog manifestining {n}-sxemasi qoʻllab-quvvatlanmaydi ({SCHEMA_V1} kerak)
-msg_catalogue_manifest_missing_id	Katalog manifestida id yoʻq
-msg_catalogue_manifest_missing_title	Katalog manifestida sarlavha yoʻq
-msg_template_id_required	Shablon id si kerak
-msg_unsafe_catalogue_path	Xavfli katalog yoʻli «{rel}»
-msg_download_state	yuklab olish holati: {e}
-msg_checksum_mismatch	Nazorat yigʻindisi mos kelmadi: {rel}
-msg_unsupported_items_index_schema_want	Mahsulotlar indeksining {n}-sxemasi qoʻllab-quvvatlanmaydi ({SCHEMA_V1} kerak)
-msg_shelf_packs_are_public_only	Javon paketlari faqat ommaviy boʻladi
-msg_stub_template	vaqtinchalik shablon: {e}
-msg_catalogue_manifest_missing_template	Katalog manifestida shablon yoʻq
-msg_template_checksum_mismatch	Shablon nazorat yigʻindisi mos kelmadi
-msg_no_template_json_in	{path} ichida template.json yoʻq
 msg_currency_scale_overflow	Valyuta aniqligi toʻlib ketdi
 msg_amount_overflow	Summa toʻlib ketdi
 msg_money_overflow	Pul qiymati toʻlib ketdi
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Summa notoʻgʻri
 msg_too_many_decimal_places	Kasr xonalari juda koʻp
 msg_invalid_percent	Foiz notoʻgʻri
 msg_percent_must_be_between_0	Foiz 0 dan 100 gacha boʻlishi kerak
-msg_this_template_is_for_not	Bu shablon {app} uchun, Khaynjo uchun emas
-msg_this_template_needs_a_newer	Bu shablonga yangiroq Khaynjo kerak — avval ilovani yangilang
 msg_windows_did_not_allow_it	Windows ruxsat bermadi (administrator soʻrovi rad etildi)
 msg_the_firewall_rule_was_not	Fayrvol qoidasi qoʻshilmadi — bu kompyuterning administrator hisobini boshqaradigan odamdan soʻrang
 msg_no_admin_prompt_on_this	Bu kompyuterda administrator soʻrovi yoʻq (pkexec: {e}) — uning fayrvolida TCP {DEFAULT_PORT} va UDP {DISCOVERY_PORT} ni oching
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Raqamlardan foydalaning, masalan 1 dan 20 gacha
 msg_add_at_most_200_tables	Bir martada koʻpi bilan 200 ta stol qoʻshing
 msg_stock_move_missing_id	stock.move da id yoʻq
 msg_stock_ran_out_while_charging	{product_id} uchun toʻlov olinayotganda zaxira tugadi
-msg_read	{path} ni oʻqib boʻlmadi: {e}
-msg_write	{path} ga yozib boʻlmadi: {e}
-msg_only_the_owner_can_export	Doʻkonni shablon sifatida faqat Egasi eksport qila oladi
-msg_is_not_empty	{path} boʻsh emas
-msg_scheme_names_an_item_that	{scheme} dasturida endi menyuda boʻlmagan mahsulot bor
-msg_no_usable_template_json_in	{path} ichida yaroqli template.json yoʻq: {e}
-msg_tax_rate_must_be_between_2	{name} soliq stavkasi: 0% dan 100% gacha boʻlishi kerak
-msg_recipe_names_not_in_this	{dish}: retseptda {item} bor — bu shablonda yoʻq
-msg_scheme_no_item_named	{scheme} dasturi: {name} nomli mahsulot yoʻq
-msg_shop_logo	Doʻkon logotipi: {e}
-msg_unknown_staff_role	Nomaʼlum xodim roli «{role}»
-msg_unknown_kot_slip_in_shop	shop_defaults.json ichida nomaʼlum kot_slip «{other}»
 msg_write_thumb	Eskizni yozib boʻlmadi: {e}
 msg_type_the_amount_first	Avval summani kiriting
 msg_only_one_way_can_be	Faqat bitta usul boʻsh qolishi mumkin (u qolgan summani oladi)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Birlik aylantirishini qoʻshish
 msg_xtill_adjust_stock	Qoldiqni tuzatish
 msg_xtill_allergens	Allergenlar
 msg_xtill_amend_sales	Savdolarni tuzatish
-msg_xtill_apply_app_template	Ilova shablonini qoʻllash
-msg_xtill_apply_shop_defaults	Doʻkon standart sozlamalarini qoʻllash
 msg_xtill_apply_start_template	Boshlangʻich shablonni qoʻllash
 msg_xtill_area_picker	Hudud tanlagich
 msg_xtill_ask_for_the_bill	Hisobni soʻrash
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Stolni boʻshatish
 msg_xtill_frequent_items_settings	Tez-tez ishlatiladigan mahsulotlar sozlamalari
 msg_xtill_hold_course	Taomni ushlab turish
 msg_xtill_import_a_branch_day	Filial kunini import qilish
-msg_xtill_import_a_menu_template	Menyu shablonini import qilish
 msg_xtill_import_aggregator_orders	Agregator buyurtmalarini import qilish
 msg_xtill_import_from_csv	CSV dan import qilish
-msg_xtill_import_the_menu_template	Shu menyu shablonini import qilish
 msg_xtill_import_transfer	Koʻchirishni import qilish
 msg_xtill_issue_voucher	Vaucher berish
 msg_xtill_log_expenses	Xarajatlarni yozish
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Doʻkon Khaynjo Cloud'dan qaytdi: {n} ta oʻzgarish yukla
 msg_cloud_restore_other_device	Bu doʻkon hali boshqa qurilmada ochiq. U qurilma toʻxtamaguncha, bu faqat uning oʻzgarishlarini oladi.
 msg_cloud_restore_downloading	Doʻkon Khaynjo Cloud'dan yuklanmoqda…
 msg_cloud_restore_has_books	Bu doʻkonning bu yerda oʻz hisob daftarlari bor, shuning uchun unga boshqa doʻkonni tiklab boʻlmaydi.
+cloud_copy_heading	Bulutdagi nusxa
+cloud_copy_help	Faqat egasi, doʻkon Server qurilmasida. Bular faqat bulutdagi nusxani oʻzgartiradi; bu qurilma hammasini saqlaydi. Tarixni tozalash sanadan oldingi sotuvlar, daftarlar va zaxira harakatlarini olib tashlaydi hamda zaxira va qarzlar uchun boshlangʻich qoldiqlarni saqlaydi. Soliq qonuni yozuvlarni yillab saqlashni talab qilishi mumkin (Hindistonda odatda 6–8): avval zaxira nusxa oling.
+cloud_clear_date_ph	Bulut tarixini shu sanadan oldin tozalash (YYYY-MM-DD)
+cloud_ctl_pin_ph	Egasi PIN
+cloud_ctl_confirm_ph	Tugmadagi soʻzlarni yozing
+cloud_clear_btn	Tarixni tozalash · CLEAR CLOUD
+cloud_photos_btn	Rasmlarni oʻchirish · DELETE PHOTOS
+cloud_shop_btn	Bulutdagi doʻkonni oʻchirish · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Bulutdagi nusxani faqat doʻkonning Server qurilmasi oʻzgartira oladi.
+msg_cloud_ctl_pin	Bulutdagi nusxani oʻzgartirish uchun egasi PIN kiriting.
+msg_cloud_ctl_type	Tasdiqlash uchun {word} yozing.
+msg_cloud_ctl_busy	Boshqa qurilma bu doʻkonning bulutdagi nusxasiga yozmoqda yoki oʻzgarishlar hali yoʻlda. Bir daqiqadan soʻng qayta urining.
+msg_cloud_ctl_working	Bulutdagi nusxa ustida ishlanmoqda…
+msg_cloud_clear_already	Bulutdagi nusxa oʻsha sanagacha allaqachon tozalangan.
+msg_cloud_clear_date	Sanani YYYY-MM-DD koʻrinishida kiriting.
+msg_cloud_clear_done	{day} dan oldingi bulut tarixi tozalandi: {n} yozuv olib tashlandi, {mb} MB boʻshadi. Bu qurilma hammasini saqlaydi.
+msg_cloud_photos_done	Bulutdan {n} ta rasm oʻchirildi. Ular bu qurilmada qoladi.
+msg_cloud_shop_done	Bulutdagi doʻkon oʻchirildi. Bu doʻkon bulutdan chiqdi va daftarlarini shu yerda saqlaydi.
+cloud_mode_restore	Shu yerga tiklash
+cloud_mode_view	Faqat koʻrish
+cloud_view_help	Faqat koʻrish doʻkonni bulutdan bir vaqtda bitta ekran oʻqiydi. Hech narsa oʻzgarmaydi va bu qurilmaga hech narsa yuklab olinmaydi.
+cloud_view_day_ph	Kun (YYYY-MM-DD), bugun uchun boʻsh qoldiring
+cloud_view_prev	Oldingi kun
+cloud_view_next	Keyingi kun
+cloud_view_items_btn	Mahsulotlar va zaxira
+cloud_view_shops_btn	Boshqa doʻkonlar
+cloud_view_title	{shop} · faqat koʻrish
+cloud_view_bills_hint	Kun cheklari, eng yangisi birinchi. Koʻrish uchun bittasini bosing.
+view_takings	{n} chek · {amount}
+view_tax_in	Ichidagi soliq: {amount}
+view_voided	Bekor qilingan: {n} chek, {amount}
+view_refunded	Qaytarilgan: {n} chek, {amount}
+view_by_payment	Toʻlov turi boʻyicha
+view_sold_most	Eng koʻp sotilgan
+view_no_bills	Bu kunda chek yoʻq.
+view_more_bills	Faqat eng yangi {n} chek koʻrsatilgan.
+view_voided_word	Bekor qilingan
+view_refunded_word	Qaytarilgan
+view_by	Chiqargan: {name}
+view_tax_word	Soliq
+view_changes	Chekdan keyingi oʻzgarishlar
+view_change_amend	Oʻzgartirilgan
+view_change_undo	Qaytarib olingan
+view_no_items	Bulut nusxasida hali mahsulot yoʻq.
+view_no_category	Turkumsiz
+msg_view_reading	Bulutdan oʻqilmoqda…

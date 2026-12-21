@@ -5,8 +5,6 @@ enum CategoryPick {
     New(String),
     /// One of the owner's categories, by UUID.
     Mine(String),
-    /// A shelf folder suggested as a new category, with its photo.
-    Shelf(menu_images::ShelfFolder),
 }
 
 /// How often the floor, kitchen and order desk ask for fresh books (seconds).
@@ -1029,8 +1027,6 @@ enum DishPick {
     Own(String),
     /// An item already on the menu, by its UUID — opens it to edit.
     Menu(String),
-    /// A shelf dish (index into `menu_images::shelf()`) — fills name + photo.
-    Shelf(usize),
 }
 
 /// File-dialog target after the user picks a photo or PDF for an entry.
@@ -1527,4 +1523,12 @@ fn info_help_tooltip_options(widget_rect: Rect) -> CalloutTooltipOptions {
         bg_color: vec4(0.412, 0.055, 0.063, 0.97), // #69090C
         triangle_height: 8.0,
     }
+}
+
+/// The owner's actions on the cloud copy (`cloud_controls`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum CloudControl {
+    ClearHistory,
+    DeletePhotos,
+    DeleteShop,
 }

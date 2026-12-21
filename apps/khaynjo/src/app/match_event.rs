@@ -161,27 +161,17 @@ impl MatchEvent for App {
             if let Some(fd) = action.downcast_ref::<FileDialogAction>() {
                 match fd {
                     FileDialogAction::FolderSelected(dir) => {
-                        let for_template = {
-                            let mut st = app_state().lock().unwrap();
-                            let t = st.folder_pick_for_app_template;
-                            st.folder_pick_for_app_template = false;
-                            t
-                        };
-                        if for_template {
-                            self.on_app_template_folder_selected(cx, dir.as_path());
-                        } else {
-                            let result = (|| -> Result<String, String> {
-                                let st = app_state().lock().unwrap();
-                                st.require_server_host("Choose where backups go")?;
-                                let store = st.store.as_ref().ok_or("Storage not ready")?;
-                                store.set_backup_copy_dir(Some(dir))?;
-                                Ok(st.t("backup_copy_to").replace("{dir}", &dir.display().to_string()))
-                            })();
-                            match result {
-                                Ok(msg) | Err(msg) => self.set_status(cx, msg),
-                            }
-                            self.sync_chrome(cx);
+                        let result = (|| -> Result<String, String> {
+                            let st = app_state().lock().unwrap();
+                            st.require_server_host("Choose where backups go")?;
+                            let store = st.store.as_ref().ok_or("Storage not ready")?;
+                            store.set_backup_copy_dir(Some(dir))?;
+                            Ok(st.t("backup_copy_to").replace("{dir}", &dir.display().to_string()))
+                        })();
+                        match result {
+                            Ok(msg) | Err(msg) => self.set_status(cx, msg),
                         }
+                        self.sync_chrome(cx);
                     }
                     FileDialogAction::FileSelected { id, paths }
                         if *id == live_id!(restore_pick) =>
@@ -723,8 +713,6 @@ impl MatchEvent for App {
             (ids!(setup_lang_hdr_ext), "language"),
             (ids!(setup_role_hdr), "role"),
             (ids!(setup_role_hdr_ext), "role"),
-            (ids!(setup_public_tmpl_hdr), "public_templates"),
-            (ids!(setup_public_tmpl_hdr_ext), "public_templates"),
         ] {
             if self.ui.button(cx, hdr).clicked(actions) {
                 self.toggle_device_setup_section(cx, key);
@@ -1183,144 +1171,6 @@ impl MatchEvent for App {
             app_state().lock().unwrap().picking_server = false;
             self.sync_chrome(cx);
         }
-        // Catalogue offer — template chips / Skip → Owner PIN.
-        {
-            let chips = [
-                (ids!(public_tmpl_0), ids!(public_tmpl_0_on), 0usize),
-                (ids!(public_tmpl_1), ids!(public_tmpl_1_on), 1),
-                (ids!(public_tmpl_2), ids!(public_tmpl_2_on), 2),
-                (ids!(public_tmpl_3), ids!(public_tmpl_3_on), 3),
-                (ids!(public_tmpl_4), ids!(public_tmpl_4_on), 4),
-            ];
-            for (idle, active, idx) in chips {
-                if self.ui.button(cx, idle).clicked(actions)
-                    || self.ui.button(cx, active).clicked(actions)
-                {
-                    let mut st = app_state().lock().unwrap();
-                    if let Some((id, _, _)) = st.catalogue_public.get(idx).cloned() {
-                        st.catalogue_selected_public_id = Some(id);
-                        st.catalogue_private_title.clear();
-                        st.catalogue_private_code.clear();
-                        st.catalogue_pending_defaults.clear();
-                    }
-                    drop(st);
-                    self.paint_app_template_chrome(cx, true);
-                }
-            }
-        }
-        if self.ui.button(cx, ids!(public_tmpl_import)).clicked(actions) {
-            if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-            {
-                // Ignore while busy.
-            } else {
-                let job = (|| -> Result<(PathBuf, String), String> {
-                    let st = app_state().lock().unwrap();
-                    if !st.awaiting_app_template {
-                        return Err("App template is not offered now".into());
-                    }
-                    let id = st
-                        .catalogue_selected_public_id
-                        .clone()
-                        .ok_or_else(|| "Pick a public template".to_string())?;
-                    let base = st
-                        .data_base
-                        .clone()
-                        .or_else(|| store::data_dir().ok())
-                        .ok_or_else(|| "Storage not ready".to_string())?;
-                    Ok((base, id))
-                })();
-                match job {
-                    Ok((base, id)) => {
-                        catalogue_fetch_job(CatalogueFetchKind::DownloadPublic { id }, base);
-                        self.paint_app_template_chrome(cx, true);
-                    }
-                    Err(e) => self.set_status(cx, e),
-                }
-            }
-        }
-        if self.ui.button(cx, ids!(app_template_cancel)).clicked(actions)
-            && (menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst))
-            {
-                request_books_job_cancel();
-                self.paint_import_progress_chrome(cx);
-                self.paint_app_template_chrome(cx, true);
-            }
-        if self.ui.button(cx, ids!(app_template_skip)).clicked(actions) {
-            if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-            {
-                // Skip hidden while busy.
-            } else if app_state().lock().unwrap().awaiting_app_template {
-                // Skip does not mark the template done — unfinished shops re-offer.
-                self.finish_app_template_to_lock(cx, false);
-            }
-        }
-        {
-            let chips = [
-                (ids!(settings_public_tmpl_0), ids!(settings_public_tmpl_0_on), 0usize),
-                (ids!(settings_public_tmpl_1), ids!(settings_public_tmpl_1_on), 1),
-                (ids!(settings_public_tmpl_2), ids!(settings_public_tmpl_2_on), 2),
-                (ids!(settings_public_tmpl_3), ids!(settings_public_tmpl_3_on), 3),
-                (ids!(settings_public_tmpl_4), ids!(settings_public_tmpl_4_on), 4),
-            ];
-            for (idle, active, idx) in chips {
-                if self.ui.button(cx, idle).clicked(actions)
-                    || self.ui.button(cx, active).clicked(actions)
-                {
-                    let entries = App::filter_public_app_templates(
-                        &app_state().lock().unwrap().catalogue_public,
-                    );
-                    if let Some((id, _, _)) = entries.get(idx).cloned() {
-                        let mut st = app_state().lock().unwrap();
-                        if st.settings_app_template_selected_id.as_deref() == Some(id.as_str()) {
-                            st.settings_app_template_selected_id = None;
-                        } else {
-                            st.settings_app_template_selected_id = Some(id);
-                        }
-                        st.app_template_wipe_pending = None;
-                    }
-                    self.paint_settings_app_templates(cx);
-                }
-            }
-        }
-        if self.ui.button(cx, ids!(settings_public_tmpl_import)).clicked(actions)
-            && !menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-            && !catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-        {
-            match self.arm_settings_app_template_public(cx) {
-                Ok(()) => {
-                    let _ = self.paint_settings_app_templates(cx);
-                }
-                Err(e) => self.set_status(cx, e),
-            }
-        }
-        if self.ui.button(cx, ids!(settings_app_template_from_device)).clicked(actions)
-            && !menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-            && !catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-        {
-            if cfg!(target_os = "android") {
-                self.set_status(cx, app_t("app_template_from_device_help"));
-            } else {
-                self.open_app_template_folder_pick(cx, true);
-            }
-        }
-        if self.ui.button(cx, ids!(settings_app_tmpl_wipe_continue)).clicked(actions) {
-            self.run_settings_app_template_continue(cx);
-        }
-        if self.ui.button(cx, ids!(settings_app_tmpl_wipe_cancel)).clicked(actions) {
-            app_state().lock().unwrap().app_template_wipe_pending = None;
-            self.paint_settings_app_templates(cx);
-        }
-        if self.ui.button(cx, ids!(settings_app_tmpl_cancel)).clicked(actions)
-            && (menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst))
-        {
-            request_books_job_cancel();
-            self.paint_import_progress_chrome(cx);
-            self.paint_settings_app_templates(cx);
-        }
         {
             let widget = self.ui.widget(cx, ids!(setup_server_list));
             let list = widget.portal_list(cx, ids!(list));
@@ -1363,19 +1213,8 @@ impl MatchEvent for App {
             if cfg!(target_os = "android") {
                 self.save_backup_copy(cx);
             } else {
-                app_state().lock().unwrap().folder_pick_for_app_template = false;
                 let title = app_state().lock().unwrap().t("backup_copy_btn");
                 cx.open_select_folder_dialog(FileDialog::new().set_title(title));
-            }
-        }
-        if self.ui.button(cx, ids!(app_template_from_device)).clicked(actions)
-            && !menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-            && !catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-        {
-            if cfg!(target_os = "android") {
-                self.set_status(cx, app_t("app_template_from_device_help"));
-            } else {
-                self.open_app_template_folder_pick(cx, false);
             }
         }
         if self.ui.button(cx, ids!(copy_pair_code)).clicked(actions) {
@@ -2873,147 +2712,6 @@ impl MatchEvent for App {
             if self.choice_chip_clicked(cx, actions, chip, chip_on) {
                 app_state().lock().unwrap().form_resale = resale;
                 self.sync_chrome(cx);
-            }
-        }
-        // Menu → Item templates: one accordion, chips from the public list.
-        for (hdr, key) in [
-            (ids!(menu_public_tmpl_hdr), "menu_public_tmpl"),
-            (ids!(menu_public_tmpl_hdr_ext), "menu_public_tmpl"),
-        ] {
-            if self.ui.button(cx, hdr).clicked(actions) {
-                self.toggle_menu_tmpl_section(cx, key);
-            }
-        }
-        if self.ui.button(cx, ids!(template_chip)).clicked(actions)
-            || self.ui.button(cx, ids!(template_chip_on)).clicked(actions)
-        {
-            {
-                let mut st = app_state().lock().unwrap();
-                let id = catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID.to_string();
-                if st.menu_selected_id.as_deref() == Some(id.as_str()) {
-                    st.menu_selected_id = None;
-                } else {
-                    st.menu_selected_id = Some(id);
-                }
-            }
-            self.paint_menu_public_card(cx);
-        }
-        {
-            let chips = [
-                (ids!(menu_cat_0), ids!(menu_cat_0_on), 0usize),
-                (ids!(menu_cat_1), ids!(menu_cat_1_on), 1),
-                (ids!(menu_cat_2), ids!(menu_cat_2_on), 2),
-                (ids!(menu_cat_3), ids!(menu_cat_3_on), 3),
-                (ids!(menu_cat_4), ids!(menu_cat_4_on), 4),
-            ];
-            for (idle, active, idx) in chips {
-                if self.ui.button(cx, idle).clicked(actions)
-                    || self.ui.button(cx, active).clicked(actions)
-                {
-                    {
-                        let mut st = app_state().lock().unwrap();
-                        if let Some((id, _, _)) = st.catalogue_public.get(idx).cloned() {
-                            if st.menu_selected_id.as_deref() == Some(id.as_str()) {
-                                st.menu_selected_id = None;
-                            } else {
-                                st.menu_selected_id = Some(id);
-                            }
-                        }
-                    }
-                    self.paint_menu_public_card(cx);
-                }
-            }
-        }
-        if self.ui.button(cx, ids!(template_no)).clicked(actions)
-            && (menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst))
-            {
-                request_books_job_cancel();
-                self.paint_import_progress_chrome(cx);
-            }
-        if self.ui.button(cx, ids!(template_import)).clicked(actions) {
-            if menu_import_busy().load(std::sync::atomic::Ordering::SeqCst)
-                || catalogue_fetch_busy().load(std::sync::atomic::Ordering::SeqCst)
-            {
-                // A job is running — its Cancel is on screen.
-            } else {
-                let job = (|| -> Result<Option<(PathBuf, String)>, String> {
-                    let mut st = app_state().lock().unwrap();
-                    let actor = st.actor()?;
-                    if !actor.is_owner() && !actor.can_access_items() {
-                        return Err("Not allowed to manage items".into());
-                    }
-                    let id = st
-                        .menu_selected_id
-                        .clone()
-                        .ok_or_else(|| "Pick a template".to_string())?;
-                    let shelf = id == catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID;
-                    if !shelf {
-                        // Named packs (Rajdhani) are written on the shop device.
-                        st.require_server_host(&st.t("app_template_import"))?;
-                    }
-                    if st.device_role == DeviceRole::Client {
-                        st.books_op(BooksOp::ImportShelfTemplate)?;
-                        st.template_confirm = false;
-                        return Ok(None);
-                    }
-                    let db = st
-                        .store
-                        .as_ref()
-                        .ok_or_else(|| "Storage not ready".to_string())?
-                        .db_path()
-                        .to_path_buf();
-                    Ok(Some((db, id)))
-                })();
-                match job {
-                    Ok(None) => {
-                        self.set_status(cx, "Importing the menu template on the shop device…");
-                        self.sync_chrome(cx);
-                    }
-                    Ok(Some((db, id))) if id == catalogue_remote::PUBLIC_ITEMS_TEMPLATE_ID => {
-                        if menu_images::shelf().is_empty()
-                            && menu_images::install_expects_remote_catalogue()
-                        {
-                            match crate::store::data_dir() {
-                                Ok(base) => {
-                                    app_state().lock().unwrap().template_confirm = true;
-                                    catalogue_fetch_job(
-                                        CatalogueFetchKind::DownloadPublic { id },
-                                        base,
-                                    );
-                                    self.paint_import_progress_chrome(cx);
-                                }
-                                Err(e) => {
-                                    app_state().lock().unwrap().template_confirm = false;
-                                    self.set_status(cx, e.to_string());
-                                    self.sync_chrome(cx);
-                                }
-                            }
-                        } else {
-                            app_state().lock().unwrap().template_confirm = true;
-                            menu_import_job(db, MenuImportKind::Shelf);
-                            // Progress only — full sync_chrome would hit SQLite while the worker writes.
-                            self.paint_import_progress_chrome(cx);
-                        }
-                    }
-                    Ok(Some((_, id))) => match crate::store::data_dir() {
-                        Ok(base) => {
-                            app_state().lock().unwrap().template_confirm = true;
-                            catalogue_fetch_job(CatalogueFetchKind::DownloadPublic { id }, base);
-                            self.paint_import_progress_chrome(cx);
-                        }
-                        Err(e) => {
-                            app_state().lock().unwrap().template_confirm = false;
-                            self.set_status(cx, e.to_string());
-                            self.sync_chrome(cx);
-                        }
-                    },
-                    Err(e) => {
-                        app_state().lock().unwrap().template_confirm = false;
-                        self.set_status(cx, e);
-                        self.sync_chrome(cx);
-                    }
-                }
             }
         }
         if self.ui.button(cx, ids!(table_pick_btn)).clicked(actions) {
@@ -4834,9 +4532,6 @@ impl MatchEvent for App {
                             .unwrap_or_default();
                         self.set_form_category(cx, &name, Some(id), None, false);
                     }
-                    CategoryPick::Shelf(folder) => {
-                        self.set_form_category(cx, &folder.label, None, Some(folder.photo), false)
-                    }
                 }
                 self.sync_chrome(cx);
             }
@@ -5027,11 +4722,6 @@ impl MatchEvent for App {
                             .position(|p| p.id == id);
                         if let Some(index) = index {
                             self.open_menu_item(cx, index);
-                        }
-                    }
-                    DishPick::Shelf(index) => {
-                        if let Some(dish) = menu_images::shelf().get(index) {
-                            self.use_shelf_dish(cx, dish);
                         }
                     }
                 }
@@ -10275,6 +9965,15 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(cloud_restore_btn)).clicked(actions) {
             self.start_cloud_restore_from_backup(cx);
+        }
+        for (btn, action) in [
+            (ids!(cloud_clear_btn), CloudControl::ClearHistory),
+            (ids!(cloud_photos_btn), CloudControl::DeletePhotos),
+            (ids!(cloud_shop_btn), CloudControl::DeleteShop),
+        ] {
+            if self.ui.button(cx, btn).clicked(actions) {
+                self.run_cloud_control(cx, action);
+            }
         }
         if self.ui.button(cx, ids!(cloud_fresh_btn)).clicked(actions) {
             let result = (|| -> Result<String, String> {

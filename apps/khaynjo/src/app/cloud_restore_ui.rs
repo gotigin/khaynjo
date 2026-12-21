@@ -21,6 +21,10 @@ struct CloudRestoreUi {
     on_device: std::collections::HashSet<String>,
     /// Bumped when the panel closes: an answer from before is dropped.
     generation: u64,
+    /// "View only" is chosen: a picked shop is viewed, not restored.
+    view_mode: bool,
+    /// The shop being viewed (`cloud_view_ui.rs`).
+    viewing: Option<Viewing>,
 }
 
 fn cloud_restore_ui() -> &'static Mutex<CloudRestoreUi> {
@@ -31,6 +35,8 @@ fn cloud_restore_ui() -> &'static Mutex<CloudRestoreUi> {
 enum CloudRestoreAnswer {
     SignedIn(Result<(cloud_auth::AuthSession, cloud_api::MeResponse, Vec<cloud_api::CloudShop>), String>),
     Forgot(Result<(), String>),
+    /// A screen of the shop being viewed (its read number, the answer).
+    View(u64, Result<ViewAnswer, String>),
 }
 
 fn cloud_restore_once() -> &'static Mutex<Option<(u64, CloudRestoreAnswer)>> {
@@ -79,7 +85,6 @@ fn server_cloud_restore_job(
         .spawn(move || {
             net::stop_server();
             let result = (|| -> Result<RoleOpenReady, String> {
-                menu_images::ensure_android_menu_assets(&base);
                 let restored =
                     cloud_restore::restore_cloud_shop(&base, &session, &me, &shop, &|| role_open_stale(open_gen))?;
                 Ok(RoleOpenReady::ServerFromCloud {
@@ -192,6 +197,7 @@ impl App {
             .widget(cx, ids!(cloud_restore_pick))
             .set_text(cx, &plain_display_text(&s("setup_cloud_pick")));
         self.ui.button(cx, ids!(cloud_restore_back)).set_text(cx, &s("back"));
+        self.paint_cloud_view_texts(cx, s);
     }
 
     /// Show the panel as it stands: signed out (the sign-in), busy, or the
@@ -199,7 +205,7 @@ impl App {
     /// setup cards above it step aside, as for the server list.
     fn paint_cloud_restore(&mut self, cx: &mut Cx) {
         let role_busy = role_open_busy().load(std::sync::atomic::Ordering::SeqCst);
-        let (open, busy, who, empty) = {
+        let (open, busy, who, empty, viewing) = {
             let ui = cloud_restore_ui().lock().unwrap();
             (
                 ui.open,
@@ -211,6 +217,7 @@ impl App {
                         .unwrap_or_else(|| me.username.clone())
                 }),
                 ui.shops.is_empty(),
+                ui.viewing.is_some(),
             )
         };
         let show = open && !role_busy;
@@ -252,12 +259,10 @@ impl App {
         }
         self.ui.widget(cx, ids!(cloud_restore_progress)).set_visible(cx, show && busy);
         self.ui.widget(cx, ids!(cloud_restore_who)).set_visible(cx, show && signed_in);
-        self.ui
-            .widget(cx, ids!(cloud_restore_pick))
-            .set_visible(cx, show && signed_in && !empty);
-        self.ui
-            .widget(cx, ids!(cloud_restore_list))
-            .set_visible(cx, show && signed_in && !empty);
+        let show_list = show && signed_in && !empty && !viewing;
+        self.ui.widget(cx, ids!(cloud_restore_pick)).set_visible(cx, show_list);
+        self.ui.widget(cx, ids!(cloud_restore_list)).set_visible(cx, show_list);
+        self.paint_cloud_view(cx, show_list);
         self.ui.widget(cx, ids!(cloud_restore_list)).redraw(cx);
         self.ui.redraw(cx);
     }
@@ -358,6 +363,10 @@ impl App {
                 });
             }
         }
+        self.handle_cloud_view_actions(cx, actions);
+        if cloud_restore_ui().lock().unwrap().viewing.is_some() {
+            return;
+        }
         let picked = {
             let widget = self.ui.widget(cx, ids!(cloud_restore_list));
             let list = widget.portal_list(cx, ids!(list));
@@ -367,7 +376,11 @@ impl App {
                 .map(|(item_id, _)| item_id)
         };
         if let Some(item_id) = picked {
-            self.restore_picked_cloud_shop(cx, item_id);
+            if cloud_restore_ui().lock().unwrap().view_mode {
+                self.start_cloud_view(cx, item_id);
+            } else {
+                self.restore_picked_cloud_shop(cx, item_id);
+            }
         }
     }
 
@@ -407,6 +420,15 @@ impl App {
         let Some((generation, answer)) = cloud_restore_once().lock().unwrap().take() else {
             return;
         };
+        let answer = match answer {
+            CloudRestoreAnswer::View(asked, result) => {
+                if cloud_restore_ui().lock().unwrap().generation == generation {
+                    self.take_cloud_view_answer(cx, asked, result);
+                }
+                return;
+            }
+            other => other,
+        };
         let base = app_state().lock().unwrap().data_base.clone();
         let said: Option<String> = {
             let mut ui = cloud_restore_ui().lock().unwrap();
@@ -428,6 +450,7 @@ impl App {
                 CloudRestoreAnswer::SignedIn(Err(e)) => Some(e),
                 CloudRestoreAnswer::Forgot(Ok(())) => Some(app_t("cloud_forgot_sent")),
                 CloudRestoreAnswer::Forgot(Err(e)) => Some(e),
+                CloudRestoreAnswer::View(..) => None,
             }
         };
         self.clear_stale_work_status(cx);

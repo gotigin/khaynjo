@@ -26,7 +26,7 @@ settle_cash	Gera upp reiðufé
 settle_card	Uppgjör kort
 items	Matseðill og valmyndaratriði
 nav_items	Matseðill
-items_help	Pikkaðu á valmyndaratriði til að breyta því. Nýtt valmyndaratriði hreinsar eyðublaðið. Leitaðu í réttunum okkar eða skrifaðu þitt eigið nafn og mynd, stilltu verð (0 er í lagi), síðan Bæta við. Sala sem þegar hefur verið skráð geymir nafnið sem þeir voru ákærðir fyrir.
+items_help	Pikkaðu á valmyndaratriði til að breyta því. Nýtt valmyndaratriði hreinsar eyðublaðið. Sala sem þegar hefur verið skráð geymir nafnið sem þeir voru ákærðir fyrir.
 add_item	Bæta við valmyndaratriði
 new_item	Nýtt valmyndaratriði
 adding_item	Bætir við nýju valmyndaratriði
@@ -342,26 +342,6 @@ server_remove_pin_ph	Eigandi PIN til að fjarlægja netþjón
 only_owner_remove_server	Aðeins eigandinn getur fjarlægt netþjón
 owner_pin_remove_server	Eigandi PIN þarf til að fjarlægja þennan netþjón
 device_setup_help	Þetta tæki getur verið búðin (Miðlari) eða auka kassi (Biðlari). Að opna annað eyðir ekki hinu. Paraður Biðlari man búðina — enginn pörunarkóði við hverja endurræsingu. Án Miðlara enn opnar «Endurheimta öryggisafrit» bækurnar úr skrá sem þú velur (sömu prófanir og Endurheimta í Stillingum).
-app_template_heading	Verslunarsniðmát
-app_template_blurb	Veldu upphafsmatseðil. Sleppa skilur eftir tóma búð.
-app_template_skip	Slepptu í bili
-app_template_status	Þjónn tilbúinn — flyttu inn sniðmát, eða slepptu
-app_template_importing	Er að sækja um {title}…
-app_template_downloading	Sæki sniðmát…
-app_template_download_progress	Sækir… {p}% ({d} / {t})
-app_template_download_paused	Flyttu inn aftur til að halda áfram — tilbúnar skrár eru geymdar
-app_template_public_hdr	Sniðmát
-app_template_public_hint	Opnaðu þennan hluta til að hlaða listanum (internet einu sinni).
-app_template_code_not_found	Sniðmát fannst ekki
-app_template_need_internet	Netið þarf til að sækja sniðmát
-app_template_import_selected	Flytja inn valið
-app_template_import	Flytja inn
-app_template_from_device	Flytja inn úr þessu tæki
-app_template_from_device_help	Veldu möppu sem inniheldur template.json (og, valfrjálst, shop_defaults.json).
-settings_app_tmpl_note	Innflutningur aftur hreinsar sölu, KOT og fjárhag, og beitir síðan verslunarstillingum sniðmátsins. Sniðmát með aðeins valmynd: «Matseðill» → «Sniðmát vara».
-app_template_wipe_warn	Þetta hreinsar viðskiptagögnin í reikningunum (sala, KOT, fjárhag) og beitir verslunarstillingum sniðmátsins. Valmyndin og uppsetningin gætu breyst. Viltu halda áfram?
-app_template_wipe_continue	Halda áfram
-app_template_wipe_cancel	Hætta við
 currency	Gjaldmiðill
 backup	Afritun
 use	Notaðu
@@ -465,15 +445,15 @@ copy_report	Afrita skýrslu
 counted_cash_ph	Talið reiðufé í skúffu
 country_tax	Land & skattur
 tax_chrome	Skattmerkingar á kassa
-tax_chrome_help	Þegar slökkt er felur pöntunarborðið GST/skattmatslínur og staðgengla fyrir GST í verði. Skatthlutföll og stillingar lands og skatts haldast — kveiktu aftur á merkjum hvenær sem er. Sum verslunarsniðmát byrja með slökkt á þessu.
+tax_chrome_help	Þegar slökkt er felur pöntunarborðið GST/skattmatslínur og staðgengla fyrir GST í verði. Skatthlutföll og stillingar lands og skatts haldast — kveiktu aftur á merkjum hvenær sem er.
 tax_chrome_on	Sýna
 tax_chrome_off	Fela
 tax_invoice_till	Skattreikningur á kassa
-tax_invoice_help	Þegar slökkt er eru reikningar aðeins staðgreiðslukvittanir og hnapparnir Skattreikningur / Staðgreiðslukvittun eru faldir á pöntunarborðinu. Sum verslunarsniðmát byrja með slökkt á þessu — kveiktu á Sýna hvenær sem er til að velja Skattreikning aftur.
+tax_invoice_help	Þegar slökkt er eru reikningar aðeins staðgreiðslukvittanir og hnapparnir Skattreikningur / Staðgreiðslukvittun eru faldir á pöntunarborðinu.
 tax_invoice_on	Sýna
 tax_invoice_off	Fela
 pay_methods	Greiðslumáta
-pay_methods_help	Hvaða hnappar birtast í Taka við greiðslu. Reiðufé helst alltaf. Sum verslunarsniðmát byrja eingöngu með Reiðufé — kveiktu aftur á UPI / Kort / Lán / Skipta hér.
+pay_methods_help	Hvaða hnappar birtast í Taka við greiðslu. Reiðufé helst alltaf.
 create_backup	Búðu til öryggisafrit
 credit_limit_heading	Lánsfjármörk (valinn viðskiptavinur eða birgir)
 delete_party	Eyða völdum viðskiptavini eða birgi
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Í eldhúsi
 floor_eating	Borið fram
 new_category_row	Nýr flokkur — búinn til þegar þú vistar valmyndaratriðið
 your_category	Þinn flokkur
-suggested_category	Lagt til - úr réttunum okkar
 category_search_ph	Flokkur — leitaðu að þínum eða sláðu inn nýjan
 line_sent_state	Sent í eldhús
 cancel_item_short	Hætta við
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Verð ({tax} innifalið)
 cancel_needs_table	Opnaðu þessa pöntun frá borðstofuskjánum (borðstofuborð) til að hætta við eftir að eldhúsið hefur hana — borðið KOTs er á miðanum þar til þú tekur við greiðslu
 taxable_value	Skattskyld verðmæti
 gst_inside_price_note	({tax} innifalið)
-template_need_download	Sæktu opinberu myndahilluna með réttum (~1.459 réttir) og flyttu svo inn í matseðilinn þinn nöfnin sem vantar.
-template_info	{c} flokkar og {d} réttir með myndum, tilbúnir til að bæta við. Verð byrja á ₹ 0 - stilltu þitt eftir.
-template_importing	Flytur inn valmynd...
 template_import_progress	Flytur inn… {d}/{t}
-template_done	Sérhver réttur úr sniðmátinu okkar er á matseðlinum þínum.
-template_imported	Bætt við {d} réttum og {c} flokkum — stilltu verð þeirra á þessum skjá
-client_template_imported	Bætt við {d} réttum og {c} flokkum frá {title}
 resv_heading	Bókanir
 resv_name_ph	Nafn gests
 resv_phone_ph	Sími (valfrjálst)
@@ -1243,9 +1216,6 @@ money_lane_bill	Reikningur: {lane}
 sel_copy	Afrita
 sel_select_all	Velja allt
 sel_copied	Afritað
-items_tmpl_khaynjo	Vörusniðmát Khaynjo
-items_tmpl_named	{name}-sniðmát
-app_tmpl_named	{name}-forritssniðmát
 stamp_on	Stimpill: á skrá
 pay_qr_on	Greiðslu QR: á skrá
 pay_qr_off	Greiðslu QR: engin
@@ -1254,9 +1224,6 @@ printers_found_none	Engir prentarar fundust.
 nav_loading	Hleður…
 kot_copy_from	Afrita frá
 kot_copy_from_help	Afritar stærð, þykkt og jöfnun hverrar línu úr þeirri gerð yfir í þessa. Þessi gerð heldur eigin borða, vöruforskeyti og yfirstrikun. Vistaðu KOT-snið til að halda því.
-items_tmpl_heading	Sniðmát vara
-items_tmpl_help	Réttir, flokkar og myndir fyrir matseðilinn þinn. Verslunarstillingar og starfsfólk haldast óbreytt.
-public_tmpl_help	Upphafsmatseðlar sem hver sem er getur sótt. Þarf internet einu sinni.
 msg_storage_not_ready	Gagnageymslan er ekki tilbúin
 msg_storage_restart	Gagnageymslan er ekki tilbúin — endurræstu appið
 msg_staff_name_needed	Sláðu inn nafn starfsmanns eða notandanafn, eða veldu af listanum
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Breytingar sem eru ekki enn afritaðar: {n}.
 msg_cloud_waiting_to_apply	Breytingar úr skýinu sem bíða þess að verða notaðar: {n}.
 msg_cloud_unsent_and_waiting	Ósent á þessu tæki: {unsent}, bíða úr skýinu: {n}.
 msg_cloud_sync_sent_received	Samstilling við ský: sent {n} · móttekið {total} · {state}
-msg_cloud_plan_live_size	Lifandi ský · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Lifandi ský · {gb} GB
 msg_cloud_plan_live	Lifandi ský
 msg_cloud_plan_paid_until	Skýjaáskrift þessarar verslunar: {plan}, greitt til {date}.
 msg_cloud_plan_open_ended	Skýjaáskrift þessarar verslunar: {plan}.
 msg_cloud_plan_in_grace	Skýjaáskrift þessarar verslunar lauk {date}. Hún afritar enn í stuttan tíma; endurnýjaðu hana í Skýjaverslun.
+msg_cloud_storage_near	Skýjageymsla þessarar verslunar er næstum full ({used} af {quota} GB). Keyptu fleiri GB í Skýjaverslun áður en hún fyllist.
+msg_cloud_storage_full	Skýjageymsla þessarar verslunar er full ({used} af {quota} GB). Afritun heldur áfram; vinsamlegast keyptu fleiri GB í Skýjaverslun.
+msg_cloud_copies_slowed	Fullu niðurhali þessarar verslunar úr skýinu á þessu ári er lokið: frekari full niðurhöl eru hægari þar til áskriftin er endurnýjuð. Venjuleg samstilling verður ekki fyrir áhrifum.
 msg_did_not_finish_a_page	„{name}“ kláraði ekki síðu
 msg_did_not_finish_the_job	„{name}“ kláraði ekki verkið
 msg_did_not_start_a_page	„{name}“ byrjaði ekki á síðu
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager hafnaði myndver
 msg_android_printmanager_refused_the_job	Android PrintManager hafnaði verkinu
 msg_android_has_no_system_printer	Android hefur enga kerfisrekla fyrir eldhúsmiða — notaðu netfang prentara (host:9100) í Stillingar → Prentarar
 msg_android_print_service_is_only	Prentþjónusta Android er aðeins til á Android
-msg_app_template_is_not_offered	Appsniðmát er ekki í boði núna
 msg_area_order_saved	Röð svæða vistuð
 msg_at_most_custom_bill_lines	Í mesta lagi {n} sérsniðnar reikningslínur
 msg_at_most_custom_kot_lines	Í mesta lagi {n} sérsniðnar KOT-línur
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Eyði skýjaafriti…
 msg_device_gone	Tækið er horfið
 msg_diagnostics_level	Greiningarstig: {level}
 msg_diagnostics_not_ready	Greining er ekki tilbúin
-msg_downloaded_shelf_is_empty	Hilla niðurhalaðra er tóm
 msg_encode_webp	Kóðun WebP: {e}
 msg_enter_seconds_as_a_number	Sláðu inn sekúndur sem tölu (3–60)
 msg_factor_must_be_a_number	Stuðull verður að vera tala > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Nafn gests vantar
 msg_guests_can_t_be_negative	Fjöldi gesta getur ekki verið neikvæður
 msg_guests_must_be_a_whole	Fjöldi gesta verður að vera heil tala
 msg_icon_selected_tap_save_brand	Tákn valið — ýttu á «Vista vörumerki»
-msg_importing_the_menu_template_on	Flyt inn matseðilssniðmát á búðartækinu…
 msg_items_must_be_a_number	Fjöldi atriða verður að vera tala (1–100)
 msg_local_wipe_done_cloud_delete	Staðbundinni hreinsun lokið; eyðing í skýi krefst innskráðrar lotu
 msg_login_saved_for	Innskráning vistuð fyrir {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Greiðslu QR hreinsaður
 msg_photo_selected	Mynd valin: {file}
 msg_pick_a_category_first	Veldu fyrst flokk
 msg_pick_a_party_first_parties	Veldu fyrst aðila (flipinn «Aðilar»)
-msg_pick_a_public_template	Veldu opinbert sniðmát
 msg_pick_a_staff_member_to	Veldu starfsmann til að afrita — ekki eigandann
-msg_pick_a_template	Veldu sniðmát
 msg_pick_who_to_edit_first	Veldu fyrst hvern á að breyta — síðan «Fjarlægja valið»
 msg_picker_cancelled	Hætt við val
 msg_preset	Forstilling: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} tók ekki við öllum miðanum
 msg_empty_file	Tóm skrá
 msg_unknown_guest_list	Óþekktur gestalisti '{other}'
 msg_party_not_found	Aðili fannst ekki
-msg_unknown_menu_template	Óþekkt matseðilssniðmát '{template_id}'
 msg_csv_must_be_utf_8	CSV verður að vera UTF-8 texti
 msg_unknown_bank_movement	Óþekkt bankafærsla
 msg_branch_not_found	Útibú fannst ekki
 msg_only_owner_or_admin_can	Aðeins eigandi eða Admin getur hreinsað söguna
 msg_that_item_is_no_longer	Þessi vara er ekki lengur í «Vörur»
-msg_private_code_must_be_digits	Einkakóðinn verður að vera {PRIVATE_CODE_LEN} tölustafir
-msg_private_code_must_be_digits_2	Einkakóðinn má aðeins innihalda tölustafi
-msg_unsupported_catalogue_index_schema_want	Óstutt skema vörulistayfirlits {n} (þarf {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Óstutt skema vörulistalýsingar {n} (þarf {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Auðkenni vantar í vörulistalýsingu
-msg_catalogue_manifest_missing_title	Titil vantar í vörulistalýsingu
-msg_template_id_required	Auðkenni sniðmáts vantar
-msg_unsafe_catalogue_path	Óörugg slóð í vörulista '{rel}'
-msg_download_state	staða niðurhals: {e}
-msg_checksum_mismatch	Gátsumma stemmir ekki: {rel}
-msg_unsupported_items_index_schema_want	Óstutt skema vöruyfirlits {n} (þarf {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Hillupakkar eru aðeins opinberir
-msg_stub_template	bráðabirgðasniðmát: {e}
-msg_catalogue_manifest_missing_template	Sniðmát vantar í vörulistalýsingu
-msg_template_checksum_mismatch	Gátsumma sniðmáts stemmir ekki
-msg_no_template_json_in	Ekkert template.json í {path}
 msg_currency_scale_overflow	Yfirflæði í gjaldmiðilskvarða
 msg_amount_overflow	Upphæð of stór (yfirflæði)
 msg_money_overflow	Fjárhæð of stór (yfirflæði)
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Ógild upphæð
 msg_too_many_decimal_places	Of margir aukastafir
 msg_invalid_percent	Ógilt prósentugildi
 msg_percent_must_be_between_0	Prósenta verður að vera á milli 0 og 100
-msg_this_template_is_for_not	Þetta sniðmát er fyrir {app}, ekki Khaynjo
-msg_this_template_needs_a_newer	Þetta sniðmát þarf nýrri Khaynjo — uppfærðu forritið fyrst
 msg_windows_did_not_allow_it	Windows leyfði það ekki (stjórnandabeiðninni var hafnað)
 msg_the_firewall_rule_was_not	Eldveggsreglunni var ekki bætt við — spurðu þann sem sér um stjórnandaaðgang þessarar tölvu
 msg_no_admin_prompt_on_this	Engin stjórnandabeiðni á þessari tölvu (pkexec: {e}) — opnaðu TCP {DEFAULT_PORT} og UDP {DISCOVERY_PORT} í eldvegg hennar
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Notaðu tölur eins og 1 til 20
 msg_add_at_most_200_tables	Bættu við í mesta lagi 200 borðum í einu
 msg_stock_move_missing_id	stock.move vantar auðkenni
 msg_stock_ran_out_while_charging	Birgðir kláruðust meðan {product_id} var gjaldfært
-msg_read	Lestur {path}: {e}
-msg_write	Skrif {path}: {e}
-msg_only_the_owner_can_export	Aðeins eigandinn getur flutt búðina út sem sniðmát
-msg_is_not_empty	{path} er ekki tóm
-msg_scheme_names_an_item_that	Tilboðið {scheme} nefnir vöru sem er ekki lengur á matseðlinum
-msg_no_usable_template_json_in	Ekkert nothæft template.json í {path}: {e}
-msg_tax_rate_must_be_between_2	Skattþrep {name}: verður að vera á milli 0% og 100%
-msg_recipe_names_not_in_this	{dish}: uppskriftin nefnir {item} — ekki í þessu sniðmáti
-msg_scheme_no_item_named	Tilboð {scheme}: engin vara heitir {name}
-msg_shop_logo	Merki búðarinnar: {e}
-msg_unknown_staff_role	Óþekkt starfshlutverk '{role}'
-msg_unknown_kot_slip_in_shop	Óþekkt kot_slip '{other}' í shop_defaults.json
 msg_write_thumb	Skrif smámyndar: {e}
 msg_type_the_amount_first	Sláðu fyrst inn upphæðina
 msg_only_one_way_can_be	Aðeins ein leið má vera auð (hún tekur afganginn)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Bæta við einingabreytingu
 msg_xtill_adjust_stock	Leiðrétta birgðir
 msg_xtill_allergens	Ofnæmisvaldar
 msg_xtill_amend_sales	Leiðrétta sölu
-msg_xtill_apply_app_template	Nota forritssniðmát
-msg_xtill_apply_shop_defaults	Nota sjálfgefnar stillingar verslunar
 msg_xtill_apply_start_template	Nota upphafssniðmát
 msg_xtill_area_picker	Svæðaval
 msg_xtill_ask_for_the_bill	Biðja um reikninginn
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Losa borðið
 msg_xtill_frequent_items_settings	Stillingar algengra vara
 msg_xtill_hold_course	Halda aftur rétti
 msg_xtill_import_a_branch_day	Flytja inn dag útibús
-msg_xtill_import_a_menu_template	Flytja inn matseðilssniðmát
 msg_xtill_import_aggregator_orders	Flytja inn pantanir frá söluaðilum
 msg_xtill_import_from_csv	Flytja inn úr CSV
-msg_xtill_import_the_menu_template	Flytja inn matseðilssniðmátið
 msg_xtill_import_transfer	Flytja inn millifærslu
 msg_xtill_issue_voucher	Gefa út skírteini
 msg_xtill_log_expenses	Skrá útgjöld
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Verslunin er komin aftur úr Khaynjo Cloud: {n} breyting(
 msg_cloud_restore_other_device	Þessi verslun er enn opin í öðru tæki. Þar til það tæki hættir tekur þetta aðeins við breytingum þess.
 msg_cloud_restore_downloading	Sæki verslunina úr Khaynjo Cloud…
 msg_cloud_restore_has_books	Þessi verslun er þegar með eigin bækur hér, svo ekki er hægt að endurheimta aðra verslun inn í hana.
+cloud_copy_heading	Afrit í skýinu
+cloud_copy_help	Aðeins eigandi, á Server verslunarinnar. Þetta breytir aðeins afritinu í skýinu; þetta tæki geymir allt. Að hreinsa sögu fjarlægir sölu, bókhald og birgðahreyfingar fyrir dagsetninguna og heldur upphafsstöðu birgða og skulda. Skattalög geta krafist þess að gögn séu geymd í mörg ár (á Indlandi oftast 6–8): taktu fyrst öryggisafrit.
+cloud_clear_date_ph	Hreinsa skýjasögu fyrir (YYYY-MM-DD)
+cloud_ctl_pin_ph	Eigandi PIN
+cloud_ctl_confirm_ph	Sláðu inn orðin á hnappnum
+cloud_clear_btn	Hreinsa sögu · CLEAR CLOUD
+cloud_photos_btn	Eyða myndum · DELETE PHOTOS
+cloud_shop_btn	Eyða skýjaverslun · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Aðeins Server verslunarinnar getur breytt afriti hennar í skýinu.
+msg_cloud_ctl_pin	Sláðu inn Eigandi PIN til að breyta afritinu í skýinu.
+msg_cloud_ctl_type	Sláðu inn {word} til að staðfesta.
+msg_cloud_ctl_busy	Annað tæki er að skrifa skýjaafrit þessarar verslunar, eða breytingar eru enn á leiðinni. Reyndu aftur eftir mínútu.
+msg_cloud_ctl_working	Unnið í afritinu í skýinu…
+msg_cloud_clear_already	Afritið í skýinu er þegar hreinsað fram að þeim degi.
+msg_cloud_clear_date	Sláðu inn dagsetninguna sem YYYY-MM-DD.
+msg_cloud_clear_done	Skýjasaga fyrir {day} hreinsuð: {n} færslur fjarlægðar, {mb} MB losuð. Þetta tæki geymir allt.
+msg_cloud_photos_done	{n} myndum eytt úr skýinu. Þær eru áfram á þessu tæki.
+msg_cloud_shop_done	Skýjaversluninni var eytt. Þessi verslun er skráð út úr skýinu og geymir bækur sínar hér.
+cloud_mode_restore	Endurheimta hér
+cloud_mode_view	Aðeins skoða
+cloud_view_help	Aðeins skoða les verslunina úr skýinu einn skjá í einu. Engu er breytt og ekkert er sótt í þetta tæki.
+cloud_view_day_ph	Dagur (YYYY-MM-DD), tómt fyrir daginn í dag
+cloud_view_prev	Dagurinn á undan
+cloud_view_next	Næsti dagur
+cloud_view_items_btn	Vörur og birgðir
+cloud_view_shops_btn	Aðrar verslanir
+cloud_view_title	{shop} · aðeins skoða
+cloud_view_bills_hint	Reikningar dagsins, nýjustu fyrst. Ýttu á einn til að sjá hann.
+view_takings	{n} reikningar · {amount}
+view_tax_in	Skattur innifalinn: {amount}
+view_voided	Ógiltir: {n} reikningar, {amount}
+view_refunded	Endurgreiddir: {n} reikningar, {amount}
+view_by_payment	Eftir greiðslumáta
+view_sold_most	Mest selt
+view_no_bills	Engir reikningar þennan dag.
+view_more_bills	Aðeins {n} nýjustu reikningarnir eru sýndir.
+view_voided_word	Ógilt
+view_refunded_word	Endurgreitt
+view_by	Gert af {name}
+view_tax_word	Skattur
+view_changes	Breytingar eftir reikning
+view_change_amend	Breytt
+view_change_undo	Afturkallað
+view_no_items	Engar vörur enn í skýjaafritinu.
+view_no_category	Enginn flokkur
+msg_view_reading	Les úr skýinu…

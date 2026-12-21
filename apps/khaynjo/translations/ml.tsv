@@ -26,7 +26,7 @@ settle_cash	പണം തീർക്കുക
 settle_card	കാർഡ് കൊണ്ട് തീർക്കുക
 items	മെനുവും ഇനങ്ങളും
 nav_items	മെനു
-items_help	ഇനം ടാപ്പ് ചെയ്ത് തിരുത്തുക. «പുതിയ ഇനം» ഫോം മായ്ക്കും. ഞങ്ങളുടെ വിഭവം തിരയുക അല്ലെങ്കിൽ സ്വന്തം പേര്/ഫോട്ടോ എഴുതി വില ഇടുക (0 ശരി), പിന്നെ «ഇനം ചേർക്കുക». നേരത്തെ രേഖപ്പെടുത്തിയ വിൽപ്പന ചാർജ് ചെയ്ത പേരിൽ തന്നെ നിലനിൽക്കും.
+items_help	ഇനം ടാപ്പ് ചെയ്ത് തിരുത്തുക. «പുതിയ ഇനം» ഫോം മായ്ക്കും. നേരത്തെ രേഖപ്പെടുത്തിയ വിൽപ്പന ചാർജ് ചെയ്ത പേരിൽ തന്നെ നിലനിൽക്കും.
 add_item	ഇനം ചേർക്കുക
 new_item	പുതിയ ഇനം
 adding_item	പുതിയ ഇനം ചേർക്കുന്നു
@@ -342,26 +342,6 @@ server_remove_pin_ph	സെർവർ നീക്കം ചെയ്യാൻ Ow
 only_owner_remove_server	Owner മാത്രമേ സെർവർ നീക്കം ചെയ്യാവൂ
 owner_pin_remove_server	സെർവർ നീക്കം ചെയ്യാൻ Owner PIN വേണം
 device_setup_help	ഈ ഉപകരണം കട (സെർവർ) അല്ലെങ്കിൽ അധിക ടിൽ (ക്ലയന്റ്) ആകാം. ഒന്ന് തുറന്നാൽ മറ്റേത് മായില്ല. ജോടിയാക്കിയ ക്ലയന്റ് കട ഓർക്കും — ഓരോ റീസ്റ്റാർട്ടിലും ജോടി കോഡ് വേണ്ട. ഇതുവരെ സെർവർ ഇല്ലെങ്കിൽ «ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക» നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫയലിൽ നിന്ന് ബുക്കുകൾ തുറക്കും (പരിശോധന സെറ്റിംഗ്സ് പുനഃസ്ഥാപനം പോലെ).
-app_template_heading	കട ടെംപ്ലേറ്റുകൾ
-app_template_blurb	ഒരു തുടക്ക മെനു തിരഞ്ഞെടുക്കുക. ഒഴിവാക്കിയാൽ കട ശൂന്യമായി നിൽക്കും.
-app_template_skip	ഇപ്പോൾ ഒഴിവാക്കുക
-app_template_status	സെർവർ തയ്യാർ — ഒരു ടെംപ്ലേറ്റ് ഇമ്പോർട്ട് ചെയ്യുക, അല്ലെങ്കിൽ ഒഴിവാക്കുക
-app_template_importing	{title} പ്രയോഗിക്കുന്നു…
-app_template_downloading	ടെംപ്ലേറ്റ് ഡൗൺലോഡ് ചെയ്യുന്നു…
-app_template_download_progress	ഡൗൺലോഡ് ചെയ്യുന്നു… {p}% ({d} / {t})
-app_template_download_paused	തുടരാൻ വീണ്ടും ഇമ്പോർട്ട് ചെയ്യുക — പൂർത്തിയായ ഫയലുകൾ സൂക്ഷിക്കും
-app_template_public_hdr	ടെംപ്ലേറ്റുകൾ
-app_template_public_hint	പട്ടിക ലോഡ് ചെയ്യാൻ ഈ ഭാഗം തുറക്കുക (ഒരിക്കൽ ഇന്റർനെറ്റ് വേണം).
-app_template_code_not_found	ടെംപ്ലേറ്റ് കണ്ടെത്തിയില്ല
-app_template_need_internet	ടെംപ്ലേറ്റുകൾ ഡൗൺലോഡ് ചെയ്യാൻ ഇന്റർനെറ്റ് വേണം
-app_template_import_selected	തിരഞ്ഞെടുത്തത് ഇമ്പോർട്ട് ചെയ്യുക
-app_template_import	ഇമ്പോർട്ട് ചെയ്യുക
-app_template_from_device	ഈ ഉപകരണത്തിൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യുക
-app_template_from_device_help	template.json ഉള്ള ഫോൾഡർ തിരഞ്ഞെടുക്കുക (shop_defaults.json ഉണ്ടെങ്കിൽ അതും).
-settings_app_tmpl_note	വീണ്ടും ഇമ്പോർട്ട് ചെയ്താൽ വിൽപ്പന, KOT, ലെഡ്ജറുകൾ എന്നിവ മായ്ക്കപ്പെടും; പിന്നെ പാക്കിന്റെ കട ക്രമീകരണങ്ങൾ ബാധകമാകും. മെനു മാത്രമുള്ള ടെംപ്ലേറ്റുകൾ: «മെനു» → «ഇനം ടെംപ്ലേറ്റുകൾ».
-app_template_wipe_warn	ഇത് കണക്കുപുസ്തകത്തിലെ വ്യാപാര ഡാറ്റ (വിൽപ്പന, KOT, ലെഡ്ജറുകൾ) മായ്ച്ച് ടെംപ്ലേറ്റിന്റെ കട ക്രമീകരണങ്ങൾ ബാധകമാക്കും. മെനുവും സജ്ജീകരണവും മാറിയേക്കാം. തുടരണോ?
-app_template_wipe_continue	തുടരുക
-app_template_wipe_cancel	റദ്ദാക്കുക
 currency	കറൻസി
 backup	ബാക്കപ്പ്
 use	ഉപയോഗിക്കുക
@@ -465,15 +445,15 @@ copy_report	റിപ്പോർട്ട് പകർത്തുക
 counted_cash_ph	ഡ്രോയറിൽ എണ്ണിയ പണം
 country_tax	രാജ്യവും നികുതിയും
 tax_chrome	ടില്ലിൽ നികുതി ലേബലുകൾ
-tax_chrome_help	ഓഫ് ആയിരിക്കുമ്പോൾ, ഓർഡർ ഡെസ്ക് GST/നികുതി എസ്റ്റിമേറ്റ് വരികളും വിലയിൽ-GST പ്ലേസ്‌ഹോൾഡറുകളും മറയ്ക്കുന്നു. നികുതി നിരക്കുകളും രാജ്യവും നികുതിയും ക്രമീകരണങ്ങളും നിലനിൽക്കും — ലേബലുകൾ എപ്പോൾ വേണമെങ്കിലും വീണ്ടും ഓണാക്കുക. ചില കട ടെംപ്ലേറ്റുകൾ ഇത് ഓഫാക്കി തുടങ്ങുന്നു.
+tax_chrome_help	ഓഫ് ആയിരിക്കുമ്പോൾ, ഓർഡർ ഡെസ്ക് GST/നികുതി എസ്റ്റിമേറ്റ് വരികളും വിലയിൽ-GST പ്ലേസ്‌ഹോൾഡറുകളും മറയ്ക്കുന്നു. നികുതി നിരക്കുകളും രാജ്യവും നികുതിയും ക്രമീകരണങ്ങളും നിലനിൽക്കും — ലേബലുകൾ എപ്പോൾ വേണമെങ്കിലും വീണ്ടും ഓണാക്കുക.
 tax_chrome_on	കാണിക്കുക
 tax_chrome_off	മറയ്ക്കുക
 tax_invoice_till	ടില്ലിൽ നികുതി ഇൻവോയ്‌സ്
-tax_invoice_help	ഓഫ് ആയിരിക്കുമ്പോൾ, ബില്ലുകൾ ക്യാഷ് മെമോ മാത്രമാണ്, ഓർഡർ ഡെസ്കിലെ ടാക്സ് ഇൻവോയ്സ് / ക്യാഷ് മെമോ ചിപ്പുകൾ മറഞ്ഞിരിക്കും. ചില കട ടെംപ്ലേറ്റുകൾ ഇത് ഓഫാക്കി തുടങ്ങുന്നു — ടാക്സ് ഇൻവോയ്സ് വീണ്ടും തിരഞ്ഞെടുക്കാൻ കാണിക്കുക എപ്പോൾ വേണമെങ്കിലും ഓണാക്കുക.
+tax_invoice_help	ഓഫ് ആയിരിക്കുമ്പോൾ, ബില്ലുകൾ ക്യാഷ് മെമോ മാത്രമാണ്, ഓർഡർ ഡെസ്കിലെ ടാക്സ് ഇൻവോയ്സ് / ക്യാഷ് മെമോ ചിപ്പുകൾ മറഞ്ഞിരിക്കും.
 tax_invoice_on	കാണിക്കുക
 tax_invoice_off	മറയ്ക്കുക
 pay_methods	പേയ്‌മെന്റ് രീതികൾ
-pay_methods_help	പേയ്‌മെന്റ് സ്വീകരിക്കുക-ൽ ഏതൊക്കെ ചിപ്പുകൾ കാണിക്കണം. പണം എപ്പോഴും നിലനിൽക്കും. ചില കട ടെംപ്ലേറ്റുകൾ പണം മാത്രം വെച്ച് തുടങ്ങുന്നു — UPI / കാർഡ് / കടം / വിഭജനം ഇവിടെ വീണ്ടും ഓണാക്കുക.
+pay_methods_help	പേയ്‌മെന്റ് സ്വീകരിക്കുക-ൽ ഏതൊക്കെ ചിപ്പുകൾ കാണിക്കണം. പണം എപ്പോഴും നിലനിൽക്കും.
 create_backup	ബാക്കപ്പ് ഉണ്ടാക്കുക
 credit_limit_heading	ക്രെഡിറ്റ് പരിധി (തിരഞ്ഞെടുത്ത / പേരുള്ള പാർട്ടി)
 delete_party	തിരഞ്ഞെടുത്ത പാർട്ടി ഇല്ലാതാക്കുക
@@ -1023,7 +1003,6 @@ floor_in_kitchen	അടുക്കളയിൽ
 floor_eating	കഴിക്കുന്നു
 new_category_row	പുതിയ വിഭാഗം — ഐറ്റം സേവ് ചെയ്യുമ്പോൾ ഉണ്ടാകും
 your_category	നിങ്ങളുടെ വിഭാഗം
-suggested_category	നിർദ്ദേശം — ഞങ്ങളുടെ വിഭവങ്ങളിൽ നിന്ന്
 category_search_ph	വിഭാഗം — നിങ്ങളുടേത് തിരയുക അല്ലെങ്കിൽ പുതിയത് എഴുതുക
 line_sent_state	അടുക്കളയിലേക്ക് അയച്ചു
 cancel_item_short	റദ്ദാക്കുക
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	വില ({tax} ഉൾപ്പെടെ)
 cancel_needs_table	അടുക്കളയ്ക്ക് ശേഷം റദ്ദാക്കാൻ ഈ ഓർഡർ ഫ്ലോറിൽ നിന്ന് (മേശ) തുറക്കുക — കൗണ്ടർ KOTകൾ പേയ്‌മെന്റ് വരെ ടിക്കറ്റിൽ നിൽക്കും
 taxable_value	നികുതി മൂല്യം
 gst_inside_price_note	({tax} ഉൾപ്പെടെ)
-template_need_download	വിഭവങ്ങളുടെ പൊതു ഫോട്ടോ ഷെൽഫ് (~1,459 വിഭവങ്ങൾ) ഡൗൺലോഡ് ചെയ്യുക, പിന്നീട് ഇല്ലാത്ത പേരുകൾ നിങ്ങളുടെ മെനുവിലേക്ക് ഇമ്പോർട്ട് ചെയ്യുക.
-template_info	{c} വിഭാഗങ്ങളും {d} വിഭവങ്ങളും ഫോട്ടോ സഹിതം തയ്യാർ. വില ₹0 — പിന്നീട് നിങ്ങളുടെ വില നൽകുക.
-template_importing	മെനു ഇമ്പോർട്ട്…
 template_import_progress	ഇമ്പോർട്ട്… {d}/{t}
-template_done	ഞങ്ങളുടെ ടെംപ്ലേറ്റിലെ എല്ലാ വിഭവങ്ങളും നിങ്ങളുടെ മെനുവിലുണ്ട്.
-template_imported	{d} വിഭവങ്ങളും {c} വിഭാഗങ്ങളും ചേർത്തു — ഈ സ്ക്രീനിൽ വില നൽകുക
-client_template_imported	{title}-ൽ നിന്ന് {d} വിഭവങ്ങളും {c} വിഭാഗങ്ങളും ചേർത്തു
 resv_heading	റിസർവേഷനുകൾ
 resv_name_ph	അതിഥിയുടെ പേര്
 resv_phone_ph	ഫോൺ (ഐച്ഛികം)
@@ -1243,9 +1216,6 @@ money_lane_bill	ബിൽ: {lane}
 sel_copy	പകർത്തുക
 sel_select_all	എല്ലാം തിരഞ്ഞെടുക്കുക
 sel_copied	പകർത്തി
-items_tmpl_khaynjo	Khaynjo ഇന ടെംപ്ലേറ്റ്
-items_tmpl_named	{name} ടെംപ്ലേറ്റ്
-app_tmpl_named	{name} ആപ്പ് ടെംപ്ലേറ്റ്
 stamp_on	സ്റ്റാമ്പ്: ഫയലിൽ
 pay_qr_on	പേയ്മെന്റ് QR: ഫയലിൽ
 pay_qr_off	പേയ്മെന്റ് QR: ഇല്ല
@@ -1254,9 +1224,6 @@ printers_found_none	പ്രിന്ററുകളൊന്നും കണ�
 nav_loading	ലോഡ് ചെയ്യുന്നു…
 kot_copy_from	ഇതിൽ നിന്ന് പകർത്തുക
 kot_copy_from_help	ആ തരത്തിലെ ഓരോ വരിയുടെയും വലിപ്പം, കനം, ക്രമീകരണം ഇതിലേക്ക് പകർത്തുന്നു. ഈ തരം സ്വന്തം ബാനർ, ഇനം മുൻപ്രത്യയം, വെട്ടുവര എന്നിവ നിലനിർത്തുന്നു. നിലനിർത്താൻ KOT ഫോർമാറ്റ് സേവ് ചെയ്യുക.
-items_tmpl_heading	ഇനം ടെംപ്ലേറ്റുകൾ
-items_tmpl_help	നിങ്ങളുടെ മെനുവിനുള്ള വിഭവങ്ങൾ, വിഭാഗങ്ങൾ, ഫോട്ടോകൾ. കടയുടെ ക്രമീകരണങ്ങളും ജീവനക്കാരും അതേപടി തുടരും.
-public_tmpl_help	ആർക്കും ഡൗൺലോഡ് ചെയ്യാവുന്ന തുടക്ക മെനുകൾ. ഒരിക്കൽ ഇന്റർനെറ്റ് വേണം.
 msg_storage_not_ready	സ്റ്റോറേജ് തയ്യാറല്ല
 msg_storage_restart	സ്റ്റോറേജ് തയ്യാറല്ല — ആപ്പ് റീസ്റ്റാർട്ട് ചെയ്യുക
 msg_staff_name_needed	സ്റ്റാഫിന്റെ പേരോ യൂസർനെയിമോ ടൈപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ പട്ടികയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	ഇനിയും ബാക്കപ്പ് ചെയ
 msg_cloud_waiting_to_apply	പ്രയോഗിക്കാൻ കാത്തിരിക്കുന്ന ക്ലൗഡ് മാറ്റങ്ങൾ: {n}.
 msg_cloud_unsent_and_waiting	ഇവിടെ അയയ്ക്കാത്തവ: {unsent}, ക്ലൗഡിൽനിന്ന് പ്രയോഗിക്കാൻ കാത്തിരിക്കുന്നവ: {n}.
 msg_cloud_sync_sent_received	ക്ലൗഡ് സമന്വയം: അയച്ചത് {n} · ലഭിച്ചത് {total} · {state}
-msg_cloud_plan_live_size	ലൈവ് ക്ലൗഡ് · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	ലൈവ് ക്ലൗഡ് · {gb} GB
 msg_cloud_plan_live	ലൈവ് ക്ലൗഡ്
 msg_cloud_plan_paid_until	ഈ കടയുടെ ക്ലൗഡ് പ്ലാൻ: {plan}, {date} വരെ പണമടച്ചു.
 msg_cloud_plan_open_ended	ഈ കടയുടെ ക്ലൗഡ് പ്ലാൻ: {plan}.
 msg_cloud_plan_in_grace	ഈ കടയുടെ ക്ലൗഡ് പ്ലാൻ {date}-ന് അവസാനിച്ചു. കുറച്ചുകാലം കൂടി ബാക്കപ്പ് തുടരും; «ക്ലൗഡ് ഷോപ്പ്» എന്നതിൽനിന്ന് പുതുക്കുക.
+msg_cloud_storage_near	ഈ കടയുടെ ക്ലൗഡ് സംഭരണം ഏകദേശം നിറഞ്ഞു ({used} / {quota} GB). നിറയുന്നതിന് മുമ്പ് «ക്ലൗഡ് ഷോപ്പ്» എന്നതിൽനിന്ന് കൂടുതൽ GB വാങ്ങുക.
+msg_cloud_storage_full	ഈ കടയുടെ ക്ലൗഡ് സംഭരണം നിറഞ്ഞു ({used} / {quota} GB). ബാക്കപ്പ് തുടരും; ദയവായി «ക്ലൗഡ് ഷോപ്പ്» എന്നതിൽനിന്ന് കൂടുതൽ GB വാങ്ങുക.
+msg_cloud_copies_slowed	ഈ വർഷം ക്ലൗഡിൽനിന്ന് ഈ കടയുടെ പൂർണ്ണ ഡൗൺലോഡുകൾ തീർന്നു: പ്ലാൻ പുതുക്കുന്നതുവരെ തുടർന്നുള്ള പൂർണ്ണ ഡൗൺലോഡുകൾ വേഗം കുറഞ്ഞതായിരിക്കും. സാധാരണ സമന്വയത്തെ ബാധിക്കില്ല.
 msg_did_not_finish_a_page	“{name}” ഒരു പേജ് പൂർത്തിയാക്കിയില്ല
 msg_did_not_finish_the_job	“{name}” ജോലി പൂർത്തിയാക്കിയില്ല
 msg_did_not_start_a_page	“{name}” ഒരു പേജ് തുടങ്ങിയില്ല
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager ചിത്ര�
 msg_android_printmanager_refused_the_job	Android PrintManager പ്രിന്റ് ജോലി നിരസിച്ചു
 msg_android_has_no_system_printer	അടുക്കള ടിക്കറ്റുകൾക്കായി Android-ൽ സിസ്റ്റം പ്രിന്റർ ഡ്രൈവറുകൾ ഇല്ല — «ക്രമീകരണങ്ങൾ → പ്രിന്ററുകൾ» എന്നതിൽ ഒരു നെറ്റ്‌വർക്ക് വിലാസം (host:9100) ഉപയോഗിക്കുക
 msg_android_print_service_is_only	Android പ്രിന്റ് സേവനം Android-ൽ മാത്രമേ ഉള്ളൂ
-msg_app_template_is_not_offered	ആപ്പ് ടെംപ്ലേറ്റ് ഇപ്പോൾ ലഭ്യമല്ല
 msg_area_order_saved	ഏരിയകളുടെ ക്രമം സേവ് ചെയ്തു
 msg_at_most_custom_bill_lines	പരമാവധി {n} സ്വന്തം ബിൽ വരികൾ
 msg_at_most_custom_kot_lines	പരമാവധി {n} സ്വന്തം KOT വരികൾ
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	ക്ലൗഡ് ബാക്കപ്പ് ഇല�
 msg_device_gone	ഉപകരണം ലഭ്യമല്ലാതായി
 msg_diagnostics_level	ഡയഗ്നോസ്റ്റിക്സ് നില: {level}
 msg_diagnostics_not_ready	ഡയഗ്നോസ്റ്റിക്സ് തയ്യാറല്ല
-msg_downloaded_shelf_is_empty	ഡൗൺലോഡ് ചെയ്ത ഷെൽഫ് ശൂന്യമാണ്
 msg_encode_webp	WebP എൻകോഡ് ചെയ്യൽ: {e}
 msg_enter_seconds_as_a_number	സെക്കൻഡുകൾ സംഖ്യയായി നൽകുക (3–60)
 msg_factor_must_be_a_number	ഘടകം 0-നേക്കാൾ വലിയ സംഖ്യ ആയിരിക്കണം
@@ -1512,7 +1480,6 @@ msg_guest_name_required	അതിഥിയുടെ പേര് വേണം
 msg_guests_can_t_be_negative	അതിഥികളുടെ എണ്ണം നെഗറ്റീവ് ആകാൻ പാടില്ല
 msg_guests_must_be_a_whole	അതിഥികളുടെ എണ്ണം പൂർണ്ണസംഖ്യ ആയിരിക്കണം
 msg_icon_selected_tap_save_brand	ഐക്കൺ തിരഞ്ഞെടുത്തു — «ബ്രാൻഡ് സേവ് ചെയ്യുക» ടാപ്പ് ചെയ്യുക
-msg_importing_the_menu_template_on	കടയിലെ ഉപകരണത്തിൽ മെനു ടെംപ്ലേറ്റ് ഇമ്പോർട്ട് ചെയ്യുന്നു…
 msg_items_must_be_a_number	ഇനങ്ങളുടെ എണ്ണം ഒരു സംഖ്യ ആയിരിക്കണം (1–100)
 msg_local_wipe_done_cloud_delete	ലോക്കൽ മായ്ക്കൽ കഴിഞ്ഞു; ക്ലൗഡിൽ ഇല്ലാതാക്കാൻ സൈൻ ഇൻ ചെയ്ത സെഷൻ വേണം
 msg_login_saved_for	{who} എന്നയാൾക്കുള്ള ലോഗിൻ സേവ് ചെയ്തു
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	പേയ്മെന്റ് QR മായ്ച്ച�
 msg_photo_selected	ഫോട്ടോ തിരഞ്ഞെടുത്തു: {file}
 msg_pick_a_category_first	ആദ്യം ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക
 msg_pick_a_party_first_parties	ആദ്യം ഒരു പാർട്ടിയെ തിരഞ്ഞെടുക്കുക («പാർട്ടികൾ» ടാബ്)
-msg_pick_a_public_template	ഒരു പൊതു ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക
 msg_pick_a_staff_member_to	പകർത്താൻ ഒരു സ്റ്റാഫിനെ തിരഞ്ഞെടുക്കുക — «ഉടമ»യെ അല്ല
-msg_pick_a_template	ഒരു ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക
 msg_pick_who_to_edit_first	ആദ്യം ആരെ തിരുത്തണമെന്ന് തിരഞ്ഞെടുക്കുക — പിന്നെ «തിരഞ്ഞെടുത്തത് മാറ്റുക»
 msg_picker_cancelled	തിരഞ്ഞെടുക്കൽ റദ്ദാക്കി
 msg_preset	പ്രീസെറ്റ്: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ടിക്കറ്റ് മുഴുവൻ
 msg_empty_file	ശൂന്യമായ ഫയൽ
 msg_unknown_guest_list	അജ്ഞാത അതിഥി പട്ടിക '{other}'
 msg_party_not_found	പാർട്ടിയെ കണ്ടെത്തിയില്ല
-msg_unknown_menu_template	അജ്ഞാത മെനു ടെംപ്ലേറ്റ് '{template_id}'
 msg_csv_must_be_utf_8	CSV, UTF-8 ടെക്സ്റ്റ് ആയിരിക്കണം
 msg_unknown_bank_movement	അജ്ഞാത ബാങ്ക് ഇടപാട്
 msg_branch_not_found	ശാഖ കണ്ടെത്തിയില്ല
 msg_only_owner_or_admin_can	ഉടമയ്ക്കോ അഡ്മിനോ മാത്രമേ ചരിത്രം മായ്ക്കാനാകൂ
 msg_that_item_is_no_longer	ആ ഇനം ഇപ്പോൾ «ഇനങ്ങൾ» എന്നതിൽ ഇല്ല
-msg_private_code_must_be_digits	സ്വകാര്യ കോഡ് {PRIVATE_CODE_LEN} അക്കങ്ങൾ ആയിരിക്കണം
-msg_private_code_must_be_digits_2	സ്വകാര്യ കോഡിൽ അക്കങ്ങൾ മാത്രമേ പാടുള്ളൂ
-msg_unsupported_catalogue_index_schema_want	പിന്തുണയില്ലാത്ത കാറ്റലോഗ് ഇൻഡക്സ് സ്കീമ {n} (വേണ്ടത് {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	പിന്തുണയില്ലാത്ത കാറ്റലോഗ് മാനിഫെസ്റ്റ് സ്കീമ {n} (വേണ്ടത് {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	കാറ്റലോഗ് മാനിഫെസ്റ്റിൽ id ഇല്ല
-msg_catalogue_manifest_missing_title	കാറ്റലോഗ് മാനിഫെസ്റ്റിൽ തലക്കെട്ട് ഇല്ല
-msg_template_id_required	ടെംപ്ലേറ്റ് id ആവശ്യമാണ്
-msg_unsafe_catalogue_path	സുരക്ഷിതമല്ലാത്ത കാറ്റലോഗ് പാത്ത് '{rel}'
-msg_download_state	ഡൗൺലോഡ് നില: {e}
-msg_checksum_mismatch	ചെക്ക്സം പൊരുത്തപ്പെടുന്നില്ല: {rel}
-msg_unsupported_items_index_schema_want	പിന്തുണയില്ലാത്ത ഇന ഇൻഡക്സ് സ്കീമ {n} (വേണ്ടത് {SCHEMA_V1})
-msg_shelf_packs_are_public_only	ഷെൽഫ് പാക്കുകൾ പൊതുവായവ മാത്രം
-msg_stub_template	പ്രാഥമിക ടെംപ്ലേറ്റ്: {e}
-msg_catalogue_manifest_missing_template	കാറ്റലോഗ് മാനിഫെസ്റ്റിൽ ടെംപ്ലേറ്റ് ഇല്ല
-msg_template_checksum_mismatch	ടെംപ്ലേറ്റ് ചെക്ക്സം പൊരുത്തപ്പെടുന്നില്ല
-msg_no_template_json_in	{path} എന്നതിൽ template.json ഇല്ല
 msg_currency_scale_overflow	കറൻസി സ്കെയിൽ പരിധി കവിഞ്ഞു
 msg_amount_overflow	തുക പരിധി കവിഞ്ഞു
 msg_money_overflow	പണം പരിധി കവിഞ്ഞു
@@ -1714,8 +1662,6 @@ msg_invalid_amount	അസാധുവായ തുക
 msg_too_many_decimal_places	ദശാംശ സ്ഥാനങ്ങൾ കൂടുതലാണ്
 msg_invalid_percent	അസാധുവായ ശതമാനം
 msg_percent_must_be_between_0	ശതമാനം 0 നും 100 നും ഇടയിലായിരിക്കണം
-msg_this_template_is_for_not	ഈ ടെംപ്ലേറ്റ് {app} നുള്ളതാണ്, ഖായ്ൻജോയ്ക്കുള്ളതല്ല
-msg_this_template_needs_a_newer	ഈ ടെംപ്ലേറ്റിന് പുതിയ ഖായ്ൻജോ വേണം — ആദ്യം ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക
 msg_windows_did_not_allow_it	Windows അനുവദിച്ചില്ല (അഡ്മിൻ അഭ്യർത്ഥന നിരസിച്ചു)
 msg_the_firewall_rule_was_not	ഫയർവാൾ നിയമം ചേർത്തില്ല — ഈ PC-യുടെ അഡ്മിൻ അക്കൗണ്ട് കൈകാര്യം ചെയ്യുന്നയാളോട് ചോദിക്കുക
 msg_no_admin_prompt_on_this	ഈ കമ്പ്യൂട്ടറിൽ അഡ്മിൻ അഭ്യർത്ഥന ഇല്ല (pkexec: {e}) — അതിന്റെ ഫയർവാളിൽ TCP {DEFAULT_PORT} ഉം UDP {DISCOVERY_PORT} ഉം തുറക്കുക
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 മുതൽ 20 പോലുള്ള സംഖ്�
 msg_add_at_most_200_tables	ഒരേ സമയം പരമാവധി 200 മേശകൾ ചേർക്കുക
 msg_stock_move_missing_id	stock.move ൽ id ഇല്ല
 msg_stock_ran_out_while_charging	{product_id} ബിൽ ചെയ്യുമ്പോൾ സ്റ്റോക്ക് തീർന്നു
-msg_read	{path} വായിക്കാനായില്ല: {e}
-msg_write	{path} എഴുതാനായില്ല: {e}
-msg_only_the_owner_can_export	ഉടമയ്ക്ക് മാത്രമേ കടയെ ഒരു ടെംപ്ലേറ്റായി എക്സ്പോർട്ട് ചെയ്യാനാകൂ
-msg_is_not_empty	{path} ശൂന്യമല്ല
-msg_scheme_names_an_item_that	സ്കീം {scheme} മെനുവിൽ ഇപ്പോഴില്ലാത്ത ഒരു ഇനം പരാമർശിക്കുന്നു
-msg_no_usable_template_json_in	{path} ൽ ഉപയോഗിക്കാവുന്ന template.json ഇല്ല: {e}
-msg_tax_rate_must_be_between_2	നികുതി നിരക്ക് {name}: 0% നും 100% നും ഇടയിലായിരിക്കണം
-msg_recipe_names_not_in_this	{dish}: പാചകക്കുറിപ്പിൽ {item} ഉണ്ട് — അത് ഈ ടെംപ്ലേറ്റിൽ ഇല്ല
-msg_scheme_no_item_named	സ്കീം {scheme}: {name} എന്ന പേരിൽ ഇനമില്ല
-msg_shop_logo	കടയുടെ ലോഗോ: {e}
-msg_unknown_staff_role	അജ്ഞാത ജീവനക്കാരുടെ റോൾ '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json ൽ അജ്ഞാത kot_slip '{other}'
 msg_write_thumb	ലഘുചിത്രം എഴുതാനായില്ല: {e}
 msg_type_the_amount_first	ആദ്യം തുക ടൈപ്പ് ചെയ്യുക
 msg_only_one_way_can_be	ഒരു രീതി മാത്രമേ ശൂന്യമായി വിടാനാകൂ (ബാക്കി തുക അത് എടുക്കും)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	യൂണിറ്റ് പരിവർത്ത�
 msg_xtill_adjust_stock	സ്റ്റോക്ക് ക്രമീകരിക്കുക
 msg_xtill_allergens	അലർജി ഘടകങ്ങൾ
 msg_xtill_amend_sales	വിൽപ്പന തിരുത്തുക
-msg_xtill_apply_app_template	ആപ്പ് ടെംപ്ലേറ്റ് പ്രയോഗിക്കുക
-msg_xtill_apply_shop_defaults	കടയുടെ ഡിഫോൾട്ടുകൾ പ്രയോഗിക്കുക
 msg_xtill_apply_start_template	തുടക്ക ടെംപ്ലേറ്റ് പ്രയോഗിക്കുക
 msg_xtill_area_picker	ഏരിയ തിരഞ്ഞെടുക്കൽ
 msg_xtill_ask_for_the_bill	ബിൽ ചോദിക്കുക
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	മേശ സ്വതന്ത്രമാക്കു
 msg_xtill_frequent_items_settings	പതിവ് ഇനങ്ങളുടെ ക്രമീകരണങ്ങൾ
 msg_xtill_hold_course	കോഴ്സ് തടഞ്ഞുവയ്ക്കുക
 msg_xtill_import_a_branch_day	ശാഖയുടെ ദിവസം ഇമ്പോർട്ട് ചെയ്യുക
-msg_xtill_import_a_menu_template	മെനു ടെംപ്ലേറ്റ് ഇമ്പോർട്ട് ചെയ്യുക
 msg_xtill_import_aggregator_orders	അഗ്രഗേറ്റർ ഓർഡറുകൾ ഇമ്പോർട്ട് ചെയ്യുക
 msg_xtill_import_from_csv	CSV-ൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യുക
-msg_xtill_import_the_menu_template	ഈ മെനു ടെംപ്ലേറ്റ് ഇമ്പോർട്ട് ചെയ്യുക
 msg_xtill_import_transfer	ട്രാൻസ്ഫർ ഇമ്പോർട്ട് ചെയ്യുക
 msg_xtill_issue_voucher	വൗച്ചർ നൽകുക
 msg_xtill_log_expenses	ചെലവുകൾ രേഖപ്പെടുത്തുക
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	കട ഖായ്ൻജോ ക്ലൗഡിൽ നി
 msg_cloud_restore_other_device	ഈ കട ഇപ്പോഴും മറ്റൊരു ഉപകരണത്തിൽ തുറന്നിരിക്കുന്നു. ആ ഉപകരണം നിൽക്കുന്നതുവരെ ഇത് അതിന്റെ മാറ്റങ്ങൾ മാത്രം സ്വീകരിക്കും.
 msg_cloud_restore_downloading	ഖായ്ൻജോ ക്ലൗഡിൽ നിന്ന് കട ഡൗൺലോഡ് ചെയ്യുന്നു…
 msg_cloud_restore_has_books	ഈ കടയുടെ സ്വന്തം കണക്കുകൾ ഇവിടെ ഇതിനകം ഉണ്ട്, അതിനാൽ ഇതിലേക്ക് മറ്റൊരു കട തിരികെ കൊണ്ടുവരാൻ കഴിയില്ല.
+cloud_copy_heading	ക്ലൗഡ് പകർപ്പ്
+cloud_copy_help	ഉടമയ്ക്ക് മാത്രം, കടയുടെ Server-ൽ. ഇവ ക്ലൗഡ് പകർപ്പ് മാത്രം മാറ്റുന്നു; ഈ ഉപകരണം എല്ലാം സൂക്ഷിക്കുന്നു. ചരിത്രം മായ്ക്കുന്നത് തീയതിക്ക് മുമ്പുള്ള വിൽപ്പനകൾ, ലെഡ്ജറുകൾ, സ്റ്റോക്ക് നീക്കങ്ങൾ എന്നിവ നീക്കുകയും സ്റ്റോക്കിന്റെയും കുടിശ്ശികയുടെയും പ്രാരംഭ ബാക്കി സൂക്ഷിക്കുകയും ചെയ്യുന്നു. നികുതി നിയമം വർഷങ്ങളോളം രേഖകൾ സൂക്ഷിക്കാൻ ആവശ്യപ്പെട്ടേക്കാം (ഇന്ത്യയിൽ സാധാരണ 6–8): ആദ്യം ബാക്കപ്പ് എടുക്കുക.
+cloud_clear_date_ph	ഈ തീയതിക്ക് മുമ്പുള്ള ക്ലൗഡ് ചരിത്രം മായ്ക്കുക (YYYY-MM-DD)
+cloud_ctl_pin_ph	Owner PIN
+cloud_ctl_confirm_ph	ബട്ടണിലെ വാക്കുകൾ ടൈപ്പ് ചെയ്യുക
+cloud_clear_btn	ചരിത്രം മായ്ക്കുക · CLEAR CLOUD
+cloud_photos_btn	ഫോട്ടോകൾ ഇല്ലാതാക്കുക · DELETE PHOTOS
+cloud_shop_btn	ക്ലൗഡ് കട ഇല്ലാതാക്കുക · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	കടയുടെ Server-ന് മാത്രമേ അതിന്റെ ക്ലൗഡ് പകർപ്പ് മാറ്റാനാകൂ.
+msg_cloud_ctl_pin	ക്ലൗഡ് പകർപ്പ് മാറ്റാൻ Owner PIN നൽകുക.
+msg_cloud_ctl_type	സ്ഥിരീകരിക്കാൻ {word} ടൈപ്പ് ചെയ്യുക.
+msg_cloud_ctl_busy	മറ്റൊരു ഉപകരണം ഈ കടയുടെ ക്ലൗഡ് പകർപ്പിൽ എഴുതുന്നു, അല്ലെങ്കിൽ മാറ്റങ്ങൾ ഇപ്പോഴും വഴിയിലാണ്. ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.
+msg_cloud_ctl_working	ക്ലൗഡ് പകർപ്പിൽ പ്രവർത്തിക്കുന്നു…
+msg_cloud_clear_already	ആ തീയതി വരെ ക്ലൗഡ് പകർപ്പ് ഇതിനകം മായ്ച്ചിട്ടുണ്ട്.
+msg_cloud_clear_date	തീയതി YYYY-MM-DD ആയി നൽകുക.
+msg_cloud_clear_done	{day}-ന് മുമ്പുള്ള ക്ലൗഡ് ചരിത്രം മായ്ച്ചു: {n} എൻട്രികൾ നീക്കി, {mb} MB ഒഴിവായി. ഈ ഉപകരണം എല്ലാം സൂക്ഷിക്കുന്നു.
+msg_cloud_photos_done	ക്ലൗഡിൽ നിന്ന് {n} ഫോട്ടോകൾ ഇല്ലാതാക്കി. അവ ഈ ഉപകരണത്തിൽ തുടരും.
+msg_cloud_shop_done	ക്ലൗഡ് കട ഇല്ലാതാക്കി. ഈ കട ക്ലൗഡിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്തു, അതിന്റെ കണക്കുകൾ ഇവിടെ സൂക്ഷിക്കുന്നു.
+cloud_mode_restore	ഇവിടെ പുനഃസ്ഥാപിക്കുക
+cloud_mode_view	കാണാൻ മാത്രം
+cloud_view_help	കാണാൻ മാത്രം കടയെ ക്ലൗഡിൽ നിന്ന് ഒരു സമയം ഒരു സ്‌ക്രീൻ വായിക്കുന്നു. ഒന്നും മാറുന്നില്ല, ഈ ഉപകരണത്തിലേക്ക് ഒന്നും ഡൗൺലോഡ് ചെയ്യുന്നില്ല.
+cloud_view_day_ph	ദിവസം (YYYY-MM-DD), ഇന്നത്തേക്ക് ശൂന്യമായി വിടുക
+cloud_view_prev	മുൻ ദിവസം
+cloud_view_next	അടുത്ത ദിവസം
+cloud_view_items_btn	ഇനങ്ങളും സ്റ്റോക്കും
+cloud_view_shops_btn	മറ്റ് കടകൾ
+cloud_view_title	{shop} · കാണാൻ മാത്രം
+cloud_view_bills_hint	ദിവസത്തെ ബില്ലുകൾ, പുതിയത് ആദ്യം. കാണാൻ ഒന്നിൽ ടാപ്പ് ചെയ്യുക.
+view_takings	{n} ബില്ലുകൾ · {amount}
+view_tax_in	അതിലെ നികുതി: {amount}
+view_voided	റദ്ദാക്കിയത്: {n} ബില്ലുകൾ, {amount}
+view_refunded	റീഫണ്ട്: {n} ബില്ലുകൾ, {amount}
+view_by_payment	പേയ്‌മെന്റ് അനുസരിച്ച്
+view_sold_most	ഏറ്റവും കൂടുതൽ വിറ്റത്
+view_no_bills	ഈ ദിവസം ബില്ലുകളില്ല.
+view_more_bills	പുതിയ {n} ബില്ലുകൾ മാത്രം കാണിക്കുന്നു.
+view_voided_word	റദ്ദാക്കി
+view_refunded_word	റീഫണ്ട് ചെയ്തു
+view_by	ബിൽ ചെയ്തത് {name}
+view_tax_word	നികുതി
+view_changes	ബില്ലിന് ശേഷമുള്ള മാറ്റങ്ങൾ
+view_change_amend	മാറ്റി
+view_change_undo	പഴയപടിയാക്കി
+view_no_items	ക്ലൗഡ് പകർപ്പിൽ ഇതുവരെ ഇനങ്ങളില്ല.
+view_no_category	വിഭാഗമില്ല
+msg_view_reading	ക്ലൗഡിൽ നിന്ന് വായിക്കുന്നു…

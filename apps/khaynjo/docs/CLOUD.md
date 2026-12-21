@@ -3,14 +3,12 @@
 **Canonical (all Kumkaj products):** [`docs/CLOUD_PLANS.md`](../../../docs/CLOUD_PLANS.md).
 
 Khaynjo uses the **same** yearly model as Moklanjo, Kirano, and Tabiyat
-(2026-12-15 revise):
+(2026-12-21: storage quota only, speed is not sold):
 
 | Piece | List (ex-tax) — **what the shop pays** |
 | --- | --- |
-| Quota | ₹666.67/GB-yr (min 10 GB → ₹6,666.70) |
-| Speed | ₹1,333.34/Mbps-yr (min 2.5 Mbps → ₹3,333.35) |
-| **Minimum live cloud** (10 GB · 2.5 Mbps) | **₹10,000**/yr |
-| Speed∶data money ratio at that minimum | **1∶2** (same as the old ₹1,500∶₹3,000 split) |
+| **Live cloud, 10 GB** (the minimum) | **₹5,000**/yr |
+| Each extra GB | ₹300/yr |
 | Custom | Sales quote |
 
 Standalone **dedicated support only** is **not** sold on self-serve anymore.
@@ -26,7 +24,7 @@ Ops (interim, until Plane B Auth): `KHAYNJO_OPS_TOKEN` → `POST /v1/ops/agents`
 Customer lookup: `GET /v1/agents/{agent_id}`. Account checkout gate collects
 attribution before payment.
 
-Gotigin planning COGS vs customer list: see **§3** of `CLOUD_PLANS.md`.
+Our costs and margins are confidential and live in the git-ignored `local/` folder, not in this repo.
 
 **Sign-in (app):** Lock screen and **Settings → Khaynjo account** — email /
 password always; phone SMS and Google / Microsoft / GitHub in-app when the
@@ -48,6 +46,7 @@ open in the system browser via `MakepadActivity.openUrl` (`ACTION_VIEW`, from
 desktop. Check on a real device after an APK that ran the bridge.
 
 **Implementation:** `services/khaynjo-cloud/src/pricing.rs`; API `/v1/pricing`
-+ checkout `quota_gb`/`speed_mbps`; shop dual sliders (1 GB / 0.5 Mbps).
++ checkout `quota_gb` (an older client's `speed_mbps` is accepted, never
+priced); shop page has one slider (1 GB steps).
 Paddle configure amounts need `PADDLE_PRODUCT_ID`. See
 `services/khaynjo-cloud/docs/BILLING_SANDBOX.md`.

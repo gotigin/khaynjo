@@ -26,7 +26,7 @@ settle_cash	Arvelda sularaha
 settle_card	Arvelda kaart
 items	Menüü ja üksused
 nav_items	Menüü
-items_help	Puudutage üksust selle muutmiseks. Uus üksus tühjendab vormi. Otsige meie roogasid või sisestage oma nimi ja foto, määrake hind (0 on hea) ja seejärel Lisa. Juba registreeritud müük säilitab nime, mille eest neile esitati süüdistus.
+items_help	Puudutage üksust selle muutmiseks. Uus üksus tühjendab vormi. Juba registreeritud müük säilitab nime, mille eest neile esitati süüdistus.
 add_item	Lisa üksus
 new_item	Uus ese
 adding_item	Uue üksuse lisamine
@@ -342,26 +342,6 @@ server_remove_pin_ph	Omanik PIN serveri eemaldamiseks
 only_owner_remove_server	Ainult omanik saab serveri eemaldada
 owner_pin_remove_server	Selle serveri eemaldamiseks on vaja omanikku PIN
 device_setup_help	See seade võib olla pood (Server) või lisakassa (Klient). Ühe avamine ei kustuta teist. Seotud Klient mäletab poodi — igal taaskäivitusel pole sidumiskoodi vaja. Kui Serverit veel pole, avab «Taasta varukoopia» raamatud valitud failist (samad kontrollid mis Taasta sätetes).
-app_template_heading	Poe mallid
-app_template_blurb	Valige algmenüü. Vahelejätmine jätab tühja poe.
-app_template_skip	Jäta praegu vahele
-app_template_status	Server valmis — impordi mall või jäta vahele
-app_template_importing	{title} rakendamine…
-app_template_downloading	Malli allalaadimine…
-app_template_download_progress	Allalaadimine… {p}% ({d} / {t})
-app_template_download_paused	Jätkamiseks impordi uuesti — valmis failid jäävad alles
-app_template_public_hdr	Mallid
-app_template_public_hint	Avage see jaotis loendi laadimiseks (internet üks kord).
-app_template_code_not_found	Malli ei leitud
-app_template_need_internet	Mallide allalaadimiseks on vaja internetti
-app_template_import_selected	Impordi valitud
-app_template_import	Impordi
-app_template_from_device	Impordi sellest seadmest
-app_template_from_device_help	Valige kaust, milles on template.json (ja soovi korral shop_defaults.json).
-settings_app_tmpl_note	Uuesti importimine tühjendab müügi, KOT-id ja kontod ning rakendab seejärel paki poeseaded. Ainult menüüga mallid: «Menüü» → «Kaubamallid».
-app_template_wipe_warn	See tühjendab raamatupidamise kauplemisandmed (müük, KOT-id, kontod) ja rakendab malli poeseaded. Menüü ja seadistus võivad muutuda. Kas jätkata?
-app_template_wipe_continue	Jätka
-app_template_wipe_cancel	Tühista
 currency	Valuuta
 backup	Varundamine
 use	Kasutage
@@ -465,15 +445,15 @@ copy_report	Kopeeri aruanne
 counted_cash_ph	Loetud sularaha sahtlis
 country_tax	Riik ja maks
 tax_chrome	Kassas maksusildid
-tax_chrome_help	Kui väljas, peidab tellimuslaud GST/maksu hinnangu read ja „GST hinnas“ kohatäited. Maksumäärad ning riigi ja maksu seaded jäävad alles — lülita sildid igal ajal tagasi sisse. Mõned poe mallid alustavad sellega väljas.
+tax_chrome_help	Kui väljas, peidab tellimuslaud GST/maksu hinnangu read ja „GST hinnas“ kohatäited. Maksumäärad ning riigi ja maksu seaded jäävad alles — lülita sildid igal ajal tagasi sisse.
 tax_chrome_on	Näita
 tax_chrome_off	Peida
 tax_invoice_till	Maksuarve kassas
-tax_invoice_help	Kui väljas, on arved ainult sularahatšekid ning Maksuarve / Sularahatšeki nupud on tellimuslaual peidetud. Mõned poe mallid alustavad sellega väljas — lülita Näita igal ajal sisse, et Maksuarve uuesti valida.
+tax_invoice_help	Kui väljas, on arved ainult sularahatšekid ning Maksuarve / Sularahatšeki nupud on tellimuslaual peidetud.
 tax_invoice_on	Näita
 tax_invoice_off	Peida
 pay_methods	Makseviisid
-pay_methods_help	Millised nupud ilmuvad vaates Võta makse. Sularaha jääb alati. Mõned poe mallid alustavad ainult Sularahaga — lülita UPI / Kaart / Krediit / Jaga siin uuesti sisse.
+pay_methods_help	Millised nupud ilmuvad vaates Võta makse. Sularaha jääb alati.
 create_backup	Loo varukoopia
 credit_limit_heading	Krediidilimiit (valitud klient või tarnija)
 delete_party	Kustutage valitud klient või tarnija
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Köögis
 floor_eating	Serveeritud
 new_category_row	Uus kategooria – luuakse üksuse salvestamisel
 your_category	Teie kategooria
-suggested_category	Soovitatav – meie roogadest
 category_search_ph	Kategooria – otsige oma või sisestage uus
 line_sent_state	Kööki saadetud
 cancel_item_short	Tühista
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Hind ({tax} kaasa arvatud)
 cancel_needs_table	Avage see tellimus söögisaali ekraanilt (söögilaud), et tühistada pärast seda, kui köök on selle kätte saanud – loendurid KOT jäävad piletile kuni makse sooritamiseni
 taxable_value	Maksustatav väärtus
 gst_inside_price_note	({tax} kaasa arvatud)
-template_need_download	Laadige alla roogade avalik fotoriiul (~1459 rooga), seejärel importige puuduvad nimed oma menüüsse.
-template_info	{c} kategooriad ja {d} toidud koos fotodega, lisamiseks valmis. Hinnad algavad 0 ₹ - määrake oma hind pärast seda.
-template_importing	Menüü importimine…
 template_import_progress	Importimine… {d}/{t}
-template_done	Iga meie malli roog on teie menüüs.
-template_imported	Lisatud {d} rooga ja {c} kategooriat – määrake nende hinnad sellel ekraanil
-client_template_imported	Lisatud {d} rooga ja {c} kategooriat alates {title}
 resv_heading	Reservatsioonid
 resv_name_ph	Külalise nimi
 resv_phone_ph	Telefon (valikuline)
@@ -1243,9 +1216,6 @@ money_lane_bill	Arve: {lane}
 sel_copy	Kopeeri
 sel_select_all	Vali kõik
 sel_copied	Kopeeritud
-items_tmpl_khaynjo	Khaynjo toodete mall
-items_tmpl_named	{name} mall
-app_tmpl_named	{name} rakenduse mall
 stamp_on	Tempel: failis
 pay_qr_on	Makse QR: failis
 pay_qr_off	Makse QR: puudub
@@ -1254,9 +1224,6 @@ printers_found_none	Printereid ei leitud.
 nav_loading	Laadimine…
 kot_copy_from	Kopeeri
 kot_copy_from_help	Kopeerib selle liigi iga rea suuruse, paksuse ja joonduse sellesse. See liik säilitab oma bänneri, kauba eesliite ja läbikriipsutuse. Säilitamiseks salvesta KOT-vorming.
-items_tmpl_heading	Kaubamallid
-items_tmpl_help	Toidud, kategooriad ja fotod teie menüü jaoks. Poe seaded ja töötajad jäävad samaks.
-public_tmpl_help	Algmenüüd, mida igaüks saab alla laadida. Internetti on vaja üks kord.
 msg_storage_not_ready	Andmehoidla pole valmis
 msg_storage_restart	Andmehoidla pole valmis — taaskäivitage rakendus
 msg_staff_name_needed	Sisestage töötaja nimi või kasutajanimi või valige loendist
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Varundamata muudatusi: {n}.
 msg_cloud_waiting_to_apply	Rakendamist ootavaid pilvemuudatusi: {n}.
 msg_cloud_unsent_and_waiting	Kohalikult saatmata: {unsent}, pilvest rakendamist ootab: {n}.
 msg_cloud_sync_sent_received	Pilvesünkroonimine: saadetud {n} · vastu võetud {total} · {state}
-msg_cloud_plan_live_size	Reaalajas pilv · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Reaalajas pilv · {gb} GB
 msg_cloud_plan_live	Reaalajas pilv
 msg_cloud_plan_paid_until	Selle poe pilveplaan: {plan}, makstud kuni {date}.
 msg_cloud_plan_open_ended	Selle poe pilveplaan: {plan}.
 msg_cloud_plan_in_grace	Selle poe pilveplaan lõppes {date}. Poodi varundatakse veel lühikest aega; uuendage plaani jaotises «Pilvepood».
+msg_cloud_storage_near	Selle poe pilvesalvestus on peaaegu täis ({used} / {quota} GB). Ostke jaotises «Pilvepood» enne täitumist rohkem GB-d.
+msg_cloud_storage_full	Selle poe pilvesalvestus on täis ({used} / {quota} GB). Varundamine jätkub; palun ostke jaotises «Pilvepood» rohkem GB-d.
+msg_cloud_copies_slowed	Selle aasta täielikud allalaadimised sellest poest pilvest on kasutatud: järgmised täielikud allalaadimised on aeglasemad, kuni plaan uueneb. Tavaline sünkroonimine ei muutu.
 msg_did_not_finish_a_page	„{name}“ ei lõpetanud lehte
 msg_did_not_finish_the_job	„{name}“ ei lõpetanud tööd
 msg_did_not_start_a_page	„{name}“ ei alustanud lehte
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager keeldus pilditö
 msg_android_printmanager_refused_the_job	Android PrintManager keeldus tööst
 msg_android_has_no_system_printer	Androidil pole köögitšekkide jaoks süsteemseid printeridraivereid — kasutage võrguaadressi (host:9100) jaotises Seaded → Printerid
 msg_android_print_service_is_only	Androidi printimisteenus on olemas ainult Androidis
-msg_app_template_is_not_offered	Rakenduse malli praegu ei pakuta
 msg_area_order_saved	Alade järjekord salvestatud
 msg_at_most_custom_bill_lines	Kõige rohkem {n} kohandatud arverida
 msg_at_most_custom_kot_lines	Kõige rohkem {n} kohandatud KOT-rida
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Pilvevarukoopia kustutamine…
 msg_device_gone	Seade on kadunud
 msg_diagnostics_level	Diagnostika tase: {level}
 msg_diagnostics_not_ready	Diagnostika pole valmis
-msg_downloaded_shelf_is_empty	Allalaaditud riiul on tühi
 msg_encode_webp	WebP kodeerimine: {e}
 msg_enter_seconds_as_a_number	Sisestage sekundid arvuna (3–60)
 msg_factor_must_be_a_number	Tegur peab olema arv > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Külalise nimi on kohustuslik
 msg_guests_can_t_be_negative	Külaliste arv ei saa olla negatiivne
 msg_guests_must_be_a_whole	Külaliste arv peab olema täisarv
 msg_icon_selected_tap_save_brand	Ikoon valitud — puudutage «Salvestage kaubamärk»
-msg_importing_the_menu_template_on	Menüümalli imporditakse poe seadmesse…
 msg_items_must_be_a_number	Kaupade arv peab olema arv (1–100)
 msg_local_wipe_done_cloud_delete	Kohalik kustutus tehtud; pilvest kustutamiseks on vaja sisselogitud seanssi
 msg_login_saved_for	Sisselogimine salvestatud: {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Makse QR eemaldatud
 msg_photo_selected	Foto valitud: {file}
 msg_pick_a_category_first	Valige esmalt kategooria
 msg_pick_a_party_first_parties	Valige esmalt osapool (vahekaart «Osapooled»)
-msg_pick_a_public_template	Valige avalik mall
 msg_pick_a_staff_member_to	Valige kopeeritav töötaja — mitte omanik
-msg_pick_a_template	Valige mall
 msg_pick_who_to_edit_first	Valige esmalt, keda muuta — seejärel «Eemalda valitud»
 msg_picker_cancelled	Valimine tühistatud
 msg_preset	Eelseadistus: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ei võtnud kogu tšekki vastu
 msg_empty_file	Tühi fail
 msg_unknown_guest_list	Tundmatu külaliste nimekiri '{other}'
 msg_party_not_found	Osapoolt ei leitud
-msg_unknown_menu_template	Tundmatu menüümall '{template_id}'
 msg_csv_must_be_utf_8	CSV peab olema UTF-8 tekst
 msg_unknown_bank_movement	Tundmatu pangakanne
 msg_branch_not_found	Filiaali ei leitud
 msg_only_owner_or_admin_can	Ajalugu saab kustutada ainult omanik või admin
 msg_that_item_is_no_longer	Seda üksust pole enam jaotises «Üksused»
-msg_private_code_must_be_digits	Privaatkood peab olema {PRIVATE_CODE_LEN} numbrit
-msg_private_code_must_be_digits_2	Privaatkood tohib sisaldada ainult numbreid
-msg_unsupported_catalogue_index_schema_want	Toetamata kataloogi indeksi skeem {n} (oodati {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Toetamata kataloogi manifesti skeem {n} (oodati {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Kataloogi manifestis puudub id
-msg_catalogue_manifest_missing_title	Kataloogi manifestis puudub pealkiri
-msg_template_id_required	Malli id on nõutud
-msg_unsafe_catalogue_path	Ebaturvaline kataloogi tee '{rel}'
-msg_download_state	allalaadimise olek: {e}
-msg_checksum_mismatch	Kontrollsumma ei klapi: {rel}
-msg_unsupported_items_index_schema_want	Toetamata üksuste indeksi skeem {n} (oodati {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Riiulipaketid on ainult avalikud
-msg_stub_template	ajutine mall: {e}
-msg_catalogue_manifest_missing_template	Kataloogi manifestis puudub mall
-msg_template_checksum_mismatch	Malli kontrollsumma ei klapi
-msg_no_template_json_in	Kaustas {path} pole faili template.json
 msg_currency_scale_overflow	Valuuta skaala ületäitumine
 msg_amount_overflow	Summa ületäitumine
 msg_money_overflow	Rahasumma ületäitumine
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Vigane summa
 msg_too_many_decimal_places	Liiga palju komakohti
 msg_invalid_percent	Vigane protsent
 msg_percent_must_be_between_0	Protsent peab olema vahemikus 0 kuni 100
-msg_this_template_is_for_not	See mall on mõeldud rakendusele {app}, mitte Khaynjole
-msg_this_template_needs_a_newer	See mall vajab uuemat Khaynjot — uuendage esmalt rakendust
 msg_windows_did_not_allow_it	Windows ei lubanud seda (administraatori päring lükati tagasi)
 msg_the_firewall_rule_was_not	Tulemüüri reeglit ei lisatud — küsige selle arvuti administraatorikonto haldajalt
 msg_no_admin_prompt_on_this	Selles arvutis pole administraatori päringut (pkexec: {e}) — avage tulemüüris TCP {DEFAULT_PORT} ja UDP {DISCOVERY_PORT}
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Kasutage numbreid, nt 1 kuni 20
 msg_add_at_most_200_tables	Lisage korraga kuni 200 lauda
 msg_stock_move_missing_id	stock.move id puudub
 msg_stock_ran_out_while_charging	Laovaru sai otsa toote {product_id} eest arveldamisel
-msg_read	Lugemine {path}: {e}
-msg_write	Kirjutamine {path}: {e}
-msg_only_the_owner_can_export	Poodi saab mallina eksportida ainult omanik
-msg_is_not_empty	{path} pole tühi
-msg_scheme_names_an_item_that	Skeem {scheme} viitab üksusele, mida pole enam menüüs
-msg_no_usable_template_json_in	Kaustas {path} pole kasutatavat faili template.json: {e}
-msg_tax_rate_must_be_between_2	Maksumäär {name}: peab olema vahemikus 0% kuni 100%
-msg_recipe_names_not_in_this	{dish}: retsept viitab üksusele {item} — seda pole selles mallis
-msg_scheme_no_item_named	Skeem {scheme}: üksust nimega {name} pole
-msg_shop_logo	Poe logo: {e}
-msg_unknown_staff_role	Tundmatu töötaja roll '{role}'
-msg_unknown_kot_slip_in_shop	Tundmatu kot_slip '{other}' failis shop_defaults.json
 msg_write_thumb	Pisipildi kirjutamine: {e}
 msg_type_the_amount_first	Sisestage esmalt summa
 msg_only_one_way_can_be	Tühjaks võib jätta ainult ühe viisi (see võtab ülejäänu)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Lisa ühikute teisendus
 msg_xtill_adjust_stock	Korrigeeri laoseisu
 msg_xtill_allergens	Allergeenid
 msg_xtill_amend_sales	Paranda müüke
-msg_xtill_apply_app_template	Rakenda rakenduse mall
-msg_xtill_apply_shop_defaults	Rakenda poe vaikeseaded
 msg_xtill_apply_start_template	Rakenda alustusmall
 msg_xtill_area_picker	Ala valija
 msg_xtill_ask_for_the_bill	Küsi arvet
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Vabasta laud
 msg_xtill_frequent_items_settings	Sagedaste toodete seaded
 msg_xtill_hold_course	Hoia käik kinni
 msg_xtill_import_a_branch_day	Impordi filiaali päev
-msg_xtill_import_a_menu_template	Impordi menüümall
 msg_xtill_import_aggregator_orders	Impordi koondtellimused
 msg_xtill_import_from_csv	Impordi CSV-st
-msg_xtill_import_the_menu_template	Impordi menüümall
 msg_xtill_import_transfer	Impordi ülekanne
 msg_xtill_issue_voucher	Väljasta vautšer
 msg_xtill_log_expenses	Kirjenda kulud
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Pood on Khaynjo Cloudist tagasi: alla laaditi {n} muudatu
 msg_cloud_restore_other_device	See pood on veel teises seadmes avatud. Kuni see seade peatub, võtab see vastu ainult selle muudatusi.
 msg_cloud_restore_downloading	Poe allalaadimine Khaynjo Cloudist…
 msg_cloud_restore_has_books	Sellel poel on siin juba oma raamatud, seega sinna ei saa teist poodi taastada.
+cloud_copy_heading	Pilvekoopia
+cloud_copy_help	Ainult omanik, poe Serveris. Need muudavad ainult pilvekoopiat; see seade hoiab kõike. Ajaloo tühjendamine eemaldab müügid, raamatud ja laoliikumised enne kuupäeva ning jätab laoseisu ja võlgade algsaldod. Maksuseadus võib nõuda dokumentide hoidmist aastaid (Indias tavaliselt 6–8): tehke esmalt varukoopia.
+cloud_clear_date_ph	Tühjenda pilve ajalugu enne (YYYY-MM-DD)
+cloud_ctl_pin_ph	Omaniku PIN
+cloud_ctl_confirm_ph	Sisestage nupul olevad sõnad
+cloud_clear_btn	Tühjenda ajalugu · CLEAR CLOUD
+cloud_photos_btn	Kustuta fotod · DELETE PHOTOS
+cloud_shop_btn	Kustuta pilvepood · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Ainult poe Server saab selle pilvekoopiat muuta.
+msg_cloud_ctl_pin	Pilvekoopia muutmiseks sisestage omaniku PIN.
+msg_cloud_ctl_type	Kinnitamiseks sisestage {word}.
+msg_cloud_ctl_busy	Teine seade kirjutab selle poe pilvekoopiat või muudatused on alles teel. Proovige minuti pärast uuesti.
+msg_cloud_ctl_working	Pilvekoopiaga töötatakse…
+msg_cloud_clear_already	Pilvekoopia on selle kuupäevani juba tühjendatud.
+msg_cloud_clear_date	Sisestage kuupäev kujul YYYY-MM-DD.
+msg_cloud_clear_done	Pilve ajalugu enne {day} tühjendatud: eemaldati {n} kirjet, vabanes {mb} MB. See seade hoiab kõike.
+msg_cloud_photos_done	Pilvest kustutati {n} fotot. Need jäävad sellesse seadmesse.
+msg_cloud_shop_done	Pilvepood kustutatud. See pood on pilvest välja logitud ja hoiab oma raamatuid siin.
+cloud_mode_restore	Taasta siin
+cloud_mode_view	Ainult vaatamine
+cloud_view_help	Ainult vaatamine loeb poodi pilvest üks ekraan korraga. Midagi ei muudeta ja midagi ei laadita sellesse seadmesse.
+cloud_view_day_ph	Päev (YYYY-MM-DD), tühi tänaseks
+cloud_view_prev	Eelmine päev
+cloud_view_next	Järgmine päev
+cloud_view_items_btn	Kaubad ja laoseis
+cloud_view_shops_btn	Teised poed
+cloud_view_title	{shop} · ainult vaatamine
+cloud_view_bills_hint	Päeva arved, uusimad ees. Puuduta ühte, et seda näha.
+view_takings	Arveid {n} · {amount}
+view_tax_in	Maks selles: {amount}
+view_voided	Tühistatud: arveid {n}, {amount}
+view_refunded	Tagastatud: arveid {n}, {amount}
+view_by_payment	Makseviisi järgi
+view_sold_most	Enim müüdud
+view_no_bills	Sel päeval arveid pole.
+view_more_bills	Näidatakse ainult {n} uusimat arvet.
+view_voided_word	Tühistatud
+view_refunded_word	Tagastatud
+view_by	Arve tegi {name}
+view_tax_word	Maks
+view_changes	Muudatused pärast arvet
+view_change_amend	Muudetud
+view_change_undo	Tagasi võetud
+view_no_items	Pilvekoopias pole veel kaupu.
+view_no_category	Kategooriata
+msg_view_reading	Loen pilvest…

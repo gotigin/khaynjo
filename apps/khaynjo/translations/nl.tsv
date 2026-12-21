@@ -26,7 +26,7 @@ settle_cash	Contant afrekenen
 settle_card	Met kaart afrekenen
 items	Menu & artikelen
 nav_items	Menu
-items_help	Tik op een artikel om te bewerken. «Nieuw artikel» wist het formulier. Zoek onze gerechten of typ eigen naam en foto, zet een prijs (0 mag), dan «Toevoegen». Al vastgelegde verkopen houden de naam waarmee ze in rekening zijn gebracht.
+items_help	Tik op een artikel om te bewerken. «Nieuw artikel» wist het formulier. Al vastgelegde verkopen houden de naam waarmee ze in rekening zijn gebracht.
 add_item	Artikel toevoegen
 new_item	Nieuw artikel
 adding_item	Nieuw artikel toevoegen
@@ -342,26 +342,6 @@ server_remove_pin_ph	Eigenaar-PIN om te verwijderen
 only_owner_remove_server	Alleen de Eigenaar mag een server verwijderen
 owner_pin_remove_server	Eigenaar-PIN vereist om deze server te verwijderen
 device_setup_help	Dit apparaat kan de winkel (Server) of een extra kassa (Client) zijn. Eén openen wist de andere niet. Een gekoppelde Client onthoudt de winkel — geen koppelcode bij elke herstart. Zonder Server opent «Back-up herstellen» de boeken uit een bestand dat je kiest (zelfde controles als Herstellen in Instellingen).
-app_template_heading	Winkelsjablonen
-app_template_blurb	Kies een startmenu. Overslaan laat een lege winkel.
-app_template_skip	Voorlopig overslaan
-app_template_status	Server klaar — importeer een sjabloon, of sla over
-app_template_importing	Toepassen van {title}…
-app_template_downloading	Sjabloon downloaden…
-app_template_download_progress	Downloaden… {p}% ({d} / {t})
-app_template_download_paused	Importeer opnieuw om verder te gaan — voltooide bestanden blijven bewaard
-app_template_public_hdr	Sjablonen
-app_template_public_hint	Open dit deel om de lijst te laden (eenmaal internet nodig).
-app_template_code_not_found	Sjabloon niet gevonden
-app_template_need_internet	Internet nodig om sjablonen te downloaden
-app_template_import_selected	Selectie importeren
-app_template_import	Importeren
-app_template_from_device	Importeren vanaf dit apparaat
-app_template_from_device_help	Kies een map met template.json (en eventueel shop_defaults.json).
-settings_app_tmpl_note	Opnieuw importeren wist verkopen, KOT's en grootboeken en past daarna de winkelinstellingen van het pakket toe. Sjablonen met alleen een menu: «Menu» → «Artikelsjablonen».
-app_template_wipe_warn	Dit wist de handelsgegevens in de boeken (verkopen, KOT's, grootboeken) en past de winkelinstellingen van het sjabloon toe. Menu en inrichting kunnen veranderen. Doorgaan?
-app_template_wipe_continue	Doorgaan
-app_template_wipe_cancel	Annuleren
 currency	Valuta
 backup	Back-up
 use	Gebruiken
@@ -465,15 +445,15 @@ copy_report	Rapport kopiëren
 counted_cash_ph	Geteld contant geld in lade
 country_tax	Land & belasting
 tax_chrome	Belastinglabels op kassa
-tax_chrome_help	Indien uit verbergt de bestelbalie de regels met GST-/belastingschatting en de tijdelijke aanduidingen voor GST in de prijs. Belastingtarieven en de instellingen voor Land en belasting blijven — zet labels op elk moment weer aan. Sommige winkelsjablonen starten met dit uit.
+tax_chrome_help	Indien uit verbergt de bestelbalie de regels met GST-/belastingschatting en de tijdelijke aanduidingen voor GST in de prijs. Belastingtarieven en de instellingen voor Land en belasting blijven — zet labels op elk moment weer aan.
 tax_chrome_on	Tonen
 tax_chrome_off	Verbergen
 tax_invoice_till	Belastingfactuur op kassa
-tax_invoice_help	Indien uit zijn rekeningen alleen kassabonnen en zijn de knoppen Belastingfactuur / Kassabon verborgen op de bestelbalie. Sommige winkelsjablonen starten met dit uit — zet Tonen op elk moment weer aan om opnieuw Belastingfactuur te kiezen.
+tax_invoice_help	Indien uit zijn rekeningen alleen kassabonnen en zijn de knoppen Belastingfactuur / Kassabon verborgen op de bestelbalie.
 tax_invoice_on	Tonen
 tax_invoice_off	Verbergen
 pay_methods	Betalingsmethoden
-pay_methods_help	Welke knoppen verschijnen bij Betaling ontvangen. Contant blijft altijd. Sommige winkelsjablonen starten met alleen Contant — zet UPI / Kaart / Krediet / Splitsen hier weer aan.
+pay_methods_help	Welke knoppen verschijnen bij Betaling ontvangen. Contant blijft altijd.
 create_backup	Back-up maken
 credit_limit_heading	Kredietlimiet (gekozen / genoemde partij)
 delete_party	Geselecteerde partij verwijderen
@@ -1023,7 +1003,6 @@ floor_in_kitchen	In de keuken
 floor_eating	Aan het eten
 new_category_row	Nieuwe categorie — aangemaakt bij opslaan
 your_category	Uw categorie
-suggested_category	Voorstel — uit onze gerechten
 category_search_ph	Categorie — zoek de uwe of typ een nieuwe
 line_sent_state	Naar de keuken gestuurd
 cancel_item_short	Annuleren
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Prijs ({tax} inbegrepen)
 cancel_needs_table	Open deze bestelling via de Zaal (een tafel) om na de keuken te annuleren — balie-KOT blijven tot betaling op het ticket
 taxable_value	Belastbare waarde
 gst_inside_price_note	({tax} inbegrepen)
-template_need_download	Download de openbare fotoplank met gerechten (~1.459 gerechten) en importeer daarna ontbrekende namen in je menu.
-template_info	{c} categorieën en {d} gerechten met foto's, klaar om toe te voegen. Prijs ₹0 — stel later je eigen prijs in.
-template_importing	Menu wordt geïmporteerd…
 template_import_progress	Importeren… {d}/{t}
-template_done	Alle gerechten uit het sjabloon staan op je menu.
-template_imported	{d} gerechten en {c} categorieën toegevoegd — stel de prijzen hier in
-client_template_imported	{d} gerechten en {c} categorieën uit {title} toegevoegd
 resv_heading	Reserveringen
 resv_name_ph	Naam gast
 resv_phone_ph	Telefoon (optioneel)
@@ -1243,9 +1216,6 @@ money_lane_bill	Factuur: {lane}
 sel_copy	Kopiëren
 sel_select_all	Alles selecteren
 sel_copied	Gekopieerd
-items_tmpl_khaynjo	Khaynjo-artikelsjabloon
-items_tmpl_named	{name}-sjabloon
-app_tmpl_named	{name}-appsjabloon
 stamp_on	Stempel: opgeslagen
 pay_qr_on	Betaal-QR: opgeslagen
 pay_qr_off	Betaal-QR: geen
@@ -1254,9 +1224,6 @@ printers_found_none	Geen printers gevonden.
 nav_loading	Laden…
 kot_copy_from	Kopiëren van
 kot_copy_from_help	Kopieert de grootte, dikte en uitlijning van elke regel van die soort naar deze. Deze soort houdt zijn eigen banner, artikelvoorvoegsel en doorhaling. Sla het KOT-formaat op om het te behouden.
-items_tmpl_heading	Artikelsjablonen
-items_tmpl_help	Gerechten, categorieën en foto's voor je menu. Winkelinstellingen en personeel blijven zoals ze zijn.
-public_tmpl_help	Startmenu's die iedereen kan downloaden. Eenmaal internet nodig.
 msg_storage_not_ready	Opslag niet gereed
 msg_storage_restart	Opslag niet gereed — start de app opnieuw
 msg_staff_name_needed	Typ de naam of gebruikersnaam van een medewerker, of kies uit de lijst
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Van {n} wijziging(en) is nog geen back-up gemaakt.
 msg_cloud_waiting_to_apply	{n} cloudwijziging(en) wachten om te worden toegepast.
 msg_cloud_unsent_and_waiting	{unsent} lokaal niet verzonden, {n} wachten op toepassing vanuit de cloud.
 msg_cloud_sync_sent_received	Cloudsynchronisatie: verzonden {n} · ontvangen {total} · {state}
-msg_cloud_plan_live_size	Live-cloud · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Live-cloud · {gb} GB
 msg_cloud_plan_live	Live-cloud
 msg_cloud_plan_paid_until	Cloudabonnement van deze winkel: {plan}, betaald tot {date}.
 msg_cloud_plan_open_ended	Cloudabonnement van deze winkel: {plan}.
 msg_cloud_plan_in_grace	Het cloudabonnement van deze winkel is op {date} afgelopen. Er wordt nog korte tijd een back-up gemaakt; verleng het via «Cloudwinkel».
+msg_cloud_storage_near	De cloudopslag van deze winkel is bijna vol ({used} van {quota} GB). Koop meer GB via «Cloudwinkel» voordat hij vol is.
+msg_cloud_storage_full	De cloudopslag van deze winkel is vol ({used} van {quota} GB). Back-ups gaan door; koop meer GB via «Cloudwinkel».
+msg_cloud_copies_slowed	De volledige downloads van deze winkel uit de cloud zijn voor dit jaar op: verdere volledige downloads zijn trager tot het abonnement wordt verlengd. Gewone synchronisatie blijft hetzelfde.
 msg_did_not_finish_a_page	“{name}” heeft een pagina niet afgemaakt
 msg_did_not_finish_the_job	“{name}” heeft de printopdracht niet afgemaakt
 msg_did_not_start_a_page	“{name}” is niet aan een pagina begonnen
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager weigerde de afbe
 msg_android_printmanager_refused_the_job	Android PrintManager weigerde de printopdracht
 msg_android_has_no_system_printer	Android heeft geen systeemprinterstuurprogramma's voor keukenbonnen — gebruik een netwerkadres (host:9100) in Instellingen → Printers van dit apparaat
 msg_android_print_service_is_only	De Android-printservice is er alleen op Android
-msg_app_template_is_not_offered	Deze app-sjabloon wordt nu niet aangeboden
 msg_area_order_saved	Volgorde van de zones opgeslagen
 msg_at_most_custom_bill_lines	Hoogstens {n} eigen rekeningregels
 msg_at_most_custom_kot_lines	Hoogstens {n} eigen KOT-regels
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Cloudback-up verwijderen…
 msg_device_gone	Apparaat verdwenen
 msg_diagnostics_level	Diagnoseniveau: {level}
 msg_diagnostics_not_ready	Diagnose niet gereed
-msg_downloaded_shelf_is_empty	De gedownloade plank is leeg
 msg_encode_webp	WebP coderen: {e}
 msg_enter_seconds_as_a_number	Voer de seconden in als getal (3–60)
 msg_factor_must_be_a_number	Factor moet een getal > 0 zijn
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Naam van de gast vereist
 msg_guests_can_t_be_negative	Aantal gasten kan niet negatief zijn
 msg_guests_must_be_a_whole	Aantal gasten moet een geheel getal zijn
 msg_icon_selected_tap_save_brand	Pictogram gekozen — tik op «Merk opslaan»
-msg_importing_the_menu_template_on	Menusjabloon wordt geïmporteerd op het apparaat van de zaak…
 msg_items_must_be_a_number	Artikelen moet een getal zijn (1–100)
 msg_local_wipe_done_cloud_delete	Lokaal gewist; verwijderen in de cloud vereist een aangemelde sessie
 msg_login_saved_for	Login opgeslagen voor {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Betaal-QR gewist
 msg_photo_selected	Foto gekozen: {file}
 msg_pick_a_category_first	Kies eerst een categorie
 msg_pick_a_party_first_parties	Kies eerst een relatie (tabblad «Relaties»)
-msg_pick_a_public_template	Kies een openbare sjabloon
 msg_pick_a_staff_member_to	Kies een medewerker om te kopiëren — niet de eigenaar
-msg_pick_a_template	Kies een sjabloon
 msg_pick_who_to_edit_first	Kies eerst wie u wilt bewerken — dan «Geselecteerde verwijderen»
 msg_picker_cancelled	Kiezer geannuleerd
 msg_preset	Voorinstelling: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} heeft niet de hele bon aangenomen
 msg_empty_file	Leeg bestand
 msg_unknown_guest_list	Onbekende gastenlijst '{other}'
 msg_party_not_found	Relatie niet gevonden
-msg_unknown_menu_template	Onbekend menusjabloon '{template_id}'
 msg_csv_must_be_utf_8	CSV moet UTF-8-tekst zijn
 msg_unknown_bank_movement	Onbekende bankmutatie
 msg_branch_not_found	Filiaal niet gevonden
 msg_only_owner_or_admin_can	Alleen «Eigenaar» of «Admin» kan de geschiedenis wissen
 msg_that_item_is_no_longer	Dat artikel staat niet meer bij «Artikelen»
-msg_private_code_must_be_digits	De privécode moet {PRIVATE_CODE_LEN} cijfers hebben
-msg_private_code_must_be_digits_2	De privécode mag alleen cijfers bevatten
-msg_unsupported_catalogue_index_schema_want	Niet-ondersteund schema van de catalogusindex: {n} (verwacht {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Niet-ondersteund schema van het catalogusmanifest: {n} (verwacht {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Het catalogusmanifest mist een id
-msg_catalogue_manifest_missing_title	Het catalogusmanifest mist een titel
-msg_template_id_required	Sjabloon-id is verplicht
-msg_unsafe_catalogue_path	Onveilig cataloguspad '{rel}'
-msg_download_state	downloadstatus: {e}
-msg_checksum_mismatch	Controlesom klopt niet: {rel}
-msg_unsupported_items_index_schema_want	Niet-ondersteund schema van de artikelindex: {n} (verwacht {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Schappakketten zijn alleen openbaar
-msg_stub_template	voorlopig sjabloon: {e}
-msg_catalogue_manifest_missing_template	Het catalogusmanifest mist een sjabloon
-msg_template_checksum_mismatch	Controlesom van het sjabloon klopt niet
-msg_no_template_json_in	Geen template.json in {path}
 msg_currency_scale_overflow	Overloop in de valutaschaal
 msg_amount_overflow	Bedrag te groot (overloop)
 msg_money_overflow	Geldbedrag te groot (overloop)
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Ongeldig bedrag
 msg_too_many_decimal_places	Te veel decimalen
 msg_invalid_percent	Ongeldig percentage
 msg_percent_must_be_between_0	Het percentage moet tussen 0 en 100 liggen
-msg_this_template_is_for_not	Dit sjabloon is voor {app}, niet voor Khaynjo
-msg_this_template_needs_a_newer	Dit sjabloon vraagt een nieuwere Khaynjo — werk eerst de app bij
 msg_windows_did_not_allow_it	Windows stond het niet toe (de beheerdersvraag werd geweigerd)
 msg_the_firewall_rule_was_not	De firewallregel is niet toegevoegd — vraag het aan wie het beheerdersaccount van deze pc heeft
 msg_no_admin_prompt_on_this	Geen beheerdersvraag op deze computer (pkexec: {e}) — open TCP {DEFAULT_PORT} en UDP {DISCOVERY_PORT} in de firewall
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Gebruik getallen zoals 1 tot 20
 msg_add_at_most_200_tables	Voeg hoogstens 200 tafels tegelijk toe
 msg_stock_move_missing_id	stock.move mist een id
 msg_stock_ran_out_while_charging	De voorraad raakte op tijdens het afrekenen van {product_id}
-msg_read	Lezen van {path}: {e}
-msg_write	Schrijven naar {path}: {e}
-msg_only_the_owner_can_export	Alleen de «Eigenaar» kan de zaak als sjabloon exporteren
-msg_is_not_empty	{path} is niet leeg
-msg_scheme_names_an_item_that	Regeling {scheme} noemt een artikel dat niet meer op het menu staat
-msg_no_usable_template_json_in	Geen bruikbare template.json in {path}: {e}
-msg_tax_rate_must_be_between_2	Belastingtarief {name}: moet tussen 0% en 100% liggen
-msg_recipe_names_not_in_this	{dish}: het recept noemt {item} — niet in dit sjabloon
-msg_scheme_no_item_named	Regeling {scheme}: geen artikel met de naam {name}
-msg_shop_logo	Logo van de zaak: {e}
-msg_unknown_staff_role	Onbekende personeelsrol '{role}'
-msg_unknown_kot_slip_in_shop	Onbekende kot_slip '{other}' in shop_defaults.json
 msg_write_thumb	Miniatuur schrijven: {e}
 msg_type_the_amount_first	Typ eerst het bedrag
 msg_only_one_way_can_be	Maar één betaalwijze mag leeg blijven (die krijgt de rest)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Eenheidsomrekening toevoegen
 msg_xtill_adjust_stock	Voorraad aanpassen
 msg_xtill_allergens	Allergenen
 msg_xtill_amend_sales	Verkopen wijzigen
-msg_xtill_apply_app_template	App-sjabloon toepassen
-msg_xtill_apply_shop_defaults	Standaardinstellingen van de zaak toepassen
 msg_xtill_apply_start_template	Startsjabloon toepassen
 msg_xtill_area_picker	Gebiedskiezer
 msg_xtill_ask_for_the_bill	Rekening vragen
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Tafel vrijgeven
 msg_xtill_frequent_items_settings	Instellingen vaak gebruikte artikelen
 msg_xtill_hold_course	Gang aanhouden
 msg_xtill_import_a_branch_day	Een vestigingsdag importeren
-msg_xtill_import_a_menu_template	Een menusjabloon importeren
 msg_xtill_import_aggregator_orders	Aggregator-bestellingen importeren
 msg_xtill_import_from_csv	Importeren uit CSV
-msg_xtill_import_the_menu_template	Het menusjabloon importeren
 msg_xtill_import_transfer	Overboeking importeren
 msg_xtill_issue_voucher	Voucher uitgeven
 msg_xtill_log_expenses	Uitgaven boeken
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	De winkel is terug uit Khaynjo Cloud: {n} wijziging(en) g
 msg_cloud_restore_other_device	Deze winkel is nog open op een ander apparaat. Totdat dat apparaat stopt, ontvangt dit apparaat alleen de wijzigingen ervan.
 msg_cloud_restore_downloading	Winkel wordt gedownload uit Khaynjo Cloud…
 msg_cloud_restore_has_books	Deze winkel heeft hier al een eigen boekhouding, dus er kan geen andere winkel in worden hersteld.
+cloud_copy_heading	Cloudkopie
+cloud_copy_help	Alleen de eigenaar, op de Server van de winkel. Dit wijzigt alleen de cloudkopie; dit apparaat bewaart alles. Geschiedenis wissen verwijdert verkopen, grootboeken en voorraadbewegingen vóór de datum en bewaart beginsaldi voor voorraad en openstaande bedragen. De belastingwet kan vereisen dat gegevens jaren bewaard worden (in India meestal 6–8): maak eerst een back-up.
+cloud_clear_date_ph	Cloudgeschiedenis wissen vóór (YYYY-MM-DD)
+cloud_ctl_pin_ph	Pincode van de eigenaar
+cloud_ctl_confirm_ph	Typ de woorden op de knop
+cloud_clear_btn	Geschiedenis wissen · CLEAR CLOUD
+cloud_photos_btn	Foto's verwijderen · DELETE PHOTOS
+cloud_shop_btn	Cloudwinkel verwijderen · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Alleen de Server van de winkel kan de cloudkopie wijzigen.
+msg_cloud_ctl_pin	Voer de pincode van de eigenaar in om de cloudkopie te wijzigen.
+msg_cloud_ctl_type	Typ {word} om te bevestigen.
+msg_cloud_ctl_busy	Een ander apparaat schrijft de cloudkopie van deze winkel, of wijzigingen zijn nog onderweg. Probeer het over een minuut opnieuw.
+msg_cloud_ctl_working	Bezig met de cloudkopie…
+msg_cloud_clear_already	De cloudkopie is al gewist tot die datum.
+msg_cloud_clear_date	Voer de datum in als YYYY-MM-DD.
+msg_cloud_clear_done	Cloudgeschiedenis vóór {day} gewist: {n} items verwijderd, {mb} MB vrijgemaakt. Dit apparaat bewaart alles.
+msg_cloud_photos_done	{n} foto's uit de cloud verwijderd. Ze blijven op dit apparaat.
+msg_cloud_shop_done	Cloudwinkel verwijderd. Deze winkel is uitgelogd uit de cloud en bewaart zijn boeken hier.
+cloud_mode_restore	Hier herstellen
+cloud_mode_view	Alleen bekijken
+cloud_view_help	Alleen bekijken leest de winkel scherm voor scherm uit de cloud. Er verandert niets en er wordt niets naar dit apparaat gedownload.
+cloud_view_day_ph	Dag (YYYY-MM-DD), leeg voor vandaag
+cloud_view_prev	Vorige dag
+cloud_view_next	Volgende dag
+cloud_view_items_btn	Artikelen en voorraad
+cloud_view_shops_btn	Andere winkels
+cloud_view_title	{shop} · alleen bekijken
+cloud_view_bills_hint	Bonnen van de dag, nieuwste eerst. Tik op een bon om hem te zien.
+view_takings	{n} bonnen · {amount}
+view_tax_in	Belasting erin: {amount}
+view_voided	Geannuleerd: {n} bonnen, {amount}
+view_refunded	Terugbetaald: {n} bonnen, {amount}
+view_by_payment	Per betaalwijze
+view_sold_most	Best verkocht
+view_no_bills	Geen bonnen op deze dag.
+view_more_bills	Alleen de nieuwste {n} bonnen staan in de lijst.
+view_voided_word	Geannuleerd
+view_refunded_word	Terugbetaald
+view_by	Afgerekend door {name}
+view_tax_word	Belasting
+view_changes	Wijzigingen na de bon
+view_change_amend	Gewijzigd
+view_change_undo	Ongedaan gemaakt
+view_no_items	Nog geen artikelen in de cloudkopie.
+view_no_category	Geen categorie
+msg_view_reading	Lezen uit de cloud…

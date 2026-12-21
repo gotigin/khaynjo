@@ -1100,6 +1100,8 @@ pub async fn destroy_book_copy(pool: &PgPool, books_id: Uuid) -> Result<bool, sq
         "DELETE FROM book_events WHERE books_id = $1",
         "DELETE FROM writer_leases WHERE books_id = $1",
         "DELETE FROM devices WHERE books_id = $1 AND revoked_at IS NULL",
+        // Nothing stored any more. What was sent this year still counts.
+        "UPDATE shop_usage SET stored_bytes = 0, updated_at = now() WHERE books_id = $1",
     ] {
         sqlx::query(sql).bind(books_id).execute(&mut *tx).await?;
     }

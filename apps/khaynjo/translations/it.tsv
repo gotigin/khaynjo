@@ -26,7 +26,7 @@ settle_cash	Incassa contanti
 settle_card	Incassa carta
 items	Menu e articoli
 nav_items	Menu
-items_help	Tocca un articolo per modificarlo. «Nuovo articolo» svuota il modulo. Cerca i nostri piatti o digita nome e foto tuoi, imposta un prezzo (0 va bene), poi «Aggiungi». Le vendite già registrate tengono il nome con cui sono state addebitate.
+items_help	Tocca un articolo per modificarlo. «Nuovo articolo» svuota il modulo. Le vendite già registrate tengono il nome con cui sono state addebitate.
 add_item	Aggiungi articolo
 new_item	Nuovo articolo
 adding_item	Aggiunta articolo
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN Titolare per rimuovere
 only_owner_remove_server	Solo il Titolare può rimuovere un server
 owner_pin_remove_server	Serve il PIN Titolare per rimuovere questo server
 device_setup_help	Questo dispositivo può essere il negozio (Server) o una cassa extra (Client). Aprirne uno non cancella l’altro. Un Client abbinato ricorda il negozio — niente codice di abbinamento a ogni riavvio. Senza Server ancora, «Ripristina backup» apre i libri da un file che scegli (stessi controlli di Ripristina in Impostazioni).
-app_template_heading	Modelli negozio
-app_template_blurb	Scegli un menu di partenza. Salta lascia un negozio vuoto.
-app_template_skip	Salta per ora
-app_template_status	Server pronto — importa un modello o salta
-app_template_importing	Applicazione di {title}…
-app_template_downloading	Download del modello…
-app_template_download_progress	Download in corso… {p}% ({d} / {t})
-app_template_download_paused	Importa di nuovo per riprendere — i file completati restano
-app_template_public_hdr	Modelli
-app_template_public_hint	Apri questa sezione per caricare l'elenco (internet una volta).
-app_template_code_not_found	Modello non trovato
-app_template_need_internet	Serve internet per scaricare i modelli
-app_template_import_selected	Importa selezionato
-app_template_import	Importa
-app_template_from_device	Importa da questo dispositivo
-app_template_from_device_help	Scegli una cartella che contiene template.json (e, se c'è, shop_defaults.json).
-settings_app_tmpl_note	Una nuova importazione cancella vendite, KOT e partitari, poi applica le impostazioni negozio del pacchetto. Modelli solo menu: «Menu» → «Modelli di articoli».
-app_template_wipe_warn	Questo cancella i dati di movimento dei libri (vendite, KOT, partitari) e applica le impostazioni negozio del modello. Menu e configurazione possono cambiare. Continuare?
-app_template_wipe_continue	Continua
-app_template_wipe_cancel	Annulla
 currency	Valuta
 backup	Backup
 use	Usa
@@ -465,15 +445,15 @@ copy_report	Copia report
 counted_cash_ph	Contanti contati in cassa
 country_tax	Paese e tasse
 tax_chrome	Etichette fiscali sulla cassa
-tax_chrome_help	Quando è disattivato, il banco ordini nasconde le righe di stima GST/imposte e i segnaposto GST incluso nel prezzo. Le aliquote e le impostazioni Paese e imposte restano — riattiva le etichette quando vuoi. Alcuni modelli negozio partono con questa opzione disattivata.
+tax_chrome_help	Quando è disattivato, il banco ordini nasconde le righe di stima GST/imposte e i segnaposto GST incluso nel prezzo. Le aliquote e le impostazioni Paese e imposte restano — riattiva le etichette quando vuoi.
 tax_chrome_on	Mostra
 tax_chrome_off	Nascondi
 tax_invoice_till	Fattura fiscale sulla cassa
-tax_invoice_help	Quando è disattivato, i conti sono solo ricevute in contanti e i pulsanti Fattura fiscale / Ricevuta in contanti sono nascosti sul banco ordini. Alcuni modelli negozio partono con questa opzione disattivata — riattiva Mostra quando vuoi per scegliere di nuovo Fattura fiscale.
+tax_invoice_help	Quando è disattivato, i conti sono solo ricevute in contanti e i pulsanti Fattura fiscale / Ricevuta in contanti sono nascosti sul banco ordini.
 tax_invoice_on	Mostra
 tax_invoice_off	Nascondi
 pay_methods	Metodi di pagamento
-pay_methods_help	Quali pulsanti compaiono in Incassa. Il contante resta sempre. Alcuni modelli negozio partono solo con Contanti — riattiva qui UPI / Carta / Credito / Dividi.
+pay_methods_help	Quali pulsanti compaiono in Incassa. Il contante resta sempre.
 create_backup	Crea backup
 credit_limit_heading	Limite di credito (parte selezionata / nominata)
 delete_party	Elimina parte selezionata
@@ -1023,7 +1003,6 @@ floor_in_kitchen	In cucina
 floor_eating	Stanno mangiando
 new_category_row	Nuova categoria — creata al salvataggio
 your_category	La tua categoria
-suggested_category	Suggerita — dai nostri piatti
 category_search_ph	Categoria — cerca la tua o scrivine una nuova
 line_sent_state	Inviato in cucina
 cancel_item_short	Annulla
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Prezzo ({tax} incluso)
 cancel_needs_table	Apri questo ordine da Sala (un tavolo) per annullare dopo la cucina — i KOT del banco restano sul ticket fino al pagamento
 taxable_value	Imponibile
 gst_inside_price_note	({tax} incluso)
-template_need_download	Scarica lo scaffale pubblico di foto dei piatti (~1.459 piatti), poi importa nel tuo menu i nomi mancanti.
-template_info	{c} categorie e {d} piatti con foto, pronti da aggiungere. Prezzo ₹0 — imposta il tuo dopo.
-template_importing	Importazione menu…
 template_import_progress	Importazione… {d}/{t}
-template_done	Tutti i piatti del modello sono nel tuo menu.
-template_imported	Aggiunti {d} piatti e {c} categorie — imposta i prezzi in questa schermata
-client_template_imported	Aggiunti {d} piatti e {c} categorie da {title}
 resv_heading	Prenotazioni
 resv_name_ph	Nome dell'ospite
 resv_phone_ph	Telefono (facoltativo)
@@ -1243,9 +1216,6 @@ money_lane_bill	Fattura: {lane}
 sel_copy	Copia
 sel_select_all	Seleziona tutto
 sel_copied	Copiato
-items_tmpl_khaynjo	Modello articoli Khaynjo
-items_tmpl_named	Modello {name}
-app_tmpl_named	Modello app {name}
 stamp_on	Timbro: in file
 pay_qr_on	QR di pagamento: in file
 pay_qr_off	QR di pagamento: nessuno
@@ -1254,9 +1224,6 @@ printers_found_none	Nessuna stampante trovata.
 nav_loading	Caricamento…
 kot_copy_from	Copia da
 kot_copy_from_help	Copia dimensione, spessore e allineamento di ogni riga da quel tipo a questo. Questo tipo mantiene il proprio banner, prefisso articolo e barrato. Salva il formato KOT per conservarlo.
-items_tmpl_heading	Modelli di articoli
-items_tmpl_help	Piatti, categorie e foto per il tuo menu. Impostazioni del negozio e personale restano invariati.
-public_tmpl_help	Menu iniziali che chiunque può scaricare. Serve internet una volta.
 msg_storage_not_ready	Archivio non disponibile
 msg_storage_restart	Archivio non disponibile — riavvia l'app
 msg_staff_name_needed	Scrivi il nome o il nome utente di un membro del personale, oppure scegli dall'elenco
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Cambiamenti non ancora salvati nel backup: {n}.
 msg_cloud_waiting_to_apply	Cambiamenti dal cloud in attesa di essere applicati: {n}.
 msg_cloud_unsent_and_waiting	{unsent} non inviati in locale, {n} in attesa di essere applicati dal cloud.
 msg_cloud_sync_sent_received	Sincronizzazione cloud: inviati {n} · ricevuti {total} · {state}
-msg_cloud_plan_live_size	Cloud in tempo reale · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Cloud in tempo reale · {gb} GB
 msg_cloud_plan_live	Cloud in tempo reale
 msg_cloud_plan_paid_until	Piano cloud di questo negozio: {plan}, pagato fino al {date}.
 msg_cloud_plan_open_ended	Piano cloud di questo negozio: {plan}.
 msg_cloud_plan_in_grace	Il piano cloud di questo negozio è terminato il {date}. Il backup continua ancora per poco; rinnovalo da Negozio cloud.
+msg_cloud_storage_near	Lo spazio cloud di questo negozio è quasi pieno ({used} di {quota} GB). Acquista altri GB da Negozio cloud prima che si riempia.
+msg_cloud_storage_full	Lo spazio cloud di questo negozio è pieno ({used} di {quota} GB). Il backup continua; acquista altri GB da Negozio cloud.
+msg_cloud_copies_slowed	I download completi di questo negozio dal cloud per quest'anno sono esauriti: i successivi download completi sono più lenti fino al rinnovo del piano. La sincronizzazione normale non è interessata.
 msg_did_not_finish_a_page	«{name}» non ha finito una pagina
 msg_did_not_finish_the_job	«{name}» non ha finito il lavoro
 msg_did_not_start_a_page	«{name}» non ha iniziato una pagina
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager ha rifiutato la 
 msg_android_printmanager_refused_the_job	Android PrintManager ha rifiutato la stampa
 msg_android_has_no_system_printer	Android non ha driver di stampa di sistema per gli scontrini della cucina — usa un indirizzo di rete (host:9100) in «Impostazioni → Stampanti»
 msg_android_print_service_is_only	Il servizio di stampa Android esiste solo su Android
-msg_app_template_is_not_offered	Il modello dell'app non è disponibile ora
 msg_area_order_saved	Ordine delle aree salvato
 msg_at_most_custom_bill_lines	Al massimo {n} righe personalizzate sul conto
 msg_at_most_custom_kot_lines	Al massimo {n} righe KOT personalizzate
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Eliminazione del backup cloud…
 msg_device_gone	Dispositivo scomparso
 msg_diagnostics_level	Livello di diagnostica: {level}
 msg_diagnostics_not_ready	Diagnostica non pronta
-msg_downloaded_shelf_is_empty	Lo scaffale dei download è vuoto
 msg_encode_webp	Codifica WebP: {e}
 msg_enter_seconds_as_a_number	Inserisci i secondi come numero (3–60)
 msg_factor_must_be_a_number	Il fattore deve essere un numero > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Serve il nome dell'ospite
 msg_guests_can_t_be_negative	Gli ospiti non possono essere negativi
 msg_guests_must_be_a_whole	Gli ospiti devono essere un numero intero
 msg_icon_selected_tap_save_brand	Icona selezionata — tocca «Salva marchio»
-msg_importing_the_menu_template_on	Importazione del modello di menu sul dispositivo del negozio…
 msg_items_must_be_a_number	Gli articoli devono essere un numero (1–100)
 msg_local_wipe_done_cloud_delete	Cancellazione locale fatta; l'eliminazione nel cloud richiede una sessione con accesso
 msg_login_saved_for	Accesso salvato per {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR di pagamento rimosso
 msg_photo_selected	Foto selezionata: {file}
 msg_pick_a_category_first	Scegli prima una categoria
 msg_pick_a_party_first_parties	Scegli prima un contatto (scheda «Contatti»)
-msg_pick_a_public_template	Scegli un modello pubblico
 msg_pick_a_staff_member_to	Scegli un membro del personale da copiare — non il «Titolare»
-msg_pick_a_template	Scegli un modello
 msg_pick_who_to_edit_first	Scegli prima chi modificare — poi «Rimuovi selezionato»
 msg_picker_cancelled	Scelta annullata
 msg_preset	Predefinito: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} non ha accettato tutto lo scontrino
 msg_empty_file	File vuoto
 msg_unknown_guest_list	Lista ospiti sconosciuta '{other}'
 msg_party_not_found	Contatto non trovato
-msg_unknown_menu_template	Modello di menu sconosciuto '{template_id}'
 msg_csv_must_be_utf_8	Il CSV deve essere testo UTF-8
 msg_unknown_bank_movement	Movimento bancario sconosciuto
 msg_branch_not_found	Filiale non trovata
 msg_only_owner_or_admin_can	Solo il Titolare o l'Amministratore può cancellare lo storico
 msg_that_item_is_no_longer	Quell'articolo non è più in «Articoli»
-msg_private_code_must_be_digits	Il codice privato deve avere {PRIVATE_CODE_LEN} cifre
-msg_private_code_must_be_digits_2	Il codice privato deve contenere solo cifre
-msg_unsupported_catalogue_index_schema_want	Schema dell'indice del catalogo {n} non supportato (serve {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Schema del manifest del catalogo {n} non supportato (serve {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Manca l'id nel manifest del catalogo
-msg_catalogue_manifest_missing_title	Manca il titolo nel manifest del catalogo
-msg_template_id_required	Id del modello obbligatorio
-msg_unsafe_catalogue_path	Percorso del catalogo non sicuro '{rel}'
-msg_download_state	stato del download: {e}
-msg_checksum_mismatch	Checksum non corrispondente: {rel}
-msg_unsupported_items_index_schema_want	Schema dell'indice articoli {n} non supportato (serve {SCHEMA_V1})
-msg_shelf_packs_are_public_only	I pacchetti dello scaffale sono solo pubblici
-msg_stub_template	modello provvisorio: {e}
-msg_catalogue_manifest_missing_template	Manca il modello nel manifest del catalogo
-msg_template_checksum_mismatch	Checksum del modello non corrispondente
-msg_no_template_json_in	Nessun template.json in {path}
 msg_currency_scale_overflow	Overflow della scala di valuta
 msg_amount_overflow	Importo troppo grande (overflow)
 msg_money_overflow	Somma di denaro troppo grande (overflow)
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Importo non valido
 msg_too_many_decimal_places	Troppe cifre decimali
 msg_invalid_percent	Percentuale non valida
 msg_percent_must_be_between_0	La percentuale deve essere tra 0 e 100
-msg_this_template_is_for_not	Questo modello è per {app}, non per Khaynjo
-msg_this_template_needs_a_newer	Questo modello richiede un Khaynjo più recente — aggiorna prima l'app
 msg_windows_did_not_allow_it	Windows non l'ha consentito (la richiesta di amministratore è stata rifiutata)
 msg_the_firewall_rule_was_not	La regola del firewall non è stata aggiunta — chiedi a chi gestisce l'account amministratore di questo PC
 msg_no_admin_prompt_on_this	Nessuna richiesta di amministratore su questo computer (pkexec: {e}) — apri TCP {DEFAULT_PORT} e UDP {DISCOVERY_PORT} nel suo firewall
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Usa numeri come da 1 a 20
 msg_add_at_most_200_tables	Aggiungi al massimo 200 tavoli alla volta
 msg_stock_move_missing_id	stock.move senza id
 msg_stock_ran_out_while_charging	Scorta esaurita durante l'addebito di {product_id}
-msg_read	Lettura di {path}: {e}
-msg_write	Scrittura di {path}: {e}
-msg_only_the_owner_can_export	Solo il Titolare può esportare il locale come modello
-msg_is_not_empty	{path} non è vuoto
-msg_scheme_names_an_item_that	L'offerta {scheme} cita un articolo che non è più nel menu
-msg_no_usable_template_json_in	Nessun template.json utilizzabile in {path}: {e}
-msg_tax_rate_must_be_between_2	Aliquota {name}: deve essere tra 0% e 100%
-msg_recipe_names_not_in_this	{dish}: la ricetta cita {item} — non presente in questo modello
-msg_scheme_no_item_named	Offerta {scheme}: nessun articolo chiamato {name}
-msg_shop_logo	Logo del locale: {e}
-msg_unknown_staff_role	Ruolo del personale sconosciuto '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip sconosciuto '{other}' in shop_defaults.json
 msg_write_thumb	Scrittura miniatura: {e}
 msg_type_the_amount_first	Digita prima l'importo
 msg_only_one_way_can_be	Solo un metodo può restare vuoto (prende il resto)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Aggiungi conversione unità
 msg_xtill_adjust_stock	Rettifica scorte
 msg_xtill_allergens	Allergeni
 msg_xtill_amend_sales	Modifica vendite
-msg_xtill_apply_app_template	Applica modello app
-msg_xtill_apply_shop_defaults	Applica impostazioni predefinite del negozio
 msg_xtill_apply_start_template	Applica modello iniziale
 msg_xtill_area_picker	Selettore area
 msg_xtill_ask_for_the_bill	Chiedi il conto
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Libera il tavolo
 msg_xtill_frequent_items_settings	Impostazioni articoli frequenti
 msg_xtill_hold_course	Trattieni portata
 msg_xtill_import_a_branch_day	Importa una giornata filiale
-msg_xtill_import_a_menu_template	Importa un modello di menu
 msg_xtill_import_aggregator_orders	Importa ordini aggregatori
 msg_xtill_import_from_csv	Importa da CSV
-msg_xtill_import_the_menu_template	Importa il modello di menu
 msg_xtill_import_transfer	Importa trasferimento
 msg_xtill_issue_voucher	Emetti buono
 msg_xtill_log_expenses	Registra spese
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Il negozio è tornato da Khaynjo Cloud: {n} modifica/e sc
 msg_cloud_restore_other_device	Questo negozio è ancora aperto su un altro dispositivo. Finché quel dispositivo non si ferma, questo riceve solo le sue modifiche.
 msg_cloud_restore_downloading	Download del negozio da Khaynjo Cloud…
 msg_cloud_restore_has_books	Questo negozio ha già i propri registri qui, quindi non vi si può ripristinare un altro negozio.
+cloud_copy_heading	Copia nel cloud
+cloud_copy_help	Solo il titolare, sul Server del negozio. Queste azioni cambiano solo la copia nel cloud; questo dispositivo conserva tutto. Cancellare la cronologia rimuove vendite, registri e movimenti di magazzino prima della data e mantiene i saldi iniziali di magazzino e crediti. La legge fiscale può richiedere di conservare i registri per anni (in India di solito 6–8): fai prima un backup.
+cloud_clear_date_ph	Cancella la cronologia nel cloud prima del (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN titolare
+cloud_ctl_confirm_ph	Digita le parole sul pulsante
+cloud_clear_btn	Cancella cronologia · CLEAR CLOUD
+cloud_photos_btn	Elimina foto · DELETE PHOTOS
+cloud_shop_btn	Elimina negozio nel cloud · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Solo il Server del negozio può cambiare la sua copia nel cloud.
+msg_cloud_ctl_pin	Inserisci il PIN titolare per cambiare la copia nel cloud.
+msg_cloud_ctl_type	Digita {word} per confermare.
+msg_cloud_ctl_busy	Un altro dispositivo sta scrivendo la copia nel cloud di questo negozio, o ci sono ancora modifiche in arrivo. Riprova tra un minuto.
+msg_cloud_ctl_working	Lavoro sulla copia nel cloud…
+msg_cloud_clear_already	La copia nel cloud è già cancellata fino a quella data.
+msg_cloud_clear_date	Inserisci la data come YYYY-MM-DD.
+msg_cloud_clear_done	Cronologia nel cloud prima del {day} cancellata: {n} voci rimosse, {mb} MB liberati. Questo dispositivo conserva tutto.
+msg_cloud_photos_done	{n} foto eliminate dal cloud. Restano su questo dispositivo.
+msg_cloud_shop_done	Negozio nel cloud eliminato. Questo negozio è disconnesso dal cloud e conserva i suoi registri qui.
+cloud_mode_restore	Ripristina qui
+cloud_mode_view	Solo visualizza
+cloud_view_help	Solo visualizza legge il negozio dal cloud una schermata alla volta. Non cambia nulla e non scarica nulla su questo dispositivo.
+cloud_view_day_ph	Giorno (YYYY-MM-DD), vuoto per oggi
+cloud_view_prev	Giorno prima
+cloud_view_next	Giorno dopo
+cloud_view_items_btn	Articoli e scorte
+cloud_view_shops_btn	Altri negozi
+cloud_view_title	{shop} · solo visualizza
+cloud_view_bills_hint	Scontrini del giorno, i più recenti prima. Tocca uno per vederlo.
+view_takings	{n} scontrini · {amount}
+view_tax_in	Imposte incluse: {amount}
+view_voided	Annullati: {n} scontrini, {amount}
+view_refunded	Rimborsati: {n} scontrini, {amount}
+view_by_payment	Per metodo di pagamento
+view_sold_most	I più venduti
+view_no_bills	Nessuno scontrino in questo giorno.
+view_more_bills	Sono elencati solo i {n} scontrini più recenti.
+view_voided_word	Annullato
+view_refunded_word	Rimborsato
+view_by	Battuto da {name}
+view_tax_word	Imposte
+view_changes	Modifiche dopo lo scontrino
+view_change_amend	Modificato
+view_change_undo	Annullato (ripristinato)
+view_no_items	Ancora nessun articolo nella copia cloud.
+view_no_category	Senza categoria
+msg_view_reading	Lettura dal cloud…

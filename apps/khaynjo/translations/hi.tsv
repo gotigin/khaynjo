@@ -26,7 +26,7 @@ settle_cash	नकद चुकाएँ
 settle_card	कार्ड से चुकाएँ
 items	मेनू व आइटम
 nav_items	मेनू
-items_help	आइटम दबाने पर संपादन। «नया आइटम» फ़ॉर्म साफ़ करता है। हमारे व्यंजन खोजें या अपना नाम/फ़ोटो लिखें, दाम लगाएँ (0 ठीक), फिर «आइटम जोड़ें»। पहले दर्ज बिक्री उसी नाम पर रहती है जिससे चार्ज हुई थी।
+items_help	आइटम दबाने पर संपादन। «नया आइटम» फ़ॉर्म साफ़ करता है। पहले दर्ज बिक्री उसी नाम पर रहती है जिससे चार्ज हुई थी।
 add_item	आइटम जोड़ें
 new_item	नया आइटम
 adding_item	नया आइटम जोड़ रहे हैं
@@ -342,26 +342,6 @@ server_remove_pin_ph	सर्वर हटाने के लिए Owner PIN
 only_owner_remove_server	केवल Owner सर्वर हटा सकता है
 owner_pin_remove_server	सर्वर हटाने के लिए Owner PIN चाहिए
 device_setup_help	यह डिवाइस दुकान (सर्वर) या अतिरिक्त टिल (क्लाइंट) हो सकती है। एक खोलने से दूसरी नहीं मिटती। जुड़ा क्लाइंट दुकान याद रखता है — हर रीस्टार्ट पर जोड़ने का कोड नहीं। अभी सर्वर न हो तो «बैकअप वापस लाएँ» आपके चुने फ़ाइल से बही खोलता है (जाँच सेटिंग्स रीस्टोर जैसी)।
-app_template_heading	दुकान टेम्पलेट
-app_template_blurb	एक शुरुआती मेनू चुनें। छोड़ने पर दुकान खाली रहती है।
-app_template_skip	अभी छोड़ें
-app_template_status	सर्वर तैयार — टेम्पलेट आयात करें, या छोड़ें
-app_template_importing	{title} लगा रहे हैं…
-app_template_downloading	टेम्पलेट डाउनलोड हो रहा है…
-app_template_download_progress	डाउनलोड हो रहा है… {p}% ({d} / {t})
-app_template_download_paused	फिर से शुरू करने के लिए दोबारा आयात करें — पूरी फ़ाइलें रखी जाती हैं
-app_template_public_hdr	टेम्पलेट
-app_template_public_hint	सूची लोड करने के लिए यह भाग खोलें (एक बार इंटरनेट चाहिए)।
-app_template_code_not_found	टेम्पलेट नहीं मिला
-app_template_need_internet	टेम्पलेट डाउनलोड करने के लिए इंटरनेट चाहिए
-app_template_import_selected	चुना हुआ आयात करें
-app_template_import	आयात करें
-app_template_from_device	इस डिवाइस से आयात करें
-app_template_from_device_help	वह फ़ोल्डर चुनें जिसमें template.json हो (shop_defaults.json हो तो वह भी)।
-settings_app_tmpl_note	दोबारा आयात करने पर बिक्री, KOT और खाते साफ़ हो जाते हैं, फिर पैक की दुकान सेटिंग लागू होती है। सिर्फ़ मेनू वाले टेम्पलेट: «मेनू» → «आइटम टेम्पलेट»।
-app_template_wipe_warn	इससे बही का कारोबारी डेटा (बिक्री, KOT, खाते) साफ़ हो जाएगा और टेम्पलेट की दुकान सेटिंग लागू होगी। मेनू और सेटअप बदल सकते हैं। आगे बढ़ें?
-app_template_wipe_continue	आगे बढ़ें
-app_template_wipe_cancel	रद्द
 currency	मुद्रा
 backup	बैकअप
 use	इस्तेमाल करें
@@ -465,15 +445,15 @@ copy_report	रिपोर्ट कॉपी करें
 counted_cash_ph	दराज़ में गिनी नकदी
 country_tax	देश व कर
 tax_chrome	टिल पर कर लेबल
-tax_chrome_help	बंद होने पर, ऑर्डर डेस्क GST/टैक्स अनुमान की लाइनें और कीमत-में-GST प्लेसहोल्डर छिपा देता है। टैक्स दरें और देश व टैक्स सेटिंग्स बनी रहती हैं — लेबल कभी भी फिर से चालू करें। कुछ दुकान टेम्पलेट इसे बंद रखकर शुरू होते हैं।
+tax_chrome_help	बंद होने पर, ऑर्डर डेस्क GST/टैक्स अनुमान की लाइनें और कीमत-में-GST प्लेसहोल्डर छिपा देता है। टैक्स दरें और देश व टैक्स सेटिंग्स बनी रहती हैं — लेबल कभी भी फिर से चालू करें।
 tax_chrome_on	दिखाएँ
 tax_chrome_off	छिपाएँ
 tax_invoice_till	टिल पर कर चालान
-tax_invoice_help	बंद होने पर, बिल केवल कैश मेमो होते हैं और ऑर्डर डेस्क पर टैक्स इनवॉइस / कैश मेमो चिप छिपे रहते हैं। कुछ दुकान टेम्पलेट इसे बंद रखकर शुरू होते हैं — टैक्स इनवॉइस फिर से चुनने के लिए दिखाएँ कभी भी चालू करें।
+tax_invoice_help	बंद होने पर, बिल केवल कैश मेमो होते हैं और ऑर्डर डेस्क पर टैक्स इनवॉइस / कैश मेमो चिप छिपे रहते हैं।
 tax_invoice_on	दिखाएँ
 tax_invoice_off	छिपाएँ
 pay_methods	भुगतान के तरीके
-pay_methods_help	भुगतान लें पर कौन-से चिप दिखते हैं। नकद हमेशा रहता है। कुछ दुकान टेम्पलेट सिर्फ़ नकद से शुरू होते हैं — UPI / कार्ड / उधार / बँटवारा यहाँ फिर से चालू करें।
+pay_methods_help	भुगतान लें पर कौन-से चिप दिखते हैं। नकद हमेशा रहता है।
 create_backup	बैकअप बनाएँ
 credit_limit_heading	उधार सीमा (चुनी / नाम वाली पार्टी)
 delete_party	चुनी पार्टी हटाएँ
@@ -1023,7 +1003,6 @@ floor_in_kitchen	रसोई में
 floor_eating	भोजन कर रहे हैं
 new_category_row	नई श्रेणी — आइटम सहेजने पर बनेगी
 your_category	आपकी श्रेणी
-suggested_category	सुझाव — हमारे व्यंजनों से
 category_search_ph	श्रेणी — अपनी खोजें या नई लिखें
 line_sent_state	रसोई को भेजा गया
 cancel_item_short	रद्द
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	कीमत ({tax} शामिल)
 cancel_needs_table	रसोई के बाद रद्द करने के लिए यह ऑर्डर फ़्लोर (मेज़) से खोलें — काउंटर KOT भुगतान तक टिकट पर रहते हैं
 taxable_value	करयोग्य मूल्य
 gst_inside_price_note	({tax} शामिल)
-template_need_download	व्यंजनों की सार्वजनिक फ़ोटो शेल्फ़ (~1,459 व्यंजन) डाउनलोड करें, फिर जो नाम नहीं हैं उन्हें अपने मेनू में आयात करें।
-template_info	{c} श्रेणियाँ और {d} व्यंजन फोटो सहित, जोड़ने को तैयार। कीमत ₹0 से — बाद में अपनी कीमत रखें।
-template_importing	मेनू आयात हो रहा है…
 template_import_progress	आयात… {d}/{t}
-template_done	हमारे टेम्पलेट का हर व्यंजन आपके मेनू में है।
-template_imported	{d} व्यंजन और {c} श्रेणियाँ जोड़ी गईं — इसी स्क्रीन पर कीमतें रखें
-client_template_imported	{title} से {d} व्यंजन और {c} श्रेणियाँ जोड़ी गईं
 resv_heading	आरक्षण
 resv_name_ph	मेहमान का नाम
 resv_phone_ph	फ़ोन (वैकल्पिक)
@@ -1243,9 +1216,6 @@ money_lane_bill	बिल: {lane}
 sel_copy	कॉपी करें
 sel_select_all	सब चुनें
 sel_copied	कॉपी हो गया
-items_tmpl_khaynjo	Khaynjo आइटम टेम्पलेट
-items_tmpl_named	{name} टेम्पलेट
-app_tmpl_named	{name} ऐप टेम्पलेट
 stamp_on	स्टैम्प: फ़ाइल पर
 pay_qr_on	भुगतान QR: फ़ाइल पर
 pay_qr_off	भुगतान QR: नहीं
@@ -1254,9 +1224,6 @@ printers_found_none	कोई प्रिंटर नहीं मिला।
 nav_loading	लोड हो रहा है…
 kot_copy_from	यहाँ से कॉपी करें
 kot_copy_from_help	उस प्रकार की हर पंक्ति का आकार, मोटाई और संरेखण इसमें कॉपी करता है। यह प्रकार अपना बैनर, आइटम उपसर्ग और काट-रेखा रखता है। रखने के लिए KOT फ़ॉर्मेट सहेजें।
-items_tmpl_heading	आइटम टेम्पलेट
-items_tmpl_help	आपके मेनू के लिए व्यंजन, श्रेणियाँ और फ़ोटो। दुकान की सेटिंग्स और स्टाफ़ जैसे हैं वैसे ही रहते हैं।
-public_tmpl_help	शुरुआती मेनू जिन्हें कोई भी डाउनलोड कर सकता है। एक बार इंटरनेट चाहिए।
 msg_storage_not_ready	दुकान की बही अभी खुली नहीं है
 msg_storage_restart	दुकान की बही अभी खुली नहीं है — ऐप फिर से शुरू करें
 msg_staff_name_needed	कर्मचारी का नाम या लॉगिन आईडी लिखें, या सूची से चुनें
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} बदलावों का बैकअप अभ�
 msg_cloud_waiting_to_apply	क्लाउड के {n} बदलाव लागू होने बाकी हैं।
 msg_cloud_unsent_and_waiting	{unsent} बदलाव यहाँ से भेजे नहीं गए, क्लाउड से {n} लागू होने बाकी हैं।
 msg_cloud_sync_sent_received	क्लाउड सिंक: भेजे {n} · मिले {total} · {state}
-msg_cloud_plan_live_size	लाइव क्लाउड · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	लाइव क्लाउड · {gb} GB
 msg_cloud_plan_live	लाइव क्लाउड
 msg_cloud_plan_paid_until	इस दुकान की क्लाउड योजना: {plan}, {date} तक भुगतान हो चुका है।
 msg_cloud_plan_open_ended	इस दुकान की क्लाउड योजना: {plan}।
 msg_cloud_plan_in_grace	इस दुकान की क्लाउड योजना {date} को खत्म हो गई। कुछ समय तक बैकअप अब भी होता रहेगा; इसे «क्लाउड शॉप» से नवीनीकृत करें।
+msg_cloud_storage_near	इस दुकान का क्लाउड स्टोरेज लगभग भर गया है ({used} / {quota} GB)। भरने से पहले «क्लाउड शॉप» से और GB खरीदें।
+msg_cloud_storage_full	इस दुकान का क्लाउड स्टोरेज भर गया है ({used} / {quota} GB)। बैकअप जारी रहेगा; कृपया «क्लाउड शॉप» से और GB खरीदें।
+msg_cloud_copies_slowed	इस साल क्लाउड से इस दुकान के पूरे डाउनलोड खत्म हो गए हैं: योजना नवीनीकृत होने तक आगे के पूरे डाउनलोड धीमे रहेंगे। सामान्य सिंक पर कोई असर नहीं।
 msg_did_not_finish_a_page	“{name}” ने एक पेज पूरा नहीं किया
 msg_did_not_finish_the_job	“{name}” ने काम पूरा नहीं किया
 msg_did_not_start_a_page	“{name}” ने पेज शुरू नहीं किया
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager ने इमे
 msg_android_printmanager_refused_the_job	Android PrintManager ने काम मना कर दिया
 msg_android_has_no_system_printer	Android में रसोई की पर्चियों के लिए सिस्टम प्रिंटर ड्राइवर नहीं हैं — सेटिंग → प्रिंटर में नेटवर्क पता (host:9100) डालें
 msg_android_print_service_is_only	Android प्रिंट सेवा सिर्फ़ Android पर है
-msg_app_template_is_not_offered	ऐप टेम्पलेट अभी उपलब्ध नहीं है
 msg_area_order_saved	एरिया का क्रम सहेजा
 msg_at_most_custom_bill_lines	ज़्यादा से ज़्यादा {n} अपनी बिल पंक्तियाँ
 msg_at_most_custom_kot_lines	ज़्यादा से ज़्यादा {n} अपनी KOT पंक्तियाँ
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	क्लाउड बैकअप हटा रहे
 msg_device_gone	डिवाइस नहीं रहा
 msg_diagnostics_level	डायग्नोस्टिक्स स्तर: {level}
 msg_diagnostics_not_ready	डायग्नोस्टिक्स तैयार नहीं
-msg_downloaded_shelf_is_empty	डाउनलोड की शेल्फ़ खाली है
 msg_encode_webp	WebP एनकोड: {e}
 msg_enter_seconds_as_a_number	सेकंड संख्या में डालें (3–60)
 msg_factor_must_be_a_number	गुणक 0 से बड़ी संख्या होनी चाहिए
@@ -1512,7 +1480,6 @@ msg_guest_name_required	मेहमान का नाम ज़रूरी �
 msg_guests_can_t_be_negative	मेहमानों की संख्या ऋणात्मक नहीं हो सकती
 msg_guests_must_be_a_whole	मेहमानों की संख्या पूर्ण संख्या होनी चाहिए
 msg_icon_selected_tap_save_brand	आइकन चुना — «ब्रांड सहेजें» दबाएँ
-msg_importing_the_menu_template_on	दुकान के डिवाइस पर मेनू टेम्पलेट ला रहे हैं…
 msg_items_must_be_a_number	आइटम एक संख्या होनी चाहिए (1–100)
 msg_local_wipe_done_cloud_delete	इस डिवाइस का डेटा मिटा दिया; क्लाउड से हटाने के लिए साइन-इन सत्र चाहिए
 msg_login_saved_for	{who} का लॉगिन सहेजा
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	भुगतान QR हटाया
 msg_photo_selected	फ़ोटो चुनी: {file}
 msg_pick_a_category_first	पहले एक श्रेणी चुनें
 msg_pick_a_party_first_parties	पहले एक पार्टी चुनें («पार्टी» टैब)
-msg_pick_a_public_template	एक सार्वजनिक टेम्पलेट चुनें
 msg_pick_a_staff_member_to	कॉपी करने के लिए कोई कर्मचारी चुनें — मालिक नहीं
-msg_pick_a_template	एक टेम्पलेट चुनें
 msg_pick_who_to_edit_first	पहले चुनें किसे बदलना है — फिर «चुना हुआ हटाएँ»
 msg_picker_cancelled	चुनना रद्द हुआ
 msg_preset	प्रीसेट: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ने पूरी पर्ची नही�
 msg_empty_file	खाली फ़ाइल
 msg_unknown_guest_list	अज्ञात मेहमान सूची '{other}'
 msg_party_not_found	पार्टी नहीं मिली
-msg_unknown_menu_template	अज्ञात मेनू टेम्पलेट '{template_id}'
 msg_csv_must_be_utf_8	CSV UTF-8 टेक्स्ट में होना चाहिए
 msg_unknown_bank_movement	अज्ञात बैंक लेन-देन
 msg_branch_not_found	शाखा नहीं मिली
 msg_only_owner_or_admin_can	केवल मालिक या एडमिन इतिहास साफ़ कर सकते हैं
 msg_that_item_is_no_longer	वह आइटम अब «आइटम» में नहीं है
-msg_private_code_must_be_digits	निजी कोड {PRIVATE_CODE_LEN} अंकों का होना चाहिए
-msg_private_code_must_be_digits_2	निजी कोड में केवल अंक होने चाहिए
-msg_unsupported_catalogue_index_schema_want	असमर्थित कैटलॉग इंडेक्स स्कीमा {n} (चाहिए {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	असमर्थित कैटलॉग मैनिफ़ेस्ट स्कीमा {n} (चाहिए {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	कैटलॉग मैनिफ़ेस्ट में id नहीं है
-msg_catalogue_manifest_missing_title	कैटलॉग मैनिफ़ेस्ट में शीर्षक नहीं है
-msg_template_id_required	टेम्पलेट id ज़रूरी है
-msg_unsafe_catalogue_path	असुरक्षित कैटलॉग पाथ '{rel}'
-msg_download_state	डाउनलोड की स्थिति: {e}
-msg_checksum_mismatch	चेकसम मेल नहीं खाता: {rel}
-msg_unsupported_items_index_schema_want	असमर्थित आइटम इंडेक्स स्कीमा {n} (चाहिए {SCHEMA_V1})
-msg_shelf_packs_are_public_only	शेल्फ़ के पैक केवल सार्वजनिक होते हैं
-msg_stub_template	अधूरा टेम्पलेट: {e}
-msg_catalogue_manifest_missing_template	कैटलॉग मैनिफ़ेस्ट में टेम्पलेट नहीं है
-msg_template_checksum_mismatch	टेम्पलेट का चेकसम मेल नहीं खाता
-msg_no_template_json_in	{path} में template.json नहीं है
 msg_currency_scale_overflow	मुद्रा स्केल ओवरफ़्लो
 msg_amount_overflow	राशि ओवरफ़्लो
 msg_money_overflow	रकम ओवरफ़्लो
@@ -1714,8 +1662,6 @@ msg_invalid_amount	अमान्य राशि
 msg_too_many_decimal_places	दशमलव के बाद बहुत ज़्यादा अंक
 msg_invalid_percent	अमान्य प्रतिशत
 msg_percent_must_be_between_0	प्रतिशत 0 और 100 के बीच होना चाहिए
-msg_this_template_is_for_not	यह टेम्पलेट {app} के लिए है, Khaynjo के लिए नहीं
-msg_this_template_needs_a_newer	इस टेम्पलेट के लिए नया Khaynjo चाहिए — पहले ऐप अपडेट करें
 msg_windows_did_not_allow_it	Windows ने अनुमति नहीं दी (एडमिन प्रॉम्प्ट मना कर दिया गया)
 msg_the_firewall_rule_was_not	फ़ायरवॉल नियम नहीं जुड़ा — इस PC का एडमिन खाता चलाने वाले से कहें
 msg_no_admin_prompt_on_this	इस कंप्यूटर पर एडमिन प्रॉम्प्ट नहीं है (pkexec: {e}) — इसके फ़ायरवॉल में TCP {DEFAULT_PORT} और UDP {DISCOVERY_PORT} खोलें
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 से 20 जैसी संख्याएँ इ�
 msg_add_at_most_200_tables	एक बार में अधिकतम 200 टेबल जोड़ें
 msg_stock_move_missing_id	stock.move में id नहीं है
 msg_stock_ran_out_while_charging	{product_id} चार्ज करते समय स्टॉक ख़त्म हो गया
-msg_read	{path} पढ़ना: {e}
-msg_write	{path} लिखना: {e}
-msg_only_the_owner_can_export	केवल मालिक दुकान को टेम्पलेट के रूप में निर्यात कर सकता है
-msg_is_not_empty	{path} खाली नहीं है
-msg_scheme_names_an_item_that	स्कीम {scheme} में ऐसा आइटम है जो अब मेनू में नहीं है
-msg_no_usable_template_json_in	{path} में उपयोग योग्य template.json नहीं: {e}
-msg_tax_rate_must_be_between_2	टैक्स दर {name}: 0% और 100% के बीच होनी चाहिए
-msg_recipe_names_not_in_this	{dish}: रेसिपी में {item} है — जो इस टेम्पलेट में नहीं है
-msg_scheme_no_item_named	स्कीम {scheme}: {name} नाम का कोई आइटम नहीं
-msg_shop_logo	दुकान का लोगो: {e}
-msg_unknown_staff_role	अज्ञात कर्मचारी भूमिका '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json में अज्ञात kot_slip '{other}'
 msg_write_thumb	थंबनेल लिखना: {e}
 msg_type_the_amount_first	पहले राशि लिखें
 msg_only_one_way_can_be	केवल एक तरीका खाली छोड़ा जा सकता है (उसमें बाकी राशि जाती है)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	इकाई रूपांतरण जोड़
 msg_xtill_adjust_stock	स्टॉक समायोजित करना
 msg_xtill_allergens	एलर्जन
 msg_xtill_amend_sales	बिक्री में संशोधन करना
-msg_xtill_apply_app_template	ऐप टेम्पलेट लागू करना
-msg_xtill_apply_shop_defaults	दुकान की डिफ़ॉल्ट सेटिंग लागू करना
 msg_xtill_apply_start_template	शुरुआती टेम्पलेट लागू करना
 msg_xtill_area_picker	क्षेत्र चुनना
 msg_xtill_ask_for_the_bill	बिल माँगना
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	मेज़ खाली करना
 msg_xtill_frequent_items_settings	अक्सर बिकने वाले आइटम की सेटिंग
 msg_xtill_hold_course	कोर्स रोकना
 msg_xtill_import_a_branch_day	शाखा का एक दिन आयात करना
-msg_xtill_import_a_menu_template	मेनू टेम्पलेट आयात करना
 msg_xtill_import_aggregator_orders	एग्रीगेटर ऑर्डर आयात करना
 msg_xtill_import_from_csv	CSV से आयात करना
-msg_xtill_import_the_menu_template	मेनू टेम्पलेट आयात करना
 msg_xtill_import_transfer	ट्रांसफ़र आयात करना
 msg_xtill_issue_voucher	वाउचर जारी करना
 msg_xtill_log_expenses	खर्चे दर्ज करना
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	दुकान खैंजो क्लाउड से
 msg_cloud_restore_other_device	यह दुकान अभी दूसरे डिवाइस पर भी खुली है। जब तक वह डिवाइस बंद नहीं होता, यह डिवाइस केवल उसके बदलाव प्राप्त करेगा।
 msg_cloud_restore_downloading	खैंजो क्लाउड से दुकान डाउनलोड हो रही है…
 msg_cloud_restore_has_books	इस दुकान का अपना हिसाब यहाँ पहले से है, इसलिए इसमें दूसरी दुकान वापस नहीं लाई जा सकती।
+cloud_copy_heading	क्लाउड कॉपी
+cloud_copy_help	केवल Owner, दुकान के Server पर। ये केवल क्लाउड कॉपी बदलते हैं; यह डिवाइस सब कुछ रखता है। इतिहास साफ़ करने से तारीख़ से पहले की बिक्री, खाते और स्टॉक की आवाजाही हट जाती है, और स्टॉक व बकाया के शुरुआती बैलेंस रहते हैं। टैक्स कानून बरसों तक रिकॉर्ड रखने को कह सकता है (भारत में आमतौर पर 6–8): पहले बैकअप बना लें।
+cloud_clear_date_ph	इससे पहले का क्लाउड इतिहास साफ़ करें (YYYY-MM-DD)
+cloud_ctl_pin_ph	Owner PIN
+cloud_ctl_confirm_ph	बटन पर लिखे शब्द लिखें
+cloud_clear_btn	इतिहास साफ़ करें · CLEAR CLOUD
+cloud_photos_btn	फ़ोटो हटाएँ · DELETE PHOTOS
+cloud_shop_btn	क्लाउड दुकान हटाएँ · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	केवल दुकान का Server उसकी क्लाउड कॉपी बदल सकता है।
+msg_cloud_ctl_pin	क्लाउड कॉपी बदलने के लिए Owner PIN डालें।
+msg_cloud_ctl_type	पुष्टि के लिए {word} लिखें।
+msg_cloud_ctl_busy	कोई दूसरा डिवाइस इस दुकान की क्लाउड कॉपी लिख रहा है, या बदलाव अभी रास्ते में हैं। एक मिनट बाद फिर कोशिश करें।
+msg_cloud_ctl_working	क्लाउड कॉपी पर काम चल रहा है…
+msg_cloud_clear_already	क्लाउड कॉपी उस तारीख़ तक पहले ही साफ़ हो चुकी है।
+msg_cloud_clear_date	तारीख़ YYYY-MM-DD में डालें।
+msg_cloud_clear_done	{day} से पहले का क्लाउड इतिहास साफ़ हुआ: {n} एंट्री हटीं, {mb} MB खाली हुआ। यह डिवाइस सब रखता है।
+msg_cloud_photos_done	क्लाउड से {n} फ़ोटो हटाई गईं। वे इस डिवाइस पर रहती हैं।
+msg_cloud_shop_done	क्लाउड दुकान हटा दी गई। यह दुकान क्लाउड से साइन आउट हो गई है और अपने खाते यहीं रखती है।
+cloud_mode_restore	यहाँ वापस लाएँ
+cloud_mode_view	सिर्फ़ देखें
+cloud_view_help	सिर्फ़ देखें दुकान को क्लाउड से एक बार में एक स्क्रीन पढ़ता है। कुछ नहीं बदलता, और इस डिवाइस पर कुछ डाउनलोड नहीं होता।
+cloud_view_day_ph	दिन (YYYY-MM-DD), आज के लिए खाली छोड़ें
+cloud_view_prev	पिछला दिन
+cloud_view_next	अगला दिन
+cloud_view_items_btn	आइटम और स्टॉक
+cloud_view_shops_btn	दूसरी दुकानें
+cloud_view_title	{shop} · सिर्फ़ देखें
+cloud_view_bills_hint	दिन के बिल, नए पहले। देखने के लिए किसी एक पर टैप करें।
+view_takings	{n} बिल · {amount}
+view_tax_in	इसमें टैक्स: {amount}
+view_voided	रद्द: {n} बिल, {amount}
+view_refunded	रिफ़ंड: {n} बिल, {amount}
+view_by_payment	भुगतान के अनुसार
+view_sold_most	सबसे ज़्यादा बिका
+view_no_bills	इस दिन कोई बिल नहीं।
+view_more_bills	सिर्फ़ नए {n} बिल दिखाए गए हैं।
+view_voided_word	रद्द
+view_refunded_word	रिफ़ंड
+view_by	बिल बनाया {name} ने
+view_tax_word	टैक्स
+view_changes	बिल के बाद बदलाव
+view_change_amend	बदला गया
+view_change_undo	पलटा गया
+view_no_items	क्लाउड कॉपी में अभी कोई आइटम नहीं।
+view_no_category	कोई श्रेणी नहीं
+msg_view_reading	क्लाउड से पढ़ रहे हैं…

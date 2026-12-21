@@ -108,7 +108,6 @@ fi
 
 cp -f "$EXE" "$OUT/kumkaj-khaynjo.exe"
 makepad_copy_desktop_resources "$OUT"
-copy_app_menu_assets_if_present "$OUT"
 stage_desktop_package "$OUT" windows
 
 SIZE="$(du -h "$OUT/kumkaj-khaynjo.exe" | awk '{print $1}')"

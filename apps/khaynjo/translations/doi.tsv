@@ -26,7 +26,7 @@ settle_cash	नकद निपटारा करो
 settle_card	कार्ड सेटल करो
 items	मेनू & मेनू आइटम
 nav_items	मेनू
-items_help	मेनू आइटम गी संपादत करने लेई टैप करो। नमीं मेनू आइटम फार्म गी साफ करदा ऐ। साडे व्यंजन सर्च करो या अपना खुद दा नाम ते फोटो टाइप करो, कीमत सेट करो (0 ठीक ऐ), फिर जोड़ो। पैह् ले थमां गै रिकार्ड कीती गेदी बिक्री उस नांऽ गी गै रक्खदी ऐ जिसदा उंदे उप्पर चार्ज कीता गेआ हा।
+items_help	मेनू आइटम गी संपादत करने लेई टैप करो। नमीं मेनू आइटम फार्म गी साफ करदा ऐ। पैह् ले थमां गै रिकार्ड कीती गेदी बिक्री उस नांऽ गी गै रक्खदी ऐ जिसदा उंदे उप्पर चार्ज कीता गेआ हा।
 add_item	मेनू आइटम जोड़ो
 new_item	नई मेनू आइटम
 adding_item	इक नमां मेनू आइटम जोड़ना
@@ -342,26 +342,6 @@ server_remove_pin_ph	मालिक PIN किसी सर्वर गी ह
 only_owner_remove_server	सिर्फ मालिक गै इक सर्वर गी हटाई सकदा ऐ
 owner_pin_remove_server	इस सर्वर गी हटाने लेई मालिक PIN दी लोड़ ऐ
 device_setup_help	एह डिवाइस दुकान (सर्वर) जां अतिरिक्त टिल (क्लाइंट) होई सकदी ऐ। इक खोळने कन्नै दूई मिटदी नेईं। जोड़या क्लाइंट दुकान याद रक्खदा ऐ — हर रीस्टार्ट ते जोड़ने दा कोड नेईं। हुण सर्वर नेईं होए तां «बैकअप बहाल करो» तुंदा चुनेआ फाइल थमां बही खोळदा ऐ (जाँच सेटिंग्स बहाली सां)।
-app_template_heading	दुकान टेम्पलेट
-app_template_blurb	इक शुरुआती मेनू चुनो। छोड़ने पर दुकान खाली रौंदी ऐ।
-app_template_skip	फिलहाल छोड़ दे
-app_template_status	सर्वर त्यार ऐ — टेम्पलेट आयात करो, जां छोड़ी देओ
-app_template_importing	{title} लागू करदे होई...
-app_template_downloading	टेम्पलेट डाउनलोड होआ करदा…
-app_template_download_progress	डाउनलोड होआ करदा… {p}% ({d} / {t})
-app_template_download_paused	फ्ही शुरू करने लेई फ्ही आयात करो — पूरियां फाइलां रक्खियां जंदियां न
-app_template_public_hdr	टेम्पलेट
-app_template_public_hint	सूची लोड करने लेई एह हिस्सा खोलो (इक बारी इंटरनेट चाहिदा)।
-app_template_code_not_found	टेम्पलेट नहीं मिल्या
-app_template_need_internet	टेम्पलेट डाउनलोड करने लेई इंटरनेट चाहिदा
-app_template_import_selected	चुनेआ दा आयात करो
-app_template_import	आयात करो
-app_template_from_device	इस डिवाइस थमां आयात करो
-app_template_from_device_help	ओह् फोल्डर चुनो जिस च template.json ऐ (shop_defaults.json होऐ तां ओह् बी)।
-settings_app_tmpl_note	दबारा आयात करने पर बिक्री, KOT ते खाते साफ होई जंदे न, फ्ही पैक दी दुकान सेटिंग्स लागू होंदियां न। सिर्फ मेनू आह्ले टेम्पलेट: «मेनू» → «आइटम टेम्पलेट»।
-app_template_wipe_warn	इस कन्नै बही दा कारोबारी डेटा (बिक्री, KOT, खाते) साफ होई जाग ते टेम्पलेट दी दुकान सेटिंग्स लागू होई जाङन। मेनू ते सेटअप बदली सकदे न। जारी रक्खना ऐ?
-app_template_wipe_continue	जारी रखो
-app_template_wipe_cancel	रद्द करो
 currency	मुद्रा
 backup	बैकअप लेना
 use	इस्तेमाल करो
@@ -465,15 +445,15 @@ copy_report	रिपोर्ट दी नकल करो
 counted_cash_ph	दराज में नकद गिनती
 country_tax	देश & कर
 tax_chrome	टिल्ल पर टैक्स लेबल
-tax_chrome_help	बंद होने पर, ऑर्डर डेस्क GST/टैक्स अनुमान आह्लियां लाइनां ते कीमत-च-GST प्लेसहोल्डर छपाली दिंदा ऐ। टैक्स दरां ते देश ते टैक्स सेटिंगां रौंह्दियां न — लेबल कुसै बी बेल्लै फ्ही चालू करो। किश दुकान टेम्पलेट इसगी बंद रक्खियै शुरू होंदे न।
+tax_chrome_help	बंद होने पर, ऑर्डर डेस्क GST/टैक्स अनुमान आह्लियां लाइनां ते कीमत-च-GST प्लेसहोल्डर छपाली दिंदा ऐ। टैक्स दरां ते देश ते टैक्स सेटिंगां रौंह्दियां न — लेबल कुसै बी बेल्लै फ्ही चालू करो।
 tax_chrome_on	दिखाओ
 tax_chrome_off	छुपा दे
 tax_invoice_till	टिल्ल पर कर चालान
-tax_invoice_help	बंद होने पर, बिल सिर्फ कैश मेमो होंदे न ते ऑर्डर डेस्क पर टैक्स इनवॉइस / कैश मेमो चिप छप्पी जंदे न। किश दुकान टेम्पलेट इसगी बंद रक्खियै शुरू होंदे न — टैक्स इनवॉइस फ्ही चुनने लेई दस्सो कुसै बी बेल्लै चालू करो।
+tax_invoice_help	बंद होने पर, बिल सिर्फ कैश मेमो होंदे न ते ऑर्डर डेस्क पर टैक्स इनवॉइस / कैश मेमो चिप छप्पी जंदे न।
 tax_invoice_on	दिखाओ
 tax_invoice_off	छुपा दे
 pay_methods	भुगतान दे तरीके
-pay_methods_help	भुगतान लैओ पर केह्ड़े चिप दिखदे न। कैश हमेशा रौंह्दा ऐ। किश दुकान टेम्पलेट सिर्फ कैश कन्नै शुरू होंदे न — UPI / कार्ड / उधार / बंड इत्थें फ्ही चालू करो।
+pay_methods_help	भुगतान लैओ पर केह्ड़े चिप दिखदे न। कैश हमेशा रौंह्दा ऐ।
 create_backup	बैकअप बनाओ
 credit_limit_heading	क्रेडिट सीमा (चयनित ग्राहक जां आपूर्तिकर्ता)
 delete_party	चयनित ग्राहक जां आपूर्तिकर्ता गी हटाओ
@@ -1023,7 +1003,6 @@ floor_in_kitchen	रसोई च
 floor_eating	परोसेआ
 new_category_row	नमीं श्रेणी — उसलै बनाई जंदी ऐ जिसलै तुस मेनू आइटम गी सेव करदे ओ
 your_category	तुंदी श्रेणी
-suggested_category	सुझाव दित्ता — साढ़े व्यंजनें थमां
 category_search_ph	श्रेणी — अपनी खोज करो या कोई नमां टाइप करो
 line_sent_state	रसोई च भेजी दित्ता
 cancel_item_short	रद्द करो
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	कीमत ({tax} समेत) ऐ।
 cancel_needs_table	रसोई च होने दे बाद रद्द करने लेई डाइनिंग हॉल दी स्क्रीन (इक डाइनिंग टेबल) थमां इस आर्डर गी खोलो — काउंटर KOTs टिकट पर रौंह् दा ऐ, जदूं तकर तुस भुगतान नेईं लैंदे
 taxable_value	कर योग्य मूल्य
 gst_inside_price_note	({tax} समेत) ऐ।
-template_need_download	पकवानें दी सार्वजनक फोटो शेल्फ (~1,459 पकवान) डाउनलोड करो, फ्ही जेह्‌ड़े नां नेईं न उ'नेंगी अपने मेनू च आयात करो।
-template_info	{c} श्रेणियां ते {d} व्यंजन फोटो कन्नै, जोड़ने लेई तैयार। कीमतें ₹0 थमां शुरू होंदी ऐ — बाद च अपना सेट करो।
-template_importing	मेनू आयात करदे होई...
 template_import_progress	आयात करना... {d}/{t}
-template_done	साढ़े टेम्पलेट दा हर डिश तुंदे मेनू च ऐ।
-template_imported	{d} व्यंजन ते {c} श्रेणियां जोड़े — इस स्क्रीन पर उंदी कीमतें गी सेट करो
-client_template_imported	{title} से {d} व्यंजन और {c} श्रेणियाँ जोड़े गए
 resv_heading	आरक्षण करना
 resv_name_ph	मेहमान दा नाम
 resv_phone_ph	फोन (वैकल्पिक) ऐ
@@ -1243,9 +1216,6 @@ money_lane_bill	बिल: {lane} ऐ।
 sel_copy	नकल करो
 sel_select_all	सब चुनो
 sel_copied	नकल होई गेई
-items_tmpl_khaynjo	Khaynjo आइटम टेम्पलेट
-items_tmpl_named	{name} टेम्पलेट
-app_tmpl_named	{name} ऐप टेम्पलेट
 stamp_on	डाक टिकट: फाइल पर
 pay_qr_on	भुगतान QR: फाइल पर
 pay_qr_off	भुगतान क्यूआर: कोई बी नेईं
@@ -1254,9 +1224,6 @@ printers_found_none	कोई प्रिंटर नेईं लब्भा
 nav_loading	लोड होआ करदा ऐ…
 kot_copy_from	इस थमां कापी करो
 kot_copy_from_help	उस किस्म दी हर लाइन दा अकार, मोटाई ते संरेखण इस च कापी करदा ऐ। एह् किस्म अपना बैनर, आइटम उपसर्ग ते कट्टी लाइन रखदी ऐ। रक्खने आस्तै KOT फार्मेट सेव करो।
-items_tmpl_heading	आइटम टेम्पलेट
-items_tmpl_help	तुंदे मेनू आस्तै पकवान, श्रेणियां ते फोटो। दुकान दियां सेटिंगां ते स्टाफ जि'यां न उ'आं गै रौंह्दे न।
-public_tmpl_help	शुरुआती मेनू जेह्ड़े कोई बी डाउनलोड करी सकदा ऐ। इक बारी इंटरनेट चाहिदा।
 msg_storage_not_ready	लेजर दा डेटाबेस अजें त्यार नेईं ऐ
 msg_storage_restart	लेजर दा डेटाबेस अजें त्यार नेईं ऐ — ऐप गी दुबारा शुरू करो
 msg_staff_name_needed	स्टाफ दा नांऽ जां यूजरनेम लिखो, जां सूची थमां चुनो
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} बदलावें दा अजें बैक�
 msg_cloud_waiting_to_apply	क्लाउड दे {n} बदलाव लागू होने दी उडीक च न।
 msg_cloud_unsent_and_waiting	इस डिवाइस थमां {unsent} बदलाव नेईं भेजे गे, क्लाउड थमां {n} लागू होने दी उडीक च न।
 msg_cloud_sync_sent_received	क्लाउड सिंक: भेजे {n} · हासल {total} · {state}
-msg_cloud_plan_live_size	लाइव क्लाउड · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	लाइव क्लाउड · {gb} GB
 msg_cloud_plan_live	लाइव क्लाउड
 msg_cloud_plan_paid_until	इस हट्टी दा क्लाउड प्लान: {plan}, {date} तगर भुगतान होए दा।
 msg_cloud_plan_open_ended	इस हट्टी दा क्लाउड प्लान: {plan}।
 msg_cloud_plan_in_grace	इस हट्टी दा क्लाउड प्लान {date} गी खत्म होई गेआ। एह् थोढ़े चिर होर बैकअप करदा रौह्ग; इसगी "क्लाउड दुकान" थमां नमां करो।
+msg_cloud_storage_near	इस हट्टी दा क्लाउड स्टोरेज लगभग भरोई गेआ ऐ ({used} / {quota} GB)। भरोने शा पैह्लें "क्लाउड दुकान" थमां होर GB खरीदो।
+msg_cloud_storage_full	इस हट्टी दा क्लाउड स्टोरेज भरोई गेआ ऐ ({used} / {quota} GB)। बैकअप चलदा रौह्ग; किरपा करियै "क्लाउड दुकान" थमां होर GB खरीदो।
+msg_cloud_copies_slowed	इस ब'रे क्लाउड थमां इस हट्टी दे पूरे डाउनलोड मुक्की गे न: प्लान नमां होने तगर अगले पूरे डाउनलोड धीमे रौह्ङन। आम सिंक पर कोई असर नेईं।
 msg_did_not_finish_a_page	"{name}" ने इक पन्ना पूरा नेईं कीता
 msg_did_not_finish_the_job	"{name}" ने कम्म पूरा नेईं कीता
 msg_did_not_start_a_page	"{name}" ने इक पन्ना शुरू नेईं कीता
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager ने तस्
 msg_android_printmanager_refused_the_job	Android PrintManager ने कम्म नकारी दित्ता
 msg_android_has_no_system_printer	Android च रसोई दी टिकटें आस्तै कोई सिस्टम प्रिंटर ड्राइवर नेईं — सेटिंग्स → प्रिंटर च नेटवर्क पता (host:9100) बरतो
 msg_android_print_service_is_only	Android प्रिंट सेवा सिर्फ Android पर गै ऐ
-msg_app_template_is_not_offered	ऐप टेम्पलेट हुन उपलब्ध नेईं ऐ
 msg_area_order_saved	इलाकें दा क्रम सेव होई गेआ
 msg_at_most_custom_bill_lines	बिल पर बद्धोबद्ध {n} अपनियां लाइनां
 msg_at_most_custom_kot_lines	KOT पर बद्धोबद्ध {n} अपनियां लाइनां
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	क्लाउड बैकअप मटाया ज
 msg_device_gone	डिवाइस गायब होई गेआ
 msg_diagnostics_level	जांच दा स्तर: {level}
 msg_diagnostics_not_ready	जांच अजें त्यार नेईं
-msg_downloaded_shelf_is_empty	डाउनलोड कीती दी शेल्फ खाली ऐ
 msg_encode_webp	WebP बनाना: {e}
 msg_enter_seconds_as_a_number	सेकंड नंबर च लिखो (3–60)
 msg_factor_must_be_a_number	गुणक इक नंबर > 0 होना चाहिदा
@@ -1512,7 +1480,6 @@ msg_guest_name_required	मेहमान दा नांऽ जरूरी �
 msg_guests_can_t_be_negative	मेहमान माइनस नेईं होई सकदे
 msg_guests_must_be_a_whole	मेहमानें दी गिनतरी पूरा नंबर होनी चाहिदी
 msg_icon_selected_tap_save_brand	आइकन चुनेआ गेआ — “ब्रांड बचाओ” दबाओ
-msg_importing_the_menu_template_on	दुकान दे डिवाइस पर मेनू टेम्पलेट आयात होआ करदा ऐ…
 msg_items_must_be_a_number	आइटम इक नंबर होने चाहिदे (1–100)
 msg_local_wipe_done_cloud_delete	इत्थूं दा डेटा मटाई दित्ता; क्लाउड थमां मटाने आस्तै साइन इन कीते दा सेशन चाहिदा
 msg_login_saved_for	{who} आस्तै लॉगिन सेव होई गेआ
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	भुगतान QR हटाई दित्ता
 msg_photo_selected	फोटो चुनी गेई: {file}
 msg_pick_a_category_first	पैह्लें इक श्रेणी चुनो
 msg_pick_a_party_first_parties	पैह्लें इक पार्टी चुनो (“पार्टी” टैब)
-msg_pick_a_public_template	इक सार्वजनिक टेम्पलेट चुनो
 msg_pick_a_staff_member_to	कापी करने आस्तै स्टाफ दा कोई मैंबर चुनो — मालिक नेईं
-msg_pick_a_template	इक टेम्पलेट चुनो
 msg_pick_who_to_edit_first	पैह्लें चुनो कुसी बदलना ऐ — फ्ही “चयनित हटाओ”
 msg_picker_cancelled	चुनना रद्द होई गेआ
 msg_preset	प्रीसेट: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ने पूरी टिकट नेईं 
 msg_empty_file	फाइल खाल्ली ऐ
 msg_unknown_guest_list	अनजान मेहमान लिस्ट '{other}'
 msg_party_not_found	पार्टी नेईं लब्भी
-msg_unknown_menu_template	अनजान मेनू टेम्पलेट '{template_id}'
 msg_csv_must_be_utf_8	CSV UTF-8 टेक्स्ट होना चाहिदा
 msg_unknown_bank_movement	अनजान बैंक लेन-देन
 msg_branch_not_found	शाखा नेईं लब्भी
 msg_only_owner_or_admin_can	सिर्फ मालिक जां एडमिन हिस्ट्री मिटाई सकदा ऐ
 msg_that_item_is_no_longer	ओह् आइटम हुन “आइटम” च नेईं ऐ
-msg_private_code_must_be_digits	निजी कोड {PRIVATE_CODE_LEN} अंकें दा होना चाहिदा
-msg_private_code_must_be_digits_2	निजी कोड च सिर्फ अंक होन
-msg_unsupported_catalogue_index_schema_want	कैटलॉग इंडेक्स स्कीमा {n} नेईं चलदा (चाहिदा {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	कैटलॉग मैनिफेस्ट स्कीमा {n} नेईं चलदा (चाहिदा {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	कैटलॉग मैनिफेस्ट च id नेईं ऐ
-msg_catalogue_manifest_missing_title	कैटलॉग मैनिफेस्ट च सिरलेख नेईं ऐ
-msg_template_id_required	टेम्पलेट id जरूरी ऐ
-msg_unsafe_catalogue_path	कैटलॉग दा असुरक्षित रस्ता '{rel}'
-msg_download_state	डाउनलोड दी स्थिति: {e}
-msg_checksum_mismatch	चेकसम मेल नेईं खंदा: {rel}
-msg_unsupported_items_index_schema_want	आइटम इंडेक्स स्कीमा {n} नेईं चलदा (चाहिदा {SCHEMA_V1})
-msg_shelf_packs_are_public_only	शेल्फ पैक सिर्फ पब्लिक होंदे न
-msg_stub_template	कच्चा टेम्पलेट: {e}
-msg_catalogue_manifest_missing_template	कैटलॉग मैनिफेस्ट च टेम्पलेट नेईं ऐ
-msg_template_checksum_mismatch	टेम्पलेट दा चेकसम मेल नेईं खंदा
-msg_no_template_json_in	{path} च कोई template.json नेईं
 msg_currency_scale_overflow	मुद्रा पैमाना हद्द थमां बाह्र
 msg_amount_overflow	रकम हद्द थमां बाह्र
 msg_money_overflow	पैसे हद्द थमां बाह्र
@@ -1714,8 +1662,6 @@ msg_invalid_amount	गलत रकम
 msg_too_many_decimal_places	दशमलव दे बाद मते अंक न
 msg_invalid_percent	गलत प्रतिशत
 msg_percent_must_be_between_0	प्रतिशत 0 ते 100 दे बिच्च होना चाहिदा
-msg_this_template_is_for_not	एह् टेम्पलेट {app} आस्तै ऐ, Khaynjo आस्तै नेईं
-msg_this_template_needs_a_newer	इस टेम्पलेट गी नमां Khaynjo चाहिदा — पैह्लें ऐप अपडेट करो
 msg_windows_did_not_allow_it	Windows ने इजाजत नेईं दित्ती (एडमिन प्रॉम्प्ट नकारेआ गेआ)
 msg_the_firewall_rule_was_not	फ़ायरवॉल नियम नेईं जुड़ेआ — इस PC दा एडमिन खाता चलाने आह्ले गी पुच्छो
 msg_no_admin_prompt_on_this	इस कंप्यूटर पर एडमिन प्रॉम्प्ट नेईं ऐ (pkexec: {e}) — इसदे फ़ायरवॉल च TCP {DEFAULT_PORT} ते UDP {DISCOVERY_PORT} खोलो
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 थमां 20 जनेह् नंबर बर�
 msg_add_at_most_200_tables	इक बारी च बद्ध थमां बद्ध 200 टेबल जोड़ो
 msg_stock_move_missing_id	stock.move च id नेईं ऐ
 msg_stock_ran_out_while_charging	{product_id} दा बिल बनांदे बेल्लै स्टॉक मुक्की गेआ
-msg_read	पढ़ो {path}: {e}
-msg_write	लिखो {path}: {e}
-msg_only_the_owner_can_export	सिर्फ मालिक हट्टी गी टेम्पलेट बनाइयै एक्सपोर्ट करी सकदा ऐ
-msg_is_not_empty	{path} खाल्ली नेईं ऐ
-msg_scheme_names_an_item_that	स्कीम {scheme} च इक ऐसा आइटम ऐ जेह्ड़ा हुन मेनू पर नेईं
-msg_no_usable_template_json_in	{path} च कोई कम्म आह्ला template.json नेईं: {e}
-msg_tax_rate_must_be_between_2	टैक्स दर {name}: 0% ते 100% दे बिच्च होनी चाहिदी
-msg_recipe_names_not_in_this	{dish}: रेसिपी च {item} ऐ — इस टेम्पलेट च नेईं
-msg_scheme_no_item_named	स्कीम {scheme}: {name} नांऽ दा कोई आइटम नेईं
-msg_shop_logo	हट्टी दा लोगो: {e}
-msg_unknown_staff_role	अनजान स्टाफ भूमिका '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json च अनजान kot_slip '{other}'
 msg_write_thumb	थंबनेल लिखो: {e}
 msg_type_the_amount_first	पैह्लें रकम लिखो
 msg_only_one_way_can_be	सिर्फ इक तरीका खाल्ली छड्डेआ जाई सकदा ऐ (ओह् बाकी लेई लैंदा ऐ)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	इकाई रूपांतरण जोड़
 msg_xtill_adjust_stock	स्टॉक ठीक करना
 msg_xtill_allergens	एलर्जन
 msg_xtill_amend_sales	बिक्री च संशोधन करना
-msg_xtill_apply_app_template	ऐप टेम्पलेट लागू करना
-msg_xtill_apply_shop_defaults	दुकान दियां डिफॉल्ट सेटिंगां लागू करना
 msg_xtill_apply_start_template	शुरुआती टेम्पलेट लागू करना
 msg_xtill_area_picker	एरिया चुनना
 msg_xtill_ask_for_the_bill	बिल मंगना
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	टेबल खाली करना
 msg_xtill_frequent_items_settings	बार बार आले आइटमें दियां सेटिंगां
 msg_xtill_hold_course	कोर्स रोकना
 msg_xtill_import_a_branch_day	शाखा दा दिन आयात करना
-msg_xtill_import_a_menu_template	मेन्यू टेम्पलेट आयात करना
 msg_xtill_import_aggregator_orders	एग्रीगेटर आर्डर आयात करना
 msg_xtill_import_from_csv	CSV थमां आयात करना
-msg_xtill_import_the_menu_template	मेन्यू टेम्पलेट आयात करना
 msg_xtill_import_transfer	ट्रांसफर आयात करना
 msg_xtill_issue_voucher	वाउचर जारी करना
 msg_xtill_log_expenses	खर्चे दर्ज करना
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	हट्टी खैंजो क्लाउड थम
 msg_cloud_restore_other_device	एह् हट्टी हून बी दूए डिवाइस पर खु'ल्ली दी ऐ। जिच्चर ओह् डिवाइस बंद नेईं होंदा, एह् डिवाइस सिर्फ उसदे बदलाव लैग।
 msg_cloud_restore_downloading	खैंजो क्लाउड थमां हट्टी डाउनलोड होआ करदी ऐ…
 msg_cloud_restore_has_books	इस हट्टी दा अपना हिसाब इत्थें पैह्‌लें गै ऐ, इस लेई इस च दूई हट्टी वापस नेईं आह्‌नी जाई सकदी।
+cloud_copy_heading	क्लाउड कापी
+cloud_copy_help	सिर्फ मालिक, दुकान दे Server पर। एह् सिर्फ क्लाउड कापी बदलदे न; एह् डिवाइस सब किश रखदा ऐ। इतिहास मटाने कन्नै तरीक थमां पैह्लें दी बिक्री, बही ते स्टॉक आवाजाही हटी जंदी ऐ, ते स्टॉक ते बकाया दा शुरुआती बैलेंस रौंह्दा ऐ। टैक्स कनून बरें तगर रिकार्ड रक्खने गी आखी सकदा ऐ (भारत च आमतौर पर 6–8): पैह्लें बैकअप बनाओ।
+cloud_clear_date_ph	क्लाउड इतिहास मटाओ इस थमां पैह्लें (YYYY-MM-DD)
+cloud_ctl_pin_ph	मालिक PIN
+cloud_ctl_confirm_ph	बटन पर लिखे दे शब्द लिखो
+cloud_clear_btn	इतिहास मटाओ · CLEAR CLOUD
+cloud_photos_btn	फोटो मटाओ · DELETE PHOTOS
+cloud_shop_btn	क्लाउड दुकान मटाओ · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	सिर्फ दुकान दा Server गै इसदी क्लाउड कापी बदली सकदा ऐ।
+msg_cloud_ctl_pin	क्लाउड कापी बदलने आस्तै मालिक PIN पाओ।
+msg_cloud_ctl_type	पक्का करने आस्तै {word} लिखो।
+msg_cloud_ctl_busy	कोई होर डिवाइस इस दुकान दी क्लाउड कापी लिखा करदा ऐ, जां बदलाव अजें रस्ते च न। इक मिंट बाद फ्ही कोशश करो।
+msg_cloud_ctl_working	क्लाउड कापी पर कम्म चला करदा ऐ…
+msg_cloud_clear_already	क्लाउड कापी उस तरीक तगर पैह्लें गै मटाई जाई चुकी ऐ।
+msg_cloud_clear_date	तरीक YYYY-MM-DD च पाओ।
+msg_cloud_clear_done	{day} थमां पैह्लें दा क्लाउड इतिहास मटाई दित्ता: {n} एंट्रियां हटाइयां, {mb} MB खाल्ली होए। एह् डिवाइस सब किश रखदा ऐ।
+msg_cloud_photos_done	क्लाउड थमां {n} फोटो मटाई दित्तियां। ओह् इस डिवाइस पर रौंह्दियां न।
+msg_cloud_shop_done	क्लाउड दुकान मटाई दित्ती। एह् दुकान क्लाउड थमां साइन आउट होई गेई ऐ ते अपनी बही इत्थै रखदी ऐ।
+cloud_mode_restore	इत्थै बापस आन्नो
+cloud_mode_view	सिर्फ दिक्खो
+cloud_view_help	सिर्फ दिक्खो दुकान गी क्लाउड थमां इक बारी च इक स्क्रीन पढ़दा ऐ। किश बी नेईं बदलदा, ते इस डिवाइस पर किश बी डाउनलोड नेईं होंदा।
+cloud_view_day_ph	दिन (YYYY-MM-DD), अज्ज आस्तै खाली छोड़ो
+cloud_view_prev	पिछला दिन
+cloud_view_next	अगला दिन
+cloud_view_items_btn	सामान ते स्टॉक
+cloud_view_shops_btn	होर दुकानां
+cloud_view_title	{shop} · सिर्फ दिक्खो
+cloud_view_bills_hint	दिन दे बिल, नमें पैह्लें। दिक्खने आस्तै इक दबाओ।
+view_takings	{n} बिल · {amount}
+view_tax_in	इस च टैक्स: {amount}
+view_voided	रद्द: {n} बिल, {amount}
+view_refunded	बापस कीते: {n} बिल, {amount}
+view_by_payment	भुगतान मताबक
+view_sold_most	सब्भै थमां मता बिकेआ
+view_no_bills	इस दिन कोई बिल नेईं।
+view_more_bills	सिर्फ नमें {n} बिल दस्से गेदे न।
+view_voided_word	रद्द
+view_refunded_word	बापस
+view_by	बिल बनाया {name} ने
+view_tax_word	टैक्स
+view_changes	बिल परैंत बदलाव
+view_change_amend	बदलेआ
+view_change_undo	पलटेआ
+view_no_items	क्लाउड कॉपी च अजें कोई सामान नेईं।
+view_no_category	कोई श्रेणी नेईं
+msg_view_reading	क्लाउड थमां पढ़ा करदे…

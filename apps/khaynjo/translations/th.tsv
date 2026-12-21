@@ -26,7 +26,7 @@ settle_cash	ชำระ​เงินสด
 settle_card	ชำระ​บัตร
 items	เมนู​และ​รายการ
 nav_items	เมนู
-items_help	แตะ​รายการ​เพื่อ​แก้ไข «รายการ​ใหม่» จะ​ล้าง​ฟอร์ม ค้นหา​เมนู​ของ​เรา​หรือ​พิมพ์​ชื่อ​กับ​รูป​ของ​คุณ ตั้ง​ราคา (0 ได้) แล้ว«เพิ่ม» ยอด​ขาย​ที่​บันทึก​แล้ว​คง​ชื่อ​ตอน​คิด​เงิน
+items_help	แตะ​รายการ​เพื่อ​แก้ไข «รายการ​ใหม่» จะ​ล้าง​ฟอร์ม ยอด​ขาย​ที่​บันทึก​แล้ว​คง​ชื่อ​ตอน​คิด​เงิน
 add_item	เพิ่ม​รายการ
 new_item	รายการ​ใหม่
 adding_item	กำลัง​เพิ่ม​รายการ​ใหม่
@@ -342,26 +342,6 @@ server_remove_pin_ph	เจ้าของ PIN เพื่อ​ลบ​เซ
 only_owner_remove_server	เฉพาะ เจ้าของ เท่านั้น​ที่​ลบ​เซิร์ฟเวอร์​ได้
 owner_pin_remove_server	ต้อง​ใช้ เจ้าของ PIN เพื่อ​ลบ​เซิร์ฟเวอร์​นี้
 device_setup_help	อุปกรณ์​นี้​เป็น​ร้าน (เซิร์ฟเวอร์) หรือ​เครื่อง​คิด​เงิน​เพิ่ม (ไคล​เอน​ต์) ก็ได้ การ​เปิด​อัน​หนึ่ง​ไม่​ลบ​อีก​อัน ไคล​เอน​ต์​ที่​จับ​คู่​แล้ว​จำ​ร้าน​ได้ — ไม่​ต้อง​ใส่​รหัส​จับ​คู่​ทุก​ครั้ง​ที่​เปิด​ใหม่ ยัง​ไม่มี​เซิร์ฟเวอร์ «กู้​คืน​ข้อมูล​สำรอง» เปิด​บัญชี​จาก​ไฟล์​ที่​คุณ​เลือก (ตรวจ​เหมือน​กู้​คืน​ใน​การ​ตั้ง​ค่า)
-app_template_heading	เทมเพลต​ร้าน
-app_template_blurb	เลือก​เมนู​เริ่ม​ต้น การ​ข้าม​จะ​เหลือ​ร้าน​ว่าง
-app_template_skip	ข้าม​ไป​ก่อน
-app_template_status	เซิร์ฟเวอร์​พร้อม​แล้ว — นำ​เข้า​เทมเพลต หรือ​ข้าม
-app_template_importing	กำลัง​ใช้ {title}…
-app_template_downloading	กำลัง​ดาวน์โหลด​เทมเพลต…
-app_template_download_progress	กำลัง​ดาวน์โหลด… {p}% ({d} / {t})
-app_template_download_paused	นำ​เข้า​อีก​ครั้ง​เพื่อ​ทำ​ต่อ — ไฟล์​ที่​เสร็จ​แล้ว​จะ​ถูก​เก็บ​ไว้
-app_template_public_hdr	เทมเพลต
-app_template_public_hint	เปิด​ส่วน​นี้​เพื่อ​โหลด​รายการ (ใช้​อินเทอร์เน็ต​ครั้ง​เดียว)
-app_template_code_not_found	ไม่​พบ​เทมเพลต
-app_template_need_internet	ต้อง​ใช้​อินเทอร์เน็ต​เพื่อ​ดาวน์โหลด​เทมเพลต
-app_template_import_selected	นำ​เข้า​รายการ​ที่​เลือก
-app_template_import	นำ​เข้า
-app_template_from_device	นำ​เข้า​จาก​อุปกรณ์​นี้
-app_template_from_device_help	เลือก​โฟลเดอร์​ที่​มี template.json (และ shop_defaults.json ถ้า​มี)
-settings_app_tmpl_note	การนำ​เข้า​ซ้ำ​จะ​ล้าง​ยอด​ขาย KOT และ​บัญชี​แยก​ประเภท แล้ว​ใช้​การ​ตั้ง​ค่า​ร้าน​ของ​แพ็ก เทมเพลต​เฉพาะ​เมนู: «เมนู» → «เทมเพลต​รายการ»
-app_template_wipe_warn	การ​ดำเนิน​การ​นี้​จะ​ล้าง​ข้อมูล​การ​ค้า​ใน​สมุด​บัญชี (ยอด​ขาย, KOT, บัญชี​แยก​ประเภท) และ​ใช้​การ​ตั้ง​ค่า​ร้าน​ของ​เทมเพลต เมนู​และ​การ​ตั้ง​ค่า​อาจ​เปลี่ยน ดำเนิน​การ​ต่อ​หรือ​ไม่
-app_template_wipe_continue	ดำเนิน​การ​ต่อ
-app_template_wipe_cancel	ยกเลิก
 currency	สกุล​เงิน
 backup	สำรอง​ข้อมูล
 use	ใช้
@@ -465,15 +445,15 @@ copy_report	คัด​ลอก​รายงาน
 counted_cash_ph	เงินสด​ที่​นับ​ใน​ลิ้น​ชัก
 country_tax	ประเทศ​และ​ภาษี
 tax_chrome	ป้าย​ภาษี​ที่​แคชเชียร์
-tax_chrome_help	เมื่อ​ปิด โต๊ะ​สั่ง​อาหาร​จะ​ซ่อน​บรรทัด​ประมาณ GST/ภาษี และ​ตัว​ยึด GST-ใน​ราคา อัตรา​ภาษี​และ​การ​ตั้ง​ค่า​ประเทศ​และ​ภาษี​ยัง​คง​อยู่ — เปิด​ป้าย​กลับ​ได้​ทุก​เมื่อ เทมเพลต​ร้าน​บาง​แบบ​เริ่ม​ต้น​โดย​ปิด​ตัว​เลือก​นี้​ไว้
+tax_chrome_help	เมื่อ​ปิด โต๊ะ​สั่ง​อาหาร​จะ​ซ่อน​บรรทัด​ประมาณ GST/ภาษี และ​ตัว​ยึด GST-ใน​ราคา อัตรา​ภาษี​และ​การ​ตั้ง​ค่า​ประเทศ​และ​ภาษี​ยัง​คง​อยู่ — เปิด​ป้าย​กลับ​ได้​ทุก​เมื่อ
 tax_chrome_on	แสดง
 tax_chrome_off	ซ่อน
 tax_invoice_till	ใบ​แจ้ง​หนี้​ภาษี​ที่​แคชเชียร์
-tax_invoice_help	เมื่อ​ปิด บิล​จะ​เป็น​บันทึก​เงินสด​เท่านั้น และ​ปุ่ม​ใบ​กำกับ​ภาษี / บันทึก​เงินสด​บน​โต๊ะ​สั่ง​อาหาร​จะ​ถูก​ซ่อน เทมเพลต​ร้าน​บาง​แบบ​เริ่ม​ต้น​โดย​ปิด​ตัว​เลือก​นี้​ไว้ — เปิด แสดง ได้​ทุก​เมื่อ​เพื่อ​เลือก​ใบ​กำกับ​ภาษี​อีก​ครั้ง
+tax_invoice_help	เมื่อ​ปิด บิล​จะ​เป็น​บันทึก​เงินสด​เท่านั้น และ​ปุ่ม​ใบ​กำกับ​ภาษี / บันทึก​เงินสด​บน​โต๊ะ​สั่ง​อาหาร​จะ​ถูก​ซ่อน
 tax_invoice_on	แสดง
 tax_invoice_off	ซ่อน
 pay_methods	วิธี​การ​ชำระ​เงิน
-pay_methods_help	ปุ่ม​ใด​ที่​แสดง​ใน รับ​ชำระ​เงิน เงินสด​อยู่​เสมอ เทมเพลต​ร้าน​บาง​แบบ​เริ่ม​ต้น​ด้วย​เงินสด​อย่าง​เดียว — เปิด UPI / บัตร / เงิน​เชื่อ / แบ่ง​จ่าย กลับ​ได้ที่​นี่
+pay_methods_help	ปุ่ม​ใด​ที่​แสดง​ใน รับ​ชำระ​เงิน เงินสด​อยู่​เสมอ
 create_backup	สร้าง​ข้อมูล​สำรอง
 credit_limit_heading	วงเงิน​เครดิต (คู่​ค้า​ที่​เลือก / ระบุ​ชื่อ)
 delete_party	ลบ​คู่​ค้า​ที่​เลือก
@@ -1023,7 +1003,6 @@ floor_in_kitchen	กำลัง​ทำ
 floor_eating	กำลัง​ทาน
 new_category_row	หมวด​หมู่​ใหม่ — สร้าง​เมื่อ​บันทึก​รายการ
 your_category	หมวด​หมู่​ของ​คุณ
-suggested_category	แนะนำ — จาก​รายการ​อาหาร​ของ​เรา
 category_search_ph	หมวด​หมู่ — ค้นหา​ของ​คุณ​หรือ​พิมพ์​ใหม่
 line_sent_state	ส่ง​เข้า​ครัว​แล้ว
 cancel_item_short	ยกเลิก
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	ราคา (รวม{tax})
 cancel_needs_table	เปิด​ออ​เด​อร์​นี้​จาก​พื้น​ร้าน (โต๊ะ) เพื่อ​ยกเลิก​หลังค​รัว — KOT เคาน์เตอร์​อยู่​บน​ใบ​จน​ชำระ​เงิน
 taxable_value	มูลค่า​ที่​ต้อง​เสีย​ภาษี
 gst_inside_price_note	(รวม{tax})
-template_need_download	ดาวน์โหลด​ชั้น​วาง​รูปภาพ​อาหาร​สาธารณะ (~1,459 รายการ) แล้ว​นำ​เข้า​ชื่อ​ที่​ยัง​ไม่มี​ลง​ใน​เมนู​ของ​คุณ
-template_info	{c} หมวด และ {d} เมนู​พร้อม​รูป พร้อม​เพิ่ม ราคา​เริ่ม ₹0 — ตั้ง​ราคา​เอง​ภาย​หลัง
-template_importing	กำลัง​นำ​เข้า​เมนู…
 template_import_progress	กำลัง​นำ​เข้า… {d}/{t}
-template_done	ทุก​เมนู​ใน​เทมเพลต​อยู่​ใน​เมนู​ของ​คุณ​แล้ว
-template_imported	เพิ่ม {d} เมนู​และ {c} หมวด​แล้ว — ตั้ง​ราคา​ที่​หน้า​จอ​นี้
-client_template_imported	เพิ่ม {d} เมนู​และ {c} หมวด​จาก {title} แล้ว
 resv_heading	การ​จอง
 resv_name_ph	ชื่อ​แขก
 resv_phone_ph	โทรศัพท์ (ไม่​บังคับ)
@@ -1243,9 +1216,6 @@ money_lane_bill	ใบ​แจ้ง​หนี้: {lane}
 sel_copy	คัด​ลอก
 sel_select_all	เลือก​ทั้งหมด
 sel_copied	คัด​ลอก​แล้ว
-items_tmpl_khaynjo	เทมเพลต​รายการ Khaynjo
-items_tmpl_named	เทมเพลต {name}
-app_tmpl_named	เทมเพลต​แอป {name}
 stamp_on	ตรา: มี​ไฟล์
 pay_qr_on	QR ชำระ: มี​ไฟล์
 pay_qr_off	QR ชำระ: ไม่มี
@@ -1254,9 +1224,6 @@ printers_found_none	ไม่​พบ​เครื่องพิมพ์
 nav_loading	กำลัง​โหลด…
 kot_copy_from	คัด​ลอก​จาก
 kot_copy_from_help	คัด​ลอก​ขนาด ความ​หนา และ​การ​จัด​แนว​ของ​ทุก​บรรทัด​จาก​ประเภท​นั้น​มา​ที่​ประเภท​นี้ ประเภท​นี้​ยัง​คง​ใช้​แบนเนอร์ คำนำ​หน้า​รายการ และ​ขีด​ฆ่า​ของ​ตัว​เอง บันทึก​รูป​แบบ KOT เพื่อ​เก็บ​ไว้
-items_tmpl_heading	เทมเพลต​รายการ
-items_tmpl_help	อาหาร หมวด​หมู่ และ​รูปภาพ​สำหรับ​เมนู​ของ​คุณ การ​ตั้ง​ค่า​ร้าน​และ​พนักงาน​ยัง​คง​เหมือน​เดิม
-public_tmpl_help	เมนู​เริ่ม​ต้น​ที่​ใคร​ก็​ดาวน์โหลด​ได้ ต้อง​ใช้​อินเทอร์เน็ต​ครั้ง​เดียว
 msg_storage_not_ready	ที่​เก็บ​ข้อมูล​ยัง​ไม่​พร้อม
 msg_storage_restart	ที่​เก็บ​ข้อมูล​ยัง​ไม่​พร้อม — ปิด​แล้ว​เปิด​แอป​ใหม่
 msg_staff_name_needed	พิมพ์​ชื่อ​พนักงาน​หรือ​ชื่อ​ผู้​ใช้ หรือ​เลือก​จาก​ราย​ชื่อ
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	การ​เปลี่ยนแปลง​ที�
 msg_cloud_waiting_to_apply	การ​เปลี่ยนแปลง​จาก​คลา​วด์​ที่​รอ​นำ​ไป​ใช้ {n} รายการ
 msg_cloud_unsent_and_waiting	ยัง​ไม่​ได้​ส่ง​จาก​เครื่อง​นี้ {unsent} รายการ รอ​นำ​ไป​ใช้​จาก​คลา​วด์ {n} รายการ
 msg_cloud_sync_sent_received	ซิงค์​คลา​วด์: ส่ง {n} · รับ {total} · {state}
-msg_cloud_plan_live_size	คลา​วด์เรี​ยล​ไทม์ · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	คลา​วด์เรี​ยล​ไทม์ · {gb} GB
 msg_cloud_plan_live	คลา​วด์เรี​ยล​ไทม์
 msg_cloud_plan_paid_until	แพ็ก​เกจ​คลา​วด์​ของ​ร้าน​นี้: {plan} ชำระ​ถึง {date}
 msg_cloud_plan_open_ended	แพ็ก​เกจ​คลา​วด์​ของ​ร้าน​นี้: {plan}
 msg_cloud_plan_in_grace	แพ็ก​เกจ​คลา​วด์​ของ​ร้าน​นี้​สิ้น​สุด​เมื่อ {date} ยัง​สำรอง​ข้อมูล​ต่อ​อีก​สัก​ระยะ ต่อ​อายุ​ได้ที่ ร้าน​ค้า​คลา​วด์
+msg_cloud_storage_near	พื้น​ที่​คลา​วด์​ของ​ร้าน​นี้​ใกล้​เต็ม​แล้ว ({used} / {quota} GB) ซื้อ GB เพิ่ม​ที่ ร้าน​ค้า​คลา​วด์ ก่อน​ที่​จะ​เต็ม
+msg_cloud_storage_full	พื้น​ที่​คลา​วด์​ของ​ร้าน​นี้​เต็ม​แล้ว ({used} / {quota} GB) การ​สำรอง​ข้อมูล​ยัง​ดำเนิน​ต่อ โปรด​ซื้อ GB เพิ่ม​ที่ ร้าน​ค้า​คลา​วด์
+msg_cloud_copies_slowed	การ​ดาวน์โหลด​เต็ม​ของ​ร้าน​นี้​จาก​คลา​วด์​สำหรับ​ปี​นี้​ใช้​หมด​แล้ว การ​ดาวน์โหลด​เต็ม​ครั้ง​ต่อ​ไป​จะ​ช้า​ลง​จนกว่า​จะ​ต่อ​อายุ​แพ็ก​เกจ การ​ซิ​งก์​ตาม​ปกติ​ไม่​ได้​รับ​ผลก​ระ​ทบ
 msg_did_not_finish_a_page	“{name}” พิมพ์​หน้า​ไม่​เสร็จ
 msg_did_not_finish_the_job	“{name}” ทำงาน​พิมพ์​ไม่​เสร็จ
 msg_did_not_start_a_page	“{name}” ไม่​ได้​เริ่ม​พิมพ์​หน้า
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager ปฏิเส�
 msg_android_printmanager_refused_the_job	Android PrintManager ปฏิเสธ​งาน​พิมพ์
 msg_android_has_no_system_printer	Android ไม่มี​ไดรเวอร์​เครื่องพิมพ์​ของ​ระบบ​สำหรับ​ใบสั่ง​ครัว — ใช้​ที่​อยู่​เครือ​ข่าย (host:9100) ใน การ​ตั้ง​ค่า → เครื่องพิมพ์
 msg_android_print_service_is_only	บริการ​พิมพ์​ของ Android มี​เฉพาะ​บน Android
-msg_app_template_is_not_offered	ขณะ​นี้​ไม่มี​เทมเพลต​แอป​ให้​ใช้
 msg_area_order_saved	บันทึก​ลำดับ​พื้นที่​แล้ว
 msg_at_most_custom_bill_lines	บรรทัด​กำหนด​เอง​ใน​บิล​ได้​ไม่​เกิน {n} บรรทัด
 msg_at_most_custom_kot_lines	บรรทัด​กำหนด​เอง​ใน KOT ได้​ไม่​เกิน {n} บรรทัด
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	กำลัง​ลบ​ข้อมูล​สำ
 msg_device_gone	อุปกรณ์​หาย​ไป​แล้ว
 msg_diagnostics_level	ระดับ​การ​วินิจฉัย: {level}
 msg_diagnostics_not_ready	การ​วินิจฉัย​ยัง​ไม่​พร้อม
-msg_downloaded_shelf_is_empty	ชั้น​ที่​ดาวน์โหลด​ว่าง​เปล่า
 msg_encode_webp	เข้า​รหัส WebP: {e}
 msg_enter_seconds_as_a_number	ใส่​วินาที​เป็น​ตัวเลข (3–60)
 msg_factor_must_be_a_number	ตัว​คูณ​ต้อง​เป็น​ตัวเลข > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	ต้อง​ใส่​ชื่อ​แขก
 msg_guests_can_t_be_negative	จำนวน​แขก​ติดลบ​ไม่​ได้
 msg_guests_must_be_a_whole	จำนวน​แขก​ต้อง​เป็น​จำนวนเต็ม
 msg_icon_selected_tap_save_brand	เลือก​ไอคอน​แล้ว — แตะ «บันทึก​แบรนด์»
-msg_importing_the_menu_template_on	กำลัง​นำ​เข้า​เทมเพลต​เมนู​บน​อุปกรณ์​ของ​ร้าน…
 msg_items_must_be_a_number	จำนวน​รายการ​ต้อง​เป็น​ตัวเลข (1–100)
 msg_local_wipe_done_cloud_delete	ล้าง​ข้อมูล​ใน​เครื่อง​แล้ว การ​ลบ​บน​คลา​วด์​ต้อง​ลงชื่อ​เข้า​ใช้​ก่อน
 msg_login_saved_for	บันทึก​การ​เข้า​สู่​ระบบ​ของ {who} แล้ว
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	ล้าง QR ชำระ​เงิน​แล้�
 msg_photo_selected	เลือก​รูป​แล้ว: {file}
 msg_pick_a_category_first	เลือก​หมวด​หมู่​ก่อน
 msg_pick_a_party_first_parties	เลือก​คู่​ค้า​ก่อน (แท็บ «คู่​ค้า»)
-msg_pick_a_public_template	เลือก​เทมเพลต​สาธารณะ
 msg_pick_a_staff_member_to	เลือก​พนักงาน​ที่​จะ​คัด​ลอก — ไม่ใช่​เจ้าของ
-msg_pick_a_template	เลือก​เทมเพลต
 msg_pick_who_to_edit_first	เลือก​คน​ที่​จะ​แก้ไข​ก่อน — แล้ว​กด «ลบ​ที่​เลือก»
 msg_picker_cancelled	ยกเลิก​การ​เลือก​แล้ว
 msg_preset	ค่าที่​ตั้ง​ไว้: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ไม่​รับ​ใบสั่ง​�
 msg_empty_file	ไฟล์​ว่าง​เปล่า
 msg_unknown_guest_list	ไม่รู้​จัก​ราย​ชื่อ​แขก '{other}'
 msg_party_not_found	ไม่​พบ​คู่​ค้า
-msg_unknown_menu_template	ไม่รู้​จัก​แม่​แบบ​เมนู '{template_id}'
 msg_csv_must_be_utf_8	CSV ต้อง​เป็น​ข้อความ UTF-8
 msg_unknown_bank_movement	ไม่รู้​จัก​รายการ​เคลื่อนไหว​ธนาคาร
 msg_branch_not_found	ไม่​พบ​สาขา
 msg_only_owner_or_admin_can	เฉพาะ เจ้าของ หรือ ผู้​ดูแล​ระบบ เท่านั้น​ที่​ล้าง​ประวัติ​ได้
 msg_that_item_is_no_longer	รายการ​นี้​ไม่​อยู่​ใน รายการ แล้ว
-msg_private_code_must_be_digits	รหัส​ส่วน​ตัว​ต้อง​เป็น​ตัวเลข {PRIVATE_CODE_LEN} หลัก
-msg_private_code_must_be_digits_2	รหัส​ส่วน​ตัว​ต้อง​เป็น​ตัวเลข​เท่านั้น
-msg_unsupported_catalogue_index_schema_want	ไม่​รอง​รับสคี​มา​ดัชนี​แคตตา​ล็อก {n} (ต้องการ {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	ไม่​รอง​รับสคี​มา​แมนิ​เฟส​ต์​แคตตา​ล็อก {n} (ต้องการ {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	แมนิ​เฟส​ต์​แคตตา​ล็อก​ไม่มี id
-msg_catalogue_manifest_missing_title	แมนิ​เฟส​ต์​แคตตา​ล็อก​ไม่มี​ชื่อ​เรื่อง
-msg_template_id_required	ต้อง​ระบุ id ของ​แม่​แบบ
-msg_unsafe_catalogue_path	เส้น​ทาง​แคตตา​ล็อก​ไม่​ปลอดภัย '{rel}'
-msg_download_state	สถานะ​การ​ดาวน์โหลด: {e}
-msg_checksum_mismatch	ค่า​ตรวจ​สอบ​ไม่​ตรง​กัน: {rel}
-msg_unsupported_items_index_schema_want	ไม่​รอง​รับสคี​มา​ดัชนี​รายการ {n} (ต้องการ {SCHEMA_V1})
-msg_shelf_packs_are_public_only	แพ็ก​บน​ชั้น​เป็น​แบบ​สาธารณะ​เท่านั้น
-msg_stub_template	แม่​แบบ​ชั่วคราว: {e}
-msg_catalogue_manifest_missing_template	แมนิ​เฟส​ต์​แคตตา​ล็อก​ไม่มี​แม่​แบบ
-msg_template_checksum_mismatch	ค่า​ตรวจ​สอบ​ของ​แม่​แบบ​ไม่​ตรง​กัน
-msg_no_template_json_in	ไม่มี template.json ใน {path}
 msg_currency_scale_overflow	สเกล​สกุล​เงิน​ล้น
 msg_amount_overflow	จำนวน​เงิน​ล้น
 msg_money_overflow	ค่า​เงิน​ล้น
@@ -1714,8 +1662,6 @@ msg_invalid_amount	จำนวน​เงิน​ไม่​ถูก​ต�
 msg_too_many_decimal_places	ทศนิยม​มาก​เกิน​ไป
 msg_invalid_percent	เปอร์เซ็นต์​ไม่​ถูก​ต้อง
 msg_percent_must_be_between_0	เปอร์เซ็นต์​ต้อง​อยู่​ระหว่าง 0 ถึง 100
-msg_this_template_is_for_not	แม่​แบบ​นี้​สำหรับ {app} ไม่ใช่ Khaynjo
-msg_this_template_needs_a_newer	แม่​แบบ​นี้​ต้อง​ใช้ Khaynjo รุ่น​ใหม่​กว่า — อัปเดต​แอป​ก่อน
 msg_windows_did_not_allow_it	Windows ไม่​อนุญาต (คำขอ​สิทธิ์​ผู้​ดูแล​ถูก​ปฏิเสธ)
 msg_the_firewall_rule_was_not	ไม่​ได้​เพิ่ม​กฎ​ไฟร์วอลล์ — ถาม​ผู้​ที่​ดูแล​บัญชี​ผู้​ดูแล​ของ​พีซี​เครื่อง​นี้
 msg_no_admin_prompt_on_this	เครื่อง​นี้​ไม่มี​คำขอ​สิทธิ์​ผู้​ดูแล (pkexec: {e}) — เปิด TCP {DEFAULT_PORT} และ UDP {DISCOVERY_PORT} ใน​ไฟร์วอลล์
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	ใช้​ตัวเลข เช่น 1 ถึ�
 msg_add_at_most_200_tables	เพิ่ม​โต๊ะ​ได้​ครั้ง​ละ​ไม่​เกิน 200 โต๊ะ
 msg_stock_move_missing_id	stock.move ไม่มี id
 msg_stock_ran_out_while_charging	สต็​อก​หมด​ระหว่าง​คิด​เงิน {product_id}
-msg_read	อ่าน {path}: {e}
-msg_write	เขียน {path}: {e}
-msg_only_the_owner_can_export	เฉพาะ เจ้าของ เท่านั้น​ที่​ส่ง​ออก​ร้าน​เป็น​แม่​แบบ​ได้
-msg_is_not_empty	{path} ไม่​ว่าง​เปล่า
-msg_scheme_names_an_item_that	โครงการ {scheme} ระบุ​รายการ​ที่​ไม่​อยู่​ใน​เมนู​แล้ว
-msg_no_usable_template_json_in	ไม่มี template.json ที่​ใช้ได้​ใน {path}: {e}
-msg_tax_rate_must_be_between_2	อัตรา​ภาษี {name}: ต้อง​อยู่​ระหว่าง 0% ถึง 100%
-msg_recipe_names_not_in_this	{dish}: สูตร​ระบุ {item} — ไม่มี​ใน​แม่​แบบ​นี้
-msg_scheme_no_item_named	โครงการ {scheme}: ไม่มี​รายการ​ชื่อ {name}
-msg_shop_logo	โลโก้​ร้าน: {e}
-msg_unknown_staff_role	ไม่รู้​จัก​บทบาท​พนักงาน '{role}'
-msg_unknown_kot_slip_in_shop	ไม่รู้​จัก kot_slip '{other}' ใน shop_defaults.json
 msg_write_thumb	เขียน​ภาพ​ย่อ: {e}
 msg_type_the_amount_first	พิมพ์​จำนวน​เงิน​ก่อน
 msg_only_one_way_can_be	เว้น​ว่าง​ได้​เพียง​วิธี​เดียว (จะ​รับ​ยอด​ที่​เหลือ)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	เพิ่ม​การ​แปลง​ห�
 msg_xtill_adjust_stock	ปรับ​สต็​อก
 msg_xtill_allergens	แก้ไข​สาร​ก่อ​ภูมิแพ้
 msg_xtill_amend_sales	แก้ไข​การ​ขาย
-msg_xtill_apply_app_template	ใช้​เทมเพลต​แอป
-msg_xtill_apply_shop_defaults	ใช้​ค่า​เริ่ม​ต้น​ของ​ร้าน
 msg_xtill_apply_start_template	ใช้​เทมเพลต​เริ่ม​ต้น
 msg_xtill_area_picker	เลือก​พื้นที่
 msg_xtill_ask_for_the_bill	ขอ​บิล
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	คืน​โต๊ะ
 msg_xtill_frequent_items_settings	เปลี่ยน​การ​ตั้ง​ค่า​รายการ​ที่​ใช้​บ่อย
 msg_xtill_hold_course	พัก​คอร์ส
 msg_xtill_import_a_branch_day	นำ​เข้า​ข้อมูล​วัน​ของ​สาขา
-msg_xtill_import_a_menu_template	นำ​เข้า​เทมเพลต​เมนู
 msg_xtill_import_aggregator_orders	นำ​เข้า​ออ​เด​อร์ Aggregator
 msg_xtill_import_from_csv	นำ​เข้า​จาก CSV
-msg_xtill_import_the_menu_template	นำ​เข้า​เทมเพลต​เมนู​นี้
 msg_xtill_import_transfer	นำ​เข้า​การ​โอน
 msg_xtill_issue_voucher	ออก​บัตร​กำนัล
 msg_xtill_log_expenses	บันทึก​ค่า​ใช้​จ่าย
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	ร้าน​กลับ​มา​จาก​คล
 msg_cloud_restore_other_device	ร้าน​นี้​ยัง​เปิด​อยู่​บน​อีก​เครื่อง จนกว่า​เครื่อง​นั้น​จะ​หยุด เครื่อง​นี้​จะ​ได้​รับ​เพียง​การ​เปลี่ยนแปลง​ของ​เครื่อง​นั้น
 msg_cloud_restore_downloading	กำลัง​ดาวน์โหลด​ร้าน​จาก​คลา​วด์ Khaynjo…
 msg_cloud_restore_has_books	ร้าน​นี้​มี​สมุด​บัญชี​ของ​ตัว​เอง​อยู่​ที่​นี่​แล้ว จึง​กู้​คืน​ร้าน​อื่น​เข้า​มา​ไม่​ได้
+cloud_copy_heading	สำเนา​บน​คลา​วด์
+cloud_copy_help	เจ้าของ​เท่านั้น บน Server ของ​ร้าน สิ่ง​เหล่า​นี้​เปลี่ยน​เฉพาะ​สำเนา​บน​คลา​วด์ เครื่อง​นี้​เก็บ​ทุก​อย่าง​ไว้ การ​ล้าง​ประวัติ​จะ​ลบ​การ​ขาย สมุด​บัญชี และ​การ​เคลื่อน​ไหว​สต็​อก​ก่อน​วัน​ที่ และ​เก็บ​ยอด​ยก​มา​ของ​สต็​อก​และ​ยอด​ค้าง กฎหมาย​ภาษี​อาจ​กำหนด​ให้​เก็บ​บันทึก​หลาย​ปี (อินเดีย​โดย​ทั่วไป 6–8): สำรอง​ข้อมูล​ก่อน
+cloud_clear_date_ph	ล้าง​ประวัติ​บน​คลา​วด์​ก่อน​วัน​ที่ (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN เจ้าของ
+cloud_ctl_confirm_ph	พิมพ์​คำ​บน​ปุ่ม
+cloud_clear_btn	ล้าง​ประวัติ · CLEAR CLOUD
+cloud_photos_btn	ลบ​รูปภาพ · DELETE PHOTOS
+cloud_shop_btn	ลบ​ร้าน​บน​คลา​วด์ · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	มี​เพียง Server ของ​ร้าน​เท่านั้น​ที่​เปลี่ยน​สำเนา​บน​คลา​วด์​ได้
+msg_cloud_ctl_pin	ใส่ PIN เจ้าของ​เพื่อ​เปลี่ยน​สำเนา​บน​คลา​วด์
+msg_cloud_ctl_type	พิมพ์ {word} เพื่อ​ยืนยัน
+msg_cloud_ctl_busy	อุปกรณ์​อื่น​กำลัง​เขียน​สำเนา​บน​คลา​วด์​ของ​ร้าน​นี้ หรือ​การ​เปลี่ยนแปลง​ยัง​อยู่​ระหว่าง​ทาง ลอง​อีก​ครั้ง​ใน​หนึ่ง​นาที
+msg_cloud_ctl_working	กำลัง​ทำงาน​กับ​สำเนา​บน​คลา​วด์…
+msg_cloud_clear_already	สำเนา​บน​คลา​วด์​ล้าง​ถึง​วัน​ที่​นั้น​แล้ว
+msg_cloud_clear_date	ใส่​วัน​ที่​เป็น YYYY-MM-DD
+msg_cloud_clear_done	ล้าง​ประวัติ​บน​คลา​วด์​ก่อน {day} แล้ว: ลบ {n} รายการ เพิ่ม​พื้นที่ {mb} MB เครื่อง​นี้​เก็บ​ทุก​อย่าง​ไว้
+msg_cloud_photos_done	ลบ​รูปภาพ {n} รูป​จาก​คลา​วด์​แล้ว รูป​ยัง​อยู่​ใน​เครื่อง​นี้
+msg_cloud_shop_done	ลบ​ร้าน​บน​คลา​วด์​แล้ว ร้าน​นี้​ออก​จาก​คลา​วด์​แล้ว​และ​เก็บ​สมุด​บัญชี​ไว้​ที่​นี่
+cloud_mode_restore	กู้​คืน​ที่​นี่
+cloud_mode_view	ดู​อย่าง​เดียว
+cloud_view_help	ดู​อย่าง​เดียว​จะ​อ่าน​ร้าน​จาก​คลา​วด์​ที​ละ​หน้า​จอ ไม่มี​อะไร​เปลี่ยน และ​ไม่มี​อะไร​ถูก​ดาวน์โหลด​ลง​อุปกรณ์​นี้
+cloud_view_day_ph	วัน (YYYY-MM-DD) เว้น​ว่าง​ไว้​สำหรับ​วัน​นี้
+cloud_view_prev	วัน​ก่อน​หน้า
+cloud_view_next	วัน​ถัด​ไป
+cloud_view_items_btn	สิน​ค้า​และ​สต็​อก
+cloud_view_shops_btn	ร้าน​อื่น
+cloud_view_title	{shop} · ดู​อย่าง​เดียว
+cloud_view_bills_hint	บิล​ของ​วัน ใหม่​สุด​ก่อน แตะ​บิล​เพื่อ​ดู
+view_takings	{n} บิล · {amount}
+view_tax_in	ภาษี​ใน​นั้น: {amount}
+view_voided	ยกเลิก: {n} บิล, {amount}
+view_refunded	คืน​เงิน: {n} บิล, {amount}
+view_by_payment	ตาม​วิธี​ชำระ​เงิน
+view_sold_most	ขาย​ดี​ที่สุด
+view_no_bills	ไม่มี​บิล​ใน​วัน​นี้
+view_more_bills	แสดง​เฉพาะ {n} บิล​ล่าสุด
+view_voided_word	ยกเลิก​แล้ว
+view_refunded_word	คืน​เงิน​แล้ว
+view_by	ออก​บิล​โดย {name}
+view_tax_word	ภาษี
+view_changes	การ​เปลี่ยนแปลง​หลัง​ออก​บิล
+view_change_amend	แก้ไข​แล้ว
+view_change_undo	ย้อน​กลับ​แล้ว
+view_no_items	ยัง​ไม่มี​สินค้า​ใน​สำเนา​บน​คลา​วด์
+view_no_category	ไม่มี​หมวด​หมู่
+msg_view_reading	กำลัง​อ่าน​จาก​คลา​วด์…

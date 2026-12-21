@@ -26,7 +26,7 @@ settle_cash	Nakit kapat
 settle_card	Kartla kapat
 items	Menü ve öğeler
 nav_items	Menü
-items_help	Düzenlemek için bir öğeye dokunun. «Yeni öğe» formu temizler. Yemeklerimizde arayın veya kendi adınızı ve fotoğrafınızı yazın, fiyat koyun (0 olur), sonra «Ekle». Kayıtlı satışlar ücretlendirildikleri adı korur.
+items_help	Düzenlemek için bir öğeye dokunun. «Yeni öğe» formu temizler. Kayıtlı satışlar ücretlendirildikleri adı korur.
 add_item	Öğe ekle
 new_item	Yeni öğe
 adding_item	Yeni öğe ekleniyor
@@ -342,26 +342,6 @@ server_remove_pin_ph	Kaldırmak için Sahip PIN
 only_owner_remove_server	Sunucuyu yalnızca Sahip silebilir
 owner_pin_remove_server	Bu sunucuyu kaldırmak için Sahip PIN gerekli
 device_setup_help	Bu cihaz dükkân (Sunucu) veya ek kasa (İstemci) olabilir. Birini açmak diğerini silmez. Eşleşmiş İstemci dükkânı hatırlar — her yeniden başlatmada eşleşme kodu gerekmez. Henüz Sunucu yokken «Yedeği geri yükle», seçtiğiniz bir dosyadan defterleri açar (Ayarlar’daki Geri yükle ile aynı kontroller).
-app_template_heading	Mağaza şablonları
-app_template_blurb	Bir başlangıç menüsü seçin. Atlamak boş dükkân bırakır.
-app_template_skip	Şimdilik atla
-app_template_status	Sunucu hazır — bir şablon içe aktarın veya atlayın
-app_template_importing	{title} uygulanıyor…
-app_template_downloading	Şablon indiriliyor…
-app_template_download_progress	İndiriliyor… {p}% ({d} / {t})
-app_template_download_paused	Devam etmek için yeniden içe aktarın — tamamlanan dosyalar saklanır
-app_template_public_hdr	Şablonlar
-app_template_public_hint	Listeyi yüklemek için bu bölümü açın (internet bir kez).
-app_template_code_not_found	Şablon bulunamadı
-app_template_need_internet	Şablonları indirmek için internet gerekir
-app_template_import_selected	Seçileni içe aktar
-app_template_import	İçe aktar
-app_template_from_device	Bu cihazdan içe aktar
-app_template_from_device_help	İçinde template.json bulunan bir klasör seçin (varsa shop_defaults.json da).
-settings_app_tmpl_note	Yeniden içe aktarma satışları, KOT'ları ve cari hesapları siler, ardından paketin mağaza ayarlarını uygular. Yalnızca menü içeren şablonlar: «Menü» → «Ürün şablonları».
-app_template_wipe_warn	Bu işlem defterlerdeki ticari verileri (satışlar, KOT'lar, cari hesaplar) siler ve şablonun mağaza ayarlarını uygular. Menü ve kurulum değişebilir. Devam edilsin mi?
-app_template_wipe_continue	Devam
-app_template_wipe_cancel	İptal
 currency	Para birimi
 backup	Yedek
 use	Kullan
@@ -465,15 +445,15 @@ copy_report	Raporu kopyala
 counted_cash_ph	Çekmecede sayılan nakit
 country_tax	Ülke ve vergi
 tax_chrome	Kasadaki vergi etiketleri
-tax_chrome_help	Kapalıyken sipariş masası GST/vergi tahmin satırlarını ve fiyata dahil GST yer tutucularını gizler. Vergi oranları ve Ülke ve vergi ayarları kalır — etiketleri istediğiniz zaman yeniden açın. Bazı mağaza şablonları bu kapalı olarak başlar.
+tax_chrome_help	Kapalıyken sipariş masası GST/vergi tahmin satırlarını ve fiyata dahil GST yer tutucularını gizler. Vergi oranları ve Ülke ve vergi ayarları kalır — etiketleri istediğiniz zaman yeniden açın.
 tax_chrome_on	Göster
 tax_chrome_off	Gizle
 tax_invoice_till	Kasadaki vergi faturası
-tax_invoice_help	Kapalıyken hesaplar yalnızca nakit fişidir ve sipariş masasındaki Vergi faturası / Nakit fişi düğmeleri gizlenir. Bazı mağaza şablonları bu kapalı olarak başlar — Vergi faturasını yeniden seçmek için Göster'i istediğiniz zaman açın.
+tax_invoice_help	Kapalıyken hesaplar yalnızca nakit fişidir ve sipariş masasındaki Vergi faturası / Nakit fişi düğmeleri gizlenir.
 tax_invoice_on	Göster
 tax_invoice_off	Gizle
 pay_methods	Ödeme yöntemleri
-pay_methods_help	Ödeme al ekranında hangi düğmelerin göründüğü. Nakit her zaman kalır. Bazı mağaza şablonları yalnızca Nakit ile başlar — UPI / Kart / Veresiye / Böl'ü buradan yeniden açın.
+pay_methods_help	Ödeme al ekranında hangi düğmelerin göründüğü. Nakit her zaman kalır.
 create_backup	Yedek oluştur
 credit_limit_heading	Kredi limiti (seçili / adı geçen taraf)
 delete_party	Seçili tarafı sil
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Mutfakta
 floor_eating	Yemekte
 new_category_row	Yeni kategori — ürün kaydedilince oluşur
 your_category	Kategoriniz
-suggested_category	Öneri — yemeklerimizden
 category_search_ph	Kategori — kendinizinkini arayın ya da yenisini yazın
 line_sent_state	Mutfağa gönderildi
 cancel_item_short	İptal
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Fiyat ({tax} dahil)
 cancel_needs_table	Mutfaktan sonra iptal için bu siparişi Salondan (masa) açın — tezgâh KOT'ları ödeme kadar fişte kalır
 taxable_value	Vergiye tabi tutar
 gst_inside_price_note	({tax} dahil)
-template_need_download	Yemeklerin ortak fotoğraf rafını (~1.459 yemek) indirin, ardından eksik adları menünüze içe aktarın.
-template_info	{c} kategori ve fotoğraflı {d} yemek eklenmeye hazır. Fiyat ₹0 — sonra kendi fiyatınızı girin.
-template_importing	Menü içe aktarılıyor…
 template_import_progress	İçe aktarılıyor… {d}/{t}
-template_done	Şablondaki tüm yemekler menünüzde.
-template_imported	{d} yemek ve {c} kategori eklendi — fiyatları bu ekranda girin
-client_template_imported	{title} menüsünden {d} yemek ve {c} kategori eklendi
 resv_heading	Rezervasyonlar
 resv_name_ph	Misafir adı
 resv_phone_ph	Telefon (isteğe bağlı)
@@ -1243,9 +1216,6 @@ money_lane_bill	Fatura: {lane}
 sel_copy	Kopyala
 sel_select_all	Tümünü seç
 sel_copied	Kopyalandı
-items_tmpl_khaynjo	Khaynjo ürün şablonu
-items_tmpl_named	{name} şablonu
-app_tmpl_named	{name} uygulama şablonu
 stamp_on	Damga: dosyada
 pay_qr_on	Ödeme QR: dosyada
 pay_qr_off	Ödeme QR: yok
@@ -1254,9 +1224,6 @@ printers_found_none	Yazıcı bulunamadı.
 nav_loading	Yükleniyor…
 kot_copy_from	Şuradan kopyala
 kot_copy_from_help	O türdeki her satırın boyutunu, kalınlığını ve hizalamasını bu türe kopyalar. Bu tür kendi başlığını, ürün önekini ve üstü çizgisini korur. Korumak için KOT biçimini kaydedin.
-items_tmpl_heading	Ürün şablonları
-items_tmpl_help	Menünüz için yemekler, kategoriler ve fotoğraflar. Mağaza ayarları ve personel olduğu gibi kalır.
-public_tmpl_help	Herkesin indirebileceği başlangıç menüleri. Bir kez internet gerekir.
 msg_storage_not_ready	Veritabanı hazır değil
 msg_storage_restart	Veritabanı hazır değil — uygulamayı yeniden başlatın
 msg_staff_name_needed	Personel adı veya kullanıcı adı yazın ya da listeden seçin
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} değişiklik henüz yedeklenmedi.
 msg_cloud_waiting_to_apply	{n} bulut değişikliği uygulanmayı bekliyor.
 msg_cloud_unsent_and_waiting	Yerelde {unsent} gönderilmemiş, buluttan {n} uygulanmayı bekliyor.
 msg_cloud_sync_sent_received	Bulut senkronizasyonu: gönderilen {n} · alınan {total} · {state}
-msg_cloud_plan_live_size	Canlı bulut · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Canlı bulut · {gb} GB
 msg_cloud_plan_live	Canlı bulut
 msg_cloud_plan_paid_until	Bu mağazanın bulut planı: {plan}, {date} tarihine kadar ödendi.
 msg_cloud_plan_open_ended	Bu mağazanın bulut planı: {plan}.
 msg_cloud_plan_in_grace	Bu mağazanın bulut planı {date} tarihinde sona erdi. Kısa bir süre daha yedeklemeye devam eder; «Bulut mağazası» bölümünden yenileyin.
+msg_cloud_storage_near	Bu mağazanın bulut depolaması neredeyse dolu ({used} / {quota} GB). Dolmadan önce «Bulut mağazası» bölümünden daha fazla GB satın alın.
+msg_cloud_storage_full	Bu mağazanın bulut depolaması dolu ({used} / {quota} GB). Yedekleme sürüyor; lütfen «Bulut mağazası» bölümünden daha fazla GB satın alın.
+msg_cloud_copies_slowed	Bu mağazanın bu yılki buluttan tam indirmeleri tükendi: plan yenilenene kadar sonraki tam indirmeler daha yavaş olur. Normal eşitleme etkilenmez.
 msg_did_not_finish_a_page	«{name}» bir sayfayı bitirmedi
 msg_did_not_finish_the_job	«{name}» işi bitirmedi
 msg_did_not_start_a_page	«{name}» bir sayfaya başlamadı
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager görüntü işin
 msg_android_printmanager_refused_the_job	Android PrintManager işi reddetti
 msg_android_has_no_system_printer	Android'de mutfak fişleri için sistem yazıcı sürücüsü yok — Ayarlar → Yazıcılar bölümünde bir ağ adresi (host:9100) kullanın
 msg_android_print_service_is_only	Android yazdırma hizmeti yalnızca Android'de vardır
-msg_app_template_is_not_offered	Uygulama şablonu şu anda sunulmuyor
 msg_area_order_saved	Bölüm sırası kaydedildi
 msg_at_most_custom_bill_lines	En fazla {n} özel hesap satırı
 msg_at_most_custom_kot_lines	En fazla {n} özel KOT satırı
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Bulut yedeği siliniyor…
 msg_device_gone	Cihaz kayboldu
 msg_diagnostics_level	Tanılama düzeyi: {level}
 msg_diagnostics_not_ready	Tanılama hazır değil
-msg_downloaded_shelf_is_empty	İndirilenler rafı boş
 msg_encode_webp	WebP kodlama: {e}
 msg_enter_seconds_as_a_number	Saniyeyi sayı olarak girin (3–60)
 msg_factor_must_be_a_number	Çarpan 0'dan büyük bir sayı olmalı
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Misafir adı gerekli
 msg_guests_can_t_be_negative	Misafir sayısı negatif olamaz
 msg_guests_must_be_a_whole	Misafir sayısı tam sayı olmalı
 msg_icon_selected_tap_save_brand	Simge seçildi — «Markayı kaydet»e dokunun
-msg_importing_the_menu_template_on	Menü şablonu dükkân cihazına aktarılıyor…
 msg_items_must_be_a_number	Öğe sayısı bir sayı olmalı (1–100)
 msg_local_wipe_done_cloud_delete	Yerel silme tamamlandı; bulutta silmek için oturum açılmış olmalı
 msg_login_saved_for	{who} için giriş kaydedildi
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Ödeme QR kodu temizlendi
 msg_photo_selected	Fotoğraf seçildi: {file}
 msg_pick_a_category_first	Önce bir kategori seçin
 msg_pick_a_party_first_parties	Önce bir taraf seçin («Taraflar» sekmesi)
-msg_pick_a_public_template	Herkese açık bir şablon seçin
 msg_pick_a_staff_member_to	Kopyalanacak bir personel seçin — Sahip değil
-msg_pick_a_template	Bir şablon seçin
 msg_pick_who_to_edit_first	Önce düzenlenecek kişiyi seçin — sonra «Seçili olanı kaldır»
 msg_picker_cancelled	Seçim iptal edildi
 msg_preset	Hazır ayar: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} fişin tamamını almadı
 msg_empty_file	Boş dosya
 msg_unknown_guest_list	Bilinmeyen misafir listesi '{other}'
 msg_party_not_found	Taraf bulunamadı
-msg_unknown_menu_template	Bilinmeyen menü şablonu '{template_id}'
 msg_csv_must_be_utf_8	CSV, UTF-8 metin olmalı
 msg_unknown_bank_movement	Bilinmeyen banka hareketi
 msg_branch_not_found	Şube bulunamadı
 msg_only_owner_or_admin_can	Geçmişi yalnızca Sahip veya Yönetici temizleyebilir
 msg_that_item_is_no_longer	Bu ürün artık Ürünler içinde değil
-msg_private_code_must_be_digits	Özel kod {PRIVATE_CODE_LEN} haneli olmalı
-msg_private_code_must_be_digits_2	Özel kod yalnızca rakamlardan oluşmalı
-msg_unsupported_catalogue_index_schema_want	Desteklenmeyen katalog dizini şeması {n} (beklenen {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Desteklenmeyen katalog bildirim şeması {n} (beklenen {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Katalog bildiriminde id eksik
-msg_catalogue_manifest_missing_title	Katalog bildiriminde başlık eksik
-msg_template_id_required	Şablon id gerekli
-msg_unsafe_catalogue_path	Güvensiz katalog yolu '{rel}'
-msg_download_state	indirme durumu: {e}
-msg_checksum_mismatch	Sağlama toplamı uyuşmuyor: {rel}
-msg_unsupported_items_index_schema_want	Desteklenmeyen ürün dizini şeması {n} (beklenen {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Raf paketleri yalnızca herkese açıktır
-msg_stub_template	taslak şablon: {e}
-msg_catalogue_manifest_missing_template	Katalog bildiriminde şablon eksik
-msg_template_checksum_mismatch	Şablon sağlama toplamı uyuşmuyor
-msg_no_template_json_in	{path} içinde template.json yok
 msg_currency_scale_overflow	Para birimi ölçeği taştı
 msg_amount_overflow	Tutar taştı
 msg_money_overflow	Para değeri taştı
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Geçersiz tutar
 msg_too_many_decimal_places	Çok fazla ondalık basamak
 msg_invalid_percent	Geçersiz yüzde
 msg_percent_must_be_between_0	Yüzde 0 ile 100 arasında olmalı
-msg_this_template_is_for_not	Bu şablon {app} içindir, Khaynjo için değil
-msg_this_template_needs_a_newer	Bu şablon daha yeni bir Khaynjo gerektirir — önce uygulamayı güncelleyin
 msg_windows_did_not_allow_it	Windows izin vermedi (yönetici istemi reddedildi)
 msg_the_firewall_rule_was_not	Güvenlik duvarı kuralı eklenmedi — bu bilgisayarın yönetici hesabını kullanan kişiye sorun
 msg_no_admin_prompt_on_this	Bu bilgisayarda yönetici istemi yok (pkexec: {e}) — güvenlik duvarında TCP {DEFAULT_PORT} ve UDP {DISCOVERY_PORT} bağlantı noktalarını açın
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	1 ile 20 gibi sayılar kullanın
 msg_add_at_most_200_tables	Bir seferde en fazla 200 masa ekleyin
 msg_stock_move_missing_id	stock.move kaydında id eksik
 msg_stock_ran_out_while_charging	{product_id} tahsil edilirken stok tükendi
-msg_read	Okuma {path}: {e}
-msg_write	Yazma {path}: {e}
-msg_only_the_owner_can_export	Dükkânı şablon olarak yalnızca Sahip dışa aktarabilir
-msg_is_not_empty	{path} boş değil
-msg_scheme_names_an_item_that	{scheme} programı artık menüde olmayan bir ürünü içeriyor
-msg_no_usable_template_json_in	{path} içinde kullanılabilir template.json yok: {e}
-msg_tax_rate_must_be_between_2	Vergi oranı {name}: %0 ile %100 arasında olmalı
-msg_recipe_names_not_in_this	{dish}: tarif {item} içeriyor — bu şablonda yok
-msg_scheme_no_item_named	{scheme} programı: {name} adlı ürün yok
-msg_shop_logo	Dükkân logosu: {e}
-msg_unknown_staff_role	Bilinmeyen personel rolü '{role}'
-msg_unknown_kot_slip_in_shop	shop_defaults.json içinde bilinmeyen kot_slip '{other}'
 msg_write_thumb	Küçük resim yazma: {e}
 msg_type_the_amount_first	Önce tutarı yazın
 msg_only_one_way_can_be	Yalnızca bir yol boş bırakılabilir (kalanı o alır)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Birim dönüşümü ekle
 msg_xtill_adjust_stock	Stoğu düzelt
 msg_xtill_allergens	Alerjenler
 msg_xtill_amend_sales	Satışları düzelt
-msg_xtill_apply_app_template	Uygulama şablonunu uygula
-msg_xtill_apply_shop_defaults	Dükkân varsayılanlarını uygula
 msg_xtill_apply_start_template	Başlangıç şablonunu uygula
 msg_xtill_area_picker	Alan seçici
 msg_xtill_ask_for_the_bill	Hesabı iste
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Masayı boşalt
 msg_xtill_frequent_items_settings	Sık kullanılan ürün ayarları
 msg_xtill_hold_course	Kursu beklet
 msg_xtill_import_a_branch_day	Bir şube gününü içe aktar
-msg_xtill_import_a_menu_template	Bir menü şablonunu içe aktar
 msg_xtill_import_aggregator_orders	Toplayıcı siparişlerini içe aktar
 msg_xtill_import_from_csv	CSV'den içe aktar
-msg_xtill_import_the_menu_template	Menü şablonunu içe aktar
 msg_xtill_import_transfer	Aktarımı içe aktar
 msg_xtill_issue_voucher	Kupon ver
 msg_xtill_log_expenses	Gider kaydet
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Mağaza Khaynjo Cloud'dan geri geldi: {n} değişiklik in
 msg_cloud_restore_other_device	Bu mağaza hâlâ başka bir cihazda açık. O cihaz durana kadar bu cihaz yalnızca onun değişikliklerini alır.
 msg_cloud_restore_downloading	Mağaza Khaynjo Cloud'dan indiriliyor…
 msg_cloud_restore_has_books	Bu mağazanın burada zaten kendi defterleri var, bu yüzden içine başka bir mağaza geri yüklenemez.
+cloud_copy_heading	Bulut kopyası
+cloud_copy_help	Yalnızca sahip, dükkânın Server cihazında. Bunlar yalnızca bulut kopyasını değiştirir; bu cihaz her şeyi saklar. Geçmişi temizlemek tarihten önceki satışları, defterleri ve stok hareketlerini kaldırır, stok ve borçlar için açılış bakiyelerini korur. Vergi yasası kayıtların yıllarca saklanmasını isteyebilir (Hindistan'da genellikle 6–8): önce yedek alın.
+cloud_clear_date_ph	Şu tarihten önceki bulut geçmişini temizle (YYYY-MM-DD)
+cloud_ctl_pin_ph	Sahip PIN'i
+cloud_ctl_confirm_ph	Düğmedeki kelimeleri yazın
+cloud_clear_btn	Geçmişi temizle · CLEAR CLOUD
+cloud_photos_btn	Fotoğrafları sil · DELETE PHOTOS
+cloud_shop_btn	Bulut dükkânını sil · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Bulut kopyasını yalnızca dükkânın Server cihazı değiştirebilir.
+msg_cloud_ctl_pin	Bulut kopyasını değiştirmek için sahip PIN'ini girin.
+msg_cloud_ctl_type	Onaylamak için {word} yazın.
+msg_cloud_ctl_busy	Başka bir cihaz bu dükkânın bulut kopyasına yazıyor ya da değişiklikler hâlâ yolda. Bir dakika sonra tekrar deneyin.
+msg_cloud_ctl_working	Bulut kopyası üzerinde çalışılıyor…
+msg_cloud_clear_already	Bulut kopyası o tarihe kadar zaten temizlendi.
+msg_cloud_clear_date	Tarihi YYYY-MM-DD olarak girin.
+msg_cloud_clear_done	{day} öncesi bulut geçmişi temizlendi: {n} kayıt kaldırıldı, {mb} MB boşaldı. Bu cihaz her şeyi saklar.
+msg_cloud_photos_done	Buluttan {n} fotoğraf silindi. Bu cihazda kalırlar.
+msg_cloud_shop_done	Bulut dükkânı silindi. Bu dükkân buluttan çıkış yaptı ve defterlerini burada tutar.
+cloud_mode_restore	Buraya geri yükle
+cloud_mode_view	Yalnızca görüntüle
+cloud_view_help	Yalnızca görüntüle, mağazayı buluttan her seferinde bir ekran okur. Hiçbir şey değişmez ve bu cihaza hiçbir şey indirilmez.
+cloud_view_day_ph	Gün (YYYY-MM-DD), bugün için boş bırakın
+cloud_view_prev	Önceki gün
+cloud_view_next	Sonraki gün
+cloud_view_items_btn	Ürünler ve stok
+cloud_view_shops_btn	Diğer mağazalar
+cloud_view_title	{shop} · yalnızca görüntüle
+cloud_view_bills_hint	Günün fişleri, en yenisi önce. Görmek için birine dokunun.
+view_takings	{n} fiş · {amount}
+view_tax_in	İçindeki vergi: {amount}
+view_voided	İptal: {n} fiş, {amount}
+view_refunded	İade: {n} fiş, {amount}
+view_by_payment	Ödeme yöntemine göre
+view_sold_most	En çok satanlar
+view_no_bills	Bu günde fiş yok.
+view_more_bills	Yalnızca en yeni {n} fiş gösteriliyor.
+view_voided_word	İptal edildi
+view_refunded_word	İade edildi
+view_by	Kesen: {name}
+view_tax_word	Vergi
+view_changes	Fişten sonraki değişiklikler
+view_change_amend	Değiştirildi
+view_change_undo	Geri alındı
+view_no_items	Bulut kopyasında henüz ürün yok.
+view_no_category	Kategorisiz
+msg_view_reading	Buluttan okunuyor…

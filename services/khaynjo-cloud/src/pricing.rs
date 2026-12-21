@@ -1,38 +1,37 @@
 //! Khaynjo Cloud configure pricing — docs/CLOUD_PLANS.md.
 //! Same formulas for all four products; Khaynjo enforces them first.
 //!
-//! Commercial revise 2026-12-15:
-//! - Min live cloud **₹10,000**/yr ex-tax at 10 GB + 2.5 Mbps.
-//! - Keep the old **speed∶data** component ratio at that floor:
-//!   ₹1,500∶₹3,000 = **1∶2** (speed share ∶ data share).
-//! - So of ₹10,000: data **⅔** (₹6,666.67 / 10 GB), speed **⅓** (₹3,333.33 / 2.5 Mbps).
-//! - Floor + dedicated support are **folded into** those rates (not sold as
-//!   separate lines). Standalone `support_only` is no longer a self-serve offer.
-//! - One pricing "unit" = 1 GB or 0.5 Mbps; unit = ₹666.67 (66_667 paise).
+//! Owner decision 2026-12-21 (replaces the GB + Mbps unit formula of
+//! 2026-12-15): live cloud is priced on **storage quota only**.
+//! - **₹5,000**/yr ex-tax for the first **10 GB** (the minimum).
+//! - **₹300**/yr ex-tax for each extra GB.
+//! - Speed is **not sold**: it costs us nothing on its own (data sent is
+//!   what costs, and the quota bounds it). Older clients still send a
+//!   `speed_mbps`; it is accepted, never priced, and stored as the old
+//!   minimum so rows keep their shape.
 
-/// One GB-yr or one 0.5 Mbps-yr step (keeps speed∶data = 1∶2 at the minimum).
-pub const UNIT_PAISE: i64 = 66_667;
-/// ₹666.67 / GB-yr (= UNIT_PAISE).
-pub const QUOTA_PAISE_PER_GB: i64 = UNIT_PAISE;
-/// ₹1,333.34 / Mbps-yr (= 2 × UNIT_PAISE).
-pub const SPEED_PAISE_PER_MBPS: i64 = UNIT_PAISE * 2;
+/// ₹5,000 / yr for the base quota (10 GB).
+pub const BASE_PAISE: i64 = 500_000;
+/// ₹300 / GB-yr above the base quota.
+pub const QUOTA_PAISE_PER_GB: i64 = 30_000;
+/// Speed is not priced (kept for the public JSON shape).
+pub const SPEED_PAISE_PER_MBPS: i64 = 0;
 
-/// Absorbed into unit rates — kept at 0 so older breakdown JSON stays shaped.
+/// Absorbed into the base — kept at 0 so older breakdown JSON stays shaped.
 pub const FLOOR_PAISE: i64 = 0;
-/// Absorbed into unit rates; regional onsite support is funded from margin.
+/// Absorbed into the base (kept at 0 so older breakdown JSON stays shaped).
 pub const SUPPORT_PAISE: i64 = 0;
 
 pub const MIN_QUOTA_GB: i32 = 10;
 pub const STEP_QUOTA_GB: i32 = 1;
+/// Stored on new rows for shape only; never priced or enforced.
 pub const MIN_SPEED_MBPS: f64 = 2.5;
-pub const STEP_SPEED_MBPS: f64 = 0.5;
 
-/// Sanity ceilings — far above any purchase and not a product limit (the
+/// Sanity ceiling — far above any purchase and not a product limit (the
 /// shop page has its own slider range). A larger number is a mistake or an
 /// attack, never an order; refusing it keeps every sum inside the integer
 /// range.
 pub const MAX_QUOTA_GB: i32 = 1_000_000;
-pub const MAX_SPEED_MBPS: f64 = 100_000.0;
 
 pub const OFFER_FREE: &str = "free";
 pub const OFFER_LIVE_CLOUD: &str = "live_cloud";
@@ -59,18 +58,17 @@ pub fn pricing_public_json() -> serde_json::Value {
     serde_json::json!({
         "currency": "INR",
         "tax": "exclusive",
-        "floor_paise": FLOOR_PAISE,
+        "base_paise": BASE_PAISE,
+        "base_quota_gb": MIN_QUOTA_GB,
         "quota_paise_per_gb": QUOTA_PAISE_PER_GB,
         "speed_paise_per_mbps": SPEED_PAISE_PER_MBPS,
+        "floor_paise": FLOOR_PAISE,
         "support_paise": SUPPORT_PAISE,
-        "unit_paise": UNIT_PAISE,
         "min_quota_gb": MIN_QUOTA_GB,
         "step_quota_gb": STEP_QUOTA_GB,
-        "min_speed_mbps": MIN_SPEED_MBPS,
-        "step_speed_mbps": STEP_SPEED_MBPS,
         "min_live_total_paise": min_live_total_paise(),
-        "speed_to_data_ratio_at_min": "1:2",
-        "formula": "unit=66667 paise; total=(GB + Mbps/0.5)*unit (floor+support folded in; min ≈ ₹10,000)",
+        "speed_priced": false,
+        "formula": "total = 500000 paise for 10 GB + 30000 paise per extra GB (quota only; speed not sold)",
     })
 }
 
@@ -83,7 +81,10 @@ pub fn min_live_total_paise() -> i64 {
     .total_paise
 }
 
-pub fn normalize_live_config(quota_gb: i32, speed_mbps: f64) -> Result<LiveConfig, String> {
+/// A quota as it can be bought. `speed_mbps` is whatever an older client
+/// sent; it is ignored (speed is not sold) and the stored value is always
+/// [`MIN_SPEED_MBPS`].
+pub fn normalize_live_config(quota_gb: i32, _speed_mbps: f64) -> Result<LiveConfig, String> {
     if quota_gb < MIN_QUOTA_GB {
         return Err(format!("quota_gb must be >= {MIN_QUOTA_GB}"));
     }
@@ -93,27 +94,9 @@ pub fn normalize_live_config(quota_gb: i32, speed_mbps: f64) -> Result<LiveConfi
     if quota_gb % STEP_QUOTA_GB != 0 {
         return Err(format!("quota_gb must step by {STEP_QUOTA_GB} GB"));
     }
-    if !(speed_mbps >= MIN_SPEED_MBPS) {
-        return Err(format!("speed_mbps must be >= {MIN_SPEED_MBPS}"));
-    }
-    // Not a number, infinite, or beyond the ceiling: refused before any
-    // arithmetic (an infinite speed passes every comparison below).
-    if !speed_mbps.is_finite() || speed_mbps > MAX_SPEED_MBPS {
-        return Err(format!("speed_mbps must be <= {MAX_SPEED_MBPS}"));
-    }
-    let half_steps = (speed_mbps / STEP_SPEED_MBPS).round();
-    let snapped = half_steps * STEP_SPEED_MBPS;
-    if (snapped - speed_mbps).abs() > 1e-6 {
-        // (The sentence goes to the client as it is: limits only, never
-        // the number that was sent.)
-        return Err(format!("speed_mbps must step by {STEP_SPEED_MBPS}"));
-    }
-    if snapped < MIN_SPEED_MBPS {
-        return Err(format!("speed_mbps must be >= {MIN_SPEED_MBPS}"));
-    }
     Ok(LiveConfig {
         quota_gb,
-        speed_mbps: snapped,
+        speed_mbps: MIN_SPEED_MBPS,
     })
 }
 
@@ -121,19 +104,17 @@ pub fn live_cloud_breakdown(cfg: LiveConfig) -> Result<PriceBreakdown, String> {
     let cfg = normalize_live_config(cfg.quota_gb, cfg.speed_mbps)?;
     // Checked sums: an overflow is a refusal, never a wrapped (smaller) price.
     let too_big = || "price is out of range".to_string();
-    let quota_paise = i64::from(cfg.quota_gb)
+    let extra_gb = i64::from(cfg.quota_gb - MIN_QUOTA_GB);
+    let quota_paise = extra_gb
         .checked_mul(QUOTA_PAISE_PER_GB)
+        .and_then(|x| x.checked_add(BASE_PAISE))
         .ok_or_else(too_big)?;
-    // 0.5 Mbps step = one UNIT (same as 1 GB) so min speed∶data stays 1∶2.
-    let half_steps = (cfg.speed_mbps / STEP_SPEED_MBPS).round() as i64;
-    let speed_paise = half_steps.checked_mul(UNIT_PAISE).ok_or_else(too_big)?;
-    let total = quota_paise.checked_add(speed_paise).ok_or_else(too_big)?;
     Ok(PriceBreakdown {
         floor_paise: FLOOR_PAISE,
         quota_paise,
-        speed_paise,
+        speed_paise: 0,
         support_paise: SUPPORT_PAISE,
-        total_paise: total,
+        total_paise: quota_paise,
     })
 }
 
@@ -167,49 +148,37 @@ mod tests {
     use super::*;
 
     #[test]
-    fn min_live_is_about_10000_inr_with_1_to_2_speed_data_ratio() {
+    fn min_live_is_5000_inr_for_10_gb() {
         let b = live_cloud_breakdown(LiveConfig {
             quota_gb: 10,
             speed_mbps: 2.5,
         })
         .unwrap();
-        // 15 units × 66_667 = 1_000_005 paise (₹10,000.05).
-        assert_eq!(b.total_paise, 1_000_005);
-        assert_eq!(b.floor_paise, 0);
-        assert_eq!(b.support_paise, 0);
-        assert_eq!(b.quota_paise, 666_670);
-        assert_eq!(b.speed_paise, 333_335);
-        // Speed∶data = 1∶2 at the minimum.
-        assert_eq!(b.speed_paise * 2, b.quota_paise);
+        assert_eq!(b.total_paise, 500_000);
+        assert_eq!(b.quota_paise, 500_000);
+        assert_eq!((b.floor_paise, b.speed_paise, b.support_paise), (0, 0, 0));
+        assert_eq!(min_live_total_paise(), 500_000);
     }
 
     #[test]
-    fn requested_combos_follow_the_ratio() {
-        let cases = [
-            (10, 2.5, 1_000_005),
-            (20, 2.5, 1_666_675),
-            (20, 5.0, 2_000_010),
-            (25, 5.0, 2_333_345),
-            (40, 5.0, 3_333_350),
-            (50, 5.0, 4_000_020),
-            (40, 10.0, 4_000_020),
-        ];
-        for (gb, mbps, want) in cases {
-            let b = live_cloud_breakdown(LiveConfig {
-                quota_gb: gb,
-                speed_mbps: mbps,
-            })
-            .unwrap();
-            assert_eq!(b.total_paise, want, "{gb} GB + {mbps} Mbps");
+    fn each_extra_gb_adds_300_inr_and_speed_never_changes_the_price() {
+        let cases = [(10, 500_000), (11, 530_000), (20, 800_000), (25, 950_000), (50, 1_700_000)];
+        for (gb, want) in cases {
+            for mbps in [0.0, 2.5, 2.7, 10.0, 1e19, f64::NAN, f64::INFINITY] {
+                let b = live_cloud_breakdown(LiveConfig {
+                    quota_gb: gb,
+                    speed_mbps: mbps,
+                })
+                .unwrap();
+                assert_eq!(b.total_paise, want, "{gb} GB at {mbps} Mbps");
+            }
         }
     }
 
     #[test]
-    fn speed_steps_half_mbps() {
-        assert!(normalize_live_config(10, 3.0).is_ok());
-        assert!(normalize_live_config(10, 2.5).is_ok());
-        assert!(normalize_live_config(10, 2.7).is_err());
+    fn quota_has_a_minimum_and_speed_is_stored_as_the_old_minimum() {
         assert!(normalize_live_config(9, 2.5).is_err());
+        assert_eq!(normalize_live_config(12, 7.5).unwrap().speed_mbps, MIN_SPEED_MBPS);
     }
 
     #[test]
@@ -233,24 +202,10 @@ mod tests {
         }
     }
 
-    /// A speed no shop could mean must be refused, not priced. Without a
-    /// ceiling 1e19 Mbps overflowed the sum: a total under the minimum, or
-    /// zero, in a release build and a panic in a debug one.
+    /// A quota no shop could mean must be refused, not priced; the largest
+    /// accepted one is priced exactly, never wrapped below the minimum.
     #[test]
     fn absurd_numbers_are_refused_not_priced() {
-        for speed in [
-            1e19,
-            f64::INFINITY,
-            f64::NAN,
-            288230376151711744.0,
-            MAX_SPEED_MBPS + 0.5,
-        ] {
-            let priced = live_cloud_breakdown(LiveConfig {
-                quota_gb: 10,
-                speed_mbps: speed,
-            });
-            assert!(priced.is_err(), "speed {speed} was priced: {priced:?}");
-        }
         for quota in [MAX_QUOTA_GB + 1, i32::MAX] {
             let priced = live_cloud_breakdown(LiveConfig {
                 quota_gb: quota,
@@ -258,16 +213,14 @@ mod tests {
             });
             assert!(priced.is_err(), "quota {quota} was priced: {priced:?}");
         }
-        // The largest accepted order is priced exactly — never under the minimum.
         let top = live_cloud_breakdown(LiveConfig {
             quota_gb: MAX_QUOTA_GB,
-            speed_mbps: MAX_SPEED_MBPS,
+            speed_mbps: f64::INFINITY,
         })
         .unwrap();
-        let half_steps = (MAX_SPEED_MBPS / STEP_SPEED_MBPS).round() as i64;
         assert_eq!(
             top.total_paise,
-            i64::from(MAX_QUOTA_GB) * QUOTA_PAISE_PER_GB + half_steps * UNIT_PAISE
+            BASE_PAISE + i64::from(MAX_QUOTA_GB - MIN_QUOTA_GB) * QUOTA_PAISE_PER_GB
         );
         assert!(top.total_paise > min_live_total_paise());
     }

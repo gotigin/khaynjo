@@ -26,7 +26,7 @@ settle_cash	በጥሬ ገንዘብ ዝጋ
 settle_card	በካርድ ዝጋ
 items	ሜኑ እና እቃዎች
 nav_items	ሜኑ
-items_help	ለማስተካከል እቃ ይንኩ። አዲስ እቃ ቅጹን ያጸዳል። ምግቦቻችንን ይፈልጉ ወይም የራስዎን ስም እና ፎቶ ይጻፉ፣ ዋጋ ያስቀምጡ (0 ይቻላል)፣ ከዚያ ይጨምሩ። ቀድሞ የተመዘገቡ ሽያጮች የተከፈሉበትን ስም ይይዛሉ።
+items_help	ለማስተካከል እቃ ይንኩ። አዲስ እቃ ቅጹን ያጸዳል። ቀድሞ የተመዘገቡ ሽያጮች የተከፈሉበትን ስም ይይዛሉ።
 add_item	እቃ ጨምር
 new_item	አዲስ እቃ
 adding_item	አዲስ እቃ በመጨመር ላይ
@@ -342,26 +342,6 @@ server_remove_pin_ph	ሰርቨር ለማስወገድ የባለቤት ፒን
 only_owner_remove_server	ሰርቨርን ማስወገድ የሚችለው ባለቤት ብቻ ነው
 owner_pin_remove_server	ይህን ሰርቨር ለማስወገድ የባለቤት ፒን ያስፈልጋል
 device_setup_help	ይህ መሣሪያ ሱቁ (ሰርቨር) ወይም ተጨማሪ ገንዘብ መቀበያ (ክላይንት) ሊሆን ይችላል። አንዱን መክፈት ሌላውን አያጠፋም። የተጣመረ ክላይንት ሱቁን ያስታውሳል — በእያንዳንዱ ድጋሚ ማስጀመር የማጣመሪያ ኮድ አያስፈልግም። ገና ሰርቨር ከሌለ «ምትኬ መልስ» ከመረጡት ፋይል መጻሕፍትን ይከፍታል (እንደ መልሶ ማግኘት በቅንብሮች ያሉ ማረጋገጫዎች)።
-app_template_heading	የሱቅ አብነቶች
-app_template_blurb	መነሻ ምናሌ ይምረጡ። መዝለል ባዶ ሱቅ ይተዋል።
-app_template_skip	ለአሁን ዝለል
-app_template_status	አገልጋዩ ዝግጁ ነው — አብነት ያስገቡ ወይም ይዝለሉ
-app_template_importing	{title} በመተግበር ላይ…
-app_template_downloading	አብነት በማውረድ ላይ…
-app_template_download_progress	በማውረድ ላይ… {p}% ({d} / {t})
-app_template_download_paused	ለመቀጠል እንደገና ያስገቡ — የተጠናቀቁ ፋይሎች ይቀመጣሉ
-app_template_public_hdr	አብነቶች
-app_template_public_hint	ዝርዝሩን ለመጫን ይህን ክፍል ይክፈቱ (ኢንተርኔት አንድ ጊዜ ያስፈልጋል)።
-app_template_code_not_found	አብነት አልተገኘም
-app_template_need_internet	አብነቶችን ለማውረድ ኢንተርኔት ያስፈልጋል
-app_template_import_selected	የተመረጠውን አስገባ
-app_template_import	አስገባ
-app_template_from_device	ከዚህ መሳሪያ አስመጣ
-app_template_from_device_help	template.json (እና እንደ አማራጭ፣ shop_defaults.json) የያዘ አቃፊ ይምረጡ።
-settings_app_tmpl_note	እንደገና ማስመጣት ሽያጮችን፣ KOTን እና ደብተሮችን ያጸዳል፣ ከዚያ የአብነት የሱቅ ቅንብሮችን ይተገበራል። ምናሌ ብቻ ያላቸው አብነቶች፡- «ሜኑ» → «የዕቃ አብነቶች»።
-app_template_wipe_warn	ይህ በመለያዎች ውስጥ ያለውን የንግድ ውሂብ ያጸዳል (ሽያጮች፣ KOT፣ ደብተሮች) እና የአብነት የሱቅ ቅንብሮችን ይተገበራል። ምናሌው እና ማዋቀሩ ሊለወጡ ይችላሉ። መቀጠል ትፈልጋለህ?
-app_template_wipe_continue	ቀጥል
-app_template_wipe_cancel	ሰርዝ
 currency	ገንዘብ
 backup	ምትኬ
 use	ተጠቀም
@@ -465,15 +445,15 @@ copy_report	ሪፖርት ቅዳ
 counted_cash_ph	በመሳቢያው ውስጥ የተቆጠረ ጥሬ ገንዘብ
 country_tax	ሀገር እና ግብር
 tax_chrome	በቆጣሪ ላይ የግብር መለያዎች
-tax_chrome_help	ሲጠፋ፣ የትዕዛዝ ዴስኩ የGST/ግብር ግምት መስመሮችን እና የGST-በዋጋ ውስጥ ቦታ ያዢዎችን ይደብቃል። የግብር ተመኖች እና የሀገር እና ግብር ቅንብሮች ይቆያሉ — መለያዎችን በማንኛውም ጊዜ መልሰው ያብሩ። አንዳንድ የሱቅ አብነቶች ይህ ጠፍቶ ይጀምራሉ።
+tax_chrome_help	ሲጠፋ፣ የትዕዛዝ ዴስኩ የGST/ግብር ግምት መስመሮችን እና የGST-በዋጋ ውስጥ ቦታ ያዢዎችን ይደብቃል። የግብር ተመኖች እና የሀገር እና ግብር ቅንብሮች ይቆያሉ — መለያዎችን በማንኛውም ጊዜ መልሰው ያብሩ።
 tax_chrome_on	አሳይ
 tax_chrome_off	ደብቅ
 tax_invoice_till	የግብር ደረሰኝ በቆጣሪ ላይ
-tax_invoice_help	ሲጠፋ፣ ሂሳቦች የጥሬ ገንዘብ ማስታወሻ ብቻ ናቸው እና የግብር ደረሰኝ / የጥሬ ገንዘብ ማስታወሻ ቁልፎች በትዕዛዝ ዴስኩ ላይ ይደበቃሉ። አንዳንድ የሱቅ አብነቶች ይህ ጠፍቶ ይጀምራሉ — የግብር ደረሰኝን እንደገና ለመምረጥ አሳይን በማንኛውም ጊዜ ያብሩ።
+tax_invoice_help	ሲጠፋ፣ ሂሳቦች የጥሬ ገንዘብ ማስታወሻ ብቻ ናቸው እና የግብር ደረሰኝ / የጥሬ ገንዘብ ማስታወሻ ቁልፎች በትዕዛዝ ዴስኩ ላይ ይደበቃሉ።
 tax_invoice_on	አሳይ
 tax_invoice_off	ደብቅ
 pay_methods	የክፍያ ዘዴዎች
-pay_methods_help	በክፍያ ተቀበል ላይ የሚታዩ ቁልፎች። ጥሬ ገንዘብ ሁልጊዜ ይቆያል። አንዳንድ የሱቅ አብነቶች በጥሬ ገንዘብ ብቻ ይጀምራሉ — UPI / ካርድ / ብድር / ክፍፍልን እዚህ መልሰው ያብሩ።
+pay_methods_help	በክፍያ ተቀበል ላይ የሚታዩ ቁልፎች። ጥሬ ገንዘብ ሁልጊዜ ይቆያል።
 create_backup	ምትኬ ፍጠር
 credit_limit_heading	የብድር ገደብ (የተመረጠ / የተሰየመ ተዋዋይ)
 delete_party	የተመረጠውን ተዋዋይ ሰርዝ
@@ -1023,7 +1003,6 @@ floor_in_kitchen	ኩሽና ውስጥ
 floor_eating	ቀርቧል
 new_category_row	አዲስ ምድብ — እቃውን ሲያስቀምጡ ይፈጠራል
 your_category	የእርስዎ ምድብ
-suggested_category	የተጠቆመ — ከምግቦቻችን
 category_search_ph	ምድብ — የእርስዎን ይፈልጉ ወይም አዲስ ይጻፉ
 line_sent_state	ወደ ኩሽና ተልኳል
 cancel_item_short	ሰርዝ
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	ዋጋ ({tax} በውስጥ)
 cancel_needs_table	ኩሽናው ከያዘ በኋላ ለመሰረዝ ይህን ትዕዛዝ ከአዳራሽ (ጠረጴዛ) ይክፈቱ — የቆጣሪ KOT ክፍያ እስኪወስዱ ድረስ በትኬቱ ላይ ይቆያል
 taxable_value	የሚታክስ ዋጋ
 gst_inside_price_note	({tax} በውስጥ)
-template_need_download	የምግቦችን ይፋዊ የፎቶ መደርደሪያ (~1,459 ምግቦች) ያውርዱ፣ ከዚያ የጎደሉትን ስሞች ወደ ሜኑዎ ያስገቡ።
-template_info	{c} ምድቦች እና {d} ምግቦች ከፎቶ ጋር፣ ለመጨመር ዝግጁ። ዋጋዎች ከ ₹0 ይጀምራሉ — የእርስዎን በኋላ ያስቀምጡ።
-template_importing	ሜኑ በማስመጣት ላይ…
 template_import_progress	በማስመጣት ላይ… {d}/{t}
-template_done	ከንድፋችን ያለው እያንዳንዱ ምግብ በሜኑዎ ላይ ነው።
-template_imported	{d} ምግቦች እና {c} ምድቦች ተጨምረዋል — ዋጋቸውን በዚህ ማያ ያስቀምጡ
-client_template_imported	{d} ምግቦች እና {c} ምድቦች ከ {title} ተጨምረዋል
 resv_heading	ቦታ ማስያዣዎች
 resv_name_ph	የእንግዳ ስም
 resv_phone_ph	ስልክ (አማራጭ)
@@ -1243,9 +1216,6 @@ money_lane_bill	ሂሳብ፦ {lane}
 sel_copy	ቅዳ
 sel_select_all	ሁሉንም ምረጥ
 sel_copied	ተቀድቷል
-items_tmpl_khaynjo	የKhaynjo ዕቃዎች አብነት
-items_tmpl_named	የ{name} አብነት
-app_tmpl_named	የ{name} መተግበሪያ አብነት
 stamp_on	ማህተም፦ በፋይል ላይ
 pay_qr_on	የክፍያ QR፦ በፋይል ላይ
 pay_qr_off	የክፍያ QR፦ የለም
@@ -1254,9 +1224,6 @@ printers_found_none	ምንም አታሚ አልተገኘም።
 nav_loading	በመጫን ላይ…
 kot_copy_from	ቅዳ ከ
 kot_copy_from_help	የእያንዳንዱን መስመር መጠን፣ ውፍረት እና አሰላለፍ ከዚያ አይነት ወደዚህ ይቀዳል። ይህ አይነት የራሱን ባነር፣ የንጥል ቅድመ ቅጥያ እና መሰረዣ ይይዛል። ለማቆየት የKOT ቅርጸትን ያስቀምጡ።
-items_tmpl_heading	የዕቃ አብነቶች
-items_tmpl_help	ለምናሌዎ ምግቦች፣ ምድቦች እና ፎቶዎች። የሱቅ ቅንብሮች እና ሰራተኞች እንዳሉ ይቆያሉ።
-public_tmpl_help	ማንም ሊያወርዳቸው የሚችሉ መነሻ ምናሌዎች። አንድ ጊዜ ኢንተርኔት ያስፈልጋል።
 msg_storage_not_ready	ማከማቻው ዝግጁ አይደለም
 msg_storage_restart	ማከማቻው ዝግጁ አይደለም — መተግበሪያውን እንደገና ያስጀምሩ
 msg_staff_name_needed	የሰራተኛ ስም ወይም የተጠቃሚ ስም ይጻፉ፣ ወይም ከዝርዝሩ ይምረጡ
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	ገና ምትኬ ያልተቀመጠላቸው ለውጦ�
 msg_cloud_waiting_to_apply	ለመተግበር የሚጠብቁ የደመና ለውጦች፦ {n}።
 msg_cloud_unsent_and_waiting	በአካባቢው ያልተላኩ፦ {unsent}፣ ከደመናው ለመተግበር የሚጠብቁ፦ {n}።
 msg_cloud_sync_sent_received	የደመና ማመሳሰል፦ የተላኩ {n} · የደረሱ {total} · {state}
-msg_cloud_plan_live_size	ቀጥታ ደመና · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	ቀጥታ ደመና · {gb} GB
 msg_cloud_plan_live	ቀጥታ ደመና
 msg_cloud_plan_paid_until	የዚህ ሱቅ የደመና ዕቅድ፦ {plan}፣ እስከ {date} ተከፍሏል።
 msg_cloud_plan_open_ended	የዚህ ሱቅ የደመና ዕቅድ፦ {plan}።
 msg_cloud_plan_in_grace	የዚህ ሱቅ የደመና ዕቅድ በ{date} አብቅቷል። ለአጭር ጊዜ አሁንም ምትኬ ያስቀምጣል፤ በ«የደመና ሱቅ» ያድሱት።
+msg_cloud_storage_near	የዚህ ሱቅ የደመና ማከማቻ ሊሞላ ነው ({used} ከ{quota} GB)። ከመሙላቱ በፊት በ«የደመና ሱቅ» ተጨማሪ GB ይግዙ።
+msg_cloud_storage_full	የዚህ ሱቅ የደመና ማከማቻ ሞልቷል ({used} ከ{quota} GB)። ምትኬ ይቀጥላል፤ እባክዎ በ«የደመና ሱቅ» ተጨማሪ GB ይግዙ።
+msg_cloud_copies_slowed	የዚህ ዓመት የዚህ ሱቅ ሙሉ ውርዶች ከደመናው ተጠናቀዋል፤ ዕቅዱ እስኪታደስ ድረስ ተጨማሪ ሙሉ ውርዶች ቀርፋፋ ናቸው። መደበኛ ማመሳሰል አይነካም።
 msg_did_not_finish_a_page	«{name}» ገጹን አልጨረሰም
 msg_did_not_finish_the_job	«{name}» ስራውን አልጨረሰም
 msg_did_not_start_a_page	«{name}» ገጽ አልጀመረም
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager የምስል ስ
 msg_android_printmanager_refused_the_job	Android PrintManager ስራውን አልተቀበለም
 msg_android_has_no_system_printer	Android ለኩሽና ትኬቶች የስርዓት ማተሚያ ሾፌሮች የሉትም — በቅንብሮች → ማተሚያዎች ውስጥ የአውታረ መረብ አድራሻ (host:9100) ይጠቀሙ
 msg_android_print_service_is_only	የ Android ማተሚያ አገልግሎት ያለው በ Android ላይ ብቻ ነው
-msg_app_template_is_not_offered	የመተግበሪያ አብነት አሁን አይቀርብም
 msg_area_order_saved	የቦታዎች ቅደም ተከተል ተቀምጧል
 msg_at_most_custom_bill_lines	ቢበዛ {n} ብጁ የሂሳብ መስመሮች
 msg_at_most_custom_kot_lines	ቢበዛ {n} ብጁ የ KOT መስመሮች
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	የደመና ምትኬ እየተሰረዘ ነው…
 msg_device_gone	መሣሪያው ጠፍቷል
 msg_diagnostics_level	የምርመራ ደረጃ፦ {level}
 msg_diagnostics_not_ready	ምርመራው ዝግጁ አይደለም
-msg_downloaded_shelf_is_empty	የወረዱት መደርደሪያ ባዶ ነው
 msg_encode_webp	WebP መቀየር፦ {e}
 msg_enter_seconds_as_a_number	ሰከንዶችን በቁጥር ያስገቡ (3–60)
 msg_factor_must_be_a_number	ብዜቱ ቁጥር > 0 መሆን አለበት
@@ -1512,7 +1480,6 @@ msg_guest_name_required	የእንግዳ ስም ያስፈልጋል
 msg_guests_can_t_be_negative	የእንግዶች ቁጥር አሉታዊ መሆን አይችልም
 msg_guests_must_be_a_whole	የእንግዶች ቁጥር ሙሉ ቁጥር መሆን አለበት
 msg_icon_selected_tap_save_brand	አዶ ተመርጧል — «ምልክት አስቀምጥ»ን ይንኩ
-msg_importing_the_menu_template_on	የምናሌ አብነቱ በሱቁ መሣሪያ ላይ እየገባ ነው…
 msg_items_must_be_a_number	እቃዎች ቁጥር መሆን አለባቸው (1–100)
 msg_local_wipe_done_cloud_delete	የአካባቢው ማጽዳት ተጠናቋል፤ በደመና ላይ መሰረዝ የገባ ክፍለ ጊዜ ያስፈልገዋል
 msg_login_saved_for	የመግቢያ መረጃ ለ {who} ተቀምጧል
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	የክፍያ QR ጸድቷል
 msg_photo_selected	ፎቶ ተመርጧል፦ {file}
 msg_pick_a_category_first	መጀመሪያ ምድብ ይምረጡ
 msg_pick_a_party_first_parties	መጀመሪያ ተዋዋይ ይምረጡ («ተዋዋዮች» ትር)
-msg_pick_a_public_template	ይፋዊ አብነት ይምረጡ
 msg_pick_a_staff_member_to	የሚቀዳ ሰራተኛ ይምረጡ — ባለቤቱን አይደለም
-msg_pick_a_template	አብነት ይምረጡ
 msg_pick_who_to_edit_first	መጀመሪያ ማንን እንደሚያስተካክሉ ይምረጡ — ከዚያ «የተመረጠውን አስወግድ»
 msg_picker_cancelled	መምረጡ ተሰርዟል
 msg_preset	ቅድመ ቅንብር፦ {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} ሙሉውን ትኬት አልተቀበለም
 msg_empty_file	ባዶ ፋይል
 msg_unknown_guest_list	ያልታወቀ የእንግዶች ዝርዝር “{other}”
 msg_party_not_found	ተዋዋዩ አልተገኘም
-msg_unknown_menu_template	ያልታወቀ የሜኑ አብነት “{template_id}”
 msg_csv_must_be_utf_8	CSV የUTF-8 ጽሑፍ መሆን አለበት
 msg_unknown_bank_movement	ያልታወቀ የባንክ እንቅስቃሴ
 msg_branch_not_found	ቅርንጫፉ አልተገኘም
 msg_only_owner_or_admin_can	ታሪክን ማጽዳት የሚችሉት «ባለቤት» ወይም «አስተዳዳሪ» ብቻ ናቸው
 msg_that_item_is_no_longer	ያ እቃ ከአሁን በኋላ በ«እቃዎች» ውስጥ የለም
-msg_private_code_must_be_digits	የግል ኮዱ {PRIVATE_CODE_LEN} አሃዞች መሆን አለበት
-msg_private_code_must_be_digits_2	የግል ኮዱ አሃዞች ብቻ መሆን አለበት
-msg_unsupported_catalogue_index_schema_want	የካታሎግ ማውጫ ስኪማ {n} አይደገፍም (የሚጠበቀው {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	የካታሎግ ማኒፌስት ስኪማ {n} አይደገፍም (የሚጠበቀው {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	የካታሎግ ማኒፌስቱ id የለውም
-msg_catalogue_manifest_missing_title	የካታሎግ ማኒፌስቱ ርዕስ የለውም
-msg_template_id_required	የአብነት id ያስፈልጋል
-msg_unsafe_catalogue_path	ደህንነቱ ያልተጠበቀ የካታሎግ መንገድ “{rel}”
-msg_download_state	የማውረድ ሁኔታ፦ {e}
-msg_checksum_mismatch	ቼክሰም አይዛመድም፦ {rel}
-msg_unsupported_items_index_schema_want	የእቃዎች ማውጫ ስኪማ {n} አይደገፍም (የሚጠበቀው {SCHEMA_V1})
-msg_shelf_packs_are_public_only	የመደርደሪያ ጥቅሎች ለሕዝብ ብቻ ናቸው
-msg_stub_template	ጊዜያዊ አብነት፦ {e}
-msg_catalogue_manifest_missing_template	የካታሎግ ማኒፌስቱ አብነት የለውም
-msg_template_checksum_mismatch	የአብነቱ ቼክሰም አይዛመድም
-msg_no_template_json_in	በ{path} ውስጥ template.json የለም
 msg_currency_scale_overflow	የገንዘብ መጠን ልኬት ገደቡን አልፏል
 msg_amount_overflow	መጠኑ ገደቡን አልፏል
 msg_money_overflow	የገንዘብ መጠኑ ገደቡን አልፏል
@@ -1714,8 +1662,6 @@ msg_invalid_amount	ትክክል ያልሆነ መጠን
 msg_too_many_decimal_places	በጣም ብዙ የአስርዮሽ ቦታዎች
 msg_invalid_percent	ትክክል ያልሆነ መቶኛ
 msg_percent_must_be_between_0	መቶኛው ከ0 እስከ 100 መሆን አለበት
-msg_this_template_is_for_not	ይህ አብነት ለ{app} ነው፤ ለKhaynjo አይደለም
-msg_this_template_needs_a_newer	ይህ አብነት አዲስ Khaynjo ያስፈልገዋል — መጀመሪያ መተግበሪያውን ያዘምኑ
 msg_windows_did_not_allow_it	Windows አልፈቀደም (የአስተዳዳሪ ጥያቄው ውድቅ ተደርጓል)
 msg_the_firewall_rule_was_not	የፋየርዎል ደንቡ አልታከለም — የዚህን ኮምፒውተር የአስተዳዳሪ መለያ የሚያስተዳድረውን ሰው ይጠይቁ
 msg_no_admin_prompt_on_this	በዚህ ኮምፒውተር ላይ የአስተዳዳሪ ጥያቄ የለም (pkexec፦ {e}) — በፋየርዎሉ ውስጥ TCP {DEFAULT_PORT} እና UDP {DISCOVERY_PORT} ይክፈቱ
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	እንደ 1 እስከ 20 ያሉ ቁጥሮችን ይጠ
 msg_add_at_most_200_tables	በአንድ ጊዜ ቢበዛ 200 ጠረጴዛዎችን ያክሉ
 msg_stock_move_missing_id	stock.move id የለውም
 msg_stock_ran_out_while_charging	{product_id} በሚከፈልበት ጊዜ ክምችቱ አልቋል
-msg_read	ማንበብ {path}፦ {e}
-msg_write	መጻፍ {path}፦ {e}
-msg_only_the_owner_can_export	ሱቁን እንደ አብነት ማውጣት የሚችለው «ባለቤት» ብቻ ነው
-msg_is_not_empty	{path} ባዶ አይደለም
-msg_scheme_names_an_item_that	ዕቅድ {scheme} ከአሁን በኋላ በሜኑው ላይ የሌለ እቃ ይጠቅሳል
-msg_no_usable_template_json_in	በ{path} ውስጥ ሊጠቀሙበት የሚችል template.json የለም፦ {e}
-msg_tax_rate_must_be_between_2	የግብር ተመን {name}፦ ከ0% እስከ 100% መሆን አለበት
-msg_recipe_names_not_in_this	{dish}፦ የምግብ አሰራሩ {item}ን ይጠቅሳል — በዚህ አብነት ውስጥ የለም
-msg_scheme_no_item_named	ዕቅድ {scheme}፦ {name} የተባለ እቃ የለም
-msg_shop_logo	የሱቅ አርማ፦ {e}
-msg_unknown_staff_role	ያልታወቀ የሰራተኛ ሚና “{role}”
-msg_unknown_kot_slip_in_shop	በshop_defaults.json ውስጥ ያልታወቀ kot_slip “{other}”
 msg_write_thumb	ትንሽ ምስል መጻፍ፦ {e}
 msg_type_the_amount_first	መጀመሪያ መጠኑን ይጻፉ
 msg_only_one_way_can_be	ባዶ ሊተው የሚችለው አንድ የክፍያ መንገድ ብቻ ነው (ቀሪውን ይወስዳል)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	የመለኪያ ልወጣ መጨመር
 msg_xtill_adjust_stock	ክምችት ማስተካከል
 msg_xtill_allergens	አለርጂዎች
 msg_xtill_amend_sales	ሽያጮችን ማስተካከል
-msg_xtill_apply_app_template	የመተግበሪያ አብነት መተግበር
-msg_xtill_apply_shop_defaults	የሱቅ ነባሪዎችን መተግበር
 msg_xtill_apply_start_template	የመጀመሪያ አብነት መተግበር
 msg_xtill_area_picker	የቦታ መምረጫ
 msg_xtill_ask_for_the_bill	ሂሳብ መጠየቅ
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	ጠረጴዛውን ማስለቀቅ
 msg_xtill_frequent_items_settings	የተደጋጋሚ እቃዎች ቅንብሮች
 msg_xtill_hold_course	የምግብ ዙር ማቆየት
 msg_xtill_import_a_branch_day	የቅርንጫፍ ቀን ማስመጣት
-msg_xtill_import_a_menu_template	የምናሌ አብነት ማስመጣት
 msg_xtill_import_aggregator_orders	የአሰባሳቢ ትዕዛዞችን ማስመጣት
 msg_xtill_import_from_csv	ከCSV ማስመጣት
-msg_xtill_import_the_menu_template	የምናሌ አብነቱን ማስመጣት
 msg_xtill_import_transfer	ዝውውር ማስመጣት
 msg_xtill_issue_voucher	ቫውቸር መስጠት
 msg_xtill_log_expenses	ወጪዎችን መመዝገብ
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	ሱቁ ከKhaynjo Cloud ተመልሷል፦ {n} ለውጦ�
 msg_cloud_restore_other_device	ይህ ሱቅ አሁንም በሌላ መሣሪያ ላይ ክፍት ነው። ያ መሣሪያ እስኪቆም ድረስ ይህ ለውጦቹን ብቻ ይቀበላል።
 msg_cloud_restore_downloading	ሱቁን ከKhaynjo Cloud በማውረድ ላይ…
 msg_cloud_restore_has_books	ይህ ሱቅ እዚህ የራሱ መዝገቦች አሉት፣ ስለዚህ ሌላ ሱቅ ወደ እሱ መመለስ አይቻልም።
+cloud_copy_heading	የደመና ቅጂ
+cloud_copy_help	ለባለቤቱ ብቻ፣ በሱቁ Server ላይ። እነዚህ የደመና ቅጂውን ብቻ ይቀይራሉ፤ ይህ መሣሪያ ሁሉንም ይይዛል። ታሪክ ማጽዳት ከቀኑ በፊት ያሉ ሽያጮችን፣ ደብተሮችንና የክምችት እንቅስቃሴዎችን ያስወግዳል፤ ለክምችትና ለዕዳ የመነሻ ቀሪ ሂሳብ ይይዛል። የግብር ሕግ መዝገቦችን ለዓመታት እንዲያቆዩ ሊጠይቅ ይችላል (በህንድ በተለምዶ 6–8)፦ መጀመሪያ ምትኬ ይፍጠሩ።
+cloud_clear_date_ph	የደመና ታሪክ አጽዳ ከዚህ በፊት (YYYY-MM-DD)
+cloud_ctl_pin_ph	የባለቤት ፒን
+cloud_ctl_confirm_ph	በአዝራሩ ላይ ያሉትን ቃላት ይተይቡ
+cloud_clear_btn	ታሪክ አጽዳ · CLEAR CLOUD
+cloud_photos_btn	ፎቶዎችን ሰርዝ · DELETE PHOTOS
+cloud_shop_btn	የደመና ሱቅ ሰርዝ · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	የደመና ቅጂውን መቀየር የሚችለው የሱቁ Server ብቻ ነው።
+msg_cloud_ctl_pin	የደመና ቅጂውን ለመቀየር የባለቤት ፒን ያስገቡ።
+msg_cloud_ctl_type	ለማረጋገጥ {word} ይተይቡ።
+msg_cloud_ctl_busy	ሌላ መሣሪያ የዚህን ሱቅ የደመና ቅጂ እየጻፈ ነው፣ ወይም ለውጦች ገና በመንገድ ላይ ናቸው። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።
+msg_cloud_ctl_working	በደመና ቅጂው ላይ እየሰራ ነው…
+msg_cloud_clear_already	የደመና ቅጂው እስከዚያ ቀን ድረስ ቀድሞ ጸድቷል።
+msg_cloud_clear_date	ቀኑን በ YYYY-MM-DD ቅርጸት ያስገቡ።
+msg_cloud_clear_done	ከ{day} በፊት ያለው የደመና ታሪክ ጸድቷል፦ {n} ግቤቶች ተወግደዋል፣ {mb} MB ተለቅቋል። ይህ መሣሪያ ሁሉንም ይይዛል።
+msg_cloud_photos_done	{n} ፎቶዎች ከደመናው ተሰርዘዋል። በዚህ መሣሪያ ላይ ይቆያሉ።
+msg_cloud_shop_done	የደመና ሱቁ ተሰርዟል። ይህ ሱቅ ከደመናው ወጥቷል፤ መዝገቦቹን እዚህ ይይዛል።
+cloud_mode_restore	እዚህ መልስ
+cloud_mode_view	ለማየት ብቻ
+cloud_view_help	ለማየት ብቻ ሱቁን ከደመና አንድ ገጽ በአንድ ጊዜ ያነባል። ምንም አይቀየርም፣ ወደዚህ መሣሪያም ምንም አይወርድም።
+cloud_view_day_ph	ቀን (YYYY-MM-DD)፣ ለዛሬ ባዶ ይተዉ
+cloud_view_prev	ያለፈው ቀን
+cloud_view_next	የሚቀጥለው ቀን
+cloud_view_items_btn	ዕቃዎችና ክምችት
+cloud_view_shops_btn	ሌሎች ሱቆች
+cloud_view_title	{shop} · ለማየት ብቻ
+cloud_view_bills_hint	የቀኑ ደረሰኞች፣ አዲሱ መጀመሪያ። ለማየት አንዱን ይንኩ።
+view_takings	{n} ደረሰኞች · {amount}
+view_tax_in	በውስጡ ያለ ግብር፦ {amount}
+view_voided	የተሰረዙ፦ {n} ደረሰኞች፣ {amount}
+view_refunded	የተመለሱ፦ {n} ደረሰኞች፣ {amount}
+view_by_payment	በክፍያ ዓይነት
+view_sold_most	በብዛት የተሸጡ
+view_no_bills	በዚህ ቀን ደረሰኝ የለም።
+view_more_bills	አዲሶቹ {n} ደረሰኞች ብቻ ተዘርዝረዋል።
+view_voided_word	ተሰርዟል
+view_refunded_word	ተመልሷል
+view_by	ያዘጋጀው {name}
+view_tax_word	ግብር
+view_changes	ከደረሰኙ በኋላ የተደረጉ ለውጦች
+view_change_amend	ተቀይሯል
+view_change_undo	ተቀልብሷል
+view_no_items	በደመና ቅጂው ውስጥ እስካሁን ዕቃ የለም።
+view_no_category	ምድብ የለም
+msg_view_reading	ከደመና በማንበብ ላይ…

@@ -26,7 +26,7 @@ settle_cash	Pechar en efectivo
 settle_card	Pechar con tarxeta
 items	Menú e artigos
 nav_items	Menú
-items_help	Prema un artigo para editalo. Un artigo novo baleira o formulario. Busque os nosos pratos ou escriba o seu nome e foto, poña un prezo (0 vale) e logo Engadir. As vendas xa rexistradas conservan o nome co que se cobraron.
+items_help	Prema un artigo para editalo. Un artigo novo baleira o formulario. As vendas xa rexistradas conservan o nome co que se cobraron.
 add_item	Engadir artigo
 new_item	Artigo novo
 adding_item	Engadindo un artigo novo
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN do dono para quitar un servidor
 only_owner_remove_server	Só o Dono pode quitar un servidor
 owner_pin_remove_server	Cómpre o PIN do dono para quitar este servidor
 device_setup_help	Este dispositivo pode ser a tenda (Servidor) ou unha caixa extra (Cliente). Abrir un non borra o outro. Un Cliente emparellado lembra a tenda — sen código de emparellamento en cada reinicio. Sen Servidor aínda, «Restaurar a copia» abre os libros dun ficheiro que elixas (as mesmas comprobacións que Restaurar en Axustes).
-app_template_heading	Modelos da tenda
-app_template_blurb	Escolla un menú de inicio. Omitir deixa unha tenda baleira.
-app_template_skip	Omitir de momento
-app_template_status	Servidor listo — importa un modelo ou omite
-app_template_importing	Aplicando {title}…
-app_template_downloading	Descargando o modelo…
-app_template_download_progress	Descargando… {p}% ({d} / {t})
-app_template_download_paused	Importa de novo para continuar — consérvanse os ficheiros rematados
-app_template_public_hdr	Modelos
-app_template_public_hint	Abra esta sección para cargar a lista (internet unha vez).
-app_template_code_not_found	Non se atopou o modelo
-app_template_need_internet	Precísase internet para descargar modelos
-app_template_import_selected	Importar o seleccionado
-app_template_import	Importar
-app_template_from_device	Importar desde este dispositivo
-app_template_from_device_help	Escolla un cartafol que conteña template.json (e, opcionalmente, shop_defaults.json).
-settings_app_tmpl_note	Volver importar borra as vendas, os KOT e as contas, e despois aplica os axustes da tenda do paquete. Modelos só con menú: «Menú» → «Modelos de artigos».
-app_template_wipe_warn	Isto borra os datos comerciais dos libros (vendas, KOT, contas) e aplica os axustes da tenda do modelo. O menú e a configuración poden cambiar. Continuar?
-app_template_wipe_continue	Continuar
-app_template_wipe_cancel	Anular
 currency	Moeda
 backup	Copia
 use	Usar
@@ -465,15 +445,15 @@ copy_report	Copiar o informe
 counted_cash_ph	Efectivo contado no caixón
 country_tax	País e imposto
 tax_chrome	Etiquetas de imposto na caixa
-tax_chrome_help	Cando está desactivado, o mostrador de pedidos agocha as liñas de estimación de GST/impostos e os marcadores de GST incluído no prezo. As taxas de impostos e a configuración de País e impostos mantéñense — volve activar as etiquetas cando queiras. Algúns modelos da tenda comezan con isto desactivado.
+tax_chrome_help	Cando está desactivado, o mostrador de pedidos agocha as liñas de estimación de GST/impostos e os marcadores de GST incluído no prezo. As taxas de impostos e a configuración de País e impostos mantéñense — volve activar as etiquetas cando queiras.
 tax_chrome_on	Mostrar
 tax_chrome_off	Agochar
 tax_invoice_till	Factura fiscal na caixa
-tax_invoice_help	Cando está desactivado, as contas son só notas de efectivo e os botóns Factura fiscal / Nota de efectivo agóchanse no mostrador de pedidos. Algúns modelos da tenda comezan con isto desactivado — activa Mostrar cando queiras para escoller de novo Factura fiscal.
+tax_invoice_help	Cando está desactivado, as contas son só notas de efectivo e os botóns Factura fiscal / Nota de efectivo agóchanse no mostrador de pedidos.
 tax_invoice_on	Mostrar
 tax_invoice_off	Agochar
 pay_methods	Formas de pagamento
-pay_methods_help	Que botóns aparecen en Cobrar. O efectivo queda sempre. Algúns modelos da tenda comezan só con Efectivo — volve activar UPI / Tarxeta / Crédito / Dividir aquí.
+pay_methods_help	Que botóns aparecen en Cobrar. O efectivo queda sempre.
 create_backup	Crear unha copia
 credit_limit_heading	Límite de crédito (parte seleccionada / con nome)
 delete_party	Eliminar a parte seleccionada
@@ -1023,7 +1003,6 @@ floor_in_kitchen	Na cociña
 floor_eating	Servida
 new_category_row	Categoría nova — créase ao gardar o artigo
 your_category	A súa categoría
-suggested_category	Suxerida — dos nosos pratos
 category_search_ph	Categoría — busque a súa ou escriba unha nova
 line_sent_state	Enviado á cociña
 cancel_item_short	Anular
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Prezo ({tax} incluído)
 cancel_needs_table	Abra este pedido desde a Sala (unha mesa) para anular despois de que a cociña o teña — os KOT do mostrador fican no tícket ata que cobre
 taxable_value	Base impoñible
 gst_inside_price_note	({tax} incluído)
-template_need_download	Descargue o andel público de fotos de pratos (~1.459 pratos) e despois importe ao seu menú os nomes que falten.
-template_info	{c} categorías e {d} pratos con fotos, listos para engadir. Os prezos comezan en ₹0 — poña os seus despois.
-template_importing	Importando o menú…
 template_import_progress	Importando… {d}/{t}
-template_done	Todos os pratos da nosa modelo están no seu menú.
-template_imported	Engadidos {d} pratos e {c} categorías — poña os prezos nesta pantalla
-client_template_imported	Engadidos {d} pratos e {c} categorías de {title}
 resv_heading	Reservas
 resv_name_ph	Nome do convidado
 resv_phone_ph	Teléfono (opcional)
@@ -1243,9 +1216,6 @@ money_lane_bill	Conta: {lane}
 sel_copy	Copiar
 sel_select_all	Seleccionar todo
 sel_copied	Copiado
-items_tmpl_khaynjo	Modelo de artigos Khaynjo
-items_tmpl_named	Modelo {name}
-app_tmpl_named	Modelo de aplicación {name}
 stamp_on	Selo: no ficheiro
 pay_qr_on	QR de pagamento: no ficheiro
 pay_qr_off	QR de pagamento: ningún
@@ -1254,9 +1224,6 @@ printers_found_none	Non se atopou ningunha impresora.
 nav_loading	Cargando…
 kot_copy_from	Copiar de
 kot_copy_from_help	Copia o tamaño, o grosor e o aliñamento de cada liña dese tipo a este. Este tipo conserva o seu propio báner, prefixo de artigo e riscado. Garda o formato KOT para mantelo.
-items_tmpl_heading	Modelos de artigos
-items_tmpl_help	Pratos, categorías e fotos para o teu menú. A configuración da tenda e o persoal quedan igual.
-public_tmpl_help	Menús iniciais que calquera pode descargar. Precisa internet unha vez.
 msg_storage_not_ready	Almacenamento non dispoñible
 msg_storage_restart	Almacenamento non dispoñible — reinicie a app
 msg_staff_name_needed	Escriba o nome ou o nome de usuario de alguén do persoal, ou escóllao na lista
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	{n} cambio(s) aínda sen copia.
 msg_cloud_waiting_to_apply	{n} cambio(s) da nube á espera de aplicarse.
 msg_cloud_unsent_and_waiting	{unsent} sen enviar localmente, {n} da nube á espera de aplicarse.
 msg_cloud_sync_sent_received	Sincronización na nube: enviados {n} · recibidos {total} · {state}
-msg_cloud_plan_live_size	Nube en directo · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Nube en directo · {gb} GB
 msg_cloud_plan_live	Nube en directo
 msg_cloud_plan_paid_until	Plan de nube desta tenda: {plan}, pagado ata o {date}.
 msg_cloud_plan_open_ended	Plan de nube desta tenda: {plan}.
 msg_cloud_plan_in_grace	O plan de nube desta tenda rematou o {date}. Aínda fai copia durante pouco tempo; renóveo en «Tenda da nube».
+msg_cloud_storage_near	O almacenamento na nube desta tenda está case cheo ({used} de {quota} GB). Compre máis GB en «Tenda da nube» antes de que se encha.
+msg_cloud_storage_full	O almacenamento na nube desta tenda está cheo ({used} de {quota} GB). As copias continúan; compre máis GB en «Tenda da nube».
+msg_cloud_copies_slowed	Esgotáronse as descargas completas desta tenda desde a nube deste ano: as seguintes descargas completas serán máis lentas ata que se renove o plan. A sincronización normal non se ve afectada.
 msg_did_not_finish_a_page	«{name}» non rematou unha páxina
 msg_did_not_finish_the_job	«{name}» non rematou o traballo
 msg_did_not_start_a_page	«{name}» non comezou unha páxina
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager rexeitou o traba
 msg_android_printmanager_refused_the_job	Android PrintManager rexeitou o traballo
 msg_android_has_no_system_printer	Android non ten controladores de impresora do sistema para as comandas de cociña — use un enderezo de rede (host:9100) en Axustes → Impresoras
 msg_android_print_service_is_only	O servizo de impresión de Android só existe en Android
-msg_app_template_is_not_offered	O modelo da app non se ofrece agora
 msg_area_order_saved	Orde das zonas gardada
 msg_at_most_custom_bill_lines	Como máximo {n} liñas personalizadas na conta
 msg_at_most_custom_kot_lines	Como máximo {n} liñas personalizadas no KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Eliminando a copia na nube…
 msg_device_gone	O dispositivo desapareceu
 msg_diagnostics_level	Nivel de diagnóstico: {level}
 msg_diagnostics_not_ready	O diagnóstico non está listo
-msg_downloaded_shelf_is_empty	O andel de descargas está baleiro
 msg_encode_webp	Codificar WebP: {e}
 msg_enter_seconds_as_a_number	Introduza os segundos como número (3–60)
 msg_factor_must_be_a_number	O factor debe ser un número > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Precísase o nome do cliente
 msg_guests_can_t_be_negative	Os comensais non poden ser negativos
 msg_guests_must_be_a_whole	Os comensais deben ser un número enteiro
 msg_icon_selected_tap_save_brand	Icona seleccionada — prema «Gardar a marca»
-msg_importing_the_menu_template_on	Importando o modelo de menú no dispositivo da tenda…
 msg_items_must_be_a_number	Os artigos deben ser un número (1–100)
 msg_local_wipe_done_cloud_delete	Borrado local feito; o borrado na nube precisa dunha sesión iniciada
 msg_login_saved_for	Acceso gardado para {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR de pagamento borrado
 msg_photo_selected	Foto seleccionada: {file}
 msg_pick_a_category_first	Escolla primeiro unha categoría
 msg_pick_a_party_first_parties	Escolla primeiro unha parte (separador «Partes»)
-msg_pick_a_public_template	Escolla un modelo público
 msg_pick_a_staff_member_to	Escolla un membro do persoal para copiar — non o Dono
-msg_pick_a_template	Escolla un modelo
 msg_pick_who_to_edit_first	Escolla primeiro a quen editar — logo «Quitar a selección»
 msg_picker_cancelled	Selector cancelado
 msg_preset	Predefinido: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} non aceptou o tícket enteiro
 msg_empty_file	Ficheiro baleiro
 msg_unknown_guest_list	Lista de convidados descoñecida '{other}'
 msg_party_not_found	Non se atopou a parte
-msg_unknown_menu_template	Modelo de menú descoñecido '{template_id}'
 msg_csv_must_be_utf_8	O CSV debe ser texto UTF-8
 msg_unknown_bank_movement	Movemento bancario descoñecido
 msg_branch_not_found	Non se atopou a sucursal
 msg_only_owner_or_admin_can	Só o Dono ou Admin pode borrar o historial
 msg_that_item_is_no_longer	Ese artigo xa non está en Artigos
-msg_private_code_must_be_digits	O código privado debe ter {PRIVATE_CODE_LEN} díxitos
-msg_private_code_must_be_digits_2	O código privado só pode ter díxitos
-msg_unsupported_catalogue_index_schema_want	Esquema de índice do catálogo {n} non admitido (agárdase {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Esquema de manifesto do catálogo {n} non admitido (agárdase {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Falta o id no manifesto do catálogo
-msg_catalogue_manifest_missing_title	Falta o título no manifesto do catálogo
-msg_template_id_required	Requírese o id do modelo
-msg_unsafe_catalogue_path	Ruta do catálogo insegura '{rel}'
-msg_download_state	estado da descarga: {e}
-msg_checksum_mismatch	A suma de comprobación non coincide: {rel}
-msg_unsupported_items_index_schema_want	Esquema de índice de artigos {n} non admitido (agárdase {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Os paquetes do andel só poden ser públicos
-msg_stub_template	modelo base: {e}
-msg_catalogue_manifest_missing_template	Falta o modelo no manifesto do catálogo
-msg_template_checksum_mismatch	A suma de comprobación do modelo non coincide
-msg_no_template_json_in	Non hai template.json en {path}
 msg_currency_scale_overflow	Desbordamento da escala da moeda
 msg_amount_overflow	Desbordamento do importe
 msg_money_overflow	Desbordamento do diñeiro
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Importe non válido
 msg_too_many_decimal_places	Demasiados decimais
 msg_invalid_percent	Porcentaxe non válida
 msg_percent_must_be_between_0	A porcentaxe debe estar entre 0 e 100
-msg_this_template_is_for_not	Este modelo é para {app}, non para Khaynjo
-msg_this_template_needs_a_newer	Este modelo precisa un Khaynjo máis recente — actualice primeiro a app
 msg_windows_did_not_allow_it	Windows non o permitiu (rexeitouse a solicitude de administrador)
 msg_the_firewall_rule_was_not	Non se engadiu a regra da devasa — pídallo a quen xestione a conta de administrador deste PC
 msg_no_admin_prompt_on_this	Non hai solicitude de administrador neste ordenador (pkexec: {e}) — abra TCP {DEFAULT_PORT} e UDP {DISCOVERY_PORT} na súa devasa
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Use números como de 1 a 20
 msg_add_at_most_200_tables	Engada como máximo 200 mesas de cada vez
 msg_stock_move_missing_id	falta o id en stock.move
 msg_stock_ran_out_while_charging	Esgotáronse as existencias ao cobrar {product_id}
-msg_read	Ler {path}: {e}
-msg_write	Escribir {path}: {e}
-msg_only_the_owner_can_export	Só o Dono pode exportar a tenda como modelo
-msg_is_not_empty	{path} non está baleiro
-msg_scheme_names_an_item_that	A promoción {scheme} nomea un artigo que xa non está no menú
-msg_no_usable_template_json_in	Non hai ningún template.json utilizable en {path}: {e}
-msg_tax_rate_must_be_between_2	Tipo de imposto {name}: debe estar entre 0% e 100%
-msg_recipe_names_not_in_this	{dish}: a receita nomea {item} — non está neste modelo
-msg_scheme_no_item_named	Promoción {scheme}: non hai ningún artigo chamado {name}
-msg_shop_logo	Logotipo da tenda: {e}
-msg_unknown_staff_role	Función de persoal descoñecida '{role}'
-msg_unknown_kot_slip_in_shop	kot_slip descoñecido '{other}' en shop_defaults.json
 msg_write_thumb	Escribir miniatura: {e}
 msg_type_the_amount_first	Escriba primeiro o importe
 msg_only_one_way_can_be	Só unha forma pode quedar baleira (leva o resto)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Engadir conversión de unidades
 msg_xtill_adjust_stock	Axustar o stock
 msg_xtill_allergens	Alérxenos
 msg_xtill_amend_sales	Corrixir vendas
-msg_xtill_apply_app_template	Aplicar modelo da aplicación
-msg_xtill_apply_shop_defaults	Aplicar valores predeterminados da tenda
 msg_xtill_apply_start_template	Aplicar modelo inicial
 msg_xtill_area_picker	Selector de zona
 msg_xtill_ask_for_the_bill	Pedir a conta
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Liberar a mesa
 msg_xtill_frequent_items_settings	Configuración de artigos frecuentes
 msg_xtill_hold_course	Reter o prato
 msg_xtill_import_a_branch_day	Importar un día de sucursal
-msg_xtill_import_a_menu_template	Importar un modelo de menú
 msg_xtill_import_aggregator_orders	Importar pedidos de agregadores
 msg_xtill_import_from_csv	Importar desde CSV
-msg_xtill_import_the_menu_template	Importar o modelo de menú
 msg_xtill_import_transfer	Importar transferencia
 msg_xtill_issue_voucher	Emitir vale
 msg_xtill_log_expenses	Rexistrar gastos
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	A tenda volveu desde Khaynjo Cloud: {n} cambio(s) descarg
 msg_cloud_restore_other_device	Esta tenda segue aberta noutro dispositivo. Ata que ese dispositivo pare, este só recibe os seus cambios.
 msg_cloud_restore_downloading	Descargando a tenda desde Khaynjo Cloud…
 msg_cloud_restore_has_books	Esta tenda xa ten os seus propios libros aquí, así que non se pode restaurar outra tenda nela.
+cloud_copy_heading	Copia na nube
+cloud_copy_help	Só o dono, no Server da tenda. Isto só cambia a copia na nube; este dispositivo consérvao todo. Borrar o historial quita vendas, libros e movementos de stock anteriores á data e conserva saldos iniciais de stock e débedas. A lei fiscal pode esixir gardar rexistros durante anos (na India normalmente 6–8): fai primeiro unha copia de seguridade.
+cloud_clear_date_ph	Borrar o historial na nube antes de (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN do dono
+cloud_ctl_confirm_ph	Escribe as palabras do botón
+cloud_clear_btn	Borrar historial · CLEAR CLOUD
+cloud_photos_btn	Eliminar fotos · DELETE PHOTOS
+cloud_shop_btn	Eliminar a tenda na nube · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Só o Server da tenda pode cambiar a súa copia na nube.
+msg_cloud_ctl_pin	Introduce o PIN do dono para cambiar a copia na nube.
+msg_cloud_ctl_type	Escribe {word} para confirmar.
+msg_cloud_ctl_busy	Outro dispositivo está a escribir a copia na nube desta tenda, ou aínda hai cambios en camiño. Téntao de novo nun minuto.
+msg_cloud_ctl_working	Traballando na copia na nube…
+msg_cloud_clear_already	A copia na nube xa está borrada ata esa data.
+msg_cloud_clear_date	Introduce a data como YYYY-MM-DD.
+msg_cloud_clear_done	Historial na nube anterior a {day} borrado: {n} entradas quitadas, {mb} MB liberados. Este dispositivo consérvao todo.
+msg_cloud_photos_done	{n} fotos eliminadas da nube. Quedan neste dispositivo.
+msg_cloud_shop_done	Tenda na nube eliminada. Esta tenda pechou a sesión na nube e conserva os seus libros aquí.
+cloud_mode_restore	Restaurar aquí
+cloud_mode_view	Só ver
+cloud_view_help	Só ver le a tenda dende a nube, unha pantalla de cada vez. Non se cambia nada e non se descarga nada neste dispositivo.
+cloud_view_day_ph	Día (YYYY-MM-DD), baleiro para hoxe
+cloud_view_prev	Día anterior
+cloud_view_next	Día seguinte
+cloud_view_items_btn	Artigos e existencias
+cloud_view_shops_btn	Outras tendas
+cloud_view_title	{shop} · só ver
+cloud_view_bills_hint	Tíckets do día, os máis novos primeiro. Toca un para velo.
+view_takings	{n} tíckets · {amount}
+view_tax_in	Impostos incluídos: {amount}
+view_voided	Anulados: {n} tíckets, {amount}
+view_refunded	Reembolsados: {n} tíckets, {amount}
+view_by_payment	Por forma de pagamento
+view_sold_most	O máis vendido
+view_no_bills	Non hai tíckets este día.
+view_more_bills	Só se amosan os {n} tíckets máis novos.
+view_voided_word	Anulado
+view_refunded_word	Reembolsado
+view_by	Cobrado por {name}
+view_tax_word	Impostos
+view_changes	Cambios despois do tícket
+view_change_amend	Cambiado
+view_change_undo	Desfeito
+view_no_items	Aínda non hai artigos na copia da nube.
+view_no_category	Sen categoría
+msg_view_reading	Lendo da nube…

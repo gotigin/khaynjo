@@ -26,7 +26,7 @@ settle_cash	Ta emot kontant
 settle_card	Ta emot kort
 items	Meny och artiklar
 nav_items	Meny
-items_help	Tryck på en artikel för att redigera. Ny artikel tömmer formuläret. Sök bland våra rätter eller skriv eget namn och foto, sätt ett pris (0 går bra) och tryck Lägg till. Redan bokförd försäljning behåller namnet den debiterades med.
+items_help	Tryck på en artikel för att redigera. Ny artikel tömmer formuläret. Redan bokförd försäljning behåller namnet den debiterades med.
 add_item	Lägg till artikel
 new_item	Ny artikel
 adding_item	Lägger till en ny artikel
@@ -342,26 +342,6 @@ server_remove_pin_ph	Ägarens PIN-kod för att ta bort en server
 only_owner_remove_server	Endast ägaren kan ta bort en server
 owner_pin_remove_server	Ägarens PIN-kod krävs för att ta bort den här servern
 device_setup_help	Den här enheten kan vara butiken (Server) eller en extra kassa (Klient). Att öppna den ena raderar inte den andra. En parkopplad Klient kommer ihåg butiken — ingen parkopplingskod vid varje omstart. Utan Server ännu öppnar «Återställ säkerhetskopia» böckerna från en fil du väljer (samma kontroller som Återställ i Inställningar).
-app_template_heading	Butiksmallar
-app_template_blurb	Välj en startmeny. Hoppa över lämnar en tom butik.
-app_template_skip	Hoppa över nu
-app_template_status	Servern är redo — importera en mall eller hoppa över
-app_template_importing	Ansöker {title}...
-app_template_downloading	Hämtar mall…
-app_template_download_progress	Hämtar… {p}% ({d} / {t})
-app_template_download_paused	Importera igen för att fortsätta — färdiga filer sparas
-app_template_public_hdr	Mallar
-app_template_public_hint	Öppna den här delen för att läsa in listan (internet en gång).
-app_template_code_not_found	Mallen hittades inte
-app_template_need_internet	Internet behövs för att hämta mallar
-app_template_import_selected	Importera valda
-app_template_import	Importera
-app_template_from_device	Importera från den här enheten
-app_template_from_device_help	Välj en mapp som innehåller template.json (och shop_defaults.json om den finns).
-settings_app_tmpl_note	En ny import rensar försäljning, KOT och reskontra och tillämpar sedan paketets butiksinställningar. Mallar med bara meny: «Meny» → «Artikelmallar».
-app_template_wipe_warn	Detta rensar böckernas affärsdata (försäljning, KOT, reskontra) och tillämpar mallens butiksinställningar. Meny och inställningar kan ändras. Fortsätta?
-app_template_wipe_continue	Fortsätt
-app_template_wipe_cancel	Avbryt
 currency	Valuta
 backup	Säkerhetskopiering
 use	Använd
@@ -465,15 +445,15 @@ copy_report	Kopiera rapporten
 counted_cash_ph	Räknade kontanter i lådan
 country_tax	Land & skatt
 tax_chrome	Skattelappar på kassan
-tax_chrome_help	När av döljer beställningsdisken rader med GST-/skatteuppskattning och platshållare för GST i priset. Skattesatser och inställningar för land och skatt finns kvar — slå på etiketter igen när som helst. Vissa butiksmallar börjar med detta avstängt.
+tax_chrome_help	När av döljer beställningsdisken rader med GST-/skatteuppskattning och platshållare för GST i priset. Skattesatser och inställningar för land och skatt finns kvar — slå på etiketter igen när som helst.
 tax_chrome_on	Visa
 tax_chrome_off	Göm
 tax_invoice_till	Skattefaktura på kassan
-tax_invoice_help	När av är notor bara kontantkvitton, och knapparna Skattefaktura / Kontantkvitto döljs på beställningsdisken. Vissa butiksmallar börjar med detta avstängt — slå på Visa när som helst för att välja Skattefaktura igen.
+tax_invoice_help	När av är notor bara kontantkvitton, och knapparna Skattefaktura / Kontantkvitto döljs på beställningsdisken.
 tax_invoice_on	Visa
 tax_invoice_off	Göm
 pay_methods	Betalningsmetoder
-pay_methods_help	Vilka knappar som visas under Ta betalt. Kontant finns alltid kvar. Vissa butiksmallar börjar med bara Kontant — slå på UPI / Kort / Kredit / Dela här igen.
+pay_methods_help	Vilka knappar som visas under Ta betalt. Kontant finns alltid kvar.
 create_backup	Skapa backup
 credit_limit_heading	Kreditgräns (vald / namngiven part)
 delete_party	Ta bort vald part
@@ -1023,7 +1003,6 @@ floor_in_kitchen	I köket
 floor_eating	Serverat
 new_category_row	Ny kategori – skapas när du sparar objektet
 your_category	Din kategori
-suggested_category	Föreslagna — från våra rätter
 category_search_ph	Kategori – sök efter din eller skriv en ny
 line_sent_state	Skickas till köket
 cancel_item_short	Avbryt
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Pris ({tax} inklusive)
 cancel_needs_table	Öppna den här beställningen från «Sal» (ett bord) för att avbryta efter att köket har det — disk KOTs stannar på biljetten tills du tar betalt
 taxable_value	Skattepliktigt värde
 gst_inside_price_note	({tax} inklusive)
-template_need_download	Hämta den offentliga fotohyllan med rätter (~1 459 rätter) och importera sedan namn som saknas till din meny.
-template_info	{c} kategorier och {d} rätter med foton, redo att läggas till. Priserna börjar på 0 INR – ställ in ditt efter.
-template_importing	Importerar meny...
 template_import_progress	Importerar... {d}/{t}
-template_done	Varje rätt från vår mall finns på din meny.
-template_imported	Lade till {d} rätter och {c} kategorier — ställ in deras priser på den här skärmen
-client_template_imported	Lade till {d} rätter och {c} kategorier från {title}
 resv_heading	Bokningar
 resv_name_ph	Gästens namn
 resv_phone_ph	Telefon (valfritt)
@@ -1243,9 +1216,6 @@ money_lane_bill	Nota: {lane}
 sel_copy	Kopiera
 sel_select_all	Markera allt
 sel_copied	Kopierat
-items_tmpl_khaynjo	Khaynjo-varumall
-items_tmpl_named	{name}-mall
-app_tmpl_named	{name}-appmall
 stamp_on	Stämpel: på fil
 pay_qr_on	Betalnings-QR: på fil
 pay_qr_off	Betalnings-QR: ingen
@@ -1254,9 +1224,6 @@ printers_found_none	Inga skrivare hittades.
 nav_loading	Läser in…
 kot_copy_from	Kopiera från
 kot_copy_from_help	Kopierar storlek, tjocklek och justering för varje rad från den typen till denna. Denna typ behåller sin egen banderoll, artikelprefix och genomstrykning. Spara KOT-format för att behålla det.
-items_tmpl_heading	Artikelmallar
-items_tmpl_help	Rätter, kategorier och bilder till din meny. Butiksinställningar och personal förblir som de är.
-public_tmpl_help	Startmenyer som vem som helst kan ladda ner. Kräver internet en gång.
 msg_storage_not_ready	Lagringen är inte redo
 msg_storage_restart	Lagringen är inte redo — starta om appen
 msg_staff_name_needed	Skriv en anställds namn eller användarnamn, eller välj i listan
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Ändringar som ännu inte säkerhetskopierats: {n}.
 msg_cloud_waiting_to_apply	Molnändringar som väntar på att tillämpas: {n}.
 msg_cloud_unsent_and_waiting	{unsent} oskickade lokalt, {n} väntar på att tillämpas från molnet.
 msg_cloud_sync_sent_received	Molnsynk: skickade {n} · mottagna {total} · {state}
-msg_cloud_plan_live_size	Live-moln · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Live-moln · {gb} GB
 msg_cloud_plan_live	Live-moln
 msg_cloud_plan_paid_until	Den här butikens molnplan: {plan}, betald till {date}.
 msg_cloud_plan_open_ended	Den här butikens molnplan: {plan}.
 msg_cloud_plan_in_grace	Den här butikens molnplan upphörde {date}. Den säkerhetskopierar fortfarande en kort tid; förnya den i Molnbutik.
+msg_cloud_storage_near	Den här butikens molnlagring är nästan full ({used} av {quota} GB). Köp fler GB i Molnbutik innan den blir full.
+msg_cloud_storage_full	Den här butikens molnlagring är full ({used} av {quota} GB). Säkerhetskopieringen fortsätter; köp fler GB i Molnbutik.
+msg_cloud_copies_slowed	Årets fullständiga nedladdningar av den här butiken från molnet är förbrukade: fler fullständiga nedladdningar går långsammare tills planen förnyas. Vanlig synkronisering påverkas inte.
 msg_did_not_finish_a_page	”{name}” slutförde inte en sida
 msg_did_not_finish_the_job	”{name}” slutförde inte jobbet
 msg_did_not_start_a_page	”{name}” startade inte en sida
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager avvisade bildjob
 msg_android_printmanager_refused_the_job	Android PrintManager avvisade jobbet
 msg_android_has_no_system_printer	Android har inga systemdrivrutiner för köksbongar — använd en nätverksadress (host:9100) under Inställningar → Skrivare
 msg_android_print_service_is_only	Androids utskriftstjänst finns bara på Android
-msg_app_template_is_not_offered	Appmallen erbjuds inte just nu
 msg_area_order_saved	Områdenas ordning sparad
 msg_at_most_custom_bill_lines	Högst {n} egna rader på notan
 msg_at_most_custom_kot_lines	Högst {n} egna KOT-rader
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	Raderar molnsäkerhetskopia…
 msg_device_gone	Enheten är borta
 msg_diagnostics_level	Diagnostiknivå: {level}
 msg_diagnostics_not_ready	Diagnostiken är inte redo
-msg_downloaded_shelf_is_empty	Hyllan för nedladdat är tom
 msg_encode_webp	Koda WebP: {e}
 msg_enter_seconds_as_a_number	Ange sekunder som ett tal (3–60)
 msg_factor_must_be_a_number	Faktorn måste vara ett tal > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Gästens namn krävs
 msg_guests_can_t_be_negative	Antalet gäster kan inte vara negativt
 msg_guests_must_be_a_whole	Antalet gäster måste vara ett heltal
 msg_icon_selected_tap_save_brand	Ikon vald — tryck på «Spara varumärke»
-msg_importing_the_menu_template_on	Importerar menymallen på butikens enhet…
 msg_items_must_be_a_number	Artiklar måste vara ett tal (1–100)
 msg_local_wipe_done_cloud_delete	Lokal rensning klar; radering i molnet kräver en inloggad session
 msg_login_saved_for	Inloggning sparad för {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	Betalnings-QR rensad
 msg_photo_selected	Foto valt: {file}
 msg_pick_a_category_first	Välj en kategori först
 msg_pick_a_party_first_parties	Välj en part först (fliken «Parter»)
-msg_pick_a_public_template	Välj en offentlig mall
 msg_pick_a_staff_member_to	Välj en i personalen att kopiera — inte ägaren
-msg_pick_a_template	Välj en mall
 msg_pick_who_to_edit_first	Välj först vem som ska redigeras — sedan «Ta bort markerade»
 msg_picker_cancelled	Väljaren avbröts
 msg_preset	Förval: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} tog inte emot hela bongen
 msg_empty_file	Tom fil
 msg_unknown_guest_list	Okänd gästlista '{other}'
 msg_party_not_found	Parten hittades inte
-msg_unknown_menu_template	Okänd menymall '{template_id}'
 msg_csv_must_be_utf_8	CSV måste vara UTF-8-text
 msg_unknown_bank_movement	Okänd banktransaktion
 msg_branch_not_found	Filialen hittades inte
 msg_only_owner_or_admin_can	Endast Ägare eller Admin kan rensa historiken
 msg_that_item_is_no_longer	Den artikeln finns inte längre i Föremål
-msg_private_code_must_be_digits	Den privata koden måste vara {PRIVATE_CODE_LEN} siffror
-msg_private_code_must_be_digits_2	Den privata koden får bara innehålla siffror
-msg_unsupported_catalogue_index_schema_want	Katalogindexets schema {n} stöds inte (kräver {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Katalogmanifestets schema {n} stöds inte (kräver {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Katalogmanifestet saknar id
-msg_catalogue_manifest_missing_title	Katalogmanifestet saknar titel
-msg_template_id_required	Mall-id krävs
-msg_unsafe_catalogue_path	Osäker katalogsökväg '{rel}'
-msg_download_state	nedladdningsstatus: {e}
-msg_checksum_mismatch	Kontrollsumman stämmer inte: {rel}
-msg_unsupported_items_index_schema_want	Artikelindexets schema {n} stöds inte (kräver {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Hyllpaket kan bara vara offentliga
-msg_stub_template	stubbmall: {e}
-msg_catalogue_manifest_missing_template	Katalogmanifestet saknar mall
-msg_template_checksum_mismatch	Mallens kontrollsumma stämmer inte
-msg_no_template_json_in	Ingen template.json i {path}
 msg_currency_scale_overflow	Valutaskalan flödade över
 msg_amount_overflow	Beloppet är för stort
 msg_money_overflow	Penningbeloppet är för stort
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Ogiltigt belopp
 msg_too_many_decimal_places	För många decimaler
 msg_invalid_percent	Ogiltig procentsats
 msg_percent_must_be_between_0	Procentsatsen måste vara mellan 0 och 100
-msg_this_template_is_for_not	Den här mallen är för {app}, inte Khaynjo
-msg_this_template_needs_a_newer	Den här mallen kräver en nyare Khaynjo — uppdatera appen först
 msg_windows_did_not_allow_it	Windows tillät det inte (administratörsfrågan avböjdes)
 msg_the_firewall_rule_was_not	Brandväggsregeln lades inte till — fråga den som sköter datorns administratörskonto
 msg_no_admin_prompt_on_this	Ingen administratörsfråga på den här datorn (pkexec: {e}) — öppna TCP {DEFAULT_PORT} och UDP {DISCOVERY_PORT} i dess brandvägg
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Använd tal som 1 till 20
 msg_add_at_most_200_tables	Lägg till högst 200 bord åt gången
 msg_stock_move_missing_id	stock.move saknar id
 msg_stock_ran_out_while_charging	Lagret tog slut medan {product_id} debiterades
-msg_read	Läs {path}: {e}
-msg_write	Skriv {path}: {e}
-msg_only_the_owner_can_export	Endast Ägare kan exportera butiken som mall
-msg_is_not_empty	{path} är inte tom
-msg_scheme_names_an_item_that	Programmet {scheme} anger en artikel som inte längre finns på menyn
-msg_no_usable_template_json_in	Ingen användbar template.json i {path}: {e}
-msg_tax_rate_must_be_between_2	Skattesats {name}: måste vara mellan 0 % och 100 %
-msg_recipe_names_not_in_this	{dish}: receptet anger {item} — finns inte i den här mallen
-msg_scheme_no_item_named	Program {scheme}: ingen artikel heter {name}
-msg_shop_logo	Butikslogotyp: {e}
-msg_unknown_staff_role	Okänd personalroll '{role}'
-msg_unknown_kot_slip_in_shop	Okänd kot_slip '{other}' i shop_defaults.json
 msg_write_thumb	Skriv miniatyr: {e}
 msg_type_the_amount_first	Skriv beloppet först
 msg_only_one_way_can_be	Bara ett betalsätt får lämnas tomt (det tar resten)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Lägg till enhetsomvandling
 msg_xtill_adjust_stock	Justera lager
 msg_xtill_allergens	Ändra allergener
 msg_xtill_amend_sales	Ändra försäljning
-msg_xtill_apply_app_template	Använd appmall
-msg_xtill_apply_shop_defaults	Använd butikens standardinställningar
 msg_xtill_apply_start_template	Använd startmall
 msg_xtill_area_picker	Välj område
 msg_xtill_ask_for_the_bill	Be om räkningen
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Frigör bordet
 msg_xtill_frequent_items_settings	Ändra inställningar för vanliga artiklar
 msg_xtill_hold_course	Håll inne servering
 msg_xtill_import_a_branch_day	Importera en grens dag
-msg_xtill_import_a_menu_template	Importera en menymall
 msg_xtill_import_aggregator_orders	Importera aggregatorordrar
 msg_xtill_import_from_csv	Importera från CSV
-msg_xtill_import_the_menu_template	Importera menymallen
 msg_xtill_import_transfer	Importera överföring
 msg_xtill_issue_voucher	Utfärda kupong
 msg_xtill_log_expenses	Bokför utgifter
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	Butiken är tillbaka från Khaynjo Cloud: {n} ändring(ar
 msg_cloud_restore_other_device	Den här butiken är fortfarande öppen på en annan enhet. Tills den enheten slutar tar den här bara emot dess ändringar.
 msg_cloud_restore_downloading	Laddar ner butiken från Khaynjo Cloud…
 msg_cloud_restore_has_books	Den här butiken har redan egna böcker här, så en annan butik kan inte återställas i den.
+cloud_copy_heading	Molnkopia
+cloud_copy_help	Endast ägaren, på butikens Server. Detta ändrar bara molnkopian; den här enheten behåller allt. Rensa historik tar bort försäljning, liggare och lagerrörelser före datumet och behåller ingående saldon för lager och skulder. Skattelagen kan kräva att underlag sparas i flera år (i Indien oftast 6–8): gör en säkerhetskopia först.
+cloud_clear_date_ph	Rensa molnhistorik före (YYYY-MM-DD)
+cloud_ctl_pin_ph	Ägarens PIN-kod
+cloud_ctl_confirm_ph	Skriv orden på knappen
+cloud_clear_btn	Rensa historik · CLEAR CLOUD
+cloud_photos_btn	Ta bort foton · DELETE PHOTOS
+cloud_shop_btn	Ta bort molnbutiken · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Bara butikens Server kan ändra dess molnkopia.
+msg_cloud_ctl_pin	Ange ägarens PIN-kod för att ändra molnkopian.
+msg_cloud_ctl_type	Skriv {word} för att bekräfta.
+msg_cloud_ctl_busy	En annan enhet skriver till butikens molnkopia, eller så är ändringar fortfarande på väg. Försök igen om en minut.
+msg_cloud_ctl_working	Arbetar med molnkopian…
+msg_cloud_clear_already	Molnkopian är redan rensad fram till det datumet.
+msg_cloud_clear_date	Ange datumet som YYYY-MM-DD.
+msg_cloud_clear_done	Molnhistorik före {day} rensad: {n} poster borttagna, {mb} MB frigjort. Den här enheten behåller allt.
+msg_cloud_photos_done	{n} foton borttagna från molnet. De finns kvar på den här enheten.
+msg_cloud_shop_done	Molnbutiken är borttagen. Butiken är utloggad från molnet och behåller sina böcker här.
+cloud_mode_restore	Återställ här
+cloud_mode_view	Bara visa
+cloud_view_help	Bara visa läser butiken från molnet en skärm i taget. Inget ändras och inget laddas ner till den här enheten.
+cloud_view_day_ph	Dag (YYYY-MM-DD), tomt för i dag
+cloud_view_prev	Föregående dag
+cloud_view_next	Nästa dag
+cloud_view_items_btn	Varor och lager
+cloud_view_shops_btn	Andra butiker
+cloud_view_title	{shop} · bara visa
+cloud_view_bills_hint	Dagens kvitton, nyaste först. Tryck på ett för att se det.
+view_takings	{n} kvitton · {amount}
+view_tax_in	Skatt i dem: {amount}
+view_voided	Makulerade: {n} kvitton, {amount}
+view_refunded	Återbetalda: {n} kvitton, {amount}
+view_by_payment	Per betalsätt
+view_sold_most	Mest sålt
+view_no_bills	Inga kvitton den här dagen.
+view_more_bills	Bara de {n} nyaste kvittona visas.
+view_voided_word	Makulerat
+view_refunded_word	Återbetalt
+view_by	Slaget av {name}
+view_tax_word	Skatt
+view_changes	Ändringar efter kvittot
+view_change_amend	Ändrat
+view_change_undo	Ångrat
+view_no_items	Inga varor i molnkopian än.
+view_no_category	Ingen kategori
+msg_view_reading	Läser från molnet…

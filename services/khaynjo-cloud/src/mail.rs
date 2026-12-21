@@ -273,6 +273,91 @@ and the reason Meta gives.\n",
     send(cfg, &cfg.support_to, &subject, &text).await
 }
 
+/// A shop reached 80% or 100% of its storage quota or of its yearly copy
+/// allowance. Support always gets it; the owner too when `owner` is given
+/// (a level rose, not the daily reminder).
+#[allow(clippy::too_many_arguments)]
+pub async fn send_usage_alert(
+    cfg: &MailConfig,
+    owner: Option<&str>,
+    books_id: &str,
+    shop: Option<&str>,
+    kind: crate::usage::Kind,
+    level: i16,
+    used: i64,
+    limit: i64,
+) -> Result<(), String> {
+    let (support_subject, support_text, owner_subject, owner_text) = usage_alert_bodies(cfg, books_id, shop, kind, level, used, limit);
+    let mut problems = Vec::new();
+    if let Err(e) = send(cfg, &cfg.support_to, &support_subject, &support_text).await {
+        problems.push(format!("support: {e}"));
+    }
+    if let Some(to) = owner.filter(|t| t.contains('@')) {
+        if let Err(e) = send(cfg, to, &owner_subject, &owner_text).await {
+            problems.push(format!("owner: {e}"));
+        }
+    }
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(problems.join("; "))
+    }
+}
+
+fn gb_text(bytes: i64) -> String {
+    format!("{:.2} GB", bytes as f64 / crate::usage::GB as f64)
+}
+
+fn usage_alert_bodies(
+    cfg: &MailConfig,
+    books_id: &str,
+    shop: Option<&str>,
+    kind: crate::usage::Kind,
+    level: i16,
+    used: i64,
+    limit: i64,
+) -> (String, String, String, String) {
+    use crate::usage::Kind;
+    let shop_name = shop.unwrap_or("(no name)");
+    let (what, effect, advice) = match (kind, level >= 100) {
+        (Kind::Storage, false) => (
+            "storage",
+            "Nothing changes yet.",
+            "To make room, buy more GB on the shop page, or clear old history from the shop's Server (Settings, Cloud).",
+        ),
+        (Kind::Storage, true) => (
+            "storage",
+            "The shop keeps working and backing up; nothing is refused.",
+            "Please buy more GB on the shop page, or clear old history from the shop's Server (Settings, Cloud).",
+        ),
+        (Kind::Copies, false) => (
+            "full copies this year",
+            "Nothing changes yet. Normal syncing of new changes is never counted.",
+            "Full copies are restores and new Servers that download the shop's older history again.",
+        ),
+        (Kind::Copies, true) => (
+            "full copies this year",
+            "Further full copies still work, but download slower (about 2 Mbps) until the paid year renews. Normal syncing of new changes is not affected.",
+            "Full copies are restores and new Servers that download the shop's older history again. Buying more GB also raises this allowance.",
+        ),
+    };
+    let support_subject = format!("[usage] {} shop {books_id}: {what} at {level}%", cfg.product_name);
+    let support_text = format!(
+        "A shop reached {level}% of its {what} limit.\n\nShop: {shop_name}\nShop id: {books_id}\nUsed: {used}\nLimit: {limit}\n\n{effect}\n",
+        used = gb_text(used),
+        limit = gb_text(limit),
+    );
+    let owner_subject = format!("{}: {shop_name} has used {level}% of its cloud {what}", cfg.product_name);
+    let owner_text = format!(
+        "Your shop {shop_name} has used {used} of {limit} of its cloud {what} ({level}%).\n\n{effect}\n{advice}\n\nYour account: {url}\n\n{company}\n",
+        used = gb_text(used),
+        limit = gb_text(limit),
+        url = cfg.account_url,
+        company = cfg.company_name,
+    );
+    (support_subject, support_text, owner_subject, owner_text)
+}
+
 async fn send(cfg: &MailConfig, to: &str, subject: &str, text: &str) -> Result<(), String> {
     if !cfg.enabled {
         tracing::info!(%to, %subject, "MAIL_ENABLED off — mail not sent");
@@ -308,6 +393,18 @@ mod tests {
         let (subject, text) = payment_held_body(&cfg, "Live cloud", "txn_01abc");
         assert!(subject.contains("we received your payment"));
         assert!(text.contains("txn_01abc") && text.contains("refund"), "{text}");
+    }
+
+    #[test]
+    fn usage_alerts_say_what_happens() {
+        let cfg = MailConfig::from_env();
+        let gb = crate::usage::GB;
+        let (s, t, os, ot) = usage_alert_bodies(&cfg, "b1", Some("Tea Stall"), crate::usage::Kind::Storage, 100, 11 * gb, 10 * gb);
+        assert!(s.contains("storage at 100%"), "{s}");
+        assert!(t.contains("11.00 GB") && t.contains("10.00 GB") && t.contains("nothing is refused"), "{t}");
+        assert!(os.contains("Tea Stall") && ot.contains("buy more GB"), "{os} {ot}");
+        let (_, t, _, ot) = usage_alert_bodies(&cfg, "b1", None, crate::usage::Kind::Copies, 100, 41 * gb, 40 * gb);
+        assert!(t.contains("2 Mbps") && ot.contains("not affected"), "{t} {ot}");
     }
 
     #[test]

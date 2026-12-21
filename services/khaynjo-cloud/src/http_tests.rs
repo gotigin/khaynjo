@@ -86,6 +86,9 @@ impl Api {
             ops_token: ops_token.map(str::to_string).filter(|s| !s.is_empty()),
             connect: connect.map(|(base, key)| crate::whatsapp::Connect::new(base, key)),
             house: crate::house::HouseAccounts::parse(Some(TEST_HOUSE_EMAIL)),
+            photos: crate::photos::PhotoStore::Dir(
+                std::env::temp_dir().join(format!("khaynjo-cloud-photos-{}", Uuid::new_v4())),
+            ),
         });
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
@@ -672,8 +675,8 @@ async fn pg_every_refusal_is_json_with_a_code() {
         "books_other_account",
     );
     refused(
-        "an absurd speed",
-        checkout(json!({ "plan_id": "live_cloud", "books_id": unpaid, "speed_mbps": 1e19 })).await,
+        "an absurd quota",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": unpaid, "quota_gb": 2_000_000 })).await,
         400,
         "price_out_of_range",
     );
@@ -835,7 +838,8 @@ async fn pg_a_shop_reads_its_own_entitlement() {
     assert_eq!(ent["includes_support"], json!(true));
     assert_eq!(ent["state"], json!("live"));
     assert_eq!(ent["quota_gb"], json!(20));
-    assert_eq!(ent["speed_mbps"], json!(3.0));
+    // Speed is not sold since 2026-12-21: what was sent is stored as 2.5.
+    assert_eq!(ent["speed_mbps"], json!(2.5));
     let ends = DateTime::parse_from_rfc3339(ent["ends_at"].as_str().expect("ends_at")).unwrap();
     assert!(ends.with_timezone(&Utc) > Utc::now() + Duration::days(360));
     assert_eq!(ent.as_object().unwrap().len(), 7, "{ent}");
@@ -1163,6 +1167,104 @@ async fn pg_a_revoked_devices_lease_stops_no_one() {
     .await;
     let taken = api.ok("POST", &format!("{b}/lease"), owner, Some(lease(till))).await;
     assert_eq!((&taken["ok"], &taken["stolen"]), (&json!(true), &json!(false)), "{taken}");
+}
+
+/// A shop's usage row: stored, sent new, sent copy, storage alert, copy alert.
+async fn usage_row(api: &Api, shop: Uuid) -> (i64, i64, i64, i16, i16) {
+    sqlx::query_as(
+        "SELECT stored_bytes, sent_new_bytes, sent_copy_bytes, storage_alert_level, copy_alert_level \
+         FROM shop_usage WHERE books_id = $1",
+    )
+    .bind(shop)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap()
+}
+
+/// Wait (up to 3 s) for the alert check that runs after an answer.
+async fn alert_levels(api: &Api, shop: Uuid, want: (i16, i16)) -> (i16, i16) {
+    let mut got = (0, 0);
+    for _ in 0..30 {
+        let row = usage_row(api, shop).await;
+        got = (row.3, row.4);
+        if got == want {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    }
+    got
+}
+
+/// Metering (owner plan 2026-12-21): pushes count stored bytes, pulls count
+/// what was sent (new changes apart from copies of older history), the
+/// status shows both, limits alert and never refuse, a renewal starts a new
+/// allowance year, and destroying the copy empties storage only.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_usage_is_metered_and_never_refuses() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let events = [sale(1), sale(2), sale(3)];
+    let push = json!({ "device_id": ids[0], "events": events });
+    // `{"n": 1}` is 8 bytes as stored, plus 200 for the row.
+    let one = 8 + crate::usage::EVENT_OVERHEAD_BYTES;
+    assert_eq!(counts(&api.ok("POST", &format!("{b}/push"), owner, Some(push.clone())).await), (3, 0, 0));
+    assert_eq!(usage_row(api, shop).await.0, 3 * one);
+    // A duplicate stores nothing more.
+    assert_eq!(counts(&api.ok("POST", &format!("{b}/push"), owner, Some(push.clone())).await), (0, 3, 0));
+    let status = api.ok("GET", &format!("{b}/status"), owner, None).await;
+    let usage = &status["usage"];
+    assert_eq!(usage["stored_bytes"], json!(3 * one), "{status}");
+    assert_eq!(usage["quota_bytes"], json!(10 * crate::usage::GB));
+    assert_eq!(usage["copy_allowance_bytes"], json!(40 * crate::usage::GB));
+    assert_eq!((&usage["storage_level"], &usage["copies_slowed"]), (&json!(0), &json!(false)));
+
+    // Fresh changes are normal sync.
+    let pulled = api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    assert_eq!(pulled["events"].as_array().unwrap().len(), 3);
+    assert_eq!(usage_row(api, shop).await, (3 * one, 3 * one, 0, 0, 0));
+    // Older history sent again is a copy.
+    api.sql(&format!("UPDATE book_events SET received_at = now() - interval '40 days' WHERE books_id = '{shop}'"))
+        .await;
+    api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    assert_eq!(usage_row(api, shop).await.2, 3 * one);
+
+    // Past the allowance: still sent (slowed), and alerted.
+    let allowance = 40 * crate::usage::GB;
+    api.sql(&format!("UPDATE shop_usage SET sent_copy_bytes = {} WHERE books_id = '{shop}'", allowance - 1))
+        .await;
+    let got = api.send("GET", &format!("{b}/pull?after_seq=0"), Some(owner), None).await;
+    assert_eq!(got.0, 200, "a copy past the allowance was refused: {}", got.1);
+    assert_eq!(serde_json::from_str::<Value>(&got.1).unwrap()["events"].as_array().unwrap().len(), 3);
+    assert_eq!(alert_levels(api, shop, (0, 100)).await, (0, 100));
+    let status = api.ok("GET", &format!("{b}/status"), owner, None).await;
+    assert_eq!((&status["usage"]["copy_level"], &status["usage"]["copies_slowed"]), (&json!(100), &json!(true)));
+
+    // Over the storage quota: the push is stored all the same, and alerted.
+    api.sql(&format!("UPDATE shop_usage SET stored_bytes = {} WHERE books_id = '{shop}'", 10 * crate::usage::GB))
+        .await;
+    let more = json!({ "device_id": ids[0], "events": [sale(4)] });
+    assert_eq!(counts(&api.ok("POST", &format!("{b}/push"), owner, Some(more)).await), (1, 0, 0));
+    assert_eq!(alert_levels(api, shop, (100, 100)).await, (100, 100));
+
+    // A renewal starts a new allowance year.
+    api.sql(&format!("UPDATE shop_entitlements SET ends_at = ends_at + interval '365 days' WHERE books_id = '{shop}'"))
+        .await;
+    api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    let row = usage_row(api, shop).await;
+    assert_eq!((row.2, row.4), (3 * one, 0), "the new year's copies start from this pull: {row:?}");
+
+    // Destroying the cloud copy empties storage; what was sent still counts.
+    api.ok("DELETE", &b, owner, None).await;
+    let row = usage_row(api, shop).await;
+    assert_eq!((row.0, row.2), (0, 3 * one));
+    // The storage alert falls back with it at the next check.
+    let till = api.device(owner, shop).await;
+    let again = json!({ "device_id": till, "events": [sale(5)] });
+    assert_eq!(counts(&api.ok("POST", &format!("{b}/push"), owner, Some(again)).await), (1, 0, 0));
+    assert_eq!(alert_levels(api, shop, (0, 0)).await, (0, 0));
 }
 
 /// One shop's pushes take turns: a push waits for the shop's diary lock and
@@ -1799,15 +1901,15 @@ async fn pg_agent_attribution_and_commission() {
     .fetch_one(&api.pool)
     .await
     .unwrap();
-    // Min live ₹10,000.05 → 10% sales = 100_000 paise (integer trunc).
-    assert_eq!(owed, 100_000, "10% of min live list");
+    // Min live ₹5,000 → 10% sales = 50_000 paise.
+    assert_eq!(owed, 50_000, "10% of min live list");
 
     let list = api.ops_ok("GET", "/v1/ops/commissions?limit=10", None).await;
     let entries = list["entries"].as_array().unwrap();
     assert!(!entries.is_empty(), "{list}");
     assert_eq!(entries[0]["agent_id"], json!("ag_Demo"));
     assert_eq!(entries[0]["purchase_role"], json!("sales"));
-    assert_eq!(entries[0]["owed_paise"], json!(100_000));
+    assert_eq!(entries[0]["owed_paise"], json!(50_000));
 
     // Already purchased → only Support for sales_and_support agents.
     let look2 = api
@@ -1938,8 +2040,8 @@ async fn pg_agent_role_matrix_by_agent_type_and_shop_state() {
     .await
     .unwrap();
     // One entry: the refused checkouts wrote nothing. 10% of the minimum
-    // live list (₹10,000.05), truncated to whole paise.
-    assert_eq!(owed, vec![(sales.clone(), "sales".to_string(), 100_000)]);
+    // live list (₹5,000).
+    assert_eq!(owed, vec![(sales.clone(), "sales".to_string(), 50_000)]);
 }
 
 #[tokio::test]
@@ -2001,6 +2103,7 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
         ops_token: None,
         connect: None,
         house: Default::default(),
+        photos: crate::photos::PhotoStore::Off,
     });
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -2395,7 +2498,9 @@ async fn pg_a_house_account_buys_like_anyone_for_free() {
     };
     let got = api.ok("POST", "/v1/billing/checkout", house, Some(checkout("paddle", 50))).await;
     assert_eq!((&got["provider"], &got["price_inr_paise"], &got["url"]), (&json!("house"), &json!(0), &json!("")), "{got}");
-    assert_eq!((&got["quota_gb"], &got["speed_mbps"]), (&json!(50), &json!(10.0)), "{got}");
+    // Speed is no longer sold (quota-only price, 2026-12-21): a speed asked
+    // for is ignored and the year carries the one fixed speed.
+    assert_eq!((&got["quota_gb"], &got["speed_mbps"]), (&json!(50), &json!(2.5)), "{got}");
     let first: Uuid = got["checkout_id"].as_str().unwrap().parse().unwrap();
     assert_eq!(api.checkout_status(first).await, "completed");
     let price: Option<i64> = sqlx::query_scalar("SELECT price_inr_paise FROM billing_checkouts WHERE checkout_id = $1")
@@ -2526,4 +2631,292 @@ async fn pg_a_late_or_refused_bill_message_is_reported_once() {
     .await
     .unwrap();
     assert!(waited < 60.0, "the wait starts again when it stops being approved: {waited}");
+}
+
+/// A request with raw bytes, as the till sends a photo.
+async fn send_bytes(api: &Api, method: &str, path: &str, who: &str, body: Vec<u8>) -> (u16, Vec<u8>, Option<String>) {
+    let res = api
+        .http
+        .request(method.parse().unwrap(), format!("{}{path}", api.base))
+        .header("Authorization", format!("Bearer dev:{who}:{who}@example.test"))
+        .body(body)
+        .send()
+        .await
+        .unwrap();
+    let sha = res
+        .headers()
+        .get("x-photo-sha256")
+        .and_then(|v| v.to_str().ok())
+        .map(str::to_string);
+    (res.status().as_u16(), res.bytes().await.unwrap().to_vec(), sha)
+}
+
+fn webp(len: usize) -> Vec<u8> {
+    let mut b = b"RIFF\0\0\0\0WEBPVP8 ".to_vec();
+    b.resize(len, 7);
+    b
+}
+
+/// Photo sync (owner plan step 8): WebP or AVIF up to 500 KB is kept and
+/// sent back as it was, counted against the quota; anything else is
+/// refused; only a device that may push writes; deleting the photo or the
+/// whole cloud copy takes it off storage.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_photos_are_kept_counted_and_deleted() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let put = |name: &str| format!("{b}/photos/item/{name}?device_id={dev}");
+
+    let photo = webp(40_000);
+    let (status, body, _) = send_bytes(api, "PUT", &put("p1.webp"), owner, photo.clone()).await;
+    assert_eq!(status, 200, "{}", String::from_utf8_lossy(&body));
+    let stored = usage_row(api, shop).await.0;
+    assert_eq!(stored, 40_000);
+    // The same bytes again store nothing more.
+    let (_, body, _) = send_bytes(api, "PUT", &put("p1.webp"), owner, photo.clone()).await;
+    assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["stored"], json!(false));
+    assert_eq!(usage_row(api, shop).await.0, 40_000);
+    // A changed photo counts its new size only.
+    send_bytes(api, "PUT", &put("p1.webp"), owner, webp(30_000)).await;
+    assert_eq!(usage_row(api, shop).await.0, 30_000);
+
+    // Refused: a PNG, a WebP named .png, too big, a bad name, a device not registered.
+    let png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+    for (path, bytes) in [
+        (put("p2.webp"), png),
+        (put("p2.png"), webp(100)),
+        (put("p2.avif"), webp(100)),
+        (put("p2.webp"), webp(500 * 1024 + 1)),
+        (put("..p2.webp"), webp(100)),
+    ] {
+        let (status, body, _) = send_bytes(api, "PUT", &path, owner, bytes).await;
+        assert_eq!(status, 400, "{path}: {}", String::from_utf8_lossy(&body));
+        assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["code"], json!("photo_invalid"));
+    }
+    let stranger = Uuid::new_v4();
+    let (status, _, _) =
+        send_bytes(api, "PUT", &format!("{b}/photos/item/p3.webp?device_id={stranger}"), owner, webp(100)).await;
+    assert_eq!(status, 400, "a device the shop never saw wrote a photo");
+    // Another account cannot read it.
+    let (status, _, _) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), "someone-else", vec![]).await;
+    assert_eq!(status, 404);
+
+    // Listed and sent back as it was.
+    send_bytes(api, "PUT", &format!("{b}/photos/brand/bill_logo.webp?device_id={dev}"), owner, webp(5_000)).await;
+    let list = api.ok("GET", &format!("{b}/photos"), owner, None).await;
+    let names: Vec<String> = list["photos"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| format!("{}/{}", p["kind"].as_str().unwrap(), p["name"].as_str().unwrap()))
+        .collect();
+    assert_eq!(names, ["brand/bill_logo.webp", "item/p1.webp"]);
+    let (status, got, sha) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), owner, vec![]).await;
+    assert_eq!((status, got.len()), (200, 30_000));
+    assert_eq!(sha.as_deref(), list["photos"][1]["sha256"].as_str());
+    assert_eq!(usage_row(api, shop).await.1, 30_000, "a fresh photo is normal sync");
+
+    // Deleting one takes it off storage; destroying the copy takes the rest.
+    let (status, _, _) = send_bytes(api, "DELETE", &put("p1.webp"), owner, vec![]).await;
+    assert_eq!(status, 200);
+    assert_eq!(usage_row(api, shop).await.0, 5_000);
+    let (status, _, _) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), owner, vec![]).await;
+    assert_eq!(status, 404);
+    let destroyed = api.ok("DELETE", &b, owner, None).await;
+    assert_eq!(destroyed["photos_deleted"], json!(1), "{destroyed}");
+    let list = api.ok("GET", &format!("{b}/photos"), owner, None).await;
+    assert_eq!(list["photos"], json!([]));
+    assert_eq!(usage_row(api, shop).await.0, 0);
+}
+
+/// Clearing history (owner plan step 9): the events the Server names go,
+/// with the sale's later corrections and its rows; the rest stays; the
+/// bytes come off storage. Deleting every photo empties the photo store.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_clearing_history_deletes_only_what_is_named() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let ev = |ty: &str, payload: Value| json!({
+        "event_id": Uuid::new_v4(), "branch_id": "", "event_type": ty, "schema_ver": 1, "hlc": "", "payload": payload
+    });
+    let events = vec![
+        ev("sale.finalize", json!({ "id": "s-old" })),
+        ev("sale.void", json!({ "sale_id": "s-old" })),
+        ev("sale.amend", json!({ "sale": { "id": "s-old" } })),
+        ev("stock.move", json!({ "id": "m-old", "delta_qty": -2 })),
+        ev("row.put", json!({ "t": "credit_ledger", "row": { "id": "c-old", "amount_paise": 500 } })),
+        ev("row.put", json!({ "t": "sale_payments", "row": { "id": "p-1", "sale_id": "s-old" } })),
+        // Kept: a newer sale, a newer move, a newer row, the menu.
+        ev("sale.finalize", json!({ "id": "s-new" })),
+        ev("stock.move", json!({ "id": "m-new", "delta_qty": 1 })),
+        ev("row.put", json!({ "t": "credit_ledger", "row": { "id": "c-new", "amount_paise": 100 } })),
+        ev("product.upsert", json!({ "id": "tea" })),
+    ];
+    let pushed = api.ok("POST", &format!("{b}/push"), owner, Some(json!({ "device_id": dev, "events": events }))).await;
+    assert_eq!(pushed["accepted"], json!(10), "{pushed}");
+    let before = usage_row(api, shop).await.0;
+
+    // Only a device that may push clears.
+    let stranger = json!({ "device_id": Uuid::new_v4(), "sale_ids": ["s-old"] });
+    assert_eq!(api.send("POST", &format!("{b}/clear"), Some(owner), Some(stranger)).await.0, 400);
+    let bad = json!({ "device_id": dev, "rows": [{ "t": "credit_ledger; drop", "key": "id", "ids": ["x"] }] });
+    assert_eq!(api.send("POST", &format!("{b}/clear"), Some(owner), Some(bad)).await.0, 400);
+
+    let cleared = api
+        .ok(
+            "POST",
+            &format!("{b}/clear"),
+            owner,
+            Some(json!({
+                "device_id": dev,
+                "sale_ids": ["s-old"],
+                "move_ids": ["m-old"],
+                "rows": [
+                    { "t": "credit_ledger", "key": "id", "ids": ["c-old"] },
+                    { "t": "sale_payments", "key": "sale_id", "ids": ["s-old"] }
+                ]
+            })),
+        )
+        .await;
+    assert_eq!(cleared["deleted"], json!(6), "{cleared}");
+    let freed = cleared["freed_bytes"].as_i64().unwrap();
+    assert!(freed > 6 * crate::usage::EVENT_OVERHEAD_BYTES, "{cleared}");
+    assert_eq!(usage_row(api, shop).await.0, before - freed);
+
+    let pulled = api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    let mut left: Vec<String> = pulled["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| {
+            let p = &e["payload"];
+            p["id"].as_str().or(p["row"]["id"].as_str()).unwrap_or("").to_string()
+        })
+        .collect();
+    left.sort();
+    assert_eq!(left, ["c-new", "m-new", "s-new", "tea"]);
+
+    // Every photo goes at once.
+    for name in ["a.webp", "b.webp"] {
+        send_bytes(api, "PUT", &format!("{b}/photos/item/{name}?device_id={dev}"), owner, webp(1_000)).await;
+    }
+    let (status, body, _) = send_bytes(api, "DELETE", &format!("{b}/photos?device_id={dev}"), owner, vec![]).await;
+    assert_eq!(status, 200);
+    assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["deleted"], json!(2));
+    assert_eq!(api.ok("GET", &format!("{b}/photos"), owner, None).await["photos"], json!([]));
+}
+
+/// View on demand (owner plan step 10): another device of the owner reads a
+/// day's takings, one bill and the items with stock, worked out by the
+/// cloud; voids and amends count as they stand now; nothing is metered and
+/// another account sees nothing.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_viewing_a_shop_reads_what_one_screen_shows() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let ev = |ty: &str, payload: Value| json!({
+        "event_id": Uuid::new_v4(), "branch_id": "", "event_type": ty, "schema_ver": 1, "hlc": "", "payload": payload
+    });
+    let bill = |id: &str, at: &str, total: i64, method: &str, lines: Value| json!({
+        "id": id, "created_at": at, "user_at": at, "total_paise": total, "tax_paise": total / 21,
+        "net_paise": total - total / 21, "pay_method": method, "status": "completed",
+        "invoice_no": format!("INV-{id}"), "created_by_name": "Asha", "lines": lines
+    });
+    let tea = |qty: i64| json!({ "name": "Tea", "qty": qty, "line_total_paise": qty * 2000, "unit_label": "" });
+    let rice = json!({ "name": "Rice", "qty": 0, "qty_milli": 1500, "line_total_paise": 9000, "unit_label": "kg" });
+    let events = vec![
+        ev("row.put", json!({ "t": "meta", "row": { "key": "currency", "value": "INR" } })),
+        ev("row.put", json!({ "t": "meta", "row": { "key": "language", "value": "hi" } })),
+        ev("row.put", json!({ "t": "categories", "row": { "id": "cat-1", "name": "Drinks" } })),
+        ev("product.upsert", json!({ "id": "tea", "name": "Tea", "price": 2000, "category_id": "cat-1", "stock_qty": 4, "archived": false })),
+        ev("product.upsert", json!({ "id": "rice", "name": "Rice", "price": 6000, "stock_qty": -1, "unit_label": "kg" })),
+        ev("product.upsert", json!({ "id": "gone", "name": "Old dish", "price": 1, "archived": true })),
+        ev("stock.move", json!({ "id": "m1", "product_id": "tea", "delta_qty": 6 })),
+        ev("stock.move", json!({ "id": "m2", "product_id": "tea", "delta_qty": -3 })),
+        // A rename later carries today's count; it does not count again.
+        ev("product.upsert", json!({ "id": "tea", "name": "Tea", "price": 2000, "category_id": "cat-1", "stock_qty": 7 })),
+        // The day (IST): two bills, one voided, one amended. One the day before.
+        ev("sale.finalize", {
+            let mut a = bill("a", "2026-12-21T09:00:00+05:30", 6000, "cash", json!([tea(3)]));
+            a["stock_moves"] = json!([{ "id": "m3", "product_id": "tea", "delta_qty": -3 }]);
+            a
+        }),
+        ev("sale.finalize", bill("b", "2026-12-21T13:00:00+05:30", 9000, "upi", json!([rice]))),
+        ev("sale.finalize", bill("c", "2026-12-21T20:00:00+05:30", 2000, "cash", json!([tea(1)]))),
+        ev("sale.void", json!({ "sale_id": "c", "status": "voided", "reason": "wrong table", "actor_name": "Asha", "at": "2026-12-21T20:05:00+05:30" })),
+        ev("sale.amend", json!({ "sale": bill("a", "2026-12-21T09:00:00+05:30", 4000, "card", json!([tea(2)])), "reason": "one tea less", "actor_name": "Owner", "at": "2026-12-21T09:10:00+05:30" })),
+        ev("sale.finalize", bill("y", "2026-12-20T23:00:00+05:30", 99900, "cash", json!([tea(1)]))),
+    ];
+    let pushed = api.ok("POST", &format!("{b}/push"), owner, Some(json!({ "device_id": dev, "events": events }))).await;
+    assert_eq!(pushed["accepted"], json!(15), "{pushed}");
+    let sent_before = usage_row(api, shop).await;
+
+    let v = format!("/v1/view/books/{shop}");
+    let about = api.ok("GET", &format!("{v}/shop"), owner, None).await;
+    assert_eq!(about["settings"], json!({ "currency": "INR" }), "{about}");
+
+    let day = "from=2026-12-21T00:00:00%2B05:30&to=2026-12-22T00:00:00%2B05:30";
+    let sales = api.ok("GET", &format!("{v}/sales?{day}"), owner, None).await;
+    assert_eq!(sales["bills"], json!(2), "{sales}");
+    assert_eq!(sales["total_paise"], json!(13000), "{sales}");
+    assert_eq!(sales["voided"], json!({ "bills": 1, "total_paise": 2000 }));
+    assert_eq!(
+        sales["by_method"],
+        json!([
+            { "method": "upi", "bills": 1, "total_paise": 9000 },
+            { "method": "card", "bills": 1, "total_paise": 4000 }
+        ])
+    );
+    assert_eq!(
+        sales["top_items"],
+        json!([
+            { "name": "Rice", "unit": "kg", "qty_milli": 1500, "total_paise": 9000 },
+            { "name": "Tea", "unit": "", "qty_milli": 2000, "total_paise": 4000 }
+        ])
+    );
+    let listed: Vec<&str> = sales["list"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap()).collect();
+    assert_eq!(listed, ["c", "b", "a"]);
+    assert_eq!(sales["list"][0]["status"], json!("voided"));
+    assert_eq!(sales["more"], json!(false));
+    // A month at most.
+    let long = "from=2026-11-01T00:00:00Z&to=2026-12-22T00:00:00Z";
+    assert_eq!(api.send("GET", &format!("{v}/sales?{long}"), Some(owner), None).await.0, 400);
+
+    let one = api.ok("GET", &format!("{v}/bills/a"), owner, None).await;
+    assert_eq!(one["sale"]["total_paise"], json!(4000), "{one}");
+    assert_eq!(one["changes"][0]["kind"], json!("amend"));
+    assert_eq!(one["changes"][0]["reason"], json!("one tea less"));
+    let voided = api.ok("GET", &format!("{v}/bills/c"), owner, None).await;
+    assert_eq!(voided["status"], json!("voided"));
+    assert_eq!(api.send("GET", &format!("{v}/bills/nope"), Some(owner), None).await.0, 404);
+
+    let items = api.ok("GET", &format!("{v}/items"), owner, None).await;
+    assert_eq!(
+        items["items"],
+        json!([
+            { "id": "tea", "name": "Tea", "price_paise": 2000, "available": true, "category": "Drinks",
+              "kind": "", "unit": "", "on_hand": 4 },
+            { "id": "rice", "name": "Rice", "price_paise": 6000, "available": true, "category": "",
+              "kind": "", "unit": "kg", "on_hand": null }
+        ]),
+        "{items}"
+    );
+
+    // Viewing is not a copy: nothing counted.
+    assert_eq!(usage_row(api, shop).await, sent_before);
+    // Another account sees nothing.
+    let stranger = someone("stranger");
+    assert_ne!(api.send("GET", &format!("{v}/items"), Some(stranger.as_str()), None).await.0, 200);
 }

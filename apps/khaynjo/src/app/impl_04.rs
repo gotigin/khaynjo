@@ -364,17 +364,13 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .text_input(cx, ids!(server_remove_pin))
             .set_empty_text(cx, s("server_remove_pin_ph"));
-        let (picking_server, awaiting_app_template) = {
+        let picking_server = {
             let st = app_state().lock().unwrap();
             let busy = role_open_busy().load(std::sync::atomic::Ordering::SeqCst);
-            (
-                st.picking_server && !st.awaiting_app_template && !busy,
-                st.awaiting_app_template && !busy,
-            )
+            st.picking_server && !busy
         };
         // Servers on this install: open one, create another, or remove one.
         self.paint_server_pick_layer(cx, picking_server);
-        self.paint_app_template_chrome(cx, awaiting_app_template);
         // Device-role chip visibility (idle/active pair) is owned by paint_choice_state.
         self.ui
             .button(cx, ids!(lang_setup_platform))
@@ -1559,8 +1555,6 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             if st.must_confirm_device_role && screen != Screen::DeviceSetup {
                 st.status = st.t("device_use_q");
                 self.set_screen(&mut st, Screen::DeviceSetup, false);
-            } else if st.awaiting_app_template && screen != Screen::DeviceSetup {
-                self.set_screen(&mut st, Screen::DeviceSetup, false);
             } else if st.device_role == DeviceRole::Client
                 && !st.client_paired
                 && !matches!(
@@ -1832,7 +1826,8 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                     }
                     // `\n\n`: a lone `\n` is a space in a WrapLabel (DEV.md §18).
                     // Whether this shop is paid, and until when (W6).
-                    if let Some(plan) = cloud_plan_line_for(s.db_path()) {
+                    // Then any notice about its storage or downloads.
+                    for plan in cloud_plan_line_for(s.db_path()) {
                         line.push_str("\n\n");
                         line.push_str(&locale::shown_message(&st.locale.language, &plan).text);
                     }
@@ -2228,14 +2223,6 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         if panel == Some("backup") {
             self.paint_backup_status(cx);
-        }
-        if panel == Some("brand") {
-            if app_state().lock().unwrap().catalogue_public.is_empty()
-                && app_state().lock().unwrap().catalogue_public_error.is_empty()
-                && let Ok(base) = store::data_dir() {
-                    catalogue_fetch_job(CatalogueFetchKind::PublicIndex, base);
-                }
-            self.paint_settings_app_templates(cx);
         }
         if panel == Some("privacy") {
             self.paint_privacy_panel(cx);

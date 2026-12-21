@@ -13,9 +13,9 @@
 | --- | --- |
 | Mock local smoke (`./scripts/local-smoke.sh`) | Green (mock-only) |
 | Local/LAN full stack (`./khaynjo-dev`) | **Default** — Auth Emulator + Docker DB + Mailpit + **Paddle sandbox** checkout |
-| `/shop` configure UI | Done — quota (1 GB steps) + speed (0.5 Mbps steps); Custom quote (no self-serve support-only) |
+| `/shop` configure UI | Done — quota (1 GB steps; speed not sold since 2026-12-21); Custom quote (no self-serve support-only) |
 | `/account` checkout | Done — shop deep-link `?checkout=live_cloud&gb=&mbps=`; Paddle overlay / mock |
-| Paddle sandbox | Live cloud is **always** an ad-hoc one-off INR amount for a prepaid year for its configuration against `PADDLE_PRODUCT_ID` (a `paddle_price_id` on the `live_cloud` row is ignored); min ≈ ₹10,000/yr ex-tax |
+| Paddle sandbox | Live cloud is **always** an ad-hoc one-off INR amount for a prepaid year for its configuration against `PADDLE_PRODUCT_ID` (a `paddle_price_id` on the `live_cloud` row is ignored); min ₹5,000/yr ex-tax (10 GB) |
 | Live mode | Only after owner approval — steps in [`docs/LIVE_BILLING.md`](../../../docs/LIVE_BILLING.md) |
 | Day-to-day AWS | **Left running.** Local dev does not start, stop, or pause the live API. |
 
@@ -83,8 +83,9 @@ Checkout body:
 - `books_id`: the shop the purchase is for — **required for `live_cloud`**
   (a payment entitles that one shop). The shop must be registered first
   (`POST /v1/sync/books`) and belong to the caller.
-- `quota_gb` (whole GB, 10 or more) and `speed_mbps` (steps of 0.5, 2.5 or
-  more): `live_cloud` only; left out, the minimum is taken.
+- `quota_gb` (whole GB, 10 or more): `live_cloud` only; left out, the
+  minimum is taken. `speed_mbps` is accepted from older clients and ignored
+  (speed is not sold since 2026-12-21; new rows store 2.5).
 - `provider`: `mock` or `paddle`; left out, the API's default.
 
 A refusal is `{ "error", "code" }` — codes in the service
@@ -219,7 +220,7 @@ Sandbox catalog (active):
 | Company | Gotigin Software & Hardware Private Limited (Paddle seller) |
 | Brand | Kumkaj (first half of product name) |
 | Product | Khaynjo / Moklanjo / Kirano / Tabiyat |
-| Catalog | Configure live cloud (quota + speed, min ₹10,000/yr) / Custom — [`CLOUD_PLANS.md`](../../../docs/CLOUD_PLANS.md) |
+| Catalog | Configure live cloud (quota: ₹5,000/yr for 10 GB + ₹300/GB) / Custom — [`CLOUD_PLANS.md`](../../../docs/CLOUD_PLANS.md) |
 
 Product entity name format: `Kumkaj · {Product}`. Line names follow configure components or a configured total — not legacy Steady/Swift/Priority.
 Do **not** use `Kumkaj Cloud — Steady` (brand-as-product naming).

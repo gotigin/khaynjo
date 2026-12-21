@@ -26,7 +26,7 @@ settle_cash	Tanca en efectiu
 settle_card	Tanca amb targeta
 items	Menú i articles
 nav_items	Menú
-items_help	Toqueu un article per editar-lo. Un article nou buida el formulari. Cerqueu els nostres plats o escriviu el vostre nom i foto, poseu un preu (0 està bé) i després Afegeix. Les vendes ja registrades conserven el nom amb què es van cobrar.
+items_help	Toqueu un article per editar-lo. Un article nou buida el formulari. Les vendes ja registrades conserven el nom amb què es van cobrar.
 add_item	Afegeix article
 new_item	Article nou
 adding_item	S'afegeix un article nou
@@ -342,26 +342,6 @@ server_remove_pin_ph	PIN del propietari per treure un servidor
 only_owner_remove_server	Només el Propietari pot treure un servidor
 owner_pin_remove_server	Cal el PIN del propietari per treure aquest servidor
 device_setup_help	Aquest dispositiu pot ser la botiga (Servidor) o una caixa extra (Client). Obrir-ne un no esborra l’altre. Un Client aparellat recorda la botiga — sense codi d’aparellament a cada reinici. Sense Servidor encara, «Restaura la còpia» obre els llibres des d’un fitxer que trieu (mateixes comprovacions que Restaura a Configuració).
-app_template_heading	Plantilles de botiga
-app_template_blurb	Trieu un menú d'inici. Ometre deixa una botiga buida.
-app_template_skip	Omet de moment
-app_template_status	Servidor a punt — importeu una plantilla o ometeu
-app_template_importing	S'aplica {title}…
-app_template_downloading	S'està baixant la plantilla…
-app_template_download_progress	S'està baixant… {p}% ({d} / {t})
-app_template_download_paused	Torneu a importar per reprendre — els fitxers acabats es conserven
-app_template_public_hdr	Plantilles
-app_template_public_hint	Obriu aquesta secció per carregar la llista (cal internet un cop).
-app_template_code_not_found	No s'ha trobat la plantilla
-app_template_need_internet	Cal internet per baixar plantilles
-app_template_import_selected	Importa la seleccionada
-app_template_import	Importa
-app_template_from_device	Importa des d'aquest dispositiu
-app_template_from_device_help	Trieu una carpeta que contingui template.json (i, opcionalment, shop_defaults.json).
-settings_app_tmpl_note	Tornar a importar esborra les vendes, els KOT i els comptes, i després aplica els ajustos de la botiga del paquet. Plantilles només amb menú: «Menú» → «Plantilles d'articles».
-app_template_wipe_warn	Això esborra les dades comercials dels llibres (vendes, KOT, comptes) i aplica els ajustos de la botiga de la plantilla. El menú i la configuració poden canviar. Voleu continuar?
-app_template_wipe_continue	Continua
-app_template_wipe_cancel	Anul·la
 currency	Moneda
 backup	Còpia
 use	Fes servir
@@ -465,15 +445,15 @@ copy_report	Copia l'informe
 counted_cash_ph	Efectiu comptat al calaix
 country_tax	País i impost
 tax_chrome	Etiquetes d'impost al caixa
-tax_chrome_help	Quan està desactivat, el taulell de comandes amaga les línies d'estimació de GST/impostos i els marcadors de GST inclòs al preu. Els tipus impositius i la configuració de país i impostos es mantenen — torneu a activar les etiquetes quan vulgueu. Algunes plantilles de botiga comencen amb això desactivat.
+tax_chrome_help	Quan està desactivat, el taulell de comandes amaga les línies d'estimació de GST/impostos i els marcadors de GST inclòs al preu. Els tipus impositius i la configuració de país i impostos es mantenen — torneu a activar les etiquetes quan vulgueu.
 tax_chrome_on	Mostra
 tax_chrome_off	Amaga
 tax_invoice_till	Factura fiscal al caixa
-tax_invoice_help	Quan està desactivat, els tiquets són només notes d'efectiu i els botons Factura fiscal / Nota d'efectiu s'amaguen al taulell de comandes. Algunes plantilles de botiga comencen amb això desactivat — activeu Mostra quan vulgueu per tornar a triar Factura fiscal.
+tax_invoice_help	Quan està desactivat, els tiquets són només notes d'efectiu i els botons Factura fiscal / Nota d'efectiu s'amaguen al taulell de comandes.
 tax_invoice_on	Mostra
 tax_invoice_off	Amaga
 pay_methods	Formes de pagament
-pay_methods_help	Quins botons apareixen a Cobra. L'efectiu sempre hi és. Algunes plantilles de botiga comencen només amb Efectiu — torneu a activar UPI / Targeta / Crèdit / Dividir aquí.
+pay_methods_help	Quins botons apareixen a Cobra. L'efectiu sempre hi és.
 create_backup	Crea una còpia
 credit_limit_heading	Límit de crèdit (part seleccionada / amb nom)
 delete_party	Elimina la part seleccionada
@@ -1023,7 +1003,6 @@ floor_in_kitchen	A la cuina
 floor_eating	Servida
 new_category_row	Categoria nova — es crea en desar l'article
 your_category	La vostra categoria
-suggested_category	Suggerida — dels nostres plats
 category_search_ph	Categoria — cerqueu la vostra o escriviu-ne una de nova
 line_sent_state	Enviat a la cuina
 cancel_item_short	Anul·la
@@ -1171,13 +1150,7 @@ price_ph_gst_inside	Preu ({tax} inclòs)
 cancel_needs_table	Obriu aquesta comanda des de la Sala (una taula) per anul·lar després que la cuina la tingui — els KOT del mostrador queden al tiquet fins que cobreu
 taxable_value	Base imposable
 gst_inside_price_note	({tax} inclòs)
-template_need_download	Baixeu el prestatge públic de fotos de plats (~1.459 plats) i després importeu al vostre menú els noms que falten.
-template_info	{c} categories i {d} plats amb fotos, a punt per afegir. Els preus comencen a ₹0 — poseu els vostres després.
-template_importing	S'importa el menú…
 template_import_progress	S'importa… {d}/{t}
-template_done	Tots els plats de la nostra plantilla són al vostre menú.
-template_imported	Afegits {d} plats i {c} categories — poseu-ne els preus en aquesta pantalla
-client_template_imported	Afegits {d} plats i {c} categories de {title}
 resv_heading	Reserves
 resv_name_ph	Nom del convidat
 resv_phone_ph	Telèfon (opcional)
@@ -1243,9 +1216,6 @@ money_lane_bill	Compte: {lane}
 sel_copy	Copia
 sel_select_all	Selecciona-ho tot
 sel_copied	Copiat
-items_tmpl_khaynjo	Plantilla d'articles Khaynjo
-items_tmpl_named	Plantilla {name}
-app_tmpl_named	Plantilla d'aplicació {name}
 stamp_on	Segell: al fitxer
 pay_qr_on	QR de pagament: al fitxer
 pay_qr_off	QR de pagament: cap
@@ -1254,9 +1224,6 @@ printers_found_none	No s'ha trobat cap impressora.
 nav_loading	S'està carregant…
 kot_copy_from	Copia de
 kot_copy_from_help	Copia la mida, el gruix i l'alineació de cada línia d'aquest tipus a aquest. Aquest tipus conserva el seu bàner, el prefix d'article i el ratllat. Desa el format KOT per conservar-ho.
-items_tmpl_heading	Plantilles d'articles
-items_tmpl_help	Plats, categories i fotos per al teu menú. La configuració de la botiga i el personal es mantenen igual.
-public_tmpl_help	Menús inicials que tothom pot baixar. Cal internet una vegada.
 msg_storage_not_ready	Emmagatzematge no disponible
 msg_storage_restart	Emmagatzematge no disponible — reinicieu l'app
 msg_staff_name_needed	Escriviu el nom o el nom d'usuari d'algú del personal, o trieu-lo de la llista
@@ -1450,11 +1417,14 @@ msg_cloud_not_backed_up	Canvis encara sense còpia: {n}.
 msg_cloud_waiting_to_apply	Canvis del núvol pendents d'aplicar: {n}.
 msg_cloud_unsent_and_waiting	{unsent} sense enviar en local, {n} pendents d'aplicar des del núvol.
 msg_cloud_sync_sent_received	Sincronització del núvol: enviats {n} · rebuts {total} · {state}
-msg_cloud_plan_live_size	Núvol en directe · {gb} GB · {mbps} Mbps
+msg_cloud_plan_live_size	Núvol en directe · {gb} GB
 msg_cloud_plan_live	Núvol en directe
 msg_cloud_plan_paid_until	Pla de núvol d'aquesta botiga: {plan}, pagat fins al {date}.
 msg_cloud_plan_open_ended	Pla de núvol d'aquesta botiga: {plan}.
 msg_cloud_plan_in_grace	El pla de núvol d'aquesta botiga va acabar el {date}. Encara fa còpia durant poc temps; renoveu-lo a Botiga del núvol.
+msg_cloud_storage_near	L'emmagatzematge al núvol d'aquesta botiga és gairebé ple ({used} de {quota} GB). Compreu més GB a Botiga del núvol abans que s'ompli.
+msg_cloud_storage_full	L'emmagatzematge al núvol d'aquesta botiga és ple ({used} de {quota} GB). Les còpies continuen; compreu més GB a Botiga del núvol.
+msg_cloud_copies_slowed	S'han esgotat les baixades completes d'aquesta botiga des del núvol d'aquest any: les següents baixades completes seran més lentes fins que es renovi el pla. La sincronització normal no es veu afectada.
 msg_did_not_finish_a_page	«{name}» no ha acabat una pàgina
 msg_did_not_finish_the_job	«{name}» no ha acabat la impressió
 msg_did_not_start_a_page	«{name}» no ha començat una pàgina
@@ -1466,7 +1436,6 @@ msg_android_printmanager_refused_the_image	Android PrintManager ha rebutjat la i
 msg_android_printmanager_refused_the_job	Android PrintManager ha rebutjat la impressió
 msg_android_has_no_system_printer	Android no té controladors d'impressora del sistema per als tiquets de cuina — feu servir una adreça de xarxa (host:9100) a Ajustos → Impressores
 msg_android_print_service_is_only	El servei d'impressió d'Android només existeix a Android
-msg_app_template_is_not_offered	Aquesta plantilla d'app no s'ofereix ara
 msg_area_order_saved	Ordre de les zones desat
 msg_at_most_custom_bill_lines	Com a màxim {n} línies pròpies al compte
 msg_at_most_custom_kot_lines	Com a màxim {n} línies pròpies al KOT
@@ -1502,7 +1471,6 @@ msg_deleting_cloud_backup	S'està esborrant la còpia al núvol…
 msg_device_gone	El dispositiu ha desaparegut
 msg_diagnostics_level	Nivell de diagnòstic: {level}
 msg_diagnostics_not_ready	El diagnòstic no està a punt
-msg_downloaded_shelf_is_empty	El prestatge de baixades és buit
 msg_encode_webp	Codifica WebP: {e}
 msg_enter_seconds_as_a_number	Introduïu els segons com a nombre (3–60)
 msg_factor_must_be_a_number	El factor ha de ser un nombre > 0
@@ -1512,7 +1480,6 @@ msg_guest_name_required	Cal el nom del convidat
 msg_guests_can_t_be_negative	Els convidats no poden ser negatius
 msg_guests_must_be_a_whole	Els convidats han de ser un nombre enter
 msg_icon_selected_tap_save_brand	Icona triada — toqueu «Desa la marca»
-msg_importing_the_menu_template_on	S'està important la plantilla de menú al dispositiu de la botiga…
 msg_items_must_be_a_number	Els articles han de ser un nombre (1–100)
 msg_local_wipe_done_cloud_delete	Esborrat local fet; per esborrar al núvol cal una sessió iniciada
 msg_login_saved_for	Inici de sessió desat per a {who}
@@ -1563,9 +1530,7 @@ msg_payment_qr_cleared	QR de pagament esborrat
 msg_photo_selected	Foto triada: {file}
 msg_pick_a_category_first	Primer trieu una categoria
 msg_pick_a_party_first_parties	Primer trieu una part (pestanya «Parts»)
-msg_pick_a_public_template	Trieu una plantilla pública
 msg_pick_a_staff_member_to	Trieu algú del personal per copiar — no el propietari
-msg_pick_a_template	Trieu una plantilla
 msg_pick_who_to_edit_first	Primer trieu qui voleu editar — després «Treu la selecció»
 msg_picker_cancelled	Selector cancel·lat
 msg_preset	Predefinit: {label}
@@ -1664,28 +1629,11 @@ msg_did_not_take_the_whole	{what} no ha acceptat el tiquet sencer
 msg_empty_file	Fitxer buit
 msg_unknown_guest_list	Llista de convidats desconeguda «{other}»
 msg_party_not_found	No s'ha trobat la part
-msg_unknown_menu_template	Plantilla de menú desconeguda «{template_id}»
 msg_csv_must_be_utf_8	El CSV ha de ser text UTF-8
 msg_unknown_bank_movement	Moviment bancari desconegut
 msg_branch_not_found	No s'ha trobat la sucursal
 msg_only_owner_or_admin_can	Només el Propietari o l'Admin poden netejar l'historial
 msg_that_item_is_no_longer	Aquest article ja no és a «Articles»
-msg_private_code_must_be_digits	El codi privat ha de tenir {PRIVATE_CODE_LEN} dígits
-msg_private_code_must_be_digits_2	El codi privat només pot tenir dígits
-msg_unsupported_catalogue_index_schema_want	Esquema d'índex del catàleg {n} no compatible (s'esperava {SCHEMA_V1})
-msg_unsupported_catalogue_manifest_schema_want	Esquema de manifest del catàleg {n} no compatible (s'esperava {SCHEMA_V1})
-msg_catalogue_manifest_missing_id	Al manifest del catàleg li falta l'id
-msg_catalogue_manifest_missing_title	Al manifest del catàleg li falta el títol
-msg_template_id_required	Cal l'id de la plantilla
-msg_unsafe_catalogue_path	Camí del catàleg no segur «{rel}»
-msg_download_state	estat de la baixada: {e}
-msg_checksum_mismatch	La suma de verificació no coincideix: {rel}
-msg_unsupported_items_index_schema_want	Esquema d'índex d'articles {n} no compatible (s'esperava {SCHEMA_V1})
-msg_shelf_packs_are_public_only	Els paquets del prestatge només són públics
-msg_stub_template	plantilla provisional: {e}
-msg_catalogue_manifest_missing_template	Al manifest del catàleg li falta la plantilla
-msg_template_checksum_mismatch	La suma de verificació de la plantilla no coincideix
-msg_no_template_json_in	No hi ha template.json a {path}
 msg_currency_scale_overflow	Desbordament de l'escala de la moneda
 msg_amount_overflow	Desbordament de l'import
 msg_money_overflow	Desbordament de diners
@@ -1714,8 +1662,6 @@ msg_invalid_amount	Import no vàlid
 msg_too_many_decimal_places	Massa decimals
 msg_invalid_percent	Percentatge no vàlid
 msg_percent_must_be_between_0	El percentatge ha d'estar entre 0 i 100
-msg_this_template_is_for_not	Aquesta plantilla és per a {app}, no per a Khaynjo
-msg_this_template_needs_a_newer	Aquesta plantilla necessita un Khaynjo més nou — actualitzeu l'app primer
 msg_windows_did_not_allow_it	Windows no ho ha permès (s'ha rebutjat la petició d'administrador)
 msg_the_firewall_rule_was_not	No s'ha afegit la regla del tallafoc — pregunteu a qui porti el compte d'administrador d'aquest PC
 msg_no_admin_prompt_on_this	No hi ha petició d'administrador en aquest ordinador (pkexec: {e}) — obriu TCP {DEFAULT_PORT} i UDP {DISCOVERY_PORT} al seu tallafoc
@@ -1951,18 +1897,6 @@ msg_use_numbers_like_1_to	Feu servir números com de l'1 al 20
 msg_add_at_most_200_tables	Afegiu com a màxim 200 taules alhora
 msg_stock_move_missing_id	A stock.move li falta l'id
 msg_stock_ran_out_while_charging	L'estoc s'ha esgotat en cobrar {product_id}
-msg_read	Lectura de {path}: {e}
-msg_write	Escriptura de {path}: {e}
-msg_only_the_owner_can_export	Només el Propietari pot exportar la botiga com a plantilla
-msg_is_not_empty	{path} no és buit
-msg_scheme_names_an_item_that	La promoció {scheme} esmenta un article que ja no és al menú
-msg_no_usable_template_json_in	No hi ha cap template.json utilitzable a {path}: {e}
-msg_tax_rate_must_be_between_2	Tipus d'impost {name}: ha d'estar entre el 0% i el 100%
-msg_recipe_names_not_in_this	{dish}: la recepta esmenta {item} — no és en aquesta plantilla
-msg_scheme_no_item_named	Promoció {scheme}: cap article anomenat {name}
-msg_shop_logo	Logotip de la botiga: {e}
-msg_unknown_staff_role	Rol de personal desconegut «{role}»
-msg_unknown_kot_slip_in_shop	kot_slip desconegut «{other}» a shop_defaults.json
 msg_write_thumb	Escriptura de la miniatura: {e}
 msg_type_the_amount_first	Escriviu primer l'import
 msg_only_one_way_can_be	Només una forma pot quedar en blanc (s'emporta la resta)
@@ -1983,8 +1917,6 @@ msg_xtill_add_unit_conversion	Afegir una conversió d'unitats
 msg_xtill_adjust_stock	Ajustar l'estoc
 msg_xtill_allergens	Al·lèrgens
 msg_xtill_amend_sales	Esmenar vendes
-msg_xtill_apply_app_template	Aplicar una plantilla d'aplicació
-msg_xtill_apply_shop_defaults	Aplicar els valors per defecte de la botiga
 msg_xtill_apply_start_template	Aplicar la plantilla inicial
 msg_xtill_area_picker	Selector de zones
 msg_xtill_ask_for_the_bill	Demanar el compte
@@ -2051,10 +1983,8 @@ msg_xtill_free_the_table	Alliberar la taula
 msg_xtill_frequent_items_settings	Configuració d'articles freqüents
 msg_xtill_hold_course	Retenir el curs
 msg_xtill_import_a_branch_day	Importar un dia de sucursal
-msg_xtill_import_a_menu_template	Importar una plantilla de menú
 msg_xtill_import_aggregator_orders	Importar comandes d'agregador
 msg_xtill_import_from_csv	Importar des de CSV
-msg_xtill_import_the_menu_template	Importar la plantilla de menú
 msg_xtill_import_transfer	Importar un traspàs
 msg_xtill_issue_voucher	Emetre un val
 msg_xtill_log_expenses	Registrar despeses
@@ -2416,3 +2346,49 @@ msg_cloud_restore_done	La botiga ha tornat de Khaynjo Cloud: {n} canvi(s) baixat
 msg_cloud_restore_other_device	Aquesta botiga encara és oberta en un altre dispositiu. Fins que aquell dispositiu s’aturi, aquest només en rep els canvis.
 msg_cloud_restore_downloading	S’està baixant la botiga de Khaynjo Cloud…
 msg_cloud_restore_has_books	Aquesta botiga ja té els seus propis llibres aquí, així que no s’hi pot restaurar una altra botiga.
+cloud_copy_heading	Còpia al núvol
+cloud_copy_help	Només el propietari, al Server de la botiga. Això només canvia la còpia al núvol; aquest dispositiu ho conserva tot. Esborrar l'historial elimina vendes, llibres i moviments d'estoc anteriors a la data i conserva saldos d'obertura d'estoc i deutes. La llei fiscal pot exigir conservar els registres anys (a l'Índia normalment 6–8): feu primer una còpia de seguretat.
+cloud_clear_date_ph	Esborra l'historial al núvol abans de (YYYY-MM-DD)
+cloud_ctl_pin_ph	PIN del propietari
+cloud_ctl_confirm_ph	Escriviu les paraules del botó
+cloud_clear_btn	Esborra l'historial · CLEAR CLOUD
+cloud_photos_btn	Elimina les fotos · DELETE PHOTOS
+cloud_shop_btn	Elimina la botiga al núvol · DELETE CLOUD SHOP
+msg_cloud_ctl_server_only	Només el Server de la botiga pot canviar la seva còpia al núvol.
+msg_cloud_ctl_pin	Introduïu el PIN del propietari per canviar la còpia al núvol.
+msg_cloud_ctl_type	Escriviu {word} per confirmar.
+msg_cloud_ctl_busy	Un altre dispositiu està escrivint la còpia al núvol d'aquesta botiga, o encara hi ha canvis en camí. Torneu-ho a provar d'aquí a un minut.
+msg_cloud_ctl_working	S'està treballant en la còpia al núvol…
+msg_cloud_clear_already	La còpia al núvol ja està esborrada fins a aquella data.
+msg_cloud_clear_date	Introduïu la data com a YYYY-MM-DD.
+msg_cloud_clear_done	Historial al núvol anterior a {day} esborrat: {n} entrades eliminades, {mb} MB alliberats. Aquest dispositiu ho conserva tot.
+msg_cloud_photos_done	{n} fotos eliminades del núvol. Es queden en aquest dispositiu.
+msg_cloud_shop_done	Botiga al núvol eliminada. Aquesta botiga ha tancat la sessió del núvol i conserva els seus llibres aquí.
+cloud_mode_restore	Restaura aquí
+cloud_mode_view	Només veure
+cloud_view_help	Només veure llegeix la botiga des del núvol, una pantalla cada vegada. No es canvia res i no es baixa res a aquest dispositiu.
+cloud_view_day_ph	Dia (YYYY-MM-DD), buit per avui
+cloud_view_prev	Dia anterior
+cloud_view_next	Dia següent
+cloud_view_items_btn	Articles i estoc
+cloud_view_shops_btn	Altres botigues
+cloud_view_title	{shop} · només veure
+cloud_view_bills_hint	Tiquets del dia, els més nous primer. Toca'n un per veure'l.
+view_takings	{n} tiquets · {amount}
+view_tax_in	Impostos inclosos: {amount}
+view_voided	Anul·lats: {n} tiquets, {amount}
+view_refunded	Reemborsats: {n} tiquets, {amount}
+view_by_payment	Per forma de pagament
+view_sold_most	Més venut
+view_no_bills	No hi ha tiquets aquest dia.
+view_more_bills	Només es mostren els {n} tiquets més nous.
+view_voided_word	Anul·lat
+view_refunded_word	Reemborsat
+view_by	Cobrat per {name}
+view_tax_word	Impostos
+view_changes	Canvis després del tiquet
+view_change_amend	Canviat
+view_change_undo	Desfet
+view_no_items	Encara no hi ha articles a la còpia del núvol.
+view_no_category	Sense categoria
+msg_view_reading	Llegint del núvol…
