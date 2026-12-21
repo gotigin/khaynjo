@@ -110,12 +110,11 @@ const NAV_LINKS: [(&[LiveId], &str); 6] = [
 
 /// Hidden until first-paint warmup ends — keeps Mali-T830 WebGL from compiling
 /// the whole long page + shelf Images + WorldFont in one wave (blank cream).
-const DEFERRED_FIRST_PAINT: [&[LiveId]; 9] = [
+const DEFERRED_FIRST_PAINT: [&[LiveId]; 8] = [
     ids!(floor_card),
     ids!(menus),
     ids!(how),
     ids!(features),
-    ids!(menu_starters),
     ids!(offline),
     ids!(pricing),
     ids!(faq),
@@ -123,12 +122,11 @@ const DEFERRED_FIRST_PAINT: [&[LiveId]; 9] = [
 ];
 
 /// Each band's content column; side padding / max width set per tier.
-const WRAPS: [&[LiveId]; 10] = [
+const WRAPS: [&[LiveId]; 9] = [
     ids!(hero_wrap),
     ids!(menus_wrap),
     ids!(how_wrap),
     ids!(features_wrap),
-    ids!(menu_starters_wrap),
     ids!(offline_wrap),
     ids!(pricing_wrap),
     ids!(faq_wrap),
@@ -175,7 +173,7 @@ const MIN_WIDTH: f64 = 320.0;
 /// strip of Fit chips (play/pause icons + speed number).
 /// The two CTA rows are not here: they go side by side when both buttons
 /// fit their own column in the language shown (`CTA_STORE_ROWS`, `fit_store_row`).
-const ROWS: [(&[LiveId], f64); 20] = [
+const ROWS: [(&[LiveId], f64); 19] = [
     (ids!(hero_row), 900.0),
     (ids!(visit_key), 760.0),
     (ids!(key_r0), 0.0),
@@ -189,7 +187,6 @@ const ROWS: [(&[LiveId], f64); 20] = [
     (ids!(feat_r1), 640.0),
     (ids!(feat_r2), 640.0),
     (ids!(feat_r3), 640.0),
-    (ids!(tmpl_row), 760.0),
     (ids!(offline_row), 860.0),
     (ids!(price_row), 720.0),
     (ids!(faq_r0), 720.0),
@@ -2850,33 +2847,6 @@ mod tests {
 
     fn workspace(rel: &str) -> std::path::PathBuf {
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").join(rel)
-    }
-
-    /// The Menus section does not offer a private code. The live list is
-    /// `public/index.json` (the photo shelf, plus authored packs when published).
-    #[test]
-    fn template_cards_match_the_public_catalogue() {
-        let ui = include_str!("ui.rs");
-        let cdn = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("static/v1/catalogue/public");
-        let index = std::fs::read_to_string(cdn.join("index.json")).unwrap();
-        assert!(
-            index.contains("\"id\": \"khaynjo-items\""),
-            "khaynjo-items in public/index.json"
-        );
-        let lower = ui.to_lowercase();
-        assert!(!lower.contains("12-digit"), "no private catalogue code on the site");
-        assert!(!lower.contains("private code"));
-        // Shelf photo count comes from the items index (synced at publish).
-        if let Ok(items) = std::fs::read_to_string(cdn.join("items/index.json")) {
-            let n: usize = items
-                .split("\"count\":")
-                .nth(1)
-                .and_then(|s| s.trim_start().split(|c: char| !c.is_ascii_digit()).next())
-                .and_then(|s| s.parse().ok())
-                .unwrap();
-            let shown = format!("{},{:03} dish photos", n / 1000, n % 1000);
-            assert!(ui.contains(&shown), "shelf shows {shown}");
-        }
     }
 
     /// "115+ languages" is the app's own catalogue size (the product floor

@@ -1,7 +1,7 @@
 // khaynjo.com — one Makepad 2 `script_mod!` (included from main.rs).
 // A scrolling product page (2026-11-12 redesign; was a 10-slide deck):
 // hero with the live floor toy → menus (world parade) → how a service runs
-// (5 steps, the app's visit colours) → features → menu starters →
+// (5 steps, the app's visit colours) → features →
 // offline → pricing → FAQ → closing CTA + footer. Story and claims:
 // apps/khaynjo/docs/KHAYNJO_WEBSITE.md (claim ids in comments); palette:
 // docs/DESIGN.md "Color tokens — Khaynjo"; `lan-pilot` sentences stay
@@ -1658,45 +1658,6 @@ script_mod! {
                             }
                         }
 
-                        // ---- 5. Menu starters / photo shelf ---------------------------
-                        menu_starters := PaperBand{
-                            menu_starters_wrap := Wrap{
-                                SecHead{
-                                    Eyebrow{body: "START WITH A MENU"}
-                                    H2{body: "Your menu, ready in minutes."}
-                                    Lede{body: "Set up your counter and pick a starter menu with photos — then change names, prices and codes to your own. Free to download from khaynjo.com."}
-                                }
-                                // Catalogue: static/v1/catalogue/public/index.json (pinned by tests).
-                                tmpl_row := View{
-                                    width: Fill height: Fit
-                                    flow: Right
-                                    spacing: 16
-                                    tmpl_starter := WarmCard{
-                                        spacing: 8
-                                        Pill{label.body: "Starter menu"}
-                                        H3{body: "Khaynjo starter menu"}
-                                        Body{body: "World cuisines — Japanese, Mexican, Italian, Indian, Thai and more — each dish with its photo."}
-                                        Small{body: "14 dishes · 11 categories"}
-                                    }
-                                    tmpl_cafe := WarmCard{
-                                        spacing: 8
-                                        Pill{label.body: "Starter menu"}
-                                        H3{body: "Café starter"}
-                                        Body{body: "Tea, coffee, cold drinks, bakery and snacks — ready for a counter café."}
-                                        Small{body: "22 dishes · 4 categories"}
-                                    }
-                                    tmpl_items := WarmCard{
-                                        spacing: 8
-                                        Pill{label.body: "Photo shelf"}
-                                        H3{body: "Khaynjo dish photos"}
-                                        Body{body: "The full public photo shelf — pick the picture for any dish you add."}
-                                        Small{body: "1,459 dish photos · 25 kinds of kitchen"}
-                                    }
-                                }
-
-                            }
-                        }
-
                         // ---- 6. Offline (offline-lan; the multi-device half is gated) ---
                         offline := RedBand{
                             offline_wrap := Wrap{
@@ -1810,7 +1771,7 @@ script_mod! {
                                         width: Fill height: Fit
                                         flow: Right
                                         spacing: 16
-                                        FaqItem{q.body: "Do I need the internet?" a.body: "No. Orders, KOTs, bills and the day book work with no internet. You need it once to download the app and, if you want one, a starter menu."}
+                                        FaqItem{q.body: "Do I need the internet?" a.body: "No. Orders, KOTs, bills and the day book work with no internet. You need it once to download the app."}
                                         FaqItem{q.body: "Where are my bills kept?" a.body: "On your own device, in your shop — not on our servers. To update, use Google Play or Microsoft Store Update — never uninstall and reinstall (that wipes the books). Make backup copies from Settings and keep them wherever you like."}
                                     }
                                     faq_r1 := View{

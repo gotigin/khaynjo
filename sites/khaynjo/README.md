@@ -18,7 +18,7 @@ rules: [`docs/WEBSITES.md`](../../docs/WEBSITES.md).
 
 ## Deploy (khaynjo.com — Firebase)
 
-One tree: Makepad wasm + `/privacy` `/terms` `/account` `/v1/catalogue/` + Analytics + Auth.
+One tree: Makepad wasm + `/privacy` `/terms` `/account` + Analytics + Auth.
 See `docs/FIREBASE_AUTH_SETUP.md`.
 
 ```bash
@@ -53,7 +53,7 @@ paint bare Unicode ⏸/▶ — those missing glyphs show as empty boxes.
 Deploys cache-bust `khaynjo-site.wasm` / `web_gl.js` with a build id in
 `index.html` so browsers pick up new builds without a hard refresh.
 
-Static overlays live in `static/` (catalogue under `static/v1/catalogue/`,
+Static overlays live in `static/` (
 shell media under `static/media/`: `link-preview.jpg`, touch icon, small
 `app-icon.webp`). The Makepad tile the pages draw is
 `resources/media/app-icon.webp` only (from `apps/khaynjo/assets/`). Do **not**

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Makepad khaynjo-site (wasm) + static shell (catalogue, privacy,
+# Build the Makepad khaynjo-site (wasm) + static shell (privacy,
 # terms, Analytics) and deploy ONE tree to Firebase Hosting → khaynjo.com.
 #
 # One-time: npm i -g firebase-tools && firebase login
@@ -94,15 +94,13 @@ if [[ ! -f "$WASM_PKG/index.html" || ! -f "$WASM_PKG/khaynjo-site.wasm" ]]; then
 fi
 
 echo "3/4 Stage Firebase public/ = wasm package + static shell"
-# Refresh public catalogue (items shelf + starters) into static/ before overlay.
-"$ROOT/apps/khaynjo/scripts/publish-catalogue.sh"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 # Makepad package (index.html, wasm, makepad_platform/, resources/, …)
 # cargo-makepad writes a .br twin beside every file; Firebase Hosting
 # compresses on its own and never serves those.
 rsync -a --delete --exclude='*.br' "$WASM_PKG/" "$OUT/"
-# Site static shell overlays (catalogue, terms, js, media, css)
+# Site static shell overlays (terms, js, media, css)
 rsync -a "$SITE/static/" "$OUT/"
 # Language packs (site i18n): the wasm and site-i18n.js fetch /i18n/<code>.tsv.
 mkdir -p "$OUT/i18n"
@@ -174,10 +172,6 @@ for secondary in privacy terms cancellation photo-credits account shop; do
 done
 
 
-if [[ ! -f "$OUT/v1/catalogue/public/index.json" ]]; then
-  echo "error: catalogue missing in $OUT/v1/catalogue/" >&2
-  exit 1
-fi
 if [[ ! -f "$OUT/js/firebase-init.js" ]]; then
   echo "error: missing $OUT/js/firebase-init.js" >&2
   exit 1
@@ -261,5 +255,4 @@ FB_ARGS=(deploy --only hosting --project "$PROJECT")
   fi
 )
 
-echo "Done → https://khaynjo.com/ (Makepad wasm + /v1/catalogue/ + /privacy /terms)"
-echo "App catalogue test: KHAYNJO_CATALOGUE_DIR=$SITE/static/v1/catalogue"
+echo "Done → https://khaynjo.com/ (Makepad wasm + /privacy /terms)"
