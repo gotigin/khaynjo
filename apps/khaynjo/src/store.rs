@@ -150,6 +150,9 @@ mod sync_money;
 #[path = "store_rows.rs"]
 mod rows;
 pub use rows::{ROW_DEL, ROW_PUT};
+#[path = "store_photos.rs"]
+mod photos;
+pub use photos::{cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, LocalPhoto, SentPhotos, MAX_CLOUD_PHOTO_BYTES};
 #[path = "store_ops.rs"]
 mod ops;
 #[path = "store_whatsapp.rs"]
@@ -458,6 +461,7 @@ impl Store {
         self.migrate_rajdhani_till_chrome_if_needed()?;
         // The rest of the shop travels as rows (`store_rows`).
         rows::install_triggers(&self.conn)?;
+        photos::install(&self.conn)?;
         self.queue_all_rows_once()?;
         self.conn
             .execute_batch(&format!("PRAGMA user_version = {SCHEMA_VERSION}"))
@@ -8439,8 +8443,10 @@ impl Store {
             self.conn.execute("DELETE FROM sync_inbox", []).map_err(|e| e.to_string())?;
             self.set_cloud_pull_cursor(0)?;
             self.set_cloud_sync_paused(false, "")?;
-            // The cloud copy starts from nothing: the shop's rows go up again.
+            // The cloud copy starts from nothing: the shop's rows and
+            // photos go up again.
             self.queue_all_rows_again()?;
+            self.forget_all_photos_sent()?;
             Ok(true)
         })
     }

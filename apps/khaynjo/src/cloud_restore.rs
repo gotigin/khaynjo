@@ -591,7 +591,15 @@ mod local_cloud_tests {
         //    and backed up.
         let first = crate::test_dirs::run_root().join(format!("reinstall-first-{n}"));
         let (_info, shop) = local_servers::create_local_server(&first, "Asha Tea Stall").unwrap();
-        let tea = Product::new_basic(format!("tea-{n}"), "Masala tea", Money::from_rupees(20));
+        let mut tea = Product::new_basic(format!("tea-{n}"), "Masala tea", Money::from_rupees(20));
+        // Photos: the dish's (WebP), the bill logo, and a PNG that stays here.
+        let mut photo = b"RIFF\0\0\0\0WEBPVP8 ".to_vec();
+        photo.resize(30_000, 9);
+        let photo_name = format!("tea-{n}.webp");
+        std::fs::write(shop.item_images_dir().unwrap().join(&photo_name), &photo).unwrap();
+        std::fs::write(shop.brand_images_dir().unwrap().join("bill_logo.webp"), &photo[..2_000]).unwrap();
+        std::fs::write(shop.item_images_dir().unwrap().join("odd.webp"), b"\x89PNG\r\n\x1a\n not webp").unwrap();
+        tea.image_key = Some(format!("custom:{photo_name}"));
         let vada = Product::new_basic(format!("vada-{n}"), "Vada", Money::from_rupees(35));
         shop.upsert_product(&tea).unwrap();
         shop.upsert_product(&vada).unwrap();
@@ -612,6 +620,9 @@ mod local_cloud_tests {
         cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
         let round = cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("a paid shop syncs");
         assert!(round.pushed >= 4, "{round:?}");
+        assert_eq!((round.photos.sent, round.photos.skipped), (2, 1), "{round:?}");
+        let again = cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
+        assert_eq!(again.photos.sent, 0, "an unchanged photo went up again: {again:?}");
         let products_before: Vec<String> = {
             let mut v: Vec<String> = shop.list_products(false).unwrap().into_iter().map(|p| p.name).collect();
             v.sort();
@@ -662,6 +673,12 @@ mod local_cloud_tests {
         };
         assert_eq!(products_after, products_before);
         assert_eq!(sale_totals(&store), sales_before);
+        // The photos came back with it; the PNG never left the old device.
+        let restored_photo = store.item_images_dir().unwrap().join(&photo_name);
+        assert_eq!(std::fs::read(&restored_photo).unwrap(), photo, "the dish photo is not back");
+        assert_eq!(std::fs::read(store.brand_images_dir().unwrap().join("bill_logo.webp")).unwrap(), &photo[..2_000]);
+        assert!(!store.item_images_dir().unwrap().join("odd.webp").exists());
+        assert!(!store.photos_fetch_wanted().unwrap(), "photos are still waiting to be fetched");
         assert_eq!(store.sync_freshness().unwrap().unapplied_inbox, 0);
         assert!(cloud_auth::load_session(store.db_path()).is_some(), "the shop is not signed in");
         assert_eq!(store.cloud_firebase_uid().unwrap().as_deref(), Some(session(&token).local_id.as_str()));
@@ -678,8 +695,14 @@ mod local_cloud_tests {
         let waiting = cloud_sync::bilateral_catch_up(&store, &token, true, false).expect("a pull-only round");
         assert_eq!(waiting.pushed, 0, "{waiting:?}");
         assert!(waiting.blocked_reason.as_deref().is_some_and(|r| r.starts_with("Another device is writing")));
+        // A photo deleted here is deleted in the cloud once this device writes.
+        std::fs::remove_file(&restored_photo).unwrap();
         let next = cloud_sync::bilateral_catch_up(&store, &token, true, true).expect("the next round");
         assert!(next.pushed >= 1, "{next:?}");
+        assert_eq!((next.photos.sent, next.photos.deleted), (0, 1), "{next:?}");
+        let left: Vec<String> =
+            cloud_api::sync_list_photos(&token, &books_id).unwrap().into_iter().map(|p| p.name).collect();
+        assert_eq!(left, ["bill_logo.webp"]);
         assert_eq!(store.sync_freshness().unwrap().unsent_outbox, 0);
         let fp = cloud_api::sync_fingerprint(&token, &books_id).unwrap();
         assert_eq!(fp.event_count, paid.event_count + next.pushed as i64);

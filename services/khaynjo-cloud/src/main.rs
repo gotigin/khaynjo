@@ -10,6 +10,7 @@ mod db;
 mod entitlement;
 mod house;
 mod mail;
+mod photos;
 mod pricing;
 mod routes;
 mod sync;
@@ -43,6 +44,8 @@ pub struct AppState {
     pub connect: Option<whatsapp::Connect>,
     /// House accounts (`HOUSE_ACCOUNTS`): live cloud and checkouts free.
     pub house: house::HouseAccounts,
+    /// Where shops' photos are kept (`PHOTO_BUCKET` or `PHOTO_DIR`).
+    pub photos: photos::PhotoStore,
 }
 
 #[tokio::main]
@@ -131,6 +134,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         tracing::info!(closed, "ended the house rows of accounts no longer on HOUSE_ACCOUNTS");
     }
 
+    let photos = photos::PhotoStore::from_env().await;
+    tracing::info!(store = %photos.describe(), "photo storage (PHOTO_BUCKET or PHOTO_DIR)");
+
     let cors = cors_layer(std::env::var("CORS_ALLOWED_ORIGINS").ok().as_deref())?;
 
     let state = Arc::new(AppState {
@@ -143,6 +149,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         ops_token,
         connect,
         house,
+        photos,
     });
 
     let app = app(state).layer(cors);
@@ -162,6 +169,7 @@ fn app(state: Arc<AppState>) -> Router {
     Router::new()
         .merge(routes::router())
         .merge(sync::router())
+        .merge(photos::router())
         .merge(whatsapp::router())
         // Even "no such route" answers in the contract's refusal body.
         .fallback(api::no_such_route)

@@ -608,6 +608,33 @@ async fn refuse_push(
     Ok(())
 }
 
+/// The signed-in owner's shop, from its id in the path: other routes of a
+/// shop's cloud copy (`photos`) start here.
+pub(crate) async fn owned_shop(state: &AppState, headers: &HeaderMap, books_id_s: &str) -> Result<Uuid, Response> {
+    let account = require_account(state, headers).await?;
+    let books_id = parse_books_id(books_id_s)?;
+    assert_book_owner(&state.pool, account.account_id, books_id).await?;
+    Ok(books_id)
+}
+
+/// The diary's entitlement gate, for other routes of a shop's cloud copy.
+pub(crate) async fn gate(pool: &sqlx::PgPool, books_id: Uuid, op: SyncOp) -> Result<(), Response> {
+    assert_sync_entitlement(pool, books_id, op).await
+}
+
+/// The device writing to a shop's cloud copy outside a push (a photo): it
+/// must be registered, not revoked, and not shut out by another device's
+/// lease, as for a push.
+pub(crate) async fn writer_device(pool: &sqlx::PgPool, books_id: Uuid, raw: &str) -> Result<Uuid, Response> {
+    let device_id = parse_device_id(raw)?;
+    let mut conn = pool
+        .acquire()
+        .await
+        .map_err(|e| api::internal("look the device up", e))?;
+    refuse_push(&mut conn, books_id, device_id).await?;
+    Ok(device_id)
+}
+
 /// Another writer of the shop's diary — a push, or a destroy — held it for
 /// all of `db::SHOP_DIARY_WAIT`. Nothing was changed; try again in a moment.
 fn shop_busy() -> Response {
@@ -877,11 +904,16 @@ async fn destroy_book(
     if !destroyed {
         return Err(shop_busy());
     }
+    // Its photos go with it: a copy brought back later must not show old ones.
+    let photos = crate::photos::delete_all(&state, books_id)
+        .await
+        .map_err(|e| api::internal("delete the shop's photos", e))?;
 
     Ok(Json(serde_json::json!({
         "ok": true,
         "books_id": books_id.to_string(),
         "destroyed": true,
+        "photos_deleted": photos,
     })))
 }
 

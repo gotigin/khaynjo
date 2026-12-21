@@ -74,6 +74,8 @@ pub struct CatchUpReport {
     /// the refusal; the sync loop shows nothing new for it.
     pub other_account: Option<String>,
     pub freshness: Option<SyncFreshness>,
+    /// Photos sent, deleted and fetched this round (`cloud_photos`).
+    pub photos: crate::cloud_photos::PhotoReport,
 }
 
 impl CatchUpReport {
@@ -215,6 +217,11 @@ pub fn bilateral_catch_up(
         Err(e) => return refused(store, report, e),
     };
     let decision = orient(&local, &fp);
+    // A first pull (a restore, a new till of the shop) fetches the cloud's
+    // photos too, once its rows are in.
+    if store.cloud_pull_cursor()? == 0 {
+        store.set_photos_fetch_wanted(true)?;
+    }
 
     match decision.action {
         OrientAction::RestoreFromCloud => {
@@ -225,6 +232,7 @@ pub fn bilateral_catch_up(
             }
             // Pull only — never push empty over cloud.
             pull_and_apply(store, id_token, &books_id, &mut report)?;
+            crate::cloud_photos::fetch_missing(store, id_token, &books_id, &mut report.photos)?;
         }
         OrientAction::SeedCloudNeedsConfirm if !allow_seed_empty_cloud => {
             report.blocked_reason = Some(
@@ -264,6 +272,8 @@ pub fn bilateral_catch_up(
             }
             push_outbox(store, id_token, &books_id, &device_id, &mut report)?;
             pull_and_apply(store, id_token, &books_id, &mut report)?;
+            crate::cloud_photos::fetch_missing(store, id_token, &books_id, &mut report.photos)?;
+            crate::cloud_photos::send_changes(store, id_token, &books_id, &device_id, &mut report.photos)?;
         }
     }
 

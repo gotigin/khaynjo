@@ -580,6 +580,82 @@ pub fn sync_destroy_book(id_token: &str, books_id: &str) -> Result<serde_json::V
     bearer_delete_json(&format!("/v1/sync/books/{books_id}"), id_token)
 }
 
+/// One photo of the shop in Khaynjo Cloud (`GET …/photos`).
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct CloudPhoto {
+    pub kind: String,
+    pub name: String,
+    #[serde(default)]
+    pub bytes: i64,
+    #[serde(default)]
+    pub sha256: String,
+}
+
+#[derive(Deserialize)]
+struct CloudPhotoList {
+    #[serde(default)]
+    photos: Vec<CloudPhoto>,
+}
+
+pub fn sync_list_photos(id_token: &str, books_id: &str) -> Result<Vec<CloudPhoto>, CloudError> {
+    bearer_get::<CloudPhotoList>(&format!("/v1/sync/books/{books_id}/photos"), id_token).map(|l| l.photos)
+}
+
+/// Send one photo file (WebP or AVIF, at most 500 KB).
+pub fn sync_put_photo(
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    kind: &str,
+    name: &str,
+    bytes: &[u8],
+) -> Result<serde_json::Value, CloudError> {
+    let url = format!(
+        "{}/v1/sync/books/{books_id}/photos/{kind}/{name}?device_id={device_id}",
+        api_base()
+    );
+    let content_type = if name.ends_with(".avif") { "image/avif" } else { "image/webp" };
+    agent()
+        .put(&url)
+        .set("Authorization", &format!("Bearer {id_token}"))
+        .set("Accept", "application/json")
+        .set("Content-Type", content_type)
+        .send_bytes(bytes)
+        .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?
+        .into_json()
+        .map_err(bad_response)
+}
+
+/// One photo file as the cloud keeps it.
+pub fn sync_get_photo(id_token: &str, books_id: &str, kind: &str, name: &str) -> Result<Vec<u8>, CloudError> {
+    use std::io::Read;
+    let url = format!("{}/v1/sync/books/{books_id}/photos/{kind}/{name}", api_base());
+    let resp = agent()
+        .get(&url)
+        .set("Authorization", &format!("Bearer {id_token}"))
+        .call()
+        .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
+    let mut bytes = Vec::new();
+    resp.into_reader()
+        .take(crate::store::MAX_CLOUD_PHOTO_BYTES + 1)
+        .read_to_end(&mut bytes)
+        .map_err(bad_response)?;
+    Ok(bytes)
+}
+
+pub fn sync_delete_photo(
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    kind: &str,
+    name: &str,
+) -> Result<serde_json::Value, CloudError> {
+    bearer_delete_json(
+        &format!("/v1/sync/books/{books_id}/photos/{kind}/{name}?device_id={device_id}"),
+        id_token,
+    )
+}
+
 /// This shop's WhatsApp as Khaynjo Cloud sees it (`GET /v1/shops/{id}/whatsapp`).
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 pub struct WhatsappState {

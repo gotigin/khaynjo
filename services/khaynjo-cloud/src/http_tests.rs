@@ -86,6 +86,9 @@ impl Api {
             ops_token: ops_token.map(str::to_string).filter(|s| !s.is_empty()),
             connect: connect.map(|(base, key)| crate::whatsapp::Connect::new(base, key)),
             house: crate::house::HouseAccounts::parse(Some(TEST_HOUSE_EMAIL)),
+            photos: crate::photos::PhotoStore::Dir(
+                std::env::temp_dir().join(format!("khaynjo-cloud-photos-{}", Uuid::new_v4())),
+            ),
         });
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
@@ -2100,6 +2103,7 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
         ops_token: None,
         connect: None,
         house: Default::default(),
+        photos: crate::photos::PhotoStore::Off,
     });
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -2617,4 +2621,104 @@ async fn pg_a_late_or_refused_bill_message_is_reported_once() {
     .await
     .unwrap();
     assert!(waited < 60.0, "the wait starts again when it stops being approved: {waited}");
+}
+
+/// A request with raw bytes, as the till sends a photo.
+async fn send_bytes(api: &Api, method: &str, path: &str, who: &str, body: Vec<u8>) -> (u16, Vec<u8>, Option<String>) {
+    let res = api
+        .http
+        .request(method.parse().unwrap(), format!("{}{path}", api.base))
+        .header("Authorization", format!("Bearer dev:{who}:{who}@example.test"))
+        .body(body)
+        .send()
+        .await
+        .unwrap();
+    let sha = res
+        .headers()
+        .get("x-photo-sha256")
+        .and_then(|v| v.to_str().ok())
+        .map(str::to_string);
+    (res.status().as_u16(), res.bytes().await.unwrap().to_vec(), sha)
+}
+
+fn webp(len: usize) -> Vec<u8> {
+    let mut b = b"RIFF\0\0\0\0WEBPVP8 ".to_vec();
+    b.resize(len, 7);
+    b
+}
+
+/// Photo sync (owner plan step 8): WebP or AVIF up to 500 KB is kept and
+/// sent back as it was, counted against the quota; anything else is
+/// refused; only a device that may push writes; deleting the photo or the
+/// whole cloud copy takes it off storage.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_photos_are_kept_counted_and_deleted() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let put = |name: &str| format!("{b}/photos/item/{name}?device_id={dev}");
+
+    let photo = webp(40_000);
+    let (status, body, _) = send_bytes(api, "PUT", &put("p1.webp"), owner, photo.clone()).await;
+    assert_eq!(status, 200, "{}", String::from_utf8_lossy(&body));
+    let stored = usage_row(api, shop).await.0;
+    assert_eq!(stored, 40_000);
+    // The same bytes again store nothing more.
+    let (_, body, _) = send_bytes(api, "PUT", &put("p1.webp"), owner, photo.clone()).await;
+    assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["stored"], json!(false));
+    assert_eq!(usage_row(api, shop).await.0, 40_000);
+    // A changed photo counts its new size only.
+    send_bytes(api, "PUT", &put("p1.webp"), owner, webp(30_000)).await;
+    assert_eq!(usage_row(api, shop).await.0, 30_000);
+
+    // Refused: a PNG, a WebP named .png, too big, a bad name, a device not registered.
+    let png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+    for (path, bytes) in [
+        (put("p2.webp"), png),
+        (put("p2.png"), webp(100)),
+        (put("p2.avif"), webp(100)),
+        (put("p2.webp"), webp(500 * 1024 + 1)),
+        (put("..p2.webp"), webp(100)),
+    ] {
+        let (status, body, _) = send_bytes(api, "PUT", &path, owner, bytes).await;
+        assert_eq!(status, 400, "{path}: {}", String::from_utf8_lossy(&body));
+        assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["code"], json!("photo_invalid"));
+    }
+    let stranger = Uuid::new_v4();
+    let (status, _, _) =
+        send_bytes(api, "PUT", &format!("{b}/photos/item/p3.webp?device_id={stranger}"), owner, webp(100)).await;
+    assert_eq!(status, 400, "a device the shop never saw wrote a photo");
+    // Another account cannot read it.
+    let (status, _, _) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), "someone-else", vec![]).await;
+    assert_eq!(status, 404);
+
+    // Listed and sent back as it was.
+    send_bytes(api, "PUT", &format!("{b}/photos/brand/bill_logo.webp?device_id={dev}"), owner, webp(5_000)).await;
+    let list = api.ok("GET", &format!("{b}/photos"), owner, None).await;
+    let names: Vec<String> = list["photos"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| format!("{}/{}", p["kind"].as_str().unwrap(), p["name"].as_str().unwrap()))
+        .collect();
+    assert_eq!(names, ["brand/bill_logo.webp", "item/p1.webp"]);
+    let (status, got, sha) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), owner, vec![]).await;
+    assert_eq!((status, got.len()), (200, 30_000));
+    assert_eq!(sha.as_deref(), list["photos"][1]["sha256"].as_str());
+    assert_eq!(usage_row(api, shop).await.1, 30_000, "a fresh photo is normal sync");
+
+    // Deleting one takes it off storage; destroying the copy takes the rest.
+    let (status, _, _) = send_bytes(api, "DELETE", &put("p1.webp"), owner, vec![]).await;
+    assert_eq!(status, 200);
+    assert_eq!(usage_row(api, shop).await.0, 5_000);
+    let (status, _, _) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), owner, vec![]).await;
+    assert_eq!(status, 404);
+    let destroyed = api.ok("DELETE", &b, owner, None).await;
+    assert_eq!(destroyed["photos_deleted"], json!(1), "{destroyed}");
+    let list = api.ok("GET", &format!("{b}/photos"), owner, None).await;
+    assert_eq!(list["photos"], json!([]));
+    assert_eq!(usage_row(api, shop).await.0, 0);
 }

@@ -176,7 +176,31 @@ None of this ever reaches the till: local and LAN work the same, paid or not.
   way (503 `shop_busy` after 5 s). It empties the cloud copy in one
   transaction: events, quarantine, leases, and the devices that were not
   revoked. A revoked device's row is kept, so the device stays revoked and
-  cannot register again as new.
+  cannot register again as new. The shop's photos go too.
+
+### Photos
+
+A shop's photos (`item`: dish and category photos; `brand`: logo, stamp,
+payment QR) are files in object storage: S3 when `PHOTO_BUCKET` is set
+(region from the usual AWS settings; the task role needs `s3:PutObject`,
+`s3:GetObject` and `s3:DeleteObject` on `shops/*`), else the folder
+`PHOTO_DIR`, else off (503 `photos_off`). The table `shop_photos` keeps one
+row per photo.
+
+- `GET /v1/sync/books/{books_id}/photos`: the list (`kind`, `name`, `bytes`,
+  `sha256`, `updated_at`). Pull gate.
+- `PUT …/photos/{kind}/{name}?device_id=…`: the raw file. WebP or AVIF by
+  its bytes, at most 500 KB, a plain name ending in `.webp` / `.avif`
+  (`photo_invalid` otherwise); 5,000 photos a shop at most. Push gate, and
+  the device must be allowed to push (registered, not revoked, no other
+  lease). The same bytes again change nothing (`stored: false`).
+- `GET …/photos/{kind}/{name}`: the file, with `Content-Type` and
+  `x-photo-sha256`. Pull gate.
+- `DELETE …/photos/{kind}/{name}?device_id=…`: push gate.
+
+Metering as for events: a stored photo counts against the quota; a photo
+sent counts as normal sync when it changed in the last 30 days, as a copy
+when older, and past the copy allowance it is sent slower, never refused.
 
 ### A shop's entitlement
 
@@ -317,6 +341,8 @@ the client gets `internal` or `gateway`.
 | `lease_held` | 409 | push while another device holds the writer lease, and it counts (not run out, its device not revoked) |
 | `batch_too_large` | 400 | more than 200 events in one push |
 | `shop_busy` | 503 (with `Retry-After`) | push or destroy: another change to the shop's cloud copy held it for 5 s; nothing was changed — try again |
+| `photo_invalid` | 400 | photo upload: not WebP or AVIF, over 500 KB, badly named, or the shop has 5,000 photos already |
+| `photos_off` | 503 | photo storage is not set up on this API (`PHOTO_BUCKET` / `PHOTO_DIR` unset) |
 | `billing_disabled` | 503 | billing is switched off on this API |
 | `provider_unavailable` | 503 or 400 | the payment provider (or the sandbox mock) is not set up on this API for what was asked |
 | `unknown_offer` | 400 | not an offer sold through self-serve checkout (`live_cloud` only) |

@@ -217,6 +217,40 @@ Rules:
   `sale.finalize` (895 B) plus its payment row (162 B) and audit row
   (284 B), about 1.8 KB stored with the cloud's per-event overhead.
 
+## Photos (built 2026-12-21)
+
+Photos are files, not events. The shop's Server sends each photo file to
+Khaynjo Cloud and the cloud keeps it in object storage (S3), outside the
+diary. Code: `apps/khaynjo/src/cloud_photos.rs`, `store_photos.rs`; cloud
+`services/khaynjo-cloud/src/photos.rs` (routes in its README, "Photos").
+
+| What | Where here | Kind in the cloud |
+|------|-----------|-------------------|
+| Dish and category photos | `item_images/` (top level) | `item` |
+| Logo, bill logo, stamp, payment QR | `brand_images/` | `brand` |
+
+- **Only WebP and AVIF, at most 500 KB.** The app stores photos as WebP
+  sized to fit, so this is every photo it makes. Any other file stays on
+  the device and is counted as skipped.
+- **Sent once, again when changed.** `cloud_photo_state` keeps, per shop id,
+  the size and time of each file when it went up (or came down). A file
+  whose size or time changed goes up again; the same bytes again change
+  nothing in the cloud.
+- **Deleted here, deleted there.** A row whose file is gone is a delete.
+  Rows are per shop id, so a new shop id never deletes another shop's photos.
+- **Only the writer sends or deletes** (the device holding the lease; never a
+  Client till). Fetching follows the pull gate.
+- **Restore brings them back.** A first pull (cursor 0: a restore, a new
+  Server) marks the cloud's photos to fetch; the ones missing here come down
+  after the rows, 40 a round, until none are missing.
+- **A round moves at most 20 sends or deletes.** A whole menu's first upload
+  goes over a few rounds. A failure is logged and tried next round; it never
+  stops the sale sync.
+- **Metered like events.** A photo stored counts against the quota; sent
+  back within 30 days of its change is normal sync, older is a copy.
+- **Deleting the cloud copy deletes its photos**, and the till sends them all
+  again when sync starts again.
+
 ## Invariants (must stay green)
 
 See plan `khaynjo_cloud_sync` invariants 1–17 (empty-wipe, idempotency,
