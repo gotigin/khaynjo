@@ -81,7 +81,7 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/healthz` | — | liveness (no sign-in) |
 | GET | `/v1/me` | — | ensure account |
 | GET | `/v1/plans` | — | offer catalog (free / live_cloud / legacy support_only / custom); self-serve checkout is live_cloud only |
-| GET | `/v1/pricing` | — | configure rates (floor, ₹/GB, ₹/Mbps, support, steps) |
+| GET | `/v1/pricing` | — | configure rates (base for 10 GB, ₹ per extra GB, steps; speed is not priced) |
 | GET | `/v1/me/subscription` | — | the account's latest checkout (a template — **not** a shop's entitlement; read that from `/v1/sync/books`) |
 | GET | `/v1/agents/{agent_id}` | — | signed-in lookup: agent type + `allowed_roles` (optional `?books_id=` for already-purchased filter) |
 | POST | `/v1/ops/agents` | — | **ops** (`X-Ops-Token` / `Bearer ops:…` = `KHAYNJO_OPS_TOKEN`): create an internal agent |
@@ -332,7 +332,7 @@ the client gets `internal` or `gateway`.
 | `books_id_required` | 400 | `live_cloud` is bought for one shop: send its `books_id` |
 | `books_not_registered` | 400 | the shop is not registered yet (`POST /v1/sync/books` comes first) |
 | `invalid_books_id` | 400 | checkout: `books_id` is not a shop id |
-| `price_out_of_range` | 400 | quota or speed below the minimum, off its step, or absurdly large |
+| `price_out_of_range` | 400 | quota below the minimum, off its step, or absurdly large (speed is accepted and ignored) |
 | `checkout_not_found` | 400 on sandbox complete, 404 on confirm | sandbox complete: no such checkout; confirm: no checkout of this service carries that transaction (Paddle is not asked) |
 | `checkout_other_account` | 400 | sandbox complete: the checkout belongs to another account |
 | `payment_not_completed` | 400 | confirm: the gateway says the payment is not completed yet |

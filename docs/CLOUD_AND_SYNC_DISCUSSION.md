@@ -123,9 +123,9 @@ that (quotas, usage lines, fair scheduling) so one heavy user does not
 trample others — without inventing multi-shop product chrome.
 
 Commercial frame (vision §21 + [`CLOUD_PLANS.md`](CLOUD_PLANS.md)): free
-local forever; yearly **live cloud** configured by independent **quota**
-and **speed** sliders (min **₹10,000**/yr ex-tax at 10 GB + 2.5 Mbps;
-speed∶data 1∶2); Custom quote. Self-serve support-only removed. Tax at the
+local forever; yearly **live cloud** priced on **storage quota** only
+(**₹5,000**/yr ex-tax for 10 GB, **₹300** per extra GB; speed not sold,
+2026-12-21); Custom quote. Self-serve support-only removed. Tax at the
 billing gateway by country (**Paddle**; Stripe Tax not used for India
 business location). Other paid sync add-ons require live cloud or Custom.
 Do not lock geography.
@@ -197,9 +197,8 @@ loyalty. Auth can stay on Firebase either way.
 Canonical commercial grid: [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 
 Summary: **Free forever** + **live cloud (configure)** + **Custom**. Live
-cloud is **quota** (₹666.67/GB-yr, min 10 GB) + **speed** (₹1,333.34/Mbps-yr,
-min 2.5 Mbps); floor and support folded into those rates. Minimum live cart
-**₹10,000**/yr ex-tax. Remote-agent commission is internal (§2.4). Our
+cloud is priced on **quota** only: **₹5,000**/yr ex-tax for 10 GB, then
+**₹300** per extra GB; support is included and speed is not sold. Remote-agent commission is internal (§2.4). Our
 costs and margins are kept in the git-ignored `local/` folder, never here. Tax at the **billing
 gateway** (Paddle). After subscription ends: 1 month grace, retrieve until
 +2 months, then delete eligible.

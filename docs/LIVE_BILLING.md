@@ -131,7 +131,7 @@ No marketing mail; bounces and complaints are monitored through SES."
 ## For the final test stage (after everything else is done)
 
 1. On `https://khaynjo.com/account`, signed in with a real account, buy the
-   smallest live cloud (10 GB · 2.5 Mbps, ₹10,000 + GST) for one test shop
+   smallest live cloud (10 GB, ₹5,000 + GST) for one test shop
    with a real card. Paddle's overlay shows INR with GST added.
 2. The account page shows that shop's plan with an end date a year away, the
    app's sync line for that shop says it is backing up, and the Khaynjo plan

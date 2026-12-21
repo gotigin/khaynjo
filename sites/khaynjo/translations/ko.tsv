@@ -127,7 +127,7 @@ no_account_with_us	저희 계정 불필요
 day_to_day_service_needs	일상 영업에는 가입도 인터넷도 필요 없습니다.
 khaynjo_cloud_optional	Khaynjo Cloud · 선택 사항
 yearly_cloud_if_you_want	원하면 연간 클라우드
-steady_6_000_swift_12	Live cloud from ₹10,000/yr ex-tax — configure quota (GB) and speed (Mbps). Custom is a quote. Local Khaynjo stays free forever either way.
+steady_6_000_swift_12	Live cloud from ₹5,000/yr ex-tax for 10 GB, then ₹300 per extra GB. Custom is a quote. Local Khaynjo stays free forever either way.
 shop_plans_at_shop_sign	요금제 구매는 /shop · 로그인은 /account
 open_cloud_shop	클라우드 상점 열기
 questions	질문
@@ -143,7 +143,7 @@ yes_on_thermal_printers_you	네 — 설정 → 프린터에서 설정한 감열 
 can_my_staff_use_their	직원이 자기 언어를 쓸 수 있나요?
 yes_the_screens_come_in	네. 화면은 115개 언어로 제공되며, 아랍어와 우르두어는 오른쪽에서 왼쪽으로 표시되고, 요리 이름에는 다른 문자로 된 별칭을 붙일 수 있습니다.
 what_does_it_cost	비용은 얼마인가요?
-nothing_on_your_own_devices	Nothing on your own devices — every feature, forever. Optional Khaynjo Cloud: live cloud (quota + speed) from ₹10,000/yr ex-tax, or Custom; open /shop to buy.
+nothing_on_your_own_devices	Nothing on your own devices — every feature, forever. Optional Khaynjo Cloud: live cloud from ₹5,000/yr ex-tax (10 GB), or Custom; open /shop to buy.
 ready_for_lunch	점심 준비 되셨나요?
 run_your_next_service_on	다음 영업은 Khaynjo로.
 free_on_google_play_want	Google Play에서 무료. 먼저 설명을 듣고 싶으신가요? WhatsApp으로 메시지를 보내 주세요.
@@ -198,20 +198,19 @@ acct_link_phone	휴대폰 연결
 acct_send_sms_link	연결용 SMS 보내기
 acct_confirm_link_phone	확인 후 휴대폰 연결
 shop_page_title	상점 — Khaynjo
-shop_lede	Live cloud — configure quota + speed (from ₹10,000/yr ex-tax). Tax at checkout. Local Khaynjo stays free forever.
+shop_lede	Live cloud — choose your storage (from ₹5,000/yr ex-tax for 10 GB). Tax at checkout. Local Khaynjo stays free forever.
 shop_cart	장바구니
-shop_cart_empty_hint	Your cart is empty. Configure live cloud (quota + speed).
+shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	결제
 shop_clear	비우기
 shop_checkout_hint	결제를 누르면 먼저 계정에 로그인한 다음 결제를 시작합니다.
-acct_billing_hint	Live cloud on /shop (quota + speed). Custom is a quote. Local use stays free forever.
+acct_billing_hint	Live cloud on /shop (storage in GB). Custom is a quote. Local use stays free forever.
 shop_cloud_plans	클라우드 요금제
 shop_quota_label	할당량(GB)
-shop_speed_label	속도(Mbps)
 shop_books_id	도서 ID
-shop_configure_hint	₹666.67/GB + ₹1,333.34/Mbps (ex-tax); min ₹10,000/yr at 10 GB · 2.5 Mbps. Tax at checkout.
-shop_live_line	라이브 클라우드 · {gb} GB · {mbps} Mbps
-acct_configure_hint	Configure live cloud on /shop (from ₹10,000/yr ex-tax).
+shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
+shop_live_line	라이브 클라우드 · {gb} GB
+acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
 acct_live_min	from {price} · configure on Shop
 acct_remaining_after_support	Remaining to pay for live cloud: {amount}.
 acct_open_shop	구성할 상점 열기
@@ -255,7 +254,7 @@ acct_err_shop_other_account	이 상점은 다른 계정에 연결되어 있습�
 acct_err_shop_missing	이 페이지는 어느 상점을 결제할지 알 수 없습니다. 계정 페이지의 내 상점에서 상점을 선택하거나, 앱에서 클라우드 상점을 누르세요(설정 → Khaynjo 계정).
 shop_err_not_shop_id	“{typed}”은(는) 매장 ID가 아닙니다.
 acct_err_offer_gone	이 제안이 변경되었습니다. 페이지를 새로 고친 후 다시 선택하세요.
-acct_err_out_of_range	해당 용량이나 속도는 구매할 수 없습니다. 상점 페이지에서 다시 선택하세요.
+acct_err_out_of_range	해당 저장 용량은 구매할 수 없습니다. 상점 페이지에서 다시 선택하세요.
 acct_err_payment_service	결제를 시작할 수 없습니다. 몇 분 후에 다시 시도하세요.
 acct_shops_heading	내 상점
 acct_shops_none	이 계정에 연결된 상점이 아직 없습니다. Khaynjo 앱에서 설정 → Khaynjo 계정을 열고 로그인하세요.
@@ -286,7 +285,7 @@ acct_pay_unmatched	결제는 완료되었지만 이 계정과 연결할 수 없�
 acct_pay_sign_in_again	결제가 완료되었습니다. 결제한 계정으로 다시 로그인하면 요금제가 켜집니다.
 acct_pay_declined_retry	결제가 완료되지 않아 청구된 금액이 없으며 요금제도 그대로입니다. 결제 창에서 다른 카드나 방법으로 다시 시도할 수 있습니다.
 acct_err_pay_window	결제 창을 열 수 없었습니다. 인터넷 연결을 확인하고 광고 또는 콘텐츠 차단기에서 khaynjo.com을 허용한 뒤 다시 시도하세요. 청구된 금액은 없습니다.
-shop_renew_hint	이미 결제된 연도가 있는 상점을 다시 구매하면 현재 종료일 이후로 1년이 온전히 추가됩니다. 새 용량과 속도는 즉시 적용됩니다.
+shop_renew_hint	이미 결제된 연도가 있는 상점을 다시 구매하면 현재 종료일 이후로 1년이 온전히 추가됩니다. 새 저장 용량은 바로 적용됩니다.
 acct_unavailable	사용할 수 없음
 acct_continue_hint	이메일, 외부 로그인 서비스 또는 휴대폰으로 계속하세요.
 acct_signed_in_fallback	(로그인됨)
@@ -321,9 +320,9 @@ shop_cart_cleared	장바구니를 비웠습니다.
 plan_free_title	평생 무료
 plan_free_blurb	내 기기에서 쓰는 완전한 로컬 제품. 클라우드 요금 없음.
 plan_live_cloud_title	라이브 클라우드
-plan_live_cloud_blurb	Configure quota and sync speed for one shop.
+plan_live_cloud_blurb	Choose the storage (GB) for one shop.
 plan_custom_title	맞춤형
-plan_custom_blurb	Agreed quota and speed. Quote may be below the self-serve minimum or above.
+plan_custom_blurb	Agreed storage and terms. Quote may be below the self-serve minimum or above.
 lang_search_placeholder	언어 {n}개 검색…
 lang_search_label	언어 검색
 lang_no_match	일치하는 항목 없음

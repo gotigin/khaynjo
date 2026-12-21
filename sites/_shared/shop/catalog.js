@@ -1,18 +1,21 @@
 /**
  * Shared catalog shape — keep in sync with docs/CLOUD_PLANS.md
- * (2026-12-15: min ₹10,000 at 10 GB + 2.5 Mbps; speed∶data 1∶2; no
- * self-serve support_only). Product sites may copy or import.
+ * (owner decision 2026-12-21: quota only — ₹5,000/yr for 10 GB, then ₹300
+ * per extra GB; speed is not sold). Product sites may copy or import.
  */
 
-/** One GB-yr or one 0.5 Mbps-yr (₹666.67). Matches cloud pricing.rs UNIT_PAISE. */
-export const UNIT_PAISE = 66_667;
+/** ₹5,000/yr for the base 10 GB. Matches cloud pricing.rs BASE_PAISE. */
+export const BASE_PAISE = 500_000;
+/** ₹300/yr per GB above the base. Matches cloud pricing.rs QUOTA_PAISE_PER_GB. */
+export const EXTRA_GB_PAISE = 30_000;
 
 export const PRICING = {
-  unitPaise: UNIT_PAISE,
+  basePaise: BASE_PAISE,
   floorPaise: 0,
-  quotaPaisePerGb: UNIT_PAISE,
-  speedPaisePerMbps: UNIT_PAISE * 2,
-  /** Absorbed into unit rates; legacy field kept at 0. */
+  quotaPaisePerGb: EXTRA_GB_PAISE,
+  /** Speed is not sold; lines still carry the old minimum for the API shape. */
+  speedPaisePerMbps: 0,
+  /** Absorbed into the base; legacy field kept at 0. */
   supportPaise: 0,
   minQuotaGb: 10,
   stepQuotaGb: 1,
@@ -20,16 +23,15 @@ export const PRICING = {
   stepSpeedMbps: 0.5,
 };
 
-export function liveCloudPaise(quotaGb, speedMbps) {
-  const gb = Math.max(PRICING.minQuotaGb, Math.round(quotaGb));
-  const half = Math.round(speedMbps / PRICING.stepSpeedMbps);
-  const mbps = Math.max(PRICING.minSpeedMbps, half * PRICING.stepSpeedMbps);
-  const halfSteps = Math.round(mbps / PRICING.stepSpeedMbps);
-  return gb * PRICING.unitPaise + halfSteps * PRICING.unitPaise;
+/** Yearly price of live cloud for one shop: quota only (speed ignored). */
+export function liveCloudPaise(quotaGb, _speedMbps, pricing = PRICING) {
+  const n = Math.round(Number(quotaGb));
+  const gb = Number.isFinite(n) ? Math.max(pricing.minQuotaGb, n) : pricing.minQuotaGb;
+  return pricing.basePaise + (gb - pricing.minQuotaGb) * pricing.quotaPaisePerGb;
 }
 
 export function minLivePaise() {
-  return liveCloudPaise(PRICING.minQuotaGb, PRICING.minSpeedMbps);
+  return liveCloudPaise(PRICING.minQuotaGb);
 }
 
 export const CLOUD_CATALOG = [
@@ -45,7 +47,7 @@ export const CLOUD_CATALOG = [
   {
     id: "live_cloud",
     title: "Live cloud",
-    blurb: "Configure quota and sync speed for one shop. Add another line for each extra shop.",
+    blurb: "Choose the storage (GB) for one shop. Add another line for each extra shop.",
     priceInrPaise: minLivePaise(),
     quotaGb: PRICING.minQuotaGb,
     speedMbps: PRICING.minSpeedMbps,
@@ -58,7 +60,7 @@ export const CLOUD_CATALOG = [
   {
     id: "custom",
     title: "Custom",
-    blurb: "Agreed quota and speed. Quote may be below the self-serve minimum or above.",
+    blurb: "Agreed storage and terms. Quote may be below the self-serve minimum or above.",
     priceInrPaise: null,
     quotaGb: null,
     sellable: false,
@@ -166,7 +168,9 @@ function cleanCartLine(entry) {
       booksId,
       quotaGb: entry.quotaGb,
       speedMbps: entry.speedMbps,
-      priceInrPaise: entry.priceInrPaise,
+      // Priced again from the quota: a line an older page saved at an
+      // older price shows (and pays) today's.
+      priceInrPaise: liveCloudPaise(entry.quotaGb),
     };
   }
   return booksId
@@ -836,7 +840,7 @@ export function checkoutRefusalText(code) {
     case "unknown_offer":
       return ["acct_err_offer_gone", "This offer has changed. Reload the page and choose again."];
     case "price_out_of_range":
-      return ["acct_err_out_of_range", "That quota or speed cannot be bought. Choose again on the Shop page."];
+      return ["acct_err_out_of_range", "That storage size cannot be bought. Choose again on the Shop page."];
     case "pay_window":
       return ["acct_err_pay_window", "The payment window could not open. Check the internet connection, allow khaynjo.com in any ad or content blocker, then try again. Nothing was charged."];
     case "agent_not_found":
@@ -896,7 +900,7 @@ export function shopRowView(row) {
   }
   const plan =
     ent.quota_gb != null
-      ? { key: "shop_live_line", english: "Live cloud · {gb} GB · {mbps} Mbps", values: { gb: String(ent.quota_gb), mbps: String(ent.speed_mbps ?? "—") } }
+      ? { key: "shop_live_line", english: "Live cloud · {gb} GB", values: { gb: String(ent.quota_gb) } }
       : { key: "plan_live_cloud_title", english: "Live cloud", values: {} };
   const date = typeof ent.ends_at === "string" ? ent.ends_at.slice(0, 10) : null;
   const values = { plan, date: date || "—" };

@@ -370,9 +370,11 @@ pub struct ShopEntitlement {
 /// says those (`NotEntitled::note`).
 pub fn plan_line(ent: Option<&ShopEntitlement>) -> Option<String> {
     let ent = ent.filter(|e| e.includes_live_cloud)?;
-    let plan = match (ent.quota_gb, ent.speed_mbps) {
-        (Some(gb), Some(mbps)) => format!("Live cloud · {gb} GB · {mbps} Mbps"),
-        _ => "Live cloud".to_string(),
+    // Quota only: speed is not sold since 2026-12-21 (older rows still
+    // carry one; it is not shown).
+    let plan = match ent.quota_gb {
+        Some(gb) => format!("Live cloud · {gb} GB"),
+        None => "Live cloud".to_string(),
     };
     let date = ent
         .ends_at
@@ -1074,11 +1076,11 @@ mod plan_line_tests {
             .to_string();
         assert_eq!(
             plan_line(Some(&ent("live", Some(noon)))).unwrap(),
-            format!("This shop's cloud plan: Live cloud · 20 GB · 2.5 Mbps, paid until {day}.")
+            format!("This shop's cloud plan: Live cloud · 20 GB, paid until {day}.")
         );
         assert_eq!(
             plan_line(Some(&ent("live", None))).unwrap(),
-            "This shop's cloud plan: Live cloud · 20 GB · 2.5 Mbps."
+            "This shop's cloud plan: Live cloud · 20 GB."
         );
         assert!(plan_line(Some(&ent("grace", Some(noon)))).unwrap().starts_with(&format!(
             "This shop's cloud plan ended on {day}. It still backs up"
@@ -1096,8 +1098,7 @@ mod plan_line_tests {
         let line = plan_line(Some(&ent("live", Some(noon)))).unwrap();
         let shown = crate::locale::shown_message("hi", &line);
         let plan_hi = crate::locale::t("hi", "msg_cloud_plan_live_size")
-            .replace("{gb}", "20")
-            .replace("{mbps}", "2.5");
+            .replace("{gb}", "20");
         assert_eq!(
             shown.text,
             crate::locale::t("hi", "msg_cloud_plan_paid_until")

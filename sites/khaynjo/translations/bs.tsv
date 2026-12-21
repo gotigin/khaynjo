@@ -127,7 +127,7 @@ no_account_with_us	Bez računa kod nas
 day_to_day_service_needs	Svakodnevni rad ne traži ni registraciju ni internet.
 khaynjo_cloud_optional	Khaynjo Cloud · po želji
 yearly_cloud_if_you_want	Godišnji oblak ako želite
-steady_6_000_swift_12	Live cloud from ₹10,000/yr ex-tax — configure quota (GB) and speed (Mbps). Custom is a quote. Local Khaynjo stays free forever either way.
+steady_6_000_swift_12	Live cloud from ₹5,000/yr ex-tax for 10 GB, then ₹300 per extra GB. Custom is a quote. Local Khaynjo stays free forever either way.
 shop_plans_at_shop_sign	Paketi na /shop · prijava na /account
 open_cloud_shop	Otvorite prodavnicu u oblaku
 questions	PITANJA
@@ -143,7 +143,7 @@ yes_on_thermal_printers_you	Da — na termalnim štampačima koje podesite u Pod
 can_my_staff_use_their	Može li moje osoblje koristiti vlastiti jezik?
 yes_the_screens_come_in	Da. Ekrani su na 115 jezika, arapski i urdu zdesna nalijevo, a nazivi jela mogu imati nadimke na drugom pismu.
 what_does_it_cost	Koliko košta?
-nothing_on_your_own_devices	Nothing on your own devices — every feature, forever. Optional Khaynjo Cloud: live cloud (quota + speed) from ₹10,000/yr ex-tax, or Custom; open /shop to buy.
+nothing_on_your_own_devices	Nothing on your own devices — every feature, forever. Optional Khaynjo Cloud: live cloud from ₹5,000/yr ex-tax (10 GB), or Custom; open /shop to buy.
 ready_for_lunch	SPREMNI ZA RUČAK?
 run_your_next_service_on	Odradite sljedeću smjenu s Khaynjom.
 free_on_google_play_want	Besplatno na Google Playu. Prvo prezentacija? Pišite nam na WhatsApp.
@@ -198,20 +198,19 @@ acct_link_phone	Poveži telefon
 acct_send_sms_link	Pošalji SMS za povezivanje
 acct_confirm_link_phone	Potvrdi i poveži telefon
 shop_page_title	Prodavnica — Khaynjo
-shop_lede	Live cloud — configure quota + speed (from ₹10,000/yr ex-tax). Tax at checkout. Local Khaynjo stays free forever.
+shop_lede	Live cloud — choose your storage (from ₹5,000/yr ex-tax for 10 GB). Tax at checkout. Local Khaynjo stays free forever.
 shop_cart	Korpa
-shop_cart_empty_hint	Your cart is empty. Configure live cloud (quota + speed).
+shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	Na kasu
 shop_clear	Isprazni
 shop_checkout_hint	Kasa vas prvo prijavi na račun, a zatim pokreće plaćanje.
-acct_billing_hint	Live cloud on /shop (quota + speed). Custom is a quote. Local use stays free forever.
+acct_billing_hint	Live cloud on /shop (storage in GB). Custom is a quote. Local use stays free forever.
 shop_cloud_plans	Paketi u oblaku
 shop_quota_label	kvota (GB)
-shop_speed_label	Brzina (Mbps)
 shop_books_id	Knjige id
-shop_configure_hint	₹666.67/GB + ₹1,333.34/Mbps (ex-tax); min ₹10,000/yr at 10 GB · 2.5 Mbps. Tax at checkout.
-shop_live_line	Oblak uživo · {gb} GB · {mbps} Mbps
-acct_configure_hint	Configure live cloud on /shop (from ₹10,000/yr ex-tax).
+shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
+shop_live_line	Oblak uživo · {gb} GB
+acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
 acct_live_min	from {price} · configure on Shop
 acct_remaining_after_support	Remaining to pay for live cloud: {amount}.
 acct_open_shop	Otvorite prodavnicu da konfigurišete
@@ -255,7 +254,7 @@ acct_err_shop_other_account	Ova prodavnica je povezana s drugim računom. Prijav
 acct_err_shop_missing	Ova stranica ne zna za koju prodavnicu treba platiti. Odaberite prodavnicu pod Vaše prodavnice na stranici Račun ili pritisnite Prodavnica u oblaku u aplikaciji (Podešavanja → Khaynjo račun).
 shop_err_not_shop_id	„{typed}“ nije ID trgovine.
 acct_err_offer_gone	Ova ponuda se promijenila. Ponovo učitajte stranicu i odaberite ponovo.
-acct_err_out_of_range	Ta kvota ili brzina se ne može kupiti. Odaberite ponovo na stranici Prodavnica.
+acct_err_out_of_range	Ta veličina prostora za pohranu ne može se kupiti. Odaberite ponovo na stranici Prodavnica.
 acct_err_payment_service	Plaćanje nije moglo započeti. Pokušajte ponovo za nekoliko minuta.
 acct_shops_heading	Vaše prodavnice
 acct_shops_none	Nijedna prodavnica još nije povezana s ovim računom. U aplikaciji Khaynjo otvorite Podešavanja → Khaynjo račun i tamo se prijavite.
@@ -286,7 +285,7 @@ acct_pay_unmatched	Vaše plaćanje je prošlo, ali se nije moglo povezati s ovim
 acct_pay_sign_in_again	Vaše plaćanje je prošlo. Ponovo se prijavite računom koji je platio i plan će se uključiti.
 acct_pay_declined_retry	Plaćanje nije prošlo, pa novac nije uzet i vaš plan je nepromijenjen. Možete pokušati ponovo u prozoru za plaćanje drugom karticom ili načinom.
 acct_err_pay_window	Prozor za plaćanje se nije mogao otvoriti. Provjerite internetsku vezu, dozvolite khaynjo.com u blokatoru oglasa ili sadržaja, pa pokušajte ponovo. Ništa nije naplaćeno.
-shop_renew_hint	Ponovna kupovina za radnju koja već ima plaćenu godinu dodaje punu godinu nakon trenutnog datuma isteka. Nova kvota i brzina važe odmah.
+shop_renew_hint	Ponovna kupovina za radnju koja već ima plaćenu godinu dodaje punu godinu nakon trenutnog datuma isteka. Nova veličina prostora za pohranu vrijedi odmah.
 acct_unavailable	Nedostupno
 acct_continue_hint	Nastavite e-poštom, putem pružaoca ili telefonom.
 acct_signed_in_fallback	(prijavljeni)
@@ -321,9 +320,9 @@ shop_cart_cleared	Korpa je ispražnjena.
 plan_free_title	Zauvijek besplatno
 plan_free_blurb	Cijeli lokalni proizvod na vašim uređajima. Bez naknade za oblak.
 plan_live_cloud_title	Oblak uživo
-plan_live_cloud_blurb	Configure quota and sync speed for one shop.
+plan_live_cloud_blurb	Choose the storage (GB) for one shop.
 plan_custom_title	Po mjeri
-plan_custom_blurb	Agreed quota and speed. Quote may be below the self-serve minimum or above.
+plan_custom_blurb	Agreed storage and terms. Quote may be below the self-serve minimum or above.
 lang_search_placeholder	Pretražite {n} jezika…
 lang_search_label	Pretraga jezika
 lang_no_match	Nijedan jezik ne odgovara

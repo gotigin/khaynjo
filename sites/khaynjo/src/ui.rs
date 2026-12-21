@@ -1787,7 +1787,7 @@ script_mod! {
                                         draw_bg +: {color: #xFBF4EE}
                                         Pill{label.body: "Khaynjo Cloud · optional"}
                                         H3{body: "Yearly cloud if you want it"}
-                                        Body{body: "Live cloud from ₹10,000/yr ex-tax — configure quota (GB) and speed (Mbps). Custom is a quote. Local Khaynjo stays free forever either way."}
+                                        Body{body: "Live cloud from ₹5,000/yr ex-tax for 10 GB, then ₹300 per extra GB. Custom is a quote. Local Khaynjo stays free forever either way."}
                                         Small{body: "Configure cloud at /shop · sign in at /account"}
                                         go_cloud_shop := PrimaryBtn{text: "Open cloud shop"}
                                     }
@@ -1825,7 +1825,7 @@ script_mod! {
                                         flow: Right
                                         spacing: 16
                                         faq_langs := FaqItem{q.body: "Can my staff use their own language?" a.body: "Yes. The screens come in 115+ languages, Arabic and Urdu right-to-left, and dish names can carry aliases in another script."}
-                                        FaqItem{q.body: "What does it cost?" a.body: "Nothing on your own devices — every feature, forever. Optional Khaynjo Cloud: live cloud (quota + speed) from ₹10,000/yr ex-tax, or Custom; open /shop to buy."}
+                                        FaqItem{q.body: "What does it cost?" a.body: "Nothing on your own devices — every feature, forever. Optional Khaynjo Cloud: live cloud from ₹5,000/yr ex-tax (10 GB), or Custom; open /shop to buy."}
                                     }
                                 }
                             }

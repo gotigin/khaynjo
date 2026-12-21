@@ -1,6 +1,6 @@
 # Kumkaj Cloud plans (yearly)
 
-**Status:** product commercial decision (updated **2026-12-03**). **Same
+**Status:** product commercial decision (price updated **2026-12-21**). **Same
 commercial model for all four Kumkaj products** — Khaynjo, Moklanjo, Kirano,
 and Tabiyat. Each product has its own Auth, API, DB, shop/account, and
 billing sandbox; **list prices and formulas are identical**. Implementation
@@ -21,8 +21,10 @@ billing must never hostage the till —
 
 **Supersedes** the fixed Steady / Swift / Priority list (₹6k / ₹14k / ₹28k
 with locked GB+Mbps ladders) and the later **floor + support-only SKU**
-shape. Self-serve cloud is now **quota slider + speed slider** only, with
-**₹10,000**/yr ex-tax minimum at 10 GB + 2.5 Mbps. How Gotigin pays
+shape, and the **GB + Mbps** formula of 2026-12-15 (₹666.67/GB +
+₹1,333.34/Mbps, min ₹10,000). Since **2026-12-21** self-serve cloud is
+priced on **storage quota only**: **₹5,000**/yr ex-tax for 10 GB, then
+**₹300** per extra GB. Speed is not sold. How Gotigin pays
 **remote agents** (internal commission, never a shop line) is §2.4.
 
 ---
@@ -32,26 +34,34 @@ shape. Self-serve cloud is now **quota slider + speed slider** only, with
 | # | Offer | What they get |
 | --- | --- | --- |
 | 1 | **Free forever** | Full local product + LAN Server/Client. No cloud fee. |
-| 2 | **Live cloud (configure)** | Free forever **+** live sync. Customer picks **quota (GB)** and **speed (Mbps)** independently at purchase. Min **₹10,000**/yr ex-tax. |
+| 2 | **Live cloud (configure)** | Free forever **+** live sync. Customer picks the **quota (GB)** at purchase. **₹5,000**/yr ex-tax for 10 GB, **₹300** per extra GB. |
 | 3 | **Custom** | Free forever **+** cloud/support terms agreed with that client (sales quote). |
 
 ~~Dedicated support only (₹3,000/yr, no live sync)~~ — **removed** from
 self-serve (2026-12-15).
 
-### What live cloud configures (separately)
+### What live cloud configures
 
-- **Quota (data amount):** how much cloud data they may use (GB/year entitlement).
-- **Speed (sync bandwidth cap):** throttle while transferring — **not** more yearly data. Same GB costs roughly the same egress whether slow or fast; speed only changes how quickly that GB moves.
+- **Quota (storage):** how much the shop may keep in the cloud (GB). It
+  holds the shop's history, settings and photos.
+- **Speed is not sold** (owner decision 2026-12-21). Speed costs Gotigin
+  nothing on its own: only data sent costs, and the quota bounds it, so a
+  speed price only overlapped the quota price.
+- **Re-downloads:** a full copy of the shop (restore, a new Server) is never
+  refused. Past a yearly allowance it is slowed and the owner and support
+  are told; normal sync and on-demand viewing are never slowed. Rules and
+  numbers live with the metering work (build plan, step 5).
 
-### Customer copy vs internal numbers
+### Customer copy
 
-- Shop / account: lead with **quota (GB)** and a soft speed line (“faster sync”); show the **running yearly total** (ex-tax).
-- Exact **Mbps** figures are fine in the configure UI if labeled clearly; do **not** imply that higher Mbps alone increases yearly data beyond the GB slider.
-- Enforcement and metering use the numeric GB + Mbps the subscription stores.
+- Shop / account: show the **quota (GB)** and the **yearly total** (ex-tax).
+  No Mbps anywhere.
+- Enforcement and metering use the GB the subscription stores. Older rows
+  also store a speed (2.5 Mbps and up); it is kept as bought and never used.
 
 ### What does **not** vary by configuration
 
-- **Live** when connected — no “nightly only” tier; Mbps is throttle, not poll interval.
+- **Live** when connected — no “nightly only” tier.
 - **Device / till count** — never a ceiling. Extra LAN tills stay free.
 - **Local app features** — never gated by cloud spend.
 - Unpaid / expired / capped cloud never locks the till (vision §22).
@@ -67,51 +77,47 @@ All amounts below are **raw** list (what Kumkaj charges). GST/VAT/etc. are
 added by the **billing gateway** (Paddle) for the buyer’s country — never
 hard-coded into the product. See [TESTING.md](TESTING.md).
 
-### 2.1 Live cloud formula (2026-12-15)
-
-Anchor: at **10 GB + 2.5 Mbps**, keep the previous **speed∶data** money
-ratio **₹1,500∶₹3,000 = 1∶2**, and set that package to **₹10,000**/yr
-ex-tax. Floor and support lines are **folded into** these rates (not sold
-alone).
+### 2.1 Live cloud formula (2026-12-21)
 
 | Component | Customer list | Rule |
 | --- | --- | --- |
-| **Quota** | **₹666.67 / GB-yr** | Minimum **10 GB** → **₹6,666.70** at the floor. `GB ≥ 10`, step 1 GB. |
-| **Speed** | **₹1,333.34 / Mbps-yr** | Minimum **2.5 Mbps** → **₹3,333.35** at the floor. Step **0.5 Mbps**. |
-
-Same ratio another way: **1 GB** and **0.5 Mbps** each cost one **unit**
-(₹666.67). So 2.5 Mbps = 5 units, 10 GB = 10 units → 15 units → **₹10,000.05**
-(paise rounding; treat as **₹10,000**).
+| **Base** | **₹5,000 / yr** | Includes the first **10 GB** (the minimum). |
+| **Extra quota** | **₹300 / GB-yr** | Each GB above 10, step 1 GB. |
 
 **Yearly raw total (ex-tax):**
 
 ```text
-total ≈ (GB + Mbps / 0.5) × ₹666.67
-      = GB × 666.67 + Mbps × 1,333.34
+total = ₹5,000 + (GB − 10) × ₹300      with GB ≥ 10
 ```
 
-with **GB ≥ 10**, **Mbps ≥ 2.5**.
+**Minimum live cloud cart:** 10 GB → **₹5,000**/yr ex-tax.
 
-**Minimum live cloud cart:** 10 GB + 2.5 Mbps → **₹10,000**/yr ex-tax.
+Code: `services/khaynjo-cloud/src/pricing.rs` (`BASE_PAISE`,
+`QUOTA_PAISE_PER_GB`), `sites/_shared/shop/catalog.js` and
+`sites/khaynjo/client/shop-catalog.js`. `GET /v1/pricing` returns the same
+numbers. Older clients may still send a `speed_mbps`; it is accepted and
+never priced.
 
-### 2.2 Worked examples (ex-tax, rounded to nearest rupee)
+### 2.2 Worked examples (ex-tax)
 
-| Configuration | Quota | Speed | **Customer total** |
-| --- | --- | --- | --- |
-| 10 GB · 2.5 Mbps | 6,667 | 3,333 | **₹10,000** |
-| 20 GB · 2.5 Mbps | 13,333 | 3,333 | **₹16,667** |
-| 20 GB · 5 Mbps | 13,333 | 6,667 | **₹20,000** |
-| 25 GB · 5 Mbps | 16,667 | 6,667 | **₹23,333** |
-| 40 GB · 5 Mbps | 26,667 | 6,667 | **₹33,333** |
-| 50 GB · 5 Mbps | 33,333 | 6,667 | **₹40,000** |
-| 40 GB · 10 Mbps | 26,667 | 13,333 | **₹40,000** |
+| Quota | **Customer total** |
+| --- | --- |
+| 10 GB | **₹5,000** |
+| 15 GB | **₹6,500** |
+| 20 GB | **₹8,000** |
+| 25 GB | **₹9,500** |
+| 50 GB | **₹17,000** |
+| 100 GB | **₹32,000** |
 
-**India GST 18% example (not a second price list):** min live ₹10,000 raw →
-₹11,800 if GST applies.
+**India GST 18% example (not a second price list):** min live ₹5,000 raw →
+₹5,900 if GST applies.
+
+A shop that paid at an older price keeps its year as bought; its next
+purchase is at the price of the day.
 
 ### 2.3 Custom
 
-Sales-led yearly amount, quota, speed, and support terms. May sit below the
+Sales-led yearly amount, quota and support terms. May sit below the
 self-serve minimum or above any slider point. Still tax-exclusive raw + tax at
 the gateway. Never a self-serve fixed SKU.
 
@@ -251,7 +257,7 @@ Clock starts from **subscription end** (renewal moves the end date).
 ## 6. Gate for other paid services
 
 Future paid add-ons that require a cloud relationship use **live cloud**
-(any configured quota/speed) or **Custom**. Free forever alone does not
+(any configured quota) or **Custom**. Free forever alone does not
 unlock that catalog. **Support-only** does not unlock sync add-ons.
 
 WhatsApp: if the shop uses **their own** WABA via Wadhu Connect, **Meta’s
@@ -284,10 +290,14 @@ live cloud on every shop they own with no end date and buy free
    checkout with `quota_gb` + `speed_mbps`, shop dual sliders (1 GB / 0.5 Mbps),
    account + app client aligned. Paddle ad-hoc amounts need `PADDLE_PRODUCT_ID`.
    Metering enforcement of GB/Mbps caps still follows sync work.
+2b. **Khaynjo (2026-12-21):** quota-only price (₹5,000 for 10 GB, ₹300 per
+   extra GB); the shop page has one slider (GB); app and account show no
+   Mbps. Metering, quota and the re-download allowance follow (build plan
+   steps 4–5).
 3. Copy shape to other Kumkaj apps when their cloud ships.
 4. Revisit our costs (kept in `local/`) from real AWS/GCP bills + support workload after metering.
 
 **Billing (Khaynjo):** sandbox Paddle + local mock —
 [`services/khaynjo-cloud/docs/BILLING_SANDBOX.md`](../services/khaynjo-cloud/docs/BILLING_SANDBOX.md).
 Do not advertise the new configure UI as live until Auth → connect → sync →
-**live** billing can enforce quota, Mbps, and support.
+**live** billing can enforce quota and support.

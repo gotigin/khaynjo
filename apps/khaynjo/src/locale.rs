@@ -2103,7 +2103,7 @@ fn en(key: &str) -> String {
         "msg_cloud_waiting_to_apply" => "{n} cloud changes waiting to apply.",
         "msg_cloud_unsent_and_waiting" => "{unsent} unsent locally, {n} waiting to apply from cloud.",
         "msg_cloud_sync_sent_received" => "Cloud sync: sent {n} · received {total} · {state}",
-        "msg_cloud_plan_live_size" => "Live cloud · {gb} GB · {mbps} Mbps",
+        "msg_cloud_plan_live_size" => "Live cloud · {gb} GB",
         "msg_cloud_plan_live" => "Live cloud",
         "msg_cloud_plan_paid_until" => "This shop's cloud plan: {plan}, paid until {date}.",
         "msg_cloud_plan_open_ended" => "This shop's cloud plan: {plan}.",

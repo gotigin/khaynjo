@@ -976,7 +976,10 @@ fn terms_of(checkout: &db::CheckoutRow) -> (Option<i32>, Option<f64>, bool, Opti
                     .map(|b| b.total_paise)
                     .unwrap_or_else(|_| pricing::min_live_total_paise())
             });
-            (Some(live.quota_gb), Some(live.speed_mbps), true, Some(price))
+            // Speed is not sold since 2026-12-21; a checkout made before
+            // keeps the speed it was bought with.
+            let speed = checkout.speed_mbps.unwrap_or(live.speed_mbps);
+            (Some(live.quota_gb), Some(speed), true, Some(price))
         }
         _ => (None, None, false, None),
     }

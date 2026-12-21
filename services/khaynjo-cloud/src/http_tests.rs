@@ -672,8 +672,8 @@ async fn pg_every_refusal_is_json_with_a_code() {
         "books_other_account",
     );
     refused(
-        "an absurd speed",
-        checkout(json!({ "plan_id": "live_cloud", "books_id": unpaid, "speed_mbps": 1e19 })).await,
+        "an absurd quota",
+        checkout(json!({ "plan_id": "live_cloud", "books_id": unpaid, "quota_gb": 2_000_000 })).await,
         400,
         "price_out_of_range",
     );
@@ -835,7 +835,8 @@ async fn pg_a_shop_reads_its_own_entitlement() {
     assert_eq!(ent["includes_support"], json!(true));
     assert_eq!(ent["state"], json!("live"));
     assert_eq!(ent["quota_gb"], json!(20));
-    assert_eq!(ent["speed_mbps"], json!(3.0));
+    // Speed is not sold since 2026-12-21: what was sent is stored as 2.5.
+    assert_eq!(ent["speed_mbps"], json!(2.5));
     let ends = DateTime::parse_from_rfc3339(ent["ends_at"].as_str().expect("ends_at")).unwrap();
     assert!(ends.with_timezone(&Utc) > Utc::now() + Duration::days(360));
     assert_eq!(ent.as_object().unwrap().len(), 7, "{ent}");
@@ -1799,15 +1800,15 @@ async fn pg_agent_attribution_and_commission() {
     .fetch_one(&api.pool)
     .await
     .unwrap();
-    // Min live ₹10,000.05 → 10% sales = 100_000 paise (integer trunc).
-    assert_eq!(owed, 100_000, "10% of min live list");
+    // Min live ₹5,000 → 10% sales = 50_000 paise.
+    assert_eq!(owed, 50_000, "10% of min live list");
 
     let list = api.ops_ok("GET", "/v1/ops/commissions?limit=10", None).await;
     let entries = list["entries"].as_array().unwrap();
     assert!(!entries.is_empty(), "{list}");
     assert_eq!(entries[0]["agent_id"], json!("ag_Demo"));
     assert_eq!(entries[0]["purchase_role"], json!("sales"));
-    assert_eq!(entries[0]["owed_paise"], json!(100_000));
+    assert_eq!(entries[0]["owed_paise"], json!(50_000));
 
     // Already purchased → only Support for sales_and_support agents.
     let look2 = api
@@ -1938,8 +1939,8 @@ async fn pg_agent_role_matrix_by_agent_type_and_shop_state() {
     .await
     .unwrap();
     // One entry: the refused checkouts wrote nothing. 10% of the minimum
-    // live list (₹10,000.05), truncated to whole paise.
-    assert_eq!(owed, vec![(sales.clone(), "sales".to_string(), 100_000)]);
+    // live list (₹5,000).
+    assert_eq!(owed, vec![(sales.clone(), "sales".to_string(), 50_000)]);
 }
 
 #[tokio::test]
