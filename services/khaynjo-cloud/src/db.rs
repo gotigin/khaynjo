@@ -22,6 +22,9 @@ pub struct Account {
     pub phone: Option<String>,
     pub display_name: Option<String>,
     pub email_verified_hint: bool,
+    /// A house account (`crate::house`): set by the sign-in check, never
+    /// read from the database.
+    pub house: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -193,6 +196,7 @@ pub async fn ensure_account(
         phone: claims.phone.clone(),
         display_name: claims.name.clone(),
         email_verified_hint: claims.email_verified,
+        house: false,
     })
 }
 
@@ -237,6 +241,7 @@ fn map_account_row(r: PgRow) -> Account {
         phone: r.get("phone"),
         display_name: r.get("display_name"),
         email_verified_hint: false,
+        house: false,
     }
 }
 
@@ -2526,6 +2531,7 @@ mod pg_tests {
             phone: None,
             display_name: None,
             email_verified_hint: false,
+            house: false,
         }
     }
 

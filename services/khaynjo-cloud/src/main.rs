@@ -8,6 +8,7 @@ mod auth;
 mod billing;
 mod db;
 mod entitlement;
+mod house;
 mod mail;
 mod pricing;
 mod routes;
@@ -39,6 +40,8 @@ pub struct AppState {
     pub ops_token: Option<String>,
     /// Wadhu Connect (`WADHU_CONNECT_KEY`, `WADHU_CONNECT_URL`); `None`: WhatsApp off.
     pub connect: Option<whatsapp::Connect>,
+    /// House accounts (`HOUSE_ACCOUNTS`): live cloud and checkouts free.
+    pub house: house::HouseAccounts,
 }
 
 #[tokio::main]
@@ -120,6 +123,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         None => tracing::info!("WhatsApp off (set WADHU_CONNECT_KEY to turn it on)"),
     }
 
+    let house = house::HouseAccounts::from_env();
+    tracing::info!(count = house.emails().len(), "house accounts (HOUSE_ACCOUNTS)");
+    let closed = house::close_former(&pool, &house).await?;
+    if closed > 0 {
+        tracing::info!(closed, "ended the house rows of accounts no longer on HOUSE_ACCOUNTS");
+    }
+
     let cors = cors_layer(std::env::var("CORS_ALLOWED_ORIGINS").ok().as_deref())?;
 
     let state = Arc::new(AppState {
@@ -131,6 +141,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         mail,
         ops_token,
         connect,
+        house,
     });
 
     let app = app(state).layer(cors);

@@ -27,6 +27,11 @@ const MOCK_BILLING: &[(&str, &str)] = &[
     ("BILLING_ALLOW_MOCK", "1"),
 ];
 
+/// The house account of these tests (`crate::house`): the dev token of
+/// `who = "house-staff"` signs in with this email, verified.
+const TEST_HOUSE_EMAIL: &str = "house-staff@example.test";
+const HOUSE_WHO: &str = "house-staff";
+
 struct Api {
     base: String,
     pool: PgPool,
@@ -80,6 +85,7 @@ impl Api {
             },
             ops_token: ops_token.map(str::to_string).filter(|s| !s.is_empty()),
             connect: connect.map(|(base, key)| crate::whatsapp::Connect::new(base, key)),
+            house: crate::house::HouseAccounts::parse(Some(TEST_HOUSE_EMAIL)),
         });
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
@@ -1980,6 +1986,7 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
         },
         ops_token: None,
         connect: None,
+        house: Default::default(),
     });
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -2341,4 +2348,101 @@ async fn pg_whatsapp_end_to_end_with_a_dev_wadhu_connect() {
     assert_eq!(gone["removed"], true, "{gone}");
     let st = api.ok("GET", &base, &owner, None).await;
     assert_eq!(st["connected"], false, "{st}");
+}
+
+/// House accounts: every shop the house account owns is live cloud with no
+/// end, a checkout is free at once (no checkout row, no payment), and
+/// nobody else gets either. Taking the email off the list ends its rows.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_house_account_is_always_live_and_buys_free() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let house = HOUSE_WHO;
+    let stranger = someone("owner");
+    let stranger = stranger.as_str();
+
+    // A new shop is live from the moment it is registered.
+    let shop = api.shop(house, Some("Staff test shop")).await;
+    let ent = api.entitlement(house, shop).await;
+    assert_eq!(ent["plan_id"], json!("live_cloud"), "{ent}");
+    assert_eq!((&ent["state"], &ent["ends_at"]), (&json!("live"), &Value::Null), "{ent}");
+    assert_eq!(ent["includes_support"], json!(true));
+    let status = api.ok("GET", &format!("/v1/sync/books/{shop}/status"), house, None).await;
+    assert_eq!(status["messaging_allowed"], json!(true));
+    // Sync is open: a device registers and pushes.
+    let device = api.device(house, shop).await;
+    let pushed = api
+        .ok(
+            "POST",
+            &format!("/v1/sync/books/{shop}/push"),
+            house,
+            Some(json!({ "device_id": device, "events": [sale(1)] })),
+        )
+        .await;
+    assert_eq!(counts(&pushed).0, 1, "{pushed}");
+
+    // A checkout is free and done at once: no gateway, no row, no revenue.
+    let before: i64 = sqlx::query_scalar("SELECT count(*) FROM billing_checkouts").fetch_one(&api.pool).await.unwrap();
+    for provider in ["mock", "paddle"] {
+        let got = api
+            .ok(
+                "POST",
+                "/v1/billing/checkout",
+                house,
+                Some(json!({ "plan_id": "live_cloud", "books_id": shop, "quota_gb": 50, "speed_mbps": 10.0, "provider": provider })),
+            )
+            .await;
+        assert_eq!((&got["provider"], &got["price_inr_paise"]), (&json!("house"), &json!(0)), "{got}");
+        assert_eq!(got["checkout_id"], json!(""));
+    }
+    let after: i64 = sqlx::query_scalar("SELECT count(*) FROM billing_checkouts").fetch_one(&api.pool).await.unwrap();
+    assert_eq!(after, before, "a house checkout keeps no checkout row");
+    assert_eq!(api.entitlement(house, shop).await["ends_at"], Value::Null);
+    // Still only for its own shops.
+    let theirs = api.shop(stranger, Some("Not staff")).await;
+    refused(
+        "house checkout for another account's shop",
+        api.send(
+            "POST",
+            "/v1/billing/checkout",
+            Some(house),
+            Some(json!({ "plan_id": "live_cloud", "books_id": theirs, "provider": "mock" })),
+        )
+        .await,
+        400,
+        "books_other_account",
+    );
+
+    // Anyone else pays as before, and has no live cloud until they do.
+    assert_eq!(api.entitlement(stranger, theirs).await, Value::Null);
+    let got = api
+        .ok(
+            "POST",
+            "/v1/billing/checkout",
+            stranger,
+            Some(json!({ "plan_id": "live_cloud", "books_id": theirs, "quota_gb": 10, "speed_mbps": 2.5, "provider": "mock" })),
+        )
+        .await;
+    assert_eq!(got["provider"], json!("mock"));
+    assert!(got["price_inr_paise"].as_i64().unwrap() > 0, "{got}");
+    assert_eq!(api.entitlement(stranger, theirs).await, Value::Null, "not paid yet");
+
+    // A paid year it already had is replaced by the open-ended house row.
+    api.entitle(house, shop, "live_cloud", days_ago(70)).await;
+    assert_eq!(api.entitlement(house, shop).await["state"], json!("live"), "the next sign-in reopens it");
+
+    // Off the list: its rows end now and run out like any year.
+    let ended = crate::house::close_former(&api.pool, &crate::house::HouseAccounts::parse(Some("none"))).await.unwrap();
+    assert!(ended >= 1);
+    let ends_at: Option<DateTime<Utc>> = sqlx::query_scalar("SELECT ends_at FROM shop_entitlements WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert!(ends_at.is_some_and(|t| t <= Utc::now()));
+    // On the list (as it still is for this service): nothing to end.
+    assert_eq!(
+        crate::house::close_former(&api.pool, &crate::house::HouseAccounts::parse(Some(TEST_HOUSE_EMAIL))).await.unwrap(),
+        0
+    );
 }

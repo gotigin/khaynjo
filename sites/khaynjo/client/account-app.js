@@ -1294,6 +1294,15 @@ async function startCheckout(user, planId, provider, opts = {}) {
         ).replace("{amount}", formatInrPaise(Number(body.price_inr_paise)))
       );
     }
+    if (body.provider === "house") {
+      // A house account (the company's own, e.g. support): the cloud made
+      // this shop live with no end date, free. Nothing to pay.
+      forgetPaidCartLine(paying);
+      forgetCheckoutMark(paying);
+      showOk(planTitleText(body.plan_id || planId));
+      await syncCloudAccount(user);
+      return;
+    }
     if (provider === "mock" && body.checkout_id) {
       // Unpaid mock activate is local-only; API must advertise mock in providers.
       const done = await fetch(`${CLOUD_API_BASE}/v1/billing/sandbox/complete`, {

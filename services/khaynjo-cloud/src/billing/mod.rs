@@ -52,6 +52,7 @@ pub struct BillingPublicConfig {
 
 #[derive(Debug, Serialize)]
 pub struct CheckoutResponse {
+    /// Empty for a house account's checkout, which keeps no row.
     pub checkout_id: String,
     pub provider: &'static str,
     pub mode: &'static str,
@@ -181,6 +182,9 @@ pub async fn start_checkout(
     if !pricing::is_self_serve_offer(plan_id) {
         return Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER));
     }
+    if account.house {
+        return house_checkout(pool, cfg, account, req).await;
+    }
     if !cfg.provider_enabled(provider) {
         return Err(BillingError::refused(
             code::PROVIDER_UNAVAILABLE,
@@ -280,6 +284,39 @@ pub async fn start_checkout(
         speed_mbps,
         support_credit_paise: support_credit,
         transaction_id,
+    })
+}
+
+/// A house account's checkout (`crate::house`): complete at once, free. No
+/// gateway, no checkout row (so no revenue and no agent commission): the
+/// shop gets the open-ended house row its owner's sign-in already keeps.
+async fn house_checkout(
+    pool: &PgPool,
+    cfg: &BillingConfig,
+    account: &Account,
+    req: &CheckoutRequest,
+) -> Result<CheckoutResponse, BillingError> {
+    let plan_id = req.plan_id.as_str();
+    let books_id = parse_checkout_books_id(plan_id, req.books_id.as_deref())?;
+    if plan_id == pricing::OFFER_LIVE_CLOUD && books_id.is_none() {
+        return Err(BillingError::refused(code::BOOKS_ID_REQUIRED, MSG_BOOKS_ID_REQUIRED));
+    }
+    if let Some(bid) = books_id {
+        require_owned_book(pool, account.account_id, bid).await?;
+    }
+    crate::house::keep_shops_live(pool, account.account_id).await?;
+    tracing::info!(account = %account.account_id, ?books_id, plan_id, "house checkout: free");
+    Ok(CheckoutResponse {
+        checkout_id: String::new(),
+        provider: crate::house::PROVIDER,
+        mode: cfg.mode.as_str(),
+        url: String::new(),
+        plan_id: plan_id.to_string(),
+        price_inr_paise: 0,
+        quota_gb: None,
+        speed_mbps: None,
+        support_credit_paise: 0,
+        transaction_id: None,
     })
 }
 
