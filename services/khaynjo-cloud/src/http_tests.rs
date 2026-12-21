@@ -2498,7 +2498,9 @@ async fn pg_a_house_account_buys_like_anyone_for_free() {
     };
     let got = api.ok("POST", "/v1/billing/checkout", house, Some(checkout("paddle", 50))).await;
     assert_eq!((&got["provider"], &got["price_inr_paise"], &got["url"]), (&json!("house"), &json!(0), &json!("")), "{got}");
-    assert_eq!((&got["quota_gb"], &got["speed_mbps"]), (&json!(50), &json!(10.0)), "{got}");
+    // Speed is no longer sold (quota-only price, 2026-12-21): a speed asked
+    // for is ignored and the year carries the one fixed speed.
+    assert_eq!((&got["quota_gb"], &got["speed_mbps"]), (&json!(50), &json!(2.5)), "{got}");
     let first: Uuid = got["checkout_id"].as_str().unwrap().parse().unwrap();
     assert_eq!(api.checkout_status(first).await, "completed");
     let price: Option<i64> = sqlx::query_scalar("SELECT price_inr_paise FROM billing_checkouts WHERE checkout_id = $1")
