@@ -6417,12 +6417,12 @@ script_mod! {
                                                     flow: Right spacing: 6
                                                     visible: false
                                                     View{width: Fit height: Fit flow: Overlay
-                                                        cloud_mode_restore := SegBtn{text: "Restore here"}
-                                                        cloud_mode_restore_on := SegBtnOn{text: "Restore here" visible: false}
+                                                        cloud_mode_restore := SegBtn{width: Fit text: "Restore here"}
+                                                        cloud_mode_restore_on := SegBtnOn{width: Fit text: "Restore here" visible: false}
                                                     }
                                                     View{width: Fit height: Fit flow: Overlay
-                                                        cloud_mode_view := SegBtn{text: "View only"}
-                                                        cloud_mode_view_on := SegBtnOn{text: "View only" visible: false}
+                                                        cloud_mode_view := SegBtn{width: Fit text: "View only"}
+                                                        cloud_mode_view_on := SegBtnOn{width: Fit text: "View only" visible: false}
                                                     }
                                                 }
                                                 cloud_view_help := WrapLabel{

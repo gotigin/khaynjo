@@ -219,7 +219,7 @@ when older, and past the copy allowance it is sent slower, never refused.
 
 ### Viewing a shop from another device
 
-Read-only routes for the app's "Only view" mode. Same sign-in, ownership and
+Read-only routes for the app's "View only" mode. Same sign-in, ownership and
 entitlement as a pull; not metered (a few KB each). Bills are matched by
 `book_events.business_at` (migration 0020: the bill's `user_at`, else
 `created_at`).

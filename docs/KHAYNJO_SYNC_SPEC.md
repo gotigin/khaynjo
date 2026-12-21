@@ -298,7 +298,7 @@ None of these touch this device's own books. Code:
 
 Another device (a second laptop, the owner's phone) can look at a shop
 without becoming its Server and without pulling the history. On the
-"Restore from Khaynjo Cloud" screen the owner picks **Only view** instead of
+"Restore from Khaynjo Cloud" screen the owner picks **View only** instead of
 **Restore here**, then a shop. Nothing is written to this device's books and
 nothing is downloaded beyond the one screen asked for. Code:
 `apps/khaynjo/src/cloud_view.rs`, `app/cloud_view_ui.rs`; cloud
