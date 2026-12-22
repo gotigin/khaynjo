@@ -3095,7 +3095,9 @@ impl App {
             .set_text(cx, &plain_display_text(&change_line));
     }
 
-    /// Draft dish thumb + image hint while typing the Menu name (no full chrome).
+    /// The item form's photo (or name initials) and its hint. Painted outside
+    /// draw, so anything that changes what it shows (a typed name, a picked
+    /// photo, its small copy landing) must call this, not only redraw.
     fn paint_menu_draft_thumb(&mut self, cx: &mut Cx) {
         let image_hint = {
             let st = app_state().lock().unwrap();
@@ -3116,6 +3118,7 @@ impl App {
         let path = image_key_path(draft_key.as_deref(), &dir);
         let preview = self.ui.widget(cx, ids!(draft_preview));
         apply_thumb_avatar(cx, &preview, &name, &path);
+        preview.redraw(cx);
     }
 
     /// Menu window grid (the window stays open for the next dish): a tap
