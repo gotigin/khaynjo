@@ -28,6 +28,15 @@ impl MatchEvent for App {
             }
             return;
         }
+        // Bills a till chose to send on WhatsApp (here or on a counter
+        // device) go from this shop device, one at a time.
+        let wa_bills_due = {
+            let st = app_state().lock().unwrap();
+            st.live_timer.is_timer(e).is_some() && st.device_role != DeviceRole::Client
+        };
+        if wa_bills_due {
+            self.send_due_whatsapp_bills(cx, true);
+        }
         // Floor / Kitchen / Order desk stay live: states, minutes, and what
         // waiters sent from their tablets. Only while one of them shows.
         // (A device's write also refreshes them at once — `BOOKS_CHANGED`.)
@@ -1707,10 +1716,22 @@ impl MatchEvent for App {
                 {
                     return Err("Pick a customer to redeem loyalty, wallet or voucher".into());
                 }
-                let customer_id = if let Some(id) = st.selected_customer_id.clone() {
+                // What the till typed wins over an earlier pick it does not
+                // match (a new name or number is a new person for this bill).
+                let typed_other = (!typed_customer.trim().is_empty() || !typed_phone.trim().is_empty())
+                    && st.selected_customer_id.as_ref().is_none_or(|id| {
+                        !st.customers.iter().any(|c| {
+                            &c.id == id
+                                && (typed_customer.trim().is_empty()
+                                    || c.name.trim().eq_ignore_ascii_case(typed_customer.trim()))
+                                && (typed_phone.trim().is_empty()
+                                    || crate::store::till_customer::phone_digits(&c.phone)
+                                        .ends_with(&crate::store::till_customer::phone_digits(&typed_phone)))
+                        })
+                    });
+                let customer_id = if let Some(id) = st.selected_customer_id.clone().filter(|_| !typed_other) {
                     Some(id)
-                } else if !is_client
-                    && (!typed_customer.trim().is_empty() || !typed_phone.trim().is_empty())
+                } else if !is_client && typed_other
                 {
                     // Typed but not picked: the customer it means, or a new
                     // one (optional on any bill, not only credit).
@@ -1802,7 +1823,12 @@ impl MatchEvent for App {
                         redeem_voucher_code: pending_v_code,
                         redeem_voucher_paise: pending_v_paise,
                         counter_draft_id: counter_draft_id.clone(),
+                        customer_phone: typed_phone.trim().to_string(),
+                        // The shop device checks the number, the customer's
+                        // answer on record and the connection, then sends.
+                        whatsapp_bill: st.till_wa_bill,
                     };
+                    st.till_wa_bill = true;
                     // Saved on this device first, then sent: a Wi‑Fi drop
                     // delays the bill, it never loses it.
                     let place = table_name.unwrap_or_else(|| "counter".into());
@@ -1818,23 +1844,11 @@ impl MatchEvent for App {
                     st.open_cart_line = None;
                     st.selected_table_id = None;
                     st.active_counter_draft_id = None;
+                    // The next bill starts with no customer.
+                    st.selected_customer_id = None;
                     st.status = format!("{amount} · {summary} saved — sending to the counter");
                     return Ok(Pending::Queued);
                 }
-                // The bill goes on WhatsApp when the till said Yes, the number
-                // is connected and the customer has a phone. Giving the number
-                // for this bill with Yes is the customer's consent; it is kept
-                // on the customer as on Parties.
-                let whatsapp = st.till_wa_bill
-                    && customer_id.as_ref().is_some_and(|id| {
-                        st.customers.iter().any(|c| &c.id == id && !c.phone.trim().is_empty())
-                            || st
-                                .store
-                                .as_ref()
-                                .and_then(|s| s.get_customer(id).ok().flatten())
-                                .is_some_and(|c| !c.phone.trim().is_empty())
-                    })
-                    && st.store.as_ref().is_some_and(|s| s.whatsapp_cache().connected);
                 let sale = {
                     let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                     let redeem = crate::store::SaleRedeem {
@@ -1875,14 +1889,23 @@ impl MatchEvent for App {
                 st.pending_wallet_paise = 0;
                 st.pending_voucher_code.clear();
                 st.pending_voucher_paise = 0;
+                // The next bill starts with no customer: this one's must not
+                // carry over (and get the next bill on WhatsApp).
+                st.selected_customer_id = None;
                 st.last_receipt = full;
                 st.status = format!("Billed {} · {summary}", sale.invoice_no);
                 let snack = format!("{amount} · {summary}");
-                if whatsapp
-                    && let (Some(id), Some(store)) = (customer_id.as_deref(), st.store.as_ref())
-                {
-                    store.set_party_whatsapp_ok(id, true, &actor)?;
-                }
+                // The bill goes on WhatsApp when the till said Yes, the number
+                // is connected and the customer has a phone. Giving the number
+                // for this bill is consent when none is on record; a customer
+                // who said no on Parties stays no and gets nothing.
+                let whatsapp = st.till_wa_bill
+                    && customer_id.as_deref().is_some_and(|id| {
+                        st.store
+                            .as_ref()
+                            .and_then(|s| s.whatsapp_bill_after_sale(&sale.id, id).ok())
+                            .unwrap_or(false)
+                    });
                 st.till_wa_bill = true;
                 st.reload_all()?;
                 Ok(Pending::Local {
@@ -1921,7 +1944,7 @@ impl MatchEvent for App {
                         Some((sale_id, snack, whatsapp)) => {
                             self.show_undo_snackbar(cx, sale_id.clone(), snack);
                             if whatsapp {
-                                self.send_whatsapp_bill(cx, sale_id);
+                                self.send_due_whatsapp_bills(cx, false);
                             }
                         }
                         // Queued on this device: say so where the seller looks.
@@ -2339,6 +2362,15 @@ impl MatchEvent for App {
                         self.ui
                             .text_input(cx, ids!(credit_add_kind))
                             .set_text(cx, &c.kind_label);
+                        // On the till the picked customer shows in the bill's
+                        // name and phone, and the WhatsApp choice appears.
+                        self.ui
+                            .text_input(cx, ids!(customer_name_input))
+                            .set_text(cx, &c.name);
+                        self.ui
+                            .text_input(cx, ids!(customer_phone_input))
+                            .set_text(cx, &c.phone);
+                        self.paint_ticket_extras(cx);
                     }
                     // Memory chrome now; ledger/bills/attachments next frame —
                     // full sync_chrome under Pick froze the window (busy_timeout).

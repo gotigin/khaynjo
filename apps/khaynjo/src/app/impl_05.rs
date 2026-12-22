@@ -264,26 +264,40 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
     /// optional on every bill (credit, delivery or not), so the box shows as
     /// soon as there is something on the ticket.
     fn paint_ticket_extras(&mut self, cx: &mut Cx) {
-        let typed_phone = !self
+        let typed_phone = self
             .ui
             .text_input(cx, ids!(customer_phone_input))
             .text()
             .trim()
-            .is_empty();
+            .to_string();
         let (extras, delivery, wa_row, wa_on) = {
             let st = app_state().lock().unwrap();
             let extras = !st.cart.is_empty();
             let delivery = st.cart.order_type == OrderType::Delivery;
-            // WhatsApp bills go from the shop device once its number is
-            // connected, to a customer with a phone.
-            let wa_connected = st.device_role != DeviceRole::Client
-                && st.store.as_ref().is_some_and(|s| s.whatsapp_cache().connected);
+            // WhatsApp bills go once the shop's number is connected, to a
+            // customer with a phone; a counter device's go through the shop
+            // device.
+            let wa_connected = st.store.as_ref().is_some_and(|s| s.whatsapp_bills_on());
+            // A customer who once said no to WhatsApp bills keeps that
+            // choice; the till offers no Yes/No for them.
+            let said_no = |id: &str| {
+                st.store
+                    .as_ref()
+                    .and_then(|s| s.party_whatsapp_choice(id).ok().flatten())
+                    == Some(false)
+            };
             let picked_phone = st
                 .selected_customer_id
                 .as_ref()
                 .and_then(|id| st.customers.iter().find(|c| &c.id == id))
-                .is_some_and(|c| !c.phone.trim().is_empty());
-            let wa_row = extras && wa_connected && (picked_phone || typed_phone);
+                .is_some_and(|c| !c.phone.trim().is_empty() && !said_no(&c.id));
+            let typed_ok = !typed_phone.is_empty()
+                && st
+                    .store
+                    .as_ref()
+                    .and_then(|s| s.find_customer_by_phone(&typed_phone).ok().flatten())
+                    .is_none_or(|c| !said_no(&c.id));
+            let wa_row = extras && wa_connected && (picked_phone || typed_ok);
             (extras, delivery, wa_row, st.till_wa_bill)
         };
         self.ui.view(cx, ids!(ticket_extras)).set_visible(cx, extras);
