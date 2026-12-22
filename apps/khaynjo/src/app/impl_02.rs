@@ -361,15 +361,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         // Latest audit entries, one row each: who did what, and when.
         let audit = {
             let st = app_state().lock().unwrap();
-            let mut rows = vec![ReportRow::Head("Audit".into())];
+            let lang = st.locale.language.clone();
+            let money = |p: i64| st.money(Money(p));
+            let mut rows = vec![ReportRow::Head(st.t("recent_activity"))];
             match st.store.as_ref().and_then(|s| s.list_audit(5).ok()) {
                 Some(events) if !events.is_empty() => rows.extend(events.iter().map(|e| {
-                    ReportRow::Kv(
-                        format!("{} · {} {}", e.actor_name, e.action, e.detail.trim()),
-                        short_when(&e.created_at),
-                    )
+                    ReportRow::Kv(audit_line_plain(&lang, e, &money, &st.fiscal), short_when(&e.created_at))
                 })),
-                Some(_) => rows.push(ReportRow::Line("(empty)".into())),
+                Some(_) => rows.push(ReportRow::Line(st.t("recent_activity_none"))),
                 None => rows.push(ReportRow::Line("—".into())),
             }
             rows
@@ -1354,8 +1353,11 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         self.ui.button(cx, ids!(pin_ok)).set_text(
             cx,
             &{
+                // Choosing a new PIN saves it; "Unlock" read as if a PIN
+                // were already set.
                 let st = app_state().lock().unwrap();
-                locale::t(&st.locale.language, "unlock")
+                let choosing = !st.owner_setup_complete || st.pin_reset_required;
+                locale::t(&st.locale.language, if choosing { "save" } else { "unlock" })
             },
         );
         // Owner/Staff chips: hide the whole row when Staff is not offered —

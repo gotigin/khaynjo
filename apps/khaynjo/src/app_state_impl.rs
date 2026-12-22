@@ -11,6 +11,7 @@ impl AppState {
             floor_focus_table_id: None,
             selected_customer_id: None,
             active_counter_draft_id: None,
+            counter_wip_saved: None,
             counter_drafts_rows: Vec::new(),
             counter_drafts_columns: 0,
             crm_segment: store::CrmSegment::BirthdayThisWeek,
@@ -2670,6 +2671,8 @@ impl AppState {
     /// lock drops a sign-in held for the Owner's PIN. Unlocks go through
     /// [`Self::unlock`], which links or drops that held sign-in.
     fn set_session(&mut self, who: Option<StaffMember>) {
+        // Save the outgoing person's unfinished counter order first.
+        self.persist_counter_wip();
         if who.is_none() {
             self.pending_cloud_link = None;
         }
@@ -2688,6 +2691,7 @@ impl AppState {
         let held = self.pending_cloud_link.take();
         let owner_pin = by_own_pin && who.is_owner();
         self.set_session(Some(who));
+        self.restore_counter_wip();
         let open = self.store.as_ref().map(|s| s.db_path().to_path_buf());
         held.filter(|link| {
             owner_pin
@@ -3061,6 +3065,85 @@ impl AppState {
             selected_customer_id: self.selected_customer_id.clone(),
             customer_label,
         }
+    }
+
+    /// Keep the counter order being typed in (no table, not yet paid) in
+    /// this device's books under the signed-in person, so closing the app,
+    /// a crash or a power cut does not lose it. Server devices only: a
+    /// Client's sale is charged on the Server, which cannot clear a Client's
+    /// copy in the same step. Cheap to call often: writes only on a change.
+    fn persist_counter_wip(&mut self) {
+        if self.device_role != DeviceRole::Server {
+            return;
+        }
+        let Some(staff_id) = self.session.as_ref().map(|s| s.id.clone()) else {
+            return;
+        };
+        let json = if self.selected_table_id.is_none() && !self.cart.lines.is_empty() {
+            let wip = CounterWip {
+                snapshot: self.capture_counter_desk_snapshot(),
+                draft_id: self.active_counter_draft_id.clone(),
+            };
+            serde_json::to_string(&wip).unwrap_or_default()
+        } else {
+            String::new()
+        };
+        let key = format!("{staff_id}\n{json}");
+        if self.counter_wip_saved.as_deref() == Some(key.as_str()) {
+            return;
+        }
+        if let Some(store) = self.store.as_ref()
+            && store.save_counter_wip(&staff_id, &json).is_ok()
+        {
+            self.counter_wip_saved = Some(key);
+        }
+    }
+
+    /// After unlock: bring back this person's unfinished counter order on
+    /// this device, if the desk is empty. Never someone else's (the key is
+    /// the person), never another shop's (it lives in that shop's books),
+    /// never a paid one (paying deletes it in the sale's transaction), and
+    /// never a parked draft that has since been paid or discarded.
+    /// Returns true when an order came back.
+    fn restore_counter_wip(&mut self) -> bool {
+        self.counter_wip_saved = None;
+        if self.device_role != DeviceRole::Server
+            || self.selected_table_id.is_some()
+            || !self.cart.lines.is_empty()
+        {
+            return false;
+        }
+        let Some(staff_id) = self.session.as_ref().map(|s| s.id.clone()) else {
+            return false;
+        };
+        let Some(store) = self.store.as_ref() else {
+            return false;
+        };
+        let Some(json) = store.load_counter_wip(&staff_id).ok().flatten() else {
+            return false;
+        };
+        let Ok(wip) = serde_json::from_str::<CounterWip>(&json) else {
+            let _ = store.save_counter_wip(&staff_id, "");
+            return false;
+        };
+        if let Some(id) = wip.draft_id.as_deref() {
+            let open = store
+                .get_counter_draft(id)
+                .ok()
+                .flatten()
+                .is_some_and(|d| d.status == "draft");
+            if !open {
+                let _ = store.save_counter_wip(&staff_id, "");
+                return false;
+            }
+        }
+        if wip.snapshot.cart.lines.is_empty() {
+            return false;
+        }
+        self.apply_counter_desk_snapshot(&wip.snapshot);
+        self.active_counter_draft_id = wip.draft_id;
+        self.counter_wip_saved = Some(format!("{staff_id}\n{json}"));
+        true
     }
 
     fn apply_counter_desk_snapshot(&mut self, snap: &CounterDeskSnapshot) {

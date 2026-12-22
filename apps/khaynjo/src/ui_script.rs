@@ -2246,11 +2246,13 @@ script_mod! {
         View{
             width: Fill height: Fill
             align: Align{x: 0.5 y: 0.5}
+            // 16, not 20: two wide letters ("MA", "MW") were cut by the
+            // 44-48 px circles on cart and category rows.
             thumb_initials := Label{
                 width: Fit height: Fit
                 text: ""
                 draw_text.color: #xffffff
-                draw_text.text_style.font_size: 20.
+                draw_text.text_style.font_size: 16.
             }
         }
         thumb := Image{
@@ -2762,14 +2764,15 @@ script_mod! {
     // the left, name and price on the cream, as many across as fit.
     // Remove / Unavailable / Restore stay on the card (they are the menu's
     // own actions). Fixed height: Overlay+Fit collapses the list.
-    // 200 tall: a two-line dish name ("Butter Chicken", "Mineral Water")
-    // plus price, stock and the Unavailable button. At 176 the name's
-    // second line ran under the price or pushed the button off the card.
+    // 228 tall: a two-line dish name ("Butter Chicken", "Mineral Water")
+    // plus price, stock and a two-line "Mark unavailable" button. At 176
+    // the name's second line ran under the price or pushed the button off
+    // the card; at 200 the wrapped button was cut.
     let MenuCard = View{
-        width: Fill height: 200
+        width: Fill height: 228
         tile := View{
             cursor: MouseCursor.Hand
-            width: Fill height: 200
+            width: Fill height: 228
             flow: Overlay
             RoundedView{
                 width: Fill height: Fill
@@ -2778,7 +2781,7 @@ script_mod! {
                 draw_bg.border_radius: 16.
             }
             View{
-                width: Fill height: 200
+                width: Fill height: 228
                 flow: Right spacing: 0
                 View{
                     width: Fill height: Fill
@@ -2897,11 +2900,14 @@ script_mod! {
                         flow: Right spacing: 8
                         align: Align{y: 0.5}
                         margin: Inset{top: 4.}
+                        // Fill + wrap: "Mark unavailable" (and longer
+                        // languages) wraps inside the card, never past it.
                         sold_out := Button{
-                            text: "Unavailable"
-                            width: Fit height: 28
+                            text: "Mark unavailable"
+                            width: Fill height: Fit
+                            flow: Right{wrap: true}
                             align: Align{x: 0.5 y: 0.5}
-                            padding: Inset{left: 10. right: 10. top: 4. bottom: 4.}
+                            padding: Inset{left: 8. right: 8. top: 5. bottom: 5.}
                             draw_bg +: {
                                 color: #xFFF8F3
                                 color_hover: #xF3E3DA

@@ -441,9 +441,9 @@ impl Widget for MenuList {
         });
         *menu_grid_cols().lock().unwrap() = cols;
         let grid_rows = count.div_ceil(cols.max(1));
-        // MenuCard outer is 212 (200 tile + 12 gap band). PortalList ignores
+        // MenuCard outer is 240 (228 tile + 12 gap band). PortalList ignores
         // layout.spacing between items — the empty band is the visible gap.
-        const ROW: f64 = 212.0;
+        const ROW: f64 = 240.0;
         const GAP: f64 = 0.0;
         let (first, last) = page_window(cx.turtle().pos().y, grid_rows, ROW, GAP);
         let walk = Walk {
@@ -512,7 +512,9 @@ impl Widget for MenuList {
                             cx,
                             &locale::t(
                                 &lang,
-                                if product.available { "sold_out" } else { "restock" },
+                                // An action, never a state: "Unavailable" read as the
+                                // dish already being off (hi "बिक गया").
+                                if product.available { "mark_unavailable" } else { "restock" },
                             ),
                         );
                         tile.button(cx, ids!(remove)).set_visible(cx, true);
@@ -567,8 +569,8 @@ impl Widget for RemovedList {
         });
         *removed_grid_cols().lock().unwrap() = cols;
         let grid_rows = count.div_ceil(cols.max(1));
-        // Same pitch as MenuList (200 tile + 12 gap band).
-        const ROW: f64 = 212.0;
+        // Same pitch as MenuList (228 tile + 12 gap band).
+        const ROW: f64 = 240.0;
         const GAP: f64 = 0.0;
         let walk = Walk {
             height: Size::Fixed(list_content_height(grid_rows, ROW, GAP)),
