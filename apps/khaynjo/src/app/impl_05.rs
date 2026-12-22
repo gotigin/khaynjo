@@ -260,25 +260,49 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         }
     }
 
-    /// Customer / delivery extras under the ticket.
+    /// Customer / delivery extras under the ticket. The customer is
+    /// optional on every bill (credit, delivery or not), so the box shows as
+    /// soon as there is something on the ticket.
     fn paint_ticket_extras(&mut self, cx: &mut Cx) {
-        let (extras, delivery) = {
+        let typed_phone = !self
+            .ui
+            .text_input(cx, ids!(customer_phone_input))
+            .text()
+            .trim()
+            .is_empty();
+        let (extras, delivery, wa_row, wa_on) = {
             let st = app_state().lock().unwrap();
-            let extras = !st.cart.is_empty()
-                && (matches!(st.pay_choice, PayChoice::Credit | PayChoice::Split)
-                    || st.cart.order_type == OrderType::Delivery);
+            let extras = !st.cart.is_empty();
             let delivery = st.cart.order_type == OrderType::Delivery;
-            (extras, delivery)
+            // WhatsApp bills go from the shop device once its number is
+            // connected, to a customer with a phone.
+            let wa_connected = st.device_role != DeviceRole::Client
+                && st.store.as_ref().is_some_and(|s| s.whatsapp_cache().connected);
+            let picked_phone = st
+                .selected_customer_id
+                .as_ref()
+                .and_then(|id| st.customers.iter().find(|c| &c.id == id))
+                .is_some_and(|c| !c.phone.trim().is_empty());
+            let wa_row = extras && wa_connected && (picked_phone || typed_phone);
+            (extras, delivery, wa_row, st.till_wa_bill)
         };
         self.ui.view(cx, ids!(ticket_extras)).set_visible(cx, extras);
         self.ui
             .widget(cx, ids!(delivery_by_input))
             .set_visible(cx, delivery);
+        self.ui.view(cx, ids!(till_wa_row)).set_visible(cx, wa_row);
+        if wa_row {
+            self.paint_choice_pair(cx, ids!(till_wa_off), ids!(till_wa_off_on), !wa_on);
+            self.paint_choice_pair(cx, ids!(till_wa_on), ids!(till_wa_on_on), wa_on);
+        }
         if !delivery {
             self.dismiss_if_fields_focused(cx, &[ids!(delivery_by_input)]);
         }
         if !extras {
-            self.dismiss_if_fields_focused(cx, &[ids!(customer_name_input)]);
+            self.dismiss_if_fields_focused(
+                cx,
+                &[ids!(customer_name_input), ids!(customer_phone_input)],
+            );
         }
     }
 
@@ -390,6 +414,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
             ids!(credit_limit_party),
             ids!(crm_message_input),
             ids!(customer_name_input),
+            ids!(customer_phone_input),
             ids!(day_close_counted_input),
             ids!(delivery_by_input),
             ids!(discount_input),

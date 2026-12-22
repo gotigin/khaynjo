@@ -7907,8 +7907,9 @@ script_mod! {
                                         pay_mix := PayBtn{text: "Take payment"}
                                     }
                                 }
-                                // Rounding note and the customer for credit / delivery:
-                                // only once there is something on the ticket.
+                                // Rounding note and the bill's customer (optional: any
+                                // bill, for credit, delivery or a WhatsApp bill), once
+                                // there is something on the ticket.
                                 ticket_extras := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 10
@@ -7929,8 +7930,29 @@ script_mod! {
                                         }
                                     }
                                     customer_name_suggest := mod.widgets.SuggestList{field: "customer_name"}
+                                    customer_phone_input := FieldInput{empty_text: "Phone"}
                                     customer_use := StackLightBtn{text: "Add / use this name"}
                                     customer_clear := StackLightBtn{text: "Clear customer"}
+                                    // Send this bill on WhatsApp on Take payment: once
+                                    // WhatsApp is connected and the customer has a phone.
+                                    till_wa_row := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 6
+                                        visible: false
+                                        till_wa_label := WrapLabel{width: Fit body: "Send via WhatsApp" font_color: #x260B08 font_size: 14.}
+                                        View{
+                                            width: Fill height: Fit
+                                            flow: Right spacing: 6
+                                            View{width: Fill height: Fit flow: Overlay
+                                                till_wa_off := SegBtn{text: "No"}
+                                                till_wa_off_on := SegBtnOn{text: "No" visible: false}
+                                            }
+                                            View{width: Fill height: Fit flow: Overlay
+                                                till_wa_on := SegBtn{text: "Yes"}
+                                                till_wa_on_on := SegBtnOn{text: "Yes" visible: false}
+                                            }
+                                        }
+                                    }
                                     customers_empty_hint := WrapLabel{
                                         body: "Saved customers show up here for quick pick."
                                         font_color: #x260B08

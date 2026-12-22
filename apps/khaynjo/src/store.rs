@@ -160,6 +160,8 @@ pub use photos::{cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, Local
 mod ops;
 #[path = "store_whatsapp.rs"]
 mod whatsapp;
+#[path = "store_till_customer.rs"]
+pub mod till_customer;
 #[path = "store_sms.rs"]
 mod sms;
 #[path = "store_counter_drafts.rs"]
