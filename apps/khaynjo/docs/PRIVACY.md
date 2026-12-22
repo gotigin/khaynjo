@@ -17,7 +17,7 @@ devices where you install Khaynjo**.
 - You do **not** need a Khaynjo Cloud account to use the app locally.
 - We do **not** require cloud sync for billing or day-to-day till use.
 - Optional **Khaynjo Cloud** (live sync with a yearly quota + speed you
-  configure, or a Custom quote — see [`CLOUD.md`](CLOUD.md) and
+  configure, or a Custom quote — see [`CLOUD.md`](https://github.com/gotigin/khaynjo/blob/main/apps/khaynjo/docs/CLOUD.md) and
   [khaynjo.com/shop](https://khaynjo.com/shop)) is separate and opt-in.
 
 ## What the app stores

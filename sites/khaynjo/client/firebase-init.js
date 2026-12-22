@@ -61,32 +61,30 @@ function chipLabel(user) {
   return "Account";
 }
 
-/** Keep `#auth=XX` in the hash so Makepad wasm can show the Login chip (no web-sys).
- * The address is rewritten in place: a sign-in adds no history entry. (After
- * the page's load, `location.hash =` adds one — on `/account?checkout=…` the
- * entry below would still ask for that checkout, and Back + reload would pay
- * it again; and a sign-in's "back to where you came from" would only undo
- * the hash.) replaceState fires no hashchange, so it is fired by hand for
- * Makepad, as lang-nav.js does. */
+/** Tell the Makepad home page (canvas, no web-sys) who is signed in: a
+ * one-off `auth=XX` segment in the hash (`auth=-` for signed out), with a
+ * hashchange fired by hand (replaceState fires none). The canvas reads it,
+ * remembers it and takes it out of the address again at once, so the
+ * address bar keeps only what the visitor opened (owner, 2026-12-22: a plain
+ * visit to khaynjo.com must stay khaynjo.com). Nothing is written on the HTML
+ * pages (privacy, terms, account, shop): they draw the chip themselves. */
+let authAnnounced = false;
+function isMakepadHome() {
+  return typeof document !== "undefined" && !document.querySelector(".topnav, .topbar");
+}
 function syncAuthHash(label) {
-  if (typeof location === "undefined") return;
-  const raw = String(location.hash || "").replace(/^#/, "");
-  const parts = raw
+  if (typeof location === "undefined" || !isMakepadHome()) return;
+  // Signed out with nothing said before: the canvas already shows Login.
+  if (!label && !authAnnounced) return;
+  authAnnounced = authAnnounced || !!label;
+  const parts = String(location.hash || "")
+    .replace(/^#/, "")
     .split("&")
     .map((p) => p.trim())
     .filter((p) => p && !/^auth=/i.test(p));
-  if (label) {
-    parts.push("auth=" + encodeURIComponent(label));
-  }
-  const nextBody = parts.join("&");
-  const next = nextBody ? "#" + nextBody : "";
-  if ((location.hash || "") === next) return;
+  parts.push("auth=" + (label ? encodeURIComponent(label) : "-"));
   try {
-    if (nextBody) {
-      history.replaceState(history.state, "", location.pathname + location.search + next);
-    } else {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
+    history.replaceState(history.state, "", location.pathname + location.search + "#" + parts.join("&"));
     try {
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     } catch (__) {
@@ -154,27 +152,6 @@ function publishAuthChip(user) {
   } catch (_) {}
 }
 
-// Re-attach auth= after other hash bridges (#lang / #authmenu) clear themselves.
-if (typeof window !== "undefined") {
-  window.addEventListener("hashchange", () => {
-    try {
-      const hash = location.hash || "";
-      // Let lang / auth-menu handlers run first; do not fight them mid-open.
-      if (/(?:^|[&#])lang(?:&|$)/.test(hash) || /(?:^|[&#])authmenu(?:&|$)/.test(hash)) {
-        return;
-      }
-      const raw = localStorage.getItem("khaynjo.auth.chip");
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      const label = parsed && parsed.label ? String(parsed.label) : "";
-      if (!label) return;
-      if (!/auth=/i.test(hash)) {
-        syncAuthHash(label);
-      }
-    } catch (_) {}
-  });
-}
-
 if (typeof window !== "undefined") {
   window.__SITE_AUTH__ = auth;
   window.__SITE_APP__ = app;
@@ -188,7 +165,7 @@ if (typeof window !== "undefined") {
   window.__SITE_REGISTER_EMAIL__ = (email, password) =>
     createUserWithEmailAndPassword(auth, email, password);
 
-  // Paint chip hash immediately from a prior session (before Auth finishes).
+  // Tell the canvas at once who was signed in last time (before Auth finishes).
   try {
     const raw = localStorage.getItem("khaynjo.auth.chip");
     if (raw) {

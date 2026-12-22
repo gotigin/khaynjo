@@ -32,7 +32,7 @@ Support: [support@gotigin.com](mailto:support@gotigin.com)
 Paid Khaynjo cloud (configured live cloud with quota + speed), Custom, and
 similar prepaid Khaynjo cloud purchases are **prepaid for the stated term**.
 Commercial shape:
-[`CLOUD.md`](CLOUD.md) / [`docs/CLOUD_PLANS.md`](../../../docs/CLOUD_PLANS.md).
+[`CLOUD.md`](https://github.com/gotigin/khaynjo/blob/main/apps/khaynjo/docs/CLOUD.md) / [`docs/CLOUD_PLANS.md`](https://github.com/gotigin/khaynjo/blob/main/docs/CLOUD_PLANS.md).
 Unless mandatory law requires otherwise, that purchase is not unwound
 mid-term by a self-serve cancel or automatic refund. You keep the
 entitlement you paid for through that term (subject to the Khaynjo /
