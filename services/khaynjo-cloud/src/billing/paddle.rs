@@ -207,8 +207,8 @@ pub(crate) fn checkout_items(
                 "currency_code": "INR"
             },
             "tax_mode": "external",
-            // One year for one shop: the buyer cannot change the quantity
-            // in Paddle's window (2 would charge twice for one year).
+            // One year for one shop: Paddle's checkout must not offer a
+            // quantity box, or a buyer pays twice for the same year.
             "quantity": { "minimum": 1, "maximum": 1 }
         }
     }]))
@@ -436,7 +436,12 @@ mod tests {
         );
         assert_eq!(price["tax_mode"], "external", "the amount must be tax exclusive: {items}");
         assert_eq!(price["name"], "Live cloud · 40 GB · 1 year");
-        assert_eq!(price["quantity"], serde_json::json!({ "minimum": 1, "maximum": 1 }));
+        assert_eq!(
+            price["quantity"],
+            serde_json::json!({ "minimum": 1, "maximum": 1 }),
+            "the buyer could change the quantity and pay for one year twice: {items}"
+        );
+        assert_eq!(items[0]["quantity"], 1);
 
         // Without the product it is not sold — never at the catalog price.
         let err = checkout_items(None, &live, 1_234_500, Some(40), Some(7.5))
