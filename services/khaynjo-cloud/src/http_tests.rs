@@ -93,7 +93,9 @@ impl Api {
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
         tokio::spawn(async move {
-            axum::serve(listener, crate::app(state)).await.unwrap();
+            // As `main` serves it: the connection's own address is known.
+            let app = crate::app(state).into_make_service_with_connect_info::<std::net::SocketAddr>();
+            axum::serve(listener, app).await.unwrap();
         });
         Api {
             base,
@@ -3019,4 +3021,113 @@ async fn pg_a_second_account_reaches_nothing_of_the_first_accounts_shop() {
     let (status, body, _) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), first, vec![]).await;
     assert_eq!((status, body.len()), (200, 100), "the first account's photo is gone");
     assert_eq!(api.shop_row(shop).await.0.as_deref(), Some("Shop"));
+}
+
+/// A stand-in for Paddle's `GET /ips`: answers `list` (or 500 when `None`),
+/// and counts the requests.
+async fn fake_paddle_ips(list: Option<Vec<&'static str>>) -> (String, Arc<AtomicUsize>) {
+    use axum::response::IntoResponse;
+    let asked = Arc::new(AtomicUsize::new(0));
+    let counter = asked.clone();
+    let app = axum::Router::new().route(
+        "/ips",
+        axum::routing::get(move || {
+            let counter = counter.clone();
+            let list = list.clone();
+            async move {
+                counter.fetch_add(1, Ordering::SeqCst);
+                match list {
+                    Some(list) => axum::Json(json!({ "data": { "ipv4_cidrs": list } })).into_response(),
+                    None => axum::http::StatusCode::INTERNAL_SERVER_ERROR.into_response(),
+                }
+            }
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    (base, asked)
+}
+
+/// A signed Paddle webhook that arrives through the load balancer:
+/// `forwarded` is the `X-Forwarded-For` the balancer passes on.
+async fn webhook_from(api: &Api, secret: &str, forwarded: &str, body: &str) -> Got {
+    let ts = Utc::now().timestamp();
+    let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes()).unwrap();
+    mac.update(format!("{ts}:{body}").as_bytes());
+    let signature = format!("ts={ts};h1={}", hex::encode(mac.finalize().into_bytes()));
+    api.send_raw(
+        "POST",
+        "/v1/billing/webhooks/paddle",
+        &[("Paddle-Signature", signature.as_str()), ("X-Forwarded-For", forwarded)],
+        body,
+    )
+    .await
+}
+
+/// Only Paddle's own addresses, as its `/ips` lists them, may deliver a
+/// webhook; the signature is still checked; a sender that wrote a Paddle
+/// address into `X-Forwarded-For` itself is judged by the address the load
+/// balancer appended; and when the list cannot be had the signature alone
+/// decides, so no real payment is lost to it.
+#[tokio::test]
+#[ignore = "needs KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_paddle_webhook_only_from_paddle_ips() {
+    let secret = "pdl_ntfsec_ipgate";
+    let event = || json!({ "event_id": format!("evt_{}", Uuid::new_v4().simple()), "event_type": "subscription.created", "data": {} }).to_string();
+    let (paddle, asked) = fake_paddle_ips(Some(vec!["34.232.58.13/32", "52.11.166.252/32"])).await;
+    let api = Api::start(&[
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "sandbox"),
+        ("PADDLE_WEBHOOK_SECRET", secret),
+        ("PADDLE_API_BASE", paddle.as_str()),
+        ("PADDLE_WEBHOOK_IP_CHECK", "1"),
+    ])
+    .await;
+
+    let got = webhook_from(&api, secret, "34.232.58.13", &event()).await;
+    assert_eq!(got.0, 200, "a listed sender: {}", got.1);
+    assert_eq!(asked.load(Ordering::SeqCst), 1, "the list was fetched once");
+    let got = webhook_from(&api, secret, "52.11.166.252", &event()).await;
+    assert_eq!(got.0, 200, "a listed sender: {}", got.1);
+    assert_eq!(asked.load(Ordering::SeqCst), 1, "and kept, not fetched for every webhook");
+
+    // Signed, but not from Paddle: refused. (The list was fetched under a
+    // minute ago, so it is not asked for again; `paddle_ips` tests the
+    // fetch-again for an unknown sender.)
+    refused("a signed webhook from an unlisted sender", webhook_from(&api, secret, "203.0.113.9", &event()).await, 403, "not_paddle_sender");
+    // A Paddle address written by the caller comes before the one the balancer appended.
+    refused("a forged X-Forwarded-For", webhook_from(&api, secret, "34.232.58.13, 203.0.113.9", &event()).await, 403, "not_paddle_sender");
+    assert_eq!(asked.load(Ordering::SeqCst), 1, "Paddle is not asked again within a minute");
+    // A listed sender still needs the signature.
+    refused("a listed sender with a wrong signature", webhook_from(&api, "pdl_ntfsec_other", "34.232.58.13", &event()).await, 400, "bad_request");
+
+    // Paddle's list cannot be had: the signature decides, as before.
+    let (down, down_asked) = fake_paddle_ips(None).await;
+    let api = Api::start(&[
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "sandbox"),
+        ("PADDLE_WEBHOOK_SECRET", secret),
+        ("PADDLE_API_BASE", down.as_str()),
+        ("PADDLE_WEBHOOK_IP_CHECK", "1"),
+    ])
+    .await;
+    let got = webhook_from(&api, secret, "203.0.113.9", &event()).await;
+    assert_eq!(got.0, 200, "no list: a signed webhook is taken: {}", got.1);
+    assert_eq!(down_asked.load(Ordering::SeqCst), 1);
+    refused("no list: an unsigned webhook", webhook_from(&api, "pdl_ntfsec_other", "203.0.113.9", &event()).await, 400, "bad_request");
+
+    // Switched off: no list is asked for.
+    let (off, off_asked) = fake_paddle_ips(Some(vec!["34.232.58.13/32"])).await;
+    let api = Api::start(&[
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "sandbox"),
+        ("PADDLE_WEBHOOK_SECRET", secret),
+        ("PADDLE_API_BASE", off.as_str()),
+        ("PADDLE_WEBHOOK_IP_CHECK", "0"),
+    ])
+    .await;
+    let got = webhook_from(&api, secret, "203.0.113.9", &event()).await;
+    assert_eq!(got.0, 200, "gate off: {}", got.1);
+    assert_eq!(off_asked.load(Ordering::SeqCst), 0);
 }

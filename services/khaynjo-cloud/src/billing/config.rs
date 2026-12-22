@@ -85,6 +85,10 @@ pub struct BillingConfig {
     /// `from_env_map`), so no test can reach Paddle; the service never reads
     /// it from the environment.
     pub paddle_api_base: String,
+    /// Paddle's list of webhook senders (`{paddle_api_base}/ips`); `None`:
+    /// the signature alone decides (`PADDLE_WEBHOOK_IP_CHECK=0`, or a test
+    /// that did not ask for it). See `paddle_ips`.
+    pub paddle_ips: Option<super::paddle_ips::PaddleIps>,
 }
 
 impl BillingConfig {
@@ -246,6 +250,17 @@ fn build_config(map: Option<HashMap<String, String>>) -> BillingConfig {
         _ => Provider::Paddle,
     };
 
+    let paddle_api_base = test_paddle_api_base(&map)
+        .unwrap_or_else(|| mode.paddle_api_base().to_string());
+    // On unless switched off. A test turns it on itself (its Paddle is a
+    // loopback stand-in), so no other test asks the network for the list.
+    let ip_check = match lookup("PADDLE_WEBHOOK_IP_CHECK") {
+        Some(v) => truthy(&v.to_ascii_lowercase()),
+        None => map.is_none(),
+    };
+    let paddle_ips = ip_check
+        .then(|| super::paddle_ips::PaddleIps::new(format!("{paddle_api_base}/ips")));
+
     BillingConfig {
         enabled,
         mode,
@@ -261,8 +276,8 @@ fn build_config(map: Option<HashMap<String, String>>) -> BillingConfig {
         paddle_webhook_secret,
         paddle_client_token,
         paddle_product_id: lookup("PADDLE_PRODUCT_ID"),
-        paddle_api_base: test_paddle_api_base(&map)
-            .unwrap_or_else(|| mode.paddle_api_base().to_string()),
+        paddle_api_base,
+        paddle_ips,
     }
 }
 
