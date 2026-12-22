@@ -329,6 +329,14 @@ struct AppState {
     dish_picks: Vec<DishPick>,
     /// Bumped whenever `dish_picks` is rebuilt, so the list scrolls to the top.
     dish_picks_rev: u64,
+    /// Menu → Photo → Food photos: the bundled photo grid under the item
+    /// photo (see `food_photos`). Open or not, the category chip picked
+    /// (`None` = all), the photos it lists, and a revision bumped on every
+    /// new list so it scrolls to the top.
+    food_photos_open: bool,
+    food_photo_cat: Option<usize>,
+    food_photo_hits: Vec<usize>,
+    food_photo_rev: u64,
     /// Category picker under the item form's Category field (same shape as
     /// the item picker: open/closed, rows, scroll-to-top revision).
     category_picker_open: bool,

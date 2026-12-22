@@ -5378,6 +5378,82 @@ script_mod! {
         }
     }
 
+    // Food photos grid tile: the photo over its name. The whole tile taps.
+    // Fixed height — must match FOOD_ROW_H in widgets/pick_lists.rs.
+    let FoodTile = View{
+        width: Fill height: 176
+        tile := View{
+            cursor: MouseCursor.Hand
+            width: Fill height: 176
+            flow: Down spacing: 4
+            View{
+                width: Fill height: 120
+                flow: Overlay
+                RoundedView{
+                    width: Fill height: Fill
+                    align: Align{x: 0.5 y: 0.5}
+                    draw_bg.color: #xB43A12
+                    draw_bg.color_2: #x69090C
+                    draw_bg.border_radius: 12.
+                    thumb_initials := Label{
+                        width: Fit height: Fit
+                        text: ""
+                        draw_text.color: #xFFFFFF
+                        draw_text.text_style.font_size: 18.
+                    }
+                }
+                thumb := Image{
+                    width: Fill height: Fill
+                    fit: ImageFit.CropToFill
+                    visible: false
+                    draw_bg +: {
+                        radius: uniform(12.0)
+                        pixel: fn() {
+                            let sdf = Sdf2d.viewport(self.pos * self.rect_size)
+                            sdf.box(0., 0., self.rect_size.x, self.rect_size.y, self.radius)
+                            sdf.fill(self.get_color())
+                            return sdf.result
+                        }
+                    }
+                }
+            }
+            title := Label{
+                width: Fill
+                text: ""
+                flow: Right{wrap: true}
+                max_lines: 2
+                text_overflow: Ellipsis
+                draw_text.color: #x260B08
+                draw_text.text_style.font_size: 12.
+            }
+        }
+    }
+
+    mod.widgets.FoodPhotoGridBase = #(FoodPhotoGrid::register_widget(vm))
+    mod.widgets.FoodPhotoGrid = set_type_default() do mod.widgets.FoodPhotoGridBase{
+        width: Fill height: Fit
+        margin: Inset{top: 4. bottom: 4.}
+        list := PortalList{
+            width: Fill height: Fill
+            spacing: 10
+            drag_scrolling: true
+            mouse_drag_scrolling: true
+            scroll_bar: ScrollBar{bar_size: 6.}
+            Item := View{
+                width: Fill height: Fit
+                flow: Right spacing: 10
+                padding: Inset{right: 14.}
+                texture_caching: false
+                c0 := FoodTile{}
+                c1 := FoodTile{}
+                c2 := FoodTile{}
+                c3 := FoodTile{}
+                c4 := FoodTile{}
+                c5 := FoodTile{}
+            }
+        }
+    }
+
     mod.widgets.CategoryListBase = #(CategoryList::register_widget(vm))
     mod.widgets.CategoryList = set_type_default() do mod.widgets.CategoryListBase{
         width: Fill height: Fit
@@ -8863,7 +8939,146 @@ script_mod! {
                                 }
                                 ActionStack{
                                     image_clear := RowSecondaryBtn{text: "Clear photo"}
-                                    image_pick := RowPrimaryBtn{text: "Pick photo"}
+                                    image_pick := RowSecondaryBtn{text: "From my device"}
+                                    image_food := RowPrimaryBtn{text: "Food photos"}
+                                }
+                                // Food photos carried in the app (food_photos.rs): search, a
+                                // category strip and a grid; a tap puts the photo on the item.
+                                food_photos_panel := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 8
+                                    visible: false
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right spacing: 0
+                                        align: Align{y: 0.5}
+                                        h_food_photos := WrapLabel{
+                                            width: Fit
+                                            body: "Food photos"
+                                            font_color: #x260B08
+                                            font_size: 15.
+                                        }
+                                        food_photos_help := InfoHelp{
+                                            tip: "Photos of 1,459 dishes, inside the app: no internet needed. Tap one to put it on this item."
+                                        }
+                                    }
+                                    food_photos_search := FieldInput{empty_text: "Search food photos"}
+                                    food_photos_cats := ChipStrip{
+                                        ChipStripRow{
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_0 := ChipBtn{text: " "}
+                                                fp_cat_0_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_1 := ChipBtn{text: " "}
+                                                fp_cat_1_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_2 := ChipBtn{text: " "}
+                                                fp_cat_2_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_3 := ChipBtn{text: " "}
+                                                fp_cat_3_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_4 := ChipBtn{text: " "}
+                                                fp_cat_4_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_5 := ChipBtn{text: " "}
+                                                fp_cat_5_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_6 := ChipBtn{text: " "}
+                                                fp_cat_6_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_7 := ChipBtn{text: " "}
+                                                fp_cat_7_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_8 := ChipBtn{text: " "}
+                                                fp_cat_8_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_9 := ChipBtn{text: " "}
+                                                fp_cat_9_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_10 := ChipBtn{text: " "}
+                                                fp_cat_10_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_11 := ChipBtn{text: " "}
+                                                fp_cat_11_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_12 := ChipBtn{text: " "}
+                                                fp_cat_12_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_13 := ChipBtn{text: " "}
+                                                fp_cat_13_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_14 := ChipBtn{text: " "}
+                                                fp_cat_14_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_15 := ChipBtn{text: " "}
+                                                fp_cat_15_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_16 := ChipBtn{text: " "}
+                                                fp_cat_16_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_17 := ChipBtn{text: " "}
+                                                fp_cat_17_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_18 := ChipBtn{text: " "}
+                                                fp_cat_18_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_19 := ChipBtn{text: " "}
+                                                fp_cat_19_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_20 := ChipBtn{text: " "}
+                                                fp_cat_20_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_21 := ChipBtn{text: " "}
+                                                fp_cat_21_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_22 := ChipBtn{text: " "}
+                                                fp_cat_22_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_23 := ChipBtn{text: " "}
+                                                fp_cat_23_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_24 := ChipBtn{text: " "}
+                                                fp_cat_24_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_25 := ChipBtn{text: " "}
+                                                fp_cat_25_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                        }
+                                    }
+                                    food_photos_empty := WrapLabel{
+                                        body: "No food photo matches. Try another word or category."
+                                        font_color: #x6B4A3F
+                                        font_size: 13.
+                                        visible: false
+                                    }
+                                    food_photo_grid := mod.widgets.FoodPhotoGrid{}
+                                    food_photos_close := RowSecondaryBtn{text: "Close food photos"}
                                 }
                                 // Add / Save closes the form, after every field
                                 // and the photo — the last thing the owner does.

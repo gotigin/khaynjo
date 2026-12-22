@@ -4695,6 +4695,7 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(image_pick)).clicked(actions) {
             self.image_pick_file(cx);
         }
+        self.food_photo_actions(cx, actions);
         // Menu window dish taps: answered first, in `menu_pick_card_tap`
         // (top of this function), before the lookups below.
         if let Some(text) = self.ui.text_input(cx, ids!(menu_list_search)).changed(actions) {
@@ -4886,8 +4887,12 @@ impl MatchEvent for App {
                                 ],
                             )
                             .set_id(live_id!(category_photo_pick));
-                        cx.open_select_file_dialog(dialog);
-                        self.set_status(cx, "Opening photo picker…");
+                        if file_chooser_missing() {
+                            self.set_status(cx, "No file chooser on this computer. Install zenity, or use Food photos.");
+                        } else {
+                            cx.open_select_file_dialog(dialog);
+                            self.set_status(cx, "Opening photo picker…");
+                        }
                     }
                 }
             }

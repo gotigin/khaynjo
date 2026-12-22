@@ -237,6 +237,10 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
     }
 
     fn image_pick_file(&mut self, cx: &mut Cx) {
+        if file_chooser_missing() {
+            self.set_status(cx, "No file chooser on this computer. Install zenity, or use Food photos.");
+            return;
+        }
         // Native picker on every OS (Android SAF included). Do not use rfd —
         // it is desktop-only and left Android with a stub message.
         let dialog = FileDialog::new()
@@ -620,13 +624,162 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
         }
     }
 
+    /// Menu → Photo → Food photos: open / close the grid, search, pick a
+    /// category, and a tap on a tile puts that photo on the item, the same
+    /// way a photo picked from the device does (saved with Add / Save).
+    fn food_photo_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        let mut changed = false;
+        if self.ui.button(cx, ids!(image_food)).clicked(actions) {
+            let open = app_state().lock().unwrap().food_photos_open;
+            if open {
+                app_state().lock().unwrap().food_photos_open = false;
+            } else {
+                // Start from the dish name typed so far, when a photo has it.
+                let name = self.ui.text_input(cx, ids!(menu_name_input)).text();
+                let query = {
+                    let mut st = app_state().lock().unwrap();
+                    st.food_photos_open = true;
+                    st.dish_picker_open = false;
+                    st.category_picker_open = false;
+                    st.suggest_open = None;
+                    st.food_photo_cat = None;
+                    st.refresh_food_photos(&name);
+                    if st.food_photo_hits.is_empty() {
+                        st.refresh_food_photos("");
+                        String::new()
+                    } else {
+                        name.trim().to_string()
+                    }
+                };
+                self.ui.text_input(cx, ids!(food_photos_search)).set_text(cx, &query);
+            }
+            changed = true;
+        }
+        if self.ui.button(cx, ids!(food_photos_close)).clicked(actions) {
+            app_state().lock().unwrap().food_photos_open = false;
+            changed = true;
+        }
+        if let Some(text) = self.ui.text_input(cx, ids!(food_photos_search)).changed(actions) {
+            app_state().lock().unwrap().refresh_food_photos(&text);
+            changed = true;
+        }
+        let chips: [(&[LiveId], &[LiveId]); 26] = food_photo_chip_ids();
+        for (i, (off, on)) in chips.iter().enumerate() {
+            if self.ui.button(cx, off).clicked(actions) || self.ui.button(cx, on).clicked(actions) {
+                let query = self.ui.text_input(cx, ids!(food_photos_search)).text();
+                let mut st = app_state().lock().unwrap();
+                st.food_photo_cat = i.checked_sub(1);
+                st.refresh_food_photos(&query);
+                changed = true;
+            }
+        }
+        // A tap on a tile (the whole tile is the target).
+        let picked = {
+            let widget = self.ui.widget(cx, ids!(food_photo_grid));
+            let list = widget.portal_list(cx, ids!(list));
+            let cols = (*food_grid_cols().lock().unwrap()).max(1);
+            let slots: [&[LiveId]; 6] = [ids!(c0), ids!(c1), ids!(c2), ids!(c3), ids!(c4), ids!(c5)];
+            let mut picked = None;
+            for (grid_row, item) in list.items_with_actions(actions) {
+                for (col, path) in slots.iter().enumerate().take(cols) {
+                    let tapped = item
+                        .widget(cx, path)
+                        .view(cx, ids!(tile))
+                        .finger_up(actions)
+                        .is_some_and(finger_up_is_tap);
+                    if tapped {
+                        picked = app_state().lock().unwrap().food_photo_hits.get(grid_row * cols + col).copied();
+                    }
+                }
+            }
+            picked
+        };
+        if let Some(index) = picked {
+            match food_photos::file_for(index, &food_photo_dir()) {
+                Ok(file) => {
+                    invalidate_image_loads_for_path(&file);
+                    let name = food_photos::all()
+                        .get(index)
+                        .map(|p| food_photos::dish_name(p.slug))
+                        .unwrap_or_default();
+                    {
+                        let mut st = app_state().lock().unwrap();
+                        st.draft_image_key = Some(format!("pending_custom:{}", file.display()));
+                        st.food_photos_open = false;
+                    }
+                    let lang = app_state().lock().unwrap().locale.language.clone();
+                    // No name typed yet: the dish's name is a fair start
+                    // (the owner can still change it before saving).
+                    let name_input = self.ui.text_input(cx, ids!(menu_name_input));
+                    if name_input.text().trim().is_empty() {
+                        name_input.set_text(cx, &name);
+                    }
+                    self.set_status(cx, locale::t(&lang, "fp_picked").replace("{name}", &name));
+                }
+                Err(e) => self.set_status(cx, e),
+            }
+            changed = true;
+            self.ui.widget(cx, ids!(draft_preview)).redraw(cx);
+        }
+        if changed {
+            self.sync_chrome(cx);
+            self.ui.widget(cx, ids!(food_photo_grid)).redraw(cx);
+        }
+    }
+
+    /// Paint the food photo panel: open or not, words in the shop's
+    /// language, which category chip is on, and the "no match" line.
+    fn paint_food_photos(&mut self, cx: &mut Cx) {
+        let (open, cat, empty, lang) = {
+            let st = app_state().lock().unwrap();
+            (st.food_photos_open, st.food_photo_cat, st.food_photo_hits.is_empty(), st.locale.language.clone())
+        };
+        let s = |key: &str| locale::t(&lang, key);
+        self.ui.view(cx, ids!(food_photos_panel)).set_visible(cx, open);
+        self.ui.button(cx, ids!(image_pick)).set_text(cx, &s("fp_from_device"));
+        self.ui.button(cx, ids!(image_food)).set_text(cx, &s("fp_food_photos"));
+        if !open {
+            return;
+        }
+        self.ui.widget(cx, ids!(h_food_photos)).set_text(cx, &plain_display_text(&s("fp_food_photos")));
+        self.ui
+            .widget(cx, ids!(food_photos_help))
+            .as_info_help()
+            .set_tip(&plain_display_text(&s("fp_help")));
+        self.ui
+            .text_input(cx, ids!(food_photos_search))
+            .set_empty_text(cx, s("fp_search"));
+        self.ui.widget(cx, ids!(food_photos_empty)).set_text(cx, &plain_display_text(&s("fp_none")));
+        self.ui.widget(cx, ids!(food_photos_empty)).set_visible(cx, empty);
+        self.ui.button(cx, ids!(food_photos_close)).set_text(cx, &s("fp_close"));
+        for (i, (off, on)) in food_photo_chip_ids().iter().enumerate() {
+            let label = match i.checked_sub(1) {
+                None => s("fp_all"),
+                Some(c) => food_photos::CATEGORIES.get(c).map(|(_, key)| s(key)).unwrap_or_default(),
+            };
+            let active = cat == i.checked_sub(1);
+            self.ui.button(cx, off).set_text(cx, &label);
+            self.ui.button(cx, on).set_text(cx, &label);
+            self.ui.button(cx, off).set_visible(cx, !active);
+            self.ui.button(cx, on).set_visible(cx, active);
+        }
+    }
+
     fn on_item_photo_picked(&mut self, cx: &mut Cx, path: PathBuf) {
         match self.materialize_picked_file(cx, &path) {
             Ok(file) => {
                 invalidate_image_loads_for_path(&file);
                 app_state().lock().unwrap().draft_image_key =
                     Some(format!("pending_custom:{}", file.display()));
-                self.set_status(cx, format!("Photo selected: {}", file.display()));
+                // The file's name, not its whole path (a folder path read as
+                // noise on the status line, found 2026-12-22). Android's
+                // picker gives a content:// address: the copy's name then.
+                let picked = if path.to_string_lossy().starts_with("content://") { &file } else { &path };
+                let name = picked
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                self.set_status(cx, format!("Photo selected: {name}"));
             }
             Err(e) => self.set_status(cx, e),
         }

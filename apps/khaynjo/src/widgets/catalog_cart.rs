@@ -40,7 +40,11 @@ impl Widget for CategoryList {
                     item.widget(cx, ids!(label))
                         .set_text(cx, &plain_display_text(&cat.name));
                     paint_first_alias(cx, &item, cat.first_alias().as_deref());
-                    item.button(cx, ids!(pick)).set_text(cx, &locale::t(&app_state().lock().unwrap().locale.language, "use"));
+                    let lang = app_state().lock().unwrap().locale.language.clone();
+                    item.button(cx, ids!(pick)).set_text(cx, &locale::t(&lang, "use"));
+                    // The row's own photo button, in the shop's language
+                    // (it stayed "Photo" in Hindi, found 2026-12-22).
+                    item.button(cx, ids!(photo)).set_text(cx, &locale::t(&lang, "photo"));
                     item.draw_all_unscoped(cx);
                 }
                 if count > 0 {

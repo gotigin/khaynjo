@@ -142,6 +142,10 @@ impl AppState {
             dish_picker_open: false,
             dish_picks: Vec::new(),
             dish_picks_rev: 0,
+            food_photos_open: false,
+            food_photo_cat: None,
+            food_photo_hits: Vec::new(),
+            food_photo_rev: 0,
             category_picker_open: false,
             category_picks: Vec::new(),
             category_picks_rev: 0,
@@ -2385,6 +2389,18 @@ impl AppState {
     /// Rebuild the item picker's rows for what is typed in the name field:
     /// your own name first (when something is typed), then matching items
     /// already on your menu.
+    /// Rebuild the food photo grid for a search and the chosen category.
+    fn refresh_food_photos(&mut self, query: &str) {
+        let lang = self.locale.language.clone();
+        let label = |folder: &str| {
+            food_photos::category_key(folder)
+                .map(|key| locale::t(&lang, key))
+                .unwrap_or_default()
+        };
+        self.food_photo_hits = food_photos::search(query, self.food_photo_cat, &label);
+        self.food_photo_rev = self.food_photo_rev.wrapping_add(1);
+    }
+
     fn refresh_dish_picks(&mut self, query: &str) {
         let query = query.trim();
         let mut picks = Vec::new();
@@ -2865,6 +2881,7 @@ impl AppState {
         self.menu_list_filter.clear();
         self.dish_picker_open = false;
         self.dish_picks.clear();
+        self.food_photos_open = false;
         self.category_picker_open = false;
         self.category_picks.clear();
         self.menu_pick_open = false;
