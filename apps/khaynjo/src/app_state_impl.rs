@@ -2805,6 +2805,82 @@ impl AppState {
         Ok(())
     }
 
+    /// What a cloud sign-in may do for the open shop (`cloud_auth::lock_sign_in`),
+    /// from who is unlocked here, the shop's link, what the books remember
+    /// of its cloud owner, and the account's own list of cloud shops. Also
+    /// the books it was decided for. Tested without a Makepad `Cx`.
+    fn cloud_sign_in_verdict(
+        &self,
+        bootstrap: &cloud_api::CloudBootstrap,
+    ) -> Result<(cloud_auth::LockSignIn, PathBuf), String> {
+        if self.pin_reset_required {
+            return Err("Owner must set a new PIN first".into());
+        }
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+        let books = store.db_path().to_path_buf();
+        let linked = store.cloud_firebase_uid().ok().flatten().unwrap_or_default();
+        let owner_unlocked = self.session.as_ref().is_some_and(|m| m.is_owner());
+        let uid = bootstrap.session.local_id.trim();
+        let books_id = store.books_id().unwrap_or_default();
+        let account_owns = !books_id.trim().is_empty()
+            && bootstrap
+                .shops
+                .as_ref()
+                .is_some_and(|list| list.iter().any(|s| s.books_id.trim() == books_id.trim()));
+        let other_owner = store.cloud_refused(uid).unwrap_or(false)
+            || store
+                .cloud_owner()
+                .ok()
+                .flatten()
+                .is_some_and(|(owner, _)| !uid.is_empty() && owner.trim() != uid);
+        let is_client = self.device_role == DeviceRole::Client || local_servers::is_client_books(&books);
+        Ok((
+            cloud_auth::lock_sign_in(
+                is_client,
+                &linked,
+                uid,
+                owner_unlocked,
+                cloud_auth::ShopOwnership { account_owns, other_owner },
+            ),
+            books,
+        ))
+    }
+
+    /// The words for `LockSignIn::OtherAccountsShop`, in the till's
+    /// language: whose shop this is (when the books know), that nothing
+    /// changed, and which buttons lead to the signed-in account's own shop.
+    fn other_accounts_shop_line(&self, bootstrap: &cloud_api::CloudBootstrap) -> String {
+        let user = bootstrap
+            .me
+            .email
+            .clone()
+            .or_else(|| bootstrap.session.email.clone())
+            .filter(|e| !e.trim().is_empty())
+            .unwrap_or_else(|| bootstrap.me.username.clone());
+        let store = self.store.as_ref();
+        let owner = store
+            .and_then(|s| s.cloud_owner().ok().flatten())
+            .and_then(|(_, email)| email)
+            .or_else(|| {
+                // Linked to another account: that account's email.
+                store
+                    .filter(|s| {
+                        s.cloud_firebase_uid().ok().flatten().is_some_and(|l| {
+                            !l.trim().is_empty() && l.trim() != bootstrap.session.local_id.trim()
+                        })
+                    })
+                    .and_then(|s| s.cloud_email().ok().flatten())
+            })
+            .filter(|e| !e.trim().is_empty() && e.trim() != user.trim());
+        let owner = owner.unwrap_or_else(|| self.t("cloud_another_account"));
+        self.t(cloud_auth::KEY_OTHER_ACCOUNTS_SHOP)
+            .replace("{owner}", &owner)
+            .replace("{user}", &user)
+            .replace("{back}", &self.t("back"))
+            .replace("{create}", &self.t("create_new_server"))
+            .replace("{restore}", &self.t("setup_cloud_restore"))
+    }
+
     /// Sign-in `ticket` was answered. Whatever the answer, the typed password
     /// goes. True only when the answer may still be decided: it is the
     /// sign-in the screen waits for (the latest, not cancelled, not decided

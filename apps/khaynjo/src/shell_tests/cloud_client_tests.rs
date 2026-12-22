@@ -157,7 +157,7 @@ mod cloud_client_tests {
         assert_eq!(target(), None, "the loop still follows the shop");
         assert_eq!(cloud_sync_line_for(&path), None, "the old sync line still shows");
         assert_eq!(
-            cloud_auth::lock_sign_in(false, &store.cloud_firebase_uid().unwrap().unwrap_or_default(), "uid", false),
+            cloud_auth::lock_sign_in(false, &store.cloud_firebase_uid().unwrap().unwrap_or_default(), "uid", false, Default::default()),
             cloud_auth::LockSignIn::WaitForOwnerPin,
             "the account still opens the shop from the Lock screen"
         );

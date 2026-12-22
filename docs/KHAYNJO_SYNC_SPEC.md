@@ -120,6 +120,28 @@ test is `cloud_restore::local_cloud_tests::a_reinstalled_app_brings_the_shop_bac
 `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port> cargo test -p kumkaj-khaynjo --lib a_reinstalled_app -- --ignored`,
 cloud started with `DEV_AUTH_BYPASS=1 BILLING_ENABLED=1 BILLING_ALLOW_MOCK=1`).
 
+## One shop, one account (2026-12-22)
+
+A shop on a device is its books file; signing in to Khaynjo Cloud with
+another account never changes which shop is open. The cloud keeps each shop
+under the account that first registered it, refuses it to every other account
+(404 on every route that names a shop, 409 `books_other_account` on
+registering, 400 on checkout), and so does the app:
+
+- `cloud_auth::lock_sign_in` refuses (`OtherAccountsShop`) an account when the
+  shop is linked to another one, or its cloud copy is known to be another's
+  (`cloud_owner_uid`, noted when the cloud accepts the shop's registration, kept
+  through Sign out; `cloud_refused_uids`, noted on a 409). Nothing is saved,
+  linked, held for the Owner PIN or opened; the till says whose shop it is and
+  that Back → Create new server or Restore from Khaynjo Cloud gives the
+  signed-in account its own shop. The account the cloud lists the shop under
+  (`GET /v1/sync/books` at sign-in) may link it again with the Owner PIN.
+- A shop that an older build relinked to the wrong account is repaired by the
+  next sync round: the 409 drops that link and its session
+  (`cloud_sync::drop_link_the_cloud_refused`), says so once
+  (`msg_cloud_link_dropped`), and never touches the shop's data, its cloud copy
+  or its paid year.
+
 ## Writer lease
 
 One device uploads at a time. Steal requires warn: previous writer may

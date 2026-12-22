@@ -114,12 +114,22 @@ function clearShopBindingOnSignOut() {
  * first-paint signed-out Auth callback does not wipe `/shop?books=` from the app. */
 let shopBindingHadUser = false;
 
+/** The account last signed in on this browser (kept through Sign out), so a
+ * different account never inherits its cart or shop id. */
+const LAST_UID_KEY = "khaynjo.auth.lastUid";
+
 function publishAuthChip(user) {
   const label = user ? chipLabel(user) : "";
   let signedOutJustNow = false;
   try {
     if (user) {
       shopBindingHadUser = true;
+      // Another account than the last one signed in on this browser: the
+      // last account's cart and shop id are not this one's (2026-12-22), even
+      // when no signed-out moment was seen in between.
+      const lastUid = localStorage.getItem(LAST_UID_KEY);
+      if (lastUid && lastUid !== user.uid) clearShopBindingOnSignOut();
+      localStorage.setItem(LAST_UID_KEY, user.uid);
       localStorage.setItem(
         "khaynjo.auth.chip",
         JSON.stringify({
