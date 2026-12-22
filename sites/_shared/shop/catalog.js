@@ -857,12 +857,12 @@ export function checkoutRefusalText(code) {
     case "provider_unavailable":
       return ["acct_billing_off", "Billing is not enabled on the cloud API yet."];
     case "books_not_registered":
-      return ["acct_err_shop_not_linked", "This shop is not linked to the cloud yet. In the app, open Settings → Khaynjo account and sign in there, then try again."];
+      return ["shop_need_shop_steps", "To buy cloud, your shop must first exist in the Khaynjo app. On your shop's device, open the app and press Create new server if you have not set up a shop there yet. Then open Settings → Khaynjo account and sign in with this account. Your shop then shows up here."];
     case "books_other_account":
       return ["acct_err_shop_other_account", "This shop is linked to another account. Sign in with that account to pay for it."];
     case "books_id_required":
     case "invalid_books_id":
-      return ["acct_err_shop_missing", "This page does not know which shop to pay for. Pick the shop under Your shops on the Account page, or press Cloud shop in the app (Settings → Khaynjo account)."];
+      return ["shop_need_shop_steps", "To buy cloud, your shop must first exist in the Khaynjo app. On your shop's device, open the app and press Create new server if you have not set up a shop there yet. Then open Settings → Khaynjo account and sign in with this account. Your shop then shows up here."];
     case "unknown_offer":
       return ["acct_err_offer_gone", "This offer has changed. Reload the page and choose again."];
     case "price_out_of_range":

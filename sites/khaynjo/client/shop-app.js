@@ -342,8 +342,8 @@ function paintNextStep(box, now) {
     case "no_shop":
       say(
         T(
-          "shop_state_no_shop",
-          "This account has no shop yet, so there is nothing to pay for here. In the Khaynjo app on your shop's device, open Settings → Khaynjo account and sign in with this account. Then press Check again."
+          "shop_need_shop_steps",
+          "To buy cloud, your shop must first exist in the Khaynjo app. On your shop's device, open the app and press Create new server if you have not set up a shop there yet. Then open Settings → Khaynjo account and sign in with this account. Your shop then shows up here."
         ),
         "shop-step-warn"
       );
@@ -372,7 +372,7 @@ function paintNextStep(box, now) {
     // One shop: chosen for them; show it, nothing to pick.
     const only = el("p", "shop-only-shop", shopChoiceText(myShops[0]));
     only.id = "shop-books-pick";
-    box.append(only);
+    box.append(only, shopIdLine(now.shopId));
     return;
   }
   const pick = el("select");
@@ -397,6 +397,16 @@ function paintNextStep(box, now) {
     paintAll();
   });
   box.append(pick);
+  if (now.shopId) box.append(shopIdLine(now.shopId));
+}
+
+/** "Shop id: …" — the same id the app shows, so the buyer can check it is
+ * the right shop. */
+function shopIdLine(id) {
+  const line = el("p", "shop-id-line");
+  line.append(`${T("shop_id_label", "Shop id")}: `);
+  line.append(el("code", "", id));
+  return line;
 }
 
 /** The catalogue card and the cart, for the state the page is in now. */
