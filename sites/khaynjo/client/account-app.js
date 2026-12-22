@@ -1020,6 +1020,26 @@ async function autoCheckout(user, markedLine) {
     return;
   }
   const { line } = step;
+  // Only a shop of this account can be paid for (the cloud refuses the rest
+  // too): no shop yet, or another account's, says what to do instead of
+  // opening a checkout that ends in a refusal.
+  const lineShop = String(line.booksId || "").trim().toLowerCase();
+  if (Array.isArray(accountShops) && !accountShops.some((r) => r.id === lineShop)) {
+    giveUpCheckoutMark(line);
+    clearCheckoutAddress();
+    showError(
+      accountShops.length
+        ? T(
+            "shop_state_sent_not_yours",
+            "The shop sent from the app is not linked to this account. Pick one of your shops below, or use the account the app signs in with."
+          )
+        : T(
+            "shop_need_shop_steps",
+            "To buy cloud, your shop must first exist in the Khaynjo app. On your shop's device, open the app and press Create new server if you have not set up a shop there yet. Then open Settings → Khaynjo account and sign in with this account. Your shop then shows up here."
+          )
+    );
+    return;
+  }
   try {
     const cfgRes = await fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
       headers: { Authorization: `Bearer ${await user.getIdToken()}` },
@@ -1370,6 +1390,10 @@ function providerName(id) {
 /** "Your shops": every shop linked to this account, each with its own
  * plan, and a way to buy or renew cloud for that shop. Each shop pays for
  * itself, so the account has no plan of its own to show. */
+/** This account's shops as the last read found them (`shopRowView` rows),
+ * null until read. A checkout is only started for one of them. */
+let accountShops = null;
+
 async function paintShops(idToken) {
   if (!els.cardShops || !els.shopList) return;
   const res = await fetch(`${CLOUD_API_BASE}/v1/sync/books`, {
@@ -1378,6 +1402,7 @@ async function paintShops(idToken) {
   if (!res.ok) throw new CloudRefusal(await res.json().catch(() => ({})), res.status, "Shops");
   const body = await res.json();
   const rows = Array.isArray(body?.books) ? body.books.map(shopRowView).filter((r) => r.id) : [];
+  accountShops = rows;
   els.shopList.replaceChildren();
   for (const row of rows) {
     const line = document.createElement("div");
@@ -1388,7 +1413,14 @@ async function paintShops(idToken) {
     name.textContent = row.name.key ? M(row.name.key, row.name.english, row.name.values) : row.name.text;
     const plan = document.createElement("span");
     plan.textContent = M(...row.plan);
-    meta.append(name, plan);
+    // The same id the app shows, so the owner can check it is this shop.
+    const id = document.createElement("span");
+    id.className = "shop-id-line";
+    id.append(`${T("shop_id_label", "Shop id")}: `);
+    const code = document.createElement("code");
+    code.textContent = row.id;
+    id.append(code);
+    meta.append(name, plan, id);
     const buy = document.createElement("a");
     buy.className = "btn btn-primary";
     buy.href = `/shop?books=${encodeURIComponent(row.id)}`;

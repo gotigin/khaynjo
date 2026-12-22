@@ -982,10 +982,10 @@ assert.equal(
 );
 
 // --- The cloud's reason for a refused checkout, not just "Checkout failed".
-assert.equal(checkoutRefusalText("books_not_registered")[0], "acct_err_shop_not_linked");
+assert.equal(checkoutRefusalText("books_not_registered")[0], "shop_need_shop_steps");
 assert.equal(checkoutRefusalText("books_other_account")[0], "acct_err_shop_other_account");
-assert.equal(checkoutRefusalText("invalid_books_id")[0], "acct_err_shop_missing");
-assert.equal(checkoutRefusalText("books_id_required")[0], "acct_err_shop_missing");
+assert.equal(checkoutRefusalText("invalid_books_id")[0], "shop_need_shop_steps");
+assert.equal(checkoutRefusalText("books_id_required")[0], "shop_need_shop_steps");
 assert.equal(checkoutRefusalText("unknown_offer")[0], "acct_err_offer_gone");
 assert.equal(checkoutRefusalText("price_out_of_range")[0], "acct_err_out_of_range");
 assert.equal(checkoutRefusalText("gateway")[0], "acct_err_payment_service");

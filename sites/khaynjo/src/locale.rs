@@ -222,7 +222,8 @@ pub const EN: &[(&str, &str)] = &[
     ("shop_state_loading", "Loading your shops…"),
     ("shop_state_load_failed", "Your shops could not be loaded. Check your internet connection and try again."),
     ("shop_try_again", "Try again"),
-    ("shop_state_no_shop", "This account has no shop yet, so there is nothing to pay for here. In the Khaynjo app on your shop's device, open Settings → Khaynjo account and sign in with this account. Then press Check again."),
+    ("shop_need_shop_steps", "To buy cloud, your shop must first exist in the Khaynjo app. On your shop's device, open the app and press Create new server if you have not set up a shop there yet. Then open Settings → Khaynjo account and sign in with this account. Your shop then shows up here."),
+    ("shop_id_label", "Shop id"),
     ("shop_check_again", "Check again"),
     ("shop_state_pick", "Pick the shop to pay for."),
     ("shop_state_sent_not_yours", "The shop sent from the app is not linked to this account. Pick one of your shops below, or use the account the app signs in with."),
@@ -272,13 +273,11 @@ pub const EN: &[(&str, &str)] = &[
     ("acct_checkout_failed", "Checkout failed"),
     ("acct_err_cloud_unreachable", "Can't reach the cloud service. Check the internet connection and try again."),
     ("acct_err_signed_out", "Your sign-in has ended. Sign in again, then try again."),
-    ("acct_err_shop_not_linked", "This shop is not linked to the cloud yet. In the app, open Settings → Khaynjo account and sign in there, then try again."),
     ("acct_err_shop_other_account", "This shop is linked to another account. Sign in with that account to pay for it."),
     ("acct_err_offer_gone", "This offer has changed. Reload the page and choose again."),
     ("acct_err_out_of_range", "That storage size cannot be bought. Choose again on the Shop page."),
     ("acct_err_payment_service", "The payment could not be started. Try again in a few minutes."),
     ("acct_shops_heading", "Your shops"),
-    ("acct_shops_none", "No shop is linked to this account yet. In the Khaynjo app, open Settings → Khaynjo account and sign in there."),
     ("acct_shop_unnamed", "Shop {id}"),
     ("acct_shop_buy", "Buy or renew cloud"),
     ("acct_shop_grace", "{plan} · ended {date} · still syncing for a short time — renew to keep it"),
@@ -495,6 +494,28 @@ mod tests {
             &["client/shop-app.js", "client/account-app.js"],
             &en,
         );
+        // The shared catalogue hands the pages `["key", "English"]` pairs
+        // (checkout refusals, plan lines): each must be a key of EN with the
+        // same English, or the account page shows English in every language.
+        let shared = std::fs::read_to_string(format!("{DIR}/../_shared/shop/catalog.js"))
+            .expect("_shared/shop/catalog.js");
+        let mut checked = 0;
+        for (at, _) in shared.match_indices("[\"") {
+            let rest = &shared[at + 2..];
+            let Some((key, after)) = rest.split_once('"') else { continue };
+            // Message keys only: lists of ids (`["checkout", "gb", …]`) are not words.
+            let is_message = ["acct_", "shop_", "plan_", "price_"].iter().any(|p| key.starts_with(p));
+            if !is_message || !key.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_') {
+                continue;
+            }
+            let Some(after) = after.strip_prefix(", \"") else { continue };
+            let Some((english, _)) = after.split_once("\"]") else { continue };
+            let english = english.replace("\\'", "'");
+
+            assert_eq!(en(key), english, "_shared/shop/catalog.js: {key} is missing from EN or its English differs");
+            checked += 1;
+        }
+        assert!(checked >= 10, "found only {checked} [key, English] pairs in catalog.js");
         // shop-app.js builds these keys from the catalogue ids.
         for id in ["free", "live_cloud", "custom"] {
             assert!(!en(&format!("plan_{id}_blurb")).is_empty(), "plan_{id}_blurb missing");
