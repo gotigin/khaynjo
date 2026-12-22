@@ -192,11 +192,23 @@ shop_cart	କାର୍ଟ
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	ଚେକଆଉଟ
 shop_clear	ସଫା କରନ୍ତୁ
-shop_checkout_hint	ଚେକଆଉଟ ଆପଣଙ୍କୁ ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରାଏ, ତା’ପରେ ଦେୟ ଆରମ୍ଭ କରେ।
+shop_checkout_next	ଚେକଆଉଟ୍ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ପୃଷ୍ଠାରେ ଜାରି ରହେ, ଯେଉଁଠି ପେମେଣ୍ଟ ୱିଣ୍ଡୋ ଖୋଲେ।
+shop_state_checking	ଆପଣ ସାଇନ ଇନ ଅଛନ୍ତି କି ନାହିଁ ଯାଞ୍ଚ କରାଯାଉଛି…
+shop_state_sign_in	କିଣିବା ପାଇଁ, ଆପଣଙ୍କ ଦୋକାନର ଆପ୍ ବ୍ୟବହାର କରୁଥିବା ସେହି Khaynjo ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରନ୍ତୁ (ଆପ୍‌ରେ: ସେଟିଂ → ଖାୟଞ୍ଜୋ ଖାତା)।
+shop_sign_in	କିଣିବା ପାଇଁ ସାଇନ ଇନ କରନ୍ତୁ
+shop_other_account	ଅନ୍ୟ ଆକାଉଣ୍ଟ ବ୍ୟବହାର କରନ୍ତୁ
+shop_state_loading	ଆପଣଙ୍କ ଦୋକାନଗୁଡ଼ିକ ଲୋଡ୍ ହେଉଛି…
+shop_state_load_failed	ଆପଣଙ୍କ ଦୋକାନଗୁଡ଼ିକ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
+shop_try_again	ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ
+shop_state_no_shop	ଏହି ଆକାଉଣ୍ଟରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଦୋକାନ ନାହିଁ, ତେଣୁ ଏଠାରେ ପେମେଣ୍ଟ କରିବାକୁ କିଛି ନାହିଁ। ଆପଣଙ୍କ ଦୋକାନର ଡିଭାଇସରେ Khaynjo ଆପ୍‌ରେ ସେଟିଂ → ଖାୟଞ୍ଜୋ ଖାତା ଖୋଲନ୍ତୁ ଏବଂ ଏହି ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରନ୍ତୁ। ତା’ପରେ “ପୁଣି ଯାଞ୍ଚ କରନ୍ତୁ” ଦବାନ୍ତୁ।
+shop_check_again	ପୁଣି ଯାଞ୍ଚ କରନ୍ତୁ
+shop_state_pick	ଯେଉଁ ଦୋକାନ ପାଇଁ ପେମେଣ୍ଟ କରିବେ ତାହା ବାଛନ୍ତୁ।
+shop_state_sent_not_yours	ଆପ୍‌ରୁ ପଠାଯାଇଥିବା ଦୋକାନ ଏହି ଆକାଉଣ୍ଟ ସହ ଯୋଡ଼ା ହୋଇନାହିଁ। ତଳେ ଆପଣଙ୍କ କୌଣସି ଦୋକାନ ବାଛନ୍ତୁ, କିମ୍ବା ଆପ୍ ଯେଉଁ ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରେ ତାହା ବ୍ୟବହାର କରନ୍ତୁ।
+shop_pay_for	ପେମେଣ୍ଟ ପାଇଁ ଦୋକାନ
+shop_choose_shop	ଦୋକାନ ବାଛନ୍ତୁ…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	କ୍ଲାଉଡ ପ୍ଲାନ
 shop_quota_label	କୋଟା (GB)
-shop_books_id	ପୁସ୍ତକ id
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	ଲାଇଭ୍ କ୍ଲାଉଡ୍ · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -240,8 +252,6 @@ acct_err_cloud_unreachable	କ୍ଲାଉଡ ସେବା ସହ ସଂଯୋ�
 acct_err_signed_out	ଆପଣଙ୍କ ସାଇନ-ଇନ ଶେଷ ହୋଇଯାଇଛି। ପୁଣି ସାଇନ ଇନ କରି ଆଉ ଥରେ ଚେଷ୍ଟା କରନ୍ତୁ।
 acct_err_shop_not_linked	ଏହି ଦୋକାନ ଏପର୍ଯ୍ୟନ୍ତ କ୍ଲାଉଡ ସହ ଯୋଡ଼ା ହୋଇନାହିଁ। ଆପରେ ସେଟିଂ → ଖାୟଞ୍ଜୋ ଖାତା ଖୋଲି ସେଠାରେ ସାଇନ ଇନ କରନ୍ତୁ, ତା’ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
 acct_err_shop_other_account	ଏହି ଦୋକାନ ଅନ୍ୟ ଏକ ଆକାଉଣ୍ଟ ସହ ଯୋଡ଼ା ହୋଇଛି। ଏହାର ପେମେଣ୍ଟ ପାଇଁ ସେହି ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରନ୍ତୁ।
-acct_err_shop_missing	କେଉଁ ଦୋକାନ ପାଇଁ ପେମେଣ୍ଟ କରିବାକୁ ହେବ ଏହି ପୃଷ୍ଠା ଜାଣେନାହିଁ। ଆକାଉଣ୍ଟ ପୃଷ୍ଠାରେ ଆପଣଙ୍କ ଦୋକାନ ତଳେ ଦୋକାନ ବାଛନ୍ତୁ, କିମ୍ବା ଆପରେ କ୍ଲାଉଡ ଦୋକାନ ଦବାନ୍ତୁ (ସେଟିଂ → ଖାୟଞ୍ଜୋ ଖାତା)।
-shop_err_not_shop_id	“{typed}” ଦୋକାନର ଆଇଡି ନୁହେଁ।
 acct_err_offer_gone	ଏହି ଅଫର ବଦଳିଯାଇଛି। ପୃଷ୍ଠା ପୁଣି ଲୋଡ କରି ପୁଣି ବାଛନ୍ତୁ।
 acct_err_out_of_range	ସେହି ଷ୍ଟୋରେଜ୍ ଆକାର କିଣାଯାଇପାରିବ ନାହିଁ। ଦୋକାନ ପୃଷ୍ଠାରେ ପୁଣି ବାଛନ୍ତୁ।
 acct_err_payment_service	ପେମେଣ୍ଟ ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ। କିଛି ମିନିଟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
