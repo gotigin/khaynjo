@@ -536,10 +536,19 @@ impl MatchEvent for App {
             }
             self.sync_chrome(cx);
         }
-        if self.ui.button(cx, ids!(wa_connect_btn)).clicked(actions)
-            && self.begin_whatsapp(cx, wa_connect::Job::Link, false)
-        {
-            self.show_work_status(cx, "Checking WhatsApp…");
+        if self.ui.button(cx, ids!(wa_connect_btn)).clicked(actions) {
+            // Not signed in: the button reads "Khaynjo account" and opens it.
+            let signed_in = app_state()
+                .lock()
+                .unwrap()
+                .store
+                .as_ref()
+                .is_some_and(|s| cloud_auth::load_session(s.db_path()).is_some());
+            if !signed_in {
+                self.open_settings_panel(cx, Some("cloud"));
+            } else if self.begin_whatsapp(cx, wa_connect::Job::Link, false) {
+                self.show_work_status(cx, "Checking WhatsApp…");
+            }
         }
         if self.ui.button(cx, ids!(wa_check_btn)).clicked(actions)
             && self.begin_whatsapp(cx, wa_connect::Job::Check, false)

@@ -268,10 +268,12 @@ impl Store {
             return Err("This bill was already sent on WhatsApp".into());
         }
 
-        // The words of the bill, as the receipt file has them: no line
-        // marks, column directive or picture data (those are for printers).
-        let receipt = crate::print_share::strip_kot_style_marks(&self.format_receipt_text(sale_id)?);
-        let pdf = crate::receipt_raster::bill_pdf(&receipt);
+        // The shop's own bill (Settings → Bill format, or the default one),
+        // drawn as its preview and Bill printer draw it, on A4 pages.
+        let fmt = crate::print_share::bill_pdf_format(&self.bill_slip_format().unwrap_or_default());
+        let receipt = self.format_receipt_text_as(sale_id, &fmt)?;
+        let base = crate::print_share::printers().format_for(crate::print_share::RouteKey::Bill);
+        let pdf = crate::print_share::bill_pdf(&receipt, &fmt, &base);
         let inv = sale.invoice_no.trim();
         let bill_no = if inv.is_empty() {
             sale_id.chars().take(8).collect()

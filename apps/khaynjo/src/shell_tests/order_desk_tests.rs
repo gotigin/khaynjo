@@ -19,7 +19,13 @@ mod order_desk_tests {
         // Small tablet: Order capped at the screen, Counter keeps its min.
         assert_eq!(panes(560.0), (532.0, 520.0));
         // Both mins do not fit but each fits the screen: mins, pan sideways.
-        assert_eq!(panes(1000.0), (600.0, 520.0));
+        assert_eq!(panes(900.0), (600.0, 520.0));
+        // Nearly fits (1280 px window less the side menu): Order gives way,
+        // Counter stays whole on screen — Take payment never cut off.
+        assert_eq!(panes(1054.0), (1054.0 - 32.0 - 16.0 - 520.0, 520.0));
+        assert_eq!(panes(1000.0), (432.0, 520.0));
+        let (l, r) = panes(1054.0);
+        assert!(l + 16.0 + r <= 1054.0 - 32.0 + 1e-9);
         // Wide: Order takes its share of the room, Counter the rest less the gap.
         let (l, r) = panes(1568.0);
         let room = 1568.0 - 32.0;
