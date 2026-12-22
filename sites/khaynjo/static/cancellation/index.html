@@ -70,13 +70,22 @@
       overflow-x: auto;
     }
     pre code { background: none; padding: 0; }
+
+    .legal-nav { margin-top: 2rem; font-size: 0.9rem; }
+    .legal-nav a { color: var(--link); }
+    .legal-foot { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
   </style>
+  <link rel="stylesheet" href="/css/auth-nav.css" />
+  <script src="/js/firebase-init.js" defer></script>
+  <script src="/js/auth-nav.js" defer></script>
+  <script src="/js/lang-nav.js" defer></script>
+  <script src="/js/site-i18n.js" defer></script>
 </head>
 <body>
-  <p class="site-back"><a href="/">← Khaynjo</a></p>
+  <p class="site-back topnav"><a href="/">← Khaynjo</a> · <a href="/account" data-nav="login" data-i18n="account">Account</a></p>
 <h1 id="khaynjo-cancellation-and-refund-policy">Khaynjo cancellation and
 refund policy</h1>
-<p><em>Last updated: 22 November 2026</em></p>
+<p><em>Last updated: 22 December 2026</em></p>
 <h2 id="relationship-to-brand-and-company">Relationship to brand and
 company</h2>
 <p>This policy is <strong>additional</strong> to:</p>
@@ -111,16 +120,20 @@ your choice).</li>
 </ul>
 <h2 id="what-the-current-paid-cloud-plan-means">What the current paid
 cloud plan means</h2>
-<p>Configured live cloud (quota + speed), Custom, and other paid Khaynjo cloud plans
-are <strong>prepaid for the stated term</strong>. Unless mandatory law
-requires otherwise, that purchase is not unwound mid-term by a
-self-serve cancel or automatic refund. You keep the cloud entitlement
-you paid for through that term (subject to the Khaynjo / Kumkaj terms
-and documented grace or end-of-term steps on the account / cloud
-docs).</p>
-<p>Checkout may use Paddle or another partner shown at payment;
-their receipt and any binding consumer rules for that checkout apply to
-that buy.</p>
+<p>Khaynjo Cloud is sold as <strong>one prepaid year for one
+shop</strong>, priced by the storage you choose (from 10 GB; prices on
+<a href="https://khaynjo.com/shop">khaynjo.com/shop</a>). It does not
+renew or charge you again by itself. Buying again for a shop that
+already has a paid year adds a full year after its current end date. A
+Custom quote and similar prepaid Khaynjo cloud purchases work the same
+way: they are <strong>prepaid for the stated term</strong>. Unless
+mandatory law requires otherwise, that purchase is not unwound mid-term
+by a self-serve cancel or automatic refund. You keep the entitlement you
+paid for through that term (subject to the Khaynjo / Kumkaj terms and
+documented grace or end-of-term steps on the account / cloud docs).</p>
+<p>Checkout may use Paddle or another partner shown at payment; their
+receipt and any binding consumer rules for that checkout apply to that
+buy.</p>
 <h2 id="app-stores">App stores</h2>
 <p>If you paid Apple, Google, Microsoft, or another store for a
 Khaynjo-related item, that store’s refund process may apply to
@@ -133,6 +146,7 @@ heard. We decide case by case; a hearing is not a guaranteed refund.</p>
 <h2 id="changes">Changes</h2>
 <p><a
 href="https://khaynjo.com/cancellation">khaynjo.com/cancellation</a></p>
-  <script src="/js/local-links.js" defer></script>
+  <p class="legal-nav"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a> · <a href="/photo-credits">Photo credits</a></p>
+  <p class="legal-foot">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · CIN U62011GJ2026PTC179660 · <span style="white-space:nowrap">Udyam UDYAM-GJ-20-0301312&nbsp;·</span> <a href="mailto:support@gotigin.com">support@gotigin.com</a></p>
 </body>
 </html>

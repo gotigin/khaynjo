@@ -33,7 +33,7 @@ Sell + credit + day totals
   → tables & kitchen (floor, KOT/KDS, stations)
   → team, permissions, audit, backup
   → extra tills / clients on the shop LAN
-  → optional Khaynjo Cloud (live sync, yearly quota + speed; see CLOUD.md)
+  → optional Khaynjo Cloud (live sync, a prepaid year per shop priced by storage; see CLOUD.md)
 ```
 
 Floor and Kitchen stay on the Restaurant venue. Hide them from
