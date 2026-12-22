@@ -12804,6 +12804,22 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             font_size: 13.
                                             visible: false
                                         }
+                                        // This shop's id, as khaynjo.com's shop and Account
+                                        // pages show it next to the shop's name: the buyer
+                                        // matches the two. Selectable, plus Copy.
+                                        settings_shop_id_row := View{
+                                            width: Fill height: Fit
+                                            flow: Right spacing: 10
+                                            align: Align{y: 0.5}
+                                            visible: false
+                                            settings_shop_id := WrapLabel{
+                                                width: Fill
+                                                body: ""
+                                                font_color: #x260B08
+                                                font_size: 13.
+                                            }
+                                            settings_shop_id_copy := QuietFitBtn{text: "Copy"}
+                                        }
                                         // The Owner, on the shop device, when signed in or linked
                                         // (cloud_auth::may_sign_out): drops the session and the link here.
                                         settings_cloud_sign_out := QuietFitBtn{text: "Sign out" visible: false}

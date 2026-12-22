@@ -1157,6 +1157,7 @@ fn en(key: &str) -> String {
         "act_history_cleared" => "Old history cleared",
         "act_settings" => "Settings changed",
         "act_other" => "Other change",
+        "shop_id_line" => "Shop id: {id}",
         "msg_counter_order_back" => "Your unfinished counter order is back",
         "drafts_empty" => "No drafts yet. On Counter, add dishes and tap Park draft.",
         "drafts_card_kind" => "Draft",
