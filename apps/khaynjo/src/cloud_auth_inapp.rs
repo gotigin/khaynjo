@@ -572,6 +572,20 @@ pub fn exchange_code(
 /// to); for GitHub it saves a second OAuth app and its secret. Google keeps
 /// the app's own Desktop client: Firebase's Google client is a web client,
 /// which matches a loopback redirect only on a fixed port.
+/// How long a Google / Microsoft / GitHub sign-in waits for the browser to
+/// come back. The screen counts it down (`browser_sign_in_left`), with
+/// Cancel and "Open the page again" beside it, so the wait always ends.
+pub const PROVIDER_WAIT: Duration = Duration::from_secs(300);
+
+/// Whether the provider's sign-in page can be reached at all: any HTTP
+/// answer (even an error page) is a yes, no connection is a no.
+fn reachable(url: &str) -> Result<(), String> {
+    match ureq::get(url).timeout(Duration::from_secs(8)).call() {
+        Ok(_) | Err(ureq::Error::Status(..)) => Ok(()),
+        Err(ureq::Error::Transport(t)) => Err(crate::cloud_api::unreachable("sign-in", &t)),
+    }
+}
+
 pub fn sign_in_with_provider(
     provider: Provider,
     open: impl Fn(&str) -> Result<(), String>,
@@ -593,8 +607,11 @@ pub fn sign_in_with_provider(
     let redirect_uri = format!("http://127.0.0.1:{port}/");
     let (verifier, challenge) = pkce_pair();
     let state = random_state();
+    // No way to the provider (offline, blocked): say so now, not after the
+    // whole wait with a browser page that never loaded.
+    reachable(authorize)?;
     open(&authorize_url(authorize, provider, client_id, &redirect_uri, &state, &challenge))?;
-    let deadline = Instant::now() + Duration::from_secs(300);
+    let deadline = Instant::now() + PROVIDER_WAIT;
     let query = read_redirect(&listener, cancel, deadline)?;
     let code = match parse_redirect(&query, &state)? {
         Redirect::Code(c) => c,
@@ -674,7 +691,7 @@ fn sign_in_via_firebase(
     let (auth_uri, session_id) = create_auth_uri(provider, &continue_uri)?;
     let state = state_of(&auth_uri).ok_or_else(|| "Sign-in did not finish. Try again.".to_string())?;
     open(&auth_uri)?;
-    let deadline = Instant::now() + Duration::from_secs(300);
+    let deadline = Instant::now() + PROVIDER_WAIT;
     let query = read_redirect_any(&listeners, cancel, deadline)?;
     if let Redirect::Denied(why) = parse_redirect(&query, &state)? {
         return Err(format!("{} sign-in was not allowed: {why}", provider.name()));

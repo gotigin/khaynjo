@@ -751,6 +751,12 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
                 return true;
             }
         }
+        // Leaving Lock (Back button, Esc, mouse or Android Back): a sign-in
+        // still waiting in the browser, or held for the Owner PIN, stops as
+        // with Cancel, so the next shop's lock screen starts clean.
+        if app_state().lock().unwrap().screen == Screen::Lock {
+            self.abandon_cloud_auth(cx);
+        }
         let dest = {
             let mut st = app_state().lock().unwrap();
             if let Some(prev) = st.nav_back.pop() {

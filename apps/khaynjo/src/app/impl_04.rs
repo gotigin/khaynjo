@@ -81,6 +81,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(client_pair_back))
             .set_text(cx, &s("back"));
+        self.ui.button(cx, ids!(lock_back)).set_text(cx, &s("back"));
         // pay_mix says "Take payment · ₹265 · Cash" — set with the ticket (sync_chrome).
         {
             let st = app_state().lock().unwrap();

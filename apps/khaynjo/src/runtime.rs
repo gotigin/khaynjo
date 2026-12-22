@@ -160,6 +160,60 @@ fn cloud_idp_cancel() -> &'static std::sync::atomic::AtomicBool {
     &FLAG
 }
 
+/// A Google / Microsoft / GitHub sign-in waiting in the browser: the
+/// provider, the page it opened (for "Open the page again") and when the
+/// wait ends. Set when the page opens, taken when the wait is over.
+#[derive(Clone)]
+struct BrowserSignIn {
+    provider: &'static str,
+    url: String,
+    until: std::time::Instant,
+}
+
+fn browser_sign_in() -> &'static Mutex<Option<BrowserSignIn>> {
+    static SLOT: Mutex<Option<BrowserSignIn>> = Mutex::new(None);
+    &SLOT
+}
+
+/// Sign in with `provider` in the system browser (lock screen, Settings,
+/// Restore from cloud): the page and its deadline are kept for the screen's
+/// countdown and "Open the page again", and dropped however it ends.
+fn sign_in_in_browser(
+    provider: cloud_auth_inapp::Provider,
+) -> Result<(cloud_auth::AuthSession, bool), String> {
+    let open = move |url: &str| {
+        *browser_sign_in().lock().unwrap() = Some(BrowserSignIn {
+            provider: provider.name(),
+            url: url.to_string(),
+            until: std::time::Instant::now() + cloud_auth_inapp::PROVIDER_WAIT,
+        });
+        makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+        cloud_auth::open_url(url)
+    };
+    let result = cloud_auth_inapp::sign_in_with_provider(provider, open, cloud_idp_cancel());
+    *browser_sign_in().lock().unwrap() = None;
+    makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+    result
+}
+
+/// While a browser sign-in waits: "Finish signing in with Google in your
+/// browser… Stops waiting in 4:32." (`None` once it is over). Takes the
+/// state already held, as the busy chrome may paint under its lock.
+fn browser_sign_in_line(st: &AppState) -> Option<String> {
+    let wait = browser_sign_in().lock().unwrap().clone()?;
+    let left = wait.until.saturating_duration_since(std::time::Instant::now()).as_secs();
+    Some(format!(
+        "{} {}",
+        st.t("cloud_finish_in_browser").replace("{provider}", wait.provider),
+        st.t("cloud_browser_wait_left").replace("{time}", &format!("{}:{:02}", left / 60, left % 60)),
+    ))
+}
+
+/// The page a browser sign-in waits on, to open again.
+fn browser_sign_in_url() -> Option<String> {
+    browser_sign_in().lock().unwrap().as_ref().map(|w| w.url.clone())
+}
+
 fn cloud_once() -> &'static Mutex<Option<CloudOnce>> {
     static SLOT: OnceLock<Mutex<Option<CloudOnce>>> = OnceLock::new();
     SLOT.get_or_init(|| Mutex::new(None))
