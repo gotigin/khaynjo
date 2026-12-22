@@ -2107,6 +2107,39 @@ script_mod! {
             text_style +: {font_size: 13.}
         }
     }
+    // Settings home: one card per group of sections (owner, 2026-12-22).
+    let SettingsGroupCard = RoundedView{
+        width: Fill height: Fit
+        flow: Down spacing: 6
+        padding: Inset{left: 14. right: 14. top: 12. bottom: 14.}
+        draw_bg.color: #xffffff
+        draw_bg.border_radius: 16.
+        draw_bg.border_size: 1.
+        draw_bg.border_color: #xE3D3C8
+    }
+    // One section in a card: icon, name, ›. The whole row opens it.
+    let SettingsGroupRow = View{
+        width: Fill height: Fit
+        flow: Overlay
+        btn := SidebarNavRow{text: "" padding: Inset{left: 40. right: 32. top: 12. bottom: 12.}}
+        View{
+            width: Fit height: Fill
+            align: Align{x: 0.0 y: 0.5}
+            padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+            icon := Image{width: 22 height: 22 fit: ImageFit.Stretch}
+        }
+        View{
+            width: Fill height: Fill
+            align: Align{x: 1.0 y: 0.5}
+            padding: Inset{left: 0. right: 14. top: 0. bottom: 0.}
+            chevron := Label{
+                width: Fit height: Fit
+                text: "\u{203A}"
+                draw_text.color: #x9A0E10
+                draw_text.text_style.font_size: 16.
+            }
+        }
+    }
     // Transparent hit over the pill only — exception to “whole row toggles”
     // (DEV 7c): the row face still drag-reorders; a full-row switch hit would
     // fight that.
@@ -10051,16 +10084,49 @@ script_mod! {
                                     settings_hub_help := InfoHelp{
                                         tip: "Open one area at a time — language, printers, bill format, backup, and more."
                                     }
-                                    // One list of nav items (owner, 2026-11-15): every Settings section
-                                    // and every screen, same row as the rail's — tap opens, ↑↓ orders,
-                                    // the switch puts it on the rail / bottom bar. No Sidebar heading.
-                                    settings_nav_bulk := View{
+                                    // Grouped sections (owner, 2026-12-22): each card opens one
+                                    // section; which screens sit on the side menu, and their
+                                    // order, moved to its own "Side menu" page.
+                                    settings_groups := View{
                                         width: Fill height: Fit
-                                        flow: Right
-                                        spacing: 8
-                                        sidebar_enable_all := NavBtn{text: "Enable All"}
-                                        sidebar_disable_all := NavBtn{text: "Disable All"}
+                                        flow: Down spacing: 12
+                                        sg_card_shop := SettingsGroupCard{
+                                            sg_head_shop := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_brand := SettingsGroupRow{}
+                                            sg_country := SettingsGroupRow{}
+                                            sg_language := SettingsGroupRow{}
+                                        }
+                                        sg_card_selling := SettingsGroupCard{
+                                            sg_head_selling := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_pickers := SettingsGroupRow{}
+                                            sg_units := SettingsGroupRow{}
+                                            sg_selling := SettingsGroupRow{}
+                                        }
+                                        sg_card_printing := SettingsGroupCard{
+                                            sg_head_printing := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_printers := SettingsGroupRow{}
+                                            sg_bill := SettingsGroupRow{}
+                                        }
+                                        sg_card_people := SettingsGroupCard{
+                                            sg_head_people := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_team := SettingsGroupRow{}
+                                            sg_privacy := SettingsGroupRow{}
+                                        }
+                                        sg_card_devices := SettingsGroupCard{
+                                            sg_head_devices := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_tills := SettingsGroupRow{}
+                                            sg_backup := SettingsGroupRow{}
+                                            sg_diag := SettingsGroupRow{}
+                                            sg_alerts := SettingsGroupRow{}
+                                        }
+                                        sg_card_cloud := SettingsGroupCard{
+                                            sg_head_cloud := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_whatsapp := SettingsGroupRow{}
+                                            sg_sms := SettingsGroupRow{}
+                                            sg_cloud := SettingsGroupRow{}
+                                        }
                                     }
+                                    sg_side_menu := SettingsGroupRow{}
                                     // Staff who manage only their own PIN: this one row, no nav list.
                                     settings_hub_team_row := View{
                                         width: Fill height: Fit
@@ -10073,9 +10139,28 @@ script_mod! {
                                             Image{width: 22 height: 22 fit: ImageFit.Stretch src: crate_resource("self:resources/nav/team.webp")}
                                         }
                                     }
-                                    sidebar_nav_list := mod.widgets.SidebarNavList{}
                                 }
                                 settings_detail_back := StackLightBtn{text: "Back" visible: false}
+                                settings_panel_sidemenu := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
+                                    visible: false
+                                    h_side_menu := WrapLabel{body: "Side menu" font_color: #x260B08 font_size: 16.}
+                                    h_side_menu_help := WrapLabel{
+                                        width: Fill
+                                        body: ""
+                                        font_color: #x260B08
+                                        font_size: 12.
+                                    }
+                                    settings_nav_bulk := View{
+                                        width: Fill height: Fit
+                                        flow: Right
+                                        spacing: 8
+                                        sidebar_enable_all := NavBtn{text: "Enable All"}
+                                        sidebar_disable_all := NavBtn{text: "Disable All"}
+                                    }
+                                    sidebar_nav_list := mod.widgets.SidebarNavList{}
+                                }
                                 settings_panel_language := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 12

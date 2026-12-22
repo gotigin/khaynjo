@@ -742,6 +742,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         *content_width().lock().unwrap() = content_w;
         // Bill & KOT format follows the new width too.
         self.layout_slip_editors(cx);
+        self.layout_settings_groups(cx);
 
         for path in [ids!(pos_catalog), ids!(items_body), ids!(catalog_header)] {
             set_view_walk(
@@ -984,10 +985,10 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// from chrome sync (outside PortalList draw) so WebP textures are
     /// ready before the next paint.
     fn paint_sidebar_settings_icons(&mut self, cx: &mut Cx) {
-        // The list lives on the Settings hub (was its own Sidebar screen).
+        // The list lives on Settings → Side menu (was the Settings hub).
         {
             let st = app_state().lock().unwrap();
-            if st.screen != Screen::Settings || st.settings_panel.is_some() {
+            if st.screen != Screen::Settings || st.settings_panel != Some("sidemenu") {
                 return;
             }
         }
@@ -1684,6 +1685,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(settings_panel_backup), "backup"),
             (ids!(settings_panel_diag), "diag"),
             (ids!(settings_panel_privacy), "privacy"),
+            (ids!(settings_panel_sidemenu), "sidemenu"),
         ];
         for (id, key) in panels {
             self.ui
@@ -1721,17 +1723,62 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 let tip = if my_pin_only {
                     s("settings_hub_help_my_pin")
                 } else {
-                    format!("{}\n\n{}", s("settings_hub_help"), s("sidebar_settings_help"))
+                    s("settings_hub_help")
                 };
                 help.set_tip(&plain_display_text(&tip));
             }
             self.ui
                 .button(cx, ids!(settings_detail_back))
                 .set_text(cx, &s("back"));
-            // One list of nav items (sections and screens, owner 2026-11-15)
-            // for shop admins; staff who manage only their own PIN get that row.
-            self.ui.view(cx, ids!(settings_nav_bulk)).set_visible(cx, shop);
-            self.ui.widget(cx, ids!(sidebar_nav_list)).set_visible(cx, shop);
+            // Grouped sections (owner, 2026-12-22) for shop admins; staff
+            // who manage only their own PIN get that one row.
+            self.ui.view(cx, ids!(settings_groups)).set_visible(cx, shop);
+            self.ui.view(cx, ids!(sg_side_menu)).set_visible(cx, shop);
+            if on_hub && shop {
+                let caps = nav_caps_from(&st);
+                let mut fresh = false;
+                for (gi, (head_key, tabs)) in SETTINGS_GROUPS.iter().enumerate() {
+                    let (card, head) = settings_group_card_ids(gi);
+                    let mut any = false;
+                    for tab in tabs.iter().copied() {
+                        let Some(row) = settings_group_row_id(tab) else {
+                            continue;
+                        };
+                        let ok = nav_tab_permitted(tab, caps);
+                        self.ui.view(cx, row).set_visible(cx, ok);
+                        if !ok {
+                            continue;
+                        }
+                        any = true;
+                        self.ui
+                            .button(cx, &[row[0], id!(btn)])
+                            .set_text(cx, &s(nav_tab_label_key(tab, false)));
+                        let img = self.ui.image(cx, &[row[0], id!(icon)]);
+                        fresh |= load_nav_icon_once(cx, &img, tab);
+                    }
+                    self.ui.view(cx, card).set_visible(cx, any);
+                    self.ui
+                        .widget(cx, head)
+                        .set_text(cx, &plain_display_text(&s(head_key)));
+                }
+                self.ui
+                    .button(cx, ids!(sg_side_menu.btn))
+                    .set_text(cx, &s("settings_side_menu"));
+                let img = self.ui.image(cx, ids!(sg_side_menu.icon));
+                fresh |= load_nav_icon_once(cx, &img, NavTab::Settings);
+                if fresh {
+                    // Texture upload lands next frame (same as the rail).
+                    self.ui.view(cx, ids!(settings_hub)).redraw(cx);
+                }
+            }
+            if panel == Some("sidemenu") {
+                self.ui
+                    .widget(cx, ids!(h_side_menu))
+                    .set_text(cx, &plain_display_text(&s("settings_side_menu_title")));
+                self.ui
+                    .widget(cx, ids!(h_side_menu_help))
+                    .set_text(cx, &plain_display_text(&s("sidebar_settings_help")));
+            }
             self.ui.button(cx, ids!(settings_hub_team)).set_text(
                 cx,
                 &s(if my_pin_only {
@@ -1793,6 +1840,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         if panel == Some("privacy") {
             self.paint_privacy_panel(cx);
+        }
+        if on_hub {
+            self.layout_settings_groups(cx);
         }
         // Hub ↔ section: always refresh ‹ (do not rely on a later full sync_chrome).
         self.paint_header_back_chrome(cx);
@@ -3341,6 +3391,59 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         match result {
             Ok(msg) => self.set_status(cx, msg),
             Err(e) => self.set_status(cx, e),
+        }
+    }
+
+    /// Settings home cards: three across on a wide screen, two on a
+    /// tablet, one under the other on a phone.
+    fn layout_settings_groups(&mut self, cx: &mut Cx) {
+        // The Settings page pads its column 16 px each side. That estimate
+        // runs a little short of the drawn column; once the column has been
+        // drawn at about this width, its real width lines the cards up with
+        // the Sidebar row under them. A stale width (window just resized)
+        // is far off and ignored, so cards never overflow onto a new row.
+        let estimate = (*content_width().lock().unwrap() - 32.0).max(240.0);
+        let groups = self.ui.view(cx, ids!(settings_groups));
+        // The full-width Sidebar row under the cards (a plain View has no
+        // drawn area of its own to measure).
+        let drawn = self.ui.button(cx, ids!(sg_side_menu.btn)).area().rect(cx).size.x;
+        // Hidden (another screen or section open) the row has no area: keep
+        // the width it last had at this same window size.
+        static LAST: Mutex<(f64, f64)> = Mutex::new((0.0, 0.0));
+        let drawn = {
+            let mut last = LAST.lock().unwrap();
+            if drawn > 0.0 {
+                *last = (estimate, drawn);
+                drawn
+            } else if (last.0 - estimate).abs() < 0.5 {
+                last.1
+            } else {
+                0.0
+            }
+        };
+        let w = if drawn >= estimate && drawn - estimate < 48.0 { drawn - 1.0 } else { estimate };
+        let cols = settings_group_columns(w);
+        const GAP: f64 = 12.0;
+        set_view_flow(cx, &groups, if cols > 1 { Flow::right_wrap() } else { Flow::Down });
+        let card_w = if cols > 1 {
+            Size::Fixed(((w - GAP * (cols - 1) as f64) / cols as f64 - 1.0).floor())
+        } else {
+            Size::fill()
+        };
+        for gi in 0..SETTINGS_GROUPS.len() {
+            let (card, _) = settings_group_card_ids(gi);
+            set_view_walk(
+                cx,
+                &self.ui.view(cx, card),
+                Walk {
+                    width: card_w,
+                    height: Size::fit(),
+                    // Wrapped rows get no spacing of their own: keep the
+                    // same 12 px between rows of cards as between columns.
+                    margin: Inset { bottom: if cols > 1 { GAP } else { 0.0 }, ..Default::default() },
+                    ..Default::default()
+                },
+            );
         }
     }
 

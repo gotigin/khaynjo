@@ -1659,10 +1659,10 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
 
     /// Settings → Sidebar: pill toggles + Enable/Disable All.
     fn handle_sidebar_nav_list_actions(&mut self, cx: &mut Cx, actions: &Actions) {
-        // The list lives on the Settings hub (was its own Sidebar screen).
+        // The list lives on Settings → Side menu (was the Settings hub).
         {
             let st = app_state().lock().unwrap();
-            if st.screen != Screen::Settings || st.settings_panel.is_some() {
+            if st.screen != Screen::Settings || st.settings_panel != Some("sidemenu") {
                 return;
             }
         }
