@@ -1085,31 +1085,6 @@ pub fn gray_lines(lines: &[StyledLine], m: &RasterMetrics) -> (Vec<u8>, u32, u32
     gray_from_dots(&rows, height, m.page_dots())
 }
 
-/// White paper around a bill sent as a PDF, mm on each side.
-const BILL_PDF_MARGIN_MM: f64 = 4.0;
-
-/// A bill as a one-page PDF, for WhatsApp: `text` (the receipt file's words,
-/// no printer marks) drawn like a Standard slip with the bundled Noto fonts,
-/// so the currency sign and every script show on any phone. The page is the
-/// slip's own size with a narrow white margin.
-pub fn bill_pdf(text: &str) -> Vec<u8> {
-    let m = RasterMetrics::standard();
-    let page = m.page_dots();
-    let (rows, height) = draw_metrics(text, &m);
-    let (px, w, h) = gray_from_dots(&rows, height, page);
-    let px_per_mm = f64::from(w) / (page as f64 / f64::from(DOTS_PER_MM));
-    let margin = (BILL_PDF_MARGIN_MM * px_per_mm).round() as u32;
-    let mut sheet = image::GrayImage::from_pixel(w + 2 * margin, h + 2 * margin, image::Luma([255]));
-    if let Some(slip) = image::GrayImage::from_raw(w, h, px) {
-        image::imageops::replace(&mut sheet, &slip, i64::from(margin), i64::from(margin));
-    }
-    let area = (
-        f64::from(sheet.width()) / px_per_mm,
-        f64::from(sheet.height()) / px_per_mm,
-    );
-    crate::slip_pdf::slip_pdf(area, &[sheet], px_per_mm)
-}
-
 fn gray_from_dots(rows: &[u8], height: usize, page: usize) -> (Vec<u8>, u32, u32) {
     let scale = png_pixel_scale(page);
     let w = (page as u32).saturating_mul(scale);
@@ -1693,27 +1668,6 @@ fn stamp_clipped(job: StampIn<'_, '_>) {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    /// A bill on WhatsApp is a real one-page PDF with the slip as its
-    /// picture, a rupee sign and Gujarati included (they used to be dropped
-    /// by a Helvetica-only text PDF).
-    #[test]
-    fn bill_pdf_is_one_page_with_the_slip_drawn() {
-        let pdf = bill_pdf("Rani Stores\nચા 2 x ₹20.00\nTotal ₹40.00");
-        let text = String::from_utf8_lossy(&pdf);
-        assert!(pdf.starts_with(b"%PDF-"), "not a PDF");
-        assert!(text.trim_end().ends_with("%%EOF"));
-        assert_eq!(text.matches("/Type /Page ").count(), 1, "one page");
-        assert!(text.contains("/Image"));
-        // A longer bill is a longer page, never a second one.
-        let long = String::from_utf8_lossy(&bill_pdf(&"line\n".repeat(80))).into_owned();
-        assert_eq!(long.matches("/Type /Page ").count(), 1);
-        let height = |t: &str| -> f64 {
-            let at = t.find("/MediaBox [0 0 ").unwrap() + 15;
-            t[at..].split_whitespace().nth(1).unwrap().trim_end_matches(']').parse().unwrap()
-        };
-        assert!(height(&long) > 2.0 * height(&text));
-    }
 
     fn ink(rows: &[u8]) -> u32 {
         rows.iter().map(|b| b.count_ones()).sum()

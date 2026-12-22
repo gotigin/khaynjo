@@ -5,7 +5,7 @@ use crate::domain::{
     AttachmentEntity, AttachmentKind, AuditEvent, BooksOverview, Branch, BranchSnapshot, Category,
     CounterDeskSnapshot, CounterDraft, CreditLedgerEntry, Customer, DayTotals, DiningTable,
     EntryAttachment, EventTimes, KitchenStation, KotStatus, KotTicket, Money, MoneyLane,
-    MoneyMoveKind, MoneyMovement, OpenBill, OpsReport, OrderType, OrgConsolidatedReport, Cart,
+    MoneyMoveKind, MoneyMovement, OpenBill, OpsReport, OrgConsolidatedReport, Cart,
     PartyAgingRow, PartyPositionRow, PayMethod,
     PeriodBooks, Product, Purchase, PurchaseLine, Sale, SaleDraft, SaleLine, SaleRevision,
     StaffFeatures, StaffMember, StaffRights, StaffRole, StockMovement, TableStatus, TaxRate, UnitConversion,
@@ -2191,7 +2191,13 @@ impl Store {
                 rtl,
             );
         }
-        if !sale.invoice_no.trim().is_empty() {
+        let bill_no_line = fmt.format_meta_line(
+            crate::print_share::BillStyleField::BillNo,
+            &sale.bill_no(),
+        );
+        // The Bill No. line already shows the invoice number (bill_no() is
+        // the invoice number when there is one): print it once, not twice.
+        if !sale.invoice_no.trim().is_empty() && bill_no_line.is_none() {
             crate::print_share::append_bill_like(
                 &mut out,
                 fmt,
@@ -2200,10 +2206,7 @@ impl Store {
                 rtl,
             );
         }
-        if let Some(line) = fmt.format_meta_line(
-            crate::print_share::BillStyleField::BillNo,
-            &sale.bill_no(),
-        ) {
+        if let Some(line) = bill_no_line {
             crate::print_share::append_bill_field(
                 &mut out,
                 fmt,
@@ -2475,7 +2478,7 @@ impl Store {
         if sale.tax_paise > 0 && sale.tax_pricing().is_inside_price() {
             totals.words(&format!("({tax_label} inclusive)"));
         }
-        // The totals end here: the order type, the cashier and the cash
+        // The totals end here: the cashier and the cash
         // handed over print after them, in the order they always did.
         for line in totals.finish() {
             crate::print_share::append_bill_like(
@@ -2486,15 +2489,8 @@ impl Store {
                 rtl,
             );
         }
-        if sale.order_type() != OrderType::Counter {
-            crate::print_share::append_bill_like(
-                &mut out,
-                fmt,
-                crate::print_share::BillStyleField::Table,
-                sale.order_type().label(),
-                rtl,
-            );
-        }
+        // The order type is the "Order:" line beside the table; it used to
+        // print a second time here (the Table field's lines print together).
         // Settler of this sale — one name on the receipt (not reprint actor,
         // not every waiter who punched a line). Label + empty policy from format.
         if let Some(line) = fmt.format_meta_line(
@@ -19156,6 +19152,7 @@ mod tests {
                     || receipt.contains("Invoice no: INV-MAIN-000001"),
                 "got {receipt}"
             );
+            assert_eq!(receipt.matches("INV-MAIN-000001").count(), 1, "the number once: {receipt}");
             assert!(!receipt.contains(&a.id[..8]));
             a.id
         };
