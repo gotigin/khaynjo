@@ -88,7 +88,7 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/ops/commissions` | — | **ops**: pending/owed commission ledger (read-only; payouts later) |
 | POST | `/v1/ops/entitlements/move` | — | **ops**: move a shop's paid year to another shop of the same account `{from_books_id, to_books_id}` (the target must have none) |
 | POST | `/v1/ops/entitlements/remove` | — | **ops**: remove a shop's entitlement `{books_id}` (after a refund) |
-| GET | `/v1/billing/config` | — | sandbox/live + providers |
+| GET | `/v1/billing/config` | — | sandbox/live + providers; `paddle_customer_id` (ctm_…) of the account's last paid Paddle checkout, for Paddle.js `pwCustomer` |
 | POST | `/v1/billing/checkout` | — | start Paddle (or mock): `plan_id`, and for `live_cloud` the shop's `books_id` (+ `quota_gb`, `speed_mbps`); optional `agent_id` + `purchase_role` |
 | POST | `/v1/billing/confirm` | — | activate after overlay pay: `transaction_id` of a checkout this account started here, then asked of Paddle's API; answers `ok`, `plan_id`, `ends_at`, `outcome` |
 | POST | `/v1/billing/sandbox/complete` | — | complete a mock checkout: `checkout_id` (sandbox + `BILLING_ALLOW_MOCK=1` only); answers `ok`, `plan_id`, `status`, `ends_at`, `outcome` |
