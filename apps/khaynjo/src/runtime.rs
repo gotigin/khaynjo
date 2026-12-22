@@ -213,6 +213,14 @@ fn deliver_cloud_auth_answer(n: u64, answer: CloudOnce) {
     }
 }
 
+/// The lock screen shows a sign-in held for the Owner's PIN
+/// (`paint_held_cloud_sign_in`): `sync_chrome` repaints the sign-in rows
+/// once it is linked, dropped or expired.
+fn held_cloud_sign_in_shown() -> &'static std::sync::atomic::AtomicBool {
+    static SHOWN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    &SHOWN
+}
+
 fn cloud_auth_progress() -> &'static Mutex<String> {
     static SLOT: OnceLock<Mutex<String>> = OnceLock::new();
     SLOT.get_or_init(|| Mutex::new(String::new()))

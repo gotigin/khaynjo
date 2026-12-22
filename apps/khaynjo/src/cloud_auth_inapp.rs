@@ -805,6 +805,20 @@ mod tests {
         }
     }
 
+    /// A production build (the packaging scripts: Linux, Windows, Android)
+    /// offers Microsoft and GitHub from `env/production.env`, and Google
+    /// whenever the Desktop client file in `local/` was there to read.
+    #[test]
+    fn a_production_build_offers_every_provider_it_was_given() {
+        if endpoints::BUILD == endpoints::Build::Production {
+            let mut want = vec![Provider::Microsoft, Provider::GitHub];
+            if option_env!("KHAYNJO_OAUTH_GOOGLE_CLIENT_ID").is_some_and(|s| !s.trim().is_empty()) {
+                want.insert(0, Provider::Google);
+            }
+            assert_eq!(available_providers(), want);
+        }
+    }
+
     /// The whole browser leg against a stand-in provider on this machine:
     /// the consent page "redirects" to the loopback address, the code is
     /// swapped for tokens with the PKCE verifier, nothing else is accepted.

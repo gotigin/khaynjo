@@ -333,6 +333,51 @@ mod lock_cloud_sign_in_tests {
         assert!(shop.st.pending_cloud_link.is_none(), "a lock kept the held sign-in");
     }
 
+    /// 2026-12-22: back from the browser, the locked till says the sign-in
+    /// worked and what is left (the Owner's PIN), for as long as that PIN
+    /// may still link it — and not for another shop, once anyone is let in,
+    /// after ten minutes, or once Cancel dropped it.
+    #[test]
+    fn a_held_sign_in_is_shown_on_the_lock_screen_while_the_pin_may_link_it() {
+        let mut shop = LockedShop::new();
+        let now = std::time::Instant::now();
+        let here = shop.path.clone();
+        assert_eq!(shop.st.held_cloud_sign_in_line(), None);
+        shop.hold_sign_in(here.clone(), now);
+        if let Some(link) = shop.st.pending_cloud_link.as_mut() {
+            link.bootstrap.me.username = "mona".into();
+        }
+        let line = shop.st.held_cloud_sign_in_line().expect("a held sign-in shows");
+        assert!(line.contains("mona"), "{line}");
+        assert!(line.contains(&shop.st.t("enter_owner_passcode")), "{line}");
+        assert!(shop.st.drop_held_cloud_sign_in());
+        assert_eq!(shop.st.held_cloud_sign_in_line(), None, "Cancel left it showing");
+        assert!(!shop.st.drop_held_cloud_sign_in());
+        shop.hold_sign_in(books_path("elsewhere"), now);
+        assert_eq!(shop.st.held_cloud_sign_in_line(), None, "shown for another shop");
+        if let Some(old) = now.checked_sub(HELD_CLOUD_SIGN_IN_TTL + std::time::Duration::from_secs(1)) {
+            shop.hold_sign_in(here.clone(), old);
+            assert_eq!(shop.st.held_cloud_sign_in_line(), None, "shown after the PIN can no longer link it");
+        }
+        shop.hold_sign_in(here.clone(), now);
+        shop.st.device_role = DeviceRole::Client;
+        assert_eq!(shop.st.held_cloud_sign_in_line(), None, "shown on a Client");
+        shop.st.device_role = DeviceRole::Server;
+        let _ = shop.st.unlock(shop.owner.clone(), true);
+        assert_eq!(shop.st.held_cloud_sign_in_line(), None, "shown after the Owner's PIN");
+    }
+
+    /// Cancel on the lock screen also drops a sign-in held for the PIN.
+    #[test]
+    fn cancel_drops_a_held_sign_in() {
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/app/impl_06.rs");
+        let text = std::fs::read_to_string(&src).unwrap();
+        let start = text.find("fn abandon_cloud_auth(").expect("abandon_cloud_auth missing");
+        let body = &text[start..];
+        let fn_body = &body[..body.find("\n    fn ").unwrap_or(body.len())];
+        assert!(fn_body.contains("drop_held_cloud_sign_in"));
+    }
+
     /// The rules above hold for every unlock, lock and shop switch only if
     /// all of them pass through `AppState::set_session` — the one place
     /// `session` changes — and every unlock through `AppState::unlock`,

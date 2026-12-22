@@ -743,6 +743,15 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     fn sync_chrome(&mut self, cx: &mut Cx) {
         self.empty_stale_lock_cloud_fields(cx);
         self.sync_chrome_body(cx);
+        let held_now = app_state()
+            .try_lock()
+            .ok()
+            .map(|st| st.held_cloud_sign_in_line().is_some());
+        if let Some(held_now) = held_now
+            && held_now != held_cloud_sign_in_shown().load(std::sync::atomic::Ordering::SeqCst)
+        {
+            self.paint_cloud_auth_busy_chrome(cx);
+        }
         let tab = {
             let mut st = app_state().lock().unwrap();
             let tab = st.nav_tab_after_unlock.take();
