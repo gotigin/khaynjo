@@ -503,9 +503,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     1,
                 );
             let empty_hint = if st.customers.is_empty() {
-                "No saved customers yet — type a name above."
+                st.t("till_customers_none_yet")
             } else {
-                "Tap Pick to use a saved customer."
+                st.t("till_customers_tap_pick")
             };
             let (selected_label, form_btn) = match st
                 .selected_customer_id
@@ -574,7 +574,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             .set_text(cx, &plain_display_text(&credit_summary));
         self.ui
             .widget(cx, ids!(customers_empty_hint))
-            .set_text(cx, &plain_display_text(empty_hint));
+            .set_text(cx, &plain_display_text(&empty_hint));
         self.ui
             .widget(cx, ids!(till_loyalty_chip))
             .set_text(cx, &plain_display_text(&till_line));
@@ -2342,9 +2342,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 }));
             }
             let empty_hint = if st.customers.is_empty() {
-                "No saved customers yet — type a name above."
+                st.t("till_customers_none_yet")
             } else {
-                "Tap Pick to use a saved customer."
+                st.t("till_customers_tap_pick")
             };
             (credit_chip, credit_summary, credit_recent, empty_hint)
         };
@@ -2406,7 +2406,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             .set_text(cx, &plain_display_text(&credit_summary));
         self.set_report_rows(cx, ids!(credit_recent_list), credit_recent);
         self.ui
-            .widget(cx, ids!(customers_empty_hint)).set_text(cx, &plain_display_text(empty_hint));
+            .widget(cx, ids!(customers_empty_hint)).set_text(cx, &plain_display_text(&empty_hint));
         {
             let st = app_state().lock().unwrap();
             let has_customer = st.selected_customer_id.is_some();
@@ -3325,6 +3325,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 }
             };
             let cust_ph = st.t("customer_name_ph");
+            // The counter names a customer, not a "party" (owner, 2026-12-22).
+            let till_cust_ph = st.t("till_customer_ph");
             let new_cust_ph = st.t("new_customer_ph");
             let tmpl_blurb_s = st.t("tmpl_blurb");
             drop(st);
@@ -3414,7 +3416,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 .set_tip(&plain_display_text(&tmpl_hint));
             self.ui
                 .text_input(cx, ids!(customer_name_input))
-                .set_empty_text(cx, cust_ph.clone());
+                .set_empty_text(cx, till_cust_ph);
             self.ui
                 .text_input(cx, ids!(onboard_cust_name))
                 .set_empty_text(cx, cust_ph);

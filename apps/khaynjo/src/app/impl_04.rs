@@ -1892,15 +1892,21 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// Settings → WhatsApp: the shop's number connected through Khaynjo
     /// Cloud, and Connect / Check again / Disconnect. Shop device only.
     fn paint_whatsapp_panel(&mut self, cx: &mut Cx) {
-        let (title, help, hint, is_client, cache, note, labels) = {
+        let (title, help, hint, is_client, cache, note, labels, signed_in) = {
             let st = app_state().lock().unwrap();
             let cache = st
                 .store
                 .as_ref()
                 .map(|s| s.whatsapp_cache())
                 .unwrap_or_default();
+            // Connecting goes through the shop's Khaynjo account: without a
+            // sign-in the big button takes the owner there instead.
+            let signed_in = st
+                .store
+                .as_ref()
+                .is_some_and(|s| cloud_auth::load_session(s.db_path()).is_some());
             let labels = (
-                st.t("wa_connect"),
+                if signed_in { st.t("wa_connect") } else { st.t("settings_sec_cloud") },
                 st.t("wa_check_again"),
                 st.t("whatsapp_disconnect"),
                 st.t("wa_state_connected"),
@@ -1915,6 +1921,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 cache,
                 st.wa_note.clone(),
                 labels,
+                signed_in,
             )
         };
         let (connect, check, disconnect, connected_tpl, not_connected, review) = labels;
@@ -1937,6 +1944,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             None if cache.connected => connected_tpl
                 .replace("{name}", cache.name.trim())
                 .replace("{number}", cache.number.trim()),
+            None if !signed_in => app_t("msg_wa_sign_in"),
             None => not_connected,
         };
         self.ui
@@ -1953,13 +1961,15 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui.button(cx, ids!(wa_connect_btn)).set_text(cx, &connect);
         self.ui.button(cx, ids!(wa_check_btn)).set_text(cx, &check);
         self.ui.button(cx, ids!(wa_disconnect_btn)).set_text(cx, &disconnect);
+        // Signed out, Check and Disconnect cannot work: the one button left
+        // takes the owner to Khaynjo account.
         self.ui
             .button(cx, ids!(wa_connect_btn))
-            .set_visible(cx, !is_client && !cache.connected);
-        self.ui.button(cx, ids!(wa_check_btn)).set_visible(cx, !is_client);
+            .set_visible(cx, !is_client && (!cache.connected || !signed_in));
+        self.ui.button(cx, ids!(wa_check_btn)).set_visible(cx, !is_client && signed_in);
         self.ui
             .button(cx, ids!(wa_disconnect_btn))
-            .set_visible(cx, !is_client && cache.connected);
+            .set_visible(cx, !is_client && signed_in && cache.connected);
     }
 
     /// A WhatsApp call to the cloud ended: keep what it learned, and say how
