@@ -53,13 +53,23 @@ pub async fn create_checkout(
         speed_mbps,
     )?;
 
-    let body = serde_json::json!({
+    let client = reqwest::Client::new();
+    let mut body = serde_json::json!({
         "items": items,
         "custom_data": custom_data,
         "collection_mode": "automatic",
     });
+    // The signed-in buyer's email, filled in for them in Paddle's window.
+    // Best effort: without it (no email, or the API key may not read or
+    // write customers) the buyer types it, as before.
+    if let Some(email) = account.email.as_deref().filter(|e| e.contains('@')) {
+        match paddle_customer_for(&client, cfg, api_key, email).await {
+            Ok(Some(customer)) => body["customer_id"] = serde_json::Value::String(customer),
+            Ok(None) => {}
+            Err(why) => tracing::info!(%why, "paddle: buyer's email not filled in (customer lookup)"),
+        }
+    }
 
-    let client = reqwest::Client::new();
     let res = client
         .post(format!("{}/transactions", cfg.paddle_api_base))
         .bearer_auth(api_key)
@@ -100,6 +110,55 @@ pub async fn create_checkout(
     })
 }
 
+/// Paddle's customer for `email`: the one Paddle has, else a new one.
+/// `Ok(None)`: Paddle answered without a usable id.
+async fn paddle_customer_for(
+    client: &reqwest::Client,
+    cfg: &BillingConfig,
+    api_key: &str,
+    email: &str,
+) -> Result<Option<String>, String> {
+    let found: serde_json::Value = client
+        .get(format!("{}/customers", cfg.paddle_api_base))
+        .query(&[("email", email), ("status", "active")])
+        .bearer_auth(api_key)
+        .header("Paddle-Version", "1")
+        .send()
+        .await
+        .map_err(|e| e.to_string())?
+        .error_for_status()
+        .map_err(|e| e.to_string())?
+        .json()
+        .await
+        .map_err(|e| e.to_string())?;
+    let id_of = |v: &serde_json::Value| {
+        v.get("id").and_then(|i| i.as_str()).filter(|i| is_customer_id(i)).map(str::to_string)
+    };
+    if let Some(list) = found.get("data").and_then(|d| d.as_array()) {
+        if let Some(id) = list
+            .iter()
+            .find(|c| c.get("email").and_then(|e| e.as_str()).is_some_and(|e| e.eq_ignore_ascii_case(email)))
+            .and_then(id_of)
+        {
+            return Ok(Some(id));
+        }
+    }
+    let made: serde_json::Value = client
+        .post(format!("{}/customers", cfg.paddle_api_base))
+        .bearer_auth(api_key)
+        .header("Paddle-Version", "1")
+        .json(&serde_json::json!({ "email": email }))
+        .send()
+        .await
+        .map_err(|e| e.to_string())?
+        .error_for_status()
+        .map_err(|e| e.to_string())?
+        .json()
+        .await
+        .map_err(|e| e.to_string())?;
+    Ok(made.get("data").and_then(id_of))
+}
+
 /// The transaction's `items` for Paddle. Live cloud is always an ad-hoc
 /// one-off INR amount for one prepaid year — the price this service worked out for the ordered
 /// configuration — against PADDLE_PRODUCT_ID; a `paddle_price_id` on its
@@ -119,7 +178,8 @@ pub(crate) fn checkout_items(
     plan: &PlanRow,
     price_inr_paise: i64,
     quota_gb: Option<i32>,
-    speed_mbps: Option<f64>,
+    // Speed is not sold since 2026-12-21; an older client may still send it.
+    _speed_mbps: Option<f64>,
 ) -> Result<serde_json::Value, BillingError> {
     if plan.plan_id != pricing::OFFER_LIVE_CLOUD {
         if let Some(price_id) = plan.paddle_price_id.as_deref().filter(|s| !s.is_empty()) {
@@ -131,9 +191,8 @@ pub(crate) fn checkout_items(
         .ok_or_else(|| BillingError::refused(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
     let name = match plan.plan_id.as_str() {
         pricing::OFFER_LIVE_CLOUD => format!(
-            "Live cloud · {} GB · {} Mbps",
-            quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
-            speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS)
+            "Live cloud · {} GB · 1 year",
+            quota_gb.unwrap_or(pricing::MIN_QUOTA_GB)
         ),
         other => other.to_string(),
     };
@@ -147,7 +206,10 @@ pub(crate) fn checkout_items(
                 "amount": price_inr_paise.to_string(),
                 "currency_code": "INR"
             },
-            "tax_mode": "external"
+            "tax_mode": "external",
+            // One year for one shop: the buyer cannot change the quantity
+            // in Paddle's window (2 would charge twice for one year).
+            "quantity": { "minimum": 1, "maximum": 1 }
         }
     }]))
 }
@@ -373,7 +435,8 @@ mod tests {
             "a recurring price lets Paddle charge the card again every year by itself: {items}"
         );
         assert_eq!(price["tax_mode"], "external", "the amount must be tax exclusive: {items}");
-        assert_eq!(price["name"], "Live cloud · 40 GB · 7.5 Mbps");
+        assert_eq!(price["name"], "Live cloud · 40 GB · 1 year");
+        assert_eq!(price["quantity"], serde_json::json!({ "minimum": 1, "maximum": 1 }));
 
         // Without the product it is not sold — never at the catalog price.
         let err = checkout_items(None, &live, 1_234_500, Some(40), Some(7.5))
@@ -428,5 +491,41 @@ mod tests {
         assert!(verify_signature(secret, &header, br#"{"event_id":"x"}"#).is_err());
         let stale = format!("ts=1700000000;h1={h1}");
         assert!(verify_signature(secret, &stale, body).is_err());
+    }
+
+    /// A stand-in for Paddle's `/customers`: `known` is the customer GET
+    /// finds (by any email case); POST makes `ctm_01new`.
+    async fn customers_stand_in(known: Option<(&'static str, &'static str)>) -> String {
+        use axum::routing::get;
+        let app = axum::Router::new().route(
+            "/customers",
+            get(move || async move {
+                let data = match known {
+                    Some((id, email)) => serde_json::json!([{ "id": id, "email": email }]),
+                    None => serde_json::json!([]),
+                };
+                axum::Json(serde_json::json!({ "data": data }))
+            })
+            .post(|| async { axum::Json(serde_json::json!({ "data": { "id": "ctm_01new" } })) }),
+        );
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        base
+    }
+
+    #[tokio::test]
+    async fn the_buyer_is_paddles_customer_found_or_made() {
+        let client = reqwest::Client::builder().no_proxy().build().unwrap();
+        let cfg = |base: &str| BillingConfig::from_env_map([("PADDLE_API_BASE", base)]);
+        let base = customers_stand_in(Some(("ctm_01known", "Buyer@Example.com"))).await;
+        let got = paddle_customer_for(&client, &cfg(&base), "k", "buyer@example.com").await;
+        assert_eq!(got, Ok(Some("ctm_01known".into())));
+        let base = customers_stand_in(None).await;
+        let got = paddle_customer_for(&client, &cfg(&base), "k", "new@example.com").await;
+        assert_eq!(got, Ok(Some("ctm_01new".into())));
+        // A Paddle that refuses (no permission) is an error the checkout skips.
+        let got = paddle_customer_for(&client, &cfg("http://127.0.0.1:9"), "k", "x@example.com").await;
+        assert!(got.is_err());
     }
 }
