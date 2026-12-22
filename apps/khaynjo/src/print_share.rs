@@ -2171,6 +2171,11 @@ pub enum BillMetaEmpty {
     OmitWhenEmpty,
 }
 
+/// The bill's customer line when the bill has no customer: left out.
+fn customer_line_empty_default() -> BillMetaEmpty {
+    BillMetaEmpty::OmitWhenEmpty
+}
+
 /// Cap so the fixed Bill/KOT line pick rows can still show every custom line.
 pub const BILL_CUSTOM_MAX: usize = 6;
 pub const KOT_CUSTOM_MAX: usize = 5;
@@ -2485,7 +2490,11 @@ pub struct BillSlipFormat {
     #[serde(default)]
     pub label_table: String,
     /// When Customer has no guest name.
-    #[serde(default, skip_serializing_if = "BillMetaEmpty::is_default")]
+    /// No line for a walk-in (no customer) unless the shop asks for a
+    /// blank "Name:" to write in. Saved always, so a shop's own choice is
+    /// kept; a format saved before 2026-12-22 has no value here and takes
+    /// the new default (it printed an empty "Name:" on every walk-in bill).
+    #[serde(default = "customer_line_empty_default")]
     pub empty_customer: BillMetaEmpty,
     #[serde(default, skip_serializing_if = "BillMetaEmpty::is_default")]
     pub empty_bill_no: BillMetaEmpty,
@@ -2827,7 +2836,7 @@ impl Default for BillSlipFormat {
             label_time: String::new(),
             label_cashier: String::new(),
             label_table: String::new(),
-            empty_customer: BillMetaEmpty::AlwaysShow,
+            empty_customer: customer_line_empty_default(),
             empty_bill_no: BillMetaEmpty::AlwaysShow,
             empty_time: BillMetaEmpty::AlwaysShow,
             empty_cashier: BillMetaEmpty::AlwaysShow,
@@ -10009,6 +10018,30 @@ pub fn with_test_printers<R>(cfg: DevicePrinters, f: impl FnOnce() -> R) -> R {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A walk-in bill has no empty "Name:" line unless the shop asks for
+    /// one; a bill with a customer still names them; a shop's saved choice
+    /// stays as saved.
+    #[test]
+    fn walk_in_bills_have_no_empty_name_line() {
+        let fmt = BillSlipFormat::default();
+        assert_eq!(fmt.format_meta_line(BillStyleField::Customer, ""), None);
+        let named = fmt.format_meta_line(BillStyleField::Customer, "Ravi").unwrap();
+        assert!(named.ends_with(": Ravi"), "{named}");
+
+        let mut always = BillSlipFormat::default();
+        always.empty_customer = BillMetaEmpty::AlwaysShow;
+        let json = serde_json::to_string(&always).unwrap();
+        let back: BillSlipFormat = serde_json::from_str(&json).unwrap();
+        assert_eq!(back.empty_customer, BillMetaEmpty::AlwaysShow, "the shop's choice was lost");
+        assert!(back.format_meta_line(BillStyleField::Customer, "").unwrap().ends_with(':'));
+
+        // A format saved before the change has no value: new default.
+        let mut old: serde_json::Value = serde_json::to_value(&always).unwrap();
+        old.as_object_mut().unwrap().remove("empty_customer");
+        let old: BillSlipFormat = serde_json::from_value(old).unwrap();
+        assert_eq!(old.format_meta_line(BillStyleField::Customer, ""), None);
+    }
 
     #[test]
     fn unit_tests_never_reach_the_os_printer() {

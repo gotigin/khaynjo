@@ -6168,7 +6168,7 @@ impl MatchEvent for App {
                 // Main screen is a root — drop DeviceSetup/Onboard from Back.
                 st.nav_back.clear();
                 st.nav_forward.clear();
-                st.screen = unlocked_home_from(&mut st);
+                st.screen = new_shop_home_from(&mut st);
                 st.status = st.t("shop_ready");
                 Ok(())
             })();

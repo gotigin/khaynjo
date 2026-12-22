@@ -1221,15 +1221,16 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .map(|id| format!("({id})"))
             .unwrap_or_default();
         let id_visible = server_id_short.is_some();
-        for id in [
-            ids!(brand_server_id),
-            ids!(setup_brand_server_id),
-            ids!(lock_brand_server_id),
-        ] {
+        // The id is for support and for telling two shops of the same name
+        // apart: it stays on the shop picker and the lock screen, not in
+        // the header over every working screen (2026-12-22 walk-through:
+        // "(2005d385)" under the name everywhere read as noise).
+        for id in [ids!(setup_brand_server_id), ids!(lock_brand_server_id)] {
             let w = self.ui.widget(cx, id);
             w.set_text(cx, &plain_display_text(&id_label));
             w.set_visible(cx, id_visible);
         }
+        self.ui.widget(cx, ids!(brand_server_id)).set_visible(cx, false);
         for id in [
             ids!(brand_mark),
             ids!(setup_brand_mark),

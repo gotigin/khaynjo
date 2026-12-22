@@ -17402,6 +17402,34 @@ mod tests {
     /// A counter (no table) bill paid first still reaches the kitchen as a
     /// ticket the cook can call out: the bill number where a table would be,
     /// and who rang it up. It used to read only "Kitchen · 1 min / ×1 Dosa".
+    /// A walk-in bill (no customer) prints no empty "Name:" line by
+    /// default; with a customer the line names them. The WhatsApp PDF is a
+    /// picture of this same text.
+    #[test]
+    fn walk_in_receipt_has_no_empty_name_line() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        store.apply_entity_template("khaynjo_restaurant").unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        let tea = Product::new_basic(new_id(), "Tea", Money::from_rupees(20));
+        store.upsert_product(&tea).unwrap();
+        let mut cart = Cart::default();
+        cart.add_or_bump(&tea);
+        let draft = cart.to_sale_draft().unwrap();
+        let walk_in = store.finalize_sale(&draft, PayMethod::Cash, None, None, &owner).unwrap();
+        let receipt = store.format_receipt_text(&walk_in.id).unwrap();
+        assert!(
+            !receipt.lines().any(|l| l.trim_end().ends_with("Name:")),
+            "empty Name line on a walk-in bill:\n{receipt}"
+        );
+        let party = store.add_customer_kind("Ravi", "", "Customer").unwrap();
+        let named = store.finalize_sale(&draft, PayMethod::Cash, None, Some(&party.id), &owner).unwrap();
+        let receipt = store.format_receipt_text(&named.id).unwrap();
+        assert!(receipt.contains("Name: Ravi"), "{receipt}");
+        drop(store);
+        let _ = std::fs::remove_file(&path);
+    }
+
     #[test]
     fn counter_sale_kitchen_ticket_names_the_bill() {
         let path = temp_db();
