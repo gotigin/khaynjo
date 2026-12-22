@@ -1075,3 +1075,39 @@ fn audit_detail_plain(lang: &str, e: &domain::AuditEvent, money: &dyn Fn(i64) ->
         _ => String::new(),
     }
 }
+
+/// Card and heading of Settings home group `i` (`SETTINGS_GROUPS` order).
+fn settings_group_card_ids(i: usize) -> (&'static [LiveId], &'static [LiveId]) {
+    match i {
+        0 => (ids!(sg_card_shop), ids!(sg_head_shop)),
+        1 => (ids!(sg_card_selling), ids!(sg_head_selling)),
+        2 => (ids!(sg_card_printing), ids!(sg_head_printing)),
+        3 => (ids!(sg_card_people), ids!(sg_head_people)),
+        4 => (ids!(sg_card_devices), ids!(sg_head_devices)),
+        _ => (ids!(sg_card_cloud), ids!(sg_head_cloud)),
+    }
+}
+
+/// The Settings home row that opens `tab` (sections and Team only).
+fn settings_group_row_id(tab: NavTab) -> Option<&'static [LiveId]> {
+    Some(match tab {
+        NavTab::SetBrand => ids!(sg_brand),
+        NavTab::SetCountry => ids!(sg_country),
+        NavTab::SetLanguage => ids!(sg_language),
+        NavTab::SetPickers => ids!(sg_pickers),
+        NavTab::SetUnits => ids!(sg_units),
+        NavTab::SetSelling => ids!(sg_selling),
+        NavTab::SetPrinters => ids!(sg_printers),
+        NavTab::SetBill => ids!(sg_bill),
+        NavTab::Team => ids!(sg_team),
+        NavTab::SetPrivacy => ids!(sg_privacy),
+        NavTab::SetTills => ids!(sg_tills),
+        NavTab::SetBackup => ids!(sg_backup),
+        NavTab::SetDiag => ids!(sg_diag),
+        NavTab::SetAlerts => ids!(sg_alerts),
+        NavTab::SetWhatsapp => ids!(sg_whatsapp),
+        NavTab::SetSms => ids!(sg_sms),
+        NavTab::SetCloud => ids!(sg_cloud),
+        _ => return None,
+    })
+}

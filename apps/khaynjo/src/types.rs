@@ -1376,6 +1376,33 @@ fn nav_tab_default_hidden(tab: NavTab) -> bool {
     tab == NavTab::Team || nav_tab_settings_panel(tab).is_some()
 }
 
+/// The Settings home (owner, 2026-12-22): one card per group, its heading
+/// key and the sections it opens, in the order shown. Every Settings section
+/// and Team sits in exactly one card (`settings_groups_cover_every_section`).
+const SETTINGS_GROUPS: [(&str, &[NavTab]); 6] = [
+    ("settings_grp_shop", &[NavTab::SetBrand, NavTab::SetCountry, NavTab::SetLanguage]),
+    ("settings_grp_selling", &[NavTab::SetPickers, NavTab::SetUnits, NavTab::SetSelling]),
+    ("settings_grp_printing", &[NavTab::SetPrinters, NavTab::SetBill]),
+    ("settings_grp_people", &[NavTab::Team, NavTab::SetPrivacy]),
+    (
+        "settings_grp_devices",
+        &[NavTab::SetTills, NavTab::SetBackup, NavTab::SetDiag, NavTab::SetAlerts],
+    ),
+    ("settings_grp_cloud", &[NavTab::SetWhatsapp, NavTab::SetSms, NavTab::SetCloud]),
+];
+
+/// Cards side by side on the Settings home for a content `width`: three on
+/// a wide screen, two on a tablet, one on a phone.
+fn settings_group_columns(width: f64) -> usize {
+    if width >= 900.0 {
+        3
+    } else if width >= 560.0 {
+        2
+    } else {
+        1
+    }
+}
+
 /// Locale key of a nav item's label (rail, bottom bar, Settings list).
 /// `my_pin_only`: Team reads "My PIN" for staff who manage only their own.
 fn nav_tab_label_key(tab: NavTab, my_pin_only: bool) -> &'static str {

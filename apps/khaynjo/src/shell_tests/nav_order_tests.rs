@@ -381,4 +381,46 @@ mod nav_order_tests {
             assert!(declared(id), "the Khaynjo account panel lost `{id}`");
         }
     }
+
+    /// The grouped Settings home (owner, 2026-12-22): every section and Team
+    /// sits in exactly one card, each card and row exists in the layout and
+    /// has a click, and the cards go three, two or one across.
+    #[test]
+    fn settings_groups_cover_every_section() {
+        let ui = include_str!("../ui_script.rs");
+        let clicks = include_str!("../app/match_event.rs");
+        let declared = |name: &str| ui.contains(&format!("{name} :="));
+        let mut seen: Vec<NavTab> = Vec::new();
+        for (gi, (head_key, tabs)) in SETTINGS_GROUPS.iter().enumerate() {
+            assert_ne!(locale::t("en", head_key), *head_key, "{head_key} has English");
+            let _ = settings_group_card_ids(gi);
+            for tab in tabs.iter().copied() {
+                assert!(!seen.contains(&tab), "{tab:?} is in two cards");
+                seen.push(tab);
+                assert!(settings_group_row_id(tab).is_some(), "{tab:?} has no row");
+            }
+        }
+        for tab in NAV_TABS {
+            let wanted = tab == NavTab::Team || nav_tab_settings_panel(tab).is_some();
+            assert_eq!(seen.contains(&tab), wanted, "{tab:?}");
+        }
+        for name in [
+            "sg_card_shop", "sg_card_selling", "sg_card_printing", "sg_card_people",
+            "sg_card_devices", "sg_card_cloud", "sg_brand", "sg_country", "sg_language",
+            "sg_pickers", "sg_units", "sg_selling", "sg_printers", "sg_bill", "sg_team",
+            "sg_privacy", "sg_tills", "sg_backup", "sg_diag", "sg_alerts", "sg_whatsapp",
+            "sg_sms", "sg_cloud", "sg_side_menu", "settings_panel_sidemenu",
+        ] {
+            assert!(declared(name), "ui_script.rs has no `{name}`");
+        }
+        assert!(clicks.contains("settings_group_row_id(tab)"), "rows open their section");
+        assert!(clicks.contains("ids!(sg_side_menu.btn)"), "Sidebar row opens");
+        // The show / order list moved off the home onto the Sidebar page.
+        let page = &ui[ui.find("settings_panel_sidemenu :=").unwrap()..];
+        let page = &page[..page.find("settings_panel_language :=").unwrap()];
+        assert!(page.contains("sidebar_nav_list :=") && page.contains("sidebar_enable_all :="));
+        assert_eq!(settings_group_columns(1200.0), 3);
+        assert_eq!(settings_group_columns(700.0), 2);
+        assert_eq!(settings_group_columns(360.0), 1);
+    }
 }

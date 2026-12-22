@@ -502,6 +502,22 @@ impl MatchEvent for App {
         if let Some(tab) = nav_click {
             self.open_nav_tab(cx, tab);
         }
+        // Settings home cards: a row opens its section (rights checked like
+        // the rail); Side menu opens the show / order list.
+        for (_, tabs) in SETTINGS_GROUPS.iter() {
+            for tab in tabs.iter().copied() {
+                let Some(row) = settings_group_row_id(tab) else {
+                    continue;
+                };
+                if self.ui.button(cx, &[row[0], id!(btn)]).clicked(actions) {
+                    self.open_nav_tab(cx, tab);
+                }
+            }
+        }
+        if self.ui.button(cx, ids!(sg_side_menu.btn)).clicked(actions) {
+            self.open_settings_panel(cx, Some("sidemenu"));
+            self.paint_sidebar_settings_icons(cx);
+        }
         if self.ui.button(cx, ids!(settings_hub_team)).clicked(actions) {
             // Nested under Settings (history Back returns to the hub).
             // Manage team OR own credentials (My PIN) — admin block is hidden for the latter.
