@@ -3104,6 +3104,9 @@ fn en(key: &str) -> String {
         "bw_nc" => "NC",
         "bw_tax_in_total" => "{tax} inclusive in this total",
         "bw_tax_plus_charges" => "{tax} exclusive + charges",
+        "till_customer_ph" => "Customer name",
+        "till_customers_none_yet" => "No saved customers yet — type a name above.",
+        "till_customers_tap_pick" => "Tap Pick to use a saved customer.",
         _ => key,
     }
     .into()

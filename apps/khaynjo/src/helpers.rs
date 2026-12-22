@@ -894,6 +894,10 @@ fn paint_first_alias(cx: &mut Cx, root: &WidgetRef, alias: Option<&str>) {
 }
 
 
+/// Narrowest the Order pane gets beside a whole Counter pane before the desk
+/// pans sideways instead (a phone shows it at ~350 px).
+const ORDER_PANE_SQUEEZED: f64 = 400.0;
+
 /// Order desk pane widths (Order, Counter) for a content width `view_w`
 /// (window less rail). Both mins fit: they share the room in the mins'
 /// ratio. Else each keeps its min and the desk pans sideways — but a pane is
@@ -911,6 +915,12 @@ fn order_desk_pane_widths(
     if desk_avail >= left_min + right_min + gap {
         let left = desk_avail * (left_min / (left_min + right_min));
         return (left, desk_avail - gap - left);
+    }
+    // Nearly fits (a 1280 or 1366 px screen with the side menu open): the
+    // Order list gives way down to a phone-like width so Counter — Total,
+    // Split, Take payment — shows whole instead of running off the edge.
+    if desk_avail >= ORDER_PANE_SQUEEZED + right_min + gap {
+        return (desk_avail - gap - right_min, right_min);
     }
     // `view_w` is the desk's visible width (its 16 px side padding taken off).
     let screen = (view_w - peek).max(240.0);

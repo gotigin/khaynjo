@@ -9659,17 +9659,25 @@ impl Store {
                 } else {
                     format!("[{station_name}] ")
                 };
+                // No table (counter, takeaway, delivery): the bill number
+                // stands where the table would, so the cook can call the
+                // order out — the ticket used to say only "Kitchen · 1 min".
+                let place = if table_prefix.is_empty() && !invoice_no.trim().is_empty() {
+                    format!("{} · ", invoice_no.trim())
+                } else {
+                    table_prefix.clone()
+                };
                 tx.execute(
                     "INSERT INTO kot_tickets(
                         id, sale_id, created_at, status, summary, branch_id, station_id,
-                        table_id, total_paise
-                     ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+                        table_id, total_paise, created_by
+                     ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
                     params![
                         new_id(),
                         sale_id,
                         created_at,
                         KotStatus::New.as_str(),
-                        format!("{table_prefix}{head}{}", items.join(", ")),
+                        format!("{place}{head}{}", items.join(", ")),
                         branch_id,
                         station_id,
                         // Never tie a finalize-time KOT to a table id: the
@@ -9677,7 +9685,10 @@ impl Store {
                         // stuck the next seating on "In kitchen". Counter
                         // tickets (no table) already used an empty id.
                         "",
-                        0
+                        0,
+                        // Same name a table's KOT carries (not the
+                        // "Name (Role)" lock label).
+                        actor.name
                     ],
                 )
                 .map_err(|e| e.to_string())?;
@@ -17375,6 +17386,38 @@ mod tests {
         let open: Vec<_> = store.list_open_kots().unwrap().into_iter().map(|k| k.id).collect();
         assert_eq!(open, vec![fresh]);
         let _ = std::fs::remove_file(path);
+    }
+
+    /// A counter (no table) bill paid first still reaches the kitchen as a
+    /// ticket the cook can call out: the bill number where a table would be,
+    /// and who rang it up. It used to read only "Kitchen · 1 min / ×1 Dosa".
+    #[test]
+    fn counter_sale_kitchen_ticket_names_the_bill() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store.upsert_product(&test_product("Masala Dosa", 120)).unwrap();
+        let dosa = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&dosa);
+        let draft = cart.to_sale_draft().unwrap();
+        store
+            .finalize_sale(&draft, PayMethod::Cash, None, None, &owner)
+            .unwrap();
+        let invoice: String = store
+            .conn
+            .query_row("SELECT invoice_no FROM sales", [], |r| r.get(0))
+            .unwrap();
+        assert!(!invoice.is_empty());
+        let open = store.list_open_kots().unwrap();
+        assert_eq!(open.len(), 1);
+        assert!(
+            open[0].summary.starts_with(&format!("{invoice} · ")),
+            "{}",
+            open[0].summary
+        );
+        assert!(open[0].summary.contains("Masala Dosa"));
+        assert!(!open[0].created_by.is_empty());
     }
 
     /// Khaynjo ships as a restaurant: a fresh shop defaults to the
