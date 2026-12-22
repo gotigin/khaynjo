@@ -92,7 +92,7 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | POST | `/v1/billing/checkout` | — | start Paddle (or mock): `plan_id`, and for `live_cloud` the shop's `books_id` (+ `quota_gb`, `speed_mbps`); optional `agent_id` + `purchase_role` |
 | POST | `/v1/billing/confirm` | — | activate after overlay pay: `transaction_id` of a checkout this account started here, then asked of Paddle's API; answers `ok`, `plan_id`, `ends_at`, `outcome` |
 | POST | `/v1/billing/sandbox/complete` | — | complete a mock checkout: `checkout_id` (sandbox + `BILLING_ALLOW_MOCK=1` only); answers `ok`, `plan_id`, `status`, `ends_at`, `outcome` |
-| POST | `/v1/billing/webhooks/paddle` | — | hosted/webhook activation (`Paddle-Signature`, no sign-in): `transaction.completed` of a checkout this service made; any other signed event is answered 200 and changes nothing |
+| POST | `/v1/billing/webhooks/paddle` | — | hosted/webhook activation (`Paddle-Signature`, no sign-in; sender must be on Paddle's `/ips` list, see below): `transaction.completed` of a checkout this service made; any other signed event is answered 200 and changes nothing |
 | GET | `/v1/sync/books` | open | the account's shops, each with its `entitlement` and `messaging_allowed` |
 | POST | `/v1/sync/books` | open | register a shop (`books_id`), keep its `display_name` |
 | POST | `/v1/sync/books/{books_id}/devices` | open | register a device for the shop |
@@ -293,6 +293,19 @@ credit already taken off) — and nothing else. A Paddle transaction's
   NOT applied**: only a checkout made while the price was still recurring
   (before 2026-12-20) can renew; cancel that subscription in Paddle and
   refund the payment.
+- **Webhook sender:** the webhook is taken only from the addresses Paddle
+  lists at `GET {Paddle API}/ips` (`data.ipv4_cidrs`; live and sandbox have
+  their own lists), fetched by the service and refreshed hourly, never
+  written into the code. Behind the AWS load balancer the sender is the
+  LAST `X-Forwarded-For` entry (the one the balancer appended), and only
+  when the connection comes from a private address; a direct caller is
+  judged by its connection. An address not on the list is fetched for once
+  more (Paddle may just have added it) and then refused with 403
+  `not_paddle_sender`; a correctly signed event refused this way is logged
+  as an error. When the list cannot be fetched the signature alone decides
+  and that is logged: a real payment is never lost to the list. The
+  signature is checked in every case. `PADDLE_WEBHOOK_IP_CHECK=0` turns the
+  gate off.
 - **A year is prepaid once** (owner's decision 7, 2026-12-20): the Paddle
   price has no billing cycle, so Paddle never charges the card again by
   itself. A year bought while the shop's live cloud is still in its term
@@ -378,6 +391,7 @@ the client gets `internal` or `gateway`.
 | `photos_off` | 503 | photo storage is not set up on this API (`PHOTO_BUCKET` / `PHOTO_DIR` unset) |
 | `billing_disabled` | 503 | billing is switched off on this API |
 | `provider_unavailable` | 503 or 400 | the payment provider (or the sandbox mock) is not set up on this API for what was asked |
+| `not_paddle_sender` | 403 | Paddle webhook from an address not on Paddle's `/ips` list (only when that list could be fetched) |
 | `unknown_offer` | 400 | not an offer sold through self-serve checkout (`live_cloud` only) |
 | `agent_not_found` | 400 / 404 | checkout named an agent id that is unknown, suspended, or not an agent; lookup 404 when no active agent |
 | `agent_role_not_allowed` | 400 | purchase role not allowed for that agent type and shop state |

@@ -1,10 +1,12 @@
 use axum::body::Bytes;
 use axum::extract::rejection::BytesRejection;
-use axum::extract::State;
+use axum::extract::{ConnectInfo, State};
+use axum::Extension;
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::Json;
 use serde_json::Value;
+use std::net::SocketAddr;
 use std::sync::Arc;
 use uuid::Uuid;
 
@@ -14,6 +16,7 @@ use crate::mail;
 use crate::AppState;
 
 use super::config::Provider;
+use super::paddle_ips::Gate;
 use super::{activate_subscription, paddle, Activation};
 
 /// The product a Khaynjo checkout names in its Paddle custom_data
@@ -86,6 +89,7 @@ async fn send_held_mail(
 
 pub async fn handle_paddle_webhook(
     State(state): State<Arc<AppState>>,
+    peer: Option<Extension<ConnectInfo<SocketAddr>>>,
     headers: HeaderMap,
     body: Result<Bytes, BytesRejection>,
 ) -> Response {
@@ -135,6 +139,31 @@ pub async fn handle_paddle_webhook(
             )
         }
     };
+    // Only Paddle's own addresses may deliver (`paddle_ips`); the signature
+    // is checked as well, whatever the gate says.
+    if let Some(ips) = cfg.paddle_ips.as_ref() {
+        match ips.check(peer.map(|Extension(ConnectInfo(addr))| addr), &headers).await {
+            Gate::Listed(_) => {}
+            Gate::NoList(why) => {
+                tracing::warn!(%why, "paddle webhook: sender not checked against Paddle's IP list; the signature decides");
+            }
+            Gate::NotListed(ip) => {
+                if paddle::verify_signature(secret, sig, &body).is_ok() {
+                    // A correctly signed event from an unlisted address: the
+                    // list or the network path has changed. Paddle retries
+                    // it; a person must look now.
+                    tracing::error!(%ip, list = ips.url(), "paddle webhook: SIGNED event refused because its sender is not on Paddle's IP list; check the load balancer and Paddle's /ips (PADDLE_WEBHOOK_IP_CHECK=0 turns this gate off)");
+                } else {
+                    tracing::warn!(%ip, "paddle webhook: refused a sender that is not on Paddle's IP list");
+                }
+                return api::refuse(
+                    StatusCode::FORBIDDEN,
+                    code::NOT_PADDLE_SENDER,
+                    "the sender is not one of Paddle's webhook addresses",
+                );
+            }
+        }
+    }
     if let Err(why) = paddle::verify_signature(secret, sig, &body) {
         // Why it failed is not told to whoever sent it.
         tracing::warn!(%why, "paddle webhook: signature refused");

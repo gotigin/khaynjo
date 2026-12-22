@@ -50,6 +50,8 @@ pub mod code {
     // Billing and account.
     pub const BILLING_DISABLED: &str = "billing_disabled";
     pub const PROVIDER_UNAVAILABLE: &str = "provider_unavailable";
+    /// The Paddle webhook came from an address not on Paddle's list.
+    pub const NOT_PADDLE_SENDER: &str = "not_paddle_sender";
     pub const UNKNOWN_OFFER: &str = "unknown_offer";
     pub const BOOKS_ID_REQUIRED: &str = "books_id_required";
     pub const BOOKS_NOT_REGISTERED: &str = "books_not_registered";
@@ -104,6 +106,7 @@ pub mod code {
         PHOTOS_OFF,
         BILLING_DISABLED,
         PROVIDER_UNAVAILABLE,
+        NOT_PADDLE_SENDER,
         UNKNOWN_OFFER,
         BOOKS_ID_REQUIRED,
         BOOKS_NOT_REGISTERED,

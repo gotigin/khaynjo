@@ -6,6 +6,7 @@
 mod config;
 mod mock;
 mod paddle;
+pub mod paddle_ips;
 mod webhooks;
 
 pub use config::{BillingConfig, BillingMode, Provider};
