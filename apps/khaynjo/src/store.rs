@@ -160,6 +160,8 @@ pub use photos::{cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, Local
 mod ops;
 #[path = "store_whatsapp.rs"]
 mod whatsapp;
+#[path = "store_till_customer.rs"]
+pub mod till_customer;
 #[path = "store_sms.rs"]
 mod sms;
 #[path = "store_counter_drafts.rs"]
@@ -339,6 +341,12 @@ pub const SHOP_PREF_KEYS: &[&str] = &[
     "frequent_days",
     "frequent_limit",
     "currency",
+    // Bills can go on WhatsApp (the shop device's number is connected), so a
+    // counter device offers the Yes/No; the shop device sends.
+    "whatsapp_bills",
+    // Customers who said no to WhatsApp bills (ids, comma-separated), so a
+    // counter device does not offer them the Yes/No either.
+    "whatsapp_no_parties",
 ];
 
 impl Store {
@@ -2888,6 +2896,8 @@ impl Store {
         out.insert("allow_zero_sales".into(), flag(self.allow_zero_sales()?));
         out.insert("kot_auto_print".into(), flag(self.kot_auto_print()));
         out.insert("pay_methods".into(), Some(self.pay_methods_csv()?));
+        out.insert("whatsapp_bills".into(), flag(self.whatsapp_cache().connected));
+        out.insert("whatsapp_no_parties".into(), Some(self.whatsapp_no_parties()?.join(",")));
         Ok(out)
     }
 
@@ -9272,8 +9282,11 @@ impl Store {
                 "Pick a customer for Credit".into()
             });
         }
-        // Keep customer on the sale when redeeming even without a Credit tender.
-        let customer_id = if needs_customer { customer_id } else { None };
+        // The bill's customer is optional on any bill (picked or typed on
+        // the till): kept on the sale whatever the tender, so the bill can go
+        // to them on WhatsApp and their visits count. Until 2026-12-22 it was
+        // dropped unless the bill had a Credit part or a redeem, and a bill
+        // for a customer with a phone then went nowhere.
         if let Some(cid) = customer_id {
             let exists: i64 = self
                 .conn

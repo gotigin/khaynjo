@@ -27,8 +27,20 @@ Khaynjo app (shop device)  ──Firebase ID token──▶  Khaynjo Cloud  ─�
    read after connecting asks Meta for the bill message (`khaynjo_bill`,
    English, UTILITY: a PDF header and "Hello, your bill {{1}} from {{2}} is
    attached. Thank you for your purchase.").
-3. **Send via WhatsApp** on a bill (shop device, customer with a phone and
-   WhatsApp consent): the app draws the bill as a PDF with the bundled fonts
+3. **The bill's customer on the Order ticket** (owner, 2026-12-22): the
+   customer is optional on every bill. Under the ticket the counter types a
+   phone, a name or both and taps "Add / use this name" (or just takes
+   payment): the shop device picks the saved customer with that phone (last
+   10 digits), else that name (giving it the phone when it had none), else
+   adds a new one (`Store::till_customer`, `store_till_customer.rs`). An
+   extra till picks a saved one or adds it on the shop. Once WhatsApp is
+   connected and the customer has a phone, "Send via WhatsApp: No / Yes"
+   shows (Yes by default, back to Yes after each bill). With Yes, Take
+   payment records the customer's WhatsApp consent (giving the number for
+   this bill) and sends the bill at once (`send_whatsapp_bill`). Sales →
+   **Send via WhatsApp** sends (or resends) any bill.
+4. **Sending a bill** (shop device, customer with a phone and WhatsApp
+   consent): the app draws the bill as a PDF with the bundled fonts
    (₹ and every script), writes an outbox row, and on a worker thread sends
    `POST /v1/shops/{books_id}/whatsapp/bill` with the row id as `request_id`.
    The cloud sends one bill once per id. Until Meta approves the bill
@@ -45,9 +57,9 @@ Khaynjo app (shop device)  ──Firebase ID token──▶  Khaynjo Cloud  ─�
      and that support was told when it is late. It asks the cloud again by
      itself every 15 minutes while it waits. It never tells the owner that
      customers must write first.
-4. The cloud polls Connect's events every 15 s and moves each send on to
+5. The cloud polls Connect's events every 15 s and moves each send on to
    sent / delivered / read / failed (`GET …/whatsapp/sends?ids=`).
-5. **Disconnect** removes the shop's connection at Connect.
+6. **Disconnect** removes the shop's connection at Connect.
 
 No Meta token, app secret or Connect key is ever on a shop device or in an
 app build. The cloud holds one Connect product key (`WADHU_CONNECT_KEY`).

@@ -28,6 +28,15 @@ impl MatchEvent for App {
             }
             return;
         }
+        // Bills a till chose to send on WhatsApp (here or on a counter
+        // device) go from this shop device, one at a time.
+        let wa_bills_due = {
+            let st = app_state().lock().unwrap();
+            st.live_timer.is_timer(e).is_some() && st.device_role != DeviceRole::Client
+        };
+        if wa_bills_due {
+            self.send_due_whatsapp_bills(cx, true);
+        }
         // Floor / Kitchen / Order desk stay live: states, minutes, and what
         // waiters sent from their tablets. Only while one of them shows.
         // (A device's write also refreshes them at once — `BOOKS_CHANGED`.)
@@ -1524,10 +1533,12 @@ impl MatchEvent for App {
             let tendered_text = self.ui.text_input(cx, ids!(tendered_input)).text();
             let tip_text = self.ui.text_input(cx, ids!(tip_input)).text();
             let typed_customer = self.ui.text_input(cx, ids!(customer_name_input)).text();
+            let typed_phone = self.ui.text_input(cx, ids!(customer_phone_input)).text();
             let typed_delivery = self.ui.text_input(cx, ids!(delivery_by_input)).text();
             app_state().lock().unwrap().cart.delivery_by = typed_delivery;
             enum Pending {
-                Local { sale_id: String, snack: String },
+                // `whatsapp`: send the bill on WhatsApp now.
+                Local { sale_id: String, snack: String, whatsapp: bool },
                 // A ₹0 table closed with no sale (all NC, or dishes at ₹0).
                 Closed { msg: String },
                 // Saved on this device, on its way to the counter.
@@ -1705,8 +1716,29 @@ impl MatchEvent for App {
                 {
                     return Err("Pick a customer to redeem loyalty, wallet or voucher".into());
                 }
-                let customer_id = if let Some(id) = st.selected_customer_id.clone() {
+                // What the till typed wins over an earlier pick it does not
+                // match (a new name or number is a new person for this bill).
+                let typed_other = (!typed_customer.trim().is_empty() || !typed_phone.trim().is_empty())
+                    && st.selected_customer_id.as_ref().is_none_or(|id| {
+                        !st.customers.iter().any(|c| {
+                            &c.id == id
+                                && (typed_customer.trim().is_empty()
+                                    || c.name.trim().eq_ignore_ascii_case(typed_customer.trim()))
+                                && (typed_phone.trim().is_empty()
+                                    || crate::store::till_customer::phone_digits(&c.phone)
+                                        .ends_with(&crate::store::till_customer::phone_digits(&typed_phone)))
+                        })
+                    });
+                let customer_id = if let Some(id) = st.selected_customer_id.clone().filter(|_| !typed_other) {
                     Some(id)
+                } else if !is_client && typed_other
+                {
+                    // Typed but not picked: the customer it means, or a new
+                    // one (optional on any bill, not only credit).
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+                    let customer = store.till_customer(&typed_customer, &typed_phone)?;
+                    st.selected_customer_id = Some(customer.id.clone());
+                    Some(customer.id)
                 } else if credit > 0 {
                     if typed_customer.trim().is_empty() {
                         return Err(
@@ -1791,7 +1823,12 @@ impl MatchEvent for App {
                         redeem_voucher_code: pending_v_code,
                         redeem_voucher_paise: pending_v_paise,
                         counter_draft_id: counter_draft_id.clone(),
+                        customer_phone: typed_phone.trim().to_string(),
+                        // The shop device checks the number, the customer's
+                        // answer on record and the connection, then sends.
+                        whatsapp_bill: st.till_wa_bill,
                     };
+                    st.till_wa_bill = true;
                     // Saved on this device first, then sent: a Wi‑Fi drop
                     // delays the bill, it never loses it.
                     let place = table_name.unwrap_or_else(|| "counter".into());
@@ -1807,6 +1844,8 @@ impl MatchEvent for App {
                     st.open_cart_line = None;
                     st.selected_table_id = None;
                     st.active_counter_draft_id = None;
+                    // The next bill starts with no customer.
+                    st.selected_customer_id = None;
                     st.status = format!("{amount} · {summary} saved — sending to the counter");
                     return Ok(Pending::Queued);
                 }
@@ -1850,19 +1889,39 @@ impl MatchEvent for App {
                 st.pending_wallet_paise = 0;
                 st.pending_voucher_code.clear();
                 st.pending_voucher_paise = 0;
+                // The next bill starts with no customer: this one's must not
+                // carry over (and get the next bill on WhatsApp).
+                st.selected_customer_id = None;
                 st.last_receipt = full;
                 st.status = format!("Billed {} · {summary}", sale.invoice_no);
                 let snack = format!("{amount} · {summary}");
+                // The bill goes on WhatsApp when the till said Yes, the number
+                // is connected and the customer has a phone. Giving the number
+                // for this bill is consent when none is on record; a customer
+                // who said no on Parties stays no and gets nothing.
+                let whatsapp = st.till_wa_bill
+                    && customer_id.as_deref().is_some_and(|id| {
+                        st.store
+                            .as_ref()
+                            .and_then(|s| s.whatsapp_bill_after_sale(&sale.id, id).ok())
+                            .unwrap_or(false)
+                    });
+                st.till_wa_bill = true;
                 st.reload_all()?;
                 Ok(Pending::Local {
                     sale_id: sale.id,
                     snack,
+                    whatsapp,
                 })
             })();
             let result = match pending {
                 Err(e) => Err(e),
                 Ok(Pending::Closed { msg }) => Err(msg),
-                Ok(Pending::Local { sale_id, snack }) => Ok(Some((sale_id, snack))),
+                Ok(Pending::Local {
+                    sale_id,
+                    snack,
+                    whatsapp,
+                }) => Ok(Some((sale_id, snack, whatsapp))),
                 Ok(Pending::Queued) => Ok(None),
             };
             self.end_pay();
@@ -1876,11 +1935,18 @@ impl MatchEvent for App {
                         ids!(mix_credit_input),
                         ids!(tendered_input),
                         ids!(tip_input),
+                        ids!(customer_name_input),
+                        ids!(customer_phone_input),
                     ] {
                         self.ui.text_input(cx, id).set_text(cx, "");
                     }
                     match done {
-                        Some((sale_id, snack)) => self.show_undo_snackbar(cx, sale_id, snack),
+                        Some((sale_id, snack, whatsapp)) => {
+                            self.show_undo_snackbar(cx, sale_id.clone(), snack);
+                            if whatsapp {
+                                self.send_due_whatsapp_bills(cx, false);
+                            }
+                        }
                         // Queued on this device: say so where the seller looks.
                         None => {
                             let msg = app_state().lock().unwrap().status.clone();
@@ -1910,41 +1976,49 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(customer_use)).clicked(actions) {
             let name = self.ui.text_input(cx, ids!(customer_name_input)).text();
+            let phone = self.ui.text_input(cx, ids!(customer_phone_input)).text();
             let result = (|| -> Result<(), String> {
                 let mut st = app_state().lock().unwrap();
-                let needle = name.trim();
-                if needle.is_empty() {
+                let (name, phone) = (name.trim(), phone.trim());
+                if name.is_empty() && phone.is_empty() {
                     return Err("Customer name required".into());
                 }
+                if st.device_role != DeviceRole::Client {
+                    // The shop device: the saved customer this phone or
+                    // name means, or a new one (store_till_customer).
+                    let customer = {
+                        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+                        store.till_customer(name, phone)?
+                    };
+                    // The chip under the ticket names who it is.
+                    st.reload_all()?;
+                    st.selected_customer_id = Some(customer.id);
+                    return Ok(());
+                }
+                // An extra till: pick a saved one here, or add it on the shop.
                 if let Some(customer) = st
                     .customers
                     .iter()
-                    .find(|c| c.name.eq_ignore_ascii_case(needle))
+                    .find(|c| {
+                        (!name.is_empty() && c.name.eq_ignore_ascii_case(name))
+                            || (!phone.is_empty()
+                                && crate::store::till_customer::phone_digits(&c.phone)
+                                    == crate::store::till_customer::phone_digits(phone))
+                    })
                     .cloned()
                 {
                     st.selected_customer_id = Some(customer.id);
-                    st.status = format!("Credit customer: {}", customer.name);
                     return Ok(());
                 }
-                // Create via books (Server local apply or Client LAN).
+                let shown = if name.is_empty() { phone } else { name };
                 st.books_op(BooksOp::AddParty {
-                    name: needle.to_string(),
-                    phone: String::new(),
+                    name: shown.to_string(),
+                    phone: phone.to_string(),
                     birthday: String::new(),
                     kind: String::new(),
                 })?;
-                if let Some(customer) = st
-                    .customers
-                    .iter()
-                    .find(|c| c.name.eq_ignore_ascii_case(needle))
-                    .cloned()
-                {
-                    st.selected_customer_id = Some(customer.id);
-                    st.status = format!("Credit customer: {}", customer.name);
-                } else {
-                    // Client: create is on the shop; list refreshes after Sync.
-                    st.status = format!("Added {needle}");
-                }
+                // The list refreshes after Sync.
+                st.status = format!("Added {shown}");
                 Ok(())
             })();
             if let Err(e) = result {
@@ -1952,7 +2026,24 @@ impl MatchEvent for App {
             }
             self.sync_chrome(cx);
         }
+        if self.ui.text_input(cx, ids!(customer_phone_input)).changed(actions).is_some() {
+            // The WhatsApp choice shows once there is a number.
+            self.paint_ticket_extras(cx);
+        }
+        for (button, on) in [
+            (ids!(till_wa_on), true),
+            (ids!(till_wa_on_on), true),
+            (ids!(till_wa_off), false),
+            (ids!(till_wa_off_on), false),
+        ] {
+            if self.ui.button(cx, button).clicked(actions) {
+                app_state().lock().unwrap().till_wa_bill = on;
+                self.paint_ticket_extras(cx);
+            }
+        }
         if self.ui.button(cx, ids!(customer_clear)).clicked(actions) {
+            self.ui.text_input(cx, ids!(customer_name_input)).set_text(cx, "");
+            self.ui.text_input(cx, ids!(customer_phone_input)).set_text(cx, "");
             {
                 let mut st = app_state().lock().unwrap();
                 st.selected_customer_id = None;
@@ -2271,6 +2362,15 @@ impl MatchEvent for App {
                         self.ui
                             .text_input(cx, ids!(credit_add_kind))
                             .set_text(cx, &c.kind_label);
+                        // On the till the picked customer shows in the bill's
+                        // name and phone, and the WhatsApp choice appears.
+                        self.ui
+                            .text_input(cx, ids!(customer_name_input))
+                            .set_text(cx, &c.name);
+                        self.ui
+                            .text_input(cx, ids!(customer_phone_input))
+                            .set_text(cx, &c.phone);
+                        self.paint_ticket_extras(cx);
                     }
                     // Memory chrome now; ledger/bills/attachments next frame —
                     // full sync_chrome under Pick froze the window (busy_timeout).
@@ -8299,37 +8399,9 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(receipt_whatsapp_cloud_btn)).clicked(actions) {
             let sale_id = app_state().lock().unwrap().selected_sale_id.clone();
-            if let Some(sale_id) = sale_id {
-                if wa_connect::is_busy() {
-                    self.set_status(cx, "WhatsApp is busy. Try again in a moment.");
-                } else {
-                    // Checks, the PDF and the outbox row here; the send on
-                    // the WhatsApp worker.
-                    let ready = {
-                        let st = app_state().lock().unwrap();
-                        st.actor().and_then(|actor| {
-                            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-                            store.prepare_whatsapp_bill(&sale_id, &actor)
-                        })
-                    };
-                    match ready {
-                        Ok(bill) => {
-                            let row_id = bill.row_id.clone();
-                            if self.begin_whatsapp(cx, wa_connect::Job::Bill(bill), false) {
-                                self.show_work_status(cx, "Sending bill on WhatsApp…");
-                            } else if let Some(store) = app_state().lock().unwrap().store.as_ref() {
-                                // Nothing left: the row must not block a later try.
-                                let _ = store.finish_whatsapp_bill(
-                                    &row_id,
-                                    &wa_connect::BillOutcome::Failed(wa_connect::Fail::Said(String::new())),
-                                );
-                            }
-                        }
-                        Err(e) => self.show_refusal(cx, app_shown(&e).text),
-                    }
-                }
-            } else {
-                self.set_status(cx, "Select a sale first");
+            match sale_id {
+                Some(sale_id) => self.send_whatsapp_bill(cx, sale_id),
+                None => self.set_status(cx, "Select a sale first"),
             }
         }
         if self.ui.button(cx, ids!(day_close_copy)).clicked(actions) {

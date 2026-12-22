@@ -97,6 +97,9 @@ struct AppState {
     /// Order till: voucher code + paise to redeem on Take payment.
     pending_voucher_code: String,
     pending_voucher_paise: i64,
+    /// Order till: send this bill on WhatsApp on Take payment (Yes by
+    /// default; only when WhatsApp is connected and the customer has a phone).
+    till_wa_bill: bool,
     tables: Vec<DiningTable>,
     recent_sales: Vec<Sale>,
     staff: Vec<StaffMember>,

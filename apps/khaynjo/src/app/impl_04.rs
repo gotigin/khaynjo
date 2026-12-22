@@ -2075,6 +2075,75 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// Start a WhatsApp call to the cloud for the open shop. `quiet`: a look
     /// started by opening the panel (its answer only repaints the panel).
     /// False when nothing started (a Client, no shop, or a call under way).
+    /// Send this sale's bill on WhatsApp (Sales → Send via WhatsApp, and on
+    /// Take payment when the till said Yes): the checks, the PDF and the
+    /// outbox row here; the send on the WhatsApp worker.
+    fn send_whatsapp_bill(&mut self, cx: &mut Cx, sale_id: String) {
+        if wa_connect::is_busy() {
+            self.set_status(cx, "WhatsApp is busy. Try again in a moment.");
+            return;
+        }
+        let ready = {
+            let st = app_state().lock().unwrap();
+            st.actor().and_then(|actor| {
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+                store.prepare_whatsapp_bill(&sale_id, &actor)
+            })
+        };
+        match ready {
+            Ok(bill) => {
+                let row_id = bill.row_id.clone();
+                if self.begin_whatsapp(cx, wa_connect::Job::Bill(bill), false) {
+                    self.show_work_status(cx, "Sending bill on WhatsApp…");
+                } else if let Some(store) = app_state().lock().unwrap().store.as_ref() {
+                    // Nothing left: the row must not block a later try.
+                    let _ = store.finish_whatsapp_bill(
+                        &row_id,
+                        &wa_connect::BillOutcome::Failed(wa_connect::Fail::Said(String::new())),
+                    );
+                }
+            }
+            Err(e) => self.show_refusal(cx, app_shown(&e).text),
+        }
+    }
+
+    /// Send the next bill a till queued for WhatsApp (this device's or a
+    /// counter device's), one at a time; the live timer sends the rest.
+    /// `quiet`: a refusal goes to the status line, not a dialog.
+    pub(crate) fn send_due_whatsapp_bills(&mut self, cx: &mut Cx, quiet: bool) {
+        if wa_connect::is_busy() {
+            return;
+        }
+        let ready = {
+            let st = app_state().lock().unwrap();
+            if st.device_role == DeviceRole::Client {
+                return;
+            }
+            let Some(store) = st.store.as_ref() else {
+                return;
+            };
+            match store.take_due_whatsapp_bill() {
+                Ok(Some(sale_id)) => store.prepare_due_whatsapp_bill(&sale_id),
+                _ => return,
+            }
+        };
+        match ready {
+            Ok(bill) => {
+                let row_id = bill.row_id.clone();
+                if self.begin_whatsapp(cx, wa_connect::Job::Bill(bill), quiet) {
+                    self.show_work_status(cx, "Sending bill on WhatsApp…");
+                } else if let Some(store) = app_state().lock().unwrap().store.as_ref() {
+                    let _ = store.finish_whatsapp_bill(
+                        &row_id,
+                        &wa_connect::BillOutcome::Failed(wa_connect::Fail::Said(String::new())),
+                    );
+                }
+            }
+            Err(e) if quiet => self.set_status(cx, app_shown(&e).text),
+            Err(e) => self.show_refusal(cx, app_shown(&e).text),
+        }
+    }
+
     fn begin_whatsapp(&mut self, cx: &mut Cx, job: wa_connect::Job, quiet: bool) -> bool {
         let ready = {
             let st = app_state().lock().unwrap();

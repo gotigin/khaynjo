@@ -18,6 +18,7 @@ impl AppState {
             pending_wallet_paise: 0,
             pending_voucher_code: String::new(),
             pending_voucher_paise: 0,
+            till_wa_bill: true,
             customers: Vec::new(),
             tables: Vec::new(),
             recent_sales: Vec::new(),

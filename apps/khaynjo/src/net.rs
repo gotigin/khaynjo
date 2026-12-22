@@ -400,6 +400,13 @@ pub struct RemoteSaleRequest {
     /// Open counter draft to close when this sale commits.
     #[serde(default)]
     pub counter_draft_id: Option<String>,
+    /// The customer's phone as the till typed it (with or without a name).
+    #[serde(default)]
+    pub customer_phone: String,
+    /// The counter chose to send this bill on WhatsApp; the shop device
+    /// sends it.
+    #[serde(default)]
+    pub whatsapp_bill: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -2669,16 +2676,21 @@ fn write(store: &Store, route: &str, body: &str, actor: &StaffMember, after: &mu
 fn remote_sale(store: &Store, req: &RemoteSaleRequest, actor: &StaffMember) -> Result<Sale, String> {
     let pay = PayMethod::parse(&req.pay).ok_or_else(|| "bad pay method".to_string())?;
     let table_id = resolve_table_id(store, req.table_name.as_deref(), req.table_id.as_deref())?;
+    // The customer the till picked or typed, on any bill (a name and/or a
+    // phone); credit and redeem refuse without one.
+    let typed_name = req.customer_name.as_deref().map(str::trim).unwrap_or("");
+    let typed_phone = req.customer_phone.trim();
     let customer_for = |store: &Store, needed: bool, what: &str| -> Result<Option<String>, String> {
-        if !needed {
-            return Ok(None);
-        }
-        if let Some(id) = req.customer_id.clone() {
+        if let Some(id) = req.customer_id.clone().filter(|s| !s.trim().is_empty()) {
             return Ok(Some(id));
         }
-        match req.customer_name.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-            Some(name) => Ok(Some(store.find_or_create_customer(name)?.id)),
-            None => Err(format!("{what} needs a customer")),
+        if !typed_name.is_empty() || !typed_phone.is_empty() {
+            return Ok(Some(store.till_customer(typed_name, typed_phone)?.id));
+        }
+        if needed {
+            Err(format!("{what} needs a customer"))
+        } else {
+            Ok(None)
         }
     };
     let redeem = crate::store::SaleRedeem {
@@ -2746,6 +2758,13 @@ fn remote_sale(store: &Store, req: &RemoteSaleRequest, actor: &StaffMember) -> R
     }
     if let Some(did) = req.counter_draft_id.as_deref().filter(|s| !s.is_empty()) {
         let _ = store.close_counter_draft_as_sale(did, &sale.id);
+    }
+    // The bill is saved: a WhatsApp hitch must not fail it (the till would
+    // send the sale again).
+    if req.whatsapp_bill
+        && let Some(party) = sale.customer_id.as_deref()
+    {
+        let _ = store.whatsapp_bill_after_sale(&sale.id, party);
     }
     Ok(sale)
 }
@@ -4131,6 +4150,8 @@ mod tests {
             redeem_voucher_code: String::new(),
             redeem_voucher_paise: 0,
             counter_draft_id: None,
+            customer_phone: String::new(),
+            whatsapp_bill: false,
         })
         .unwrap();
         let draft = cart.to_sale_draft().unwrap();
@@ -4173,6 +4194,69 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
 
+    /// A counter person takes a payment on a second device and types the
+    /// customer's name and phone with "Send via WhatsApp" Yes: the bill
+    /// keeps the customer (a cash bill too) and waits on the shop device,
+    /// which sends it. A customer who said no gets nothing, and the shop
+    /// device's noes reach the counter device.
+    #[test]
+    fn a_counter_device_bill_goes_on_whatsapp_from_the_shop_device() {
+        let (path, store, guard) = lan_shop();
+        store
+            .set_whatsapp_cache(&crate::wa_connect::WaCache { connected: true, ..Default::default() })
+            .unwrap();
+        let (device, session) = paired_phone(&path, &store, &guard, "Mona", "9999");
+        let thali = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&thali);
+        let pay = |name: &str, phone: &str, whatsapp: bool, id: &str| {
+            let sale = serde_json::to_string(&RemoteSaleRequest {
+                draft: cart.to_sale_draft().unwrap(),
+                pay: "cash".into(),
+                customer_id: None,
+                customer_name: Some(name.into()),
+                table_name: None,
+                table_id: None,
+                payments: Vec::new(),
+                tendered_paise: 0,
+                tip_paise: 0,
+                redeem_loyalty_points: 0,
+                redeem_wallet_paise: 0,
+                redeem_voucher_code: String::new(),
+                redeem_voucher_paise: 0,
+                counter_draft_id: None,
+                customer_phone: phone.into(),
+                whatsapp_bill: whatsapp,
+            })
+            .unwrap();
+            let headers = [(HEADER_DEVICE, device.as_str()), (HEADER_SESSION, session.as_str()), (HEADER_REQUEST, id)];
+            let r = answer(&path, &http("POST", "/sale", &headers, &sale), "10.0.0.5", &guard);
+            assert_eq!(r.status, 200, "{}", r.body);
+            store.recent_sales(1).unwrap().remove(0)
+        };
+
+        let sale = pay("Ravi", "98765 43210", true, "s1");
+        let ravi = store.find_customer_by_phone("+91 98765-43210").unwrap().unwrap();
+        assert_eq!(sale.customer_id.as_deref(), Some(ravi.id.as_str()), "a cash bill keeps its customer");
+        assert_eq!(store.party_whatsapp_choice(&ravi.id).unwrap(), Some(true), "the number given is a yes");
+        assert_eq!(store.take_due_whatsapp_bill().unwrap().as_deref(), Some(sale.id.as_str()));
+        assert_eq!(store.take_due_whatsapp_bill().unwrap(), None, "taken once");
+
+        let sale = pay("Ravi", "", false, "s2");
+        assert_eq!(sale.customer_id.as_deref(), Some(ravi.id.as_str()));
+        assert_eq!(store.take_due_whatsapp_bill().unwrap(), None, "the counter said No");
+
+        store.set_party_whatsapp_ok(&ravi.id, false, &store.list_staff().unwrap()[0]).unwrap();
+        pay("", "9876543210", true, "s3");
+        assert_eq!(store.take_due_whatsapp_bill().unwrap(), None, "a customer's no stays no");
+        assert_eq!(store.party_whatsapp_choice(&ravi.id).unwrap(), Some(false));
+        let prefs = store.shop_prefs_for_sync().unwrap();
+        assert_eq!(prefs["whatsapp_bills"].as_deref(), Some("1"));
+        assert_eq!(prefs["whatsapp_no_parties"].as_deref(), Some(ravi.id.as_str()));
+        let _ = crate::print_share::take_captured();
+        let _ = std::fs::remove_file(path);
+    }
+
     /// A tablet's payment for D1 reaches the shop device after the table
     /// changed (it can wait in the tablet's outbox while the wifi is out):
     /// a second Thali sent meanwhile went unbilled, as the payment closed
@@ -4211,6 +4295,8 @@ mod tests {
                 redeem_voucher_code: String::new(),
                 redeem_voucher_paise: 0,
                 counter_draft_id: None,
+                customer_phone: String::new(),
+                whatsapp_bill: false,
             })
             .unwrap();
             let headers = [(HEADER_DEVICE, device.as_str()), (HEADER_SESSION, session.as_str()), (HEADER_REQUEST, request)];
@@ -5008,6 +5094,8 @@ mod tests {
                                     redeem_voucher_code: String::new(),
                                     redeem_voucher_paise: 0,
                                     counter_draft_id: None,
+                                    customer_phone: String::new(),
+                                    whatsapp_bill: false,
                                 };
                                 ("/sale", serde_json::to_string(&sale).unwrap())
                             };
