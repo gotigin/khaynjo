@@ -557,9 +557,10 @@ async fn subscription(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
 }
 
 async fn billing_config(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
-    if let Err(resp) = require_bearer(&state, &headers).await {
-        return resp;
-    }
+    let account = match authed_account(&state, &headers).await {
+        Ok(a) => a,
+        Err(resp) => return resp,
+    };
     let Some(cfg) = state.billing.as_ref() else {
         return Json(serde_json::json!({
             "enabled": false,
@@ -569,7 +570,11 @@ async fn billing_config(State(state): State<Arc<AppState>>, headers: HeaderMap) 
         }))
         .into_response();
     };
-    Json(billing::public_config(cfg)).into_response()
+    let customer = match db::latest_paddle_customer(&state.pool, account.account_id).await {
+        Ok(c) => c,
+        Err(e) => return api::internal("read the account's Paddle customer", e),
+    };
+    Json(billing::public_config(cfg, customer)).into_response()
 }
 
 async fn billing_checkout(

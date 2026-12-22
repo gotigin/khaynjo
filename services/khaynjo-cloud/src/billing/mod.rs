@@ -49,6 +49,9 @@ pub struct BillingPublicConfig {
     pub default_provider: &'static str,
     pub paddle_client_token: Option<String>,
     pub paddle_env: Option<&'static str>,
+    /// The signed-in account's Paddle customer (`ctm_…`) from its latest paid
+    /// Paddle checkout, for Paddle.js `pwCustomer`; `None` before a payment.
+    pub paddle_customer_id: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -157,7 +160,7 @@ impl From<sqlx::Error> for BillingError {
     }
 }
 
-pub fn public_config(cfg: &BillingConfig) -> BillingPublicConfig {
+pub fn public_config(cfg: &BillingConfig, paddle_customer_id: Option<String>) -> BillingPublicConfig {
     BillingPublicConfig {
         enabled: cfg.enabled,
         mode: cfg.mode.as_str(),
@@ -169,6 +172,7 @@ pub fn public_config(cfg: &BillingConfig) -> BillingPublicConfig {
         } else {
             None
         },
+        paddle_customer_id: paddle_customer_id.filter(|_| cfg.paddle_ready()),
     }
 }
 
@@ -806,6 +810,14 @@ pub async fn activate_subscription(
         db::mark_billing_event_processed(&mut tx, provider.as_str(), event_id).await?;
         tx.commit().await?;
         return Ok(Activation::AlreadyActive);
+    }
+
+    // Who paid, in Paddle's words (`pwCustomer` on the account page).
+    if provider == Provider::Paddle {
+        let txn = payload.get("data").filter(|d| d.is_object()).unwrap_or(&payload);
+        if let Some(customer) = txn.get("customer_id").and_then(|v| v.as_str()).filter(|c| paddle::is_customer_id(c)) {
+            db::set_checkout_paddle_customer(&mut tx, checkout_id, customer).await?;
+        }
     }
 
     let superseded = Superseded {

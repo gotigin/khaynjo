@@ -1210,8 +1210,14 @@ async function openPaddleOverlay(transactionId, billingCfg) {
     if ((billingCfg.paddle_env || billingCfg.mode) === "sandbox") {
       Paddle.Environment.set("sandbox");
     }
+    // Paddle Retain knows a returning buyer by Paddle's own customer id
+    // (ctm_…, from their last paid checkout); never our id or the email.
+    const customer = billingCfg.paddle_customer_id;
     Paddle.Initialize({
       token,
+      ...(typeof customer === "string" && /^ctm_[A-Za-z0-9]+$/.test(customer)
+        ? { pwCustomer: { id: customer } }
+        : {}),
       eventCallback(ev) {
         const name = ev?.name || ev?.type || "";
         if (name === "checkout.completed") onPaddleCompleted(ev);
