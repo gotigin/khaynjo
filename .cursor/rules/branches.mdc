@@ -1,0 +1,12 @@
+---
+description: New work branches from pre-production and its PR goes into pre-production; live deploys come from main
+alwaysApply: true
+---
+
+# Branches (owner's rule, 2026-12-22)
+
+- Start every branch from `origin/pre-production` and open its pull request **into `pre-production`**.
+- `main` only takes `pre-production` when the owner calls the app production ready. Never open a PR into `main` except an urgent fix to something already live; after one, bring `main` back into `pre-production`.
+- Live deploys (khaynjo.com, the cloud image) and app releases are built from `main`, each approved by the owner by name.
+
+Full guide: `docs/BRANCHES.md`.

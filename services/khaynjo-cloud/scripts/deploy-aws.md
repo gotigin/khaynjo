@@ -30,7 +30,8 @@ Do **not** create RDS or App Runner until that smoke is green. Never set
 1. Pass `./scripts/local-smoke.sh`.
 2. VPC with private subnets for RDS; API in same VPC (or VPC connector for App Runner).
 3. Create RDS instance `khaynjo-cloud` (db name `khaynjo_cloud`). Store password in Secrets Manager.
-4. Build/push container from this directory’s `Dockerfile`.
+4. Build/push container from this directory’s `Dockerfile`, from a `main` checkout
+   (live deploys come from `main`; see `docs/BRANCHES.md`).
 5. Deploy API with secrets injected (**no** `DEV_AUTH_BYPASS`); confirm `GET /healthz`.
 6. Migrations run automatically on API boot (`sqlx::migrate!`).
 7. Point a hostname later (e.g. `api.khaynjo.com`) at the API — optional for first smoke.

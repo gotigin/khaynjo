@@ -55,6 +55,14 @@ done
 source "$ROOT/scripts/require-firebase-deploy-approval.sh"
 require_firebase_deploy_approval "$DRY" "$@"
 
+# A real upload changes the live site, so it comes from main (docs/BRANCHES.md).
+# --dry-run builds and stages from any branch.
+if [[ "$DRY" != "1" ]]; then
+  # shellcheck source=../../../scripts/require-main-branch.sh
+  source "$ROOT/scripts/require-main-branch.sh"
+  require_main_branch "$ROOT" "A khaynjo.com deploy"
+fi
+
 
 export PATH="${HOME}/.local/bin:${PATH}"
 
