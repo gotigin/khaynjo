@@ -707,8 +707,10 @@ fn backup_job(db_path: PathBuf, dest: PathBuf) {
             } else {
                 Store::open_path(&db_path).and_then(|s| s.backup_to(&dest).map(|()| dest))
             };
-            *backup_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             backup_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *backup_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -808,8 +810,10 @@ fn restore_job(base: PathBuf, db_path: PathBuf, backup: PathBuf, before: PathBuf
                 drop(store);
                 Ok((backup, before))
             })();
-            *restore_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             restore_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *restore_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -849,8 +853,10 @@ fn backup_copy_job(db_path: PathBuf, dest: PathBuf, suggested_name: String) {
                 Store::open_path(&db_path)
                     .and_then(|s| s.backup_to(&dest).map(|()| (dest, suggested_name)))
             };
-            *backup_copy_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             backup_copy_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *backup_copy_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -889,8 +895,10 @@ fn backup_copy_write_job(file: PathBuf, target: String) {
                 }
             };
             let _ = std::fs::remove_file(&file);
-            *backup_copy_write_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             backup_copy_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *backup_copy_write_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -979,8 +987,10 @@ fn csv_import_job(db_path: PathBuf, path: PathBuf, parties: bool) {
                 }
                 Ok(msg)
             })();
-            *csv_import_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             csv_import_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *csv_import_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -1037,8 +1047,10 @@ fn shelf_materialize_job(db_path: PathBuf) {
             let result = Store::open_path(&db_path).and_then(|s| s.materialize_shelf_photos());
             store::set_import_progress_notify(None);
             store::set_import_cancel_check(None);
-            *shelf_mat_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             shelf_mat_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *shelf_mat_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -1526,8 +1538,10 @@ fn aggregator_import_job(db_path: PathBuf) {
                 let n = store.import_aggregator_orders_drop_file()?;
                 Ok(format!("Imported {n} aggregator order(s) into the inbox"))
             })();
-            *aggregator_import_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             aggregator_import_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *aggregator_import_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -1583,8 +1597,10 @@ fn diag_export_job(for_send: bool) {
                 }
                 Ok((paths, for_send))
             })();
-            *diag_export_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             diag_export_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *diag_export_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });

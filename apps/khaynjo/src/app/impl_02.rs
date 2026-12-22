@@ -2701,27 +2701,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             }
         }
 
-        let image_hint = {
-            let st = app_state().lock().unwrap();
-            let name = self.ui.text_input(cx, ids!(menu_name_input)).text();
-            menu_images::describe_image(st.draft_image_key.as_deref(), &name)
-        };
-        self.ui
-            .widget(cx, ids!(image_status))
-            .set_text(cx, &plain_display_text(&image_hint));
-        {
-            let (draft_key, name) = {
-                let st = app_state().lock().unwrap();
-                (
-                    st.draft_image_key.clone(),
-                    self.ui.text_input(cx, ids!(menu_name_input)).text(),
-                )
-            };
-            let dir = item_images_dir();
-            let path = image_key_path(draft_key.as_deref(), &dir);
-            let preview = self.ui.widget(cx, ids!(draft_preview));
-            apply_thumb_avatar(cx, &preview, &name, &path);
-        }
+        self.paint_menu_draft_thumb(cx);
         self.ui.widget(cx, ids!(dish_pick_list)).redraw(cx);
         self.ui.widget(cx, ids!(category_pick_list)).redraw(cx);
         // Ticket: table actions, move/merge panel, the sent-line panel, and

@@ -374,10 +374,14 @@ impl App {
                 ids!(cart_list),
                 ids!(amend_cart_list),
                 ids!(category_list),
-                ids!(draft_preview),
             ] {
                 self.ui.widget(cx, path).redraw(cx);
             }
+            // The item form's photo is painted outside draw (sync_chrome), so
+            // a redraw alone keeps its initials: a picked photo showed only
+            // after some other tap ran sync_chrome again (2026-12-22). Paint
+            // it again now that its small copy (or the Server's copy) is here.
+            self.paint_menu_draft_thumb(cx);
         }
         if matches!(event, Event::Signal) {
             if sms_gateway::pair_answer_ready() {
@@ -432,7 +436,13 @@ impl App {
                     None => {}
                 }
             }
+            // A books job that ended this wake: its progress row and Cancel
+            // come down below, whatever the result. Painted only while busy,
+            // Settings → Backup kept "Creating backup…" and Cancel up after
+            // "Backup created" until the screen was left (2026-12-22).
+            let mut job_ended = false;
             if let Some(result) = backup_once().lock().unwrap().take() {
+                job_ended = true;
                 match result {
                     Ok(path) => {
                         self.ui.widget(cx, ids!(backup_path_label)).set_text(
@@ -486,6 +496,7 @@ impl App {
                 }
             }
             if let Some(result) = aggregator_import_once().lock().unwrap().take() {
+                job_ended = true;
                 match result {
                     Ok(msg) => {
                         let _ = app_state().lock().unwrap().reload_all();
@@ -500,6 +511,7 @@ impl App {
                 }
             }
             if let Some(result) = diag_export_once().lock().unwrap().take() {
+                job_ended = true;
                 match result {
                     Ok((paths, for_send)) => {
                         self.sync_diag_panel(cx);
@@ -515,9 +527,11 @@ impl App {
             }
             let copy_written = backup_copy_write_once().lock().unwrap().take();
             if let Some(result) = copy_written {
+                job_ended = true;
                 self.finish_backup_copy_write(cx, result);
             }
             if let Some(result) = backup_copy_once().lock().unwrap().take() {
+                job_ended = true;
                 match result {
                     Ok((file, name)) => {
                         app_state().lock().unwrap().pending_backup_copy = Some(file);
@@ -534,6 +548,7 @@ impl App {
                 }
             }
             if let Some(result) = restore_once().lock().unwrap().take() {
+                job_ended = true;
                 match result {
                     Ok((backup, before)) => {
                         self.ensure_store(cx);
@@ -558,6 +573,7 @@ impl App {
                 }
             }
             if let Some(result) = csv_import_once().lock().unwrap().take() {
+                job_ended = true;
                 match result {
                     Ok(msg) => {
                         let _ = app_state().lock().unwrap().reload_all();
@@ -568,6 +584,7 @@ impl App {
                 }
             }
             if let Some(result) = shelf_mat_once().lock().unwrap().take() {
+                job_ended = true;
                 match result {
                     Ok(n) if n > 0 => {
                         let _ = app_state().lock().unwrap().reload_all();
@@ -577,6 +594,9 @@ impl App {
                     Ok(_) => {}
                     Err(e) => self.set_status(cx, e),
                 }
+            }
+            if job_ended {
+                self.paint_submit_busy_chrome(cx);
             }
             if BACKUP_MADE.swap(false, std::sync::atomic::Ordering::SeqCst) {
                 self.sync_chrome(cx);
