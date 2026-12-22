@@ -1030,6 +1030,54 @@ fn shelf_mat_cancel_poll() -> bool {
     shelf_mat_cancel().load(std::sync::atomic::Ordering::SeqCst)
 }
 
+/// The last commit that held the template shelf (`apps/khaynjo/assets/items`)
+/// before it left the app on 2026-12-21. The repository is public, so a
+/// dish still pointing at a shelf photo the device no longer has gets that
+/// one file from here: no photo set ships with the app again.
+const SHELF_SOURCE_BASE: &str = "https://raw.githubusercontent.com/gotigin/khaynjo/ac06d381c1c6a48ba9d2e21d5405222fb08977b5/apps/khaynjo/assets/items/";
+
+/// The largest shelf photo is ~0.5 MB; anything far bigger is not one.
+const SHELF_PHOTO_MAX_BYTES: u64 = 4 * 1024 * 1024;
+
+/// One shelf photo's bytes (`rel` like `snacks/paneer-65.webp`), or `None`
+/// when offline or it is not a WebP. Runs on the shelf job's thread.
+fn fetch_shelf_photo(rel: &str) -> Option<Vec<u8>> {
+    if !menu_images::is_shelf_rel_path(rel) {
+        return None;
+    }
+    // KHAYNJO_SHELF_SOURCE: another copy of the shelf (a test server).
+    let base = std::env::var("KHAYNJO_SHELF_SOURCE").unwrap_or_else(|_| SHELF_SOURCE_BASE.to_string());
+    let resp = ureq::AgentBuilder::new()
+        .timeout_connect(std::time::Duration::from_secs(5))
+        .timeout(std::time::Duration::from_secs(30))
+        .build()
+        .get(&format!("{base}{rel}"))
+        .call()
+        .ok()?;
+    let mut bytes = Vec::new();
+    std::io::Read::read_to_end(
+        &mut std::io::Read::take(resp.into_reader(), SHELF_PHOTO_MAX_BYTES),
+        &mut bytes,
+    )
+    .ok()?;
+    (bytes.len() >= 12 && &bytes[..4] == b"RIFF" && &bytes[8..12] == b"WEBP").then_some(bytes)
+}
+
+/// Start the shelf job once per books per run when they still hold `shelf:`
+/// photos. Called from every sync, so every way a shop opens (start-up,
+/// switching shops, a restore, a new shop) is covered on every platform; the
+/// start-up open on desktop never reached the old call in `ensure_store`.
+fn kick_shelf_photos_once(db_path: &Path, has_shelf: impl FnOnce() -> bool) {
+    static SEEN: OnceLock<Mutex<std::collections::HashSet<PathBuf>>> = OnceLock::new();
+    let seen = SEEN.get_or_init(|| Mutex::new(std::collections::HashSet::new()));
+    if heavy_books_job() || !seen.lock().unwrap().insert(db_path.to_path_buf()) {
+        return;
+    }
+    if has_shelf() {
+        shelf_materialize_job(db_path.to_path_buf());
+    }
+}
+
 /// Materialise `shelf:…` photos (templates removed 2026-12-21: shops set up
 /// before keep their shelf photos as their own) into `item_images` off the UI
 /// thread.
@@ -1044,7 +1092,8 @@ fn shelf_materialize_job(db_path: PathBuf) {
     let _ = std::thread::Builder::new()
         .name("khaynjo-shelf-mat".into())
         .spawn(move || {
-            let result = Store::open_path(&db_path).and_then(|s| s.materialize_shelf_photos());
+            let result = Store::open_path(&db_path)
+                .and_then(|s| s.materialize_shelf_photos_with(&fetch_shelf_photo));
             store::set_import_progress_notify(None);
             store::set_import_cancel_check(None);
             // Not busy before the result is posted: the wake that takes it

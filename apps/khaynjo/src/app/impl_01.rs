@@ -289,7 +289,15 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
                 let db_path = cloud_loop_books(&st);
                 drop(st);
                 if let Some(db) = shelf_job {
-                    shelf_materialize_job(db);
+                    kick_shelf_photos_once(&db, || {
+                        app_state()
+                            .lock()
+                            .unwrap()
+                            .store
+                            .as_ref()
+                            .and_then(|s| s.has_shelf_photos().ok())
+                            .unwrap_or(false)
+                    });
                 }
                 if let Some(db) = db_path
                     && cloud_auth::load_session(&db).is_some() {

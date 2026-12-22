@@ -741,6 +741,25 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     /// runs as a tap on its nav item would (`unlocked_home_from`): Day
     /// close loads its figures, Books its overview, a Settings section opens.
     fn sync_chrome(&mut self, cx: &mut Cx) {
+        // Dishes still on a removed shelf photo become the shop's own photo,
+        // once per books per run, however the books were opened.
+        let shop_books = {
+            let st = app_state().lock().unwrap();
+            (st.device_role == DeviceRole::Server)
+                .then(|| st.store.as_ref().map(|s| s.db_path().to_path_buf()))
+                .flatten()
+        };
+        if let Some(db) = shop_books {
+            kick_shelf_photos_once(&db, || {
+                app_state()
+                    .lock()
+                    .unwrap()
+                    .store
+                    .as_ref()
+                    .and_then(|s| s.has_shelf_photos().ok())
+                    .unwrap_or(false)
+            });
+        }
         self.empty_stale_lock_cloud_fields(cx);
         self.sync_chrome_body(cx);
         let held_now = app_state()
