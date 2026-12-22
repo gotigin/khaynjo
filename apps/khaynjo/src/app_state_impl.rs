@@ -2670,8 +2670,38 @@ impl AppState {
             owner_pin
                 && self.device_role != DeviceRole::Client
                 && open.as_deref() == Some(link.books.as_path())
-                && link.at.elapsed() < std::time::Duration::from_secs(600)
+                && link.at.elapsed() < HELD_CLOUD_SIGN_IN_TTL
         })
+    }
+
+    /// A cloud sign-in made at this locked till and held for the Owner's
+    /// PIN (`LockSignIn::WaitForOwnerPin`), while the PIN may still link it:
+    /// the line the lock screen shows in place of the sign-in buttons, so
+    /// the person sees that the sign-in worked and what is left — the
+    /// Owner's PIN once, after which this account opens the shop by itself.
+    /// Before 2026-12-22 the only trace was the small line under Unlock
+    /// (an Info toast is not shown while locked): on a phone, back from the
+    /// browser, the screen looked as if nothing had happened.
+    fn held_cloud_sign_in_line(&self) -> Option<String> {
+        let link = self.pending_cloud_link.as_ref()?;
+        if link.at.elapsed() >= HELD_CLOUD_SIGN_IN_TTL
+            || self.session.is_some()
+            || self.device_role == DeviceRole::Client
+        {
+            return None;
+        }
+        let open = self.store.as_ref().map(|s| s.db_path().to_path_buf());
+        if open.as_deref() != Some(link.books.as_path()) {
+            return None;
+        }
+        let who = self.t("cloud_signed_in_as").replace("{user}", &link.bootstrap.me.username);
+        Some(format!("{who} — {}", self.t("enter_owner_passcode")))
+    }
+
+    /// Cancel on the lock screen while a sign-in is held for the Owner's
+    /// PIN: it is dropped (nothing was saved). True when there was one.
+    fn drop_held_cloud_sign_in(&mut self) -> bool {
+        self.pending_cloud_link.take().is_some()
     }
 
     /// Continue was tapped on the lock screen (request `seq`): the ticket its

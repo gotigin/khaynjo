@@ -482,11 +482,22 @@ pub fn shop_link_copied_status(link: &str) -> String {
     format!("Link copied — paste it into your browser: {link}")
 }
 
+/// How Windows opens `url` in the default browser: the shell's URL handler,
+/// with the address as one untouched argument. Never `cmd /C start`: cmd
+/// reads every `&` as the end of a command, so a sign-in page address
+/// (`…?client_id=…&redirect_uri=…&state=…`) reached the browser cut off at
+/// its first `&` and the provider refused it (until 2026-12-22).
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn windows_open_command(url: &str) -> (&'static str, [String; 2]) {
+    ("rundll32.exe", ["url.dll,FileProtocolHandler".to_string(), url.to_string()])
+}
+
 pub fn open_url(url: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {
-        std::process::Command::new("cmd")
-            .args(["/C", "start", "", url])
+        let (program, args) = windows_open_command(url);
+        std::process::Command::new(program)
+            .args(args)
             .spawn()
             .map_err(|e| e.to_string())?;
         return Ok(());
@@ -584,6 +595,16 @@ pub fn may_sign_out(is_client: bool, owner_unlocked: bool, signed_in: bool, link
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A provider's sign-in address reaches the Windows browser whole.
+    #[test]
+    fn windows_opens_the_whole_sign_in_address() {
+        let url = "https://accounts.google.com/o/oauth2/v2/auth?client_id=a&redirect_uri=http%3A%2F%2F127.0.0.1%3A5%2F&state=s";
+        let (program, args) = windows_open_command(url);
+        assert_eq!(program, "rundll32.exe");
+        assert_eq!(args[1], url);
+        assert!(!program.contains("cmd") && args.iter().all(|a| a != "/C"));
+    }
 
     #[test]
     fn friendly_maps_common_codes() {
