@@ -3020,3 +3020,44 @@ async fn pg_a_second_account_reaches_nothing_of_the_first_accounts_shop() {
     assert_eq!((status, body.len()), (200, 100), "the first account's photo is gone");
     assert_eq!(api.shop_row(shop).await.0.as_deref(), Some("Shop"));
 }
+
+/// The account page gets Paddle's customer id of the account's last paid
+/// Paddle checkout (`pwCustomer` for Paddle Retain): none before a payment,
+/// Paddle's `ctm_…` after one, never for another account, and nothing that
+/// is not a Paddle customer id.
+#[tokio::test]
+#[ignore = "needs KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_billing_config_gives_the_paddle_customer_of_the_last_payment() {
+    let (paddle, _) = fake_paddle(json!({})).await;
+    let api = &Api::start(&paddle_with_dummy_keys(&paddle)).await;
+    let secret = "pdl_ntfsec_dummy";
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let stranger = someone("stranger");
+    let account = api.account_id(owner).await;
+    let shop = api.shop(owner, Some("Shop")).await;
+    let config = |who: String| async move { api.ok("GET", "/v1/billing/config", &who, None).await };
+    assert_eq!(config(owner.to_string()).await["paddle_customer_id"], Value::Null, "no payment yet");
+
+    let paid = |txn: &str, customer: &str| {
+        paddle_event(
+            &new_event_id(),
+            "transaction.completed",
+            json!({ "id": txn, "status": "completed", "customer_id": customer, "currency_code": "INR", "details": { "totals": { "subtotal": "1000005", "discount": "0", "tax": "180001" } } }),
+        )
+    };
+    let txn = new_transaction_id();
+    api.paddle_checkout(account, shop, &txn).await;
+    let got = api.webhook(secret, &paid(&txn, "ctm_01paidbyowner")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    assert_eq!(config(owner.to_string()).await["paddle_customer_id"], json!("ctm_01paidbyowner"));
+    assert_eq!(config(stranger.clone()).await["paddle_customer_id"], Value::Null, "another account's customer");
+
+    // A later payment whose customer id is not one is not taken.
+    let shop2 = api.shop(owner, Some("Second")).await;
+    let txn2 = new_transaction_id();
+    api.paddle_checkout(account, shop2, &txn2).await;
+    let got = api.webhook(secret, &paid(&txn2, "<script>")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    assert_eq!(config(owner.to_string()).await["paddle_customer_id"], json!("ctm_01paidbyowner"));
+}

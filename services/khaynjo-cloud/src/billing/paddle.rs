@@ -188,6 +188,14 @@ pub fn payment_shortfall(expected_paise: i64, txn: &serde_json::Value) -> Option
     None
 }
 
+/// A Paddle customer id: `ctm_` and letters and digits.
+pub fn is_customer_id(id: &str) -> bool {
+    match id.strip_prefix("ctm_") {
+        Some(rest) => !rest.is_empty() && rest.len() <= 64 && rest.bytes().all(|b| b.is_ascii_alphanumeric()),
+        None => false,
+    }
+}
+
 /// A Paddle transaction id as Paddle writes them: `txn_` and then letters and
 /// digits only. The id comes from the client and goes into a Paddle API URL
 /// that carries the API key, so nothing that could change the path or add a

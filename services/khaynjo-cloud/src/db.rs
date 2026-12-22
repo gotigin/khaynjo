@@ -3398,3 +3398,32 @@ mod applied_migrations_tests {
         }
     }
 }
+
+/// Paddle's customer (`ctm_…`) who paid this checkout.
+pub async fn set_checkout_paddle_customer(
+    conn: &mut sqlx::PgConnection,
+    checkout_id: Uuid,
+    customer_id: &str,
+) -> Result<(), sqlx::Error> {
+    sqlx::query("UPDATE billing_checkouts SET paddle_customer_id = $2 WHERE checkout_id = $1")
+        .bind(checkout_id)
+        .bind(customer_id)
+        .execute(conn)
+        .await?;
+    Ok(())
+}
+
+/// The Paddle customer of the account's latest paid Paddle checkout.
+pub async fn latest_paddle_customer(pool: &PgPool, account_id: Uuid) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar(
+        r#"
+        SELECT paddle_customer_id FROM billing_checkouts
+        WHERE account_id = $1 AND provider = 'paddle' AND paddle_customer_id IS NOT NULL
+        ORDER BY created_at DESC
+        LIMIT 1
+        "#,
+    )
+    .bind(account_id)
+    .fetch_optional(pool)
+    .await
+}
