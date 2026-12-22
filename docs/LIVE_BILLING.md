@@ -23,6 +23,15 @@ a file in this repo, an `.env` here, a chat, or a commit.
 - A payment activates only the checkout this service created, and only when
   Paddle says it was paid in INR and at least the checkout's price before
   tax. Anything else is logged as a warning and changes nothing (refund it).
+- Webhooks are taken only from Paddle's own addresses, which the API reads
+  from `https://api.paddle.com/ips` and refreshes hourly (never written into
+  the code). Behind the load balancer it uses the address the balancer
+  appended to `X-Forwarded-For`, so a caller cannot fake it. If the list
+  cannot be fetched, the signature alone decides and a warning is logged,
+  so no payment is lost to it. A correctly signed webhook refused by this
+  check is logged as an error (look at the load balancer and Paddle's list);
+  `PADDLE_WEBHOOK_IP_CHECK=0` on the task definition turns the check off.
+  The signature is always checked.
 - The API will not start in live mode with a sandbox key, a sandbox client
   token, no webhook secret, no product id, the mock switched on, or a plain
   `http://` success, cancel or API address.

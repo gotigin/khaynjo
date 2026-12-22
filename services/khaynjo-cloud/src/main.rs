@@ -85,6 +85,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             providers = ?billing_cfg.enabled_providers(),
             "billing enabled"
         );
+        match &billing_cfg.paddle_ips {
+            Some(ips) => tracing::info!(list = ips.url(), "Paddle webhooks taken only from Paddle's listed addresses"),
+            None => tracing::warn!("Paddle webhook sender check off (PADDLE_WEBHOOK_IP_CHECK=0): the signature alone decides"),
+        }
     } else {
         tracing::info!("billing disabled (set BILLING_ENABLED=1 for sandbox/live checkout)");
     }
@@ -155,7 +159,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let addr: SocketAddr = format!("{host}:{port}").parse()?;
     tracing::info!(%addr, product = "khaynjo", "khaynjo-cloud listening");
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    axum::serve(listener, app)
+    // The connection's own address, for the Paddle webhook's sender check.
+    axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
         .with_graceful_shutdown(shutdown_signal())
         .await?;
     Ok(())
