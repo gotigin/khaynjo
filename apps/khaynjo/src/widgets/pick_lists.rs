@@ -771,3 +771,174 @@ impl Widget for ComboField {
         }
     }
 }
+
+/// Menu → Photo → Food photos: the photos carried in the app, as a grid
+/// of tiles (photo over its name), [`FOOD_TILE_MIN_W`] wide at least, so a
+/// phone shows two or three a row and a wide window up to six. A capped
+/// scrolling viewport: only the rows on screen draw, and each asks for a
+/// row-sized copy made off the UI thread (see [`thumbs`]), so scrolling
+/// through all 1,459 stays smooth. Taps are read in `match_event`.
+#[derive(Script, ScriptHook, Widget)]
+struct FoodPhotoGrid {
+    #[deref]
+    view: View,
+    #[rust]
+    drawn_rev: u64,
+}
+
+/// Tallest the grid grows before it scrolls inside itself (css px).
+const FOOD_GRID_MAX_HEIGHT: f64 = 520.0;
+/// Must match `FoodTile` height and the PortalList `spacing`.
+const FOOD_ROW_H: f64 = 176.0;
+const FOOD_ROW_GAP: f64 = 10.0;
+const FOOD_TILE_MIN_W: f64 = 132.0;
+const FOOD_TILE_GAP: f64 = 10.0;
+
+/// Tiles per row for a grid `width` css px wide (2 to 6).
+fn food_grid_columns(width: f64) -> usize {
+    (((width - 14.0 + FOOD_TILE_GAP) / (FOOD_TILE_MIN_W + FOOD_TILE_GAP)).floor() as usize).clamp(2, 6)
+}
+
+/// Tiles per row the food photo grid last drew (taps map back with it).
+fn food_grid_cols() -> &'static Mutex<usize> {
+    static C: OnceLock<Mutex<usize>> = OnceLock::new();
+    C.get_or_init(|| Mutex::new(2))
+}
+
+/// Where bundled food photos are written as files for the thumb maker and
+/// the item form: beside the shop's photos, not inside them.
+fn food_photo_dir() -> std::path::PathBuf {
+    let images = item_images_dir();
+    images
+        .parent()
+        .map(|p| p.join("food_photos"))
+        .unwrap_or_else(|| images.join("food_photos"))
+}
+
+impl Widget for FoodPhotoGrid {
+    fn draw_walk(&mut self, cx: &mut Cx2d, scope: &mut Scope, walk: Walk) -> DrawStep {
+        let (open, hits, rev) = {
+            let st = app_state().lock().unwrap();
+            (st.food_photos_open, st.food_photo_hits.clone(), st.food_photo_rev)
+        };
+        if !open || hits.is_empty() {
+            return DrawStep::done();
+        }
+        let width = cx.turtle().next_walk_width(walk.width, walk.margin);
+        let cols = food_grid_columns(if width.is_finite() && width > 0.0 {
+            width
+        } else {
+            *content_width().lock().unwrap()
+        });
+        *food_grid_cols().lock().unwrap() = cols;
+        let grid_rows = hits.len().div_ceil(cols);
+        let height = list_content_height(grid_rows, FOOD_ROW_H, FOOD_ROW_GAP).min(FOOD_GRID_MAX_HEIGHT);
+        let walk = Walk {
+            height: Size::Fixed(height),
+            ..walk
+        };
+        let dir = food_photo_dir();
+        let photos = food_photos::all();
+        let new_rev = self.drawn_rev != rev;
+        while let Some(step) = self.view.draw_walk(cx, scope, walk).step() {
+            if let Some(mut list) = step.as_portal_list().borrow_mut() {
+                if new_rev {
+                    list.set_first_id_and_scroll(0, 0.0);
+                }
+                list.set_item_range(cx, 0, grid_rows);
+                let slots: [&[LiveId]; 6] =
+                    [ids!(c0), ids!(c1), ids!(c2), ids!(c3), ids!(c4), ids!(c5)];
+                while let Some(item_id) = list.next_visible_item(cx) {
+                    if item_id >= grid_rows {
+                        continue;
+                    }
+                    let item = list.item(cx, item_id, id!(Item));
+                    for (col, path) in slots.iter().enumerate() {
+                        let slot = item.widget(cx, path);
+                        slot.set_visible(cx, col < cols);
+                        if col >= cols {
+                            continue;
+                        }
+                        let tile = slot.view(cx, ids!(tile));
+                        let Some(photo) = hits.get(item_id * cols + col).and_then(|&i| photos.get(i).map(|p| (i, p))) else {
+                            tile.set_visible(cx, false);
+                            continue;
+                        };
+                        tile.set_visible(cx, true);
+                        let name = food_photos::dish_name(photo.1.slug);
+                        let file = food_photos::file_for(photo.0, &dir).unwrap_or_default();
+                        apply_thumb_avatar(cx, &tile, &name, &file);
+                        tile.widget(cx, ids!(title)).set_text(cx, &name);
+                    }
+                    item.draw_all_unscoped(cx);
+                }
+            }
+        }
+        self.drawn_rev = rev;
+        DrawStep::done()
+    }
+
+    fn handle_event(&mut self, cx: &mut Cx, event: &Event, scope: &mut Scope) {
+        if !app_state().lock().unwrap().food_photos_open {
+            return;
+        }
+        // Pointer over the grid = it owns the wheel; the page must not move.
+        claim_list_nested_scroll(cx, &self.view, event);
+        self.view.handle_event(cx, event, scope);
+        claim_list_nested_scroll(cx, &self.view, event);
+    }
+}
+
+/// The food photo category chips: All, then [`food_photos::CATEGORIES`].
+fn food_photo_chip_ids() -> [(&'static [LiveId], &'static [LiveId]); 26] {
+    [
+        (ids!(fp_cat_0), ids!(fp_cat_0_on)),
+        (ids!(fp_cat_1), ids!(fp_cat_1_on)),
+        (ids!(fp_cat_2), ids!(fp_cat_2_on)),
+        (ids!(fp_cat_3), ids!(fp_cat_3_on)),
+        (ids!(fp_cat_4), ids!(fp_cat_4_on)),
+        (ids!(fp_cat_5), ids!(fp_cat_5_on)),
+        (ids!(fp_cat_6), ids!(fp_cat_6_on)),
+        (ids!(fp_cat_7), ids!(fp_cat_7_on)),
+        (ids!(fp_cat_8), ids!(fp_cat_8_on)),
+        (ids!(fp_cat_9), ids!(fp_cat_9_on)),
+        (ids!(fp_cat_10), ids!(fp_cat_10_on)),
+        (ids!(fp_cat_11), ids!(fp_cat_11_on)),
+        (ids!(fp_cat_12), ids!(fp_cat_12_on)),
+        (ids!(fp_cat_13), ids!(fp_cat_13_on)),
+        (ids!(fp_cat_14), ids!(fp_cat_14_on)),
+        (ids!(fp_cat_15), ids!(fp_cat_15_on)),
+        (ids!(fp_cat_16), ids!(fp_cat_16_on)),
+        (ids!(fp_cat_17), ids!(fp_cat_17_on)),
+        (ids!(fp_cat_18), ids!(fp_cat_18_on)),
+        (ids!(fp_cat_19), ids!(fp_cat_19_on)),
+        (ids!(fp_cat_20), ids!(fp_cat_20_on)),
+        (ids!(fp_cat_21), ids!(fp_cat_21_on)),
+        (ids!(fp_cat_22), ids!(fp_cat_22_on)),
+        (ids!(fp_cat_23), ids!(fp_cat_23_on)),
+        (ids!(fp_cat_24), ids!(fp_cat_24_on)),
+        (ids!(fp_cat_25), ids!(fp_cat_25_on)),
+    ]
+}
+
+/// Linux desktops open files through a helper program (zenity, qarma,
+/// matedialog or kdialog). With none on PATH, Makepad's dialog answers
+/// "cancelled" and the person saw "Picker cancelled" for a tap they never
+/// cancelled (found 2026-12-22): say what is missing instead.
+fn file_chooser_missing() -> bool {
+    #[cfg(all(target_os = "linux", not(target_os = "android")))]
+    {
+        let Some(path) = std::env::var_os("PATH") else {
+            return true;
+        };
+        !std::env::split_paths(&path).any(|dir| {
+            ["zenity", "qarma", "matedialog", "kdialog"]
+                .iter()
+                .any(|bin| dir.join(bin).is_file())
+        })
+    }
+    #[cfg(not(all(target_os = "linux", not(target_os = "android"))))]
+    {
+        false
+    }
+}

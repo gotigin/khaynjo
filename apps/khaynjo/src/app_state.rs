@@ -26,6 +26,10 @@ pub(crate) enum KotPreviewSource {
 /// linked to. Kept in memory only: the Owner's own PIN turns it into the
 /// shop's link; any other unlock, a lock or a shop switch drops it
 /// (`AppState::unlock`, `AppState::set_session`).
+/// How long a cloud sign-in held for the Owner's PIN may still be linked
+/// by it (`AppState::unlock`).
+const HELD_CLOUD_SIGN_IN_TTL: std::time::Duration = std::time::Duration::from_secs(600);
+
 struct PendingCloudLink {
     /// The shop it was made for.
     books: PathBuf,
@@ -79,6 +83,8 @@ struct AppState {
     selected_customer_id: Option<String>,
     /// Open counter-desk draft being edited (resume or re-park updates this row).
     active_counter_draft_id: Option<String>,
+    /// What `persist_counter_wip` last wrote for this person (skip rewrites).
+    counter_wip_saved: Option<String>,
     /// Drafts screen cards (open counter drafts only).
     counter_drafts_rows: Vec<CounterDraftCard>,
     /// Drafts grid column preference (`0` → three columns).
@@ -93,6 +99,9 @@ struct AppState {
     /// Order till: voucher code + paise to redeem on Take payment.
     pending_voucher_code: String,
     pending_voucher_paise: i64,
+    /// Order till: send this bill on WhatsApp on Take payment (Yes by
+    /// default; only when WhatsApp is connected and the customer has a phone).
+    till_wa_bill: bool,
     tables: Vec<DiningTable>,
     recent_sales: Vec<Sale>,
     staff: Vec<StaffMember>,
@@ -322,6 +331,14 @@ struct AppState {
     dish_picks: Vec<DishPick>,
     /// Bumped whenever `dish_picks` is rebuilt, so the list scrolls to the top.
     dish_picks_rev: u64,
+    /// Menu → Photo → Food photos: the bundled photo grid under the item
+    /// photo (see `food_photos`). Open or not, the category chip picked
+    /// (`None` = all), the photos it lists, and a revision bumped on every
+    /// new list so it scrolls to the top.
+    food_photos_open: bool,
+    food_photo_cat: Option<usize>,
+    food_photo_hits: Vec<usize>,
+    food_photo_rev: u64,
     /// Category picker under the item form's Category field (same shape as
     /// the item picker: open/closed, rows, scroll-to-top revision).
     category_picker_open: bool,

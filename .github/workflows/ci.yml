@@ -1,4 +1,5 @@
-# Tests on every push to main and every pull request.
+# Tests on every push to main or pre-production and on every pull request
+# (into either branch; see docs/BRANCHES.md).
 #
 # cloud: the Khaynjo Cloud API's unit and Postgres tests (sign-in, billing,
 #        sync) against a throwaway Postgres 16.
@@ -13,7 +14,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, pre-production]
   pull_request:
   workflow_dispatch:
 

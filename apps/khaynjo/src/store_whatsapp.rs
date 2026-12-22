@@ -8,10 +8,12 @@ use crate::domain::{new_id, StaffMember};
 use crate::notify::NotifyOutboxRow;
 use crate::wa_connect::{self, BillReady, WaCache};
 use chrono::Local;
-use rusqlite::params;
+use rusqlite::{params, OptionalExtension};
 
 /// The shop's [`WaCache`] in its books' meta.
 const META_CACHE: &str = "whatsapp_connect";
+/// Meta key prefix of a bill waiting to go on WhatsApp (value: when queued).
+const WA_BILL_DUE: &str = "wa_bill_due:";
 /// Outbox channel of a bill sent on WhatsApp (the same as before Connect,
 /// so a bill sent then still blocks a second send).
 pub const CHANNEL: &str = "whatsapp_cloud";
@@ -28,6 +30,16 @@ impl Store {
             .flatten()
             .and_then(|raw| serde_json::from_str(&raw).ok())
             .unwrap_or_default()
+    }
+
+    /// Bills can go on WhatsApp from this shop: its number is connected
+    /// (shop device), or the shop device says so (a counter device).
+    pub fn whatsapp_bills_on(&self) -> bool {
+        if self.is_client_device().unwrap_or(false) {
+            matches!(self.meta_get("whatsapp_bills").ok().flatten().as_deref(), Some("1"))
+        } else {
+            self.whatsapp_cache().connected
+        }
     }
 
     pub fn set_whatsapp_cache(&self, cache: &WaCache) -> Result<(), String> {
@@ -59,6 +71,36 @@ impl Store {
         Ok(matches!(self.meta_get(&key)?.as_deref(), Some("1")))
     }
 
+    /// The party's answer on record: yes, no, or never asked. A counter
+    /// device knows only the noes (the shop device keeps the answers).
+    pub fn party_whatsapp_choice(&self, party_id: &str) -> Result<Option<bool>, String> {
+        let id = party_id.trim();
+        if self.is_client_device()? {
+            let noes = self.meta_get("whatsapp_no_parties")?.unwrap_or_default();
+            return Ok(noes.split(',').any(|p| p == id).then_some(false));
+        }
+        Ok(self.meta_get(&format!("whatsapp_ok:{id}"))?.map(|v| v == "1"))
+    }
+
+    /// Parties who said no to WhatsApp messages (shop device's records).
+    pub fn whatsapp_no_parties(&self) -> Result<Vec<String>, String> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT key FROM meta WHERE key LIKE 'whatsapp_ok:%' AND value = '0' ORDER BY key")
+            .map_err(|e| e.to_string())?;
+        let rows = stmt
+            .query_map([], |r| r.get::<_, String>(0))
+            .map_err(|e| e.to_string())?;
+        let mut out = Vec::new();
+        for key in rows {
+            let key = key.map_err(|e| e.to_string())?;
+            if let Some(id) = key.strip_prefix("whatsapp_ok:") {
+                out.push(id.to_string());
+            }
+        }
+        Ok(out)
+    }
+
     pub fn set_party_whatsapp_ok(
         &self,
         party_id: &str,
@@ -80,6 +122,63 @@ impl Store {
         } else {
             "WhatsApp consent cleared".into()
         })
+    }
+
+    /// The till chose to send this bill on WhatsApp: the shop device sends
+    /// it as soon as WhatsApp is free (one bill at a time), whichever
+    /// counter device took the payment. Shop device only.
+    pub fn queue_whatsapp_bill(&self, sale_id: &str) -> Result<(), String> {
+        self.assert_server_writer("WhatsApp bill send")?;
+        let id = sale_id.trim();
+        if id.is_empty() {
+            return Err("Sale not found".into());
+        }
+        self.meta_set(&format!("{WA_BILL_DUE}{id}"), &Local::now().to_rfc3339())
+    }
+
+    /// The oldest bill waiting to go on WhatsApp, taken off the list.
+    pub fn take_due_whatsapp_bill(&self) -> Result<Option<String>, String> {
+        let key: Option<String> = self
+            .conn
+            .query_row(
+                "SELECT key FROM meta WHERE key LIKE ?1 ORDER BY value, key LIMIT 1",
+                params![format!("{WA_BILL_DUE}%")],
+                |r| r.get(0),
+            )
+            .optional()
+            .map_err(|e| e.to_string())?;
+        let Some(key) = key else {
+            return Ok(None);
+        };
+        self.conn
+            .execute("DELETE FROM meta WHERE key = ?1", params![key])
+            .map_err(|e| e.to_string())?;
+        Ok(key.strip_prefix(WA_BILL_DUE).map(str::to_string))
+    }
+
+    /// After a sale with a customer the till chose to send the bill to:
+    /// giving the number for this bill is a yes when nothing is on record;
+    /// a customer's earlier "no" stays and nothing is sent. Returns whether
+    /// the bill was queued.
+    pub fn whatsapp_bill_after_sale(&self, sale_id: &str, party_id: &str) -> Result<bool, String> {
+        let party = party_id.trim();
+        if party.is_empty() || !self.whatsapp_cache().connected {
+            return Ok(false);
+        }
+        let has_phone = self
+            .list_customers()?
+            .iter()
+            .any(|c| c.id == party && !c.phone.trim().is_empty());
+        if !has_phone {
+            return Ok(false);
+        }
+        match self.party_whatsapp_choice(party)? {
+            Some(false) => return Ok(false),
+            Some(true) => {}
+            None => self.meta_set(&format!("whatsapp_ok:{party}"), "1")?,
+        }
+        self.queue_whatsapp_bill(sale_id)?;
+        Ok(true)
     }
 
     /// A bill of this sale to this number that went, may have gone, or is
@@ -133,6 +232,13 @@ impl Store {
         {
             return Err("Not allowed to send WhatsApp bills".into());
         }
+        self.prepare_due_whatsapp_bill(sale_id)
+    }
+
+    /// [`Self::prepare_whatsapp_bill`] for a bill the till queued when it
+    /// took the payment (the person's rights were checked then).
+    pub fn prepare_due_whatsapp_bill(&self, sale_id: &str) -> Result<BillReady, String> {
+        self.assert_server_writer("WhatsApp bill send")?;
         if !self.whatsapp_cache().connected {
             return Err("Connect WhatsApp in Settings first".into());
         }
@@ -162,10 +268,12 @@ impl Store {
             return Err("This bill was already sent on WhatsApp".into());
         }
 
-        // The words of the bill, as the receipt file has them: no line
-        // marks, column directive or picture data (those are for printers).
-        let receipt = crate::print_share::strip_kot_style_marks(&self.format_receipt_text(sale_id)?);
-        let pdf = crate::receipt_raster::bill_pdf(&receipt);
+        // The shop's own bill (Settings → Bill format, or the default one),
+        // drawn as its preview and Bill printer draw it, on A4 pages.
+        let fmt = crate::print_share::bill_pdf_format(&self.bill_slip_format().unwrap_or_default());
+        let receipt = self.format_receipt_text_as(sale_id, &fmt)?;
+        let base = crate::print_share::printers().format_for(crate::print_share::RouteKey::Bill);
+        let pdf = crate::print_share::bill_pdf(&receipt, &fmt, &base);
         let inv = sale.invoice_no.trim();
         let bill_no = if inv.is_empty() {
             sale_id.chars().take(8).collect()

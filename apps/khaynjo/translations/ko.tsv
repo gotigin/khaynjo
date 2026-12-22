@@ -396,6 +396,39 @@ choose_icon	아이콘 선택
 choose_logo	로고 선택
 clear_icon	아이콘 지우기
 clear_photo	사진 지우기
+fp_from_device	내 기기에서
+fp_food_photos	음식 사진
+fp_help	앱 안에 1,459가지 요리 사진이 있어요. 인터넷이 필요 없습니다. 하나를 누르면 이 상품에 들어가고 가게 사진이 됩니다.
+fp_search	음식 사진 검색
+fp_all	전체
+fp_none	맞는 사진이 없습니다. 다른 단어나 분류를 시도해 보세요.
+fp_close	음식 사진 닫기
+fp_picked	사진 선택됨: {name}. 유지하려면 상품을 저장하세요.
+fp_cat_indian_mains	인도 메인 요리
+fp_cat_indian_breads	인도 빵
+fp_cat_indian_rice	밥과 비리야니
+fp_cat_south_indian	남인도 요리
+fp_cat_street_food_chaat	길거리 음식과 차트
+fp_cat_snacks	간식
+fp_cat_indo_chinese	인도식 중식
+fp_cat_indian_sweets	인도 디저트 과자
+fp_cat_breakfast	아침 식사
+fp_cat_hot_beverages	뜨거운 음료
+fp_cat_cold_beverages	차가운 음료
+fp_cat_bakery_cafe	베이커리와 카페
+fp_cat_desserts	디저트
+fp_cat_ice_cream	아이스크림
+fp_cat_fast_food	패스트푸드
+fp_cat_pizza_pasta	피자와 파스타
+fp_cat_soups_salads	수프와 샐러드
+fp_cat_sides_dips	곁들이와 딥
+fp_cat_chinese	중식
+fp_cat_thai_asian	태국과 아시아
+fp_cat_japanese	일식
+fp_cat_continental	양식
+fp_cat_mexican	멕시코 요리
+fp_cat_middle_eastern	중동 요리
+fp_cat_bar	바와 칵테일
 copy_day_book_csv	일계장 CSV 복사
 copy_day_close	마감 복사
 copy_items_csv	항목 CSV 복사
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	사진 선택기 여는 중…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	먼저 이 추가 계산대를 매장 기기와 페어링하세요
 msg_payment_qr_cleared	결제 QR 삭제됨
+msg_no_file_chooser_on_this_computer	이 컴퓨터에는 파일 선택 도구가 없습니다. zenity를 설치하거나 음식 사진을 사용하세요.
 msg_photo_selected	사진 선택됨: {file}
 msg_pick_a_category_first	먼저 카테고리를 고르세요
 msg_pick_a_party_first_parties	먼저 거래처를 고르세요(«거래처» 탭)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	매장이 Khaynjo 클라우드에서 돌아왔습니다: 
 msg_cloud_restore_other_device	이 매장은 아직 다른 기기에서 열려 있습니다. 그 기기가 멈출 때까지 이 기기는 그 변경을 받기만 합니다.
 msg_cloud_restore_downloading	Khaynjo 클라우드에서 매장을 내려받는 중…
 msg_cloud_restore_has_books	이 매장에는 이미 자체 장부가 있어 다른 매장을 복원할 수 없습니다.
+cloud_other_accounts_shop	이 가게는 {owner}의 것입니다. {user}(으)로 로그인했으므로 여기서는 아무것도 바뀌지 않았습니다. {user}의 가게를 열려면: {back}, 그다음 {create} 또는 {restore}.
+cloud_another_account	다른 Khaynjo 계정
+msg_cloud_link_dropped	이 가게의 클라우드 사본은 다른 Khaynjo 계정의 것이므로 가게와 {user}의 연결을 해제했습니다. 가게의 내용은 바뀌지 않았습니다.
+msg_cloud_other_accounts_copy	이 가게의 클라우드 사본은 다른 Khaynjo 계정의 것이므로 아무것도 백업되지 않았습니다.
 cloud_copy_heading	클라우드 사본
 cloud_copy_help	점주 전용, 매장 Server에서. 클라우드 사본만 바뀌며 이 기기는 모든 것을 보관합니다. 기록 지우기는 날짜 이전의 판매, 장부, 재고 이동을 삭제하고 재고와 외상의 기초 잔액을 남깁니다. 세법상 기록을 여러 해 보관해야 할 수 있습니다(인도는 보통 6–8년). 먼저 백업을 만드세요.
 cloud_clear_date_ph	이 날짜 이전 클라우드 기록 지우기 (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	되돌림
 view_no_items	클라우드 사본에 아직 품목이 없습니다.
 view_no_category	분류 없음
 msg_view_reading	클라우드에서 읽는 중…
+bw_name	이름
+bw_bill_no	계산서 번호
+bw_date	날짜
+bw_cashier	계산원
+bw_table	테이블
+bw_item	품목
+bw_qty	수량
+bw_price	단가
+bw_amount	금액
+bw_total_qty	총 수량
+bw_sub_total	소계
+bw_grand_total	총합계
+bw_total	합계
+bw_thanks	감사합니다
+bw_tax_invoice	세금계산서
+bw_cash_memo	현금영수증
+bw_fssai	FSSAI 허가번호: {no}
+bw_invoice_no	계산서 번호: {no}
+bw_phone	전화: {phone}
+bw_type	계산서 유형: {kind}
+bw_order	주문: {kind}
+bw_counter	카운터
+bw_dine_in	매장 식사
+bw_takeaway	포장
+bw_delivery	배달
+bw_lane_tax_invoice	세금계산서
+bw_lane_cash_memo	현금영수증
+bw_applied	조정 전 금액
+bw_round	끝전 조정
+bw_taxable_value	과세 금액
+bw_subtotal	소계
+bw_service	봉사료
+bw_tax_inclusive	({tax} 포함)
+bw_discount	할인 −{amount} ({reason})
+bw_paid_change	받은 금액 {paid} · 거스름돈 {change}
+bw_tip	팁 {amount} (감사합니다)
+bw_upi	UPI: {vpa}
+bw_scheme	행사: {name}
+bw_end	— 계산서 끝 —
+bw_pay_cash	현금
+bw_pay_card	카드
+bw_pay_bank	계좌이체
+bw_pay_credit	외상
+bw_pay_split	분할 현금+{digital}
+bw_nc	무료
+bw_tax_in_total	이 합계에 {tax} 포함
+bw_tax_plus_charges	{tax} 별도 + 수수료
+till_customer_ph	고객 이름
+till_customers_none_yet	저장된 고객이 아직 없습니다 — 위에 이름을 입력하세요.
+till_customers_tap_pick	저장된 고객을 사용하려면 선택을 누르세요.
+mark_unavailable	품절로 표시
+msg_counter_order_back	완료되지 않은 카운터 주문을 되살렸습니다
+recent_activity	최근 활동
+recent_activity_none	아직 없음
+act_bill_paid	계산 완료
+act_bill_cancelled	계산 취소
+act_refund	환불
+act_bill_changed	계산서 변경
+act_bill_printed	계산서 인쇄
+act_kot_sent	주방으로 전송
+act_kot_changed	주방 주문서 업데이트
+act_dish_added	메뉴 추가
+act_dish_removed	메뉴 삭제
+act_menu_changed	메뉴판 변경
+act_signed_in	로그인
+act_pin_changed	PIN 또는 비밀번호 설정
+act_staff_changed	직원 변경
+act_table_changed	테이블 주문 업데이트
+act_stock_changed	재고 변경
+act_day_closed	마감 완료
+act_money	금액 기록
+act_rewards	포인트, 지갑 또는 상품권
+act_bookings	예약 업데이트
+act_history_cleared	오래된 기록 삭제
+act_settings	설정 변경
+act_other	기타 변경
+shop_id_line	매장 ID: {id}
+settings_grp_shop	내 가게
+settings_grp_selling	판매
+settings_grp_printing	인쇄
+settings_grp_people	사람
+settings_grp_devices	기기 및 데이터
+settings_grp_cloud	메시지 및 클라우드
+settings_side_menu	사이드바: 표시할 화면과 순서
+settings_side_menu_title	사이드바

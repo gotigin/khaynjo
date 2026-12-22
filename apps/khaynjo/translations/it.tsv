@@ -396,6 +396,39 @@ choose_icon	Scegli icona
 choose_logo	Scegli logo
 clear_icon	Rimuovi icona
 clear_photo	Cancella foto
+fp_from_device	Dal mio dispositivo
+fp_food_photos	Foto di piatti
+fp_help	Foto di 1.459 piatti, nell'app: niente internet. Toccane una per metterla su questo articolo; diventa la foto del tuo negozio.
+fp_search	Cerca foto di piatti
+fp_all	Tutte
+fp_none	Nessuna foto corrisponde. Prova un'altra parola o categoria.
+fp_close	Chiudi foto di piatti
+fp_picked	Foto scelta: {name}. Salva l'articolo per tenerla.
+fp_cat_indian_mains	Piatti principali indiani
+fp_cat_indian_breads	Pani indiani
+fp_cat_indian_rice	Riso e biryani
+fp_cat_south_indian	India del Sud
+fp_cat_street_food_chaat	Cibo di strada e chaat
+fp_cat_snacks	Snack
+fp_cat_indo_chinese	Indo-cinese
+fp_cat_indian_sweets	Dolci indiani
+fp_cat_breakfast	Colazione
+fp_cat_hot_beverages	Bevande calde
+fp_cat_cold_beverages	Bevande fredde
+fp_cat_bakery_cafe	Panetteria e caffè
+fp_cat_desserts	Dessert
+fp_cat_ice_cream	Gelati
+fp_cat_fast_food	Fast food
+fp_cat_pizza_pasta	Pizza e pasta
+fp_cat_soups_salads	Zuppe e insalate
+fp_cat_sides_dips	Contorni e salse
+fp_cat_chinese	Cinese
+fp_cat_thai_asian	Thai e asiatico
+fp_cat_japanese	Giapponese
+fp_cat_continental	Continentale
+fp_cat_mexican	Messicano
+fp_cat_middle_eastern	Medio Oriente
+fp_cat_bar	Bar e cocktail
 copy_day_book_csv	Copia CSV libro del giorno
 copy_day_close	Copia chiusura giorno
 copy_items_csv	Copia CSV articoli
@@ -954,7 +987,7 @@ starting_pin_ph	PIN iniziale (4–12 cifre)
 station_name_ph	Nome della stazione (es. Tandoor, Fryer, Cold)
 station_new_ph	Stazione cucina (facoltativo, es. Tandoor — creata se nuova)
 table_name_ph	Nome del tavolo (es. Patio 1, Counter 2)
-tax_rate_ph	Nome aliquota o % — Standard, Ridotto, 0, 5, 12, 18, 20
+tax_rate_ph	Nome aliquota o % — 5, 18
 to_code_ph	Codice a (kg)
 uncleared_no_ph	N. non compensato sopra
 unit_cost_ph	Costo unitario
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Apertura della scelta foto…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Prima abbina questa cassa extra al dispositivo del negozio
 msg_payment_qr_cleared	QR di pagamento rimosso
+msg_no_file_chooser_on_this_computer	Nessun selettore di file su questo computer. Installa zenity oppure usa le foto di piatti.
 msg_photo_selected	Foto selezionata: {file}
 msg_pick_a_category_first	Scegli prima una categoria
 msg_pick_a_party_first_parties	Scegli prima un contatto (scheda «Contatti»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Il negozio è tornato da Khaynjo Cloud: {n} modifica/e sc
 msg_cloud_restore_other_device	Questo negozio è ancora aperto su un altro dispositivo. Finché quel dispositivo non si ferma, questo riceve solo le sue modifiche.
 msg_cloud_restore_downloading	Download del negozio da Khaynjo Cloud…
 msg_cloud_restore_has_books	Questo negozio ha già i propri registri qui, quindi non vi si può ripristinare un altro negozio.
+cloud_other_accounts_shop	Questo negozio appartiene a {owner}. Hai effettuato l'accesso come {user}, quindi qui non è stato modificato nulla. Per aprire un negozio per {user}: {back}, poi {create} o {restore}.
+cloud_another_account	un altro account Khaynjo
+msg_cloud_link_dropped	La copia cloud di questo negozio appartiene a un altro account Khaynjo, quindi il negozio è stato scollegato da {user}. Nel negozio non è stato modificato nulla.
+msg_cloud_other_accounts_copy	La copia cloud di questo negozio appartiene a un altro account Khaynjo, quindi non è stato salvato nulla.
 cloud_copy_heading	Copia nel cloud
 cloud_copy_help	Solo il titolare, sul Server del negozio. Queste azioni cambiano solo la copia nel cloud; questo dispositivo conserva tutto. Cancellare la cronologia rimuove vendite, registri e movimenti di magazzino prima della data e mantiene i saldi iniziali di magazzino e crediti. La legge fiscale può richiedere di conservare i registri per anni (in India di solito 6–8): fai prima un backup.
 cloud_clear_date_ph	Cancella la cronologia nel cloud prima del (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Annullato (ripristinato)
 view_no_items	Ancora nessun articolo nella copia cloud.
 view_no_category	Senza categoria
 msg_view_reading	Lettura dal cloud…
+bw_name	Nome
+bw_bill_no	N. conto
+bw_date	Data
+bw_cashier	Cassiere
+bw_table	Tavolo
+bw_item	Articolo
+bw_qty	Qtà
+bw_price	Prezzo
+bw_amount	Importo
+bw_total_qty	Qtà totale
+bw_sub_total	Subtotale
+bw_grand_total	Totale complessivo
+bw_total	Totale
+bw_thanks	Grazie
+bw_tax_invoice	FATTURA FISCALE
+bw_cash_memo	RICEVUTA DI CASSA
+bw_fssai	N. licenza FSSAI: {no}
+bw_invoice_no	Fattura n.: {no}
+bw_phone	Tel.: {phone}
+bw_type	Tipo di conto: {kind}
+bw_order	Ordine: {kind}
+bw_counter	Banco
+bw_dine_in	Al tavolo
+bw_takeaway	Da asporto
+bw_delivery	Consegna
+bw_lane_tax_invoice	Fattura fiscale
+bw_lane_cash_memo	Ricevuta di cassa
+bw_applied	Prima dell'arrotondamento
+bw_round	Arrotondamento
+bw_taxable_value	Imponibile
+bw_subtotal	Subtotale
+bw_service	Servizio
+bw_tax_inclusive	({tax} inclusa)
+bw_discount	Sconto −{amount} ({reason})
+bw_paid_change	Pagato {paid} · Resto {change}
+bw_tip	Mancia {amount} (grazie)
+bw_upi	UPI: {vpa}
+bw_scheme	Promozione: {name}
+bw_end	— Fine fattura —
+bw_pay_cash	Contanti
+bw_pay_card	Carta
+bw_pay_bank	Bonifico
+bw_pay_credit	Credito
+bw_pay_split	Misto contanti+{digital}
+bw_nc	Omaggio
+bw_tax_in_total	{tax} inclusa in questo totale
+bw_tax_plus_charges	{tax} esclusa + oneri
+till_customer_ph	Nome del cliente
+till_customers_none_yet	Nessun cliente salvato — digita un nome qui sopra.
+till_customers_tap_pick	Tocca Scegli per usare un cliente salvato.
+mark_unavailable	Segna non disponibile
+msg_counter_order_back	Il tuo ordine al banco non finito è tornato
+recent_activity	Attività recente
+recent_activity_none	Ancora niente
+act_bill_paid	Conto pagato
+act_bill_cancelled	Conto annullato
+act_refund	Rimborso
+act_bill_changed	Conto modificato
+act_bill_printed	Conto stampato
+act_kot_sent	Inviato in cucina
+act_kot_changed	Comanda di cucina aggiornata
+act_dish_added	Piatto aggiunto
+act_dish_removed	Piatto rimosso
+act_menu_changed	Menu modificato
+act_signed_in	Accesso effettuato
+act_pin_changed	PIN o password impostati
+act_staff_changed	Personale modificato
+act_table_changed	Ordine del tavolo aggiornato
+act_stock_changed	Scorte modificate
+act_day_closed	Giornata chiusa
+act_money	Denaro registrato
+act_rewards	Punti, borsellino o buono
+act_bookings	Prenotazione aggiornata
+act_history_cleared	Vecchia cronologia cancellata
+act_settings	Impostazioni modificate
+act_other	Altra modifica
+shop_id_line	ID negozio: {id}
+settings_grp_shop	Il tuo negozio
+settings_grp_selling	Vendite
+settings_grp_printing	Stampa
+settings_grp_people	Persone
+settings_grp_devices	Dispositivi e dati
+settings_grp_cloud	Messaggi e cloud
+settings_side_menu	Barra laterale: quali schermate mostrare e il loro ordine
+settings_side_menu_title	Barra laterale

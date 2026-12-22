@@ -70,6 +70,18 @@ mod floor_tests {
         let auto = floor_auto_scale_for(5, 2000.0);
         assert!(auto > 1.0, "wide board should grow tiles, got {auto}");
         assert!(auto <= FLOOR_ZOOM_MAX);
+        // Auto's columns fit the window it was worked out for: a 1280 px
+        // screen with the side menu open (≈1090 px of floor) shows 3 whole
+        // tables, never 2½.
+        for vp in [360.0, 570.0, 760.0, 1090.0, 1366.0, 1920.0] {
+            let cols = floor_columns_for(vp);
+            let scale = floor_auto_scale_for(cols, vp);
+            assert!(
+                floor_grid_width(cols, scale) <= vp + 0.5,
+                "{cols} auto tiles at {scale} are {} wide in a {vp} px floor",
+                floor_grid_width(cols, scale)
+            );
+        }
         assert_eq!(floor_zoom_clamp(0.1), FLOOR_ZOOM_MIN);
         assert_eq!(floor_zoom_clamp(9.0), FLOOR_ZOOM_MAX);
         let (w, h) = floor_tile_wh(2.0);

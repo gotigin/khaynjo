@@ -2,6 +2,10 @@
 
 Commands and paths below are from the **workspace root** (parent of `docs/`).
 
+**Branches:** [BRANCHES.md](BRANCHES.md) — new work branches from `pre-production`
+and its pull request goes into `pre-production`; `main` only takes it when the owner
+calls the app production ready. Live deploys and releases come from `main`.
+
 **Testing:** [TESTING.md](TESTING.md) — tests protect product intent; never gut
 requirements (tax, auth, payments, …) to force a green check. Cursor rule
 `.cursor/rules/tests-serve-product.mdc` always applies.

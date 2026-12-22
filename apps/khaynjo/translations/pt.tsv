@@ -396,6 +396,39 @@ choose_icon	Escolher ícone
 choose_logo	Escolher logotipo
 clear_icon	Remover ícone
 clear_photo	Limpar foto
+fp_from_device	Do meu dispositivo
+fp_food_photos	Fotos de pratos
+fp_help	Fotos de 1.459 pratos, dentro do app: não precisa de internet. Toque numa para a colocar neste item; ela passa a ser a foto da sua loja.
+fp_search	Pesquisar fotos de pratos
+fp_all	Todas
+fp_none	Nenhuma foto corresponde. Tente outra palavra ou categoria.
+fp_close	Fechar fotos de pratos
+fp_picked	Foto escolhida: {name}. Salve o item para a manter.
+fp_cat_indian_mains	Pratos principais indianos
+fp_cat_indian_breads	Pães indianos
+fp_cat_indian_rice	Arroz e biryani
+fp_cat_south_indian	Sul da Índia
+fp_cat_street_food_chaat	Comida de rua e chaat
+fp_cat_snacks	Petiscos
+fp_cat_indo_chinese	Indo-chinês
+fp_cat_indian_sweets	Doces indianos
+fp_cat_breakfast	Café da manhã
+fp_cat_hot_beverages	Bebidas quentes
+fp_cat_cold_beverages	Bebidas frias
+fp_cat_bakery_cafe	Padaria e café
+fp_cat_desserts	Sobremesas
+fp_cat_ice_cream	Sorvetes
+fp_cat_fast_food	Fast food
+fp_cat_pizza_pasta	Pizza e massa
+fp_cat_soups_salads	Sopas e saladas
+fp_cat_sides_dips	Acompanhamentos e molhos
+fp_cat_chinese	Chinês
+fp_cat_thai_asian	Tailandês e asiático
+fp_cat_japanese	Japonês
+fp_cat_continental	Continental
+fp_cat_mexican	Mexicano
+fp_cat_middle_eastern	Oriente Médio
+fp_cat_bar	Bar e coquetéis
 copy_day_book_csv	Copiar CSV do livro do dia
 copy_day_close	Copiar fechamento do dia
 copy_items_csv	Copiar CSV de itens
@@ -901,8 +934,8 @@ locked_word	Bloqueado
 set_owner_pin	DEFINIR PIN DO DONO
 enter_owner_passcode	DIGITAR PIN DO DONO
 enter_staff_passcode	DIGITAR PIN DO FUNCIONÁRIO
-pin_hint_choose	Escolha 4–12 dígitos · Enter ou Desbloquear para salvar
-pin_hint_new	Novo PIN do dono de 4–12 dígitos · Enter ou Desbloquear
+pin_hint_choose	Escolha 4–12 dígitos · Enter ou Salvar
+pin_hint_new	Novo PIN do dono de 4–12 dígitos · Enter ou Salvar
 pin_hint_shop_code	Dispositivo da loja · código de pareamento {}
 pin_hint_books	Este dispositivo guarda os livros
 pin_hint_paired	Caixa extra pareado — desbloqueie para vender
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Abrindo o seletor de fotos…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Primeiro emparelhe este caixa extra com o dispositivo da loja
 msg_payment_qr_cleared	QR de pagamento removido
+msg_no_file_chooser_on_this_computer	Não há seletor de arquivos neste computador. Instale o zenity ou use as fotos de pratos.
 msg_photo_selected	Foto selecionada: {file}
 msg_pick_a_category_first	Escolha uma categoria primeiro
 msg_pick_a_party_first_parties	Escolha um contato primeiro (aba «Contatos»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	A loja voltou do Khaynjo Cloud: {n} alteração(ões) bai
 msg_cloud_restore_other_device	Esta loja ainda está aberta em outro aparelho. Até esse aparelho parar, este só recebe as alterações dele.
 msg_cloud_restore_downloading	Baixando a loja do Khaynjo Cloud…
 msg_cloud_restore_has_books	Esta loja já tem seus próprios livros aqui, então outra loja não pode ser restaurada nela.
+cloud_other_accounts_shop	Esta loja pertence a {owner}. Você entrou como {user}, então nada foi alterado aqui. Para abrir uma loja para {user}: {back}, depois {create} ou {restore}.
+cloud_another_account	outra conta Khaynjo
+msg_cloud_link_dropped	A cópia na nuvem desta loja pertence a outra conta Khaynjo, por isso a loja foi desvinculada de {user}. Nada foi alterado na loja.
+msg_cloud_other_accounts_copy	A cópia na nuvem desta loja pertence a outra conta Khaynjo, por isso nada foi salvo no backup.
 cloud_copy_heading	Cópia na nuvem
 cloud_copy_help	Só o proprietário, no Server da loja. Isto altera só a cópia na nuvem; este dispositivo guarda tudo. Limpar o histórico remove vendas, livros e movimentos de estoque antes da data e mantém saldos de abertura de estoque e dívidas. A lei fiscal pode exigir guardar registros por anos (na Índia normalmente 6–8): faça um backup primeiro.
 cloud_clear_date_ph	Limpar o histórico na nuvem antes de (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Desfeita
 view_no_items	Ainda não há itens na cópia na nuvem.
 view_no_category	Sem categoria
 msg_view_reading	Lendo da nuvem…
+bw_name	Nome
+bw_bill_no	Conta n.º
+bw_date	Data
+bw_cashier	Caixa
+bw_table	Mesa
+bw_item	Item
+bw_qty	Qtd.
+bw_price	Preço
+bw_amount	Valor
+bw_total_qty	Qtd. total
+bw_sub_total	Subtotal
+bw_grand_total	Total geral
+bw_total	Total
+bw_thanks	Obrigado
+bw_tax_invoice	FATURA FISCAL
+bw_cash_memo	RECIBO
+bw_fssai	N.º licença FSSAI: {no}
+bw_invoice_no	Fatura n.º: {no}
+bw_phone	Telefone: {phone}
+bw_type	Tipo de conta: {kind}
+bw_order	Pedido: {kind}
+bw_counter	Balcão
+bw_dine_in	Consumo no local
+bw_takeaway	Para levar
+bw_delivery	Entrega
+bw_lane_tax_invoice	Fatura fiscal
+bw_lane_cash_memo	Recibo
+bw_applied	Aplicado
+bw_round	Arredondamento
+bw_taxable_value	Valor tributável
+bw_subtotal	Subtotal
+bw_service	Taxa de serviço
+bw_tax_inclusive	({tax} incluído)
+bw_discount	Desconto −{amount} ({reason})
+bw_paid_change	Pago {paid} · Troco {change}
+bw_tip	Gorjeta {amount} (obrigado)
+bw_upi	UPI: {vpa}
+bw_scheme	Promoção: {name}
+bw_end	— Fim da fatura —
+bw_pay_cash	Dinheiro
+bw_pay_card	Cartão
+bw_pay_bank	Banco
+bw_pay_credit	Crédito
+bw_pay_split	Dividido Dinheiro+{digital}
+bw_nc	Grátis
+bw_tax_in_total	{tax} incluído neste total
+bw_tax_plus_charges	{tax} não incluído + taxas
+till_customer_ph	Nome do cliente
+till_customers_none_yet	Ainda não há clientes salvos — digite um nome acima.
+till_customers_tap_pick	Toque em Escolher para usar um cliente salvo.
+mark_unavailable	Marcar como indisponível
+msg_counter_order_back	O seu pedido de balcão inacabado voltou
+recent_activity	Atividade recente
+recent_activity_none	Nada ainda
+act_bill_paid	Conta paga
+act_bill_cancelled	Conta cancelada
+act_refund	Reembolso
+act_bill_changed	Conta alterada
+act_bill_printed	Conta impressa
+act_kot_sent	Enviado para a cozinha
+act_kot_changed	Comanda da cozinha atualizada
+act_dish_added	Prato adicionado
+act_dish_removed	Prato removido
+act_menu_changed	Cardápio alterado
+act_signed_in	Sessão iniciada
+act_pin_changed	PIN ou senha definidos
+act_staff_changed	Equipe alterada
+act_table_changed	Pedido da mesa atualizado
+act_stock_changed	Estoque alterado
+act_day_closed	Dia fechado
+act_money	Dinheiro registrado
+act_rewards	Pontos, carteira ou vale
+act_bookings	Reserva atualizada
+act_history_cleared	Histórico antigo apagado
+act_settings	Configurações alteradas
+act_other	Outra alteração
+shop_id_line	ID da loja: {id}
+settings_grp_shop	A sua loja
+settings_grp_selling	Vendas
+settings_grp_printing	Impressão
+settings_grp_people	Pessoas
+settings_grp_devices	Dispositivos e dados
+settings_grp_cloud	Mensagens e nuvem
+settings_side_menu	Barra lateral: que ecrãs aparecem e a sua ordem
+settings_side_menu_title	Barra lateral

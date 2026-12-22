@@ -396,6 +396,39 @@ choose_icon	Дүрс сонгох
 choose_logo	Лого сонгох
 clear_icon	Дүрсийг цэвэрлэх
 clear_photo	Зургийг цэвэрлэх
+fp_from_device	Миний төхөөрөмжөөс
+fp_food_photos	Хоолны зураг
+fp_help	Аппад 1,459 хоолны зураг бий: интернэт хэрэггүй. Нэгийг нь дарвал энэ бараанд тавигдаж, таны дэлгүүрийн өөрийн зураг болно.
+fp_search	Хоолны зураг хайх
+fp_all	Бүгд
+fp_none	Тохирох зураг алга. Өөр үг эсвэл ангилал оролдоно уу.
+fp_close	Хоолны зургийг хаах
+fp_picked	Зураг сонгогдлоо: {name}. Хадгалахын тулд барааг хадгална уу.
+fp_cat_indian_mains	Энэтхэг үндсэн хоол
+fp_cat_indian_breads	Энэтхэг талх
+fp_cat_indian_rice	Будаа ба бирьяни
+fp_cat_south_indian	Өмнөд Энэтхэг
+fp_cat_street_food_chaat	Гудамжны хоол ба чаат
+fp_cat_snacks	Зууш
+fp_cat_indo_chinese	Энэтхэг-Хятад
+fp_cat_indian_sweets	Энэтхэг амттан
+fp_cat_breakfast	Өглөөний цай
+fp_cat_hot_beverages	Халуун ундаа
+fp_cat_cold_beverages	Хүйтэн ундаа
+fp_cat_bakery_cafe	Талх нарийн боов ба кафе
+fp_cat_desserts	Амттан
+fp_cat_ice_cream	Зайрмаг
+fp_cat_fast_food	Түргэн хоол
+fp_cat_pizza_pasta	Пицца ба паста
+fp_cat_soups_salads	Шөл ба салат
+fp_cat_sides_dips	Нэмэлт хоол ба сүмс
+fp_cat_chinese	Хятад
+fp_cat_thai_asian	Тай ба Ази
+fp_cat_japanese	Япон
+fp_cat_continental	Европ
+fp_cat_mexican	Мексик
+fp_cat_middle_eastern	Ойрх Дорнод
+fp_cat_bar	Бар ба коктейль
 copy_day_book_csv	Өдрийн дэвтрийг CSV хуулах
 copy_day_close	Өдөр хаалтыг хуулах
 copy_items_csv	Барааг CSV хуулах
@@ -901,8 +934,8 @@ locked_word	Түгжээтэй
 set_owner_pin	ЭЗЭМШИГЧИЙН PIN ТОХИРУУЛАХ
 enter_owner_passcode	ЭЗЭМШИГЧИЙН КОД ОРУУЛНА
 enter_staff_passcode	АЖИЛТНЫ КОД ОРУУЛНА
-pin_hint_choose	4–12 орон сонгоно · хадгалахын тулд Enter эсвэл Түгжээ тайлах
-pin_hint_new	Шинэ 4–12 оронтой Эзэмшигчийн PIN · Enter эсвэл Түгжээ тайлах
+pin_hint_choose	4–12 орон сонгоно · Enter эсвэл Хадгалах
+pin_hint_new	Шинэ 4–12 оронтой Эзэмшигчийн PIN · Enter эсвэл Хадгалах
 pin_hint_shop_code	Дэлгүүрийн төхөөрөмж · хослуулах код {}
 pin_hint_books	Энэ төхөөрөмж номыг хадгална
 pin_hint_paired	Нэмэлт касс хослуулсан — зарахын тулд түгжээ тайлна
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Гэрэл зураг сонгогчийг нээж б�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Эхлээд энэ нэмэлт кассыг дэлгүүрийн төхөөрөмжтэй хослуулна уу
 msg_payment_qr_cleared	Төлбөрийн QR цэвэрлэгдлээ
+msg_no_file_chooser_on_this_computer	Энэ компьютерт файл сонгогч алга. zenity суулгах эсвэл хоолны зургийг ашиглана уу.
 msg_photo_selected	Зураг сонгогдлоо: {file}
 msg_pick_a_category_first	Эхлээд ангилал сонгоно уу
 msg_pick_a_party_first_parties	Эхлээд харилцагч сонгоно уу («Харилцагчид» таб)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Дэлгүүр Khaynjo Cloud-оос буцаж ирлээ
 msg_cloud_restore_other_device	Энэ дэлгүүр өөр төхөөрөмж дээр нээлттэй хэвээр байна. Тэр төхөөрөмж зогсох хүртэл энэ нь зөвхөн түүний өөрчлөлтийг хүлээн авна.
 msg_cloud_restore_downloading	Дэлгүүрийг Khaynjo Cloud-оос татаж байна…
 msg_cloud_restore_has_books	Энэ дэлгүүр энд өөрийн дэвтэртэй болсон тул түүн рүү өөр дэлгүүр сэргээх боломжгүй.
+cloud_other_accounts_shop	Энэ дэлгүүр {owner} бүртгэлийнх. Та {user}-ээр нэвтэрсэн тул энд юу ч өөрчлөгдөөгүй. {user}-д дэлгүүр нээхийн тулд: {back}, дараа нь {create} эсвэл {restore}.
+cloud_another_account	өөр Khaynjo бүртгэл
+msg_cloud_link_dropped	Энэ дэлгүүрийн үүлэн хуулбар өөр Khaynjo бүртгэлийнх тул дэлгүүрийг {user}-ээс салгалаа. Дэлгүүрт юу ч өөрчлөгдөөгүй.
+msg_cloud_other_accounts_copy	Энэ дэлгүүрийн үүлэн хуулбар өөр Khaynjo бүртгэлийнх тул юу ч нөөцлөгдсөнгүй.
 cloud_copy_heading	Үүлэн дэх хуулбар
 cloud_copy_help	Зөвхөн эзэмшигч, дэлгүүрийн Server дээр. Эдгээр нь зөвхөн үүлэн дэх хуулбарыг өөрчилнө; энэ төхөөрөмж бүгдийг хадгална. Түүх цэвэрлэх нь огнооноос өмнөх борлуулалт, дэвтэр, барааны хөдөлгөөнийг устгаж, бараа болон өрийн эхний үлдэгдлийг хадгална. Татварын хууль бүртгэлийг олон жил хадгалахыг шаардаж болно (Энэтхэгт ихэвчлэн 6–8): эхлээд нөөц хуулбар хийнэ үү.
 cloud_clear_date_ph	Үүлэн түүхийг энэ огнооноос өмнө цэвэрлэх (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Буцаасан үйлдэл
 view_no_items	Үүлэн хуулбарт одоогоор бараа алга.
 view_no_category	Ангилалгүй
 msg_view_reading	Үүлнээс уншиж байна…
+bw_name	Нэр
+bw_bill_no	Баримт №
+bw_date	Огноо
+bw_cashier	Кассчин
+bw_table	Ширээ
+bw_item	Бараа
+bw_qty	Тоо
+bw_price	Үнэ
+bw_amount	Дүн
+bw_total_qty	Нийт тоо
+bw_sub_total	Дэд дүн
+bw_grand_total	Нийт төлөх
+bw_total	Нийт
+bw_thanks	Баярлалаа
+bw_tax_invoice	ТАТВАРЫН НЭХЭМЖЛЭХ
+bw_cash_memo	БЭЛЭН МӨНГӨНИЙ БАРИМТ
+bw_fssai	FSSAI тусгай зөвшөөрлийн №: {no}
+bw_invoice_no	Нэхэмжлэхийн №: {no}
+bw_phone	Утас: {phone}
+bw_type	Баримтын төрөл: {kind}
+bw_order	Захиалга: {kind}
+bw_counter	Лангуу
+bw_dine_in	Газар дээр нь
+bw_takeaway	Авч явах
+bw_delivery	Хүргэлт
+bw_lane_tax_invoice	Татварын нэхэмжлэх
+bw_lane_cash_memo	Бэлэн мөнгөний баримт
+bw_applied	Тооцоолсон
+bw_round	Бүхэлчлэл
+bw_taxable_value	Татвар ногдох дүн
+bw_subtotal	Дэд дүн
+bw_service	Үйлчилгээ
+bw_tax_inclusive	({tax} багтсан)
+bw_discount	Хөнгөлөлт −{amount} ({reason})
+bw_paid_change	Төлсөн {paid} · Хариулт {change}
+bw_tip	Цайны мөнгө {amount} (баярлалаа)
+bw_upi	UPI: {vpa}
+bw_scheme	Хөтөлбөр: {name}
+bw_end	— Нэхэмжлэхийн төгсгөл —
+bw_pay_cash	Бэлэн
+bw_pay_card	Карт
+bw_pay_bank	Банк
+bw_pay_credit	Зээл
+bw_pay_split	Хуваасан Бэлэн+{digital}
+bw_nc	Үнэгүй
+bw_tax_in_total	Энэ дүнд {tax} багтсан
+bw_tax_plus_charges	{tax} ороогүй + төлбөрүүд
+till_customer_ph	Үйлчлүүлэгчийн нэр
+till_customers_none_yet	Хадгалсан үйлчлүүлэгч одоогоор алга — дээр нэр бичнэ үү.
+till_customers_tap_pick	Хадгалсан үйлчлүүлэгч ашиглахын тулд Сонгох дээр дарна уу.
+mark_unavailable	Боломжгүй гэж тэмдэглэх
+msg_counter_order_back	Таны дуусаагүй лангууны захиалга буцаж ирлээ
+recent_activity	Сүүлийн үйлдэл
+recent_activity_none	Одоогоор юу ч алга
+act_bill_paid	Тооцоо төлөгдсөн
+act_bill_cancelled	Тооцоо цуцлагдсан
+act_refund	Буцаан олголт
+act_bill_changed	Тооцоо өөрчлөгдсөн
+act_bill_printed	Тооцоо хэвлэгдсэн
+act_kot_sent	Гал тогоо руу илгээсэн
+act_kot_changed	Гал тогооны тасалбар шинэчлэгдсэн
+act_dish_added	Хоол нэмэгдсэн
+act_dish_removed	Хоол хасагдсан
+act_menu_changed	Цэс өөрчлөгдсөн
+act_signed_in	Нэвтэрсэн
+act_pin_changed	PIN эсвэл нууц үг тохируулсан
+act_staff_changed	Ажилтан өөрчлөгдсөн
+act_table_changed	Ширээний захиалга шинэчлэгдсэн
+act_stock_changed	Нөөц өөрчлөгдсөн
+act_day_closed	Өдөр хаагдсан
+act_money	Мөнгө бүртгэгдсэн
+act_rewards	Оноо, хэтэвч эсвэл ваучер
+act_bookings	Захиалга шинэчлэгдсэн
+act_history_cleared	Хуучин түүх цэвэрлэгдсэн
+act_settings	Тохиргоо өөрчлөгдсөн
+act_other	Бусад өөрчлөлт
+shop_id_line	Дэлгүүрийн ID: {id}
+settings_grp_shop	Таны дэлгүүр
+settings_grp_selling	Борлуулалт
+settings_grp_printing	Хэвлэх
+settings_grp_people	Хүмүүс
+settings_grp_devices	Төхөөрөмж ба өгөгдөл
+settings_grp_cloud	Мессеж ба үүл
+settings_side_menu	Хажуугийн самбар: аль дэлгэцүүд харагдах, тэдгээрийн дараалал
+settings_side_menu_title	Хажуугийн самбар

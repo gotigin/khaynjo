@@ -396,6 +396,39 @@ choose_icon	Agħżel l-ikona
 choose_logo	Agħżel il-logo
 clear_icon	Ikona ċara
 clear_photo	Ritratt ċar
+fp_from_device	Mill-apparat tiegħi
+fp_food_photos	Ritratti tal-ikel
+fp_help	Ritratti ta' 1,459 platt, fl-app: m'hemmx bżonn internet. Agħfas waħda biex tpoġġiha fuq dan l-oġġett; issir ir-ritratt tal-ħanut tiegħek.
+fp_search	Fittex ritratti tal-ikel
+fp_all	Kollha
+fp_none	L-ebda ritratt ma jaqbel. Ipprova kelma jew kategorija oħra.
+fp_close	Agħlaq ir-ritratti tal-ikel
+fp_picked	Ritratt magħżul: {name}. Issejvja l-oġġett biex iżżommu.
+fp_cat_indian_mains	Platti ewlenin Indjani
+fp_cat_indian_breads	Ħobż Indjan
+fp_cat_indian_rice	Ross u biryani
+fp_cat_south_indian	Indja t'Isfel
+fp_cat_street_food_chaat	Ikel tat-triq u chaat
+fp_cat_snacks	Snacks
+fp_cat_indo_chinese	Indo-Ċiniż
+fp_cat_indian_sweets	Ħelu Indjan
+fp_cat_breakfast	Kolazzjon
+fp_cat_hot_beverages	Xorb sħun
+fp_cat_cold_beverages	Xorb kiesaħ
+fp_cat_bakery_cafe	Forn u kafè
+fp_cat_desserts	Deżerti
+fp_cat_ice_cream	Ġelat
+fp_cat_fast_food	Fast food
+fp_cat_pizza_pasta	Pizza u għaġin
+fp_cat_soups_salads	Sopop u insalati
+fp_cat_sides_dips	Kontorni u dips
+fp_cat_chinese	Ċiniż
+fp_cat_thai_asian	Tajlandiż u Asjatiku
+fp_cat_japanese	Ġappuniż
+fp_cat_continental	Kontinentali
+fp_cat_mexican	Messikan
+fp_cat_middle_eastern	Lvant Nofsani
+fp_cat_bar	Bar u cocktails
 copy_day_book_csv	Ktieb ta' jum tal-kopja CSV
 copy_day_close	Ikkopja l-għeluq tal-ġurnata
 copy_items_csv	Ikkopja oġġetti CSV
@@ -901,8 +934,8 @@ locked_word	Imsakkar
 set_owner_pin	ISSETT IL-PIN SID
 enter_owner_passcode	Daħħal PASSCODE TAS-SID
 enter_staff_passcode	Daħħal PASSCODE TA' L-ISTAFF
-pin_hint_choose	Agħżel 4–12-il ċifra · Daħħal jew Nisfrutta biex issalva
-pin_hint_new	PIN ġdid tas-Sid b'4–12-il ċifra · Daħħal jew Nisfrutta
+pin_hint_choose	Agħżel 4–12-il ċifra · Daħħal jew Salva
+pin_hint_new	PIN ġdid tas-Sid b'4–12-il ċifra · Daħħal jew Salva
 pin_hint_shop_code	Apparat tal-ħanut · kodiċi ta' pairing {}
 pin_hint_books	Dan l-apparat iżomm il-kotba
 pin_hint_paired	Kaxxa żejjed imqabbad — iftaħ biex tbigħ
@@ -954,7 +987,7 @@ starting_pin_ph	PIN tal-bidu (4–12-il ċifra)
 station_name_ph	Isem tal-istazzjon (eż. Tandoor, Fryer, Cold)
 station_new_ph	Stazzjon tal-kċina (mhux obbligatorju, eż. Tandoor — maħluq jekk ġdid)
 table_name_ph	Isem tal-mejda (eż. Patio 1, Counter 2)
-tax_rate_ph	Isem tar-rata tat-taxxa jew % — Standard, Mnaqqsa, 0, 5, 12, 18, 20
+tax_rate_ph	Isem tar-rata tat-taxxa jew % — 5, 18
 to_code_ph	Biex tikkodifika (kg)
 uncleared_no_ph	Mhux ikklerjat # hawn fuq
 unit_cost_ph	Kost unitarju
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Qed tinfetaħ l-għażla tar-ritratti…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Qabbel dan it-till żejjed mal-apparat tal-ħanut l-ewwel
 msg_payment_qr_cleared	Il-QR tal-ħlas tħassar
+msg_no_file_chooser_on_this_computer	M'hemmx għażla ta' fajls fuq dan il-kompjuter. Installa zenity, jew uża r-ritratti tal-ikel.
 msg_photo_selected	Ritratt magħżul: {file}
 msg_pick_a_category_first	Agħżel kategorija l-ewwel
 msg_pick_a_party_first_parties	Agħżel parti l-ewwel (tab “Partijiet”)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Il-ħanut reġa’ lura minn Khaynjo Cloud: tniżżlu {n}
 msg_cloud_restore_other_device	Dan il-ħanut għadu miftuħ fuq apparat ieħor. Sakemm dak l-apparat jieqaf, dan jirċievi biss il-bidliet tiegħu.
 msg_cloud_restore_downloading	Qed jitniżżel il-ħanut minn Khaynjo Cloud…
 msg_cloud_restore_has_books	Dan il-ħanut diġà għandu l-kotba tiegħu hawn, għalhekk ħanut ieħor ma jistax jiġi rrestawrat fih.
+cloud_other_accounts_shop	Dan il-ħanut huwa ta' {owner}. Dħalt bħala {user}, għalhekk xejn ma nbidel hawn. Biex tiftaħ ħanut għal {user}: {back}, imbagħad {create} jew {restore}.
+cloud_another_account	kont ieħor ta' Khaynjo
+msg_cloud_link_dropped	Il-kopja fil-cloud ta' dan il-ħanut hija ta' kont ieħor ta' Khaynjo, għalhekk il-ħanut ġie mifrud minn {user}. Xejn ma nbidel fil-ħanut.
+msg_cloud_other_accounts_copy	Il-kopja fil-cloud ta' dan il-ħanut hija ta' kont ieħor ta' Khaynjo, għalhekk xejn ma ġie salvat.
 cloud_copy_heading	Kopja fil-cloud
 cloud_copy_help	Is-sid biss, fuq is-Server tal-ħanut. Dawn ibiddlu biss il-kopja fil-cloud; dan l-apparat iżomm kollox. Tneħħija tal-istorja tħassar il-bejgħ, il-kotba u l-movimenti tal-ħażna qabel id-data u żżomm il-bilanċi tal-ftuħ għall-ħażna u d-djun. Il-liġi tat-taxxa tista' titlob li r-rekords jinżammu għal snin (l-Indja normalment 6–8): agħmel backup l-ewwel.
 cloud_clear_date_ph	Neħħi l-istorja tal-cloud qabel (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Imreġġa' lura
 view_no_items	Għad m'hemmx oġġetti fil-kopja tal-cloud.
 view_no_category	L-ebda kategorija
 msg_view_reading	Qed naqraw mill-cloud…
+bw_name	Isem
+bw_bill_no	Nru tal-Kont
+bw_date	Data
+bw_cashier	Kaxxier
+bw_table	Mejda
+bw_item	Oġġett
+bw_qty	Kwan.
+bw_price	Prezz
+bw_amount	Ammont
+bw_total_qty	Kwantità Totali
+bw_sub_total	Subtotal
+bw_grand_total	Total Ġenerali
+bw_total	Total
+bw_thanks	Grazzi
+bw_tax_invoice	FATTURA TAT-TAXXA
+bw_cash_memo	MEMO TAL-KONTANTI
+bw_fssai	Nru tal-Liċenzja FSSAI: {no}
+bw_invoice_no	Nru tal-fattura: {no}
+bw_phone	Telefon: {phone}
+bw_type	Tip ta' kont: {kind}
+bw_order	Ordni: {kind}
+bw_counter	Kaxxa
+bw_dine_in	Tiekol hawn
+bw_takeaway	Take-away
+bw_delivery	Konsenja
+bw_lane_tax_invoice	Fattura tat-taxxa
+bw_lane_cash_memo	Memo tal-kontanti
+bw_applied	Ikkalkulat
+bw_round	Arrotondament
+bw_taxable_value	Valur taxxabbli
+bw_subtotal	Subtotal
+bw_service	Servizz
+bw_tax_inclusive	({tax} inkluża)
+bw_discount	Skont −{amount} ({reason})
+bw_paid_change	Imħallas {paid} · Bqija {change}
+bw_tip	Bakxix {amount} (grazzi)
+bw_upi	UPI: {vpa}
+bw_scheme	Skema: {name}
+bw_end	— Tmiem il-fattura —
+bw_pay_cash	Kontanti
+bw_pay_card	Karta
+bw_pay_bank	Bank
+bw_pay_credit	Kreditu
+bw_pay_split	Maqsum Kontanti+{digital}
+bw_nc	B'xejn
+bw_tax_in_total	{tax} inkluża f'dan it-total
+bw_tax_plus_charges	{tax} mhux inkluża + ħlasijiet
+till_customer_ph	Isem il-klijent
+till_customers_none_yet	Għad m'hemm l-ebda klijent issejvjat — ikteb isem hawn fuq.
+till_customers_tap_pick	Agħfas Agħżel biex tuża klijent issejvjat.
+mark_unavailable	Immarka bħala mhux disponibbli
+msg_counter_order_back	L-ordni tal-kontro mhux lest tiegħek reġgħet lura
+recent_activity	Attività riċenti
+recent_activity_none	Għadu xejn
+act_bill_paid	Kont imħallas
+act_bill_cancelled	Kont ikkanċellat
+act_refund	Rifużjoni
+act_bill_changed	Kont mibdul
+act_bill_printed	Kont stampat
+act_kot_sent	Mibgħut fil-kċina
+act_kot_changed	Biljett tal-kċina aġġornat
+act_dish_added	Ikla miżjuda
+act_dish_removed	Ikla mneħħija
+act_menu_changed	Menu mibdul
+act_signed_in	Dħalt
+act_pin_changed	PIN jew password issettjati
+act_staff_changed	Persunal mibdul
+act_table_changed	Ordni tal-mejda aġġornata
+act_stock_changed	Stokk mibdul
+act_day_closed	Jum magħluq
+act_money	Flus irreġistrati
+act_rewards	Punti, kartiera jew vawċer
+act_bookings	Prenotazzjoni aġġornata
+act_history_cleared	Storja qadima mħassra
+act_settings	Settings mibdula
+act_other	Bidla oħra
+shop_id_line	ID tal-ħanut: {id}
+settings_grp_shop	Il-ħanut tiegħek
+settings_grp_selling	Bejgħ
+settings_grp_printing	Stampar
+settings_grp_people	Nies
+settings_grp_devices	Apparati u dejta
+settings_grp_cloud	Messaġġi u cloud
+settings_side_menu	Bar tal-ġenb: liema skrins jidhru, u l-ordni tagħhom
+settings_side_menu_title	Bar tal-ġenb

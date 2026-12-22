@@ -692,6 +692,45 @@ export function booksIdAtOpen(search, kept) {
 }
 
 /**
+ * The one next step the shop page shows (2026-12-22: one message, one next
+ * step per state; never a path that ends in a refusal).
+ *
+ *   auth   — "unknown" before the first sign-in answer, "out", or "in"
+ *   shops  — the account's shops (`shopRowView` rows); null while they load,
+ *            false when they could not be read
+ *   sent   — the shop the app or the Account page sent (`?books=`), or ""
+ *   picked — the shop chosen in this page's picker, or ""
+ *
+ * Returns { step, shopId, sentNotYours }:
+ *   checking    — waiting for the sign-in answer
+ *   sign_in     — nobody is signed in: sign in first (prices stay visible)
+ *   loading     — signed in, the shops are being read
+ *   load_failed — signed in, the shops could not be read: try again
+ *   no_shop     — signed in, no shop is linked to this account
+ *   pick        — several shops (or the sent one is not this account's):
+ *                 choose one
+ *   ready       — `shopId` is the shop to pay for
+ * `sentNotYours` is true when a shop was sent that this account does not
+ * own; then nothing is chosen for the visitor.
+ */
+export function shopPageStep({ auth, shops, sent, picked } = {}) {
+  const none = { shopId: "", sentNotYours: false };
+  if (auth === "unknown") return { step: "checking", ...none };
+  if (auth !== "in") return { step: "sign_in", ...none };
+  if (shops == null) return { step: "loading", ...none };
+  if (!Array.isArray(shops)) return { step: "load_failed", ...none };
+  const ids = shops.map((r) => normalizeBooksId(r?.id)).filter(isBooksId);
+  if (!ids.length) return { step: "no_shop", ...none };
+  const chosen = validBooksId(picked);
+  if (chosen && ids.includes(chosen)) return { step: "ready", shopId: chosen, sentNotYours: false };
+  const sentId = validBooksId(sent);
+  if (sentId && ids.includes(sentId)) return { step: "ready", shopId: sentId, sentNotYours: false };
+  if (sentId) return { step: "pick", shopId: "", sentNotYours: true };
+  if (ids.length === 1) return { step: "ready", shopId: ids[0], sentNotYours: false };
+  return { step: "pick", ...none };
+}
+
+/**
  * What the shop page keeps for the tab while the Books id field is typed in:
  * a whole id (normalised), "" once the field is empty, null — keep what is
  * kept — while the id is half typed.
@@ -818,12 +857,12 @@ export function checkoutRefusalText(code) {
     case "provider_unavailable":
       return ["acct_billing_off", "Billing is not enabled on the cloud API yet."];
     case "books_not_registered":
-      return ["acct_err_shop_not_linked", "This shop is not linked to the cloud yet. In the app, open Settings → Khaynjo account and sign in there, then try again."];
+      return ["shop_need_shop_steps", "To buy cloud, your shop must first exist in the Khaynjo app. On your shop's device, open the app and press Create new server if you have not set up a shop there yet. Then open Settings → Khaynjo account and sign in with this account. Your shop then shows up here."];
     case "books_other_account":
       return ["acct_err_shop_other_account", "This shop is linked to another account. Sign in with that account to pay for it."];
     case "books_id_required":
     case "invalid_books_id":
-      return ["acct_err_shop_missing", "This page does not know which shop to pay for. Pick the shop under Your shops on the Account page, or press Cloud shop in the app (Settings → Khaynjo account)."];
+      return ["shop_need_shop_steps", "To buy cloud, your shop must first exist in the Khaynjo app. On your shop's device, open the app and press Create new server if you have not set up a shop there yet. Then open Settings → Khaynjo account and sign in with this account. Your shop then shows up here."];
     case "unknown_offer":
       return ["acct_err_offer_gone", "This offer has changed. Reload the page and choose again."];
     case "price_out_of_range":

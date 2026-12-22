@@ -192,11 +192,24 @@ shop_cart	კალათა
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	გადახდა
 shop_clear	გასუფთავება
-shop_checkout_hint	გადახდა ჯერ „ანგარიშში“ შეგიყვანთ, შემდეგ დაიწყებს გადახდას.
+shop_checkout_next	გადახდა გრძელდება თქვენი ანგარიშის გვერდზე, სადაც გადახდის ფანჯარა იხსნება.
+shop_state_checking	ვამოწმებთ, შესული ხართ თუ არა…
+shop_state_sign_in	საყიდლად შედით იმავე Khaynjo ანგარიშით, რომელსაც თქვენი მაღაზიის აპი იყენებს (აპში: პარამეტრები → Khaynjo ანგარიში).
+shop_sign_in	შედით საყიდლად
+shop_other_account	სხვა ანგარიშის გამოყენება
+shop_state_loading	იტვირთება თქვენი მაღაზიები…
+shop_state_load_failed	თქვენი მაღაზიების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ ინტერნეტკავშირი და სცადეთ ხელახლა.
+shop_try_again	ხელახლა ცდა
+shop_need_shop_steps	ღრუბლის საყიდლად თქვენი მაღაზია ჯერ Khaynjo აპში უნდა არსებობდეს. მაღაზიის მოწყობილობაზე გახსენით აპი და დააჭირეთ „შექმენით ახალი სერვერი“-ს, თუ იქ მაღაზია ჯერ არ შეგიქმნიათ. შემდეგ გახსენით პარამეტრები → Khaynjo ანგარიში და შედით ამ ანგარიშით. ამის შემდეგ თქვენი მაღაზია აქ გამოჩნდება.
+shop_id_label	მაღაზიის ID
+shop_check_again	ხელახლა შემოწმება
+shop_state_pick	აირჩიეთ მაღაზია, რომლისთვისაც იხდით.
+shop_state_sent_not_yours	აპიდან გამოგზავნილი მაღაზია ამ ანგარიშს არ უკავშირდება. ქვემოთ აირჩიეთ თქვენი ერთ-ერთი მაღაზია, ან გამოიყენეთ ანგარიში, რომლითაც აპი შედის.
+shop_pay_for	გადასახდელი მაღაზია
+shop_choose_shop	აირჩიეთ მაღაზია…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	ღრუბლოვანი გეგმები
 shop_quota_label	კვოტა (GB)
-shop_books_id	წიგნების id
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	ცოცხალი ღრუბელი · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	გადახდა დაიხურა — გად�
 acct_checkout_failed	გადახდა ვერ შესრულდა
 acct_err_cloud_unreachable	ღრუბლოვან სერვისთან დაკავშირება ვერ ხერხდება. შეამოწმეთ ინტერნეტკავშირი და სცადეთ ხელახლა.
 acct_err_signed_out	თქვენი შესვლის ვადა ამოიწურა. ხელახლა შედით და სცადეთ თავიდან.
-acct_err_shop_not_linked	ეს მაღაზია ჯერ არ არის დაკავშირებული ღრუბელთან. აპში გახსენით პარამეტრები → Khaynjo ანგარიში და შედით იქ, შემდეგ სცადეთ ხელახლა.
 acct_err_shop_other_account	ეს მაღაზია სხვა ანგარიშთანაა დაკავშირებული. მის გადასახდელად შედით იმ ანგარიშით.
-acct_err_shop_missing	ამ გვერდმა არ იცის, რომელი მაღაზიისთვის გადაიხადოს. აირჩიეთ მაღაზია „თქვენი მაღაზიები“-ში ანგარიში გვერდზე, ან დააჭირეთ „ღრუბლის მაღაზია“-ს აპში (პარამეტრები → Khaynjo ანგარიში).
-shop_err_not_shop_id	„{typed}“ მაღაზიის ID არ არის.
 acct_err_offer_gone	ეს შეთავაზება შეიცვალა. განაახლეთ გვერდი და აირჩიეთ ხელახლა.
 acct_err_out_of_range	საცავის ამ ზომის ყიდვა შეუძლებელია. აირჩიეთ ხელახლა მაღაზია გვერდზე.
 acct_err_payment_service	გადახდის დაწყება ვერ მოხერხდა. სცადეთ ხელახლა რამდენიმე წუთში.
 acct_shops_heading	თქვენი მაღაზიები
-acct_shops_none	ამ ანგარიშთან ჯერ არცერთი მაღაზია არ არის დაკავშირებული. Khaynjo აპში გახსენით პარამეტრები → Khaynjo ანგარიში და შედით იქ.
 acct_shop_unnamed	მაღაზია {id}
 acct_shop_buy	ღრუბლის ყიდვა ან განახლება
 acct_shop_grace	{plan} · დასრულდა {date} · ჯერ კიდევ სინქრონიზდება მცირე ხნით — განაახლეთ შესანარჩუნებლად

@@ -482,11 +482,22 @@ pub fn shop_link_copied_status(link: &str) -> String {
     format!("Link copied — paste it into your browser: {link}")
 }
 
+/// How Windows opens `url` in the default browser: the shell's URL handler,
+/// with the address as one untouched argument. Never `cmd /C start`: cmd
+/// reads every `&` as the end of a command, so a sign-in page address
+/// (`…?client_id=…&redirect_uri=…&state=…`) reached the browser cut off at
+/// its first `&` and the provider refused it (until 2026-12-22).
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn windows_open_command(url: &str) -> (&'static str, [String; 2]) {
+    ("rundll32.exe", ["url.dll,FileProtocolHandler".to_string(), url.to_string()])
+}
+
 pub fn open_url(url: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {
-        std::process::Command::new("cmd")
-            .args(["/C", "start", "", url])
+        let (program, args) = windows_open_command(url);
+        std::process::Command::new(program)
+            .args(args)
             .spawn()
             .map_err(|e| e.to_string())?;
         return Ok(());
@@ -523,6 +534,62 @@ pub fn open_url(url: &str) -> Result<(), String> {
 }
 
 
+/// Who a Firebase ID token says it is: its user id and email, read from the
+/// token's own payload. Not a check of the token (the cloud does that): only
+/// which account a sync round spoke for, to note the shop's owner or a
+/// refusal beside its books.
+pub fn token_identity(id_token: &str) -> Option<(String, Option<String>)> {
+    // A local test cloud's stand-in token (`DEV_AUTH_BYPASS`): `dev:uid:email`.
+    if let Some(rest) = id_token.strip_prefix("dev:") {
+        let mut parts = rest.splitn(2, ':');
+        let uid = parts.next().map(str::trim).filter(|u| !u.is_empty())?.to_string();
+        let email = parts.next().map(str::trim).filter(|e| !e.is_empty()).map(String::from);
+        return Some((uid, email));
+    }
+    let payload = id_token.split('.').nth(1)?;
+    let bytes = base64url_decode(payload)?;
+    let claims: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
+    let uid = claims
+        .get("user_id")
+        .or_else(|| claims.get("sub"))
+        .and_then(|v| v.as_str())
+        .map(str::trim)
+        .filter(|u| !u.is_empty())?
+        .to_string();
+    let email = claims.get("email").and_then(|v| v.as_str()).map(String::from);
+    Some((uid, email))
+}
+
+fn base64url_decode(text: &str) -> Option<Vec<u8>> {
+    let mut out = Vec::with_capacity(text.len() * 3 / 4);
+    let (mut acc, mut bits) = (0u32, 0u32);
+    for c in text.trim_end_matches('=').bytes() {
+        let v = match c {
+            b'A'..=b'Z' => c - b'A',
+            b'a'..=b'z' => c - b'a' + 26,
+            b'0'..=b'9' => c - b'0' + 52,
+            b'-' | b'+' => 62,
+            b'_' | b'/' => 63,
+            _ => return None,
+        } as u32;
+        acc = (acc << 6) | v;
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((acc >> bits) as u8);
+            acc &= (1 << bits) - 1;
+        }
+    }
+    Some(out)
+}
+
+/// A sign-in by an account that is not this shop's own
+/// (`LockSignIn::OtherAccountsShop`): the pack key of what the till says.
+/// `{owner}` is the shop's account (its email, or `cloud_another_account`),
+/// `{user}` the account that signed in; `{back}`, `{create}` and `{restore}`
+/// are the buttons' own labels in the same language.
+pub const KEY_OTHER_ACCOUNTS_SHOP: &str = "cloud_other_accounts_shop";
+
 /// What a cloud sign-in on the lock screen may do for the open shop.
 ///
 /// Signing in proves to the cloud who the person is. It does not prove the
@@ -547,23 +614,74 @@ pub enum LockSignIn {
     /// (a shop is linked on the shop device; a till's own cache of the books
     /// is not a shop).
     AccountOnly,
+    /// The shop belongs to another account: it is linked to one, or its
+    /// cloud copy is known to be another's. Nothing is saved, linked or
+    /// opened, not even with the Owner's PIN, and the person is told whose
+    /// shop it is and how to reach the signed-in account's own shop.
+    /// (2026-12-22: a second account signed in at the lock screen and the
+    /// Owner's PIN relinked the first account's shop to it.)
+    OtherAccountsShop,
+}
+
+/// What is known about who owns the open shop, besides its link
+/// (`cloud_firebase_uid`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct ShopOwnership {
+    /// The cloud lists this shop under the signed-in account
+    /// (`GET /v1/sync/books`): it is theirs, whatever the link says.
+    pub account_owns: bool,
+    /// The shop's cloud copy is known to be another account's: it was
+    /// registered by another account (`cloud_owner_uid`), or the cloud
+    /// refused this account for it (409 `books_other_account`).
+    pub other_owner: bool,
 }
 
 /// Decide [`LockSignIn`]. `linked_uid`: the Firebase user id kept in the
 /// shop's books when it was linked (`cloud_firebase_uid`), empty when it
-/// never was. `owner_unlocked`: an Owner session is active on this device.
+/// never was or was signed out. `owner_unlocked`: an Owner session is active
+/// on this device. `owns`: what the cloud and the books say about the
+/// shop's owner ([`ShopOwnership`]).
+///
+/// One shop, one account: an account opens or links only a shop that is
+/// its own or nobody's. A shop is never moved to another account here — the
+/// cloud keeps the shop (and its paid year) under the account that first
+/// registered it, and refuses every other account.
 pub fn lock_sign_in(
     is_client: bool,
     linked_uid: &str,
     signed_in_uid: &str,
     owner_unlocked: bool,
+    owns: ShopOwnership,
 ) -> LockSignIn {
     let (linked, uid) = (linked_uid.trim(), signed_in_uid.trim());
     if is_client {
-        LockSignIn::AccountOnly
-    } else if !uid.is_empty() && linked == uid {
+        return LockSignIn::AccountOnly;
+    }
+    if uid.is_empty() {
+        return LockSignIn::WaitForOwnerPin;
+    }
+    // The cloud says the shop is this account's: open it, or put the link
+    // back (a shop wrongly relinked to another account by an older build).
+    if owns.account_owns {
+        return if linked == uid {
+            LockSignIn::OpenAsOwner
+        } else {
+            link_or_wait(owner_unlocked)
+        };
+    }
+    if owns.other_owner || (!linked.is_empty() && linked != uid) {
+        return LockSignIn::OtherAccountsShop;
+    }
+    if linked == uid {
         LockSignIn::OpenAsOwner
-    } else if owner_unlocked {
+    } else {
+        link_or_wait(owner_unlocked)
+    }
+}
+
+/// Link at once when the Owner is unlocked here, else hold for their PIN.
+fn link_or_wait(owner_unlocked: bool) -> LockSignIn {
+    if owner_unlocked {
         LockSignIn::LinkNow
     } else {
         LockSignIn::WaitForOwnerPin
@@ -584,6 +702,16 @@ pub fn may_sign_out(is_client: bool, owner_unlocked: bool, signed_in: bool, link
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A provider's sign-in address reaches the Windows browser whole.
+    #[test]
+    fn windows_opens_the_whole_sign_in_address() {
+        let url = "https://accounts.google.com/o/oauth2/v2/auth?client_id=a&redirect_uri=http%3A%2F%2F127.0.0.1%3A5%2F&state=s";
+        let (program, args) = windows_open_command(url);
+        assert_eq!(program, "rundll32.exe");
+        assert_eq!(args[1], url);
+        assert!(!program.contains("cmd") && args.iter().all(|a| a != "/C"));
+    }
 
     #[test]
     fn friendly_maps_common_codes() {
@@ -693,28 +821,91 @@ mod tests {
 mod lock_sign_in_tests {
     use super::*;
 
+    const NOTHING_KNOWN: ShopOwnership = ShopOwnership { account_owns: false, other_owner: false };
+    const THEIRS_IN_CLOUD: ShopOwnership = ShopOwnership { account_owns: true, other_owner: false };
+    const ANOTHERS_IN_CLOUD: ShopOwnership = ShopOwnership { account_owns: false, other_owner: true };
+
     /// At a locked shop, an account that is not the shop's own opens nothing:
-    /// not a brand-new one on a shop that was never linked, and not somebody
-    /// else's on a shop that is.
+    /// a brand-new one on a shop that was never linked waits for the Owner's
+    /// PIN; somebody else's on a shop that is linked gets nothing at all.
     #[test]
     fn a_sign_in_alone_never_opens_a_shop_that_is_not_linked_to_it() {
-        assert_eq!(lock_sign_in(false, "", "stranger-uid", false), LockSignIn::WaitForOwnerPin);
-        assert_eq!(lock_sign_in(false, "owner-uid", "stranger-uid", false), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "", "stranger-uid", false, NOTHING_KNOWN), LockSignIn::WaitForOwnerPin);
+        assert_eq!(
+            lock_sign_in(false, "owner-uid", "stranger-uid", false, NOTHING_KNOWN),
+            LockSignIn::OtherAccountsShop
+        );
         // No id at all never "matches" a shop that has none either.
-        assert_eq!(lock_sign_in(false, "", "", false), LockSignIn::WaitForOwnerPin);
-        assert_eq!(lock_sign_in(false, "  ", " ", false), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "", "", false, NOTHING_KNOWN), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "  ", " ", false, NOTHING_KNOWN), LockSignIn::WaitForOwnerPin);
     }
 
     #[test]
     fn the_shops_own_account_opens_it() {
-        assert_eq!(lock_sign_in(false, "owner-uid", "owner-uid", false), LockSignIn::OpenAsOwner);
-        assert_eq!(lock_sign_in(false, " owner-uid ", "owner-uid", false), LockSignIn::OpenAsOwner);
+        for owns in [NOTHING_KNOWN, THEIRS_IN_CLOUD] {
+            assert_eq!(lock_sign_in(false, "owner-uid", "owner-uid", false, owns), LockSignIn::OpenAsOwner);
+            assert_eq!(lock_sign_in(false, " owner-uid ", "owner-uid", false, owns), LockSignIn::OpenAsOwner);
+        }
+    }
+
+    /// 2026-12-22: signed in as one account, locked, signed in as a second
+    /// account and entered the Owner PIN — the first account's shop became
+    /// the second's. Neither the PIN nor an unlocked Owner moves a shop to
+    /// another account any more.
+    #[test]
+    fn a_second_account_never_takes_over_the_first_accounts_shop() {
+        for owner_unlocked in [false, true] {
+            assert_eq!(
+                lock_sign_in(false, "first-uid", "second-uid", owner_unlocked, NOTHING_KNOWN),
+                LockSignIn::OtherAccountsShop,
+                "linked to the first account (owner unlocked: {owner_unlocked})"
+            );
+            // Signed out of the first account, but its cloud copy is the
+            // first account's.
+            assert_eq!(
+                lock_sign_in(false, "", "second-uid", owner_unlocked, ANOTHERS_IN_CLOUD),
+                LockSignIn::OtherAccountsShop,
+                "signed out, cloud copy is another's (owner unlocked: {owner_unlocked})"
+            );
+            // Wrongly linked to the second account by an older build, and the
+            // cloud refused it: the second account does not open it.
+            assert_eq!(
+                lock_sign_in(false, "second-uid", "second-uid", owner_unlocked, ANOTHERS_IN_CLOUD),
+                LockSignIn::OtherAccountsShop,
+                "a link the cloud refused (owner unlocked: {owner_unlocked})"
+            );
+        }
+    }
+
+    /// The way back for a shop an older build relinked: the account the cloud
+    /// keeps it under links it again, with the Owner's PIN.
+    #[test]
+    fn the_cloud_owner_puts_a_wrong_link_back() {
+        assert_eq!(lock_sign_in(false, "second-uid", "first-uid", false, THEIRS_IN_CLOUD), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "second-uid", "first-uid", true, THEIRS_IN_CLOUD), LockSignIn::LinkNow);
+        assert_eq!(lock_sign_in(false, "", "first-uid", true, THEIRS_IN_CLOUD), LockSignIn::LinkNow);
     }
 
     #[test]
-    fn an_unlocked_owner_may_link_or_relink_at_once() {
-        assert_eq!(lock_sign_in(false, "", "new-uid", true), LockSignIn::LinkNow);
-        assert_eq!(lock_sign_in(false, "old-uid", "new-uid", true), LockSignIn::LinkNow);
+    fn an_unlocked_owner_links_a_shop_that_is_nobodys() {
+        assert_eq!(lock_sign_in(false, "", "new-uid", true, NOTHING_KNOWN), LockSignIn::LinkNow);
+        assert_eq!(lock_sign_in(false, "old-uid", "new-uid", true, NOTHING_KNOWN), LockSignIn::OtherAccountsShop);
+    }
+
+    #[test]
+    fn a_token_says_whose_it_is() {
+        let enc = |v: &str| crate::cloud_auth_inapp::base64url(v.as_bytes());
+        let token = format!(
+            "{}.{}.sig",
+            enc(r#"{"alg":"RS256"}"#),
+            enc(r#"{"user_id":"uid-7","sub":"uid-7","email":"a@b.test"}"#)
+        );
+        assert_eq!(token_identity(&token), Some(("uid-7".into(), Some("a@b.test".into()))));
+        let no_email = format!("h.{}.s", enc(r#"{"sub":"uid-8"}"#));
+        assert_eq!(token_identity(&no_email), Some(("uid-8".into(), None)));
+        assert_eq!(token_identity(""), None);
+        assert_eq!(token_identity("dev:uid-9:c@d.test"), Some(("uid-9".into(), Some("c@d.test".into()))));
+        assert_eq!(token_identity("not a token"), None);
     }
 
     /// Sign out is the Owner's, like linking: staff cannot stop the shop's
@@ -733,7 +924,9 @@ mod lock_sign_in_tests {
     #[test]
     fn a_client_till_links_nothing_and_opens_nothing() {
         for (linked, owner) in [("", false), ("owner-uid", false), ("owner-uid", true)] {
-            assert_eq!(lock_sign_in(true, linked, "owner-uid", owner), LockSignIn::AccountOnly);
+            for owns in [NOTHING_KNOWN, THEIRS_IN_CLOUD, ANOTHERS_IN_CLOUD] {
+                assert_eq!(lock_sign_in(true, linked, "owner-uid", owner, owns), LockSignIn::AccountOnly);
+            }
         }
     }
 }

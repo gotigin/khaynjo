@@ -396,6 +396,39 @@ choose_icon	Интихоби нишон
 choose_logo	Интихоби нишон
 clear_icon	Пок кардани нишон
 clear_photo	Пок кардани акс
+fp_from_device	Аз дастгоҳи ман
+fp_food_photos	Аксҳои хӯрок
+fp_help	Дар барнома аксҳои 1 459 хӯрок ҳаст: интернет лозим нест. Ба яке зер кунед, то ба ин мол гузошта шавад; акси худи мағозаи шумо мешавад.
+fp_search	Ҷустуҷӯи аксҳои хӯрок
+fp_all	Ҳама
+fp_none	Ягон акс мувофиқ наомад. Калима ё категорияи дигарро санҷед.
+fp_close	Пӯшидани аксҳои хӯрок
+fp_picked	Акс интихоб шуд: {name}. Барои нигоҳ доштан молро захира кунед.
+fp_cat_indian_mains	Хӯрокҳои асосии ҳиндӣ
+fp_cat_indian_breads	Нонҳои ҳиндӣ
+fp_cat_indian_rice	Биринҷ ва бирёнӣ
+fp_cat_south_indian	Ҳиндустони Ҷанубӣ
+fp_cat_street_food_chaat	Хӯроки кӯча ва чат
+fp_cat_snacks	Газакҳо
+fp_cat_indo_chinese	Ҳиндӣ-чинӣ
+fp_cat_indian_sweets	Шириниҳои ҳиндӣ
+fp_cat_breakfast	Наҳорӣ
+fp_cat_hot_beverages	Нӯшокиҳои гарм
+fp_cat_cold_beverages	Нӯшокиҳои хунук
+fp_cat_bakery_cafe	Нонвойхона ва қаҳвахона
+fp_cat_desserts	Десертҳо
+fp_cat_ice_cream	Яхмос
+fp_cat_fast_food	Хӯроки зуд
+fp_cat_pizza_pasta	Питса ва паста
+fp_cat_soups_salads	Шӯрбо ва хӯриш
+fp_cat_sides_dips	Гарнир ва чошнӣ
+fp_cat_chinese	Чинӣ
+fp_cat_thai_asian	Тайӣ ва осиёӣ
+fp_cat_japanese	Ҷопонӣ
+fp_cat_continental	Континенталӣ
+fp_cat_mexican	Мексикоӣ
+fp_cat_middle_eastern	Шарқи Наздик
+fp_cat_bar	Бар ва коктейлҳо
 copy_day_book_csv	Нусхаи дафтари рӯз CSV
 copy_day_close	Нусхаи пӯшидани рӯз
 copy_items_csv	Нусхаи молҳо CSV
@@ -901,8 +934,8 @@ locked_word	Пӯшида
 set_owner_pin	ГУЗОШТАНИ PIN-И СОҲИБ
 enter_owner_passcode	ВОРИДИ РАМЗИ СОҲИБ
 enter_staff_passcode	ВОРИДИ РАМЗИ КОРМАНД
-pin_hint_choose	4–12 рақам интихоб кунед · Ворид ё Кушодан барои захира
-pin_hint_new	PIN-и нави Соҳиб 4–12 рақам · Ворид ё Кушодан
+pin_hint_choose	4–12 рақам интихоб кунед · Ворид ё Захира
+pin_hint_new	PIN-и нави Соҳиб 4–12 рақам · Ворид ё Захира
 pin_hint_shop_code	Дастгоҳи дӯкон · рамзи ҷуфт {}
 pin_hint_books	Ин дастгоҳ дафтарҳоро нигоҳ медорад
 pin_hint_paired	Қуттии иловагӣ ҷуфт шуд — барои фурӯш кушоед
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Интихобгари акс кушода мешава
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Аввал ин хазинаи иловагиро бо дастгоҳи мағоза ҷуфт кунед
 msg_payment_qr_cleared	QR-и пардохт тоза шуд
+msg_no_file_chooser_on_this_computer	Дар ин компютер барномаи интихоби файл нест. zenity-ро насб кунед ё аксҳои хӯрокро истифода баред.
 msg_photo_selected	Акс интихоб шуд: {file}
 msg_pick_a_category_first	Аввал категорияро интихоб кунед
 msg_pick_a_party_first_parties	Аввал тарафро интихоб кунед (ҷадвали «Тарафҳо»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Мағоза аз Khaynjo Cloud баргашт: {n} та�
 msg_cloud_restore_other_device	Ин мағоза ҳоло ҳам дар дастгоҳи дигар кушода аст. То он дастгоҳ қатъ нашавад, ин танҳо тағйироти онро мегирад.
 msg_cloud_restore_downloading	Мағоза аз Khaynjo Cloud боргирӣ мешавад…
 msg_cloud_restore_has_books	Ин мағоза дар ин ҷо аллакай китобҳои худро дорад, бинобар ин ба он мағозаи дигарро барқарор кардан мумкин нест.
+cloud_other_accounts_shop	Ин мағоза ба {owner} тааллуқ дорад. Шумо ҳамчун {user} ворид шудед, бинобар ин дар ин ҷо чизе тағйир наёфт. Барои кушодани мағоза барои {user}: {back}, баъд {create} ё {restore}.
+cloud_another_account	ҳисоби дигари Khaynjo
+msg_cloud_link_dropped	Нусхаи абрии ин мағоза ба ҳисоби дигари Khaynjo тааллуқ дорад, бинобар ин мағоза аз {user} ҷудо карда шуд. Дар мағоза чизе тағйир наёфт.
+msg_cloud_other_accounts_copy	Нусхаи абрии ин мағоза ба ҳисоби дигари Khaynjo тааллуқ дорад, бинобар ин чизе захира нашуд.
 cloud_copy_heading	Нусхаи абрӣ
 cloud_copy_help	Танҳо соҳиб, дар Server-и мағоза. Инҳо танҳо нусхаи абриро тағйир медиҳанд; ин дастгоҳ ҳамаро нигоҳ медорад. Тоза кардани таърих фурӯшҳо, дафтарҳо ва ҳаракатҳои анборро то сана нест мекунад ва бақияи ибтидоии анбор ва қарзҳоро нигоҳ медорад. Қонуни андоз метавонад нигоҳ доштани сабтҳоро солҳо талаб кунад (дар Ҳиндустон одатан 6–8): аввал нусхаи эҳтиётӣ созед.
 cloud_clear_date_ph	Таърихи абрро то ин сана тоза кун (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Бекор карда шуд
 view_no_items	Дар нусхаи абрӣ ҳоло мол нест.
 view_no_category	Бе категория
 msg_view_reading	Аз абр хонда мешавад…
+bw_name	Ном
+bw_bill_no	Рақами ҳисоб
+bw_date	Сана
+bw_cashier	Хазинадор
+bw_table	Миз
+bw_item	Мол
+bw_qty	Миқдор
+bw_price	Нарх
+bw_amount	Маблағ
+bw_total_qty	Миқдори умумӣ
+bw_sub_total	Ҷамъи фаръӣ
+bw_grand_total	Ҷамъи умумӣ
+bw_total	Ҷамъ
+bw_thanks	Ташаккур
+bw_tax_invoice	ФАКТУРАИ АНДОЗ
+bw_cash_memo	ЧЕКИ НАҚДӢ
+bw_fssai	Иҷозатномаи FSSAI №: {no}
+bw_invoice_no	Фактура №: {no}
+bw_phone	Телефон: {phone}
+bw_type	Навъи ҳисоб: {kind}
+bw_order	Фармоиш: {kind}
+bw_counter	Пештахта
+bw_dine_in	Дар ҷо
+bw_takeaway	Бо худ
+bw_delivery	Расонидан
+bw_lane_tax_invoice	Фактураи андоз
+bw_lane_cash_memo	Чеки нақдӣ
+bw_applied	Ҳисобшуда
+bw_round	Яклухтсозӣ
+bw_taxable_value	Арзиши андозбандишаванда
+bw_subtotal	Ҷамъи фаръӣ
+bw_service	Хизматрасонӣ
+bw_tax_inclusive	({tax} дохил)
+bw_discount	Тахфиф −{amount} ({reason})
+bw_paid_change	Пардохт {paid} · Бақия {change}
+bw_tip	Чойпулӣ {amount} (ташаккур)
+bw_upi	UPI: {vpa}
+bw_scheme	Аксия: {name}
+bw_end	— Охири фактура —
+bw_pay_cash	Нақд
+bw_pay_card	Корт
+bw_pay_bank	Бонк
+bw_pay_credit	Қарз
+bw_pay_split	Тақсим Нақд+{digital}
+bw_nc	Ройгон
+bw_tax_in_total	{tax} ба ин маблағ дохил
+bw_tax_plus_charges	Бе {tax} + пардохтҳо
+till_customer_ph	Номи муштарӣ
+till_customers_none_yet	Ҳоло муштариёни захирашуда нестанд — дар боло ном нависед.
+till_customers_tap_pick	Барои истифодаи муштарии захирашуда Гирифтанро пахш кунед.
+mark_unavailable	Ҳамчун дастнорас қайд кардан
+msg_counter_order_back	Фармоиши нотамоми кассаи шумо баргашт
+recent_activity	Амалҳои охирин
+recent_activity_none	Ҳоло чизе нест
+act_bill_paid	Ҳисоб пардохт шуд
+act_bill_cancelled	Ҳисоб бекор шуд
+act_refund	Баргардонидан
+act_bill_changed	Ҳисоб тағйир ёфт
+act_bill_printed	Ҳисоб чоп шуд
+act_kot_sent	Ба ошхона фиристода шуд
+act_kot_changed	Чиптаи ошхона нав шуд
+act_dish_added	Таом илова шуд
+act_dish_removed	Таом хориҷ шуд
+act_menu_changed	Меню тағйир ёфт
+act_signed_in	Ворид шуд
+act_pin_changed	PIN ё парол гузошта шуд
+act_staff_changed	Кормандон тағйир ёфтанд
+act_table_changed	Фармоиши миз нав шуд
+act_stock_changed	Захира тағйир ёфт
+act_day_closed	Рӯз баста шуд
+act_money	Пул сабт шуд
+act_rewards	Холҳо, ҳамён ё ваучер
+act_bookings	Банд нав шуд
+act_history_cleared	Таърихи кӯҳна тоза шуд
+act_settings	Танзимот тағйир ёфт
+act_other	Тағйироти дигар
+shop_id_line	ID-и мағоза: {id}
+settings_grp_shop	Мағозаи шумо
+settings_grp_selling	Фурӯш
+settings_grp_printing	Чоп
+settings_grp_people	Одамон
+settings_grp_devices	Дастгоҳҳо ва маълумот
+settings_grp_cloud	Паёмҳо ва абр
+settings_side_menu	Панели паҳлуӣ: кадом экранҳо намоён мешаванд ва тартиби онҳо
+settings_side_menu_title	Панели паҳлуӣ

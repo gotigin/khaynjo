@@ -192,11 +192,24 @@ shop_cart	Ostoskori
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	Kassalle
 shop_clear	Tyhjennä
-shop_checkout_hint	Kassalla sinut kirjataan ensin sisään Tili-sivulla, minkä jälkeen maksu alkaa.
+shop_checkout_next	Kassa jatkuu Tili-sivullasi, jossa maksuikkuna avautuu.
+shop_state_checking	Tarkistetaan, oletko kirjautunut…
+shop_state_sign_in	Kirjaudu ostaaksesi samalla Khaynjo-tilillä, jota myymäläsi sovellus käyttää (sovelluksessa: Asetukset → Khaynjo tili).
+shop_sign_in	Kirjaudu ostaaksesi
+shop_other_account	Käytä toista tiliä
+shop_state_loading	Ladataan myymälöitäsi…
+shop_state_load_failed	Myymälöitäsi ei voitu ladata. Tarkista internetyhteys ja yritä uudelleen.
+shop_try_again	Yritä uudelleen
+shop_need_shop_steps	Pilven ostamiseksi myymäläsi täytyy ensin olla Khaynjo-sovelluksessa. Avaa sovellus myymäläsi laitteella ja paina ”Luo uusi palvelin”, jos et ole vielä luonut myymälää sinne. Avaa sitten Asetukset → Khaynjo tili ja kirjaudu tällä tilillä. Sen jälkeen myymäläsi näkyy täällä.
+shop_id_label	Myymälän tunnus
+shop_check_again	Tarkista uudelleen
+shop_state_pick	Valitse myymälä, josta maksat.
+shop_state_sent_not_yours	Sovelluksen lähettämä myymälä ei ole liitetty tähän tiliin. Valitse alta jokin myymälöistäsi tai käytä tiliä, jolla sovellus kirjautuu.
+shop_pay_for	Maksettava myymälä
+shop_choose_shop	Valitse myymälä…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	Pilvipaketit
 shop_quota_label	Kiintiö (GB)
-shop_books_id	Kirjan tunnus
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	Live-pilvi · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	Kassa suljettiin — maksua ei tehty. Pakettisi on ennallaa
 acct_checkout_failed	Maksaminen epäonnistui
 acct_err_cloud_unreachable	Pilvipalveluun ei saada yhteyttä. Tarkista internetyhteys ja yritä uudelleen.
 acct_err_signed_out	Kirjautumisesi on päättynyt. Kirjaudu uudelleen sisään ja yritä sitten uudelleen.
-acct_err_shop_not_linked	Tätä kauppaa ei ole vielä yhdistetty pilveen. Avaa sovelluksessa Asetukset → Khaynjo tili ja kirjaudu siellä sisään, sitten yritä uudelleen.
 acct_err_shop_other_account	Tämä kauppa on yhdistetty toiseen tiliin. Kirjaudu sillä tilillä maksaaksesi sen.
-acct_err_shop_missing	Tämä sivu ei tiedä, minkä kaupan puolesta maksetaan. Valitse kauppa kohdasta Omat kauppasi Tili-sivulla tai paina sovelluksessa Pilvikauppa (Asetukset → Khaynjo tili).
-shop_err_not_shop_id	”{typed}” ei ole kaupan tunnus.
 acct_err_offer_gone	Tarjous on muuttunut. Lataa sivu uudelleen ja valitse uudestaan.
 acct_err_out_of_range	Tätä tallennustilan kokoa ei voi ostaa. Valitse uudelleen Kauppa-sivulla.
 acct_err_payment_service	Maksua ei voitu aloittaa. Yritä uudelleen muutaman minuutin kuluttua.
 acct_shops_heading	Omat kauppasi
-acct_shops_none	Tähän tiliin ei ole vielä yhdistetty yhtään kauppaa. Avaa Khaynjo-sovelluksessa Asetukset → Khaynjo tili ja kirjaudu siellä sisään.
 acct_shop_unnamed	Kauppa {id}
 acct_shop_buy	Osta tai uusi pilvi
 acct_shop_grace	{plan} · päättyi {date} · synkronoi vielä hetken — uusi, jotta se säilyy

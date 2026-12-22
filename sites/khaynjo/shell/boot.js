@@ -117,6 +117,7 @@
     if (finished || failed) return;
     slow = true;
     say(saying);
+    help.hidden = false; // the plain links, while the visitor waits
   }, 15000);
   function fail(text) {
     if (finished || failed) return;
@@ -138,8 +139,56 @@
     var from = (event && event.filename) || '';
     if (from && from.split('#')[0].split('?')[0] === location.href.split('#')[0].split('?')[0]) {
       fail('This page could not start.');
+      return;
     }
+    if (pageBroke(event && event.error, (event && event.message) || '', from)) stopped();
   });
+  window.addEventListener('unhandledrejection', function (event) {
+    var why = event && event.reason;
+    if (pageBroke(why, (why && why.message) || String(why || ''), '')) stopped();
+  });
+
+  // 5. The canvas stopped after it started (a wasm panic, a lost GPU): the
+  // canvas no longer answers clicks, so a plain HTML bar offers Reload and
+  // the site's links. Never an automatic reload (it could loop). Errors from
+  // other scripts (analytics, sign-in, a blocked request) do not count.
+  function pageBroke(error, message, from) {
+    if (typeof WebAssembly !== 'undefined' && WebAssembly.RuntimeError && error instanceof WebAssembly.RuntimeError) {
+      return true;
+    }
+    if (/\/makepad_[a-z_]+\/|\.wasm(\?|$)/.test(from || '')) return true;
+    return /RuntimeError|unreachable|panicked at/i.test(message || '');
+  }
+  function stopped() {
+    if (!finished) {
+      fail('This page stopped working.');
+      return;
+    }
+    if (document.getElementById('page-stopped')) return;
+    var bar = document.createElement('div');
+    bar.id = 'page-stopped';
+    bar.setAttribute('role', 'alert');
+    bar.innerHTML =
+      '<span>This page stopped working.</span> ' +
+      '<button type="button">Reload</button> · ' +
+      '<a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · ' +
+      '<a href="/cancellation">Cancellation</a> · <a href="/account">Account</a>';
+    bar.querySelector('button').addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(bar);
+  }
+  window.__KHAYNJO_PAGE_STOPPED__ = stopped;
+  var gl = document.querySelector('canvas');
+  function watchCanvas(c) {
+    c.addEventListener('webglcontextlost', function () { stopped(); });
+  }
+  if (gl) watchCanvas(gl);
+  else if (window.MutationObserver) {
+    var seek = new MutationObserver(function () {
+      var c = document.querySelector('canvas');
+      if (c) { seek.disconnect(); watchCanvas(c); }
+    });
+    seek.observe(document.body, { childList: true, subtree: true });
+  }
   try {
     var probe = document.createElement('canvas');
     if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) {

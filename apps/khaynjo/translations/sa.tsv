@@ -313,7 +313,7 @@ team_pins	दल एवं PINs
 my_pin_settings	मम PIN .
 settings_hub_help_my_pin	अस्मिन् उपकरणे प्रवेशं कृतस्य व्यक्तिस्य कृते अनलॉक् PIN परिवर्तयन्तु ।
 team_self_help	एकं प्रवेशः : नूतनं PIN, नूतनं गुप्तशब्दं, उभयम् वा। यत् अस्ति तत् स्थापयितुं एकं पेटी रिक्तं त्यजन्तु। स्वामिनं पृच्छन्तु यत् भवतः भिन्नाः पटलाः अधिकाराः वा आवश्यकाः सन्ति वा।
-pick	पिक्
+pick	चिनोतु
 advance	अग्रिमम्
 owner	स्वामिनी
 staff	कर्मचारी
@@ -396,6 +396,39 @@ choose_icon	चिह्नं चिनोतु
 choose_logo	लोगो चिनोतु
 clear_icon	चिह्नं स्पष्टं कुर्वन्तु
 clear_photo	फोटो स्पष्ट करें
+fp_from_device	मम यन्त्रात्
+fp_food_photos	भोजनचित्राणि
+fp_help	अनुप्रयोगे 1,459 व्यञ्जनानां चित्राणि सन्ति: अन्तर्जालं नापेक्षितम्। एकं स्पृशतु, तत् अस्मिन् वस्तुनि स्थास्यति, भवतः आपणस्य स्वकीयं चित्रं च भविष्यति।
+fp_search	भोजनचित्राणि अन्विष्यताम्
+fp_all	सर्वाणि
+fp_none	किमपि चित्रं न मिलितम्। अन्यं शब्दं वर्गं वा प्रयतताम्।
+fp_close	भोजनचित्राणि पिधीयन्ताम्
+fp_picked	चित्रं चितम्: {name}। रक्षितुं वस्तु रक्ष्यताम्।
+fp_cat_indian_mains	भारतीयप्रधानव्यञ्जनानि
+fp_cat_indian_breads	भारतीयरोटिकाः
+fp_cat_indian_rice	ओदनं बिर्याणी च
+fp_cat_south_indian	दाक्षिणात्यम्
+fp_cat_street_food_chaat	वीथीभोजनं चाट् च
+fp_cat_snacks	लघ्वाहाराः
+fp_cat_indo_chinese	इण्डो-चीनीयम्
+fp_cat_indian_sweets	भारतीयमिष्टान्नानि
+fp_cat_breakfast	प्रातराशः
+fp_cat_hot_beverages	उष्णपेयानि
+fp_cat_cold_beverages	शीतपेयानि
+fp_cat_bakery_cafe	पक्वशाला कैफे च
+fp_cat_desserts	मिष्टभक्ष्याणि
+fp_cat_ice_cream	हिमक्रीमः
+fp_cat_fast_food	शीघ्रभोजनम्
+fp_cat_pizza_pasta	पिज्जा पास्ता च
+fp_cat_soups_salads	सूपः सलादः च
+fp_cat_sides_dips	उपव्यञ्जनानि अवलेहाः च
+fp_cat_chinese	चीनीयम्
+fp_cat_thai_asian	थाई एशियायी च
+fp_cat_japanese	जापानीयम्
+fp_cat_continental	महाद्वीपीयम्
+fp_cat_mexican	मेक्सिकीयम्
+fp_cat_middle_eastern	मध्यपूर्वीयम्
+fp_cat_bar	पानशाला कॉकटेल् च
 copy_day_book_csv	प्रतिलिपि दिवस लेजर CSV .
 copy_day_close	प्रतिलिपि दिवसः समाप्तः
 copy_items_csv	मेनू-वस्तूनाम् प्रतिलिपिं कुर्वन्तु CSV .
@@ -901,8 +934,8 @@ locked_word	तालाबद्धः
 set_owner_pin	सेट् स्वामी PIN .
 enter_owner_passcode	OWNER PASSCODE प्रविष्टं कुर्वन्तु
 enter_staff_passcode	STAFF PASSCODE प्रविष्टं कुर्वन्तु
-pin_hint_choose	4–12 अङ्काः चिनोतु · रक्षितुम् अथवा अनलॉक् कुर्वन्तु
-pin_hint_new	नवीन ४–१२ अङ्कीयः स्वामिः PIN · प्रविष्टं कुर्वन्तु अथवा अनलॉकं कुर्वन्तु
+pin_hint_choose	4–12 अङ्काः चिनोतु · प्रविष्टं कुर्वन्तु अथवा रक्षन्तु
+pin_hint_new	नवीन ४–१२ अङ्कीयः स्वामिः PIN · प्रविष्टं कुर्वन्तु अथवा रक्षन्तु
 pin_hint_shop_code	दुकानयन्त्रम् · युग्मसंहिता {}
 pin_hint_books	एतत् यन्त्रं लेजर् धारयति
 pin_hint_paired	अतिरिक्त-टिल् युग्मितम् — विक्रेतुं अनलॉक् कुर्वन्तु
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	छायाचित्र-चयनकम् उद�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	प्रथमम् इदम् अतिरिक्तं टिल् आपणयन्त्रेण सह योजयन्तु
 msg_payment_qr_cleared	भुगतान-QR रिक्तीकृतम्
+msg_no_file_chooser_on_this_computer	अस्मिन् सङ्गणके सञ्चिकाचयनप्रक्रमः नास्ति। zenity स्थापयतु, अथवा भोजनचित्राणि उपयुङ्क्ताम्।
 msg_photo_selected	छायाचित्रं चितम्: {file}
 msg_pick_a_category_first	प्रथमं वर्गं चिन्वन्तु
 msg_pick_a_party_first_parties	प्रथमं पार्टीं चिन्वन्तु (“पार्टी” टैब्)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	आपणः खायञ्जो-मेघात् प
 msg_cloud_restore_other_device	अयम् आपणः अधुनापि अन्यस्मिन् यन्त्रे उद्घाटितः अस्ति। यावत् तत् यन्त्रं न विरमति, तावत् इदं यन्त्रं केवलं तस्य परिवर्तनानि प्राप्नोति।
 msg_cloud_restore_downloading	खायञ्जो-मेघात् आपणः अवारोप्यते…
 msg_cloud_restore_has_books	अस्य आपणस्य स्वकीयं लेखापुस्तकम् अत्र पूर्वमेव अस्ति, अतः अस्मिन् अन्यः आपणः पुनः आनेतुं न शक्यते।
+cloud_other_accounts_shop	एतत् आपणम् {owner} इत्यस्य अस्ति। भवान् {user} इत्यनेन प्रविष्टवान्, अतः अत्र किमपि न परिवर्तितम्। {user} कृते आपणम् उद्घाटयितुम्: {back}, ततः {create} अथवा {restore}।
+cloud_another_account	अन्यत् Khaynjo खातम्
+msg_cloud_link_dropped	अस्य आपणस्य मेघप्रतिः अन्यस्य Khaynjo खातस्य अस्ति, अतः आपणं {user} इत्यस्मात् पृथक्कृतम्। आपणे किमपि न परिवर्तितम्।
+msg_cloud_other_accounts_copy	अस्य आपणस्य मेघप्रतिः अन्यस्य Khaynjo खातस्य अस्ति, अतः किमपि न रक्षितम्।
 cloud_copy_heading	मेघप्रतिः
 cloud_copy_help	केवलं स्वामी, आपणस्य Server उपरि। एतानि केवलं मेघप्रतिं परिवर्तयन्ति; इदं उपकरणं सर्वं रक्षति। इतिहासमार्जनं तिथेः पूर्वं विक्रयान्, लेखान्, भाण्डगतीः च अपनयति, भाण्डस्य ऋणानां च आरम्भशेषं रक्षति। करनियमः बहुवर्षाणि अभिलेखरक्षणम् अपेक्षेत (भारते प्रायः 6–8): प्रथमं प्रतिरक्षां कुर्वन्तु।
 cloud_clear_date_ph	अस्याः तिथेः पूर्वं मेघेतिहासं मार्जयन्तु (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	प्रत्यावर्तितम्
 view_no_items	मेघप्रतिलिप्यां अद्यापि वस्तूनि न सन्ति।
 view_no_category	वर्गः नास्ति
 msg_view_reading	मेघात् पठति…
+bw_name	नाम
+bw_bill_no	देयकसङ्ख्या
+bw_date	दिनाङ्कः
+bw_cashier	कोषपालः
+bw_table	पीठिका
+bw_item	वस्तु
+bw_qty	मात्रा
+bw_price	मूल्यम्
+bw_amount	राशिः
+bw_total_qty	कुलमात्रा
+bw_sub_total	उपसमष्टिः
+bw_grand_total	महासमष्टिः
+bw_total	समष्टिः
+bw_thanks	धन्यवादः
+bw_tax_invoice	कर-बीजकम्
+bw_cash_memo	नगद-पत्रकम्
+bw_fssai	FSSAI अनुज्ञापत्रसङ्ख्या: {no}
+bw_invoice_no	बीजकसङ्ख्या: {no}
+bw_phone	दूरभाषः: {phone}
+bw_type	देयकप्रकारः: {kind}
+bw_order	आदेशः: {kind}
+bw_counter	विक्रयपीठम्
+bw_dine_in	अत्रैव भोजनम्
+bw_takeaway	गृहं नेतुम्
+bw_delivery	गृहप्रेषणम्
+bw_lane_tax_invoice	कर-बीजकम्
+bw_lane_cash_memo	नगद-पत्रकम्
+bw_applied	प्रयुक्तम्
+bw_round	पूर्णाङ्कनम्
+bw_taxable_value	करयोग्यमूल्यम्
+bw_subtotal	उपसमष्टिः
+bw_service	सेवाशुल्कम्
+bw_tax_inclusive	({tax} सहितम्)
+bw_discount	छूटः −{amount} ({reason})
+bw_paid_change	दत्तम् {paid} · प्रत्यर्पितम् {change}
+bw_tip	उपहारः {amount} (धन्यवादः)
+bw_upi	UPI: {vpa}
+bw_scheme	योजना: {name}
+bw_end	— बीजकस्य समाप्तिः —
+bw_pay_cash	नगदम्
+bw_pay_card	कार्डम्
+bw_pay_bank	वित्तकोषः
+bw_pay_credit	ऋणम्
+bw_pay_split	विभक्तम् नगदम्+{digital}
+bw_nc	निःशुल्कम्
+bw_tax_in_total	अस्मिन् समष्टौ {tax} अन्तर्भूतम्
+bw_tax_plus_charges	{tax} पृथक् + शुल्कानि
+till_customer_ph	ग्राहकस्य नाम
+till_customers_none_yet	अद्यापि रक्षितः ग्राहकः नास्ति — उपरि नाम लिखतु।
+till_customers_tap_pick	रक्षितं ग्राहकं प्रयोक्तुं चिनोतु स्पृशतु।
+mark_unavailable	अनुपलब्धम् इति चिह्नयतु
+msg_counter_order_back	भवतः अपूर्णः पटलादेशः प्रत्यागतः
+recent_activity	सद्यःकालीनाः क्रियाः
+recent_activity_none	अधुना किमपि नास्ति
+act_bill_paid	देयकं दत्तम्
+act_bill_cancelled	देयकं निरस्तम्
+act_refund	धनप्रत्यर्पणम्
+act_bill_changed	देयकं परिवर्तितम्
+act_bill_printed	देयकं मुद्रितम्
+act_kot_sent	पाकशालां प्रेषितम्
+act_kot_changed	पाकशालापत्रं नवीकृतम्
+act_dish_added	व्यञ्जनं योजितम्
+act_dish_removed	व्यञ्जनम् अपनीतम्
+act_menu_changed	सूची परिवर्तिता
+act_signed_in	प्रवेशः कृतः
+act_pin_changed	PIN अथवा कूटशब्दः स्थापितः
+act_staff_changed	कर्मचारिणः परिवर्तिताः
+act_table_changed	पीठादेशः नवीकृतः
+act_stock_changed	सञ्चयः परिवर्तितः
+act_day_closed	दिनं समापितम्
+act_money	धनं लिखितम्
+act_rewards	अङ्काः, धनस्यूतः अथवा पत्रकम्
+act_bookings	आरक्षणं नवीकृतम्
+act_history_cleared	पुरातनः इतिहासः मार्जितः
+act_settings	विन्यासाः परिवर्तिताः
+act_other	अन्यत् परिवर्तनम्
+shop_id_line	आपणस्य परिचयः: {id}
+settings_grp_shop	भवतः आपणः
+settings_grp_selling	विक्रयः
+settings_grp_printing	मुद्रणम्
+settings_grp_people	जनाः
+settings_grp_devices	उपकरणानि दत्तांशः च
+settings_grp_cloud	सन्देशाः मेघः च
+settings_side_menu	पार्श्वपट्टिका: कानि पटलानि दृश्यन्ते, तेषां क्रमः च
+settings_side_menu_title	पार्श्वपट्टिका

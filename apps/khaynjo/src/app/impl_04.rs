@@ -123,7 +123,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 None => s("adding_item"),
             },));
         self.ui.button(cx, ids!(image_clear)).set_text(cx, &s("clear_photo"));
-        self.ui.button(cx, ids!(image_pick)).set_text(cx, &s("photo"));
+        self.paint_food_photos(cx);
         for path in [ids!(role_owner), ids!(role_owner_on)] {
             self.ui.button(cx, path).set_text(cx, &s("owner"));
         }
@@ -137,7 +137,13 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(lock_staff_sheet_done))
             .set_text(cx, &s("pick_done"));
-        self.ui.button(cx, ids!(pin_ok)).set_text(cx, &s("unlock"));
+        let choosing_pin = {
+            let st = app_state().lock().unwrap();
+            !st.owner_setup_complete || st.pin_reset_required
+        };
+        self.ui
+            .button(cx, ids!(pin_ok))
+            .set_text(cx, &s(if choosing_pin { "save" } else { "unlock" }));
         for path in [ids!(device_role_server), ids!(device_role_server_on)] {
             self.ui.button(cx, path).set_text(cx, &s("this_shop"));
         }
@@ -736,6 +742,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         *content_width().lock().unwrap() = content_w;
         // Bill & KOT format follows the new width too.
         self.layout_slip_editors(cx);
+        self.layout_settings_groups(cx);
 
         for path in [ids!(pos_catalog), ids!(items_body), ids!(catalog_header)] {
             set_view_walk(
@@ -978,10 +985,10 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// from chrome sync (outside PortalList draw) so WebP textures are
     /// ready before the next paint.
     fn paint_sidebar_settings_icons(&mut self, cx: &mut Cx) {
-        // The list lives on the Settings hub (was its own Sidebar screen).
+        // The list lives on Settings → Side menu (was the Settings hub).
         {
             let st = app_state().lock().unwrap();
-            if st.screen != Screen::Settings || st.settings_panel.is_some() {
+            if st.screen != Screen::Settings || st.settings_panel != Some("sidemenu") {
                 return;
             }
         }
@@ -1215,14 +1222,17 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .map(|id| format!("({id})"))
             .unwrap_or_default();
         let id_visible = server_id_short.is_some();
-        for id in [
-            ids!(brand_server_id),
-            ids!(setup_brand_server_id),
-            ids!(lock_brand_server_id),
-        ] {
-            let w = self.ui.widget(cx, id);
-            w.set_text(cx, &plain_display_text(&id_label));
-            w.set_visible(cx, id_visible);
+        // This short LAN id tells two shops of the same name apart on the
+        // device setup screen only. Not in the header over every working
+        // screen or on Lock (2026-12-22 walk-through: "(2005d385)" under
+        // the name everywhere read as noise). The shop id a person or
+        // support quotes, the one khaynjo.com shows, is in Settings →
+        // Khaynjo account.
+        let w = self.ui.widget(cx, ids!(setup_brand_server_id));
+        w.set_text(cx, &plain_display_text(&id_label));
+        w.set_visible(cx, id_visible);
+        for id in [ids!(brand_server_id), ids!(lock_brand_server_id)] {
+            self.ui.widget(cx, id).set_visible(cx, false);
         }
         for id in [
             ids!(brand_mark),
@@ -1675,6 +1685,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(settings_panel_backup), "backup"),
             (ids!(settings_panel_diag), "diag"),
             (ids!(settings_panel_privacy), "privacy"),
+            (ids!(settings_panel_sidemenu), "sidemenu"),
         ];
         for (id, key) in panels {
             self.ui
@@ -1712,17 +1723,62 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 let tip = if my_pin_only {
                     s("settings_hub_help_my_pin")
                 } else {
-                    format!("{}\n\n{}", s("settings_hub_help"), s("sidebar_settings_help"))
+                    s("settings_hub_help")
                 };
                 help.set_tip(&plain_display_text(&tip));
             }
             self.ui
                 .button(cx, ids!(settings_detail_back))
                 .set_text(cx, &s("back"));
-            // One list of nav items (sections and screens, owner 2026-11-15)
-            // for shop admins; staff who manage only their own PIN get that row.
-            self.ui.view(cx, ids!(settings_nav_bulk)).set_visible(cx, shop);
-            self.ui.widget(cx, ids!(sidebar_nav_list)).set_visible(cx, shop);
+            // Grouped sections (owner, 2026-12-22) for shop admins; staff
+            // who manage only their own PIN get that one row.
+            self.ui.view(cx, ids!(settings_groups)).set_visible(cx, shop);
+            self.ui.view(cx, ids!(sg_side_menu)).set_visible(cx, shop);
+            if on_hub && shop {
+                let caps = nav_caps_from(&st);
+                let mut fresh = false;
+                for (gi, (head_key, tabs)) in SETTINGS_GROUPS.iter().enumerate() {
+                    let (card, head) = settings_group_card_ids(gi);
+                    let mut any = false;
+                    for tab in tabs.iter().copied() {
+                        let Some(row) = settings_group_row_id(tab) else {
+                            continue;
+                        };
+                        let ok = nav_tab_permitted(tab, caps);
+                        self.ui.view(cx, row).set_visible(cx, ok);
+                        if !ok {
+                            continue;
+                        }
+                        any = true;
+                        self.ui
+                            .button(cx, &[row[0], id!(btn)])
+                            .set_text(cx, &s(nav_tab_label_key(tab, false)));
+                        let img = self.ui.image(cx, &[row[0], id!(icon)]);
+                        fresh |= load_nav_icon_once(cx, &img, tab);
+                    }
+                    self.ui.view(cx, card).set_visible(cx, any);
+                    self.ui
+                        .widget(cx, head)
+                        .set_text(cx, &plain_display_text(&s(head_key)));
+                }
+                self.ui
+                    .button(cx, ids!(sg_side_menu.btn))
+                    .set_text(cx, &s("settings_side_menu"));
+                let img = self.ui.image(cx, ids!(sg_side_menu.icon));
+                fresh |= load_nav_icon_once(cx, &img, NavTab::Settings);
+                if fresh {
+                    // Texture upload lands next frame (same as the rail).
+                    self.ui.view(cx, ids!(settings_hub)).redraw(cx);
+                }
+            }
+            if panel == Some("sidemenu") {
+                self.ui
+                    .widget(cx, ids!(h_side_menu))
+                    .set_text(cx, &plain_display_text(&s("settings_side_menu_title")));
+                self.ui
+                    .widget(cx, ids!(h_side_menu_help))
+                    .set_text(cx, &plain_display_text(&s("sidebar_settings_help")));
+            }
             self.ui.button(cx, ids!(settings_hub_team)).set_text(
                 cx,
                 &s(if my_pin_only {
@@ -1784,6 +1840,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         if panel == Some("privacy") {
             self.paint_privacy_panel(cx);
+        }
+        if on_hub {
+            self.layout_settings_groups(cx);
         }
         // Hub ↔ section: always refresh ‹ (do not rely on a later full sync_chrome).
         self.paint_header_back_chrome(cx);
@@ -1859,6 +1918,28 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .widget(cx, ids!(h_cloud_help))
             .as_info_help()
             .set_tip(&plain_display_text(&help));
+        let (shop_id_line, copy_word) = {
+            let st = app_state().lock().unwrap();
+            let id = st
+                .store
+                .as_ref()
+                .filter(|_| st.device_role.is_host())
+                .and_then(|s| s.books_id().ok())
+                .unwrap_or_default();
+            let line = if id.is_empty() {
+                String::new()
+            } else {
+                st.t("shop_id_line").replace("{id}", &id)
+            };
+            (line, st.t("sel_copy"))
+        };
+        self.ui
+            .view(cx, ids!(settings_shop_id_row))
+            .set_visible(cx, !shop_id_line.is_empty());
+        self.ui
+            .widget(cx, ids!(settings_shop_id))
+            .set_text(cx, &plain_display_text(&shop_id_line));
+        self.ui.button(cx, ids!(settings_shop_id_copy)).set_text(cx, &copy_word);
         let linked_w = self.ui.widget(cx, ids!(settings_cloud_linked));
         linked_w.set_text(cx, &plain_display_text(&linked));
         linked_w.set_visible(cx, !linked.is_empty());
@@ -1892,15 +1973,21 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// Settings → WhatsApp: the shop's number connected through Khaynjo
     /// Cloud, and Connect / Check again / Disconnect. Shop device only.
     fn paint_whatsapp_panel(&mut self, cx: &mut Cx) {
-        let (title, help, hint, is_client, cache, note, labels) = {
+        let (title, help, hint, is_client, cache, note, labels, signed_in) = {
             let st = app_state().lock().unwrap();
             let cache = st
                 .store
                 .as_ref()
                 .map(|s| s.whatsapp_cache())
                 .unwrap_or_default();
+            // Connecting goes through the shop's Khaynjo account: without a
+            // sign-in the big button takes the owner there instead.
+            let signed_in = st
+                .store
+                .as_ref()
+                .is_some_and(|s| cloud_auth::load_session(s.db_path()).is_some());
             let labels = (
-                st.t("wa_connect"),
+                if signed_in { st.t("wa_connect") } else { st.t("settings_sec_cloud") },
                 st.t("wa_check_again"),
                 st.t("whatsapp_disconnect"),
                 st.t("wa_state_connected"),
@@ -1915,6 +2002,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 cache,
                 st.wa_note.clone(),
                 labels,
+                signed_in,
             )
         };
         let (connect, check, disconnect, connected_tpl, not_connected, review) = labels;
@@ -1937,6 +2025,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             None if cache.connected => connected_tpl
                 .replace("{name}", cache.name.trim())
                 .replace("{number}", cache.number.trim()),
+            None if !signed_in => app_t("msg_wa_sign_in"),
             None => not_connected,
         };
         self.ui
@@ -1953,13 +2042,15 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui.button(cx, ids!(wa_connect_btn)).set_text(cx, &connect);
         self.ui.button(cx, ids!(wa_check_btn)).set_text(cx, &check);
         self.ui.button(cx, ids!(wa_disconnect_btn)).set_text(cx, &disconnect);
+        // Signed out, Check and Disconnect cannot work: the one button left
+        // takes the owner to Khaynjo account.
         self.ui
             .button(cx, ids!(wa_connect_btn))
-            .set_visible(cx, !is_client && !cache.connected);
-        self.ui.button(cx, ids!(wa_check_btn)).set_visible(cx, !is_client);
+            .set_visible(cx, !is_client && (!cache.connected || !signed_in));
+        self.ui.button(cx, ids!(wa_check_btn)).set_visible(cx, !is_client && signed_in);
         self.ui
             .button(cx, ids!(wa_disconnect_btn))
-            .set_visible(cx, !is_client && cache.connected);
+            .set_visible(cx, !is_client && signed_in && cache.connected);
     }
 
     /// A WhatsApp call to the cloud ended: keep what it learned, and say how
@@ -2075,6 +2166,75 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// Start a WhatsApp call to the cloud for the open shop. `quiet`: a look
     /// started by opening the panel (its answer only repaints the panel).
     /// False when nothing started (a Client, no shop, or a call under way).
+    /// Send this sale's bill on WhatsApp (Sales → Send via WhatsApp, and on
+    /// Take payment when the till said Yes): the checks, the PDF and the
+    /// outbox row here; the send on the WhatsApp worker.
+    fn send_whatsapp_bill(&mut self, cx: &mut Cx, sale_id: String) {
+        if wa_connect::is_busy() {
+            self.set_status(cx, "WhatsApp is busy. Try again in a moment.");
+            return;
+        }
+        let ready = {
+            let st = app_state().lock().unwrap();
+            st.actor().and_then(|actor| {
+                let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+                store.prepare_whatsapp_bill(&sale_id, &actor)
+            })
+        };
+        match ready {
+            Ok(bill) => {
+                let row_id = bill.row_id.clone();
+                if self.begin_whatsapp(cx, wa_connect::Job::Bill(bill), false) {
+                    self.show_work_status(cx, "Sending bill on WhatsApp…");
+                } else if let Some(store) = app_state().lock().unwrap().store.as_ref() {
+                    // Nothing left: the row must not block a later try.
+                    let _ = store.finish_whatsapp_bill(
+                        &row_id,
+                        &wa_connect::BillOutcome::Failed(wa_connect::Fail::Said(String::new())),
+                    );
+                }
+            }
+            Err(e) => self.show_refusal(cx, app_shown(&e).text),
+        }
+    }
+
+    /// Send the next bill a till queued for WhatsApp (this device's or a
+    /// counter device's), one at a time; the live timer sends the rest.
+    /// `quiet`: a refusal goes to the status line, not a dialog.
+    pub(crate) fn send_due_whatsapp_bills(&mut self, cx: &mut Cx, quiet: bool) {
+        if wa_connect::is_busy() {
+            return;
+        }
+        let ready = {
+            let st = app_state().lock().unwrap();
+            if st.device_role == DeviceRole::Client {
+                return;
+            }
+            let Some(store) = st.store.as_ref() else {
+                return;
+            };
+            match store.take_due_whatsapp_bill() {
+                Ok(Some(sale_id)) => store.prepare_due_whatsapp_bill(&sale_id),
+                _ => return,
+            }
+        };
+        match ready {
+            Ok(bill) => {
+                let row_id = bill.row_id.clone();
+                if self.begin_whatsapp(cx, wa_connect::Job::Bill(bill), quiet) {
+                    self.show_work_status(cx, "Sending bill on WhatsApp…");
+                } else if let Some(store) = app_state().lock().unwrap().store.as_ref() {
+                    let _ = store.finish_whatsapp_bill(
+                        &row_id,
+                        &wa_connect::BillOutcome::Failed(wa_connect::Fail::Said(String::new())),
+                    );
+                }
+            }
+            Err(e) if quiet => self.set_status(cx, app_shown(&e).text),
+            Err(e) => self.show_refusal(cx, app_shown(&e).text),
+        }
+    }
+
     fn begin_whatsapp(&mut self, cx: &mut Cx, job: wa_connect::Job, quiet: bool) -> bool {
         let ready = {
             let st = app_state().lock().unwrap();
@@ -3231,6 +3391,59 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         match result {
             Ok(msg) => self.set_status(cx, msg),
             Err(e) => self.set_status(cx, e),
+        }
+    }
+
+    /// Settings home cards: three across on a wide screen, two on a
+    /// tablet, one under the other on a phone.
+    fn layout_settings_groups(&mut self, cx: &mut Cx) {
+        // The Settings page pads its column 16 px each side. That estimate
+        // runs a little short of the drawn column; once the column has been
+        // drawn at about this width, its real width lines the cards up with
+        // the Sidebar row under them. A stale width (window just resized)
+        // is far off and ignored, so cards never overflow onto a new row.
+        let estimate = (*content_width().lock().unwrap() - 32.0).max(240.0);
+        let groups = self.ui.view(cx, ids!(settings_groups));
+        // The full-width Sidebar row under the cards (a plain View has no
+        // drawn area of its own to measure).
+        let drawn = self.ui.button(cx, ids!(sg_side_menu.btn)).area().rect(cx).size.x;
+        // Hidden (another screen or section open) the row has no area: keep
+        // the width it last had at this same window size.
+        static LAST: Mutex<(f64, f64)> = Mutex::new((0.0, 0.0));
+        let drawn = {
+            let mut last = LAST.lock().unwrap();
+            if drawn > 0.0 {
+                *last = (estimate, drawn);
+                drawn
+            } else if (last.0 - estimate).abs() < 0.5 {
+                last.1
+            } else {
+                0.0
+            }
+        };
+        let w = if drawn >= estimate && drawn - estimate < 48.0 { drawn - 1.0 } else { estimate };
+        let cols = settings_group_columns(w);
+        const GAP: f64 = 12.0;
+        set_view_flow(cx, &groups, if cols > 1 { Flow::right_wrap() } else { Flow::Down });
+        let card_w = if cols > 1 {
+            Size::Fixed(((w - GAP * (cols - 1) as f64) / cols as f64 - 1.0).floor())
+        } else {
+            Size::fill()
+        };
+        for gi in 0..SETTINGS_GROUPS.len() {
+            let (card, _) = settings_group_card_ids(gi);
+            set_view_walk(
+                cx,
+                &self.ui.view(cx, card),
+                Walk {
+                    width: card_w,
+                    height: Size::fit(),
+                    // Wrapped rows get no spacing of their own: keep the
+                    // same 12 px between rows of cards as between columns.
+                    margin: Inset { bottom: if cols > 1 { GAP } else { 0.0 }, ..Default::default() },
+                    ..Default::default()
+                },
+            );
         }
     }
 

@@ -361,15 +361,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         // Latest audit entries, one row each: who did what, and when.
         let audit = {
             let st = app_state().lock().unwrap();
-            let mut rows = vec![ReportRow::Head("Audit".into())];
+            let lang = st.locale.language.clone();
+            let money = |p: i64| st.money(Money(p));
+            let mut rows = vec![ReportRow::Head(st.t("recent_activity"))];
             match st.store.as_ref().and_then(|s| s.list_audit(5).ok()) {
                 Some(events) if !events.is_empty() => rows.extend(events.iter().map(|e| {
-                    ReportRow::Kv(
-                        format!("{} · {} {}", e.actor_name, e.action, e.detail.trim()),
-                        short_when(&e.created_at),
-                    )
+                    ReportRow::Kv(audit_line_plain(&lang, e, &money, &st.fiscal), short_when(&e.created_at))
                 })),
-                Some(_) => rows.push(ReportRow::Line("(empty)".into())),
+                Some(_) => rows.push(ReportRow::Line(st.t("recent_activity_none"))),
                 None => rows.push(ReportRow::Line("—".into())),
             }
             rows
@@ -472,7 +471,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     {
                         said.text
                     } else {
-                        st.t("chip_no_customer")
+                        // The customer is optional: nothing to say.
+                        String::new()
                     }
                 }
             };
@@ -502,9 +502,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     1,
                 );
             let empty_hint = if st.customers.is_empty() {
-                "No saved customers yet — type a name above."
+                st.t("till_customers_none_yet")
             } else {
-                "Tap Pick to use a saved customer."
+                st.t("till_customers_tap_pick")
             };
             let (selected_label, form_btn) = match st
                 .selected_customer_id
@@ -566,11 +566,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             .widget(cx, ids!(credit_chip))
             .set_text(cx, &plain_display_text(&credit_chip));
         self.ui
+            .widget(cx, ids!(credit_chip))
+            .set_visible(cx, !credit_chip.trim().is_empty());
+        self.ui
             .widget(cx, ids!(credit_summary_label))
             .set_text(cx, &plain_display_text(&credit_summary));
         self.ui
             .widget(cx, ids!(customers_empty_hint))
-            .set_text(cx, &plain_display_text(empty_hint));
+            .set_text(cx, &plain_display_text(&empty_hint));
         self.ui
             .widget(cx, ids!(till_loyalty_chip))
             .set_text(cx, &plain_display_text(&till_line));
@@ -741,8 +744,36 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     /// runs as a tap on its nav item would (`unlocked_home_from`): Day
     /// close loads its figures, Books its overview, a Settings section opens.
     fn sync_chrome(&mut self, cx: &mut Cx) {
+        // Dishes still on a removed shelf photo become the shop's own photo,
+        // once per books per run, however the books were opened.
+        let shop_books = {
+            let st = app_state().lock().unwrap();
+            (st.device_role == DeviceRole::Server)
+                .then(|| st.store.as_ref().map(|s| s.db_path().to_path_buf()))
+                .flatten()
+        };
+        if let Some(db) = shop_books {
+            kick_shelf_photos_once(&db, || {
+                app_state()
+                    .lock()
+                    .unwrap()
+                    .store
+                    .as_ref()
+                    .and_then(|s| s.has_shelf_photos().ok())
+                    .unwrap_or(false)
+            });
+        }
         self.empty_stale_lock_cloud_fields(cx);
         self.sync_chrome_body(cx);
+        let held_now = app_state()
+            .try_lock()
+            .ok()
+            .map(|st| st.held_cloud_sign_in_line().is_some());
+        if let Some(held_now) = held_now
+            && held_now != held_cloud_sign_in_shown().load(std::sync::atomic::Ordering::SeqCst)
+        {
+            self.paint_cloud_auth_busy_chrome(cx);
+        }
         let tab = {
             let mut st = app_state().lock().unwrap();
             let tab = st.nav_tab_after_unlock.take();
@@ -1322,8 +1353,11 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         self.ui.button(cx, ids!(pin_ok)).set_text(
             cx,
             &{
+                // Choosing a new PIN saves it; "Unlock" read as if a PIN
+                // were already set.
                 let st = app_state().lock().unwrap();
-                locale::t(&st.locale.language, "unlock")
+                let choosing = !st.owner_setup_complete || st.pin_reset_required;
+                locale::t(&st.locale.language, if choosing { "save" } else { "unlock" })
             },
         );
         // Owner/Staff chips: hide the whole row when Staff is not offered —
@@ -2263,7 +2297,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     {
                         said.text
                     } else {
-                        st.t("chip_no_customer")
+                        // The customer is optional: nothing to say.
+                        String::new()
                     }
                 }
             };
@@ -2309,9 +2344,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 }));
             }
             let empty_hint = if st.customers.is_empty() {
-                "No saved customers yet — type a name above."
+                st.t("till_customers_none_yet")
             } else {
-                "Tap Pick to use a saved customer."
+                st.t("till_customers_tap_pick")
             };
             (credit_chip, credit_summary, credit_recent, empty_hint)
         };
@@ -2366,11 +2401,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .widget(cx, ids!(credit_chip)).set_text(cx, &plain_display_text(&credit_chip));
         self.ui
+            .widget(cx, ids!(credit_chip))
+            .set_visible(cx, !credit_chip.trim().is_empty());
+        self.ui
             .widget(cx, ids!(credit_summary_label))
             .set_text(cx, &plain_display_text(&credit_summary));
         self.set_report_rows(cx, ids!(credit_recent_list), credit_recent);
         self.ui
-            .widget(cx, ids!(customers_empty_hint)).set_text(cx, &plain_display_text(empty_hint));
+            .widget(cx, ids!(customers_empty_hint)).set_text(cx, &plain_display_text(&empty_hint));
         {
             let st = app_state().lock().unwrap();
             let has_customer = st.selected_customer_id.is_some();
@@ -2684,27 +2722,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             }
         }
 
-        let image_hint = {
-            let st = app_state().lock().unwrap();
-            let name = self.ui.text_input(cx, ids!(menu_name_input)).text();
-            menu_images::describe_image(st.draft_image_key.as_deref(), &name)
-        };
-        self.ui
-            .widget(cx, ids!(image_status))
-            .set_text(cx, &plain_display_text(&image_hint));
-        {
-            let (draft_key, name) = {
-                let st = app_state().lock().unwrap();
-                (
-                    st.draft_image_key.clone(),
-                    self.ui.text_input(cx, ids!(menu_name_input)).text(),
-                )
-            };
-            let dir = item_images_dir();
-            let path = image_key_path(draft_key.as_deref(), &dir);
-            let preview = self.ui.widget(cx, ids!(draft_preview));
-            apply_thumb_avatar(cx, &preview, &name, &path);
-        }
+        self.paint_menu_draft_thumb(cx);
         self.ui.widget(cx, ids!(dish_pick_list)).redraw(cx);
         self.ui.widget(cx, ids!(category_pick_list)).redraw(cx);
         // Ticket: table actions, move/merge panel, the sent-line panel, and
@@ -3309,6 +3327,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 }
             };
             let cust_ph = st.t("customer_name_ph");
+            // The counter names a customer, not a "party" (owner, 2026-12-22).
+            let till_cust_ph = st.t("till_customer_ph");
             let new_cust_ph = st.t("new_customer_ph");
             let tmpl_blurb_s = st.t("tmpl_blurb");
             drop(st);
@@ -3398,7 +3418,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 .set_tip(&plain_display_text(&tmpl_hint));
             self.ui
                 .text_input(cx, ids!(customer_name_input))
-                .set_empty_text(cx, cust_ph.clone());
+                .set_empty_text(cx, till_cust_ph);
             self.ui
                 .text_input(cx, ids!(onboard_cust_name))
                 .set_empty_text(cx, cust_ph);

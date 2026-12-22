@@ -15,6 +15,11 @@ type CounterDraftRow = (
     String,
 );
 
+/// Meta key of a staff member's unfinished counter order on this device.
+pub(crate) fn counter_wip_key(staff_id: &str) -> String {
+    format!("counter_wip_{}", staff_id.trim())
+}
+
 impl Store {
     fn counter_draft_from_row(
         (id, status, opened_at, updated_at, opened_by, title, payload_json, sale_id): CounterDraftRow,
@@ -193,6 +198,25 @@ impl Store {
         };
         self.upsert_counter_draft(&draft)?;
         Ok(draft)
+    }
+
+    /// This device's unfinished counter order for `staff_id` (JSON), kept
+    /// so a restart or a power cut does not lose dishes typed in but not
+    /// yet paid or parked. Local meta: never synced, never on another shop.
+    pub fn save_counter_wip(&self, staff_id: &str, json: &str) -> Result<(), String> {
+        if staff_id.trim().is_empty() {
+            return Ok(());
+        }
+        self.meta_set(&counter_wip_key(staff_id), json)
+    }
+
+    pub fn load_counter_wip(&self, staff_id: &str) -> Result<Option<String>, String> {
+        if staff_id.trim().is_empty() {
+            return Ok(None);
+        }
+        Ok(self
+            .meta_get(&counter_wip_key(staff_id))?
+            .filter(|j| !j.trim().is_empty()))
     }
 
     /// Client mirror: replace open drafts with the Server snapshot.

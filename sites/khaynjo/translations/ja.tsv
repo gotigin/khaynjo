@@ -192,11 +192,24 @@ shop_cart	カート
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	お支払い
 shop_clear	クリア
-shop_checkout_hint	お支払いでは、まずアカウントにログインしてから決済を開始します。
+shop_checkout_next	お支払いはアカウントページで続き、そこで支払い画面が開きます。
+shop_state_checking	サインイン状態を確認しています…
+shop_state_sign_in	購入するには、お店のアプリが使っている同じ Khaynjo アカウントでサインインしてください（アプリで：設定 → Khaynjo アカウント）。
+shop_sign_in	サインインして購入
+shop_other_account	別のアカウントを使う
+shop_state_loading	お店を読み込んでいます…
+shop_state_load_failed	お店を読み込めませんでした。インターネット接続を確認して、もう一度お試しください。
+shop_try_again	もう一度試す
+shop_need_shop_steps	クラウドを購入するには、まず Khaynjo アプリにお店が必要です。お店の端末でアプリを開き、まだお店を設定していなければ「新規サーバー作成」を押してください。次に 設定 → Khaynjo アカウント を開き、このアカウントでサインインしてください。その後、お店がここに表示されます。
+shop_id_label	お店 ID
+shop_check_again	もう一度確認
+shop_state_pick	支払うお店を選んでください。
+shop_state_sent_not_yours	アプリから送られたお店はこのアカウントに紐づいていません。下からお店を選ぶか、アプリがサインインしているアカウントを使ってください。
+shop_pay_for	支払うお店
+shop_choose_shop	お店を選択…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	クラウドプラン
 shop_quota_label	クォータ (GB)
-shop_books_id	書籍ID
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	ライブクラウド · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	お支払い画面が閉じられました——決済は�
 acct_checkout_failed	お支払いに失敗しました
 acct_err_cloud_unreachable	クラウドサービスに接続できません。インターネット接続を確認して、もう一度お試しください。
 acct_err_signed_out	サインインの有効期限が切れました。もう一度サインインしてから、再度お試しください。
-acct_err_shop_not_linked	このショップはまだクラウドにリンクされていません。アプリで 設定 → Khaynjo アカウント を開いてサインインしてから、もう一度お試しください。
 acct_err_shop_other_account	このショップは別のアカウントにリンクされています。支払うには、そのアカウントでサインインしてください。
-acct_err_shop_missing	このページでは、どのショップの支払いかがわかりません。アカウント ページの「あなたのショップ」でショップを選ぶか、アプリで「クラウドショップ」を押してください（設定 → Khaynjo アカウント）。
-shop_err_not_shop_id	「{typed}」は店舗 ID ではありません。
 acct_err_offer_gone	このオファーは変更されました。ページを再読み込みして、もう一度選んでください。
 acct_err_out_of_range	その容量は購入できません。ショップ ページでもう一度選んでください。
 acct_err_payment_service	支払いを開始できませんでした。数分後にもう一度お試しください。
 acct_shops_heading	あなたのショップ
-acct_shops_none	このアカウントにリンクされたショップはまだありません。Khaynjo アプリで 設定 → Khaynjo アカウント を開いてサインインしてください。
 acct_shop_unnamed	ショップ {id}
 acct_shop_buy	クラウドを購入・更新
 acct_shop_grace	{plan} · {date} に終了 · しばらくは同期を継続 — 続けるには更新してください

@@ -1860,7 +1860,11 @@ impl App {
                         st.nav_back.clear();
                         st.nav_forward.clear();
                         st.screen = unlocked_home_from(&mut st);
-                        st.status = match &note {
+                        // A counter order brought back at unlock is said
+                        // (when no cloud note already takes the place).
+                        let back = (st.selected_table_id.is_none() && !st.cart.lines.is_empty())
+                            .then(|| "Your unfinished counter order is back".to_string());
+                        st.status = match note.as_ref().or(back.as_ref()) {
                             Some(note) => format!("Welcome, {} · {note}", member.lock_label_in(&st.locale.language)),
                             None => format!("Welcome, {}", member.lock_label_in(&st.locale.language)),
                         };
@@ -2019,6 +2023,7 @@ impl App {
             self.ui.button(cx, shop).set_visible(cx, !busy);
         }
         self.paint_inapp_sign_in(cx, busy);
+        self.paint_held_cloud_sign_in(cx, busy);
         if busy
             && let Ok(st) = app_state().try_lock() {
                 let cancel = st.t("cloud_cancel");
@@ -2030,6 +2035,47 @@ impl App {
                     .button(cx, ids!(settings_cloud_cancel))
                     .set_text(cx, &cancel);
             }
+    }
+
+    /// Lock screen, a sign-in held for the Owner's PIN
+    /// (`AppState::held_cloud_sign_in_line`): the sign-in rows give way to
+    /// "Signed in as … — enter Owner PIN" and a Cancel that drops it. Paints
+    /// after the busy rows, so it only ever hides what they showed.
+    fn paint_held_cloud_sign_in(&mut self, cx: &mut Cx, busy: bool) {
+        let held = if busy {
+            None
+        } else {
+            app_state()
+                .try_lock()
+                .ok()
+                .and_then(|st| st.held_cloud_sign_in_line().map(|l| (l, st.t("cloud_cancel"))))
+        };
+        held_cloud_sign_in_shown().store(held.is_some(), std::sync::atomic::Ordering::SeqCst);
+        // The typed fields show again once nothing is held (the busy rows
+        // above leave them alone).
+        for id in [ids!(lock_cloud_name), ids!(lock_cloud_email), ids!(lock_cloud_password)] {
+            self.ui.widget(cx, id).set_visible(cx, held.is_none());
+        }
+        let Some((line, cancel)) = held else {
+            return;
+        };
+        for id in [
+            ids!(lock_cloud_ok),
+            ids!(lock_cloud_forgot),
+            ids!(lock_cloud_phone_row),
+            ids!(lock_cloud_code_row),
+            ids!(lock_cloud_google),
+            ids!(lock_cloud_microsoft),
+            ids!(lock_cloud_github),
+        ] {
+            self.ui.widget(cx, id).set_visible(cx, false);
+        }
+        let progress = self.ui.widget(cx, ids!(lock_cloud_progress));
+        progress.set_text(cx, &plain_display_text(&line));
+        progress.set_visible(cx, true);
+        let c = self.ui.button(cx, ids!(lock_cloud_cancel));
+        c.set_text(cx, &cancel);
+        c.set_visible(cx, true);
     }
 
     /// Phone and provider sign-in rows on Lock and Settings: shown only where
@@ -2097,10 +2143,17 @@ impl App {
         // The answer may already be here (the wait is 0) with Cancel still
         // showing: the ticket is dropped all the same. State work is
         // `abandon_cloud_auth_work` so Cancel is tested without a `Cx` (W9).
-        let did = {
+        let (did, held) = {
             let mut st = app_state().lock().unwrap();
-            st.abandon_cloud_auth_work()
+            let did = st.abandon_cloud_auth_work();
+            (did, !did && st.drop_held_cloud_sign_in())
         };
+        if held {
+            // Nothing was saved: the sign-in rows come back.
+            self.paint_cloud_auth_busy_chrome(cx);
+            self.set_status_line_only(cx, "");
+            return;
+        }
         if !did {
             return;
         }
@@ -2338,6 +2391,10 @@ impl App {
         let note = cloud_sync_note().lock().unwrap().take();
         if let Some(note) = note {
             self.clear_stale_work_status(cx);
+            // A round may have dropped the shop's link (the cloud keeps the
+            // shop under another account): the lock screen's account line
+            // shows the books as they are now.
+            self.sync_venue_brand(cx);
             match note {
                 Ok(msg) => self.set_status(cx, msg),
                 Err(e) => self.set_status(cx, e),
@@ -2410,30 +2467,25 @@ impl App {
         // proves who the person is, not that this shop is theirs. Nobody was
         // let in since it started (`take_cloud_sign_in`): it is judged by who
         // was unlocked then.
-        let decided = (|| -> Result<(cloud_auth::LockSignIn, PathBuf), String> {
-            let st = app_state().lock().unwrap();
-            if st.pin_reset_required {
-                return Err("Owner must set a new PIN first".into());
-            }
-            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-            let books = store.db_path().to_path_buf();
-            let linked = store.cloud_firebase_uid().ok().flatten().unwrap_or_default();
-            let owner_unlocked = st.session.as_ref().is_some_and(|m| m.is_owner());
-            Ok((
-                cloud_auth::lock_sign_in(
-                    st.device_role == DeviceRole::Client,
-                    &linked,
-                    &bootstrap.session.local_id,
-                    owner_unlocked,
-                ),
-                books,
-            ))
-        })();
+        let decided = app_state().lock().unwrap().cloud_sign_in_verdict(&bootstrap);
         match decided {
             Err(e) => self.set_status(cx, e),
             // A Client till: the account is checked; a shop is linked on the
             // shop device.
             Ok((cloud_auth::LockSignIn::AccountOnly, _)) => self.set_status(cx, status_msg),
+            Ok((cloud_auth::LockSignIn::OtherAccountsShop, _)) => {
+                // Another account's shop: nothing is saved, linked, held for
+                // the PIN or opened. The person is told whose it is and where
+                // their own account's shop is.
+                let line = {
+                    let mut st = app_state().lock().unwrap();
+                    st.pending_cloud_link = None;
+                    st.other_accounts_shop_line(&bootstrap)
+                };
+                self.set_status_line_only(cx, &line);
+                self.put_snack(cx, SnackKind::Warn, line);
+                self.paint_cloud_auth_busy_chrome(cx);
+            }
             Ok((cloud_auth::LockSignIn::WaitForOwnerPin, books)) => {
                 // Signed in — and that alone opens nothing. The Owner's own
                 // PIN links this shop to the account (`AppState::unlock`).
@@ -2451,7 +2503,11 @@ impl App {
                     st.pin_visible = false;
                     line
                 };
-                self.set_status(cx, line);
+                // Info toasts are not shown while locked; this one is the
+                // answer the person came back from the browser for.
+                self.set_status_line_only(cx, &line);
+                self.put_snack(cx, SnackKind::Success, line);
+                self.paint_cloud_auth_busy_chrome(cx);
             }
             Ok((cloud_auth::LockSignIn::OpenAsOwner, _)) => {
                 self.apply_cloud_link(cx, bootstrap, status_msg, true)
@@ -3095,7 +3151,9 @@ impl App {
             .set_text(cx, &plain_display_text(&change_line));
     }
 
-    /// Draft dish thumb + image hint while typing the Menu name (no full chrome).
+    /// The item form's photo (or name initials) and its hint. Painted outside
+    /// draw, so anything that changes what it shows (a typed name, a picked
+    /// photo, its small copy landing) must call this, not only redraw.
     fn paint_menu_draft_thumb(&mut self, cx: &mut Cx) {
         let image_hint = {
             let st = app_state().lock().unwrap();
@@ -3116,6 +3174,12 @@ impl App {
         let path = image_key_path(draft_key.as_deref(), &dir);
         let preview = self.ui.widget(cx, ids!(draft_preview));
         apply_thumb_avatar(cx, &preview, &name, &path);
+        // No photo and no name yet: nothing to show (an empty red square
+        // read as broken), and nothing to clear (found 2026-12-22).
+        let has_photo = menu_images::has_photo_key(draft_key.as_deref());
+        preview.set_visible(cx, has_photo || !menu_images::name_initials(&name).is_empty());
+        self.ui.button(cx, ids!(image_clear)).set_visible(cx, has_photo);
+        preview.redraw(cx);
     }
 
     /// Menu window grid (the window stays open for the next dish): a tap

@@ -192,11 +192,24 @@ shop_cart	Сагс
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	Төлбөр төлөх
 shop_clear	Цэвэрлэх
-shop_checkout_hint	Төлбөр төлөх нь эхлээд таныг Бүртгэлд нэвтрүүлж, дараа нь төлбөрийг эхлүүлнэ.
+shop_checkout_next	Төлбөр таны Бүртгэлийн хуудсанд үргэлжилж, тэнд төлбөрийн цонх нээгдэнэ.
+shop_state_checking	Та нэвтэрсэн эсэхийг шалгаж байна…
+shop_state_sign_in	Худалдан авахын тулд дэлгүүрийнхээ аппын ашигладаг тэр Khaynjo бүртгэлээр нэвтэрнэ үү (аппад: Тохиргоо → Khaynjo бүртгэл).
+shop_sign_in	Худалдан авахаар нэвтрэх
+shop_other_account	Өөр бүртгэл ашиглах
+shop_state_loading	Таны дэлгүүрүүдийг ачаалж байна…
+shop_state_load_failed	Таны дэлгүүрүүдийг ачаалж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу.
+shop_try_again	Дахин оролдох
+shop_need_shop_steps	Үүлэн үйлчилгээ авахын тулд таны дэлгүүр эхлээд Khaynjo аппад байх ёстой. Дэлгүүрийнхээ төхөөрөмж дээр аппыг нээгээд, тэнд дэлгүүр тохируулаагүй бол “Шинэ сервер үүсгэх” дарна уу. Дараа нь Тохиргоо → Khaynjo бүртгэл-г нээж, энэ бүртгэлээр нэвтэрнэ үү. Үүний дараа таны дэлгүүр энд харагдана.
+shop_id_label	Дэлгүүрийн ID
+shop_check_again	Дахин шалгах
+shop_state_pick	Төлбөр төлөх дэлгүүрээ сонгоно уу.
+shop_state_sent_not_yours	Аппаас илгээсэн дэлгүүр энэ бүртгэлтэй холбогдоогүй байна. Доороос өөрийн дэлгүүрүүдийн нэгийг сонгох эсвэл аппын нэвтэрдэг бүртгэлийг ашиглана уу.
+shop_pay_for	Төлбөр төлөх дэлгүүр
+shop_choose_shop	Дэлгүүр сонгох…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	Үүлэн багцууд
 shop_quota_label	Квот (ГБ)
-shop_books_id	Номын дугаар
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	Амьд үүл · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	Төлбөрийн цонх хаагдсан — төлбө
 acct_checkout_failed	Төлбөр амжилтгүй
 acct_err_cloud_unreachable	Үүлэн үйлчилгээнд холбогдож чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу.
 acct_err_signed_out	Таны нэвтрэлт дууссан. Дахин нэвтэрч, дараа нь дахин оролдоно уу.
-acct_err_shop_not_linked	Энэ дэлгүүр үүлтэй хараахан холбогдоогүй байна. Аппад Тохиргоо → Khaynjo бүртгэл-ийг нээж, тэнд нэвтэрсний дараа дахин оролдоно уу.
 acct_err_shop_other_account	Энэ дэлгүүр өөр бүртгэлтэй холбогдсон байна. Түүний төлбөрийг төлөхийн тулд тэр бүртгэлээр нэвтэрнэ үү.
-acct_err_shop_missing	Энэ хуудас аль дэлгүүрийн төлбөрийг төлөхийг мэдэхгүй байна. Бүртгэл хуудасны «Таны дэлгүүрүүд» хэсгээс дэлгүүрээ сонгох, эсвэл аппад «Үүлэн дэлгүүр»-ийг дарна уу (Тохиргоо → Khaynjo бүртгэл).
-shop_err_not_shop_id	“{typed}” нь дэлгүүрийн ID биш.
 acct_err_offer_gone	Энэ санал өөрчлөгдсөн байна. Хуудсаа дахин ачаалаад дахин сонгоно уу.
 acct_err_out_of_range	Тийм хэмжээний хадгалах сан худалдан авах боломжгүй. Дэлгүүр хуудаснаас дахин сонгоно уу.
 acct_err_payment_service	Төлбөрийг эхлүүлж чадсангүй. Хэдэн минутын дараа дахин оролдоно уу.
 acct_shops_heading	Таны дэлгүүрүүд
-acct_shops_none	Энэ бүртгэлтэй холбогдсон дэлгүүр хараахан алга. Khaynjo аппад Тохиргоо → Khaynjo бүртгэл-ийг нээж, тэнд нэвтэрнэ үү.
 acct_shop_unnamed	Дэлгүүр {id}
 acct_shop_buy	Үүлийг худалдан авах эсвэл сунгах
 acct_shop_grace	{plan} · {date}-нд дууссан · богино хугацаанд синк хийсээр байна — хадгалахын тулд сунгана уу

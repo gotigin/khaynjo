@@ -396,6 +396,39 @@ choose_icon	Pictogram kiezen
 choose_logo	Logo kiezen
 clear_icon	Pictogram wissen
 clear_photo	Foto wissen
+fp_from_device	Van mijn apparaat
+fp_food_photos	Gerechtfoto's
+fp_help	Foto's van 1.459 gerechten, in de app: geen internet nodig. Tik er een aan om die op dit artikel te zetten; het wordt de eigen foto van je winkel.
+fp_search	Gerechtfoto's zoeken
+fp_all	Alle
+fp_none	Geen foto gevonden. Probeer een ander woord of een andere categorie.
+fp_close	Gerechtfoto's sluiten
+fp_picked	Foto gekozen: {name}. Sla het artikel op om hem te houden.
+fp_cat_indian_mains	Indiase hoofdgerechten
+fp_cat_indian_breads	Indiase broden
+fp_cat_indian_rice	Rijst en biryani
+fp_cat_south_indian	Zuid-Indiaas
+fp_cat_street_food_chaat	Straatvoedsel en chaat
+fp_cat_snacks	Snacks
+fp_cat_indo_chinese	Indo-Chinees
+fp_cat_indian_sweets	Indiase zoetigheden
+fp_cat_breakfast	Ontbijt
+fp_cat_hot_beverages	Warme dranken
+fp_cat_cold_beverages	Koude dranken
+fp_cat_bakery_cafe	Bakkerij en café
+fp_cat_desserts	Desserts
+fp_cat_ice_cream	IJs
+fp_cat_fast_food	Fastfood
+fp_cat_pizza_pasta	Pizza en pasta
+fp_cat_soups_salads	Soepen en salades
+fp_cat_sides_dips	Bijgerechten en dips
+fp_cat_chinese	Chinees
+fp_cat_thai_asian	Thais en Aziatisch
+fp_cat_japanese	Japans
+fp_cat_continental	Continentaal
+fp_cat_mexican	Mexicaans
+fp_cat_middle_eastern	Midden-Oosters
+fp_cat_bar	Bar en cocktails
 copy_day_book_csv	Dagboek-CSV kopiëren
 copy_day_close	Dagsluiting kopiëren
 copy_items_csv	Artikelen-CSV kopiëren
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Fotokiezer openen…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Koppel deze extra kassa eerst aan het apparaat van de zaak
 msg_payment_qr_cleared	Betaal-QR gewist
+msg_no_file_chooser_on_this_computer	Geen bestandskiezer op deze computer. Installeer zenity of gebruik de gerechtfoto's.
 msg_photo_selected	Foto gekozen: {file}
 msg_pick_a_category_first	Kies eerst een categorie
 msg_pick_a_party_first_parties	Kies eerst een relatie (tabblad «Relaties»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	De winkel is terug uit Khaynjo Cloud: {n} wijziging(en) g
 msg_cloud_restore_other_device	Deze winkel is nog open op een ander apparaat. Totdat dat apparaat stopt, ontvangt dit apparaat alleen de wijzigingen ervan.
 msg_cloud_restore_downloading	Winkel wordt gedownload uit Khaynjo Cloud…
 msg_cloud_restore_has_books	Deze winkel heeft hier al een eigen boekhouding, dus er kan geen andere winkel in worden hersteld.
+cloud_other_accounts_shop	Deze winkel is van {owner}. Je bent ingelogd als {user}, dus hier is niets veranderd. Om een winkel voor {user} te openen: {back}, dan {create} of {restore}.
+cloud_another_account	een ander Khaynjo-account
+msg_cloud_link_dropped	De cloudkopie van deze winkel is van een ander Khaynjo-account, dus de winkel is losgekoppeld van {user}. Er is niets in de winkel veranderd.
+msg_cloud_other_accounts_copy	De cloudkopie van deze winkel is van een ander Khaynjo-account, dus er is niets geback-upt.
 cloud_copy_heading	Cloudkopie
 cloud_copy_help	Alleen de eigenaar, op de Server van de winkel. Dit wijzigt alleen de cloudkopie; dit apparaat bewaart alles. Geschiedenis wissen verwijdert verkopen, grootboeken en voorraadbewegingen vóór de datum en bewaart beginsaldi voor voorraad en openstaande bedragen. De belastingwet kan vereisen dat gegevens jaren bewaard worden (in India meestal 6–8): maak eerst een back-up.
 cloud_clear_date_ph	Cloudgeschiedenis wissen vóór (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Ongedaan gemaakt
 view_no_items	Nog geen artikelen in de cloudkopie.
 view_no_category	Geen categorie
 msg_view_reading	Lezen uit de cloud…
+bw_name	Naam
+bw_bill_no	Bonnr.
+bw_date	Datum
+bw_cashier	Kassier
+bw_table	Tafel
+bw_item	Artikel
+bw_qty	Aant.
+bw_price	Prijs
+bw_amount	Bedrag
+bw_total_qty	Totaal aantal
+bw_sub_total	Subtotaal
+bw_grand_total	Eindtotaal
+bw_total	Totaal
+bw_thanks	Bedankt
+bw_tax_invoice	BTW-FACTUUR
+bw_cash_memo	KASBON
+bw_fssai	FSSAI-vergunningnr.: {no}
+bw_invoice_no	Factuurnr.: {no}
+bw_phone	Telefoon: {phone}
+bw_type	Soort bon: {kind}
+bw_order	Bestelling: {kind}
+bw_counter	Balie
+bw_dine_in	Ter plaatse
+bw_takeaway	Afhalen
+bw_delivery	Bezorging
+bw_lane_tax_invoice	Btw-factuur
+bw_lane_cash_memo	Kasbon
+bw_applied	Berekend
+bw_round	Afronding
+bw_taxable_value	Belastbaar bedrag
+bw_subtotal	Subtotaal
+bw_service	Servicekosten
+bw_tax_inclusive	({tax} inbegrepen)
+bw_discount	Korting −{amount} ({reason})
+bw_paid_change	Betaald {paid} · Wisselgeld {change}
+bw_tip	Fooi {amount} (dank u)
+bw_upi	UPI: {vpa}
+bw_scheme	Actie: {name}
+bw_end	— Einde factuur —
+bw_pay_cash	Contant
+bw_pay_card	Pin
+bw_pay_bank	Bank
+bw_pay_credit	Op rekening
+bw_pay_split	Gesplitst Contant+{digital}
+bw_nc	Gratis
+bw_tax_in_total	{tax} inbegrepen in dit totaal
+bw_tax_plus_charges	Excl. {tax} + toeslagen
+till_customer_ph	Naam klant
+till_customers_none_yet	Nog geen opgeslagen klanten — typ hierboven een naam.
+till_customers_tap_pick	Tik op Kies om een opgeslagen klant te gebruiken.
+mark_unavailable	Markeer als niet beschikbaar
+msg_counter_order_back	Uw onafgemaakte baliebestelling is terug
+recent_activity	Recente activiteit
+recent_activity_none	Nog niets
+act_bill_paid	Rekening betaald
+act_bill_cancelled	Rekening geannuleerd
+act_refund	Terugbetaling
+act_bill_changed	Rekening gewijzigd
+act_bill_printed	Rekening afgedrukt
+act_kot_sent	Naar de keuken gestuurd
+act_kot_changed	Keukenbon bijgewerkt
+act_dish_added	Gerecht toegevoegd
+act_dish_removed	Gerecht verwijderd
+act_menu_changed	Menu gewijzigd
+act_signed_in	Aangemeld
+act_pin_changed	Pincode of wachtwoord ingesteld
+act_staff_changed	Personeel gewijzigd
+act_table_changed	Tafelbestelling bijgewerkt
+act_stock_changed	Voorraad gewijzigd
+act_day_closed	Dag afgesloten
+act_money	Geld geboekt
+act_rewards	Punten, tegoed of bon
+act_bookings	Reservering bijgewerkt
+act_history_cleared	Oude geschiedenis gewist
+act_settings	Instellingen gewijzigd
+act_other	Andere wijziging
+shop_id_line	Winkel-ID: {id}
+settings_grp_shop	Je winkel
+settings_grp_selling	Verkoop
+settings_grp_printing	Afdrukken
+settings_grp_people	Mensen
+settings_grp_devices	Apparaten en gegevens
+settings_grp_cloud	Berichten en cloud
+settings_side_menu	Zijbalk: welke schermen te zien zijn, en hun volgorde
+settings_side_menu_title	Zijbalk

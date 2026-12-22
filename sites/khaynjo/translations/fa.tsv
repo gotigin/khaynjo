@@ -192,11 +192,24 @@ shop_cart	سبد خرید
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	پرداخت
 shop_clear	پاک کردن
-shop_checkout_hint	پرداخت ابتدا شما را در حساب وارد می‌کند، سپس پرداخت را آغاز می‌کند.
+shop_checkout_next	پرداخت در صفحهٔ حساب شما ادامه می‌یابد، جایی که پنجرهٔ پرداخت باز می‌شود.
+shop_state_checking	در حال بررسی ورود شما…
+shop_state_sign_in	برای خرید، با همان حساب Khaynjo که برنامهٔ فروشگاه شما استفاده می‌کند وارد شوید (در برنامه: تنظیمات → حساب Khaynjo).
+shop_sign_in	برای خرید وارد شوید
+shop_other_account	استفاده از حساب دیگر
+shop_state_loading	در حال بارگیری فروشگاه‌های شما…
+shop_state_load_failed	فروشگاه‌های شما بارگیری نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید.
+shop_try_again	دوباره امتحان کنید
+shop_need_shop_steps	برای خرید فضای ابری، فروشگاه شما باید اول در برنامهٔ Khaynjo وجود داشته باشد. روی دستگاه فروشگاه، برنامه را باز کنید و اگر هنوز فروشگاهی آنجا نساخته‌اید «ساخت سرور تازه» را بزنید. سپس تنظیمات → حساب Khaynjo را باز کنید و با همین حساب وارد شوید. پس از آن فروشگاه شما اینجا نمایش داده می‌شود.
+shop_id_label	شناسهٔ فروشگاه
+shop_check_again	بررسی دوباره
+shop_state_pick	فروشگاهی را که برایش پرداخت می‌کنید انتخاب کنید.
+shop_state_sent_not_yours	فروشگاهی که برنامه فرستاده به این حساب پیوند ندارد. یکی از فروشگاه‌های خود را در پایین انتخاب کنید، یا از حسابی استفاده کنید که برنامه با آن وارد می‌شود.
+shop_pay_for	فروشگاه برای پرداخت
+shop_choose_shop	انتخاب فروشگاه…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	طرح‌های ابری
 shop_quota_label	سهمیه (گیگابایت)
-shop_books_id	شناسه دفترها
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	ابر زنده · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	صفحه پرداخت بسته شد — هیچ پرداخت
 acct_checkout_failed	پرداخت ناموفق بود
 acct_err_cloud_unreachable	دسترسی به سرویس ابری ممکن نیست. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.
 acct_err_signed_out	ورود شما به پایان رسیده است. دوباره وارد شوید و سپس دوباره تلاش کنید.
-acct_err_shop_not_linked	این فروشگاه هنوز به ابر متصل نشده است. در برنامه، تنظیمات → حساب Khaynjo را باز کنید و آنجا وارد شوید، سپس دوباره تلاش کنید.
 acct_err_shop_other_account	این فروشگاه به حساب دیگری متصل است. برای پرداخت هزینهٔ آن با همان حساب وارد شوید.
-acct_err_shop_missing	این صفحه نمی‌داند هزینهٔ کدام فروشگاه را باید پرداخت کند. فروشگاه را از بخش فروشگاه‌های شما در صفحهٔ حساب انتخاب کنید، یا در برنامه روی فروشگاه ابری بزنید (تنظیمات → حساب Khaynjo).
-shop_err_not_shop_id	«{typed}» شناسهٔ فروشگاه نیست.
 acct_err_offer_gone	این پیشنهاد تغییر کرده است. صفحه را دوباره بارگذاری کنید و دوباره انتخاب کنید.
 acct_err_out_of_range	این حجم فضای ذخیره‌سازی را نمی‌توان خرید. در صفحهٔ فروشگاه دوباره انتخاب کنید.
 acct_err_payment_service	پرداخت آغاز نشد. چند دقیقهٔ دیگر دوباره تلاش کنید.
 acct_shops_heading	فروشگاه‌های شما
-acct_shops_none	هنوز هیچ فروشگاهی به این حساب متصل نیست. در برنامهٔ Khaynjo، تنظیمات → حساب Khaynjo را باز کنید و آنجا وارد شوید.
 acct_shop_unnamed	فروشگاه {id}
 acct_shop_buy	خرید یا تمدید ابر
 acct_shop_grace	{plan} · پایان‌یافته در {date} · هنوز برای مدت کوتاهی همگام‌سازی می‌شود — برای حفظ آن تمدید کنید

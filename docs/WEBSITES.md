@@ -68,7 +68,9 @@ marketing home + account/shop chrome translate.
 ./sites/<site>/scripts/deploy-firebase.sh
 ```
 
-No extra flag. Running the script yourself is approval.
+No extra flag. Running the script yourself is approval. A real upload runs from a
+`main` checkout only (the script refuses another branch; `--dry-run` works on any).
+See [`BRANCHES.md`](BRANCHES.md).
 
 **AI agents** (Cursor sets `CURSOR_AGENT=1`) must **not** upload Hosting on
 every small change. They:

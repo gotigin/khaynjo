@@ -396,6 +396,39 @@ choose_icon	ជ្រើស​រូបតំណាង
 choose_logo	ជ្រើស​ឡូហ្គោ
 clear_icon	សម្អាត​រូបតំណាង
 clear_photo	សម្អាត​រូប
+fp_from_device	ពី​ឧបករណ៍​របស់ខ្ញុំ
+fp_food_photos	រូបថត​ម្ហូប
+fp_help	មាន​រូបថត​ម្ហូប 1,459 មុខ​នៅក្នុង​កម្មវិធី៖ មិន​ត្រូវការ​អ៊ីនធឺណិត​ទេ។ ចុច​មួយ​ដើម្បី​ដាក់លើ​ទំនិញ​នេះ វា​នឹង​ក្លាយជា​រូបថត​ផ្ទាល់​របស់​ហាង​អ្នក។
+fp_search	ស្វែងរក​រូបថត​ម្ហូប
+fp_all	ទាំងអស់
+fp_none	គ្មាន​រូបថត​ត្រូវគ្នា​ទេ។ សាកល្បង​ពាក្យ ឬ​ប្រភេទ​ផ្សេង។
+fp_close	បិទ​រូបថត​ម្ហូប
+fp_picked	បាន​ជ្រើស​រូបថត៖ {name}។ រក្សាទុក​ទំនិញ​ដើម្បី​រក្សា​រូប​នេះ។
+fp_cat_indian_mains	ម្ហូប​ចម្បង​ឥណ្ឌា
+fp_cat_indian_breads	នំបុ័ង​ឥណ្ឌា
+fp_cat_indian_rice	បាយ និង​ប៊ី​រី​យ៉ា​នី
+fp_cat_south_indian	ឥណ្ឌា​ខាងត្បូង
+fp_cat_street_food_chaat	អាហារ​តាមផ្លូវ និង​ចាត
+fp_cat_snacks	អាហារសម្រន់
+fp_cat_indo_chinese	ឥណ្ឌា-ចិន
+fp_cat_indian_sweets	បង្អែម​ឥណ្ឌា
+fp_cat_breakfast	អាហារ​ពេលព្រឹក
+fp_cat_hot_beverages	ភេសជ្ជៈ​ក្តៅ
+fp_cat_cold_beverages	ភេសជ្ជៈ​ត្រជាក់
+fp_cat_bakery_cafe	ហាង​នំ និង​កាហ្វេ
+fp_cat_desserts	បង្អែម
+fp_cat_ice_cream	ការ៉េម
+fp_cat_fast_food	អាហារ​រហ័ស
+fp_cat_pizza_pasta	ភី​ហ្សា និង​ប៉ា​ស្តា
+fp_cat_soups_salads	ស៊ុប និង​សា​ឡាដ
+fp_cat_sides_dips	ម្ហូប​បន្ទាប់បន្សំ និង​ទឹកជ្រលក់
+fp_cat_chinese	ម្ហូប​ចិន
+fp_cat_thai_asian	ថៃ និង​អាស៊ី
+fp_cat_japanese	ម្ហូប​ជប៉ុន
+fp_cat_continental	ម្ហូប​អឺរ៉ុប
+fp_cat_mexican	ម្ហូប​ម៉ិកស៊ិក
+fp_cat_middle_eastern	មជ្ឈិមបូព៌ា
+fp_cat_bar	បារ និង​ស្រា​ក្រឡុក
 copy_day_book_csv	ចម្លង​សៀវភៅ​ប្រចាំថ្ងៃ CSV
 copy_day_close	ចម្លងការ​បិទ​ថ្ងៃ
 copy_items_csv	ចម្លង​ទំនិញ CSV
@@ -901,8 +934,8 @@ locked_word	ចាក់សោ
 set_owner_pin	កំណត់ PIN ម្ចាស់
 enter_owner_passcode	បញ្ចូល​កូដ​ម្ចាស់
 enter_staff_passcode	បញ្ចូល​កូដ​បុគ្គលិក
-pin_hint_choose	ជ្រើស 4–12 ខ្ទង់ · Enter ឬ​ដោះ​សោ​ដើម្បី​រក្សាទុក
-pin_hint_new	PIN ម្ចាស់​ថ្មី 4–12 ខ្ទង់ · Enter ឬ​ដោះ​សោ
+pin_hint_choose	ជ្រើស 4–12 ខ្ទង់ · Enter ឬ​រក្សាទុក
+pin_hint_new	PIN ម្ចាស់​ថ្មី 4–12 ខ្ទង់ · Enter ឬ​រក្សាទុក
 pin_hint_shop_code	ឧបករណ៍​ហាង · កូដ​ផ្គូផ្គង {}
 pin_hint_books	ឧបករណ៍​នេះ​រក្សា​សៀវភៅ
 pin_hint_paired	បញ្ជរ​បន្ថែម​បាន​ផ្គូផ្គង — ដោះ​សោ​ដើម្បី​លក់
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	កំពុង​បើក​ផ្ទាំង​ជ�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	ផ្គូផ្គង​ម៉ាស៊ីន​គិតលុយ​បន្ថែម​នេះ​ជាមួយ​ឧបករណ៍​ហាង​ជាមុន​សិន
 msg_payment_qr_cleared	បាន​សម្អាត QR ទូទាត់
+msg_no_file_chooser_on_this_computer	កុំព្យូទ័រ​នេះ​គ្មាន​កម្មវិធី​ជ្រើស​ឯកសារ​ទេ។ ដំឡើង zenity ឬ​ប្រើ​រូបថត​ម្ហូប។
 msg_photo_selected	រូបថត​ដែល​បាន​ជ្រើស៖ {file}
 msg_pick_a_category_first	ជ្រើស​ប្រភេទ​ជាមុន​សិន
 msg_pick_a_party_first_parties	ជ្រើស​ភាគី​ជាមុន​សិន (ផ្ទាំង “ភាគី”)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	ហាង​បាន​ត្រឡប់​មក​ព
 msg_cloud_restore_other_device	ហាង​នេះ​នៅតែ​បើក​នៅ​លើ​ឧបករណ៍​ផ្សេងទៀត។ រហូតដល់​ឧបករណ៍​នោះ​ឈប់ ឧបករណ៍​នេះ​គ្រាន់តែ​ទទួលការ​ផ្លាស់ប្ដូរ​របស់​វា​ប៉ុណ្ណោះ។
 msg_cloud_restore_downloading	កំពុង​ទាញ​យក​ហាង​ពី​ពពក Khaynjo…
 msg_cloud_restore_has_books	ហាង​នេះ​មាន​សៀវភៅ​គណនី​ផ្ទាល់ខ្លួន​នៅ​ទីនេះ​រួចហើយ ដូច្នេះ​មិន​អាច​ស្ដារ​ហាង​ផ្សេង​ចូលក្នុង​វា​បានទេ។
+cloud_other_accounts_shop	ហាង​នេះ​ជា​របស់ {owner}។ អ្នក​បាន​ចូល​ជា {user} ដូច្នេះ​គ្មានអ្វី​ត្រូវ​បាន​ផ្លាស់​ប្តូរ​នៅ​ទីនេះ​ទេ។ ដើម្បី​បើកហាង​សម្រាប់ {user}៖ {back} បន្ទាប់មក {create} ឬ {restore}។
+cloud_another_account	គណនី Khaynjo ផ្សេងទៀត
+msg_cloud_link_dropped	ច្បាប់​ចម្លង​លើ​ពពក​របស់​ហាង​នេះ​ជា​របស់​គណនី Khaynjo ផ្សេងទៀត ដូច្នេះ​ហាង​ត្រូវ​បាន​ផ្តាច់​ពី {user}។ គ្មានអ្វី​ក្នុង​ហាង​ត្រូវ​បាន​ផ្លាស់​ប្តូរ​ទេ។
+msg_cloud_other_accounts_copy	ច្បាប់​ចម្លង​លើ​ពពក​របស់​ហាង​នេះ​ជា​របស់​គណនី Khaynjo ផ្សេងទៀត ដូច្នេះ​គ្មានអ្វី​ត្រូវ​បាន​បម្រុងទុក​ទេ។
 cloud_copy_heading	ច្បាប់​ចម្លង​លើ cloud
 cloud_copy_help	សម្រាប់​ម្ចាស់​តែប៉ុណ្ណោះ នៅ​លើ Server របស់​ហាង។ ទាំងនេះ​ប្ដូរ​តែ​ច្បាប់​ចម្លង​លើ cloud ប៉ុណ្ណោះ ឧបករណ៍​នេះ​រក្សាទុក​ទាំងអស់។ ការ​សម្អាត​ប្រវត្តិ​លុប​ការ​លក់ សៀវភៅបញ្ជី និង​ចលនា​ស្តុក​មុន​កាលបរិច្ឆេទ ហើយ​រក្សា​សមតុល្យ​ដើម​សម្រាប់​ស្តុក និង​បំណុល។ ច្បាប់​ពន្ធ​អាច​តម្រូវឲ្យ​រក្សា​កំណត់ត្រា​ច្រើន​ឆ្នាំ (នៅ​ឥណ្ឌា​ជា​ធម្មតា 6–8)៖ សូម​បង្កើត​ការ​បម្រុងទុក​ជាមុន​សិន។
 cloud_clear_date_ph	សម្អាត​ប្រវត្តិ cloud មុន​ថ្ងៃ (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	បាន​ត្រឡប់​វិញ
 view_no_items	មិនទាន់​មាន​ទំនិញ​ក្នុង​ច្បាប់​ចម្លង​ពពក​នៅឡើយ។
 view_no_category	គ្មាន​ប្រភេទ
 msg_view_reading	កំពុង​អាន​ពី​ពពក…
+bw_name	ឈ្មោះ
+bw_bill_no	លេខវិក្កយបត្រ
+bw_date	កាលបរិច្ឆេទ
+bw_cashier	អ្នកគិតលុយ
+bw_table	តុ
+bw_item	មុខទំនិញ
+bw_qty	ចំនួន
+bw_price	តម្លៃ
+bw_amount	ទឹកប្រាក់
+bw_total_qty	ចំនួនសរុប
+bw_sub_total	សរុបរង
+bw_grand_total	សរុបរួម
+bw_total	សរុប
+bw_thanks	អរគុណ
+bw_tax_invoice	វិក្កយបត្រអាករ
+bw_cash_memo	បង្កាន់ដៃសាច់ប្រាក់
+bw_fssai	លេខអាជ្ញាប័ណ្ណ FSSAI: {no}
+bw_invoice_no	លេខវិក្កយបត្រ: {no}
+bw_phone	ទូរស័ព្ទ: {phone}
+bw_type	ប្រភេទវិក្កយបត្រ: {kind}
+bw_order	ការកុម្ម៉ង់: {kind}
+bw_counter	បញ្ជរ
+bw_dine_in	ញ៉ាំនៅហាង
+bw_takeaway	ខ្ចប់យកទៅ
+bw_delivery	ដឹកជញ្ជូន
+bw_lane_tax_invoice	វិក្កយបត្រអាករ
+bw_lane_cash_memo	បង្កាន់ដៃសាច់ប្រាក់
+bw_applied	មុនបង្គត់
+bw_round	ការបង្គត់
+bw_taxable_value	តម្លៃជាប់អាករ
+bw_subtotal	សរុបរង
+bw_service	សេវា
+bw_tax_inclusive	(រួមបញ្ចូល {tax})
+bw_discount	បញ្ចុះតម្លៃ −{amount} ({reason})
+bw_paid_change	បានបង់ {paid} · ប្រាក់អាប់ {change}
+bw_tip	ទឹកតែ {amount} (អរគុណ)
+bw_upi	UPI: {vpa}
+bw_scheme	ប្រូម៉ូសិន: {name}
+bw_end	— ចប់វិក្កយបត្រ —
+bw_pay_cash	សាច់ប្រាក់
+bw_pay_card	កាត
+bw_pay_bank	ធនាគារ
+bw_pay_credit	ជំពាក់
+bw_pay_split	បំបែក សាច់ប្រាក់+{digital}
+bw_nc	ឥតគិតថ្លៃ
+bw_tax_in_total	{tax} រួមបញ្ចូលក្នុងសរុបនេះ
+bw_tax_plus_charges	មិនរួម {tax} + ថ្លៃសេវា
+till_customer_ph	ឈ្មោះ​អតិថិជន
+till_customers_none_yet	មិន​ទាន់​មាន​អតិថិជន​ដែល​បាន​រក្សាទុក​ទេ — វាយ​ឈ្មោះ​នៅ​ខាង​លើ។
+till_customers_tap_pick	ចុច យក ដើម្បី​ប្រើ​អតិថិជន​ដែល​បាន​រក្សាទុក។
+mark_unavailable	សម្គាល់ថា​មិន​មាន
+msg_counter_order_back	ការ​កុម្ម៉ង់​នៅ​តុ​គិតលុយ​ដែល​មិនទាន់​ចប់​របស់​អ្នក​បាន​ត្រឡប់មកវិញ
+recent_activity	សកម្ម​ភាព​ថ្មីៗ
+recent_activity_none	មិនទាន់​មាន​អ្វី​ទេ
+act_bill_paid	វិក្កយបត្រ​បាន​បង់
+act_bill_cancelled	វិក្កយបត្រ​បាន​លុបចោល
+act_refund	ការ​សង​ប្រាក់​វិញ
+act_bill_changed	វិក្កយបត្រ​បាន​ផ្លាស់ប្ដូរ
+act_bill_printed	វិក្កយបត្រ​បាន​បោះពុម្ព
+act_kot_sent	បាន​ផ្ញើ​ទៅផ្ទះ​បាយ
+act_kot_changed	សំបុត្រ​ផ្ទះបាយ​បាន​ធ្វើ​បច្ចុប្បន្នភាព
+act_dish_added	បាន​បន្ថែម​ម្ហូប
+act_dish_removed	បាន​ដក​ម្ហូប​ចេញ
+act_menu_changed	ម៉ឺនុយ​បាន​ផ្លាស់ប្ដូរ
+act_signed_in	បាន​ចូល
+act_pin_changed	បាន​កំណត់ PIN ឬពាក្យ​សម្ងាត់
+act_staff_changed	បុគ្គលិក​បាន​ផ្លាស់ប្ដូរ
+act_table_changed	ការ​កុម្ម៉ង់​តុ​បាន​ធ្វើ​បច្ចុប្បន្នភាព
+act_stock_changed	ស្តុក​បាន​ផ្លាស់ប្ដូរ
+act_day_closed	បាន​បិទ​ថ្ងៃ
+act_money	បាន​កត់ត្រា​ប្រាក់
+act_rewards	ពិន្ទុ កាបូប ឬ​ប័ណ្ណ
+act_bookings	ការ​កក់​បាន​ធ្វើ​បច្ចុប្បន្នភាព
+act_history_cleared	បាន​សម្អាត​ប្រវត្តិ​ចាស់
+act_settings	ការកំណត់​បាន​ផ្លាស់ប្ដូរ
+act_other	ការផ្លាស់ប្ដូរ​ផ្សេងទៀត
+shop_id_line	លេខ​សម្គាល់​ហាង: {id}
+settings_grp_shop	ហាង​របស់​អ្នក
+settings_grp_selling	ការ​លក់
+settings_grp_printing	ការ​បោះពុម្ព
+settings_grp_people	មនុស្ស
+settings_grp_devices	ឧបករណ៍ និង​ទិន្នន័យ
+settings_grp_cloud	សារ និង​ពពក
+settings_side_menu	របារ​ចំហៀង៖ អេក្រង់​ណា​ដែល​បង្ហាញ និង​លំដាប់​របស់​វា
+settings_side_menu_title	របារ​ចំហៀង

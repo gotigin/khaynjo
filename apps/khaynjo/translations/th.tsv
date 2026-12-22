@@ -396,6 +396,39 @@ choose_icon	เลือก​ไอคอน
 choose_logo	เลือก​โลโก้
 clear_icon	ลบ​ไอคอน
 clear_photo	ลบ​รูป
+fp_from_device	จาก​อุปกรณ์​ของ​ฉัน
+fp_food_photos	รูป​อาหาร
+fp_help	มี​รูป​อาหาร 1,459 เมนู​อยู่​ใน​แอป: ไม่​ต้อง​ใช้​อินเทอร์เน็ต แตะ​รูป​หนึ่ง​เพื่อ​ใส่​ให้​รายการ​นี้ แล้ว​จะ​เป็น​รูป​ของ​ร้าน​คุณ​เอง
+fp_search	ค้นหา​รูป​อาหาร
+fp_all	ทั้งหมด
+fp_none	ไม่​พบ​รูป​ที่​ตรง​กัน ลอง​คำ​หรือ​หมวด​อื่น
+fp_close	ปิด​รูป​อาหาร
+fp_picked	เลือก​รูป​แล้ว: {name} บันทึก​รายการ​เพื่อ​เก็บ​รูป​ไว้
+fp_cat_indian_mains	อาหาร​จาน​หลัก​อินเดีย
+fp_cat_indian_breads	ขนมปัง​อินเดีย
+fp_cat_indian_rice	ข้าว​และ​บริ​ยานี
+fp_cat_south_indian	อินเดีย​ใต้
+fp_cat_street_food_chaat	อาหาร​ริม​ทาง​และ​ชาท
+fp_cat_snacks	ของ​ว่าง
+fp_cat_indo_chinese	อิน​โด-จีน
+fp_cat_indian_sweets	ขนม​หวาน​อินเดีย
+fp_cat_breakfast	อาหาร​เช้า
+fp_cat_hot_beverages	เครื่อง​ดื่ม​ร้อน
+fp_cat_cold_beverages	เครื่อง​ดื่ม​เย็น
+fp_cat_bakery_cafe	เบ​เก​อรี่​และ​คาเฟ่
+fp_cat_desserts	ของ​หวาน
+fp_cat_ice_cream	ไอศกรีม
+fp_cat_fast_food	ฟาสต์​ฟู้ด
+fp_cat_pizza_pasta	พิซซ่า​และ​พาส​ต้า
+fp_cat_soups_salads	ซุป​และ​สลัด
+fp_cat_sides_dips	เครื่อง​เคียง​และ​ดิป
+fp_cat_chinese	อาหาร​จีน
+fp_cat_thai_asian	ไทย​และ​เอเชีย
+fp_cat_japanese	อาหาร​ญี่ปุ่น
+fp_cat_continental	อาหาร​ยุโรป
+fp_cat_mexican	อาหาร​เม็ก​ซิ​กัน
+fp_cat_middle_eastern	ตะวันออกกลาง
+fp_cat_bar	บาร์​และ​ค็อกเทล
 copy_day_book_csv	คัด​ลอก CSV สมุด​ราย​วัน
 copy_day_close	คัด​ลอก​ปิด​วัน
 copy_items_csv	คัด​ลอก CSV รายการ
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	กำลัง​เปิด​ตัว​เลื�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	จับ​คู่​เคาน์เตอร์​เสริม​นี้​กับ​อุปกรณ์​ของ​ร้าน​ก่อน
 msg_payment_qr_cleared	ล้าง QR ชำระ​เงิน​แล้ว
+msg_no_file_chooser_on_this_computer	คอมพิวเตอร์​เครื่อง​นี้​ไม่มี​ตัว​เลือก​ไฟล์ ติด​ตั้ง zenity หรือ​ใช้​รูป​อาหาร
 msg_photo_selected	เลือก​รูป​แล้ว: {file}
 msg_pick_a_category_first	เลือก​หมวด​หมู่​ก่อน
 msg_pick_a_party_first_parties	เลือก​คู่​ค้า​ก่อน (แท็บ «คู่​ค้า»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	ร้าน​กลับ​มา​จาก​คล
 msg_cloud_restore_other_device	ร้าน​นี้​ยัง​เปิด​อยู่​บน​อีก​เครื่อง จนกว่า​เครื่อง​นั้น​จะ​หยุด เครื่อง​นี้​จะ​ได้​รับ​เพียง​การ​เปลี่ยนแปลง​ของ​เครื่อง​นั้น
 msg_cloud_restore_downloading	กำลัง​ดาวน์โหลด​ร้าน​จาก​คลา​วด์ Khaynjo…
 msg_cloud_restore_has_books	ร้าน​นี้​มี​สมุด​บัญชี​ของ​ตัว​เอง​อยู่​ที่​นี่​แล้ว จึง​กู้​คืน​ร้าน​อื่น​เข้า​มา​ไม่​ได้
+cloud_other_accounts_shop	ร้าน​นี้​เป็น​ของ {owner} คุณ​ลงชื่อ​เข้า​ใช้​เป็น {user} จึง​ไม่มี​อะไร​เปลี่ยนแปลง​ที่​นี่ หาก​ต้องการ​เปิด​ร้าน​สำหรับ {user}: {back} จาก​นั้น {create} หรือ {restore}
+cloud_another_account	บัญชี Khaynjo อื่น
+msg_cloud_link_dropped	สำเนา​บน​คลา​วด์​ของ​ร้าน​นี้​เป็น​ของ​บัญชี Khaynjo อื่น จึง​ยกเลิก​การ​เชื่อม​ร้าน​กับ {user} แล้ว ไม่มี​อะไร​ใน​ร้าน​เปลี่ยนแปลง
+msg_cloud_other_accounts_copy	สำเนา​บน​คลา​วด์​ของ​ร้าน​นี้​เป็น​ของ​บัญชี Khaynjo อื่น จึง​ไม่มี​การ​สำรอง​ข้อ​มูล​ใดๆ
 cloud_copy_heading	สำเนา​บน​คลา​วด์
 cloud_copy_help	เจ้าของ​เท่านั้น บน Server ของ​ร้าน สิ่ง​เหล่า​นี้​เปลี่ยน​เฉพาะ​สำเนา​บน​คลา​วด์ เครื่อง​นี้​เก็บ​ทุก​อย่าง​ไว้ การ​ล้าง​ประวัติ​จะ​ลบ​การ​ขาย สมุด​บัญชี และ​การ​เคลื่อน​ไหว​สต็​อก​ก่อน​วัน​ที่ และ​เก็บ​ยอด​ยก​มา​ของ​สต็​อก​และ​ยอด​ค้าง กฎหมาย​ภาษี​อาจ​กำหนด​ให้​เก็บ​บันทึก​หลาย​ปี (อินเดีย​โดย​ทั่วไป 6–8): สำรอง​ข้อมูล​ก่อน
 cloud_clear_date_ph	ล้าง​ประวัติ​บน​คลา​วด์​ก่อน​วัน​ที่ (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	ย้อน​กลับ​แล้ว
 view_no_items	ยัง​ไม่มี​สินค้า​ใน​สำเนา​บน​คลา​วด์
 view_no_category	ไม่มี​หมวด​หมู่
 msg_view_reading	กำลัง​อ่าน​จาก​คลา​วด์…
+bw_name	ชื่อ
+bw_bill_no	เลขที่บิล
+bw_date	วันที่
+bw_cashier	แคชเชียร์
+bw_table	โต๊ะ
+bw_item	รายการ
+bw_qty	จำนวน
+bw_price	ราคา
+bw_amount	จำนวนเงิน
+bw_total_qty	จำนวนรวม
+bw_sub_total	ยอดรวมย่อย
+bw_grand_total	ยอดรวมสุทธิ
+bw_total	รวม
+bw_thanks	ขอบคุณ
+bw_tax_invoice	ใบกำกับภาษี
+bw_cash_memo	บิลเงินสด
+bw_fssai	ใบอนุญาต FSSAI เลขที่: {no}
+bw_invoice_no	เลขที่ใบกำกับ: {no}
+bw_phone	โทร: {phone}
+bw_type	ประเภทบิล: {kind}
+bw_order	คำสั่งซื้อ: {kind}
+bw_counter	เคาน์เตอร์
+bw_dine_in	ทานที่ร้าน
+bw_takeaway	กลับบ้าน
+bw_delivery	เดลิเวอรี่
+bw_lane_tax_invoice	ใบกำกับภาษี
+bw_lane_cash_memo	บิลเงินสด
+bw_applied	ยอดก่อนปัด
+bw_round	ปัดเศษ
+bw_taxable_value	มูลค่าที่ต้องเสียภาษี
+bw_subtotal	ยอดรวมย่อย
+bw_service	ค่าบริการ
+bw_tax_inclusive	(รวม {tax} แล้ว)
+bw_discount	ส่วนลด −{amount} ({reason})
+bw_paid_change	รับเงิน {paid} · เงินทอน {change}
+bw_tip	ทิป {amount} (ขอบคุณ)
+bw_upi	UPI: {vpa}
+bw_scheme	โปรโมชั่น: {name}
+bw_end	— สิ้นสุดใบกำกับ —
+bw_pay_cash	เงินสด
+bw_pay_card	บัตร
+bw_pay_bank	ธนาคาร
+bw_pay_credit	เงินเชื่อ
+bw_pay_split	แยกจ่าย เงินสด+{digital}
+bw_nc	ฟรี
+bw_tax_in_total	รวม {tax} ในยอดนี้แล้ว
+bw_tax_plus_charges	ไม่รวม {tax} + ค่าธรรมเนียม
+till_customer_ph	ชื่อ​ลูกค้า
+till_customers_none_yet	ยัง​ไม่มี​ลูกค้า​ที่​บันทึก​ไว้ — พิมพ์​ชื่อ​ด้าน​บน
+till_customers_tap_pick	แตะ เลือก เพื่อ​ใช้​ลูกค้า​ที่​บันทึก​ไว้
+mark_unavailable	ทำ​เครื่องหมาย​ว่า​หมด
+msg_counter_order_back	ออ​เด​อร์​หน้า​เคาน์เตอร์​ที่​ยัง​ไม่​เสร็จ​ของ​คุณ​กลับ​มา​แล้ว
+recent_activity	กิจกรรม​ล่าสุด
+recent_activity_none	ยัง​ไม่มี​อะไร
+act_bill_paid	ชำระ​บิล​แล้ว
+act_bill_cancelled	ยกเลิก​บิล​แล้ว
+act_refund	คืน​เงิน
+act_bill_changed	แก้ไข​บิล​แล้ว
+act_bill_printed	พิมพ์​บิล​แล้ว
+act_kot_sent	ส่ง​เข้า​ครัว​แล้ว
+act_kot_changed	อัปเดต​ใบสั่ง​ครัว​แล้ว
+act_dish_added	เพิ่ม​เมนู​อาหาร​แล้ว
+act_dish_removed	ลบ​เมนู​อาหาร​แล้ว
+act_menu_changed	แก้ไข​เมนู​แล้ว
+act_signed_in	เข้า​สู่​ระบบ​แล้ว
+act_pin_changed	ตั้ง PIN หรือ​รหัส​ผ่าน​แล้ว
+act_staff_changed	แก้ไข​พนักงาน​แล้ว
+act_table_changed	อัปเดต​ออ​เด​อร์​โต๊ะ​แล้ว
+act_stock_changed	แก้​ไข​สต็​อก​แล้ว
+act_day_closed	ปิด​วัน​แล้ว
+act_money	บันทึก​เงิน​แล้ว
+act_rewards	แต้ม กระเป๋า​เงิน หรือ​บัตร​กำนัล
+act_bookings	อัปเดต​การ​จอง​แล้ว
+act_history_cleared	ล้าง​ประวัติ​เก่า​แล้ว
+act_settings	แก้ไข​การ​ตั้ง​ค่า​แล้ว
+act_other	การ​เปลี่ยนแปลง​อื่น
+shop_id_line	รหัส​ร้าน: {id}
+settings_grp_shop	ร้าน​ของ​คุณ
+settings_grp_selling	การ​ขาย
+settings_grp_printing	การ​พิมพ์
+settings_grp_people	บุคคล
+settings_grp_devices	อุปกรณ์​และ​ข้อมูล
+settings_grp_cloud	ข้อความ​และ​คลา​วด์
+settings_side_menu	แถบ​ข้าง: หน้า​จอ​ที่​แสดง​และ​ลำดับ
+settings_side_menu_title	แถบ​ข้าง

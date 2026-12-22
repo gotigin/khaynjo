@@ -396,6 +396,39 @@ choose_icon	Обрати значок
 choose_logo	Обрати логотип
 clear_icon	Прибрати значок
 clear_photo	Прибрати фото
+fp_from_device	З мого пристрою
+fp_food_photos	Фото страв
+fp_help	Фото 1459 страв просто в застосунку: інтернет не потрібен. Торкніться одного, щоб поставити його цьому товару; воно стане власним фото вашої крамниці.
+fp_search	Пошук фото страв
+fp_all	Усі
+fp_none	Жодне фото не підходить. Спробуйте інше слово чи категорію.
+fp_close	Закрити фото страв
+fp_picked	Фото вибрано: {name}. Збережіть товар, щоб залишити його.
+fp_cat_indian_mains	Індійські основні страви
+fp_cat_indian_breads	Індійський хліб
+fp_cat_indian_rice	Рис і бір'яні
+fp_cat_south_indian	Південноіндійська кухня
+fp_cat_street_food_chaat	Вулична їжа і чаат
+fp_cat_snacks	Закуски
+fp_cat_indo_chinese	Індо-китайська кухня
+fp_cat_indian_sweets	Індійські солодощі
+fp_cat_breakfast	Сніданок
+fp_cat_hot_beverages	Гарячі напої
+fp_cat_cold_beverages	Холодні напої
+fp_cat_bakery_cafe	Пекарня і кафе
+fp_cat_desserts	Десерти
+fp_cat_ice_cream	Морозиво
+fp_cat_fast_food	Фастфуд
+fp_cat_pizza_pasta	Піца і паста
+fp_cat_soups_salads	Супи і салати
+fp_cat_sides_dips	Гарніри і соуси
+fp_cat_chinese	Китайська кухня
+fp_cat_thai_asian	Тайська та азійська
+fp_cat_japanese	Японська кухня
+fp_cat_continental	Континентальна кухня
+fp_cat_mexican	Мексиканська кухня
+fp_cat_middle_eastern	Близькосхідна кухня
+fp_cat_bar	Бар і коктейлі
 copy_day_book_csv	Копіювати книгу дня CSV
 copy_day_close	Копіювати закриття дня
 copy_items_csv	Копіювати позиції CSV
@@ -901,8 +934,8 @@ locked_word	Заблоковано
 set_owner_pin	ЗАДАТИ PIN ВЛАСНИКА
 enter_owner_passcode	ВВЕДІТЬ КОД ВЛАСНИКА
 enter_staff_passcode	ВВЕДІТЬ КОД ПЕРСОНАЛУ
-pin_hint_choose	Оберіть 4–12 цифр · Enter або Розблокувати, щоб зберегти
-pin_hint_new	Новий PIN власника з 4–12 цифр · Enter або Розблокувати
+pin_hint_choose	Оберіть 4–12 цифр · Enter або Зберегти
+pin_hint_new	Новий PIN власника з 4–12 цифр · Enter або Зберегти
 pin_hint_shop_code	Пристрій крамниці · код з'єднання {}
 pin_hint_books	Цей пристрій тримає книги
 pin_hint_paired	Додаткову касу з'єднано — розблокуйте, щоб продавати
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Відкриття вибору фото…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Спершу з'єднайте цю додаткову касу з пристроєм закладу
 msg_payment_qr_cleared	QR для оплати очищено
+msg_no_file_chooser_on_this_computer	На цьому комп'ютері немає вікна вибору файлів. Установіть zenity або скористайтеся фото страв.
 msg_photo_selected	Фото вибрано: {file}
 msg_pick_a_category_first	Спершу виберіть категорію
 msg_pick_a_party_first_parties	Спершу виберіть сторону (вкладка «Сторони»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Магазин повернувся з Khaynjo Cloud: з�
 msg_cloud_restore_other_device	Цей магазин ще відкритий на іншому пристрої. Доки той пристрій не зупиниться, цей лише отримує його зміни.
 msg_cloud_restore_downloading	Завантаження магазину з Khaynjo Cloud…
 msg_cloud_restore_has_books	Цей магазин уже має тут власні облікові книги, тож відновити в нього інший магазин не можна.
+cloud_other_accounts_shop	Цей магазин належить {owner}. Ви увійшли як {user}, тому тут нічого не змінилося. Щоб відкрити магазин для {user}: {back}, потім {create} або {restore}.
+cloud_another_account	іншому обліковому запису Khaynjo
+msg_cloud_link_dropped	Хмарна копія цього магазину належить іншому обліковому запису Khaynjo, тому магазин відв’язано від {user}. У магазині нічого не змінилося.
+msg_cloud_other_accounts_copy	Хмарна копія цього магазину належить іншому обліковому запису Khaynjo, тому нічого не збережено.
 cloud_copy_heading	Копія в хмарі
 cloud_copy_help	Лише власник, на Server магазину. Це змінює лише копію в хмарі; цей пристрій зберігає все. Очищення історії видаляє продажі, книги та рух товарів до дати й зберігає початкові залишки товарів і боргів. Податковий закон може вимагати зберігати записи роками (в Індії зазвичай 6–8): спершу зробіть резервну копію.
 cloud_clear_date_ph	Очистити історію в хмарі до (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Скасовано
 view_no_items	У копії в хмарі ще немає товарів.
 view_no_category	Без категорії
 msg_view_reading	Читаємо з хмари…
+bw_name	Ім’я
+bw_bill_no	Рахунок №
+bw_date	Дата
+bw_cashier	Касир
+bw_table	Стіл
+bw_item	Товар
+bw_qty	К-сть
+bw_price	Ціна
+bw_amount	Сума
+bw_total_qty	Усього к-сть
+bw_sub_total	Проміжний підсумок
+bw_grand_total	Загальна сума
+bw_total	Разом
+bw_thanks	Дякуємо
+bw_tax_invoice	ПОДАТКОВА НАКЛАДНА
+bw_cash_memo	ТОВАРНИЙ ЧЕК
+bw_fssai	FSSAI ліц. №: {no}
+bw_invoice_no	Рахунок-фактура №: {no}
+bw_phone	Тел.: {phone}
+bw_type	Тип рахунку: {kind}
+bw_order	Замовлення: {kind}
+bw_counter	Каса
+bw_dine_in	У закладі
+bw_takeaway	З собою
+bw_delivery	Доставка
+bw_lane_tax_invoice	Податкова накладна
+bw_lane_cash_memo	Товарний чек
+bw_applied	До округлення
+bw_round	Округлення
+bw_taxable_value	Оподатковувана сума
+bw_subtotal	Проміжний підсумок
+bw_service	Обслуговування
+bw_tax_inclusive	({tax} включено)
+bw_discount	Знижка −{amount} ({reason})
+bw_paid_change	Сплачено {paid} · Решта {change}
+bw_tip	Чайові {amount} (дякуємо)
+bw_upi	UPI: {vpa}
+bw_scheme	Акція: {name}
+bw_end	— Кінець рахунку —
+bw_pay_cash	Готівка
+bw_pay_card	Картка
+bw_pay_bank	Банк
+bw_pay_credit	У борг
+bw_pay_split	Розділено: готівка+{digital}
+bw_nc	Безкоштовно
+bw_tax_in_total	{tax} включено в цю суму
+bw_tax_plus_charges	Без {tax} + збори
+till_customer_ph	Ім'я клієнта
+till_customers_none_yet	Збережених клієнтів поки немає — введіть ім'я вище.
+till_customers_tap_pick	Натисніть «Обрати», щоб узяти збереженого клієнта.
+mark_unavailable	Позначити як недоступне
+msg_counter_order_back	Ваше незавершене замовлення на касі повернулося
+recent_activity	Остання активність
+recent_activity_none	Поки нічого
+act_bill_paid	Рахунок оплачено
+act_bill_cancelled	Рахунок скасовано
+act_refund	Повернення
+act_bill_changed	Рахунок змінено
+act_bill_printed	Рахунок надруковано
+act_kot_sent	Надіслано на кухню
+act_kot_changed	Кухонний талон оновлено
+act_dish_added	Страву додано
+act_dish_removed	Страву вилучено
+act_menu_changed	Меню змінено
+act_signed_in	Вхід виконано
+act_pin_changed	PIN або пароль задано
+act_staff_changed	Персонал змінено
+act_table_changed	Замовлення столу оновлено
+act_stock_changed	Запаси змінено
+act_day_closed	День закрито
+act_money	Гроші записано
+act_rewards	Бали, гаманець або ваучер
+act_bookings	Бронювання оновлено
+act_history_cleared	Стару історію очищено
+act_settings	Налаштування змінено
+act_other	Інша зміна
+shop_id_line	ID магазину: {id}
+settings_grp_shop	Ваша крамниця
+settings_grp_selling	Продаж
+settings_grp_printing	Друк
+settings_grp_people	Люди
+settings_grp_devices	Пристрої та дані
+settings_grp_cloud	Повідомлення та хмара
+settings_side_menu	Бічна панель: які екрани показувати та їх порядок
+settings_side_menu_title	Бічна панель

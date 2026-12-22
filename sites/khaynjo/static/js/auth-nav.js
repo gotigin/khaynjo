@@ -10,7 +10,8 @@
  * Makepad homes (canvas, no HTML nav): nothing is drawn over the canvas. The
  * canvas draws the control itself, with the same rule: Login / Account, or
  * the visitor's profile photo, or — only when there is no photo to draw —
- * the initials (`#auth=XX`, written by firebase-init.js). The photo is the
+ * the initials (a one-off `auth=XX` message from firebase-init.js, which the
+ * canvas reads and clears from the address). The photo is the
  * canvas's own image, shown in the initials' stead (each site's
  * src/auth_face.rs); this script only hands it the picture ("the visitor's
  * profile photo" below). A click on the control sets `#authmenu`, and this
@@ -313,7 +314,7 @@
       showMakepadMenu(auth);
       return;
     }
-    // Initials from an earlier session (`#auth=` / the chip cache) while
+    // Initials from an earlier session (the chip cache) while
     // Firebase is still restoring — or the session is gone. Wait for Firebase:
     // still signed in → the menu; signed out → the account page, as Login does.
     var ready =

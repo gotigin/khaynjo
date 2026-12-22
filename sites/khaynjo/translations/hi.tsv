@@ -192,11 +192,24 @@ shop_cart	कार्ट
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	चेकआउट
 shop_clear	साफ़ करें
-shop_checkout_hint	चेकआउट आपको अकाउंट पर साइन इन कराता है, फिर भुगतान शुरू करता है।
+shop_checkout_next	चेकआउट आपके अकाउंट पेज पर जारी रहता है, जहाँ भुगतान विंडो खुलती है।
+shop_state_checking	जाँच रहे हैं कि आप साइन इन हैं या नहीं…
+shop_state_sign_in	खरीदने के लिए उसी Khaynjo खाते से साइन इन करें जो आपकी दुकान का ऐप इस्तेमाल करता है (ऐप में: सेटिंग → खैंजो खाता)।
+shop_sign_in	खरीदने के लिए साइन इन करें
+shop_other_account	दूसरा खाता इस्तेमाल करें
+shop_state_loading	आपकी दुकानें लोड हो रही हैं…
+shop_state_load_failed	आपकी दुकानें लोड नहीं हो सकीं। अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।
+shop_try_again	फिर से कोशिश करें
+shop_need_shop_steps	क्लाउड खरीदने के लिए आपकी दुकान पहले Khaynjo ऐप में बनी होनी चाहिए। अपनी दुकान के डिवाइस पर ऐप खोलें और अगर वहाँ अभी दुकान सेट नहीं की है तो “नया सर्वर बनाएँ” दबाएँ। फिर सेटिंग → खैंजो खाता खोलें और इसी खाते से साइन इन करें। उसके बाद आपकी दुकान यहाँ दिखेगी।
+shop_id_label	दुकान आईडी
+shop_check_again	फिर से जाँचें
+shop_state_pick	वह दुकान चुनें जिसके लिए भुगतान करना है।
+shop_state_sent_not_yours	ऐप से भेजी गई दुकान इस खाते से जुड़ी नहीं है। नीचे अपनी कोई दुकान चुनें, या वह खाता इस्तेमाल करें जिससे ऐप साइन इन करता है।
+shop_pay_for	भुगतान के लिए दुकान
+shop_choose_shop	दुकान चुनें…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	क्लाउड प्लान
 shop_quota_label	कोटा (GB)
-shop_books_id	बुक्स आईडी
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	लाइव क्लाउड · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	चेकआउट बंद हुआ — कोई भु
 acct_checkout_failed	चेकआउट विफल रहा
 acct_err_cloud_unreachable	क्लाउड सेवा से संपर्क नहीं हो पा रहा। इंटरनेट कनेक्शन जांचें और फिर कोशिश करें।
 acct_err_signed_out	आपका साइन-इन ख़त्म हो गया है। फिर से साइन इन करें, फिर दोबारा कोशिश करें।
-acct_err_shop_not_linked	यह शॉप अभी क्लाउड से नहीं जुड़ी है। ऐप में सेटिंग → खैंजो खाता खोलें और वहां साइन इन करें, फिर दोबारा कोशिश करें।
 acct_err_shop_other_account	यह शॉप किसी दूसरे अकाउंट से जुड़ी है। इसका भुगतान करने के लिए उसी अकाउंट से साइन इन करें।
-acct_err_shop_missing	इस पेज को पता नहीं कि किस शॉप का भुगतान करना है। अकाउंट पेज पर "आपकी शॉप" में शॉप चुनें, या ऐप में क्लाउड शॉप दबाएं (सेटिंग → खैंजो खाता)।
-shop_err_not_shop_id	“{typed}” दुकान की आईडी नहीं है।
 acct_err_offer_gone	यह ऑफ़र बदल गया है। पेज रीलोड करें और फिर से चुनें।
 acct_err_out_of_range	यह स्टोरेज साइज़ नहीं खरीदा जा सकता। शॉप पेज पर फिर से चुनें।
 acct_err_payment_service	भुगतान शुरू नहीं हो सका। कुछ मिनट बाद फिर कोशिश करें।
 acct_shops_heading	आपकी शॉप
-acct_shops_none	इस अकाउंट से अभी कोई शॉप नहीं जुड़ी है। Khaynjo ऐप में सेटिंग → खैंजो खाता खोलें और वहां साइन इन करें।
 acct_shop_unnamed	शॉप {id}
 acct_shop_buy	क्लाउड खरीदें या रिन्यू करें
 acct_shop_grace	{plan} · {date} को ख़त्म · थोड़े समय तक सिंक जारी है — बनाए रखने के लिए रिन्यू करें

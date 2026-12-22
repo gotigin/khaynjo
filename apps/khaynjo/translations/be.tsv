@@ -396,6 +396,39 @@ choose_icon	Выберыце значок
 choose_logo	Выберыце лагатып
 clear_icon	Ачысціць значок
 clear_photo	Выразнае фота
+fp_from_device	З маёй прылады
+fp_food_photos	Фота страў
+fp_help	Фота 1459 страў проста ў праграме: інтэрнэт не патрэбны. Націсніце на адно, каб паставіць яго гэтаму тавару; яно стане ўласным фота вашай крамы.
+fp_search	Пошук фота страў
+fp_all	Усе
+fp_none	Ніводнае фота не падыходзіць. Паспрабуйце іншае слова ці катэгорыю.
+fp_close	Закрыць фота страў
+fp_picked	Фота выбрана: {name}. Захавайце тавар, каб пакінуць яго.
+fp_cat_indian_mains	Індыйскія асноўныя стравы
+fp_cat_indian_breads	Індыйскі хлеб
+fp_cat_indian_rice	Рыс і бір'яні
+fp_cat_south_indian	Паўднёваіндыйская кухня
+fp_cat_street_food_chaat	Вулічная ежа і чаат
+fp_cat_snacks	Закускі
+fp_cat_indo_chinese	Інда-кітайская кухня
+fp_cat_indian_sweets	Індыйскія прысмакі
+fp_cat_breakfast	Сняданак
+fp_cat_hot_beverages	Гарачыя напоі
+fp_cat_cold_beverages	Халодныя напоі
+fp_cat_bakery_cafe	Пякарня і кавярня
+fp_cat_desserts	Дэсерты
+fp_cat_ice_cream	Марожанае
+fp_cat_fast_food	Фастфуд
+fp_cat_pizza_pasta	Піца і паста
+fp_cat_soups_salads	Супы і салаты
+fp_cat_sides_dips	Гарніры і соусы
+fp_cat_chinese	Кітайская кухня
+fp_cat_thai_asian	Тайская і азіяцкая
+fp_cat_japanese	Японская кухня
+fp_cat_continental	Кантынентальная кухня
+fp_cat_mexican	Мексіканская кухня
+fp_cat_middle_eastern	Блізкаўсходняя кухня
+fp_cat_bar	Бар і кактэйлі
 copy_day_book_csv	Копія дзённіка CSV
 copy_day_close	Капіяваць дзень закрыцця
 copy_items_csv	Капіяваць элементы CSV
@@ -901,8 +934,8 @@ locked_word	Зачынены
 set_owner_pin	УСТАНАВІЦЬ УЛАДНІКА PIN
 enter_owner_passcode	УВЕДЫЦЕ ПАРОЛЬ УЛАДАЛЬНІКА
 enter_staff_passcode	УВЕДЗІЦЕ ПАРОЛЬ ПЕРСАНАЛА
-pin_hint_choose	Выберыце 4–12 лічбаў · Каб захаваць, увядзіце або разблакіруйце
-pin_hint_new	Новы 4–12-значны ўладальнік PIN · Увядзіце або разблакіруйце
+pin_hint_choose	Выберыце 4–12 лічбаў · Увядзіце або Захаваць
+pin_hint_new	Новы 4–12-значны ўладальнік PIN · Увядзіце або Захаваць
 pin_hint_shop_code	Крама прылады · код спалучэння {}
 pin_hint_books	Гэта прылада змяшчае кнігі
 pin_hint_paired	Дадаткова да спалучэння — разблакіроўка для продажу
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Адкрыццё выбару фота…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Спачатку спалучыце гэтую дадатковую касу з прыладай крамы
 msg_payment_qr_cleared	QR для аплаты ачышчаны
+msg_no_file_chooser_on_this_computer	На гэтым камп'ютары няма акна выбару файлаў. Усталюйце zenity або карыстайцеся фота страў.
 msg_photo_selected	Фота выбрана: {file}
 msg_pick_a_category_first	Спачатку выберыце катэгорыю
 msg_pick_a_party_first_parties	Спачатку выберыце бок (укладка «Бакі»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Крама вярнулася з Khaynjo Cloud: спам�
 msg_cloud_restore_other_device	Гэта крама яшчэ адкрыта на іншай прыладзе. Пакуль тая прылада не спыніцца, гэта толькі атрымлівае яе змены.
 msg_cloud_restore_downloading	Спампоўванне крамы з Khaynjo Cloud…
 msg_cloud_restore_has_books	У гэтай крамы тут ужо ёсць уласныя кнігі ўліку, таму аднавіць у яе іншую краму нельга.
+cloud_other_accounts_shop	Гэтая крама належыць {owner}. Вы ўвайшлі як {user}, таму тут нічога не змянілася. Каб адкрыць краму для {user}: {back}, потым {create} або {restore}.
+cloud_another_account	іншаму акаўнту Khaynjo
+msg_cloud_link_dropped	Воблачная копія гэтай крамы належыць іншаму акаўнту Khaynjo, таму краму адвязалі ад {user}. У краме нічога не змянілася.
+msg_cloud_other_accounts_copy	Воблачная копія гэтай крамы належыць іншаму акаўнту Khaynjo, таму нічога не захавана.
 cloud_copy_heading	Копія ў воблаку
 cloud_copy_help	Толькі Уладальнік, на Server крамы. Гэта мяняе толькі копію ў воблаку; гэта прылада захоўвае ўсё. Ачыстка гісторыі выдаляе продажы, кнігі ўліку і рух запасаў да даты і пакідае пачатковыя рэшткі па запасах і даўгах. Падатковы закон можа патрабаваць захоўваць запісы гадамі (у Індыі звычайна 6–8): спачатку стварыце рэзервовую копію.
 cloud_clear_date_ph	Ачысціць гісторыю ў воблаку да (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Адменена
 view_no_items	У копіі ў воблаку пакуль няма тавараў.
 view_no_category	Без катэгорыі
 msg_view_reading	Чытаем з воблака…
+bw_name	Імя
+bw_bill_no	Рахунак №
+bw_date	Дата
+bw_cashier	Касір
+bw_table	Стол
+bw_item	Найменне
+bw_qty	К-сць
+bw_price	Цана
+bw_amount	Сума
+bw_total_qty	Агульная к-сць
+bw_sub_total	Прамежкавая сума
+bw_grand_total	Усяго да аплаты
+bw_total	Разам
+bw_thanks	Дзякуй
+bw_tax_invoice	ПАДАТКОВЫ РАХУНАК-ФАКТУРА
+bw_cash_memo	КАСАВЫ ЧЭК
+bw_fssai	Ліцэнзія FSSAI №: {no}
+bw_invoice_no	Рахунак-фактура №: {no}
+bw_phone	Тэлефон: {phone}
+bw_type	Тып рахунку: {kind}
+bw_order	Заказ: {kind}
+bw_counter	Стойка
+bw_dine_in	У зале
+bw_takeaway	З сабой
+bw_delivery	Дастаўка
+bw_lane_tax_invoice	Падатковы рахунак-фактура
+bw_lane_cash_memo	Касавы чэк
+bw_applied	Налічана
+bw_round	Акругленне
+bw_taxable_value	Падатковая база
+bw_subtotal	Прамежкавая сума
+bw_service	Абслугоўванне
+bw_tax_inclusive	({tax} уключана)
+bw_discount	Зніжка −{amount} ({reason})
+bw_paid_change	Аплачана {paid} · Рэшта {change}
+bw_tip	Чаявыя {amount} (дзякуй)
+bw_upi	UPI: {vpa}
+bw_scheme	Акцыя: {name}
+bw_end	— Канец рахунку —
+bw_pay_cash	Наяўныя
+bw_pay_card	Картка
+bw_pay_bank	Банк
+bw_pay_credit	Крэдыт
+bw_pay_split	Падзел Наяўныя+{digital}
+bw_nc	Бясплатна
+bw_tax_in_total	{tax} уключана ў гэтую суму
+bw_tax_plus_charges	{tax} не ўключана + зборы
+till_customer_ph	Імя кліента
+till_customers_none_yet	Пакуль няма захаваных кліентаў — увядзіце імя вышэй.
+till_customers_tap_pick	Націсніце Выбраць, каб узяць захаванага кліента.
+mark_unavailable	Пазначыць як недаступнае
+msg_counter_order_back	Ваша незавершанае замова на касе вярнулася
+recent_activity	Апошнія дзеянні
+recent_activity_none	Пакуль нічога
+act_bill_paid	Рахунак аплачаны
+act_bill_cancelled	Рахунак скасаваны
+act_refund	Вяртанне
+act_bill_changed	Рахунак зменены
+act_bill_printed	Рахунак надрукаваны
+act_kot_sent	Адпраўлена на кухню
+act_kot_changed	Кухонны талон абноўлены
+act_dish_added	Страва дададзена
+act_dish_removed	Страва выдалена
+act_menu_changed	Меню зменена
+act_signed_in	Уваход выкананы
+act_pin_changed	PIN або пароль зададзены
+act_staff_changed	Персанал зменены
+act_table_changed	Замова стала абноўлена
+act_stock_changed	Запасы змененыя
+act_day_closed	Дзень закрыты
+act_money	Грошы запісаны
+act_rewards	Балы, кашалёк або ваўчар
+act_bookings	Браніраванне абноўлена
+act_history_cleared	Старая гісторыя ачышчана
+act_settings	Налады змененыя
+act_other	Іншая змена
+shop_id_line	ID крамы: {id}
+settings_grp_shop	Ваша крама
+settings_grp_selling	Продаж
+settings_grp_printing	Друк
+settings_grp_people	Людзі
+settings_grp_devices	Прылады і даныя
+settings_grp_cloud	Паведамленні і воблака
+settings_side_menu	Бакавая панэль: якія экраны паказваць і іх парадак
+settings_side_menu_title	Бакавая панэль

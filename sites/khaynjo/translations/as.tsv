@@ -192,11 +192,24 @@ shop_cart	কাৰ্ট
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	চেকআউট
 shop_clear	মচক
-shop_checkout_hint	চেকআউটে আপোনাক একাউণ্টত ছাইন ইন কৰায়, তাৰ পিছত পৰিশোধ আৰম্ভ কৰে।
+shop_checkout_next	চেকআউট আপোনাৰ একাউণ্ট পৃষ্ঠাত আগবাঢ়ে, য'ত পৰিশোধৰ উইণ্ড' খোল খায়।
+shop_state_checking	আপুনি ছাইন ইন হৈ আছে নে নাই পৰীক্ষা কৰা হৈছে…
+shop_state_sign_in	কিনিবলৈ, আপোনাৰ দোকানৰ এপে ব্যৱহাৰ কৰা একেটা Khaynjo একাউণ্টেৰে ছাইন ইন কৰক (এপত: ছেটিংছ → খায়নজো একাউণ্ট)।
+shop_sign_in	কিনিবলৈ ছাইন ইন কৰক
+shop_other_account	আন একাউণ্ট ব্যৱহাৰ কৰক
+shop_state_loading	আপোনাৰ দোকানবোৰ লোড হৈ আছে…
+shop_state_load_failed	আপোনাৰ দোকানবোৰ লোড কৰিব পৰা নগ'ল। ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।
+shop_try_again	পুনৰ চেষ্টা কৰক
+shop_need_shop_steps	ক্লাউড কিনিবলৈ আপোনাৰ দোকান প্ৰথমে Khaynjo এপত সৃষ্টি হৈ থাকিব লাগিব। আপোনাৰ দোকানৰ ডিভাইচত এপ খোলক আৰু তাত এতিয়াও দোকান ছেট কৰা নাই যদি “নতুন চাৰ্ভাৰ বনাওক” টিপক। তাৰ পিছত ছেটিংছ → খায়নজো একাউণ্ট খোলক আৰু এই একাউণ্টেৰেই ছাইন ইন কৰক। তাৰ পিছত আপোনাৰ দোকান ইয়াত দেখা যাব।
+shop_id_label	দোকান আইডি
+shop_check_again	পুনৰ পৰীক্ষা কৰক
+shop_state_pick	যিখন দোকানৰ বাবে পৰিশোধ কৰিব সেইখন বাছক।
+shop_state_sent_not_yours	এপৰ পৰা পঠোৱা দোকানখন এই একাউণ্টৰ সৈতে সংযুক্ত নহয়। তলত আপোনাৰ কোনো দোকান বাছক, বা এপে ছাইন ইন কৰা একাউণ্টটো ব্যৱহাৰ কৰক।
+shop_pay_for	পৰিশোধৰ দোকান
+shop_choose_shop	দোকান বাছক…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	ক্লাউড প্লেন
 shop_quota_label	কোটা (GB)
-shop_books_id	কিতাপ id
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	লাইভ ক্লাউড · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	চেকআউট বন্ধ হ’ল — কোনো 
 acct_checkout_failed	চেকআউট বিফল হ’ল
 acct_err_cloud_unreachable	ক্লাউড সেৱালৈ সংযোগ কৰিব পৰা নগ’ল। ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰি আকৌ চেষ্টা কৰক।
 acct_err_signed_out	আপোনাৰ ছাইন-ইনৰ ম্যাদ শেষ হৈছে। আকৌ ছাইন ইন কৰক, তাৰ পিছত আকৌ চেষ্টা কৰক।
-acct_err_shop_not_linked	এই দোকানখন এতিয়াও ক্লাউডৰ সৈতে সংযোগ কৰা হোৱা নাই। এপত ছেটিংছ → খায়নজো একাউণ্ট খুলি তাত ছাইন ইন কৰক, তাৰ পিছত আকৌ চেষ্টা কৰক।
 acct_err_shop_other_account	এই দোকানখন আন এটা একাউণ্টৰ সৈতে সংযোগ কৰা আছে। ইয়াৰ বাবে পৰিশোধ কৰিবলৈ সেই একাউণ্টেৰে ছাইন ইন কৰক।
-acct_err_shop_missing	এই পৃষ্ঠাই কোনখন দোকানৰ বাবে পৰিশোধ কৰিব নাজানে। একাউণ্ট পৃষ্ঠাৰ “আপোনাৰ দোকানসমূহ”ৰ তলত দোকানখন বাছক, নাইবা এপত “ক্লাউড দোকান” টিপক (ছেটিংছ → খায়নজো একাউণ্ট)।
-shop_err_not_shop_id	“{typed}” দোকানৰ আইডি নহয়।
 acct_err_offer_gone	এই অফাৰটো সলনি হৈছে। পৃষ্ঠাটো পুনৰ লোড কৰি আকৌ বাছক।
 acct_err_out_of_range	সেই ষ্ট’ৰেজৰ আকাৰ কিনিব নোৱাৰি। দোকান পৃষ্ঠাত আকৌ বাছক।
 acct_err_payment_service	পৰিশোধ আৰম্ভ কৰিব পৰা নগ’ল। কেইমিনিটমানৰ পিছত আকৌ চেষ্টা কৰক।
 acct_shops_heading	আপোনাৰ দোকানসমূহ
-acct_shops_none	এই একাউণ্টৰ সৈতে এতিয়াও কোনো দোকান সংযোগ কৰা হোৱা নাই। Khaynjo এপত ছেটিংছ → খায়নজো একাউণ্ট খুলি তাত ছাইন ইন কৰক।
 acct_shop_unnamed	দোকান {id}
 acct_shop_buy	ক্লাউড কিনক বা নবীকৰণ কৰক
 acct_shop_grace	{plan} · {date}ত শেষ হৈছে · অলপ সময়লৈ এতিয়াও ছিংক হৈ আছে — ৰাখিবলৈ নবীকৰণ কৰক

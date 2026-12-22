@@ -396,6 +396,39 @@ choose_icon	Symbol wählen
 choose_logo	Logo wählen
 clear_icon	Symbol entfernen
 clear_photo	Foto löschen
+fp_from_device	Von meinem Gerät
+fp_food_photos	Speisefotos
+fp_help	Fotos von 1.459 Gerichten, direkt in der App: kein Internet nötig. Tippen Sie auf eines, um es diesem Artikel zu geben; es wird das eigene Foto Ihres Geschäfts.
+fp_search	Speisefotos suchen
+fp_all	Alle
+fp_none	Kein Speisefoto passt. Versuchen Sie ein anderes Wort oder eine andere Kategorie.
+fp_close	Speisefotos schließen
+fp_picked	Foto gewählt: {name}. Speichern Sie den Artikel, um es zu behalten.
+fp_cat_indian_mains	Indische Hauptgerichte
+fp_cat_indian_breads	Indische Brote
+fp_cat_indian_rice	Reis & Biryani
+fp_cat_south_indian	Südindisch
+fp_cat_street_food_chaat	Streetfood & Chaat
+fp_cat_snacks	Snacks
+fp_cat_indo_chinese	Indo-chinesisch
+fp_cat_indian_sweets	Indische Süßigkeiten
+fp_cat_breakfast	Frühstück
+fp_cat_hot_beverages	Heißgetränke
+fp_cat_cold_beverages	Kaltgetränke
+fp_cat_bakery_cafe	Bäckerei & Café
+fp_cat_desserts	Desserts
+fp_cat_ice_cream	Eiscreme
+fp_cat_fast_food	Fast Food
+fp_cat_pizza_pasta	Pizza & Pasta
+fp_cat_soups_salads	Suppen & Salate
+fp_cat_sides_dips	Beilagen & Dips
+fp_cat_chinese	Chinesisch
+fp_cat_thai_asian	Thai & Asiatisch
+fp_cat_japanese	Japanisch
+fp_cat_continental	Kontinental
+fp_cat_mexican	Mexikanisch
+fp_cat_middle_eastern	Nahöstlich
+fp_cat_bar	Bar & Cocktails
 copy_day_book_csv	Tagesbuch-CSV kopieren
 copy_day_close	Tagesabschluss kopieren
 copy_items_csv	Artikel-CSV kopieren
@@ -954,7 +987,7 @@ starting_pin_ph	Start-PIN (4–12 Ziffern)
 station_name_ph	Stationsname (z. B. Tandoor, Fryer, Cold)
 station_new_ph	Küchenstation (optional, z. B. Tandoor — wird neu erstellt)
 table_name_ph	Tischname (z. B. Patio 1, Counter 2)
-tax_rate_ph	Steuersatzname oder % — Standard, Ermäßigt, 0, 5, 12, 18, 20
+tax_rate_ph	Steuersatzname oder % — 5, 18
 to_code_ph	Zu Code (kg)
 uncleared_no_ph	Ungeprüfte Nr. oben
 unit_cost_ph	Stückkosten
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Fotoauswahl wird geöffnet…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Diese Extra-Kasse zuerst mit dem Ladengerät koppeln
 msg_payment_qr_cleared	Zahlungs-QR entfernt
+msg_no_file_chooser_on_this_computer	Auf diesem Computer gibt es keine Dateiauswahl. Installieren Sie zenity oder nutzen Sie die Speisefotos.
 msg_photo_selected	Foto gewählt: {file}
 msg_pick_a_category_first	Zuerst eine Kategorie wählen
 msg_pick_a_party_first_parties	Zuerst ein Konto wählen (Reiter «Konten»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Der Shop ist aus Khaynjo Cloud zurück: {n} Änderung(en)
 msg_cloud_restore_other_device	Dieser Shop ist noch auf einem anderen Gerät geöffnet. Bis jenes Gerät aufhört, empfängt dieses nur dessen Änderungen.
 msg_cloud_restore_downloading	Shop wird aus Khaynjo Cloud heruntergeladen…
 msg_cloud_restore_has_books	Dieser Shop hat hier bereits eigene Bücher, daher kann kein anderer Shop hinein wiederhergestellt werden.
+cloud_other_accounts_shop	Dieser Laden gehört {owner}. Sie haben sich als {user} angemeldet, daher wurde hier nichts geändert. Um einen Laden für {user} zu öffnen: {back}, dann {create} oder {restore}.
+cloud_another_account	einem anderen Khaynjo-Konto
+msg_cloud_link_dropped	Die Cloud-Kopie dieses Ladens gehört einem anderen Khaynjo-Konto, daher wurde der Laden von {user} getrennt. Im Laden wurde nichts geändert.
+msg_cloud_other_accounts_copy	Die Cloud-Kopie dieses Ladens gehört einem anderen Khaynjo-Konto, daher wurde nichts gesichert.
 cloud_copy_heading	Cloud-Kopie
 cloud_copy_help	Nur der Inhaber, am Server des Geschäfts. Dies ändert nur die Cloud-Kopie; dieses Gerät behält alles. Verlauf löschen entfernt Verkäufe, Bücher und Lagerbewegungen vor dem Datum und behält Anfangsbestände für Lager und offene Beträge. Das Steuerrecht kann verlangen, Unterlagen jahrelang aufzubewahren (in Indien meist 6–8): legen Sie zuerst eine Sicherung an.
 cloud_clear_date_ph	Cloud-Verlauf löschen vor (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Rückgängig gemacht
 view_no_items	Noch keine Artikel in der Cloud-Kopie.
 view_no_category	Keine Kategorie
 msg_view_reading	Lese aus der Cloud…
+bw_name	Name
+bw_bill_no	Beleg-Nr.
+bw_date	Datum
+bw_cashier	Kassierer
+bw_table	Tisch
+bw_item	Artikel
+bw_qty	Menge
+bw_price	Preis
+bw_amount	Betrag
+bw_total_qty	Gesamtmenge
+bw_sub_total	Zwischensumme
+bw_grand_total	Gesamtsumme
+bw_total	Summe
+bw_thanks	Danke
+bw_tax_invoice	STEUERRECHNUNG
+bw_cash_memo	BARQUITTUNG
+bw_fssai	FSSAI-Lizenz-Nr.: {no}
+bw_invoice_no	Rechnungs-Nr.: {no}
+bw_phone	Telefon: {phone}
+bw_type	Belegart: {kind}
+bw_order	Bestellung: {kind}
+bw_counter	Theke
+bw_dine_in	Vor Ort
+bw_takeaway	Zum Mitnehmen
+bw_delivery	Lieferung
+bw_lane_tax_invoice	Steuerrechnung
+bw_lane_cash_memo	Barquittung
+bw_applied	Berechnet
+bw_round	Rundung
+bw_taxable_value	Steuerpflichtiger Betrag
+bw_subtotal	Zwischensumme
+bw_service	Service
+bw_tax_inclusive	(inkl. {tax})
+bw_discount	Rabatt −{amount} ({reason})
+bw_paid_change	Bezahlt {paid} · Rückgeld {change}
+bw_tip	Trinkgeld {amount} (danke)
+bw_upi	UPI: {vpa}
+bw_scheme	Programm: {name}
+bw_end	— Ende der Rechnung —
+bw_pay_cash	Bar
+bw_pay_card	Karte
+bw_pay_bank	Bank
+bw_pay_credit	Kredit
+bw_pay_split	Geteilt Bar+{digital}
+bw_nc	Gratis
+bw_tax_in_total	{tax} in dieser Summe enthalten
+bw_tax_plus_charges	zzgl. {tax} + Gebühren
+till_customer_ph	Kundenname
+till_customers_none_yet	Noch keine gespeicherten Kunden — oben einen Namen eingeben.
+till_customers_tap_pick	Tippe auf Wählen, um einen gespeicherten Kunden zu verwenden.
+mark_unavailable	Als nicht verfügbar markieren
+msg_counter_order_back	Ihre unfertige Thekenbestellung ist wieder da
+recent_activity	Letzte Aktivität
+recent_activity_none	Noch nichts
+act_bill_paid	Rechnung bezahlt
+act_bill_cancelled	Rechnung storniert
+act_refund	Erstattung
+act_bill_changed	Rechnung geändert
+act_bill_printed	Rechnung gedruckt
+act_kot_sent	An die Küche gesendet
+act_kot_changed	Küchenbon aktualisiert
+act_dish_added	Gericht hinzugefügt
+act_dish_removed	Gericht entfernt
+act_menu_changed	Speisekarte geändert
+act_signed_in	Angemeldet
+act_pin_changed	PIN oder Passwort gesetzt
+act_staff_changed	Personal geändert
+act_table_changed	Tischbestellung aktualisiert
+act_stock_changed	Bestand geändert
+act_day_closed	Tag abgeschlossen
+act_money	Geld erfasst
+act_rewards	Punkte, Guthaben oder Gutschein
+act_bookings	Reservierung aktualisiert
+act_history_cleared	Alter Verlauf gelöscht
+act_settings	Einstellungen geändert
+act_other	Andere Änderung
+shop_id_line	Shop-ID: {id}
+settings_grp_shop	Ihr Geschäft
+settings_grp_selling	Verkauf
+settings_grp_printing	Drucken
+settings_grp_people	Personen
+settings_grp_devices	Geräte & Daten
+settings_grp_cloud	Nachrichten & Cloud
+settings_side_menu	Seitenleiste: welche Bildschirme angezeigt werden und ihre Reihenfolge
+settings_side_menu_title	Seitenleiste

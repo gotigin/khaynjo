@@ -396,6 +396,39 @@ choose_icon	آئیکن چنیں
 choose_logo	لوگو چنیں
 clear_icon	آئیکن ہٹائیں
 clear_photo	تصویر ہٹائیں
+fp_from_device	میرے ڈیوائس سے
+fp_food_photos	کھانے کی تصاویر
+fp_help	ایپ میں 1,459 پکوانوں کی تصاویر ہیں: انٹرنیٹ کی ضرورت نہیں۔ کسی ایک پر ٹیپ کریں، وہ اس آئٹم پر لگ جائے گی اور آپ کی دکان کی اپنی تصویر بن جائے گی۔
+fp_search	کھانے کی تصاویر تلاش کریں
+fp_all	سب
+fp_none	کوئی تصویر نہیں ملی۔ کوئی اور لفظ یا زمرہ آزمائیں۔
+fp_close	کھانے کی تصاویر بند کریں
+fp_picked	تصویر چن لی گئی: {name}۔ رکھنے کے لیے آئٹم محفوظ کریں۔
+fp_cat_indian_mains	ہندوستانی اہم پکوان
+fp_cat_indian_breads	ہندوستانی روٹیاں
+fp_cat_indian_rice	چاول اور بریانی
+fp_cat_south_indian	جنوبی ہندوستانی
+fp_cat_street_food_chaat	اسٹریٹ فوڈ اور چاٹ
+fp_cat_snacks	اسنیکس
+fp_cat_indo_chinese	انڈو چائنیز
+fp_cat_indian_sweets	ہندوستانی مٹھائیاں
+fp_cat_breakfast	ناشتہ
+fp_cat_hot_beverages	گرم مشروبات
+fp_cat_cold_beverages	ٹھنڈے مشروبات
+fp_cat_bakery_cafe	بیکری اور کیفے
+fp_cat_desserts	میٹھے
+fp_cat_ice_cream	آئس کریم
+fp_cat_fast_food	فاسٹ فوڈ
+fp_cat_pizza_pasta	پیزا اور پاستا
+fp_cat_soups_salads	سوپ اور سلاد
+fp_cat_sides_dips	سائیڈز اور ڈپس
+fp_cat_chinese	چائنیز
+fp_cat_thai_asian	تھائی اور ایشیائی
+fp_cat_japanese	جاپانی
+fp_cat_continental	کانٹی نینٹل
+fp_cat_mexican	میکسیکن
+fp_cat_middle_eastern	مشرقِ وسطیٰ کے
+fp_cat_bar	بار اور کاک ٹیل
 copy_day_book_csv	روز بک CSV کاپی
 copy_day_close	دن بند کاپی کریں
 copy_items_csv	آئٹم CSV کاپی
@@ -954,7 +987,7 @@ starting_pin_ph	ابتدائی PIN (4–12 ہندسے)
 station_name_ph	اسٹیشن کا نام (مثلاً Tandoor, Fryer, Cold)
 station_new_ph	باورچی خانہ اسٹیشن (اختیاری، مثلاً Tandoor — نیا ہو تو بن جائے گا)
 table_name_ph	میز کا نام (مثلاً Patio 1, Counter 2)
-tax_rate_ph	ٹیکس شرح کا نام یا % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	ٹیکس شرح کا نام یا % — 5, 18
 to_code_ph	کو کوڈ (kg)
 uncleared_no_ph	اوپر والا غیر کلیئر #
 unit_cost_ph	فی یونٹ لاگت
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	فوٹو چننے کا خانہ کھل رہا ہے…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	پہلے اس اضافی ٹِل کو دکان کی ڈیوائس سے جوڑیں
 msg_payment_qr_cleared	ادائیگی کا QR صاف ہو گیا
+msg_no_file_chooser_on_this_computer	اس کمپیوٹر پر فائل چننے والا پروگرام نہیں ہے۔ zenity انسٹال کریں، یا کھانے کی تصاویر استعمال کریں۔
 msg_photo_selected	تصویر منتخب: {file}
 msg_pick_a_category_first	پہلے کیٹیگری چنیں
 msg_pick_a_party_first_parties	پہلے پارٹی چنیں («پارٹیاں» ٹیب)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	دکان کھائن جو کلاؤڈ سے واپس آ گئ
 msg_cloud_restore_other_device	یہ دکان ابھی دوسرے آلے پر بھی کھلی ہے۔ جب تک وہ آلہ بند نہ ہو، یہ صرف اس کی تبدیلیاں وصول کرے گا۔
 msg_cloud_restore_downloading	کھائن جو کلاؤڈ سے دکان ڈاؤن لوڈ ہو رہی ہے…
 msg_cloud_restore_has_books	اس دکان کے اپنے کھاتے یہاں پہلے سے ہیں، اس لیے اس میں دوسری دکان واپس نہیں لائی جا سکتی۔
+cloud_other_accounts_shop	یہ دکان {owner} کی ہے۔ آپ نے {user} سے سائن ان کیا ہے، اس لیے یہاں کچھ نہیں بدلا۔ {user} کے لیے دکان کھولنے کو: {back}، پھر {create} یا {restore}۔
+cloud_another_account	کوئی دوسرا Khaynjo اکاؤنٹ
+msg_cloud_link_dropped	اس دکان کی کلاؤڈ کاپی کسی دوسرے Khaynjo اکاؤنٹ کی ہے، اس لیے دکان کو {user} سے الگ کر دیا گیا۔ دکان میں کچھ نہیں بدلا۔
+msg_cloud_other_accounts_copy	اس دکان کی کلاؤڈ کاپی کسی دوسرے Khaynjo اکاؤنٹ کی ہے، اس لیے کچھ بھی بیک اپ نہیں ہوا۔
 cloud_copy_heading	کلاؤڈ کاپی
 cloud_copy_help	صرف مالک، دکان کے Server پر۔ یہ صرف کلاؤڈ کاپی بدلتے ہیں؛ یہ ڈیوائس سب کچھ رکھتی ہے۔ تاریخ صاف کرنے سے تاریخ سے پہلے کی فروخت، کھاتے اور اسٹاک کی نقل و حرکت ہٹ جاتی ہے اور اسٹاک اور بقایا کا ابتدائی بیلنس رہتا ہے۔ ٹیکس قانون ریکارڈ برسوں رکھنے کا تقاضا کر سکتا ہے (بھارت میں عموماً 6–8): پہلے بیک اپ بنائیں۔
 cloud_clear_date_ph	اس تاریخ سے پہلے کی کلاؤڈ تاریخ صاف کریں (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	واپس لیا گیا
 view_no_items	کلاؤڈ کاپی میں ابھی کوئی اشیاء نہیں۔
 view_no_category	کوئی زمرہ نہیں
 msg_view_reading	کلاؤڈ سے پڑھ رہا ہے…
+bw_name	نام
+bw_bill_no	بل نمبر
+bw_date	تاریخ
+bw_cashier	کیشیئر
+bw_table	میز
+bw_item	آئٹم
+bw_qty	مقدار
+bw_price	قیمت
+bw_amount	رقم
+bw_total_qty	کل مقدار
+bw_sub_total	ذیلی کل
+bw_grand_total	مجموعی کل
+bw_total	کل
+bw_thanks	شکریہ
+bw_tax_invoice	ٹیکس انوائس
+bw_cash_memo	کیش میمو
+bw_fssai	FSSAI لائسنس نمبر: {no}
+bw_invoice_no	انوائس نمبر: {no}
+bw_phone	فون: {phone}
+bw_type	بل کی قسم: {kind}
+bw_order	آرڈر: {kind}
+bw_counter	کاؤنٹر
+bw_dine_in	ڈائن اِن
+bw_takeaway	ٹیک اوے
+bw_delivery	ڈیلیوری
+bw_lane_tax_invoice	ٹیکس انوائس
+bw_lane_cash_memo	کیش میمو
+bw_applied	راؤنڈ سے پہلے
+bw_round	راؤنڈ آف
+bw_taxable_value	قابلِ ٹیکس مالیت
+bw_subtotal	ذیلی کل
+bw_service	سروس چارج
+bw_tax_inclusive	({tax} شامل)
+bw_discount	رعایت −{amount} ({reason})
+bw_paid_change	ادا شدہ {paid} · بقایا {change}
+bw_tip	ٹپ {amount} (شکریہ)
+bw_upi	UPI: {vpa}
+bw_scheme	اسکیم: {name}
+bw_end	— انوائس کا اختتام —
+bw_pay_cash	نقد
+bw_pay_card	کارڈ
+bw_pay_bank	بینک
+bw_pay_credit	ادھار
+bw_pay_split	تقسیم: نقد+{digital}
+bw_nc	مفت
+bw_tax_in_total	اس کل میں {tax} شامل
+bw_tax_plus_charges	{tax} الگ + چارجز
+till_customer_ph	گاہک کا نام
+till_customers_none_yet	ابھی تک کوئی محفوظ گاہک نہیں — اوپر نام لکھیں۔
+till_customers_tap_pick	محفوظ گاہک استعمال کرنے کے لیے چنیں پر ٹیپ کریں۔
+mark_unavailable	دستیاب نہیں کا نشان لگائیں
+msg_counter_order_back	آپ کا نامکمل کاؤنٹر آرڈر واپس آ گیا
+recent_activity	حالیہ سرگرمی
+recent_activity_none	ابھی کچھ نہیں
+act_bill_paid	بل ادا ہو گیا
+act_bill_cancelled	بل منسوخ ہو گیا
+act_refund	رقم کی واپسی
+act_bill_changed	بل تبدیل ہوا
+act_bill_printed	بل پرنٹ ہوا
+act_kot_sent	باورچی خانے بھیجا گیا
+act_kot_changed	باورچی خانے کا ٹکٹ اپ ڈیٹ ہوا
+act_dish_added	پکوان شامل ہوا
+act_dish_removed	پکوان ہٹایا گیا
+act_menu_changed	مینو تبدیل ہوا
+act_signed_in	سائن ان ہوا
+act_pin_changed	PIN یا پاس ورڈ سیٹ ہوا
+act_staff_changed	عملہ تبدیل ہوا
+act_table_changed	میز کا آرڈر اپ ڈیٹ ہوا
+act_stock_changed	اسٹاک تبدیل ہوا
+act_day_closed	دن بند ہوا
+act_money	رقم درج ہوئی
+act_rewards	پوائنٹس، والیٹ یا واؤچر
+act_bookings	بکنگ اپ ڈیٹ ہوئی
+act_history_cleared	پرانی تاریخ صاف ہوئی
+act_settings	ترتیبات تبدیل ہوئیں
+act_other	دیگر تبدیلی
+shop_id_line	دکان آئی ڈی: {id}
+settings_grp_shop	آپ کی دکان
+settings_grp_selling	فروخت
+settings_grp_printing	پرنٹنگ
+settings_grp_people	لوگ
+settings_grp_devices	ڈیوائسز اور ڈیٹا
+settings_grp_cloud	پیغامات اور کلاؤڈ
+settings_side_menu	سائیڈبار: کون سی اسکرینیں دکھیں، اور ان کی ترتیب
+settings_side_menu_title	سائیڈبار

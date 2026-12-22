@@ -11,6 +11,7 @@ impl AppState {
             floor_focus_table_id: None,
             selected_customer_id: None,
             active_counter_draft_id: None,
+            counter_wip_saved: None,
             counter_drafts_rows: Vec::new(),
             counter_drafts_columns: 0,
             crm_segment: store::CrmSegment::BirthdayThisWeek,
@@ -18,6 +19,7 @@ impl AppState {
             pending_wallet_paise: 0,
             pending_voucher_code: String::new(),
             pending_voucher_paise: 0,
+            till_wa_bill: true,
             customers: Vec::new(),
             tables: Vec::new(),
             recent_sales: Vec::new(),
@@ -141,6 +143,10 @@ impl AppState {
             dish_picker_open: false,
             dish_picks: Vec::new(),
             dish_picks_rev: 0,
+            food_photos_open: false,
+            food_photo_cat: None,
+            food_photo_hits: Vec::new(),
+            food_photo_rev: 0,
             category_picker_open: false,
             category_picks: Vec::new(),
             category_picks_rev: 0,
@@ -456,10 +462,16 @@ impl AppState {
             return;
         };
         let id = session.id.clone();
+        // An extra till keeps its own Owner row (the roster sync never
+        // overwrites it) while the shop device signs the Owner in under the
+        // shop's Owner id, so on a Client the Owner is found by role: a shop
+        // has one Owner. Everyone else is found by id, so a person the shop
+        // removed or blocked is still locked out.
+        let owner_by_role = self.device_role == DeviceRole::Client && session.is_owner();
         let fresh = self
             .staff
             .iter()
-            .find(|s| s.id == id && s.active)
+            .find(|s| s.active && (s.id == id || (owner_by_role && s.is_owner())))
             .cloned();
         let Some(fresh) = fresh else {
             self.set_session(None);
@@ -2378,6 +2390,18 @@ impl AppState {
     /// Rebuild the item picker's rows for what is typed in the name field:
     /// your own name first (when something is typed), then matching items
     /// already on your menu.
+    /// Rebuild the food photo grid for a search and the chosen category.
+    fn refresh_food_photos(&mut self, query: &str) {
+        let lang = self.locale.language.clone();
+        let label = |folder: &str| {
+            food_photos::category_key(folder)
+                .map(|key| locale::t(&lang, key))
+                .unwrap_or_default()
+        };
+        self.food_photo_hits = food_photos::search(query, self.food_photo_cat, &label);
+        self.food_photo_rev = self.food_photo_rev.wrapping_add(1);
+    }
+
     fn refresh_dish_picks(&mut self, query: &str) {
         let query = query.trim();
         let mut picks = Vec::new();
@@ -2647,6 +2671,8 @@ impl AppState {
     /// lock drops a sign-in held for the Owner's PIN. Unlocks go through
     /// [`Self::unlock`], which links or drops that held sign-in.
     fn set_session(&mut self, who: Option<StaffMember>) {
+        // Save the outgoing person's unfinished counter order first.
+        self.persist_counter_wip();
         if who.is_none() {
             self.pending_cloud_link = None;
         }
@@ -2665,13 +2691,44 @@ impl AppState {
         let held = self.pending_cloud_link.take();
         let owner_pin = by_own_pin && who.is_owner();
         self.set_session(Some(who));
+        self.restore_counter_wip();
         let open = self.store.as_ref().map(|s| s.db_path().to_path_buf());
         held.filter(|link| {
             owner_pin
                 && self.device_role != DeviceRole::Client
                 && open.as_deref() == Some(link.books.as_path())
-                && link.at.elapsed() < std::time::Duration::from_secs(600)
+                && link.at.elapsed() < HELD_CLOUD_SIGN_IN_TTL
         })
+    }
+
+    /// A cloud sign-in made at this locked till and held for the Owner's
+    /// PIN (`LockSignIn::WaitForOwnerPin`), while the PIN may still link it:
+    /// the line the lock screen shows in place of the sign-in buttons, so
+    /// the person sees that the sign-in worked and what is left — the
+    /// Owner's PIN once, after which this account opens the shop by itself.
+    /// Before 2026-12-22 the only trace was the small line under Unlock
+    /// (an Info toast is not shown while locked): on a phone, back from the
+    /// browser, the screen looked as if nothing had happened.
+    fn held_cloud_sign_in_line(&self) -> Option<String> {
+        let link = self.pending_cloud_link.as_ref()?;
+        if link.at.elapsed() >= HELD_CLOUD_SIGN_IN_TTL
+            || self.session.is_some()
+            || self.device_role == DeviceRole::Client
+        {
+            return None;
+        }
+        let open = self.store.as_ref().map(|s| s.db_path().to_path_buf());
+        if open.as_deref() != Some(link.books.as_path()) {
+            return None;
+        }
+        let who = self.t("cloud_signed_in_as").replace("{user}", &link.bootstrap.me.username);
+        Some(format!("{who} — {}", self.t("enter_owner_passcode")))
+    }
+
+    /// Cancel on the lock screen while a sign-in is held for the Owner's
+    /// PIN: it is dropped (nothing was saved). True when there was one.
+    fn drop_held_cloud_sign_in(&mut self) -> bool {
+        self.pending_cloud_link.take().is_some()
     }
 
     /// Continue was tapped on the lock screen (request `seq`): the ticket its
@@ -2752,6 +2809,82 @@ impl AppState {
         Ok(())
     }
 
+    /// What a cloud sign-in may do for the open shop (`cloud_auth::lock_sign_in`),
+    /// from who is unlocked here, the shop's link, what the books remember
+    /// of its cloud owner, and the account's own list of cloud shops. Also
+    /// the books it was decided for. Tested without a Makepad `Cx`.
+    fn cloud_sign_in_verdict(
+        &self,
+        bootstrap: &cloud_api::CloudBootstrap,
+    ) -> Result<(cloud_auth::LockSignIn, PathBuf), String> {
+        if self.pin_reset_required {
+            return Err("Owner must set a new PIN first".into());
+        }
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+        let books = store.db_path().to_path_buf();
+        let linked = store.cloud_firebase_uid().ok().flatten().unwrap_or_default();
+        let owner_unlocked = self.session.as_ref().is_some_and(|m| m.is_owner());
+        let uid = bootstrap.session.local_id.trim();
+        let books_id = store.books_id().unwrap_or_default();
+        let account_owns = !books_id.trim().is_empty()
+            && bootstrap
+                .shops
+                .as_ref()
+                .is_some_and(|list| list.iter().any(|s| s.books_id.trim() == books_id.trim()));
+        let other_owner = store.cloud_refused(uid).unwrap_or(false)
+            || store
+                .cloud_owner()
+                .ok()
+                .flatten()
+                .is_some_and(|(owner, _)| !uid.is_empty() && owner.trim() != uid);
+        let is_client = self.device_role == DeviceRole::Client || local_servers::is_client_books(&books);
+        Ok((
+            cloud_auth::lock_sign_in(
+                is_client,
+                &linked,
+                uid,
+                owner_unlocked,
+                cloud_auth::ShopOwnership { account_owns, other_owner },
+            ),
+            books,
+        ))
+    }
+
+    /// The words for `LockSignIn::OtherAccountsShop`, in the till's
+    /// language: whose shop this is (when the books know), that nothing
+    /// changed, and which buttons lead to the signed-in account's own shop.
+    fn other_accounts_shop_line(&self, bootstrap: &cloud_api::CloudBootstrap) -> String {
+        let user = bootstrap
+            .me
+            .email
+            .clone()
+            .or_else(|| bootstrap.session.email.clone())
+            .filter(|e| !e.trim().is_empty())
+            .unwrap_or_else(|| bootstrap.me.username.clone());
+        let store = self.store.as_ref();
+        let owner = store
+            .and_then(|s| s.cloud_owner().ok().flatten())
+            .and_then(|(_, email)| email)
+            .or_else(|| {
+                // Linked to another account: that account's email.
+                store
+                    .filter(|s| {
+                        s.cloud_firebase_uid().ok().flatten().is_some_and(|l| {
+                            !l.trim().is_empty() && l.trim() != bootstrap.session.local_id.trim()
+                        })
+                    })
+                    .and_then(|s| s.cloud_email().ok().flatten())
+            })
+            .filter(|e| !e.trim().is_empty() && e.trim() != user.trim());
+        let owner = owner.unwrap_or_else(|| self.t("cloud_another_account"));
+        self.t(cloud_auth::KEY_OTHER_ACCOUNTS_SHOP)
+            .replace("{owner}", &owner)
+            .replace("{user}", &user)
+            .replace("{back}", &self.t("back"))
+            .replace("{create}", &self.t("create_new_server"))
+            .replace("{restore}", &self.t("setup_cloud_restore"))
+    }
+
     /// Sign-in `ticket` was answered. Whatever the answer, the typed password
     /// goes. True only when the answer may still be decided: it is the
     /// sign-in the screen waits for (the latest, not cancelled, not decided
@@ -2828,6 +2961,7 @@ impl AppState {
         self.menu_list_filter.clear();
         self.dish_picker_open = false;
         self.dish_picks.clear();
+        self.food_photos_open = false;
         self.category_picker_open = false;
         self.category_picks.clear();
         self.menu_pick_open = false;
@@ -2931,6 +3065,85 @@ impl AppState {
             selected_customer_id: self.selected_customer_id.clone(),
             customer_label,
         }
+    }
+
+    /// Keep the counter order being typed in (no table, not yet paid) in
+    /// this device's books under the signed-in person, so closing the app,
+    /// a crash or a power cut does not lose it. Server devices only: a
+    /// Client's sale is charged on the Server, which cannot clear a Client's
+    /// copy in the same step. Cheap to call often: writes only on a change.
+    fn persist_counter_wip(&mut self) {
+        if self.device_role != DeviceRole::Server {
+            return;
+        }
+        let Some(staff_id) = self.session.as_ref().map(|s| s.id.clone()) else {
+            return;
+        };
+        let json = if self.selected_table_id.is_none() && !self.cart.lines.is_empty() {
+            let wip = CounterWip {
+                snapshot: self.capture_counter_desk_snapshot(),
+                draft_id: self.active_counter_draft_id.clone(),
+            };
+            serde_json::to_string(&wip).unwrap_or_default()
+        } else {
+            String::new()
+        };
+        let key = format!("{staff_id}\n{json}");
+        if self.counter_wip_saved.as_deref() == Some(key.as_str()) {
+            return;
+        }
+        if let Some(store) = self.store.as_ref()
+            && store.save_counter_wip(&staff_id, &json).is_ok()
+        {
+            self.counter_wip_saved = Some(key);
+        }
+    }
+
+    /// After unlock: bring back this person's unfinished counter order on
+    /// this device, if the desk is empty. Never someone else's (the key is
+    /// the person), never another shop's (it lives in that shop's books),
+    /// never a paid one (paying deletes it in the sale's transaction), and
+    /// never a parked draft that has since been paid or discarded.
+    /// Returns true when an order came back.
+    fn restore_counter_wip(&mut self) -> bool {
+        self.counter_wip_saved = None;
+        if self.device_role != DeviceRole::Server
+            || self.selected_table_id.is_some()
+            || !self.cart.lines.is_empty()
+        {
+            return false;
+        }
+        let Some(staff_id) = self.session.as_ref().map(|s| s.id.clone()) else {
+            return false;
+        };
+        let Some(store) = self.store.as_ref() else {
+            return false;
+        };
+        let Some(json) = store.load_counter_wip(&staff_id).ok().flatten() else {
+            return false;
+        };
+        let Ok(wip) = serde_json::from_str::<CounterWip>(&json) else {
+            let _ = store.save_counter_wip(&staff_id, "");
+            return false;
+        };
+        if let Some(id) = wip.draft_id.as_deref() {
+            let open = store
+                .get_counter_draft(id)
+                .ok()
+                .flatten()
+                .is_some_and(|d| d.status == "draft");
+            if !open {
+                let _ = store.save_counter_wip(&staff_id, "");
+                return false;
+            }
+        }
+        if wip.snapshot.cart.lines.is_empty() {
+            return false;
+        }
+        self.apply_counter_desk_snapshot(&wip.snapshot);
+        self.active_counter_draft_id = wip.draft_id;
+        self.counter_wip_saved = Some(format!("{staff_id}\n{json}"));
+        true
     }
 
     fn apply_counter_desk_snapshot(&mut self, snap: &CounterDeskSnapshot) {

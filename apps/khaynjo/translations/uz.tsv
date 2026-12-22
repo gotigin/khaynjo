@@ -396,6 +396,39 @@ choose_icon	Belgi tanlash
 choose_logo	Logotip tanlash
 clear_icon	Belgini tozalash
 clear_photo	Rasmni tozalash
+fp_from_device	Qurilmamdan
+fp_food_photos	Taom suratlari
+fp_help	Ilovada 1 459 taomning surati bor: internet kerak emas. Bittasiga teging, u shu mahsulga qoʻyiladi va doʻkoningizning oʻz surati boʻladi.
+fp_search	Taom suratlarini qidirish
+fp_all	Hammasi
+fp_none	Mos surat topilmadi. Boshqa soʻz yoki toifani sinab koʻring.
+fp_close	Taom suratlarini yopish
+fp_picked	Surat tanlandi: {name}. Saqlab qolish uchun mahsulotni saqlang.
+fp_cat_indian_mains	Hind asosiy taomlari
+fp_cat_indian_breads	Hind nonlari
+fp_cat_indian_rice	Guruch va biryani
+fp_cat_south_indian	Janubiy Hind
+fp_cat_street_food_chaat	Koʻcha taomlari va chat
+fp_cat_snacks	Gazaklar
+fp_cat_indo_chinese	Hind-Xitoy
+fp_cat_indian_sweets	Hind shirinliklari
+fp_cat_breakfast	Nonushta
+fp_cat_hot_beverages	Issiq ichimliklar
+fp_cat_cold_beverages	Sovuq ichimliklar
+fp_cat_bakery_cafe	Novvoyxona va kafe
+fp_cat_desserts	Desertlar
+fp_cat_ice_cream	Muzqaymoq
+fp_cat_fast_food	Tez tayyor taomlar
+fp_cat_pizza_pasta	Pitsa va pasta
+fp_cat_soups_salads	Shoʻrvalar va salatlar
+fp_cat_sides_dips	Garnirlar va souslar
+fp_cat_chinese	Xitoy
+fp_cat_thai_asian	Tay va Osiyo
+fp_cat_japanese	Yapon
+fp_cat_continental	Kontinental
+fp_cat_mexican	Meksika
+fp_cat_middle_eastern	Yaqin Sharq
+fp_cat_bar	Bar va kokteyllar
 copy_day_book_csv	Kunlik daftarni CSV nusxalash
 copy_day_close	Kun yopishni nusxalash
 copy_items_csv	Mahsulotlarni CSV nusxalash
@@ -901,8 +934,8 @@ locked_word	Qulflangan
 set_owner_pin	EGASI PIN INI QOʻYISH
 enter_owner_passcode	EGASI KODINI KIRITING
 enter_staff_passcode	XODIM KODINI KIRITING
-pin_hint_choose	4–12 raqam tanlang · saqlash uchun Enter yoki Qulfni ochish
-pin_hint_new	Yangi 4–12 raqamli Egasi PIN · Enter yoki Qulfni ochish
+pin_hint_choose	4–12 raqam tanlang · Enter yoki Saqlash
+pin_hint_new	Yangi 4–12 raqamli Egasi PIN · Enter yoki Saqlash
 pin_hint_shop_code	Doʻkon qurilmasi · juftlash kodi {}
 pin_hint_books	Bu qurilma kitoblarni saqlaydi
 pin_hint_paired	Qoʻshimcha kassa juftlangan — sotish uchun qulfni oching
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Rasm tanlash oynasi ochilmoqda…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Avval bu qoʻshimcha kassani doʻkon qurilmasiga juftlang
 msg_payment_qr_cleared	Toʻlov QR olib tashlandi
+msg_no_file_chooser_on_this_computer	Bu kompyuterda fayl tanlash dasturi yoʻq. zenity oʻrnating yoki taom suratlaridan foydalaning.
 msg_photo_selected	Rasm tanlandi: {file}
 msg_pick_a_category_first	Avval toifani tanlang
 msg_pick_a_party_first_parties	Avval kontragentni tanlang («Kontragentlar» boʻlimi)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Doʻkon Khaynjo Cloud'dan qaytdi: {n} ta oʻzgarish yukla
 msg_cloud_restore_other_device	Bu doʻkon hali boshqa qurilmada ochiq. U qurilma toʻxtamaguncha, bu faqat uning oʻzgarishlarini oladi.
 msg_cloud_restore_downloading	Doʻkon Khaynjo Cloud'dan yuklanmoqda…
 msg_cloud_restore_has_books	Bu doʻkonning bu yerda oʻz hisob daftarlari bor, shuning uchun unga boshqa doʻkonni tiklab boʻlmaydi.
+cloud_other_accounts_shop	Bu doʻkon {owner} hisobiga tegishli. Siz {user} sifatida kirdingiz, shuning uchun bu yerda hech narsa oʻzgarmadi. {user} uchun doʻkon ochish uchun: {back}, keyin {create} yoki {restore}.
+cloud_another_account	boshqa Khaynjo hisobi
+msg_cloud_link_dropped	Bu doʻkonning bulutdagi nusxasi boshqa Khaynjo hisobiga tegishli, shuning uchun doʻkon {user} hisobidan uzildi. Doʻkonda hech narsa oʻzgarmadi.
+msg_cloud_other_accounts_copy	Bu doʻkonning bulutdagi nusxasi boshqa Khaynjo hisobiga tegishli, shuning uchun hech narsa zaxiralanmadi.
 cloud_copy_heading	Bulutdagi nusxa
 cloud_copy_help	Faqat egasi, doʻkon Server qurilmasida. Bular faqat bulutdagi nusxani oʻzgartiradi; bu qurilma hammasini saqlaydi. Tarixni tozalash sanadan oldingi sotuvlar, daftarlar va zaxira harakatlarini olib tashlaydi hamda zaxira va qarzlar uchun boshlangʻich qoldiqlarni saqlaydi. Soliq qonuni yozuvlarni yillab saqlashni talab qilishi mumkin (Hindistonda odatda 6–8): avval zaxira nusxa oling.
 cloud_clear_date_ph	Bulut tarixini shu sanadan oldin tozalash (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Qaytarib olingan
 view_no_items	Bulut nusxasida hali mahsulot yoʻq.
 view_no_category	Turkumsiz
 msg_view_reading	Bulutdan oʻqilmoqda…
+bw_name	Ism
+bw_bill_no	Hisob №
+bw_date	Sana
+bw_cashier	Kassir
+bw_table	Stol
+bw_item	Mahsulot
+bw_qty	Soni
+bw_price	Narx
+bw_amount	Summa
+bw_total_qty	Jami soni
+bw_sub_total	Oraliq jami
+bw_grand_total	Umumiy jami
+bw_total	Jami
+bw_thanks	Rahmat
+bw_tax_invoice	SOLIQ HISOB-FAKTURASI
+bw_cash_memo	NAQD TOʻLOV CHEKI
+bw_fssai	FSSAI lits. №: {no}
+bw_invoice_no	Hisob-faktura №: {no}
+bw_phone	Tel.: {phone}
+bw_type	Hisob turi: {kind}
+bw_order	Buyurtma: {kind}
+bw_counter	Kassa
+bw_dine_in	Joyida
+bw_takeaway	Olib ketish
+bw_delivery	Yetkazib berish
+bw_lane_tax_invoice	Soliq hisob-fakturasi
+bw_lane_cash_memo	Naqd toʻlov cheki
+bw_applied	Yaxlitlashgacha
+bw_round	Yaxlitlash
+bw_taxable_value	Soliq solinadigan qiymat
+bw_subtotal	Oraliq jami
+bw_service	Xizmat haqi
+bw_tax_inclusive	({tax} bilan)
+bw_discount	Chegirma −{amount} ({reason})
+bw_paid_change	Toʻlandi {paid} · Qaytim {change}
+bw_tip	Choychaqa {amount} (rahmat)
+bw_upi	UPI: {vpa}
+bw_scheme	Aksiya: {name}
+bw_end	— Hisob-faktura oxiri —
+bw_pay_cash	Naqd
+bw_pay_card	Karta
+bw_pay_bank	Bank
+bw_pay_credit	Nasiya
+bw_pay_split	Boʻlingan: naqd+{digital}
+bw_nc	Bepul
+bw_tax_in_total	{tax} bu summaga kiritilgan
+bw_tax_plus_charges	{tax} qo'shilmagan + to'lovlar
+till_customer_ph	Mijoz ismi
+till_customers_none_yet	Hali saqlangan mijozlar yo'q — yuqorida ism yozing.
+till_customers_tap_pick	Saqlangan mijozdan foydalanish uchun Tanlash tugmasini bosing.
+mark_unavailable	Mavjud emas deb belgilash
+msg_counter_order_back	Tugallanmagan kassa buyurtmangiz qaytdi
+recent_activity	So'nggi faoliyat
+recent_activity_none	Hozircha hech narsa yo'q
+act_bill_paid	Hisob to'landi
+act_bill_cancelled	Hisob bekor qilindi
+act_refund	Pulni qaytarish
+act_bill_changed	Hisob o'zgartirildi
+act_bill_printed	Hisob chop etildi
+act_kot_sent	Oshxonaga yuborildi
+act_kot_changed	Oshxona chiptasi yangilandi
+act_dish_added	Taom qo'shildi
+act_dish_removed	Taom olib tashlandi
+act_menu_changed	Menyu o'zgartirildi
+act_signed_in	Kirildi
+act_pin_changed	PIN yoki parol o'rnatildi
+act_staff_changed	Xodimlar o'zgartirildi
+act_table_changed	Stol buyurtmasi yangilandi
+act_stock_changed	Zaxira o'zgartirildi
+act_day_closed	Kun yopildi
+act_money	Pul yozildi
+act_rewards	Ballar, hamyon yoki vaucher
+act_bookings	Bron yangilandi
+act_history_cleared	Eski tarix tozalandi
+act_settings	Sozlamalar o'zgartirildi
+act_other	Boshqa o'zgarish
+shop_id_line	Do'kon ID: {id}
+settings_grp_shop	Do'koningiz
+settings_grp_selling	Sotuv
+settings_grp_printing	Chop etish
+settings_grp_people	Odamlar
+settings_grp_devices	Qurilmalar va ma'lumotlar
+settings_grp_cloud	Xabarlar va bulut
+settings_side_menu	Yon panel: qaysi ekranlar ko'rinadi va ularning tartibi
+settings_side_menu_title	Yon panel

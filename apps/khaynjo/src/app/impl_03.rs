@@ -60,6 +60,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         let top_level = [
             ids!(cart_total_input),
             ids!(customer_name_input),
+            ids!(customer_phone_input),
             ids!(menu_name_input),
             ids!(menu_aliases_input),
             ids!(menu_price_input),
@@ -1383,6 +1384,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
             self.align_label(cx, id, rtl);
         }
         self.align_input(cx, ids!(customer_name_input), rtl);
+        self.align_input(cx, ids!(customer_phone_input), rtl);
         self.align_input(cx, ids!(onboard_cust_name), rtl);
         self.align_input(cx, ids!(credit_add_name), rtl);
         self.align_input(cx, ids!(org_name_input), rtl);
@@ -2032,6 +2034,8 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         }
         self.ui.button(cx, ids!(csv_import_cancel)).set_text(cx, &s("cancel"));
         self.ui.button(cx, ids!(customer_use)).set_text(cx, &s("add_use_name"));
+        self.ui.text_input(cx, ids!(customer_phone_input)).set_empty_text(cx, s("phone_ph"));
+        self.ui.widget(cx, ids!(till_wa_label)).set_text(cx, &s("whatsapp_send_bill"));
         self.ui.button(cx, ids!(day_close_commit)).set_text(cx, &s("record_day_close"));
         self.ui.button(cx, ids!(day_close_copy)).set_text(cx, &s("copy_day_close"));
         self.ui.text_input(cx, ids!(day_close_counted_input)).set_empty_text(cx, s("counted_cash_ph"));
@@ -2385,6 +2389,8 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.ui.text_input(cx, ids!(station_name_input)).set_empty_text(cx, s("station_name_ph"));
         self.ui.text_input(cx, ids!(menu_name_input)).set_empty_text(cx, s("dish_search_ph"));
         self.ui.text_input(cx, ids!(menu_aliases_input)).set_empty_text(cx, s("aliases_ph"));
+        // Same search as Add dishes (names, aliases, short codes).
+        self.ui.text_input(cx, ids!(menu_list_search)).set_empty_text(cx, s("menu_search_ph"));
         self.ui.text_input(cx, ids!(menu_unit_input)).set_empty_text(cx, s("unit_plate_ph"));
         self.ui.text_input(cx, ids!(menu_tax_input)).set_empty_text(cx, s("tax_rate_ph"));
         self.ui.text_input(cx, ids!(menu_category_input)).set_empty_text(cx, s("category_search_ph"));

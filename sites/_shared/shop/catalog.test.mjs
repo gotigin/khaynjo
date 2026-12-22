@@ -10,6 +10,7 @@ import {
   addressWithout,
   autoCheckoutStep,
   booksIdAtOpen,
+  shopPageStep,
   checkoutRefusalText,
   confirmFailureText,
   confirmRetrySoon,
@@ -981,10 +982,10 @@ assert.equal(
 );
 
 // --- The cloud's reason for a refused checkout, not just "Checkout failed".
-assert.equal(checkoutRefusalText("books_not_registered")[0], "acct_err_shop_not_linked");
+assert.equal(checkoutRefusalText("books_not_registered")[0], "shop_need_shop_steps");
 assert.equal(checkoutRefusalText("books_other_account")[0], "acct_err_shop_other_account");
-assert.equal(checkoutRefusalText("invalid_books_id")[0], "acct_err_shop_missing");
-assert.equal(checkoutRefusalText("books_id_required")[0], "acct_err_shop_missing");
+assert.equal(checkoutRefusalText("invalid_books_id")[0], "shop_need_shop_steps");
+assert.equal(checkoutRefusalText("books_id_required")[0], "shop_need_shop_steps");
 assert.equal(checkoutRefusalText("unknown_offer")[0], "acct_err_offer_gone");
 assert.equal(checkoutRefusalText("price_out_of_range")[0], "acct_err_out_of_range");
 assert.equal(checkoutRefusalText("gateway")[0], "acct_err_payment_service");
@@ -1035,3 +1036,28 @@ assert.ok(confirmFailureText(404, "checkout_not_found")[1].includes("{ref}"), "t
 }
 
 console.log("catalog.test.mjs OK");
+
+// The shop page's one next step per state (2026-12-22).
+{
+  const A = "aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa";
+  const B = "bbbbbbbb-2222-4222-8222-bbbbbbbbbbbb";
+  const C = "cccccccc-3333-4333-8333-cccccccccccc";
+  const rows = (...ids) => ids.map((id) => ({ id }));
+  const step = (args) => shopPageStep(args);
+  assert.equal(step({ auth: "unknown", sent: A }).step, "checking");
+  assert.equal(step({ auth: "out", sent: A }).step, "sign_in", "signed out: sign in, even when a shop was sent");
+  assert.equal(step({ auth: "in", shops: null }).step, "loading");
+  assert.equal(step({ auth: "in", shops: false }).step, "load_failed");
+  assert.equal(step({ auth: "in", shops: [] }).step, "no_shop");
+  assert.equal(step({ auth: "in", shops: [], sent: A }).step, "no_shop", "a sent shop does not help an account with none");
+  assert.deepEqual(step({ auth: "in", shops: rows(A) }), { step: "ready", shopId: A, sentNotYours: false }, "one shop is chosen for them");
+  assert.deepEqual(step({ auth: "in", shops: rows(A, B) }), { step: "pick", shopId: "", sentNotYours: false }, "several: they choose");
+  assert.equal(step({ auth: "in", shops: rows(A, B), sent: B }).shopId, B, "the sent shop is chosen");
+  assert.equal(step({ auth: "in", shops: rows(A, B), sent: B.toUpperCase() }).shopId, B);
+  assert.equal(step({ auth: "in", shops: rows(A, B), sent: B, picked: A }).shopId, A, "their own pick wins");
+  assert.deepEqual(step({ auth: "in", shops: rows(A), sent: C }), { step: "pick", shopId: "", sentNotYours: true }, "a sent shop of another account: never swap in their only shop silently");
+  assert.deepEqual(step({ auth: "in", shops: rows(A), sent: C, picked: A }), { step: "ready", shopId: A, sentNotYours: false });
+  assert.equal(step({ auth: "in", shops: rows(A, B), picked: C }).step, "pick", "a pick that is not theirs is ignored");
+  assert.equal(step({ auth: "in", shops: rows(A, B), sent: "nope" }).sentNotYours, false, "a malformed sent id is ignored");
+  assert.equal(step({}).step, "sign_in");
+}

@@ -5,7 +5,7 @@ use crate::domain::{
     AttachmentEntity, AttachmentKind, AuditEvent, BooksOverview, Branch, BranchSnapshot, Category,
     CounterDeskSnapshot, CounterDraft, CreditLedgerEntry, Customer, DayTotals, DiningTable,
     EntryAttachment, EventTimes, KitchenStation, KotStatus, KotTicket, Money, MoneyLane,
-    MoneyMoveKind, MoneyMovement, OpenBill, OpsReport, OrderType, OrgConsolidatedReport, Cart,
+    MoneyMoveKind, MoneyMovement, OpenBill, OpsReport, OrgConsolidatedReport, Cart,
     PartyAgingRow, PartyPositionRow, PayMethod,
     PeriodBooks, Product, Purchase, PurchaseLine, Sale, SaleDraft, SaleLine, SaleRevision,
     StaffFeatures, StaffMember, StaffRights, StaffRole, StockMovement, TableStatus, TaxRate, UnitConversion,
@@ -160,6 +160,8 @@ pub use photos::{cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, Local
 mod ops;
 #[path = "store_whatsapp.rs"]
 mod whatsapp;
+#[path = "store_till_customer.rs"]
+pub mod till_customer;
 #[path = "store_sms.rs"]
 mod sms;
 #[path = "store_counter_drafts.rs"]
@@ -339,6 +341,12 @@ pub const SHOP_PREF_KEYS: &[&str] = &[
     "frequent_days",
     "frequent_limit",
     "currency",
+    // Bills can go on WhatsApp (the shop device's number is connected), so a
+    // counter device offers the Yes/No; the shop device sends.
+    "whatsapp_bills",
+    // Customers who said no to WhatsApp bills (ids, comma-separated), so a
+    // counter device does not offer them the Yes/No either.
+    "whatsapp_no_parties",
 ];
 
 impl Store {
@@ -2106,13 +2114,17 @@ impl Store {
             .get_sale(sale_id)?
             .ok_or_else(|| "Sale not found".to_string())?;
         let lines = self.sale_lines(sale_id)?;
-        let venue = self.venue_title()?;
-        let venue = if venue.trim().is_empty() {
-            "Your shop"
-        } else {
-            venue.trim()
-        };
-        let currency = self.locale_settings()?.currency;
+        // The shop's name, else the business name it saved; never a made-up
+        // "Your shop" on a customer's bill.
+        let venue = self.listing_name()?;
+        let venue = venue.trim();
+        let locale = self.locale_settings()?;
+        let currency = locale.currency;
+        // Built-in words in the shop's language; what the shop typed (its
+        // labels, names, dishes) stays as typed.
+        let lang = locale.language;
+        let word = |key: &str, vars: &[(&str, &str)]| crate::locale::bill_word(&lang, key, vars);
+        let fmt = &crate::print_share::bill_in_language(fmt, &lang);
         let fiscal_settings = self.fiscal_settings()?;
         let pay = PayMethod::parse(&sale.pay_method);
         let tmpl = self.entity_template()?;
@@ -2141,7 +2153,7 @@ impl Store {
             let title = if !fmt.title.trim().is_empty() {
                 fmt.title.trim().to_string()
             } else {
-                "TAX INVOICE".into()
+                word("bw_tax_invoice", &[])
             };
             crate::print_share::append_bill_styled(
                 &mut out,
@@ -2154,7 +2166,7 @@ impl Store {
             let title = if !fmt.title.trim().is_empty() {
                 fmt.title.trim().to_string()
             } else {
-                "CASH MEMO".into()
+                word("bw_cash_memo", &[])
             };
             crate::print_share::append_bill_field(
                 &mut out,
@@ -2169,7 +2181,7 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Fssai,
-                &format!("FSSAI Lic. No: {}", fmt.fssai.trim()),
+                &word("bw_fssai", &[("no", fmt.fssai.trim())]),
                 rtl,
             );
         }
@@ -2183,19 +2195,22 @@ impl Store {
                 rtl,
             );
         }
-        if !sale.invoice_no.trim().is_empty() {
+        let bill_no_line = fmt.format_meta_line(
+            crate::print_share::BillStyleField::BillNo,
+            &sale.bill_no(),
+        );
+        // The Bill No. line already shows the invoice number (bill_no() is
+        // the invoice number when there is one): print it once, not twice.
+        if !sale.invoice_no.trim().is_empty() && bill_no_line.is_none() {
             crate::print_share::append_bill_like(
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::BillNo,
-                &format!("Invoice no: {}", sale.invoice_no.trim()),
+                &word("bw_invoice_no", &[("no", sale.invoice_no.trim())]),
                 rtl,
             );
         }
-        if let Some(line) = fmt.format_meta_line(
-            crate::print_share::BillStyleField::BillNo,
-            &sale.bill_no(),
-        ) {
+        if let Some(line) = bill_no_line {
             crate::print_share::append_bill_field(
                 &mut out,
                 fmt,
@@ -2245,7 +2260,7 @@ impl Store {
                     &mut out,
                     fmt,
                     crate::print_share::BillStyleField::Customer,
-                    &format!("Phone: {phone}"),
+                    &word("bw_phone", &[("phone", &phone)]),
                     rtl,
                 );
             }
@@ -2264,11 +2279,16 @@ impl Store {
             MoneyLane::Declared => tmpl.lane_declared_label,
             MoneyLane::Owner => tmpl.lane_owner_label,
         };
+        let lane_label = match lane_label {
+            "Tax invoice" => word("bw_lane_tax_invoice", &[]),
+            "Cash memo" => word("bw_lane_cash_memo", &[]),
+            other => other.to_string(),
+        };
         crate::print_share::append_bill_like(
             &mut out,
             fmt,
             crate::print_share::BillStyleField::Title,
-            &format!("Bill type: {lane_label}"),
+            &word("bw_type", &[("kind", &lane_label)]),
             rtl,
         );
         {
@@ -2277,7 +2297,7 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Table,
-                &format!("Order: {}", order_kind.label()),
+                &word("bw_order", &[("kind", &order_type_word(&lang, order_kind))]),
                 rtl,
             );
             if let Some(tid) = sale.table_id.as_deref().filter(|s| !s.is_empty()) {
@@ -2413,21 +2433,23 @@ impl Store {
             totals.total(BillTotalKind::Qty, &caption, qty_n, &format!("{caption}: {qty_n}"));
         }
         if sale.rounding_paise != 0 {
-            let (joined, amount) = amount_line("Applied", sale.lines_total_paise);
-            totals.amount("Applied", &amount, &joined);
-            let (joined, amount) = amount_line("Round", sale.rounding_paise);
-            totals.amount("Round", &amount, &joined);
+            let applied = word("bw_applied", &[]);
+            let (joined, amount) = amount_line(&applied, sale.lines_total_paise);
+            totals.amount(&applied, &amount, &joined);
+            let round = word("bw_round", &[]);
+            let (joined, amount) = amount_line(&round, sale.rounding_paise);
+            totals.amount(&round, &amount, &joined);
         }
         // Inclusive: Net → tax → Total (same charged total). Exclusive:
         // Subtotal + tax → Total. Components always add to Total.
         let tax_label = sale.tax_label();
         if sale.tax_paise > 0 {
             let base_caption = if sale.tax_pricing().is_inside_price() {
-                "Taxable value".to_string()
+                word("bw_taxable_value", &[])
             } else if fmt.total_show_subtotal {
                 fmt.caption_subtotal()
             } else {
-                "Subtotal".to_string()
+                word("bw_subtotal", &[])
             };
             // This is the bill's Sub total line, whatever its caption.
             let net = sale.net().format_localized(&currency, &fiscal_settings);
@@ -2441,8 +2463,9 @@ impl Store {
             totals.amount(tax_label, &amount, &joined);
         }
         if sale.service_paise > 0 {
-            let (joined, amount) = amount_line("Service", sale.service_paise);
-            totals.amount("Service", &amount, &joined);
+            let service = word("bw_service", &[]);
+            let (joined, amount) = amount_line(&service, sale.service_paise);
+            totals.amount(&service, &amount, &joined);
         }
         if fmt.total_show_grand {
             let caption = fmt.caption_paid_total();
@@ -2453,21 +2476,21 @@ impl Store {
         if tenders.len() > 1 {
             for (method, amount) in tenders {
                 let label = PayMethod::parse(&method)
-                    .map(|p| p.label_for(&fiscal_settings))
+                    .map(|p| pay_word(&lang, p, &fiscal_settings))
                     .unwrap_or(method);
                 let (joined, amount) = amount_line(&label, amount);
                 totals.amount(&label, &amount, &joined);
             }
         } else {
             totals.words(&match pay {
-                Some(p) => p.label_for(&fiscal_settings),
+                Some(p) => pay_word(&lang, p, &fiscal_settings),
                 None => sale.pay_method.to_uppercase(),
             });
         }
         if sale.tax_paise > 0 && sale.tax_pricing().is_inside_price() {
-            totals.words(&format!("({tax_label} inclusive)"));
+            totals.words(&word("bw_tax_inclusive", &[("tax", tax_label)]));
         }
-        // The totals end here: the order type, the cashier and the cash
+        // The totals end here: the cashier and the cash
         // handed over print after them, in the order they always did.
         for line in totals.finish() {
             crate::print_share::append_bill_like(
@@ -2478,15 +2501,8 @@ impl Store {
                 rtl,
             );
         }
-        if sale.order_type() != OrderType::Counter {
-            crate::print_share::append_bill_like(
-                &mut out,
-                fmt,
-                crate::print_share::BillStyleField::Table,
-                sale.order_type().label(),
-                rtl,
-            );
-        }
+        // The order type is the "Order:" line beside the table; it used to
+        // print a second time here (the Table field's lines print together).
         // Settler of this sale — one name on the receipt (not reprint actor,
         // not every waiter who punched a line). Label + empty policy from format.
         if let Some(line) = fmt.format_meta_line(
@@ -2526,7 +2542,7 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Total,
-                &format!("Discount −{} ({discount_reason})", m(discount)),
+                &word("bw_discount", &[("amount", &m(discount)), ("reason", &discount_reason)]),
                 rtl,
             );
         }
@@ -2535,7 +2551,7 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Total,
-                &format!("Paid {} · Change {}", m(tendered), m(change)),
+                &word("bw_paid_change", &[("paid", &m(tendered)), ("change", &m(change))]),
                 rtl,
             );
         }
@@ -2544,7 +2560,7 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Total,
-                &format!("Tip {} (thank you)", m(tip)),
+                &word("bw_tip", &[("amount", &m(tip))]),
                 rtl,
             );
         }
@@ -2577,7 +2593,7 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Upi,
-                &format!("UPI: {}", fmt.upi_vpa.trim()),
+                &word("bw_upi", &[("vpa", fmt.upi_vpa.trim())]),
                 rtl,
             );
             crate::print_share::append_bill_field(
@@ -2593,7 +2609,7 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Footer,
-                "— End of invoice —",
+                &word("bw_end", &[]),
                 rtl,
             );
         }
@@ -2888,6 +2904,8 @@ impl Store {
         out.insert("allow_zero_sales".into(), flag(self.allow_zero_sales()?));
         out.insert("kot_auto_print".into(), flag(self.kot_auto_print()));
         out.insert("pay_methods".into(), Some(self.pay_methods_csv()?));
+        out.insert("whatsapp_bills".into(), flag(self.whatsapp_cache().connected));
+        out.insert("whatsapp_no_parties".into(), Some(self.whatsapp_no_parties()?.join(",")));
         Ok(out)
     }
 
@@ -8763,65 +8781,116 @@ impl Store {
         Ok(format!("custom:{file_name}"))
     }
 
+    /// True when a product or category still points at a photo of the
+    /// removed template shelf (`shelf:…`), i.e. [`Self::materialize_shelf_photos_with`]
+    /// has work to do.
+    pub fn has_shelf_photos(&self) -> Result<bool, String> {
+        let prefix = crate::menu_images::SHELF_KEY_PREFIX;
+        Ok(self
+            .list_products(true)?
+            .iter()
+            .any(|p| p.image_key.as_deref().is_some_and(|k| k.starts_with(prefix)))
+            || self
+                .list_categories()?
+                .iter()
+                .any(|c| c.image_key.starts_with(prefix)))
+    }
+
     /// Copy any remaining `shelf:…` product/category photos into `item_images`
-    /// as `custom:…` so LAN Clients (and Android) can fetch real files. Safe
-    /// to call repeatedly; no-ops when the shelf pack is not on disk.
+    /// as `custom:…`, so they are the shop's own and LAN Clients can fetch
+    /// them. Without a fetcher only shelf files still on this device are used.
     pub fn materialize_shelf_photos(&self) -> Result<usize, String> {
+        self.materialize_shelf_photos_with(&|_| None)
+    }
+
+    /// [`Self::materialize_shelf_photos`], taking a photo that is no longer on
+    /// this device from `fetch` (given the shelf path, e.g.
+    /// `snacks/paneer-65.webp`; it returns the file's bytes). The shelf left
+    /// the app on 2026-12-21: an update that replaced the program's folder
+    /// (repo builds, AUR) took the files away from dishes still pointing at
+    /// them. Safe to call repeatedly; a photo that cannot be had stays a
+    /// `shelf:` key and is tried again on the next run.
+    pub fn materialize_shelf_photos_with(
+        &self,
+        fetch: &dyn Fn(&str) -> Option<Vec<u8>>,
+    ) -> Result<usize, String> {
+        let prefix = crate::menu_images::SHELF_KEY_PREFIX;
         let mut products = self.list_products(true)?;
         let categories = self.list_categories()?;
         let total = products
             .iter()
-            .filter(|p| {
-                p.image_key
-                    .as_deref()
-                    .is_some_and(|k| k.starts_with(crate::menu_images::SHELF_KEY_PREFIX))
-            })
+            .filter(|p| p.image_key.as_deref().is_some_and(|k| k.starts_with(prefix)))
             .count()
-            + categories
-                .iter()
-                .filter(|c| c.image_key.starts_with(crate::menu_images::SHELF_KEY_PREFIX))
-                .count();
+            + categories.iter().filter(|c| c.image_key.starts_with(prefix)).count();
         let total = total.max(1);
         report_import_progress(0, total)?;
+        let staging = self.item_images_dir()?.join(".shelf-fetch");
+        // A shelf photo as a file on disk: the device's own copy, or one
+        // fetched into `staging` (removed again once imported).
+        let source = |key: &str| -> Option<(PathBuf, bool)> {
+            let local = crate::menu_images::resolve_image_path(Some(key), "", Path::new(""));
+            if local.is_file() {
+                return Some((local, false));
+            }
+            let rel = key.trim_start_matches(prefix);
+            if !crate::menu_images::is_shelf_rel_path(rel) {
+                return None;
+            }
+            let bytes = fetch(rel)?;
+            std::fs::create_dir_all(&staging).ok()?;
+            let file = staging.join(rel.replace('/', "__"));
+            std::fs::write(&file, bytes).ok()?;
+            Some((file, true))
+        };
         let mut n = 0usize;
         let mut step = 0usize;
         for p in &mut products {
             import_cancelled()?;
-            let Some(key) = p.image_key.as_deref() else {
+            let Some(key) = p.image_key.clone().filter(|k| k.starts_with(prefix)) else {
                 continue;
             };
-            if !key.starts_with(crate::menu_images::SHELF_KEY_PREFIX) {
-                continue;
-            }
-            let src = crate::menu_images::resolve_image_path(Some(key), "", Path::new(""));
             step += 1;
-            if !src.is_file() {
-                report_import_progress(step, total)?;
-                continue;
+            if let Some((src, fetched)) = source(&key) {
+                let imported = self.import_item_image(&p.id, &src);
+                if fetched {
+                    let _ = std::fs::remove_file(&src);
+                }
+                match imported {
+                    Ok(new_key) => {
+                        p.image_key = Some(new_key);
+                        self.upsert_product(p)?;
+                        n += 1;
+                    }
+                    // A fetched file that is not a photo: leave the key for the next run.
+                    Err(_) if fetched => {}
+                    Err(e) => return Err(e),
+                }
             }
-            let new_key = self.import_item_image(&p.id, &src)?;
-            p.image_key = Some(new_key);
-            self.upsert_product(p)?;
-            n += 1;
             report_import_progress(step, total)?;
         }
         for c in categories {
             import_cancelled()?;
-            if !c.image_key.starts_with(crate::menu_images::SHELF_KEY_PREFIX) {
+            if !c.image_key.starts_with(prefix) {
                 continue;
             }
-            let src =
-                crate::menu_images::resolve_image_path(Some(&c.image_key), "", Path::new(""));
             step += 1;
-            if !src.is_file() {
-                report_import_progress(step, total)?;
-                continue;
+            if let Some((src, fetched)) = source(&c.image_key) {
+                let imported = self.import_category_image(&c.id, &src);
+                if fetched {
+                    let _ = std::fs::remove_file(&src);
+                }
+                match imported {
+                    Ok(new_key) => {
+                        self.set_category_image(&c.id, &new_key)?;
+                        n += 1;
+                    }
+                    Err(_) if fetched => {}
+                    Err(e) => return Err(e),
+                }
             }
-            let new_key = self.import_category_image(&c.id, &src)?;
-            self.set_category_image(&c.id, &new_key)?;
-            n += 1;
             report_import_progress(step, total)?;
         }
+        let _ = std::fs::remove_dir(&staging);
         report_import_progress(total, total)?;
         Ok(n)
     }
@@ -9221,8 +9290,11 @@ impl Store {
                 "Pick a customer for Credit".into()
             });
         }
-        // Keep customer on the sale when redeeming even without a Credit tender.
-        let customer_id = if needs_customer { customer_id } else { None };
+        // The bill's customer is optional on any bill (picked or typed on
+        // the till): kept on the sale whatever the tender, so the bill can go
+        // to them on WhatsApp and their visits count. Until 2026-12-22 it was
+        // dropped unless the bill had a Credit part or a redeem, and a bill
+        // for a customer with a phone then went nowhere.
         if let Some(cid) = customer_id {
             let exists: i64 = self
                 .conn
@@ -9559,6 +9631,17 @@ impl Store {
             .unwrap_or_else(|| "restaurant".into()),
         );
 
+        if table_id.is_none() {
+            // The counter order is paid: drop this person's saved unfinished
+            // order in the same transaction, so a restart can never bring a
+            // paid order back to be charged again.
+            tx.execute(
+                "DELETE FROM meta WHERE key = ?1",
+                params![store_counter_drafts::counter_wip_key(&actor.id)],
+            )
+            .map_err(|e| e.to_string())?;
+        }
+
         if let Some(tid) = table_id {
             // Close kitchen tickets already sent this visit (and leftovers)
             // *before* any new finalize KOTs, so pay-then-cook tickets stay open
@@ -9587,17 +9670,25 @@ impl Store {
                 } else {
                     format!("[{station_name}] ")
                 };
+                // No table (counter, takeaway, delivery): the bill number
+                // stands where the table would, so the cook can call the
+                // order out — the ticket used to say only "Kitchen · 1 min".
+                let place = if table_prefix.is_empty() && !invoice_no.trim().is_empty() {
+                    format!("{} · ", invoice_no.trim())
+                } else {
+                    table_prefix.clone()
+                };
                 tx.execute(
                     "INSERT INTO kot_tickets(
                         id, sale_id, created_at, status, summary, branch_id, station_id,
-                        table_id, total_paise
-                     ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+                        table_id, total_paise, created_by
+                     ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
                     params![
                         new_id(),
                         sale_id,
                         created_at,
                         KotStatus::New.as_str(),
-                        format!("{table_prefix}{head}{}", items.join(", ")),
+                        format!("{place}{head}{}", items.join(", ")),
                         branch_id,
                         station_id,
                         // Never tie a finalize-time KOT to a table id: the
@@ -9605,7 +9696,10 @@ impl Store {
                         // stuck the next seating on "In kitchen". Counter
                         // tickets (no table) already used an empty id.
                         "",
-                        0
+                        0,
+                        // Same name a table's KOT carries (not the
+                        // "Name (Role)" lock label).
+                        actor.name
                     ],
                 )
                 .map_err(|e| e.to_string())?;
@@ -11331,6 +11425,11 @@ impl Store {
         self.meta_get("cloud_account_id")
     }
 
+    /// The email of the account the shop is linked to, when it gave one.
+    pub fn cloud_email(&self) -> Result<Option<String>, String> {
+        Ok(self.meta_get("cloud_email")?.filter(|e| !e.trim().is_empty()))
+    }
+
     pub fn cloud_username(&self) -> Result<Option<String>, String> {
         self.meta_get("cloud_username")
     }
@@ -11360,6 +11459,74 @@ impl Store {
     /// The Firebase user id of the account this shop was linked to (empty: never linked).
     pub fn cloud_firebase_uid(&self) -> Result<Option<String>, String> {
         self.meta_get("cloud_firebase_uid")
+    }
+
+    /// The cloud accepted this shop from the account `uid` (its registration
+    /// answered 200/201): the cloud keeps the shop under that account, and
+    /// no other account may link it here (`cloud_auth::ShopOwnership`).
+    /// Kept through Sign out — the cloud copy stays that account's.
+    pub fn note_cloud_owner(&self, uid: &str, email: Option<&str>) -> Result<(), String> {
+        let uid = uid.trim();
+        if uid.is_empty() {
+            return Ok(());
+        }
+        self.meta_set("cloud_owner_uid", uid)?;
+        match email.map(str::trim).filter(|e| !e.is_empty()) {
+            Some(email) => self.meta_set("cloud_owner_email", email)?,
+            None => {
+                let _ = self.conn.execute("DELETE FROM meta WHERE key = 'cloud_owner_email'", []);
+            }
+        }
+        // The cloud took this account: a refusal noted earlier is over.
+        self.forget_cloud_refusal(uid)
+    }
+
+    /// The account the cloud keeps this shop under, when it ever said so
+    /// (`note_cloud_owner`): its Firebase id and email.
+    pub fn cloud_owner(&self) -> Result<Option<(String, Option<String>)>, String> {
+        let Some(uid) = self.meta_get("cloud_owner_uid")?.filter(|u| !u.trim().is_empty()) else {
+            return Ok(None);
+        };
+        Ok(Some((uid, self.meta_get("cloud_owner_email")?.filter(|e| !e.trim().is_empty()))))
+    }
+
+    /// The cloud refused this shop to the account `uid` (409
+    /// `books_other_account`): it is another account's.
+    pub fn note_cloud_refusal(&self, uid: &str) -> Result<(), String> {
+        let uid = uid.trim();
+        if uid.is_empty() || self.cloud_refused(uid)? {
+            return Ok(());
+        }
+        let mut list = self.refused_uids()?;
+        list.push(uid.to_string());
+        self.meta_set("cloud_refused_uids", &list.join(","))
+    }
+
+    /// Did the cloud refuse this shop to the account `uid`?
+    pub fn cloud_refused(&self, uid: &str) -> Result<bool, String> {
+        let uid = uid.trim();
+        Ok(!uid.is_empty() && self.refused_uids()?.iter().any(|u| u == uid))
+    }
+
+    fn forget_cloud_refusal(&self, uid: &str) -> Result<(), String> {
+        let list: Vec<String> = self.refused_uids()?.into_iter().filter(|u| u != uid).collect();
+        if list.is_empty() {
+            let _ = self.conn.execute("DELETE FROM meta WHERE key = 'cloud_refused_uids'", []);
+            Ok(())
+        } else {
+            self.meta_set("cloud_refused_uids", &list.join(","))
+        }
+    }
+
+    fn refused_uids(&self) -> Result<Vec<String>, String> {
+        Ok(self
+            .meta_get("cloud_refused_uids")?
+            .unwrap_or_default()
+            .split(',')
+            .map(str::trim)
+            .filter(|u| !u.is_empty())
+            .map(String::from)
+            .collect())
     }
 
     pub fn authenticate_owner_pin(&self, pin: &str) -> Result<Option<StaffMember>, String> {
@@ -15238,6 +15405,38 @@ impl Store {
     }
 }
 
+/// An order type's name on the bill, in `lang`.
+pub(crate) fn order_type_word(lang: &str, kind: crate::domain::OrderType) -> String {
+    use crate::domain::OrderType;
+    let key = match kind {
+        OrderType::Counter => "bw_counter",
+        OrderType::DineIn => "bw_dine_in",
+        OrderType::Takeaway => "bw_takeaway",
+        OrderType::Delivery => "bw_delivery",
+    };
+    crate::locale::bill_word(lang, key, &[])
+}
+
+/// How a bill was paid, in `lang`. The country's own names (its digital
+/// payment, its credit word) stay as the country pack has them.
+pub fn pay_word(lang: &str, pay: PayMethod, fiscal: &FiscalSettings) -> String {
+    let shown = pay.label_for(fiscal);
+    let key = match pay {
+        PayMethod::Cash => "bw_pay_cash",
+        PayMethod::Card => "bw_pay_card",
+        PayMethod::Bank => "bw_pay_bank",
+        PayMethod::Credit if shown == "Credit" => "bw_pay_credit",
+        PayMethod::Split => {
+            return crate::locale::bill_word(lang, "bw_pay_split", &[("digital", fiscal.digital_pay_label())]);
+        }
+        _ => return shown,
+    };
+    if shown != pay.label() {
+        return shown;
+    }
+    crate::locale::bill_word(lang, key, &[])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -15818,6 +16017,65 @@ mod tests {
         assert!(!store.set_category_photo_if_missing(&cat.id, &png).unwrap());
         let _ = std::fs::remove_file(png);
         let _ = std::fs::remove_file(path);
+    }
+
+    fn webp_bytes() -> Vec<u8> {
+        let img = image::RgbImage::from_pixel(8, 8, image::Rgb([30, 160, 40]));
+        let mut out = Vec::new();
+        image::DynamicImage::ImageRgb8(img)
+            .write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::WebP)
+            .unwrap();
+        out
+    }
+
+    /// A dish on a shelf photo this device no longer has (the shelf left the
+    /// app on 2026-12-21) gets the file from the fetcher and keeps it as its
+    /// own photo; without one it stays as it was, and a bad file is skipped.
+    #[test]
+    fn shelf_photo_missing_here_is_fetched_and_kept_as_the_shops_own() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let mut dosa = test_product("Masala Dosa", 90);
+        dosa.image_key = Some("shelf:zz-gone-folder/masala-dosa.webp".into());
+        let mut tea = test_product("Tea", 20);
+        tea.image_key = Some("shelf:zz-gone-folder/tea.webp".into());
+        store.upsert_product(&dosa).unwrap();
+        store.upsert_product(&tea).unwrap();
+        assert!(store.has_shelf_photos().unwrap());
+
+        // Offline: nothing changes, nothing fails.
+        assert_eq!(store.materialize_shelf_photos_with(&|_| None).unwrap(), 0);
+        assert!(store.has_shelf_photos().unwrap());
+
+        let asked = std::cell::RefCell::new(Vec::new());
+        let n = store
+            .materialize_shelf_photos_with(&|rel| {
+                asked.borrow_mut().push(rel.to_string());
+                // Tea's answer is not a photo: skipped, tried again next time.
+                (rel == "zz-gone-folder/masala-dosa.webp").then(webp_bytes).or(Some(b"<html>".to_vec()))
+            })
+            .unwrap();
+        assert_eq!(n, 1);
+        assert_eq!(asked.borrow().len(), 2);
+        let products = store.list_products(true).unwrap();
+        let key = |name: &str| {
+            products.iter().find(|p| p.name == name).unwrap().image_key.clone().unwrap()
+        };
+        assert_eq!(key("Masala Dosa"), format!("custom:{}.webp", dosa.id));
+        assert!(store.item_images_dir().unwrap().join(format!("{}.webp", dosa.id)).is_file());
+        assert_eq!(key("Tea"), "shelf:zz-gone-folder/tea.webp");
+        assert!(!store.item_images_dir().unwrap().join(".shelf-fetch").exists());
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn shelf_paths_stay_inside_the_shelf() {
+        use crate::menu_images::is_shelf_rel_path;
+        assert!(is_shelf_rel_path("snacks/paneer-65.webp"));
+        assert!(is_shelf_rel_path("south-indian/masala_dosa.webp"));
+        for bad in ["../x/y.webp", "a/../b.webp", "x.webp", "a/b/c.webp", "a/b.png", "A/b.webp", "a/.b.webp", "/a/b.webp", "a/b c.webp"] {
+            assert!(!is_shelf_rel_path(bad), "{bad}");
+        }
     }
 
     #[test]
@@ -17141,6 +17399,66 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
 
+    /// A counter (no table) bill paid first still reaches the kitchen as a
+    /// ticket the cook can call out: the bill number where a table would be,
+    /// and who rang it up. It used to read only "Kitchen · 1 min / ×1 Dosa".
+    /// A walk-in bill (no customer) prints no empty "Name:" line by
+    /// default; with a customer the line names them. The WhatsApp PDF is a
+    /// picture of this same text.
+    #[test]
+    fn walk_in_receipt_has_no_empty_name_line() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        store.apply_entity_template("khaynjo_restaurant").unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        let tea = Product::new_basic(new_id(), "Tea", Money::from_rupees(20));
+        store.upsert_product(&tea).unwrap();
+        let mut cart = Cart::default();
+        cart.add_or_bump(&tea);
+        let draft = cart.to_sale_draft().unwrap();
+        let walk_in = store.finalize_sale(&draft, PayMethod::Cash, None, None, &owner).unwrap();
+        let receipt = store.format_receipt_text(&walk_in.id).unwrap();
+        assert!(
+            !receipt.lines().any(|l| l.trim_end().ends_with("Name:")),
+            "empty Name line on a walk-in bill:\n{receipt}"
+        );
+        let party = store.add_customer_kind("Ravi", "", "Customer").unwrap();
+        let named = store.finalize_sale(&draft, PayMethod::Cash, None, Some(&party.id), &owner).unwrap();
+        let receipt = store.format_receipt_text(&named.id).unwrap();
+        assert!(receipt.contains("Name: Ravi"), "{receipt}");
+        drop(store);
+        let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn counter_sale_kitchen_ticket_names_the_bill() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store.upsert_product(&test_product("Masala Dosa", 120)).unwrap();
+        let dosa = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&dosa);
+        let draft = cart.to_sale_draft().unwrap();
+        store
+            .finalize_sale(&draft, PayMethod::Cash, None, None, &owner)
+            .unwrap();
+        let invoice: String = store
+            .conn
+            .query_row("SELECT invoice_no FROM sales", [], |r| r.get(0))
+            .unwrap();
+        assert!(!invoice.is_empty());
+        let open = store.list_open_kots().unwrap();
+        assert_eq!(open.len(), 1);
+        assert!(
+            open[0].summary.starts_with(&format!("{invoice} · ")),
+            "{}",
+            open[0].summary
+        );
+        assert!(open[0].summary.contains("Masala Dosa"));
+        assert!(!open[0].created_by.is_empty());
+    }
+
     /// Khaynjo ships as a restaurant: a fresh shop defaults to the
     /// Restaurant venue (KOT on), and table → KOT → advance works with no
     /// template ceremony beyond the locked Khaynjo face.
@@ -18219,6 +18537,10 @@ mod tests {
         let settings = store.apply_country_pack("AE").unwrap();
         assert_eq!(settings.tax_pricing, TaxPricing::AddedAtTill);
         assert_eq!(settings.business_id_label, "TRN");
+        // The AE pack picks Arabic; this test reads the English bill words.
+        let mut loc = store.locale_settings().unwrap();
+        loc.language = "en".into();
+        store.set_locale_settings(&loc).unwrap();
 
         let mut shawarma = test_product("Shawarma", 100);
         shawarma.tax_bps = 500;
@@ -18271,6 +18593,10 @@ mod tests {
         let store = Store::open_path(&path).unwrap();
         let owner = store.list_staff().unwrap().into_iter().next().unwrap();
         store.apply_country_pack("AE").unwrap();
+        // The AE pack picks Arabic; this test reads the English bill words.
+        let mut loc = store.locale_settings().unwrap();
+        loc.language = "en".into();
+        store.set_locale_settings(&loc).unwrap();
         let mut shawarma = test_product("Shawarma", 100);
         shawarma.tax_bps = 500;
         store.upsert_product(&shawarma).unwrap();
@@ -19005,6 +19331,44 @@ mod tests {
         }
     }
 
+    /// The bill's built-in words follow the shop's language (owner rule:
+    /// built-in text is translated, what the shop typed never is); a label
+    /// the shop typed stays as typed, and the dishes stay as named.
+    #[test]
+    fn a_bill_prints_its_own_words_in_the_shops_language() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store.set_venue_title("Rani Stores").unwrap();
+        store.upsert_product(&test_product("Masala Chai", 10)).unwrap();
+        let p = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&p);
+        let sale = store
+            .finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner)
+            .unwrap();
+        let english = crate::print_share::strip_kot_style_marks(&store.format_receipt_text(&sale.id).unwrap());
+        assert!(english.contains("Total") && english.contains("Cash"), "{english}");
+
+        let mut loc = store.locale_settings().unwrap();
+        loc.language = "hi".into();
+        store.set_locale_settings(&loc).unwrap();
+        let mut fmt = store.bill_slip_format().unwrap();
+        fmt.label_cashier = "Served by".into();
+        store.set_bill_slip_format(&fmt).unwrap();
+        let hindi = crate::print_share::strip_kot_style_marks(&store.format_receipt_text(&sale.id).unwrap());
+        let hi = |key: &str| crate::locale::bill_word("hi", key, &[]);
+        for key in ["bw_pay_cash", "bw_item", "bw_total"] {
+            assert!(hindi.contains(&hi(key)), "{key} in Hindi: {hindi}");
+        }
+        for english_word in ["Cash", "Item", "Amount", "Total Qty", "Thanks"] {
+            assert!(!hindi.contains(english_word), "{english_word} left in English: {hindi}");
+        }
+        assert!(hindi.contains("Served by"), "the shop's own label stays: {hindi}");
+        assert!(hindi.contains("Masala Chai") && hindi.contains("Rani Stores"), "{hindi}");
+        let _ = std::fs::remove_file(path);
+    }
+
     /// Every bill gets a number a customer can quote back, and the counter
     /// survives a restart.
     #[test]
@@ -19033,6 +19397,7 @@ mod tests {
                     || receipt.contains("Invoice no: INV-MAIN-000001"),
                 "got {receipt}"
             );
+            assert_eq!(receipt.matches("INV-MAIN-000001").count(), 1, "the number once: {receipt}");
             assert!(!receipt.contains(&a.id[..8]));
             a.id
         };

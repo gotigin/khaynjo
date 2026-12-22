@@ -399,6 +399,18 @@ fn unlocked_home_from(st: &mut AppState) -> Screen {
     tab.map(screen_for_nav_tab).unwrap_or(Screen::Lock)
 }
 
+/// Where a brand-new shop lands when setup is done: Menu, the first job
+/// (add the dishes), when this person may open it. Before 2026-12-22 a
+/// new shop opened on the first item of the side bar in alphabetical
+/// order, "Buy / Goods received". Later unlocks use [`unlocked_home_from`].
+fn new_shop_home_from(st: &mut AppState) -> Screen {
+    if remembered_nav_tab(st).is_none() && nav_chrome_order_from(st).contains(&NavTab::Menu) {
+        st.nav_tab_after_unlock = Some(NavTab::Menu);
+        return Screen::Menu;
+    }
+    unlocked_home_from(st)
+}
+
 /// After roster sync updates session features: may they remain on `screen`?
 /// Lock / DeviceSetup / Onboard / ClientPair are never bounced.
 fn session_may_stay_on(screen: Screen, st: &AppState) -> bool {

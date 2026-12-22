@@ -396,6 +396,39 @@ choose_icon	Выбрать значок
 choose_logo	Выбрать логотип
 clear_icon	Убрать значок
 clear_photo	Удалить фото
+fp_from_device	С моего устройства
+fp_food_photos	Фото блюд
+fp_help	Фото 1459 блюд прямо в приложении: интернет не нужен. Нажмите на одно, чтобы поставить его этому товару; оно станет собственным фото вашего магазина.
+fp_search	Поиск фото блюд
+fp_all	Все
+fp_none	Ни одно фото не подходит. Попробуйте другое слово или категорию.
+fp_close	Закрыть фото блюд
+fp_picked	Фото выбрано: {name}. Сохраните товар, чтобы оставить его.
+fp_cat_indian_mains	Индийские основные блюда
+fp_cat_indian_breads	Индийский хлеб
+fp_cat_indian_rice	Рис и бирьяни
+fp_cat_south_indian	Южноиндийская кухня
+fp_cat_street_food_chaat	Уличная еда и чаат
+fp_cat_snacks	Закуски
+fp_cat_indo_chinese	Индо-китайская кухня
+fp_cat_indian_sweets	Индийские сладости
+fp_cat_breakfast	Завтрак
+fp_cat_hot_beverages	Горячие напитки
+fp_cat_cold_beverages	Холодные напитки
+fp_cat_bakery_cafe	Пекарня и кафе
+fp_cat_desserts	Десерты
+fp_cat_ice_cream	Мороженое
+fp_cat_fast_food	Фастфуд
+fp_cat_pizza_pasta	Пицца и паста
+fp_cat_soups_salads	Супы и салаты
+fp_cat_sides_dips	Гарниры и соусы
+fp_cat_chinese	Китайская кухня
+fp_cat_thai_asian	Тайская и азиатская
+fp_cat_japanese	Японская кухня
+fp_cat_continental	Континентальная кухня
+fp_cat_mexican	Мексиканская кухня
+fp_cat_middle_eastern	Ближневосточная кухня
+fp_cat_bar	Бар и коктейли
 copy_day_book_csv	Копировать CSV дневной книги
 copy_day_close	Копировать закрытие дня
 copy_items_csv	Копировать CSV позиций
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Открывается выбор фото…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Сначала сопрягите эту дополнительную кассу с устройством заведения
 msg_payment_qr_cleared	QR-код оплаты удалён
+msg_no_file_chooser_on_this_computer	На этом компьютере нет окна выбора файлов. Установите zenity или используйте фото блюд.
 msg_photo_selected	Фото выбрано: {file}
 msg_pick_a_category_first	Сначала выберите категорию
 msg_pick_a_party_first_parties	Сначала выберите сторону (вкладка «Стороны»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Магазин вернулся из Khaynjo Cloud: за�
 msg_cloud_restore_other_device	Этот магазин ещё открыт на другом устройстве. Пока то устройство не остановится, это только получает его изменения.
 msg_cloud_restore_downloading	Загрузка магазина из Khaynjo Cloud…
 msg_cloud_restore_has_books	У этого магазина здесь уже есть свои книги учёта, поэтому восстановить в него другой магазин нельзя.
+cloud_other_accounts_shop	Этот магазин принадлежит {owner}. Вы вошли как {user}, поэтому здесь ничего не изменилось. Чтобы открыть магазин для {user}: {back}, затем {create} или {restore}.
+cloud_another_account	другому аккаунту Khaynjo
+msg_cloud_link_dropped	Облачная копия этого магазина принадлежит другому аккаунту Khaynjo, поэтому магазин отвязан от {user}. В магазине ничего не изменилось.
+msg_cloud_other_accounts_copy	Облачная копия этого магазина принадлежит другому аккаунту Khaynjo, поэтому ничего не сохранено.
 cloud_copy_heading	Копия в облаке
 cloud_copy_help	Только владелец, на Server магазина. Это меняет только копию в облаке; это устройство хранит всё. Очистка истории удаляет продажи, книги и движения склада до даты и сохраняет начальные остатки по складу и долгам. Налоговый закон может требовать хранить записи годами (в Индии обычно 6–8): сначала сделайте резервную копию.
 cloud_clear_date_ph	Очистить историю в облаке до (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Отменено
 view_no_items	В копии в облаке пока нет товаров.
 view_no_category	Без категории
 msg_view_reading	Читаем из облака…
+bw_name	Имя
+bw_bill_no	Счёт №
+bw_date	Дата
+bw_cashier	Кассир
+bw_table	Стол
+bw_item	Наименование
+bw_qty	Кол-во
+bw_price	Цена
+bw_amount	Сумма
+bw_total_qty	Общее кол-во
+bw_sub_total	Подытог
+bw_grand_total	Итого к оплате
+bw_total	Итого
+bw_thanks	Спасибо
+bw_tax_invoice	СЧЁТ-ФАКТУРА
+bw_cash_memo	ТОВАРНЫЙ ЧЕК
+bw_fssai	Лицензия FSSAI №: {no}
+bw_invoice_no	Счёт-фактура №: {no}
+bw_phone	Телефон: {phone}
+bw_type	Тип счёта: {kind}
+bw_order	Заказ: {kind}
+bw_counter	Стойка
+bw_dine_in	В зале
+bw_takeaway	С собой
+bw_delivery	Доставка
+bw_lane_tax_invoice	Счёт-фактура
+bw_lane_cash_memo	Товарный чек
+bw_applied	Начислено
+bw_round	Округление
+bw_taxable_value	Облагаемая сумма
+bw_subtotal	Подытог
+bw_service	Обслуживание
+bw_tax_inclusive	(включая {tax})
+bw_discount	Скидка −{amount} ({reason})
+bw_paid_change	Оплачено {paid} · Сдача {change}
+bw_tip	Чаевые {amount} (спасибо)
+bw_upi	UPI: {vpa}
+bw_scheme	Акция: {name}
+bw_end	— Конец счёта —
+bw_pay_cash	Наличные
+bw_pay_card	Карта
+bw_pay_bank	Банк
+bw_pay_credit	В кредит
+bw_pay_split	Раздельно Наличные+{digital}
+bw_nc	Бесплатно
+bw_tax_in_total	{tax} включён в эту сумму
+bw_tax_plus_charges	Без {tax} + сборы
+till_customer_ph	Имя клиента
+till_customers_none_yet	Сохранённых клиентов пока нет — введите имя выше.
+till_customers_tap_pick	Нажмите «Выбрать», чтобы взять сохранённого клиента.
+mark_unavailable	Отметить как недоступное
+msg_counter_order_back	Ваш незавершённый заказ на кассе возвращён
+recent_activity	Последние действия
+recent_activity_none	Пока ничего
+act_bill_paid	Счёт оплачен
+act_bill_cancelled	Счёт отменён
+act_refund	Возврат
+act_bill_changed	Счёт изменён
+act_bill_printed	Счёт напечатан
+act_kot_sent	Отправлено на кухню
+act_kot_changed	Кухонный талон обновлён
+act_dish_added	Блюдо добавлено
+act_dish_removed	Блюдо удалено
+act_menu_changed	Меню изменено
+act_signed_in	Вход выполнен
+act_pin_changed	PIN или пароль заданы
+act_staff_changed	Персонал изменён
+act_table_changed	Заказ стола обновлён
+act_stock_changed	Запасы изменены
+act_day_closed	День закрыт
+act_money	Деньги записаны
+act_rewards	Баллы, кошелёк или ваучер
+act_bookings	Бронь обновлена
+act_history_cleared	Старая история очищена
+act_settings	Настройки изменены
+act_other	Другое изменение
+shop_id_line	ID магазина: {id}
+settings_grp_shop	Ваш магазин
+settings_grp_selling	Продажи
+settings_grp_printing	Печать
+settings_grp_people	Люди
+settings_grp_devices	Устройства и данные
+settings_grp_cloud	Сообщения и облако
+settings_side_menu	Боковая панель: какие экраны показывать и их порядок
+settings_side_menu_title	Боковая панель

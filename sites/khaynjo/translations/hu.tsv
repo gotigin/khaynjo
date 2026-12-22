@@ -192,11 +192,24 @@ shop_cart	Kosár
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	Fizetés
 shop_clear	Ürítés
-shop_checkout_hint	A fizetés előbb bejelentkezteti a Fiók oldalon, majd elindítja a fizetést.
+shop_checkout_next	A fizetés a Fiók oldalon folytatódik, ahol megnyílik a fizetési ablak.
+shop_state_checking	Ellenőrizzük, hogy be van-e jelentkezve…
+shop_state_sign_in	A vásárláshoz jelentkezzen be ugyanazzal a Khaynjo-fiókkal, amelyet az üzlete alkalmazása használ (az alkalmazásban: Beállítások → Khaynjo-fiók).
+shop_sign_in	Bejelentkezés a vásárláshoz
+shop_other_account	Másik fiók használata
+shop_state_loading	Üzletei betöltése…
+shop_state_load_failed	Üzleteit nem sikerült betölteni. Ellenőrizze az internetkapcsolatot, és próbálja újra.
+shop_try_again	Próbálja újra
+shop_need_shop_steps	A felhő megvásárlásához az üzletének először léteznie kell a Khaynjo alkalmazásban. Az üzlete eszközén nyissa meg az alkalmazást, és nyomja meg a „Új szerver létrehozása” gombot, ha még nincs ott üzlet beállítva. Ezután nyissa meg a Beállítások → Khaynjo-fiók menüt, és jelentkezzen be ezzel a fiókkal. Ezután az üzlete itt megjelenik.
+shop_id_label	Üzletazonosító
+shop_check_again	Újra ellenőrzés
+shop_state_pick	Válassza ki az üzletet, amelyért fizet.
+shop_state_sent_not_yours	Az alkalmazásból küldött üzlet nincs ehhez a fiókhoz kapcsolva. Válassza ki lent az egyik üzletét, vagy használja azt a fiókot, amellyel az alkalmazás bejelentkezik.
+shop_pay_for	Fizetendő üzlet
+shop_choose_shop	Válasszon üzletet…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	Felhőcsomagok
 shop_quota_label	Kvóta (GB)
-shop_books_id	Könyvek id
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	Élő felhő · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	A fizetés bezárult — nem történt fizetés. Az előfiz
 acct_checkout_failed	A fizetés nem sikerült
 acct_err_cloud_unreachable	A felhőszolgáltatás nem érhető el. Ellenőrizze az internetkapcsolatot, és próbálja újra.
 acct_err_signed_out	A bejelentkezése lejárt. Jelentkezzen be újra, majd próbálja újra.
-acct_err_shop_not_linked	Ez a bolt még nincs a felhőhöz kapcsolva. Az alkalmazásban nyissa meg a Beállítások → Khaynjo-fiók menüt, jelentkezzen be ott, majd próbálja újra.
 acct_err_shop_other_account	Ez a bolt egy másik fiókhoz van kapcsolva. A fizetéshez jelentkezzen be azzal a fiókkal.
-acct_err_shop_missing	Ez az oldal nem tudja, melyik boltért kell fizetni. Válassza ki a boltot a Fiók oldal Saját boltjai részében, vagy nyomja meg a Felhőbolt gombot az alkalmazásban (Beállítások → Khaynjo-fiók).
-shop_err_not_shop_id	A(z) „{typed}” nem bolt-azonosító.
 acct_err_offer_gone	Ez az ajánlat megváltozott. Töltse be újra az oldalt, és válasszon újra.
 acct_err_out_of_range	Ez a tárhelyméret nem vásárolható meg. Válasszon újra a Bolt oldalon.
 acct_err_payment_service	A fizetést nem sikerült elindítani. Próbálja újra néhány perc múlva.
 acct_shops_heading	Saját boltjai
-acct_shops_none	Ehhez a fiókhoz még nincs bolt kapcsolva. A Khaynjo alkalmazásban nyissa meg a Beállítások → Khaynjo-fiók menüt, és jelentkezzen be ott.
 acct_shop_unnamed	{id} bolt
 acct_shop_buy	Felhő vásárlása vagy megújítása
 acct_shop_grace	{plan} · lejárt: {date} · még rövid ideig szinkronizál — újítsa meg, hogy megtartsa

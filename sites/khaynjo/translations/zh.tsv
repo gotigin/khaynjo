@@ -192,11 +192,24 @@ shop_cart	购物车
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	结账
 shop_clear	清空
-shop_checkout_hint	结账会先在“账户”页为您登录，然后开始付款。
+shop_checkout_next	结账将在你的账户页面继续，支付窗口会在那里打开。
+shop_state_checking	正在检查你是否已登录…
+shop_state_sign_in	购买前，请使用你店铺 App 所用的同一个 Khaynjo 账户登录（在 App 中：设置 → Khaynjo 账户）。
+shop_sign_in	登录后购买
+shop_other_account	使用其他账户
+shop_state_loading	正在加载你的店铺…
+shop_state_load_failed	无法加载你的店铺。请检查网络连接后重试。
+shop_try_again	重试
+shop_need_shop_steps	要购买云服务，你的店铺必须先在 Khaynjo App 中创建。请在店铺设备上打开 App，如果还没有设置店铺，请点按“创建新服务器”。然后打开 设置 → Khaynjo 账户，并用此账户登录。之后你的店铺就会显示在这里。
+shop_id_label	店铺 ID
+shop_check_again	重新检查
+shop_state_pick	请选择要付款的店铺。
+shop_state_sent_not_yours	App 发送的店铺未关联到此账户。请在下方选择你的一家店铺，或使用 App 登录的账户。
+shop_pay_for	付款店铺
+shop_choose_shop	选择店铺…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	云套餐
 shop_quota_label	配额（GB）
-shop_books_id	书籍编号
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	直播云·{gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	结账已关闭——未完成付款。您的套餐保持�
 acct_checkout_failed	结账失败
 acct_err_cloud_unreachable	无法连接云服务。请检查网络连接后重试。
 acct_err_signed_out	您的登录已过期。请重新登录后再试。
-acct_err_shop_not_linked	此商店尚未关联到云端。请在应用中打开“设置 → Khaynjo 账户”并在那里登录，然后重试。
 acct_err_shop_other_account	此商店已关联到另一个账户。请使用该账户登录后为其付款。
-acct_err_shop_missing	此页面不知道要为哪个商店付款。请在账户页面的“您的商店”下选择商店，或在应用中点按“云商店”（设置 → Khaynjo 账户）。
-shop_err_not_shop_id	“{typed}”不是店铺 ID。
 acct_err_offer_gone	此优惠已变更。请重新加载页面并重新选择。
 acct_err_out_of_range	无法购买这个空间大小。请在商店页面重新选择。
 acct_err_payment_service	无法发起付款。请几分钟后重试。
 acct_shops_heading	您的商店
-acct_shops_none	此账户尚未关联任何商店。请在 Khaynjo 应用中打开“设置 → Khaynjo 账户”并在那里登录。
 acct_shop_unnamed	商店 {id}
 acct_shop_buy	购买或续订云服务
 acct_shop_grace	{plan} · 已于 {date} 结束 · 仍会短暂同步 — 续订以保留

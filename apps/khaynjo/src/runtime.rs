@@ -213,6 +213,14 @@ fn deliver_cloud_auth_answer(n: u64, answer: CloudOnce) {
     }
 }
 
+/// The lock screen shows a sign-in held for the Owner's PIN
+/// (`paint_held_cloud_sign_in`): `sync_chrome` repaints the sign-in rows
+/// once it is linked, dropped or expired.
+fn held_cloud_sign_in_shown() -> &'static std::sync::atomic::AtomicBool {
+    static SHOWN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    &SHOWN
+}
+
 fn cloud_auth_progress() -> &'static Mutex<String> {
     static SLOT: OnceLock<Mutex<String>> = OnceLock::new();
     SLOT.get_or_init(|| Mutex::new(String::new()))
@@ -548,6 +556,17 @@ fn run_cloud_sync_round(path: &Path) -> Result<bool, String> {
         return Ok(false);
     }
     let report = cloud_sync::bilateral_catch_up(&store, &session.id_token, true, false)?;
+    if report.link_dropped {
+        // The shop was linked to an account the cloud does not keep it
+        // under: the round dropped that link. Said once, then the loop has
+        // nothing to follow until the shop's own account signs in.
+        forget_cloud_plan_line(path);
+        if let Some(why) = report.other_account {
+            remember_cloud_sync_line(path, why.clone());
+            post_cloud_sync_note(Err(why));
+        }
+        return Ok(true);
+    }
     if cloud_auth::load_session(path).is_none() {
         // Signed out on this device while the round ran: no line, no toast.
         return Ok(false);
@@ -699,8 +718,10 @@ fn backup_job(db_path: PathBuf, dest: PathBuf) {
             } else {
                 Store::open_path(&db_path).and_then(|s| s.backup_to(&dest).map(|()| dest))
             };
-            *backup_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             backup_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *backup_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -800,8 +821,10 @@ fn restore_job(base: PathBuf, db_path: PathBuf, backup: PathBuf, before: PathBuf
                 drop(store);
                 Ok((backup, before))
             })();
-            *restore_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             restore_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *restore_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -841,8 +864,10 @@ fn backup_copy_job(db_path: PathBuf, dest: PathBuf, suggested_name: String) {
                 Store::open_path(&db_path)
                     .and_then(|s| s.backup_to(&dest).map(|()| (dest, suggested_name)))
             };
-            *backup_copy_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             backup_copy_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *backup_copy_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -881,8 +906,10 @@ fn backup_copy_write_job(file: PathBuf, target: String) {
                 }
             };
             let _ = std::fs::remove_file(&file);
-            *backup_copy_write_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             backup_copy_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *backup_copy_write_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -971,8 +998,10 @@ fn csv_import_job(db_path: PathBuf, path: PathBuf, parties: bool) {
                 }
                 Ok(msg)
             })();
-            *csv_import_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             csv_import_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *csv_import_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -1012,6 +1041,54 @@ fn shelf_mat_cancel_poll() -> bool {
     shelf_mat_cancel().load(std::sync::atomic::Ordering::SeqCst)
 }
 
+/// The last commit that held the template shelf (`apps/khaynjo/assets/items`)
+/// before it left the app on 2026-12-21. The repository is public, so a
+/// dish still pointing at a shelf photo the device no longer has gets that
+/// one file from here: no photo set ships with the app again.
+const SHELF_SOURCE_BASE: &str = "https://raw.githubusercontent.com/gotigin/khaynjo/ac06d381c1c6a48ba9d2e21d5405222fb08977b5/apps/khaynjo/assets/items/";
+
+/// The largest shelf photo is ~0.5 MB; anything far bigger is not one.
+const SHELF_PHOTO_MAX_BYTES: u64 = 4 * 1024 * 1024;
+
+/// One shelf photo's bytes (`rel` like `snacks/paneer-65.webp`), or `None`
+/// when offline or it is not a WebP. Runs on the shelf job's thread.
+fn fetch_shelf_photo(rel: &str) -> Option<Vec<u8>> {
+    if !menu_images::is_shelf_rel_path(rel) {
+        return None;
+    }
+    // KHAYNJO_SHELF_SOURCE: another copy of the shelf (a test server).
+    let base = std::env::var("KHAYNJO_SHELF_SOURCE").unwrap_or_else(|_| SHELF_SOURCE_BASE.to_string());
+    let resp = ureq::AgentBuilder::new()
+        .timeout_connect(std::time::Duration::from_secs(5))
+        .timeout(std::time::Duration::from_secs(30))
+        .build()
+        .get(&format!("{base}{rel}"))
+        .call()
+        .ok()?;
+    let mut bytes = Vec::new();
+    std::io::Read::read_to_end(
+        &mut std::io::Read::take(resp.into_reader(), SHELF_PHOTO_MAX_BYTES),
+        &mut bytes,
+    )
+    .ok()?;
+    (bytes.len() >= 12 && &bytes[..4] == b"RIFF" && &bytes[8..12] == b"WEBP").then_some(bytes)
+}
+
+/// Start the shelf job once per books per run when they still hold `shelf:`
+/// photos. Called from every sync, so every way a shop opens (start-up,
+/// switching shops, a restore, a new shop) is covered on every platform; the
+/// start-up open on desktop never reached the old call in `ensure_store`.
+fn kick_shelf_photos_once(db_path: &Path, has_shelf: impl FnOnce() -> bool) {
+    static SEEN: OnceLock<Mutex<std::collections::HashSet<PathBuf>>> = OnceLock::new();
+    let seen = SEEN.get_or_init(|| Mutex::new(std::collections::HashSet::new()));
+    if heavy_books_job() || !seen.lock().unwrap().insert(db_path.to_path_buf()) {
+        return;
+    }
+    if has_shelf() {
+        shelf_materialize_job(db_path.to_path_buf());
+    }
+}
+
 /// Materialise `shelf:…` photos (templates removed 2026-12-21: shops set up
 /// before keep their shelf photos as their own) into `item_images` off the UI
 /// thread.
@@ -1026,11 +1103,14 @@ fn shelf_materialize_job(db_path: PathBuf) {
     let _ = std::thread::Builder::new()
         .name("khaynjo-shelf-mat".into())
         .spawn(move || {
-            let result = Store::open_path(&db_path).and_then(|s| s.materialize_shelf_photos());
+            let result = Store::open_path(&db_path)
+                .and_then(|s| s.materialize_shelf_photos_with(&fetch_shelf_photo));
             store::set_import_progress_notify(None);
             store::set_import_cancel_check(None);
-            *shelf_mat_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             shelf_mat_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *shelf_mat_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -1518,8 +1598,10 @@ fn aggregator_import_job(db_path: PathBuf) {
                 let n = store.import_aggregator_orders_drop_file()?;
                 Ok(format!("Imported {n} aggregator order(s) into the inbox"))
             })();
-            *aggregator_import_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             aggregator_import_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *aggregator_import_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });
@@ -1575,8 +1657,10 @@ fn diag_export_job(for_send: bool) {
                 }
                 Ok((paths, for_send))
             })();
-            *diag_export_once().lock().unwrap() = Some(result);
+            // Not busy before the result is posted: the wake that takes it
+            // paints the job's row as ended (Cancel and progress line gone).
             diag_export_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *diag_export_once().lock().unwrap() = Some(result);
             clear_books_work_status();
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         });

@@ -2171,6 +2171,11 @@ pub enum BillMetaEmpty {
     OmitWhenEmpty,
 }
 
+/// The bill's customer line when the bill has no customer: left out.
+fn customer_line_empty_default() -> BillMetaEmpty {
+    BillMetaEmpty::OmitWhenEmpty
+}
+
 /// Cap so the fixed Bill/KOT line pick rows can still show every custom line.
 pub const BILL_CUSTOM_MAX: usize = 6;
 pub const KOT_CUSTOM_MAX: usize = 5;
@@ -2485,7 +2490,11 @@ pub struct BillSlipFormat {
     #[serde(default)]
     pub label_table: String,
     /// When Customer has no guest name.
-    #[serde(default, skip_serializing_if = "BillMetaEmpty::is_default")]
+    /// No line for a walk-in (no customer) unless the shop asks for a
+    /// blank "Name:" to write in. Saved always, so a shop's own choice is
+    /// kept; a format saved before 2026-12-22 has no value here and takes
+    /// the new default (it printed an empty "Name:" on every walk-in bill).
+    #[serde(default = "customer_line_empty_default")]
     pub empty_customer: BillMetaEmpty,
     #[serde(default, skip_serializing_if = "BillMetaEmpty::is_default")]
     pub empty_bill_no: BillMetaEmpty,
@@ -2717,6 +2726,41 @@ fn default_bill_header_amount() -> String {
 
 const BILL_HEADER_LABEL_MAX: usize = 24;
 
+/// `fmt` with its built-in words in `lang` (the shop's language): each
+/// label still blank or still the product's English default reads in that
+/// language; a label the shop typed stays exactly as typed.
+pub fn bill_in_language(fmt: &BillSlipFormat, lang: &str) -> BillSlipFormat {
+    let mut out = fmt.clone();
+    if lang == "en" {
+        return out;
+    }
+    let word = |key: &str| crate::locale::bill_word(lang, key, &[]);
+    let pick = |label: &mut String, english: &[&str], key: &str| {
+        let typed = label.trim();
+        if typed.is_empty() || english.contains(&typed) {
+            *label = word(key);
+        }
+    };
+    pick(&mut out.label_customer, &["Name"], "bw_name");
+    pick(&mut out.label_bill_no, &["Bill No.", "Bill No"], "bw_bill_no");
+    pick(&mut out.label_time, &["Date"], "bw_date");
+    pick(&mut out.label_cashier, &["Cashier"], "bw_cashier");
+    pick(&mut out.label_table, &["Table"], "bw_table");
+    pick(&mut out.item_header_item, &["Item"], "bw_item");
+    pick(&mut out.item_header_qty, &["Qty.", "Qty"], "bw_qty");
+    pick(&mut out.item_header_price, &["Price"], "bw_price");
+    pick(&mut out.item_header_amount, &["Amount"], "bw_amount");
+    pick(&mut out.total_qty_label, &["Total Qty"], "bw_total_qty");
+    pick(&mut out.total_subtotal_label, &["Sub Total"], "bw_sub_total");
+    pick(&mut out.total_grand_label, &["Grand Total"], "bw_grand_total");
+    pick(&mut out.total_paid_label, &["Total"], "bw_total");
+    // A blank footer prints nothing; only the product's "Thanks" turns.
+    if out.footer.trim() == "Thanks" {
+        out.footer = word("bw_thanks");
+    }
+    out
+}
+
 fn scrub_bill_header_label(raw: &str, fallback: &str) -> String {
     let t: String = raw.chars().take(BILL_HEADER_LABEL_MAX).collect();
     let t = t.trim().to_string();
@@ -2792,7 +2836,7 @@ impl Default for BillSlipFormat {
             label_time: String::new(),
             label_cashier: String::new(),
             label_table: String::new(),
-            empty_customer: BillMetaEmpty::AlwaysShow,
+            empty_customer: customer_line_empty_default(),
             empty_bill_no: BillMetaEmpty::AlwaysShow,
             empty_time: BillMetaEmpty::AlwaysShow,
             empty_cashier: BillMetaEmpty::AlwaysShow,
@@ -4607,6 +4651,39 @@ mod kot_slip_format_tests {
     /// format fills its content width; the directive carries each shown
     /// column in print order, in the print's dots (docs/PRINTER.md "Item
     /// columns").
+    /// A bill sent on WhatsApp is the shop's own bill on A4 pages (owner,
+    /// 2026-12-22: it was a 58 mm strip with its columns on top of each
+    /// other): a page-wide bill as set up, a roll bill laid across the page,
+    /// a long bill going on to a second page, the rupee and Indic scripts
+    /// drawn.
+    #[test]
+    fn a_whatsapp_bill_is_the_shops_bill_on_a4() {
+        let a4 = |pdf: &[u8]| {
+            let t = String::from_utf8_lossy(pdf).into_owned();
+            assert!(pdf.starts_with(b"%PDF-"), "not a PDF");
+            assert!(t.contains("/MediaBox [0 0 595.28 841.89]"), "A4");
+            t.matches("/Type /Page ").count()
+        };
+        let base = PrintFormat::standard_portrait();
+        let page = BillSlipFormat::default().clamped();
+        assert_eq!(page.shown_content_width_mm(), 210, "the default bill is page-wide");
+        assert_eq!(bill_pdf_format(&page), page, "a page bill is drawn as set up");
+        let mut roll = BillSlipFormat::default();
+        roll.content_width_mm = 80;
+        let roll = roll.clamped();
+        let wide = bill_pdf_format(&roll);
+        assert_eq!(wide.shown_content_width_mm(), 210, "a roll bill goes across the page");
+        assert_eq!(wide.item_columns(), BillItemColumns::filling(210));
+        assert_eq!(wide.title, roll.title, "the rest is the shop's own");
+        let mut text = String::new();
+        append_bill_field(&mut text, &page, BillStyleField::Shop, "राधे भोजनालय", false);
+        append_bill_like(&mut text, &page, BillStyleField::Items, "पनीर\t2\t₹40.00\t₹80.00", false);
+        let short = bill_pdf(&text, &page, &base);
+        assert_eq!(a4(&short), 1);
+        let long = format!("{text}{}", "Dal\t1\t₹20.00\t₹20.00\n".repeat(120));
+        assert!(a4(&bill_pdf(&long, &page, &base)) > 1, "a long bill goes on to more A4 pages");
+    }
+
     #[test]
     fn bill_item_columns_ride_the_slip_to_the_raster() {
         use crate::receipt_raster::LineColumns;
@@ -9027,6 +9104,65 @@ fn os_document_pdf(
     crate::slip_pdf::slip_pdf(own.printable_mm(), &pages, px_per_mm)
 }
 
+/// A4, the page a bill sent as a PDF (WhatsApp) is laid on, mm.
+const BILL_PDF_PAGE_MM: (f64, f64) = (210.0, 297.0);
+/// White paper around the bill on that page, mm on each side.
+const BILL_PDF_MARGIN_MM: f64 = 10.0;
+/// A bill set up narrower than this (a printer roll: 58 / 80 / 112 mm) is
+/// laid across the page instead, so the PDF reads like a page bill.
+const BILL_PDF_ROLL_MAX_MM: u32 = 148;
+
+/// The bill format a PDF bill is drawn with: the shop's own (fields,
+/// labels, styles, columns), and for a bill set up for a printer roll the
+/// same bill across a page, its item columns filling that width.
+pub fn bill_pdf_format(fmt: &BillSlipFormat) -> BillSlipFormat {
+    let mut out = fmt.clone();
+    if out.shown_content_width_mm() < BILL_PDF_ROLL_MAX_MM {
+        out.content_width_mm = 210;
+        out.item_columns = Some(BillItemColumns::filling(210));
+    }
+    out
+}
+
+/// A bill as a PDF on A4 pages, for WhatsApp: `text` is the receipt as
+/// [`bill_pdf_format`] wrote it (with its line marks), drawn exactly as the
+/// bill preview and the Bill printer draw it — `base` is the Bill print
+/// format (type size, side) — at its real size, top centre, a long bill
+/// going on to the next page between lines.
+pub fn bill_pdf(text: &str, fmt: &BillSlipFormat, base: &PrintFormat) -> Vec<u8> {
+    let metrics = metrics_at_content_mm(base, fmt.shown_content_width_mm());
+    let (px, w, h) = slip_page_gray(text, &metrics, false);
+    let slip = image::GrayImage::from_raw(w, h, px)
+        .unwrap_or_else(|| image::GrayImage::from_pixel(1, 1, image::Luma([255])));
+    let (page_w, page_h) = BILL_PDF_PAGE_MM;
+    let area = (page_w - 2.0 * BILL_PDF_MARGIN_MM, page_h - 2.0 * BILL_PDF_MARGIN_MM);
+    // A page-wide bill is a little wider than the room inside the margins:
+    // it is drawn that much smaller, never cut.
+    let content_mm = os_document_content_mm(&metrics).min(area.0);
+    let sheet = crate::os_paper::Sheet {
+        width_mm: area.0,
+        length_mm: area.1,
+        margins_mm: [0.0; 4],
+        area_mm: area,
+    };
+    let lay = crate::os_paper::Lay { landscape: false, place: crate::os_paper::Place::new(0, 1) };
+    let (parts, px_per_mm) = crate::os_paper::os_document_sheets(&slip, content_mm, &sheet, lay);
+    let margin = (BILL_PDF_MARGIN_MM * px_per_mm).round() as u32;
+    let pages: Vec<image::GrayImage> = parts
+        .iter()
+        .map(|part| {
+            let mut page = image::GrayImage::from_pixel(
+                part.width() + 2 * margin,
+                part.height() + margin,
+                image::Luma([255]),
+            );
+            image::imageops::replace(&mut page, part, i64::from(margin), i64::from(margin));
+            page
+        })
+        .collect();
+    crate::slip_pdf::slip_pdf(BILL_PDF_PAGE_MM, &pages, px_per_mm)
+}
+
 /// The upright slip's width and inked length on paper, mm.
 pub fn slip_mm(slip: &image::GrayImage, content_mm: f64) -> (f64, f64) {
     let (w, h) = slip.dimensions();
@@ -9882,6 +10018,30 @@ pub fn with_test_printers<R>(cfg: DevicePrinters, f: impl FnOnce() -> R) -> R {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A walk-in bill has no empty "Name:" line unless the shop asks for
+    /// one; a bill with a customer still names them; a shop's saved choice
+    /// stays as saved.
+    #[test]
+    fn walk_in_bills_have_no_empty_name_line() {
+        let fmt = BillSlipFormat::default();
+        assert_eq!(fmt.format_meta_line(BillStyleField::Customer, ""), None);
+        let named = fmt.format_meta_line(BillStyleField::Customer, "Ravi").unwrap();
+        assert!(named.ends_with(": Ravi"), "{named}");
+
+        let mut always = BillSlipFormat::default();
+        always.empty_customer = BillMetaEmpty::AlwaysShow;
+        let json = serde_json::to_string(&always).unwrap();
+        let back: BillSlipFormat = serde_json::from_str(&json).unwrap();
+        assert_eq!(back.empty_customer, BillMetaEmpty::AlwaysShow, "the shop's choice was lost");
+        assert!(back.format_meta_line(BillStyleField::Customer, "").unwrap().ends_with(':'));
+
+        // A format saved before the change has no value: new default.
+        let mut old: serde_json::Value = serde_json::to_value(&always).unwrap();
+        old.as_object_mut().unwrap().remove("empty_customer");
+        let old: BillSlipFormat = serde_json::from_value(old).unwrap();
+        assert_eq!(old.format_meta_line(BillStyleField::Customer, ""), None);
+    }
 
     #[test]
     fn unit_tests_never_reach_the_os_printer() {

@@ -396,6 +396,39 @@ choose_icon	Zgjidh ikonën
 choose_logo	Zgjidh logon
 clear_icon	Pastro ikonën
 clear_photo	Pastro foton
+fp_from_device	Nga pajisja ime
+fp_food_photos	Foto ushqimesh
+fp_help	Foto të 1.459 gatimeve, brenda aplikacionit: s'ka nevojë për internet. Prekni një për ta vënë te ky artikull; bëhet foto e dyqanit tuaj.
+fp_search	Kërko foto ushqimesh
+fp_all	Të gjitha
+fp_none	Asnjë foto nuk përputhet. Provoni një fjalë ose kategori tjetër.
+fp_close	Mbyll fotot e ushqimeve
+fp_picked	Foto u zgjodh: {name}. Ruajeni artikullin për ta mbajtur.
+fp_cat_indian_mains	Gatime kryesore indiane
+fp_cat_indian_breads	Bukë indiane
+fp_cat_indian_rice	Oriz dhe biryani
+fp_cat_south_indian	Indi jugore
+fp_cat_street_food_chaat	Ushqim rruge dhe chaat
+fp_cat_snacks	Meze
+fp_cat_indo_chinese	Indo-kineze
+fp_cat_indian_sweets	Ëmbëlsira indiane
+fp_cat_breakfast	Mëngjes
+fp_cat_hot_beverages	Pije të ngrohta
+fp_cat_cold_beverages	Pije të ftohta
+fp_cat_bakery_cafe	Furrë buke dhe kafe
+fp_cat_desserts	Ëmbëlsira
+fp_cat_ice_cream	Akullore
+fp_cat_fast_food	Ushqim i shpejtë
+fp_cat_pizza_pasta	Pica dhe makarona
+fp_cat_soups_salads	Supa dhe sallata
+fp_cat_sides_dips	Garniturat dhe salcat
+fp_cat_chinese	Kineze
+fp_cat_thai_asian	Tajlandeze dhe aziatike
+fp_cat_japanese	Japoneze
+fp_cat_continental	Kontinentale
+fp_cat_mexican	Meksikane
+fp_cat_middle_eastern	Lindja e Mesme
+fp_cat_bar	Bar dhe koktejle
 copy_day_book_csv	Kopjo CSV e librit të ditës
 copy_day_close	Kopjo mbylljen e ditës
 copy_items_csv	Kopjo CSV e artikujve
@@ -901,8 +934,8 @@ locked_word	I kyçur
 set_owner_pin	VENDOS PIN-IN E PRONARIT
 enter_owner_passcode	VENDOS KODIN E PRONARIT
 enter_staff_passcode	VENDOS KODIN E STAFIT
-pin_hint_choose	Zgjidhni 4–12 shifra · Enter ose Zhblloko për të ruajtur
-pin_hint_new	PIN i ri i Pronarit me 4–12 shifra · Enter ose Zhblloko
+pin_hint_choose	Zgjidhni 4–12 shifra · Enter ose Ruaj
+pin_hint_new	PIN i ri i Pronarit me 4–12 shifra · Enter ose Ruaj
 pin_hint_shop_code	Pajisja e dyqanit · kodi i çiftimit {}
 pin_hint_books	Kjo pajisje mban librat
 pin_hint_paired	Kasa shtesë e çiftuar — zhbllokoni për të shitur
@@ -954,7 +987,7 @@ starting_pin_ph	PIN-i fillestar (4–12 shifra)
 station_name_ph	Emri i stacionit (p.sh. Tandoor, Skuqëse, I ftohtë)
 station_new_ph	Stacioni i kuzhinës (opsional, p.sh. Tandoor — krijohet nëse është i ri)
 table_name_ph	Emri i tavolinës (p.sh. Terasa 1, Banaku 2)
-tax_rate_ph	Emri ose % e normës së tatimit — Standard, E ulët, 0, 5, 12, 18, 20
+tax_rate_ph	Emri ose % e normës së tatimit — 5, 18
 to_code_ph	Te kodi (kg)
 uncleared_no_ph	E pabarazuar # sipër
 unit_cost_ph	Kostoja e njësisë
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Po hapet zgjedhësi i fotove…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Fillimisht çiftoni këtë kasë shtesë me pajisjen e dyqanit
 msg_payment_qr_cleared	QR-ja e pagesës u pastrua
+msg_no_file_chooser_on_this_computer	Ky kompjuter nuk ka zgjedhës skedarësh. Instaloni zenity, ose përdorni fotot e ushqimeve.
 msg_photo_selected	Fotoja u zgjodh: {file}
 msg_pick_a_category_first	Fillimisht zgjidhni një kategori
 msg_pick_a_party_first_parties	Fillimisht zgjidhni një palë (skeda «Palët»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Dyqani u kthye nga Khaynjo Cloud: u shkarkuan {n} ndryshi
 msg_cloud_restore_other_device	Ky dyqan është ende i hapur në një pajisje tjetër. Derisa ajo pajisje të ndalet, kjo vetëm merr ndryshimet e saj.
 msg_cloud_restore_downloading	Po shkarkohet dyqani nga Khaynjo Cloud…
 msg_cloud_restore_has_books	Ky dyqan ka tashmë librat e vet këtu, ndaj nuk mund të rikthehet një dyqan tjetër në të.
+cloud_other_accounts_shop	Ky dyqan i përket {owner}. U identifikuat si {user}, kështu që këtu nuk ndryshoi asgjë. Për të hapur një dyqan për {user}: {back}, pastaj {create} ose {restore}.
+cloud_another_account	një llogarie tjetër Khaynjo
+msg_cloud_link_dropped	Kopja në re e këtij dyqani i përket një llogarie tjetër Khaynjo, ndaj dyqani u shkëput nga {user}. Asgjë nuk ndryshoi në dyqan.
+msg_cloud_other_accounts_copy	Kopja në re e këtij dyqani i përket një llogarie tjetër Khaynjo, ndaj nuk u ruajt asgjë.
 cloud_copy_heading	Kopja në re
 cloud_copy_help	Vetëm pronari, në Server-in e dyqanit. Këto ndryshojnë vetëm kopjen në re; kjo pajisje i mban të gjitha. Pastrimi i historisë heq shitjet, librat dhe lëvizjet e stokut para datës dhe mban gjendjet fillestare për stokun dhe detyrimet. Ligji tatimor mund të kërkojë mbajtjen e regjistrave për vite (në Indi zakonisht 6–8): bëni fillimisht një kopje rezervë.
 cloud_clear_date_ph	Pastro historinë në re para (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Zhbërë
 view_no_items	Ende nuk ka artikuj në kopjen në re.
 view_no_category	Pa kategori
 msg_view_reading	Po lexohet nga reja…
+bw_name	Emri
+bw_bill_no	Nr. i faturës
+bw_date	Data
+bw_cashier	Arkëtari
+bw_table	Tavolina
+bw_item	Artikulli
+bw_qty	Sasia
+bw_price	Çmimi
+bw_amount	Shuma
+bw_total_qty	Sasia totale
+bw_sub_total	Nëntotali
+bw_grand_total	Totali i përgjithshëm
+bw_total	Totali
+bw_thanks	Faleminderit
+bw_tax_invoice	FATURË TATIMORE
+bw_cash_memo	KUPON ARKE
+bw_fssai	Nr. i licencës FSSAI: {no}
+bw_invoice_no	Nr. i faturës: {no}
+bw_phone	Telefoni: {phone}
+bw_type	Lloji i faturës: {kind}
+bw_order	Porosia: {kind}
+bw_counter	Banaku
+bw_dine_in	Në lokal
+bw_takeaway	Me vete
+bw_delivery	Dërgesë
+bw_lane_tax_invoice	Faturë tatimore
+bw_lane_cash_memo	Kupon arke
+bw_applied	Zbatuar
+bw_round	Rrumbullakimi
+bw_taxable_value	Vlera e tatueshme
+bw_subtotal	Nëntotali
+bw_service	Shërbimi
+bw_tax_inclusive	(përfshirë {tax})
+bw_discount	Zbritje −{amount} ({reason})
+bw_paid_change	Paguar {paid} · Kusuri {change}
+bw_tip	Bakshish {amount} (faleminderit)
+bw_upi	UPI: {vpa}
+bw_scheme	Skema: {name}
+bw_end	— Fundi i faturës —
+bw_pay_cash	Para në dorë
+bw_pay_card	Kartë
+bw_pay_bank	Bankë
+bw_pay_credit	Kredi
+bw_pay_split	E ndarë Para në dorë+{digital}
+bw_nc	Falas
+bw_tax_in_total	{tax} e përfshirë në këtë total
+bw_tax_plus_charges	Pa {tax} + tarifa
+till_customer_ph	Emri i klientit
+till_customers_none_yet	Ende nuk ka klientë të ruajtur — shkruani një emër më lart.
+till_customers_tap_pick	Prekni Zgjidh për të përdorur një klient të ruajtur.
+mark_unavailable	Shëno si të padisponueshme
+msg_counter_order_back	Porosia juaj e papërfunduar në banak u kthye
+recent_activity	Aktiviteti i fundit
+recent_activity_none	Asgjë ende
+act_bill_paid	Fatura u pagua
+act_bill_cancelled	Fatura u anulua
+act_refund	Rimbursim
+act_bill_changed	Fatura u ndryshua
+act_bill_printed	Fatura u shtyp
+act_kot_sent	U dërgua në kuzhinë
+act_kot_changed	Fleta e kuzhinës u përditësua
+act_dish_added	Pjata u shtua
+act_dish_removed	Pjata u hoq
+act_menu_changed	Menuja u ndryshua
+act_signed_in	U identifikua
+act_pin_changed	PIN ose fjalëkalimi u vendos
+act_staff_changed	Stafi u ndryshua
+act_table_changed	Porosia e tavolinës u përditësua
+act_stock_changed	Stoku u ndryshua
+act_day_closed	Dita u mbyll
+act_money	Para u regjistruan
+act_rewards	Pikë, portofol ose kupon
+act_bookings	Rezervimi u përditësua
+act_history_cleared	Historia e vjetër u pastrua
+act_settings	Cilësimet u ndryshuan
+act_other	Ndryshim tjetër
+shop_id_line	ID e dyqanit: {id}
+settings_grp_shop	Dyqani juaj
+settings_grp_selling	Shitja
+settings_grp_printing	Printimi
+settings_grp_people	Njerëzit
+settings_grp_devices	Pajisjet dhe të dhënat
+settings_grp_cloud	Mesazhet dhe reja
+settings_side_menu	Shiriti anësor: cilat ekrane shfaqen dhe radha e tyre
+settings_side_menu_title	Shiriti anësor

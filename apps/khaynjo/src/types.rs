@@ -854,13 +854,16 @@ fn floor_grid_width(cols: usize, scale: f64) -> f64 {
 }
 
 /// Scale that fills `viewport_w` with `cols` tiles (same aspect), clamped.
+/// Each tile gets its share of the row: dividing the whole row by one tile's
+/// width made every tile row-wide (clamped to the max zoom), so Auto drew
+/// three 490 px tiles in a 1090 px window and cut the last column off.
 fn floor_auto_scale_for(cols: usize, viewport_w: f64) -> f64 {
     let cols = cols.max(1) as f64;
     if !(viewport_w.is_finite() && viewport_w > 1.0) {
         return 1.0;
     }
     let usable = (viewport_w - (cols - 1.0) * FLOOR_TILE_GAP).max(1.0);
-    floor_zoom_clamp(usable / FLOOR_TILE_W)
+    floor_zoom_clamp(usable / cols / FLOOR_TILE_W)
 }
 
 fn floor_effective_scale(auto: bool, zoom: f64, cols: usize, viewport_w: f64) -> f64 {
@@ -1260,6 +1263,16 @@ impl ReportDayLens {
 /// bottom bar (slots are positions; which tab a slot shows comes from
 /// `AppState.nav_order`). Settings sections come first, as on the Settings
 /// list; they start hidden on the bars ([`nav_tab_default_hidden`]).
+/// The counter order being typed in on this device, saved so a restart
+/// brings it back ([`AppState::persist_counter_wip`]). `draft_id`: the
+/// parked draft it was resumed from, if any.
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+struct CounterWip {
+    snapshot: CounterDeskSnapshot,
+    #[serde(default)]
+    draft_id: Option<String>,
+}
+
 /// One row on the Drafts screen (open counter desk draft).
 #[derive(Clone, Debug)]
 struct CounterDraftCard {
@@ -1361,6 +1374,33 @@ fn nav_tab_for_settings_panel(panel: &str) -> Option<NavTab> {
 /// shop's bars look as before until the owner switches one on.
 fn nav_tab_default_hidden(tab: NavTab) -> bool {
     tab == NavTab::Team || nav_tab_settings_panel(tab).is_some()
+}
+
+/// The Settings home (owner, 2026-12-22): one card per group, its heading
+/// key and the sections it opens, in the order shown. Every Settings section
+/// and Team sits in exactly one card (`settings_groups_cover_every_section`).
+const SETTINGS_GROUPS: [(&str, &[NavTab]); 6] = [
+    ("settings_grp_shop", &[NavTab::SetBrand, NavTab::SetCountry, NavTab::SetLanguage]),
+    ("settings_grp_selling", &[NavTab::SetPickers, NavTab::SetUnits, NavTab::SetSelling]),
+    ("settings_grp_printing", &[NavTab::SetPrinters, NavTab::SetBill]),
+    ("settings_grp_people", &[NavTab::Team, NavTab::SetPrivacy]),
+    (
+        "settings_grp_devices",
+        &[NavTab::SetTills, NavTab::SetBackup, NavTab::SetDiag, NavTab::SetAlerts],
+    ),
+    ("settings_grp_cloud", &[NavTab::SetWhatsapp, NavTab::SetSms, NavTab::SetCloud]),
+];
+
+/// Cards side by side on the Settings home for a content `width`: three on
+/// a wide screen, two on a tablet, one on a phone.
+fn settings_group_columns(width: f64) -> usize {
+    if width >= 900.0 {
+        3
+    } else if width >= 560.0 {
+        2
+    } else {
+        1
+    }
 }
 
 /// Locale key of a nav item's label (rail, bottom bar, Settings list).

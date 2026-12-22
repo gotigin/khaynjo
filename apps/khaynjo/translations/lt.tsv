@@ -396,6 +396,39 @@ choose_icon	Rinktis piktogramą
 choose_logo	Rinktis logotipą
 clear_icon	Išvalyti piktogramą
 clear_photo	Išvalyti nuotrauką
+fp_from_device	Iš mano įrenginio
+fp_food_photos	Patiekalų nuotraukos
+fp_help	1 459 patiekalų nuotraukos programėlėje: interneto nereikia. Bakstelėkite vieną, kad ji būtų šiai prekei; ji taps jūsų parduotuvės nuotrauka.
+fp_search	Ieškoti patiekalų nuotraukų
+fp_all	Visos
+fp_none	Jokia nuotrauka netinka. Bandykite kitą žodį ar kategoriją.
+fp_close	Uždaryti patiekalų nuotraukas
+fp_picked	Nuotrauka pasirinkta: {name}. Išsaugokite prekę, kad ją išlaikytumėte.
+fp_cat_indian_mains	Indiški pagrindiniai patiekalai
+fp_cat_indian_breads	Indiška duona
+fp_cat_indian_rice	Ryžiai ir birijanis
+fp_cat_south_indian	Pietų Indijos
+fp_cat_street_food_chaat	Gatvės maistas ir čatas
+fp_cat_snacks	Užkandžiai
+fp_cat_indo_chinese	Indokiniški
+fp_cat_indian_sweets	Indiški saldumynai
+fp_cat_breakfast	Pusryčiai
+fp_cat_hot_beverages	Karšti gėrimai
+fp_cat_cold_beverages	Šalti gėrimai
+fp_cat_bakery_cafe	Kepykla ir kavinė
+fp_cat_desserts	Desertai
+fp_cat_ice_cream	Ledai
+fp_cat_fast_food	Greitas maistas
+fp_cat_pizza_pasta	Pica ir makaronai
+fp_cat_soups_salads	Sriubos ir salotos
+fp_cat_sides_dips	Garnyrai ir padažai
+fp_cat_chinese	Kiniški
+fp_cat_thai_asian	Tajų ir Azijos
+fp_cat_japanese	Japoniški
+fp_cat_continental	Kontinentiniai
+fp_cat_mexican	Meksikietiški
+fp_cat_middle_eastern	Artimųjų Rytų
+fp_cat_bar	Baras ir kokteiliai
 copy_day_book_csv	Kopijuoti dienos knygą CSV
 copy_day_close	Kopijuoti dienos uždarymą
 copy_items_csv	Kopijuoti prekes CSV
@@ -901,8 +934,8 @@ locked_word	Užrakinta
 set_owner_pin	NUSTATYTI SAVININKO PIN
 enter_owner_passcode	ĮVESKITE SAVININKO KODĄ
 enter_staff_passcode	ĮVESKITE PERSONALO KODĄ
-pin_hint_choose	Pasirinkite 4–12 skaitmenų · Enter arba Atrakinti, kad išsaugotumėte
-pin_hint_new	Naujas 4–12 skaitmenų Savininko PIN · Enter arba Atrakinti
+pin_hint_choose	Pasirinkite 4–12 skaitmenų · Enter arba Išsaugoti
+pin_hint_new	Naujas 4–12 skaitmenų Savininko PIN · Enter arba Išsaugoti
 pin_hint_shop_code	Parduotuvės įrenginys · susiejimo kodas {}
 pin_hint_books	Šis įrenginys laiko knygas
 pin_hint_paired	Papildoma kasa susieta — atrakinkite, kad parduotumėte
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Atidaromas nuotraukos pasirinkimas…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Pirmiausia susiekite šią papildomą kasą su parduotuvės įrenginiu
 msg_payment_qr_cleared	Mokėjimo QR pašalintas
+msg_no_file_chooser_on_this_computer	Šiame kompiuteryje nėra failų parinkiklio. Įdiekite zenity arba naudokite patiekalų nuotraukas.
 msg_photo_selected	Nuotrauka pasirinkta: {file}
 msg_pick_a_category_first	Pirmiausia pasirinkite kategoriją
 msg_pick_a_party_first_parties	Pirmiausia pasirinkite šalį (skirtukas «Šalys»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Parduotuvė grįžo iš Khaynjo Cloud: atsisiųsta pakeit
 msg_cloud_restore_other_device	Ši parduotuvė dar atidaryta kitame įrenginyje. Kol tas įrenginys nesustos, šis tik gauna jo pakeitimus.
 msg_cloud_restore_downloading	Parduotuvė atsisiunčiama iš Khaynjo Cloud…
 msg_cloud_restore_has_books	Ši parduotuvė čia jau turi savo knygas, todėl į ją negalima atkurti kitos parduotuvės.
+cloud_other_accounts_shop	Ši parduotuvė priklauso {owner}. Prisijungėte kaip {user}, todėl čia niekas nepakeista. Norėdami atidaryti parduotuvę paskyrai {user}: {back}, tada {create} arba {restore}.
+cloud_another_account	kitai Khaynjo paskyrai
+msg_cloud_link_dropped	Šios parduotuvės debesies kopija priklauso kitai Khaynjo paskyrai, todėl parduotuvė atsieta nuo {user}. Parduotuvėje niekas nepakeista.
+msg_cloud_other_accounts_copy	Šios parduotuvės debesies kopija priklauso kitai Khaynjo paskyrai, todėl niekas nebuvo atsargiai nukopijuota.
 cloud_copy_heading	Kopija debesyje
 cloud_copy_help	Tik savininkas, parduotuvės Server. Tai keičia tik kopiją debesyje; šis įrenginys išsaugo viską. Istorijos išvalymas pašalina pardavimus, knygas ir atsargų judėjimus iki datos ir palieka atsargų bei skolų pradinius likučius. Mokesčių įstatymas gali reikalauti saugoti įrašus metų metus (Indijoje paprastai 6–8): pirmiausia pasidarykite atsarginę kopiją.
 cloud_clear_date_ph	Išvalyti debesies istoriją iki (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Atšaukta
 view_no_items	Debesies kopijoje dar nėra prekių.
 view_no_category	Be kategorijos
 msg_view_reading	Skaitoma iš debesies…
+bw_name	Vardas
+bw_bill_no	Sąskaitos Nr.
+bw_date	Data
+bw_cashier	Kasininkas
+bw_table	Staliukas
+bw_item	Prekė
+bw_qty	Kiekis
+bw_price	Kaina
+bw_amount	Suma
+bw_total_qty	Bendras kiekis
+bw_sub_total	Tarpinė suma
+bw_grand_total	Bendra suma
+bw_total	Iš viso
+bw_thanks	Ačiū
+bw_tax_invoice	MOKESČIŲ SĄSKAITA FAKTŪRA
+bw_cash_memo	GRYNŲJŲ KVITAS
+bw_fssai	FSSAI lic. Nr.: {no}
+bw_invoice_no	Sąskaitos faktūros Nr.: {no}
+bw_phone	Telefonas: {phone}
+bw_type	Sąskaitos tipas: {kind}
+bw_order	Užsakymas: {kind}
+bw_counter	Kasa
+bw_dine_in	Vietoje
+bw_takeaway	Išsinešti
+bw_delivery	Pristatymas
+bw_lane_tax_invoice	Mokesčių sąskaita faktūra
+bw_lane_cash_memo	Grynųjų kvitas
+bw_applied	Pritaikyta
+bw_round	Apvalinimas
+bw_taxable_value	Apmokestinamoji vertė
+bw_subtotal	Tarpinė suma
+bw_service	Aptarnavimas
+bw_tax_inclusive	(įskaitant {tax})
+bw_discount	Nuolaida −{amount} ({reason})
+bw_paid_change	Sumokėta {paid} · Grąža {change}
+bw_tip	Arbatpinigiai {amount} (ačiū)
+bw_upi	UPI: {vpa}
+bw_scheme	Akcija: {name}
+bw_end	— Sąskaitos pabaiga —
+bw_pay_cash	Grynieji
+bw_pay_card	Kortelė
+bw_pay_bank	Bankas
+bw_pay_credit	Kreditas
+bw_pay_split	Padalyta grynieji+{digital}
+bw_nc	Nemok.
+bw_tax_in_total	{tax} įskaičiuotas į šią sumą
+bw_tax_plus_charges	Be {tax} + mokesčiai
+till_customer_ph	Kliento vardas
+till_customers_none_yet	Išsaugotų klientų dar nėra — įveskite vardą viršuje.
+till_customers_tap_pick	Bakstelėkite Rinktis, kad naudotumėte išsaugotą klientą.
+mark_unavailable	Pažymėti kaip neturimą
+msg_counter_order_back	Jūsų nebaigtas užsakymas prie kasos grąžintas
+recent_activity	Naujausia veikla
+recent_activity_none	Kol kas nieko
+act_bill_paid	Sąskaita apmokėta
+act_bill_cancelled	Sąskaita anuliuota
+act_refund	Grąžinimas
+act_bill_changed	Sąskaita pakeista
+act_bill_printed	Sąskaita išspausdinta
+act_kot_sent	Išsiųsta į virtuvę
+act_kot_changed	Virtuvės kvitas atnaujintas
+act_dish_added	Patiekalas pridėtas
+act_dish_removed	Patiekalas pašalintas
+act_menu_changed	Meniu pakeistas
+act_signed_in	Prisijungta
+act_pin_changed	PIN arba slaptažodis nustatytas
+act_staff_changed	Personalas pakeistas
+act_table_changed	Staliuko užsakymas atnaujintas
+act_stock_changed	Atsargos pakeistos
+act_day_closed	Diena uždaryta
+act_money	Pinigai užregistruoti
+act_rewards	Taškai, piniginė ar kuponas
+act_bookings	Rezervacija atnaujinta
+act_history_cleared	Sena istorija išvalyta
+act_settings	Nustatymai pakeisti
+act_other	Kitas pakeitimas
+shop_id_line	Parduotuvės ID: {id}
+settings_grp_shop	Jūsų parduotuvė
+settings_grp_selling	Pardavimas
+settings_grp_printing	Spausdinimas
+settings_grp_people	Žmonės
+settings_grp_devices	Įrenginiai ir duomenys
+settings_grp_cloud	Žinutės ir debesis
+settings_side_menu	Šoninė juosta: kurie ekranai rodomi ir jų tvarka
+settings_side_menu_title	Šoninė juosta

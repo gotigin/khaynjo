@@ -396,6 +396,39 @@ choose_icon	ஐகானைத் தேர்வு
 choose_logo	லோகோவைத் தேர்வு
 clear_icon	ஐகானை அகற்று
 clear_photo	புகைப்படத்தை அகற்று
+fp_from_device	என் சாதனத்திலிருந்து
+fp_food_photos	உணவுப் படங்கள்
+fp_help	ஆப்பில் 1,459 உணவு வகைகளின் படங்கள் உள்ளன: இணையம் தேவையில்லை. ஒன்றைத் தட்டினால் அது இந்த உருப்படியில் சேரும், உங்கள் கடையின் சொந்தப் படமாகும்.
+fp_search	உணவுப் படங்களைத் தேடுக
+fp_all	அனைத்தும்
+fp_none	எந்தப் படமும் பொருந்தவில்லை. வேறு சொல் அல்லது வகையை முயலுங்கள்.
+fp_close	உணவுப் படங்களை மூடு
+fp_picked	படம் தேர்ந்தெடுக்கப்பட்டது: {name}. வைத்துக்கொள்ள உருப்படியைச் சேமியுங்கள்.
+fp_cat_indian_mains	இந்திய முக்கிய உணவுகள்
+fp_cat_indian_breads	இந்திய ரொட்டிகள்
+fp_cat_indian_rice	சாதம் & பிரியாணி
+fp_cat_south_indian	தென்னிந்திய உணவு
+fp_cat_street_food_chaat	தெரு உணவு & சாட்
+fp_cat_snacks	சிற்றுண்டிகள்
+fp_cat_indo_chinese	இந்தோ-சைனீஸ்
+fp_cat_indian_sweets	இந்திய இனிப்புகள்
+fp_cat_breakfast	காலை உணவு
+fp_cat_hot_beverages	சூடான பானங்கள்
+fp_cat_cold_beverages	குளிர் பானங்கள்
+fp_cat_bakery_cafe	பேக்கரி & கஃபே
+fp_cat_desserts	இனிப்பு வகைகள்
+fp_cat_ice_cream	ஐஸ்கிரீம்
+fp_cat_fast_food	துரித உணவு
+fp_cat_pizza_pasta	பீட்சா & பாஸ்தா
+fp_cat_soups_salads	சூப் & சாலட்
+fp_cat_sides_dips	பக்க உணவுகள் & டிப்ஸ்
+fp_cat_chinese	சைனீஸ்
+fp_cat_thai_asian	தாய் & ஆசிய
+fp_cat_japanese	ஜப்பானிய
+fp_cat_continental	கான்டினென்டல்
+fp_cat_mexican	மெக்சிகன்
+fp_cat_middle_eastern	மத்திய கிழக்கு
+fp_cat_bar	பார் & காக்டெயில்
 copy_day_book_csv	நாள் புத்தக CSV நகல்
 copy_day_close	நாள் முடிவை நகல்
 copy_items_csv	பொருட்கள் CSV நகல்
@@ -954,7 +987,7 @@ starting_pin_ph	தொடக்க PIN (4–12 இலக்கங்கள்)
 station_name_ph	நிலையத்தின் பெயர் (எ.கா. Tandoor, Fryer, Cold)
 station_new_ph	சமையலறை நிலையம் (விருப்பம், எ.கா. Tandoor — புதியதெனில் உருவாக்கப்படும்)
 table_name_ph	மேசையின் பெயர் (எ.கா. Patio 1, Counter 2)
-tax_rate_ph	வரி விகிதப் பெயர் அல்லது % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	வரி விகிதப் பெயர் அல்லது % — 5, 18
 to_code_ph	க்கு குறியீடு (kg)
 uncleared_no_ph	மேலே உள்ள தீர்க்கப்படாத #
 unit_cost_ph	அலகு விலை
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	புகைப்படத் தேர்வி த�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	முதலில் இந்தக் கூடுதல் கவுண்டரைக் கடைச் சாதனத்துடன் இணைக்கவும்
 msg_payment_qr_cleared	கட்டண QR அழிக்கப்பட்டது
+msg_no_file_chooser_on_this_computer	இந்தக் கணினியில் கோப்பைத் தேர்ந்தெடுக்கும் நிரல் இல்லை. zenity-ஐ நிறுவுங்கள், அல்லது உணவுப் படங்களைப் பயன்படுத்துங்கள்.
 msg_photo_selected	புகைப்படம் தேர்ந்தெடுக்கப்பட்டது: {file}
 msg_pick_a_category_first	முதலில் ஒரு வகையைத் தேர்ந்தெடுக்கவும்
 msg_pick_a_party_first_parties	முதலில் ஒரு தரப்பைத் தேர்ந்தெடுக்கவும் («தரப்புகள்» தாவல்)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	கடை காய்ஞ்சோ கிளவுடி�
 msg_cloud_restore_other_device	இந்தக் கடை இன்னும் வேறொரு சாதனத்தில் திறந்துள்ளது. அந்தச் சாதனம் நிற்கும் வரை இது அதன் மாற்றங்களை மட்டும் பெறும்.
 msg_cloud_restore_downloading	காய்ஞ்சோ கிளவுடிலிருந்து கடை பதிவிறக்கப்படுகிறது…
 msg_cloud_restore_has_books	இந்தக் கடையின் சொந்தக் கணக்குகள் இங்கே ஏற்கெனவே உள்ளன, அதனால் இதில் வேறு கடையை மீட்டெடுக்க முடியாது.
+cloud_other_accounts_shop	இந்தக் கடை {owner} உடையது. நீங்கள் {user} மூலம் உள்நுழைந்துள்ளீர்கள், எனவே இங்கே எதுவும் மாறவில்லை. {user}-க்கு ஒரு கடையைத் திறக்க: {back}, பிறகு {create} அல்லது {restore}.
+cloud_another_account	வேறொரு Khaynjo கணக்கு
+msg_cloud_link_dropped	இந்தக் கடையின் கிளவுட் நகல் வேறொரு Khaynjo கணக்கிற்குச் சொந்தமானது, எனவே கடை {user}-இலிருந்து பிரிக்கப்பட்டது. கடையில் எதுவும் மாறவில்லை.
+msg_cloud_other_accounts_copy	இந்தக் கடையின் கிளவுட் நகல் வேறொரு Khaynjo கணக்கிற்குச் சொந்தமானது, எனவே எதுவும் காப்புப் பிரதி எடுக்கப்படவில்லை.
 cloud_copy_heading	கிளவுட் நகல்
 cloud_copy_help	உரிமையாளர் மட்டும், கடையின் Server-இல். இவை கிளவுட் நகலை மட்டுமே மாற்றும்; இந்தச் சாதனம் அனைத்தையும் வைத்திருக்கும். வரலாற்றை அழித்தால் தேதிக்கு முந்தைய விற்பனைகள், கணக்கேடுகள், இருப்பு நகர்வுகள் நீக்கப்பட்டு இருப்பு மற்றும் நிலுவைகளின் தொடக்க இருப்பு வைக்கப்படும். வரிச் சட்டம் பதிவுகளை பல ஆண்டுகள் வைத்திருக்கக் கோரலாம் (இந்தியாவில் பொதுவாக 6–8): முதலில் காப்புப்பிரதி எடுக்கவும்.
 cloud_clear_date_ph	இந்தத் தேதிக்கு முந்தைய கிளவுட் வரலாற்றை அழி (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	திரும்பப் பெறப்பட்டது
 view_no_items	மேக நகலில் இன்னும் பொருட்கள் இல்லை.
 view_no_category	வகை இல்லை
 msg_view_reading	மேகத்திலிருந்து படிக்கிறது…
+bw_name	பெயர்
+bw_bill_no	பில் எண்
+bw_date	தேதி
+bw_cashier	காசாளர்
+bw_table	மேசை
+bw_item	பொருள்
+bw_qty	அளவு
+bw_price	விலை
+bw_amount	தொகை
+bw_total_qty	மொத்த அளவு
+bw_sub_total	உப மொத்தம்
+bw_grand_total	நிகர மொத்தம்
+bw_total	மொத்தம்
+bw_thanks	நன்றி
+bw_tax_invoice	வரி விலைப்பட்டியல்
+bw_cash_memo	ரொக்க ரசீது
+bw_fssai	FSSAI உரிம எண்: {no}
+bw_invoice_no	விலைப்பட்டியல் எண்: {no}
+bw_phone	தொலைபேசி: {phone}
+bw_type	பில் வகை: {kind}
+bw_order	ஆர்டர்: {kind}
+bw_counter	கவுண்டர்
+bw_dine_in	உணவகத்தில்
+bw_takeaway	பார்சல்
+bw_delivery	டெலிவரி
+bw_lane_tax_invoice	வரி விலைப்பட்டியல்
+bw_lane_cash_memo	ரொக்க ரசீது
+bw_applied	கணக்கிட்ட தொகை
+bw_round	முழுமையாக்கல்
+bw_taxable_value	வரிக்குட்பட்ட மதிப்பு
+bw_subtotal	உப மொத்தம்
+bw_service	சேவைக் கட்டணம்
+bw_tax_inclusive	({tax} உட்பட)
+bw_discount	தள்ளுபடி −{amount} ({reason})
+bw_paid_change	செலுத்தியது {paid} · மீதி {change}
+bw_tip	டிப்ஸ் {amount} (நன்றி)
+bw_upi	UPI: {vpa}
+bw_scheme	திட்டம்: {name}
+bw_end	— விலைப்பட்டியல் முடிவு —
+bw_pay_cash	ரொக்கம்
+bw_pay_card	கார்டு
+bw_pay_bank	வங்கி
+bw_pay_credit	கடன்
+bw_pay_split	பிரிப்பு ரொக்கம்+{digital}
+bw_nc	இலவசம்
+bw_tax_in_total	இந்த மொத்தத்தில் {tax} உட்பட
+bw_tax_plus_charges	{tax} தனி + கட்டணங்கள்
+till_customer_ph	வாடிக்கையாளர் பெயர்
+till_customers_none_yet	இன்னும் சேமித்த வாடிக்கையாளர்கள் இல்லை — மேலே ஒரு பெயரை உள்ளிடவும்.
+till_customers_tap_pick	சேமித்த வாடிக்கையாளரைப் பயன்படுத்த தேர்வு என்பதைத் தட்டவும்.
+mark_unavailable	கிடைக்கவில்லை எனக் குறி
+msg_counter_order_back	உங்கள் முடிக்காத கவுண்டர் ஆர்டர் திரும்ப வந்தது
+recent_activity	சமீபத்திய செயல்பாடு
+recent_activity_none	இன்னும் எதுவும் இல்லை
+act_bill_paid	பில் செலுத்தப்பட்டது
+act_bill_cancelled	பில் ரத்து செய்யப்பட்டது
+act_refund	பணம் திருப்பித் தரல்
+act_bill_changed	பில் மாற்றப்பட்டது
+act_bill_printed	பில் அச்சிடப்பட்டது
+act_kot_sent	சமையலறைக்கு அனுப்பப்பட்டது
+act_kot_changed	சமையலறை டிக்கெட் புதுப்பிக்கப்பட்டது
+act_dish_added	உணவு சேர்க்கப்பட்டது
+act_dish_removed	உணவு நீக்கப்பட்டது
+act_menu_changed	மெனு மாற்றப்பட்டது
+act_signed_in	உள்நுழைந்தார்
+act_pin_changed	PIN அல்லது கடவுச்சொல் அமைக்கப்பட்டது
+act_staff_changed	ஊழியர் மாற்றப்பட்டனர்
+act_table_changed	மேஜை ஆர்டர் புதுப்பிக்கப்பட்டது
+act_stock_changed	இருப்பு மாற்றப்பட்டது
+act_day_closed	நாள் முடிக்கப்பட்டது
+act_money	பணம் பதிவு செய்யப்பட்டது
+act_rewards	புள்ளிகள், வாலெட் அல்லது வவுச்சர்
+act_bookings	முன்பதிவு புதுப்பிக்கப்பட்டது
+act_history_cleared	பழைய வரலாறு அழிக்கப்பட்டது
+act_settings	அமைப்புகள் மாற்றப்பட்டன
+act_other	வேறு மாற்றம்
+shop_id_line	கடை ஐடி: {id}
+settings_grp_shop	உங்கள் கடை
+settings_grp_selling	விற்பனை
+settings_grp_printing	அச்சிடுதல்
+settings_grp_people	நபர்கள்
+settings_grp_devices	சாதனங்களும் தரவும்
+settings_grp_cloud	செய்திகளும் கிளவுடும்
+settings_side_menu	பக்கப்பட்டி: எந்தத் திரைகள் தெரிய வேண்டும், அவற்றின் வரிசை
+settings_side_menu_title	பக்கப்பட்டி

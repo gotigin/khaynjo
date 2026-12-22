@@ -192,11 +192,24 @@ shop_cart	Koszyk
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	Do kasy
 shop_clear	Wyczyść
-shop_checkout_hint	Przejście do kasy najpierw loguje cię na Konto, potem uruchamia płatność.
+shop_checkout_next	Płatność jest kontynuowana na stronie Konto, gdzie otwiera się okno płatności.
+shop_state_checking	Sprawdzamy, czy jesteś zalogowany…
+shop_state_sign_in	Aby kupić, zaloguj się tym samym kontem Khaynjo, którego używa aplikacja Twojego lokalu (w aplikacji: Ustawienia → Konto Khaynjo).
+shop_sign_in	Zaloguj się, aby kupić
+shop_other_account	Użyj innego konta
+shop_state_loading	Wczytywanie Twoich lokali…
+shop_state_load_failed	Nie udało się wczytać Twoich lokali. Sprawdź połączenie z internetem i spróbuj ponownie.
+shop_try_again	Spróbuj ponownie
+shop_need_shop_steps	Aby kupić chmurę, Twój lokal musi najpierw istnieć w aplikacji Khaynjo. Na urządzeniu lokalu otwórz aplikację i naciśnij „Utwórz nowy serwer”, jeśli nie masz tam jeszcze lokalu. Następnie otwórz Ustawienia → Konto Khaynjo i zaloguj się tym kontem. Potem Twój lokal pojawi się tutaj.
+shop_id_label	ID lokalu
+shop_check_again	Sprawdź ponownie
+shop_state_pick	Wybierz lokal, za który płacisz.
+shop_state_sent_not_yours	Lokal wysłany z aplikacji nie jest powiązany z tym kontem. Wybierz poniżej jeden ze swoich lokali lub użyj konta, którym loguje się aplikacja.
+shop_pay_for	Lokal do opłacenia
+shop_choose_shop	Wybierz lokal…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	Pakiety chmurowe
 shop_quota_label	Limit (GB)
-shop_books_id	Id książek
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	Chmura na żywo · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -238,15 +251,11 @@ acct_checkout_closed	Kasa zamknięta — płatność nie została zakończona. P
 acct_checkout_failed	Płatność nieudana
 acct_err_cloud_unreachable	Nie można połączyć się z usługą chmurową. Sprawdź połączenie z internetem i spróbuj ponownie.
 acct_err_signed_out	Twoje logowanie wygasło. Zaloguj się ponownie, a potem spróbuj jeszcze raz.
-acct_err_shop_not_linked	Ten sklep nie jest jeszcze połączony z chmurą. W aplikacji otwórz Ustawienia → Konto Khaynjo i zaloguj się tam, a potem spróbuj ponownie.
 acct_err_shop_other_account	Ten sklep jest połączony z innym kontem. Aby za niego zapłacić, zaloguj się na tamto konto.
-acct_err_shop_missing	Ta strona nie wie, za który sklep zapłacić. Wybierz sklep w sekcji Twoje sklepy na stronie Konto albo naciśnij Sklep w chmurze w aplikacji (Ustawienia → Konto Khaynjo).
-shop_err_not_shop_id	„{typed}” nie jest identyfikatorem sklepu.
 acct_err_offer_gone	Ta oferta się zmieniła. Odśwież stronę i wybierz ponownie.
 acct_err_out_of_range	Tego rozmiaru miejsca nie można kupić. Wybierz ponownie na stronie Sklep.
 acct_err_payment_service	Nie udało się rozpocząć płatności. Spróbuj ponownie za kilka minut.
 acct_shops_heading	Twoje sklepy
-acct_shops_none	Z tym kontem nie jest jeszcze połączony żaden sklep. W aplikacji Khaynjo otwórz Ustawienia → Konto Khaynjo i zaloguj się tam.
 acct_shop_unnamed	Sklep {id}
 acct_shop_buy	Kup lub odnów chmurę
 acct_shop_grace	{plan} · zakończony {date} · jeszcze przez krótki czas synchronizuje — odnów, aby go zachować

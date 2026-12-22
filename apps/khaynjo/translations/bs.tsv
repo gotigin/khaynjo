@@ -396,6 +396,39 @@ choose_icon	Odaberi ikonu
 choose_logo	Odaberi logotip
 clear_icon	Ukloni ikonu
 clear_photo	Ukloni fotografiju
+fp_from_device	Sa mog uređaja
+fp_food_photos	Fotografije jela
+fp_help	Fotografije 1.459 jela u aplikaciji: internet nije potreban. Dodirnite jednu da je stavite na ovaj artikal; postaje vlastita fotografija vaše radnje.
+fp_search	Traži fotografije jela
+fp_all	Sve
+fp_none	Nijedna fotografija ne odgovara. Pokušajte drugu riječ ili kategoriju.
+fp_close	Zatvori fotografije jela
+fp_picked	Fotografija odabrana: {name}. Sačuvajte artikal da je zadržite.
+fp_cat_indian_mains	Indijska glavna jela
+fp_cat_indian_breads	Indijski hljebovi
+fp_cat_indian_rice	Riža i biryani
+fp_cat_south_indian	Južnoindijsko
+fp_cat_street_food_chaat	Ulična hrana i chaat
+fp_cat_snacks	Grickalice
+fp_cat_indo_chinese	Indokinesko
+fp_cat_indian_sweets	Indijski slatkiši
+fp_cat_breakfast	Doručak
+fp_cat_hot_beverages	Topli napici
+fp_cat_cold_beverages	Hladni napici
+fp_cat_bakery_cafe	Pekara i kafić
+fp_cat_desserts	Deserti
+fp_cat_ice_cream	Sladoled
+fp_cat_fast_food	Brza hrana
+fp_cat_pizza_pasta	Pizza i tjestenina
+fp_cat_soups_salads	Supe i salate
+fp_cat_sides_dips	Prilozi i umaci
+fp_cat_chinese	Kinesko
+fp_cat_thai_asian	Tajlandsko i azijsko
+fp_cat_japanese	Japansko
+fp_cat_continental	Kontinentalno
+fp_cat_mexican	Meksičko
+fp_cat_middle_eastern	Bliskoistočno
+fp_cat_bar	Bar i kokteli
 copy_day_book_csv	Kopiraj CSV dnevne knjige
 copy_day_close	Kopiraj zaključenje dana
 copy_items_csv	Kopiraj CSV stavki
@@ -901,8 +934,8 @@ locked_word	Zaključano
 set_owner_pin	POSTAVI PIN VLASNIKA
 enter_owner_passcode	UNESITE ŠIFRU VLASNIKA
 enter_staff_passcode	UNESITE ŠIFRU OSOBLJA
-pin_hint_choose	Odaberite 4–12 cifara · Enter ili Otključaj za čuvanje
-pin_hint_new	Novi PIN vlasnika od 4–12 cifara · Enter ili Otključaj
+pin_hint_choose	Odaberite 4–12 cifara · Enter ili Sačuvaj
+pin_hint_new	Novi PIN vlasnika od 4–12 cifara · Enter ili Sačuvaj
 pin_hint_shop_code	Uređaj lokala · kod uparivanja {}
 pin_hint_books	Ovaj uređaj drži knjige
 pin_hint_paired	Dodatna kasa uparena — otključajte za prodaju
@@ -954,7 +987,7 @@ starting_pin_ph	Početni PIN (4–12 cifara)
 station_name_ph	Ime stanice (npr. Tandoor, Friteza, Hladno)
 station_new_ph	Kuhinjska stanica (nije obavezno, npr. Tandoor — pravi se ako je nova)
 table_name_ph	Ime stola (npr. Terasa 1, Šank 2)
-tax_rate_ph	Ime ili % poreske stope — Standardna, Snižena, 0, 5, 12, 18, 20
+tax_rate_ph	Ime ili % poreske stope — 5, 18
 to_code_ph	U kod (kg)
 uncleared_no_ph	Neusklađeni # iznad
 unit_cost_ph	Cijena jedinice
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Otvaranje birača fotografija…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Prvo uparite ovu dodatnu kasu s uređajem radnje
 msg_payment_qr_cleared	QR za plaćanje uklonjen
+msg_no_file_chooser_on_this_computer	Na ovom računaru nema birača datoteka. Instalirajte zenity ili koristite fotografije jela.
 msg_photo_selected	Fotografija odabrana: {file}
 msg_pick_a_category_first	Prvo odaberite kategoriju
 msg_pick_a_party_first_parties	Prvo odaberite stranku (kartica «Stranke»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Radnja se vratila iz Khaynjo Clouda: preuzeto promjena: {
 msg_cloud_restore_other_device	Ova radnja je još otvorena na drugom uređaju. Dok se taj uređaj ne zaustavi, ovaj samo prima njegove promjene.
 msg_cloud_restore_downloading	Preuzimanje radnje iz Khaynjo Clouda…
 msg_cloud_restore_has_books	Ova radnja ovdje već ima vlastite knjige, pa se u nju ne može vratiti druga radnja.
+cloud_other_accounts_shop	Ova radnja pripada računu {owner}. Prijavili ste se kao {user}, pa ovdje ništa nije promijenjeno. Da otvorite radnju za {user}: {back}, zatim {create} ili {restore}.
+cloud_another_account	drugom Khaynjo računu
+msg_cloud_link_dropped	Kopija ove radnje u oblaku pripada drugom Khaynjo računu, pa je radnja odvojena od {user}. U radnji ništa nije promijenjeno.
+msg_cloud_other_accounts_copy	Kopija ove radnje u oblaku pripada drugom Khaynjo računu, pa ništa nije sigurnosno kopirano.
 cloud_copy_heading	Kopija u oblaku
 cloud_copy_help	Samo vlasnik, na Serveru radnje. Ovo mijenja samo kopiju u oblaku; ovaj uređaj zadržava sve. Brisanje historije uklanja prodaje, knjige i kretanja zaliha prije datuma i zadržava početna stanja zaliha i dugovanja. Porezni zakon može tražiti čuvanje evidencije godinama (u Indiji obično 6–8): prvo napravite rezervnu kopiju.
 cloud_clear_date_ph	Obriši historiju u oblaku prije (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Poništeno
 view_no_items	U kopiji u oblaku još nema artikala.
 view_no_category	Bez kategorije
 msg_view_reading	Čitanje iz oblaka…
+bw_name	Ime
+bw_bill_no	Račun br.
+bw_date	Datum
+bw_cashier	Blagajnik
+bw_table	Sto
+bw_item	Artikal
+bw_qty	Kol.
+bw_price	Cijena
+bw_amount	Iznos
+bw_total_qty	Ukupna kol.
+bw_sub_total	Međuzbir
+bw_grand_total	Sveukupno
+bw_total	Ukupno
+bw_thanks	Hvala
+bw_tax_invoice	POREZNA FAKTURA
+bw_cash_memo	GOTOVINSKI RAČUN
+bw_fssai	FSSAI lic. br.: {no}
+bw_invoice_no	Faktura br.: {no}
+bw_phone	Telefon: {phone}
+bw_type	Vrsta računa: {kind}
+bw_order	Narudžba: {kind}
+bw_counter	Pult
+bw_dine_in	U lokalu
+bw_takeaway	Za ponijeti
+bw_delivery	Dostava
+bw_lane_tax_invoice	Porezna faktura
+bw_lane_cash_memo	Gotovinski račun
+bw_applied	Obračunato
+bw_round	Zaokruživanje
+bw_taxable_value	Porezna osnovica
+bw_subtotal	Međuzbir
+bw_service	Usluga
+bw_tax_inclusive	(uklj. {tax})
+bw_discount	Popust −{amount} ({reason})
+bw_paid_change	Plaćeno {paid} · Kusur {change}
+bw_tip	Napojnica {amount} (hvala)
+bw_upi	UPI: {vpa}
+bw_scheme	Program: {name}
+bw_end	— Kraj fakture —
+bw_pay_cash	Gotovina
+bw_pay_card	Kartica
+bw_pay_bank	Banka
+bw_pay_credit	Kredit
+bw_pay_split	Podijeljeno Gotovina+{digital}
+bw_nc	Gratis
+bw_tax_in_total	{tax} uključen u ovaj iznos
+bw_tax_plus_charges	bez {tax} + naknade
+till_customer_ph	Ime mušterije
+till_customers_none_yet	Još nema sačuvanih mušterija — upišite ime iznad.
+till_customers_tap_pick	Dodirnite Odaberi da koristite sačuvanu mušteriju.
+mark_unavailable	Označi kao nedostupno
+msg_counter_order_back	Vaša nedovršena narudžba na kasi je vraćena
+recent_activity	Nedavna aktivnost
+recent_activity_none	Još ništa
+act_bill_paid	Račun plaćen
+act_bill_cancelled	Račun otkazan
+act_refund	Povrat novca
+act_bill_changed	Račun izmijenjen
+act_bill_printed	Račun odštampan
+act_kot_sent	Poslano u kuhinju
+act_kot_changed	Kuhinjski listić ažuriran
+act_dish_added	Jelo dodano
+act_dish_removed	Jelo uklonjeno
+act_menu_changed	Meni izmijenjen
+act_signed_in	Prijavljen
+act_pin_changed	PIN ili lozinka postavljeni
+act_staff_changed	Osoblje izmijenjeno
+act_table_changed	Narudžba za stolom ažurirana
+act_stock_changed	Zalihe izmijenjene
+act_day_closed	Dan zatvoren
+act_money	Novac evidentiran
+act_rewards	Bodovi, novčanik ili vaučer
+act_bookings	Rezervacija ažurirana
+act_history_cleared	Stara historija obrisana
+act_settings	Postavke izmijenjene
+act_other	Druga promjena
+shop_id_line	ID radnje: {id}
+settings_grp_shop	Vaša radnja
+settings_grp_selling	Prodaja
+settings_grp_printing	Štampanje
+settings_grp_people	Ljudi
+settings_grp_devices	Uređaji i podaci
+settings_grp_cloud	Poruke i oblak
+settings_side_menu	Bočna traka: koji se ekrani prikazuju i njihov redoslijed
+settings_side_menu_title	Bočna traka

@@ -396,6 +396,39 @@ choose_icon	Fidio ny kisary
 choose_logo	Fidio ny sary famantarana
 clear_icon	Esory ny kisary
 clear_photo	Esory ny sary
+fp_from_device	Avy amin'ny fitaovako
+fp_food_photos	Sarin-tsakafo
+fp_help	Sarin-tsakafo 1 459 no ao anatin'ny app: tsy mila aterineto. Tsindrio ny iray hametrahana azy amin'ity entana ity; lasa sarin'ny fivarotanao izy.
+fp_search	Hitady sarin-tsakafo
+fp_all	Rehetra
+fp_none	Tsy misy sary mifanaraka. Andramo teny na sokajy hafa.
+fp_close	Hidio ny sarin-tsakafo
+fp_picked	Sary voafidy: {name}. Tehirizo ny entana mba hitazonana azy.
+fp_cat_indian_mains	Sakafo fototra indiana
+fp_cat_indian_breads	Mofo indiana
+fp_cat_indian_rice	Vary sy biryani
+fp_cat_south_indian	Atsimon'i India
+fp_cat_street_food_chaat	Sakafo an-dalambe sy chaat
+fp_cat_snacks	Tsakitsaky
+fp_cat_indo_chinese	Indiana-Sinoa
+fp_cat_indian_sweets	Mamy indiana
+fp_cat_breakfast	Sakafo maraina
+fp_cat_hot_beverages	Zava-pisotro mafana
+fp_cat_cold_beverages	Zava-pisotro mangatsiaka
+fp_cat_bakery_cafe	Mpanao mofo sy kafe
+fp_cat_desserts	Tsindrin-tsakafo
+fp_cat_ice_cream	Gilasy
+fp_cat_fast_food	Sakafo haingana
+fp_cat_pizza_pasta	Pizza sy paty
+fp_cat_soups_salads	Lasopy sy salady
+fp_cat_sides_dips	Laoka fanampiny sy saosy
+fp_cat_chinese	Sinoa
+fp_cat_thai_asian	Thai sy Aziatika
+fp_cat_japanese	Japoney
+fp_cat_continental	Eoropeana
+fp_cat_mexican	Meksikana
+fp_cat_middle_eastern	Afovoany Atsinanana
+fp_cat_bar	Bara sy cocktail
 copy_day_book_csv	Adikao ny bokin'ny andro CSV
 copy_day_close	Adikao ny fanakatonana andro
 copy_items_csv	Adikao ireo zavatra CSV
@@ -901,8 +934,8 @@ locked_word	Voafy
 set_owner_pin	APETRAHO NY TOMPO PIN
 enter_owner_passcode	AMPIDIRO NY KAODY TOMPO
 enter_staff_passcode	AMPIDIRO NY KAODY MPIASA
-pin_hint_choose	Fidio 4–12 isa · Ampidiro na Sokafy mba hitahiry
-pin_hint_new	Tompony vaovao 4–12 isa PIN · Ampidiro na Sokafy
+pin_hint_choose	Fidio 4–12 isa · Ampidiro na Tehirizo
+pin_hint_new	Tompony vaovao 4–12 isa PIN · Ampidiro na Tehirizo
 pin_hint_shop_code	Fivarotana fitaovana · kaody fanovàna {}
 pin_hint_books	Ity fitaovana ity mitahiry ny boky
 pin_hint_paired	Kaonty fanampiny nifandray — sokafy mba hivarotra
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Manokatra ny mpifidy sary…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Ampiraiso aloha amin'ny fitaovan'ny fivarotana ity kaisy fanampiny ity
 msg_payment_qr_cleared	Voafafa ny QR fandoavana
+msg_no_file_chooser_on_this_computer	Tsy misy mpifidy rakitra amin'ity solosaina ity. Apetraho ny zenity, na ampiasao ny sarin-tsakafo.
 msg_photo_selected	Sary voafantina: {file}
 msg_pick_a_category_first	Safidio aloha ny sokajy
 msg_pick_a_party_first_parties	Safidio aloha ny mpifandray (tabilao «Mpifandray»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Tafaverina avy amin'ny Khaynjo Cloud ny fivarotana: fiova
 msg_cloud_restore_other_device	Mbola misokatra amin'ny fitaovana hafa ity fivarotana ity. Mandra-pijanon'io fitaovana io, ity dia mandray ny fiovany ihany.
 msg_cloud_restore_downloading	Maka ny fivarotana avy amin'ny Khaynjo Cloud…
 msg_cloud_restore_has_books	Efa manana ny bokiny manokana eto ity fivarotana ity, ka tsy azo averina ao anatiny ny fivarotana hafa.
+cloud_other_accounts_shop	An'i {owner} ity fivarotana ity. Niditra ho {user} ianao, ka tsy nisy niova teto. Mba hanokafana fivarotana ho an'i {user}: {back}, avy eo {create} na {restore}.
+cloud_another_account	kaonty Khaynjo hafa
+msg_cloud_link_dropped	An'ny kaonty Khaynjo hafa ny dika an-drahona amin'ity fivarotana ity, ka nesorina tamin'i {user} ny fivarotana. Tsy nisy niova tao amin'ny fivarotana.
+msg_cloud_other_accounts_copy	An'ny kaonty Khaynjo hafa ny dika an-drahona amin'ity fivarotana ity, ka tsy nisy voatahiry.
 cloud_copy_heading	Dika ao amin'ny rahona
 cloud_copy_help	Ny tompony ihany, amin'ny Server an'ny fivarotana. Ireto dia manova ny dika ao amin'ny rahona ihany; ity fitaovana ity mitazona ny zava-drehetra. Ny fanadiovana tantara dia mamafa ny varotra, ny boky ary ny fivezivezen'ny entana alohan'ny daty ary mitazona ny fifandanjana fanombohana ho an'ny entana sy ny trosa. Mety mitaky fitazonana firaketana an-taonany maro ny lalàna momba ny hetra (any India matetika 6–8): manaova backup aloha.
 cloud_clear_date_ph	Diovy ny tantara ao amin'ny rahona alohan'ny (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Nofoanana ny fanovana
 view_no_items	Mbola tsy misy entana ao amin'ny dika amin'ny rahona.
 view_no_category	Tsy misy sokajy
 msg_view_reading	Mamaky avy amin'ny rahona…
+bw_name	Anarana
+bw_bill_no	Laharan'ny faktiora
+bw_date	Daty
+bw_cashier	Mpandray vola
+bw_table	Latabatra
+bw_item	Entana
+bw_qty	Isa
+bw_price	Vidiny
+bw_amount	Vola
+bw_total_qty	Isa rehetra
+bw_sub_total	Tontaly ampahany
+bw_grand_total	Tontaly ankapobeny
+bw_total	Tontaliny
+bw_thanks	Misaotra
+bw_tax_invoice	FAKTIORA MISY HETRA
+bw_cash_memo	TAPAKILA VOLA AN-TANANA
+bw_fssai	Laharan'ny fahazoan-dàlana FSSAI: {no}
+bw_invoice_no	Laharan'ny faktiora: {no}
+bw_phone	Telefaonina: {phone}
+bw_type	Karazana faktiora: {kind}
+bw_order	Kaomandy: {kind}
+bw_counter	Kaontoara
+bw_dine_in	Hohanina eto
+bw_takeaway	Hentina
+bw_delivery	Fanaterana
+bw_lane_tax_invoice	Faktiora misy hetra
+bw_lane_cash_memo	Tapakila vola an-tanana
+bw_applied	Nampiharina
+bw_round	Fanaboriborana
+bw_taxable_value	Sanda iharan'ny hetra
+bw_subtotal	Tontaly ampahany
+bw_service	Saran'ny serivisy
+bw_tax_inclusive	(tafiditra ny {tax})
+bw_discount	Fihenam-bidy −{amount} ({reason})
+bw_paid_change	Naloa {paid} · Famerenana {change}
+bw_tip	Tambiny {amount} (misaotra)
+bw_upi	UPI: {vpa}
+bw_scheme	Tolotra: {name}
+bw_end	— Faran'ny faktiora —
+bw_pay_cash	Vola an-tanana
+bw_pay_card	Karatra
+bw_pay_bank	Banky
+bw_pay_credit	Trosa
+bw_pay_split	Mizara vola an-tanana+{digital}
+bw_nc	Maimaim-poana
+bw_tax_in_total	Tafiditra ao amin'ity tontaliny ity ny {tax}
+bw_tax_plus_charges	Tsy tafiditra ny {tax} + sarany
+till_customer_ph	Anaran'ny mpanjifa
+till_customers_none_yet	Mbola tsy misy mpanjifa voatahiry — soraty eo ambony ny anarana.
+till_customers_tap_pick	Tsindrio ny Safidio hampiasana mpanjifa voatahiry.
+mark_unavailable	Mariho ho tsy misy
+msg_counter_order_back	Niverina ny baikonao tsy vita teo amin'ny kontoara
+recent_activity	Asa vao haingana
+recent_activity_none	Mbola tsy misy
+act_bill_paid	Voaloa ny faktiora
+act_bill_cancelled	Nofoanana ny faktiora
+act_refund	Famerenam-bola
+act_bill_changed	Novaina ny faktiora
+act_bill_printed	Natonta ny faktiora
+act_kot_sent	Nalefa any an-dakozia
+act_kot_changed	Nohavaozina ny tapakila an-dakozia
+act_dish_added	Nampiana sakafo
+act_dish_removed	Nesorina ny sakafo
+act_menu_changed	Novaina ny sakafo azo
+act_signed_in	Niditra
+act_pin_changed	Napetraka ny PIN na teny miafina
+act_staff_changed	Novaina ny mpiasa
+act_table_changed	Nohavaozina ny baiko latabatra
+act_stock_changed	Novaina ny tahiry
+act_day_closed	Nakatona ny andro
+act_money	Voasoratra ny vola
+act_rewards	Isa, kitapom-bola na tapakila
+act_bookings	Nohavaozina ny famandrihana
+act_history_cleared	Voafafa ny tantara taloha
+act_settings	Novaina ny fandrindrana
+act_other	Fanovana hafa
+shop_id_line	ID an'ny fivarotana: {id}
+settings_grp_shop	Ny fivarotanao
+settings_grp_selling	Fivarotana
+settings_grp_printing	Fanontana
+settings_grp_people	Olona
+settings_grp_devices	Fitaovana sy angona
+settings_grp_cloud	Hafatra sy rahona
+settings_side_menu	Bara sisiny: efijery aseho sy ny filaharany
+settings_side_menu_title	Bara sisiny

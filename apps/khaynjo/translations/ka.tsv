@@ -396,6 +396,39 @@ choose_icon	აირჩიეთ ხატი
 choose_logo	აირჩიეთ ლოგო
 clear_icon	ხატის გასუფთავება
 clear_photo	გაასუფთავეთ ფოტო
+fp_from_device	ჩემი მოწყობილობიდან
+fp_food_photos	კერძების ფოტოები
+fp_help	აპში 1459 კერძის ფოტოა: ინტერნეტი არ სჭირდება. შეეხეთ ერთს, რომ ამ პროდუქტს დაედოს; ის თქვენი მაღაზიის საკუთარი ფოტო გახდება.
+fp_search	კერძების ფოტოების ძიება
+fp_all	ყველა
+fp_none	შესაბამისი ფოტო არ არის. სცადეთ სხვა სიტყვა ან კატეგორია.
+fp_close	კერძების ფოტოების დახურვა
+fp_picked	ფოტო არჩეულია: {name}. შესანახად შეინახეთ პროდუქტი.
+fp_cat_indian_mains	ინდური ძირითადი კერძები
+fp_cat_indian_breads	ინდური პურები
+fp_cat_indian_rice	ბრინჯი და ბირიანი
+fp_cat_south_indian	სამხრეთ ინდური
+fp_cat_street_food_chaat	ქუჩის საკვები და ჩაატი
+fp_cat_snacks	წასახემსებელი
+fp_cat_indo_chinese	ინდო-ჩინური
+fp_cat_indian_sweets	ინდური ტკბილეულობა
+fp_cat_breakfast	საუზმე
+fp_cat_hot_beverages	ცხელი სასმელები
+fp_cat_cold_beverages	ცივი სასმელები
+fp_cat_bakery_cafe	საცხობი და კაფე
+fp_cat_desserts	დესერტები
+fp_cat_ice_cream	ნაყინი
+fp_cat_fast_food	სწრაფი კვება
+fp_cat_pizza_pasta	პიცა და პასტა
+fp_cat_soups_salads	სუპები და სალათები
+fp_cat_sides_dips	გარნირები და სოუსები
+fp_cat_chinese	ჩინური
+fp_cat_thai_asian	ტაილანდური და აზიური
+fp_cat_japanese	იაპონური
+fp_cat_continental	კონტინენტური
+fp_cat_mexican	მექსიკური
+fp_cat_middle_eastern	ახლო აღმოსავლური
+fp_cat_bar	ბარი და კოქტეილები
 copy_day_book_csv	დააკოპირეთ დღის წიგნი CSV
 copy_day_close	დააკოპირეთ დღე დახურეთ
 copy_items_csv	დააკოპირეთ მენიუს ელემენტები CSV
@@ -901,8 +934,8 @@ locked_word	ჩაკეტილი
 set_owner_pin	დააყენეთ მფლობელი PIN
 enter_owner_passcode	შეიყვანეთ მფლობელის პაროლი
 enter_staff_passcode	შეიყვანეთ პერსონალის პასკოდი
-pin_hint_choose	აირჩიეთ 4–12 ციფრი · შეიყვანეთ ან განბლოკეთ შესანახად
-pin_hint_new	ახალი 4–12 ნიშნა მფლობელი PIN · შეიყვანეთ ან განბლოკეთ
+pin_hint_choose	აირჩიეთ 4–12 ციფრი · შეიყვანეთ ან შენახვა
+pin_hint_new	ახალი 4–12 ნიშნა მფლობელი PIN · შეიყვანეთ ან შენახვა
 pin_hint_shop_code	შეიძინეთ მოწყობილობა · დაწყვილების კოდი {}
 pin_hint_books	ეს მოწყობილობა ინახავს წიგნებს
 pin_hint_paired	დამატებითი სალარო აპარატი დაწყვილებულია — განბლოკეთ გასაყიდად
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	ფოტოს არჩევა იხსნებ�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	ჯერ დააწყვილეთ ეს დამატებითი სალარო მაღაზიის მოწყობილობასთან
 msg_payment_qr_cleared	გადახდის QR გასუფთავდა
+msg_no_file_chooser_on_this_computer	ამ კომპიუტერზე ფაილის ამრჩევი არ არის. დააინსტალირეთ zenity ან გამოიყენეთ კერძების ფოტოები.
 msg_photo_selected	არჩეული ფოტო: {file}
 msg_pick_a_category_first	ჯერ აირჩიეთ კატეგორია
 msg_pick_a_party_first_parties	ჯერ აირჩიეთ მხარე („მხარეები“ ჩანართი)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	მაღაზია Khaynjo Cloud-იდან და�
 msg_cloud_restore_other_device	ეს მაღაზია ჯერ კიდევ სხვა მოწყობილობაზეა გახსნილი. სანამ ის მოწყობილობა არ შეჩერდება, ეს მხოლოდ მის ცვლილებებს მიიღებს.
 msg_cloud_restore_downloading	მაღაზია Khaynjo Cloud-იდან იტვირთება…
 msg_cloud_restore_has_books	ამ მაღაზიას აქ უკვე საკუთარი წიგნები აქვს, ამიტომ მასში სხვა მაღაზიის აღდგენა შეუძლებელია.
+cloud_other_accounts_shop	ეს მაღაზია ეკუთვნის {owner}-ს. თქვენ შეხვედით როგორც {user}, ამიტომ აქ არაფერი შეცვლილა. {user}-ისთვის მაღაზიის გასახსნელად: {back}, შემდეგ {create} ან {restore}.
+cloud_another_account	Khaynjo-ს სხვა ანგარიში
+msg_cloud_link_dropped	ამ მაღაზიის ღრუბლოვანი ასლი Khaynjo-ს სხვა ანგარიშს ეკუთვნის, ამიტომ მაღაზია გაეთიშა {user}-ს. მაღაზიაში არაფერი შეცვლილა.
+msg_cloud_other_accounts_copy	ამ მაღაზიის ღრუბლოვანი ასლი Khaynjo-ს სხვა ანგარიშს ეკუთვნის, ამიტომ არაფერი დარეზერვებულა.
 cloud_copy_heading	ღრუბლის ასლი
 cloud_copy_help	მხოლოდ მფლობელი, მაღაზიის Server-ზე. ესენი ცვლის მხოლოდ ღრუბლის ასლს; ეს მოწყობილობა ყველაფერს ინახავს. ისტორიის გასუფთავება შლის თარიღამდე გაყიდვებს, წიგნებს და მარაგის მოძრაობებს და ინახავს მარაგისა და ვალების საწყის ნაშთებს. საგადასახადო კანონმა შეიძლება მოითხოვოს ჩანაწერების წლობით შენახვა (ინდოეთში ჩვეულებრივ 6–8): ჯერ შექმენით სარეზერვო ასლი.
 cloud_clear_date_ph	ღრუბლის ისტორიის გასუფთავება ამ თარიღამდე (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	გაუქმდა მოქმედება
 view_no_items	ღრუბლის ასლში ჯერ საქონელი არ არის.
 view_no_category	კატეგორიის გარეშე
 msg_view_reading	ვკითხულობ ღრუბლიდან…
+bw_name	სახელი
+bw_bill_no	ანგარიშის №
+bw_date	თარიღი
+bw_cashier	მოლარე
+bw_table	მაგიდა
+bw_item	დასახელება
+bw_qty	რაოდ.
+bw_price	ფასი
+bw_amount	თანხა
+bw_total_qty	სულ რაოდ.
+bw_sub_total	შუალედური ჯამი
+bw_grand_total	საერთო ჯამი
+bw_total	სულ
+bw_thanks	გმადლობთ
+bw_tax_invoice	საგადასახადო ანგარიშ-ფაქტურა
+bw_cash_memo	ნაღდი ფულის ქვითარი
+bw_fssai	FSSAI ლიცენზიის №: {no}
+bw_invoice_no	ანგარიშ-ფაქტურის №: {no}
+bw_phone	ტელ.: {phone}
+bw_type	ანგარიშის ტიპი: {kind}
+bw_order	შეკვეთა: {kind}
+bw_counter	დახლი
+bw_dine_in	ადგილზე
+bw_takeaway	წასაღები
+bw_delivery	მიტანა
+bw_lane_tax_invoice	საგადასახადო ანგარიშ-ფაქტურა
+bw_lane_cash_memo	ნაღდი ფულის ქვითარი
+bw_applied	დამრგვალებამდე
+bw_round	დამრგვალება
+bw_taxable_value	დასაბეგრი ღირებულება
+bw_subtotal	შუალედური ჯამი
+bw_service	მომსახურება
+bw_tax_inclusive	({tax} ჩათვლით)
+bw_discount	ფასდაკლება −{amount} ({reason})
+bw_paid_change	გადახდილი {paid} · ხურდა {change}
+bw_tip	ჩაის ფული {amount} (გმადლობთ)
+bw_upi	UPI: {vpa}
+bw_scheme	აქცია: {name}
+bw_end	— ანგარიშის დასასრული —
+bw_pay_cash	ნაღდი
+bw_pay_card	ბარათი
+bw_pay_bank	ბანკი
+bw_pay_credit	ნისია
+bw_pay_split	გაყოფილი ნაღდი+{digital}
+bw_nc	უფასო
+bw_tax_in_total	{tax} შედის ამ ჯამში
+bw_tax_plus_charges	{tax}-ის გარეშე + მოსაკრებლები
+till_customer_ph	დამკვეთის სახელი
+till_customers_none_yet	შენახული დამკვეთები ჯერ არ არის — ჩაწერეთ სახელი ზემოთ.
+till_customers_tap_pick	შენახული დამკვეთის გამოსაყენებლად შეეხეთ აირჩიე-ს.
+mark_unavailable	მიუწვდომლად მონიშვნა
+msg_counter_order_back	თქვენი დაუსრულებელი დახლის შეკვეთა დაბრუნდა
+recent_activity	ბოლო აქტივობა
+recent_activity_none	ჯერ არაფერი
+act_bill_paid	ანგარიში გადახდილია
+act_bill_cancelled	ანგარიში გაუქმდა
+act_refund	თანხის დაბრუნება
+act_bill_changed	ანგარიში შეიცვალა
+act_bill_printed	ანგარიში დაიბეჭდა
+act_kot_sent	გაიგზავნა სამზარეულოში
+act_kot_changed	სამზარეულოს ბილეთი განახლდა
+act_dish_added	კერძი დაემატა
+act_dish_removed	კერძი წაიშალა
+act_menu_changed	მენიუ შეიცვალა
+act_signed_in	შესვლა შესრულდა
+act_pin_changed	PIN ან პაროლი დაყენდა
+act_staff_changed	პერსონალი შეიცვალა
+act_table_changed	მაგიდის შეკვეთა განახლდა
+act_stock_changed	მარაგი შეიცვალა
+act_day_closed	დღე დაიხურა
+act_money	თანხა აღირიცხა
+act_rewards	ქულები, საფულე ან ვაუჩერი
+act_bookings	ჯავშანი განახლდა
+act_history_cleared	ძველი ისტორია წაიშალა
+act_settings	პარამეტრები შეიცვალა
+act_other	სხვა ცვლილება
+shop_id_line	მაღაზიის ID: {id}
+settings_grp_shop	თქვენი მაღაზია
+settings_grp_selling	გაყიდვა
+settings_grp_printing	ბეჭდვა
+settings_grp_people	ადამიანები
+settings_grp_devices	მოწყობილობები და მონაცემები
+settings_grp_cloud	შეტყობინებები და ღრუბელი
+settings_side_menu	გვერდითი პანელი: რომელი ეკრანები ჩანს და მათი რიგი
+settings_side_menu_title	გვერდითი პანელი

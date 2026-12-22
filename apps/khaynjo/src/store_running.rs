@@ -2373,7 +2373,12 @@ impl Store {
         fmt: &crate::print_share::BillSlipFormat,
     ) -> Result<String, String> {
         let fiscal = self.fiscal_settings()?;
-        let currency = self.locale_settings()?.currency;
+        let locale = self.locale_settings()?;
+        let currency = locale.currency;
+        // Built-in words in the shop's language; what the shop typed stays.
+        let lang = locale.language;
+        let word = |key: &str, vars: &[(&str, &str)]| crate::locale::bill_word(&lang, key, vars);
+        let fmt = &crate::print_share::bill_in_language(fmt, &lang);
         let money = |p: i64| Money(p).format_localized(&currency, &fiscal);
         let rtl = self.bill_rtl();
         let _bill_stage = crate::print_share::BillStage::begin();
@@ -2392,12 +2397,12 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Fssai,
-                &format!("FSSAI Lic. No: {}", fmt.fssai.trim()),
+                &word("bw_fssai", &[("no", fmt.fssai.trim())]),
                 rtl,
             );
         }
-        let title = if fmt.title.trim().is_empty() { "CASH MEMO" } else { fmt.title.trim() };
-        crate::print_share::append_bill_field(&mut out, fmt, crate::print_share::BillStyleField::Title, title, rtl);
+        let title = if fmt.title.trim().is_empty() { word("bw_cash_memo", &[]) } else { fmt.title.trim().to_string() };
+        crate::print_share::append_bill_field(&mut out, fmt, crate::print_share::BillStyleField::Title, &title, rtl);
         if let Some(line) =
             fmt.format_meta_line(crate::print_share::BillStyleField::Customer, "")
         {
@@ -2506,7 +2511,7 @@ impl Store {
             total_qty_milli = total_qty_milli.saturating_add(line.qty_milli);
             let unit = money(line.unit_price_paise);
             let amount = if line.complimentary {
-                format!("NC ({}) {}", money(line.value_paise()), money(0))
+                format!("{} ({}) {}", word("bw_nc", &[]), money(line.value_paise()), money(0))
             } else {
                 money(line.billed_paise())
             };
@@ -2554,7 +2559,7 @@ impl Store {
         }
         let (draft, scheme_notes) = self.order_bill_draft_schemed(order);
         for name in &scheme_notes {
-            totals.words(&format!("Scheme: {name}"));
+            totals.words(&word("bw_scheme", &[("name", name.as_str())]));
         }
         let grand = match draft {
             Some(draft) => {
@@ -2564,9 +2569,9 @@ impl Store {
                     totals.words(&format!(
                         "{}: {}",
                         if fiscal.tax_pricing.is_inside_price() {
-                            format!("{} inclusive in this total", fiscal.tax_label())
+                            word("bw_tax_in_total", &[("tax", fiscal.tax_label())])
                         } else {
-                            format!("{} exclusive + charges", fiscal.tax_label())
+                            word("bw_tax_plus_charges", &[("tax", fiscal.tax_label())])
                         },
                         money(total - subtotal)
                     ));
@@ -2617,7 +2622,7 @@ impl Store {
                 &mut out,
                 fmt,
                 crate::print_share::BillStyleField::Upi,
-                &format!("UPI: {}", fmt.upi_vpa.trim()),
+                &word("bw_upi", &[("vpa", fmt.upi_vpa.trim())]),
                 rtl,
             );
             crate::print_share::append_bill_field(

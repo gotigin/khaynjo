@@ -396,6 +396,39 @@ choose_icon	རིས་རྟགས་འདེམས།
 choose_logo	ལས་རྟགས་འདེམས།
 clear_icon	རི་མོ་གསལ་བ།
 clear_photo	པར་གསལ་བ།
+fp_from_device	ངའི་སྒྲིག་ཆས་ནས།
+fp_food_photos	ཟས་ཀྱི་པར།
+fp_help	ཉེར་སྤྱོད་ནང་ཟས་རིགས་ 1,459 ཡི་པར་ཡོད། དྲ་རྒྱ་མི་དགོས། གཅིག་ལ་མནན་ན་དངོས་པོ་འདིར་འཇུག་ཅིང་ཁྱེད་ཀྱི་ཚོང་ཁང་གི་རང་པར་དུ་འགྱུར།
+fp_search	ཟས་ཀྱི་པར་འཚོལ།
+fp_all	ཚང་མ།
+fp_none	པར་མཐུན་པ་མ་རྙེད། ཚིག་གམ་དབྱེ་རིམ་གཞན་ཞིག་ཚོད་ལྟ་གྱིས།
+fp_close	ཟས་ཀྱི་པར་ཁ་རྒྱབ།
+fp_picked	པར་བདམས་ཟིན། {name}། ཉར་བར་དངོས་པོ་ཉར་ཚགས་གྱིས།
+fp_cat_indian_mains	རྒྱ་གར་གྱི་ཟས་གཙོ།
+fp_cat_indian_breads	རྒྱ་གར་གྱི་བག་ལེབ།
+fp_cat_indian_rice	འབྲས་དང་བིར་ཡཱ་ནི།
+fp_cat_south_indian	རྒྱ་གར་ལྷོ་ཕྱོགས།
+fp_cat_street_food_chaat	ལམ་ཟས་དང་ཅཱ་ཊ།
+fp_cat_snacks	ཟས་ཕྲན།
+fp_cat_indo_chinese	རྒྱ་ནག་རྒྱ་གར་མ།
+fp_cat_indian_sweets	རྒྱ་གར་གྱི་མངར་ཟས།
+fp_cat_breakfast	ཞོགས་ཟས།
+fp_cat_hot_beverages	དྲོད་ཅན་བཏུང་བ།
+fp_cat_cold_beverages	གྲང་མོ་བཏུང་བ།
+fp_cat_bakery_cafe	བག་ལེབ་ཁང་དང་ཇ་ཁང་།
+fp_cat_desserts	མངར་ཟས།
+fp_cat_ice_cream	འཁྱགས་ཞོ།
+fp_cat_fast_food	མྱུར་ཟས།
+fp_cat_pizza_pasta	པི་ཛ་དང་པཱ་སི་ཏ།
+fp_cat_soups_salads	ཁུ་བ་དང་ཚལ་སྣ།
+fp_cat_sides_dips	ཟུར་ཟས་དང་ཟས་ཁུ།
+fp_cat_chinese	རྒྱ་ནག
+fp_cat_thai_asian	ཐའི་དང་ཨེ་ཤེ་ཡ།
+fp_cat_japanese	ཉི་ཧོང་།
+fp_cat_continental	ནུབ་ཕྱོགས་མ།
+fp_cat_mexican	མེག་སི་ཀོ།
+fp_cat_middle_eastern	ཤར་དབུས།
+fp_cat_bar	ཆང་ཁང་དང་ཆང་སྦྱར།
 copy_day_book_csv	ཉིན་མོའི་རྩིས་ཁྲ་འདྲ་བཤུས། CSV
 copy_day_close	འདྲ་བཤུས་ཉིན་མོ་སྒོ་བརྒྱབ་པ།
 copy_items_csv	དཀར་ཆག་རྣམ་གྲངས་CSV འདྲ་བཤུས་བྱེད།
@@ -901,8 +934,8 @@ locked_word	སྒོ་བརྒྱབ་པ།
 set_owner_pin	ཆ་སྒྲིག་བདག་པོ། PIN
 enter_owner_passcode	བདག་པོའི་གསང་གྲངས་བླུགས།
 enter_staff_passcode	ལས་བྱེད་པའི་གསང་གྲངས་བླུགས།
-pin_hint_choose	གྲངས་ཀ་4–12འདེམས། · ནང་འཇུག་ཡང་ན་ལྡེ་མིག་ཕྱེ་ནས་ཉར་ཚགས་བྱེད།
-pin_hint_new	གསར་པ། 4–12 བདག་པོ། PIN · ནང་འཇུག་ཡང་ན་ལྡེ་མིག་ཕྱེ་བ།
+pin_hint_choose	གྲངས་ཀ་4–12འདེམས། · ནང་འཇུག་ཡང་ན་ཉར།
+pin_hint_new	གསར་པ། 4–12 བདག་པོ། PIN · ནང་འཇུག་ཡང་ན་ཉར།
 pin_hint_shop_code	ཚོང་ཁང་གི་ཡོ་ཆས། · ཆ་སྒྲིག་ཨང་རྟགས། {}
 pin_hint_books	ཡོ་ཆས་འདིས་རྩིས་ཁྲ་འཛིན་ཐུབ།
 pin_hint_paired	ཁ་སྣོན་དངུལ་སྒམ་ཆ་སྒྲིག་ཟིན། བཙོང་བར་ལྡེ་མིག་ཕྱེ།
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	པར་འདེམས་སྒྲོམ་ཁ་ཕ�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	སྔོན་ལ་ཁ་སྣོན་དངུལ་སྒམ་འདི་ཚོང་ཁང་གི་སྒྲིག་ཆས་དང་ཆ་སྒྲིག་གནང་།
 msg_payment_qr_cleared	དངུལ་སྤྲོད་ QR གཙང་སེལ་བྱས་ཟིན།
+msg_no_file_chooser_on_this_computer	གློག་ཀླད་འདིར་ཡིག་ཆ་འདེམས་བྱེད་ཀྱི་མཉེན་ཆས་མེད། zenity འཇུག་སྒྲིག་གྱིས་སམ། ཟས་ཀྱི་པར་བེད་སྤྱོད་གྱིས།
 msg_photo_selected	བདམས་པའི་པར། {file}
 msg_pick_a_category_first	སྔོན་ལ་རིགས་དབྱེ་ཞིག་འདེམས་རོགས།
 msg_pick_a_party_first_parties	སྔོན་ལ་ཚོང་འབྲེལ་པ་ཞིག་འདེམས་རོགས། (“ཚོང་འབྲེལ་པ།” ཤོག་བྱང་)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	ཚོང་ཁང་ཁཱ་ཡེན་ཇོ་སྤ
 msg_cloud_restore_other_device	ཚོང་ཁང་འདི་ད་དུང་སྒྲིག་ཆས་གཞན་ཞིག་ཏུ་ཁ་ཕྱེ་ཡོད། སྒྲིག་ཆས་དེ་མ་མཚམས་བར་དུ་འདིས་དེའི་འགྱུར་བ་ཙམ་ལེན།
 msg_cloud_restore_downloading	ཁཱ་ཡེན་ཇོ་སྤྲིན་ནས་ཚོང་ཁང་ཕབ་ལེན་བྱེད་བཞིན་པ…
 msg_cloud_restore_has_books	ཚོང་ཁང་འདིའི་རང་གི་རྩིས་དེབ་འདིར་སྔོན་ནས་ཡོད་པས་དེའི་ནང་ཚོང་ཁང་གཞན་སླར་གསོ་མི་ཐུབ།
+cloud_other_accounts_shop	ཚོང་ཁང་འདི་ {owner} ཡི་རེད། ཁྱེད་ཀྱིས་ {user} ཐོག་ནས་ནང་འཛུལ་བྱས་པས་འདིར་ཅི་ཡང་བསྒྱུར་མེད། {user} ཆེད་ཚོང་ཁང་ཁ་ཕྱེ་བར་: {back}，དེ་ནས་ {create} ཡང་ན་ {restore}།
+cloud_another_account	Khaynjo ཐོ་ཁོངས་གཞན་ཞིག
+msg_cloud_link_dropped	ཚོང་ཁང་འདིའི་སྤྲིན་ངོས་འདྲ་བཤུས་ནི་ Khaynjo ཐོ་ཁོངས་གཞན་ཞིག་གི་ཡིན་པས་ཚོང་ཁང་ {user} ནས་ཁ་བྲལ་བཏང་། ཚོང་ཁང་ནང་ཅི་ཡང་བསྒྱུར་མེད།
+msg_cloud_other_accounts_copy	ཚོང་ཁང་འདིའི་སྤྲིན་ངོས་འདྲ་བཤུས་ནི་ Khaynjo ཐོ་ཁོངས་གཞན་ཞིག་གི་ཡིན་པས་ཅི་ཡང་གསོག་ཉར་མ་བྱས།
 cloud_copy_heading	སྤྲིན་གྱི་འདྲ་བཤུས།
 cloud_copy_help	བདག་པོ་ཁོ་ན། ཚོང་ཁང་གི Server སྟེང་། འདི་དག་གིས་སྤྲིན་གྱི་འདྲ་བཤུས་ཁོ་ན་བསྒྱུར། སྒྲིག་ཆས་འདིས་ཚང་མ་ཉར། ལོ་རྒྱུས་གཙང་སེལ་བྱས་ན་ཚེས་གྲངས་སྔོན་གྱི་ཚོང་དང་། དེབ་ཐེར། ཅ་དངོས་འགུལ་སྐྱོད་བཅས་སེལ་ཞིང་། ཅ་དངོས་དང་བུ་ལོན་གྱི་འགོ་འཛུགས་ལྷག་ཤོག་ཉར། ཁྲལ་ཁྲིམས་ཀྱིས་ཟིན་ཐོ་ལོ་མང་ཉར་དགོས་ཟེར་སྲིད། (རྒྱ་གར་དུ་སྤྱིར་བཏང་ 6–8)། སྔོན་ལ་རྒྱབ་སྣོན་ཞིག་བཟོས།
 cloud_clear_date_ph	སྤྲིན་གྱི་ལོ་རྒྱུས་འདིའི་སྔོན་དུ་གཙང་སེལ། (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	ཕྱིར་ལོག
 view_no_items	སྤྲིན་གྱི་འདྲ་བཤུས་ནང་ད་དུང་དངོས་པོ་མེད།
 view_no_category	རིགས་མེད།
 msg_view_reading	སྤྲིན་ནས་ཀློག་བཞིན་པ…
+bw_name	མིང
+bw_bill_no	རྩིས་ཐོའི་ཨང
+bw_date	ཚེས་གྲངས
+bw_cashier	དངུལ་གཉེར་བ
+bw_table	ཅོག་ཙེ
+bw_item	དངོས་རྫས
+bw_qty	གྲངས་འབོར
+bw_price	རིན་གོང
+bw_amount	དངུལ་འབོར
+bw_total_qty	གྲངས་འབོར་བསྡོམས
+bw_sub_total	བར་བསྡོམས
+bw_grand_total	ཡོངས་བསྡོམས
+bw_total	བསྡོམས
+bw_thanks	ཐུགས་རྗེ་ཆེ
+bw_tax_invoice	ཁྲལ་འཇལ་རྩིས་ཐོ
+bw_cash_memo	དངུལ་དངོས་རྩིས་ཐོ
+bw_fssai	FSSAI ཆོག་མཆན་ཨང: {no}
+bw_invoice_no	ཚོང་ཐོའི་ཨང: {no}
+bw_phone	ཁ་པར: {phone}
+bw_type	རྩིས་ཐོའི་རིགས: {kind}
+bw_order	མངགས་ཉོ: {kind}
+bw_counter	ཚོང་ཁྲི
+bw_dine_in	འདིར་བཟའ
+bw_takeaway	ཁྱེར་འགྲོ
+bw_delivery	སྐྱེལ་འདྲེན
+bw_lane_tax_invoice	ཁྲལ་འཇལ་རྩིས་ཐོ
+bw_lane_cash_memo	དངུལ་དངོས་རྩིས་ཐོ
+bw_applied	ལག་བསྟར
+bw_round	གྲངས་སྙོམས
+bw_taxable_value	ཁྲལ་འཇལ་འོས་པའི་རིན་ཐང
+bw_subtotal	བར་བསྡོམས
+bw_service	ཞབས་ཞུའི་གླ
+bw_tax_inclusive	({tax} ཚུད་ཡོད)
+bw_discount	རིན་ཆག −{amount} ({reason})
+bw_paid_change	སྤྲད་ཟིན {paid} · ལོག་སྤྲོད {change}
+bw_tip	བྱ་དགའ {amount} (ཐུགས་རྗེ་ཆེ)
+bw_upi	UPI: {vpa}
+bw_scheme	འཆར་གཞི: {name}
+bw_end	— རྩིས་ཐོ་མཇུག་རྫོགས —
+bw_pay_cash	དངུལ་དངོས
+bw_pay_card	ཤོག་བྱང
+bw_pay_bank	དངུལ་ཁང
+bw_pay_credit	བུ་ལོན
+bw_pay_split	བགོས་པ དངུལ་དངོས+{digital}
+bw_nc	རིན་མེད
+bw_tax_in_total	{tax} བསྡོམས་འདིའི་ནང་ཚུད་ཡོད
+bw_tax_plus_charges	{tax} མ་ཚུད + གླ་ཆ
+till_customer_ph	ཉོ་མཁན་གྱི་མིང་།
+till_customers_none_yet	ད་དུང་ཉར་ཚགས་བྱས་པའི་ཉོ་མཁན་མེད། — གོང་དུ་མིང་ཞིག་འབྲི།
+till_customers_tap_pick	ཉར་ཚགས་བྱས་པའི་ཉོ་མཁན་བེད་སྤྱོད་བྱེད་པར་འདེམས། ལ་ནོན།
+mark_unavailable	མེད་པར་རྟགས་རྒྱོབ།
+msg_counter_order_back	ཁྱེད་ཀྱི་མ་ཚར་བའི་ཅོག་ཙེའི་བཀའ་འཕྲིན་ཕྱིར་ལོག་བྱུང་།
+recent_activity	ཉེ་ཆར་གྱི་བྱ་འགུལ།
+recent_activity_none	ད་དུང་ཅི་ཡང་མེད།
+act_bill_paid	ཐོ་ཡིག་འཇལ་ཟིན།
+act_bill_cancelled	ཐོ་ཡིག་མེད་པར་བཏང་།
+act_refund	དངུལ་ཕྱིར་སློག
+act_bill_changed	ཐོ་ཡིག་བསྒྱུར་ཟིན།
+act_bill_printed	ཐོ་ཡིག་པར་བསྐྲུན་ཟིན།
+act_kot_sent	ཇ་ཁང་ལ་བཏང་ཟིན།
+act_kot_changed	ཇ་ཁང་གི་འཛིན་ཤོག་གསར་བསྒྱུར།
+act_dish_added	ཟས་རིགས་སྣོན་ཟིན།
+act_dish_removed	ཟས་རིགས་བསུབ་ཟིན།
+act_menu_changed	ཟས་ཐོ་བསྒྱུར་ཟིན།
+act_signed_in	ནང་འཛུལ་བྱས།
+act_pin_changed	PIN ཡང་ན་གསང་ཚིག་བཀོད་ཟིན།
+act_staff_changed	ལས་མི་བསྒྱུར་ཟིན།
+act_table_changed	ཅོག་ཙེའི་བཀའ་འཕྲིན་གསར་བསྒྱུར།
+act_stock_changed	ཉར་ཚགས་བསྒྱུར་ཟིན།
+act_day_closed	ཉིན་མོ་བཀག་ཟིན།
+act_money	དངུལ་ཐོ་འགོད་བྱས།
+act_rewards	སྐར་མ། དངུལ་ཁུག་ཡང་ན་ཝའུ་ཅར།
+act_bookings	སྔོན་འགོག་གསར་བསྒྱུར།
+act_history_cleared	ལོ་རྒྱུས་རྙིང་པ་བསུབ་ཟིན།
+act_settings	སྒྲིག་འགོད་བསྒྱུར་ཟིན།
+act_other	འགྱུར་བ་གཞན།
+shop_id_line	ཚོང་ཁང་གི་ཨང་རྟགས། {id}
+settings_grp_shop	ཁྱེད་ཀྱི་ཚོང་ཁང་།
+settings_grp_selling	ཚོང་འཇལ།
+settings_grp_printing	པར་སྐྲུན།
+settings_grp_people	མི་སྣ།
+settings_grp_devices	ཡོ་བྱད་དང་གཞི་གྲངས།
+settings_grp_cloud	འཕྲིན་ཡིག་དང་སྤྲིན་ཕུང་།
+settings_side_menu	ཟུར་ཐོ། མཐོང་རས་གང་སྟོན་པ་དང་དེའི་གོ་རིམ།
+settings_side_menu_title	ཟུར་ཐོ།

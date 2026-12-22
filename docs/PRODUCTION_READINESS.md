@@ -302,6 +302,10 @@ Five sites, each its own Makepad crate and its own Firebase project.
 
 ## 5. "Production ready" means, per product
 
+Work is gathered on the `pre-production` branch and merged into `main` only when
+the owner calls it production ready; the checklist for that merge is in
+[`BRANCHES.md`](BRANCHES.md).
+
 A product is production ready when every line is true for it:
 
 1. Full suites, lock-guard scan, translation check and store cert pass on the release tree (A5, Q1).

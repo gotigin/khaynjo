@@ -396,6 +396,39 @@ choose_icon	انتخاب نماد
 choose_logo	انتخاب نشان
 clear_icon	پاک کردن نماد
 clear_photo	پاک کردن عکس
+fp_from_device	از دستگاه من
+fp_food_photos	عکس غذاها
+fp_help	عکس ۱٬۴۵۹ غذا داخل برنامه: اینترنت لازم نیست. روی یکی بزنید تا روی این کالا قرار بگیرد؛ عکسِ خودِ فروشگاه شما می‌شود.
+fp_search	جستجوی عکس غذاها
+fp_all	همه
+fp_none	هیچ عکسی پیدا نشد. واژه یا دسته‌ی دیگری را امتحان کنید.
+fp_close	بستن عکس غذاها
+fp_picked	عکس انتخاب شد: {name}. برای نگه داشتن، کالا را ذخیره کنید.
+fp_cat_indian_mains	غذاهای اصلی هندی
+fp_cat_indian_breads	نان‌های هندی
+fp_cat_indian_rice	برنج و بریانی
+fp_cat_south_indian	جنوب هند
+fp_cat_street_food_chaat	غذای خیابانی و چات
+fp_cat_snacks	تنقلات
+fp_cat_indo_chinese	هندی-چینی
+fp_cat_indian_sweets	شیرینی‌های هندی
+fp_cat_breakfast	صبحانه
+fp_cat_hot_beverages	نوشیدنی‌های گرم
+fp_cat_cold_beverages	نوشیدنی‌های سرد
+fp_cat_bakery_cafe	نانوایی و کافه
+fp_cat_desserts	دسرها
+fp_cat_ice_cream	بستنی
+fp_cat_fast_food	فست‌فود
+fp_cat_pizza_pasta	پیتزا و پاستا
+fp_cat_soups_salads	سوپ و سالاد
+fp_cat_sides_dips	پیش‌غذا و سس
+fp_cat_chinese	چینی
+fp_cat_thai_asian	تایلندی و آسیایی
+fp_cat_japanese	ژاپنی
+fp_cat_continental	اروپایی
+fp_cat_mexican	مکزیکی
+fp_cat_middle_eastern	خاورمیانه‌ای
+fp_cat_bar	بار و کوکتل
 copy_day_book_csv	رونوشت دفتر روز CSV
 copy_day_close	رونوشت بستن روز
 copy_items_csv	رونوشت کالاها CSV
@@ -901,8 +934,8 @@ locked_word	قفل
 set_owner_pin	گذاشتن PIN مالک
 enter_owner_passcode	ورود رمز مالک
 enter_staff_passcode	ورود رمز کارکنان
-pin_hint_choose	۴–۱۲ رقم انتخاب کنید · Enter یا باز کردن قفل برای ذخیره
-pin_hint_new	PIN تازه مالک ۴–۱۲ رقم · Enter یا باز کردن قفل
+pin_hint_choose	۴–۱۲ رقم انتخاب کنید · Enter یا ذخیره
+pin_hint_new	PIN تازه مالک ۴–۱۲ رقم · Enter یا ذخیره
 pin_hint_shop_code	دستگاه فروشگاه · کد جفت‌سازی {}
 pin_hint_books	این دستگاه دفترها را نگه می‌دارد
 pin_hint_paired	صندوق اضافه جفت شد — برای فروش قفل را باز کنید
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	در حال باز کردن انتخاب عکس…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	نخست این صندوق اضافه را با دستگاه فروشگاه جفت کنید
 msg_payment_qr_cleared	QR پرداخت پاک شد
+msg_no_file_chooser_on_this_computer	این رایانه ابزار انتخاب فایل ندارد. zenity را نصب کنید یا از عکس غذاها استفاده کنید.
 msg_photo_selected	عکس انتخاب شد: {file}
 msg_pick_a_category_first	نخست یک دسته انتخاب کنید
 msg_pick_a_party_first_parties	نخست یک طرف انتخاب کنید (زبانهٔ «طرف‌ها»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	فروشگاه از ابر Khaynjo برگشت: {n} تغی
 msg_cloud_restore_other_device	این فروشگاه هنوز روی دستگاه دیگری باز است. تا آن دستگاه متوقف نشود، این دستگاه فقط تغییرات آن را دریافت می‌کند.
 msg_cloud_restore_downloading	در حال دانلود فروشگاه از ابر Khaynjo…
 msg_cloud_restore_has_books	این فروشگاه از قبل دفاتر خودش را اینجا دارد، پس نمی‌توان فروشگاه دیگری را در آن بازگرداند.
+cloud_other_accounts_shop	این فروشگاه متعلق به {owner} است. شما با {user} وارد شدید، پس اینجا چیزی تغییر نکرد. برای باز کردن فروشگاهی برای {user}: {back}، سپس {create} یا {restore}.
+cloud_another_account	حساب دیگری در Khaynjo
+msg_cloud_link_dropped	نسخهٔ ابری این فروشگاه متعلق به حساب دیگری در Khaynjo است، پس فروشگاه از {user} جدا شد. در فروشگاه چیزی تغییر نکرد.
+msg_cloud_other_accounts_copy	نسخهٔ ابری این فروشگاه متعلق به حساب دیگری در Khaynjo است، پس از چیزی پشتیبان گرفته نشد.
 cloud_copy_heading	نسخهٔ ابری
 cloud_copy_help	فقط مالک، روی Server فروشگاه. این‌ها فقط نسخهٔ ابری را تغییر می‌دهند؛ این دستگاه همه‌چیز را نگه می‌دارد. پاک کردن سابقه، فروش‌ها، دفترها و جابه‌جایی‌های موجودی پیش از تاریخ را حذف می‌کند و ماندهٔ اول دورهٔ موجودی و بدهی‌ها را نگه می‌دارد. قانون مالیات ممکن است نگهداری سوابق را برای سال‌ها الزامی کند (در هند معمولاً ۶–۸): اول پشتیبان بگیرید.
 cloud_clear_date_ph	پاک کردن سابقهٔ ابری پیش از (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	برگردانده شد
 view_no_items	هنوز کالایی در نسخه ابری نیست.
 view_no_category	بدون دسته
 msg_view_reading	در حال خواندن از ابر…
+bw_name	نام
+bw_bill_no	شماره فاکتور
+bw_date	تاریخ
+bw_cashier	صندوقدار
+bw_table	میز
+bw_item	کالا
+bw_qty	تعداد
+bw_price	قیمت
+bw_amount	مبلغ
+bw_total_qty	تعداد کل
+bw_sub_total	جمع جزء
+bw_grand_total	جمع کل
+bw_total	جمع
+bw_thanks	متشکریم
+bw_tax_invoice	صورتحساب مالیاتی
+bw_cash_memo	فاکتور نقدی
+bw_fssai	شماره مجوز FSSAI: {no}
+bw_invoice_no	شماره صورتحساب: {no}
+bw_phone	تلفن: {phone}
+bw_type	نوع فاکتور: {kind}
+bw_order	سفارش: {kind}
+bw_counter	پیشخوان
+bw_dine_in	سرو در محل
+bw_takeaway	بیرون‌بر
+bw_delivery	ارسال
+bw_lane_tax_invoice	صورتحساب مالیاتی
+bw_lane_cash_memo	فاکتور نقدی
+bw_applied	اعمال‌شده
+bw_round	گرد کردن
+bw_taxable_value	ارزش مشمول مالیات
+bw_subtotal	جمع جزء
+bw_service	حق سرویس
+bw_tax_inclusive	(شامل {tax})
+bw_discount	تخفیف −{amount} ({reason})
+bw_paid_change	پرداختی {paid} · باقی‌مانده {change}
+bw_tip	انعام {amount} (متشکریم)
+bw_upi	UPI: {vpa}
+bw_scheme	طرح: {name}
+bw_end	— پایان صورتحساب —
+bw_pay_cash	نقد
+bw_pay_card	کارت
+bw_pay_bank	بانک
+bw_pay_credit	اعتباری
+bw_pay_split	تقسیمی نقد+{digital}
+bw_nc	رایگان
+bw_tax_in_total	{tax} در این جمع منظور شده
+bw_tax_plus_charges	بدون {tax} + هزینه‌ها
+till_customer_ph	نام مشتری
+till_customers_none_yet	هنوز مشتری ذخیره‌شده‌ای نیست — نامی را در بالا بنویسید.
+till_customers_tap_pick	برای استفاده از مشتری ذخیره‌شده، روی انتخاب بزنید.
+mark_unavailable	علامت‌گذاری به‌عنوان ناموجود
+msg_counter_order_back	سفارش ناتمام پیشخوان شما برگشت
+recent_activity	فعالیت اخیر
+recent_activity_none	هنوز چیزی نیست
+act_bill_paid	صورت‌حساب پرداخت شد
+act_bill_cancelled	صورت‌حساب لغو شد
+act_refund	بازپرداخت
+act_bill_changed	صورت‌حساب تغییر کرد
+act_bill_printed	صورت‌حساب چاپ شد
+act_kot_sent	به آشپزخانه فرستاده شد
+act_kot_changed	برگه آشپزخانه به‌روز شد
+act_dish_added	غذا افزوده شد
+act_dish_removed	غذا حذف شد
+act_menu_changed	منو تغییر کرد
+act_signed_in	وارد شد
+act_pin_changed	PIN یا رمز عبور تنظیم شد
+act_staff_changed	کارکنان تغییر کرد
+act_table_changed	سفارش میز به‌روز شد
+act_stock_changed	موجودی تغییر کرد
+act_day_closed	روز بسته شد
+act_money	پول ثبت شد
+act_rewards	امتیاز، کیف پول یا کوپن
+act_bookings	رزرو به‌روز شد
+act_history_cleared	تاریخچه قدیمی پاک شد
+act_settings	تنظیمات تغییر کرد
+act_other	تغییر دیگر
+shop_id_line	شناسه فروشگاه: {id}
+settings_grp_shop	فروشگاه شما
+settings_grp_selling	فروش
+settings_grp_printing	چاپ
+settings_grp_people	افراد
+settings_grp_devices	دستگاه‌ها و داده‌ها
+settings_grp_cloud	پیام‌ها و ابر
+settings_side_menu	نوار کناری: کدام صفحه‌ها نشان داده شوند و ترتیب آن‌ها
+settings_side_menu_title	نوار کناری

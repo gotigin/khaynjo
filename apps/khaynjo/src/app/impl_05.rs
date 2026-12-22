@@ -260,25 +260,63 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         }
     }
 
-    /// Customer / delivery extras under the ticket.
+    /// Customer / delivery extras under the ticket. The customer is
+    /// optional on every bill (credit, delivery or not), so the box shows as
+    /// soon as there is something on the ticket.
     fn paint_ticket_extras(&mut self, cx: &mut Cx) {
-        let (extras, delivery) = {
+        let typed_phone = self
+            .ui
+            .text_input(cx, ids!(customer_phone_input))
+            .text()
+            .trim()
+            .to_string();
+        let (extras, delivery, wa_row, wa_on) = {
             let st = app_state().lock().unwrap();
-            let extras = !st.cart.is_empty()
-                && (matches!(st.pay_choice, PayChoice::Credit | PayChoice::Split)
-                    || st.cart.order_type == OrderType::Delivery);
+            let extras = !st.cart.is_empty();
             let delivery = st.cart.order_type == OrderType::Delivery;
-            (extras, delivery)
+            // WhatsApp bills go once the shop's number is connected, to a
+            // customer with a phone; a counter device's go through the shop
+            // device.
+            let wa_connected = st.store.as_ref().is_some_and(|s| s.whatsapp_bills_on());
+            // A customer who once said no to WhatsApp bills keeps that
+            // choice; the till offers no Yes/No for them.
+            let said_no = |id: &str| {
+                st.store
+                    .as_ref()
+                    .and_then(|s| s.party_whatsapp_choice(id).ok().flatten())
+                    == Some(false)
+            };
+            let picked_phone = st
+                .selected_customer_id
+                .as_ref()
+                .and_then(|id| st.customers.iter().find(|c| &c.id == id))
+                .is_some_and(|c| !c.phone.trim().is_empty() && !said_no(&c.id));
+            let typed_ok = !typed_phone.is_empty()
+                && st
+                    .store
+                    .as_ref()
+                    .and_then(|s| s.find_customer_by_phone(&typed_phone).ok().flatten())
+                    .is_none_or(|c| !said_no(&c.id));
+            let wa_row = extras && wa_connected && (picked_phone || typed_ok);
+            (extras, delivery, wa_row, st.till_wa_bill)
         };
         self.ui.view(cx, ids!(ticket_extras)).set_visible(cx, extras);
-        self.ui
-            .widget(cx, ids!(delivery_by_input))
-            .set_visible(cx, delivery);
+        self.ui.view(cx, ids!(till_customer_box)).set_visible(cx, extras);
+        // The box, not only the field: the ComboField's frame stays otherwise.
+        self.ui.view(cx, ids!(delivery_by_box)).set_visible(cx, delivery);
+        self.ui.view(cx, ids!(till_wa_row)).set_visible(cx, wa_row);
+        if wa_row {
+            self.paint_choice_pair(cx, ids!(till_wa_off), ids!(till_wa_off_on), !wa_on);
+            self.paint_choice_pair(cx, ids!(till_wa_on), ids!(till_wa_on_on), wa_on);
+        }
         if !delivery {
             self.dismiss_if_fields_focused(cx, &[ids!(delivery_by_input)]);
         }
         if !extras {
-            self.dismiss_if_fields_focused(cx, &[ids!(customer_name_input)]);
+            self.dismiss_if_fields_focused(
+                cx,
+                &[ids!(customer_name_input), ids!(customer_phone_input)],
+            );
         }
     }
 
@@ -390,6 +428,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
             ids!(credit_limit_party),
             ids!(crm_message_input),
             ids!(customer_name_input),
+            ids!(customer_phone_input),
             ids!(day_close_counted_input),
             ids!(delivery_by_input),
             ids!(discount_input),
@@ -1620,10 +1659,10 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
 
     /// Settings → Sidebar: pill toggles + Enable/Disable All.
     fn handle_sidebar_nav_list_actions(&mut self, cx: &mut Cx, actions: &Actions) {
-        // The list lives on the Settings hub (was its own Sidebar screen).
+        // The list lives on Settings → Side menu (was the Settings hub).
         {
             let st = app_state().lock().unwrap();
-            if st.screen != Screen::Settings || st.settings_panel.is_some() {
+            if st.screen != Screen::Settings || st.settings_panel != Some("sidemenu") {
                 return;
             }
         }

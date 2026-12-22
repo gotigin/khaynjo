@@ -396,6 +396,39 @@ choose_icon	Pumili ng icon
 choose_logo	Pumili ng logo
 clear_icon	I-clear ang icon
 clear_photo	Maaliwalas na larawan
+fp_from_device	Mula sa aking device
+fp_food_photos	Mga larawan ng pagkain
+fp_help	Mga larawan ng 1,459 na putahe, nasa app na: walang internet na kailangan. I-tap ang isa para ilagay sa item na ito; magiging sariling larawan ito ng tindahan mo.
+fp_search	Maghanap ng larawan ng pagkain
+fp_all	Lahat
+fp_none	Walang tumugmang larawan. Subukan ang ibang salita o kategorya.
+fp_close	Isara ang mga larawan ng pagkain
+fp_picked	Napili ang larawan: {name}. I-save ang item para manatili ito.
+fp_cat_indian_mains	Mga pangunahing ulam ng India
+fp_cat_indian_breads	Mga tinapay ng India
+fp_cat_indian_rice	Kanin at biryani
+fp_cat_south_indian	Timog India
+fp_cat_street_food_chaat	Pagkaing kalye at chaat
+fp_cat_snacks	Meryenda
+fp_cat_indo_chinese	Indo-Chinese
+fp_cat_indian_sweets	Mga matamis ng India
+fp_cat_breakfast	Almusal
+fp_cat_hot_beverages	Maiinit na inumin
+fp_cat_cold_beverages	Malalamig na inumin
+fp_cat_bakery_cafe	Panaderya at café
+fp_cat_desserts	Mga panghimagas
+fp_cat_ice_cream	Sorbetes
+fp_cat_fast_food	Fast food
+fp_cat_pizza_pasta	Pizza at pasta
+fp_cat_soups_salads	Sopas at salad
+fp_cat_sides_dips	Mga pansamahan at sawsawan
+fp_cat_chinese	Chinese
+fp_cat_thai_asian	Thai at Asyano
+fp_cat_japanese	Hapon
+fp_cat_continental	Continental
+fp_cat_mexican	Mehikano
+fp_cat_middle_eastern	Gitnang Silangan
+fp_cat_bar	Bar at cocktail
 copy_day_book_csv	Kopyahin ang ledger ng araw CSV
 copy_day_close	Pagsara ng araw ng kopya
 copy_items_csv	Kopyahin ang mga item sa menu CSV
@@ -901,8 +934,8 @@ locked_word	Naka-lock
 set_owner_pin	Itakda ang MAY-ARI PIN
 enter_owner_passcode	ENTER PASSCODE NG MAY-ARI
 enter_staff_passcode	Ipasok ang STAFF PASSCODE
-pin_hint_choose	Pumili ng 4–12 digit · Ipasok o I-unlock para i-save
-pin_hint_new	Bagong 4–12 digit na May-ari PIN · Enter o I-unlock
+pin_hint_choose	Pumili ng 4–12 digit · Enter o I-save
+pin_hint_new	Bagong 4–12 digit na May-ari PIN · Enter o I-save
 pin_hint_shop_code	Mamili ng device · code ng pagpapares {}
 pin_hint_books	Hawak ng device na ito ang mga ledger
 pin_hint_paired	Dagdag na kaha, naka-pair — i-unlock para magbenta
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Binubuksan ang pagpili ng litrato…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	I-pair muna ang dagdag na till na ito sa device ng tindahan
 msg_payment_qr_cleared	Na-clear ang QR ng bayad
+msg_no_file_chooser_on_this_computer	Walang pampili ng file sa computer na ito. Mag-install ng zenity, o gamitin ang mga larawan ng pagkain.
 msg_photo_selected	Napiling larawan: {file}
 msg_pick_a_category_first	Pumili muna ng kategorya
 msg_pick_a_party_first_parties	Pumili muna ng account (tab na «Mga account»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Bumalik na ang tindahan mula sa Khaynjo Cloud: {n} pagbab
 msg_cloud_restore_other_device	Bukas pa ang tindahang ito sa ibang device. Hangga't hindi humihinto ang device na iyon, tumatanggap lang ito ng mga pagbabago niyon.
 msg_cloud_restore_downloading	Dina-download ang tindahan mula sa Khaynjo Cloud…
 msg_cloud_restore_has_books	May sarili nang mga libro ang tindahang ito rito, kaya hindi maibabalik dito ang ibang tindahan.
+cloud_other_accounts_shop	Ang tindahang ito ay pag-aari ng {owner}. Nag-sign in ka bilang {user}, kaya walang binago rito. Para magbukas ng tindahan para sa {user}: {back}, tapos {create} o {restore}.
+cloud_another_account	ibang Khaynjo account
+msg_cloud_link_dropped	Ang cloud copy ng tindahang ito ay pag-aari ng ibang Khaynjo account, kaya inalis ang link ng tindahan sa {user}. Walang binago sa tindahan.
+msg_cloud_other_accounts_copy	Ang cloud copy ng tindahang ito ay pag-aari ng ibang Khaynjo account, kaya walang na-back up.
 cloud_copy_heading	Kopya sa cloud
 cloud_copy_help	May-ari lang, sa Server ng tindahan. Binabago lang nito ang kopya sa cloud; itinatago ng device na ito ang lahat. Ang pag-clear ng history ay nag-aalis ng benta, ledger at galaw ng stock bago ang petsa at nagtatago ng panimulang balanse ng stock at utang. Maaaring hingin ng batas sa buwis na itago ang mga rekord nang ilang taon (sa India karaniwang 6–8): gumawa muna ng backup.
 cloud_clear_date_ph	I-clear ang history sa cloud bago ang (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Binawi
 view_no_items	Wala pang item sa cloud copy.
 view_no_category	Walang kategorya
 msg_view_reading	Nagbabasa mula sa cloud…
+bw_name	Pangalan
+bw_bill_no	Blg. ng Bill
+bw_date	Petsa
+bw_cashier	Kahera
+bw_table	Mesa
+bw_item	Aytem
+bw_qty	Dami
+bw_price	Presyo
+bw_amount	Halaga
+bw_total_qty	Kabuuang Dami
+bw_sub_total	Subtotal
+bw_grand_total	Kabuuang Halaga
+bw_total	Kabuuan
+bw_thanks	Salamat
+bw_tax_invoice	RESIBO NG BUWIS
+bw_cash_memo	RESIBO SA CASH
+bw_fssai	Blg. ng Lisensya sa FSSAI: {no}
+bw_invoice_no	Blg. ng Invoice: {no}
+bw_phone	Telepono: {phone}
+bw_type	Uri ng Bill: {kind}
+bw_order	Order: {kind}
+bw_counter	Counter
+bw_dine_in	Kakain dito
+bw_takeaway	Iuuwi
+bw_delivery	Pagpapadala
+bw_lane_tax_invoice	Resibo ng buwis
+bw_lane_cash_memo	Resibo sa cash
+bw_applied	Inilapat
+bw_round	Pag-round off
+bw_taxable_value	Halagang may buwis
+bw_subtotal	Subtotal
+bw_service	Serbisyo
+bw_tax_inclusive	(kasama ang {tax})
+bw_discount	Diskuwento −{amount} ({reason})
+bw_paid_change	Bayad {paid} · Sukli {change}
+bw_tip	Tip {amount} (salamat)
+bw_upi	UPI: {vpa}
+bw_scheme	Promo: {name}
+bw_end	— Katapusan ng invoice —
+bw_pay_cash	Cash
+bw_pay_card	Kard
+bw_pay_bank	Bangko
+bw_pay_credit	Kredito
+bw_pay_split	Hati Cash+{digital}
+bw_nc	Libre
+bw_tax_in_total	Kasama ang {tax} sa kabuuang ito
+bw_tax_plus_charges	Hindi kasama ang {tax} + singil
+till_customer_ph	Pangalan ng kostumer
+till_customers_none_yet	Wala pang naka-save na kostumer — mag-type ng pangalan sa itaas.
+till_customers_tap_pick	I-tap ang Pumili para gumamit ng naka-save na kostumer.
+mark_unavailable	Markahan bilang hindi available
+msg_counter_order_back	Bumalik ang hindi pa tapos mong order sa counter
+recent_activity	Kamakailang aktibidad
+recent_activity_none	Wala pa
+act_bill_paid	Bayad na ang bill
+act_bill_cancelled	Kinansela ang bill
+act_refund	Ibinalik na bayad
+act_bill_changed	Binago ang bill
+act_bill_printed	Na-print ang bill
+act_kot_sent	Ipinadala sa kusina
+act_kot_changed	Na-update ang ticket sa kusina
+act_dish_added	Naidagdag ang ulam
+act_dish_removed	Inalis ang ulam
+act_menu_changed	Binago ang menu
+act_signed_in	Naka-sign in
+act_pin_changed	Naitakda ang PIN o password
+act_staff_changed	Binago ang staff
+act_table_changed	Na-update ang order sa mesa
+act_stock_changed	Binago ang stock
+act_day_closed	Isinara ang araw
+act_money	Naitala ang pera
+act_rewards	Puntos, wallet o voucher
+act_bookings	Na-update ang booking
+act_history_cleared	Nabura ang lumang history
+act_settings	Binago ang settings
+act_other	Ibang pagbabago
+shop_id_line	ID ng tindahan: {id}
+settings_grp_shop	Ang iyong tindahan
+settings_grp_selling	Pagbebenta
+settings_grp_printing	Pag-print
+settings_grp_people	Mga tao
+settings_grp_devices	Mga device at data
+settings_grp_cloud	Mga mensahe at cloud
+settings_side_menu	Sidebar: aling mga screen ang ipapakita, at ang pagkakasunod-sunod nila
+settings_side_menu_title	Sidebar

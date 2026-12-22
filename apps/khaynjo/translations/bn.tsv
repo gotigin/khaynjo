@@ -396,6 +396,39 @@ choose_icon	আইকন বাছুন
 choose_logo	লোগো বাছুন
 clear_icon	আইকন সরান
 clear_photo	ছবি সরান
+fp_from_device	আমার ডিভাইস থেকে
+fp_food_photos	খাবারের ছবি
+fp_help	অ্যাপে 1,459টি পদের ছবি আছে: ইন্টারনেট লাগবে না। একটিতে ট্যাপ করুন, সেটি এই আইটেমে বসবে এবং আপনার দোকানের নিজের ছবি হয়ে যাবে।
+fp_search	খাবারের ছবি খুঁজুন
+fp_all	সব
+fp_none	কোনো ছবি মেলেনি। অন্য শব্দ বা বিভাগ দিয়ে চেষ্টা করুন।
+fp_close	খাবারের ছবি বন্ধ করুন
+fp_picked	ছবি বাছা হয়েছে: {name}। রাখতে আইটেমটি সেভ করুন।
+fp_cat_indian_mains	ভারতীয় মূল পদ
+fp_cat_indian_breads	ভারতীয় রুটি
+fp_cat_indian_rice	ভাত ও বিরিয়ানি
+fp_cat_south_indian	দক্ষিণ ভারতীয়
+fp_cat_street_food_chaat	স্ট্রিট ফুড ও চাট
+fp_cat_snacks	স্ন্যাকস
+fp_cat_indo_chinese	ইন্দো-চাইনিজ
+fp_cat_indian_sweets	ভারতীয় মিষ্টি
+fp_cat_breakfast	প্রাতরাশ
+fp_cat_hot_beverages	গরম পানীয়
+fp_cat_cold_beverages	ঠান্ডা পানীয়
+fp_cat_bakery_cafe	বেকারি ও ক্যাফে
+fp_cat_desserts	ডেজার্ট
+fp_cat_ice_cream	আইসক্রিম
+fp_cat_fast_food	ফাস্ট ফুড
+fp_cat_pizza_pasta	পিৎজা ও পাস্তা
+fp_cat_soups_salads	স্যুপ ও সালাদ
+fp_cat_sides_dips	সাইড ও ডিপ
+fp_cat_chinese	চাইনিজ
+fp_cat_thai_asian	থাই ও এশীয়
+fp_cat_japanese	জাপানি
+fp_cat_continental	কন্টিনেন্টাল
+fp_cat_mexican	মেক্সিকান
+fp_cat_middle_eastern	মধ্যপ্রাচ্যের
+fp_cat_bar	বার ও ককটেল
 copy_day_book_csv	দিনের খাতা CSV কপি
 copy_day_close	দিন শেষ কপি করুন
 copy_items_csv	আইটেম CSV কপি
@@ -954,7 +987,7 @@ starting_pin_ph	শুরুর PIN (4–12 সংখ্যা)
 station_name_ph	স্টেশনের নাম (যেমন Tandoor, Fryer, Cold)
 station_new_ph	রান্নাঘর স্টেশন (ঐচ্ছিক, যেমন Tandoor — নতুন হলে তৈরি হবে)
 table_name_ph	টেবিলের নাম (যেমন Patio 1, Counter 2)
-tax_rate_ph	করের হারের নাম বা % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	করের হারের নাম বা % — 5, 18
 to_code_ph	তে কোড (kg)
 uncleared_no_ph	উপরের অমীমাংসিত #
 unit_cost_ph	একক খরচ
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	ফটো পিকার খোলা হচ্ছে�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	আগে এই অতিরিক্ত টিলটি দোকানের ডিভাইসের সাথে জোড়া লাগান
 msg_payment_qr_cleared	পেমেন্ট QR মুছে ফেলা হয়েছে
+msg_no_file_chooser_on_this_computer	এই কম্পিউটারে ফাইল বাছার প্রোগ্রাম নেই। zenity ইনস্টল করুন, অথবা খাবারের ছবি ব্যবহার করুন।
 msg_photo_selected	ছবি বাছাই হয়েছে: {file}
 msg_pick_a_category_first	আগে একটি ক্যাটাগরি বাছুন
 msg_pick_a_party_first_parties	আগে একটি পার্টি বাছুন («পার্টি» ট্যাব)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	দোকান খায়ঞ্জো ক্লাউ�
 msg_cloud_restore_other_device	এই দোকান এখনও অন্য ডিভাইসে খোলা আছে। সেই ডিভাইস না থামা পর্যন্ত এটি শুধু তার পরিবর্তন পাবে।
 msg_cloud_restore_downloading	খায়ঞ্জো ক্লাউড থেকে দোকান ডাউনলোড হচ্ছে…
 msg_cloud_restore_has_books	এই দোকানের নিজস্ব খাতা এখানে আগে থেকেই আছে, তাই এতে অন্য দোকান ফিরিয়ে আনা যাবে না।
+cloud_other_accounts_shop	এই দোকানটি {owner}-এর। আপনি {user} দিয়ে সাইন ইন করেছেন, তাই এখানে কিছুই বদলায়নি। {user}-এর জন্য দোকান খুলতে: {back}, তারপর {create} বা {restore}।
+cloud_another_account	অন্য একটি Khaynjo অ্যাকাউন্ট
+msg_cloud_link_dropped	এই দোকানের ক্লাউড কপি অন্য একটি Khaynjo অ্যাকাউন্টের, তাই দোকানটি {user} থেকে আলাদা করা হয়েছে। দোকানে কিছুই বদলায়নি।
+msg_cloud_other_accounts_copy	এই দোকানের ক্লাউড কপি অন্য একটি Khaynjo অ্যাকাউন্টের, তাই কিছুই ব্যাকআপ হয়নি।
 cloud_copy_heading	ক্লাউড কপি
 cloud_copy_help	শুধু Owner, দোকানের Server-এ। এগুলো শুধু ক্লাউড কপি বদলায়; এই ডিভাইস সব রাখে। ইতিহাস মুছলে তারিখের আগের বিক্রি, খাতা ও স্টক চলাচল সরে যায় এবং স্টক ও বাকির শুরুর ব্যালান্স থাকে। কর আইন বছরের পর বছর রেকর্ড রাখতে বলতে পারে (ভারতে সাধারণত 6–8): আগে ব্যাকআপ তৈরি করুন।
 cloud_clear_date_ph	ক্লাউড ইতিহাস মুছুন এর আগে (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	ফিরিয়ে নেওয়া হয়েছে
 view_no_items	ক্লাউড কপিতে এখনও কোনো পণ্য নেই।
 view_no_category	কোনো বিভাগ নেই
 msg_view_reading	ক্লাউড থেকে পড়া হচ্ছে…
+bw_name	নাম
+bw_bill_no	বিল নং
+bw_date	তারিখ
+bw_cashier	ক্যাশিয়ার
+bw_table	টেবিল
+bw_item	পণ্য
+bw_qty	সংখ্যা
+bw_price	দর
+bw_amount	মূল্য
+bw_total_qty	মোট সংখ্যা
+bw_sub_total	উপমোট
+bw_grand_total	সর্বমোট
+bw_total	মোট
+bw_thanks	ধন্যবাদ
+bw_tax_invoice	কর চালান
+bw_cash_memo	ক্যাশ মেমো
+bw_fssai	FSSAI লাইসেন্স নং: {no}
+bw_invoice_no	চালান নং: {no}
+bw_phone	ফোন: {phone}
+bw_type	বিলের ধরন: {kind}
+bw_order	অর্ডার: {kind}
+bw_counter	কাউন্টার
+bw_dine_in	এখানে খাওয়া
+bw_takeaway	পার্সেল
+bw_delivery	ডেলিভারি
+bw_lane_tax_invoice	কর চালান
+bw_lane_cash_memo	ক্যাশ মেমো
+bw_applied	প্রযোজ্য
+bw_round	রাউন্ড অফ
+bw_taxable_value	করযোগ্য মূল্য
+bw_subtotal	উপমোট
+bw_service	সার্ভিস চার্জ
+bw_tax_inclusive	({tax} সহ)
+bw_discount	ছাড় −{amount} ({reason})
+bw_paid_change	প্রদত্ত {paid} · ফেরত {change}
+bw_tip	টিপস {amount} (ধন্যবাদ)
+bw_upi	UPI: {vpa}
+bw_scheme	স্কিম: {name}
+bw_end	— চালান সমাপ্ত —
+bw_pay_cash	নগদ
+bw_pay_card	কার্ড
+bw_pay_bank	ব্যাংক
+bw_pay_credit	বাকি
+bw_pay_split	বিভক্ত নগদ+{digital}
+bw_nc	ফ্রি
+bw_tax_in_total	এই মোটে {tax} সহ
+bw_tax_plus_charges	{tax} বাদে + চার্জ
+till_customer_ph	গ্রাহকের নাম
+till_customers_none_yet	এখনও কোনো সংরক্ষিত গ্রাহক নেই — উপরে একটি নাম লিখুন।
+till_customers_tap_pick	সংরক্ষিত গ্রাহক ব্যবহার করতে বাছুন-এ ট্যাপ করুন।
+mark_unavailable	অনুপলব্ধ হিসেবে চিহ্নিত করুন
+msg_counter_order_back	আপনার অসমাপ্ত কাউন্টার অর্ডার ফিরে এসেছে
+recent_activity	সাম্প্রতিক কার্যকলাপ
+recent_activity_none	এখনও কিছু নেই
+act_bill_paid	বিল পরিশোধ হয়েছে
+act_bill_cancelled	বিল বাতিল হয়েছে
+act_refund	রিফান্ড
+act_bill_changed	বিল বদলানো হয়েছে
+act_bill_printed	বিল প্রিন্ট হয়েছে
+act_kot_sent	রান্নাঘরে পাঠানো হয়েছে
+act_kot_changed	রান্নাঘরের টিকিট আপডেট হয়েছে
+act_dish_added	পদ যোগ হয়েছে
+act_dish_removed	পদ সরানো হয়েছে
+act_menu_changed	মেনু বদলানো হয়েছে
+act_signed_in	সাইন ইন হয়েছে
+act_pin_changed	PIN বা পাসওয়ার্ড সেট হয়েছে
+act_staff_changed	কর্মী বদলানো হয়েছে
+act_table_changed	টেবিলের অর্ডার আপডেট হয়েছে
+act_stock_changed	স্টক বদলানো হয়েছে
+act_day_closed	দিন বন্ধ হয়েছে
+act_money	টাকা লেখা হয়েছে
+act_rewards	পয়েন্ট, ওয়ালেট বা ভাউচার
+act_bookings	বুকিং আপডেট হয়েছে
+act_history_cleared	পুরনো ইতিহাস মোছা হয়েছে
+act_settings	সেটিংস বদলানো হয়েছে
+act_other	অন্য পরিবর্তন
+shop_id_line	দোকানের আইডি: {id}
+settings_grp_shop	আপনার দোকান
+settings_grp_selling	বিক্রি
+settings_grp_printing	প্রিন্টিং
+settings_grp_people	লোকজন
+settings_grp_devices	ডিভাইস ও ডেটা
+settings_grp_cloud	বার্তা ও ক্লাউড
+settings_side_menu	সাইডবার: কোন স্ক্রিন দেখাবে এবং তাদের ক্রম
+settings_side_menu_title	সাইডবার

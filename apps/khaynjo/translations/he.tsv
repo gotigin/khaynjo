@@ -396,6 +396,39 @@ choose_icon	בחר סמל
 choose_logo	בחר לוגו
 clear_icon	נקה סמל
 clear_photo	נקה תמונה
+fp_from_device	מהמכשיר שלי
+fp_food_photos	תמונות מנות
+fp_help	תמונות של 1,459 מנות בתוך האפליקציה: אין צורך באינטרנט. הקישו על אחת כדי לשים אותה על הפריט הזה; היא תהפוך לתמונה של החנות שלכם.
+fp_search	חיפוש תמונות מנות
+fp_all	הכול
+fp_none	אין תמונה מתאימה. נסו מילה או קטגוריה אחרת.
+fp_close	סגירת תמונות המנות
+fp_picked	נבחרה תמונה: {name}. שמרו את הפריט כדי לשמור אותה.
+fp_cat_indian_mains	מנות עיקריות הודיות
+fp_cat_indian_breads	לחמים הודיים
+fp_cat_indian_rice	אורז וביריאני
+fp_cat_south_indian	דרום הודו
+fp_cat_street_food_chaat	אוכל רחוב וצ'אט
+fp_cat_snacks	חטיפים
+fp_cat_indo_chinese	הודי-סיני
+fp_cat_indian_sweets	ממתקים הודיים
+fp_cat_breakfast	ארוחת בוקר
+fp_cat_hot_beverages	משקאות חמים
+fp_cat_cold_beverages	משקאות קרים
+fp_cat_bakery_cafe	מאפייה ובית קפה
+fp_cat_desserts	קינוחים
+fp_cat_ice_cream	גלידה
+fp_cat_fast_food	מזון מהיר
+fp_cat_pizza_pasta	פיצה ופסטה
+fp_cat_soups_salads	מרקים וסלטים
+fp_cat_sides_dips	תוספות ומטבלים
+fp_cat_chinese	סיני
+fp_cat_thai_asian	תאילנדי ואסייתי
+fp_cat_japanese	יפני
+fp_cat_continental	קונטיננטלי
+fp_cat_mexican	מקסיקני
+fp_cat_middle_eastern	מזרח תיכוני
+fp_cat_bar	בר וקוקטיילים
 copy_day_book_csv	העתק CSV של ספר היום
 copy_day_close	העתק סגירת יום
 copy_items_csv	העתק CSV של פריטים
@@ -901,8 +934,8 @@ locked_word	נעול
 set_owner_pin	קבעו PIN בעלים
 enter_owner_passcode	הזינו קוד בעלים
 enter_staff_passcode	הזינו קוד צוות
-pin_hint_choose	בחרו 4–12 ספרות · Enter או פתח כדי לשמור
-pin_hint_new	PIN בעלים חדש בן 4–12 ספרות · Enter או פתח
+pin_hint_choose	בחרו 4–12 ספרות · Enter או שמור
+pin_hint_new	PIN בעלים חדש בן 4–12 ספרות · Enter או שמור
 pin_hint_shop_code	מכשיר החנות · קוד זיווג {}
 pin_hint_books	המכשיר הזה מחזיק את הספרים
 pin_hint_paired	קופה נוספת מזווגת — פתחו כדי למכור
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	פותחים בחירת תצלום…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	קודם זווגו את הקופה הנוספת הזו למכשיר החנות
 msg_payment_qr_cleared	QR התשלום נוקה
+msg_no_file_chooser_on_this_computer	אין במחשב הזה בורר קבצים. התקינו את zenity, או השתמשו בתמונות המנות.
 msg_photo_selected	נבחר תצלום: {file}
 msg_pick_a_category_first	בחרו קודם קטגוריה
 msg_pick_a_party_first_parties	בחרו קודם צד (לשונית «צדדים»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	החנות חזרה מענן Khaynjo: הורדו {n} שי
 msg_cloud_restore_other_device	החנות הזו עדיין פתוחה במכשיר אחר. עד שהמכשיר ההוא יפסיק, המכשיר הזה רק מקבל את השינויים שלו.
 msg_cloud_restore_downloading	מוריד את החנות מענן Khaynjo…
 msg_cloud_restore_has_books	לחנות הזו כבר יש כאן ספרים משלה, ולכן אי אפשר לשחזר לתוכה חנות אחרת.
+cloud_other_accounts_shop	החנות הזו שייכת ל-{owner}. נכנסת בתור {user}, ולכן שום דבר לא השתנה כאן. כדי לפתוח חנות עבור {user}: {back}, אחר כך {create} או {restore}.
+cloud_another_account	חשבון Khaynjo אחר
+msg_cloud_link_dropped	עותק הענן של החנות הזו שייך לחשבון Khaynjo אחר, ולכן החנות נותקה מ-{user}. שום דבר בחנות לא השתנה.
+msg_cloud_other_accounts_copy	עותק הענן של החנות הזו שייך לחשבון Khaynjo אחר, ולכן שום דבר לא גובה.
 cloud_copy_heading	עותק בענן
 cloud_copy_help	לבעלים בלבד, ב-Server של החנות. הפעולות האלה משנות רק את העותק בענן; המכשיר הזה שומר הכול. ניקוי היסטוריה מסיר מכירות, ספרים ותנועות מלאי שלפני התאריך ושומר יתרות פתיחה למלאי ולחובות. חוק המס עשוי לחייב שמירת רשומות במשך שנים (בהודו בדרך כלל 6–8): צרו קודם גיבוי.
 cloud_clear_date_ph	ניקוי היסטוריה בענן לפני (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	בוטל (חזרה)
 view_no_items	עדיין אין פריטים בעותק בענן.
 view_no_category	ללא קטגוריה
 msg_view_reading	קורא מהענן…
+bw_name	שם
+bw_bill_no	מס' חשבון
+bw_date	תאריך
+bw_cashier	קופאי
+bw_table	שולחן
+bw_item	פריט
+bw_qty	כמות
+bw_price	מחיר
+bw_amount	סכום
+bw_total_qty	סה"כ כמות
+bw_sub_total	סכום ביניים
+bw_grand_total	סה"כ לתשלום
+bw_total	סה"כ
+bw_thanks	תודה
+bw_tax_invoice	חשבונית מס
+bw_cash_memo	חשבון מזומן
+bw_fssai	מס' רישיון FSSAI: {no}
+bw_invoice_no	מס' חשבונית: {no}
+bw_phone	טלפון: {phone}
+bw_type	סוג חשבון: {kind}
+bw_order	הזמנה: {kind}
+bw_counter	דלפק
+bw_dine_in	ישיבה במקום
+bw_takeaway	טייק אוויי
+bw_delivery	משלוח
+bw_lane_tax_invoice	חשבונית מס
+bw_lane_cash_memo	חשבון מזומן
+bw_applied	סכום מחושב
+bw_round	עיגול
+bw_taxable_value	סכום חייב במס
+bw_subtotal	סכום ביניים
+bw_service	דמי שירות
+bw_tax_inclusive	(כולל {tax})
+bw_discount	הנחה −{amount} ({reason})
+bw_paid_change	שולם {paid} · עודף {change}
+bw_tip	טיפ {amount} (תודה)
+bw_upi	UPI: {vpa}
+bw_scheme	מבצע: {name}
+bw_end	— סוף החשבונית —
+bw_pay_cash	מזומן
+bw_pay_card	כרטיס
+bw_pay_bank	העברה בנקאית
+bw_pay_credit	הקפה
+bw_pay_split	מפוצל מזומן+{digital}
+bw_nc	חינם
+bw_tax_in_total	{tax} כלול בסכום זה
+bw_tax_plus_charges	לא כולל {tax} + חיובים
+till_customer_ph	שם הלקוח
+till_customers_none_yet	אין עדיין לקוחות שמורים — הקלד שם למעלה.
+till_customers_tap_pick	הקש על בחר כדי להשתמש בלקוח שמור.
+mark_unavailable	סמן כלא זמין
+msg_counter_order_back	ההזמנה הלא גמורה שלך בדלפק חזרה
+recent_activity	פעילות אחרונה
+recent_activity_none	עדיין אין כלום
+act_bill_paid	החשבון שולם
+act_bill_cancelled	החשבון בוטל
+act_refund	החזר כספי
+act_bill_changed	החשבון שונה
+act_bill_printed	החשבון הודפס
+act_kot_sent	נשלח למטבח
+act_kot_changed	בון המטבח עודכן
+act_dish_added	מנה נוספה
+act_dish_removed	מנה הוסרה
+act_menu_changed	התפריט שונה
+act_signed_in	התחברות
+act_pin_changed	PIN או סיסמה נקבעו
+act_staff_changed	הצוות שונה
+act_table_changed	הזמנת השולחן עודכנה
+act_stock_changed	המלאי שונה
+act_day_closed	היום נסגר
+act_money	כסף נרשם
+act_rewards	נקודות, ארנק או שובר
+act_bookings	ההזמנה עודכנה
+act_history_cleared	היסטוריה ישנה נמחקה
+act_settings	ההגדרות שונו
+act_other	שינוי אחר
+shop_id_line	מזהה החנות: {id}
+settings_grp_shop	החנות שלך
+settings_grp_selling	מכירות
+settings_grp_printing	הדפסה
+settings_grp_people	אנשים
+settings_grp_devices	מכשירים ונתונים
+settings_grp_cloud	הודעות וענן
+settings_side_menu	סרגל צד: אילו מסכים מוצגים ובאיזה סדר
+settings_side_menu_title	סרגל צד

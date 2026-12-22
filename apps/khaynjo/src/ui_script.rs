@@ -2107,6 +2107,39 @@ script_mod! {
             text_style +: {font_size: 13.}
         }
     }
+    // Settings home: one card per group of sections (owner, 2026-12-22).
+    let SettingsGroupCard = RoundedView{
+        width: Fill height: Fit
+        flow: Down spacing: 6
+        padding: Inset{left: 14. right: 14. top: 12. bottom: 14.}
+        draw_bg.color: #xffffff
+        draw_bg.border_radius: 16.
+        draw_bg.border_size: 1.
+        draw_bg.border_color: #xE3D3C8
+    }
+    // One section in a card: icon, name, ›. The whole row opens it.
+    let SettingsGroupRow = View{
+        width: Fill height: Fit
+        flow: Overlay
+        btn := SidebarNavRow{text: "" padding: Inset{left: 40. right: 32. top: 12. bottom: 12.}}
+        View{
+            width: Fit height: Fill
+            align: Align{x: 0.0 y: 0.5}
+            padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+            icon := Image{width: 22 height: 22 fit: ImageFit.Stretch}
+        }
+        View{
+            width: Fill height: Fill
+            align: Align{x: 1.0 y: 0.5}
+            padding: Inset{left: 0. right: 14. top: 0. bottom: 0.}
+            chevron := Label{
+                width: Fit height: Fit
+                text: "\u{203A}"
+                draw_text.color: #x9A0E10
+                draw_text.text_style.font_size: 16.
+            }
+        }
+    }
     // Transparent hit over the pill only — exception to “whole row toggles”
     // (DEV 7c): the row face still drag-reorders; a full-row switch hit would
     // fight that.
@@ -2246,11 +2279,13 @@ script_mod! {
         View{
             width: Fill height: Fill
             align: Align{x: 0.5 y: 0.5}
+            // 16, not 20: two wide letters ("MA", "MW") were cut by the
+            // 44-48 px circles on cart and category rows.
             thumb_initials := Label{
                 width: Fit height: Fit
                 text: ""
                 draw_text.color: #xffffff
-                draw_text.text_style.font_size: 20.
+                draw_text.text_style.font_size: 16.
             }
         }
         thumb := Image{
@@ -2762,11 +2797,15 @@ script_mod! {
     // the left, name and price on the cream, as many across as fit.
     // Remove / Unavailable / Restore stay on the card (they are the menu's
     // own actions). Fixed height: Overlay+Fit collapses the list.
+    // 228 tall: a two-line dish name ("Butter Chicken", "Mineral Water")
+    // plus price, stock and a two-line "Mark unavailable" button. At 176
+    // the name's second line ran under the price or pushed the button off
+    // the card; at 200 the wrapped button was cut.
     let MenuCard = View{
-        width: Fill height: 176
+        width: Fill height: 228
         tile := View{
             cursor: MouseCursor.Hand
-            width: Fill height: 176
+            width: Fill height: 228
             flow: Overlay
             RoundedView{
                 width: Fill height: Fill
@@ -2775,7 +2814,7 @@ script_mod! {
                 draw_bg.border_radius: 16.
             }
             View{
-                width: Fill height: 176
+                width: Fill height: 228
                 flow: Right spacing: 0
                 View{
                     width: Fill height: Fill
@@ -2850,7 +2889,7 @@ script_mod! {
                     flow: Down spacing: 2
                     padding: Inset{left: 12. right: 10. top: 10. bottom: 10.}
                     View{
-                        width: Fill height: Fill
+                        width: Fill height: Fit
                         flow: Down spacing: 2
                         name := Label{
                             width: Fill
@@ -2894,11 +2933,14 @@ script_mod! {
                         flow: Right spacing: 8
                         align: Align{y: 0.5}
                         margin: Inset{top: 4.}
+                        // Fill + wrap: "Mark unavailable" (and longer
+                        // languages) wraps inside the card, never past it.
                         sold_out := Button{
-                            text: "Unavailable"
-                            width: Fit height: 28
+                            text: "Mark unavailable"
+                            width: Fill height: Fit
+                            flow: Right{wrap: true}
                             align: Align{x: 0.5 y: 0.5}
-                            padding: Inset{left: 10. right: 10. top: 4. bottom: 4.}
+                            padding: Inset{left: 8. right: 8. top: 5. bottom: 5.}
                             draw_bg +: {
                                 color: #xFFF8F3
                                 color_hover: #xF3E3DA
@@ -5371,6 +5413,82 @@ script_mod! {
                 c3 := PickCard{}
                 c4 := PickCard{}
                 c5 := PickCard{}
+            }
+        }
+    }
+
+    // Food photos grid tile: the photo over its name. The whole tile taps.
+    // Fixed height — must match FOOD_ROW_H in widgets/pick_lists.rs.
+    let FoodTile = View{
+        width: Fill height: 176
+        tile := View{
+            cursor: MouseCursor.Hand
+            width: Fill height: 176
+            flow: Down spacing: 4
+            View{
+                width: Fill height: 120
+                flow: Overlay
+                RoundedView{
+                    width: Fill height: Fill
+                    align: Align{x: 0.5 y: 0.5}
+                    draw_bg.color: #xB43A12
+                    draw_bg.color_2: #x69090C
+                    draw_bg.border_radius: 12.
+                    thumb_initials := Label{
+                        width: Fit height: Fit
+                        text: ""
+                        draw_text.color: #xFFFFFF
+                        draw_text.text_style.font_size: 18.
+                    }
+                }
+                thumb := Image{
+                    width: Fill height: Fill
+                    fit: ImageFit.CropToFill
+                    visible: false
+                    draw_bg +: {
+                        radius: uniform(12.0)
+                        pixel: fn() {
+                            let sdf = Sdf2d.viewport(self.pos * self.rect_size)
+                            sdf.box(0., 0., self.rect_size.x, self.rect_size.y, self.radius)
+                            sdf.fill(self.get_color())
+                            return sdf.result
+                        }
+                    }
+                }
+            }
+            title := Label{
+                width: Fill
+                text: ""
+                flow: Right{wrap: true}
+                max_lines: 2
+                text_overflow: Ellipsis
+                draw_text.color: #x260B08
+                draw_text.text_style.font_size: 12.
+            }
+        }
+    }
+
+    mod.widgets.FoodPhotoGridBase = #(FoodPhotoGrid::register_widget(vm))
+    mod.widgets.FoodPhotoGrid = set_type_default() do mod.widgets.FoodPhotoGridBase{
+        width: Fill height: Fit
+        margin: Inset{top: 4. bottom: 4.}
+        list := PortalList{
+            width: Fill height: Fill
+            spacing: 10
+            drag_scrolling: true
+            mouse_drag_scrolling: true
+            scroll_bar: ScrollBar{bar_size: 6.}
+            Item := View{
+                width: Fill height: Fit
+                flow: Right spacing: 10
+                padding: Inset{right: 14.}
+                texture_caching: false
+                c0 := FoodTile{}
+                c1 := FoodTile{}
+                c2 := FoodTile{}
+                c3 := FoodTile{}
+                c4 := FoodTile{}
+                c5 := FoodTile{}
             }
         }
     }
@@ -7902,13 +8020,54 @@ script_mod! {
                                             font_size: 14.
                                         }
                                     }
+                                    // The bill's customer, optional, where the payment is
+                                    // taken: name and/or phone, and Send via WhatsApp.
+                                    till_customer_box := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 8
+                                        credit_chip := WrapLabel{
+                                            body: "No customer yet — type a name, then tap Credit"
+                                            font_color: #x260B08
+                                            font_size: 13.
+                                        }
+                                        mod.widgets.ComboField{field: "customer_name"
+                                            customer_name_input := ComboInput{
+                                                empty_text: "Customer name"
+                                            }
+                                        }
+                                        customer_name_suggest := mod.widgets.SuggestList{field: "customer_name"}
+                                        customer_phone_input := FieldInput{empty_text: "Phone"}
+                                        customer_use := StackLightBtn{text: "Add / use this name"}
+                                        customer_clear := StackLightBtn{text: "Clear customer"}
+                                        // Send this bill on WhatsApp on Take payment: once
+                                        // WhatsApp is connected and the customer has a phone.
+                                        till_wa_row := View{
+                                            width: Fill height: Fit
+                                            flow: Down spacing: 6
+                                            visible: false
+                                            till_wa_label := WrapLabel{width: Fit body: "Send via WhatsApp" font_color: #x260B08 font_size: 14.}
+                                            View{
+                                                width: Fill height: Fit
+                                                flow: Right spacing: 6
+                                                View{width: Fill height: Fit flow: Overlay
+                                                    till_wa_off := SegBtn{text: "No"}
+                                                    till_wa_off_on := SegBtnOn{text: "No" visible: false}
+                                                }
+                                                View{width: Fill height: Fit flow: Overlay
+                                                    till_wa_on := SegBtn{text: "Yes"}
+                                                    till_wa_on_on := SegBtnOn{text: "Yes" visible: false}
+                                                }
+                                            }
+                                        }
+                                    }
                                     ActionStack{
                                         show_upi_qr := StackLightBtn{text: "Show UPI QR"}
                                         pay_mix := PayBtn{text: "Take payment"}
                                     }
                                 }
-                                // Rounding note and the customer for credit / delivery:
-                                // only once there is something on the ticket.
+                                // Rounding note, saved customers and loyalty (the bill's
+                                // customer itself is in the payment area above), once
+                                // there is something on the ticket.
                                 ticket_extras := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 10
@@ -7918,19 +8077,6 @@ script_mod! {
                                         font_size: 12.
                                         visible: false
                                     }
-                                    credit_chip := WrapLabel{
-                                        body: "No customer yet — type a name, then tap Credit"
-                                        font_color: #x260B08
-                                        font_size: 13.
-                                    }
-                                    mod.widgets.ComboField{field: "customer_name"
-                                        customer_name_input := ComboInput{
-                                            empty_text: "Customer name"
-                                        }
-                                    }
-                                    customer_name_suggest := mod.widgets.SuggestList{field: "customer_name"}
-                                    customer_use := StackLightBtn{text: "Add / use this name"}
-                                    customer_clear := StackLightBtn{text: "Clear customer"}
                                     customers_empty_hint := WrapLabel{
                                         body: "Saved customers show up here for quick pick."
                                         font_color: #x260B08
@@ -7968,10 +8114,15 @@ script_mod! {
                                         }
                                     }
                                     // Delivery orders: who takes it out (day report totals by them).
-                                    mod.widgets.ComboField{field: "delivery_by"
-                                        delivery_by_input := ComboInput{empty_text: "Delivery by (rider or staff name)"}
+                                    delivery_by_box := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 0
+                                        visible: false
+                                        mod.widgets.ComboField{field: "delivery_by"
+                                            delivery_by_input := ComboInput{empty_text: "Delivery by (rider or staff name)"}
+                                        }
+                                        delivery_by_suggest := mod.widgets.SuggestList{field: "delivery_by"}
                                     }
-                                    delivery_by_suggest := mod.widgets.SuggestList{field: "delivery_by"}
                                 }
                                     } // counter dock inner
                                 } // counter_dock
@@ -8827,7 +8978,146 @@ script_mod! {
                                 }
                                 ActionStack{
                                     image_clear := RowSecondaryBtn{text: "Clear photo"}
-                                    image_pick := RowPrimaryBtn{text: "Pick photo"}
+                                    image_pick := RowSecondaryBtn{text: "From my device"}
+                                    image_food := RowPrimaryBtn{text: "Food photos"}
+                                }
+                                // Food photos carried in the app (food_photos.rs): search, a
+                                // category strip and a grid; a tap puts the photo on the item.
+                                food_photos_panel := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 8
+                                    visible: false
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right spacing: 0
+                                        align: Align{y: 0.5}
+                                        h_food_photos := WrapLabel{
+                                            width: Fit
+                                            body: "Food photos"
+                                            font_color: #x260B08
+                                            font_size: 15.
+                                        }
+                                        food_photos_help := InfoHelp{
+                                            tip: "Photos of 1,459 dishes, inside the app: no internet needed. Tap one to put it on this item."
+                                        }
+                                    }
+                                    food_photos_search := FieldInput{empty_text: "Search food photos"}
+                                    food_photos_cats := ChipStrip{
+                                        ChipStripRow{
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_0 := ChipBtn{text: " "}
+                                                fp_cat_0_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_1 := ChipBtn{text: " "}
+                                                fp_cat_1_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_2 := ChipBtn{text: " "}
+                                                fp_cat_2_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_3 := ChipBtn{text: " "}
+                                                fp_cat_3_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_4 := ChipBtn{text: " "}
+                                                fp_cat_4_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_5 := ChipBtn{text: " "}
+                                                fp_cat_5_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_6 := ChipBtn{text: " "}
+                                                fp_cat_6_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_7 := ChipBtn{text: " "}
+                                                fp_cat_7_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_8 := ChipBtn{text: " "}
+                                                fp_cat_8_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_9 := ChipBtn{text: " "}
+                                                fp_cat_9_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_10 := ChipBtn{text: " "}
+                                                fp_cat_10_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_11 := ChipBtn{text: " "}
+                                                fp_cat_11_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_12 := ChipBtn{text: " "}
+                                                fp_cat_12_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_13 := ChipBtn{text: " "}
+                                                fp_cat_13_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_14 := ChipBtn{text: " "}
+                                                fp_cat_14_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_15 := ChipBtn{text: " "}
+                                                fp_cat_15_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_16 := ChipBtn{text: " "}
+                                                fp_cat_16_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_17 := ChipBtn{text: " "}
+                                                fp_cat_17_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_18 := ChipBtn{text: " "}
+                                                fp_cat_18_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_19 := ChipBtn{text: " "}
+                                                fp_cat_19_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_20 := ChipBtn{text: " "}
+                                                fp_cat_20_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_21 := ChipBtn{text: " "}
+                                                fp_cat_21_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_22 := ChipBtn{text: " "}
+                                                fp_cat_22_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_23 := ChipBtn{text: " "}
+                                                fp_cat_23_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_24 := ChipBtn{text: " "}
+                                                fp_cat_24_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                            View{width: Fit height: Fit flow: Overlay
+                                                fp_cat_25 := ChipBtn{text: " "}
+                                                fp_cat_25_on := ChipBtnActive{text: " " visible: false}
+                                            }
+                                        }
+                                    }
+                                    food_photos_empty := WrapLabel{
+                                        body: "No food photo matches. Try another word or category."
+                                        font_color: #x6B4A3F
+                                        font_size: 13.
+                                        visible: false
+                                    }
+                                    food_photo_grid := mod.widgets.FoodPhotoGrid{}
+                                    food_photos_close := RowSecondaryBtn{text: "Close food photos"}
                                 }
                                 // Add / Save closes the form, after every field
                                 // and the photo — the last thing the owner does.
@@ -9794,16 +10084,49 @@ script_mod! {
                                     settings_hub_help := InfoHelp{
                                         tip: "Open one area at a time — language, printers, bill format, backup, and more."
                                     }
-                                    // One list of nav items (owner, 2026-11-15): every Settings section
-                                    // and every screen, same row as the rail's — tap opens, ↑↓ orders,
-                                    // the switch puts it on the rail / bottom bar. No Sidebar heading.
-                                    settings_nav_bulk := View{
+                                    // Grouped sections (owner, 2026-12-22): each card opens one
+                                    // section; which screens sit on the side menu, and their
+                                    // order, moved to its own "Side menu" page.
+                                    settings_groups := View{
                                         width: Fill height: Fit
-                                        flow: Right
-                                        spacing: 8
-                                        sidebar_enable_all := NavBtn{text: "Enable All"}
-                                        sidebar_disable_all := NavBtn{text: "Disable All"}
+                                        flow: Down spacing: 12
+                                        sg_card_shop := SettingsGroupCard{
+                                            sg_head_shop := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_brand := SettingsGroupRow{}
+                                            sg_country := SettingsGroupRow{}
+                                            sg_language := SettingsGroupRow{}
+                                        }
+                                        sg_card_selling := SettingsGroupCard{
+                                            sg_head_selling := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_pickers := SettingsGroupRow{}
+                                            sg_units := SettingsGroupRow{}
+                                            sg_selling := SettingsGroupRow{}
+                                        }
+                                        sg_card_printing := SettingsGroupCard{
+                                            sg_head_printing := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_printers := SettingsGroupRow{}
+                                            sg_bill := SettingsGroupRow{}
+                                        }
+                                        sg_card_people := SettingsGroupCard{
+                                            sg_head_people := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_team := SettingsGroupRow{}
+                                            sg_privacy := SettingsGroupRow{}
+                                        }
+                                        sg_card_devices := SettingsGroupCard{
+                                            sg_head_devices := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_tills := SettingsGroupRow{}
+                                            sg_backup := SettingsGroupRow{}
+                                            sg_diag := SettingsGroupRow{}
+                                            sg_alerts := SettingsGroupRow{}
+                                        }
+                                        sg_card_cloud := SettingsGroupCard{
+                                            sg_head_cloud := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
+                                            sg_whatsapp := SettingsGroupRow{}
+                                            sg_sms := SettingsGroupRow{}
+                                            sg_cloud := SettingsGroupRow{}
+                                        }
                                     }
+                                    sg_side_menu := SettingsGroupRow{}
                                     // Staff who manage only their own PIN: this one row, no nav list.
                                     settings_hub_team_row := View{
                                         width: Fill height: Fit
@@ -9816,9 +10139,28 @@ script_mod! {
                                             Image{width: 22 height: 22 fit: ImageFit.Stretch src: crate_resource("self:resources/nav/team.webp")}
                                         }
                                     }
-                                    sidebar_nav_list := mod.widgets.SidebarNavList{}
                                 }
                                 settings_detail_back := StackLightBtn{text: "Back" visible: false}
+                                settings_panel_sidemenu := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
+                                    visible: false
+                                    h_side_menu := WrapLabel{body: "Side menu" font_color: #x260B08 font_size: 16.}
+                                    h_side_menu_help := WrapLabel{
+                                        width: Fill
+                                        body: ""
+                                        font_color: #x260B08
+                                        font_size: 12.
+                                    }
+                                    settings_nav_bulk := View{
+                                        width: Fill height: Fit
+                                        flow: Right
+                                        spacing: 8
+                                        sidebar_enable_all := NavBtn{text: "Enable All"}
+                                        sidebar_disable_all := NavBtn{text: "Disable All"}
+                                    }
+                                    sidebar_nav_list := mod.widgets.SidebarNavList{}
+                                }
                                 settings_panel_language := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 12
@@ -12546,6 +12888,22 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             font_color: #x260B08
                                             font_size: 13.
                                             visible: false
+                                        }
+                                        // This shop's id, as khaynjo.com's shop and Account
+                                        // pages show it next to the shop's name: the buyer
+                                        // matches the two. Selectable, plus Copy.
+                                        settings_shop_id_row := View{
+                                            width: Fill height: Fit
+                                            flow: Right spacing: 10
+                                            align: Align{y: 0.5}
+                                            visible: false
+                                            settings_shop_id := WrapLabel{
+                                                width: Fill
+                                                body: ""
+                                                font_color: #x260B08
+                                                font_size: 13.
+                                            }
+                                            settings_shop_id_copy := QuietFitBtn{text: "Copy"}
                                         }
                                         // The Owner, on the shop device, when signed in or linked
                                         // (cloud_auth::may_sign_out): drops the session and the link here.

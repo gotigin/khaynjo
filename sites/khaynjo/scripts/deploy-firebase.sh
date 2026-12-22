@@ -55,6 +55,14 @@ done
 source "$ROOT/scripts/require-firebase-deploy-approval.sh"
 require_firebase_deploy_approval "$DRY" "$@"
 
+# A real upload changes the live site, so it comes from main (docs/BRANCHES.md).
+# --dry-run builds and stages from any branch.
+if [[ "$DRY" != "1" ]]; then
+  # shellcheck source=../../../scripts/require-main-branch.sh
+  source "$ROOT/scripts/require-main-branch.sh"
+  require_main_branch "$ROOT" "A khaynjo.com deploy"
+fi
+
 
 export PATH="${HOME}/.local/bin:${PATH}"
 
@@ -216,7 +224,7 @@ HEAD_INJECT="$(sed -e "s|__BUILD_ID__|$BUILD_ID|g" -e "s|__PREVIEW_URL__|$PREVIE
 BODY_INJECT='        <link rel="stylesheet" href="./css/auth-nav.css?v='"$BUILD_ID"'">
         <script src="./js/lang-nav.js?v='"$BUILD_ID"'" defer></script>
         <script src="./js/auth-nav.js?v='"$BUILD_ID"'" defer></script>
-        <noscript><p>Khaynjo — restaurant operating system. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a> · <a href="/photo-credits">Photo credits</a> · <a href="https://play.google.com/store/apps/details?id=com.khaynjo">Get it on Google Play</a></p></noscript>
+        <noscript><p>Khaynjo — restaurant operating system: orders, kitchen tickets and bills on your own devices, working without internet. Signing in on this site (Google, Microsoft, GitHub or email) is used only to manage your account and your Khaynjo Cloud shop. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a> · <a href="/photo-credits">Photo credits</a> · <a href="https://play.google.com/store/apps/details?id=com.khaynjo">Get it on Google Play</a></p></noscript>
     </body>'
 awk -v head="$HEAD_INJECT" -v body="$BODY_INJECT" -v bid="$BUILD_ID" '
   BEGIN { done_title=0; done_body=0 }

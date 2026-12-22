@@ -396,6 +396,39 @@ choose_icon	आयकॉन निवडा
 choose_logo	लोगो निवडा
 clear_icon	आयकॉन काढा
 clear_photo	फोटो काढा
+fp_from_device	माझ्या डिव्हाइसवरून
+fp_food_photos	खाद्यपदार्थांचे फोटो
+fp_help	ॲपमध्ये 1,459 पदार्थांचे फोटो आहेत: इंटरनेटची गरज नाही. एखाद्यावर टॅप करा, तो या आयटमवर लागेल आणि तुमच्या दुकानाचा स्वतःचा फोटो होईल.
+fp_search	खाद्यपदार्थांचे फोटो शोधा
+fp_all	सर्व
+fp_none	कोणताही फोटो जुळला नाही. दुसरा शब्द किंवा श्रेणी वापरून पाहा.
+fp_close	खाद्यपदार्थांचे फोटो बंद करा
+fp_picked	फोटो निवडला: {name}. ठेवण्यासाठी आयटम सेव्ह करा.
+fp_cat_indian_mains	भारतीय मुख्य पदार्थ
+fp_cat_indian_breads	भारतीय पोळ्या-भाकरी
+fp_cat_indian_rice	भात आणि बिर्याणी
+fp_cat_south_indian	दाक्षिणात्य
+fp_cat_street_food_chaat	स्ट्रीट फूड आणि चाट
+fp_cat_snacks	स्नॅक्स
+fp_cat_indo_chinese	इंडो-चायनीज
+fp_cat_indian_sweets	भारतीय मिठाई
+fp_cat_breakfast	न्याहारी
+fp_cat_hot_beverages	गरम पेये
+fp_cat_cold_beverages	थंड पेये
+fp_cat_bakery_cafe	बेकरी आणि कॅफे
+fp_cat_desserts	डेझर्ट
+fp_cat_ice_cream	आइस्क्रीम
+fp_cat_fast_food	फास्ट फूड
+fp_cat_pizza_pasta	पिझ्झा आणि पास्ता
+fp_cat_soups_salads	सूप आणि सॅलड
+fp_cat_sides_dips	साइड्स आणि डिप्स
+fp_cat_chinese	चायनीज
+fp_cat_thai_asian	थाई आणि आशियाई
+fp_cat_japanese	जपानी
+fp_cat_continental	कॉन्टिनेंटल
+fp_cat_mexican	मेक्सिकन
+fp_cat_middle_eastern	मध्य-पूर्वेकडील
+fp_cat_bar	बार आणि कॉकटेल
 copy_day_book_csv	रोज बही CSV कॉपी
 copy_day_close	दिवस बंद कॉपी करा
 copy_items_csv	आयटम CSV कॉपी
@@ -954,7 +987,7 @@ starting_pin_ph	सुरुवातीचा PIN (4–12 अंक)
 station_name_ph	स्टेशनचे नाव (उदा. Tandoor, Fryer, Cold)
 station_new_ph	स्वयंपाकघर स्टेशन (पर्यायी, उदा. Tandoor — नवीन असल्यास बनेल)
 table_name_ph	टेबलचे नाव (उदा. Patio 1, Counter 2)
-tax_rate_ph	कर दराचे नाव किंवा % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	कर दराचे नाव किंवा % — 5, 18
 to_code_ph	ला कोड (kg)
 uncleared_no_ph	वरील अनक्लिअर्ड #
 unit_cost_ph	एकक किंमत
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	फोटो निवडक उघडत आहे…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	आधी हा अतिरिक्त टिल दुकानाच्या डिव्हाइसशी जोडा
 msg_payment_qr_cleared	पेमेंट QR काढला
+msg_no_file_chooser_on_this_computer	या संगणकावर फाइल निवडण्याचा प्रोग्राम नाही. zenity इन्स्टॉल करा, किंवा खाद्यपदार्थांचे फोटो वापरा.
 msg_photo_selected	फोटो निवडला: {file}
 msg_pick_a_category_first	आधी श्रेणी निवडा
 msg_pick_a_party_first_parties	आधी पार्टी निवडा («पार्टी» टॅब)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	दुकान खायंजो क्लाउडम�
 msg_cloud_restore_other_device	हे दुकान अजून दुसऱ्या डिव्हाइसवर उघडे आहे. ते डिव्हाइस थांबेपर्यंत हे डिव्हाइस फक्त त्याचे बदल घेईल.
 msg_cloud_restore_downloading	खायंजो क्लाउडमधून दुकान डाउनलोड होत आहे…
 msg_cloud_restore_has_books	या दुकानाच्या स्वतःच्या वह्या इथे आधीच आहेत, त्यामुळे त्यात दुसरे दुकान परत आणता येत नाही.
+cloud_other_accounts_shop	हे दुकान {owner} चे आहे. तुम्ही {user} ने साइन इन केले आहे, म्हणून इथे काहीही बदलले नाही. {user} साठी दुकान उघडण्यासाठी: {back}, मग {create} किंवा {restore}.
+cloud_another_account	दुसरे Khaynjo खाते
+msg_cloud_link_dropped	या दुकानाची क्लाउड प्रत दुसऱ्या Khaynjo खात्याची आहे, म्हणून दुकान {user} पासून वेगळे केले. दुकानात काहीही बदलले नाही.
+msg_cloud_other_accounts_copy	या दुकानाची क्लाउड प्रत दुसऱ्या Khaynjo खात्याची आहे, म्हणून काहीही बॅकअप झाले नाही.
 cloud_copy_heading	क्लाउड प्रत
 cloud_copy_help	फक्त Owner, दुकानाच्या Server वर. हे फक्त क्लाउड प्रत बदलतात; हे उपकरण सर्व काही ठेवते. इतिहास साफ केल्याने तारखेपूर्वीची विक्री, खाती आणि स्टॉक हालचाली काढल्या जातात आणि स्टॉक व थकबाकीची सुरुवातीची शिल्लक ठेवली जाते. कर कायद्यानुसार नोंदी अनेक वर्षे ठेवाव्या लागू शकतात (भारतात साधारणपणे 6–8): आधी बॅकअप घ्या.
 cloud_clear_date_ph	या तारखेपूर्वीचा क्लाउड इतिहास साफ करा (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	परत घेतले
 view_no_items	क्लाउड प्रतीत अजून वस्तू नाहीत.
 view_no_category	श्रेणी नाही
 msg_view_reading	क्लाउडमधून वाचत आहे…
+bw_name	नाव
+bw_bill_no	बिल क्र.
+bw_date	दिनांक
+bw_cashier	कॅशियर
+bw_table	टेबल
+bw_item	वस्तू
+bw_qty	नग
+bw_price	दर
+bw_amount	रक्कम
+bw_total_qty	एकूण नग
+bw_sub_total	उप-एकूण
+bw_grand_total	एकूण देय रक्कम
+bw_total	एकूण
+bw_thanks	धन्यवाद
+bw_tax_invoice	कर बीजक
+bw_cash_memo	रोख पावती
+bw_fssai	FSSAI परवाना क्र.: {no}
+bw_invoice_no	बीजक क्र.: {no}
+bw_phone	फोन: {phone}
+bw_type	बिलाचा प्रकार: {kind}
+bw_order	ऑर्डर: {kind}
+bw_counter	काउंटर
+bw_dine_in	येथे खाण्यासाठी
+bw_takeaway	पार्सल
+bw_delivery	डिलिव्हरी
+bw_lane_tax_invoice	कर बीजक
+bw_lane_cash_memo	रोख पावती
+bw_applied	गणना केलेली रक्कम
+bw_round	पूर्णांकन
+bw_taxable_value	करपात्र मूल्य
+bw_subtotal	उप-एकूण
+bw_service	सेवा शुल्क
+bw_tax_inclusive	({tax} समाविष्ट)
+bw_discount	सूट −{amount} ({reason})
+bw_paid_change	दिले {paid} · परत {change}
+bw_tip	टिप {amount} (धन्यवाद)
+bw_upi	UPI: {vpa}
+bw_scheme	योजना: {name}
+bw_end	— बीजक समाप्त —
+bw_pay_cash	रोख
+bw_pay_card	कार्ड
+bw_pay_bank	बँक
+bw_pay_credit	उधार
+bw_pay_split	विभागून रोख+{digital}
+bw_nc	मोफत
+bw_tax_in_total	या एकूणमध्ये {tax} समाविष्ट
+bw_tax_plus_charges	{tax} वगळून + शुल्क
+till_customer_ph	ग्राहकाचे नाव
+till_customers_none_yet	अद्याप जतन केलेले ग्राहक नाहीत — वर नाव टाइप करा.
+till_customers_tap_pick	जतन केलेला ग्राहक वापरण्यासाठी निवडा वर टॅप करा.
+mark_unavailable	उपलब्ध नाही म्हणून खूण करा
+msg_counter_order_back	तुमची अपूर्ण काउंटर ऑर्डर परत आली
+recent_activity	अलीकडील क्रिया
+recent_activity_none	अजून काही नाही
+act_bill_paid	बिल भरले
+act_bill_cancelled	बिल रद्द झाले
+act_refund	परतावा
+act_bill_changed	बिल बदलले
+act_bill_printed	बिल छापले
+act_kot_sent	स्वयंपाकघरात पाठवले
+act_kot_changed	स्वयंपाकघर तिकीट अद्ययावत झाले
+act_dish_added	पदार्थ जोडला
+act_dish_removed	पदार्थ काढला
+act_menu_changed	मेनू बदलला
+act_signed_in	साइन इन झाले
+act_pin_changed	PIN किंवा पासवर्ड सेट झाला
+act_staff_changed	कर्मचारी बदलले
+act_table_changed	टेबल ऑर्डर अद्ययावत झाली
+act_stock_changed	साठा बदलला
+act_day_closed	दिवस बंद झाला
+act_money	पैसे नोंदवले
+act_rewards	पॉइंट, वॉलेट किंवा व्हाउचर
+act_bookings	बुकिंग अद्ययावत झाले
+act_history_cleared	जुना इतिहास पुसला
+act_settings	सेटिंग्ज बदलल्या
+act_other	इतर बदल
+shop_id_line	दुकान आयडी: {id}
+settings_grp_shop	तुमचे दुकान
+settings_grp_selling	विक्री
+settings_grp_printing	छपाई
+settings_grp_people	लोक
+settings_grp_devices	उपकरणे आणि डेटा
+settings_grp_cloud	संदेश आणि क्लाउड
+settings_side_menu	साइडबार: कोणत्या स्क्रीन दिसतील आणि त्यांचा क्रम
+settings_side_menu_title	साइडबार

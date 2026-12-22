@@ -396,6 +396,39 @@ choose_icon	Chwazi ikòn
 choose_logo	Chwazi logo
 clear_icon	Retire ikòn
 clear_photo	Retire foto
+fp_from_device	Sou aparèy mwen
+fp_food_photos	Foto manje
+fp_help	Foto 1,459 plat nan aplikasyon an: pa bezwen entènèt. Tape youn pou mete l sou atik sa a; li tounen foto pa boutik ou.
+fp_search	Chèche foto manje
+fp_all	Tout
+fp_none	Pa gen foto ki koresponn. Eseye yon lòt mo oswa kategori.
+fp_close	Fèmen foto manje yo
+fp_picked	Foto chwazi: {name}. Anrejistre atik la pou kenbe l.
+fp_cat_indian_mains	Plat prensipal endyen
+fp_cat_indian_breads	Pen endyen
+fp_cat_indian_rice	Diri ak biryani
+fp_cat_south_indian	Sid peyi Lend
+fp_cat_street_food_chaat	Manje lari ak chaat
+fp_cat_snacks	Ti goute
+fp_cat_indo_chinese	Endo-Chinwa
+fp_cat_indian_sweets	Dous endyen
+fp_cat_breakfast	Manje maten
+fp_cat_hot_beverages	Bwason cho
+fp_cat_cold_beverages	Bwason frèt
+fp_cat_bakery_cafe	Boulanjri ak kafe
+fp_cat_desserts	Desè
+fp_cat_ice_cream	Krèm glase
+fp_cat_fast_food	Manje rapid
+fp_cat_pizza_pasta	Pitza ak pasta
+fp_cat_soups_salads	Soup ak salad
+fp_cat_sides_dips	Akonpayman ak sòs
+fp_cat_chinese	Chinwa
+fp_cat_thai_asian	Thai ak Azyatik
+fp_cat_japanese	Japonè
+fp_cat_continental	Kontinantal
+fp_cat_mexican	Meksiken
+fp_cat_middle_eastern	Mwayen Oryan
+fp_cat_bar	Ba ak koktèl
 copy_day_book_csv	Kopye liv jounen CSV
 copy_day_close	Kopye fèmti jounen
 copy_items_csv	Kopye atik CSV
@@ -901,8 +934,8 @@ locked_word	Kadna
 set_owner_pin	METE PIN PWOPRIYETÈ
 enter_owner_passcode	ANTRE KÒD PWOPRIYETÈ
 enter_staff_passcode	ANTRE KÒD ANPLWAYE
-pin_hint_choose	Chwazi 4–12 chif · Enter oswa Debloke pou sove
-pin_hint_new	Nouvo PIN pwopriyetè 4–12 chif · Enter oswa Debloke
+pin_hint_choose	Chwazi 4–12 chif · Enter oswa Anrejistre
+pin_hint_new	Nouvo PIN pwopriyetè 4–12 chif · Enter oswa Anrejistre
 pin_hint_shop_code	Aparèy boutik · kòd makonnen {}
 pin_hint_books	Aparèy sa a kenbe liv yo
 pin_hint_paired	Lòt kes makonnen — debloke pou vann
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	N ap louvri seleksyon foto…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Makonnen kès anplis sa a ak aparèy boutik la anvan
 msg_payment_qr_cleared	QR peman an efase
+msg_no_file_chooser_on_this_computer	Pa gen seleksyonè fichye sou òdinatè sa a. Enstale zenity, oswa sèvi ak foto manje yo.
 msg_photo_selected	Foto chwazi: {file}
 msg_pick_a_category_first	Chwazi yon kategori anvan
 msg_pick_a_party_first_parties	Chwazi yon patnè anvan (onglè «Patnè»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Boutik la tounen soti nan Khaynjo Cloud: {n} chanjman tel
 msg_cloud_restore_other_device	Boutik sa a toujou louvri sou yon lòt aparèy. Jiskaske aparèy sa a kanpe, sa a ap resevwa chanjman li yo sèlman.
 msg_cloud_restore_downloading	Ap telechaje boutik la depi Khaynjo Cloud…
 msg_cloud_restore_has_books	Boutik sa a deja gen pwòp liv li isit la, kidonk yo pa ka restore yon lòt boutik ladan l.
+cloud_other_accounts_shop	Boutik sa a se pou {owner}. Ou konekte kòm {user}, kidonk anyen pa chanje isit la. Pou louvri yon boutik pou {user}: {back}, apre {create} oswa {restore}.
+cloud_another_account	yon lòt kont Khaynjo
+msg_cloud_link_dropped	Kopi nan nwaj boutik sa a se pou yon lòt kont Khaynjo, kidonk boutik la dekonekte ak {user}. Anyen pa chanje nan boutik la.
+msg_cloud_other_accounts_copy	Kopi nan nwaj boutik sa a se pou yon lòt kont Khaynjo, kidonk anyen pa sovgade.
 cloud_copy_heading	Kopi nan nwaj la
 cloud_copy_help	Pwopriyetè a sèlman, sou Server boutik la. Sa yo chanje kopi nan nwaj la sèlman; aparèy sa a kenbe tout bagay. Efase istwa retire vant, liv ak mouvman stòk ki anvan dat la epi li kenbe balans kòmansman pou stòk ak dèt. Lwa taks ka mande pou kenbe dosye pandan plizyè ane (nan Lend anjeneral 6–8): fè yon sovgad anvan.
 cloud_clear_date_ph	Efase istwa nan nwaj la anvan (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Defèt
 view_no_items	Poko gen atik nan kopi nwaj la.
 view_no_category	Pa gen kategori
 msg_view_reading	N ap li nan nwaj la…
+bw_name	Non
+bw_bill_no	Nimewo fakti
+bw_date	Dat
+bw_cashier	Kesye
+bw_table	Tab
+bw_item	Atik
+bw_qty	Kte
+bw_price	Pri
+bw_amount	Montan
+bw_total_qty	Kantite total
+bw_sub_total	Sou-total
+bw_grand_total	Gran total
+bw_total	Total
+bw_thanks	Mèsi
+bw_tax_invoice	FAKTI TAKS
+bw_cash_memo	RESI KACH
+bw_fssai	Nimewo lisans FSSAI: {no}
+bw_invoice_no	Nimewo fakti: {no}
+bw_phone	Telefòn: {phone}
+bw_type	Kalite fakti: {kind}
+bw_order	Kòmand: {kind}
+bw_counter	Kontwa
+bw_dine_in	Manje sou plas
+bw_takeaway	Pou pote ale
+bw_delivery	Livrezon
+bw_lane_tax_invoice	Fakti taks
+bw_lane_cash_memo	Resi kach
+bw_applied	Montan aplike
+bw_round	Awondi
+bw_taxable_value	Valè ki sijè a taks
+bw_subtotal	Sou-total
+bw_service	Frè sèvis
+bw_tax_inclusive	({tax} enkli)
+bw_discount	Rabè −{amount} ({reason})
+bw_paid_change	Peye {paid} · Monnen {change}
+bw_tip	Poubwa {amount} (mèsi)
+bw_upi	UPI: {vpa}
+bw_scheme	Pwomosyon: {name}
+bw_end	— Fen fakti —
+bw_pay_cash	Kach
+bw_pay_card	Kat
+bw_pay_bank	Bank
+bw_pay_credit	Kredi
+bw_pay_split	Divize Kach+{digital}
+bw_nc	Gratis
+bw_tax_in_total	{tax} enkli nan total sa a
+bw_tax_plus_charges	{tax} pa enkli + frè
+till_customer_ph	Non kliyan an
+till_customers_none_yet	Pa gen kliyan anrejistre ankò — tape yon non anwo a.
+till_customers_tap_pick	Tape Chwazi pou itilize yon kliyan anrejistre.
+mark_unavailable	Make pa disponib
+msg_counter_order_back	Kòmand kontwa ou pa t fini an tounen
+recent_activity	Aktivite resan
+recent_activity_none	Anyen ankò
+act_bill_paid	Fakti peye
+act_bill_cancelled	Fakti anile
+act_refund	Ranbousman
+act_bill_changed	Fakti chanje
+act_bill_printed	Fakti enprime
+act_kot_sent	Voye nan kizin
+act_kot_changed	Tikè kizin mete ajou
+act_dish_added	Plat ajoute
+act_dish_removed	Plat retire
+act_menu_changed	Meni chanje
+act_signed_in	Konekte
+act_pin_changed	PIN oswa modpas defini
+act_staff_changed	Anplwaye chanje
+act_table_changed	Kòmand tab mete ajou
+act_stock_changed	Stòk chanje
+act_day_closed	Jounen fèmen
+act_money	Lajan anrejistre
+act_rewards	Pwen, bous oswa koupon
+act_bookings	Rezèvasyon mete ajou
+act_history_cleared	Ansyen istorik efase
+act_settings	Paramèt chanje
+act_other	Lòt chanjman
+shop_id_line	ID boutik: {id}
+settings_grp_shop	Boutik ou
+settings_grp_selling	Vant
+settings_grp_printing	Enpresyon
+settings_grp_people	Moun
+settings_grp_devices	Aparèy ak done
+settings_grp_cloud	Mesaj ak nwaj
+settings_side_menu	Ba sou kote: ki ekran ki parèt, ak lòd yo
+settings_side_menu_title	Ba sou kote

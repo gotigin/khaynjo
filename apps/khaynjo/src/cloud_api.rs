@@ -89,6 +89,10 @@ pub struct CloudBootstrap {
     pub plans: Vec<PlanResponse>,
     pub billing: Option<BillingConfigResponse>,
     pub created_auth: bool,
+    /// The account's shops in the cloud (`GET /v1/sync/books`); `None` when
+    /// the list could not be read. Says whether the open shop is this
+    /// account's (`cloud_auth::ShopOwnership::account_owns`).
+    pub shops: Option<Vec<CloudShop>>,
 }
 
 /// A refusal or failure from the cloud API. `code` is the server's stable
@@ -357,12 +361,14 @@ pub fn ensure_with_session(
     let me = fetch_me(&session.id_token)?;
     let plans = fetch_plans(&session.id_token).unwrap_or_default();
     let billing = fetch_billing_config(&session.id_token).ok();
+    let shops = sync_list_books(&session.id_token).ok();
     Ok(CloudBootstrap {
         session,
         me,
         plans,
         billing,
         created_auth,
+        shops,
     })
 }
 

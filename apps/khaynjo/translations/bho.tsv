@@ -396,6 +396,39 @@ choose_icon	आइकन चुनीं
 choose_logo	लोगो चुनीं
 clear_icon	आइकन हटाईं
 clear_photo	फोटो हटाईं
+fp_from_device	हमरा डिवाइस से
+fp_food_photos	खाना के फोटो
+fp_help	ऐप में 1,459 पकवान के फोटो बा: इंटरनेट के जरूरत नइखे। कवनो एगो पर टैप करीं, ऊ एह आइटम पर लाग जाई आ रउआ दोकान के आपन फोटो बन जाई।
+fp_search	खाना के फोटो खोजीं
+fp_all	सभ
+fp_none	कवनो फोटो ना मिलल। दोसर शब्द भा श्रेणी आजमाईं।
+fp_close	खाना के फोटो बंद करीं
+fp_picked	फोटो चुनाइल: {name}। राखे खातिर आइटम सेव करीं।
+fp_cat_indian_mains	भारतीय मुख्य पकवान
+fp_cat_indian_breads	भारतीय रोटी
+fp_cat_indian_rice	भात आ बिरयानी
+fp_cat_south_indian	दक्खिन भारतीय
+fp_cat_street_food_chaat	सड़क के खाना आ चाट
+fp_cat_snacks	नाश्ता-स्नैक्स
+fp_cat_indo_chinese	इंडो-चाइनीज
+fp_cat_indian_sweets	भारतीय मिठाई
+fp_cat_breakfast	बिहान के नाश्ता
+fp_cat_hot_beverages	गरम पेय
+fp_cat_cold_beverages	ठंडा पेय
+fp_cat_bakery_cafe	बेकरी आ कैफे
+fp_cat_desserts	मीठा पकवान
+fp_cat_ice_cream	आइसक्रीम
+fp_cat_fast_food	फास्ट फूड
+fp_cat_pizza_pasta	पिज्जा आ पास्ता
+fp_cat_soups_salads	सूप आ सलाद
+fp_cat_sides_dips	साइड आ डिप
+fp_cat_chinese	चाइनीज
+fp_cat_thai_asian	थाई आ एशियाई
+fp_cat_japanese	जापानी
+fp_cat_continental	कॉन्टिनेंटल
+fp_cat_mexican	मैक्सिकन
+fp_cat_middle_eastern	मध्य-पूरबी
+fp_cat_bar	बार आ कॉकटेल
 copy_day_book_csv	रोज के बही CSV कॉपी करीं
 copy_day_close	दिन बंद कॉपी करीं
 copy_items_csv	सामान CSV कॉपी करीं
@@ -901,8 +934,8 @@ locked_word	लॉक
 set_owner_pin	मालिक के PIN राखीं
 enter_owner_passcode	मालिक के पासकोड लिखीं
 enter_staff_passcode	करमचारी के पासकोड लिखीं
-pin_hint_choose	4–12 अंक चुनीं · सहेजे खातिर एंटर भा अनलॉक
-pin_hint_new	नया 4–12 अंक के मालिक PIN · एंटर भा अनलॉक
+pin_hint_choose	4–12 अंक चुनीं · एंटर भा सहेजीं
+pin_hint_new	नया 4–12 अंक के मालिक PIN · एंटर भा सहेजीं
 pin_hint_shop_code	दोकान के डिवाइस · पेयरिंग कोड {}
 pin_hint_books	ई डिवाइस बही राखेला
 pin_hint_paired	अतिरिक्त टिल जुड़ल — बेचे खातिर अनलॉक करीं
@@ -954,7 +987,7 @@ starting_pin_ph	शुरू के PIN (4–12 अंक)
 station_name_ph	स्टेशन के नाम (जइसे तंदूर, फ्रायर, ठंढा)
 station_new_ph	रसोई स्टेशन (मरजी के, जइसे तंदूर — नया होखे त बनी)
 table_name_ph	टेबल के नाम (जइसे Patio 1, Counter 2)
-tax_rate_ph	कर दर के नाम भा % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	कर दर के नाम भा % — 5, 18
 to_code_ph	में कोड (kg)
 uncleared_no_ph	ऊपर ना मिलल #
 unit_cost_ph	इकाई लागत
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	फोटो चुनाव खुलत बा…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	पहिले एह अतिरिक्त टिल के दूकान के डिवाइस से जोड़ीं
 msg_payment_qr_cleared	भुगतान QR हटावल गइल
+msg_no_file_chooser_on_this_computer	एह कंप्यूटर पर फाइल चुने वाला प्रोग्राम नइखे। zenity इंस्टॉल करीं, भा खाना के फोटो इस्तेमाल करीं।
 msg_photo_selected	फोटो चुनल गइल: {file}
 msg_pick_a_category_first	पहिले श्रेणी चुनीं
 msg_pick_a_party_first_parties	पहिले पार्टी चुनीं («पार्टी» टैब)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	दोकान खयनजो क्लाउड से
 msg_cloud_restore_other_device	ई दोकान अबहिंयो दोसर डिवाइस पर खुलल बा। जबले ऊ डिवाइस बंद ना होखे, ई डिवाइस खाली ओकर बदलाव पाई।
 msg_cloud_restore_downloading	खयनजो क्लाउड से दोकान डाउनलोड हो रहल बा…
 msg_cloud_restore_has_books	एह दोकान के आपन हिसाब इहाँ पहिलहीं से बा, एह से एमें दोसर दोकान वापस ना ले आवल जा सके।
+cloud_other_accounts_shop	ई दोकान {owner} के ह। रउआ {user} से साइन इन कइले बानी, एह से इहाँ कुछ ना बदलल। {user} खातिर दोकान खोले ला: {back}, फेर {create} भा {restore}।
+cloud_another_account	दोसर Khaynjo खाता
+msg_cloud_link_dropped	एह दोकान के क्लाउड कॉपी दोसर Khaynjo खाता के ह, एह से दोकान के {user} से अलग कइल गइल। दोकान में कुछ ना बदलल।
+msg_cloud_other_accounts_copy	एह दोकान के क्लाउड कॉपी दोसर Khaynjo खाता के ह, एह से कुछ बैकअप ना भइल।
 cloud_copy_heading	क्लाउड कॉपी
 cloud_copy_help	खाली मालिक, दुकान के Server पर। ई सब खाली क्लाउड कॉपी बदलेला; ई डिवाइस सब कुछ रखेला। इतिहास मिटवला से तारीख से पहिले के बिक्री, बही आ स्टॉक आवाजाही हट जाला, आ स्टॉक आ बकाया के शुरुआती बैलेंस रहेला। टैक्स कानून बरिसन ले रिकॉर्ड रखे के कह सकेला (भारत में आमतौर पर 6–8): पहिले बैकअप बना लीं।
 cloud_clear_date_ph	क्लाउड इतिहास मिटाईं एकरा से पहिले (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	पलटल
 view_no_items	क्लाउड कॉपी में अबहीं कवनो सामान नइखे।
 view_no_category	कवनो श्रेणी नइखे
 msg_view_reading	क्लाउड से पढ़त बानी…
+bw_name	नाम
+bw_bill_no	बिल नं.
+bw_date	तारीख
+bw_cashier	कैशियर
+bw_table	टेबुल
+bw_item	सामान
+bw_qty	मात्रा
+bw_price	दाम
+bw_amount	रकम
+bw_total_qty	कुल मात्रा
+bw_sub_total	उप जोड़
+bw_grand_total	कुल जोड़
+bw_total	जोड़
+bw_thanks	धन्यवाद
+bw_tax_invoice	कर चालान
+bw_cash_memo	नगद मेमो
+bw_fssai	FSSAI लाइसेंस नं.: {no}
+bw_invoice_no	चालान नं.: {no}
+bw_phone	फोन: {phone}
+bw_type	बिल के किसिम: {kind}
+bw_order	ऑर्डर: {kind}
+bw_counter	काउंटर
+bw_dine_in	इहवें खाए
+bw_takeaway	ले जाए
+bw_delivery	डिलीवरी
+bw_lane_tax_invoice	कर चालान
+bw_lane_cash_memo	नगद मेमो
+bw_applied	लागू
+bw_round	गोलाई
+bw_taxable_value	कर जोग मूल्य
+bw_subtotal	उप जोड़
+bw_service	सेवा शुल्क
+bw_tax_inclusive	({tax} सामिल)
+bw_discount	छूट −{amount} ({reason})
+bw_paid_change	दिहल {paid} · वापसी {change}
+bw_tip	बख्सीस {amount} (धन्यवाद)
+bw_upi	UPI: {vpa}
+bw_scheme	योजना: {name}
+bw_end	— चालान खतम —
+bw_pay_cash	नगद
+bw_pay_card	कार्ड
+bw_pay_bank	बैंक
+bw_pay_credit	उधार
+bw_pay_split	बँटल नगद+{digital}
+bw_nc	मुफत
+bw_tax_in_total	{tax} एह जोड़ में सामिल बा
+bw_tax_plus_charges	{tax} अलग + सुलुक
+till_customer_ph	ग्राहक के नाम
+till_customers_none_yet	अबहीं ले कवनो सहेजल ग्राहक नइखे — ऊपर नाम लिखीं।
+till_customers_tap_pick	सहेजल ग्राहक लेवे खातिर चुनीं दबाईं।
+mark_unavailable	उपलब्ध ना बा निसान लगाईं
+msg_counter_order_back	रउआ के अधूरा काउंटर ऑर्डर लवट आइल
+recent_activity	हाल के काम
+recent_activity_none	अबहीं कुछ ना
+act_bill_paid	बिल चुकता भइल
+act_bill_cancelled	बिल रद्द भइल
+act_refund	पइसा वापसी
+act_bill_changed	बिल बदलल गइल
+act_bill_printed	बिल छपल
+act_kot_sent	रसोई भेजल गइल
+act_kot_changed	रसोई टिकट अपडेट भइल
+act_dish_added	व्यंजन जोड़ल गइल
+act_dish_removed	व्यंजन हटावल गइल
+act_menu_changed	मेन्यू बदलल गइल
+act_signed_in	साइन इन भइल
+act_pin_changed	PIN भा पासवर्ड सेट भइल
+act_staff_changed	स्टाफ बदलल गइल
+act_table_changed	टेबल ऑर्डर अपडेट भइल
+act_stock_changed	स्टॉक बदलल गइल
+act_day_closed	दिन बंद भइल
+act_money	पइसा दर्ज भइल
+act_rewards	पॉइंट, वॉलेट भा वाउचर
+act_bookings	बुकिंग अपडेट भइल
+act_history_cleared	पुरान इतिहास मिटावल गइल
+act_settings	सेटिंग बदलल गइल
+act_other	दोसर बदलाव
+shop_id_line	दोकान आईडी: {id}
+settings_grp_shop	रउआ दोकान
+settings_grp_selling	बिक्री
+settings_grp_printing	छपाई
+settings_grp_people	लोग
+settings_grp_devices	डिवाइस आ डेटा
+settings_grp_cloud	संदेस आ क्लाउड
+settings_side_menu	साइडबार: कवन स्क्रीन देखाई, आ ओकर क्रम
+settings_side_menu_title	साइडबार

@@ -396,6 +396,39 @@ choose_icon	Khetha isiqondiso
 choose_logo	Khetha ilogo
 clear_icon	Cima isiqondiso
 clear_photo	Cima ifoto
+fp_from_device	Kwisixhobo sam
+fp_food_photos	Imifanekiso yokutya
+fp_help	Imifanekiso yokutya oku-1,459 ikule app: akufuneki intanethi. Cofa omnye ukuwubeka kule nto; uba ngumfanekiso wevenkile yakho.
+fp_search	Khangela imifanekiso yokutya
+fp_all	Yonke
+fp_none	Akukho mfanekiso ufanayo. Zama elinye igama okanye udidi.
+fp_close	Vala imifanekiso yokutya
+fp_picked	Umfanekiso ukhethiwe: {name}. Gcina into ukuze uwugcine.
+fp_cat_indian_mains	Ukutya okuphambili kwaseIndiya
+fp_cat_indian_breads	Isonka saseIndiya
+fp_cat_indian_rice	Irayisi ne-biryani
+fp_cat_south_indian	UMzantsi weIndiya
+fp_cat_street_food_chaat	Ukutya kwasesitratweni ne-chaat
+fp_cat_snacks	Izinto zokutya ezincinci
+fp_cat_indo_chinese	Indo-Chinese
+fp_cat_indian_sweets	Iilekese zaseIndiya
+fp_cat_breakfast	Isidlo sakusasa
+fp_cat_hot_beverages	Iziselo ezishushu
+fp_cat_cold_beverages	Iziselo ezibandayo
+fp_cat_bakery_cafe	Indawo yokubhaka nekhefi
+fp_cat_desserts	Iidizethi
+fp_cat_ice_cream	Iayisikrimu
+fp_cat_fast_food	Ukutya okukhawulezayo
+fp_cat_pizza_pasta	Ipizza nepasta
+fp_cat_soups_salads	Isuphu nesaladi
+fp_cat_sides_dips	Ukutya okongezelelweyo needip
+fp_cat_chinese	Ukutya kwaseTshayina
+fp_cat_thai_asian	Okwase-Thai nase-Asia
+fp_cat_japanese	Ukutya kwaseJapan
+fp_cat_continental	Ukutya kwaseYurophu
+fp_cat_mexican	Ukutya kwaseMexico
+fp_cat_middle_eastern	UMbindi-Mpuma
+fp_cat_bar	Ibhari ne-cocktail
 copy_day_book_csv	Kopisha i-CSV yencwadi yosuku
 copy_day_close	Kopisha ukuvala usuku
 copy_items_csv	Kopisha i-CSV yezinto
@@ -901,8 +934,8 @@ locked_word	Itshixiwe
 set_owner_pin	MISA I-PIN YOMNINI
 enter_owner_passcode	FAKA I-PASIKHOWUDI YOMNINI
 enter_staff_passcode	FAKA I-PASIKHOWUDI YABASEBENZI
-pin_hint_choose	Khetha amanani 4–12 · Enter okanye Vula ukuze ugcine
-pin_hint_new	I-PIN entsha yoMnini yamanani 4–12 · Enter okanye Vula
+pin_hint_choose	Khetha amanani 4–12 · Enter okanye Gcina
+pin_hint_new	I-PIN entsha yoMnini yamanani 4–12 · Enter okanye Gcina
 pin_hint_shop_code	Isixhobo sevenkile · ikhowudi yokudibanisa {}
 pin_hint_books	Esi sixhobo sineencwadi
 pin_hint_paired	Enye ikhawuntara idityanisiwe — vula ukuze uthengise
@@ -954,7 +987,7 @@ starting_pin_ph	I-PIN yokuqala (amanani 4–12)
 station_name_ph	Igama lesikhululo (umz. iTandoor, iFryer, Okubandayo)
 station_new_ph	Isikhululo sekhitshi (akuyomfuneko, umz. iTandoor — senziwa ukuba sitsha)
 table_name_ph	Igama letafile (umz. iPatio 1, Ikhawuntara 2)
-tax_rate_ph	Igama lexabiso lerhafu okanye % — iStandard, Elincitshisiweyo, 0, 5, 12, 18, 20
+tax_rate_ph	Igama lexabiso lerhafu okanye % — 5, 18
 to_code_ph	Ikhowudi yokugqibela (kg)
 uncleared_no_ph	Engacaciswanga # engentla
 unit_cost_ph	Ixabiso leyunithi
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Kuvulwa isikhethi seefoto…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Qala udibanise le tili eyongezelelweyo nesixhobo sevenkile
 msg_payment_qr_cleared	I-QR yentlawulo icinyiwe
+msg_no_file_chooser_on_this_computer	Akukho sikhethi seefayile kule khompyutha. Faka i-zenity, okanye usebenzise imifanekiso yokutya.
 msg_photo_selected	Ifoto ekhethiweyo: {file}
 msg_pick_a_category_first	Khetha udidi kuqala
 msg_pick_a_party_first_parties	Khetha iqela kuqala (ithebhu “Abathengi nababoneleli”)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Ivenkile ibuyile kwi-Khaynjo Cloud: kukhutshelwe utshints
 msg_cloud_restore_other_device	Le venkile isavuliwe kwesinye isixhobo. De eso sixhobo siyeke, esi samkela utshintsho lwaso kuphela.
 msg_cloud_restore_downloading	Ikhuphela ivenkile kwi-Khaynjo Cloud…
 msg_cloud_restore_has_books	Le venkile sele ineencwadi zayo apha, ngoko enye ivenkile ayinakubuyiselwa kuyo.
+cloud_other_accounts_shop	Le venkile yeka-{owner}. Ungene njenge-{user}, ngoko akukho nto itshintshileyo apha. Ukuvula ivenkile ka-{user}: {back}, emva koko {create} okanye {restore}.
+cloud_another_account	enye iakhawunti yeKhaynjo
+msg_cloud_link_dropped	Ikopi yelifu yale venkile yeyenye iakhawunti yeKhaynjo, ngoko ivenkile yahlukaniswe no-{user}. Akukho nto itshintshileyo kwivenkile.
+msg_cloud_other_accounts_copy	Ikopi yelifu yale venkile yeyenye iakhawunti yeKhaynjo, ngoko akukho nto igciniweyo.
 cloud_copy_heading	Ikopi ekwi-cloud
 cloud_copy_help	UMnini kuphela, kwi-Server yevenkile. Ezi zitshintsha ikopi ekwi-cloud kuphela; esi sixhobo sigcina yonke into. Ukucoca imbali kususa intengiso, iincwadi zeeakhawunti nokuhamba kwempahla phambi komhla kwaye kugcina iibhalansi zokuqala zempahla namatyala. Umthetho werhafu unokufuna ukuba iirekhodi zigcinwe iminyaka (eIndiya ngokuqhelekileyo 6–8): qala wenze ikopi yogcino.
 cloud_clear_date_ph	Coca imbali ekwi-cloud phambi kwe (YYYY-MM-DD)
@@ -2392,3 +2430,88 @@ view_change_undo	Ibuyisiwe
 view_no_items	Akukabikho zinto kwikopi yelifu.
 view_no_category	Akukho didi
 msg_view_reading	Ifunda kwilifu…
+bw_name	Igama
+bw_bill_no	Inombolo yebhili
+bw_date	Umhla
+bw_cashier	Ikhashiya
+bw_table	Itafile
+bw_item	Into
+bw_qty	Ubungakanani
+bw_price	Ixabiso
+bw_amount	Imali
+bw_total_qty	Ubungakanani bebonke
+bw_sub_total	Isimbuku esiphakathi
+bw_grand_total	Isimbuku esipheleleyo
+bw_total	Isimbuku
+bw_thanks	Enkosi
+bw_tax_invoice	I-INVOYISI YERHAFU
+bw_cash_memo	IRISITHI YEMALI
+bw_fssai	Inombolo yelayisensi ye-FSSAI: {no}
+bw_invoice_no	Inombolo ye-invoyisi: {no}
+bw_phone	Ifowuni: {phone}
+bw_type	Uhlobo lwebhili: {kind}
+bw_order	I-odolo: {kind}
+bw_counter	Ikhawuntara
+bw_dine_in	Ukutyela apha
+bw_takeaway	Ukuthatha uhambe
+bw_delivery	Ukuhanjiswa
+bw_lane_tax_invoice	I-invoyisi yerhafu
+bw_lane_cash_memo	Irisithi yemali
+bw_applied	Ngaphambi kokujikelezisa
+bw_round	Ukujikelezisa
+bw_taxable_value	Ixabiso elirhafiswayo
+bw_subtotal	Isimbuku esiphakathi
+bw_service	Inkonzo
+bw_tax_inclusive	({tax} ibandakanyiwe)
+bw_discount	Isaphulelo −{amount} ({reason})
+bw_paid_change	Kuhlawulwe {paid} · Utshintsho {change}
+bw_tip	Ithiphu {amount} (enkosi)
+bw_upi	UPI: {vpa}
+bw_scheme	Iskimu: {name}
+bw_end	— Isiphelo se-invoyisi —
+bw_pay_cash	Imali
+bw_pay_card	Ikhadi
+bw_pay_bank	Ibhanki
+bw_pay_credit	Ityala
+bw_pay_split	Kwahlulwe: Imali+{digital}
+bw_nc	Simahla
+bw_tax_in_total	{tax} ibandakanyiwe kwesi simbuku
+bw_tax_plus_charges	{tax} ayibandakanywanga + iintlawulo
+till_customer_ph	Igama lomthengi
+till_customers_none_yet	Akukabikho bathengi bagciniweyo — chwetheza igama ngentla.
+till_customers_tap_pick	Cofa Khetha ukuze usebenzise umthengi ogciniweyo.
+mark_unavailable	Phawula njengengafumanekiyo
+msg_counter_order_back	Iodolo yakho yekhawuntara engagqitywanga ibuyile
+recent_activity	Imisebenzi yakutsha nje
+recent_activity_none	Akukabikho nto
+act_bill_paid	Ityala lihlawulwe
+act_bill_cancelled	Ityala lirhoxisiwe
+act_refund	Imbuyekezo
+act_bill_changed	Ityala litshintshiwe
+act_bill_printed	Ityala liprintiwe
+act_kot_sent	Kuthunyelwe ekhitshini
+act_kot_changed	Itikiti lasekhitshini lihlaziyiwe
+act_dish_added	Isitya songeziwe
+act_dish_removed	Isitya sisusiwe
+act_menu_changed	Imenyu itshintshiwe
+act_signed_in	Ungenile
+act_pin_changed	I-PIN okanye igama lokugqitha limiselwe
+act_staff_changed	Abasebenzi batshintshiwe
+act_table_changed	Iodolo yetafile ihlaziyiwe
+act_stock_changed	Isitokhwe sitshintshiwe
+act_day_closed	Usuku luvaliwe
+act_money	Imali ibhaliwe
+act_rewards	Amanqaku, isipaji okanye ivotsha
+act_bookings	Ubhukisho luhlaziyiwe
+act_history_cleared	Imbali endala isusiwe
+act_settings	Iisetingi zitshintshiwe
+act_other	Olunye utshintsho
+shop_id_line	I-ID yevenkile: {id}
+settings_grp_shop	Ivenkile yakho
+settings_grp_selling	Ukuthengisa
+settings_grp_printing	Ukushicilela
+settings_grp_people	Abantu
+settings_grp_devices	Izixhobo nedatha
+settings_grp_cloud	Imiyalezo nelifu
+settings_side_menu	Ibha esecaleni: zeziphi izikrini eziboniswayo, nolandelelwano lwazo
+settings_side_menu_title	Ibha esecaleni
