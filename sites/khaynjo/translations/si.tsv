@@ -192,11 +192,23 @@ shop_cart	කූඩය
 shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	ගෙවීම
 shop_clear	හිස් කරන්න
-shop_checkout_hint	ගෙවීම ඔබව ගිණුමට පිවිසවා, පසුව ගෙවීම ආරම්භ කරයි.
+shop_checkout_next	ගෙවීම ඔබගේ ගිණුම් පිටුවේ දිගටම සිදු වේ, එහි ගෙවීම් කවුළුව විවෘත වේ.
+shop_state_checking	ඔබ පිවිසී ඇත්දැයි පරීක්ෂා කරමින්…
+shop_state_sign_in	මිලදී ගැනීමට, ඔබේ සාප්පුවේ යෙදුම භාවිත කරන එම Khaynjo ගිණුමෙන්ම පිවිසෙන්න (යෙදුමේ: සැකසීම් → ඛයින්ජෝ ගිණුම).
+shop_sign_in	මිලදී ගැනීමට පිවිසෙන්න
+shop_other_account	වෙනත් ගිණුමක් භාවිත කරන්න
+shop_state_loading	ඔබේ සාප්පු පූරණය වෙමින්…
+shop_state_load_failed	ඔබේ සාප්පු පූරණය කළ නොහැකි විය. අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.
+shop_try_again	නැවත උත්සාහ කරන්න
+shop_state_no_shop	මෙම ගිණුමට තවම සාප්පුවක් නැත, එබැවින් මෙහි ගෙවීමට කිසිවක් නැත. ඔබේ සාප්පුවේ උපාංගයේ Khaynjo යෙදුමේ සැකසීම් → ඛයින්ජෝ ගිණුම විවෘත කර මෙම ගිණුමෙන්ම පිවිසෙන්න. ඉන්පසු “නැවත පරීක්ෂා කරන්න” ඔබන්න.
+shop_check_again	නැවත පරීක්ෂා කරන්න
+shop_state_pick	ගෙවිය යුතු සාප්පුව තෝරන්න.
+shop_state_sent_not_yours	යෙදුමෙන් එවූ සාප්පුව මෙම ගිණුමට සම්බන්ධ නැත. පහතින් ඔබේ සාප්පුවක් තෝරන්න, නැතහොත් යෙදුම පිවිසෙන ගිණුම භාවිත කරන්න.
+shop_pay_for	ගෙවිය යුතු සාප්පුව
+shop_choose_shop	සාප්පුවක් තෝරන්න…
 acct_billing_hint	Live cloud on /shop (storage in GB). Offline use stays free forever.
 shop_cloud_plans	වලාකුළු සැලසුම්
 shop_quota_label	පංගුව (GB)
-shop_books_id	පොත් හැඳුනුම්පත
 shop_configure_hint	₹5,000/yr for 10 GB, then ₹300 for each extra GB (ex-tax). Tax at checkout.
 shop_live_line	සජීවී වලාකුළු · {gb} GB
 acct_configure_hint	Configure live cloud on /shop (from ₹5,000/yr ex-tax).
@@ -240,8 +252,6 @@ acct_err_cloud_unreachable	වලාකුළු සේවාවට සම්බ
 acct_err_signed_out	ඔබේ පිවිසුම අවසන් වී ඇත. නැවත පිවිසෙන්න, ඉන්පසු නැවත උත්සාහ කරන්න.
 acct_err_shop_not_linked	මෙම සාප්පුව තවමත් වලාකුළට සම්බන්ධ කර නැත. යෙදුමේ සැකසීම් → Khaynjo ගිණුම විවෘත කර එහි පිවිසෙන්න, ඉන්පසු නැවත උත්සාහ කරන්න.
 acct_err_shop_other_account	මෙම සාප්පුව වෙනත් ගිණුමකට සම්බන්ධ කර ඇත. එය සඳහා ගෙවීමට එම ගිණුමෙන් පිවිසෙන්න.
-acct_err_shop_missing	කුමන සාප්පුව සඳහා ගෙවිය යුතුදැයි මෙම පිටුව නොදනී. ගිණුම පිටුවේ ඔබේ සාප්පු යටතේ සාප්පුව තෝරන්න, නැතහොත් යෙදුමේ වලාකුළු සාප්පුව ඔබන්න (සැකසීම් → Khaynjo ගිණුම).
-shop_err_not_shop_id	“{typed}” යනු සාප්පු ID එකක් නොවේ.
 acct_err_offer_gone	මෙම දීමනාව වෙනස් වී ඇත. පිටුව නැවත පූරණය කර නැවත තෝරන්න.
 acct_err_out_of_range	එම ගබඩා ප්‍රමාණය මිලදී ගත නොහැක. සාප්පුව පිටුවේ නැවත තෝරන්න.
 acct_err_payment_service	ගෙවීම ආරම්භ කළ නොහැකි විය. මිනිත්තු කිහිපයකින් නැවත උත්සාහ කරන්න.
