@@ -26,6 +26,10 @@ pub(crate) enum KotPreviewSource {
 /// linked to. Kept in memory only: the Owner's own PIN turns it into the
 /// shop's link; any other unlock, a lock or a shop switch drops it
 /// (`AppState::unlock`, `AppState::set_session`).
+/// How long a cloud sign-in held for the Owner's PIN may still be linked
+/// by it (`AppState::unlock`).
+const HELD_CLOUD_SIGN_IN_TTL: std::time::Duration = std::time::Duration::from_secs(600);
+
 struct PendingCloudLink {
     /// The shop it was made for.
     books: PathBuf,

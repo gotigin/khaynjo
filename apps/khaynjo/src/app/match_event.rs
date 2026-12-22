@@ -8389,14 +8389,9 @@ impl MatchEvent for App {
             match result {
                 Ok(url) => {
                     self.copy_text_to_clipboard(cx, &url);
-                    #[cfg(target_os = "windows")]
-                    let _ = std::process::Command::new("cmd")
-                        .args(["/C", "start", "", &url])
-                        .spawn();
-                    #[cfg(target_os = "macos")]
-                    let _ = std::process::Command::new("open").arg(&url).spawn();
-                    #[cfg(all(not(target_os = "windows"), not(target_os = "macos")))]
-                    let _ = std::process::Command::new("xdg-open").arg(&url).spawn();
+                    // One way to the browser on every platform (Windows cut
+                    // the address at its first `&` through `cmd start`).
+                    let _ = cloud_auth::open_url(&url);
                     self.set_status(cx, "WhatsApp share opened (Net optional on device)");
                 }
                 Err(e) => self.set_status(cx, e),

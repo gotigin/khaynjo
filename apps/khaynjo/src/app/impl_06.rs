@@ -2019,6 +2019,7 @@ impl App {
             self.ui.button(cx, shop).set_visible(cx, !busy);
         }
         self.paint_inapp_sign_in(cx, busy);
+        self.paint_held_cloud_sign_in(cx, busy);
         if busy
             && let Ok(st) = app_state().try_lock() {
                 let cancel = st.t("cloud_cancel");
@@ -2030,6 +2031,47 @@ impl App {
                     .button(cx, ids!(settings_cloud_cancel))
                     .set_text(cx, &cancel);
             }
+    }
+
+    /// Lock screen, a sign-in held for the Owner's PIN
+    /// (`AppState::held_cloud_sign_in_line`): the sign-in rows give way to
+    /// "Signed in as … — enter Owner PIN" and a Cancel that drops it. Paints
+    /// after the busy rows, so it only ever hides what they showed.
+    fn paint_held_cloud_sign_in(&mut self, cx: &mut Cx, busy: bool) {
+        let held = if busy {
+            None
+        } else {
+            app_state()
+                .try_lock()
+                .ok()
+                .and_then(|st| st.held_cloud_sign_in_line().map(|l| (l, st.t("cloud_cancel"))))
+        };
+        held_cloud_sign_in_shown().store(held.is_some(), std::sync::atomic::Ordering::SeqCst);
+        // The typed fields show again once nothing is held (the busy rows
+        // above leave them alone).
+        for id in [ids!(lock_cloud_name), ids!(lock_cloud_email), ids!(lock_cloud_password)] {
+            self.ui.widget(cx, id).set_visible(cx, held.is_none());
+        }
+        let Some((line, cancel)) = held else {
+            return;
+        };
+        for id in [
+            ids!(lock_cloud_ok),
+            ids!(lock_cloud_forgot),
+            ids!(lock_cloud_phone_row),
+            ids!(lock_cloud_code_row),
+            ids!(lock_cloud_google),
+            ids!(lock_cloud_microsoft),
+            ids!(lock_cloud_github),
+        ] {
+            self.ui.widget(cx, id).set_visible(cx, false);
+        }
+        let progress = self.ui.widget(cx, ids!(lock_cloud_progress));
+        progress.set_text(cx, &plain_display_text(&line));
+        progress.set_visible(cx, true);
+        let c = self.ui.button(cx, ids!(lock_cloud_cancel));
+        c.set_text(cx, &cancel);
+        c.set_visible(cx, true);
     }
 
     /// Phone and provider sign-in rows on Lock and Settings: shown only where
@@ -2097,10 +2139,17 @@ impl App {
         // The answer may already be here (the wait is 0) with Cancel still
         // showing: the ticket is dropped all the same. State work is
         // `abandon_cloud_auth_work` so Cancel is tested without a `Cx` (W9).
-        let did = {
+        let (did, held) = {
             let mut st = app_state().lock().unwrap();
-            st.abandon_cloud_auth_work()
+            let did = st.abandon_cloud_auth_work();
+            (did, !did && st.drop_held_cloud_sign_in())
         };
+        if held {
+            // Nothing was saved: the sign-in rows come back.
+            self.paint_cloud_auth_busy_chrome(cx);
+            self.set_status_line_only(cx, "");
+            return;
+        }
         if !did {
             return;
         }
@@ -2451,7 +2500,11 @@ impl App {
                     st.pin_visible = false;
                     line
                 };
-                self.set_status(cx, line);
+                // Info toasts are not shown while locked; this one is the
+                // answer the person came back from the browser for.
+                self.set_status_line_only(cx, &line);
+                self.put_snack(cx, SnackKind::Success, line);
+                self.paint_cloud_auth_busy_chrome(cx);
             }
             Ok((cloud_auth::LockSignIn::OpenAsOwner, _)) => {
                 self.apply_cloud_link(cx, bootstrap, status_msg, true)
