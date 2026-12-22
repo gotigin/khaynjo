@@ -172,7 +172,7 @@ const MIN_WIDTH: f64 = 320.0;
 /// chip into its own row (phone 2026-11-20). `shelf_bar` is one ScrollX
 /// strip of Fit chips (play/pause icons + speed number).
 /// The two CTA rows are not here: they go side by side when both buttons
-/// fit their own column in the language shown (`CTA_STORE_ROWS`, `fit_store_row`).
+/// fit their own column in the language shown (`CTA_BLOCKS`, `fit_cta`).
 const ROWS: [(&[LiveId], f64); 19] = [
     (ids!(hero_row), 900.0),
     (ids!(visit_key), 760.0),
@@ -196,8 +196,9 @@ const ROWS: [(&[LiveId], f64); 19] = [
     (ids!(footer_links), 720.0),
 ];
 /// Hero / closing CTA blocks: each has `store_row` (Play + Microsoft) then WhatsApp.
-/// Store pair stays side by side on desk; only stacks on narrow phones.
-const CTA_STORE_ROWS: [&[LiveId]; 2] = [ids!(hero_cta.store_row), ids!(close_cta.store_row)];
+/// All three buttons share one line whenever they fit (owner, 2026-12-22: no
+/// early wrap with room to spare); else the store pair keeps one line with
+/// WhatsApp under it; only a column too narrow for the pair stacks all three.
 const CTA_BLOCKS: [&[LiveId]; 2] = [ids!(hero_cta), ids!(close_cta)];
 /// Room a CTA button takes beyond its text: PrimaryBtn's 22 + 22 px padding
 /// and 2 + 2 px label margin (SecondaryBtn is 4 px less — this errs on stacking).
@@ -422,22 +423,44 @@ fn section_from_hash(hash: &str) -> Option<&'static str> {
     None
 }
 
-/// Initials / label from `#auth=XX` (set by firebase-init.js).
-fn auth_label_from_hash(hash: &str) -> Option<String> {
-    for part in hash_segments(hash) {
-        let Some(raw) = part
-            .strip_prefix("auth=")
-            .or_else(|| part.strip_prefix("AUTH="))
-        else {
-            continue;
-        };
-        let label = percent_decode(raw);
-        let label = label.trim().to_string();
-        if !label.is_empty() {
-            return Some(label);
-        }
+/// What an `auth=` segment says (firebase-init.js): `None` — no segment,
+/// nothing new; `Some(None)` — signed out (`auth=-` or an empty value);
+/// `Some(Some(label))` — signed in, with these initials. The segment is a
+/// one-off message, not a state: the page takes it out of the address as soon
+/// as it is read (`forget_bridge_segments`) and remembers who is signed in
+/// itself, so khaynjo.com stays khaynjo.com in the address bar (owner,
+/// 2026-12-22).
+fn auth_signal_from_hash(hash: &str) -> Option<Option<String>> {
+    let raw = hash_segments(hash)
+        .filter_map(|part| {
+            let (key, value) = part.split_once('=')?;
+            key.eq_ignore_ascii_case("auth").then_some(value)
+        })
+        .last()?;
+    let label = percent_decode(raw).trim().to_string();
+    if label.is_empty() || label == "-" {
+        Some(None)
+    } else {
+        Some(Some(label))
     }
-    None
+}
+
+/// `hash` without its one-off segments (`auth=`, `ap=`), when it has any.
+fn hash_without_bridge_segments(hash: &str) -> Option<String> {
+    let one_off = |part: &str| {
+        part.split_once('=').is_some_and(|(key, _)| {
+            key.eq_ignore_ascii_case("auth") || key.eq_ignore_ascii_case("ap")
+        })
+    };
+    if !hash_segments(hash).any(one_off) {
+        return None;
+    }
+    let kept: Vec<&str> = hash_segments(hash).filter(|part| !one_off(part)).collect();
+    Some(if kept.is_empty() {
+        String::new()
+    } else {
+        format!("#{}", kept.join("&"))
+    })
 }
 
 fn percent_decode(input: &str) -> String {
@@ -1322,11 +1345,11 @@ impl App {
             }
         }
         let mut reflowed = false;
-        for path in CTA_STORE_ROWS {
-            let row = self.ui.widget(cx, path);
-            let row_w = row.area().rect(cx).size.x;
-            if row_w > 1.0 {
-                reflowed |= self.fit_store_row(cx, path, row_w, &sizes);
+        for path in CTA_BLOCKS {
+            let block = self.ui.widget(cx, path);
+            let block_w = block.area().rect(cx).size.x;
+            if block_w > 1.0 {
+                reflowed |= self.fit_cta(cx, path, block_w, &sizes);
             }
         }
         for path in CTA_BLOCKS {
@@ -1388,21 +1411,39 @@ impl App {
     /// Play + Microsoft Store: side by side when both fit `avail`, else stacked.
     /// WhatsApp stays on the next line (outer CTA block is always Down) so a
     /// desk hero never becomes a three-button phone stack.
-    fn fit_store_row(&mut self, cx: &mut Cx, path: &[LiveId], avail: f64, sizes: &FitSizes) -> bool {
-        let row = self.ui.widget(cx, path);
-        let need = cta_button_width(cx, &row.widget(cx, ids!(download)), sizes)
+    /// Lay out one CTA block in a column `avail` px wide: all three buttons
+    /// on one line when they fit, else the store pair on one line and
+    /// WhatsApp under it, else all three stacked. True when anything moved.
+    fn fit_cta(&mut self, cx: &mut Cx, path: &[LiveId], avail: f64, sizes: &FitSizes) -> bool {
+        let block = self.ui.widget(cx, path);
+        let row = block.widget(cx, ids!(store_row));
+        let pair = cta_button_width(cx, &row.widget(cx, ids!(download)), sizes)
             + CTA_GAP
             + cta_button_width(cx, &row.widget(cx, ids!(download_ms)), sizes);
-        let side_by_side = need <= avail;
-        let row = self.ui.view(cx, path);
-        let Some(mut view) = row.borrow_mut() else {
-            return false;
-        };
-        if matches!(view.layout.flow, Flow::Right { .. }) == side_by_side {
-            return false;
+        let all = pair + CTA_GAP + cta_button_width(cx, &block.widget(cx, ids!(whatsapp)), sizes);
+        let one_line = all <= avail;
+        let pair_line = pair <= avail;
+        let mut moved = false;
+        if let Some(mut view) = self.ui.view(cx, path).borrow_mut()
+            && matches!(view.layout.flow, Flow::Right { .. }) != one_line
+        {
+            view.layout.flow = if one_line { Flow::right() } else { Flow::Down };
+            moved = true;
         }
-        view.layout.flow = if side_by_side { Flow::right() } else { Flow::Down };
-        true
+        let row_path: Vec<LiveId> = path.iter().copied().chain([live_id!(store_row)]).collect();
+        if let Some(mut view) = self.ui.view(cx, &row_path).borrow_mut() {
+            if matches!(view.layout.flow, Flow::Right { .. }) != pair_line {
+                view.layout.flow = if pair_line { Flow::right() } else { Flow::Down };
+                moved = true;
+            }
+            // In a one-line block the pair takes only its own width, so
+            // WhatsApp sits right after it; otherwise the pair has the column.
+            if matches!(view.walk.width, Size::Fit { .. }) != one_line {
+                view.walk.width = if one_line { Size::fit() } else { Size::fill() };
+                moved = true;
+            }
+        }
+        moved
     }
 
     /// Mirror the page for a right-to-left language, as `dir="rtl"` does on
@@ -1512,8 +1553,8 @@ impl App {
         // once hero_row is one row (ROWS / PROPS / ui.rs hero_row spacing).
         let hero_col = if content_w >= 900.0 { content_w - 520.0 - 44.0 } else { content_w };
         let sizes = std::mem::take(&mut self.fit_sizes);
-        for (path, col_w) in CTA_STORE_ROWS.into_iter().zip([hero_col, content_w]) {
-            self.fit_store_row(cx, path, col_w, &sizes);
+        for (path, col_w) in CTA_BLOCKS.into_iter().zip([hero_col, content_w]) {
+            self.fit_cta(cx, path, col_w, &sizes);
         }
         self.fit_sizes = sizes;
         self.layout_floor(cx, content_w);
@@ -1561,7 +1602,11 @@ impl App {
     /// its face changes. A click on either face opens the Account / Sign out
     /// menu (`#authmenu`).
     fn sync_auth_chip(&mut self, cx: &mut Cx) {
-        let initials = read_auth_chip_label(cx);
+        let initials = match cx.os_type() {
+            OsType::Web(page) => auth_signal_from_hash(&page.hash),
+            _ => None,
+        }
+        .unwrap_or_else(|| self.auth.initials().map(str::to_string));
         let photo = match cx.os_type() {
             OsType::Web(page) => auth_face::photo_signal(&page.hash),
             _ => auth_face::PhotoSignal::Unchanged,
@@ -1579,7 +1624,7 @@ impl App {
             }
             auth_face::Next::Nothing => {}
         }
-        forget_photo_segment(cx);
+        forget_bridge_segments(cx);
         if self.auth.face() != before {
             self.paint_auth_face(cx);
             self.fit_top_bar(cx);
@@ -2498,7 +2543,7 @@ fn open_auth_menu(cx: &mut Cx) {
 }
 
 /// `#<action>` for the HTML chrome (`lang` picker, `authmenu`) that keeps the
-/// page's `l=` (language) and `auth=` (signed-in chip) segments.
+/// page's `l=` (language) segment.
 #[cfg(target_arch = "wasm32")]
 fn bridge_hash(cx: &Cx, action: &str) -> String {
     let mut url = format!("#{action}");
@@ -2507,32 +2552,22 @@ fn bridge_hash(cx: &Cx, action: &str) -> String {
             url.push_str(&format!("&l={lang}"));
         }
     }
-    if let Some(label) = read_auth_chip_label(cx) {
-        url.push_str(&format!("&auth={}", url_encode(&label)));
-    }
     url
-}
-
-/// Firebase session chip via `#auth=` hash (firebase-init.js). No web-sys —
-/// that pulls wasm-bindgen imports Makepad's bridge does not provide.
-fn read_auth_chip_label(cx: &Cx) -> Option<String> {
-    let OsType::Web(page) = cx.os_type() else {
-        return None;
-    };
-    auth_label_from_hash(&page.hash)
 }
 
 /// `go_face` in ui.rs: the place of the profile photo in the top bar (as
 /// wide as the GitHub mark's).
 const AUTH_PHOTO_PLACE_W: f64 = 44.0;
 
-/// Take the `ap=` segment (the profile photo's PNG, `auth_face`) out of the
-/// address once it is read: it is not kept, shared or reloaded.
-fn forget_photo_segment(cx: &mut Cx) {
+/// Take the one-off segments — `auth=` (who is signed in) and `ap=` (the
+/// profile photo's PNG, `auth_face`) — out of the address once they are read:
+/// they are not kept, shared or reloaded, and the address bar shows only
+/// what the visitor opened.
+fn forget_bridge_segments(cx: &mut Cx) {
     let OsType::Web(page) = cx.os_type() else {
         return;
     };
-    let Some(hash) = auth_face::hash_without_photo(&page.hash) else {
+    let Some(hash) = hash_without_bridge_segments(&page.hash) else {
         return;
     };
     let address = format!("{}{}{}", page.pathname, page.search, hash);
@@ -2795,9 +2830,17 @@ mod tests {
         assert_eq!(section_from_hash(""), None);
         assert_eq!(section_from_hash("#auth=LO"), None);
         assert_eq!(section_from_hash("#menus&auth=LO"), Some("menus"));
-        assert_eq!(auth_label_from_hash("#auth=LO"), Some("LO".into()));
-        assert_eq!(auth_label_from_hash("#menus&auth=AB"), Some("AB".into()));
-        assert_eq!(auth_label_from_hash("#menus"), None);
+        assert_eq!(auth_signal_from_hash("#auth=LO"), Some(Some("LO".into())));
+        assert_eq!(auth_signal_from_hash("#menus&auth=AB"), Some(Some("AB".into())));
+        assert_eq!(auth_signal_from_hash("#menus"), None);
+        assert_eq!(auth_signal_from_hash("#auth=-"), Some(None));
+        assert_eq!(auth_signal_from_hash("#auth="), Some(None));
+        assert_eq!(hash_without_bridge_segments("#menus&l=hi"), None);
+        assert_eq!(hash_without_bridge_segments("#auth=GS").as_deref(), Some(""));
+        assert_eq!(
+            hash_without_bridge_segments("#menus&auth=GS&ap=0&l=hi").as_deref(),
+            Some("#menus&l=hi")
+        );
         // Every old chapter maps to a real section.
         for (_, to) in OLD_CHAPTERS {
             assert!(SECTIONS.iter().any(|(id, _)| *id == to), "{to}");

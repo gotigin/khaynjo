@@ -115,3 +115,13 @@ html, body { background-color: #F9F4F0; }
   .boot-orbit, .boot-logo { animation: none; }
   .boot-orbit { opacity: 0; }
 }
+/* The canvas stopped after it started (boot.js, stopped()): plain links. */
+#page-stopped {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+  z-index: 2147483000; max-width: calc(100vw - 24px); box-sizing: border-box;
+  padding: 10px 16px; border-radius: 12px; background: #FFF8EE; color: #3A1D10;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25); font: 14px/1.6 system-ui, sans-serif; text-align: center;
+}
+#page-stopped a, #page-stopped button {
+  color: #9A0E10; font: inherit; background: none; border: 0; padding: 4px; cursor: pointer; text-decoration: underline;
+}
