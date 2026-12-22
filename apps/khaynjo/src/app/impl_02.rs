@@ -472,7 +472,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     {
                         said.text
                     } else {
-                        st.t("chip_no_customer")
+                        // The customer is optional: nothing to say.
+                        String::new()
                     }
                 }
             };
@@ -565,6 +566,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .widget(cx, ids!(credit_chip))
             .set_text(cx, &plain_display_text(&credit_chip));
+        self.ui
+            .widget(cx, ids!(credit_chip))
+            .set_visible(cx, !credit_chip.trim().is_empty());
         self.ui
             .widget(cx, ids!(credit_summary_label))
             .set_text(cx, &plain_display_text(&credit_summary));
@@ -2263,7 +2267,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     {
                         said.text
                     } else {
-                        st.t("chip_no_customer")
+                        // The customer is optional: nothing to say.
+                        String::new()
                     }
                 }
             };
@@ -2365,6 +2370,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         }
         self.ui
             .widget(cx, ids!(credit_chip)).set_text(cx, &plain_display_text(&credit_chip));
+        self.ui
+            .widget(cx, ids!(credit_chip))
+            .set_visible(cx, !credit_chip.trim().is_empty());
         self.ui
             .widget(cx, ids!(credit_summary_label))
             .set_text(cx, &plain_display_text(&credit_summary));

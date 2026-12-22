@@ -7902,13 +7902,53 @@ script_mod! {
                                             font_size: 14.
                                         }
                                     }
+                                    // The bill's customer, optional, where the payment is
+                                    // taken: name and/or phone, and Send via WhatsApp.
+                                    till_customer_box := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 8
+                                        credit_chip := WrapLabel{
+                                            body: "No customer yet — type a name, then tap Credit"
+                                            font_color: #x260B08
+                                            font_size: 13.
+                                        }
+                                        mod.widgets.ComboField{field: "customer_name"
+                                            customer_name_input := ComboInput{
+                                                empty_text: "Customer name"
+                                            }
+                                        }
+                                        customer_name_suggest := mod.widgets.SuggestList{field: "customer_name"}
+                                        customer_phone_input := FieldInput{empty_text: "Phone"}
+                                        customer_use := StackLightBtn{text: "Add / use this name"}
+                                        customer_clear := StackLightBtn{text: "Clear customer"}
+                                        // Send this bill on WhatsApp on Take payment: once
+                                        // WhatsApp is connected and the customer has a phone.
+                                        till_wa_row := View{
+                                            width: Fill height: Fit
+                                            flow: Down spacing: 6
+                                            visible: false
+                                            till_wa_label := WrapLabel{width: Fit body: "Send via WhatsApp" font_color: #x260B08 font_size: 14.}
+                                            View{
+                                                width: Fill height: Fit
+                                                flow: Right spacing: 6
+                                                View{width: Fill height: Fit flow: Overlay
+                                                    till_wa_off := SegBtn{text: "No"}
+                                                    till_wa_off_on := SegBtnOn{text: "No" visible: false}
+                                                }
+                                                View{width: Fill height: Fit flow: Overlay
+                                                    till_wa_on := SegBtn{text: "Yes"}
+                                                    till_wa_on_on := SegBtnOn{text: "Yes" visible: false}
+                                                }
+                                            }
+                                        }
+                                    }
                                     ActionStack{
                                         show_upi_qr := StackLightBtn{text: "Show UPI QR"}
                                         pay_mix := PayBtn{text: "Take payment"}
                                     }
                                 }
-                                // Rounding note and the bill's customer (optional: any
-                                // bill, for credit, delivery or a WhatsApp bill), once
+                                // Rounding note, saved customers and loyalty (the bill's
+                                // customer itself is in the payment area above), once
                                 // there is something on the ticket.
                                 ticket_extras := View{
                                     width: Fill height: Fit
@@ -7918,40 +7958,6 @@ script_mod! {
                                         font_color: #x260B08
                                         font_size: 12.
                                         visible: false
-                                    }
-                                    credit_chip := WrapLabel{
-                                        body: "No customer yet — type a name, then tap Credit"
-                                        font_color: #x260B08
-                                        font_size: 13.
-                                    }
-                                    mod.widgets.ComboField{field: "customer_name"
-                                        customer_name_input := ComboInput{
-                                            empty_text: "Customer name"
-                                        }
-                                    }
-                                    customer_name_suggest := mod.widgets.SuggestList{field: "customer_name"}
-                                    customer_phone_input := FieldInput{empty_text: "Phone"}
-                                    customer_use := StackLightBtn{text: "Add / use this name"}
-                                    customer_clear := StackLightBtn{text: "Clear customer"}
-                                    // Send this bill on WhatsApp on Take payment: once
-                                    // WhatsApp is connected and the customer has a phone.
-                                    till_wa_row := View{
-                                        width: Fill height: Fit
-                                        flow: Down spacing: 6
-                                        visible: false
-                                        till_wa_label := WrapLabel{width: Fit body: "Send via WhatsApp" font_color: #x260B08 font_size: 14.}
-                                        View{
-                                            width: Fill height: Fit
-                                            flow: Right spacing: 6
-                                            View{width: Fill height: Fit flow: Overlay
-                                                till_wa_off := SegBtn{text: "No"}
-                                                till_wa_off_on := SegBtnOn{text: "No" visible: false}
-                                            }
-                                            View{width: Fill height: Fit flow: Overlay
-                                                till_wa_on := SegBtn{text: "Yes"}
-                                                till_wa_on_on := SegBtnOn{text: "Yes" visible: false}
-                                            }
-                                        }
                                     }
                                     customers_empty_hint := WrapLabel{
                                         body: "Saved customers show up here for quick pick."
@@ -7990,10 +7996,15 @@ script_mod! {
                                         }
                                     }
                                     // Delivery orders: who takes it out (day report totals by them).
-                                    mod.widgets.ComboField{field: "delivery_by"
-                                        delivery_by_input := ComboInput{empty_text: "Delivery by (rider or staff name)"}
+                                    delivery_by_box := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 0
+                                        visible: false
+                                        mod.widgets.ComboField{field: "delivery_by"
+                                            delivery_by_input := ComboInput{empty_text: "Delivery by (rider or staff name)"}
+                                        }
+                                        delivery_by_suggest := mod.widgets.SuggestList{field: "delivery_by"}
                                     }
-                                    delivery_by_suggest := mod.widgets.SuggestList{field: "delivery_by"}
                                 }
                                     } // counter dock inner
                                 } // counter_dock

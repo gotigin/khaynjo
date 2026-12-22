@@ -287,9 +287,9 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
             (extras, delivery, wa_row, st.till_wa_bill)
         };
         self.ui.view(cx, ids!(ticket_extras)).set_visible(cx, extras);
-        self.ui
-            .widget(cx, ids!(delivery_by_input))
-            .set_visible(cx, delivery);
+        self.ui.view(cx, ids!(till_customer_box)).set_visible(cx, extras);
+        // The box, not only the field: the ComboField's frame stays otherwise.
+        self.ui.view(cx, ids!(delivery_by_box)).set_visible(cx, delivery);
         self.ui.view(cx, ids!(till_wa_row)).set_visible(cx, wa_row);
         if wa_row {
             self.paint_choice_pair(cx, ids!(till_wa_off), ids!(till_wa_off_on), !wa_on);
