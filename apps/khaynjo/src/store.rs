@@ -8763,65 +8763,116 @@ impl Store {
         Ok(format!("custom:{file_name}"))
     }
 
+    /// True when a product or category still points at a photo of the
+    /// removed template shelf (`shelf:…`), i.e. [`Self::materialize_shelf_photos_with`]
+    /// has work to do.
+    pub fn has_shelf_photos(&self) -> Result<bool, String> {
+        let prefix = crate::menu_images::SHELF_KEY_PREFIX;
+        Ok(self
+            .list_products(true)?
+            .iter()
+            .any(|p| p.image_key.as_deref().is_some_and(|k| k.starts_with(prefix)))
+            || self
+                .list_categories()?
+                .iter()
+                .any(|c| c.image_key.starts_with(prefix)))
+    }
+
     /// Copy any remaining `shelf:…` product/category photos into `item_images`
-    /// as `custom:…` so LAN Clients (and Android) can fetch real files. Safe
-    /// to call repeatedly; no-ops when the shelf pack is not on disk.
+    /// as `custom:…`, so they are the shop's own and LAN Clients can fetch
+    /// them. Without a fetcher only shelf files still on this device are used.
     pub fn materialize_shelf_photos(&self) -> Result<usize, String> {
+        self.materialize_shelf_photos_with(&|_| None)
+    }
+
+    /// [`Self::materialize_shelf_photos`], taking a photo that is no longer on
+    /// this device from `fetch` (given the shelf path, e.g.
+    /// `snacks/paneer-65.webp`; it returns the file's bytes). The shelf left
+    /// the app on 2026-12-21: an update that replaced the program's folder
+    /// (repo builds, AUR) took the files away from dishes still pointing at
+    /// them. Safe to call repeatedly; a photo that cannot be had stays a
+    /// `shelf:` key and is tried again on the next run.
+    pub fn materialize_shelf_photos_with(
+        &self,
+        fetch: &dyn Fn(&str) -> Option<Vec<u8>>,
+    ) -> Result<usize, String> {
+        let prefix = crate::menu_images::SHELF_KEY_PREFIX;
         let mut products = self.list_products(true)?;
         let categories = self.list_categories()?;
         let total = products
             .iter()
-            .filter(|p| {
-                p.image_key
-                    .as_deref()
-                    .is_some_and(|k| k.starts_with(crate::menu_images::SHELF_KEY_PREFIX))
-            })
+            .filter(|p| p.image_key.as_deref().is_some_and(|k| k.starts_with(prefix)))
             .count()
-            + categories
-                .iter()
-                .filter(|c| c.image_key.starts_with(crate::menu_images::SHELF_KEY_PREFIX))
-                .count();
+            + categories.iter().filter(|c| c.image_key.starts_with(prefix)).count();
         let total = total.max(1);
         report_import_progress(0, total)?;
+        let staging = self.item_images_dir()?.join(".shelf-fetch");
+        // A shelf photo as a file on disk: the device's own copy, or one
+        // fetched into `staging` (removed again once imported).
+        let source = |key: &str| -> Option<(PathBuf, bool)> {
+            let local = crate::menu_images::resolve_image_path(Some(key), "", Path::new(""));
+            if local.is_file() {
+                return Some((local, false));
+            }
+            let rel = key.trim_start_matches(prefix);
+            if !crate::menu_images::is_shelf_rel_path(rel) {
+                return None;
+            }
+            let bytes = fetch(rel)?;
+            std::fs::create_dir_all(&staging).ok()?;
+            let file = staging.join(rel.replace('/', "__"));
+            std::fs::write(&file, bytes).ok()?;
+            Some((file, true))
+        };
         let mut n = 0usize;
         let mut step = 0usize;
         for p in &mut products {
             import_cancelled()?;
-            let Some(key) = p.image_key.as_deref() else {
+            let Some(key) = p.image_key.clone().filter(|k| k.starts_with(prefix)) else {
                 continue;
             };
-            if !key.starts_with(crate::menu_images::SHELF_KEY_PREFIX) {
-                continue;
-            }
-            let src = crate::menu_images::resolve_image_path(Some(key), "", Path::new(""));
             step += 1;
-            if !src.is_file() {
-                report_import_progress(step, total)?;
-                continue;
+            if let Some((src, fetched)) = source(&key) {
+                let imported = self.import_item_image(&p.id, &src);
+                if fetched {
+                    let _ = std::fs::remove_file(&src);
+                }
+                match imported {
+                    Ok(new_key) => {
+                        p.image_key = Some(new_key);
+                        self.upsert_product(p)?;
+                        n += 1;
+                    }
+                    // A fetched file that is not a photo: leave the key for the next run.
+                    Err(_) if fetched => {}
+                    Err(e) => return Err(e),
+                }
             }
-            let new_key = self.import_item_image(&p.id, &src)?;
-            p.image_key = Some(new_key);
-            self.upsert_product(p)?;
-            n += 1;
             report_import_progress(step, total)?;
         }
         for c in categories {
             import_cancelled()?;
-            if !c.image_key.starts_with(crate::menu_images::SHELF_KEY_PREFIX) {
+            if !c.image_key.starts_with(prefix) {
                 continue;
             }
-            let src =
-                crate::menu_images::resolve_image_path(Some(&c.image_key), "", Path::new(""));
             step += 1;
-            if !src.is_file() {
-                report_import_progress(step, total)?;
-                continue;
+            if let Some((src, fetched)) = source(&c.image_key) {
+                let imported = self.import_category_image(&c.id, &src);
+                if fetched {
+                    let _ = std::fs::remove_file(&src);
+                }
+                match imported {
+                    Ok(new_key) => {
+                        self.set_category_image(&c.id, &new_key)?;
+                        n += 1;
+                    }
+                    Err(_) if fetched => {}
+                    Err(e) => return Err(e),
+                }
             }
-            let new_key = self.import_category_image(&c.id, &src)?;
-            self.set_category_image(&c.id, &new_key)?;
-            n += 1;
             report_import_progress(step, total)?;
         }
+        let _ = std::fs::remove_dir(&staging);
         report_import_progress(total, total)?;
         Ok(n)
     }
@@ -15818,6 +15869,65 @@ mod tests {
         assert!(!store.set_category_photo_if_missing(&cat.id, &png).unwrap());
         let _ = std::fs::remove_file(png);
         let _ = std::fs::remove_file(path);
+    }
+
+    fn webp_bytes() -> Vec<u8> {
+        let img = image::RgbImage::from_pixel(8, 8, image::Rgb([30, 160, 40]));
+        let mut out = Vec::new();
+        image::DynamicImage::ImageRgb8(img)
+            .write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::WebP)
+            .unwrap();
+        out
+    }
+
+    /// A dish on a shelf photo this device no longer has (the shelf left the
+    /// app on 2026-12-21) gets the file from the fetcher and keeps it as its
+    /// own photo; without one it stays as it was, and a bad file is skipped.
+    #[test]
+    fn shelf_photo_missing_here_is_fetched_and_kept_as_the_shops_own() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let mut dosa = test_product("Masala Dosa", 90);
+        dosa.image_key = Some("shelf:zz-gone-folder/masala-dosa.webp".into());
+        let mut tea = test_product("Tea", 20);
+        tea.image_key = Some("shelf:zz-gone-folder/tea.webp".into());
+        store.upsert_product(&dosa).unwrap();
+        store.upsert_product(&tea).unwrap();
+        assert!(store.has_shelf_photos().unwrap());
+
+        // Offline: nothing changes, nothing fails.
+        assert_eq!(store.materialize_shelf_photos_with(&|_| None).unwrap(), 0);
+        assert!(store.has_shelf_photos().unwrap());
+
+        let asked = std::cell::RefCell::new(Vec::new());
+        let n = store
+            .materialize_shelf_photos_with(&|rel| {
+                asked.borrow_mut().push(rel.to_string());
+                // Tea's answer is not a photo: skipped, tried again next time.
+                (rel == "zz-gone-folder/masala-dosa.webp").then(webp_bytes).or(Some(b"<html>".to_vec()))
+            })
+            .unwrap();
+        assert_eq!(n, 1);
+        assert_eq!(asked.borrow().len(), 2);
+        let products = store.list_products(true).unwrap();
+        let key = |name: &str| {
+            products.iter().find(|p| p.name == name).unwrap().image_key.clone().unwrap()
+        };
+        assert_eq!(key("Masala Dosa"), format!("custom:{}.webp", dosa.id));
+        assert!(store.item_images_dir().unwrap().join(format!("{}.webp", dosa.id)).is_file());
+        assert_eq!(key("Tea"), "shelf:zz-gone-folder/tea.webp");
+        assert!(!store.item_images_dir().unwrap().join(".shelf-fetch").exists());
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn shelf_paths_stay_inside_the_shelf() {
+        use crate::menu_images::is_shelf_rel_path;
+        assert!(is_shelf_rel_path("snacks/paneer-65.webp"));
+        assert!(is_shelf_rel_path("south-indian/masala_dosa.webp"));
+        for bad in ["../x/y.webp", "a/../b.webp", "x.webp", "a/b/c.webp", "a/b.png", "A/b.webp", "a/.b.webp", "/a/b.webp", "a/b c.webp"] {
+            assert!(!is_shelf_rel_path(bad), "{bad}");
+        }
     }
 
     #[test]

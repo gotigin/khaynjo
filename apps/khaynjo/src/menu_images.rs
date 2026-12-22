@@ -78,6 +78,21 @@ pub fn resolve_image_path(key: Option<&str>, _name: &str, _dir: &Path) -> PathBu
 /// Only shops set up before 2026-12-21 still hold them.
 pub const SHELF_KEY_PREFIX: &str = "shelf:";
 
+/// A shelf path as `shelf:` keys hold it (`folder/file.webp`): plain
+/// lower-case names, one folder deep, nothing that could leave the folder.
+pub fn is_shelf_rel_path(rel: &str) -> bool {
+    let mut parts = rel.split('/');
+    let (Some(folder), Some(file), None) = (parts.next(), parts.next(), parts.next()) else {
+        return false;
+    };
+    let plain = |s: &str| {
+        !s.is_empty()
+            && !s.starts_with('.')
+            && s.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '-' | '_' | '.'))
+    };
+    plain(folder) && plain(file) && file.ends_with(".webp")
+}
+
 /// Where an older install kept the shelf photos it downloaded or extracted,
 /// or an older package shipped beside the program.
 fn legacy_shelf_root() -> Option<PathBuf> {
