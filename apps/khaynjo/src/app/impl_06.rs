@@ -2387,6 +2387,10 @@ impl App {
         let note = cloud_sync_note().lock().unwrap().take();
         if let Some(note) = note {
             self.clear_stale_work_status(cx);
+            // A round may have dropped the shop's link (the cloud keeps the
+            // shop under another account): the lock screen's account line
+            // shows the books as they are now.
+            self.sync_venue_brand(cx);
             match note {
                 Ok(msg) => self.set_status(cx, msg),
                 Err(e) => self.set_status(cx, e),
