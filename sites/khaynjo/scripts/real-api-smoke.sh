@@ -35,14 +35,20 @@ cleanup() {
   [[ -n "$SITE_PID" ]] && kill "$SITE_PID" 2>/dev/null || true
   [[ -n "$API_PID" ]] && kill "$API_PID" 2>/dev/null || true
   [[ -n "$EMU_PID" ]] && kill "$EMU_PID" 2>/dev/null || true
-  "$ROOT/scripts/throwaway-services.sh" stop "$SMOKE_DB" 2>/dev/null || true
+  [[ -n "${REAL_API_DATABASE_URL:-}" ]] || "$ROOT/scripts/throwaway-services.sh" stop "$SMOKE_DB" 2>/dev/null || true
 }
 trap cleanup EXIT
 
 echo "=== real-api smoke workdir $WORK ==="
 
 # --- throwaway Postgres ---
-DATABASE_URL="$("$ROOT/scripts/throwaway-services.sh" postgres "$SMOKE_DB" khaynjo khaynjo_cloud)"
+# REAL_API_DATABASE_URL: an empty database you made yourself (no docker, e.g.
+# a cloud container's own Postgres); otherwise a throwaway docker Postgres.
+if [[ -n "${REAL_API_DATABASE_URL:-}" ]]; then
+  DATABASE_URL="$REAL_API_DATABASE_URL"
+else
+  DATABASE_URL="$("$ROOT/scripts/throwaway-services.sh" postgres "$SMOKE_DB" khaynjo khaynjo_cloud)"
+fi
 echo "Postgres: $DATABASE_URL"
 
 # --- Auth Emulator (throwaway config under $WORK) ---
@@ -129,12 +135,17 @@ echo "API: http://127.0.0.1:$API_PORT"
 
 # --- serve a copy of public/ with API + Auth overrides injected ---
 PUBLIC_SRC="$SITE_ROOT/public"
-[[ -d "$PUBLIC_SRC/shop" && -f "$PUBLIC_SRC/js/shop.js" ]] || {
-  echo "sites/khaynjo/public missing shop assets — run sites/khaynjo build / preview stage first" >&2
-  exit 1
-}
 rm -rf "$WORK/www"
-cp -a "$PUBLIC_SRC" "$WORK/www"
+if [[ -d "$PUBLIC_SRC/shop" && -f "$PUBLIC_SRC/js/shop.js" ]]; then
+  cp -a "$PUBLIC_SRC" "$WORK/www"
+else
+  # No wasm build here: the shop and account pages are plain HTML, so the
+  # static shell and its word lists are enough for this run.
+  echo "sites/khaynjo/public not built; using static/ (shop and account pages only)"
+  cp -a "$SITE_ROOT/static" "$WORK/www"
+  mkdir -p "$WORK/www/i18n"
+  cp "$SITE_ROOT"/translations/*.tsv "$WORK/www/i18n/"
+fi
 # Also pull static CSS if public is thin
 if [[ ! -f "$WORK/www/css/shop.css" && -f "$SITE_ROOT/static/css/shop.css" ]]; then
   mkdir -p "$WORK/www/css"

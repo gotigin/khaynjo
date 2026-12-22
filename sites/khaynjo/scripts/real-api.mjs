@@ -131,7 +131,8 @@ async function lookUpAgent(page, agentId) {
   return agentUi(page);
 }
 
-/** /shop: the Books id field, the painted cart and what the tab keeps. */
+/** /shop: the shop it would pay for (its "Shop id" line), the painted cart
+ * and what the tab keeps. */
 async function shopFieldAndCart(page) {
   return page.evaluate(() => {
     let stored = 0;
@@ -148,7 +149,7 @@ async function shopFieldAndCart(page) {
       kept = "?";
     }
     return {
-      books: String(document.getElementById("shop-books-id")?.value || ""),
+      books: String(document.querySelector("#shop-catalog .shop-id-line code")?.textContent || ""),
       rows: document.querySelectorAll("#shop-cart-lines .shop-cart-row").length,
       kept,
       stored,
@@ -156,7 +157,7 @@ async function shopFieldAndCart(page) {
   });
 }
 
-/** /shop: put live cloud (10 GB / 2.5 Mbps) in the cart for the field's shop. */
+/** /shop: put live cloud (10 GB) in the cart for the page's shop. */
 async function addLiveCloud(page) {
   await page.evaluate(() => {
     const add = [...document.querySelectorAll("#shop-catalog .btn-primary")].find((b) =>
@@ -251,8 +252,19 @@ async function withBrowser(run) {
       await page.close().catch(() => {});
     }
   } finally {
+    const exited =
+      chrome.exitCode !== null || chrome.signalCode !== null
+        ? Promise.resolve()
+        : new Promise((resolve) => chrome.once("exit", resolve));
     chrome.kill("SIGKILL");
-    fs.rmSync(profile, { recursive: true, force: true });
+    await exited;
+    // Chromium's helper processes can still be writing the profile for a
+    // moment; a leftover temp folder must not fail the run.
+    try {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    } catch (err) {
+      console.warn(`could not remove ${profile}: ${err.code || err}`);
+    }
     if (chrome.exitCode === null && stderr.includes("error")) {
       console.error(stderr.slice(0, 500));
     }
@@ -395,40 +407,30 @@ async function main() {
     await page.goto(`${SITE}/shop?books=${booksUpper}`);
     await sleep(600);
     const shopState = await page.evaluate(() => {
-      const field = document.getElementById("shop-books-id");
       return {
-        booksValue: field ? String(field.value || "") : "",
+        booksValue: String(document.querySelector("#shop-catalog .shop-id-line code")?.textContent || ""),
         href: location.href,
         hasCheckout: !!document.getElementById("shop-checkout"),
         catalogKids: document.getElementById("shop-catalog")?.children?.length || 0,
       };
     });
     assert(
-      "shop opens with books id from ?books= (capitals ok)",
+      "shop pays for the shop sent in ?books= (capitals ok)",
       shopState.booksValue.toLowerCase() === booksId.toLowerCase(),
       `field=${shopState.booksValue}`
     );
     assert("shop strips books= from the address", !shopState.href.includes("books="), shopState.href);
     assert("shop paints catalog and cart chrome", shopState.catalogKids >= 1 && shopState.hasCheckout);
     // The id is kept for the tab, not read again from an address: a reload
-    // keeps it; a field the owner emptied stays empty after a reload.
+    // keeps it.
     await page.goto(`${SITE}/shop`);
     await sleep(500);
     const reloaded = await shopFieldAndCart(page);
     assert("a reload keeps the tab's Books id", reloaded.books.toLowerCase() === booksId, JSON.stringify(reloaded));
-    await page.evaluate(() => {
-      const field = document.getElementById("shop-books-id");
-      field.value = "";
-      field.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-    await page.goto(`${SITE}/shop`);
-    await sleep(500);
-    const emptied = await shopFieldAndCart(page);
-    assert("an emptied Books id stays empty after a reload", emptied.books === "" && emptied.kept === "", JSON.stringify(emptied));
     await page.goto(`${SITE}/shop?books=${booksId}`);
     await sleep(500);
 
-    // Add live cloud (defaults 10 GB / 2.5 Mbps) and Checkout that line.
+    // Add live cloud (default 10 GB) and Checkout that line.
     await page.evaluate(() => {
       const btns = [...document.querySelectorAll("#shop-catalog .btn-primary")];
       const add = btns.find((b) => /add to cart/i.test(b.textContent || ""));
@@ -453,6 +455,11 @@ async function main() {
     // with an agent or without one.
     const gateShown = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
     assert("checkout stops at the optional agent step", gateShown);
+    const gateOnTop = await page.evaluate(() => {
+      const card = document.getElementById("card-agent");
+      return !!card && card.parentElement?.firstElementChild === card;
+    });
+    assert("the agent step is the first card on the page", gateOnTop);
     const nobody = await lookUpAgent(page, `ag_nobody_${Date.now()}`);
     assert(
       "an unknown agent id is refused, no role offered",
@@ -530,7 +537,7 @@ async function main() {
       status.status === 200 && ent.plan_id === "live_cloud" && ent.state === "live",
       JSON.stringify(ent)
     );
-    assert("entitlement is 10 GB / 2.5 Mbps", ent.quota_gb === 10 && Number(ent.speed_mbps) === 2.5, JSON.stringify(ent));
+    assert("entitlement is 10 GB", ent.quota_gb === 10, JSON.stringify(ent));
     assert("messaging_allowed is true", status.json?.messaging_allowed === true, JSON.stringify(status.json));
 
     // The account page lists this shop with its own plan, and a Buy or
@@ -552,7 +559,7 @@ async function main() {
     const ours = shopsUi.rows.find((r) => r.href.toLowerCase() === `/shop?books=${booksId}`);
     assert(
       "the paid shop shows its own plan and until date",
-      ours && /Live cloud · 10 GB · 2\.5 Mbps · until \d{4}-\d{2}-\d{2}/.test(ours.text) && /Buy or renew cloud/.test(ours.text),
+      ours && /Live cloud · 10 GB · until \d{4}-\d{2}-\d{2}/.test(ours.text) && /Buy or renew cloud/.test(ours.text),
       JSON.stringify(shopsUi)
     );
     assert("no account-wide plan line is shown", !shopsUi.planRow);
@@ -562,13 +569,13 @@ async function main() {
       const owed = await opsCall("GET", "/v1/ops/commissions?limit=500");
       const entry = (owed.json?.entries || []).find((e) => e.books_id === booksId);
       assert(
-        "commission: the sales & support agent is owed 20 % of ₹10,000.05",
+        "commission: the sales & support agent is owed 20 % of ₹5,000",
         entry &&
           entry.agent_id === agents.sales_and_support &&
           entry.purchase_role === "sales_and_support" &&
           entry.rate_bps === 2000 &&
-          entry.selling_price_paise === 1000005 &&
-          entry.owed_paise === 200001,
+          entry.selling_price_paise === 500000 &&
+          entry.owed_paise === 100000,
         JSON.stringify(entry || owed.json)
       );
 
@@ -618,59 +625,54 @@ async function main() {
       assert("a renewal without an agent is paid and leaves the cart", renewed === 0, String(renewed));
     }
 
-    // Unknown shop id: add to cart on shop, checkout, expect refusal; cart keeps the line.
+    // A shop id that is not this account's (never created in the app, or
+    // another account's): nobody can buy a year for it. The shop page says so
+    // and pays for one of the account's own shops instead; the API refuses a
+    // checkout for it all the same.
     const ghost = randomUUID();
     await page.goto(`${SITE}/shop?books=${ghost}`);
-    await sleep(500);
-    await page.evaluate(() => {
-      const add = [...document.querySelectorAll("#shop-catalog .btn-primary")].find((b) =>
-        /add to cart/i.test(b.textContent || "")
-      );
-      add.click();
-    });
-    await sleep(200);
-    await page.evaluate(() => {
-      document.querySelector("#shop-cart-lines .btn-primary")?.click();
-    });
-    const ghostGate = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
-    assert("unknown shop: the agent step comes first", ghostGate);
-    await click(page, "#btn-agent-skip");
-    await sleep(2000);
-    const ghostUi = await page.evaluate(() => {
-      const err =
-        document.getElementById("auth-error")?.textContent ||
-        document.getElementById("billing-status")?.textContent ||
-        "";
-      let cartLen = 0;
-      try {
-        const v = JSON.parse(localStorage.getItem("kumkaj.cloud.cart.khaynjo.v4") || "[]");
-        if (Array.isArray(v)) cartLen = v.length;
-      } catch {
-        /* ignore */
-      }
-      return { err, cartLen };
-    });
+    await sleep(800);
+    const ghostUi = await page.evaluate(() => ({
+      text: document.getElementById("shop-catalog")?.textContent || "",
+      paysFor: document.querySelector("#shop-catalog .shop-id-line code")?.textContent || "",
+    }));
     assert(
-      "unknown shop id checkout fails with a visible error",
-      ghostUi.err.trim().length > 0,
+      "unknown shop: the shop page says it is not linked to this account",
+      /not linked to this account/.test(ghostUi.text),
       JSON.stringify(ghostUi)
     );
     assert(
-      "the refusal says why: the shop is not linked to the cloud",
-      /not linked to the cloud yet/.test(ghostUi.err),
+      "unknown shop: the page does not pay for it",
+      ghostUi.paysFor.toLowerCase() !== ghost,
       JSON.stringify(ghostUi)
     );
-    // Line stays when refused (account page should not remove it on refusal).
-    assert("refused checkout keeps the cart line", ghostUi.cartLen >= 1, JSON.stringify(ghostUi));
+    const ghostBuy = await api("POST", "/v1/billing/checkout", {
+      token: tokenA,
+      body: { plan_id: "live_cloud", books_id: ghost, quota_gb: 10, provider: "mock" },
+    });
+    assert(
+      "unknown shop: the API refuses its checkout",
+      ghostBuy.status >= 400,
+      `${ghostBuy.status} ${JSON.stringify(ghostBuy.json)}`
+    );
 
-    // Sign out from the shop page's own menu: the Books id and the cart go,
-    // and a reload does not bring them back.
+    // Sign out from the shop page's own menu: the shop and the cart go, and
+    // a reload does not bring them back.
     await page.goto(`${SITE}/shop`);
     await sleep(800);
+    // The tab still holds the id it was sent, so the owner picks their shop.
+    await page.evaluate((id) => {
+      const pick = document.getElementById("shop-books-pick");
+      if (!pick || pick.tagName !== "SELECT") throw new Error("no shop picker");
+      pick.value = id;
+      pick.dispatchEvent(new Event("change", { bubbles: true }));
+    }, booksId);
+    await sleep(300);
+    await addLiveCloud(page);
     const beforeOut = await shopFieldAndCart(page);
     assert(
-      "before sign-out the shop shows the tab's Books id and the cart",
-      beforeOut.books === ghost && beforeOut.rows >= 1,
+      "before sign-out the shop shows the account's shop and the cart",
+      beforeOut.books.toLowerCase() === booksId && beforeOut.rows >= 1,
       JSON.stringify(beforeOut)
     );
     const avatar = await waitIn(page, () => !!document.querySelector(".site-auth-avatar"), 80);
@@ -735,13 +737,20 @@ async function main() {
 
     // Sign out on the account page: the shop page shows no Books id and no
     // cart afterwards, also after a reload.
-    await page.goto(`${SITE}/shop?books=${booksId}`);
-    await sleep(600);
+    // Account B's own shop, made the way the app does.
+    const booksB = randomUUID();
+    const ensuredB = await api("POST", "/v1/sync/books", {
+      token: registeredB.token,
+      body: { books_id: booksB, display_name: "Real-API Smoke Shop B" },
+    });
+    assert("register account B's shop", ensuredB.status === 200 || ensuredB.status === 201, String(ensuredB.status));
+    await page.goto(`${SITE}/shop?books=${booksB}`);
+    await sleep(800);
     await addLiveCloud(page);
     const beforeAcctOut = await shopFieldAndCart(page);
     assert(
-      "account B has a Books id and a cart line on the shop",
-      beforeAcctOut.books.toLowerCase() === booksId && beforeAcctOut.rows === 1,
+      "account B has its shop and a cart line on the shop page",
+      beforeAcctOut.books.toLowerCase() === booksB && beforeAcctOut.rows === 1,
       JSON.stringify(beforeAcctOut)
     );
     await page.goto(`${SITE}/account`);
