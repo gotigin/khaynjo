@@ -2762,11 +2762,14 @@ script_mod! {
     // the left, name and price on the cream, as many across as fit.
     // Remove / Unavailable / Restore stay on the card (they are the menu's
     // own actions). Fixed height: Overlay+Fit collapses the list.
+    // 200 tall: a two-line dish name ("Butter Chicken", "Mineral Water")
+    // plus price, stock and the Unavailable button. At 176 the name's
+    // second line ran under the price or pushed the button off the card.
     let MenuCard = View{
-        width: Fill height: 176
+        width: Fill height: 200
         tile := View{
             cursor: MouseCursor.Hand
-            width: Fill height: 176
+            width: Fill height: 200
             flow: Overlay
             RoundedView{
                 width: Fill height: Fill
@@ -2775,7 +2778,7 @@ script_mod! {
                 draw_bg.border_radius: 16.
             }
             View{
-                width: Fill height: 176
+                width: Fill height: 200
                 flow: Right spacing: 0
                 View{
                     width: Fill height: Fill
@@ -2850,7 +2853,7 @@ script_mod! {
                     flow: Down spacing: 2
                     padding: Inset{left: 12. right: 10. top: 10. bottom: 10.}
                     View{
-                        width: Fill height: Fill
+                        width: Fill height: Fit
                         flow: Down spacing: 2
                         name := Label{
                             width: Fill

@@ -854,13 +854,16 @@ fn floor_grid_width(cols: usize, scale: f64) -> f64 {
 }
 
 /// Scale that fills `viewport_w` with `cols` tiles (same aspect), clamped.
+/// Each tile gets its share of the row: dividing the whole row by one tile's
+/// width made every tile row-wide (clamped to the max zoom), so Auto drew
+/// three 490 px tiles in a 1090 px window and cut the last column off.
 fn floor_auto_scale_for(cols: usize, viewport_w: f64) -> f64 {
     let cols = cols.max(1) as f64;
     if !(viewport_w.is_finite() && viewport_w > 1.0) {
         return 1.0;
     }
     let usable = (viewport_w - (cols - 1.0) * FLOOR_TILE_GAP).max(1.0);
-    floor_zoom_clamp(usable / FLOOR_TILE_W)
+    floor_zoom_clamp(usable / cols / FLOOR_TILE_W)
 }
 
 fn floor_effective_scale(auto: bool, zoom: f64, cols: usize, viewport_w: f64) -> f64 {
