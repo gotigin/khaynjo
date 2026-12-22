@@ -2920,3 +2920,103 @@ async fn pg_viewing_a_shop_reads_what_one_screen_shows() {
     let stranger = someone("stranger");
     assert_ne!(api.send("GET", &format!("{v}/items"), Some(stranger.as_str()), None).await.0, 200);
 }
+
+/// 2026-12-22: the owner signed in to the app as a second account and saw
+/// the first account's shop. That came from the device, not the cloud — and
+/// this keeps it so: a live, paid shop with a sale, a photo and WhatsApp on
+/// it answers a second account on every route that names a shop as if it
+/// did not exist, and the shop, its paid year and its data are untouched
+/// afterwards. A route added later that names a shop must join this list.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_second_account_reaches_nothing_of_the_first_accounts_shop() {
+    let (connect, _seen) = stand_in_connect().await;
+    let api = &Api::start_connect(MOCK_BILLING, &connect).await;
+    let (first, second) = (someone("first"), someone("second"));
+    let (first, second) = (first.as_str(), second.as_str());
+    let (shop, b, ids) = live_shop(api, first, 1).await;
+    let dev = ids[0];
+    api.ok("POST", &format!("{b}/lease"), first, Some(json!({ "device_id": dev }))).await;
+    api.ok("POST", &format!("{b}/push"), first, Some(json!({ "device_id": dev, "events": [sale(1)] }))).await;
+    let (status, _, _) =
+        send_bytes(api, "PUT", &format!("{b}/photos/item/p1.webp?device_id={dev}"), first, webp(100)).await;
+    assert_eq!(status, 200, "the first account's photo");
+    let before = api.ok("GET", &format!("{b}/status"), first, None).await;
+    let paid = api.entitlement(first, shop).await;
+    assert!(!paid.is_null(), "the shop is paid");
+
+    // The second account signs in (its own account row) and has a shop of its own.
+    let own = api.shop(second, Some("Second's shop")).await;
+    let list = api.ok("GET", "/v1/sync/books", second, None).await;
+    let listed: Vec<String> = list["books"]
+        .as_array()
+        .or_else(|| list.as_array())
+        .unwrap_or_else(|| panic!("no list: {list}"))
+        .iter()
+        .map(|s| s["books_id"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(listed, vec![own.to_string()], "the second account's list names another's shop");
+
+    let v = format!("/v1/view/books/{shop}");
+    let w = format!("/v1/shops/{shop}/whatsapp");
+    let device = json!({ "device_id": Uuid::new_v4() });
+    let routes: Vec<(&str, String, Option<Value>)> = vec![
+        ("GET", format!("{b}/fingerprint"), None),
+        ("POST", format!("{b}/devices"), Some(device.clone())),
+        ("POST", format!("{b}/lease"), Some(device.clone())),
+        ("POST", format!("{b}/push"), Some(json!({ "device_id": dev, "events": [sale(2)] }))),
+        ("GET", format!("{b}/pull"), None),
+        ("GET", format!("{b}/status"), None),
+        ("POST", format!("{b}/clear"), Some(json!({ "device_id": dev, "sale_ids": ["s1"] }))),
+        ("GET", format!("{b}/photos"), None),
+        ("GET", format!("{b}/photos/item/p1.webp"), None),
+        ("DELETE", format!("{b}/photos/item/p1.webp?device_id={dev}"), None),
+        ("DELETE", format!("{b}/photos?device_id={dev}"), None),
+        ("GET", format!("{v}/shop"), None),
+        ("GET", format!("{v}/sales"), None),
+        ("GET", format!("{v}/bills/s1"), None),
+        ("GET", format!("{v}/items"), None),
+        ("GET", w.clone(), None),
+        ("POST", format!("{w}/link"), None),
+        ("DELETE", w.clone(), None),
+        (
+            "POST",
+            format!("{w}/bill"),
+            Some(json!({ "request_id": "r1", "to": "919800000001", "bill_no": "B-1", "shop_name": "", "pdf_base64": "JVBERi0xLjQK" })),
+        ),
+        ("GET", format!("{w}/sends"), None),
+        ("DELETE", b.clone(), None),
+    ];
+    for (method, path, body) in &routes {
+        refused(
+            &format!("second account: {method} {path}"),
+            api.send(method, path, Some(second), body.clone()).await,
+            404,
+            "books_not_found",
+        );
+    }
+    let (status, _, _) = send_bytes(api, "PUT", &format!("{b}/photos/item/p2.webp?device_id={dev}"), second, webp(100)).await;
+    assert_eq!(status, 404, "the second account wrote a photo");
+    refused(
+        "second account registers the shop",
+        api.ensure(second, shop, json!("Mine now")).await,
+        409,
+        "books_other_account",
+    );
+    refused(
+        "second account buys for the shop",
+        api.send("POST", "/v1/billing/checkout", Some(second), Some(json!({ "plan_id": "live_cloud", "books_id": shop }))).await,
+        400,
+        "books_other_account",
+    );
+
+    // The first account's shop is as it was: owner, name, paid year, data, photo.
+    assert_eq!(db::book_owner(&api.pool, shop).await.unwrap(), Some(api.account_id(first).await));
+    let after = api.ok("GET", &format!("{b}/status"), first, None).await;
+    assert_eq!(after["event_count"], before["event_count"], "{before} → {after}");
+    assert_eq!(after["display_name"], before["display_name"]);
+    assert_eq!(api.entitlement(first, shop).await, paid, "the paid year moved");
+    let (status, body, _) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), first, vec![]).await;
+    assert_eq!((status, body.len()), (200, 100), "the first account's photo is gone");
+    assert_eq!(api.shop_row(shop).await.0.as_deref(), Some("Shop"));
+}
