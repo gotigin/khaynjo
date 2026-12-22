@@ -846,8 +846,27 @@ const AGENT_ROLE_LABEL = {
   sales_and_support: () => T("acct_agent_role_sales_and_support", "Sales & Support"),
 };
 
+/** Where the agent card sits on the page when no checkout waits on it. */
+let agentCardHome = null;
+
+/** A checkout waits on the agent card: it is the next step, so it goes to
+ * the top of the signed-in page (below the account card would leave it
+ * halfway down, after the shop and offer cards). */
+function showAgentGateAtTop() {
+  const card = els.cardAgent;
+  const page = card?.parentElement;
+  if (!card || !page) return;
+  if (!agentCardHome) agentCardHome = { page, next: card.nextElementSibling };
+  page.insertBefore(card, page.firstElementChild);
+  card.hidden = false;
+  card.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
 function hideAgentGate() {
   if (els.cardAgent) els.cardAgent.hidden = true;
+  if (els.cardAgent && agentCardHome) {
+    agentCardHome.page.insertBefore(els.cardAgent, agentCardHome.next);
+  }
   agentGate = null;
   agentLookup = null;
   agentSelectedRole = "";
@@ -1073,8 +1092,7 @@ async function autoCheckout(user, markedLine) {
     }
     hideAgentGate();
     agentGate = { user, line, provider, markedLine: line };
-    els.cardAgent.hidden = false;
-    els.cardAgent.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    showAgentGateAtTop();
   } catch (err) {
     // The raw error is for developers (console); the customer reads it in
     // their language.

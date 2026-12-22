@@ -155,41 +155,49 @@ pub async fn ensure_account(
     }
 
     let account_id = Uuid::new_v4();
-    let username = unique_username(pool, claims).await?;
-    let mut tx = pool.begin().await?;
-
     // Two first requests of a new sign-in may race here (the website reads
-    // the account and its shops side by side): the second one finds the row
-    // the first made instead of failing on the unique firebase_uid.
-    let inserted = sqlx::query(
-        r#"
-        INSERT INTO accounts (
-            account_id, firebase_uid, username, email, phone, display_name,
-            product_code, auth_issuer
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-        ON CONFLICT (firebase_uid) DO NOTHING
-        "#,
-    )
-    .bind(account_id)
-    .bind(&claims.uid)
-    .bind(&username)
-    .bind(&claims.email)
-    .bind(&claims.phone)
-    .bind(&claims.name)
-    .bind(product_code)
-    .bind(auth_issuer)
-    .execute(&mut *tx)
-    .await?;
-    if inserted.rows_affected() == 0 {
+    // the account and its shops side by side). Both pick the same free
+    // username, so the loser hits either the unique firebase_uid or the
+    // unique username. Either way it takes the row the winner made; only a
+    // username taken by someone else makes it pick again.
+    let mut attempt = 0;
+    let (mut tx, username) = loop {
+        attempt += 1;
+        let username = unique_username(pool, claims).await?;
+        let mut tx = pool.begin().await?;
+        let inserted = sqlx::query(
+            r#"
+            INSERT INTO accounts (
+                account_id, firebase_uid, username, email, phone, display_name,
+                product_code, auth_issuer
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            ON CONFLICT DO NOTHING
+            "#,
+        )
+        .bind(account_id)
+        .bind(&claims.uid)
+        .bind(&username)
+        .bind(&claims.email)
+        .bind(&claims.phone)
+        .bind(&claims.name)
+        .bind(product_code)
+        .bind(auth_issuer)
+        .execute(&mut *tx)
+        .await?;
+        if inserted.rows_affected() == 1 {
+            break (tx, username);
+        }
         tx.rollback().await?;
-        let existing = find_by_firebase_uid(pool, &claims.uid)
-            .await?
-            .ok_or(sqlx::Error::RowNotFound)?;
-        return Ok(Account {
-            email_verified_hint: claims.email_verified,
-            ..existing
-        });
-    }
+        if let Some(existing) = find_by_firebase_uid(pool, &claims.uid).await? {
+            return Ok(Account {
+                email_verified_hint: claims.email_verified,
+                ..existing
+            });
+        }
+        if attempt >= 5 {
+            return Err(sqlx::Error::RowNotFound);
+        }
+    };
 
     sqlx::query(
         r#"
