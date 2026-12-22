@@ -3053,6 +3053,53 @@ fn en(key: &str) -> String {
         "msg_wa_link_opened" => "WhatsApp sign-up opened in your browser. Finish there, then tap Check again.",
         "msg_wa_disconnected" => "WhatsApp disconnected",
         "msg_wa_busy" => "WhatsApp is busy. Try again in a moment.",
+        "bw_name" => "Name",
+        "bw_bill_no" => "Bill No.",
+        "bw_date" => "Date",
+        "bw_cashier" => "Cashier",
+        "bw_table" => "Table",
+        "bw_item" => "Item",
+        "bw_qty" => "Qty.",
+        "bw_price" => "Price",
+        "bw_amount" => "Amount",
+        "bw_total_qty" => "Total Qty",
+        "bw_sub_total" => "Sub Total",
+        "bw_grand_total" => "Grand Total",
+        "bw_total" => "Total",
+        "bw_thanks" => "Thanks",
+        "bw_tax_invoice" => "TAX INVOICE",
+        "bw_cash_memo" => "CASH MEMO",
+        "bw_fssai" => "FSSAI Lic. No: {no}",
+        "bw_invoice_no" => "Invoice no: {no}",
+        "bw_phone" => "Phone: {phone}",
+        "bw_type" => "Bill type: {kind}",
+        "bw_order" => "Order: {kind}",
+        "bw_counter" => "Counter",
+        "bw_dine_in" => "Dine-in",
+        "bw_takeaway" => "Takeaway",
+        "bw_delivery" => "Delivery",
+        "bw_lane_tax_invoice" => "Tax invoice",
+        "bw_lane_cash_memo" => "Cash memo",
+        "bw_applied" => "Applied",
+        "bw_round" => "Round",
+        "bw_taxable_value" => "Taxable value",
+        "bw_subtotal" => "Subtotal",
+        "bw_service" => "Service",
+        "bw_tax_inclusive" => "({tax} inclusive)",
+        "bw_discount" => "Discount −{amount} ({reason})",
+        "bw_paid_change" => "Paid {paid} · Change {change}",
+        "bw_tip" => "Tip {amount} (thank you)",
+        "bw_upi" => "UPI: {vpa}",
+        "bw_scheme" => "Scheme: {name}",
+        "bw_end" => "— End of invoice —",
+        "bw_pay_cash" => "Cash",
+        "bw_pay_card" => "Card",
+        "bw_pay_bank" => "Bank",
+        "bw_pay_credit" => "Credit",
+        "bw_pay_split" => "Split Cash+{digital}",
+        "bw_nc" => "NC",
+        "bw_tax_in_total" => "{tax} inclusive in this total",
+        "bw_tax_plus_charges" => "{tax} exclusive + charges",
         _ => key,
     }
     .into()
@@ -3091,6 +3138,17 @@ pub fn t(lang: &str, key: &str) -> String {
         en(key)
     };
     rtl_locale_text(lang, text)
+}
+
+/// A word printed on the bill (`bw_*` keys) in `lang`, with `{name}`
+/// holes filled from `vars`. No direction marks: the bill puts its own on
+/// each line (print_share's `rtl`).
+pub fn bill_word(lang: &str, key: &str, vars: &[(&str, &str)]) -> String {
+    let mut text = translated(lang, key).map(str::to_string).unwrap_or_else(|| en(key));
+    for (name, value) in vars {
+        text = text.replace(&format!("{{{name}}}"), value);
+    }
+    text
 }
 
 fn translated(lang: &str, key: &str) -> Option<&'static str> {

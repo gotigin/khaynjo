@@ -2717,6 +2717,41 @@ fn default_bill_header_amount() -> String {
 
 const BILL_HEADER_LABEL_MAX: usize = 24;
 
+/// `fmt` with its built-in words in `lang` (the shop's language): each
+/// label still blank or still the product's English default reads in that
+/// language; a label the shop typed stays exactly as typed.
+pub fn bill_in_language(fmt: &BillSlipFormat, lang: &str) -> BillSlipFormat {
+    let mut out = fmt.clone();
+    if lang == "en" {
+        return out;
+    }
+    let word = |key: &str| crate::locale::bill_word(lang, key, &[]);
+    let pick = |label: &mut String, english: &[&str], key: &str| {
+        let typed = label.trim();
+        if typed.is_empty() || english.contains(&typed) {
+            *label = word(key);
+        }
+    };
+    pick(&mut out.label_customer, &["Name"], "bw_name");
+    pick(&mut out.label_bill_no, &["Bill No.", "Bill No"], "bw_bill_no");
+    pick(&mut out.label_time, &["Date"], "bw_date");
+    pick(&mut out.label_cashier, &["Cashier"], "bw_cashier");
+    pick(&mut out.label_table, &["Table"], "bw_table");
+    pick(&mut out.item_header_item, &["Item"], "bw_item");
+    pick(&mut out.item_header_qty, &["Qty.", "Qty"], "bw_qty");
+    pick(&mut out.item_header_price, &["Price"], "bw_price");
+    pick(&mut out.item_header_amount, &["Amount"], "bw_amount");
+    pick(&mut out.total_qty_label, &["Total Qty"], "bw_total_qty");
+    pick(&mut out.total_subtotal_label, &["Sub Total"], "bw_sub_total");
+    pick(&mut out.total_grand_label, &["Grand Total"], "bw_grand_total");
+    pick(&mut out.total_paid_label, &["Total"], "bw_total");
+    // A blank footer prints nothing; only the product's "Thanks" turns.
+    if out.footer.trim() == "Thanks" {
+        out.footer = word("bw_thanks");
+    }
+    out
+}
+
 fn scrub_bill_header_label(raw: &str, fallback: &str) -> String {
     let t: String = raw.chars().take(BILL_HEADER_LABEL_MAX).collect();
     let t = t.trim().to_string();
