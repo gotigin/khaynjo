@@ -396,6 +396,39 @@ choose_icon	Veldu táknmynd
 choose_logo	Veldu lógó
 clear_icon	Hreinsa tákn
 clear_photo	Hreinsa mynd
+fp_from_device	Úr tækinu mínu
+fp_food_photos	Matarmyndir
+fp_help	Myndir af 1.459 réttum í appinu: ekkert net þarf. Ýttu á eina til að setja hana á þessa vöru; hún verður mynd verslunarinnar þinnar.
+fp_search	Leita í matarmyndum
+fp_all	Allar
+fp_none	Engin mynd passar. Reyndu annað orð eða flokk.
+fp_close	Loka matarmyndum
+fp_picked	Mynd valin: {name}. Vistaðu vöruna til að halda henni.
+fp_cat_indian_mains	Indverskir aðalréttir
+fp_cat_indian_breads	Indversk brauð
+fp_cat_indian_rice	Hrísgrjón og biryani
+fp_cat_south_indian	Suður-indverskt
+fp_cat_street_food_chaat	Götumatur og chaat
+fp_cat_snacks	Smáréttir
+fp_cat_indo_chinese	Indó-kínverskt
+fp_cat_indian_sweets	Indverskt sælgæti
+fp_cat_breakfast	Morgunmatur
+fp_cat_hot_beverages	Heitir drykkir
+fp_cat_cold_beverages	Kaldir drykkir
+fp_cat_bakery_cafe	Bakarí og kaffihús
+fp_cat_desserts	Eftirréttir
+fp_cat_ice_cream	Ís
+fp_cat_fast_food	Skyndibiti
+fp_cat_pizza_pasta	Pítsa og pasta
+fp_cat_soups_salads	Súpur og salöt
+fp_cat_sides_dips	Meðlæti og ídýfur
+fp_cat_chinese	Kínverskt
+fp_cat_thai_asian	Taílenskt og asískt
+fp_cat_japanese	Japanskt
+fp_cat_continental	Meginlandsréttir
+fp_cat_mexican	Mexíkóskt
+fp_cat_middle_eastern	Mið-Austurlönd
+fp_cat_bar	Bar og kokteilar
 copy_day_book_csv	Afrita dagbók CSV
 copy_day_close	Afrita dagslok
 copy_items_csv	Afrita valmyndaratriði CSV
@@ -902,7 +935,7 @@ set_owner_pin	EIGANDI SETJA PIN
 enter_owner_passcode	Sláðu inn LYKILORÐ EIGANDA
 enter_staff_passcode	Sláðu inn LYKILÓÐ STARFSINS
 pin_hint_choose	Veldu 4–12 tölustafi · Sláðu inn eða Aflæsa til að vista
-pin_hint_new	Nýr 4–12 stafa eigandi PIN · Sláðu inn eða opnaðu
+pin_hint_new	Nýr 4–12 stafa eigandi PIN · Sláðu inn eða Vista
 pin_hint_shop_code	Verslaðu tæki · pörunarkóði {}
 pin_hint_books	Þetta tæki heldur bókhaldinu
 pin_hint_paired	Auka þar til parað - opnaðu til að selja
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Opna ljósmyndaval…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Paraðu þennan aukakassa fyrst við búðartækið
 msg_payment_qr_cleared	Greiðslu QR hreinsaður
+msg_no_file_chooser_on_this_computer	Enginn skráarvalari á þessari tölvu. Settu upp zenity eða notaðu matarmyndirnar.
 msg_photo_selected	Mynd valin: {file}
 msg_pick_a_category_first	Veldu fyrst flokk
 msg_pick_a_party_first_parties	Veldu fyrst aðila (flipinn «Aðilar»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Verslunin er komin aftur úr Khaynjo Cloud: {n} breyting(
 msg_cloud_restore_other_device	Þessi verslun er enn opin í öðru tæki. Þar til það tæki hættir tekur þetta aðeins við breytingum þess.
 msg_cloud_restore_downloading	Sæki verslunina úr Khaynjo Cloud…
 msg_cloud_restore_has_books	Þessi verslun er þegar með eigin bækur hér, svo ekki er hægt að endurheimta aðra verslun inn í hana.
+cloud_other_accounts_shop	Þessi verslun tilheyrir {owner}. Þú skráðir þig inn sem {user}, svo engu var breytt hér. Til að opna verslun fyrir {user}: {back}, síðan {create} eða {restore}.
+cloud_another_account	öðrum Khaynjo-reikningi
+msg_cloud_link_dropped	Skýjaafrit þessarar verslunar tilheyrir öðrum Khaynjo-reikningi, svo verslunin var aftengd {user}. Engu var breytt í versluninni.
+msg_cloud_other_accounts_copy	Skýjaafrit þessarar verslunar tilheyrir öðrum Khaynjo-reikningi, svo ekkert var afritað.
 cloud_copy_heading	Afrit í skýinu
 cloud_copy_help	Aðeins eigandi, á Server verslunarinnar. Þetta breytir aðeins afritinu í skýinu; þetta tæki geymir allt. Að hreinsa sögu fjarlægir sölu, bókhald og birgðahreyfingar fyrir dagsetninguna og heldur upphafsstöðu birgða og skulda. Skattalög geta krafist þess að gögn séu geymd í mörg ár (á Indlandi oftast 6–8): taktu fyrst öryggisafrit.
 cloud_clear_date_ph	Hreinsa skýjasögu fyrir (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} ekki innifalinn + gjöld
 till_customer_ph	Nafn viðskiptavinar
 till_customers_none_yet	Engir vistaðir viðskiptavinir enn — sláðu inn nafn hér að ofan.
 till_customers_tap_pick	Ýttu á Veldu til að nota vistaðan viðskiptavin.
+mark_unavailable	Merkja sem ekki fáanlegt
+msg_counter_order_back	Ókláruð afgreiðslupöntun þín er komin aftur
+recent_activity	Nýleg virkni
+recent_activity_none	Ekkert enn
+act_bill_paid	Reikningur greiddur
+act_bill_cancelled	Reikningur ógiltur
+act_refund	Endurgreiðsla
+act_bill_changed	Reikningi breytt
+act_bill_printed	Reikningur prentaður
+act_kot_sent	Sent í eldhús
+act_kot_changed	Eldhúsmiði uppfærður
+act_dish_added	Rétti bætt við
+act_dish_removed	Réttur fjarlægður
+act_menu_changed	Matseðli breytt
+act_signed_in	Innskráð
+act_pin_changed	PIN eða lykilorð stillt
+act_staff_changed	Starfsfólki breytt
+act_table_changed	Borðpöntun uppfærð
+act_stock_changed	Birgðum breytt
+act_day_closed	Degi lokað
+act_money	Fé skráð
+act_rewards	Punktar, veski eða gjafabréf
+act_bookings	Bókun uppfærð
+act_history_cleared	Gömul saga hreinsuð
+act_settings	Stillingum breytt
+act_other	Önnur breyting

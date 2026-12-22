@@ -396,6 +396,39 @@ choose_icon	Khetha isithonjana
 choose_logo	Khetha ilogo
 clear_icon	Sula isithonjana
 clear_photo	Sula isithombe
+fp_from_device	Kusuka kudivayisi yami
+fp_food_photos	Izithombe zokudla
+fp_help	Izithombe zokudla oku-1,459 zikule app: akudingeki i-inthanethi. Thepha esisodwa ukusibeka kule nto; siba yisithombe sesitolo sakho.
+fp_search	Sesha izithombe zokudla
+fp_all	Konke
+fp_none	Asikho isithombe esifanayo. Zama elinye igama noma isigaba.
+fp_close	Vala izithombe zokudla
+fp_picked	Isithombe sikhethiwe: {name}. Londoloza into ukuze usigcine.
+fp_cat_indian_mains	Ukudla okukhulu kwaseNdiya
+fp_cat_indian_breads	Isinkwa saseNdiya
+fp_cat_indian_rice	Irayisi ne-biryani
+fp_cat_south_indian	INingizimu yeNdiya
+fp_cat_street_food_chaat	Ukudla kwasemgwaqweni ne-chaat
+fp_cat_snacks	Okudla okulula
+fp_cat_indo_chinese	I-Indo-Chinese
+fp_cat_indian_sweets	Amaswidi aseNdiya
+fp_cat_breakfast	Ibhulakufesi
+fp_cat_hot_beverages	Iziphuzo ezishisayo
+fp_cat_cold_beverages	Iziphuzo ezibandayo
+fp_cat_bakery_cafe	Ibhikawozi nekhefi
+fp_cat_desserts	Uphudingi
+fp_cat_ice_cream	Ayisikhilimu
+fp_cat_fast_food	Ukudla okusheshayo
+fp_cat_pizza_pasta	I-pizza ne-pasta
+fp_cat_soups_salads	Isobho nesaladi
+fp_cat_sides_dips	Okuhambisanayo namadiphu
+fp_cat_chinese	Okwamashayina
+fp_cat_thai_asian	Okwase-Thai nase-Asia
+fp_cat_japanese	Okwase-Japan
+fp_cat_continental	Okwase-Yurophu
+fp_cat_mexican	Okwase-Mexico
+fp_cat_middle_eastern	Okwase-Middle East
+fp_cat_bar	I-bha nama-cocktail
 copy_day_book_csv	Kopisha ileja yosuku CSV
 copy_day_close	Kopisha usuku lokuvala
 copy_items_csv	Kopisha izimpahla CSV
@@ -901,8 +934,8 @@ locked_word	Kukhiyiwe
 set_owner_pin	ISETHA UMNIKAZI PIN
 enter_owner_passcode	FAKA IKHODI YOKUDLULA YOMNIKAZI
 enter_staff_passcode	FAKA IKHODI YOKUDLULA YABASEBENZI
-pin_hint_choose	Khetha amadijithi angu-4–12 · Faka noma Vula ukuze ugcine
-pin_hint_new	Umnikazi omusha wamadijithi angu-4–12 PIN · Ngena noma Vula
+pin_hint_choose	Khetha amadijithi angu-4–12 · Ngena noma Londoloza
+pin_hint_new	Umnikazi omusha wamadijithi angu-4–12 PIN · Ngena noma Londoloza
 pin_hint_shop_code	Thenga idivayisi · ikhodi yokumatanisa {}
 pin_hint_books	Le divayisi iphethe amaleja
 pin_hint_paired	Irejista yemali eyengeziwe ibhanqiwe — vula ukuze udayise
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Kuvulwa isikhethi sezithombe…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Qala ngokumatanisa leli rejista lemali elengeziwe nedivayisi yesitolo
 msg_payment_qr_cleared	I-QR yokukhokha isusiwe
+msg_no_file_chooser_on_this_computer	Ayikho into yokukhetha amafayela kule khompyutha. Faka i-zenity, noma usebenzise izithombe zokudla.
 msg_photo_selected	Isithombe sikhethiwe: {file}
 msg_pick_a_category_first	Khetha isigaba kuqala
 msg_pick_a_party_first_parties	Khetha uhlangothi kuqala (ithebhu ethi «Izinhlangothi»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Isitolo sibuyile ku-Khaynjo Cloud: kulandwe izinguquko ez
 msg_cloud_restore_other_device	Lesi sitolo sisavuliwe kwenye idivayisi. Kuze kube yilapho leyo divayisi ima, le yamukela izinguquko zayo kuphela.
 msg_cloud_restore_downloading	Ilanda isitolo ku-Khaynjo Cloud…
 msg_cloud_restore_has_books	Lesi sitolo sesivele sinezincwadi zaso lapha, ngakho esinye isitolo asikwazi ukubuyiselwa kuso.
+cloud_other_accounts_shop	Lesi sitolo ngesika-{owner}. Ungene njengo-{user}, ngakho akukho okushintshile lapha. Ukuze uvule isitolo sika-{user}: {back}, bese {create} noma {restore}.
+cloud_another_account	enye i-akhawunti ye-Khaynjo
+msg_cloud_link_dropped	Ikhophi yefu yalesi sitolo ingeyenye i-akhawunti ye-Khaynjo, ngakho isitolo sinqanyuliwe ku-{user}. Akukho okushintshile esitolo.
+msg_cloud_other_accounts_copy	Ikhophi yefu yalesi sitolo ingeyenye i-akhawunti ye-Khaynjo, ngakho akukho okulondoloziwe.
 cloud_copy_heading	Ikhophi esemafini
 cloud_copy_help	UMnikazi kuphela, ku-Server yesitolo. Lezi zishintsha ikhophi esemafini kuphela; le divayisi igcina konke. Ukusula umlando kususa ukuthengisa, izincwadi zama-akhawunti nokuhamba kwempahla ngaphambi kosuku futhi kugcina amabhalansi okuqala empahla nezikweletu. Umthetho wentela ungadinga ukuthi amarekhodi agcinwe iminyaka (eNdiya ngokuvamile 6–8): qala wenze ikhophi yokulondoloza.
 cloud_clear_date_ph	Sula umlando wamafu ngaphambi kuka (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} akufakiwe + izindleko
 till_customer_ph	Igama lekhasimende
 till_customers_none_yet	Awekho amakhasimende agciniwe okwamanje — thayipha igama ngenhla.
 till_customers_tap_pick	Thepha u-Khetha ukuze usebenzise ikhasimende eligciniwe.
+mark_unavailable	Maka njengokungatholakali
+msg_counter_order_back	I-oda yakho yekhawunta engaqediwe ibuyile
+recent_activity	Umsebenzi wakamuva
+recent_activity_none	Akukabi khona lutho
+act_bill_paid	Isikweletu sikhokhiwe
+act_bill_cancelled	Isikweletu sikhanseliwe
+act_refund	Imbuyiselo
+act_bill_changed	Isikweletu sishintshiwe
+act_bill_printed	Isikweletu siphrintiwe
+act_kot_sent	Kuthunyelwe ekhishini
+act_kot_changed	Ithikithi lasekhishini libuyekeziwe
+act_dish_added	Isidlo sengeziwe
+act_dish_removed	Isidlo sisusiwe
+act_menu_changed	Imenyu ishintshiwe
+act_signed_in	Ungenile
+act_pin_changed	I-PIN noma iphasiwedi isethiwe
+act_staff_changed	Abasebenzi bashintshiwe
+act_table_changed	I-oda yetafula ibuyekeziwe
+act_stock_changed	Isitoko sishintshiwe
+act_day_closed	Usuku luvaliwe
+act_money	Imali ibhaliwe
+act_rewards	Amaphuzu, isikhwama noma ivawusha
+act_bookings	Ukubhukha kubuyekeziwe
+act_history_cleared	Umlando omdala usuliwe
+act_settings	Izilungiselelo zishintshiwe
+act_other	Olunye ushintsho

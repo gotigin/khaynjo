@@ -396,6 +396,39 @@ choose_icon	Alege pictograma
 choose_logo	Alege sigla
 clear_icon	Golește pictograma
 clear_photo	Golește poza
+fp_from_device	De pe dispozitivul meu
+fp_food_photos	Fotografii cu mâncare
+fp_help	Fotografii cu 1.459 de feluri, în aplicație: nu e nevoie de internet. Atingeți una ca s-o puneți pe acest produs; devine fotografia magazinului dvs.
+fp_search	Căutați fotografii cu mâncare
+fp_all	Toate
+fp_none	Nicio fotografie nu se potrivește. Încercați alt cuvânt sau altă categorie.
+fp_close	Închideți fotografiile cu mâncare
+fp_picked	Fotografie aleasă: {name}. Salvați produsul ca s-o păstrați.
+fp_cat_indian_mains	Feluri principale indiene
+fp_cat_indian_breads	Pâini indiene
+fp_cat_indian_rice	Orez și biryani
+fp_cat_south_indian	Sud-indian
+fp_cat_street_food_chaat	Mâncare stradală și chaat
+fp_cat_snacks	Gustări
+fp_cat_indo_chinese	Indo-chinezesc
+fp_cat_indian_sweets	Dulciuri indiene
+fp_cat_breakfast	Mic dejun
+fp_cat_hot_beverages	Băuturi calde
+fp_cat_cold_beverages	Băuturi reci
+fp_cat_bakery_cafe	Brutărie și cafenea
+fp_cat_desserts	Deserturi
+fp_cat_ice_cream	Înghețată
+fp_cat_fast_food	Fast-food
+fp_cat_pizza_pasta	Pizza și paste
+fp_cat_soups_salads	Supe și salate
+fp_cat_sides_dips	Garnituri și sosuri
+fp_cat_chinese	Chinezesc
+fp_cat_thai_asian	Thailandez și asiatic
+fp_cat_japanese	Japonez
+fp_cat_continental	Continental
+fp_cat_mexican	Mexican
+fp_cat_middle_eastern	Orientul Mijlociu
+fp_cat_bar	Bar și cocktailuri
 copy_day_book_csv	Copiază jurnalul zilei CSV
 copy_day_close	Copiază închiderea de zi
 copy_items_csv	Copiază articolele CSV
@@ -901,8 +934,8 @@ locked_word	Blocat
 set_owner_pin	SETEAZĂ PIN PROPRIETAR
 enter_owner_passcode	INTRODU CODUL PROPRIETARULUI
 enter_staff_passcode	INTRODU CODUL PERSONALULUI
-pin_hint_choose	Alege 4–12 cifre · Enter sau Deblochează pentru salvare
-pin_hint_new	PIN Proprietar nou de 4–12 cifre · Enter sau Deblochează
+pin_hint_choose	Alege 4–12 cifre · Enter sau Salvează
+pin_hint_new	PIN Proprietar nou de 4–12 cifre · Enter sau Salvează
 pin_hint_shop_code	Dispozitivul localului · cod de împerechere {}
 pin_hint_books	Acest dispozitiv ține cărțile
 pin_hint_paired	Casă suplimentară împerecheată — deblochează ca să vinzi
@@ -954,7 +987,7 @@ starting_pin_ph	PIN de început (4–12 cifre)
 station_name_ph	Nume stație (ex. Tandoor, Friteuză, Rece)
 station_new_ph	Stație de bucătărie (opțional, ex. Tandoor — se creează dacă e nouă)
 table_name_ph	Nume masă (ex. Terasă 1, Tejghea 2)
-tax_rate_ph	Nume cotă sau % — Standard, Redus, 0, 5, 12, 18, 20
+tax_rate_ph	Nume cotă sau % — 5, 18
 to_code_ph	Către cod (kg)
 uncleared_no_ph	Necompensat nr. deasupra
 unit_cost_ph	Cost unitar
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Se deschide selectorul de fotografii…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Împerechează mai întâi această casă suplimentară cu dispozitivul localului
 msg_payment_qr_cleared	Codul QR de plată a fost șters
+msg_no_file_chooser_on_this_computer	Pe acest computer nu există selector de fișiere. Instalați zenity sau folosiți fotografiile cu mâncare.
 msg_photo_selected	Fotografie selectată: {file}
 msg_pick_a_category_first	Alege mai întâi o categorie
 msg_pick_a_party_first_parties	Alege mai întâi un partener (fila «Parteneri»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Magazinul a revenit din Khaynjo Cloud: {n} modificare/mod
 msg_cloud_restore_other_device	Acest magazin este încă deschis pe alt dispozitiv. Până când acel dispozitiv se oprește, acesta doar îi primește modificările.
 msg_cloud_restore_downloading	Se descarcă magazinul din Khaynjo Cloud…
 msg_cloud_restore_has_books	Acest magazin are deja propriile registre aici, deci nu se poate restaura alt magazin în el.
+cloud_other_accounts_shop	Acest magazin aparține contului {owner}. V-ați conectat ca {user}, așa că nu s-a schimbat nimic aici. Pentru a deschide un magazin pentru {user}: {back}, apoi {create} sau {restore}.
+cloud_another_account	alt cont Khaynjo
+msg_cloud_link_dropped	Copia din cloud a acestui magazin aparține altui cont Khaynjo, așa că magazinul a fost dezlegat de {user}. Nu s-a schimbat nimic în magazin.
+msg_cloud_other_accounts_copy	Copia din cloud a acestui magazin aparține altui cont Khaynjo, așa că nu s-a salvat nimic.
 cloud_copy_heading	Copia din cloud
 cloud_copy_help	Doar proprietarul, pe Server-ul magazinului. Acestea schimbă doar copia din cloud; acest dispozitiv păstrează totul. Ștergerea istoricului elimină vânzările, registrele și mișcările de stoc dinainte de dată și păstrează soldurile inițiale pentru stoc și datorii. Legea fiscală poate cere păstrarea evidențelor ani de zile (în India de obicei 6–8): faceți mai întâi o copie de rezervă.
 cloud_clear_date_ph	Șterge istoricul din cloud dinainte de (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	Fără {tax} + taxe
 till_customer_ph	Numele clientului
 till_customers_none_yet	Încă nu există clienți salvați — introduceți un nume mai sus.
 till_customers_tap_pick	Atingeți Alege pentru a folosi un client salvat.
+mark_unavailable	Marchează ca indisponibil
+msg_counter_order_back	Comanda ta neterminată de la tejghea a revenit
+recent_activity	Activitate recentă
+recent_activity_none	Nimic încă
+act_bill_paid	Notă plătită
+act_bill_cancelled	Notă anulată
+act_refund	Rambursare
+act_bill_changed	Notă modificată
+act_bill_printed	Notă tipărită
+act_kot_sent	Trimis la bucătărie
+act_kot_changed	Bon de bucătărie actualizat
+act_dish_added	Preparat adăugat
+act_dish_removed	Preparat eliminat
+act_menu_changed	Meniu modificat
+act_signed_in	Autentificat
+act_pin_changed	PIN sau parolă setate
+act_staff_changed	Personal modificat
+act_table_changed	Comanda mesei actualizată
+act_stock_changed	Stoc modificat
+act_day_closed	Zi închisă
+act_money	Bani înregistrați
+act_rewards	Puncte, portofel sau voucher
+act_bookings	Rezervare actualizată
+act_history_cleared	Istoric vechi șters
+act_settings	Setări modificate
+act_other	Altă modificare

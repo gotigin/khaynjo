@@ -73,6 +73,10 @@ pub struct CatchUpReport {
     /// fetched. The cloud's own sentence, for a screen that already showed
     /// the refusal; the sync loop shows nothing new for it.
     pub other_account: Option<String>,
+    /// The shop was linked to the account this round spoke for, and the
+    /// cloud keeps it under another: the link and the session beside the
+    /// books were dropped (`drop_link_the_cloud_refused`). Said once.
+    pub link_dropped: bool,
     pub freshness: Option<SyncFreshness>,
     /// Photos sent, deleted and fetched this round (`cloud_photos`).
     pub photos: crate::cloud_photos::PhotoReport,
@@ -135,6 +139,43 @@ pub fn not_entitled(err: &cloud_api::CloudError) -> Option<NotEntitled> {
 /// § Error codes). Relinking the shop locally does not move it there.
 pub fn other_account(err: &cloud_api::CloudError) -> bool {
     err.http == 409 && err.code == "books_other_account"
+}
+
+/// The shop's link was dropped because its cloud copy is another account's
+/// (`msg_cloud_link_dropped`).
+pub const MSG_LINK_DROPPED: &str = "This shop's cloud copy belongs to another Khaynjo account, so the shop was unlinked from {user}. Nothing in the shop was changed.";
+/// What a sync round says when the cloud keeps the shop under another
+/// account and the link stays (`msg_cloud_other_accounts_copy`).
+pub const MSG_OTHER_ACCOUNTS_COPY: &str = "This shop's cloud copy belongs to another Khaynjo account, so nothing was backed up.";
+
+/// The cloud refused this shop to the account `id_token` speaks for (409
+/// `books_other_account`). Note the refusal beside the books, so that
+/// account cannot link the shop again (`cloud_auth::ShopOwnership`), and
+/// when the shop is linked to that very account — an older build relinked
+/// a shop when another account signed in at its lock screen — drop the
+/// link and its session: nothing more is sent or fetched under it, and the
+/// account the cloud keeps the shop under can put the link back. The
+/// shop's own data is never touched.
+fn drop_link_the_cloud_refused(store: &Store, id_token: &str, report: &mut CatchUpReport) -> Result<(), String> {
+    let Some((uid, email)) = crate::cloud_auth::token_identity(id_token) else {
+        report.other_account = Some(MSG_OTHER_ACCOUNTS_COPY.into());
+        return Ok(());
+    };
+    store.note_cloud_refusal(&uid)?;
+    let linked = store.cloud_firebase_uid()?.unwrap_or_default();
+    if linked.trim() != uid {
+        report.other_account = Some(MSG_OTHER_ACCOUNTS_COPY.into());
+        return Ok(());
+    }
+    let user = email
+        .or(store.cloud_email()?)
+        .or(store.cloud_username()?)
+        .unwrap_or_else(|| uid.clone());
+    crate::cloud_auth::clear_session(store.db_path());
+    store.clear_cloud_account_meta()?;
+    report.link_dropped = true;
+    report.other_account = Some(MSG_LINK_DROPPED.replace("{user}", &user));
+    Ok(())
 }
 
 /// End a round on a cloud refusal: "this shop has no live cloud" and "this
@@ -206,8 +247,18 @@ pub fn bilateral_catch_up(
     // settles it: a state, asked again later (review 2026-12-06, item 47).
     let ensured = match cloud_api::sync_ensure_book(id_token, &books_id, name) {
         Ok(ensured) => ensured,
+        Err(e) if other_account(&e) => {
+            let mut report = refused(store, report, e)?;
+            drop_link_the_cloud_refused(store, id_token, &mut report)?;
+            return Ok(report);
+        }
         Err(e) => return refused(store, report, e),
     };
+    // The cloud keeps the shop under this account: no other account may
+    // link it here (`cloud_auth::ShopOwnership`).
+    if let Some((uid, email)) = crate::cloud_auth::token_identity(id_token) {
+        store.note_cloud_owner(&uid, email.as_deref())?;
+    }
     let books_id = ensured.books_id;
     cloud_api::sync_register_device(id_token, &books_id, &device_id, None)?;
 
@@ -746,6 +797,64 @@ mod not_entitled_tests {
         }
         drop(store);
         let _ = std::fs::remove_file(path);
+    }
+
+    /// 2026-12-22: an older build linked the first account's shop to a
+    /// second account. The cloud refuses the second account (409); the round
+    /// drops that wrong link and its session and notes the refusal, so the
+    /// second account cannot link it again — and touches nothing else. A
+    /// refusal for an account the shop is not linked to leaves the link.
+    #[test]
+    fn a_link_the_cloud_refuses_is_dropped_and_the_shop_kept() {
+        let path = crate::test_dirs::run_root()
+            .join(format!("khaynjo-wrong-link-{}.sqlite3", crate::domain::new_id()));
+        let store = Store::open_path(&path).unwrap();
+        let items = store.list_products(false).unwrap().len();
+        let books_id = store.books_id().unwrap();
+        store.save_cloud_account_meta("acc-2", "second", "second-uid", Some("second@example.test")).unwrap();
+        let session = crate::cloud_auth::AuthSession {
+            local_id: "second-uid".into(),
+            email: Some("second@example.test".into()),
+            display_name: None,
+            id_token: "dev:second-uid:second@example.test".into(),
+            refresh_token: "r".into(),
+            expires_at: u64::MAX,
+            origin: String::new(),
+        };
+        crate::cloud_auth::save_session(&path, &session).unwrap();
+
+        // A refusal for some third account: the link stays.
+        let mut report = CatchUpReport::default();
+        drop_link_the_cloud_refused(&store, "dev:third-uid:third@example.test", &mut report).unwrap();
+        assert!(!report.link_dropped);
+        assert_eq!(report.other_account.as_deref(), Some(MSG_OTHER_ACCOUNTS_COPY));
+        assert_eq!(store.cloud_firebase_uid().unwrap().as_deref(), Some("second-uid"));
+        assert!(store.cloud_refused("third-uid").unwrap());
+
+        // The refusal for the account it is linked to: link and session go.
+        let mut report = CatchUpReport::default();
+        drop_link_the_cloud_refused(&store, &session.id_token, &mut report).unwrap();
+        assert!(report.link_dropped);
+        assert_eq!(
+            report.other_account.as_deref(),
+            Some(MSG_LINK_DROPPED.replace("{user}", "second@example.test").as_str())
+        );
+        assert_eq!(store.cloud_firebase_uid().unwrap(), None, "the wrong link stayed");
+        assert!(crate::cloud_auth::load_session(&path).is_none(), "the wrong session stayed");
+        assert!(store.cloud_refused("second-uid").unwrap());
+        // Nothing of the shop changed.
+        assert_eq!(store.books_id().unwrap(), books_id);
+        assert_eq!(store.list_products(false).unwrap().len(), items);
+
+        // The cloud takes the shop from its own account: that account is
+        // noted as the owner, and a refusal of it would be forgotten.
+        store.note_cloud_refusal("first-uid").unwrap();
+        store.note_cloud_owner("first-uid", Some("first@example.test")).unwrap();
+        assert_eq!(store.cloud_owner().unwrap(), Some(("first-uid".into(), Some("first@example.test".into()))));
+        assert!(!store.cloud_refused("first-uid").unwrap());
+        assert!(store.cloud_refused("second-uid").unwrap(), "the second account's refusal was forgotten");
+        drop(store);
+        let _ = std::fs::remove_file(&path);
     }
 
     #[test]

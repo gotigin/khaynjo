@@ -396,6 +396,39 @@ choose_icon	Icono nisqa akllay
 choose_logo	Logotipo nisqa akllay
 clear_icon	Ch’uyanchana icono
 clear_photo	Fotota chuyanchay
+fp_from_device	Antaykamanta
+fp_food_photos	Mikuy rikchaykuna
+fp_help	App ukupi 1,459 mikuypa rikchayninkuna kan: internet mana munasqachu. Hukta ñitiy kay rantinaman churanapaq; qampa tiendaykipa rikchaynin kanqa.
+fp_search	Mikuy rikchaykunata maskay
+fp_all	Llapan
+fp_none	Mana ima rikchaypas tupanchu. Huk simita utaq huk rakita llamiy.
+fp_close	Mikuy rikchaykunata wichqay
+fp_picked	Rikchay akllasqa: {name}. Rantinata waqaychay hap'inaykipaq.
+fp_cat_indian_mains	India hatun mikuykuna
+fp_cat_indian_breads	India t'antakuna
+fp_cat_indian_rice	Arroz biryaniwan
+fp_cat_south_indian	Uray India
+fp_cat_street_food_chaat	Ñan mikuy chaatwan
+fp_cat_snacks	Pisi mikuykuna
+fp_cat_indo_chinese	India-China
+fp_cat_indian_sweets	India misk'ikuna
+fp_cat_breakfast	Tutamanta mikuy
+fp_cat_hot_beverages	Q'uñi upyanakuna
+fp_cat_cold_beverages	Chiri upyanakuna
+fp_cat_bakery_cafe	T'anta wasi kafewan
+fp_cat_desserts	Misk'i mikuykuna
+fp_cat_ice_cream	Chiri misk'i
+fp_cat_fast_food	Usqhay mikuy
+fp_cat_pizza_pasta	Pizza pastawan
+fp_cat_soups_salads	Lawakuna ensaladawan
+fp_cat_sides_dips	Yapa mikuykuna salsakunawan
+fp_cat_chinese	China mikuy
+fp_cat_thai_asian	Thai Asiawan
+fp_cat_japanese	Japon mikuy
+fp_cat_continental	Europa mikuy
+fp_cat_mexican	Mexico mikuy
+fp_cat_middle_eastern	Chawpi Inti Lluqsimuy
+fp_cat_bar	Bar cocktailkunawan
 copy_day_book_csv	Copia p'unchaw hatun qillqa CSV .
 copy_day_close	Copia punchaw wichqay
 copy_items_csv	Menú nisqapi kaqkunata copiay CSV .
@@ -901,8 +934,8 @@ locked_word	Wichqasqa
 set_owner_pin	Kamayuqpa PIN-ta churay
 enter_owner_passcode	ENTER DUEÑOPA CÓDIGO DE PASO
 enter_staff_passcode	ENTRADA DEL PERSONAL nisqa
-pin_hint_choose	4–12 yupaykunata akllay · Waqaychanaykipaq yaykuchiy utaq kichay
-pin_hint_new	Musuq 4–12 yupayniyuq Dueño PIN · Yaykuy utaq Kichay
+pin_hint_choose	4–12 yupaykunata akllay · Yaykuy utaq Waqaychay
+pin_hint_new	Musuq 4–12 yupayniyuq Dueño PIN · Yaykuy utaq Waqaychay
 pin_hint_shop_code	Tienda aparato · tupachiy código {} .
 pin_hint_books	Kay aparatoqa hatun qillqakunatam hapin
 pin_hint_paired	Yapa caja registradora parisqa — kichay ranqhanapaq
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Foto akllanata kichachkan…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Ñawpaqta kay yapasqa cajata tienda aparatowan tinkuchiy
 msg_payment_qr_cleared	Pago QR pichasqa
+msg_no_file_chooser_on_this_computer	Kay antawapiqpi mana archivo akllanachu kan. zenity churay, utaq mikuy rikchaykunata llamk'achiy.
 msg_photo_selected	Foto akllasqa: {file}
 msg_pick_a_category_first	Ñawpaqta categoriata akllay
 msg_pick_a_party_first_parties	Ñawpaqta rantinakuqta akllay («Rantinakuqkuna» pestaña)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Tiendaqa Khaynjo Cloud-manta kutimurqanña: {n} tikrakuyk
 msg_cloud_restore_other_device	Kay tiendaqa huk antapi kichasqaraq kachkan. Chay anta sayanankama, kayqa tikrakuyninkunallata chaskin.
 msg_cloud_restore_downloading	Tiendata Khaynjo Cloud-manta uraykachichkan…
 msg_cloud_restore_has_books	Kay tiendaqa kaypiña kikin librokunayuq, chayrayku manam huk tiendata ukhunman kutichiyta atikunchu.
+cloud_other_accounts_shop	Kay tiendaqa {owner}paqmi. {user} hinam yaykurqanki, chayrayku kaypi mana imapas tikrakurqanchu. {user}paq tiendata kichanapaq: {back}, chaymanta {create} utaq {restore}.
+cloud_another_account	huk Khaynjo cuenta
+msg_cloud_link_dropped	Kay tiendaq phuyupi copianqa huk Khaynjo cuentapam, chayrayku tiendata {user}manta t'aqarqan. Tiendapi mana imapas tikrakurqanchu.
+msg_cloud_other_accounts_copy	Kay tiendaq phuyupi copianqa huk Khaynjo cuentapam, chayrayku mana imatapas waqaycharqanchu.
 cloud_copy_heading	Nubepi copia
 cloud_copy_help	Dueño sapallan, tiendapa Server nisqanpi. Kaykunaqa nubepi copiallata tikran; kay equipoqa tukuyta waqaychan. Willakuy pichayqa fechamanta ñawpaq qhatukuykunata, librokunata, stock kuyuykunatapas chinkachin, stockpa manukunapa qallariy saldonkunatataq waqaychan. Impuesto kamachiyqa watakunata registrokuna waqaychayta mañanman (Indiapi sapa kuti 6–8): ñawpaqta backup ruway.
 cloud_clear_date_ph	Kay fechamanta ñawpaq nube willakuyta pichay (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	Mana {tax} yuq + chaninkuna
 till_customer_ph	Clientepa sutin
 till_customers_none_yet	Manaraq waqaychasqa clientekuna kanchu — hawapi huk suti qillqay.
 till_customers_tap_pick	Pikllay ñit'iy waqaychasqa clienteta llamk'achinapaq.
+mark_unavailable	Mana kanqanta nispa sananchay
+msg_counter_order_back	Mana tukusqa mostrador mañakuyniyki kutimurqan
+recent_activity	Qayna ruraykuna
+recent_activity_none	Manaraq imapas kanchu
+act_bill_paid	Cuenta pagasqa
+act_bill_cancelled	Cuenta chinkachisqa
+act_refund	Qullqi kutichiy
+act_bill_changed	Cuenta tikrasqa
+act_bill_printed	Cuenta ñit'isqa
+act_kot_sent	Yanuna wasiman kachasqa
+act_kot_changed	Yanuna wasi tiketi musuqchasqa
+act_dish_added	Mikhuy yapasqa
+act_dish_removed	Mikhuy qichusqa
+act_menu_changed	Menú tikrasqa
+act_signed_in	Yaykurqan
+act_pin_changed	PIN utaq pakasqa simi churasqa
+act_staff_changed	Llamk'aqkuna tikrasqa
+act_table_changed	Mesa mañakuy musuqchasqa
+act_stock_changed	Stock tikrasqa
+act_day_closed	P'unchaw wichq'asqa
+act_money	Qullqi qillqasqa
+act_rewards	Puntokuna, qullqi wayaqa utaq vale
+act_bookings	Reserva musuqchasqa
+act_history_cleared	Ñawpa willakuy pichasqa
+act_settings	Allichaykuna tikrasqa
+act_other	Huk tikray

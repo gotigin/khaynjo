@@ -396,6 +396,39 @@ choose_icon	आइकन छान्नुहोस्
 choose_logo	लोगो छान्नुहोस्
 clear_icon	आइकन हटाउनुहोस्
 clear_photo	फोटो हटाउनुहोस्
+fp_from_device	मेरो उपकरणबाट
+fp_food_photos	खानाका फोटो
+fp_help	एपमा 1,459 परिकारका फोटो छन्: इन्टरनेट चाहिँदैन। कुनै एकमा ट्याप गर्नुहोस्, त्यो यो आइटममा लाग्छ र तपाईंको पसलको आफ्नै फोटो बन्छ।
+fp_search	खानाका फोटो खोज्नुहोस्
+fp_all	सबै
+fp_none	कुनै फोटो मिलेन। अर्को शब्द वा श्रेणी प्रयास गर्नुहोस्।
+fp_close	खानाका फोटो बन्द गर्नुहोस्
+fp_picked	फोटो छानियो: {name}। राख्न आइटम सेभ गर्नुहोस्।
+fp_cat_indian_mains	भारतीय मुख्य परिकार
+fp_cat_indian_breads	भारतीय रोटी
+fp_cat_indian_rice	भात र बिरयानी
+fp_cat_south_indian	दक्षिण भारतीय
+fp_cat_street_food_chaat	सडक खाना र चाट
+fp_cat_snacks	खाजा
+fp_cat_indo_chinese	इन्डो-चाइनिज
+fp_cat_indian_sweets	भारतीय मिठाई
+fp_cat_breakfast	बिहानको खाजा
+fp_cat_hot_beverages	तातो पेय
+fp_cat_cold_beverages	चिसो पेय
+fp_cat_bakery_cafe	बेकरी र क्याफे
+fp_cat_desserts	मिठाइ परिकार
+fp_cat_ice_cream	आइसक्रिम
+fp_cat_fast_food	फास्ट फुड
+fp_cat_pizza_pasta	पिज्जा र पास्ता
+fp_cat_soups_salads	सुप र सलाद
+fp_cat_sides_dips	साइड र डिप
+fp_cat_chinese	चाइनिज
+fp_cat_thai_asian	थाई र एसियाली
+fp_cat_japanese	जापानी
+fp_cat_continental	कन्टिनेन्टल
+fp_cat_mexican	मेक्सिकन
+fp_cat_middle_eastern	मध्यपूर्वी
+fp_cat_bar	बार र ककटेल
 copy_day_book_csv	दैनिक खाता CSV कपी गर्नुहोस्
 copy_day_close	दिन बन्द कपी गर्नुहोस्
 copy_items_csv	सामान CSV कपी गर्नुहोस्
@@ -901,8 +934,8 @@ locked_word	लक भयो
 set_owner_pin	मालिकको PIN राख्नुहोस्
 enter_owner_passcode	मालिकको पासकोड हाल्नुहोस्
 enter_staff_passcode	कर्मचारीको पासकोड हाल्नुहोस्
-pin_hint_choose	4–12 अंक छान्नुहोस् · सुरक्षित गर्न इन्टर वा अनलक
-pin_hint_new	नयाँ 4–12 अंकको मालिक PIN · इन्टर वा अनलक
+pin_hint_choose	4–12 अंक छान्नुहोस् · इन्टर वा सेभ
+pin_hint_new	नयाँ 4–12 अंकको मालिक PIN · इन्टर वा सेभ
 pin_hint_shop_code	पसलको उपकरण · जोडा कोड {}
 pin_hint_books	यो उपकरणले खाता राख्छ
 pin_hint_paired	थप टिल जोडियो — बेच्न अनलक गर्नुहोस्
@@ -954,7 +987,7 @@ starting_pin_ph	सुरुको PIN (4–12 अंक)
 station_name_ph	स्टेसनको नाम (जस्तै तन्दुर, फ्रायर, चिसो)
 station_new_ph	भान्सा स्टेसन (ऐच्छिक, जस्तै तन्दुर — नयाँ भए बनिन्छ)
 table_name_ph	टेबलको नाम (जस्तै Patio 1, Counter 2)
-tax_rate_ph	कर दरको नाम वा % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	कर दरको नाम वा % — 5, 18
 to_code_ph	मा कोड (kg)
 uncleared_no_ph	माथि नमिलेको #
 unit_cost_ph	एकाइ लागत
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	फोटो छनोट खोल्दै…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	पहिले यो थप काउन्टरलाई पसलको उपकरणसँग जोड्नुहोस्
 msg_payment_qr_cleared	भुक्तानी QR हटाइयो
+msg_no_file_chooser_on_this_computer	यो कम्प्युटरमा फाइल छान्ने प्रोग्राम छैन। zenity इन्स्टल गर्नुहोस्, वा खानाका फोटो प्रयोग गर्नुहोस्।
 msg_photo_selected	फोटो छानियो: {file}
 msg_pick_a_category_first	पहिले श्रेणी छान्नुहोस्
 msg_pick_a_party_first_parties	पहिले पार्टी छान्नुहोस् («पार्टी» ट्याब)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	पसल खायन्जो क्लाउडबा�
 msg_cloud_restore_other_device	यो पसल अझै अर्को उपकरणमा खुला छ। त्यो उपकरण नरोकिएसम्म यसले त्यसका परिवर्तन मात्र पाउँछ।
 msg_cloud_restore_downloading	खायन्जो क्लाउडबाट पसल डाउनलोड हुँदैछ…
 msg_cloud_restore_has_books	यो पसलको आफ्नै खाता यहाँ पहिल्यै छ, त्यसैले यसमा अर्को पसल फिर्ता ल्याउन सकिँदैन।
+cloud_other_accounts_shop	यो पसल {owner} को हो। तपाईंले {user} बाट साइन इन गर्नुभयो, त्यसैले यहाँ केही बदलिएन। {user} का लागि पसल खोल्न: {back}, त्यसपछि {create} वा {restore}।
+cloud_another_account	अर्को Khaynjo खाता
+msg_cloud_link_dropped	यो पसलको क्लाउड प्रति अर्को Khaynjo खाताको हो, त्यसैले पसललाई {user} बाट छुट्याइयो। पसलमा केही बदलिएन।
+msg_cloud_other_accounts_copy	यो पसलको क्लाउड प्रति अर्को Khaynjo खाताको हो, त्यसैले केही ब्याकअप भएन।
 cloud_copy_heading	क्लाउड प्रति
 cloud_copy_help	मालिक मात्र, पसलको Server मा। यिनले क्लाउड प्रति मात्र बदल्छन्; यो उपकरणले सबै राख्छ। इतिहास खाली गर्दा मितिअघिका बिक्री, खाता र स्टक आवतजावत हट्छन् र स्टक र बाँकीको सुरुको मौज्दात रहन्छ। कर कानुनले अभिलेख वर्षौंसम्म राख्न माग्न सक्छ (भारतमा सामान्यतया 6–8): पहिले ब्याकअप बनाउनुहोस्।
 cloud_clear_date_ph	यो मितिअघिको क्लाउड इतिहास खाली गर्नुहोस् (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} बाहेक + शुल्क
 till_customer_ph	ग्राहकको नाम
 till_customers_none_yet	अहिलेसम्म कुनै सुरक्षित ग्राहक छैन — माथि नाम टाइप गर्नुहोस्।
 till_customers_tap_pick	सुरक्षित ग्राहक प्रयोग गर्न छान्नुहोस् मा ट्याप गर्नुहोस्।
+mark_unavailable	उपलब्ध छैन भनी चिन्ह लगाउनुहोस्
+msg_counter_order_back	तपाईंको अधुरो काउन्टर अर्डर फर्कियो
+recent_activity	हालको गतिविधि
+recent_activity_none	अहिलेसम्म केही छैन
+act_bill_paid	बिल तिरियो
+act_bill_cancelled	बिल रद्द भयो
+act_refund	फिर्ता
+act_bill_changed	बिल बदलियो
+act_bill_printed	बिल छापियो
+act_kot_sent	भान्सामा पठाइयो
+act_kot_changed	भान्साको टिकट अद्यावधिक भयो
+act_dish_added	परिकार थपियो
+act_dish_removed	परिकार हटाइयो
+act_menu_changed	मेनु बदलियो
+act_signed_in	साइन इन भयो
+act_pin_changed	PIN वा पासवर्ड सेट भयो
+act_staff_changed	कर्मचारी बदलियो
+act_table_changed	टेबल अर्डर अद्यावधिक भयो
+act_stock_changed	स्टक बदलियो
+act_day_closed	दिन बन्द भयो
+act_money	पैसा दर्ता भयो
+act_rewards	पोइन्ट, वालेट वा भौचर
+act_bookings	बुकिङ अद्यावधिक भयो
+act_history_cleared	पुरानो इतिहास मेटियो
+act_settings	सेटिङ बदलियो
+act_other	अन्य परिवर्तन

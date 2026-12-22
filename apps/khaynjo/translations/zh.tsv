@@ -396,6 +396,39 @@ choose_icon	选择图标
 choose_logo	选择标志
 clear_icon	清除图标
 clear_photo	清除照片
+fp_from_device	从我的设备
+fp_food_photos	菜品照片
+fp_help	应用内置 1,459 道菜的照片：无需联网。点一张即可放到这个商品上，并成为您店铺自己的照片。
+fp_search	搜索菜品照片
+fp_all	全部
+fp_none	没有匹配的照片。请换个词或分类试试。
+fp_close	关闭菜品照片
+fp_picked	已选照片：{name}。保存商品即可保留。
+fp_cat_indian_mains	印度主菜
+fp_cat_indian_breads	印度面饼
+fp_cat_indian_rice	米饭和印度香饭
+fp_cat_south_indian	南印度菜
+fp_cat_street_food_chaat	街头小吃和恰特
+fp_cat_snacks	小吃
+fp_cat_indo_chinese	印式中餐
+fp_cat_indian_sweets	印度甜点
+fp_cat_breakfast	早餐
+fp_cat_hot_beverages	热饮
+fp_cat_cold_beverages	冷饮
+fp_cat_bakery_cafe	烘焙和咖啡
+fp_cat_desserts	甜品
+fp_cat_ice_cream	冰淇淋
+fp_cat_fast_food	快餐
+fp_cat_pizza_pasta	披萨和意面
+fp_cat_soups_salads	汤和沙拉
+fp_cat_sides_dips	配菜和蘸酱
+fp_cat_chinese	中餐
+fp_cat_thai_asian	泰式和亚洲菜
+fp_cat_japanese	日料
+fp_cat_continental	西餐
+fp_cat_mexican	墨西哥菜
+fp_cat_middle_eastern	中东菜
+fp_cat_bar	酒吧和鸡尾酒
 copy_day_book_csv	复制日记账CSV
 copy_day_close	复制日结
 copy_items_csv	复制项目CSV
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	正在打开照片选择器…
 msg_png	PNG：{e}
 msg_pair_this_extra_till_to	请先将此额外柜台与店铺设备配对
 msg_payment_qr_cleared	付款 QR 已清除
+msg_no_file_chooser_on_this_computer	这台电脑没有文件选择器。请安装 zenity，或使用菜品照片。
 msg_photo_selected	已选择照片：{file}
 msg_pick_a_category_first	请先选择分类
 msg_pick_a_party_first_parties	请先选择往来方（「往来方」标签页）
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	店铺已从 Khaynjo 云端恢复：已下载 {n} 项更�
 msg_cloud_restore_other_device	此店铺仍在另一台设备上打开。在那台设备停止之前，此设备只接收它的更改。
 msg_cloud_restore_downloading	正在从 Khaynjo 云端下载店铺…
 msg_cloud_restore_has_books	此店铺在这里已有自己的账本，因此不能把另一家店铺恢复到其中。
+cloud_other_accounts_shop	此店铺属于 {owner}。你以 {user} 登录，因此这里没有任何更改。要为 {user} 打开店铺：{back}，然后 {create} 或 {restore}。
+cloud_another_account	另一个 Khaynjo 账号
+msg_cloud_link_dropped	此店铺的云端副本属于另一个 Khaynjo 账号，因此店铺已与 {user} 解除关联。店铺中没有任何更改。
+msg_cloud_other_accounts_copy	此店铺的云端副本属于另一个 Khaynjo 账号，因此没有备份任何内容。
 cloud_copy_heading	云端副本
 cloud_copy_help	仅限店主，在店的 Server 上。这些只会更改云端副本；此设备保留全部数据。清除记录会删除该日期前的销售、账簿和库存变动，并保留库存与欠款的期初余额。税法可能要求保存记录多年（印度通常为 6–8 年）：请先创建备份。
 cloud_clear_date_ph	清除此日期前的云端记录 (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	未含{tax} + 其他费用
 till_customer_ph	顾客姓名
 till_customers_none_yet	还没有已保存的顾客 — 请在上方输入姓名。
 till_customers_tap_pick	点击“选择”以使用已保存的顾客。
+mark_unavailable	标记为售罄
+msg_counter_order_back	你未完成的柜台订单已恢复
+recent_activity	最近动态
+recent_activity_none	暂无记录
+act_bill_paid	已结账
+act_bill_cancelled	已作废账单
+act_refund	退款
+act_bill_changed	已修改账单
+act_bill_printed	已打印账单
+act_kot_sent	已送厨房
+act_kot_changed	已更新厨房单
+act_dish_added	已添加菜品
+act_dish_removed	已移除菜品
+act_menu_changed	已修改菜单
+act_signed_in	已登录
+act_pin_changed	已设置 PIN 或密码
+act_staff_changed	已修改员工
+act_table_changed	已更新桌台订单
+act_stock_changed	已修改库存
+act_day_closed	已日结
+act_money	已记录金额
+act_rewards	积分、钱包或礼券
+act_bookings	已更新预订
+act_history_cleared	已清除旧记录
+act_settings	已修改设置
+act_other	其他更改

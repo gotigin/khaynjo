@@ -396,6 +396,39 @@ choose_icon	آئڪن چونڊيو
 choose_logo	لوگو چونڊيو
 clear_icon	آئڪن صاف ڪريو
 clear_photo	تصوير صاف ڪريو
+fp_from_device	منهنجي ڊوائيس مان
+fp_food_photos	کاڌي جون تصويرون
+fp_help	ايپ ۾ 1,459 کاڌن جون تصويرون آهن: انٽرنيٽ جي ضرورت ناهي. ڪنهن هڪ تي ٽيپ ڪريو، اها هن آئٽم تي لڳي ويندي ۽ توهان جي دڪان جي پنهنجي تصوير بڻجي ويندي.
+fp_search	کاڌي جون تصويرون ڳوليو
+fp_all	سڀ
+fp_none	ڪا تصوير نه ملي. ٻيو لفظ يا درجو آزمايو.
+fp_close	کاڌي جون تصويرون بند ڪريو
+fp_picked	تصوير چونڊي وئي: {name}. رکڻ لاءِ آئٽم محفوظ ڪريو.
+fp_cat_indian_mains	هندستاني مکيه کاڌا
+fp_cat_indian_breads	هندستاني مانيون
+fp_cat_indian_rice	چانور ۽ برياني
+fp_cat_south_indian	ڏکڻ هندستاني
+fp_cat_street_food_chaat	روڊ جو کاڌو ۽ چاٽ
+fp_cat_snacks	نيرن جون شيون
+fp_cat_indo_chinese	انڊو چائنيز
+fp_cat_indian_sweets	هندستاني مٺايون
+fp_cat_breakfast	نيرن
+fp_cat_hot_beverages	گرم مشروب
+fp_cat_cold_beverages	ٿڌا مشروب
+fp_cat_bakery_cafe	بيڪري ۽ ڪيفي
+fp_cat_desserts	مٺايون
+fp_cat_ice_cream	آئس ڪريم
+fp_cat_fast_food	فاسٽ فوڊ
+fp_cat_pizza_pasta	پيزا ۽ پاستا
+fp_cat_soups_salads	سوپ ۽ سلاد
+fp_cat_sides_dips	سائيڊز ۽ ڊپس
+fp_cat_chinese	چائنيز
+fp_cat_thai_asian	ٿائي ۽ ايشيائي
+fp_cat_japanese	جاپاني
+fp_cat_continental	ڪانٽينينٽل
+fp_cat_mexican	ميڪسيڪن
+fp_cat_middle_eastern	وچ اوڀر جا
+fp_cat_bar	بار ۽ ڪاڪ ٽيل
 copy_day_book_csv	روزانو ڪتاب نقل ڪريو CSV
 copy_day_close	روزانو بند ڪريو
 copy_items_csv	شيون نقل ڪريو CSV
@@ -901,8 +934,8 @@ locked_word	لت ٿيل
 set_owner_pin	مالڪ مقرر ڪريو PIN
 enter_owner_passcode	مالڪ جو پاس ڪوڊ داخل ڪريو
 enter_staff_passcode	اسٽاف پاسڪوڊ داخل ڪريو
-pin_hint_choose	4–12 عددن چونڊيو · محفوظ ڪرڻ لاءِ داخل ڪريو يا ان لاڪ ڪريو
-pin_hint_new	نئون 4–12 عددن وارو مالڪ PIN · داخل ڪريو يا ان لاڪ ڪريو
+pin_hint_choose	4–12 عددن چونڊيو · داخل ڪريو يا محفوظ ڪريو
+pin_hint_new	نئون 4–12 عددن وارو مالڪ PIN · داخل ڪريو يا محفوظ ڪريو
 pin_hint_shop_code	دڪان ڊوائيس · جوڙي جو ڪوڊ {}
 pin_hint_books	هي ڊوائيس ڪتاب رکندي آهي
 pin_hint_paired	اضافي ڪيش ڪائونٽر جوڙيو ويو — وڪڻڻ لاءِ کوليو
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	فوٽو چونڊيندڙ کلي رهيو آهي…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	پهريان هن اضافي ٽل کي دڪان جي ڊوائيس سان ڳنڍيو
 msg_payment_qr_cleared	ادائگي QR هٽايو ويو
+msg_no_file_chooser_on_this_computer	هن ڪمپيوٽر تي فائل چونڊڻ وارو پروگرام ناهي. zenity انسٽال ڪريو، يا کاڌي جون تصويرون استعمال ڪريو.
 msg_photo_selected	فوٽو چونڊيو ويو: {file}
 msg_pick_a_category_first	پهريان درجو چونڊيو
 msg_pick_a_party_first_parties	پهريان ڌر چونڊيو («ڌريون» ٽيب)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	دڪان کهائن جو ڪلائوڊ مان واپس آ�
 msg_cloud_restore_other_device	هي دڪان اڃا ٻي ڊوائيس تي کليل آهي. جيستائين اها ڊوائيس بند نه ٿئي، هي صرف ان جون تبديليون وصول ڪندي.
 msg_cloud_restore_downloading	کهائن جو ڪلائوڊ مان دڪان ڊائونلوڊ ٿي رهيو آهي…
 msg_cloud_restore_has_books	هن دڪان جا پنهنجا کاتا هتي اڳ ۾ ئي آهن، تنهنڪري ان ۾ ٻيو دڪان واپس آڻي نٿو سگهجي.
+cloud_other_accounts_shop	هي دڪان {owner} جو آهي. توهان {user} سان سائن ان ڪيو آهي، تنهن ڪري هتي ڪجهه به نه بدليو. {user} لاءِ دڪان کولڻ لاءِ: {back}، پوءِ {create} يا {restore}.
+cloud_another_account	ٻيو Khaynjo کاتو
+msg_cloud_link_dropped	هن دڪان جي ڪلائوڊ ڪاپي ٻئي Khaynjo کاتي جي آهي، تنهن ڪري دڪان کي {user} کان الڳ ڪيو ويو. دڪان ۾ ڪجهه به نه بدليو.
+msg_cloud_other_accounts_copy	هن دڪان جي ڪلائوڊ ڪاپي ٻئي Khaynjo کاتي جي آهي، تنهن ڪري ڪجهه به بيڪ اپ نه ٿيو.
 cloud_copy_heading	ڪلائوڊ ڪاپي
 cloud_copy_help	صرف مالڪ، دڪان جي Server تي. هي صرف ڪلائوڊ ڪاپي بدلائين ٿا؛ هي ڊوائيس سڀ ڪجهه رکي ٿي. تاريخ صاف ڪرڻ سان تاريخ کان اڳ جا وڪرا، کاتا ۽ اسٽاڪ جي چرپر هٽي وڃي ٿي ۽ اسٽاڪ ۽ بقايا جو شروعاتي بيلنس رهي ٿو. ٽيڪس قانون سالن تائين رڪارڊ رکڻ لاءِ چئي سگهي ٿو (ڀارت ۾ عام طور 6–8): پهريان بيڪ اپ ٺاهيو.
 cloud_clear_date_ph	هن تاريخ کان اڳ جي ڪلائوڊ تاريخ صاف ڪريو (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} الڳ + چارجز
 till_customer_ph	گراهڪ جو نالو
 till_customers_none_yet	اڃا ڪو محفوظ ٿيل گراهڪ ناهي — مٿي نالو لکو.
 till_customers_tap_pick	محفوظ ٿيل گراهڪ استعمال ڪرڻ لاءِ چونڊيو تي ٽيپ ڪريو.
+mark_unavailable	دستياب ناهي جو نشان لڳايو
+msg_counter_order_back	توهان جو اڌورو ڪائونٽر آرڊر واپس آيو
+recent_activity	تازيون سرگرميون
+recent_activity_none	اڃا ڪجهه به ناهي
+act_bill_paid	بل ادا ٿيو
+act_bill_cancelled	بل منسوخ ٿيو
+act_refund	رقم واپسي
+act_bill_changed	بل تبديل ٿيو
+act_bill_printed	بل ڇپيو
+act_kot_sent	رڌڻي ڏانهن موڪليو ويو
+act_kot_changed	رڌڻي جي ٽڪيٽ تازه ٿي
+act_dish_added	کاڌو شامل ٿيو
+act_dish_removed	کاڌو هٽايو ويو
+act_menu_changed	مينيو تبديل ٿيو
+act_signed_in	سائن ان ٿيو
+act_pin_changed	PIN يا پاسورڊ سيٽ ٿيو
+act_staff_changed	عملو تبديل ٿيو
+act_table_changed	ٽيبل آرڊر تازه ٿيو
+act_stock_changed	اسٽاڪ تبديل ٿيو
+act_day_closed	ڏينهن بند ٿيو
+act_money	رقم درج ٿي
+act_rewards	پوائنٽ، والٽ يا واؤچر
+act_bookings	بڪنگ تازه ٿي
+act_history_cleared	پراڻي تاريخ صاف ٿي
+act_settings	سيٽنگون تبديل ٿيون
+act_other	ٻي تبديلي

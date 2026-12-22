@@ -396,6 +396,39 @@ choose_icon	ምልክት ምረጥ
 choose_logo	አርማ ምረጥ
 clear_icon	ምልክት አጽዳ
 clear_photo	ፎቶ አጽዳ
+fp_from_device	ከመሣሪያዬ
+fp_food_photos	የምግብ ፎቶዎች
+fp_help	በመተግበሪያው ውስጥ የ1,459 ምግቦች ፎቶዎች አሉ፤ ኢንተርኔት አያስፈልግም። አንዱን ይንኩ፣ በዚህ ዕቃ ላይ ይገባል፤ የሱቅዎ የራሱ ፎቶ ይሆናል።
+fp_search	የምግብ ፎቶዎችን ይፈልጉ
+fp_all	ሁሉም
+fp_none	የሚዛመድ ፎቶ የለም። ሌላ ቃል ወይም ምድብ ይሞክሩ።
+fp_close	የምግብ ፎቶዎችን ዝጋ
+fp_picked	ፎቶ ተመርጧል፦ {name}። ለማቆየት ዕቃውን ያስቀምጡ።
+fp_cat_indian_mains	የሕንድ ዋና ምግቦች
+fp_cat_indian_breads	የሕንድ ዳቦዎች
+fp_cat_indian_rice	ሩዝ እና ቢርያኒ
+fp_cat_south_indian	ደቡብ ሕንድ
+fp_cat_street_food_chaat	የመንገድ ምግብ እና ቻት
+fp_cat_snacks	መክሰስ
+fp_cat_indo_chinese	ሕንድ-ቻይና
+fp_cat_indian_sweets	የሕንድ ጣፋጮች
+fp_cat_breakfast	ቁርስ
+fp_cat_hot_beverages	ትኩስ መጠጦች
+fp_cat_cold_beverages	ቀዝቃዛ መጠጦች
+fp_cat_bakery_cafe	ዳቦ ቤት እና ካፌ
+fp_cat_desserts	ጣፋጭ ምግቦች
+fp_cat_ice_cream	አይስክሬም
+fp_cat_fast_food	ፈጣን ምግብ
+fp_cat_pizza_pasta	ፒዛ እና ፓስታ
+fp_cat_soups_salads	ሾርባ እና ሰላጣ
+fp_cat_sides_dips	ተጨማሪ ምግቦች እና ዲፖች
+fp_cat_chinese	ቻይና
+fp_cat_thai_asian	ታይ እና እስያ
+fp_cat_japanese	ጃፓን
+fp_cat_continental	አውሮፓዊ
+fp_cat_mexican	ሜክሲኮ
+fp_cat_middle_eastern	መካከለኛው ምሥራቅ
+fp_cat_bar	ባር እና ኮክቴል
 copy_day_book_csv	የቀን መዝገብ CSV ቅዳ
 copy_day_close	የቀን መዝጊያ ቅዳ
 copy_items_csv	የእቃዎች CSV ቅዳ
@@ -901,8 +934,8 @@ locked_word	ተቆልፏል
 set_owner_pin	የባለቤት ፒን ያስቀምጡ
 enter_owner_passcode	የባለቤት የይለፍ ኮድ ያስገቡ
 enter_staff_passcode	የሰራተኛ የይለፍ ኮድ ያስገቡ
-pin_hint_choose	4–12 አሃዝ ይምረጡ · ለማስቀመጥ አስገባ ወይም ክፈት
-pin_hint_new	አዲስ 4–12 አሃዝ የባለቤት ፒን · አስገባ ወይም ክፈት
+pin_hint_choose	4–12 አሃዝ ይምረጡ · አስገባ ወይም አስቀምጥ
+pin_hint_new	አዲስ 4–12 አሃዝ የባለቤት ፒን · አስገባ ወይም አስቀምጥ
 pin_hint_shop_code	የሱቅ መሣሪያ · የማጣመሪያ ኮድ {}
 pin_hint_books	ይህ መሣሪያ መዝገቦቹን ይይዛል
 pin_hint_paired	ተጨማሪ ቆጣሪ ተጣምሯል — ለመሸጥ ይክፈቱ
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	የፎቶ መምረጫ እየተከፈተ ነው…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	መጀመሪያ ይህን ተጨማሪ ካዝና ከሱቁ መሣሪያ ጋር ያጣምሩ
 msg_payment_qr_cleared	የክፍያ QR ጸድቷል
+msg_no_file_chooser_on_this_computer	በዚህ ኮምፒውተር ላይ ፋይል መምረጫ የለም። zenity ይጫኑ፣ ወይም የምግብ ፎቶዎችን ይጠቀሙ።
 msg_photo_selected	ፎቶ ተመርጧል፦ {file}
 msg_pick_a_category_first	መጀመሪያ ምድብ ይምረጡ
 msg_pick_a_party_first_parties	መጀመሪያ ተዋዋይ ይምረጡ («ተዋዋዮች» ትር)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	ሱቁ ከKhaynjo Cloud ተመልሷል፦ {n} ለውጦ�
 msg_cloud_restore_other_device	ይህ ሱቅ አሁንም በሌላ መሣሪያ ላይ ክፍት ነው። ያ መሣሪያ እስኪቆም ድረስ ይህ ለውጦቹን ብቻ ይቀበላል።
 msg_cloud_restore_downloading	ሱቁን ከKhaynjo Cloud በማውረድ ላይ…
 msg_cloud_restore_has_books	ይህ ሱቅ እዚህ የራሱ መዝገቦች አሉት፣ ስለዚህ ሌላ ሱቅ ወደ እሱ መመለስ አይቻልም።
+cloud_other_accounts_shop	ይህ ሱቅ የ{owner} ነው። በ{user} ገብተዋል፣ ስለዚህ እዚህ ምንም አልተቀየረም። ለ{user} ሱቅ ለመክፈት፦ {back}፣ ከዚያ {create} ወይም {restore}።
+cloud_another_account	ሌላ የKhaynjo መለያ
+msg_cloud_link_dropped	የዚህ ሱቅ የደመና ቅጂ የሌላ Khaynjo መለያ ነው፣ ስለዚህ ሱቁ ከ{user} ተለይቷል። በሱቁ ውስጥ ምንም አልተቀየረም።
+msg_cloud_other_accounts_copy	የዚህ ሱቅ የደመና ቅጂ የሌላ Khaynjo መለያ ነው፣ ስለዚህ ምንም አልተቀመጠም።
 cloud_copy_heading	የደመና ቅጂ
 cloud_copy_help	ለባለቤቱ ብቻ፣ በሱቁ Server ላይ። እነዚህ የደመና ቅጂውን ብቻ ይቀይራሉ፤ ይህ መሣሪያ ሁሉንም ይይዛል። ታሪክ ማጽዳት ከቀኑ በፊት ያሉ ሽያጮችን፣ ደብተሮችንና የክምችት እንቅስቃሴዎችን ያስወግዳል፤ ለክምችትና ለዕዳ የመነሻ ቀሪ ሂሳብ ይይዛል። የግብር ሕግ መዝገቦችን ለዓመታት እንዲያቆዩ ሊጠይቅ ይችላል (በህንድ በተለምዶ 6–8)፦ መጀመሪያ ምትኬ ይፍጠሩ።
 cloud_clear_date_ph	የደመና ታሪክ አጽዳ ከዚህ በፊት (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} ያልተካተተ + ክፍያዎች
 till_customer_ph	የደንበኛ ስም
 till_customers_none_yet	እስካሁን የተቀመጡ ደንበኞች የሉም — ከላይ ስም ይተይቡ።
 till_customers_tap_pick	የተቀመጠ ደንበኛ ለመጠቀም ምረጥን ይንኩ።
+mark_unavailable	እንደማይገኝ ምልክት አድርግ
+msg_counter_order_back	ያልተጠናቀቀው የካውንተር ትዕዛዝዎ ተመልሷል
+recent_activity	የቅርብ ጊዜ እንቅስቃሴ
+recent_activity_none	ገና ምንም የለም
+act_bill_paid	ሂሳብ ተከፍሏል
+act_bill_cancelled	ሂሳብ ተሰርዟል
+act_refund	ተመላሽ ገንዘብ
+act_bill_changed	ሂሳብ ተቀይሯል
+act_bill_printed	ሂሳብ ታትሟል
+act_kot_sent	ወደ ኩሽና ተልኳል
+act_kot_changed	የኩሽና ትኬት ተዘምኗል
+act_dish_added	ምግብ ታክሏል
+act_dish_removed	ምግብ ተወግዷል
+act_menu_changed	ምናሌ ተቀይሯል
+act_signed_in	ገብቷል
+act_pin_changed	ፒን ወይም የይለፍ ቃል ተቀምጧል
+act_staff_changed	ሰራተኛ ተቀይሯል
+act_table_changed	የጠረጴዛ ትዕዛዝ ተዘምኗል
+act_stock_changed	ክምችት ተቀይሯል
+act_day_closed	ቀኑ ተዘግቷል
+act_money	ገንዘብ ተመዝግቧል
+act_rewards	ነጥቦች፣ ዋሌት ወይም ቫውቸር
+act_bookings	ቦታ ማስያዝ ተዘምኗል
+act_history_cleared	የቆየ ታሪክ ጸድቷል
+act_settings	ቅንብሮች ተቀይረዋል
+act_other	ሌላ ለውጥ

@@ -396,6 +396,39 @@ choose_icon	Choisir une icône
 choose_logo	Choisir un logo
 clear_icon	Retirer l'icône
 clear_photo	Effacer la photo
+fp_from_device	Depuis mon appareil
+fp_food_photos	Photos de plats
+fp_help	Photos de 1 459 plats, dans l'application : pas besoin d'internet. Touchez-en une pour la mettre sur cet article ; elle devient la photo de votre boutique.
+fp_search	Rechercher des photos de plats
+fp_all	Tout
+fp_none	Aucune photo ne correspond. Essayez un autre mot ou une autre catégorie.
+fp_close	Fermer les photos de plats
+fp_picked	Photo choisie : {name}. Enregistrez l'article pour la garder.
+fp_cat_indian_mains	Plats indiens
+fp_cat_indian_breads	Pains indiens
+fp_cat_indian_rice	Riz et biryani
+fp_cat_south_indian	Cuisine du Sud de l'Inde
+fp_cat_street_food_chaat	Cuisine de rue et chaat
+fp_cat_snacks	En-cas
+fp_cat_indo_chinese	Indo-chinois
+fp_cat_indian_sweets	Douceurs indiennes
+fp_cat_breakfast	Petit-déjeuner
+fp_cat_hot_beverages	Boissons chaudes
+fp_cat_cold_beverages	Boissons fraîches
+fp_cat_bakery_cafe	Boulangerie et café
+fp_cat_desserts	Desserts
+fp_cat_ice_cream	Glaces
+fp_cat_fast_food	Restauration rapide
+fp_cat_pizza_pasta	Pizzas et pâtes
+fp_cat_soups_salads	Soupes et salades
+fp_cat_sides_dips	Accompagnements et sauces
+fp_cat_chinese	Chinois
+fp_cat_thai_asian	Thaï et asiatique
+fp_cat_japanese	Japonais
+fp_cat_continental	Continental
+fp_cat_mexican	Mexicain
+fp_cat_middle_eastern	Moyen-Orient
+fp_cat_bar	Bar et cocktails
 copy_day_book_csv	Copier le CSV du livre du jour
 copy_day_close	Copier la clôture du jour
 copy_items_csv	Copier le CSV des articles
@@ -954,7 +987,7 @@ starting_pin_ph	PIN de départ (4–12 chiffres)
 station_name_ph	Nom de la station (ex. Tandoor, Fryer, Cold)
 station_new_ph	Station de cuisine (facultatif, ex. Tandoor — créée si nouvelle)
 table_name_ph	Nom de la table (ex. Patio 1, Counter 2)
-tax_rate_ph	Nom du taux ou % — Standard, Réduit, 0, 5, 12, 18, 20
+tax_rate_ph	Nom du taux ou % — 5, 18
 to_code_ph	Code vers (kg)
 uncleared_no_ph	N° non compensé ci-dessus
 unit_cost_ph	Coût unitaire
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Ouverture du sélecteur de photo…
 msg_png	PNG : {e}
 msg_pair_this_extra_till_to	Associez d’abord cette caisse supplémentaire à l’appareil de la boutique
 msg_payment_qr_cleared	QR de paiement retiré
+msg_no_file_chooser_on_this_computer	Aucun sélecteur de fichiers sur cet ordinateur. Installez zenity, ou utilisez les photos de plats.
 msg_photo_selected	Photo choisie : {file}
 msg_pick_a_category_first	Choisissez d’abord une catégorie
 msg_pick_a_party_first_parties	Choisissez d’abord un tiers (onglet «Tiers»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	La boutique est revenue de Khaynjo Cloud : {n} modificati
 msg_cloud_restore_other_device	Cette boutique est encore ouverte sur un autre appareil. Tant que cet appareil ne s’arrête pas, celui-ci reçoit seulement ses modifications.
 msg_cloud_restore_downloading	Téléchargement de la boutique depuis Khaynjo Cloud…
 msg_cloud_restore_has_books	Cette boutique a déjà ses propres comptes ici, donc une autre boutique ne peut pas y être restaurée.
+cloud_other_accounts_shop	Cette boutique appartient à {owner}. Vous êtes connecté en tant que {user}, donc rien n'a été modifié ici. Pour ouvrir une boutique pour {user} : {back}, puis {create} ou {restore}.
+cloud_another_account	un autre compte Khaynjo
+msg_cloud_link_dropped	La copie cloud de cette boutique appartient à un autre compte Khaynjo, la boutique a donc été dissociée de {user}. Rien n'a été modifié dans la boutique.
+msg_cloud_other_accounts_copy	La copie cloud de cette boutique appartient à un autre compte Khaynjo, donc rien n'a été sauvegardé.
 cloud_copy_heading	Copie dans le cloud
 cloud_copy_help	Propriétaire seulement, sur le Server de la boutique. Ces actions ne changent que la copie dans le cloud ; cet appareil garde tout. Effacer l'historique supprime les ventes, les registres et les mouvements de stock avant la date et garde des soldes d'ouverture pour le stock et les dettes. La loi fiscale peut exiger de conserver les registres pendant des années (en Inde généralement 6–8) : faites d'abord une sauvegarde.
 cloud_clear_date_ph	Effacer l'historique du cloud avant le (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} non incluse + frais
 till_customer_ph	Nom du client
 till_customers_none_yet	Aucun client enregistré pour l'instant — saisissez un nom ci-dessus.
 till_customers_tap_pick	Touchez Choisir pour utiliser un client enregistré.
+mark_unavailable	Marquer indisponible
+msg_counter_order_back	Votre commande comptoir inachevée est de retour
+recent_activity	Activité récente
+recent_activity_none	Rien pour l'instant
+act_bill_paid	Addition payée
+act_bill_cancelled	Addition annulée
+act_refund	Remboursement
+act_bill_changed	Addition modifiée
+act_bill_printed	Addition imprimée
+act_kot_sent	Envoyé en cuisine
+act_kot_changed	Bon de cuisine mis à jour
+act_dish_added	Plat ajouté
+act_dish_removed	Plat retiré
+act_menu_changed	Carte modifiée
+act_signed_in	Connexion
+act_pin_changed	PIN ou mot de passe défini
+act_staff_changed	Personnel modifié
+act_table_changed	Commande de table mise à jour
+act_stock_changed	Stock modifié
+act_day_closed	Journée clôturée
+act_money	Argent enregistré
+act_rewards	Points, porte-monnaie ou bon
+act_bookings	Réservation mise à jour
+act_history_cleared	Ancien historique effacé
+act_settings	Réglages modifiés
+act_other	Autre changement

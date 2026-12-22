@@ -12,14 +12,14 @@ pub use makepad_widgets;
 #[cfg(target_os = "android")]
 use crate::{
     books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_sync, cloud_view, diag, domain,
-    entity_template, fiscal, locale, local_servers, lan_images, menu_images, net,
+    entity_template, fiscal, food_photos, locale, local_servers, lan_images, menu_images, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
     sms_gateway, startup, store, suggest, thumbs, upi_qr, wa_connect,
 };
 #[cfg(not(target_os = "android"))]
 use kumkaj_khaynjo::{
     books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_sync, cloud_view, diag, domain,
-    entity_template, fiscal, locale, local_servers, lan_images, menu_images, net,
+    entity_template, fiscal, food_photos, locale, local_servers, lan_images, menu_images, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
     sms_gateway, startup, store, suggest, thumbs, uninstall_wipe, upi_qr, wa_connect,
 };
@@ -139,6 +139,8 @@ include!("shell_tests/info_help_layout_tests.rs");
 include!("shell_tests/sheet_press_tests.rs");
 include!("shell_tests/background_repaint_tests.rs");
 include!("shell_tests/popup_tests.rs");
+include!("shell_tests/counter_wip_tests.rs");
+include!("shell_tests/backup_activity_tests.rs");
 include!("shell_tests/lock_cloud_sign_in_tests.rs");
 include!("shell_tests/cloud_client_tests.rs");
 include!("shell_tests/extra_till_tests.rs");

@@ -9631,6 +9631,17 @@ impl Store {
             .unwrap_or_else(|| "restaurant".into()),
         );
 
+        if table_id.is_none() {
+            // The counter order is paid: drop this person's saved unfinished
+            // order in the same transaction, so a restart can never bring a
+            // paid order back to be charged again.
+            tx.execute(
+                "DELETE FROM meta WHERE key = ?1",
+                params![store_counter_drafts::counter_wip_key(&actor.id)],
+            )
+            .map_err(|e| e.to_string())?;
+        }
+
         if let Some(tid) = table_id {
             // Close kitchen tickets already sent this visit (and leftovers)
             // *before* any new finalize KOTs, so pay-then-cook tickets stay open
@@ -11414,6 +11425,11 @@ impl Store {
         self.meta_get("cloud_account_id")
     }
 
+    /// The email of the account the shop is linked to, when it gave one.
+    pub fn cloud_email(&self) -> Result<Option<String>, String> {
+        Ok(self.meta_get("cloud_email")?.filter(|e| !e.trim().is_empty()))
+    }
+
     pub fn cloud_username(&self) -> Result<Option<String>, String> {
         self.meta_get("cloud_username")
     }
@@ -11443,6 +11459,74 @@ impl Store {
     /// The Firebase user id of the account this shop was linked to (empty: never linked).
     pub fn cloud_firebase_uid(&self) -> Result<Option<String>, String> {
         self.meta_get("cloud_firebase_uid")
+    }
+
+    /// The cloud accepted this shop from the account `uid` (its registration
+    /// answered 200/201): the cloud keeps the shop under that account, and
+    /// no other account may link it here (`cloud_auth::ShopOwnership`).
+    /// Kept through Sign out — the cloud copy stays that account's.
+    pub fn note_cloud_owner(&self, uid: &str, email: Option<&str>) -> Result<(), String> {
+        let uid = uid.trim();
+        if uid.is_empty() {
+            return Ok(());
+        }
+        self.meta_set("cloud_owner_uid", uid)?;
+        match email.map(str::trim).filter(|e| !e.is_empty()) {
+            Some(email) => self.meta_set("cloud_owner_email", email)?,
+            None => {
+                let _ = self.conn.execute("DELETE FROM meta WHERE key = 'cloud_owner_email'", []);
+            }
+        }
+        // The cloud took this account: a refusal noted earlier is over.
+        self.forget_cloud_refusal(uid)
+    }
+
+    /// The account the cloud keeps this shop under, when it ever said so
+    /// (`note_cloud_owner`): its Firebase id and email.
+    pub fn cloud_owner(&self) -> Result<Option<(String, Option<String>)>, String> {
+        let Some(uid) = self.meta_get("cloud_owner_uid")?.filter(|u| !u.trim().is_empty()) else {
+            return Ok(None);
+        };
+        Ok(Some((uid, self.meta_get("cloud_owner_email")?.filter(|e| !e.trim().is_empty()))))
+    }
+
+    /// The cloud refused this shop to the account `uid` (409
+    /// `books_other_account`): it is another account's.
+    pub fn note_cloud_refusal(&self, uid: &str) -> Result<(), String> {
+        let uid = uid.trim();
+        if uid.is_empty() || self.cloud_refused(uid)? {
+            return Ok(());
+        }
+        let mut list = self.refused_uids()?;
+        list.push(uid.to_string());
+        self.meta_set("cloud_refused_uids", &list.join(","))
+    }
+
+    /// Did the cloud refuse this shop to the account `uid`?
+    pub fn cloud_refused(&self, uid: &str) -> Result<bool, String> {
+        let uid = uid.trim();
+        Ok(!uid.is_empty() && self.refused_uids()?.iter().any(|u| u == uid))
+    }
+
+    fn forget_cloud_refusal(&self, uid: &str) -> Result<(), String> {
+        let list: Vec<String> = self.refused_uids()?.into_iter().filter(|u| u != uid).collect();
+        if list.is_empty() {
+            let _ = self.conn.execute("DELETE FROM meta WHERE key = 'cloud_refused_uids'", []);
+            Ok(())
+        } else {
+            self.meta_set("cloud_refused_uids", &list.join(","))
+        }
+    }
+
+    fn refused_uids(&self) -> Result<Vec<String>, String> {
+        Ok(self
+            .meta_get("cloud_refused_uids")?
+            .unwrap_or_default()
+            .split(',')
+            .map(str::trim)
+            .filter(|u| !u.is_empty())
+            .map(String::from)
+            .collect())
     }
 
     pub fn authenticate_owner_pin(&self, pin: &str) -> Result<Option<StaffMember>, String> {
@@ -15335,7 +15419,7 @@ pub(crate) fn order_type_word(lang: &str, kind: crate::domain::OrderType) -> Str
 
 /// How a bill was paid, in `lang`. The country's own names (its digital
 /// payment, its credit word) stay as the country pack has them.
-pub(crate) fn pay_word(lang: &str, pay: PayMethod, fiscal: &FiscalSettings) -> String {
+pub fn pay_word(lang: &str, pay: PayMethod, fiscal: &FiscalSettings) -> String {
     let shown = pay.label_for(fiscal);
     let key = match pay {
         PayMethod::Cash => "bw_pay_cash",

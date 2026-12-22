@@ -46,6 +46,15 @@ impl AppMain for App {
                 self.clear_stale_work_status(cx)
             }));
         }
+        // Every cart change comes from an action: keep the counter order
+        // being typed in safe from a restart (written only on a change).
+        if matches!(event, Event::Actions(_)) {
+            let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                if let Ok(mut st) = app_state().try_lock() {
+                    st.persist_counter_wip();
+                }
+            }));
+        }
         let tree_after = cx.widget_tree().stats();
         note_ui_stall(
             event,

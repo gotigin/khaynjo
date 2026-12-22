@@ -396,6 +396,39 @@ choose_icon	Válassza ki az ikont
 choose_logo	Válasszon logót
 clear_icon	Ikon törlése
 clear_photo	Tiszta fénykép
+fp_from_device	Az eszközömről
+fp_food_photos	Ételfotók
+fp_help	1459 étel fotója az alkalmazásban: nem kell internet. Koppintson egyre, hogy ehhez a tételhez kerüljön; az üzlete saját fotója lesz.
+fp_search	Ételfotók keresése
+fp_all	Összes
+fp_none	Egy fotó sem illik. Próbáljon más szót vagy kategóriát.
+fp_close	Ételfotók bezárása
+fp_picked	Fotó kiválasztva: {name}. Mentse a tételt, hogy megmaradjon.
+fp_cat_indian_mains	Indiai főételek
+fp_cat_indian_breads	Indiai kenyerek
+fp_cat_indian_rice	Rizs és biryani
+fp_cat_south_indian	Dél-indiai
+fp_cat_street_food_chaat	Utcai étel és chaat
+fp_cat_snacks	Rágcsálnivalók
+fp_cat_indo_chinese	Indo-kínai
+fp_cat_indian_sweets	Indiai édességek
+fp_cat_breakfast	Reggeli
+fp_cat_hot_beverages	Meleg italok
+fp_cat_cold_beverages	Hideg italok
+fp_cat_bakery_cafe	Pékség és kávézó
+fp_cat_desserts	Desszertek
+fp_cat_ice_cream	Fagylalt
+fp_cat_fast_food	Gyorsétel
+fp_cat_pizza_pasta	Pizza és tészta
+fp_cat_soups_salads	Levesek és saláták
+fp_cat_sides_dips	Köretek és mártogatósok
+fp_cat_chinese	Kínai
+fp_cat_thai_asian	Thai és ázsiai
+fp_cat_japanese	Japán
+fp_cat_continental	Kontinentális
+fp_cat_mexican	Mexikói
+fp_cat_middle_eastern	Közel-keleti
+fp_cat_bar	Bár és koktélok
 copy_day_book_csv	Napikönyv másolása CSV
 copy_day_close	Napi zárás másolása
 copy_items_csv	Elemek másolása CSV
@@ -901,8 +934,8 @@ locked_word	Lezárva
 set_owner_pin	TULAJDONOS BEÁLLÍTÁSA PIN
 enter_owner_passcode	ADJA MEG A TULAJDONOS JELSZÓKÓDJÁT
 enter_staff_passcode	ADJA MEG A SZEMÉLYZET JELSZÓKÓDJÁT
-pin_hint_choose	Válasszon 4–12 számjegyet · Enter vagy «Oldja fel» a mentéshez
-pin_hint_new	Új 4–12 számjegyű tulajdonos PIN · Belépés vagy feloldás
+pin_hint_choose	Válasszon 4–12 számjegyet · Belépés vagy Mentés
+pin_hint_new	Új 4–12 számjegyű tulajdonos PIN · Belépés vagy Mentés
 pin_hint_shop_code	Vásároljon eszközt · párosítási kód {}
 pin_hint_books	Ez a készülék a könyveket tárolja
 pin_hint_paired	Extra kassza párosítva – oldja fel az eladáshoz
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Fényképválasztó megnyitása…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Előbb párosítsa ezt az extra kasszát a bolt eszközével
 msg_payment_qr_cleared	Fizetési QR törölve
+msg_no_file_chooser_on_this_computer	Ezen a gépen nincs fájlválasztó. Telepítse a zenity programot, vagy használja az ételfotókat.
 msg_photo_selected	Fénykép kiválasztva: {file}
 msg_pick_a_category_first	Előbb válasszon kategóriát
 msg_pick_a_party_first_parties	Előbb válasszon felet («Felek» lap)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	A bolt visszatért a Khaynjo Cloudból: {n} módosítás 
 msg_cloud_restore_other_device	Ez a bolt még nyitva van egy másik eszközön. Amíg az az eszköz le nem áll, ez csak a módosításait kapja meg.
 msg_cloud_restore_downloading	A bolt letöltése a Khaynjo Cloudból…
 msg_cloud_restore_has_books	Ennek a boltnak már saját könyvei vannak itt, így más bolt nem állítható vissza bele.
+cloud_other_accounts_shop	Ez az üzlet {owner} fiókjáé. {user} néven jelentkezett be, ezért itt semmi sem változott. Ha üzletet szeretne nyitni {user} számára: {back}, majd {create} vagy {restore}.
+cloud_another_account	egy másik Khaynjo-fiók
+msg_cloud_link_dropped	Ennek az üzletnek a felhőmásolata egy másik Khaynjo-fiókhoz tartozik, ezért az üzletet leválasztottuk erről: {user}. Az üzletben semmi sem változott.
+msg_cloud_other_accounts_copy	Ennek az üzletnek a felhőmásolata egy másik Khaynjo-fiókhoz tartozik, ezért semmi sem lett mentve.
 cloud_copy_heading	Felhőmásolat
 cloud_copy_help	Csak a tulajdonos, a bolt Serverén. Ezek csak a felhőmásolatot módosítják; ez az eszköz mindent megtart. Az előzmények törlése eltávolítja a dátum előtti eladásokat, könyveket és készletmozgásokat, és megtartja a készlet és a tartozások nyitóegyenlegét. Az adótörvény évekig tartó megőrzést írhat elő (Indiában általában 6–8): előbb készítsen biztonsági mentést.
 cloud_clear_date_ph	Felhőelőzmények törlése ez előtt: (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} nélkül + díjak
 till_customer_ph	Vásárló neve
 till_customers_none_yet	Még nincsenek mentett vásárlók — írjon be egy nevet fent.
 till_customers_tap_pick	Koppintson a Kiválaszt gombra egy mentett vásárló használatához.
+mark_unavailable	Megjelölés nem elérhetőként
+msg_counter_order_back	A befejezetlen pultos rendelése visszajött
+recent_activity	Legutóbbi tevékenység
+recent_activity_none	Még semmi
+act_bill_paid	Számla kifizetve
+act_bill_cancelled	Számla sztornózva
+act_refund	Visszatérítés
+act_bill_changed	Számla módosítva
+act_bill_printed	Számla kinyomtatva
+act_kot_sent	Elküldve a konyhára
+act_kot_changed	Konyhai blokk frissítve
+act_dish_added	Étel hozzáadva
+act_dish_removed	Étel eltávolítva
+act_menu_changed	Étlap módosítva
+act_signed_in	Bejelentkezve
+act_pin_changed	PIN vagy jelszó beállítva
+act_staff_changed	Személyzet módosítva
+act_table_changed	Asztali rendelés frissítve
+act_stock_changed	Készlet módosítva
+act_day_closed	Nap lezárva
+act_money	Pénz rögzítve
+act_rewards	Pontok, tárca vagy utalvány
+act_bookings	Foglalás frissítve
+act_history_cleared	Régi előzmények törölve
+act_settings	Beállítások módosítva
+act_other	Egyéb változás

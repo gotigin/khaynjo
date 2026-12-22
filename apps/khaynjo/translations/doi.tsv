@@ -396,6 +396,39 @@ choose_icon	आइकन चुनें
 choose_logo	लोगो चुनें
 clear_icon	आइकन साफ करो
 clear_photo	साफ फोटो
+fp_from_device	मेरे डिवाइस थमां
+fp_food_photos	खाने दियां फोटुआं
+fp_help	ऐप च 1,459 पकवानें दियां फोटुआं न: इंटरनेट दी लोड़ नेईं। कुसै इक पर टैप करो, ओह् इस आइटम पर लग्गी जाग ते तुंदी दुकान दी अपनी फोटो बनी जाग।
+fp_search	खाने दियां फोटुआं तुप्पो
+fp_all	सारियां
+fp_none	कोई फोटो नेईं मिली। कोई होर शब्द जां श्रेणी अजमाओ।
+fp_close	खाने दियां फोटुआं बंद करो
+fp_picked	फोटो चुनी गेई: {name}। रक्खने आस्तै आइटम सेव करो।
+fp_cat_indian_mains	भारती मुक्ख पकवान
+fp_cat_indian_breads	भारती रोटियां
+fp_cat_indian_rice	चौल ते बिरयानी
+fp_cat_south_indian	दक्खनी भारती
+fp_cat_street_food_chaat	सड़का दा खाना ते चाट
+fp_cat_snacks	नाश्ता-स्नैक्स
+fp_cat_indo_chinese	इंडो-चाइनीज
+fp_cat_indian_sweets	भारती मठाइयां
+fp_cat_breakfast	सवेरे दा नाश्ता
+fp_cat_hot_beverages	गर्म पेय
+fp_cat_cold_beverages	ठंडे पेय
+fp_cat_bakery_cafe	बेकरी ते कैफे
+fp_cat_desserts	मिट्ठे पकवान
+fp_cat_ice_cream	आइसक्रीम
+fp_cat_fast_food	फास्ट फूड
+fp_cat_pizza_pasta	पिज्जा ते पास्ता
+fp_cat_soups_salads	सूप ते सलाद
+fp_cat_sides_dips	साइड ते डिप
+fp_cat_chinese	चाइनीज
+fp_cat_thai_asian	थाई ते एशियाई
+fp_cat_japanese	जापानी
+fp_cat_continental	कॉन्टिनेंटल
+fp_cat_mexican	मैक्सिकन
+fp_cat_middle_eastern	मध्य-पूर्वी
+fp_cat_bar	बार ते कॉकटेल
 copy_day_book_csv	प्रतिलिपि दिन लेजर CSV
 copy_day_close	कॉपी डे बंद करो
 copy_items_csv	मेनू आइटम नकल करो CSV
@@ -901,8 +934,8 @@ locked_word	ताला लगा दी
 set_owner_pin	सेट मालिक PIN ऐ
 enter_owner_passcode	मालिक पासकोड दर्ज करो
 enter_staff_passcode	स्टाफ पासकोड दर्ज करो
-pin_hint_choose	4–12 अंक चुनो · सेव करने लेई दर्ज करो जां अनलॉक करो
-pin_hint_new	नमें 4–12 अंकें दा मालिक PIN · दर्ज करो जां अनलॉक करो
+pin_hint_choose	4–12 अंक चुनो · दर्ज करो जां सेव करो
+pin_hint_new	नमें 4–12 अंकें दा मालिक PIN · दर्ज करो जां सेव करो
 pin_hint_shop_code	दुकान डिवाइस · जोड़ी कोड {}
 pin_hint_books	एह् उपकरण लेजरें गी पकड़दा ऐ
 pin_hint_paired	एक्स्ट्रा टिल जुड़ी गेआ — बेचने आस्तै अनलॉक करो
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	फोटो चुनने आह्ला खोल�
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	पैह्लें इस एक्स्ट्रा टिल गी दुकान दे डिवाइस कन्नै जोड़ो
 msg_payment_qr_cleared	भुगतान QR हटाई दित्ता
+msg_no_file_chooser_on_this_computer	इस कंप्यूटर पर फाइल चुनने आह्ला प्रोग्राम नेईं ऐ। zenity इंस्टॉल करो, जां खाने दियां फोटुआं बरतो।
 msg_photo_selected	फोटो चुनी गेई: {file}
 msg_pick_a_category_first	पैह्लें इक श्रेणी चुनो
 msg_pick_a_party_first_parties	पैह्लें इक पार्टी चुनो (“पार्टी” टैब)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	हट्टी खैंजो क्लाउड थम
 msg_cloud_restore_other_device	एह् हट्टी हून बी दूए डिवाइस पर खु'ल्ली दी ऐ। जिच्चर ओह् डिवाइस बंद नेईं होंदा, एह् डिवाइस सिर्फ उसदे बदलाव लैग।
 msg_cloud_restore_downloading	खैंजो क्लाउड थमां हट्टी डाउनलोड होआ करदी ऐ…
 msg_cloud_restore_has_books	इस हट्टी दा अपना हिसाब इत्थें पैह्‌लें गै ऐ, इस लेई इस च दूई हट्टी वापस नेईं आह्‌नी जाई सकदी।
+cloud_other_accounts_shop	एह् दुकान {owner} दी ऐ। तुसें {user} कन्नै साइन इन कीता ऐ, इस करी इत्थें किश नेईं बदलेआ। {user} लेई दुकान खोलने लेई: {back}, फ्ही {create} जां {restore}।
+cloud_another_account	दूआ Khaynjo खाता
+msg_cloud_link_dropped	इस दुकान दी क्लाउड कापी दूए Khaynjo खाते दी ऐ, इस करी दुकान गी {user} कोला बक्खरा कीता गेआ। दुकान च किश नेईं बदलेआ।
+msg_cloud_other_accounts_copy	इस दुकान दी क्लाउड कापी दूए Khaynjo खाते दी ऐ, इस करी किश बी बैकअप नेईं होआ।
 cloud_copy_heading	क्लाउड कापी
 cloud_copy_help	सिर्फ मालिक, दुकान दे Server पर। एह् सिर्फ क्लाउड कापी बदलदे न; एह् डिवाइस सब किश रखदा ऐ। इतिहास मटाने कन्नै तरीक थमां पैह्लें दी बिक्री, बही ते स्टॉक आवाजाही हटी जंदी ऐ, ते स्टॉक ते बकाया दा शुरुआती बैलेंस रौंह्दा ऐ। टैक्स कनून बरें तगर रिकार्ड रक्खने गी आखी सकदा ऐ (भारत च आमतौर पर 6–8): पैह्लें बैकअप बनाओ।
 cloud_clear_date_ph	क्लाउड इतिहास मटाओ इस थमां पैह्लें (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} अलग + शुल्क
 till_customer_ph	ग्राहक दा नां
 till_customers_none_yet	हाली तगर कोई सेव कीते दा ग्राहक नेईं — उप्पर नां लिखो।
 till_customers_tap_pick	सेव कीते दे ग्राहक गी बरतने लेई चुनो दबाओ।
+mark_unavailable	उपलब्ध नेईं दा निशान लाओ
+msg_counter_order_back	तुंदा अधूरा काउंटर आर्डर परतोई आया
+recent_activity	हाल दी गतिविधि
+recent_activity_none	अजें किश नेईं
+act_bill_paid	बिल चुकता होई गेआ
+act_bill_cancelled	बिल रद्द होई गेआ
+act_refund	पैसे वापसी
+act_bill_changed	बिल बदलेआ गेआ
+act_bill_printed	बिल छपेआ
+act_kot_sent	रसोई भेजेआ गेआ
+act_kot_changed	रसोई टिकट अपडेट होआ
+act_dish_added	पकवान जोड़ेआ गेआ
+act_dish_removed	पकवान हटाया गेआ
+act_menu_changed	मेन्यू बदलेआ गेआ
+act_signed_in	साइन इन होआ
+act_pin_changed	PIN जां पासवर्ड सेट होआ
+act_staff_changed	स्टाफ बदलेआ गेआ
+act_table_changed	मेज़ आर्डर अपडेट होआ
+act_stock_changed	स्टॉक बदलेआ गेआ
+act_day_closed	दिन बंद होआ
+act_money	पैसे दर्ज होए
+act_rewards	पॉइंट, वॉलेट जां वाउचर
+act_bookings	बुकिंग अपडेट होई
+act_history_cleared	पुराना इतिहास मटाया गेआ
+act_settings	सेटिंग बदली गेई
+act_other	होर बदलाव

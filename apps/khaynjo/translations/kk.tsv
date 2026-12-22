@@ -396,6 +396,39 @@ choose_icon	Белгіше таңдау
 choose_logo	Логотип таңдау
 clear_icon	Белгішені тазалау
 clear_photo	Фотоны тазалау
+fp_from_device	Құрылғымнан
+fp_food_photos	Тағам суреттері
+fp_help	Қолданбада 1 459 тағамның суреті бар: интернет керек емес. Біреуін түртіңіз, ол осы тауарға қойылады және дүкеніңіздің өз суреті болады.
+fp_search	Тағам суреттерін іздеу
+fp_all	Барлығы
+fp_none	Сәйкес сурет жоқ. Басқа сөзді не санатты байқап көріңіз.
+fp_close	Тағам суреттерін жабу
+fp_picked	Сурет таңдалды: {name}. Сақтап қалу үшін тауарды сақтаңыз.
+fp_cat_indian_mains	Үнді негізгі тағамдары
+fp_cat_indian_breads	Үнді нандары
+fp_cat_indian_rice	Күріш және бирияни
+fp_cat_south_indian	Оңтүстік Үнді
+fp_cat_street_food_chaat	Көше тағамы және чаат
+fp_cat_snacks	Жеңіл тағамдар
+fp_cat_indo_chinese	Үнді-қытай
+fp_cat_indian_sweets	Үнді тәттілері
+fp_cat_breakfast	Таңғы ас
+fp_cat_hot_beverages	Ыстық сусындар
+fp_cat_cold_beverages	Салқын сусындар
+fp_cat_bakery_cafe	Наубайхана және кафе
+fp_cat_desserts	Десерттер
+fp_cat_ice_cream	Балмұздақ
+fp_cat_fast_food	Фастфуд
+fp_cat_pizza_pasta	Пицца және паста
+fp_cat_soups_salads	Сорпалар мен салаттар
+fp_cat_sides_dips	Гарнирлер мен соустар
+fp_cat_chinese	Қытай
+fp_cat_thai_asian	Тай және Азия
+fp_cat_japanese	Жапон
+fp_cat_continental	Континенттік
+fp_cat_mexican	Мексика
+fp_cat_middle_eastern	Таяу Шығыс
+fp_cat_bar	Бар және коктейльдер
 copy_day_book_csv	Күнделік кітапты CSV көшіру
 copy_day_close	Күнді жабуды көшіру
 copy_items_csv	Тауарларды CSV көшіру
@@ -901,8 +934,8 @@ locked_word	Құлыптаулы
 set_owner_pin	ИЕСІНІҢ PIN ҚОЮ
 enter_owner_passcode	ИЕСІНІҢ КОДЫН ЕНГІЗІҢІЗ
 enter_staff_passcode	ҚЫЗМЕТКЕР КОДЫН ЕНГІЗІҢІЗ
-pin_hint_choose	4–12 сан таңдаңыз · сақтау үшін Enter немесе Құлыпты ашу
-pin_hint_new	Жаңа 4–12 сандық Иесінің PIN · Enter немесе Құлыпты ашу
+pin_hint_choose	4–12 сан таңдаңыз · Enter немесе Сақтау
+pin_hint_new	Жаңа 4–12 сандық Иесінің PIN · Enter немесе Сақтау
 pin_hint_shop_code	Дүкен құрылғысы · жұптау коды {}
 pin_hint_books	Бұл құрылғы кітаптарды ұстайды
 pin_hint_paired	Қосымша касса жұпталған — сату үшін құлыпты ашыңыз
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Фото таңдағышы ашылуда…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Алдымен бұл қосымша кассаны дүкен құрылғысымен жұптаңыз
 msg_payment_qr_cleared	Төлем QR коды тазаланды
+msg_no_file_chooser_on_this_computer	Бұл компьютерде файл таңдағыш жоқ. zenity орнатыңыз немесе тағам суреттерін пайдаланыңыз.
 msg_photo_selected	Фото таңдалды: {file}
 msg_pick_a_category_first	Алдымен санатты таңдаңыз
 msg_pick_a_party_first_parties	Алдымен контрагентті таңдаңыз («Контрагенттер» қойындысы)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Дүкен Khaynjo Cloud-тан қайтты: {n} өзг�
 msg_cloud_restore_other_device	Бұл дүкен әлі басқа құрылғыда ашық. Ол құрылғы тоқтағанша, бұл тек оның өзгерістерін алады.
 msg_cloud_restore_downloading	Дүкен Khaynjo Cloud-тан жүктелуде…
 msg_cloud_restore_has_books	Бұл дүкеннің мұнда өз есеп кітаптары бар, сондықтан оған басқа дүкенді қалпына келтіру мүмкін емес.
+cloud_other_accounts_shop	Бұл дүкен {owner} тіркелгісіне тиесілі. Сіз {user} ретінде кірдіңіз, сондықтан мұнда ештеңе өзгерген жоқ. {user} үшін дүкен ашу үшін: {back}, содан соң {create} немесе {restore}.
+cloud_another_account	басқа Khaynjo тіркелгісі
+msg_cloud_link_dropped	Бұл дүкеннің бұлттағы көшірмесі басқа Khaynjo тіркелгісіне тиесілі, сондықтан дүкен {user} тіркелгісінен ажыратылды. Дүкенде ештеңе өзгерген жоқ.
+msg_cloud_other_accounts_copy	Бұл дүкеннің бұлттағы көшірмесі басқа Khaynjo тіркелгісіне тиесілі, сондықтан ештеңе сақталмады.
 cloud_copy_heading	Бұлттағы көшірме
 cloud_copy_help	Тек Иесі, дүкеннің Server-інде. Бұлар тек бұлттағы көшірмені өзгертеді; бұл құрылғы бәрін сақтайды. Тарихты тазалау күнге дейінгі сатуларды, кітаптарды және қор қозғалыстарын өшіреді, қор мен қарыздардың бастапқы қалдықтарын сақтайды. Салық заңы жазбаларды жылдар бойы сақтауды талап етуі мүмкін (Үндістанда әдетте 6–8): алдымен сақтық көшірме жасаңыз.
 cloud_clear_date_ph	Бұлт тарихын осы күнге дейін тазалау (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} кірмейді + алымдар
 till_customer_ph	Клиенттің аты
 till_customers_none_yet	Сақталған клиенттер әлі жоқ — жоғарыда атын теріңіз.
 till_customers_tap_pick	Сақталған клиентті пайдалану үшін Таңдау түймесін басыңыз.
+mark_unavailable	Қолжетімсіз деп белгілеу
+msg_counter_order_back	Аяқталмаған касса тапсырысыңыз қайтып келді
+recent_activity	Соңғы әрекеттер
+recent_activity_none	Әзірге ештеңе жоқ
+act_bill_paid	Шот төленді
+act_bill_cancelled	Шот жойылды
+act_refund	Қайтару
+act_bill_changed	Шот өзгертілді
+act_bill_printed	Шот басып шығарылды
+act_kot_sent	Асханаға жіберілді
+act_kot_changed	Асхана билеті жаңартылды
+act_dish_added	Тағам қосылды
+act_dish_removed	Тағам алынды
+act_menu_changed	Мәзір өзгертілді
+act_signed_in	Кірді
+act_pin_changed	PIN немесе құпиясөз орнатылды
+act_staff_changed	Қызметкерлер өзгертілді
+act_table_changed	Үстел тапсырысы жаңартылды
+act_stock_changed	Қор өзгертілді
+act_day_closed	Күн жабылды
+act_money	Ақша тіркелді
+act_rewards	Ұпай, әмиян немесе ваучер
+act_bookings	Брондау жаңартылды
+act_history_cleared	Ескі тарих тазаланды
+act_settings	Баптаулар өзгертілді
+act_other	Басқа өзгеріс

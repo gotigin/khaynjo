@@ -2389,6 +2389,8 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.ui.text_input(cx, ids!(station_name_input)).set_empty_text(cx, s("station_name_ph"));
         self.ui.text_input(cx, ids!(menu_name_input)).set_empty_text(cx, s("dish_search_ph"));
         self.ui.text_input(cx, ids!(menu_aliases_input)).set_empty_text(cx, s("aliases_ph"));
+        // Same search as Add dishes (names, aliases, short codes).
+        self.ui.text_input(cx, ids!(menu_list_search)).set_empty_text(cx, s("menu_search_ph"));
         self.ui.text_input(cx, ids!(menu_unit_input)).set_empty_text(cx, s("unit_plate_ph"));
         self.ui.text_input(cx, ids!(menu_tax_input)).set_empty_text(cx, s("tax_rate_ph"));
         self.ui.text_input(cx, ids!(menu_category_input)).set_empty_text(cx, s("category_search_ph"));

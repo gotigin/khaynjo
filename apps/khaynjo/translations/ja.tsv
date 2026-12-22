@@ -396,6 +396,39 @@ choose_icon	アイコンを選ぶ
 choose_logo	ロゴを選ぶ
 clear_icon	アイコンを消す
 clear_photo	写真を消す
+fp_from_device	自分の端末から
+fp_food_photos	料理の写真
+fp_help	アプリに1,459品の料理写真が入っています。インターネットは不要です。1枚をタップするとこの商品の写真になり、お店の写真として保存されます。
+fp_search	料理の写真を検索
+fp_all	すべて
+fp_none	一致する写真がありません。別の言葉かカテゴリをお試しください。
+fp_close	料理の写真を閉じる
+fp_picked	写真を選びました: {name}。残すには商品を保存してください。
+fp_cat_indian_mains	インドのメイン料理
+fp_cat_indian_breads	インドのパン
+fp_cat_indian_rice	ライスとビリヤニ
+fp_cat_south_indian	南インド料理
+fp_cat_street_food_chaat	屋台料理とチャート
+fp_cat_snacks	軽食
+fp_cat_indo_chinese	インド中華
+fp_cat_indian_sweets	インドの甘味
+fp_cat_breakfast	朝食
+fp_cat_hot_beverages	温かい飲み物
+fp_cat_cold_beverages	冷たい飲み物
+fp_cat_bakery_cafe	ベーカリーとカフェ
+fp_cat_desserts	デザート
+fp_cat_ice_cream	アイスクリーム
+fp_cat_fast_food	ファストフード
+fp_cat_pizza_pasta	ピザとパスタ
+fp_cat_soups_salads	スープとサラダ
+fp_cat_sides_dips	サイドとディップ
+fp_cat_chinese	中華
+fp_cat_thai_asian	タイとアジア
+fp_cat_japanese	和食
+fp_cat_continental	洋食
+fp_cat_mexican	メキシコ料理
+fp_cat_middle_eastern	中東料理
+fp_cat_bar	バーとカクテル
 copy_day_book_csv	日次帳簿CSVをコピー
 copy_day_close	日次締めをコピー
 copy_items_csv	品目CSVをコピー
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	写真の選択画面を開いています…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	先にこの追加レジを店舗の端末とペアリングしてください
 msg_payment_qr_cleared	支払い用 QR をクリアしました
+msg_no_file_chooser_on_this_computer	このコンピュータにはファイル選択ツールがありません。zenity をインストールするか、料理の写真を使ってください。
 msg_photo_selected	写真を選択しました: {file}
 msg_pick_a_category_first	先にカテゴリーを選んでください
 msg_pick_a_party_first_parties	先に取引先を選んでください（「取引先」タブ）
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	ショップが Khaynjo クラウドから戻りました
 msg_cloud_restore_other_device	このショップはまだ別の端末で開かれています。その端末が止まるまで、この端末は変更を受け取るだけです。
 msg_cloud_restore_downloading	Khaynjo クラウドからショップをダウンロードしています…
 msg_cloud_restore_has_books	このショップにはすでに独自の帳簿があるため、別のショップを復元できません。
+cloud_other_accounts_shop	このお店は {owner} のものです。{user} でサインインしたため、ここでは何も変更されていません。{user} のお店を開くには：{back}、次に {create} または {restore}。
+cloud_another_account	別の Khaynjo アカウント
+msg_cloud_link_dropped	このお店のクラウドコピーは別の Khaynjo アカウントのものなので、お店と {user} のリンクを解除しました。お店の中は何も変更されていません。
+msg_cloud_other_accounts_copy	このお店のクラウドコピーは別の Khaynjo アカウントのものなので、何もバックアップされませんでした。
 cloud_copy_heading	クラウドのコピー
 cloud_copy_help	オーナーのみ、店舗のServerで操作します。変わるのはクラウドのコピーだけで、この端末はすべて保持します。履歴の消去では日付より前の売上・台帳・在庫移動を削除し、在庫と売掛・買掛の期首残高を残します。税法により記録を何年も保存する必要がある場合があります（インドでは通常6～8年）。先にバックアップを作成してください。
 cloud_clear_date_ph	この日より前のクラウド履歴を消去 (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax}別 + 諸料金
 till_customer_ph	顧客名
 till_customers_none_yet	保存済みの顧客はまだありません — 上に名前を入力してください。
 till_customers_tap_pick	保存済みの顧客を使うには「選ぶ」をタップします。
+mark_unavailable	売切にする
+msg_counter_order_back	作りかけのカウンター注文を戻しました
+recent_activity	最近の操作
+recent_activity_none	まだありません
+act_bill_paid	会計済み
+act_bill_cancelled	会計取消
+act_refund	返金
+act_bill_changed	会計を変更
+act_bill_printed	会計を印刷
+act_kot_sent	厨房へ送信
+act_kot_changed	厨房伝票を更新
+act_dish_added	料理を追加
+act_dish_removed	料理を削除
+act_menu_changed	メニューを変更
+act_signed_in	サインイン
+act_pin_changed	PINまたはパスワードを設定
+act_staff_changed	スタッフを変更
+act_table_changed	テーブル注文を更新
+act_stock_changed	在庫を変更
+act_day_closed	締め処理
+act_money	入出金を記録
+act_rewards	ポイント・ウォレット・バウチャー
+act_bookings	予約を更新
+act_history_cleared	古い履歴を削除
+act_settings	設定を変更
+act_other	その他の変更

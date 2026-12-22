@@ -396,6 +396,39 @@ choose_icon	Aukeratu ikonoa
 choose_logo	Aukeratu logotipoa
 clear_icon	Garbitu ikonoa
 clear_photo	Garbitu argazkia
+fp_from_device	Nire gailutik
+fp_food_photos	Janari-argazkiak
+fp_help	1.459 platerren argazkiak aplikazioan bertan: ez da internetik behar. Sakatu bat elementu honi jartzeko; zure dendaren argazki bihurtuko da.
+fp_search	Bilatu janari-argazkiak
+fp_all	Guztiak
+fp_none	Ez dago bat datorren argazkirik. Saiatu beste hitz edo kategoria batekin.
+fp_close	Itxi janari-argazkiak
+fp_picked	Argazkia aukeratuta: {name}. Gorde elementua mantentzeko.
+fp_cat_indian_mains	Indiako plater nagusiak
+fp_cat_indian_breads	Indiako ogiak
+fp_cat_indian_rice	Arroza eta biryania
+fp_cat_south_indian	Hego Indiakoa
+fp_cat_street_food_chaat	Kaleko janaria eta chaata
+fp_cat_snacks	Pintxoak
+fp_cat_indo_chinese	Indo-txinatarra
+fp_cat_indian_sweets	Indiako gozokiak
+fp_cat_breakfast	Gosaria
+fp_cat_hot_beverages	Edari beroak
+fp_cat_cold_beverages	Edari hotzak
+fp_cat_bakery_cafe	Okindegia eta kafetegia
+fp_cat_desserts	Postreak
+fp_cat_ice_cream	Izozkiak
+fp_cat_fast_food	Janari azkarra
+fp_cat_pizza_pasta	Pizza eta pasta
+fp_cat_soups_salads	Zopak eta entsaladak
+fp_cat_sides_dips	Osagarriak eta saltsak
+fp_cat_chinese	Txinatarra
+fp_cat_thai_asian	Thailandiarra eta asiarra
+fp_cat_japanese	Japoniarra
+fp_cat_continental	Kontinentala
+fp_cat_mexican	Mexikarra
+fp_cat_middle_eastern	Ekialde Ertainekoa
+fp_cat_bar	Taberna eta koktelak
 copy_day_book_csv	Kopiatu eguneko liburua CSV
 copy_day_close	Kopiatu egunaren itxiera
 copy_items_csv	Kopiatu artikuluak CSV
@@ -901,8 +934,8 @@ locked_word	Blokeatuta
 set_owner_pin	EZARRI JABEAREN PINa
 enter_owner_passcode	SARTU JABEAREN KODEA
 enter_staff_passcode	SARTU LANGILEAREN KODEA
-pin_hint_choose	Aukeratu 4–12 digitu · Enter edo Desblokeatu gordetzeko
-pin_hint_new	Jabearen PIN berria 4–12 digitu · Enter edo Desblokeatu
+pin_hint_choose	Aukeratu 4–12 digitu · Enter edo Gorde
+pin_hint_new	Jabearen PIN berria 4–12 digitu · Enter edo Gorde
 pin_hint_shop_code	Dendako gailua · parekatze-kodea {}
 pin_hint_books	Gailu honek liburuak gordetzen ditu
 pin_hint_paired	Kutxa gehigarria parekatuta — desblokeatu saltzeko
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Argazki-hautatzailea irekitzen…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Parekatu lehenik kutxa gehigarri hau dendako gailuarekin
 msg_payment_qr_cleared	Ordainketa QR garbituta
+msg_no_file_chooser_on_this_computer	Ordenagailu honetan ez dago fitxategi-hautatzailerik. Instalatu zenity, edo erabili janari-argazkiak.
 msg_photo_selected	Argazkia hautatuta: {file}
 msg_pick_a_category_first	Aukeratu lehenik kategoria bat
 msg_pick_a_party_first_parties	Aukeratu lehenik alde bat («Aldeak» fitxa)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Denda Khaynjo Cloud-etik itzuli da: {n} aldaketa deskarga
 msg_cloud_restore_other_device	Denda hau beste gailu batean irekita dago oraindik. Gailu hori gelditu arte, honek haren aldaketak baino ez ditu jasotzen.
 msg_cloud_restore_downloading	Denda Khaynjo Cloud-etik deskargatzen…
 msg_cloud_restore_has_books	Denda honek dagoeneko bere liburuak ditu hemen, beraz ezin da beste denda bat leheneratu bertan.
+cloud_other_accounts_shop	Denda hau {owner} kontuarena da. {user} gisa hasi duzu saioa, beraz, hemen ez da ezer aldatu. {user} kontuarentzat denda bat irekitzeko: {back}, gero {create} edo {restore}.
+cloud_another_account	beste Khaynjo kontu bat
+msg_cloud_link_dropped	Denda honen hodeiko kopia beste Khaynjo kontu batena da, beraz, denda {user} kontutik deskonektatu da. Dendan ez da ezer aldatu.
+msg_cloud_other_accounts_copy	Denda honen hodeiko kopia beste Khaynjo kontu batena da, beraz, ez da ezer babeskopiatu.
 cloud_copy_heading	Hodeiko kopia
 cloud_copy_help	Jabeak soilik, dendaren Server-ean. Hauek hodeiko kopia soilik aldatzen dute; gailu honek dena gordetzen du. Historia garbitzeak dataren aurreko salmentak, liburuak eta stock mugimenduak kentzen ditu, eta stockaren eta zorren hasierako saldoak gordetzen ditu. Zerga legeak erregistroak urteetan gordetzea eska dezake (Indian normalean 6–8): egin lehenik babeskopia.
 cloud_clear_date_ph	Garbitu hodeiko historia data honen aurretik (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} kanpo + kargak
 till_customer_ph	Bezeroaren izena
 till_customers_none_yet	Oraindik ez dago gordetako bezerorik — idatzi izen bat goian.
 till_customers_tap_pick	Sakatu Aukeratu gordetako bezero bat erabiltzeko.
+mark_unavailable	Markatu ez dagoen bezala
+msg_counter_order_back	Amaitu gabeko zure mostradoreko eskaera itzuli da
+recent_activity	Azken jarduera
+recent_activity_none	Ezer ez oraindik
+act_bill_paid	Kontua ordainduta
+act_bill_cancelled	Kontua bertan behera
+act_refund	Itzulketa
+act_bill_changed	Kontua aldatuta
+act_bill_printed	Kontua inprimatuta
+act_kot_sent	Sukaldera bidalia
+act_kot_changed	Sukaldeko txartela eguneratuta
+act_dish_added	Platera gehituta
+act_dish_removed	Platera kenduta
+act_menu_changed	Menua aldatuta
+act_signed_in	Saioa hasita
+act_pin_changed	PINa edo pasahitza ezarrita
+act_staff_changed	Langileak aldatuta
+act_table_changed	Mahaiko eskaera eguneratuta
+act_stock_changed	Stocka aldatuta
+act_day_closed	Eguna itxita
+act_money	Dirua erregistratuta
+act_rewards	Puntuak, zorroa edo bonua
+act_bookings	Erreserba eguneratuta
+act_history_cleared	Historia zaharra garbituta
+act_settings	Ezarpenak aldatuta
+act_other	Beste aldaketa bat

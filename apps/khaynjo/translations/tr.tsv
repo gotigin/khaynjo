@@ -396,6 +396,39 @@ choose_icon	Simge seç
 choose_logo	Logo seç
 clear_icon	Simgeyi kaldır
 clear_photo	Fotoğrafı temizle
+fp_from_device	Cihazımdan
+fp_food_photos	Yemek fotoğrafları
+fp_help	Uygulamada 1.459 yemeğin fotoğrafı var: internet gerekmez. Birine dokunup bu ürüne koyun; mağazanızın kendi fotoğrafı olur.
+fp_search	Yemek fotoğraflarında ara
+fp_all	Tümü
+fp_none	Eşleşen fotoğraf yok. Başka bir kelime ya da kategori deneyin.
+fp_close	Yemek fotoğraflarını kapat
+fp_picked	Fotoğraf seçildi: {name}. Saklamak için ürünü kaydedin.
+fp_cat_indian_mains	Hint ana yemekleri
+fp_cat_indian_breads	Hint ekmekleri
+fp_cat_indian_rice	Pilav ve biryani
+fp_cat_south_indian	Güney Hindistan
+fp_cat_street_food_chaat	Sokak yemeği ve chaat
+fp_cat_snacks	Atıştırmalıklar
+fp_cat_indo_chinese	Hint-Çin
+fp_cat_indian_sweets	Hint tatlıları
+fp_cat_breakfast	Kahvaltı
+fp_cat_hot_beverages	Sıcak içecekler
+fp_cat_cold_beverages	Soğuk içecekler
+fp_cat_bakery_cafe	Fırın ve kafe
+fp_cat_desserts	Tatlılar
+fp_cat_ice_cream	Dondurma
+fp_cat_fast_food	Fast food
+fp_cat_pizza_pasta	Pizza ve makarna
+fp_cat_soups_salads	Çorbalar ve salatalar
+fp_cat_sides_dips	Garnitürler ve soslar
+fp_cat_chinese	Çin
+fp_cat_thai_asian	Tayland ve Asya
+fp_cat_japanese	Japon
+fp_cat_continental	Kontinental
+fp_cat_mexican	Meksika
+fp_cat_middle_eastern	Orta Doğu
+fp_cat_bar	Bar ve kokteyller
 copy_day_book_csv	Gün defteri CSV kopyala
 copy_day_close	Gün kapanışını kopyala
 copy_items_csv	Öğe CSV kopyala
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Fotoğraf seçici açılıyor…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Önce bu ek kasayı dükkân cihazıyla eşleştirin
 msg_payment_qr_cleared	Ödeme QR kodu temizlendi
+msg_no_file_chooser_on_this_computer	Bu bilgisayarda dosya seçici yok. zenity kurun ya da yemek fotoğraflarını kullanın.
 msg_photo_selected	Fotoğraf seçildi: {file}
 msg_pick_a_category_first	Önce bir kategori seçin
 msg_pick_a_party_first_parties	Önce bir taraf seçin («Taraflar» sekmesi)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Mağaza Khaynjo Cloud'dan geri geldi: {n} değişiklik in
 msg_cloud_restore_other_device	Bu mağaza hâlâ başka bir cihazda açık. O cihaz durana kadar bu cihaz yalnızca onun değişikliklerini alır.
 msg_cloud_restore_downloading	Mağaza Khaynjo Cloud'dan indiriliyor…
 msg_cloud_restore_has_books	Bu mağazanın burada zaten kendi defterleri var, bu yüzden içine başka bir mağaza geri yüklenemez.
+cloud_other_accounts_shop	Bu dükkân {owner} hesabına ait. {user} olarak giriş yaptınız, bu yüzden burada hiçbir şey değişmedi. {user} için dükkân açmak üzere: {back}, sonra {create} veya {restore}.
+cloud_another_account	başka bir Khaynjo hesabı
+msg_cloud_link_dropped	Bu dükkânın bulut kopyası başka bir Khaynjo hesabına ait, bu yüzden dükkânın {user} ile bağlantısı kaldırıldı. Dükkânda hiçbir şey değişmedi.
+msg_cloud_other_accounts_copy	Bu dükkânın bulut kopyası başka bir Khaynjo hesabına ait, bu yüzden hiçbir şey yedeklenmedi.
 cloud_copy_heading	Bulut kopyası
 cloud_copy_help	Yalnızca sahip, dükkânın Server cihazında. Bunlar yalnızca bulut kopyasını değiştirir; bu cihaz her şeyi saklar. Geçmişi temizlemek tarihten önceki satışları, defterleri ve stok hareketlerini kaldırır, stok ve borçlar için açılış bakiyelerini korur. Vergi yasası kayıtların yıllarca saklanmasını isteyebilir (Hindistan'da genellikle 6–8): önce yedek alın.
 cloud_clear_date_ph	Şu tarihten önceki bulut geçmişini temizle (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} hariç + ücretler
 till_customer_ph	Müşteri adı
 till_customers_none_yet	Henüz kayıtlı müşteri yok — yukarıya bir ad yazın.
 till_customers_tap_pick	Kayıtlı bir müşteriyi kullanmak için Seç'e dokunun.
+mark_unavailable	Mevcut değil olarak işaretle
+msg_counter_order_back	Bitmemiş tezgâh siparişiniz geri geldi
+recent_activity	Son etkinlik
+recent_activity_none	Henüz bir şey yok
+act_bill_paid	Hesap ödendi
+act_bill_cancelled	Hesap iptal edildi
+act_refund	İade
+act_bill_changed	Hesap değiştirildi
+act_bill_printed	Hesap yazdırıldı
+act_kot_sent	Mutfağa gönderildi
+act_kot_changed	Mutfak fişi güncellendi
+act_dish_added	Yemek eklendi
+act_dish_removed	Yemek kaldırıldı
+act_menu_changed	Menü değiştirildi
+act_signed_in	Giriş yapıldı
+act_pin_changed	PIN veya şifre ayarlandı
+act_staff_changed	Personel değiştirildi
+act_table_changed	Masa siparişi güncellendi
+act_stock_changed	Stok değiştirildi
+act_day_closed	Gün kapatıldı
+act_money	Para kaydedildi
+act_rewards	Puan, cüzdan veya kupon
+act_bookings	Rezervasyon güncellendi
+act_history_cleared	Eski geçmiş temizlendi
+act_settings	Ayarlar değiştirildi
+act_other	Diğer değişiklik

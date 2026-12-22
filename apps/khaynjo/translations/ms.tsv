@@ -396,6 +396,39 @@ choose_icon	Pilih ikon
 choose_logo	Pilih logo
 clear_icon	Kosongkan ikon
 clear_photo	Foto yang jelas
+fp_from_device	Dari peranti saya
+fp_food_photos	Foto makanan
+fp_help	Foto 1,459 hidangan ada dalam aplikasi: tiada internet diperlukan. Ketik satu untuk meletakkannya pada item ini; ia menjadi foto kedai anda sendiri.
+fp_search	Cari foto makanan
+fp_all	Semua
+fp_none	Tiada foto yang sepadan. Cuba perkataan atau kategori lain.
+fp_close	Tutup foto makanan
+fp_picked	Foto dipilih: {name}. Simpan item untuk mengekalkannya.
+fp_cat_indian_mains	Hidangan utama India
+fp_cat_indian_breads	Roti India
+fp_cat_indian_rice	Nasi & biryani
+fp_cat_south_indian	India Selatan
+fp_cat_street_food_chaat	Makanan jalanan & chaat
+fp_cat_snacks	Snek
+fp_cat_indo_chinese	Indo-Cina
+fp_cat_indian_sweets	Manisan India
+fp_cat_breakfast	Sarapan
+fp_cat_hot_beverages	Minuman panas
+fp_cat_cold_beverages	Minuman sejuk
+fp_cat_bakery_cafe	Bakeri & kafe
+fp_cat_desserts	Pencuci mulut
+fp_cat_ice_cream	Aiskrim
+fp_cat_fast_food	Makanan segera
+fp_cat_pizza_pasta	Piza & pasta
+fp_cat_soups_salads	Sup & salad
+fp_cat_sides_dips	Lauk sampingan & sos
+fp_cat_chinese	Cina
+fp_cat_thai_asian	Thai & Asia
+fp_cat_japanese	Jepun
+fp_cat_continental	Kontinental
+fp_cat_mexican	Mexico
+fp_cat_middle_eastern	Timur Tengah
+fp_cat_bar	Bar & koktel
 copy_day_book_csv	Salin lejar hari CSV
 copy_day_close	Tutup hari salinan
 copy_items_csv	Salin item CSV
@@ -901,8 +934,8 @@ locked_word	Terkunci
 set_owner_pin	PEMILIK SET PIN
 enter_owner_passcode	MASUKKAN KOD LALUAN PEMILIK
 enter_staff_passcode	MASUKKAN KOD LALUAN STAF
-pin_hint_choose	Pilih 4–12 digit · Masukkan atau Buka Kunci untuk menyimpan
-pin_hint_new	Pemilik 4–12 digit baharu PIN · Masukkan atau Buka Kunci
+pin_hint_choose	Pilih 4–12 digit · Masukkan atau Simpan
+pin_hint_new	Pemilik 4–12 digit baharu PIN · Masukkan atau Simpan
 pin_hint_shop_code	Beli peranti · kod berpasangan {}
 pin_hint_books	Peranti ini memegang lejar
 pin_hint_paired	Kaunter tambahan berpasangan — buka kunci untuk menjual
@@ -954,7 +987,7 @@ starting_pin_ph	Bermula PIN (4–12 digit)
 station_name_ph	Nama stesen (cth. Tandoor, Fryer, Cold)
 station_new_ph	Stesen dapur (pilihan, cth. Tandoor — dibuat jika baharu)
 table_name_ph	Nama meja makan (cth. Patio 1, Kaunter 2)
-tax_rate_ph	Nama kadar cukai atau % — Standard, Dikurangkan, 0, 5, 12, 18, 20
+tax_rate_ph	Nama kadar cukai atau % — 5, 18
 to_code_ph	Kepada kod (kg)
 uncleared_no_ph	Tidak dikosongkan # di atas
 unit_cost_ph	Kos seunit
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Membuka pemilih foto…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Pasangkan kaunter tambahan ini dengan peranti kedai dahulu
 msg_payment_qr_cleared	QR pembayaran dikosongkan
+msg_no_file_chooser_on_this_computer	Komputer ini tiada pemilih fail. Pasang zenity, atau gunakan foto makanan.
 msg_photo_selected	Foto dipilih: {file}
 msg_pick_a_category_first	Pilih kategori dahulu
 msg_pick_a_party_first_parties	Pilih pihak dahulu (tab «Pihak»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Kedai sudah kembali daripada Khaynjo Cloud: {n} perubahan
 msg_cloud_restore_other_device	Kedai ini masih dibuka pada peranti lain. Sehingga peranti itu berhenti, peranti ini hanya menerima perubahannya.
 msg_cloud_restore_downloading	Memuat turun kedai daripada Khaynjo Cloud…
 msg_cloud_restore_has_books	Kedai ini sudah ada buku akaunnya sendiri di sini, jadi kedai lain tidak boleh dipulihkan ke dalamnya.
+cloud_other_accounts_shop	Kedai ini milik {owner}. Anda log masuk sebagai {user}, jadi tiada apa-apa berubah di sini. Untuk membuka kedai bagi {user}: {back}, kemudian {create} atau {restore}.
+cloud_another_account	akaun Khaynjo lain
+msg_cloud_link_dropped	Salinan awan kedai ini milik akaun Khaynjo lain, jadi kedai dinyahpaut daripada {user}. Tiada apa-apa dalam kedai berubah.
+msg_cloud_other_accounts_copy	Salinan awan kedai ini milik akaun Khaynjo lain, jadi tiada apa-apa disandarkan.
 cloud_copy_heading	Salinan awan
 cloud_copy_help	Pemilik sahaja, pada Server kedai. Ini hanya mengubah salinan awan; peranti ini menyimpan semuanya. Kosongkan sejarah membuang jualan, lejar dan pergerakan stok sebelum tarikh itu dan mengekalkan baki pembukaan untuk stok dan hutang. Undang-undang cukai mungkin memerlukan rekod disimpan bertahun-tahun (India biasanya 6–8): buat sandaran dahulu.
 cloud_clear_date_ph	Kosongkan sejarah awan sebelum (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	Tidak termasuk {tax} + caj
 till_customer_ph	Nama pelanggan
 till_customers_none_yet	Belum ada pelanggan disimpan — taip nama di atas.
 till_customers_tap_pick	Ketik Pilih untuk menggunakan pelanggan yang disimpan.
+mark_unavailable	Tandakan tidak tersedia
+msg_counter_order_back	Pesanan kaunter anda yang belum siap telah kembali
+recent_activity	Aktiviti terkini
+recent_activity_none	Belum ada apa-apa
+act_bill_paid	Bil dibayar
+act_bill_cancelled	Bil dibatalkan
+act_refund	Bayaran balik
+act_bill_changed	Bil diubah
+act_bill_printed	Bil dicetak
+act_kot_sent	Dihantar ke dapur
+act_kot_changed	Tiket dapur dikemas kini
+act_dish_added	Hidangan ditambah
+act_dish_removed	Hidangan dibuang
+act_menu_changed	Menu diubah
+act_signed_in	Log masuk
+act_pin_changed	PIN atau kata laluan ditetapkan
+act_staff_changed	Kakitangan diubah
+act_table_changed	Pesanan meja dikemas kini
+act_stock_changed	Stok diubah
+act_day_closed	Hari ditutup
+act_money	Wang direkodkan
+act_rewards	Mata, dompet atau baucar
+act_bookings	Tempahan dikemas kini
+act_history_cleared	Sejarah lama dikosongkan
+act_settings	Tetapan diubah
+act_other	Perubahan lain

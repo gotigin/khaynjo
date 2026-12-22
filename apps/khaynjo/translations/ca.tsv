@@ -396,6 +396,39 @@ choose_icon	Tria icona
 choose_logo	Tria logotip
 clear_icon	Treu la icona
 clear_photo	Treu la foto
+fp_from_device	Des del meu dispositiu
+fp_food_photos	Fotos de plats
+fp_help	Fotos de 1.459 plats, dins l'app: no cal internet. Toqueu-ne una per posar-la en aquest article; passa a ser la foto de la vostra botiga.
+fp_search	Cerca fotos de plats
+fp_all	Totes
+fp_none	Cap foto coincideix. Proveu una altra paraula o categoria.
+fp_close	Tanca les fotos de plats
+fp_picked	Foto triada: {name}. Deseu l'article per conservar-la.
+fp_cat_indian_mains	Plats principals indis
+fp_cat_indian_breads	Pans indis
+fp_cat_indian_rice	Arròs i biryani
+fp_cat_south_indian	Sud de l'Índia
+fp_cat_street_food_chaat	Menjar de carrer i chaat
+fp_cat_snacks	Aperitius
+fp_cat_indo_chinese	Indoxinès
+fp_cat_indian_sweets	Dolços indis
+fp_cat_breakfast	Esmorzar
+fp_cat_hot_beverages	Begudes calentes
+fp_cat_cold_beverages	Begudes fredes
+fp_cat_bakery_cafe	Fleca i cafè
+fp_cat_desserts	Postres
+fp_cat_ice_cream	Gelats
+fp_cat_fast_food	Menjar ràpid
+fp_cat_pizza_pasta	Pizza i pasta
+fp_cat_soups_salads	Sopes i amanides
+fp_cat_sides_dips	Guarnicions i salses
+fp_cat_chinese	Xinès
+fp_cat_thai_asian	Tailandès i asiàtic
+fp_cat_japanese	Japonès
+fp_cat_continental	Continental
+fp_cat_mexican	Mexicà
+fp_cat_middle_eastern	Orient Mitjà
+fp_cat_bar	Bar i còctels
 copy_day_book_csv	Copia el llibre del dia CSV
 copy_day_close	Copia el tancament del dia
 copy_items_csv	Copia articles CSV
@@ -901,8 +934,8 @@ locked_word	Bloquejat
 set_owner_pin	POSA EL PIN DEL PROPIETARI
 enter_owner_passcode	INTRODUEIX EL CODI DEL PROPIETARI
 enter_staff_passcode	INTRODUEIX EL CODI DEL PERSONAL
-pin_hint_choose	Trieu 4–12 dígits · Retorn o Desbloqueja per desar
-pin_hint_new	PIN de propietari nou de 4–12 dígits · Retorn o Desbloqueja
+pin_hint_choose	Trieu 4–12 dígits · Retorn o Desa
+pin_hint_new	PIN de propietari nou de 4–12 dígits · Retorn o Desa
 pin_hint_shop_code	Dispositiu de la botiga · codi d'aparellament {}
 pin_hint_books	Aquest dispositiu guarda els llibres
 pin_hint_paired	Caixa extra aparellada — desbloquegeu per vendre
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	S'està obrint el selector de fotos…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Primer aparelleu aquesta caixa extra amb el dispositiu de la botiga
 msg_payment_qr_cleared	QR de pagament esborrat
+msg_no_file_chooser_on_this_computer	No hi ha cap selector de fitxers en aquest ordinador. Instal·leu zenity o feu servir les fotos de plats.
 msg_photo_selected	Foto triada: {file}
 msg_pick_a_category_first	Primer trieu una categoria
 msg_pick_a_party_first_parties	Primer trieu una part (pestanya «Parts»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	La botiga ha tornat de Khaynjo Cloud: {n} canvi(s) baixat
 msg_cloud_restore_other_device	Aquesta botiga encara és oberta en un altre dispositiu. Fins que aquell dispositiu s’aturi, aquest només en rep els canvis.
 msg_cloud_restore_downloading	S’està baixant la botiga de Khaynjo Cloud…
 msg_cloud_restore_has_books	Aquesta botiga ja té els seus propis llibres aquí, així que no s’hi pot restaurar una altra botiga.
+cloud_other_accounts_shop	Aquesta botiga pertany a {owner}. Has iniciat la sessió com a {user}, així que aquí no s'ha canviat res. Per obrir una botiga per a {user}: {back}, després {create} o {restore}.
+cloud_another_account	un altre compte de Khaynjo
+msg_cloud_link_dropped	La còpia al núvol d'aquesta botiga pertany a un altre compte de Khaynjo, així que la botiga s'ha desvinculat de {user}. No s'ha canviat res a la botiga.
+msg_cloud_other_accounts_copy	La còpia al núvol d'aquesta botiga pertany a un altre compte de Khaynjo, així que no s'ha fet cap còpia de seguretat.
 cloud_copy_heading	Còpia al núvol
 cloud_copy_help	Només el propietari, al Server de la botiga. Això només canvia la còpia al núvol; aquest dispositiu ho conserva tot. Esborrar l'historial elimina vendes, llibres i moviments d'estoc anteriors a la data i conserva saldos d'obertura d'estoc i deutes. La llei fiscal pot exigir conservar els registres anys (a l'Índia normalment 6–8): feu primer una còpia de seguretat.
 cloud_clear_date_ph	Esborra l'historial al núvol abans de (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} no inclòs + càrrecs
 till_customer_ph	Nom del client
 till_customers_none_yet	Encara no hi ha clients desats — escriu un nom a dalt.
 till_customers_tap_pick	Toca Tria per fer servir un client desat.
+mark_unavailable	Marca com a no disponible
+msg_counter_order_back	La vostra comanda de taulell inacabada ha tornat
+recent_activity	Activitat recent
+recent_activity_none	Encara res
+act_bill_paid	Compte pagat
+act_bill_cancelled	Compte anul·lat
+act_refund	Reemborsament
+act_bill_changed	Compte modificat
+act_bill_printed	Compte imprès
+act_kot_sent	Enviat a la cuina
+act_kot_changed	Tiquet de cuina actualitzat
+act_dish_added	Plat afegit
+act_dish_removed	Plat eliminat
+act_menu_changed	Carta modificada
+act_signed_in	Sessió iniciada
+act_pin_changed	PIN o contrasenya definits
+act_staff_changed	Personal modificat
+act_table_changed	Comanda de taula actualitzada
+act_stock_changed	Estoc modificat
+act_day_closed	Dia tancat
+act_money	Diners registrats
+act_rewards	Punts, moneder o val
+act_bookings	Reserva actualitzada
+act_history_cleared	Historial antic esborrat
+act_settings	Configuració modificada
+act_other	Altres canvis

@@ -396,6 +396,39 @@ choose_icon	Vyberte ikonu
 choose_logo	Vyberte logo
 clear_icon	Vymazat ikonu
 clear_photo	Jasná fotka
+fp_from_device	Z mého zařízení
+fp_food_photos	Fotky jídel
+fp_help	Fotky 1 459 jídel přímo v aplikaci: bez internetu. Klepněte na jednu a dáte ji této položce; stane se vlastní fotkou vašeho obchodu.
+fp_search	Hledat fotky jídel
+fp_all	Vše
+fp_none	Žádná fotka neodpovídá. Zkuste jiné slovo nebo kategorii.
+fp_close	Zavřít fotky jídel
+fp_picked	Fotka vybrána: {name}. Uložte položku, aby zůstala.
+fp_cat_indian_mains	Indická hlavní jídla
+fp_cat_indian_breads	Indické chleby
+fp_cat_indian_rice	Rýže a biryani
+fp_cat_south_indian	Jihoindická
+fp_cat_street_food_chaat	Pouliční jídlo a chaat
+fp_cat_snacks	Svačiny
+fp_cat_indo_chinese	Indočínská
+fp_cat_indian_sweets	Indické sladkosti
+fp_cat_breakfast	Snídaně
+fp_cat_hot_beverages	Teplé nápoje
+fp_cat_cold_beverages	Studené nápoje
+fp_cat_bakery_cafe	Pekárna a kavárna
+fp_cat_desserts	Dezerty
+fp_cat_ice_cream	Zmrzlina
+fp_cat_fast_food	Rychlé občerstvení
+fp_cat_pizza_pasta	Pizza a těstoviny
+fp_cat_soups_salads	Polévky a saláty
+fp_cat_sides_dips	Přílohy a dipy
+fp_cat_chinese	Čínská
+fp_cat_thai_asian	Thajská a asijská
+fp_cat_japanese	Japonská
+fp_cat_continental	Kontinentální
+fp_cat_mexican	Mexická
+fp_cat_middle_eastern	Blízkovýchodní
+fp_cat_bar	Bar a koktejly
 copy_day_book_csv	Kopírovat denní knihu CSV
 copy_day_close	Kopírovat uzávěrku dne
 copy_items_csv	Kopírovat položky CSV
@@ -901,8 +934,8 @@ locked_word	Zamčeno
 set_owner_pin	NASTAVIT VLASTNÍKA PIN
 enter_owner_passcode	ZADEJTE HESLO VLASTNÍKA
 enter_staff_passcode	ZADEJTE PERSONÁLNÍ HESLO
-pin_hint_choose	Vyberte 4–12 číslic · Enter nebo Unlock pro uložení
-pin_hint_new	Nový 4–12místný vlastník PIN · Enter nebo Unlock
+pin_hint_choose	Vyberte 4–12 číslic · Enter nebo Uložit
+pin_hint_new	Nový 4–12místný vlastník PIN · Enter nebo Uložit
 pin_hint_shop_code	Zařízení obchodu · párovací kód {}
 pin_hint_books	Toto zařízení drží knihy
 pin_hint_paired	Extra do spárování – odemknutí před prodejem
@@ -954,7 +987,7 @@ starting_pin_ph	Počínaje PIN (4–12 číslic)
 station_name_ph	Název stanice (např. Tandoor, Fryer, Cold)
 station_new_ph	Kuchyňská stanice (volitelná, např. Tandoor – vytvořena, pokud je nová)
 table_name_ph	Název jídelního stolu (např. Patio 1, Pult 2)
-tax_rate_ph	Název daňové sazby nebo % — Standardní, Snížená, 0, 5, 12, 18, 20
+tax_rate_ph	Název daňové sazby nebo % — 5, 18
 to_code_ph	Do kódu (kg)
 uncleared_no_ph	Nevymazáno # výše
 unit_cost_ph	Jednotková cena
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Otevírám výběr fotky…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Nejprve spárujte tuto další pokladnu se zařízením obchodu
 msg_payment_qr_cleared	QR pro platbu odstraněn
+msg_no_file_chooser_on_this_computer	Na tomto počítači chybí výběr souborů. Nainstalujte zenity, nebo použijte fotky jídel.
 msg_photo_selected	Vybraná fotka: {file}
 msg_pick_a_category_first	Nejprve vyberte kategorii
 msg_pick_a_party_first_parties	Nejprve vyberte stranu (karta «Strany»)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Obchod je zpět z Khaynjo Cloud: staženo změn: {n}. Nas
 msg_cloud_restore_other_device	Tento obchod je stále otevřený na jiném zařízení. Dokud se to zařízení nezastaví, toto jen přijímá jeho změny.
 msg_cloud_restore_downloading	Stahování obchodu z Khaynjo Cloud…
 msg_cloud_restore_has_books	Tento obchod tu už má vlastní účetní knihy, takže do něj nelze obnovit jiný obchod.
+cloud_other_accounts_shop	Tento obchod patří účtu {owner}. Přihlásili jste se jako {user}, takže se tu nic nezměnilo. Chcete-li otevřít obchod pro {user}: {back}, potom {create} nebo {restore}.
+cloud_another_account	jinému účtu Khaynjo
+msg_cloud_link_dropped	Cloudová kopie tohoto obchodu patří jinému účtu Khaynjo, proto byl obchod odpojen od {user}. V obchodě se nic nezměnilo.
+msg_cloud_other_accounts_copy	Cloudová kopie tohoto obchodu patří jinému účtu Khaynjo, proto se nic nezálohovalo.
 cloud_copy_heading	Kopie v cloudu
 cloud_copy_help	Jen vlastník, na Serveru obchodu. Mění pouze kopii v cloudu; toto zařízení si ponechá vše. Vymazání historie odstraní prodeje, knihy a pohyby zásob před datem a ponechá počáteční zůstatky zásob a dluhů. Daňový zákon může vyžadovat uchování záznamů po léta (v Indii obvykle 6–8): nejdřív vytvořte zálohu.
 cloud_clear_date_ph	Vymazat historii v cloudu před (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	bez {tax} + poplatky
 till_customer_ph	Jméno zákazníka
 till_customers_none_yet	Zatím žádní uložení zákazníci — zadejte jméno výše.
 till_customers_tap_pick	Klepnutím na Vybrat použijete uloženého zákazníka.
+mark_unavailable	Označit jako nedostupné
+msg_counter_order_back	Vaše nedokončená objednávka na pokladně je zpět
+recent_activity	Nedávná aktivita
+recent_activity_none	Zatím nic
+act_bill_paid	Účet zaplacen
+act_bill_cancelled	Účet zrušen
+act_refund	Vrácení peněz
+act_bill_changed	Účet změněn
+act_bill_printed	Účet vytištěn
+act_kot_sent	Odesláno do kuchyně
+act_kot_changed	Kuchyňský lístek aktualizován
+act_dish_added	Jídlo přidáno
+act_dish_removed	Jídlo odebráno
+act_menu_changed	Menu změněno
+act_signed_in	Přihlášení
+act_pin_changed	PIN nebo heslo nastaveno
+act_staff_changed	Personál změněn
+act_table_changed	Objednávka stolu aktualizována
+act_stock_changed	Zásoby změněny
+act_day_closed	Den uzavřen
+act_money	Peníze zaznamenány
+act_rewards	Body, peněženka nebo poukaz
+act_bookings	Rezervace aktualizována
+act_history_cleared	Stará historie smazána
+act_settings	Nastavení změněno
+act_other	Jiná změna

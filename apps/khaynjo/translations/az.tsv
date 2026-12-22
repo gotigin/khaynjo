@@ -396,6 +396,39 @@ choose_icon	Nişan seç
 choose_logo	Loqo seç
 clear_icon	Nişanı sil
 clear_photo	Şəkli sil
+fp_from_device	Cihazımdan
+fp_food_photos	Yemək şəkilləri
+fp_help	Tətbiqdə 1.459 yeməyin şəkli var: internet lazım deyil. Birinə toxunun, bu məhsula qoyulsun; mağazanızın öz şəkli olacaq.
+fp_search	Yemək şəkillərində axtar
+fp_all	Hamısı
+fp_none	Uyğun şəkil yoxdur. Başqa söz və ya kateqoriya yoxlayın.
+fp_close	Yemək şəkillərini bağla
+fp_picked	Şəkil seçildi: {name}. Saxlamaq üçün məhsulu yadda saxlayın.
+fp_cat_indian_mains	Hind əsas yeməkləri
+fp_cat_indian_breads	Hind çörəkləri
+fp_cat_indian_rice	Düyü və biryani
+fp_cat_south_indian	Cənubi Hindistan
+fp_cat_street_food_chaat	Küçə yeməyi və çat
+fp_cat_snacks	Qəlyanaltılar
+fp_cat_indo_chinese	Hind-Çin
+fp_cat_indian_sweets	Hind şirniyyatları
+fp_cat_breakfast	Səhər yeməyi
+fp_cat_hot_beverages	İsti içkilər
+fp_cat_cold_beverages	Soyuq içkilər
+fp_cat_bakery_cafe	Çörəkxana və kafe
+fp_cat_desserts	Desertlər
+fp_cat_ice_cream	Dondurma
+fp_cat_fast_food	Fast fud
+fp_cat_pizza_pasta	Pizza və makaron
+fp_cat_soups_salads	Şorbalar və salatlar
+fp_cat_sides_dips	Qarnirlər və souslar
+fp_cat_chinese	Çin
+fp_cat_thai_asian	Tay və Asiya
+fp_cat_japanese	Yapon
+fp_cat_continental	Kontinental
+fp_cat_mexican	Meksika
+fp_cat_middle_eastern	Yaxın Şərq
+fp_cat_bar	Bar və kokteyllər
 copy_day_book_csv	Günün kitabını CSV köçür
 copy_day_close	Günün bağlanışını köçür
 copy_items_csv	Məhsulları CSV köçür
@@ -901,8 +934,8 @@ locked_word	Kilidlidir
 set_owner_pin	SAHİB PIN-İNİ QOY
 enter_owner_passcode	SAHİB KODUNU DAXİL EDİN
 enter_staff_passcode	HEYƏT KODUNU DAXİL EDİN
-pin_hint_choose	4–12 rəqəm seçin · saxlamaq üçün Enter və ya Kilidi aç
-pin_hint_new	Yeni 4–12 rəqəmli Sahib PIN-i · Enter və ya Kilidi aç
+pin_hint_choose	4–12 rəqəm seçin · Enter və ya Saxla
+pin_hint_new	Yeni 4–12 rəqəmli Sahib PIN-i · Enter və ya Saxla
 pin_hint_shop_code	Mağaza cihazı · qoşulma kodu {}
 pin_hint_books	Bu cihaz kitabları saxlayır
 pin_hint_paired	Əlavə kassa qoşulub — satış üçün kilidi açın
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	Foto seçimi açılır…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	Əvvəlcə bu əlavə kassanı mağaza cihazı ilə cütləşdirin
 msg_payment_qr_cleared	Ödəniş QR-ı silindi
+msg_no_file_chooser_on_this_computer	Bu kompüterdə fayl seçici yoxdur. zenity quraşdırın və ya yemək şəkillərindən istifadə edin.
 msg_photo_selected	Şəkil seçildi: {file}
 msg_pick_a_category_first	Əvvəlcə kateqoriya seçin
 msg_pick_a_party_first_parties	Əvvəlcə tərəf seçin («Tərəflər» bölməsi)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	Mağaza Khaynjo Cloud-dan qayıtdı: {n} dəyişiklik yü
 msg_cloud_restore_other_device	Bu mağaza hələ başqa cihazda açıqdır. O cihaz dayanana qədər bu cihaz yalnız onun dəyişikliklərini alır.
 msg_cloud_restore_downloading	Mağaza Khaynjo Cloud-dan yüklənir…
 msg_cloud_restore_has_books	Bu mağazanın burada artıq öz dəftərləri var, ona görə ona başqa mağaza bərpa etmək olmur.
+cloud_other_accounts_shop	Bu mağaza {owner} hesabına aiddir. Siz {user} kimi daxil olmusunuz, ona görə burada heç nə dəyişmədi. {user} üçün mağaza açmaq üçün: {back}, sonra {create} və ya {restore}.
+cloud_another_account	başqa bir Khaynjo hesabı
+msg_cloud_link_dropped	Bu mağazanın bulud nüsxəsi başqa bir Khaynjo hesabına aiddir, ona görə mağaza {user} hesabından ayrıldı. Mağazada heç nə dəyişmədi.
+msg_cloud_other_accounts_copy	Bu mağazanın bulud nüsxəsi başqa bir Khaynjo hesabına aiddir, ona görə heç nə ehtiyat nüsxəyə köçürülmədi.
 cloud_copy_heading	Bulud nüsxəsi
 cloud_copy_help	Yalnız Sahib, mağazanın Server-ində. Bunlar yalnız bulud nüsxəsini dəyişir; bu cihaz hər şeyi saxlayır. Tarixçəni təmizləmək tarixdən əvvəlki satışları, kitabları və ehtiyat hərəkətlərini silir, ehtiyat və borclar üçün açılış qalıqlarını saxlayır. Vergi qanunu qeydləri illərlə saxlamağı tələb edə bilər (Hindistanda adətən 6–8): əvvəlcə ehtiyat nüsxə yaradın.
 cloud_clear_date_ph	Bulud tarixçəsini bu tarixdən əvvəl təmizlə (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} daxil deyil + haqlar
 till_customer_ph	Müştərinin adı
 till_customers_none_yet	Hələ saxlanmış müştəri yoxdur — yuxarıda ad yazın.
 till_customers_tap_pick	Saxlanmış müştərini istifadə etmək üçün Seç düyməsinə toxunun.
+mark_unavailable	Mövcud deyil kimi işarələ
+msg_counter_order_back	Tamamlanmamış kassa sifarişiniz geri qayıtdı
+recent_activity	Son fəaliyyət
+recent_activity_none	Hələ heç nə yoxdur
+act_bill_paid	Hesab ödənildi
+act_bill_cancelled	Hesab ləğv edildi
+act_refund	Geri qaytarma
+act_bill_changed	Hesab dəyişdirildi
+act_bill_printed	Hesab çap edildi
+act_kot_sent	Mətbəxə göndərildi
+act_kot_changed	Mətbəx bileti yeniləndi
+act_dish_added	Yemək əlavə edildi
+act_dish_removed	Yemək silindi
+act_menu_changed	Menyu dəyişdirildi
+act_signed_in	Daxil olundu
+act_pin_changed	PIN və ya parol təyin edildi
+act_staff_changed	İşçi dəyişdirildi
+act_table_changed	Masa sifarişi yeniləndi
+act_stock_changed	Ehtiyat dəyişdirildi
+act_day_closed	Gün bağlandı
+act_money	Pul qeydə alındı
+act_rewards	Xal, pul kisəsi və ya vauçer
+act_bookings	Rezervasiya yeniləndi
+act_history_cleared	Köhnə tarixçə silindi
+act_settings	Parametrlər dəyişdirildi
+act_other	Digər dəyişiklik

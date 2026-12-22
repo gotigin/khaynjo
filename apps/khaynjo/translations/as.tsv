@@ -396,6 +396,39 @@ choose_icon	আইকন বাছক
 choose_logo	ল’গ’ বাছক
 clear_icon	আইকন আঁতৰাওক
 clear_photo	ফটো আঁতৰাওক
+fp_from_device	মোৰ ডিভাইচৰ পৰা
+fp_food_photos	খাদ্যৰ ফটো
+fp_help	এপত 1,459 বিধ ব্যঞ্জনৰ ফটো আছে: ইণ্টাৰনেট নালাগে। এটাত টেপ কৰক, সেয়া এই বস্তুটোত বহিব আৰু আপোনাৰ দোকানৰ নিজৰ ফটো হ'ব।
+fp_search	খাদ্যৰ ফটো বিচাৰক
+fp_all	সকলো
+fp_none	কোনো ফটো মিল নাখালে। আন শব্দ বা শ্ৰেণী চেষ্টা কৰক।
+fp_close	খাদ্যৰ ফটো বন্ধ কৰক
+fp_picked	ফটো বাছনি কৰা হ'ল: {name}। ৰাখিবলৈ বস্তুটো ছেভ কৰক।
+fp_cat_indian_mains	ভাৰতীয় মূল ব্যঞ্জন
+fp_cat_indian_breads	ভাৰতীয় ৰুটি
+fp_cat_indian_rice	ভাত আৰু বিৰিয়ানী
+fp_cat_south_indian	দক্ষিণ ভাৰতীয়
+fp_cat_street_food_chaat	ষ্ট্ৰীট ফুড আৰু চাট
+fp_cat_snacks	জলপান
+fp_cat_indo_chinese	ইণ্ডো-চাইনিজ
+fp_cat_indian_sweets	ভাৰতীয় মিঠাই
+fp_cat_breakfast	পুৱাৰ আহাৰ
+fp_cat_hot_beverages	গৰম পানীয়
+fp_cat_cold_beverages	ঠাণ্ডা পানীয়
+fp_cat_bakery_cafe	বেকাৰী আৰু কেফে
+fp_cat_desserts	ডেজাৰ্ট
+fp_cat_ice_cream	আইচক্ৰীম
+fp_cat_fast_food	ফাষ্ট ফুড
+fp_cat_pizza_pasta	পিজা আৰু পাস্তা
+fp_cat_soups_salads	চুপ আৰু চালাদ
+fp_cat_sides_dips	চাইড আৰু ডিপ
+fp_cat_chinese	চাইনিজ
+fp_cat_thai_asian	থাই আৰু এছিয়ান
+fp_cat_japanese	জাপানী
+fp_cat_continental	কণ্টিনেণ্টেল
+fp_cat_mexican	মেক্সিকান
+fp_cat_middle_eastern	মধ্যপ্ৰাচ্য
+fp_cat_bar	বাৰ আৰু ককটেইল
 copy_day_book_csv	দিন বহী CSV কপি
 copy_day_close	দিন বন্ধ কপি কৰক
 copy_items_csv	বস্তু CSV কপি
@@ -954,7 +987,7 @@ starting_pin_ph	আৰম্ভণি PIN (4–12 সংখ্যা)
 station_name_ph	ষ্টেশ্যনৰ নাম (যেনে Tandoor, Fryer, Cold)
 station_new_ph	পাকঘৰ ষ্টেশ্যন (ঐচ্ছিক, যেনে Tandoor — নতুন হ’লে সৃষ্টি হ’ব)
 table_name_ph	টেবুলৰ নাম (যেনে Patio 1, Counter 2)
-tax_rate_ph	কৰ হাৰৰ নাম বা % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	কৰ হাৰৰ নাম বা % — 5, 18
 to_code_ph	লৈ কোড (kg)
 uncleared_no_ph	ওপৰৰ আনক্লিয়াৰ্ড #
 unit_cost_ph	একক খৰচ
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	ফটো বাছনি খোলা হৈছে…
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	প্ৰথমে এই অতিৰিক্ত টিলটো দোকানৰ ডিভাইচৰ সৈতে যোৰ কৰক
 msg_payment_qr_cleared	পৰিশোধৰ QR আঁতৰোৱা হ'ল
+msg_no_file_chooser_on_this_computer	এই কম্পিউটাৰত ফাইল বাছনি কৰা প্ৰগ্ৰাম নাই। zenity ইনষ্টল কৰক, নহয় খাদ্যৰ ফটো ব্যৱহাৰ কৰক।
 msg_photo_selected	ফটো বাছনি কৰা হ'ল: {file}
 msg_pick_a_category_first	প্ৰথমে এটা শ্ৰেণী বাছক
 msg_pick_a_party_first_parties	প্ৰথমে এটা পাৰ্টি বাছক («পাৰ্টি» টেব)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	দোকান খায়নজো ক্লাউড�
 msg_cloud_restore_other_device	এই দোকানখন এতিয়াও আন এটা ডিভাইচত খোলা আছে। সেই ডিভাইচ বন্ধ নোহোৱালৈকে এইটোৱে কেৱল তাৰ সলনিবোৰ পাব।
 msg_cloud_restore_downloading	খায়নজো ক্লাউডৰ পৰা দোকান ডাউনলোড হৈ আছে…
 msg_cloud_restore_has_books	এই দোকানৰ নিজা হিচাপ ইয়াত আগৰে পৰা আছে, সেয়ে ইয়াত আন দোকান ঘূৰাই আনিব নোৱাৰি।
+cloud_other_accounts_shop	এই দোকানখন {owner}ৰ। আপুনি {user}েৰে ছাইন ইন কৰিছে, সেয়েহে ইয়াত একো সলনি হোৱা নাই। {user}ৰ বাবে দোকান খুলিবলৈ: {back}, তাৰ পিছত {create} বা {restore}।
+cloud_another_account	আন এটা Khaynjo একাউণ্ট
+msg_cloud_link_dropped	এই দোকানৰ ক্লাউড কপি আন এটা Khaynjo একাউণ্টৰ, সেয়েহে দোকানখন {user}ৰ পৰা আঁতৰোৱা হ'ল। দোকানত একো সলনি হোৱা নাই।
+msg_cloud_other_accounts_copy	এই দোকানৰ ক্লাউড কপি আন এটা Khaynjo একাউণ্টৰ, সেয়েহে একো বেকআপ হোৱা নাই।
 cloud_copy_heading	ক্লাউড কপি
 cloud_copy_help	কেৱল Owner, দোকানৰ Server-ত। এইবোৰে কেৱল ক্লাউড কপি সলনি কৰে; এই ডিভাইচে সকলো ৰাখে। ইতিহাস মচিলে তাৰিখৰ আগৰ বিক্ৰী, লেজাৰ আৰু ষ্টক চলাচল আঁতৰে আৰু ষ্টক আৰু বাকীৰ আৰম্ভণি বেলেঞ্চ ৰাখে। কৰ আইনে বছৰ ধৰি ৰেকৰ্ড ৰাখিবলৈ ক'ব পাৰে (ভাৰতত সাধাৰণতে 6–8): প্ৰথমে বেকআপ বনাওক।
 cloud_clear_date_ph	ক্লাউড ইতিহাস মচক ইয়াৰ আগলৈ (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} বাদে + মাচুল
 till_customer_ph	গ্ৰাহকৰ নাম
 till_customers_none_yet	এতিয়ালৈকে কোনো সংৰক্ষিত গ্ৰাহক নাই — ওপৰত এটা নাম লিখক।
 till_customers_tap_pick	সংৰক্ষিত গ্ৰাহক ব্যৱহাৰ কৰিবলৈ বাছক টিপক।
+mark_unavailable	উপলব্ধ নহয় বুলি চিহ্নিত কৰক
+msg_counter_order_back	আপোনাৰ অসম্পূৰ্ণ কাউণ্টাৰ অৰ্ডাৰ ঘূৰি আহিছে
+recent_activity	শেহতীয়া কাৰ্যকলাপ
+recent_activity_none	এতিয়ালৈকে একো নাই
+act_bill_paid	বিল পৰিশোধ হ'ল
+act_bill_cancelled	বিল বাতিল হ'ল
+act_refund	ধন ঘূৰাই দিয়া
+act_bill_changed	বিল সলনি হ'ল
+act_bill_printed	বিল প্ৰিণ্ট হ'ল
+act_kot_sent	পাকঘৰলৈ পঠোৱা হ'ল
+act_kot_changed	পাকঘৰৰ টিকট আপডেট হ'ল
+act_dish_added	ব্যঞ্জন যোগ হ'ল
+act_dish_removed	ব্যঞ্জন আঁতৰোৱা হ'ল
+act_menu_changed	মেনু সলনি হ'ল
+act_signed_in	ছাইন ইন হ'ল
+act_pin_changed	PIN বা পাছৱৰ্ড ছেট হ'ল
+act_staff_changed	কৰ্মচাৰী সলনি হ'ল
+act_table_changed	টেবুলৰ অৰ্ডাৰ আপডেট হ'ল
+act_stock_changed	ষ্টক সলনি হ'ল
+act_day_closed	দিন বন্ধ হ'ল
+act_money	ধন লিপিবদ্ধ হ'ল
+act_rewards	পইণ্ট, ৱালেট বা ভাউচাৰ
+act_bookings	বুকিং আপডেট হ'ল
+act_history_cleared	পুৰণি ইতিহাস মচা হ'ল
+act_settings	ছেটিংছ সলনি হ'ল
+act_other	অন্য সলনি

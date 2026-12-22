@@ -396,6 +396,39 @@ choose_icon	आइकन चुणो
 choose_logo	लोगो चुणो
 clear_icon	चिन्ह साफ़ करो
 clear_photo	साफ फोटू
+fp_from_device	म्हारै डिवाइस सूं
+fp_food_photos	खाणै री फोटुवां
+fp_help	ऐप में 1,459 पकवानां री फोटुवां है: इंटरनेट री जरूरत कोनी। किणी एक माथै टैप करो, वा इण आइटम माथै लाग जासी अर थांरी दुकान री आपरी फोटू बण जासी।
+fp_search	खाणै री फोटुवां सोधो
+fp_all	सगळी
+fp_none	कोई फोटू कोनी मिळी। दूजो सबद या श्रेणी अजमावो।
+fp_close	खाणै री फोटुवां बंद करो
+fp_picked	फोटू चुणीजगी: {name}। राखण सारू आइटम सेव करो।
+fp_cat_indian_mains	भारतीय मुख्य पकवान
+fp_cat_indian_breads	भारतीय रोटियां
+fp_cat_indian_rice	चावळ अर बिरयानी
+fp_cat_south_indian	दिखणादो भारतीय
+fp_cat_street_food_chaat	गळी रो खाणो अर चाट
+fp_cat_snacks	नास्तो-स्नैक्स
+fp_cat_indo_chinese	इंडो-चाइनीज
+fp_cat_indian_sweets	भारतीय मिठाइयां
+fp_cat_breakfast	सवेरै रो नास्तो
+fp_cat_hot_beverages	गरम पेय
+fp_cat_cold_beverages	ठंडा पेय
+fp_cat_bakery_cafe	बेकरी अर कैफे
+fp_cat_desserts	मीठा पकवान
+fp_cat_ice_cream	आइसक्रीम
+fp_cat_fast_food	फास्ट फूड
+fp_cat_pizza_pasta	पिज्जा अर पास्ता
+fp_cat_soups_salads	सूप अर सलाद
+fp_cat_sides_dips	साइड अर डिप
+fp_cat_chinese	चाइनीज
+fp_cat_thai_asian	थाई अर एशियाई
+fp_cat_japanese	जापानी
+fp_cat_continental	कॉन्टिनेंटल
+fp_cat_mexican	मैक्सिकन
+fp_cat_middle_eastern	मध्य-पूरबी
+fp_cat_bar	बार अर कॉकटेल
 copy_day_book_csv	प्रतिलिपि दिवस री किताब CSV
 copy_day_close	प्रतिलिपि दिवस बंद
 copy_items_csv	वस्तुवां री प्रतिलिपि CSV
@@ -901,8 +934,8 @@ locked_word	बंद कर दियो गयो
 set_owner_pin	मालिक नै सेट करो PIN
 enter_owner_passcode	मालिक रो पासकोड दर्ज करो
 enter_staff_passcode	स्टाफ पासकोड दर्ज करो
-pin_hint_choose	4-12 अंक चुणो · बचाबा रै वास्तै दर्ज करो या अनलॉक करो
-pin_hint_new	नयो 4-12 अंक रो मालिक PIN · दर्ज करो या अनलॉक करो
+pin_hint_choose	4-12 अंक चुणो · दर्ज करो या सेव करो
+pin_hint_new	नयो 4-12 अंक रो मालिक PIN · दर्ज करो या सेव करो
 pin_hint_shop_code	दुकान रो उपकरण · जोड़ी कोड {}
 pin_hint_books	यो उपकरण किताबां नै राखै है
 pin_hint_paired	अतिरिक्त टिल जुड़ग्यो — बेचबा वास्तै अनलॉक करो
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	फोटो चुणण री खिड़की ख
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	पैलां इण अतिरिक्त टिल नै दुकान रै डिवाइस सूं जोड़ो
 msg_payment_qr_cleared	भुगतान QR हटा दियो
+msg_no_file_chooser_on_this_computer	इण कंप्यूटर माथै फाइल चुणण रो प्रोग्राम कोनी। zenity इंस्टॉल करो, या खाणै री फोटुवां काम में लो।
 msg_photo_selected	फोटो चुणी: {file}
 msg_pick_a_category_first	पैलां एक श्रेणी चुणो
 msg_pick_a_party_first_parties	पैलां एक पार्टी चुणो («पार्टी» टैब)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	दुकान खैंजो क्लाउड सू
 msg_cloud_restore_other_device	आ दुकान हाल दूजै डिवाइस पै खुली है। जद तांई बो डिवाइस बंद नीं होवै, ओ डिवाइस फगत उणरा बदळाव पावैला।
 msg_cloud_restore_downloading	खैंजो क्लाउड सूं दुकान डाउनलोड होय री है…
 msg_cloud_restore_has_books	इण दुकान रो खुद रो हिसाब अठै पैलां सूं है, इण वास्तै इणमें दूजी दुकान पाछी कोनी लाई जा सकै।
+cloud_other_accounts_shop	आ दुकान {owner} री है। थे {user} सूं साइन इन कर्यो है, इण वास्ते अठै कीं कोनी बदळ्यो। {user} सारू दुकान खोलण नै: {back}, पछै {create} या {restore}।
+cloud_another_account	दूजो Khaynjo खातो
+msg_cloud_link_dropped	इण दुकान री क्लाउड कॉपी दूजै Khaynjo खातै री है, इण वास्ते दुकान नै {user} सूं अळगी करी। दुकान में कीं कोनी बदळ्यो।
+msg_cloud_other_accounts_copy	इण दुकान री क्लाउड कॉपी दूजै Khaynjo खातै री है, इण वास्ते कीं बैकअप कोनी हुयो।
 cloud_copy_heading	क्लाउड कॉपी
 cloud_copy_help	फगत मालिक, दुकान रै Server माथै। ऐ फगत क्लाउड कॉपी बदळै; ओ डिवाइस सगळो राखै। इतिहास साफ करबा सूं तारीख सूं पैलां री बिक्री, खाता अर स्टॉक री आवाजाही हटै, अर स्टॉक अर बकाया रो सरूआती बैलेंस रैवै। टैक्स कानून बरसां तांई रिकॉर्ड राखबा रो कह सकै (भारत में आमतौर पर 6–8): पैलां बैकअप बणाओ।
 cloud_clear_date_ph	इण तारीख सूं पैलां रो क्लाउड इतिहास साफ करो (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} अलग + सुलक
 till_customer_ph	ग्राहक रो नाम
 till_customers_none_yet	हाल तांई कोई सहेज्यो ग्राहक कोनी — ऊपर नाम लिखो।
 till_customers_tap_pick	सहेज्यो ग्राहक लेवण सारू चुणो दबाओ।
+mark_unavailable	उपलब्ध कोनी रो निसाण लगाओ
+msg_counter_order_back	थारो अधूरो काउंटर ऑर्डर पाछो आग्यो
+recent_activity	हाल री गतिविधि
+recent_activity_none	अजे कीं कोनी
+act_bill_paid	बिल चुकतो होग्यो
+act_bill_cancelled	बिल रद्द होग्यो
+act_refund	पइसा वापसी
+act_bill_changed	बिल बदळ्यो
+act_bill_printed	बिल छप्यो
+act_kot_sent	रसोई भेज्यो
+act_kot_changed	रसोई टिकट अपडेट होयो
+act_dish_added	पकवान जोड़्यो
+act_dish_removed	पकवान हटायो
+act_menu_changed	मेन्यू बदळ्यो
+act_signed_in	साइन इन होयो
+act_pin_changed	PIN का पासवर्ड सेट होयो
+act_staff_changed	स्टाफ बदळ्यो
+act_table_changed	टेबल ऑर्डर अपडेट होयो
+act_stock_changed	स्टॉक बदळ्यो
+act_day_closed	दिन बंद होयो
+act_money	पइसा दर्ज होया
+act_rewards	पॉइंट, वॉलेट का वाउचर
+act_bookings	बुकिंग अपडेट होई
+act_history_cleared	जूनो इतिहास मिटायो
+act_settings	सेटिंग बदळी
+act_other	दूजो बदलाव

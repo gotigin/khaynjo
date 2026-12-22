@@ -396,6 +396,39 @@ choose_icon	आइकन चुनौ
 choose_logo	लोगो चुनौ
 clear_icon	आइकन हटावौ
 clear_photo	फोटो हटावौ
+fp_from_device	हमरे डिवाइस से
+fp_food_photos	खाना कै फोटो
+fp_help	ऐप मा 1,459 पकवानन कै फोटो हैं: इंटरनेट कै जरूरत नाहीं। कौनो एक पै टैप करौ, ऊ इ आइटम पै लगि जाई अउर तोहरी दुकान कै आपन फोटो बनि जाई।
+fp_search	खाना कै फोटो खोजौ
+fp_all	सब
+fp_none	कौनो फोटो नाहीं मिली। दूसर सब्द या श्रेणी आजमावौ।
+fp_close	खाना कै फोटो बंद करौ
+fp_picked	फोटो चुनी गै: {name}। रखै खातिर आइटम सेव करौ।
+fp_cat_indian_mains	भारतीय मुख्य पकवान
+fp_cat_indian_breads	भारतीय रोटी
+fp_cat_indian_rice	भात अउर बिरयानी
+fp_cat_south_indian	दक्खिन भारतीय
+fp_cat_street_food_chaat	सड़क कै खाना अउर चाट
+fp_cat_snacks	नास्ता-स्नैक्स
+fp_cat_indo_chinese	इंडो-चाइनीज
+fp_cat_indian_sweets	भारतीय मिठाई
+fp_cat_breakfast	भिनसारे कै नास्ता
+fp_cat_hot_beverages	गरम पेय
+fp_cat_cold_beverages	ठंडा पेय
+fp_cat_bakery_cafe	बेकरी अउर कैफे
+fp_cat_desserts	मीठा पकवान
+fp_cat_ice_cream	आइसक्रीम
+fp_cat_fast_food	फास्ट फूड
+fp_cat_pizza_pasta	पिज्जा अउर पास्ता
+fp_cat_soups_salads	सूप अउर सलाद
+fp_cat_sides_dips	साइड अउर डिप
+fp_cat_chinese	चाइनीज
+fp_cat_thai_asian	थाई अउर एसियाई
+fp_cat_japanese	जापानी
+fp_cat_continental	कॉन्टिनेंटल
+fp_cat_mexican	मैक्सिकन
+fp_cat_middle_eastern	मध्य-पूरबी
+fp_cat_bar	बार अउर कॉकटेल
 copy_day_book_csv	रोज कै बही CSV कॉपी करौ
 copy_day_close	दिन बंद कॉपी करौ
 copy_items_csv	सामान CSV कॉपी करौ
@@ -901,8 +934,8 @@ locked_word	लॉक
 set_owner_pin	मालिक कै PIN रखौ
 enter_owner_passcode	मालिक कै पासकोड लिखौ
 enter_staff_passcode	करमचारी कै पासकोड लिखौ
-pin_hint_choose	4–12 अंक चुनौ · सहेजै खातिर एंटर या अनलॉक
-pin_hint_new	नवा 4–12 अंक कै मालिक PIN · एंटर या अनलॉक
+pin_hint_choose	4–12 अंक चुनौ · एंटर या सहेजौ
+pin_hint_new	नवा 4–12 अंक कै मालिक PIN · एंटर या सहेजौ
 pin_hint_shop_code	दुकान कै डिवाइस · पेयरिंग कोड {}
 pin_hint_books	ई डिवाइस बही रखत है
 pin_hint_paired	अतिरिक्त टिल जुड़ा — बेचै खातिर अनलॉक करौ
@@ -954,7 +987,7 @@ starting_pin_ph	सुरू कै PIN (4–12 अंक)
 station_name_ph	स्टेसन कै नाम (जइसे तंदूर, फ्रायर, ठंडा)
 station_new_ph	रसोई स्टेसन (मर्जी कै, जइसे तंदूर — नवा होय तौ बनी)
 table_name_ph	मेज कै नाम (जइसे Patio 1, Counter 2)
-tax_rate_ph	कर दर कै नाम या % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	कर दर कै नाम या % — 5, 18
 to_code_ph	मा कोड (kg)
 uncleared_no_ph	ऊपर नाहीं मिला #
 unit_cost_ph	इकाई लागत
@@ -1527,6 +1560,7 @@ msg_opening_photo_picker	फोटो चुनै वाला खुलत ह
 msg_png	PNG: {e}
 msg_pair_this_extra_till_to	पहिले ई अतिरिक्त टिल का दुकान कै डिवाइस से जोड़ौ
 msg_payment_qr_cleared	भुगतान QR हटा
+msg_no_file_chooser_on_this_computer	ई कंप्यूटर पै फाइल चुनै वाला प्रोग्राम नाहीं बा। zenity इंस्टॉल करौ, या खाना कै फोटो इस्तेमाल करौ।
 msg_photo_selected	फोटो चुना गवा: {file}
 msg_pick_a_category_first	पहिले श्रेणी चुनौ
 msg_pick_a_party_first_parties	पहिले पार्टी चुनौ («पार्टी» टैब)
@@ -2346,6 +2380,10 @@ msg_cloud_restore_done	दुकान खैंजो क्लाउड से
 msg_cloud_restore_other_device	ई दुकान अबहूँ दूसर डिवाइस पै खुली है। जब तक ऊ डिवाइस बंद न होइ, ई डिवाइस सिरिफ ओकर बदलाव पाई।
 msg_cloud_restore_downloading	खैंजो क्लाउड से दुकान डाउनलोड होत है…
 msg_cloud_restore_has_books	ई दुकान कै आपन हिसाब इहाँ पहिले से है, एह से एमा दूसर दुकान वापस नाहीं लाई जाइ सकत।
+cloud_other_accounts_shop	ई दुकान {owner} कै आय। आप {user} से साइन इन किहे हौ, एहि से इहाँ कछु नाहीं बदला। {user} खातिर दुकान खोलै के लिए: {back}, फिर {create} या {restore}।
+cloud_another_account	दूसर Khaynjo खाता
+msg_cloud_link_dropped	ई दुकान कै क्लाउड कॉपी दूसर Khaynjo खाता कै आय, एहि से दुकान का {user} से अलग कीन गा। दुकान मा कछु नाहीं बदला।
+msg_cloud_other_accounts_copy	ई दुकान कै क्लाउड कॉपी दूसर Khaynjo खाता कै आय, एहि से कछु बैकअप नाहीं भा।
 cloud_copy_heading	क्लाउड कॉपी
 cloud_copy_help	केवल मालिक, दुकान के Server पर। ई सब केवल क्लाउड कॉपी बदलत हैं; ई डिवाइस सब कुछ रखत है। इतिहास मिटावै से तारीख के पहिले कै बिक्री, बही अउर स्टॉक आवाजाही हटि जात है, अउर स्टॉक अउर बाकी कै शुरुआती बैलेंस रहत है। टैक्स कानून बरिसन तक रिकॉर्ड रखै कहि सकत है (भारत मा आमतौर पर 6–8): पहिले बैकअप बनाय लेव।
 cloud_clear_date_ph	क्लाउड इतिहास मिटावौ एकरे पहिले (YYYY-MM-DD)
@@ -2442,3 +2480,29 @@ bw_tax_plus_charges	{tax} अलग + सुल्क
 till_customer_ph	गाहक कै नाम
 till_customers_none_yet	अबहीं कउनौ सहेजा गाहक नाहीं — ऊपर नाम लिखौ।
 till_customers_tap_pick	सहेजा गाहक लेइ बरे चुनौ दबावौ।
+mark_unavailable	उपलब्ध नाहीं निसान लगावा
+msg_counter_order_back	तोहार अधूरा काउंटर ऑर्डर लौटि आवा
+recent_activity	हाल कै काम
+recent_activity_none	अबहीं कुछ नाहीं
+act_bill_paid	बिल चुकता भवा
+act_bill_cancelled	बिल रद्द भवा
+act_refund	पइसा वापसी
+act_bill_changed	बिल बदला गवा
+act_bill_printed	बिल छपा
+act_kot_sent	रसोई भेजा गवा
+act_kot_changed	रसोई टिकट अपडेट भवा
+act_dish_added	व्यंजन जोड़ा गवा
+act_dish_removed	व्यंजन हटावा गवा
+act_menu_changed	मेन्यू बदला गवा
+act_signed_in	साइन इन भवा
+act_pin_changed	PIN या पासवर्ड सेट भवा
+act_staff_changed	स्टाफ बदला गवा
+act_table_changed	टेबल ऑर्डर अपडेट भवा
+act_stock_changed	स्टॉक बदला गवा
+act_day_closed	दिन बंद भवा
+act_money	पइसा दर्ज भवा
+act_rewards	पॉइंट, वॉलेट या वाउचर
+act_bookings	बुकिंग अपडेट भई
+act_history_cleared	पुरान इतिहास मिटावा गवा
+act_settings	सेटिंग बदली गई
+act_other	दूसर बदलाव
