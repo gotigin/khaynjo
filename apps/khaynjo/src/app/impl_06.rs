@@ -1994,14 +1994,22 @@ impl App {
     fn paint_cloud_auth_busy_chrome(&mut self, cx: &mut Cx) {
         let busy = cloud_auth_busy();
         let status = cloud_auth_progress().lock().unwrap().clone();
+        // A Google / Microsoft / GitHub page open in the browser: its
+        // countdown in place of the still progress line.
+        let browser_line = if busy {
+            app_state().try_lock().ok().and_then(|st| browser_sign_in_line(&*st))
+        } else {
+            None
+        };
         // Lock screen and Settings → Khaynjo account share one busy flag.
-        for (ok, progress, cancel, forgot, shop) in [
+        for (ok, progress, cancel, forgot, shop, reopen) in [
             (
                 ids!(lock_cloud_ok),
                 ids!(lock_cloud_progress),
                 ids!(lock_cloud_cancel),
                 ids!(lock_cloud_forgot),
                 ids!(lock_cloud_shop),
+                ids!(lock_cloud_reopen),
             ),
             (
                 ids!(settings_cloud_ok),
@@ -2009,25 +2017,33 @@ impl App {
                 ids!(settings_cloud_cancel),
                 ids!(settings_cloud_forgot),
                 ids!(settings_cloud_shop),
+                ids!(settings_cloud_reopen),
             ),
         ] {
             self.ui.button(cx, ok).set_visible(cx, !busy);
             self.ui.widget(cx, progress).set_visible(cx, busy);
+            let status = browser_line.as_ref().filter(|_| busy).unwrap_or(&status);
             if busy && !status.is_empty() {
                 self.ui
                     .widget(cx, progress)
-                    .set_text(cx, &plain_display_text(&status));
+                    .set_text(cx, &plain_display_text(status));
             }
+            self.ui.button(cx, reopen).set_visible(cx, busy && browser_line.is_some());
             self.ui.button(cx, cancel).set_visible(cx, busy);
             self.ui.button(cx, forgot).set_visible(cx, !busy);
             self.ui.button(cx, shop).set_visible(cx, !busy);
         }
         self.paint_inapp_sign_in(cx, busy);
         self.paint_held_cloud_sign_in(cx, busy);
+        self.paint_settings_signed_in(cx, busy);
         if busy
             && let Ok(st) = app_state().try_lock() {
                 let cancel = st.t("cloud_cancel");
+                let reopen = st.t("cloud_open_page_again");
                 drop(st);
+                for path in [ids!(lock_cloud_reopen), ids!(settings_cloud_reopen)] {
+                    self.ui.button(cx, path).set_text(cx, &reopen);
+                }
                 self.ui
                     .button(cx, ids!(lock_cloud_cancel))
                     .set_text(cx, &cancel);
@@ -2053,9 +2069,7 @@ impl App {
         held_cloud_sign_in_shown().store(held.is_some(), std::sync::atomic::Ordering::SeqCst);
         // The typed fields show again once nothing is held (the busy rows
         // above leave them alone).
-        for id in [ids!(lock_cloud_name), ids!(lock_cloud_email), ids!(lock_cloud_password)] {
-            self.ui.widget(cx, id).set_visible(cx, held.is_none());
-        }
+        self.ui.view(cx, ids!(lock_cloud_fields)).set_visible(cx, held.is_none());
         let Some((line, cancel)) = held else {
             return;
         };
@@ -2128,6 +2142,41 @@ impl App {
             for (id, p) in providers.iter().zip(Provider::ALL) {
                 self.ui.button(cx, *id).set_visible(cx, !busy && p.available());
             }
+        }
+    }
+
+    /// Settings → Khaynjo account with this shop signed in here: the
+    /// account line, shop id, Sign out and Cloud shop are what apply. The
+    /// sign-in form and Google / Microsoft / GitHub go (another account can't
+    /// take this shop: one shop, one account), and come back after Sign out.
+    /// Paints after the busy rows, so it only ever hides what they showed.
+    fn paint_settings_signed_in(&mut self, cx: &mut Cx, busy: bool) {
+        // The busy chrome may paint while the state is held: then the last
+        // answer stands.
+        static SIGNED_IN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        if let Ok(st) = app_state().try_lock() {
+            let signed_in = st
+                .store
+                .as_ref()
+                .is_some_and(|s| cloud_auth::load_session(s.db_path()).is_some());
+            SIGNED_IN.store(signed_in, std::sync::atomic::Ordering::SeqCst);
+        }
+        let hide = !busy && SIGNED_IN.load(std::sync::atomic::Ordering::SeqCst);
+        // The typed fields: nothing else shows them again after Sign out.
+        self.ui.view(cx, ids!(settings_cloud_fields)).set_visible(cx, !hide);
+        if !hide {
+            return;
+        }
+        for path in [
+            ids!(settings_cloud_ok),
+            ids!(settings_cloud_forgot),
+            ids!(settings_cloud_phone_row),
+            ids!(settings_cloud_code_row),
+            ids!(settings_cloud_google),
+            ids!(settings_cloud_microsoft),
+            ids!(settings_cloud_github),
+        ] {
+            self.ui.widget(cx, path).set_visible(cx, false);
         }
     }
 
@@ -2322,13 +2371,42 @@ impl App {
         let progress = app_t("cloud_finish_in_browser").replace("{provider}", provider.name());
         cloud_idp_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
         self.start_cloud_sign_in_with(cx, progress, move |_| {
-            let (session, created) = cloud_auth_inapp::sign_in_with_provider(
-                provider,
-                cloud_auth::open_url,
-                cloud_idp_cancel(),
-            )?;
+            let (session, created) = sign_in_in_browser(provider)?;
             cloud_api::ensure_with_session(session, created)
         });
+        self.start_browser_wait_ticks(cx);
+    }
+
+    /// While a browser sign-in waits, the countdown beside it moves once a
+    /// second (`tick_browser_wait`), so the wait is never a still line.
+    fn start_browser_wait_ticks(&mut self, cx: &mut Cx) {
+        let mut st = app_state().lock().unwrap();
+        if st.browser_wait_timer.is_empty() {
+            st.browser_wait_timer = cx.start_interval(1.0);
+        }
+    }
+
+    /// One second of a browser sign-in's wait: repaint its countdown, and
+    /// stop ticking once nothing waits in the browser any more.
+    fn tick_browser_wait(&mut self, cx: &mut Cx) {
+        if browser_sign_in().lock().unwrap().is_none() && !cloud_auth_busy() && !cloud_restore_busy() {
+            let timer = std::mem::replace(&mut app_state().lock().unwrap().browser_wait_timer, Timer::empty());
+            cx.stop_timer(timer);
+        }
+        self.paint_cloud_auth_busy_chrome(cx);
+        if cloud_restore_open() {
+            self.paint_cloud_restore(cx);
+        }
+    }
+
+    /// "Open the page again": the tab was closed or lost behind other
+    /// windows; the same page opens again and the wait goes on.
+    fn reopen_browser_sign_in(&mut self, cx: &mut Cx) {
+        if let Some(url) = browser_sign_in_url()
+            && let Err(e) = cloud_auth::open_url(&url)
+        {
+            self.set_status(cx, e);
+        }
     }
 
     /// Start a sign-in whose answer `finish_cloud_continue` decides, like

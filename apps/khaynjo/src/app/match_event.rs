@@ -14,6 +14,10 @@ impl MatchEvent for App {
     }
 
     fn handle_timer(&mut self, cx: &mut Cx, e: &TimerEvent) {
+        if app_state().lock().unwrap().browser_wait_timer.is_timer(e).is_some() {
+            self.tick_browser_wait(cx);
+            return;
+        }
         // Waiting for Meta to approve the bill message: ask again, quietly.
         let wa_due = {
             let st = app_state().lock().unwrap();
@@ -1094,6 +1098,9 @@ impl MatchEvent for App {
         {
             let _ = self.navigate_back(cx);
         }
+        if self.ui.button(cx, ids!(lock_back)).clicked(actions) {
+            let _ = self.navigate_back(cx);
+        }
         if self.choice_chip_clicked(
             cx,
             actions,
@@ -1386,6 +1393,11 @@ impl MatchEvent for App {
             || self.ui.button(cx, ids!(settings_cloud_cancel)).clicked(actions)
         {
             self.abandon_cloud_auth(cx);
+        }
+        if self.ui.button(cx, ids!(lock_cloud_reopen)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_cloud_reopen)).clicked(actions)
+        {
+            self.reopen_browser_sign_in(cx);
         }
         if self.ui.button(cx, ids!(settings_cloud_sign_out)).clicked(actions) {
             self.sign_out_cloud(cx);

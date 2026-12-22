@@ -230,6 +230,9 @@ struct AppState {
     snack_text: String,
     snack_kind: SnackKind,
     snack_timer: Timer,
+    /// Ticks once a second while a Google / Microsoft / GitHub sign-in
+    /// waits in the browser (`tick_browser_wait`).
+    browser_wait_timer: Timer,
     /// Auto-dismiss seconds for snacks (per signed-in user; default 10).
     snack_secs: f64,
     /// Settings → WhatsApp: why the last look at the cloud could not show

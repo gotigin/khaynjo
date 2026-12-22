@@ -6517,6 +6517,7 @@ script_mod! {
                                                     font_size: 13.
                                                     visible: false
                                                 }
+                                                cloud_restore_reopen := QuietFitBtn{text: "Open the page again" visible: false}
                                                 cloud_restore_who := WrapLabel{
                                                     body: " "
                                                     font_color: #x260B08
@@ -6614,6 +6615,10 @@ script_mod! {
                                 flow: Down spacing: 12
                                 padding: Inset{left: 22. right: 22. top: 16. bottom: 120.}
 
+                                // Back to Server / Client: another shop, Create new
+                                // server, Restore from Khaynjo Cloud (same as Esc,
+                                // mouse Back, Android Back).
+                                lock_back := BackBtn{text: "Back"}
                                 // Offline strip (Stitch screen 01)
                                 RoundedView{
                                     width: Fill height: Fit
@@ -6832,11 +6837,17 @@ script_mod! {
                                         font_color: #x260B08
                                         font_size: 12.
                                     }
-                                    lock_cloud_name := FieldInput{empty_text: "Name (optional)"}
-                                    lock_cloud_email := FieldInput{empty_text: "Email"}
-                                    lock_cloud_password := FieldInput{
-                                        empty_text: "Password"
-                                        is_password: true
+                                    // One box, so the typed fields hide together (a TextInput has
+                                    // no visibility of its own).
+                                    lock_cloud_fields := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 12
+                                        lock_cloud_name := FieldInput{empty_text: "Name (optional)"}
+                                        lock_cloud_email := FieldInput{empty_text: "Email"}
+                                        lock_cloud_password := FieldInput{
+                                            empty_text: "Password"
+                                            is_password: true
+                                        }
                                     }
                                     lock_cloud_ok := StackPrimaryBtn{text: "Continue"}
                                     lock_cloud_progress := WrapLabel{
@@ -6846,6 +6857,7 @@ script_mod! {
                                         font_size: 15.
                                     }
                                     lock_cloud_cancel := QuietFitBtn{text: "Cancel" visible: false}
+                                    lock_cloud_reopen := QuietFitBtn{text: "Open the page again" visible: false}
                                     lock_cloud_forgot := QuietFitBtn{text: "Forgot password?"}
                                     // Phone (SMS code) and Google / Microsoft / GitHub, in the app
                                     // (cloud_auth_inapp). Shown only where this build can use them.
@@ -12908,11 +12920,17 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         // The Owner, on the shop device, when signed in or linked
                                         // (cloud_auth::may_sign_out): drops the session and the link here.
                                         settings_cloud_sign_out := QuietFitBtn{text: "Sign out" visible: false}
-                                        settings_cloud_name := FieldInput{empty_text: "Name (optional)"}
-                                        settings_cloud_email := FieldInput{empty_text: "Email"}
-                                        settings_cloud_password := FieldInput{
-                                            empty_text: "Password"
-                                            is_password: true
+                                        // One box, so the typed fields hide together (a TextInput has
+                                        // no visibility of its own).
+                                        settings_cloud_fields := View{
+                                            width: Fill height: Fit
+                                            flow: Down spacing: 14
+                                            settings_cloud_name := FieldInput{empty_text: "Name (optional)"}
+                                            settings_cloud_email := FieldInput{empty_text: "Email"}
+                                            settings_cloud_password := FieldInput{
+                                                empty_text: "Password"
+                                                is_password: true
+                                            }
                                         }
                                         settings_cloud_ok := StackPrimaryBtn{text: "Continue"}
                                         settings_cloud_progress := WrapLabel{
@@ -12922,6 +12940,7 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             font_size: 15.
                                         }
                                         settings_cloud_cancel := QuietFitBtn{text: "Cancel" visible: false}
+                                        settings_cloud_reopen := QuietFitBtn{text: "Open the page again" visible: false}
                                         settings_cloud_forgot := QuietFitBtn{text: "Forgot password?"}
                                         // Phone (SMS code) and Google / Microsoft / GitHub, in the app
                                         // (cloud_auth_inapp). Shown only where this build can use them.

@@ -1438,6 +1438,8 @@ fn en(key: &str) -> String {
         "cloud_code_sent" => "Code sent to {phone}. Enter it below.",
         "cloud_continue_with" => "Continue with {provider}",
         "cloud_finish_in_browser" => "Finish signing in with {provider} in your browser…",
+        "cloud_browser_wait_left" => "Waiting stops in {time}.",
+        "cloud_open_page_again" => "Open the page again",
         "cloud_shop" => "Cloud shop",
         "cloud_sign_out" => "Sign out",
         "cloud_signed_out" => "Signed out. This shop no longer syncs from this device; its copy in the cloud is kept.",

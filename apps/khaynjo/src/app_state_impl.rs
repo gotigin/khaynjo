@@ -92,6 +92,7 @@ impl AppState {
             snack_text: String::new(),
             snack_kind: SnackKind::Info,
             snack_timer: Timer::empty(),
+            browser_wait_timer: Timer::empty(),
             snack_secs: SnackKind::DEFAULT_SECS,
             pending_cloud_link: None,
             cloud_sign_in: None,
