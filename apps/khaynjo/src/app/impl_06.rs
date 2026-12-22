@@ -3171,6 +3171,11 @@ impl App {
         let path = image_key_path(draft_key.as_deref(), &dir);
         let preview = self.ui.widget(cx, ids!(draft_preview));
         apply_thumb_avatar(cx, &preview, &name, &path);
+        // No photo and no name yet: nothing to show (an empty red square
+        // read as broken), and nothing to clear (found 2026-12-22).
+        let has_photo = menu_images::has_photo_key(draft_key.as_deref());
+        preview.set_visible(cx, has_photo || !menu_images::name_initials(&name).is_empty());
+        self.ui.button(cx, ids!(image_clear)).set_visible(cx, has_photo);
         preview.redraw(cx);
     }
 

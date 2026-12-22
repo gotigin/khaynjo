@@ -26,6 +26,7 @@ pub mod cloud_photos;
 pub mod cloud_controls;
 pub mod cloud_view;
 pub mod cloud_restore;
+pub mod food_photos;
 pub mod menu_images;
 pub mod lan_ws;
 pub mod locks;

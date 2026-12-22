@@ -111,6 +111,46 @@ fn main() {
     }
 
     bake_translations(&manifest_dir);
+    bake_food_photos(&manifest_dir);
+}
+
+/// Food photos (Menu → Photo → Food photos): every
+/// `assets/food-photos/<category>/<dish>.webp` is carried inside the
+/// program, the same on every platform, with no file beside it to lose.
+/// `food_photos.rs` in OUT_DIR lists them, sorted, for `src/food_photos.rs`.
+fn bake_food_photos(manifest_dir: &Path) {
+    let dir = manifest_dir.join("assets").join("food-photos");
+    println!("cargo:rerun-if-changed={}", dir.display());
+    let mut photos: Vec<(String, String, PathBuf)> = Vec::new();
+    if let Ok(folders) = fs::read_dir(&dir) {
+        for folder in folders.flatten() {
+            let path = folder.path();
+            if !path.is_dir() {
+                continue;
+            }
+            println!("cargo:rerun-if-changed={}", path.display());
+            let category = folder.file_name().to_string_lossy().to_string();
+            for file in fs::read_dir(&path).into_iter().flatten().flatten() {
+                let file = file.path();
+                if file.extension().and_then(|e| e.to_str()) != Some("webp") {
+                    continue;
+                }
+                let slug = file.file_stem().unwrap().to_string_lossy().to_string();
+                photos.push((category.clone(), slug, file));
+            }
+        }
+    }
+    photos.sort();
+    let mut src = String::from("pub static FOOD_PHOTOS: &[FoodPhoto] = &[\n");
+    for (category, slug, path) in &photos {
+        let path = path.to_string_lossy().replace('\\', "/");
+        src.push_str(&format!(
+            "    FoodPhoto {{ category: {category:?}, slug: {slug:?}, bytes: include_bytes!({path:?}) }},\n"
+        ));
+    }
+    src.push_str("];\n");
+    let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
+    fs::write(out_dir.join("food_photos.rs"), src).expect("write food_photos.rs");
 }
 
 /// Google Cloud's JSON for the app's "Desktop app" OAuth client.
