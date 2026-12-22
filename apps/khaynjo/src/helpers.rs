@@ -974,3 +974,104 @@ fn pad_view_over_base(cx: &mut Cx, view: &ViewRef, key: LiveId, extra: Inset) {
 /// `nav_order_tests::every_modal_is_an_inset_sheet_or_anchored` checks this.
 const INSET_SHEETS: &[&str] = &["menu_modal", "lock_staff_modal", "upi_qr_modal", "printers_modal"];
 
+
+/// The Backup screen's "Recent activity" line for one audit event, in the
+/// shop's language: who, what (in plain words), and only the part of the
+/// detail a person reads — a dish or table name, a typed reason, a bill's
+/// amount and how it was paid. The stored detail is a developer record
+/// (ids, paise, `cust=-`); before 2026-12-22 it was shown as it is.
+fn audit_line_plain(lang: &str, e: &domain::AuditEvent, money: &dyn Fn(i64) -> String, fiscal: &FiscalSettings) -> String {
+    let what = locale::t(lang, audit_action_key(&e.action));
+    let detail = audit_detail_plain(lang, e, money, fiscal);
+    let mut line = format!("{} · {what}", e.actor_name.trim());
+    if !detail.is_empty() {
+        line.push_str(" · ");
+        line.push_str(&detail);
+    }
+    line
+}
+
+/// Locale key naming an audit action in plain words.
+fn audit_action_key(action: &str) -> &'static str {
+    let group = action.split('.').next().unwrap_or("");
+    match action {
+        "sale.finalize" => "act_bill_paid",
+        "sale.void" | "sale.undo" | "sale.quick_undo" => "act_bill_cancelled",
+        "sale.refund" => "act_refund",
+        "bill.print" | "bill.reprint" => "act_bill_printed",
+        "kot.send" => "act_kot_sent",
+        "menu.add" => "act_dish_added",
+        "menu.remove" => "act_dish_removed",
+        "staff.login" | "lan.sign_in" => "act_signed_in",
+        "staff.pin" | "staff.password" | "staff.first_pin" | "owner.pin_reset" | "owner.setup" => "act_pin_changed",
+        "day.close" | "shift.close" => "act_day_closed",
+        "history.clear" => "act_history_cleared",
+        _ => match group {
+            "sale" | "bill" => "act_bill_changed",
+            "kot" => "act_kot_changed",
+            "menu" | "product" | "recipe" | "unit" => "act_menu_changed",
+            "staff" => "act_staff_changed",
+            "table" | "line" | "waiter" => "act_table_changed",
+            "stock" | "po" | "purchase" => "act_stock_changed",
+            "day" | "credit" | "payable" | "bank" | "money" | "expense" => "act_money",
+            "wallet" | "loyalty" | "voucher" => "act_rewards",
+            "reservation" | "waitlist" => "act_bookings",
+            "area" | "station" | "tax" | "fiscal" | "lan" => "act_settings",
+            _ => "act_other",
+        },
+    }
+}
+
+/// The readable part of an audit detail (see [`audit_line_plain`]); empty
+/// when there is none. Never an id, never raw paise, never built-in English.
+fn audit_detail_plain(lang: &str, e: &domain::AuditEvent, money: &dyn Fn(i64) -> String, fiscal: &FiscalSettings) -> String {
+    let d = e.detail.trim();
+    // "<sale id>: <typed reason>…"
+    let reason = || {
+        d.split_once(':')
+            .map(|(_, r)| r.split(" · ").next().unwrap_or("").trim().to_string())
+            .unwrap_or_default()
+    };
+    match e.action.as_str() {
+        // "<id> <paise> <pay> cust=…" or "<id> charged=<paise> lines=… round=… <pay> cust=…"
+        "sale.finalize" => {
+            let words: Vec<&str> = d.split_whitespace().skip(1).collect();
+            let paise = words.iter().find_map(|w| {
+                w.strip_prefix("charged=").unwrap_or(w).parse::<i64>().ok()
+            });
+            let pay = words.iter().find_map(|w| PayMethod::parse(w));
+            let mut parts = Vec::new();
+            if let Some(p) = paise {
+                parts.push(money(p));
+            }
+            if let Some(pay) = pay {
+                parts.push(store::pay_word(lang, pay, fiscal));
+            }
+            parts.join(" · ")
+        }
+        // "<id>: <reason> · was <paise> now <paise> · rev <id>"
+        "sale.amend" => {
+            let mut out = reason();
+            let nums: Vec<i64> = d
+                .split(" · ")
+                .nth(1)
+                .unwrap_or("")
+                .split_whitespace()
+                .filter_map(|w| w.parse().ok())
+                .collect();
+            if let [was, now] = nums[..] {
+                if !out.is_empty() {
+                    out.push_str(" · ");
+                }
+                out.push_str(&format!("{} → {}", money(was), money(now)));
+            }
+            out
+        }
+        "sale.void" | "sale.undo" | "sale.quick_undo" | "sale.refund" => reason(),
+        // A dish's name (and its new price, already formatted).
+        "menu.add" | "menu.remove" | "menu.restore" | "product.upsert" => d.to_string(),
+        // "<table or bill no> · N ticket(s)"
+        "kot.send" => d.split(" · ").next().unwrap_or("").trim().to_string(),
+        _ => String::new(),
+    }
+}

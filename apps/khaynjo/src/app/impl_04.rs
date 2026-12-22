@@ -137,7 +137,13 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(lock_staff_sheet_done))
             .set_text(cx, &s("pick_done"));
-        self.ui.button(cx, ids!(pin_ok)).set_text(cx, &s("unlock"));
+        let choosing_pin = {
+            let st = app_state().lock().unwrap();
+            !st.owner_setup_complete || st.pin_reset_required
+        };
+        self.ui
+            .button(cx, ids!(pin_ok))
+            .set_text(cx, &s(if choosing_pin { "save" } else { "unlock" }));
         for path in [ids!(device_role_server), ids!(device_role_server_on)] {
             self.ui.button(cx, path).set_text(cx, &s("this_shop"));
         }

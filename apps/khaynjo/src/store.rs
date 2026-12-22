@@ -9631,6 +9631,17 @@ impl Store {
             .unwrap_or_else(|| "restaurant".into()),
         );
 
+        if table_id.is_none() {
+            // The counter order is paid: drop this person's saved unfinished
+            // order in the same transaction, so a restart can never bring a
+            // paid order back to be charged again.
+            tx.execute(
+                "DELETE FROM meta WHERE key = ?1",
+                params![store_counter_drafts::counter_wip_key(&actor.id)],
+            )
+            .map_err(|e| e.to_string())?;
+        }
+
         if let Some(tid) = table_id {
             // Close kitchen tickets already sent this visit (and leftovers)
             // *before* any new finalize KOTs, so pay-then-cook tickets stay open
@@ -15335,7 +15346,7 @@ pub(crate) fn order_type_word(lang: &str, kind: crate::domain::OrderType) -> Str
 
 /// How a bill was paid, in `lang`. The country's own names (its digital
 /// payment, its credit word) stay as the country pack has them.
-pub(crate) fn pay_word(lang: &str, pay: PayMethod, fiscal: &FiscalSettings) -> String {
+pub fn pay_word(lang: &str, pay: PayMethod, fiscal: &FiscalSettings) -> String {
     let shown = pay.label_for(fiscal);
     let key = match pay {
         PayMethod::Cash => "bw_pay_cash",

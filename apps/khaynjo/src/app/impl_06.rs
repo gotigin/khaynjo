@@ -1860,7 +1860,11 @@ impl App {
                         st.nav_back.clear();
                         st.nav_forward.clear();
                         st.screen = unlocked_home_from(&mut st);
-                        st.status = match &note {
+                        // A counter order brought back at unlock is said
+                        // (when no cloud note already takes the place).
+                        let back = (st.selected_table_id.is_none() && !st.cart.lines.is_empty())
+                            .then(|| "Your unfinished counter order is back".to_string());
+                        st.status = match note.as_ref().or(back.as_ref()) {
                             Some(note) => format!("Welcome, {} · {note}", member.lock_label_in(&st.locale.language)),
                             None => format!("Welcome, {}", member.lock_label_in(&st.locale.language)),
                         };

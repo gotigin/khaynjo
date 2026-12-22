@@ -1,0 +1,145 @@
+#[cfg(test)]
+mod counter_wip_tests {
+    //! A counter order typed in but not yet paid or parked survives closing
+    //! the app (2026-12-22 shop walk-through: three dishes on Order, app
+    //! closed, reopened, Order was empty). It comes back only for the person
+    //! who typed it, on the shop device, never once it is paid, and never
+    //! from a parked draft that was paid or discarded since.
+    use super::*;
+
+    struct Shop {
+        path: std::path::PathBuf,
+        owner: StaffMember,
+        cashier: StaffMember,
+        dal: Product,
+    }
+
+    impl Drop for Shop {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_file(&self.path);
+        }
+    }
+
+    impl Shop {
+        fn new() -> Self {
+            let path = kumkaj_khaynjo::test_dirs::run_root()
+                .join(format!("khaynjo-counter-wip-{}.sqlite3", new_id()));
+            let store = Store::open_path(&path).unwrap();
+            store.set_device_role("server").unwrap();
+            let owner = store.list_staff().unwrap().into_iter().find(|m| m.is_owner()).unwrap();
+            let cashier_id = store
+                .add_staff("Ravi", StaffRole::Cashier, "Cashier", "4321", &owner)
+                .unwrap();
+            let cashier = store.list_staff().unwrap().into_iter().find(|m| m.id == cashier_id).unwrap();
+            let dal = Product::new_basic(new_id(), "Dal Makhani", Money::from_rupees(220));
+            store.upsert_product(&dal).unwrap();
+            Shop { path, owner, cashier, dal }
+        }
+
+        /// The app as it opens: the books, this device's role, nobody in.
+        fn open(&self, role: DeviceRole) -> AppState {
+            let store = Store::open_path(&self.path).unwrap();
+            let mut st = AppState::boot();
+            st.products = store.list_products(false).unwrap();
+            st.store = Some(store);
+            st.device_role = role;
+            st
+        }
+
+        /// `who` types two Dal Makhani at the counter; the app then closes.
+        fn type_two_dal_and_close(&self, who: &StaffMember) -> AppState {
+            let mut st = self.open(DeviceRole::Server);
+            let _ = st.unlock(who.clone(), true);
+            st.cart.add_or_bump(&self.dal);
+            st.cart.add_or_bump(&self.dal);
+            st.persist_counter_wip();
+            st
+        }
+    }
+
+    fn dal_qty(st: &AppState) -> i64 {
+        st.cart.lines.iter().map(|l| l.qty).sum()
+    }
+
+    #[test]
+    fn the_same_person_gets_the_order_back_after_a_restart() {
+        let shop = Shop::new();
+        drop(shop.type_two_dal_and_close(&shop.owner));
+        let mut st = shop.open(DeviceRole::Server);
+        let _ = st.unlock(shop.owner.clone(), true);
+        assert_eq!(dal_qty(&st), 2, "the counter order was lost on restart");
+        assert!(st.selected_table_id.is_none());
+    }
+
+    #[test]
+    fn another_person_never_gets_it() {
+        let shop = Shop::new();
+        drop(shop.type_two_dal_and_close(&shop.owner));
+        let mut st = shop.open(DeviceRole::Server);
+        let _ = st.unlock(shop.cashier.clone(), true);
+        assert!(st.cart.lines.is_empty(), "the Owner's order opened under the cashier");
+        // A lock and the Owner's PIN still bring it back.
+        st.set_session(None);
+        st.cart.clear();
+        let _ = st.unlock(shop.owner.clone(), true);
+        assert_eq!(dal_qty(&st), 2);
+    }
+
+    #[test]
+    fn a_paid_order_never_comes_back() {
+        let shop = Shop::new();
+        let st = shop.type_two_dal_and_close(&shop.owner);
+        let draft = st.cart.to_sale_draft().unwrap();
+        let total = draft.total_paise;
+        // The sale's own transaction drops the saved order, before the
+        // desk is cleared: a crash right after paying cannot bring it back.
+        st.store
+            .as_ref()
+            .unwrap()
+            .finalize_sale_tenders(&draft, &[(PayMethod::Cash, total)], None, None, &shop.owner)
+            .unwrap();
+        drop(st);
+        let mut st = shop.open(DeviceRole::Server);
+        let _ = st.unlock(shop.owner.clone(), true);
+        assert!(st.cart.lines.is_empty(), "a paid counter order came back to be charged again");
+    }
+
+    #[test]
+    fn a_table_order_or_an_empty_desk_clears_it() {
+        let shop = Shop::new();
+        let mut st = shop.type_two_dal_and_close(&shop.owner);
+        st.cart.clear();
+        st.persist_counter_wip();
+        drop(st);
+        let mut st = shop.open(DeviceRole::Server);
+        let _ = st.unlock(shop.owner.clone(), true);
+        assert!(st.cart.lines.is_empty(), "a cleared desk came back full");
+    }
+
+    #[test]
+    fn a_draft_paid_or_discarded_since_does_not_come_back() {
+        let shop = Shop::new();
+        let mut st = shop.type_two_dal_and_close(&shop.owner);
+        let snap = st.capture_counter_desk_snapshot();
+        let store = st.store.as_ref().unwrap();
+        let parked = store.park_counter_draft_from_snapshot(None, snap, &shop.owner).unwrap();
+        st.active_counter_draft_id = Some(parked.id.clone());
+        st.persist_counter_wip();
+        st.store.as_ref().unwrap().discard_counter_draft(&parked.id, &shop.owner).unwrap();
+        drop(st);
+        let mut st = shop.open(DeviceRole::Server);
+        let _ = st.unlock(shop.owner.clone(), true);
+        assert!(st.cart.lines.is_empty(), "a discarded draft came back on Order");
+    }
+
+    #[test]
+    fn an_extra_till_keeps_nothing() {
+        let shop = Shop::new();
+        let mut st = shop.open(DeviceRole::Client);
+        st.set_session(Some(shop.owner.clone()));
+        st.cart.add_or_bump(&shop.dal);
+        st.persist_counter_wip();
+        let saved = st.store.as_ref().unwrap().load_counter_wip(&shop.owner.id).unwrap();
+        assert!(saved.is_none(), "an extra till's order is charged on the shop device");
+    }
+}
