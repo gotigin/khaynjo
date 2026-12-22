@@ -1,6 +1,6 @@
 # Khaynjo privacy policy
 
-_Last updated: 17 December 2026_
+_Last updated: 22 December 2026_
 
 ## Who we are
 
@@ -16,8 +16,8 @@ devices where you install Khaynjo**.
 
 - You do **not** need a Khaynjo Cloud account to use the app locally.
 - We do **not** require cloud sync for billing or day-to-day till use.
-- Optional **Khaynjo Cloud** (live sync with a yearly quota + speed you
-  configure, or a Custom quote — see [`CLOUD.md`](https://github.com/gotigin/khaynjo/blob/main/apps/khaynjo/docs/CLOUD.md) and
+- Optional **Khaynjo Cloud** (live sync for one shop, a prepaid year priced
+  by the storage you choose, or a Custom quote — see [`CLOUD.md`](https://github.com/gotigin/khaynjo/blob/main/apps/khaynjo/docs/CLOUD.md) and
   [khaynjo.com/shop](https://khaynjo.com/shop)) is separate and opt-in.
 
 ## What the app stores

@@ -1,6 +1,6 @@
 # Khaynjo cancellation and refund policy
 
-_Last updated: 22 November 2026_
+_Last updated: 22 December 2026_
 
 ## Relationship to brand and company
 
@@ -29,10 +29,13 @@ Support: [support@gotigin.com](mailto:support@gotigin.com)
 
 ## What the current paid cloud plan means
 
-Paid Khaynjo cloud (configured live cloud with quota + speed), Custom, and
-similar prepaid Khaynjo cloud purchases are **prepaid for the stated term**.
-Commercial shape:
-[`CLOUD.md`](https://github.com/gotigin/khaynjo/blob/main/apps/khaynjo/docs/CLOUD.md) / [`docs/CLOUD_PLANS.md`](https://github.com/gotigin/khaynjo/blob/main/docs/CLOUD_PLANS.md).
+Khaynjo Cloud is sold as **one prepaid year for one shop**, priced by the
+storage you choose (from 10 GB; prices on
+[khaynjo.com/shop](https://khaynjo.com/shop)). It does not renew or charge
+you again by itself. Buying again for a shop that already has a paid year
+adds a full year after its current end date. A Custom quote and similar
+prepaid Khaynjo cloud purchases work the same way: they are **prepaid for
+the stated term**.
 Unless mandatory law requires otherwise, that purchase is not unwound
 mid-term by a self-serve cancel or automatic refund. You keep the
 entitlement you paid for through that term (subject to the Khaynjo /
