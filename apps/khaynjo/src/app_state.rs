@@ -83,6 +83,8 @@ struct AppState {
     selected_customer_id: Option<String>,
     /// Open counter-desk draft being edited (resume or re-park updates this row).
     active_counter_draft_id: Option<String>,
+    /// What `persist_counter_wip` last wrote for this person (skip rewrites).
+    counter_wip_saved: Option<String>,
     /// Drafts screen cards (open counter drafts only).
     counter_drafts_rows: Vec<CounterDraftCard>,
     /// Drafts grid column preference (`0` → three columns).

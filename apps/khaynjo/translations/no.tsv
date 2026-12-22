@@ -934,8 +934,8 @@ locked_word	Låst
 set_owner_pin	SETT EIER-PIN
 enter_owner_passcode	SKRIV INN EIERKODE
 enter_staff_passcode	SKRIV INN ANSATTKODE
-pin_hint_choose	Velg 4–12 sifre · Enter eller Lås opp for å lagre
-pin_hint_new	Ny 4–12-sifret Eier-PIN · Enter eller Lås opp
+pin_hint_choose	Velg 4–12 sifre · Enter eller Lagre
+pin_hint_new	Ny 4–12-sifret Eier-PIN · Enter eller Lagre
 pin_hint_shop_code	Butikkens enhet · paringskode {}
 pin_hint_books	Denne enheten har bøkene
 pin_hint_paired	Ekstra kasse er paret — lås opp for å selge
@@ -987,7 +987,7 @@ starting_pin_ph	Start-PIN (4–12 sifre)
 station_name_ph	Stasjonsnavn (f.eks. Tandoor, Frityr, Kald)
 station_new_ph	Kjøkkenstasjon (valgfritt, f.eks. Tandoor — opprettes hvis ny)
 table_name_ph	Bordnavn (f.eks. Terrasse 1, Disk 2)
-tax_rate_ph	Skattesatsnavn eller % — Standard, Redusert, 0, 5, 12, 18, 20
+tax_rate_ph	Skattesatsnavn eller % — 5, 18
 to_code_ph	Til kode (kg)
 uncleared_no_ph	Uoppgjort # over
 unit_cost_ph	Enhetskost
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	Butikken er tilbake fra Khaynjo Cloud: {n} endring(er) la
 msg_cloud_restore_other_device	Denne butikken er fortsatt åpen på en annen enhet. Til den enheten stopper, mottar denne bare endringene dens.
 msg_cloud_restore_downloading	Laster ned butikken fra Khaynjo Cloud…
 msg_cloud_restore_has_books	Denne butikken har allerede egne bøker her, så en annen butikk kan ikke gjenopprettes i den.
+cloud_other_accounts_shop	Denne butikken tilhører {owner}. Du logget inn som {user}, så ingenting ble endret her. For å åpne en butikk for {user}: {back}, deretter {create} eller {restore}.
+cloud_another_account	en annen Khaynjo-konto
+msg_cloud_link_dropped	Skykopien av denne butikken tilhører en annen Khaynjo-konto, så butikken ble koblet fra {user}. Ingenting i butikken ble endret.
+msg_cloud_other_accounts_copy	Skykopien av denne butikken tilhører en annen Khaynjo-konto, så ingenting ble sikkerhetskopiert.
 cloud_copy_heading	Skykopi
 cloud_copy_help	Kun eieren, på butikkens Server. Disse endrer bare skykopien; denne enheten beholder alt. Tøm historikk fjerner salg, regnskap og lagerbevegelser før datoen og beholder åpningssaldoer for lager og utestående. Skatteloven kan kreve at bilag oppbevares i årevis (i India vanligvis 6–8): ta en sikkerhetskopi først.
 cloud_clear_date_ph	Tøm skyhistorikk før (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	Ekskl. {tax} + gebyrer
 till_customer_ph	Kundens navn
 till_customers_none_yet	Ingen lagrede kunder ennå — skriv et navn ovenfor.
 till_customers_tap_pick	Trykk på Velg for å bruke en lagret kunde.
+mark_unavailable	Merk som utilgjengelig
+msg_counter_order_back	Den uferdige diskbestillingen din er tilbake
+recent_activity	Nylig aktivitet
+recent_activity_none	Ingenting ennå
+act_bill_paid	Regning betalt
+act_bill_cancelled	Regning annullert
+act_refund	Refusjon
+act_bill_changed	Regning endret
+act_bill_printed	Regning skrevet ut
+act_kot_sent	Sendt til kjøkkenet
+act_kot_changed	Kjøkkenbong oppdatert
+act_dish_added	Rett lagt til
+act_dish_removed	Rett fjernet
+act_menu_changed	Meny endret
+act_signed_in	Logget inn
+act_pin_changed	PIN eller passord satt
+act_staff_changed	Personale endret
+act_table_changed	Bordbestilling oppdatert
+act_stock_changed	Lager endret
+act_day_closed	Dag lukket
+act_money	Penger registrert
+act_rewards	Poeng, lommebok eller verdikupong
+act_bookings	Reservasjon oppdatert
+act_history_cleared	Gammel historikk slettet
+act_settings	Innstillinger endret
+act_other	Annen endring
+shop_id_line	Butikk-ID: {id}

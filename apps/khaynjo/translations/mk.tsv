@@ -934,8 +934,8 @@ locked_word	Заклучен
 set_owner_pin	ПОСТАВЕТЕ СОПСТВЕНИК PIN
 enter_owner_passcode	ВНЕСЕТЕ ЛОЗИНКА НА СОПСТВЕНИКОТ
 enter_staff_passcode	ВНЕСЕТЕ ЛОЗНИК НА ПЕРСОБНИК
-pin_hint_choose	Изберете 4–12 цифри · Внесете или Отклучете за да зачувате
-pin_hint_new	Нов 4–12 цифрен сопственик PIN · Внесете или отклучете
+pin_hint_choose	Изберете 4–12 цифри · Внесете или Зачувај
+pin_hint_new	Нов 4–12 цифрен сопственик PIN · Внесете или Зачувај
 pin_hint_shop_code	Купувајте уред · код за спарување {}
 pin_hint_books	Овој уред ги држи книгите
 pin_hint_paired	Спарена дополнителна каса - отклучете за продажба
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	Продавницата се врати од Khaynjo Clo
 msg_cloud_restore_other_device	Оваа продавница сè уште е отворена на друг уред. Додека тој уред не запре, овој само ги прима неговите промени.
 msg_cloud_restore_downloading	Продавницата се презема од Khaynjo Cloud…
 msg_cloud_restore_has_books	Оваа продавница веќе има свои книги тука, па во неа не може да се врати друга продавница.
+cloud_other_accounts_shop	Оваа продавница му припаѓа на {owner}. Се најавивте како {user}, па тука ништо не е променето. За да отворите продавница за {user}: {back}, потоа {create} или {restore}.
+cloud_another_account	друга Khaynjo сметка
+msg_cloud_link_dropped	Копијата во облак на оваа продавница ѝ припаѓа на друга Khaynjo сметка, па продавницата е одврзана од {user}. Во продавницата ништо не е променето.
+msg_cloud_other_accounts_copy	Копијата во облак на оваа продавница ѝ припаѓа на друга Khaynjo сметка, па ништо не е зачувано.
 cloud_copy_heading	Копија во облак
 cloud_copy_help	Само сопственикот, на Server на продавницата. Ова ја менува само копијата во облак; овој уред чува сè. Бришењето историја ги отстранува продажбите, книгите и движењата на залиха пред датумот и ги чува почетните салда за залиха и долгови. Даночниот закон може да бара чување записи со години (во Индија обично 6–8): прво направете резервна копија.
 cloud_clear_date_ph	Избриши историја во облак пред (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	Без {tax} + надоместоци
 till_customer_ph	Име на клиентот
 till_customers_none_yet	Сè уште нема зачувани клиенти — внесете име погоре.
 till_customers_tap_pick	Допрете Изберете за да користите зачуван клиент.
+mark_unavailable	Означи како недостапно
+msg_counter_order_back	Вашата недовршена нарачка на шалтерот е вратена
+recent_activity	Неодамнешна активност
+recent_activity_none	Сè уште ништо
+act_bill_paid	Сметката е платена
+act_bill_cancelled	Сметката е откажана
+act_refund	Враќање пари
+act_bill_changed	Сметката е изменета
+act_bill_printed	Сметката е отпечатена
+act_kot_sent	Испратено во кујната
+act_kot_changed	Кујнскиот бон е ажуриран
+act_dish_added	Јадењето е додадено
+act_dish_removed	Јадењето е отстрането
+act_menu_changed	Менито е изменето
+act_signed_in	Најавено
+act_pin_changed	PIN или лозинка поставени
+act_staff_changed	Персоналот е изменет
+act_table_changed	Нарачката на масата е ажурирана
+act_stock_changed	Залихата е изменета
+act_day_closed	Денот е затворен
+act_money	Пари евидентирани
+act_rewards	Поени, паричник или ваучер
+act_bookings	Резервацијата е ажурирана
+act_history_cleared	Старата историја е избришана
+act_settings	Поставките се изменети
+act_other	Друга промена
+shop_id_line	ID на продавницата: {id}

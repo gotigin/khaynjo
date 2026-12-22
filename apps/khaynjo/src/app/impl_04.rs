@@ -137,7 +137,13 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(lock_staff_sheet_done))
             .set_text(cx, &s("pick_done"));
-        self.ui.button(cx, ids!(pin_ok)).set_text(cx, &s("unlock"));
+        let choosing_pin = {
+            let st = app_state().lock().unwrap();
+            !st.owner_setup_complete || st.pin_reset_required
+        };
+        self.ui
+            .button(cx, ids!(pin_ok))
+            .set_text(cx, &s(if choosing_pin { "save" } else { "unlock" }));
         for path in [ids!(device_role_server), ids!(device_role_server_on)] {
             self.ui.button(cx, path).set_text(cx, &s("this_shop"));
         }
@@ -1215,14 +1221,17 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .map(|id| format!("({id})"))
             .unwrap_or_default();
         let id_visible = server_id_short.is_some();
-        for id in [
-            ids!(brand_server_id),
-            ids!(setup_brand_server_id),
-            ids!(lock_brand_server_id),
-        ] {
-            let w = self.ui.widget(cx, id);
-            w.set_text(cx, &plain_display_text(&id_label));
-            w.set_visible(cx, id_visible);
+        // This short LAN id tells two shops of the same name apart on the
+        // device setup screen only. Not in the header over every working
+        // screen or on Lock (2026-12-22 walk-through: "(2005d385)" under
+        // the name everywhere read as noise). The shop id a person or
+        // support quotes, the one khaynjo.com shows, is in Settings →
+        // Khaynjo account.
+        let w = self.ui.widget(cx, ids!(setup_brand_server_id));
+        w.set_text(cx, &plain_display_text(&id_label));
+        w.set_visible(cx, id_visible);
+        for id in [ids!(brand_server_id), ids!(lock_brand_server_id)] {
+            self.ui.widget(cx, id).set_visible(cx, false);
         }
         for id in [
             ids!(brand_mark),
@@ -1859,6 +1868,28 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .widget(cx, ids!(h_cloud_help))
             .as_info_help()
             .set_tip(&plain_display_text(&help));
+        let (shop_id_line, copy_word) = {
+            let st = app_state().lock().unwrap();
+            let id = st
+                .store
+                .as_ref()
+                .filter(|_| st.device_role.is_host())
+                .and_then(|s| s.books_id().ok())
+                .unwrap_or_default();
+            let line = if id.is_empty() {
+                String::new()
+            } else {
+                st.t("shop_id_line").replace("{id}", &id)
+            };
+            (line, st.t("sel_copy"))
+        };
+        self.ui
+            .view(cx, ids!(settings_shop_id_row))
+            .set_visible(cx, !shop_id_line.is_empty());
+        self.ui
+            .widget(cx, ids!(settings_shop_id))
+            .set_text(cx, &plain_display_text(&shop_id_line));
+        self.ui.button(cx, ids!(settings_shop_id_copy)).set_text(cx, &copy_word);
         let linked_w = self.ui.widget(cx, ids!(settings_cloud_linked));
         linked_w.set_text(cx, &plain_display_text(&linked));
         linked_w.set_visible(cx, !linked.is_empty());

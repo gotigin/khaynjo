@@ -934,8 +934,8 @@ locked_word	Bloqueado
 set_owner_pin	DEFINIR PIN DO DONO
 enter_owner_passcode	DIGITAR PIN DO DONO
 enter_staff_passcode	DIGITAR PIN DO FUNCIONÁRIO
-pin_hint_choose	Escolha 4–12 dígitos · Enter ou Desbloquear para salvar
-pin_hint_new	Novo PIN do dono de 4–12 dígitos · Enter ou Desbloquear
+pin_hint_choose	Escolha 4–12 dígitos · Enter ou Salvar
+pin_hint_new	Novo PIN do dono de 4–12 dígitos · Enter ou Salvar
 pin_hint_shop_code	Dispositivo da loja · código de pareamento {}
 pin_hint_books	Este dispositivo guarda os livros
 pin_hint_paired	Caixa extra pareado — desbloqueie para vender
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	A loja voltou do Khaynjo Cloud: {n} alteração(ões) bai
 msg_cloud_restore_other_device	Esta loja ainda está aberta em outro aparelho. Até esse aparelho parar, este só recebe as alterações dele.
 msg_cloud_restore_downloading	Baixando a loja do Khaynjo Cloud…
 msg_cloud_restore_has_books	Esta loja já tem seus próprios livros aqui, então outra loja não pode ser restaurada nela.
+cloud_other_accounts_shop	Esta loja pertence a {owner}. Você entrou como {user}, então nada foi alterado aqui. Para abrir uma loja para {user}: {back}, depois {create} ou {restore}.
+cloud_another_account	outra conta Khaynjo
+msg_cloud_link_dropped	A cópia na nuvem desta loja pertence a outra conta Khaynjo, por isso a loja foi desvinculada de {user}. Nada foi alterado na loja.
+msg_cloud_other_accounts_copy	A cópia na nuvem desta loja pertence a outra conta Khaynjo, por isso nada foi salvo no backup.
 cloud_copy_heading	Cópia na nuvem
 cloud_copy_help	Só o proprietário, no Server da loja. Isto altera só a cópia na nuvem; este dispositivo guarda tudo. Limpar o histórico remove vendas, livros e movimentos de estoque antes da data e mantém saldos de abertura de estoque e dívidas. A lei fiscal pode exigir guardar registros por anos (na Índia normalmente 6–8): faça um backup primeiro.
 cloud_clear_date_ph	Limpar o histórico na nuvem antes de (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} não incluído + taxas
 till_customer_ph	Nome do cliente
 till_customers_none_yet	Ainda não há clientes salvos — digite um nome acima.
 till_customers_tap_pick	Toque em Escolher para usar um cliente salvo.
+mark_unavailable	Marcar como indisponível
+msg_counter_order_back	O seu pedido de balcão inacabado voltou
+recent_activity	Atividade recente
+recent_activity_none	Nada ainda
+act_bill_paid	Conta paga
+act_bill_cancelled	Conta cancelada
+act_refund	Reembolso
+act_bill_changed	Conta alterada
+act_bill_printed	Conta impressa
+act_kot_sent	Enviado para a cozinha
+act_kot_changed	Comanda da cozinha atualizada
+act_dish_added	Prato adicionado
+act_dish_removed	Prato removido
+act_menu_changed	Cardápio alterado
+act_signed_in	Sessão iniciada
+act_pin_changed	PIN ou senha definidos
+act_staff_changed	Equipe alterada
+act_table_changed	Pedido da mesa atualizado
+act_stock_changed	Estoque alterado
+act_day_closed	Dia fechado
+act_money	Dinheiro registrado
+act_rewards	Pontos, carteira ou vale
+act_bookings	Reserva atualizada
+act_history_cleared	Histórico antigo apagado
+act_settings	Configurações alteradas
+act_other	Outra alteração
+shop_id_line	ID da loja: {id}

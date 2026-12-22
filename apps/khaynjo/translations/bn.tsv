@@ -987,7 +987,7 @@ starting_pin_ph	শুরুর PIN (4–12 সংখ্যা)
 station_name_ph	স্টেশনের নাম (যেমন Tandoor, Fryer, Cold)
 station_new_ph	রান্নাঘর স্টেশন (ঐচ্ছিক, যেমন Tandoor — নতুন হলে তৈরি হবে)
 table_name_ph	টেবিলের নাম (যেমন Patio 1, Counter 2)
-tax_rate_ph	করের হারের নাম বা % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	করের হারের নাম বা % — 5, 18
 to_code_ph	তে কোড (kg)
 uncleared_no_ph	উপরের অমীমাংসিত #
 unit_cost_ph	একক খরচ
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	দোকান খায়ঞ্জো ক্লাউ�
 msg_cloud_restore_other_device	এই দোকান এখনও অন্য ডিভাইসে খোলা আছে। সেই ডিভাইস না থামা পর্যন্ত এটি শুধু তার পরিবর্তন পাবে।
 msg_cloud_restore_downloading	খায়ঞ্জো ক্লাউড থেকে দোকান ডাউনলোড হচ্ছে…
 msg_cloud_restore_has_books	এই দোকানের নিজস্ব খাতা এখানে আগে থেকেই আছে, তাই এতে অন্য দোকান ফিরিয়ে আনা যাবে না।
+cloud_other_accounts_shop	এই দোকানটি {owner}-এর। আপনি {user} দিয়ে সাইন ইন করেছেন, তাই এখানে কিছুই বদলায়নি। {user}-এর জন্য দোকান খুলতে: {back}, তারপর {create} বা {restore}।
+cloud_another_account	অন্য একটি Khaynjo অ্যাকাউন্ট
+msg_cloud_link_dropped	এই দোকানের ক্লাউড কপি অন্য একটি Khaynjo অ্যাকাউন্টের, তাই দোকানটি {user} থেকে আলাদা করা হয়েছে। দোকানে কিছুই বদলায়নি।
+msg_cloud_other_accounts_copy	এই দোকানের ক্লাউড কপি অন্য একটি Khaynjo অ্যাকাউন্টের, তাই কিছুই ব্যাকআপ হয়নি।
 cloud_copy_heading	ক্লাউড কপি
 cloud_copy_help	শুধু Owner, দোকানের Server-এ। এগুলো শুধু ক্লাউড কপি বদলায়; এই ডিভাইস সব রাখে। ইতিহাস মুছলে তারিখের আগের বিক্রি, খাতা ও স্টক চলাচল সরে যায় এবং স্টক ও বাকির শুরুর ব্যালান্স থাকে। কর আইন বছরের পর বছর রেকর্ড রাখতে বলতে পারে (ভারতে সাধারণত 6–8): আগে ব্যাকআপ তৈরি করুন।
 cloud_clear_date_ph	ক্লাউড ইতিহাস মুছুন এর আগে (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} বাদে + চার্জ
 till_customer_ph	গ্রাহকের নাম
 till_customers_none_yet	এখনও কোনো সংরক্ষিত গ্রাহক নেই — উপরে একটি নাম লিখুন।
 till_customers_tap_pick	সংরক্ষিত গ্রাহক ব্যবহার করতে বাছুন-এ ট্যাপ করুন।
+mark_unavailable	অনুপলব্ধ হিসেবে চিহ্নিত করুন
+msg_counter_order_back	আপনার অসমাপ্ত কাউন্টার অর্ডার ফিরে এসেছে
+recent_activity	সাম্প্রতিক কার্যকলাপ
+recent_activity_none	এখনও কিছু নেই
+act_bill_paid	বিল পরিশোধ হয়েছে
+act_bill_cancelled	বিল বাতিল হয়েছে
+act_refund	রিফান্ড
+act_bill_changed	বিল বদলানো হয়েছে
+act_bill_printed	বিল প্রিন্ট হয়েছে
+act_kot_sent	রান্নাঘরে পাঠানো হয়েছে
+act_kot_changed	রান্নাঘরের টিকিট আপডেট হয়েছে
+act_dish_added	পদ যোগ হয়েছে
+act_dish_removed	পদ সরানো হয়েছে
+act_menu_changed	মেনু বদলানো হয়েছে
+act_signed_in	সাইন ইন হয়েছে
+act_pin_changed	PIN বা পাসওয়ার্ড সেট হয়েছে
+act_staff_changed	কর্মী বদলানো হয়েছে
+act_table_changed	টেবিলের অর্ডার আপডেট হয়েছে
+act_stock_changed	স্টক বদলানো হয়েছে
+act_day_closed	দিন বন্ধ হয়েছে
+act_money	টাকা লেখা হয়েছে
+act_rewards	পয়েন্ট, ওয়ালেট বা ভাউচার
+act_bookings	বুকিং আপডেট হয়েছে
+act_history_cleared	পুরনো ইতিহাস মোছা হয়েছে
+act_settings	সেটিংস বদলানো হয়েছে
+act_other	অন্য পরিবর্তন
+shop_id_line	দোকানের আইডি: {id}

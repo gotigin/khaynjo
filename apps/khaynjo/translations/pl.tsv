@@ -934,8 +934,8 @@ locked_word	Zablokowane
 set_owner_pin	WŁAŚCICIEL ZESTAWU PIN
 enter_owner_passcode	WPROWADŹ HASŁO WŁAŚCICIELA
 enter_staff_passcode	WPROWADŹ KOD PRACOWNIKA
-pin_hint_choose	Wybierz 4–12 cyfr · Wprowadź lub Odblokuj, aby zapisać
-pin_hint_new	Nowy 4–12-cyfrowy właściciel PIN · Wprowadź lub odblokuj
+pin_hint_choose	Wybierz 4–12 cyfr · Wprowadź lub Zapisz
+pin_hint_new	Nowy 4–12-cyfrowy właściciel PIN · Wprowadź lub Zapisz
 pin_hint_shop_code	Kup urządzenie · kod parowania {}
 pin_hint_books	To urządzenie trzyma księgi
 pin_hint_paired	Dodatkowa kasa sparowana — odblokuj, aby sprzedawać
@@ -987,7 +987,7 @@ starting_pin_ph	Zaczynając od PIN (4–12 cyfr)
 station_name_ph	Nazwa stacji (np. Tandoor, Fryer, Cold)
 station_new_ph	Stacja kuchenna (opcjonalna, np. Tandoor — utworzona, jeśli nowa)
 table_name_ph	Nazwa stołu w jadalni (np. Patio 1, Blat 2)
-tax_rate_ph	Nazwa stawki podatku lub % — Standardowa, Obniżona, 0, 5, 12, 18, 20
+tax_rate_ph	Nazwa stawki podatku lub % — 5, 18
 to_code_ph	Do kodu (kg)
 uncleared_no_ph	Niewyjaśniony # powyżej
 unit_cost_ph	Koszt jednostkowy
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	Sklep wrócił z Khaynjo Cloud: pobrano zmian: {n}. Ustaw
 msg_cloud_restore_other_device	Ten sklep jest nadal otwarty na innym urządzeniu. Dopóki tamto urządzenie się nie zatrzyma, to tylko odbiera jego zmiany.
 msg_cloud_restore_downloading	Pobieranie sklepu z Khaynjo Cloud…
 msg_cloud_restore_has_books	Ten sklep ma tu już własne księgi, więc nie można przywrócić do niego innego sklepu.
+cloud_other_accounts_shop	Ten sklep należy do {owner}. Zalogowano jako {user}, więc nic tu nie zmieniono. Aby otworzyć sklep dla {user}: {back}, potem {create} lub {restore}.
+cloud_another_account	innego konta Khaynjo
+msg_cloud_link_dropped	Kopia tego sklepu w chmurze należy do innego konta Khaynjo, więc sklep odłączono od {user}. W sklepie nic nie zmieniono.
+msg_cloud_other_accounts_copy	Kopia tego sklepu w chmurze należy do innego konta Khaynjo, więc nic nie zostało zarchiwizowane.
 cloud_copy_heading	Kopia w chmurze
 cloud_copy_help	Tylko właściciel, na Server sklepu. Zmieniają one tylko kopię w chmurze; to urządzenie zachowuje wszystko. Czyszczenie historii usuwa sprzedaże, księgi i ruchy magazynowe sprzed daty i zachowuje salda otwarcia dla zapasów i należności. Prawo podatkowe może wymagać przechowywania dokumentów przez lata (w Indiach zwykle 6–8): najpierw zrób kopię zapasową.
 cloud_clear_date_ph	Wyczyść historię w chmurze przed (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	Bez {tax} + opłaty
 till_customer_ph	Imię klienta
 till_customers_none_yet	Brak zapisanych klientów — wpisz imię powyżej.
 till_customers_tap_pick	Stuknij Wybierz, aby użyć zapisanego klienta.
+mark_unavailable	Oznacz jako niedostępne
+msg_counter_order_back	Twoje niedokończone zamówienie przy ladzie wróciło
+recent_activity	Ostatnia aktywność
+recent_activity_none	Jeszcze nic
+act_bill_paid	Rachunek opłacony
+act_bill_cancelled	Rachunek anulowany
+act_refund	Zwrot
+act_bill_changed	Rachunek zmieniony
+act_bill_printed	Rachunek wydrukowany
+act_kot_sent	Wysłano do kuchni
+act_kot_changed	Bon kuchenny zaktualizowany
+act_dish_added	Danie dodane
+act_dish_removed	Danie usunięte
+act_menu_changed	Menu zmienione
+act_signed_in	Zalogowano
+act_pin_changed	PIN lub hasło ustawione
+act_staff_changed	Personel zmieniony
+act_table_changed	Zamówienie stolika zaktualizowane
+act_stock_changed	Stan magazynu zmieniony
+act_day_closed	Dzień zamknięty
+act_money	Pieniądze zapisane
+act_rewards	Punkty, portfel lub bon
+act_bookings	Rezerwacja zaktualizowana
+act_history_cleared	Stara historia wyczyszczona
+act_settings	Ustawienia zmienione
+act_other	Inna zmiana
+shop_id_line	ID sklepu: {id}

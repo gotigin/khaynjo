@@ -934,8 +934,8 @@ locked_word	Wedi'i gloi
 set_owner_pin	GOSOD PIN PERCHENNOG
 enter_owner_passcode	RHOWCH COD PERCHENNOG
 enter_staff_passcode	RHOWCH COD STAFF
-pin_hint_choose	Dewiswch 4–12 digid · Enter neu Ddatgloi i gadw
-pin_hint_new	PIN Perchennog newydd 4–12 digid · Enter neu Ddatgloi
+pin_hint_choose	Dewiswch 4–12 digid · Enter neu Cadw
+pin_hint_new	PIN Perchennog newydd 4–12 digid · Enter neu Cadw
 pin_hint_shop_code	Dyfais y siop · cod paru {}
 pin_hint_books	Mae'r ddyfais hon yn dal y llyfrau
 pin_hint_paired	Til ychwanegol wedi'i baru — datgloi i werthu
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	Mae’r siop yn ôl o Khaynjo Cloud: lawrlwythwyd {n} new
 msg_cloud_restore_other_device	Mae’r siop hon yn dal ar agor ar ddyfais arall. Nes i’r ddyfais honno stopio, dim ond derbyn ei newidiadau y mae hon.
 msg_cloud_restore_downloading	Yn lawrlwytho’r siop o Khaynjo Cloud…
 msg_cloud_restore_has_books	Mae gan y siop hon ei llyfrau ei hun yma eisoes, felly ni ellir adfer siop arall iddi.
+cloud_other_accounts_shop	Mae'r siop hon yn perthyn i {owner}. Fe wnaethoch fewngofnodi fel {user}, felly ni newidiwyd dim yma. I agor siop ar gyfer {user}: {back}, yna {create} neu {restore}.
+cloud_another_account	cyfrif Khaynjo arall
+msg_cloud_link_dropped	Mae copi cwmwl y siop hon yn perthyn i gyfrif Khaynjo arall, felly datgysylltwyd y siop oddi wrth {user}. Ni newidiwyd dim yn y siop.
+msg_cloud_other_accounts_copy	Mae copi cwmwl y siop hon yn perthyn i gyfrif Khaynjo arall, felly ni wnaed copi wrth gefn o ddim.
 cloud_copy_heading	Copi yn y cwmwl
 cloud_copy_help	Y Perchennog yn unig, ar Server y siop. Mae'r rhain yn newid y copi yn y cwmwl yn unig; mae'r ddyfais hon yn cadw popeth. Mae clirio hanes yn dileu gwerthiannau, llyfrau a symudiadau stoc cyn y dyddiad ac yn cadw balansau agoriadol ar gyfer stoc a dyledion. Gall cyfraith treth ofyn i gofnodion gael eu cadw am flynyddoedd (yn India fel arfer 6–8): gwnewch gopi wrth gefn yn gyntaf.
 cloud_clear_date_ph	Clirio hanes y cwmwl cyn (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} heb ei gynnwys + taliadau
 till_customer_ph	Enw'r cwsmer
 till_customers_none_yet	Dim cwsmeriaid wedi'u cadw eto — teipiwch enw uchod.
 till_customers_tap_pick	Tapiwch Dewis i ddefnyddio cwsmer sydd wedi'i gadw.
+mark_unavailable	Marcio ddim ar gael
+msg_counter_order_back	Mae eich archeb cownter anorffenedig yn ôl
+recent_activity	Gweithgarwch diweddar
+recent_activity_none	Dim byd eto
+act_bill_paid	Bil wedi'i dalu
+act_bill_cancelled	Bil wedi'i ganslo
+act_refund	Ad-daliad
+act_bill_changed	Bil wedi newid
+act_bill_printed	Bil wedi'i argraffu
+act_kot_sent	Anfonwyd i'r gegin
+act_kot_changed	Tocyn cegin wedi'i ddiweddaru
+act_dish_added	Saig wedi'i hychwanegu
+act_dish_removed	Saig wedi'i thynnu
+act_menu_changed	Bwydlen wedi newid
+act_signed_in	Wedi mewngofnodi
+act_pin_changed	PIN neu gyfrinair wedi'i osod
+act_staff_changed	Staff wedi newid
+act_table_changed	Archeb bwrdd wedi'i diweddaru
+act_stock_changed	Stoc wedi newid
+act_day_closed	Diwrnod wedi cau
+act_money	Arian wedi'i gofnodi
+act_rewards	Pwyntiau, waled neu daleb
+act_bookings	Archeb le wedi'i diweddaru
+act_history_cleared	Hen hanes wedi'i glirio
+act_settings	Gosodiadau wedi newid
+act_other	Newid arall
+shop_id_line	ID y siop: {id}

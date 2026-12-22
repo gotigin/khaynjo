@@ -556,6 +556,17 @@ fn run_cloud_sync_round(path: &Path) -> Result<bool, String> {
         return Ok(false);
     }
     let report = cloud_sync::bilateral_catch_up(&store, &session.id_token, true, false)?;
+    if report.link_dropped {
+        // The shop was linked to an account the cloud does not keep it
+        // under: the round dropped that link. Said once, then the loop has
+        // nothing to follow until the shop's own account signs in.
+        forget_cloud_plan_line(path);
+        if let Some(why) = report.other_account {
+            remember_cloud_sync_line(path, why.clone());
+            post_cloud_sync_note(Err(why));
+        }
+        return Ok(true);
+    }
     if cloud_auth::load_session(path).is_none() {
         // Signed out on this device while the round ran: no line, no toast.
         return Ok(false);

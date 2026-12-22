@@ -935,7 +935,7 @@ set_owner_pin	EIGANDI SETJA PIN
 enter_owner_passcode	Sláðu inn LYKILORÐ EIGANDA
 enter_staff_passcode	Sláðu inn LYKILÓÐ STARFSINS
 pin_hint_choose	Veldu 4–12 tölustafi · Sláðu inn eða Aflæsa til að vista
-pin_hint_new	Nýr 4–12 stafa eigandi PIN · Sláðu inn eða opnaðu
+pin_hint_new	Nýr 4–12 stafa eigandi PIN · Sláðu inn eða Vista
 pin_hint_shop_code	Verslaðu tæki · pörunarkóði {}
 pin_hint_books	Þetta tæki heldur bókhaldinu
 pin_hint_paired	Auka þar til parað - opnaðu til að selja
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	Verslunin er komin aftur úr Khaynjo Cloud: {n} breyting(
 msg_cloud_restore_other_device	Þessi verslun er enn opin í öðru tæki. Þar til það tæki hættir tekur þetta aðeins við breytingum þess.
 msg_cloud_restore_downloading	Sæki verslunina úr Khaynjo Cloud…
 msg_cloud_restore_has_books	Þessi verslun er þegar með eigin bækur hér, svo ekki er hægt að endurheimta aðra verslun inn í hana.
+cloud_other_accounts_shop	Þessi verslun tilheyrir {owner}. Þú skráðir þig inn sem {user}, svo engu var breytt hér. Til að opna verslun fyrir {user}: {back}, síðan {create} eða {restore}.
+cloud_another_account	öðrum Khaynjo-reikningi
+msg_cloud_link_dropped	Skýjaafrit þessarar verslunar tilheyrir öðrum Khaynjo-reikningi, svo verslunin var aftengd {user}. Engu var breytt í versluninni.
+msg_cloud_other_accounts_copy	Skýjaafrit þessarar verslunar tilheyrir öðrum Khaynjo-reikningi, svo ekkert var afritað.
 cloud_copy_heading	Afrit í skýinu
 cloud_copy_help	Aðeins eigandi, á Server verslunarinnar. Þetta breytir aðeins afritinu í skýinu; þetta tæki geymir allt. Að hreinsa sögu fjarlægir sölu, bókhald og birgðahreyfingar fyrir dagsetninguna og heldur upphafsstöðu birgða og skulda. Skattalög geta krafist þess að gögn séu geymd í mörg ár (á Indlandi oftast 6–8): taktu fyrst öryggisafrit.
 cloud_clear_date_ph	Hreinsa skýjasögu fyrir (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} ekki innifalinn + gjöld
 till_customer_ph	Nafn viðskiptavinar
 till_customers_none_yet	Engir vistaðir viðskiptavinir enn — sláðu inn nafn hér að ofan.
 till_customers_tap_pick	Ýttu á Veldu til að nota vistaðan viðskiptavin.
+mark_unavailable	Merkja sem ekki fáanlegt
+msg_counter_order_back	Ókláruð afgreiðslupöntun þín er komin aftur
+recent_activity	Nýleg virkni
+recent_activity_none	Ekkert enn
+act_bill_paid	Reikningur greiddur
+act_bill_cancelled	Reikningur ógiltur
+act_refund	Endurgreiðsla
+act_bill_changed	Reikningi breytt
+act_bill_printed	Reikningur prentaður
+act_kot_sent	Sent í eldhús
+act_kot_changed	Eldhúsmiði uppfærður
+act_dish_added	Rétti bætt við
+act_dish_removed	Réttur fjarlægður
+act_menu_changed	Matseðli breytt
+act_signed_in	Innskráð
+act_pin_changed	PIN eða lykilorð stillt
+act_staff_changed	Starfsfólki breytt
+act_table_changed	Borðpöntun uppfærð
+act_stock_changed	Birgðum breytt
+act_day_closed	Degi lokað
+act_money	Fé skráð
+act_rewards	Punktar, veski eða gjafabréf
+act_bookings	Bókun uppfærð
+act_history_cleared	Gömul saga hreinsuð
+act_settings	Stillingum breytt
+act_other	Önnur breyting
+shop_id_line	Auðkenni verslunar: {id}

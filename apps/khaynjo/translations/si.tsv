@@ -934,8 +934,8 @@ locked_word	අගුලු දමා ඇත
 set_owner_pin	හිමිකරු සකසන්න PIN
 enter_owner_passcode	හිමිකරුගේ මුර කේතය ඇතුළත් කරන්න
 enter_staff_passcode	කාර්ය මණ්ඩල මුර කේතය ඇතුළත් කරන්න
-pin_hint_choose	4-12 ඉලක්කම් තෝරන්න · සුරැකීමට ඇතුල් කරන්න හෝ අගුළු හරින්න
-pin_hint_new	නව ඉලක්කම් 4-12 හිමිකරු PIN · ඇතුල් කරන්න හෝ අගුළු හරින්න
+pin_hint_choose	4-12 ඉලක්කම් තෝරන්න · ඇතුල් කරන්න හෝ සුරකින්න
+pin_hint_new	නව ඉලක්කම් 4-12 හිමිකරු PIN · ඇතුල් කරන්න හෝ සුරකින්න
 pin_hint_shop_code	සාප්පු උපාංගය · යුගල කිරීමේ කේතය {}
 pin_hint_books	මෙම උපාංගය ලෙජර් රඳවා තබා ගනී
 pin_hint_paired	අමතර මුදල් ලේඛනය යුගල කර ඇත - විකිණීමට අගුළු හරින්න
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	සාප්පුව ඛයින්ජෝ වලාක�
 msg_cloud_restore_other_device	මෙම සාප්පුව තවමත් වෙනත් උපාංගයක විවෘතව ඇත. එම උපාංගය නවතින තුරු මෙය එහි වෙනස්කම් පමණක් ලබයි.
 msg_cloud_restore_downloading	ඛයින්ජෝ වලාකුළෙන් සාප්පුව බාගත වෙමින්…
 msg_cloud_restore_has_books	මෙම සාප්පුවේම ගිණුම් පොත් මෙහි දැනටමත් ඇත, එබැවින් එයට වෙනත් සාප්පුවක් ආපසු ගෙනිය නොහැක.
+cloud_other_accounts_shop	මෙම සාප්පුව {owner} ට අයිතියි. ඔබ {user} ලෙස පුරනය වී ඇති නිසා මෙහි කිසිවක් වෙනස් නොවීය. {user} සඳහා සාප්පුවක් විවෘත කිරීමට: {back}, ඉන්පසු {create} හෝ {restore}.
+cloud_another_account	වෙනත් Khaynjo ගිණුමක්
+msg_cloud_link_dropped	මෙම සාප්පුවේ වලාකුළු පිටපත වෙනත් Khaynjo ගිණුමකට අයිති නිසා සාප්පුව {user} වෙතින් විසන්ධි කළා. සාප්පුවේ කිසිවක් වෙනස් නොවීය.
+msg_cloud_other_accounts_copy	මෙම සාප්පුවේ වලාකුළු පිටපත වෙනත් Khaynjo ගිණුමකට අයිති නිසා කිසිවක් උපස්ථ නොවීය.
 cloud_copy_heading	ක්ලවුඩ් පිටපත
 cloud_copy_help	හිමිකරුට පමණි, සාප්පුවේ Server මත. මේවා ක්ලවුඩ් පිටපත පමණක් වෙනස් කරයි; මෙම උපාංගය සියල්ල තබා ගනී. ඉතිහාසය හිස් කිරීම දිනයට පෙර විකුණුම්, ලෙජර සහ තොග චලන ඉවත් කර තොගය සහ ණය සඳහා ආරම්භක ශේෂ තබා ගනී. බදු නීතිය වාර්තා වසර ගණනක් තබා ගැනීමට අවශ්‍ය විය හැක (ඉන්දියාවේ සාමාන්‍යයෙන් 6–8): පළමුව උපස්ථයක් සාදන්න.
 cloud_clear_date_ph	මෙම දිනයට පෙර ක්ලවුඩ් ඉතිහාසය හිස් කරන්න (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} හැර + ගාස්තු
 till_customer_ph	පාරිභෝගිකයාගේ නම
 till_customers_none_yet	තවම සුරැකි පාරිභෝගිකයින් නැත — ඉහළින් නමක් ටයිප් කරන්න.
 till_customers_tap_pick	සුරැකි පාරිභෝගිකයෙකු භාවිතයට තෝරාගන්න තට්ටු කරන්න.
+mark_unavailable	නොමැති ලෙස සලකුණු කරන්න
+msg_counter_order_back	ඔබේ නිම නොකළ කවුන්ටර ඇණවුම ආපසු ආවා
+recent_activity	මෑත ක්‍රියාකාරකම්
+recent_activity_none	තවම කිසිවක් නැත
+act_bill_paid	බිල්පත ගෙවා ඇත
+act_bill_cancelled	බිල්පත අවලංගු කළා
+act_refund	මුදල් ආපසු
+act_bill_changed	බිල්පත වෙනස් කළා
+act_bill_printed	බිල්පත මුද්‍රණය කළා
+act_kot_sent	මුළුතැන්ගෙට යැව්වා
+act_kot_changed	මුළුතැන්ගෙයි ටිකට්පත යාවත්කාලීන කළා
+act_dish_added	ආහාරය එක් කළා
+act_dish_removed	ආහාරය ඉවත් කළා
+act_menu_changed	මෙනුව වෙනස් කළා
+act_signed_in	පුරනය වුණා
+act_pin_changed	PIN හෝ මුරපදය සැකසුවා
+act_staff_changed	කාර්ය මණ්ඩලය වෙනස් කළා
+act_table_changed	මේස ඇණවුම යාවත්කාලීන කළා
+act_stock_changed	තොගය වෙනස් කළා
+act_day_closed	දවස වැසුවා
+act_money	මුදල් සටහන් කළා
+act_rewards	ලකුණු, පසුම්බිය හෝ වවුචරය
+act_bookings	වෙන්කිරීම යාවත්කාලීන කළා
+act_history_cleared	පැරණි ඉතිහාසය මැකුවා
+act_settings	සැකසුම් වෙනස් කළා
+act_other	වෙනත් වෙනසක්
+shop_id_line	සාප්පු හැඳුනුම: {id}

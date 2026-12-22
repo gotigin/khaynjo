@@ -934,8 +934,8 @@ locked_word	Imsakkar
 set_owner_pin	ISSETT IL-PIN SID
 enter_owner_passcode	Daħħal PASSCODE TAS-SID
 enter_staff_passcode	Daħħal PASSCODE TA' L-ISTAFF
-pin_hint_choose	Agħżel 4–12-il ċifra · Daħħal jew Nisfrutta biex issalva
-pin_hint_new	PIN ġdid tas-Sid b'4–12-il ċifra · Daħħal jew Nisfrutta
+pin_hint_choose	Agħżel 4–12-il ċifra · Daħħal jew Salva
+pin_hint_new	PIN ġdid tas-Sid b'4–12-il ċifra · Daħħal jew Salva
 pin_hint_shop_code	Apparat tal-ħanut · kodiċi ta' pairing {}
 pin_hint_books	Dan l-apparat iżomm il-kotba
 pin_hint_paired	Kaxxa żejjed imqabbad — iftaħ biex tbigħ
@@ -987,7 +987,7 @@ starting_pin_ph	PIN tal-bidu (4–12-il ċifra)
 station_name_ph	Isem tal-istazzjon (eż. Tandoor, Fryer, Cold)
 station_new_ph	Stazzjon tal-kċina (mhux obbligatorju, eż. Tandoor — maħluq jekk ġdid)
 table_name_ph	Isem tal-mejda (eż. Patio 1, Counter 2)
-tax_rate_ph	Isem tar-rata tat-taxxa jew % — Standard, Mnaqqsa, 0, 5, 12, 18, 20
+tax_rate_ph	Isem tar-rata tat-taxxa jew % — 5, 18
 to_code_ph	Biex tikkodifika (kg)
 uncleared_no_ph	Mhux ikklerjat # hawn fuq
 unit_cost_ph	Kost unitarju
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	Il-ħanut reġa’ lura minn Khaynjo Cloud: tniżżlu {n}
 msg_cloud_restore_other_device	Dan il-ħanut għadu miftuħ fuq apparat ieħor. Sakemm dak l-apparat jieqaf, dan jirċievi biss il-bidliet tiegħu.
 msg_cloud_restore_downloading	Qed jitniżżel il-ħanut minn Khaynjo Cloud…
 msg_cloud_restore_has_books	Dan il-ħanut diġà għandu l-kotba tiegħu hawn, għalhekk ħanut ieħor ma jistax jiġi rrestawrat fih.
+cloud_other_accounts_shop	Dan il-ħanut huwa ta' {owner}. Dħalt bħala {user}, għalhekk xejn ma nbidel hawn. Biex tiftaħ ħanut għal {user}: {back}, imbagħad {create} jew {restore}.
+cloud_another_account	kont ieħor ta' Khaynjo
+msg_cloud_link_dropped	Il-kopja fil-cloud ta' dan il-ħanut hija ta' kont ieħor ta' Khaynjo, għalhekk il-ħanut ġie mifrud minn {user}. Xejn ma nbidel fil-ħanut.
+msg_cloud_other_accounts_copy	Il-kopja fil-cloud ta' dan il-ħanut hija ta' kont ieħor ta' Khaynjo, għalhekk xejn ma ġie salvat.
 cloud_copy_heading	Kopja fil-cloud
 cloud_copy_help	Is-sid biss, fuq is-Server tal-ħanut. Dawn ibiddlu biss il-kopja fil-cloud; dan l-apparat iżomm kollox. Tneħħija tal-istorja tħassar il-bejgħ, il-kotba u l-movimenti tal-ħażna qabel id-data u żżomm il-bilanċi tal-ftuħ għall-ħażna u d-djun. Il-liġi tat-taxxa tista' titlob li r-rekords jinżammu għal snin (l-Indja normalment 6–8): agħmel backup l-ewwel.
 cloud_clear_date_ph	Neħħi l-istorja tal-cloud qabel (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} mhux inkluża + ħlasijiet
 till_customer_ph	Isem il-klijent
 till_customers_none_yet	Għad m'hemm l-ebda klijent issejvjat — ikteb isem hawn fuq.
 till_customers_tap_pick	Agħfas Agħżel biex tuża klijent issejvjat.
+mark_unavailable	Immarka bħala mhux disponibbli
+msg_counter_order_back	L-ordni tal-kontro mhux lest tiegħek reġgħet lura
+recent_activity	Attività riċenti
+recent_activity_none	Għadu xejn
+act_bill_paid	Kont imħallas
+act_bill_cancelled	Kont ikkanċellat
+act_refund	Rifużjoni
+act_bill_changed	Kont mibdul
+act_bill_printed	Kont stampat
+act_kot_sent	Mibgħut fil-kċina
+act_kot_changed	Biljett tal-kċina aġġornat
+act_dish_added	Ikla miżjuda
+act_dish_removed	Ikla mneħħija
+act_menu_changed	Menu mibdul
+act_signed_in	Dħalt
+act_pin_changed	PIN jew password issettjati
+act_staff_changed	Persunal mibdul
+act_table_changed	Ordni tal-mejda aġġornata
+act_stock_changed	Stokk mibdul
+act_day_closed	Jum magħluq
+act_money	Flus irreġistrati
+act_rewards	Punti, kartiera jew vawċer
+act_bookings	Prenotazzjoni aġġornata
+act_history_cleared	Storja qadima mħassra
+act_settings	Settings mibdula
+act_other	Bidla oħra
+shop_id_line	ID tal-ħanut: {id}

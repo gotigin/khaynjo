@@ -1873,9 +1873,12 @@ script_mod! {
                                             }
                                         }
                                     }
+                                    // One line where they fit; the rest wrap to the next
+                                    // line (never clipped at the right edge, never one per
+                                    // line while there is room).
                                     footer_links := View{
                                         width: Fill height: Fit
-                                        flow: Right
+                                        flow: Flow.Right{wrap: true}
                                         spacing: 4
                                         align: Align{y: 0.5}
                                         to_privacy := NavLink{text: "Privacy"}

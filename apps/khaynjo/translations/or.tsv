@@ -987,7 +987,7 @@ starting_pin_ph	ଆରମ୍ଭ PIN (4–12 ଅଙ୍କ)
 station_name_ph	ଷ୍ଟେସନ ନାମ (ଯେପରି Tandoor, Fryer, Cold)
 station_new_ph	ରୋଷେଇ ଷ୍ଟେସନ (ଇଚ୍ଛାଧୀନ, ଯେପରି Tandoor — ନୂଆ ହେଲେ ତିଆରି ହେବ)
 table_name_ph	ଟେବୁଲ ନାମ (ଯେପରି Patio 1, Counter 2)
-tax_rate_ph	କର ହାର ନାମ କିମ୍ବା % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	କର ହାର ନାମ କିମ୍ବା % — 5, 18
 to_code_ph	କୁ କୋଡ୍ (kg)
 uncleared_no_ph	ଉପର ଅନକ୍ଲିୟର୍ଡ #
 unit_cost_ph	ୟୁନିଟ୍ ମୂଲ୍ୟ
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	ଦୋକାନ ଖାୟଞ୍ଜୋ କ୍ଲାଉଡ�
 msg_cloud_restore_other_device	ଏହି ଦୋକାନ ଏବେ ବି ଅନ୍ୟ ଏକ ଡିଭାଇସରେ ଖୋଲା ଅଛି। ସେହି ଡିଭାଇସ ବନ୍ଦ ନହେବା ପର୍ଯ୍ୟନ୍ତ ଏହା କେବଳ ତାର ପରିବର୍ତ୍ତନ ପାଇବ।
 msg_cloud_restore_downloading	ଖାୟଞ୍ଜୋ କ୍ଲାଉଡରୁ ଦୋକାନ ଡାଉନଲୋଡ୍ ହେଉଛି…
 msg_cloud_restore_has_books	ଏହି ଦୋକାନର ନିଜ ହିସାବ ଏଠାରେ ପୂର୍ବରୁ ଅଛି, ତେଣୁ ଏଥିରେ ଅନ୍ୟ ଦୋକାନ ଫେରାଇ ଆଣିହେବ ନାହିଁ।
+cloud_other_accounts_shop	ଏହି ଦୋକାନଟି {owner}ର। ଆପଣ {user} ସହ ସାଇନ୍ ଇନ୍ କରିଛନ୍ତି, ତେଣୁ ଏଠାରେ କିଛି ବଦଳିନାହିଁ। {user} ପାଇଁ ଦୋକାନ ଖୋଲିବାକୁ: {back}, ତା’ପରେ {create} କିମ୍ବା {restore}।
+cloud_another_account	ଅନ୍ୟ ଏକ Khaynjo ଖାତା
+msg_cloud_link_dropped	ଏହି ଦୋକାନର କ୍ଲାଉଡ୍ କପି ଅନ୍ୟ ଏକ Khaynjo ଖାତାର, ତେଣୁ ଦୋକାନକୁ {user}ଠାରୁ ଅଲଗା କରାଗଲା। ଦୋକାନରେ କିଛି ବଦଳିନାହିଁ।
+msg_cloud_other_accounts_copy	ଏହି ଦୋକାନର କ୍ଲାଉଡ୍ କପି ଅନ୍ୟ ଏକ Khaynjo ଖାତାର, ତେଣୁ କିଛି ବ୍ୟାକଅପ୍ ହୋଇନାହିଁ।
 cloud_copy_heading	କ୍ଲାଉଡ୍ କପି
 cloud_copy_help	କେବଳ ମାଲିକ, ଦୋକାନର Server ରେ। ଏଗୁଡ଼ିକ କେବଳ କ୍ଲାଉଡ୍ କପି ବଦଳାଏ; ଏହି ଡିଭାଇସ୍ ସବୁକିଛି ରଖେ। ଇତିହାସ ସଫା କଲେ ତାରିଖ ପୂର୍ବର ବିକ୍ରି, ଖାତା ଓ ଷ୍ଟକ୍ ଗତିବିଧି ହଟିଯାଏ ଏବଂ ଷ୍ଟକ୍ ଓ ବାକିର ପ୍ରାରମ୍ଭିକ ବାଲାନ୍ସ ରହେ। ଟିକସ ଆଇନ ବର୍ଷ ବର୍ଷ ଧରି ରେକର୍ଡ ରଖିବାକୁ କହିପାରେ (ଭାରତରେ ସାଧାରଣତଃ 6–8): ପ୍ରଥମେ ବ୍ୟାକଅପ୍ କରନ୍ତୁ।
 cloud_clear_date_ph	ଏହି ତାରିଖ ପୂର୍ବର କ୍ଲାଉଡ୍ ଇତିହାସ ସଫା କରନ୍ତୁ (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} ବ୍ୟତୀତ + ଶୁଳ୍କ
 till_customer_ph	ଗ୍ରାହକଙ୍କ ନାମ
 till_customers_none_yet	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସଞ୍ଚିତ ଗ୍ରାହକ ନାହାଁନ୍ତି — ଉପରେ ଏକ ନାମ ଲେଖନ୍ତୁ।
 till_customers_tap_pick	ସଞ୍ଚିତ ଗ୍ରାହକ ବ୍ୟବହାର କରିବାକୁ ବାଛନ୍ତୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।
+mark_unavailable	ଉପଲବ୍ଧ ନାହିଁ ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ
+msg_counter_order_back	ଆପଣଙ୍କ ଅସମ୍ପୂର୍ଣ୍ଣ କାଉଣ୍ଟର ଅର୍ଡର ଫେରି ଆସିଛି
+recent_activity	ସାମ୍ପ୍ରତିକ କାର୍ଯ୍ୟକଳାପ
+recent_activity_none	ଏପର୍ଯ୍ୟନ୍ତ କିଛି ନାହିଁ
+act_bill_paid	ବିଲ୍ ପୈଠ ହେଲା
+act_bill_cancelled	ବିଲ୍ ବାତିଲ ହେଲା
+act_refund	ଫେରସ୍ତ
+act_bill_changed	ବିଲ୍ ବଦଳିଲା
+act_bill_printed	ବିଲ୍ ଛପା ହେଲା
+act_kot_sent	ରୋଷେଇ ଘରକୁ ପଠାଗଲା
+act_kot_changed	ରୋଷେଇ ଟିକେଟ ଅପଡେଟ ହେଲା
+act_dish_added	ଖାଦ୍ୟ ଯୋଡ଼ାଗଲା
+act_dish_removed	ଖାଦ୍ୟ ହଟାଗଲା
+act_menu_changed	ମେନୁ ବଦଳିଲା
+act_signed_in	ସାଇନ ଇନ ହେଲା
+act_pin_changed	PIN ବା ପାସୱାର୍ଡ ସେଟ ହେଲା
+act_staff_changed	କର୍ମଚାରୀ ବଦଳିଲେ
+act_table_changed	ଟେବୁଲ ଅର୍ଡର ଅପଡେଟ ହେଲା
+act_stock_changed	ଷ୍ଟକ ବଦଳିଲା
+act_day_closed	ଦିନ ବନ୍ଦ ହେଲା
+act_money	ଟଙ୍କା ଲେଖାଗଲା
+act_rewards	ପଏଣ୍ଟ, ୱାଲେଟ ବା ଭାଉଚର
+act_bookings	ବୁକିଂ ଅପଡେଟ ହେଲା
+act_history_cleared	ପୁରୁଣା ଇତିହାସ ଲିଭାଗଲା
+act_settings	ସେଟିଂସ ବଦଳିଲା
+act_other	ଅନ୍ୟ ପରିବର୍ତ୍ତନ
+shop_id_line	ଦୋକାନ ଆଇଡି: {id}

@@ -934,8 +934,8 @@ locked_word	Låst
 set_owner_pin	SÆT EJER-PIN
 enter_owner_passcode	INDTAST EJER-KODE
 enter_staff_passcode	INDTAST PERSONALE-KODE
-pin_hint_choose	Vælg 4–12 cifre · Enter eller Lås op for at gemme
-pin_hint_new	Ny Ejer-PIN på 4–12 cifre · Enter eller Lås op
+pin_hint_choose	Vælg 4–12 cifre · Enter eller Gem
+pin_hint_new	Ny Ejer-PIN på 4–12 cifre · Enter eller Gem
 pin_hint_shop_code	Butiksenhed · parringskode {}
 pin_hint_books	Denne enhed holder bøgerne
 pin_hint_paired	Ekstra kasse parret — lås op for at sælge
@@ -987,7 +987,7 @@ starting_pin_ph	Start-PIN (4–12 cifre)
 station_name_ph	Stationsnavn (f.eks. Tandoor, Friture, Kold)
 station_new_ph	Køkkenstation (valgfri, f.eks. Tandoor — oprettes hvis ny)
 table_name_ph	Bordnavn (f.eks. Terrasse 1, Disk 2)
-tax_rate_ph	Skattesatsens navn eller % — Standard, Reduceret, 0, 5, 12, 18, 20
+tax_rate_ph	Skattesatsens navn eller % — 5, 18
 to_code_ph	Til kode (kg)
 uncleared_no_ph	Ikke-afstemt nr. ovenfor
 unit_cost_ph	Enhedspris
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	Butikken er tilbage fra Khaynjo Cloud: {n} ændring(er) h
 msg_cloud_restore_other_device	Denne butik er stadig åben på en anden enhed. Indtil den enhed stopper, modtager denne kun dens ændringer.
 msg_cloud_restore_downloading	Henter butikken fra Khaynjo Cloud…
 msg_cloud_restore_has_books	Denne butik har allerede sine egne bøger her, så en anden butik kan ikke gendannes i den.
+cloud_other_accounts_shop	Denne butik tilhører {owner}. Du er logget ind som {user}, så intet blev ændret her. For at åbne en butik til {user}: {back}, derefter {create} eller {restore}.
+cloud_another_account	en anden Khaynjo-konto
+msg_cloud_link_dropped	Denne butiks cloudkopi tilhører en anden Khaynjo-konto, så butikken blev koblet fra {user}. Intet i butikken blev ændret.
+msg_cloud_other_accounts_copy	Denne butiks cloudkopi tilhører en anden Khaynjo-konto, så intet blev sikkerhedskopieret.
 cloud_copy_heading	Kopi i skyen
 cloud_copy_help	Kun ejeren, på butikkens Server. Disse ændrer kun kopien i skyen; denne enhed beholder alt. Ryd historik fjerner salg, regnskaber og lagerbevægelser før datoen og beholder åbningssaldi for lager og tilgodehavender. Skatteloven kan kræve, at bilag gemmes i årevis (i Indien typisk 6–8): lav en sikkerhedskopi først.
 cloud_clear_date_ph	Ryd historik i skyen før (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	ekskl. {tax} + gebyrer
 till_customer_ph	Kundens navn
 till_customers_none_yet	Ingen gemte kunder endnu — skriv et navn ovenfor.
 till_customers_tap_pick	Tryk på Vælg for at bruge en gemt kunde.
+mark_unavailable	Markér som utilgængelig
+msg_counter_order_back	Din ufærdige skrankeordre er tilbage
+recent_activity	Seneste aktivitet
+recent_activity_none	Intet endnu
+act_bill_paid	Regning betalt
+act_bill_cancelled	Regning annulleret
+act_refund	Refusion
+act_bill_changed	Regning ændret
+act_bill_printed	Regning udskrevet
+act_kot_sent	Sendt til køkkenet
+act_kot_changed	Køkkenbon opdateret
+act_dish_added	Ret tilføjet
+act_dish_removed	Ret fjernet
+act_menu_changed	Menu ændret
+act_signed_in	Logget ind
+act_pin_changed	PIN eller adgangskode sat
+act_staff_changed	Personale ændret
+act_table_changed	Bordordre opdateret
+act_stock_changed	Lager ændret
+act_day_closed	Dag lukket
+act_money	Penge registreret
+act_rewards	Point, tegnebog eller værdikort
+act_bookings	Reservation opdateret
+act_history_cleared	Gammel historik ryddet
+act_settings	Indstillinger ændret
+act_other	Anden ændring
+shop_id_line	Butiks-id: {id}

@@ -934,8 +934,8 @@ locked_word	लॉक
 set_owner_pin	मालिकक PIN राखू
 enter_owner_passcode	मालिकक पासकोड लिखू
 enter_staff_passcode	कर्मचारीक पासकोड लिखू
-pin_hint_choose	4–12 अंक चुनू · सहेजबाक लेल एंटर वा अनलॉक
-pin_hint_new	नव 4–12 अंकक मालिक PIN · एंटर वा अनलॉक
+pin_hint_choose	4–12 अंक चुनू · एंटर वा सहेजू
+pin_hint_new	नव 4–12 अंकक मालिक PIN · एंटर वा सहेजू
 pin_hint_shop_code	दोकानक डिवाइस · पेयरिंग कोड {}
 pin_hint_books	ई डिवाइस बही रखैत अछि
 pin_hint_paired	अतिरिक्त टिल जुड़ल — बेचबाक लेल अनलॉक करू
@@ -987,7 +987,7 @@ starting_pin_ph	शुरुआती PIN (4–12 अंक)
 station_name_ph	स्टेशनक नाम (जेना तंदूर, फ्रायर, ठंढा)
 station_new_ph	भनसा स्टेशन (वैकल्पिक, जेना तंदूर — नव होअए तँ बनत)
 table_name_ph	टेबलक नाम (जेना Patio 1, Counter 2)
-tax_rate_ph	कर दरक नाम वा % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	कर दरक नाम वा % — 5, 18
 to_code_ph	मे कोड (kg)
 uncleared_no_ph	ऊपर नहि मिलल #
 unit_cost_ph	इकाई लागत
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	दोकान खैंजो क्लाउडसँ 
 msg_cloud_restore_other_device	ई दोकान एखनहुँ दोसर डिवाइस पर खुजल अछि। जा धरि ओ डिवाइस बंद नहि होइत अछि, ई डिवाइस मात्र ओकर बदलाव पाओत।
 msg_cloud_restore_downloading	खैंजो क्लाउडसँ दोकान डाउनलोड भऽ रहल अछि…
 msg_cloud_restore_has_books	एहि दोकानक अपन हिसाब एतय पहिनहिसँ अछि, तेँ एहिमे दोसर दोकान घुरा नहि आनल जा सकैत अछि।
+cloud_other_accounts_shop	ई दोकान {owner} क अछि। अहाँ {user} सँ साइन इन केलहुँ, तेँ एतय किछु नहि बदलल। {user} लेल दोकान खोलबाक लेल: {back}, फेर {create} वा {restore}।
+cloud_another_account	दोसर Khaynjo खाता
+msg_cloud_link_dropped	एहि दोकानक क्लाउड प्रति दोसर Khaynjo खाताक अछि, तेँ दोकान केँ {user} सँ अलग कएल गेल। दोकान मे किछु नहि बदलल।
+msg_cloud_other_accounts_copy	एहि दोकानक क्लाउड प्रति दोसर Khaynjo खाताक अछि, तेँ किछु बैकअप नहि भेल।
 cloud_copy_heading	क्लाउड प्रति
 cloud_copy_help	केवल मालिक, दोकानक Server पर। ई सभ केवल क्लाउड प्रति बदलैत अछि; ई डिवाइस सभ किछु रखैत अछि। इतिहास साफ केलासँ तारीखसँ पहिलुक बिक्री, खाता आ स्टॉकक आवाजाही हटि जाइत अछि, आ स्टॉक आ बकायाक शुरुआती बैलेंस रहैत अछि। कर कानून बरखक बरख रिकॉर्ड राखबाक लेल कहि सकैत अछि (भारतमे सामान्यतः 6–8): पहिने बैकअप बनाउ।
 cloud_clear_date_ph	एहिसँ पहिलुक क्लाउड इतिहास साफ करू (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} अलग + शुल्क
 till_customer_ph	ग्राहकक नाम
 till_customers_none_yet	एखन धरि कोनो सहेजल ग्राहक नहि — ऊपर नाम लिखू।
 till_customers_tap_pick	सहेजल ग्राहक प्रयोग करबाक लेल चुनू दबाउ।
+mark_unavailable	अनुपलब्ध चिन्हित करू
+msg_counter_order_back	अहाँक अधूरा काउंटर ऑर्डर घुरि आएल
+recent_activity	हालक गतिविधि
+recent_activity_none	एखन धरि किछु नहि
+act_bill_paid	बिल भुगतान भेल
+act_bill_cancelled	बिल रद्द भेल
+act_refund	रिफंड
+act_bill_changed	बिल बदलल गेल
+act_bill_printed	बिल छपल
+act_kot_sent	भनसाघर पठाओल गेल
+act_kot_changed	भनसाघरक टिकट अपडेट भेल
+act_dish_added	व्यंजन जोड़ल गेल
+act_dish_removed	व्यंजन हटाओल गेल
+act_menu_changed	मेन्यू बदलल गेल
+act_signed_in	साइन इन भेल
+act_pin_changed	PIN वा पासवर्ड सेट भेल
+act_staff_changed	स्टाफ बदलल गेल
+act_table_changed	टेबल ऑर्डर अपडेट भेल
+act_stock_changed	स्टॉक बदलल गेल
+act_day_closed	दिन बंद भेल
+act_money	पाइ दर्ज भेल
+act_rewards	पॉइंट, वॉलेट वा वाउचर
+act_bookings	बुकिंग अपडेट भेल
+act_history_cleared	पुरान इतिहास मेटाओल गेल
+act_settings	सेटिंग बदलल गेल
+act_other	आन बदलाव
+shop_id_line	दोकान आईडी: {id}

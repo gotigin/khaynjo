@@ -16,7 +16,7 @@
 //! photo to a small round PNG, keeps it as a `blob:` URL of this page and
 //! writes `ap=<that URL>` into the hash, or `ap=0` when there is no photo to
 //! draw after all. This page reads the segment, takes it out of the address
-//! again (`hash_without_photo`) and fetches the PNG. Only a `blob:` URL is
+//! again (main.rs, `forget_bridge_segments`) and fetches the PNG. Only a `blob:` URL is
 //! ever fetched: one can only be made by a script of this page, so a link
 //! cannot make the page fetch anything.
 //!
@@ -137,6 +137,11 @@ impl AuthFace {
         }
     }
 
+    /// The signed-in visitor's initials, as last announced.
+    pub fn initials(&self) -> Option<&str> {
+        self.initials.as_deref()
+    }
+
     pub fn signed_in(&self) -> bool {
         self.initials.is_some()
     }
@@ -200,23 +205,6 @@ pub fn photo_signal(hash: &str) -> PhotoSignal {
     } else {
         PhotoSignal::Unchanged // not from auth-nav.js: never fetched
     }
-}
-
-/// `hash` without its `ap=` segments, when it has any — the address to put
-/// back once the segment is read, so it is neither kept, shared nor reloaded
-/// (a `blob:` URL dies with the page that made it).
-pub fn hash_without_photo(hash: &str) -> Option<String> {
-    if !segments(hash).any(|part| photo_value(part).is_some()) {
-        return None;
-    }
-    let kept: Vec<&str> = segments(hash)
-        .filter(|part| photo_value(part).is_none())
-        .collect();
-    Some(if kept.is_empty() {
-        String::new()
-    } else {
-        format!("#{}", kept.join("&"))
-    })
 }
 
 #[cfg(test)]
@@ -373,21 +361,5 @@ mod tests {
         }
         let long = format!("#ap=blob:{}", "a".repeat(300));
         assert_eq!(photo_signal(&long), PhotoSignal::Unchanged);
-    }
-
-    #[test]
-    fn hash_without_photo_keeps_every_other_segment() {
-        assert_eq!(hash_without_photo(""), None);
-        assert_eq!(hash_without_photo("#menus&auth=MB&l=hi"), None);
-        assert_eq!(
-            hash_without_photo(&format!("#menus&auth=MB&ap={BLOB}&l=hi")).as_deref(),
-            Some("#menus&auth=MB&l=hi")
-        );
-        assert_eq!(hash_without_photo("#ap=0").as_deref(), Some(""));
-        assert_eq!(hash_without_photo("#auth=MB&AP=0").as_deref(), Some("#auth=MB"));
-        // What is put back carries no `ap=` (no second round).
-        let cleaned = hash_without_photo(&format!("#auth=MB&ap={BLOB}&ap=0")).unwrap();
-        assert_eq!(hash_without_photo(&cleaned), None);
-        assert_eq!(photo_signal(&cleaned), PhotoSignal::Unchanged);
     }
 }

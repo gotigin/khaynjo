@@ -1398,6 +1398,18 @@ impl MatchEvent for App {
                 self.start_cloud_provider(cx, provider);
             }
         }
+        if self.ui.button(cx, ids!(settings_shop_id_copy)).clicked(actions) {
+            let id = {
+                let st = app_state().lock().unwrap();
+                st.store.as_ref().and_then(|s| s.books_id().ok()).unwrap_or_default()
+            };
+            if !id.is_empty() {
+                cx.copy_to_clipboard(&id);
+                let _ = print_share::copy_text(&id);
+                let copied = app_state().lock().unwrap().t("sel_copied");
+                self.set_status(cx, copied);
+            }
+        }
         if self.ui.button(cx, ids!(lock_cloud_forgot)).clicked(actions)
             || self.ui.button(cx, ids!(settings_cloud_forgot)).clicked(actions)
         {
@@ -6168,7 +6180,7 @@ impl MatchEvent for App {
                 // Main screen is a root — drop DeviceSetup/Onboard from Back.
                 st.nav_back.clear();
                 st.nav_forward.clear();
-                st.screen = unlocked_home_from(&mut st);
+                st.screen = new_shop_home_from(&mut st);
                 st.status = st.t("shop_ready");
                 Ok(())
             })();

@@ -1860,7 +1860,11 @@ impl App {
                         st.nav_back.clear();
                         st.nav_forward.clear();
                         st.screen = unlocked_home_from(&mut st);
-                        st.status = match &note {
+                        // A counter order brought back at unlock is said
+                        // (when no cloud note already takes the place).
+                        let back = (st.selected_table_id.is_none() && !st.cart.lines.is_empty())
+                            .then(|| "Your unfinished counter order is back".to_string());
+                        st.status = match note.as_ref().or(back.as_ref()) {
                             Some(note) => format!("Welcome, {} · {note}", member.lock_label_in(&st.locale.language)),
                             None => format!("Welcome, {}", member.lock_label_in(&st.locale.language)),
                         };
@@ -2387,6 +2391,10 @@ impl App {
         let note = cloud_sync_note().lock().unwrap().take();
         if let Some(note) = note {
             self.clear_stale_work_status(cx);
+            // A round may have dropped the shop's link (the cloud keeps the
+            // shop under another account): the lock screen's account line
+            // shows the books as they are now.
+            self.sync_venue_brand(cx);
             match note {
                 Ok(msg) => self.set_status(cx, msg),
                 Err(e) => self.set_status(cx, e),
@@ -2459,30 +2467,25 @@ impl App {
         // proves who the person is, not that this shop is theirs. Nobody was
         // let in since it started (`take_cloud_sign_in`): it is judged by who
         // was unlocked then.
-        let decided = (|| -> Result<(cloud_auth::LockSignIn, PathBuf), String> {
-            let st = app_state().lock().unwrap();
-            if st.pin_reset_required {
-                return Err("Owner must set a new PIN first".into());
-            }
-            let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-            let books = store.db_path().to_path_buf();
-            let linked = store.cloud_firebase_uid().ok().flatten().unwrap_or_default();
-            let owner_unlocked = st.session.as_ref().is_some_and(|m| m.is_owner());
-            Ok((
-                cloud_auth::lock_sign_in(
-                    st.device_role == DeviceRole::Client,
-                    &linked,
-                    &bootstrap.session.local_id,
-                    owner_unlocked,
-                ),
-                books,
-            ))
-        })();
+        let decided = app_state().lock().unwrap().cloud_sign_in_verdict(&bootstrap);
         match decided {
             Err(e) => self.set_status(cx, e),
             // A Client till: the account is checked; a shop is linked on the
             // shop device.
             Ok((cloud_auth::LockSignIn::AccountOnly, _)) => self.set_status(cx, status_msg),
+            Ok((cloud_auth::LockSignIn::OtherAccountsShop, _)) => {
+                // Another account's shop: nothing is saved, linked, held for
+                // the PIN or opened. The person is told whose it is and where
+                // their own account's shop is.
+                let line = {
+                    let mut st = app_state().lock().unwrap();
+                    st.pending_cloud_link = None;
+                    st.other_accounts_shop_line(&bootstrap)
+                };
+                self.set_status_line_only(cx, &line);
+                self.put_snack(cx, SnackKind::Warn, line);
+                self.paint_cloud_auth_busy_chrome(cx);
+            }
             Ok((cloud_auth::LockSignIn::WaitForOwnerPin, books)) => {
                 // Signed in — and that alone opens nothing. The Owner's own
                 // PIN links this shop to the account (`AppState::unlock`).

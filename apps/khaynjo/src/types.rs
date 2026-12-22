@@ -1263,6 +1263,16 @@ impl ReportDayLens {
 /// bottom bar (slots are positions; which tab a slot shows comes from
 /// `AppState.nav_order`). Settings sections come first, as on the Settings
 /// list; they start hidden on the bars ([`nav_tab_default_hidden`]).
+/// The counter order being typed in on this device, saved so a restart
+/// brings it back ([`AppState::persist_counter_wip`]). `draft_id`: the
+/// parked draft it was resumed from, if any.
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+struct CounterWip {
+    snapshot: CounterDeskSnapshot,
+    #[serde(default)]
+    draft_id: Option<String>,
+}
+
 /// One row on the Drafts screen (open counter desk draft).
 #[derive(Clone, Debug)]
 struct CounterDraftCard {

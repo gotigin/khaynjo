@@ -987,7 +987,7 @@ starting_pin_ph	ആരംഭ PIN (4–12 അക്കങ്ങൾ)
 station_name_ph	സ്റ്റേഷന്റെ പേര് (ഉദാ. Tandoor, Fryer, Cold)
 station_new_ph	അടുക്കള സ്റ്റേഷൻ (ഓപ്ഷണൽ, ഉദാ. Tandoor — പുതിയതാണെങ്കിൽ സൃഷ്ടിക്കും)
 table_name_ph	മേശയുടെ പേര് (ഉദാ. Patio 1, Counter 2)
-tax_rate_ph	നികുതി നിരക്കിന്റെ പേര് അല്ലെങ്കിൽ % — Standard, Reduced, 0, 5, 12, 18, 20
+tax_rate_ph	നികുതി നിരക്കിന്റെ പേര് അല്ലെങ്കിൽ % — 5, 18
 to_code_ph	ലേക്കുള്ള കോഡ് (kg)
 uncleared_no_ph	മുകളിലെ അൺക്ലിയേർഡ് #
 unit_cost_ph	യൂണിറ്റ് വില
@@ -2380,6 +2380,10 @@ msg_cloud_restore_done	കട ഖായ്ൻജോ ക്ലൗഡിൽ നി
 msg_cloud_restore_other_device	ഈ കട ഇപ്പോഴും മറ്റൊരു ഉപകരണത്തിൽ തുറന്നിരിക്കുന്നു. ആ ഉപകരണം നിൽക്കുന്നതുവരെ ഇത് അതിന്റെ മാറ്റങ്ങൾ മാത്രം സ്വീകരിക്കും.
 msg_cloud_restore_downloading	ഖായ്ൻജോ ക്ലൗഡിൽ നിന്ന് കട ഡൗൺലോഡ് ചെയ്യുന്നു…
 msg_cloud_restore_has_books	ഈ കടയുടെ സ്വന്തം കണക്കുകൾ ഇവിടെ ഇതിനകം ഉണ്ട്, അതിനാൽ ഇതിലേക്ക് മറ്റൊരു കട തിരികെ കൊണ്ടുവരാൻ കഴിയില്ല.
+cloud_other_accounts_shop	ഈ കട {owner} ന്റേതാണ്. നിങ്ങൾ {user} ആയി സൈൻ ഇൻ ചെയ്തു, അതിനാൽ ഇവിടെ ഒന്നും മാറിയില്ല. {user}-നായി ഒരു കട തുറക്കാൻ: {back}, തുടർന്ന് {create} അല്ലെങ്കിൽ {restore}.
+cloud_another_account	മറ്റൊരു Khaynjo അക്കൗണ്ട്
+msg_cloud_link_dropped	ഈ കടയുടെ ക്ലൗഡ് പകർപ്പ് മറ്റൊരു Khaynjo അക്കൗണ്ടിന്റേതാണ്, അതിനാൽ കട {user}-ൽ നിന്ന് വേർപെടുത്തി. കടയിൽ ഒന്നും മാറിയില്ല.
+msg_cloud_other_accounts_copy	ഈ കടയുടെ ക്ലൗഡ് പകർപ്പ് മറ്റൊരു Khaynjo അക്കൗണ്ടിന്റേതാണ്, അതിനാൽ ഒന്നും ബാക്കപ്പ് ചെയ്തില്ല.
 cloud_copy_heading	ക്ലൗഡ് പകർപ്പ്
 cloud_copy_help	ഉടമയ്ക്ക് മാത്രം, കടയുടെ Server-ൽ. ഇവ ക്ലൗഡ് പകർപ്പ് മാത്രം മാറ്റുന്നു; ഈ ഉപകരണം എല്ലാം സൂക്ഷിക്കുന്നു. ചരിത്രം മായ്ക്കുന്നത് തീയതിക്ക് മുമ്പുള്ള വിൽപ്പനകൾ, ലെഡ്ജറുകൾ, സ്റ്റോക്ക് നീക്കങ്ങൾ എന്നിവ നീക്കുകയും സ്റ്റോക്കിന്റെയും കുടിശ്ശികയുടെയും പ്രാരംഭ ബാക്കി സൂക്ഷിക്കുകയും ചെയ്യുന്നു. നികുതി നിയമം വർഷങ്ങളോളം രേഖകൾ സൂക്ഷിക്കാൻ ആവശ്യപ്പെട്ടേക്കാം (ഇന്ത്യയിൽ സാധാരണ 6–8): ആദ്യം ബാക്കപ്പ് എടുക്കുക.
 cloud_clear_date_ph	ഈ തീയതിക്ക് മുമ്പുള്ള ക്ലൗഡ് ചരിത്രം മായ്ക്കുക (YYYY-MM-DD)
@@ -2476,3 +2480,30 @@ bw_tax_plus_charges	{tax} പുറമേ + ചാർജുകൾ
 till_customer_ph	ഉപഭോക്താവിന്റെ പേര്
 till_customers_none_yet	ഇതുവരെ സേവ് ചെയ്ത ഉപഭോക്താക്കളില്ല — മുകളിൽ ഒരു പേര് ടൈപ്പ് ചെയ്യുക.
 till_customers_tap_pick	സേവ് ചെയ്ത ഉപഭോക്താവിനെ ഉപയോഗിക്കാൻ തിരഞ്ഞെടുക്കുക ടാപ്പ് ചെയ്യുക.
+mark_unavailable	ലഭ്യമല്ല എന്ന് അടയാളപ്പെടുത്തുക
+msg_counter_order_back	നിങ്ങളുടെ പൂർത്തിയാകാത്ത കൗണ്ടർ ഓർഡർ തിരിച്ചെത്തി
+recent_activity	സമീപകാല പ്രവർത്തനം
+recent_activity_none	ഇതുവരെ ഒന്നുമില്ല
+act_bill_paid	ബിൽ അടച്ചു
+act_bill_cancelled	ബിൽ റദ്ദാക്കി
+act_refund	റീഫണ്ട്
+act_bill_changed	ബിൽ മാറ്റി
+act_bill_printed	ബിൽ പ്രിന്റ് ചെയ്തു
+act_kot_sent	അടുക്കളയിലേക്ക് അയച്ചു
+act_kot_changed	അടുക്കള ടിക്കറ്റ് പുതുക്കി
+act_dish_added	വിഭവം ചേർത്തു
+act_dish_removed	വിഭവം നീക്കി
+act_menu_changed	മെനു മാറ്റി
+act_signed_in	സൈൻ ഇൻ ചെയ്തു
+act_pin_changed	PIN അല്ലെങ്കിൽ പാസ്‌വേഡ് സജ്ജമാക്കി
+act_staff_changed	ജീവനക്കാരെ മാറ്റി
+act_table_changed	ടേബിൾ ഓർഡർ പുതുക്കി
+act_stock_changed	സ്റ്റോക്ക് മാറ്റി
+act_day_closed	ദിവസം അവസാനിപ്പിച്ചു
+act_money	പണം രേഖപ്പെടുത്തി
+act_rewards	പോയിന്റ്, വാലറ്റ് അല്ലെങ്കിൽ വൗച്ചർ
+act_bookings	ബുക്കിംഗ് പുതുക്കി
+act_history_cleared	പഴയ ചരിത്രം മായ്ച്ചു
+act_settings	ക്രമീകരണങ്ങൾ മാറ്റി
+act_other	മറ്റ് മാറ്റം
+shop_id_line	കട ഐഡി: {id}
