@@ -2075,6 +2075,20 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// Start a WhatsApp call to the cloud for the open shop. `quiet`: a look
     /// started by opening the panel (its answer only repaints the panel).
     /// False when nothing started (a Client, no shop, or a call under way).
+    /// Send a prepared bill on WhatsApp now. When the worker cannot take
+    /// it, its outbox row is closed so that a later try is not blocked.
+    fn send_bill_now(&mut self, cx: &mut Cx, bill: wa_connect::BillReady) {
+        let row_id = bill.row_id.clone();
+        if self.begin_whatsapp(cx, wa_connect::Job::Bill(bill), false) {
+            self.show_work_status(cx, "Sending bill on WhatsApp…");
+        } else if let Some(store) = app_state().lock().unwrap().store.as_ref() {
+            let _ = store.finish_whatsapp_bill(
+                &row_id,
+                &wa_connect::BillOutcome::Failed(wa_connect::Fail::Said(String::new())),
+            );
+        }
+    }
+
     fn begin_whatsapp(&mut self, cx: &mut Cx, job: wa_connect::Job, quiet: bool) -> bool {
         let ready = {
             let st = app_state().lock().unwrap();

@@ -7907,6 +7907,32 @@ script_mod! {
                                         pay_mix := PayBtn{text: "Take payment"}
                                     }
                                 }
+                                // The bill on WhatsApp: once the shop's number is
+                                // connected, on every sale with something on it.
+                                wa_bill_box := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 8
+                                    visible: false
+                                    wa_bill_title := WrapLabel{
+                                        body: "Bill on WhatsApp"
+                                        font_color: #x260B08
+                                        font_size: 13.
+                                    }
+                                    wa_bill_phone := FieldInput{empty_text: "Customer's WhatsApp number"}
+                                    wa_bill_name := FieldInput{empty_text: "Customer name (optional)"}
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right spacing: 6
+                                        View{width: Fill height: Fit flow: Overlay
+                                            wa_bill_send := SegBtn{text: "Send bill on WhatsApp"}
+                                            wa_bill_send_on := SegBtnOn{text: "Send bill on WhatsApp" visible: false}
+                                        }
+                                        View{width: Fill height: Fit flow: Overlay
+                                            wa_bill_skip := SegBtn{text: "Don't send"}
+                                            wa_bill_skip_on := SegBtnOn{text: "Don't send" visible: false}
+                                        }
+                                    }
+                                }
                                 // Rounding note and the customer for credit / delivery:
                                 // only once there is something on the ticket.
                                 ticket_extras := View{
@@ -9036,6 +9062,7 @@ script_mod! {
                                         receipt_whatsapp_cloud_btn := NavBtn{text: "Send via WhatsApp" visible: false}
                                         receipt_print_btn := NavBtn{text: "Print / open"}
                                     }
+                                    receipt_wa_phone := FieldInput{empty_text: "Customer's WhatsApp number" visible: false}
                                     amend_cart_list := mod.widgets.CartList{}
                                     amend_natural_label := WrapLabel{
                                         body: "Actual Total 0"

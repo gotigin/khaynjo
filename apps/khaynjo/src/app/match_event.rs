@@ -1524,10 +1524,13 @@ impl MatchEvent for App {
             let tendered_text = self.ui.text_input(cx, ids!(tendered_input)).text();
             let tip_text = self.ui.text_input(cx, ids!(tip_input)).text();
             let typed_customer = self.ui.text_input(cx, ids!(customer_name_input)).text();
+            let wa_phone = self.ui.text_input(cx, ids!(wa_bill_phone)).text();
+            let wa_name = self.ui.text_input(cx, ids!(wa_bill_name)).text();
             let typed_delivery = self.ui.text_input(cx, ids!(delivery_by_input)).text();
             app_state().lock().unwrap().cart.delivery_by = typed_delivery;
             enum Pending {
-                Local { sale_id: String, snack: String },
+                // `wa`: the bill on WhatsApp, ready to go (or why not).
+                Local { sale_id: String, snack: String, wa: Option<Result<wa_connect::BillReady, String>> },
                 // A ₹0 table closed with no sale (all NC, or dishes at ₹0).
                 Closed { msg: String },
                 // Saved on this device, on its way to the counter.
@@ -1724,6 +1727,21 @@ impl MatchEvent for App {
                 } else {
                     None
                 };
+                // The bill on WhatsApp (shop device, number connected): to
+                // the number typed for it, else to a picked customer who
+                // gave a number and agreed. The typed number's customer is
+                // found or added before anything is charged, so a wrong
+                // number stops the payment instead of losing the bill.
+                let wa_on = !is_client
+                    && !st.wa_bill_skip
+                    && st.store.as_ref().is_some_and(|s| s.whatsapp_cache().connected);
+                let wa_to = if wa_on && !wa_phone.trim().is_empty() {
+                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+                    Some(store.whatsapp_bill_customer(&wa_phone, &wa_name, &actor)?)
+                } else {
+                    None
+                };
+                let customer_id = customer_id.or_else(|| wa_to.as_ref().map(|(party, _)| party.clone()));
                 let customer_name = {
                     let typed = typed_customer.trim();
                     if !typed.is_empty() {
@@ -1853,16 +1871,29 @@ impl MatchEvent for App {
                 st.last_receipt = full;
                 st.status = format!("Billed {} · {summary}", sale.invoice_no);
                 let snack = format!("{amount} · {summary}");
+                let wa = match (&wa_to, st.store.as_ref()) {
+                    (Some((_, to)), Some(store)) => {
+                        Some(store.prepare_whatsapp_bill(&sale.id, &actor, Some(to)))
+                    }
+                    // A picked customer: only when they can take it; a
+                    // customer without a number or a yes is not an error.
+                    (None, Some(store)) if wa_on && customer_id.is_some() => {
+                        store.prepare_whatsapp_bill(&sale.id, &actor, None).ok().map(Ok)
+                    }
+                    _ => None,
+                };
+                st.wa_bill_skip = false;
                 st.reload_all()?;
                 Ok(Pending::Local {
                     sale_id: sale.id,
                     snack,
+                    wa,
                 })
             })();
             let result = match pending {
                 Err(e) => Err(e),
                 Ok(Pending::Closed { msg }) => Err(msg),
-                Ok(Pending::Local { sale_id, snack }) => Ok(Some((sale_id, snack))),
+                Ok(Pending::Local { sale_id, snack, wa }) => Ok(Some((sale_id, snack, wa))),
                 Ok(Pending::Queued) => Ok(None),
             };
             self.end_pay();
@@ -1880,7 +1911,16 @@ impl MatchEvent for App {
                         self.ui.text_input(cx, id).set_text(cx, "");
                     }
                     match done {
-                        Some((sale_id, snack)) => self.show_undo_snackbar(cx, sale_id, snack),
+                        Some((sale_id, snack, wa)) => {
+                            self.ui.text_input(cx, ids!(wa_bill_phone)).set_text(cx, "");
+                            self.ui.text_input(cx, ids!(wa_bill_name)).set_text(cx, "");
+                            self.show_undo_snackbar(cx, sale_id, snack);
+                            match wa {
+                                Some(Ok(bill)) => self.send_bill_now(cx, bill),
+                                Some(Err(e)) => self.show_refusal(cx, app_shown(&e).text),
+                                None => {}
+                            }
+                        }
                         // Queued on this device: say so where the seller looks.
                         None => {
                             let msg = app_state().lock().unwrap().status.clone();
@@ -1907,6 +1947,15 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(undo_snack_dismiss)).clicked(actions) {
             self.clear_undo_snackbar(cx);
             self.sync_chrome(cx);
+        }
+        for (idle, on, skip) in [
+            (ids!(wa_bill_send), ids!(wa_bill_send_on), false),
+            (ids!(wa_bill_skip), ids!(wa_bill_skip_on), true),
+        ] {
+            if self.choice_chip_clicked(cx, actions, idle, on) {
+                app_state().lock().unwrap().wa_bill_skip = skip;
+                self.sync_chrome(cx);
+            }
         }
         if self.ui.button(cx, ids!(customer_use)).clicked(actions) {
             let name = self.ui.text_input(cx, ids!(customer_name_input)).text();
@@ -8304,31 +8353,30 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(receipt_whatsapp_cloud_btn)).clicked(actions) {
             let sale_id = app_state().lock().unwrap().selected_sale_id.clone();
+            let typed = self.ui.text_input(cx, ids!(receipt_wa_phone)).text();
             if let Some(sale_id) = sale_id {
                 if wa_connect::is_busy() {
                     self.set_status(cx, "WhatsApp is busy. Try again in a moment.");
                 } else {
                     // Checks, the PDF and the outbox row here; the send on
-                    // the WhatsApp worker.
+                    // the WhatsApp worker. A number typed under the bill
+                    // is where it goes (that customer asked for it).
                     let ready = {
                         let st = app_state().lock().unwrap();
                         st.actor().and_then(|actor| {
                             let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-                            store.prepare_whatsapp_bill(&sale_id, &actor)
+                            let to = if typed.trim().is_empty() {
+                                None
+                            } else {
+                                Some(store.whatsapp_bill_customer(&typed, "", &actor)?.1)
+                            };
+                            store.prepare_whatsapp_bill(&sale_id, &actor, to.as_deref())
                         })
                     };
                     match ready {
                         Ok(bill) => {
-                            let row_id = bill.row_id.clone();
-                            if self.begin_whatsapp(cx, wa_connect::Job::Bill(bill), false) {
-                                self.show_work_status(cx, "Sending bill on WhatsApp…");
-                            } else if let Some(store) = app_state().lock().unwrap().store.as_ref() {
-                                // Nothing left: the row must not block a later try.
-                                let _ = store.finish_whatsapp_bill(
-                                    &row_id,
-                                    &wa_connect::BillOutcome::Failed(wa_connect::Fail::Said(String::new())),
-                                );
-                            }
+                            self.ui.text_input(cx, ids!(receipt_wa_phone)).set_text(cx, "");
+                            self.send_bill_now(cx, bill);
                         }
                         Err(e) => self.show_refusal(cx, app_shown(&e).text),
                     }

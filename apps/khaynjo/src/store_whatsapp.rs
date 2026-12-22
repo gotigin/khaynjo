@@ -117,20 +117,61 @@ impl Store {
         Ok(false)
     }
 
+    /// The customer whose WhatsApp number was typed for a bill (at the till
+    /// or on the receipt): the party with that number, or a new one. Giving
+    /// the number for the bill is the customer's yes to bills on WhatsApp,
+    /// recorded when the party has no choice on record; a party that said no
+    /// stays no (this bill still goes: they asked for it). Returns the
+    /// party's id and the number as WhatsApp takes it. Shop device only.
+    pub fn whatsapp_bill_customer(
+        &self,
+        phone: &str,
+        name: &str,
+        actor: &StaffMember,
+    ) -> Result<(String, String), String> {
+        self.assert_server_writer("WhatsApp bill send")?;
+        if !may_send_bills(actor) {
+            return Err("Not allowed to send WhatsApp bills".into());
+        }
+        let country = self.meta_get("country_code")?.unwrap_or_default();
+        let to = wa_connect::customer_number(phone, &country)
+            .ok_or_else(|| "Check the customer's WhatsApp number".to_string())?;
+        let known = self
+            .list_customers()?
+            .into_iter()
+            .filter(|c| c.active)
+            .find(|c| wa_connect::customer_number(&c.phone, &country).as_deref() == Some(to.as_str()));
+        let id = match known {
+            Some(c) => c.id,
+            None => {
+                let name = name.trim();
+                let name = if name.is_empty() { phone.trim() } else { name };
+                self.add_customer_kind(name, phone.trim(), "")?.id
+            }
+        };
+        let key = format!("whatsapp_ok:{id}");
+        if self.meta_get(&key)?.is_none() {
+            self.meta_set(&key, "1")?;
+        }
+        Ok((id, to))
+    }
+
     /// Everything a bill send needs before it leaves this device: the right
     /// person, a customer who agreed, no earlier send of it, the bill as a
     /// PDF, and its outbox row (`Sending`). Shop device only.
+    ///
+    /// `asked_to`: the number the customer gave for this bill (as
+    /// [`Self::whatsapp_bill_customer`] returns it); the bill goes there
+    /// whatever the sale's party. Without it, the sale's party must have a
+    /// number and have agreed.
     pub fn prepare_whatsapp_bill(
         &self,
         sale_id: &str,
         actor: &StaffMember,
+        asked_to: Option<&str>,
     ) -> Result<BillReady, String> {
         self.assert_server_writer("WhatsApp bill send")?;
-        if !actor.is_owner()
-            && !actor.can_access_sales()
-            && !actor.can_access_sell()
-            && !actor.can_access_settings()
-        {
+        if !may_send_bills(actor) {
             return Err("Not allowed to send WhatsApp bills".into());
         }
         if !self.whatsapp_cache().connected {
@@ -139,25 +180,10 @@ impl Store {
         let sale = self
             .get_sale(sale_id)?
             .ok_or_else(|| "Sale not found".to_string())?;
-        let party_id = sale
-            .customer_id
-            .clone()
-            .filter(|s| !s.trim().is_empty())
-            .ok_or_else(|| "This bill has no customer — pick a party with phone and consent".to_string())?;
-        let customers = self.list_customers()?;
-        let party = customers
-            .iter()
-            .find(|c| c.id == party_id)
-            .ok_or_else(|| "Customer not found".to_string())?;
-        if party.phone.trim().is_empty() {
-            return Err("Customer has no phone number".into());
-        }
-        if !self.party_whatsapp_ok(&party_id)? {
-            return Err("Customer has not consented to WhatsApp messages".into());
-        }
-        let country = self.meta_get("country_code")?.unwrap_or_default();
-        let to = wa_connect::customer_number(&party.phone, &country)
-            .ok_or_else(|| "WhatsApp did not take this bill. Check the customer's number.".to_string())?;
+        let to = match asked_to {
+            Some(to) => to.to_string(),
+            None => self.sale_party_number(&sale)?,
+        };
         if self.whatsapp_bill_already(sale_id, &to)? {
             return Err("This bill was already sent on WhatsApp".into());
         }
@@ -190,6 +216,30 @@ impl Store {
             shop_name: self.venue_title()?,
             pdf_base64: super::ops::base64_encode(&pdf),
         })
+    }
+
+    /// The WhatsApp number of the sale's party, when it has one and agreed.
+    fn sale_party_number(&self, sale: &crate::domain::Sale) -> Result<String, String> {
+        let party_id = sale
+            .customer_id
+            .clone()
+            .filter(|s| !s.trim().is_empty())
+            .ok_or_else(|| "This bill has no customer — type their WhatsApp number".to_string())?;
+        let customers = self.list_customers()?;
+        let party = customers
+            .iter()
+            .find(|c| c.id == party_id)
+            .ok_or_else(|| "Customer not found".to_string())?;
+        if party.phone.trim().is_empty() {
+            return Err("Customer has no phone number".into());
+        }
+        if !self.party_whatsapp_ok(&party_id)? {
+            return Err("Customer has not consented to WhatsApp messages".into());
+        }
+        let country = self.meta_get("country_code")?.unwrap_or_default();
+        let to = wa_connect::customer_number(&party.phone, &country)
+            .ok_or_else(|| "WhatsApp did not take this bill. Check the customer's number.".to_string())?;
+        Ok(to)
     }
 
     /// The outcome of a bill send on its outbox row (and the audit trail
@@ -314,4 +364,9 @@ mod tests {
         assert!(err.contains("customer's number"));
         assert!(payload.contains("wamid.1") && payload.contains("\"sale_id\":\"s1\""));
     }
+}
+
+/// Who may send bills on WhatsApp: whoever can sell, see sales or settings.
+fn may_send_bills(actor: &StaffMember) -> bool {
+    actor.is_owner() || actor.can_access_sales() || actor.can_access_sell() || actor.can_access_settings()
 }

@@ -172,6 +172,7 @@ impl AppState {
             team_copy_hire_pending: false,
             team_copy_edit_pending: false,
             pay_choice: PayChoice::Cash,
+            wa_bill_skip: false,
             menu_list_filter: String::new(),
             menu_unpriced_only: false,
             form_resale: false,

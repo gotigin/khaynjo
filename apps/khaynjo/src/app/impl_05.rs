@@ -262,14 +262,25 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
 
     /// Customer / delivery extras under the ticket.
     fn paint_ticket_extras(&mut self, cx: &mut Cx) {
-        let (extras, delivery) = {
+        let (extras, delivery, wa_bill, wa_skip) = {
             let st = app_state().lock().unwrap();
             let extras = !st.cart.is_empty()
                 && (matches!(st.pay_choice, PayChoice::Credit | PayChoice::Split)
                     || st.cart.order_type == OrderType::Delivery);
             let delivery = st.cart.order_type == OrderType::Delivery;
-            (extras, delivery)
+            // Bills go on WhatsApp from the shop device once its number is
+            // connected: the box is on every sale there.
+            let wa_bill = !st.cart.is_empty()
+                && st.device_role != DeviceRole::Client
+                && st.store.as_ref().is_some_and(|s| s.whatsapp_cache().connected);
+            (extras, delivery, wa_bill, st.wa_bill_skip)
         };
+        self.ui.view(cx, ids!(wa_bill_box)).set_visible(cx, wa_bill);
+        self.paint_choice_pair(cx, ids!(wa_bill_send), ids!(wa_bill_send_on), !wa_skip);
+        self.paint_choice_pair(cx, ids!(wa_bill_skip), ids!(wa_bill_skip_on), wa_skip);
+        if !wa_bill {
+            self.dismiss_if_fields_focused(cx, &[ids!(wa_bill_phone), ids!(wa_bill_name)]);
+        }
         self.ui.view(cx, ids!(ticket_extras)).set_visible(cx, extras);
         self.ui
             .widget(cx, ids!(delivery_by_input))

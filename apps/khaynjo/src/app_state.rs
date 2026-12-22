@@ -396,6 +396,9 @@ struct AppState {
     /// Edit form: copy setup from the named person onto the selected staff.
     team_copy_edit_pending: bool,
     pay_choice: PayChoice,
+    /// Order screen: send this bill on WhatsApp when a number is typed (on
+    /// by default; back on after every sale).
+    wa_bill_skip: bool,
     /// Menu screen: the list's search ("Find in your menu").
     menu_list_filter: String,
     /// Menu screen: list only the dishes still at no price (the template

@@ -1469,6 +1469,11 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             self.ui
                 .button(cx, ids!(receipt_whatsapp_cloud_btn))
                 .set_visible(cx, st.selected_sale_id.is_some() && wa_cloud_on);
+            // The number to send it to, when the bill has no customer who
+            // gave one (left empty: the bill's customer).
+            self.ui
+                .widget(cx, ids!(receipt_wa_phone))
+                .set_visible(cx, st.selected_sale_id.is_some() && wa_cloud_on);
 
             let party_picked = st.selected_customer_id.is_some();
             self.ui.view(cx, ids!(party_detail)).set_visible(cx, party_picked);
