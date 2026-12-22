@@ -456,10 +456,16 @@ impl AppState {
             return;
         };
         let id = session.id.clone();
+        // An extra till keeps its own Owner row (the roster sync never
+        // overwrites it) while the shop device signs the Owner in under the
+        // shop's Owner id, so on a Client the Owner is found by role: a shop
+        // has one Owner. Everyone else is found by id, so a person the shop
+        // removed or blocked is still locked out.
+        let owner_by_role = self.device_role == DeviceRole::Client && session.is_owner();
         let fresh = self
             .staff
             .iter()
-            .find(|s| s.id == id && s.active)
+            .find(|s| s.active && (s.id == id || (owner_by_role && s.is_owner())))
             .cloned();
         let Some(fresh) = fresh else {
             self.set_session(None);
