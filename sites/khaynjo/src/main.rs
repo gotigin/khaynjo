@@ -173,7 +173,7 @@ const MIN_WIDTH: f64 = 320.0;
 /// strip of Fit chips (play/pause icons + speed number).
 /// The two CTA rows are not here: they go side by side when both buttons
 /// fit their own column in the language shown (`CTA_BLOCKS`, `fit_cta`).
-const ROWS: [(&[LiveId], f64); 19] = [
+const ROWS: [(&[LiveId], f64); 18] = [
     (ids!(hero_row), 900.0),
     (ids!(visit_key), 760.0),
     (ids!(key_r0), 0.0),
@@ -192,8 +192,7 @@ const ROWS: [(&[LiveId], f64); 19] = [
     (ids!(faq_r0), 720.0),
     (ids!(faq_r1), 720.0),
     (ids!(faq_r2), 720.0),
-    // Footer brand+links stack in ui.rs (flow Down). Links stay one row until phone.
-    (ids!(footer_links), 720.0),
+    // footer_links is not here: it wraps by itself (ui.rs).
 ];
 /// Hero / closing CTA blocks: each has `store_row` (Play + Microsoft) then WhatsApp.
 /// All three buttons share one line whenever they fit (owner, 2026-12-22: no

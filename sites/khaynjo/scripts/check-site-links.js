@@ -10,7 +10,8 @@
 // default http://127.0.0.1:8012) or https://khaynjo.com. Needs Playwright
 // with Chromium (`npm i -g playwright && npx playwright install chromium`).
 //
-// What it checks, at desktop (1366×800) and phone (390×844) sizes, signed
+// What it checks, at desktop (1366×800), laptop (1024×768) and phone
+// (390×844) sizes, signed
 // out and signed in (Firebase replaced by a stand-in that says "signed in";
 // the real sign-in is not needed to test the page's own links):
 //   1. The address stays as opened: no `#auth=` / `ap=` left in it.
@@ -110,7 +111,14 @@ async function scrollToBottom(page, size) {
     await page.mouse.wheel(0, 2500);
     await page.waitForTimeout(30);
   }
-  await page.waitForTimeout(1000);
+  // The canvas scrolls smoothly: wait until two shots a beat apart agree.
+  let last = null;
+  for (let i = 0; i < 20; i++) {
+    await page.waitForTimeout(500);
+    const shot = (await page.screenshot()).toString("base64");
+    if (shot === last) break;
+    last = shot;
+  }
 }
 
 // Light text runs on the maroon footer, bottom of the window: [{x, y}] centres.
@@ -142,6 +150,14 @@ async function footerLinkSpots(page, size) {
         if (n > 2 && !inRow) { rows.push({ bottom: y, top: y }); inRow = true; }
         else if (n > 2) rows[rows.length - 1].top = y;
         else inRow = false;
+      }
+      // A descender can stand apart from its word by a blank pixel row or
+      // two: rows that close belong together.
+      for (let i = rows.length - 1; i > 0; i--) {
+        if (rows[i - 1].top - rows[i].bottom <= 6) {
+          rows[i - 1].top = rows[i].top;
+          rows.splice(i, 1);
+        }
       }
       const spots = [];
       // Words closer than `gap` px belong to one link.
@@ -180,6 +196,10 @@ async function checkFooter(browser, size, signedIn) {
   else ok(`${label}: address stays ${address}`);
   await scrollToBottom(page, size);
   const rows = await footerLinkSpots(page, size);
+  if (process.env.CHECK_DEBUG) {
+    await page.screenshot({ path: `/tmp/footer-${size.width}.png` });
+    console.log(JSON.stringify(rows.slice(0, 6)));
+  }
   // Bottom rows, read bottom-up; the link row(s) hold FOOTER.length runs.
   const spots = [];
   for (const row of rows) {
@@ -296,8 +316,11 @@ async function checkStoppedBar(browser) {
   });
   try {
     console.log(`check-site-links: ${BASE}`);
-    for (const size of [{ width: 1366, height: 800 }, { width: 390, height: 844 }]) {
+    const only = Number(process.env.CHECK_WIDTH || 0); // one size, while debugging
+    for (const size of [{ width: 1366, height: 800 }, { width: 1024, height: 768 }, { width: 390, height: 844 }]) {
+      if ((only && size.width !== only) || process.env.CHECK_SKIP_FOOTER) continue;
       for (const signedIn of [false, true]) await checkFooter(browser, size, signedIn);
+      if (only) process.exit(failures.length ? 1 : 0);
     }
     await checkCtaRow(browser);
     await checkHtmlLinks();
