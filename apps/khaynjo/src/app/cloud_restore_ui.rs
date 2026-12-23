@@ -1,13 +1,15 @@
 // First run (and the server list): bring a shop back from Khaynjo Cloud.
 //
 // The owner signs in before any shop exists here, sees the account's shops
-// in the cloud, and picks one; `kumkaj_khaynjo::cloud_restore` makes the
+// in the cloud, and picks one; `cloud_restore` (the library module) makes the
 // shop and downloads it on the role-open worker, so the busy line, Cancel
 // and the Owner PIN that follows are the ones every other shop open uses.
 // The sign-in lives only in this panel's memory until a shop is restored:
 // then it is kept with that shop, which goes on syncing.
 
-use kumkaj_khaynjo::cloud_restore;
+// `cloud_restore` comes in with the other library modules at the top of
+// main.rs: a `use kumkaj_khaynjo::…` here does not build for Android, where
+// this file is part of the library itself.
 
 #[derive(Default)]
 struct CloudRestoreUi {

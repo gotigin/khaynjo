@@ -195,7 +195,16 @@
          stage_makepad_assets_subdir(
 --- a/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
 +++ b/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
-@@ -114,6 +114,17 @@
+@@ -54,6 +54,8 @@
+ import android.os.HandlerThread;
+ import android.os.Looper;
+ import android.os.SystemClock;
++import android.window.OnBackInvokedCallback;
++import android.window.OnBackInvokedDispatcher;
+ import android.util.Log;
+ import android.view.ActionMode;
+ import android.view.Display;
+@@ -114,6 +116,17 @@
      // mix of target and stale insets mid-animation, so they defer to it.
      static boolean imeAnimationInProgress = false;
  
@@ -213,7 +222,7 @@
      private static int keyboardThresholdPx(View view) {
          return Math.max(1, (int) (view.getResources().getDisplayMetrics().density * MIN_KEYBOARD_HEIGHT_DP));
      }
-@@ -193,7 +204,7 @@
+@@ -193,7 +206,7 @@
          // Fallback for Android/OEM paths where Type.ime().bottom reports 0,
          // most commonly landscape keyboards. Using only the bottom edge avoids
          // counting status-bar differences at the top of the window.
@@ -222,7 +231,7 @@
          if (fallback <= keyboardThresholdPx(view)) {
              return 0;
          }
-@@ -245,6 +256,15 @@
+@@ -245,6 +258,15 @@
          }
          int bottomOverlap = bottomOverlapPx(view, insets);
          boolean visible = isVisible(view, bottomOverlap);
@@ -238,7 +247,7 @@
          MakepadNative.surfaceOnResizeTextIME(bottomOverlap, visible);
      }
  }
-@@ -927,6 +947,42 @@
+@@ -927,6 +949,42 @@
      }
  }
  
@@ -281,7 +290,7 @@
  class ResizingLayout
      extends
          LinearLayout
-@@ -937,54 +993,19 @@
+@@ -937,54 +995,19 @@
          super(context);
          // Keep a stable non-black fallback behind the SurfaceView for task snapshots
          // and system transition frames that cannot capture the separate surface layer.
@@ -346,7 +355,7 @@
          }
      }
  
-@@ -1022,6 +1043,8 @@
+@@ -1022,6 +1045,8 @@
      //% MAIN_ACTIVITY_BODY
  
      private MakepadSurface view;
@@ -355,7 +364,7 @@
      private final Handler mHandler = new Handler(Looper.getMainLooper());
      private InputManager mInputManager;
      private InputManager.InputDeviceListener mInputDeviceListener;
-@@ -1042,7 +1065,9 @@
+@@ -1042,7 +1067,9 @@
  
      // Desired system-bar (status/navigation bar) icon tint, set from Rust via
      // setSystemBarAppearance(). true = dark icons (for light app backgrounds).
@@ -366,7 +375,7 @@
  
      // File/folder dialogs (Storage Access Framework). Request codes we handed
      // out and are still waiting on; anything else arriving in onActivityResult
-@@ -1052,6 +1077,8 @@
+@@ -1052,6 +1079,8 @@
      // clipboard actions (ActionMode for copy/paste/cut)
      private ActionMode mActionMode;
      private boolean mHasSelection = false;
@@ -375,7 +384,7 @@
      private int[] mSelectionBounds = new int[4]; // left, top, right, bottom
      private int mKeyboardShift = 0; // keyboard shift amount from Rust
  
-@@ -1066,6 +1093,12 @@
+@@ -1066,6 +1095,12 @@
      private int mLatestSurfaceSnapshotOrientation = android.content.res.Configuration.ORIENTATION_UNDEFINED;
      private boolean mSurfaceSnapshotCopyInFlight = false;
      private boolean mSurfaceRecoveryOverlayVisible = false;
@@ -388,7 +397,7 @@
  
      // selection handles overlay
      private static final int SELECTION_HANDLE_START = 0;
-@@ -1083,10 +1116,15 @@
+@@ -1083,10 +1118,15 @@
      }
  
      private boolean isPhysicalTextKeyboard(InputDevice device) {
@@ -408,7 +417,7 @@
              && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
      }
  
-@@ -1239,7 +1277,10 @@
+@@ -1239,7 +1279,10 @@
          // the window below the status bar, conflicting with the modern WindowInsetsController.
          // Switch from the launch theme to the app theme and handle fullscreen programmatically.
          if (Build.VERSION.SDK_INT >= 30) {
@@ -420,7 +429,7 @@
          }
          
          super.onCreate(savedInstanceState);
-@@ -1250,9 +1291,10 @@
+@@ -1250,9 +1293,10 @@
                  | LayoutParams.SOFT_INPUT_STATE_UNCHANGED
          );
  
@@ -434,7 +443,7 @@
  
          view = new MakepadSurface(this);
          // Put it inside a parent layout which can resize it using padding
-@@ -1262,14 +1304,14 @@
+@@ -1262,14 +1306,14 @@
              ViewGroup.LayoutParams.MATCH_PARENT,
              ViewGroup.LayoutParams.MATCH_PARENT
          ));
@@ -451,7 +460,7 @@
          mSurfaceSnapshotBackdrop.setScaleType(ImageView.ScaleType.FIT_CENTER);
          mSurfaceSnapshotBackdrop.setClickable(false);
          mSurfaceSnapshotBackdrop.setFocusable(false);
-@@ -1291,19 +1333,33 @@
+@@ -1291,19 +1335,33 @@
              ViewGroup.LayoutParams.MATCH_PARENT,
              ViewGroup.LayoutParams.MATCH_PARENT
          ));
@@ -488,10 +497,11 @@
          mSurfaceSnapshotOverlay.setScaleType(ImageView.ScaleType.FIT_CENTER);
          mSurfaceSnapshotOverlay.setClickable(false);
          mSurfaceSnapshotOverlay.setFocusable(false);
-@@ -1337,6 +1393,10 @@
+@@ -1337,6 +1395,11 @@
          updateTaskDescription();
  
          MakepadNative.activityOnCreate(this);
++        registerBackCallback();
 +        if (Build.VERSION.SDK_INT < 30) {
 +            mImeProbe = new MakepadImeProbe(this, view);
 +            mImeProbe.attach();
@@ -499,7 +509,7 @@
          registerPhysicalKeyboardListener();
  
          mVideoPlaybackThread = new HandlerThread("VideoPlayerThread");
-@@ -1400,6 +1460,10 @@
+@@ -1400,6 +1463,10 @@
  
      @Override
      protected void onDestroy() {
@@ -510,7 +520,34 @@
          unregisterPhysicalKeyboardListener();
          if (mCameraPreviewOverlay != null) {
              for (Long videoId : mCameraPreviewViews.keySet()) {
-@@ -1465,10 +1529,24 @@
+@@ -1462,13 +1529,51 @@
+         trimSurfaceSnapshotCaches();
+     }
+ 
++    // Android 16 with targetSdk 36: the system no longer calls onBackPressed
++    // or sends KEYCODE_BACK; Back reaches the app only through an
++    // OnBackInvokedCallback, so without one Back closed the app instead of
++    // going back a screen. The callback hands Back to the same path as
++    // onBackPressed (in-app stack, else moveTaskToBack). On Android 13-15 the
++    // system keeps calling onBackPressed and ignores this callback (the
++    // manifest does not set enableOnBackInvokedCallback), so Back fires once.
++    private Object mBackCallback;
++
++    private void registerBackCallback() {
++        if (Build.VERSION.SDK_INT < 33 || mBackCallback != null) {
++            return;
++        }
++        OnBackInvokedCallback cb = new OnBackInvokedCallback() {
++            @Override
++            public void onBackInvoked() {
++                MakepadNative.onBackPressed();
++            }
++        };
++        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
++            OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb);
++        mBackCallback = cb;
++    }
++
      @Override
      @SuppressWarnings("deprecation")
      public void onBackPressed() {
@@ -536,7 +573,7 @@
      @Override
      public void onWindowFocusChanged(boolean hasFocus) {
          super.onWindowFocusChanged(hasFocus);
-@@ -1685,15 +1763,36 @@
+@@ -1685,15 +1790,36 @@
      // applyFullScreen(), because the legacy (pre-API-30) fullscreen path
      // rewrites the whole systemUiVisibility bitmask and would otherwise drop
      // the light-status/navigation-bar bits.
@@ -573,7 +610,7 @@
                  int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                      | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                  controller.setSystemBarsAppearance(mSystemBarDarkIcons ? mask : 0, mask);
-@@ -1702,11 +1801,11 @@
+@@ -1702,11 +1828,11 @@
              View decorView = window.getDecorView();
              int lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
                  | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
@@ -588,7 +625,7 @@
              }
              decorView.setSystemUiVisibility(flags);
          }
-@@ -1880,6 +1979,12 @@
+@@ -1880,6 +2006,12 @@
          if (mSurfaceCoverOverlay == null || mSurfaceSnapshotOverlay == null) {
              return;
          }
@@ -601,7 +638,7 @@
  
          boolean wasRecoveryOverlayVisible = mSurfaceRecoveryOverlayVisible;
          if (visible && !hasRecoverySnapshotAvailable()) {
-@@ -1920,6 +2025,7 @@
+@@ -1920,6 +2052,7 @@
              return;
          }
  
@@ -609,7 +646,7 @@
          if (mSurfaceCoverOverlay.getVisibility() != View.VISIBLE
              && mSurfaceSnapshotOverlay.getVisibility() != View.VISIBLE) {
              mSurfaceCoverOverlay.setAlpha(1.0f);
-@@ -1991,68 +2097,81 @@
+@@ -1991,68 +2124,81 @@
  
      public void requestSurfaceSnapshotRefresh() {
          if (Looper.myLooper() == Looper.getMainLooper()) {
@@ -735,7 +772,7 @@
          if (view != null) {
              view.requestLayout();
          }
-@@ -2170,7 +2289,20 @@
+@@ -2170,7 +2316,20 @@
                      // constructor, which is not guaranteed.
                      view.requestFocus();
                      InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -757,16 +794,7 @@
                  } else {
                      // Hiding the IME via the legacy InputMethodManager
                      // .hideSoftInputFromWindow() is unreliable on modern Android:
-@@ -2217,7 +2349,7 @@
-         });
-     }
- 
--    // Kumkaj: receipt share sheet and Storage Access Framework reads.
-+    // Khaynjo: receipt share sheet and Storage Access Framework reads.
-     // Inserted before copyToClipboard by scripts/apply-android-activity-bridge.sh.
-     public void shareText(final String text) {
-         final String body = text == null ? "" : text;
-@@ -3007,21 +3139,27 @@
+@@ -3027,21 +3186,27 @@
          return applicationInfo.icon;
      }
  
@@ -800,7 +828,7 @@
  
                  // Start ActionMode with our callback
                  // Use TYPE_FLOATING (API 23+) to show near finger, falls back to primary for older versions
-@@ -3130,8 +3268,8 @@
+@@ -3150,8 +3315,8 @@
          MenuItem pasteItem = menu.findItem(android.R.id.paste);
  
          if (copyItem != null) copyItem.setVisible(hasSelection);
@@ -811,7 +839,7 @@
  
          return true;
      }
-@@ -3164,8 +3302,12 @@
+@@ -3184,8 +3349,12 @@
      }
  
      private void onDestroyActionModeInternal(ActionMode mode) {
@@ -826,7 +854,7 @@
      }
  
      private View.OnTouchListener createSelectionHandleDragListener(final int handleKind) {
-@@ -3475,12 +3617,14 @@
+@@ -3495,12 +3664,14 @@
                      MakepadNative.onLocationError(2, "no location service");
                      return;
                  }
@@ -842,3 +870,94 @@
                      @Override public void onProviderEnabled(String provider) {}
                      @Override public void onProviderDisabled(String provider) {}
                  };
+--- a/tools/cargo_makepad/src/android/mod.rs
++++ b/tools/cargo_makepad/src/android/mod.rs
+@@ -34,8 +34,8 @@
+     /// .so files will load on. Defaults to 26 (Android 8.0).
+     pub sdk_version: usize,
+     /// `android:targetSdkVersion` — runtime-behavior compatibility level.
+-    /// Required ≥34/35 by Play Store; orthogonal from `sdk_version`. Defaults
+-    /// to 35 (Android 15).
++    /// Required ≥36 by Play Store (2026); orthogonal from `sdk_version`.
++    /// Defaults to 36 (Android 16).
+     pub target_sdk_version: usize,
+     pub has_icon: bool,
+     pub version_code: u32,
+@@ -888,7 +888,7 @@
+             class_name: "MakepadApp",
+             url,
+             sdk_version: 33,
+-            target_sdk_version: 35,
++            target_sdk_version: 36,
+             has_icon: true,
+             version_code: 1,
+             version_name: "1.0",
+@@ -927,19 +927,19 @@
+     fn manifest_declares_min_and_target_sdk_separately() {
+         let mut args = test_args("App", "dev.makepad.app");
+         args.sdk_version = 33;
+-        args.target_sdk_version = 35;
++        args.target_sdk_version = 36;
+         let xml = AndroidVariant::Default.manifest_xml(&args);
+         assert!(
+             xml.contains("android:minSdkVersion=\"33\""),
+             "missing minSdkVersion=33: {xml}"
+         );
+         assert!(
+-            xml.contains("android:targetSdkVersion=\"35\""),
+-            "missing targetSdkVersion=35: {xml}"
++            xml.contains("android:targetSdkVersion=\"36\""),
++            "missing targetSdkVersion=36: {xml}"
+         );
+         // tools:targetApi should follow target, not min.
+         assert!(
+-            xml.contains("tools:targetApi=\"35\""),
++            xml.contains("tools:targetApi=\"36\""),
+             "tools:targetApi should match targetSdkVersion: {xml}"
+         );
+     }
+--- a/tools/cargo_makepad/src/android/sdk.rs
++++ b/tools/cargo_makepad/src/android/sdk.rs
+@@ -23,7 +23,7 @@
+     pub sdk_version: usize,
+     /// API level declared as `android:targetSdkVersion` in the manifest. Independent
+     /// from `sdk_version`: it sets runtime behavior compatibility, not what the binary
+-    /// links against. Play Store requires this to be ≥34 (≥35 for Aug 2025 updates),
++    /// links against. Play Store requires this to be ≥36 (2026 policy),
+     /// while `sdk_version` can stay lower for broader device coverage.
+     pub target_sdk_version: usize,
+     pub sdk_extension: &'static str,
+@@ -58,10 +58,10 @@
+     // (Choreographer postFrameCallback64 / postVsyncCallback) is dispatched via
+     // dlsym + version-checked function pointers in `android_jni.rs`.
+     sdk_version: 26,
+-    // Manifest declares `targetSdkVersion=35` (Android 15), the current Play
+-    // Store floor for new submissions. Independent of `sdk_version`: target
+-    // controls runtime-behavior compat, not what the binary links against.
+-    target_sdk_version: 35,
++    // Manifest declares `targetSdkVersion=36` (Android 16), Play Store floor
++    // for new / updated submissions (2026). Independent of `sdk_version`:
++    // target controls runtime-behavior compat, not what the binary links against.
++    target_sdk_version: 36,
+     // Build-tools and platform stay at API 33 — that's our *compile* SDK, used
+     // for `android.jar` (Java compile classpath) and aapt2. Java code can call
+     // API 33 classes at compile time; runtime version checks keep older devices
+--- a/tools/cargo_makepad/src/wasm/compile.rs
++++ b/tools/cargo_makepad/src/wasm/compile.rs
+@@ -1053,6 +1053,7 @@
+     println!("*.js => text/javascript");
+     println!("*.ttf => application/ttf");
+     println!("*.png => image/png");
++    println!("*.webp => image/webp");
+     println!("*.glb => data/binary");
+     println!("*.jpg => image/jpg");
+     println!("*.svg => image/svg+xml");
+@@ -1899,6 +1900,8 @@
+                         "font/otf"
+                     } else if path.ends_with(".png") {
+                         "image/png"
++                    } else if path.ends_with(".webp") {
++                        "image/webp"
+                     } else if path.ends_with(".jpg") {
+                         "image/jpg"
+                     } else if path.ends_with(".svg") {

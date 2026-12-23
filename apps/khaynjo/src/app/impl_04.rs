@@ -345,6 +345,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .button(cx, ids!(lock_cloud_shop))
             .set_text(cx, &s("cloud_shop"));
         self.ui
+            .widget(cx, ids!(lock_cloud_shop_web))
+            .set_text(cx, &plain_display_text(&s("cloud_shop_on_web")));
+        self.ui
             .button(cx, ids!(lock_cloud_cancel))
             .set_text(cx, &s("cloud_cancel"));
         self.ui
@@ -1962,6 +1965,12 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(settings_cloud_shop))
             .set_text(cx, &shop);
+        {
+            let on_web = app_state().lock().unwrap().t("cloud_shop_on_web");
+            self.ui
+                .widget(cx, ids!(settings_cloud_shop_web))
+                .set_text(cx, &plain_display_text(&on_web));
+        }
         self.ui
             .button(cx, ids!(settings_cloud_cancel))
             .set_text(cx, &cancel);

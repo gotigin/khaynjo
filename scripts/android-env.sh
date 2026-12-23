@@ -28,13 +28,27 @@ resolve_makepad_root() {
       fi
     done < <(ls -1dt "$HOME/.cargo/git/checkouts/makepad-ec2f134f34cd9f98"/* 2>/dev/null || true)
   fi
+  # The Android bridge (apply-android-activity-bridge.sh) is written against
+  # the MAKEPAD_REV that scripts/setup-makepad.sh pins, so a missing tree is
+  # fetched at that commit, never at Makepad's moving main: main once meant a
+  # fresh checkout built a Play package with targetSdk 35 that Play refuses.
+  local rev
+  rev="$(sed -n 's/^MAKEPAD_REV="\([0-9a-f]*\)".*/\1/p' "$ROOT/scripts/setup-makepad.sh" | head -1)"
   if [[ -z "${MAKEPAD_ROOT:-}" || ! -d "$MAKEPAD_ROOT/tools/cargo_makepad" ]]; then
-    echo "Cloning Makepad main into vendor/makepad-full for cargo-makepad…"
-    mkdir -p "$ROOT/vendor"
-    if [[ ! -d "$ROOT/vendor/makepad-full/.git" ]]; then
-      git clone --depth 1 --branch main https://github.com/makepad/makepad.git "$ROOT/vendor/makepad-full"
-    fi
+    echo "Fetching Makepad ${rev:0:7} into vendor/makepad-full for cargo-makepad…"
+    mkdir -p "$ROOT/vendor/makepad-full"
+    git -C "$ROOT/vendor/makepad-full" init -q
+    git -C "$ROOT/vendor/makepad-full" fetch -q --depth 1 https://github.com/makepad/makepad.git "$rev"
+    git -C "$ROOT/vendor/makepad-full" checkout -q FETCH_HEAD
     MAKEPAD_ROOT="$ROOT/vendor/makepad-full"
+  fi
+  if [[ -n "$rev" ]] && git -C "$MAKEPAD_ROOT" rev-parse -q --verify HEAD >/dev/null 2>&1; then
+    local head
+    head="$(git -C "$MAKEPAD_ROOT" rev-parse HEAD)"
+    if [[ "$head" != "$rev" ]]; then
+      echo "warning: $MAKEPAD_ROOT is at ${head:0:7}, not MAKEPAD_REV ${rev:0:7} (scripts/setup-makepad.sh)." >&2
+      echo "  The Android bridge is made for ${rev:0:7}; store builds should use it." >&2
+    fi
   fi
 }
 

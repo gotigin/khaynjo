@@ -2002,13 +2002,14 @@ impl App {
             None
         };
         // Lock screen and Settings → Khaynjo account share one busy flag.
-        for (ok, progress, cancel, forgot, shop, reopen) in [
+        for (ok, progress, cancel, forgot, shop, shop_web, reopen) in [
             (
                 ids!(lock_cloud_ok),
                 ids!(lock_cloud_progress),
                 ids!(lock_cloud_cancel),
                 ids!(lock_cloud_forgot),
                 ids!(lock_cloud_shop),
+                ids!(lock_cloud_shop_web),
                 ids!(lock_cloud_reopen),
             ),
             (
@@ -2017,6 +2018,7 @@ impl App {
                 ids!(settings_cloud_cancel),
                 ids!(settings_cloud_forgot),
                 ids!(settings_cloud_shop),
+                ids!(settings_cloud_shop_web),
                 ids!(settings_cloud_reopen),
             ),
         ] {
@@ -2031,7 +2033,10 @@ impl App {
             self.ui.button(cx, reopen).set_visible(cx, busy && browser_line.is_some());
             self.ui.button(cx, cancel).set_visible(cx, busy);
             self.ui.button(cx, forgot).set_visible(cx, !busy);
-            self.ui.button(cx, shop).set_visible(cx, !busy);
+            // Android (Play): words instead of a link to the paid page.
+            let link_ok = cloud_auth::can_link_to_purchase();
+            self.ui.button(cx, shop).set_visible(cx, !busy && link_ok);
+            self.ui.widget(cx, shop_web).set_visible(cx, !busy && !link_ok);
         }
         self.paint_inapp_sign_in(cx, busy);
         self.paint_held_cloud_sign_in(cx, busy);

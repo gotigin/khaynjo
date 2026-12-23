@@ -6879,6 +6879,12 @@ script_mod! {
                                     lock_cloud_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
                                     lock_cloud_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
                                     lock_cloud_shop := QuietFitBtn{text: "Cloud shop"}
+                                    // Android in place of the button (cloud_auth::can_link_to_purchase).
+                                    lock_cloud_shop_web := WrapLabel{
+                                        visible: false
+                                        width: Fill
+                                        body: "Buy or renew Khaynjo Cloud on khaynjo.com"
+                                    }
                                     // Same tip-row contract as pin_prompt (Fit + tip-only).
                                     View{
                                         width: Fill height: Fit
@@ -12962,6 +12968,12 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         settings_cloud_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
                                         settings_cloud_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
                                         settings_cloud_shop := QuietFitBtn{text: "Cloud shop"}
+                                        // Android in place of the button (cloud_auth::can_link_to_purchase).
+                                        settings_cloud_shop_web := WrapLabel{
+                                            visible: false
+                                            width: Fill
+                                            body: "Buy or renew Khaynjo Cloud on khaynjo.com"
+                                        }
                                     }
                                 }
                                 settings_panel_backup := View{
