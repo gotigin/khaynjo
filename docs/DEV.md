@@ -1553,6 +1553,12 @@ an **elevated** PowerShell and run:
 .\scripts\windows\run-wack.ps1 -Cleanup                               # remove the test cert
 ```
 
+In a VM with a host shared folder, put `wack-in-vm.ps1`, `run-wack.ps1`, the
+`.msix` (and `winsdksetup.exe` if the kit is not installed yet) in that folder
+and run `wack-in-vm.ps1` with PowerShell: it asks for admin, installs the kit
+if missing, runs the test on a local copy, and writes `wack-in-vm.log` and the
+report XML back into the shared folder.
+
 Needs the Windows SDK components *Windows App Certification Kit* and *Signing
 Tools for Desktop Apps*. For an `.msix` the script reads the Publisher from
 the package, makes a throw-away test certificate with that subject, trusts it
