@@ -30,6 +30,21 @@ if (-not $admin) {
   return
 }
 
+# A click in the window puts the console in "Select" (QuickEdit) mode, which
+# freezes the run until Esc. Turn QuickEdit off for this window.
+try {
+  Add-Type -Namespace KumkajWack -Name Console -MemberDefinition @'
+[DllImport("kernel32.dll")] public static extern System.IntPtr GetStdHandle(int h);
+[DllImport("kernel32.dll")] public static extern bool GetConsoleMode(System.IntPtr h, out uint m);
+[DllImport("kernel32.dll")] public static extern bool SetConsoleMode(System.IntPtr h, uint m);
+'@
+  $hIn = [KumkajWack.Console]::GetStdHandle(-10)
+  $mode = 0
+  if ([KumkajWack.Console]::GetConsoleMode($hIn, [ref]$mode)) {
+    [void][KumkajWack.Console]::SetConsoleMode($hIn, ($mode -band (-bnot 0x40)) -bor 0x80)
+  }
+} catch { Write-Host "QuickEdit left as is: $_" }
+
 $log = Join-Path $Here 'wack-in-vm.log'
 Start-Transcript -Path $log -Force | Out-Null
 try {
