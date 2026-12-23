@@ -53,7 +53,7 @@ try {
     }
     Write-Host "Installing App Certification Kit + Signing Tools with $setup"
     $p = Start-Process $setup -Wait -PassThru -ArgumentList @(
-      '/features', 'OptionId.WindowsAppCertificationKit', 'OptionId.SigningTools',
+      '/features', 'OptionId.WindowsSoftwareLogoToolkit', 'OptionId.SigningTools',
       '/quiet', '/norestart', '/ceip', 'off', '/log', (Join-Path $Here 'winsdksetup.log'))
     Write-Host "winsdksetup exit code: $($p.ExitCode)"
   }
