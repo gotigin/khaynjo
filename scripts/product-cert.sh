@@ -349,7 +349,15 @@ run_visual() {
   while IFS= read -r -d '' ref; do
     local name dest
     name="$(basename "$ref")"
-    dest="$(find "$OUT/ui" "$out" -name "$name" 2>/dev/null | head -1 || true)"
+    # Baselines are 1280x900 desktop shots: take the peers run first,
+    # then the full run, then the desktop size. A bare find over $out
+    # could pick the 360x640 or 800x1280 shot of the same name.
+    dest=""
+    local d
+    for d in "$OUT/ui/peers" "$OUT/ui/full" "$out/size-1280x900"; do
+      dest="$(find "$d" -name "$name" 2>/dev/null | head -1 || true)"
+      [[ -n "$dest" ]] && break
+    done
     if [[ -z "$dest" || ! -f "$dest" ]]; then
       echo "missing shot for baseline $name" >>"$out/log.txt"
       failed=1
