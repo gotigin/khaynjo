@@ -1,6 +1,7 @@
 //! "Start with this computer": the shop's server PC comes back after a power
 //! cut or a restart without anyone opening the app — devices depend on it.
-//! Per user, no admin: the Windows Run key, a Linux autostart entry, or a
+//! Per user, no admin: the Windows Run key (the Microsoft Store / MSIX
+//! package's own startup task when packaged), a Linux autostart entry, or a
 //! macOS LaunchAgent (written as Apple documents it; no Mac to try it on yet).
 
 /// The name the entry is kept under.
@@ -40,21 +41,25 @@ pub fn set_notify(f: fn()) {
     }
 }
 
+/// The Windows answer, asked off the UI thread.
 #[cfg(windows)]
 fn query_windows_run_key() -> bool {
-    use std::os::windows::process::CommandExt;
-    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-    std::process::Command::new("reg")
-        .args(["query", RUN_KEY, "/v", ENTRY])
-        .creation_flags(CREATE_NO_WINDOW)
-        .output()
-        .map(|o| o.status.success())
-        .unwrap_or(false)
+    if win::packaged() {
+        win::task_on().unwrap_or(false)
+    } else {
+        win::run_key_on()
+    }
 }
 
+/// Returned by [`set`] when Windows itself keeps the startup task off (the
+/// person turned it off in Startup apps / Task Manager): only they can turn
+/// it back on there. The caller shows the translated message for this key.
+pub const BLOCKED_BY_WINDOWS: &str = "autostart_off_in_windows";
+
 /// The app starts with this computer now. Never blocks: Settings paints this
-/// on every chrome sync, and on Windows the answer needs a `reg` process —
-/// spawned on the UI thread that froze every sync (worse under antivirus).
+/// on every chrome sync, and on Windows the answer (once a `reg` process that
+/// froze every sync on the UI thread; now the registry or the package's
+/// startup task) is still asked on a worker.
 /// Windows asks once on a worker and says "off" until the answer lands.
 pub fn is_on() -> bool {
     #[cfg(windows)]
@@ -103,23 +108,18 @@ pub fn set(on: bool) -> Result<(), String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     #[cfg(windows)]
     {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        let quoted = format!("\"{}\" {SERVE_ARG}", exe.display());
-        let args: Vec<&str> = if on {
-            vec!["add", RUN_KEY, "/v", ENTRY, "/t", "REG_SZ", "/d", &quoted, "/f"]
+        let now_on = if win::packaged() {
+            // A packaged app's HKCU writes go to its private copy of the
+            // registry, which Windows never reads at sign-in.
+            win::set_task(on)?
         } else {
-            vec!["delete", RUN_KEY, "/v", ENTRY, "/f"]
+            win::set_run_key(on, &exe)?;
+            on
         };
-        let out = std::process::Command::new("reg")
-            .args(&args)
-            .creation_flags(CREATE_NO_WINDOW)
-            .output()
-            .map_err(|e| e.to_string())?;
-        if !out.status.success() && on {
-            return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
+        WIN_STATE.store(if now_on { 3 } else { 2 }, std::sync::atomic::Ordering::Release);
+        if on && !now_on {
+            return Err(BLOCKED_BY_WINDOWS.into());
         }
-        WIN_STATE.store(if on { 3 } else { 2 }, std::sync::atomic::Ordering::Release);
         Ok(())
     }
     #[cfg(target_os = "linux")]
@@ -146,8 +146,119 @@ pub fn set(on: bool) -> Result<(), String> {
     }
 }
 
+/// Windows: the Run key (installer / portable builds) and the startup task
+/// of the Microsoft Store package. Straight Win32 / WinRT calls, no `reg`
+/// or other helper program.
 #[cfg(windows)]
-const RUN_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
+mod win {
+    use super::{ENTRY, SERVE_ARG};
+    use windows_sys::Win32::System::Registry::{
+        RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW, HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ,
+    };
+
+    /// HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+    const RUN_SUBKEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
+    /// The startup task's TaskId in AppxManifest.xml (scripts/msix/pack_msix.sh),
+    /// which starts the app with `--serve` (uap10:Parameters).
+    pub const STARTUP_TASK_ID: &str = "KhaynjoStartup";
+    const APPMODEL_ERROR_NO_PACKAGE: u32 = 15700;
+    const ERROR_FILE_NOT_FOUND: u32 = 2;
+
+    fn wide(s: &str) -> Vec<u16> {
+        s.encode_utf16().chain(Some(0)).collect()
+    }
+
+    /// Running from an MSIX package (Microsoft Store or sideloaded).
+    pub fn packaged() -> bool {
+        use windows_sys::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName;
+        let mut len = 0u32;
+        // SAFETY: a null buffer with length 0 only asks for the size.
+        let rc = unsafe { GetCurrentPackageFullName(&mut len, std::ptr::null_mut()) };
+        rc != APPMODEL_ERROR_NO_PACKAGE
+    }
+
+    pub fn run_key_on() -> bool {
+        let (key, value) = (wide(RUN_SUBKEY), wide(ENTRY));
+        let mut size = 0u32;
+        // SAFETY: NUL-terminated strings; a null data buffer only asks for the size.
+        let rc = unsafe {
+            RegGetValueW(
+                HKEY_CURRENT_USER,
+                key.as_ptr(),
+                value.as_ptr(),
+                RRF_RT_REG_SZ,
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
+                &mut size,
+            )
+        };
+        rc == 0
+    }
+
+    pub fn set_run_key(on: bool, exe: &std::path::Path) -> Result<(), String> {
+        let (key, value) = (wide(RUN_SUBKEY), wide(ENTRY));
+        let rc = if on {
+            let data = wide(&format!("\"{}\" {SERVE_ARG}", exe.display()));
+            // SAFETY: `data` is NUL-terminated UTF-16 and its byte length is passed.
+            unsafe {
+                RegSetKeyValueW(
+                    HKEY_CURRENT_USER,
+                    key.as_ptr(),
+                    value.as_ptr(),
+                    REG_SZ,
+                    data.as_ptr().cast(),
+                    (data.len() * 2) as u32,
+                )
+            }
+        } else {
+            // SAFETY: NUL-terminated strings.
+            let rc = unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, key.as_ptr(), value.as_ptr()) };
+            if rc == ERROR_FILE_NOT_FOUND { 0 } else { rc }
+        };
+        if rc == 0 {
+            Ok(())
+        } else {
+            Err(std::io::Error::from_raw_os_error(rc as i32).to_string())
+        }
+    }
+
+    /// The package's startup task, asked on a thread of its own: WinRT's
+    /// blocking `join` must not wait on the UI thread's apartment.
+    fn with_task<T: Send + 'static>(
+        f: impl FnOnce(windows::ApplicationModel::StartupTask) -> windows::core::Result<T> + Send + 'static,
+    ) -> Result<T, String> {
+        std::thread::spawn(move || {
+            let task = windows::ApplicationModel::StartupTask::GetAsync(&windows::core::HSTRING::from(STARTUP_TASK_ID))?
+                .join()?;
+            f(task)
+        })
+        .join()
+        .map_err(|_| std::io::Error::from(std::io::ErrorKind::Other).to_string())?
+        .map_err(|e| e.message().to_string())
+    }
+
+    fn enabled(state: windows::ApplicationModel::StartupTaskState) -> bool {
+        use windows::ApplicationModel::StartupTaskState;
+        state == StartupTaskState::Enabled || state == StartupTaskState::EnabledByPolicy
+    }
+
+    pub fn task_on() -> Result<bool, String> {
+        with_task(|task| Ok(enabled(task.State()?)))
+    }
+
+    /// Turn the task on or off; the answer is whether it is on now (Windows
+    /// keeps it off when the person turned it off in Startup apps).
+    pub fn set_task(on: bool) -> Result<bool, String> {
+        with_task(move |task| {
+            if on {
+                Ok(enabled(task.RequestEnableAsync()?.join()?))
+            } else {
+                task.Disable()?;
+                Ok(enabled(task.State()?))
+            }
+        })
+    }
+}
 
 /// Write (or remove) the desktop's autostart entry at `entry`.
 #[cfg(target_os = "linux")]

@@ -105,7 +105,7 @@ android_pkg_opts() {
   ANDROID_PKG_OPTS=(
     --package-name="$pkg"
     --app-label="$label"
-    --abi=aarch64
+    --abi="${KUMKAJ_ANDROID_ABI:-aarch64}"
     --sdk-path="$sdk"
   )
   echo "Android package: $pkg ($label)"
