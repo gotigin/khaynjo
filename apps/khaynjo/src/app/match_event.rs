@@ -1245,6 +1245,11 @@ impl MatchEvent for App {
             let msg = match startup::set(on) {
                 Ok(()) if on => app_state().lock().unwrap().t("autostart_done_on"),
                 Ok(()) => app_state().lock().unwrap().t("autostart_done_off"),
+                Err(e) if e == startup::BLOCKED_BY_WINDOWS => {
+                    // Only the person can turn it back on: open the page.
+                    let _ = cloud_auth::open_url("ms-settings:startupapps");
+                    app_state().lock().unwrap().t(startup::BLOCKED_BY_WINDOWS)
+                }
                 Err(e) => e,
             };
             self.set_status(cx, msg);

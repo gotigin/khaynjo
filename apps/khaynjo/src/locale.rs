@@ -1251,6 +1251,7 @@ fn en(key: &str) -> String {
         "autostart_on" => "Starts with this computer ✓ — tap to stop",
         "autostart_done_on" => "This computer now opens the app when it starts — the shop's server is back after a power cut.",
         "autostart_done_off" => "This computer no longer opens the app when it starts.",
+        "autostart_off_in_windows" => "Windows has turned this off. Turn Khaynjo on in Startup apps.",
         "device_forgotten" => "The shop forgot this device — pair it again with the shop's current code. Orders waiting on it are kept.",
         "lan_offline" => "Shop server unreachable",
         "forget_device" => "Forget",

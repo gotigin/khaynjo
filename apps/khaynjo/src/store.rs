@@ -15132,7 +15132,11 @@ pub fn free_space_bytes(path: &Path) -> Option<u64> {
         if unsafe { libc::statvfs(c_path.as_ptr(), &mut stat) } != 0 {
             return None;
         }
-        Some(stat.f_bavail.saturating_mul(stat.f_frsize))
+        // Both fields are 32-bit on 32-bit Android (armv7, x86): widen
+        // first, or the build fails there and a big disk overflows.
+        #[allow(clippy::useless_conversion)]
+        let (avail, frsize) = (u64::from(stat.f_bavail), u64::from(stat.f_frsize));
+        Some(avail.saturating_mul(frsize))
     }
     #[cfg(windows)]
     {

@@ -73,4 +73,6 @@ arboard = "3"
 # what a printer's driver is set to, and to find and write to USB and
 # Bluetooth printers — no helper process.
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Devices_Communication", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Printing", "Win32_Security", "Win32_Storage_FileSystem", "Win32_Storage_Xps", "Win32_System_IO", "Win32_System_Registry"] }
+windows-sys = { version = "0.61", features = ["Win32_Devices_Communication", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Printing", "Win32_Security", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx", "Win32_Storage_Xps", "Win32_System_IO", "Win32_System_Registry"] }
+# WinRT StartupTask: "Start with this computer" in the MSIX package (startup.rs).
+windows = { version = "0.62", features = ["ApplicationModel", "Foundation"] }
