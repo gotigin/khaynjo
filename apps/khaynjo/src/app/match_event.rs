@@ -1443,8 +1443,9 @@ impl MatchEvent for App {
         {
             self.start_cloud_forgot(cx);
         }
-        if self.ui.button(cx, ids!(lock_cloud_shop)).clicked(actions)
-            || self.ui.button(cx, ids!(settings_cloud_shop)).clicked(actions)
+        if cloud_auth::can_link_to_purchase()
+            && (self.ui.button(cx, ids!(lock_cloud_shop)).clicked(actions)
+                || self.ui.button(cx, ids!(settings_cloud_shop)).clicked(actions))
         {
             // The link names the open shop: a plan is bought for one shop
             // (on a Client, none: its books are a cache, not a shop).

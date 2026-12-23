@@ -1441,6 +1441,7 @@ fn en(key: &str) -> String {
         "cloud_browser_wait_left" => "Waiting stops in {time}.",
         "cloud_open_page_again" => "Open the page again",
         "cloud_shop" => "Cloud shop",
+        "cloud_shop_on_web" => "Buy or renew Khaynjo Cloud on khaynjo.com",
         "cloud_sign_out" => "Sign out",
         "cloud_signed_out" => "Signed out. This shop no longer syncs from this device; its copy in the cloud is kept.",
         "cloud_sign_out_shop_device" => "Sign the shop out on the shop device",

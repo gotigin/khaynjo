@@ -476,6 +476,17 @@ pub const fn can_open_browser() -> bool {
     true
 }
 
+/// True where the app may link to the Cloud shop, where a cloud year is paid
+/// for. Not on Android: Google Play's Payments policy lists cloud storage as
+/// needing Play's own billing and bans links from the app to a page that
+/// takes payment, so the Play build only says, in words, that the year is
+/// bought or renewed on khaynjo.com (`cloud_shop_on_web`). The Microsoft
+/// Store lets apps that are not games take payment their own way, so
+/// Windows (and every other desktop) keeps the button.
+pub const fn can_link_to_purchase() -> bool {
+    !cfg!(target_os = "android")
+}
+
 /// What the Cloud shop button says when it copied `link` because this
 /// device cannot open a browser.
 pub fn shop_link_copied_status(link: &str) -> String {

@@ -11,14 +11,14 @@ pub use makepad_widgets;
 // links the same package's library as `kumkaj_khaynjo`.
 #[cfg(target_os = "android")]
 use crate::{
-    books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_sync, cloud_view, diag, domain,
+    books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_restore, cloud_sync, cloud_view, diag, domain,
     entity_template, fiscal, food_photos, locale, local_servers, lan_images, menu_images, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
     sms_gateway, startup, store, suggest, thumbs, upi_qr, wa_connect,
 };
 #[cfg(not(target_os = "android"))]
 use kumkaj_khaynjo::{
-    books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_sync, cloud_view, diag, domain,
+    books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_restore, cloud_sync, cloud_view, diag, domain,
     entity_template, fiscal, food_photos, locale, local_servers, lan_images, menu_images, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
     sms_gateway, startup, store, suggest, thumbs, uninstall_wipe, upi_qr, wa_connect,
