@@ -21,6 +21,9 @@ pub struct MailConfig {
     pub brand_name: String,
     pub product_name: String,
     pub account_url: String,
+    /// The website's shop page (`MAIL_SHOP_URL`); a shop's pay link is this
+    /// page with `?books=<id>`, which opens with that shop picked.
+    pub shop_url: String,
     /// When set (e.g. `smtp://127.0.0.1:1025`), send via SMTP instead of SES.
     pub smtp_url: Option<String>,
     /// Where a payment that needs a person is reported (`MAIL_SUPPORT_TO`).
@@ -44,6 +47,11 @@ impl MailConfig {
             product_name: std::env::var("MAIL_PRODUCT_NAME").unwrap_or_else(|_| "Khaynjo".into()),
             account_url: std::env::var("MAIL_ACCOUNT_URL")
                 .unwrap_or_else(|_| "https://khaynjo.com/account".into()),
+            shop_url: std::env::var("MAIL_SHOP_URL")
+                .ok()
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .unwrap_or_else(|| "https://khaynjo.com/shop".into()),
             smtp_url: std::env::var("MAIL_SMTP_URL")
                 .ok()
                 .filter(|s| !s.is_empty()),
@@ -114,6 +122,106 @@ Your account: {url}\n",
         url = cfg.account_url,
     );
     (subject, text)
+}
+
+/// Where a shop's cloud year is bought or renewed: the website's shop page
+/// with that shop picked. Mail is outside the app, so the link may go here
+/// (Google Play's payments policy lets developers tell users about other
+/// ways to pay outside the app; the Play build itself only names the site).
+pub fn shop_pay_link(cfg: &MailConfig, books_id: &str) -> String {
+    format!("{}?books={}", cfg.shop_url.trim_end_matches('/'), books_id)
+}
+
+/// The shop's name as the owner typed it (never translated), or its id.
+fn shop_label(shop: Option<&str>, books_id: &str) -> String {
+    match shop.map(str::trim).filter(|s| !s.is_empty()) {
+        Some(name) => format!("{name} (shop id {books_id})"),
+        None => format!("shop id {books_id}"),
+    }
+}
+
+/// To the owner, once, when a shop made on their device is first linked to
+/// their account: what the cloud year gives and where to buy it.
+fn shop_linked_body(cfg: &MailConfig, books_id: &str, shop: Option<&str>) -> (String, String) {
+    let name = shop.map(str::trim).filter(|s| !s.is_empty()).unwrap_or("Your shop");
+    let subject = format!("{}: {name} is linked to your account", cfg.product_name);
+    let text = format!(
+        "{company}\n\
+{brand}\n\
+{product}\n\n\
+Your shop {label} was created on your device and is now linked to your account.\n\n\
+Your bills and menu are kept on your device. With a Khaynjo Cloud year the shop is \
+also backed up, can be restored after a reinstall, keeps your other tills in step, and \
+can send bills on WhatsApp.\n\n\
+Buy the cloud year for this shop here (sign in with this email):\n\
+{link}\n\n\
+Nothing is charged unless you buy. Your account: {url}\n\
+Questions: {support}\n",
+        company = cfg.company_name,
+        brand = cfg.brand_name,
+        product = cfg.product_name,
+        label = shop_label(shop, books_id),
+        link = shop_pay_link(cfg, books_id),
+        url = cfg.account_url,
+        support = cfg.support_to,
+    );
+    (subject, text)
+}
+
+/// To the owner, before the shop's paid year ends (`days_before` is 30, 7
+/// or 1): when it ends, what stops, and the link to renew. Buying early
+/// loses nothing: the new year starts when this one ends.
+fn renewal_body(
+    cfg: &MailConfig,
+    books_id: &str,
+    shop: Option<&str>,
+    ends_at_iso: &str,
+    days_before: i32,
+) -> (String, String) {
+    let name = shop.map(str::trim).filter(|s| !s.is_empty()).unwrap_or("Your shop");
+    let when = if days_before <= 1 { "tomorrow".to_string() } else { format!("in {days_before} days") };
+    let subject = format!("{}: {name}'s cloud year ends {when}", cfg.product_name);
+    let text = format!(
+        "{company}\n\
+{brand}\n\
+{product}\n\n\
+The Khaynjo Cloud year for {label} ends on {ends}.\n\n\
+The shop keeps working on your device whatever happens. After that date the cloud \
+keeps working for one more month. In the month after that you can only restore what is \
+already in the cloud: no new backups, other tills stop syncing through it, and WhatsApp \
+bills stop. Then the cloud closes for this shop.\n\n\
+Renew here (sign in with this email):\n\
+{link}\n\n\
+Renewing early loses nothing: the new year starts when this one ends.\n\
+Your account: {url}\n\
+Questions: {support}\n",
+        company = cfg.company_name,
+        brand = cfg.brand_name,
+        product = cfg.product_name,
+        label = shop_label(shop, books_id),
+        ends = human_date(ends_at_iso),
+        link = shop_pay_link(cfg, books_id),
+        url = cfg.account_url,
+        support = cfg.support_to,
+    );
+    (subject, text)
+}
+
+pub async fn send_shop_linked(cfg: &MailConfig, to: &str, books_id: &str, shop: Option<&str>) -> Result<(), String> {
+    let (subject, text) = shop_linked_body(cfg, books_id, shop);
+    send(cfg, to, &subject, &text).await
+}
+
+pub async fn send_renewal_reminder(
+    cfg: &MailConfig,
+    to: &str,
+    books_id: &str,
+    shop: Option<&str>,
+    ends_at_iso: &str,
+    days_before: i32,
+) -> Result<(), String> {
+    let (subject, text) = renewal_body(cfg, books_id, shop, ends_at_iso, days_before);
+    send(cfg, to, &subject, &text).await
 }
 
 fn parse_smtp_url(raw: &str) -> Result<(String, u16), String> {
@@ -405,6 +513,23 @@ mod tests {
         assert!(os.contains("Tea Stall") && ot.contains("buy more GB"), "{os} {ot}");
         let (_, t, _, ot) = usage_alert_bodies(&cfg, "b1", None, crate::usage::Kind::Copies, 100, 41 * gb, 40 * gb);
         assert!(t.contains("2 Mbps") && ot.contains("not affected"), "{t} {ot}");
+    }
+
+    #[test]
+    fn pay_links_open_the_shop_on_the_website() {
+        let mut cfg = MailConfig::from_env();
+        cfg.shop_url = "https://khaynjo.com/shop/".into();
+        assert_eq!(shop_pay_link(&cfg, "b1"), "https://khaynjo.com/shop?books=b1");
+        let (s, t) = shop_linked_body(&cfg, "b1", Some("चाय की दुकान"));
+        assert!(s.contains("चाय की दुकान"), "{s}");
+        assert!(t.contains("https://khaynjo.com/shop?books=b1") && t.contains("created on your device"), "{t}");
+        let (s, t) = shop_linked_body(&cfg, "b1", Some("  "));
+        assert!(s.contains("Your shop") && t.contains("shop id b1"), "{s} {t}");
+        let (s, t) = renewal_body(&cfg, "b1", Some("Tea Stall"), "2027-12-21T05:30:00+00:00", 7);
+        assert!(s.contains("Tea Stall") && s.contains("in 7 days"), "{s}");
+        assert!(t.contains("21 December 2027") && t.contains("shop?books=b1") && t.contains("loses nothing"), "{t}");
+        let (s, _) = renewal_body(&cfg, "b1", None, "2027-12-21T05:30:00+00:00", 1);
+        assert!(s.contains("tomorrow"), "{s}");
     }
 
     #[test]

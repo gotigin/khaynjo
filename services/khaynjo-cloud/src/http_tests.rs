@@ -80,6 +80,7 @@ impl Api {
                 brand_name: "Brand".into(),
                 product_name: "Product".into(),
                 account_url: "http://127.0.0.1/account".into(),
+                shop_url: "http://127.0.0.1/shop".into(),
                 smtp_url: None,
                 support_to: "support@example.com".into(),
             },
@@ -390,6 +391,7 @@ fn quiet_mail() -> MailConfig {
         brand_name: "Brand".into(),
         product_name: "Product".into(),
         account_url: "http://127.0.0.1/account".into(),
+                shop_url: "http://127.0.0.1/shop".into(),
         smtp_url: None,
         support_to: "support@example.com".into(),
     }
@@ -2099,6 +2101,7 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
             brand_name: "Brand".into(),
             product_name: "Product".into(),
             account_url: "http://127.0.0.1/account".into(),
+                shop_url: "http://127.0.0.1/shop".into(),
             smtp_url: None,
             support_to: "support@example.com".into(),
         },
