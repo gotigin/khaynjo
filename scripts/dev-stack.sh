@@ -299,7 +299,7 @@ api_env_and_start() {
   export PUBLIC_API_BASE="http://$adv:$API_PORT"
   export BILLING_SUCCESS_URL="http://$adv:$SITE_PORT/account?billing=success"
   export BILLING_CANCEL_URL="http://$adv:$SITE_PORT/account?billing=cancel"
-  export MAIL_SMTP_URL="smtp://127.0.0.1:$SMTP_PORT" MAIL_ACCOUNT_URL="http://$adv:$SITE_PORT/account"
+  export MAIL_SMTP_URL="smtp://127.0.0.1:$SMTP_PORT" MAIL_ACCOUNT_URL="http://$adv:$SITE_PORT/account" MAIL_SHOP_URL="http://$adv:$SITE_PORT/shop"
   # No AWS in dev: even a code path that wanted AWS finds no credentials.
   unset AWS_PROFILE AWS_DEFAULT_PROFILE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
   export AWS_EC2_METADATA_DISABLED=true AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null

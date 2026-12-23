@@ -14,6 +14,7 @@ mod house;
 mod mail;
 mod photos;
 mod pricing;
+mod renewal;
 mod routes;
 mod sync;
 mod usage;
@@ -114,6 +115,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .into(),
             );
         }
+    }
+
+    // Reminders are claimed as they go out, so the loop runs only when mail
+    // really goes: with mail off, a reminder would be marked sent unsent.
+    if mail.enabled {
+        tokio::spawn(renewal::run(pool.clone(), mail.clone()));
+        tracing::info!("renewal reminders on (30, 7 and 1 days before a paid year ends)");
     }
 
     let ops_token = std::env::var("KHAYNJO_OPS_TOKEN")

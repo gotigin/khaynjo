@@ -262,7 +262,17 @@ async fn ensure_book(
         .await
         .map_err(|e| api::internal("register the shop", e))?;
     let (status, created) = match ensured {
-        db::BookEnsured::Created => (StatusCode::CREATED, true),
+        db::BookEnsured::Created => {
+            // First link of this shop: its owner gets the pay link by mail
+            // (the Play build only names the website).
+            tokio::spawn(crate::renewal::shop_linked(
+                state.mail.clone(),
+                account.email.clone(),
+                books_id,
+                name.clone(),
+            ));
+            (StatusCode::CREATED, true)
+        }
         db::BookEnsured::Existing => (StatusCode::OK, false),
         // Another account already owns this lineage: no silent steal.
         db::BookEnsured::OtherAccount => {
