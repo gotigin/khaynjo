@@ -34,8 +34,10 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
 ## B. Store builds and checks
 
 4. **Agent via Remote Control** on the owner's PC, from the merged tree:
-   Play bundle signed with the real upload key (all ABIs if the owner says
-   yes to 32-bit phones: `KUMKAJ_ANDROID_ABI=all`), MSIX, MSI.
+   Play bundle signed with the real upload key, MSIX, MSI. The bundle holds
+   every ABI, 32-bit phones included (owner's yes, 2026-12-24;
+   `package-android.sh` defaults to `KUMKAJ_ANDROID_ABI=all`, and the store
+   tier refuses a Khaynjo bundle without `arm64-v8a` and `armeabi-v7a`).
 5. **Agent via Remote Control**: Android launch check on an emulator on the
    owner's PC (it has KVM). The cloud container has none.
 6. **Owner** runs `scripts/windows/wack-in-vm.ps1` in the Windows VM on the
@@ -83,7 +85,7 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
     `mapping.txt`, release notes, **Managed publishing on** (held). Same
     visit: Data safety (answers in `PLAY_DATA_SAFETY.md`, including the
     account deletion URL `https://khaynjo.com/account/delete`; Play Console →
-    App content → Data deletion asks for the same URL), full description, check the 32-bit choice.
+    App content → Data deletion asks for the same URL), full description.
 15. **Owner**, Partner Center: upload the MSIX, What's new, description,
     **manual publish** (held until certification passes).
 16. **Owner**: when both stores have passed review, publish both.

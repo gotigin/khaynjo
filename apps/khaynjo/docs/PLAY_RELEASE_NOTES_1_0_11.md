@@ -15,7 +15,7 @@ uninstall to update.
 Play's Payments policy: these notes name Khaynjo Cloud but no price, no buy
 call and no link (owner decision 2026-12-23).
 
-## en-US (Play release notes — paste this; ≤500 chars, 390 now)
+## en-US (Play release notes — paste this; ≤500 chars, 461 now)
 
 ```text
 • Bills on WhatsApp and by SMS, ticked at the counter.
@@ -26,6 +26,8 @@ call and no link (owner decision 2026-12-23).
 • Setup files: get help setting up, no password shared.
 • Bills print in your shop's language.
 • Works with Android 16's back gesture.
+• Now also on 32-bit phones.
+• Delete or restore your Khaynjo account.
 ```
 
 ## hi-IN (optional; no native-speaker read yet)
@@ -39,9 +41,11 @@ call and no link (owner decision 2026-12-23).
 • सेटअप फ़ाइल: पासवर्ड दिए बिना सेटअप में मदद लें।
 • बिल आपकी दुकान की भाषा में छपता है।
 • Android 16 के बैक जेस्चर के साथ चलता है।
+• अब 32-बिट फ़ोन पर भी।
+• अपना Khaynjo खाता हटाएँ या वापस पाएँ।
 ```
 
-## Microsoft Store — What's new in this version (≤1500 chars, 407 now)
+## Microsoft Store — What's new in this version (≤1500 chars, 449 now)
 
 ```text
 • Bills on WhatsApp and by SMS, ticked at the counter.
@@ -52,6 +56,7 @@ call and no link (owner decision 2026-12-23).
 • Setup files: get help setting up, no password shared.
 • Bills print in your shop's language.
 • "Start with this computer" now works in the Store app.
+• Delete or restore your Khaynjo account.
 ```
 
 ## Pre-upload gate

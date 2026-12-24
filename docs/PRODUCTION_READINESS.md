@@ -53,12 +53,12 @@ For Khaynjo, this section wins where they differ. Checked on
 
 | Item | Who | State |
 |---|---|---|
-| Account deletion in the app and on the web (Play requires it: accounts are created in-app) | Decide, then Agent | Not built. Only "Delete cloud shop" exists |
+| Account deletion in the app and on the web (Play requires it: accounts are created in-app) | Agent | Decided 2026-12-24: 30 days to undo, then deleted for good; only payment and paid-year records kept. Being built in its own thread |
 | Privacy page covers WhatsApp and SMS bills | Agent | Done in the release-texts PR (2026-12-24) |
 | Play / Microsoft listing texts, 1.0.11 notes, Data safety answers | Agent | Drafted in the release-texts PR; re-read after the last merges |
 | A restored backup re-sends bill SMS still queued in it (old item 51) | Agent | Given to the WhatsApp and SMS bill thread |
-| C8 database backups, deletion protection, alarms | Decide | Read-only check: `services/khaynjo-cloud/scripts/check-cloud-safety.sh`; not run yet |
-| Offer the Play build to 32-bit phones | Decide | Recommended yes (`KUMKAJ_ANDROID_ABI=all`) |
+| C8 database backups, deletion protection, alarms | Agent | Owner said yes (2026-12-24) to the read-only check and one alarm that emails support; any other AWS change needs a new yes. Check: `services/khaynjo-cloud/scripts/check-cloud-safety.sh` |
+| Offer the Play build to 32-bit phones | Agent | Yes (owner, 2026-12-24): `package-android.sh` builds every ABI by default; the store tier checks for `armeabi-v7a` |
 | Android launch check | Agent via owner's PC | No emulator in the cloud container; the owner's PC has KVM |
 | Setup file save/load on Android and MSIX; Windows startup toggle; upgrade over 1.0.10 on a phone | Owner | The one final test |
 | Live Paddle key: customer read + write (buyer's email filled in) | Owner | Can wait; nothing breaks without it |
