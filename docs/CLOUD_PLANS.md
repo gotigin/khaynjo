@@ -165,9 +165,15 @@ changing their type.
 
 | Purchase role (on the payment) | Commission of selling price |
 | --- | --- |
-| **Sales** | **10%** |
-| **Support** | **10%** |
-| **Sales & Support** | **20%** (10% + 10%) |
+| **Sales** | **10%** (a shop's first live-cloud year only) |
+
+**Changed 2026-12-24 (owner):** the old **Support 10%** and **Sales &
+Support 20%** roles are gone. Support (onsite help, shop setup, templates)
+depends on location, distance and effort, so it is a **per-job fee** that the
+customer and agent agree, paid in full to Gotigin, never a share of the
+cloud year (outline in §2.6). The cloud no longer offers or accepts the
+`support` / `sales_and_support` roles; ledger rows written before the change
+stay as they are.
 
 Keep **percent only** in plans. Pay comes from Gotigin’s margin after the
 shop has paid list (+ tax at the gateway). Snapshot role + rate at pay
@@ -204,13 +210,13 @@ Intersect **agent type** with **shop state**:
 
 | Agent type | First live-cloud buy | Already purchased (active / renewing) |
 | --- | --- | --- |
-| Sales | **Sales** only | *(no agent role — sales not offered)* |
-| Support | **Support** only | **Support** only |
-| Sales & Support | **Sales** · **Support** · **Sales & Support** | **Support** only |
+| Sales | **Sales** | *(no agent role)* |
+| Support | *(no agent role — support is quoted per job)* | *(no agent role)* |
+| Sales & Support | **Sales** | *(no agent role)* |
 
 “Already purchased” = the shop already has live cloud in term or grace.
-Sales and Sales & Support are hidden then — only Support remains (when the
-agent type allows it).
+The agent type stays on the profile: `support` still says who may take
+onsite jobs (§2.6); it just gives no purchase role.
 
 - No agent id → no commission row.
 - Unknown / suspended / non-agent id → refuse checkout.
@@ -229,6 +235,20 @@ new rows, never edits.
 5. ~~Internal owed list~~ **Done** (read-only `GET /v1/ops/commissions`). **Payouts later** (needs owner process).
 
 Do not put agent types, ids, or owed amounts on public marketing pages.
+
+### 2.6 Onsite support jobs (agreed fee — **outline only, not built**)
+
+Owner, 2026-12-24. Nothing in the app, site or cloud handles these yet; the
+first jobs are done by hand.
+
+- The customer and the agent agree the scope and price (visits, travel,
+  effort). Gotigin sees the full details and sends the customer the quote.
+- The customer pays **Gotigin in full**, never the agent.
+- Gotigin pays the agent in parts: **25% first**, the rest in later parts.
+- If the customer is not satisfied, Gotigin examines it; the payouts not yet
+  made stop and **only that unpaid part** is refunded (no full refund).
+- Open: whether Gotigin keeps a share of the fee, and whether that share is
+  refundable.
 
 ---
 

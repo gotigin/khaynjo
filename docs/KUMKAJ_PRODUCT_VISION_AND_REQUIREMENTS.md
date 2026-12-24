@@ -1026,8 +1026,9 @@ live cloud — see [`CLOUD_PLANS.md`](CLOUD_PLANS.md). Customer-facing knob
 costs and the quota already bounds it):
 
 -   **Storage quota** (₹5,000/yr for 10 GB, ₹300 per extra GB, or Custom);
--   **Remote-agent sales/support** (Gotigin → agent commission on selling
-    price; not a shop SKU — see `CLOUD_PLANS.md` §2.4).
+-   **Remote-agent sales** (Gotigin → agent commission on selling
+    price; not a shop SKU — see `CLOUD_PLANS.md` §2.4). Onsite support is
+    a per-job fee agreed with the customer, not a commission (§2.6).
 
 Cloud means **live** replication of the shop’s logical database (local
 SQLite remains source of day-to-day truth; cloud is the hosted replica).
