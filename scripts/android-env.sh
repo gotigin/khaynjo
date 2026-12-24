@@ -76,10 +76,19 @@ android_toolchain_ready() {
 }
 
 ensure_rust_android_target() {
-  if ! rustup target list --installed 2>/dev/null | grep -qx 'aarch64-linux-android'; then
-    echo "Adding rustup target aarch64-linux-android…"
-    rustup target add aarch64-linux-android
+  # KUMKAJ_ANDROID_ABI=all (the Play bundle's default since 1.0.11) builds
+  # every ABI, so 32-bit phones get the app too; it needs every Rust target.
+  local targets=(aarch64-linux-android) t installed
+  if [[ "${KUMKAJ_ANDROID_ABI:-aarch64}" == "all" ]]; then
+    targets+=(armv7-linux-androideabi i686-linux-android x86_64-linux-android)
   fi
+  installed="$(rustup target list --installed 2>/dev/null)"
+  for t in "${targets[@]}"; do
+    if ! grep -qx "$t" <<<"$installed"; then
+      echo "Adding rustup target $t…"
+      rustup target add "$t"
+    fi
+  done
 }
 
 # Only call cargo-makepad install-toolchain when ANDROID_HOME is missing pieces.

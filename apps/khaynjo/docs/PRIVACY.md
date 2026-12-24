@@ -54,6 +54,20 @@ Data leaves the device only when **you** choose to, for example:
   customer names and phone numbers; the copy you send for setup help does not.
   The file goes only where you send it.
 - Share or print a bill / receipt (system share sheet or a printer you configure)
+- **Bills on WhatsApp** (only with a paid Khaynjo Cloud year, after you connect
+  your shop's own WhatsApp Business number in Settings → WhatsApp): when the
+  counter ticks WhatsApp for a customer with a phone number, the bill is made
+  into a PDF on the shop device and sent with that number and the shop's name
+  through Khaynjo Cloud and Gotigin's Wadhu Connect service to Meta (WhatsApp),
+  which delivers it. Khaynjo Cloud keeps the number, the time and the delivery
+  state of each send so a bill is never sent twice; it does not keep the PDF.
+  Meta handles the message under WhatsApp's own terms and privacy policy. A
+  customer who says no is never sent a bill.
+- **Bills by SMS** (Local SMS): when the counter ticks SMS, a short text the
+  shop writes (shop name, bill number, amount and similar fields) goes over your
+  shop Wi‑Fi to the Android phone you paired in Settings → Local SMS, and that
+  phone sends it with its own SIM through your mobile operator. It does not go
+  through Khaynjo Cloud or Gotigin.
 - Pair **extra tills on your shop LAN** (Server ↔ Client on your Wi‑Fi) — traffic
   stays on your network, not Khaynjo Cloud by default
 - **Khaynjo Cloud** (opt-in): if you sign in (Settings → Khaynjo account or the
@@ -63,11 +77,16 @@ Data leaves the device only when **you** choose to, for example:
   from the cloud opens with the PINs its team already knows; the cloud keeps
   them encrypted with a key held outside its database and gives them back
   only to the shop's own account. Sign-in passwords' hashes stay on the
-  device. Sign out and unlink stop new sync. Account email / phone / OAuth identity for that
-  login are processed by Firebase Auth for Khaynjo (project for khaynjo.com).
+  device. The synced books include your customers' names and phone numbers
+  and the menu photos you add. Sign out and unlink stop new sync. Account
+  email / phone / OAuth identity for that login are processed by Firebase
+  Auth for Khaynjo (project for khaynjo.com). The cloud emails the account
+  about its shop's cloud year (payment received, renewal reminders with a
+  link to pay, storage alerts); no marketing mail.
 - Checkout on [khaynjo.com/account](https://khaynjo.com/account) (plan purchase)
-  uses the billing provider you complete payment with; Gotigin does not store
-  full card numbers in the Khaynjo books file.
+  goes through Paddle, which sells the cloud year as merchant of record and
+  handles your payment details; Gotigin does not see or store full card
+  numbers.
 
 We do not sell shop data or use it for advertising.
 

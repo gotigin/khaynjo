@@ -18,6 +18,10 @@ source "$ROOT/scripts/load-kumkaj-env.sh"
 # shellcheck source=../../../scripts/android-env.sh
 source "$ROOT/scripts/android-env.sh"
 export KUMKAJ_ROOT="$ROOT"
+# Play bundle for every phone: 64-bit and 32-bit ARM (and x86 for emulators).
+# Owner's yes, 2026-12-24. Play gives each phone only its own part.
+# KUMKAJ_ANDROID_ABI=aarch64 still builds a quick arm64-only package.
+export KUMKAJ_ANDROID_ABI="${KUMKAJ_ANDROID_ABI:-all}"
 load_kumkaj_env production
 resolve_makepad_root
 export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"

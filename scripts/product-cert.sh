@@ -866,6 +866,16 @@ run_store() {
         source "$ROOT/scripts/android-env.sh"
         for aab in "${aabs[@]}"; do
           android_assert_aab_launch_bg "$aab"
+          # Khaynjo's Play bundle serves 32-bit phones too (owner, 2026-12-24).
+          if [[ "$app" == "khaynjo" ]]; then
+            for need_abi in arm64-v8a armeabi-v7a; do
+              if ! unzip -l "$aab" | grep -q "base/lib/$need_abi/"; then
+                echo "FAIL: $aab has no $need_abi code (build with KUMKAJ_ANDROID_ABI=all, the package-android.sh default)" >&2
+                exit 1
+              fi
+            done
+            echo "AAB ABIs: $(unzip -l "$aab" | grep -o 'base/lib/[^/]*/' | sort -u | sed 's#base/lib/##; s#/##' | tr '\n' ' ')"
+          fi
         done
       fi
       [[ -f "$aab_dir/native-debug-symbols.zip" ]] && sym_found=1
