@@ -804,7 +804,7 @@ impl Store {
     /// (their names and phones are not the helper's business).
     pub fn export_setup(&self, kind: SetupKind, prepared_by: &str) -> Result<SetupFile, String> {
         self.ensure_setup_schema()?;
-        let shop_name = self.meta_get("org_name")?.unwrap_or_default();
+        let shop_name = self.listing_name()?;
         let mut file = SetupFile::new(kind, &self.books_id()?, shop_name.trim(), prepared_by.trim());
         for spec in SPECS {
             if spec.kind == "customer" && kind != SetupKind::Setup {

@@ -155,6 +155,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .button(cx, ids!(device_role_restore))
             .set_text(cx, &s("restore_backup"));
         self.paint_cloud_restore_texts(cx, &s);
+        self.paint_setup_file_texts(cx, &s);
         self.ui.button(cx, ids!(customer_clear)).set_text(cx, &s("clear"));
         self.ui.button(cx, ids!(undo_snack_btn)).set_text(cx, &s("undo"));
         self.ui.button(cx, ids!(inv_adjust_minus)).set_text(cx, &s("stock_minus"));

@@ -1006,6 +1006,8 @@ fn audit_action_key(action: &str) -> &'static str {
         "staff.pin" | "staff.password" | "staff.first_pin" | "owner.pin_reset" | "owner.setup" => "act_pin_changed",
         "day.close" | "shift.close" => "act_day_closed",
         "history.clear" => "act_history_cleared",
+        "setup.import" => "act_setup_loaded",
+        "setup.undo" => "act_setup_undone",
         _ => match group {
             "sale" | "bill" => "act_bill_changed",
             "kot" => "act_kot_changed",

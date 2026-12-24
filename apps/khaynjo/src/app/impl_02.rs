@@ -374,6 +374,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             rows
         };
         self.set_report_rows(cx, ids!(audit_label), audit);
+        self.paint_setup_files(cx);
     }
 
     /// Send KOT on the Server: cart + status on this frame; full chrome next.
@@ -1339,6 +1340,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .widget(cx, ids!(menu_status))
             .set_text(cx, &plain_display_text(&menu_status_text));
+        self.paint_setup_files(cx);
         {
             self.ui
                 .widget(cx, ids!(pin_prompt))
