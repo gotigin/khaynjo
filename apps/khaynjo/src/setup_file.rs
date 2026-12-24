@@ -169,8 +169,22 @@ impl SetupFile {
         if version > FORMAT_VERSION as u64 {
             return Err(SetupFileError::Newer);
         }
-        serde_json::from_value(head).map_err(|_| SetupFileError::Damaged)
+        let mut file: SetupFile = serde_json::from_value(head).map_err(|_| SetupFileError::Damaged)?;
+        // A setup file never touches the Owner (docs/SHOP_SETUP_FILES.md):
+        // Khaynjo never writes one, and one written by hand is left out, so
+        // no file can add a second Owner or make someone the Owner.
+        file.records.retain(|r| !is_owner_record(r));
+        Ok(file)
     }
+}
+
+/// A staff record that claims the Owner's role.
+fn is_owner_record(r: &SetupRecord) -> bool {
+    r.kind == "staff"
+        && r.fields
+            .get("role")
+            .and_then(Value::as_str)
+            .is_some_and(|role| role.trim().eq_ignore_ascii_case("owner"))
 }
 
 /// Why a file could not be read.

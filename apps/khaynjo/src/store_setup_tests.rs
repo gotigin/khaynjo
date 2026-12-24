@@ -362,3 +362,142 @@ fn a_tax_rate_change_waits_for_open_orders() {
     ticked.remove(&bps.key);
     shop.apply_setup(&file, &p, &ticked, true, &o).unwrap();
 }
+
+/// Everything a setup file must never touch: bills, payments, dues, open
+/// orders, stock quantities and PINs, row by row.
+fn trading(store: &Store) -> Vec<String> {
+    let mut out = Vec::new();
+    for (table, cols) in [
+        ("sales", "*"),
+        ("sale_lines", "*"),
+        ("sale_payments", "*"),
+        ("credit_ledger", "*"),
+        ("payable_ledger", "*"),
+        ("running_orders", "*"),
+        ("running_lines", "*"),
+        ("stock_movements", "*"),
+        ("products", "id, stock_qty"),
+        ("staff", "id, pin_hash, password_hash, role"),
+    ] {
+        let mut stmt = store.conn.prepare(&format!("SELECT {cols} FROM {table} ORDER BY 1")).unwrap();
+        let n = stmt.column_count();
+        let rows = stmt
+            .query_map([], |r| {
+                Ok((0..n)
+                    .map(|i| match r.get_ref(i).unwrap() {
+                        ValueRef::Text(t) => String::from_utf8_lossy(t).to_string(),
+                        other => format!("{other:?}"),
+                    })
+                    .collect::<Vec<_>>()
+                    .join("|"))
+            })
+            .unwrap();
+        for row in rows {
+            out.push(format!("{table}: {}", row.unwrap()));
+        }
+    }
+    out
+}
+
+/// Every row of `before` is still there, unchanged; what is new is only
+/// what the import added (a dish not yet sold, staff with no PIN).
+fn untouched(before: &[String], after: &[String], what: &str) {
+    let missing: Vec<&String> = before.iter().filter(|r| !after.contains(r)).collect();
+    assert!(missing.is_empty(), "{what} changed trading rows: {missing:#?}");
+    for r in after.iter().filter(|r| !before.contains(r)) {
+        let new_dish = r.starts_with("products: ") && r.ends_with("|Integer(-1)");
+        let new_staff = r.starts_with("staff: ") && r.ends_with("|||waiter");
+        assert!(new_dish || new_staff, "{what} added a trading row: {r}");
+    }
+}
+
+#[test]
+fn a_file_can_never_add_or_make_an_owner() {
+    let agent = prepared_shop();
+    let mut file = agent.export_setup(SetupKind::Setup, "").unwrap();
+    // Written by hand: a second Owner, and Salim made the Owner.
+    let mut boss = file.records.iter().find(|r| r.kind == "staff").unwrap().clone();
+    boss.id = new_id();
+    boss.fields.insert("name".into(), Value::from("Boss"));
+    boss.fields.insert("role".into(), Value::from("owner"));
+    file.records.push(boss);
+    for r in file.records.iter_mut().filter(|r| text_of(&r.fields, "name") == "Salim") {
+        r.fields.insert("role".into(), Value::from(" Owner "));
+    }
+    let file = round_trip(&file);
+    assert!(file.records.iter().all(|r| !(r.kind == "staff" && text_of(&r.fields, "role").trim().eq_ignore_ascii_case("owner"))));
+
+    let shop = books("no-owner");
+    let o = owner(&shop);
+    shop.add_staff("Salim", StaffRole::Waiter, "", "1111", &o).unwrap();
+    let p = plan(&shop, &file, false);
+    let mut ticked: HashSet<String> = p.changes.iter().map(|c| c.key.clone()).collect();
+    ticked.retain(|k| !k.ends_with('?'));
+    shop.apply_setup(&file, &p, &ticked, true, &o).unwrap();
+    let owners: Vec<String> = shop.list_staff().unwrap().into_iter().filter(|s| s.is_owner()).map(|s| s.name).collect();
+    assert_eq!(owners, vec![o.name.clone()]);
+    let salim = shop.list_staff().unwrap().into_iter().find(|s| s.name == "Salim").unwrap();
+    assert_eq!(salim.role, StaffRole::Waiter);
+}
+
+#[test]
+fn a_failure_halfway_through_leaves_the_shop_as_it_was() {
+    let agent = prepared_shop();
+    let mut file = agent.export_setup(SetupKind::Setup, "").unwrap();
+    // The dish's photo went missing on the way: applying fails at that dish,
+    // after the category and station before it were already written.
+    file.photos.clear();
+    let shop = books("halfway");
+    let roti = dish(&shop, "Butter Roti", 25);
+    sell(&shop, &roti);
+    let before_trading = trading(&shop);
+    let before_cats = shop.list_categories().unwrap().len();
+    let before_outbox: i64 = shop.conn.query_row("SELECT COUNT(*) FROM sync_outbox", [], |r| r.get(0)).unwrap();
+    let p = plan(&shop, &file, false);
+    let ticked: HashSet<String> = p.changes.iter().filter(|c| c.action != ChangeAction::Choose).map(|c| c.key.clone()).collect();
+    let o = owner(&shop);
+    assert!(shop.apply_setup(&file, &p, &ticked, true, &o).is_err());
+    assert_eq!(trading(&shop), before_trading);
+    assert_eq!(shop.list_categories().unwrap().len(), before_cats);
+    assert!(product_named(&shop, "Chicken Masala").is_none());
+    assert_eq!(product_named(&shop, "Butter Roti").unwrap().price, Money::from_rupees(25));
+    let outbox: i64 = shop.conn.query_row("SELECT COUNT(*) FROM sync_outbox", [], |r| r.get(0)).unwrap();
+    assert_eq!(outbox, before_outbox);
+    assert!(shop.list_setup_imports().unwrap().is_empty());
+}
+
+#[test]
+fn import_and_undo_never_touch_bills_dues_stock_open_orders_or_pins() {
+    let agent = prepared_shop();
+    let file = agent.export_setup(SetupKind::Setup, "").unwrap();
+    let shop = books("trading");
+    let o = owner(&shop);
+    let mut roti = dish(&shop, "Butter Roti", 25);
+    roti.stock_qty = 40;
+    shop.upsert_product(&roti).unwrap();
+    shop.add_staff("Salim", StaffRole::Waiter, "", "1111", &o).unwrap();
+    sell(&shop, &roti);
+    shop.conn
+        .execute(
+            "INSERT INTO running_orders(id, table_id, status, opened_at) VALUES('o1', 't1', 'running', '2026-12-24T00:00:00Z')",
+            [],
+        )
+        .unwrap();
+    let before = trading(&shop);
+    let p = plan(&shop, &file, false);
+    let ticked: HashSet<String> = p.changes.iter().filter(|c| c.action != ChangeAction::Choose).map(|c| c.key.clone()).collect();
+    let (import, _) = shop.apply_setup(&file, &p, &ticked, true, &o).unwrap();
+    untouched(&before, &trading(&shop), "the import");
+    assert_eq!(product_named(&shop, "Butter Roti").unwrap().price, Money::from_rupees(20));
+
+    // New sales after the import, of an imported dish and of the shop's own.
+    let masala = product_named(&shop, "Chicken Masala").unwrap();
+    sell(&shop, &masala);
+    sell(&shop, &product_named(&shop, "Butter Roti").unwrap());
+    let after_sales = trading(&shop);
+    shop.undo_setup_import(&import, &o).unwrap();
+    untouched(&after_sales, &trading(&shop), "undo");
+    assert_eq!(product_named(&shop, "Butter Roti").unwrap().price, Money::from_rupees(25));
+    // The imported dish is archived, not deleted: its bill still points at it.
+    assert!(shop.list_products(true).unwrap().iter().any(|p| p.id == masala.id && p.archived));
+}
