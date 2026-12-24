@@ -261,6 +261,14 @@ impl App {
                 VirtualKeyboardEvent::WillShow { .. } | VirtualKeyboardEvent::DidShow { .. }
             );
             soft_keyboard_up().store(up, std::sync::atomic::Ordering::SeqCst);
+            // Android's own Back hides the keyboard before the app sees the
+            // press. The field kept focus and the next inset sync asked for
+            // the keyboard again, so Back could never leave a screen with a
+            // focused field (emulator, 2026-12-24). A system hide ends typing.
+            #[cfg(target_os = "android")]
+            if matches!(vk, VirtualKeyboardEvent::DidHide { .. }) && self.text_field_has_focus(cx) {
+                self.dismiss_soft_keyboard(cx);
+            }
         }
         if self.drive_books_busy_shell(cx, event) {
             return;
