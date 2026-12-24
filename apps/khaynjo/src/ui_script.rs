@@ -8057,24 +8057,106 @@ script_mod! {
                                         customer_phone_input := FieldInput{empty_text: "Phone"}
                                         customer_use := StackLightBtn{text: "Add / use this name"}
                                         customer_clear := StackLightBtn{text: "Clear customer"}
-                                        // Send this bill on WhatsApp on Take payment: once
-                                        // WhatsApp is connected and the customer has a phone.
-                                        till_wa_row := View{
+                                        // Send this bill on WhatsApp on Take payment: a tick
+                                        // this till keeps for the next bills, shown once
+                                        // WhatsApp is connected. A bill goes only to a
+                                        // customer with a number. One row of ticks, each
+                                        // half the width: room for SMS beside WhatsApp.
+                                        // One box per line: side by side, a phone cuts the labels.
+                                        till_send_row := View{
                                             width: Fill height: Fit
-                                            flow: Down spacing: 6
+                                            flow: Down spacing: 0
                                             visible: false
-                                            till_wa_label := WrapLabel{width: Fit body: "Send via WhatsApp" font_color: #x260B08 font_size: 14.}
-                                            View{
-                                                width: Fill height: Fit
-                                                flow: Right spacing: 6
-                                                View{width: Fill height: Fit flow: Overlay
-                                                    till_wa_off := SegBtn{text: "No"}
-                                                    till_wa_off_on := SegBtnOn{text: "No" visible: false}
+                                            till_wa_box := View{
+                                                width: Fill height: 40
+                                                flow: Overlay
+                                                View{
+                                                    width: Fill height: Fill
+                                                    flow: Right spacing: 8
+                                                    align: Align{y: 0.5}
+                                                    View{
+                                                        width: 22 height: 22
+                                                        flow: Overlay
+                                                        align: Align{x: 0.5 y: 0.5}
+                                                        till_wa_check_off := RoundedView{
+                                                            width: 20 height: 20
+                                                            draw_bg.color: #xffffff
+                                                            draw_bg.border_radius: 3.
+                                                            draw_bg.border_size: 1.5
+                                                            draw_bg.border_color: #x8A5A48
+                                                        }
+                                                        till_wa_check_on := RoundedView{
+                                                            width: 20 height: 20
+                                                            visible: false
+                                                            flow: Overlay
+                                                            align: Align{x: 0.5 y: 0.5}
+                                                            draw_bg.color: #x9A0E10
+                                                            draw_bg.border_radius: 3.
+                                                            draw_bg.border_size: 0.
+                                                            Label{
+                                                                width: Fit height: Fit
+                                                                padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+                                                                margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+                                                                text: "\u{2713}"
+                                                                draw_text.color: #xffffff
+                                                                draw_text.text_style.font_size: 12.
+                                                            }
+                                                        }
+                                                    }
+                                                    till_wa_label := Label{
+                                                        width: Fit
+                                                        text: "Send via WhatsApp"
+                                                        draw_text.color: #x260B08
+                                                        draw_text.text_style.font_size: 14.
+                                                    }
                                                 }
-                                                View{width: Fill height: Fit flow: Overlay
-                                                    till_wa_on := SegBtn{text: "Yes"}
-                                                    till_wa_on_on := SegBtnOn{text: "Yes" visible: false}
+                                                // The whole box ticks and unticks, label too.
+                                                till_wa_hit := SidebarToggleHit{text: ""}
+                                            }
+                                            till_sms_box := View{
+                                                width: Fill height: 40
+                                                flow: Overlay
+                                                View{
+                                                    width: Fill height: Fill
+                                                    flow: Right spacing: 8
+                                                    align: Align{y: 0.5}
+                                                    View{
+                                                        width: 22 height: 22
+                                                        flow: Overlay
+                                                        align: Align{x: 0.5 y: 0.5}
+                                                        till_sms_check_off := RoundedView{
+                                                            width: 20 height: 20
+                                                            draw_bg.color: #xffffff
+                                                            draw_bg.border_radius: 3.
+                                                            draw_bg.border_size: 1.5
+                                                            draw_bg.border_color: #x8A5A48
+                                                        }
+                                                        till_sms_check_on := RoundedView{
+                                                            width: 20 height: 20
+                                                            visible: false
+                                                            flow: Overlay
+                                                            align: Align{x: 0.5 y: 0.5}
+                                                            draw_bg.color: #x9A0E10
+                                                            draw_bg.border_radius: 3.
+                                                            draw_bg.border_size: 0.
+                                                            Label{
+                                                                width: Fit height: Fit
+                                                                padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+                                                                margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+                                                                text: "\u{2713}"
+                                                                draw_text.color: #xffffff
+                                                                draw_text.text_style.font_size: 12.
+                                                            }
+                                                        }
+                                                    }
+                                                    till_sms_label := Label{
+                                                        width: Fit
+                                                        text: "Send SMS"
+                                                        draw_text.color: #x260B08
+                                                        draw_text.text_style.font_size: 14.
+                                                    }
                                                 }
+                                                till_sms_hit := SidebarToggleHit{text: ""}
                                             }
                                         }
                                     }
@@ -11109,7 +11191,20 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             bill_kot_tab_kot := SegBtn{text: "KOT"}
                                             bill_kot_tab_kot_on := SegBtnOn{text: "KOT" visible: false}
                                         }
+                                        // The bill sent on WhatsApp: its own format, on A4 pages.
+                                        View{width: Fill height: Fit flow: Overlay
+                                            bill_kot_tab_wa := SegBtn{text: "WhatsApp"}
+                                            bill_kot_tab_wa_on := SegBtnOn{text: "WhatsApp" visible: false}
+                                        }
+                                        View{width: Fill height: Fit flow: Overlay
+                                            bill_kot_tab_sms := SegBtn{text: "SMS"}
+                                            bill_kot_tab_sms_on := SegBtnOn{text: "SMS" visible: false}
+                                        }
                                     }
+                                    // A WhatsApp bill is always a page wide: no width to pick.
+                                    content_width_block := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
                                     View{
                                         width: Fill height: Fit
                                         flow: Right spacing: 0
@@ -11152,10 +11247,17 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     content_width_input := FieldInput{
                                         empty_text: "Or type a content width, 40–210 mm"
                                     }
+                                    } // content_width_block
                                 bill_format_body := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 12
-                                FormCard{
+                                wa_format_note := WrapLabel{
+                                    body: ""
+                                    font_color: #x6B4A3F
+                                    font_size: 13.
+                                    visible: false
+                                }
+                                bill_print_card := FormCard{
                                 h_bill_layout := WrapLabel{body: "Layout" font_color: #x260B08 font_size: 14.}
                                 View{width: Fill height: Fit flow: Right spacing: 6
                                     View{width: Fill height: Fit flow: Overlay
@@ -12126,6 +12228,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 // Which printer's paper the preview is drawn on — every saved
                                 // printer; picking one changes the preview only (docs/PRINTER.md
                                 // § Paper and preview).
+                                // Hidden on the WhatsApp tab: that bill is an A4 PDF.
+                                bill_paper_block := View{width: Fill height: Fit flow: Down spacing: 14
                                 mod.widgets.ComboField{field: "bill_preview_paper"
                                     bill_preview_paper_dd := ComboFace{text: "Paper"}
                                 }
@@ -12187,6 +12291,7 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         }
                                     }
                                 }
+                                } // bill_paper_block
                                 bill_format_preview_card := View{
                                     width: Fill height: Fit
                                     bill_format_preview := mod.widgets.KotSlipPreview{}
@@ -12733,6 +12838,53 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 } // kot_preview_col
                                 } // kot_split
                                 } // kot_format_body
+                                // The bill as an SMS: a short text with ready-made
+                                // fields, sent from the shop's own SMS phone.
+                                sms_format_body := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
+                                    visible: false
+                                FormCard{
+                                    sms_format_note := WrapLabel{
+                                        body: ""
+                                        font_color: #x6B4A3F
+                                        font_size: 13.
+                                    }
+                                    sms_no_gateway := WrapLabel{
+                                        body: ""
+                                        font_color: #x9A0E10
+                                        font_size: 13.
+                                        visible: false
+                                    }
+                                    sms_text_input := FieldInput{empty_text: "Your bill SMS text"}
+                                    // Tap a field: it goes at the end of the text.
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right{wrap: true} spacing: 6
+                                        sms_field_shop := QuietFitBtn{text: "Shop name"}
+                                        sms_field_bill_no := QuietFitBtn{text: "Bill number"}
+                                        sms_field_total := QuietFitBtn{text: "Total"}
+                                        sms_field_date := QuietFitBtn{text: "Date"}
+                                    }
+                                    RoundedView{
+                                        width: Fill height: Fit
+                                        padding: Inset{left: 14. right: 14. top: 12. bottom: 12.}
+                                        draw_bg.color: #xF7EFE8
+                                        draw_bg.border_radius: 12.
+                                        sms_preview := WrapLabel{
+                                            body: ""
+                                            font_color: #x260B08
+                                            font_size: 14.
+                                        }
+                                    }
+                                    sms_count := WrapLabel{
+                                        body: ""
+                                        font_color: #x6B4A3F
+                                        font_size: 12.
+                                    }
+                                    sms_format_reset := StackSecondaryBtn{text: "Reset to default"}
+                                }
+                                } // sms_format_body
                                                                 }
                                 settings_panel_selling := View{
                                     width: Fill height: Fit

@@ -135,6 +135,8 @@ fn migrated_paths() -> &'static crate::locks::Mutex<std::collections::HashSet<Pa
 /// pre-migrate snapshot, and tests. Never reuse a number, never open a
 /// newer schema by "pinning down", never delete a client's books to
 /// "fix" an upgrade. See `apps/khaynjo/docs/DATA_COMPAT.md`.
+/// Why a message waiting in a restored backup was not sent.
+pub const RESTORED_NOT_SENT: &str = "Not sent: the books were restored from a backup";
 pub const SCHEMA_VERSION: i64 = 2;
 
 #[path = "store_running.rs"]
@@ -164,6 +166,8 @@ mod whatsapp;
 pub mod till_customer;
 #[path = "store_sms.rs"]
 mod sms;
+#[path = "store_sms_bill.rs"]
+pub mod sms_bill;
 #[path = "store_counter_drafts.rs"]
 mod store_counter_drafts;
 pub use recipes::{milli_as_typed, recipe_as_typed, LowStock, RecipeLine, DEFAULT_REORDER_AT};
@@ -347,6 +351,14 @@ pub const SHOP_PREF_KEYS: &[&str] = &[
     // Customers who said no to WhatsApp bills (ids, comma-separated), so a
     // counter device does not offer them the Yes/No either.
     "whatsapp_no_parties",
+    // The shop's WhatsApp bill format, so a counter device's Settings
+    // shows it (the shop device draws and sends the bill).
+    "whatsapp_slip_format",
+    // A gateway phone is paired with the shop device, so a counter device
+    // offers the SMS tick; the shop device queues the SMS.
+    "sms_bills",
+    // The shop's bill SMS text, for a counter device's Settings.
+    "sms_bill_text",
 ];
 
 impl Store {
@@ -2905,6 +2917,7 @@ impl Store {
         out.insert("kot_auto_print".into(), flag(self.kot_auto_print()));
         out.insert("pay_methods".into(), Some(self.pay_methods_csv()?));
         out.insert("whatsapp_bills".into(), flag(self.whatsapp_cache().connected));
+        out.insert("sms_bills".into(), flag(crate::sms_gateway::load_pair(&self.path).is_some()));
         out.insert("whatsapp_no_parties".into(), Some(self.whatsapp_no_parties()?.join(",")));
         Ok(out)
     }
@@ -14290,7 +14303,31 @@ impl Store {
         }
         // What the backup holds may be an older build's schema.
         migrated_paths().lock().unwrap().remove(dest);
-        Self::open_path(dest)
+        let store = Self::open_path(dest)?;
+        store.hold_messages_after_restore()?;
+        Ok(store)
+    }
+
+    /// Restored books never send what was waiting in the backup. The device
+    /// that made it kept running and most likely sent those messages, and
+    /// nothing here can tell which: a customer must never get the same bill
+    /// twice. Waiting SMS and messages are marked not sent, with the reason,
+    /// and bills due on WhatsApp are dropped.
+    /// Returns how many were held.
+    pub fn hold_messages_after_restore(&self) -> Result<usize, String> {
+        let held = self
+            .conn
+            .execute(
+                "UPDATE notify_outbox SET status = 'failed', last_error = ?1
+                 WHERE lower(status) IN ('', 'queued', 'submitting', 'pending', 'uploading')",
+                params![RESTORED_NOT_SENT],
+            )
+            .map_err(|e| e.to_string())?;
+        let due = self
+            .conn
+            .execute("DELETE FROM meta WHERE key LIKE 'wa_bill_due:%'", [])
+            .map_err(|e| e.to_string())?;
+        Ok(held + due)
     }
 
     /// Open the DB under Makepad's app data directory (`Cx::get_data_dir`,
@@ -19284,6 +19321,36 @@ mod tests {
         }
         let _ = std::fs::remove_file(path.with_extension("sqlite3-wal"));
         let _ = std::fs::remove_file(path.with_extension("sqlite3-shm"));
+    }
+
+    /// The device that made a backup kept running and most likely sent what
+    /// was waiting in it: a restore never sends those again.
+    #[test]
+    fn a_restore_never_sends_what_was_waiting_in_the_backup() {
+        let path = temp_db();
+        let backup = path.with_extension("backup.sqlite3");
+        let fresh = path.with_extension("restored.sqlite3");
+        {
+            let store = Store::open_path(&path).unwrap();
+            let waiting = crate::notify::queue_sms_message("+919800000001", "Bill 1", "e_bill_sms");
+            store.queue_notify(&waiting).unwrap();
+            let mut sent = crate::notify::queue_sms_message("+919800000002", "Bill 2", "e_bill_sms");
+            sent.status = "submitted".into();
+            store.queue_notify(&sent).unwrap();
+            store.meta_set("wa_bill_due:sale-1", "2026-12-24T10:00:00+05:30").unwrap();
+            store.backup_to(&backup).unwrap();
+        }
+        let restored = Store::restore_from_to_path(&backup, &fresh).unwrap();
+        let rows = restored.list_notify_outbox(10).unwrap();
+        let by_to = |to: &str| rows.iter().find(|r| r.to_addr.ends_with(to)).unwrap().clone();
+        let held = by_to("01");
+        assert_eq!(held.status, "failed", "a waiting SMS is not sent again");
+        assert_eq!(held.last_error, RESTORED_NOT_SENT);
+        assert_eq!(by_to("02").status, "submitted", "sent history stays as it was");
+        assert_eq!(restored.take_due_whatsapp_bill().unwrap(), None, "no WhatsApp bill goes again");
+        for f in [&path, &backup, &fresh] {
+            let _ = std::fs::remove_file(f);
+        }
     }
 
     #[test]

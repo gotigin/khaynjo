@@ -54,6 +54,47 @@ pub fn whatsapp_share_url(bill_text: &str) -> String {
     format!("https://wa.me/?text={enc}")
 }
 
+/// How many SMS a text goes as. A text all in the GSM alphabet (plain Latin
+/// letters, digits, common signs) fits 160 in one SMS, 153 in each part of
+/// a longer one; anything else (Hindi, Gujarati, ₹, emoji…) sends the whole
+/// text as UCS-2: 70 in one, 67 in each part. `^{}[]~|€\` take two places.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SmsCount {
+    /// SMS one bill uses (a long one is sent, and may be charged, as several).
+    pub parts: usize,
+    /// Places the text takes (UTF-16 units for UCS-2).
+    pub used: usize,
+    /// Places one SMS holds for this text (160 or 70).
+    pub per_sms: usize,
+}
+
+const GSM_BASIC: &str = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
+const GSM_EXTENDED: &str = "^{}\\[~]|€\x0C";
+
+pub fn sms_count(text: &str) -> SmsCount {
+    let gsm: Option<usize> = text.chars().try_fold(0usize, |n, c| {
+        if GSM_BASIC.contains(c) {
+            Some(n + 1)
+        } else if GSM_EXTENDED.contains(c) {
+            Some(n + 2)
+        } else {
+            None
+        }
+    });
+    let (used, one, part) = match gsm {
+        Some(n) => (n, 160, 153),
+        None => (text.encode_utf16().count(), 70, 67),
+    };
+    let parts = if used == 0 {
+        0
+    } else if used <= one {
+        1
+    } else {
+        used.div_ceil(part)
+    };
+    SmsCount { parts, used, per_sms: one }
+}
+
 /// Queue SMS bill text for a later Android SIM drain (never requires Net now).
 pub fn queue_sms_bill(to_phone: &str, bill_text: &str) -> NotifyOutboxRow {
     queue_sms_message(to_phone, bill_text, "e_bill")
@@ -134,5 +175,22 @@ mod tests {
         assert!(url.starts_with("https://wa.me/?text="));
         let drained = drain_stub_mark_intent(&sms);
         assert_eq!(drained.status, "intent_written");
+    }
+
+    /// One SMS holds 160 plain letters but only 70 in Hindi, or once a ₹
+    /// is in the text; a longer text goes as several.
+    #[test]
+    fn sms_count_knows_the_two_alphabets() {
+        assert_eq!(sms_count(""), SmsCount { parts: 0, used: 0, per_sms: 160 });
+        assert_eq!(sms_count(&"a".repeat(160)).parts, 1);
+        assert_eq!(sms_count(&"a".repeat(161)).parts, 2);
+        assert_eq!(sms_count(&"a".repeat(306)).parts, 2);
+        assert_eq!(sms_count(&"a".repeat(307)).parts, 3);
+        assert_eq!(sms_count("Total Rs 540 [ok]").used, 19, "[ and ] take two places");
+        let rupee = sms_count("Total ₹540");
+        assert_eq!((rupee.parts, rupee.used, rupee.per_sms), (1, 10, 70));
+        assert_eq!(sms_count(&"क".repeat(70)).parts, 1);
+        assert_eq!(sms_count(&"क".repeat(71)).parts, 2);
+        assert_eq!(sms_count(&"ગ".repeat(135)).parts, 3);
     }
 }

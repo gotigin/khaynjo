@@ -2036,6 +2036,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.ui.button(cx, ids!(customer_use)).set_text(cx, &s("add_use_name"));
         self.ui.text_input(cx, ids!(customer_phone_input)).set_empty_text(cx, s("phone_ph"));
         self.ui.widget(cx, ids!(till_wa_label)).set_text(cx, &s("whatsapp_send_bill"));
+        self.ui.widget(cx, ids!(till_sms_label)).set_text(cx, &s("sms_send_bill"));
         self.ui.button(cx, ids!(day_close_commit)).set_text(cx, &s("record_day_close"));
         self.ui.button(cx, ids!(day_close_copy)).set_text(cx, &s("copy_day_close"));
         self.ui.text_input(cx, ids!(day_close_counted_input)).set_empty_text(cx, s("counted_cash_ph"));

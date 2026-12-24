@@ -99,9 +99,6 @@ struct AppState {
     /// Order till: voucher code + paise to redeem on Take payment.
     pending_voucher_code: String,
     pending_voucher_paise: i64,
-    /// Order till: send this bill on WhatsApp on Take payment (Yes by
-    /// default; only when WhatsApp is connected and the customer has a phone).
-    till_wa_bill: bool,
     tables: Vec<DiningTable>,
     recent_sales: Vec<Sale>,
     staff: Vec<StaffMember>,
@@ -293,6 +290,11 @@ struct AppState {
     kot_style_field: print_share::KotStyleField,
     /// Settings → Bill & KOT format: Bill tab vs KOT tab (under the section header).
     bill_kot_tab_kot: bool,
+    /// … or the WhatsApp tab: the bill editor then edits the WhatsApp bill
+    /// format (`bill_slip_draft` holds it), never with `bill_kot_tab_kot`.
+    bill_kot_tab_wa: bool,
+    /// … or the SMS tab: the bill SMS text (its own body, no bill editor).
+    bill_kot_tab_sms: bool,
     /// Kitchen screen: Live tickets / Recall / Stations (mutually exclusive panels).
     kitchen_panel: KitchenPanel,
     /// Draft bill lines (preview and Test bill) before Save.
@@ -381,6 +383,8 @@ struct AppState {
     format_save_timer: Timer,
     format_save_bill: bool,
     format_save_kot: bool,
+    /// The bill SMS text box changed (SMS tab).
+    format_save_sms: bool,
     /// Floor opened from Order to Choose / Change table. A tap returns to
     /// Order. Floor from nav does not set this — it only opens that ticket.
     picking_table: bool,
