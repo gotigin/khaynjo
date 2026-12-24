@@ -77,18 +77,30 @@ fn parse_pay_methods_csv(csv: &str) -> Vec<String> {
 /// inside one already open on this connection — a device's LAN request
 /// runs whole as one — it is a savepoint, so the inner work still rolls
 /// back as a whole. Dropped without [`Tx::commit`] it rolls back.
+///
+/// A unit that opens the transaction first takes its turn at the books
+/// ([`crate::write_turns`]): writers from every connection in the app go in
+/// arrival order instead of racing in SQLite's busy wait.
 pub(crate) struct Tx<'a> {
     conn: &'a Connection,
     nested: bool,
     open: bool,
+    // Dropped after the commit or rollback in `Drop` — the next writer
+    // starts only once this one is out.
+    _turn: Option<crate::write_turns::Turn>,
 }
 
 impl<'a> Tx<'a> {
     fn begin(conn: &'a Connection) -> Result<Self, String> {
         let nested = !conn.is_autocommit();
+        let turn = if nested {
+            None
+        } else {
+            crate::write_turns::take(conn.path().unwrap_or_default(), crate::write_turns::MAX_TURN_WAIT)
+        };
         conn.execute_batch(if nested { "SAVEPOINT kumkaj_unit" } else { "BEGIN IMMEDIATE" })
             .map_err(|e| e.to_string())?;
-        Ok(Self { conn, nested, open: true })
+        Ok(Self { conn, nested, open: true, _turn: turn })
     }
 
     pub(crate) fn commit(mut self) -> rusqlite::Result<()> {
@@ -10952,6 +10964,21 @@ impl Store {
         Ok(())
     }
 
+    /// The reply already saved for this request, now with what did not
+    /// print. Written once the order is in and the paper tried, so it is a
+    /// second write for the request: its own short unit, and not flushed to
+    /// disk on its own (the next write's flush carries it). A power cut in
+    /// that moment loses only the note about the paper, never the order or
+    /// its reply record.
+    pub fn add_paper_to_lan_reply(&self, request_id: &str, device_id: &str, status: u16, body: &str) -> Result<(), String> {
+        self.conn
+            .execute_batch("PRAGMA synchronous = NORMAL")
+            .map_err(|e| e.to_string())?;
+        let saved = self.in_transaction(|| self.save_lan_reply(request_id, device_id, status, body));
+        let restored = self.conn.execute_batch("PRAGMA synchronous = FULL").map_err(|e| e.to_string());
+        saved.and(restored)
+    }
+
     // ------------------------------------------------------------- LAN: phone
 
     /// Keep a write for the Server; it goes in `seq` order.
@@ -15514,6 +15541,58 @@ mod tests {
             0x9c, 0x63, 0x60, 0x60, 0x60, 0x00, 0x00, 0x00, 0x04, 0x00, 0x01, 0xf6, 0x17, 0x38,
             0x55, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
         ]
+    }
+
+    /// Ten tablets and the counter writing at once on a disk slow to flush
+    /// (each unit of work holds the books ~80 ms): every write gets in, in
+    /// turn — none is told "database is locked" after the busy wait, though
+    /// all of them together take longer than that wait.
+    #[test]
+    fn slow_writers_on_many_connections_all_get_their_turn() {
+        let home = crate::test_dirs::run_root().join(format!("kumkaj-turns-{}", new_id()));
+        fs::create_dir_all(&home).unwrap();
+        let path = home.join("books.sqlite3");
+        drop(Store::open_path(&path).unwrap());
+        const WRITERS: usize = 11;
+        const EACH: usize = 6;
+        let failures = std::thread::scope(|s| {
+            let handles: Vec<_> = (0..WRITERS)
+                .map(|w| {
+                    let path = &path;
+                    s.spawn(move || {
+                        let store = Store::open_path(path).unwrap();
+                        let mut failed = Vec::new();
+                        for i in 0..EACH {
+                            let done = store.in_transaction(|| {
+                                store
+                                    .conn
+                                    .execute(
+                                        "INSERT INTO meta(key, value) VALUES(?1, 'x')",
+                                        params![format!("turn-{w}-{i}")],
+                                    )
+                                    .map_err(|e| e.to_string())?;
+                                std::thread::sleep(std::time::Duration::from_millis(80));
+                                Ok(())
+                            });
+                            if let Err(e) = done {
+                                failed.push(format!("writer {w} unit {i}: {e}"));
+                            }
+                        }
+                        failed
+                    })
+                })
+                .collect();
+            handles.into_iter().flat_map(|h| h.join().unwrap()).collect::<Vec<_>>()
+        });
+        assert!(failures.is_empty(), "{failures:?}");
+        let store = Store::open_path(&path).unwrap();
+        let written: i64 = store
+            .conn
+            .query_row("SELECT COUNT(*) FROM meta WHERE key LIKE 'turn-%'", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(written as usize, WRITERS * EACH);
+        drop(store);
+        let _ = fs::remove_dir_all(home);
     }
 
     /// Every backup on the one device that holds the books is lost with
