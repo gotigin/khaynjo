@@ -192,6 +192,11 @@ if [[ ! -f "$OUT/account/index.html" ]]; then
   echo "error: missing $OUT/account/index.html" >&2
   exit 1
 fi
+# Google Play links here for account deletion (PLAY_DATA_SAFETY.md).
+if [[ ! -f "$OUT/account/delete/index.html" ]]; then
+  echo "error: missing $OUT/account/delete/index.html" >&2
+  exit 1
+fi
 if [[ ! -f "$OUT/privacy/index.html" ]]; then
   echo "error: privacy page missing after pandoc" >&2
   exit 1

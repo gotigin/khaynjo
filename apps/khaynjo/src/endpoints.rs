@@ -62,6 +62,7 @@ mod side {
     pub const SECURE_TOKEN_BASE: &str = "https://securetoken.googleapis.com/v1";
     pub const CLOUD_API_BASE: &str = "https://api.khaynjo.com";
     pub const ACCOUNT_URL: &str = "https://khaynjo.com/account";
+    pub const ACCOUNT_DELETE_URL: &str = "https://khaynjo.com/account/delete";
     pub const SHOP_URL: &str = "https://khaynjo.com/shop";
     /// Sign-in providers' OAuth endpoints (authorize, token) for the app's
     /// own browser + loopback sign-in (`cloud_auth_inapp`).
@@ -107,6 +108,13 @@ mod side {
         ":",
         env!("KUMKAJ_DEV_SITE_PORT"),
         "/account"
+    );
+    pub const ACCOUNT_DELETE_URL: &str = concat!(
+        "http://",
+        env!("KUMKAJ_DEV_HOST"),
+        ":",
+        env!("KUMKAJ_DEV_SITE_PORT"),
+        "/account/delete"
     );
     pub const SHOP_URL: &str = concat!(
         "http://",
@@ -159,6 +167,13 @@ pub fn cloud_api_base() -> String {
 /// The site's account page (Google and the other sign-in methods).
 pub fn account_url() -> &'static str {
     side::ACCOUNT_URL
+}
+
+/// The site's page to delete the account, or get a deleted one back. It
+/// sells nothing, so the Play build may link to it (Google Play requires a
+/// way to delete the account from the app).
+pub fn account_delete_url() -> &'static str {
+    side::ACCOUNT_DELETE_URL
 }
 
 /// The site's cloud plan shop.
@@ -429,6 +444,7 @@ mod tests {
         assert_eq!(secure_token_base(), "https://securetoken.googleapis.com/v1");
         assert_eq!(side::CLOUD_API_BASE, "https://api.khaynjo.com");
         assert_eq!(account_url(), "https://khaynjo.com/account");
+        assert_eq!(account_delete_url(), "https://khaynjo.com/account/delete");
         assert_eq!(shop_url(), "https://khaynjo.com/shop");
         // BEGIN khaynjo-only
         assert_eq!(graph_host(), "https://graph.facebook.com");

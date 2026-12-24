@@ -1904,7 +1904,8 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 .unwrap_or_default();
             (
                 st.t("settings_sec_cloud"),
-                st.t("settings_cloud_help"),
+                // The ℹ tip also says what Delete or restore account does.
+                format!("{}\n\n{}", st.t("settings_cloud_help"), st.t("cloud_delete_or_restore_help")),
                 linked,
                 st.t("cloud_name_ph"),
                 st.t("cloud_email_ph"),
@@ -1971,6 +1972,10 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             self.ui
                 .widget(cx, ids!(settings_cloud_shop_web))
                 .set_text(cx, &plain_display_text(&on_web));
+        }
+        {
+            let delete = app_state().lock().unwrap().t("cloud_delete_or_restore");
+            self.ui.button(cx, ids!(settings_cloud_delete)).set_text(cx, &delete);
         }
         self.ui
             .button(cx, ids!(settings_cloud_cancel))

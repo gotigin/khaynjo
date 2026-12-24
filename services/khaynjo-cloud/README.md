@@ -82,6 +82,12 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/me` | — | ensure account |
 | GET | `/v1/plans` | — | offer catalog (free / live_cloud / legacy support_only / custom); self-serve checkout is live_cloud only |
 | GET | `/v1/pricing` | — | configure rates (base for 10 GB, ₹ per extra GB, steps; speed is not priced) |
+| GET | `/v1/me/deletion` | — | for the deletion page: the account's shops, `max_keep_days`, `unfinished` (this sign-in's account was deleted but the sign-in was not), `kept` (deleted accounts this verified email may take back) |
+| POST | `/v1/me/delete` | — | delete the account now `{confirm: "DELETE", keep_days}` (fresh sign-in only); answers `data_kept_until`, `recovery_code` (once) — see "Deleting an account" |
+| POST | `/v1/me/deleted/find` | — | the deleted account a `recovery_code` opens |
+| POST | `/v1/me/deleted/restore` | — | `{deleted_account_id, recovery_code?}`: its shops (data, or the paid time left) move to the signed-in account |
+| GET | `/v1/sync/books/{books_id}/claim` | — | may the caller take this shop id: `yours`, `free` (no account holds it), `kept_for_you` (a deleted account of the caller's verified email keeps it: restore first), `taken` |
+| POST | `/v1/me/deleted/purge` | — | `{deleted_account_id, recovery_code?}`: delete its kept data now |
 | GET | `/v1/me/subscription` | — | the account's latest checkout (a template — **not** a shop's entitlement; read that from `/v1/sync/books`) |
 | GET | `/v1/agents/{agent_id}` | — | signed-in lookup: agent type + `allowed_roles` (optional `?books_id=` for already-purchased filter) |
 | POST | `/v1/ops/agents` | — | **ops** (`X-Ops-Token` / `Bearer ops:…` = `KHAYNJO_OPS_TOKEN`): create an internal agent |
@@ -361,6 +367,38 @@ credit already taken off) — and nothing else. A Paddle transaction's
   against `PADDLE_PRODUCT_ID`; a `paddle_price_id` on the `live_cloud` row is
   ignored. Support only may use its fixed price id.
 
+### Deleting an account
+
+The website's `/account/delete` page (the app opens it) deletes an account.
+With a sign-in entered in the last 10 minutes it calls `POST /v1/me/delete`,
+then deletes the Firebase user itself (this service holds no Firebase admin
+key). At once the account row becomes a tombstone: its Firebase id,
+username, email, phone and name are taken off, so the same sign-in only ever
+makes a new, empty account. The person chooses `keep_days`: 0 deletes the
+shops' cloud data now; up to the latest paid year's end (30 days without
+one) keeps it locked until then. An hourly run (`account_delete::run`)
+purges what reached its day: events (sales, staff, sealed PINs, customers,
+settings), photos and their files, devices and leases, WhatsApp sends and the
+shop's link at Wadhu Connect, usage, reminders and shop names. Each step
+deletes what is still there, so a run stopped halfway is finished by the
+next.
+
+Kept for good: the tombstone and its payment records (`billing_checkouts`,
+`billing_events`). Kept while a paid year lasts: a bare shop row and its
+`shop_entitlements` row, the verified email (lower case) and the SHA-256 of
+the recovery code shown once at deletion, so the same person can take the
+remaining time back; when the year ends they go too.
+
+Coming back never happens by itself. `GET /v1/me/deletion` lists, under
+`kept`, deleted accounts whose kept email is the caller's **verified** email;
+a recovery code finds one for anyone holding it. A phone number never
+matches (numbers are given to other people again). `restore` moves the shops,
+their entitlements and devices to the caller's account; the app then finds
+the shop under the account (`GET /v1/sync/books`) and links it again. A
+sign-in whose Firebase user was never deleted (the page closed halfway) is
+recognised by `old_firebase_uid` and answered `unfinished: true`, so the
+page can finish.
+
 ### Error body
 
 Every answer that is not 2xx, from every route, is JSON:
@@ -420,6 +458,9 @@ the client gets `internal` or `gateway`.
 | `transaction_other_account` | 403 | confirm: the transaction's checkout belongs to another account (Paddle is not asked) |
 | `invalid_transaction_id` | 400 | confirm: not a Paddle transaction id (`txn_…`) |
 | `no_subscription` | 404 | `/v1/me/subscription`: the account has no row |
+| `sign_in_again` | 403 | `/v1/me/delete`: the sign-in was entered more than 10 minutes ago; sign in again first |
+| `keep_too_long` | 400 | `/v1/me/delete`: `keep_days` is negative or past the most allowed (the latest paid year's end, or 30 days) |
+| `deleted_account_not_found` | 404 | nothing deleted is kept for this verified email or recovery code (or it was restored or purged already) |
 
 ## AWS deploy
 

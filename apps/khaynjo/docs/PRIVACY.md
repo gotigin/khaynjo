@@ -78,7 +78,8 @@ Data leaves the device only when **you** choose to, for example:
   them encrypted with a key held outside its database and gives them back
   only to the shop's own account. Sign-in passwords' hashes stay on the
   device. The synced books include your customers' names and phone numbers
-  and the menu photos you add. Sign out and unlink stop new sync. Account
+  and the menu photos you add. Sign out and unlink stop new sync; deleting the
+  account (below) removes it. Account
   email / phone / OAuth identity for that login are processed by Firebase
   Auth for Khaynjo (project for khaynjo.com). The cloud emails the account
   about its shop's cloud year (payment received, renewal reminders with a
@@ -89,6 +90,61 @@ Data leaves the device only when **you** choose to, for example:
   numbers.
 
 We do not sell shop data or use it for advertising.
+
+## Deleting your Khaynjo account
+
+You can delete your Khaynjo account at any time, from the app
+(Settings → Khaynjo account → **Delete or restore account**) or on the web at
+[khaynjo.com/account/delete](https://khaynjo.com/account/delete), which works
+without the app. You sign in again just before deleting, to show it is you,
+and type DELETE to confirm.
+
+**What happens at once:** the account is deleted and you can no longer sign in
+with it. Its sign-in (email, phone, Google, Microsoft or GitHub identity at
+Firebase Auth) is removed, the account's email, phone number, name and
+username are taken off our records, and nothing of your shops syncs to the
+cloud any more. Linked tills and devices stop syncing through it, renewal
+emails stop, and the shop's WhatsApp connection stops sending. The shop on
+your own devices is **not** touched: it keeps all its books and works offline
+without an account. We email you a confirmation, if the account had an email.
+
+**Your choice for your shops' cloud data** (sales, menu, photos, staff and
+their PIN hashes, customers and their phone numbers, settings): delete it now,
+or keep it, locked and unused, for a number of days you choose — at most until
+your latest paid cloud year ends, or 30 days if none is running. While kept,
+nobody can read or change it. On the day you chose (or at once, if you chose
+"delete now", or when you come back and choose **Delete it now**) we delete
+it for good: the synced books, every photo file, the devices and leases, the
+WhatsApp sends and the shop's connection at Wadhu Connect, and the shops'
+names.
+
+**Coming back:** signing in again never restores anything by itself. While
+something is kept, create a Khaynjo account with the **same email and confirm
+it**, or use the **recovery code** shown once when you deleted (it is also in
+the confirmation email). You are then asked whether to restore the shop or
+delete it now. A phone number alone is never enough, because numbers are given
+to new people.
+
+**What we keep after deletion, and why:**
+
+- **Payment records** of cloud years you bought (amounts, dates, the shop id
+  paid for, Paddle's transaction and customer ids): kept as long as Indian tax
+  and accounting law requires (at least 8 years). Paddle, the merchant of
+  record, keeps its own invoices and payment details under its own policy.
+- **A paid cloud year still running:** the shop id, the year's end date, your
+  confirmed email (lower case) and a one-way hash of your recovery code, so
+  that you, and nobody else, can take the remaining time back. These go when
+  the paid year ends.
+- A closed account record with no name, email or phone, to which the payment
+  records belong.
+
+**Backups:** the cloud database keeps automatic backups for 7 days, so deleted
+data can remain in a backup for up to 7 days after it is deleted, and is then
+gone. Backups are used only to recover from a failure. Deleted photo files are
+removed at once; no older copies are kept.
+
+Questions, or you can no longer sign in to delete: write to
+[support@gotigin.com](mailto:support@gotigin.com) from the account's email.
 
 ## This policy and the website
 

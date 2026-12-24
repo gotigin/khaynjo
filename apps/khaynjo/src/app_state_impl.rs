@@ -2845,7 +2845,12 @@ impl AppState {
                 &linked,
                 uid,
                 owner_unlocked,
-                cloud_auth::ShopOwnership { account_owns, other_owner },
+                cloud_auth::ShopOwnership {
+                    account_owns,
+                    other_owner,
+                    free: bootstrap.claim.as_deref() == Some("free"),
+                    kept_for_you: bootstrap.claim.as_deref() == Some("kept_for_you"),
+                },
             ),
             books,
         ))
@@ -2884,6 +2889,22 @@ impl AppState {
             .replace("{back}", &self.t("back"))
             .replace("{create}", &self.t("create_new_server"))
             .replace("{restore}", &self.t("setup_cloud_restore"))
+    }
+
+    /// The words for `LockSignIn::RestoreDeletedFirst`: the shop was on an
+    /// account this person deleted, kept for them; restore it on the
+    /// website, then sign in here again.
+    fn restore_deleted_first_line(&self, bootstrap: &cloud_api::CloudBootstrap) -> String {
+        let user = bootstrap
+            .me
+            .email
+            .clone()
+            .or_else(|| bootstrap.session.email.clone())
+            .filter(|e| !e.trim().is_empty())
+            .unwrap_or_else(|| bootstrap.me.username.clone());
+        self.t(cloud_auth::KEY_RESTORE_DELETED_FIRST)
+            .replace("{user}", &user)
+            .replace("{button}", &self.t("cloud_delete_or_restore"))
     }
 
     /// Sign-in `ticket` was answered. Whatever the answer, the typed password

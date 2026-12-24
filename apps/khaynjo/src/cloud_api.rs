@@ -93,6 +93,10 @@ pub struct CloudBootstrap {
     /// the list could not be read. Says whether the open shop is this
     /// account's (`cloud_auth::ShopOwnership::account_owns`).
     pub shops: Option<Vec<CloudShop>>,
+    /// Who may take the open shop's id (`GET /v1/sync/books/{id}/claim`:
+    /// `yours`, `free`, `kept_for_you`, `taken`); `None` when not asked or
+    /// not answered.
+    pub claim: Option<String>,
 }
 
 /// A refusal or failure from the cloud API. `code` is the server's stable
@@ -357,11 +361,25 @@ pub fn ensure_with_session(
     session: AuthSession,
     created_auth: bool,
 ) -> Result<CloudBootstrap, String> {
+    ensure_for_shop(session, created_auth, None)
+}
+
+/// [`ensure_with_session`], also asking who may take the shop `books_id`
+/// (the shop open on this device), for a sign-in on it.
+pub fn ensure_for_shop(
+    session: AuthSession,
+    created_auth: bool,
+    books_id: Option<&str>,
+) -> Result<CloudBootstrap, String> {
     let session = cloud_auth::ensure_fresh_id_token(&session)?;
     let me = fetch_me(&session.id_token)?;
     let plans = fetch_plans(&session.id_token).unwrap_or_default();
     let billing = fetch_billing_config(&session.id_token).ok();
     let shops = sync_list_books(&session.id_token).ok();
+    let claim = books_id
+        .map(str::trim)
+        .filter(|id| !id.is_empty())
+        .and_then(|id| sync_claim(&session.id_token, id).ok());
     Ok(CloudBootstrap {
         session,
         me,
@@ -369,6 +387,7 @@ pub fn ensure_with_session(
         billing,
         created_auth,
         shops,
+        claim,
     })
 }
 
@@ -572,6 +591,19 @@ struct CloudShopList {
 /// shop is listed too, so the till can say why it cannot be restored.
 pub fn sync_list_books(id_token: &str) -> Result<Vec<CloudShop>, CloudError> {
     bearer_get::<CloudShopList>("/v1/sync/books", id_token).map(|l| l.books)
+}
+
+#[derive(Deserialize)]
+struct ClaimAnswer {
+    #[serde(default)]
+    state: String,
+}
+
+/// May the signed-in account take this shop id (`GET …/claim`): `yours`,
+/// `free` (its account was deleted, nothing kept), `kept_for_you` (a deleted
+/// account of the same verified email keeps it), or `taken`.
+pub fn sync_claim(id_token: &str, books_id: &str) -> Result<String, CloudError> {
+    bearer_get::<ClaimAnswer>(&format!("/v1/sync/books/{books_id}/claim"), id_token).map(|a| a.state)
 }
 
 /// This shop's state at the cloud: its plan (`entitlement`, `null` when

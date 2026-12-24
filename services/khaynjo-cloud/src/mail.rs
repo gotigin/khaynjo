@@ -316,6 +316,65 @@ async fn send_ses(cfg: &MailConfig, to: &str, subject: &str, text: &str) -> Resu
     Ok(())
 }
 
+/// To the person who deleted their account: what went, what is kept and
+/// until when, and how to come back.
+fn account_deleted_body(
+    cfg: &MailConfig,
+    kept_until: Option<&str>,
+    paid_until: Option<&str>,
+    recovery_code: Option<&str>,
+) -> (String, String) {
+    let subject = format!("{}: your account is deleted", cfg.product_name);
+    let mut text = format!(
+        "Your {product} account is deleted. You can no longer sign in with it, and nothing of your shops \
+syncs to the cloud any more. The shop on your own devices is not touched.\n\n",
+        product = cfg.product_name
+    );
+    match kept_until {
+        Some(t) => text.push_str(&format!(
+            "As you chose, your shops' cloud data (sales, menu, photos, staff, customers) is kept, locked, \
+until {}. On that day it is deleted for good.\n\n",
+            human_date(t)
+        )),
+        None => text.push_str("As you chose, your shops' cloud data (sales, menu, photos, staff, customers) is deleted now.\n\n"),
+    }
+    if let Some(t) = paid_until {
+        text.push_str(&format!(
+            "Your paid cloud time runs until {}. Until then you can take it back for the same shop.\n\n",
+            human_date(t)
+        ));
+    }
+    if kept_until.is_some() || paid_until.is_some() {
+        text.push_str(&format!(
+            "To come back, create a {product} account again with this email, confirm the email, and open {url}. \
+You will be asked whether to restore the shop or delete it now.\n",
+            product = cfg.product_name,
+            url = cfg.account_url,
+        ));
+        if let Some(code) = recovery_code {
+            text.push_str(&format!("If you no longer have this email, use this recovery code instead: {code}\n"));
+        }
+        text.push('\n');
+    }
+    text.push_str(&format!(
+        "We keep the records of your payments, as the law requires for tax.\n\nDid not ask for this? Write to {support}.\n\n{company}\n",
+        support = cfg.support_to,
+        company = cfg.company_name,
+    ));
+    (subject, text)
+}
+
+pub async fn send_account_deleted(
+    cfg: &MailConfig,
+    to: &str,
+    kept_until: Option<&str>,
+    paid_until: Option<&str>,
+    recovery_code: Option<&str>,
+) -> Result<(), String> {
+    let (subject, text) = account_deleted_body(cfg, kept_until, paid_until, recovery_code);
+    send(cfg, to, &subject, &text).await
+}
+
 pub async fn send_plan_activated(
     cfg: &MailConfig,
     to: &str,
@@ -530,6 +589,18 @@ mod tests {
         assert!(t.contains("21 December 2027") && t.contains("shop?books=b1") && t.contains("loses nothing"), "{t}");
         let (s, _) = renewal_body(&cfg, "b1", None, "2027-12-21T05:30:00+00:00", 1);
         assert!(s.contains("tomorrow"), "{s}");
+    }
+
+    #[test]
+    fn a_deleted_account_is_told_what_is_kept() {
+        let cfg = MailConfig::from_env();
+        let (s, t) = account_deleted_body(&cfg, Some("2027-01-23T10:00:00+00:00"), None, Some("ABCD-EFGH-JKMN-PQRS"));
+        assert!(s.contains("deleted"), "{s}");
+        assert!(t.contains("until 23 January 2027") && t.contains("ABCD-EFGH-JKMN-PQRS") && t.contains("payments"), "{t}");
+        let (_, t) = account_deleted_body(&cfg, None, None, None);
+        assert!(t.contains("deleted now") && !t.contains("To come back"), "{t}");
+        let (_, t) = account_deleted_body(&cfg, None, Some("2027-06-01T00:00:00+00:00"), Some("X"));
+        assert!(t.contains("1 June 2027") && t.contains("To come back"), "{t}");
     }
 
     #[test]

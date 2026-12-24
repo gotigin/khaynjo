@@ -349,6 +349,239 @@ async function waitJson(url, tries) {
   throw new Error(`never ready: ${url}`);
 }
 
+
+// --- Deleting an account and coming back (/account/delete) ---------------
+
+/** Marks an Auth Emulator user's email as confirmed (admin call). */
+async function emuVerify(uid) {
+  const res = await fetch(
+    `${AUTH_EMU}/identitytoolkit.googleapis.com/v1/projects/khaynjo-2b2a2/accounts:update`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer owner" },
+      body: JSON.stringify({ localId: uid, emailVerified: true }),
+    }
+  );
+  return res.ok;
+}
+
+/** Signs whoever is signed in out, then registers `em` on the page. With
+ * `verify`, the email is confirmed and the page's token refreshed. */
+async function freshAccount(page, em, pw, verify) {
+  await page.goto(`${SITE}/account/delete`);
+  await waitIn(page, () => typeof window.__SITE_REGISTER_EMAIL__ === "function", 80);
+  await page.evaluate(async () => {
+    try {
+      await window.__SITE_AUTH__.signOut();
+    } catch {}
+  });
+  const made = await page.evaluate(
+    async (e, p) => {
+      try {
+        const cred = await window.__SITE_REGISTER_EMAIL__(e, p);
+        return { ok: true, uid: cred.user.uid };
+      } catch (err) {
+        return { ok: false, err: String(err?.message || err) };
+      }
+    },
+    em,
+    pw
+  );
+  if (!made.ok) return made;
+  if (verify) {
+    made.verified = await emuVerify(made.uid);
+  }
+  made.token = await page.evaluate(async () => {
+    const u = window.__SITE_AUTH__.currentUser;
+    await u.reload();
+    return u.getIdToken(true);
+  });
+  await page.goto(`${SITE}/account/delete`);
+  await sleep(1200);
+  return made;
+}
+
+/** SHOTS=<dir>: full-page screenshots of the deletion steps, to look at. */
+async function shot(page, name) {
+  if (!process.env.SHOTS) return;
+  const { contentSize } = await page.send("Page.getLayoutMetrics");
+  const shotImg = await page.send("Page.captureScreenshot", {
+    format: "png",
+    captureBeyondViewport: true,
+    clip: { x: 0, y: 0, width: contentSize.width, height: contentSize.height, scale: 1 },
+  });
+  const { writeFileSync } = await import("node:fs");
+  writeFileSync(`${process.env.SHOTS}/${name}.png`, Buffer.from(shotImg.data, "base64"));
+}
+
+async function claimState(token, booksId) {
+  const r = await api("GET", `/v1/sync/books/${booksId}/claim`, { token });
+  return r.json?.state || `${r.status}`;
+}
+
+async function deletionCycle() {
+  const tag = Date.now();
+  const pw = "Test-pass-1234!";
+  const ownerEmail = `realapi-del-${tag}@example.test`;
+  const strangerEmail = `realapi-other-${tag}@example.test`;
+  const shopC = randomUUID();
+  await withBrowser(async ({ page, errors }) => {
+    const owner = await freshAccount(page, ownerEmail, pw, true);
+    assert("deletion: owner account made and confirmed", owner.ok && owner.verified, owner.err || "");
+    const shop = await api("POST", "/v1/sync/books", {
+      token: owner.token,
+      body: { books_id: shopC, display_name: "Delete Me Shop" },
+    });
+    assert("deletion: owner's shop registered", shop.status === 200 || shop.status === 201, `${shop.status}`);
+    await page.goto(`${SITE}/account/delete`);
+    const formShown = await waitIn(page, () => document.getElementById("form-delete")?.hidden === false, 80);
+    assert("deletion: the delete form shows for a fresh sign-in", formShown);
+    const before = await page.evaluate(() => ({
+      shops: document.getElementById("del-shops")?.textContent || "",
+      price: /₹|INR|price|buy/i.test(document.body.innerText),
+      options: [...document.querySelectorAll("#del-keep-days option")].map((o) => o.value),
+    }));
+    assert("deletion: the page lists the shop", before.shops.includes("Delete Me Shop"), before.shops);
+    assert("deletion: the page shows no price or purchase", !before.price);
+    assert("deletion: unpaid account may keep up to 30 days", before.options.at(-1) === "30", before.options.join(","));
+
+    // Typing anything but DELETE is refused.
+    await page.evaluate(() => {
+      document.querySelector('input[name="del-keep"][value="keep"]').click();
+      const sel = document.getElementById("del-keep-days");
+      sel.value = "30";
+      sel.dispatchEvent(new Event("change"));
+      document.getElementById("del-confirm").value = "delete";
+      document.getElementById("btn-delete").click();
+    });
+    await sleep(500);
+    await shot(page, "1-delete-form");
+    const refused = await page.evaluate(() => ({
+      err: document.getElementById("auth-error")?.textContent || "",
+      done: document.getElementById("card-deleted")?.hidden === false,
+    }));
+    assert("deletion: lower-case 'delete' does not delete", !refused.done && /DELETE/.test(refused.err), refused.err);
+
+    await page.evaluate(() => {
+      document.getElementById("del-confirm").value = "DELETE";
+      document.getElementById("btn-delete").click();
+    });
+    const done = await waitIn(page, () => document.getElementById("card-deleted")?.hidden === false, 100);
+    await sleep(1500);
+    const after = await page.evaluate(() => ({
+      summary: document.getElementById("deleted-summary")?.textContent || "",
+      code: document.getElementById("deleted-code")?.textContent || "",
+      ok: document.getElementById("auth-ok")?.textContent || "",
+      user: !!window.__SITE_AUTH__.currentUser,
+    }));
+    assert("deletion: the done card shows", done, JSON.stringify(after));
+    await shot(page, "2-deleted");
+    assert("deletion: recovery code shown once", /^[A-Z0-9-]{16,19}$/.test(after.code.trim()), after.code);
+    assert("deletion: the sign-in itself is removed", /sign-in are deleted/i.test(after.ok) && !after.user, after.ok);
+    const oldLogin = await page.evaluate(
+      async (e, p) => {
+        try {
+          await window.__SITE_SIGN_IN_EMAIL__(e, p);
+          return "signed in";
+        } catch (err) {
+          return String(err?.code || err);
+        }
+      },
+      ownerEmail,
+      pw
+    );
+    assert("deletion: the old password no longer signs in", oldLogin !== "signed in", oldLogin);
+    const oldToken = await api("GET", "/v1/me/deletion", { token: owner.token });
+    assert("deletion: the old token reaches nothing of the shop", (await claimState(owner.token, shopC)) !== "yours", `${oldToken.status}`);
+
+    // A stranger with a confirmed email sees nothing and cannot claim it.
+    const stranger = await freshAccount(page, strangerEmail, pw, true);
+    const strangerView = await page.evaluate(() => document.getElementById("card-kept")?.hidden !== false);
+    assert("deletion: a stranger sees no kept account", stranger.ok && strangerView);
+    assert("deletion: a stranger's claim on the shop is refused", (await claimState(stranger.token, shopC)) === "taken");
+    const strangerRestore = await api("POST", "/v1/me/deleted/find", {
+      token: stranger.token,
+      body: { recovery_code: "AAAA-BBBB-CCCC-DDDD" },
+    });
+    assert("deletion: a guessed recovery code finds nothing", strangerRestore.status === 404, `${strangerRestore.status}`);
+
+    // Same email, not yet confirmed: nothing shows either.
+    const unconfirmed = await freshAccount(page, ownerEmail, pw, false);
+    const unconfirmedView = await page.evaluate(() => document.getElementById("card-kept")?.hidden !== false);
+    assert("deletion: same email unconfirmed sees nothing", unconfirmed.ok && unconfirmedView, unconfirmed.err || "");
+    assert("deletion: unconfirmed claim refused", (await claimState(unconfirmed.token, shopC)) === "taken");
+
+    // Confirmed now: the kept account shows with Restore / Delete it now.
+    await emuVerify(unconfirmed.uid);
+    const back = await page.evaluate(async () => {
+      const u = window.__SITE_AUTH__.currentUser;
+      await u.reload();
+      return u.getIdToken(true);
+    });
+    await page.goto(`${SITE}/account/delete`);
+    const keptShown = await waitIn(page, () => document.getElementById("card-kept")?.hidden === false, 100);
+    const keptText = await page.evaluate(() => document.getElementById("kept-list")?.textContent || "");
+    await shot(page, "3-kept");
+    assert("deletion: returning owner sees the kept shop", keptShown && keptText.includes("Delete Me Shop"), keptText);
+    assert("deletion: the app may relink only after restoring", (await claimState(back, shopC)) === "kept_for_you");
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("#kept-list .btn-primary")][0];
+      btn.click();
+    });
+    await sleep(2000);
+    const restored = await page.evaluate(() => ({
+      ok: document.getElementById("auth-ok")?.textContent || "",
+      kept: document.getElementById("card-kept")?.hidden !== false,
+    }));
+    assert("deletion: Restore my shop says restored", /Restored/.test(restored.ok) && restored.kept, JSON.stringify(restored));
+    assert("deletion: the shop is this account's again", (await claimState(back, shopC)) === "yours");
+    const list = await api("GET", "/v1/sync/books", { token: back });
+    assert("deletion: restored shop listed for the app", JSON.stringify(list.json || "").includes(shopC), `${list.status}`);
+    assert("deletion: stranger still refused after restore", (await claimState(stranger.token, shopC)) === "taken");
+
+    // Delete again, keep 7 days; a new account with another email uses the
+    // recovery code and chooses Delete it now.
+    await page.goto(`${SITE}/account/delete`);
+    await waitIn(page, () => document.getElementById("form-delete")?.hidden === false, 80);
+    await page.evaluate(() => {
+      document.querySelector('input[name="del-keep"][value="keep"]').click();
+      const sel = document.getElementById("del-keep-days");
+      sel.value = "7";
+      sel.dispatchEvent(new Event("change"));
+      document.getElementById("del-confirm").value = "DELETE";
+      document.getElementById("btn-delete").click();
+    });
+    await waitIn(page, () => document.getElementById("card-deleted")?.hidden === false, 100);
+    await sleep(1500);
+    const code2 = (await page.evaluate(() => document.getElementById("deleted-code")?.textContent || "")).trim();
+    assert("deletion: second deletion gives a new code", code2.length >= 16 && code2 !== after.code.trim(), code2);
+    const other = await freshAccount(page, `realapi-code-${tag}@example.test`, pw, true);
+    await page.evaluate((c) => {
+      document.getElementById("del-recovery-code").value = c.toLowerCase().replace(/-/g, " ");
+      document.querySelector("#form-recovery-code button[type=submit]").click();
+    }, code2);
+    const found = await waitIn(page, () => document.getElementById("card-kept")?.hidden === false, 100);
+    assert("deletion: the recovery code (any case, spaces) finds the kept account", found && other.ok);
+    await page.evaluate(() => document.querySelector("#kept-list .btn-ghost").click());
+    await sleep(300);
+    const armed = await page.evaluate(() => document.querySelector("#kept-list .btn-ghost")?.textContent || "");
+    assert("deletion: Delete it now asks a second time", /again/i.test(armed), armed);
+    await page.evaluate(() => document.querySelector("#kept-list .btn-ghost").click());
+    await sleep(2000);
+    await shot(page, "4-purged");
+    const purged = await page.evaluate(() => document.getElementById("auth-ok")?.textContent || "");
+    assert("deletion: Delete it now deletes for good", /Deleted\./.test(purged), purged);
+    assert("deletion: the purged shop id is free again", (await claimState(other.token, shopC)) === "free");
+    const reuse = await api("POST", "/v1/me/deleted/find", { token: other.token, body: { recovery_code: code2 } });
+    assert("deletion: the code finds nothing once deleted", reuse.status === 404, `${reuse.status}`);
+
+    const scriptErrors = errors.filter(
+      (e) => e && !/favicon|ResizeObserver|Failed to load resource|status of 40[0-9]/i.test(e)
+    );
+    assert("deletion: no page script errors", scriptErrors.length === 0, scriptErrors.slice(0, 3).join(" | "));
+  });
+}
+
 async function main() {
   const health = await api("GET", "/healthz");
   assert("API healthz", health.status === 200 && health.json?.ok === true, JSON.stringify(health.json));
@@ -791,6 +1024,8 @@ async function main() {
     );
     assert("no page script errors", scriptErrors.length === 0, scriptErrors.slice(0, 3).join(" | "));
   });
+
+  await deletionCycle();
 
   if (failed) {
     console.log(`REAL-API SITE RUN FAILED (${passed} passed, ${failed} failed)`);

@@ -82,6 +82,14 @@ pub mod code {
     /// Meta refused the message (a number not on WhatsApp, mostly).
     pub const WHATSAPP_REFUSED: &str = "whatsapp_refused";
 
+    // Deleting an account (`account_delete`).
+    /// Deleting needs a sign-in entered in the last 10 minutes.
+    pub const SIGN_IN_AGAIN: &str = "sign_in_again";
+    /// More days to keep than the account may (its latest paid year, or 30).
+    pub const KEEP_TOO_LONG: &str = "keep_too_long";
+    /// Nothing deleted is kept for this verified email or recovery code.
+    pub const DELETED_ACCOUNT_NOT_FOUND: &str = "deleted_account_not_found";
+
     /// Every code there is (the README lists the same set; a test compares).
     #[cfg(test)]
     pub const ALL: &[&str] = &[
@@ -127,6 +135,9 @@ pub mod code {
         WHATSAPP_NOT_CONNECTED,
         WHATSAPP_TEMPLATE_PENDING,
         WHATSAPP_REFUSED,
+        SIGN_IN_AGAIN,
+        KEEP_TOO_LONG,
+        DELETED_ACCOUNT_NOT_FOUND,
     ];
 }
 

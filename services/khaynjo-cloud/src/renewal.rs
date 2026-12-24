@@ -75,6 +75,7 @@ pub async fn check_once(pool: &PgPool, mail: &MailConfig, now: DateTime<Utc>) ->
           AND e.ends_at > $1
           AND e.ends_at <= $1 + make_interval(days => $2)
           AND a.email IS NOT NULL
+          AND a.deleted_at IS NULL
         "#,
     )
     .bind(now)

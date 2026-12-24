@@ -804,7 +804,7 @@ async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Acc
     Ok(crate::house::on_sign_in(&state.house, &claims, account))
 }
 
-fn bearer_token(headers: &HeaderMap) -> Option<String> {
+pub(crate) fn bearer_token(headers: &HeaderMap) -> Option<String> {
     let raw = headers.get(header::AUTHORIZATION)?.to_str().ok()?;
     let token = raw
         .strip_prefix("Bearer ")

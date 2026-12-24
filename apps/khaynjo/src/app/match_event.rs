@@ -1408,6 +1408,19 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(settings_cloud_sign_out)).clicked(actions) {
             self.sign_out_cloud(cx);
         }
+        // Every platform, the Play build too: the page sells nothing.
+        if self.ui.button(cx, ids!(settings_cloud_delete)).clicked(actions) {
+            let link = cloud_auth::account_delete_url();
+            let opening = app_state().lock().unwrap().t("cloud_delete_opening");
+            match cloud_auth::open_url(link) {
+                Ok(()) => self.set_status(cx, opening),
+                Err(e) => {
+                    // No browser here: the link goes on the clipboard.
+                    cx.copy_to_clipboard(link);
+                    self.set_status(cx, format!("{e} {}", cloud_auth::shop_link_copied_status(link)));
+                }
+            }
+        }
         // Phone (SMS code) and Google / Microsoft / GitHub, in the app.
         if self.ui.button(cx, ids!(lock_cloud_phone_send)).clicked(actions)
             || self.ui.button(cx, ids!(settings_cloud_phone_send)).clicked(actions)

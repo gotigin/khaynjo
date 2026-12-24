@@ -13,17 +13,23 @@ not collected. Data passed to a service provider working for us, or sent
 because the user asked for that exact send (a WhatsApp bill), is not
 **shared** in Play's sense.
 
-## Open gap: account deletion (blocks a clean answer)
+## Account deletion
 
 The app lets people **create** a Khaynjo account (email and password,
-`accounts:signUp`), so Play requires both a way to delete the account
-**inside the app** and a **web link** where deletion can be asked for
-(Play policy answer 13327111). Neither exists today: only "Delete cloud
-shop" (Settings → Backup → Cloud copy). Waiting on the owner's choice of
-what deletion removes; then it is built in the app, on khaynjo.com/account
-and in the cloud. Until then the answer to "Can users request that their
-data is deleted?" cannot honestly be Yes, and the deletion URL field has
-nothing to point at.
+`accounts:signUp`), so Play requires deletion **inside the app** and a
+**web link** (Play policy answer 13327111). Both exist since 1.0.11:
+
+- In the app: Settings → Khaynjo account → **Delete or restore account**
+  opens khaynjo.com/account/delete (Play allows an in-app link to the web
+  path). The page shows no price or purchase.
+- On the web, without the app: <https://khaynjo.com/account/delete>.
+
+The account and its sign-in are deleted at once. The person chooses to
+delete the shop's cloud data now or keep it locked until a day they pick
+(at most the end of the latest paid year, 30 days without one). Kept after
+deletion, and disclosed in PRIVACY.md: payment records (law), and while a
+paid year runs the shop id, its end date, the confirmed email and a hash of
+the recovery code. Database backups hold deleted rows up to 7 days.
 
 ## Overview questions
 
@@ -32,8 +38,8 @@ nothing to point at.
 | Does your app collect or share any of the required user data types? | **Yes** |
 | Is all of the user data collected by your app encrypted in transit? | **Yes** (HTTPS / TLS to Khaynjo Cloud, Firebase Auth, Wadhu Connect) |
 | Which of the following methods of account creation does your app support? | **Username and password**, **OAuth** (Google, Microsoft, GitHub) |
-| Delete account URL | **Gap**: to be `https://khaynjo.com/account` once deletion is built |
-| Can users request that some or all of their data is deleted? | **Gap** until deletion is built; then **Yes** |
+| Delete account URL | `https://khaynjo.com/account/delete` |
+| Can users request that some or all of their data is deleted? | **Yes** (account deletion deletes the shop's cloud data too, at once or on the day the person picks) |
 
 ## Data types
 
