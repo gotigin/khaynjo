@@ -19,7 +19,6 @@ impl AppState {
             pending_wallet_paise: 0,
             pending_voucher_code: String::new(),
             pending_voucher_paise: 0,
-            till_wa_bill: true,
             customers: Vec::new(),
             tables: Vec::new(),
             recent_sales: Vec::new(),
@@ -125,6 +124,8 @@ impl AppState {
             kot_edit_kind: print_share::KotSlipKind::Original,
             kot_style_field: print_share::KotStyleField::Area,
             bill_kot_tab_kot: false,
+            bill_kot_tab_wa: false,
+            bill_kot_tab_sms: false,
             kitchen_panel: KitchenPanel::Live,
             bill_slip_draft: print_share::BillSlipFormat::default(),
             bill_style_field: print_share::BillStyleField::Shop,
@@ -165,6 +166,7 @@ impl AppState {
             format_save_timer: Timer::empty(),
             format_save_bill: false,
             format_save_kot: false,
+            format_save_sms: false,
             picking_table: false,
             picking_from_table_id: None,
             sel_menu: None,
@@ -830,8 +832,14 @@ impl AppState {
         let bill = store.bill_slip_format().ok();
         if update_drafts {
             self.kot_slip_draft = kot.clone();
-            if let Some(ref bill) = bill {
-                self.bill_slip_draft = bill.clone();
+            // The bill editor holds the WhatsApp bill while that tab is open.
+            let editor = if self.bill_kot_tab_wa {
+                store.whatsapp_bill_format().ok()
+            } else {
+                bill.clone()
+            };
+            if let Some(editor) = editor {
+                self.bill_slip_draft = editor;
             }
             if let Some(f) = self
                 .printer_draft
@@ -931,6 +939,14 @@ impl AppState {
             self.printer_draft.format_for(print_share::RouteKey::Bill)
         };
         let roll = os_paper::PaperMm { width_mm: print_share::DEFAULT_PAPER_WIDTH_MM, length_mm: 0.0 };
+        // The WhatsApp bill is a PDF on A4 pages, never on a printer's paper.
+        if !kot && self.bill_kot_tab_wa {
+            return PreviewPaper {
+                virtual_paper: os_paper::PaperMm { width_mm: 210.0, length_mm: 297.0 },
+                os_document: true,
+                own: None,
+            };
+        }
         let Some(p) = self.preview_printer(kot) else {
             return PreviewPaper {
                 virtual_paper: roll,
@@ -2640,6 +2656,18 @@ impl AppState {
             parts.join(" "),
             self.money(Money(self.cart.rounded_total().paise() + tax + service))
         )
+    }
+
+    /// This till sends the bill on WhatsApp on Take payment: its last
+    /// choice, kept on this device (on until someone unticks it).
+    fn till_wa_on(&self) -> bool {
+        self.store.as_ref().is_none_or(|s| s.till_whatsapp_bill())
+    }
+
+    /// This till sends the bill as an SMS on Take payment: its last choice,
+    /// kept on this device (off until someone ticks it).
+    fn till_sms_on(&self) -> bool {
+        self.store.as_ref().is_some_and(|s| s.till_sms_bill())
     }
 
     fn t(&self, key: &str) -> String {

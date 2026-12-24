@@ -73,7 +73,7 @@ fn setup_kind_word(st: &AppState, kind: &str) -> String {
 /// The shown name of a field (a setting: its group).
 fn setup_field_word(st: &AppState, kind: &str, field: &str) -> String {
     if kind == "setting" {
-        let group = if field.starts_with("bill_") {
+        let group = if field.starts_with("bill_") || field == "whatsapp_slip_format" || field == "sms_bill_text" {
             "bill"
         } else if field.starts_with("kot_") {
             "kot"

@@ -501,3 +501,29 @@ fn import_and_undo_never_touch_bills_dues_stock_open_orders_or_pins() {
     // The imported dish is archived, not deleted: its bill still points at it.
     assert!(shop.list_products(true).unwrap().iter().any(|p| p.id == masala.id && p.archived));
 }
+
+/// The WhatsApp bill format and the bill SMS text travel with the setup,
+/// like the Bill format; a shop that never set them gets nothing new.
+#[test]
+fn the_whatsapp_bill_format_and_bill_sms_travel_with_the_setup() {
+    let agent = prepared_shop();
+    let mut wa = agent.bill_slip_format().unwrap();
+    wa.header = "WhatsApp copy".into();
+    agent.set_whatsapp_bill_format(Some(&wa)).unwrap();
+    agent.set_sms_bill_text("Thanks from {shop}, bill {bill_no} {total}").unwrap();
+    let file = round_trip(&agent.export_setup(SetupKind::Setup, "Imran (Gotigin)").unwrap());
+
+    let shop = books("bill-messages");
+    let p = plan(&shop, &file, true);
+    let o = owner(&shop);
+    shop.apply_setup(&file, &p, &p.ticked_keys(), false, &o).unwrap();
+    assert!(shop.whatsapp_bill_format_own());
+    assert_eq!(shop.sms_bill_text_own(), "Thanks from {shop}, bill {bill_no} {total}");
+
+    let plain = round_trip(&prepared_shop().export_setup(SetupKind::Setup, "Imran").unwrap());
+    let other = books("bill-messages-none");
+    let p = plan(&other, &plain, true);
+    other.apply_setup(&plain, &p, &p.ticked_keys(), false, &owner(&other)).unwrap();
+    assert!(!other.whatsapp_bill_format_own(), "it follows the bill");
+    assert_eq!(other.sms_bill_text_own(), "");
+}

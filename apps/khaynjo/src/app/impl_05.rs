@@ -270,7 +270,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
             .text()
             .trim()
             .to_string();
-        let (extras, delivery, wa_row, wa_on) = {
+        let (extras, delivery, wa_row, wa_on, sms_row, sms_on) = {
             let st = app_state().lock().unwrap();
             let extras = !st.cart.is_empty();
             let delivery = st.cart.order_type == OrderType::Delivery;
@@ -286,28 +286,35 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
                     .and_then(|s| s.party_whatsapp_choice(id).ok().flatten())
                     == Some(false)
             };
-            let picked_phone = st
-                .selected_customer_id
-                .as_ref()
-                .and_then(|id| st.customers.iter().find(|c| &c.id == id))
-                .is_some_and(|c| !c.phone.trim().is_empty() && !said_no(&c.id));
-            let typed_ok = !typed_phone.is_empty()
+            // The tick shows once WhatsApp is connected, number or not (a
+            // bill without a number is paid as usual and sends nothing),
+            // except for a customer on record as saying no.
+            let picked_no = st.selected_customer_id.as_deref().is_some_and(said_no);
+            let typed_no = !typed_phone.is_empty()
                 && st
                     .store
                     .as_ref()
                     .and_then(|s| s.find_customer_by_phone(&typed_phone).ok().flatten())
-                    .is_none_or(|c| !said_no(&c.id));
-            let wa_row = extras && wa_connected && (picked_phone || typed_ok);
-            (extras, delivery, wa_row, st.till_wa_bill)
+                    .is_some_and(|c| said_no(&c.id));
+            let wa_row = extras && wa_connected && !picked_no && !typed_no;
+            // SMS: once a gateway phone is paired with the shop device.
+            let sms_row = extras && st.store.as_ref().is_some_and(|s| s.sms_bills_on());
+            (extras, delivery, wa_row, st.till_wa_on(), sms_row, st.till_sms_on())
         };
         self.ui.view(cx, ids!(ticket_extras)).set_visible(cx, extras);
         self.ui.view(cx, ids!(till_customer_box)).set_visible(cx, extras);
         // The box, not only the field: the ComboField's frame stays otherwise.
         self.ui.view(cx, ids!(delivery_by_box)).set_visible(cx, delivery);
-        self.ui.view(cx, ids!(till_wa_row)).set_visible(cx, wa_row);
+        self.ui.view(cx, ids!(till_send_row)).set_visible(cx, wa_row || sms_row);
+        self.ui.view(cx, ids!(till_wa_box)).set_visible(cx, wa_row);
+        self.ui.view(cx, ids!(till_sms_box)).set_visible(cx, sms_row);
         if wa_row {
-            self.paint_choice_pair(cx, ids!(till_wa_off), ids!(till_wa_off_on), !wa_on);
-            self.paint_choice_pair(cx, ids!(till_wa_on), ids!(till_wa_on_on), wa_on);
+            self.ui.view(cx, ids!(till_wa_check_on)).set_visible(cx, wa_on);
+            self.ui.view(cx, ids!(till_wa_check_off)).set_visible(cx, !wa_on);
+        }
+        if sms_row {
+            self.ui.view(cx, ids!(till_sms_check_on)).set_visible(cx, sms_on);
+            self.ui.view(cx, ids!(till_sms_check_off)).set_visible(cx, !sms_on);
         }
         if !delivery {
             self.dismiss_if_fields_focused(cx, &[ids!(delivery_by_input)]);

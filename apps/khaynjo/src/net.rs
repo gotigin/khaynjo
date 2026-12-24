@@ -407,6 +407,10 @@ pub struct RemoteSaleRequest {
     /// sends it.
     #[serde(default)]
     pub whatsapp_bill: bool,
+    /// The counter ticked SMS: the shop device queues the bill SMS for its
+    /// gateway phone.
+    #[serde(default)]
+    pub sms_bill: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -2766,6 +2770,9 @@ fn remote_sale(store: &Store, req: &RemoteSaleRequest, actor: &StaffMember) -> R
     {
         let _ = store.whatsapp_bill_after_sale(&sale.id, party);
     }
+    if req.sms_bill {
+        let _ = store.sms_bill_after_sale(&sale.id);
+    }
     Ok(sale)
 }
 
@@ -4152,6 +4159,7 @@ mod tests {
             counter_draft_id: None,
             customer_phone: String::new(),
             whatsapp_bill: false,
+            sms_bill: false,
         })
         .unwrap();
         let draft = cart.to_sale_draft().unwrap();
@@ -4227,6 +4235,7 @@ mod tests {
                 counter_draft_id: None,
                 customer_phone: phone.into(),
                 whatsapp_bill: whatsapp,
+                sms_bill: false,
             })
             .unwrap();
             let headers = [(HEADER_DEVICE, device.as_str()), (HEADER_SESSION, session.as_str()), (HEADER_REQUEST, id)];
@@ -4297,6 +4306,7 @@ mod tests {
                 counter_draft_id: None,
                 customer_phone: String::new(),
                 whatsapp_bill: false,
+                sms_bill: false,
             })
             .unwrap();
             let headers = [(HEADER_DEVICE, device.as_str()), (HEADER_SESSION, session.as_str()), (HEADER_REQUEST, request)];
@@ -5096,6 +5106,7 @@ mod tests {
                                     counter_draft_id: None,
                                     customer_phone: String::new(),
                                     whatsapp_bill: false,
+                                    sms_bill: false,
                                 };
                                 ("/sale", serde_json::to_string(&sale).unwrap())
                             };

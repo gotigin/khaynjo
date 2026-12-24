@@ -137,7 +137,7 @@ const META_ONLY: &str = "r.key IN (
     'pay_methods','payment_qr_key','print_stamp_key','qty_unit_hint','service_charge_bps',
     'show_tax_chrome','show_tax_invoice','show_today_bar','standard_print_em','tax_label',
     'tax_pricing','thousands_sep','time_format','upi_payee','upi_vpa','venue_icon_key',
-    'venue_mode','venue_title')";
+    'venue_mode','venue_title','whatsapp_slip_format','sms_bill_text')";
 
 fn spec(table: &str) -> Option<&'static Spec> {
     SPECS.iter().find(|s| s.table == table)

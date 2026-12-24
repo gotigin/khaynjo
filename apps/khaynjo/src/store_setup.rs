@@ -263,6 +263,8 @@ const SETTING_KEYS: &[&str] = &[
     "ui_nav_order",
     "frequent_days",
     "frequent_limit",
+    "whatsapp_slip_format",
+    "sms_bill_text",
 ];
 
 /// Settings that are photos (in the brand folder).

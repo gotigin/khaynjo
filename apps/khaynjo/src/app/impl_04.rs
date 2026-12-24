@@ -1708,8 +1708,14 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         if panel == Some("selling") {
             self.sync_selling_panel(cx);
         }
-        if panel == Some("bill") && !app_state().lock().unwrap().bill_kot_tab_kot {
-            self.sync_bill_format_ui(cx);
+        if panel == Some("bill") {
+            let (kot, sms) = {
+                let st = app_state().lock().unwrap();
+                (st.bill_kot_tab_kot, st.bill_kot_tab_sms)
+            };
+            if !kot && !sms {
+                self.sync_bill_format_ui(cx);
+            }
         }
         {
             let st = app_state().lock().unwrap();
@@ -2383,8 +2389,15 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         // Heavy section paints only when that section is opened — not on every
         // Settings hub visit or every sync_chrome while Settings is open.
         if panel == Some("bill") {
-            // Fresh open lands on Bill tab (KOT is one tap away).
-            app_state().lock().unwrap().bill_kot_tab_kot = false;
+            // Fresh open lands on Bill tab (KOT is one tap away). An edit
+            // still waiting on the tab left lands where it belongs first.
+            self.flush_format_autosave(cx);
+            {
+                let mut st = app_state().lock().unwrap();
+                st.bill_kot_tab_kot = false;
+                st.bill_kot_tab_wa = false;
+                st.bill_kot_tab_sms = false;
+            }
             // Ends with sync_bill_kot_tabs — a second call here only redrew
             // the same previews again.
             self.fill_bill_format_fields(cx);
@@ -2827,11 +2840,20 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.sync_floor_sections(cx);
     }
 
-    /// Settings → Bill & KOT format: Bill vs KOT tab under the section header.
+    /// Settings → Bill & KOT format: Bill | KOT | WhatsApp tab under the
+    /// section header. WhatsApp is the Bill editor on the WhatsApp bill:
+    /// no printer, no width (always a page), a note on what it is.
     fn sync_bill_kot_tabs(&mut self, cx: &mut Cx) {
-        let (on_kot, lang) = {
+        let (on_kot, on_wa, on_sms, own_wa, lang) = {
             let st = app_state().lock().unwrap();
-            (st.bill_kot_tab_kot, st.locale.language.clone())
+            let own_wa = st.store.as_ref().is_some_and(|s| s.whatsapp_bill_format_own());
+            (
+                st.bill_kot_tab_kot,
+                st.bill_kot_tab_wa,
+                st.bill_kot_tab_sms,
+                own_wa,
+                st.locale.language.clone(),
+            )
         };
         let s = |k: &str| locale::t(&lang, k);
         {
@@ -2842,21 +2864,97 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         for (idle, on, key) in [
             (ids!(bill_kot_tab_bill), ids!(bill_kot_tab_bill_on), "bill_kot_tab_bill"),
             (ids!(bill_kot_tab_kot), ids!(bill_kot_tab_kot_on), "bill_kot_tab_kot"),
+            (ids!(bill_kot_tab_wa), ids!(bill_kot_tab_wa_on), "bill_kot_tab_wa"),
+            (ids!(bill_kot_tab_sms), ids!(bill_kot_tab_sms_on), "bill_kot_tab_sms"),
         ] {
             let t = s(key);
             self.ui.button(cx, idle).set_text(cx, &t);
             self.ui.button(cx, on).set_text(cx, &t);
         }
-        self.paint_choice_pair(cx, ids!(bill_kot_tab_bill), ids!(bill_kot_tab_bill_on), !on_kot);
+        let on_bill = !on_kot && !on_wa && !on_sms;
+        self.paint_choice_pair(cx, ids!(bill_kot_tab_bill), ids!(bill_kot_tab_bill_on), on_bill);
         self.paint_choice_pair(cx, ids!(bill_kot_tab_kot), ids!(bill_kot_tab_kot_on), on_kot);
-        self.ui.view(cx, ids!(bill_format_body)).set_visible(cx, !on_kot);
+        self.paint_choice_pair(cx, ids!(bill_kot_tab_wa), ids!(bill_kot_tab_wa_on), on_wa);
+        self.paint_choice_pair(cx, ids!(bill_kot_tab_sms), ids!(bill_kot_tab_sms_on), on_sms);
+        self.ui.view(cx, ids!(bill_format_body)).set_visible(cx, on_bill || on_wa);
         self.ui.view(cx, ids!(kot_format_body)).set_visible(cx, on_kot);
+        self.ui.view(cx, ids!(sms_format_body)).set_visible(cx, on_sms);
+        self.ui.view(cx, ids!(content_width_block)).set_visible(cx, on_bill || on_kot);
+        self.ui.view(cx, ids!(bill_print_card)).set_visible(cx, !on_wa);
+        self.ui.widget(cx, ids!(bill_format_test)).set_visible(cx, !on_wa);
+        self.ui.view(cx, ids!(bill_paper_block)).set_visible(cx, !on_wa);
+        self.ui.widget(cx, ids!(wa_format_note)).set_visible(cx, on_wa);
+        if on_wa {
+            let note = s("wa_format_note");
+            self.ui
+                .widget(cx, ids!(wa_format_note))
+                .set_text(cx, &plain_display_text(&note));
+        }
+        // "Reset to default" on WhatsApp: the same as the bill again.
+        // Nothing to undo while the WhatsApp bill still follows the bill.
+        self.ui
+            .widget(cx, ids!(bill_format_reset))
+            .set_visible(cx, !on_wa || own_wa);
         self.sync_content_width_ui(cx);
         self.sync_job_drive_ui(cx);
         // After the Bill body is shown. Painting earlier left the script
         // names ("Shop", "Address") on the rows.
-        if !on_kot {
+        if on_bill || on_wa {
             self.sync_bill_format_ui(cx);
+        }
+        if on_sms {
+            self.sync_sms_format_ui(cx, true);
+        }
+    }
+
+    /// After [`Self::load_bill_editor_draft`]: the boxes show the format
+    /// just loaded, never text typed for the other one, and an open line
+    /// that format lacks closes.
+    fn fill_bill_editor_after_load(&mut self, cx: &mut Cx) {
+        self.dismiss_if_fields_focused(
+            cx,
+            &[ids!(bill_field_value), ids!(bill_field_size_input)],
+        );
+        let (text, size) = {
+            let mut st = app_state().lock().unwrap();
+            if let Some(id) = st.bill_custom_id.clone()
+                && st.bill_slip_draft.custom_line_mut(&id).is_none()
+            {
+                st.bill_custom_id = None;
+            }
+            let field = st.bill_style_field;
+            match st.bill_custom_id.clone() {
+                Some(id) => {
+                    let line = st.bill_slip_draft.custom_line_mut(&id).cloned();
+                    line.map(|l| (l.text, l.style.size_em)).unwrap_or_default()
+                }
+                None => (
+                    st.bill_slip_draft.text(field),
+                    st.bill_slip_draft.style(field).size_em,
+                ),
+            }
+        };
+        // Even a box that keeps focus a moment longer holds the new text.
+        self.ui.text_input(cx, ids!(bill_field_value)).set_text(cx, &text);
+        self.ui
+            .text_input(cx, ids!(bill_field_size_input))
+            .set_text(cx, &size.to_string());
+    }
+
+    /// Put the format the open tab edits into the bill editor: the Bill
+    /// format, or the WhatsApp bill format on the WhatsApp tab.
+    fn load_bill_editor_draft(&mut self) {
+        let mut st = app_state().lock().unwrap();
+        let wa = st.bill_kot_tab_wa;
+        let fmt = st.store.as_ref().and_then(|s| {
+            if wa {
+                s.whatsapp_bill_format().ok()
+            } else {
+                s.bill_slip_format().ok()
+            }
+        });
+        if let Some(fmt) = fmt {
+            st.bill_slip_draft = fmt;
         }
     }
 
@@ -3196,8 +3294,19 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         st.format_save_timer = cx.start_timeout(FORMAT_AUTOSAVE_SECS);
     }
 
+    /// The SMS text changed: written with the formats' timer.
+    fn schedule_sms_autosave(&mut self, cx: &mut Cx) {
+        app_state().lock().unwrap().format_save_sms = true;
+        self.schedule_format_autosave(cx, false, false);
+    }
+
     /// Write whatever Bill & KOT format edits are still waiting.
     fn flush_format_autosave(&mut self, cx: &mut Cx) {
+        if std::mem::take(&mut app_state().lock().unwrap().format_save_sms)
+            && let Err(e) = self.save_sms_bill_text(cx)
+        {
+            self.set_status(cx, e);
+        }
         let (bill, kot) = {
             let mut st = app_state().lock().unwrap();
             if !st.format_save_timer.is_empty() {
@@ -3224,6 +3333,83 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
     }
 
+    /// The SMS tab's text as the shop's bill SMS. The ready-made text left
+    /// as it is stays the ready-made one (it follows the shop's language).
+    fn save_sms_bill_text(&mut self, cx: &mut Cx) -> Result<(), String> {
+        let typed = self.ui.text_input(cx, ids!(sms_text_input)).text();
+        let mut st = app_state().lock().unwrap();
+        let ready = st.store.as_ref().map(|s| s.sms_bill_ready_made()).unwrap_or_default();
+        let text = if typed.trim() == ready.trim() { String::new() } else { typed.trim().to_string() };
+        st.books_op_light(BooksOp::SetSmsBillText { text })?;
+        Ok(())
+    }
+
+    /// SMS tab: the note, the text (the shop's own or the ready-made one),
+    /// its preview with sample values, and how many SMS a bill uses.
+    /// `fill`: put the saved text in the box (opening the tab, a reset).
+    fn sync_sms_format_ui(&mut self, cx: &mut Cx, fill: bool) {
+        let (paired, saved, ready_made, shop, today, total, lang) = {
+            let st = app_state().lock().unwrap();
+            let Some(store) = st.store.as_ref() else { return };
+            let fiscal = store.fiscal_settings().unwrap_or_default();
+            let currency = store.locale_settings().map(|l| l.currency).unwrap_or_default();
+            (
+                store.sms_bills_on(),
+                store.sms_bill_text(),
+                store.sms_bill_ready_made(),
+                store.venue_title().unwrap_or_default(),
+                fiscal.format_date(&chrono::Local::now().to_rfc3339()),
+                crate::domain::Money(54_000).format_localized(&currency, &fiscal),
+                st.locale.language.clone(),
+            )
+        };
+        let s = |k: &str| locale::t(&lang, k);
+        let input = self.ui.text_input(cx, ids!(sms_text_input));
+        input.set_empty_text(cx, s("sms_format_ph"));
+        if fill {
+            input.set_text(cx, &saved);
+        }
+        let text = input.text();
+        self.ui
+            .widget(cx, ids!(sms_format_note))
+            .set_text(cx, &plain_display_text(&s("sms_format_note")));
+        self.ui.widget(cx, ids!(sms_no_gateway)).set_visible(cx, !paired);
+        if !paired {
+            self.ui
+                .widget(cx, ids!(sms_no_gateway))
+                .set_text(cx, &plain_display_text(&s("sms_no_gateway")));
+        }
+        for (id, key) in [
+            (ids!(sms_field_shop), "kot_show_shop"),
+            (ids!(sms_field_bill_no), "bw_bill_no"),
+            (ids!(sms_field_total), "total"),
+            (ids!(sms_field_date), "bw_date"),
+        ] {
+            self.ui.button(cx, id).set_text(cx, &s(key));
+        }
+        // The box holding the ready-made text is saved as "" (`save_sms_bill_text`).
+        let total = crate::store::sms_bill::sms_total(&total, text.trim() == ready_made.trim());
+        let sample = crate::store::sms_bill::fill_sms_text(
+            &text,
+            &crate::store::sms_bill::SmsBillValues {
+                shop: &shop,
+                bill_no: "INV-0124",
+                total: &total,
+                date: &today,
+            },
+        );
+        self.ui.widget(cx, ids!(sms_preview)).set_text(cx, &sample);
+        let count = crate::notify::sms_count(&sample);
+        let line = s("sms_count_line")
+            .replace("{n}", &count.parts.to_string())
+            .replace("{used}", &count.used.to_string())
+            .replace("{per}", &count.per_sms.to_string());
+        self.ui
+            .widget(cx, ids!(sms_count))
+            .set_text(cx, &plain_display_text(&line));
+        self.ui.button(cx, ids!(sms_format_reset)).set_text(cx, &s("reset_bill_format"));
+    }
+
     /// The bill draft as the shop's bill format (header, FSSAI, footer, UPI,
     /// line styles, print size).
     fn save_bill_format(&mut self, cx: &mut Cx) -> Result<(), String> {
@@ -3231,6 +3417,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.read_bill_editor_into_draft(cx);
         let mut st = app_state().lock().unwrap();
         let fmt = st.bill_slip_draft.clone().clamped();
+        let on_wa = st.bill_kot_tab_wa;
         let (cur_vpa, cur_payee) = match st.store.as_ref() {
             Some(store) => (
                 store.upi_vpa().unwrap_or_default(),
@@ -3240,6 +3427,15 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         };
         let upi_vpa = (fmt.upi_vpa.trim() != cur_vpa.trim()).then(|| fmt.upi_vpa.clone());
         let upi_payee = (fmt.upi_payee.trim() != cur_payee.trim()).then(|| fmt.upi_payee.clone());
+        if on_wa {
+            // The WhatsApp bill: its own format, no printer settings.
+            st.books_op_light(BooksOp::SetWhatsAppFormat {
+                styles: fmt.to_json(),
+                upi_vpa,
+                upi_payee,
+            })?;
+            return Ok(());
+        }
         let em = fmt.style(print_share::BillStyleField::Items).size_em as f32;
         st.printer_draft.set_standard_em(em);
         st.books_op_light(BooksOp::SetBillFormat {
@@ -3552,7 +3748,8 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         let shown = {
             let st = app_state().lock().unwrap();
             let open = matches!(st.screen, Screen::Settings) && st.settings_panel == Some("bill");
-            open.then_some(usize::from(st.bill_kot_tab_kot))
+            // The SMS tab has no slip preview to line up.
+            (open && !st.bill_kot_tab_sms).then_some(usize::from(st.bill_kot_tab_kot))
         };
         let Some(shown) = shown else {
             return;

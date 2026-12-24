@@ -1594,7 +1594,8 @@ impl MatchEvent for App {
             app_state().lock().unwrap().cart.delivery_by = typed_delivery;
             enum Pending {
                 // `whatsapp`: send the bill on WhatsApp now.
-                Local { sale_id: String, snack: String, whatsapp: bool },
+                // `sms_waits`: the bill SMS waits for a phone that is not answering.
+                Local { sale_id: String, snack: String, whatsapp: bool, sms_waits: bool },
                 // A ₹0 table closed with no sale (all NC, or dishes at ₹0).
                 Closed { msg: String },
                 // Saved on this device, on its way to the counter.
@@ -1882,9 +1883,9 @@ impl MatchEvent for App {
                         customer_phone: typed_phone.trim().to_string(),
                         // The shop device checks the number, the customer's
                         // answer on record and the connection, then sends.
-                        whatsapp_bill: st.till_wa_bill,
+                        whatsapp_bill: st.till_wa_on(),
+                        sms_bill: st.till_sms_on(),
                     };
-                    st.till_wa_bill = true;
                     // Saved on this device first, then sent: a Wi‑Fi drop
                     // delays the bill, it never loses it.
                     let place = table_name.unwrap_or_else(|| "counter".into());
@@ -1955,19 +1956,28 @@ impl MatchEvent for App {
                 // is connected and the customer has a phone. Giving the number
                 // for this bill is consent when none is on record; a customer
                 // who said no on Parties stays no and gets nothing.
-                let whatsapp = st.till_wa_bill
+                let whatsapp = st.till_wa_on()
                     && customer_id.as_deref().is_some_and(|id| {
                         st.store
                             .as_ref()
                             .and_then(|s| s.whatsapp_bill_after_sale(&sale.id, id).ok())
                             .unwrap_or(false)
                     });
-                st.till_wa_bill = true;
+                // The bill SMS waits for the gateway phone; the payment is
+                // done whatever the phone does. One that has not been
+                // answering is said at once, so the counter knows.
+                let sms_waits = st.till_sms_on()
+                    && st.store.as_ref().is_some_and(|s| {
+                        s.sms_bill_after_sale(&sale.id)
+                            == Ok(crate::store::sms_bill::SmsBillOutcome::Queued)
+                            && crate::sms_gateway::view(s.db_path()).trouble.is_some()
+                    });
                 st.reload_all()?;
                 Ok(Pending::Local {
                     sale_id: sale.id,
                     snack,
                     whatsapp,
+                    sms_waits,
                 })
             })();
             let result = match pending {
@@ -1977,7 +1987,8 @@ impl MatchEvent for App {
                     sale_id,
                     snack,
                     whatsapp,
-                }) => Ok(Some((sale_id, snack, whatsapp))),
+                    sms_waits,
+                }) => Ok(Some((sale_id, snack, whatsapp, sms_waits))),
                 Ok(Pending::Queued) => Ok(None),
             };
             self.end_pay();
@@ -1997,7 +2008,13 @@ impl MatchEvent for App {
                         self.ui.text_input(cx, id).set_text(cx, "");
                     }
                     match done {
-                        Some((sale_id, snack, whatsapp)) => {
+                        Some((sale_id, snack, whatsapp, sms_waits)) => {
+                            let snack = if sms_waits {
+                                let note = app_state().lock().unwrap().t("sms_bill_waits");
+                                format!("{snack} · {note}")
+                            } else {
+                                snack
+                            };
                             self.show_undo_snackbar(cx, sale_id.clone(), snack);
                             if whatsapp {
                                 self.send_due_whatsapp_bills(cx, false);
@@ -2086,16 +2103,31 @@ impl MatchEvent for App {
             // The WhatsApp choice shows once there is a number.
             self.paint_ticket_extras(cx);
         }
-        for (button, on) in [
-            (ids!(till_wa_on), true),
-            (ids!(till_wa_on_on), true),
-            (ids!(till_wa_off), false),
-            (ids!(till_wa_off_on), false),
-        ] {
-            if self.ui.button(cx, button).clicked(actions) {
-                app_state().lock().unwrap().till_wa_bill = on;
-                self.paint_ticket_extras(cx);
+        if self.ui.button(cx, ids!(till_sms_hit)).clicked(actions) {
+            // Kept on this device, like the WhatsApp tick.
+            let failed = {
+                let st = app_state().lock().unwrap();
+                let on = !st.till_sms_on();
+                st.store.as_ref().and_then(|s| s.set_till_sms_bill(on).err())
+            };
+            if let Some(e) = failed {
+                self.set_status(cx, e);
             }
+            self.paint_ticket_extras(cx);
+            self.ui.redraw(cx);
+        }
+        if self.ui.button(cx, ids!(till_wa_hit)).clicked(actions) {
+            // Kept on this device: the next bills start with the same choice.
+            let failed = {
+                let st = app_state().lock().unwrap();
+                let on = !st.till_wa_on();
+                st.store.as_ref().and_then(|s| s.set_till_whatsapp_bill(on).err())
+            };
+            if let Some(e) = failed {
+                self.set_status(cx, e);
+            }
+            self.paint_ticket_extras(cx);
+            self.ui.redraw(cx);
         }
         if self.ui.button(cx, ids!(customer_clear)).clicked(actions) {
             self.ui.text_input(cx, ids!(customer_name_input)).set_text(cx, "");
@@ -6259,7 +6291,36 @@ impl MatchEvent for App {
                     });
             }
         }
-        if self.ui.button(cx, ids!(bill_format_reset)).clicked(actions) {
+        if self.ui.button(cx, ids!(bill_format_reset)).clicked(actions)
+            && app_state().lock().unwrap().bill_kot_tab_wa
+        {
+            // WhatsApp tab: "Same as the bill" — its own format goes and the
+            // WhatsApp bill follows the Bill format again.
+            {
+                // An edit still waiting would otherwise land after the reset.
+                let mut st = app_state().lock().unwrap();
+                st.format_save_bill = false;
+            }
+            let result = {
+                let mut st = app_state().lock().unwrap();
+                st.books_op(BooksOp::SetWhatsAppFormat {
+                    styles: String::new(),
+                    upi_vpa: None,
+                    upi_payee: None,
+                })
+                .map(|_| st.t("wa_format_reset_done"))
+            };
+            match result {
+                Ok(msg) => {
+                    self.load_bill_editor_draft();
+                    self.fill_bill_editor_after_load(cx);
+                    self.sync_bill_kot_tabs(cx);
+                    self.set_status(cx, msg);
+                }
+                Err(e) => self.set_status(cx, e),
+            }
+            self.sync_chrome(cx);
+        } else if self.ui.button(cx, ids!(bill_format_reset)).clicked(actions) {
             // Layout/typography back to product default; keep shop address + UPI text.
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
@@ -6300,17 +6361,16 @@ impl MatchEvent for App {
             }
             self.sync_chrome(cx);
         }
-        // Bill & KOT format — Bill | KOT tabs under the section header.
+        // Bill & KOT format — Bill | KOT | WhatsApp tabs under the section header.
         {
-            let mut tab_changed = false;
+            let mut tab = None;
             if self.choice_chip_clicked(
                 cx,
                 actions,
                 ids!(bill_kot_tab_bill),
                 ids!(bill_kot_tab_bill_on),
             ) {
-                app_state().lock().unwrap().bill_kot_tab_kot = false;
-                tab_changed = true;
+                tab = Some((false, false, false));
             }
             if self.choice_chip_clicked(
                 cx,
@@ -6318,15 +6378,86 @@ impl MatchEvent for App {
                 ids!(bill_kot_tab_kot),
                 ids!(bill_kot_tab_kot_on),
             ) {
-                app_state().lock().unwrap().bill_kot_tab_kot = true;
-                tab_changed = true;
+                tab = Some((true, false, false));
             }
-            if tab_changed {
-                // What was typed on the tab left is written now, not later.
+            if self.choice_chip_clicked(
+                cx,
+                actions,
+                ids!(bill_kot_tab_wa),
+                ids!(bill_kot_tab_wa_on),
+            ) {
+                tab = Some((false, true, false));
+            }
+            if self.choice_chip_clicked(
+                cx,
+                actions,
+                ids!(bill_kot_tab_sms),
+                ids!(bill_kot_tab_sms_on),
+            ) {
+                tab = Some((false, false, true));
+            }
+            if let Some((kot, wa, sms)) = tab {
+                // What was typed on the tab left is written now, to the
+                // format it was typed for, before the editor changes hands.
                 self.flush_format_autosave(cx);
+                let was_wa = {
+                    let mut st = app_state().lock().unwrap();
+                    let was_wa = st.bill_kot_tab_wa;
+                    st.bill_kot_tab_kot = kot;
+                    st.bill_kot_tab_wa = wa;
+                    st.bill_kot_tab_sms = sms;
+                    was_wa
+                };
+                // Bill ↔ WhatsApp: the bill editor takes the other format.
+                if was_wa != wa {
+                    self.load_bill_editor_draft();
+                    self.fill_bill_editor_after_load(cx);
+                }
                 self.sync_bill_kot_tabs(cx);
                 self.ui.redraw(cx);
             }
+        }
+        // SMS tab: the text saves itself like the formats; the preview and
+        // the SMS count follow each key.
+        if self.ui.text_input(cx, ids!(sms_text_input)).changed(actions).is_some() {
+            self.sync_sms_format_ui(cx, false);
+            self.schedule_sms_autosave(cx);
+        }
+        for (id, field) in [
+            (ids!(sms_field_shop), "{shop}"),
+            (ids!(sms_field_bill_no), "{bill_no}"),
+            (ids!(sms_field_total), "{total}"),
+            (ids!(sms_field_date), "{date}"),
+        ] {
+            if self.ui.button(cx, id).clicked(actions) {
+                let input = self.ui.text_input(cx, ids!(sms_text_input));
+                let text = input.text();
+                let joined = if text.is_empty() || text.ends_with(' ') {
+                    format!("{text}{field}")
+                } else {
+                    format!("{text} {field}")
+                };
+                input.set_text(cx, &joined);
+                self.sync_sms_format_ui(cx, false);
+                self.schedule_sms_autosave(cx);
+                self.ui.redraw(cx);
+            }
+        }
+        if self.ui.button(cx, ids!(sms_format_reset)).clicked(actions) {
+            let result = {
+                let mut st = app_state().lock().unwrap();
+                st.format_save_sms = false;
+                st.books_op(BooksOp::SetSmsBillText { text: String::new() })
+                    .map(|_| st.t("sms_format_reset_done"))
+            };
+            match result {
+                Ok(msg) => {
+                    self.sync_sms_format_ui(cx, true);
+                    self.set_status(cx, msg);
+                }
+                Err(e) => self.set_status(cx, e),
+            }
+            self.ui.redraw(cx);
         }
         // Kitchen — Live | Recall | Stations (mutually exclusive panels).
         {
