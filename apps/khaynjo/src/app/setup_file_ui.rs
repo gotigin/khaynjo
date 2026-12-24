@@ -175,16 +175,19 @@ fn setup_review_rows(st: &AppState, review: &SetupReview) -> (Vec<String>, Vec<S
         // The app's mark for "chosen" (✓), as in its other lists.
         let tick = if review.ticked.contains(&c.key) { "✓ " } else { "" };
         let warn = if c.sensitive { "⚠ " } else { "" };
+        // Old value first, new value last, read in the language's direction:
+        // in right-to-left text "→" would show the change backwards.
+        let arrow = if locale::is_rtl(&st.locale.language) { "←" } else { "→" };
         let what = match &c.action {
             ChangeAction::Add => st.t("setup_line_add"),
             ChangeAction::Remove => st.t("setup_line_remove"),
             ChangeAction::Field { field, old, new, .. } if c.kind == "setting" => format!(
-                "{} → {}",
+                "{} {arrow} {}",
                 setup_value_text(st, &rec.label, old),
                 setup_value_text(st, &rec.label, new)
             ),
             ChangeAction::Field { field, old, new, .. } => format!(
-                "{}: {} → {}",
+                "{}: {} {arrow} {}",
                 setup_field_word(st, &c.kind, field),
                 setup_value_text(st, field, old),
                 setup_value_text(st, field, new)
