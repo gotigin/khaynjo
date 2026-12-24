@@ -18,10 +18,9 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
 
 1. **Owner** merges the open work: PR 61 (setup files, PIN backup), the
    WhatsApp and SMS bill options PR, this release-texts PR, and the account
-   deletion PR (Play requires it). Decided 2026-12-24: deleting starts a
-   30-day period to undo, then the account is deleted for good; only payment
-   and paid-year records are kept. Built in its own thread (app, cloud,
-   website, privacy and terms). Then update `PLAY_DATA_SAFETY.md`.
+   deletion PR (Play requires it; built on branch
+   `claude/project-thread-pay7uc`: cloud migration 0023, khaynjo.com/account/delete,
+   Settings → Khaynjo account → Delete or restore account).
 2. **Agent** re-reads the release texts against the merged tree (listing,
    notes, Data safety, privacy page) and fixes any drift.
 3. **Agent**, on the merged `pre-production`:
@@ -67,7 +66,7 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
    protection, alarms). Fix what it flags first; the owner chooses.
 10. **Agent via Remote Control**: cloud image from `main` (docker build, ECR
     push, new task definition, as for rev 17). New migrations since the live
-    image: 0021 (Paddle customer), 0022 (renewal reminders). Paddle webhook
+    image: 0021 (Paddle customer), 0022 (renewal reminders), 0023 (account deletion). Paddle webhook
     IP check is on by default. Write down the rollback revision.
 11. **Owner** (or agent via RC, owner approves): once, after that image is
     live: `services/khaynjo-cloud/scripts/live-billing-flip.sh pins --cluster
@@ -85,7 +84,8 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
 14. **Owner**, Play Console: upload the bundle + `native-debug-symbols.zip` +
     `mapping.txt`, release notes, **Managed publishing on** (held). Same
     visit: Data safety (answers in `PLAY_DATA_SAFETY.md`, including the
-    account deletion URL), full description.
+    account deletion URL `https://khaynjo.com/account/delete`; Play Console →
+    App content → Data deletion asks for the same URL), full description.
 15. **Owner**, Partner Center: upload the MSIX, What's new, description,
     **manual publish** (held until certification passes).
 16. **Owner**: when both stores have passed review, publish both.

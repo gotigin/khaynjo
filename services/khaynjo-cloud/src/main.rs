@@ -2,6 +2,7 @@
 //! Own Postgres; clients never talk to the DB. Firebase Auth: `khaynjo-2b2a2`.
 //! Paddle ops: Chrome profile **MEARAJ (Gotigin)**.
 
+mod account_delete;
 mod agents;
 mod api;
 mod auth;
@@ -169,6 +170,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         photos,
     });
 
+    // Deleted accounts: kept data is purged on its day, and what is left
+    // for a paid year goes when the year ends.
+    tokio::spawn(account_delete::run(state.clone()));
+
     let app = app(state).layer(cors);
 
     let addr: SocketAddr = format!("{host}:{port}").parse()?;
@@ -186,6 +191,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 fn app(state: Arc<AppState>) -> Router {
     Router::new()
         .merge(routes::router())
+        .merge(account_delete::router())
         .merge(sync::router())
         .merge(photos::router())
         .merge(clear::router())

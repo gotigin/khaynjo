@@ -36,6 +36,8 @@ struct Api {
     base: String,
     pool: PgPool,
     http: reqwest::Client,
+    /// The service's own state, for running its background passes by hand.
+    state: Arc<AppState>,
 }
 
 /// What came back: the status and the body as sent.
@@ -93,6 +95,7 @@ impl Api {
         });
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
+        let kept = state.clone();
         tokio::spawn(async move {
             // As `main` serves it: the connection's own address is known.
             let app = crate::app(state).into_make_service_with_connect_info::<std::net::SocketAddr>();
@@ -102,6 +105,7 @@ impl Api {
             base,
             pool,
             http: reqwest::Client::builder().no_proxy().build().unwrap(),
+            state: kept,
         }
     }
 
@@ -117,6 +121,25 @@ impl Api {
         }
         let res = req.send().await.unwrap();
         (res.status().as_u16(), res.text().await.unwrap())
+    }
+
+    /// With a dev token as given (`uid:email[:unverified][:stale]`).
+    async fn send_as(&self, method: &str, path: &str, token: &str, body: Option<Value>) -> Got {
+        let mut req = self
+            .http
+            .request(method.parse().unwrap(), format!("{}{path}", self.base))
+            .header("Authorization", format!("Bearer dev:{token}"));
+        if let Some(body) = body {
+            req = req.json(&body);
+        }
+        let res = req.send().await.unwrap();
+        (res.status().as_u16(), res.text().await.unwrap())
+    }
+
+    async fn ok_as(&self, method: &str, path: &str, token: &str, body: Option<Value>) -> Value {
+        let (status, text) = self.send_as(method, path, token, body).await;
+        assert!((200..300).contains(&status), "{method} {path} as {token}: {status} {text}");
+        serde_json::from_str(&text).unwrap()
     }
 
     /// Ops routes: `X-Ops-Token: test-ops-token` (or whatever `start_ops` set).
@@ -156,6 +179,11 @@ impl Api {
         let (status, text) = self.send(method, path, Some(who), body).await;
         assert!((200..300).contains(&status), "{method} {path}: {status} {text}");
         serde_json::from_str(&text).unwrap_or_else(|_| panic!("{method} {path}: not JSON: {text}"))
+    }
+
+    async fn account_id_as(&self, token: &str) -> Uuid {
+        let me = self.ok_as("GET", "/v1/me", token, None).await;
+        Uuid::parse_str(me["account_id"].as_str().unwrap()).unwrap()
     }
 
     async fn account_id(&self, who: &str) -> Uuid {
@@ -3233,4 +3261,304 @@ async fn pg_paddle_webhook_only_from_paddle_ips() {
     let got = webhook_from(&api, secret, "203.0.113.9", &event()).await;
     assert_eq!(got.0, 200, "gate off: {}", got.1);
     assert_eq!(off_asked.load(Ordering::SeqCst), 0);
+}
+
+
+/// How many rows of a shop each kept table holds: events, devices, photos,
+/// WhatsApp sends, usage.
+async fn shop_rows(api: &Api, shop: Uuid) -> (i64, i64, i64, i64, i64) {
+    let n = |sql: &'static str| async move {
+        sqlx::query_scalar::<_, i64>(sql).bind(shop).fetch_one(&api.pool).await.unwrap()
+    };
+    (
+        n("SELECT count(*) FROM book_events WHERE books_id = $1").await,
+        n("SELECT count(*) FROM devices WHERE books_id = $1").await,
+        n("SELECT count(*) FROM shop_photos WHERE books_id = $1").await,
+        n("SELECT count(*) FROM whatsapp_sends WHERE books_id = $1").await,
+        n("SELECT count(*) FROM shop_usage WHERE books_id = $1").await,
+    )
+}
+
+async fn books_row(api: &Api, shop: Uuid) -> Option<(Uuid, Option<String>)> {
+    sqlx::query_as("SELECT account_id, display_name FROM books WHERE books_id = $1")
+        .bind(shop)
+        .fetch_optional(&api.pool)
+        .await
+        .unwrap()
+}
+
+/// A shop with a paid year, a device, sales, a photo, a WhatsApp send and
+/// a linked number, and a second shop with nothing paid.
+async fn full_shops(api: &Api, token: &str, connect: &Arc<Mutex<ConnectSeen>>) -> (Uuid, Uuid, Uuid) {
+    let paid = Uuid::new_v4();
+    let got = api.send_as("POST", "/v1/sync/books", token, Some(json!({ "books_id": paid, "display_name": "Rani Stores" }))).await;
+    assert_eq!(got.0, 201, "{}", got.1);
+    let account: Uuid = Uuid::parse_str(api.ok_as("GET", "/v1/me", token, None).await["account_id"].as_str().unwrap()).unwrap();
+    let mut conn = api.pool.acquire().await.unwrap();
+    db::upsert_shop_entitlement(
+        &mut conn,
+        paid,
+        account,
+        "live_cloud",
+        "mock",
+        None,
+        None,
+        Utc::now() - Duration::days(165),
+        Utc::now() + Duration::days(200),
+        Some(10),
+        Some(2.5),
+        true,
+        Some(500000),
+    )
+    .await
+    .unwrap();
+    drop(conn);
+    let b = format!("/v1/sync/books/{paid}");
+    let dev = Uuid::new_v4();
+    api.ok_as("POST", &format!("{b}/devices"), token, Some(json!({ "device_id": dev }))).await;
+    api.ok_as("POST", &format!("{b}/push"), token, Some(json!({ "device_id": dev, "events": [sale(1), sale(2)] }))).await;
+    let res = api
+        .http
+        .put(format!("{}{b}/photos/item/p1.webp?device_id={dev}", api.base))
+        .header("Authorization", format!("Bearer dev:{token}"))
+        .body(webp(1_000))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(res.status().as_u16(), 200);
+    sqlx::query("INSERT INTO whatsapp_sends (send_id, books_id, request_id, kind, to_addr, status) VALUES ($1, $2, 'r1', 'bill', '919800011111', 'sent')")
+        .bind(Uuid::new_v4())
+        .bind(paid)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    connect.lock().unwrap().connected.insert(paid.to_string());
+    let unpaid = Uuid::new_v4();
+    let got = api.send_as("POST", "/v1/sync/books", token, Some(json!({ "books_id": unpaid, "display_name": "Chai Corner" }))).await;
+    assert_eq!(got.0, 201, "{}", got.1);
+    (paid, unpaid, dev)
+}
+
+/// Account deletion end to end (owner decisions 2026-12-24): the account is
+/// closed at once, the data is kept only for the days chosen, the same
+/// person (verified email or recovery code) can take it back, nobody else
+/// can, and the purge removes everything but payment records and a paid
+/// year still running.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_account_deletion_keeps_only_what_was_chosen_and_returns_to_the_same_person() {
+    let (connect, seen) = stand_in_connect().await;
+    let api = &Api::start_connect(MOCK_BILLING, &connect).await;
+    let me = someone("deleter");
+    let email = format!("{me}@example.test");
+    let first = format!("{me}:{email}");
+    let (paid, unpaid, dev) = full_shops(api, &first, &seen).await;
+    let old_account = api.account_id_as(&first).await;
+
+    // What the page shows: both shops, kept at most until the paid year ends.
+    let view = api.ok_as("GET", "/v1/me/deletion", &first, None).await;
+    assert_eq!(view["shops"].as_array().unwrap().len(), 2, "{view}");
+    let max = view["max_keep_days"].as_i64().unwrap();
+    assert!((199..=200).contains(&max), "{view}");
+    assert_eq!(view["unfinished"], json!(false));
+
+    // Refused: an old sign-in, no typed DELETE, more days than allowed.
+    let del = |keep: i64| json!({ "confirm": "DELETE", "keep_days": keep });
+    refused("stale", api.send_as("POST", "/v1/me/delete", &format!("{first}:stale"), Some(del(5))).await, 403, "sign_in_again");
+    refused("no confirm", api.send_as("POST", "/v1/me/delete", &first, Some(json!({ "confirm": "yes", "keep_days": 5 }))).await, 400, "bad_request");
+    refused("too long", api.send_as("POST", "/v1/me/delete", &first, Some(del(max + 1))).await, 400, "keep_too_long");
+    assert_eq!(shop_rows(api, paid).await.0, 2, "a refused delete changed something");
+
+    // Deleted, data kept 60 days.
+    let done = api.ok_as("POST", "/v1/me/delete", &first, Some(del(60))).await;
+    let code = done["recovery_code"].as_str().unwrap().to_string();
+    assert!(done["data_kept_until"].is_string() && done["recover_by_email"] == json!(true), "{done}");
+    let row: (Option<String>, Option<String>, String, Option<String>) = sqlx::query_as(
+        "SELECT email, phone, firebase_uid, recover_email FROM accounts WHERE account_id = $1",
+    )
+    .bind(old_account)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap();
+    assert_eq!((row.0, row.1), (None, None), "contact details stayed on the closed account");
+    assert!(row.2.starts_with("deleted:"), "{}", row.2);
+    assert_eq!(row.3.as_deref(), Some(email.as_str()));
+    // Deleting twice does nothing more.
+    let again = api.account_id_as(&first).await;
+    assert_ne!(again, old_account, "the old sign-in reached the closed account");
+
+    // The old sign-in (its Firebase user was not deleted here) is a new,
+    // empty account, told to finish; it reaches none of the shops.
+    let view = api.ok_as("GET", "/v1/me/deletion", &first, None).await;
+    assert_eq!(view["unfinished"], json!(true), "{view}");
+    assert_eq!(view["shops"].as_array().unwrap().len(), 0);
+    let books = api.ok_as("GET", "/v1/sync/books", &first, None).await;
+    assert!(books["books"].as_array().map_or(true, |b| b.is_empty()), "{books}");
+    let push = api
+        .send_as("POST", &format!("/v1/sync/books/{paid}/push"), &first, Some(json!({ "device_id": dev, "events": [sale(3)] })))
+        .await;
+    assert_eq!(push.0, 404, "a deleted account's shop took a push: {}", push.1);
+    refused("re-register", api.send_as("POST", "/v1/sync/books", &first, Some(json!({ "books_id": paid }))).await, 409, "books_other_account");
+
+    // The shop on the old device asks who may take it.
+    let claim = |token: String| async move {
+        api.ok_as("GET", &format!("/v1/sync/books/{paid}/claim"), &token, None).await["state"].clone()
+    };
+    assert_eq!(claim(format!("{}:{email}", someone("same"))).await, json!("kept_for_you"));
+    assert_eq!(claim(format!("{}:{email}:unverified", someone("same"))).await, json!("taken"));
+    assert_eq!(claim(format!("{}:x@example.test", someone("other"))).await, json!("taken"));
+    assert_eq!(api.ok_as("GET", &format!("/v1/sync/books/{}/claim", Uuid::new_v4()), &first, None).await["state"], json!("free"));
+
+    // A stranger finds nothing, by email, id or a wrong code.
+    let stranger = format!("{}:stranger@example.test", someone("stranger"));
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &stranger, None).await["kept"], json!([]));
+    let id = old_account.to_string();
+    refused("stranger restore", api.send_as("POST", "/v1/me/deleted/restore", &stranger, Some(json!({ "deleted_account_id": id }))).await, 404, "deleted_account_not_found");
+    refused("wrong code", api.send_as("POST", "/v1/me/deleted/restore", &stranger,
+        Some(json!({ "deleted_account_id": id, "recovery_code": "AAAA-BBBB-CCCC-DDDD" }))).await, 404, "deleted_account_not_found");
+    refused("purge by stranger", api.send_as("POST", "/v1/me/deleted/purge", &stranger, Some(json!({ "deleted_account_id": id }))).await, 404, "deleted_account_not_found");
+    // The same email, not yet confirmed, is not enough.
+    let unconfirmed = format!("{}:{email}:unverified", someone("back"));
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &unconfirmed, None).await["kept"], json!([]));
+    refused("unverified restore", api.send_as("POST", "/v1/me/deleted/restore", &unconfirmed, Some(json!({ "deleted_account_id": id }))).await, 404, "deleted_account_not_found");
+
+    // Day 59: nothing is purged yet.
+    sqlx::query("UPDATE accounts SET data_kept_until = now() + interval '1 day' WHERE account_id = $1")
+        .bind(old_account)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    crate::account_delete::check_once(&api.state, Utc::now()).await.unwrap();
+    assert_eq!(shop_rows(api, paid).await, (2, 1, 1, 1, 1), "kept data was touched before its day");
+
+    // The same person, confirmed email, new sign-in: offered, then restored.
+    let second = format!("{}:{email}", someone("back"));
+    let view = api.ok_as("GET", "/v1/me/deletion", &second, None).await;
+    let kept = &view["kept"][0];
+    assert_eq!(kept["deleted_account_id"], json!(id), "{view}");
+    assert_eq!(kept["data_kept"], json!(true));
+    assert_eq!(kept["shops"].as_array().unwrap().len(), 2);
+    assert_eq!(api.ok_as("GET", "/v1/sync/books", &second, None).await["books"], json!([]), "restored without asking");
+    let back = api.ok_as("POST", "/v1/me/deleted/restore", &second, Some(json!({ "deleted_account_id": id }))).await;
+    assert_eq!(back["data_restored"], json!(true), "{back}");
+    let new_account = api.account_id_as(&second).await;
+    assert_eq!(books_row(api, paid).await.unwrap().0, new_account);
+    assert_eq!(books_row(api, unpaid).await.unwrap().0, new_account);
+    // The shop's device syncs again under the new account.
+    api.ok_as("POST", &format!("/v1/sync/books/{paid}/push"), &second, Some(json!({ "device_id": dev, "events": [sale(4)] }))).await;
+    assert_eq!(shop_rows(api, paid).await.0, 3);
+    // Restored once only.
+    refused("restore twice", api.send_as("POST", "/v1/me/deleted/restore", &second, Some(json!({ "deleted_account_id": id }))).await, 404, "deleted_account_not_found");
+
+    // Deleted again, everything now. A paid year is left, so a code comes back.
+    let done = api.ok_as("POST", "/v1/me/delete", &second, Some(del(0))).await;
+    assert!(done["data_kept_until"].is_null(), "{done}");
+    let code2 = done["recovery_code"].as_str().expect("a paid year left gives a code").to_string();
+    assert_ne!(code2, code);
+    assert_eq!(shop_rows(api, paid).await, (0, 0, 0, 0, 0), "the purge left rows");
+    assert!(!seen.lock().unwrap().connected.contains(&paid.to_string()), "WhatsApp link stayed at Connect");
+    let photo_dir = match &api.state.photos {
+        crate::photos::PhotoStore::Dir(d) => d.join(format!("shops/{paid}")),
+        _ => unreachable!(),
+    };
+    assert!(!photo_dir.exists(), "photo files stayed: {}", photo_dir.display());
+    assert_eq!(books_row(api, paid).await.map(|r| r.1), Some(None), "the paid shop's row went, or kept its name");
+    assert!(books_row(api, unpaid).await.is_none(), "an unpaid shop's row stayed");
+    // Its id is free: the device may register it under any account again.
+    assert_eq!(api.ok_as("GET", &format!("/v1/sync/books/{unpaid}/claim"), &first, None).await["state"], json!("free"));
+    // Payment records stay: the entitlement and the checkout rows.
+    let ends: Option<DateTime<Utc>> = sqlx::query_scalar("SELECT ends_at FROM shop_entitlements WHERE books_id = $1")
+        .bind(paid)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert!(ends.unwrap() > Utc::now());
+    // Running the purge again changes nothing and fails nothing.
+    crate::account_delete::check_once(&api.state, Utc::now()).await.unwrap();
+
+    // Phone-only or a lost mailbox: the recovery code alone brings the paid year back.
+    let third = format!("{}:other-mail@example.test", someone("code"));
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &third, None).await["kept"], json!([]));
+    let found = api.ok_as("POST", "/v1/me/deleted/find", &third, Some(json!({ "recovery_code": code2.to_lowercase() }))).await;
+    assert_eq!(found["data_kept"], json!(false), "{found}");
+    assert_eq!(found["shops"].as_array().unwrap().len(), 1, "{found}");
+    let id2 = found["deleted_account_id"].as_str().unwrap().to_string();
+    let back = api.ok_as("POST", "/v1/me/deleted/restore", &third, Some(json!({ "deleted_account_id": id2, "recovery_code": code2 }))).await;
+    assert_eq!(back["data_restored"], json!(false));
+    let third_account = api.account_id_as(&third).await;
+    assert_eq!(books_row(api, paid).await.unwrap().0, third_account);
+    let ent = api.ok_as("GET", &format!("/v1/sync/books/{paid}/status"), &third, None).await;
+    assert!(ent["entitlement"]["ends_at"].is_string(), "{ent}");
+    // The device's local shop registers again and fills the cloud.
+    let got = api.send_as("POST", "/v1/sync/books", &third, Some(json!({ "books_id": paid, "display_name": "Rani Stores" }))).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+
+    // When the paid year is over, a deleted account keeps no email or shop.
+    sqlx::query("UPDATE shop_entitlements SET ends_at = now() - interval '1 day' WHERE books_id = $1")
+        .bind(paid)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    let done = api.ok_as("POST", "/v1/me/delete", &third, Some(del(0))).await;
+    assert!(done["recovery_code"].is_null(), "nothing to come back for, yet a code: {done}");
+    let third_old = third_account;
+    let left: (Option<String>, Option<String>, Option<String>, Option<DateTime<Utc>>) = sqlx::query_as(
+        "SELECT recover_email, recovery_code_sha256, old_firebase_uid, contact_scrubbed_at FROM accounts WHERE account_id = $1",
+    )
+    .bind(third_old)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap();
+    assert_eq!((left.0, left.1, left.2), (None, None, None), "contact kept with nothing to give back");
+    assert!(left.3.is_some());
+    assert!(books_row(api, paid).await.is_none(), "a shop with its year over stayed");
+}
+
+/// Kept data reaches its day: the hourly pass purges it, the same person
+/// then finds nothing, and "Delete it now" purges before the day.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_kept_data_goes_on_its_day_or_when_asked() {
+    let (connect, seen) = stand_in_connect().await;
+    let api = &Api::start_connect(MOCK_BILLING, &connect).await;
+
+    // Unpaid shop kept 30 days; on day 31 it goes, and nothing is left to claim.
+    let me = someone("unpaid");
+    let email = format!("{me}@example.test");
+    let token = format!("{me}:{email}");
+    let shop = api.shop(&me, Some("Chai")).await;
+    let _ = shop;
+    let shop = Uuid::new_v4();
+    api.send_as("POST", "/v1/sync/books", &token, Some(json!({ "books_id": shop, "display_name": "Chai" }))).await;
+    let account = api.account_id_as(&token).await;
+    refused("unpaid over 30", api.send_as("POST", "/v1/me/delete", &token, Some(json!({ "confirm": "DELETE", "keep_days": 31 }))).await, 400, "keep_too_long");
+    let done = api.ok_as("POST", "/v1/me/delete", &token, Some(json!({ "confirm": "DELETE", "keep_days": 30 }))).await;
+    assert!(done["recovery_code"].is_string());
+    let back = format!("{}:{email}", someone("back"));
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &back, None).await["kept"].as_array().unwrap().len(), 1);
+    crate::account_delete::check_once(&api.state, Utc::now() + Duration::days(31)).await.unwrap();
+    assert!(books_row(api, shop).await.is_none());
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &back, None).await["kept"], json!([]), "purged data still offered");
+    let gone: Option<String> = sqlx::query_scalar("SELECT recover_email FROM accounts WHERE account_id = $1")
+        .bind(account)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(gone, None);
+
+    // Paid shop kept; the person comes back and chooses Delete it now.
+    let me = someone("paid");
+    let email = format!("{me}@example.test");
+    let token = format!("{me}:{email}");
+    let (paid, _, _) = full_shops(api, &token, &seen).await;
+    let account = api.account_id_as(&token).await;
+    api.ok_as("POST", "/v1/me/delete", &token, Some(json!({ "confirm": "DELETE", "keep_days": 100 }))).await;
+    let back = format!("{}:{email}", someone("back"));
+    let id = account.to_string();
+    api.ok_as("POST", "/v1/me/deleted/purge", &back, Some(json!({ "deleted_account_id": id }))).await;
+    assert_eq!(shop_rows(api, paid).await, (0, 0, 0, 0, 0));
+    // The paid year is still theirs to take.
+    let view = api.ok_as("GET", "/v1/me/deletion", &back, None).await;
+    assert_eq!(view["kept"][0]["data_kept"], json!(false), "{view}");
+    assert!(view["kept"][0]["shops"][0]["paid_until"].is_string(), "{view}");
 }

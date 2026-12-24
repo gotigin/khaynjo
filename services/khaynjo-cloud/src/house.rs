@@ -96,6 +96,7 @@ mod tests {
             phone: None,
             name: None,
             email_verified: verified,
+            auth_time: None,
         }
     }
 

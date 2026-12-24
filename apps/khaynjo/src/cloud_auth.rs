@@ -489,6 +489,12 @@ pub const fn can_link_to_purchase() -> bool {
 
 /// What the Cloud shop button says when it copied `link` because this
 /// device cannot open a browser.
+/// khaynjo.com/account/delete for this build (Settings → Delete or restore
+/// account): app files reach `endpoints` through this module.
+pub fn account_delete_url() -> &'static str {
+    endpoints::account_delete_url()
+}
+
 pub fn shop_link_copied_status(link: &str) -> String {
     format!("Link copied — paste it into your browser: {link}")
 }
@@ -601,6 +607,11 @@ fn base64url_decode(text: &str) -> Option<Vec<u8>> {
 /// are the buttons' own labels in the same language.
 pub const KEY_OTHER_ACCOUNTS_SHOP: &str = "cloud_other_accounts_shop";
 
+/// `LockSignIn::RestoreDeletedFirst`: the pack key of what the till says.
+/// `{user}` is the account that signed in, `{button}` the label of the
+/// Settings button that opens the website's page.
+pub const KEY_RESTORE_DELETED_FIRST: &str = "cloud_restore_deleted_first";
+
 /// What a cloud sign-in on the lock screen may do for the open shop.
 ///
 /// Signing in proves to the cloud who the person is. It does not prove the
@@ -632,6 +643,11 @@ pub enum LockSignIn {
     /// (2026-12-22: a second account signed in at the lock screen and the
     /// Owner's PIN relinked the first account's shop to it.)
     OtherAccountsShop,
+    /// The shop was on an account this person deleted, and the cloud keeps
+    /// it for their verified email (`ShopOwnership::kept_for_you`). Nothing
+    /// is saved, linked or opened: they restore the deleted account on the
+    /// website first, then sign in here again.
+    RestoreDeletedFirst,
 }
 
 /// What is known about who owns the open shop, besides its link
@@ -645,6 +661,13 @@ pub struct ShopOwnership {
     /// registered by another account (`cloud_owner_uid`), or the cloud
     /// refused this account for it (409 `books_other_account`).
     pub other_owner: bool,
+    /// The cloud says no account holds this shop id any more
+    /// (`GET …/claim` answered `free`: its account was deleted and nothing
+    /// is kept): what the books remember of an owner is over.
+    pub free: bool,
+    /// A deleted account of this person's verified email keeps the shop
+    /// (`claim` answered `kept_for_you`).
+    pub kept_for_you: bool,
 }
 
 /// Decide [`LockSignIn`]. `linked_uid`: the Firebase user id kept in the
@@ -679,6 +702,14 @@ pub fn lock_sign_in(
         } else {
             link_or_wait(owner_unlocked)
         };
+    }
+    if owns.kept_for_you {
+        return LockSignIn::RestoreDeletedFirst;
+    }
+    // Its account was deleted and nothing is kept: the shop is nobody's, as
+    // if it had never been linked.
+    if owns.free {
+        return link_or_wait(owner_unlocked);
     }
     if owns.other_owner || (!linked.is_empty() && linked != uid) {
         return LockSignIn::OtherAccountsShop;
@@ -832,9 +863,25 @@ mod tests {
 mod lock_sign_in_tests {
     use super::*;
 
-    const NOTHING_KNOWN: ShopOwnership = ShopOwnership { account_owns: false, other_owner: false };
-    const THEIRS_IN_CLOUD: ShopOwnership = ShopOwnership { account_owns: true, other_owner: false };
-    const ANOTHERS_IN_CLOUD: ShopOwnership = ShopOwnership { account_owns: false, other_owner: true };
+    const NOTHING_KNOWN: ShopOwnership = ShopOwnership { account_owns: false, other_owner: false, free: false, kept_for_you: false };
+    const THEIRS_IN_CLOUD: ShopOwnership = ShopOwnership { account_owns: true, other_owner: false, free: false, kept_for_you: false };
+    const ANOTHERS_IN_CLOUD: ShopOwnership = ShopOwnership { account_owns: false, other_owner: true, free: false, kept_for_you: false };
+    /// The books remember another owner, whose account was deleted.
+    const DELETED_OWNER_NOTHING_KEPT: ShopOwnership = ShopOwnership { account_owns: false, other_owner: true, free: true, kept_for_you: false };
+    const DELETED_OWNER_KEPT_FOR_YOU: ShopOwnership = ShopOwnership { account_owns: false, other_owner: true, free: false, kept_for_you: true };
+
+    /// A shop whose account was deleted (owner decisions 2026-12-24): kept
+    /// for this person, they restore it first; nothing kept, it is anyone's
+    /// with the Owner's PIN, like a shop never linked.
+    #[test]
+    fn a_shop_of_a_deleted_account() {
+        assert_eq!(lock_sign_in(false, "old-uid", "new-uid", false, DELETED_OWNER_KEPT_FOR_YOU), LockSignIn::RestoreDeletedFirst);
+        assert_eq!(lock_sign_in(false, "old-uid", "new-uid", true, DELETED_OWNER_KEPT_FOR_YOU), LockSignIn::RestoreDeletedFirst);
+        assert_eq!(lock_sign_in(false, "old-uid", "new-uid", false, DELETED_OWNER_NOTHING_KEPT), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "", "new-uid", true, DELETED_OWNER_NOTHING_KEPT), LockSignIn::LinkNow);
+        // A Client till only checks the account.
+        assert_eq!(lock_sign_in(true, "old-uid", "new-uid", true, DELETED_OWNER_KEPT_FOR_YOU), LockSignIn::AccountOnly);
+    }
 
     /// At a locked shop, an account that is not the shop's own opens nothing:
     /// a brand-new one on a shop that was never linked waits for the Owner's

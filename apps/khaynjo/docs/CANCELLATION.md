@@ -1,6 +1,6 @@
 # Khaynjo cancellation and refund policy
 
-_Last updated: 22 December 2026_
+_Last updated: 24 December 2026_
 
 ## Relationship to brand and company
 
@@ -44,6 +44,20 @@ cloud docs).
 
 Checkout may use Paddle or another partner shown at payment; their
 receipt and any binding consumer rules for that checkout apply to that buy.
+
+## Deleting your account
+
+Deleting your Khaynjo account (in the app, or at
+[khaynjo.com/account/delete](https://khaynjo.com/account/delete)) is not a
+refund and does not end a paid year early. When you delete, you choose how
+long the shop's cloud data is kept: at most until the latest paid year
+ends. If you come back in that time with the same confirmed email or your
+recovery code, you can restore the shop and the **remaining paid time comes
+back with it**. After that day the data is gone, but the record of your
+payment stays (see [khaynjo.com/privacy](https://khaynjo.com/privacy)). A
+paid year belongs to its shop id: the shop on your device keeps that id, so
+signing in again with the same person later can still use the remaining
+time while the year lasts.
 
 ## App stores
 

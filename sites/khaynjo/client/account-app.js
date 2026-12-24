@@ -75,6 +75,8 @@ import {
 } from "./shop-catalog.js";
 // Local page → this machine's khaynjo-cloud API; the real domain → production.
 import { CLOUD_API_BASE } from "./site-env.js";
+// Deleting the account (/account/delete) and getting a deleted one back.
+import { initDeletion, onDeletePage, paintDeletion } from "./account-delete.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1646,6 +1648,7 @@ function renderSession(user) {
     paintPasswordCard(user);
     paintSessionText(user);
     void paintCloudAccount(user);
+    void paintDeletion(user);
   } else {
     if (agentGate?.line) giveUpCheckoutMark(agentGate.line);
     hideAgentGate();
@@ -1653,6 +1656,7 @@ function renderSession(user) {
     els.session.hidden = true;
     paintSessionText(null);
     paintCloudPlaceholders();
+    void paintDeletion(null);
   }
 }
 
@@ -2062,7 +2066,29 @@ function wire() {
     })());
   });
 
-  captureReturnTo();
+  if (onDeletePage()) {
+    // Deleting: never sent on to another page after signing in again.
+    try {
+      sessionStorage.removeItem(NEXT_KEY);
+    } catch (_) {}
+  } else {
+    captureReturnTo();
+  }
+  initDeletion({
+    api: CLOUD_API_BASE,
+    T,
+    M,
+    showError,
+    showOk,
+    setBusy,
+    friendlyError,
+    dateText,
+    currentUser: () => auth.currentUser,
+    signOutForFresh: async () => {
+      await doSignOut();
+      showOk(T("del_sign_in_now", "Now sign in again to continue deleting."));
+    },
+  });
 
   // Language picked or its pack arrived (site-i18n.js): repaint the words this
   // script wrote. No network: the cloud / checkout calls are not repeated.

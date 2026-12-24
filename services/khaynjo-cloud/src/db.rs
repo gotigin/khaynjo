@@ -1908,6 +1908,7 @@ mod pg_tests {
             phone: None,
             name: None,
             email_verified: true,
+            auth_time: None,
         };
         let go = || ensure_account(&pool, "khaynjo", "test", &claims);
         let (a, b, c, d) = tokio::join!(go(), go(), go(), go());

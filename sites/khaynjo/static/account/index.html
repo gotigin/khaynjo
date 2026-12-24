@@ -123,6 +123,32 @@
         </div>
       </section>
 
+      <section class="auth-card" id="card-unfinished" aria-labelledby="unfinished-heading" hidden>
+        <h2 id="unfinished-heading" data-i18n="del_finish">Finish deleting</h2>
+        <p class="auth-hint" data-i18n="del_unfinished_text">You deleted the account of this sign-in, but the sign-in itself was not removed. Press Finish deleting to remove it.</p>
+        <div class="auth-actions">
+          <button type="button" class="btn btn-danger" id="btn-finish-delete" data-i18n="del_finish">Finish deleting</button>
+        </div>
+      </section>
+
+      <section class="auth-card" id="card-kept" aria-labelledby="kept-heading" hidden>
+        <h2 id="kept-heading" data-i18n="del_kept_heading">Your deleted account</h2>
+        <div id="kept-list"></div>
+        <p class="auth-hint" data-i18n="del_kept_fresh">To start fresh, do nothing: this new account stays empty, and the kept data is still deleted on its date.</p>
+      </section>
+
+      <section class="auth-card" id="card-code" aria-labelledby="code-heading" hidden>
+        <h2 id="code-heading" data-i18n="del_code_heading">Have a recovery code?</h2>
+        <p class="auth-hint" data-i18n="del_code_hint">If you deleted an account and no longer have its email, enter the recovery code you were shown.</p>
+        <form id="form-recovery-code">
+          <label for="del-recovery-code" data-i18n="del_code_label">Recovery code</label>
+          <input id="del-recovery-code" type="text" autocomplete="off" spellcheck="false" maxlength="32" placeholder="XXXX-XXXX-XXXX-XXXX" />
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-ghost" data-i18n="del_code_find">Find</button>
+          </div>
+        </form>
+      </section>
+
       <section class="auth-card" id="card-shops" aria-labelledby="shops-heading" hidden>
         <h2 id="shops-heading" data-i18n="acct_shops_heading">Your shops</h2>
         <p class="auth-hint" id="shops-empty" hidden data-i18n="shop_need_shop_steps">To buy cloud, your shop must first exist in the Khaynjo app. On your shop's device, open the app and press Create new server if you have not set up a shop there yet. Then open Settings → Khaynjo account and sign in with this account. Your shop then shows up here.</p>
@@ -175,6 +201,14 @@
             <button type="submit" class="btn btn-primary" id="btn-password-save">Save password</button>
           </div>
         </form>
+      </section>
+
+      <section class="auth-card" aria-labelledby="delete-link-heading">
+        <h2 id="delete-link-heading" data-i18n="del_card_heading">Delete this account</h2>
+        <p class="auth-hint" data-i18n="del_link_hint">Delete your account and its cloud data. The shop on your own devices stays.</p>
+        <div class="auth-actions">
+          <a class="btn btn-ghost" href="/account/delete" data-i18n="del_link">Delete account…</a>
+        </div>
       </section>
 
       <section class="auth-card" aria-labelledby="link-heading">

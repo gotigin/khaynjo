@@ -13181,6 +13181,9 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             width: Fill
                                             body: "Buy or renew Khaynjo Cloud on khaynjo.com"
                                         }
+                                        // Delete the account, or get a deleted one back: the website's
+                                        // page (sells nothing; Google Play asks for this in the app).
+                                        settings_cloud_delete := QuietFitBtn{text: "Delete or restore account"}
                                     }
                                 }
                                 settings_panel_backup := View{

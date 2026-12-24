@@ -2307,12 +2307,14 @@ impl App {
         *cloud_auth_progress().lock().unwrap() = progress.clone();
         self.show_work_status(cx, progress);
         self.paint_cloud_auth_busy_chrome(cx);
+        let open_books = open_books_id();
         std::thread::spawn(move || {
-            let result = cloud_api::continue_and_ensure(
+            let result = cloud_auth::continue_email(
                 &email,
                 &password,
                 Some(name.as_str()).filter(|s| !s.trim().is_empty()),
-            );
+            )
+            .and_then(|(session, created)| cloud_api::ensure_for_shop(session, created, open_books.as_deref()));
             deliver_cloud_auth_answer(request, CloudOnce::Continue(ticket, Box::new(result)));
         });
     }
@@ -2362,10 +2364,11 @@ impl App {
             self.set_status(cx, cloud_auth_inapp::friendly_sign_in_message("SESSION_EXPIRED"));
             return;
         };
+        let open_books = open_books_id();
         self.start_cloud_sign_in_with(cx, app_t("cloud_signing_in"), move |_| {
             let (session, created) = cloud_auth_inapp::sign_in_with_phone_code(&session_info, &code)?;
             *cloud_phone_session().lock().unwrap() = None;
-            cloud_api::ensure_with_session(session, created)
+            cloud_api::ensure_for_shop(session, created, open_books.as_deref())
         });
     }
 
@@ -2378,9 +2381,10 @@ impl App {
         }
         let progress = app_t("cloud_finish_in_browser").replace("{provider}", provider.name());
         cloud_idp_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
+        let open_books = open_books_id();
         self.start_cloud_sign_in_with(cx, progress, move |_| {
             let (session, created) = sign_in_in_browser(provider)?;
-            cloud_api::ensure_with_session(session, created)
+            cloud_api::ensure_for_shop(session, created, open_books.as_deref())
         });
         self.start_browser_wait_ticks(cx);
     }
@@ -2567,6 +2571,19 @@ impl App {
                     let mut st = app_state().lock().unwrap();
                     st.pending_cloud_link = None;
                     st.other_accounts_shop_line(&bootstrap)
+                };
+                self.set_status_line_only(cx, &line);
+                self.put_snack(cx, SnackKind::Warn, line);
+                self.paint_cloud_auth_busy_chrome(cx);
+            }
+            Ok((cloud_auth::LockSignIn::RestoreDeletedFirst, _)) => {
+                // The shop was on an account this person deleted, and the
+                // cloud keeps it for them: nothing is saved, linked or
+                // opened until they restore it on the website.
+                let line = {
+                    let mut st = app_state().lock().unwrap();
+                    st.pending_cloud_link = None;
+                    st.restore_deleted_first_line(&bootstrap)
                 };
                 self.set_status_line_only(cx, &line);
                 self.put_snack(cx, SnackKind::Warn, line);
@@ -4538,4 +4555,16 @@ fn cloud_sign_in_lines(st: &AppState, bootstrap: &cloud_api::CloudBootstrap) -> 
         format!("{welcome} | Plans: {catalog}")
     };
     (welcome, status)
+}
+
+/// The open shop's id, asked of the cloud with a sign-in on it (who may
+/// take it: `cloud_api::ensure_for_shop`). None on a Client till, whose
+/// books are a cache, not a shop.
+fn open_books_id() -> Option<String> {
+    let st = app_state().lock().unwrap();
+    let store = st.store.as_ref()?;
+    if st.device_role == DeviceRole::Client || local_servers::is_client_books(store.db_path()) {
+        return None;
+    }
+    store.books_id().ok().filter(|id| !id.trim().is_empty())
 }
