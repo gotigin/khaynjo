@@ -6432,6 +6432,9 @@ impl Store {
         if !actor.is_owner() {
             return Err("Only the Owner can change extra tills".into());
         }
+        if allowed && self.is_setup_copy() {
+            return Err(setup::MSG_COPY_NO_TILLS.into());
+        }
         self.meta_set("extra_tills_allowed", if allowed { "1" } else { "0" })
     }
 
@@ -9236,6 +9239,9 @@ impl Store {
             parts,
             redeem,
         } = sale;
+        if self.is_setup_copy() {
+            return Err(setup::MSG_COPY_NO_BILLS.into());
+        }
         if !self.can_finalize_on_device()? {
             return Err("Client is not paired to a Server — connect first".into());
         }

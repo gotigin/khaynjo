@@ -380,14 +380,19 @@ impl SetupPlan {
     }
 }
 
-/// Why a file may not load here: a key of the language packs.
-pub const ERR_WRONG_SHOP: &str = "setup_err_wrong_shop";
-pub const ERR_IS_COPY: &str = "setup_err_is_copy";
-pub const ERR_NOT_COPY: &str = "setup_err_not_copy";
-pub const ERR_NEEDS_YES: &str = "setup_err_needs_yes";
-pub const ERR_OPEN_ORDERS: &str = "setup_err_open_orders";
-pub const ERR_NOT_FRESH: &str = "setup_err_not_fresh";
-pub const ERR_UNDONE: &str = "setup_err_undone";
+/// What a setup copy refuses (English; `msg_*` keys translate them).
+pub const MSG_COPY_NO_BILLS: &str = "This is a setup copy: it can't take bills. Save your changes as a file and send it to the shop.";
+pub const MSG_COPY_NO_TILLS: &str = "A setup copy can't have extra tills.";
+pub const MSG_COPY_NO_CLOUD: &str = "A setup copy stays on this device and never goes to the cloud.";
+
+/// Why a file may not load here (English; `msg_*` keys translate them).
+pub const ERR_WRONG_SHOP: &str = "These changes were made for another shop.";
+pub const ERR_IS_COPY: &str = "This file is a shop's copy for setup help. Open it as a setup copy on a helper's device.";
+pub const ERR_NOT_COPY: &str = "Only a setup copy can save its changes as a file.";
+pub const ERR_NEEDS_YES: &str = "Some changes need your separate yes first.";
+pub const ERR_OPEN_ORDERS: &str = "Finish the open orders first: tax rates can't change while orders are open.";
+pub const ERR_NOT_FRESH: &str = "This shop already has bills, so it can't load as a new shop.";
+pub const ERR_UNDONE: &str = "This import was already undone.";
 
 /// One field written by an import, to undo it.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -1881,7 +1886,7 @@ impl Store {
             return Err(ERR_NOT_COPY.into());
         }
         let base_bytes = std::fs::read(self.setup_copy_base_path()).map_err(|e| e.to_string())?;
-        let base = SetupFile::from_bytes(&base_bytes).map_err(|e| e.key().to_string())?;
+        let base = SetupFile::from_bytes(&base_bytes).map_err(|e| e.message().to_string())?;
         let mut now = self.export_setup(SetupKind::Copy, prepared_by)?;
         let mut out = SetupFile::new(SetupKind::Changes, &base.shop_id, &base.shop_name, prepared_by);
         let base_of: HashMap<(String, String), &SetupRecord> =

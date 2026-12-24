@@ -185,12 +185,12 @@ pub enum SetupFileError {
 }
 
 impl SetupFileError {
-    /// The language-pack key of the sentence to show.
-    pub fn key(self) -> &'static str {
+    /// The sentence to show (English; a `msg_*` key translates it).
+    pub fn message(self) -> &'static str {
         match self {
-            Self::NotSetup => "setup_err_not_setup",
-            Self::Damaged => "setup_err_damaged",
-            Self::Newer => "setup_err_newer",
+            Self::NotSetup => "This is not a Khaynjo setup file.",
+            Self::Damaged => "This setup file is damaged or incomplete. Ask for it again.",
+            Self::Newer => "This setup file was made by a newer Khaynjo. Update the app first.",
         }
     }
 }
