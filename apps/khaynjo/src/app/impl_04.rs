@@ -3337,7 +3337,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     fn save_sms_bill_text(&mut self, cx: &mut Cx) -> Result<(), String> {
         let typed = self.ui.text_input(cx, ids!(sms_text_input)).text();
         let mut st = app_state().lock().unwrap();
-        let ready = st.t("sms_bill_default");
+        let ready = st.store.as_ref().map(|s| s.sms_bill_ready_made()).unwrap_or_default();
         let text = if typed.trim() == ready.trim() { String::new() } else { typed.trim().to_string() };
         st.books_op_light(BooksOp::SetSmsBillText { text })?;
         Ok(())
@@ -3347,7 +3347,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
     /// its preview with sample values, and how many SMS a bill uses.
     /// `fill`: put the saved text in the box (opening the tab, a reset).
     fn sync_sms_format_ui(&mut self, cx: &mut Cx, fill: bool) {
-        let (paired, saved, shop, today, total, lang) = {
+        let (paired, saved, ready_made, shop, today, total, lang) = {
             let st = app_state().lock().unwrap();
             let Some(store) = st.store.as_ref() else { return };
             let fiscal = store.fiscal_settings().unwrap_or_default();
@@ -3355,6 +3355,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (
                 store.sms_bills_on(),
                 store.sms_bill_text(),
+                store.sms_bill_ready_made(),
                 store.venue_title().unwrap_or_default(),
                 fiscal.format_date(&chrono::Local::now().to_rfc3339()),
                 crate::domain::Money(54_000).format_localized(&currency, &fiscal),
@@ -3385,6 +3386,8 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         ] {
             self.ui.button(cx, id).set_text(cx, &s(key));
         }
+        // The box holding the ready-made text is saved as "" (`save_sms_bill_text`).
+        let total = crate::store::sms_bill::sms_total(&total, text.trim() == ready_made.trim());
         let sample = crate::store::sms_bill::fill_sms_text(
             &text,
             &crate::store::sms_bill::SmsBillValues {

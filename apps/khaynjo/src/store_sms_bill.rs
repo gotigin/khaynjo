@@ -45,6 +45,18 @@ pub struct SmsBillValues<'a> {
     pub date: &'a str,
 }
 
+/// The total as the bill SMS shows it. The ready-made text writes the
+/// rupee as "Rs.": the ₹ sign alone makes an SMS Unicode, and a bill then
+/// takes two SMS instead of one (owner, 2026-12-24). An owner's own text
+/// keeps the total as the shop writes money.
+pub fn sms_total(total: &str, ready_made: bool) -> String {
+    if ready_made {
+        total.replace('₹', "Rs.")
+    } else {
+        total.to_string()
+    }
+}
+
 /// `text` with its fields filled in, spaces tidied.
 pub fn fill_sms_text(text: &str, v: &SmsBillValues) -> String {
     let filled = text
@@ -68,6 +80,11 @@ impl Store {
         if !own.is_empty() {
             return own;
         }
+        self.sms_bill_ready_made()
+    }
+
+    /// The ready-made bill SMS text, in the shop's language.
+    pub fn sms_bill_ready_made(&self) -> String {
         let lang = self.locale_settings().map(|l| l.language).unwrap_or_else(|_| "en".into());
         crate::locale::t(&lang, "sms_bill_default")
     }
@@ -115,6 +132,7 @@ impl Store {
         } else {
             sale.invoice_no.trim().to_string()
         };
+        let total = sms_total(&total, self.sms_bill_text_own().is_empty());
         let shop = self.venue_title()?;
         let date = fiscal.format_date(&sale.created_at);
         Ok(fill_sms_text(
@@ -211,6 +229,31 @@ mod tests {
         assert_eq!(store.sms_bill_text_own(), "");
         store.set_sms_bill_text(&"x".repeat(SMS_TEXT_MAX + 9)).unwrap();
         assert_eq!(store.sms_bill_text_own().chars().count(), SMS_TEXT_MAX);
+    }
+
+    /// The ready-made text writes rupees as "Rs.", so an English bill with a
+    /// long shop name and a big total is still one SMS; an owner's own text
+    /// keeps "₹", and a text in its own script honestly counts more.
+    #[test]
+    fn the_ready_made_bill_sms_fits_one_sms_in_rupees() {
+        let (store, _dir) = shop();
+        store
+            .set_locale_settings(&crate::locale::LocaleSettings { language: "en".into(), currency: "INR".into() })
+            .unwrap();
+        store.set_venue_title("Shree Krishna Pure Veg Restaurant & Sweets").unwrap();
+        let id = sale(&store, None);
+        let sms = store.sms_bill_message(&id).unwrap();
+        assert!(sms.contains("Rs.") && !sms.contains('₹'), "{sms}");
+        assert_eq!(crate::notify::sms_count(&sms).parts, 1, "{sms}");
+        store.set_sms_bill_text("Bill {bill_no}: {total}").unwrap();
+        assert!(store.sms_bill_message(&id).unwrap().contains('₹'), "the owner's text is left alone");
+        assert_eq!(sms_total("₹1,23,456.00", true), "Rs.1,23,456.00");
+        store.set_sms_bill_text("").unwrap();
+        store
+            .set_locale_settings(&crate::locale::LocaleSettings { language: "hi".into(), currency: "INR".into() })
+            .unwrap();
+        let hindi = store.sms_bill_message(&id).unwrap();
+        assert!(crate::notify::sms_count(&hindi).per_sms == 70, "Hindi stays Unicode: {hindi}");
     }
 
     /// Ticked at a till: the SMS waits for the gateway phone, to the
