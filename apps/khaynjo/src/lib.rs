@@ -33,6 +33,7 @@ pub mod locks;
 pub mod net;
 pub mod notify;
 pub mod sms_gateway;
+pub mod setup_file;
 pub mod wa_connect;
 pub mod phone;
 pub mod privacy_policy;

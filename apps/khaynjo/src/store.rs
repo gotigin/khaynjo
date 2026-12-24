@@ -149,6 +149,8 @@ mod stock_sync;
 mod sync_money;
 #[path = "store_rows.rs"]
 mod rows;
+#[path = "store_setup.rs"]
+pub mod setup;
 pub use rows::{ROW_DEL, ROW_PUT};
 #[path = "store_photos.rs"]
 mod photos;
