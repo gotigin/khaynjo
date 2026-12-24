@@ -962,13 +962,13 @@ async fn resolve_agent_attribution(
         )),
         (Some(_), None) => Err(BillingError::refused(
             code::AGENT_ROLE_NOT_ALLOWED,
-            "agent_id needs a purchase_role (sales, support, or sales_and_support)",
+            "agent_id needs a purchase_role (sales)",
         )),
         (Some(agent_id), Some(role_s)) => {
             let role = crate::agents::PurchaseRole::parse(role_s).ok_or_else(|| {
                 BillingError::refused(
                     code::AGENT_ROLE_NOT_ALLOWED,
-                    "purchase_role must be sales, support, or sales_and_support",
+                    "purchase_role must be sales",
                 )
             })?;
             let agent = db::active_agent_by_public_id(pool, agent_id)
@@ -990,7 +990,9 @@ async fn resolve_agent_attribution(
                 return Err(BillingError::refused(
                     code::AGENT_ROLE_NOT_ALLOWED,
                     if already {
-                        "this shop already has live cloud: only Support may be chosen (when the agent allows it)"
+                        "this shop already has live cloud: no agent purchase role is offered"
+                    } else if role != crate::agents::PurchaseRole::Sales {
+                        "only the sales purchase role is offered (onsite support is quoted per job)"
                     } else {
                         "that purchase role is not offered by this agent"
                     },

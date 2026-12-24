@@ -1866,10 +1866,27 @@ async fn pg_agent_attribution_and_commission() {
         )
         .await;
     assert_eq!(look["already_purchased"], json!(false));
-    assert_eq!(
-        look["allowed_roles"],
-        json!(["sales", "support", "sales_and_support"])
-    );
+    // Only Sales is offered (support is quoted per job since 2026-12-24).
+    assert_eq!(look["allowed_roles"], json!(["sales"]));
+    for old_role in ["support", "sales_and_support"] {
+        refused(
+            "an old page still sending a support role",
+            api.send(
+                "POST",
+                "/v1/billing/checkout",
+                Some(owner),
+                Some(json!({
+                    "plan_id": "live_cloud",
+                    "books_id": shop,
+                    "agent_id": "ag_demo",
+                    "purchase_role": old_role,
+                })),
+            )
+            .await,
+            400,
+            "agent_role_not_allowed",
+        );
+    }
 
     refused(
         "unknown agent at checkout",
@@ -1943,7 +1960,7 @@ async fn pg_agent_attribution_and_commission() {
     assert_eq!(entries[0]["purchase_role"], json!("sales"));
     assert_eq!(entries[0]["owed_paise"], json!(50_000));
 
-    // Already purchased → only Support for sales_and_support agents.
+    // Already purchased → no role at all (Support is no longer offered).
     let look2 = api
         .ok(
             "GET",
@@ -1953,7 +1970,7 @@ async fn pg_agent_attribution_and_commission() {
         )
         .await;
     assert_eq!(look2["already_purchased"], json!(true));
-    assert_eq!(look2["allowed_roles"], json!(["support"]));
+    assert_eq!(look2["allowed_roles"], json!([]));
     refused(
         "sales hidden after purchase",
         api.send(
@@ -2025,7 +2042,8 @@ async fn pg_agent_role_matrix_by_agent_type_and_shop_state() {
 
     // First live cloud for this shop.
     assert_eq!(roles(sales.clone()).await, (json!(false), json!(["sales"])));
-    assert_eq!(roles(support.clone()).await, (json!(false), json!(["support"])));
+    assert_eq!(roles(support.clone()).await, (json!(false), json!([])));
+    refused("support agent, support role", checkout(Some(&support), Some("support")).await, 400, "agent_role_not_allowed");
     refused(
         "a suspended agent is not looked up",
         api.send("GET", &format!("/v1/agents/{gone}?books_id={shop}"), Some(owner), None).await,
@@ -2054,10 +2072,11 @@ async fn pg_agent_role_matrix_by_agent_type_and_shop_state() {
         .await;
     assert_eq!(paid["outcome"], json!("activated"), "{paid}");
 
-    // The shop has live cloud now: a sales agent has nothing left to
-    // offer; a support agent still offers support.
+    // The shop has live cloud now: neither agent has anything to offer
+    // (onsite support is quoted per job, never a purchase role).
     assert_eq!(roles(sales.clone()).await, (json!(true), json!([])));
-    assert_eq!(roles(support.clone()).await, (json!(true), json!(["support"])));
+    assert_eq!(roles(support.clone()).await, (json!(true), json!([])));
+    refused("support after the first buy", checkout(Some(&support), Some("support")).await, 400, "agent_role_not_allowed");
     refused("sales after the first buy", checkout(Some(&sales), Some("sales")).await, 400, "agent_role_not_allowed");
 
     let owed: Vec<(String, String, i64)> = sqlx::query_as(

@@ -711,27 +711,70 @@ async function main() {
         });
         assert(`ops makes a ${agentType} agent`, made.status === 200 || made.status === 201, `${made.status} ${JSON.stringify(made.json)}`);
       }
-      // A shop's first purchase: the roles follow the agent's type.
+      // A shop's first purchase: only Sales is offered, to agents whose type
+      // includes sales. Onsite support is quoted per job (CLOUD_PLANS.md
+      // §2.4), so a support agent has no purchase role at all.
       for (const [agentType, want] of [
         ["sales", ["Sales"]],
-        ["support", ["Support"]],
-        ["sales_and_support", ["Sales", "Support", "Sales & Support"]],
+        ["support", []],
+        ["sales_and_support", ["Sales"]],
       ]) {
         const ui = await lookUpAgent(page, agents[agentType]);
-        assert(`first purchase: a ${agentType} agent offers ${want.join(" / ")}`, JSON.stringify(ui.chips) === JSON.stringify(want), JSON.stringify(ui));
-      }
-      // Several roles: none is picked for the owner.
-      await click(page, "#btn-agent-continue");
-      await sleep(500);
-      const unpicked = await agentUi(page);
-      assert("going on without picking a role is refused", unpicked.shown && /choose how/i.test(unpicked.status), JSON.stringify(unpicked));
-      await page.evaluate(() => {
-        const chip = [...document.querySelectorAll("#agent-role-chips .agent-role-chip")].find(
-          (c) => (c.textContent || "").trim() === "Sales & Support"
+        assert(
+          `first purchase: a ${agentType} agent offers ${want.join(" / ") || "no role"}`,
+          JSON.stringify(ui.chips) === JSON.stringify(want) &&
+            (want.length > 0 || /no purchase role/i.test(ui.status)),
+          JSON.stringify(ui)
         );
-        if (!chip) throw new Error("no Sales & Support chip");
-        chip.click();
+      }
+      // The one role is picked for the owner.
+      const picked = await page.evaluate(() =>
+        [...document.querySelectorAll("#agent-role-chips .agent-role-chip")].map((c) => c.getAttribute("aria-pressed"))
+      );
+      assert("the only role (Sales) is already picked", JSON.stringify(picked) === JSON.stringify(["true"]), JSON.stringify(picked));
+
+      // A page opened before the change still sends Support: the cloud
+      // refuses it and the page says so in plain words, nothing is paid.
+      await page.evaluate(() => {
+        const real = window.fetch;
+        window.__oldPageFetch = real;
+        window.fetch = (url, init) => {
+          if (String(url).includes("/v1/billing/checkout") && init && typeof init.body === "string") {
+            const body = JSON.parse(init.body);
+            if (body.purchase_role) body.purchase_role = "support";
+            init = { ...init, body: JSON.stringify(body) };
+          }
+          return real(url, init);
+        };
       });
+      await click(page, "#btn-agent-continue");
+      const oldPage = await waitIn(
+        page,
+        () => /no purchase role available/i.test(document.getElementById("auth-error")?.textContent || ""),
+        80
+      );
+      const oldPageText = await page.evaluate(() => document.getElementById("auth-error")?.textContent || "");
+      assert("an old page sending Support is told the agent has no purchase role", oldPage, oldPageText);
+      await page.evaluate(() => {
+        window.fetch = window.__oldPageFetch;
+      });
+      const stillUnpaid = await api("GET", `/v1/sync/books/${booksId}/status`, { token: tokenA });
+      assert(
+        "the refused Support checkout paid nothing",
+        stillUnpaid.json?.entitlement?.plan_id !== "live_cloud",
+        JSON.stringify(stillUnpaid.json?.entitlement || {})
+      );
+
+      // Start again from the shop page and pay with the Sales role.
+      await page.goto(`${SITE}/shop?books=${booksId}`);
+      await sleep(600);
+      const hasLine = await page.evaluate(() => document.querySelectorAll("#shop-cart-lines .shop-cart-row").length);
+      if (!hasLine) await addLiveCloud(page);
+      await page.evaluate(() => document.querySelector("#shop-cart-lines .btn-primary")?.click());
+      const gateAgain = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
+      assert("the agent step comes back after the refusal", gateAgain);
+      const ss = await lookUpAgent(page, agents.sales_and_support);
+      assert("the sales & support agent offers Sales", JSON.stringify(ss.chips) === JSON.stringify(["Sales"]), JSON.stringify(ss));
       await click(page, "#btn-agent-continue");
     } else {
       console.log("SKIP agent roles and commission (OPS_TOKEN not set)");
@@ -798,22 +841,24 @@ async function main() {
     assert("no account-wide plan line is shown", !shopsUi.planRow);
 
     if (OPS_TOKEN) {
-      // Gotigin owes the agent 20 % of the price for sales & support.
+      // Gotigin owes the agent 10 % of the price for the sale, and only
+      // that one row was written (the refused Support checkout wrote none).
       const owed = await opsCall("GET", "/v1/ops/commissions?limit=500");
-      const entry = (owed.json?.entries || []).find((e) => e.books_id === booksId);
+      const mine = (owed.json?.entries || []).filter((e) => e.books_id === booksId);
+      const entry = mine[0];
       assert(
-        "commission: the sales & support agent is owed 20 % of ₹5,000",
-        entry &&
+        "commission: the agent is owed 10 % of ₹5,000 for Sales, one row",
+        mine.length === 1 &&
           entry.agent_id === agents.sales_and_support &&
-          entry.purchase_role === "sales_and_support" &&
-          entry.rate_bps === 2000 &&
+          entry.purchase_role === "sales" &&
+          entry.rate_bps === 1000 &&
           entry.selling_price_paise === 500000 &&
-          entry.owed_paise === 100000,
-        JSON.stringify(entry || owed.json)
+          entry.owed_paise === 50000,
+        JSON.stringify(mine.length ? mine : owed.json)
       );
 
-      // The same shop again (a renewal): a sales agent has no role left, a
-      // sales & support agent only Support — and the API refuses the rest.
+      // The same shop again (a renewal): no agent has a role left, and the
+      // API refuses Sales and Support alike.
       await page.goto(`${SITE}/shop?books=${booksId}`);
       await sleep(600);
       await addLiveCloud(page);
@@ -827,24 +872,30 @@ async function main() {
         JSON.stringify(sales)
       );
       const both = await lookUpAgent(page, agents.sales_and_support);
-      assert("renewal: a sales & support agent offers Support only", JSON.stringify(both.chips) === JSON.stringify(["Support"]), JSON.stringify(both));
-      const forced = await api("POST", "/v1/billing/checkout", {
-        token: tokenA,
-        body: {
-          plan_id: "live_cloud",
-          books_id: booksId,
-          quota_gb: 10,
-          speed_mbps: 2.5,
-          provider: "mock",
-          agent_id: agents.sales_and_support,
-          purchase_role: "sales",
-        },
-      });
       assert(
-        "renewal: the API refuses a role the agent no longer has",
-        forced.status === 400 && forced.json?.code === "agent_role_not_allowed",
-        `${forced.status} ${JSON.stringify(forced.json)}`
+        "renewal: a sales & support agent has no role for this shop",
+        both.chips.length === 0 && /no purchase role/i.test(both.status),
+        JSON.stringify(both)
       );
+      for (const role of ["sales", "support"]) {
+        const forced = await api("POST", "/v1/billing/checkout", {
+          token: tokenA,
+          body: {
+            plan_id: "live_cloud",
+            books_id: booksId,
+            quota_gb: 10,
+            speed_mbps: 2.5,
+            provider: "mock",
+            agent_id: agents.sales_and_support,
+            purchase_role: role,
+          },
+        });
+        assert(
+          `renewal: the API refuses the ${role} role`,
+          forced.status === 400 && forced.json?.code === "agent_role_not_allowed",
+          `${forced.status} ${JSON.stringify(forced.json)}`
+        );
+      }
       await click(page, "#btn-agent-skip");
       await sleep(2000);
       const renewed = await page.evaluate(() => {
