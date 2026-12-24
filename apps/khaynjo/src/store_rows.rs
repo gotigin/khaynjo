@@ -41,6 +41,11 @@ pub const ROW_DEL: &str = "row.del";
 const META_ROWS_QUEUED: &str = "cloud_rows_queued_v1";
 /// Meta: seeded rows of a restore, waiting for the cloud's own (JSON).
 const META_RESTORE_SEED: &str = "cloud_restore_seed_v1";
+/// Meta flag: tables added to the rows after a shop's first upload have
+/// gone up once too (`stock_levels`, 2026-12-24).
+const META_ROWS_ADDED_QUEUED: &str = "cloud_rows_added_v2";
+/// Tables synced as rows since after `cloud_rows_queued_v1`.
+const ADDED_LATER: &[&str] = &["stock_levels"];
 
 /// One synced table.
 struct Spec {
@@ -78,6 +83,9 @@ const SPECS: &[Spec] = &[
     Spec { table: "units", deletes: true, local: NONE, only: "" },
     Spec { table: "unit_conversions", deletes: true, local: NONE, only: "" },
     Spec { table: "schemes", deletes: true, local: NONE, only: "" },
+    // When an item counts as low: the owner's setting per item (2026-12-24;
+    // before, a restored shop lost every reorder level).
+    Spec { table: "stock_levels", deletes: true, local: NONE, only: "" },
     Spec {
         table: "staff",
         deletes: true,
@@ -327,8 +335,12 @@ pub(super) fn install_triggers(conn: &Connection) -> Result<(), String> {
 /// Put every synced row in the outbox: books from before rows synced, and
 /// books whose cloud copy starts again from nothing.
 fn queue_all_rows(conn: &Connection) -> Result<usize, String> {
+    queue_rows_of(conn, &|_| true)
+}
+
+fn queue_rows_of(conn: &Connection, which: &dyn Fn(&str) -> bool) -> Result<usize, String> {
     let mut n = 0;
-    for s in SPECS {
+    for s in SPECS.iter().filter(|s| which(s.table)) {
         let Some(sh) = shape(conn, s)? else { continue };
         let sent: Vec<&str> = sh.sent.iter().map(String::as_str).collect();
         let t = s.table;
@@ -538,14 +550,24 @@ impl Store {
     /// rows synced, and fresh books whose seed went in before the
     /// triggers). Returns how many were queued; 0 once done.
     pub(super) fn queue_all_rows_once(&self) -> Result<usize, String> {
-        if self.meta_get(META_ROWS_QUEUED)?.is_some()
-            || self.meta_get("device_role")?.as_deref() == Some("client")
-        {
+        if self.meta_get("device_role")?.as_deref() == Some("client") {
             return Ok(0);
+        }
+        if self.meta_get(META_ROWS_QUEUED)?.is_some() {
+            // Uploaded before some tables were rows: those go up once.
+            if self.meta_get(META_ROWS_ADDED_QUEUED)?.is_some() {
+                return Ok(0);
+            }
+            return self.in_transaction(|| {
+                let n = queue_rows_of(&self.conn, &|t| ADDED_LATER.contains(&t))?;
+                self.meta_set(META_ROWS_ADDED_QUEUED, "1")?;
+                Ok(n)
+            });
         }
         self.in_transaction(|| {
             let n = queue_all_rows(&self.conn)?;
             self.meta_set(META_ROWS_QUEUED, "1")?;
+            self.meta_set(META_ROWS_ADDED_QUEUED, "1")?;
             Ok(n)
         })
     }
@@ -554,7 +576,7 @@ impl Store {
     /// id): every row goes up again on the next open or round.
     pub(super) fn queue_all_rows_again(&self) -> Result<(), String> {
         self.conn
-            .execute("DELETE FROM meta WHERE key = ?1", params![META_ROWS_QUEUED])
+            .execute("DELETE FROM meta WHERE key IN (?1, ?2)", params![META_ROWS_QUEUED, META_ROWS_ADDED_QUEUED])
             .map_err(|e| e.to_string())?;
         self.queue_all_rows_once().map(|_| ())
     }
@@ -768,6 +790,23 @@ mod tests {
             assert!(v["row"].get("pin_hash").is_none(), "{v}");
             assert!(v["row"].get("password_hash").is_none(), "{v}");
         }
+        sent_all(&b.store);
+        assert_eq!(b.store.queue_all_rows_once().unwrap(), 0, "once is enough");
+    }
+
+    #[test]
+    fn a_shop_uploaded_before_reorder_levels_synced_sends_them_once() {
+        let b = books();
+        let actor = owner(&b.store);
+        let p = crate::domain::Product::new_basic("onion", "Onion", crate::domain::Money::from_rupees(40));
+        b.store.upsert_product(&p).unwrap();
+        b.store.set_reorder_level("onion", 5, &actor).unwrap();
+        sent_all(&b.store);
+        // An older shop: its first upload happened before stock_levels
+        // were rows, so the level never went up.
+        b.store.conn.execute("DELETE FROM meta WHERE key = ?1", params![META_ROWS_ADDED_QUEUED]).unwrap();
+        assert_eq!(b.store.queue_all_rows_once().unwrap(), 1);
+        assert!(waiting(&b.store).iter().any(|(ty, tb, v)| ty == ROW_PUT && tb == "stock_levels" && v["row"]["product_id"] == "onion"));
         sent_all(&b.store);
         assert_eq!(b.store.queue_all_rows_once().unwrap(), 0, "once is enough");
     }

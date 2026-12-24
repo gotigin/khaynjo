@@ -747,6 +747,181 @@ mod local_cloud_tests {
         }
     }
 
+    /// Everything a setup file brings is what the cloud brings back: a
+    /// prepared setup loaded into a new shop before it has a cloud year,
+    /// the year bought later, an agent's changes loaded into the shop once
+    /// it has sales, then the device wiped and the shop restored.
+    #[test]
+    #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
+    fn a_shop_set_up_from_a_file_comes_back_whole_from_the_cloud() {
+        use crate::setup_file::{SetupFile, SetupKind};
+        use crate::store::setup::ChangeAction;
+        use serde_json::Value;
+        use std::collections::{BTreeMap, HashMap, HashSet};
+        local_api();
+        let n = nanos();
+        let token = format!("dev:setupfile-{n}:setupfile-{n}@example.test");
+        let me = cloud_api::fetch_me(&token).expect("the account");
+        let webp = |seed: u8, len: usize| {
+            let mut b = b"RIFF\0\0\0\0WEBPVP8 ".to_vec();
+            b.resize(len, seed);
+            b
+        };
+
+        // The agent prepares the shop on their own device.
+        let agent_dir = crate::test_dirs::run_root().join(format!("setupfile-agent-{n}"));
+        let (_i, agent) = local_servers::create_local_server(&agent_dir, "Agent desk").unwrap();
+        let ao = agent.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
+        agent.set_org_name("Rajdhani Non-Veg Caterers").unwrap();
+        let cat = agent.add_category("Chicken Gravy").unwrap();
+        std::fs::write(agent.item_images_dir().unwrap().join("cat-gravy.webp"), webp(3, 4_000)).unwrap();
+        agent.set_category_image(&cat.id, "custom:cat-gravy.webp").unwrap();
+        let tandoor = agent.add_station("Tandoor").unwrap();
+        let gst = agent.add_tax_rate("GST 5", "GST", 500).unwrap();
+        let mut masala = Product::new_basic(format!("masala-{n}"), "Chicken Masala", Money::from_rupees(150));
+        masala.category_id = cat.id.clone();
+        masala.station_id = tandoor.id.clone();
+        masala.tax_rate_id = gst.id.clone();
+        masala.aliases_json = r#"["ચીકન મસાલા"]"#.into();
+        std::fs::write(agent.item_images_dir().unwrap().join(format!("{}.webp", masala.id)), webp(1, 20_000)).unwrap();
+        masala.image_key = Some(format!("custom:{}.webp", masala.id));
+        agent.upsert_product(&masala).unwrap();
+        let chicken = Product::new_raw_material("Chicken", "kg");
+        agent.upsert_product(&chicken).unwrap();
+        agent.set_recipe_from_text(&masala.id, "Chicken=0.25", &ao).unwrap();
+        agent.add_unit_conversion("kg", "g", 1_000_000).ok();
+        agent.ensure_floor_area("AC Hall").unwrap();
+        let t = agent.add_table("AC 1").unwrap();
+        agent.set_table_area(&t.id, "AC Hall").unwrap();
+        agent
+            .upsert_scheme(&crate::schemes::Scheme {
+                id: format!("combo-{n}"),
+                name: "Thali combo".into(),
+                kind: crate::schemes::SchemeKind::PercentItems,
+                trigger_json: "{}".into(),
+                reward_json: r#"{"percent":10}"#.into(),
+                active: false,
+            })
+            .unwrap();
+        agent.add_staff("Salim", crate::domain::StaffRole::Waiter, "", "1111", &ao).unwrap();
+        agent.add_customer("Mehta", "98450 11111").unwrap();
+        std::fs::write(agent.brand_images_dir().unwrap().join("bill_logo.webp"), webp(5, 3_000)).unwrap();
+        agent.meta_set_for_test("bill_logo_key", Some("custom:bill_logo.webp"));
+        agent.meta_set_for_test("bill_footer", Some("Thank you, visit again"));
+        let file = SetupFile::from_bytes(&agent.export_setup(SetupKind::Setup, "Imran").unwrap().to_bytes().unwrap()).unwrap();
+
+        // 1. The customer creates the shop and loads the file while creating
+        //    it. No cloud year yet: the shop syncs nothing, keeps it all.
+        let first = crate::test_dirs::run_root().join(format!("setupfile-first-{n}"));
+        let (_info, shop) = local_servers::create_local_server(&first, "Rajdhani").unwrap();
+        let owner = shop.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
+        let plan = shop.plan_setup(&file, &HashMap::new(), true).unwrap();
+        let ticked: HashSet<String> = plan.changes.iter().filter(|c| c.action != ChangeAction::Choose).map(|c| c.key.clone()).collect();
+        shop.apply_setup(&file, &plan, &ticked, true, &owner).unwrap();
+        let books_id = shop.books_id().unwrap();
+        let unpaid = cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("the shop registers");
+        assert_eq!(unpaid.pushed, 0, "nothing goes up before a year is bought: {unpaid:?}");
+        assert!(shop.sync_freshness().unwrap().unsent_outbox > 0, "the setup waits in the outbox");
+
+        // 2. The year is bought later: everything that waited goes up.
+        let checkout = cloud_api::start_checkout_configure(&token, "live_cloud", "mock", Some(10), Some(2.5), Some(&books_id))
+            .expect("a checkout for this shop");
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
+        for _ in 0..5 {
+            cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("a paid shop syncs");
+        }
+        assert_eq!(shop.sync_freshness().unwrap().unsent_outbox, 0);
+
+        // 3. The shop trades, then the agent's changes come in.
+        let mut cart = Cart::default();
+        cart.add_or_bump(&shop.get_product(&masala.id).unwrap().unwrap());
+        shop.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
+        shop.set_reorder_level(&masala.id, 7, &owner).unwrap();
+        let copy = SetupFile::from_bytes(&shop.export_setup(SetupKind::Copy, "").unwrap().to_bytes().unwrap()).unwrap();
+        let helper_dir = crate::test_dirs::run_root().join(format!("setupfile-helper-{n}"));
+        let (_h, helper) = local_servers::create_local_server(&helper_dir, "Setup copy").unwrap();
+        let ho = helper.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
+        helper.open_setup_copy(&copy, &ho).unwrap();
+        let mut m = helper.get_product(&masala.id).unwrap().unwrap();
+        m.price = Money::from_rupees(160);
+        std::fs::write(helper.item_images_dir().unwrap().join("new-masala.webp"), webp(9, 25_000)).unwrap();
+        m.image_key = Some("custom:new-masala.webp".into());
+        helper.upsert_product(&m).unwrap();
+        helper.upsert_product(&Product::new_basic(format!("raan-{n}"), "Mutton Raan", Money::from_rupees(1400))).unwrap();
+        helper.add_staff("Arif", crate::domain::StaffRole::Waiter, "", "2222", &ho).unwrap();
+        let changes = SetupFile::from_bytes(&helper.export_setup_changes("Imran").unwrap().to_bytes().unwrap()).unwrap();
+        let plan = shop.plan_setup(&changes, &HashMap::new(), false).unwrap();
+        shop.apply_setup(&changes, &plan, &plan.ticked_keys(), false, &owner).unwrap();
+        for _ in 0..5 {
+            cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("syncs");
+        }
+        assert_eq!(shop.sync_freshness().unwrap().unsent_outbox, 0);
+
+        // What the shop holds, and its sales.
+        let snapshot = |s: &Store| -> BTreeMap<(String, String), BTreeMap<String, Value>> {
+            s.export_setup(SetupKind::Setup, "")
+                .unwrap()
+                .records
+                .into_iter()
+                .map(|r| ((r.kind, r.id), r.fields))
+                .collect()
+        };
+        let before = snapshot(&shop);
+        let sales_before = sale_totals(&shop);
+        assert_eq!(sales_before.len(), 1);
+
+        // 4. The device is wiped; the shop comes back from the cloud.
+        drop(shop);
+        let _ = std::fs::remove_dir_all(&first);
+        let second = crate::test_dirs::run_root().join(format!("setupfile-second-{n}"));
+        let shops = cloud_api::sync_list_books(&token).unwrap();
+        let listed = shops.iter().find(|s| s.books_id == books_id).expect("listed").clone();
+        let restored = restore_cloud_shop(&second, &session(&token), &me, &listed, &|| false).expect("restored");
+        let back = restored.store;
+        let after = snapshot(&back);
+        let mut kinds: BTreeMap<String, usize> = BTreeMap::new();
+        for (k, _) in before.keys() {
+            *kinds.entry(k.clone()).or_default() += 1;
+        }
+        eprintln!("compared after restore: {kinds:?}");
+        for kind in ["dish", "category", "station", "tax_rate", "table", "area", "offer", "staff", "customer", "conversion", "setting"] {
+            assert!(kinds.get(kind).copied().unwrap_or(0) > 0, "no {kind} compared");
+        }
+        let mut missing = Vec::new();
+        for (k, fields) in &before {
+            match after.get(k) {
+                None => missing.push(format!("{k:?} not back")),
+                Some(f) => {
+                    for (name, v) in fields {
+                        if f.get(name) != Some(v) {
+                            missing.push(format!("{k:?} {name}: {v} → {:?}", f.get(name)));
+                        }
+                    }
+                }
+            }
+        }
+        for k in after.keys() {
+            if !before.contains_key(k) {
+                missing.push(format!("{k:?} only after"));
+            }
+        }
+        assert!(missing.is_empty(), "configuration not back from the cloud:\n{}", missing.join("\n"));
+        assert_eq!(sale_totals(&back), sales_before);
+        assert_eq!(back.reorder_level(&masala.id).unwrap(), 7, "reorder levels come back");
+        // The photos too.
+        let m = back.get_product(&masala.id).unwrap().unwrap();
+        let path = back.item_images_dir().unwrap().join(m.image_key.unwrap().trim_start_matches("custom:"));
+        assert_eq!(std::fs::read(path).unwrap(), webp(9, 25_000));
+        // Staff came back without PINs; the Owner gives first ones.
+        assert!(back.list_staff().unwrap().iter().filter(|s| !s.is_owner()).all(|s| !s.has_pin()));
+        drop(back);
+        drop(agent);
+        drop(helper);
+        for dir in [agent_dir, helper_dir, second] {
+            let _ = std::fs::remove_dir_all(dir);
+        }
+    }
+
     /// View on demand (owner plan step 10): another device of the owner
     /// reads the shop's day, one bill and its items from the cloud, without
     /// a shop of its own and without pulling the copy.
