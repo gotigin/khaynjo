@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Aquesta botiga no té pla al núvol, així que el núv
 msg_cloud_restore_ended	El pla al núvol d’aquesta botiga ha acabat, així que ja no se’n poden baixar les dades. Renova’l a la Botiga al núvol i torna-ho a provar.
 msg_cloud_restore_support_only	El pla d’aquesta botiga només inclou assistència, així que el núvol no en guarda cap dada.
 msg_cloud_restore_failed	La baixada s’ha aturat abans d’acabar ({why}). No s’ha guardat res en aquest dispositiu i les dades de la botiga són segures al núvol. Torna-ho a provar.
-msg_cloud_restore_done	La botiga ha tornat de Khaynjo Cloud: {n} canvi(s) baixat(s). Defineix un PIN de propietari per obrir-la.
+msg_cloud_restore_done	La botiga ha tornat de Khaynjo Cloud: {n} canvi(s) baixat(s). Introdueix el teu PIN de propietari, o tria'n un de nou, per obrir-la.
 msg_cloud_restore_other_device	Aquesta botiga encara és oberta en un altre dispositiu. Fins que aquell dispositiu s’aturi, aquest només en rep els canvis.
 msg_cloud_restore_downloading	S’està baixant la botiga de Khaynjo Cloud…
 msg_cloud_restore_has_books	Aquesta botiga ja té els seus propis llibres aquí, així que no s’hi pot restaurar una altra botiga.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Dispositius i dades
 settings_grp_cloud	Missatges i núvol
 settings_side_menu	Barra lateral: quines pantalles es mostren i en quin ordre
 settings_side_menu_title	Barra lateral
+act_setup_loaded	Fitxer de configuració carregat
+act_setup_undone	Importació de configuració desfeta
+setup_files_title	Fitxer de configuració de la botiga
+setup_files_help	Passa la configuració d'una botiga d'un dispositiu a un altre sense iniciar-hi la sessió: menú, preus, fotos, taules, personal (mai els seus PIN) i ajustos. Mai comptes ni pagaments.
+setup_save_btn	Desa la configuració de la botiga com a fitxer…
+setup_help_btn	Envia una còpia per rebre ajuda amb la configuració…
+setup_load_btn	Carrega un fitxer de configuració…
+setup_undo_btn	Desfés l'última importació de configuració
+setup_changes_btn	Desa els meus canvis com a fitxer…
+setup_open_copy	Obre una còpia de configuració…
+setup_copy_banner	Això és una còpia de configuració de {shop}. No fa comptes i mai va al núvol. Fes els canvis, desa'ls com a fitxer i envia'l a la botiga.
+setup_review_title	Comprova què canvia el fitxer
+setup_review_from	De {who}, fet {when}. Marcats amb ✓: {n} de {m} canvis.
+setup_review_before	Aquest fitxer ja s'havia carregat aquí abans.
+setup_review_open_orders	Hi ha comandes obertes: els tipus d'impost només canvien quan es tanquen.
+setup_review_tap	Les línies amb ✓ s'aplicaran: toca una línia per afegir-hi o treure'n el ✓. Una línia amb ? pregunta quina es vol dir: toca-la per triar.
+setup_yes_off	Toca aquí per acceptar els canvis marcats amb ⚠ (diners, impostos, permisos)
+setup_yes_on	✓ Acceptes els canvis marcats amb ⚠ (diners, impostos, permisos)
+setup_apply	Aplica els canvis marcats ({n})
+setup_line_add	afegir
+setup_line_remove	treure
+setup_line_new	afegir com a nou
+setup_line_same	igual que «{name}»
+setup_line_conflict	també canviat aquí: es manté el teu tret que el marquis amb ✓
+setup_val_changed	canviat
+setup_val_photo	foto nova
+setup_val_empty	buit
+setup_val_on	activat
+setup_val_off	desactivat
+setup_applied	Configuració carregada ({n} canvis). Per desfer-ho: Ajustos → Còpia → Desfés l'última importació de configuració.
+setup_saved	Fitxer de configuració desat.
+setup_save_failed	No s'ha pogut desar el fitxer de configuració.
+setup_nothing	Res d'aquest fitxer canvia aquesta botiga.
+setup_undone	Importació de configuració desfeta: {n} restaurats, {k} mantinguts perquè han canviat des d'aleshores.
+setup_first_summary	Vols carregar la configuració de «{shop}» preparada per {who}? Fa {n} canvis en aquesta botiga nova: menú, taules, personal i ajustos. El personal rebrà els seus PIN de tu més endavant.
+setup_load_it	Carrega-la
+setup_copy_opened	S'ha obert la còpia de configuració de {shop}. Tria-hi un PIN, fes els canvis i desa'ls com a fitxer a Ajustos → Còpia.
+setup_copy_name	{shop} (còpia de configuració)
+setup_kind_unit	Unitat
+setup_kind_conversion	Conversió d'unitats
+setup_kind_tax_rate	Tipus d'impost
+setup_kind_station	Estació de cuina
+setup_kind_category	Categoria
+setup_kind_area	Zona
+setup_kind_table	Taula
+setup_kind_offer	Oferta
+setup_kind_dish	Plat
+setup_kind_staff	Personal
+setup_kind_customer	Client
+setup_kind_setting	Ajust de la botiga
+setup_field_name	nom
+setup_field_price	preu
+setup_field_photo	foto
+setup_field_category	categoria
+setup_field_station	estació de cuina
+setup_field_tax	impost
+setup_field_aliases	altres noms
+setup_field_available	disponible
+setup_field_role	rol
+setup_field_rights	permisos
+setup_field_phone	telèfon
+setup_field_note	nota
+setup_field_active	activat o desactivat
+setup_field_recipe	recepta
+setup_field_stock	control d'estoc
+setup_field_order	ordre
+setup_field_area	zona
+setup_field_rate	tipus
+setup_field_details	detalls
+setup_set_bill	format del compte
+setup_set_kot	tiquets de cuina
+setup_set_tax	impost
+setup_set_pay	pagaments
+setup_set_shop	nom i logotip de la botiga
+setup_set_screens	pantalles i barra lateral
+setup_set_other	altres ajustos
+pin_hint_old_or_new	El teu PIN de propietari ha tornat del núvol: introdueix-lo o tria'n un de nou
+msg_setup_photo_damaged	Una foto del fitxer de configuració està malmesa. Demana el fitxer de nou.
+msg_setup_copy_no_tills	Una còpia de configuració no pot tenir caixes addicionals.
+msg_setup_copy_no_cloud	Una còpia de configuració es queda en aquest dispositiu i mai va al núvol.
+msg_setup_open_orders	Primer acaba les comandes obertes: els tipus d'impost no poden canviar mentre hi hagi comandes obertes.
+msg_xtill_load_setup_file	Carregar un fitxer de configuració
+msg_setup_not_copy	Només una còpia de configuració pot desar els seus canvis com a fitxer.
+msg_xtill_save_setup_file	Desar un fitxer de configuració
+msg_setup_needs_yes	Alguns canvis necessiten primer el teu sí per separat.
+msg_setup_wrong_shop	Aquests canvis es van fer per a una altra botiga.
+msg_setup_is_copy	Aquest fitxer és una còpia d'una botiga per rebre ajuda amb la configuració. Obre'l com a còpia de configuració al dispositiu de qui ajuda.
+msg_setup_undone_already	Aquesta importació ja s'havia desfet.
+msg_setup_copy_no_bills	Això és una còpia de configuració: no pot fer comptes. Desa els teus canvis com a fitxer i envia'l a la botiga.
+msg_setup_not_setup	Això no és un fitxer de configuració de Khaynjo.
+msg_setup_unknown_kind	Aquest fitxer de configuració conté alguna cosa que aquest Khaynjo no coneix. Primer actualitza l'aplicació.
+msg_setup_damaged	Aquest fitxer de configuració està malmès o incomplet. Demana'l de nou.
+msg_setup_newer	Aquest fitxer de configuració l'ha fet un Khaynjo més nou. Primer actualitza l'aplicació.
+msg_setup_not_fresh	Aquesta botiga ja té comptes, així que no es pot carregar com a botiga nova.
+msg_xtill_undo_setup_import	Desfer una importació de configuració
+msg_setup_nothing_to_apply	No hi ha res per aplicar

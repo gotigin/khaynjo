@@ -322,6 +322,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 ids!(device_role_client_on),
                 ids!(device_role_restore),
                 ids!(device_role_new_server),
+                ids!(device_role_setup_copy),
             ] {
                 self.ui.button(cx, path).set_visible(cx, false);
             }

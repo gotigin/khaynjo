@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Acest magazin nu are plan în cloud, deci cloudul nu p
 msg_cloud_restore_ended	Planul în cloud al acestui magazin s-a încheiat, deci datele lui nu mai pot fi descărcate. Reînnoiește-l în Magazinul cloud și încearcă din nou.
 msg_cloud_restore_support_only	Planul acestui magazin include doar asistență, deci cloudul nu păstrează nicio dată a lui.
 msg_cloud_restore_failed	Descărcarea s-a oprit înainte de final ({why}). Nimic nu a rămas pe acest dispozitiv, iar datele magazinului sunt în siguranță în cloud. Încearcă din nou.
-msg_cloud_restore_done	Magazinul a revenit din Khaynjo Cloud: {n} modificare/modificări descărcate. Setează un PIN de proprietar ca să-l deschizi.
+msg_cloud_restore_done	Magazinul a revenit din Khaynjo Cloud: {n} modificare/modificări descărcate. Introdu PIN-ul de proprietar sau alege unul nou ca să-l deschizi.
 msg_cloud_restore_other_device	Acest magazin este încă deschis pe alt dispozitiv. Până când acel dispozitiv se oprește, acesta doar îi primește modificările.
 msg_cloud_restore_downloading	Se descarcă magazinul din Khaynjo Cloud…
 msg_cloud_restore_has_books	Acest magazin are deja propriile registre aici, deci nu se poate restaura alt magazin în el.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Dispozitive și date
 settings_grp_cloud	Mesaje și cloud
 settings_side_menu	Bară laterală: ce ecrane apar și în ce ordine
 settings_side_menu_title	Bară laterală
+act_setup_loaded	Fișier de configurare încărcat
+act_setup_undone	Importul configurării anulat
+setup_files_title	Fișier de configurare a magazinului
+setup_files_help	Mută configurarea unui magazin între dispozitive fără să te conectezi la el: meniu, prețuri, poze, mese, personal (niciodată PIN-urile lor) și setări. Niciodată note sau plăți.
+setup_save_btn	Salvează configurarea magazinului ca fișier…
+setup_help_btn	Trimite o copie pentru ajutor la configurare…
+setup_load_btn	Încarcă un fișier de configurare…
+setup_undo_btn	Anulează ultimul import de configurare
+setup_changes_btn	Salvează modificările mele ca fișier…
+setup_open_copy	Deschide o copie de configurare…
+setup_copy_banner	Aceasta este o copie de configurare a {shop}. Nu încasează note și nu ajunge niciodată în cloud. Fă modificările, apoi salvează-le ca fișier și trimite-l magazinului.
+setup_review_title	Verifică ce schimbă fișierul
+setup_review_from	De la {who}, făcut {when}. Marcate ✓: {n} din {m} modificări.
+setup_review_before	Acest fișier a mai fost încărcat aici.
+setup_review_open_orders	Unele comenzi sunt deschise: cotele de taxă se schimbă doar după ce sunt închise.
+setup_review_tap	Rândurile cu ✓ vor fi aplicate: atinge un rând ca să adaugi sau să scoți ✓. Un rând cu ? întreabă la care te referi: atinge-l ca să alegi.
+setup_yes_off	Atinge aici ca să fii de acord cu modificările marcate ⚠ (bani, taxe, drepturi)
+setup_yes_on	✓ Ești de acord cu modificările marcate ⚠ (bani, taxe, drepturi)
+setup_apply	Aplică modificările marcate ({n})
+setup_line_add	adaugă
+setup_line_remove	elimină
+setup_line_new	adaugă ca nou
+setup_line_same	la fel ca „{name}”
+setup_line_conflict	schimbat și aici: al tău rămâne dacă nu îl marchezi ✓
+setup_val_changed	schimbat
+setup_val_photo	poză nouă
+setup_val_empty	gol
+setup_val_on	pornit
+setup_val_off	oprit
+setup_applied	Configurare încărcată ({n} modificări). Ca s-o anulezi: Setări → Copie de rezervă → Anulează ultimul import de configurare.
+setup_saved	Fișier de configurare salvat.
+setup_save_failed	Fișierul de configurare nu a putut fi salvat.
+setup_nothing	Nimic din acest fișier nu schimbă acest magazin.
+setup_undone	Import de configurare anulat: {n} puse înapoi, {k} păstrate pentru că s-au schimbat între timp.
+setup_first_summary	Încarci configurarea „{shop}” pregătită de {who}? Face {n} modificări în acest magazin nou: meniu, mese, personal și setări. Personalul primește PIN-urile de la tine mai târziu.
+setup_load_it	Încarc-o
+setup_copy_opened	Copia de configurare a {shop} s-a deschis. Alege un PIN pentru ea, fă modificările, apoi salvează-le ca fișier în Setări → Copie de rezervă.
+setup_copy_name	{shop} (copie de configurare)
+setup_kind_unit	Unitate
+setup_kind_conversion	Conversie de unități
+setup_kind_tax_rate	Cotă de taxă
+setup_kind_station	Stație de bucătărie
+setup_kind_category	Categorie
+setup_kind_area	Zonă
+setup_kind_table	Masă
+setup_kind_offer	Ofertă
+setup_kind_dish	Fel
+setup_kind_staff	Personal
+setup_kind_customer	Client
+setup_kind_setting	Setare magazin
+setup_field_name	nume
+setup_field_price	preț
+setup_field_photo	poză
+setup_field_category	categorie
+setup_field_station	stație de bucătărie
+setup_field_tax	taxă
+setup_field_aliases	alte nume
+setup_field_available	disponibil
+setup_field_role	rol
+setup_field_rights	drepturi
+setup_field_phone	telefon
+setup_field_note	notiță
+setup_field_active	pornit sau oprit
+setup_field_recipe	rețetă
+setup_field_stock	urmărire stoc
+setup_field_order	ordine
+setup_field_area	zonă
+setup_field_rate	cotă
+setup_field_details	detalii
+setup_set_bill	format notă
+setup_set_kot	tichete bucătărie
+setup_set_tax	taxă
+setup_set_pay	plăți
+setup_set_shop	nume și logo magazin
+setup_set_screens	ecrane și bară laterală
+setup_set_other	alte setări
+pin_hint_old_or_new	PIN-ul de proprietar a revenit din cloud: introdu-l sau alege unul nou
+msg_setup_photo_damaged	O poză din fișierul de configurare este deteriorată. Cere din nou fișierul.
+msg_setup_copy_no_tills	O copie de configurare nu poate avea case suplimentare.
+msg_setup_copy_no_cloud	O copie de configurare rămâne pe acest dispozitiv și nu ajunge niciodată în cloud.
+msg_setup_open_orders	Închide mai întâi comenzile deschise: cotele de taxă nu se pot schimba cât timp sunt comenzi deschise.
+msg_xtill_load_setup_file	Încarcă un fișier de configurare
+msg_setup_not_copy	Doar o copie de configurare își poate salva modificările ca fișier.
+msg_xtill_save_setup_file	Salvează un fișier de configurare
+msg_setup_needs_yes	Unele modificări au nevoie mai întâi de acordul tău separat.
+msg_setup_wrong_shop	Aceste modificări au fost făcute pentru alt magazin.
+msg_setup_is_copy	Acest fișier este copia unui magazin pentru ajutor la configurare. Deschide-l ca copie de configurare pe dispozitivul unui ajutor.
+msg_setup_undone_already	Acest import a fost deja anulat.
+msg_setup_copy_no_bills	Aceasta este o copie de configurare: nu poate încasa note. Salvează modificările ca fișier și trimite-l magazinului.
+msg_setup_not_setup	Acesta nu este un fișier de configurare Khaynjo.
+msg_setup_unknown_kind	Acest fișier de configurare conține ceva ce acest Khaynjo nu cunoaște. Actualizează mai întâi aplicația.
+msg_setup_damaged	Acest fișier de configurare este deteriorat sau incomplet. Cere-l din nou.
+msg_setup_newer	Acest fișier de configurare a fost făcut de un Khaynjo mai nou. Actualizează mai întâi aplicația.
+msg_setup_not_fresh	Acest magazin are deja note, așa că nu se poate încărca drept magazin nou.
+msg_xtill_undo_setup_import	Anulează un import de configurare
+msg_setup_nothing_to_apply	Nimic de aplicat

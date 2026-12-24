@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Questo negozio non ha un piano cloud, quindi il cloud 
 msg_cloud_restore_ended	Il piano cloud di questo negozio è scaduto, quindi i suoi dati non si possono più scaricare. Rinnovalo nel Negozio cloud e riprova.
 msg_cloud_restore_support_only	Il piano di questo negozio include solo l’assistenza, quindi il cloud non conserva nessun suo dato.
 msg_cloud_restore_failed	Il download si è fermato prima di finire ({why}). Su questo dispositivo non è stato tenuto nulla e i dati del negozio sono al sicuro nel cloud. Riprova.
-msg_cloud_restore_done	Il negozio è tornato da Khaynjo Cloud: {n} modifica/e scaricata/e. Imposta un PIN del titolare per aprirlo.
+msg_cloud_restore_done	Il locale è tornato da Khaynjo Cloud: {n} modifica/he scaricata/e. Inserisci il tuo PIN titolare, o scegline uno nuovo, per aprirlo.
 msg_cloud_restore_other_device	Questo negozio è ancora aperto su un altro dispositivo. Finché quel dispositivo non si ferma, questo riceve solo le sue modifiche.
 msg_cloud_restore_downloading	Download del negozio da Khaynjo Cloud…
 msg_cloud_restore_has_books	Questo negozio ha già i propri registri qui, quindi non vi si può ripristinare un altro negozio.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Dispositivi e dati
 settings_grp_cloud	Messaggi e cloud
 settings_side_menu	Barra laterale: quali schermate mostrare e il loro ordine
 settings_side_menu_title	Barra laterale
+act_setup_loaded	File di configurazione caricato
+act_setup_undone	Importazione della configurazione annullata
+setup_files_title	File di configurazione del locale
+setup_files_help	Sposta la configurazione di un locale tra dispositivi senza accedervi: menu, prezzi, foto, tavoli, personale (mai i loro PIN) e impostazioni. Mai conti o pagamenti.
+setup_save_btn	Salva la configurazione in un file…
+setup_help_btn	Invia una copia per aiuto alla configurazione…
+setup_load_btn	Carica un file di configurazione…
+setup_undo_btn	Annulla l'ultima importazione di configurazione
+setup_changes_btn	Salva le mie modifiche in un file…
+setup_open_copy	Apri una copia di configurazione…
+setup_copy_banner	Questa è una copia di configurazione di {shop}. Non emette conti e non va mai nel cloud. Fai le modifiche, poi salvale in un file e invialo al locale.
+setup_review_title	Controlla cosa cambia il file
+setup_review_from	Da {who}, creato il {when}. Segnate con ✓: {n} di {m} modifiche.
+setup_review_before	Questo file è già stato caricato qui.
+setup_review_open_orders	Ci sono ordini aperti: le aliquote cambiano solo dopo la loro chiusura.
+setup_review_tap	Le righe con ✓ saranno applicate: tocca una riga per mettere o togliere il suo ✓. Una riga con ? chiede a quale ci si riferisce: toccala per scegliere.
+setup_yes_off	Tocca qui per accettare le modifiche segnate con ⚠ (denaro, tasse, permessi)
+setup_yes_on	✓ Accetti le modifiche segnate con ⚠ (denaro, tasse, permessi)
+setup_apply	Applica le modifiche segnate ({n})
+setup_line_add	aggiungi
+setup_line_remove	rimuovi
+setup_line_new	aggiungi come nuovo
+setup_line_same	uguale a «{name}»
+setup_line_conflict	cambiato anche qui: resta il tuo a meno che tu lo segni con ✓
+setup_val_changed	cambiato
+setup_val_photo	nuova foto
+setup_val_empty	vuoto
+setup_val_on	attivo
+setup_val_off	spento
+setup_applied	Configurazione caricata ({n} modifiche). Per annullarla: Impostazioni → Backup → Annulla l'ultima importazione di configurazione.
+setup_saved	File di configurazione salvato.
+setup_save_failed	Impossibile salvare il file di configurazione.
+setup_nothing	Nulla in questo file cambia questo locale.
+setup_undone	Importazione annullata: {n} ripristinati, {k} mantenuti perché cambiati nel frattempo.
+setup_first_summary	Caricare la configurazione di «{shop}» preparata da {who}? Fa {n} modifiche in questo nuovo locale: menu, tavoli, personale e impostazioni. Il personale riceverà i PIN da te più tardi.
+setup_load_it	Carica
+setup_copy_opened	Copia di configurazione di {shop} aperta. Scegli un PIN per essa, fai le modifiche, poi salvale in un file in Impostazioni → Backup.
+setup_copy_name	{shop} (copia di configurazione)
+setup_kind_unit	Unità
+setup_kind_conversion	Conversione di unità
+setup_kind_tax_rate	Aliquota
+setup_kind_station	Postazione cucina
+setup_kind_category	Categoria
+setup_kind_area	Zona
+setup_kind_table	Tavolo
+setup_kind_offer	Offerta
+setup_kind_dish	Piatto
+setup_kind_staff	Personale
+setup_kind_customer	Cliente
+setup_kind_setting	Impostazione del locale
+setup_field_name	nome
+setup_field_price	prezzo
+setup_field_photo	foto
+setup_field_category	categoria
+setup_field_station	postazione cucina
+setup_field_tax	tassa
+setup_field_aliases	altri nomi
+setup_field_available	disponibile
+setup_field_role	ruolo
+setup_field_rights	permessi
+setup_field_phone	telefono
+setup_field_note	nota
+setup_field_active	attivo o spento
+setup_field_recipe	ricetta
+setup_field_stock	gestione scorte
+setup_field_order	ordine
+setup_field_area	zona
+setup_field_rate	aliquota
+setup_field_details	dettagli
+setup_set_bill	formato del conto
+setup_set_kot	comande di cucina
+setup_set_tax	tasse
+setup_set_pay	pagamenti
+setup_set_shop	nome e logo del locale
+setup_set_screens	schermate e barra laterale
+setup_set_other	altre impostazioni
+pin_hint_old_or_new	Il tuo PIN titolare è tornato dal cloud: inseriscilo o scegline uno nuovo
+msg_setup_photo_damaged	Una foto nel file di configurazione è danneggiata. Richiedi di nuovo il file.
+msg_setup_copy_no_tills	Una copia di configurazione non può avere casse aggiuntive.
+msg_setup_copy_no_cloud	Una copia di configurazione resta su questo dispositivo e non va mai nel cloud.
+msg_setup_open_orders	Chiudi prima gli ordini aperti: le aliquote non possono cambiare finché ci sono ordini aperti.
+msg_xtill_load_setup_file	Caricare un file di configurazione
+msg_setup_not_copy	Solo una copia di configurazione può salvare le sue modifiche in un file.
+msg_xtill_save_setup_file	Salvare un file di configurazione
+msg_setup_needs_yes	Alcune modifiche richiedono prima il tuo sì separato.
+msg_setup_wrong_shop	Queste modifiche sono state fatte per un altro locale.
+msg_setup_is_copy	Questo file è la copia di un locale per aiuto alla configurazione. Aprilo come copia di configurazione sul dispositivo di chi aiuta.
+msg_setup_undone_already	Questa importazione è già stata annullata.
+msg_setup_copy_no_bills	Questa è una copia di configurazione: non può emettere conti. Salva le tue modifiche in un file e invialo al locale.
+msg_setup_not_setup	Questo non è un file di configurazione Khaynjo.
+msg_setup_unknown_kind	Questo file di configurazione contiene qualcosa che questo Khaynjo non conosce. Aggiorna prima l'app.
+msg_setup_damaged	Questo file di configurazione è danneggiato o incompleto. Richiedilo di nuovo.
+msg_setup_newer	Questo file di configurazione è stato creato da un Khaynjo più recente. Aggiorna prima l'app.
+msg_setup_not_fresh	Questo locale ha già dei conti, quindi non può essere caricato come nuovo locale.
+msg_xtill_undo_setup_import	Annullare un'importazione di configurazione
+msg_setup_nothing_to_apply	Niente da applicare

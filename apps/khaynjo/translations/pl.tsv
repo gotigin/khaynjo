@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Ten sklep nie ma planu w chmurze, więc chmura nie prz
 msg_cloud_restore_ended	Plan w chmurze tego sklepu wygasł, więc jego danych nie można już pobrać. Odnów go w sklepie chmury i spróbuj ponownie.
 msg_cloud_restore_support_only	Plan tego sklepu obejmuje tylko wsparcie, więc chmura nie przechowuje żadnych jego danych.
 msg_cloud_restore_failed	Pobieranie zatrzymało się przed końcem ({why}). Na tym urządzeniu nic nie zachowano, a dane sklepu są bezpieczne w chmurze. Spróbuj ponownie.
-msg_cloud_restore_done	Sklep wrócił z Khaynjo Cloud: pobrano zmian: {n}. Ustaw PIN właściciela, aby go otworzyć.
+msg_cloud_restore_done	Sklep wrócił z Khaynjo Cloud: pobrano zmian: {n}. Wpisz swój PIN właściciela albo wybierz nowy, aby go otworzyć.
 msg_cloud_restore_other_device	Ten sklep jest nadal otwarty na innym urządzeniu. Dopóki tamto urządzenie się nie zatrzyma, to tylko odbiera jego zmiany.
 msg_cloud_restore_downloading	Pobieranie sklepu z Khaynjo Cloud…
 msg_cloud_restore_has_books	Ten sklep ma tu już własne księgi, więc nie można przywrócić do niego innego sklepu.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Urządzenia i dane
 settings_grp_cloud	Wiadomości i chmura
 settings_side_menu	Pasek boczny: które ekrany są widoczne i w jakiej kolejności
 settings_side_menu_title	Pasek boczny
+act_setup_loaded	Wczytano plik konfiguracji
+act_setup_undone	Cofnięto import konfiguracji
+setup_files_title	Plik konfiguracji sklepu
+setup_files_help	Przenieś konfigurację sklepu między urządzeniami bez logowania się do niego: menu, ceny, zdjęcia, stoły, personel (nigdy ich PIN-y) i ustawienia. Nigdy rachunki ani płatności.
+setup_save_btn	Zapisz konfigurację sklepu jako plik…
+setup_help_btn	Wyślij kopię do pomocy przy konfiguracji…
+setup_load_btn	Wczytaj plik konfiguracji…
+setup_undo_btn	Cofnij ostatni import konfiguracji
+setup_changes_btn	Zapisz moje zmiany jako plik…
+setup_open_copy	Otwórz kopię konfiguracji…
+setup_copy_banner	To jest kopia konfiguracji sklepu {shop}. Nie przyjmuje rachunków i nigdy nie trafia do chmury. Wprowadź zmiany, zapisz je jako plik i wyślij go do sklepu.
+setup_review_title	Sprawdź, co zmienia plik
+setup_review_from	Od: {who}, utworzono {when}. Zaznaczone ✓: {n} z {m} zmian.
+setup_review_before	Ten plik był już tu wczytany.
+setup_review_open_orders	Niektóre zamówienia są otwarte: stawki podatku zmienią się dopiero po ich zamknięciu.
+setup_review_tap	Wiersze z ✓ zostaną zastosowane: dotknij wiersza, aby dodać lub usunąć ✓. Wiersz z ? pyta, o który chodzi: dotknij go, aby wybrać.
+setup_yes_off	Dotknij tutaj, aby zgodzić się na zmiany oznaczone ⚠ (pieniądze, podatki, uprawnienia)
+setup_yes_on	✓ Zgadzasz się na zmiany oznaczone ⚠ (pieniądze, podatki, uprawnienia)
+setup_apply	Zastosuj zaznaczone zmiany ({n})
+setup_line_add	dodaj
+setup_line_remove	usuń
+setup_line_new	dodaj jako nowy
+setup_line_same	to samo co „{name}”
+setup_line_conflict	zmienione też tutaj: twoja wersja zostaje, chyba że zaznaczysz ✓
+setup_val_changed	zmienione
+setup_val_photo	nowe zdjęcie
+setup_val_empty	puste
+setup_val_on	wł.
+setup_val_off	wył.
+setup_applied	Wczytano konfigurację (zmiany: {n}). Aby cofnąć: Ustawienia → Kopia zapasowa → Cofnij ostatni import konfiguracji.
+setup_saved	Zapisano plik konfiguracji.
+setup_save_failed	Nie udało się zapisać pliku konfiguracji.
+setup_nothing	Nic w tym pliku nie zmienia tego sklepu.
+setup_undone	Cofnięto import konfiguracji: przywrócono {n}, zachowano {k}, bo zmieniły się od tego czasu.
+setup_first_summary	Wczytać konfigurację „{shop}” przygotowaną przez: {who}? Wprowadzi zmiany ({n}) w tym nowym sklepie: menu, stoły, personel i ustawienia. Personel dostanie PIN-y od ciebie później.
+setup_load_it	Wczytaj
+setup_copy_opened	Otwarto kopię konfiguracji sklepu {shop}. Wybierz dla niej PIN, wprowadź zmiany, a potem zapisz je jako plik w Ustawienia → Kopia zapasowa.
+setup_copy_name	{shop} (kopia konfiguracji)
+setup_kind_unit	Jednostka
+setup_kind_conversion	Przeliczenie jednostek
+setup_kind_tax_rate	Stawka podatku
+setup_kind_station	Stacja kuchenna
+setup_kind_category	Kategoria
+setup_kind_area	Obszar
+setup_kind_table	Stół
+setup_kind_offer	Oferta
+setup_kind_dish	Danie
+setup_kind_staff	Personel
+setup_kind_customer	Klient
+setup_kind_setting	Ustawienie sklepu
+setup_field_name	nazwa
+setup_field_price	cena
+setup_field_photo	zdjęcie
+setup_field_category	kategoria
+setup_field_station	stacja kuchenna
+setup_field_tax	podatek
+setup_field_aliases	inne nazwy
+setup_field_available	dostępne
+setup_field_role	rola
+setup_field_rights	uprawnienia
+setup_field_phone	telefon
+setup_field_note	notatka
+setup_field_active	wł. lub wył.
+setup_field_recipe	przepis
+setup_field_stock	śledzenie stanu
+setup_field_order	kolejność
+setup_field_area	obszar
+setup_field_rate	stawka
+setup_field_details	szczegóły
+setup_set_bill	wygląd rachunku
+setup_set_kot	bony kuchenne
+setup_set_tax	podatek
+setup_set_pay	płatności
+setup_set_shop	nazwa i logo sklepu
+setup_set_screens	ekrany i pasek boczny
+setup_set_other	inne ustawienia
+pin_hint_old_or_new	Twój PIN właściciela wrócił z chmury: wpisz go albo wybierz nowy
+msg_setup_photo_damaged	Zdjęcie w pliku konfiguracji jest uszkodzone. Poproś o plik ponownie.
+msg_setup_copy_no_tills	Kopia konfiguracji nie może mieć dodatkowych kas.
+msg_setup_copy_no_cloud	Kopia konfiguracji zostaje na tym urządzeniu i nigdy nie trafia do chmury.
+msg_setup_open_orders	Najpierw zakończ otwarte zamówienia: stawki podatku nie mogą się zmienić, gdy zamówienia są otwarte.
+msg_xtill_load_setup_file	Wczytaj plik konfiguracji
+msg_setup_not_copy	Tylko kopia konfiguracji może zapisać swoje zmiany jako plik.
+msg_xtill_save_setup_file	Zapisz plik konfiguracji
+msg_setup_needs_yes	Niektóre zmiany wymagają najpierw twojej osobnej zgody.
+msg_setup_wrong_shop	Te zmiany zrobiono dla innego sklepu.
+msg_setup_is_copy	Ten plik to kopia sklepu do pomocy przy konfiguracji. Otwórz go jako kopię konfiguracji na urządzeniu osoby pomagającej.
+msg_setup_undone_already	Ten import został już cofnięty.
+msg_setup_copy_no_bills	To jest kopia konfiguracji: nie może przyjmować rachunków. Zapisz zmiany jako plik i wyślij go do sklepu.
+msg_setup_not_setup	To nie jest plik konfiguracji Khaynjo.
+msg_setup_unknown_kind	Ten plik konfiguracji zawiera coś, czego ta wersja Khaynjo nie zna. Najpierw zaktualizuj aplikację.
+msg_setup_damaged	Ten plik konfiguracji jest uszkodzony lub niekompletny. Poproś o niego ponownie.
+msg_setup_newer	Ten plik konfiguracji utworzyła nowsza wersja Khaynjo. Najpierw zaktualizuj aplikację.
+msg_setup_not_fresh	Ten sklep ma już rachunki, więc nie można go wczytać jako nowego sklepu.
+msg_xtill_undo_setup_import	Cofnij import konfiguracji
+msg_setup_nothing_to_apply	Nic do zastosowania

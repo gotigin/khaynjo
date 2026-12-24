@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	این فروشگاه طرح ابری ندارد، پ�
 msg_cloud_restore_ended	طرح ابری این فروشگاه تمام شده است، پس داده‌هایش دیگر قابل دانلود نیست. آن را در فروشگاه ابری تمدید کنید و دوباره امتحان کنید.
 msg_cloud_restore_support_only	طرح این فروشگاه فقط پشتیبانی است، پس ابر هیچ داده‌ای از آن نگه نمی‌دارد.
 msg_cloud_restore_failed	دانلود پیش از پایان متوقف شد ({why}). چیزی روی این دستگاه نگه داشته نشد و داده‌های فروشگاه در ابر امن است. دوباره امتحان کنید.
-msg_cloud_restore_done	فروشگاه از ابر Khaynjo برگشت: {n} تغییر دانلود شد. برای باز کردن آن PIN مالک را تنظیم کنید.
+msg_cloud_restore_done	فروشگاه از ابر Khaynjo برگشت: {n} تغییر دانلود شد. برای باز کردن آن، PIN مالک خود را وارد کنید یا یکی جدید انتخاب کنید.
 msg_cloud_restore_other_device	این فروشگاه هنوز روی دستگاه دیگری باز است. تا آن دستگاه متوقف نشود، این دستگاه فقط تغییرات آن را دریافت می‌کند.
 msg_cloud_restore_downloading	در حال دانلود فروشگاه از ابر Khaynjo…
 msg_cloud_restore_has_books	این فروشگاه از قبل دفاتر خودش را اینجا دارد، پس نمی‌توان فروشگاه دیگری را در آن بازگرداند.
@@ -2531,3 +2531,99 @@ settings_grp_devices	دستگاه‌ها و داده‌ها
 settings_grp_cloud	پیام‌ها و ابر
 settings_side_menu	نوار کناری: کدام صفحه‌ها نشان داده شوند و ترتیب آن‌ها
 settings_side_menu_title	نوار کناری
+act_setup_loaded	فایل راه‌اندازی بارگذاری شد
+act_setup_undone	وارد کردن راه‌اندازی لغو شد
+setup_files_title	فایل راه‌اندازی فروشگاه
+setup_files_help	راه‌اندازی یک فروشگاه را بدون ورود به آن بین دستگاه‌ها جابه‌جا کنید: منو، قیمت‌ها، عکس‌ها، میزها، کارکنان (هرگز PIN آن‌ها) و تنظیمات. هرگز صورتحساب‌ها یا پرداخت‌ها.
+setup_save_btn	ذخیرهٔ راه‌اندازی فروشگاه به‌صورت فایل…
+setup_help_btn	ارسال یک نسخه برای کمک در راه‌اندازی…
+setup_load_btn	بارگذاری فایل راه‌اندازی…
+setup_undo_btn	لغو آخرین وارد کردن راه‌اندازی
+setup_changes_btn	ذخیرهٔ تغییرات من به‌صورت فایل…
+setup_open_copy	باز کردن نسخهٔ راه‌اندازی…
+setup_copy_banner	این یک نسخهٔ راه‌اندازی از {shop} است. صورتحساب نمی‌گیرد و هرگز به ابر نمی‌رود. تغییرات را انجام دهید، سپس آن‌ها را به‌صورت فایل ذخیره کنید و برای فروشگاه بفرستید.
+setup_review_title	بررسی کنید فایل چه چیزی را تغییر می‌دهد
+setup_review_from	از {who}، ساخته‌شده در {when}. علامت‌خورده با ✓: {n} از {m} تغییر.
+setup_review_before	این فایل قبلاً اینجا بارگذاری شده است.
+setup_review_open_orders	برخی سفارش‌ها باز هستند: نرخ‌های مالیات فقط پس از بسته شدن آن‌ها تغییر می‌کنند.
+setup_review_tap	خط‌های دارای ✓ اعمال می‌شوند: روی یک خط بزنید تا ✓ آن را اضافه یا حذف کنید. خطی که ? دارد می‌پرسد منظور کدام است: برای انتخاب روی آن بزنید.
+setup_yes_off	برای موافقت با تغییرات علامت‌خورده با ⚠ اینجا بزنید (پول، مالیات، دسترسی‌ها)
+setup_yes_on	✓ با تغییرات علامت‌خورده با ⚠ موافقت می‌کنید (پول، مالیات، دسترسی‌ها)
+setup_apply	اعمال تغییرات علامت‌خورده ({n})
+setup_line_add	افزودن
+setup_line_remove	حذف
+setup_line_new	افزودن به‌عنوان جدید
+setup_line_same	همان «{name}»
+setup_line_conflict	اینجا هم تغییر کرده: مال شما می‌ماند مگر اینکه آن را با ✓ علامت بزنید
+setup_val_changed	تغییرکرده
+setup_val_photo	عکس جدید
+setup_val_empty	خالی
+setup_val_on	روشن
+setup_val_off	خاموش
+setup_applied	راه‌اندازی بارگذاری شد ({n} تغییر). برای لغو: تنظیمات → پشتیبان → لغو آخرین وارد کردن راه‌اندازی.
+setup_saved	فایل راه‌اندازی ذخیره شد.
+setup_save_failed	ذخیرهٔ فایل راه‌اندازی ممکن نشد.
+setup_nothing	هیچ چیز در این فایل این فروشگاه را تغییر نمی‌دهد.
+setup_undone	وارد کردن راه‌اندازی لغو شد: {n} برگردانده شد، {k} نگه داشته شد چون از آن زمان تغییر کرده‌اند.
+setup_first_summary	راه‌اندازی «{shop}» که {who} آماده کرده بارگذاری شود؟ {n} تغییر در این فروشگاه جدید ایجاد می‌کند: منو، میزها، کارکنان و تنظیمات. کارکنان PIN خود را بعداً از شما می‌گیرند.
+setup_load_it	بارگذاری
+setup_copy_opened	نسخهٔ راه‌اندازی {shop} باز شد. برای آن یک PIN انتخاب کنید، تغییرات را انجام دهید، سپس آن‌ها را در تنظیمات → پشتیبان به‌صورت فایل ذخیره کنید.
+setup_copy_name	{shop} (نسخهٔ راه‌اندازی)
+setup_kind_unit	واحد
+setup_kind_conversion	تبدیل واحد
+setup_kind_tax_rate	نرخ مالیات
+setup_kind_station	ایستگاه آشپزخانه
+setup_kind_category	دسته
+setup_kind_area	ناحیه
+setup_kind_table	میز
+setup_kind_offer	پیشنهاد ویژه
+setup_kind_dish	غذا
+setup_kind_staff	کارمند
+setup_kind_customer	مشتری
+setup_kind_setting	تنظیم فروشگاه
+setup_field_name	نام
+setup_field_price	قیمت
+setup_field_photo	عکس
+setup_field_category	دسته
+setup_field_station	ایستگاه آشپزخانه
+setup_field_tax	مالیات
+setup_field_aliases	نام‌های دیگر
+setup_field_available	موجود
+setup_field_role	نقش
+setup_field_rights	دسترسی‌ها
+setup_field_phone	تلفن
+setup_field_note	یادداشت
+setup_field_active	روشن یا خاموش
+setup_field_recipe	دستور پخت
+setup_field_stock	پیگیری موجودی
+setup_field_order	ترتیب
+setup_field_area	ناحیه
+setup_field_rate	نرخ
+setup_field_details	جزئیات
+setup_set_bill	قالب صورتحساب
+setup_set_kot	برگه‌های آشپزخانه
+setup_set_tax	مالیات
+setup_set_pay	پرداخت‌ها
+setup_set_shop	نام و لوگوی فروشگاه
+setup_set_screens	صفحه‌ها و نوار کناری
+setup_set_other	تنظیمات دیگر
+pin_hint_old_or_new	PIN مالک شما از ابر برگشت: آن را وارد کنید یا یکی جدید انتخاب کنید
+msg_setup_photo_damaged	یک عکس در فایل راه‌اندازی آسیب دیده است. فایل را دوباره بخواهید.
+msg_setup_copy_no_tills	نسخهٔ راه‌اندازی نمی‌تواند صندوق اضافه داشته باشد.
+msg_setup_copy_no_cloud	نسخهٔ راه‌اندازی روی این دستگاه می‌ماند و هرگز به ابر نمی‌رود.
+msg_setup_open_orders	ابتدا سفارش‌های باز را تمام کنید: تا وقتی سفارش‌ها باز هستند نرخ‌های مالیات تغییر نمی‌کنند.
+msg_xtill_load_setup_file	بارگذاری فایل راه‌اندازی
+msg_setup_not_copy	فقط نسخهٔ راه‌اندازی می‌تواند تغییراتش را به‌صورت فایل ذخیره کند.
+msg_xtill_save_setup_file	ذخیرهٔ فایل راه‌اندازی
+msg_setup_needs_yes	برخی تغییرات ابتدا به موافقت جداگانهٔ شما نیاز دارند.
+msg_setup_wrong_shop	این تغییرات برای فروشگاه دیگری ساخته شده‌اند.
+msg_setup_is_copy	این فایل نسخه‌ای از یک فروشگاه برای کمک در راه‌اندازی است. آن را روی دستگاه کمک‌کننده به‌عنوان نسخهٔ راه‌اندازی باز کنید.
+msg_setup_undone_already	این وارد کردن قبلاً لغو شده است.
+msg_setup_copy_no_bills	این یک نسخهٔ راه‌اندازی است: نمی‌تواند صورتحساب بگیرد. تغییرات خود را به‌صورت فایل ذخیره کنید و برای فروشگاه بفرستید.
+msg_setup_not_setup	این یک فایل راه‌اندازی Khaynjo نیست.
+msg_setup_unknown_kind	این فایل راه‌اندازی چیزی دارد که این Khaynjo نمی‌شناسد. ابتدا برنامه را به‌روز کنید.
+msg_setup_damaged	این فایل راه‌اندازی آسیب دیده یا ناقص است. آن را دوباره بخواهید.
+msg_setup_newer	این فایل راه‌اندازی با Khaynjo جدیدتری ساخته شده است. ابتدا برنامه را به‌روز کنید.
+msg_setup_not_fresh	این فروشگاه از قبل صورتحساب دارد، پس نمی‌تواند به‌عنوان فروشگاه جدید بارگذاری شود.
+msg_xtill_undo_setup_import	لغو وارد کردن راه‌اندازی
+msg_setup_nothing_to_apply	چیزی برای اعمال نیست

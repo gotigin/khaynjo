@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Esta tienda no tiene plan en la nube, así que la nube
 msg_cloud_restore_ended	El plan en la nube de esta tienda terminó, así que ya no se pueden descargar sus datos. Renuévalo en la Tienda en la nube y vuelve a intentarlo.
 msg_cloud_restore_support_only	El plan de esta tienda es solo de soporte, así que la nube no guarda ningún dato suyo.
 msg_cloud_restore_failed	La descarga se detuvo antes de terminar ({why}). No se guardó nada en este dispositivo y los datos de la tienda están seguros en la nube. Vuelve a intentarlo.
-msg_cloud_restore_done	La tienda volvió desde Khaynjo Cloud: {n} cambio(s) descargado(s). Define un PIN de propietario para abrirla.
+msg_cloud_restore_done	El local volvió de Khaynjo Cloud: {n} cambio(s) descargado(s). Escribe tu PIN de propietario, o elige uno nuevo, para abrirlo.
 msg_cloud_restore_other_device	Esta tienda sigue abierta en otro dispositivo. Hasta que ese dispositivo pare, este solo recibe sus cambios.
 msg_cloud_restore_downloading	Descargando la tienda desde Khaynjo Cloud…
 msg_cloud_restore_has_books	Esta tienda ya tiene sus propios libros aquí, así que no se puede restaurar otra tienda en ella.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Dispositivos y datos
 settings_grp_cloud	Mensajes y nube
 settings_side_menu	Barra lateral: qué pantallas se muestran y en qué orden
 settings_side_menu_title	Barra lateral
+act_setup_loaded	Archivo de configuración cargado
+act_setup_undone	Importación de configuración deshecha
+setup_files_title	Archivo de configuración del local
+setup_files_help	Pasa la configuración de un local entre dispositivos sin iniciar sesión en él: menú, precios, fotos, mesas, personal (nunca sus PIN) y ajustes. Nunca facturas ni pagos.
+setup_save_btn	Guardar la configuración en un archivo…
+setup_help_btn	Enviar una copia para ayuda con la configuración…
+setup_load_btn	Cargar un archivo de configuración…
+setup_undo_btn	Deshacer la última importación de configuración
+setup_changes_btn	Guardar mis cambios en un archivo…
+setup_open_copy	Abrir una copia de configuración…
+setup_copy_banner	Esta es una copia de configuración de {shop}. No emite facturas y nunca va a la nube. Haz los cambios, guárdalos en un archivo y envíalo al local.
+setup_review_title	Revisa lo que cambia el archivo
+setup_review_from	De {who}, creado el {when}. Marcados con ✓: {n} de {m} cambios.
+setup_review_before	Este archivo ya se cargó aquí antes.
+setup_review_open_orders	Hay pedidos abiertos: los tipos de impuesto cambian solo cuando se cierren.
+setup_review_tap	Las líneas con ✓ se aplicarán: toca una línea para poner o quitar su ✓. Una línea con ? pregunta a cuál se refiere: tócala para elegir.
+setup_yes_off	Toca aquí para aceptar los cambios marcados con ⚠ (dinero, impuestos, permisos)
+setup_yes_on	✓ Aceptas los cambios marcados con ⚠ (dinero, impuestos, permisos)
+setup_apply	Aplicar los cambios marcados ({n})
+setup_line_add	añadir
+setup_line_remove	quitar
+setup_line_new	añadir como nuevo
+setup_line_same	igual que «{name}»
+setup_line_conflict	también cambiado aquí: se queda el tuyo salvo que lo marques con ✓
+setup_val_changed	cambiado
+setup_val_photo	foto nueva
+setup_val_empty	vacío
+setup_val_on	activado
+setup_val_off	desactivado
+setup_applied	Configuración cargada ({n} cambios). Para deshacerla: Ajustes → Copia de seguridad → Deshacer la última importación de configuración.
+setup_saved	Archivo de configuración guardado.
+setup_save_failed	No se pudo guardar el archivo de configuración.
+setup_nothing	Nada en este archivo cambia este local.
+setup_undone	Importación deshecha: {n} restaurados, {k} conservados porque cambiaron después.
+setup_first_summary	¿Cargar la configuración de «{shop}» preparada por {who}? Hace {n} cambios en este local nuevo: menú, mesas, personal y ajustes. El personal recibirá sus PIN de ti más tarde.
+setup_load_it	Cargar
+setup_copy_opened	Copia de configuración de {shop} abierta. Elige un PIN para ella, haz los cambios y luego guárdalos en un archivo en Ajustes → Copia de seguridad.
+setup_copy_name	{shop} (copia de configuración)
+setup_kind_unit	Unidad
+setup_kind_conversion	Conversión de unidades
+setup_kind_tax_rate	Tipo de impuesto
+setup_kind_station	Estación de cocina
+setup_kind_category	Categoría
+setup_kind_area	Zona
+setup_kind_table	Mesa
+setup_kind_offer	Oferta
+setup_kind_dish	Plato
+setup_kind_staff	Personal
+setup_kind_customer	Cliente
+setup_kind_setting	Ajuste del local
+setup_field_name	nombre
+setup_field_price	precio
+setup_field_photo	foto
+setup_field_category	categoría
+setup_field_station	estación de cocina
+setup_field_tax	impuesto
+setup_field_aliases	otros nombres
+setup_field_available	disponible
+setup_field_role	rol
+setup_field_rights	permisos
+setup_field_phone	teléfono
+setup_field_note	nota
+setup_field_active	activado o no
+setup_field_recipe	receta
+setup_field_stock	control de stock
+setup_field_order	orden
+setup_field_area	zona
+setup_field_rate	tasa
+setup_field_details	detalles
+setup_set_bill	formato de factura
+setup_set_kot	comandas de cocina
+setup_set_tax	impuestos
+setup_set_pay	pagos
+setup_set_shop	nombre y logo del local
+setup_set_screens	pantallas y barra lateral
+setup_set_other	otros ajustes
+pin_hint_old_or_new	Tu PIN de propietario volvió de la nube: escríbelo o elige uno nuevo
+msg_setup_photo_damaged	Una foto del archivo de configuración está dañada. Pide el archivo otra vez.
+msg_setup_copy_no_tills	Una copia de configuración no puede tener cajas adicionales.
+msg_setup_copy_no_cloud	Una copia de configuración se queda en este dispositivo y nunca va a la nube.
+msg_setup_open_orders	Termina primero los pedidos abiertos: los tipos de impuesto no pueden cambiar mientras haya pedidos abiertos.
+msg_xtill_load_setup_file	Cargar un archivo de configuración
+msg_setup_not_copy	Solo una copia de configuración puede guardar sus cambios en un archivo.
+msg_xtill_save_setup_file	Guardar un archivo de configuración
+msg_setup_needs_yes	Algunos cambios necesitan primero tu aprobación aparte.
+msg_setup_wrong_shop	Estos cambios se hicieron para otro local.
+msg_setup_is_copy	Este archivo es la copia de un local para ayuda con la configuración. Ábrelo como copia de configuración en el dispositivo de quien ayuda.
+msg_setup_undone_already	Esta importación ya se deshizo.
+msg_setup_copy_no_bills	Esta es una copia de configuración: no puede emitir facturas. Guarda tus cambios en un archivo y envíalo al local.
+msg_setup_not_setup	Este no es un archivo de configuración de Khaynjo.
+msg_setup_unknown_kind	Este archivo de configuración contiene algo que este Khaynjo no conoce. Actualiza primero la app.
+msg_setup_damaged	Este archivo de configuración está dañado o incompleto. Pídelo otra vez.
+msg_setup_newer	Este archivo de configuración se hizo con un Khaynjo más reciente. Actualiza primero la app.
+msg_setup_not_fresh	Este local ya tiene facturas, así que no puede cargarse como local nuevo.
+msg_xtill_undo_setup_import	Deshacer una importación de configuración
+msg_setup_nothing_to_apply	Nada que aplicar

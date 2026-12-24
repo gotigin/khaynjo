@@ -3,13 +3,13 @@
 //! Sales, menu items, stock and recipes travel as their own diary events
 //! (`docs/KHAYNJO_SYNC_SPEC.md`). Everything else a restore needs — the
 //! floor, categories, stations, tax rates, units, customers and their
-//! ledger, suppliers' ledger, expenses, purchases, staff (never their PIN or
-//! password), shop settings, the audit log — travels here, one event per
+//! ledger, suppliers' ledger, expenses, purchases, staff (their PIN's hash,
+//! which the cloud keeps sealed; never a sign-in password), shop settings, the audit log — travels here, one event per
 //! changed row, written by SQLite triggers so no write path can forget it.
 //!
 //! - **Put**: the whole row as it now is (minus the columns kept on the
 //!   device). An update that changes only those columns (a table going
-//!   busy, a PIN) sends nothing.
+//!   busy) sends nothing.
 //! - **Del**: only for setup tables, where removing a row is an owner's
 //!   choice. Ledgers and history are never deleted through sync.
 //! - **Quiet**: work that must not travel (pulled rows being applied, a
@@ -22,7 +22,8 @@
 //!   not know keep their default.
 //! - **Owner**: a shop has one Owner. A pulled Owner row with another id
 //!   (a restore made its own) gives its name and setup to the Owner here
-//!   and keeps this device's id and PIN.
+//!   and keeps this device's id and PIN (while a restored shop's Owner
+//!   has not chosen a PIN yet, the cloud's PIN comes with it).
 //! - **Restore**: a fresh device has seeded rows (default floor, Owner).
 //!   [`Store::forget_seed_for_restore`] notes them; once the cloud's rows
 //!   for a table have arrived, the seeded ones of that table go, so the
@@ -41,6 +42,16 @@ pub const ROW_DEL: &str = "row.del";
 const META_ROWS_QUEUED: &str = "cloud_rows_queued_v1";
 /// Meta: seeded rows of a restore, waiting for the cloud's own (JSON).
 const META_RESTORE_SEED: &str = "cloud_restore_seed_v1";
+/// Meta flag: tables added to the rows after a shop's first upload have
+/// gone up once too (`stock_levels`, 2026-12-24).
+const META_ROWS_ADDED_QUEUED: &str = "cloud_rows_added_v2";
+/// Tables synced as rows since after `cloud_rows_queued_v1`.
+/// `staff` again: since 2026-12-24 its rows carry the PIN's hash.
+const ADDED_LATER: &[&str] = &["stock_levels", "staff"];
+const PIN_FIELD: &str = "pin_hash";
+/// Meta flag: a restore brought the Owner's PIN back; until the Owner opens
+/// the shop, either that PIN or a new one is taken.
+pub(super) const META_OWNER_PIN_BACK: &str = "owner_pin_from_cloud";
 
 /// One synced table.
 struct Spec {
@@ -78,11 +89,16 @@ const SPECS: &[Spec] = &[
     Spec { table: "units", deletes: true, local: NONE, only: "" },
     Spec { table: "unit_conversions", deletes: true, local: NONE, only: "" },
     Spec { table: "schemes", deletes: true, local: NONE, only: "" },
+    // When an item counts as low: the owner's setting per item (2026-12-24;
+    // before, a restored shop lost every reorder level).
+    Spec { table: "stock_levels", deletes: true, local: NONE, only: "" },
     Spec {
         table: "staff",
         deletes: true,
-        // Never leaves the device: a restored team gets first PINs from the Owner.
-        local: &[("pin_hash", "''"), ("password_hash", "''")],
+        // The PIN's hash goes (user, 2026-12-24: a restore brings the
+        // team's PINs back; the cloud keeps it sealed). A sign-in
+        // password's hash never leaves the device.
+        local: &[("password_hash", "''")],
         only: "",
     },
     Spec { table: "customers", deletes: true, local: NONE, only: "" },
@@ -111,7 +127,7 @@ const SPECS: &[Spec] = &[
 ];
 
 /// Shop settings among the meta keys. The rest (this device's role,
-/// language, sign-in, sync cursor, screen layout, PIN hashes) stay here.
+/// language, sign-in, sync cursor, screen layout) stay here.
 const META_ONLY: &str = "r.key IN (
     'allow_zero_sales','bill_footer','bill_header','bill_logo_key','bill_slip_format',
     'business_day_mode','business_id_label','business_tax_id','country_code','credit_label',
@@ -327,8 +343,12 @@ pub(super) fn install_triggers(conn: &Connection) -> Result<(), String> {
 /// Put every synced row in the outbox: books from before rows synced, and
 /// books whose cloud copy starts again from nothing.
 fn queue_all_rows(conn: &Connection) -> Result<usize, String> {
+    queue_rows_of(conn, &|_| true)
+}
+
+fn queue_rows_of(conn: &Connection, which: &dyn Fn(&str) -> bool) -> Result<usize, String> {
     let mut n = 0;
-    for s in SPECS {
+    for s in SPECS.iter().filter(|s| which(s.table)) {
         let Some(sh) = shape(conn, s)? else { continue };
         let sent: Vec<&str> = sh.sent.iter().map(String::as_str).collect();
         let t = s.table;
@@ -406,9 +426,16 @@ pub(super) fn import_row_put(conn: &Connection, payload_json: &str, own_echo: bo
         names.push(q(name));
         values.push(sql_value(v));
         slots.push(format!("?{}", values.len()));
-        if !keys.contains(&name.as_str()) {
+        // A PIN that did not come (an older event, or the cloud keeps
+        // none) leaves the one here as it is.
+        let no_pin = name == PIN_FIELD && v.as_str().is_none_or(str::is_empty);
+        if !keys.contains(&name.as_str()) && !no_pin {
             set.push(format!("{0} = excluded.{0}", q(name)));
         }
+    }
+    if s.table == "staff" && known.contains(PIN_FIELD) && !row.contains_key(PIN_FIELD) {
+        names.push(q(PIN_FIELD));
+        slots.push("''".into());
     }
     for (name, default) in s.local {
         if known.contains(name) {
@@ -471,6 +498,25 @@ fn merge_owner(conn: &Connection, row: &serde_json::Map<String, Value>) -> Resul
         params![here, text("name"), text("role_title"), text("features_json"), text("login_id")],
     )
     .map_err(|e| e.to_string())?;
+    // A shop being restored has an Owner whose PIN is not chosen yet: the
+    // cloud's comes back, and the Owner may enter it or choose a new one.
+    let pin = text(PIN_FIELD);
+    let choosing: bool = conn
+        .query_row(
+            "SELECT coalesce((SELECT value FROM meta WHERE key = 'owner_setup_complete'), '1') = '0'",
+            [],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    if !pin.is_empty() && choosing {
+        conn.execute("UPDATE staff SET pin_hash = ?2 WHERE id = ?1", params![here, pin])
+            .map_err(|e| e.to_string())?;
+        conn.execute(
+            "INSERT INTO meta(key, value) VALUES(?1, '1') ON CONFLICT(key) DO UPDATE SET value = '1'",
+            params![META_OWNER_PIN_BACK],
+        )
+        .map_err(|e| e.to_string())?;
+    }
     Ok(true)
 }
 
@@ -538,14 +584,24 @@ impl Store {
     /// rows synced, and fresh books whose seed went in before the
     /// triggers). Returns how many were queued; 0 once done.
     pub(super) fn queue_all_rows_once(&self) -> Result<usize, String> {
-        if self.meta_get(META_ROWS_QUEUED)?.is_some()
-            || self.meta_get("device_role")?.as_deref() == Some("client")
-        {
+        if self.meta_get("device_role")?.as_deref() == Some("client") {
             return Ok(0);
+        }
+        if self.meta_get(META_ROWS_QUEUED)?.is_some() {
+            // Uploaded before some tables were rows: those go up once.
+            if self.meta_get(META_ROWS_ADDED_QUEUED)?.is_some() {
+                return Ok(0);
+            }
+            return self.in_transaction(|| {
+                let n = queue_rows_of(&self.conn, &|t| ADDED_LATER.contains(&t))?;
+                self.meta_set(META_ROWS_ADDED_QUEUED, "1")?;
+                Ok(n)
+            });
         }
         self.in_transaction(|| {
             let n = queue_all_rows(&self.conn)?;
             self.meta_set(META_ROWS_QUEUED, "1")?;
+            self.meta_set(META_ROWS_ADDED_QUEUED, "1")?;
             Ok(n)
         })
     }
@@ -554,7 +610,7 @@ impl Store {
     /// id): every row goes up again on the next open or round.
     pub(super) fn queue_all_rows_again(&self) -> Result<(), String> {
         self.conn
-            .execute("DELETE FROM meta WHERE key = ?1", params![META_ROWS_QUEUED])
+            .execute("DELETE FROM meta WHERE key IN (?1, ?2)", params![META_ROWS_QUEUED, META_ROWS_ADDED_QUEUED])
             .map_err(|e| e.to_string())?;
         self.queue_all_rows_once().map(|_| ())
     }
@@ -686,7 +742,16 @@ mod tests {
     use super::*;
     use crate::domain::{StaffMember, StaffRole};
     use crate::store::SyncInboxEvent;
+    use serde_json::json;
     use std::path::PathBuf;
+
+    fn pin_ok(store: &Store, id: &str, pin: &str) -> bool {
+        let hash: String = store
+            .conn
+            .query_row("SELECT pin_hash FROM staff WHERE id = ?1", params![id], |r| r.get(0))
+            .unwrap();
+        crate::store::verify_pin(pin, &hash).unwrap()
+    }
 
     struct Books {
         store: Store,
@@ -763,11 +828,30 @@ mod tests {
             let key = v["row"]["key"].as_str().unwrap();
             assert!(!["device_id", "device_role", "language", "books_id"].contains(&key), "{t} {key}");
         }
-        // A PIN never leaves the device.
+        // The PIN goes as its hash (the cloud keeps it sealed); never the
+        // PIN itself, never a sign-in password.
         for (_, _, v) in rows.iter().filter(|(_, t, _)| t == "staff") {
-            assert!(v["row"].get("pin_hash").is_none(), "{v}");
+            assert!(v["row"]["pin_hash"].as_str().is_some_and(|h| h.starts_with("sha256:")), "{v}");
             assert!(v["row"].get("password_hash").is_none(), "{v}");
         }
+        sent_all(&b.store);
+        assert_eq!(b.store.queue_all_rows_once().unwrap(), 0, "once is enough");
+    }
+
+    #[test]
+    fn a_shop_uploaded_before_reorder_levels_synced_sends_them_once() {
+        let b = books();
+        let actor = owner(&b.store);
+        let p = crate::domain::Product::new_basic("onion", "Onion", crate::domain::Money::from_rupees(40));
+        b.store.upsert_product(&p).unwrap();
+        b.store.set_reorder_level("onion", 5, &actor).unwrap();
+        sent_all(&b.store);
+        // An older shop: its first upload happened before stock_levels
+        // were rows, so the level never went up.
+        b.store.conn.execute("DELETE FROM meta WHERE key = ?1", params![META_ROWS_ADDED_QUEUED]).unwrap();
+        // The level, and the Owner again (staff rows now carry the PIN).
+        assert_eq!(b.store.queue_all_rows_once().unwrap(), 2);
+        assert!(waiting(&b.store).iter().any(|(ty, tb, v)| ty == ROW_PUT && tb == "stock_levels" && v["row"]["product_id"] == "onion"));
         sent_all(&b.store);
         assert_eq!(b.store.queue_all_rows_once().unwrap(), 0, "once is enough");
     }
@@ -809,13 +893,22 @@ mod tests {
         let customers = here.store.list_customers().unwrap();
         assert!(customers.iter().any(|c| c.id == asha.id && c.name == "Asha"));
         let ravi = here.store.list_staff().unwrap().into_iter().find(|s| s.name == "Ravi").unwrap();
-        // Ravi came without his PIN: the Owner here gives him a first one.
-        let pin: String = here
-            .store
-            .conn
-            .query_row("SELECT pin_hash FROM staff WHERE id = ?1", params![ravi.id], |r| r.get(0))
+        // Ravi's PIN came with him.
+        assert!(pin_ok(&here.store, &ravi.id, "4321"));
+        // His PIN changed there: it changes here. Removed there: removed here.
+        let ravi_there = a.store.list_staff().unwrap().into_iter().find(|s| s.name == "Ravi").unwrap();
+        a.store.set_staff_pin(&ravi.id, "8765", &ravi_there).unwrap();
+        carry(&a.store, &here.store, "device-a", &mut seq);
+        assert!(pin_ok(&here.store, &ravi.id, "8765"));
+        // An event that carries no PIN (sent before PINs travelled) keeps it.
+        let mut old = serde_json::Map::new();
+        old.insert("id".into(), json!(ravi.id));
+        old.insert("name".into(), json!("Ravi K"));
+        old.insert("role".into(), json!("waiter"));
+        here.store
+            .quietly(|| super::import_row_put(&here.store.conn, &json!({"t": "staff", "row": old}).to_string(), false))
             .unwrap();
-        assert_eq!(pin, "");
+        assert!(pin_ok(&here.store, &ravi.id, "8765"));
         // One Owner: A's Owner row named the Owner here, it did not add one.
         assert_eq!(here.store.list_staff().unwrap().iter().filter(|s| s.is_owner()).count(), 1);
         let expenses: i64 = here

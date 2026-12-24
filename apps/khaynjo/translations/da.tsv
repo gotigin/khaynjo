@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Denne butik har ingen skyplan, så skyen har ingen af 
 msg_cloud_restore_ended	Skyplanen for denne butik er udløbet, så dens data kan ikke længere hentes. Forny den i Skybutikken, og prøv igen.
 msg_cloud_restore_support_only	Denne butiks plan dækker kun support, så skyen har ingen af dens data.
 msg_cloud_restore_failed	Overførslen stoppede, før den var færdig ({why}). Intet blev gemt på denne enhed, og butikkens data er sikre i skyen. Prøv igen.
-msg_cloud_restore_done	Butikken er tilbage fra Khaynjo Cloud: {n} ændring(er) hentet. Angiv en ejer-pinkode for at åbne den.
+msg_cloud_restore_done	Butikken er tilbage fra Khaynjo Cloud: {n} ændring(er) hentet. Indtast din Ejer-PIN, eller vælg en ny, for at åbne den.
 msg_cloud_restore_other_device	Denne butik er stadig åben på en anden enhed. Indtil den enhed stopper, modtager denne kun dens ændringer.
 msg_cloud_restore_downloading	Henter butikken fra Khaynjo Cloud…
 msg_cloud_restore_has_books	Denne butik har allerede sine egne bøger her, så en anden butik kan ikke gendannes i den.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Enheder og data
 settings_grp_cloud	Beskeder og sky
 settings_side_menu	Sidebjælke: hvilke skærme der vises, og deres rækkefølge
 settings_side_menu_title	Sidebjælke
+act_setup_loaded	Opsætningsfil indlæst
+act_setup_undone	Opsætningsimport fortrudt
+setup_files_title	Butikkens opsætningsfil
+setup_files_help	Flyt en butiks opsætning mellem enheder uden at logge ind på den: menu, priser, fotos, borde, personale (aldrig deres PIN) og indstillinger. Aldrig regninger eller betalinger.
+setup_save_btn	Gem butikkens opsætning som fil…
+setup_help_btn	Send en kopi for at få hjælp til opsætning…
+setup_load_btn	Indlæs en opsætningsfil…
+setup_undo_btn	Fortryd den seneste opsætningsimport
+setup_changes_btn	Gem mine ændringer som fil…
+setup_open_copy	Åbn en opsætningskopi…
+setup_copy_banner	Dette er en opsætningskopi af {shop}. Den laver ingen regninger og kommer aldrig i skyen. Lav ændringerne, gem dem som en fil, og send den til butikken.
+setup_review_title	Tjek, hvad filen ændrer
+setup_review_from	Fra {who}, lavet {when}. Markeret ✓: {n} af {m} ændringer.
+setup_review_before	Denne fil er indlæst her før.
+setup_review_open_orders	Nogle ordrer er åbne: momssatser ændres først, når de er lukket.
+setup_review_tap	Linjer med ✓ bliver anvendt: tryk på en linje for at tilføje eller fjerne dens ✓. En linje med ? spørger, hvilken der menes: tryk på den for at vælge.
+setup_yes_off	Tryk her for at godkende ændringerne markeret ⚠ (penge, moms, rettigheder)
+setup_yes_on	✓ Du godkender ændringerne markeret ⚠ (penge, moms, rettigheder)
+setup_apply	Anvend de markerede ændringer ({n})
+setup_line_add	tilføj
+setup_line_remove	fjern
+setup_line_new	tilføj som ny
+setup_line_same	samme som “{name}”
+setup_line_conflict	også ændret her: din bliver, medmindre du markerer den ✓
+setup_val_changed	ændret
+setup_val_photo	nyt foto
+setup_val_empty	tom
+setup_val_on	til
+setup_val_off	fra
+setup_applied	Opsætning indlæst ({n} ændringer). Fortryd den: Indstillinger → Sikkerhedskopi → Fortryd den seneste opsætningsimport.
+setup_saved	Opsætningsfil gemt.
+setup_save_failed	Kunne ikke gemme opsætningsfilen.
+setup_nothing	Intet i denne fil ændrer denne butik.
+setup_undone	Opsætningsimport fortrudt: {n} sat tilbage, {k} beholdt, fordi de er ændret siden.
+setup_first_summary	Indlæs opsætningen af “{shop}” forberedt af {who}? Den laver {n} ændringer i denne nye butik: menu, borde, personale og indstillinger. Personalet får deres PIN af dig senere.
+setup_load_it	Indlæs den
+setup_copy_opened	Opsætningskopi af {shop} åbnet. Vælg en PIN til den, lav ændringerne, og gem dem så som fil under Indstillinger → Sikkerhedskopi.
+setup_copy_name	{shop} (opsætningskopi)
+setup_kind_unit	Enhed
+setup_kind_conversion	Enhedsomregning
+setup_kind_tax_rate	Momssats
+setup_kind_station	Køkkenstation
+setup_kind_category	Kategori
+setup_kind_area	Område
+setup_kind_table	Bord
+setup_kind_offer	Tilbud
+setup_kind_dish	Ret
+setup_kind_staff	Medarbejder
+setup_kind_customer	Kunde
+setup_kind_setting	Butiksindstilling
+setup_field_name	navn
+setup_field_price	pris
+setup_field_photo	foto
+setup_field_category	kategori
+setup_field_station	køkkenstation
+setup_field_tax	moms
+setup_field_aliases	andre navne
+setup_field_available	tilgængelig
+setup_field_role	rolle
+setup_field_rights	rettigheder
+setup_field_phone	telefon
+setup_field_note	note
+setup_field_active	til eller fra
+setup_field_recipe	opskrift
+setup_field_stock	lagerstyring
+setup_field_order	rækkefølge
+setup_field_area	område
+setup_field_rate	sats
+setup_field_details	detaljer
+setup_set_bill	regningsformat
+setup_set_kot	køkkenbonner
+setup_set_tax	moms
+setup_set_pay	betalinger
+setup_set_shop	butiksnavn og logo
+setup_set_screens	skærme og sidepanel
+setup_set_other	andre indstillinger
+pin_hint_old_or_new	Din Ejer-PIN kom tilbage fra skyen: indtast den, eller vælg en ny
+msg_setup_photo_damaged	Et foto i opsætningsfilen er beskadiget. Bed om filen igen.
+msg_setup_copy_no_tills	En opsætningskopi kan ikke have ekstra kasser.
+msg_setup_copy_no_cloud	En opsætningskopi bliver på denne enhed og kommer aldrig i skyen.
+msg_setup_open_orders	Afslut de åbne ordrer først: momssatser kan ikke ændres, mens ordrer er åbne.
+msg_xtill_load_setup_file	Indlæs en opsætningsfil
+msg_setup_not_copy	Kun en opsætningskopi kan gemme sine ændringer som fil.
+msg_xtill_save_setup_file	Gem en opsætningsfil
+msg_setup_needs_yes	Nogle ændringer kræver først din særskilte godkendelse.
+msg_setup_wrong_shop	Disse ændringer blev lavet til en anden butik.
+msg_setup_is_copy	Denne fil er en butiks kopi til hjælp med opsætning. Åbn den som opsætningskopi på en hjælpers enhed.
+msg_setup_undone_already	Denne import er allerede fortrudt.
+msg_setup_copy_no_bills	Dette er en opsætningskopi: den kan ikke lave regninger. Gem dine ændringer som fil, og send den til butikken.
+msg_setup_not_setup	Dette er ikke en Khaynjo-opsætningsfil.
+msg_setup_unknown_kind	Denne opsætningsfil indeholder noget, denne Khaynjo ikke kender. Opdater appen først.
+msg_setup_damaged	Denne opsætningsfil er beskadiget eller ufuldstændig. Bed om den igen.
+msg_setup_newer	Denne opsætningsfil er lavet af en nyere Khaynjo. Opdater appen først.
+msg_setup_not_fresh	Denne butik har allerede regninger, så den kan ikke indlæses som ny butik.
+msg_xtill_undo_setup_import	Fortryd en opsætningsimport
+msg_setup_nothing_to_apply	Intet at anvende

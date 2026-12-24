@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Þessi verslun er ekki með skýjaáskrift, svo skýi�
 msg_cloud_restore_ended	Skýjaáskrift þessarar verslunar er lokið, svo ekki er lengur hægt að sækja gögn hennar. Endurnýjaðu hana í Skýjaversluninni og reyndu aftur.
 msg_cloud_restore_support_only	Áskrift þessarar verslunar nær aðeins til aðstoðar, svo skýið geymir engin gögn hennar.
 msg_cloud_restore_failed	Niðurhalið stöðvaðist áður en því lauk ({why}). Ekkert var geymt í þessu tæki og gögn verslunarinnar eru örugg í skýinu. Reyndu aftur.
-msg_cloud_restore_done	Verslunin er komin aftur úr Khaynjo Cloud: {n} breyting(ar) sóttar. Stilltu PIN eiganda til að opna hana.
+msg_cloud_restore_done	Verslunin er komin aftur úr Khaynjo Cloud: {n} breyting(ar) sóttar. Sláðu inn PIN eiganda eða veldu nýtt til að opna hana.
 msg_cloud_restore_other_device	Þessi verslun er enn opin í öðru tæki. Þar til það tæki hættir tekur þetta aðeins við breytingum þess.
 msg_cloud_restore_downloading	Sæki verslunina úr Khaynjo Cloud…
 msg_cloud_restore_has_books	Þessi verslun er þegar með eigin bækur hér, svo ekki er hægt að endurheimta aðra verslun inn í hana.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Tæki og gögn
 settings_grp_cloud	Skilaboð og ský
 settings_side_menu	Hliðarstika: hvaða skjáir sjást og í hvaða röð
 settings_side_menu_title	Hliðarstika
+act_setup_loaded	Uppsetningarskrá hlaðið inn
+act_setup_undone	Innflutningur uppsetningar afturkallaður
+setup_files_title	Uppsetningarskrá verslunar
+setup_files_help	Færðu uppsetningu verslunar á milli tækja án þess að skrá þig inn í hana: matseðill, verð, myndir, borð, starfsfólk (aldrei PIN þess) og stillingar. Aldrei reikningar eða greiðslur.
+setup_save_btn	Vista uppsetningu verslunar sem skrá…
+setup_help_btn	Senda afrit til að fá aðstoð við uppsetningu…
+setup_load_btn	Hlaða inn uppsetningarskrá…
+setup_undo_btn	Afturkalla síðasta innflutning uppsetningar
+setup_changes_btn	Vista breytingarnar mínar sem skrá…
+setup_open_copy	Opna uppsetningarafrit…
+setup_copy_banner	Þetta er uppsetningarafrit af {shop}. Það tekur enga reikninga og fer aldrei í skýið. Gerðu breytingarnar, vistaðu þær svo sem skrá og sendu hana til verslunarinnar.
+setup_review_title	Athugaðu hverju skráin breytir
+setup_review_from	Frá {who}, gert {when}. Merkt ✓: {n} af {m} breytingum.
+setup_review_before	Þessari skrá hefur verið hlaðið inn hér áður.
+setup_review_open_orders	Sumar pantanir eru opnar: skatthlutföll breytast aðeins eftir að þeim er lokað.
+setup_review_tap	Línur með ✓ verða notaðar: ýttu á línu til að bæta við eða fjarlægja ✓. Lína með ? spyr hvað sé átt við: ýttu á hana til að velja.
+setup_yes_off	Ýttu hér til að samþykkja breytingarnar merktar ⚠ (peningar, skattar, réttindi)
+setup_yes_on	✓ Þú samþykkir breytingarnar merktar ⚠ (peningar, skattar, réttindi)
+setup_apply	Nota merktar breytingar ({n})
+setup_line_add	bæta við
+setup_line_remove	fjarlægja
+setup_line_new	bæta við sem nýju
+setup_line_same	sama og „{name}“
+setup_line_conflict	breytt hér líka: þitt helst nema þú merkir það ✓
+setup_val_changed	breytt
+setup_val_photo	ný mynd
+setup_val_empty	tómt
+setup_val_on	kveikt
+setup_val_off	slökkt
+setup_applied	Uppsetningu hlaðið inn ({n} breytingar). Til að afturkalla: Stillingar → Afritun → Afturkalla síðasta innflutning uppsetningar.
+setup_saved	Uppsetningarskrá vistuð.
+setup_save_failed	Ekki tókst að vista uppsetningarskrána.
+setup_nothing	Ekkert í þessari skrá breytir þessari verslun.
+setup_undone	Innflutningur uppsetningar afturkallaður: {n} sett til baka, {k} haldið af því að þeim var breytt síðan.
+setup_first_summary	Hlaða inn uppsetningu „{shop}“ sem {who} útbjó? Hún gerir {n} breytingar í þessari nýju verslun: matseðill, borð, starfsfólk og stillingar. Starfsfólk fær PIN sitt frá þér síðar.
+setup_load_it	Hlaða inn
+setup_copy_opened	Uppsetningarafrit af {shop} opnað. Veldu PIN fyrir það, gerðu breytingarnar og vistaðu þær svo sem skrá í Stillingar → Afritun.
+setup_copy_name	{shop} (uppsetningarafrit)
+setup_kind_unit	Eining
+setup_kind_conversion	Umreikningur eininga
+setup_kind_tax_rate	Skatthlutfall
+setup_kind_station	Eldhússtöð
+setup_kind_category	Flokkur
+setup_kind_area	Svæði
+setup_kind_table	Borð
+setup_kind_offer	Tilboð
+setup_kind_dish	Réttur
+setup_kind_staff	Starfsmaður
+setup_kind_customer	Viðskiptavinur
+setup_kind_setting	Stilling verslunar
+setup_field_name	heiti
+setup_field_price	verð
+setup_field_photo	mynd
+setup_field_category	flokkur
+setup_field_station	eldhússtöð
+setup_field_tax	skattur
+setup_field_aliases	önnur heiti
+setup_field_available	í boði
+setup_field_role	hlutverk
+setup_field_rights	réttindi
+setup_field_phone	sími
+setup_field_note	athugasemd
+setup_field_active	kveikt eða slökkt
+setup_field_recipe	uppskrift
+setup_field_stock	birgðaeftirlit
+setup_field_order	röð
+setup_field_area	svæði
+setup_field_rate	hlutfall
+setup_field_details	upplýsingar
+setup_set_bill	snið reiknings
+setup_set_kot	eldhúsmiðar
+setup_set_tax	skattur
+setup_set_pay	greiðslur
+setup_set_shop	heiti og merki verslunar
+setup_set_screens	skjáir og hliðarstika
+setup_set_other	aðrar stillingar
+pin_hint_old_or_new	PIN eiganda kom aftur úr skýinu: sláðu það inn eða veldu nýtt
+msg_setup_photo_damaged	Mynd í uppsetningarskránni er skemmd. Biddu um skrána aftur.
+msg_setup_copy_no_tills	Uppsetningarafrit getur ekki haft fleiri kassa.
+msg_setup_copy_no_cloud	Uppsetningarafrit helst á þessu tæki og fer aldrei í skýið.
+msg_setup_open_orders	Ljúktu fyrst við opnu pantanirnar: skatthlutföll geta ekki breyst meðan pantanir eru opnar.
+msg_xtill_load_setup_file	Hlaða inn uppsetningarskrá
+msg_setup_not_copy	Aðeins uppsetningarafrit getur vistað breytingar sínar sem skrá.
+msg_xtill_save_setup_file	Vista uppsetningarskrá
+msg_setup_needs_yes	Sumar breytingar þurfa fyrst sérstakt já frá þér.
+msg_setup_wrong_shop	Þessar breytingar voru gerðar fyrir aðra verslun.
+msg_setup_is_copy	Þessi skrá er afrit verslunar til aðstoðar við uppsetningu. Opnaðu hana sem uppsetningarafrit á tæki þess sem aðstoðar.
+msg_setup_undone_already	Þessi innflutningur hefur þegar verið afturkallaður.
+msg_setup_copy_no_bills	Þetta er uppsetningarafrit: það getur ekki tekið reikninga. Vistaðu breytingarnar þínar sem skrá og sendu hana til verslunarinnar.
+msg_setup_not_setup	Þetta er ekki uppsetningarskrá frá Khaynjo.
+msg_setup_unknown_kind	Þessi uppsetningarskrá inniheldur eitthvað sem þessi Khaynjo þekkir ekki. Uppfærðu forritið fyrst.
+msg_setup_damaged	Þessi uppsetningarskrá er skemmd eða ófullgerð. Biddu um hana aftur.
+msg_setup_newer	Þessi uppsetningarskrá var gerð af nýrri Khaynjo. Uppfærðu forritið fyrst.
+msg_setup_not_fresh	Þessi verslun er þegar með reikninga og því er ekki hægt að hlaða henni inn sem nýrri verslun.
+msg_xtill_undo_setup_import	Afturkalla innflutning uppsetningar
+msg_setup_nothing_to_apply	Ekkert til að nota

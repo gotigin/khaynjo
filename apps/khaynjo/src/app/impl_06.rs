@@ -965,6 +965,9 @@ impl App {
         self.ui
             .button(cx, ids!(device_role_new_server))
             .set_visible(cx, idle && has_servers);
+        self.ui
+            .button(cx, ids!(device_role_setup_copy))
+            .set_visible(cx, idle);
         self.paint_server_pick_layer(cx, show_pick);
         self.paint_cloud_restore(cx);
         self.ui

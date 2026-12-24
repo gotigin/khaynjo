@@ -1188,6 +1188,7 @@ impl MatchEvent for App {
             self.begin_setup_restore(cx);
         }
         self.handle_cloud_restore_actions(cx, actions);
+        self.handle_setup_file_actions(cx, actions);
         if self.ui.button(cx, ids!(device_role_new_server)).clicked(actions) {
             self.open_server_list(cx);
         }

@@ -1,6 +1,6 @@
 # Khaynjo privacy policy
 
-_Last updated: 22 December 2026_
+_Last updated: 24 December 2026_
 
 ## Who we are
 
@@ -48,13 +48,22 @@ offline — change PINs if a backup leaks.
 Data leaves the device only when **you** choose to, for example:
 
 - **Save a backup copy…** / restore from a file you pick
+- **Shop setup files** you save and send (for example to someone helping set up
+  your shop): menu, prices, photos, tables, settings and staff names and roles
+  — never PINs, passwords, bills or payments. A full setup file can also hold
+  customer names and phone numbers; the copy you send for setup help does not.
+  The file goes only where you send it.
 - Share or print a bill / receipt (system share sheet or a printer you configure)
 - Pair **extra tills on your shop LAN** (Server ↔ Client on your Wi‑Fi) — traffic
   stays on your network, not Khaynjo Cloud by default
 - **Khaynjo Cloud** (opt-in): if you sign in (Settings → Khaynjo account or the
   Lock screen) and link this shop, encrypted sync traffic goes to Khaynjo’s
-  cloud API for the books you chose to sync, under the plan you bought. Sign
-  out and unlink stop new sync. Account email / phone / OAuth identity for that
+  cloud API for the books you chose to sync, under the plan you bought. This
+  includes staff PIN **hashes** (never the PINs themselves), so a shop restored
+  from the cloud opens with the PINs its team already knows; the cloud keeps
+  them encrypted with a key held outside its database and gives them back
+  only to the shop's own account. Sign-in passwords' hashes stay on the
+  device. Sign out and unlink stop new sync. Account email / phone / OAuth identity for that
   login are processed by Firebase Auth for Khaynjo (project for khaynjo.com).
 - Checkout on [khaynjo.com/account](https://khaynjo.com/account) (plan purchase)
   uses the billing provider you complete payment with; Gotigin does not store

@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Cửa hàng này không có gói đám mây, nên đá
 msg_cloud_restore_ended	Gói đám mây của cửa hàng này đã hết, nên không thể tải dữ liệu của nó nữa. Hãy gia hạn trong Cửa hàng đám mây rồi thử lại.
 msg_cloud_restore_support_only	Gói của cửa hàng này chỉ gồm hỗ trợ, nên đám mây không giữ dữ liệu nào của nó.
 msg_cloud_restore_failed	Việc tải xuống đã dừng trước khi xong ({why}). Không có gì được giữ lại trên thiết bị này và dữ liệu cửa hàng vẫn an toàn trên đám mây. Hãy thử lại.
-msg_cloud_restore_done	Cửa hàng đã trở lại từ đám mây Khaynjo: đã tải {n} thay đổi. Hãy đặt mã PIN chủ để mở.
+msg_cloud_restore_done	Cửa hàng đã trở lại từ Khaynjo Cloud: đã tải {n} thay đổi. Hãy nhập mã PIN chủ của bạn, hoặc chọn mã mới, để mở.
 msg_cloud_restore_other_device	Cửa hàng này vẫn đang mở trên một thiết bị khác. Cho đến khi thiết bị đó dừng, thiết bị này chỉ nhận thay đổi của nó.
 msg_cloud_restore_downloading	Đang tải cửa hàng từ đám mây Khaynjo…
 msg_cloud_restore_has_books	Cửa hàng này đã có sổ sách riêng ở đây, nên không thể khôi phục cửa hàng khác vào đó.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Thiết bị và dữ liệu
 settings_grp_cloud	Tin nhắn và đám mây
 settings_side_menu	Thanh bên: màn hình nào hiện, và thứ tự của chúng
 settings_side_menu_title	Thanh bên
+act_setup_loaded	Đã tải tệp thiết lập
+act_setup_undone	Đã hoàn tác nhập thiết lập
+setup_files_title	Tệp thiết lập cửa hàng
+setup_files_help	Chuyển thiết lập của cửa hàng giữa các thiết bị mà không cần đăng nhập vào cửa hàng: thực đơn, giá, ảnh, bàn, nhân viên (không bao giờ có mã PIN của họ) và cài đặt. Không bao giờ có hóa đơn hay thanh toán.
+setup_save_btn	Lưu thiết lập cửa hàng thành tệp…
+setup_help_btn	Gửi bản sao để nhờ thiết lập…
+setup_load_btn	Tải tệp thiết lập…
+setup_undo_btn	Hoàn tác lần nhập thiết lập gần nhất
+setup_changes_btn	Lưu thay đổi của tôi thành tệp…
+setup_open_copy	Mở bản sao thiết lập…
+setup_copy_banner	Đây là bản sao thiết lập của {shop}. Bản này không nhận hóa đơn và không bao giờ lên đám mây. Hãy thay đổi, rồi lưu thành tệp và gửi cho cửa hàng.
+setup_review_title	Kiểm tra tệp thay đổi những gì
+setup_review_from	Từ {who}, tạo lúc {when}. Đã đánh dấu ✓: {n} trên {m} thay đổi.
+setup_review_before	Tệp này đã được tải ở đây trước đó.
+setup_review_open_orders	Một số đơn đang mở: thuế suất chỉ thay đổi sau khi các đơn đó được đóng.
+setup_review_tap	Các dòng có ✓ sẽ được áp dụng: chạm vào một dòng để thêm hoặc bỏ ✓. Dòng có ? hỏi ý bạn là cái nào: chạm vào để chọn.
+setup_yes_off	Chạm vào đây để đồng ý với các thay đổi có dấu ⚠ (tiền, thuế, quyền)
+setup_yes_on	✓ Bạn đồng ý với các thay đổi có dấu ⚠ (tiền, thuế, quyền)
+setup_apply	Áp dụng các thay đổi đã đánh dấu ({n})
+setup_line_add	thêm
+setup_line_remove	xóa
+setup_line_new	thêm mới
+setup_line_same	giống “{name}”
+setup_line_conflict	ở đây cũng đã đổi: giữ bản của bạn trừ khi bạn đánh dấu ✓
+setup_val_changed	đã đổi
+setup_val_photo	ảnh mới
+setup_val_empty	trống
+setup_val_on	bật
+setup_val_off	tắt
+setup_applied	Đã tải thiết lập ({n} thay đổi). Để hoàn tác: Cài đặt → Sao lưu → Hoàn tác lần nhập thiết lập gần nhất.
+setup_saved	Đã lưu tệp thiết lập.
+setup_save_failed	Không lưu được tệp thiết lập.
+setup_nothing	Tệp này không thay đổi gì ở cửa hàng này.
+setup_undone	Đã hoàn tác nhập thiết lập: khôi phục {n}, giữ {k} vì đã thay đổi từ đó.
+setup_first_summary	Tải thiết lập của “{shop}” do {who} chuẩn bị? Sẽ có {n} thay đổi trong cửa hàng mới này: thực đơn, bàn, nhân viên và cài đặt. Nhân viên sẽ nhận mã PIN từ bạn sau.
+setup_load_it	Tải
+setup_copy_opened	Đã mở bản sao thiết lập của {shop}. Hãy chọn mã PIN cho bản này, thay đổi, rồi lưu thành tệp trong Cài đặt → Sao lưu.
+setup_copy_name	{shop} (bản sao thiết lập)
+setup_kind_unit	Đơn vị
+setup_kind_conversion	Quy đổi đơn vị
+setup_kind_tax_rate	Thuế suất
+setup_kind_station	Trạm bếp
+setup_kind_category	Danh mục
+setup_kind_area	Khu vực
+setup_kind_table	Bàn
+setup_kind_offer	Ưu đãi
+setup_kind_dish	Món
+setup_kind_staff	Nhân viên
+setup_kind_customer	Khách hàng
+setup_kind_setting	Cài đặt cửa hàng
+setup_field_name	tên
+setup_field_price	giá
+setup_field_photo	ảnh
+setup_field_category	danh mục
+setup_field_station	trạm bếp
+setup_field_tax	thuế
+setup_field_aliases	tên khác
+setup_field_available	còn bán
+setup_field_role	vai trò
+setup_field_rights	quyền
+setup_field_phone	điện thoại
+setup_field_note	ghi chú
+setup_field_active	bật hay tắt
+setup_field_recipe	công thức
+setup_field_stock	theo dõi kho
+setup_field_order	thứ tự
+setup_field_area	khu vực
+setup_field_rate	mức
+setup_field_details	chi tiết
+setup_set_bill	mẫu hóa đơn
+setup_set_kot	phiếu bếp
+setup_set_tax	thuế
+setup_set_pay	thanh toán
+setup_set_shop	tên và logo cửa hàng
+setup_set_screens	màn hình và thanh bên
+setup_set_other	cài đặt khác
+pin_hint_old_or_new	Mã PIN chủ của bạn đã về từ đám mây: hãy nhập mã đó, hoặc chọn mã mới
+msg_setup_photo_damaged	Một ảnh trong tệp thiết lập bị hỏng. Hãy xin lại tệp.
+msg_setup_copy_no_tills	Bản sao thiết lập không thể có thêm quầy.
+msg_setup_copy_no_cloud	Bản sao thiết lập chỉ ở trên thiết bị này và không bao giờ lên đám mây.
+msg_setup_open_orders	Hãy hoàn tất các đơn đang mở trước: không thể đổi thuế suất khi còn đơn mở.
+msg_xtill_load_setup_file	Tải tệp thiết lập
+msg_setup_not_copy	Chỉ bản sao thiết lập mới lưu được thay đổi của nó thành tệp.
+msg_xtill_save_setup_file	Lưu tệp thiết lập
+msg_setup_needs_yes	Một số thay đổi cần bạn đồng ý riêng trước.
+msg_setup_wrong_shop	Những thay đổi này được làm cho cửa hàng khác.
+msg_setup_is_copy	Tệp này là bản sao của một cửa hàng để nhờ thiết lập. Hãy mở nó dưới dạng bản sao thiết lập trên thiết bị của người giúp.
+msg_setup_undone_already	Lần nhập này đã được hoàn tác.
+msg_setup_copy_no_bills	Đây là bản sao thiết lập: không thể nhận hóa đơn. Hãy lưu thay đổi thành tệp và gửi cho cửa hàng.
+msg_setup_not_setup	Đây không phải tệp thiết lập Khaynjo.
+msg_setup_unknown_kind	Tệp thiết lập này có nội dung mà Khaynjo này chưa biết. Hãy cập nhật ứng dụng trước.
+msg_setup_damaged	Tệp thiết lập này bị hỏng hoặc thiếu. Hãy xin lại.
+msg_setup_newer	Tệp thiết lập này được tạo bằng Khaynjo mới hơn. Hãy cập nhật ứng dụng trước.
+msg_setup_not_fresh	Cửa hàng này đã có hóa đơn, nên không thể tải như một cửa hàng mới.
+msg_xtill_undo_setup_import	Hoàn tác nhập thiết lập
+msg_setup_nothing_to_apply	Không có gì để áp dụng

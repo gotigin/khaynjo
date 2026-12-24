@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Šim veikalam nav mākoņa plāna, tāpēc mākonī na
 msg_cloud_restore_ended	Šī veikala mākoņa plāns ir beidzies, tāpēc tā datus vairs nevar lejupielādēt. Pagariniet to mākoņa veikalā un mēģiniet vēlreiz.
 msg_cloud_restore_support_only	Šī veikala plāns ietver tikai atbalstu, tāpēc mākonī nav tā datu.
 msg_cloud_restore_failed	Lejupielāde apstājās pirms beigām ({why}). Šajā ierīcē nekas netika saglabāts, un veikala dati mākonī ir drošībā. Mēģiniet vēlreiz.
-msg_cloud_restore_done	Veikals ir atgriezies no Khaynjo Cloud: lejupielādētas izmaiņas: {n}. Lai to atvērtu, iestatiet īpašnieka PIN.
+msg_cloud_restore_done	Veikals ir atgriezies no Khaynjo Cloud: lejupielādētas izmaiņas: {n}. Lai to atvērtu, ievadiet savu īpašnieka PIN vai izvēlieties jaunu.
 msg_cloud_restore_other_device	Šis veikals vēl ir atvērts citā ierīcē. Kamēr tā ierīce neapstājas, šī tikai saņem tās izmaiņas.
 msg_cloud_restore_downloading	Lejupielādē veikalu no Khaynjo Cloud…
 msg_cloud_restore_has_books	Šim veikalam šeit jau ir savas grāmatas, tāpēc tajā nevar atjaunot citu veikalu.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Ierīces un dati
 settings_grp_cloud	Ziņas un mākonis
 settings_side_menu	Sānjosla: kuri ekrāni redzami un to secība
 settings_side_menu_title	Sānjosla
+act_setup_loaded	Iestatījumu fails ielādēts
+act_setup_undone	Iestatījumu importēšana atsaukta
+setup_files_title	Veikala iestatījumu fails
+setup_files_help	Pārnesiet veikala iestatījumus starp ierīcēm, nepiesakoties tajā: ēdienkarte, cenas, foto, galdi, personāls (nekad viņu PIN) un iestatījumi. Nekad rēķini vai maksājumi.
+setup_save_btn	Saglabāt veikala iestatījumus kā failu…
+setup_help_btn	Nosūtīt kopiju palīdzībai ar iestatīšanu…
+setup_load_btn	Ielādēt iestatījumu failu…
+setup_undo_btn	Atsaukt pēdējo iestatījumu importēšanu
+setup_changes_btn	Saglabāt manas izmaiņas kā failu…
+setup_open_copy	Atvērt iestatījumu kopiju…
+setup_copy_banner	Šī ir veikala {shop} iestatījumu kopija. Tā neveido rēķinus un nekad nenonāk mākonī. Veiciet izmaiņas, tad saglabājiet tās kā failu un nosūtiet veikalam.
+setup_review_title	Pārbaudiet, ko fails maina
+setup_review_from	No {who}, izveidots {when}. Atzīmētas ✓: {n} no {m} izmaiņām.
+setup_review_before	Šis fails šeit jau tika ielādēts.
+setup_review_open_orders	Daži pasūtījumi ir atvērti: nodokļu likmes mainās tikai pēc to slēgšanas.
+setup_review_tap	Rindas ar ✓ tiks piemērotas: pieskarieties rindai, lai pievienotu vai noņemtu tās ✓. Rinda ar ? jautā, kura ir domāta: pieskarieties, lai izvēlētos.
+setup_yes_off	Pieskarieties šeit, lai piekristu ar ⚠ atzīmētajām izmaiņām (nauda, nodokļi, tiesības)
+setup_yes_on	✓ Jūs piekrītat ar ⚠ atzīmētajām izmaiņām (nauda, nodokļi, tiesības)
+setup_apply	Piemērot atzīmētās izmaiņas ({n})
+setup_line_add	pievienot
+setup_line_remove	noņemt
+setup_line_new	pievienot kā jaunu
+setup_line_same	tas pats, kas “{name}”
+setup_line_conflict	mainīts arī šeit: jūsu paliek, ja vien neatzīmējat ✓
+setup_val_changed	mainīts
+setup_val_photo	jauns foto
+setup_val_empty	tukšs
+setup_val_on	ieslēgts
+setup_val_off	izslēgts
+setup_applied	Iestatījumi ielādēti (izmaiņas: {n}). Lai atsauktu: Iestatījumi → Dublējums → Atsaukt pēdējo iestatījumu importēšanu.
+setup_saved	Iestatījumu fails saglabāts.
+setup_save_failed	Neizdevās saglabāt iestatījumu failu.
+setup_nothing	Nekas šajā failā nemaina šo veikalu.
+setup_undone	Iestatījumu importēšana atsaukta: atjaunoti {n}, paturēti {k}, jo kopš tā laika mainīti.
+setup_first_summary	Ielādēt veikala “{shop}” iestatījumus, ko sagatavoja {who}? Tas veiks {n} izmaiņas šajā jaunajā veikalā: ēdienkarte, galdi, personāls un iestatījumi. Personāls savus PIN saņems no jums vēlāk.
+setup_load_it	Ielādēt
+setup_copy_opened	Veikala {shop} iestatījumu kopija atvērta. Izvēlieties tai PIN, veiciet izmaiņas, tad saglabājiet tās kā failu sadaļā Iestatījumi → Dublējums.
+setup_copy_name	{shop} (iestatījumu kopija)
+setup_kind_unit	Vienība
+setup_kind_conversion	Vienību pārrēķins
+setup_kind_tax_rate	Nodokļa likme
+setup_kind_station	Virtuves stacija
+setup_kind_category	Kategorija
+setup_kind_area	Zona
+setup_kind_table	Galds
+setup_kind_offer	Piedāvājums
+setup_kind_dish	Ēdiens
+setup_kind_staff	Personāls
+setup_kind_customer	Klients
+setup_kind_setting	Veikala iestatījums
+setup_field_name	nosaukums
+setup_field_price	cena
+setup_field_photo	foto
+setup_field_category	kategorija
+setup_field_station	virtuves stacija
+setup_field_tax	nodoklis
+setup_field_aliases	citi nosaukumi
+setup_field_available	pieejams
+setup_field_role	loma
+setup_field_rights	tiesības
+setup_field_phone	tālrunis
+setup_field_note	piezīme
+setup_field_active	ieslēgts vai izslēgts
+setup_field_recipe	recepte
+setup_field_stock	krājumu uzskaite
+setup_field_order	secība
+setup_field_area	zona
+setup_field_rate	likme
+setup_field_details	detaļas
+setup_set_bill	rēķina formāts
+setup_set_kot	virtuves kvītis
+setup_set_tax	nodoklis
+setup_set_pay	maksājumi
+setup_set_shop	veikala nosaukums un logo
+setup_set_screens	ekrāni un sānjosla
+setup_set_other	citi iestatījumi
+pin_hint_old_or_new	Jūsu īpašnieka PIN atgriezās no mākoņa: ievadiet to vai izvēlieties jaunu
+msg_setup_photo_damaged	Foto iestatījumu failā ir bojāts. Palūdziet failu vēlreiz.
+msg_setup_copy_no_tills	Iestatījumu kopijai nevar būt papildu kases.
+msg_setup_copy_no_cloud	Iestatījumu kopija paliek šajā ierīcē un nekad nenonāk mākonī.
+msg_setup_open_orders	Vispirms pabeidziet atvērtos pasūtījumus: nodokļu likmes nevar mainīt, kamēr pasūtījumi ir atvērti.
+msg_xtill_load_setup_file	Ielādēt iestatījumu failu
+msg_setup_not_copy	Tikai iestatījumu kopija var saglabāt savas izmaiņas kā failu.
+msg_xtill_save_setup_file	Saglabāt iestatījumu failu
+msg_setup_needs_yes	Dažām izmaiņām vispirms vajag jūsu atsevišķu piekrišanu.
+msg_setup_wrong_shop	Šīs izmaiņas tika veiktas citam veikalam.
+msg_setup_is_copy	Šis fails ir veikala kopija palīdzībai ar iestatīšanu. Atveriet to kā iestatījumu kopiju palīga ierīcē.
+msg_setup_undone_already	Šī importēšana jau tika atsaukta.
+msg_setup_copy_no_bills	Šī ir iestatījumu kopija: tā nevar veidot rēķinus. Saglabājiet izmaiņas kā failu un nosūtiet to veikalam.
+msg_setup_not_setup	Šis nav Khaynjo iestatījumu fails.
+msg_setup_unknown_kind	Šajā iestatījumu failā ir kaut kas, ko šī Khaynjo versija nezina. Vispirms atjauniniet lietotni.
+msg_setup_damaged	Šis iestatījumu fails ir bojāts vai nepilnīgs. Palūdziet to vēlreiz.
+msg_setup_newer	Šo iestatījumu failu izveidoja jaunāka Khaynjo versija. Vispirms atjauniniet lietotni.
+msg_setup_not_fresh	Šim veikalam jau ir rēķini, tāpēc to nevar ielādēt kā jaunu veikalu.
+msg_xtill_undo_setup_import	Atsaukt iestatījumu importēšanu
+msg_setup_nothing_to_apply	Nav ko piemērot

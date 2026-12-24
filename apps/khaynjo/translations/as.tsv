@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	এই দোকানৰ কোনো ক্লাউ
 msg_cloud_restore_ended	এই দোকানৰ ক্লাউড প্লেন শেষ হৈছে, সেয়ে ইয়াৰ ডেটা আৰু ডাউনলোড কৰিব নোৱাৰি। ক্লাউড দোকানত নবীকৰণ কৰি আকৌ চেষ্টা কৰক।
 msg_cloud_restore_support_only	এই দোকানৰ প্লেন কেৱল সহায়ৰ, সেয়ে ক্লাউডত ইয়াৰ কোনো ডেটা নাই।
 msg_cloud_restore_failed	ডাউনলোড শেষ হোৱাৰ আগতেই ৰৈ গ'ল ({why})। এই ডিভাইচত একো ৰখা হোৱা নাই আৰু দোকানৰ ডেটা ক্লাউডত সুৰক্ষিত। আকৌ চেষ্টা কৰক।
-msg_cloud_restore_done	দোকান খায়নজো ক্লাউডৰ পৰা ঘূৰি আহিল: {n}টা সলনি ডাউনলোড হ'ল। খুলিবলৈ মালিকৰ পিন ছেট কৰক।
+msg_cloud_restore_done	দোকান খায়নজো ক্লাউডৰ পৰা ঘূৰি আহিল: {n}টা সলনি ডাউনলোড হ'ল। খুলিবলৈ আপোনাৰ মালিকৰ PIN দিয়ক, বা নতুন এটা বাছক।
 msg_cloud_restore_other_device	এই দোকানখন এতিয়াও আন এটা ডিভাইচত খোলা আছে। সেই ডিভাইচ বন্ধ নোহোৱালৈকে এইটোৱে কেৱল তাৰ সলনিবোৰ পাব।
 msg_cloud_restore_downloading	খায়নজো ক্লাউডৰ পৰা দোকান ডাউনলোড হৈ আছে…
 msg_cloud_restore_has_books	এই দোকানৰ নিজা হিচাপ ইয়াত আগৰে পৰা আছে, সেয়ে ইয়াত আন দোকান ঘূৰাই আনিব নোৱাৰি।
@@ -2531,3 +2531,99 @@ settings_grp_devices	ডিভাইচ আৰু ডেটা
 settings_grp_cloud	বাৰ্তা আৰু ক্লাউড
 settings_side_menu	ছাইডবাৰ: কোনবোৰ স্ক্ৰীণ দেখুৱাব আৰু সিহঁতৰ ক্ৰম
 settings_side_menu_title	ছাইডবাৰ
+act_setup_loaded	ছেটআপ ফাইল ল'ড হ'ল
+act_setup_undone	ছেটআপ আমদানি পূৰ্বৱত কৰা হ'ল
+setup_files_title	দোকানৰ ছেটআপ ফাইল
+setup_files_help	দোকানত ছাইন ইন নকৰাকৈয়ে ডিভাইচৰ মাজত দোকানৰ ছেটআপ লৈ যাওক: মেনু, দাম, ফটো, মেজ, কৰ্মচাৰী (তেওঁলোকৰ PIN কেতিয়াও নহয়) আৰু ছেটিংছ। বিল বা পৰিশোধ কেতিয়াও নহয়।
+setup_save_btn	দোকানৰ ছেটআপ ফাইল হিচাপে ছেভ কৰক…
+setup_help_btn	ছেটআপত সহায়ৰ বাবে এটা কপি পঠিয়াওক…
+setup_load_btn	এটা ছেটআপ ফাইল ল'ড কৰক…
+setup_undo_btn	শেষৰ ছেটআপ আমদানি পূৰ্বৱত কৰক
+setup_changes_btn	মোৰ সলনিবোৰ ফাইল হিচাপে ছেভ কৰক…
+setup_open_copy	এটা ছেটআপ কপি খোলক…
+setup_copy_banner	এইটো {shop}ৰ এটা ছেটআপ কপি। ই কোনো বিল নলয় আৰু কেতিয়াও ক্লাউডলৈ নাযায়। সলনিবোৰ কৰক, তাৰ পিছত সেইবোৰ ফাইল হিচাপে ছেভ কৰি দোকানলৈ পঠিয়াওক।
+setup_review_title	ফাইলে কি সলনি কৰে চাওক
+setup_review_from	{who}ৰ পৰা, বনোৱা {when}। ✓ চিহ্নিত: {m}টা সলনিৰ ভিতৰত {n}টা।
+setup_review_before	এই ফাইলটো আগতেও ইয়াত ল'ড কৰা হৈছিল।
+setup_review_open_orders	কিছুমান অৰ্ডাৰ খোলা আছে: সেইবোৰ বন্ধ হোৱাৰ পিছতহে কৰৰ হাৰ সলনি হ'ব।
+setup_review_tap	✓ থকা শাৰীবোৰ প্ৰয়োগ কৰা হ'ব: ✓ যোগ বা আঁতৰাবলৈ এটা শাৰীত টিপক। ? থকা শাৰীয়ে কোনটো বুজোৱা হৈছে সোধে: বাছিবলৈ তাত টিপক।
+setup_yes_off	⚠ চিহ্নিত সলনিবোৰত (টকা, কৰ, অধিকাৰ) সন্মতি দিবলৈ ইয়াত টিপক
+setup_yes_on	✓ আপুনি ⚠ চিহ্নিত সলনিবোৰত (টকা, কৰ, অধিকাৰ) সন্মতি দিছে
+setup_apply	চিহ্নিত সলনিবোৰ প্ৰয়োগ কৰক ({n})
+setup_line_add	যোগ
+setup_line_remove	আঁতৰাওক
+setup_line_new	নতুন হিচাপে যোগ
+setup_line_same	“{name}”ৰ দৰেই
+setup_line_conflict	ইয়াতো সলনি হৈছে: আপুনি ✓ নিদিলে আপোনাৰটোৱেই থাকিব
+setup_val_changed	সলনি হৈছে
+setup_val_photo	নতুন ফটো
+setup_val_empty	খালী
+setup_val_on	অন
+setup_val_off	অফ
+setup_applied	ছেটআপ ল'ড হ'ল ({n}টা সলনি)। পূৰ্বৱত কৰিবলৈ: ছেটিংছ → বেকআপ → শেষৰ ছেটআপ আমদানি পূৰ্বৱত কৰক।
+setup_saved	ছেটআপ ফাইল ছেভ হ'ল।
+setup_save_failed	ছেটআপ ফাইল ছেভ কৰিব পৰা নগ'ল।
+setup_nothing	এই ফাইলৰ একোৱেই এই দোকান সলনি নকৰে।
+setup_undone	ছেটআপ আমদানি পূৰ্বৱত কৰা হ'ল: {n}টা ঘূৰাই দিয়া হ'ল, {k}টা ৰখা হ'ল কাৰণ সেইবোৰ পিছত সলনি হৈছে।
+setup_first_summary	{who}য়ে সাজু কৰা “{shop}”ৰ ছেটআপ ল'ড কৰিবনে? ই এই নতুন দোকানত {n}টা সলনি কৰিব: মেনু, মেজ, কৰ্মচাৰী আৰু ছেটিংছ। কৰ্মচাৰীসকলে পিছত আপোনাৰ পৰা তেওঁলোকৰ PIN পাব।
+setup_load_it	ল'ড কৰক
+setup_copy_opened	{shop}ৰ ছেটআপ কপি খোলা হ'ল। ইয়াৰ বাবে এটা PIN বাছক, সলনিবোৰ কৰক, তাৰ পিছত ছেটিংছ → বেকআপত সেইবোৰ ফাইল হিচাপে ছেভ কৰক।
+setup_copy_name	{shop} (ছেটআপ কপি)
+setup_kind_unit	একক
+setup_kind_conversion	একক ৰূপান্তৰ
+setup_kind_tax_rate	কৰৰ হাৰ
+setup_kind_station	পাকঘৰ ষ্টেচন
+setup_kind_category	শ্ৰেণী
+setup_kind_area	এলেকা
+setup_kind_table	মেজ
+setup_kind_offer	অফাৰ
+setup_kind_dish	ব্যঞ্জন
+setup_kind_staff	কৰ্মচাৰী
+setup_kind_customer	গ্ৰাহক
+setup_kind_setting	দোকানৰ ছেটিং
+setup_field_name	নাম
+setup_field_price	দাম
+setup_field_photo	ফটো
+setup_field_category	শ্ৰেণী
+setup_field_station	পাকঘৰ ষ্টেচন
+setup_field_tax	কৰ
+setup_field_aliases	আন নাম
+setup_field_available	উপলব্ধ
+setup_field_role	ভূমিকা
+setup_field_rights	অধিকাৰ
+setup_field_phone	ফোন
+setup_field_note	টোকা
+setup_field_active	অন বা অফ
+setup_field_recipe	ৰেচিপি
+setup_field_stock	ষ্টক ট্ৰেকিং
+setup_field_order	ক্ৰম
+setup_field_area	এলেকা
+setup_field_rate	হাৰ
+setup_field_details	বিৱৰণ
+setup_set_bill	বিলৰ ফৰ্মেট
+setup_set_kot	ৰন্ধনশালা টিকট
+setup_set_tax	কৰ
+setup_set_pay	পৰিশোধ
+setup_set_shop	দোকানৰ নাম আৰু ল'গ'
+setup_set_screens	স্ক্ৰীণ আৰু ছাইডবাৰ
+setup_set_other	অন্য ছেটিংছ
+pin_hint_old_or_new	আপোনাৰ মালিকৰ PIN ক্লাউডৰ পৰা ঘূৰি আহিছে: সেইটো দিয়ক, বা নতুন এটা বাছক
+msg_setup_photo_damaged	ছেটআপ ফাইলৰ এটা ফটো নষ্ট হৈছে। ফাইলটো আকৌ বিচাৰক।
+msg_setup_copy_no_tills	ছেটআপ কপিত অতিৰিক্ত টিল থাকিব নোৱাৰে।
+msg_setup_copy_no_cloud	ছেটআপ কপি এই ডিভাইচতে থাকে আৰু কেতিয়াও ক্লাউডলৈ নাযায়।
+msg_setup_open_orders	প্ৰথমে খোলা অৰ্ডাৰবোৰ শেষ কৰক: অৰ্ডাৰ খোলা থাকোঁতে কৰৰ হাৰ সলনি কৰিব নোৱাৰি।
+msg_xtill_load_setup_file	ছেটআপ ফাইল ল'ড
+msg_setup_not_copy	কেৱল ছেটআপ কপিয়েহে ইয়াৰ সলনিবোৰ ফাইল হিচাপে ছেভ কৰিব পাৰে।
+msg_xtill_save_setup_file	ছেটআপ ফাইল ছেভ
+msg_setup_needs_yes	কিছুমান সলনিৰ বাবে প্ৰথমে আপোনাৰ পৃথক সন্মতি লাগে।
+msg_setup_wrong_shop	এই সলনিবোৰ আন এখন দোকানৰ বাবে কৰা হৈছিল।
+msg_setup_is_copy	এই ফাইলটো ছেটআপত সহায়ৰ বাবে এখন দোকানৰ কপি। ইয়াক সহায়কাৰীৰ ডিভাইচত ছেটআপ কপি হিচাপে খোলক।
+msg_setup_undone_already	এই আমদানি আগতেই পূৰ্বৱত কৰা হৈছে।
+msg_setup_copy_no_bills	এইটো এটা ছেটআপ কপি: ই বিল ল'ব নোৱাৰে। আপোনাৰ সলনিবোৰ ফাইল হিচাপে ছেভ কৰি দোকানলৈ পঠিয়াওক।
+msg_setup_not_setup	এইটো Khaynjo ছেটআপ ফাইল নহয়।
+msg_setup_unknown_kind	এই ছেটআপ ফাইলত এনে কিবা আছে যি এই Khaynjoয়ে নাজানে। প্ৰথমে এপটো আপডেট কৰক।
+msg_setup_damaged	এই ছেটআপ ফাইলটো নষ্ট বা অসম্পূৰ্ণ। ইয়াক আকৌ বিচাৰক।
+msg_setup_newer	এই ছেটআপ ফাইলটো নতুন Khaynjoৰে বনোৱা হৈছে। প্ৰথমে এপটো আপডেট কৰক।
+msg_setup_not_fresh	এই দোকানত ইতিমধ্যে বিল আছে, গতিকে ই নতুন দোকান হিচাপে ল'ড হ'ব নোৱাৰে।
+msg_xtill_undo_setup_import	ছেটআপ আমদানি পূৰ্বৱত
+msg_setup_nothing_to_apply	প্ৰয়োগ কৰিবলৈ একো নাই

@@ -4262,6 +4262,29 @@ script_mod! {
         }
     }
 
+    // Settings → Backup → a setup file's review: one full-width row per
+    // change or question (a tap ticks / unticks, or picks which record).
+    mod.widgets.SetupChangeListBase = #(SetupChangeList::register_widget(vm))
+    mod.widgets.SetupChangeList = set_type_default() do mod.widgets.SetupChangeListBase{
+        width: Fill height: Fit
+        margin: Inset{top: 4. bottom: 4.}
+        list := PortalList{
+            width: Fill height: Fill
+            spacing: 6
+            drag_scrolling: false
+            bounce_at_start: false
+            bounce_at_end: false
+            capture_overload: false
+            scroll_bar: ScrollBar{bar_size: 0.}
+            Item := View{
+                width: Fill height: Fit
+                padding: Inset{bottom: 4.}
+                texture_caching: false
+                pick := FoundServerRow{text: "change"}
+            }
+        }
+    }
+
     // View on demand: the day's bills of a shop viewed from the cloud.
     mod.widgets.CloudBillListBase = #(CloudBillList::register_widget(vm))
     mod.widgets.CloudBillList = set_type_default() do mod.widgets.CloudBillListBase{
@@ -6435,6 +6458,9 @@ script_mod! {
                                             // (its own books). Quiet — opening the shop stays the
                                             // main action; this opens the server list.
                                             device_role_new_server := QuietFitBtn{text: "Create new server" visible: false}
+                                            // A helper opens a shop's copy sent for setup help
+                                            // (store_setup.rs): its own books, no bills, no cloud.
+                                            device_role_setup_copy := QuietFitBtn{text: "Open a setup copy…"}
                                             // Busy: replace Server/Client with status + Cancel
                                             // (DEV.md 7b — never set_text on wrapping Stack* faces).
                                             device_role_busy_label := WrapLabel{
@@ -6810,6 +6836,35 @@ script_mod! {
                                             body: " "
                                             font_color: #xB43A12
                                             font_size: 12.
+                                        }
+                                    }
+
+                                    // A new shop, before its Owner PIN: load the setup someone
+                                    // prepared for it (store_setup.rs, fresh).
+                                    lock_setup_box := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 8
+                                        visible: false
+                                        lock_setup_load := QuietFitBtn{text: "Load a setup file…"}
+                                        lock_setup_card := RoundedView{
+                                            width: Fill height: Fit
+                                            visible: false
+                                            padding: Inset{left: 12. right: 12. top: 12. bottom: 12.}
+                                            flow: Down spacing: 8
+                                            draw_bg.color: #xffffff
+                                            draw_bg.border_radius: 12.
+                                            draw_bg.border_size: 1.
+                                            draw_bg.border_color: #xEFD2BC
+                                            lock_setup_summary := WrapLabel{
+                                                width: Fill
+                                                body: " "
+                                                font_color: #x260B08
+                                                font_size: 13.
+                                            }
+                                            ActionStack{
+                                                lock_setup_apply := StackPrimaryBtn{text: "Load it"}
+                                                lock_setup_skip := StackLightBtn{text: "Cancel"}
+                                            }
                                         }
                                     }
 
@@ -13133,6 +13188,61 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     flow: Down spacing: 12
                                     visible: false
 h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
+                                // Shop setup files (store_setup.rs): config only, never bills.
+                                setup_files_box := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 8
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right spacing: 0
+                                        align: Align{y: 0.5}
+                                        h_setup_files := WrapLabel{
+                                            width: Fit
+                                            body: "Shop setup file"
+                                            font_color: #x260B08
+                                            font_size: 15.
+                                        }
+                                        setup_files_help := InfoHelp{tip: ""}
+                                    }
+                                    setup_copy_banner := WrapLabel{
+                                        width: Fill
+                                        visible: false
+                                        body: " "
+                                        font_color: #xB43A12
+                                        font_size: 13.
+                                    }
+                                    setup_actions := ActionStack{
+                                        setup_changes_btn := StackPrimaryBtn{text: "Save my changes as a file…" visible: false}
+                                        setup_save_btn := NavBtn{text: "Save shop setup as a file…"}
+                                        setup_help_btn := NavBtn{text: "Send a copy for setup help…"}
+                                        setup_load_btn := NavBtn{text: "Load a setup file…"}
+                                        setup_undo_btn := NavBtn{text: "Undo the last setup import" visible: false}
+                                    }
+                                    // The review of a picked file: what it changes here.
+                                    setup_review := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 8
+                                        visible: false
+                                        setup_review_title := WrapLabel{
+                                            width: Fill
+                                            body: "Check what the file changes"
+                                            font_color: #x260B08
+                                            font_size: 15.
+                                        }
+                                        setup_review_summary := WrapLabel{
+                                            width: Fill
+                                            body: " "
+                                            font_color: #x6B4A3F
+                                            font_size: 12.
+                                        }
+                                        setup_review_list := mod.widgets.SetupChangeList{}
+                                        setup_review_yes := FoundServerRow{text: " " visible: false}
+                                        ActionStack{
+                                            setup_apply_btn := StackPrimaryBtn{text: "Apply"}
+                                            setup_review_cancel := StackLightBtn{text: "Cancel"}
+                                        }
+                                    }
+                                }
                                 backup_auto_label := WrapLabel{
                                     width: Fill
                                     body: ""

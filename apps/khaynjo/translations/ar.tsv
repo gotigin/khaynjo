@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	ليس لهذا المتجر خطة سحابية، ل�
 msg_cloud_restore_ended	انتهت الخطة السحابية لهذا المتجر، لذا لم يعد بالإمكان تنزيل بياناته. جدّدها في المتجر السحابي، ثم حاول مرة أخرى.
 msg_cloud_restore_support_only	خطة هذا المتجر للدعم فقط، لذا لا تحتفظ السحابة بأي من بياناته.
 msg_cloud_restore_failed	توقف التنزيل قبل أن يكتمل ({why}). لم يُحفظ شيء على هذا الجهاز وبيانات المتجر آمنة في السحابة. حاول مرة أخرى.
-msg_cloud_restore_done	عاد المتجر من سحابة Khaynjo: تم تنزيل {n} تغيير. عيّن رمز PIN للمالك لفتحه.
+msg_cloud_restore_done	عاد المتجر من سحابة Khaynjo: تم تنزيل {n} تغيير. أدخل رمز PIN للمالك، أو اختر رمزًا جديدًا، لفتحه.
 msg_cloud_restore_other_device	هذا المتجر لا يزال مفتوحًا على جهاز آخر. إلى أن يتوقف ذلك الجهاز، يتلقى هذا الجهاز تغييراته فقط.
 msg_cloud_restore_downloading	جارٍ تنزيل المتجر من سحابة Khaynjo…
 msg_cloud_restore_has_books	لهذا المتجر دفاتره الخاصة هنا بالفعل، لذا لا يمكن استعادة متجر آخر فيه.
@@ -2531,3 +2531,99 @@ settings_grp_devices	الأجهزة والبيانات
 settings_grp_cloud	الرسائل والسحابة
 settings_side_menu	الشريط الجانبي: الشاشات التي تظهر وترتيبها
 settings_side_menu_title	الشريط الجانبي
+act_setup_loaded	تم تحميل ملف الإعداد
+act_setup_undone	تم التراجع عن استيراد الإعداد
+setup_files_title	ملف إعداد المتجر
+setup_files_help	انقل إعداد المتجر بين الأجهزة دون تسجيل الدخول إليه: القائمة والأسعار والصور والطاولات والموظفون (دون رموز PIN الخاصة بهم أبدًا) والإعدادات. لا يشمل الفواتير أو المدفوعات أبدًا.
+setup_save_btn	احفظ إعداد المتجر كملف…
+setup_help_btn	أرسل نسخة للمساعدة في الإعداد…
+setup_load_btn	حمّل ملف إعداد…
+setup_undo_btn	تراجع عن آخر استيراد للإعداد
+setup_changes_btn	احفظ تغييراتي كملف…
+setup_open_copy	افتح نسخة إعداد…
+setup_copy_banner	هذه نسخة إعداد من {shop}. لا تأخذ فواتير ولا تذهب إلى السحابة أبدًا. أجرِ التغييرات، ثم احفظها كملف وأرسله إلى المتجر.
+setup_review_title	تحقق مما يغيّره الملف
+setup_review_from	من {who}، أُنشئ {when}. المعلَّم بـ ✓: {n} من {m} تغيير.
+setup_review_before	تم تحميل هذا الملف هنا من قبل.
+setup_review_open_orders	بعض الطلبات مفتوحة: لا تتغير نسب الضريبة إلا بعد إغلاقها.
+setup_review_tap	ستُطبَّق الأسطر التي عليها ✓: اضغط على سطر لإضافة ✓ أو إزالتها. السطر الذي عليه ? يسأل عن المقصود: اضغط عليه للاختيار.
+setup_yes_off	اضغط هنا للموافقة على التغييرات المعلَّمة بـ ⚠ (المال، الضرائب، الصلاحيات)
+setup_yes_on	✓ أنت توافق على التغييرات المعلَّمة بـ ⚠ (المال، الضرائب، الصلاحيات)
+setup_apply	طبّق التغييرات المعلَّمة ({n})
+setup_line_add	إضافة
+setup_line_remove	إزالة
+setup_line_new	إضافة كجديد
+setup_line_same	مثل “{name}”
+setup_line_conflict	تغيّر هنا أيضًا: يبقى ما لديك ما لم تعلّمه بـ ✓
+setup_val_changed	تغيّر
+setup_val_photo	صورة جديدة
+setup_val_empty	فارغ
+setup_val_on	مفعّل
+setup_val_off	متوقف
+setup_applied	تم تحميل الإعداد ({n} تغيير). للتراجع: الإعدادات → نسخة احتياطية → تراجع عن آخر استيراد للإعداد.
+setup_saved	تم حفظ ملف الإعداد.
+setup_save_failed	تعذّر حفظ ملف الإعداد.
+setup_nothing	لا شيء في هذا الملف يغيّر هذا المتجر.
+setup_undone	تم التراجع عن استيراد الإعداد: أُعيد {n}، وبقي {k} لأنها تغيّرت منذ ذلك الحين.
+setup_first_summary	تحميل إعداد “{shop}” الذي أعدّه {who}؟ سيُجري {n} تغيير في هذا المتجر الجديد: القائمة والطاولات والموظفون والإعدادات. يحصل الموظفون على رموز PIN منك لاحقًا.
+setup_load_it	حمّله
+setup_copy_opened	تم فتح نسخة إعداد {shop}. اختر رمز PIN لها، وأجرِ التغييرات، ثم احفظها كملف في الإعدادات → نسخة احتياطية.
+setup_copy_name	{shop} (نسخة إعداد)
+setup_kind_unit	وحدة
+setup_kind_conversion	تحويل الوحدات
+setup_kind_tax_rate	نسبة الضريبة
+setup_kind_station	محطة مطبخ
+setup_kind_category	فئة
+setup_kind_area	منطقة
+setup_kind_table	طاولة
+setup_kind_offer	عرض
+setup_kind_dish	طبق
+setup_kind_staff	موظف
+setup_kind_customer	عميل
+setup_kind_setting	إعداد المتجر
+setup_field_name	الاسم
+setup_field_price	السعر
+setup_field_photo	الصورة
+setup_field_category	الفئة
+setup_field_station	محطة المطبخ
+setup_field_tax	الضريبة
+setup_field_aliases	أسماء أخرى
+setup_field_available	متوفر
+setup_field_role	الدور
+setup_field_rights	الصلاحيات
+setup_field_phone	الهاتف
+setup_field_note	ملاحظة
+setup_field_active	مفعّل أو متوقف
+setup_field_recipe	الوصفة
+setup_field_stock	تتبع المخزون
+setup_field_order	الترتيب
+setup_field_area	المنطقة
+setup_field_rate	النسبة
+setup_field_details	التفاصيل
+setup_set_bill	تنسيق الفاتورة
+setup_set_kot	تذاكر المطبخ
+setup_set_tax	الضريبة
+setup_set_pay	المدفوعات
+setup_set_shop	اسم المتجر والشعار
+setup_set_screens	الشاشات والشريط الجانبي
+setup_set_other	إعدادات أخرى
+pin_hint_old_or_new	عاد رمز PIN للمالك من السحابة: أدخله، أو اختر رمزًا جديدًا
+msg_setup_photo_damaged	صورة في ملف الإعداد تالفة. اطلب الملف مرة أخرى.
+msg_setup_copy_no_tills	لا يمكن أن تحتوي نسخة الإعداد على كاونترات إضافية.
+msg_setup_copy_no_cloud	تبقى نسخة الإعداد على هذا الجهاز ولا تذهب إلى السحابة أبدًا.
+msg_setup_open_orders	أنهِ الطلبات المفتوحة أولًا: لا يمكن تغيير نسب الضريبة والطلبات مفتوحة.
+msg_xtill_load_setup_file	تحميل ملف إعداد
+msg_setup_not_copy	نسخة الإعداد فقط يمكنها حفظ تغييراتها كملف.
+msg_xtill_save_setup_file	حفظ ملف إعداد
+msg_setup_needs_yes	بعض التغييرات تحتاج موافقتك المنفصلة أولًا.
+msg_setup_wrong_shop	هذه التغييرات أُجريت لمتجر آخر.
+msg_setup_is_copy	هذا الملف نسخة متجر للمساعدة في الإعداد. افتحه كنسخة إعداد على جهاز المساعد.
+msg_setup_undone_already	تم التراجع عن هذا الاستيراد من قبل.
+msg_setup_copy_no_bills	هذه نسخة إعداد: لا يمكنها أخذ فواتير. احفظ تغييراتك كملف وأرسله إلى المتجر.
+msg_setup_not_setup	هذا ليس ملف إعداد Khaynjo.
+msg_setup_unknown_kind	يحتوي ملف الإعداد هذا على شيء لا يعرفه Khaynjo هذا. حدّث التطبيق أولًا.
+msg_setup_damaged	ملف الإعداد هذا تالف أو غير مكتمل. اطلبه مرة أخرى.
+msg_setup_newer	أُنشئ ملف الإعداد هذا بإصدار أحدث من Khaynjo. حدّث التطبيق أولًا.
+msg_setup_not_fresh	هذا المتجر لديه فواتير بالفعل، لذا لا يمكن تحميله كمتجر جديد.
+msg_xtill_undo_setup_import	التراجع عن استيراد إعداد
+msg_setup_nothing_to_apply	لا شيء لتطبيقه

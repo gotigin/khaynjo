@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Bu mağazanın bulut planı yok, bu yüzden bulutta hi
 msg_cloud_restore_ended	Bu mağazanın bulut planı bitti, bu yüzden verileri artık indirilemez. Bulut mağazasında yenileyin ve tekrar deneyin.
 msg_cloud_restore_support_only	Bu mağazanın planı yalnızca destek içeriyor, bu yüzden bulutta hiçbir verisi tutulmuyor.
 msg_cloud_restore_failed	İndirme bitmeden durdu ({why}). Bu cihazda hiçbir şey tutulmadı ve mağazanın verileri bulutta güvende. Tekrar deneyin.
-msg_cloud_restore_done	Mağaza Khaynjo Cloud'dan geri geldi: {n} değişiklik indirildi. Açmak için bir Sahip PIN'i belirleyin.
+msg_cloud_restore_done	Mağaza Khaynjo Cloud'dan geri geldi: {n} değişiklik indirildi. Açmak için Sahip PIN'inizi girin veya yeni bir tane seçin.
 msg_cloud_restore_other_device	Bu mağaza hâlâ başka bir cihazda açık. O cihaz durana kadar bu cihaz yalnızca onun değişikliklerini alır.
 msg_cloud_restore_downloading	Mağaza Khaynjo Cloud'dan indiriliyor…
 msg_cloud_restore_has_books	Bu mağazanın burada zaten kendi defterleri var, bu yüzden içine başka bir mağaza geri yüklenemez.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Cihazlar ve veriler
 settings_grp_cloud	Mesajlar ve bulut
 settings_side_menu	Kenar çubuğu: hangi ekranlar görünür ve sıraları
 settings_side_menu_title	Kenar çubuğu
+act_setup_loaded	Kurulum dosyası yüklendi
+act_setup_undone	Kurulum içe aktarması geri alındı
+setup_files_title	Mağaza kurulum dosyası
+setup_files_help	Bir mağazanın kurulumunu, mağazada oturum açmadan cihazlar arasında taşıyın: menü, fiyatlar, fotoğraflar, masalar, personel (PIN'leri asla) ve ayarlar. Hesaplar veya ödemeler asla taşınmaz.
+setup_save_btn	Mağaza kurulumunu dosya olarak kaydet…
+setup_help_btn	Kurulum yardımı için kopya gönder…
+setup_load_btn	Kurulum dosyası yükle…
+setup_undo_btn	Son kurulum içe aktarmasını geri al
+setup_changes_btn	Değişikliklerimi dosya olarak kaydet…
+setup_open_copy	Kurulum kopyası aç…
+setup_copy_banner	Bu, {shop} mağazasının kurulum kopyası. Hesap almaz ve asla buluta gitmez. Değişiklikleri yapın, sonra bunları dosya olarak kaydedip mağazaya gönderin.
+setup_review_title	Dosyanın neyi değiştirdiğini kontrol edin
+setup_review_from	{who} tarafından, {when} hazırlandı. ✓ işaretli: {m} değişiklikten {n}.
+setup_review_before	Bu dosya daha önce burada yüklendi.
+setup_review_open_orders	Bazı siparişler açık: vergi oranları ancak bunlar kapatıldıktan sonra değişir.
+setup_review_tap	✓ olan satırlar uygulanır: ✓ eklemek veya kaldırmak için satıra dokunun. ? olan bir satır hangisinin kastedildiğini sorar: seçmek için ona dokunun.
+setup_yes_off	⚠ işaretli değişiklikleri (para, vergiler, yetkiler) onaylamak için buraya dokunun
+setup_yes_on	✓ ⚠ işaretli değişiklikleri (para, vergiler, yetkiler) onayladınız
+setup_apply	İşaretli değişiklikleri uygula ({n})
+setup_line_add	ekle
+setup_line_remove	kaldır
+setup_line_new	yeni olarak ekle
+setup_line_same	“{name}” ile aynı
+setup_line_conflict	burada da değişti: ✓ işaretlemezseniz sizinki kalır
+setup_val_changed	değişti
+setup_val_photo	yeni fotoğraf
+setup_val_empty	boş
+setup_val_on	açık
+setup_val_off	kapalı
+setup_applied	Kurulum yüklendi ({n} değişiklik). Geri almak için: Ayarlar → Yedek → Son kurulum içe aktarmasını geri al.
+setup_saved	Kurulum dosyası kaydedildi.
+setup_save_failed	Kurulum dosyası kaydedilemedi.
+setup_nothing	Bu dosyada bu mağazayı değiştiren bir şey yok.
+setup_undone	Kurulum içe aktarması geri alındı: {n} geri kondu, {k} o zamandan beri değiştiği için korundu.
+setup_first_summary	{who} tarafından hazırlanan “{shop}” kurulumu yüklensin mi? Bu yeni mağazada {n} değişiklik yapar: menü, masalar, personel ve ayarlar. Personel PIN'lerini daha sonra sizden alır.
+setup_load_it	Yükle
+setup_copy_opened	{shop} kurulum kopyası açıldı. Bunun için bir PIN seçin, değişiklikleri yapın, sonra bunları Ayarlar → Yedek bölümünde dosya olarak kaydedin.
+setup_copy_name	{shop} (kurulum kopyası)
+setup_kind_unit	Birim
+setup_kind_conversion	Birim dönüşümü
+setup_kind_tax_rate	Vergi oranı
+setup_kind_station	Mutfak istasyonu
+setup_kind_category	Kategori
+setup_kind_area	Bölüm
+setup_kind_table	Masa
+setup_kind_offer	Kampanya
+setup_kind_dish	Yemek
+setup_kind_staff	Personel
+setup_kind_customer	Müşteri
+setup_kind_setting	Mağaza ayarı
+setup_field_name	ad
+setup_field_price	fiyat
+setup_field_photo	fotoğraf
+setup_field_category	kategori
+setup_field_station	mutfak istasyonu
+setup_field_tax	vergi
+setup_field_aliases	diğer adlar
+setup_field_available	mevcut
+setup_field_role	rol
+setup_field_rights	yetkiler
+setup_field_phone	telefon
+setup_field_note	not
+setup_field_active	açık veya kapalı
+setup_field_recipe	tarif
+setup_field_stock	stok takibi
+setup_field_order	sıra
+setup_field_area	bölüm
+setup_field_rate	oran
+setup_field_details	ayrıntılar
+setup_set_bill	hesap düzeni
+setup_set_kot	mutfak fişleri
+setup_set_tax	vergi
+setup_set_pay	ödemeler
+setup_set_shop	mağaza adı ve logosu
+setup_set_screens	ekranlar ve kenar çubuğu
+setup_set_other	diğer ayarlar
+pin_hint_old_or_new	Sahip PIN'iniz buluttan geri geldi: girin veya yeni bir tane seçin
+msg_setup_photo_damaged	Kurulum dosyasındaki bir fotoğraf bozuk. Dosyayı yeniden isteyin.
+msg_setup_copy_no_tills	Kurulum kopyasında ek kasa olamaz.
+msg_setup_copy_no_cloud	Kurulum kopyası bu cihazda kalır ve asla buluta gitmez.
+msg_setup_open_orders	Önce açık siparişleri bitirin: siparişler açıkken vergi oranları değişemez.
+msg_xtill_load_setup_file	Kurulum dosyası yükle
+msg_setup_not_copy	Değişikliklerini dosya olarak yalnızca bir kurulum kopyası kaydedebilir.
+msg_xtill_save_setup_file	Kurulum dosyası kaydet
+msg_setup_needs_yes	Bazı değişiklikler önce ayrıca onayınızı gerektiriyor.
+msg_setup_wrong_shop	Bu değişiklikler başka bir mağaza için yapılmış.
+msg_setup_is_copy	Bu dosya, kurulum yardımı için bir mağaza kopyası. Yardımcının cihazında kurulum kopyası olarak açın.
+msg_setup_undone_already	Bu içe aktarma zaten geri alındı.
+msg_setup_copy_no_bills	Bu bir kurulum kopyası: hesap alamaz. Değişikliklerinizi dosya olarak kaydedip mağazaya gönderin.
+msg_setup_not_setup	Bu bir Khaynjo kurulum dosyası değil.
+msg_setup_unknown_kind	Bu kurulum dosyasında bu Khaynjo'nun tanımadığı bir şey var. Önce uygulamayı güncelleyin.
+msg_setup_damaged	Bu kurulum dosyası bozuk veya eksik. Yeniden isteyin.
+msg_setup_newer	Bu kurulum dosyası daha yeni bir Khaynjo ile hazırlanmış. Önce uygulamayı güncelleyin.
+msg_setup_not_fresh	Bu mağazada zaten hesaplar var, bu yüzden yeni mağaza olarak yüklenemez.
+msg_xtill_undo_setup_import	Kurulum içe aktarmasını geri al
+msg_setup_nothing_to_apply	Uygulanacak bir şey yok

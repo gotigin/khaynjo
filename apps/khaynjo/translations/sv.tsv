@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Den här butiken har ingen molnplan, så molnet har in
 msg_cloud_restore_ended	Molnplanen för den här butiken har slutat, så dess data kan inte längre laddas ner. Förnya den i Molnbutiken och försök igen.
 msg_cloud_restore_support_only	Den här butikens plan omfattar bara support, så molnet har inga av dess data.
 msg_cloud_restore_failed	Nedladdningen stannade innan den var klar ({why}). Inget sparades på den här enheten och butikens data är säkra i molnet. Försök igen.
-msg_cloud_restore_done	Butiken är tillbaka från Khaynjo Cloud: {n} ändring(ar) nedladdade. Ange en ägar-PIN för att öppna den.
+msg_cloud_restore_done	Butiken är tillbaka från Khaynjo Cloud: {n} ändring(ar) nedladdade. Ange din ägar-PIN, eller välj en ny, för att öppna den.
 msg_cloud_restore_other_device	Den här butiken är fortfarande öppen på en annan enhet. Tills den enheten slutar tar den här bara emot dess ändringar.
 msg_cloud_restore_downloading	Laddar ner butiken från Khaynjo Cloud…
 msg_cloud_restore_has_books	Den här butiken har redan egna böcker här, så en annan butik kan inte återställas i den.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Enheter och data
 settings_grp_cloud	Meddelanden och moln
 settings_side_menu	Sidofält: vilka skärmar som visas och deras ordning
 settings_side_menu_title	Sidofält
+act_setup_loaded	Konfigurationsfil inläst
+act_setup_undone	Konfigurationsimport ångrad
+setup_files_title	Butikens konfigurationsfil
+setup_files_help	Flytta en butiks konfiguration mellan enheter utan att logga in i den: meny, priser, foton, bord, personal (aldrig deras PIN-koder) och inställningar. Aldrig notor eller betalningar.
+setup_save_btn	Spara butikens konfiguration som fil…
+setup_help_btn	Skicka en kopia för hjälp med konfigurationen…
+setup_load_btn	Läs in en konfigurationsfil…
+setup_undo_btn	Ångra senaste konfigurationsimport
+setup_changes_btn	Spara mina ändringar som fil…
+setup_open_copy	Öppna en konfigurationskopia…
+setup_copy_banner	Det här är en konfigurationskopia av {shop}. Den tar inga notor och går aldrig till molnet. Gör ändringarna, spara dem sedan som fil och skicka den till butiken.
+setup_review_title	Kontrollera vad filen ändrar
+setup_review_from	Från {who}, gjord {when}. Markerade med ✓: {n} av {m} ändringar.
+setup_review_before	Den här filen har lästs in här tidigare.
+setup_review_open_orders	Vissa beställningar är öppna: skattesatser ändras först när de är stängda.
+setup_review_tap	Rader med ✓ tillämpas: tryck på en rad för att lägga till eller ta bort dess ✓. En rad med ? frågar vilken som avses: tryck på den för att välja.
+setup_yes_off	Tryck här för att godkänna ändringarna markerade med ⚠ (pengar, skatter, behörigheter)
+setup_yes_on	✓ Du godkänner ändringarna markerade med ⚠ (pengar, skatter, behörigheter)
+setup_apply	Tillämpa markerade ändringar ({n})
+setup_line_add	lägg till
+setup_line_remove	ta bort
+setup_line_new	lägg till som ny
+setup_line_same	samma som ”{name}”
+setup_line_conflict	ändrad här också: din behålls om du inte markerar den med ✓
+setup_val_changed	ändrad
+setup_val_photo	nytt foto
+setup_val_empty	tom
+setup_val_on	på
+setup_val_off	av
+setup_applied	Konfiguration inläst ({n} ändringar). För att ångra: Inställningar → Säkerhetskopiering → Ångra senaste konfigurationsimport.
+setup_saved	Konfigurationsfilen har sparats.
+setup_save_failed	Det gick inte att spara konfigurationsfilen.
+setup_nothing	Inget i den här filen ändrar den här butiken.
+setup_undone	Konfigurationsimport ångrad: {n} återställda, {k} behållna eftersom de har ändrats sedan dess.
+setup_first_summary	Läsa in konfigurationen för ”{shop}” som {who} har förberett? Den gör {n} ändringar i den här nya butiken: meny, bord, personal och inställningar. Personalen får sina PIN-koder av dig senare.
+setup_load_it	Läs in
+setup_copy_opened	Konfigurationskopian av {shop} är öppnad. Välj en PIN-kod för den, gör ändringarna och spara dem sedan som fil under Inställningar → Säkerhetskopiering.
+setup_copy_name	{shop} (konfigurationskopia)
+setup_kind_unit	Enhet
+setup_kind_conversion	Enhetsomvandling
+setup_kind_tax_rate	Skattesats
+setup_kind_station	Köksstation
+setup_kind_category	Kategori
+setup_kind_area	Område
+setup_kind_table	Bord
+setup_kind_offer	Erbjudande
+setup_kind_dish	Rätt
+setup_kind_staff	Personal
+setup_kind_customer	Kund
+setup_kind_setting	Butiksinställning
+setup_field_name	namn
+setup_field_price	pris
+setup_field_photo	foto
+setup_field_category	kategori
+setup_field_station	köksstation
+setup_field_tax	skatt
+setup_field_aliases	andra namn
+setup_field_available	tillgänglig
+setup_field_role	roll
+setup_field_rights	behörigheter
+setup_field_phone	telefon
+setup_field_note	anteckning
+setup_field_active	på eller av
+setup_field_recipe	recept
+setup_field_stock	lageruppföljning
+setup_field_order	ordning
+setup_field_area	område
+setup_field_rate	sats
+setup_field_details	detaljer
+setup_set_bill	notans format
+setup_set_kot	kökslappar
+setup_set_tax	skatt
+setup_set_pay	betalningar
+setup_set_shop	butikens namn och logotyp
+setup_set_screens	skärmar och sidofält
+setup_set_other	övriga inställningar
+pin_hint_old_or_new	Din ägar-PIN kom tillbaka från molnet: ange den eller välj en ny
+msg_setup_photo_damaged	Ett foto i konfigurationsfilen är skadat. Be om filen igen.
+msg_setup_copy_no_tills	En konfigurationskopia kan inte ha extra kassor.
+msg_setup_copy_no_cloud	En konfigurationskopia stannar på den här enheten och går aldrig till molnet.
+msg_setup_open_orders	Avsluta de öppna beställningarna först: skattesatser kan inte ändras medan beställningar är öppna.
+msg_xtill_load_setup_file	Läs in en konfigurationsfil
+msg_setup_not_copy	Bara en konfigurationskopia kan spara sina ändringar som fil.
+msg_xtill_save_setup_file	Spara en konfigurationsfil
+msg_setup_needs_yes	Vissa ändringar behöver först ditt separata godkännande.
+msg_setup_wrong_shop	Dessa ändringar gjordes för en annan butik.
+msg_setup_is_copy	Den här filen är en butikskopia för hjälp med konfigurationen. Öppna den som konfigurationskopia på hjälparens enhet.
+msg_setup_undone_already	Den här importen är redan ångrad.
+msg_setup_copy_no_bills	Det här är en konfigurationskopia: den kan inte ta notor. Spara dina ändringar som fil och skicka den till butiken.
+msg_setup_not_setup	Det här är inte en konfigurationsfil för Khaynjo.
+msg_setup_unknown_kind	Den här konfigurationsfilen innehåller något som denna Khaynjo inte känner till. Uppdatera appen först.
+msg_setup_damaged	Den här konfigurationsfilen är skadad eller ofullständig. Be om den igen.
+msg_setup_newer	Den här konfigurationsfilen gjordes av en nyare Khaynjo. Uppdatera appen först.
+msg_setup_not_fresh	Den här butiken har redan notor, så den kan inte läsas in som en ny butik.
+msg_xtill_undo_setup_import	Ångra en konfigurationsimport
+msg_setup_nothing_to_apply	Inget att tillämpa

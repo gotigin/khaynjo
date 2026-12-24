@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Toko ini tidak punya paket cloud, jadi cloud tidak men
 msg_cloud_restore_ended	Paket cloud toko ini sudah berakhir, jadi datanya tidak bisa diunduh lagi. Perpanjang di Toko cloud, lalu coba lagi.
 msg_cloud_restore_support_only	Paket toko ini hanya untuk dukungan, jadi cloud tidak menyimpan datanya sama sekali.
 msg_cloud_restore_failed	Unduhan berhenti sebelum selesai ({why}). Tidak ada yang disimpan di perangkat ini dan data toko aman di cloud. Coba lagi.
-msg_cloud_restore_done	Toko sudah kembali dari Khaynjo Cloud: {n} perubahan diunduh. Atur PIN Pemilik untuk membukanya.
+msg_cloud_restore_done	Toko sudah kembali dari Khaynjo Cloud: {n} perubahan diunduh. Masukkan PIN Pemilik Anda, atau pilih yang baru, untuk membukanya.
 msg_cloud_restore_other_device	Toko ini masih terbuka di perangkat lain. Sampai perangkat itu berhenti, perangkat ini hanya menerima perubahannya.
 msg_cloud_restore_downloading	Mengunduh toko dari Khaynjo Cloud…
 msg_cloud_restore_has_books	Toko ini sudah punya pembukuan sendiri di sini, jadi toko lain tidak bisa dipulihkan ke dalamnya.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Perangkat & data
 settings_grp_cloud	Pesan & cloud
 settings_side_menu	Bilah sisi: layar mana yang tampil, dan urutannya
 settings_side_menu_title	Bilah sisi
+act_setup_loaded	File pengaturan dimuat
+act_setup_undone	Impor pengaturan dibatalkan
+setup_files_title	File pengaturan toko
+setup_files_help	Pindahkan pengaturan toko antarperangkat tanpa masuk ke toko itu: menu, harga, foto, meja, staf (tanpa PIN mereka) dan pengaturan. Tidak pernah tagihan atau pembayaran.
+setup_save_btn	Simpan pengaturan toko sebagai file…
+setup_help_btn	Kirim salinan untuk bantuan pengaturan…
+setup_load_btn	Muat file pengaturan…
+setup_undo_btn	Batalkan impor pengaturan terakhir
+setup_changes_btn	Simpan perubahan saya sebagai file…
+setup_open_copy	Buka salinan pengaturan…
+setup_copy_banner	Ini salinan pengaturan {shop}. Salinan ini tidak menerima tagihan dan tidak pernah masuk ke cloud. Lakukan perubahan, lalu simpan sebagai file dan kirim ke toko.
+setup_review_title	Periksa apa yang diubah file ini
+setup_review_from	Dari {who}, dibuat {when}. Ditandai ✓: {n} dari {m} perubahan.
+setup_review_before	File ini sudah pernah dimuat di sini.
+setup_review_open_orders	Ada pesanan yang masih terbuka: tarif pajak baru berubah setelah pesanan itu ditutup.
+setup_review_tap	Baris dengan ✓ akan diterapkan: ketuk baris untuk menambah atau menghapus ✓-nya. Baris dengan ? menanyakan mana yang dimaksud: ketuk untuk memilih.
+setup_yes_off	Ketuk di sini untuk menyetujui perubahan bertanda ⚠ (uang, pajak, hak)
+setup_yes_on	✓ Anda menyetujui perubahan bertanda ⚠ (uang, pajak, hak)
+setup_apply	Terapkan perubahan yang ditandai ({n})
+setup_line_add	tambah
+setup_line_remove	hapus
+setup_line_new	tambah sebagai baru
+setup_line_same	sama dengan “{name}”
+setup_line_conflict	juga diubah di sini: milik Anda tetap kecuali Anda menandainya ✓
+setup_val_changed	diubah
+setup_val_photo	foto baru
+setup_val_empty	kosong
+setup_val_on	aktif
+setup_val_off	nonaktif
+setup_applied	Pengaturan dimuat ({n} perubahan). Untuk membatalkan: Pengaturan → Cadangan → Batalkan impor pengaturan terakhir.
+setup_saved	File pengaturan disimpan.
+setup_save_failed	Tidak dapat menyimpan file pengaturan.
+setup_nothing	Tidak ada isi file ini yang mengubah toko ini.
+setup_undone	Impor pengaturan dibatalkan: {n} dikembalikan, {k} dipertahankan karena sudah berubah sejak itu.
+setup_first_summary	Muat pengaturan “{shop}” yang disiapkan oleh {who}? Ini membuat {n} perubahan di toko baru ini: menu, meja, staf dan pengaturan. Staf mendapat PIN mereka dari Anda nanti.
+setup_load_it	Muat
+setup_copy_opened	Salinan pengaturan {shop} dibuka. Pilih PIN untuknya, lakukan perubahan, lalu simpan sebagai file di Pengaturan → Cadangan.
+setup_copy_name	{shop} (salinan pengaturan)
+setup_kind_unit	Satuan
+setup_kind_conversion	Konversi satuan
+setup_kind_tax_rate	Tarif pajak
+setup_kind_station	Stasiun dapur
+setup_kind_category	Kategori
+setup_kind_area	Area
+setup_kind_table	Meja
+setup_kind_offer	Promo
+setup_kind_dish	Hidangan
+setup_kind_staff	Staf
+setup_kind_customer	Pelanggan
+setup_kind_setting	Pengaturan toko
+setup_field_name	nama
+setup_field_price	harga
+setup_field_photo	foto
+setup_field_category	kategori
+setup_field_station	stasiun dapur
+setup_field_tax	pajak
+setup_field_aliases	nama lain
+setup_field_available	tersedia
+setup_field_role	peran
+setup_field_rights	hak
+setup_field_phone	telepon
+setup_field_note	catatan
+setup_field_active	aktif atau nonaktif
+setup_field_recipe	resep
+setup_field_stock	pelacakan stok
+setup_field_order	urutan
+setup_field_area	area
+setup_field_rate	tarif
+setup_field_details	detail
+setup_set_bill	format tagihan
+setup_set_kot	tiket dapur
+setup_set_tax	pajak
+setup_set_pay	pembayaran
+setup_set_shop	nama dan logo toko
+setup_set_screens	layar dan bilah samping
+setup_set_other	pengaturan lain
+pin_hint_old_or_new	PIN Pemilik Anda kembali dari cloud: masukkan, atau pilih yang baru
+msg_setup_photo_damaged	Sebuah foto di file pengaturan rusak. Minta file itu lagi.
+msg_setup_copy_no_tills	Salinan pengaturan tidak boleh punya kasir tambahan.
+msg_setup_copy_no_cloud	Salinan pengaturan tetap di perangkat ini dan tidak pernah masuk ke cloud.
+msg_setup_open_orders	Selesaikan dulu pesanan yang terbuka: tarif pajak tidak bisa diubah selama ada pesanan terbuka.
+msg_xtill_load_setup_file	Muat file pengaturan
+msg_setup_not_copy	Hanya salinan pengaturan yang bisa menyimpan perubahannya sebagai file.
+msg_xtill_save_setup_file	Simpan file pengaturan
+msg_setup_needs_yes	Beberapa perubahan perlu persetujuan terpisah dari Anda dulu.
+msg_setup_wrong_shop	Perubahan ini dibuat untuk toko lain.
+msg_setup_is_copy	File ini adalah salinan toko untuk bantuan pengaturan. Buka sebagai salinan pengaturan di perangkat orang yang membantu.
+msg_setup_undone_already	Impor ini sudah dibatalkan.
+msg_setup_copy_no_bills	Ini salinan pengaturan: tidak bisa menerima tagihan. Simpan perubahan Anda sebagai file dan kirim ke toko.
+msg_setup_not_setup	Ini bukan file pengaturan Khaynjo.
+msg_setup_unknown_kind	File pengaturan ini berisi sesuatu yang tidak dikenal oleh Khaynjo ini. Perbarui aplikasi dulu.
+msg_setup_damaged	File pengaturan ini rusak atau tidak lengkap. Minta lagi.
+msg_setup_newer	File pengaturan ini dibuat oleh Khaynjo yang lebih baru. Perbarui aplikasi dulu.
+msg_setup_not_fresh	Toko ini sudah punya tagihan, jadi tidak bisa dimuat sebagai toko baru.
+msg_xtill_undo_setup_import	Batalkan impor pengaturan
+msg_setup_nothing_to_apply	Tidak ada yang diterapkan

@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Bu mağazanın bulud planı yoxdur, ona görə buludda
 msg_cloud_restore_ended	Bu mağazanın bulud planı bitib, ona görə məlumatlarını artıq yükləmək olmur. Onu Bulud mağazasında yeniləyin və yenidən cəhd edin.
 msg_cloud_restore_support_only	Bu mağazanın planı yalnız dəstəkdir, ona görə buludda heç bir məlumatı saxlanmır.
 msg_cloud_restore_failed	Yükləmə bitməmiş dayandı ({why}). Bu cihazda heç nə saxlanmadı və mağazanın məlumatları buludda təhlükəsizdir. Yenidən cəhd edin.
-msg_cloud_restore_done	Mağaza Khaynjo Cloud-dan qayıtdı: {n} dəyişiklik yükləndi. Açmaq üçün Sahib PIN-i təyin edin.
+msg_cloud_restore_done	Mağaza Khaynjo Cloud-dan qayıtdı: {n} dəyişiklik yükləndi. Açmaq üçün Sahib PIN-inizi daxil edin və ya yenisini seçin.
 msg_cloud_restore_other_device	Bu mağaza hələ başqa cihazda açıqdır. O cihaz dayanana qədər bu cihaz yalnız onun dəyişikliklərini alır.
 msg_cloud_restore_downloading	Mağaza Khaynjo Cloud-dan yüklənir…
 msg_cloud_restore_has_books	Bu mağazanın burada artıq öz dəftərləri var, ona görə ona başqa mağaza bərpa etmək olmur.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Cihazlar və məlumat
 settings_grp_cloud	Mesajlar və bulud
 settings_side_menu	Yan panel: hansı ekranlar görünür və onların sırası
 settings_side_menu_title	Yan panel
+act_setup_loaded	Quraşdırma faylı yükləndi
+act_setup_undone	Quraşdırma idxalı geri alındı
+setup_files_title	Mağaza quraşdırma faylı
+setup_files_help	Mağazanın quraşdırmasını ona daxil olmadan cihazlar arasında köçürün: menyu, qiymətlər, şəkillər, masalar, heyət (onların PIN-ləri heç vaxt) və ayarlar. Hesablar və ödənişlər heç vaxt.
+setup_save_btn	Mağaza quraşdırmasını fayl kimi saxla…
+setup_help_btn	Quraşdırma köməyi üçün nüsxə göndər…
+setup_load_btn	Quraşdırma faylı yüklə…
+setup_undo_btn	Son quraşdırma idxalını geri al
+setup_changes_btn	Dəyişikliklərimi fayl kimi saxla…
+setup_open_copy	Quraşdırma nüsxəsini aç…
+setup_copy_banner	Bu, {shop} üçün quraşdırma nüsxəsidir. Hesab qəbul etmir və heç vaxt buluda getmir. Dəyişiklikləri edin, sonra onları fayl kimi saxlayıb mağazaya göndərin.
+setup_review_title	Faylın nəyi dəyişdiyini yoxlayın
+setup_review_from	{who} tərəfindən, {when} hazırlanıb. ✓ işarəli: {m} dəyişiklikdən {n}.
+setup_review_before	Bu fayl əvvəllər burada yüklənib.
+setup_review_open_orders	Bəzi sifarişlər açıqdır: vergi dərəcələri yalnız onlar bağlandıqdan sonra dəyişir.
+setup_review_tap	✓ olan sətirlər tətbiq olunacaq: ✓ əlavə etmək və ya silmək üçün sətrə toxunun. ? olan sətir hansının nəzərdə tutulduğunu soruşur: seçmək üçün ona toxunun.
+setup_yes_off	⚠ işarəli dəyişikliklərə (pul, vergilər, hüquqlar) razılıq vermək üçün bura toxunun
+setup_yes_on	✓ ⚠ işarəli dəyişikliklərə (pul, vergilər, hüquqlar) razısınız
+setup_apply	İşarəli dəyişiklikləri tətbiq et ({n})
+setup_line_add	əlavə et
+setup_line_remove	sil
+setup_line_new	yeni kimi əlavə et
+setup_line_same	“{name}” ilə eyni
+setup_line_conflict	burada da dəyişib: ✓ qoymasanız, sizinki qalır
+setup_val_changed	dəyişib
+setup_val_photo	yeni şəkil
+setup_val_empty	boş
+setup_val_on	açıq
+setup_val_off	bağlı
+setup_applied	Quraşdırma yükləndi ({n} dəyişiklik). Geri almaq üçün: Ayarlar → Ehtiyat nüsxə → Son quraşdırma idxalını geri al.
+setup_saved	Quraşdırma faylı saxlanıldı.
+setup_save_failed	Quraşdırma faylını saxlamaq mümkün olmadı.
+setup_nothing	Bu fayldakı heç nə bu mağazanı dəyişmir.
+setup_undone	Quraşdırma idxalı geri alındı: {n} geri qaytarıldı, {k} sonradan dəyişdiyi üçün saxlanıldı.
+setup_first_summary	{who} tərəfindən hazırlanmış “{shop}” quraşdırması yüklənsin? Bu yeni mağazada {n} dəyişiklik edəcək: menyu, masalar, heyət və ayarlar. Heyət PIN-lərini sonra sizdən alacaq.
+setup_load_it	Yüklə
+setup_copy_opened	{shop} quraşdırma nüsxəsi açıldı. Onun üçün PIN seçin, dəyişiklikləri edin, sonra onları Ayarlar → Ehtiyat nüsxə bölməsində fayl kimi saxlayın.
+setup_copy_name	{shop} (quraşdırma nüsxəsi)
+setup_kind_unit	Vahid
+setup_kind_conversion	Vahid çevrilməsi
+setup_kind_tax_rate	Vergi dərəcəsi
+setup_kind_station	Mətbəx postu
+setup_kind_category	Kateqoriya
+setup_kind_area	Zona
+setup_kind_table	Masa
+setup_kind_offer	Təklif
+setup_kind_dish	Yemək
+setup_kind_staff	Heyət
+setup_kind_customer	Müştəri
+setup_kind_setting	Mağaza ayarı
+setup_field_name	ad
+setup_field_price	qiymət
+setup_field_photo	şəkil
+setup_field_category	kateqoriya
+setup_field_station	mətbəx postu
+setup_field_tax	vergi
+setup_field_aliases	digər adlar
+setup_field_available	mövcuddur
+setup_field_role	rol
+setup_field_rights	hüquqlar
+setup_field_phone	telefon
+setup_field_note	qeyd
+setup_field_active	açıq və ya bağlı
+setup_field_recipe	resept
+setup_field_stock	stok izlənməsi
+setup_field_order	sıra
+setup_field_area	zona
+setup_field_rate	dərəcə
+setup_field_details	təfərrüatlar
+setup_set_bill	hesab formatı
+setup_set_kot	mətbəx biletləri
+setup_set_tax	vergi
+setup_set_pay	ödənişlər
+setup_set_shop	mağaza adı və loqo
+setup_set_screens	ekranlar və yan panel
+setup_set_other	digər ayarlar
+pin_hint_old_or_new	Sahib PIN-iniz buluddan qayıtdı: onu daxil edin və ya yenisini seçin
+msg_setup_photo_damaged	Quraşdırma faylındakı şəkil zədələnib. Faylı yenidən istəyin.
+msg_setup_copy_no_tills	Quraşdırma nüsxəsinin əlavə kassaları ola bilməz.
+msg_setup_copy_no_cloud	Quraşdırma nüsxəsi bu cihazda qalır və heç vaxt buluda getmir.
+msg_setup_open_orders	Əvvəlcə açıq sifarişləri bitirin: sifarişlər açıq olanda vergi dərəcələri dəyişə bilməz.
+msg_xtill_load_setup_file	Quraşdırma faylı yükləmək
+msg_setup_not_copy	Dəyişikliklərini fayl kimi yalnız quraşdırma nüsxəsi saxlaya bilər.
+msg_xtill_save_setup_file	Quraşdırma faylı saxlamaq
+msg_setup_needs_yes	Bəzi dəyişikliklər əvvəlcə ayrıca razılığınızı tələb edir.
+msg_setup_wrong_shop	Bu dəyişikliklər başqa mağaza üçün edilib.
+msg_setup_is_copy	Bu fayl quraşdırma köməyi üçün mağaza nüsxəsidir. Onu köməkçinin cihazında quraşdırma nüsxəsi kimi açın.
+msg_setup_undone_already	Bu idxal artıq geri alınıb.
+msg_setup_copy_no_bills	Bu, quraşdırma nüsxəsidir: hesab qəbul edə bilməz. Dəyişikliklərinizi fayl kimi saxlayıb mağazaya göndərin.
+msg_setup_not_setup	Bu, Khaynjo quraşdırma faylı deyil.
+msg_setup_unknown_kind	Bu quraşdırma faylında bu Khaynjo-nun tanımadığı nəsə var. Əvvəlcə tətbiqi yeniləyin.
+msg_setup_damaged	Bu quraşdırma faylı zədələnib və ya natamamdır. Onu yenidən istəyin.
+msg_setup_newer	Bu quraşdırma faylı daha yeni Khaynjo ilə hazırlanıb. Əvvəlcə tətbiqi yeniləyin.
+msg_setup_not_fresh	Bu mağazada artıq hesablar var, ona görə yeni mağaza kimi yüklənə bilməz.
+msg_xtill_undo_setup_import	Quraşdırma idxalını geri almaq
+msg_setup_nothing_to_apply	Tətbiq ediləcək heç nə yoxdur

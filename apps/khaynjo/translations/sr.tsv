@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Ова продавница нема пакет у о�
 msg_cloud_restore_ended	Пакет у облаку ове продавнице је истекао, па њени подаци више не могу да се преузму. Обновите га у Продавници у облаку и покушајте поново.
 msg_cloud_restore_support_only	Пакет ове продавнице обухвата само подршку, па облак нема никакве њене податке.
 msg_cloud_restore_failed	Преузимање је стало пре краја ({why}). На овом уређају ништа није задржано, а подаци продавнице су безбедни у облаку. Покушајте поново.
-msg_cloud_restore_done	Продавница се вратила из Khaynjo Cloud-а: преузето измена: {n}. Подесите PIN власника да бисте је отворили.
+msg_cloud_restore_done	Радња се вратила из Khaynjo Cloud-а: преузето измена: {n}. Да бисте је отворили, унесите свој PIN власника или изаберите нови.
 msg_cloud_restore_other_device	Ова продавница је још отворена на другом уређају. Док тај уређај не стане, овај само прима његове измене.
 msg_cloud_restore_downloading	Преузимање продавнице из Khaynjo Cloud-а…
 msg_cloud_restore_has_books	Ова продавница овде већ има сопствене књиге, па у њу не може да се врати друга продавница.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Уређаји и подаци
 settings_grp_cloud	Поруке и облак
 settings_side_menu	Бочна трака: који се екрани приказују и њихов редослед
 settings_side_menu_title	Бочна трака
+act_setup_loaded	Датотека конфигурације учитана
+act_setup_undone	Увоз конфигурације поништен
+setup_files_title	Датотека конфигурације радње
+setup_files_help	Пренесите конфигурацију радње између уређаја без пријаве у њу: мени, цене, фотографије, столови, особље (никад њихови PIN-ови) и подешавања. Никад рачуни ни плаћања.
+setup_save_btn	Сачувај конфигурацију радње као датотеку…
+setup_help_btn	Пошаљи копију за помоћ при конфигурацији…
+setup_load_btn	Учитај датотеку конфигурације…
+setup_undo_btn	Поништи последњи увоз конфигурације
+setup_changes_btn	Сачувај моје измене као датотеку…
+setup_open_copy	Отвори копију конфигурације…
+setup_copy_banner	Ово је копија конфигурације радње {shop}. Не издаје рачуне и никад не иде у облак. Направите измене, затим их сачувајте као датотеку и пошаљите је радњи.
+setup_review_title	Проверите шта датотека мења
+setup_review_from	Од {who}, направљено {when}. Означено са ✓: {n} од {m} измена.
+setup_review_before	Ова датотека је већ учитана овде.
+setup_review_open_orders	Неке поруџбине су отворене: пореске стопе се мењају тек кад се затворе.
+setup_review_tap	Редови са ✓ ће бити примењени: додирните ред да додате или уклоните његов ✓. Ред са ? пита шта се мисли: додирните га да изаберете.
+setup_yes_off	Додирните овде да прихватите измене означене са ⚠ (новац, порези, права)
+setup_yes_on	✓ Прихватате измене означене са ⚠ (новац, порези, права)
+setup_apply	Примени означене измене ({n})
+setup_line_add	додај
+setup_line_remove	уклони
+setup_line_new	додај као ново
+setup_line_same	исто као „{name}“
+setup_line_conflict	измењено и овде: ваше остаје ако га не означите са ✓
+setup_val_changed	измењено
+setup_val_photo	нова фотографија
+setup_val_empty	празно
+setup_val_on	укључено
+setup_val_off	искључено
+setup_applied	Конфигурација учитана ({n} измена). Да поништите: Подешавања → Резервна копија → Поништи последњи увоз конфигурације.
+setup_saved	Датотека конфигурације сачувана.
+setup_save_failed	Није могуће сачувати датотеку конфигурације.
+setup_nothing	Ништа у овој датотеци не мења ову радњу.
+setup_undone	Увоз конфигурације поништен: {n} враћено, {k} задржано јер су се у међувремену променили.
+setup_first_summary	Учитати конфигурацију „{shop}“ коју је припремио {who}? Прави {n} измена у овој новој радњи: мени, столови, особље и подешавања. Особље касније добија своје PIN-ове од вас.
+setup_load_it	Учитај
+setup_copy_opened	Копија конфигурације радње {shop} је отворена. Изаберите PIN за њу, направите измене, а затим их сачувајте као датотеку у Подешавања → Резервна копија.
+setup_copy_name	{shop} (копија конфигурације)
+setup_kind_unit	Јединица
+setup_kind_conversion	Претварање јединица
+setup_kind_tax_rate	Пореска стопа
+setup_kind_station	Кухињска станица
+setup_kind_category	Категорија
+setup_kind_area	Простор
+setup_kind_table	Сто
+setup_kind_offer	Понуда
+setup_kind_dish	Јело
+setup_kind_staff	Особље
+setup_kind_customer	Купац
+setup_kind_setting	Подешавање радње
+setup_field_name	назив
+setup_field_price	цена
+setup_field_photo	фотографија
+setup_field_category	категорија
+setup_field_station	кухињска станица
+setup_field_tax	порез
+setup_field_aliases	други називи
+setup_field_available	доступно
+setup_field_role	улога
+setup_field_rights	права
+setup_field_phone	телефон
+setup_field_note	напомена
+setup_field_active	укључено или искључено
+setup_field_recipe	рецепт
+setup_field_stock	праћење залиха
+setup_field_order	редослед
+setup_field_area	простор
+setup_field_rate	стопа
+setup_field_details	детаљи
+setup_set_bill	изглед рачуна
+setup_set_kot	кухињски листићи
+setup_set_tax	порез
+setup_set_pay	плаћања
+setup_set_shop	назив и лого радње
+setup_set_screens	екрани и бочна трака
+setup_set_other	остала подешавања
+pin_hint_old_or_new	Ваш PIN власника се вратио из облака: унесите га или изаберите нови
+msg_setup_photo_damaged	Фотографија у датотеци конфигурације је оштећена. Затражите датотеку поново.
+msg_setup_copy_no_tills	Копија конфигурације не може имати додатне касе.
+msg_setup_copy_no_cloud	Копија конфигурације остаје на овом уређају и никад не иде у облак.
+msg_setup_open_orders	Прво завршите отворене поруџбине: пореске стопе се не могу мењати док има отворених поруџбина.
+msg_xtill_load_setup_file	Учитај датотеку конфигурације
+msg_setup_not_copy	Само копија конфигурације може да сачува своје измене као датотеку.
+msg_xtill_save_setup_file	Сачувај датотеку конфигурације
+msg_setup_needs_yes	Неке измене прво траже вашу посебну сагласност.
+msg_setup_wrong_shop	Ове измене су направљене за другу радњу.
+msg_setup_is_copy	Ова датотека је копија радње за помоћ при конфигурацији. Отворите је као копију конфигурације на уређају помоћника.
+msg_setup_undone_already	Овај увоз је већ поништен.
+msg_setup_copy_no_bills	Ово је копија конфигурације: не може да издаје рачуне. Сачувајте измене као датотеку и пошаљите је радњи.
+msg_setup_not_setup	Ово није датотека конфигурације за Khaynjo.
+msg_setup_unknown_kind	Ова датотека конфигурације садржи нешто што овај Khaynjo не познаје. Прво ажурирајте апликацију.
+msg_setup_damaged	Ова датотека конфигурације је оштећена или непотпуна. Затражите је поново.
+msg_setup_newer	Ову датотеку конфигурације је направио новији Khaynjo. Прво ажурирајте апликацију.
+msg_setup_not_fresh	Ова радња већ има рачуне, па се не може учитати као нова радња.
+msg_xtill_undo_setup_import	Поништи увоз конфигурације
+msg_setup_nothing_to_apply	Нема шта да се примени

@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Ennek a boltnak nincs felhőcsomagja, így a felhőben
 msg_cloud_restore_ended	Ennek a boltnak a felhőcsomagja lejárt, így az adatai már nem tölthetők le. Hosszabbítsa meg a Felhőboltban, és próbálja újra.
 msg_cloud_restore_support_only	Ennek a boltnak a csomagja csak támogatást tartalmaz, így a felhőben nincsenek adatai.
 msg_cloud_restore_failed	A letöltés a vége előtt leállt ({why}). Ezen az eszközön semmi sem maradt, a bolt adatai biztonságban vannak a felhőben. Próbálja újra.
-msg_cloud_restore_done	A bolt visszatért a Khaynjo Cloudból: {n} módosítás letöltve. A megnyitáshoz állítson be tulajdonosi PIN-kódot.
+msg_cloud_restore_done	A bolt visszatért a Khaynjo Cloudból: {n} módosítás letöltve. A megnyitáshoz adja meg a tulajdonosi PIN-kódját, vagy válasszon újat.
 msg_cloud_restore_other_device	Ez a bolt még nyitva van egy másik eszközön. Amíg az az eszköz le nem áll, ez csak a módosításait kapja meg.
 msg_cloud_restore_downloading	A bolt letöltése a Khaynjo Cloudból…
 msg_cloud_restore_has_books	Ennek a boltnak már saját könyvei vannak itt, így más bolt nem állítható vissza bele.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Eszközök és adatok
 settings_grp_cloud	Üzenetek és felhő
 settings_side_menu	Oldalsáv: mely képernyők látszanak, és milyen sorrendben
 settings_side_menu_title	Oldalsáv
+act_setup_loaded	Beállítási fájl betöltve
+act_setup_undone	Beállítás-importálás visszavonva
+setup_files_title	Bolt beállítási fájlja
+setup_files_help	Egy bolt beállításainak átvitele eszközök között, a boltba való bejelentkezés nélkül: menü, árak, fotók, asztalok, személyzet (PIN-kódjaik soha) és beállítások. Számlák és fizetések soha.
+setup_save_btn	Bolt beállításainak mentése fájlba…
+setup_help_btn	Másolat küldése beállítási segítséghez…
+setup_load_btn	Beállítási fájl betöltése…
+setup_undo_btn	Utolsó beállítás-importálás visszavonása
+setup_changes_btn	Módosításaim mentése fájlba…
+setup_open_copy	Beállítási másolat megnyitása…
+setup_copy_banner	Ez {shop} beállítási másolata. Nem vesz fel számlát, és soha nem kerül a felhőbe. Végezze el a módosításokat, mentse őket fájlba, és küldje el a boltnak.
+setup_review_title	Nézze meg, mit módosít a fájl
+setup_review_from	Küldő: {who}, készült: {when}. ✓ jelölve: {n} / {m} módosítás.
+setup_review_before	Ezt a fájlt már betöltötték itt korábban.
+setup_review_open_orders	Vannak nyitott rendelések: az adókulcsok csak lezárásuk után változnak.
+setup_review_tap	A ✓ jelű sorok lesznek alkalmazva: koppintson egy sorra a ✓ hozzáadásához vagy eltávolításához. A ? jelű sor megkérdezi, melyikre gondol: koppintson rá a választáshoz.
+setup_yes_off	Koppintson ide, hogy elfogadja a ⚠ jelű módosításokat (pénz, adók, jogok)
+setup_yes_on	✓ Elfogadja a ⚠ jelű módosításokat (pénz, adók, jogok)
+setup_apply	Jelölt módosítások alkalmazása ({n})
+setup_line_add	hozzáadás
+setup_line_remove	eltávolítás
+setup_line_new	hozzáadás újként
+setup_line_same	ugyanaz, mint „{name}”
+setup_line_conflict	itt is módosult: az Öné marad, hacsak nem jelöli ✓-vel
+setup_val_changed	módosult
+setup_val_photo	új fotó
+setup_val_empty	üres
+setup_val_on	be
+setup_val_off	ki
+setup_applied	Beállítás betöltve ({n} módosítás). Visszavonás: Beállítások → Biztonsági mentés → Utolsó beállítás-importálás visszavonása.
+setup_saved	Beállítási fájl mentve.
+setup_save_failed	Nem sikerült menteni a beállítási fájlt.
+setup_nothing	A fájlban semmi sem módosítja ezt a boltot.
+setup_undone	Beállítás-importálás visszavonva: {n} visszaállítva, {k} megtartva, mert azóta módosultak.
+setup_first_summary	Betölti „{shop}” beállításait, amelyeket {who} készített? {n} módosítást végez ebben az új boltban: menü, asztalok, személyzet és beállítások. A személyzet később Öntől kapja meg a PIN-kódját.
+setup_load_it	Betöltés
+setup_copy_opened	{shop} beállítási másolata megnyitva. Válasszon hozzá PIN-kódot, végezze el a módosításokat, majd mentse őket fájlba itt: Beállítások → Biztonsági mentés.
+setup_copy_name	{shop} (beállítási másolat)
+setup_kind_unit	Mértékegység
+setup_kind_conversion	Mértékegység-átváltás
+setup_kind_tax_rate	Adókulcs
+setup_kind_station	Konyhai állomás
+setup_kind_category	Kategória
+setup_kind_area	Terület
+setup_kind_table	Asztal
+setup_kind_offer	Ajánlat
+setup_kind_dish	Étel
+setup_kind_staff	Személyzet
+setup_kind_customer	Vendég
+setup_kind_setting	Bolt beállítása
+setup_field_name	név
+setup_field_price	ár
+setup_field_photo	fotó
+setup_field_category	kategória
+setup_field_station	konyhai állomás
+setup_field_tax	adó
+setup_field_aliases	más nevek
+setup_field_available	elérhető
+setup_field_role	szerep
+setup_field_rights	jogok
+setup_field_phone	telefon
+setup_field_note	megjegyzés
+setup_field_active	be vagy ki
+setup_field_recipe	recept
+setup_field_stock	készletkövetés
+setup_field_order	sorrend
+setup_field_area	terület
+setup_field_rate	kulcs
+setup_field_details	részletek
+setup_set_bill	számlaformátum
+setup_set_kot	konyhai jegyek
+setup_set_tax	adó
+setup_set_pay	fizetések
+setup_set_shop	bolt neve és logója
+setup_set_screens	képernyők és oldalsáv
+setup_set_other	egyéb beállítások
+pin_hint_old_or_new	A tulajdonosi PIN-kódja visszajött a felhőből: adja meg, vagy válasszon újat
+msg_setup_photo_damaged	A beállítási fájl egyik fotója sérült. Kérje el újra a fájlt.
+msg_setup_copy_no_tills	A beállítási másolatnak nem lehetnek további kasszái.
+msg_setup_copy_no_cloud	A beállítási másolat ezen az eszközön marad, és soha nem kerül a felhőbe.
+msg_setup_open_orders	Előbb zárja le a nyitott rendeléseket: az adókulcsok nem változhatnak, amíg rendelések nyitva vannak.
+msg_xtill_load_setup_file	Beállítási fájl betöltése
+msg_setup_not_copy	Csak beállítási másolat mentheti fájlba a módosításait.
+msg_xtill_save_setup_file	Beállítási fájl mentése
+msg_setup_needs_yes	Néhány módosításhoz előbb külön igen kell Öntől.
+msg_setup_wrong_shop	Ezek a módosítások egy másik bolthoz készültek.
+msg_setup_is_copy	Ez a fájl egy bolt másolata beállítási segítséghez. Nyissa meg beállítási másolatként a segítő eszközén.
+msg_setup_undone_already	Ezt az importálást már visszavonták.
+msg_setup_copy_no_bills	Ez egy beállítási másolat: nem vehet fel számlát. Mentse a módosításait fájlba, és küldje el a boltnak.
+msg_setup_not_setup	Ez nem Khaynjo beállítási fájl.
+msg_setup_unknown_kind	Ez a beállítási fájl olyasmit tartalmaz, amit ez a Khaynjo nem ismer. Előbb frissítse az alkalmazást.
+msg_setup_damaged	Ez a beállítási fájl sérült vagy hiányos. Kérje el újra.
+msg_setup_newer	Ezt a beállítási fájlt egy újabb Khaynjo készítette. Előbb frissítse az alkalmazást.
+msg_setup_not_fresh	Ebben a boltban már vannak számlák, ezért nem tölthető be új boltként.
+msg_xtill_undo_setup_import	Beállítás-importálás visszavonása
+msg_setup_nothing_to_apply	Nincs mit alkalmazni

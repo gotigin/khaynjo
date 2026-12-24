@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	У этого магазина нет облачног
 msg_cloud_restore_ended	Облачный тариф этого магазина закончился, поэтому его данные больше нельзя скачать. Продлите его в облачном магазине и попробуйте снова.
 msg_cloud_restore_support_only	Тариф этого магазина включает только поддержку, поэтому в облаке нет его данных.
 msg_cloud_restore_failed	Загрузка остановилась, не завершившись ({why}). На этом устройстве ничего не сохранено, а данные магазина в безопасности в облаке. Попробуйте снова.
-msg_cloud_restore_done	Магазин вернулся из Khaynjo Cloud: загружено изменений: {n}. Задайте PIN владельца, чтобы открыть его.
+msg_cloud_restore_done	Магазин вернулся из Khaynjo Cloud: загружено изменений: {n}. Введите PIN владельца или выберите новый, чтобы открыть его.
 msg_cloud_restore_other_device	Этот магазин ещё открыт на другом устройстве. Пока то устройство не остановится, это только получает его изменения.
 msg_cloud_restore_downloading	Загрузка магазина из Khaynjo Cloud…
 msg_cloud_restore_has_books	У этого магазина здесь уже есть свои книги учёта, поэтому восстановить в него другой магазин нельзя.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Устройства и данные
 settings_grp_cloud	Сообщения и облако
 settings_side_menu	Боковая панель: какие экраны показывать и их порядок
 settings_side_menu_title	Боковая панель
+act_setup_loaded	Файл настройки загружен
+act_setup_undone	Импорт настройки отменён
+setup_files_title	Файл настройки магазина
+setup_files_help	Переносите настройку магазина между устройствами без входа в него: меню, цены, фото, столы, персонал (без их PIN) и настройки. Никогда — счета и оплаты.
+setup_save_btn	Сохранить настройку магазина в файл…
+setup_help_btn	Отправить копию для помощи с настройкой…
+setup_load_btn	Загрузить файл настройки…
+setup_undo_btn	Отменить последний импорт настройки
+setup_changes_btn	Сохранить мои изменения в файл…
+setup_open_copy	Открыть копию для настройки…
+setup_copy_banner	Это копия для настройки магазина {shop}. Она не принимает счета и никогда не попадает в облако. Внесите изменения, затем сохраните их в файл и отправьте в магазин.
+setup_review_title	Проверьте, что меняет файл
+setup_review_from	От {who}, создан {when}. Отмечено ✓: {n} из {m} изменений.
+setup_review_before	Этот файл уже загружали здесь раньше.
+setup_review_open_orders	Есть открытые заказы: ставки налога изменятся только после их закрытия.
+setup_review_tap	Строки с ✓ будут применены: нажмите на строку, чтобы поставить или снять ✓. Строка с ? спрашивает, что имеется в виду: нажмите на неё, чтобы выбрать.
+setup_yes_off	Нажмите здесь, чтобы согласиться с изменениями, отмеченными ⚠ (деньги, налоги, права)
+setup_yes_on	✓ Вы согласны с изменениями, отмеченными ⚠ (деньги, налоги, права)
+setup_apply	Применить отмеченные изменения ({n})
+setup_line_add	добавить
+setup_line_remove	удалить
+setup_line_new	добавить как новое
+setup_line_same	то же, что «{name}»
+setup_line_conflict	изменено и здесь: остаётся ваше, если не отметите ✓
+setup_val_changed	изменено
+setup_val_photo	новое фото
+setup_val_empty	пусто
+setup_val_on	вкл.
+setup_val_off	выкл.
+setup_applied	Настройка загружена (изменений: {n}). Чтобы отменить: Настройки → Резервная копия → Отменить последний импорт настройки.
+setup_saved	Файл настройки сохранён.
+setup_save_failed	Не удалось сохранить файл настройки.
+setup_nothing	Этот файл ничего не меняет в этом магазине.
+setup_undone	Импорт настройки отменён: возвращено {n}, оставлено {k}, так как они с тех пор изменились.
+setup_first_summary	Загрузить настройку «{shop}», подготовленную {who}? В этот новый магазин будет внесено изменений: {n} (меню, столы, персонал и настройки). PIN персонал получит от вас позже.
+setup_load_it	Загрузить
+setup_copy_opened	Копия для настройки {shop} открыта. Выберите для неё PIN, внесите изменения, затем сохраните их в файл в Настройки → Резервная копия.
+setup_copy_name	{shop} (копия для настройки)
+setup_kind_unit	Единица
+setup_kind_conversion	Пересчёт единиц
+setup_kind_tax_rate	Ставка налога
+setup_kind_station	Кухонная станция
+setup_kind_category	Категория
+setup_kind_area	Зона
+setup_kind_table	Стол
+setup_kind_offer	Акция
+setup_kind_dish	Блюдо
+setup_kind_staff	Персонал
+setup_kind_customer	Клиент
+setup_kind_setting	Настройка магазина
+setup_field_name	название
+setup_field_price	цена
+setup_field_photo	фото
+setup_field_category	категория
+setup_field_station	кухонная станция
+setup_field_tax	налог
+setup_field_aliases	другие названия
+setup_field_available	в наличии
+setup_field_role	роль
+setup_field_rights	права
+setup_field_phone	телефон
+setup_field_note	заметка
+setup_field_active	вкл. или выкл.
+setup_field_recipe	рецепт
+setup_field_stock	учёт остатков
+setup_field_order	порядок
+setup_field_area	зона
+setup_field_rate	ставка
+setup_field_details	подробности
+setup_set_bill	вид счёта
+setup_set_kot	кухонные бегунки
+setup_set_tax	налог
+setup_set_pay	оплаты
+setup_set_shop	название и логотип магазина
+setup_set_screens	экраны и боковая панель
+setup_set_other	прочие настройки
+pin_hint_old_or_new	PIN владельца вернулся из облака: введите его или выберите новый
+msg_setup_photo_damaged	Фото в файле настройки повреждено. Попросите файл ещё раз.
+msg_setup_copy_no_tills	В копии для настройки не может быть дополнительных касс.
+msg_setup_copy_no_cloud	Копия для настройки остаётся на этом устройстве и никогда не попадает в облако.
+msg_setup_open_orders	Сначала закройте открытые заказы: ставки налога нельзя менять, пока есть открытые заказы.
+msg_xtill_load_setup_file	Загрузить файл настройки
+msg_setup_not_copy	Сохранить изменения в файл может только копия для настройки.
+msg_xtill_save_setup_file	Сохранить файл настройки
+msg_setup_needs_yes	Для некоторых изменений сначала нужно ваше отдельное согласие.
+msg_setup_wrong_shop	Эти изменения сделаны для другого магазина.
+msg_setup_is_copy	Этот файл — копия магазина для помощи с настройкой. Откройте его как копию для настройки на устройстве помощника.
+msg_setup_undone_already	Этот импорт уже отменён.
+msg_setup_copy_no_bills	Это копия для настройки: она не может принимать счета. Сохраните изменения в файл и отправьте его в магазин.
+msg_setup_not_setup	Это не файл настройки Khaynjo.
+msg_setup_unknown_kind	В этом файле настройки есть то, чего этот Khaynjo не знает. Сначала обновите приложение.
+msg_setup_damaged	Этот файл настройки повреждён или неполон. Попросите его ещё раз.
+msg_setup_newer	Этот файл настройки создан более новой версией Khaynjo. Сначала обновите приложение.
+msg_setup_not_fresh	В этом магазине уже есть счета, поэтому его нельзя загрузить как новый магазин.
+msg_xtill_undo_setup_import	Отменить импорт настройки
+msg_setup_nothing_to_apply	Нечего применять

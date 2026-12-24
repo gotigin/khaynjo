@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Denda honek ez du hodeiko planik, beraz hodeiak ez du 
 msg_cloud_restore_ended	Denda honen hodeiko plana amaitu da, beraz haren datuak ezin dira gehiago deskargatu. Berritu Hodeiko dendan eta saiatu berriro.
 msg_cloud_restore_support_only	Denda honen planak laguntza baino ez du, beraz hodeiak ez du haren daturik gordetzen.
 msg_cloud_restore_failed	Deskarga amaitu aurretik gelditu da ({why}). Ez da ezer gorde gailu honetan eta dendaren datuak seguru daude hodeian. Saiatu berriro.
-msg_cloud_restore_done	Denda Khaynjo Cloud-etik itzuli da: {n} aldaketa deskargatu dira. Ezarri jabearen PIN bat irekitzeko.
+msg_cloud_restore_done	Denda Khaynjo Cloud-etik itzuli da: {n} aldaketa deskargatu dira. Irekitzeko, sartu zure jabearen PINa edo aukeratu berri bat.
 msg_cloud_restore_other_device	Denda hau beste gailu batean irekita dago oraindik. Gailu hori gelditu arte, honek haren aldaketak baino ez ditu jasotzen.
 msg_cloud_restore_downloading	Denda Khaynjo Cloud-etik deskargatzen…
 msg_cloud_restore_has_books	Denda honek dagoeneko bere liburuak ditu hemen, beraz ezin da beste denda bat leheneratu bertan.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Gailuak eta datuak
 settings_grp_cloud	Mezuak eta hodeia
 settings_side_menu	Alboko barra: zein pantaila erakusten diren eta haien ordena
 settings_side_menu_title	Alboko barra
+act_setup_loaded	Konfigurazio-fitxategia kargatu da
+act_setup_undone	Konfigurazio-inportazioa desegin da
+setup_files_title	Dendaren konfigurazio-fitxategia
+setup_files_help	Eraman denda baten konfigurazioa gailu batetik bestera, bertan saioa hasi gabe: menua, prezioak, argazkiak, mahaiak, langileak (inoiz ez haien PINak) eta ezarpenak. Inoiz ez kontuak edo ordainketak.
+setup_save_btn	Gorde dendaren konfigurazioa fitxategi gisa…
+setup_help_btn	Bidali kopia bat konfigurazio-laguntzarako…
+setup_load_btn	Kargatu konfigurazio-fitxategi bat…
+setup_undo_btn	Desegin azken konfigurazio-inportazioa
+setup_changes_btn	Gorde nire aldaketak fitxategi gisa…
+setup_open_copy	Ireki konfigurazio-kopia bat…
+setup_copy_banner	Hau {shop} dendaren konfigurazio-kopia bat da. Ez du konturik egiten eta ez da inoiz hodeira joaten. Egin aldaketak, gorde fitxategi gisa eta bidali dendara.
+setup_review_title	Egiaztatu fitxategiak zer aldatzen duen
+setup_review_from	Egilea: {who}, data: {when}. ✓ markatuta: {m} aldaketetatik {n}.
+setup_review_before	Fitxategi hau lehen ere kargatu zen hemen.
+setup_review_open_orders	Eskaera batzuk irekita daude: zerga-tasak itxi ondoren bakarrik aldatuko dira.
+setup_review_tap	✓ duten lerroak aplikatuko dira: sakatu lerro bat haren ✓ gehitzeko edo kentzeko. ? duen lerro batek zein den galdetzen du: sakatu aukeratzeko.
+setup_yes_off	Sakatu hemen ⚠ markatutako aldaketak onartzeko (dirua, zergak, baimenak)
+setup_yes_on	✓ ⚠ markatutako aldaketak onartzen dituzu (dirua, zergak, baimenak)
+setup_apply	Aplikatu markatutako aldaketak ({n})
+setup_line_add	gehitu
+setup_line_remove	kendu
+setup_line_new	gehitu berri gisa
+setup_line_same	“{name}” bera
+setup_line_conflict	hemen ere aldatua: zurea geratzen da ✓ markatzen ez baduzu
+setup_val_changed	aldatua
+setup_val_photo	argazki berria
+setup_val_empty	hutsik
+setup_val_on	aktibatuta
+setup_val_off	desaktibatuta
+setup_applied	Konfigurazioa kargatu da ({n} aldaketa). Desegiteko: Ezarpenak → Babeskopia → Desegin azken konfigurazio-inportazioa.
+setup_saved	Konfigurazio-fitxategia gorde da.
+setup_save_failed	Ezin izan da konfigurazio-fitxategia gorde.
+setup_nothing	Fitxategi honetako ezerk ez du denda hau aldatzen.
+setup_undone	Konfigurazio-inportazioa desegin da: {n} leheneratu dira, {k} mantendu dira ordutik aldatu direlako.
+setup_first_summary	Kargatu {who}(e)k prestatutako “{shop}” dendaren konfigurazioa? {n} aldaketa egingo ditu denda berri honetan: menua, mahaiak, langileak eta ezarpenak. Langileek zuregandik jasoko dituzte PINak geroago.
+setup_load_it	Kargatu
+setup_copy_opened	{shop} dendaren konfigurazio-kopia ireki da. Aukeratu PIN bat harentzat, egin aldaketak eta gorde fitxategi gisa Ezarpenak → Babeskopia atalean.
+setup_copy_name	{shop} (konfigurazio-kopia)
+setup_kind_unit	Unitatea
+setup_kind_conversion	Unitate-bihurketa
+setup_kind_tax_rate	Zerga-tasa
+setup_kind_station	Sukaldeko geltokia
+setup_kind_category	Kategoria
+setup_kind_area	Eremua
+setup_kind_table	Mahaia
+setup_kind_offer	Eskaintza
+setup_kind_dish	Platera
+setup_kind_staff	Langilea
+setup_kind_customer	Bezeroa
+setup_kind_setting	Dendaren ezarpena
+setup_field_name	izena
+setup_field_price	prezioa
+setup_field_photo	argazkia
+setup_field_category	kategoria
+setup_field_station	sukaldeko geltokia
+setup_field_tax	zerga
+setup_field_aliases	beste izenak
+setup_field_available	eskuragarri
+setup_field_role	rola
+setup_field_rights	baimenak
+setup_field_phone	telefonoa
+setup_field_note	oharra
+setup_field_active	aktibatuta edo ez
+setup_field_recipe	errezeta
+setup_field_stock	stockaren jarraipena
+setup_field_order	ordena
+setup_field_area	eremua
+setup_field_rate	tasa
+setup_field_details	xehetasunak
+setup_set_bill	kontuaren formatua
+setup_set_kot	sukaldeko txartelak
+setup_set_tax	zerga
+setup_set_pay	ordainketak
+setup_set_shop	dendaren izena eta logoa
+setup_set_screens	pantailak eta alboko barra
+setup_set_other	beste ezarpenak
+pin_hint_old_or_new	Zure jabearen PINa hodeitik itzuli da: sartu edo aukeratu berri bat
+msg_setup_photo_damaged	Konfigurazio-fitxategiko argazki bat hondatuta dago. Eskatu fitxategia berriro.
+msg_setup_copy_no_tills	Konfigurazio-kopia batek ezin du kutxa gehigarririk izan.
+msg_setup_copy_no_cloud	Konfigurazio-kopia gailu honetan geratzen da eta ez da inoiz hodeira joaten.
+msg_setup_open_orders	Amaitu lehenik irekitako eskaerak: zerga-tasak ezin dira aldatu eskaerak irekita dauden bitartean.
+msg_xtill_load_setup_file	Kargatu konfigurazio-fitxategia
+msg_setup_not_copy	Konfigurazio-kopia batek bakarrik gorde ditzake bere aldaketak fitxategi gisa.
+msg_xtill_save_setup_file	Gorde konfigurazio-fitxategia
+msg_setup_needs_yes	Aldaketa batzuek zure baiezko bereizia behar dute lehenik.
+msg_setup_wrong_shop	Aldaketa hauek beste denda baterako egin ziren.
+msg_setup_is_copy	Fitxategi hau denda baten kopia da konfigurazio-laguntzarako. Ireki konfigurazio-kopia gisa laguntzaile baten gailuan.
+msg_setup_undone_already	Inportazio hau dagoeneko desegin da.
+msg_setup_copy_no_bills	Hau konfigurazio-kopia bat da: ezin du konturik egin. Gorde zure aldaketak fitxategi gisa eta bidali dendara.
+msg_setup_not_setup	Hau ez da Khaynjo konfigurazio-fitxategi bat.
+msg_setup_unknown_kind	Konfigurazio-fitxategi honek Khaynjo honek ezagutzen ez duen zerbait dauka. Eguneratu aplikazioa lehenik.
+msg_setup_damaged	Konfigurazio-fitxategi hau hondatuta edo osatu gabe dago. Eskatu berriro.
+msg_setup_newer	Konfigurazio-fitxategi hau Khaynjo berriago batek egin zuen. Eguneratu aplikazioa lehenik.
+msg_setup_not_fresh	Denda honek kontuak ditu dagoeneko, beraz ezin da denda berri gisa kargatu.
+msg_xtill_undo_setup_import	Desegin konfigurazio-inportazioa
+msg_setup_nothing_to_apply	Ez dago ezer aplikatzeko

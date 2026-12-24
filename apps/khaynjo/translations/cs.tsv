@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Tento obchod nemá cloudový tarif, takže cloud nemá
 msg_cloud_restore_ended	Cloudový tarif tohoto obchodu skončil, takže jeho data už nelze stáhnout. Prodlužte ho v cloudovém obchodě a zkuste to znovu.
 msg_cloud_restore_support_only	Tarif tohoto obchodu zahrnuje jen podporu, takže cloud nemá žádná jeho data.
 msg_cloud_restore_failed	Stahování se zastavilo před dokončením ({why}). Na tomto zařízení nic nezůstalo a data obchodu jsou v cloudu v bezpečí. Zkuste to znovu.
-msg_cloud_restore_done	Obchod je zpět z Khaynjo Cloud: staženo změn: {n}. Nastavte PIN majitele, abyste ho otevřeli.
+msg_cloud_restore_done	Obchod je zpět z Khaynjo Cloud: staženo změn: {n}. Zadejte svůj PIN vlastníka, nebo zvolte nový, abyste ho otevřeli.
 msg_cloud_restore_other_device	Tento obchod je stále otevřený na jiném zařízení. Dokud se to zařízení nezastaví, toto jen přijímá jeho změny.
 msg_cloud_restore_downloading	Stahování obchodu z Khaynjo Cloud…
 msg_cloud_restore_has_books	Tento obchod tu už má vlastní účetní knihy, takže do něj nelze obnovit jiný obchod.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Zařízení a data
 settings_grp_cloud	Zprávy a cloud
 settings_side_menu	Postranní panel: které obrazovky se zobrazí a jejich pořadí
 settings_side_menu_title	Postranní panel
+act_setup_loaded	Soubor nastavení načten
+act_setup_undone	Import nastavení vrácen zpět
+setup_files_title	Soubor nastavení obchodu
+setup_files_help	Přeneste nastavení obchodu mezi zařízeními bez přihlášení: menu, ceny, fotky, stoly, zaměstnance (nikdy jejich PIN) a nastavení. Nikdy účty ani platby.
+setup_save_btn	Uložit nastavení obchodu jako soubor…
+setup_help_btn	Poslat kopii pro pomoc s nastavením…
+setup_load_btn	Načíst soubor nastavení…
+setup_undo_btn	Vrátit poslední import nastavení
+setup_changes_btn	Uložit mé změny jako soubor…
+setup_open_copy	Otevřít kopii nastavení…
+setup_copy_banner	Toto je kopie nastavení obchodu {shop}. Nevystavuje účty a nikdy nejde do cloudu. Proveďte změny, uložte je jako soubor a pošlete ho obchodu.
+setup_review_title	Zkontrolujte, co soubor mění
+setup_review_from	Od {who}, vytvořeno {when}. Označeno ✓: {n} z {m} změn.
+setup_review_before	Tento soubor zde už byl jednou načten.
+setup_review_open_orders	Některé objednávky jsou otevřené: daňové sazby se změní až po jejich uzavření.
+setup_review_tap	Řádky s ✓ budou použity: klepnutím na řádek přidáte nebo odeberete jeho ✓. Řádek s ? se ptá, co je myšleno: klepnutím vyberte.
+setup_yes_off	Klepnutím sem souhlasíte se změnami označenými ⚠ (peníze, daně, práva)
+setup_yes_on	✓ Souhlasíte se změnami označenými ⚠ (peníze, daně, práva)
+setup_apply	Použít označené změny ({n})
+setup_line_add	přidat
+setup_line_remove	odebrat
+setup_line_new	přidat jako nové
+setup_line_same	stejné jako „{name}“
+setup_line_conflict	změněno i zde: vaše zůstane, pokud ho neoznačíte ✓
+setup_val_changed	změněno
+setup_val_photo	nová fotka
+setup_val_empty	prázdné
+setup_val_on	zapnuto
+setup_val_off	vypnuto
+setup_applied	Nastavení načteno ({n} změn). Vrácení: Nastavení → Zálohování → Vrátit poslední import nastavení.
+setup_saved	Soubor nastavení uložen.
+setup_save_failed	Soubor nastavení se nepodařilo uložit.
+setup_nothing	Nic v tomto souboru tento obchod nemění.
+setup_undone	Import nastavení vrácen: {n} obnoveno, {k} ponecháno, protože se mezitím změnily.
+setup_first_summary	Načíst nastavení „{shop}“ připravené od {who}? Provede {n} změn v tomto novém obchodě: menu, stoly, zaměstnanci a nastavení. Zaměstnanci dostanou své PIN později od vás.
+setup_load_it	Načíst
+setup_copy_opened	Kopie nastavení obchodu {shop} otevřena. Zvolte pro ni PIN, proveďte změny a pak je uložte jako soubor v Nastavení → Zálohování.
+setup_copy_name	{shop} (kopie nastavení)
+setup_kind_unit	Jednotka
+setup_kind_conversion	Převod jednotek
+setup_kind_tax_rate	Daňová sazba
+setup_kind_station	Kuchyňská stanice
+setup_kind_category	Kategorie
+setup_kind_area	Oblast
+setup_kind_table	Stůl
+setup_kind_offer	Nabídka
+setup_kind_dish	Jídlo
+setup_kind_staff	Zaměstnanec
+setup_kind_customer	Zákazník
+setup_kind_setting	Nastavení obchodu
+setup_field_name	název
+setup_field_price	cena
+setup_field_photo	fotka
+setup_field_category	kategorie
+setup_field_station	kuchyňská stanice
+setup_field_tax	daň
+setup_field_aliases	jiné názvy
+setup_field_available	k dispozici
+setup_field_role	role
+setup_field_rights	práva
+setup_field_phone	telefon
+setup_field_note	poznámka
+setup_field_active	zapnuto/vypnuto
+setup_field_recipe	recept
+setup_field_stock	sledování zásob
+setup_field_order	pořadí
+setup_field_area	oblast
+setup_field_rate	sazba
+setup_field_details	podrobnosti
+setup_set_bill	formát účtu
+setup_set_kot	kuchyňské lístky
+setup_set_tax	daň
+setup_set_pay	platby
+setup_set_shop	název a logo obchodu
+setup_set_screens	obrazovky a boční panel
+setup_set_other	další nastavení
+pin_hint_old_or_new	Váš PIN vlastníka se vrátil z cloudu: zadejte ho, nebo zvolte nový
+msg_setup_photo_damaged	Fotka v souboru nastavení je poškozená. Požádejte o soubor znovu.
+msg_setup_copy_no_tills	Kopie nastavení nemůže mít další pokladny.
+msg_setup_copy_no_cloud	Kopie nastavení zůstává na tomto zařízení a nikdy nejde do cloudu.
+msg_setup_open_orders	Nejprve uzavřete otevřené objednávky: daňové sazby nelze měnit, dokud jsou objednávky otevřené.
+msg_xtill_load_setup_file	Načíst soubor nastavení
+msg_setup_not_copy	Své změny může uložit jako soubor jen kopie nastavení.
+msg_xtill_save_setup_file	Uložit soubor nastavení
+msg_setup_needs_yes	Některé změny nejprve potřebují váš zvláštní souhlas.
+msg_setup_wrong_shop	Tyto změny byly vytvořeny pro jiný obchod.
+msg_setup_is_copy	Tento soubor je kopie obchodu pro pomoc s nastavením. Otevřete ho jako kopii nastavení na zařízení pomocníka.
+msg_setup_undone_already	Tento import už byl vrácen zpět.
+msg_setup_copy_no_bills	Toto je kopie nastavení: nemůže vystavovat účty. Uložte své změny jako soubor a pošlete ho obchodu.
+msg_setup_not_setup	Toto není soubor nastavení Khaynjo.
+msg_setup_unknown_kind	Tento soubor nastavení obsahuje něco, co toto Khaynjo nezná. Nejprve aktualizujte aplikaci.
+msg_setup_damaged	Tento soubor nastavení je poškozený nebo neúplný. Požádejte o něj znovu.
+msg_setup_newer	Tento soubor nastavení vytvořilo novější Khaynjo. Nejprve aktualizujte aplikaci.
+msg_setup_not_fresh	Tento obchod už má účty, takže ho nelze načíst jako nový obchod.
+msg_xtill_undo_setup_import	Vrátit import nastavení
+msg_setup_nothing_to_apply	Nic k použití

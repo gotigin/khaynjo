@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Ta trgovina nima paketa v oblaku, zato oblak nima nobe
 msg_cloud_restore_ended	Paket v oblaku te trgovine je potekel, zato njenih podatkov ni več mogoče prenesti. Podaljšajte ga v trgovini v oblaku in poskusite znova.
 msg_cloud_restore_support_only	Paket te trgovine vključuje samo podporo, zato oblak nima nobenih njenih podatkov.
 msg_cloud_restore_failed	Prenos se je ustavil, preden se je končal ({why}). Na tej napravi ni ostalo nič, podatki trgovine pa so varni v oblaku. Poskusite znova.
-msg_cloud_restore_done	Trgovina je spet tu iz Khaynjo Cloud: prenesenih sprememb: {n}. Za odprtje nastavite lastnikov PIN.
+msg_cloud_restore_done	Lokal je spet tu iz Khaynjo Cloud: prenesenih sprememb: {n}. Za odprtje vnesite svoj PIN lastnika ali izberite novega.
 msg_cloud_restore_other_device	Ta trgovina je še odprta na drugi napravi. Dokler se ta naprava ne ustavi, ta le prejema njene spremembe.
 msg_cloud_restore_downloading	Prenašanje trgovine iz Khaynjo Cloud…
 msg_cloud_restore_has_books	Ta trgovina tu že ima svoje knjige, zato vanjo ni mogoče obnoviti druge trgovine.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Naprave in podatki
 settings_grp_cloud	Sporočila in oblak
 settings_side_menu	Stranska vrstica: kateri zasloni so prikazani in njihov vrstni red
 settings_side_menu_title	Stranska vrstica
+act_setup_loaded	Datoteka nastavitev naložena
+act_setup_undone	Uvoz nastavitev razveljavljen
+setup_files_title	Datoteka nastavitev lokala
+setup_files_help	Prenesite nastavitve lokala med napravami brez prijave vanj: meni, cene, fotografije, mize, osebje (nikoli njihovih PIN-ov) in nastavitve. Nikoli računov ali plačil.
+setup_save_btn	Shrani nastavitve lokala kot datoteko…
+setup_help_btn	Pošlji kopijo za pomoč pri nastavitvi…
+setup_load_btn	Naloži datoteko nastavitev…
+setup_undo_btn	Razveljavi zadnji uvoz nastavitev
+setup_changes_btn	Shrani moje spremembe kot datoteko…
+setup_open_copy	Odpri kopijo nastavitev…
+setup_copy_banner	To je kopija nastavitev lokala {shop}. Ne izdaja računov in nikoli ne gre v oblak. Naredite spremembe, jih shranite kot datoteko in jo pošljite lokalu.
+setup_review_title	Preverite, kaj datoteka spremeni
+setup_review_from	Od {who}, narejeno {when}. Označeno z ✓: {n} od {m} sprememb.
+setup_review_before	Ta datoteka je bila tukaj že naložena.
+setup_review_open_orders	Nekatera naročila so odprta: davčne stopnje se spremenijo šele, ko so zaprta.
+setup_review_tap	Vrstice z ✓ bodo uveljavljene: tapnite vrstico, da dodate ali odstranite njen ✓. Vrstica z ? sprašuje, kaj je mišljeno: tapnite jo in izberite.
+setup_yes_off	Tapnite tukaj, da se strinjate s spremembami, označenimi z ⚠ (denar, davki, pravice)
+setup_yes_on	✓ Strinjate se s spremembami, označenimi z ⚠ (denar, davki, pravice)
+setup_apply	Uveljavi označene spremembe ({n})
+setup_line_add	dodaj
+setup_line_remove	odstrani
+setup_line_new	dodaj kot novo
+setup_line_same	enako kot »{name}«
+setup_line_conflict	spremenjeno tudi tukaj: vaše ostane, razen če ga označite z ✓
+setup_val_changed	spremenjeno
+setup_val_photo	nova fotografija
+setup_val_empty	prazno
+setup_val_on	vklopljeno
+setup_val_off	izklopljeno
+setup_applied	Nastavitve naložene ({n} sprememb). Za razveljavitev: Nastavitve → Varnostna kopija → Razveljavi zadnji uvoz nastavitev.
+setup_saved	Datoteka nastavitev shranjena.
+setup_save_failed	Datoteke nastavitev ni bilo mogoče shraniti.
+setup_nothing	Nič v tej datoteki ne spremeni tega lokala.
+setup_undone	Uvoz nastavitev razveljavljen: {n} vrnjenih, {k} ohranjenih, ker so se medtem spremenili.
+setup_first_summary	Naložim nastavitve lokala »{shop}«, ki jih je pripravil {who}? Naredi {n} sprememb v tem novem lokalu: meni, mize, osebje in nastavitve. Osebje dobi svoje PIN-e od vas pozneje.
+setup_load_it	Naloži
+setup_copy_opened	Kopija nastavitev lokala {shop} je odprta. Izberite PIN zanjo, naredite spremembe in jih nato shranite kot datoteko v Nastavitve → Varnostna kopija.
+setup_copy_name	{shop} (kopija nastavitev)
+setup_kind_unit	Enota
+setup_kind_conversion	Pretvorba enot
+setup_kind_tax_rate	Davčna stopnja
+setup_kind_station	Kuhinjska postaja
+setup_kind_category	Kategorija
+setup_kind_area	Prostor
+setup_kind_table	Miza
+setup_kind_offer	Ponudba
+setup_kind_dish	Jed
+setup_kind_staff	Osebje
+setup_kind_customer	Stranka
+setup_kind_setting	Nastavitev lokala
+setup_field_name	ime
+setup_field_price	cena
+setup_field_photo	fotografija
+setup_field_category	kategorija
+setup_field_station	kuhinjska postaja
+setup_field_tax	davek
+setup_field_aliases	druga imena
+setup_field_available	na voljo
+setup_field_role	vloga
+setup_field_rights	pravice
+setup_field_phone	telefon
+setup_field_note	opomba
+setup_field_active	vklop ali izklop
+setup_field_recipe	recept
+setup_field_stock	sledenje zalogi
+setup_field_order	vrstni red
+setup_field_area	prostor
+setup_field_rate	stopnja
+setup_field_details	podrobnosti
+setup_set_bill	oblika računa
+setup_set_kot	kuhinjski listki
+setup_set_tax	davek
+setup_set_pay	plačila
+setup_set_shop	ime in logotip lokala
+setup_set_screens	zasloni in stranska vrstica
+setup_set_other	druge nastavitve
+pin_hint_old_or_new	Vaš PIN lastnika se je vrnil iz oblaka: vnesite ga ali izberite novega
+msg_setup_photo_damaged	Fotografija v datoteki nastavitev je poškodovana. Datoteko zahtevajte znova.
+msg_setup_copy_no_tills	Kopija nastavitev ne more imeti dodatnih blagajn.
+msg_setup_copy_no_cloud	Kopija nastavitev ostane na tej napravi in nikoli ne gre v oblak.
+msg_setup_open_orders	Najprej zaključite odprta naročila: davčnih stopenj ni mogoče spremeniti, dokler so naročila odprta.
+msg_xtill_load_setup_file	Naloži datoteko nastavitev
+msg_setup_not_copy	Le kopija nastavitev lahko shrani svoje spremembe kot datoteko.
+msg_xtill_save_setup_file	Shrani datoteko nastavitev
+msg_setup_needs_yes	Nekatere spremembe najprej potrebujejo vaš ločen pristanek.
+msg_setup_wrong_shop	Te spremembe so bile narejene za drug lokal.
+msg_setup_is_copy	Ta datoteka je kopija lokala za pomoč pri nastavitvi. Odprite jo kot kopijo nastavitev na napravi pomočnika.
+msg_setup_undone_already	Ta uvoz je bil že razveljavljen.
+msg_setup_copy_no_bills	To je kopija nastavitev: ne more izdajati računov. Shranite spremembe kot datoteko in jo pošljite lokalu.
+msg_setup_not_setup	To ni datoteka nastavitev Khaynjo.
+msg_setup_unknown_kind	Ta datoteka nastavitev vsebuje nekaj, česar ta Khaynjo ne pozna. Najprej posodobite aplikacijo.
+msg_setup_damaged	Ta datoteka nastavitev je poškodovana ali nepopolna. Zahtevajte jo znova.
+msg_setup_newer	To datoteko nastavitev je naredil novejši Khaynjo. Najprej posodobite aplikacijo.
+msg_setup_not_fresh	Ta lokal že ima račune, zato ga ni mogoče naložiti kot nov lokal.
+msg_xtill_undo_setup_import	Razveljavi uvoz nastavitev
+msg_setup_nothing_to_apply	Ničesar ni za uveljavitev

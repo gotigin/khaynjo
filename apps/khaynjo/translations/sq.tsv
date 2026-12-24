@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Ky dyqan nuk ka plan cloud, ndaj cloud-i nuk mban asnj
 msg_cloud_restore_ended	Plani cloud i këtij dyqani mbaroi, ndaj të dhënat e tij nuk mund të shkarkohen më. Rinovoje te Dyqani cloud dhe provo sërish.
 msg_cloud_restore_support_only	Plani i këtij dyqani përfshin vetëm mbështetje, ndaj cloud-i nuk mban asnjë të dhënë të tij.
 msg_cloud_restore_failed	Shkarkimi u ndal para se të mbaronte ({why}). Asgjë nuk u mbajt në këtë pajisje dhe të dhënat e dyqanit janë të sigurta në cloud. Provo sërish.
-msg_cloud_restore_done	Dyqani u kthye nga Khaynjo Cloud: u shkarkuan {n} ndryshime. Vendos një PIN pronari për ta hapur.
+msg_cloud_restore_done	Dyqani u kthye nga Khaynjo Cloud: u shkarkuan {n} ndryshime. Për ta hapur, vendosni PIN-in tuaj të pronarit, ose zgjidhni një të ri.
 msg_cloud_restore_other_device	Ky dyqan është ende i hapur në një pajisje tjetër. Derisa ajo pajisje të ndalet, kjo vetëm merr ndryshimet e saj.
 msg_cloud_restore_downloading	Po shkarkohet dyqani nga Khaynjo Cloud…
 msg_cloud_restore_has_books	Ky dyqan ka tashmë librat e vet këtu, ndaj nuk mund të rikthehet një dyqan tjetër në të.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Pajisjet dhe të dhënat
 settings_grp_cloud	Mesazhet dhe reja
 settings_side_menu	Shiriti anësor: cilat ekrane shfaqen dhe radha e tyre
 settings_side_menu_title	Shiriti anësor
+act_setup_loaded	Skedari i konfigurimit u ngarkua
+act_setup_undone	Importi i konfigurimit u zhbë
+setup_files_title	Skedari i konfigurimit të dyqanit
+setup_files_help	Kaloni konfigurimin e një dyqani mes pajisjeve pa hyrë në të: menuja, çmimet, fotot, tavolinat, stafi (kurrë PIN-et e tyre) dhe cilësimet. Kurrë fatura apo pagesa.
+setup_save_btn	Ruaj konfigurimin e dyqanit si skedar…
+setup_help_btn	Dërgo një kopje për ndihmë me konfigurimin…
+setup_load_btn	Ngarko një skedar konfigurimi…
+setup_undo_btn	Zhbëj importin e fundit të konfigurimit
+setup_changes_btn	Ruaj ndryshimet e mia si skedar…
+setup_open_copy	Hap një kopje konfigurimi…
+setup_copy_banner	Kjo është një kopje konfigurimi e {shop}. Nuk lëshon fatura dhe nuk shkon kurrë në re. Bëni ndryshimet, pastaj ruajini si skedar dhe dërgojeni te dyqani.
+setup_review_title	Kontrolloni çfarë ndryshon skedari
+setup_review_from	Nga {who}, bërë më {when}. Të shënuara me ✓: {n} nga {m} ndryshime.
+setup_review_before	Ky skedar është ngarkuar këtu më parë.
+setup_review_open_orders	Disa porosi janë të hapura: normat tatimore ndryshojnë vetëm pasi të mbyllen.
+setup_review_tap	Rreshtat me ✓ do të zbatohen: prekni një rresht për t'i shtuar ose hequr ✓. Një rresht me ? pyet cili nënkuptohet: prekeni për të zgjedhur.
+setup_yes_off	Prekni këtu për të pranuar ndryshimet e shënuara me ⚠ (para, taksa, të drejta)
+setup_yes_on	✓ Ju pranoni ndryshimet e shënuara me ⚠ (para, taksa, të drejta)
+setup_apply	Zbato ndryshimet e shënuara ({n})
+setup_line_add	shto
+setup_line_remove	hiq
+setup_line_new	shto si të ri
+setup_line_same	njësoj si “{name}”
+setup_line_conflict	ndryshuar edhe këtu: i yti mbetet, përveç nëse e shënon me ✓
+setup_val_changed	ndryshuar
+setup_val_photo	foto e re
+setup_val_empty	bosh
+setup_val_on	aktiv
+setup_val_off	joaktiv
+setup_applied	Konfigurimi u ngarkua ({n} ndryshime). Për ta zhbërë: Cilësimet → Kopja rezervë → Zhbëj importin e fundit të konfigurimit.
+setup_saved	Skedari i konfigurimit u ruajt.
+setup_save_failed	Skedari i konfigurimit nuk mund të ruhej.
+setup_nothing	Asgjë në këtë skedar nuk e ndryshon këtë dyqan.
+setup_undone	Importi i konfigurimit u zhbë: {n} u rikthyen, {k} u mbajtën sepse kanë ndryshuar që atëherë.
+setup_first_summary	Të ngarkohet konfigurimi i “{shop}” përgatitur nga {who}? Bën {n} ndryshime në këtë dyqan të ri: menuja, tavolinat, stafi dhe cilësimet. Stafi i merr PIN-et e tyre nga ju më vonë.
+setup_load_it	Ngarkoje
+setup_copy_opened	Kopja e konfigurimit të {shop} u hap. Zgjidhni një PIN për të, bëni ndryshimet, pastaj ruajini si skedar te Cilësimet → Kopja rezervë.
+setup_copy_name	{shop} (kopje konfigurimi)
+setup_kind_unit	Njësi
+setup_kind_conversion	Konvertim njësie
+setup_kind_tax_rate	Normë tatimore
+setup_kind_station	Stacion kuzhine
+setup_kind_category	Kategori
+setup_kind_area	Zonë
+setup_kind_table	Tavolinë
+setup_kind_offer	Ofertë
+setup_kind_dish	Pjatë
+setup_kind_staff	Staf
+setup_kind_customer	Klient
+setup_kind_setting	Cilësim dyqani
+setup_field_name	emri
+setup_field_price	çmimi
+setup_field_photo	foto
+setup_field_category	kategoria
+setup_field_station	stacioni i kuzhinës
+setup_field_tax	taksa
+setup_field_aliases	emra të tjerë
+setup_field_available	në dispozicion
+setup_field_role	roli
+setup_field_rights	të drejtat
+setup_field_phone	telefoni
+setup_field_note	shënim
+setup_field_active	aktiv ose joaktiv
+setup_field_recipe	receta
+setup_field_stock	ndjekja e stokut
+setup_field_order	radha
+setup_field_area	zona
+setup_field_rate	norma
+setup_field_details	detaje
+setup_set_bill	formati i faturës
+setup_set_kot	fletët e kuzhinës
+setup_set_tax	taksa
+setup_set_pay	pagesat
+setup_set_shop	emri dhe logoja e dyqanit
+setup_set_screens	ekranet dhe shiriti anësor
+setup_set_other	cilësime të tjera
+pin_hint_old_or_new	PIN-i juaj i pronarit u kthye nga reja: vendoseni, ose zgjidhni një të ri
+msg_setup_photo_damaged	Një foto në skedarin e konfigurimit është e dëmtuar. Kërkoni skedarin përsëri.
+msg_setup_copy_no_tills	Një kopje konfigurimi nuk mund të ketë kasa shtesë.
+msg_setup_copy_no_cloud	Një kopje konfigurimi mbetet në këtë pajisje dhe nuk shkon kurrë në re.
+msg_setup_open_orders	Përfundoni fillimisht porositë e hapura: normat tatimore nuk mund të ndryshojnë ndërsa ka porosi të hapura.
+msg_xtill_load_setup_file	Ngarko një skedar konfigurimi
+msg_setup_not_copy	Vetëm një kopje konfigurimi mund t'i ruajë ndryshimet e saj si skedar.
+msg_xtill_save_setup_file	Ruaj një skedar konfigurimi
+msg_setup_needs_yes	Disa ndryshime kanë nevojë fillimisht për miratimin tuaj të veçantë.
+msg_setup_wrong_shop	Këto ndryshime janë bërë për një dyqan tjetër.
+msg_setup_is_copy	Ky skedar është kopje e një dyqani për ndihmë me konfigurimin. Hapeni si kopje konfigurimi në pajisjen e ndihmësit.
+msg_setup_undone_already	Ky import është zhbërë tashmë.
+msg_setup_copy_no_bills	Kjo është një kopje konfigurimi: nuk mund të lëshojë fatura. Ruani ndryshimet si skedar dhe dërgojeni te dyqani.
+msg_setup_not_setup	Ky nuk është skedar konfigurimi i Khaynjo.
+msg_setup_unknown_kind	Ky skedar konfigurimi përmban diçka që ky Khaynjo nuk e njeh. Përditësoni fillimisht aplikacionin.
+msg_setup_damaged	Ky skedar konfigurimi është i dëmtuar ose i paplotë. Kërkojeni përsëri.
+msg_setup_newer	Ky skedar konfigurimi është bërë nga një Khaynjo më i ri. Përditësoni fillimisht aplikacionin.
+msg_setup_not_fresh	Ky dyqan ka tashmë fatura, prandaj nuk mund të ngarkohet si dyqan i ri.
+msg_xtill_undo_setup_import	Zhbëj një import konfigurimi
+msg_setup_nothing_to_apply	Asgjë për të zbatuar

@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	इस दुकान का कोई क्ला�
 msg_cloud_restore_ended	इस दुकान का क्लाउड प्लान खत्म हो गया है, इसलिए इसका डेटा अब डाउनलोड नहीं हो सकता। क्लाउड शॉप में इसे नवीनीकृत करें, फिर दोबारा कोशिश करें।
 msg_cloud_restore_support_only	इस दुकान का प्लान केवल सहायता का है, इसलिए क्लाउड में इसका कोई डेटा नहीं है।
 msg_cloud_restore_failed	डाउनलोड पूरा होने से पहले रुक गया ({why})। इस डिवाइस पर कुछ नहीं रखा गया और दुकान का डेटा क्लाउड में सुरक्षित है। फिर से कोशिश करें।
-msg_cloud_restore_done	दुकान खैंजो क्लाउड से वापस आ गई: {n} बदलाव डाउनलोड हुए। इसे खोलने के लिए मालिक पिन सेट करें।
+msg_cloud_restore_done	दुकान खैंजो क्लाउड से वापस आ गई: {n} बदलाव डाउनलोड हुए। इसे खोलने के लिए अपना मालिक PIN डालें, या नया चुनें।
 msg_cloud_restore_other_device	यह दुकान अभी दूसरे डिवाइस पर भी खुली है। जब तक वह डिवाइस बंद नहीं होता, यह डिवाइस केवल उसके बदलाव प्राप्त करेगा।
 msg_cloud_restore_downloading	खैंजो क्लाउड से दुकान डाउनलोड हो रही है…
 msg_cloud_restore_has_books	इस दुकान का अपना हिसाब यहाँ पहले से है, इसलिए इसमें दूसरी दुकान वापस नहीं लाई जा सकती।
@@ -2531,3 +2531,99 @@ settings_grp_devices	डिवाइस और डेटा
 settings_grp_cloud	संदेश और क्लाउड
 settings_side_menu	साइडबार: कौन-सी स्क्रीन दिखें, और उनका क्रम
 settings_side_menu_title	साइडबार
+act_setup_loaded	सेटअप फ़ाइल लोड हुई
+act_setup_undone	सेटअप इम्पोर्ट वापस लिया
+setup_files_title	दुकान सेटअप फ़ाइल
+setup_files_help	दुकान में साइन इन किए बिना उसका सेटअप एक डिवाइस से दूसरे पर ले जाएँ: मेन्यू, दाम, फ़ोटो, मेज़, कर्मचारी (उनके PIN कभी नहीं) और सेटिंग्स। बिल या भुगतान कभी नहीं।
+setup_save_btn	दुकान का सेटअप फ़ाइल में सेव करें…
+setup_help_btn	सेटअप मदद के लिए कॉपी भेजें…
+setup_load_btn	सेटअप फ़ाइल लोड करें…
+setup_undo_btn	पिछला सेटअप इम्पोर्ट वापस लें
+setup_changes_btn	मेरे बदलाव फ़ाइल में सेव करें…
+setup_open_copy	सेटअप कॉपी खोलें…
+setup_copy_banner	यह {shop} की सेटअप कॉपी है। इसमें बिल नहीं बनते और यह कभी क्लाउड पर नहीं जाती। बदलाव करें, फिर उन्हें फ़ाइल में सेव करके दुकान को भेजें।
+setup_review_title	देखें कि फ़ाइल क्या बदलती है
+setup_review_from	{who} से, {when} को बनी। ✓ लगे: {m} में से {n} बदलाव।
+setup_review_before	यह फ़ाइल यहाँ पहले भी लोड हुई थी।
+setup_review_open_orders	कुछ ऑर्डर खुले हैं: टैक्स दरें उनके बंद होने के बाद ही बदलेंगी।
+setup_review_tap	✓ वाली लाइनें लागू होंगी: ✓ लगाने या हटाने के लिए लाइन पर टैप करें। ? वाली लाइन पूछती है कि कौन-सा मतलब है: चुनने के लिए उस पर टैप करें।
+setup_yes_off	⚠ वाले बदलावों (पैसा, टैक्स, अधिकार) से सहमत होने के लिए यहाँ टैप करें
+setup_yes_on	✓ आप ⚠ वाले बदलावों (पैसा, टैक्स, अधिकार) से सहमत हैं
+setup_apply	✓ लगे बदलाव लागू करें ({n})
+setup_line_add	जोड़ें
+setup_line_remove	हटाएँ
+setup_line_new	नया जोड़ें
+setup_line_same	“{name}” जैसा ही
+setup_line_conflict	यहाँ भी बदला गया: आपका ही रहेगा जब तक आप ✓ न लगाएँ
+setup_val_changed	बदला
+setup_val_photo	नई फ़ोटो
+setup_val_empty	खाली
+setup_val_on	चालू
+setup_val_off	बंद
+setup_applied	सेटअप लोड हुआ ({n} बदलाव)। वापस लेने के लिए: सेटिंग्स → बैकअप → पिछला सेटअप इम्पोर्ट वापस लें।
+setup_saved	सेटअप फ़ाइल सेव हुई।
+setup_save_failed	सेटअप फ़ाइल सेव नहीं हो सकी।
+setup_nothing	इस फ़ाइल से इस दुकान में कुछ नहीं बदलता।
+setup_undone	सेटअप इम्पोर्ट वापस लिया: {n} पहले जैसे किए, {k} रखे क्योंकि वे बाद में बदले गए।
+setup_first_summary	“{shop}” का सेटअप लोड करें, जिसे {who} ने तैयार किया? इससे इस नई दुकान में {n} बदलाव होंगे: मेन्यू, मेज़, कर्मचारी और सेटिंग्स। कर्मचारियों को PIN बाद में आप देंगे।
+setup_load_it	लोड करें
+setup_copy_opened	{shop} की सेटअप कॉपी खुल गई। इसके लिए PIN चुनें, बदलाव करें, फिर सेटिंग्स → बैकअप में उन्हें फ़ाइल में सेव करें।
+setup_copy_name	{shop} (सेटअप कॉपी)
+setup_kind_unit	इकाई
+setup_kind_conversion	इकाई बदलाव
+setup_kind_tax_rate	टैक्स दर
+setup_kind_station	किचन स्टेशन
+setup_kind_category	श्रेणी
+setup_kind_area	एरिया
+setup_kind_table	मेज़
+setup_kind_offer	ऑफ़र
+setup_kind_dish	डिश
+setup_kind_staff	कर्मचारी
+setup_kind_customer	ग्राहक
+setup_kind_setting	दुकान सेटिंग
+setup_field_name	नाम
+setup_field_price	दाम
+setup_field_photo	फ़ोटो
+setup_field_category	श्रेणी
+setup_field_station	किचन स्टेशन
+setup_field_tax	टैक्स
+setup_field_aliases	दूसरे नाम
+setup_field_available	उपलब्ध
+setup_field_role	भूमिका
+setup_field_rights	अधिकार
+setup_field_phone	फ़ोन
+setup_field_note	नोट
+setup_field_active	चालू या बंद
+setup_field_recipe	रेसिपी
+setup_field_stock	स्टॉक गिनती
+setup_field_order	क्रम
+setup_field_area	एरिया
+setup_field_rate	दर
+setup_field_details	विवरण
+setup_set_bill	बिल का फ़ॉर्मेट
+setup_set_kot	किचन टिकट
+setup_set_tax	टैक्स
+setup_set_pay	भुगतान
+setup_set_shop	दुकान का नाम और लोगो
+setup_set_screens	स्क्रीन और साइडबार
+setup_set_other	दूसरी सेटिंग्स
+pin_hint_old_or_new	आपका मालिक PIN क्लाउड से वापस आ गया: उसे डालें, या नया चुनें
+msg_setup_photo_damaged	सेटअप फ़ाइल की एक फ़ोटो खराब है। फ़ाइल फिर से माँगें।
+msg_setup_copy_no_tills	सेटअप कॉपी में अतिरिक्त टिल नहीं हो सकते।
+msg_setup_copy_no_cloud	सेटअप कॉपी इसी डिवाइस पर रहती है और कभी क्लाउड पर नहीं जाती।
+msg_setup_open_orders	पहले खुले ऑर्डर पूरे करें: ऑर्डर खुले रहते टैक्स दरें नहीं बदल सकतीं।
+msg_xtill_load_setup_file	सेटअप फ़ाइल लोड करना
+msg_setup_not_copy	केवल सेटअप कॉपी ही अपने बदलाव फ़ाइल में सेव कर सकती है।
+msg_xtill_save_setup_file	सेटअप फ़ाइल सेव करना
+msg_setup_needs_yes	कुछ बदलावों के लिए पहले आपकी अलग से हाँ चाहिए।
+msg_setup_wrong_shop	ये बदलाव किसी दूसरी दुकान के लिए बने थे।
+msg_setup_is_copy	यह फ़ाइल सेटअप मदद के लिए दुकान की कॉपी है। इसे मददगार के डिवाइस पर सेटअप कॉपी की तरह खोलें।
+msg_setup_undone_already	यह इम्पोर्ट पहले ही वापस लिया जा चुका है।
+msg_setup_copy_no_bills	यह सेटअप कॉपी है: इसमें बिल नहीं बनते। अपने बदलाव फ़ाइल में सेव करके दुकान को भेजें।
+msg_setup_not_setup	यह Khaynjo सेटअप फ़ाइल नहीं है।
+msg_setup_unknown_kind	इस सेटअप फ़ाइल में कुछ ऐसा है जिसे यह Khaynjo नहीं जानता। पहले ऐप अपडेट करें।
+msg_setup_damaged	यह सेटअप फ़ाइल खराब या अधूरी है। इसे फिर से माँगें।
+msg_setup_newer	यह सेटअप फ़ाइल नए Khaynjo से बनी है। पहले ऐप अपडेट करें।
+msg_setup_not_fresh	इस दुकान में पहले से बिल हैं, इसलिए यह नई दुकान की तरह लोड नहीं हो सकती।
+msg_xtill_undo_setup_import	सेटअप इम्पोर्ट वापस लेना
+msg_setup_nothing_to_apply	लागू करने को कुछ नहीं

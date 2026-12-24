@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	या दुकानाचा क्लाउड प
 msg_cloud_restore_ended	या दुकानाचा क्लाउड प्लॅन संपला आहे, त्यामुळे त्याचा डेटा आता डाउनलोड करता येत नाही. क्लाउड शॉपमध्ये तो नूतनीकरण करा, मग पुन्हा प्रयत्न करा.
 msg_cloud_restore_support_only	या दुकानाचा प्लॅन फक्त सहाय्याचा आहे, त्यामुळे क्लाउडमध्ये त्याचा कोणताही डेटा नाही.
 msg_cloud_restore_failed	डाउनलोड पूर्ण होण्यापूर्वी थांबले ({why}). या डिव्हाइसवर काहीही ठेवले नाही आणि दुकानाचा डेटा क्लाउडमध्ये सुरक्षित आहे. पुन्हा प्रयत्न करा.
-msg_cloud_restore_done	दुकान खायंजो क्लाउडमधून परत आले: {n} बदल डाउनलोड झाले. ते उघडण्यासाठी मालक पिन सेट करा.
+msg_cloud_restore_done	दुकान Khaynjo क्लाउडवरून परत आले: {n} बदल डाउनलोड झाले. ते उघडण्यासाठी तुमचा मालक PIN टाका, किंवा नवीन निवडा.
 msg_cloud_restore_other_device	हे दुकान अजून दुसऱ्या डिव्हाइसवर उघडे आहे. ते डिव्हाइस थांबेपर्यंत हे डिव्हाइस फक्त त्याचे बदल घेईल.
 msg_cloud_restore_downloading	खायंजो क्लाउडमधून दुकान डाउनलोड होत आहे…
 msg_cloud_restore_has_books	या दुकानाच्या स्वतःच्या वह्या इथे आधीच आहेत, त्यामुळे त्यात दुसरे दुकान परत आणता येत नाही.
@@ -2531,3 +2531,99 @@ settings_grp_devices	उपकरणे आणि डेटा
 settings_grp_cloud	संदेश आणि क्लाउड
 settings_side_menu	साइडबार: कोणत्या स्क्रीन दिसतील आणि त्यांचा क्रम
 settings_side_menu_title	साइडबार
+act_setup_loaded	सेटअप फाइल लोड झाली
+act_setup_undone	सेटअप इम्पोर्ट मागे घेतले
+setup_files_title	दुकान सेटअप फाइल
+setup_files_help	दुकानात साइन इन न करता त्याचा सेटअप एका डिव्हाइसवरून दुसऱ्यावर न्या: मेनू, किंमती, फोटो, टेबल, कर्मचारी (त्यांचे PIN कधीच नाहीत) आणि सेटिंग्ज. बिल किंवा पेमेंट कधीच नाही.
+setup_save_btn	दुकानाचा सेटअप फाइलमध्ये सेव्ह करा…
+setup_help_btn	सेटअप मदतीसाठी प्रत पाठवा…
+setup_load_btn	सेटअप फाइल लोड करा…
+setup_undo_btn	शेवटचे सेटअप इम्पोर्ट मागे घ्या
+setup_changes_btn	माझे बदल फाइलमध्ये सेव्ह करा…
+setup_open_copy	सेटअप प्रत उघडा…
+setup_copy_banner	ही {shop} ची सेटअप प्रत आहे. यात बिल बनत नाहीत आणि ती कधीच क्लाउडवर जात नाही. बदल करा, मग ते फाइलमध्ये सेव्ह करून दुकानाला पाठवा.
+setup_review_title	फाइल काय बदलते ते पाहा
+setup_review_from	{who} कडून, {when} ला बनवली. ✓ लावलेले: {m} पैकी {n} बदल.
+setup_review_before	ही फाइल इथे आधीही लोड झाली होती.
+setup_review_open_orders	काही ऑर्डर उघड्या आहेत: कर दर त्या बंद झाल्यावरच बदलतील.
+setup_review_tap	✓ असलेल्या ओळी लागू होतील: ✓ लावण्यासाठी किंवा काढण्यासाठी ओळीवर टॅप करा. ? असलेली ओळ विचारते की कोणते अभिप्रेत आहे: निवडण्यासाठी तिच्यावर टॅप करा.
+setup_yes_off	⚠ असलेल्या बदलांना (पैसे, कर, अधिकार) संमती देण्यासाठी इथे टॅप करा
+setup_yes_on	✓ तुम्ही ⚠ असलेल्या बदलांना (पैसे, कर, अधिकार) संमती दिली आहे
+setup_apply	✓ लावलेले बदल लागू करा ({n})
+setup_line_add	जोडा
+setup_line_remove	काढा
+setup_line_new	नवीन म्हणून जोडा
+setup_line_same	“{name}” सारखेच
+setup_line_conflict	इथेही बदलले: तुम्ही ✓ लावेपर्यंत तुमचेच राहील
+setup_val_changed	बदलले
+setup_val_photo	नवीन फोटो
+setup_val_empty	रिकामे
+setup_val_on	चालू
+setup_val_off	बंद
+setup_applied	सेटअप लोड झाला ({n} बदल). मागे घेण्यासाठी: सेटिंग्ज → बॅकअप → शेवटचे सेटअप इम्पोर्ट मागे घ्या.
+setup_saved	सेटअप फाइल सेव्ह झाली.
+setup_save_failed	सेटअप फाइल सेव्ह होऊ शकली नाही.
+setup_nothing	या फाइलने या दुकानात काहीही बदलत नाही.
+setup_undone	सेटअप इम्पोर्ट मागे घेतले: {n} पूर्वीसारखे केले, {k} ठेवले कारण ते नंतर बदलले.
+setup_first_summary	{who} यांनी तयार केलेला “{shop}” चा सेटअप लोड करायचा? तो या नवीन दुकानात {n} बदल करेल: मेनू, टेबल, कर्मचारी आणि सेटिंग्ज. कर्मचाऱ्यांना PIN नंतर तुम्ही द्याल.
+setup_load_it	लोड करा
+setup_copy_opened	{shop} ची सेटअप प्रत उघडली. तिच्यासाठी PIN निवडा, बदल करा, मग सेटिंग्ज → बॅकअप मध्ये ते फाइलमध्ये सेव्ह करा.
+setup_copy_name	{shop} (सेटअप प्रत)
+setup_kind_unit	एकक
+setup_kind_conversion	एकक रूपांतर
+setup_kind_tax_rate	कर दर
+setup_kind_station	किचन स्टेशन
+setup_kind_category	वर्ग
+setup_kind_area	विभाग
+setup_kind_table	टेबल
+setup_kind_offer	ऑफर
+setup_kind_dish	पदार्थ
+setup_kind_staff	कर्मचारी
+setup_kind_customer	ग्राहक
+setup_kind_setting	दुकान सेटिंग
+setup_field_name	नाव
+setup_field_price	किंमत
+setup_field_photo	फोटो
+setup_field_category	वर्ग
+setup_field_station	किचन स्टेशन
+setup_field_tax	कर
+setup_field_aliases	इतर नावे
+setup_field_available	उपलब्ध
+setup_field_role	भूमिका
+setup_field_rights	अधिकार
+setup_field_phone	फोन
+setup_field_note	टीप
+setup_field_active	चालू किंवा बंद
+setup_field_recipe	रेसिपी
+setup_field_stock	स्टॉक मोजणी
+setup_field_order	क्रम
+setup_field_area	विभाग
+setup_field_rate	दर
+setup_field_details	तपशील
+setup_set_bill	बिल स्वरूप
+setup_set_kot	किचन तिकीट
+setup_set_tax	कर
+setup_set_pay	पेमेंट
+setup_set_shop	दुकानाचे नाव आणि लोगो
+setup_set_screens	स्क्रीन आणि साइडबार
+setup_set_other	इतर सेटिंग्ज
+pin_hint_old_or_new	तुमचा मालक PIN क्लाउडवरून परत आला: तो टाका, किंवा नवीन निवडा
+msg_setup_photo_damaged	सेटअप फाइलमधील एक फोटो खराब आहे. फाइल पुन्हा मागा.
+msg_setup_copy_no_tills	सेटअप प्रतीला अतिरिक्त टिल असू शकत नाहीत.
+msg_setup_copy_no_cloud	सेटअप प्रत याच डिव्हाइसवर राहते आणि कधीच क्लाउडवर जात नाही.
+msg_setup_open_orders	आधी उघड्या ऑर्डर पूर्ण करा: ऑर्डर उघड्या असताना कर दर बदलू शकत नाहीत.
+msg_xtill_load_setup_file	सेटअप फाइल लोड करणे
+msg_setup_not_copy	फक्त सेटअप प्रतच तिचे बदल फाइलमध्ये सेव्ह करू शकते.
+msg_xtill_save_setup_file	सेटअप फाइल सेव्ह करणे
+msg_setup_needs_yes	काही बदलांसाठी आधी तुमचा वेगळा होकार हवा.
+msg_setup_wrong_shop	हे बदल दुसऱ्या दुकानासाठी केले होते.
+msg_setup_is_copy	ही फाइल सेटअप मदतीसाठी दुकानाची प्रत आहे. ती मदतनीसाच्या डिव्हाइसवर सेटअप प्रत म्हणून उघडा.
+msg_setup_undone_already	हे इम्पोर्ट आधीच मागे घेतले आहे.
+msg_setup_copy_no_bills	ही सेटअप प्रत आहे: यात बिल बनत नाहीत. तुमचे बदल फाइलमध्ये सेव्ह करून दुकानाला पाठवा.
+msg_setup_not_setup	ही Khaynjo सेटअप फाइल नाही.
+msg_setup_unknown_kind	या सेटअप फाइलमध्ये असे काही आहे जे हे Khaynjo ओळखत नाही. आधी ॲप अपडेट करा.
+msg_setup_damaged	ही सेटअप फाइल खराब किंवा अपूर्ण आहे. ती पुन्हा मागा.
+msg_setup_newer	ही सेटअप फाइल नवीन Khaynjo ने बनवली आहे. आधी ॲप अपडेट करा.
+msg_setup_not_fresh	या दुकानात आधीच बिले आहेत, त्यामुळे ते नवीन दुकान म्हणून लोड होऊ शकत नाही.
+msg_xtill_undo_setup_import	सेटअप इम्पोर्ट मागे घेणे
+msg_setup_nothing_to_apply	लागू करण्यासारखे काही नाही

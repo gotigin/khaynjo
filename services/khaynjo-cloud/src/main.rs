@@ -13,6 +13,7 @@ mod entitlement;
 mod house;
 mod mail;
 mod photos;
+mod pin_seal;
 mod pricing;
 mod renewal;
 mod routes;
@@ -130,6 +131,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .filter(|s| !s.is_empty());
     if ops_token.is_some() {
         tracing::info!("ops routes enabled (KHAYNJO_OPS_TOKEN set)");
+    }
+
+    if pin_seal::enabled() {
+        tracing::info!("staff PIN backup on (PIN_SEAL_KEY set)");
+    } else {
+        tracing::warn!("PIN_SEAL_KEY not set: staff PINs are not kept; a restored shop sets them again");
     }
 
     let connect = whatsapp::Connect::from_env();

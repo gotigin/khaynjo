@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Sellel poel pole pilvepaketti, seega pilves pole selle
 msg_cloud_restore_ended	Selle poe pilvepakett on lõppenud, seega selle andmeid ei saa enam alla laadida. Pikenda seda pilvepoes ja proovi uuesti.
 msg_cloud_restore_support_only	Selle poe pakett sisaldab ainult tuge, seega pilves pole selle andmeid.
 msg_cloud_restore_failed	Allalaadimine peatus enne lõppu ({why}). Sellesse seadmesse ei jäetud midagi ja poe andmed on pilves turvas. Proovi uuesti.
-msg_cloud_restore_done	Pood on Khaynjo Cloudist tagasi: alla laaditi {n} muudatus(t). Avamiseks määra omaniku PIN.
+msg_cloud_restore_done	Pood on Khaynjo Cloudist tagasi: alla laaditi {n} muudatus(t). Avamiseks sisestage oma omaniku PIN või valige uus.
 msg_cloud_restore_other_device	See pood on veel teises seadmes avatud. Kuni see seade peatub, võtab see vastu ainult selle muudatusi.
 msg_cloud_restore_downloading	Poe allalaadimine Khaynjo Cloudist…
 msg_cloud_restore_has_books	Sellel poel on siin juba oma raamatud, seega sinna ei saa teist poodi taastada.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Seadmed ja andmed
 settings_grp_cloud	Sõnumid ja pilv
 settings_side_menu	Külgriba: millised ekraanid on näha ja nende järjekord
 settings_side_menu_title	Külgriba
+act_setup_loaded	Seadistusfail laaditud
+act_setup_undone	Seadistuse import tühistatud
+setup_files_title	Poe seadistusfail
+setup_files_help	Viige poe seadistus seadmete vahel üle ilma sinna sisse logimata: menüü, hinnad, fotod, lauad, personal (mitte kunagi nende PIN-e) ja seaded. Mitte kunagi arveid ega makseid.
+setup_save_btn	Salvesta poe seadistus failina…
+setup_help_btn	Saada koopia seadistusabi jaoks…
+setup_load_btn	Laadi seadistusfail…
+setup_undo_btn	Tühista viimane seadistuse import
+setup_changes_btn	Salvesta minu muudatused failina…
+setup_open_copy	Ava seadistuskoopia…
+setup_copy_banner	See on poe {shop} seadistuskoopia. See ei võta arveid ega lähe kunagi pilve. Tehke muudatused, salvestage need failina ja saatke fail poele.
+setup_review_title	Kontrollige, mida fail muudab
+setup_review_from	Saatja {who}, tehtud {when}. Märgitud ✓: {n} muudatust {m}-st.
+setup_review_before	See fail on siin juba varem laaditud.
+setup_review_open_orders	Mõned tellimused on avatud: maksumäärad muutuvad alles pärast nende sulgemist.
+setup_review_tap	Read, millel on ✓, rakendatakse: puudutage rida, et ✓ lisada või eemaldada. Rida, millel on ?, küsib, kumba mõeldakse: puudutage seda valimiseks.
+setup_yes_off	Puudutage siin, et nõustuda ⚠-ga märgitud muudatustega (raha, maksud, õigused)
+setup_yes_on	✓ Nõustute ⚠-ga märgitud muudatustega (raha, maksud, õigused)
+setup_apply	Rakenda märgitud muudatused ({n})
+setup_line_add	lisa
+setup_line_remove	eemalda
+setup_line_new	lisa uuena
+setup_line_same	sama mis „{name}”
+setup_line_conflict	muudetud ka siin: teie oma jääb, kui te seda ✓-ga ei märgi
+setup_val_changed	muudetud
+setup_val_photo	uus foto
+setup_val_empty	tühi
+setup_val_on	sees
+setup_val_off	väljas
+setup_applied	Seadistus laaditud ({n} muudatust). Tühistamiseks: Seaded → Varundamine → Tühista viimane seadistuse import.
+setup_saved	Seadistusfail salvestatud.
+setup_save_failed	Seadistusfaili ei õnnestunud salvestada.
+setup_nothing	Miski selles failis ei muuda seda poodi.
+setup_undone	Seadistuse import tühistatud: {n} taastatud, {k} jäeti alles, sest need on vahepeal muutunud.
+setup_first_summary	Kas laadida poe „{shop}” seadistus, mille koostas {who}? See teeb selles uues poes {n} muudatust: menüü, lauad, personal ja seaded. Töötajad saavad oma PIN-id teilt hiljem.
+setup_load_it	Laadi
+setup_copy_opened	Poe {shop} seadistuskoopia avatud. Valige sellele PIN, tehke muudatused ja salvestage need failina jaotises Seaded → Varundamine.
+setup_copy_name	{shop} (seadistuskoopia)
+setup_kind_unit	Ühik
+setup_kind_conversion	Ühikute teisendus
+setup_kind_tax_rate	Maksumäär
+setup_kind_station	Köögijaam
+setup_kind_category	Kategooria
+setup_kind_area	Ala
+setup_kind_table	Laud
+setup_kind_offer	Pakkumine
+setup_kind_dish	Roog
+setup_kind_staff	Töötaja
+setup_kind_customer	Klient
+setup_kind_setting	Poe seade
+setup_field_name	nimi
+setup_field_price	hind
+setup_field_photo	foto
+setup_field_category	kategooria
+setup_field_station	köögijaam
+setup_field_tax	maks
+setup_field_aliases	muud nimed
+setup_field_available	saadaval
+setup_field_role	roll
+setup_field_rights	õigused
+setup_field_phone	telefon
+setup_field_note	märkus
+setup_field_active	sees või väljas
+setup_field_recipe	retsept
+setup_field_stock	laoseisu jälgimine
+setup_field_order	järjestus
+setup_field_area	ala
+setup_field_rate	määr
+setup_field_details	üksikasjad
+setup_set_bill	arve vorming
+setup_set_kot	köögitšekid
+setup_set_tax	maks
+setup_set_pay	maksed
+setup_set_shop	poe nimi ja logo
+setup_set_screens	ekraanid ja külgriba
+setup_set_other	muud seaded
+pin_hint_old_or_new	Teie omaniku PIN tuli pilvest tagasi: sisestage see või valige uus
+msg_setup_photo_damaged	Seadistusfailis olev foto on rikutud. Küsige faili uuesti.
+msg_setup_copy_no_tills	Seadistuskoopial ei saa olla lisakassasid.
+msg_setup_copy_no_cloud	Seadistuskoopia jääb sellesse seadmesse ega lähe kunagi pilve.
+msg_setup_open_orders	Lõpetage kõigepealt avatud tellimused: maksumäärad ei saa muutuda, kui tellimused on avatud.
+msg_xtill_load_setup_file	Laadi seadistusfail
+msg_setup_not_copy	Ainult seadistuskoopia saab oma muudatused failina salvestada.
+msg_xtill_save_setup_file	Salvesta seadistusfail
+msg_setup_needs_yes	Mõned muudatused vajavad enne teie eraldi nõusolekut.
+msg_setup_wrong_shop	Need muudatused on tehtud teise poe jaoks.
+msg_setup_is_copy	See fail on poe koopia seadistusabi jaoks. Avage see abilise seadmes seadistuskoopiana.
+msg_setup_undone_already	See import on juba tühistatud.
+msg_setup_copy_no_bills	See on seadistuskoopia: see ei saa arveid võtta. Salvestage oma muudatused failina ja saatke fail poele.
+msg_setup_not_setup	See ei ole Khaynjo seadistusfail.
+msg_setup_unknown_kind	Selles seadistusfailis on midagi, mida see Khaynjo ei tunne. Uuendage kõigepealt rakendust.
+msg_setup_damaged	See seadistusfail on rikutud või puudulik. Küsige seda uuesti.
+msg_setup_newer	Selle seadistusfaili tegi uuem Khaynjo. Uuendage kõigepealt rakendust.
+msg_setup_not_fresh	Selles poes on juba arveid, seega ei saa seda uue poena laadida.
+msg_xtill_undo_setup_import	Tühista seadistuse import
+msg_setup_nothing_to_apply	Pole midagi rakendada

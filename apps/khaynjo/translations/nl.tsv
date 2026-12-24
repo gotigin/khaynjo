@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Deze winkel heeft geen cloudabonnement, dus de cloud b
 msg_cloud_restore_ended	Het cloudabonnement van deze winkel is afgelopen, dus de gegevens kunnen niet meer worden gedownload. Verleng het in de cloudwinkel en probeer het opnieuw.
 msg_cloud_restore_support_only	Het abonnement van deze winkel is alleen voor ondersteuning, dus de cloud bewaart geen gegevens ervan.
 msg_cloud_restore_failed	De download stopte voordat hij klaar was ({why}). Er is niets op dit apparaat bewaard en de gegevens van de winkel zijn veilig in de cloud. Probeer het opnieuw.
-msg_cloud_restore_done	De winkel is terug uit Khaynjo Cloud: {n} wijziging(en) gedownload. Stel een eigenaarspincode in om hem te openen.
+msg_cloud_restore_done	De zaak is terug uit Khaynjo Cloud: {n} wijziging(en) gedownload. Voer uw eigenaarspincode in, of kies een nieuwe, om haar te openen.
 msg_cloud_restore_other_device	Deze winkel is nog open op een ander apparaat. Totdat dat apparaat stopt, ontvangt dit apparaat alleen de wijzigingen ervan.
 msg_cloud_restore_downloading	Winkel wordt gedownload uit Khaynjo Cloud…
 msg_cloud_restore_has_books	Deze winkel heeft hier al een eigen boekhouding, dus er kan geen andere winkel in worden hersteld.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Apparaten en gegevens
 settings_grp_cloud	Berichten en cloud
 settings_side_menu	Zijbalk: welke schermen te zien zijn, en hun volgorde
 settings_side_menu_title	Zijbalk
+act_setup_loaded	Instellingsbestand geladen
+act_setup_undone	Instellingsimport ongedaan gemaakt
+setup_files_title	Instellingsbestand van de zaak
+setup_files_help	Zet de instellingen van een zaak over tussen apparaten zonder erop in te loggen: menu, prijzen, foto's, tafels, personeel (nooit hun pincodes) en instellingen. Nooit rekeningen of betalingen.
+setup_save_btn	Instellingen opslaan als bestand…
+setup_help_btn	Kopie sturen voor hulp bij instellen…
+setup_load_btn	Instellingsbestand laden…
+setup_undo_btn	Laatste instellingsimport ongedaan maken
+setup_changes_btn	Mijn wijzigingen opslaan als bestand…
+setup_open_copy	Instellingskopie openen…
+setup_copy_banner	Dit is een instellingskopie van {shop}. Ze maakt geen rekeningen en gaat nooit naar de cloud. Breng de wijzigingen aan, sla ze op als bestand en stuur dat naar de zaak.
+setup_review_title	Controleer wat het bestand verandert
+setup_review_from	Van {who}, gemaakt op {when}. Met ✓: {n} van {m} wijzigingen.
+setup_review_before	Dit bestand is hier al eerder geladen.
+setup_review_open_orders	Er staan bestellingen open: btw-tarieven veranderen pas als die gesloten zijn.
+setup_review_tap	Regels met ✓ worden toegepast: tik op een regel om het ✓ te zetten of weg te halen. Een regel met ? vraagt welke bedoeld is: tik erop om te kiezen.
+setup_yes_off	Tik hier om akkoord te gaan met de wijzigingen met ⚠ (geld, belasting, rechten)
+setup_yes_on	✓ U gaat akkoord met de wijzigingen met ⚠ (geld, belasting, rechten)
+setup_apply	Gemarkeerde wijzigingen toepassen ({n})
+setup_line_add	toevoegen
+setup_line_remove	verwijderen
+setup_line_new	als nieuw toevoegen
+setup_line_same	hetzelfde als ‘{name}’
+setup_line_conflict	hier ook gewijzigd: de uwe blijft, tenzij u die met ✓ markeert
+setup_val_changed	gewijzigd
+setup_val_photo	nieuwe foto
+setup_val_empty	leeg
+setup_val_on	aan
+setup_val_off	uit
+setup_applied	Instellingen geladen ({n} wijzigingen). Ongedaan maken: Instellingen → Back-up → Laatste instellingsimport ongedaan maken.
+setup_saved	Instellingsbestand opgeslagen.
+setup_save_failed	Het instellingsbestand kon niet worden opgeslagen.
+setup_nothing	Niets in dit bestand verandert deze zaak.
+setup_undone	Instellingsimport ongedaan gemaakt: {n} teruggezet, {k} behouden omdat ze sindsdien zijn gewijzigd.
+setup_first_summary	De instellingen van ‘{shop}’ laden, voorbereid door {who}? Dit brengt {n} wijzigingen aan in deze nieuwe zaak: menu, tafels, personeel en instellingen. Het personeel krijgt later zijn pincodes van u.
+setup_load_it	Laden
+setup_copy_opened	Instellingskopie van {shop} geopend. Kies er een pincode voor, breng de wijzigingen aan en sla ze dan op als bestand via Instellingen → Back-up.
+setup_copy_name	{shop} (instellingskopie)
+setup_kind_unit	Eenheid
+setup_kind_conversion	Eenheidsomrekening
+setup_kind_tax_rate	Btw-tarief
+setup_kind_station	Keukenstation
+setup_kind_category	Categorie
+setup_kind_area	Ruimte
+setup_kind_table	Tafel
+setup_kind_offer	Aanbieding
+setup_kind_dish	Gerecht
+setup_kind_staff	Personeel
+setup_kind_customer	Klant
+setup_kind_setting	Instelling van de zaak
+setup_field_name	naam
+setup_field_price	prijs
+setup_field_photo	foto
+setup_field_category	categorie
+setup_field_station	keukenstation
+setup_field_tax	btw
+setup_field_aliases	andere namen
+setup_field_available	beschikbaar
+setup_field_role	rol
+setup_field_rights	rechten
+setup_field_phone	telefoon
+setup_field_note	notitie
+setup_field_active	aan of uit
+setup_field_recipe	recept
+setup_field_stock	voorraadbeheer
+setup_field_order	volgorde
+setup_field_area	ruimte
+setup_field_rate	tarief
+setup_field_details	details
+setup_set_bill	rekeningopmaak
+setup_set_kot	keukenbonnen
+setup_set_tax	btw
+setup_set_pay	betalingen
+setup_set_shop	naam en logo van de zaak
+setup_set_screens	schermen en zijbalk
+setup_set_other	overige instellingen
+pin_hint_old_or_new	Uw eigenaarspincode kwam terug uit de cloud: voer die in of kies een nieuwe
+msg_setup_photo_damaged	Een foto in het instellingsbestand is beschadigd. Vraag het bestand opnieuw.
+msg_setup_copy_no_tills	Een instellingskopie kan geen extra kassa's hebben.
+msg_setup_copy_no_cloud	Een instellingskopie blijft op dit apparaat en gaat nooit naar de cloud.
+msg_setup_open_orders	Rond eerst de open bestellingen af: btw-tarieven kunnen niet veranderen zolang er bestellingen openstaan.
+msg_xtill_load_setup_file	Een instellingsbestand laden
+msg_setup_not_copy	Alleen een instellingskopie kan haar wijzigingen als bestand opslaan.
+msg_xtill_save_setup_file	Een instellingsbestand opslaan
+msg_setup_needs_yes	Sommige wijzigingen hebben eerst uw aparte akkoord nodig.
+msg_setup_wrong_shop	Deze wijzigingen zijn voor een andere zaak gemaakt.
+msg_setup_is_copy	Dit bestand is een kopie van een zaak voor hulp bij instellen. Open het als instellingskopie op het apparaat van een helper.
+msg_setup_undone_already	Deze import is al ongedaan gemaakt.
+msg_setup_copy_no_bills	Dit is een instellingskopie: ze kan geen rekeningen maken. Sla uw wijzigingen op als bestand en stuur het naar de zaak.
+msg_setup_not_setup	Dit is geen Khaynjo-instellingsbestand.
+msg_setup_unknown_kind	Dit instellingsbestand bevat iets wat deze Khaynjo niet kent. Werk eerst de app bij.
+msg_setup_damaged	Dit instellingsbestand is beschadigd of onvolledig. Vraag het opnieuw.
+msg_setup_newer	Dit instellingsbestand is gemaakt door een nieuwere Khaynjo. Werk eerst de app bij.
+msg_setup_not_fresh	Deze zaak heeft al rekeningen, dus ze kan niet als nieuwe zaak laden.
+msg_xtill_undo_setup_import	Een instellingsimport ongedaan maken
+msg_setup_nothing_to_apply	Niets om toe te passen

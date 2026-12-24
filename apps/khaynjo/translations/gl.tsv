@@ -2392,7 +2392,7 @@ msg_cloud_restore_no_plan	Esta tenda non ten plan na nube, así que a nube non g
 msg_cloud_restore_ended	O plan na nube desta tenda rematou, así que xa non se poden descargar os seus datos. Renóvao na Tenda na nube e téntao de novo.
 msg_cloud_restore_support_only	O plan desta tenda só inclúe asistencia, así que a nube non garda ningún dato seu.
 msg_cloud_restore_failed	A descarga detívose antes de rematar ({why}). Non se gardou nada neste dispositivo e os datos da tenda están seguros na nube. Téntao de novo.
-msg_cloud_restore_done	A tenda volveu desde Khaynjo Cloud: {n} cambio(s) descargado(s). Define un PIN de propietario para abrila.
+msg_cloud_restore_done	A tenda volveu desde Khaynjo Cloud: {n} cambio(s) descargado(s). Introduza o seu PIN do dono, ou escolla un novo, para abrila.
 msg_cloud_restore_other_device	Esta tenda segue aberta noutro dispositivo. Ata que ese dispositivo pare, este só recibe os seus cambios.
 msg_cloud_restore_downloading	Descargando a tenda desde Khaynjo Cloud…
 msg_cloud_restore_has_books	Esta tenda xa ten os seus propios libros aquí, así que non se pode restaurar outra tenda nela.
@@ -2531,3 +2531,99 @@ settings_grp_devices	Dispositivos e datos
 settings_grp_cloud	Mensaxes e nube
 settings_side_menu	Barra lateral: que pantallas se amosan e en que orde
 settings_side_menu_title	Barra lateral
+act_setup_loaded	Ficheiro de configuración cargado
+act_setup_undone	Importación da configuración desfeita
+setup_files_title	Ficheiro de configuración da tenda
+setup_files_help	Pase a configuración dunha tenda dun dispositivo a outro sen iniciar sesión nela: menú, prezos, fotos, mesas, persoal (nunca os seus PIN) e axustes. Nunca contas nin pagamentos.
+setup_save_btn	Gardar a configuración da tenda como ficheiro…
+setup_help_btn	Enviar unha copia para axuda coa configuración…
+setup_load_btn	Cargar un ficheiro de configuración…
+setup_undo_btn	Desfacer a última importación da configuración
+setup_changes_btn	Gardar os meus cambios como ficheiro…
+setup_open_copy	Abrir unha copia de configuración…
+setup_copy_banner	Esta é unha copia de configuración de {shop}. Non fai contas e nunca vai á nube. Faga os cambios, despois gárdeos como ficheiro e envíeo á tenda.
+setup_review_title	Revise o que cambia o ficheiro
+setup_review_from	De {who}, feito {when}. Marcados ✓: {n} de {m} cambios.
+setup_review_before	Este ficheiro xa se cargou aquí antes.
+setup_review_open_orders	Hai pedidos abertos: os tipos impositivos só cambian despois de pechalos.
+setup_review_tap	As liñas con ✓ aplicaranse: prema unha liña para poñer ou quitar o seu ✓. Unha liña con ? pregunta cal se quere dicir: prémaa para escoller.
+setup_yes_off	Prema aquí para aceptar os cambios marcados con ⚠ (diñeiro, impostos, dereitos)
+setup_yes_on	✓ Acepta os cambios marcados con ⚠ (diñeiro, impostos, dereitos)
+setup_apply	Aplicar os cambios marcados ({n})
+setup_line_add	engadir
+setup_line_remove	quitar
+setup_line_new	engadir como novo
+setup_line_same	igual que «{name}»
+setup_line_conflict	tamén cambiado aquí: queda o seu salvo que o marque con ✓
+setup_val_changed	cambiado
+setup_val_photo	foto nova
+setup_val_empty	baleiro
+setup_val_on	activado
+setup_val_off	desactivado
+setup_applied	Configuración cargada ({n} cambios). Para desfacela: Axustes → Copia → Desfacer a última importación da configuración.
+setup_saved	Ficheiro de configuración gardado.
+setup_save_failed	Non se puido gardar o ficheiro de configuración.
+setup_nothing	Nada deste ficheiro cambia esta tenda.
+setup_undone	Importación da configuración desfeita: {n} repostos, {k} conservados porque cambiaron despois.
+setup_first_summary	Cargar a configuración de «{shop}» preparada por {who}? Fai {n} cambios nesta tenda nova: menú, mesas, persoal e axustes. O persoal recibirá os seus PIN de vostede máis tarde.
+setup_load_it	Cargala
+setup_copy_opened	Copia de configuración de {shop} aberta. Escolla un PIN para ela, faga os cambios e despois gárdeos como ficheiro en Axustes → Copia.
+setup_copy_name	{shop} (copia de configuración)
+setup_kind_unit	Unidade
+setup_kind_conversion	Conversión de unidades
+setup_kind_tax_rate	Tipo impositivo
+setup_kind_station	Estación de cociña
+setup_kind_category	Categoría
+setup_kind_area	Zona
+setup_kind_table	Mesa
+setup_kind_offer	Oferta
+setup_kind_dish	Prato
+setup_kind_staff	Persoal
+setup_kind_customer	Cliente
+setup_kind_setting	Axuste da tenda
+setup_field_name	nome
+setup_field_price	prezo
+setup_field_photo	foto
+setup_field_category	categoría
+setup_field_station	estación de cociña
+setup_field_tax	imposto
+setup_field_aliases	outros nomes
+setup_field_available	dispoñible
+setup_field_role	función
+setup_field_rights	dereitos
+setup_field_phone	teléfono
+setup_field_note	nota
+setup_field_active	activado ou non
+setup_field_recipe	receita
+setup_field_stock	control de stock
+setup_field_order	orde
+setup_field_area	zona
+setup_field_rate	tipo
+setup_field_details	detalles
+setup_set_bill	formato da conta
+setup_set_kot	tíckets de cociña
+setup_set_tax	imposto
+setup_set_pay	pagamentos
+setup_set_shop	nome e logotipo da tenda
+setup_set_screens	pantallas e barra lateral
+setup_set_other	outros axustes
+pin_hint_old_or_new	O seu PIN do dono volveu da nube: introdúzao ou escolla un novo
+msg_setup_photo_damaged	Unha foto do ficheiro de configuración está danada. Pida o ficheiro de novo.
+msg_setup_copy_no_tills	Unha copia de configuración non pode ter caixas extra.
+msg_setup_copy_no_cloud	Unha copia de configuración queda neste dispositivo e nunca vai á nube.
+msg_setup_open_orders	Peche primeiro os pedidos abertos: os tipos impositivos non poden cambiar mentres haxa pedidos abertos.
+msg_xtill_load_setup_file	Cargar un ficheiro de configuración
+msg_setup_not_copy	Só unha copia de configuración pode gardar os seus cambios como ficheiro.
+msg_xtill_save_setup_file	Gardar un ficheiro de configuración
+msg_setup_needs_yes	Algúns cambios precisan antes o seu si por separado.
+msg_setup_wrong_shop	Estes cambios fixéronse para outra tenda.
+msg_setup_is_copy	Este ficheiro é a copia dunha tenda para axuda coa configuración. Ábrao como copia de configuración no dispositivo de quen axuda.
+msg_setup_undone_already	Esta importación xa se desfixo.
+msg_setup_copy_no_bills	Esta é unha copia de configuración: non pode facer contas. Garde os seus cambios como ficheiro e envíeo á tenda.
+msg_setup_not_setup	Este non é un ficheiro de configuración de Khaynjo.
+msg_setup_unknown_kind	Este ficheiro de configuración ten algo que este Khaynjo non coñece. Actualice primeiro a aplicación.
+msg_setup_damaged	Este ficheiro de configuración está danado ou incompleto. Pídao de novo.
+msg_setup_newer	Este ficheiro de configuración fíxoo un Khaynjo máis novo. Actualice primeiro a aplicación.
+msg_setup_not_fresh	Esta tenda xa ten contas, así que non se pode cargar como tenda nova.
+msg_xtill_undo_setup_import	Desfacer unha importación da configuración
+msg_setup_nothing_to_apply	Nada que aplicar
