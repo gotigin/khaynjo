@@ -17,7 +17,7 @@ gets into a customer's device or shop: no screen sharing, no staff login.
 Menu (dishes with prices, photos, other names, recipes, stock tracking on or
 off), categories, kitchen stations, tax rates, units and unit conversions,
 areas and tables, offers, staff (name, role, rights; never a PIN) and the
-shop's settings (bill format, kitchen tickets, payments, shop name and logo,
+shop's settings (bill format, the WhatsApp bill format and bill SMS text, kitchen tickets, payments, shop name and logo,
 screens and sidebar). An agent's setup file may also carry customers; a copy
 sent out from a shop never does.
 
