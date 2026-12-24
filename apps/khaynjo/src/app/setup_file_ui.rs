@@ -337,10 +337,21 @@ impl App {
         let fresh_line = ui.fresh.as_ref().map(|(f, plan)| {
             // A new shop takes every change (see apply_fresh_setup).
             let n = plan.changes.len();
+            // What the changes are, in the file's order, each kind once: the
+            // sentence used to list "menu, tables, staff and settings" for
+            // every file, so 3 changes read as four things (emulator, 2026-12-24).
+            let mut kinds: Vec<&str> = Vec::new();
+            for c in &plan.changes {
+                if !kinds.contains(&c.kind.as_str()) {
+                    kinds.push(c.kind.as_str());
+                }
+            }
+            let what = kinds.iter().map(|k| setup_kind_word(&st, k)).collect::<Vec<_>>().join(", ");
             st.t("setup_first_summary")
                 .replace("{shop}", &f.shop_name)
                 .replace("{who}", &f.prepared_by)
                 .replace("{n}", &n.to_string())
+                .replace("{what}", &what)
         });
         drop(st);
         let reviewing = review.is_some();

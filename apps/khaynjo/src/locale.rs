@@ -1293,7 +1293,7 @@ fn en(key: &str) -> String {
         "setup_save_failed" => "Could not save the setup file.",
         "setup_nothing" => "Nothing in this file changes this shop.",
         "setup_undone" => "Setup import undone: {n} put back, {k} kept because they changed since.",
-        "setup_first_summary" => "Load the setup of “{shop}” prepared by {who}? It makes {n} changes in this new shop: menu, tables, staff and settings. Staff get their PINs from you later.",
+        "setup_first_summary" => "Load the setup of “{shop}” prepared by {who}? It makes {n} changes in this new shop: {what}. Staff get their PINs from you later.",
         "setup_load_it" => "Load it",
         "setup_copy_opened" => "Setup copy of {shop} opened. Choose a PIN for it, make the changes, then save them as a file in Settings → Backup.",
         "setup_copy_name" => "{shop} (setup copy)",

@@ -7094,11 +7094,11 @@ script_mod! {
                                     visible: false
                                     h_book_add_dish := WrapLabel{body: "Book — add dish / item" font_color: #x260B08 font_size: 15.}
                                     onboard_item_name := FieldInput{empty_text: "Item name"}
-                                    onboard_item_price := FieldInput{empty_text: "Price"}
+                                    onboard_item_price := FieldInput{empty_text: "Price" input_mode: InputMode.Decimal}
                                     onboard_add_item := NavBtn{text: "Add item"}
                                     h_book_opening_credit := WrapLabel{body: "Book — opening credit" font_color: #x260B08 font_size: 15.}
                                     onboard_cust_name := FieldInput{empty_text: "Customer name"}
-                                    onboard_cust_bal := FieldInput{empty_text: "Amount owed"}
+                                    onboard_cust_bal := FieldInput{empty_text: "Amount owed" input_mode: InputMode.Decimal}
                                     onboard_add_credit := NavBtn{text: "Add opening balance"}
                                 }
                                 onboard_done := PinOkKey{text: "Done — open books"}
@@ -8075,18 +8075,18 @@ script_mod! {
                                             font_size: 11.
                                             visible: false
                                         }
-                                        mix_cash_input := FieldInput{empty_text: "Cash amount"}
-                                        mix_upi_input := FieldInput{empty_text: "UPI amount"}
-                                        mix_card_input := FieldInput{empty_text: "Card amount"}
-                                        mix_credit_input := FieldInput{empty_text: "Credit / khata amount"}
+                                        mix_cash_input := FieldInput{empty_text: "Cash amount" input_mode: InputMode.Decimal}
+                                        mix_upi_input := FieldInput{empty_text: "UPI amount" input_mode: InputMode.Decimal}
+                                        mix_card_input := FieldInput{empty_text: "Card amount" input_mode: InputMode.Decimal}
+                                        mix_credit_input := FieldInput{empty_text: "Credit / khata amount" input_mode: InputMode.Decimal}
                                     }
                                     // Settle & Save: cash handed over → change to return;
                                     // tip is the staff's (not a sale).
                                     cash_panel := View{
                                         width: Fill height: Fit
                                         flow: Down spacing: 8
-                                        tendered_input := FieldInput{empty_text: "Customer paid"}
-                                        tip_input := FieldInput{empty_text: "Tip"}
+                                        tendered_input := FieldInput{empty_text: "Customer paid" input_mode: InputMode.Decimal}
+                                        tip_input := FieldInput{empty_text: "Tip" input_mode: InputMode.Decimal}
                                         change_label := WrapLabel{
                                             body: " "
                                             font_color: #x260B08
@@ -8250,15 +8250,15 @@ script_mod! {
                                         }
                                         FormFieldRow{
                                             till_loyalty_input := FieldInput{empty_text: "Points to redeem"}
-                                            till_wallet_input := FieldInput{empty_text: "Wallet ₹ to spend"}
+                                            till_wallet_input := FieldInput{empty_text: "Wallet ₹ to spend" input_mode: InputMode.Decimal}
                                         }
                                         FormFieldRow{
                                             till_voucher_input := FieldInput{empty_text: "Voucher code"}
-                                            till_voucher_amt_input := FieldInput{empty_text: "Voucher ₹ (blank = all)"}
+                                            till_voucher_amt_input := FieldInput{empty_text: "Voucher ₹ (blank = all)" input_mode: InputMode.Decimal}
                                         }
                                         FormFieldRow{
-                                            till_wallet_topup_input := FieldInput{empty_text: "Top-up wallet ₹"}
-                                            till_voucher_issue_amt_input := FieldInput{empty_text: "Issue voucher ₹"}
+                                            till_wallet_topup_input := FieldInput{empty_text: "Top-up wallet ₹" input_mode: InputMode.Decimal}
+                                            till_voucher_issue_amt_input := FieldInput{empty_text: "Issue voucher ₹" input_mode: InputMode.Decimal}
                                         }
                                         till_voucher_issue_code := FieldInput{empty_text: "New voucher code"}
                                         ActionStack{
@@ -9066,7 +9066,7 @@ script_mod! {
                                     empty_text: "Aliases — other names, comma separated"
                                 }
                                 FormFieldRow{
-                                    menu_price_input := FieldInput{empty_text: "Price"}
+                                    menu_price_input := FieldInput{empty_text: "Price" input_mode: InputMode.Decimal}
                                     mod.widgets.ComboField{field: "menu_unit"
                                         menu_unit_input := ComboInput{empty_text: "Unit (blank = each)"}
                                     }
@@ -9344,13 +9344,13 @@ script_mod! {
                                     }
                                     buy_item_suggest := mod.widgets.SuggestList{field: "buy_item"}
                                     FormFieldRow{
-                                        buy_qty_input := FieldInput{empty_text: "Qty"}
+                                        buy_qty_input := FieldInput{empty_text: "Qty" input_mode: InputMode.Decimal}
                                         mod.widgets.ComboField{field: "buy_unit"
                                             buy_unit_input := ComboInput{empty_text: "Unit"}
                                         }
                                     }
                                     buy_unit_suggest := mod.widgets.SuggestList{field: "buy_unit"}
-                                    buy_cost_input := FieldInput{empty_text: "Unit cost"}
+                                    buy_cost_input := FieldInput{empty_text: "Unit cost" input_mode: InputMode.Decimal}
                                     mod.widgets.ComboField{field: "buy_supplier"
                                         buy_supplier_input := ComboInput{empty_text: "Supplier name (or party)"}
                                     }
@@ -9400,7 +9400,7 @@ script_mod! {
                                 }
                                 FormCard{
                                     h_buy_expense := WrapLabel{body: "Expense" font_color: #x260B08 font_size: 17.}
-                                    buy_expense_amount := FieldInput{empty_text: "Amount"}
+                                    buy_expense_amount := FieldInput{empty_text: "Amount" input_mode: InputMode.Decimal}
                                     buy_expense_note := FieldInput{empty_text: "Note (fuel, rent, …)"}
                                     // Paid in as many ways as it was: one row per way; a
                                     // blank amount takes what is left.
@@ -9759,7 +9759,7 @@ script_mod! {
                                     }
                                     FormCard{
                                     h_pay_selected_heading := WrapLabel{body: "Pay selected (settle debt / take advance)" font_color: #x260B08 font_size: 15.}
-                                    settle_amount_input := FieldInput{empty_text: "Amount received"}
+                                    settle_amount_input := FieldInput{empty_text: "Amount received" input_mode: InputMode.Decimal}
                                     View{
                                         width: Fill height: Fit
                                         flow: Right spacing: 8
@@ -9770,11 +9770,11 @@ script_mod! {
                                     settle_open_bills := mod.widgets.ReportText{}
                                     settle_bill_input := FieldInput{empty_text: "Against bill # above (optional)"}
                                     h_write_off_heading := WrapLabel{body: "Write off (clear without payment)" font_color: #x260B08 font_size: 15.}
-                                    writeoff_amount_input := FieldInput{empty_text: "Amount (blank = full balance)"}
+                                    writeoff_amount_input := FieldInput{empty_text: "Amount (blank = full balance)" input_mode: InputMode.Decimal}
                                     writeoff_reason_input := FieldInput{empty_text: "Reason (required)"}
                                     credit_writeoff := NavBtn{text: "Write off / nil balance"}
                                     h_pay_ap_heading := WrapLabel{body: "Pay what we owe them (AP)" font_color: #x260B08 font_size: 15.}
-                                    payable_amount_input := FieldInput{empty_text: "Amount we pay"}
+                                    payable_amount_input := FieldInput{empty_text: "Amount we pay" input_mode: InputMode.Decimal}
                                     View{
                                         width: Fill height: Fit
                                         flow: Right spacing: 8
@@ -9839,7 +9839,7 @@ script_mod! {
                                 FormCard{
                                 staff_name_input := FieldInput{empty_text: "Staff name"}
                                 staff_title_input := FieldInput{empty_text: "Role title (e.g. Captain, Head cook)"}
-                                staff_pin_input := FieldInput{empty_text: "Starting PIN (4–12 digits)"}
+                                staff_pin_input := FieldInput{empty_text: "Starting PIN (4–12 digits)" input_mode: InputMode.Numeric}
                                 h_permission_preset := WrapLabel{
                                     body: "Job"
                                     font_color: #x260B08
@@ -9854,28 +9854,31 @@ script_mod! {
                                 }
                                 // A restaurant's people: who takes orders, who takes
                                 // money, who cooks, who manages.
+                                // Wraps whole chips to a second line on a phone
+                                // instead of splitting "Manager" inside a narrow
+                                // fifth of the row (seen at 360 dp, 2026-12-24).
                                 View{
                                     width: Fill height: Fit
-                                    flow: Right spacing: 6
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_waiter := SegBtn{text: "Waiter"}
-                                        staff_role_waiter_on := SegBtnOn{text: "Waiter" visible: false}
+                                    flow: Right{wrap: true} spacing: 6
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_waiter := SegBtn{width: Fit text: "Waiter"}
+                                        staff_role_waiter_on := SegBtnOn{width: Fit text: "Waiter" visible: false}
                                     }
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_cashier := SegBtn{text: "Cashier"}
-                                        staff_role_cashier_on := SegBtnOn{text: "Cashier" visible: false}
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_cashier := SegBtn{width: Fit text: "Cashier"}
+                                        staff_role_cashier_on := SegBtnOn{width: Fit text: "Cashier" visible: false}
                                     }
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_kitchen := SegBtn{text: "Kitchen"}
-                                        staff_role_kitchen_on := SegBtnOn{text: "Kitchen" visible: false}
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_kitchen := SegBtn{width: Fit text: "Kitchen"}
+                                        staff_role_kitchen_on := SegBtnOn{width: Fit text: "Kitchen" visible: false}
                                     }
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_manager := SegBtn{text: "Manager"}
-                                        staff_role_manager_on := SegBtnOn{text: "Manager" visible: false}
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_manager := SegBtn{width: Fit text: "Manager"}
+                                        staff_role_manager_on := SegBtnOn{width: Fit text: "Manager" visible: false}
                                     }
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_admin := SegBtn{text: "Admin"}
-                                        staff_role_admin_on := SegBtnOn{text: "Admin" visible: false}
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_admin := SegBtn{width: Fit text: "Admin"}
+                                        staff_role_admin_on := SegBtnOn{width: Fit text: "Admin" visible: false}
                                     }
                                 }
                                 // Hire only: optional copy of role/title/rights into
@@ -9922,7 +9925,7 @@ script_mod! {
                                 staff_first_pin_row := View{width: Fill height: Fit visible: false
                                     staff_edit_pin_input := FieldInput{
                                         empty_text: "Starting PIN (4–12 digits)"
-                                        is_numeric_only: true
+                                        input_mode: InputMode.Numeric
                                     }
                                 }
                                 // Ids kept so an older session still finds them. Save does this work.
@@ -10826,7 +10829,7 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 bulk_cat_suggest := mod.widgets.SuggestList{field: "bulk_cat"}
                                 FormFieldRow{
                                     bulk_pct_input := FieldInput{empty_text: "% change"}
-                                    bulk_set_input := FieldInput{empty_text: "Or set ₹"}
+                                    bulk_set_input := FieldInput{empty_text: "Or set ₹" input_mode: InputMode.Decimal}
                                 }
                                 ActionStack{
                                     bulk_price_apply := StackPrimaryBtn{text: "Apply bulk price"}
@@ -13609,7 +13612,7 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                 }
                                 expense_attach_list := mod.widgets.ReportText{}
                                 reports_bank_heading := WrapLabel{body: "Bank / cashbook" font_color: #x260B08 font_size: 15.}
-                                bank_amount_input := FieldInput{empty_text: "Amount"}
+                                bank_amount_input := FieldInput{empty_text: "Amount" input_mode: InputMode.Decimal}
                                 bank_note_input := FieldInput{empty_text: "Note (deposit, withdrawal, …)"}
                                 ActionStack{
                                     bank_till_to_bank := RowSecondaryBtn{text: "Till → bank"}
