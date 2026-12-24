@@ -255,6 +255,13 @@ impl App {
     }
 
     fn handle_event_unguarded(&mut self, cx: &mut Cx, event: &Event) {
+        if let Event::VirtualKeyboard(vk) = event {
+            let up = matches!(
+                vk,
+                VirtualKeyboardEvent::WillShow { .. } | VirtualKeyboardEvent::DidShow { .. }
+            );
+            soft_keyboard_up().store(up, std::sync::atomic::Ordering::SeqCst);
+        }
         if self.drive_books_busy_shell(cx, event) {
             return;
         }

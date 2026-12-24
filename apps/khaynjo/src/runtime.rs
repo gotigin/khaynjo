@@ -2418,3 +2418,10 @@ fn take_stall_spans() -> String {
         .collect::<Vec<_>>()
         .join(", ")
 }
+
+/// Whether the soft keyboard is showing (Makepad's VirtualKeyboard events).
+/// Android Back hides the keyboard first only while it is really up.
+fn soft_keyboard_up() -> &'static std::sync::atomic::AtomicBool {
+    static UP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    &UP
+}

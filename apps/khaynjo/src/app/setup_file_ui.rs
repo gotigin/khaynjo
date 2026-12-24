@@ -348,7 +348,11 @@ impl App {
             }
             let what = kinds.iter().map(|k| setup_kind_word(&st, k)).collect::<Vec<_>>().join(", ");
             st.t("setup_first_summary")
-                .replace("{shop}", &f.shop_name)
+                // A shop never given a name showed as “” (emulator, 2026-12-24).
+                .replace(
+                    "{shop}",
+                    if f.shop_name.trim().is_empty() { st.t("shop") } else { f.shop_name.clone() }.as_str(),
+                )
                 .replace("{who}", &f.prepared_by)
                 .replace("{n}", &n.to_string())
                 .replace("{what}", &what)
