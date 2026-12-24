@@ -16,13 +16,13 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
 
 ## A. Before the store builds (all into `pre-production`)
 
-1. **Owner** merges the open work: PR 61 (setup files, PIN backup), the
-   WhatsApp and SMS bill options PR, this release-texts PR, and the account
-   deletion PR (Play requires it; built on branch
-   `claude/project-thread-pay7uc`: cloud migration 0023, khaynjo.com/account/delete,
-   Settings → Khaynjo account → Delete or restore account).
-2. **Agent** re-reads the release texts against the merged tree (listing,
-   notes, Data safety, privacy page) and fixes any drift.
+1. Done 2026-12-24: PRs 61 (setup files, PIN backup), 62 (release texts,
+   32-bit Play bundle), 63 (WhatsApp and SMS bills, restore never re-sends)
+   and 64 (account deletion and recovery, cloud migration 0023) are merged
+   into `pre-production` (a54d72c).
+2. Done 2026-12-24: release texts re-read against a54d72c (listing,
+   notes, Data safety, privacy page, terms); one listing line fixed (only a
+   WhatsApp "no" is stored; SMS is the counter's tick per bill).
 3. **Agent**, on the merged `pre-production`:
    - `./scripts/product-cert.sh --tier=fast`, then `--tier=store khaynjo`
      (the whole store tier, not only `wack-precheck.sh`);
