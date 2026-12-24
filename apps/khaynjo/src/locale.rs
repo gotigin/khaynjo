@@ -1281,7 +1281,7 @@ fn en(key: &str) -> String {
         "setup_save_failed" => "Could not save the setup file.",
         "setup_nothing" => "Nothing in this file changes this shop.",
         "setup_undone" => "Setup import undone: {n} put back, {k} kept because they changed since.",
-        "setup_first_summary" => "Load the setup of “{shop}” prepared by {who}? It brings {n} things into this new shop: menu, tables, staff and settings. Staff get their PINs from you later.",
+        "setup_first_summary" => "Load the setup of “{shop}” prepared by {who}? It makes {n} changes in this new shop: menu, tables, staff and settings. Staff get their PINs from you later.",
         "setup_load_it" => "Load it",
         "setup_copy_opened" => "Setup copy of {shop} opened. Choose a PIN for it, make the changes, then save them as a file in Settings → Backup.",
         "setup_copy_name" => "{shop} (setup copy)",
@@ -2760,6 +2760,25 @@ fn en(key: &str) -> String {
         "msg_the_other_ways_already_cover" => "The other ways already cover the amount — remove the blank one",
         "msg_the_ways_add_up_to" => "The ways add up to {:.2}, not {:.2}",
         // The action named in "{what} on the shop device — this is an extra till" (`assert_server_writer`).
+        "msg_setup_photo_damaged" => "A photo in the setup file is damaged. Ask for the file again.",
+        "msg_setup_copy_no_tills" => "A setup copy can't have extra tills.",
+        "msg_setup_copy_no_cloud" => "A setup copy stays on this device and never goes to the cloud.",
+        "msg_setup_open_orders" => "Finish the open orders first: tax rates can't change while orders are open.",
+        "msg_xtill_load_setup_file" => "Load a setup file",
+        "msg_setup_not_copy" => "Only a setup copy can save its changes as a file.",
+        "msg_xtill_save_setup_file" => "Save a setup file",
+        "msg_setup_needs_yes" => "Some changes need your separate yes first.",
+        "msg_setup_wrong_shop" => "These changes were made for another shop.",
+        "msg_setup_is_copy" => "This file is a shop's copy for setup help. Open it as a setup copy on a helper's device.",
+        "msg_setup_undone_already" => "This import was already undone.",
+        "msg_setup_copy_no_bills" => "This is a setup copy: it can't take bills. Save your changes as a file and send it to the shop.",
+        "msg_setup_not_setup" => "This is not a Khaynjo setup file.",
+        "msg_setup_unknown_kind" => "This setup file holds something this Khaynjo does not know. Update the app first.",
+        "msg_setup_damaged" => "This setup file is damaged or incomplete. Ask for it again.",
+        "msg_setup_newer" => "This setup file was made by a newer Khaynjo. Update the app first.",
+        "msg_setup_not_fresh" => "This shop already has bills, so it can't load as a new shop.",
+        "msg_xtill_undo_setup_import" => "Undo a setup import",
+        "msg_setup_nothing_to_apply" => "Nothing to apply",
         "msg_xtill_add_branches" => "Add branches",
         "msg_xtill_add_categories" => "Add categories",
         "msg_xtill_add_customers" => "Add customers",
@@ -4442,6 +4461,9 @@ mod tests {
                 if c.is_whitespace()
                     || c.is_control()
                     || matches!(c, '\u{200b}'..='\u{200f}' | '\u{2060}' | '\u{fe00}'..='\u{fe0f}')
+                    // The setup review's "needs your separate yes" mark: shown on
+                    // screen only (the screen fonts draw it), never printed.
+                    || c == '⚠'
                 {
                     continue;
                 }

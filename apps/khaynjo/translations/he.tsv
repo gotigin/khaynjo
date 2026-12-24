@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	לחנות הזו אין תוכנית ענן, ולכן
 msg_cloud_restore_ended	תוכנית הענן של החנות הזו הסתיימה, ולכן אי אפשר עוד להוריד את הנתונים שלה. חדשו אותה בחנות הענן ונסו שוב.
 msg_cloud_restore_support_only	התוכנית של החנות הזו היא לתמיכה בלבד, ולכן הענן לא שומר אף נתון שלה.
 msg_cloud_restore_failed	ההורדה נעצרה לפני שהסתיימה ({why}). שום דבר לא נשמר במכשיר הזה והנתונים של החנות בטוחים בענן. נסו שוב.
-msg_cloud_restore_done	החנות חזרה מענן Khaynjo: הורדו {n} שינויים. הגדירו קוד PIN של בעלים כדי לפתוח אותה.
+msg_cloud_restore_done	החנות חזרה מענן Khaynjo: הורדו {n} שינויים. הזינו את קוד ה-PIN של הבעלים, או בחרו חדש, כדי לפתוח אותה.
 msg_cloud_restore_other_device	החנות הזו עדיין פתוחה במכשיר אחר. עד שהמכשיר ההוא יפסיק, המכשיר הזה רק מקבל את השינויים שלו.
 msg_cloud_restore_downloading	מוריד את החנות מענן Khaynjo…
 msg_cloud_restore_has_books	לחנות הזו כבר יש כאן ספרים משלה, ולכן אי אפשר לשחזר לתוכה חנות אחרת.
@@ -2519,3 +2519,99 @@ settings_grp_devices	מכשירים ונתונים
 settings_grp_cloud	הודעות וענן
 settings_side_menu	סרגל צד: אילו מסכים מוצגים ובאיזה סדר
 settings_side_menu_title	סרגל צד
+act_setup_loaded	קובץ הקמה נטען
+act_setup_undone	ייבוא ההקמה בוטל
+setup_files_title	קובץ הקמת החנות
+setup_files_help	העבירו את הקמת החנות בין מכשירים בלי להתחבר אליה: תפריט, מחירים, תמונות, שולחנות, צוות (אף פעם לא קודי ה-PIN שלהם) והגדרות. אף פעם לא חשבונות או תשלומים.
+setup_save_btn	שמירת הקמת החנות כקובץ…
+setup_help_btn	שליחת עותק לעזרה בהקמה…
+setup_load_btn	טעינת קובץ הקמה…
+setup_undo_btn	ביטול ייבוא ההקמה האחרון
+setup_changes_btn	שמירת השינויים שלי כקובץ…
+setup_open_copy	פתיחת עותק הקמה…
+setup_copy_banner	זהו עותק הקמה של {shop}. הוא לא מפיק חשבונות ואף פעם לא עולה לענן. בצעו את השינויים, שמרו אותם כקובץ ושלחו אותו לחנות.
+setup_review_title	בדקו מה הקובץ משנה
+setup_review_from	מאת {who}, נוצר {when}. מסומנים ✓: {n} מתוך {m} שינויים.
+setup_review_before	הקובץ הזה כבר נטען כאן בעבר.
+setup_review_open_orders	יש הזמנות פתוחות: שיעורי המס ישתנו רק אחרי שייסגרו.
+setup_review_tap	שורות עם ✓ יוחלו: הקישו על שורה כדי להוסיף או להסיר את ה-✓ שלה. שורה עם ? שואלת למה הכוונה: הקישו עליה כדי לבחור.
+setup_yes_off	הקישו כאן כדי לאשר את השינויים המסומנים ⚠ (כסף, מסים, הרשאות)
+setup_yes_on	✓ אישרתם את השינויים המסומנים ⚠ (כסף, מסים, הרשאות)
+setup_apply	החלת השינויים המסומנים ({n})
+setup_line_add	הוספה
+setup_line_remove	הסרה
+setup_line_new	הוספה כחדש
+setup_line_same	זהה ל-“{name}”
+setup_line_conflict	שונה גם כאן: שלכם נשאר אלא אם תסמנו ✓
+setup_val_changed	שונה
+setup_val_photo	תמונה חדשה
+setup_val_empty	ריק
+setup_val_on	פעיל
+setup_val_off	כבוי
+setup_applied	ההקמה נטענה ({n} שינויים). כדי לבטל: הגדרות → גיבוי → ביטול ייבוא ההקמה האחרון.
+setup_saved	קובץ ההקמה נשמר.
+setup_save_failed	לא ניתן היה לשמור את קובץ ההקמה.
+setup_nothing	שום דבר בקובץ הזה לא משנה את החנות הזו.
+setup_undone	ייבוא ההקמה בוטל: {n} הוחזרו, {k} נשארו כי השתנו מאז.
+setup_first_summary	לטעון את ההקמה של “{shop}” שהכין {who}? היא מבצעת {n} שינויים בחנות החדשה: תפריט, שולחנות, צוות והגדרות. הצוות יקבל ממך את קודי ה-PIN מאוחר יותר.
+setup_load_it	טעינה
+setup_copy_opened	עותק ההקמה של {shop} נפתח. בחרו לו PIN, בצעו את השינויים ושמרו אותם כקובץ בהגדרות → גיבוי.
+setup_copy_name	{shop} (עותק הקמה)
+setup_kind_unit	יחידה
+setup_kind_conversion	המרת יחידות
+setup_kind_tax_rate	שיעור מס
+setup_kind_station	עמדת מטבח
+setup_kind_category	קטגוריה
+setup_kind_area	אזור
+setup_kind_table	שולחן
+setup_kind_offer	מבצע
+setup_kind_dish	מנה
+setup_kind_staff	איש צוות
+setup_kind_customer	לקוח
+setup_kind_setting	הגדרת חנות
+setup_field_name	שם
+setup_field_price	מחיר
+setup_field_photo	תמונה
+setup_field_category	קטגוריה
+setup_field_station	עמדת מטבח
+setup_field_tax	מס
+setup_field_aliases	שמות נוספים
+setup_field_available	זמין
+setup_field_role	תפקיד
+setup_field_rights	הרשאות
+setup_field_phone	טלפון
+setup_field_note	הערה
+setup_field_active	פעיל או כבוי
+setup_field_recipe	מתכון
+setup_field_stock	מעקב מלאי
+setup_field_order	סדר
+setup_field_area	אזור
+setup_field_rate	שיעור
+setup_field_details	פרטים
+setup_set_bill	פורמט החשבון
+setup_set_kot	כרטיסי מטבח
+setup_set_tax	מס
+setup_set_pay	תשלומים
+setup_set_shop	שם החנות והלוגו
+setup_set_screens	מסכים וסרגל צד
+setup_set_other	הגדרות אחרות
+pin_hint_old_or_new	קוד ה-PIN של הבעלים חזר מהענן: הזינו אותו, או בחרו חדש
+msg_setup_photo_damaged	תמונה בקובץ ההקמה פגומה. בקשו את הקובץ שוב.
+msg_setup_copy_no_tills	לעותק הקמה לא יכולות להיות קופות נוספות.
+msg_setup_copy_no_cloud	עותק הקמה נשאר במכשיר הזה ואף פעם לא עולה לענן.
+msg_setup_open_orders	סיימו קודם את ההזמנות הפתוחות: שיעורי המס לא יכולים להשתנות כשיש הזמנות פתוחות.
+msg_xtill_load_setup_file	טעינת קובץ הקמה
+msg_setup_not_copy	רק עותק הקמה יכול לשמור את השינויים שלו כקובץ.
+msg_xtill_save_setup_file	שמירת קובץ הקמה
+msg_setup_needs_yes	חלק מהשינויים צריכים קודם את האישור הנפרד שלכם.
+msg_setup_wrong_shop	השינויים האלה נעשו עבור חנות אחרת.
+msg_setup_is_copy	הקובץ הזה הוא עותק של חנות לעזרה בהקמה. פתחו אותו כעותק הקמה במכשיר של מי שעוזר.
+msg_setup_undone_already	הייבוא הזה כבר בוטל.
+msg_setup_copy_no_bills	זהו עותק הקמה: הוא לא יכול להפיק חשבונות. שמרו את השינויים כקובץ ושלחו אותו לחנות.
+msg_setup_not_setup	זה לא קובץ הקמה של Khaynjo.
+msg_setup_unknown_kind	קובץ ההקמה הזה מכיל משהו ש-Khaynjo הזה לא מכיר. עדכנו קודם את האפליקציה.
+msg_setup_damaged	קובץ ההקמה הזה פגום או חלקי. בקשו אותו שוב.
+msg_setup_newer	קובץ ההקמה הזה נוצר בגרסה חדשה יותר של Khaynjo. עדכנו קודם את האפליקציה.
+msg_setup_not_fresh	בחנות הזו כבר יש חשבונות, לכן אי אפשר לטעון אותה כחנות חדשה.
+msg_xtill_undo_setup_import	ביטול ייבוא הקמה
+msg_setup_nothing_to_apply	אין מה להחיל

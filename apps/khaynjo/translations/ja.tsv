@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	このショップにはクラウドプランがない
 msg_cloud_restore_ended	このショップのクラウドプランは終了したため、データをダウンロードできなくなりました。クラウドショップで更新してから、もう一度お試しください。
 msg_cloud_restore_support_only	このショップのプランはサポートのみのため、クラウドにはデータが保存されていません。
 msg_cloud_restore_failed	ダウンロードが完了前に止まりました（{why}）。この端末には何も残しておらず、ショップのデータはクラウドに安全に保存されています。もう一度お試しください。
-msg_cloud_restore_done	ショップが Khaynjo クラウドから戻りました：{n} 件の変更をダウンロードしました。開くにはオーナー PIN を設定してください。
+msg_cloud_restore_done	ショップが Khaynjo クラウドから戻りました：{n} 件の変更をダウンロードしました。開くには、オーナー PIN を入力するか、新しい PIN を決めてください。
 msg_cloud_restore_other_device	このショップはまだ別の端末で開かれています。その端末が止まるまで、この端末は変更を受け取るだけです。
 msg_cloud_restore_downloading	Khaynjo クラウドからショップをダウンロードしています…
 msg_cloud_restore_has_books	このショップにはすでに独自の帳簿があるため、別のショップを復元できません。
@@ -2519,3 +2519,99 @@ settings_grp_devices	端末とデータ
 settings_grp_cloud	メッセージとクラウド
 settings_side_menu	サイドバー：表示する画面とその順番
 settings_side_menu_title	サイドバー
+act_setup_loaded	セットアップファイルを読み込みました
+act_setup_undone	セットアップの取り込みを元に戻しました
+setup_files_title	店舗セットアップファイル
+setup_files_help	サインインせずに店舗のセットアップを端末間で移せます：メニュー、価格、写真、テーブル、スタッフ（PINは含みません）、設定。伝票や支払いは含みません。
+setup_save_btn	店舗のセットアップをファイルに保存…
+setup_help_btn	セットアップ支援用のコピーを送る…
+setup_load_btn	セットアップファイルを読み込む…
+setup_undo_btn	最後のセットアップ取り込みを元に戻す
+setup_changes_btn	変更をファイルに保存…
+setup_open_copy	セットアップコピーを開く…
+setup_copy_banner	これは {shop} のセットアップコピーです。伝票は作れず、クラウドにも送られません。変更してからファイルに保存し、店舗に送ってください。
+setup_review_title	ファイルの変更内容を確認
+setup_review_from	{who} が {when} に作成。✓ 付き：{m} 件中 {n} 件の変更。
+setup_review_before	このファイルは以前ここで読み込まれています。
+setup_review_open_orders	未完了の注文があります：税率は注文を閉じた後に変わります。
+setup_review_tap	✓ 付きの行が適用されます：行をタップすると ✓ を付けたり外したりできます。? の行はどれのことか確認しています：タップして選んでください。
+setup_yes_off	⚠ 付きの変更（お金、税、権限）に同意するにはここをタップ
+setup_yes_on	✓ ⚠ 付きの変更（お金、税、権限）に同意しました
+setup_apply	✓ 付きの変更を適用（{n}）
+setup_line_add	追加
+setup_line_remove	削除
+setup_line_new	新規として追加
+setup_line_same	「{name}」と同じ
+setup_line_conflict	こちらでも変更あり：✓ を付けない限りこちらの内容が残ります
+setup_val_changed	変更あり
+setup_val_photo	新しい写真
+setup_val_empty	空
+setup_val_on	オン
+setup_val_off	オフ
+setup_applied	セットアップを読み込みました（{n} 件の変更）。元に戻すには：設定 → バックアップ → 最後のセットアップ取り込みを元に戻す。
+setup_saved	セットアップファイルを保存しました。
+setup_save_failed	セットアップファイルを保存できませんでした。
+setup_nothing	このファイルにこの店舗への変更はありません。
+setup_undone	セットアップの取り込みを元に戻しました：{n} 件を戻し、{k} 件はその後変更されたため残しました。
+setup_first_summary	{who} が用意した「{shop}」のセットアップを読み込みますか？この新しい店舗に {n} 件の変更を加えます：メニュー、テーブル、スタッフ、設定。スタッフの PIN は後であなたが渡します。
+setup_load_it	読み込む
+setup_copy_opened	{shop} のセットアップコピーを開きました。PIN を決めて変更し、設定 → バックアップ でファイルに保存してください。
+setup_copy_name	{shop}（セットアップコピー）
+setup_kind_unit	単位
+setup_kind_conversion	単位換算
+setup_kind_tax_rate	税率
+setup_kind_station	厨房ステーション
+setup_kind_category	カテゴリー
+setup_kind_area	エリア
+setup_kind_table	テーブル
+setup_kind_offer	特典
+setup_kind_dish	料理
+setup_kind_staff	スタッフ
+setup_kind_customer	顧客
+setup_kind_setting	店舗の設定
+setup_field_name	名前
+setup_field_price	価格
+setup_field_photo	写真
+setup_field_category	カテゴリー
+setup_field_station	厨房ステーション
+setup_field_tax	税
+setup_field_aliases	別名
+setup_field_available	提供可
+setup_field_role	役割
+setup_field_rights	権限
+setup_field_phone	電話
+setup_field_note	メモ
+setup_field_active	オン/オフ
+setup_field_recipe	レシピ
+setup_field_stock	在庫管理
+setup_field_order	並び順
+setup_field_area	エリア
+setup_field_rate	税率
+setup_field_details	詳細
+setup_set_bill	伝票の形式
+setup_set_kot	キッチン伝票
+setup_set_tax	税
+setup_set_pay	支払い
+setup_set_shop	店名とロゴ
+setup_set_screens	画面とサイドバー
+setup_set_other	その他の設定
+pin_hint_old_or_new	オーナー PIN がクラウドから戻りました：入力するか、新しい PIN を決めてください
+msg_setup_photo_damaged	セットアップファイル内の写真が壊れています。ファイルをもう一度もらってください。
+msg_setup_copy_no_tills	セットアップコピーには追加レジを作れません。
+msg_setup_copy_no_cloud	セットアップコピーはこの端末に残り、クラウドには送られません。
+msg_setup_open_orders	先に未完了の注文を終えてください：注文が開いている間は税率を変更できません。
+msg_xtill_load_setup_file	セットアップファイルの読み込み
+msg_setup_not_copy	変更をファイルに保存できるのはセットアップコピーだけです。
+msg_xtill_save_setup_file	セットアップファイルの保存
+msg_setup_needs_yes	一部の変更には、先に別途あなたの同意が必要です。
+msg_setup_wrong_shop	この変更は別の店舗向けに作られています。
+msg_setup_is_copy	このファイルはセットアップ支援用の店舗のコピーです。支援者の端末でセットアップコピーとして開いてください。
+msg_setup_undone_already	この取り込みはすでに元に戻されています。
+msg_setup_copy_no_bills	これはセットアップコピーです：伝票は作れません。変更をファイルに保存して店舗に送ってください。
+msg_setup_not_setup	これは Khaynjo のセットアップファイルではありません。
+msg_setup_unknown_kind	このセットアップファイルには、この Khaynjo が知らない内容が含まれています。先にアプリを更新してください。
+msg_setup_damaged	このセットアップファイルは壊れているか不完全です。もう一度もらってください。
+msg_setup_newer	このセットアップファイルは新しい Khaynjo で作られています。先にアプリを更新してください。
+msg_setup_not_fresh	この店舗にはすでに伝票があるため、新しい店舗として読み込めません。
+msg_xtill_undo_setup_import	セットアップ取り込みの取り消し
+msg_setup_nothing_to_apply	適用するものはありません

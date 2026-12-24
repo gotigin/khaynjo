@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	Ova trgovina nema paket u oblaku, pa oblak nema nikakv
 msg_cloud_restore_ended	Paket u oblaku ove trgovine je istekao, pa se njezini podaci više ne mogu preuzeti. Obnovite ga u trgovini u oblaku i pokušajte ponovno.
 msg_cloud_restore_support_only	Paket ove trgovine uključuje samo podršku, pa oblak nema nikakve njezine podatke.
 msg_cloud_restore_failed	Preuzimanje se zaustavilo prije kraja ({why}). Na ovom uređaju ništa nije zadržano, a podaci trgovine sigurni su u oblaku. Pokušajte ponovno.
-msg_cloud_restore_done	Trgovina se vratila iz Khaynjo Clouda: preuzeto promjena: {n}. Postavite PIN vlasnika da biste je otvorili.
+msg_cloud_restore_done	Trgovina se vratila iz Khaynjo Clouda: preuzeto promjena: {n}. Unesite svoj PIN vlasnika ili odaberite novi da biste je otvorili.
 msg_cloud_restore_other_device	Ova je trgovina još otvorena na drugom uređaju. Dok se taj uređaj ne zaustavi, ovaj samo prima njegove promjene.
 msg_cloud_restore_downloading	Preuzimanje trgovine iz Khaynjo Clouda…
 msg_cloud_restore_has_books	Ova trgovina ovdje već ima vlastite knjige, pa se u nju ne može vratiti druga trgovina.
@@ -2519,3 +2519,99 @@ settings_grp_devices	Uređaji i podaci
 settings_grp_cloud	Poruke i oblak
 settings_side_menu	Bočna traka: koji se zasloni prikazuju i njihov redoslijed
 settings_side_menu_title	Bočna traka
+act_setup_loaded	Datoteka postave učitana
+act_setup_undone	Uvoz postave poništen
+setup_files_title	Datoteka postave trgovine
+setup_files_help	Prenesite postavu trgovine s uređaja na uređaj bez prijave u nju: jelovnik, cijene, fotografije, stolovi, osoblje (nikad njihovi PIN-ovi) i postavke. Nikad računi ni plaćanja.
+setup_save_btn	Spremi postavu trgovine kao datoteku…
+setup_help_btn	Pošalji kopiju za pomoć s postavom…
+setup_load_btn	Učitaj datoteku postave…
+setup_undo_btn	Poništi zadnji uvoz postave
+setup_changes_btn	Spremi moje promjene kao datoteku…
+setup_open_copy	Otvori kopiju postave…
+setup_copy_banner	Ovo je kopija postave trgovine {shop}. Ne izdaje račune i nikad ne ide u oblak. Napravite promjene, zatim ih spremite kao datoteku i pošaljite je trgovini.
+setup_review_title	Provjerite što datoteka mijenja
+setup_review_from	Od: {who}, izrađeno {when}. Označeno ✓: {n} od {m} promjena.
+setup_review_before	Ova je datoteka već prije učitana ovdje.
+setup_review_open_orders	Neke su narudžbe otvorene: porezne stope mijenjaju se tek kad se one zatvore.
+setup_review_tap	Retci s ✓ bit će primijenjeni: dodirnite redak da mu dodate ili uklonite ✓. Redak s ? pita na što se misli: dodirnite ga da odaberete.
+setup_yes_off	Dodirnite ovdje da prihvatite promjene označene s ⚠ (novac, porezi, prava)
+setup_yes_on	✓ Prihvaćate promjene označene s ⚠ (novac, porezi, prava)
+setup_apply	Primijeni označene promjene ({n})
+setup_line_add	dodaj
+setup_line_remove	ukloni
+setup_line_new	dodaj kao novo
+setup_line_same	isto kao „{name}”
+setup_line_conflict	promijenjeno i ovdje: vaše ostaje ako ne označite ✓
+setup_val_changed	promijenjeno
+setup_val_photo	nova fotografija
+setup_val_empty	prazno
+setup_val_on	uključeno
+setup_val_off	isključeno
+setup_applied	Postava učitana (promjena: {n}). Za poništavanje: Postavke → Sigurnosna kopija → Poništi zadnji uvoz postave.
+setup_saved	Datoteka postave spremljena.
+setup_save_failed	Datoteku postave nije moguće spremiti.
+setup_nothing	Ništa u ovoj datoteci ne mijenja ovu trgovinu.
+setup_undone	Uvoz postave poništen: vraćeno {n}, zadržano {k} jer su se u međuvremenu promijenile.
+setup_first_summary	Učitati postavu trgovine „{shop}” koju je pripremio/la {who}? Napravit će {n} promjena u ovoj novoj trgovini: jelovnik, stolovi, osoblje i postavke. Osoblje će PIN-ove kasnije dobiti od vas.
+setup_load_it	Učitaj
+setup_copy_opened	Kopija postave trgovine {shop} otvorena. Odaberite PIN za nju, napravite promjene, zatim ih spremite kao datoteku u Postavke → Sigurnosna kopija.
+setup_copy_name	{shop} (kopija postave)
+setup_kind_unit	Jedinica
+setup_kind_conversion	Pretvorba jedinica
+setup_kind_tax_rate	Porezna stopa
+setup_kind_station	Kuhinjska stanica
+setup_kind_category	Kategorija
+setup_kind_area	Prostor
+setup_kind_table	Stol
+setup_kind_offer	Ponuda
+setup_kind_dish	Jelo
+setup_kind_staff	Osoblje
+setup_kind_customer	Kupac
+setup_kind_setting	Postavka trgovine
+setup_field_name	naziv
+setup_field_price	cijena
+setup_field_photo	fotografija
+setup_field_category	kategorija
+setup_field_station	kuhinjska stanica
+setup_field_tax	porez
+setup_field_aliases	drugi nazivi
+setup_field_available	dostupno
+setup_field_role	uloga
+setup_field_rights	prava
+setup_field_phone	telefon
+setup_field_note	napomena
+setup_field_active	uključeno ili isključeno
+setup_field_recipe	recept
+setup_field_stock	praćenje zaliha
+setup_field_order	redoslijed
+setup_field_area	prostor
+setup_field_rate	stopa
+setup_field_details	pojedinosti
+setup_set_bill	izgled računa
+setup_set_kot	kuhinjski listići
+setup_set_tax	porez
+setup_set_pay	plaćanja
+setup_set_shop	naziv i logotip trgovine
+setup_set_screens	zasloni i bočna traka
+setup_set_other	ostale postavke
+pin_hint_old_or_new	Vaš PIN vlasnika vratio se iz oblaka: unesite ga ili odaberite novi
+msg_setup_photo_damaged	Fotografija u datoteci postave je oštećena. Zatražite datoteku ponovno.
+msg_setup_copy_no_tills	Kopija postave ne može imati dodatne blagajne.
+msg_setup_copy_no_cloud	Kopija postave ostaje na ovom uređaju i nikad ne ide u oblak.
+msg_setup_open_orders	Najprije završite otvorene narudžbe: porezne stope ne mogu se mijenjati dok su narudžbe otvorene.
+msg_xtill_load_setup_file	Učitavanje datoteke postave
+msg_setup_not_copy	Samo kopija postave može spremiti svoje promjene kao datoteku.
+msg_xtill_save_setup_file	Spremanje datoteke postave
+msg_setup_needs_yes	Neke promjene najprije trebaju vaš zaseban pristanak.
+msg_setup_wrong_shop	Ove su promjene napravljene za drugu trgovinu.
+msg_setup_is_copy	Ova datoteka je kopija trgovine za pomoć s postavom. Otvorite je kao kopiju postave na uređaju osobe koja pomaže.
+msg_setup_undone_already	Ovaj je uvoz već poništen.
+msg_setup_copy_no_bills	Ovo je kopija postave: ne može izdavati račune. Spremite promjene kao datoteku i pošaljite je trgovini.
+msg_setup_not_setup	Ovo nije Khaynjo datoteka postave.
+msg_setup_unknown_kind	Ova datoteka postave sadrži nešto što ovaj Khaynjo ne poznaje. Najprije ažurirajte aplikaciju.
+msg_setup_damaged	Ova datoteka postave je oštećena ili nepotpuna. Zatražite je ponovno.
+msg_setup_newer	Ovu datoteku postave izradio je noviji Khaynjo. Najprije ažurirajte aplikaciju.
+msg_setup_not_fresh	Ova trgovina već ima račune pa se ne može učitati kao nova trgovina.
+msg_xtill_undo_setup_import	Poništavanje uvoza postave
+msg_setup_nothing_to_apply	Nema ništa za primijeniti

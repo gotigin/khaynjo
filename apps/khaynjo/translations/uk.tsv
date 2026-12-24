@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	У цього магазину немає хмарно
 msg_cloud_restore_ended	Хмарний тариф цього магазину закінчився, тож його дані більше не можна завантажити. Продовжте його в хмарному магазині й спробуйте ще раз.
 msg_cloud_restore_support_only	Тариф цього магазину містить лише підтримку, тож у хмарі немає його даних.
 msg_cloud_restore_failed	Завантаження зупинилося, не завершившись ({why}). На цьому пристрої нічого не збережено, а дані магазину в безпеці в хмарі. Спробуйте ще раз.
-msg_cloud_restore_done	Магазин повернувся з Khaynjo Cloud: завантажено змін: {n}. Задайте PIN власника, щоб відкрити його.
+msg_cloud_restore_done	Крамниця повернулася з Khaynjo Cloud: завантажено змін: {n}. Щоб відкрити її, введіть свій PIN власника або виберіть новий.
 msg_cloud_restore_other_device	Цей магазин ще відкритий на іншому пристрої. Доки той пристрій не зупиниться, цей лише отримує його зміни.
 msg_cloud_restore_downloading	Завантаження магазину з Khaynjo Cloud…
 msg_cloud_restore_has_books	Цей магазин уже має тут власні облікові книги, тож відновити в нього інший магазин не можна.
@@ -2519,3 +2519,99 @@ settings_grp_devices	Пристрої та дані
 settings_grp_cloud	Повідомлення та хмара
 settings_side_menu	Бічна панель: які екрани показувати та їх порядок
 settings_side_menu_title	Бічна панель
+act_setup_loaded	Файл налаштування завантажено
+act_setup_undone	Імпорт налаштування скасовано
+setup_files_title	Файл налаштування крамниці
+setup_files_help	Переносьте налаштування крамниці між пристроями без входу в неї: меню, ціни, фото, столи, персонал (ніколи їхні PIN) і налаштування. Ніколи рахунки чи оплати.
+setup_save_btn	Зберегти налаштування крамниці як файл…
+setup_help_btn	Надіслати копію для допомоги з налаштуванням…
+setup_load_btn	Завантажити файл налаштування…
+setup_undo_btn	Скасувати останній імпорт налаштування
+setup_changes_btn	Зберегти мої зміни як файл…
+setup_open_copy	Відкрити копію налаштування…
+setup_copy_banner	Це копія налаштування крамниці {shop}. Вона не приймає рахунків і ніколи не потрапляє в хмару. Внесіть зміни, потім збережіть їх як файл і надішліть його крамниці.
+setup_review_title	Перевірте, що змінює файл
+setup_review_from	Від {who}, створено {when}. Позначено ✓: {n} з {m} змін.
+setup_review_before	Цей файл уже завантажували тут раніше.
+setup_review_open_orders	Деякі замовлення відкриті: ставки податку зміняться лише після їх закриття.
+setup_review_tap	Рядки з ✓ буде застосовано: торкніться рядка, щоб додати або зняти ✓. Рядок із ? питає, що мається на увазі: торкніться, щоб вибрати.
+setup_yes_off	Торкніться тут, щоб погодитися зі змінами, позначеними ⚠ (гроші, податки, права)
+setup_yes_on	✓ Ви погоджуєтеся зі змінами, позначеними ⚠ (гроші, податки, права)
+setup_apply	Застосувати позначені зміни ({n})
+setup_line_add	додати
+setup_line_remove	прибрати
+setup_line_new	додати як нове
+setup_line_same	те саме, що «{name}»
+setup_line_conflict	тут теж змінено: ваше лишається, якщо не позначите ✓
+setup_val_changed	змінено
+setup_val_photo	нове фото
+setup_val_empty	порожньо
+setup_val_on	увімк.
+setup_val_off	вимк.
+setup_applied	Налаштування завантажено (змін: {n}). Щоб скасувати: Налаштування → Резервна копія → Скасувати останній імпорт налаштування.
+setup_saved	Файл налаштування збережено.
+setup_save_failed	Не вдалося зберегти файл налаштування.
+setup_nothing	Цей файл нічого не змінює в цій крамниці.
+setup_undone	Імпорт налаштування скасовано: повернуто {n}, залишено {k}, бо їх відтоді змінили.
+setup_first_summary	Завантажити налаштування «{shop}», підготовлене {who}? Змін у цій новій крамниці: {n} (меню, столи, персонал і налаштування). Персонал отримає свої PIN від вас пізніше.
+setup_load_it	Завантажити
+setup_copy_opened	Копію налаштування {shop} відкрито. Виберіть для неї PIN, внесіть зміни, потім збережіть їх як файл у Налаштування → Резервна копія.
+setup_copy_name	{shop} (копія налаштування)
+setup_kind_unit	Одиниця
+setup_kind_conversion	Перерахунок одиниць
+setup_kind_tax_rate	Ставка податку
+setup_kind_station	Кухонна станція
+setup_kind_category	Категорія
+setup_kind_area	Зона
+setup_kind_table	Стіл
+setup_kind_offer	Пропозиція
+setup_kind_dish	Страва
+setup_kind_staff	Персонал
+setup_kind_customer	Клієнт
+setup_kind_setting	Налаштування крамниці
+setup_field_name	назва
+setup_field_price	ціна
+setup_field_photo	фото
+setup_field_category	категорія
+setup_field_station	кухонна станція
+setup_field_tax	податок
+setup_field_aliases	інші назви
+setup_field_available	у наявності
+setup_field_role	роль
+setup_field_rights	права
+setup_field_phone	телефон
+setup_field_note	примітка
+setup_field_active	увімк. чи вимк.
+setup_field_recipe	рецепт
+setup_field_stock	облік запасів
+setup_field_order	порядок
+setup_field_area	зона
+setup_field_rate	ставка
+setup_field_details	деталі
+setup_set_bill	формат рахунку
+setup_set_kot	кухонні чеки
+setup_set_tax	податок
+setup_set_pay	оплати
+setup_set_shop	назва й логотип крамниці
+setup_set_screens	екрани й бічна панель
+setup_set_other	інші налаштування
+pin_hint_old_or_new	Ваш PIN власника повернувся з хмари: введіть його або виберіть новий
+msg_setup_photo_damaged	Фото у файлі налаштування пошкоджене. Попросіть файл ще раз.
+msg_setup_copy_no_tills	Копія налаштування не може мати додаткових кас.
+msg_setup_copy_no_cloud	Копія налаштування лишається на цьому пристрої й ніколи не потрапляє в хмару.
+msg_setup_open_orders	Спершу закрийте відкриті замовлення: ставки податку не можна змінити, поки є відкриті замовлення.
+msg_xtill_load_setup_file	Завантажити файл налаштування
+msg_setup_not_copy	Лише копія налаштування може зберегти свої зміни як файл.
+msg_xtill_save_setup_file	Зберегти файл налаштування
+msg_setup_needs_yes	Деякі зміни спершу потребують вашої окремої згоди.
+msg_setup_wrong_shop	Ці зміни зроблено для іншої крамниці.
+msg_setup_is_copy	Цей файл — копія крамниці для допомоги з налаштуванням. Відкрийте його як копію налаштування на пристрої помічника.
+msg_setup_undone_already	Цей імпорт уже скасовано.
+msg_setup_copy_no_bills	Це копія налаштування: вона не може приймати рахунки. Збережіть зміни як файл і надішліть його крамниці.
+msg_setup_not_setup	Це не файл налаштування Khaynjo.
+msg_setup_unknown_kind	Цей файл налаштування містить те, чого цей Khaynjo не знає. Спершу оновіть застосунок.
+msg_setup_damaged	Цей файл налаштування пошкоджений або неповний. Попросіть його ще раз.
+msg_setup_newer	Цей файл налаштування створено новішим Khaynjo. Спершу оновіть застосунок.
+msg_setup_not_fresh	У цій крамниці вже є рахунки, тож її не можна завантажити як нову.
+msg_xtill_undo_setup_import	Скасувати імпорт налаштування
+msg_setup_nothing_to_apply	Нічого застосовувати

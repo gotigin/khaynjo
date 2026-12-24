@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	此店鋪沒有雲端方案，因此雲端沒有保存
 msg_cloud_restore_ended	此店鋪的雲端方案已結束，因此無法再下載它的資料。請在雲端商店續費後重試。
 msg_cloud_restore_support_only	此店鋪的方案僅含支援服務，因此雲端沒有保存它的任何資料。
 msg_cloud_restore_failed	下載在完成前中斷了（{why}）。此裝置上沒有保留任何內容，店鋪資料在雲端安全無虞。請重試。
-msg_cloud_restore_done	店鋪已從 Khaynjo 雲端還原：已下載 {n} 項變更。請設定店主 PIN 後開啟。
+msg_cloud_restore_done	店鋪已從 Khaynjo 雲端還原：已下載 {n} 項變更。請輸入您的店主 PIN，或選擇新的 PIN，以開啟店鋪。
 msg_cloud_restore_other_device	此店鋪仍在另一台裝置上開啟。在那台裝置停止之前，此裝置只接收它的變更。
 msg_cloud_restore_downloading	正在從 Khaynjo 雲端下載店鋪…
 msg_cloud_restore_has_books	此店鋪在這裡已有自己的帳簿，因此不能把另一家店鋪還原到其中。
@@ -2519,3 +2519,99 @@ settings_grp_devices	裝置與資料
 settings_grp_cloud	訊息與雲端
 settings_side_menu	側邊欄：顯示哪些畫面及其順序
 settings_side_menu_title	側邊欄
+act_setup_loaded	已載入設置檔案
+act_setup_undone	已撤銷設置匯入
+setup_files_title	店鋪設置檔案
+setup_files_help	無需登入即可在設備之間轉移店鋪的設置：菜單、價格、照片、桌臺、員工（絕不含他們的 PIN）和設置。絕不包含帳單或付款。
+setup_save_btn	將店鋪設置存為檔案…
+setup_help_btn	發送副本以獲得設置協助…
+setup_load_btn	載入設置檔案…
+setup_undo_btn	撤銷上一次設置匯入
+setup_changes_btn	將我的變更存為檔案…
+setup_open_copy	開啟設置副本…
+setup_copy_banner	這是 {shop} 的設置副本。它不能開帳單，也絕不會上傳到雲端。請完成變更，然後存為檔案並發送給店鋪。
+setup_review_title	檢查檔案會變更什麼
+setup_review_from	來自 {who}，建立於 {when}。已標記 ✓：{m} 項變更中的 {n} 項。
+setup_review_before	此檔案之前已在這裡載入過。
+setup_review_open_orders	有些訂單尚未結束：稅率要等這些訂單結束後才會變更。
+setup_review_tap	帶 ✓ 的行將被套用：點按一行即可加上或移除它的 ✓。帶 ? 的行在詢問指的是哪一個：點按它進行選擇。
+setup_yes_off	點按此處，同意標記 ⚠ 的變更（金錢、稅、權限）
+setup_yes_on	✓ 您已同意標記 ⚠ 的變更（金錢、稅、權限）
+setup_apply	套用已標記的變更（{n}）
+setup_line_add	新增
+setup_line_remove	移除
+setup_line_new	作為新項目新增
+setup_line_same	與「{name}」相同
+setup_line_conflict	這裡也有變更：除非您標記 ✓，否則保留您的版本
+setup_val_changed	已變更
+setup_val_photo	新照片
+setup_val_empty	空
+setup_val_on	開
+setup_val_off	關
+setup_applied	設置已載入（{n} 項變更）。如需撤銷：設置 → 備份 → 撤銷上一次設置匯入。
+setup_saved	設置檔案已儲存。
+setup_save_failed	無法儲存設置檔案。
+setup_nothing	此檔案中沒有任何內容會變更這家店鋪。
+setup_undone	已撤銷設置匯入：{n} 項已還原，{k} 項因之後有變更而保留。
+setup_first_summary	要載入由 {who} 準備的「{shop}」設置嗎？它會在這家新店鋪中進行 {n} 項變更：菜單、桌臺、員工和設置。員工的 PIN 稍後由您提供。
+setup_load_it	載入
+setup_copy_opened	已開啟 {shop} 的設置副本。請為它選擇一個 PIN，完成變更，然後在 設置 → 備份 中存為檔案。
+setup_copy_name	{shop}（設置副本）
+setup_kind_unit	單位
+setup_kind_conversion	單位換算
+setup_kind_tax_rate	稅率
+setup_kind_station	廚房工位
+setup_kind_category	分類
+setup_kind_area	區域
+setup_kind_table	桌臺
+setup_kind_offer	優惠
+setup_kind_dish	菜品
+setup_kind_staff	員工
+setup_kind_customer	顧客
+setup_kind_setting	店鋪設置
+setup_field_name	名稱
+setup_field_price	價格
+setup_field_photo	照片
+setup_field_category	分類
+setup_field_station	廚房工位
+setup_field_tax	稅
+setup_field_aliases	別名
+setup_field_available	可供應
+setup_field_role	角色
+setup_field_rights	權限
+setup_field_phone	電話
+setup_field_note	備註
+setup_field_active	開或關
+setup_field_recipe	配方
+setup_field_stock	庫存追蹤
+setup_field_order	排序
+setup_field_area	區域
+setup_field_rate	稅率
+setup_field_details	詳情
+setup_set_bill	帳單格式
+setup_set_kot	廚房單
+setup_set_tax	稅
+setup_set_pay	付款
+setup_set_shop	店名和標誌
+setup_set_screens	畫面和側邊欄
+setup_set_other	其他設置
+pin_hint_old_or_new	您的店主 PIN 已從雲端恢復：請輸入它，或選擇新的 PIN
+msg_setup_photo_damaged	設置檔案中的一張照片已損壞。請重新索取檔案。
+msg_setup_copy_no_tills	設置副本不能有額外櫃檯。
+msg_setup_copy_no_cloud	設置副本只保留在此設備上，絕不會上傳到雲端。
+msg_setup_open_orders	請先結束未結訂單：有未結訂單時無法變更稅率。
+msg_xtill_load_setup_file	載入設置檔案
+msg_setup_not_copy	只有設置副本才能將其變更存為檔案。
+msg_xtill_save_setup_file	儲存設置檔案
+msg_setup_needs_yes	有些變更需要您先單獨同意。
+msg_setup_wrong_shop	這些變更是為另一家店鋪做的。
+msg_setup_is_copy	此檔案是店鋪用於設置協助的副本。請在協助者的設備上以設置副本開啟。
+msg_setup_undone_already	此匯入已被撤銷過。
+msg_setup_copy_no_bills	這是設置副本：不能開帳單。請將變更存為檔案並發送給店鋪。
+msg_setup_not_setup	這不是 Khaynjo 設置檔案。
+msg_setup_unknown_kind	此設置檔案包含這個 Khaynjo 不認識的內容。請先更新應用程式。
+msg_setup_damaged	此設置檔案已損壞或不完整。請重新索取。
+msg_setup_newer	此設置檔案由較新版本的 Khaynjo 建立。請先更新應用程式。
+msg_setup_not_fresh	這家店鋪已有帳單，因此無法作為新店鋪載入。
+msg_xtill_undo_setup_import	撤銷設置匯入
+msg_setup_nothing_to_apply	沒有可套用的內容

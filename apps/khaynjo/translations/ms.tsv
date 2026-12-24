@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	Kedai ini tiada pelan awan, jadi awan tidak menyimpan 
 msg_cloud_restore_ended	Pelan awan kedai ini telah tamat, jadi datanya tidak boleh dimuat turun lagi. Perbaharuinya di Kedai awan, kemudian cuba lagi.
 msg_cloud_restore_support_only	Pelan kedai ini hanya untuk sokongan, jadi awan tidak menyimpan sebarang datanya.
 msg_cloud_restore_failed	Muat turun terhenti sebelum selesai ({why}). Tiada apa-apa disimpan pada peranti ini dan data kedai selamat dalam awan. Cuba lagi.
-msg_cloud_restore_done	Kedai sudah kembali daripada Khaynjo Cloud: {n} perubahan dimuat turun. Tetapkan PIN Pemilik untuk membukanya.
+msg_cloud_restore_done	Kedai sudah kembali daripada Khaynjo Cloud: {n} perubahan dimuat turun. Masukkan PIN Pemilik anda, atau pilih yang baharu, untuk membukanya.
 msg_cloud_restore_other_device	Kedai ini masih dibuka pada peranti lain. Sehingga peranti itu berhenti, peranti ini hanya menerima perubahannya.
 msg_cloud_restore_downloading	Memuat turun kedai daripada Khaynjo Cloud…
 msg_cloud_restore_has_books	Kedai ini sudah ada buku akaunnya sendiri di sini, jadi kedai lain tidak boleh dipulihkan ke dalamnya.
@@ -2519,3 +2519,99 @@ settings_grp_devices	Peranti & data
 settings_grp_cloud	Mesej & awan
 settings_side_menu	Bar sisi: skrin yang dipaparkan, dan susunannya
 settings_side_menu_title	Bar sisi
+act_setup_loaded	Fail persediaan dimuatkan
+act_setup_undone	Import persediaan dibatalkan
+setup_files_title	Fail persediaan kedai
+setup_files_help	Pindahkan persediaan kedai antara peranti tanpa log masuk: menu, harga, foto, meja, kakitangan (tanpa PIN mereka) dan tetapan. Tidak termasuk bil atau bayaran.
+setup_save_btn	Simpan persediaan kedai sebagai fail…
+setup_help_btn	Hantar salinan untuk bantuan persediaan…
+setup_load_btn	Muatkan fail persediaan…
+setup_undo_btn	Buat asal import persediaan terakhir
+setup_changes_btn	Simpan perubahan saya sebagai fail…
+setup_open_copy	Buka salinan persediaan…
+setup_copy_banner	Ini salinan persediaan {shop}. Ia tidak menerima bil dan tidak pernah ke awan. Buat perubahan, kemudian simpan sebagai fail dan hantar ke kedai.
+setup_review_title	Semak perkara yang diubah oleh fail
+setup_review_from	Daripada {who}, dibuat {when}. Ditanda ✓: {n} daripada {m} perubahan.
+setup_review_before	Fail ini pernah dimuatkan di sini sebelum ini.
+setup_review_open_orders	Ada pesanan yang masih terbuka: kadar cukai hanya berubah selepas pesanan itu ditutup.
+setup_review_tap	Baris bertanda ✓ akan digunakan: ketik baris untuk menambah atau membuang ✓. Baris bertanda ? bertanya yang mana satu dimaksudkan: ketik untuk memilih.
+setup_yes_off	Ketik di sini untuk bersetuju dengan perubahan bertanda ⚠ (wang, cukai, hak)
+setup_yes_on	✓ Anda bersetuju dengan perubahan bertanda ⚠ (wang, cukai, hak)
+setup_apply	Gunakan perubahan yang ditanda ({n})
+setup_line_add	tambah
+setup_line_remove	buang
+setup_line_new	tambah sebagai baharu
+setup_line_same	sama seperti “{name}”
+setup_line_conflict	turut diubah di sini: milik anda kekal melainkan anda tanda ✓
+setup_val_changed	diubah
+setup_val_photo	foto baharu
+setup_val_empty	kosong
+setup_val_on	hidup
+setup_val_off	mati
+setup_applied	Persediaan dimuatkan ({n} perubahan). Untuk membatalkannya: Tetapan → Sandaran → Buat asal import persediaan terakhir.
+setup_saved	Fail persediaan disimpan.
+setup_save_failed	Tidak dapat menyimpan fail persediaan.
+setup_nothing	Tiada apa-apa dalam fail ini yang mengubah kedai ini.
+setup_undone	Import persediaan dibatalkan: {n} dipulihkan, {k} dikekalkan kerana telah berubah sejak itu.
+setup_first_summary	Muatkan persediaan “{shop}” yang disediakan oleh {who}? Ia membuat {n} perubahan dalam kedai baharu ini: menu, meja, kakitangan dan tetapan. Kakitangan akan mendapat PIN mereka daripada anda kemudian.
+setup_load_it	Muatkan
+setup_copy_opened	Salinan persediaan {shop} dibuka. Pilih PIN untuknya, buat perubahan, kemudian simpan sebagai fail dalam Tetapan → Sandaran.
+setup_copy_name	{shop} (salinan persediaan)
+setup_kind_unit	Unit
+setup_kind_conversion	Penukaran unit
+setup_kind_tax_rate	Kadar cukai
+setup_kind_station	Stesen dapur
+setup_kind_category	Kategori
+setup_kind_area	Kawasan
+setup_kind_table	Meja
+setup_kind_offer	Tawaran
+setup_kind_dish	Hidangan
+setup_kind_staff	Kakitangan
+setup_kind_customer	Pelanggan
+setup_kind_setting	Tetapan kedai
+setup_field_name	nama
+setup_field_price	harga
+setup_field_photo	foto
+setup_field_category	kategori
+setup_field_station	stesen dapur
+setup_field_tax	cukai
+setup_field_aliases	nama lain
+setup_field_available	tersedia
+setup_field_role	peranan
+setup_field_rights	hak
+setup_field_phone	telefon
+setup_field_note	nota
+setup_field_active	hidup atau mati
+setup_field_recipe	resipi
+setup_field_stock	jejak stok
+setup_field_order	susunan
+setup_field_area	kawasan
+setup_field_rate	kadar
+setup_field_details	butiran
+setup_set_bill	format bil
+setup_set_kot	tiket dapur
+setup_set_tax	cukai
+setup_set_pay	bayaran
+setup_set_shop	nama dan logo kedai
+setup_set_screens	skrin dan bar sisi
+setup_set_other	tetapan lain
+pin_hint_old_or_new	PIN Pemilik anda kembali daripada awan: masukkannya, atau pilih yang baharu
+msg_setup_photo_damaged	Satu foto dalam fail persediaan rosak. Minta fail itu sekali lagi.
+msg_setup_copy_no_tills	Salinan persediaan tidak boleh ada kaunter tambahan.
+msg_setup_copy_no_cloud	Salinan persediaan kekal pada peranti ini dan tidak pernah ke awan.
+msg_setup_open_orders	Selesaikan pesanan terbuka dahulu: kadar cukai tidak boleh berubah semasa ada pesanan terbuka.
+msg_xtill_load_setup_file	Muatkan fail persediaan
+msg_setup_not_copy	Hanya salinan persediaan boleh menyimpan perubahannya sebagai fail.
+msg_xtill_save_setup_file	Simpan fail persediaan
+msg_setup_needs_yes	Sesetengah perubahan memerlukan persetujuan berasingan anda dahulu.
+msg_setup_wrong_shop	Perubahan ini dibuat untuk kedai lain.
+msg_setup_is_copy	Fail ini ialah salinan kedai untuk bantuan persediaan. Bukanya sebagai salinan persediaan pada peranti pembantu.
+msg_setup_undone_already	Import ini sudah dibatalkan.
+msg_setup_copy_no_bills	Ini salinan persediaan: ia tidak boleh menerima bil. Simpan perubahan anda sebagai fail dan hantar ke kedai.
+msg_setup_not_setup	Ini bukan fail persediaan Khaynjo.
+msg_setup_unknown_kind	Fail persediaan ini mengandungi sesuatu yang tidak dikenali oleh Khaynjo ini. Kemas kini aplikasi dahulu.
+msg_setup_damaged	Fail persediaan ini rosak atau tidak lengkap. Minta sekali lagi.
+msg_setup_newer	Fail persediaan ini dibuat oleh Khaynjo yang lebih baharu. Kemas kini aplikasi dahulu.
+msg_setup_not_fresh	Kedai ini sudah ada bil, jadi ia tidak boleh dimuatkan sebagai kedai baharu.
+msg_xtill_undo_setup_import	Buat asal import persediaan
+msg_setup_nothing_to_apply	Tiada apa untuk digunakan
