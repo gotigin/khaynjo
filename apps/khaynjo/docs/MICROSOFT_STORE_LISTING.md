@@ -16,7 +16,7 @@ their own payments, so this one may say where to buy a cloud year
 Restaurant Business Management System
 ```
 
-## Description (≤10,000 characters, 3759 now)
+## Description (≤10,000 characters, 3778 now)
 
 ```
 Khaynjo is a restaurant operating system for dine-in restaurants, cafés, QSRs, counter shops, bakeries and cloud kitchens — built so lunch and dinner keep moving when the internet does not.
@@ -39,7 +39,7 @@ BILLS ON WHATSAPP AND SMS
 • Tick WhatsApp or SMS at the counter; each till remembers your last choice
 • WhatsApp bills go as a full-page PDF in their own format, from your shop’s own WhatsApp Business number (with Khaynjo Cloud)
 • SMS bills: a short text you write, sent by an Android phone on your Wi‑Fi with its own SIM; see how many SMS each bill uses
-• A customer who says no is never messaged
+• A customer who says no to WhatsApp bills is never sent one
 
 FLOOR & TABLES
 • Colour table tiles by area (AC, garden, parcel…) — time and running amount at a glance

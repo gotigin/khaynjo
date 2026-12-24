@@ -45,7 +45,7 @@ BILLS ON WHATSAPP AND SMS
 • Tick WhatsApp or SMS at the counter; each till remembers your last choice
 • WhatsApp bills go as a full-page PDF in their own format, from your shop’s own WhatsApp Business number (with Khaynjo Cloud)
 • SMS bills: a short text you write, sent by an Android phone on your Wi‑Fi with its own SIM; see how many SMS each bill uses
-• A customer who says no is never messaged
+• A customer who says no to WhatsApp bills is never sent one
 
 FLOOR & TABLES
 • Colour table tiles by area (AC, garden, parcel…) — time and running amount at a glance
