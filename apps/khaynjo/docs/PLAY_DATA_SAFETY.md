@@ -19,9 +19,11 @@ The app lets people **create** a Khaynjo account (email and password,
 `accounts:signUp`), so Play requires both a way to delete the account
 **inside the app** and a **web link** where deletion can be asked for
 (Play policy answer 13327111). Neither exists today: only "Delete cloud
-shop" (Settings → Backup → Cloud copy). Waiting on the owner's choice of
-what deletion removes; then it is built in the app, on khaynjo.com/account
-and in the cloud. Until then the answer to "Can users request that their
+shop" (Settings → Backup → Cloud copy). Decided (owner, 2026-12-24):
+deleting starts a 30-day period in which the account can be restored, then
+it is deleted for good; only payment and paid-year records are kept (tax
+and restoring a paid year). Being built in the app, on khaynjo.com/account
+and in the cloud; update this page from what it ships. Until then the answer to "Can users request that their
 data is deleted?" cannot honestly be Yes, and the deletion URL field has
 nothing to point at.
 
