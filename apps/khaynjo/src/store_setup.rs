@@ -383,6 +383,8 @@ impl SetupPlan {
 /// What a setup copy refuses (English; `msg_*` keys translate them).
 pub const MSG_COPY_NO_BILLS: &str = "This is a setup copy: it can't take bills. Save your changes as a file and send it to the shop.";
 pub const MSG_COPY_NO_TILLS: &str = "A setup copy can't have extra tills.";
+pub const MSG_UNKNOWN_KIND: &str = "This setup file holds something this Khaynjo does not know. Update the app first.";
+pub const MSG_PHOTO_DAMAGED: &str = "A photo in the setup file is damaged. Ask for the file again.";
 pub const MSG_COPY_NO_CLOUD: &str = "A setup copy stays on this device and never goes to the cloud.";
 
 /// Why a file may not load here (English; `msg_*` keys translate them).
@@ -1203,7 +1205,7 @@ impl Store {
         sensitive_yes: bool,
         actor: &StaffMember,
     ) -> Result<(String, usize), String> {
-        self.assert_server_writer("Load a setup")?;
+        self.assert_server_writer("Load a setup file")?;
         self.ensure_setup_schema()?;
         let chosen: Vec<&SetupChange> = plan
             .changes
@@ -1264,7 +1266,7 @@ impl Store {
             for c in starters {
                 let pr = &plan.records[c.record];
                 let RecordTarget::Existing(here) = &pr.target else { continue };
-                let spec = spec(&pr.kind).ok_or("unknown kind")?;
+                let spec = spec(&pr.kind).ok_or(MSG_UNKNOWN_KIND)?;
                 if let Some(w) = self.remove_setup_row(spec, here)? {
                     written.push(w);
                 }
@@ -1275,7 +1277,7 @@ impl Store {
             for c in adds {
                 let pr = &plan.records[c.record];
                 let Some(rec) = records.get(&(pr.kind.clone(), pr.file_id.clone())) else { continue };
-                let spec = spec(&pr.kind).ok_or("unknown kind")?;
+                let spec = spec(&pr.kind).ok_or(MSG_UNKNOWN_KIND)?;
                 let id = self.add_setup_row(spec, file, rec, &map, &branch)?;
                 if spec.kind == "dish" {
                     dishes_touched.push(id.clone());
@@ -1319,7 +1321,7 @@ impl Store {
                     });
                     continue;
                 }
-                let spec = spec(&pr.kind).ok_or("unknown kind")?;
+                let spec = spec(&pr.kind).ok_or(MSG_UNKNOWN_KIND)?;
                 if spec.kind == "dish" && field == DISH_RECIPE {
                     let old = self.recipe_value(here)?;
                     self.write_recipe(here, &value)?;
@@ -1391,7 +1393,7 @@ impl Store {
             {
                 let pr = &plan.records[c.record];
                 let RecordTarget::Existing(here) = &pr.target else { continue };
-                let spec = spec(&pr.kind).ok_or("unknown kind")?;
+                let spec = spec(&pr.kind).ok_or(MSG_UNKNOWN_KIND)?;
                 if let Some(w) = self.remove_setup_row(spec, here)? {
                     if spec.kind == "dish" {
                         dishes_touched.push(here.clone());
@@ -1607,7 +1609,7 @@ impl Store {
         if value.trim().is_empty() {
             return Ok(String::new());
         }
-        let bytes = file.photo_bytes(value).ok_or("A photo in the setup file is damaged")?;
+        let bytes = file.photo_bytes(value).ok_or(MSG_PHOTO_DAMAGED)?;
         let sha = value.trim_start_matches(PHOTO_PREFIX);
         let stem: String = owner_id
             .chars()
@@ -1679,7 +1681,7 @@ impl Store {
     /// since (those stay as they are and are listed). Sales made after the
     /// import are never touched: undo is field by field, not a restore.
     pub fn undo_setup_import(&self, import_id: &str, actor: &StaffMember) -> Result<UndoReport, String> {
-        self.assert_server_writer("Undo a setup")?;
+        self.assert_server_writer("Undo a setup import")?;
         self.ensure_setup_schema()?;
         let (json, undone): (String, Option<String>) = self
             .conn

@@ -40,7 +40,7 @@ pub const MSG_SUPPORT_ONLY: &str = "This shop's plan is support only, so the clo
 /// The download stopped part-way (`msg_cloud_restore_failed`).
 pub const MSG_FAILED: &str = "The download stopped before it finished ({why}). Nothing was kept on this device and the shop's data is safe in the cloud. Try again.";
 /// Restored (`msg_cloud_restore_done`).
-pub const MSG_DONE: &str = "The shop is back from Khaynjo Cloud: {n} change(s) downloaded. Set an Owner PIN to open it.";
+pub const MSG_DONE: &str = "The shop is back from Khaynjo Cloud: {n} change(s) downloaded. Enter your Owner PIN, or choose a new one, to open it.";
 /// Restored while another device still writes to the shop
 /// (`msg_cloud_restore_other_device`).
 pub const MSG_OTHER_DEVICE: &str = "This shop is still open on another device. Until that device stops, this one only receives its changes.";
@@ -814,10 +814,14 @@ mod local_cloud_tests {
         //    it. No cloud year yet: the shop syncs nothing, keeps it all.
         let first = crate::test_dirs::run_root().join(format!("setupfile-first-{n}"));
         let (_info, shop) = local_servers::create_local_server(&first, "Rajdhani").unwrap();
-        let owner = shop.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
         let plan = shop.plan_setup(&file, &HashMap::new(), true).unwrap();
         let ticked: HashSet<String> = plan.changes.iter().filter(|c| c.action != ChangeAction::Choose).map(|c| c.key.clone()).collect();
+        let owner = shop.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
         shop.apply_setup(&file, &plan, &ticked, true, &owner).unwrap();
+        // The Owner chooses a PIN; the team's first PINs are given.
+        let owner = shop.complete_owner_setup("2468").unwrap();
+        let salim = shop.list_staff().unwrap().into_iter().find(|s| s.name == "Salim").unwrap();
+        shop.set_first_staff_pin(&salim.id, "1111", &owner).unwrap();
         let books_id = shop.books_id().unwrap();
         let unpaid = cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("the shop registers");
         assert_eq!(unpaid.pushed, 0, "nothing goes up before a year is bought: {unpaid:?}");
@@ -850,6 +854,11 @@ mod local_cloud_tests {
         helper.upsert_product(&Product::new_basic(format!("raan-{n}"), "Mutton Raan", Money::from_rupees(1400))).unwrap();
         helper.add_staff("Arif", crate::domain::StaffRole::Waiter, "", "2222", &ho).unwrap();
         let changes = SetupFile::from_bytes(&helper.export_setup_changes("Imran").unwrap().to_bytes().unwrap()).unwrap();
+        // No PIN ever travels in a setup file or a copy.
+        for f in [&copy, &changes] {
+            let text = serde_json::to_string(&f.records).unwrap();
+            assert!(!text.contains("sha256:") && !text.contains("pin_hash"), "a PIN in a setup file");
+        }
         let plan = shop.plan_setup(&changes, &HashMap::new(), false).unwrap();
         shop.apply_setup(&changes, &plan, &plan.ticked_keys(), false, &owner).unwrap();
         for _ in 0..5 {
@@ -912,8 +921,16 @@ mod local_cloud_tests {
         let m = back.get_product(&masala.id).unwrap().unwrap();
         let path = back.item_images_dir().unwrap().join(m.image_key.unwrap().trim_start_matches("custom:"));
         assert_eq!(std::fs::read(path).unwrap(), webp(9, 25_000));
-        // Staff came back without PINs; the Owner gives first ones.
-        assert!(back.list_staff().unwrap().iter().filter(|s| !s.is_owner()).all(|s| !s.has_pin()));
+        // PINs came back (user, 2026-12-24): the team's work as before; the
+        // Owner enters the old PIN or chooses a new one.
+        let pin_of = |name: &str| back.list_staff().unwrap().into_iter().find(|s| s.name == name).unwrap();
+        assert!(crate::store::verify_pin("1111", &pin_of("Salim").pin_hash).unwrap(), "Salim's PIN back");
+        assert!(!pin_of("Arif").has_pin(), "Arif came by a setup file: no PIN travelled with him");
+        assert!(back.owner_pin_came_back());
+        let o = back.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
+        assert!(crate::store::verify_pin("2468", &o.pin_hash).unwrap(), "the Owner's PIN back");
+        back.complete_owner_setup("2468").unwrap();
+        assert!(!back.owner_pin_came_back());
         drop(back);
         drop(agent);
         drop(helper);

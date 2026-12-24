@@ -2738,6 +2738,65 @@ async fn pg_photos_are_kept_counted_and_deleted() {
     assert_eq!(usage_row(api, shop).await.0, 0);
 }
 
+/// Staff PINs (2026-12-24): the hash is kept sealed, only the newest of a
+/// person stays, a removed person's goes, and the shop's own pull opens it.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_staff_pin_hashes_are_kept_sealed_and_only_the_newest() {
+    std::env::set_var("PIN_SEAL_KEY", "22".repeat(32));
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let ev = |ty: &str, payload: Value| json!({
+        "event_id": Uuid::new_v4(), "branch_id": "", "event_type": ty, "schema_ver": 1, "hlc": "", "payload": payload
+    });
+    let staff = |id: &str, pin: &str| json!({ "t": "staff", "row": { "id": id, "name": id, "pin_hash": pin, "password_hash": "pw" } });
+    let first = ev("row.put", staff("s1", "sha256:aa:old"));
+    let events = vec![
+        first.clone(),
+        ev("row.put", staff("s1", "sha256:aa:new")),
+        ev("row.put", staff("s2", "sha256:bb:gone")),
+        ev("row.del", json!({ "t": "staff", "key": { "id": "s2" } })),
+    ];
+    let pushed = api.ok("POST", &format!("{b}/push"), owner, Some(json!({ "device_id": dev, "events": events }))).await;
+    assert_eq!(pushed["accepted"], json!(4), "{pushed}");
+    // The same event again is a duplicate, not a mismatch.
+    let again = api.ok("POST", &format!("{b}/push"), owner, Some(json!({ "device_id": dev, "events": [first] }))).await;
+    assert_eq!(again["duplicates"], json!(1), "{again}");
+
+    let kept: Vec<Value> = sqlx::query_scalar("SELECT payload_json FROM book_events WHERE books_id = $1 ORDER BY seq")
+        .bind(shop)
+        .fetch_all(&api.pool)
+        .await
+        .unwrap();
+    let text = serde_json::to_string(&kept).unwrap();
+    assert!(!text.contains("sha256") && !text.contains("password_hash"), "kept as it came: {text}");
+    let with_pin = kept.iter().filter(|p| p["row"].get("pin_hash").is_some()).count();
+    assert_eq!(with_pin, 1, "only s1's newest keeps one: {text}");
+    let quarantined: i64 = sqlx::query_scalar("SELECT count(*) FROM event_quarantine WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(quarantined, 0);
+
+    let pulled = api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    let pins: Vec<(String, Option<String>)> = pulled["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e["event_type"] == "row.put")
+        .map(|e| (e["payload"]["row"]["id"].as_str().unwrap().to_string(), e["payload"]["row"]["pin_hash"].as_str().map(str::to_string)))
+        .collect();
+    assert_eq!(
+        pins,
+        vec![("s1".into(), None), ("s1".into(), Some("sha256:aa:new".into())), ("s2".into(), None)],
+        "{pulled}"
+    );
+}
+
 /// Clearing history (owner plan step 9): the events the Server names go,
 /// with the sale's later corrections and its rows; the rest stays; the
 /// bytes come off storage. Deleting every photo empties the photo store.

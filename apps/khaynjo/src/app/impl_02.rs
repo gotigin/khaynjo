@@ -1156,14 +1156,21 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             let has_staff = st.staff.iter().any(|s| !s.is_owner());
             let owner_setup_complete = st.owner_setup_complete;
             let pin_reset_required = st.pin_reset_required;
-            let lock_prompt = if !owner_setup_complete || pin_reset_required {
+            // A restore brought the Owner's PIN back: enter it, or choose anew.
+            let pin_back = !owner_setup_complete
+                && st.store.as_ref().is_some_and(|s| s.owner_pin_came_back());
+            let lock_prompt = if pin_back {
+                locale::t(&st.locale.language, "enter_owner_passcode")
+            } else if !owner_setup_complete || pin_reset_required {
                 locale::t(&st.locale.language, "set_owner_pin")
             } else if st.lock_as_owner {
                 locale::t(&st.locale.language, "enter_owner_passcode")
             } else {
                 locale::t(&st.locale.language, "enter_staff_passcode")
             };
-            let pin_hint = if !owner_setup_complete {
+            let pin_hint = if pin_back {
+                locale::t(&st.locale.language, "pin_hint_old_or_new")
+            } else if !owner_setup_complete {
                 locale::t(&st.locale.language, "pin_hint_choose")
             } else if pin_reset_required {
                 locale::t(&st.locale.language, "pin_hint_new")

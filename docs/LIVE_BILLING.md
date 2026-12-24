@@ -117,6 +117,18 @@ setting it refused if it stops at start (`billing setup refused: …`).
 Afterwards `curl -s https://api.khaynjo.com/healthz` shows
 `"billing_mode":"live"`.
 
+### 4b. Staff PIN backup key (one command, once)
+
+```bash
+./live-billing-flip.sh pins --cluster <cluster> --service <khaynjo service>
+```
+
+Makes `PIN_SEAL_KEY` in SSM (only if there is none; it is never replaced,
+since a new key would leave every PIN sealed so far unreadable), adds it to
+the task definition as a secret and deploys. Until it is set the API keeps
+no staff PINs (its log says so at start), and a restored shop's team sets
+PINs again. Later `ecs` runs keep it.
+
 ### 5. Sandbox clean-up (dashboard, 1 minute)
 
 In the **sandbox** Paddle dashboard, **Developer tools → Notifications**,
