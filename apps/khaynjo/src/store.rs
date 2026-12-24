@@ -149,6 +149,8 @@ mod stock_sync;
 mod sync_money;
 #[path = "store_rows.rs"]
 mod rows;
+#[path = "store_setup.rs"]
+pub mod setup;
 pub use rows::{ROW_DEL, ROW_PUT};
 #[path = "store_photos.rs"]
 mod photos;
@@ -1552,6 +1554,14 @@ impl Store {
         Ok(())
     }
 
+    /// A restore brought the Owner's PIN back from the cloud, and the Owner
+    /// has not opened the shop yet: the old PIN works, or a new one may be
+    /// chosen ([`Self::complete_owner_setup`] takes either).
+    pub fn owner_pin_came_back(&self) -> bool {
+        !self.owner_setup_complete().unwrap_or(true)
+            && self.meta_get(rows::META_OWNER_PIN_BACK).ok().flatten().is_some_and(|v| v == "1")
+    }
+
     pub fn owner_setup_complete(&self) -> Result<bool, String> {
         Ok(self
             .meta_get("owner_setup_complete")?
@@ -1632,6 +1642,7 @@ impl Store {
             )
             .map_err(|e| e.to_string())?;
         self.meta_set("owner_setup_complete", "1")?;
+        self.meta_set(rows::META_OWNER_PIN_BACK, "")?;
         self.meta_set("onboarding_complete", "0")?;
         self.meta_set("pin_reset_required", "0")?;
         self.ensure_server_pairing_code()?;
@@ -6430,6 +6441,9 @@ impl Store {
         if !actor.is_owner() {
             return Err("Only the Owner can change extra tills".into());
         }
+        if allowed && self.is_setup_copy() {
+            return Err(setup::MSG_COPY_NO_TILLS.into());
+        }
         self.meta_set("extra_tills_allowed", if allowed { "1" } else { "0" })
     }
 
@@ -9234,6 +9248,9 @@ impl Store {
             parts,
             redeem,
         } = sale;
+        if self.is_setup_copy() {
+            return Err(setup::MSG_COPY_NO_BILLS.into());
+        }
         if !self.can_finalize_on_device()? {
             return Err("Client is not paired to a Server — connect first".into());
         }
@@ -12196,7 +12213,8 @@ impl Store {
         let n = self
             .conn
             .execute(
-                "UPDATE staff SET active = 0 WHERE id = ?1 AND role != 'owner'",
+                // A removed person's PIN goes with them, here and in the cloud.
+                "UPDATE staff SET active = 0, pin_hash = '' WHERE id = ?1 AND role != 'owner'",
                 params![staff_id],
             )
             .map_err(|e| e.to_string())?;

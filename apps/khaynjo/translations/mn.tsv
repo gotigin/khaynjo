@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	Энэ дэлгүүрт үүлэн багц байхг
 msg_cloud_restore_ended	Энэ дэлгүүрийн үүлэн багц дууссан тул өгөгдлийг нь цаашид татах боломжгүй. Үүлэн дэлгүүрт сунгаад дахин оролдоно уу.
 msg_cloud_restore_support_only	Энэ дэлгүүрийн багц зөвхөн тусламж тул үүлэнд түүний ямар ч өгөгдөл хадгалагдаагүй.
 msg_cloud_restore_failed	Татаж авалт дуусахаас өмнө зогслоо ({why}). Энэ төхөөрөмж дээр юу ч үлдээгээгүй бөгөөд дэлгүүрийн өгөгдөл үүлэнд аюулгүй байна. Дахин оролдоно уу.
-msg_cloud_restore_done	Дэлгүүр Khaynjo Cloud-оос буцаж ирлээ: {n} өөрчлөлт татлаа. Нээхийн тулд Эзэмшигчийн PIN тохируулна уу.
+msg_cloud_restore_done	Дэлгүүр Khaynjo Cloud-оос буцаж ирлээ: {n} өөрчлөлт татлаа. Нээхийн тулд Эзэмшигчийн PIN-ээ оруулах эсвэл шинийг сонгоно уу.
 msg_cloud_restore_other_device	Энэ дэлгүүр өөр төхөөрөмж дээр нээлттэй хэвээр байна. Тэр төхөөрөмж зогсох хүртэл энэ нь зөвхөн түүний өөрчлөлтийг хүлээн авна.
 msg_cloud_restore_downloading	Дэлгүүрийг Khaynjo Cloud-оос татаж байна…
 msg_cloud_restore_has_books	Энэ дэлгүүр энд өөрийн дэвтэртэй болсон тул түүн рүү өөр дэлгүүр сэргээх боломжгүй.
@@ -2519,3 +2519,99 @@ settings_grp_devices	Төхөөрөмж ба өгөгдөл
 settings_grp_cloud	Мессеж ба үүл
 settings_side_menu	Хажуугийн самбар: аль дэлгэцүүд харагдах, тэдгээрийн дараалал
 settings_side_menu_title	Хажуугийн самбар
+act_setup_loaded	Тохиргооны файл ачааллаа
+act_setup_undone	Тохиргооны импортыг буцаалаа
+setup_files_title	Дэлгүүрийн тохиргооны файл
+setup_files_help	Дэлгүүрийн тохиргоог нэвтрэхгүйгээр төхөөрөмж хооронд зөөнө: цэс, үнэ, зураг, ширээ, ажилтнууд (PIN нь хэзээ ч биш) ба тохиргоо. Тооцоо, төлбөр хэзээ ч биш.
+setup_save_btn	Дэлгүүрийн тохиргоог файл болгон хадгалах…
+setup_help_btn	Тохиргооны тусламжид хуулбар илгээх…
+setup_load_btn	Тохиргооны файл ачаалах…
+setup_undo_btn	Сүүлийн тохиргооны импортыг буцаах
+setup_changes_btn	Миний өөрчлөлтийг файл болгон хадгалах…
+setup_open_copy	Тохиргооны хуулбар нээх…
+setup_copy_banner	Энэ бол {shop}-ийн тохиргооны хуулбар. Тооцоо авахгүй, үүл рүү хэзээ ч явахгүй. Өөрчлөлтөө хийгээд файл болгон хадгалж, дэлгүүр рүү илгээнэ үү.
+setup_review_title	Файл юуг өөрчлөхийг шалгах
+setup_review_from	{who}-аас, {when} хийсэн. ✓ тэмдэглэсэн: {m}-с {n} өөрчлөлт.
+setup_review_before	Энэ файлыг өмнө нь энд ачаалсан.
+setup_review_open_orders	Зарим захиалга нээлттэй байна: татварын хувь тэднийг хаасны дараа л өөрчлөгдөнө.
+setup_review_tap	✓ бүхий мөрүүд хэрэгжинэ: ✓ нэмэх эсвэл хасахын тулд мөр дээр товшино. ? бүхий мөр алийг нь хэлж байгааг асууна: сонгохын тулд товшино.
+setup_yes_off	⚠ тэмдэглэсэн өөрчлөлтийг зөвшөөрөхийн тулд энд товшино (мөнгө, татвар, эрх)
+setup_yes_on	✓ Та ⚠ тэмдэглэсэн өөрчлөлтийг зөвшөөрлөө (мөнгө, татвар, эрх)
+setup_apply	Тэмдэглэсэн өөрчлөлтийг хэрэгжүүлэх ({n})
+setup_line_add	нэмэх
+setup_line_remove	хасах
+setup_line_new	шинээр нэмэх
+setup_line_same	“{name}”-тай ижил
+setup_line_conflict	энд ч өөрчлөгдсөн: ✓ тэмдэглэхгүй бол таных үлдэнэ
+setup_val_changed	өөрчлөгдсөн
+setup_val_photo	шинэ зураг
+setup_val_empty	хоосон
+setup_val_on	асаалттай
+setup_val_off	унтраалттай
+setup_applied	Тохиргоо ачааллаа ({n} өөрчлөлт). Буцаахын тулд: Тохиргоо → Нөөц хуулбар → Сүүлийн тохиргооны импортыг буцаах.
+setup_saved	Тохиргооны файл хадгалагдлаа.
+setup_save_failed	Тохиргооны файлыг хадгалж чадсангүй.
+setup_nothing	Энэ файл энэ дэлгүүрт юу ч өөрчлөхгүй.
+setup_undone	Тохиргооны импортыг буцаалаа: {n} буцааж тавьсан, {k} түүнээс хойш өөрчлөгдсөн тул үлдээсэн.
+setup_first_summary	{who}-ийн бэлдсэн “{shop}”-ийн тохиргоог ачаалах уу? Энэ шинэ дэлгүүрт {n} өөрчлөлт хийнэ: цэс, ширээ, ажилтнууд ба тохиргоо. Ажилтнууд PIN-ээ дараа нь танаас авна.
+setup_load_it	Ачаалах
+setup_copy_opened	{shop}-ийн тохиргооны хуулбар нээгдлээ. Үүнд PIN сонгож, өөрчлөлтөө хийгээд Тохиргоо → Нөөц хуулбар дотор файл болгон хадгална уу.
+setup_copy_name	{shop} (тохиргооны хуулбар)
+setup_kind_unit	Нэгж
+setup_kind_conversion	Нэгж хөрвүүлэлт
+setup_kind_tax_rate	Татварын хувь
+setup_kind_station	Гал тогооны станц
+setup_kind_category	Ангилал
+setup_kind_area	Бүс
+setup_kind_table	Ширээ
+setup_kind_offer	Урамшуулал
+setup_kind_dish	Хоол
+setup_kind_staff	Ажилтан
+setup_kind_customer	Харилцагч
+setup_kind_setting	Дэлгүүрийн тохиргоо
+setup_field_name	нэр
+setup_field_price	үнэ
+setup_field_photo	зураг
+setup_field_category	ангилал
+setup_field_station	гал тогооны станц
+setup_field_tax	татвар
+setup_field_aliases	өөр нэрс
+setup_field_available	бэлэн
+setup_field_role	үүрэг
+setup_field_rights	эрх
+setup_field_phone	утас
+setup_field_note	тэмдэглэл
+setup_field_active	асаах/унтраах
+setup_field_recipe	жор
+setup_field_stock	нөөцийн хяналт
+setup_field_order	дараалал
+setup_field_area	бүс
+setup_field_rate	хувь
+setup_field_details	дэлгэрэнгүй
+setup_set_bill	тооцооны хэлбэр
+setup_set_kot	гал тогооны тасалбар
+setup_set_tax	татвар
+setup_set_pay	төлбөр
+setup_set_shop	дэлгүүрийн нэр ба лого
+setup_set_screens	дэлгэц ба хажуугийн самбар
+setup_set_other	бусад тохиргоо
+pin_hint_old_or_new	Таны Эзэмшигчийн PIN үүлээс буцаж ирлээ: оруулах эсвэл шинийг сонгоно уу
+msg_setup_photo_damaged	Тохиргооны файл дахь зураг гэмтсэн байна. Файлыг дахин хүснэ үү.
+msg_setup_copy_no_tills	Тохиргооны хуулбар нэмэлт кассгүй байна.
+msg_setup_copy_no_cloud	Тохиргооны хуулбар энэ төхөөрөмж дээр үлдэж, үүл рүү хэзээ ч явахгүй.
+msg_setup_open_orders	Эхлээд нээлттэй захиалгуудыг дуусгана уу: захиалга нээлттэй үед татварын хувь өөрчлөгдөхгүй.
+msg_xtill_load_setup_file	Тохиргооны файл ачаалах
+msg_setup_not_copy	Зөвхөн тохиргооны хуулбар өөрчлөлтөө файл болгон хадгална.
+msg_xtill_save_setup_file	Тохиргооны файл хадгалах
+msg_setup_needs_yes	Зарим өөрчлөлтөд эхлээд таны тусдаа зөвшөөрөл хэрэгтэй.
+msg_setup_wrong_shop	Эдгээр өөрчлөлтийг өөр дэлгүүрт зориулж хийсэн.
+msg_setup_is_copy	Энэ файл бол тохиргооны тусламжид зориулсан дэлгүүрийн хуулбар. Туслагчийн төхөөрөмж дээр тохиргооны хуулбар болгон нээнэ үү.
+msg_setup_undone_already	Энэ импортыг аль хэдийн буцаасан.
+msg_setup_copy_no_bills	Энэ бол тохиргооны хуулбар: тооцоо авч чадахгүй. Өөрчлөлтөө файл болгон хадгалж, дэлгүүр рүү илгээнэ үү.
+msg_setup_not_setup	Энэ бол Khaynjo-гийн тохиргооны файл биш.
+msg_setup_unknown_kind	Энэ тохиргооны файлд энэ Khaynjo-гийн мэдэхгүй зүйл байна. Эхлээд аппаа шинэчилнэ үү.
+msg_setup_damaged	Энэ тохиргооны файл гэмтсэн эсвэл дутуу байна. Дахин хүснэ үү.
+msg_setup_newer	Энэ тохиргооны файлыг Khaynjo-гийн шинэ хувилбар хийсэн. Эхлээд аппаа шинэчилнэ үү.
+msg_setup_not_fresh	Энэ дэлгүүрт аль хэдийн тооцоо байгаа тул шинэ дэлгүүр болгон ачаалж чадахгүй.
+msg_xtill_undo_setup_import	Тохиргооны импортыг буцаах
+msg_setup_nothing_to_apply	Хэрэгжүүлэх зүйл алга

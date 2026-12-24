@@ -24,6 +24,7 @@ use uuid::Uuid;
 use crate::api::{self, code, ApiJson, ApiPath, ApiQuery};
 use crate::db;
 use crate::entitlement::{self, SyncOp};
+use crate::pin_seal;
 use crate::usage;
 use crate::AppState;
 
@@ -668,19 +669,28 @@ async fn store_event(
     device_id: Uuid,
     ev: &PushEvent,
 ) -> Result<Stored, sqlx::Error> {
+    // A staff row's PIN hash is kept sealed, never as it came (`pin_seal`).
+    let sealed = pin_seal::seal(books_id, &ev.event_type, &ev.payload);
     let Ok(event_id) = Uuid::parse_str(ev.event_id.trim()) else {
         let raw = serde_json::to_value(ev).unwrap_or(Value::Null);
+        let raw = match raw {
+            Value::Object(mut m) => {
+                m.insert("payload".into(), sealed.clone());
+                Value::Object(m)
+            }
+            other => other,
+        };
         quarantine(tx, books_id, None, "invalid_event_id", &raw).await?;
         return Ok(Stored::Quarantined);
     };
     let schema_ver = ev.schema_ver.unwrap_or(1);
     if schema_ver != 1 {
         // Unknown future schema: quarantine, do not advance blindly.
-        quarantine(tx, books_id, Some(event_id), "unknown_schema_ver", &ev.payload).await?;
+        quarantine(tx, books_id, Some(event_id), "unknown_schema_ver", &sealed).await?;
         return Ok(Stored::Quarantined);
     }
     if ev.event_type.trim().is_empty() {
-        quarantine(tx, books_id, Some(event_id), "empty_event_type", &ev.payload).await?;
+        quarantine(tx, books_id, Some(event_id), "empty_event_type", &sealed).await?;
         return Ok(Stored::Quarantined);
     }
 
@@ -704,20 +714,24 @@ async fn store_event(
     .bind(ev.event_type.trim())
     .bind(schema_ver)
     .bind(ev.hlc.as_deref().unwrap_or(""))
-    .bind(&ev.payload)
+    .bind(&sealed)
     .bind(business_at(ev.event_type.trim(), &ev.payload))
     .fetch_optional(&mut *savepoint)
     .await;
     match inserted {
         Ok(Some(payload_bytes)) => {
             savepoint.commit().await?;
+            // The newest change of a person holds the only PIN hash kept.
+            if let Some(staff_id) = pin_seal::staff_id_of(&ev.event_type, &ev.payload) {
+                pin_seal::forget_older(tx, books_id, &staff_id, event_id).await?;
+            }
             return Ok(Stored::Accepted(payload_bytes + usage::EVENT_OVERHEAD_BYTES));
         }
         Ok(None) => savepoint.commit().await?,
         Err(e) => {
             savepoint.rollback().await?;
             tracing::warn!(error = %e, %books_id, %event_id, "push insert failed");
-            quarantine(tx, books_id, Some(event_id), "insert_failed", &ev.payload).await?;
+            quarantine(tx, books_id, Some(event_id), "insert_failed", &sealed).await?;
             return Ok(Stored::Quarantined);
         }
     }
@@ -726,9 +740,13 @@ async fn store_event(
     // is a duplicate (safe). Payload mismatch → quarantine a copy for ops,
     // keep the first write.
     match db::event_payload(&mut **tx, books_id, event_id).await? {
-        Some(first) if first == ev.payload => Ok(Stored::Duplicate),
+        Some(first)
+            if pin_seal::without_pin(&ev.event_type, &first) == pin_seal::without_pin(&ev.event_type, &ev.payload) =>
+        {
+            Ok(Stored::Duplicate)
+        }
         _ => {
-            quarantine(tx, books_id, Some(event_id), "payload_mismatch", &ev.payload).await?;
+            quarantine(tx, books_id, Some(event_id), "payload_mismatch", &sealed).await?;
             Ok(Stored::Quarantined)
         }
     }
@@ -853,7 +871,12 @@ async fn pull_events(
             event_type: r.get("event_type"),
             schema_ver: r.get("schema_ver"),
             hlc: r.get("hlc"),
-            payload: r.get("payload_json"),
+            payload: {
+                let event_type: String = r.get("event_type");
+                let mut payload: Value = r.get("payload_json");
+                pin_seal::open(books_id, &event_type, &mut payload);
+                payload
+            },
             received_at: r
                 .get::<chrono::DateTime<Utc>, _>("received_at")
                 .to_rfc3339(),

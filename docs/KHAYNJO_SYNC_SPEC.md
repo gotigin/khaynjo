@@ -109,8 +109,9 @@ Client and Restore backup. No local shop is needed to sign in.
 4. The restore only counts once the pull cursor reaches the cloud's head.
    Any failure or cancel deletes the half-made Server and says the shop is
    still safe in the cloud.
-5. The person then sets an Owner PIN. Staff, PINs and printers are set up
-   again. If another device still holds the writer lease, this one is told
+5. The person then enters the Owner PIN that came back, or chooses a new
+   one (having just signed in to the shop's account is the proof). Staff
+   PINs come back as they were; printers and extra tills are set up again. If another device still holds the writer lease, this one is told
    it only receives changes until that device stops.
 
 Code: `apps/khaynjo/src/cloud_restore.rs` (logic) and
@@ -211,9 +212,9 @@ write path can forget one.
 
 | What | Travels | Stays on the device |
 | --- | --- | --- |
-| Floor areas, tables, categories, kitchen stations, tax rates, units and conversions, schemes, customers, staff | Put and delete | A table's live state (status, open sale, waiter, times); staff PIN and password hashes |
+| Floor areas, tables, categories, kitchen stations, tax rates, units and conversions, schemes, customers, staff | Put and delete | A table's live state (status, open sale, waiter, times); staff sign-in password hashes |
 | Credit and supplier ledgers, expenses and their payments, purchases and orders, money movements, split payments, delivery details, shift closes, time clock, stock counts, reservations, feedback, gift vouchers, branches, audit log | Put only (ledgers are never deleted through sync) | A void's credit reversal travels with its `sale.void` |
-| Shop settings (meta) | Put, for a fixed list of shop keys (bill and KOT formats, pay methods, tax face, currency, names, UPI…) | This device's role, language, sign-in, sync cursor, screen layout, PIN hashes |
+| Shop settings (meta) | Put, for a fixed list of shop keys (bill and KOT formats, pay methods, tax face, currency, names, UPI…) | This device's role, language, sign-in, sync cursor, screen layout |
 | Printers and print routes, pairing, LAN sessions, outboxes | — | Always |
 
 Rules:
@@ -226,8 +227,14 @@ Rules:
   coming back are skipped; unknown columns are ignored; a row that meets
   another with the same name here (two "Dine In"s) keeps the one here.
 - One Owner: a pulled Owner row with another id names the Owner here and
-  keeps this device's id and PIN. Restored staff have no PIN; the Owner
-  gives each a first one.
+  keeps this device's id and PIN; while a restored shop's Owner has not
+  chosen a PIN, the cloud's comes with it.
+- PINs (user decision 2026-12-24): a staff row carries its PIN's salted
+  hash, never the PIN. The cloud seals it (ChaCha20-Poly1305, key
+  `PIN_SEAL_KEY` outside the database, bound to the shop and the person),
+  keeps only each person's newest, blanks a removed person's, and opens it
+  only in the shop's own pull. Without the key it keeps none. A pulled row
+  without a PIN leaves the one here. Setup files never carry PINs.
 - Restore: a fresh device's seed (default floor, units…) is set aside and
   not sent before the first pull; a table the cloud brings nothing for
   gets its seed back once everything has landed.

@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	Ši parduotuvė neturi debesies plano, todėl debesyje
 msg_cloud_restore_ended	Šios parduotuvės debesies planas baigėsi, todėl jos duomenų nebegalima atsisiųsti. Pratęskite jį debesies parduotuvėje ir bandykite dar kartą.
 msg_cloud_restore_support_only	Šios parduotuvės planas apima tik pagalbą, todėl debesyje nėra jos duomenų.
 msg_cloud_restore_failed	Atsisiuntimas sustojo nepasibaigęs ({why}). Šiame įrenginyje nieko nepalikta, o parduotuvės duomenys debesyje saugūs. Bandykite dar kartą.
-msg_cloud_restore_done	Parduotuvė grįžo iš Khaynjo Cloud: atsisiųsta pakeitimų: {n}. Kad atidarytumėte, nustatykite savininko PIN.
+msg_cloud_restore_done	Parduotuvė grįžo iš Khaynjo Cloud: atsisiųsta pakeitimų: {n}. Kad atidarytumėte, įveskite savo savininko PIN arba pasirinkite naują.
 msg_cloud_restore_other_device	Ši parduotuvė dar atidaryta kitame įrenginyje. Kol tas įrenginys nesustos, šis tik gauna jo pakeitimus.
 msg_cloud_restore_downloading	Parduotuvė atsisiunčiama iš Khaynjo Cloud…
 msg_cloud_restore_has_books	Ši parduotuvė čia jau turi savo knygas, todėl į ją negalima atkurti kitos parduotuvės.
@@ -2519,3 +2519,99 @@ settings_grp_devices	Įrenginiai ir duomenys
 settings_grp_cloud	Žinutės ir debesis
 settings_side_menu	Šoninė juosta: kurie ekranai rodomi ir jų tvarka
 settings_side_menu_title	Šoninė juosta
+act_setup_loaded	Sąrankos failas įkeltas
+act_setup_undone	Sąrankos importas anuliuotas
+setup_files_title	Parduotuvės sąrankos failas
+setup_files_help	Perkelkite parduotuvės sąranką tarp įrenginių neprisijungę prie jos: meniu, kainas, nuotraukas, stalus, personalą (niekada jų PIN) ir nustatymus. Niekada sąskaitų ar mokėjimų.
+setup_save_btn	Išsaugoti parduotuvės sąranką kaip failą…
+setup_help_btn	Siųsti kopiją pagalbai su sąranka…
+setup_load_btn	Įkelti sąrankos failą…
+setup_undo_btn	Anuliuoti paskutinį sąrankos importą
+setup_changes_btn	Išsaugoti mano pakeitimus kaip failą…
+setup_open_copy	Atidaryti sąrankos kopiją…
+setup_copy_banner	Tai parduotuvės {shop} sąrankos kopija. Ji neišrašo sąskaitų ir niekada nesiunčiama į debesį. Atlikite pakeitimus, tada išsaugokite juos kaip failą ir nusiųskite parduotuvei.
+setup_review_title	Patikrinkite, ką failas keičia
+setup_review_from	Nuo {who}, sukurta {when}. Pažymėta ✓: {n} iš {m} pakeitimų.
+setup_review_before	Šis failas čia jau buvo įkeltas.
+setup_review_open_orders	Kai kurie užsakymai atviri: mokesčių tarifai pasikeis tik juos uždarius.
+setup_review_tap	Eilutės su ✓ bus pritaikytos: bakstelėkite eilutę, kad pridėtumėte ar pašalintumėte ✓. Eilutė su ? klausia, kuris turimas omenyje: bakstelėkite ją ir pasirinkite.
+setup_yes_off	Bakstelėkite čia, kad sutiktumėte su ⚠ pažymėtais pakeitimais (pinigai, mokesčiai, teisės)
+setup_yes_on	✓ Jūs sutinkate su ⚠ pažymėtais pakeitimais (pinigai, mokesčiai, teisės)
+setup_apply	Pritaikyti pažymėtus pakeitimus ({n})
+setup_line_add	pridėti
+setup_line_remove	pašalinti
+setup_line_new	pridėti kaip naują
+setup_line_same	tas pats kaip „{name}“
+setup_line_conflict	pakeista ir čia: lieka jūsų, nebent pažymėsite ✓
+setup_val_changed	pakeista
+setup_val_photo	nauja nuotrauka
+setup_val_empty	tuščia
+setup_val_on	įjungta
+setup_val_off	išjungta
+setup_applied	Sąranka įkelta (pakeitimų: {n}). Norėdami anuliuoti: Nustatymai → Atsarginė kopija → Anuliuoti paskutinį sąrankos importą.
+setup_saved	Sąrankos failas išsaugotas.
+setup_save_failed	Nepavyko išsaugoti sąrankos failo.
+setup_nothing	Šis failas šioje parduotuvėje nieko nekeičia.
+setup_undone	Sąrankos importas anuliuotas: grąžinta {n}, palikta {k}, nes nuo to laiko pakeista.
+setup_first_summary	Įkelti „{shop}“ sąranką, kurią paruošė {who}? Ji atliks {n} pakeitimų šioje naujoje parduotuvėje: meniu, stalai, personalas ir nustatymai. Personalas savo PIN gaus iš jūsų vėliau.
+setup_load_it	Įkelti
+setup_copy_opened	Atidaryta parduotuvės {shop} sąrankos kopija. Pasirinkite jai PIN, atlikite pakeitimus, tada išsaugokite juos kaip failą skiltyje Nustatymai → Atsarginė kopija.
+setup_copy_name	{shop} (sąrankos kopija)
+setup_kind_unit	Vienetas
+setup_kind_conversion	Vienetų perskaičiavimas
+setup_kind_tax_rate	Mokesčio tarifas
+setup_kind_station	Virtuvės stotis
+setup_kind_category	Kategorija
+setup_kind_area	Zona
+setup_kind_table	Stalas
+setup_kind_offer	Pasiūlymas
+setup_kind_dish	Patiekalas
+setup_kind_staff	Darbuotojas
+setup_kind_customer	Klientas
+setup_kind_setting	Parduotuvės nustatymas
+setup_field_name	pavadinimas
+setup_field_price	kaina
+setup_field_photo	nuotrauka
+setup_field_category	kategorija
+setup_field_station	virtuvės stotis
+setup_field_tax	mokestis
+setup_field_aliases	kiti pavadinimai
+setup_field_available	yra
+setup_field_role	vaidmuo
+setup_field_rights	teisės
+setup_field_phone	telefonas
+setup_field_note	pastaba
+setup_field_active	įjungta ar išjungta
+setup_field_recipe	receptas
+setup_field_stock	atsargų sekimas
+setup_field_order	eilės tvarka
+setup_field_area	zona
+setup_field_rate	tarifas
+setup_field_details	informacija
+setup_set_bill	sąskaitos formatas
+setup_set_kot	virtuvės lapeliai
+setup_set_tax	mokesčiai
+setup_set_pay	mokėjimai
+setup_set_shop	parduotuvės pavadinimas ir logotipas
+setup_set_screens	ekranai ir šoninė juosta
+setup_set_other	kiti nustatymai
+pin_hint_old_or_new	Jūsų savininko PIN grįžo iš debesies: įveskite jį arba pasirinkite naują
+msg_setup_photo_damaged	Sąrankos faile yra sugadinta nuotrauka. Paprašykite failo dar kartą.
+msg_setup_copy_no_tills	Sąrankos kopija negali turėti papildomų kasų.
+msg_setup_copy_no_cloud	Sąrankos kopija lieka šiame įrenginyje ir niekada nesiunčiama į debesį.
+msg_setup_open_orders	Pirmiausia užbaikite atvirus užsakymus: kol užsakymai atviri, mokesčių tarifų keisti negalima.
+msg_xtill_load_setup_file	Įkelti sąrankos failą
+msg_setup_not_copy	Tik sąrankos kopija gali išsaugoti savo pakeitimus kaip failą.
+msg_xtill_save_setup_file	Išsaugoti sąrankos failą
+msg_setup_needs_yes	Kai kuriems pakeitimams pirmiausia reikia atskiro jūsų sutikimo.
+msg_setup_wrong_shop	Šie pakeitimai buvo padaryti kitai parduotuvei.
+msg_setup_is_copy	Šis failas yra parduotuvės kopija pagalbai su sąranka. Atidarykite jį kaip sąrankos kopiją padėjėjo įrenginyje.
+msg_setup_undone_already	Šis importas jau anuliuotas.
+msg_setup_copy_no_bills	Tai sąrankos kopija: ji negali išrašyti sąskaitų. Išsaugokite pakeitimus kaip failą ir nusiųskite parduotuvei.
+msg_setup_not_setup	Tai ne Khaynjo sąrankos failas.
+msg_setup_unknown_kind	Šiame sąrankos faile yra kažkas, ko ši Khaynjo versija nežino. Pirmiausia atnaujinkite programėlę.
+msg_setup_damaged	Šis sąrankos failas sugadintas arba nepilnas. Paprašykite jo dar kartą.
+msg_setup_newer	Šis sąrankos failas sukurtas naujesne Khaynjo versija. Pirmiausia atnaujinkite programėlę.
+msg_setup_not_fresh	Šioje parduotuvėje jau yra sąskaitų, todėl jos negalima įkelti kaip naujos parduotuvės.
+msg_xtill_undo_setup_import	Anuliuoti sąrankos importą
+msg_setup_nothing_to_apply	Nėra ką pritaikyti

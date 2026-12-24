@@ -8,6 +8,7 @@
 #   ./live-billing-flip.sh whatsapp                  Wadhu Connect product key into SSM (WhatsApp on)
 #   ./live-billing-flip.sh ecs --cluster C --service S   new task definition revision, then deploy
 #   ./live-billing-flip.sh photos --cluster C --service S  private S3 bucket for shop photos, then deploy
+#   ./live-billing-flip.sh pins --cluster C --service S    key that seals staff PINs in the cloud, then deploy
 #
 # Secrets are typed at a hidden prompt and go straight into SSM SecureString
 # parameters; they are never printed, written to a file or put on a command
@@ -298,12 +299,59 @@ cmd_photos() {
   echo "   aws ecs update-service --cluster $cluster --service $service --task-definition $current"
 }
 
+# Staff PIN backup (user decision 2026-12-24): the API keeps each staff
+# member's PIN hash sealed with PIN_SEAL_KEY (src/pin_seal.rs). The key is
+# made once and NEVER replaced: a new key leaves every PIN sealed so far
+# unreadable (those shops' teams would set PINs again after a restore).
+cmd_pins() {
+  need aws; need jq
+  local cluster="" service=""
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --cluster) cluster="$2"; shift 2 ;;
+      --service) service="$2"; shift 2 ;;
+      *) die "unknown argument $1" ;;
+    esac
+  done
+  [[ -n "$cluster" && -n "$service" ]] || die "usage: pins --cluster <cluster> --service <service>"
+  local account current td patched new
+  account="$(aws sts get-caller-identity --query Account --output text)" || die "not signed in: aws login"
+  current="$(aws ecs describe-services --cluster "$cluster" --services "$service" --query 'services[0].taskDefinition' --output text)"
+  [[ "$current" == arn:* ]] || die "service $service not found in $cluster"
+  td="$(aws ecs describe-task-definition --task-definition "$current")"
+  if aws ssm get-parameter --name "$SSM_PREFIX/PIN_SEAL_KEY" --query Parameter.Name --output text >/dev/null 2>&1; then
+    note "$SSM_PREFIX/PIN_SEAL_KEY exists: kept as it is"
+  else
+    confirm "Make a new random key as $SSM_PREFIX/PIN_SEAL_KEY (made once, never replaced)?"
+    put_secret "$SSM_PREFIX/PIN_SEAL_KEY" "$(openssl rand -hex 32)"
+  fi
+  patched="$(jq --arg ref "arn:aws:ssm:$AWS_REGION:$account:parameter$SSM_PREFIX/PIN_SEAL_KEY" '
+    .taskDefinition
+    | {family, taskRoleArn, executionRoleArn, networkMode, containerDefinitions, volumes,
+       placementConstraints, requiresCompatibilities, cpu, memory, runtimePlatform,
+       ephemeralStorage, pidMode, ipcMode, proxyConfiguration, inferenceAccelerators}
+    | with_entries(select(.value != null))
+    | .containerDefinitions[0].environment = [(.containerDefinitions[0].environment // [])[] | select(.name != "PIN_SEAL_KEY")]
+    | .containerDefinitions[0].secrets = ([(.containerDefinitions[0].secrets // [])[] | select(.name != "PIN_SEAL_KEY")]
+        + [{name:"PIN_SEAL_KEY", valueFrom:$ref}])' <<<"$td")"
+  confirm "Register a new revision with PIN_SEAL_KEY from SSM and deploy it to $service?"
+  new="$(aws_json "$patched" ecs register-task-definition --query 'taskDefinition.taskDefinitionArn' --output text)" \
+    || die "AWS refused the new task definition (see above); nothing was deployed"
+  [[ "$new" == arn:aws:ecs:* ]] || die "no task definition ARN came back; nothing was deployed"
+  aws ecs update-service --cluster "$cluster" --service "$service" --task-definition "$new" >/dev/null
+  note "Deploying $new. Waiting until the service is stable (a few minutes)…"
+  aws ecs wait services-stable --cluster "$cluster" --services "$service"
+  note "Back to the old revision if anything is wrong:"
+  echo "   aws ecs update-service --cluster $cluster --service $service --task-definition $current"
+}
+
 case "${1:-}" in
   check) shift; cmd_check "$@" ;;
   paddle) shift; cmd_paddle "$@" ;;
   whatsapp) shift; cmd_whatsapp "$@" ;;
   ecs) shift; cmd_ecs "$@" ;;
   photos) shift; cmd_photos "$@" ;;
+  pins) shift; cmd_pins "$@" ;;
   __patch) shift; patch_task_definition "$@" ;; # for scripts/test-live-billing-flip.sh only
-  *) sed -n '2,12p' "$0"; exit 2 ;;
+  *) sed -n '2,13p' "$0"; exit 2 ;;
 esac

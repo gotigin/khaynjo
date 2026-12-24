@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	اس دکان کا کوئی کلاؤڈ پلان نہی
 msg_cloud_restore_ended	اس دکان کا کلاؤڈ پلان ختم ہو گیا ہے، اس لیے اس کا ڈیٹا اب ڈاؤن لوڈ نہیں ہو سکتا۔ کلاؤڈ شاپ میں اسے تجدید کریں، پھر دوبارہ کوشش کریں۔
 msg_cloud_restore_support_only	اس دکان کا پلان صرف معاونت کا ہے، اس لیے کلاؤڈ میں اس کا کوئی ڈیٹا نہیں۔
 msg_cloud_restore_failed	ڈاؤن لوڈ مکمل ہونے سے پہلے رک گیا ({why})۔ اس آلے پر کچھ نہیں رکھا گیا اور دکان کا ڈیٹا کلاؤڈ میں محفوظ ہے۔ دوبارہ کوشش کریں۔
-msg_cloud_restore_done	دکان کھائن جو کلاؤڈ سے واپس آ گئی: {n} تبدیلیاں ڈاؤن لوڈ ہوئیں۔ کھولنے کے لیے مالک کا پن سیٹ کریں۔
+msg_cloud_restore_done	دکان Khaynjo Cloud سے واپس آ گئی: {n} تبدیلیاں ڈاؤن لوڈ ہوئیں۔ کھولنے کے لیے اپنا مالک کا PIN ڈالیں، یا نیا چنیں۔
 msg_cloud_restore_other_device	یہ دکان ابھی دوسرے آلے پر بھی کھلی ہے۔ جب تک وہ آلہ بند نہ ہو، یہ صرف اس کی تبدیلیاں وصول کرے گا۔
 msg_cloud_restore_downloading	کھائن جو کلاؤڈ سے دکان ڈاؤن لوڈ ہو رہی ہے…
 msg_cloud_restore_has_books	اس دکان کے اپنے کھاتے یہاں پہلے سے ہیں، اس لیے اس میں دوسری دکان واپس نہیں لائی جا سکتی۔
@@ -2519,3 +2519,99 @@ settings_grp_devices	ڈیوائسز اور ڈیٹا
 settings_grp_cloud	پیغامات اور کلاؤڈ
 settings_side_menu	سائیڈبار: کون سی اسکرینیں دکھیں، اور ان کی ترتیب
 settings_side_menu_title	سائیڈبار
+act_setup_loaded	سیٹ اپ فائل لوڈ ہو گئی
+act_setup_undone	سیٹ اپ امپورٹ واپس لے لیا گیا
+setup_files_title	دکان کی سیٹ اپ فائل
+setup_files_help	دکان میں سائن ان کیے بغیر اس کا سیٹ اپ ایک ڈیوائس سے دوسری پر لے جائیں: مینو، قیمتیں، تصویریں، میزیں، عملہ (ان کے PIN کبھی نہیں) اور سیٹنگز۔ بل یا ادائیگیاں کبھی نہیں۔
+setup_save_btn	دکان کا سیٹ اپ فائل کے طور پر محفوظ کریں…
+setup_help_btn	سیٹ اپ میں مدد کے لیے کاپی بھیجیں…
+setup_load_btn	سیٹ اپ فائل لوڈ کریں…
+setup_undo_btn	آخری سیٹ اپ امپورٹ واپس لیں
+setup_changes_btn	میری تبدیلیاں فائل کے طور پر محفوظ کریں…
+setup_open_copy	سیٹ اپ کاپی کھولیں…
+setup_copy_banner	یہ {shop} کی سیٹ اپ کاپی ہے۔ اس میں بل نہیں بنتے اور یہ کبھی کلاؤڈ پر نہیں جاتی۔ تبدیلیاں کریں، پھر انہیں فائل کے طور پر محفوظ کریں اور دکان کو بھیج دیں۔
+setup_review_title	دیکھیں فائل کیا بدلتی ہے
+setup_review_from	{who} کی طرف سے، {when} کو بنی۔ ✓ لگی ہوئی: {m} میں سے {n} تبدیلیاں۔
+setup_review_before	یہ فائل پہلے بھی یہاں لوڈ ہو چکی ہے۔
+setup_review_open_orders	کچھ آرڈر کھلے ہیں: ٹیکس کی شرحیں ان کے بند ہونے کے بعد ہی بدلیں گی۔
+setup_review_tap	✓ والی لائنیں لاگو ہوں گی: لائن پر ٹیپ کر کے اس کا ✓ لگائیں یا ہٹائیں۔ ? والی لائن پوچھتی ہے کہ کون سی مراد ہے: چننے کے لیے اس پر ٹیپ کریں۔
+setup_yes_off	⚠ والی تبدیلیوں سے متفق ہونے کے لیے یہاں ٹیپ کریں (پیسے، ٹیکس، اختیارات)
+setup_yes_on	✓ آپ ⚠ والی تبدیلیوں سے متفق ہیں (پیسے، ٹیکس، اختیارات)
+setup_apply	نشان زدہ تبدیلیاں لاگو کریں ({n})
+setup_line_add	شامل کریں
+setup_line_remove	ہٹائیں
+setup_line_new	نئے کے طور پر شامل کریں
+setup_line_same	“{name}” جیسا
+setup_line_conflict	یہاں بھی بدلا گیا: آپ کا رہے گا جب تک آپ ✓ نہ لگائیں
+setup_val_changed	بدل گیا
+setup_val_photo	نئی تصویر
+setup_val_empty	خالی
+setup_val_on	آن
+setup_val_off	آف
+setup_applied	سیٹ اپ لوڈ ہو گیا ({n} تبدیلیاں)۔ واپس لینے کے لیے: سیٹنگز → بیک اپ → آخری سیٹ اپ امپورٹ واپس لیں۔
+setup_saved	سیٹ اپ فائل محفوظ ہو گئی۔
+setup_save_failed	سیٹ اپ فائل محفوظ نہیں ہو سکی۔
+setup_nothing	اس فائل میں اس دکان کے لیے کوئی تبدیلی نہیں۔
+setup_undone	سیٹ اپ امپورٹ واپس لے لیا گیا: {n} واپس رکھی گئیں، {k} رہنے دی گئیں کیونکہ وہ تب سے بدل چکی ہیں۔
+setup_first_summary	{who} کا تیار کیا ہوا “{shop}” کا سیٹ اپ لوڈ کریں؟ اس سے اس نئی دکان میں {n} تبدیلیاں ہوں گی: مینو، میزیں، عملہ اور سیٹنگز۔ عملے کو ان کے PIN بعد میں آپ سے ملیں گے۔
+setup_load_it	لوڈ کریں
+setup_copy_opened	{shop} کی سیٹ اپ کاپی کھل گئی۔ اس کے لیے ایک PIN چنیں، تبدیلیاں کریں، پھر سیٹنگز → بیک اپ میں انہیں فائل کے طور پر محفوظ کریں۔
+setup_copy_name	{shop} (سیٹ اپ کاپی)
+setup_kind_unit	اکائی
+setup_kind_conversion	اکائی کی تبدیلی
+setup_kind_tax_rate	ٹیکس کی شرح
+setup_kind_station	باورچی خانہ اسٹیشن
+setup_kind_category	زمرہ
+setup_kind_area	علاقہ
+setup_kind_table	میز
+setup_kind_offer	آفر
+setup_kind_dish	ڈش
+setup_kind_staff	عملہ
+setup_kind_customer	گاہک
+setup_kind_setting	دکان کی سیٹنگ
+setup_field_name	نام
+setup_field_price	قیمت
+setup_field_photo	تصویر
+setup_field_category	زمرہ
+setup_field_station	باورچی خانہ اسٹیشن
+setup_field_tax	ٹیکس
+setup_field_aliases	دوسرے نام
+setup_field_available	دستیاب
+setup_field_role	کردار
+setup_field_rights	اختیارات
+setup_field_phone	فون
+setup_field_note	نوٹ
+setup_field_active	آن یا آف
+setup_field_recipe	ترکیب
+setup_field_stock	اسٹاک کا حساب
+setup_field_order	ترتیب
+setup_field_area	علاقہ
+setup_field_rate	شرح
+setup_field_details	تفصیلات
+setup_set_bill	بل کا انداز
+setup_set_kot	کچن ٹکٹ
+setup_set_tax	ٹیکس
+setup_set_pay	ادائیگیاں
+setup_set_shop	دکان کا نام اور لوگو
+setup_set_screens	اسکرینیں اور سائیڈ بار
+setup_set_other	دیگر سیٹنگز
+pin_hint_old_or_new	آپ کا مالک کا PIN کلاؤڈ سے واپس آ گیا: اسے ڈالیں، یا نیا چنیں
+msg_setup_photo_damaged	سیٹ اپ فائل میں ایک تصویر خراب ہے۔ فائل دوبارہ منگوائیں۔
+msg_setup_copy_no_tills	سیٹ اپ کاپی میں اضافی ٹل نہیں ہو سکتے۔
+msg_setup_copy_no_cloud	سیٹ اپ کاپی اسی ڈیوائس پر رہتی ہے اور کبھی کلاؤڈ پر نہیں جاتی۔
+msg_setup_open_orders	پہلے کھلے آرڈر مکمل کریں: آرڈر کھلے ہوں تو ٹیکس کی شرحیں نہیں بدل سکتیں۔
+msg_xtill_load_setup_file	سیٹ اپ فائل لوڈ کریں
+msg_setup_not_copy	صرف سیٹ اپ کاپی ہی اپنی تبدیلیاں فائل کے طور پر محفوظ کر سکتی ہے۔
+msg_xtill_save_setup_file	سیٹ اپ فائل محفوظ کریں
+msg_setup_needs_yes	کچھ تبدیلیوں کے لیے پہلے آپ کی الگ سے ہاں چاہیے۔
+msg_setup_wrong_shop	یہ تبدیلیاں کسی اور دکان کے لیے بنائی گئی تھیں۔
+msg_setup_is_copy	یہ فائل سیٹ اپ میں مدد کے لیے کسی دکان کی کاپی ہے۔ اسے مددگار کی ڈیوائس پر سیٹ اپ کاپی کے طور پر کھولیں۔
+msg_setup_undone_already	یہ امپورٹ پہلے ہی واپس لیا جا چکا ہے۔
+msg_setup_copy_no_bills	یہ سیٹ اپ کاپی ہے: اس میں بل نہیں بن سکتے۔ اپنی تبدیلیاں فائل کے طور پر محفوظ کریں اور دکان کو بھیج دیں۔
+msg_setup_not_setup	یہ Khaynjo کی سیٹ اپ فائل نہیں ہے۔
+msg_setup_unknown_kind	اس سیٹ اپ فائل میں کچھ ایسا ہے جو یہ Khaynjo نہیں جانتا۔ پہلے ایپ اپ ڈیٹ کریں۔
+msg_setup_damaged	یہ سیٹ اپ فائل خراب یا نامکمل ہے۔ اسے دوبارہ منگوائیں۔
+msg_setup_newer	یہ سیٹ اپ فائل Khaynjo کے نئے ورژن سے بنی ہے۔ پہلے ایپ اپ ڈیٹ کریں۔
+msg_setup_not_fresh	اس دکان میں پہلے سے بل موجود ہیں، اس لیے یہ نئی دکان کے طور پر لوڈ نہیں ہو سکتی۔
+msg_xtill_undo_setup_import	سیٹ اپ امپورٹ واپس لیں
+msg_setup_nothing_to_apply	لاگو کرنے کو کچھ نہیں

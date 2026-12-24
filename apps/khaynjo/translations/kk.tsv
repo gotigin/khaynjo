@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	Бұл дүкенде бұлт жоспары жоқ, 
 msg_cloud_restore_ended	Бұл дүкеннің бұлт жоспары аяқталды, сондықтан оның деректерін енді жүктеп алу мүмкін емес. Оны бұлт дүкенінде ұзартып, қайта көріңіз.
 msg_cloud_restore_support_only	Бұл дүкеннің жоспары тек қолдау, сондықтан бұлтта оның деректері жоқ.
 msg_cloud_restore_failed	Жүктеу аяқталмай тоқтады ({why}). Бұл құрылғыда ештеңе сақталмады, ал дүкен деректері бұлтта қауіпсіз. Қайта көріңіз.
-msg_cloud_restore_done	Дүкен Khaynjo Cloud-тан қайтты: {n} өзгеріс жүктелді. Ашу үшін Иесінің PIN кодын орнатыңыз.
+msg_cloud_restore_done	Дүкен Khaynjo Cloud-тан қайтты: {n} өзгеріс жүктелді. Ашу үшін Иесінің PIN кодын енгізіңіз немесе жаңасын таңдаңыз.
 msg_cloud_restore_other_device	Бұл дүкен әлі басқа құрылғыда ашық. Ол құрылғы тоқтағанша, бұл тек оның өзгерістерін алады.
 msg_cloud_restore_downloading	Дүкен Khaynjo Cloud-тан жүктелуде…
 msg_cloud_restore_has_books	Бұл дүкеннің мұнда өз есеп кітаптары бар, сондықтан оған басқа дүкенді қалпына келтіру мүмкін емес.
@@ -2519,3 +2519,99 @@ settings_grp_devices	Құрылғылар мен деректер
 settings_grp_cloud	Хабарлар мен бұлт
 settings_side_menu	Бүйірлік тақта: қай экрандар көрінеді және олардың реті
 settings_side_menu_title	Бүйірлік тақта
+act_setup_loaded	Баптау файлы жүктелді
+act_setup_undone	Баптау импорты болдырылмады
+setup_files_title	Дүкен баптауының файлы
+setup_files_help	Дүкенге кірмей-ақ оның баптауын бір құрылғыдан екіншісіне көшіріңіз: мәзір, бағалар, фотолар, үстелдер, қызметкерлер (олардың PIN кодтарынсыз) және параметрлер. Шоттар мен төлемдер ешқашан көшпейді.
+setup_save_btn	Дүкен баптауын файлға сақтау…
+setup_help_btn	Баптауға көмек үшін көшірме жіберу…
+setup_load_btn	Баптау файлын жүктеу…
+setup_undo_btn	Соңғы баптау импортын болдырмау
+setup_changes_btn	Өзгерістерімді файлға сақтау…
+setup_open_copy	Баптау көшірмесін ашу…
+setup_copy_banner	Бұл — {shop} дүкенінің баптау көшірмесі. Онда шот ашылмайды және ол ешқашан бұлтқа жіберілмейді. Өзгерістерді енгізіп, оларды файлға сақтаңыз да, дүкенге жіберіңіз.
+setup_review_title	Файл нені өзгертетінін тексеріңіз
+setup_review_from	Жіберген: {who}, жасалған уақыты: {when}. ✓ белгіленген: {m} өзгерістің {n}.
+setup_review_before	Бұл файл мұнда бұрын да жүктелген.
+setup_review_open_orders	Кейбір тапсырыстар ашық: салық мөлшерлемелері олар жабылғаннан кейін ғана өзгереді.
+setup_review_tap	✓ белгісі бар жолдар қолданылады: ✓ қою немесе алу үшін жолды түртіңіз. ? белгісі бар жол қайсысы екенін сұрайды: таңдау үшін оны түртіңіз.
+setup_yes_off	⚠ белгіленген өзгерістерге (ақша, салықтар, құқықтар) келісу үшін осында түртіңіз
+setup_yes_on	✓ Сіз ⚠ белгіленген өзгерістерге (ақша, салықтар, құқықтар) келістіңіз
+setup_apply	Белгіленген өзгерістерді қолдану ({n})
+setup_line_add	қосу
+setup_line_remove	өшіру
+setup_line_new	жаңа ретінде қосу
+setup_line_same	«{name}» сияқты
+setup_line_conflict	мұнда да өзгерген: ✓ белгілемесеңіз, сіздікі қалады
+setup_val_changed	өзгерген
+setup_val_photo	жаңа фото
+setup_val_empty	бос
+setup_val_on	қосулы
+setup_val_off	өшірулі
+setup_applied	Баптау жүктелді ({n} өзгеріс). Болдырмау үшін: Параметрлер → Сақтық көшірме → Соңғы баптау импортын болдырмау.
+setup_saved	Баптау файлы сақталды.
+setup_save_failed	Баптау файлын сақтау мүмкін болмады.
+setup_nothing	Бұл файл осы дүкенде ештеңе өзгертпейді.
+setup_undone	Баптау импорты болдырылмады: {n} қайтарылды, {k} содан бері өзгергендіктен қалдырылды.
+setup_first_summary	{who} дайындаған «{shop}» баптауын жүктейсіз бе? Ол осы жаңа дүкенде {n} өзгеріс жасайды: мәзір, үстелдер, қызметкерлер және параметрлер. Қызметкерлер PIN кодтарын кейін сізден алады.
+setup_load_it	Жүктеу
+setup_copy_opened	{shop} баптау көшірмесі ашылды. Оған PIN код таңдаңыз, өзгерістерді енгізіңіз, содан кейін оларды Параметрлер → Сақтық көшірме бөлімінде файлға сақтаңыз.
+setup_copy_name	{shop} (баптау көшірмесі)
+setup_kind_unit	Өлшем бірлігі
+setup_kind_conversion	Бірлік айырбасы
+setup_kind_tax_rate	Салық мөлшерлемесі
+setup_kind_station	Асүй станциясы
+setup_kind_category	Санат
+setup_kind_area	Аймақ
+setup_kind_table	Үстел
+setup_kind_offer	Ұсыныс
+setup_kind_dish	Тағам
+setup_kind_staff	Қызметкер
+setup_kind_customer	Тұтынушы
+setup_kind_setting	Дүкен параметрі
+setup_field_name	атауы
+setup_field_price	бағасы
+setup_field_photo	фото
+setup_field_category	санат
+setup_field_station	асүй станциясы
+setup_field_tax	салық
+setup_field_aliases	басқа атаулар
+setup_field_available	қолжетімді
+setup_field_role	рөлі
+setup_field_rights	құқықтар
+setup_field_phone	телефон
+setup_field_note	ескертпе
+setup_field_active	қосулы/өшірулі
+setup_field_recipe	рецепт
+setup_field_stock	қор есебі
+setup_field_order	реті
+setup_field_area	аймақ
+setup_field_rate	мөлшерлеме
+setup_field_details	мәліметтер
+setup_set_bill	шот пішімі
+setup_set_kot	асүй талондары
+setup_set_tax	салық
+setup_set_pay	төлемдер
+setup_set_shop	дүкен атауы мен логотипі
+setup_set_screens	экрандар мен бүйірлік панель
+setup_set_other	басқа параметрлер
+pin_hint_old_or_new	Иесінің PIN коды бұлттан қайтты: оны енгізіңіз немесе жаңасын таңдаңыз
+msg_setup_photo_damaged	Баптау файлындағы фото бүлінген. Файлды қайта сұратыңыз.
+msg_setup_copy_no_tills	Баптау көшірмесінде қосымша кассалар болмайды.
+msg_setup_copy_no_cloud	Баптау көшірмесі осы құрылғыда қалады және ешқашан бұлтқа жіберілмейді.
+msg_setup_open_orders	Алдымен ашық тапсырыстарды аяқтаңыз: тапсырыстар ашық тұрғанда салық мөлшерлемелерін өзгерту мүмкін емес.
+msg_xtill_load_setup_file	Баптау файлын жүктеу
+msg_setup_not_copy	Өзгерістерді файлға тек баптау көшірмесі ғана сақтай алады.
+msg_xtill_save_setup_file	Баптау файлын сақтау
+msg_setup_needs_yes	Кейбір өзгерістерге алдымен сіздің жеке келісіміңіз керек.
+msg_setup_wrong_shop	Бұл өзгерістер басқа дүкен үшін жасалған.
+msg_setup_is_copy	Бұл файл — баптауға көмек үшін жасалған дүкен көшірмесі. Оны көмекшінің құрылғысында баптау көшірмесі ретінде ашыңыз.
+msg_setup_undone_already	Бұл импорт бұрын-ақ кері қайтарылған.
+msg_setup_copy_no_bills	Бұл — баптау көшірмесі: онда шот ашылмайды. Өзгерістеріңізді файлға сақтап, дүкенге жіберіңіз.
+msg_setup_not_setup	Бұл Khaynjo баптау файлы емес.
+msg_setup_unknown_kind	Бұл баптау файлында осы Khaynjo білмейтін нәрсе бар. Алдымен қолданбаны жаңартыңыз.
+msg_setup_damaged	Бұл баптау файлы бүлінген немесе толық емес. Оны қайта сұратыңыз.
+msg_setup_newer	Бұл баптау файлын Khaynjo-ның жаңарақ нұсқасы жасаған. Алдымен қолданбаны жаңартыңыз.
+msg_setup_not_fresh	Бұл дүкенде шоттар бар, сондықтан оны жаңа дүкен ретінде жүктеу мүмкін емес.
+msg_xtill_undo_setup_import	Баптау импортын болдырмау
+msg_setup_nothing_to_apply	Қолданатын ештеңе жоқ

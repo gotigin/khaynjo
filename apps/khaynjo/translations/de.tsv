@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	Dieser Shop hat keinen Cloud-Tarif, daher hat die Clou
 msg_cloud_restore_ended	Der Cloud-Tarif dieses Shops ist beendet, daher können seine Daten nicht mehr heruntergeladen werden. Verlängern Sie ihn im Cloud-Shop und versuchen Sie es erneut.
 msg_cloud_restore_support_only	Der Tarif dieses Shops umfasst nur Support, daher hat die Cloud keine Daten von ihm.
 msg_cloud_restore_failed	Der Download wurde vor dem Ende unterbrochen ({why}). Auf diesem Gerät wurde nichts behalten, und die Daten des Shops sind in der Cloud sicher. Versuchen Sie es erneut.
-msg_cloud_restore_done	Der Shop ist aus Khaynjo Cloud zurück: {n} Änderung(en) heruntergeladen. Legen Sie eine Inhaber-PIN fest, um ihn zu öffnen.
+msg_cloud_restore_done	Das Geschäft ist aus der Khaynjo Cloud zurück: {n} Änderung(en) heruntergeladen. Geben Sie Ihre Inhaber-PIN ein oder wählen Sie eine neue, um es zu öffnen.
 msg_cloud_restore_other_device	Dieser Shop ist noch auf einem anderen Gerät geöffnet. Bis jenes Gerät aufhört, empfängt dieses nur dessen Änderungen.
 msg_cloud_restore_downloading	Shop wird aus Khaynjo Cloud heruntergeladen…
 msg_cloud_restore_has_books	Dieser Shop hat hier bereits eigene Bücher, daher kann kein anderer Shop hinein wiederhergestellt werden.
@@ -2519,3 +2519,99 @@ settings_grp_devices	Geräte & Daten
 settings_grp_cloud	Nachrichten & Cloud
 settings_side_menu	Seitenleiste: welche Bildschirme angezeigt werden und ihre Reihenfolge
 settings_side_menu_title	Seitenleiste
+act_setup_loaded	Einrichtungsdatei geladen
+act_setup_undone	Einrichtungsimport rückgängig gemacht
+setup_files_title	Einrichtungsdatei des Geschäfts
+setup_files_help	Die Einrichtung eines Geschäfts zwischen Geräten übertragen, ohne sich dort anzumelden: Speisekarte, Preise, Fotos, Tische, Personal (nie deren PINs) und Einstellungen. Nie Rechnungen oder Zahlungen.
+setup_save_btn	Einrichtung als Datei speichern…
+setup_help_btn	Kopie für Einrichtungshilfe senden…
+setup_load_btn	Einrichtungsdatei laden…
+setup_undo_btn	Letzten Einrichtungsimport rückgängig machen
+setup_changes_btn	Meine Änderungen als Datei speichern…
+setup_open_copy	Einrichtungskopie öffnen…
+setup_copy_banner	Dies ist eine Einrichtungskopie von {shop}. Sie erstellt keine Rechnungen und geht nie in die Cloud. Nehmen Sie die Änderungen vor, speichern Sie sie als Datei und senden Sie diese an das Geschäft.
+setup_review_title	Prüfen, was die Datei ändert
+setup_review_from	Von {who}, erstellt am {when}. Mit ✓ markiert: {n} von {m} Änderungen.
+setup_review_before	Diese Datei wurde hier schon einmal geladen.
+setup_review_open_orders	Einige Bestellungen sind offen: Steuersätze ändern sich erst, wenn sie abgeschlossen sind.
+setup_review_tap	Zeilen mit ✓ werden übernommen: Tippen Sie auf eine Zeile, um ihr ✓ zu setzen oder zu entfernen. Eine Zeile mit ? fragt, was gemeint ist: Tippen Sie zum Auswählen darauf.
+setup_yes_off	Hier tippen, um den mit ⚠ markierten Änderungen zuzustimmen (Geld, Steuern, Rechte)
+setup_yes_on	✓ Sie stimmen den mit ⚠ markierten Änderungen zu (Geld, Steuern, Rechte)
+setup_apply	Markierte Änderungen übernehmen ({n})
+setup_line_add	hinzufügen
+setup_line_remove	entfernen
+setup_line_new	als neu hinzufügen
+setup_line_same	dasselbe wie „{name}“
+setup_line_conflict	hier auch geändert: Ihr Wert bleibt, außer Sie markieren ihn mit ✓
+setup_val_changed	geändert
+setup_val_photo	neues Foto
+setup_val_empty	leer
+setup_val_on	an
+setup_val_off	aus
+setup_applied	Einrichtung geladen ({n} Änderungen). Rückgängig machen: Einstellungen → Sicherung → Letzten Einrichtungsimport rückgängig machen.
+setup_saved	Einrichtungsdatei gespeichert.
+setup_save_failed	Die Einrichtungsdatei konnte nicht gespeichert werden.
+setup_nothing	Nichts in dieser Datei ändert dieses Geschäft.
+setup_undone	Einrichtungsimport rückgängig gemacht: {n} zurückgesetzt, {k} behalten, weil sie seitdem geändert wurden.
+setup_first_summary	Die Einrichtung von „{shop}“ laden, vorbereitet von {who}? Sie nimmt {n} Änderungen in diesem neuen Geschäft vor: Speisekarte, Tische, Personal und Einstellungen. Das Personal bekommt seine PINs später von Ihnen.
+setup_load_it	Laden
+setup_copy_opened	Einrichtungskopie von {shop} geöffnet. Wählen Sie dafür eine PIN, nehmen Sie die Änderungen vor und speichern Sie sie dann unter Einstellungen → Sicherung als Datei.
+setup_copy_name	{shop} (Einrichtungskopie)
+setup_kind_unit	Einheit
+setup_kind_conversion	Einheitenumrechnung
+setup_kind_tax_rate	Steuersatz
+setup_kind_station	Küchenstation
+setup_kind_category	Kategorie
+setup_kind_area	Bereich
+setup_kind_table	Tisch
+setup_kind_offer	Angebot
+setup_kind_dish	Gericht
+setup_kind_staff	Personal
+setup_kind_customer	Kunde
+setup_kind_setting	Geschäftseinstellung
+setup_field_name	Name
+setup_field_price	Preis
+setup_field_photo	Foto
+setup_field_category	Kategorie
+setup_field_station	Küchenstation
+setup_field_tax	Steuer
+setup_field_aliases	andere Namen
+setup_field_available	verfügbar
+setup_field_role	Rolle
+setup_field_rights	Rechte
+setup_field_phone	Telefon
+setup_field_note	Notiz
+setup_field_active	an oder aus
+setup_field_recipe	Rezept
+setup_field_stock	Bestandsführung
+setup_field_order	Reihenfolge
+setup_field_area	Bereich
+setup_field_rate	Satz
+setup_field_details	Details
+setup_set_bill	Rechnungsformat
+setup_set_kot	Küchenbons
+setup_set_tax	Steuer
+setup_set_pay	Zahlungen
+setup_set_shop	Name und Logo des Geschäfts
+setup_set_screens	Bildschirme und Seitenleiste
+setup_set_other	weitere Einstellungen
+pin_hint_old_or_new	Ihre Inhaber-PIN kam aus der Cloud zurück: Geben Sie sie ein oder wählen Sie eine neue
+msg_setup_photo_damaged	Ein Foto in der Einrichtungsdatei ist beschädigt. Fordern Sie die Datei erneut an.
+msg_setup_copy_no_tills	Eine Einrichtungskopie kann keine zusätzlichen Kassen haben.
+msg_setup_copy_no_cloud	Eine Einrichtungskopie bleibt auf diesem Gerät und geht nie in die Cloud.
+msg_setup_open_orders	Schließen Sie zuerst die offenen Bestellungen ab: Steuersätze können sich nicht ändern, solange Bestellungen offen sind.
+msg_xtill_load_setup_file	Einrichtungsdatei laden
+msg_setup_not_copy	Nur eine Einrichtungskopie kann ihre Änderungen als Datei speichern.
+msg_xtill_save_setup_file	Einrichtungsdatei speichern
+msg_setup_needs_yes	Einige Änderungen brauchen zuerst Ihre gesonderte Zustimmung.
+msg_setup_wrong_shop	Diese Änderungen wurden für ein anderes Geschäft gemacht.
+msg_setup_is_copy	Diese Datei ist die Kopie eines Geschäfts für Einrichtungshilfe. Öffnen Sie sie als Einrichtungskopie auf dem Gerät eines Helfers.
+msg_setup_undone_already	Dieser Import wurde bereits rückgängig gemacht.
+msg_setup_copy_no_bills	Dies ist eine Einrichtungskopie: Sie kann keine Rechnungen erstellen. Speichern Sie Ihre Änderungen als Datei und senden Sie sie an das Geschäft.
+msg_setup_not_setup	Dies ist keine Khaynjo-Einrichtungsdatei.
+msg_setup_unknown_kind	Diese Einrichtungsdatei enthält etwas, das dieses Khaynjo nicht kennt. Aktualisieren Sie zuerst die App.
+msg_setup_damaged	Diese Einrichtungsdatei ist beschädigt oder unvollständig. Fordern Sie sie erneut an.
+msg_setup_newer	Diese Einrichtungsdatei wurde mit einem neueren Khaynjo erstellt. Aktualisieren Sie zuerst die App.
+msg_setup_not_fresh	Dieses Geschäft hat bereits Rechnungen und kann daher nicht als neues Geschäft laden.
+msg_xtill_undo_setup_import	Einrichtungsimport rückgängig machen
+msg_setup_nothing_to_apply	Nichts zu übernehmen

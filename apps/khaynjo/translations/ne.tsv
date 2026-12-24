@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	यो पसलको क्लाउड योजन
 msg_cloud_restore_ended	यो पसलको क्लाउड योजना सकिएको छ, त्यसैले यसको डाटा अब डाउनलोड गर्न सकिँदैन। क्लाउड पसलमा नवीकरण गरी फेरि प्रयास गर्नुहोस्।
 msg_cloud_restore_support_only	यो पसलको योजना सहयोग मात्र हो, त्यसैले क्लाउडमा यसको कुनै डाटा छैन।
 msg_cloud_restore_failed	डाउनलोड पूरा हुनुअघि रोकियो ({why})। यो उपकरणमा केही राखिएन र पसलको डाटा क्लाउडमा सुरक्षित छ। फेरि प्रयास गर्नुहोस्।
-msg_cloud_restore_done	पसल खायन्जो क्लाउडबाट फर्कियो: {n} परिवर्तन डाउनलोड भए। खोल्न मालिक पिन सेट गर्नुहोस्।
+msg_cloud_restore_done	पसल Khaynjo Cloud बाट फर्कियो: {n} परिवर्तन डाउनलोड भए। खोल्न आफ्नो मालिकको PIN हाल्नुहोस्, वा नयाँ छान्नुहोस्।
 msg_cloud_restore_other_device	यो पसल अझै अर्को उपकरणमा खुला छ। त्यो उपकरण नरोकिएसम्म यसले त्यसका परिवर्तन मात्र पाउँछ।
 msg_cloud_restore_downloading	खायन्जो क्लाउडबाट पसल डाउनलोड हुँदैछ…
 msg_cloud_restore_has_books	यो पसलको आफ्नै खाता यहाँ पहिल्यै छ, त्यसैले यसमा अर्को पसल फिर्ता ल्याउन सकिँदैन।
@@ -2519,3 +2519,99 @@ settings_grp_devices	उपकरण र डेटा
 settings_grp_cloud	सन्देश र क्लाउड
 settings_side_menu	साइडबार: कुन स्क्रिन देखिन्छन्, र तिनको क्रम
 settings_side_menu_title	साइडबार
+act_setup_loaded	सेटअप फाइल लोड भयो
+act_setup_undone	सेटअप आयात पूर्ववत् भयो
+setup_files_title	पसलको सेटअप फाइल
+setup_files_help	पसलमा साइन इन नगरी यसको सेटअप एउटा यन्त्रबाट अर्कोमा सार्नुहोस्: मेनु, मूल्य, फोटो, टेबल, कर्मचारी (उनीहरूको PIN कहिल्यै होइन) र सेटिङ। बिल वा भुक्तानी कहिल्यै होइन।
+setup_save_btn	पसलको सेटअप फाइलको रूपमा सेभ गर्नुहोस्…
+setup_help_btn	सेटअप सहयोगका लागि प्रति पठाउनुहोस्…
+setup_load_btn	सेटअप फाइल लोड गर्नुहोस्…
+setup_undo_btn	पछिल्लो सेटअप आयात पूर्ववत् गर्नुहोस्
+setup_changes_btn	मेरा परिवर्तनहरू फाइलको रूपमा सेभ गर्नुहोस्…
+setup_open_copy	सेटअप प्रति खोल्नुहोस्…
+setup_copy_banner	यो {shop} को सेटअप प्रति हो। यसले बिल लिँदैन र कहिल्यै क्लाउडमा जाँदैन। परिवर्तनहरू गर्नुहोस्, त्यसपछि फाइलको रूपमा सेभ गरेर पसलमा पठाउनुहोस्।
+setup_review_title	फाइलले के बदल्छ जाँच गर्नुहोस्
+setup_review_from	{who} बाट, {when} मा बनाइएको। ✓ चिन्ह लगाइएका: {m} मध्ये {n} परिवर्तन।
+setup_review_before	यो फाइल यहाँ पहिले पनि लोड गरिएको थियो।
+setup_review_open_orders	केही अर्डर खुला छन्: कर दर ती बन्द भएपछि मात्र बदलिन्छ।
+setup_review_tap	✓ भएका लाइनहरू लागू हुनेछन्: ✓ थप्न वा हटाउन लाइनमा थिच्नुहोस्। ? भएको लाइनले कुन चाहिएको हो भनेर सोध्छ: छान्न यसमा थिच्नुहोस्।
+setup_yes_off	⚠ चिन्ह लगाइएका परिवर्तनमा सहमति दिन यहाँ थिच्नुहोस् (पैसा, कर, अधिकार)
+setup_yes_on	✓ तपाईं ⚠ चिन्ह लगाइएका परिवर्तनमा सहमत हुनुहुन्छ (पैसा, कर, अधिकार)
+setup_apply	चिन्ह लगाइएका परिवर्तन लागू गर्नुहोस् ({n})
+setup_line_add	थप्ने
+setup_line_remove	हटाउने
+setup_line_new	नयाँको रूपमा थप्ने
+setup_line_same	“{name}” जस्तै
+setup_line_conflict	यहाँ पनि बदलियो: तपाईंले ✓ नलगाएसम्म तपाईंकै रहन्छ
+setup_val_changed	बदलियो
+setup_val_photo	नयाँ फोटो
+setup_val_empty	खाली
+setup_val_on	खुला
+setup_val_off	बन्द
+setup_applied	सेटअप लोड भयो ({n} परिवर्तन)। पूर्ववत् गर्न: सेटिङ → ब्याकअप → पछिल्लो सेटअप आयात पूर्ववत् गर्नुहोस्।
+setup_saved	सेटअप फाइल सेभ भयो।
+setup_save_failed	सेटअप फाइल सेभ गर्न सकिएन।
+setup_nothing	यो फाइलमा यो पसल बदल्ने केही छैन।
+setup_undone	सेटअप आयात पूर्ववत् भयो: {n} फिर्ता राखियो, {k} पछि बदलिएकाले राखियो।
+setup_first_summary	{who} ले तयार पारेको “{shop}” को सेटअप लोड गर्ने? यसले यो नयाँ पसलमा {n} परिवर्तन गर्छ: मेनु, टेबल, कर्मचारी र सेटिङ। कर्मचारीले आफ्नो PIN पछि तपाईंबाट पाउनेछन्।
+setup_load_it	लोड गर्नुहोस्
+setup_copy_opened	{shop} को सेटअप प्रति खुल्यो। यसका लागि एउटा PIN छान्नुहोस्, परिवर्तनहरू गर्नुहोस्, त्यसपछि सेटिङ → ब्याकअपमा फाइलको रूपमा सेभ गर्नुहोस्।
+setup_copy_name	{shop} (सेटअप प्रति)
+setup_kind_unit	एकाइ
+setup_kind_conversion	एकाइ रूपान्तरण
+setup_kind_tax_rate	कर दर
+setup_kind_station	भान्सा स्टेसन
+setup_kind_category	वर्ग
+setup_kind_area	क्षेत्र
+setup_kind_table	टेबल
+setup_kind_offer	अफर
+setup_kind_dish	परिकार
+setup_kind_staff	कर्मचारी
+setup_kind_customer	ग्राहक
+setup_kind_setting	पसल सेटिङ
+setup_field_name	नाम
+setup_field_price	मूल्य
+setup_field_photo	फोटो
+setup_field_category	वर्ग
+setup_field_station	भान्सा स्टेसन
+setup_field_tax	कर
+setup_field_aliases	अरू नाम
+setup_field_available	उपलब्ध
+setup_field_role	भूमिका
+setup_field_rights	अधिकार
+setup_field_phone	फोन
+setup_field_note	टिप्पणी
+setup_field_active	खुला वा बन्द
+setup_field_recipe	विधि
+setup_field_stock	स्टक ट्र्याकिङ
+setup_field_order	क्रम
+setup_field_area	क्षेत्र
+setup_field_rate	दर
+setup_field_details	विवरण
+setup_set_bill	बिल ढाँचा
+setup_set_kot	भान्सा टिकट
+setup_set_tax	कर
+setup_set_pay	भुक्तानी
+setup_set_shop	पसलको नाम र लोगो
+setup_set_screens	स्क्रिन र साइडबार
+setup_set_other	अरू सेटिङ
+pin_hint_old_or_new	तपाईंको मालिकको PIN क्लाउडबाट फर्कियो: यो हाल्नुहोस्, वा नयाँ छान्नुहोस्
+msg_setup_photo_damaged	सेटअप फाइलको एउटा फोटो बिग्रिएको छ। फाइल फेरि माग्नुहोस्।
+msg_setup_copy_no_tills	सेटअप प्रतिमा अतिरिक्त टिल हुन सक्दैन।
+msg_setup_copy_no_cloud	सेटअप प्रति यही यन्त्रमा रहन्छ र कहिल्यै क्लाउडमा जाँदैन।
+msg_setup_open_orders	पहिले खुला अर्डरहरू सक्नुहोस्: अर्डर खुला हुँदा कर दर बदलिन सक्दैन।
+msg_xtill_load_setup_file	सेटअप फाइल लोड गर्नुहोस्
+msg_setup_not_copy	सेटअप प्रतिले मात्र आफ्ना परिवर्तनहरू फाइलको रूपमा सेभ गर्न सक्छ।
+msg_xtill_save_setup_file	सेटअप फाइल सेभ गर्नुहोस्
+msg_setup_needs_yes	केही परिवर्तनलाई पहिले तपाईंको छुट्टै सहमति चाहिन्छ।
+msg_setup_wrong_shop	यी परिवर्तनहरू अर्को पसलका लागि बनाइएका हुन्।
+msg_setup_is_copy	यो फाइल सेटअप सहयोगका लागि पसलको प्रति हो। सहयोगीको यन्त्रमा सेटअप प्रतिको रूपमा खोल्नुहोस्।
+msg_setup_undone_already	यो आयात पहिले नै पूर्ववत् गरिसकिएको छ।
+msg_setup_copy_no_bills	यो सेटअप प्रति हो: यसले बिल लिन सक्दैन। आफ्ना परिवर्तनहरू फाइलको रूपमा सेभ गरेर पसलमा पठाउनुहोस्।
+msg_setup_not_setup	यो Khaynjo सेटअप फाइल होइन।
+msg_setup_unknown_kind	यो सेटअप फाइलमा यो Khaynjo ले नचिनेको कुरा छ। पहिले एप अपडेट गर्नुहोस्।
+msg_setup_damaged	यो सेटअप फाइल बिग्रिएको वा अपूर्ण छ। फेरि माग्नुहोस्।
+msg_setup_newer	यो सेटअप फाइल नयाँ Khaynjo ले बनाएको हो। पहिले एप अपडेट गर्नुहोस्।
+msg_setup_not_fresh	यो पसलमा पहिले नै बिल छन्, त्यसैले नयाँ पसलको रूपमा लोड हुन सक्दैन।
+msg_xtill_undo_setup_import	सेटअप आयात पूर्ववत् गर्नुहोस्
+msg_setup_nothing_to_apply	लागू गर्न केही छैन

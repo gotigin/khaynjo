@@ -2380,7 +2380,7 @@ msg_cloud_restore_no_plan	Cette boutique n’a pas de forfait cloud, donc le clo
 msg_cloud_restore_ended	Le forfait cloud de cette boutique est terminé, ses données ne peuvent donc plus être téléchargées. Renouvelez-le dans la Boutique cloud, puis réessayez.
 msg_cloud_restore_support_only	Le forfait de cette boutique comprend seulement l’assistance, donc le cloud ne conserve aucune de ses données.
 msg_cloud_restore_failed	Le téléchargement s’est arrêté avant la fin ({why}). Rien n’a été gardé sur cet appareil et les données de la boutique sont en sécurité dans le cloud. Réessayez.
-msg_cloud_restore_done	La boutique est revenue de Khaynjo Cloud : {n} modification(s) téléchargée(s). Définissez un PIN propriétaire pour l’ouvrir.
+msg_cloud_restore_done	Le commerce est revenu de Khaynjo Cloud : {n} modification(s) téléchargée(s). Saisissez votre PIN propriétaire, ou choisissez-en un nouveau, pour l'ouvrir.
 msg_cloud_restore_other_device	Cette boutique est encore ouverte sur un autre appareil. Tant que cet appareil ne s’arrête pas, celui-ci reçoit seulement ses modifications.
 msg_cloud_restore_downloading	Téléchargement de la boutique depuis Khaynjo Cloud…
 msg_cloud_restore_has_books	Cette boutique a déjà ses propres comptes ici, donc une autre boutique ne peut pas y être restaurée.
@@ -2519,3 +2519,99 @@ settings_grp_devices	Appareils et données
 settings_grp_cloud	Messages et cloud
 settings_side_menu	Barre latérale : écrans affichés et leur ordre
 settings_side_menu_title	Barre latérale
+act_setup_loaded	Fichier de configuration chargé
+act_setup_undone	Import de configuration annulé
+setup_files_title	Fichier de configuration du commerce
+setup_files_help	Transférer la configuration d'un commerce entre appareils sans s'y connecter : menu, prix, photos, tables, personnel (jamais leurs PIN) et réglages. Jamais de factures ni de paiements.
+setup_save_btn	Enregistrer la configuration dans un fichier…
+setup_help_btn	Envoyer une copie pour aide à la configuration…
+setup_load_btn	Charger un fichier de configuration…
+setup_undo_btn	Annuler le dernier import de configuration
+setup_changes_btn	Enregistrer mes modifications dans un fichier…
+setup_open_copy	Ouvrir une copie de configuration…
+setup_copy_banner	Ceci est une copie de configuration de {shop}. Elle ne prend aucune facture et ne va jamais dans le cloud. Faites les modifications, puis enregistrez-les dans un fichier et envoyez-le au commerce.
+setup_review_title	Vérifier ce que le fichier change
+setup_review_from	De {who}, créé le {when}. Marquées ✓ : {n} sur {m} modifications.
+setup_review_before	Ce fichier a déjà été chargé ici.
+setup_review_open_orders	Des commandes sont ouvertes : les taux de taxe ne changent qu'une fois celles-ci clôturées.
+setup_review_tap	Les lignes avec ✓ seront appliquées : touchez une ligne pour ajouter ou retirer son ✓. Une ligne avec ? demande de quoi il s'agit : touchez-la pour choisir.
+setup_yes_off	Touchez ici pour accepter les modifications marquées ⚠ (argent, taxes, droits)
+setup_yes_on	✓ Vous acceptez les modifications marquées ⚠ (argent, taxes, droits)
+setup_apply	Appliquer les modifications marquées ({n})
+setup_line_add	ajouter
+setup_line_remove	retirer
+setup_line_new	ajouter comme nouveau
+setup_line_same	identique à « {name} »
+setup_line_conflict	modifié ici aussi : votre valeur reste sauf si vous la marquez ✓
+setup_val_changed	modifié
+setup_val_photo	nouvelle photo
+setup_val_empty	vide
+setup_val_on	activé
+setup_val_off	désactivé
+setup_applied	Configuration chargée ({n} modifications). Pour annuler : Réglages → Sauvegarde → Annuler le dernier import de configuration.
+setup_saved	Fichier de configuration enregistré.
+setup_save_failed	Impossible d'enregistrer le fichier de configuration.
+setup_nothing	Rien dans ce fichier ne modifie ce commerce.
+setup_undone	Import de configuration annulé : {n} rétablis, {k} conservés car modifiés depuis.
+setup_first_summary	Charger la configuration de « {shop} » préparée par {who} ? Elle apporte {n} modifications à ce nouveau commerce : menu, tables, personnel et réglages. Le personnel recevra ses PIN de votre part plus tard.
+setup_load_it	Charger
+setup_copy_opened	Copie de configuration de {shop} ouverte. Choisissez un PIN pour elle, faites les modifications, puis enregistrez-les dans un fichier dans Réglages → Sauvegarde.
+setup_copy_name	{shop} (copie de configuration)
+setup_kind_unit	Unité
+setup_kind_conversion	Conversion d'unités
+setup_kind_tax_rate	Taux de taxe
+setup_kind_station	Poste de cuisine
+setup_kind_category	Catégorie
+setup_kind_area	Zone
+setup_kind_table	Table
+setup_kind_offer	Offre
+setup_kind_dish	Plat
+setup_kind_staff	Personnel
+setup_kind_customer	Client
+setup_kind_setting	Réglage du commerce
+setup_field_name	nom
+setup_field_price	prix
+setup_field_photo	photo
+setup_field_category	catégorie
+setup_field_station	poste de cuisine
+setup_field_tax	taxe
+setup_field_aliases	autres noms
+setup_field_available	disponible
+setup_field_role	rôle
+setup_field_rights	droits
+setup_field_phone	téléphone
+setup_field_note	note
+setup_field_active	activé ou non
+setup_field_recipe	recette
+setup_field_stock	suivi du stock
+setup_field_order	ordre
+setup_field_area	zone
+setup_field_rate	taux
+setup_field_details	détails
+setup_set_bill	format de facture
+setup_set_kot	bons de cuisine
+setup_set_tax	taxe
+setup_set_pay	paiements
+setup_set_shop	nom et logo du commerce
+setup_set_screens	écrans et barre latérale
+setup_set_other	autres réglages
+pin_hint_old_or_new	Votre PIN propriétaire est revenu du cloud : saisissez-le ou choisissez-en un nouveau
+msg_setup_photo_damaged	Une photo du fichier de configuration est endommagée. Redemandez le fichier.
+msg_setup_copy_no_tills	Une copie de configuration ne peut pas avoir de caisses supplémentaires.
+msg_setup_copy_no_cloud	Une copie de configuration reste sur cet appareil et ne va jamais dans le cloud.
+msg_setup_open_orders	Terminez d'abord les commandes ouvertes : les taux de taxe ne peuvent pas changer tant que des commandes sont ouvertes.
+msg_xtill_load_setup_file	Charger un fichier de configuration
+msg_setup_not_copy	Seule une copie de configuration peut enregistrer ses modifications dans un fichier.
+msg_xtill_save_setup_file	Enregistrer un fichier de configuration
+msg_setup_needs_yes	Certaines modifications demandent d'abord votre accord séparé.
+msg_setup_wrong_shop	Ces modifications ont été faites pour un autre commerce.
+msg_setup_is_copy	Ce fichier est la copie d'un commerce pour aide à la configuration. Ouvrez-le comme copie de configuration sur l'appareil d'un assistant.
+msg_setup_undone_already	Cet import a déjà été annulé.
+msg_setup_copy_no_bills	Ceci est une copie de configuration : elle ne peut pas prendre de factures. Enregistrez vos modifications dans un fichier et envoyez-le au commerce.
+msg_setup_not_setup	Ce n'est pas un fichier de configuration Khaynjo.
+msg_setup_unknown_kind	Ce fichier de configuration contient quelque chose que ce Khaynjo ne connaît pas. Mettez d'abord l'application à jour.
+msg_setup_damaged	Ce fichier de configuration est endommagé ou incomplet. Redemandez-le.
+msg_setup_newer	Ce fichier de configuration a été créé par un Khaynjo plus récent. Mettez d'abord l'application à jour.
+msg_setup_not_fresh	Ce commerce a déjà des factures, il ne peut donc pas être chargé comme nouveau commerce.
+msg_xtill_undo_setup_import	Annuler un import de configuration
+msg_setup_nothing_to_apply	Rien à appliquer

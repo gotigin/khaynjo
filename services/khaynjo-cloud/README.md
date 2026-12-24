@@ -200,6 +200,14 @@ row per photo.
 - `DELETE …/photos?device_id=…`: every photo of the shop (the owner's
   "Delete photos"). Push gate.
 
+### Staff PINs
+
+A `staff` row's `pin_hash` (a salted hash, never the PIN) is kept sealed
+with `PIN_SEAL_KEY` (64 hex characters; `src/pin_seal.rs`), bound to the shop
+and the person; only the newest per person stays, and only the shop's own
+pull opens it. Without the key it is not kept. A `password_hash` is never
+kept. Production key: `scripts/live-billing-flip.sh pins` (docs/LIVE_BILLING.md).
+
 ### Clearing part of the history
 
 `POST /v1/sync/books/{books_id}/clear` (push gate, a device that may push,
