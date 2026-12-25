@@ -4,7 +4,7 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2026-12-25 evening, by Cursor.
+Last updated: 2026-12-25 21:17 IST, by Cursor. This Cursor session is ending.
 
 ## Where things stand
 
@@ -29,7 +29,7 @@ Last updated: 2026-12-25 evening, by Cursor.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Cursor | `cursor/handover-ready-for-final-test` | This note | In progress |
+| Cursor | `cursor/handover-ready-for-final-test` (PR 82) | This note | PR open, CI green. This Cursor session is ending. |
 
 Add a row before you start; remove it once the PR is merged.
 
