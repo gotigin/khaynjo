@@ -1110,7 +1110,12 @@ pub mod checks {
                 if value.trim().is_empty() && !en_of(key).trim().is_empty() {
                     problems.push(format!("{code}/{key}: empty"));
                 }
-                if placeholders(value) != placeholders(en_of(key)) {
+                // Filled by name, so a language may put them in its own order.
+                let mut theirs = placeholders(value);
+                let mut ours = placeholders(en_of(key));
+                theirs.sort_unstable();
+                ours.sort_unstable();
+                if theirs != ours {
                     problems.push(format!("{code}/{key}: placeholders differ from English"));
                 }
             }

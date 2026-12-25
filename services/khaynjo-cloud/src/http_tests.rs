@@ -92,6 +92,7 @@ impl Api {
             photos: crate::photos::PhotoStore::Dir(
                 std::env::temp_dir().join(format!("khaynjo-cloud-photos-{}", Uuid::new_v4())),
             ),
+            onsite: crate::onsite::Settings::default(),
         });
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
@@ -2156,6 +2157,7 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
         connect: None,
         house: Default::default(),
         photos: crate::photos::PhotoStore::Off,
+        onsite: crate::onsite::Settings::default(),
     });
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -3580,4 +3582,292 @@ async fn pg_kept_data_goes_on_its_day_or_when_asked() {
     let view = api.ok_as("GET", "/v1/me/deletion", &back, None).await;
     assert_eq!(view["kept"][0]["data_kept"], json!(false), "{view}");
     assert!(view["kept"][0]["shops"][0]["paid_until"].is_string(), "{view}");
+}
+
+// ---------------------------------------------------------------------------
+// Onsite agent jobs (`crate::onsite`)
+// ---------------------------------------------------------------------------
+
+/// A support agent made through the ops route; gives back its public id.
+async fn onsite_agent(api: &Api, agent_type: &str) -> String {
+    let id = format!("ag_{}", &Uuid::new_v4().simple().to_string()[..10]);
+    api.ops_ok(
+        "POST",
+        "/v1/ops/agents",
+        Some(json!({
+            "agent_id": id,
+            "login_email": format!("{id}@khaynjo.com"),
+            "display_name": "Ravi Onsite",
+            "agent_type": agent_type,
+        })),
+    )
+    .await;
+    id
+}
+
+fn onsite_request(agent: &str) -> Value {
+    json!({
+        "agent_id": agent,
+        "contact_name": "Asha",
+        "contact_phone": "+91 98000 00000",
+        "place": "MG Road, Pune",
+        "needs": "Set up the menu and the two printers",
+    })
+}
+
+/// A new job for `who`: its id, reference and the agent's private token.
+async fn onsite_job(api: &Api, who: &str, agent: &str) -> (String, String, String) {
+    let made = api.ok("POST", "/v1/onsite/jobs", who, Some(onsite_request(agent))).await;
+    let job = &made["job"];
+    let (id, job_ref) = (job["job_id"].as_str().unwrap().to_string(), job["job_ref"].as_str().unwrap().to_string());
+    // The first link went by mail; ops can make a new one (and the old stops).
+    let link = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/agent-link"), None).await;
+    let token = link["agent_link"].as_str().unwrap().split("#t=").nth(1).unwrap().to_string();
+    (id, job_ref, token)
+}
+
+/// Quote ₹9,000 work + ₹2,000 travel + ₹1,000 other = ₹12,000, 30 support days.
+async fn onsite_quote(api: &Api, token: &str) -> Value {
+    let (status, text) = api
+        .send(
+            "POST",
+            "/v1/onsite/agent/quote",
+            None,
+            Some(json!({ "token": token, "work_paise": 900_000, "travel_paise": 200_000, "other_paise": 100_000, "support_days": 30, "note": "two visits" })),
+        )
+        .await;
+    assert_eq!(status, 200, "{text}");
+    serde_json::from_str(&text).unwrap()
+}
+
+async fn onsite_paid_job(api: &Api, who: &str, agent: &str) -> (String, String, String) {
+    let (id, job_ref, token) = onsite_job(api, who, agent).await;
+    onsite_quote(api, &token).await;
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/checkout"), who, Some(json!({}))).await;
+    let paid = api.ok("POST", &format!("/v1/onsite/jobs/{id}/sandbox/complete"), who, None).await;
+    assert_eq!(paid["job"]["status"], "paid", "{paid}");
+    (id, job_ref, token)
+}
+
+/// The whole flow as the owner decided it: the customer asks, the agent
+/// quotes, Gotigin approves (25% of the whole total, travel included), the
+/// customer pays Gotigin, the agent is paid 25 / 50 / 25 — and a complaint
+/// holds what is unpaid, and a refund gives back only that.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_job_from_request_to_refund() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let customer = someone("onsite-customer");
+    let customer = customer.as_str();
+    let other = someone("onsite-other");
+    let agent = onsite_agent(api, "support").await;
+    let sales_only = onsite_agent(api, "sales").await;
+
+    // Asking: every field, a support agent; no shop or cloud year needed.
+    refused("a sales-only agent", api.send("POST", "/v1/onsite/jobs", Some(customer), Some(onsite_request(&sales_only))).await, 400, "agent_not_onsite");
+    refused("an unknown agent", api.send("POST", "/v1/onsite/jobs", Some(customer), Some(onsite_request("ag_nobody_here"))).await, 404, "agent_not_found");
+    let mut missing = onsite_request(&agent);
+    missing["contact_phone"] = json!(" ");
+    refused("no phone", api.send("POST", "/v1/onsite/jobs", Some(customer), Some(missing)).await, 400, "bad_request");
+    refused("not signed in", api.send("POST", "/v1/onsite/jobs", None, Some(onsite_request(&agent))).await, 401, "unauthorized");
+
+    let (id, job_ref, token) = onsite_job(api, customer, &agent).await;
+    refused("another account's job", api.send("POST", &format!("/v1/onsite/jobs/{id}/checkout"), Some(&other), Some(json!({}))).await, 404, "job_not_found");
+    refused("an old link", api.send("POST", "/v1/onsite/agent/view", None, Some(json!({ "token": "0".repeat(64) }))).await, 404, "agent_link_invalid");
+
+    // The agent sees whom to visit, quotes, and sees what they receive.
+    let seen = api.ok_as("POST", "/v1/onsite/agent/view", "unused:x@example.test", Some(json!({ "token": token }))).await;
+    assert_eq!(seen["job"]["contact_phone"], "+91 98000 00000");
+    refused(
+        "support past 45 days",
+        api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 900_000, "support_days": 46 }))).await,
+        400,
+        "quote_invalid",
+    );
+    refused(
+        "a negative line",
+        api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 900_000, "travel_paise": -1, "support_days": 10 }))).await,
+        400,
+        "quote_invalid",
+    );
+    let quoted = onsite_quote(api, &token).await;
+    assert_eq!(quoted["job"]["quote"]["total_paise"], 1_200_000);
+    assert_eq!(quoted["job"]["agent_paise"], 900_000, "25% of the whole ₹12,000 is Gotigin's: {quoted}");
+    let planned: Vec<i64> = quoted["job"]["parts"].as_array().unwrap().iter().map(|p| p["amount_paise"].as_i64().unwrap()).collect();
+    assert_eq!(planned, vec![225_000, 450_000, 225_000]);
+
+    // The customer sees no quote and cannot pay before Gotigin approves.
+    let mine = api.ok("GET", "/v1/onsite/jobs", customer, None).await;
+    assert_eq!(mine["jobs"][0]["quote"], Value::Null, "{mine}");
+    assert!(mine["jobs"][0].get("agent_paise").is_none(), "the split is not the customer's to see");
+    refused("pay before approval", api.send("POST", &format!("/v1/onsite/jobs/{id}/checkout"), Some(customer), Some(json!({}))).await, 409, "job_state");
+
+    // Gotigin sends it back once, the agent quotes again, Gotigin approves.
+    refused("send back without a note", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/send-back"), Some(json!({}))).await, 400, "bad_request");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/send-back"), Some(json!({ "note": "say which printers" }))).await;
+    onsite_quote(api, &token).await;
+    let approved = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+    assert_eq!(approved["job"]["gotigin_paise"], 300_000);
+    refused("quote after approval", api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 1, "support_days": 1 }))).await, 409, "job_state");
+    let mine = api.ok("GET", "/v1/onsite/jobs", customer, None).await;
+    assert_eq!(mine["jobs"][0]["quote"]["total_paise"], 1_200_000);
+    assert_eq!(mine["jobs"][0]["quote"]["support_days"], 30);
+    assert_eq!(mine["jobs"][0]["can"]["pay"], true);
+
+    // Paying Gotigin: part 1 (25% of the agent's ₹9,000) is due at once.
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/checkout"), customer, Some(json!({}))).await;
+    let paid = api.ok("POST", &format!("/v1/onsite/jobs/{id}/sandbox/complete"), customer, None).await;
+    assert_eq!(paid["job"]["status"], "paid");
+    let again = api.ok("POST", &format!("/v1/onsite/jobs/{id}/sandbox/complete"), customer, None).await;
+    assert_eq!(again["job"]["status"], "paid", "a repeat changes nothing");
+    let due = api.ops_ok("GET", "/v1/ops/onsite/jobs?status=due", None).await;
+    assert!(due["jobs"].as_array().unwrap().iter().any(|j| j["job_ref"] == json!(job_ref) && j["due_to_agent_paise"] == 225_000), "{due}");
+    refused("part 2 before the shop runs", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/2/paid"), Some(json!({ "reference": "UPI-2" }))).await, 409, "payout_not_due");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/paid"), Some(json!({ "reference": "UPI-1" }))).await;
+    refused("part 1 twice", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/paid"), Some(json!({ "reference": "UPI-1b" }))).await, 409, "payout_not_due");
+
+    // The agent marks the work done; the customer says the shop runs:
+    // part 2 due now, part 3 when the 30 support days end.
+    api.ok_as("POST", "/v1/onsite/agent/done", "unused:x@example.test", Some(json!({ "token": token, "note": "menu loaded" }))).await;
+    let running = api.ok("POST", &format!("/v1/onsite/jobs/{id}/running"), customer, None).await;
+    assert_eq!(running["job"]["status"], "running");
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    let parts = ops["job"]["payouts"].as_array().unwrap();
+    assert_eq!(parts[1]["status"], "due");
+    assert_eq!(parts[2]["status"], "waiting");
+    let p3_due = DateTime::parse_from_rfc3339(parts[2]["due_at"].as_str().unwrap()).unwrap();
+    let days = (p3_due.with_timezone(&Utc) - Utc::now()).num_hours();
+    assert!((29 * 24..=30 * 24).contains(&days), "part 3 due in 30 days, not {days} hours");
+    assert_eq!(ops["job"]["unpaid_to_agent_paise"], 675_000);
+
+    // Not satisfied: what is unpaid is held, and cannot be paid out.
+    refused("an empty complaint", api.send("POST", &format!("/v1/onsite/jobs/{id}/complaint"), Some(customer), Some(json!({ "text": "" }))).await, 400, "bad_request");
+    let c = api.ok("POST", &format!("/v1/onsite/jobs/{id}/complaint"), customer, Some(json!({ "text": "printer still not working" }))).await;
+    assert_eq!(c["job"]["status"], "complaint");
+    assert_eq!(c["job"]["refundable_now_paise"], 675_000, "only the agent's unpaid part comes back");
+    refused("paying a held part", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/2/paid"), Some(json!({ "reference": "UPI-2" }))).await, 409, "payout_not_due");
+    refused("a no-show after the work was done", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/refund"), Some(json!({ "no_show": true }))).await, 409, "job_state");
+
+    // Gotigin refunds: the held parts only; Gotigin keeps its 25% and part 1 stays the agent's.
+    let r = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/refund"), Some(json!({ "note": "agent could not fix it" }))).await;
+    assert_eq!(r["job"]["status"], "refunded");
+    assert_eq!(r["job"]["refund_paise"], 675_000);
+    assert_eq!(r["job"]["refund_kind"], "unpaid_parts");
+    let statuses: Vec<&str> = r["job"]["payouts"].as_array().unwrap().iter().map(|p| p["status"].as_str().unwrap()).collect();
+    assert_eq!(statuses, vec!["paid", "refunded", "refunded"]);
+    let mine = api.ok("GET", "/v1/onsite/jobs", customer, None).await;
+    assert_eq!(mine["jobs"][0]["status"], "refunded");
+    assert_eq!(mine["jobs"][0]["can"]["complain"], false);
+}
+
+/// The agent never came: everything goes back and what Gotigin paid the
+/// agent is to be recovered. A complaint settled in the agent's favour
+/// resumes the job; a silent customer counts as "running" after 7 days;
+/// the last part closes the job.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_no_show_resume_and_silent_customer() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let customer = someone("onsite-customer");
+    let customer = customer.as_str();
+    let agent = onsite_agent(api, "sales_and_support").await;
+
+    // No-show.
+    let (id, job_ref, _) = onsite_paid_job(api, customer, &agent).await;
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/paid"), Some(json!({ "reference": "UPI-1" }))).await;
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/complaint"), customer, Some(json!({ "text": "nobody came" }))).await;
+    let r = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/refund"), Some(json!({ "no_show": true, "note": "agent did not visit" }))).await;
+    assert_eq!(r["job"]["refund_paise"], 1_200_000, "a no-show gives the whole total back");
+    assert_eq!(r["job"]["refund_kind"], "no_show");
+    let statuses: Vec<&str> = r["job"]["payouts"].as_array().unwrap().iter().map(|p| p["status"].as_str().unwrap()).collect();
+    assert_eq!(statuses, vec!["reclaim", "refunded", "refunded"]);
+    refused("recover a part not to recover", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/2/recovered"), Some(json!({ "reference": "x" }))).await, 409, "payout_not_due");
+    let back = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/recovered"), Some(json!({ "reference": "UPI-back" }))).await;
+    assert_eq!(back["job"]["payouts"][0]["status"], "recovered");
+
+    // Complaint, then resume: parts go back to waiting.
+    let (id, job_ref, token) = onsite_paid_job(api, customer, &agent).await;
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/complaint"), customer, Some(json!({ "text": "late" }))).await;
+    refused("resume without a note", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/resume"), Some(json!({}))).await, 400, "bad_request");
+    let resumed = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/resume"), Some(json!({ "note": "agent comes tomorrow" }))).await;
+    assert_eq!(resumed["job"]["status"], "paid");
+    assert_eq!(resumed["job"]["payouts"][0]["status"], "due");
+
+    // The customer says nothing for 7 days after "work done": running.
+    api.ok_as("POST", "/v1/onsite/agent/done", "unused:x@example.test", Some(json!({ "token": token }))).await;
+    sqlx::query("UPDATE onsite_jobs SET work_done_at = now() - interval '8 days' WHERE job_ref = $1")
+        .bind(&job_ref)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    crate::onsite::check_once(&api.state, Utc::now()).await.unwrap();
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "running");
+    assert_eq!(ops["job"]["running_by"], "auto");
+
+    // Every part paid: closed. (Support days ended: move part 3's day back.)
+    sqlx::query("UPDATE onsite_job_payouts SET due_at = now() - interval '1 minute' FROM onsite_jobs j WHERE j.job_id = onsite_job_payouts.job_id AND j.job_ref = $1")
+        .bind(&job_ref)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    for part in 1..=3 {
+        api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/{part}/paid"), Some(json!({ "reference": format!("UPI-{part}") }))).await;
+    }
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "closed");
+    refused("a complaint after every part is paid", api.send("POST", &format!("/v1/onsite/jobs/{id}/complaint"), Some(customer), Some(json!({ "text": "x" }))).await, 409, "job_state");
+}
+
+/// A Paddle payment of an onsite job arrives by webhook: it pays the job
+/// once, a replay changes nothing, and a short payment is held.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_job_paid_by_paddle_webhook() {
+    let secret = "pdl_ntfsec_onsite";
+    let api = &Api::start(&paddle_webhook_only(secret)).await;
+    let customer = someone("onsite-customer");
+    let customer = customer.as_str();
+    let agent = onsite_agent(api, "support").await;
+    let (id, job_ref, token) = onsite_job(api, customer, &agent).await;
+    onsite_quote(api, &token).await;
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+
+    let event = |txn: &str, subtotal: &str| {
+        json!({
+            "event_id": format!("evt_{}", Uuid::new_v4().simple()),
+            "event_type": "transaction.completed",
+            "data": {
+                "id": txn,
+                "status": "completed",
+                "currency_code": "INR",
+                "custom_data": { "product": "khaynjo", "kind": "onsite_job", "job_id": id, "job_ref": job_ref },
+                "details": { "totals": { "subtotal": subtotal, "discount": "0", "currency_code": "INR" } },
+            }
+        })
+        .to_string()
+    };
+    let run = &Uuid::new_v4().simple().to_string()[..12];
+    let (short, full, second) = (format!("txn_01short{run}"), format!("txn_01full{run}"), format!("txn_01second{run}"));
+    // Short: held, the job still waits for payment.
+    let got = api.webhook(secret, &event(&short, "100000")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "approved");
+    // Paid in full.
+    let got = api.webhook(secret, &event(&full, "1200000")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    let got = api.webhook(secret, &event(&full, "1200000")).await;
+    assert_eq!(got.0, 200, "a replay: {}", got.1);
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "paid");
+    assert_eq!(ops["job"]["payment_ref"], json!(full));
+    assert_eq!(ops["job"]["payouts"].as_array().unwrap().len(), 3);
+    // A second, different payment changes nothing (support is told to refund it).
+    let got = api.webhook(secret, &event(&second, "1200000")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["payment_ref"], json!(full));
+    assert!(ops["job"]["events"].as_array().unwrap().iter().any(|e| e["kind"] == "payment_not_applied"));
 }

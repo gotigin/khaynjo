@@ -77,6 +77,8 @@ import {
 import { CLOUD_API_BASE } from "./site-env.js";
 // Deleting the account (/account/delete) and getting a deleted one back.
 import { initDeletion, onDeletePage, paintDeletion } from "./account-delete.js";
+// Onsite help from an agent: asking, the quote, paying Gotigin, complaints.
+import { initOnsite, paintOnsite } from "./onsite-jobs.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1219,7 +1221,10 @@ const CHECKOUT_SETTINGS = {
 
 /** Paddle.js overlay — keeps the account page; no full navigation. Paddle is
  * set up once per page: its callback reads who is signed in at the event. */
-async function openPaddleOverlay(transactionId, billingCfg) {
+async function openPaddleOverlay(transactionId, billingCfg, handler = null) {
+  // An onsite job's payment hands Paddle's events to its own handler; a
+  // cloud year's leaves it unset (the events below).
+  window.__kumkajPaddleHandler = handler;
   const token = billingCfg?.paddle_client_token;
   if (!token) throw new CloudRefusal({ error: "Paddle client token missing from billing config", code: "provider_unavailable" }, 0, "Billing config");
   // Blocked or unreachable Paddle.js (an ad blocker, a network filter):
@@ -1252,6 +1257,10 @@ async function openPaddleOverlay(transactionId, billingCfg) {
         ? { pwCustomer: { id: customer } }
         : {}),
       eventCallback(ev) {
+        if (typeof window.__kumkajPaddleHandler === "function") {
+          window.__kumkajPaddleHandler(ev);
+          return;
+        }
         const name = ev?.name || ev?.type || "";
         if (name === "checkout.completed") onPaddleCompleted(ev);
         if (
@@ -1609,6 +1618,13 @@ async function readCloudAccount(user) {
     // /v1/me first: it makes a new person's account. The rest only read it,
     // so they go together, not one after another.
     await Promise.all([paintShops(idToken), paintBillingPlans(user, idToken)]);
+    void paintOnsite(
+      user,
+      (accountShops || []).map((r) => ({
+        id: r.id,
+        label: r.name.key ? M(r.name.key, r.name.english, r.name.values) : r.name.text,
+      }))
+    );
     if (auto?.action === "start") await autoCheckout(user, auto.line);
   } catch (err) {
     if (els.cloudUser) els.cloudUser.textContent = T("acct_unavailable", "Unavailable");
@@ -1670,6 +1686,7 @@ function renderSession(user) {
     paintSessionText(null);
     paintCloudPlaceholders();
     void paintDeletion(null);
+    void paintOnsite(null);
   }
 }
 
@@ -2101,6 +2118,24 @@ function wire() {
       await doSignOut();
       showOk(T("del_sign_in_now", "Now sign in again to continue deleting."));
     },
+  });
+
+  initOnsite({
+    api: CLOUD_API_BASE,
+    T,
+    showError,
+    showOk,
+    setBusy,
+    dateText,
+    currentUser: () => auth.currentUser,
+    billingConfig: async (user) => {
+      const res = await fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
+        headers: { Authorization: `Bearer ${await user.getIdToken()}` },
+      });
+      if (!res.ok) throw new CloudRefusal(await res.json().catch(() => ({})), res.status, "Billing config");
+      return res.json();
+    },
+    openPaddle: (transactionId, cfg, handler) => openPaddleOverlay(transactionId, cfg, handler),
   });
 
   // Language picked or its pack arrived (site-i18n.js): repaint the words this

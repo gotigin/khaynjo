@@ -16,6 +16,7 @@ mod mail;
 mod photos;
 mod pin_seal;
 mod pricing;
+mod onsite;
 mod renewal;
 mod routes;
 mod sync;
@@ -51,6 +52,8 @@ pub struct AppState {
     pub house: house::HouseAccounts,
     /// Where shops' photos are kept (`PHOTO_BUCKET` or `PHOTO_DIR`).
     pub photos: photos::PhotoStore,
+    /// Onsite agent jobs: Gotigin's share, the agent's parts, support days.
+    pub onsite: onsite::Settings,
 }
 
 #[tokio::main]
@@ -168,11 +171,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         connect,
         house,
         photos,
+        onsite: onsite::Settings::from_env(),
     });
 
     // Deleted accounts: kept data is purged on its day, and what is left
     // for a paid year goes when the year ends.
     tokio::spawn(account_delete::run(state.clone()));
+    // Onsite jobs: "running" after a silent customer, due parts to support.
+    tokio::spawn(onsite::run(state.clone()));
 
     let app = app(state).layer(cors);
 
@@ -197,6 +203,7 @@ fn app(state: Arc<AppState>) -> Router {
         .merge(clear::router())
         .merge(view::router())
         .merge(whatsapp::router())
+        .merge(onsite::router())
         // Even "no such route" answers in the contract's refusal body.
         .fallback(api::no_such_route)
         .method_not_allowed_fallback(api::method_not_allowed)

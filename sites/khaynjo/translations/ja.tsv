@@ -383,3 +383,99 @@ del_done_device	お使いの端末の店舗には変更はありません。
 del_signin_removed	アカウントとそのサインインを削除しました。
 del_signin_left	アカウントは閉じましたが、サインインを削除できませんでした。このページでもう一度サインインし、「削除を完了」を押してください。
 del_sign_in_now	削除を続けるには、もう一度サインインしてください。
+onsite_err_not_onsite	この担当者は出張作業を受け付けていません。担当者IDをご本人にご確認ください。
+onsite_err_too_many	未完了の依頼がすでに5件あります。先にいずれかを完了するか取り消してください。
+onsite_err_state	この操作はもう行えません。現在の作業状況はページに表示されています。
+onsite_err_fields	すべての項目を入力してください。
+onsite_err_pay_off	出張サポートのお支払いはまだ受け付けていません。しばらくしてからもう一度お試しください。
+onsite_err_generic	うまくいきませんでした。数分後にもう一度お試しください。
+onsite_no_shop_yet	店舗がまだない、またはこの一覧にない
+onsite_sent	依頼を送信しました。担当者にメールが届き、ここに見積もりが送られます。
+onsite_st_requested	{agent} からの見積もりを待っています。
+onsite_st_quoted	{agent} から見積もりが届きました。Gotigin が確認しています。
+onsite_st_approved	見積もりの準備ができました。Gotigin にお支払いいただくと作業が確定します。
+onsite_st_paid	お支払い済みです。{agent} が伺って作業を行います。
+onsite_st_done	{agent} から作業完了の報告がありました。店舗は稼働していますか？ {date} までにご回答がない場合は、稼働しているものとみなします。
+onsite_st_running	店舗は稼働中です。{date} まで {agent} がサポートします。
+onsite_st_complaint	苦情を受け付けました。担当者への未払い分の支払いを停止しました。こちらからご連絡します。
+onsite_st_refunded	税抜 {amount} を返金して終了しました（その分の税金も返金されます）。
+onsite_st_closed	完了しました。
+onsite_st_cancelled	取り消しました。
+onsite_st_declined	{agent} はこの作業を引き受けられませんでした。お支払いは発生していません。
+onsite_job_ref	作業 {ref}
+onsite_note	メモ：{note}
+onsite_pay	{amount} + 税を支払う
+onsite_running	店舗は稼働しています
+onsite_requote	見積もりを再依頼する
+onsite_cancel	依頼を取り消す
+onsite_complain	満足していません
+onsite_pay_rule	お支払いは担当者ではなく Gotigin に行います。ご満足いただけない場合は、担当者にまだ支払っていない分が返金されます。担当者が来なかった場合は全額返金されます。
+pay_gst_hint_onsite	GST 登録事業者として購入しますか？ 支払い画面で税番号の追加を選び、GSTIN を入力してください。
+onsite_q_work	作業費
+onsite_q_travel	交通費
+onsite_q_other	その他の費用
+onsite_q_total	合計（税抜）
+onsite_q_support	店舗の稼働後 {days} 日間のサポートを含みます。
+onsite_complain_what	どのような問題がありましたか？
+onsite_complain_rule	担当者への未払い分の支払いは直ちに停止され、こちらで調査します。返金となった場合は、担当者にまだ支払っていない分（現時点で税抜 {amount}）が返金されます。担当者が来なかった場合は全額返金されます。
+onsite_complain_send	苦情を送信する
+onsite_complain_done	苦情を送信しました。こちらからご連絡します。
+onsite_paid	お支払いを受け付けました。担当者に作業開始を伝えました。
+onsite_paying	お支払いを受け付けました。確認しています…
+onsite_pay_failed	お支払いが完了しなかったため、料金は請求されていません。別のカードや支払い方法でもう一度お試しください。
+agent_err_link	このリンクでは作業を開けません。新しいリンクに置き換えられた可能性があります。Gotigin からの最新のメールにあるリンクをご利用ください。
+agent_err_quote	金額をご確認ください：0 未満の項目は入力できず、合計は ₹100 以上、サポートは最大 45 日です。
+agent_st_requested	お客様と相談して価格を決め、見積もりを送信してください。
+agent_st_quoted	見積もりを送信しました。Gotigin が確認中です。確認が終わるまでは変更できます。
+agent_st_approved	Gotigin が見積もりを承認しました。お客様の支払いが済むまで作業を始めないでください。
+agent_st_paid	お客様が Gotigin に支払いました。作業を進めてください。
+agent_st_done	作業完了として記録しました。お客様による店舗稼働の確認を待っています。
+agent_st_running	店舗は稼働中です。サポート期間が終わるまでサポートが続きます。
+agent_st_complaint	お客様から苦情がありました。Gotigin が調査する間、未払い分の支払いは保留されます。
+agent_st_refunded	お客様への返金で終了しました。
+agent_st_closed	完了：すべての支払いが済みました。
+agent_st_cancelled	お客様がこの依頼を取り消しました。
+agent_st_declined	この作業を辞退しました。
+agent_preview	合計 {total}（税抜）。Gotigin の取り分は {share}%（{gotigin}）。あなたの受取額は {agent} で、分割で支払われます。
+agent_part_1	お客様の支払い後
+agent_part_2	店舗の稼働後
+agent_part_3	苦情なくサポート期間が終了した後
+agent_ps_due	支払い期日到来
+agent_ps_waiting	期日前
+agent_ps_held	保留中（苦情）
+agent_ps_paid	支払い済み
+agent_ps_refunded	お客様に返金済み
+agent_ps_reclaim	Gotigin への返還が必要
+agent_ps_recovered	返還済み
+agent_part_line	{percent}%（{amount}）· {when}
+agent_pay_total	合計 {total}（税抜）。Gotigin の取り分は {share}%。あなたの受取額は {agent} です。
+agent_quote_sent	見積もりを Gotigin に送信しました。
+agent_done_sent	ありがとうございます。お客様に確認を依頼しました。
+onsite_heading	担当者による出張サポート
+onsite_hint	担当者が店舗に伺い、セットアップ、メニューやテンプレートの登録、その後のサポートを行います。価格はお客様と担当者で決めます。お支払いは担当者ではなく必ず Gotigin に行い、Gotigin が担当者に分割で支払います。ご満足いただけない場合は、担当者にまだ支払っていない分が返金されます。
+onsite_ask	担当者にサポートを依頼する
+onsite_your_name	お名前
+onsite_phone	担当者への連絡用電話番号
+onsite_place	店舗の住所
+onsite_shop	対象の店舗
+onsite_needs	どのようなサポートが必要ですか？
+onsite_share_hint	これらの情報は、指定した担当者と Gotigin のみが閲覧できます。
+onsite_send	依頼を送信する
+agent_page_title	出張作業 — Khaynjo
+agent_heading	あなたの出張作業
+agent_lede	この非公開ページは、作業に指定された担当者専用です。リンクは他の人に共有しないでください。
+agent_loading	作業を開いています…
+agent_customer	お客様
+agent_quote_heading	あなたの見積もり
+agent_quote_hint	お客様と合意した税抜価格を入力してください。税金はお客様の支払い時に Paddle が加算します。お客様に表示される前に Gotigin が見積もりを確認します。
+agent_work_rupees	作業費（₹）
+agent_travel_rupees	交通費（₹）
+agent_other_rupees	その他の費用（₹）
+agent_support_days	含まれるサポート日数
+agent_note	お客様と Gotigin へのメモ（任意）
+agent_send_quote	見積もりを送信する
+agent_decline	この作業は引き受けられません
+agent_pay_heading	受取額
+agent_done_heading	訪問後
+agent_done_hint	作業が終わったら「作業完了」を押してください。お客様に店舗の稼働確認が依頼されます。
+agent_done	作業完了

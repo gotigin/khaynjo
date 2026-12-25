@@ -155,6 +155,34 @@
         <div id="shop-list" class="plan-list"></div>
       </section>
 
+      <section class="auth-card" id="card-onsite" aria-labelledby="onsite-heading" hidden>
+        <h2 id="onsite-heading" data-i18n="onsite_heading">Onsite help from an agent</h2>
+        <p class="auth-hint" data-i18n="onsite_hint">An agent can come to your shop to set it up, load your menu and templates, and help you afterwards. You and the agent agree the price. You pay Gotigin, never the agent, and Gotigin pays the agent in parts: if you are not satisfied, the part not yet paid to the agent comes back to you.</p>
+        <div id="onsite-list" class="onsite-list"></div>
+        <div class="auth-actions">
+          <button type="button" class="btn btn-ghost" id="btn-onsite-new" data-i18n="onsite_ask">Ask an agent for help</button>
+        </div>
+        <form id="form-onsite" hidden>
+          <label for="onsite-agent-id" data-i18n="acct_agent_id">Agent id</label>
+          <input id="onsite-agent-id" type="text" autocomplete="off" maxlength="64" spellcheck="false" required />
+          <label for="onsite-name" data-i18n="onsite_your_name">Your name</label>
+          <input id="onsite-name" type="text" autocomplete="name" maxlength="100" required />
+          <label for="onsite-phone" data-i18n="onsite_phone">Phone number for the agent</label>
+          <input id="onsite-phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+91…" required />
+          <label for="onsite-place" data-i18n="onsite_place">Shop address</label>
+          <textarea id="onsite-place" rows="2" maxlength="300" required></textarea>
+          <label for="onsite-shop" data-i18n="onsite_shop">Which shop</label>
+          <select id="onsite-shop"></select>
+          <label for="onsite-needs" data-i18n="onsite_needs">What do you need help with?</label>
+          <textarea id="onsite-needs" rows="4" maxlength="2000" required></textarea>
+          <p class="auth-hint" data-i18n="onsite_share_hint">Only the agent you name and Gotigin see these details.</p>
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="onsite_send">Send request</button>
+            <button type="button" class="btn btn-ghost" id="btn-onsite-cancel-form" data-i18n="acct_cancel">Cancel</button>
+          </div>
+        </form>
+      </section>
+
       <section class="auth-card" id="card-cloud-plans" aria-labelledby="plans-heading" hidden>
         <h2 id="plans-heading" data-i18n="shop_cloud_plans">Cloud offers</h2>
         <p class="auth-hint" id="billing-hint" data-i18n="acct_billing_hint">Live cloud on /shop (storage in GB). Offline use stays free forever.</p>

@@ -461,6 +461,13 @@ the client gets `internal` or `gateway`.
 | `sign_in_again` | 403 | `/v1/me/delete`: the sign-in was entered more than 10 minutes ago; sign in again first |
 | `keep_too_long` | 400 | `/v1/me/delete`: `keep_days` is negative or past the most allowed (the latest paid year's end, or 30 days) |
 | `deleted_account_not_found` | 404 | nothing deleted is kept for this verified email or recovery code (or it was restored or purged already) |
+| `job_not_found` | 404 | onsite job: no job with that id on this account (ops: no job with that reference) |
+| `job_state` | 409 | onsite job: the job is not at a step where that can be done (e.g. paying before Gotigin approved the quote) |
+| `agent_not_onsite` | 400 | onsite job: the agent id names a sales-only agent; onsite jobs need a support agent |
+| `quote_invalid` | 400 | onsite job: a quote line is negative, or the total is outside the allowed range |
+| `agent_link_invalid` | 404 | onsite job: the agent's private link is unknown or was replaced by a newer one |
+| `payout_not_due` | 409 | ops: that part of the agent's pay is not due yet, is held by a complaint, or was paid already |
+| `too_many_jobs` | 409 | onsite job: the account already has 5 open jobs |
 
 ## AWS deploy
 

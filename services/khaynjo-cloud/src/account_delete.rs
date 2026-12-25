@@ -613,6 +613,14 @@ pub async fn scrub_finished(pool: &PgPool, now: DateTime<Utc>) -> Result<u64, sq
     .await?;
     for id in &ids {
         sqlx::query("DELETE FROM books WHERE account_id = $1").bind(id).execute(&mut *tx).await?;
+        // Onsite jobs stay as payment records; whom to visit and where goes.
+        sqlx::query(
+            "UPDATE onsite_jobs SET contact_name = '', contact_phone = '', place = '', updated_at = now() \
+             WHERE account_id = $1",
+        )
+        .bind(id)
+        .execute(&mut *tx)
+        .await?;
         sqlx::query(
             "UPDATE accounts SET recover_email = NULL, recovery_code_sha256 = NULL, old_firebase_uid = NULL, \
              contact_scrubbed_at = $2 WHERE account_id = $1",

@@ -80,6 +80,10 @@ pub struct BillingConfig {
     pub paddle_client_token: Option<String>,
     /// Optional Paddle Product id for ad-hoc yearly amounts (configure live cloud).
     pub paddle_product_id: Option<String>,
+    /// Paddle Product for onsite agent jobs (`PADDLE_ONSITE_PRODUCT_ID`):
+    /// setup and onsite support of Khaynjo, sold by Gotigin (`onsite`).
+    /// Unset: onsite jobs are not paid through Paddle.
+    pub paddle_onsite_product_id: Option<String>,
     /// Where Paddle's API is asked: the mode's own address. Only a test build
     /// may put a loopback stand-in here (`PADDLE_API_BASE` in
     /// `from_env_map`), so no test can reach Paddle; the service never reads
@@ -276,6 +280,7 @@ fn build_config(map: Option<HashMap<String, String>>) -> BillingConfig {
         paddle_webhook_secret,
         paddle_client_token,
         paddle_product_id: lookup("PADDLE_PRODUCT_ID"),
+        paddle_onsite_product_id: lookup("PADDLE_ONSITE_PRODUCT_ID"),
         paddle_api_base,
         paddle_ips,
     }

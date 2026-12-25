@@ -383,3 +383,99 @@ del_done_device	Omilla laitteillasi olevaan liikkeeseen ei kosketa.
 del_signin_removed	Tilisi ja sen kirjautuminen on poistettu.
 del_signin_left	Tilisi on suljettu, mutta sen kirjautumista ei voitu poistaa. Kirjaudu uudelleen tällä sivulla ja paina Viimeistele poisto.
 del_sign_in_now	Kirjaudu nyt uudelleen jatkaaksesi poistoa.
+onsite_err_not_onsite	Tämä edustaja ei tee paikan päällä tehtäviä töitä. Tarkista edustajan tunnus häneltä.
+onsite_err_too_many	Sinulla on jo 5 avointa pyyntöä. Saata yksi loppuun tai peru se ensin.
+onsite_err_state	Tämä vaihe ei ole enää mahdollinen. Sivulla näkyy nyt, missä vaiheessa työ on.
+onsite_err_fields	Täytä kaikki kentät.
+onsite_err_pay_off	Paikan päällä annettavan avun maksut eivät ole vielä käytössä. Yritä myöhemmin uudelleen.
+onsite_err_generic	Se ei onnistunut. Yritä uudelleen muutaman minuutin kuluttua.
+onsite_no_shop_yet	Ei vielä kauppaa, tai se ei ole tässä luettelossa
+onsite_sent	Pyyntö lähetetty. Edustaja saa sähköpostin ja lähettää sinulle tarjouksen tänne.
+onsite_st_requested	Odotetaan, että {agent} lähettää tarjouksen.
+onsite_st_quoted	{agent} lähetti tarjouksen. Gotigin tarkistaa sitä.
+onsite_st_approved	Tarjouksesi on valmis. Maksa Gotiginille vahvistaaksesi työn.
+onsite_st_paid	Maksettu. {agent} tulee tekemään työn.
+onsite_st_done	{agent} ilmoittaa työn olevan valmis. Toimiiko kauppasi? Jos et vastaa {date} mennessä, oletamme, että se toimii.
+onsite_st_running	Kauppasi toimii. Tukea antaa {agent} {date} asti.
+onsite_st_complaint	Saimme valituksesi. Edustajan maksamatta olevat maksut on pysäytetty, ja otamme sinuun yhteyttä.
+onsite_st_refunded	Suljettu, palautus {amount} ilman veroa (myös sitä vastaava vero palautetaan).
+onsite_st_closed	Valmis.
+onsite_st_cancelled	Peruttu.
+onsite_st_declined	{agent} ei voinut ottaa tätä työtä. Mitään ei maksettu.
+onsite_job_ref	Työ {ref}
+onsite_note	Huomautus: {note}
+onsite_pay	Maksa {amount} + vero
+onsite_running	Kauppani toimii
+onsite_requote	Pyydä uusi tarjous
+onsite_cancel	Peru pyyntö
+onsite_complain	En ole tyytyväinen
+onsite_pay_rule	Maksat Gotiginille, et edustajalle. Jos et ole tyytyväinen, edustajalle vielä maksamaton osa palautetaan sinulle; jos edustaja ei tule lainkaan, saat kaiken takaisin.
+pay_gst_hint_onsite	Ostatko GST-rekisteröidylle yritykselle? Valitse maksuikkunassa veronumeron lisääminen ja anna GSTIN-tunnuksesi.
+onsite_q_work	Työ
+onsite_q_travel	Matkat
+onsite_q_other	Muut kulut
+onsite_q_total	Yhteensä ilman veroa
+onsite_q_support	Sisältää {days} päivää tukea sen jälkeen, kun kauppasi toimii.
+onsite_complain_what	Mikä meni pieleen?
+onsite_complain_rule	Edustajan maksamatta olevat maksut pysähtyvät heti, ja selvitämme asian. Jos teemme palautuksen, saat takaisin edustajalle vielä maksamattoman osan: tällä hetkellä {amount} ilman veroa. Jos edustaja ei tullut lainkaan, saat kaiken takaisin.
+onsite_complain_send	Lähetä valitus
+onsite_complain_done	Valitus lähetetty. Otamme sinuun yhteyttä.
+onsite_paid	Maksu vastaanotettu. Edustajalle on ilmoitettu, että työn voi aloittaa.
+onsite_paying	Maksu vastaanotettu. Vahvistetaan…
+onsite_pay_failed	Maksu ei mennyt läpi, joten rahaa ei veloitettu. Voit yrittää uudelleen toisella kortilla tai maksutavalla.
+agent_err_link	Tämä linkki ei avaa mitään työtä. Se on ehkä korvattu uudemmalla: käytä Gotiginin viimeisimmän sähköpostin linkkiä.
+agent_err_quote	Tarkista summat: mikään ei saa olla alle 0, yhteissumman on oltava vähintään ₹100 ja tuen enintään 45 päivää.
+agent_st_requested	Keskustele asiakkaan kanssa, sopikaa hinta ja lähetä tarjouksesi.
+agent_st_quoted	Tarjous lähetetty. Gotigin tarkistaa sitä; voit vielä muuttaa sitä siihen asti.
+agent_st_approved	Gotigin hyväksyi tarjouksesi. Odota, että asiakas maksaa, ennen kuin aloitat.
+agent_st_paid	Asiakas on maksanut Gotiginille. Voit aloittaa työn.
+agent_st_done	Työ merkitty valmiiksi. Odotetaan, että asiakas vahvistaa kaupan toimivan.
+agent_st_running	Kauppa toimii. Tuki jatkuu tukipäivien loppuun.
+agent_st_complaint	Asiakas on tehnyt valituksen. Maksamatta olevat maksusi on pidätetty sillä aikaa, kun Gotigin selvittää asiaa.
+agent_st_refunded	Suljettu, asiakkaalle tehtiin palautus.
+agent_st_closed	Valmis: kaikki osat on maksettu.
+agent_st_cancelled	Asiakas perui tämän pyynnön.
+agent_st_declined	Kieltäydyit tästä työstä.
+agent_preview	Yhteensä {total} ilman veroa. Gotigin pitää {share} % ({gotigin}). Saat {agent} osissa.
+agent_part_1	kun asiakas on maksanut
+agent_part_2	kun kauppa toimii
+agent_part_3	kun tukipäivät päättyvät ilman valitusta
+agent_ps_due	erääntyy nyt
+agent_ps_waiting	ei vielä erääntynyt
+agent_ps_held	pidätetty (valitus)
+agent_ps_paid	maksettu
+agent_ps_refunded	palautettu asiakkaalle
+agent_ps_reclaim	maksettava takaisin Gotiginille
+agent_ps_recovered	maksettu takaisin
+agent_part_line	{percent} % · {amount} · {when}
+agent_pay_total	Yhteensä {total} ilman veroa. Gotigin pitää {share} %. Saat {agent}.
+agent_quote_sent	Tarjous lähetetty Gotiginille.
+agent_done_sent	Kiitos. Asiakasta on pyydetty vahvistamaan.
+onsite_heading	Edustajan apu paikan päällä
+onsite_hint	Edustaja voi tulla kauppaasi ottamaan ohjelmiston käyttöön, lataamaan ruokalistasi ja pohjasi sekä auttamaan sinua sen jälkeen. Sovitte hinnasta edustajan kanssa. Maksat Gotiginille, et koskaan edustajalle, ja Gotigin maksaa edustajalle osissa: jos et ole tyytyväinen, edustajalle vielä maksamaton osa palautetaan sinulle.
+onsite_ask	Pyydä apua edustajalta
+onsite_your_name	Nimesi
+onsite_phone	Puhelinnumero edustajaa varten
+onsite_place	Kaupan osoite
+onsite_shop	Mikä kauppa
+onsite_needs	Missä tarvitset apua?
+onsite_share_hint	Vain nimeämäsi edustaja ja Gotigin näkevät nämä tiedot.
+onsite_send	Lähetä pyyntö
+agent_page_title	Työ paikan päällä — Khaynjo
+agent_heading	Työsi paikan päällä
+agent_lede	Tämä yksityinen sivu on tarkoitettu työhön nimetylle edustajalle. Älä jaa sen linkkiä.
+agent_loading	Avataan työtä…
+agent_customer	Asiakas
+agent_quote_heading	Tarjouksesi
+agent_quote_hint	Kirjoita asiakkaan kanssa sopimasi hinta ilman veroa. Paddle lisää veron, kun asiakas maksaa. Gotigin tarkistaa tarjouksen ennen kuin asiakas näkee sen.
+agent_work_rupees	Työ (₹)
+agent_travel_rupees	Matkat (₹)
+agent_other_rupees	Muut kulut (₹)
+agent_support_days	Sisältyvät tukipäivät
+agent_note	Huomautus asiakkaalle ja Gotiginille (valinnainen)
+agent_send_quote	Lähetä tarjous
+agent_decline	En voi ottaa tätä työtä
+agent_pay_heading	Mitä saat
+agent_done_heading	Käynnin jälkeen
+agent_done_hint	Kun työ on valmis, paina Työ valmis. Asiakasta pyydetään vahvistamaan, että kauppa toimii.
+agent_done	Työ valmis
