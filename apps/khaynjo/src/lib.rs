@@ -30,6 +30,7 @@ pub mod food_photos;
 pub mod menu_images;
 pub mod lan_ws;
 pub mod locks;
+pub mod write_turns;
 pub mod net;
 pub mod notify;
 pub mod sms_gateway;

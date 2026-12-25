@@ -2384,7 +2384,7 @@ fn answer_inner(db_path: &Path, req: &Request, peer: &str, guard: &Guard) -> Res
         && (200..300).contains(&reply.status)
     {
         // A retry after a lost reply hears about the paper too.
-        let _ = store.save_lan_reply(id, &device.id, reply.status, &reply.body);
+        let _ = store.add_paper_to_lan_reply(id, &device.id, reply.status, &reply.body);
     }
     Ok(reply)
 }
