@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The highlight follows the real pointer on Linux X11.
 #
-#   ./scripts/check-pointer-hover.sh          # needs the debug build
+#   ./scripts/check-pointer-hover.sh          # builds the debug app unless BIN is set
 #
 # Two cases a shop owner met on a Linux desktop (2026-12-18):
 #   1. Rest the pointer on a list row and turn the wheel: every row that
@@ -21,8 +21,15 @@
 # the window; 1 when not; 2 when it could not run.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="${BIN:-$ROOT/target/debug/kumkaj-khaynjo}"
-[[ -x "$BIN" ]] || { echo "build first: cargo build -p kumkaj-khaynjo" >&2; exit 2; }
+# Without BIN: build, and take the app from where cargo put it, so an old copy
+# in $ROOT/target is never the one tested.
+if [[ -z "${BIN:-}" ]]; then
+  cd "$ROOT"
+  . "$ROOT/scripts/cargo-target-dir.sh"
+  cargo build -q -p kumkaj-khaynjo --bin kumkaj-khaynjo || { echo "the app does not build" >&2; exit 2; }
+  BIN="$(cargo_target_dir)/debug/kumkaj-khaynjo"
+fi
+[[ -x "$BIN" ]] || { echo "no app at $BIN" >&2; exit 2; }
 for t in Xvfb curl xdotool convert; do
   command -v "$t" >/dev/null || { echo "need $t" >&2; exit 2; }
 done
