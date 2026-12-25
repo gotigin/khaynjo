@@ -316,7 +316,7 @@ impl App {
             let mut summary = st
                 .t("setup_review_from")
                 .replace("{who}", &r.plan.prepared_by)
-                .replace("{when}", &short_when(&r.plan.made_at))
+                .replace("{when}", &short_when(&setup_file::made_at_here(&r.plan.made_at)))
                 .replace("{n}", &ticked.to_string())
                 .replace("{m}", &all.to_string());
             if r.plan.loaded_before.is_some() {
