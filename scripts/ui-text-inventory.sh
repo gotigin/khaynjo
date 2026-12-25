@@ -24,9 +24,15 @@ DATA="${2:?usage: $0 <app> <data-dir copy> [PIN]}"
 PIN="${3:-1234}"
 MIN="${MIN:-30}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="${BIN:-$ROOT/target/debug/kumkaj-$APP}"
+# Without BIN: build, and take the app from where cargo put it, so an old copy
+# in $ROOT/target is never the one read.
+if [[ -z "${BIN:-}" ]]; then
+  . "$ROOT/scripts/cargo-target-dir.sh"
+  (cd "$ROOT" && cargo build -q -p "kumkaj-$APP" --bin "kumkaj-$APP") || { echo "the app does not build" >&2; exit 2; }
+  BIN="$(cd "$ROOT" && cargo_target_dir)/debug/kumkaj-$APP"
+fi
 OUT="$(mktemp -d "${TMPDIR:-/tmp}/ui-text-inv.XXXXXX")"
-[[ -x "$BIN" ]] || { echo "build first: cargo build -p kumkaj-$APP" >&2; exit 2; }
+[[ -x "$BIN" ]] || { echo "no app at $BIN" >&2; exit 2; }
 for t in Xvfb curl xdotool; do command -v "$t" >/dev/null || { echo "need $t" >&2; exit 2; }; done
 
 disp=""
