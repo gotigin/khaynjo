@@ -1208,6 +1208,15 @@ function onPaddleCompleted(ev) {
   })();
 }
 
+/** Paddle.js checkout settings: overlay, multi-page (never express), with
+ * the "add a tax number" option shown so a business can enter its GSTIN. */
+const CHECKOUT_SETTINGS = {
+  displayMode: "overlay",
+  theme: "light",
+  variant: "multi-page",
+  showAddTaxId: true,
+};
+
 /** Paddle.js overlay — keeps the account page; no full navigation. Paddle is
  * set up once per page: its callback reads who is signed in at the event. */
 async function openPaddleOverlay(transactionId, billingCfg) {
@@ -1235,6 +1244,10 @@ async function openPaddleOverlay(transactionId, billingCfg) {
     const customer = billingCfg.paddle_customer_id;
     Paddle.Initialize({
       token,
+      // A checkout opened by transactionId takes its settings from here.
+      // showAddTaxId keeps "add a tax number" (an Indian buyer's GSTIN) on
+      // the payment window; it is never the express variant, which hides it.
+      checkout: { settings: { ...CHECKOUT_SETTINGS } },
       ...(typeof customer === "string" && /^ctm_[A-Za-z0-9]+$/.test(customer)
         ? { pwCustomer: { id: customer } }
         : {}),
@@ -1273,7 +1286,7 @@ async function openPaddleOverlay(transactionId, billingCfg) {
   }
   Paddle.Checkout.open({
     transactionId,
-    settings: { displayMode: "overlay", theme: "light" },
+    settings: { ...CHECKOUT_SETTINGS },
   });
 }
 
