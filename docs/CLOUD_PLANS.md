@@ -240,7 +240,7 @@ Do not put agent types, ids, or owed amounts on public marketing pages.
 
 Owner's rules (2026-12-24/25). The same rules and price apply to offline and
 paid-cloud customers. Code: `services/khaynjo-cloud/src/onsite.rs`
-(migration 0024), the "Onsite help from an agent" card on
+(migrations 0024–0026), the "Onsite help from an agent" card on
 khaynjo.com/account, the agent's private page khaynjo.com/agent-job, and
 support's tool `services/khaynjo-cloud/scripts/onsite-jobs.sh`.
 
@@ -258,15 +258,16 @@ support's tool `services/khaynjo-cloud/scripts/onsite-jobs.sh`.
   work and marks it done → the customer confirms "My shop is running" (or,
   after 7 days of silence, the cloud takes it that it is).
 - **Gotigin's share: 25% of the whole total, travel included** (an agent
-  could otherwise inflate travel). ₹12,000 → ₹3,000 Gotigin, ₹9,000 agent.
+  could otherwise inflate travel). ₹10,000 → ₹2,500 Gotigin, ₹7,500 agent.
 - **At most ₹10,000 per job before tax, travel included** (owner,
   2026-12-25: setup should not cost much more than the ₹5,000 product,
   and it keeps agents from overcharging). No minimum beyond ₹0. Only
   Gotigin can allow more, one job at a time, before approval
-  (`onsite-jobs.sh max <ref> <rupees>`); the agent's page shows the most
-  and says so plainly when a quote is above it (`quote_over_max`). If
-  Paddle will not charge an amount, the customer is told so plainly and
-  support is mailed to send the quote back (`amount_not_payable`).
+  (`onsite-jobs.sh max <ref> <rupees>`; migration 0026); the agent's page
+  shows the most and says so plainly when a quote is above it
+  (`quote_over_max`). If Paddle will not charge an amount, the customer
+  is told so plainly and support is mailed to send the quote back
+  (`amount_not_payable`).
 - **Agent paid later, by a payment plan agreed with each agent** (owner,
   2026-12-25: pay later, "it could prevent exploit"; the days are "an
   understanding … different with different agents depending upon

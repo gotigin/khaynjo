@@ -3927,9 +3927,10 @@ async fn pg_onsite_payment_plan_per_agent_and_job() {
     assert_eq!(ops["job"]["payout_plan"], "100@running+10");
 }
 
-/// No price range on quotes (owner, 2026-12-25): any total above 0 can be
-/// quoted and approved. If Paddle will not charge the amount, the customer
-/// is told so plainly (not "try again") and support is told to act.
+/// Quotes: any total above 0, at most ₹10,000 before tax unless Gotigin
+/// allows more for that job (owner, 2026-12-25). If Paddle will not
+/// charge the amount, the customer is told so plainly (not "try again")
+/// and support is told to act.
 #[tokio::test]
 #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
 async fn pg_onsite_any_amount_and_paddle_refusing_it() {
