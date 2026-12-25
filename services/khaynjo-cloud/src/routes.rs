@@ -326,7 +326,7 @@ async fn ops_remove_entitlement(
     }
 }
 
-fn require_ops(state: &AppState, headers: &HeaderMap) -> Result<(), Response> {
+pub(crate) fn require_ops(state: &AppState, headers: &HeaderMap) -> Result<(), Response> {
     let Some(expected) = state.ops_token.as_deref().filter(|s| !s.is_empty()) else {
         return Err(api::refuse(
             StatusCode::SERVICE_UNAVAILABLE,
@@ -791,7 +791,7 @@ async fn require_bearer(
     state.verifier.verify(&token).await.map_err(api::unauthorized)
 }
 
-async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Account, Response> {
+pub(crate) async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Account, Response> {
     let claims = require_bearer(state, headers).await?;
     let account = db::ensure_account(
         &state.pool,

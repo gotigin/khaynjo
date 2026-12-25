@@ -383,3 +383,101 @@ del_done_device	A saját eszközein lévő bolthoz nem nyúltunk.
 del_signin_removed	A fiókja és a bejelentkezése törölve.
 del_signin_left	A fiókja lezárva, de a bejelentkezését nem sikerült eltávolítani. Jelentkezzen be újra ezen az oldalon, és nyomja meg a Törlés befejezése gombot.
 del_sign_in_now	Most jelentkezzen be újra a törlés folytatásához.
+onsite_err_not_onsite	Ez a képviselő nem vállal helyszíni munkát. Egyeztesse vele a képviselői azonosítót.
+onsite_err_too_many	Már 5 nyitott kérése van. Előbb zárjon le vagy mondjon le egyet.
+onsite_err_state	Ez a lépés már nem lehetséges. Az oldalon most látható, hol tart a munka.
+onsite_err_fields	Töltsön ki minden mezőt.
+onsite_err_pay_off	A helyszíni segítség fizetése még nem érhető el. Próbálja újra később.
+onsite_err_generic	Ez nem sikerült. Próbálja újra néhány perc múlva.
+onsite_no_shop_yet	Még nincs bolt, vagy nincs ebben a listában
+onsite_sent	Kérés elküldve. A képviselő e-mailt kap, és itt küld Önnek árajánlatot.
+onsite_st_requested	Várakozás {agent} árajánlatára.
+onsite_st_quoted	{agent} árajánlatot küldött. A Gotigin ellenőrzi.
+onsite_st_approved	Az árajánlata elkészült. Fizessen a Gotiginnak a munka megerősítéséhez.
+onsite_st_paid	Kifizetve. {agent} eljön és elvégzi a munkát.
+onsite_st_done	{agent} szerint a munka kész. Működik a boltja? Ha {date}-ig nem válaszol, úgy vesszük, hogy igen.
+onsite_st_running	A boltja működik. Támogatás {agent} részéről eddig: {date}.
+onsite_st_complaint	Megkaptuk a panaszát. A képviselő még ki nem fizetett részleteit leállítottuk, és felvesszük Önnel a kapcsolatot.
+onsite_st_refunded	Lezárva {amount} nettó visszatérítéssel (a rá eső adó is visszajár).
+onsite_st_closed	Befejezve.
+onsite_st_cancelled	Lemondva.
+onsite_st_declined	{agent} nem tudta elvállalni ezt a munkát. Semmit sem fizetett.
+onsite_job_ref	Munka: {ref}
+onsite_note	Megjegyzés: {note}
+onsite_pay	Fizetés: {amount} + adó
+onsite_running	A boltom működik
+onsite_requote	Új árajánlat kérése
+onsite_cancel	Kérés lemondása
+onsite_complain	Nem vagyok elégedett
+onsite_pay_rule4	A Gotigint fizeti, nem a képviselőt. Ha nem elégedett, a képviselőnek még ki nem fizetett részt visszakapja. Ha a képviselő el sem jön, másik képviselőt küldünk, vagy mindent visszatérítünk.
+pay_gst_hint_onsite	GST-nyilvántartásba vett vállalkozás számára vásárol? A fizetési ablakban válassza az adószám hozzáadását, és adja meg a GSTIN-jét.
+onsite_q_work	Munka
+onsite_q_travel	Utazás
+onsite_q_other	Egyéb költségek
+onsite_q_total	Összesen, nettó
+onsite_q_support	Tartalmaz {days} nap támogatást azután, hogy a boltja működik.
+onsite_complain_what	Mi volt a gond?
+onsite_complain_rule2	A képviselő még ki nem fizetett részletei azonnal leállnak, és kivizsgáljuk az ügyet. Ha visszatérítünk, a képviselőnek még ki nem fizetett részt kapja vissza: jelenleg {amount} nettó. Ha a képviselő el sem jött, másik képviselőt küldünk, vagy mindent visszatérítünk.
+onsite_complain_send	Panasz elküldése
+onsite_complain_done	Panasz elküldve. Felvesszük Önnel a kapcsolatot.
+onsite_paid	A fizetés megérkezett. A képviselő értesítést kapott, hogy kezdhet.
+onsite_paying	A fizetés megérkezett. Megerősítés…
+onsite_pay_failed	A fizetés nem ment át, így nem vontunk le pénzt. Megpróbálhatja újra másik kártyával vagy fizetési móddal.
+agent_err_link	Ez a link nem nyit meg munkát. Lehet, hogy egy újabb váltotta fel: használja a Gotigin legutóbbi e-mailjében lévő linket.
+agent_err_quote	Ellenőrizze az összegeket: egyik sem lehet 0 alatt, az összesen legalább ₹100 legyen, a támogatás pedig legfeljebb 45 nap.
+agent_st_requested	Beszéljen az ügyféllel, egyezzenek meg az árban, és küldje el az árajánlatát.
+agent_st_quoted	Árajánlat elküldve. A Gotigin ellenőrzi; addig még módosíthatja.
+agent_st_approved	A Gotigin jóváhagyta az árajánlatát. Kezdés előtt várja meg, hogy az ügyfél fizessen.
+agent_st_paid	Az ügyfél kifizette a Gotigint. Kezdheti a munkát.
+agent_st_done	A munka késznek jelölve. Várakozás az ügyfél megerősítésére, hogy a bolt működik.
+agent_st_running	A bolt működik. A támogatás a támogatási napok végéig tart.
+agent_st_complaint	Az ügyfél panaszt tett. A még ki nem fizetett részletei felfüggesztve, amíg a Gotigin kivizsgálja.
+agent_st_refunded	Lezárva, az ügyfél visszatérítést kapott.
+agent_st_closed	Befejezve: minden részlet kifizetve.
+agent_st_cancelled	Az ügyfél lemondta ezt a kérést.
+agent_st_declined	Ön elutasította ezt a munkát.
+agent_preview	Összesen {total} nettó. A Gotigin {share}%-ot tart meg ({gotigin}). Ön {agent} összeget kap, részletekben.
+agent_part_1	amikor az ügyfél fizetett
+agent_part_2	amikor a bolt működik
+agent_part_after	{days} nappal a bolt indulása után, ha nincs nyitott panasz
+agent_part_paid_days	{days} nappal az ügyfél fizetése után
+agent_ps_due	most esedékes
+agent_ps_waiting	még nem esedékes
+agent_ps_due_on	esedékes: {date}
+agent_ps_held	felfüggesztve (panasz)
+agent_ps_paid	kifizetve
+agent_ps_refunded	visszatérítve az ügyfélnek
+agent_ps_reclaim	visszafizetendő a Gotiginnak
+agent_ps_recovered	visszafizetve
+agent_part_line	{amount} ({percent}%) · {when}
+agent_pay_total	Összesen {total} nettó. A Gotigin {share}%-ot tart meg. Ön {agent} összeget kap.
+agent_quote_sent	Árajánlat elküldve a Gotiginnak.
+agent_done_sent	Köszönjük. Megkértük az ügyfelet, hogy erősítse meg.
+onsite_heading	Helyszíni segítség képviselőtől
+onsite_hint	Egy képviselő eljöhet a boltjába, hogy beállítsa, feltöltse az étlapját és sablonjait, és később is segítsen. Az árban Ön és a képviselő egyezik meg. A Gotigint fizeti, soha nem a képviselőt, és a Gotigin részletekben fizeti a képviselőt: ha nem elégedett, a képviselőnek még ki nem fizetett rész visszajár Önnek.
+onsite_ask	Segítség kérése képviselőtől
+onsite_your_name	Az Ön neve
+onsite_phone	Telefonszám a képviselő számára
+onsite_place	A bolt címe
+onsite_shop	Melyik bolt
+onsite_needs	Miben kér segítséget?
+onsite_share_hint	Ezeket az adatokat csak a megnevezett képviselő és a Gotigin látja.
+onsite_send	Kérés elküldése
+agent_page_title	Helyszíni munka — Khaynjo
+agent_heading	Az Ön helyszíni munkája
+agent_lede	Ez a privát oldal a munkában megnevezett képviselőnek szól. A linkjét ne ossza meg senkivel.
+agent_loading	A munka megnyitása…
+agent_customer	Ügyfél
+agent_quote_heading	Az Ön árajánlata
+agent_quote_hint	Írja be az ügyféllel egyeztetett nettó árat. Az adót a Paddle adja hozzá, amikor az ügyfél fizet. A Gotigin ellenőrzi az árajánlatot, mielőtt az ügyfél látná.
+agent_work_rupees	Munka (₹)
+agent_travel_rupees	Utazás (₹)
+agent_other_rupees	Egyéb költségek (₹)
+agent_support_days	Benne foglalt támogatási napok
+agent_note	Megjegyzés az ügyfélnek és a Gotiginnak (nem kötelező)
+agent_send_quote	Árajánlat elküldése
+agent_decline	Nem tudom elvállalni ezt a munkát
+agent_pay_heading	Amit Ön kap
+agent_done_heading	A látogatás után
+agent_done_hint	Ha a munka kész, nyomja meg a Munka kész gombot. Az ügyfelet megkérjük, hogy erősítse meg, hogy a bolt működik.
+agent_done	Munka kész

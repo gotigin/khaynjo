@@ -525,7 +525,7 @@ fn usage_alert_bodies(
     (support_subject, support_text, owner_subject, owner_text)
 }
 
-async fn send(cfg: &MailConfig, to: &str, subject: &str, text: &str) -> Result<(), String> {
+pub(crate) async fn send(cfg: &MailConfig, to: &str, subject: &str, text: &str) -> Result<(), String> {
     if !cfg.enabled {
         tracing::info!(%to, %subject, "MAIL_ENABLED off — mail not sent");
         return Ok(());

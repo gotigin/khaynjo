@@ -203,6 +203,13 @@ pub async fn handle_paddle_webhook(
     if event_type != "transaction.completed" {
         return received();
     }
+    // An onsite agent job's payment (`crate::onsite`), not a cloud year.
+    if data.pointer("/custom_data/kind").and_then(Value::as_str) == Some(crate::onsite::PADDLE_KIND) {
+        return match crate::onsite::on_paddle_completed(&state, &data, event_id).await {
+            Ok(()) => received(),
+            Err(resp) => resp,
+        };
+    }
 
     let subscription_id = data.get("subscription_id").and_then(Value::as_str);
     let checkout = match data

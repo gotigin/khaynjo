@@ -114,6 +114,7 @@ env \
   PUBLIC_API_BASE="http://127.0.0.1:$API_PORT" \
   MAIL_ENABLED=0 \
   KHAYNJO_OPS_TOKEN=real-api-smoke-ops \
+  ONSITE_AGENT_URL="http://127.0.0.1:$SITE_PORT/agent-job" \
   RUST_LOG=info \
   "$WORK/khaynjo-cloud" >"$WORK/api.log" 2>&1 &
 API_PID=$!

@@ -297,3 +297,74 @@
   padding-left: 1.1rem;
   font-size: 0.88rem;
 }
+
+/* Onsite help from an agent (account page) and the agent's page. */
+.auth-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.4rem;
+  border: 1px solid #d4c4bc;
+  background: #fff;
+  color: #260b08;
+  font: inherit;
+  resize: vertical;
+}
+.onsite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+.onsite-job {
+  border: 1px solid #e8dcd6;
+  border-radius: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  overflow-wrap: anywhere;
+}
+.onsite-job-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: baseline;
+}
+.onsite-status {
+  margin: 0.35rem 0;
+}
+.onsite-needs {
+  margin: 0.35rem 0;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+.onsite-quote {
+  background: #fbf7f4;
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  margin: 0.5rem 0;
+}
+.onsite-quote-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+  padding: 0.12rem 0;
+}
+.onsite-quote-total {
+  border-top: 1px solid #e8dcd6;
+  margin-top: 0.25rem;
+  padding-top: 0.3rem;
+  font-weight: 600;
+}
+.onsite-complaint {
+  margin-top: 0.6rem;
+}
+.agent-money {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0 0.75rem;
+}
+.agent-parts {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}

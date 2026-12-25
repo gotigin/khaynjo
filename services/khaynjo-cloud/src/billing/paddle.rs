@@ -112,7 +112,7 @@ pub async fn create_checkout(
 
 /// Paddle's customer for `email`: the one Paddle has, else a new one.
 /// `Ok(None)`: Paddle answered without a usable id.
-async fn paddle_customer_for(
+pub(crate) async fn paddle_customer_for(
     client: &reqwest::Client,
     cfg: &BillingConfig,
     api_key: &str,

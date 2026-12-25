@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="agent_page_title">Onsite job — Khaynjo</title>
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#F9F4F0" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="/css/account.css" />
+  <script src="/js/agent-job.js" defer></script>
+  <script src="/js/lang-nav.js" defer></script>
+  <script src="/js/site-i18n.js" defer></script>
+</head>
+<body>
+  <header class="topbar site-page-chrome" style="display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;min-height:44px;padding:0.5rem 0.75rem 0;">
+    <span id="site-lang-chrome"></span>
+  </header>
+<main class="account-main">
+    <p class="account-back"><a href="/">← Khaynjo</a></p>
+    <h1 data-i18n="agent_heading">Your onsite job</h1>
+    <p class="account-lede" data-i18n="agent_lede">This private page is for the agent named in the job. Keep its link to yourself.</p>
+    <p class="auth-ok" id="auth-ok" hidden></p>
+    <p class="auth-error" id="auth-error" hidden></p>
+    <p class="account-status" id="agent-loading" data-i18n="agent_loading">Opening the job…</p>
+
+    <div id="agent-job" hidden>
+      <section class="auth-card" aria-labelledby="agent-job-heading">
+        <h2 id="agent-job-heading"></h2>
+        <p class="auth-hint" id="agent-status"></p>
+        <div class="session-meta">
+          <strong data-i18n="agent_customer">Customer</strong>
+          <span id="agent-customer"></span>
+          <strong data-i18n="onsite_phone">Phone number for the agent</strong>
+          <span id="agent-phone"></span>
+          <strong data-i18n="onsite_place">Shop address</strong>
+          <span id="agent-place"></span>
+        </div>
+        <p class="onsite-needs" id="agent-needs"></p>
+        <p class="auth-hint" id="agent-last-note" hidden></p>
+      </section>
+
+      <section class="auth-card" id="agent-quote-card" aria-labelledby="agent-quote-heading" hidden>
+        <h2 id="agent-quote-heading" data-i18n="agent_quote_heading">Your quote</h2>
+        <p class="auth-hint" data-i18n="agent_quote_hint">Write the price you agreed with the customer, before tax. Paddle adds the tax when the customer pays. Gotigin checks the quote before the customer sees it.</p>
+        <form id="form-agent-quote">
+          <div class="agent-money">
+            <div>
+              <label for="agent-work" data-i18n="agent_work_rupees">Work (₹)</label>
+              <input id="agent-work" type="number" inputmode="decimal" min="0" step="1" required />
+            </div>
+            <div>
+              <label for="agent-travel" data-i18n="agent_travel_rupees">Travel (₹)</label>
+              <input id="agent-travel" type="number" inputmode="decimal" min="0" step="1" value="0" />
+            </div>
+            <div>
+              <label for="agent-other" data-i18n="agent_other_rupees">Other costs (₹)</label>
+              <input id="agent-other" type="number" inputmode="decimal" min="0" step="1" value="0" />
+            </div>
+            <div>
+              <label for="agent-support-days" data-i18n="agent_support_days">Support days included</label>
+              <input id="agent-support-days" type="number" inputmode="numeric" min="0" max="45" step="1" required />
+            </div>
+          </div>
+          <label for="agent-note" data-i18n="agent_note">Note for the customer and Gotigin (optional)</label>
+          <textarea id="agent-note" rows="3" maxlength="2000"></textarea>
+          <p class="auth-hint" id="agent-preview"></p>
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="agent_send_quote">Send quote</button>
+            <button type="button" class="btn btn-ghost" id="btn-agent-decline" data-i18n="agent_decline">I can't take this job</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="auth-card" id="agent-pay-card" aria-labelledby="agent-pay-heading" hidden>
+        <h2 id="agent-pay-heading" data-i18n="agent_pay_heading">What you receive</h2>
+        <p class="auth-hint" id="agent-pay-total"></p>
+        <ul class="agent-parts" id="agent-parts"></ul>
+      </section>
+
+      <section class="auth-card" id="agent-done-card" aria-labelledby="agent-done-heading" hidden>
+        <h2 id="agent-done-heading" data-i18n="agent_done_heading">After the visit</h2>
+        <p class="auth-hint" data-i18n="agent_done_hint">When the work is done, press Work done. The customer is asked to confirm that the shop is running.</p>
+        <label for="agent-done-note" data-i18n="agent_note">Note for the customer and Gotigin (optional)</label>
+        <textarea id="agent-done-note" rows="2" maxlength="2000"></textarea>
+        <div class="auth-actions">
+          <button type="button" class="btn btn-primary" id="btn-agent-done" data-i18n="agent_done">Work done</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="legal-nav">
+      <a href="/privacy" data-i18n="privacy">Privacy</a> ·
+      <a href="/terms" data-i18n="terms">Terms</a> ·
+      <a href="/cancellation" data-i18n="cancellation">Cancellation</a>
+    </p>
+    <p class="legal-foot">
+      <span class="legal-foot-company">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</span>
+      <span class="legal-foot-meta">CIN U62011GJ2026PTC179660 · <span style="white-space:nowrap">Udyam UDYAM-GJ-20-0301312</span></span>
+      <span>Gotigin · Kumkaj · Khaynjo · khaynjo.com</span>
+    </p>
+  </main>
+  <script src="/js/local-links.js" defer></script>
+</body>
+</html>

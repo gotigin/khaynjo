@@ -582,6 +582,306 @@ async function deletionCycle() {
   });
 }
 
+// --- Onsite agent jobs (/account card + /agent-job page + ops script) ------
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
+
+/** Support's tool, scripts/onsite-jobs.sh, against this API. */
+function opsScript(...args) {
+  return new Promise((resolve) => {
+    const child = spawn(path.join(ROOT, "services/khaynjo-cloud/scripts/onsite-jobs.sh"), args, {
+      env: { ...process.env, KHAYNJO_CLOUD_API: API, KHAYNJO_OPS_TOKEN: OPS_TOKEN },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let out = "";
+    child.stdout.on("data", (d) => (out += d));
+    child.stderr.on("data", (d) => (out += d));
+    child.on("exit", (code) => {
+      let json = null;
+      try {
+        json = JSON.parse(out.replace(/error: HTTP \d+\s*$/, ""));
+      } catch {}
+      resolve({ code, out, json });
+    });
+  });
+}
+
+/** The customer's job cards on /account, as they read them. */
+async function onsiteCards(page) {
+  return page.evaluate(() => ({
+    shown: document.getElementById("card-onsite")?.hidden === false,
+    error: (() => {
+      const e = document.getElementById("auth-error");
+      return e && !e.hidden ? e.textContent || "" : "";
+    })(),
+    cards: [...document.querySelectorAll("#onsite-list .onsite-job")].map((c) => ({
+      text: (c.textContent || "").replace(/\s+/g, " ").trim(),
+      buttons: [...c.querySelectorAll("button")].map((b) => (b.textContent || "").trim()),
+    })),
+  }));
+}
+
+async function clickCardButton(page, label) {
+  return page.evaluate((l) => {
+    const b = [...document.querySelectorAll("#onsite-list .onsite-job button")].find((x) =>
+      (x.textContent || "").trim().startsWith(l)
+    );
+    if (!b) return false;
+    b.click();
+    return true;
+  }, label);
+}
+
+async function setWidth(page, width) {
+  await page.send("Emulation.setDeviceMetricsOverride", {
+    width,
+    height: width < 600 ? 844 : 900,
+    deviceScaleFactor: 1,
+    mobile: width < 600,
+  });
+}
+
+async function onsiteCycle() {
+  if (!OPS_TOKEN) {
+    pass("onsite: skipped (no OPS_TOKEN)");
+    return;
+  }
+  const tag = Date.now();
+  const pw = "Test-pass-1234!";
+  const helper = `ag_onsite_${tag}`;
+  const seller = `ag_sales_${tag}`;
+  for (const [id, type] of [
+    [helper, "support"],
+    [seller, "sales"],
+  ]) {
+    const made = await opsCall("POST", "/v1/ops/agents", {
+      agent_id: id,
+      login_email: `${id}@example.test`,
+      display_name: type === "support" ? "Asha Onsite" : "Sales Only",
+      agent_type: type,
+    });
+    assert(`onsite: ${type} agent made`, made.status === 200 || made.status === 201, JSON.stringify(made.json));
+  }
+  await withBrowser(async ({ page, errors }) => {
+    const owner = await freshAccount(page, `realapi-onsite-${tag}@example.test`, pw, true);
+    assert("onsite: customer account made", owner.ok && owner.verified, owner.err || "");
+    await page.goto(`${SITE}/account`);
+    const shown = await waitIn(page, () => document.getElementById("card-onsite")?.hidden === false, 80);
+    assert("onsite: /account shows the onsite help card", shown);
+    await shot(page, "onsite-01-card");
+
+    const fillForm = async (agentId) => {
+      await page.evaluate((id) => {
+        document.getElementById("btn-onsite-new")?.click();
+        const set = (k, v) => {
+          const e = document.getElementById(k);
+          e.value = v;
+          e.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        set("onsite-agent-id", id);
+        set("onsite-name", "Ravi Kumar");
+        set("onsite-phone", "+91 98765 43210");
+        set("onsite-place", "Shop 4, Station Road, Pune");
+        set("onsite-needs", "Set up the menu, two printers and train three waiters.");
+      }, agentId);
+      await shot(page, "onsite-02-form");
+      await page.evaluate(() => document.getElementById("form-onsite").requestSubmit());
+    };
+
+    await fillForm(seller);
+    await waitIn(page, () => {
+      const e = document.getElementById("auth-error");
+      return e && !e.hidden && e.textContent.length > 0;
+    });
+    let ui = await onsiteCards(page);
+    assert("onsite: a sales-only agent is refused in words", /does not take onsite jobs/.test(ui.error) && ui.cards.length === 0, JSON.stringify(ui));
+
+    await fillForm(helper);
+    await waitIn(page, () => document.querySelectorAll("#onsite-list .onsite-job").length === 1, 80);
+    ui = await onsiteCards(page);
+    assert(
+      "onsite: request sent, card waits for the quote",
+      ui.cards.length === 1 && /Asha Onsite/.test(ui.cards[0].text) && ui.cards[0].buttons.includes("Cancel request"),
+      JSON.stringify(ui.cards)
+    );
+    await shot(page, "onsite-03-requested");
+
+    const mine = await api("GET", "/v1/onsite/jobs", { token: owner.token });
+    const job = mine.json?.jobs?.[0];
+    assert("onsite: customer list hides Gotigin's share", job && !("gotigin_paise" in job) && !("agent_paise" in job), JSON.stringify(job));
+    const ref = job?.job_ref || "";
+
+    // The agent's private link (support makes a new one with the script).
+    const linkRes = await opsScript("agent-link", ref);
+    const token = /#t=([0-9a-f]{64})/.exec(linkRes.json?.agent_link || "")?.[1] || "";
+    assert("onsite: ops script gives a new agent link", linkRes.code === 0 && token.length === 64, linkRes.out.slice(0, 200));
+    const agentUrl = `${SITE}/agent-job/#t=${token}`;
+
+    await page.goto(agentUrl);
+    await waitIn(page, () => document.getElementById("agent-job")?.hidden === false, 80);
+    const seen = await page.evaluate(() => ({
+      customer: document.getElementById("agent-customer")?.textContent || "",
+      needs: document.getElementById("agent-needs")?.textContent || "",
+      quote: document.getElementById("agent-quote-card")?.hidden === false,
+    }));
+    assert("onsite: agent page shows the customer's request", /Ravi Kumar/.test(seen.customer) && /two printers/.test(seen.needs) && seen.quote, JSON.stringify(seen));
+    await page.evaluate(() => {
+      const set = (k, v) => {
+        const e = document.getElementById(k);
+        e.value = v;
+        e.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      set("agent-work", "9000");
+      set("agent-travel", "2000");
+      set("agent-other", "1000");
+      set("agent-support-days", "30");
+      set("agent-note", "Two visits.");
+    });
+    const preview = await page.evaluate(() => (document.getElementById("agent-preview")?.textContent || "").replace(/\s+/g, " "));
+    assert("onsite: agent sees what they will receive before sending", /12,000/.test(preview) && /9,000/.test(preview) && /3,000/.test(preview), preview);
+    await shot(page, "onsite-04-agent-quote");
+    await setWidth(page, 390);
+    await shot(page, "onsite-04-agent-quote-phone");
+    await setWidth(page, 1280);
+    await page.evaluate(() => document.getElementById("form-agent-quote").requestSubmit());
+    // Until Gotigin approves it the agent may still change the quote.
+    await waitIn(page, () => /Quote sent/.test(document.getElementById("auth-ok")?.textContent || ""), 80);
+    assert(
+      "onsite: quote sent, the agent is told so",
+      await page.evaluate(() => document.getElementById("auth-ok")?.hidden === false && /Quote sent/.test(document.getElementById("auth-ok").textContent))
+    );
+    await shot(page, "onsite-04b-agent-quote-sent");
+
+    // Before approval the customer sees no price.
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => document.querySelectorAll("#onsite-list .onsite-job").length === 1, 80);
+    ui = await onsiteCards(page);
+    assert("onsite: no price before Gotigin approves", !/12,000/.test(ui.cards[0]?.text || "") && !ui.cards[0]?.buttons.some((b) => b.startsWith("Pay")), JSON.stringify(ui.cards));
+
+    const approved = await opsScript("approve", ref);
+    assert("onsite: ops script approves the quote", approved.code === 0 && approved.json?.job?.status === "approved", approved.out.slice(0, 300));
+
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => document.querySelectorAll("#onsite-list .onsite-job button").length > 1, 80);
+    ui = await onsiteCards(page);
+    assert(
+      "onsite: approved quote shows lines, support days and Pay",
+      /9,000/.test(ui.cards[0]?.text) && /2,000/.test(ui.cards[0]?.text) && /30 days/.test(ui.cards[0]?.text) && ui.cards[0]?.buttons.some((b) => /^Pay .*12,000/.test(b)),
+      JSON.stringify(ui.cards)
+    );
+    assert(
+      "onsite: customer is told the refund rule, never the agent's days or percentages",
+      /part not yet paid to the agent/.test(ui.cards[0]?.text || "") && !/20 days|45 days|50%|25%/.test(ui.cards[0]?.text || ""),
+      ui.cards[0]?.text
+    );
+    await shot(page, "onsite-05-quote");
+    await setWidth(page, 390);
+    await shot(page, "onsite-05-quote-phone");
+    await setWidth(page, 1280);
+
+    assert("onsite: Pay clicked", await clickCardButton(page, "Pay"));
+    await waitIn(page, () => ![...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim().startsWith("Pay")), 80);
+    ui = await onsiteCards(page);
+    assert("onsite: paid (mock), agent told to go ahead", ui.cards[0] && !ui.cards[0].buttons.some((b) => b.startsWith("Pay")), JSON.stringify(ui));
+    await shot(page, "onsite-06-paid");
+
+    await page.goto(agentUrl);
+    await waitIn(page, () => document.getElementById("agent-pay-card")?.hidden === false, 80);
+    const pay = await page.evaluate(() => ({
+      total: document.getElementById("agent-pay-total")?.textContent || "",
+      parts: [...document.querySelectorAll("#agent-parts li")].map((l) => (l.textContent || "").trim()),
+      done: document.getElementById("agent-done-card")?.hidden === false,
+    }));
+    assert(
+      "onsite: agent sees ₹9,000 in two parts with their days (default plan)",
+      /9,000/.test(pay.total) && pay.parts.length === 2 && /20 days after the shop is running/.test(pay.parts[0]) && /45 days/.test(pay.parts[1]) && pay.done,
+      JSON.stringify(pay)
+    );
+    await shot(page, "onsite-07-agent-paid");
+
+    // Nothing is due to the agent at payment.
+    const listDue = await opsScript("list", "due");
+    assert("onsite: nothing due to the agent at payment", !(listDue.json?.jobs || []).some((j) => j.job_ref === ref), listDue.out.slice(0, 300));
+    const early = await opsScript("paid", ref, "1", "UTR-EARLY");
+    assert("onsite: part 1 cannot be paid before the shop runs", early.code !== 0 && /payout_not_due/.test(early.out), early.out.slice(0, 200));
+
+    await page.evaluate(() => {
+      document.getElementById("agent-done-note").value = "Menu and printers done.";
+      document.getElementById("btn-agent-done").click();
+    });
+    await waitIn(page, () => document.getElementById("agent-done-card")?.hidden === true, 80);
+
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => [...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim() === "My shop is running"), 80);
+    assert("onsite: customer confirms the shop is running", await clickCardButton(page, "My shop is running"));
+    await waitIn(page, () => ![...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim() === "My shop is running"), 80);
+    ui = await onsiteCards(page);
+    assert("onsite: support period shown, complaint possible", /Support from/.test(ui.cards[0]?.text || "") && ui.cards[0].buttons.includes("I'm not satisfied"), JSON.stringify(ui.cards));
+    await shot(page, "onsite-08-running");
+
+    // The agent now sees the day each part falls due.
+    await page.goto(agentUrl);
+    await waitIn(page, () => document.querySelectorAll("#agent-parts li").length === 2, 80);
+    const dueParts = await page.evaluate(() => [...document.querySelectorAll("#agent-parts li")].map((l) => (l.textContent || "").trim()));
+    assert("onsite: agent sees each part's due day", dueParts.every((t) => /due on \w+/.test(t)), JSON.stringify(dueParts));
+    await shot(page, "onsite-08b-agent-due-days");
+
+    // Gotigin and the agent agree to pay part 1 now: support moves its day.
+    const moved = await opsScript("due", ref, "1", "now", "agreed by phone");
+    assert("onsite: ops script moves part 1 to today", moved.code === 0, moved.out.slice(0, 300));
+    const paid1 = await opsScript("paid", ref, "1", "UTR-TEST-1");
+    assert("onsite: ops script records part 1 paid", paid1.code === 0, paid1.out.slice(0, 300));
+    const early2 = await opsScript("paid", ref, "2", "UTR-EARLY-2");
+    assert("onsite: part 2 cannot be paid before its day", early2.code !== 0 && /payout_not_due/.test(early2.out), early2.out.slice(0, 200));
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => [...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim() === "I'm not satisfied"), 80);
+
+    await clickCardButton(page, "I'm not satisfied");
+    const rule = await page.evaluate(() => document.querySelector(".onsite-complaint")?.textContent || "");
+    assert("onsite: complaint form says what can come back (₹4,500)", /4,500/.test(rule), rule);
+    await shot(page, "onsite-09-complaint");
+    await page.evaluate(() => {
+      const f = document.querySelector(".onsite-complaint");
+      f.querySelector("textarea").value = "The second printer still does not print.";
+      f.requestSubmit();
+    });
+    await waitIn(page, () => !document.querySelector(".onsite-complaint"), 80);
+
+    const shown2 = await opsScript("show", ref);
+    const held = (shown2.json?.job?.payouts || shown2.json?.payouts || []).filter((p) => p.status === "held").length;
+    assert("onsite: complaint holds the agent's unpaid part", held === 1, shown2.out.slice(0, 400));
+    const refund = await opsScript("refund", ref, "Printer never fixed.");
+    assert("onsite: ops script refunds only the unpaid parts", refund.code === 0 && /450000/.test(refund.out), refund.out.slice(0, 400));
+
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => /refund/i.test(document.querySelector("#onsite-list .onsite-job")?.textContent || ""), 80);
+    ui = await onsiteCards(page);
+    assert("onsite: customer sees the refund, no more buttons", /4,500/.test(ui.cards[0]?.text || "") && ui.cards[0].buttons.length === 0, JSON.stringify(ui.cards));
+    await shot(page, "onsite-10-refunded");
+
+    // Another language, phone width.
+    await page.evaluate(() => localStorage.setItem("gotigin.site.lang", "hi"));
+    await page.goto(`${SITE}/account`);
+    await setWidth(page, 390);
+    await waitIn(page, () => document.documentElement.lang === "hi" && /[\u0900-\u097F]/.test(document.getElementById("onsite-heading")?.textContent || ""), 80);
+    assert("onsite: card is in Hindi", /[\u0900-\u097F]/.test(await page.evaluate(() => document.getElementById("onsite-heading")?.textContent || "")));
+    await shot(page, "onsite-11-hindi-phone");
+    await page.goto(agentUrl);
+    await waitIn(page, () => /[\u0900-\u097F]/.test(document.getElementById("agent-job-heading")?.textContent || ""), 80);
+    await shot(page, "onsite-12-agent-hindi-phone");
+    await page.evaluate(() => localStorage.removeItem("gotigin.site.lang"));
+
+    // A link that was replaced or typed wrong.
+    await page.goto("about:blank");
+    await page.goto(`${SITE}/agent-job/#t=${"0".repeat(64)}`);
+    await waitIn(page, () => document.getElementById("auth-error")?.hidden === false, 80);
+    assert("onsite: a wrong agent link says so", await page.evaluate(() => document.getElementById("auth-error")?.hidden === false));
+
+    const scriptErrors = errors.filter((e) => e && !/favicon|ResizeObserver|status of 40\d|Failed to load resource/i.test(e));
+    assert("onsite: no page script errors", scriptErrors.length === 0, scriptErrors.slice(0, 3).join(" | "));
+  });
+}
+
 async function main() {
   const health = await api("GET", "/healthz");
   assert("API healthz", health.status === 200 && health.json?.ok === true, JSON.stringify(health.json));
@@ -1077,6 +1377,7 @@ async function main() {
   });
 
   await deletionCycle();
+  await onsiteCycle();
 
   if (failed) {
     console.log(`REAL-API SITE RUN FAILED (${passed} passed, ${failed} failed)`);
