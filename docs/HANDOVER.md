@@ -4,7 +4,7 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2026-12-25, by Claude (thread "Keep Claude and Cursor in sync").
+Last updated: 2026-12-25, by Cursor (took over from Claude).
 
 ## Where things stand
 
@@ -15,17 +15,18 @@ Last updated: 2026-12-25, by Claude (thread "Keep Claude and Cursor in sync").
   migration 0026 (0025 left as merged). PR 71 was finished in Cursor.
 - `main` is still the live tree (PR 53). Live cloud is ECS rev 17
   (rollback rev 16).
-- Store builds were made from 9cae84f and passed: Microsoft WACK 23/24 (only
-  the optional Blocked executables note), Play bundle and store cert tier
-  PASS. Since then only docs, cloud and website changed, no app code, so
-  those builds still stand.
+- The store builds from 9cae84f (WACK 23/24, only the optional Blocked
+  executables note) are out of date: the app compiles in
+  `apps/khaynjo/docs/PRIVACY.md`, which changed after them, and no signed
+  Play bundle from them is on the owner's PC. New Play bundle, MSIX and MSI
+  are being built from 2c93b9b; the new MSIX needs its own WACK run.
 
 ## Who is on what
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Claude | `claude/agent-handover-179820402430730` | This handover note, AGENTS.md, CLAUDE.md | PR open into `pre-production` |
-| Cursor | (fill in) | Said on 2026-12-25 that something failed after PR 71 and it is fixing it; write here what and on which branch | In progress |
+| Cursor | `cursor/release-doc-and-smoke-fixes` (PR 73) | Release list gets migration 0026; the site smoke stops on an old `public/` build (that old build was the failure after PR 71) | PR open, tested 121/121 |
+| Cursor | `cursor/handover-final-test-1-0-11` | Rebuild the 1.0.11 store builds, store cert, everyday screens, this note, `CLAUDE.md` rule imports | In progress |
 
 Add a row before you start; remove it once the PR is merged.
 
