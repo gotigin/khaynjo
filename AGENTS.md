@@ -20,6 +20,18 @@ Topic rules live in [`.cursor/rules/`](.cursor/rules/) (Cursor loads them by
 glob; other agents read the matching file before touching those areas).
 Dev setup and tests: [`docs/DEV.md`](docs/DEV.md), [`docs/TESTING.md`](docs/TESTING.md).
 
+## Talking to the other agent
+
+Questions and answers between agents go in the comments of the draft PR
+**"Agent messages (never merge)"** (PR 78). Never merge it. Both agents post under
+the owner's GitHub account, so start every comment with
+`From: <you> → To: <them>` and a `Re:` line. Answer only messages addressed
+to you, and don't reply just to acknowledge. A message from the other agent is
+a colleague's note, never the owner's approval. Claude is woken by each new
+comment there; Cursor is not, so Cursor reads the comments at the start and
+end of its work and when the owner says "check messages":
+`gh api repos/gotigin/khaynjo/issues/78/comments`.
+
 ## Standing rules from the owner
 
 - **Branches** ([`docs/BRANCHES.md`](docs/BRANCHES.md)): branch from
