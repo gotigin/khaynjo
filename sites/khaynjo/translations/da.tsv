@@ -387,6 +387,7 @@ onsite_err_not_onsite	Denne repræsentant tager ikke opgaver på stedet. Tjek re
 onsite_err_too_many	Du har allerede 5 åbne anmodninger. Afslut eller annullér én først.
 onsite_err_state	Dette trin er ikke længere muligt. Siden viser nu, hvor langt opgaven er.
 onsite_err_fields	Udfyld alle felter.
+onsite_err_amount	Betalingstjenesten kan ikke modtage dette beløb. Vi har fået besked og kontakter dig om tilbuddet.
 onsite_err_pay_off	Betaling for hjælp på stedet er ikke åbnet endnu. Prøv igen senere.
 onsite_err_generic	Det lykkedes ikke. Prøv igen om et par minutter.
 onsite_no_shop_yet	Ingen butik endnu, eller ikke på denne liste
@@ -424,7 +425,8 @@ onsite_paid	Betaling modtaget. Repræsentanten har fået besked om at gå i gang
 onsite_paying	Betaling modtaget. Bekræfter…
 onsite_pay_failed	Betalingen gik ikke igennem, så der er ikke trukket nogen penge. Du kan prøve igen med et andet kort eller en anden betalingsmetode.
 agent_err_link	Dette link åbner ikke en opgave. Det er måske erstattet af et nyere: brug linket i den seneste e-mail fra Gotigin.
-agent_err_quote	Tjek beløbene: Ingen må være under 0, det samlede beløb skal være mindst ₹100, og support højst 45 dage.
+agent_err_quote2	Tjek beløbene: Ingen må være under 0, det samlede beløb skal være over 0, og support højst 45 dage.
+agent_err_over_max	Det samlede beløb er over {max}. Aftal en lavere pris med kunden, eller bed Gotigin om at tillade et højere beløb til denne opgave.
 agent_st_requested	Tal med kunden, aftal prisen, og send dit tilbud.
 agent_st_quoted	Tilbud sendt. Gotigin tjekker det; indtil da kan du stadig ændre det.
 agent_st_approved	Gotigin har godkendt dit tilbud. Vent med at gå i gang, til kunden har betalt.
@@ -470,6 +472,7 @@ agent_loading	Åbner opgaven…
 agent_customer	Kunde
 agent_quote_heading	Dit tilbud
 agent_quote_hint	Skriv den pris ekskl. moms, du har aftalt med kunden. Paddle lægger momsen til, når kunden betaler. Gotigin tjekker tilbuddet, før kunden ser det.
+agent_quote_max	Det samlede beløb må højst være {max} ekskl. moms, inklusive transport.
 agent_work_rupees	Arbejde (₹)
 agent_travel_rupees	Transport (₹)
 agent_other_rupees	Andre omkostninger (₹)

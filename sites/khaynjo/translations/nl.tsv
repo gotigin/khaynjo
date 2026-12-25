@@ -387,6 +387,7 @@ onsite_err_not_onsite	Deze vertegenwoordiger neemt geen opdrachten op locatie aa
 onsite_err_too_many	Je hebt al 5 openstaande aanvragen. Rond er eerst een af of annuleer er een.
 onsite_err_state	Deze stap is niet meer mogelijk. De pagina toont nu waar de opdracht staat.
 onsite_err_fields	Vul alle velden in.
+onsite_err_amount	De betaaldienst kan dit bedrag niet verwerken. Wij zijn op de hoogte gebracht en nemen contact met u op over de offerte.
 onsite_err_pay_off	Betalingen voor hulp op locatie zijn nog niet geopend. Probeer het later opnieuw.
 onsite_err_generic	Dat is niet gelukt. Probeer het over een paar minuten opnieuw.
 onsite_no_shop_yet	Nog geen winkel, of niet in deze lijst
@@ -424,7 +425,8 @@ onsite_paid	Betaling ontvangen. De vertegenwoordiger heeft bericht gekregen om a
 onsite_paying	Betaling ontvangen. Bezig met bevestigen…
 onsite_pay_failed	De betaling is niet gelukt, er is dus geen geld afgeschreven. Je kunt het opnieuw proberen met een andere kaart of betaalmethode.
 agent_err_link	Deze link opent geen opdracht. Mogelijk is hij vervangen door een nieuwere: gebruik de link in de laatste e-mail van Gotigin.
-agent_err_quote	Controleer de bedragen: geen enkel bedrag mag onder 0 liggen, het totaal moet minstens ₹100 zijn en de ondersteuning maximaal 45 dagen.
+agent_err_quote2	Controleer de bedragen: geen enkel bedrag mag onder 0 liggen, het totaal moet hoger dan 0 zijn en de ondersteuning maximaal 45 dagen.
+agent_err_over_max	Het totaal is hoger dan {max}. Spreek een lagere prijs af met de klant of vraag Gotigin om voor deze opdracht meer toe te staan.
 agent_st_requested	Overleg met de klant, spreek de prijs af en stuur je offerte.
 agent_st_quoted	Offerte verstuurd. Gotigin controleert die; tot die tijd kun je hem nog wijzigen.
 agent_st_approved	Gotigin heeft je offerte goedgekeurd. Wacht tot de klant betaalt voordat je begint.
@@ -470,6 +472,7 @@ agent_loading	Opdracht openen…
 agent_customer	Klant
 agent_quote_heading	Je offerte
 agent_quote_hint	Vul de prijs in die je met de klant hebt afgesproken, excl. belasting. Paddle telt de belasting erbij op wanneer de klant betaalt. Gotigin controleert de offerte voordat de klant hem ziet.
+agent_quote_max	Het totaal mag maximaal {max} excl. belasting zijn, reiskosten inbegrepen.
 agent_work_rupees	Werk (₹)
 agent_travel_rupees	Reiskosten (₹)
 agent_other_rupees	Overige kosten (₹)

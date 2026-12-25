@@ -387,6 +387,7 @@ onsite_err_not_onsite	Þessi fulltrúi tekur ekki að sér verk á staðnum. Ath
 onsite_err_too_many	Þú ert nú þegar með 5 opnar beiðnir. Ljúktu við eða afturkallaðu eina fyrst.
 onsite_err_state	Þetta skref er ekki lengur mögulegt. Síðan sýnir nú hvar verkið stendur.
 onsite_err_fields	Fylltu út alla reiti.
+onsite_err_amount	Greiðsluþjónustan getur ekki tekið við þessari upphæð. Við höfum fengið tilkynningu um það og munum hafa samband við þig vegna tilboðsins.
 onsite_err_pay_off	Ekki er enn hægt að greiða fyrir aðstoð á staðnum. Reyndu aftur síðar.
 onsite_err_generic	Þetta tókst ekki. Reyndu aftur eftir nokkrar mínútur.
 onsite_no_shop_yet	Engin verslun enn, eða ekki á þessum lista
@@ -424,7 +425,8 @@ onsite_paid	Greiðsla móttekin. Fulltrúanum hefur verið sagt að hefjast hand
 onsite_paying	Greiðsla móttekin. Verið er að staðfesta…
 onsite_pay_failed	Greiðslan fór ekki í gegn og því var ekkert gjaldfært. Þú getur reynt aftur með öðru korti eða annarri greiðsluleið.
 agent_err_link	Þessi tengill opnar ekki verk. Honum gæti hafa verið skipt út fyrir nýrri: notaðu tengilinn í nýjasta tölvupóstinum frá Gotigin.
-agent_err_quote	Athugaðu upphæðirnar: engin má vera undir 0, samtalan verður að vera að minnsta kosti ₹100 og aðstoð í mesta lagi 45 dagar.
+agent_err_quote2	Athugaðu upphæðirnar: engin má vera undir 0, samtalan verður að vera hærri en 0 og aðstoð í mesta lagi 45 dagar.
+agent_err_over_max	Samtalan er hærri en {max}. Semdu um lægra verð við viðskiptavininn eða biddu Gotigin um að leyfa hærri upphæð fyrir þetta verk.
 agent_st_requested	Ræddu við viðskiptavininn, komið ykkur saman um verð og sendu tilboðið þitt.
 agent_st_quoted	Tilboð sent. Gotigin er að yfirfara það; þú getur enn breytt því þangað til.
 agent_st_approved	Gotigin samþykkti tilboðið þitt. Bíddu eftir að viðskiptavinurinn greiði áður en þú byrjar.
@@ -470,6 +472,7 @@ agent_loading	Opnar verkið…
 agent_customer	Viðskiptavinur
 agent_quote_heading	Tilboðið þitt
 agent_quote_hint	Skrifaðu verðið sem þú samdir um við viðskiptavininn, án skatts. Paddle bætir skattinum við þegar viðskiptavinurinn greiðir. Gotigin yfirfer tilboðið áður en viðskiptavinurinn sér það.
+agent_quote_max	Samtalan má mest vera {max} án skatts, að ferðum meðtöldum.
 agent_work_rupees	Vinna (₹)
 agent_travel_rupees	Ferðir (₹)
 agent_other_rupees	Annar kostnaður (₹)

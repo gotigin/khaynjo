@@ -55,7 +55,9 @@ function refusalText(code) {
     case "agent_link_invalid":
       return T("agent_err_link", "This link does not open a job. It may have been replaced by a newer one: use the link in Gotigin's latest email.");
     case "quote_invalid":
-      return T("agent_err_quote", "Check the amounts: none may be below 0, the total must be at least ₹100, and support at most 45 days.");
+      return T("agent_err_quote2", "Check the amounts: none may be below 0, the total must be above 0, and support at most 45 days.");
+    case "quote_over_max":
+      return overMaxText();
     case "job_state":
       return T("onsite_err_state", "This step is no longer possible. The page now shows where the job is.");
     default:
@@ -124,12 +126,29 @@ function paiseOf(id) {
 }
 
 /** Gotigin keeps share% of the whole total; the rest is the agent's in parts. */
+// The most this job's quote may total (₹10,000 unless Gotigin allowed more).
+function maxPaise() {
+  const m = Number(job?.rules?.max_total_paise);
+  return Number.isFinite(m) && m > 0 ? m : 0;
+}
+
+function overMaxText() {
+  return fill(
+    T("agent_err_over_max", "The total is above {max}. Agree a lower price with the customer, or ask Gotigin to allow more for this job."),
+    { max: rupees(maxPaise()) }
+  );
+}
+
 function preview() {
   const out = $("agent-preview");
   if (!out || !job) return;
   const total = paiseOf("agent-work") + paiseOf("agent-travel") + paiseOf("agent-other");
   if (!Number.isFinite(total) || total <= 0) {
     out.textContent = "";
+    return;
+  }
+  if (maxPaise() && total > maxPaise()) {
+    out.textContent = overMaxText();
     return;
   }
   const share = Number(job.rules?.share_percent ?? job.gotigin_share_percent ?? 25);
@@ -195,6 +214,9 @@ function paint() {
   }
   const max = job.rules?.max_support_days ?? 45;
   $("agent-support-days").max = String(max);
+  const most = maxPaise();
+  $("agent-max").textContent = most ? fill(T("agent_quote_max", "The total may be at most {max} before tax, travel included."), { max: rupees(most) }) : "";
+  $("agent-max").hidden = !most;
   preview();
 
   const parts = Array.isArray(job.parts) ? job.parts : [];
@@ -233,6 +255,12 @@ function wire() {
       support_days: Number($("agent-support-days")?.value || "-1"),
       note: ($("agent-note")?.value || "").trim(),
     };
+    const total = body.work_paise + body.travel_paise + body.other_paise;
+    if (maxPaise() && total > maxPaise()) {
+      show("auth-ok", "");
+      show("auth-error", overMaxText());
+      return;
+    }
     void guard(call("/v1/onsite/agent/quote", body), T("agent_quote_sent", "Quote sent to Gotigin."));
   });
   $("btn-agent-decline")?.addEventListener("click", () => {

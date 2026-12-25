@@ -72,6 +72,8 @@ function refusalText(code) {
       return T("onsite_err_state", "This step is no longer possible. The page now shows where the job is.");
     case "bad_request":
       return T("onsite_err_fields", "Fill in every field.");
+    case "amount_not_payable":
+      return T("onsite_err_amount", "The payment service cannot take this amount. We have been told and will contact you about the quote.");
     case "provider_unavailable":
     case "billing_disabled":
       return T("onsite_err_pay_off", "Payments for onsite help are not open yet. Try again later.");

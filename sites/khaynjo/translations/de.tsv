@@ -387,6 +387,7 @@ onsite_err_not_onsite	Dieser Partner übernimmt keine Einsätze vor Ort. Bitte p
 onsite_err_too_many	Sie haben bereits 5 offene Anfragen. Schließen Sie zuerst eine ab oder stornieren Sie sie.
 onsite_err_state	Dieser Schritt ist nicht mehr möglich. Die Seite zeigt jetzt den aktuellen Stand des Auftrags.
 onsite_err_fields	Bitte füllen Sie alle Felder aus.
+onsite_err_amount	Der Zahlungsdienst kann diesen Betrag nicht annehmen. Wir wurden informiert und melden uns wegen des Angebots bei Ihnen.
 onsite_err_pay_off	Zahlungen für Hilfe vor Ort sind noch nicht möglich. Bitte versuchen Sie es später erneut.
 onsite_err_generic	Das hat nicht geklappt. Bitte versuchen Sie es in ein paar Minuten erneut.
 onsite_no_shop_yet	Noch kein Geschäft oder nicht in dieser Liste
@@ -424,7 +425,8 @@ onsite_paid	Zahlung erhalten. Der Partner wurde informiert und kann loslegen.
 onsite_paying	Zahlung erhalten. Wird bestätigt…
 onsite_pay_failed	Die Zahlung ist nicht durchgegangen, es wurde kein Geld abgebucht. Sie können es mit einer anderen Karte oder Zahlungsart erneut versuchen.
 agent_err_link	Dieser Link öffnet keinen Auftrag. Möglicherweise wurde er durch einen neueren ersetzt: Verwenden Sie den Link aus der neuesten E-Mail von Gotigin.
-agent_err_quote	Prüfen Sie die Beträge: Keiner darf unter 0 liegen, die Summe muss mindestens ₹100 betragen und die Unterstützung höchstens 45 Tage.
+agent_err_quote2	Prüfen Sie die Beträge: Keiner darf unter 0 liegen, die Summe muss über 0 liegen und die Unterstützung höchstens 45 Tage.
+agent_err_over_max	Die Summe liegt über {max}. Vereinbaren Sie mit dem Kunden einen niedrigeren Preis oder bitten Sie Gotigin, für diesen Auftrag mehr zuzulassen.
 agent_st_requested	Sprechen Sie mit dem Kunden, vereinbaren Sie den Preis und senden Sie Ihr Angebot.
 agent_st_quoted	Angebot gesendet. Gotigin prüft es; bis dahin können Sie es noch ändern.
 agent_st_approved	Gotigin hat Ihr Angebot genehmigt. Warten Sie mit dem Beginn, bis der Kunde bezahlt hat.
@@ -470,6 +472,7 @@ agent_loading	Auftrag wird geöffnet…
 agent_customer	Kunde
 agent_quote_heading	Ihr Angebot
 agent_quote_hint	Tragen Sie den mit dem Kunden vereinbarten Nettopreis ein. Paddle schlägt die Steuer bei der Zahlung auf. Gotigin prüft das Angebot, bevor der Kunde es sieht.
+agent_quote_max	Die Summe darf netto höchstens {max} betragen, Fahrtkosten inbegriffen.
 agent_work_rupees	Arbeit (₹)
 agent_travel_rupees	Anfahrt (₹)
 agent_other_rupees	Sonstige Kosten (₹)

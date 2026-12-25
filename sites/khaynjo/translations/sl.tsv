@@ -387,6 +387,7 @@ onsite_err_not_onsite	Ta agent ne sprejema del na lokaciji. Pri njem preverite I
 onsite_err_too_many	Imate že 5 odprtih zahtev. Najprej eno zaključite ali prekličite.
 onsite_err_state	Ta korak ni več mogoč. Stran zdaj prikazuje, kje je delo.
 onsite_err_fields	Izpolnite vsa polja.
+onsite_err_amount	Plačilna storitev ne more sprejeti tega zneska. O tem smo obveščeni in glede ponudbe vas bomo kontaktirali.
 onsite_err_pay_off	Plačila za pomoč na lokaciji še niso odprta. Poskusite znova pozneje.
 onsite_err_generic	To ni uspelo. Poskusite znova čez nekaj minut.
 onsite_no_shop_yet	Še ni trgovine ali je ni na seznamu
@@ -424,7 +425,8 @@ onsite_paid	Plačilo prejeto. Agent je bil obveščen, da lahko začne.
 onsite_paying	Plačilo prejeto. Potrjujemo…
 onsite_pay_failed	Plačilo ni uspelo, zato denar ni bil odtegnjen. Poskusite znova z drugo kartico ali načinom plačila.
 agent_err_link	Ta povezava ne odpre nobenega dela. Morda jo je nadomestila novejša: uporabite povezavo iz zadnjega e-sporočila družbe Gotigin.
-agent_err_quote	Preverite zneske: noben ne sme biti pod 0, skupaj mora biti vsaj ₹100, podpora pa največ 45 dni.
+agent_err_quote2	Preverite zneske: noben ne sme biti pod 0, skupaj mora biti več kot 0, podpora pa največ 45 dni.
+agent_err_over_max	Skupni znesek presega {max}. S stranko se dogovorite za nižjo ceno ali prosite Gotigin, da za to delo dovoli več.
 agent_st_requested	Pogovorite se s stranko, dogovorite se za ceno in pošljite ponudbo.
 agent_st_quoted	Ponudba poslana. Gotigin jo preverja; do takrat jo lahko še spremenite.
 agent_st_approved	Gotigin je odobril vašo ponudbo. Pred začetkom počakajte, da stranka plača.
@@ -470,6 +472,7 @@ agent_loading	Odpiramo delo…
 agent_customer	Stranka
 agent_quote_heading	Vaša ponudba
 agent_quote_hint	Vpišite ceno, dogovorjeno s stranko, brez davka. Paddle doda davek, ko stranka plača. Gotigin ponudbo preveri, preden jo stranka vidi.
+agent_quote_max	Skupni znesek je lahko največ {max} brez davka, vključno s potnimi stroški.
 agent_work_rupees	Delo (₹)
 agent_travel_rupees	Potni stroški (₹)
 agent_other_rupees	Drugi stroški (₹)

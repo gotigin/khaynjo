@@ -387,6 +387,7 @@ onsite_err_not_onsite	Denne representanten tar ikke oppdrag på stedet. Sjekk ID
 onsite_err_too_many	Du har allerede 5 åpne forespørsler. Fullfør eller avbryt én først.
 onsite_err_state	Dette steget er ikke lenger mulig. Siden viser nå hvor oppdraget står.
 onsite_err_fields	Fyll ut alle feltene.
+onsite_err_amount	Betalingstjenesten kan ikke ta imot dette beløpet. Vi har fått beskjed og kontakter deg om pristilbudet.
 onsite_err_pay_off	Betaling for hjelp på stedet er ikke åpnet ennå. Prøv igjen senere.
 onsite_err_generic	Det gikk ikke. Prøv igjen om noen minutter.
 onsite_no_shop_yet	Ingen butikk ennå, eller ikke i denne listen
@@ -424,7 +425,8 @@ onsite_paid	Betalingen er mottatt. Representanten har fått beskjed om å sette 
 onsite_paying	Betalingen er mottatt. Bekrefter…
 onsite_pay_failed	Betalingen gikk ikke gjennom, så ingen penger ble trukket. Du kan prøve igjen med et annet kort eller en annen metode.
 agent_err_link	Denne lenken åpner ikke noe oppdrag. Den kan ha blitt erstattet av en nyere: bruk lenken i den siste e-posten fra Gotigin.
-agent_err_quote	Sjekk beløpene: ingen kan være under 0, totalen må være minst ₹100, og støtten høyst 45 dager.
+agent_err_quote2	Sjekk beløpene: ingen kan være under 0, totalen må være over 0, og støtten høyst 45 dager.
+agent_err_over_max	Totalen er over {max}. Avtal en lavere pris med kunden, eller be Gotigin om å tillate mer for dette oppdraget.
 agent_st_requested	Snakk med kunden, bli enige om prisen, og send pristilbudet ditt.
 agent_st_quoted	Pristilbudet er sendt. Gotigin sjekker det; frem til da kan du fortsatt endre det.
 agent_st_approved	Gotigin har godkjent pristilbudet ditt. Vent til kunden har betalt før du begynner.
@@ -470,6 +472,7 @@ agent_loading	Åpner oppdraget…
 agent_customer	Kunde
 agent_quote_heading	Pristilbudet ditt
 agent_quote_hint	Skriv prisen du ble enig med kunden om, eks. avgift. Paddle legger til avgiften når kunden betaler. Gotigin sjekker pristilbudet før kunden ser det.
+agent_quote_max	Totalen kan være høyst {max} eks. avgift, reise inkludert.
 agent_work_rupees	Arbeid (₹)
 agent_travel_rupees	Reise (₹)
 agent_other_rupees	Andre kostnader (₹)

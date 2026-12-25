@@ -387,6 +387,7 @@ onsite_err_not_onsite	Ez a képviselő nem vállal helyszíni munkát. Egyeztess
 onsite_err_too_many	Már 5 nyitott kérése van. Előbb zárjon le vagy mondjon le egyet.
 onsite_err_state	Ez a lépés már nem lehetséges. Az oldalon most látható, hol tart a munka.
 onsite_err_fields	Töltsön ki minden mezőt.
+onsite_err_amount	A fizetési szolgáltatás nem tudja fogadni ezt az összeget. Értesítést kaptunk róla, és az árajánlat ügyében jelentkezünk Önnél.
 onsite_err_pay_off	A helyszíni segítség fizetése még nem érhető el. Próbálja újra később.
 onsite_err_generic	Ez nem sikerült. Próbálja újra néhány perc múlva.
 onsite_no_shop_yet	Még nincs bolt, vagy nincs ebben a listában
@@ -424,7 +425,8 @@ onsite_paid	A fizetés megérkezett. A képviselő értesítést kapott, hogy ke
 onsite_paying	A fizetés megérkezett. Megerősítés…
 onsite_pay_failed	A fizetés nem ment át, így nem vontunk le pénzt. Megpróbálhatja újra másik kártyával vagy fizetési móddal.
 agent_err_link	Ez a link nem nyit meg munkát. Lehet, hogy egy újabb váltotta fel: használja a Gotigin legutóbbi e-mailjében lévő linket.
-agent_err_quote	Ellenőrizze az összegeket: egyik sem lehet 0 alatt, az összesen legalább ₹100 legyen, a támogatás pedig legfeljebb 45 nap.
+agent_err_quote2	Ellenőrizze az összegeket: egyik sem lehet 0 alatt, az összesen 0 felett legyen, a támogatás pedig legfeljebb 45 nap.
+agent_err_over_max	Az összeg meghaladja ezt: {max}. Egyezzen meg az ügyféllel alacsonyabb árban, vagy kérje a Gotigin engedélyét magasabb összegre ehhez a munkához.
 agent_st_requested	Beszéljen az ügyféllel, egyezzenek meg az árban, és küldje el az árajánlatát.
 agent_st_quoted	Árajánlat elküldve. A Gotigin ellenőrzi; addig még módosíthatja.
 agent_st_approved	A Gotigin jóváhagyta az árajánlatát. Kezdés előtt várja meg, hogy az ügyfél fizessen.
@@ -470,6 +472,7 @@ agent_loading	A munka megnyitása…
 agent_customer	Ügyfél
 agent_quote_heading	Az Ön árajánlata
 agent_quote_hint	Írja be az ügyféllel egyeztetett nettó árat. Az adót a Paddle adja hozzá, amikor az ügyfél fizet. A Gotigin ellenőrzi az árajánlatot, mielőtt az ügyfél látná.
+agent_quote_max	Az összesen nettó legfeljebb {max} lehet, az utazással együtt.
 agent_work_rupees	Munka (₹)
 agent_travel_rupees	Utazás (₹)
 agent_other_rupees	Egyéb költségek (₹)

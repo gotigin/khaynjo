@@ -387,6 +387,7 @@ onsite_err_not_onsite	Ovaj agent ne prihvaća poslove na terenu. Provjerite s nj
 onsite_err_too_many	Već imate 5 otvorenih zahtjeva. Najprije završite ili otkažite jedan.
 onsite_err_state	Ovaj korak više nije moguć. Stranica sada prikazuje u kojoj je fazi posao.
 onsite_err_fields	Ispunite sva polja.
+onsite_err_amount	Usluga plaćanja ne može prihvatiti ovaj iznos. Obaviješteni smo i javit ćemo vam se u vezi s ponudom.
 onsite_err_pay_off	Plaćanje pomoći na licu mjesta još nije otvoreno. Pokušajte ponovno kasnije.
 onsite_err_generic	To nije uspjelo. Pokušajte ponovno za nekoliko minuta.
 onsite_no_shop_yet	Još nema trgovine ili nije na ovom popisu
@@ -424,7 +425,8 @@ onsite_paid	Plaćanje je primljeno. Agentu je javljeno da može početi.
 onsite_paying	Plaćanje je primljeno. Potvrđujemo…
 onsite_pay_failed	Plaćanje nije prošlo pa novac nije naplaćen. Možete pokušati ponovno drugom karticom ili načinom plaćanja.
 agent_err_link	Ova poveznica ne otvara posao. Možda ju je zamijenila novija: upotrijebite poveznicu iz Gotiginove najnovije e-poruke.
-agent_err_quote	Provjerite iznose: nijedan ne smije biti manji od 0, ukupno mora biti najmanje ₹100, a podrška najviše 45 dana.
+agent_err_quote2	Provjerite iznose: nijedan ne smije biti manji od 0, ukupno mora biti veće od 0, a podrška najviše 45 dana.
+agent_err_over_max	Ukupan iznos veći je od {max}. Dogovorite nižu cijenu s kupcem ili zatražite od tvrtke Gotigin da za ovaj posao dopusti veći iznos.
 agent_st_requested	Razgovarajte s kupcem, dogovorite cijenu i pošaljite ponudu.
 agent_st_quoted	Ponuda je poslana. Gotigin je provjerava; do tada je još možete mijenjati.
 agent_st_approved	Gotigin je odobrio vašu ponudu. Prije početka pričekajte da kupac plati.
@@ -470,6 +472,7 @@ agent_loading	Otvaramo posao…
 agent_customer	Kupac
 agent_quote_heading	Vaša ponuda
 agent_quote_hint	Upišite cijenu dogovorenu s kupcem, bez poreza. Paddle dodaje porez kada kupac plaća. Gotigin provjerava ponudu prije nego što je kupac vidi.
+agent_quote_max	Ukupan iznos može biti najviše {max} bez poreza, uključujući put.
 agent_work_rupees	Rad (₹)
 agent_travel_rupees	Put (₹)
 agent_other_rupees	Ostali troškovi (₹)

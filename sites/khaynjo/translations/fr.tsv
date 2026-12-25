@@ -387,6 +387,7 @@ onsite_err_not_onsite	Cet agent ne fait pas d'interventions sur place. Vérifiez
 onsite_err_too_many	Vous avez déjà 5 demandes en cours. Terminez-en ou annulez-en une d'abord.
 onsite_err_state	Cette étape n'est plus possible. La page indique maintenant où en est l'intervention.
 onsite_err_fields	Remplissez tous les champs.
+onsite_err_amount	Le service de paiement ne peut pas accepter ce montant. Nous avons été prévenus et nous vous contacterons au sujet du devis.
 onsite_err_pay_off	Les paiements pour l'aide sur place ne sont pas encore ouverts. Réessayez plus tard.
 onsite_err_generic	Cela n'a pas fonctionné. Réessayez dans quelques minutes.
 onsite_no_shop_yet	Pas encore de boutique, ou absente de cette liste
@@ -424,7 +425,8 @@ onsite_paid	Paiement reçu. L'agent a été prévenu qu'il peut commencer.
 onsite_paying	Paiement reçu. Confirmation…
 onsite_pay_failed	Le paiement n'a pas abouti, aucun montant n'a été prélevé. Vous pouvez réessayer avec une autre carte ou un autre moyen.
 agent_err_link	Ce lien n'ouvre aucune intervention. Il a peut-être été remplacé par un plus récent : utilisez le lien du dernier e-mail de Gotigin.
-agent_err_quote	Vérifiez les montants : aucun ne doit être inférieur à 0, le total doit être d'au moins ₹100 et l'assistance de 45 jours au plus.
+agent_err_quote2	Vérifiez les montants : aucun ne doit être inférieur à 0, le total doit être supérieur à 0 et l'assistance de 45 jours au plus.
+agent_err_over_max	Le total dépasse {max}. Convenez d'un prix plus bas avec le client, ou demandez à Gotigin d'autoriser un montant plus élevé pour cette prestation.
 agent_st_requested	Parlez au client, convenez du prix et envoyez votre devis.
 agent_st_quoted	Devis envoyé. Gotigin le vérifie ; vous pouvez encore le modifier d'ici là.
 agent_st_approved	Gotigin a approuvé votre devis. Attendez que le client ait payé avant de commencer.
@@ -470,6 +472,7 @@ agent_loading	Ouverture de l'intervention…
 agent_customer	Client
 agent_quote_heading	Votre devis
 agent_quote_hint	Indiquez le prix convenu avec le client, hors taxes. Paddle ajoute la taxe au moment du paiement. Gotigin vérifie le devis avant que le client le voie.
+agent_quote_max	Le total ne doit pas dépasser {max} HT, déplacement compris.
 agent_work_rupees	Travail (₹)
 agent_travel_rupees	Déplacement (₹)
 agent_other_rupees	Autres frais (₹)

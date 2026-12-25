@@ -387,6 +387,7 @@ onsite_err_not_onsite	Šis agentas neatlieka darbų vietoje. Pasitikslinkite age
 onsite_err_too_many	Jau turite 5 atviras užklausas. Pirmiausia užbaikite arba atšaukite vieną.
 onsite_err_state	Šis veiksmas nebegalimas. Puslapyje dabar matyti, kokiame etape yra darbas.
 onsite_err_fields	Užpildykite visus laukus.
+onsite_err_amount	Mokėjimo paslauga negali priimti šios sumos. Mes apie tai informuoti ir susisieksime su jumis dėl pasiūlymo.
 onsite_err_pay_off	Mokėjimai už pagalbą vietoje dar nepriimami. Bandykite vėliau.
 onsite_err_generic	Nepavyko. Bandykite dar kartą po kelių minučių.
 onsite_no_shop_yet	Parduotuvės dar nėra arba jos nėra šiame sąraše
@@ -424,7 +425,8 @@ onsite_paid	Mokėjimas gautas. Agentui pranešta, kad gali pradėti.
 onsite_paying	Mokėjimas gautas. Tvirtinama…
 onsite_pay_failed	Mokėjimas nepavyko, todėl pinigai nebuvo nuskaičiuoti. Galite bandyti dar kartą su kita kortele ar kitu būdu.
 agent_err_link	Ši nuoroda neatidaro jokio darbo. Galbūt ją pakeitė naujesnė: naudokite nuorodą iš naujausio Gotigin laiško.
-agent_err_quote	Patikrinkite sumas: nė viena negali būti mažesnė nei 0, bendra suma turi būti ne mažesnė nei ₹100, o pagalba ne ilgesnė nei 45 dienos.
+agent_err_quote2	Patikrinkite sumas: nė viena negali būti mažesnė nei 0, bendra suma turi būti didesnė nei 0, o pagalba ne ilgesnė nei 45 dienos.
+agent_err_over_max	Bendra suma viršija {max}. Sutarkite su klientu mažesnę kainą arba paprašykite Gotigin leisti šiam darbui didesnę sumą.
 agent_st_requested	Pasikalbėkite su klientu, susitarkite dėl kainos ir išsiųskite pasiūlymą.
 agent_st_quoted	Pasiūlymas išsiųstas. Gotigin jį tikrina; iki tol dar galite jį pakeisti.
 agent_st_approved	Gotigin patvirtino jūsų pasiūlymą. Prieš pradėdami palaukite, kol klientas sumokės.
@@ -470,6 +472,7 @@ agent_loading	Atidaromas darbas…
 agent_customer	Klientas
 agent_quote_heading	Jūsų pasiūlymas
 agent_quote_hint	Įrašykite su klientu sutartą kainą be mokesčių. Paddle prideda mokesčius, kai klientas moka. Gotigin patikrina pasiūlymą, prieš jį pamatant klientui.
+agent_quote_max	Bendra suma be mokesčių, įskaitant kelionę, gali būti ne didesnė nei {max}.
 agent_work_rupees	Darbas (₹)
 agent_travel_rupees	Kelionė (₹)
 agent_other_rupees	Kitos išlaidos (₹)

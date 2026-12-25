@@ -387,6 +387,7 @@ onsite_err_not_onsite	该代理不接上门服务。请向对方核对代理编�
 onsite_err_too_many	您已有 5 个未完成的请求。请先完成或取消其中一个。
 onsite_err_state	此步骤已无法进行。页面现在显示服务的当前进度。
 onsite_err_fields	请填写所有字段。
+onsite_err_amount	支付服务无法受理此金额。我们已收到通知，并会就报价与您联系。
 onsite_err_pay_off	上门服务的付款尚未开放。请稍后再试。
 onsite_err_generic	操作未成功。请几分钟后再试。
 onsite_no_shop_yet	还没有店铺,或不在此列表中
@@ -424,7 +425,8 @@ onsite_paid	已收到付款。已通知代理开始工作。
 onsite_paying	已收到付款。正在确认…
 onsite_pay_failed	付款未成功,没有扣款。您可以换一张卡或其他方式重试。
 agent_err_link	此链接无法打开服务。它可能已被更新的链接取代:请使用 Gotigin 最新邮件中的链接。
-agent_err_quote	请检查金额:任何金额都不能低于 0,总额至少为 ₹100,支持最多 45 天。
+agent_err_quote2	请检查金额:任何金额都不能低于 0,总额必须大于 0,支持最多 45 天。
+agent_err_over_max	总额超过 {max}。请与客户商定更低的价格,或请 Gotigin 为此项工作提高上限。
 agent_st_requested	与客户沟通,商定价格,然后发送您的报价。
 agent_st_quoted	报价已发送。Gotigin 正在审核;在此之前您仍可修改。
 agent_st_approved	Gotigin 已批准您的报价。请等客户付款后再开始。
@@ -470,6 +472,7 @@ agent_loading	正在打开服务…
 agent_customer	客户
 agent_quote_heading	您的报价
 agent_quote_hint	填写您与客户商定的税前价格。客户付款时由 Paddle 加上税款。Gotigin 会在客户看到报价前进行审核。
+agent_quote_max	税前总额最多为 {max},含交通费。
 agent_work_rupees	工作(₹)
 agent_travel_rupees	交通(₹)
 agent_other_rupees	其他费用(₹)

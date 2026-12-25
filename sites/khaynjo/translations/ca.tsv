@@ -387,6 +387,7 @@ onsite_err_not_onsite	Aquest agent no accepta feines presencials. Comprova amb e
 onsite_err_too_many	Ja tens 5 sol·licituds obertes. Primer acaba’n o anul·la’n una.
 onsite_err_state	Aquest pas ja no és possible. La pàgina mostra ara en quin punt és la feina.
 onsite_err_fields	Omple tots els camps.
+onsite_err_amount	El servei de pagament no pot acceptar aquest import. Ja n’estem informats i et contactarem sobre el pressupost.
 onsite_err_pay_off	Els pagaments de l’ajuda presencial encara no estan oberts. Torna-ho a provar més tard.
 onsite_err_generic	No ha funcionat. Torna-ho a provar d’aquí a uns minuts.
 onsite_no_shop_yet	Encara no hi ha botiga, o no és en aquesta llista
@@ -424,7 +425,8 @@ onsite_paid	Pagament rebut. S’ha avisat l’agent perquè comenci.
 onsite_paying	Pagament rebut. Confirmant…
 onsite_pay_failed	El pagament no s’ha completat, així que no s’ha cobrat res. Pots tornar-ho a provar amb una altra targeta o un altre mètode.
 agent_err_link	Aquest enllaç no obre cap feina. Potser l’ha substituït un de més nou: fes servir l’enllaç de l’últim correu de Gotigin.
-agent_err_quote	Revisa els imports: cap no pot ser inferior a 0, el total ha de ser com a mínim ₹100 i el suport com a màxim 45 dies.
+agent_err_quote2	Revisa els imports: cap no pot ser inferior a 0, el total ha de ser superior a 0 i el suport com a màxim 45 dies.
+agent_err_over_max	El total supera {max}. Acorda un preu més baix amb el client o demana a Gotigin que permeti un import més alt per a aquesta feina.
 agent_st_requested	Parla amb el client, acordeu el preu i envia el teu pressupost.
 agent_st_quoted	Pressupost enviat. Gotigin el revisa; fins llavors encara el pots canviar.
 agent_st_approved	Gotigin ha aprovat el teu pressupost. Espera que el client pagui abans de començar.
@@ -470,6 +472,7 @@ agent_loading	Obrint la feina…
 agent_customer	Client
 agent_quote_heading	El teu pressupost
 agent_quote_hint	Escriu el preu sense impostos que has acordat amb el client. Paddle hi afegeix els impostos quan el client paga. Gotigin revisa el pressupost abans que el client el vegi.
+agent_quote_max	El total pot ser com a màxim de {max} sense impostos, desplaçament inclòs.
 agent_work_rupees	Feina (₹)
 agent_travel_rupees	Desplaçament (₹)
 agent_other_rupees	Altres costos (₹)

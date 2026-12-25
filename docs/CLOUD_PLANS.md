@@ -240,7 +240,7 @@ Do not put agent types, ids, or owed amounts on public marketing pages.
 
 Owner's rules (2026-12-24/25). The same rules and price apply to offline and
 paid-cloud customers. Code: `services/khaynjo-cloud/src/onsite.rs`
-(migration 0024), the "Onsite help from an agent" card on
+(migrations 0024–0026), the "Onsite help from an agent" card on
 khaynjo.com/account, the agent's private page khaynjo.com/agent-job, and
 support's tool `services/khaynjo-cloud/scripts/onsite-jobs.sh`.
 
@@ -258,7 +258,16 @@ support's tool `services/khaynjo-cloud/scripts/onsite-jobs.sh`.
   work and marks it done → the customer confirms "My shop is running" (or,
   after 7 days of silence, the cloud takes it that it is).
 - **Gotigin's share: 25% of the whole total, travel included** (an agent
-  could otherwise inflate travel). ₹12,000 → ₹3,000 Gotigin, ₹9,000 agent.
+  could otherwise inflate travel). ₹10,000 → ₹2,500 Gotigin, ₹7,500 agent.
+- **At most ₹10,000 per job before tax, travel included** (owner,
+  2026-12-25: setup should not cost much more than the ₹5,000 product,
+  and it keeps agents from overcharging). No minimum beyond ₹0. Only
+  Gotigin can allow more, one job at a time, before approval
+  (`onsite-jobs.sh max <ref> <rupees>`; migration 0026); the agent's page
+  shows the most and says so plainly when a quote is above it
+  (`quote_over_max`). If Paddle will not charge an amount, the customer
+  is told so plainly and support is mailed to send the quote back
+  (`amount_not_payable`).
 - **Agent paid later, by a payment plan agreed with each agent** (owner,
   2026-12-25: pay later, "it could prevent exploit"; the days are "an
   understanding … different with different agents depending upon
@@ -304,6 +313,7 @@ Settings (environment of the cloud task; defaults are the owner's rules):
 | --- | --- | --- |
 | `ONSITE_GOTIGIN_SHARE_BPS` | `2500` | Gotigin's share of the total, in basis points |
 | `ONSITE_PAYOUT_PLAN` | `50@running+20,50@running+45` | The default payment plan for agents without their own |
+| `ONSITE_MAX_TOTAL_INR` | `10000` | Most a quote may total before tax, in rupees (Gotigin may allow more for one job) |
 | `ONSITE_MAX_SUPPORT_DAYS` | `45` | Most support days a quote may include |
 | `ONSITE_AUTO_RUNNING_DAYS` | `7` | Days after "done" before silence counts as "running" |
 | `ONSITE_REFUND_GOTIGIN_SHARE` | `0` | `1` = an ordinary refund also gives back Gotigin's share |
@@ -312,7 +322,7 @@ Settings (environment of the cloud task; defaults are the owner's rules):
 
 A job keeps the share and parts it was approved with, so a changed setting
 only affects quotes approved afterwards. Suggested by Claude, not decided by
-the owner: quotes between ₹100 and ₹10 lakh, at most 5 open requests per
+the owner: at most 5 open requests per
 customer, the 7-day silence rule, and the no-show rules above
 (proposed in the project chat on 2026-12-25, not yet answered).
 
