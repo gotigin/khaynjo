@@ -869,7 +869,9 @@ run_store() {
           # Khaynjo's Play bundle serves 32-bit phones too (owner, 2026-12-24).
           if [[ "$app" == "khaynjo" ]]; then
             for need_abi in arm64-v8a armeabi-v7a; do
-              if ! unzip -l "$aab" | grep -q "base/lib/$need_abi/"; then
+              # grep -q closes the pipe on the first hit; unzip then dies of
+              # SIGPIPE, and pipefail turns a present ABI into a store FAIL.
+              if ! unzip -l "$aab" | grep "base/lib/$need_abi/" >/dev/null; then
                 echo "FAIL: $aab has no $need_abi code (build with KUMKAJ_ANDROID_ABI=all, the package-android.sh default)" >&2
                 exit 1
               fi
