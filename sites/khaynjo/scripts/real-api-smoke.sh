@@ -11,6 +11,26 @@ ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 SITE_ROOT="$ROOT/sites/khaynjo"
 CLOUD="$ROOT/services/khaynjo-cloud"
 WORK="$ROOT/target/real-api-smoke/run-$$"
+PUBLIC_SRC="$SITE_ROOT/public"
+
+# A built public/ older than its sources would test yesterday's site: missing
+# pages, false failures or false passes. Stop before starting anything.
+if [[ -d "$PUBLIC_SRC/shop" && -f "$PUBLIC_SRC/js/shop.js" ]]; then
+  stale=""
+  if [[ -f "$PUBLIC_SRC/build-id.txt" ]]; then
+    stale="$(find "$SITE_ROOT"/{static,translations,client,src,shell,resources} \
+      "$SITE_ROOT"/*-template.html "$SITE_ROOT/Cargo.toml" "$ROOT/sites/_shared" \
+      "$ROOT"/apps/khaynjo/docs/{PRIVACY,CANCELLATION}.md \
+      -type f -newer "$PUBLIC_SRC/build-id.txt" -print -quit)"
+  else
+    stale="public/build-id.txt is missing"
+  fi
+  if [[ -n "$stale" ]]; then
+    echo "error: sites/khaynjo/public is older than the site sources (${stale#"$ROOT"/})" >&2
+    echo "rebuild it first: ./sites/khaynjo/scripts/preview-web.sh --no-serve" >&2
+    exit 1
+  fi
+fi
 mkdir -p "$WORK"
 
 listening() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
@@ -135,7 +155,6 @@ done
 echo "API: http://127.0.0.1:$API_PORT"
 
 # --- serve a copy of public/ with API + Auth overrides injected ---
-PUBLIC_SRC="$SITE_ROOT/public"
 rm -rf "$WORK/www"
 if [[ -d "$PUBLIC_SRC/shop" && -f "$PUBLIC_SRC/js/shop.js" ]]; then
   cp -a "$PUBLIC_SRC" "$WORK/www"
