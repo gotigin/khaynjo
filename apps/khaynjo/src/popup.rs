@@ -551,6 +551,12 @@ impl App {
         let Some(list) = OpenList::current() else {
             return false;
         };
+        // The Team station checklist stays open and every sync opens it
+        // again, so it is not a Back layer: closing it spent every Back on
+        // Team while a staff member was picked (emulator, 2026-12-24).
+        if list.stays_open() {
+            return false;
+        }
         self.force_close_list(cx, list);
         true
     }

@@ -675,8 +675,12 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
                     | Screen::ClientPair
                     | Screen::DeviceSetup
             );
+            // Only while the keyboard is really up. A field can keep focus
+            // with the keyboard down (Team right after Add staff); stopping
+            // there swallowed every Back and the header ‹ (emulator,
+            // 2026-12-24). The blur above already dropped that focus.
             #[cfg(target_os = "android")]
-            if !auth {
+            if !auth && soft_keyboard_up().swap(false, std::sync::atomic::Ordering::SeqCst) {
                 return true;
             }
             let _ = auth;
