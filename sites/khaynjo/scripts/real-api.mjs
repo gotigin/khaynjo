@@ -769,6 +769,11 @@ async function onsiteCycle() {
       /9,000/.test(ui.cards[0]?.text) && /2,000/.test(ui.cards[0]?.text) && /30 days/.test(ui.cards[0]?.text) && ui.cards[0]?.buttons.some((b) => /^Pay .*12,000/.test(b)),
       JSON.stringify(ui.cards)
     );
+    assert(
+      "onsite: customer is told the refund rule, never the agent's days or percentages",
+      /part not yet paid to the agent/.test(ui.cards[0]?.text || "") && !/20 days|45 days|50%|25%/.test(ui.cards[0]?.text || ""),
+      ui.cards[0]?.text
+    );
     await shot(page, "onsite-05-quote");
     await setWidth(page, 390);
     await shot(page, "onsite-05-quote-phone");
@@ -787,15 +792,18 @@ async function onsiteCycle() {
       parts: [...document.querySelectorAll("#agent-parts li")].map((l) => (l.textContent || "").trim()),
       done: document.getElementById("agent-done-card")?.hidden === false,
     }));
-    assert("onsite: agent sees ₹9,000 in three parts", /9,000/.test(pay.total) && pay.parts.length === 3 && pay.done, JSON.stringify(pay));
+    assert(
+      "onsite: agent sees ₹9,000 in two parts with their days (default plan)",
+      /9,000/.test(pay.total) && pay.parts.length === 2 && /20 days after the shop is running/.test(pay.parts[0]) && /45 days/.test(pay.parts[1]) && pay.done,
+      JSON.stringify(pay)
+    );
     await shot(page, "onsite-07-agent-paid");
 
+    // Nothing is due to the agent at payment.
     const listDue = await opsScript("list", "due");
-    assert("onsite: part 1 is due to the agent", (listDue.json?.jobs || []).some((j) => j.job_ref === ref), listDue.out.slice(0, 300));
-    const paid1 = await opsScript("paid", ref, "1", "UTR-TEST-1");
-    assert("onsite: ops script records part 1 paid", paid1.code === 0, paid1.out.slice(0, 300));
-    const early = await opsScript("paid", ref, "3", "UTR-EARLY");
-    assert("onsite: part 3 cannot be paid early", early.code !== 0 && /payout_not_due/.test(early.out), early.out.slice(0, 200));
+    assert("onsite: nothing due to the agent at payment", !(listDue.json?.jobs || []).some((j) => j.job_ref === ref), listDue.out.slice(0, 300));
+    const early = await opsScript("paid", ref, "1", "UTR-EARLY");
+    assert("onsite: part 1 cannot be paid before the shop runs", early.code !== 0 && /payout_not_due/.test(early.out), early.out.slice(0, 200));
 
     await page.evaluate(() => {
       document.getElementById("agent-done-note").value = "Menu and printers done.";
@@ -811,9 +819,26 @@ async function onsiteCycle() {
     assert("onsite: support period shown, complaint possible", /Support from/.test(ui.cards[0]?.text || "") && ui.cards[0].buttons.includes("I'm not satisfied"), JSON.stringify(ui.cards));
     await shot(page, "onsite-08-running");
 
+    // The agent now sees the day each part falls due.
+    await page.goto(agentUrl);
+    await waitIn(page, () => document.querySelectorAll("#agent-parts li").length === 2, 80);
+    const dueParts = await page.evaluate(() => [...document.querySelectorAll("#agent-parts li")].map((l) => (l.textContent || "").trim()));
+    assert("onsite: agent sees each part's due day", dueParts.every((t) => /due on \w+/.test(t)), JSON.stringify(dueParts));
+    await shot(page, "onsite-08b-agent-due-days");
+
+    // Gotigin and the agent agree to pay part 1 now: support moves its day.
+    const moved = await opsScript("due", ref, "1", "now", "agreed by phone");
+    assert("onsite: ops script moves part 1 to today", moved.code === 0, moved.out.slice(0, 300));
+    const paid1 = await opsScript("paid", ref, "1", "UTR-TEST-1");
+    assert("onsite: ops script records part 1 paid", paid1.code === 0, paid1.out.slice(0, 300));
+    const early2 = await opsScript("paid", ref, "2", "UTR-EARLY-2");
+    assert("onsite: part 2 cannot be paid before its day", early2.code !== 0 && /payout_not_due/.test(early2.out), early2.out.slice(0, 200));
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => [...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim() === "I'm not satisfied"), 80);
+
     await clickCardButton(page, "I'm not satisfied");
     const rule = await page.evaluate(() => document.querySelector(".onsite-complaint")?.textContent || "");
-    assert("onsite: complaint form says what can come back (₹6,750)", /6,750/.test(rule), rule);
+    assert("onsite: complaint form says what can come back (₹4,500)", /4,500/.test(rule), rule);
     await shot(page, "onsite-09-complaint");
     await page.evaluate(() => {
       const f = document.querySelector(".onsite-complaint");
@@ -824,14 +849,14 @@ async function onsiteCycle() {
 
     const shown2 = await opsScript("show", ref);
     const held = (shown2.json?.job?.payouts || shown2.json?.payouts || []).filter((p) => p.status === "held").length;
-    assert("onsite: complaint holds the agent's unpaid parts", held === 2, shown2.out.slice(0, 400));
+    assert("onsite: complaint holds the agent's unpaid part", held === 1, shown2.out.slice(0, 400));
     const refund = await opsScript("refund", ref, "Printer never fixed.");
-    assert("onsite: ops script refunds only the unpaid parts", refund.code === 0 && /675000/.test(refund.out), refund.out.slice(0, 400));
+    assert("onsite: ops script refunds only the unpaid parts", refund.code === 0 && /450000/.test(refund.out), refund.out.slice(0, 400));
 
     await page.goto(`${SITE}/account`);
     await waitIn(page, () => /refund/i.test(document.querySelector("#onsite-list .onsite-job")?.textContent || ""), 80);
     ui = await onsiteCards(page);
-    assert("onsite: customer sees the refund, no more buttons", /6,750/.test(ui.cards[0]?.text || "") && ui.cards[0].buttons.length === 0, JSON.stringify(ui.cards));
+    assert("onsite: customer sees the refund, no more buttons", /4,500/.test(ui.cards[0]?.text || "") && ui.cards[0].buttons.length === 0, JSON.stringify(ui.cards));
     await shot(page, "onsite-10-refunded");
 
     // Another language, phone width.

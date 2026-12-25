@@ -409,7 +409,7 @@ onsite_running	Mein Geschäft läuft
 onsite_requote	Neues Angebot anfordern
 onsite_cancel	Anfrage stornieren
 onsite_complain	Ich bin nicht zufrieden
-onsite_pay_rule	Sie bezahlen Gotigin, nicht den Partner. Wenn Sie nicht zufrieden sind, erhalten Sie den Teil zurück, der noch nicht an den Partner gezahlt wurde; kommt der Partner gar nicht, erhalten Sie alles zurück.
+onsite_pay_rule4	Sie bezahlen Gotigin, nicht den Partner. Wenn Sie nicht zufrieden sind, erhalten Sie den Teil zurück, der noch nicht an den Partner gezahlt wurde. Kommt der Partner gar nicht, schicken wir einen anderen Partner oder erstatten alles.
 pay_gst_hint_onsite	Kaufen Sie für ein GST-registriertes Unternehmen? Wählen Sie im Zahlungsfenster, eine Steuernummer hinzuzufügen, und geben Sie Ihre GSTIN ein.
 onsite_q_work	Arbeit
 onsite_q_travel	Anfahrt
@@ -417,7 +417,7 @@ onsite_q_other	Sonstige Kosten
 onsite_q_total	Gesamt netto
 onsite_q_support	Inklusive {days} Tage Unterstützung, nachdem Ihr Geschäft läuft.
 onsite_complain_what	Was ist schiefgelaufen?
-onsite_complain_rule	Noch offene Zahlungen an den Partner werden sofort gestoppt, und wir prüfen den Fall. Wenn wir erstatten, erhalten Sie den Teil zurück, der noch nicht an den Partner gezahlt wurde: derzeit {amount} netto. Ist der Partner nie gekommen, erhalten Sie alles zurück.
+onsite_complain_rule2	Noch offene Zahlungen an den Partner werden sofort gestoppt, und wir prüfen den Fall. Wenn wir erstatten, erhalten Sie den Teil zurück, der noch nicht an den Partner gezahlt wurde: derzeit {amount} netto. Ist der Partner nie gekommen, schicken wir einen anderen Partner oder erstatten alles.
 onsite_complain_send	Beschwerde senden
 onsite_complain_done	Beschwerde gesendet. Wir melden uns bei Ihnen.
 onsite_paid	Zahlung erhalten. Der Partner wurde informiert und kann loslegen.
@@ -439,9 +439,11 @@ agent_st_declined	Sie haben diesen Auftrag abgelehnt.
 agent_preview	Gesamt {total} netto. Gotigin behält {share}% ({gotigin}). Sie erhalten {agent} in Teilzahlungen.
 agent_part_1	wenn der Kunde bezahlt hat
 agent_part_2	wenn das Geschäft läuft
-agent_part_3	wenn die Unterstützungstage ohne Beschwerde enden
+agent_part_after	{days} Tage nachdem das Geschäft läuft, ohne offene Beschwerde
+agent_part_paid_days	{days} Tage nachdem der Kunde bezahlt hat
 agent_ps_due	jetzt fällig
 agent_ps_waiting	noch nicht fällig
+agent_ps_due_on	fällig am {date}
 agent_ps_held	zurückgehalten (Beschwerde)
 agent_ps_paid	bezahlt
 agent_ps_refunded	an den Kunden erstattet

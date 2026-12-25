@@ -409,7 +409,7 @@ onsite_running	Mój lokal działa
 onsite_requote	Poproś o nową wycenę
 onsite_cancel	Anuluj zgłoszenie
 onsite_complain	Nie jestem zadowolony
-onsite_pay_rule	Płacisz Gotigin, nie agentowi. Jeśli nie będziesz zadowolony, część jeszcze niewypłacona agentowi wróci do Ciebie; jeśli agent w ogóle nie przyjedzie, otrzymasz zwrot całości.
+onsite_pay_rule4	Płacisz Gotigin, nie agentowi. Jeśli nie będziesz zadowolony, część jeszcze niewypłacona agentowi wróci do Ciebie. Jeśli agent w ogóle nie przyjedzie, wyślemy innego agenta albo zwrócimy całość.
 pay_gst_hint_onsite	Kupujesz dla firmy zarejestrowanej w GST? W oknie płatności wybierz dodanie numeru podatkowego i wpisz swój GSTIN.
 onsite_q_work	Praca
 onsite_q_travel	Dojazd
@@ -417,7 +417,7 @@ onsite_q_other	Inne koszty
 onsite_q_total	Razem netto
 onsite_q_support	Obejmuje {days} dni wsparcia po uruchomieniu lokalu.
 onsite_complain_what	Co poszło nie tak?
-onsite_complain_rule	Niewypłacone jeszcze płatności dla agenta zostaną natychmiast wstrzymane, a my zbadamy sprawę. W razie zwrotu otrzymasz część jeszcze niewypłaconą agentowi: obecnie {amount} netto. Jeśli agent w ogóle nie przyjechał, otrzymasz zwrot całości.
+onsite_complain_rule2	Niewypłacone jeszcze płatności dla agenta zostaną natychmiast wstrzymane, a my zbadamy sprawę. W razie zwrotu otrzymasz część jeszcze niewypłaconą agentowi: obecnie {amount} netto. Jeśli agent w ogóle nie przyjechał, wyślemy innego agenta albo zwrócimy całość.
 onsite_complain_send	Wyślij reklamację
 onsite_complain_done	Reklamacja wysłana. Skontaktujemy się z Tobą.
 onsite_paid	Płatność otrzymana. Agent dostał informację, że może zaczynać.
@@ -439,9 +439,11 @@ agent_st_declined	Odrzuciłeś to zlecenie.
 agent_preview	Razem {total} netto. Gotigin zatrzymuje {share}% ({gotigin}). Otrzymujesz {agent} w częściach.
 agent_part_1	gdy klient zapłaci
 agent_part_2	gdy lokal zacznie działać
-agent_part_3	gdy dni wsparcia miną bez reklamacji
+agent_part_after	{days} dni po uruchomieniu lokalu, bez otwartej reklamacji
+agent_part_paid_days	{days} dni po tym, jak klient zapłaci
 agent_ps_due	do wypłaty teraz
 agent_ps_waiting	jeszcze niewymagalne
+agent_ps_due_on	do wypłaty {date}
 agent_ps_held	wstrzymane (reklamacja)
 agent_ps_paid	wypłacone
 agent_ps_refunded	zwrócone klientowi

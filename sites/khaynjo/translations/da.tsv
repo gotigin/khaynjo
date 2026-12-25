@@ -409,7 +409,7 @@ onsite_running	Min butik kører
 onsite_requote	Bed om et nyt tilbud
 onsite_cancel	Annullér anmodning
 onsite_complain	Jeg er ikke tilfreds
-onsite_pay_rule	Du betaler Gotigin, ikke repræsentanten. Hvis du ikke er tilfreds, får du den del tilbage, som endnu ikke er betalt til repræsentanten; hvis repræsentanten aldrig kommer, får du det hele tilbage.
+onsite_pay_rule4	Du betaler Gotigin, ikke repræsentanten. Hvis du ikke er tilfreds, får du den del tilbage, som endnu ikke er betalt til repræsentanten. Hvis repræsentanten aldrig kommer, sender vi en anden repræsentant eller refunderer det hele.
 pay_gst_hint_onsite	Køber du til en GST-registreret virksomhed? Vælg i betalingsvinduet at tilføje et skattenummer, og indtast dit GSTIN.
 onsite_q_work	Arbejde
 onsite_q_travel	Transport
@@ -417,7 +417,7 @@ onsite_q_other	Andre omkostninger
 onsite_q_total	I alt ekskl. moms
 onsite_q_support	Inkluderer {days} dages support, efter at din butik kører.
 onsite_complain_what	Hvad gik galt?
-onsite_complain_rule	Repræsentantens udestående betalinger stoppes med det samme, og vi undersøger sagen. Hvis vi refunderer, får du den del tilbage, som endnu ikke er betalt til repræsentanten: lige nu {amount} ekskl. moms. Hvis repræsentanten aldrig kom, får du det hele tilbage.
+onsite_complain_rule2	Repræsentantens udestående betalinger stoppes med det samme, og vi undersøger sagen. Hvis vi refunderer, får du den del tilbage, som endnu ikke er betalt til repræsentanten: lige nu {amount} ekskl. moms. Hvis repræsentanten aldrig kom, sender vi en anden repræsentant eller refunderer det hele.
 onsite_complain_send	Send klage
 onsite_complain_done	Klagen er sendt. Vi kontakter dig.
 onsite_paid	Betaling modtaget. Repræsentanten har fået besked om at gå i gang.
@@ -439,9 +439,11 @@ agent_st_declined	Du har takket nej til denne opgave.
 agent_preview	I alt {total} ekskl. moms. Gotigin beholder {share} % ({gotigin}). Du får {agent} i rater.
 agent_part_1	når kunden har betalt
 agent_part_2	når butikken kører
-agent_part_3	når supportdagene slutter uden klage
+agent_part_after	{days} dage efter at butikken kører, uden åben klage
+agent_part_paid_days	{days} dage efter at kunden har betalt
 agent_ps_due	forfalder nu
 agent_ps_waiting	ikke forfaldet endnu
+agent_ps_due_on	forfalder den {date}
 agent_ps_held	tilbageholdt (klage)
 agent_ps_paid	betalt
 agent_ps_refunded	refunderet til kunden

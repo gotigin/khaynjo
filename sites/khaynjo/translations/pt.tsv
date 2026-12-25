@@ -409,7 +409,7 @@ onsite_running	Minha loja está funcionando
 onsite_requote	Pedir um novo orçamento
 onsite_cancel	Cancelar pedido
 onsite_complain	Não estou satisfeito
-onsite_pay_rule	Você paga à Gotigin, não ao agente. Se não ficar satisfeito, a parte ainda não paga ao agente é reembolsada a você; se o agente não aparecer, você recebe tudo de volta.
+onsite_pay_rule4	Você paga à Gotigin, não ao agente. Se não ficar satisfeito, a parte ainda não paga ao agente é reembolsada a você. Se o agente não aparecer, enviamos outro agente ou reembolsamos tudo.
 pay_gst_hint_onsite	Comprando para uma empresa com registro de GST? Na janela de pagamento, escolha adicionar um número fiscal e informe seu GSTIN.
 onsite_q_work	Serviço
 onsite_q_travel	Deslocamento
@@ -417,7 +417,7 @@ onsite_q_other	Outros custos
 onsite_q_total	Total sem impostos
 onsite_q_support	Inclui {days} dias de suporte depois que sua loja estiver funcionando.
 onsite_complain_what	O que deu errado?
-onsite_complain_rule	Os pagamentos ainda não feitos ao agente são suspensos na hora, e vamos analisar o caso. Se houver reembolso, você recebe a parte ainda não paga ao agente: {amount} sem impostos neste momento. Se o agente não veio, você recebe tudo de volta.
+onsite_complain_rule2	Os pagamentos ainda não feitos ao agente são suspensos na hora, e vamos analisar o caso. Se houver reembolso, você recebe a parte ainda não paga ao agente: {amount} sem impostos neste momento. Se o agente não veio, enviamos outro agente ou reembolsamos tudo.
 onsite_complain_send	Enviar reclamação
 onsite_complain_done	Reclamação enviada. Entraremos em contato.
 onsite_paid	Pagamento recebido. O agente foi avisado para seguir com o serviço.
@@ -439,9 +439,11 @@ agent_st_declined	Você recusou este serviço.
 agent_preview	Total de {total} sem impostos. A Gotigin fica com {share}% ({gotigin}). Você recebe {agent}, em parcelas.
 agent_part_1	quando o cliente pagar
 agent_part_2	quando a loja estiver funcionando
-agent_part_3	quando os dias de suporte terminarem sem reclamação
+agent_part_after	{days} dias depois de a loja estar funcionando, sem reclamação em aberto
+agent_part_paid_days	{days} dias depois de o cliente pagar
 agent_ps_due	a pagar agora
 agent_ps_waiting	ainda não vencido
+agent_ps_due_on	a pagar em {date}
 agent_ps_held	suspenso (reclamação)
 agent_ps_paid	pago
 agent_ps_refunded	reembolsado ao cliente

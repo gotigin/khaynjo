@@ -409,7 +409,7 @@ onsite_running	Nire denda martxan dago
 onsite_requote	Eskatu aurrekontu berri bat
 onsite_cancel	Ezeztatu eskaera
 onsite_complain	Ez nago gustura
-onsite_pay_rule	Gotigini ordaintzen diozu, ez agenteari. Gustura ez bazaude, agenteari oraindik ordaindu gabeko zatia itzuliko zaizu; agentea inoiz etortzen ez bada, dena itzuliko zaizu.
+onsite_pay_rule4	Gotigini ordaintzen diozu, ez agenteari. Gustura ez bazaude, agenteari oraindik ordaindu gabeko zatia itzuliko zaizu. Agentea inoiz etortzen ez bada, beste agente bat bidaliko dugu edo dena itzuliko dizugu.
 pay_gst_hint_onsite	GST-n erregistratutako enpresa baterako erosten ari zara? Ordainketa-leihoan, aukeratu zenbaki fiskal bat gehitzea eta idatzi zure GSTIN-a.
 onsite_q_work	Lana
 onsite_q_travel	Bidaia
@@ -417,7 +417,7 @@ onsite_q_other	Beste kostu batzuk
 onsite_q_total	Guztira, zergarik gabe
 onsite_q_support	{days} eguneko laguntza barne, zure denda martxan jarri ondoren.
 onsite_complain_what	Zer joan da gaizki?
-onsite_complain_rule	Agenteari oraindik egin gabeko ordainketak berehala gelditzen dira, eta kasua aztertzen dugu. Dirua itzultzen badugu, agenteari oraindik ordaindu gabeko zatia jasoko duzu: orain {amount} zergarik gabe. Agentea inoiz etorri ez bada, dena itzuliko zaizu.
+onsite_complain_rule2	Agenteari oraindik egin gabeko ordainketak berehala gelditzen dira, eta kasua aztertzen dugu. Dirua itzultzen badugu, agenteari oraindik ordaindu gabeko zatia jasoko duzu: orain {amount} zergarik gabe. Agentea inoiz etorri ez bada, beste agente bat bidaliko dugu edo dena itzuliko dizugu.
 onsite_complain_send	Bidali kexa
 onsite_complain_done	Kexa bidali da. Zurekin harremanetan jarriko gara.
 onsite_paid	Ordainketa jaso da. Agenteari aurrera egiteko esan zaio.
@@ -439,9 +439,11 @@ agent_st_declined	Lan hau baztertu duzu.
 agent_preview	Guztira {total} zergarik gabe. Gotiginek %{share} gordetzen du ({gotigin}). Zuk {agent} jasoko duzu, zatika.
 agent_part_1	bezeroak ordaintzen duenean
 agent_part_2	denda martxan dagoenean
-agent_part_3	laguntza-egunak kexarik gabe amaitzen direnean
+agent_part_after	denda martxan jarri eta {days} egunera, kexa irekirik ez badago
+agent_part_paid_days	bezeroak ordaindu eta {days} egunera
 agent_ps_due	orain ordaintzekoa
 agent_ps_waiting	oraindik ez da epea iritsi
+agent_ps_due_on	ordaintzeko eguna: {date}
 agent_ps_held	geldituta (kexa)
 agent_ps_paid	ordainduta
 agent_ps_refunded	bezeroari itzulita

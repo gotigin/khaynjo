@@ -409,7 +409,7 @@ onsite_running	Min butik är i gång
 onsite_requote	Be om en ny offert
 onsite_cancel	Avbryt förfrågan
 onsite_complain	Jag är inte nöjd
-onsite_pay_rule	Du betalar Gotigin, inte representanten. Om du inte är nöjd får du tillbaka den del som ännu inte har betalats till representanten; om representanten aldrig kommer får du tillbaka allt.
+onsite_pay_rule4	Du betalar Gotigin, inte representanten. Om du inte är nöjd får du tillbaka den del som ännu inte har betalats till representanten. Om representanten aldrig kommer skickar vi en annan representant eller betalar tillbaka allt.
 pay_gst_hint_onsite	Köper du för ett GST-registrerat företag? Välj att lägga till ett skattenummer i betalningsfönstret och ange ditt GSTIN.
 onsite_q_work	Arbete
 onsite_q_travel	Resa
@@ -417,7 +417,7 @@ onsite_q_other	Övriga kostnader
 onsite_q_total	Totalt exkl. skatt
 onsite_q_support	Inkluderar {days} dagars support efter att din butik är i gång.
 onsite_complain_what	Vad gick fel?
-onsite_complain_rule	Representantens återstående utbetalningar stoppas direkt, och vi utreder saken. Om vi återbetalar får du tillbaka den del som ännu inte har betalats till representanten: just nu {amount} exkl. skatt. Om representanten aldrig kom får du tillbaka allt.
+onsite_complain_rule2	Representantens återstående utbetalningar stoppas direkt, och vi utreder saken. Om vi återbetalar får du tillbaka den del som ännu inte har betalats till representanten: just nu {amount} exkl. skatt. Om representanten aldrig kom skickar vi en annan representant eller betalar tillbaka allt.
 onsite_complain_send	Skicka klagomål
 onsite_complain_done	Klagomålet har skickats. Vi kontaktar dig.
 onsite_paid	Betalningen har tagits emot. Representanten har fått klartecken.
@@ -439,9 +439,11 @@ agent_st_declined	Du har tackat nej till uppdraget.
 agent_preview	Totalt {total} exkl. skatt. Gotigin behåller {share} % ({gotigin}). Du får {agent}, i delar.
 agent_part_1	när kunden har betalat
 agent_part_2	när butiken är i gång
-agent_part_3	när supportdagarna har gått ut utan klagomål
+agent_part_after	{days} dagar efter att butiken är i gång, utan öppet klagomål
+agent_part_paid_days	{days} dagar efter att kunden har betalat
 agent_ps_due	förfaller nu
 agent_ps_waiting	förfaller senare
+agent_ps_due_on	förfaller {date}
 agent_ps_held	pausad (klagomål)
 agent_ps_paid	utbetald
 agent_ps_refunded	återbetald till kunden

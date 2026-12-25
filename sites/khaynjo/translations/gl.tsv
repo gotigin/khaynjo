@@ -409,7 +409,7 @@ onsite_running	A miña tenda funciona
 onsite_requote	Pedir un novo orzamento
 onsite_cancel	Cancelar a solicitude
 onsite_complain	Non estou satisfeito
-onsite_pay_rule	Pagas a Gotigin, non ao axente. Se non estás satisfeito, devólveseche a parte aínda non pagada ao axente; se o axente non chega a vir, recuperas todo.
+onsite_pay_rule4	Pagas a Gotigin, non ao axente. Se non estás satisfeito, devólveseche a parte aínda non pagada ao axente. Se o axente non chega a vir, enviamos outro axente ou devolvémosche todo.
 pay_gst_hint_onsite	Compras para unha empresa rexistrada no GST? Na xanela de pagamento, escolle engadir un número fiscal e introduce o teu GSTIN.
 onsite_q_work	Traballo
 onsite_q_travel	Desprazamento
@@ -417,7 +417,7 @@ onsite_q_other	Outros gastos
 onsite_q_total	Total sen impostos
 onsite_q_support	Inclúe {days} días de asistencia despois de que a túa tenda funcione.
 onsite_complain_what	Que foi mal?
-onsite_complain_rule	Os pagamentos ao axente aínda non feitos detéñense de inmediato e revisamos o caso. Se reembolsamos, recuperas a parte aínda non pagada ao axente: {amount} sen impostos neste momento. Se o axente non chegou a vir, recuperas todo.
+onsite_complain_rule2	Os pagamentos ao axente aínda non feitos detéñense de inmediato e revisamos o caso. Se reembolsamos, recuperas a parte aínda non pagada ao axente: {amount} sen impostos neste momento. Se o axente non chegou a vir, enviamos outro axente ou devolvémosche todo.
 onsite_complain_send	Enviar a reclamación
 onsite_complain_done	Reclamación enviada. Contactaremos contigo.
 onsite_paid	Pagamento recibido. Avisouse ao axente para que comece.
@@ -439,9 +439,11 @@ agent_st_declined	Rexeitaches este traballo.
 agent_preview	Total {total} sen impostos. Gotigin queda co {share} % ({gotigin}). Ti recibes {agent}, en partes.
 agent_part_1	cando o cliente pagou
 agent_part_2	cando a tenda funciona
-agent_part_3	cando rematan os días de asistencia sen reclamacións
+agent_part_after	{days} días despois de que a tenda funcione, sen reclamacións abertas
+agent_part_paid_days	{days} días despois de que o cliente pague
 agent_ps_due	a pagar agora
 agent_ps_waiting	aínda non vencido
+agent_ps_due_on	a pagar o {date}
 agent_ps_held	retido (reclamación)
 agent_ps_paid	pagado
 agent_ps_refunded	reembolsado ao cliente

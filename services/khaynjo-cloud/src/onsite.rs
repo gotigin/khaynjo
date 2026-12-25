@@ -15,12 +15,15 @@
 //!   where the agent would be the seller, they do not).
 //! - Gotigin keeps a share of the whole total, travel included
 //!   (`ONSITE_GOTIGIN_SHARE_BPS`, 25%). The rest is the agent's.
-//! - The agent is paid by Gotigin in parts, outside Paddle: 25% first, the
-//!   rest later (`ONSITE_PAYOUT_PARTS`, 25/50/25). Part 1 falls due when
-//!   the customer has paid, part 2 when the shop is running (the customer
-//!   says so, or says nothing for `ONSITE_AUTO_RUNNING_DAYS` after the
-//!   agent marked the work done), the last part when the job's support
-//!   days end without an open complaint.
+//! - The agent is paid by Gotigin in parts, outside Paddle, by a payment
+//!   plan that is an understanding with each agent (owner, 2026-12-25:
+//!   pay later, it prevents abuse; the days may differ by agent). The
+//!   default (`ONSITE_PAYOUT_PLAN`) is nothing at the start, 50% 20 days
+//!   and 50% 45 days after the shop is running. Gotigin may set an agent's
+//!   own plan, give one job its own at approval, and move a part earlier
+//!   or later. Every part waits while a complaint is open. "Running" is the customer saying so, or
+//!   saying nothing for `ONSITE_AUTO_RUNNING_DAYS` after the agent marked
+//!   the work done.
 //! - Support is part of the job and lasts at most 45 days
 //!   (`ONSITE_MAX_SUPPORT_DAYS`), counted from "the shop is running". The
 //!   agent's quote says how many days it includes. Help after that is a
@@ -30,9 +33,12 @@
 //!   or refunds. A refund gives back **only the held parts**: Gotigin
 //!   keeps its share and what it already paid the agent
 //!   (`ONSITE_REFUND_GOTIGIN_SHARE=1` would add the same fraction of
-//!   Gotigin's share). The one exception is an agent who never came
-//!   (`no_show`): the customer gets the whole total back, and what Gotigin
-//!   had paid the agent is marked to recover from the agent.
+//!   Gotigin's share). No refund is automatic: Gotigin decides each one.
+//!   An agent who never came (`no_show`, only before the shop ran):
+//!   Gotigin first sends another agent (`reassign`), and the first is
+//!   paused; if none can go, the customer gets the whole total back. With
+//!   the default plan nothing is paid before the shop runs, so Gotigin has
+//!   paid that agent nothing. Payouts plus refunds never exceed what the customer paid.
 //!
 //! Share and parts are snapshotted on the job when Gotigin approves its
 //! quote, so changing a setting never rewrites a job already priced.
@@ -85,10 +91,9 @@ const OPEN_STATUSES: &[&str] = &["requested", "quoted", "approved", "paid", "don
 pub struct Settings {
     /// Gotigin's share of the whole total, in basis points (2500 = 25%).
     pub share_bps: i32,
-    /// The agent's pay in parts, in basis points of the agent's amount;
-    /// they add up to 10000. Part 1 is due on payment, part 2 when the shop
-    /// runs, the last when the job's support days end.
-    pub parts_bps: Vec<i32>,
+    /// The default payment plan for an agent's pay (`ONSITE_PAYOUT_PLAN`);
+    /// an agent's own plan, or the one a job is approved with, replaces it.
+    pub plan: Plan,
     /// Most support days a quote may include (counted from "the shop is
     /// running"; the last part falls due when they end).
     pub max_support_days: i64,
@@ -108,7 +113,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             share_bps: 2_500,
-            parts_bps: vec![2_500, 5_000, 2_500],
+            plan: Plan::owners_default(),
             max_support_days: 45,
             auto_running_days: 7,
             refund_gotigin_share: false,
@@ -140,19 +145,16 @@ impl Settings {
                 },
             }
         };
-        let parts_bps = match lookup("ONSITE_PAYOUT_PARTS").filter(|v| !v.trim().is_empty()) {
-            None => d.parts_bps.clone(),
-            Some(raw) => match parse_parts(&raw) {
-                Some(p) => p,
-                None => {
-                    tracing::error!(value = %raw, "ONSITE_PAYOUT_PARTS must be percents that add up to 100, like 25,50,25; the default is used");
-                    d.parts_bps.clone()
-                }
-            },
+        let plan = match lookup("ONSITE_PAYOUT_PLAN").filter(|v| !v.trim().is_empty()) {
+            None => d.plan.clone(),
+            Some(raw) => Plan::parse(&raw).unwrap_or_else(|| {
+                tracing::error!(value = %raw, "ONSITE_PAYOUT_PLAN not understood (like 50@running+20,50@running+45); the default is used");
+                d.plan.clone()
+            }),
         };
         Self {
             share_bps: int("ONSITE_GOTIGIN_SHARE_BPS", d.share_bps.into(), 0, 9_000) as i32,
-            parts_bps,
+            plan,
             max_support_days: int("ONSITE_MAX_SUPPORT_DAYS", d.max_support_days, 0, 365),
             auto_running_days: int("ONSITE_AUTO_RUNNING_DAYS", d.auto_running_days, 1, 90),
             refund_gotigin_share: matches!(
@@ -169,19 +171,125 @@ impl Settings {
     }
 }
 
-/// "25,50,25" (percent) → basis points; `None` unless they add up to 100
-/// and each is above 0.
-pub fn parse_parts(raw: &str) -> Option<Vec<i32>> {
-    let mut out = Vec::new();
-    for part in raw.split(',') {
-        let pct: f64 = part.trim().parse().ok()?;
-        let bps = (pct * 100.0).round() as i32;
-        if bps <= 0 {
-            return None;
+/// What a part of the agent's pay waits for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Anchor {
+    /// The customer's payment.
+    Paid,
+    /// The customer confirming the shop is running.
+    Running,
+}
+
+impl Anchor {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Anchor::Paid => "paid",
+            Anchor::Running => "running",
         }
-        out.push(bps);
     }
-    (out.len() >= 2 && out.len() <= 6 && out.iter().sum::<i32>() == 10_000).then_some(out)
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct PlanPart {
+    /// Share of the agent's amount, in basis points.
+    pub bps: i32,
+    pub anchor: Anchor,
+    /// Days after the anchor.
+    pub days: i32,
+}
+
+/// How an agent's pay is split and when each part falls due (always only
+/// with no open complaint). An understanding with each agent, not a fixed
+/// rule (owner, 2026-12-25), written like `50@running+20,50@running+45`
+/// or `25@paid,75@running+30`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Plan(pub Vec<PlanPart>);
+
+impl Plan {
+    /// Owner, 2026-12-25: nothing at the start, 50% 20 days and 50% 45
+    /// days after the shop is running.
+    pub fn owners_default() -> Self {
+        Plan(vec![
+            PlanPart { bps: 5_000, anchor: Anchor::Running, days: 20 },
+            PlanPart { bps: 5_000, anchor: Anchor::Running, days: 45 },
+        ])
+    }
+
+    /// `None` unless 1 to 6 parts above 0% that add up to 100%, each
+    /// `PERCENT@paid[+DAYS]` or `PERCENT@running[+DAYS]` (days 0..=365).
+    pub fn parse(raw: &str) -> Option<Self> {
+        let mut parts = Vec::new();
+        for item in raw.split(',') {
+            let (pct, when) = item.trim().split_once('@')?;
+            let pct: f64 = pct.trim().trim_end_matches('%').parse().ok()?;
+            let bps = (pct * 100.0).round() as i32;
+            let (anchor, days) = match when.trim().split_once('+') {
+                Some((a, d)) => (a.trim(), d.trim().trim_end_matches('d').parse::<i32>().ok()?),
+                None => (when.trim(), 0),
+            };
+            let anchor = match anchor {
+                "paid" => Anchor::Paid,
+                "running" => Anchor::Running,
+                _ => return None,
+            };
+            if bps <= 0 || !(0..=365).contains(&days) {
+                return None;
+            }
+            parts.push(PlanPart { bps, anchor, days });
+        }
+        (!parts.is_empty() && parts.len() <= 6 && parts.iter().map(|p| p.bps).sum::<i32>() == 10_000).then_some(Plan(parts))
+    }
+
+    pub fn bps(&self) -> Vec<i32> {
+        self.0.iter().map(|p| p.bps).collect()
+    }
+
+    /// For mails: "50% 20 days after the shop is running, 50% 45 days after".
+    pub fn describe(&self) -> String {
+        self.0
+            .iter()
+            .map(|p| {
+                let what = match p.anchor {
+                    Anchor::Paid => "the customer's payment",
+                    Anchor::Running => "the shop is running",
+                };
+                if p.days == 0 {
+                    format!("{}% when {what}", f64::from(p.bps) / 100.0).replace("when the customer's payment", "at the customer's payment")
+                } else {
+                    format!("{}% {} days after {what}", f64::from(p.bps) / 100.0, p.days)
+                }
+            })
+            .collect::<Vec<_>>()
+            .join(", ")
+    }
+}
+
+impl std::fmt::Display for Plan {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let items: Vec<String> = self
+            .0
+            .iter()
+            .map(|p| {
+                let pct = f64::from(p.bps) / 100.0;
+                if p.days == 0 {
+                    format!("{pct}@{}", p.anchor.as_str())
+                } else {
+                    format!("{pct}@{}+{}", p.anchor.as_str(), p.days)
+                }
+            })
+            .collect();
+        write!(f, "{}", items.join(","))
+    }
+}
+
+/// The plan a job follows: the one it was approved with, else its agent's
+/// own, else the default.
+pub fn job_plan(job: &Job, s: &Settings) -> Plan {
+    job.payout_plan
+        .as_deref()
+        .and_then(Plan::parse)
+        .or_else(|| job.agent_plan.as_deref().and_then(Plan::parse))
+        .unwrap_or_else(|| s.plan.clone())
 }
 
 /// Gotigin's share and the agent's amount of `total` (half a paisa rounds
@@ -331,6 +439,8 @@ pub struct Job {
     pub gotigin_paise: Option<i64>,
     pub agent_paise: Option<i64>,
     pub approved_at: Option<DateTime<Utc>>,
+    pub payout_plan: Option<String>,
+    pub agent_plan: Option<String>,
     pub last_note: String,
     pub provider: Option<String>,
     pub payment_ref: Option<String>,
@@ -360,6 +470,8 @@ pub struct Payout {
     pub due_at: Option<DateTime<Utc>>,
     pub paid_at: Option<DateTime<Utc>>,
     pub paid_ref: Option<String>,
+    pub due_anchor: String,
+    pub due_after_days: i32,
 }
 
 impl Payout {
@@ -384,10 +496,11 @@ impl Payout {
 
 const JOB_SELECT: &str = r#"
     SELECT j.*, p.agent_id, p.display_name AS agent_name, p.login_email AS agent_email,
-           a.email AS customer_email
+           a.email AS customer_email, ap.plan AS agent_plan
     FROM onsite_jobs j
     JOIN internal_people p ON p.person_id = j.agent_person_id
     JOIN accounts a ON a.account_id = j.account_id
+    LEFT JOIN onsite_agent_plans ap ON ap.person_id = j.agent_person_id
 "#;
 
 fn job_from(r: &sqlx::postgres::PgRow) -> Job {
@@ -418,6 +531,8 @@ fn job_from(r: &sqlx::postgres::PgRow) -> Job {
         gotigin_paise: r.get("gotigin_paise"),
         agent_paise: r.get("agent_paise"),
         approved_at: r.get("approved_at"),
+        payout_plan: r.get("payout_plan"),
+        agent_plan: r.get("agent_plan"),
         last_note: r.get("last_note"),
         provider: r.get("provider"),
         payment_ref: r.get("payment_ref"),
@@ -475,7 +590,7 @@ async fn lock_job(tx: &mut Transaction<'_, Postgres>, job_id: Uuid) -> Result<Op
 
 async fn payouts_of(ex: impl sqlx::PgExecutor<'_>, job_id: Uuid) -> Result<Vec<Payout>, sqlx::Error> {
     let rows = sqlx::query(
-        "SELECT part_no, part_bps, amount_paise, status, due_at, paid_at, paid_ref \
+        "SELECT part_no, part_bps, amount_paise, status, due_at, paid_at, paid_ref, due_anchor, due_after_days \
          FROM onsite_job_payouts WHERE job_id = $1 ORDER BY part_no",
     )
     .bind(job_id)
@@ -491,6 +606,8 @@ async fn payouts_of(ex: impl sqlx::PgExecutor<'_>, job_id: Uuid) -> Result<Vec<P
             due_at: r.get("due_at"),
             paid_at: r.get("paid_at"),
             paid_ref: r.get("paid_ref"),
+            due_anchor: r.get("due_anchor"),
+            due_after_days: r.get("due_after_days"),
         })
         .collect())
 }
@@ -579,6 +696,8 @@ fn payouts_json(payouts: &[Payout], now: DateTime<Utc>) -> Value {
                     "due_at": opt_time(p.due_at),
                     "paid_at": opt_time(p.paid_at),
                     "reference": p.paid_ref,
+                    "after": p.due_anchor,
+                    "days": p.due_after_days,
                 })
             })
             .collect(),
@@ -595,13 +714,16 @@ fn planned_parts(job: &Job, s: &Settings) -> Value {
             None => return Value::Array(vec![]),
         },
     };
-    let amounts = part_amounts(agent, &s.parts_bps);
+    let plan = job_plan(job, s);
+    let amounts = part_amounts(agent, &plan.bps());
     Value::Array(
-        s.parts_bps
+        plan.0
             .iter()
             .zip(amounts)
             .enumerate()
-            .map(|(i, (bps, amount))| json!({ "part": i + 1, "percent": f64::from(*bps) / 100.0, "amount_paise": amount }))
+            .map(|(i, (p, amount))| {
+                json!({ "part": i + 1, "percent": f64::from(p.bps) / 100.0, "amount_paise": amount, "after": p.anchor.as_str(), "days": p.days })
+            })
             .collect(),
     )
 }
@@ -705,7 +827,7 @@ fn agent_json(job: &Job, payouts: &[Payout], s: &Settings, now: DateTime<Utc>) -
         },
         "rules": {
             "share_percent": f64::from(s.share_bps) / 100.0,
-            "parts_percent": s.parts_bps.iter().map(|b| f64::from(*b) / 100.0).collect::<Vec<_>>(),
+            "payout_plan": job_plan(job, s).to_string(),
             "max_support_days": s.max_support_days,
             "auto_running_days": s.auto_running_days,
             "min_total_paise": s.min_total_paise,
@@ -753,6 +875,9 @@ async fn ops_json(pool: &PgPool, job: &Job, payouts: &[Payout], s: &Settings, no
     v["closed_at"] = opt_time(job.closed_at);
     v["payouts"] = if payouts.is_empty() { planned_parts(job, s) } else { payouts_json(payouts, now) };
     v["unpaid_to_agent_paise"] = json!(unpaid_paise(payouts));
+    let plan = job_plan(job, s);
+    v["payout_plan"] = json!(plan.to_string());
+    v["payout_plan_text"] = json!(plan.describe());
     v["events"] = events_json(pool, job.job_id).await?;
     Ok(v)
 }
@@ -826,6 +951,11 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/ops/onsite/jobs/{job_ref}/resume", post(ops_resume))
         .route("/v1/ops/onsite/jobs/{job_ref}/refund", post(ops_refund))
         .route("/v1/ops/onsite/jobs/{job_ref}/agent-link", post(ops_agent_link))
+        .route("/v1/ops/onsite/jobs/{job_ref}/reassign", post(ops_reassign))
+        .route("/v1/ops/onsite/agents/{agent_id}/pause", post(ops_pause))
+        .route("/v1/ops/onsite/agents/{agent_id}/plan", post(ops_agent_plan))
+        .route("/v1/ops/onsite/jobs/{job_ref}/payouts/{part}/due", post(ops_payout_due))
+        .route("/v1/ops/onsite/agents/{agent_id}/unpause", post(ops_unpause))
 }
 
 fn job_not_found() -> Response {
@@ -920,7 +1050,11 @@ async fn customer_create(
         }
         Err(e) => return api::internal("look up the agent", e),
     };
-    if !matches!(agent.agent_type.as_str(), "support" | "sales_and_support") {
+    let paused = match is_paused(&state.pool, agent.person_id).await {
+        Ok(p) => p,
+        Err(e) => return api::internal("check the agent", e),
+    };
+    if paused || !matches!(agent.agent_type.as_str(), "support" | "sales_and_support") {
         return api::refuse(
             StatusCode::BAD_REQUEST,
             code::AGENT_NOT_ONSITE,
@@ -1031,7 +1165,7 @@ async fn customer_list(State(state): State<Arc<AppState>>, headers: HeaderMap) -
 /// What the customer page says about how jobs work.
 fn rules_json(s: &Settings) -> Value {
     json!({
-        "parts_percent": s.parts_bps.iter().map(|b| f64::from(*b) / 100.0).collect::<Vec<_>>(),
+        "default_payout_plan": s.plan.to_string(),
         "max_support_days": s.max_support_days,
         "auto_running_days": s.auto_running_days,
         "refund_gotigin_share": s.refund_gotigin_share,
@@ -1399,18 +1533,23 @@ pub async fn record_payment(
     .execute(&mut *tx)
     .await?;
     let agent = job.agent_paise.unwrap_or_else(|| split(total, job.gotigin_share_bps.unwrap_or(s.share_bps)).1);
-    // The parts as approved (snapshot); a job approved before the parts
-    // were snapshotted takes today's settings.
-    let parts_bps = approved_parts(pool, job_id).await.unwrap_or_else(|| s.parts_bps.clone());
-    for (i, (bps, amount)) in parts_bps.iter().zip(part_amounts(agent, &parts_bps)).enumerate() {
-        let due = (i == 0).then_some(now);
+    // The plan the job was approved with. A part that waits for "running"
+    // gets its day when the shop runs (mark_running); with the default
+    // plan nothing is due at payment, so an agent who never comes has been
+    // paid nothing.
+    let plan = job_plan(&job, s);
+    for (i, (part, amount)) in plan.0.iter().zip(part_amounts(agent, &plan.bps())).enumerate() {
+        let due = (part.anchor == Anchor::Paid).then(|| now + Duration::days(part.days.into()));
         sqlx::query(
-            "INSERT INTO onsite_job_payouts (job_id, part_no, part_bps, amount_paise, due_at) VALUES ($1,$2,$3,$4,$5)",
+            "INSERT INTO onsite_job_payouts (job_id, part_no, part_bps, amount_paise, due_anchor, due_after_days, due_at) \
+             VALUES ($1,$2,$3,$4,$5,$6,$7)",
         )
         .bind(job_id)
         .bind(i as i32 + 1)
-        .bind(bps)
+        .bind(part.bps)
         .bind(amount)
+        .bind(part.anchor.as_str())
+        .bind(part.days)
         .bind(due)
         .execute(&mut *tx)
         .await?;
@@ -1419,22 +1558,6 @@ pub async fn record_payment(
     tx.commit().await?;
     let job = job_by_id(pool, job_id).await?;
     Ok((Paid::Now, job))
-}
-
-/// The parts snapshotted at approval (kept in the approval event).
-async fn approved_parts(pool: &PgPool, job_id: Uuid) -> Option<Vec<i32>> {
-    let detail: Option<String> = sqlx::query_scalar(
-        "SELECT detail FROM onsite_job_events WHERE job_id = $1 AND kind = 'approved' ORDER BY event_id DESC LIMIT 1",
-    )
-    .bind(job_id)
-    .fetch_optional(pool)
-    .await
-    .ok()
-    .flatten();
-    let detail = detail?;
-    let parts = detail.split("parts=").nth(1)?.split_whitespace().next()?;
-    let bps: Option<Vec<i32>> = parts.split(',').map(|p| p.parse().ok()).collect();
-    bps.filter(|b| b.iter().sum::<i32>() == 10_000)
 }
 
 /// Record a payment and tell whoever needs to hear. `Err`: the refusal for
@@ -1461,7 +1584,7 @@ async fn settle_payment(
                 &format!(
                     "Thank you. Your payment of {} (before tax) for onsite job {} has reached Gotigin.\n\n\
 {agent} will now come and do the work. When your shop is running, press \"My shop is running\" on {url}. \
-If you are not satisfied, press \"I'm not satisfied\" there: the agent's payments not yet made stop at once and we look into it.\n\n{company}\n",
+If nobody comes, or you are not satisfied, press \"I'm not satisfied\" there: the agent's payments not yet made stop at once and we look into it.\n\n{company}\n",
                     rupees(job.total_paise.unwrap_or(0)),
                     job.job_ref,
                     agent = job.agent_name,
@@ -1476,13 +1599,14 @@ If you are not satisfied, press \"I'm not satisfied\" there: the agent's payment
                 &format!("Onsite job {} is paid: go ahead", job.job_ref),
                 &format!(
                     "The customer has paid Gotigin for job {}. Go ahead with the work.\n\n{}\n\
-When it is done, press \"Work done\" on your private page. Your first part is due now; Gotigin pays it by bank or UPI.\n",
+When the work is done, press \"Work done\" on your private page. Gotigin pays you by bank or UPI as agreed: \
+{}, each part only if there is no open complaint.\n",
                     job.job_ref,
                     job_facts(&job),
+                    job_plan(&job, &state.onsite).describe(),
                 ),
             )
             .await;
-            notify_due(state).await;
         }
         Paid::NotApplied(why) | Paid::Short(why) => {
             mail_support(
@@ -1535,8 +1659,11 @@ async fn customer_running(
         Some(&job.agent_email),
         &format!("Onsite job {}: the customer says the shop is running", job.job_ref),
         &format!(
-            "Good work. The customer of job {} says the shop is running. Your second part is due now. Your {} days of support start today; the last part is due when they end without a complaint.\n",
-            job.job_ref, job.support_days.unwrap_or(0)
+            "Good work. The customer of job {} says the shop is running. Your {} days of support start today. \
+Your pay as agreed: {}, each part only if there is no open complaint.\n",
+            job.job_ref,
+            job.support_days.unwrap_or(0),
+            job_plan(&job, &state.onsite).describe(),
         ),
     )
     .await;
@@ -1544,8 +1671,8 @@ async fn customer_running(
     customer_reply(&state, job.job_id).await
 }
 
-/// The shop is running (`by`: customer or auto): part 2 is due now, every
-/// later part when the job's support days end. `Ok(false)`: not paid or done.
+/// The shop is running (`by`: customer or auto): each part falls due its
+/// days from now. `Ok(false)`: not paid or done.
 pub async fn mark_running(pool: &PgPool, job_id: Uuid, by: &str, now: DateTime<Utc>) -> Result<bool, sqlx::Error> {
     let mut tx = pool.begin().await?;
     let n = sqlx::query(
@@ -1561,15 +1688,9 @@ pub async fn mark_running(pool: &PgPool, job_id: Uuid, by: &str, now: DateTime<U
     if n == 0 {
         return Ok(false);
     }
-    sqlx::query("UPDATE onsite_job_payouts SET due_at = $2 WHERE job_id = $1 AND part_no = 2 AND status = 'waiting'")
-        .bind(job_id)
-        .bind(now)
-        .execute(&mut *tx)
-        .await?;
     sqlx::query(
-        "UPDATE onsite_job_payouts SET due_at = $2 + make_interval(days => \
-         (SELECT COALESCE(support_days, 0) FROM onsite_jobs WHERE job_id = $1)) \
-         WHERE job_id = $1 AND part_no > 2 AND status = 'waiting'",
+        "UPDATE onsite_job_payouts SET due_at = $2 + make_interval(days => due_after_days) \
+         WHERE job_id = $1 AND status = 'waiting' AND due_anchor = 'running' AND due_at IS NULL",
     )
     .bind(job_id)
     .bind(now)
@@ -1607,14 +1728,26 @@ async fn customer_complaint(
     }
     let payouts = payouts_of(&state.pool, job.job_id).await.unwrap_or_default();
     let held = unpaid_paise(&payouts);
+    let before_running = job.running_at.is_none();
     mail_support(
         &state,
-        &format!("[action] complaint on onsite job {}", job.job_ref),
         &format!(
-            "The customer of onsite job {} is not satisfied. The agent's unpaid parts ({}) are held.\n\
-Look into it, then resume the job or refund (scripts/onsite-jobs.sh).\n\nComplaint: {text}\n\n{}Agent: {} <{}>\nCustomer email: {}\n",
+            "[action] {} on onsite job {}",
+            if before_running { "complaint before the shop ran (possible no-show)" } else { "complaint" },
+            job.job_ref
+        ),
+        &format!(
+            "The customer of onsite job {} is not satisfied. The agent's unpaid parts ({}) are held.\n{}\
+Speak to both sides, then decide (scripts/onsite-jobs.sh): resume, reassign <ref> <agent> to send another agent \
+(the first is paused), or refund (only what is not paid to the agent; --no-show refunds everything and pauses the agent).\n\
+Nothing is refunded until you decide.\n\nComplaint: {text}\n\n{}Agent: {} <{}>\nCustomer email: {}\n",
             job.job_ref,
             rupees(held),
+            match (job.work_done_at, before_running) {
+                (_, false) => "The customer had confirmed the shop is running, so this is not a no-show.\n".to_string(),
+                (Some(t), true) => format!("The agent said the work was done at {}; the customer had not confirmed the shop runs.\n", t.to_rfc3339()),
+                (None, true) => "The agent had not said the work was done.\n".to_string(),
+            },
             job_facts(&job),
             job.agent_name,
             job.agent_email,
@@ -1953,11 +2086,21 @@ async fn ops_get(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(jo
     }
 }
 
+#[derive(Deserialize)]
+struct ApproveBody {
+    #[serde(default)]
+    note: Option<String>,
+    /// This job's payment plan for the agent, when it differs from the
+    /// agent's usual one (e.g. "25@paid,75@running+30").
+    #[serde(default)]
+    plan: Option<String>,
+}
+
 async fn ops_approve(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
     Path(job_ref): Path<String>,
-    ApiJson(body): ApiJson<NoteBody>,
+    ApiJson(body): ApiJson<ApproveBody>,
 ) -> Response {
     let job = match ops_job(&state, &headers, &job_ref).await {
         Ok(j) => j,
@@ -1971,14 +2114,20 @@ async fn ops_approve(
         ", approved_at = now(), gotigin_share_bps = {}, gotigin_paise = {g}, agent_paise = {a}",
         s.share_bps
     );
-    let parts = s.parts_bps.iter().map(|b| b.to_string()).collect::<Vec<_>>().join(",");
-    let kind_detail = format!("share_bps={} gotigin={g} agent={a} parts={parts} {note}", s.share_bps);
+    let plan = match body.plan.as_deref().map(str::trim).filter(|p| !p.is_empty()) {
+        None => job_plan(&job, s),
+        Some(raw) => match Plan::parse(raw) {
+            Some(p) => p,
+            None => return bad("plan: parts like 50@running+20,50@running+45 that add up to 100"),
+        },
+    };
+    let kind_detail = format!("share_bps={} gotigin={g} agent={a} plan={plan} {note}", s.share_bps);
     let mut tx = match state.pool.begin().await {
         Ok(t) => t,
         Err(e) => return api::internal("approve an onsite job", e),
     };
-    let sql = format!("UPDATE onsite_jobs SET status = 'approved', last_note = $2, updated_at = now(){sets} WHERE job_id = $1 AND status = 'quoted'");
-    match sqlx::query(&sql).bind(job.job_id).bind(&note).execute(&mut *tx).await {
+    let sql = format!("UPDATE onsite_jobs SET status = 'approved', last_note = $2, payout_plan = $3, updated_at = now(){sets} WHERE job_id = $1 AND status = 'quoted'");
+    match sqlx::query(&sql).bind(job.job_id).bind(&note).bind(plan.to_string()).execute(&mut *tx).await {
         Ok(r) if r.rows_affected() == 1 => {}
         Ok(_) => return job_state("only a quoted job can be approved"),
         Err(e) => return api::internal("approve an onsite job", e),
@@ -2011,10 +2160,12 @@ If you are not satisfied with the work, the agent's payments not yet made stop a
             Some(&job.agent_email),
             &format!("Onsite job {}: Gotigin approved your quote", job.job_ref),
             &format!(
-                "Gotigin approved your quote of {} for job {}. You receive {} in parts. We will tell you when the customer has paid; please wait for that mail before starting.\n",
+                "Gotigin approved your quote of {} for job {}. You receive {}, paid as agreed: {} (each part only with no open complaint). \
+We will tell you when the customer has paid; please wait for that mail before starting.\n",
                 rupees(total),
                 job.job_ref,
                 rupees(a),
+                plan.describe(),
             ),
         )
         .await;
@@ -2078,7 +2229,11 @@ async fn ops_payout_paid(
     let n = sqlx::query(
         "UPDATE onsite_job_payouts SET status = 'paid', paid_at = now(), paid_ref = $3 \
          WHERE job_id = $1 AND part_no = $2 AND status = 'waiting' AND due_at <= now() \
-         AND (SELECT status FROM onsite_jobs WHERE job_id = $1) <> 'complaint'",
+         AND (SELECT status FROM onsite_jobs WHERE job_id = $1) <> 'complaint' \
+         AND (SELECT COALESCE(SUM(o.amount_paise), 0) FROM onsite_job_payouts o \
+              WHERE o.job_id = $1 AND o.status IN ('paid', 'reclaim')) + amount_paise \
+             + (SELECT COALESCE(refund_paise, 0) FROM onsite_jobs WHERE job_id = $1) \
+             <= (SELECT total_paise FROM onsite_jobs WHERE job_id = $1)",
     )
     .bind(job.job_id)
     .bind(part)
@@ -2253,8 +2408,8 @@ async fn ops_refund(
     };
     let held: i64 = payouts.iter().filter(|p| p.status == "held").map(|p| p.amount_paise).sum();
     let paid_to_agent: i64 = payouts.iter().filter(|p| p.status == "paid").map(|p| p.amount_paise).sum();
-    if body.no_show && (job.work_done_at.is_some() || job.running_at.is_some()) {
-        return job_state("a no-show refund is only for an agent who never did the work (it was marked done or running)");
+    if body.no_show && job.running_at.is_some() {
+        return job_state("a no-show refund is only possible before the customer confirmed the shop is running");
     }
     let (kind, amount) = if body.no_show {
         ("no_show", job.total_paise.unwrap_or(0))
@@ -2263,6 +2418,10 @@ async fn ops_refund(
     };
     if amount <= 0 {
         return job_state("nothing is held, so there is nothing to refund");
+    }
+    // Never more out than came in: refund + what the agent was paid.
+    if amount + paid_to_agent > job.total_paise.unwrap_or(0) {
+        return job_state("this refund and what the agent was already paid would come to more than the customer paid");
     }
     let (refund_ref, refund_status) = match (job.provider.as_deref(), body.adjustment_id.as_deref().map(str::trim).filter(|s| !s.is_empty())) {
         (_, Some(adj)) => (adj.to_string(), "recorded".to_string()),
@@ -2318,6 +2477,10 @@ async fn ops_refund(
             .await;
     }
     let _ = log_event(&mut *tx, job.job_id, "gotigin", "refunded", &format!("{kind} {amount} paise {refund_ref} {refund_status} {note}")).await;
+    if body.no_show {
+        let _ = pause_agent(&mut *tx, job.agent_person_id, &job.job_ref, &format!("no-show on job {}", job.job_ref)).await;
+        let _ = log_event(&mut *tx, job.job_id, "gotigin", "agent_paused", &job.agent_id).await;
+    }
     if let Err(e) = tx.commit().await {
         tracing::error!(error = %e, refund_ref, job = %job.job_ref, "onsite refund made but NOT recorded");
         return api::internal("record an onsite refund", e);
@@ -2448,6 +2611,270 @@ async fn ops_agent_link(State(state): State<Arc<AppState>>, headers: HeaderMap, 
 // ---------------------------------------------------------------------------
 
 /// The loop: one pass now, then every hour.
+async fn is_paused(pool: &PgPool, person_id: Uuid) -> Result<bool, sqlx::Error> {
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM onsite_agent_pauses WHERE person_id = $1)")
+        .bind(person_id)
+        .fetch_one(pool)
+        .await
+}
+
+async fn pause_agent(ex: impl sqlx::PgExecutor<'_>, person_id: Uuid, job_ref: &str, reason: &str) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        "INSERT INTO onsite_agent_pauses (person_id, job_ref, reason) VALUES ($1, $2, $3) \
+         ON CONFLICT (person_id) DO UPDATE SET paused_at = now(), job_ref = $2, reason = $3",
+    )
+    .bind(person_id)
+    .bind(job_ref)
+    .bind(reason)
+    .execute(ex)
+    .await?;
+    Ok(())
+}
+
+#[derive(Deserialize)]
+struct ReassignBody {
+    agent_id: String,
+    #[serde(default)]
+    note: Option<String>,
+}
+
+/// The agent did not come: give the paid job to another agent, at the same
+/// price. The first agent is paused (no new jobs) and their link stops.
+async fn ops_reassign(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path(job_ref): Path<String>,
+    ApiJson(body): ApiJson<ReassignBody>,
+) -> Response {
+    let job = match ops_job(&state, &headers, &job_ref).await {
+        Ok(j) => j,
+        Err(r) => return r,
+    };
+    let note = body.note.unwrap_or_default();
+    let before = if job.status == "complaint" { job.status_before_complaint.as_deref().unwrap_or("") } else { job.status.as_str() };
+    if job.running_at.is_some() || !matches!(before, "paid" | "done") {
+        return job_state("only a paid job whose shop is not yet running can go to another agent");
+    }
+    let agent = match crate::db::active_agent_by_public_id(&state.pool, &body.agent_id).await {
+        Ok(Some(a)) => a,
+        Ok(None) => return api::refuse(StatusCode::NOT_FOUND, code::AGENT_NOT_FOUND, "no active agent with that agent id"),
+        Err(e) => return api::internal("look up the agent", e),
+    };
+    let paused = match is_paused(&state.pool, agent.person_id).await {
+        Ok(p) => p,
+        Err(e) => return api::internal("check the agent", e),
+    };
+    if agent.person_id == job.agent_person_id || paused || !matches!(agent.agent_type.as_str(), "support" | "sales_and_support") {
+        return api::refuse(StatusCode::BAD_REQUEST, code::AGENT_NOT_ONSITE, "that agent cannot take this job (same agent, paused, or not onsite)");
+    }
+    let payouts = payouts_of(&state.pool, job.job_id).await.unwrap_or_default();
+    if payouts.iter().any(|p| matches!(p.status.as_str(), "paid" | "reclaim")) {
+        return job_state("the first agent was already paid a part; settle that first");
+    }
+    let token = new_token();
+    let mut tx = match state.pool.begin().await {
+        Ok(t) => t,
+        Err(e) => return api::internal("reassign an onsite job", e),
+    };
+    let res = sqlx::query(
+        "UPDATE onsite_jobs SET agent_person_id = $2, agent_token_sha256 = $3, status = 'paid', \
+         status_before_complaint = NULL, work_done_at = NULL, work_done_note = '', \
+         last_note = $4, resolved_at = now(), resolution_note = $4, updated_at = now() \
+         WHERE job_id = $1 AND running_at IS NULL",
+    )
+    .bind(job.job_id)
+    .bind(agent.person_id)
+    .bind(token_sha(&token))
+    .bind(&note)
+    .execute(&mut *tx)
+    .await;
+    if let Err(e) = res {
+        return api::internal("reassign an onsite job", e);
+    }
+    let _ = sqlx::query("UPDATE onsite_job_payouts SET status = 'waiting', due_at = CASE WHEN due_anchor = 'paid' THEN now() + make_interval(days => due_after_days) END, due_mailed_at = NULL WHERE job_id = $1 AND status IN ('waiting', 'held')")
+        .bind(job.job_id)
+        .execute(&mut *tx)
+        .await;
+    let _ = pause_agent(&mut *tx, job.agent_person_id, &job.job_ref, &format!("did not come for job {}", job.job_ref)).await;
+    let _ = log_event(&mut *tx, job.job_id, "gotigin", "reassigned", &format!("{} -> {} {note}", job.agent_id, agent.agent_id)).await;
+    if let Err(e) = tx.commit().await {
+        return api::internal("reassign an onsite job", e);
+    }
+    let Ok(Some(new_job)) = job_by_id(&state.pool, job.job_id).await else {
+        return ops_reply(&state, job.job_id).await;
+    };
+    mail(
+        &state.mail,
+        Some(&job.agent_email),
+        &format!("Onsite job {} has gone to another agent", job.job_ref),
+        &format!(
+            "Gotigin found that you did not come for job {}, so it has gone to another agent and you take no new onsite jobs for now. \
+Gotigin will contact you.\n\n{note}\n",
+            job.job_ref
+        ),
+    )
+    .await;
+    mail(
+        &state.mail,
+        Some(&new_job.agent_email),
+        &format!("Onsite job {} for you (already paid)", job.job_ref),
+        &format!(
+            "Gotigin has given you onsite job {}. The customer has already paid Gotigin {} before tax for it; you receive {}, in parts.\n\n{}\n\
+Your private page: {}\nWhen the work is done, press \"Work done\" there.\n\n{note}\n",
+            job.job_ref,
+            rupees(new_job.total_paise.unwrap_or(0)),
+            rupees(new_job.agent_paise.unwrap_or(0)),
+            job_facts(&new_job),
+            agent_link(&state.onsite, &token),
+        ),
+    )
+    .await;
+    mail(
+        &state.mail,
+        job.customer_email.as_deref(),
+        &format!("Onsite job {}: another agent is coming", job.job_ref),
+        &format!(
+            "We are sorry the first agent did not come. {} will come instead, for the price you already paid.\n\n{note}\n\n{}\n",
+            new_job.agent_name,
+            state.mail.company_name,
+        ),
+    )
+    .await;
+    ops_reply(&state, job.job_id).await
+}
+
+async fn ops_pause(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path(agent_id): Path<String>,
+    ApiJson(body): ApiJson<NoteBody>,
+) -> Response {
+    if let Err(r) = require_ops(&state, &headers) {
+        return r;
+    }
+    let agent = match crate::db::active_agent_by_public_id(&state.pool, &agent_id).await {
+        Ok(Some(a)) => a,
+        Ok(None) => return api::refuse(StatusCode::NOT_FOUND, code::AGENT_NOT_FOUND, "no active agent with that agent id"),
+        Err(e) => return api::internal("look up the agent", e),
+    };
+    if let Err(e) = pause_agent(&state.pool, agent.person_id, "", body.note.as_deref().unwrap_or("")).await {
+        return api::internal("pause an agent", e);
+    }
+    Json(json!({ "ok": true, "agent_id": agent.agent_id, "paused": true })).into_response()
+}
+
+#[derive(Deserialize)]
+struct PlanBody {
+    /// Empty: back to the default plan.
+    #[serde(default)]
+    plan: Option<String>,
+}
+
+/// The payment plan agreed with this agent, for their jobs approved from
+/// now on (a job keeps the plan it was approved with).
+async fn ops_agent_plan(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path(agent_id): Path<String>,
+    ApiJson(body): ApiJson<PlanBody>,
+) -> Response {
+    if let Err(r) = require_ops(&state, &headers) {
+        return r;
+    }
+    let agent = match crate::db::active_agent_by_public_id(&state.pool, &agent_id).await {
+        Ok(Some(a)) => a,
+        Ok(None) => return api::refuse(StatusCode::NOT_FOUND, code::AGENT_NOT_FOUND, "no active agent with that agent id"),
+        Err(e) => return api::internal("look up the agent", e),
+    };
+    let res = match body.plan.as_deref().map(str::trim).filter(|p| !p.is_empty()) {
+        None => sqlx::query("DELETE FROM onsite_agent_plans WHERE person_id = $1").bind(agent.person_id).execute(&state.pool).await,
+        Some(raw) => {
+            let Some(plan) = Plan::parse(raw) else {
+                return bad("plan: parts like 50@running+20,50@running+45 that add up to 100");
+            };
+            sqlx::query(
+                "INSERT INTO onsite_agent_plans (person_id, plan) VALUES ($1, $2) \
+                 ON CONFLICT (person_id) DO UPDATE SET plan = $2, updated_at = now()",
+            )
+            .bind(agent.person_id)
+            .bind(plan.to_string())
+            .execute(&state.pool)
+            .await
+        }
+    };
+    if let Err(e) = res {
+        return api::internal("set an agent's plan", e);
+    }
+    let plan: Option<String> = sqlx::query_scalar("SELECT plan FROM onsite_agent_plans WHERE person_id = $1")
+        .bind(agent.person_id)
+        .fetch_optional(&state.pool)
+        .await
+        .ok()
+        .flatten();
+    let plan = plan.as_deref().and_then(Plan::parse).unwrap_or_else(|| state.onsite.plan.clone());
+    Json(json!({ "ok": true, "agent_id": agent.agent_id, "plan": plan.to_string(), "plan_text": plan.describe() })).into_response()
+}
+
+#[derive(Deserialize)]
+struct DueBody {
+    /// "now", or a time (RFC 3339) agreed with the agent.
+    due_at: String,
+    #[serde(default)]
+    note: Option<String>,
+}
+
+/// Move a part earlier or later, as agreed with the agent. It still waits
+/// while a complaint is open, and the total paid out still never passes
+/// what the customer paid.
+async fn ops_payout_due(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path((job_ref, part)): Path<(String, i32)>,
+    ApiJson(body): ApiJson<DueBody>,
+) -> Response {
+    let job = match ops_job(&state, &headers, &job_ref).await {
+        Ok(j) => j,
+        Err(r) => return r,
+    };
+    let at = match body.due_at.trim() {
+        "now" => Utc::now(),
+        raw => match DateTime::parse_from_rfc3339(raw) {
+            Ok(t) => t.with_timezone(&Utc),
+            Err(_) => return bad("due_at: \"now\" or a time like 2027-01-20T10:00:00+05:30"),
+        },
+    };
+    let n = sqlx::query(
+        "UPDATE onsite_job_payouts SET due_at = $3, due_mailed_at = NULL WHERE job_id = $1 AND part_no = $2 AND status IN ('waiting', 'held')",
+    )
+    .bind(job.job_id)
+    .bind(part)
+    .bind(at)
+    .execute(&state.pool)
+    .await;
+    match n {
+        Ok(r) if r.rows_affected() == 1 => {}
+        Ok(_) => return api::refuse(StatusCode::CONFLICT, code::PAYOUT_NOT_DUE, "that part was paid or refunded already"),
+        Err(e) => return api::internal("move a part's day", e),
+    }
+    let _ = log_event(&state.pool, job.job_id, "gotigin", "payout_moved", &format!("part {part} to {} {}", at.to_rfc3339(), body.note.unwrap_or_default())).await;
+    ops_reply(&state, job.job_id).await
+}
+
+async fn ops_unpause(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(agent_id): Path<String>) -> Response {
+    if let Err(r) = require_ops(&state, &headers) {
+        return r;
+    }
+    let agent = match crate::db::active_agent_by_public_id(&state.pool, &agent_id).await {
+        Ok(Some(a)) => a,
+        Ok(None) => return api::refuse(StatusCode::NOT_FOUND, code::AGENT_NOT_FOUND, "no active agent with that agent id"),
+        Err(e) => return api::internal("look up the agent", e),
+    };
+    if let Err(e) = sqlx::query("DELETE FROM onsite_agent_pauses WHERE person_id = $1").bind(agent.person_id).execute(&state.pool).await {
+        return api::internal("unpause an agent", e);
+    }
+    Json(json!({ "ok": true, "agent_id": agent.agent_id, "paused": false })).into_response()
+}
+
 pub async fn run(state: Arc<AppState>) {
     loop {
         if let Err(e) = check_once(&state, Utc::now()).await {
@@ -2547,13 +2974,19 @@ mod tests {
     }
 
     #[test]
-    fn parts_must_add_up_to_a_hundred() {
-        assert_eq!(parse_parts("25,50,25"), Some(vec![2_500, 5_000, 2_500]));
-        assert_eq!(parse_parts(" 30, 70 "), Some(vec![3_000, 7_000]));
-        assert_eq!(parse_parts("25,50"), None);
-        assert_eq!(parse_parts("100"), None);
-        assert_eq!(parse_parts("50,0,50"), None);
-        assert_eq!(parse_parts("a,b"), None);
+    fn plans_must_add_up_to_a_hundred() {
+        let p = Plan::parse("50@running+20, 50@running+45").unwrap();
+        assert_eq!(p, Plan::owners_default());
+        assert_eq!(p.to_string(), "50@running+20,50@running+45");
+        let p = Plan::parse("25@paid,75@running+30").unwrap();
+        assert_eq!(p.0[0], PlanPart { bps: 2_500, anchor: Anchor::Paid, days: 0 });
+        assert_eq!(p.to_string(), "25@paid,75@running+30");
+        assert_eq!(p.describe(), "25% at the customer's payment, 75% 30 days after the shop is running");
+        assert_eq!(Plan::parse("100@running").unwrap().bps(), vec![10_000]);
+        assert_eq!(Plan::parse("33.5@paid+3,66.5@running").unwrap().bps(), vec![3_350, 6_650]);
+        for bad in ["25@running,50@running", "50,50", "50@later,50@running", "0@paid,100@running", "100@running+400", "", "x"] {
+            assert_eq!(Plan::parse(bad), None, "{bad}");
+        }
     }
 
     #[test]
@@ -2561,21 +2994,23 @@ mod tests {
         let s = Settings::from_lookup(|_| None);
         assert_eq!(s, Settings::default());
         assert_eq!(s.share_bps, 2_500);
+        // Owner, 2026-12-25: nothing at the start, 50% on day 20, 50% on day 45.
+        assert_eq!(s.plan.to_string(), "50@running+20,50@running+45");
         let s = Settings::from_lookup(|k| match k {
             "ONSITE_GOTIGIN_SHARE_BPS" => Some("2000".into()),
-            "ONSITE_PAYOUT_PARTS" => Some("25,75".into()),
+            "ONSITE_PAYOUT_PLAN" => Some("25@running,75@running+30".into()),
             "ONSITE_MAX_SUPPORT_DAYS" => Some("30".into()),
             "ONSITE_REFUND_GOTIGIN_SHARE" => Some("1".into()),
             "ONSITE_AGENT_URL" => Some("http://127.0.0.1:8012/agent-job/".into()),
             _ => None,
         });
         assert_eq!(s.share_bps, 2_000);
-        assert_eq!(s.parts_bps, vec![2_500, 7_500]);
+        assert_eq!(s.plan.bps(), vec![2_500, 7_500]);
         assert_eq!(s.max_support_days, 30);
         assert!(s.refund_gotigin_share);
         assert_eq!(s.agent_url, "http://127.0.0.1:8012/agent-job");
         // Nonsense keeps the default.
-        let s = Settings::from_lookup(|k| (k == "ONSITE_GOTIGIN_SHARE_BPS" || k == "ONSITE_PAYOUT_PARTS").then(|| "x".into()));
+        let s = Settings::from_lookup(|k| (k == "ONSITE_GOTIGIN_SHARE_BPS" || k == "ONSITE_PAYOUT_PLAN").then(|| "x".into()));
         assert_eq!(s, Settings::default());
     }
 

@@ -409,7 +409,7 @@ onsite_running	A boltom működik
 onsite_requote	Új árajánlat kérése
 onsite_cancel	Kérés lemondása
 onsite_complain	Nem vagyok elégedett
-onsite_pay_rule	A Gotigint fizeti, nem a képviselőt. Ha nem elégedett, a képviselőnek még ki nem fizetett részt visszakapja; ha a képviselő el sem jön, mindent visszakap.
+onsite_pay_rule4	A Gotigint fizeti, nem a képviselőt. Ha nem elégedett, a képviselőnek még ki nem fizetett részt visszakapja. Ha a képviselő el sem jön, másik képviselőt küldünk, vagy mindent visszatérítünk.
 pay_gst_hint_onsite	GST-nyilvántartásba vett vállalkozás számára vásárol? A fizetési ablakban válassza az adószám hozzáadását, és adja meg a GSTIN-jét.
 onsite_q_work	Munka
 onsite_q_travel	Utazás
@@ -417,7 +417,7 @@ onsite_q_other	Egyéb költségek
 onsite_q_total	Összesen, nettó
 onsite_q_support	Tartalmaz {days} nap támogatást azután, hogy a boltja működik.
 onsite_complain_what	Mi volt a gond?
-onsite_complain_rule	A képviselő még ki nem fizetett részletei azonnal leállnak, és kivizsgáljuk az ügyet. Ha visszatérítünk, a képviselőnek még ki nem fizetett részt kapja vissza: jelenleg {amount} nettó. Ha a képviselő el sem jött, mindent visszakap.
+onsite_complain_rule2	A képviselő még ki nem fizetett részletei azonnal leállnak, és kivizsgáljuk az ügyet. Ha visszatérítünk, a képviselőnek még ki nem fizetett részt kapja vissza: jelenleg {amount} nettó. Ha a képviselő el sem jött, másik képviselőt küldünk, vagy mindent visszatérítünk.
 onsite_complain_send	Panasz elküldése
 onsite_complain_done	Panasz elküldve. Felvesszük Önnel a kapcsolatot.
 onsite_paid	A fizetés megérkezett. A képviselő értesítést kapott, hogy kezdhet.
@@ -439,9 +439,11 @@ agent_st_declined	Ön elutasította ezt a munkát.
 agent_preview	Összesen {total} nettó. A Gotigin {share}%-ot tart meg ({gotigin}). Ön {agent} összeget kap, részletekben.
 agent_part_1	amikor az ügyfél fizetett
 agent_part_2	amikor a bolt működik
-agent_part_3	amikor a támogatási napok panasz nélkül lejárnak
+agent_part_after	{days} nappal a bolt indulása után, ha nincs nyitott panasz
+agent_part_paid_days	{days} nappal az ügyfél fizetése után
 agent_ps_due	most esedékes
 agent_ps_waiting	még nem esedékes
+agent_ps_due_on	esedékes: {date}
 agent_ps_held	felfüggesztve (panasz)
 agent_ps_paid	kifizetve
 agent_ps_refunded	visszatérítve az ügyfélnek

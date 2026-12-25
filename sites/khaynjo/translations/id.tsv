@@ -409,7 +409,7 @@ onsite_running	Toko saya sudah berjalan
 onsite_requote	Minta penawaran baru
 onsite_cancel	Batalkan permintaan
 onsite_complain	Saya tidak puas
-onsite_pay_rule	Anda membayar ke Gotigin, bukan ke agen. Jika Anda tidak puas, bagian yang belum dibayarkan ke agen dikembalikan kepada Anda; jika agen tidak pernah datang, Anda mendapatkan seluruh uang Anda kembali.
+onsite_pay_rule4	Anda membayar ke Gotigin, bukan ke agen. Jika Anda tidak puas, bagian yang belum dibayarkan ke agen dikembalikan kepada Anda. Jika agen tidak pernah datang, kami mengirim agen lain atau mengembalikan seluruh uang Anda.
 pay_gst_hint_onsite	Membeli untuk usaha yang terdaftar GST? Di jendela pembayaran, pilih untuk menambahkan nomor pajak dan masukkan GSTIN Anda.
 onsite_q_work	Pekerjaan
 onsite_q_travel	Perjalanan
@@ -417,7 +417,7 @@ onsite_q_other	Biaya lain
 onsite_q_total	Total sebelum pajak
 onsite_q_support	Termasuk {days} hari dukungan setelah toko Anda berjalan.
 onsite_complain_what	Apa masalahnya?
-onsite_complain_rule	Pembayaran ke agen yang belum dilakukan langsung dihentikan, dan kami akan menyelidikinya. Jika kami mengembalikan dana, Anda menerima bagian yang belum dibayarkan ke agen: saat ini {amount} sebelum pajak. Jika agen tidak pernah datang, Anda mendapatkan seluruh uang Anda kembali.
+onsite_complain_rule2	Pembayaran ke agen yang belum dilakukan langsung dihentikan, dan kami akan menyelidikinya. Jika kami mengembalikan dana, Anda menerima bagian yang belum dibayarkan ke agen: saat ini {amount} sebelum pajak. Jika agen tidak pernah datang, kami mengirim agen lain atau mengembalikan seluruh uang Anda.
 onsite_complain_send	Kirim keluhan
 onsite_complain_done	Keluhan terkirim. Kami akan menghubungi Anda.
 onsite_paid	Pembayaran diterima. Agen telah diberi tahu untuk mulai.
@@ -439,9 +439,11 @@ agent_st_declined	Anda menolak pekerjaan ini.
 agent_preview	Total {total} sebelum pajak. Gotigin menyimpan {share}% ({gotigin}). Anda menerima {agent}, secara bertahap.
 agent_part_1	saat pelanggan sudah membayar
 agent_part_2	saat toko sudah berjalan
-agent_part_3	saat hari dukungan berakhir tanpa keluhan
+agent_part_after	{days} hari setelah toko berjalan, tanpa keluhan yang masih terbuka
+agent_part_paid_days	{days} hari setelah pelanggan membayar
 agent_ps_due	jatuh tempo sekarang
 agent_ps_waiting	belum jatuh tempo
+agent_ps_due_on	jatuh tempo pada {date}
 agent_ps_held	ditahan (keluhan)
 agent_ps_paid	dibayar
 agent_ps_refunded	dikembalikan ke pelanggan

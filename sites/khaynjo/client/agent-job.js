@@ -31,6 +31,18 @@ function rupees(paise) {
   }
 }
 
+// A day in the page's language; "" when there is none or it does not parse.
+function day(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  try {
+    return d.toLocaleDateString(document.documentElement.lang || undefined, { day: "numeric", month: "short", year: "numeric" });
+  } catch {
+    return d.toISOString().slice(0, 10);
+  }
+}
+
 function show(id, text) {
   const e = $(id);
   if (!e) return;
@@ -129,12 +141,20 @@ function preview() {
   );
 }
 
-function partText(p, i) {
-  const when = [
-    T("agent_part_1", "when the customer has paid"),
-    T("agent_part_2", "when the shop is running"),
-    T("agent_part_3", "when the support days end without a complaint"),
-  ][Math.min(i, 2)];
+function partText(p) {
+  // The plan agreed with this agent: each part waits for the payment or
+  // for "the shop is running", and some days after that.
+  const days = Number(p.days) || 0;
+  let when;
+  if (p.after === "paid") {
+    when = days
+      ? fill(T("agent_part_paid_days", "{days} days after the customer has paid"), { days })
+      : T("agent_part_1", "when the customer has paid");
+  } else if (days) {
+    when = fill(T("agent_part_after", "{days} days after the shop is running, with no open complaint"), { days });
+  } else {
+    when = T("agent_part_2", "when the shop is running");
+  }
   const status = {
     due: T("agent_ps_due", "due now"),
     waiting: T("agent_ps_waiting", "not yet due"),
@@ -145,7 +165,9 @@ function partText(p, i) {
     recovered: T("agent_ps_recovered", "paid back"),
   }[p.status];
   const base = fill(T("agent_part_line", "{percent}% · {amount} · {when}"), { percent: p.percent, amount: rupees(p.amount_paise), when });
-  return status ? `${base} · ${status}` : base;
+  const on = p.status === "waiting" ? day(p.due_at) : "";
+  const tail = on ? fill(T("agent_ps_due_on", "due on {date}"), { date: on }) : status;
+  return tail ? `${base} · ${tail}` : base;
 }
 
 function paint() {
@@ -184,9 +206,9 @@ function paint() {
     );
     const list = $("agent-parts");
     list.replaceChildren();
-    parts.forEach((p, i) => {
+    parts.forEach((p) => {
       const li = document.createElement("li");
-      li.textContent = partText(p, i);
+      li.textContent = partText(p);
       list.append(li);
     });
   }

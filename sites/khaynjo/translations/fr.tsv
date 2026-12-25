@@ -409,7 +409,7 @@ onsite_running	Ma boutique fonctionne
 onsite_requote	Demander un nouveau devis
 onsite_cancel	Annuler la demande
 onsite_complain	Je ne suis pas satisfait
-onsite_pay_rule	Vous payez Gotigin, pas l'agent. Si vous n'êtes pas satisfait, la part pas encore versée à l'agent vous est remboursée ; si l'agent ne vient jamais, vous récupérez tout.
+onsite_pay_rule4	Vous payez Gotigin, pas l'agent. Si vous n'êtes pas satisfait, la part pas encore versée à l'agent vous est remboursée. Si l'agent ne vient jamais, nous envoyons un autre agent ou nous remboursons tout.
 pay_gst_hint_onsite	Achat pour une entreprise enregistrée à la GST ? Dans la fenêtre de paiement, choisissez d'ajouter un numéro fiscal et saisissez votre GSTIN.
 onsite_q_work	Travail
 onsite_q_travel	Déplacement
@@ -417,7 +417,7 @@ onsite_q_other	Autres frais
 onsite_q_total	Total HT
 onsite_q_support	Comprend {days} jours d'assistance une fois votre boutique en service.
 onsite_complain_what	Qu'est-ce qui n'a pas fonctionné ?
-onsite_complain_rule	Les paiements à l'agent non encore versés sont suspendus immédiatement et nous examinons la situation. En cas de remboursement, vous récupérez la part pas encore versée à l'agent : {amount} HT à ce jour. Si l'agent n'est jamais venu, vous récupérez tout.
+onsite_complain_rule2	Les paiements à l'agent non encore versés sont suspendus immédiatement et nous examinons la situation. En cas de remboursement, vous récupérez la part pas encore versée à l'agent : {amount} HT à ce jour. Si l'agent n'est jamais venu, nous envoyons un autre agent ou nous remboursons tout.
 onsite_complain_send	Envoyer la réclamation
 onsite_complain_done	Réclamation envoyée. Nous vous contacterons.
 onsite_paid	Paiement reçu. L'agent a été prévenu qu'il peut commencer.
@@ -439,9 +439,11 @@ agent_st_declined	Vous avez refusé cette intervention.
 agent_preview	Total {total} HT. Gotigin garde {share} % ({gotigin}). Vous recevez {agent}, en plusieurs parts.
 agent_part_1	quand le client a payé
 agent_part_2	quand la boutique fonctionne
-agent_part_3	quand les jours d'assistance se terminent sans réclamation
+agent_part_after	{days} jours après la mise en service de la boutique, sans réclamation en cours
+agent_part_paid_days	{days} jours après que le client a payé
 agent_ps_due	à payer maintenant
 agent_ps_waiting	pas encore dû
+agent_ps_due_on	à payer le {date}
 agent_ps_held	suspendu (réclamation)
 agent_ps_paid	payé
 agent_ps_refunded	remboursé au client

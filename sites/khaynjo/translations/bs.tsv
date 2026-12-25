@@ -409,7 +409,7 @@ onsite_running	Moja radnja radi
 onsite_requote	Zatražite novu ponudu
 onsite_cancel	Otkažite zahtjev
 onsite_complain	Nisam zadovoljan/zadovoljna
-onsite_pay_rule	Plaćate Gotiginu, a ne agentu. Ako niste zadovoljni, vraća vam se dio koji agentu još nije isplaćen; ako agent uopće ne dođe, dobijate sve nazad.
+onsite_pay_rule4	Plaćate Gotiginu, a ne agentu. Ako niste zadovoljni, vraća vam se dio koji agentu još nije isplaćen. Ako agent uopće ne dođe, šaljemo drugog agenta ili vam vraćamo sve.
 pay_gst_hint_onsite	Kupujete za firmu registrovanu za GST? U prozoru za plaćanje odaberite dodavanje poreskog broja i unesite svoj GSTIN.
 onsite_q_work	Rad
 onsite_q_travel	Putni troškovi
@@ -417,7 +417,7 @@ onsite_q_other	Ostali troškovi
 onsite_q_total	Ukupno bez poreza
 onsite_q_support	Uključuje {days} dana podrške nakon što vaša radnja proradi.
 onsite_complain_what	Šta nije bilo u redu?
-onsite_complain_rule	Isplate agentu koje još nisu izvršene odmah se zaustavljaju i mi to provjeravamo. Ako izvršimo povrat, dobijate dio koji agentu još nije isplaćen: trenutno {amount} bez poreza. Ako agent uopće nije došao, dobijate sve nazad.
+onsite_complain_rule2	Isplate agentu koje još nisu izvršene odmah se zaustavljaju i mi to provjeravamo. Ako izvršimo povrat, dobijate dio koji agentu još nije isplaćen: trenutno {amount} bez poreza. Ako agent uopće nije došao, šaljemo drugog agenta ili vam vraćamo sve.
 onsite_complain_send	Pošaljite žalbu
 onsite_complain_done	Žalba je poslana. Javit ćemo vam se.
 onsite_paid	Uplata je primljena. Agentu je javljeno da može početi.
@@ -439,9 +439,11 @@ agent_st_declined	Odbili ste ovaj posao.
 agent_preview	Ukupno {total} bez poreza. Gotigin zadržava {share} % ({gotigin}). Vi dobijate {agent}, u dijelovima.
 agent_part_1	kada kupac plati
 agent_part_2	kada radnja proradi
-agent_part_3	kada dani podrške isteknu bez žalbe
+agent_part_after	{days} dana nakon što radnja proradi, bez otvorene žalbe
+agent_part_paid_days	{days} dana nakon što kupac plati
 agent_ps_due	dospijeva sada
 agent_ps_waiting	još nije dospjelo
+agent_ps_due_on	dospijeva {date}
 agent_ps_held	zadržano (žalba)
 agent_ps_paid	isplaćeno
 agent_ps_refunded	vraćeno kupcu

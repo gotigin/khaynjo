@@ -66,7 +66,7 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
    protection, alarms). Fix what it flags first; the owner chooses.
 10. **Agent via Remote Control**: cloud image from `main` (docker build, ECR
     push, new task definition, as for rev 17). New migrations since the live
-    image: 0021 (Paddle customer), 0022 (renewal reminders), 0023 (account deletion), 0024 (onsite agent jobs). Paddle webhook
+    image: 0021 (Paddle customer), 0022 (renewal reminders), 0023 (account deletion), 0024 + 0025 (onsite agent jobs, payment plans). Paddle webhook
     IP check is on by default. Write down the rollback revision.
 11. **Owner** (or agent via RC, owner approves): once, after that image is
     live: `services/khaynjo-cloud/scripts/live-billing-flip.sh pins --cluster
@@ -96,6 +96,9 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
     approve and parts due arrive by mail at support@gotigin.com; handle them
     with `services/khaynjo-cloud/scripts/onsite-jobs.sh`
     (`KHAYNJO_OPS_TOKEN` from SSM `/khaynjo-cloud/live/KHAYNJO_OPS_TOKEN`).
+    The default payment plan is 50% 20 days and 50% 45 days after the shop
+    is running; for an agent with another understanding, set theirs once
+    with `onsite-jobs.sh plan <agent_id> <plan>` before approving their quote.
 
 ## E. Store uploads and publish
 

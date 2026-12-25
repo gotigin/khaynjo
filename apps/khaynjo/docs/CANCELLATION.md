@@ -50,18 +50,21 @@ receipt and any binding consumer rules for that checkout apply to that buy.
 Setup, templates and onsite help are bought from Gotigin at
 [khaynjo.com/account](https://khaynjo.com/account). You and the agent agree
 the price; Gotigin approves the quote, you pay Gotigin in full (never the
-agent), and Gotigin pays the agent in parts: 25% of the agent's amount when
-you have paid, 50% when you confirm your shop is running, and 25% when the
-support days in the quote (at most 45, counted from that confirmation) end.
+agent), and Gotigin pays the agent in parts, as agreed with the agent,
+holding any part while you have an open complaint. The quote says how many days of support it includes (at most 45,
+counted from that confirmation).
 
 - **Before you pay** you can cancel the request or ask for a new quote at no
   cost.
 - **If you are not satisfied**, press "I'm not satisfied" on the job before
   its support days end. The agent's payments not yet made stop at once, and
-  we look into it. If we agree to a refund, you get back **the part not yet
-  paid to the agent**, with the tax on it. Gotigin's 25% share of the job
-  and the parts already paid to the agent are not refunded.
-- **If the agent never came**, you get **everything** back.
+  we speak to you and the agent. No refund is made without our decision. If
+  we agree to a refund, you get back **the part not yet paid to the agent**,
+  with the tax on it. Gotigin's 25% share of the job and the parts already
+  paid to the agent are not refunded.
+- **If the agent never came** (tell us before you confirm your shop is
+  running), we first send you another agent at the price you paid. If we
+  cannot, you get **everything** back.
 - Help after the support days end is a new job.
 
 ## Deleting your account

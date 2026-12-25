@@ -409,7 +409,7 @@ onsite_running	Mağazam çalışıyor
 onsite_requote	Yeni teklif iste
 onsite_cancel	Talebi iptal et
 onsite_complain	Memnun değilim
-onsite_pay_rule	Ödemeyi temsilciye değil Gotigin'e yaparsınız. Memnun kalmazsanız temsilciye henüz ödenmemiş kısım size iade edilir; temsilci hiç gelmezse paranızın tamamını geri alırsınız.
+onsite_pay_rule4	Ödemeyi temsilciye değil Gotigin'e yaparsınız. Memnun kalmazsanız temsilciye henüz ödenmemiş kısım size iade edilir. Temsilci hiç gelmezse başka bir temsilci göndeririz veya paranızın tamamını iade ederiz.
 pay_gst_hint_onsite	GST kayıtlı bir işletme için mi satın alıyorsunuz? Ödeme penceresinde vergi numarası eklemeyi seçin ve GSTIN'inizi girin.
 onsite_q_work	İşçilik
 onsite_q_travel	Yol
@@ -417,7 +417,7 @@ onsite_q_other	Diğer masraflar
 onsite_q_total	Vergi hariç toplam
 onsite_q_support	Mağazanız çalışmaya başladıktan sonra {days} gün destek dahildir.
 onsite_complain_what	Ne ters gitti?
-onsite_complain_rule	Temsilciye henüz yapılmamış ödemeler hemen durur ve konuyu inceleriz. İade yaparsak temsilciye henüz ödenmemiş kısmı geri alırsınız: şu an vergi hariç {amount}. Temsilci hiç gelmediyse paranızın tamamını geri alırsınız.
+onsite_complain_rule2	Temsilciye henüz yapılmamış ödemeler hemen durur ve konuyu inceleriz. İade yaparsak temsilciye henüz ödenmemiş kısmı geri alırsınız: şu an vergi hariç {amount}. Temsilci hiç gelmediyse başka bir temsilci göndeririz veya paranızın tamamını iade ederiz.
 onsite_complain_send	Şikâyet gönder
 onsite_complain_done	Şikâyet gönderildi. Sizinle iletişime geçeceğiz.
 onsite_paid	Ödeme alındı. Temsilciye işe başlaması bildirildi.
@@ -439,9 +439,11 @@ agent_st_declined	Bu işi reddettiniz.
 agent_preview	Vergi hariç toplam {total}. Gotigin %{share} ({gotigin}) alır. Siz {agent} tutarını taksitler halinde alırsınız.
 agent_part_1	müşteri ödeme yaptığında
 agent_part_2	mağaza çalışmaya başladığında
-agent_part_3	destek günleri şikâyetsiz bittiğinde
+agent_part_after	mağaza çalışmaya başladıktan {days} gün sonra, açık şikâyet yoksa
+agent_part_paid_days	müşteri ödeme yaptıktan {days} gün sonra
 agent_ps_due	şimdi ödenecek
 agent_ps_waiting	henüz vadesi gelmedi
+agent_ps_due_on	{date} tarihinde ödenecek
 agent_ps_held	bekletiliyor (şikâyet)
 agent_ps_paid	ödendi
 agent_ps_refunded	müşteriye iade edildi

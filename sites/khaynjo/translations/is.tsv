@@ -409,7 +409,7 @@ onsite_running	Verslunin mín er komin í gang
 onsite_requote	Biðja um nýtt tilboð
 onsite_cancel	Afturkalla beiðni
 onsite_complain	Ég vil kvarta
-onsite_pay_rule	Þú greiðir Gotigin, ekki fulltrúanum. Ef verkið stenst ekki væntingar þínar færðu endurgreiddan þann hluta sem fulltrúinn hefur ekki enn fengið greiddan; ef fulltrúinn kemur aldrei færðu allt til baka.
+onsite_pay_rule4	Þú greiðir Gotigin, ekki fulltrúanum. Ef verkið stenst ekki væntingar þínar færðu endurgreiddan þann hluta sem fulltrúinn hefur ekki enn fengið greiddan. Ef fulltrúinn kemur aldrei sendum við annan fulltrúa eða endurgreiðum allt.
 pay_gst_hint_onsite	Kaupir þú fyrir fyrirtæki með GST-skráningu? Veldu í greiðsluglugganum að bæta við skattnúmeri og sláðu inn GSTIN-númerið þitt.
 onsite_q_work	Vinna
 onsite_q_travel	Ferðir
@@ -417,7 +417,7 @@ onsite_q_other	Annar kostnaður
 onsite_q_total	Samtals án skatts
 onsite_q_support	Innifalin er {days} daga aðstoð eftir að verslunin þín er komin í gang.
 onsite_complain_what	Hvað fór úrskeiðis?
-onsite_complain_rule	Ógreiddar greiðslur til fulltrúans stöðvast strax og við skoðum málið. Ef við endurgreiðum færðu til baka þann hluta sem fulltrúinn hefur ekki enn fengið greiddan: {amount} án skatts eins og er. Ef fulltrúinn kom aldrei færðu allt til baka.
+onsite_complain_rule2	Ógreiddar greiðslur til fulltrúans stöðvast strax og við skoðum málið. Ef við endurgreiðum færðu til baka þann hluta sem fulltrúinn hefur ekki enn fengið greiddan: {amount} án skatts eins og er. Ef fulltrúinn kom aldrei sendum við annan fulltrúa eða endurgreiðum allt.
 onsite_complain_send	Senda kvörtun
 onsite_complain_done	Kvörtun send. Við höfum samband við þig.
 onsite_paid	Greiðsla móttekin. Fulltrúanum hefur verið sagt að hefjast handa.
@@ -439,9 +439,11 @@ agent_st_declined	Þú hafnaðir þessu verki.
 agent_preview	Samtals {total} án skatts. Gotigin heldur eftir {share}% ({gotigin}). Þú færð {agent}, greitt í hlutum.
 agent_part_1	þegar viðskiptavinurinn hefur greitt
 agent_part_2	þegar verslunin er komin í gang
-agent_part_3	þegar aðstoðardögunum lýkur án kvörtunar
+agent_part_after	{days} dögum eftir að verslunin er komin í gang, ef engin kvörtun er opin
+agent_part_paid_days	{days} dögum eftir að viðskiptavinurinn hefur greitt
 agent_ps_due	gjaldfallið núna
 agent_ps_waiting	ekki enn gjaldfallið
+agent_ps_due_on	gjalddagi {date}
 agent_ps_held	í bið (kvörtun)
 agent_ps_paid	greitt
 agent_ps_refunded	endurgreitt viðskiptavininum

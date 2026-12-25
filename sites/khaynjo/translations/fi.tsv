@@ -409,7 +409,7 @@ onsite_running	Kauppani toimii
 onsite_requote	Pyydä uusi tarjous
 onsite_cancel	Peru pyyntö
 onsite_complain	En ole tyytyväinen
-onsite_pay_rule	Maksat Gotiginille, et edustajalle. Jos et ole tyytyväinen, edustajalle vielä maksamaton osa palautetaan sinulle; jos edustaja ei tule lainkaan, saat kaiken takaisin.
+onsite_pay_rule4	Maksat Gotiginille, et edustajalle. Jos et ole tyytyväinen, edustajalle vielä maksamaton osa palautetaan sinulle. Jos edustaja ei tule lainkaan, lähetämme toisen edustajan tai palautamme kaiken.
 pay_gst_hint_onsite	Ostatko GST-rekisteröidylle yritykselle? Valitse maksuikkunassa veronumeron lisääminen ja anna GSTIN-tunnuksesi.
 onsite_q_work	Työ
 onsite_q_travel	Matkat
@@ -417,7 +417,7 @@ onsite_q_other	Muut kulut
 onsite_q_total	Yhteensä ilman veroa
 onsite_q_support	Sisältää {days} päivää tukea sen jälkeen, kun kauppasi toimii.
 onsite_complain_what	Mikä meni pieleen?
-onsite_complain_rule	Edustajan maksamatta olevat maksut pysähtyvät heti, ja selvitämme asian. Jos teemme palautuksen, saat takaisin edustajalle vielä maksamattoman osan: tällä hetkellä {amount} ilman veroa. Jos edustaja ei tullut lainkaan, saat kaiken takaisin.
+onsite_complain_rule2	Edustajan maksamatta olevat maksut pysähtyvät heti, ja selvitämme asian. Jos teemme palautuksen, saat takaisin edustajalle vielä maksamattoman osan: tällä hetkellä {amount} ilman veroa. Jos edustaja ei tullut lainkaan, lähetämme toisen edustajan tai palautamme kaiken.
 onsite_complain_send	Lähetä valitus
 onsite_complain_done	Valitus lähetetty. Otamme sinuun yhteyttä.
 onsite_paid	Maksu vastaanotettu. Edustajalle on ilmoitettu, että työn voi aloittaa.
@@ -439,9 +439,11 @@ agent_st_declined	Kieltäydyit tästä työstä.
 agent_preview	Yhteensä {total} ilman veroa. Gotigin pitää {share} % ({gotigin}). Saat {agent} osissa.
 agent_part_1	kun asiakas on maksanut
 agent_part_2	kun kauppa toimii
-agent_part_3	kun tukipäivät päättyvät ilman valitusta
+agent_part_after	{days} päivää kaupan käynnistymisestä, jos avoimia valituksia ei ole
+agent_part_paid_days	{days} päivää siitä, kun asiakas on maksanut
 agent_ps_due	erääntyy nyt
 agent_ps_waiting	ei vielä erääntynyt
+agent_ps_due_on	erääntyy {date}
 agent_ps_held	pidätetty (valitus)
 agent_ps_paid	maksettu
 agent_ps_refunded	palautettu asiakkaalle

@@ -409,7 +409,7 @@ onsite_running	Mans veikals darbojas
 onsite_requote	Lūgt jaunu piedāvājumu
 onsite_cancel	Atcelt pieprasījumu
 onsite_complain	Neesmu apmierināts
-onsite_pay_rule	Jūs maksājat Gotigin, nevis aģentam. Ja neesat apmierināts, aģentam vēl neizmaksātā daļa tiek atmaksāta jums; ja aģents tā arī neierodas, jūs saņemat atpakaļ visu.
+onsite_pay_rule4	Jūs maksājat Gotigin, nevis aģentam. Ja neesat apmierināts, aģentam vēl neizmaksātā daļa tiek atmaksāta jums. Ja aģents tā arī neierodas, mēs nosūtām citu aģentu vai atmaksājam visu.
 pay_gst_hint_onsite	Pērkat GST reģistrētam uzņēmumam? Maksājuma logā izvēlieties pievienot nodokļu numuru un ievadiet savu GSTIN.
 onsite_q_work	Darbs
 onsite_q_travel	Ceļš
@@ -417,7 +417,7 @@ onsite_q_other	Citas izmaksas
 onsite_q_total	Kopā bez nodokļiem
 onsite_q_support	Ietver {days} atbalsta dienas pēc tam, kad jūsu veikals sāk darboties.
 onsite_complain_what	Kas nogāja greizi?
-onsite_complain_rule	Aģentam vēl neveiktie maksājumi tiek nekavējoties apturēti, un mēs to izskatām. Ja veicam atmaksu, jūs saņemat atpakaļ aģentam vēl neizmaksāto daļu: pašlaik {amount} bez nodokļiem. Ja aģents neieradās, jūs saņemat atpakaļ visu.
+onsite_complain_rule2	Aģentam vēl neveiktie maksājumi tiek nekavējoties apturēti, un mēs to izskatām. Ja veicam atmaksu, jūs saņemat atpakaļ aģentam vēl neizmaksāto daļu: pašlaik {amount} bez nodokļiem. Ja aģents neieradās, mēs nosūtām citu aģentu vai atmaksājam visu.
 onsite_complain_send	Nosūtīt sūdzību
 onsite_complain_done	Sūdzība nosūtīta. Mēs ar jums sazināsimies.
 onsite_paid	Maksājums saņemts. Aģentam paziņots, ka var sākt.
@@ -439,9 +439,11 @@ agent_st_declined	Jūs atteicāties no šī darba.
 agent_preview	Kopā {total} bez nodokļiem. Gotigin patur {share} % ({gotigin}). Jūs saņemat {agent} daļās.
 agent_part_1	kad klients ir samaksājis
 agent_part_2	kad veikals darbojas
-agent_part_3	kad atbalsta dienas beidzas bez sūdzības
+agent_part_after	{days} dienas pēc tam, kad veikals darbojas, ja nav neatrisinātu sūdzību
+agent_part_paid_days	{days} dienas pēc tam, kad klients ir samaksājis
 agent_ps_due	jāmaksā tagad
 agent_ps_waiting	vēl nav jāmaksā
+agent_ps_due_on	jāmaksā {date}
 agent_ps_held	aizturēts (sūdzība)
 agent_ps_paid	samaksāts
 agent_ps_refunded	atmaksāts klientam

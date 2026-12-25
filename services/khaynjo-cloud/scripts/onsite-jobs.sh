@@ -4,7 +4,8 @@
 #
 #   ./scripts/onsite-jobs.sh list [due|open|<status>]   jobs (default: open)
 #   ./scripts/onsite-jobs.sh show <ref>                  one job, its parts and events
-#   ./scripts/onsite-jobs.sh approve <ref>               let the customer see and pay the quote
+#   ./scripts/onsite-jobs.sh approve <ref> [plan]        let the customer see and pay the quote;
+#        a plan here is this job's own (else the agent's, else the default)
 #   ./scripts/onsite-jobs.sh send-back <ref> <note>      ask the agent for a new quote
 #   ./scripts/onsite-jobs.sh paid <ref> <part> <reference>       record a part paid to the agent
 #   ./scripts/onsite-jobs.sh recovered <ref> <part> <reference>  record money got back from a no-show agent
@@ -14,6 +15,23 @@
 #        with --no-show (the agent never came). --adjustment records a refund
 #        already made by hand in Paddle's dashboard instead of asking Paddle.
 #   ./scripts/onsite-jobs.sh agent-link <ref>            new private link for the agent (mailed to them)
+#   ./scripts/onsite-jobs.sh reassign <ref> <agent_id> <note>
+#        the agent did not come: the paid job goes to another agent at the
+#        same price, and the first agent is paused (offer this before a refund)
+#   ./scripts/onsite-jobs.sh pause <agent_id> <note> | unpause <agent_id>
+#        an agent who is paused takes no new onsite jobs
+#   ./scripts/onsite-jobs.sh plan <agent_id> [plan]
+#        the payment plan agreed with this agent, for jobs approved from now
+#        on; no plan = back to the default. A plan is parts like
+#        50@running+20,50@running+45 (50% 20 days after the shop is running)
+#        or 25@paid,75@running+30 (25% at payment); they add up to 100.
+#   ./scripts/onsite-jobs.sh due <ref> <part> <now|2027-01-20T10:00:00+05:30> [note]
+#        pay a part earlier or later, as agreed with the agent (an open
+#        complaint still holds it)
+#
+# No refund happens by itself: every one is decided here, after speaking to
+# both sides. `show` lists every step with its time (quote, approval,
+# payment, confirmations, plan changes): the record for a payment dispute.
 #
 # Env:
 #   KHAYNJO_CLOUD_API   default https://api.khaynjo.com
@@ -22,7 +40,7 @@
 set -euo pipefail
 
 API="${KHAYNJO_CLOUD_API:-https://api.khaynjo.com}"
-usage() { sed -n '2,20p' "$0"; exit 2; }
+usage() { sed -n '2,39p' "$0"; exit 2; }
 [[ $# -ge 1 ]] || usage
 [[ "$1" == "-h" || "$1" == "--help" ]] && usage
 : "${KHAYNJO_OPS_TOKEN:?set KHAYNJO_OPS_TOKEN}"
@@ -52,7 +70,14 @@ case "$cmd" in
   show)
     call GET "/v1/ops/onsite/jobs/$(ref_of "${1:-}")" ;;
   approve)
-    call POST "/v1/ops/onsite/jobs/$(ref_of "${1:-}")/approve" '{}' ;;
+    call POST "/v1/ops/onsite/jobs/$(ref_of "${1:-}")/approve" "$(jq -n --arg p "${2:-}" '{plan:$p}')" ;;
+  plan)
+    [[ $# -ge 1 ]] || usage
+    call POST "/v1/ops/onsite/agents/$1/plan" "$(jq -n --arg p "${2:-}" '{plan:$p}')" ;;
+  due)
+    [[ $# -ge 3 ]] || usage
+    [[ "$2" =~ ^[0-9]+$ ]] || { echo "error: part must be a number" >&2; exit 2; }
+    call POST "/v1/ops/onsite/jobs/$(ref_of "$1")/payouts/$2/due" "$(jq -n --arg d "$3" --arg n "${4:-}" '{due_at:$d,note:$n}')" ;;
   send-back)
     [[ $# -ge 2 ]] || usage
     call POST "/v1/ops/onsite/jobs/$(ref_of "$1")/send-back" "$(jq -n --arg n "$2" '{note:$n}')" ;;
@@ -77,6 +102,14 @@ case "$cmd" in
     body="$(jq -n --arg n "$note" --argjson ns "$no_show" --arg a "$adj" \
       '{note:$n, no_show:$ns} + (if $a == "" then {} else {adjustment_id:$a} end)')"
     call POST "/v1/ops/onsite/jobs/$(ref_of "$ref")/refund" "$body" ;;
+  reassign)
+    [[ $# -ge 3 ]] || usage
+    call POST "/v1/ops/onsite/jobs/$(ref_of "$1")/reassign" "$(jq -n --arg a "$2" --arg n "$3" '{agent_id:$a, note:$n}')" ;;
+  pause)
+    [[ $# -ge 2 ]] || usage
+    call POST "/v1/ops/onsite/agents/$(ref_of "$1")/pause" "$(jq -n --arg n "$2" '{note:$n}')" ;;
+  unpause)
+    call POST "/v1/ops/onsite/agents/$(ref_of "${1:-}")/unpause" '{}' ;;
   agent-link)
     call POST "/v1/ops/onsite/jobs/$(ref_of "${1:-}")/agent-link" '{}' ;;
   *) echo "unknown command: $cmd" >&2; usage ;;

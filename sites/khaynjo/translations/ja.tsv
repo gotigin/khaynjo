@@ -409,7 +409,7 @@ onsite_running	店舗は稼働しています
 onsite_requote	見積もりを再依頼する
 onsite_cancel	依頼を取り消す
 onsite_complain	満足していません
-onsite_pay_rule	お支払いは担当者ではなく Gotigin に行います。ご満足いただけない場合は、担当者にまだ支払っていない分が返金されます。担当者が来なかった場合は全額返金されます。
+onsite_pay_rule4	お支払いは担当者ではなく Gotigin に行います。ご満足いただけない場合は、担当者にまだ支払っていない分が返金されます。担当者が来なかった場合は、別の担当者を手配するか全額返金します。
 pay_gst_hint_onsite	GST 登録事業者として購入しますか？ 支払い画面で税番号の追加を選び、GSTIN を入力してください。
 onsite_q_work	作業費
 onsite_q_travel	交通費
@@ -417,7 +417,7 @@ onsite_q_other	その他の費用
 onsite_q_total	合計（税抜）
 onsite_q_support	店舗の稼働後 {days} 日間のサポートを含みます。
 onsite_complain_what	どのような問題がありましたか？
-onsite_complain_rule	担当者への未払い分の支払いは直ちに停止され、こちらで調査します。返金となった場合は、担当者にまだ支払っていない分（現時点で税抜 {amount}）が返金されます。担当者が来なかった場合は全額返金されます。
+onsite_complain_rule2	担当者への未払い分の支払いは直ちに停止され、こちらで調査します。返金となった場合は、担当者にまだ支払っていない分（現時点で税抜 {amount}）が返金されます。担当者が来なかった場合は、別の担当者を手配するか全額返金します。
 onsite_complain_send	苦情を送信する
 onsite_complain_done	苦情を送信しました。こちらからご連絡します。
 onsite_paid	お支払いを受け付けました。担当者に作業開始を伝えました。
@@ -439,9 +439,11 @@ agent_st_declined	この作業を辞退しました。
 agent_preview	合計 {total}（税抜）。Gotigin の取り分は {share}%（{gotigin}）。あなたの受取額は {agent} で、分割で支払われます。
 agent_part_1	お客様の支払い後
 agent_part_2	店舗の稼働後
-agent_part_3	苦情なくサポート期間が終了した後
+agent_part_after	店舗の稼働から{days}日後（未解決の苦情がない場合）
+agent_part_paid_days	お客様の支払いから{days}日後
 agent_ps_due	支払い期日到来
 agent_ps_waiting	期日前
+agent_ps_due_on	支払期日：{date}
 agent_ps_held	保留中（苦情）
 agent_ps_paid	支払い済み
 agent_ps_refunded	お客様に返金済み

@@ -383,20 +383,32 @@ take `X-Ops-Token` (`scripts/onsite-jobs.sh` wraps them).
 | POST | `/v1/onsite/jobs/{id}/checkout` | customer | Paddle transaction for the approved total (needs `PADDLE_ONSITE_PRODUCT_ID`), or mock in sandbox |
 | POST | `/v1/onsite/jobs/{id}/confirm` | customer | `{transaction_id}` after Paddle's window; the webhook does the same |
 | POST | `/v1/onsite/jobs/{id}/sandbox/complete` | customer | complete a mock payment (sandbox + `BILLING_ALLOW_MOCK=1`) |
-| POST | `/v1/onsite/jobs/{id}/running` | customer | "my shop is running": part 2 due, support days start |
+| POST | `/v1/onsite/jobs/{id}/running` | customer | "my shop is running": support days start; each part of the agent's pay that waits for "running" falls due its days later |
 | POST | `/v1/onsite/jobs/{id}/complaint` | customer | `{text}`: the agent's unpaid parts are held, support is mailed |
 | POST | `/v1/onsite/agent/view` · `quote` · `decline` · `done` | agent | `{token, …}`; quote = `{work_paise, travel_paise, other_paise, support_days, note}` |
 | GET | `/v1/ops/onsite/jobs?status=open\|due\|<status>` | ops | list (`due` = a part owed to an agent now) |
 | GET | `/v1/ops/onsite/jobs/{ref}` | ops | everything, with parts and events |
-| POST | `/v1/ops/onsite/jobs/{ref}/approve` · `send-back {note}` | ops | release the quote to the customer, or back to the agent |
+| POST | `/v1/ops/onsite/jobs/{ref}/approve` · `send-back {note}` | ops | release the quote to the customer (`{note?, plan?}`: a plan here is this job's own), or back to the agent |
+| POST | `/v1/ops/onsite/jobs/{ref}/payouts/{part}/due` | ops | `{due_at: "now"\|RFC 3339, note?}`: pay a part earlier or later, as agreed with the agent |
 | POST | `/v1/ops/onsite/jobs/{ref}/payouts/{part}/paid` · `recovered` | ops | `{reference}` of the bank / UPI payment (to, or back from, the agent) |
 | POST | `/v1/ops/onsite/jobs/{ref}/resume` | ops | `{note}`: close a complaint, held parts go on |
 | POST | `/v1/ops/onsite/jobs/{ref}/refund` | ops | `{note, no_show?, adjustment_id?}`: refund the held parts through Paddle (partial adjustment), or everything for a no-show |
 | POST | `/v1/ops/onsite/jobs/{ref}/agent-link` | ops | a new private link for the agent (the old one stops working) |
+| POST | `/v1/ops/onsite/jobs/{ref}/reassign` | ops | `{agent_id, note}`: the agent did not come (shop not yet running): the paid job goes to another agent at the same price; the first is paused |
+| POST | `/v1/ops/onsite/agents/{agent_id}/plan` | ops | `{plan}`: the payment plan agreed with this agent for jobs approved from now on; empty = the default |
+| POST | `/v1/ops/onsite/agents/{agent_id}/pause` · `unpause` | ops | a paused agent takes no new onsite jobs (a no-show refund or a reassign pauses them) |
 
-An hourly run marks a job running after `ONSITE_AUTO_RUNNING_DAYS` of
-customer silence once the agent said done, and mails support once for each
-part that falls due. Live refunds need `adjustment.write` on the Paddle API
+The agent's pay follows a payment plan (`ONSITE_PAYOUT_PLAN`, default
+`50@running+20,50@running+45`: nothing at payment, 50% 20 and 50% 45 days
+after the shop is running), replaced by the agent's own plan or the one
+the job was approved with. Each part waits for the payment (`paid`) or for
+"running", plus its days, and always while a complaint is open. A no-show
+refund is possible only before "running", so with the default plan Gotigin
+has paid the agent nothing; payouts plus refunds
+never exceed what the customer paid. Nothing is refunded without support's
+decision. An hourly run marks a job running after
+`ONSITE_AUTO_RUNNING_DAYS` of customer silence once the agent said done, and
+mails support once for each part that falls due. Live refunds need `adjustment.write` on the Paddle API
 key (Paddle approves live refunds before they go out); without it, refund in
 Paddle's dashboard and pass its `adj_…` as `adjustment_id`.
 

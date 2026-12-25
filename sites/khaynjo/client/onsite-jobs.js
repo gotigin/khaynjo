@@ -291,8 +291,8 @@ function jobCard(job) {
         "p",
         "auth-hint",
         T(
-          "onsite_pay_rule",
-          "You pay Gotigin, not the agent. If you are not satisfied, the part not yet paid to the agent is refunded to you; if the agent never comes, you get everything back."
+          "onsite_pay_rule4",
+          "You pay Gotigin, not the agent. If you are not satisfied, the part not yet paid to the agent is refunded to you. If the agent never comes, we send another agent or refund everything."
         )
       )
     );
@@ -339,8 +339,8 @@ function showComplaint(card, job) {
         "auth-hint",
         fill(
           T(
-            "onsite_complain_rule",
-            "The agent's payments not yet made stop at once, and we look into it. If we refund, you get back the part not yet paid to the agent: {amount} before tax now. If the agent never came, you get everything back."
+            "onsite_complain_rule2",
+            "The agent's payments not yet made stop at once, and we look into it. If we refund, you get back the part not yet paid to the agent: {amount} before tax now. If the agent never came, we send another agent or refund everything."
           ),
           { amount: rupees(job.refundable_now_paise) }
         )

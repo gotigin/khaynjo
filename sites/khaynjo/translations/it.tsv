@@ -409,7 +409,7 @@ onsite_running	Il mio negozio è operativo
 onsite_requote	Chiedi un nuovo preventivo
 onsite_cancel	Annulla richiesta
 onsite_complain	Non sono soddisfatto
-onsite_pay_rule	Paghi Gotigin, non l'agente. Se non sei soddisfatto, ti viene rimborsata la parte non ancora pagata all'agente; se l'agente non si presenta mai, ti viene restituito tutto.
+onsite_pay_rule4	Paghi Gotigin, non l'agente. Se non sei soddisfatto, ti viene rimborsata la parte non ancora pagata all'agente. Se l'agente non si presenta mai, mandiamo un altro agente o ti rimborsiamo tutto.
 pay_gst_hint_onsite	Acquisti per un'azienda registrata ai fini GST? Nella finestra di pagamento, scegli di aggiungere un numero fiscale e inserisci il tuo GSTIN.
 onsite_q_work	Lavoro
 onsite_q_travel	Viaggio
@@ -417,7 +417,7 @@ onsite_q_other	Altri costi
 onsite_q_total	Totale tasse escluse
 onsite_q_support	Include {days} giorni di assistenza dopo che il tuo negozio è operativo.
 onsite_complain_what	Cosa è andato storto?
-onsite_complain_rule	I pagamenti all'agente non ancora effettuati vengono sospesi subito e verifichiamo la situazione. In caso di rimborso, ti viene restituita la parte non ancora pagata all'agente: al momento {amount} tasse escluse. Se l'agente non si è mai presentato, ti viene restituito tutto.
+onsite_complain_rule2	I pagamenti all'agente non ancora effettuati vengono sospesi subito e verifichiamo la situazione. In caso di rimborso, ti viene restituita la parte non ancora pagata all'agente: al momento {amount} tasse escluse. Se l'agente non si è mai presentato, mandiamo un altro agente o ti rimborsiamo tutto.
 onsite_complain_send	Invia reclamo
 onsite_complain_done	Reclamo inviato. Ti contatteremo.
 onsite_paid	Pagamento ricevuto. L'agente è stato avvisato di procedere.
@@ -439,9 +439,11 @@ agent_st_declined	Hai rifiutato questo lavoro.
 agent_preview	Totale {total} tasse escluse. Gotigin trattiene il {share}% ({gotigin}). Ricevi {agent}, in più rate.
 agent_part_1	quando il cliente ha pagato
 agent_part_2	quando il negozio è operativo
-agent_part_3	quando i giorni di assistenza terminano senza reclami
+agent_part_after	{days} giorni dopo che il negozio è operativo, senza reclami aperti
+agent_part_paid_days	{days} giorni dopo che il cliente ha pagato
 agent_ps_due	da pagare ora
 agent_ps_waiting	non ancora dovuto
+agent_ps_due_on	scadenza: {date}
 agent_ps_held	sospeso (reclamo)
 agent_ps_paid	pagato
 agent_ps_refunded	rimborsato al cliente
