@@ -171,7 +171,7 @@ changing their type.
 Support 20%** roles are gone. Support (onsite help, shop setup, templates)
 depends on location, distance and effort, so it is a **per-job fee** that the
 customer and agent agree, paid in full to Gotigin, never a share of the
-cloud year (outline in §2.6). The cloud no longer offers or accepts the
+cloud year (§2.6). The cloud no longer offers or accepts the
 `support` / `sales_and_support` roles; ledger rows written before the change
 stay as they are.
 
@@ -236,19 +236,57 @@ new rows, never edits.
 
 Do not put agent types, ids, or owed amounts on public marketing pages.
 
-### 2.6 Onsite support jobs (agreed fee — **outline only, not built**)
+### 2.6 Onsite support jobs (agreed fee — **built 2026-12-25**)
 
-Owner, 2026-12-24. Nothing in the app, site or cloud handles these yet; the
-first jobs are done by hand.
+Owner's rules (2026-12-24/25). The same rules and price apply to offline and
+paid-cloud customers. Code: `services/khaynjo-cloud/src/onsite.rs`
+(migration 0024), the "Onsite help from an agent" card on
+khaynjo.com/account, the agent's private page khaynjo.com/agent-job, and
+support's tool `services/khaynjo-cloud/scripts/onsite-jobs.sh`.
 
-- The customer and the agent agree the scope and price (visits, travel,
-  effort). Gotigin sees the full details and sends the customer the quote.
-- The customer pays **Gotigin in full**, never the agent.
-- Gotigin pays the agent in parts: **25% first**, the rest in later parts.
-- If the customer is not satisfied, Gotigin examines it; the payouts not yet
-  made stop and **only that unpaid part** is refunded (no full refund).
-- Open: whether Gotigin keeps a share of the fee, and whether that share is
-  refundable.
+- **Gotigin sells the job; the agent is Gotigin's subcontractor.** Paddle's
+  rules forbid selling for other sellers, so the customer buys from Gotigin
+  (Paddle, ad-hoc price on its own product, tax added at checkout) and
+  Gotigin pays the agent by bank / UPI outside Paddle.
+- **Flow:** the customer (signed in) names an agent of type `support` or
+  `sales_and_support`, gives contact name, phone, place and what they need
+  → the agent gets a private link by mail (no sign-in; only the link's
+  SHA-256 is stored) → they agree the price → the agent sends the quote
+  (work, travel, other costs, support days ≤ 45, note) and sees what they
+  will receive before sending → Gotigin approves it (or sends it back) →
+  the customer sees the quote and pays Gotigin in full → the agent does the
+  work and marks it done → the customer confirms "My shop is running" (or,
+  after 7 days of silence, the cloud takes it that it is).
+- **Gotigin's share: 25% of the whole total, travel included** (an agent
+  could otherwise inflate travel). ₹12,000 → ₹3,000 Gotigin, ₹9,000 agent.
+- **Agent's parts:** 25% when the customer has paid, 50% when the shop is
+  running, 25% when the quoted support days (≤ 45, counted from "running")
+  end with no open complaint. Help after that is a new job. Support is
+  mailed when each part is due and records the payment with its reference.
+- **Complaint:** the customer's "I'm not satisfied" stops the agent's
+  unpaid parts at once. Support looks into it, then either resumes the job
+  or refunds. **A refund is only the part not yet paid to the agent**;
+  Gotigin keeps its 25% and the parts already paid. **Exception: the agent
+  never came (no-show)** → the customer gets everything back and Gotigin
+  recovers what it already paid the agent.
+- The customer never sees Gotigin's share; the agent sees it on their page.
+
+Settings (environment of the cloud task; defaults are the owner's rules):
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `ONSITE_GOTIGIN_SHARE_BPS` | `2500` | Gotigin's share of the total, in basis points |
+| `ONSITE_PAYOUT_PARTS` | `25,50,25` | The agent's parts, in percent (sum 100) |
+| `ONSITE_MAX_SUPPORT_DAYS` | `45` | Most support days a quote may include |
+| `ONSITE_AUTO_RUNNING_DAYS` | `7` | Days after "done" before silence counts as "running" |
+| `ONSITE_REFUND_GOTIGIN_SHARE` | `0` | `1` = an ordinary refund also gives back Gotigin's share |
+| `ONSITE_AGENT_URL` | `https://khaynjo.com/agent-job` | Page the agent's link opens |
+| `PADDLE_ONSITE_PRODUCT_ID` | — | Paddle product the jobs are sold under; without it jobs cannot be paid |
+
+A job keeps the share and parts it was approved with, so a changed setting
+only affects quotes approved afterwards. Suggested by Claude, not decided by
+the owner: quotes between ₹100 and ₹10 lakh, at most 5 open requests per
+customer, the 7-day silence rule.
 
 ---
 

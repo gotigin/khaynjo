@@ -66,7 +66,7 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
    protection, alarms). Fix what it flags first; the owner chooses.
 10. **Agent via Remote Control**: cloud image from `main` (docker build, ECR
     push, new task definition, as for rev 17). New migrations since the live
-    image: 0021 (Paddle customer), 0022 (renewal reminders), 0023 (account deletion). Paddle webhook
+    image: 0021 (Paddle customer), 0022 (renewal reminders), 0023 (account deletion), 0024 (onsite agent jobs). Paddle webhook
     IP check is on by default. Write down the rollback revision.
 11. **Owner** (or agent via RC, owner approves): once, after that image is
     live: `services/khaynjo-cloud/scripts/live-billing-flip.sh pins --cluster
@@ -78,6 +78,24 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
 13. **Owner**: add `customer.read` and `customer.write` to the live Paddle API
     key (Developer tools → Authentication). Without it the buyer's email is
     not filled in at checkout; nothing else breaks.
+
+14. **Owner** (or agent via RC, owner approves), for onsite agent jobs
+    (docs/CLOUD_PLANS.md §2.6): `services/khaynjo-cloud/scripts/live-billing-flip.sh
+    onsite --cluster khaynjo-cloud --service khaynjo-cloud`. It asks for the
+    live API key, creates the Paddle product "Kumkaj · Khaynjo onsite help"
+    (tax category implementation-services; if Paddle refuses it, run again
+    with `ONSITE_TAX_CATEGORY=standard`) and sets `PADDLE_ONSITE_PRODUCT_ID`
+    on the service. Until then the account page says onsite payments are not
+    open yet; requests and quotes still work.
+15. **Owner**: for refunds of onsite jobs from support's tool, add
+    `adjustment.write` (and `adjustment.read`) to the live Paddle API key.
+    Without it, refund in Paddle's dashboard and record it with
+    `scripts/onsite-jobs.sh refund <ref> <note> --adjustment adj_…`.
+16. **Support**: agents who take onsite jobs must have agent type `support`
+    or `sales_and_support` (`scripts/create-agent.sh`). Jobs, quotes to
+    approve and parts due arrive by mail at support@gotigin.com; handle them
+    with `services/khaynjo-cloud/scripts/onsite-jobs.sh`
+    (`KHAYNJO_OPS_TOKEN` from SSM `/khaynjo-cloud/live/KHAYNJO_OPS_TOKEN`).
 
 ## E. Store uploads and publish
 

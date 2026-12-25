@@ -88,6 +88,14 @@ Data leaves the device only when **you** choose to, for example:
   goes through Paddle, which sells the cloud year as merchant of record and
   handles your payment details; Gotigin does not see or store full card
   numbers.
+- **Onsite help from an agent** (khaynjo.com/account): when you ask an agent
+  for help, the contact name, phone number, shop address and the words you
+  write about what you need go to Khaynjo Cloud and to **that agent** (by
+  email and on a private page only they have the link to), and to Gotigin's
+  support. The agent sees the details until the job is cancelled or
+  declined. Payment for the job goes through Paddle as above. When you
+  delete your account, the job's contact details are wiped with it; the
+  payment record stays.
 
 We do not sell shop data or use it for advertising.
 

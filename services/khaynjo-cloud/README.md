@@ -367,6 +367,39 @@ credit already taken off) — and nothing else. A Paddle transaction's
   against `PADDLE_PRODUCT_ID`; a `paddle_price_id` on the `live_cloud` row is
   ignored. Support only may use its fixed price id.
 
+### Onsite agent jobs
+
+Setup, templates and onsite help, sold by Gotigin and done by an agent
+(rules and settings: docs/CLOUD_PLANS.md §2.6; code `src/onsite.rs`).
+Customer routes need the sign-in; the agent has no sign-in and sends the
+token of their private link (`ONSITE_AGENT_URL#t=…`) in the body; ops routes
+take `X-Ops-Token` (`scripts/onsite-jobs.sh` wraps them).
+
+| Method | Path | Who | Purpose |
+| --- | --- | --- | --- |
+| GET | `/v1/onsite/jobs` | customer | their jobs (newest first) and the `rules`; the quote shows once Gotigin approved it, Gotigin's share never |
+| POST | `/v1/onsite/jobs` | customer | ask an agent `{agent_id, contact_name, contact_phone, place, needs, books_id?}`; the agent must be `support` or `sales_and_support` (`agent_not_onsite`), at most 5 open (`too_many_jobs`) |
+| POST | `/v1/onsite/jobs/{id}/cancel` · `requote` | customer | before paying: cancel, or ask the agent for a new quote |
+| POST | `/v1/onsite/jobs/{id}/checkout` | customer | Paddle transaction for the approved total (needs `PADDLE_ONSITE_PRODUCT_ID`), or mock in sandbox |
+| POST | `/v1/onsite/jobs/{id}/confirm` | customer | `{transaction_id}` after Paddle's window; the webhook does the same |
+| POST | `/v1/onsite/jobs/{id}/sandbox/complete` | customer | complete a mock payment (sandbox + `BILLING_ALLOW_MOCK=1`) |
+| POST | `/v1/onsite/jobs/{id}/running` | customer | "my shop is running": part 2 due, support days start |
+| POST | `/v1/onsite/jobs/{id}/complaint` | customer | `{text}`: the agent's unpaid parts are held, support is mailed |
+| POST | `/v1/onsite/agent/view` · `quote` · `decline` · `done` | agent | `{token, …}`; quote = `{work_paise, travel_paise, other_paise, support_days, note}` |
+| GET | `/v1/ops/onsite/jobs?status=open\|due\|<status>` | ops | list (`due` = a part owed to an agent now) |
+| GET | `/v1/ops/onsite/jobs/{ref}` | ops | everything, with parts and events |
+| POST | `/v1/ops/onsite/jobs/{ref}/approve` · `send-back {note}` | ops | release the quote to the customer, or back to the agent |
+| POST | `/v1/ops/onsite/jobs/{ref}/payouts/{part}/paid` · `recovered` | ops | `{reference}` of the bank / UPI payment (to, or back from, the agent) |
+| POST | `/v1/ops/onsite/jobs/{ref}/resume` | ops | `{note}`: close a complaint, held parts go on |
+| POST | `/v1/ops/onsite/jobs/{ref}/refund` | ops | `{note, no_show?, adjustment_id?}`: refund the held parts through Paddle (partial adjustment), or everything for a no-show |
+| POST | `/v1/ops/onsite/jobs/{ref}/agent-link` | ops | a new private link for the agent (the old one stops working) |
+
+An hourly run marks a job running after `ONSITE_AUTO_RUNNING_DAYS` of
+customer silence once the agent said done, and mails support once for each
+part that falls due. Live refunds need `adjustment.write` on the Paddle API
+key (Paddle approves live refunds before they go out); without it, refund in
+Paddle's dashboard and pass its `adj_…` as `adjustment_id`.
+
 ### Deleting an account
 
 The website's `/account/delete` page (the app opens it) deletes an account.

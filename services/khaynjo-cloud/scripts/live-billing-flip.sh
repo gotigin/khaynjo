@@ -9,6 +9,7 @@
 #   ./live-billing-flip.sh ecs --cluster C --service S   new task definition revision, then deploy
 #   ./live-billing-flip.sh photos --cluster C --service S  private S3 bucket for shop photos, then deploy
 #   ./live-billing-flip.sh pins --cluster C --service S    key that seals staff PINs in the cloud, then deploy
+#   ./live-billing-flip.sh onsite --cluster C --service S  Paddle product for onsite agent jobs, then deploy
 #
 # Secrets are typed at a hidden prompt and go straight into SSM SecureString
 # parameters; they are never printed, written to a file or put on a command
@@ -345,6 +346,60 @@ cmd_pins() {
   echo "   aws ecs update-service --cluster $cluster --service $service --task-definition $current"
 }
 
+# Onsite agent jobs (docs/CLOUD_PLANS.md §2.6): Gotigin sells each job under
+# its own Paddle product (ad-hoc price per job), so it shows apart from the
+# cloud year on receipts and reports. PADDLE_ONSITE_PRODUCT_ID is not a
+# secret, so it goes on the container as a plain value.
+cmd_onsite() {
+  need aws; need curl; need jq
+  local cluster="" service=""
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --cluster) cluster="$2"; shift 2 ;;
+      --service) service="$2"; shift 2 ;;
+      *) die "unknown argument $1" ;;
+    esac
+  done
+  [[ -n "$cluster" && -n "$service" ]] || die "usage: onsite --cluster <cluster> --service <service>"
+  local current td patched new product_id="${PADDLE_ONSITE_PRODUCT_ID:-}"
+  local category="${ONSITE_TAX_CATEGORY:-implementation-services}"
+  current="$(aws ecs describe-services --cluster "$cluster" --services "$service" --query 'services[0].taskDefinition' --output text)"
+  [[ "$current" == arn:* ]] || die "service $service not found in $cluster"
+  td="$(aws ecs describe-task-definition --task-definition "$current")"
+  if [[ -z "$product_id" ]]; then
+    product_id="$(jq -r '[.taskDefinition.containerDefinitions[0].environment // [] | .[] | select(.name == "PADDLE_ONSITE_PRODUCT_ID") | .value][0] // empty' <<<"$td")"
+    [[ -n "$product_id" ]] && note "The service already has PADDLE_ONSITE_PRODUCT_ID=$product_id; nothing to do" && return 0
+    note "Paddle LIVE: create the product onsite jobs are sold under (tax category $category)"
+    echo "   Needs the live API key (product.write). If Paddle refuses the tax category, ask Paddle to"
+    echo "   enable it, or run again with ONSITE_TAX_CATEGORY=standard."
+    secret_prompt "Paddle live API key" "pdl_live_"; PADDLE_KEY="$REPLY"
+    confirm "Create the live product 'Kumkaj · Khaynjo onsite help' (tax category $category)?"
+    product_id="$(paddle_post /products "$(jq -n --arg t "$category" \
+      '{name:"Kumkaj · Khaynjo onsite help",tax_category:$t,description:"Setup, templates and onsite help for the Khaynjo shop software, done by a Gotigin agent"}')" \
+      | jq -r '.data.id')" || die "Paddle refused the product (see above)"
+    unset PADDLE_KEY
+  fi
+  [[ "$product_id" == pro_* ]] || die "no product id (pro_...)"
+  echo "   product: $product_id"
+  patched="$(jq --arg p "$product_id" '
+    .taskDefinition
+    | {family, taskRoleArn, executionRoleArn, networkMode, containerDefinitions, volumes,
+       placementConstraints, requiresCompatibilities, cpu, memory, runtimePlatform,
+       ephemeralStorage, pidMode, ipcMode, proxyConfiguration, inferenceAccelerators}
+    | with_entries(select(.value != null))
+    | .containerDefinitions[0].environment = ([(.containerDefinitions[0].environment // [])[]
+        | select(.name != "PADDLE_ONSITE_PRODUCT_ID")] + [{name:"PADDLE_ONSITE_PRODUCT_ID", value:$p}])' <<<"$td")"
+  confirm "Register a new revision with PADDLE_ONSITE_PRODUCT_ID=$product_id and deploy it to $service?"
+  new="$(aws_json "$patched" ecs register-task-definition --query 'taskDefinition.taskDefinitionArn' --output text)" \
+    || die "AWS refused the new task definition (see above); nothing was deployed"
+  [[ "$new" == arn:aws:ecs:* ]] || die "no task definition ARN came back; nothing was deployed"
+  aws ecs update-service --cluster "$cluster" --service "$service" --task-definition "$new" >/dev/null
+  note "Deploying $new. Waiting until the service is stable (a few minutes)…"
+  aws ecs wait services-stable --cluster "$cluster" --services "$service"
+  note "Back to the old revision if anything is wrong:"
+  echo "   aws ecs update-service --cluster $cluster --service $service --task-definition $current"
+}
+
 case "${1:-}" in
   check) shift; cmd_check "$@" ;;
   paddle) shift; cmd_paddle "$@" ;;
@@ -352,6 +407,7 @@ case "${1:-}" in
   ecs) shift; cmd_ecs "$@" ;;
   photos) shift; cmd_photos "$@" ;;
   pins) shift; cmd_pins "$@" ;;
+  onsite) shift; cmd_onsite "$@" ;;
   __patch) shift; patch_task_definition "$@" ;; # for scripts/test-live-billing-flip.sh only
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  *) sed -n '2,14p' "$0"; exit 2 ;;
 esac
