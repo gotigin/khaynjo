@@ -25,7 +25,7 @@ Last updated: 2026-12-25, by Claude (thread "Keep Claude and Cursor in sync").
 | Agent | Branch | Work | State |
 |---|---|---|---|
 | Claude | `claude/agent-handover-179820402430730` | This handover note, AGENTS.md, CLAUDE.md | PR open into `pre-production` |
-| Cursor | (none open) | | |
+| Cursor | (fill in) | Said on 2026-12-25 that something failed after PR 71 and it is fixing it; write here what and on which branch | In progress |
 
 Add a row before you start; remove it once the PR is merged.
 
