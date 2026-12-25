@@ -1488,7 +1488,8 @@ impl Store {
             }
             "customer" => {
                 cols.push("created_at".into());
-                vals.push(rusqlite::types::Value::Text(chrono::Utc::now().to_rfc3339()));
+                // The shop's own clock, like a customer added on Parties.
+                vals.push(rusqlite::types::Value::Text(chrono::Local::now().to_rfc3339()));
             }
             "staff" => {
                 // No PIN: the Owner gives a first one in Team.

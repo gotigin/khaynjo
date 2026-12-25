@@ -67,6 +67,22 @@ fn is_false(v: &bool) -> bool {
     !*v
 }
 
+/// A file's `made_at` on this device's clock. The file carries world time
+/// (it may come from another country); a person reads their own.
+pub fn made_at_here(made_at: &str) -> String {
+    made_at_in(made_at, &chrono::Local)
+}
+
+fn made_at_in<Tz: chrono::TimeZone>(made_at: &str, zone: &Tz) -> String
+where
+    Tz::Offset: std::fmt::Display,
+{
+    match chrono::DateTime::parse_from_rfc3339(made_at) {
+        Ok(at) => at.with_timezone(zone).to_rfc3339(),
+        Err(_) => made_at.to_string(),
+    }
+}
+
 /// The whole file.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SetupFile {
@@ -266,6 +282,18 @@ mod tests {
         }
         assert_eq!(base64_encode(b"Man"), "TWFu");
         assert_eq!(base64_encode(b"Ma"), "TWE=");
+    }
+
+    #[test]
+    fn the_time_a_file_was_made_is_shown_on_the_readers_clock() {
+        let india = chrono::FixedOffset::east_opt(5 * 3600 + 1800).unwrap();
+        assert_eq!(made_at_in("2026-12-25T13:22:07+00:00", &india), "2026-12-25T18:52:07+05:30");
+        // The date moves with it.
+        assert_eq!(made_at_in("2026-12-25T20:00:00+00:00", &india), "2026-12-26T01:30:00+05:30");
+        let brazil = chrono::FixedOffset::west_opt(3 * 3600).unwrap();
+        assert_eq!(made_at_in("2026-12-25T01:00:00Z", &brazil), "2026-12-24T22:00:00-03:00");
+        // Anything else is shown as it is.
+        assert_eq!(made_at_in("yesterday", &india), "yesterday");
     }
 
     #[test]
