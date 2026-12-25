@@ -215,6 +215,7 @@ pub const EN: &[(&str, &str)] = &[
     ("shop_checkout", "Checkout"),
     ("shop_clear", "Clear"),
     ("shop_checkout_next", "Checkout continues on your Account page, where the payment window opens."),
+    ("pay_gst_hint", "Buying for a GST-registered business? In the payment window, choose to add a tax number and enter your GSTIN. Paddle, who sells and bills our cloud for us, then puts your business name and GSTIN on the invoice. Forgot it? Write to support@gotigin.com with your GSTIN and we add it to that invoice."),
     ("shop_state_checking", "Checking whether you are signed in…"),
     ("shop_state_sign_in", "To buy, sign in with the Khaynjo account your shop's app uses (in the app: Settings → Khaynjo account)."),
     ("shop_sign_in", "Sign in to buy"),

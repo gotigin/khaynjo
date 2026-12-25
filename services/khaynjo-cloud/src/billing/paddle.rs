@@ -466,6 +466,15 @@ mod tests {
         assert_eq!(payment_shortfall(1_000_000, &full), None);
         // More than asked (a rounding upwards) is not short.
         assert_eq!(payment_shortfall(999_999, &full), None);
+        // A business that entered its GSTIN (or another tax number) may be
+        // charged no tax by Paddle: the price before tax is still paid in full.
+        let business = serde_json::json!({
+            "id": "txn_01x",
+            "currency_code": "INR",
+            "business_id": "biz_01x",
+            "details": { "totals": { "subtotal": "1000000", "discount": "0", "tax": "0", "total": "1000000" } }
+        });
+        assert_eq!(payment_shortfall(1_000_000, &business), None);
         for (what, t) in [
             ("another currency", txn("USD", "1000000".into(), "0")),
             ("a discount", txn("INR", "1000000".into(), "1")),
