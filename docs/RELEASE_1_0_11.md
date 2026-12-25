@@ -66,7 +66,7 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
    protection, alarms). Fix what it flags first; the owner chooses.
 10. **Agent via Remote Control**: cloud image from `main` (docker build, ECR
     push, new task definition, as for rev 17). New migrations since the live
-    image: 0021 (Paddle customer), 0022 (renewal reminders), 0023 (account deletion), 0024 + 0025 (onsite agent jobs, payment plans). Paddle webhook
+    image: 0021 (Paddle customer), 0022 (renewal reminders), 0023 (account deletion), 0024 + 0025 (onsite agent jobs, payment plans), 0026 (onsite quote maximum). Paddle webhook
     IP check is on by default. Write down the rollback revision.
 11. **Owner** (or agent via RC, owner approves): once, after that image is
     live: `services/khaynjo-cloud/scripts/live-billing-flip.sh pins --cluster
