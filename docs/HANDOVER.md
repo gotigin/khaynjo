@@ -4,14 +4,15 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2026-12-25 21:17 IST, by Cursor. This Cursor session is ending.
+Last updated: 2026-12-25 21:18 IST, by Cursor. The previous Cursor session
+is ending. The next session is Cursor, in the Khaynjo project.
 
 ## Where things stand
 
 - Release 1.0.11 (Play `version_code` 9). Release-day order:
   [`RELEASE_1_0_11.md`](RELEASE_1_0_11.md).
-- `pre-production` at 7f69408 (PR 81, merged 2026-12-25). PRs 73–77, 79
-  and 81 are in. Agent mailbox is draft PR 78. Never merge it.
+- `pre-production` at 296241d (PR 82, merged 2026-12-25). PRs 73–77, 79,
+  81 and 82 are in. Agent mailbox is draft PR 78. Never merge it.
 - `main` is still the live tree (PR 53). Live cloud is ECS rev 17
   (rollback rev 16).
 - Play bundle, MSIX and MSI rebuilt from d72b96a on 2026-12-25 evening
@@ -29,7 +30,7 @@ Last updated: 2026-12-25 21:17 IST, by Cursor. This Cursor session is ending.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Cursor | `cursor/handover-ready-for-final-test` (PR 82) | This note | PR open, CI green. This Cursor session is ending. |
+| Cursor | `cursor/handover-next-cursor-session` | This note | In progress |
 
 Add a row before you start; remove it once the PR is merged.
 
